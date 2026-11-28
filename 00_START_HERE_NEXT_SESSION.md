@@ -1679,7 +1679,10 @@ All 80 enemy kinds the bands deal fought on the demo and the alpha, a phone both
 TYPE THROUGH A FIGHT). Fixed: the wipe card named nine beast parties 'the road crew' (now 'A ground sloth keeps the field'); three freed sheets back in the
 road crew; the horn, bruiser and battery man's act weights (THE BESTIARY green). The biggest pack (17 men) is no choppier than 2 at 4x. Asked: 742 the thrown
 weapons never drop (FIGHT SCREEN 3), 743 every beast 'bites' (COMBAT FOUR), 744 the page grows ~340 MB a fight (PLUMBER 8), 745, 746. Block: handoffs/BESTIARY.md.
-WORLD SEVENTEEN (handoffs/WORLD_FOURTEEN.md, WORLD FIFTEEN's successor): 11/27 LATEST -- BUILD 11/27zzg - WHOSE STREETS, WHAT THE MONEY LOOKS LIKE,
+WORLD SEVENTEEN (handoffs/WORLD_FOURTEEN.md): 11/28 LATEST -- BUILD 11/28m - WHO LIVES THERE, THE NIGHT IS PEOPLE, BUILT (a35b4e404), NOT YET SEEN
+(rule 485(a)): the census decides the night: an empty house stays dark on a lit street, a lived-in one shows its lamps or a fire; by day lived-in
+yards dug and roofs tarped. VOTE world17-who-lives-there-11-28. Gate WHOSE STREETS 17/0.
+WORLD SEVENTEEN (handoffs/WORLD_FOURTEEN.md, WORLD FIFTEEN's successor): 11/27 -- BUILD 11/27zzg - WHOSE STREETS, WHAT THE MONEY LOOKS LIKE,
 BUILT (961b7e09d), NOT YET SEEN (rules 485(a)(b), 495, ECONOMY FOUR's call). The painter read every building as unpowered (the wires run down the roads):
 now a building is fed by the lit street it faces (842 blocks against 420), the gang that keeps the street lit has its colour on the walls' feet and some
 roofs and its neon in its hue at night, a broke town is boarded and holed, a well-off one puts up panels. One module, engine/bohemia_district_look.js;

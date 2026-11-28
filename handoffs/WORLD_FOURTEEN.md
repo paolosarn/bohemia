@@ -1,5 +1,24 @@
 # WORLD FOURTEEN (one file per lane, written only by WORLD FOURTEEN and from 11/21 by WORLD FIFTEEN, its successor, and from 11/27 by WORLD SEVENTEEN, WORLD FIFTEEN's; newest block on top)
 
+WORLD SEVENTEEN, ROUND TWO (11/28; the coordinator's routine: the next districts reading who lives there, the map's life at night, never
+choppy; rules 485(a), 482, 495). BUILD 11/28m - WHO LIVES THERE, THE NIGHT IS PEOPLE. BUILT (a35b4e404), NOT YET SEEN.
+VOTE world17-who-lives-there-11-28 (tile, STAND-IN). Record: records/BOHEMIA_WORLD_17_WHO_LIVES_THERE_THE_NIGHT_IS_PEOPLE_11_28_26.md.
+- THE CAUSE (my own 11/27zzg): a house lit by its street's power alone; 140 empty house blocks burned at night. The census
+  (engine/bohemia_population.js, ~300 people) now decides: engine/bohemia_district_look.js occupancy() (a block 0 nobody .. 3 a
+  settlement, asked once a neighbourhood), vbDistrictLight() (empty dark; lived-in lamps with power, a fire without: 55/35/25%, a
+  lot whole, its glow on the sill and yard), vbDistrictDay(..., occ, yard) (tarps on 12% of a lived-in roof, its yard dug in rows,
+  never green). Demo valley: 2,553 house blocks, 1,631 empty, 106 a settlement.
+- vbDistrictGrids() CACHED (key: seed, POWER object, its dark wires, __WS_KEY, palette, grid faction): 18-23 ms once, 0.1 ms after;
+  the 5-second input 2.6 ms warm. VB_DL.occ beside VB_DL.turf.
+- GATES: WHOSE STREETS 17/0 (S8-S10, P5 new); THE MAP'S LIGHTS 9/0 (W1 re-aimed: its tile gets people as well as power; painter +1%);
+  DEMO BUILD 25/0; PAGES PUBLISH 30/0; VOTE TAB 65/0. Red on main: PATCH LAYERS R5 42 > 41 (FOR PLUMBER 9, named 11/27).
+- PICTURES: node tools/bohemia_world17_whose_streets_card_11_27_26.js who.
+- FOR WORLD 16: 'who is out at night' is your walkers; read VB_DL.occ (where people live) so the street and its windows agree.
+- NEXT ON THIS LANE: the time of night (lit at dusk, most houses dark past one, the gangs' blocks and the Strip on all night: the lights
+  layer by the hour, without a repaint); the next district reads (the trailer parks, the gated estates).
+[bb Battle Brothers' settlements look like what lives in them; ours shows it in its windows.]
+[analog horror: one window lit on a street of black ones, and it is a fire, not a lamp.]
+
 WORLD SEVENTEEN, ROUND ONE (11/27; VAMILY rules 485(a)(b), 482, 495; WORLD FIFTEEN's HANDOFF READY 26f19abd4). BUILD 11/27zzg - WHOSE STREETS,
 WHAT THE MONEY LOOKS LIKE. BUILT (961b7e09d), NOT YET SEEN. VOTE world17-whose-streets-and-what-the-money-looks-like-11-27 (tile, STAND-IN).
 Record: records/BOHEMIA_WORLD_17_WHOSE_STREETS_AND_WHAT_THE_MONEY_LOOKS_LIKE_11_27_26.md.
