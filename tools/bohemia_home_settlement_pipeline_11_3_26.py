@@ -74,6 +74,7 @@ CAMS = {1: dict(name='CAM 1 THE STREET LIGHT', mount='the street light across fr
                 at={'tall': (21.0, 30.0, 0.0), 'wide': (21.0, 22.0, 0.0)}, f={'tall': 15.0, 'wide': 16.8}),
         3: dict(name='CAM 3 THE BILLBOARD', mount='the dead billboard across the street, 14.8 m', loc=(22.0, -4.0, 14.8),
                 at={'tall': (19.6, 29.0, 0.0), 'wide': (19.8, 22.0, 0.0)}, f={'tall': 15.0, 'wide': 16.8})}
+PS1_SIZES = dict(SIZES)                                # the footage's old size: the pieces' cuts there say where to render at the new
 if HI: SIZES = dict(HI_SIZES); CAMS = {1: CAMS[1]}   # the one camera (11/28), at the loading screen's size
 def cams_hash(): return hashlib.sha1(json.dumps([CAMS, SIZES], sort_keys=True).encode()).hexdigest()[:12]
 # what stands near each lens (part of the base plate, and an occluder in the gate): the camera's own world in the foreground
@@ -290,6 +291,21 @@ def rows_for(pid, behind=False, only=False):
     return [x for x in rs if x != r] if only else rs   # only: the rows behind alone, merged by post_add into the pictures it has
 
 
+def _hi_border(pid, st, sh, ln):
+    """HOME BASE 6 11/28 (rule 496(d), his buildings at the loading screen's size): at that size Cycles renders only the part of the frame
+    the piece stood in at the PS1 size (its cut there, scaled, with a fifth of the frame round it for its shadow and the lens): the same
+    picture outside it is the transparent nothing the bake throws away, at a fraction of the time. None: render the whole frame."""
+    if not HI: return None
+    try:
+        from PIL import Image
+        M = _hi_border.man = getattr(_hi_border, 'man', None) or json.load(open(os.path.join(OUT, 'manifest.json')))
+        e = M['pieces'][pid]['states'][st]['pics'].get('1_%s_%d' % (sh, ln))
+        if not e: return None
+        w, h = Image.open(os.path.join(OUT, 'pieces', e['pictures'][0])).size; W0, H0 = PS1_SIZES[sh]; x0, y0 = e['xy']; pad = 0.1
+        return (max(0.0, x0 / W0 - pad), min(1.0, (x0 + w) / W0 + pad), max(0.0, 1 - (y0 + h) / H0 - pad), min(1.0, 1 - y0 / H0 + pad))
+    except Exception: return None
+
+
 def piece(pid, look='act1', behind=False, only=False):
     """ONE MODEL, every state, from every fixed camera on every lot of its row (the lens has perspective now, so a lot is a place the
     piece is seen from, made by the machine): the block stands round it holding out (it hides the piece where it should) and its ground
@@ -323,6 +339,8 @@ def piece(pid, look='act1', behind=False, only=False):
                 for cn in CAMS:
                     for sh in SIZES:
                         _aim(bpy, mathutils, sc, cam, cn, sh); sc.cycles.seed = 7 + bt
+                        b = _hi_border(pid, st, sh, L['n']); sc.render.use_border = bool(b); sc.render.use_crop_to_border = False   # HOME BASE 6: only where it stands
+                        if b: sc.render.border_min_x, sc.render.border_max_x, sc.render.border_min_y, sc.render.border_max_y = b
                         sc.render.filepath = os.path.join(RAW, 'piece_%s_%s_%d_cam%d_%s_lot%d.png' % (pid, st, bt, cn, sh, L['n'])); bpy.ops.render.render(write_still=True)
             out[st] = dict(size_m=size)
             print('  piece', pid, st, bt, 'size', size, flush=True)
@@ -540,19 +558,26 @@ def medium(rgb, f, look, alpha=None):
     return np.clip(np.floor(t / step + d + 0.5) * step, 0, 255).astype(np.uint8)
 
 
-def _no_specks(o):
+def _no_specks(o, k=1.0):
     """HOME BASE 4 11/26 (rule 479(a), rule 481(b)): every piece picture carried a speck of 9 to 48 px well under the piece's foot (the
     shadow subtraction's residue against the empty block, al - E0), measured on 2,232 of 2,232 pictures; on the footage each one was a
     black puddle in the street in front of his place (the grinder's at frame 136-146 x 157-167, CAM 1 wide). The piece is what touches
     the top of its cut and whatever lies within 8 px of it; a speck of 64 px or less wholly 8 px or more under the piece's foot goes.
-    o: the HxWx4 uint8 picture; returned cleaned and cut to what is left (its foot and right side; the top-left and xy as they were)."""
+    o: the HxWx4 uint8 picture; returned cleaned and cut to what is left (its foot and right side; the top-left and xy as they were).
+    k (HOME BASE 6 11/28): the picture's pixels to one PS1 pixel; every limit above is in PS1 pixels and grows with it (at the loading
+    screen's size, 2.4: 19 px and 369 px; measured: a 149 px black puddle under 'main' on three front plots stayed at k = 1)."""
     import numpy as np
     from scipy import ndimage
     a = o[..., 3] > 0
     lab, n = ndimage.label(a, structure=np.ones((3, 3)))
     if not n: return o
-    sl = ndimage.find_objects(lab); sz = ndimage.sum(a, lab, range(1, n + 1)); top = min(s[0].start for s in sl)
-    body = {i for i in range(n) if sl[i][0].start <= top + 3}
+    sl = ndimage.find_objects(lab); sz = ndimage.sum(a, lab, range(1, n + 1))
+    dark = [int(o[lab == i + 1][:, :3].max()) <= 2 for i in range(n)]
+    lone = lambda i: dark[i] and sz[i] <= 4 * k * k                       # a lone black residue pixel or two, anywhere (HOME BASE 6 11/28)
+    top = min([sl[i][0].start for i in range(n) if not lone(i)] or [min(s[0].start for s in sl)])
+    # the piece: the biggest part, and what touches the top of its cut (measured 11/28: one stray black pixel at the top of 'main''s
+    # cut on two plots made the 250 px building read as a speck under it, and the cleaner kept the pixel and threw the building away)
+    body = {int(np.argmax(sz))} | {i for i in range(n) if sl[i][0].start <= top + 3 * k and not lone(i)}
     def bb(ids): return (min(sl[i][1].start for i in ids), min(sl[i][0].start for i in ids), max(sl[i][1].stop for i in ids), max(sl[i][0].stop for i in ids))
     grew = True
     while grew:
@@ -560,10 +585,10 @@ def _no_specks(o):
         for i in range(n):
             if i in body: continue
             s = sl[i]
-            if max(B[0] - s[1].stop, s[1].start - B[2], B[1] - s[0].stop, s[0].start - B[3]) < 8: body.add(i); grew = True
+            if max(B[0] - s[1].stop, s[1].start - B[2], B[1] - s[0].stop, s[0].start - B[3]) < 8 * k: body.add(i); grew = True
     B = bb(body)
     for i in range(n):
-        if i not in body and sz[i] <= 64 and sl[i][0].start >= B[3] + 8: o[lab == i + 1] = 0
+        if i not in body and ((sz[i] <= 64 * k * k and sl[i][0].start >= B[3] + 8 * k) or lone(i)): o[lab == i + 1] = 0
     ys, xs = np.nonzero(o[..., 3] > 0)                                    # the cut's foot and right side follow what is left (its top-left
     if len(xs): o = o[:min(o.shape[0], ys.max() + 3), :min(o.shape[1], xs.max() + 3)]   # stays on the four-pixel grid, so xy holds)
     return o
@@ -589,6 +614,30 @@ def _cctv_no_tear(a):
     Y = 0.299 * a[..., 0] + 0.587 * a[..., 1] + 0.114 * a[..., 2]
     Y = np.clip((Y - 6) * 1.25 + 8, 0, 255); Y[1::2] *= 0.86
     return np.stack([Y * 0.86, Y * 1.0, Y * 0.84], -1)
+
+
+def _cut(pid, st, cn, sh, ln, E0, look, outdir, k=1.0):
+    """ONE PIECE ON ONE LOT, BAKED (one place for post, post_add and post_hi_pieces, HOME BASE 6 11/28, rule 495(b)): each beat's raw
+    render, the block's own shadows taken away (E0, the empty block's alpha), cut on the four-pixel grid (the same cut for both beats),
+    the act's look through medium, the specks under its foot cleaned; returns (picture names, xy)"""
+    import numpy as np
+    from PIL import Image
+    pics, xy = [], None
+    for bt in ((0, 1) if st == 'working' else (0,)):
+        L = np.asarray(Image.open(os.path.join(RAW, 'piece_%s_%s_%d_cam%d_%s_lot%d.png' % (pid, st, bt, cn, sh, ln))).convert('RGBA'))
+        al = L[..., 3] / 255.0
+        al = np.where(al > 0.95, al, np.clip(al - E0 - 0.04, 0, 1))   # the block's own shadows taken away: the piece and its shadow
+        al = np.where(al > 0.12, al, 0.0); ys, xs = np.nonzero(al > 0.12)
+        if not len(xs): continue
+        if xy is None:
+            x0 = 4 * (max(0, xs.min() - 2) // 4); y0 = 4 * (max(0, ys.min() - 2) // 4)
+            x1 = min(L.shape[1], xs.max() + 3); y1 = min(L.shape[0], ys.max() + 3); xy = [int(x0), int(y0)]
+        rgb = L[y0:y1, x0:x1, :3]; a_ = al[y0:y1, x0:x1]
+        q = medium(rgb * a_[..., None], 0, look, alpha=a_)
+        o = np.zeros(rgb.shape[:2] + (4,), np.uint8); o[..., :3] = q; o[..., 3] = np.where(a_ > 0.5, 255, (a_ > 0.12) * 150); o = _no_specks(o, k)   # HOME BASE 4 11/26; k its size
+        nm = '%s_%s_cam%d_%s_lot%d_%d.png' % (pid, st, cn, sh, ln, bt); Image.fromarray(o).save(os.path.join(OUT, outdir, nm), optimize=True)
+        pics.append(nm)
+    return pics, xy
 
 
 def post(look='act1'):
@@ -632,24 +681,9 @@ def post(look='act1'):
             ent['states'][st] = dict(size_m=S['size_m'], pics={})
             for cn in CAMS:
                 for sh in SIZES:
+                    E0 = np.asarray(Image.open(os.path.join(RAW, 'empty_cam%d_%s.png' % (cn, sh))).convert('RGBA'))[..., 3] / 255.0
                     for ln in pj['lots']:
-                        pics, xy = [], None
-                        for bt in ((0, 1) if st == 'working' else (0,)):
-                            L = np.asarray(Image.open(os.path.join(RAW, 'piece_%s_%s_%d_cam%d_%s_lot%d.png' % (pid, st, bt, cn, sh, ln))).convert('RGBA'))
-                            al = L[..., 3] / 255.0
-                            E0 = np.asarray(Image.open(os.path.join(RAW, 'empty_cam%d_%s.png' % (cn, sh))).convert('RGBA'))[..., 3] / 255.0
-                            al = np.where(al > 0.95, al, np.clip(al - E0 - 0.04, 0, 1))   # the block's own shadows taken away: the piece and its shadow
-                            al = np.where(al > 0.12, al, 0.0); ys, xs = np.nonzero(al > 0.12)
-                            if not len(xs): continue
-                            if xy is None:                                       # cut on the four-pixel grid, the same cut for both beats
-                                x0 = 4 * (max(0, xs.min() - 2) // 4); y0 = 4 * (max(0, ys.min() - 2) // 4)
-                                x1 = min(L.shape[1], xs.max() + 3); y1 = min(L.shape[0], ys.max() + 3); xy = [int(x0), int(y0)]
-                            rgb = L[y0:y1, x0:x1, :3]; a_ = al[y0:y1, x0:x1]
-                            q = medium(rgb * a_[..., None], 0, look, alpha=a_)
-                            if cn == 3: q = q   # (the dying frame is the plate's: CAM 3 dims the whole picture on its frame 1 at the screen)
-                            o = np.zeros(rgb.shape[:2] + (4,), np.uint8); o[..., :3] = q; o[..., 3] = np.where(a_ > 0.5, 255, (a_ > 0.12) * 150); o = _no_specks(o)   # HOME BASE 4 11/26
-                            nm = '%s_%s_cam%d_%s_lot%d_%d.png' % (pid, st, cn, sh, ln, bt); Image.fromarray(o).save(os.path.join(OUT, 'pieces', nm), optimize=True)
-                            pics.append(nm)
+                        pics, xy = _cut(pid, st, cn, sh, ln, E0, look, 'pieces')
                         if pics: ent['states'][st]['pics']['%d_%s_%d' % (cn, sh, ln)] = dict(pictures=pics, xy=xy)
         man['pieces'][pid] = ent
     man['gate'] = gate_numbers()
@@ -685,21 +719,7 @@ def post_add(pids, look='act1'):
                 for sh in SIZES:
                     E0 = np.asarray(Image.open(os.path.join(RAW, 'empty_cam%d_%s.png' % (cn, sh))).convert('RGBA'))[..., 3] / 255.0
                     for ln in pj['lots']:
-                        pics, xy = [], None
-                        for bt in ((0, 1) if st == 'working' else (0,)):
-                            L = np.asarray(Image.open(os.path.join(RAW, 'piece_%s_%s_%d_cam%d_%s_lot%d.png' % (pid, st, bt, cn, sh, ln))).convert('RGBA'))
-                            al = L[..., 3] / 255.0
-                            al = np.where(al > 0.95, al, np.clip(al - E0 - 0.04, 0, 1))
-                            al = np.where(al > 0.12, al, 0.0); ys, xs = np.nonzero(al > 0.12)
-                            if not len(xs): continue
-                            if xy is None:
-                                x0 = 4 * (max(0, xs.min() - 2) // 4); y0 = 4 * (max(0, ys.min() - 2) // 4)
-                                x1 = min(L.shape[1], xs.max() + 3); y1 = min(L.shape[0], ys.max() + 3); xy = [int(x0), int(y0)]
-                            rgb = L[y0:y1, x0:x1, :3]; a_ = al[y0:y1, x0:x1]
-                            q = medium(rgb * a_[..., None], 0, look, alpha=a_)
-                            o = np.zeros(rgb.shape[:2] + (4,), np.uint8); o[..., :3] = q; o[..., 3] = np.where(a_ > 0.5, 255, (a_ > 0.12) * 150); o = _no_specks(o)   # HOME BASE 4 11/26
-                            nm = '%s_%s_cam%d_%s_lot%d_%d.png' % (pid, st, cn, sh, ln, bt); Image.fromarray(o).save(os.path.join(OUT, 'pieces', nm), optimize=True)
-                            pics.append(nm)
+                        pics, xy = _cut(pid, st, cn, sh, ln, E0, look, 'pieces')
                         if pics: ent['states'][st]['pics']['%d_%s_%d' % (cn, sh, ln)] = dict(pictures=pics, xy=xy)
         man['pieces'][pid] = ent; print('  post_add', pid, {k: len(v['pics']) for k, v in ent['states'].items()}, flush=True)
     json.dump(man, open(mp, 'w'), indent=1)
@@ -824,11 +844,34 @@ def post_hi(look='act1'):
     print('  post_hi', M['hi']['sizes'], 'scale', M['hi']['scale'])
 
 
-def lens_px(cn, shape, p):
+def post_hi_pieces(pids, look='act1'):
+    """HIS BUILDINGS AT THE LOADING SCREEN'S SIZE (HOME BASE 6 11/28, rule 496(d): 'as good looking as loading screens... more pixels'):
+    the pieces rendered with BOHEMIA_HOME_HI=1 (the one camera, 432 x 768 and 768 x 432) baked by the same _cut into pieces_hi/, their
+    pictures and xy at that size in the manifest's hi.pieces (the screen draws them one to one, never scaled up)"""
+    import numpy as np
+    from PIL import Image
+    mp = os.path.join(OUT, 'manifest.json'); M = json.load(open(mp)); os.makedirs(os.path.join(OUT, 'pieces_hi'), exist_ok=True)
+    H = M.setdefault('hi', {}); P = H.setdefault('pieces', {}); H['pieces_dir'] = 'pieces_hi'
+    E0 = {sh: np.asarray(Image.open(os.path.join(RAW, 'empty_cam1_%s.png' % sh)).convert('RGBA'))[..., 3] / 255.0 for sh in HI_SIZES}
+    for pid in pids:
+        pj = json.load(open(os.path.join(RAW, 'piece_%s.json' % pid))); ent = dict(states={})
+        for st in pj['states']:
+            ent['states'][st] = dict(pics={})
+            for sh in HI_SIZES:
+                for ln in pj['lots']:
+                    pics, xy = _cut(pid, st, 1, sh, ln, E0[sh], look, 'pieces_hi', HI_SIZES['tall'][0] / float(PS1_SIZES['tall'][0]))
+                    if pics: ent['states'][st]['pics']['1_%s_%d' % (sh, ln)] = dict(pictures=pics, xy=xy)
+        P[pid] = ent; print('  post_hi_pieces', pid, {k: len(v['pics']) for k, v in ent['states'].items()}, flush=True)
+    H['note'] = ('his one camera at the loading screen\'s size (11/28, ask row 789); the pieces in hi.pieces are made at that size and drawn '
+                 'one to one (HOME BASE 6, rule 496(d)); a piece not in it is the PS1 one scaled')
+    with open(mp, 'w') as fh: json.dump(M, fh, indent=1)
+
+
+def lens_px(cn, shape, p, sizes=None):
     """a point of the block (metres) to its pixel in camera cn's picture, the way _camera and _aim shoot it, without Blender: the camera
     looks from CAMS[cn].loc at .at[shape] (track -Z, up Y), an equisolid fisheye (r = 2 f sin(theta / 2)) on a 36 mm sensor fitted to
     the picture's longer side. Measured 11/28 against the baked tap boxes (rendered by Blender): every plot within 2 to 5 px."""
-    C = CAMS[cn]; W, H = SIZES[shape]; loc = C['loc']; at = C['at'][shape]
+    C = CAMS[cn]; W, H = (sizes or SIZES)[shape]; loc = C['loc']; at = C['at'][shape]
     f = [at[i] - loc[i] for i in range(3)]; n = math.sqrt(sum(x * x for x in f)); f = [x / n for x in f]
     d = f[2]; up = [-d * f[0], -d * f[1], 1 - d * f[2]]; n = math.sqrt(sum(x * x for x in up)); up = [x / n for x in up]
     rt = [f[1] * up[2] - f[2] * up[1], f[2] * up[0] - f[0] * up[2], f[0] * up[1] - f[1] * up[0]]
@@ -837,6 +880,33 @@ def lens_px(cn, shape, p):
     th = math.acos(max(-1.0, min(1.0, cz / math.sqrt(cx * cx + cy * cy + cz * cz)))); ph = math.atan2(cy, cx)
     r = 2 * C['f'][shape] * math.sin(th / 2); k = max(W, H) / 36.0
     return [W / 2 + r * math.cos(ph) * k, H / 2 - r * math.sin(ph) * k]
+
+
+# THE WALKS HIS PEOPLE WALK (HOME BASE 6 11/28, rule 496(d): 'no one was walking around'): the block's own paths, in metres (x, y, z):
+# the yard walk inside the gate, in front of the first row, and the gate walk up the middle between the front lots (the 1 m walk at GX).
+# Only these two: nothing of his stands between them and the lens, so a walker there is never drawn over a thing nearer the camera.
+WALKS = [dict(name='yard', pts=[(2.0, 4.4, 0.0), (BW - 1.0, 4.4, 0.0)]),
+         dict(name='gate', pts=[(GX, 3.0, 0.0), (GX, 16.6, 0.0)])]
+MAN_H = 1.75   # a grown man, for the size a walker is drawn at each step
+
+
+def walks(step_m=0.5):
+    """each walk through the one camera's lens, both ways the phone is held, a point every step_m metres with the height a man standing
+    there is on the picture: walks_px[cam_shape] = [{name, m, pts: [[x, y, h], ...]}] in the PS1 size's numbers, like ground_px"""
+    M = json.load(open(os.path.join(OUT, 'manifest.json'))); out = {}
+    for sh in PS1_SIZES:
+        k = '1_%s' % sh; out[k] = []
+        for Wk in WALKS:
+            (x0, y0, z0), (x1, y1, z1) = Wk['pts']; m = math.dist((x0, y0), (x1, y1)); n = max(2, int(round(m / step_m)) + 1); pts = []
+            for i in range(n):
+                u = i / float(n - 1); q = (x0 + (x1 - x0) * u, y0 + (y1 - y0) * u, z0 + (z1 - z0) * u)
+                a = lens_px(1, sh, q, PS1_SIZES); b = lens_px(1, sh, (q[0], q[1], q[2] + MAN_H), PS1_SIZES)
+                pts.append([round(a[0], 1), round(a[1], 1), round(math.dist(a, b), 1)])
+            out[k].append(dict(name=Wk['name'], m=round(m, 1), pts=pts))
+    M['walks_px'] = out; M['walks_note'] = ('the walks his people walk (HOME BASE 6 11/28): the yard walk and the gate walk through the one '
+                                            'camera, a point every %.1f m: [x, y, height of a man there] (tools/bohemia_home_settlement_pipeline_11_3_26.py walks)' % step_m)
+    with open(os.path.join(OUT, 'manifest.json'), 'w') as fh: json.dump(M, fh, indent=1)
+    print('  walks', ', '.join('%s %s' % (k, [(w['name'], len(w['pts']), w['pts'][0], w['pts'][-1]) for w in v]) for k, v in sorted(out.items())))
 
 
 def ground(per_edge=4):
@@ -875,7 +945,9 @@ if __name__ == '__main__':
     elif a[0] == 'near': near(); sys.stdout.flush(); os._exit(0)
     elif a[0] == 'post': post(a[1] if len(a) > 1 else 'act1')
     elif a[0] == 'post_add': post_add(a[1:])   # HOME BASE 2 11/21: new pieces only, merged
+    elif a[0] == 'post_hi_pieces': post_hi_pieces(a[1:] or [k for k in PIECES])   # HOME BASE 6 11/28 (rule 496(d)): his buildings at the loading screen's size
     elif a[0] == 'card': card()
     elif a[0] == 'specks': specks()   # HOME BASE 4 11/26: the pieces already made, cleaned
     elif a[0] == 'ground': ground()
+    elif a[0] == 'walks': walks()   # HOME BASE 6 11/28 (rule 496(d)): the walks his people walk, through the lens
     elif a[0] == 'post_hi': post_hi()   # 11/28 (ask row 789): the loading screen's pixels, after the BOHEMIA_HOME_HI=1 renders   # 11/28 (Paolo: 'the plots aren't even on the correct part of the land'): each plot's ground, through the lens

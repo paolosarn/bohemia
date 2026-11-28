@@ -2631,6 +2631,11 @@ var HF_CAM = 1;
    the PS1 size, tools/bohemia_home_settlement_pipeline_11_3_26.py BOHEMIA_HOME_HI=1, post_hi); the footage is painted at that size, the
    plots and people at its own pixels, the pieces (still at the PS1 size) scaled into it; taps, plots and slots keep the PS1 size's numbers */
 function hfHi(){ var H = HF.M && HF.M.hi; return H && +H.cam === HF.cam && H.scale > 1 ? H : null; }
+/* HIS BUILDINGS AT THE LOADING SCREEN'S SIZE (HOME BASE 6 11/28, rule 496(d)): a piece made at that size (manifest hi.pieces, the pipeline's
+   post_hi_pieces) is drawn one to one; one not made yet is the PS1 picture scaled, as before. k: its pixels to one PS1 unit */
+function hfPieceAt(pid, st, key){ var HI = hfHi(), Q = HI && HI.pieces && HI.pieces[pid], E = Q && Q.states[st] && Q.states[st].pics[key];
+  if(E) return { E: E, dir: (HI.pieces_dir || 'pieces_hi') + '/', k: HI.scale };
+  var D = HF.M.pieces[pid], E0 = D && D.states[st] && D.states[st].pics[key]; return E0 ? { E: E0, dir: 'pieces/', k: 1 } : null; }
 /* a painted plate or sign (a 3 by 5 letter) at a whole number of the plate's pixels, so no letter breaks at 2.4 (11/28) */
 function hfBlit(g, c, x, y){ var K = HF.srcK || 1; if(K === 1){ g.drawImage(c, x, y); return; } var ks = Math.max(1, Math.round(K)); g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.imageSmoothingEnabled = false;
   g.drawImage(c, Math.round(x * K + (c.width * (K - ks)) / 2), Math.round(y * K + c.height * (K - ks)), c.width * ks, c.height * ks); g.restore(); }
@@ -2643,7 +2648,7 @@ function hfPolyGap(P, x, y){ var d = Infinity; for(var i = 0, j = P.length - 1; 
 var HFA = typeof WeakMap === 'function' ? new WeakMap() : null;
 function hfDrawnAt(n, x, y){ var r = HF.picRect && HF.picRect[n]; if(!r || x < r[0] || x >= r[2] || y < r[1] || y >= r[3]) return false; var im = HF.picIm && HF.picIm[n]; if(!im || !HFA) return true;
   var A = HFA.get(im); if(!A){ try{ var c = document.createElement('canvas'); c.width = im.naturalWidth; c.height = im.naturalHeight; var x2 = c.getContext('2d'); x2.drawImage(im, 0, 0); A = { w: c.width, h: c.height, d: x2.getImageData(0, 0, c.width, c.height).data }; }catch(e){ A = { all: true }; } HFA.set(im, A); }
-  if(A.all) return true; var ix = Math.floor(x - r[0]), iy = Math.floor(y - r[1]);
+  if(A.all) return true; var pk = (HF.picK && HF.picK[n]) || 1, ix = Math.floor((x - r[0]) * pk), iy = Math.floor((y - r[1]) * pk);   /* a piece made at the plate's size has pk of its pixels to a unit */
   for(var dy = -1; dy <= 1; dy++) for(var dx = -1; dx <= 1; dx++){ var qx = ix + dx, qy = iy + dy; if(qx >= 0 && qy >= 0 && qx < A.w && qy < A.h && A.d[(qy * A.w + qx) * 4 + 3] > 40) return true; } return false; }
 /* he can put up one more thing now (a lot of the place's open ground is free; four open at planting, four more each time they all stand) */
 function homeCanBuild(){ try{ return !!buildFreeLot(); }catch(e){ return false; } }
@@ -2690,6 +2695,28 @@ function homeFeedPlots(g, now, DRAWN){ var G = homeFeedGround(); DRAWN.plots = [
     var im = hfPlotLine(n, P, pick, open || pick || lit); g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = Math.min(1, a); g.drawImage(im.c, im.x, im.y); g.restore();   /* the line and its stakes, made once (480(c): nothing redrawn pixel by pixel each frame) */
     DRAWN.plots.push(+n); }
   DRAWN.open = open; }
+/* HIS PEOPLE WALK ROUND HIS PLACE (HOME BASE 6 11/28, rule 496(d), Paolo: 'no one was walking around'): people of his place walk its two
+   walks on the footage (the manifest's walks_px, through the lens: the yard walk inside the gate, the gate walk up the middle), out, a
+   stop at the end facing the lots (a work clip when the sheet has one), back, a stop, round again, at a man's walk (1.3 m a second) on
+   the footage's own six frames a second. Their looks are the place's own walkers (busyPool, the town's choice: never one of the people
+   who stand there); nobody can tap them (rule 131: whoever matters stands still). Two, and one more for every two who live there, five
+   at most. Read hook window.__HOME_WALKERS (where each is this frame). */
+var HW = { key: null, list: [] }, HW_MPS = 1.3;
+function homeFeedWalkers(now){
+  var M = HF.M, sh = HF.fit && HF.fit.sh, L = M && M.walks_px && M.walks_px[HF.cam + '_' + sh], B = window.BohemiaRigBodies;
+  if(!L || !L.length || !B || !B.walk || window.__HOME_WALKERS_OFF) return [];
+  var res = ((S.home && S.home.residents) || []).length, n = Math.min(5, 2 + Math.floor(res / 2)), W0 = HF.fit.cw, H0 = HF.fit.ch, key = sh + '|' + n + '|' + (VAR && VAR.folkKey);
+  if(HW.key !== key){ var pool = []; try{ pool = busyPool(); }catch(e){} var R = rng(seedOf(((S.place && S.place.name) || 'home') + ':walks')), out = [];
+    for(var i = 0; i < n && i < pool.length; i++){ var li = i % 3 === 2 ? 1 : 0, ln = L[Math.min(li, L.length - 1)], P = ln.pts, vis = [];
+      P.forEach(function(p, j){ if(p[0] > 6 && p[0] < W0 - 6 && p[1] - p[2] > 4 && p[1] < H0 - 4) vis.push(j); }); if(vis.length < 6) continue;   /* the stretch of it the lens sees */
+      var lo = vis[0], hi = vis[vis.length - 1], span = hi - lo, a = lo + Math.floor(R() * span * .3), b = hi - Math.floor(R() * span * .3); if(b - a < 6){ a = lo; b = hi; }
+      out.push({ i: i, look: pool[i], lane: li, a: a, b: b, stop: (3 + Math.floor(R() * 4)) * 500, ph: R(), step: (ln.m / (P.length - 1)) }); }
+    HW.key = key; HW.list = out; }
+  return HW.list.map(function(w){ var P = L[Math.min(w.lane, L.length - 1)].pts, v = HW_MPS / w.step / 1000, D = (w.b - w.a) / v, T = 2 * D + 2 * w.stop, t = ((now + w.ph * T) % T + T) % T, u, walking = null, working = null, dir = 1;
+    if(t < D){ u = w.a + v * t; walking = t; } else if(t < D + w.stop){ u = w.b; working = t - D; } else if(t < 2 * D + w.stop){ u = w.b - v * (t - D - w.stop); walking = t - D - w.stop; dir = -1; } else { u = w.a; working = t - 2 * D - w.stop; }
+    var j = Math.max(0, Math.min(P.length - 2, Math.floor(u))), f = u - j, p0 = P[j], p1 = P[j + 1], x = p0[0] + (p1[0] - p0[0]) * f, y = p0[1] + (p1[1] - p0[1]) * f, h = p0[2] + (p1[2] - p0[2]) * f;
+    var face = 'N'; if(walking != null){ var dx = (p1[0] - p0[0]) * dir, dy = (p1[1] - p0[1]) * dir, ang = Math.atan2(dy, dx) * 180 / Math.PI; face = ['E', 'SE', 'S', 'SW', 'W', 'NW', 'N', 'NE'][((Math.round(ang / 45) % 8) + 8) % 8]; }
+    return { walker: w, look: w.look, x: x, y: y, h: h, face: face, walking: walking, working: working }; }); }
 function homeFeedPaint(now, fr){
   var M = HF.M, f = HF.fit, cn = HF.cam, sh = f.sh, HI = hfHi(), K = HI ? HI.scale : 1, plate = hfImg(HF_BASE + (HI ? HI.plates + '/block_cam' : 'plates/block_cam') + cn + '_' + sh + '_' + fr + '.png');
   if(!HF.src){ HF.src = document.createElement('canvas'); HF.sx = HF.src.getContext('2d'); }
@@ -2702,12 +2729,14 @@ function homeFeedPaint(now, fr){
   var DRAWN = { pieces: {}, people: {}, feet: [], pile: 0, cam: cn, sh: sh }; HF.drawn = DRAWN; HF.picRect = {};   /* __ONCE_AND_IN_THE_GROUND__ (HOME BASE 3, rule 479): what this frame drew, counted */
   homeFeedPlots(g, now, DRAWN);   /* ONE CAMERA, AND THE PLOTS ON THE LAND (11/28): painted on the ground, under whatever stands */
   (M.order[cn] || []).forEach(function(n){ var t = HF.slots[n]; if(!t) return; DRAWN.pieces[t.key] = (DRAWN.pieces[t.key] | 0) + 1;
-    if(t.pid){ var D = M.pieces[t.pid], st = t.done === false ? 'built' : (D.states.working && homeFeedWorks(t, now) ? 'working' : 'built'), E = D.states[st] && D.states[st].pics[cn + '_' + sh + '_' + n]; if(!E) return;   /* __IT_WORKS_WHEN_HE_WORKS_IT__ */
+    if(t.pid){ var D = M.pieces[t.pid], st = t.done === false ? 'built' : (D.states.working && homeFeedWorks(t, now) ? 'working' : 'built'), A = hfPieceAt(t.pid, st, cn + '_' + sh + '_' + n), E = A && A.E; if(!E) return;   /* __IT_WORKS_WHEN_HE_WORKS_IT__ */
       DRAWN.states = DRAWN.states || {}; DRAWN.states[t.key] = st + (D.states.working ? '' : '!');
-      var im = hfImg(HF_BASE + 'pieces/' + E.pictures[fr % E.pictures.length]); if(!hfReady(im)){ late = true; return; }
+      var im = hfImg(HF_BASE + A.dir + E.pictures[fr % E.pictures.length]); if(!hfReady(im)){ late = true; return; }
       var pnt = homeLookPaint(t), dim = pnt ? hfPainted(im, pnt) : im; if(pnt){ DRAWN.painted = DRAWN.painted || {}; DRAWN.painted[t.key] = pnt.id; }   /* __HIS_PLACE_HIS_WAY__: his paint, as his night camera reads it */
-      g.globalAlpha = t.done === false ? .72 : 1; g.drawImage(dim, E.xy[0], E.xy[1]); g.globalAlpha = 1;   /* going up tonight: lighter than standing, inside its tape (11/28: at .45 on a night picture he could not see it took) */
-      HF.picRect[n] = [E.xy[0], E.xy[1], E.xy[0] + im.naturalWidth, E.xy[1] + im.naturalHeight]; (HF.picIm = HF.picIm || {})[n] = im; }
+      g.save(); if(A.k !== 1) g.setTransform(1, 0, 0, 1, 0, 0);   /* made at the plate's size: one to one (HOME BASE 6, rule 496(d)) */
+      DRAWN.sizes = DRAWN.sizes || {}; DRAWN.sizes[t.key] = A.k !== 1 ? 'hi' : 'ps1';   /* which picture each thing of his was drawn from */
+      g.globalAlpha = t.done === false ? .72 : 1; g.drawImage(dim, E.xy[0], E.xy[1]); g.restore();   /* going up tonight: lighter than standing, inside its tape (11/28: at .45 on a night picture he could not see it took) */
+      HF.picRect[n] = [E.xy[0] / A.k, E.xy[1] / A.k, (E.xy[0] + im.naturalWidth) / A.k, (E.xy[1] + im.naturalHeight) / A.k]; (HF.picIm = HF.picIm || {})[n] = im; (HF.picK = HF.picK || {})[n] = A.k; }
     else if(t.pic && T[n]){ var pim = hfImg(t.pic); if(!hfReady(pim)){ late = true; return; } var b = T[n];
       /* __WHAT_HE_HAS_SITS_IN_THE_GROUND__ (HOME BASE 4 11/27, rule 479(a): 'they look like they're floating on top of the map'): a boss's
          thing with no piece of its own was its icon blown up to 70 percent of the lot, a hook as tall as a house, upright to the lens, no
@@ -2721,7 +2750,14 @@ function homeFeedPaint(now, fr){
     if(t.kind === 'place' && t.id === 'grinder' && T[n]) homeFeedPile(g, T[n], DRAWN);
     if(T[n]) try{ homeFeedSign(g, t, T[n], DRAWN); }catch(e){} });   /* __HIS_PLACE_HIS_WAY__: his sign at its foot, under whatever stands nearer the lens */
   try{ homeFeedGate(g, T, DRAWN); }catch(e){}   /* __HIS_PLACE_HIS_WAY__: his place's name on a plate at its gate */
-  var B = window.BohemiaRigBodies; if(B && B.standing) P.slice().sort(function(a, b){ return a.y - b.y; }).forEach(function(q){
+  var B = window.BohemiaRigBodies, WK = []; try{ WK = homeFeedWalkers(now); }catch(e){ WK = []; } DRAWN.walkers = [];
+  if(B && B.standing) P.concat(WK).sort(function(a, b){ return a.y - b.y; }).forEach(function(q){
+    if(q.walker){ var e = B.walk(q.look); if(!e){ late = true; return; } var m = e.meta, row = Math.max(0, m.dirs.indexOf(q.face)), zw = q.h / (B.FIG_H || 108),   /* one of his place's walkers (HOME BASE 6) */
+        col = q.walking != null ? m.walk[Math.floor(q.walking / (1000 / m.walk.length)) % m.walk.length] : (m.work && m.work.length) ? m.work[Math.floor(q.working / (500 / 3)) % m.work.length] : m.still;
+      var zk = Math.round(zw * K * 40) / 40, gw = hfLit(e.im, col * m.w, row * m.h, m.w, m.h, zk);   /* the size in fortieths: a walker coming nearer is a handful of sizes, made once each */
+      g.save(); g.fillStyle = 'rgba(0,0,0,.5)'; g.beginPath(); g.ellipse(Math.round(q.x), Math.round(q.y + q.h * .02), Math.max(2, q.h * .2), Math.max(1, q.h * .06), 0, 0, 7); g.fill(); g.restore();
+      if(gw) hfPerson(g, gw, Math.round((q.x - m.mid * zw) * K), Math.round((q.y - m.foot * zw) * K));
+      DRAWN.walkers.push({ look: q.look, x: Math.round(q.x), y: Math.round(q.y), h: +q.h.toFixed(1), face: q.face, walking: q.walking != null, lane: q.walker.lane }); return; }
     /* __THE_CAMERAS_ON_PATROL__ (HOME BASE 4 11/26, rule 482): his people read on the footage: each one moves (ANIMATION's idles, and
        a man at his building at his work, the town's own activity cells), faces what he works at, and is lit the way a person is in
        infrared night footage, paler than the ground, with a dark edge, so a figure ten pixels tall is a man and not a smudge */
@@ -2740,6 +2776,7 @@ function homeFeedPaint(now, fr){
     homeFeedCart(g, q, 'back'); if(gi) hfPerson(g, gi, gx, gy); homeFeedCart(g, q, 'front'); });   /* the person at the plate's own pixels (11/28) */   /* STAFF 2: his cart by him */
   if(M.near){ var nr = hfImg(HF_BASE + (HI ? HI.near + '/cam' : 'near/cam') + cn + '_' + sh + '_' + fr + '.png'); if(hfReady(nr)){ g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(nr, 0, 0); g.restore(); } else late = true; }
   if(late) HF.dirty = true;   /* a picture still on its way: painted again next frame, not in a sixth of a second */
+  window.__HOME_WALKERS = DRAWN.walkers;
   return true; }
 /* THE NEXT CAMERA IS READY BEFORE THE CUT (rule 480(c), ask row 729: on a phone slowed four times CAM 2 froze one frame 1,033 ms, a task
    955 ms, and the first cut sideways here 2,367 ms): every camera's plates, lens layers and his pieces for the way the phone is held are
@@ -2747,7 +2784,7 @@ function homeFeedPaint(now, fr){
 function homeFeedWarm(){ if(!HF.on || !HF.M || !HF.fit) return; var M = HF.M, sh = HF.fit.sh, key = sh + '|' + Object.keys(HF.slots).map(function(n){ return n + ':' + (HF.slots[n].pid || ''); }).join(','); if(HF.warmKey === key) return; HF.warmKey = key;
   var U = [], cams = [HF_CAM];   /* ONE CAMERA (11/28): only its pictures are ever drawn */
   var HI = hfHi(); cams.forEach(function(cn){ for(var f = 0; f < 3; f++){ U.push(HF_BASE + (HI ? HI.plates + '/block_cam' : 'plates/block_cam') + cn + '_' + sh + '_' + f + '.png'); if(M.near) U.push(HF_BASE + (HI ? HI.near + '/cam' : 'near/cam') + cn + '_' + sh + '_' + f + '.png'); }
-    for(var n in HF.slots){ var t = HF.slots[n]; if(!t.pid) continue; var D = M.pieces[t.pid]; ['built', 'working'].forEach(function(st){ var E = D.states[st] && D.states[st].pics[cn + '_' + sh + '_' + n]; if(E) E.pictures.forEach(function(pn){ U.push(HF_BASE + 'pieces/' + pn); }); }); } });
+    for(var n in HF.slots){ var t = HF.slots[n]; if(!t.pid) continue; ['built', 'working'].forEach(function(st){ var A = hfPieceAt(t.pid, st, cn + '_' + sh + '_' + n), E = A && A.E; if(E) E.pictures.forEach(function(pn){ U.push(HF_BASE + A.dir + pn); }); }); } });
   var q = U.filter(function(u, i){ return U.indexOf(u) === i && !(HF.IM[u] && HF.IM[u].__warm); }), idle = window.requestIdleCallback || function(f){ return setTimeout(function(){ f({ timeRemaining: function(){ return 8; } }); }, 60); };
   HF.warmLeft = q.length;
   var step = function(dl){ var k = 0; while(q.length && k < 3 && (!dl || dl.timeRemaining() > 4)){ var u = q.shift(), im = hfImg(u); im.__warm = 1; k++; HF.warmLeft = q.length; try{ if(im.decode) im.decode().catch(function(){}); }catch(e){} } if(q.length && HF.on) idle(step, { timeout: 400 }); };
@@ -3991,12 +4028,15 @@ function busyCount(){
   if(view.night) n = Math.ceil(n/2);
   return S.place && S.place.tier === 'home' ? n : Math.max(n, view.night ? BUSY_FLOOR.night : BUSY_FLOOR.day);
 }
+/* the place's own walkers: its hand after the keepers and the crowd (so nobody is on the screen twice), only looks with a walk sheet;
+   one place for the town's walkers and his place's (HOME BASE 6 11/28, rule 495(b)) */
+function busyPool(){ var B = window.BohemiaRigBodies; return dealt().slice(ORDER.length + (CROWD_BASE.town || 5) + 7).filter(function(l){ return B.canWalk(l); }); }
 function busyList(){
   var B = window.BohemiaRigBodies; if(!VAR || !B || !B.canWalk || S.camp) return [];
   var folk0 = folkList(), key = S.place.name + ':' + S.place.tier + ':' + view.night + ':' + (S.traits||[]).map(function(t){ return t.id; }).join(',') + ':' + VAR.folkKey;   /* __YOUR_CREW_LIVES_IN_THE_TOWN__: the crew's walkers with the folk */
   if(VAR.busyKey === key) return VAR.busy;
-  var lanes = busyLanes(), hand = dealt(), folk = folkList(), R = rng(seedOf(S.place.name + ':busy')), out = [], onLane = {};
-  var pool = hand.slice(ORDER.length + (CROWD_BASE.town || 5) + 7).filter(function(l){ return B.canWalk(l); }), n = busyCount();
+  var lanes = busyLanes(), folk = folkList(), R = rng(seedOf(S.place.name + ':busy')), out = [], onLane = {};
+  var pool = busyPool(), n = busyCount();
   /* a stop is never on somebody's spot: a man working at a door does not stand on its keeper */
   var clear = function(x, y){ return folk.every(function(p){ return Math.abs(p.x - x) > 70 || Math.abs(p.y - y) > personH()*.6; }); };
   /* a lane's round: its two stops (where a man works), the same for everybody on it, so men on one lane keep their

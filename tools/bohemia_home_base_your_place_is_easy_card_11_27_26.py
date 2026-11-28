@@ -4,7 +4,7 @@
 import sys, json, os, subprocess
 from PIL import Image, ImageDraw, ImageFont
 a = json.loads(sys.argv[1])
-S, SPEED, FPS = 960, 1.5, 12
+S, SPEED, FPS = 960, float(a.get('speed', 1.5)), 12   # a card can ask for real time (HOME BASE 6 11/28: people walking)
 try: fnt = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf', 28)
 except Exception: fnt = ImageFont.load_default()
 seq = os.path.join(a['tmp'], 'seq'); os.makedirs(seq, exist_ok=True)
@@ -21,7 +21,7 @@ for fp in a['films']:
         sc = min((S - 8) / W, (S - 44) / H); im = im.resize((round(W * sc), round(H * sc)), Image.LANCZOS)
         C = Image.new('RGB', (S, S), (18, 14, 10)); ox, oy = (S - im.width) // 2, 40 + (S - 40 - im.height) // 2
         C.paste(im, (ox, oy)); d = ImageDraw.Draw(C)
-        d.text((10, 8), ('SIDEWAYS' if side else 'UPRIGHT') + ': YOUR PLACE, A NEW GAME, REAL TAPS', font=fnt, fill=(226, 196, 120))
+        d.text((10, 8), ('SIDEWAYS' if side else 'UPRIGHT') + ': ' + a.get('title', 'YOUR PLACE, A NEW GAME, REAL TAPS'), font=fnt, fill=(226, 196, 120))   # HOME BASE 6 11/28: a card's own title
         for tp in taps:
             if 0 <= t - tp['t'] <= 500:
                 x, y = ox + tp['x'] * sc, oy + tp['y'] * sc; r = 16 + (t - tp['t']) / 500 * 14

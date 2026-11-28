@@ -10463,6 +10463,12 @@ GATES = [
      "(bases, seats, the painter's key), the map names it his, the glass offers no planting, the save; D6 the night bills it, a let-go man lives there, planted: the hook taken out is caught; "
      "D7 THE POT's prize stands there and pays back; D8 his place's BUILD opens the desk (the plan, A NIGHT, LIVING HERE, NAME IT, 44 px presses on the glass), the name "
      "typed there is the map's. About 9 min", True),
+    ('HIS PLACE, SHARP AND WALKING', ['node', 'gates/his_place_sharp_and_walking_gate.js'],
+     "HOME BASE 6 gate, 11/28, VAMILY rule 496(d), ask row 789 (PAOLO 11/28: 'as good looking as loading screens... no one was walking around... more pixels'): "
+     "DATA S1 every piece, state and plot of the one camera made at the loading screen's size (manifest hi.pieces, pieces_hi/), each where the PS1 one stood, P0 planted; "
+     "S2 more shades than the PS1 pictures, P1 planted; S3 the walks through the lens (walks_px). ON THE DEMO upright and sideways, his place with his four buildings: "
+     "D1 each drawn from its picture at that size, one to one; D2 his people walk their walks (moving, on the walk, never one who stands); D3 who can be tapped "
+     "stands still (rule 131); P2 planted: the walkers off read red. About 2 minutes a way; --data a second", True),
     ('YOUR PLACE IS EASY', ['node', 'gates/your_place_is_easy_gate.js'],
      "HOME BASE 6 gate, 11/27, VAMILY rule 492(a)(c), plan C and B (PAOLO 11/27: 'the settlement stuff on my phone was so freaking confusing... I thought it'd be "
      "more intuitive and easy to navigate'; 'build the easy shit man'): ENGINE E1 every moment its one step (engine/bohemia_home.js step: day 1 nothing, the offer, "
