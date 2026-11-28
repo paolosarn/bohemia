@@ -1,6 +1,6 @@
 # CHARACTER (05) -- the lane's own handoff block (newest first)
 
-CHARACTER FOUR (character-four-01gkdyuu, the routine 'CHARACTER 4: the next looks' 11/28 19:26): 11/28 (av) LATEST -- *** SHIPPED BUILD 11/28u THE BRIGAND IS ONE MAN (STAFF's routed row). ***
+CHARACTER FOUR (character-four-01gkdyuu, the routine 'CHARACTER 4: the next looks' 11/28 19:26): 11/28 (av) LATEST -- *** HANDOFF READY: the session's working memory is near its end. SHIPPED BUILD 11/28u THE BRIGAND IS ONE MAN (STAFF's routed row); a fresh CHARACTER opens on this block's NEXT. ***
 TAB: VOTE (character4-the-brigand-redressed-11-28); RUN (his place, a fight, the map). Record: records/BOHEMIA_CHARACTER_FOUR_THE_BRIGAND_IS_ONE_MAN_11_28_26.md.
 WHAT: person_town_43's still wore a grass wrap coat (the outfit's 10/23 swap; rule 159 refused grass from 10/24), his fight sheet grey: one id, three looks.
 Re-dressed at the source (his roll: a BONE SHOULDER SHIRT under the ASH WRAP COAT, layers that read apart) and re-made through every set by each owner's
