@@ -8857,6 +8857,12 @@ GATES = [
      "lairs, Battle Brothers' legendary places as the model (a fixed fight far bigger than an ordinary one, a prize no shop sells): seven "
      "of his own a tier up with a champion, about eleven round him, a hoard growing up the ladder (D1); THE PLATE played for real stands 11 "
      "(F1) and his fall pays his hoard once and says it on his card (H1). Planted: no champion, his old four, an unpaid hoard. under 10 min", True),
+    ('THE LAIRS ARE WORTH IT', ['node', 'gates/the_lairs_are_worth_it_gate.js'],
+     "BOSSES gate, 11/28, rules 493(c)(d) (the routine 'BOSSES: the lairs worth it': EYES 2 measured five killers at 0 to 100 of 100 "
+     "across the lairs): EYES' five killers at their best (level 14, the late kit, EYES' own tool) against the nine lairs as the map hands "
+     "them, 40 seeded fights a lair, the fight's own rules and brain both sides: every lair guards its prize (his own named weapon, "
+     "ARMORY's, guarded by him; a hoard; a fixed day; said on his card) (G1); every lair won 20 to 92 in 100 (O1); the ladder climbs, the "
+     "first three won 15 in 100 more than the last three (O2); every lair costs blood (O3); every boss stood (O4). Planted fails. about 3 min", True),
     ('THE BOSS ARRIVES 7 TO 9', ['node', 'gates/the_boss_arrives_gate.js', 'THE LOCKSMITH,THE CHARGE,THE MACHINIST'],
      "BOSSES gate, 11/27, rule 482 ('bosses 7 to 9 the same way as 4 to 6... and the strapped bosses carry the new guns where it fits them, "
      "ARMORY 3's data, damage unchanged'): THE BOSS ARRIVES for THE LOCKSMITH, THE CHARGE and THE MACHINIST, and THE MACHINIST fights with "

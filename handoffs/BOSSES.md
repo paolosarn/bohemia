@@ -1,5 +1,17 @@
 # BOSSES (written only by the BOSSES lane)
 
+## BOSSES, 11/28/26: THE LAIRS WORTH IT: THE NINE EVENED FOR FIVE KILLERS, EACH GUARDS ITS PRIZE, HIS CARD SAYS IT (the routine 'BOSSES: the lairs worth it'; ask row 785), BUILD 11/28zc
+Record: records/BOHEMIA_BOSSES_THE_LAIRS_WORTH_IT_11_28_26.md. Gates: THE LAIRS ARE WORTH IT (new, 10/0, about 3 min), THE HARD PLACES (8/0).
+- tools/bohemia_bosses_lair_odds.js (new): the lairs as the map hands them on four cores, EYES' company (its --company-out), trial files
+  with 'variant' rows. Use it before touching any lair; 40 fights a lair is about 7 in 100 either way.
+- records/target/bb/boss_act_one.json: every lair's guards set by measurement (four to seven), lair.days 60 (slices/bohemia_bosses.js
+  dress() hands it), lair.guards_card; THE BARBER blood 2.8, THE INK 1.3; THE BARBER, THE INK, THE WARD hold new named prizes.
+- ARMORY's spec + tool + icons: three named prizes (The Barber's Razor, The Ink Needle, The Ward's Knife). FOR ARMORY: its tool's write
+  rewrites weapon_shapes.json from armory.json fire_shapes and drops the 'aim' lines on Traverse and Fire Rocket (put back here).
+- FOR EYES: tools/bohemia_eyes_five_killers.js --bosses dresses lairs by the company's day; the lair has its own now (lair.days).
+- NEXT (the routine's second half): bosses 19 and up toward the 60, act two's ladder from records/BOHEMIA_THE_BOSS_LADDER_v7_8_7_26.md,
+  Battle Brothers first, one boss a build the way 1 to 18 were made; A MAN WHO JOINS still HIRES'.
+
 ## BOSSES, 11/27/26: RULE 493(c), THE HARD PLACES: BOSSES 10 TO 18 GUARD LAIRS SIZED FOR FIVE KILLERS, AND A HOARD (the routine 'BOSSES: hard places for a strong crew'; ask row 774), BUILD 11/27zu
 Record (Battle Brothers' legendary places cited from the library): records/BOHEMIA_BOSSES_THE_HARD_PLACES_11_27_26.md. Gate: THE HARD PLACES
 (gates/the_hard_places_gate.js, registered, foreground, under 10 min) 6/0. VOTE bosses-the-hard-places-11-27.

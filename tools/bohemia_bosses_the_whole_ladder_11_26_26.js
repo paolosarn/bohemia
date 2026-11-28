@@ -167,7 +167,10 @@ const say = (s) => console.log(s);
     R.card = meet;
     if (row.meet) { R.fight = metAlready ? 'met, never fought (no card asked for one)' : (meet ? 'A FIGHT CARD for a boss you meet' : 'not met'); lv = await NOW(); }
     else if (meet) {
-      await page.waitForTimeout(1200); await snap(n, 'c_his_card'); a = await NOW(); await tapEl(await fr.$('#meetcard button[data-meet="go"]'));
+      await page.waitForTimeout(1200); await snap(n, 'c_his_card');
+      R.meetText = await fr.evaluate(() => { const c = document.getElementById('meetcard'); return c ? c.innerText.replace(/\s+/g, ' ').slice(0, 600) : null; }).catch(e => String(e));
+      R.meetGuards = await fr.evaluate(() => { const c = document.querySelector('#meetcard .mcguards'); return c ? c.textContent : null; }).catch(() => null);
+      a = await NOW(); await tapEl(await fr.$('#meetcard button[data-meet="go"]'));
       let ff = null; for (let i = 0; i < 240 && !ff; i++) { await page.waitForTimeout(500); const h = await page.$('#fightFrame');
         if (h) { const x = await h.contentFrame(); if (x && await x.evaluate(() => typeof FIGHT !== 'undefined' && !!FIGHT.S && !!FIGHT.S.board && FIGHT.S.units.length > 0).catch(() => false)) ff = x; } }
       R.board = !!ff; let res = null;

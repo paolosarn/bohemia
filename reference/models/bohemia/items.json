@@ -393,6 +393,7 @@
     "shamshir",
     "noble_sword",
     "fencing_sword",
+    "named_ward_knife",
     "champ_sword_1"
    ],
    "sha1": "8be37a7f02b4defde45d768d58af98510e2954bb",
@@ -488,6 +489,7 @@
     "fighting_spear",
     "warfork",
     "spetum",
+    "named_ink_needle",
     "champ_spear_1",
     "champ_spear_2"
    ],
@@ -540,6 +542,7 @@
     "battle_whip",
     "named_tooth_lancet",
     "named_kennel_leash",
+    "named_barber_razor",
     "champ_cleaver_1"
    ],
    "sha1": "0ecdb078255b28eb592e375b2729da42732075ae",

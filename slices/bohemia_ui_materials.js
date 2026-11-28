@@ -526,7 +526,9 @@
     'switched pistol', 'box smg', 'pipe smg', 'printed carbine', 'ranch ar', 'guard carbine', 'kalash', 'belt-fed saw', 'pipe shotgun', 'auto shotgun',
     'rocket launcher', 'throwaway rocket', 'charge drone', 'scout drone', 'night-sight ar', 'thermal hunting rifle', 'double shotgun',
     /* ARMORY 3 round three (rule 493(c)): the named prizes, each the boss's own, each its own look */
-    "the locksmith's ring", "the machinist's pipe", 'the press mallet', "the tooth's lancet", 'the ground-glass rifle', 'the valve key', 'the last hammer', 'the kennel leash'];
+    "the locksmith's ring", "the machinist's pipe", 'the press mallet', "the tooth's lancet", 'the ground-glass rifle', 'the valve key', 'the last hammer', 'the kennel leash',
+    /* BOSSES 11/28 (rule 493(c)): the three lairs that guarded no prize now do, each the boss's own (ARMORY's spec, its tool) */
+    "the barber's razor", 'the ink needle', "the ward's knife"];
   function objOf(item) {
     var n = String(item.name || '').toLowerCase();
     for (var i = OBJECTS.length - 1; i >= 0; i--) if (n.indexOf(OBJECTS[i]) >= 0) {
@@ -643,6 +645,10 @@
       case 'the ground-glass rifle': line(1, 19, 6, 15, 'black', 3); line(6, 15, 15, 9, 'black', 3); line(15, 9, 20 + L, 6, 'dsteel', 1); line(10, 13, 11, 18, 'black', 2); line(7, 9, 14, 5, 'black', 3); ell(15, 4.5, 1.8, 1.8, 'glass'); put(15, 4, 'flame'); rect(9, 7, 2, 1, 'brass'); break;
       case 'the valve key': line(4, 18, 17, 5, 'steel', 2); line(4, 5, 17, 18, 'steel', 2); rect(3, 3, 3, 3, 'brass'); rect(16, 3, 3, 3, 'brass'); rect(3, 16, 3, 3, 'brass'); rect(16, 16, 3, 3, 'brass'); put(10, 11, 'dsteel'); put(11, 11, 'dsteel'); break;
       case 'the last hammer': line(5, 20, 12, 9, 'leather', 2); rect(5, 18, 2, 2, 'brass'); rect(8, 4, 10, 4, 'dsteel'); rect(18, 3, 2, 6, 'white'); line(7, 5, 5, 3, 'dsteel', 2); rect(11, 8, 2, 1, 'brass'); break;
+      /* BOSSES 11/28: the three lairs' prizes, the same hand and the same brass */
+      case "the barber's razor": line(3, 19, 9, 13, 'black', 2); put(4, 18, 'white'); rect(9, 11, 2, 2, 'brass'); line(11, 11, 19, 3, 'white', 2); line(12, 12, 19, 5, 'steel', 1); put(19, 2, 'red'); break;
+      case 'the ink needle': line(2, 20, 14, 8, 'wood', 2); put(5, 17, 'white'); put(6, 16, 'white'); rect(13, 6, 3, 3, 'dsteel'); put(14, 7, 'brass'); line(16, 5, 20, 1, 'steel', 1); put(20, 1, 'black'); put(12, 9, 'brass'); break;
+      case "the ward's knife": line(3, 19, 8, 14, 'black', 2); rect(8, 13, 2, 2, 'brass'); line(10, 12, 18, 4, 'white', 2); line(10, 13, 18, 6, 'steel', 1); put(19, 3, 'white'); put(17, 7, 'red'); break;
       case 'the kennel leash': ell(5, 17, 3, 2.4, 'red', true); line(7, 15, 18, 4, 'steel', 1); for (i = 0; i < 5; i++) { var kx = 9 + i * 2, ky = 13 - i * 2; put(kx - 1, ky, 'dsteel'); put(kx, ky - 1, 'dsteel'); put(kx + 1, ky + 1, 'brass'); } put(19, 3, 'brass'); break;
       case 'thermal hunting rifle': line(1, 19, 6, 15, 'wood', 3); line(6, 15, 20 + L, 5, 'dsteel', 2); rect(8, 7, 6, 3, 'black'); put(14, 7, 'flame'); put(7, 9, 'red'); line(11, 13, 14, 11, 'wood', 2); put(10, 12, 'steel'); break;
       case 'halberd': line(2, 20, 12, 10, 'dsteel', 2); for (i = 0; i < 3; i++) put(4 + i * 3, 18 - i * 3, 'black'); ell(15, 6, 4.6, 4.6, 'red'); rect(11, 6, 9, 1, 'white'); rect(11, 6, 1, 1, 'red'); put(15, 6, 'white'); break;

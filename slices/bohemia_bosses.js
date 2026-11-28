@@ -334,6 +334,9 @@
     if (b.lair && b.lair.guards) b.lair.guards.forEach(function (g) { for (var gi = 0; gi < (g.count | 0); gi++) band.push(g.kind); });
     msg.party = msg.party || {};
     msg.party.band = band.slice(); msg.party.count = band.length; msg.party.rolled = true; msg.party.boss = true;
+    /* BOSSES 11/28 (the lairs worth it): the lair's own day, so its men are the same men whatever the day he comes (the row's lair.days,
+       the day the lairs were measured at against five killers, records/BOHEMIA_BOSSES_THE_LAIRS_WORTH_IT_11_28_26.md) */
+    if (b.lair && +b.lair.days > 0) msg.party.days = +b.lair.days;
     msg.party.faction = msg.party.faction || 'brigands';
     msg.party.what = b.crew_word || b.n;   /* the meet card says who stands there */
     try { msg.party.word = partyWord(band.length); } catch (e) {}
@@ -355,7 +358,12 @@
     d.innerHTML = '<canvas width="128" height="128" style="width:40px;height:40px;flex:none;image-rendering:pixelated;background:#14100b;border:1px solid #4a3a26"></canvas>'
       + '<div style="min-width:0;font:400 10px BohemiaCasing,ui-monospace,monospace;letter-spacing:.6px;line-height:1.25;color:#cdb98e;text-shadow:0 1px 0 #000">'
       + '<div style="color:#f2e4c6">' + String(B.title || '').toUpperCase().replace(/[<>&]/g, '') + '</div>'
-      + '<div style="margin-top:2px;color:#e2b45a">' + String(b.tip || b.lesson || '').replace(/[<>&]/g, '') + '</div></div>';
+      + '<div style="margin-top:2px;color:#e2b45a">' + String(b.tip || b.lesson || '').replace(/[<>&]/g, '') + '</div>'
+      /* BOSSES 11/28 (rule 493(c), 'a prize only the hard thing gives, so it is worth the blood'): a lair says what it guards before
+         ENGAGE, his own weapon (ARMORY's named piece, his to drop) and his hoard, as Battle Brothers' legendary places are sought for
+         theirs; the row's own words (lair.guards_card) */
+      + (b.lair && b.lair.guards_card ? '<div class="mcguards" style="margin-top:2px;color:#f2e4c6">' + fill(b.lair.guards_card, { PRIZE: String(B.weapon || 'HIS KIT').toUpperCase(), haul: b.lair.haul | 0 }).replace(/[<>&]/g, '') + '</div>' : '')
+      + '</div>';
     at.parentNode.insertBefore(d, at.nextSibling);
     /* the card stands centred: what this block adds would push ENGAGE down under the phone, so the card lifts by exactly that much
        and its buttons stay where every other meet card has them */
@@ -364,7 +372,7 @@
     var face = function () { try { var F = root.BohemiaCrewFaces; if (!F || !B.look || !F.has(B.look)) return; if (!F.talk(cv, B.look, line)) F.draw(cv.getContext('2d'), B.look, 128); LAST.cardFace = B.look; } catch (e) {} };
     if (root.BohemiaCrewFaces) root.BohemiaCrewFaces.ready(face);
     else { try { var sc = document.createElement('script'); sc.src = '../engine/bohemia_crew_faces.js'; sc.onload = function () { try { root.BohemiaCrewFaces.ready(face); } catch (e) { face(); } }; document.head.appendChild(sc); } catch (e) {} }
-    LAST.card = { n: B.n, look: B.look, title: B.title, at: Date.now() };
+    LAST.card = { n: B.n, look: B.look, title: B.title, guards: (d.querySelector('.mcguards') || {}).textContent || null, at: Date.now() };
     return true;
   }
 

@@ -10093,7 +10093,7 @@
      "bb_name": "Fire Handgonne"
     }
    ],
-   "source": "records/BOHEMIA_ARMORY_TWELVE_GUNS_AND_BLADES_AND_NINE_ARMOURS_11_2_26.md | ARMORY 11/2: the mean of handgonne and crossbow, fought with handgonne's skills | A: reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/0771_Firearms.txt | reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/0935_Handgonne.txt | B: reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/0461_Crossbows.txt | reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/0458_Crossbow.txt | ARMORY 2 tune: {\"set\": {\"range\": 6, \"range_min\": 6, \"range_max\": 6, \"band\": \"rocket\"}} (the same rocket's reach as the launcher's, and no shotgun spread) | ARMORY 3 worn of throwaway_rocket: {\"hit\": -10, \"value_pct\": 50, \"why\": \"a worn piece: the same gun and the same damage (rule 489(d)), ten points harder to land (one Battle Brothers step), about half the price (a used one's)\"}",
+   "source": "records/BOHEMIA_ARMORY_TWELVE_GUNS_AND_BLADES_AND_NINE_ARMOURS_11_2_26.md | ARMORY 11/2: the mean of handgonne and crossbow, fought with handgonne's skills | A: reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/0771_Firearms.txt | reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/0935_Handgonne.txt | B: reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/0461_Crossbows.txt | reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/0458_Crossbow.txt | ARMORY 2 tune: {\"set\": {\"range\": 6, \"range_min\": 6, \"range_max\": 6, \"band\": \"rocket\"}} (the same rocket's reach as the launcher's, and no shotgun spread) | ARMORY 3 worn of throwaway_rocket: {\"hit\": -10, \"value_pct\": 55, \"why\": \"a worn piece: the same gun and the same damage (rule 489(d)), ten points harder to land (one Battle Brothers step), about half the price (a used one's)\"}",
    "range_basis": "class table Range 2; weapon page tilerange \"2 - 2\"",
    "skills_basis": "weapon page Skills section",
    "band": "rocket",
@@ -10101,7 +10101,7 @@
    "ammo": "For 1 uses",
    "worn": {
     "hit": -10,
-    "value_pct": 50,
+    "value_pct": 55,
     "why": "a worn piece: the same gun and the same damage (rule 489(d)), ten points harder to land (one Battle Brothers step), about half the price (a used one's)"
    },
    "armory": {
@@ -10155,7 +10155,7 @@
      "cost_from": "Throw Fire Pot (bohemia_enemies.json numbers.fire_pot)"
     }
    ],
-   "source": "records/BOHEMIA_ARMORY_TWELVE_GUNS_AND_BLADES_AND_NINE_ARMOURS_11_2_26.md | ARMORY 11/2: the mean of bundle_of_heavy_javelins and throwing_spear, fought with bundle_of_heavy_javelins's skills | A: reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/2006_Throwing Weapons.txt | reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/0326_Bundle of Heavy Javelins.txt | B: reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/2006_Throwing Weapons.txt | reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/2005_Throwing Spear.txt | ARMORY 2 tune: {\"set\": {\"value\": 300, \"range\": 8, \"range_min\": 1, \"range_max\": 8, \"band\": \"drone\"}} (one hand, as Battle Brothers' throwing family (the hold the fight draws for a thing sent off the hand: the drone is launched from the palm, the radio a thumb pad); an FPV crosses the board (8, the farthest any row reaches); a frame is 500 to 1,000 dollars. PRICE (ECONOMY FOUR 11/27, rule 489(b) 'the cheap first-person drone'; records/BOHEMIA_ECONOMY_FOUR_THE_NEW_GUNS_PRICED_11_27_26.md): two kits with their charges at about 900 dollars each, in median US working days ($243) at four AA a day; was 900 crowns, priced like a good rifle) | ARMORY 3 worn of charge_drone: {\"hit\": -10, \"value_pct\": 50, \"why\": \"a worn piece: the same gun and the same damage (rule 489(d)), ten points harder to land (one Battle Brothers step), about half the price (a used one's)\"}",
+   "source": "records/BOHEMIA_ARMORY_TWELVE_GUNS_AND_BLADES_AND_NINE_ARMOURS_11_2_26.md | ARMORY 11/2: the mean of bundle_of_heavy_javelins and throwing_spear, fought with bundle_of_heavy_javelins's skills | A: reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/2006_Throwing Weapons.txt | reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/0326_Bundle of Heavy Javelins.txt | B: reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/2006_Throwing Weapons.txt | reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/2005_Throwing Spear.txt | ARMORY 2 tune: {\"set\": {\"value\": 300, \"range\": 8, \"range_min\": 1, \"range_max\": 8, \"band\": \"drone\"}} (one hand, as Battle Brothers' throwing family (the hold the fight draws for a thing sent off the hand: the drone is launched from the palm, the radio a thumb pad); an FPV crosses the board (8, the farthest any row reaches); a frame is 500 to 1,000 dollars. PRICE (ECONOMY FOUR 11/27, rule 489(b) 'the cheap first-person drone'; records/BOHEMIA_ECONOMY_FOUR_THE_NEW_GUNS_PRICED_11_27_26.md): two kits with their charges at about 900 dollars each, in median US working days ($243) at four AA a day; was 900 crowns, priced like a good rifle) | ARMORY 3 worn of charge_drone: {\"hit\": -10, \"value_pct\": 55, \"why\": \"a worn piece: the same gun and the same damage (rule 489(d)), ten points harder to land (one Battle Brothers step), about half the price (a used one's)\"}",
    "hands_basis": "Throwing Weapons page: \"One-handed Throwing Weapons (i.e. all, except Slings)\"",
    "range_basis": "max from class table; min from Throwing Weapons page: \"The minimum range is 2, except for Slings.\"",
    "weapon_hit_chance": -5,
@@ -10167,7 +10167,7 @@
    "drone": "drone",
    "worn": {
     "hit": -10,
-    "value_pct": 50,
+    "value_pct": 55,
     "why": "a worn piece: the same gun and the same damage (rule 489(d)), ten points harder to land (one Battle Brothers step), about half the price (a used one's)"
    },
    "armory": {
@@ -10221,7 +10221,7 @@
      "effect": "; ARMORY 3: the scout drone hangs over the board: for his next turns (ours.armory_fire.spot) his side sees every man of theirs and its shots at them land easier"
     }
    ],
-   "source": "records/BOHEMIA_ARMORY_TWELVE_GUNS_AND_BLADES_AND_NINE_ARMOURS_11_2_26.md | ARMORY 11/2: the mean of bundle_of_crude_javelins and bundle_of_spiked_bolas, fought with bundle_of_crude_javelins's skills | A: reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/2006_Throwing Weapons.txt | reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/0325_Bundle of Crude Javelins.txt | B: reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/2006_Throwing Weapons.txt | reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/0329_Bundle of Spiked Bolas.txt | ARMORY 2 tune: {\"set\": {\"value\": 600, \"range\": 8, \"range_min\": 1, \"range_max\": 8, \"band\": \"drone\"}} (one hand (the throwing family's hold: thrown up off the palm); it sees the whole board; a hobby quad's price (60 batteries)) | ARMORY 3 worn of scout_drone: {\"hit\": -10, \"value_pct\": 50, \"why\": \"a worn piece: the same gun and the same damage (rule 489(d)), ten points harder to land (one Battle Brothers step), about half the price (a used one's)\"}",
+   "source": "records/BOHEMIA_ARMORY_TWELVE_GUNS_AND_BLADES_AND_NINE_ARMOURS_11_2_26.md | ARMORY 11/2: the mean of bundle_of_crude_javelins and bundle_of_spiked_bolas, fought with bundle_of_crude_javelins's skills | A: reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/2006_Throwing Weapons.txt | reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/0325_Bundle of Crude Javelins.txt | B: reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/2006_Throwing Weapons.txt | reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/0329_Bundle of Spiked Bolas.txt | ARMORY 2 tune: {\"set\": {\"value\": 600, \"range\": 8, \"range_min\": 1, \"range_max\": 8, \"band\": \"drone\"}} (one hand (the throwing family's hold: thrown up off the palm); it sees the whole board; a hobby quad's price (60 batteries)) | ARMORY 3 worn of scout_drone: {\"hit\": -10, \"value_pct\": 55, \"why\": \"a worn piece: the same gun and the same damage (rule 489(d)), ten points harder to land (one Battle Brothers step), about half the price (a used one's)\"}",
    "hands_basis": "Throwing Weapons page: \"One-handed Throwing Weapons (i.e. all, except Slings)\"",
    "range_basis": "max from class table; min from Throwing Weapons page: \"The minimum range is 2, except for Slings.\"",
    "weapon_hit_chance": 0,
@@ -10233,7 +10233,7 @@
    "drone": "spot",
    "worn": {
     "hit": -10,
-    "value_pct": 50,
+    "value_pct": 55,
     "why": "a worn piece: the same gun and the same damage (rule 489(d)), ten points harder to land (one Battle Brothers step), about half the price (a used one's)"
    },
    "armory": {
@@ -11163,6 +11163,252 @@
     },
     "named_of": "barbed_wire",
     "prop": "chain"
+   }
+  },
+  {
+   "id": "named_barber_razor",
+   "name": "The Barber's Razor",
+   "class": "cleaver",
+   "hands": 1,
+   "damage_min": 30,
+   "damage_max": 40,
+   "armor_damage_pct": 80,
+   "armor_ignore_pct": 25,
+   "fatigue": -4,
+   "durability": 49,
+   "value": 690,
+   "range": 1,
+   "range_min": 1,
+   "range_max": 1,
+   "skills": [
+    {
+     "name": "Cleave",
+     "ap": 4,
+     "fatigue": 12,
+     "hit_bonus": null,
+     "range": null,
+     "effect": "Inflicts 5 bleeding damage each turn for 2 turns (Caused by losing at least 6 Hitpoints), 25% Direct Damage (35% Direct Damage for Barbarian cleavers)",
+     "page": "Cleave (12 fatigue)",
+     "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/0400_Cleave (12 fatigue).txt",
+     "missing": [
+      "hit_bonus (no base chance-to-hit modifier stated on skill page)",
+      "range (skill page states no range; the weapon range applies)"
+     ]
+    },
+    {
+     "name": "Decapitate",
+     "ap": 4,
+     "fatigue": 20,
+     "hit_bonus": null,
+     "range": null,
+     "effect": "Target gets decapitated when killed with this skill (if possible), has a damage bonus that scales with lost health, 25% Direct Damage (35% Direct Damage for Barbarian cleavers)",
+     "page": "Decapitate (20 fatigue)",
+     "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/0524_Decapitate (20 fatigue).txt",
+     "missing": [
+      "hit_bonus (no base chance-to-hit modifier stated on skill page)",
+      "range (skill page states no range; the weapon range applies)"
+     ]
+    }
+   ],
+   "source": "records/BOHEMIA_ARMORY_TWELVE_GUNS_AND_BLADES_AND_NINE_ARMOURS_11_2_26.md | ARMORY 11/2: the mean of butcher_s_cleaver and falx, fought with butcher_s_cleaver's skills | A: reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/0403_Cleavers.txt | reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/0336_Butcher's Cleaver.txt | B: reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/0403_Cleavers.txt | reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/0735_Falx.txt | ARMORY 3 named of box_cutter: {\"damage\": 5, \"lighter_pct\": 30, \"durability_pct\": 40, \"value_x\": 3, \"why\": \"Battle Brothers' named weapon, durability always better and two more stats: the blow 5 harder at both ends (its 'Damage Regular') and a third lighter; three times the worth\"}",
+   "class_page_section": "One-Handed Cleavers",
+   "hands_basis": "Cleavers page heading \"One-Handed Cleavers\"",
+   "skills_basis": "weapon page Skills section",
+   "named": {
+    "guarded_by": "THE BARBER",
+    "story": "A straight razor off his chair, the strop still on the handle. Every man on the strip sat under it once and said thank you.",
+    "finish": "bone",
+    "improve": {
+     "damage": 5,
+     "lighter_pct": 30,
+     "durability_pct": 40,
+     "value_x": 3,
+     "why": "Battle Brothers' named weapon, durability always better and two more stats: the blow 5 harder at both ends (its 'Damage Regular') and a third lighter; three times the worth"
+    }
+   },
+   "armory": {
+    "name": "the barber's razor",
+    "object": "the barber's razor",
+    "line": "His razor. One hand. The cut does not stop.",
+    "tier": "named",
+    "kind": "named",
+    "role": "the Box Cutter made his: Battle Brothers' named cleaver (BOSSES 11/28, rule 493(c): his lair's prize)",
+    "between": [
+     "butcher_s_cleaver",
+     "falx"
+    ],
+    "across": null,
+    "carried_by": [],
+    "draft": true,
+    "named": {
+     "guarded_by": "THE BARBER",
+     "story": "A straight razor off his chair, the strop still on the handle. Every man on the strip sat under it once and said thank you.",
+     "finish": "bone"
+    },
+    "named_of": "box_cutter"
+   }
+  },
+  {
+   "id": "named_ink_needle",
+   "name": "The Ink Needle",
+   "class": "spear",
+   "hands": 1,
+   "damage_min": 35,
+   "damage_max": 40,
+   "armor_damage_pct": 95,
+   "armor_ignore_pct": 25,
+   "fatigue": -5,
+   "durability": 78,
+   "value": 1410,
+   "range": 1,
+   "range_min": 1,
+   "range_max": 1,
+   "skills": [
+    {
+     "name": "Thrust",
+     "ap": 4,
+     "fatigue": 10,
+     "hit_bonus": 20,
+     "range": null,
+     "effect": "+20% chance to hit, 25% Direct Damage",
+     "page": "Thrust (10 fatigue)",
+     "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/2007_Thrust (10 fatigue).txt",
+     "missing": [
+      "range (skill page states no range; the weapon range applies)"
+     ]
+    },
+    {
+     "name": "Spearwall",
+     "ap": 4,
+     "fatigue": 30,
+     "hit_bonus": null,
+     "range": null,
+     "effect": "Does -50%Damage; canceled if it misses to land a hit on opponent.",
+     "page": "Spearwall (30 fatigue)",
+     "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1840_Spearwall (30 fatigue).txt",
+     "missing": [
+      "hit_bonus (no base chance-to-hit modifier stated on skill page)",
+      "range (skill page states no range; the weapon range applies)"
+     ]
+    }
+   ],
+   "source": "records/BOHEMIA_ARMORY_TWELVE_GUNS_AND_BLADES_AND_NINE_ARMOURS_11_2_26.md | ARMORY 11/2: the mean of militia_spear and boar_spear, fought with militia_spear's skills | A: reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1839_Spears.txt | reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1288_Militia Spear.txt | B: reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1839_Spears.txt | reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/0263_Boar Spear.txt | ARMORY 3 named of broom_bayonet: {\"damage\": 5, \"lighter_pct\": 30, \"durability_pct\": 40, \"value_x\": 3, \"why\": \"Battle Brothers' named weapon, durability always better and two more stats: the blow 5 harder at both ends (its 'Damage Regular') and a third lighter; three times the worth\"}",
+   "class_page_section": "One-Handed Spears",
+   "hands_basis": "Spears page heading \"One-Handed Spears\"",
+   "skills_basis": "weapon page Skills section",
+   "named": {
+    "guarded_by": "THE INK",
+    "story": "His tattoo machine's needle bar, welded to a pool cue. Every mark in the parlor came off the end of it.",
+    "finish": "black",
+    "improve": {
+     "damage": 5,
+     "lighter_pct": 30,
+     "durability_pct": 40,
+     "value_x": 3,
+     "why": "Battle Brothers' named weapon, durability always better and two more stats: the blow 5 harder at both ends (its 'Damage Regular') and a third lighter; three times the worth"
+    }
+   },
+   "armory": {
+    "name": "the ink needle",
+    "object": "the ink needle",
+    "line": "His needle on a pole. One hand. It keeps them off you, then it marks them.",
+    "tier": "named",
+    "kind": "named",
+    "role": "the Broom Bayonet made his: Battle Brothers' named spear (BOSSES 11/28, rule 493(c): his lair's prize)",
+    "between": [
+     "militia_spear",
+     "boar_spear"
+    ],
+    "across": null,
+    "carried_by": [],
+    "draft": true,
+    "named": {
+     "guarded_by": "THE INK",
+     "story": "His tattoo machine's needle bar, welded to a pool cue. Every mark in the parlor came off the end of it.",
+     "finish": "black"
+    },
+    "named_of": "broom_bayonet"
+   }
+  },
+  {
+   "id": "named_ward_knife",
+   "name": "The Ward's Knife",
+   "class": "sword",
+   "hands": 1,
+   "damage_min": 40,
+   "damage_max": 45,
+   "armor_damage_pct": 70,
+   "armor_ignore_pct": 20,
+   "fatigue": -3,
+   "durability": 67,
+   "value": 1050,
+   "range": null,
+   "range_min": null,
+   "range_max": null,
+   "skills": [
+    {
+     "name": "Slash",
+     "ap": 4,
+     "fatigue": 10,
+     "hit_bonus": 10,
+     "range": null,
+     "effect": "+10% chance to hit, 20% Direct Damage",
+     "page": "Slash (10 fatigue)",
+     "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1807_Slash (10 fatigue).txt",
+     "missing": [
+      "range (skill page states no range; the weapon range applies)"
+     ]
+    },
+    {
+     "name": "Riposte",
+     "ap": 4,
+     "fatigue": 25,
+     "hit_bonus": -10,
+     "range": null,
+     "effect": "-10% chance to hit, counterattack missed or blocked melee attacks until next turn",
+     "page": "Riposte (25 fatigue)",
+     "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1696_Riposte (25 fatigue).txt",
+     "missing": [
+      "range (skill page states no range; the weapon range applies)"
+     ]
+    }
+   ],
+   "source": "records/BOHEMIA_ARMORY_TWELVE_GUNS_AND_BLADES_AND_NINE_ARMOURS_11_2_26.md | ARMORY 11/2: the mean of shortsword and saif, fought with shortsword's skills | A: reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1920_Swords.txt | reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1789_Shortsword.txt | B: reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1920_Swords.txt | reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1728_Saif.txt | ARMORY 3 named of bowie_knife: {\"damage\": 5, \"lighter_pct\": 30, \"durability_pct\": 40, \"value_x\": 3, \"why\": \"Battle Brothers' named weapon, durability always better and two more stats: the blow 5 harder at both ends (its 'Damage Regular') and a third lighter; three times the worth\"}",
+   "class_page_section": "One-Handed Swords",
+   "hands_basis": "Swords page heading \"One-Handed Swords\"",
+   "skills_basis": "weapon page Skills section",
+   "named": {
+    "guarded_by": "THE WARD",
+    "story": "The amputation knife off the clinic's last clean tray. He kept the steel spotless and the line outside long.",
+    "finish": "chrome",
+    "improve": {
+     "damage": 5,
+     "lighter_pct": 30,
+     "durability_pct": 40,
+     "value_x": 3,
+     "why": "Battle Brothers' named weapon, durability always better and two more stats: the blow 5 harder at both ends (its 'Damage Regular') and a third lighter; three times the worth"
+    }
+   },
+   "armory": {
+    "name": "the ward's knife",
+    "object": "the ward's knife",
+    "line": "His knife. One hand. Fast, and it comes back at them.",
+    "tier": "named",
+    "kind": "named",
+    "role": "the Bowie Knife made his: Battle Brothers' named short sword (BOSSES 11/28, rule 493(c): his lair's prize)",
+    "between": [
+     "shortsword",
+     "saif"
+    ],
+    "across": null,
+    "carried_by": [],
+    "draft": true,
+    "named": {
+     "guarded_by": "THE WARD",
+     "story": "The amputation knife off the clinic's last clean tray. He kept the steel spotless and the line outside long.",
+     "finish": "chrome"
+    },
+    "named_of": "bowie_knife"
    }
   },
   {
@@ -13135,7 +13381,7 @@
   }
  ],
  "_armory": {
-  "count": 84,
+  "count": 87,
   "by": "tools/bohemia_armory.py from armory.json",
   "record": "records/BOHEMIA_ARMORY_TWELVE_GUNS_AND_BLADES_AND_NINE_ARMOURS_11_2_26.md"
  }

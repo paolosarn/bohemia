@@ -4,9 +4,10 @@
    a sign, built for a strong crew (bosses 10 and up sized for five killers at their best), each guarding a prize only the hard thing
    gives... Battle Brothers' legendary places as the model'). Records: records/BOHEMIA_BOSSES_THE_HARD_PLACES_11_27_26.md.
 
-     D1  every boss from the 10th to the 18th has a lair: seven guards of his own people (every kind a real row of the bestiary), one of
-         them a champion, so about eleven stand round him (Battle Brothers' two to one against a company of five), and a hoard that grows
-         up the ladder (300 to 540 batteries)
+     D1  every boss from the 10th to the 18th has a lair: four to seven guards of his own people (every kind a real row of the bestiary),
+         one of them a champion, so eight to twelve stand round him (Battle Brothers' two to one against a company of five; 11/28 each
+         lair's count set by measuring five killers against it, THE LAIRS ARE WORTH IT), and a hoard that grows up the ladder (300 to 540)
+     C1  THE PLATE's card says what his lair guards before ENGAGE: his own named weapon and his hoard (BOSSES 11/28)
      F1  THE PLATE, played for real (found by his sign, the nine before him fallen the quick way): his fight stands him, his crew and
          his lair's seven (11 men)
      H1  his fall pays his hoard once, through the purse's own credit, and his card says it ('HIS WAGON'S STRONGBOX: +300 BATTERIES')
@@ -21,9 +22,9 @@ const KINDS = new Set(JSON.parse(fs.readFileSync(path.join(ROOT, 'records/target
 const HARD = ROWS.slice(9, 18);
 const D1 = (rows) => { let last = 0; return rows.length === 9 && rows.every(b => { const L = b.lair; if (!L || !Array.isArray(L.guards)) return false;
   const n = L.guards.reduce((t, g) => t + (g.count | 0), 0), champ = L.guards.some(g => /_champion$/.test(g.kind)), real = L.guards.every(g => KINDS.has(g.kind));
-  const grows = (L.haul | 0) > last; last = L.haul | 0; return n === 7 && champ && real && grows && 1 + (b.crew || []).length + n >= 10; }); };
+  const grows = (L.haul | 0) > last; last = L.haul | 0; return n >= 4 && n <= 7 && champ && real && grows && 1 + (b.crew || []).length + n >= 8; }); };
 console.log('\nTHE HARD PLACES (rule 493(c))\n');
-ok('D1 bosses 10 to 18 each have a lair: seven of his own a tier up, a champion among them, about eleven round him, a hoard growing up the ladder',
+ok('D1 bosses 10 to 18 each have a lair: four to seven of his own a tier up, a champion among them, eight to twelve round him, a hoard growing up the ladder',
    D1(HARD), HARD.map(b => b.n + ' ' + (1 + (b.crew || []).length + (b.lair ? b.lair.guards.reduce((t, g) => t + g.count, 0) : 0)) + ' men, ' + (b.lair ? b.lair.haul : 0)).join('; '));
 const pl = JSON.parse(JSON.stringify(HARD)); pl[2].lair.guards = pl[2].lair.guards.filter(g => !/_champion$/.test(g.kind)).concat([{ kind: 'brigand_thug', count: 1 }]);
 ok('P1 planted: a lair with no champion turns D1 red', !D1(pl), pl[2].n);
@@ -38,6 +39,10 @@ ok('F1 THE PLATE, played for real: his fight stands ' + want + ' (him, his crew,
 ok('P2 planted: a fight with his old four turns F1 red', !F1(x && Object.assign({}, x, { them0: 4 })), '4');
 ok('H1 his fall pays his hoard once and his card says it', H1(x), x ? JSON.stringify({ lair: x.lair, card: (x.cardText || '').slice(-90) }) : 'not walked');
 ok('P3 planted: a hoard never paid turns H1 red', !H1(x && Object.assign({}, x, { lair: { paid: 0 } })), 'unpaid');
+const guardsSaid = 'HE GUARDS ' + String(row.boss.weapon).toUpperCase() + ' AND ' + row.lair.haul + ' BATTERIES';
+const C1 = (q) => !!q && typeof q.meetGuards === 'string' && q.meetGuards.trim() === guardsSaid && typeof q.meetText === 'string' && q.meetText.indexOf(guardsSaid) >= 0;
+ok('C1 his card says what his lair guards before ENGAGE (' + guardsSaid + ')', C1(x), x ? String(x.meetGuards) : 'not walked');
+ok('P4 planted: a card that says nothing of it turns C1 red', !C1(x && Object.assign({}, x, { meetGuards: null })), 'no line');
 try { fs.rmSync(out, { recursive: true, force: true }); } catch (e) {}
 console.log('\nTHE HARD PLACES: ' + pass + ' passed, ' + fail + ' failed');
 process.exit(fail ? 1 : 0);
