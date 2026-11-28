@@ -39,9 +39,10 @@ async function film(prof) {
       const x = x0 + dx, y = y0 + dy; if (!cityWalkable(x, y)) continue; const ch = BohemiaHomeMap.choose(x, y); if (ch && ch.g && !ch.g.ok) c.push([x, y]); }
     let best = null; c.forEach(p => { city.x = p[0]; city.y = p[1]; const b = BohemiaHomeMap.state().better; if (b && (!best || b.d < best.d)) best = { at: p, d: b.d }; });
     if (best) { city.x = best.at[0]; city.y = best.at[1]; } else { city.x = x0; city.y = y0; } window.HUNT_T0 = performance.now() - 120000; try { render(); } catch (e) {} });
+  if (BACK) await require(path.join(ROOT, 'tools/bohemia_home_earned.js')).install(F);   /* rule 497: earned first */
   if (BACK) await F.evaluate(() => { DAY.day = 2; const ch = BohemiaHomeMap.choose(city.x, city.y); let at = null, x0 = city.x, y0 = city.y;
       for (let r = 0; r < 30 && !at; r++) for (let dy = -r; dy <= r && !at; dy++) for (let dx = -r; dx <= r; dx++) { const x = x0 + dx, y = y0 + dy; if (!cityWalkable(x, y)) continue; const c = BohemiaHomeMap.choose(x, y); if (c && c.g && c.g.ok) { at = [c.x, c.y]; break; } }
-      BohemiaHomeMap.plantAt(at[0], at[1]); BohemiaHomeMap.placeBuild('yard');
+      BohemiaHomeMap.plantAt(at[0], at[1]); window.__HOME_EARN(true); BohemiaHomeMap.placeBuild('yard');
       for (let d = 6; d < 12; d++) for (let dy = -d; dy <= d; dy++) for (let dx = -d; dx <= d; dx++) { if (Math.max(Math.abs(dx), Math.abs(dy)) !== d) continue; const x = at[0] + dx, y = at[1] + dy;
         if (cityWalkable(x, y) && !loopTownAt(x, y, 0)) { travelStop(); city.x = x; city.y = y; try { render(); } catch (e) {} return; } } });
   const frames = [], taps = [], t0 = Date.now(); let on = true, n = 0;

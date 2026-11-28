@@ -95,6 +95,7 @@ html.boh-phone-on body:has(#sbody) #bmcorner{display:none!important}
 .acts.two .act em{font-size:10px;max-width:100%;overflow:hidden;text-overflow:ellipsis}.acts.two .act em.hcost{overflow:visible;margin:0;padding:0}.acts.two .act:has(em.hcost){line-height:1.05;padding-top:1px;padding-bottom:1px}.acts.two .act em.hcost span{display:block;line-height:1.02;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}   /* HOME BASE 11/11: measured sideways, a long line held its column wide and pushed the fourth column off the glass; it ends in ... inside its own column now */
 .hdesk{display:flex;gap:6px;align-items:stretch;margin-top:1px;font-size:11px;letter-spacing:.5px}.hdesk>div{flex:1;background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:5px;padding:4px 6px;line-height:1.3}
 .acts.two.three{grid-template-columns:repeat(3,minmax(0,1fr))}.acts.two.three .act{padding-left:4px;padding-right:3px;font-size:11px;letter-spacing:0}.acts.two.three .act em{font-size:9px;letter-spacing:0}.acts.two.three .act em.hcost span{letter-spacing:0}.acts.two.three .act>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;font-size:10px!important;letter-spacing:.5px!important}
+html body #sheet #sbody .act.hlock{box-shadow:inset 0 0 0 300px rgba(24,19,14,.7)!important;color:#b0a38c!important}html body #sheet #sbody .act.hlock span,html body #sheet #sbody .act.hlock em.hcost span{color:#a09480!important}html body #sheet #sbody .act.hlock em.hcost span:first-child{color:#ffc95a!important;font-weight:700}.hearned{font-size:11px;letter-spacing:1px;color:#e2b052;margin:2px 0 4px}   /* rule 497: a building not earned yet, its receipt darkened from inside (an inset shadow paints over the paper, under the words), its way in bright gold so it reads; the count of what is open (HOME BASE 6) */
 @media (orientation:landscape){.acts.two.three{grid-template-columns:repeat(6,minmax(0,1fr))}}   /* __HIS_OWN_BUILDINGS__ */
 .hplanrow{position:relative}.hcan{position:absolute;right:0;top:4px;bottom:0;display:flex;flex-direction:column;justify-content:center;align-items:stretch;gap:2px;font-size:10px;letter-spacing:1px;pointer-events:none}.hcan b{display:none;font-weight:normal;margin-right:4px}.hcan span{text-align:center;padding:0 4px;border:1px dashed rgba(239,228,204,.35);border-radius:3px;opacity:.5}.hcan span.on{opacity:1;border:1px solid #e2b052;color:#e2b052}
 @media (orientation:landscape){.hcan{flex-direction:row;align-items:center;gap:6px}.hcan b{display:inline}}
@@ -2079,25 +2080,27 @@ function buildSheet(body, acts, line){
   if(S.home && S.home.planted) acts.className = 'acts two' + (S.home.placeRows ? ' three' : '');   /* __HIS_OWN_BUILDINGS__: eleven to build, three across upright, six on its side: the desk keeps its height */
   var free = buildFreeLot(), list = LB.list(b.site, S.purse, hold);
   body.appendChild(speak('build', line || (free ? (S.home && S.home.planted ? S.home.name + '. One battery and a day for any of these. What goes up?' : 'One battery and a day for any of these. What goes up?') : homeNoRoom())));
-  if(S.home && S.home.planted){ var hpr = document.createElement('div'); hpr.className = 'hplanrow'; try{ var hcl = homeCanLine(); if(hcl) hpr.appendChild(hcl); }catch(e){} body.appendChild(hpr); homeDesk(body);   /* __WHAT_YOU_BUILD_OPENS_A_DOOR__: what his place can do; __HIS_PLACE_SEEN_AS_HE_WILL_SEE_IT__ (rule 458(c)): no top-down plan, his lots are picked in the feed above */
+  if(S.home && S.home.planted){ var hpr = document.createElement('div'); hpr.className = 'hplanrow'; try{ var hcl = homeCanLine(); if(hcl) hpr.appendChild(hcl); }catch(e){} body.appendChild(hpr); homeDesk(body);
+    try{ var hn = homeEarned(); if(hn) body.appendChild(hn); }catch(e){}   /* rule 497: how much of his place he has earned */   /* __WHAT_YOU_BUILD_OPENS_A_DOOR__: what his place can do; __HIS_PLACE_SEEN_AS_HE_WILL_SEE_IT__ (rule 458(c)): no top-down plan, his lots are picked in the feed above */
     var pk = S.homePick, pl = pk != null && b.site ? b.site.lots[pk+',0'] : null;
     if(pl){ var dk = body.querySelector('.hdesk'), cl = document.createElement('button'); cl.type = 'button'; cl.textContent = 'CLEAR ' + (pk + 1); cl.dataset.home = 'clear';
       cl.setAttribute('aria-label', 'clear lot ' + (pk + 1) + ': it comes down, nothing back'); cl.addEventListener('click', function(){ homeClear(pk); S.homePick = null; openB('build'); }); if(dk) dk.appendChild(cl); } }   /* in the desk row: the sheet stays under half the glass (402) */   /* the speaker first (the sheet's close sits by her), then the plan, then the desk */
   list.forEach(function(e){
     var hrow = (S.home && S.home.planted && S.home.builds) ? S.home.builds[e.id] : null;   /* __WHAT_HE_BUILDS__: his place's own costs and gives */
-    var short = hrow ? homeShort(hrow) : null;
+    var short = hrow ? homeShort(hrow) : null, lk = homeLock(e.id);   /* rule 497: not earned yet, shown greyed; a tap says how */
     var row = act(e.name, hrow ? homeCostLine(hrow) : '1 battery  ' + buildDoes(e), function(){
+      if(lk) return openB('build', lk.how);
       var lot = buildFreeLot(); if(!lot) return openB('build', homeNoRoom());
       if(hrow){ var HM = homeMap(), pg = HM ? HM.payGoods(e.id) : { ok: false };   /* the goods first, out of the company's supplies */
-        if(!pg.ok) return openB('build', 'Not enough ' + Object.keys(pg.need || {}).join(' or ') + ' for that. ' + homeNeedLine(pg.need) + '.');
+        if(!pg.ok) return openB('build', pg.locked ? pg.how : 'Not enough ' + Object.keys(pg.need || {}).join(' or ') + ' for that. ' + homeNeedLine(pg.need) + '.');   /* rule 497: the map refuses what is not earned */
         for(var gk in (hrow.cost || {})) S.home.supplies[gk] = (S.home.supplies[gk] | 0) - (hrow.cost[gk] | 0); }
       var r = LB.start(b.site, S.purse, lot, e.id, buildDay(), hold);
       if(!r.ok) return openB('build', BUILD_NO[r.why] || 'It will not go up.');
       buildSave(); post('build', {id:e.id, lot:lot, day:buildDay()}); shelf(); try{ homeLandOn('h' + lot.x, e.id); }catch(er){}   /* ONE CAMERA, AND THE PLOTS ON THE LAND (11/28): on the plot he tapped */
       heard('The ' + e.name.toLowerCase() + ' goes up. It stands tomorrow.'); openB('build', 'It goes up tonight. Tomorrow it stands.');
-    }, !free || !e.affordable || !!short);
-    if(hrow){ row.dataset.build = e.id; if(short) row.dataset.short = Object.keys(short).join(',');
-      var hem = row.querySelector('em'); if(hem){ var hc = '1 BATTERY' + (hrow.cost ? ' ' + homeGoodsWords(hrow.cost) : ''), hg = hrow.gives ? '+' + homeGoodsWords(hrow.gives) + '/DAY' : String(hrow.line || '').toUpperCase();
+    }, !lk && (!free || !e.affordable || !!short));
+    if(hrow){ row.dataset.build = e.id; if(short) row.dataset.short = Object.keys(short).join(','); if(lk){ row.classList.add('hlock'); row.dataset.locked = '1'; }
+      var hem = row.querySelector('em'); if(hem){ var hc = lk ? lk.short : '1 BATTERY' + (hrow.cost ? ' ' + homeGoodsWords(hrow.cost) : ''), hg = hrow.gives ? '+' + homeGoodsWords(hrow.gives) + '/DAY' : String(hrow.line || '').toUpperCase();
         hem.textContent = ''; hem.className = 'hcost'; [hc, hg].forEach(function(t){ var sp = document.createElement('span'); sp.textContent = t; hem.appendChild(sp); }); } }   /* row 607 (EYES 11/11): what it costs on one line, what it gives on the next, never cut on a phone upright */
     acts.appendChild(row);
   });
@@ -2433,15 +2436,23 @@ function homeGrindWords(G){ var a = [];
 function homePlaceRows(acts){ var H = S.home, R = H && H.placeRows; if(!R) return;
   Object.keys(R).forEach(function(id){ if(id.charAt(0) === '_' || id === 'words' || R[id].auto) return; var row = R[id], have = (H.places || []).some(function(p){ return p.id === id; });   /* the cork board goes up by itself */
     var sp = homeSupplies(), short = Object.keys(row.cost || {}).some(function(g){ return (sp[g] | 0) < (row.cost[g] | 0); });
-    var b = act(row.name, '', function(){ if(have) return; var HM = homeHM(); if(!HM) return;
+    var lk = have ? null : homeLock(id);   /* rule 497 */
+    var b = act(row.name, '', function(){ if(have) return; if(lk) return openB('build', lk.how); var HM = homeHM(); if(!HM) return;
       if(bats() < 1) return openB('build', BUILD_NO.CANNOT_AFFORD || 'Not enough batteries.');
       var r = HM.placeBuild(id); if(!r || !r.ok) return openB('build', r && r.why === 'SHORT' ? homeNeedLine(r.need) + '.' : homeNoRoom());
       P.debit(S.purse, 'electricity', 1, 'build:' + id, S.place.name, buildDay()); shelf(); homeRefresh();
       try{ var pl0 = (S.home.places || []).filter(function(p){ return p.id === id; })[0]; if(pl0) homeLandOn('h' + pl0.lot, id); }catch(er){}   /* ONE CAMERA, AND THE PLOTS ON THE LAND (11/28): on the plot he tapped */
-      heard('The ' + String(row.name).toLowerCase() + ' goes up. It stands tomorrow.'); openB('build', 'It goes up tonight. Tomorrow it stands.'); }, have || short || bats() < 1);
+      heard('The ' + String(row.name).toLowerCase() + ' goes up. It stands tomorrow.'); openB('build', 'It goes up tonight. Tomorrow it stands.'); }, !lk && (have || short || bats() < 1));
     var em = b.querySelector('em') || (function(){ var e = document.createElement('em'); b.appendChild(e); return e; })();
-    em.textContent = ''; em.className = 'hcost'; [have ? 'BUILT' : '1 BATTERY' + (row.cost ? ' ' + homeGoodsWords(row.cost) : ''), String(row.line || '').toUpperCase()].forEach(function(x){ var sp2 = document.createElement('span'); sp2.textContent = x; em.appendChild(sp2); });
-    b.dataset.place = id; if(short) b.dataset.short = '1'; acts.appendChild(b); }); }
+    em.textContent = ''; em.className = 'hcost'; [have ? 'BUILT' : lk ? lk.short : '1 BATTERY' + (row.cost ? ' ' + homeGoodsWords(row.cost) : ''), String(row.line || '').toUpperCase()].forEach(function(x){ var sp2 = document.createElement('span'); sp2.textContent = x; em.appendChild(sp2); });
+    b.dataset.place = id; if(short) b.dataset.short = '1'; if(lk){ b.classList.add('hlock'); b.dataset.locked = '1'; } acts.appendChild(b); }); }
+/* EARNED, NOT ALL OPEN (HOME BASE 6 11/28, rule 497): the map's locks (records/target/bb/home_base.json unlocks, the engine's locks()):
+   a building he has not earned is null-open here, its row greyed with how to earn it, a tap has the desk's speaker say the whole line;
+   homeEarned is the count of what is open, the progress he sees */
+function homeLock(id){ var L = S.home && S.home.planted && S.home.locks; var k = L && L[id]; return k && !k.open ? k : null; }
+function homeEarned(){ var L = S.home && S.home.locks; if(!L) return null; var ids = Object.keys(L), n = ids.filter(function(k){ return L[k].open; }).length;
+  var d = document.createElement('div'); d.className = 'hearned'; d.textContent = String(S.home.lockWords || '{n} OF {of} BUILDINGS OPEN').replace('{n}', n).replace('{of}', ids.length);
+  d.dataset.n = n; d.dataset.of = ids.length; return d; }
 /* ==== /__HIS_OWN_BUILDINGS__ ==== */
 /* ==== __IT_STARTS_BARE__ (HOME BASE 2, 11/21, VAMILY rule 445(b), Paolo 11/10: 'everything will be in our own custom settlement that
    we build from the ground up'; rules 458(c), 441). MEASURED on the demo (a new game planted on day 2, upright and sideways): his
@@ -2921,7 +2932,7 @@ function homeFeedFreePlot(){ var M = HF.M, G = homeFeedGround(), RK = { back: 0,
 /* the desk: a build whose row is full is offered greyed, and says so (the block holds four in a row) */
 (function(){ var ob = openB; openB = function(k){ var r = ob.apply(this, arguments);
   if(k === 'build' && HF.on) try{ [].forEach.call(document.querySelectorAll('#sbody .act[data-build], #sbody .act[data-place]'), function(b){
-    var pid = b.dataset.build ? HF_PIECE.build[b.dataset.build] : HF_PIECE.place[b.dataset.place]; if(!pid || b.disabled) return;
+    var pid = b.dataset.build ? HF_PIECE.build[b.dataset.build] : HF_PIECE.place[b.dataset.place]; if(!pid || b.disabled || b.dataset.locked) return;   /* rule 497: not earned yet says how to earn it, whatever the plot */
     /* ONE CAMERA, AND THE PLOTS ON THE LAND (11/28): the desk opened on a plot offers what stands on THAT plot; a thing whose row is
        further back is greyed and says so (a front plot holds what is low enough not to hide the plots behind, rule 354(i)) (words draft:true) */
     if(homeFeedRowFull(pid)){ b.disabled = true; b.dataset.rowfull = HF.M.pieces[pid].row; var em = b.querySelector('em'); if(em) em.textContent = 'THE ' + HF.M.pieces[pid].row.toUpperCase() + ' ROW IS FULL'; return; }   /* nowhere at all for it: that first */

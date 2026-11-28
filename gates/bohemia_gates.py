@@ -10423,6 +10423,15 @@ GATES = [
      "S2 more shades than the PS1 pictures, P1 planted; S3 the walks through the lens (walks_px). ON THE DEMO upright and sideways, his place with his four buildings: "
      "D1 each drawn from its picture at that size, one to one; D2 his people walk their walks (moving, on the walk, never one who stands); D3 who can be tapped "
      "stands still (rule 131); P2 planted: the walkers off read red. About 2 minutes a way; --data a second", True),
+    ('HIS PLACE IS EARNED', ['node', 'gates/his_place_is_earned_gate.js'],
+     "HOME BASE 6 gate, 11/28, VAMILY rule 497 (PAOLO 11/28: 'How are buildings in my settlement unlocked... I definitely don't want it [where] you just have all "
+     "buildings unlocked at the very start of the game'): DATA E1 the unlock table (records/target/bb/home_base.json unlocks): the start exactly garden, wall, tank, "
+     "shed, every other building a way in, a short and a how line, every boss way a verb of act one, every person way a camp follower (retinue.json), every job way "
+     "a job kind the board plays; P0 planted; E2 the engine (engine/bohemia_home.js locks): nothing done opens the four, each way opens its building; P1 planted: "
+     "the old all-open table. ON THE DEMO upright and sideways, a new game: D0 the map opens the four; D1 a real tap on a middle plot: the eight not earned greyed "
+     "(darkened, the way in bright gold), 4 OF 12 BUILDINGS OPEN, P2 planted; D2 a real tap on the greyed FORGE: the desk's face says how, nothing goes up, P3 "
+     "planted; D3 the map's build and pay say LOCKED; D4 THE SMITH beaten: the forge open, 5 OF 12, a real tap puts it up, P4 planted; D5 no page error. "
+     "About 35 s a way; --data a second", True),
     ('YOUR PLACE IS EASY', ['node', 'gates/your_place_is_easy_gate.js'],
      "HOME BASE 6 gate, 11/27, VAMILY rule 492(a)(c), plan C and B (PAOLO 11/27: 'the settlement stuff on my phone was so freaking confusing... I thought it'd be "
      "more intuitive and easy to navigate'; 'build the easy shit man'): ENGINE E1 every moment its one step (engine/bohemia_home.js step: day 1 nothing, the offer, "

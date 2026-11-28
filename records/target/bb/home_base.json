@@ -483,5 +483,22 @@
     "why": { "on_road": "This is the road.", "on_water": "This is the water.", "on_wash": "A wash. It floods.", "on_rock": "Bare rock.", "walled": "Somebody's walls.", "dump": "The dump.", "town": "Somebody lives here.", "boss": "Somebody's place.", "water": "No water near.", "road": "No road in.", "ground": "Nothing here.", "nothing": "Nothing here." },
     "buttons": { "look": "LOOK FOR GROUND", "later": "LATER", "pill": "YOUR PLACE", "plant": "PLANT HERE", "walk": "WALK THERE", "close": "CLOSE", "no": "NOT YET", "in": "GO IN", "home": "YOUR PLACE" },
     "marks": { "water": "WATER", "power": "POWER", "road": "ROAD", "safe": "SAFE" }
+  },
+  "unlocks": {
+    "_about": "HIS PLACE GROWS BY WHAT HE DOES (HOME BASE 6 11/28, VAMILY rule 497; research records/BOHEMIA_HOME_BASE_EARNED_BUILDINGS_11_28_26.md). A FEW BASICS AT THE START: what a crew can put up on bare ground with what it carries ('start': true). EVERYTHING ELSE IS EARNED by what he does in the world, any one of its 'by' ways: 'boss' (that boss beaten: BohemiaBosses' own verbs, the thing the man ran), 'lives_there' (people living at his place; 'why': 'let go' a man of his company he let go), 'clout' (his name known: BohemiaRenown, Battle Brothers' renown), 'job' (a job of that kind done: the deed's 'plays', fed by JOBS 2), 'hired' (that follower joined the camp: retinue.json's id, the person who would run it, Battle Brothers' retinue), 'found' (a material brought home, 'what' and 'n': the engine reads it, nothing hands one yet: SCAVENGE's finds are the six counts; the solar's panels and the roof's sheet metal are ECONOMY FIVE's, records/target/bb/home_worth.json, which prices these buildings and whose ways are folded in here: THE CISTERN's pump, the patrol's lookout). This is the one table of the ways in; home_worth.json keeps the cost and the give. 'how' is the one line his best man says on the BUILD list; 'short' is what the greyed row says. A modder's table; words draft:true.",
+    "draft": true,
+    "garden": { "start": true },
+    "wall": { "start": true },
+    "tank": { "start": true },
+    "shed": { "start": true },
+    "pump": { "by": [{ "kind": "boss", "verb": "open" }, { "kind": "boss", "verb": "purify" }, { "kind": "boss", "verb": "catch" }], "short": "BEAT THE TAP", "how": "The pump crews answer to THE TAP. Beat him, or THE FILTER, or the man at the cistern, and the pump is ours." },
+    "solar": { "by": [{ "kind": "boss", "verb": "climb" }, { "kind": "boss", "verb": "pick" }, { "kind": "found", "what": "panels", "n": 2 }], "short": "BEAT THE CLIMB", "how": "The last panels are up on the towers. Beat THE CLIMB, or THE LOCKSMITH for the ones locked away." },
+    "stall": { "by": [{ "kind": "clout", "at": 100 }, { "kind": "job", "plays": "haul-caravan" }, { "kind": "hired", "who": "trader" }], "short": "100 CLOUT", "how": "Nobody trades with a crew nobody knows. Get to 100 CLOUT, run a caravan, or bring Memo the trader home." },
+    "roof": { "by": [{ "kind": "lives_there", "n": 1 }, { "kind": "found", "what": "sheet_metal", "n": 4 }], "short": "SOMEBODY LIVES HERE", "how": "A roof is for somebody. When one person comes to live here, we put one up." },
+    "yard": { "by": [{ "kind": "lives_there", "why": "let go", "n": 1 }, { "kind": "hired", "who": "drill_sergeant" }], "short": "A VETERAN LIVES HERE", "how": "Somebody has to drill the new ones. Let a man of ours go so he lives here, or take on Darnell the drill sergeant." },
+    "forge": { "by": [{ "kind": "boss", "verb": "smelt" }, { "kind": "boss", "verb": "press" }, { "kind": "boss", "verb": "weld" }, { "kind": "hired", "who": "blacksmith" }], "short": "BEAT THE SMITH", "how": "No forge without somebody who knows metal. Beat THE SMITH, THE PLATE or THE MACHINIST, or take on Walt the blacksmith." },
+    "lookout": { "by": [{ "kind": "boss", "verb": "look" }, { "kind": "boss", "verb": "survey" }, { "kind": "job", "plays": "patrol" }, { "kind": "hired", "who": "lookout" }], "short": "BEAT THE LENS", "how": "Take the glass off THE LENS or the map off THE SURVEYOR, walk the posts on a patrol, or take on Earl the lookout." },
+    "grinder": { "by": [{ "kind": "boss", "verb": "cook" }, { "kind": "job", "plays": "hunt-kind" }, { "kind": "hired", "who": "cook" }], "short": "BEAT THE POT", "how": "THE POT knows what to do with the dead. Beat him, bring home a hunt, or take on Graciela the cook." },
+    "progress": "{n} OF {of} BUILDINGS OPEN"
   }
 }

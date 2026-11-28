@@ -40,6 +40,7 @@ const arg = n => { const i = process.argv.indexOf(n); return i > 0 ? process.arg
 
 /* ---------------- DATA ---------------- */
 const M = JSON.parse(fs.readFileSync(path.join(ROOT, 'records/target/home_settlement/manifest.json'), 'utf8'));
+const HB = JSON.parse(fs.readFileSync(path.join(ROOT, 'records/target/bb/home_base.json'), 'utf8'));   /* rule 497: the unlock table */
 console.log('DATA');
 /* the camera, as the pipeline shoots it (an equisolid fisheye on a 36 mm sensor fitted to the longer side), from the manifest's own cams */
 function lens(cn, sh, p) {
@@ -103,9 +104,10 @@ const PROFS = ['phone_portrait', 'phone_landscape'].filter(p => !arg('--only') |
       let fr = null; for (let i = 0; i < 80 && !fr; i++) { await P.waitForTimeout(400); for (const x of P.frames()) if (/SETTLEMENT/.test(x.url()) && await x.evaluate(() => { try { return BohemiaSettlement.ready() && !!(window.__HOME_FEED && window.__HOME_FEED.on) && !!window.__HOME_PLOTS_DRAWN(); } catch (e) { return false; } }).catch(() => false)) { fr = x; break; } }
       if (fr) { for (let i = 0; i < 40; i++) { if (await fr.evaluate(() => { const a = document.getElementById('arrive'); return !(a && a.classList.contains('on')); }).catch(() => false)) break; await P.waitForTimeout(250); } await P.waitForTimeout(2500); }
       return fr; };
+    await require(path.join(ROOT, 'tools/bohemia_home_earned.js')).install(F);   /* rule 497: the yard, the forge, the lookout, the grinder earned first */
     await F.evaluate(() => { try { loopClose(); } catch (e) {} DAY.day = 2; const x0 = city.x, y0 = city.y; let at = null;
       for (let r = 2; r < 30 && !at; r++) for (let dy = -r; dy <= r && !at; dy++) for (let dx = -r; dx <= r; dx++) { const x = x0 + dx, y = y0 + dy; if (!cityWalkable(x, y)) continue; const ch = BohemiaHomeMap.choose(x, y); if (ch && ch.g && ch.g.ok) { at = [ch.x, ch.y]; break; } }
-      BohemiaHomeMap.plantAt(at[0], at[1]); const w = wagonGet() || {}; w.tape = Math.max(w.tape | 0, 30); wagonPut(w); });
+      BohemiaHomeMap.plantAt(at[0], at[1]); const w = wagonGet() || {}; w.tape = Math.max(w.tape | 0, 30); wagonPut(w); window.__HOME_EARN(true); });
     let fr = await openHis();
     if (!fr) { ok('his place opened on the demo', false); await d.close(); continue; }
     let fb = await (await fr.frameElement()).boundingBox();
@@ -141,10 +143,11 @@ const PROFS = ['phone_portrait', 'phone_landscape'].filter(p => !arg('--only') |
     /* O4 the desk fits the plot (a front plot the glass shows) */
     const front = seen3.map(o => o.n).filter(n => n >= 1 && n <= 4)[0] || 2;
     await tapPlot(front);
-    const desk4 = await fr.evaluate(() => [...document.querySelectorAll('#sbody .act[data-build], #sbody .act[data-place]')].map(e => ({ id: e.dataset.build || e.dataset.place, dis: !!e.disabled, em: ((e.querySelector('em') || {}).textContent || '').trim() })));
+    const desk4 = await fr.evaluate(() => [...document.querySelectorAll('#sbody .act[data-build], #sbody .act[data-place]')].map(e => ({ id: e.dataset.build || e.dataset.place, dis: !!e.disabled, locked: !!e.dataset.locked, em: ((e.querySelector('em') || {}).textContent || '').trim() })));
     const z4 = await view();
     const rowOf = id => { const pid = ({ garden: 'garden_bed', tank: 'water_tank', solar: 'solar_panel', roof: 'house_plain', wall: 'wall', shed: 'shed', pump: 'pump', stall: 'stall', yard: 'yard', forge: 'forge', lookout: 'lookout', grinder: 'grinder' })[id]; return pid && M.pieces[pid] ? M.pieces[pid].row : null; };
-    const fits4 = desk4.length >= 8 && desk4.every(r => rowOf(r.id) === 'front' ? !(r.dis && /FURTHER BACK|NOT ON THIS/.test(r.em)) : r.dis && r.em === 'GOES FURTHER BACK');
+    const short4 = id => ((HB.unlocks || {})[id] || {}).short || '?';   /* rule 497: a building not earned yet says how to earn it first, wherever the plot is */
+    const fits4 = desk4.length >= 8 && desk4.every(r => r.locked ? r.em.indexOf(short4(r.id)) === 0 : rowOf(r.id) === 'front' ? !(r.dis && /FURTHER BACK|NOT ON THIS/.test(r.em)) : r.dis && r.em === 'GOES FURTHER BACK');
     ok('O4 THE DESK FITS THE PLOT: front plot ' + front + ': open ' + desk4.filter(r => !r.dis).map(r => r.id).join(', ') + '; greyed ' + desk4.filter(r => r.dis).map(r => r.id + ' "' + r.em + '"').slice(0, 3).join(', ') + '...', fits4, JSON.stringify(desk4));
     ok('O8 THE CAMERA NEVER PUSHES IN: the desk open on plot ' + front + ', the whole picture at ' + z4.z + 'x above it', z4.z <= 1 && z4.cam === 1, JSON.stringify(z4));
     /* O5 it stands where he tapped: the yard on the front plot, the tank on a middle plot */

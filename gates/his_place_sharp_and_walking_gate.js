@@ -80,9 +80,10 @@ const onWalk = (w, L) => { const l = L[w.lane]; if (!l) return 99; let best = 99
       await pg.waitForTimeout(1500); await throughTheTitle(pg); await pg.waitForTimeout(1800); } });
     const P = d.page, F = d.fr;
     for (let i = 0; i < 60; i++) { if (await F.evaluate(() => !!(window.BohemiaHome && BohemiaHome.data())).catch(() => false)) break; await P.waitForTimeout(250); }
+    await require(path.join(ROOT, 'tools/bohemia_home_earned.js')).install(F);   /* rule 497: his buildings are earned first */
     await F.evaluate(() => { try { loopClose(); } catch (e) {} DAY.day = 2; let at = null; const x0 = city.x, y0 = city.y;
       for (let r = 0; r < 30 && !at; r++) for (let dy = -r; dy <= r && !at; dy++) for (let dx = -r; dx <= r; dx++) { const x = x0 + dx, y = y0 + dy; if (!cityWalkable(x, y)) continue; const c = BohemiaHomeMap.choose(x, y); if (c && c.g && c.g.ok) { at = [c.x, c.y]; break; } }
-      BohemiaHomeMap.plantAt(at[0], at[1]); const w = wagonGet() || {}; w.tape = 60; w.food = 12; wagonPut(w); ['grinder', 'forge', 'yard', 'lookout'].forEach(b => BohemiaHomeMap.placeBuild(b)); DAY.day = 3;
+      BohemiaHomeMap.plantAt(at[0], at[1]); const w = wagonGet() || {}; w.tape = 60; w.food = 12; wagonPut(w); window.__HOME_EARN(true); ['grinder', 'forge', 'yard', 'lookout'].forEach(b => BohemiaHomeMap.placeBuild(b)); DAY.day = 3;
       BohemiaHomeMap.goIn(); });
     let fr = null; for (let i = 0; i < 100 && !fr; i++) { await P.waitForTimeout(400); for (const x of P.frames()) if (/SETTLEMENT/.test(x.url()) && await x.evaluate(() => { try { return BohemiaSettlement.ready() && !!(window.__HOME_FEED && window.__HOME_FEED.on); } catch (e) { return false; } }).catch(() => false)) { fr = x; break; } }
     if (!fr) { ok('D0 his place opened by the map\'s own door', false); await d.close(); continue; }

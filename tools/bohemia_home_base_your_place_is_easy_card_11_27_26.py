@@ -22,12 +22,14 @@ for fp in a['films']:
         C = Image.new('RGB', (S, S), (18, 14, 10)); ox, oy = (S - im.width) // 2, 40 + (S - 40 - im.height) // 2
         C.paste(im, (ox, oy)); d = ImageDraw.Draw(C)
         d.text((10, 8), ('SIDEWAYS' if side else 'UPRIGHT') + ': ' + a.get('title', 'YOUR PLACE, A NEW GAME, REAL TAPS'), font=fnt, fill=(226, 196, 120))   # HOME BASE 6 11/28: a card's own title
+        if fr[i].get('cap'):   # HOME BASE 6 11/28 (rule 497): a frame's own caption, what happened off the screen (THE SMITH beaten)
+            tw = d.textlength(fr[i]['cap'], font=fnt); d.rectangle((S / 2 - tw / 2 - 12, S - 52, S / 2 + tw / 2 + 12, S - 10), fill=(18, 14, 10)); d.text((S / 2 - tw / 2, S - 46), fr[i]['cap'], font=fnt, fill=(226, 196, 120))
         for tp in taps:
             if 0 <= t - tp['t'] <= 500:
                 x, y = ox + tp['x'] * sc, oy + tp['y'] * sc; r = 16 + (t - tp['t']) / 500 * 14
                 d.ellipse((x - r, y - r, x + r, y + r), outline=(230, 196, 117), width=4)
         C.save(os.path.join(seq, '%05d.jpg' % k), quality=88); k += 1
-        if side and first is None and t > fr[0]['t'] + min(20000, (end - fr[0]['t']) / 2): first = C.copy()   # the poster: 20 s into the sideways film, or its middle when it is shorter
+        if side and first is None and t > fr[0]['t'] + (a['poster_at'] if a.get('poster_at') else min(20000, (end - fr[0]['t']) / 2)): first = C.copy()   # the poster: 20 s into the sideways film, or its middle when it is shorter
         t += 1000 * SPEED / FPS
 cmd = ['ffmpeg', '-y', '-loglevel', 'error', '-framerate', str(FPS), '-i', os.path.join(seq, '%05d.jpg'), '-vf', 'scale=720:720', '-c:v', 'libx264', '-pix_fmt', 'yuv420p',
        '-crf', '31', '-preset', 'slow', '-movflags', '+faststart', a['out']]

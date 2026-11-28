@@ -34,10 +34,11 @@ async function walk(shape) {
     for (let i = 0; i < 60; i++) { if (await F.evaluate(() => !!(window.BohemiaHome && BohemiaHome.data() && window.BohemiaHomeMap)).catch(() => false)) break; await P.waitForTimeout(250); }
     await P.evaluate(() => { window.__PLAY_BEGAN = true; });
     /* his place planted and built (HOME BASE's own calls, as its proof plants it) */
+    await require(path.join(ROOT, 'tools/bohemia_home_earned.js')).install(F);   /* rule 497: earned first */
     row.planted = await F.evaluate(() => { try { loopClose(); } catch (e) {} DAY.day = 2;
       const x0 = city.x, y0 = city.y; let at = null;
       for (let r = 2; r < 30 && !at; r++) for (let dy = -r; dy <= r && !at; dy++) for (let dx = -r; dx <= r; dx++) { const x = x0 + dx, y = y0 + dy; if (!cityWalkable(x, y)) continue; const ch = BohemiaHomeMap.choose(x, y); if (ch && ch.ok !== false) { at = [x, y]; break; } }
-      if (!at) return 'no ground'; BohemiaHomeMap.plantAt(at[0], at[1]); const w = wagonGet() || {}; w.tape = 30; w.food = 12; wagonPut(w);
+      if (!at) return 'no ground'; BohemiaHomeMap.plantAt(at[0], at[1]); const w = wagonGet() || {}; w.tape = 30; w.food = 12; wagonPut(w); window.__HOME_EARN(true);
       ['grinder', 'forge', 'yard', 'lookout'].forEach(b => BohemiaHomeMap.placeBuild(b)); DAY.day = 3; return at; }).catch(e => String(e));
     /* one of his men struck down (the condition book's afterFight), for the one who heals */
     const names = await P.evaluate(() => { try { return (BOH_START.picks().company || []).map(m => m && m.name).filter(Boolean); } catch (e) { return []; } });

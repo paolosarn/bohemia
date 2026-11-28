@@ -41,10 +41,11 @@ const townOnce = (L, doors) => { const ids = {}, names = {}, rep = [];
     const P = d.page, F = d.fr;
     try {
       for (let i = 0; i < 40; i++) { if (await F.evaluate(() => !!(window.BohemiaHome && BohemiaHome.data() && window.BohemiaCamp)).catch(() => false)) break; await P.waitForTimeout(250); }
+      await require(path.join(__dirname, '..', 'tools', 'bohemia_home_earned.js')).install(F);   /* rule 497: his buildings are earned first */
       const set = await F.evaluate(() => { try { loopClose(); } catch (e) {} DAY.day = 2;
         const x0 = city.x, y0 = city.y; let at = null;
         for (let r = 2; r < 30 && !at; r++) for (let dy = -r; dy <= r && !at; dy++) for (let dx = -r; dx <= r; dx++) { const x = x0 + dx, y = y0 + dy; if (!cityWalkable(x, y)) continue; const ch = BohemiaHomeMap.choose(x, y); if (ch && ch.g && ch.g.ok) { at = [ch.x, ch.y]; break; } }
-        BohemiaHomeMap.plantAt(at[0], at[1]); const w = wagonGet() || {}; w.tape = 30; w.food = 12; wagonPut(w);
+        BohemiaHomeMap.plantAt(at[0], at[1]); const w = wagonGet() || {}; w.tape = 30; w.food = 12; wagonPut(w); window.__HOME_EARN(true);
         ['grinder', 'forge', 'yard', 'lookout'].forEach(b => BohemiaHomeMap.placeBuild(b)); DAY.day = 3;
         ['cook', 'blacksmith', 'surgeon'].forEach(id => { try { BohemiaCamp.hire(id); } catch (e) {} });
         return { at, staff: BohemiaCamp.staff().map(s => s.id), zb: zoomBounds(), towns: Object.keys(ctBases()) }; });

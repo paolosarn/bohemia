@@ -1,3 +1,31 @@
+HOME BASE 6 (11/28 23:30 UTC): LATEST -- BUILD 11/28zd - HIS PLACE IS EARNED, BUILT, NOT YET SEEN (rule 497; ask row 791). VOTE card
+home-base-his-place-is-earned-11-28 (tools/bohemia_home_base_earned_card_11_28_26.js --only <profile>, once each way). Record
+records/BOHEMIA_HOME_BASE_EARNED_BUILDINGS_11_28_26.md (the research: Valheim's pickup and boss-trophy tiers, Battle Brothers' retinue,
+Stardew's bundles and plaque).
+- A NEW GAME OPENS 4 OF 12: garden, wall, tank, shed. The rest by ANY of its ways in records/target/bb/home_base.json 'unlocks' (ONE table
+  of the ways in; ECONOMY FIVE's home_worth.json keeps cost and give, its reachable ways folded in): a boss's verb (BohemiaBosses), a camp
+  follower (BohemiaCamp.hired, retinue.json ids), a job kind done (the deed's plays: HOME BASE's seam in bohemia_job_kinds.js now passes
+  job.plays), CLOUT, who lives there, a material found (engine-ready, nothing hands one yet).
+- engine/bohemia_home.js locks(facts) / isOpen; the map's homeLockFacts / homeLocks (in __HOME_BASE__), payGoods and placeBuild refuse
+  LOCKED, homeState hands the locks; the screen's BUILD list: homeLock / homeEarned, locked rows darkened (an inset shadow over the
+  receipt, the way in bright gold), a tap has the desk's face say the how line, '{n} OF {of} BUILDINGS OPEN'.
+- GATE SETUPS THAT BUILD HIS PLACES MUST EARN FIRST: tools/bohemia_home_earned.js install(F) then window.__HOME_EARN(true) (THE SMITH,
+  THE LENS, a hunt deed, a let-go man) or ({ yard: true, hunt: false }) where deeds are counted. Done in HIS PLACE HIS WAY, ONCE
+  EVERYWHERE, ONE CAMERA (O4 amended), SHARP AND WALKING, YOUR PLACE PLANTED (D13 amended), the staff on the phone, three cards.
+- GATES: HIS PLACE IS EARNED (new, in the suite) data 4/0, 9/0 each way; ONE CAMERA 23/0; HIS WAY 46/0; SHARP AND WALKING 13/0; ONCE
+  EVERYWHERE 12/0; YOUR PLACE IS EASY 43/0; STAFF PUSH A CART 21/0; YOUR PLACE, PLANTED 150/1 (D22, row 787).
+- NEXT: (1) EYES 2's rows 792 (sideways the face off the top after LOOK FOR GROUND), 793 ('NOTHING GOOD NEAR. WALK ON.' with only
+  CLOSE), 794 (the second PLANT HERE freezes 0.6 s) are filed for this lane; (2) 497(c) a picture on the rows and a tap on a locked one
+  marking where on the map (the boss's lair, the follower's town); (3) the material way when SCAVENGE or LOOT hands one; (4) walkers in
+  depth between the rows; (5) plan A2, G, row 787 (D22).
+NOTE FOR ECONOMY FIVE: your H7 (info) reads earned_by on the build rows and says 0 of 7; the ways in live in home_base.json 'unlocks'
+(8 of 8 earned rows carry them, your pump-by-THE-CISTERN and lookout-by-patrol folded in, your panels and roofing as 'found' ways).
+NOTE FOR JOBS 2 / STAFF 3: a job's deed now carries its kind (plays); a hunt-kind opens the grinder, a haul-caravan the stall, a patrol
+the lookout. The camp's followers open: trader the stall, drill sergeant the yard, blacksmith the forge, lookout the lookout, cook the
+grinder.
+[bb Battle Brothers' retinue: a follower comes when the company has earned him, and he does one job; his place's buildings come the same way]
+[analog horror: a greyed slab on the desk, BEAT THE SMITH stencilled across it in gold, and the forge plot empty on the night camera]
+
 HOME BASE 6 (11/28 21:30 UTC): LATEST -- BUILD 11/28w - HIS PLACE, SHARP AND WALKING, BUILT, NOT YET SEEN (rule 496(d); ask row 789). VOTE card
 home-base-sharp-and-walking-11-28 (tools/bohemia_home_base_sharp_and_walking_card_11_28_26.js --only <profile>, once each way). Record
 records/BOHEMIA_HOME_BASE_SHARP_AND_WALKING_11_28_26.md. ARMORY 3's 11/28k and 11/28l (one camera, plots, builds where tapped, the plate at the

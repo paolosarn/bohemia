@@ -95343,7 +95343,8 @@ function homeState(){
            things: (r.things || []).slice(), waiting: (r.waiting || []).slice(),
            standing: standing, lotsOpen: BohemiaHome.lotsOpen(r, standing), words: D.words, grade: r.planted ? r.planted.grade : null,
            opens: D.opens || null, places: BohemiaHome.placesOf(r, homeDay()), placeRows: D.places || null, deeds: (r.deeds || []).slice(-40), trained: homeTrainedAll(),
-           look: HOME.lookOff ? null : JSON.parse(JSON.stringify(BohemiaHome.lookOf(r))), lookRows: D.look || null };   /* __HIS_PLACE_HIS_WAY__: what he changed, and the paints and words */   /* WHAT YOU BUILD OPENS A DOOR (rule 445(b)): which build opens which of his place's doors */
+           look: HOME.lookOff ? null : JSON.parse(JSON.stringify(BohemiaHome.lookOf(r))), lookRows: D.look || null,
+           locks: homeLocks(), lockWords: (D.unlocks && D.unlocks.progress) || null };   /* rule 497: what he has earned and how the rest is earned */   /* __HIS_PLACE_HIS_WAY__: what he changed, and the paints and words */   /* WHAT YOU BUILD OPENS A DOOR (rule 445(b)): which build opens which of his place's doors */
 }
 /* (b) plant where he stands; the engine refuses a second time and a block the grade says no to */
 function homePlant(){
@@ -95461,7 +95462,18 @@ function homeBetter(x, y){
 function homeBuildRow(id){ var B = HOME.data && HOME.data.builds; return B && B[id] ? B[id] : null; }
 function homeSupplies(){ try { return wagonGet() || {}; } catch (_e) { return {}; } }
 /* the goods a build at his place costs, out of the company's supplies; refused whole when short */
+/* EARNED, NOT ALL OPEN (HOME BASE 6 11/28, rule 497): what he has done, measured here (the bosses he beat, who lives at his place, his
+   CLOUT, the jobs he did by kind), and the engine's locks from records/target/bb/home_base.json unlocks; a locked building is refused
+   here, at the source, whoever asks (the desk greys it and says how) */
+function homeLockFacts(){ var r = homeRec(), verbs = {}, plays = {}, clout = 0, hired = {};
+  try { verbs = ((window.BohemiaBosses && BohemiaBosses.state && BohemiaBosses.state()) || {}).verbs || {}; } catch (_e) {}
+  try { clout = window.BohemiaRenown && BohemiaRenown.score ? +BohemiaRenown.score() || 0 : 0; } catch (_e) {}
+  try { hired = window.BohemiaCamp && BohemiaCamp.hired ? BohemiaCamp.hired() || {} : {}; } catch (_e) {}   /* who joined the camp runs the place */
+  ((r && r.deeds) || []).forEach(function(d){ if (d && d.plays) plays[d.plays] = (plays[d.plays] | 0) + 1; });
+  return { verbs: verbs, residents: (r && r.residents) || [], clout: clout, plays: plays, hired: hired }; }
+function homeLocks(){ try { return BohemiaHome.locks(homeLockFacts()); } catch (_e) { return {}; } }
 function homePayGoods(id){
+  var L0 = homeLocks(); if (!BohemiaHome.isOpen(L0, id)) return { ok: false, locked: true, how: L0[id].how };   /* rule 497: not earned yet */
   var row = homeBuildRow(id); if (!row || !row.cost) return { ok: true, paid: {} };
   var w = wagonGet() || {}, need = {};
   for (var k in row.cost) if ((w[k] | 0) < (row.cost[k] | 0)) need[k] = row.cost[k] | 0;
@@ -95583,6 +95595,7 @@ function homePlaceLot(){ var r = homeRec(); if (!r || !r.planted) return null; v
 function homePlaceBuild(id){
   var r = homeRec(), D = HOME.data; if (!r || !D || !D.places || !D.places[id]) return { ok: false, why: 'NOT_A_PLACE' };
   if ((r.places || []).some(function(p){ return p.id === id; })) return { ok: false, why: 'ONE_OF_EACH' };
+  var L0 = homeLocks(); if (!BohemiaHome.isOpen(L0, id)) return { ok: false, why: 'LOCKED', how: L0[id].how };   /* rule 497: not earned yet */
   var lot = homePlaceLot(); if (lot == null) return { ok: false, why: 'NO_LOT' };
   var cost = D.places[id].cost || {}, w = wagonGet() || {}, need = {};
   for (var k in cost) if ((w[k] | 0) < (cost[k] | 0)) need[k] = cost[k] | 0;
@@ -95732,7 +95745,7 @@ function homeScreenOf(x, y){   /* the map's own answer (btwAt: its iso and the o
 /* one tap in: the map's own door to his place (travelTo hands his block to townTap: beside it, it opens; further, the walk there) */
 function homeGoIn(){ var r = homeRec(); if (!r || !r.planted) return false; try { return !!travelTo(null, null, [r.planted.x, r.planted.y]); } catch (_e) { return false; } }
 window.BohemiaHomeMap = { placeBuild: homePlaceBuild, press: homePress, watch: homeWatch, train: homeTrain, trainedAll: homeTrainedAll, give: homeGive, bossGifts: homeBossGifts, state: homeState, plant: homePlant, rawSeat: homeRawSeat, plantAt: homePlantAt, payGoods: homePayGoods, morning: homeMorning, workers: homeWorkers, choose: homeChoose, rename: homeRename, go: homeGo, probe: homeProbe, offer: homeOffer, billNight: homeBillNight, rec: homeRec, label: homeLabel, grind: homeGrind, grinder: homeGrinderNow, grinderState: function(){ return grindReady() ? grindSt() : null; }, grinderShows: grindShows, grinderFight: grindFightHome,
-  setLook: homeSetLook, lookOff: function(v){ HOME.lookOff = !!v; return HOME.lookOff; }, flowFacts: homeFlowFacts, goIn: homeGoIn, spots: homeSpots, screenOf: homeScreenOf };   /* __THE_GRINDER__ (HOME BASE 3): grind, grinder (what the pile makes now), grinderState for gates; __HIS_PLACE_HIS_WAY__ (HOME BASE 5): setLook, and lookOff for the gate's planted legs only */
+  setLook: homeSetLook, lookOff: function(v){ HOME.lookOff = !!v; return HOME.lookOff; }, flowFacts: homeFlowFacts, goIn: homeGoIn, spots: homeSpots, screenOf: homeScreenOf, locks: homeLocks, lockFacts: homeLockFacts };   /* __THE_GRINDER__ (HOME BASE 3): grind, grinder (what the pile makes now), grinderState for gates; __HIS_PLACE_HIS_WAY__ (HOME BASE 5): setLook, and lookOff for the gate's planted legs only */
 /* ==== /__HOME_BASE__ ==== */
 </script>
 <script src="bohemia_your_place.js"></script>  <!-- HOME BASE 6 (rule 492(a)): YOUR PLACE on the glass, the next step said by a face -->

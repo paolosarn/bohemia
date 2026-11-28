@@ -461,6 +461,7 @@ async function phoneText(P) { return P.evaluate(() => { const e = document.query
       await fr.evaluate(() => { const h = JSON.parse(JSON.stringify(window.__HOME_DESK.home)); h.planted = false; window.postMessage({ type: 'BOHEMIA_HOME', home: h, plan: null }, '*'); }); await P.waitForTimeout(900);
       const m16 = await feed();
       ok('F1 planted: a place that is not his planted place has no footage (the legs above read red on it)', !m16.on, JSON.stringify({ on: m16.on }));
+      await require(path.join(ROOT, 'tools/bohemia_home_earned.js')).install(F); await F.evaluate(() => window.__HOME_EARN({ yard: true, hunt: false }));   /* rule 497: his own three are earned first (THE SMITH, THE LENS; THE POT, beaten above, the grinder; GATE RUIZ, let go in D6, the yard) */
       await F.evaluate(() => { const bs = ctBases(), n = BohemiaBetween.mine(), t = { name: n, x: bs[n].x, y: bs[n].y, tier: mapTierOf(n) }; loopOpenTown(t); }); await P.waitForTimeout(2500); await gone15(); await close15();
       /* D17 HIS OWN BUILDINGS (rule 453(1)): the training yard, the forge, the lookout; each a door, seen in the cameras */
       const sel17 = q => fr.evaluate(q => { const e = document.querySelector(q); if (!e) return null; const r = e.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; }, q);
@@ -747,8 +748,8 @@ async function phoneText(P) { return P.evaluate(() => { const e = document.query
         let up = false; for (let i = 0; i < 20 && !up; i++) { await P.waitForTimeout(250);
           await fr.evaluate(() => { if (/^h\d+$/.test(BohemiaSettlement.state.open || '')) { const m = document.querySelector('#sbody .act[data-home="more"]'); if (m) m.click(); } }).catch(() => {});   /* one of his things under the thumb: its BUILD MORE (rule 445: his things stand on the BUILD corner) */
           up = await fr.evaluate(() => !!document.querySelector('#sbody .act[data-build]')); } if (up) break; }
-      const offs = await fr.evaluate(() => [...document.querySelectorAll('#sbody .act[data-build]')].map(b => [b.dataset.build, b.disabled, b.dataset.short || '']));
-      ok('D13 with no tape in the supplies every build that needs tape is greyed (' + offs.filter(o => o[1]).length + ' of ' + offs.length + ')', offs.length >= 8 && offs.every(o => o[1] && /tape/.test(o[2])), JSON.stringify(offs));
+      const offs = await fr.evaluate(() => [...document.querySelectorAll('#sbody .act[data-build]')].map(b => [b.dataset.build, b.disabled, b.dataset.short || '', !!b.dataset.locked]));
+      ok('D13 with no tape in the supplies every build that needs tape is greyed (' + offs.filter(o => o[1] || o[3]).length + ' of ' + offs.length + '; not earned yet, ' + offs.filter(o => o[3]).map(o => o[0]).join(', ') + ', greyed and a tap says how: rule 497)', offs.length >= 8 && offs.every(o => (o[1] || o[3]) && /tape/.test(o[2])), JSON.stringify(offs));
       const m13 = await F.evaluate(() => { const w = wagonGet() || {}; w.tape = 20; wagonPut(w); const r = BohemiaHomeMap.rec(), bk = LOT_BOOK[BohemiaBetween.mine()];
         for (const k in bk.lots) bk.lots[k].done = true;   /* what went up stands */
         const f0 = (wagonGet() || {}).food | 0; DAY.day = DAY.day + 1; lotWake(); const f1 = (wagonGet() || {}).food | 0;

@@ -209,14 +209,14 @@
     if (!rec || !t || !t.id || KINDS.indexOf(t.kind) < 0) return { ok: false, why: 'NOT_A_THING' };
     if (!rec.things) rec.things = []; if (!rec.waiting) rec.waiting = [];
     if (had(rec, t.id)) return { ok: true, again: true };
-    var x = { id: String(t.id), kind: t.kind, name: String(t.name || t.id), pic: t.pic || null, gives: t.gives || null, from: t.from || null, says: t.says || null, build: t.build || null, look: t.look || null, saved: !!t.saved, held: !!t.held, day: t.day | 0 };   /* held: a raid he held at his gate (HOME BASE 11/18) */
+    var x = { id: String(t.id), kind: t.kind, name: String(t.name || t.id), pic: t.pic || null, gives: t.gives || null, from: t.from || null, says: t.says || null, build: t.build || null, look: t.look || null, saved: !!t.saved, held: !!t.held, plays: t.plays || null, day: t.day | 0 };   /* plays: a deed's job kind (rule 497: a job kind done opens its trade) */   /* held: a raid he held at his gate (HOME BASE 11/18) */
     if (!planted(rec)) { rec.waiting.push(x); return { ok: true, waiting: true, thing: x }; }
     return place(rec, x, taken);
   }
   /* a prize or a trophy takes the back lots, from the last lot of the plan forward, never one built on (taken: lot indexes in use) */
   function place(rec, x, taken) {
     taken = taken || {};
-    if (x.kind === 'deed') { if (!rec.deeds) rec.deeds = []; x.lot = null; rec.deeds.push({ id: x.id, name: x.name, from: x.from, saved: !!x.saved, held: !!x.held, day: x.day | 0 }); rec.things.push(x); return { ok: true, placed: true, thing: x }; }
+    if (x.kind === 'deed') { if (!rec.deeds) rec.deeds = []; x.lot = null; rec.deeds.push({ id: x.id, name: x.name, from: x.from, saved: !!x.saved, held: !!x.held, plays: x.plays || null, day: x.day | 0 }); rec.things.push(x); return { ok: true, placed: true, thing: x }; }
     if (x.kind === 'person') { addResident(rec, { name: x.name, look: x.look || null, why: x.from ? 'came with ' + x.from : 'came', day: x.day | 0 }); x.lot = null; }
     else if (x.kind === 'prize' || x.kind === 'trophy') { var P = plan(), used = {}; rec.things.forEach(function (y) { if (y.lot != null) used[y.lot] = 1; }); (rec.places || []).forEach(function (y) { used[y.lot] = 1; });
       for (var i = P.lots.length - 1; i >= 0; i--) if (!used[i] && !taken[i]) { x.lot = i; break; }
@@ -336,6 +336,30 @@
     c.sort(function (a, b) { return (b.level || 1) - (a.level || 1) || (b.xp || 0) - (a.xp || 0); });
     return c[0] || null;
   }
+  /* ---------------- EARNED, NOT ALL OPEN AT THE START (HOME BASE 6 11/28, rule 497) ----------------
+     locks(f): every building of home_base.json unlocks, open or not, by which way, and the line that says how. f, what he has done,
+     measured by the map: { verbs: { verbId: anything } (the bosses beaten), residents: [{ why }] (who lives at his place), clout: n,
+     plays: { jobKind: count } (jobs done by kind), hired: { followerId: true } (who joined the camp: the person who runs it),
+     found: { material: count } (a material brought home; nothing hands one yet, SCAVENGE's finds are the six counts) }. A building
+     not in the table is open (nothing earned it shut). Pure. */
+  function lockMet(w, f) {
+    if (!w) return false;
+    if (w.kind === 'boss') return !!(f.verbs && f.verbs[w.verb]);
+    if (w.kind === 'lives_there') return (f.residents || []).filter(function (r) { return !w.why || (r && r.why === w.why); }).length >= (w.n || 1);
+    if (w.kind === 'clout') return (+f.clout || 0) >= (+w.at || 0);
+    if (w.kind === 'job') return ((f.plays || {})[w.plays] | 0) >= (w.n || 1);
+    if (w.kind === 'hired') return !!(f.hired && f.hired[w.who]);
+    if (w.kind === 'found') return ((f.found || {})[w.what] | 0) >= (w.n || 1);
+    return false;
+  }
+  function locks(f) {
+    var U = (D && D.unlocks) || {}, out = {}; f = f || {};
+    Object.keys(U).forEach(function (id) { var u = U[id]; if (id.charAt(0) === '_' || !u || typeof u !== 'object' || Array.isArray(u)) return;
+      var way = u.start ? null : (u.by || []).filter(function (w) { return lockMet(w, f); })[0] || null;
+      out[id] = { open: !!u.start || !!way, by: u.start ? 'start' : way ? way.kind : null, how: u.how || '', short: u.short || '' }; });
+    return out;
+  }
+  function isOpen(L, id) { return !L || !L[id] || !!L[id].open; }
   function save(rec) { try { return JSON.stringify(rec); } catch (e) { return null; } }
   function load(txt, seed) {
     var r = null; try { r = JSON.parse(txt || 'null'); } catch (e) { r = null; }
@@ -346,7 +370,7 @@
 
   var API = { setData: setData, data: data, grade: grade, best: best, make: make, planted: planted, plant: plant, nameOf: nameOf, rename: rename,
               addResident: addResident, prizesFrom: prizesFrom, note: note, tell: tell, whoFor: whoFor, give: give, placeWaiting: placeWaiting, buildPlace: buildPlace, placesOf: placesOf, trainCost: trainCost, train: train, trained: trained, bill: bill, plan: plan, roadCheck: roadCheck, lotsOpen: lotsOpen, save: save, load: load,
-              lookOf: lookOf, setLook: setLook, signText: signText, step: step, bestMan: bestMan, spots: spots, gives: gives };
+              lookOf: lookOf, setLook: setLook, signText: signText, step: step, bestMan: bestMan, spots: spots, gives: gives, locks: locks, isOpen: isOpen };
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
   root.BohemiaHome = API;
 })(typeof window !== 'undefined' ? window : this);
