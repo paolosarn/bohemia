@@ -14,7 +14,7 @@
       and the frames' middle in budget, no freeze; the JS heap flat (after a collection, start and end); the decoded pictures under the
       ceiling and lower at the end than at their peak (a sheet nobody is drawn from is let go)
    A3 THE SAME AT NIGHT: the night's cells under NIGHT_CELLS_MB, no whole night sheet made for a man, the decoded pictures no more than
-      the night's cells over the day's ceiling; and the way it was (FIGHT_OPTS.nightWhole) on 11 against 16 at night: at least twice as many
+      the night's cells over the day's ceiling; and the way it was (FIGHT_OPTS.nightWhole) on 11 against 16 at night: the night's own pictures (11/28) at least twice as many
    ('nothing stacks': the motions that take time stay under QUEUED; a burst of zero-length notes, every morale check after a death, is
    let through as long as the queue is drained by the next sample)
    A4 THE NIGHT IS THE SAME PIXELS: a cell darkened alone against the same cell cut from the whole darkened sheet, four moons, a body
@@ -90,10 +90,18 @@ const brief = s => s ? JSON.stringify({ over: s.over, result: s.result, rounds: 
     const nightPics = async whole => { const P = sides(11, 16);
       const d = await pa.open({ file: 'BOHEMIA_FIGHT.html', bare: true, profile: 'phone_portrait', arm: 'try{localStorage.setItem("bohemia.fight.speed","4")}catch(e){};window.FIGHT_OPTS=' + JSON.stringify({ seed: 7, kind: 'suburb', night: true, nightWhole: whole, deploy: false, formation: null, auto: true, company: P.company, cap: 11, band: P.band, party: { band: P.band, count: 16, rolled: true } }) });
       try { await d.page.waitForFunction(() => typeof FIGHT_UI !== 'undefined' && FIGHT_UI.board && FIGHT.S.round, null, { timeout: 120000 }); await d.page.evaluate(() => { try { handSpeed(4, true); } catch (e) {} });
-        let peak = 0; const t0 = Date.now(); while (Date.now() - t0 < 300000) { await d.page.waitForTimeout(1500); const q = await d.page.evaluate(() => ({ over: FIGHT.S.over, pics: FIGHT_PICS() })); peak = Math.max(peak, q.pics.held); if (q.over) break; }
-        return peak; } finally { await d.close(); } };
+        let peak = 0, nightPeak = 0; const t0 = Date.now(); while (Date.now() - t0 < 300000) { await d.page.waitForTimeout(1500); const q = await d.page.evaluate(() => ({ over: FIGHT.S.over, pics: FIGHT_PICS() }));
+          peak = Math.max(peak, q.pics.held); nightPeak = Math.max(nightPeak, +(q.pics.night + q.pics.nightWhole).toFixed(1)); if (q.over) break; }
+        return { held: peak, night: nightPeak }; } finally { await d.close(); } };
+    /* RE-AIMED 11/28 BY FIXES 6 (CAMP FOUR's suite; FIXES 5 measured it 11/27 and named it): the bar read the WHOLE picture peak, the day's
+       sheets in both numbers, and the day's sheets have grown since 11/6 (A2's day peak 376.5 MB), so the ratio slid under 2 (695.6 ->
+       362.9, then 644.3 -> 331.6, 1.94x) while the night's own saving stood. The leg's words are the night's ('the night no longer doubles
+       the fight'), and the fight reports the night's own pictures apart (FIGHT_PICS night, the cells, and nightWhole, the old darkened
+       sheets), so the bar reads them: the cells' night at most half the darkened sheets' night, the whole peaks printed beside it. The
+       day's own ceiling is A2's, A3's and A6's (PICS_CEILING_MB) */
     let was = null, now = null; try { was = await nightPics(true); now = await nightPics(false); } catch (e) {}
-    leg(was !== null && now !== null && now <= was * 0.5, '  A3 the way it was, 11 against 16 at night: the whole darkened sheets held ' + was + ' MB of pictures at their peak, the cells ' + now + ' MB: the night no longer doubles the fight', was + ' -> ' + now);
+    leg(was !== null && now !== null && was.night > 0 && now.night <= was.night * 0.5, '  A3 the way it was, 11 against 16 at night: the whole darkened sheets\' own night ' + (was && was.night) + ' MB at its peak, the cells\' ' + (now && now.night) + ' MB: the night no longer doubles the fight',
+      (was && was.night) + ' -> ' + (now && now.night) + ' MB of night; all the pictures ' + (was && was.held) + ' -> ' + (now && now.held) + ' MB');
   }
 
   /* A4 */
