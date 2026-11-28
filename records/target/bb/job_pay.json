@@ -539,6 +539,47 @@
       "fights": 3,
       "why": "killing work: 6 h x 2.75 + 3 fights x 26 x 3"
     },
+    "jb-hunt-coyotes": {
+      "pay": 40,
+      "before": 40,
+      "violent": true,
+      "kind": "hunt-kind",
+      "skulls": 1,
+      "hours": 3,
+      "fights": 1,
+      "heads": 3,
+      "why": "killing work: 3 h x 2.75 + 3 heads / 3 a fight x 26 x 1, the floor 40"
+    },
+    "jb-line-church": {
+      "pay": 33,
+      "before": 80,
+      "violent": false,
+      "kind": "the-line",
+      "skulls": 2,
+      "hours": 6.7,
+      "fights": 0.35,
+      "why": "no killing: 6.7 h x 2.06 + 0.35 fights (the chance) x 26 x 2"
+    },
+    "jb-line-network": {
+      "pay": 42,
+      "before": 120,
+      "violent": false,
+      "kind": "the-line",
+      "skulls": 3,
+      "hours": 6.7,
+      "fights": 0.35,
+      "why": "no killing: 6.7 h x 2.06 + 0.35 fights (the chance) x 26 x 3"
+    },
+    "jb-line-volunteers": {
+      "pay": 23,
+      "before": 40,
+      "violent": false,
+      "kind": "the-line",
+      "skulls": 1,
+      "hours": 6.7,
+      "fights": 0.35,
+      "why": "no killing: 6.7 h x 2.06 + 0.35 fights (the chance) x 26 x 1"
+    },
     "jb-restore-chapel": {
       "pay": 84,
       "before": 0,
@@ -598,6 +639,36 @@
       "hours": 1.9,
       "fights": 3,
       "why": "killing work: 1.9 h x 2.75 + 3 fights x 26 x 2"
+    },
+    "jb-road-clinic": {
+      "pay": 112,
+      "before": 80,
+      "violent": true,
+      "kind": "road-crews",
+      "skulls": 2,
+      "hours": 2.6,
+      "fights": 2,
+      "why": "killing work: 2.6 h x 2.75 + 2 fights x 26 x 2"
+    },
+    "jb-road-freeway": {
+      "pay": 164,
+      "before": 120,
+      "violent": true,
+      "kind": "road-crews",
+      "skulls": 3,
+      "hours": 2.6,
+      "fights": 2,
+      "why": "killing work: 2.6 h x 2.75 + 2 fights x 26 x 3"
+    },
+    "jb-road-scrap": {
+      "pay": 60,
+      "before": 40,
+      "violent": true,
+      "kind": "road-crews",
+      "skulls": 1,
+      "hours": 2.6,
+      "fights": 2,
+      "why": "killing work: 2.6 h x 2.75 + 2 fights x 26 x 1"
     },
     "jb-root-pures": {
       "pay": 114,

@@ -1,6 +1,20 @@
 # JOBS (one file per lane, written only by JOBS; newest block on top)
 
-JOBS TWO (session_01GKDyuunbmA8XDuHfDsuDVe): 11/27 LATEST -- BUILD 11/27zzd - THE CARAVAN GOES TOWN TO TOWN, BUILT, NOT YET SEEN (rules
+JOBS TWO (session_01GKDyuunbmA8XDuHfDsuDVe): 11/28 LATEST -- BUILD 11/28t - THE ROAD AND THE LINE, BUILT, NOT YET SEEN (rule 494(c)(d)(e);
+ask row 776). VOTE jobs2-the-road-11-28 and jobs2-the-line-11-28 (STAND-INS: each kind's card on its town's board). Record
+records/BOHEMIA_JOBS_TWO_THE_ROAD_AND_THE_LINE_11_28_26.md.
+- Two kinds told as legs (BOHEMIA_JOB_KINDS.json): road-crews (road, road, client: two toll crews on the paved road) and the-line (town
+  with an hour, town with an hour, client; a road twist 0.35). Three people each (jb-road-*, jb-line-*), the coyote hunt jb-hunt-coyotes.
+- job_kinds legSpot: a job's towns are different towns, the nearest other town before a made place (__THE_LINE__). board_shelf: a town's
+  own people take turns asking first (__THE_TOWNS_PEOPLE_TAKE_TURNS__); the valley's pass has a last resort (a board's last job, never its
+  first, whose kind is on offer elsewhere): all nine kinds on day 1 on the demo.
+- GATES: THE ROAD AND THE LINE 5/0 (new; R3 and R4 play both start to end on the demo), THE KINDS HE MEETS 7/0, A JOB HAS ONE DOOR 4/0,
+  THE BOARDS ALWAYS HAVE WORK 24/0, THE NEW KINDS 6/0 (N4's text check moved to the turn-taking line).
+- NEXT: (1) 493(c) the company's next goal on the phone, a face says it (BB ambitions: bb_all/0053 Ambitions, GROK_123; renown.json
+  gains.ambition 100; HOME BASE 6's 'your best man tells you the next step' is the face to reuse, one voice). (2) GAP 3 draw him out
+  (BESTIARY 4's champions), GAP 4 the dirty work (FACTIONS, WORLD 16's caravans). (3) THE JOBS' PART roster read. (4) paid-to-match.
+
+JOBS TWO (session_01GKDyuunbmA8XDuHfDsuDVe): 11/27 -- BUILD 11/27zzd - THE CARAVAN GOES TOWN TO TOWN, BUILT, NOT YET SEEN (rules
 493(a), 494(a)(b); ask rows 774, 775, 783, 784). VOTE jobs2-the-caravan-goes-town-to-town-11-27
 (STAND-IN: the board and the caravan's card on the phone, the first day of each kind before and now). Record records/BOHEMIA_JOBS_TWO_THE_KINDS_HE_MEETS_11_27_26.md. Content 723b7f22c.
 - 493(a): EYES 2 (row 783) was right and this lane's fit tool was wrong (it sets levels, never climbs men): measure anything past day 20

@@ -2446,6 +2446,11 @@ GATES = [
      '(Battle Brothers\' arena guard at half), the math past the job\'s most fills a thinned faction and sends men a rung up, and a champion '
      'is rolled Battle Brothers\' way (none on one star, about half the three-star late bands) with his numbers, his skull, his kit at the '
      'top and a prize that always drops (records/BOHEMIA_BESTIARY_FOUR_THE_ENEMY_GROWS_AND_CHAMPIONS_11_27_26.md).', True),
+    ('THE ROAD AND THE LINE', ['node', 'gates/the_road_and_the_line_gate.js'],
+     'JOBS 2 11/28, rule 494(c)(d)(e): two Battle Brothers contract kinds we did not have, told as legs: THE ROAD (Intercept Raiding '
+     'Parties: two toll crews on the paved road, each a fight) and THE LINE (Patrol: the colours walked through two other towns, an hour at '
+     'each gate); both played start to end on the demo and paid; a town\'s own people take turns asking first; a hunt a new crew of three '
+     'can take (records/BOHEMIA_JOBS_TWO_THE_ROAD_AND_THE_LINE_11_28_26.md).', True),
     ('THE KINDS HE MEETS', ['node', 'gates/the_kinds_he_meets_gate.js'],
      'JOBS 2 11/27, rule 494(a)(b): in a run like his on the real boards every kind the map plays is offered by day 6, the caravan on '
      'day 1 and one that goes TOWN TO TOWN by day 3; a board mixes kinds; a camp shows two jobs, a town three, a fortress four; every '

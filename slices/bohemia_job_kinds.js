@@ -1182,12 +1182,17 @@
      A lost fight leaves the ones still standing; the job waits on them. A modder writes a kind as a row. */
   function legsKind(kind) { var k = K(kind); return k && Array.isArray(k.legs) && k.legs.length ? k : null; }
   function legNow(job) { return job && job.legs ? job.legs[job.li | 0] || null : null; }
-  function legSpot(L, town, prev, R) {
+  function legSpot(L, town, prev, R, used) {
     var b = L.blocks || [6, 12];
     if (L.go === 'client') { var d = gate(town.x, town.y) || [town.x, town.y]; return { x: d[0], y: d[1], town: true, name: town.name }; }
     if (L.go === 'town') {
-      var ts = towns().filter(function (t) { var dd = cheb(t.x, t.y, town.x, town.y); return t.name !== town.name && dd >= b[0] && dd <= b[1]; });
+      /* JOBS 2 11/28 __THE_LINE__: a town a job already goes to is not its next town (MEASURED: the Church's line went to the Colorful
+         twice), and with no town in the leg's range the nearest other one stands before a made place (the Network's line found one) */
+      var other = function (t) { return t.name !== town.name && (used || []).indexOf(t.name) < 0; };
+      var ts = towns().filter(function (t) { var dd = cheb(t.x, t.y, town.x, town.y); return other(t) && dd >= b[0] && dd <= b[1]; });
       ts.sort(function () { return R() - 0.5; });
+      var far = towns().filter(function (t) { return other(t) && ts.indexOf(t) < 0; }).sort(function (a, c) { return Math.abs(cheb(a.x, a.y, town.x, town.y) - b[1]) - Math.abs(cheb(c.x, c.y, town.x, town.y) - b[1]) || (a.name < c.name ? -1 : 1); });
+      ts = ts.concat(far.slice(0, 4));
       for (var i = 0; i < ts.length; i++) { var g = gate(ts[i].x, ts[i].y); if (g && route(city.x, city.y, g[0], g[1])) return { x: g[0], y: g[1], town: true, name: ts[i].name }; }
       L.go = 'spot'; if (!L.name) L.name = L.alt || 'THE CROSSROADS';   /* no town in range: a place out there, still named by the row */
     }
@@ -1201,9 +1206,10 @@
   function makeLegs(job, k, row, town, R) {
     var legs = ((row && Array.isArray(row.legs) && row.legs.length) ? row.legs : k.legs).map(function (L) { return JSON.parse(JSON.stringify(L)); });   /* WORLD 9: a board row may carry its own legs (a named giant's hunt is big game with its own animal) */
     if (k.twist && k.twist.leg && R() < (+k.twist.rate || 0)) { legs.splice(clamp(k.twist.at | 0, 0, legs.length - 1), 0, JSON.parse(JSON.stringify(k.twist.leg))); job.twist = k.twist.id || 'twist'; }
-    var prev = { x: town.x, y: town.y };
+    var prev = { x: town.x, y: town.y }, usedTowns = [];
     for (var i = 0; i < legs.length; i++) { var L = legs[i], A = L.go === 'again' ? legs[clamp(L.at | 0, 0, i - 1)] : null,   /* JOBS 11/11: 'again' is a leg before it (Restore Location's walk back with the workers); 'round' is out from the client's own town (Break Siege) */
-        p = A ? { x: A.x, y: A.y, town: A.town, name: A.townName } : legSpot(L, town, L.round ? { x: town.x, y: town.y } : prev, R); if (!p) return false;
+        p = A ? { x: A.x, y: A.y, town: A.town, name: A.townName } : legSpot(L, town, L.round ? { x: town.x, y: town.y } : prev, R, usedTowns); if (!p) return false;
+      if (p.town && p.name && L.go !== 'client') usedTowns.push(p.name);
       if (A && !L.name) L.name = A.name;
       L.x = p.x; L.y = p.y; L.town = !!p.town; L.townName = p.name || null; if (!L.name && p.name) L.name = p.name;
       if (L.fight) { var n = L.fight.n; if (n === 'party' || !n) { try { n = partyMath('job', { skulls: job.skulls }).count; } catch (e) { n = 3; } n = legShare(n, L.fight); } L.fight.left = Math.max(1, n | 0); }   /* JOBS 11/10: a leg's share */

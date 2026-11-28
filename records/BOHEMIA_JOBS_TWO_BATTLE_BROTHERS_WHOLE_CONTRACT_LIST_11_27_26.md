@@ -1,5 +1,9 @@
 # JOBS 2 -- BATTLE BROTHERS' WHOLE CONTRACT LIST, EACH A BOHEMIA VERSION OR A REASON (VAMILY rule 494(c)), 11/27/26
 
+*** 11/28 BUILT (records/BOHEMIA_JOBS_TWO_THE_ROAD_AND_THE_LINE_11_28_26.md): GAP 1 THE LINE (the-line), GAP 2 THE ROAD (road-crews),
+GAP 6 the coyotes. CORRECTED: GAP 5 was never missing: WATCH (night-watch, 11/14) is Hold Fortress, a place out there held through a
+night. Left: GAP 3 draw him out, GAP 4 the dirty work; the reasons stand. ***
+
 Paolo 11/27: 'in Battle Brothers there's so many different quest types... I feel like we're not doing enough in a lot of that
 universe'. Rule 494(c): research first, cited, every Battle Brothers contract type and what it asks the player to do on the map; each a
 Bohemia version (realism first: the crash, batteries, the factions) or a written reason why not; the ones that use the map first.

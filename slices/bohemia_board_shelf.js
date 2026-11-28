@@ -166,15 +166,24 @@
       var legsK = function (k) { var r = D0 && D0.kinds && D0.kinds[k]; return !!(r && Array.isArray(r.legs) && r.legs.length); };
       var onOffer = {}; order.forEach(function (p) { (own[p.name] || []).slice(0, want[p.name]).forEach(function (o) { var k = kindOfJ(KJd, o); if (k) onOffer[k] = 1; }); });
       var nine = {}; SHELF.offers.forEach(function (o) { var k = kindOfJ(KJd, o); if (k && !onOffer[k] && KJd.built(k) && !legsK(k) && k !== 'clear-crew') nine[k] = 1; });
+      var offerN = function (k) { var n = 0; order.forEach(function (p) { (own[p.name] || []).slice(0, want[p.name]).forEach(function (o) { if (kindOfJ(KJd, o) === k) n++; }); }); return n; };
       Object.keys(nine).sort(function (a, b) { return kindsHeld(KJd, a) - kindsHeld(KJd, b) || (a < b ? -1 : 1); }).forEach(function (k) {
-        for (var i = 0; i < order.length; i++) { var p = order[i], mine = own[p.name] || [], w = want[p.name] || 1; if (frozen[p.name]) continue;
-          var kinds = mine.slice(0, w).map(function (o) { return kindOfJ(KJd, o); }), slot = mine.length < w ? mine.length : -1;
-          if (slot < 0) { var j = w - 1, lk = kinds[j]; if (mine[j] && !mine[j].when && !mine[j].towns && (legsK(lk) || kinds.indexOf(lk) < j)) slot = j; }
-          if (slot < 0) continue;
-          var got = pickOwn(p, day, { traits: p.traits || [], held: opt.held, done: opt.done, crew: p.crew || opt.crew, draft: true, kind: k }, taken, 1, [])[0];
-          if (!got) continue;
-          if (slot < mine.length) { delete taken[mine[slot].id]; mine[slot] = got; } else mine.push(got);
-          own[p.name] = mine; taken[got.id] = p.name; break; } }); }
+        /* three tries, the gentlest first: an empty slot or a last job that repeats a kind on its board or is played by legs (never news,
+           never the town's own person); then, as a last resort, a board's last job (never its first) whose kind is on offer at another
+           place too (MEASURED on the demo: in the first days every board was its market day's work and its own person, and hunting was
+           never dealt by day 13), so no kind leaves the valley's boards for the one that comes */
+        for (var pass = 0; pass < 2; pass++) { var placed = false;
+          for (var i = 0; i < order.length && !placed; i++) { var p = order[i], mine = own[p.name] || [], w = want[p.name] || 1; if (frozen[p.name]) continue;
+            var kinds = mine.slice(0, w).map(function (o) { return kindOfJ(KJd, o); }), slot = mine.length < w ? mine.length : -1;
+            if (slot < 0) { var j = w - 1, lk = kinds[j];
+              if (pass === 0 && mine[j] && !mine[j].when && !mine[j].towns && (legsK(lk) || kinds.indexOf(lk) < j)) slot = j;
+              if (pass === 1 && j > 0 && mine[j] && offerN(lk) >= 2) slot = j; }
+            if (slot < 0) continue;
+            var got = pickOwn(p, day, { traits: p.traits || [], held: opt.held, done: opt.done, crew: p.crew || opt.crew, draft: true, kind: k }, taken, 1, [])[0];
+            if (!got) continue;
+            if (slot < mine.length) { delete taken[mine[slot].id]; mine[slot] = got; } else mine.push(got);
+            own[p.name] = mine; taken[got.id] = p.name; placed = true; }
+          if (placed) break; } }); }
     for (var r2 = 0; r2 < RESERVE; r2++) order.forEach(function (p) {   /* then each place's next, what it posts when the floor keeps one back */
       if (frozen[p.name] || own[p.name].length >= want[p.name] + RESERVE || own[p.name].length > want[p.name] + r2) return;
       var got = pickOwn(p, day, po(p, true), taken, own[p.name].length + 1, own[p.name]);
@@ -284,7 +293,10 @@
     ['sickness', 'market_day'].forEach(function (t) {   /* what is happening here asks first */
       if (traits.indexOf(t) >= 0) take(all.filter(function (o) { return o.when === t && trusted(o, TR); }), Math.min(n, out.length + 1));   /* __THE_TOWN_REMEMBERS__: the news's work is trusted the same */
     });
-    if (own.length) take(own, Math.min(n, out.length + 1), true);
+    if (own.length) {   /* JOBS 2 11/28 __THE_TOWNS_PEOPLE_TAKE_TURNS__: with several of its own people a town's first asker turns with the window (MEASURED:
+      the Trades' two, the copper truck and the scrap road, and the copper truck asked first in every one of the first four windows) */
+      var ro = own.slice().sort(function (a, b) { return a.id < b.id ? -1 : 1; }), st = win % ro.length, had0 = out.length; ro = ro.slice(st).concat(ro.slice(0, st));
+      for (var q = 0; q < ro.length && out.length === had0; q++) take([ro[q]], Math.min(n, out.length + 1), true); }
     var SJ = shortJK();   /* __THE_WORK_FOLLOWS_WHAT_IS_SHORT__: what the valley is short of asks next: one job that brings it */
     if (SJ && shortSig()) take(ordinary.filter(function (o) { try { return SJ.short(o).mult > 1; } catch (e) { return false; } }), Math.min(n, out.length + 1), true);
     take(ordinary, n);
