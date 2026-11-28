@@ -1,11 +1,11 @@
 {
- "when": "2026-11-27T22:36:04.758Z",
+ "when": "2026-11-28T20:13:29.059Z",
  "minBody": 100,
  "files": {
-  "code": 636,
-  "slices": 339,
-  "engine": 297,
-  "modules": 359,
+  "code": 640,
+  "slices": 341,
+  "engine": 299,
+  "modules": 363,
   "dataJs": 10
  },
  "core": [
@@ -13,13 +13,16 @@
   "engine/bohemia_arrivaltraits.js",
   "engine/bohemia_bag_sort.js",
   "engine/bohemia_barber.js",
+  "engine/bohemia_blackbox.js",
   "engine/bohemia_camp.js",
   "engine/bohemia_camp_life.js",
   "engine/bohemia_century.js",
+  "engine/bohemia_champion.js",
   "engine/bohemia_condition.js",
   "engine/bohemia_crawl.js",
   "engine/bohemia_crew_door.js",
   "engine/bohemia_crew_faces.js",
+  "engine/bohemia_district_look.js",
   "engine/bohemia_economy.js",
   "engine/bohemia_ending.js",
   "engine/bohemia_fight_kinds.js",
@@ -34,12 +37,14 @@
   "engine/bohemia_housing.js",
   "engine/bohemia_idles.js",
   "engine/bohemia_job_pay.js",
+  "engine/bohemia_ladderwalk.js",
   "engine/bohemia_livingmap.js",
   "engine/bohemia_long_injury.js",
   "engine/bohemia_lotbuild.js",
   "engine/bohemia_march_acts.js",
   "engine/bohemia_meet_ground.js",
   "engine/bohemia_names.js",
+  "engine/bohemia_packs.js",
   "engine/bohemia_people_mix.js",
   "engine/bohemia_place.js",
   "engine/bohemia_place_book.js",
@@ -117,9 +122,10 @@
   "slices/bohemia_ui_no_scroll.js",
   "slices/bohemia_ui_nothing_pops.js",
   "slices/bohemia_ui_three_items.js",
-  "slices/bohemia_world_state_map.js"
+  "slices/bohemia_world_state_map.js",
+  "slices/bohemia_your_place.js"
  ],
- "coreBytes": 21278860,
+ "coreBytes": 21398245,
  "biggest": [
   {
    "file": "slices/BOHEMIA_RUN_CURRENT.html",
@@ -127,11 +133,11 @@
   },
   {
    "file": "slices/BOHEMIA_CITY_WORLD.html",
-   "bytes": 6840719
+   "bytes": 6805224
   },
   {
    "file": "slices/BOHEMIA_ALPHA_0_9.html",
-   "bytes": 6668518
+   "bytes": 6668711
   },
   {
    "file": "slices/BOHEMIA_VOTE_CURRENT.html",
@@ -163,7 +169,7 @@
   },
   {
    "file": "slices/BOHEMIA_DEMO.html",
-   "bytes": 4016477
+   "bytes": 4016670
   },
   {
    "file": "slices/BOHEMIA_CITY_TILES_08.js",
@@ -224,19 +230,19 @@
  ],
  "pages": {
   "slices/BOHEMIA_FIGHT.html": {
-   "bytes": 1298487,
-   "lines": 14058,
+   "bytes": 1326972,
+   "lines": 14341,
    "inlineScripts": 4,
-   "externalScripts": 18,
-   "codeBytes": 731450,
-   "commentBytes": 459408,
-   "stringBytes": 61934,
+   "externalScripts": 19,
+   "codeBytes": 747075,
+   "commentBytes": 468811,
+   "stringBytes": 62715,
    "dataUriBytes": 0,
    "dataScriptBytes": 0,
    "namedPatches": 112,
    "blocks": 29,
    "closedBlocks": 27,
-   "hookLines": 428,
+   "hookLines": 427,
    "topHooked": [
     [
      "ARMORY_THREE",
@@ -300,8 +306,154 @@
      1
     ]
    ],
+   "hooksBy": {
+    "AN_INSIDE_SHOWS_ITS_CEILING": 4,
+    "ARMORY_THREE": 34,
+    "AUTO_AT_4X_NEVER_CRASHES": 11,
+    "AUTO_KNOWS_ITS_MAN": 7,
+    "A_BIG_INSIDE_FROM_ITS_DATA": 4,
+    "A_BLOCK_S_KIND_IS_READ_ONCE": 1,
+    "A_FIGHT_STARTS_ONCE": 1,
+    "A_MAN_IS_DRAWN_ONCE": 4,
+    "A_PICTURE_IS_MADE_ONCE_A_SESSION": 1,
+    "A_PLAIN_CELL_IS_NOT_THE_PLACE": 1,
+    "A_ROW_IS_READ_ONCE": 1,
+    "A_SHEET_DECODES_OFF_THE_GLASS": 2,
+    "A_WORD_STAYS_LONG_ENOUGH_TO_READ": 1,
+    "CHAMPIONS_ARE_NAMED_MEN": 3,
+    "DAMAGE_STAYS": 2,
+    "EACH_ORIGIN_ITS_OWN": 7,
+    "EVERYBODY_IDLES": 2,
+    "EVERYBODY_IS_STRAPPED": 8,
+    "EVERY_BEAST_ITS_OWN_WORD": 1,
+    "EVERY_BUILDING_ON_THE_ROAD": 1,
+    "EVERY_LINE_AGREES": 5,
+    "EVERY_SHOT_IS_FELT": 7,
+    "EVERY_TILE_ITS_COST_AND_EFFECT": 4,
+    "EVERY_TURN_READS": 2,
+    "EVERY_ZONE_ITS_GROUND": 1,
+    "HIS_MAN_IN_THE_LINEUP": 2,
+    "HIS_TURN_IS_SPENT_ON_THE_CARD": 2,
+    "NEVER_CHOPPY": 6,
+    "NOTHING_TO_PRESS_ON_THEIR_TURN": 1,
+    "NO_AMMO_NO_SHOT": 3,
+    "NO_PICTURE_DECODED_MID_PLAY": 1,
+    "ONE_AUDIOCONTEXT": 1,
+    "ONE_BEAT_FOR_EVERYTHING": 1,
+    "ONE_BOARD_FOR_EVERY_MOUTH": 2,
+    "ONE_END_SCREEN": 3,
+    "ONE_MOUTH_AT_A_TIME": 1,
+    "ROOM_TO_RUN": 6,
+    "SOUNDS_TWO_ON_THE_BEAT": 5,
+    "STANDING_WATER_IS_SWAMP": 2,
+    "THE_ARENA": 14,
+    "THE_ARMORY": 1,
+    "THE_ARMOUR_DRAWS_THROUGH_THE_FIGHT": 1,
+    "THE_ARMOUR_HE_WEARS_SHOWS": 6,
+    "THE_BAKE_DOES_NOT_FREEZE": 11,
+    "THE_BOARDS_WEAR_THEIR_DRESSING": 5,
+    "THE_BOARD_HANDED_WHOLE": 4,
+    "THE_BOARD_IS_THE_CITY_AT_THAT_SPOT": 11,
+    "THE_BOSS_ARRIVES": 1,
+    "THE_BOSS_IS_A_MAN": 1,
+    "THE_CAMP_COMES_UP_AT_ONCE": 2,
+    "THE_CAMP_ON_THE_BOARD": 2,
+    "THE_CAMP_RUNS_SCARED": 5,
+    "THE_CAP_IS_ON_THE_GLASS": 2,
+    "THE_CARD_THAT_OPENS_A_FIGHT": 2,
+    "THE_CASINO_FLOOR": 4,
+    "THE_CELL_SAYS_WHERE": 4,
+    "THE_COMPANY_TAKES_BATTLE_BROTHERS_CAP": 2,
+    "THE_CRAWL": 2,
+    "THE_CREW_STARTS_ON_ITS_CELL": 7,
+    "THE_CUT": 2,
+    "THE_DATA_COMES_IN_ONE_ROUND_TRIP": 2,
+    "THE_DRONE_ON_THE_BIG_ROW": 1,
+    "THE_FACE_SHOWS_UNDER_THE_HELMET": 2,
+    "THE_FALL_IS_HEARD_ON_ITS_BEAT": 3,
+    "THE_FIGHTS_WEIGHT": 17,
+    "THE_FIGHT_DRAWS_ITS_OWN_SHEETS": 2,
+    "THE_FIGHT_IS_READ_WHILE_HE_READS_THE_CARD": 1,
+    "THE_FIGHT_LETS_GO": 1,
+    "THE_FIGHT_RESTS_UNDER_THE_END_SCREEN": 1,
+    "THE_FIGHT_SAVES_AT_ITS_START": 1,
+    "THE_FLOOD_TUNNELS": 9,
+    "THE_FREEWAY_FIGHT": 6,
+    "THE_GROUND_AT_WHAT_THE_GLASS_SHOWS": 1,
+    "THE_GROUND_DECODES_OFF_THE_GLASS": 1,
+    "THE_HELD_SHEETS_DECODE_OFF_THE_PAGE": 1,
+    "THE_LAST_HIT_ON_THE_CARD": 4,
+    "THE_MANS_CARD_ON_THE_PHONE": 6,
+    "THE_MANS_SHEET": 2,
+    "THE_OLD_LAYOUT_THE_NEW_HOUSES": 9,
+    "THE_OTHER_LIGHT_IS_THE_SAME_BOARD": 1,
+    "THE_PARKING_GARAGE": 4,
+    "THE_RANGE_CARD_ON_THE_GROUND": 1,
+    "THE_RECEIPT_IS_GONE": 3,
+    "THE_RING_IS_ONE_CANVAS": 1,
+    "THE_ROUNDS_ON_THE_CARD": 1,
+    "THE_ROWS_COME_BACK_IN_ONE_READ": 1,
+    "THE_SCREEN_READS_THE_PERSON": 2,
+    "THE_SECOND_FACE_STRIP": 2,
+    "THE_SHEETS_ARE_PACKED": 4,
+    "THE_SHEET_HOLDS_ITS_PIECES": 1,
+    "THE_SIX_GUNS": 5,
+    "THE_SPOILS": 1,
+    "THE_STAFF_FIGHT_TOO": 25,
+    "THE_STAFF_PUSH_A_CART": 11,
+    "THE_STALE_TURN_TELL": 1,
+    "THE_STRAPPED_BOSS": 1,
+    "THE_STREETS_JOIN": 3,
+    "THE_STRIP_KEEPS_ITS_TURN": 7,
+    "THE_TURN_IS_ITS_OWN": 1,
+    "THE_WHY_IS_A_TAPE": 4,
+    "THE_WHY_LINE": 9,
+    "THE_WHY_LINE_IS_TRUE": 3,
+    "THE_WINDED_MAN_ACTS": 10,
+    "THE_ZONE_IS_THE_BOARD": 3,
+    "UI_THREE_STATS": 2,
+    "WHAT_A_MAN_HOLDS": 2,
+    "WHAT_HE_CARRIES_IS_DRAWN": 7,
+    "YOU_FEEL_IT": 1,
+    "YOU_SEE_THEM_RUN": 9
+   },
+   "blockNames": [
+    "ARMORY_THREE",
+    "AUTO_AT_4X_NEVER_CRASHES",
+    "AUTO_KNOWS_ITS_MAN",
+    "EVERYBODY_IDLES",
+    "EVERYBODY_IS_STRAPPED",
+    "HEAVY_ARMOUR_COSTS_A_TILE",
+    "NO_AMMO_NO_SHOT",
+    "THEY_FIGHT_LIKE_STAFF",
+    "THE_ARMOUR_HE_WEARS_SHOWS",
+    "THE_CAMP_COMES_UP_AT_ONCE",
+    "THE_CAMP_ON_THE_BOARD",
+    "THE_CAMP_RUNS_SCARED",
+    "THE_CRAWL",
+    "THE_FIGHTS_WEIGHT",
+    "THE_FIGHT_LETS_GO",
+    "THE_GROUND_AT_WHAT_THE_GLASS_SHOWS",
+    "THE_LASH",
+    "THE_MANS_SHEET",
+    "THE_MANS_SHEET",
+    "THE_SHEETS_ARE_PACKED",
+    "THE_SIX_GUNS",
+    "THE_SPOILS",
+    "THE_STAFF_FIGHT_TOO",
+    "THE_STAFF_PUSH_A_CART",
+    "THE_STAFF_PUSH_A_CART",
+    "UI_THREE_STATS",
+    "WHAT_A_MAN_HOLDS",
+    "WHAT_HE_CARRIES_IS_DRAWN",
+    "YOU_SEE_THEM_RUN"
+   ],
+   "overridesBy": {
+    "assigned over: drawer": 2,
+    "assigned over: weaponCard": 1
+   },
    "overrides": 3,
-   "loads": 17,
+   "loads": 18,
    "pagesNamed": [],
    "parentReach": 12,
    "frameReach": 1,
@@ -312,186 +464,186 @@
     {
      "name": "THE_FIGHT_LETS_GO",
      "from": 7,
-     "to": 1048,
+     "to": 1069,
      "closed": false
     },
     {
      "name": "HEAVY_ARMOUR_COSTS_A_TILE",
-     "from": 1049,
-     "to": 1080,
+     "from": 1070,
+     "to": 1101,
      "closed": true
     },
     {
      "name": "NO_AMMO_NO_SHOT",
-     "from": 1109,
-     "to": 1201,
+     "from": 1130,
+     "to": 1222,
      "closed": true
     },
     {
      "name": "ARMORY_THREE",
-     "from": 1202,
-     "to": 1355,
+     "from": 1223,
+     "to": 1376,
      "closed": true
     },
     {
      "name": "EVERYBODY_IS_STRAPPED",
-     "from": 1628,
-     "to": 1670,
+     "from": 1720,
+     "to": 1762,
      "closed": true
     },
     {
      "name": "THE_STAFF_FIGHT_TOO",
-     "from": 3013,
-     "to": 3224,
+     "from": 3116,
+     "to": 3327,
      "closed": true
     },
     {
      "name": "THE_STAFF_PUSH_A_CART",
-     "from": 3030,
-     "to": 3064,
+     "from": 3133,
+     "to": 3167,
      "closed": true
     },
     {
      "name": "THEY_FIGHT_LIKE_STAFF",
-     "from": 3124,
-     "to": 3194,
+     "from": 3227,
+     "to": 3297,
      "closed": true
     },
     {
      "name": "AUTO_KNOWS_ITS_MAN",
-     "from": 6020,
-     "to": 6108,
+     "from": 6123,
+     "to": 6211,
      "closed": true
     },
     {
      "name": "THE_SHEETS_ARE_PACKED",
-     "from": 6747,
-     "to": 6845,
+     "from": 6850,
+     "to": 7082,
      "closed": true
     },
     {
      "name": "THE_GROUND_AT_WHAT_THE_GLASS_SHOWS",
-     "from": 6868,
-     "to": 6923,
+     "from": 7105,
+     "to": 7160,
      "closed": true
     },
     {
      "name": "AUTO_AT_4X_NEVER_CRASHES",
-     "from": 7296,
-     "to": 7408,
+     "from": 7533,
+     "to": 7645,
      "closed": true
     },
     {
      "name": "THE_LASH",
-     "from": 8176,
-     "to": 8231,
+     "from": 8413,
+     "to": 8468,
      "closed": false
     },
     {
      "name": "THE_FIGHTS_WEIGHT",
-     "from": 8232,
-     "to": 8319,
+     "from": 8469,
+     "to": 8556,
      "closed": true
     },
     {
      "name": "YOU_SEE_THEM_RUN",
-     "from": 10417,
-     "to": 10451,
+     "from": 10677,
+     "to": 10711,
      "closed": true
     },
     {
      "name": "EVERYBODY_IDLES",
-     "from": 10529,
-     "to": 10582,
+     "from": 10789,
+     "to": 10842,
      "closed": true
     },
     {
      "name": "THE_ARMOUR_HE_WEARS_SHOWS",
-     "from": 10538,
-     "to": 10559,
+     "from": 10798,
+     "to": 10819,
      "closed": true
     },
     {
      "name": "THE_CRAWL",
-     "from": 10583,
-     "to": 10629,
+     "from": 10843,
+     "to": 10889,
      "closed": true
     },
     {
      "name": "WHAT_A_MAN_HOLDS",
-     "from": 10630,
-     "to": 11050,
+     "from": 10890,
+     "to": 11312,
      "closed": true
     },
     {
      "name": "THE_STAFF_PUSH_A_CART",
-     "from": 10817,
-     "to": 10851,
+     "from": 11079,
+     "to": 11113,
      "closed": true
     },
     {
      "name": "THE_CAMP_RUNS_SCARED",
-     "from": 10852,
-     "to": 10874,
+     "from": 11114,
+     "to": 11136,
      "closed": true
     },
     {
      "name": "WHAT_HE_CARRIES_IS_DRAWN",
-     "from": 10983,
-     "to": 11049,
+     "from": 11245,
+     "to": 11311,
      "closed": true
     },
     {
      "name": "THE_SIX_GUNS",
-     "from": 11051,
-     "to": 11096,
+     "from": 11313,
+     "to": 11358,
      "closed": true
     },
     {
      "name": "THE_MANS_SHEET",
-     "from": 12443,
-     "to": 12561,
+     "from": 12712,
+     "to": 12843,
      "closed": true
     },
     {
      "name": "UI_THREE_STATS",
-     "from": 12562,
-     "to": 12603,
+     "from": 12844,
+     "to": 12885,
      "closed": true
     },
     {
      "name": "THE_MANS_SHEET",
-     "from": 12604,
-     "to": 12613,
+     "from": 12886,
+     "to": 12895,
      "closed": true
     },
     {
      "name": "THE_SPOILS",
-     "from": 12820,
-     "to": 12877,
+     "from": 13102,
+     "to": 13160,
      "closed": true
     },
     {
      "name": "THE_CAMP_ON_THE_BOARD",
-     "from": 13765,
-     "to": 14036,
+     "from": 14048,
+     "to": 14319,
      "closed": true
     },
     {
      "name": "THE_CAMP_COMES_UP_AT_ONCE",
-     "from": 13889,
-     "to": 13948,
+     "from": 14172,
+     "to": 14231,
      "closed": true
     }
    ]
   },
   "slices/BOHEMIA_ALPHA_0_9.html": {
-   "bytes": 6668518,
+   "bytes": 6668711,
    "lines": 43110,
    "inlineScripts": 33,
    "externalScripts": 19,
-   "codeBytes": 1500636,
-   "commentBytes": 1198272,
+   "codeBytes": 1500716,
+   "commentBytes": 1198386,
    "stringBytes": 3724759,
    "dataUriBytes": 0,
    "dataScriptBytes": 133053,
@@ -553,6 +705,221 @@
    "redeclaredNames": [],
    "assignedOver": 0,
    "assignedOverNames": [],
+   "hooksBy": {
+    "AN_IPHONE_COUNTS_EVERY_CANVAS_UNTIL_IT_IS_EMPTIED": 2,
+    "A_CLIP_DECLARES_A_HAND_AT_THE_FACE": 1,
+    "A_CLOSED_TAB_DOES_NO_WORK": 1,
+    "A_COMMENT_IN_THE_JSON_SILENCED_EVERY_FOOTSTEP": 2,
+    "A_FACTION_MINES_ITS_LAND": 1,
+    "A_FACTION_SONG_NEEDS_A_FIGHT": 1,
+    "A_FEW_NOT_TWELVE": 1,
+    "A_FIGHT_STARTING_MAKES_A_SOUND": 2,
+    "A_FIGHT_STARTS_ONCE": 1,
+    "A_FRESH_PHONE_SEES_THE_DOOR": 1,
+    "A_FRESH_START_AND_A_FOG_OF_WAR": 1,
+    "A_LIT_BLOCK_HUMS": 3,
+    "A_NEW_COMPANY_IS_A_STRANGER": 1,
+    "A_RETREAT_GETS_HIM_AWAY": 1,
+    "A_RUN_SOUNDS_LIKE_A_RUN": 3,
+    "A_SURFACE_PLAYS_ITSELF": 1,
+    "A_THUMB_ON_BEGIN_IS_KEPT": 2,
+    "BOH_DURABLE": 1,
+    "CITY_FACTIONBODY": 2,
+    "CITY_FEEDBACK": 2,
+    "CITY_TRADE": 1,
+    "CONTACT_FIGHT": 1,
+    "DAMAGE_STAYS": 4,
+    "DEATH_SOUNDS": 4,
+    "DIRECT_COVERS_QUESTS": 8,
+    "DIR_FAMILY": 1,
+    "DIR_STANDING": 5,
+    "DIR_TOWNS": 2,
+    "EACH_ORIGIN_ITS_OWN": 3,
+    "ENTER_ZOOM": 3,
+    "EVERY_FIGHT_SIZED_TO_THE_CREW": 1,
+    "EVERY_ORIGIN_STARTS_LIKE_ITSELF": 1,
+    "EVERY_PART_OF_TOWN_FIGHTS": 1,
+    "EVERY_SONG_IN_TURN": 5,
+    "FACE_AT_THE_DOOR": 1,
+    "FIGHT_KNOWS_DAY": 2,
+    "FIRST_FIGHT_TEACHES_THE_BEAT": 1,
+    "FIRST_PLAY_IS_LIGHT": 4,
+    "FOURTEEN_RARE_MEN": 1,
+    "HAIR_HAS_COLOURS": 1,
+    "HAIR_ON_EVERY_HEAD": 4,
+    "HEAL_IS_WARM": 5,
+    "HIS_WALK_AFTER_THE_DOOR": 2,
+    "INTENSITY_WATCHER": 1,
+    "IT_GOES_ON_HIS_HOME_SCREEN": 3,
+    "KEYS_GUARD": 1,
+    "LEAVING_IS_NOT_A_CUT": 1,
+    "LOOT_KEPT": 2,
+    "NO_SAVE_BEFORE_NEW_GAME": 3,
+    "ONE_BEAT_FOR_EVERYTHING": 7,
+    "ONE_BILL_IN_DAYS": 1,
+    "ONE_BODY_ONE_REBUILD": 1,
+    "ONE_FIGHT_IS_ONE_SONG": 3,
+    "ONE_PHONE": 1,
+    "ONE_PHRASE_IS_ONE_PHRASE": 1,
+    "ONE_SCREEN_HOLDS_ALL_THE_LOADING": 3,
+    "ONE_SONG": 3,
+    "ONE_SONG_ONLY": 6,
+    "ONE_WALKED_SURFACE": 2,
+    "ONLY_BEGIN_BEGINS": 1,
+    "ONLY_THE_FINAL_LOOK": 6,
+    "PLATE_COSTS_TAPE": 2,
+    "PULLED_BACK": 1,
+    "RAGDOLL": 1,
+    "SAVE_V2": 1,
+    "SCROLLING_IS_ILLEGAL": 1,
+    "SELL_AT_THE_STALL": 1,
+    "SETTINGS_AND_PAUSE": 3,
+    "SETTINGS_IN_OUR_MATERIALS": 1,
+    "SPACE_IS_PAUSE": 1,
+    "STREET_FIGHT": 1,
+    "STRUCK_DOWN_HE_STILL_FIGHTS": 1,
+    "TEAL_LEGS": 1,
+    "THE_ALPHA_SAYS_CONTINUE": 2,
+    "THE_ARENA": 5,
+    "THE_BANNER_WAITS": 2,
+    "THE_BEAT_ARRIVES_LATE": 3,
+    "THE_BEAT_BEFORE_THE_SONG": 5,
+    "THE_BED_IS_THE_PLACE": 3,
+    "THE_BELL_GOES_WHEN_THE_MAP_HAS_SAVED": 2,
+    "THE_BOARD_HANDED_WHOLE": 1,
+    "THE_BODY_WEARS_IT": 3,
+    "THE_BOSSES": 2,
+    "THE_BREATH_AFTER_THE_DOOR": 2,
+    "THE_BULLET_LANDS": 5,
+    "THE_CAMP_COMES_UP_AT_ONCE": 2,
+    "THE_CAMP_IS_MADE_THROUGH_ITS_DOOR": 1,
+    "THE_CAMP_IS_SET_UP_WHILE_HE_WATCHES": 2,
+    "THE_CAMP_IS_THE_FIGHTS_BOARD": 1,
+    "THE_CAMP_ON_THE_BOARD": 3,
+    "THE_CARCASS": 1,
+    "THE_CHOPPY_FALL": 2,
+    "THE_CITY_ASKS_FOR_ITS_SAVE": 1,
+    "THE_CITY_CAN_TALK": 1,
+    "THE_CLOUDS_COVER_FIRST": 1,
+    "THE_COLD_OPEN_CLEARS_THE_TOOLBAR": 2,
+    "THE_COMPANY_TAKES_HIS_NAME": 6,
+    "THE_CROWD_COMES_BAKED_TOO": 3,
+    "THE_CROWD_WAITS_ITS_TURN": 4,
+    "THE_CUT": 1,
+    "THE_DAY_IS_OVER": 1,
+    "THE_DEMO_SKIPS_THE_WORKSHOP_BOARDS": 1,
+    "THE_DIFFICULTY_SWITCH": 2,
+    "THE_DOOR_KEEPS_ITS_TAPS": 1,
+    "THE_DOOR_SWITCHES_OFF": 1,
+    "THE_EASY_END_IS_THE_DEFAULT": 2,
+    "THE_ENDING": 1,
+    "THE_FACE_ON_THE_MAP_IS_HIS_OWN": 1,
+    "THE_FALL": 2,
+    "THE_FAMILY_IS_IN_THE_GAME": 1,
+    "THE_FIGHT_IS_READ_WHILE_HE_READS_THE_CARD": 3,
+    "THE_FIGHT_LETS_GO": 1,
+    "THE_FIGHT_SAVES_AT_ITS_START": 4,
+    "THE_FOOTSTEP_BUS_IS_REACHABLE": 1,
+    "THE_FRONT_DOOR": 3,
+    "THE_FRONT_DOOR_IS_THE_GAME": 2,
+    "THE_GAME_IS_THE_FIRST_THING": 1,
+    "THE_GROUND_AND_THE_ZONE": 1,
+    "THE_HORIZON_IS_ONE_BEAT": 1,
+    "THE_HOURS_WHISPER": 2,
+    "THE_KILL_CAMS_SWITCH": 1,
+    "THE_LAST_TRANSMISSIONS": 3,
+    "THE_LATE_BEAT_SONGS_REACH_THE_STREET": 1,
+    "THE_LATE_LOAD_IS_NOT_A_SECOND_BOOT": 3,
+    "THE_MAP_HEARS": 1,
+    "THE_MAP_HEARS_THE_DESERT": 1,
+    "THE_MAP_LETS_ITS_SHEETS_GO_UNDER_THE_FIGHT": 2,
+    "THE_MAP_PEOPLE_COME_BAKED": 3,
+    "THE_MENU_HEARS_ONLY_ITS_FEED": 3,
+    "THE_MISSING_REAL_PLACES": 1,
+    "THE_NEW_FIGHT_IS_THE_FIGHT": 1,
+    "THE_NOTICE_SURVIVES_A_REBASE": 1,
+    "THE_ONE_BEAT": 10,
+    "THE_ONE_VOTE_TAB": 1,
+    "THE_OPENING_HANDS_OVER_ON_A_CLOCK": 2,
+    "THE_ORIGIN_SETS_THE_COMPANY": 2,
+    "THE_PARTIES_WALK": 2,
+    "THE_PART_OF_TOWN": 4,
+    "THE_PHONE_BUZZES": 1,
+    "THE_PICK_RIDES_THE_TAP": 2,
+    "THE_PORTRAIT_IS_THE_SAME_PERSON": 2,
+    "THE_PORTRAIT_POPS_UP_WHEN_SOMEBODY_TALKS": 1,
+    "THE_PUNCH_HEARD": 4,
+    "THE_RACK_ANSWERS_EVERY_NAME": 1,
+    "THE_RARE_MAN_AT_THE_POST": 1,
+    "THE_REBUILD_KEEPS_HIS_LETTERS": 1,
+    "THE_REST_ASKS_THE_BED": 1,
+    "THE_REST_HAS_A_FLOOR": 1,
+    "THE_ROOM_HAS_ITS_OWN_SONG": 2,
+    "THE_ROOM_IS_ON_BEFORE_THE_SONG": 2,
+    "THE_RUN_SLICE_IS_NOT_DOWNLOADED": 2,
+    "THE_SLIDERS": 3,
+    "THE_SONGS_GO_IN": 4,
+    "THE_SONG_AFTER_THE_BATTLE": 3,
+    "THE_SONG_KEEPS_ITS_PLACE": 1,
+    "THE_SOUND_NEVER_CHOPS": 1,
+    "THE_SPOILS": 2,
+    "THE_SQUIGGLE_RECORDED": 6,
+    "THE_STAFF_FIGHT_TOO": 2,
+    "THE_STAFF_PUSH_A_CART": 2,
+    "THE_START_SCREEN": 2,
+    "THE_STEP_BANK_IS_THE_APPROVED_BANK": 1,
+    "THE_STREET_BREATHES": 4,
+    "THE_TITLE_IS_THE_DESERT": 1,
+    "THE_UI_MORPHS": 2,
+    "THE_VALLEY_KEEPS_BREATHING": 2,
+    "THE_VOICE_HE_NAMED_PLAYS": 3,
+    "THE_WAY_HOME_IS_INSTANT": 2,
+    "THE_WIPE_WAKES_IN_TOWN": 2,
+    "THE_WORKSHOP_IS_BEHIND_THE_GEAR": 1,
+    "THE_ZOOM_DOWN_INTO_THE_BOARD": 2,
+    "THE_ZOOM_GOES_THROUGH_CLOUDS": 1,
+    "WHAT_YOU_BUY_GOES_ON_THE_MAN": 2,
+    "WHAT_YOU_SELL_SITS_ON_THEIR_SHELF": 1,
+    "WHO_YOU_HIRE_FIGHTS": 2,
+    "YOU_FEEL_IT": 1
+   },
+   "blockNames": [
+    "A_CLIP_DECLARES_A_HAND_AT_THE_FACE",
+    "A_NEW_VALLEY_EVERY_GAME",
+    "DAMAGE_STAYS",
+    "DIR_FAMILY",
+    "DIR_STANDING",
+    "DIR_TOWNS",
+    "FIRST_PLAY_IS_LIGHT",
+    "INTENSITY_WATCHER",
+    "ONE_ENGINE_OWNS_THE_ROOM_IN_THE_NEW_FIGHT_TOO",
+    "ONLY_THE_FINAL_LOOK",
+    "ONLY_THE_FINAL_LOOK",
+    "STOP_AND_COME_BACK",
+    "THE_ARENA",
+    "THE_COLOUR_HE_PICKED",
+    "THE_DOOR_KEEPS_ITS_TAPS",
+    "THE_FIGHT_DRIVES_THE_MUSIC",
+    "THE_FIGHT_IS_READ_WHILE_HE_READS_THE_CARD",
+    "THE_FIGHT_SAVES_AT_ITS_START",
+    "THE_FRONT_DOOR",
+    "THE_IDLE_REDONE",
+    "THE_MENU_HEARS_ONLY_ITS_FEED",
+    "THE_NEW_FIGHT_IS_THE_FIGHT",
+    "THE_ROOM_IS_ON_BEFORE_THE_SONG",
+    "THE_SONG_ABOVE_THE_FIGHT",
+    "THE_SPOILS",
+    "THE_STAFF_FIGHT_TOO",
+    "THE_START_SCREEN",
+    "THE_STREET_IS_SIX_PEOPLE",
+    "THE_WIPE_RIDES_HOME",
+    "THE_ZOOM_DOWN_INTO_THE_BOARD",
+    "TILE_WARM",
+    "TILE_WARM_END",
+    "WHO_YOU_HIRE_FIGHTS",
+    "WHO_YOU_HIRE_FIGHTS"
+   ],
+   "overridesBy": {},
    "overrides": 0,
    "loads": 19,
    "pagesNamed": [
@@ -783,12 +1150,12 @@
    ]
   },
   "slices/BOHEMIA_DEMO.html": {
-   "bytes": 4016477,
+   "bytes": 4016670,
    "lines": 43391,
    "inlineScripts": 37,
    "externalScripts": 19,
-   "codeBytes": 1502088,
-   "commentBytes": 1209442,
+   "codeBytes": 1502168,
+   "commentBytes": 1209556,
    "stringBytes": 1057158,
    "dataUriBytes": 0,
    "dataScriptBytes": 133053,
@@ -850,6 +1217,221 @@
    "redeclaredNames": [],
    "assignedOver": 0,
    "assignedOverNames": [],
+   "hooksBy": {
+    "AN_IPHONE_COUNTS_EVERY_CANVAS_UNTIL_IT_IS_EMPTIED": 2,
+    "A_CLIP_DECLARES_A_HAND_AT_THE_FACE": 1,
+    "A_CLOSED_TAB_DOES_NO_WORK": 1,
+    "A_COMMENT_IN_THE_JSON_SILENCED_EVERY_FOOTSTEP": 2,
+    "A_FACTION_MINES_ITS_LAND": 1,
+    "A_FACTION_SONG_NEEDS_A_FIGHT": 1,
+    "A_FEW_NOT_TWELVE": 1,
+    "A_FIGHT_STARTING_MAKES_A_SOUND": 2,
+    "A_FIGHT_STARTS_ONCE": 1,
+    "A_FRESH_PHONE_SEES_THE_DOOR": 1,
+    "A_FRESH_START_AND_A_FOG_OF_WAR": 1,
+    "A_LIT_BLOCK_HUMS": 3,
+    "A_NEW_COMPANY_IS_A_STRANGER": 1,
+    "A_RETREAT_GETS_HIM_AWAY": 1,
+    "A_RUN_SOUNDS_LIKE_A_RUN": 3,
+    "A_SURFACE_PLAYS_ITSELF": 1,
+    "A_THUMB_ON_BEGIN_IS_KEPT": 2,
+    "BOH_DURABLE": 1,
+    "CITY_FACTIONBODY": 2,
+    "CITY_FEEDBACK": 2,
+    "CITY_TRADE": 1,
+    "CONTACT_FIGHT": 1,
+    "DAMAGE_STAYS": 4,
+    "DEATH_SOUNDS": 4,
+    "DIRECT_COVERS_QUESTS": 8,
+    "DIR_FAMILY": 1,
+    "DIR_STANDING": 5,
+    "DIR_TOWNS": 2,
+    "EACH_ORIGIN_ITS_OWN": 3,
+    "ENTER_ZOOM": 3,
+    "EVERY_FIGHT_SIZED_TO_THE_CREW": 1,
+    "EVERY_ORIGIN_STARTS_LIKE_ITSELF": 1,
+    "EVERY_PART_OF_TOWN_FIGHTS": 1,
+    "EVERY_SONG_IN_TURN": 5,
+    "FACE_AT_THE_DOOR": 1,
+    "FIGHT_KNOWS_DAY": 2,
+    "FIRST_FIGHT_TEACHES_THE_BEAT": 1,
+    "FIRST_PLAY_IS_LIGHT": 4,
+    "FOURTEEN_RARE_MEN": 1,
+    "HAIR_HAS_COLOURS": 1,
+    "HAIR_ON_EVERY_HEAD": 4,
+    "HEAL_IS_WARM": 5,
+    "HIS_WALK_AFTER_THE_DOOR": 2,
+    "INTENSITY_WATCHER": 1,
+    "IT_GOES_ON_HIS_HOME_SCREEN": 3,
+    "KEYS_GUARD": 1,
+    "LEAVING_IS_NOT_A_CUT": 1,
+    "LOOT_KEPT": 2,
+    "NO_SAVE_BEFORE_NEW_GAME": 3,
+    "ONE_BEAT_FOR_EVERYTHING": 7,
+    "ONE_BILL_IN_DAYS": 1,
+    "ONE_BODY_ONE_REBUILD": 1,
+    "ONE_FIGHT_IS_ONE_SONG": 3,
+    "ONE_PHONE": 1,
+    "ONE_PHRASE_IS_ONE_PHRASE": 1,
+    "ONE_SCREEN_HOLDS_ALL_THE_LOADING": 3,
+    "ONE_SONG": 3,
+    "ONE_SONG_ONLY": 6,
+    "ONE_WALKED_SURFACE": 2,
+    "ONLY_BEGIN_BEGINS": 1,
+    "ONLY_THE_FINAL_LOOK": 6,
+    "PLATE_COSTS_TAPE": 2,
+    "PULLED_BACK": 1,
+    "RAGDOLL": 1,
+    "SAVE_V2": 1,
+    "SCROLLING_IS_ILLEGAL": 1,
+    "SELL_AT_THE_STALL": 1,
+    "SETTINGS_AND_PAUSE": 3,
+    "SETTINGS_IN_OUR_MATERIALS": 1,
+    "SPACE_IS_PAUSE": 1,
+    "STREET_FIGHT": 1,
+    "STRUCK_DOWN_HE_STILL_FIGHTS": 1,
+    "TEAL_LEGS": 1,
+    "THE_ALPHA_SAYS_CONTINUE": 2,
+    "THE_ARENA": 5,
+    "THE_BANNER_WAITS": 2,
+    "THE_BEAT_ARRIVES_LATE": 3,
+    "THE_BEAT_BEFORE_THE_SONG": 5,
+    "THE_BED_IS_THE_PLACE": 3,
+    "THE_BELL_GOES_WHEN_THE_MAP_HAS_SAVED": 2,
+    "THE_BOARD_HANDED_WHOLE": 1,
+    "THE_BODY_WEARS_IT": 3,
+    "THE_BOSSES": 2,
+    "THE_BREATH_AFTER_THE_DOOR": 2,
+    "THE_BULLET_LANDS": 5,
+    "THE_CAMP_COMES_UP_AT_ONCE": 2,
+    "THE_CAMP_IS_MADE_THROUGH_ITS_DOOR": 1,
+    "THE_CAMP_IS_SET_UP_WHILE_HE_WATCHES": 2,
+    "THE_CAMP_IS_THE_FIGHTS_BOARD": 1,
+    "THE_CAMP_ON_THE_BOARD": 3,
+    "THE_CARCASS": 1,
+    "THE_CHOPPY_FALL": 2,
+    "THE_CITY_ASKS_FOR_ITS_SAVE": 1,
+    "THE_CITY_CAN_TALK": 1,
+    "THE_CLOUDS_COVER_FIRST": 1,
+    "THE_COLD_OPEN_CLEARS_THE_TOOLBAR": 2,
+    "THE_COMPANY_TAKES_HIS_NAME": 6,
+    "THE_CROWD_COMES_BAKED_TOO": 3,
+    "THE_CROWD_WAITS_ITS_TURN": 4,
+    "THE_CUT": 1,
+    "THE_DAY_IS_OVER": 1,
+    "THE_DEMO_SKIPS_THE_WORKSHOP_BOARDS": 1,
+    "THE_DIFFICULTY_SWITCH": 2,
+    "THE_DOOR_KEEPS_ITS_TAPS": 1,
+    "THE_DOOR_SWITCHES_OFF": 1,
+    "THE_EASY_END_IS_THE_DEFAULT": 2,
+    "THE_ENDING": 1,
+    "THE_FACE_ON_THE_MAP_IS_HIS_OWN": 1,
+    "THE_FALL": 2,
+    "THE_FAMILY_IS_IN_THE_GAME": 1,
+    "THE_FIGHT_IS_READ_WHILE_HE_READS_THE_CARD": 3,
+    "THE_FIGHT_LETS_GO": 1,
+    "THE_FIGHT_SAVES_AT_ITS_START": 4,
+    "THE_FOOTSTEP_BUS_IS_REACHABLE": 1,
+    "THE_FRONT_DOOR": 3,
+    "THE_FRONT_DOOR_IS_THE_GAME": 2,
+    "THE_GAME_IS_THE_FIRST_THING": 1,
+    "THE_GROUND_AND_THE_ZONE": 1,
+    "THE_HORIZON_IS_ONE_BEAT": 1,
+    "THE_HOURS_WHISPER": 2,
+    "THE_KILL_CAMS_SWITCH": 1,
+    "THE_LAST_TRANSMISSIONS": 3,
+    "THE_LATE_BEAT_SONGS_REACH_THE_STREET": 1,
+    "THE_LATE_LOAD_IS_NOT_A_SECOND_BOOT": 3,
+    "THE_MAP_HEARS": 1,
+    "THE_MAP_HEARS_THE_DESERT": 1,
+    "THE_MAP_LETS_ITS_SHEETS_GO_UNDER_THE_FIGHT": 2,
+    "THE_MAP_PEOPLE_COME_BAKED": 3,
+    "THE_MENU_HEARS_ONLY_ITS_FEED": 3,
+    "THE_MISSING_REAL_PLACES": 1,
+    "THE_NEW_FIGHT_IS_THE_FIGHT": 1,
+    "THE_NOTICE_SURVIVES_A_REBASE": 1,
+    "THE_ONE_BEAT": 10,
+    "THE_ONE_VOTE_TAB": 1,
+    "THE_OPENING_HANDS_OVER_ON_A_CLOCK": 2,
+    "THE_ORIGIN_SETS_THE_COMPANY": 2,
+    "THE_PARTIES_WALK": 2,
+    "THE_PART_OF_TOWN": 4,
+    "THE_PHONE_BUZZES": 1,
+    "THE_PICK_RIDES_THE_TAP": 2,
+    "THE_PORTRAIT_IS_THE_SAME_PERSON": 2,
+    "THE_PORTRAIT_POPS_UP_WHEN_SOMEBODY_TALKS": 1,
+    "THE_PUNCH_HEARD": 4,
+    "THE_RACK_ANSWERS_EVERY_NAME": 1,
+    "THE_RARE_MAN_AT_THE_POST": 1,
+    "THE_REBUILD_KEEPS_HIS_LETTERS": 1,
+    "THE_REST_ASKS_THE_BED": 1,
+    "THE_REST_HAS_A_FLOOR": 1,
+    "THE_ROOM_HAS_ITS_OWN_SONG": 2,
+    "THE_ROOM_IS_ON_BEFORE_THE_SONG": 2,
+    "THE_RUN_SLICE_IS_NOT_DOWNLOADED": 2,
+    "THE_SLIDERS": 3,
+    "THE_SONGS_GO_IN": 4,
+    "THE_SONG_AFTER_THE_BATTLE": 3,
+    "THE_SONG_KEEPS_ITS_PLACE": 1,
+    "THE_SOUND_NEVER_CHOPS": 1,
+    "THE_SPOILS": 2,
+    "THE_SQUIGGLE_RECORDED": 6,
+    "THE_STAFF_FIGHT_TOO": 2,
+    "THE_STAFF_PUSH_A_CART": 2,
+    "THE_START_SCREEN": 2,
+    "THE_STEP_BANK_IS_THE_APPROVED_BANK": 1,
+    "THE_STREET_BREATHES": 4,
+    "THE_TITLE_IS_THE_DESERT": 1,
+    "THE_UI_MORPHS": 2,
+    "THE_VALLEY_KEEPS_BREATHING": 2,
+    "THE_VOICE_HE_NAMED_PLAYS": 3,
+    "THE_WAY_HOME_IS_INSTANT": 2,
+    "THE_WIPE_WAKES_IN_TOWN": 2,
+    "THE_WORKSHOP_IS_BEHIND_THE_GEAR": 1,
+    "THE_ZOOM_DOWN_INTO_THE_BOARD": 2,
+    "THE_ZOOM_GOES_THROUGH_CLOUDS": 1,
+    "WHAT_YOU_BUY_GOES_ON_THE_MAN": 2,
+    "WHAT_YOU_SELL_SITS_ON_THEIR_SHELF": 1,
+    "WHO_YOU_HIRE_FIGHTS": 2,
+    "YOU_FEEL_IT": 1
+   },
+   "blockNames": [
+    "A_CLIP_DECLARES_A_HAND_AT_THE_FACE",
+    "A_NEW_VALLEY_EVERY_GAME",
+    "DAMAGE_STAYS",
+    "DIR_FAMILY",
+    "DIR_STANDING",
+    "DIR_TOWNS",
+    "FIRST_PLAY_IS_LIGHT",
+    "INTENSITY_WATCHER",
+    "ONE_ENGINE_OWNS_THE_ROOM_IN_THE_NEW_FIGHT_TOO",
+    "ONLY_THE_FINAL_LOOK",
+    "ONLY_THE_FINAL_LOOK",
+    "STOP_AND_COME_BACK",
+    "THE_ARENA",
+    "THE_COLOUR_HE_PICKED",
+    "THE_DOOR_KEEPS_ITS_TAPS",
+    "THE_FIGHT_DRIVES_THE_MUSIC",
+    "THE_FIGHT_IS_READ_WHILE_HE_READS_THE_CARD",
+    "THE_FIGHT_SAVES_AT_ITS_START",
+    "THE_FRONT_DOOR",
+    "THE_IDLE_REDONE",
+    "THE_MENU_HEARS_ONLY_ITS_FEED",
+    "THE_NEW_FIGHT_IS_THE_FIGHT",
+    "THE_ROOM_IS_ON_BEFORE_THE_SONG",
+    "THE_SONG_ABOVE_THE_FIGHT",
+    "THE_SPOILS",
+    "THE_STAFF_FIGHT_TOO",
+    "THE_START_SCREEN",
+    "THE_STREET_IS_SIX_PEOPLE",
+    "THE_WIPE_RIDES_HOME",
+    "THE_ZOOM_DOWN_INTO_THE_BOARD",
+    "TILE_WARM",
+    "TILE_WARM_END",
+    "WHO_YOU_HIRE_FIGHTS",
+    "WHO_YOU_HIRE_FIGHTS"
+   ],
+   "overridesBy": {},
    "overrides": 0,
    "loads": 19,
    "pagesNamed": [
@@ -1080,19 +1662,19 @@
    ]
   },
   "slices/BOHEMIA_CITY_WORLD.html": {
-   "bytes": 6840719,
-   "lines": 96515,
-   "inlineScripts": 12,
-   "externalScripts": 51,
-   "codeBytes": 2367159,
-   "commentBytes": 2973281,
-   "stringBytes": 1354217,
+   "bytes": 6805224,
+   "lines": 95715,
+   "inlineScripts": 15,
+   "externalScripts": 56,
+   "codeBytes": 2355655,
+   "commentBytes": 2951035,
+   "stringBytes": 1351936,
    "dataUriBytes": 5070,
    "dataScriptBytes": 0,
-   "namedPatches": 632,
+   "namedPatches": 630,
    "blocks": 152,
    "closedBlocks": 77,
-   "hookLines": 1792,
+   "hookLines": 1788,
    "topHooked": [
     [
      "A_RETREAT_GETS_HIM_AWAY",
@@ -1196,8 +1778,789 @@
      1
     ]
    ],
+   "hooksBy": {
+    "ANY_SIDE_OF_A_TOWN_IS_ITS_DOOR": 8,
+    "AN_ADDRESS_IS_A_FRONT_DOOR": 4,
+    "AN_ASK_CARRIES_A_SHAPE": 1,
+    "AN_IPHONE_COUNTS_EVERY_CANVAS_UNTIL_IT_IS_EMPTIED": 1,
+    "ASK_ABOUT": 2,
+    "ASK_FOR_MORE": 9,
+    "A_BEARING_IS_A_PLACE": 3,
+    "A_BUTTON_THAT_CANNOT_WORK_DOES_NOT_LOOK_LIKE_ONE": 1,
+    "A_CAR_IS_NOT_SQUASHED": 2,
+    "A_CHASE_ENDS_AND_SAYS_SO": 2,
+    "A_CROWD_IS_NOT_ONE_CROWD": 1,
+    "A_CROWD_IS_SOMEWHERE_TO_WALK_TO": 1,
+    "A_CROWD_IS_WHERE_HE_IS_GOING": 3,
+    "A_DAYS_WORK": 8,
+    "A_DAY_LEAVES_THE_BLOCK": 3,
+    "A_DIFFERENT_VALLEY_EVERY_GAME": 12,
+    "A_DOOR_IS_A_DOOR": 3,
+    "A_DROPPED_JOB_COSTS_STANDING": 2,
+    "A_DROP_OUT_NEEDS_A_DISTANCE": 1,
+    "A_FACTION_MINES_ITS_LAND": 2,
+    "A_FEW_NOT_TWELVE": 4,
+    "A_FIRE_IS_WHERE_THE_GRID_IS_NOT": 1,
+    "A_FLAT_THING_READS_FLAT": 1,
+    "A_FRESH_START_AND_A_FOG_OF_WAR": 5,
+    "A_GOAL_THE_COMPANY_SETS_ITSELF": 1,
+    "A_HIDDEN_LINE_IS_NOT_WORKED_OUT": 2,
+    "A_HOLE_IS_NOT_A_WALL": 2,
+    "A_JOB_FROM_A_TOWN_OUT_THERE": 1,
+    "A_JOB_NAMES_ITS_PLACE": 1,
+    "A_JOB_PAYS_FOR_THE_TIME_AND_THE_RISK": 1,
+    "A_LIGHT_NOT_A_BEAD": 1,
+    "A_LIT_BLOCK_HUMS": 1,
+    "A_NAME": 5,
+    "A_NEW_VALLEY_EVERY_GAME": 9,
+    "A_PACK_HE_RAN_FROM_LETS_HIM_GO": 1,
+    "A_PANEL_OUTRANKS_THE_CHROME": 1,
+    "A_PICTURE_NOBODY_SLIDES_HAS_NO_MARGIN": 1,
+    "A_PLACE_EARNS_OR_GOES_DARK": 5,
+    "A_QUESTION_STOPS_THE_CLOCK": 1,
+    "A_REAL_FOG_OF_WAR": 1,
+    "A_RETREAT_GETS_HIM_AWAY": 17,
+    "A_ROAD_IS_STILL_A_ROAD": 2,
+    "A_RUN_SOUNDS_LIKE_A_RUN": 2,
+    "A_SHEET_DECODES_OFF_THE_FRAME": 1,
+    "A_SHEET_IS_UNPACKED_BEFORE_IT_IS_DRAWN": 1,
+    "A_SHEET_LANDING_DRAWS_ONCE": 1,
+    "A_SIZE_KEEPS_ITS_INK_LINE": 1,
+    "A_SPRITE_IS_MADE_IN_MEMORY": 5,
+    "A_STALL_IS_A_WHOLE_NUMBER_OF_PIXELS": 1,
+    "A_STEP_INDOORS_IS_A_STEP": 1,
+    "A_STREET_IN_FRONT_OF_EVERY_HOUSE": 5,
+    "A_TAP_ON_A_TOWN_GOES_TO_THE_TOWN": 2,
+    "A_TOWN_IS_ALWAYS_A_DOOR": 6,
+    "A_TOWN_IS_SAFE": 7,
+    "A_VERTICAL_IS_A_FAMILY": 2,
+    "A_VERTICAL_IS_A_FAMILY_COLLECT": 2,
+    "A_VERTICAL_IS_A_FAMILY_DRAW": 1,
+    "A_VERTICAL_IS_A_FAMILY_KIT": 2,
+    "A_VERTICAL_IS_A_FAMILY_REG": 2,
+    "A_VERTICAL_IS_A_FAMILY_SUB": 2,
+    "A_WALL_HAS_FEET": 1,
+    "BATTERIES_MINED": 2,
+    "BATTERY_WORTH": 5,
+    "BATTLE_BROTHERS_KEYS": 2,
+    "BOHEMIA_GROUND_INLINE": 1,
+    "BOHEMIA_KEPT_INLINE": 1,
+    "BUILDERS_TOOLS_IN_A_DRAWER": 4,
+    "BUILDER_WHERE_HE_WALKS": 8,
+    "BUILD_COSTS_ITS_PRICE": 2,
+    "BUILD_ON_THE_SCREEN": 1,
+    "BUILT_ON_THE_MAP": 4,
+    "CAMP_HOLDS": 3,
+    "CAMP_TWO": 2,
+    "CAMP_WAITS_FOR_HIM": 5,
+    "CARD_SURVIVES_A_STEP": 4,
+    "CENTURY_STAYED": 1,
+    "CITY_ADDRESS": 6,
+    "CITY_AGAINST": 9,
+    "CITY_ALIVE": 4,
+    "CITY_ASKCOST": 1,
+    "CITY_BARKS": 3,
+    "CITY_BELONGSAVE": 4,
+    "CITY_BETWEEN": 11,
+    "CITY_CARDFITS": 3,
+    "CITY_CARDFOLD": 5,
+    "CITY_CASTING": 2,
+    "CITY_CLAIM": 4,
+    "CITY_COLLECT": 3,
+    "CITY_CONVERSATION": 7,
+    "CITY_DEEDS": 11,
+    "CITY_DIAL": 3,
+    "CITY_DOWN_NOT_DEAD": 3,
+    "CITY_FACTIONBODY": 1,
+    "CITY_FACTIONS": 5,
+    "CITY_FAMILY": 3,
+    "CITY_FAMILY_EVENTS": 4,
+    "CITY_FAVOUR": 6,
+    "CITY_FEEDBACK": 5,
+    "CITY_FIGHT": 1,
+    "CITY_HIDDEN_FOUR": 2,
+    "CITY_HISTORY": 4,
+    "CITY_HUNT": 2,
+    "CITY_JOBWITNESS": 1,
+    "CITY_LANGUAGE": 1,
+    "CITY_LOCK_THEM": 8,
+    "CITY_MAKEITRIGHT": 2,
+    "CITY_MEMORY": 12,
+    "CITY_NAMEDUPE": 1,
+    "CITY_NEGLECT": 3,
+    "CITY_NOLADDER": 4,
+    "CITY_NOTESFOLD": 7,
+    "CITY_OBLIGATION": 3,
+    "CITY_ONWARD": 6,
+    "CITY_OUTFIT": 2,
+    "CITY_PACKS": 1,
+    "CITY_PACKS_BUTTON": 2,
+    "CITY_PAID_MEANS_PAID": 2,
+    "CITY_QUESTDEEDS": 6,
+    "CITY_QUIRK": 1,
+    "CITY_QUIRK_LANG": 2,
+    "CITY_QUIRK_VOICE": 1,
+    "CITY_REACT": 2,
+    "CITY_REACTION_CTX": 1,
+    "CITY_RUMOURS": 3,
+    "CITY_RUNGNOTE": 2,
+    "CITY_SAYWHY": 1,
+    "CITY_SIDECOST": 4,
+    "CITY_SPEAKS": 1,
+    "CITY_STALECARD": 2,
+    "CITY_STANDING": 6,
+    "CITY_TELL": 3,
+    "CITY_TERTIUS": 1,
+    "CITY_THEIRVIEW": 5,
+    "CITY_THIRDPARTY": 5,
+    "CITY_TRADE": 2,
+    "CITY_TRADEFIT": 3,
+    "CITY_USEDTOBE": 1,
+    "CITY_VALLEY": 2,
+    "CITY_VALLEYKEY": 4,
+    "CITY_VOID": 2,
+    "CITY_VOUCH": 4,
+    "CITY_WALLFENCE": 4,
+    "CITY_WHO_VOUCHES": 1,
+    "CITY_WHYWALK": 5,
+    "CITY_WILDLIFE": 1,
+    "CITY_WORSTCARD": 8,
+    "CITY_YOURPROBLEM": 6,
+    "CLEARED_WHEN_THEY_STOP_HOLDING_IT": 1,
+    "CLOUT": 2,
+    "COLD_BOOT": 1,
+    "CONCRETE_IS_NOT_A_ROOF_DRAW": 1,
+    "CONCRETE_IS_NOT_A_ROOF_KIND": 1,
+    "CONCRETE_IS_NOT_A_ROOF_PICK": 2,
+    "CONCRETE_IS_NOT_A_ROOF_POOL": 1,
+    "CONCRETE_IS_NOT_A_ROOF_SET": 2,
+    "CONCRETE_IS_NOT_A_ROOF_TEX": 2,
+    "CONTACT_FIGHT": 8,
+    "CONTACT_STOPS_HIM_DEAD": 6,
+    "DAMAGE_STAYS": 2,
+    "DANGEROUS_GROUND_LOOKS_DANGEROUS": 3,
+    "DAY_LOOP": 13,
+    "DEATH_IS_A_RELOAD": 2,
+    "DIR_TOWNS": 2,
+    "DOOR_IS_THE_WAY_IN": 2,
+    "DOOR_JAMB2": 3,
+    "DOOR_SWINGS": 3,
+    "EACH_ORIGIN_ITS_OWN": 2,
+    "EACH_ZONE_LOOKS_LIKE_ITSELF": 2,
+    "EDIT_SEAM_FAST": 1,
+    "ENTER_ZOOM": 7,
+    "EVERYBODY_IDLES": 4,
+    "EVERYONE_IN_THE_FIGHT_HOLDS": 12,
+    "EVERY_BUILDING_HAS_A_DOOR": 1,
+    "EVERY_CARD_IS_A_THUMB": 1,
+    "EVERY_CONTROL_LEAVES_THE_VISTA": 4,
+    "EVERY_FIGHT_SIZED_TO_THE_CREW": 2,
+    "EVERY_FIGHT_WON_COUNTS": 2,
+    "EVERY_JOB_KIND": 8,
+    "EVERY_PANEL_CLOSES": 8,
+    "EVERY_POCKET": 5,
+    "EVERY_TOWN_ITS_OWN": 14,
+    "EVERY_UI_ON_THE_RUN_AT_HALF": 1,
+    "EVERY_ZONE_ITS_GROUND": 2,
+    "EW_FACING_DOORS": 3,
+    "FACE_AT_THE_DOOR": 5,
+    "FACTION_TOWNS": 1,
+    "FALL_BACK_HOLDS": 4,
+    "FIGHT_KINDS": 6,
+    "FIGHT_KNOWS_DAY": 3,
+    "FIRST_PLAY_IS_LIGHT": 4,
+    "FIRST_RUN_TEACHING": 1,
+    "FLOOR_DOES_SOMETHING": 2,
+    "FOLD_CARRIES": 2,
+    "FOOD_AND_WATER_ARE_ONE": 3,
+    "FRAME_BUDGET": 1,
+    "FRAME_CACHE": 3,
+    "FR_E": 1,
+    "FR_S": 1,
+    "FULL_PIXEL_BAKE": 4,
+    "FURNITURE_PASS": 2,
+    "GROUND_SOLIDITY_IS_PER_TILE": 1,
+    "GROUND_TAKEN": 1,
+    "HAGGLE_LIKE_BB": 3,
+    "HARMONIZED_STREETS": 1,
+    "HEALING_STOPS_ITSELF": 1,
+    "HEAL_IS_WARM": 1,
+    "HIS_FEET_ARE_THE_TRUTH": 2,
+    "HIS_MAP": 5,
+    "HIS_PLACE_HIS_WAY": 4,
+    "HOLD_FOR_FOUR_TIMES": 1,
+    "HOLD_PLAY_SLIDE_THE_SPEED": 6,
+    "HOLD_TO_WALK": 1,
+    "HOME_BASE": 1,
+    "HOME_DOOR_IS_A_DOOR": 1,
+    "HOME_IS_FINDABLE": 3,
+    "HOUSE_FLOORS": 2,
+    "HUD_NEVER_OVERLAPS": 5,
+    "HUMAN_START": 2,
+    "HZ_FORMS_E": 1,
+    "HZ_FORMS_S": 1,
+    "INSIDE_A_DAY": 2,
+    "INTERIOR_GROUND_PASS": 1,
+    "INTERIOR_WALLS_STAND_UP": 1,
+    "KEEP_THIS_RUN": 4,
+    "LAND_USE": 2,
+    "LIGHT_OWNERS": 1,
+    "LOOKING_IS_NOT_TRAVELLING": 8,
+    "LOOK_BEFORE_YOU_FIGHT": 7,
+    "MAKE_CAMP_NEARBY": 4,
+    "MAKE_YOUR_MAIN_GUY": 1,
+    "MEET_BEFORE_YOU_FIGHT": 5,
+    "MORNING_ON_THE_PHONE": 3,
+    "NOBODY_STANDS_ON_ANYBODY": 5,
+    "NOTHING_IS_DRAWN_OVER_THE_CREW": 1,
+    "NOTHING_MOVES_UNDER_HIS_FINGER": 8,
+    "NOTHING_POPS_UP": 1,
+    "NOT_YOUR_OWN_HOUSE": 3,
+    "NO_CAP_ON_A_ROAD_FIGHT": 3,
+    "NO_CHAMPION_ON_DAY_ONE": 1,
+    "NO_CITY_WALK": 2,
+    "NO_DAILY_RECAP": 3,
+    "NO_FLAGS_ON_THE_ROAD": 2,
+    "NO_MAN_WEARS_A_WOMANS_NAME": 1,
+    "NO_NAME_COVERS_ANOTHER": 6,
+    "NO_ROUTE_LINES": 6,
+    "NO_SLAB": 2,
+    "NO_TABS": 4,
+    "NO_TWO_ALIKE": 3,
+    "NO_ZOOM_UNDER_THE_CAMP": 1,
+    "ONE_BILL_IN_DAYS": 4,
+    "ONE_CAMERA": 2,
+    "ONE_DOOR": 2,
+    "ONE_DRAW_A_FRAME_EVEN_FROM_THE_BEAT": 3,
+    "ONE_DRAW_FOR_WHAT_LANDS": 4,
+    "ONE_LOT_NUMBER": 4,
+    "ONE_LOT_ONE_THING": 1,
+    "ONE_MAP_AT_EVERY_ZOOM": 11,
+    "ONE_PHONE": 6,
+    "ONE_PICTURE_FOR_A_PIXEL_DISC": 1,
+    "ONE_POINT_TWO_TWO": 3,
+    "ONE_RENDER_A_FRAME": 3,
+    "ONE_SNAPSHOT": 2,
+    "ONE_STEP_FROM_THE_CROWD": 2,
+    "ONE_STRIDE_THAT_NEVER_MISSES": 1,
+    "ONE_STROKE_A_COLOUR": 4,
+    "ONE_THEN_HEIRS": 1,
+    "ONE_WALKED_SURFACE": 1,
+    "ONE_ZOOM_NO_SECOND_MAP_MODE": 1,
+    "ONE_ZOOM_TO_THE_MOON": 7,
+    "ONLY_THE_FINAL_LOOK": 6,
+    "OVER_THE_MOUNTAIN": 7,
+    "OWN_POWER": 2,
+    "PARTIES_MOVE": 4,
+    "PHONE_IN_POCKET": 4,
+    "PHONE_JUMP": 1,
+    "PLACE_TEMPLATES": 2,
+    "PLATE_COSTS_TAPE": 3,
+    "PLAY_TAKES_YOU_THERE": 3,
+    "POPCARD_FOLLOWS_THE_TOOLBAR": 1,
+    "POP_HOUSEHOLDS": 5,
+    "PROPER_SIDEWALKS": 3,
+    "PROP_SOLIDITY_IS_PER_TILE": 1,
+    "PULLED_BACK": 4,
+    "REROLL_REHOMES": 1,
+    "RICE_CLOCK": 1,
+    "ROADS_ARE_FAST": 4,
+    "ROAD_INTERRUPTS_ON_FOOT": 4,
+    "ROCK_IS_NOT_A_ROOF": 1,
+    "ROOM_FLOOR": 4,
+    "SAVE_BEFORE_THE_BELL": 2,
+    "SAVE_FLUSH_IOS": 1,
+    "SEE_THROUGH_FOLLOWS_THE_BODY": 2,
+    "SIGHT_DOWN_THE_STREET": 1,
+    "SKY_ART": 4,
+    "SKY_CLIP": 1,
+    "SKY_CURVE": 1,
+    "SKY_DESERT": 1,
+    "SKY_EARTH": 1,
+    "SKY_ON_TOUCH": 1,
+    "SKY_VOID": 1,
+    "SLIDE_NOW": 2,
+    "SOMEBODY_LENDS_YOU_BATTERIES": 5,
+    "SOMEBODY_LIVES_IN_WHAT_YOU_BUILT": 4,
+    "SPACE_IS_PAUSE": 1,
+    "STEP_INSIDE": 3,
+    "STEP_SFX": 1,
+    "STRAIGHT_THROUGH_THE_CROSSING": 2,
+    "STREET_FIGHT": 1,
+    "STRUCTURE_SOLIDITY_IS_PER_TILE": 1,
+    "SUBURB_EW_DOORS": 1,
+    "SWAP_THE_TWELVE": 1,
+    "TAKING_THE_JOB_SOUNDS_LIKE_SOMETHING": 1,
+    "TAP_A_QUEST_YOUR_PEOPLE_GO": 2,
+    "TERRAIN_CODE_ZERO_IS_A_REAL_TILE": 1,
+    "TERRAIN_ROCK_TEXTURE": 2,
+    "THERE_ARE_ENEMIES": 1,
+    "THEY_ARE_ON_THE_WAY": 2,
+    "THEY_MEND_ON_THE_MARCH": 7,
+    "THE_ACTION_BUTTON_DOES_ACTIONS": 8,
+    "THE_ACTION_BUTTON_LETS_YOU_OUT": 3,
+    "THE_ACTS_ARE_NOT_ON_THE_STREET": 1,
+    "THE_AERIAL_VIEW_IS_THE_COMBAT_FLOOR": 1,
+    "THE_ALPHA_OPENS_ON_THE_MAP": 3,
+    "THE_ALPHA_WAKES_A_BLOCK_AT_A_TIME": 1,
+    "THE_ARENA": 1,
+    "THE_ARMOUR_HE_WEARS_SHOWS": 5,
+    "THE_BARS_OVER_THEIR_HEADS": 4,
+    "THE_BAR_SAYS_THREE_THINGS": 2,
+    "THE_BED_IS_THE_PLACE": 1,
+    "THE_BELL_GOES_WHEN_THE_MAP_HAS_SAVED": 1,
+    "THE_BLOCK_PAYS_ITS_OWNER": 4,
+    "THE_BOARD_IS_THE_CITY_AT_THAT_SPOT": 1,
+    "THE_BODY_SKIPS_WITH_THE_GROUND": 2,
+    "THE_BOND_OUTLIVES_THE_DAY": 2,
+    "THE_BORDER_WEARS_ITS_COLOUR": 5,
+    "THE_BOSSES": 3,
+    "THE_BOSS_FIRES_LIGHT_THE_NIGHT": 2,
+    "THE_BREATH_AFTER_THE_DOOR": 1,
+    "THE_BUBBLE_IS_NOT_ON_HIS_FACE": 3,
+    "THE_BUILDINGS_PRODUCE": 2,
+    "THE_BURNS_DARK": 1,
+    "THE_CAMERA_KEEPS_THE_CREW": 7,
+    "THE_CAMERA_MOVES_ON_THE_TAP": 1,
+    "THE_CAMERA_NEVER_OUTRUNS_ITS_PICTURES": 1,
+    "THE_CAMP": 3,
+    "THE_CAMP_COMES_UP_AT_ONCE": 2,
+    "THE_CAMP_IS_SET_UP_WHILE_HE_WATCHES": 1,
+    "THE_CAMP_LETS_GO_WHEN_HE_LEAVES": 1,
+    "THE_CAMP_ON_THE_BOARD": 2,
+    "THE_CANON_WORD_IS_NEVER_SHOWN": 1,
+    "THE_CARAVAN_DRIVES": 1,
+    "THE_CARCASS": 5,
+    "THE_CARD_SAYS_THE_BOARD": 2,
+    "THE_CARD_S_PLACE_IS_THE_FIGHT_S": 1,
+    "THE_CARD_THAT_OPENS_A_FIGHT": 2,
+    "THE_CASINO_HAS_NO_BACK": 2,
+    "THE_CITY_ANSWERS_A_TAP": 1,
+    "THE_CITY_ASKS_FOR_ITS_SAVE": 3,
+    "THE_CITY_GOES_TO_WORK": 4,
+    "THE_CITY_IS_THE_LONG_MEMORY": 4,
+    "THE_CITY_SENDS_WHERE": 5,
+    "THE_CLOCK_WAITS_FOR_THE_CAMP_TO_LOAD": 1,
+    "THE_COLD_OPEN_CLEARS_THE_TOOLBAR": 1,
+    "THE_COMPANY_HAS_ONE_STRENGTH": 1,
+    "THE_COMPANY_INHERITS": 2,
+    "THE_COMPANY_IS_A_CAST": 3,
+    "THE_CORK_BOARD_IS_DEAD": 1,
+    "THE_CORNERS_JOIN": 4,
+    "THE_CROWD_IS_SEATED_ONCE_A_FRAME": 2,
+    "THE_CUT": 1,
+    "THE_DAY_ENDS_ON_YOU": 1,
+    "THE_DAY_IS_SPENT_BY_WALKING": 4,
+    "THE_DAY_KEEPS_REAL_TIME": 4,
+    "THE_DAY_PAYS": 6,
+    "THE_DEAD": 1,
+    "THE_DEAD_STAY_DEAD": 1,
+    "THE_DEAD_STILL_COUNT": 2,
+    "THE_DEBT_NAMES_ITS_LENDER": 3,
+    "THE_DEMO_IS_SEATED_ON_THE_MAP": 1,
+    "THE_DESERT_HAS_ITS_TRACKS": 6,
+    "THE_DESERT_SOUNDS_LIKE_THE_DESERT": 3,
+    "THE_DIFFICULTY_SWITCH": 1,
+    "THE_DISTRICTS_READ_APART": 7,
+    "THE_DOOR_DRAGS_OPEN": 1,
+    "THE_ENDING": 3,
+    "THE_FAMILY_IS_IN_THE_GAME": 3,
+    "THE_FAR_END_AT_THE_PHONES_PIXELS": 2,
+    "THE_FAR_END_BACK": 2,
+    "THE_FAR_STOP_KEEPS_THE_LAND": 1,
+    "THE_FEED_IS_ALIVE": 1,
+    "THE_FEED_ON_THE_CITY_SCREEN": 3,
+    "THE_FEED_STREAM": 3,
+    "THE_FIGHT_COMES_HOME": 1,
+    "THE_FIGHT_GETS_THE_ROOM": 1,
+    "THE_FIGHT_IS_READ_WHILE_HE_READS_THE_CARD": 2,
+    "THE_FIGHT_OPENS_THE_FIGHT": 3,
+    "THE_FIGHT_SAVES_AT_ITS_START": 1,
+    "THE_FIRST_BUILDING_IS_NOT_AN_AIRBASE": 2,
+    "THE_FIRST_PINCH_STAYS_ON_THE_MAP": 1,
+    "THE_FIRST_TAP_GOES_SOMEWHERE": 8,
+    "THE_FLIP": 4,
+    "THE_FOLD_IN_THE_RUNTIME": 1,
+    "THE_FRONT_DOOR": 2,
+    "THE_GAME_STARTS_IN_A_TOWN": 1,
+    "THE_GANGS_WEAR_THE_RIG": 1,
+    "THE_GREAT_TILE_MIGRATION": 1,
+    "THE_GRINDER": 2,
+    "THE_GROUND_AND_THE_ZONE": 1,
+    "THE_GROUND_HAS_A_NAME": 1,
+    "THE_GROUND_IS_NOT_REPAINTED_BEHIND_THE_DOOR": 1,
+    "THE_GROUND_SLIDES_BY_WHOLE_PIXELS": 1,
+    "THE_HEAL_BUTTON": 2,
+    "THE_HIRED_ARE_PAID": 3,
+    "THE_HOUSES_STAND_UP_CLOSE": 16,
+    "THE_HUBS_ARE_LISTED_ONCE": 1,
+    "THE_HUD_WRITES_ONLY_WHAT_CHANGED": 5,
+    "THE_INK_LINE_IS_READ_ONCE": 1,
+    "THE_LADDER_IS_THE_MAIN_LINE": 1,
+    "THE_LAKE_HAS_ITS_RING": 9,
+    "THE_LAND_PAST_THE_CITY_AT_THE_CITY_DETAIL": 1,
+    "THE_LAST_THIRTY_SECONDS_SOUND": 1,
+    "THE_LAST_TRANSMISSIONS": 1,
+    "THE_LEDGER_FOLDS": 2,
+    "THE_LENDER_VISITS_THE_HEIR": 2,
+    "THE_LIVING_MAP": 6,
+    "THE_LOADED_PURSE_IS_THE_PLAYERS": 1,
+    "THE_LOOP_ON_THE_MAP": 3,
+    "THE_MAN_BEHIND_IS_CUT_ON_THE_GPU": 5,
+    "THE_MAPS_PEOPLE_ARE_PACKED": 6,
+    "THE_MAP_AT_THE_PHONES_PIXELS": 7,
+    "THE_MAP_CAN_TURN": 2,
+    "THE_MAP_DRAWS_FROM_THE_SHEET": 4,
+    "THE_MAP_FITS_YOUR_JOBS": 3,
+    "THE_MAP_FRAMES_AROUND_THE_PHONE": 7,
+    "THE_MAP_GLIDES": 4,
+    "THE_MAP_GLIDES_ALONG_THE_ROAD": 2,
+    "THE_MAP_GROUND_IS_PAINTED_ONCE": 4,
+    "THE_MAP_HAS_ITS_PEOPLE": 5,
+    "THE_MAP_HEARS": 2,
+    "THE_MAP_HE_OPENS_IS_PAINTED": 3,
+    "THE_MAP_HOLDS_UNDER_THE_DIVE": 1,
+    "THE_MAP_IS_ALL_RIG": 7,
+    "THE_MAP_IS_HOW_YOU_TRAVEL": 7,
+    "THE_MAP_KNOWS_WHERE_PEOPLE_ARE": 2,
+    "THE_MAP_LETS_ITS_SHEETS_GO_UNDER_THE_FIGHT": 3,
+    "THE_MAP_PAINTS_ON_EVERY_CORE": 8,
+    "THE_MAP_REALLY_CHANGES_HANDS": 1,
+    "THE_MAP_RESTS_UNDER_A_PLACE": 2,
+    "THE_MAP_RESTS_UNDER_THE_END_SCREEN": 1,
+    "THE_MAP_RESTS_UNDER_THE_FIGHT": 2,
+    "THE_MAP_SHARPENS_TO_ITS_OWN_PIXELS": 1,
+    "THE_MAP_SIZES_WHEN_ITS_STAGE_DOES": 1,
+    "THE_MAP_STANDS_TALLER": 4,
+    "THE_MAP_STANDS_UP": 16,
+    "THE_MAP_S_LIGHTS_READ_AS_LIGHTS": 7,
+    "THE_MAP_ZOOMS_IN_TO_THE_STREET": 14,
+    "THE_MARKER_IS_YOUR_CREW": 5,
+    "THE_MEET_CARD_SAYS_WHAT_STANDS": 2,
+    "THE_MEN_COME_INTO_FOCUS": 6,
+    "THE_MISSING_REAL_PLACES": 6,
+    "THE_MOMENTS_BETWEEN": 7,
+    "THE_MOMENT_ENDS": 2,
+    "THE_MORNING_MAKES_A_SOUND": 1,
+    "THE_NAMES_WIRED_IN": 1,
+    "THE_NAME_BANK_TO_THE_COUNTY": 2,
+    "THE_NEAR_END_IS_THE_BLOCK": 3,
+    "THE_NEAR_STOP_IS_THE_ART_AT_ITS_OWN_PIXELS": 1,
+    "THE_NEW_FIGHT_IS_THE_FIGHT": 1,
+    "THE_NIGHT_CARD_SAYS_THE_SAME_LINE_EIGHT_TIMES": 1,
+    "THE_NIGHT_EATS_POWER": 4,
+    "THE_NIGHT_IS_PLAYED": 4,
+    "THE_NOTES_BUTTON": 1,
+    "THE_ONE_THAT_IS_YOU": 1,
+    "THE_ONE_WHO_STOOD": 2,
+    "THE_PACK_HIDES_ONLY_ITS_OWN_WORDS": 1,
+    "THE_PAD_IS_TRAVEL_SPEED": 5,
+    "THE_PAD_SAYS_WHAT_IT_WILL_DO": 4,
+    "THE_PAINTING_WEARS_COOK": 5,
+    "THE_PARTIES_WALK": 10,
+    "THE_PARTY_WALKS_AS_ONE": 2,
+    "THE_PEOPLE_ARE_ASKED_FOR_BEHIND_THE_TOWN": 1,
+    "THE_PEOPLE_RIDE_THE_SAVE": 5,
+    "THE_PHONE_BUZZES": 1,
+    "THE_PHONE_IS_THE_HANDLE": 2,
+    "THE_PHONE_NEVER_OPENS_BLACK": 2,
+    "THE_PHONE_REDRAWS_ONLY_WHAT_MOVED": 1,
+    "THE_PHONE_RINGS": 6,
+    "THE_PITS": 1,
+    "THE_PLACES_ARE_LAID_OUT": 7,
+    "THE_PLACES_ARE_TEMPLATES": 1,
+    "THE_PLACES_OWN_VISITS": 1,
+    "THE_PLACES_WEAR_THEIR_OWN_PIECE": 2,
+    "THE_PUMPS_ARE_THE_CITY": 3,
+    "THE_PUNCH_HEARD": 2,
+    "THE_QUEST_LINE_CLEARS_THE_PHONE": 3,
+    "THE_QUEST_MOVES_THE_MAP": 2,
+    "THE_REGION": 3,
+    "THE_RENT_IS_ONE_LINE": 1,
+    "THE_RETINUE": 1,
+    "THE_RIG_TRUCK_ON_THE_MAP": 1,
+    "THE_RING_COMES_BAKED": 3,
+    "THE_RING_WAITS_FOR_ITS_STREET": 1,
+    "THE_ROADS_OUT_JOIN": 1,
+    "THE_ROAD_CARD_IS_NOT_A_LOCK": 5,
+    "THE_ROAD_INTERRUPTS": 4,
+    "THE_ROAD_IS_A_DECISION": 3,
+    "THE_ROAD_LEAVES_SOMETHING": 3,
+    "THE_ROAD_MORE": 1,
+    "THE_ROBOTS_ON_THE_MAP": 2,
+    "THE_ROSTER_SCALES_THE_ENEMY": 1,
+    "THE_RUNG_IS_A_DOOR": 1,
+    "THE_SAME_THING_DOES_NOT_KEEP_HAPPENING": 5,
+    "THE_SAVE_REMEMBERS": 6,
+    "THE_SAVE_SURVIVES_US": 2,
+    "THE_SEAM_CACHE_OUTLIVED_ITS_FRAME": 1,
+    "THE_SHADOW_LINE": 2,
+    "THE_SHADOW_OF_WHAT_YOU_DID": 5,
+    "THE_SIXTH_TOO_NARROW_MATCHER": 1,
+    "THE_SIX_IN_THE_BAR": 2,
+    "THE_SPRITES_IN_SMALL_HANDFULS": 1,
+    "THE_STAFF_PUSH_A_CART": 2,
+    "THE_STALLS_DAY": 1,
+    "THE_START_SCREEN": 1,
+    "THE_STEP_IS_A_HOUSE": 3,
+    "THE_STRAT_LOOKOUT": 1,
+    "THE_STREETS_JOIN": 15,
+    "THE_STREETS_READ_AS_STREETS": 6,
+    "THE_STREET_IS_NEVER_EMPTY": 4,
+    "THE_STREET_IS_SIX_PEOPLE": 2,
+    "THE_STRIP_READS_AS_THE_STRIP": 6,
+    "THE_SUBURB_HAS_SIDEWALKS": 5,
+    "THE_SUCCESSION_BEAT": 3,
+    "THE_TAP_PICKS_WHAT_YOU_SEE": 7,
+    "THE_THREAT_MEETS_THE_COMPANY": 2,
+    "THE_TIME_NOT_THE_TAPS": 3,
+    "THE_TOWN_IS_PAINTED_IN": 11,
+    "THE_TOWN_LETS_GO": 1,
+    "THE_TOWN_SITS_IN_THE_GROUND": 3,
+    "THE_TOWN_TAKES_ITS_OWN_TAP": 1,
+    "THE_TRACKS_HE_CAN_READ": 1,
+    "THE_TRADING_HUB": 9,
+    "THE_TURN_TAKES_THE_BEAT": 3,
+    "THE_VALLEY_AT_THE_STALL": 3,
+    "THE_VALLEY_DRAWS_ITS_LAMPS": 2,
+    "THE_VALLEY_DRAWS_ITS_LAMPS_KIT": 2,
+    "THE_VALLEY_DRAWS_ITS_LAMPS_SUB": 2,
+    "THE_VALLEY_HAS_ANIMALS": 1,
+    "THE_VALLEY_HAS_AN_EDGE": 3,
+    "THE_VALLEY_HAS_ITS_ZONES": 2,
+    "THE_VALLEY_IS_A_PLACE": 10,
+    "THE_VALLEY_KEEPS_BREATHING": 3,
+    "THE_VALLEY_REMEMBERS": 1,
+    "THE_VALLEY_RUNS_OUT": 3,
+    "THE_VALLEY_TELLS_YOU_FIRST": 1,
+    "THE_VISTA": 1,
+    "THE_VISTA_LETS_YOU_LEAVE": 6,
+    "THE_VULTURES": 2,
+    "THE_WAGON": 5,
+    "THE_WALK_BACK_ASKS": 4,
+    "THE_WALK_IS_A_FIGHT": 2,
+    "THE_WELCOME_SIGN": 1,
+    "THE_WHEEL_STOPS_AT_THE_FAR_STOP": 1,
+    "THE_WIPE_WAKES_IN_TOWN": 5,
+    "THE_WITHHELD_VERB_ANSWERS": 1,
+    "THE_WORK_FOLLOWS_WHAT_IS_SHORT": 1,
+    "THE_WORLD_DOES_THE_ASKING": 1,
+    "THE_WORLD_FEED": 1,
+    "THE_WORLD_GETS_ORGANISED": 1,
+    "THE_WRONG_COLOUR_REACTS": 3,
+    "THE_YES_GOES_WHERE_THE_OFFER_IS": 2,
+    "THE_ZOOM_SLIDES_THE_LAST_PICTURE": 3,
+    "THIRTY_THREE_TILES_NOBODY_HAS_SEEN": 2,
+    "TILEFORM_POOL": 11,
+    "TILE_BANK": 1,
+    "TILE_BANK_END": 1,
+    "TRAFFIC_SIGNALS": 2,
+    "TWO_PRICES": 5,
+    "UNDER_GIVES_YOU_YOUR_BODY_BACK": 1,
+    "VISTA_MEMO": 1,
+    "VOID_SHADE_E": 1,
+    "VOID_SHADE_S": 1,
+    "WALK_ENCOUNTERS": 1,
+    "WALK_FEEL_SLIDE": 10,
+    "WHAT_HE_SEES_NOW": 1,
+    "WHAT_LIVES_ON_THE_MAP_HAS_A_CAP": 2,
+    "WHAT_THE_NIGHT_TAKES_IS_SAID": 1,
+    "WHAT_THE_PEACH_DOTS_ARE": 2,
+    "WHAT_TODAY_COST": 7,
+    "WHAT_YOU_HEARD": 1,
+    "WHAT_YOU_OWE": 3,
+    "WHERE_AM_I": 2,
+    "WHERE_A_STEP_MAY_LAND": 3,
+    "WHERE_YOU_STAND": 3,
+    "WHOSE_FOOTPRINTS_ARE_THESE": 1,
+    "WHO_HOLDS_THE_GROUND": 8,
+    "WHO_WILL_JOIN_YOU": 3,
+    "WHO_WOULD_FOLLOW_YOU": 1,
+    "WIRE_THE_DOOR": 3,
+    "WORKING_DISTRICT": 1,
+    "XRAY_DOOR_STAYS": 1,
+    "XRAY_WHOLE_BUILDING": 2,
+    "YOUR_HOUSE": 7,
+    "YOUR_MAIN_GUY_LEADS_THE_WALK": 2,
+    "YOUR_PEOPLE_SHOW_UP_IN_THE_ASKING": 1,
+    "YOU_CAN_SEE_IT_COMING": 3,
+    "YOU_CAN_SEE_WHAT_THE_BLOCK_TAKES": 3,
+    "YOU_CAN_START_IT": 7,
+    "YOU_CATCH_A_LIAR_BY_WALKING_TO_THE_FENCE": 1,
+    "YOU_HEAR_IT_BEFORE_YOU_SEE_IT": 2,
+    "YOU_WALK_BEHIND_IT": 15,
+    "ZOOM_SEAM": 2
+   },
+   "blockNames": [
+    "ANY_SIDE_OF_A_TOWN_IS_ITS_DOOR",
+    "A_DIFFERENT_VALLEY_EVERY_GAME",
+    "A_FACTION_MINES_ITS_LAND",
+    "A_FRESH_START_AND_A_FOG_OF_WAR",
+    "A_GOAL_THE_COMPANY_SETS_ITSELF",
+    "A_NEW_VALLEY_EVERY_GAME",
+    "A_PLACE_EARNS_OR_GOES_DARK",
+    "A_QUIET_EVENT_IS_A_POST",
+    "A_SHEET_LANDING_DRAWS_ONCE",
+    "A_STREET_IN_FRONT_OF_EVERY_HOUSE",
+    "A_STREET_IN_FRONT_OF_EVERY_HOUSE",
+    "A_TOWN_IS_ALWAYS_A_DOOR",
+    "A_TOWN_IS_SAFE",
+    "BATTERY_WORTH",
+    "CAMP_HOLDS",
+    "CAMP_WAITS_FOR_HIM",
+    "CITY_AGAINST",
+    "CITY_AGAINST",
+    "CITY_FACTIONBODY",
+    "CITY_FEEDBACK",
+    "CITY_GROUND",
+    "CITY_OUTFIT",
+    "CITY_OUTFIT",
+    "CITY_PACKS",
+    "CITY_TRADEFIT",
+    "CITY_VALLEY",
+    "CITY_VALLEY",
+    "CITY_VOUCH",
+    "CITY_WHO_VOUCHES",
+    "CITY_WHYWALK",
+    "CITY_WILDLIFE",
+    "CLICK_OUTSIDE_CLOSES",
+    "CONTACT_STOPS_HIM_DEAD",
+    "EVERYBODY_IDLES",
+    "EVERYONE_IN_THE_FIGHT_HOLDS",
+    "EVERYTHING_HIS_LIVES_THERE",
+    "EVERY_TOWN_ITS_OWN",
+    "FALL_BACK_HOLDS",
+    "FIRST_PLAY_IS_LIGHT",
+    "FLOOR_DOES_SOMETHING",
+    "FURNITURE_PASS",
+    "HEALING_STOPS_ITSELF",
+    "HIS_GATE_HELD",
+    "HIS_OWN_BUILDINGS",
+    "HOME_BASE",
+    "LANDLOCK_RELAY",
+    "MAKE_CAMP_NEARBY",
+    "MAKE_YOUR_MAIN_GUY",
+    "MEET_BEFORE_YOU_FIGHT",
+    "NO_NAME_COVERS_ANOTHER",
+    "NO_TWO_ALIKE",
+    "ONE_BILL_IN_DAYS",
+    "ONE_DRAW_FOR_WHAT_LANDS",
+    "ONE_MAP_AT_EVERY_ZOOM",
+    "ONE_PICTURE_FOR_A_PIXEL_DISC",
+    "ONE_WALK_FRAME_PICK",
+    "ONLY_THE_FINAL_LOOK",
+    "ONLY_THE_FINAL_LOOK",
+    "ONLY_THE_PLANTED_PLACE",
+    "OVER_THE_MOUNTAIN",
+    "PLAY_TAKES_YOU_THERE",
+    "ROAD_INTERRUPTS_ON_FOOT",
+    "SIGHT_DOWN_THE_STREET",
+    "SLIDE_NOW",
+    "SPACE_HOLDS_FOUR_TIMES",
+    "STRAIGHT_THROUGH_THE_CROSSING",
+    "STREET_FIGHT",
+    "THERE_ARE_ENEMIES",
+    "THEY_MEND_ON_THE_MARCH",
+    "THE_ALPHA_OPENS_ON_THE_MAP",
+    "THE_APPROACH_IS_THE_TELL",
+    "THE_ARENA",
+    "THE_ARMOUR_HE_WEARS_SHOWS",
+    "THE_BARS_OVER_THEIR_HEADS",
+    "THE_BLOCK_PAYS_ITS_OWNER",
+    "THE_CAMP",
+    "THE_CAMP_IS_SET_UP_WHILE_HE_WATCHES",
+    "THE_CAMP_ON_THE_BOARD",
+    "THE_CITY_GOES_TO_WORK",
+    "THE_CLOCK_WAITS_FOR_THE_CAMP_TO_LOAD",
+    "THE_COMPANY_IS_A_CAST",
+    "THE_COMPANY_IS_A_CAST",
+    "THE_CORNERS_JOIN",
+    "THE_DESERT_HAS_ITS_TRACKS",
+    "THE_DISTRICTS_READ_APART",
+    "THE_FAR_END_AT_THE_PHONES_PIXELS",
+    "THE_FIGHT_GETS_THE_ROOM",
+    "THE_FIGHT_SAVES_AT_ITS_START",
+    "THE_FIRST_TAP_GOES_SOMEWHERE",
+    "THE_GAME_STARTS_IN_A_TOWN",
+    "THE_GANGS_WEAR_THE_RIG",
+    "THE_GRINDER",
+    "THE_HEAL_BUTTON",
+    "THE_HIRE_ASKS_WHO_YOU_ARE",
+    "THE_INJURED",
+    "THE_JOBS_STARS",
+    "THE_LENDER_VISITS_THE_HEIR",
+    "THE_LOOP_ON_THE_MAP",
+    "THE_MAN_BEHIND_IS_CUT_ON_THE_GPU",
+    "THE_MAPS_PEOPLE_ARE_PACKED",
+    "THE_MAP_CAN_TURN",
+    "THE_MAP_DRAWS_FROM_THE_SHEET",
+    "THE_MAP_FITS_YOUR_JOBS",
+    "THE_MAP_FRAMES_AROUND_THE_PHONE",
+    "THE_MAP_GROUND_IS_PAINTED_ONCE",
+    "THE_MAP_HAS_ITS_PEOPLE",
+    "THE_MAP_HAS_NEVER_DRAWN_THE_LIGHTS",
+    "THE_MAP_IS_ALL_RIG",
+    "THE_MAP_IS_HOW_YOU_TRAVEL",
+    "THE_MAP_LETS_ITS_SHEETS_GO_UNDER_THE_FIGHT",
+    "THE_MAP_RESTS_UNDER_A_PLACE",
+    "THE_MAP_SHARPENS_TO_ITS_OWN_PIXELS",
+    "THE_MAP_STANDS_TALLER",
+    "THE_MAP_ZOOMS_IN_TO_THE_STREET",
+    "THE_MARKER_IS_YOUR_CREW",
+    "THE_MISSING_REAL_PLACES",
+    "THE_MOMENTS_BETWEEN",
+    "THE_NEAR_END_IS_THE_BLOCK",
+    "THE_NIGHT_IS_PLAYED",
+    "THE_PAINTING_WEARS_COOK",
+    "THE_PLACES_ARE_TEMPLATES",
+    "THE_ROBOTS_ON_THE_MAP",
+    "THE_SAME_THING_DOES_NOT_KEEP_HAPPENING",
+    "THE_SAVE_REMEMBERS",
+    "THE_SHADOW_OF_WHAT_YOU_DID",
+    "THE_STAFF_PUSH_A_CART",
+    "THE_STREETS_JOIN",
+    "THE_STREETS_JOIN",
+    "THE_STREETS_READ_AS_STREETS",
+    "THE_STRIP_READS_AS_THE_STRIP",
+    "THE_TIME_NOT_THE_TAPS",
+    "THE_TOWN_IS_PAINTED_IN",
+    "THE_TOWN_IS_PAINTED_IN",
+    "THE_TOWN_SITS_IN_THE_GROUND",
+    "THE_TURN_TAKES_THE_BEAT",
+    "THE_VALLEY_AT_THE_STALL",
+    "THE_VALLEY_HAS_ANIMALS",
+    "THE_VALLEY_HAS_AN_EDGE",
+    "THE_VALLEY_HAS_ITS_ZONES",
+    "THE_VALLEY_HAS_ITS_ZONES",
+    "THE_VALLEY_KEEPS_BREATHING",
+    "THE_WIPE_WAKES_IN_TOWN",
+    "THIS_WEEK",
+    "TILES_ARRIVED",
+    "TILES_ARRIVED_END",
+    "WALK_ENCOUNTERS",
+    "WALK_FEEL_SLIDE",
+    "WHAT_HE_BUILDS",
+    "WHAT_YOU_OWE",
+    "WHOSE_FOOTPRINTS_ARE_THESE",
+    "YOUR_MAIN_GUY_LEADS_THE_WALK",
+    "YOU_WALK_BEHIND_IT"
+   ],
+   "overridesBy": {
+    "assigned over: crewBillNight": 2,
+    "assigned over: ctBases": 1,
+    "assigned over: loopPostOpen": 1,
+    "assigned over: lotIsMine": 1,
+    "assigned over: lotWake": 1,
+    "assigned over: mapPlatesDraw": 1,
+    "assigned over: pplPeople": 1,
+    "assigned over: render": 4,
+    "assigned over: stepOnce": 1,
+    "assigned over: swapMode": 1,
+    "assigned over: turfSeats": 1,
+    "assigned over: updHud": 1
+   },
    "overrides": 16,
-   "loads": 51,
+   "loads": 56,
    "pagesNamed": [
     "BOHEMIA_CURRENT_SLICE.html",
     "BOHEMIA_SETTLEMENT_SCREEN.html"
@@ -1223,913 +2586,913 @@
     {
      "name": "CITY_OUTFIT",
      "from": 653,
-     "to": 1358,
+     "to": 1359,
      "closed": false
     },
     {
      "name": "ONLY_THE_FINAL_LOOK",
-     "from": 1359,
-     "to": 1394,
+     "from": 1360,
+     "to": 1395,
      "closed": false
     },
     {
      "name": "A_NEW_VALLEY_EVERY_GAME",
-     "from": 1395,
-     "to": 1647,
+     "from": 1396,
+     "to": 1648,
      "closed": false
     },
     {
      "name": "THE_MAP_CAN_TURN",
-     "from": 1648,
-     "to": 1667,
+     "from": 1649,
+     "to": 1668,
      "closed": false
     },
     {
      "name": "A_DIFFERENT_VALLEY_EVERY_GAME",
-     "from": 1668,
-     "to": 2035,
+     "from": 1669,
+     "to": 2036,
      "closed": false
     },
     {
      "name": "THE_MISSING_REAL_PLACES",
-     "from": 2036,
-     "to": 2768,
+     "from": 2037,
+     "to": 2769,
      "closed": false
     },
     {
      "name": "THE_VALLEY_HAS_ITS_ZONES",
-     "from": 2769,
-     "to": 2824,
+     "from": 2770,
+     "to": 2825,
      "closed": false
     },
     {
      "name": "THE_PLACES_ARE_TEMPLATES",
-     "from": 2825,
-     "to": 3314,
+     "from": 2826,
+     "to": 3315,
      "closed": false
     },
     {
      "name": "A_STREET_IN_FRONT_OF_EVERY_HOUSE",
-     "from": 3315,
-     "to": 3357,
+     "from": 3316,
+     "to": 3358,
      "closed": false
     },
     {
      "name": "THE_DESERT_HAS_ITS_TRACKS",
-     "from": 3358,
-     "to": 37432,
+     "from": 3359,
+     "to": 37433,
      "closed": false
     },
     {
      "name": "THE_VALLEY_AT_THE_STALL",
-     "from": 37433,
-     "to": 37456,
+     "from": 37434,
+     "to": 37457,
      "closed": true
     },
     {
      "name": "A_FACTION_MINES_ITS_LAND",
-     "from": 37747,
-     "to": 40857,
+     "from": 37748,
+     "to": 40223,
      "closed": false
     },
     {
      "name": "THE_NIGHT_IS_PLAYED",
-     "from": 40858,
-     "to": 41456,
+     "from": 40224,
+     "to": 40822,
      "closed": false
     },
     {
      "name": "LANDLOCK_RELAY",
-     "from": 41457,
-     "to": 43115,
+     "from": 40823,
+     "to": 42481,
      "closed": false
     },
     {
      "name": "WALK_FEEL_SLIDE",
-     "from": 43116,
-     "to": 43272,
+     "from": 42482,
+     "to": 42638,
      "closed": true
     },
     {
      "name": "SLIDE_NOW",
-     "from": 43127,
-     "to": 43140,
+     "from": 42493,
+     "to": 42506,
      "closed": false
     },
     {
      "name": "ONE_WALK_FRAME_PICK",
-     "from": 43141,
-     "to": 44072,
+     "from": 42507,
+     "to": 43438,
      "closed": false
     },
     {
      "name": "ROAD_INTERRUPTS_ON_FOOT",
-     "from": 44073,
-     "to": 44088,
+     "from": 43439,
+     "to": 43454,
      "closed": false
     },
     {
      "name": "THE_SAME_THING_DOES_NOT_KEEP_HAPPENING",
-     "from": 44089,
-     "to": 44178,
+     "from": 43455,
+     "to": 43544,
      "closed": false
     },
     {
      "name": "WALK_ENCOUNTERS",
-     "from": 44179,
-     "to": 44667,
+     "from": 43545,
+     "to": 44033,
      "closed": false
     },
     {
      "name": "OVER_THE_MOUNTAIN",
-     "from": 44668,
-     "to": 45193,
+     "from": 44034,
+     "to": 44559,
      "closed": false
     },
     {
      "name": "FLOOR_DOES_SOMETHING",
-     "from": 45194,
-     "to": 45244,
+     "from": 44560,
+     "to": 44610,
      "closed": true
     },
     {
      "name": "THE_TIME_NOT_THE_TAPS",
-     "from": 45346,
-     "to": 45414,
+     "from": 44712,
+     "to": 44780,
      "closed": false
     },
     {
      "name": "THE_MAP_IS_HOW_YOU_TRAVEL",
-     "from": 45415,
-     "to": 45796,
+     "from": 44781,
+     "to": 45162,
      "closed": true
     },
     {
      "name": "STRAIGHT_THROUGH_THE_CROSSING",
-     "from": 45611,
-     "to": 45797,
+     "from": 44977,
+     "to": 45163,
      "closed": false
     },
     {
      "name": "THE_FIRST_TAP_GOES_SOMEWHERE",
-     "from": 45798,
-     "to": 46288,
+     "from": 45164,
+     "to": 45654,
      "closed": true
     },
     {
      "name": "ANY_SIDE_OF_A_TOWN_IS_ITS_DOOR",
-     "from": 45840,
-     "to": 45924,
+     "from": 45206,
+     "to": 45290,
      "closed": true
     },
     {
      "name": "THE_JOBS_STARS",
-     "from": 46017,
-     "to": 46038,
+     "from": 45383,
+     "to": 45404,
      "closed": true
     },
     {
      "name": "THE_FIGHT_SAVES_AT_ITS_START",
-     "from": 46262,
-     "to": 46276,
+     "from": 45628,
+     "to": 45642,
      "closed": true
     },
     {
      "name": "THE_LOOP_ON_THE_MAP",
-     "from": 46290,
-     "to": 46335,
+     "from": 45656,
+     "to": 45701,
      "closed": false
     },
     {
      "name": "SIGHT_DOWN_THE_STREET",
-     "from": 46336,
-     "to": 46370,
+     "from": 45702,
+     "to": 45736,
      "closed": true
     },
     {
      "name": "A_FRESH_START_AND_A_FOG_OF_WAR",
-     "from": 46371,
-     "to": 46531,
+     "from": 45737,
+     "to": 45897,
      "closed": true
     },
     {
      "name": "THE_GAME_STARTS_IN_A_TOWN",
-     "from": 46532,
-     "to": 46618,
+     "from": 45898,
+     "to": 45984,
      "closed": true
     },
     {
      "name": "MAKE_YOUR_MAIN_GUY",
-     "from": 46594,
-     "to": 46614,
+     "from": 45960,
+     "to": 45980,
      "closed": true
     },
     {
      "name": "THE_WIPE_WAKES_IN_TOWN",
-     "from": 46779,
-     "to": 46842,
+     "from": 46160,
+     "to": 46223,
      "closed": true
     },
     {
      "name": "ONE_BILL_IN_DAYS",
-     "from": 46843,
-     "to": 46977,
+     "from": 46224,
+     "to": 46358,
      "closed": true
     },
     {
      "name": "THE_CAMP",
-     "from": 47043,
-     "to": 47448,
+     "from": 46424,
+     "to": 46809,
      "closed": true
     },
     {
      "name": "A_TOWN_IS_SAFE",
-     "from": 47067,
-     "to": 47151,
+     "from": 46448,
+     "to": 46532,
      "closed": false
     },
     {
      "name": "CAMP_HOLDS",
-     "from": 47152,
-     "to": 47180,
+     "from": 46533,
+     "to": 46561,
      "closed": false
     },
     {
      "name": "THE_CAMP_IS_SET_UP_WHILE_HE_WATCHES",
-     "from": 47181,
-     "to": 47205,
+     "from": 46562,
+     "to": 46586,
      "closed": true
     },
     {
      "name": "THE_CLOCK_WAITS_FOR_THE_CAMP_TO_LOAD",
-     "from": 47206,
-     "to": 47234,
+     "from": 46587,
+     "to": 46615,
      "closed": true
     },
     {
      "name": "HEALING_STOPS_ITSELF",
-     "from": 47272,
-     "to": 47328,
+     "from": 46653,
+     "to": 46709,
      "closed": true
     },
     {
      "name": "CAMP_WAITS_FOR_HIM",
-     "from": 47279,
-     "to": 47333,
+     "from": 46660,
+     "to": 46714,
      "closed": false
     },
     {
      "name": "THE_HEAL_BUTTON",
-     "from": 47334,
-     "to": 47353,
+     "from": 46715,
+     "to": 46734,
      "closed": true
     },
     {
      "name": "THE_CAMP_ON_THE_BOARD",
-     "from": 47381,
-     "to": 47437,
+     "from": 46762,
+     "to": 46798,
      "closed": true
     },
     {
      "name": "THE_MOMENTS_BETWEEN",
-     "from": 47449,
-     "to": 47701,
+     "from": 46810,
+     "to": 47062,
      "closed": true
     },
     {
      "name": "THE_VALLEY_KEEPS_BREATHING",
-     "from": 47920,
-     "to": 47963,
+     "from": 47281,
+     "to": 47324,
      "closed": true
     },
     {
      "name": "THE_MAP_FRAMES_AROUND_THE_PHONE",
-     "from": 48020,
-     "to": 48096,
+     "from": 47381,
+     "to": 47457,
      "closed": true
     },
     {
      "name": "THE_MAP_ZOOMS_IN_TO_THE_STREET",
-     "from": 48207,
-     "to": 48610,
+     "from": 47568,
+     "to": 47971,
      "closed": true
     },
     {
      "name": "THE_MAP_FITS_YOUR_JOBS",
-     "from": 48611,
-     "to": 48675,
+     "from": 47972,
+     "to": 48036,
      "closed": true
     },
     {
      "name": "PLAY_TAKES_YOU_THERE",
-     "from": 48676,
-     "to": 48801,
+     "from": 48037,
+     "to": 48162,
      "closed": true
     },
     {
      "name": "THE_DISTRICTS_READ_APART",
-     "from": 49078,
-     "to": 49337,
+     "from": 48439,
+     "to": 48698,
      "closed": false
     },
     {
      "name": "CONTACT_STOPS_HIM_DEAD",
-     "from": 49338,
-     "to": 49389,
+     "from": 48699,
+     "to": 48750,
      "closed": true
     },
     {
      "name": "THE_MAP_HAS_ITS_PEOPLE",
-     "from": 49392,
-     "to": 51560,
+     "from": 48753,
+     "to": 50928,
      "closed": true
     },
     {
      "name": "NO_NAME_COVERS_ANOTHER",
-     "from": 49539,
-     "to": 49577,
+     "from": 48900,
+     "to": 48938,
      "closed": true
     },
     {
      "name": "EVERYBODY_IDLES",
-     "from": 49667,
-     "to": 49699,
+     "from": 49028,
+     "to": 49060,
      "closed": true
     },
     {
      "name": "THE_ARMOUR_HE_WEARS_SHOWS",
-     "from": 49701,
-     "to": 49716,
+     "from": 49062,
+     "to": 49077,
      "closed": true
     },
     {
      "name": "THEY_MEND_ON_THE_MARCH",
-     "from": 49717,
-     "to": 49740,
+     "from": 49078,
+     "to": 49101,
      "closed": true
     },
     {
      "name": "THE_GANGS_WEAR_THE_RIG",
-     "from": 49820,
-     "to": 49830,
+     "from": 49181,
+     "to": 49191,
      "closed": false
     },
     {
      "name": "THE_MAP_DRAWS_FROM_THE_SHEET",
-     "from": 49831,
-     "to": 49883,
+     "from": 49192,
+     "to": 49244,
      "closed": true
     },
     {
      "name": "FIRST_PLAY_IS_LIGHT",
-     "from": 49884,
-     "to": 49933,
+     "from": 49245,
+     "to": 49294,
      "closed": true
     },
     {
      "name": "A_SHEET_LANDING_DRAWS_ONCE",
-     "from": 49934,
-     "to": 49949,
+     "from": 49295,
+     "to": 49310,
      "closed": true
     },
     {
      "name": "THE_MAP_LETS_ITS_SHEETS_GO_UNDER_THE_FIGHT",
-     "from": 49950,
-     "to": 49990,
+     "from": 49311,
+     "to": 49351,
      "closed": true
     },
     {
      "name": "THE_MAPS_PEOPLE_ARE_PACKED",
-     "from": 49991,
-     "to": 50036,
+     "from": 49352,
+     "to": 49397,
      "closed": true
     },
     {
      "name": "THE_MAP_IS_ALL_RIG",
-     "from": 50091,
-     "to": 50105,
+     "from": 49452,
+     "to": 49466,
      "closed": false
     },
     {
      "name": "YOUR_MAIN_GUY_LEADS_THE_WALK",
-     "from": 50106,
-     "to": 50129,
+     "from": 49467,
+     "to": 49490,
      "closed": true
     },
     {
      "name": "ONLY_THE_FINAL_LOOK",
-     "from": 50152,
-     "to": 50185,
+     "from": 49513,
+     "to": 49546,
      "closed": false
     },
     {
      "name": "NO_TWO_ALIKE",
-     "from": 50186,
-     "to": 50272,
+     "from": 49547,
+     "to": 49633,
      "closed": false
     },
     {
      "name": "THE_ROBOTS_ON_THE_MAP",
-     "from": 50273,
-     "to": 50321,
+     "from": 49634,
+     "to": 49682,
      "closed": true
     },
     {
      "name": "THE_BARS_OVER_THEIR_HEADS",
-     "from": 50379,
-     "to": 50455,
+     "from": 49740,
+     "to": 49816,
      "closed": true
     },
     {
      "name": "THE_MARKER_IS_YOUR_CREW",
-     "from": 50485,
-     "to": 50542,
+     "from": 49846,
+     "to": 49903,
      "closed": true
     },
     {
      "name": "YOU_WALK_BEHIND_IT",
-     "from": 50543,
-     "to": 50804,
+     "from": 49904,
+     "to": 50165,
      "closed": true
     },
     {
      "name": "THE_MAN_BEHIND_IS_CUT_ON_THE_GPU",
-     "from": 50598,
-     "to": 50803,
+     "from": 49959,
+     "to": 50164,
      "closed": true
     },
     {
      "name": "THE_STAFF_PUSH_A_CART",
-     "from": 50821,
-     "to": 50874,
+     "from": 50182,
+     "to": 50235,
      "closed": true
     },
     {
      "name": "THE_CITY_GOES_TO_WORK",
-     "from": 50875,
-     "to": 51145,
+     "from": 50236,
+     "to": 50506,
      "closed": true
     },
     {
      "name": "THE_TOWN_SITS_IN_THE_GROUND",
-     "from": 51188,
-     "to": 51200,
+     "from": 50549,
+     "to": 50561,
      "closed": true
     },
     {
      "name": "THE_TOWN_IS_PAINTED_IN",
-     "from": 51201,
-     "to": 51499,
+     "from": 50562,
+     "to": 50867,
      "closed": true
     },
     {
      "name": "EVERY_TOWN_ITS_OWN",
-     "from": 51211,
-     "to": 51415,
+     "from": 50572,
+     "to": 50776,
      "closed": true
     },
     {
      "name": "THE_MAP_GROUND_IS_PAINTED_ONCE",
-     "from": 51561,
-     "to": 51606,
+     "from": 50929,
+     "to": 50974,
      "closed": false
     },
     {
      "name": "THE_STREETS_JOIN",
-     "from": 51607,
-     "to": 52358,
+     "from": 50975,
+     "to": 51726,
      "closed": true
     },
     {
      "name": "THE_VALLEY_HAS_AN_EDGE",
-     "from": 51759,
-     "to": 53964,
+     "from": 51127,
+     "to": 53344,
      "closed": true
     },
     {
      "name": "THE_FAR_END_AT_THE_PHONES_PIXELS",
-     "from": 52026,
-     "to": 52209,
+     "from": 51394,
+     "to": 51577,
      "closed": false
     },
     {
      "name": "THE_STREETS_JOIN",
-     "from": 52210,
-     "to": 52358,
+     "from": 51578,
+     "to": 51726,
      "closed": true
     },
     {
      "name": "THE_MAP_STANDS_TALLER",
-     "from": 52446,
-     "to": 52473,
+     "from": 51814,
+     "to": 51841,
      "closed": true
     },
     {
      "name": "THE_TOWN_IS_PAINTED_IN",
-     "from": 52474,
-     "to": 52758,
+     "from": 51842,
+     "to": 52126,
      "closed": true
     },
     {
      "name": "THE_STRIP_READS_AS_THE_STRIP",
-     "from": 52759,
-     "to": 52798,
+     "from": 52127,
+     "to": 52166,
      "closed": true
     },
     {
      "name": "THE_STREETS_READ_AS_STREETS",
-     "from": 52862,
-     "to": 52973,
+     "from": 52230,
+     "to": 52341,
      "closed": true
     },
     {
      "name": "THE_CORNERS_JOIN",
-     "from": 52974,
-     "to": 52994,
+     "from": 52342,
+     "to": 52362,
      "closed": false
     },
     {
      "name": "A_STREET_IN_FRONT_OF_EVERY_HOUSE",
-     "from": 52995,
-     "to": 53107,
+     "from": 52363,
+     "to": 52475,
      "closed": false
     },
     {
      "name": "THE_VALLEY_HAS_ITS_ZONES",
-     "from": 53108,
-     "to": 53318,
+     "from": 52476,
+     "to": 52686,
      "closed": false
     },
     {
      "name": "THE_PAINTING_WEARS_COOK",
-     "from": 53319,
-     "to": 53353,
+     "from": 52687,
+     "to": 52724,
      "closed": true
     },
     {
      "name": "ONE_DRAW_FOR_WHAT_LANDS",
-     "from": 53469,
-     "to": 53481,
+     "from": 52833,
+     "to": 52845,
      "closed": true
     },
     {
      "name": "ONE_MAP_AT_EVERY_ZOOM",
-     "from": 53608,
-     "to": 53795,
+     "from": 52986,
+     "to": 53175,
      "closed": true
     },
     {
      "name": "THE_MAP_SHARPENS_TO_ITS_OWN_PIXELS",
-     "from": 53653,
-     "to": 53965,
+     "from": 53031,
+     "to": 53345,
      "closed": false
     },
     {
      "name": "THE_NEAR_END_IS_THE_BLOCK",
-     "from": 53966,
-     "to": 54080,
+     "from": 53346,
+     "to": 53460,
      "closed": true
     },
     {
      "name": "CITY_GROUND",
-     "from": 54353,
-     "to": 54506,
+     "from": 53733,
+     "to": 53886,
      "closed": false
     },
     {
      "name": "WHOSE_FOOTPRINTS_ARE_THESE",
-     "from": 54507,
-     "to": 54593,
+     "from": 53887,
+     "to": 53973,
      "closed": false
     },
     {
      "name": "THE_MAP_HAS_NEVER_DRAWN_THE_LIGHTS",
-     "from": 54594,
-     "to": 58508,
+     "from": 53974,
+     "to": 57888,
      "closed": false
     },
     {
      "name": "THE_COMPANY_IS_A_CAST",
-     "from": 58509,
-     "to": 58691,
+     "from": 57889,
+     "to": 58071,
      "closed": false
     },
     {
      "name": "CITY_AGAINST",
-     "from": 58692,
-     "to": 66412,
+     "from": 58072,
+     "to": 65792,
      "closed": false
     },
     {
      "name": "THE_COMPANY_IS_A_CAST",
-     "from": 66413,
-     "to": 66513,
+     "from": 65793,
+     "to": 65893,
      "closed": false
     },
     {
      "name": "A_GOAL_THE_COMPANY_SETS_ITSELF",
-     "from": 66514,
-     "to": 66682,
+     "from": 65894,
+     "to": 66062,
      "closed": false
     },
     {
      "name": "THE_INJURED",
-     "from": 66683,
-     "to": 67182,
+     "from": 66063,
+     "to": 66562,
      "closed": false
     },
     {
      "name": "THE_VALLEY_HAS_ANIMALS",
-     "from": 67183,
-     "to": 67602,
+     "from": 66563,
+     "to": 66982,
      "closed": false
     },
     {
      "name": "CITY_WILDLIFE",
-     "from": 67603,
-     "to": 67668,
+     "from": 66983,
+     "to": 67048,
      "closed": false
     },
     {
      "name": "CITY_PACKS",
-     "from": 67669,
-     "to": 67920,
+     "from": 67049,
+     "to": 67300,
      "closed": false
     },
     {
      "name": "THERE_ARE_ENEMIES",
-     "from": 67921,
-     "to": 68003,
+     "from": 67301,
+     "to": 67383,
      "closed": false
     },
     {
      "name": "THE_APPROACH_IS_THE_TELL",
-     "from": 68004,
-     "to": 69569,
+     "from": 67384,
+     "to": 68949,
      "closed": false
     },
     {
      "name": "THE_MAP_RESTS_UNDER_A_PLACE",
-     "from": 69570,
-     "to": 69597,
+     "from": 68950,
+     "to": 68977,
      "closed": true
     },
     {
      "name": "MEET_BEFORE_YOU_FIGHT",
-     "from": 70119,
-     "to": 70528,
+     "from": 69499,
+     "to": 69908,
      "closed": true
     },
     {
      "name": "FALL_BACK_HOLDS",
-     "from": 70346,
-     "to": 70449,
+     "from": 69726,
+     "to": 69829,
      "closed": true
     },
     {
      "name": "EVERYONE_IN_THE_FIGHT_HOLDS",
-     "from": 70356,
-     "to": 70409,
+     "from": 69736,
+     "to": 69789,
      "closed": true
     },
     {
      "name": "A_TOWN_IS_ALWAYS_A_DOOR",
-     "from": 70450,
-     "to": 70481,
+     "from": 69830,
+     "to": 69861,
      "closed": true
     },
     {
      "name": "MAKE_CAMP_NEARBY",
-     "from": 70482,
-     "to": 70527,
+     "from": 69862,
+     "to": 69907,
      "closed": true
     },
     {
      "name": "THE_SAVE_REMEMBERS",
-     "from": 71537,
-     "to": 71565,
+     "from": 70926,
+     "to": 70954,
      "closed": true
     },
     {
      "name": "THE_ALPHA_OPENS_ON_THE_MAP",
-     "from": 72736,
-     "to": 72813,
+     "from": 72125,
+     "to": 72202,
      "closed": false
     },
     {
      "name": "CITY_FEEDBACK",
-     "from": 72814,
-     "to": 73864,
+     "from": 72203,
+     "to": 73253,
      "closed": false
     },
     {
      "name": "BATTERY_WORTH",
-     "from": 73865,
-     "to": 73882,
+     "from": 73254,
+     "to": 73271,
      "closed": false
     },
     {
      "name": "THIS_WEEK",
-     "from": 73883,
-     "to": 74706,
+     "from": 73272,
+     "to": 74095,
      "closed": false
     },
     {
      "name": "CLICK_OUTSIDE_CLOSES",
-     "from": 74707,
-     "to": 74782,
+     "from": 74096,
+     "to": 74171,
      "closed": true
     },
     {
      "name": "SPACE_HOLDS_FOUR_TIMES",
-     "from": 74799,
-     "to": 74861,
+     "from": 74188,
+     "to": 74250,
      "closed": true
     },
     {
      "name": "ONE_PICTURE_FOR_A_PIXEL_DISC",
-     "from": 75031,
-     "to": 75070,
+     "from": 74420,
+     "to": 74459,
      "closed": true
     },
     {
      "name": "THE_SHADOW_OF_WHAT_YOU_DID",
-     "from": 75460,
-     "to": 75597,
+     "from": 74849,
+     "to": 74986,
      "closed": false
     },
     {
      "name": "THE_BLOCK_PAYS_ITS_OWNER",
-     "from": 75598,
-     "to": 75754,
+     "from": 74987,
+     "to": 75143,
      "closed": false
     },
     {
      "name": "THE_LENDER_VISITS_THE_HEIR",
-     "from": 75755,
-     "to": 76063,
+     "from": 75144,
+     "to": 75452,
      "closed": false
     },
     {
      "name": "A_PLACE_EARNS_OR_GOES_DARK",
-     "from": 76064,
-     "to": 76132,
+     "from": 75453,
+     "to": 75521,
      "closed": true
     },
     {
      "name": "THE_ARENA",
-     "from": 76372,
-     "to": 76443,
+     "from": 75761,
+     "to": 75832,
      "closed": true
     },
     {
      "name": "THE_HIRE_ASKS_WHO_YOU_ARE",
-     "from": 77017,
-     "to": 77566,
+     "from": 76406,
+     "to": 76955,
      "closed": false
     },
     {
      "name": "THE_TURN_TAKES_THE_BEAT",
-     "from": 77567,
-     "to": 78329,
+     "from": 76956,
+     "to": 77718,
      "closed": false
     },
     {
      "name": "CITY_FACTIONBODY",
-     "from": 78330,
-     "to": 78429,
+     "from": 77719,
+     "to": 77818,
      "closed": false
     },
     {
      "name": "CITY_TRADEFIT",
-     "from": 78430,
-     "to": 80076,
+     "from": 77819,
+     "to": 79465,
      "closed": false
     },
     {
      "name": "THE_FIGHT_GETS_THE_ROOM",
-     "from": 80077,
-     "to": 80154,
+     "from": 79466,
+     "to": 79543,
      "closed": false
     },
     {
      "name": "STREET_FIGHT",
-     "from": 80155,
-     "to": 80475,
+     "from": 79544,
+     "to": 79864,
      "closed": false
     },
     {
      "name": "TILES_ARRIVED",
-     "from": 80476,
-     "to": 80589,
+     "from": 79865,
+     "to": 79978,
      "closed": false
     },
     {
      "name": "TILES_ARRIVED_END",
-     "from": 80590,
-     "to": 80758,
+     "from": 79979,
+     "to": 80147,
      "closed": false
     },
     {
      "name": "FURNITURE_PASS",
-     "from": 80759,
-     "to": 80799,
+     "from": 80148,
+     "to": 80188,
      "closed": true
     },
     {
      "name": "CITY_AGAINST",
-     "from": 85232,
-     "to": 86263,
+     "from": 84621,
+     "to": 85652,
      "closed": false
     },
     {
      "name": "WHAT_YOU_OWE",
-     "from": 86264,
-     "to": 86391,
+     "from": 85653,
+     "to": 85780,
      "closed": false
     },
     {
      "name": "CITY_VOUCH",
-     "from": 86392,
-     "to": 86537,
+     "from": 85781,
+     "to": 85926,
      "closed": false
     },
     {
      "name": "CITY_VALLEY",
-     "from": 86538,
-     "to": 86681,
+     "from": 85927,
+     "to": 86070,
      "closed": false
     },
     {
      "name": "CITY_WHO_VOUCHES",
-     "from": 86682,
-     "to": 86828,
+     "from": 86071,
+     "to": 86217,
      "closed": false
     },
     {
      "name": "CITY_OUTFIT",
-     "from": 86829,
-     "to": 94299,
+     "from": 86218,
+     "to": 93462,
      "closed": false
     },
     {
      "name": "A_QUIET_EVENT_IS_A_POST",
-     "from": 94300,
-     "to": 94328,
+     "from": 93463,
+     "to": 93491,
      "closed": true
     },
     {
      "name": "HOME_BASE",
-     "from": 96003,
-     "to": 96512,
+     "from": 95166,
+     "to": 95711,
      "closed": true
     },
     {
      "name": "ONLY_THE_PLANTED_PLACE",
-     "from": 96047,
-     "to": 96230,
+     "from": 95210,
+     "to": 95394,
      "closed": false
     },
     {
      "name": "WHAT_HE_BUILDS",
-     "from": 96231,
-     "to": 96312,
+     "from": 95395,
+     "to": 95483,
      "closed": false
     },
     {
      "name": "EVERYTHING_HIS_LIVES_THERE",
-     "from": 96313,
-     "to": 96355,
+     "from": 95484,
+     "to": 95526,
      "closed": false
     },
     {
      "name": "HIS_GATE_HELD",
-     "from": 96356,
-     "to": 96370,
+     "from": 95527,
+     "to": 95541,
      "closed": true
     },
     {
      "name": "HIS_OWN_BUILDINGS",
-     "from": 96379,
-     "to": 96416,
+     "from": 95550,
+     "to": 95587,
      "closed": true
     },
     {
      "name": "THE_GRINDER",
-     "from": 96417,
-     "to": 96509,
+     "from": 95588,
+     "to": 95680,
      "closed": true
     }
    ]
   },
   "slices/BOHEMIA_SETTLEMENT_SCREEN.html": {
-   "bytes": 718998,
-   "lines": 6742,
+   "bytes": 733301,
+   "lines": 6834,
    "inlineScripts": 1,
    "externalScripts": 49,
-   "codeBytes": 401030,
-   "commentBytes": 216045,
-   "stringBytes": 51910,
+   "codeBytes": 406723,
+   "commentBytes": 222859,
+   "stringBytes": 52029,
    "dataUriBytes": 0,
    "dataScriptBytes": 0,
    "namedPatches": 126,
@@ -2190,6 +3553,187 @@
    "redeclaredNames": [],
    "assignedOver": 0,
    "assignedOverNames": [],
+   "hooksBy": {
+    "A_FEW_WOMEN_AT_THE_POST": 5,
+    "A_JOB_PAYS_FOR_THE_TIME_AND_THE_RISK": 1,
+    "A_JOB_SAYS_WHAT_IT_ASKS": 1,
+    "A_PLACE_EARNS_OR_GOES_DARK": 2,
+    "A_READ_BOARD_STAYS_READ": 1,
+    "A_TOWN_IS_SAFE": 1,
+    "A_TWO_HANDER_WEARS_ITS_OWN_NAME": 2,
+    "BUILD_ON_THE_SCREEN": 10,
+    "CAMP_HOLDS": 1,
+    "CAMP_TWO": 26,
+    "CAMP_WAITS_FOR_HIM": 2,
+    "CLOUT": 1,
+    "CLOUT_IS_FOLLOWERS": 1,
+    "DEAREST_FIRST": 5,
+    "DROP_A_JOB_RIGHT_IN_THE_TOWN": 3,
+    "EACH_ORIGIN_ITS_OWN": 5,
+    "EACH_SLOT_ITS_OWN_PICTURE": 1,
+    "EVERYBODY_IDLES": 3,
+    "EVERYTHING_HIS_LIVES_THERE": 1,
+    "EVERY_STALL_BUYS": 1,
+    "EVERY_TOWN_IS_BUSY": 4,
+    "EVERY_TOWN_ITS_OWN": 6,
+    "EVERY_WEAPON_ITS_OWN": 2,
+    "FIRST_PLAY_IS_LIGHT": 2,
+    "FOOD_AND_WATER_ARE_ONE": 3,
+    "FOURTEEN_RARE_MEN": 4,
+    "FOUR_LAYOUTS": 5,
+    "HEAVY_ARMOUR_COSTS_A_TILE": 1,
+    "HE_ALWAYS_WALKS": 5,
+    "HIS_CAMERAS_AS_PROMISED": 4,
+    "HIS_MAP": 3,
+    "HIS_OWN_BUILDINGS": 6,
+    "HIS_PLACE_HIS_WAY": 9,
+    "HIS_PLACE_SEEN_AS_HE_WILL_SEE_IT": 5,
+    "HOME_BASE": 9,
+    "IT_STARTS_BARE": 1,
+    "IT_WORKS_WHEN_HE_WORKS_IT": 2,
+    "NOTHING_MOVES_WHILE_HE_BROWSES": 1,
+    "NOTHING_TAPPABLE_UNDER_THE_PHONE": 10,
+    "NO_LINE_UNDER_ANOTHER": 1,
+    "NO_TAPE_ROUND_THE_PHONE": 1,
+    "ONCE_AND_IN_THE_GROUND": 4,
+    "ONE_HAND_OR_TWO": 5,
+    "ONE_LOT_ONE_THING": 1,
+    "ONE_TAP_ONE_ANSWER": 3,
+    "ONE_TAP_SELECTS": 5,
+    "ONLY_WHAT_CHANGES": 3,
+    "PINCH_OUT_TO_THE_MAP": 4,
+    "SCAVENGE_ON_THE_DIAL": 1,
+    "SEARCH_THE_LOT_ANSWERS": 6,
+    "SELL_AT_THE_STALL": 4,
+    "TAPE_AT_EVERY_STALL": 1,
+    "THE_ARENA": 15,
+    "THE_ARMORY": 2,
+    "THE_ARMOUR_HE_WEARS_SHOWS": 6,
+    "THE_BARS_OVER_THEIR_HEADS": 1,
+    "THE_BEST_RECRUIT_AT_THE_TOP": 11,
+    "THE_BIG_WORK_WAITS_FOR_A_NAME": 2,
+    "THE_BOARD_FITS_FIVE": 1,
+    "THE_BOARD_UNDER_HALF": 1,
+    "THE_CAMERAS_ON_PATROL": 4,
+    "THE_CAMP": 15,
+    "THE_CAMP_IS_THE_FIGHTS_BOARD": 2,
+    "THE_CAMP_LETS_GO_WHEN_HE_LEAVES": 1,
+    "THE_CAMP_PICTURE_IS_HANDED_NOT_WRITTEN": 1,
+    "THE_CAMP_WORKS_AT_HIS_PLACE": 2,
+    "THE_CARD_IS_INSTANT": 3,
+    "THE_CARD_READS_CLEAN": 3,
+    "THE_CLINIC_HALVES_BOTH": 4,
+    "THE_DIGITAL_ZOOM": 2,
+    "THE_DUSK_COMES_OVER": 2,
+    "THE_DUSK_IS_WORKED_OUT_ON_THE_CPU": 1,
+    "THE_EXPOSURE_AT_HALF": 1,
+    "THE_FLIP_GLIDES": 3,
+    "THE_GRINDER": 3,
+    "THE_HEAL_BUTTON": 2,
+    "THE_HIRED_ARE_PAID": 1,
+    "THE_JOBS_STARS": 1,
+    "THE_LOT_IS_BAKED_WHILE_HE_READS": 2,
+    "THE_NARROW_STRIP_S_BUTTONS": 1,
+    "THE_NIGHT_LAID_IN": 1,
+    "THE_OVERFLOW": 2,
+    "THE_PINCH_FINDS_A_MAN": 2,
+    "THE_PRICE_AT_A_GLANCE": 5,
+    "THE_RARE_MAN_AT_THE_POST": 6,
+    "THE_RETINUE": 4,
+    "THE_SCAVENGE_COMES_OUT_OF_THE_LOT": 1,
+    "THE_SHOP_LIGHTS_UPGRADES": 1,
+    "THE_SHOP_SAYS_WHAT_IT_DOES": 5,
+    "THE_SMITH_MENDS": 2,
+    "THE_SPOILS": 3,
+    "THE_STAFF_FIGHT_TOO": 5,
+    "THE_STAFF_PUSH_A_CART": 5,
+    "THE_STALLS_DAY": 4,
+    "THE_STALL_FITS_ON_ITS_SIDE": 1,
+    "THE_STATION": 8,
+    "THE_SWEEP": 1,
+    "THE_TAPE_RUNS": 1,
+    "THE_TOWNS_BAR_ON_ITS_BOARD": 2,
+    "THE_TOWNS_WIRED_TALL_AND_WIDE": 12,
+    "THE_TOWN_FITS_THE_SCREEN": 5,
+    "THE_TOWN_IS_ONE_PICTURE": 6,
+    "THE_TOWN_LETS_GO": 3,
+    "THE_TOWN_RESTS_UNDER_HIS_CAMERAS": 1,
+    "THE_TOWN_RESTS_UNDER_ITS_SHEET": 1,
+    "THE_TOWN_RESTS_UNDER_THE_GAME": 1,
+    "THE_VALLEY_AT_THE_STALL": 6,
+    "THE_WAGON": 2,
+    "THE_WALK_UP": 9,
+    "THE_WORK_FOLLOWS_WHAT_IS_SHORT": 1,
+    "TRADE_GOODS_CARRIED": 8,
+    "TWO_HANDS": 1,
+    "TWO_JOBS_AT_ONCE": 5,
+    "WHAT_HE_BUILDS": 1,
+    "WHAT_HE_HAS_SITS_IN_THE_GROUND": 1,
+    "WHAT_YOU_BUILD_OPENS_A_DOOR": 3,
+    "WHAT_YOU_BUY_GOES_ON_THE_MAN": 4,
+    "WHAT_YOU_SELL_SITS_ON_THEIR_SHELF": 7,
+    "YOUR_CREW_LIVES_IN_THE_TOWN": 8
+   },
+   "blockNames": [
+    "A_FEW_WOMEN_AT_THE_POST",
+    "DEAREST_FIRST",
+    "EVERYBODY_IDLES",
+    "EVERYTHING_HIS_LIVES_THERE",
+    "EVERY_STALL_BUYS",
+    "EVERY_TOWN_ITS_OWN",
+    "FOURTEEN_RARE_MEN",
+    "FOUR_LAYOUTS",
+    "HIS_CAMERAS_AS_PROMISED",
+    "HIS_OWN_BUILDINGS",
+    "HIS_PLACE_HIS_WAY",
+    "HIS_PLACE_SEEN_AS_HE_WILL_SEE_IT",
+    "HOME_BASE",
+    "IT_STARTS_BARE",
+    "NOTHING_SHOWS_UNTIL_HE_TAPS",
+    "NOTHING_TAPPABLE_UNDER_THE_PHONE",
+    "NO_LINE_CUT_WHILE_THERE_IS_GLASS",
+    "ONE_TAP_SELECTS",
+    "PINCH_OUT_TO_THE_MAP",
+    "SCAVENGE_ON_THE_DIAL",
+    "SELL_AT_THE_STALL",
+    "TAPE_AT_EVERY_STALL",
+    "THE_ARMOUR_HE_WEARS_SHOWS",
+    "THE_BARS_OVER_THEIR_HEADS",
+    "THE_BEST_RECRUIT_AT_THE_TOP",
+    "THE_CAMP",
+    "THE_CAMP_WORKS_AT_HIS_PLACE",
+    "THE_CLINIC_HALVES_BOTH",
+    "THE_FINGER_SETS_THE_BEAT",
+    "THE_FLIP_GLIDES",
+    "THE_FULLEST_HALL_FITS",
+    "THE_GRINDER",
+    "THE_HEAL_BUTTON",
+    "THE_LONG_EXPOSURE",
+    "THE_LOT_IS_BAKED_WHILE_HE_READS",
+    "THE_PRICE_AT_A_GLANCE",
+    "THE_RETINUE",
+    "THE_RETINUE",
+    "THE_SHOP_SAYS_WHAT_IT_DOES",
+    "THE_SMITH_MENDS",
+    "THE_STAFF_FIGHT_TOO",
+    "THE_STAFF_PUSH_A_CART",
+    "THE_STALLS_DAY",
+    "THE_TOWN_FITS_THE_SCREEN",
+    "THE_TOWN_IS_ONE_PICTURE",
+    "THE_TOWN_RESTS_UNDER_ITS_SHEET",
+    "THE_VALLEY_AT_THE_STALL",
+    "THE_WALK_UP",
+    "TRADE_GOODS_CARRIED",
+    "TWO_JOBS_AT_ONCE",
+    "UI_THREE_ITEMS",
+    "UI_THREE_STATS",
+    "UI_THREE_STATS",
+    "WHAT_YOU_BUILD_OPENS_A_DOOR",
+    "WHAT_YOU_BUY_GOES_ON_THE_MAN",
+    "WHAT_YOU_SELL_SITS_ON_THEIR_SHELF",
+    "YOUR_CREW_LIVES_IN_THE_TOWN"
+   ],
+   "overridesBy": {},
    "overrides": 0,
    "loads": 49,
    "pagesNamed": [
@@ -2198,349 +3742,349 @@
    "parentReach": 37,
    "frameReach": 2,
    "postMessage": 8,
-   "underscoreGlobals": 81,
+   "underscoreGlobals": 84,
    "generatedFrom": null,
    "blockList": [
     {
      "name": "WHAT_YOU_SELL_SITS_ON_THEIR_SHELF",
-     "from": 694,
-     "to": 717,
+     "from": 696,
+     "to": 719,
      "closed": true
     },
     {
      "name": "ONE_TAP_SELECTS",
-     "from": 758,
-     "to": 972,
+     "from": 760,
+     "to": 987,
      "closed": true
     },
     {
      "name": "THE_FINGER_SETS_THE_BEAT",
-     "from": 769,
-     "to": 783,
+     "from": 771,
+     "to": 785,
      "closed": false
     },
     {
      "name": "DEAREST_FIRST",
-     "from": 784,
-     "to": 808,
+     "from": 786,
+     "to": 810,
      "closed": true
     },
     {
      "name": "THE_SHOP_SAYS_WHAT_IT_DOES",
-     "from": 973,
-     "to": 1113,
+     "from": 988,
+     "to": 1128,
      "closed": true
     },
     {
      "name": "WHAT_YOU_BUY_GOES_ON_THE_MAN",
-     "from": 1114,
-     "to": 1147,
+     "from": 1129,
+     "to": 1162,
      "closed": true
     },
     {
      "name": "UI_THREE_STATS",
-     "from": 1148,
-     "to": 1190,
+     "from": 1163,
+     "to": 1205,
      "closed": true
     },
     {
      "name": "UI_THREE_ITEMS",
-     "from": 1191,
-     "to": 1207,
+     "from": 1206,
+     "to": 1222,
      "closed": true
     },
     {
      "name": "NOTHING_SHOWS_UNTIL_HE_TAPS",
-     "from": 1208,
-     "to": 1236,
+     "from": 1223,
+     "to": 1251,
      "closed": true
     },
     {
      "name": "NO_LINE_CUT_WHILE_THERE_IS_GLASS",
-     "from": 1237,
-     "to": 1335,
+     "from": 1252,
+     "to": 1350,
      "closed": true
     },
     {
      "name": "THE_FULLEST_HALL_FITS",
-     "from": 1258,
-     "to": 1306,
+     "from": 1273,
+     "to": 1321,
      "closed": true
     },
     {
      "name": "TAPE_AT_EVERY_STALL",
-     "from": 1507,
-     "to": 1529,
+     "from": 1522,
+     "to": 1544,
      "closed": true
     },
     {
      "name": "SELL_AT_THE_STALL",
-     "from": 1530,
-     "to": 1901,
+     "from": 1545,
+     "to": 1916,
      "closed": true
     },
     {
      "name": "THE_VALLEY_AT_THE_STALL",
-     "from": 1548,
-     "to": 1580,
+     "from": 1563,
+     "to": 1595,
      "closed": false
     },
     {
      "name": "THE_PRICE_AT_A_GLANCE",
-     "from": 1581,
-     "to": 1587,
+     "from": 1596,
+     "to": 1602,
      "closed": false
     },
     {
      "name": "THE_STALLS_DAY",
-     "from": 1588,
-     "to": 1717,
+     "from": 1603,
+     "to": 1732,
      "closed": false
     },
     {
      "name": "EVERY_STALL_BUYS",
-     "from": 1718,
-     "to": 1763,
+     "from": 1733,
+     "to": 1778,
      "closed": true
     },
     {
      "name": "TRADE_GOODS_CARRIED",
-     "from": 1764,
-     "to": 1891,
+     "from": 1779,
+     "to": 1906,
      "closed": true
     },
     {
      "name": "THE_SMITH_MENDS",
-     "from": 1902,
-     "to": 1938,
+     "from": 1917,
+     "to": 1953,
      "closed": true
     },
     {
      "name": "HOME_BASE",
-     "from": 2095,
-     "to": 3082,
+     "from": 2112,
+     "to": 3163,
      "closed": true
     },
     {
      "name": "EVERYTHING_HIS_LIVES_THERE",
-     "from": 2163,
-     "to": 2224,
+     "from": 2180,
+     "to": 2241,
      "closed": false
     },
     {
      "name": "WHAT_YOU_BUILD_OPENS_A_DOOR",
-     "from": 2225,
-     "to": 2251,
+     "from": 2242,
+     "to": 2268,
      "closed": true
     },
     {
      "name": "HIS_PLACE_SEEN_AS_HE_WILL_SEE_IT",
-     "from": 2252,
-     "to": 2283,
+     "from": 2269,
+     "to": 2300,
      "closed": true
     },
     {
      "name": "THE_CAMP_WORKS_AT_HIS_PLACE",
-     "from": 2284,
-     "to": 2334,
+     "from": 2301,
+     "to": 2352,
      "closed": true
     },
     {
      "name": "HIS_OWN_BUILDINGS",
-     "from": 2335,
-     "to": 2426,
+     "from": 2353,
+     "to": 2445,
      "closed": true
     },
     {
      "name": "THE_STAFF_PUSH_A_CART",
-     "from": 2389,
-     "to": 2408,
+     "from": 2407,
+     "to": 2426,
      "closed": true
     },
     {
      "name": "IT_STARTS_BARE",
-     "from": 2427,
-     "to": 2476,
+     "from": 2446,
+     "to": 2495,
      "closed": true
     },
     {
      "name": "HIS_CAMERAS_AS_PROMISED",
-     "from": 2477,
-     "to": 3062,
+     "from": 2496,
+     "to": 3143,
      "closed": true
     },
     {
      "name": "HIS_PLACE_HIS_WAY",
-     "from": 2833,
-     "to": 3061,
+     "from": 2923,
+     "to": 3142,
      "closed": true
     },
     {
      "name": "THE_GRINDER",
-     "from": 3063,
-     "to": 3081,
+     "from": 3144,
+     "to": 3162,
      "closed": true
     },
     {
      "name": "EVERY_TOWN_ITS_OWN",
-     "from": 3130,
-     "to": 3207,
+     "from": 3211,
+     "to": 3288,
      "closed": true
     },
     {
      "name": "NOTHING_TAPPABLE_UNDER_THE_PHONE",
-     "from": 3208,
-     "to": 3234,
+     "from": 3289,
+     "to": 3315,
      "closed": true
     },
     {
      "name": "THE_TOWN_FITS_THE_SCREEN",
-     "from": 3273,
-     "to": 3467,
+     "from": 3354,
+     "to": 3548,
      "closed": true
     },
     {
      "name": "FOUR_LAYOUTS",
-     "from": 3329,
-     "to": 3372,
+     "from": 3410,
+     "to": 3453,
      "closed": false
     },
     {
      "name": "THE_TOWN_IS_ONE_PICTURE",
-     "from": 3373,
-     "to": 3418,
+     "from": 3454,
+     "to": 3499,
      "closed": true
     },
     {
      "name": "THE_FLIP_GLIDES",
-     "from": 3469,
-     "to": 3632,
+     "from": 3550,
+     "to": 3713,
      "closed": true
     },
     {
      "name": "YOUR_CREW_LIVES_IN_THE_TOWN",
-     "from": 3692,
-     "to": 3835,
+     "from": 3773,
+     "to": 3916,
      "closed": true
     },
     {
      "name": "EVERYBODY_IDLES",
-     "from": 4020,
-     "to": 4060,
+     "from": 4112,
+     "to": 4152,
      "closed": true
     },
     {
      "name": "THE_ARMOUR_HE_WEARS_SHOWS",
-     "from": 4031,
-     "to": 4040,
+     "from": 4123,
+     "to": 4132,
      "closed": true
     },
     {
      "name": "THE_WALK_UP",
-     "from": 4061,
-     "to": 4308,
+     "from": 4153,
+     "to": 4400,
      "closed": true
     },
     {
      "name": "THE_CAMP",
-     "from": 4309,
-     "to": 4655,
+     "from": 4401,
+     "to": 4747,
      "closed": true
     },
     {
      "name": "THE_RETINUE",
-     "from": 4380,
-     "to": 4517,
+     "from": 4472,
+     "to": 4609,
      "closed": true
     },
     {
      "name": "THE_STAFF_FIGHT_TOO",
-     "from": 4419,
-     "to": 4441,
+     "from": 4511,
+     "to": 4533,
      "closed": true
     },
     {
      "name": "THE_HEAL_BUTTON",
-     "from": 4628,
-     "to": 4652,
+     "from": 4720,
+     "to": 4744,
      "closed": true
     },
     {
      "name": "THE_BARS_OVER_THEIR_HEADS",
-     "from": 4689,
-     "to": 4705,
+     "from": 4781,
+     "to": 4797,
      "closed": true
     },
     {
      "name": "THE_TOWN_RESTS_UNDER_ITS_SHEET",
-     "from": 4832,
-     "to": 4868,
+     "from": 4924,
+     "to": 4960,
      "closed": true
     },
     {
      "name": "THE_LONG_EXPOSURE",
-     "from": 4890,
-     "to": 4914,
+     "from": 4982,
+     "to": 5006,
      "closed": true
     },
     {
      "name": "PINCH_OUT_TO_THE_MAP",
-     "from": 5063,
-     "to": 5144,
+     "from": 5155,
+     "to": 5236,
      "closed": true
     },
     {
      "name": "A_FEW_WOMEN_AT_THE_POST",
-     "from": 5232,
-     "to": 5248,
+     "from": 5324,
+     "to": 5340,
      "closed": true
     },
     {
      "name": "FOURTEEN_RARE_MEN",
-     "from": 5284,
-     "to": 5493,
+     "from": 5376,
+     "to": 5585,
      "closed": false
     },
     {
      "name": "THE_BEST_RECRUIT_AT_THE_TOP",
-     "from": 5494,
-     "to": 5589,
+     "from": 5586,
+     "to": 5681,
      "closed": true
     },
     {
      "name": "UI_THREE_STATS",
-     "from": 5664,
-     "to": 5716,
+     "from": 5756,
+     "to": 5808,
      "closed": true
     },
     {
      "name": "TWO_JOBS_AT_ONCE",
-     "from": 5933,
-     "to": 5947,
+     "from": 6025,
+     "to": 6039,
      "closed": true
     },
     {
      "name": "THE_RETINUE",
-     "from": 6081,
-     "to": 6099,
+     "from": 6173,
+     "to": 6191,
      "closed": true
     },
     {
      "name": "THE_CLINIC_HALVES_BOTH",
-     "from": 6186,
-     "to": 6220,
+     "from": 6278,
+     "to": 6312,
      "closed": true
     },
     {
      "name": "SCAVENGE_ON_THE_DIAL",
-     "from": 6351,
-     "to": 6489,
+     "from": 6443,
+     "to": 6581,
      "closed": true
     },
     {
      "name": "THE_LOT_IS_BAKED_WHILE_HE_READS",
-     "from": 6394,
-     "to": 6742,
+     "from": 6486,
+     "to": 6834,
      "closed": false
     }
    ]
@@ -2548,14 +4092,235 @@
  },
  "totals": {
   "blocks": 306,
-  "hookLines": 3342,
-  "namedPatches": 1244,
+  "hookLines": 3337,
+  "namedPatches": 1242,
   "overrides": 19
  },
  "copies": {
-  "inlinedPairs": 172,
-  "inlinedBodies": 1423,
-  "pastedCopies": 41,
+  "inlinedKeys": [
+   "engine/bohemia_acts.js | slices/BOHEMIA_CITY_WORLD.html",
+   "engine/bohemia_against.js | slices/BOHEMIA_CITY_WORLD.html",
+   "engine/bohemia_agents.js | slices/BOHEMIA_CITY_WORLD.html",
+   "engine/bohemia_airfield.js | slices/BOHEMIA_CITY_WORLD.html",
+   "engine/bohemia_ambitions.js | slices/BOHEMIA_CITY_WORLD.html",
+   "engine/bohemia_apartment.js | slices/BOHEMIA_CITY_WORLD.html",
+   "engine/bohemia_arterial.js | slices/BOHEMIA_CITY_WORLD.html",
+   "engine/bohemia_asking.js | slices/BOHEMIA_CITY_WORLD.html",
+   "engine/bohemia_asks.js | slices/BOHEMIA_CITY_WORLD.html",
+   "engine/bohemia_backhouse.js | slices/BOHEMIA_CITY_WORLD.html",
+   "engine/bohemia_ballpark.js | slices/BOHEMIA_CITY_WORLD.html",
+   "engine/bohemia_barter.js | slices/BOHEMIA_CITY_WORLD.html",
+   "engine/bohemia_belonging.js | slices/BOHEMIA_CITY_WORLD.html",
+   "engine/bohemia_between.js | slices/BOHEMIA_CITY_WORLD.html",
+   "engine/bohemia_bodyvar.js | slices/BOHEMIA_ALPHA_0_9.html",
+   "engine/bohemia_bq.js | slices/BOHEMIA_ALPHA_0_9.html",
+   "engine/bohemia_bq.js | slices/BOHEMIA_CITY_WORLD.html",
+   "engine/bohemia_bullet_lands.js | slices/BOHEMIA_ALPHA_0_9.html",
+   "engine/bohemia_campus.js | slices/BOHEMIA_CITY_WORLD.html",
+   "engine/bohemia_casino.js | slices/BOHEMIA_CITY_WORLD.html",
+   "engine/bohemia_cells.js | slices/BOHEMIA_CITY_WORLD.html",
+   "engine/bohemia_cemetery.js | slices/BOHEMIA_CITY_WORLD.html",
+   "engine/bohemia_century.js | slices/BOHEMIA_CITY_WORLD.html",
+   "engine/bohemia_chapel.js | slices/BOHEMIA_CITY_WORLD.html",
+   "engine/bohemia_cityedit.js | slices/BOHEMIA_CITY_WORLD.html",
+   "engine/bohemia_cityhall.js | slices/BOHEMIA_CITY_WORLD.html",
+   "engine/bohemia_claim.js | slices/BOHEMIA_CITY_WORLD.html",
+   "engine/bohemia_claims.js | slices/BOHEMIA_CITY_WORLD.html",
+   "engine/bohemia_clout.js | slices/BOHEMIA_CITY_WORLD.html",
+   "engine/bohemia_coalition.js | slices/BOHEMIA_CITY_WORLD.html",
+   "engine/bohemia_combatfloor.js | slices/BOHEMIA_CITY_WORLD.html",
+   "engine/bohemia_commercial.js | slices/BOHEMIA_CITY_WORLD.html",
+   "engine/bohemia_commitment.js | slices/BOHEMIA_CITY_WORLD.html",
+   "engine/bohemia_company.js | slices/BOHEMIA_CITY_WORLD.html",
+   "engine/bohemia_conversation.js | slices/BOHEMIA_CITY_WORLD.html",
+   "engine/bohemia_courthouse.js | slices/BOHEMIA_CITY_WORLD.html",
+   "engine/bohemia_dayloop.js | slices/BOHEMIA_CITY_WORLD.html",
+   "engine/bohemia_dead.js | slices/BOHEMIA_CITY_WORLD.html",
+   "engine/bohemia_death_sounds.js | slices/BOHEMIA_ALPHA_0_9.html",
+   "engine/bohemia_deeds.js | slices/BOHEMIA_CITY_WORLD.html",
+   "engine/bohemia_demoquests.js | slices/BOHEMIA_CITY_WORLD.html",
+   "engine/bohemia_desert.js | slices/BOHEMIA_CITY_WORLD.html",
+   "engine/bohemia_direct_bq.js | slices/BOHEMIA_ALPHA_0_9.html",
+   "engine/bohemia_district_kit.js | slices/BOHEMIA_CITY_WORLD.html",
+   "engine/bohemia_down.js | slices/BOHEMIA_CITY_WORLD.html",
+   "engine/bohemia_downtown.js | slices/BOHEMIA_CITY_WORLD.html",
+   "engine/bohemia_drivein.js | slices/BOHEMIA_CITY_WORLD.html",
+   "engine/bohemia_economy.js | slices/BOHEMIA_CITY_WORLD.html",
+   "engine/bohemia_encounters.js | slices/BOHEMIA_CITY_WORLD.html",
+   "engine/bohemia_engine.js | slices/BOHEMIA_ALPHA_0_9.html",
+   "engine/bohemia_exchanges.js | slices/BOHEMIA_CITY_WORLD.html",
+   "engine/bohemia_family.js | slices/BOHEMIA_CITY_WORLD.html",
+   "engine/bohemia_farm.js | slices/BOHEMIA_CITY_WORLD.html",
+   "engine/bohemia_favour.js | slices/BOHEMIA_CITY_WORLD.html",
+   "engine/bohemia_feedstream.js | slices/BOHEMIA_CITY_WORLD.html",
+   "engine/bohemia_floorplan.js | slices/BOHEMIA_ALPHA_0_9.html",
+   "engine/bohemia_floorplan.js | slices/BOHEMIA_CITY_WORLD.html",
+   "engine/bohemia_fold.js | slices/BOHEMIA_CITY_WORLD.html",
+   "engine/bohemia_followers.js | slices/BOHEMIA_CITY_WORLD.html",
+   "engine/bohemia_freeway.js | slices/BOHEMIA_CITY_WORLD.html",
+   "engine/bohemia_furnish.js | slices/BOHEMIA_CITY_WORLD.html",
+   "engine/bohemia_fuse.js | slices/BOHEMIA_CITY_WORLD.html",
+   "engine/bohemia_golf.js | slices/BOHEMIA_CITY_WORLD.html",
+   "engine/bohemia_ground.js | slices/BOHEMIA_CITY_WORLD.html",
+   "engine/bohemia_guns_heard.js | slices/BOHEMIA_ALPHA_0_9.html",
+   "engine/bohemia_haggle.js | slices/BOHEMIA_CITY_WORLD.html",
+   "engine/bohemia_hazard.js | slices/BOHEMIA_CITY_WORLD.html",
+   "engine/bohemia_heir.js | slices/BOHEMIA_CITY_WORLD.html",
+   "engine/bohemia_heirs.js | slices/BOHEMIA_CITY_WORLD.html",
+   "engine/bohemia_homebases.js | slices/BOHEMIA_CITY_WORLD.html",
+   "engine/bohemia_hostiles.js | slices/BOHEMIA_CITY_WORLD.html",
+   "engine/bohemia_housing.js | slices/BOHEMIA_CITY_WORLD.html",
+   "engine/bohemia_hunger.js | slices/BOHEMIA_CITY_WORLD.html",
+   "engine/bohemia_industrial.js | slices/BOHEMIA_CITY_WORLD.html",
+   "engine/bohemia_interchange.js | slices/BOHEMIA_CITY_WORLD.html",
+   "engine/bohemia_interior_ground.js | slices/BOHEMIA_CITY_WORLD.html",
+   "engine/bohemia_introductions.js | slices/BOHEMIA_CITY_WORLD.html",
+   "engine/bohemia_jail.js | slices/BOHEMIA_CITY_WORLD.html",
+   "engine/bohemia_kept.js | slices/BOHEMIA_CITY_WORLD.html",
+   "engine/bohemia_known.js | slices/BOHEMIA_CITY_WORLD.html",
+   "engine/bohemia_landfill.js | slices/BOHEMIA_CITY_WORLD.html",
+   "engine/bohemia_landmarks.js | slices/BOHEMIA_CITY_WORLD.html",
+   "engine/bohemia_lattice.js | slices/BOHEMIA_CITY_WORLD.html",
+   "engine/bohemia_lend.js | slices/BOHEMIA_CITY_WORLD.html",
+   "engine/bohemia_library.js | slices/BOHEMIA_CITY_WORLD.html",
+   "engine/bohemia_livingmap.js | slices/BOHEMIA_CITY_WORLD.html",
+   "engine/bohemia_lock.js | slices/BOHEMIA_CITY_WORLD.html",
+   "engine/bohemia_lotbuild.js | slices/BOHEMIA_CITY_WORLD.html",
+   "engine/bohemia_mall.js | slices/BOHEMIA_CITY_WORLD.html",
+   "engine/bohemia_mandate.js | slices/BOHEMIA_CITY_WORLD.html",
+   "engine/bohemia_medical.js | slices/BOHEMIA_CITY_WORLD.html",
+   "engine/bohemia_memory.js | slices/BOHEMIA_CITY_WORLD.html",
+   "engine/bohemia_mountain.js | slices/BOHEMIA_CITY_WORLD.html",
+   "engine/bohemia_names.js | slices/BOHEMIA_CITY_WORLD.html",
+   "engine/bohemia_obligation.js | slices/BOHEMIA_CITY_WORLD.html",
+   "engine/bohemia_origins.js | slices/BOHEMIA_CITY_WORLD.html",
+   "engine/bohemia_overmap.js | slices/BOHEMIA_CITY_WORLD.html",
+   "engine/bohemia_owing.js | slices/BOHEMIA_CITY_WORLD.html",
+   "engine/bohemia_ownpower.js | slices/BOHEMIA_CITY_WORLD.html",
+   "engine/bohemia_park.js | slices/BOHEMIA_CITY_WORLD.html",
+   "engine/bohemia_part_of_town.js | slices/BOHEMIA_ALPHA_0_9.html",
+   "engine/bohemia_parties.js | slices/BOHEMIA_CITY_WORLD.html",
+   "engine/bohemia_payday.js | slices/BOHEMIA_CITY_WORLD.html",
+   "engine/bohemia_people.js | slices/BOHEMIA_CITY_WORLD.html",
+   "engine/bohemia_pockets.js | slices/BOHEMIA_CITY_WORLD.html",
+   "engine/bohemia_population.js | slices/BOHEMIA_CITY_WORLD.html",
+   "engine/bohemia_powerbuild.js | slices/BOHEMIA_CITY_WORLD.html",
+   "engine/bohemia_production.js | slices/BOHEMIA_CITY_WORLD.html",
+   "engine/bohemia_pumps.js | slices/BOHEMIA_CITY_WORLD.html",
+   "engine/bohemia_punch_heard.js | slices/BOHEMIA_ALPHA_0_9.html",
+   "engine/bohemia_purse.js | slices/BOHEMIA_CITY_WORLD.html",
+   "engine/bohemia_quest_runtime.js | slices/BOHEMIA_ALPHA_0_9.html",
+   "engine/bohemia_quest_runtime.js | slices/BOHEMIA_CITY_WORLD.html",
+   "engine/bohemia_quirk.js | slices/BOHEMIA_CITY_WORLD.html",
+   "engine/bohemia_radio_heard.js | slices/BOHEMIA_ALPHA_0_9.html",
+   "engine/bohemia_rail.js | slices/BOHEMIA_CITY_WORLD.html",
+   "engine/bohemia_railyard.js | slices/BOHEMIA_CITY_WORLD.html",
+   "engine/bohemia_reach.js | slices/BOHEMIA_CITY_WORLD.html",
+   "engine/bohemia_resolve.js | slices/BOHEMIA_CITY_WORLD.html",
+   "engine/bohemia_resort.js | slices/BOHEMIA_CITY_WORLD.html",
+   "engine/bohemia_retreat.js | slices/BOHEMIA_CITY_WORLD.html",
+   "engine/bohemia_save.js | slices/BOHEMIA_ALPHA_0_9.html",
+   "engine/bohemia_scene.js | slices/BOHEMIA_ALPHA_0_9.html",
+   "engine/bohemia_school.js | slices/BOHEMIA_CITY_WORLD.html",
+   "engine/bohemia_sfx.js | slices/BOHEMIA_ALPHA_0_9.html",
+   "engine/bohemia_speedway.js | slices/BOHEMIA_CITY_WORLD.html",
+   "engine/bohemia_stadium.js | slices/BOHEMIA_CITY_WORLD.html",
+   "engine/bohemia_stage.js | slices/BOHEMIA_ALPHA_0_9.html",
+   "engine/bohemia_standing.js | slices/BOHEMIA_CITY_WORLD.html",
+   "engine/bohemia_stayed.js | slices/BOHEMIA_CITY_WORLD.html",
+   "engine/bohemia_storage.js | slices/BOHEMIA_CITY_WORLD.html",
+   "engine/bohemia_story_surface.js | slices/BOHEMIA_ALPHA_0_9.html",
+   "engine/bohemia_strip.js | slices/BOHEMIA_CITY_WORLD.html",
+   "engine/bohemia_substation.js | slices/BOHEMIA_CITY_WORLD.html",
+   "engine/bohemia_suburb.js | slices/BOHEMIA_CITY_WORLD.html",
+   "engine/bohemia_succession.js | slices/BOHEMIA_CITY_WORLD.html",
+   "engine/bohemia_swapmeet.js | slices/BOHEMIA_CITY_WORLD.html",
+   "engine/bohemia_terminal.js | slices/BOHEMIA_CITY_WORLD.html",
+   "engine/bohemia_terrain_noise.js | slices/BOHEMIA_CITY_WORLD.html",
+   "engine/bohemia_ties.js | slices/BOHEMIA_CITY_WORLD.html",
+   "engine/bohemia_town.js | slices/BOHEMIA_CITY_WORLD.html",
+   "engine/bohemia_towns.js | slices/BOHEMIA_CITY_WORLD.html",
+   "engine/bohemia_truckstop.js | slices/BOHEMIA_CITY_WORLD.html",
+   "engine/bohemia_utility.js | slices/BOHEMIA_CITY_WORLD.html",
+   "engine/bohemia_vista.js | slices/BOHEMIA_CITY_WORLD.html",
+   "engine/bohemia_voice.js | slices/BOHEMIA_ALPHA_0_9.html",
+   "engine/bohemia_voice_recorded.js | slices/BOHEMIA_ALPHA_0_9.html",
+   "engine/bohemia_warehouse.js | slices/BOHEMIA_CITY_WORLD.html",
+   "engine/bohemia_wash.js | slices/BOHEMIA_CITY_WORLD.html",
+   "engine/bohemia_water.js | slices/BOHEMIA_CITY_WORLD.html",
+   "engine/bohemia_waterpark.js | slices/BOHEMIA_CITY_WORLD.html",
+   "engine/bohemia_watertreat.js | slices/BOHEMIA_CITY_WORLD.html",
+   "engine/bohemia_weather.js | slices/BOHEMIA_CITY_WORLD.html",
+   "engine/bohemia_wildlife.js | slices/BOHEMIA_CITY_WORLD.html",
+   "engine/bohemia_work.js | slices/BOHEMIA_CITY_WORLD.html",
+   "engine/bohemia_world_seed.js | slices/BOHEMIA_CITY_WORLD.html",
+   "engine/bohemia_world_state.js | slices/BOHEMIA_CITY_WORLD.html"
+  ],
+  "pastedKeys": [
+   "(1 helper of bohemia_battery.js) | engine/bohemia_battery.js + slices/BOHEMIA_CITY_WORLD.html",
+   "(1 helper of bohemia_boneyard.js) | engine/bohemia_boneyard.js + slices/BOHEMIA_CITY_WORLD.html",
+   "(1 helper of bohemia_firestation.js) | engine/bohemia_firestation.js + slices/BOHEMIA_CITY_WORLD.html",
+   "(1 helper of bohemia_motion.js) | slices/bohemia_motion.js + slices/BOHEMIA_CITY_WORLD.html",
+   "(1 helper of bohemia_policestation.js) | engine/bohemia_policestation.js + slices/BOHEMIA_CITY_WORLD.html",
+   "(1 helper of bohemia_solar.js) | engine/bohemia_solar.js + slices/BOHEMIA_CITY_WORLD.html",
+   "(2 helpers of bohemia_ask_spoken.js) | engine/bohemia_ask_spoken.js + slices/BOHEMIA_CITY_WORLD.html",
+   "(2 helpers of bohemia_every_song_in_turn.js) | engine/bohemia_every_song_in_turn.js + slices/BOHEMIA_ALPHA_0_9.html",
+   "(2 helpers of bohemia_personlook.js) | engine/bohemia_personlook.js + slices/BOHEMIA_ALPHA_0_9.html",
+   "(2 helpers of bohemia_trailer.js) | engine/bohemia_trailer.js + slices/BOHEMIA_CITY_WORLD.html",
+   "CITYEDIT | engine/bohemia_payday.js + engine/bohemia_powerbuild.js + engine/bohemia_production.js",
+   "DEP | engine/bohemia_livingmap.js + engine/bohemia_lotbuild.js + engine/bohemia_region_news.js",
+   "ECONOMY | engine/bohemia_backhouse.js + engine/bohemia_pumps.js",
+   "FOLD | engine/bohemia_heir.js + engine/bohemia_owing.js",
+   "G | engine/bohemia_every_song_in_turn.js + engine/bohemia_part_of_town.js",
+   "PURSE | engine/bohemia_barter.js + engine/bohemia_cells.js + engine/bohemia_hunger.js + engine/bohemia_pockets.js + engine/bohemia_powerbuild.js + engine/bohemia_production.js",
+   "TOWNS | engine/bohemia_ownpower.js + engine/bohemia_payday.js + engine/bohemia_pockets.js",
+   "TOWNS | engine/bohemia_parties.js + engine/bohemia_wants.js",
+   "ambientAt | engine/BOHEMIA_GRAPHICS_ENGINE_MASTER_7_16_26.js + engine/bohemia_daycycle.js + engine/bohemia_engine_graphics_7_14_26.js + engine/bohemia_slice_engine.js",
+   "at | engine/BOHEMIA_GRAPHICS_ENGINE_MASTER_7_16_26.js + engine/bohemia_engine_graphics_7_14_26.js + engine/bohemia_powergrid.js",
+   "bandAt | engine/bohemia_arterial.js + engine/bohemia_strip.js",
+   "belongingModule | engine/bohemia_claim.js + engine/bohemia_favour.js",
+   "buildCircuits | engine/BOHEMIA_GRAPHICS_ENGINE_MASTER_7_16_26.js + engine/bohemia_engine_graphics_7_14_26.js + engine/bohemia_powergrid.js",
+   "dirTo | engine/bohemia_camp_life.js + slices/bohemia_camp_look.js",
+   "el | engine/bohemia_stats.js + slices/bohemia_ui_three_items.js",
+   "esc | slices/bohemia_fight_opener.js + slices/bohemia_ui_materials.js",
+   "esc | slices/bohemia_phone.js + slices/bohemia_road_events.js",
+   "esc | slices/bohemia_ui_materials.js + slices/bohemia_ui_weapon_card.js",
+   "fill | slices/bohemia_bosses.js + slices/bohemia_ui_materials.js",
+   "font | slices/bohemia_his_map.js + slices/bohemia_world_state_map.js",
+   "generate | engine/bohemia_battery.js + engine/bohemia_boneyard.js + engine/bohemia_firestation.js + engine/bohemia_policestation.js + engine/bohemia_trailer.js",
+   "gridFactionNow | engine/BOHEMIA_GRAPHICS_ENGINE_MASTER_7_16_26.js + engine/bohemia_engine_graphics_7_14_26.js + engine/bohemia_powergrid.js",
+   "growClusters | engine/BOHEMIA_GRAPHICS_ENGINE_MASTER_7_16_26.js + engine/bohemia_engine_graphics_7_14_26.js + engine/bohemia_powergrid.js",
+   "h | engine/bohemia_hostiles.js + engine/bohemia_packs.js + engine/bohemia_wildlife.js",
+   "hash | engine/bohemia_arena.js + slices/bohemia_aftermath.js + slices/bohemia_freeway_boards.js",
+   "hash | engine/bohemia_succession.js + engine/bohemia_weather.js",
+   "hash | engine/bohemia_voice.js + engine/bohemia_voice_recorded.js",
+   "hash | engine/bohemia_world_seed.js + engine/bohemia_world_state.js",
+   "hash32 | engine/bohemia_goodbros.js + engine/bohemia_long_injury.js",
+   "hz | slices/bohemia_big_inside.js + slices/bohemia_casino_floor.js + slices/bohemia_flood_tunnels.js + slices/bohemia_parking_garage.js",
+   "ls | engine/bohemia_hire_lock.js + slices/bohemia_road_more.js",
+   "ls | engine/bohemia_kill_tally.js + engine/bohemia_unique_name.js",
+   "mix32 | engine/bohemia_names.js + engine/bohemia_people.js",
+   "nearDoor | engine/bohemia_furnish.js + engine/bohemia_interior_ground.js",
+   "nearTown | slices/bohemia_bosses.js + slices/bohemia_his_map.js",
+   "needOk | slices/bohemia_place_visits.js + slices/bohemia_road_events.js",
+   "powerMap | engine/BOHEMIA_GRAPHICS_ENGINE_MASTER_7_16_26.js + engine/bohemia_engine_graphics_7_14_26.js + engine/bohemia_powergrid.js",
+   "rng | engine/bohemia_agents.js + engine/bohemia_economy.js",
+   "rng | engine/bohemia_arena.js + engine/bohemia_camp_life.js + engine/bohemia_world_seed.js + engine/bohemia_world_state.js",
+   "rng | engine/bohemia_livingmap.js + engine/bohemia_region_news.js + slices/bohemia_board_shelf.js + slices/bohemia_job_kinds.js + slices/bohemia_ui_three_items.js",
+   "rng | engine/bohemia_voice.js + engine/bohemia_voice_recorded.js",
+   "rngOf | slices/bohemia_big_inside.js + slices/bohemia_casino_floor.js + slices/bohemia_flood_tunnels.js + slices/bohemia_parking_garage.js",
+   "row | slices/bohemia_bosses.js + slices/bohemia_his_map.js",
+   "scatter | engine/bohemia_golf.js + engine/bohemia_stadium.js",
+   "seedOf | engine/bohemia_camp_life.js + slices/bohemia_board_shelf.js + slices/bohemia_fight_opener.js + slices/bohemia_job_danger.js + slices/bohemia_job_kinds.js",
+   "seedOf | engine/bohemia_livingmap.js + engine/bohemia_region_news.js + engine/bohemia_roster.js + slices/bohemia_bar_news.js",
+   "setAct | engine/bohemia_century.js + engine/bohemia_turfledger.js",
+   "skin | engine/BOHEMIA_GRAPHICS_ENGINE_MASTER_7_16_26.js + engine/bohemia_engine_graphics_7_14_26.js + engine/bohemia_powergrid.js",
+   "vrect | engine/bohemia_railyard.js + engine/bohemia_solar.js",
+   "xmur3 | engine/bohemia_down.js + engine/bohemia_family.js"
+  ],
+  "inlinedPairs": 157,
+  "inlinedBodies": 1305,
+  "pastedCopies": 98,
   "loadedTwice": 0,
   "inlined": [
    {
@@ -2568,7 +4333,7 @@
    {
     "module": "engine/bohemia_agents.js",
     "page": "slices/BOHEMIA_CITY_WORLD.html",
-    "bodies": 37,
+    "bodies": 36,
     "ofModule": 37,
     "alsoLoaded": false
    },
@@ -2587,13 +4352,6 @@
     "alsoLoaded": false
    },
    {
-    "module": "engine/bohemia_people.js",
-    "page": "slices/BOHEMIA_CITY_WORLD.html",
-    "bodies": 32,
-    "ofModule": 32,
-    "alsoLoaded": false
-   },
-   {
     "module": "engine/bohemia_engine.js",
     "page": "slices/BOHEMIA_ALPHA_0_9.html",
     "bodies": 31,
@@ -2605,6 +4363,13 @@
     "page": "slices/BOHEMIA_CITY_WORLD.html",
     "bodies": 31,
     "ofModule": 31,
+    "alsoLoaded": false
+   },
+   {
+    "module": "engine/bohemia_people.js",
+    "page": "slices/BOHEMIA_CITY_WORLD.html",
+    "bodies": 31,
+    "ofModule": 32,
     "alsoLoaded": false
    },
    {
@@ -2643,13 +4408,6 @@
     "alsoLoaded": false
    },
    {
-    "module": "engine/bohemia_world_state.js",
-    "page": "slices/BOHEMIA_CITY_WORLD.html",
-    "bodies": 20,
-    "ofModule": 20,
-    "alsoLoaded": false
-   },
-   {
     "module": "engine/bohemia_purse.js",
     "page": "slices/BOHEMIA_CITY_WORLD.html",
     "bodies": 20,
@@ -2671,24 +4429,10 @@
     "alsoLoaded": false
    },
    {
-    "module": "engine/bohemia_voice_recorded.js",
-    "page": "slices/BOHEMIA_ALPHA_0_9.html",
-    "bodies": 16,
-    "ofModule": 16,
-    "alsoLoaded": false
-   },
-   {
-    "module": "engine/bohemia_strip.js",
+    "module": "engine/bohemia_world_state.js",
     "page": "slices/BOHEMIA_CITY_WORLD.html",
-    "bodies": 15,
-    "ofModule": 15,
-    "alsoLoaded": false
-   },
-   {
-    "module": "engine/bohemia_pockets.js",
-    "page": "slices/BOHEMIA_CITY_WORLD.html",
-    "bodies": 15,
-    "ofModule": 15,
+    "bodies": 18,
+    "ofModule": 20,
     "alsoLoaded": false
    },
    {
@@ -2696,20 +4440,6 @@
     "page": "slices/BOHEMIA_CITY_WORLD.html",
     "bodies": 15,
     "ofModule": 15,
-    "alsoLoaded": false
-   },
-   {
-    "module": "engine/bohemia_payday.js",
-    "page": "slices/BOHEMIA_CITY_WORLD.html",
-    "bodies": 15,
-    "ofModule": 15,
-    "alsoLoaded": false
-   },
-   {
-    "module": "engine/bohemia_arterial.js",
-    "page": "slices/BOHEMIA_CITY_WORLD.html",
-    "bodies": 14,
-    "ofModule": 14,
     "alsoLoaded": false
    },
    {
@@ -2727,9 +4457,23 @@
     "alsoLoaded": false
    },
    {
-    "module": "engine/bohemia_parties.js",
+    "module": "engine/bohemia_strip.js",
     "page": "slices/BOHEMIA_CITY_WORLD.html",
     "bodies": 14,
+    "ofModule": 15,
+    "alsoLoaded": false
+   },
+   {
+    "module": "engine/bohemia_voice_recorded.js",
+    "page": "slices/BOHEMIA_ALPHA_0_9.html",
+    "bodies": 14,
+    "ofModule": 16,
+    "alsoLoaded": false
+   },
+   {
+    "module": "engine/bohemia_arterial.js",
+    "page": "slices/BOHEMIA_CITY_WORLD.html",
+    "bodies": 13,
     "ofModule": 14,
     "alsoLoaded": false
    },
@@ -2741,29 +4485,29 @@
     "alsoLoaded": false
    },
    {
-    "module": "engine/bohemia_family.js",
+    "module": "engine/bohemia_parties.js",
     "page": "slices/BOHEMIA_CITY_WORLD.html",
     "bodies": 13,
-    "ofModule": 13,
+    "ofModule": 14,
     "alsoLoaded": false
    },
    {
-    "module": "engine/bohemia_livingmap.js",
+    "module": "engine/bohemia_payday.js",
     "page": "slices/BOHEMIA_CITY_WORLD.html",
     "bodies": 13,
-    "ofModule": 13,
+    "ofModule": 15,
+    "alsoLoaded": false
+   },
+   {
+    "module": "engine/bohemia_pockets.js",
+    "page": "slices/BOHEMIA_CITY_WORLD.html",
+    "bodies": 13,
+    "ofModule": 15,
     "alsoLoaded": false
    },
    {
     "module": "engine/bohemia_utility.js",
     "page": "slices/BOHEMIA_CITY_WORLD.html",
-    "bodies": 13,
-    "ofModule": 13,
-    "alsoLoaded": false
-   },
-   {
-    "module": "engine/bohemia_voice.js",
-    "page": "slices/BOHEMIA_ALPHA_0_9.html",
     "bodies": 13,
     "ofModule": 13,
     "alsoLoaded": false
@@ -2790,10 +4534,10 @@
     "alsoLoaded": false
    },
    {
-    "module": "engine/bohemia_owing.js",
+    "module": "engine/bohemia_family.js",
     "page": "slices/BOHEMIA_CITY_WORLD.html",
     "bodies": 12,
-    "ofModule": 12,
+    "ofModule": 13,
     "alsoLoaded": false
    },
    {
@@ -2804,17 +4548,10 @@
     "alsoLoaded": false
    },
    {
-    "module": "engine/bohemia_blackbox.js",
+    "module": "engine/bohemia_owing.js",
     "page": "slices/BOHEMIA_CITY_WORLD.html",
     "bodies": 11,
-    "ofModule": 11,
-    "alsoLoaded": false
-   },
-   {
-    "module": "engine/bohemia_lotbuild.js",
-    "page": "slices/BOHEMIA_CITY_WORLD.html",
-    "bodies": 11,
-    "ofModule": 11,
+    "ofModule": 12,
     "alsoLoaded": false
    },
    {
@@ -2825,17 +4562,10 @@
     "alsoLoaded": false
    },
    {
-    "module": "engine/bohemia_succession.js",
-    "page": "slices/BOHEMIA_CITY_WORLD.html",
+    "module": "engine/bohemia_voice.js",
+    "page": "slices/BOHEMIA_ALPHA_0_9.html",
     "bodies": 11,
-    "ofModule": 11,
-    "alsoLoaded": false
-   },
-   {
-    "module": "engine/bohemia_world_seed.js",
-    "page": "slices/BOHEMIA_CITY_WORLD.html",
-    "bodies": 10,
-    "ofModule": 10,
+    "ofModule": 13,
     "alsoLoaded": false
    },
    {
@@ -2860,17 +4590,17 @@
     "alsoLoaded": false
    },
    {
-    "module": "engine/bohemia_part_of_town.js",
-    "page": "slices/BOHEMIA_ALPHA_0_9.html",
+    "module": "engine/bohemia_livingmap.js",
+    "page": "slices/BOHEMIA_CITY_WORLD.html",
     "bodies": 10,
-    "ofModule": 10,
+    "ofModule": 13,
     "alsoLoaded": false
    },
    {
-    "module": "engine/bohemia_ladderwalk.js",
+    "module": "engine/bohemia_lotbuild.js",
     "page": "slices/BOHEMIA_CITY_WORLD.html",
     "bodies": 10,
-    "ofModule": 10,
+    "ofModule": 11,
     "alsoLoaded": false
    },
    {
@@ -2881,14 +4611,14 @@
     "alsoLoaded": false
    },
    {
-    "module": "engine/bohemia_against.js",
+    "module": "engine/bohemia_succession.js",
     "page": "slices/BOHEMIA_CITY_WORLD.html",
-    "bodies": 9,
-    "ofModule": 9,
+    "bodies": 10,
+    "ofModule": 11,
     "alsoLoaded": false
    },
    {
-    "module": "engine/bohemia_production.js",
+    "module": "engine/bohemia_against.js",
     "page": "slices/BOHEMIA_CITY_WORLD.html",
     "bodies": 9,
     "ofModule": 9,
@@ -2937,6 +4667,13 @@
     "alsoLoaded": false
    },
    {
+    "module": "engine/bohemia_part_of_town.js",
+    "page": "slices/BOHEMIA_ALPHA_0_9.html",
+    "bodies": 9,
+    "ofModule": 10,
+    "alsoLoaded": false
+   },
+   {
     "module": "engine/bohemia_stage.js",
     "page": "slices/BOHEMIA_ALPHA_0_9.html",
     "bodies": 9,
@@ -2944,28 +4681,7 @@
     "alsoLoaded": false
    },
    {
-    "module": "engine/bohemia_cells.js",
-    "page": "slices/BOHEMIA_CITY_WORLD.html",
-    "bodies": 8,
-    "ofModule": 8,
-    "alsoLoaded": false
-   },
-   {
-    "module": "engine/bohemia_century.js",
-    "page": "slices/BOHEMIA_CITY_WORLD.html",
-    "bodies": 8,
-    "ofModule": 8,
-    "alsoLoaded": false
-   },
-   {
     "module": "engine/bohemia_cityedit.js",
-    "page": "slices/BOHEMIA_CITY_WORLD.html",
-    "bodies": 8,
-    "ofModule": 8,
-    "alsoLoaded": false
-   },
-   {
-    "module": "engine/bohemia_claim.js",
     "page": "slices/BOHEMIA_CITY_WORLD.html",
     "bodies": 8,
     "ofModule": 8,
@@ -2987,13 +4703,6 @@
    },
    {
     "module": "engine/bohemia_deeds.js",
-    "page": "slices/BOHEMIA_CITY_WORLD.html",
-    "bodies": 8,
-    "ofModule": 8,
-    "alsoLoaded": false
-   },
-   {
-    "module": "engine/bohemia_interior_ground.js",
     "page": "slices/BOHEMIA_CITY_WORLD.html",
     "bodies": 8,
     "ofModule": 8,
@@ -3042,31 +4751,31 @@
     "alsoLoaded": false
    },
    {
-    "module": "engine/BOHEMIA_GRAPHICS_ENGINE_MASTER_7_16_26.js",
+    "module": "engine/bohemia_world_seed.js",
     "page": "slices/BOHEMIA_CITY_WORLD.html",
-    "bodies": 7,
-    "ofModule": 44,
+    "bodies": 8,
+    "ofModule": 10,
     "alsoLoaded": false
    },
    {
-    "module": "engine/bohemia_engine_graphics_7_14_26.js",
+    "module": "engine/bohemia_cells.js",
     "page": "slices/BOHEMIA_CITY_WORLD.html",
     "bodies": 7,
-    "ofModule": 40,
+    "ofModule": 8,
     "alsoLoaded": false
    },
    {
-    "module": "engine/bohemia_economy.js",
+    "module": "engine/bohemia_century.js",
     "page": "slices/BOHEMIA_CITY_WORLD.html",
     "bodies": 7,
-    "ofModule": 7,
+    "ofModule": 8,
     "alsoLoaded": false
    },
    {
-    "module": "engine/bohemia_favour.js",
+    "module": "engine/bohemia_claim.js",
     "page": "slices/BOHEMIA_CITY_WORLD.html",
     "bodies": 7,
-    "ofModule": 7,
+    "ofModule": 8,
     "alsoLoaded": false
    },
    {
@@ -3084,13 +4793,6 @@
     "alsoLoaded": false
    },
    {
-    "module": "engine/bohemia_golf.js",
-    "page": "slices/BOHEMIA_CITY_WORLD.html",
-    "bodies": 7,
-    "ofModule": 7,
-    "alsoLoaded": false
-   },
-   {
     "module": "engine/bohemia_hazard.js",
     "page": "slices/BOHEMIA_CITY_WORLD.html",
     "bodies": 7,
@@ -3098,10 +4800,10 @@
     "alsoLoaded": false
    },
    {
-    "module": "engine/bohemia_packs.js",
+    "module": "engine/bohemia_interior_ground.js",
     "page": "slices/BOHEMIA_CITY_WORLD.html",
     "bodies": 7,
-    "ofModule": 7,
+    "ofModule": 8,
     "alsoLoaded": false
    },
    {
@@ -3112,17 +4814,17 @@
     "alsoLoaded": false
    },
    {
-    "module": "engine/bohemia_ownpower.js",
+    "module": "engine/bohemia_park.js",
     "page": "slices/BOHEMIA_CITY_WORLD.html",
     "bodies": 7,
     "ofModule": 7,
     "alsoLoaded": false
    },
    {
-    "module": "engine/bohemia_park.js",
+    "module": "engine/bohemia_production.js",
     "page": "slices/BOHEMIA_CITY_WORLD.html",
     "bodies": 7,
-    "ofModule": 7,
+    "ofModule": 9,
     "alsoLoaded": false
    },
    {
@@ -3140,31 +4842,24 @@
     "alsoLoaded": false
    },
    {
-    "module": "engine/bohemia_powergrid.js",
+    "module": "engine/bohemia_economy.js",
     "page": "slices/BOHEMIA_CITY_WORLD.html",
     "bodies": 6,
-    "ofModule": 6,
+    "ofModule": 7,
     "alsoLoaded": false
    },
    {
-    "module": "engine/bohemia_backhouse.js",
+    "module": "engine/bohemia_favour.js",
     "page": "slices/BOHEMIA_CITY_WORLD.html",
     "bodies": 6,
-    "ofModule": 6,
+    "ofModule": 7,
     "alsoLoaded": false
    },
    {
-    "module": "engine/bohemia_pumps.js",
+    "module": "engine/bohemia_golf.js",
     "page": "slices/BOHEMIA_CITY_WORLD.html",
     "bodies": 6,
-    "ofModule": 6,
-    "alsoLoaded": false
-   },
-   {
-    "module": "engine/bohemia_powerbuild.js",
-    "page": "slices/BOHEMIA_CITY_WORLD.html",
-    "bodies": 6,
-    "ofModule": 6,
+    "ofModule": 7,
     "alsoLoaded": false
    },
    {
@@ -3182,10 +4877,10 @@
     "alsoLoaded": false
    },
    {
-    "module": "engine/bohemia_names.js",
+    "module": "engine/bohemia_ownpower.js",
     "page": "slices/BOHEMIA_CITY_WORLD.html",
     "bodies": 6,
-    "ofModule": 6,
+    "ofModule": 7,
     "alsoLoaded": false
    },
    {
@@ -3210,28 +4905,14 @@
     "alsoLoaded": false
    },
    {
-    "module": "engine/bohemia_weather.js",
+    "module": "engine/bohemia_backhouse.js",
     "page": "slices/BOHEMIA_CITY_WORLD.html",
-    "bodies": 6,
+    "bodies": 5,
     "ofModule": 6,
     "alsoLoaded": false
    },
    {
-    "module": "engine/bohemia_barter.js",
-    "page": "slices/BOHEMIA_CITY_WORLD.html",
-    "bodies": 5,
-    "ofModule": 5,
-    "alsoLoaded": false
-   },
-   {
     "module": "engine/bohemia_cemetery.js",
-    "page": "slices/BOHEMIA_CITY_WORLD.html",
-    "bodies": 5,
-    "ofModule": 5,
-    "alsoLoaded": false
-   },
-   {
-    "module": "engine/bohemia_down.js",
     "page": "slices/BOHEMIA_CITY_WORLD.html",
     "bodies": 5,
     "ofModule": 5,
@@ -3245,38 +4926,17 @@
     "alsoLoaded": false
    },
    {
-    "module": "engine/bohemia_furnish.js",
-    "page": "slices/BOHEMIA_CITY_WORLD.html",
-    "bodies": 5,
-    "ofModule": 5,
-    "alsoLoaded": false
-   },
-   {
-    "module": "engine/bohemia_stadium.js",
-    "page": "slices/BOHEMIA_CITY_WORLD.html",
-    "bodies": 5,
-    "ofModule": 5,
-    "alsoLoaded": false
-   },
-   {
-    "module": "engine/bohemia_hostiles.js",
-    "page": "slices/BOHEMIA_CITY_WORLD.html",
-    "bodies": 5,
-    "ofModule": 6,
-    "alsoLoaded": false
-   },
-   {
-    "module": "engine/bohemia_wildlife.js",
-    "page": "slices/BOHEMIA_CITY_WORLD.html",
-    "bodies": 5,
-    "ofModule": 5,
-    "alsoLoaded": false
-   },
-   {
     "module": "engine/bohemia_lock.js",
     "page": "slices/BOHEMIA_CITY_WORLD.html",
     "bodies": 5,
     "ofModule": 5,
+    "alsoLoaded": false
+   },
+   {
+    "module": "engine/bohemia_names.js",
+    "page": "slices/BOHEMIA_CITY_WORLD.html",
+    "bodies": 5,
+    "ofModule": 6,
     "alsoLoaded": false
    },
    {
@@ -3294,6 +4954,13 @@
     "alsoLoaded": false
    },
    {
+    "module": "engine/bohemia_pumps.js",
+    "page": "slices/BOHEMIA_CITY_WORLD.html",
+    "bodies": 5,
+    "ofModule": 6,
+    "alsoLoaded": false
+   },
+   {
     "module": "engine/bohemia_quest_runtime.js",
     "page": "slices/BOHEMIA_ALPHA_0_9.html",
     "bodies": 5,
@@ -3308,17 +4975,17 @@
     "alsoLoaded": false
    },
    {
-    "module": "engine/bohemia_railyard.js",
+    "module": "engine/bohemia_terrain_noise.js",
     "page": "slices/BOHEMIA_CITY_WORLD.html",
     "bodies": 5,
     "ofModule": 5,
     "alsoLoaded": false
    },
    {
-    "module": "engine/bohemia_terrain_noise.js",
+    "module": "engine/bohemia_weather.js",
     "page": "slices/BOHEMIA_CITY_WORLD.html",
     "bodies": 5,
-    "ofModule": 5,
+    "ofModule": 6,
     "alsoLoaded": false
    },
    {
@@ -3329,10 +4996,10 @@
     "alsoLoaded": false
    },
    {
-    "module": "engine/bohemia_hunger.js",
+    "module": "engine/bohemia_barter.js",
     "page": "slices/BOHEMIA_CITY_WORLD.html",
     "bodies": 4,
-    "ofModule": 4,
+    "ofModule": 5,
     "alsoLoaded": false
    },
    {
@@ -3357,6 +5024,13 @@
     "alsoLoaded": false
    },
    {
+    "module": "engine/bohemia_down.js",
+    "page": "slices/BOHEMIA_CITY_WORLD.html",
+    "bodies": 4,
+    "ofModule": 5,
+    "alsoLoaded": false
+   },
+   {
     "module": "engine/bohemia_farm.js",
     "page": "slices/BOHEMIA_CITY_WORLD.html",
     "bodies": 4,
@@ -3378,10 +5052,17 @@
     "alsoLoaded": false
    },
    {
-    "module": "engine/bohemia_heir.js",
+    "module": "engine/bohemia_furnish.js",
     "page": "slices/BOHEMIA_CITY_WORLD.html",
     "bodies": 4,
-    "ofModule": 4,
+    "ofModule": 5,
+    "alsoLoaded": false
+   },
+   {
+    "module": "engine/bohemia_hostiles.js",
+    "page": "slices/BOHEMIA_CITY_WORLD.html",
+    "bodies": 4,
+    "ofModule": 6,
     "alsoLoaded": false
    },
    {
@@ -3399,6 +5080,20 @@
     "alsoLoaded": false
    },
    {
+    "module": "engine/bohemia_powerbuild.js",
+    "page": "slices/BOHEMIA_CITY_WORLD.html",
+    "bodies": 4,
+    "ofModule": 6,
+    "alsoLoaded": false
+   },
+   {
+    "module": "engine/bohemia_railyard.js",
+    "page": "slices/BOHEMIA_CITY_WORLD.html",
+    "bodies": 4,
+    "ofModule": 5,
+    "alsoLoaded": false
+   },
+   {
     "module": "engine/bohemia_scene.js",
     "page": "slices/BOHEMIA_ALPHA_0_9.html",
     "bodies": 4,
@@ -3413,6 +5108,13 @@
     "alsoLoaded": false
    },
    {
+    "module": "engine/bohemia_stadium.js",
+    "page": "slices/BOHEMIA_CITY_WORLD.html",
+    "bodies": 4,
+    "ofModule": 5,
+    "alsoLoaded": false
+   },
+   {
     "module": "engine/bohemia_town.js",
     "page": "slices/BOHEMIA_CITY_WORLD.html",
     "bodies": 4,
@@ -3424,6 +5126,13 @@
     "page": "slices/BOHEMIA_CITY_WORLD.html",
     "bodies": 4,
     "ofModule": 4,
+    "alsoLoaded": false
+   },
+   {
+    "module": "engine/bohemia_wildlife.js",
+    "page": "slices/BOHEMIA_CITY_WORLD.html",
+    "bodies": 4,
+    "ofModule": 5,
     "alsoLoaded": false
    },
    {
@@ -3442,13 +5151,6 @@
    },
    {
     "module": "engine/bohemia_ballpark.js",
-    "page": "slices/BOHEMIA_CITY_WORLD.html",
-    "bodies": 3,
-    "ofModule": 3,
-    "alsoLoaded": false
-   },
-   {
-    "module": "engine/bohemia_trailer.js",
     "page": "slices/BOHEMIA_CITY_WORLD.html",
     "bodies": 3,
     "ofModule": 3,
@@ -3511,10 +5213,17 @@
     "alsoLoaded": false
    },
    {
-    "module": "engine/bohemia_every_song_in_turn.js",
-    "page": "slices/BOHEMIA_ALPHA_0_9.html",
+    "module": "engine/bohemia_heir.js",
+    "page": "slices/BOHEMIA_CITY_WORLD.html",
     "bodies": 3,
-    "ofModule": 3,
+    "ofModule": 4,
+    "alsoLoaded": false
+   },
+   {
+    "module": "engine/bohemia_hunger.js",
+    "page": "slices/BOHEMIA_CITY_WORLD.html",
+    "bodies": 3,
+    "ofModule": 4,
     "alsoLoaded": false
    },
    {
@@ -3522,13 +5231,6 @@
     "page": "slices/BOHEMIA_CITY_WORLD.html",
     "bodies": 3,
     "ofModule": 3,
-    "alsoLoaded": false
-   },
-   {
-    "module": "engine/bohemia_region_news.js",
-    "page": "slices/BOHEMIA_CITY_WORLD.html",
-    "bodies": 3,
-    "ofModule": 18,
     "alsoLoaded": false
    },
    {
@@ -3602,34 +5304,6 @@
     "alsoLoaded": false
    },
    {
-    "module": "engine/bohemia_battery.js",
-    "page": "slices/BOHEMIA_CITY_WORLD.html",
-    "bodies": 2,
-    "ofModule": 2,
-    "alsoLoaded": false
-   },
-   {
-    "module": "engine/bohemia_boneyard.js",
-    "page": "slices/BOHEMIA_CITY_WORLD.html",
-    "bodies": 2,
-    "ofModule": 2,
-    "alsoLoaded": false
-   },
-   {
-    "module": "engine/bohemia_firestation.js",
-    "page": "slices/BOHEMIA_CITY_WORLD.html",
-    "bodies": 2,
-    "ofModule": 2,
-    "alsoLoaded": false
-   },
-   {
-    "module": "engine/bohemia_policestation.js",
-    "page": "slices/BOHEMIA_CITY_WORLD.html",
-    "bodies": 2,
-    "ofModule": 2,
-    "alsoLoaded": false
-   },
-   {
     "module": "engine/bohemia_bullet_lands.js",
     "page": "slices/BOHEMIA_ALPHA_0_9.html",
     "bodies": 2,
@@ -3693,13 +5367,6 @@
     "alsoLoaded": false
    },
    {
-    "module": "engine/bohemia_solar.js",
-    "page": "slices/BOHEMIA_CITY_WORLD.html",
-    "bodies": 2,
-    "ofModule": 2,
-    "alsoLoaded": false
-   },
-   {
     "module": "engine/bohemia_resort.js",
     "page": "slices/BOHEMIA_CITY_WORLD.html",
     "bodies": 2,
@@ -3725,13 +5392,6 @@
     "page": "slices/BOHEMIA_CITY_WORLD.html",
     "bodies": 2,
     "ofModule": 2,
-    "alsoLoaded": false
-   },
-   {
-    "module": "engine/bohemia_daycycle.js",
-    "page": "slices/BOHEMIA_CITY_WORLD.html",
-    "bodies": 1,
-    "ofModule": 1,
     "alsoLoaded": false
    },
    {
@@ -3765,6 +5425,107 @@
   ],
   "pasted": [
    {
+    "name": "powerMap",
+    "len": 3280,
+    "files": [
+     "engine/BOHEMIA_GRAPHICS_ENGINE_MASTER_7_16_26.js",
+     "engine/bohemia_engine_graphics_7_14_26.js",
+     "engine/bohemia_powergrid.js"
+    ],
+    "extra": 2
+   },
+   {
+    "name": "growClusters",
+    "len": 932,
+    "files": [
+     "engine/BOHEMIA_GRAPHICS_ENGINE_MASTER_7_16_26.js",
+     "engine/bohemia_engine_graphics_7_14_26.js",
+     "engine/bohemia_powergrid.js"
+    ],
+    "extra": 2
+   },
+   {
+    "name": "generate",
+    "len": 356,
+    "files": [
+     "engine/bohemia_battery.js",
+     "engine/bohemia_boneyard.js",
+     "engine/bohemia_firestation.js",
+     "engine/bohemia_policestation.js",
+     "engine/bohemia_trailer.js"
+    ],
+    "extra": 4
+   },
+   {
+    "name": "PURSE",
+    "len": 181,
+    "files": [
+     "engine/bohemia_barter.js",
+     "engine/bohemia_cells.js",
+     "engine/bohemia_hunger.js",
+     "engine/bohemia_pockets.js",
+     "engine/bohemia_powerbuild.js",
+     "engine/bohemia_production.js"
+    ],
+    "extra": 5
+   },
+   {
+    "name": "buildCircuits",
+    "len": 437,
+    "files": [
+     "engine/BOHEMIA_GRAPHICS_ENGINE_MASTER_7_16_26.js",
+     "engine/bohemia_engine_graphics_7_14_26.js",
+     "engine/bohemia_powergrid.js"
+    ],
+    "extra": 2
+   },
+   {
+    "name": "ambientAt",
+    "len": 276,
+    "files": [
+     "engine/BOHEMIA_GRAPHICS_ENGINE_MASTER_7_16_26.js",
+     "engine/bohemia_daycycle.js",
+     "engine/bohemia_engine_graphics_7_14_26.js",
+     "engine/bohemia_slice_engine.js"
+    ],
+    "extra": 3
+   },
+   {
+    "name": "rng",
+    "len": 213,
+    "files": [
+     "engine/bohemia_arena.js",
+     "engine/bohemia_camp_life.js",
+     "engine/bohemia_world_seed.js",
+     "engine/bohemia_world_state.js"
+    ],
+    "extra": 3
+   },
+   {
+    "name": "seedOf",
+    "len": 143,
+    "files": [
+     "engine/bohemia_camp_life.js",
+     "slices/bohemia_board_shelf.js",
+     "slices/bohemia_fight_opener.js",
+     "slices/bohemia_job_danger.js",
+     "slices/bohemia_job_kinds.js"
+    ],
+    "extra": 4
+   },
+   {
+    "name": "rng",
+    "len": 132,
+    "files": [
+     "engine/bohemia_livingmap.js",
+     "engine/bohemia_region_news.js",
+     "slices/bohemia_board_shelf.js",
+     "slices/bohemia_job_kinds.js",
+     "slices/bohemia_ui_three_items.js"
+    ],
+    "extra": 4
+   },
+   {
     "name": "hz",
     "len": 172,
     "files": [
@@ -3774,6 +5535,16 @@
      "slices/bohemia_parking_garage.js"
     ],
     "extra": 3
+   },
+   {
+    "name": "h",
+    "len": 212,
+    "files": [
+     "engine/bohemia_hostiles.js",
+     "engine/bohemia_packs.js",
+     "engine/bohemia_wildlife.js"
+    ],
+    "extra": 2
    },
    {
     "name": "rngOf",
@@ -3787,6 +5558,57 @@
     "extra": 3
    },
    {
+    "name": "seedOf",
+    "len": 132,
+    "files": [
+     "engine/bohemia_livingmap.js",
+     "engine/bohemia_region_news.js",
+     "engine/bohemia_roster.js",
+     "slices/bohemia_bar_news.js"
+    ],
+    "extra": 3
+   },
+   {
+    "name": "CITYEDIT",
+    "len": 193,
+    "files": [
+     "engine/bohemia_payday.js",
+     "engine/bohemia_powerbuild.js",
+     "engine/bohemia_production.js"
+    ],
+    "extra": 2
+   },
+   {
+    "name": "skin",
+    "len": 188,
+    "files": [
+     "engine/BOHEMIA_GRAPHICS_ENGINE_MASTER_7_16_26.js",
+     "engine/bohemia_engine_graphics_7_14_26.js",
+     "engine/bohemia_powergrid.js"
+    ],
+    "extra": 2
+   },
+   {
+    "name": "TOWNS",
+    "len": 181,
+    "files": [
+     "engine/bohemia_ownpower.js",
+     "engine/bohemia_payday.js",
+     "engine/bohemia_pockets.js"
+    ],
+    "extra": 2
+   },
+   {
+    "name": "at",
+    "len": 169,
+    "files": [
+     "engine/BOHEMIA_GRAPHICS_ENGINE_MASTER_7_16_26.js",
+     "engine/bohemia_engine_graphics_7_14_26.js",
+     "engine/bohemia_powergrid.js"
+    ],
+    "extra": 2
+   },
+   {
     "name": "hash",
     "len": 155,
     "files": [
@@ -3795,6 +5617,15 @@
      "slices/bohemia_freeway_boards.js"
     ],
     "extra": 2
+   },
+   {
+    "name": "xmur3",
+    "len": 295,
+    "files": [
+     "engine/bohemia_down.js",
+     "engine/bohemia_family.js"
+    ],
+    "extra": 1
    },
    {
     "name": "hash32",
@@ -3806,11 +5637,139 @@
     "extra": 1
    },
    {
+    "name": "DEP",
+    "len": 120,
+    "files": [
+     "engine/bohemia_livingmap.js",
+     "engine/bohemia_lotbuild.js",
+     "engine/bohemia_region_news.js"
+    ],
+    "extra": 2
+   },
+   {
+    "name": "belongingModule",
+    "len": 223,
+    "files": [
+     "engine/bohemia_claim.js",
+     "engine/bohemia_favour.js"
+    ],
+    "extra": 1
+   },
+   {
+    "name": "gridFactionNow",
+    "len": 109,
+    "files": [
+     "engine/BOHEMIA_GRAPHICS_ENGINE_MASTER_7_16_26.js",
+     "engine/bohemia_engine_graphics_7_14_26.js",
+     "engine/bohemia_powergrid.js"
+    ],
+    "extra": 2
+   },
+   {
+    "name": "rng",
+    "len": 211,
+    "files": [
+     "engine/bohemia_voice.js",
+     "engine/bohemia_voice_recorded.js"
+    ],
+    "extra": 1
+   },
+   {
+    "name": "vrect",
+    "len": 203,
+    "files": [
+     "engine/bohemia_railyard.js",
+     "engine/bohemia_solar.js"
+    ],
+    "extra": 1
+   },
+   {
+    "name": "hash",
+    "len": 201,
+    "files": [
+     "engine/bohemia_succession.js",
+     "engine/bohemia_weather.js"
+    ],
+    "extra": 1
+   },
+   {
+    "name": "G",
+    "len": 199,
+    "files": [
+     "engine/bohemia_every_song_in_turn.js",
+     "engine/bohemia_part_of_town.js"
+    ],
+    "extra": 1
+   },
+   {
+    "name": "ECONOMY",
+    "len": 189,
+    "files": [
+     "engine/bohemia_backhouse.js",
+     "engine/bohemia_pumps.js"
+    ],
+    "extra": 1
+   },
+   {
+    "name": "FOLD",
+    "len": 177,
+    "files": [
+     "engine/bohemia_heir.js",
+     "engine/bohemia_owing.js"
+    ],
+    "extra": 1
+   },
+   {
     "name": "needOk",
     "len": 169,
     "files": [
      "slices/bohemia_place_visits.js",
      "slices/bohemia_road_events.js"
+    ],
+    "extra": 1
+   },
+   {
+    "name": "nearDoor",
+    "len": 167,
+    "files": [
+     "engine/bohemia_furnish.js",
+     "engine/bohemia_interior_ground.js"
+    ],
+    "extra": 1
+   },
+   {
+    "name": "hash",
+    "len": 166,
+    "files": [
+     "engine/bohemia_world_seed.js",
+     "engine/bohemia_world_state.js"
+    ],
+    "extra": 1
+   },
+   {
+    "name": "hash",
+    "len": 162,
+    "files": [
+     "engine/bohemia_voice.js",
+     "engine/bohemia_voice_recorded.js"
+    ],
+    "extra": 1
+   },
+   {
+    "name": "scatter",
+    "len": 149,
+    "files": [
+     "engine/bohemia_golf.js",
+     "engine/bohemia_stadium.js"
+    ],
+    "extra": 1
+   },
+   {
+    "name": "TOWNS",
+    "len": 146,
+    "files": [
+     "engine/bohemia_parties.js",
+     "engine/bohemia_wants.js"
     ],
     "extra": 1
    },
@@ -3829,6 +5788,15 @@
     "files": [
      "engine/bohemia_camp_life.js",
      "slices/bohemia_camp_look.js"
+    ],
+    "extra": 1
+   },
+   {
+    "name": "mix32",
+    "len": 137,
+    "files": [
+     "engine/bohemia_names.js",
+     "engine/bohemia_people.js"
     ],
     "extra": 1
    },
@@ -3887,6 +5855,15 @@
     "extra": 1
    },
    {
+    "name": "bandAt",
+    "len": 120,
+    "files": [
+     "engine/bohemia_arterial.js",
+     "engine/bohemia_strip.js"
+    ],
+    "extra": 1
+   },
+   {
     "name": "ls",
     "len": 116,
     "files": [
@@ -3914,13 +5891,22 @@
     "extra": 1
    },
    {
-    "name": "(2 helpers of bohemia_camp_life.js)",
-    "len": 0,
+    "name": "setAct",
+    "len": 105,
     "files": [
-     "engine/bohemia_camp_life.js",
-     "slices/BOHEMIA_CITY_WORLD.html"
+     "engine/bohemia_century.js",
+     "engine/bohemia_turfledger.js"
     ],
-    "extra": 2
+    "extra": 1
+   },
+   {
+    "name": "rng",
+    "len": 103,
+    "files": [
+     "engine/bohemia_agents.js",
+     "engine/bohemia_economy.js"
+    ],
+    "extra": 1
    },
    {
     "name": "(2 helpers of bohemia_ask_spoken.js)",
@@ -3932,20 +5918,11 @@
     "extra": 2
    },
    {
-    "name": "(2 helpers of bohemia_board_shelf.js)",
+    "name": "(2 helpers of bohemia_every_song_in_turn.js)",
     "len": 0,
     "files": [
-     "slices/bohemia_board_shelf.js",
-     "slices/BOHEMIA_CITY_WORLD.html"
-    ],
-    "extra": 2
-   },
-   {
-    "name": "(2 helpers of bohemia_job_kinds.js)",
-    "len": 0,
-    "files": [
-     "slices/bohemia_job_kinds.js",
-     "slices/BOHEMIA_CITY_WORLD.html"
+     "engine/bohemia_every_song_in_turn.js",
+     "slices/BOHEMIA_ALPHA_0_9.html"
     ],
     "extra": 2
    },
@@ -3959,82 +5936,55 @@
     "extra": 2
    },
    {
-    "name": "(1 helper of bohemia_slice_engine.js)",
+    "name": "(2 helpers of bohemia_trailer.js)",
     "len": 0,
     "files": [
-     "engine/bohemia_slice_engine.js",
+     "engine/bohemia_trailer.js",
+     "slices/BOHEMIA_CITY_WORLD.html"
+    ],
+    "extra": 2
+   },
+   {
+    "name": "(1 helper of bohemia_battery.js)",
+    "len": 0,
+    "files": [
+     "engine/bohemia_battery.js",
      "slices/BOHEMIA_CITY_WORLD.html"
     ],
     "extra": 1
    },
    {
-    "name": "(1 helper of bohemia_arena.js)",
+    "name": "(1 helper of bohemia_boneyard.js)",
     "len": 0,
     "files": [
-     "engine/bohemia_arena.js",
+     "engine/bohemia_boneyard.js",
      "slices/BOHEMIA_CITY_WORLD.html"
     ],
     "extra": 1
    },
    {
-    "name": "(1 helper of bohemia_fight_opener.js)",
+    "name": "(1 helper of bohemia_firestation.js)",
     "len": 0,
     "files": [
-     "slices/bohemia_fight_opener.js",
+     "engine/bohemia_firestation.js",
      "slices/BOHEMIA_CITY_WORLD.html"
     ],
     "extra": 1
    },
    {
-    "name": "(1 helper of bohemia_job_danger.js)",
+    "name": "(1 helper of bohemia_policestation.js)",
     "len": 0,
     "files": [
-     "slices/bohemia_job_danger.js",
+     "engine/bohemia_policestation.js",
      "slices/BOHEMIA_CITY_WORLD.html"
     ],
     "extra": 1
    },
    {
-    "name": "(1 helper of bohemia_turfledger.js)",
+    "name": "(1 helper of bohemia_solar.js)",
     "len": 0,
     "files": [
-     "engine/bohemia_turfledger.js",
-     "slices/BOHEMIA_CITY_WORLD.html"
-    ],
-    "extra": 1
-   },
-   {
-    "name": "(1 helper of bohemia_roster.js)",
-    "len": 0,
-    "files": [
-     "engine/bohemia_roster.js",
-     "slices/BOHEMIA_CITY_WORLD.html"
-    ],
-    "extra": 1
-   },
-   {
-    "name": "(1 helper of bohemia_bar_news.js)",
-    "len": 0,
-    "files": [
-     "slices/bohemia_bar_news.js",
-     "slices/BOHEMIA_CITY_WORLD.html"
-    ],
-    "extra": 1
-   },
-   {
-    "name": "(1 helper of bohemia_ui_three_items.js)",
-    "len": 0,
-    "files": [
-     "slices/bohemia_ui_three_items.js",
-     "slices/BOHEMIA_CITY_WORLD.html"
-    ],
-    "extra": 1
-   },
-   {
-    "name": "(1 helper of bohemia_wants.js)",
-    "len": 0,
-    "files": [
-     "engine/bohemia_wants.js",
+     "engine/bohemia_solar.js",
      "slices/BOHEMIA_CITY_WORLD.html"
     ],
     "extra": 1
@@ -4099,25 +6049,24 @@
  "dead": {
   "unpublished": 254,
   "unpublishedBytes": 59024338,
-  "pasted": 4,
-  "testsOnly": 141,
+  "pasted": 1,
+  "testsOnly": 144,
   "nothing": 109,
   "nothingBytes": 974784,
   "pastedList": [
-   "engine/BOHEMIA_GRAPHICS_ENGINE_MASTER_7_16_26.js",
-   "engine/bohemia_bodyvar.js",
-   "engine/bohemia_engine_graphics_7_14_26.js",
-   "engine/bohemia_region_news.js"
+   "engine/bohemia_bodyvar.js"
   ],
   "testsOnlyList": [
    "engine/BOHEMIA_AGENT_LOOK_7_10_26.js",
    "engine/BOHEMIA_AGENT_RAGS_7_10_26.js",
+   "engine/BOHEMIA_GRAPHICS_ENGINE_MASTER_7_16_26.js",
    "engine/BOHEMIA_SKIN_PALETTES_WORLD_7_10_26.js",
    "engine/bohemia_act_state.js",
    "engine/bohemia_aftermoney.js",
    "engine/bohemia_bq_tests.js",
    "engine/bohemia_charge.js",
    "engine/bohemia_chip_song.js",
+   "engine/bohemia_engine_graphics_7_14_26.js",
    "engine/bohemia_godgear.js",
    "engine/bohemia_graphics_tests.js",
    "engine/bohemia_hunted.js",
@@ -4142,6 +6091,7 @@
    "engine/bohemia_plotgen.js",
    "engine/bohemia_prop_scale.js",
    "engine/bohemia_quest_runtime_tests.js",
+   "engine/bohemia_region_news.js",
    "engine/bohemia_roads.js",
    "engine/bohemia_slice_core.js",
    "engine/bohemia_slice_engine.js",
@@ -4429,8 +6379,8 @@
    "slices/BOHEMIA_WORDS_CURRENT.html",
    "slices/BOHEMIA_WORD_TRAVELS_8_2_26.html"
   ],
-  "coreFunctions": 8466,
-  "coreFunctionsNeverNamed": 70,
+  "coreFunctions": 8571,
+  "coreFunctionsNeverNamed": 71,
   "coreDeadByFile": [
    [
     "slices/BOHEMIA_CITY_WORLD.html",
@@ -4482,6 +6432,10 @@
    ],
    [
     "engine/bohemia_scavenge.js",
+    1
+   ],
+   [
+    "slices/bohemia_board_shelf.js",
     1
    ]
   ],
@@ -4548,5 +6502,5 @@
    "slices/BOHEMIA_CITY_WORLD.html homePlanted"
   ]
  },
- "ms": 46826
+ "ms": 62914
 }

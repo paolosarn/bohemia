@@ -244,3 +244,38 @@ R7 THE PUBLISHER'S PACKET. A README a stranger follows (run it, build it, test i
 - CHARACTER 3 and PLUMBER 8: slices/rig_mix/ is not on the site (13 files the loop asks for); name the folder in the loader.
 - EVERY LANE (rule 495(e)): a new patch block, a new hook line, a new override, a new paste is red now; fold the fix into the
   module that owns it, and say in the commit where the cause was.
+
+## 9. ROUND 2 (11/28, the routine "PLUMBER 9: the first safe steps"): R1 BEGUN, AND TWO TOOLS SO EVERY STEP IS CHECKED THE SAME WAY
+
+THE TOOLS. tools/bohemia_golden_page.js is the golden test of s5 as one command: the page booted from a git ref (every file through
+`git show`) and from the working tree, compared on every window name and type, every Bohemia* API's keys and the source of each of
+its functions, the errors and any probe. Proved both ways: nothing changed reads THE SAME GAME on the fight and the crew screen; one
+planted key on BohemiaBossEntrance reads A DIFFERENCE and names it. tools/bohemia_unpaste_module.js is R1 as one command: it takes a
+pasted copy out only if F (byte for byte once, banner before, none left for the keeper), D (depth 0), S (no strict prologue) and H
+(nothing above the cut or in the module names, while the page loads, a function or var declared below; scope-aware) all hold, and
+lists the paste tools and gates that name the module. `--scan` on the city world: 114 of 146 pasted modules pass today.
+
+MAIN WAS RED ON THIS GATE WHEN THE ROUND OPENED (R5 42 > 41): STAFF 3's new slices/bohemia_crew_camp.js (688334b4e) carried a copy of
+bohemia_boss_entrance.js's html escape that nothing called. Deleted (an unused copy is not folded, it goes). The gate's message had
+named the biggest copy as "the newest": the ratchet now keeps the names behind its numbers and a red names the new block, the patch
+whose hooks grew, the new override or copy.
+
+THE MOVES (each its own commit; each THE GOLDEN PAGE on the city world, the same game; the ratchet lowered in the same commit):
+engine/bohemia_ladderwalk.js (no paste tool; LADDER WALK 43/0), engine/bohemia_blackbox.js and engine/bohemia_packs.js (each pasted by
+a "self-healing" patch tool, tools/bohemia_city_feedback_patch.py and tools/bohemia_city_pack_patch.py, taught the tag the way the
+ending's was; run on the new page, both left the city and the alpha byte-identical). Round end: THE WHOLE LOOP PLAYS 11/0, COLD BOOT
+11/0, PAGES PUBLISH 30/0 (all three modules on the site through the city), DEMO BUILD 25/0, ENGINE SYNC holds.
+
+A FINDING THAT PROVED MY OWN CENSUS WRONG: moving packs made R5 go UP by one on the same code. The hash `h` is copied in
+bohemia_packs.js, bohemia_wildlife.js and bohemia_hostiles.js; while the city pasted packs, the census filed that copy under the
+page's pairs, and it surfaced as a "new" hand copy once packs loaded from its file. A body in two modules is now a hand copy between
+them whatever pastes them. Re-measured on every commit of the round with the truer count: hand copies 99 -> 98, pairs 160 -> 157, never
+up. The ratchet is that count (157 pairs, 98 hand copies); the 41 of s3 undercounted by 57 copies hidden between modules. And --tighten
+had written the names while a leg was red, which hid the new copy from the next run; it refuses now.
+
+WAITING ON OTHERS, NAMED: bohemia_reach.js is READY but THE ONE RULER lists the city world as a carrier of METRES_PER_BLOCK and
+METRES_PER_MINUTE, which come from the pasted reach: the carrier is the module once it loads from its file, so that list wants the
+module, with the gate's owner. bohemia_claims.js and bohemia_company.js are READY but their gates check the module's text is inside the
+city page ("ships in the walked city, verbatim", S1 of CHECK THE CLAIM): re-aimed to "the city loads it" with their owners, they move.
+The six drifted copies (s2) wait for their owners' word. The `h` hash in three modules is R2's first job, with hostiles' owner (WORDS),
+since hostiles is one of the drifted six.

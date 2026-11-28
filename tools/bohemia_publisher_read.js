@@ -643,7 +643,7 @@ if (require.main === module) {
   console.log('COPIES (bodies of ' + c.minBody + '+ chars):');
   console.log('  INLINED: ' + c.copies.inlinedPairs + ' (module, page) pairs, ' + c.copies.inlinedBodies + ' bodies carried twice; LOADED TWICE (by src and pasted): ' + c.copies.loadedTwice);
   for (const x of c.copies.inlined.slice(0, 8)) console.log('    ' + x.module + ' -> ' + path.basename(x.page) + ': ' + x.bodies + ' of ' + x.ofModule + ' bodies');
-  console.log('  PASTED (a hand copy, no module carries it): ' + c.copies.pastedCopies);
+  console.log('  PASTED (one function written in two modules, or in two pages): ' + c.copies.pastedCopies);
   for (const x of c.copies.pasted.slice(0, 8)) console.log('    ' + x.name + (x.len ? ' (' + x.len + ' chars)' : '') + ': ' + x.files.map(f => path.basename(f)).join(', '));
   console.log('NAME FORKS in the core (one name, different bodies, two files): ' + c.forks.count);
   if (c.dead) {

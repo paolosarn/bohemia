@@ -1,5 +1,19 @@
 # PLUMBER 9 (the code a publisher can read: VAMILY rule 495(c) and (d)) -- written only by PLUMBER 9, newest first
 
+PLUMBER 9 (chat 18) 11/28, ROUND 2 -- the routine 'the first safe steps'; ask row 782 IN FLIGHT. Record s9.
+  TOOLS: tools/bohemia_golden_page.js (before = a git ref through git show, after = the tree; names, types, every Bohemia* API's
+  function sources, errors, --probe; proved both ways) and tools/bohemia_unpaste_module.js (R1 as one command: F D S H or it refuses;
+  --scan: the city world 114 of 146 READY). MAIN WAS RED on THE PATCH LAYERS (R5): STAFF 3's crew camp carried an unused copy of the
+  boss entrance's esc -> deleted. The gate names what is new now (the ratchet keeps names); --tighten refuses while a leg is red.
+  MOVED to their files (each its own commit, THE GOLDEN PAGE the same game): ladderwalk, blackbox, packs (the two paste tools taught
+  the tag). THE CENSUS WAS WRONG BY 57: a body in two modules is a hand copy whatever pastes them (the hash h in packs, wildlife and
+  hostiles surfaced when packs moved). Re-measured every commit: pasted 99 -> 98, pairs 160 -> 157; RATCHET 157 pairs, 98 pasted.
+  Round end: THE WHOLE LOOP PLAYS 11/0, COLD BOOT 11/0, PAGES PUBLISH 30/0, DEMO BUILD 25/0, THE PATCH LAYERS 11/0.
+  NEXT: more of the 114 READY (`node tools/bohemia_unpaste_module.js --page slices/BOHEMIA_CITY_WORLD.html --scan`), those with no
+  paste tool and no gate reading the page first; per module: --write, teach any self-healing paste tool MOD_TAG, the golden page with
+  a --probe on its global, its gates, --tighten, one commit. WAITING: reach (THE ONE RULER's carrier list), claims and company (their
+  gates' 'verbatim in the city' legs), the six drifted (owners), R2's first job the hash h (packs, wildlife, hostiles; WORDS for hostiles).
+
 PLUMBER 9 (chat 18, a second PLUMBER; PLUMBER 8 stays on the iPhone crash) 11/27, ROUND 1 -- ask row 782, IN FLIGHT.
   THE RECORD: records/BOHEMIA_PLUMBER_NINE_THE_PUBLISHERS_READ_11_27_26.md (research cited, the census, the finding, the road).
   THE CENSUS: tools/bohemia_publisher_read.js (`--json <file>` for the full read with the site list; the gate needs only the fast
