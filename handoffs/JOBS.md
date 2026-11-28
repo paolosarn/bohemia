@@ -2,7 +2,7 @@
 
 JOBS TWO (session_01GKDyuunbmA8XDuHfDsuDVe): 11/28 LATEST -- BUILD 11/28t - THE ROAD AND THE LINE, BUILT, NOT YET SEEN (rule 494(c)(d)(e);
 ask row 776). VOTE jobs2-the-road-11-28 and jobs2-the-line-11-28 (STAND-INS: each kind's card on its town's board). Record
-records/BOHEMIA_JOBS_TWO_THE_ROAD_AND_THE_LINE_11_28_26.md.
+records/BOHEMIA_JOBS_TWO_THE_ROAD_AND_THE_LINE_11_28_26.md. Content 00c10bd30.
 - Two kinds told as legs (BOHEMIA_JOB_KINDS.json): road-crews (road, road, client: two toll crews on the paved road) and the-line (town
   with an hour, town with an hour, client; a road twist 0.35). Three people each (jb-road-*, jb-line-*), the coyote hunt jb-hunt-coyotes.
 - job_kinds legSpot: a job's towns are different towns, the nearest other town before a made place (__THE_LINE__). board_shelf: a town's
