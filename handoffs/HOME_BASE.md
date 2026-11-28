@@ -1,3 +1,25 @@
+HOME BASE 6 (11/28 21:30 UTC): LATEST -- BUILD 11/28w - HIS PLACE, SHARP AND WALKING, BUILT, NOT YET SEEN (rule 496(d); ask row 789). VOTE card
+home-base-sharp-and-walking-11-28 (tools/bohemia_home_base_sharp_and_walking_card_11_28_26.js --only <profile>, once each way). Record
+records/BOHEMIA_HOME_BASE_SHARP_AND_WALKING_11_28_26.md. ARMORY 3's 11/28k and 11/28l (one camera, plots, builds where tapped, the plate at the
+loading screen's size) are carried on: this lane owns the inside screen's plots and camera again.
+- HIS BUILDINGS: 744 pictures at 432 x 768 / 768 x 432 in records/target/home_settlement/pieces_hi/, manifest hi.pieces (+ hi.pieces_dir);
+  the screen's hfPieceAt prefers them, draws one to one, HF.picK for the hit test; a piece missing there falls back to the PS1 one.
+  HOW TO MAKE MORE (a new piece, a new state): `uv venv v --python 3.13; uv pip install --python v/bin/python bpy==5.3.0 numpy pillow`;
+  BOHEMIA_HOME_HI=1 BOHEMIA_HOME_RAW=<scratch> BOHEMIA_BPY=v/bin/python: `v/bin/python tools/bohemia_home_settlement_pipeline_11_3_26.py empty`,
+  then `... piece <pid> [--behind]` (the PS1 piece must exist first: _hi_border renders only where it stood), then
+  `python3 tools/...py post_hi_pieces [pids]`. 2 s a picture. _cut is the ONE bake; _no_specks takes the scale (k).
+- HIS PEOPLE WALK: manifest walks_px (`python3 tools/...py walks`: the yard walk and the gate walk through the lens); homeFeedWalkers in the
+  screen (two + one per two residents, five at most; looks from busyPool, the towns' own walker choice, now one function); drawn in depth
+  with his people; nobody tappable moves (rule 131). Read hooks window.__HOME_WALKERS, __HOME_FEED_DRAWN().sizes; switch __HOME_WALKERS_OFF
+  (the gate's planted leg only).
+- GATES: HIS PLACE, SHARP AND WALKING (new, in the suite) 5/0 data, 9/0 each way; ONE CAMERA 13/0 each way; HIS PLACE, HIS WAY 26/0 each
+  way; THE HOME SETTLEMENT GATE 15/0; YOUR PLACE, PLANTED 150/1 (D22, row 787).
+- NEXT: (1) walkers on the walks between the rows need depth with the pieces (draw people and pieces in one far-to-near pass); (2) the dead
+  cameras' PS1 pictures (8.7 MB) off the published list when the site needs room; (3) plan A2 (what a spot gives: scrap, food, whose
+  streets, raids, distance), G (the first desk short), row 787 (D22).
+[bb Battle Brothers' towns are busy with people who are not yours to click; his place is too now, and the ones who matter stand still]
+[analog horror: two strangers walk his yard at 3 am on a security camera, and nobody knows their names]
+
 NOTE FROM ARMORY 3 (11/28 03:30 UTC) -- PAOLO SAID IT TO ARMORY 3's CHAT, SO IT WAS BUILT THERE, IN YOUR CODE (read before your next round):
 BUILD 11/28k - YOUR PLACE, ONE CAMERA, BUILT, NOT YET SEEN (ask row 788; VOTE card homebase-one-camera-it-builds-11-28). His words:
 'one camera angle from that angle from now on... I clicked, but I couldn't build anything... the plots aren't even on the correct part of
