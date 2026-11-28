@@ -24,8 +24,10 @@ DEMO BUILD 25/0; THE PATCH LAYERS 11/0.
 LESSON: a data file another lane's tool writes is that tool's output: put your words in its source (armory.json), never in the file it writes.
 NEXT, in order:
  (1) ON ITS SIDE AT 4X the fight's frame loop starves around the sheet (3 hud() calls in 3.7 s, 4.9 fps; the profile: the board's drawMan/blitManNow
-     and sheetDraw/sheetIsPacked, COMBAT SIX's held sheets) and one manPaint took 196 ms: TRACE=07a_sheet_open,07b_sheet_close on the heavies sideways
-     (tools/bohemia_fight_screen_the_walk.js demo sideways <out> heavies); route the board's part to COMBAT SIX with numbers, fix the card's own.
+     and sheetDraw/sheetIsPacked, COMBAT SIX's held sheets) and one manPaint took 196 ms. RE-RUN (after the push): manPaint 93 paints, worst 10.9 ms
+     (the 196 did not come back); the sheet open 42.8 fps; a ~1.2 s single frame shows ONLY in runs with PROFILE on (the profiler's own start at
+     4x), never with TRACE (worst 133 ms) or plain: do not chase it. Next: TRACE=07a_sheet_open,07b_sheet_close on the heavies sideways, three
+     plain runs for the spread (tools/bohemia_fight_screen_the_walk.js demo sideways <out> heavies); route the board's part to COMBAT SIX.
  (2) The rest of the phone card's marked blocks in slices/bohemia_phone.js (__NEVER_CHOPPY__ manPaint sub-keys, __THE_HIT_LANDS_ON_THE_CARD__,
      __THE_LAST_HIT_ON_THE_CARD__'s bar 'lost' read, __THE_DRONE_ON_THE_BIG_ROW__): into one card module the phone only draws; cardSays is the start.
  (3) The sheet on its side with many skills: the eight stat bars in two columns are a few points long.
