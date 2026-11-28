@@ -126,9 +126,13 @@ def one(row, faction, stand_in, cell, what, dial, top, coat, legs, feet, kit, ha
 
 FACTION_TYPES = {
     'House Champion': one('champion_house', 'house', 'Remnants', 'faction_remnants',
-        'the House\'s champion: the carpet tabard over a leather jacket, the hubcap kettle, a gorget, and the casino\'s gold mantle on his shoulders (Battle Brothers\' black and gold)',
+        'the House\'s champion: the carpet tabard over a leather jacket, the hubcap kettle, a gorget, and a cape cut from the casino showroom\'s gold stage curtain (Battle Brothers\' black and gold)',
         dict(height=0.30, belly=0.20, shoulders=0.75, hips=0.10), 'CHARCOAL TURTLENECK', 'LEATHER JACKET', 'LEATHER STACK PANT', 'TALL MOTO BOOTS',
-        ['GOLD SHOULDER MANTLE', 'SOOT GORGET', 'LEATHER GLOVES'], 'HUBCAP KETTLE', None, ['tabard'], ['TEMPLE TAPER', 'HOME CLIPPERS', 'DEEP TAPER']),
+        ['GOLD SHOULDER MANTLE', 'GOLD CURTAIN CAPE', 'SOOT GORGET', 'LEATHER GLOVES'], 'HUBCAP KETTLE', None, ['tabard'], ['TEMPLE TAPER', 'HOME CLIPPERS', 'DEEP TAPER']),
+    # CHARACTER 5, 11/28 (CHARACTER 4's NEXT: 'the gold sits small on his shoulders'): at the fight's size the shoulder mantle was a
+    # pale cream edge (the gold's source pull, 237 215 147) and he read as one of his men; the mark is a CAPE cut from a casino
+    # showroom's gold stage curtain, shoulders to below the knee, OVER the tabard (loop 1: under it only its edges showed, and
+    # without the mantle his shoulders went brown): the mantle kept, the cape over all of it, a gold mass in every turn
     'Watch Champion': one('champion_watch', 'watch', 'Volunteers', 'faction_volunteers',
         'the block watch\'s champion: the hi-vis vest, the floor-mat greaves, the Watch\'s green sash and the bullhorn, and a rust chest plate over it all',
         dict(height=0.30, belly=0.40, shoulders=0.60, hips=0.25), 'KHAKI BUTTON-UP', 'HI-VIS VEST', 'KHAKI CARGOS', 'RANCH BOOTS',
@@ -200,6 +204,10 @@ def register_garments():
     coat('BLACK SMITH\'S APRON', 'SMITH\'S APRON', ['APRON', 'BLACK', 'SMITH'], ramp='BLACKLEATHER', **BLACK_LEATHER)
     coat('BLACK LEATHER VEST', 'LEATHER VEST', ['BLACK', 'LEATHER', 'VEST'], ramp='BLACKLEATHER', **BLACK_LEATHER)
     coat('BONE SPLIT-TAIL COAT', 'SPLIT-TAIL COAT', ['BONE', 'COAT', 'SPLIT', 'TAIL'], ramp='BONECLOTH', dk=(140, 132, 112), mid=(178, 168, 142), lt=(204, 196, 174))
+    if 'GOLD CURTAIN CAPE' not in GEAR.BY:   # CHARACTER 5, 11/28: the road cape's cut in a showroom curtain's old gold (dusty velour)
+        C = dict(GEAR.BY['ROAD CAPE']); C.update(name='GOLD CURTAIN CAPE', tag='kit_gold_curtain_cape', ramp='OLDGOLD', words=['CAPE', 'CURTAIN', 'GOLD'],
+                                                 dk=(104, 72, 26), mid=(176, 126, 36), lt=(214, 170, 82), over=0.045)   # loop 2: a value down, it sat on the tan ground
+        GEAR.BY['GOLD CURTAIN CAPE'] = C
     if 'RUNNER SCARF' not in GEAR.BY:
         S = dict(GEAR.BY['TRAILING SCARF']); S.update(name='RUNNER SCARF', tag='kit_runner_scarf', ramp='RUNNERGREEN', words=['RUNNER', 'SCARF'], **RUNNER_GREEN)
         GEAR.BY['RUNNER SCARF'] = S

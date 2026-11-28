@@ -166,7 +166,7 @@ def dress(L, kit):
     for n in kit:
         G = BASE.at_source(BY[n]); L['worn'][G['slot']] = n
         if G['kind'] == 'cape' and not isinstance(L.get('cape'), dict):
-            L['cape'] = dict(colour=G['mid'], hem=0.29, top=1.12)                 # the gangs' road cape: to below the knee
+            L['cape'] = dict(colour=G['mid'], hem=0.29, top=1.12, over=G.get('over', 0.0))   # the gangs' road cape: to below the knee (over: CHARACTER 5, 11/28)
         elif G['kind'] == 'mantle' and not isinstance(L.get('mantle'), dict):
             L['mantle'] = dict(colour=G['mid'], low=0.88)                         # stops at the mid-back
         else:

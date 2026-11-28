@@ -1,13 +1,13 @@
 {
  "look": "PERSON_CHAMPION_HOUSE_0",
- "shape": "person_champion_house_0: the House's champion: the carpet tabard over a leather jacket, the hubcap kettle, a gorget, and the casino's gold mantle on his shoulders (Battle Brothers' black and gold), his own skin skin_light 2, BONE TURTLENECK under LEATHER JACKET",
+ "shape": "person_champion_house_0: the House's champion: the carpet tabard over a leather jacket, the hubcap kettle, a gorget, and a cape cut from the casino showroom's gold stage curtain (Battle Brothers' black and gold), his own skin skin_light 2, BONE TURTLENECK under LEATHER JACKET",
  "worn": {
   "hair": "TEMPLE TAPER",
   "base": "BONE TURTLENECK",
   "outer": "LEATHER JACKET",
   "legs": "LEATHER STACK PANT",
   "feet": "TALL MOTO BOOTS",
-  "back": "GOLD SHOULDER MANTLE",
+  "back": "GOLD CURTAIN CAPE",
   "gear": "SOOT GORGET",
   "hands": "LEATHER GLOVES",
   "outfit": [
@@ -40,6 +40,7 @@
   "Cesium_Man": 3273,
   "person_champion_house_0_shoe": 4484,
   "person_champion_house_0_mantle": 10714,
+  "person_champion_house_0_cape": 4674,
   "person_champion_house_0_shirt": 79720,
   "person_champion_house_0_cuffs": 2048,
   "person_champion_house_0_hem": 1792,
@@ -91,6 +92,11 @@
    0.0116,
    0.0116,
    0.0137
+  ],
+  "person_champion_house_0_cape": [
+   0.3515,
+   0.2122,
+   0.0612
   ],
   "person_champion_house_0_coat": [
    0.1301,

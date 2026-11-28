@@ -560,7 +560,9 @@ def build(name, outdir):
         # cycle 2: measured off the torso alone and capped at the shoulders' half-width (with the arms in the section the
         # cape stood out past them like wings from the front), the edges kept behind the arms
         sh = section(1.02, ('torso',))['rx'] + 0.02
-        def capeoff(z): return 0.03 + 0.025 * smooth(1.0, Cp['hem'], z) + (Mn and 0.02 or 0)
+        # CHARACTER 5, 11/28: Cp['over'], how far a cape stands over a piece the look's extra() builds after it (the House's
+        # tabard, 5 to 9 cm off his back: at 0 the curtain cape hung under it and only its edges showed)
+        def capeoff(z): return 0.03 + 0.025 * smooth(1.0, Cp['hem'], z) + (Mn and 0.02 or 0) + Cp.get('over', 0.0)
         g = tube('cape', Cp['top'], lambda a: Cp['hem'], capeoff, Cp['colour'],
                  ang_ok=lambda a, z: 0.16 * math.pi < a < 0.84 * math.pi, fams=('torso', 'neck', 'thigh'), thick=0.010, wfn=capew)
         for v in g.data.vertices:   # no wider than the shoulders anywhere down its fall

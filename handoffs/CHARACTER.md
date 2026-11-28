@@ -1,5 +1,27 @@
 # CHARACTER (05) -- the lane's own handoff block (newest first)
 
+CHARACTER FIVE (character-five-01gkdyus): 11/28 (ax) LATEST -- *** SHIPPED BUILD 11/28zf THE HOUSE'S CHAMPION IN THE CURTAIN (CHARACTER 4's NEXT (2), half). ***
+TAB: VOTE (character5-the-house-champion-cape-11-28); RUN (a late hard fight against the House that carries its champion).
+Record: records/BOHEMIA_CHARACTER_FIVE_THE_HOUSE_CHAMPION_CAPE_11_28_26.md.
+WHAT: the House's champion (champion_house_0) read as one of his men (his mark, the GOLD SHOULDER MANTLE, came out a pale cream edge). Now a
+cape cut from a casino showroom's gold stage curtain hangs OVER his tabard to below the knee, the mantle kept. Loop 1 hung it under the tabard
+(only its edges showed); loop 2 fixed it at the root.
+AT THE ROOT (rule 495): the body tool's cape (tools/bohemia_character_the_thirteen_through_the_rig.py capeoff) adds Cp['over'], and the kit's dress
+(tools/bohemia_character_garments_gear.py) hands a cape garment's own 'over' into it (0 for every cape before: no other look moves). GOLD CURTAIN
+CAPE is registered in memory in tools/bohemia_character_four_the_champions.py (over 0.045); the House type and his roll line carry mantle and cape.
+His face and portrait.json are main's (the re-render matched to 1 pixel); his atlas 4.48 MB decoded, as before.
+PROOF: DEMO BUILD 25/0, THE SHEETS ARE PACKED 4/0, CHARACTER IN THE VOTE TAB 9/0, VOTE TAB 66/0, A CHAMPION READS 9/0, THE BESTIARY 10/0, THE ENEMY
+GROWS 9/0, PAGES PUBLISH 30/0 (887 MB). IN AND OUT THE IPHONE'S WAY ran for the knee (8/0, 673 of 768 MB); not re-run for the cape (same atlas size).
+NEXT (in order): (1) the keepers' champion's mark (the pelt's head over strips his men also wear): a silhouette of his own, the valley's lab-made
+beasts give it (an ancient bison's horned skull, a sabre-cat's pelt), measured beside his men first (tools/bohemia_character_four_the_champions.py
+look champion_keepers_0, the same loop as the House); (2) the powered arm into tools/bohemia_character_implants.py (a roll line) and champion_heavy_1
+re-made; (3) COMBAT FIVE's half of rule 486(d), then this lane dresses that man by a roll line; (4) the weakest look the map or his place shows
+(measure first: the twelve men of a map sheet side by side).
+A CHAMPIONS RE-MAKE: delete records/character/enemies_nine_street/<look>/made.txt first (NE.make skips a man whose stamp is committed); after the
+make put main's face/ and portrait.json back if his head did not change; then the tool's pack and tools/bohemia_run_the_sheets_packed.py.
+[bb Battle Brothers' champions wear a better helmet and armour than their band; a named man stands out before the lines meet.]
+[analog horror: the curtain still has the show's hooks along its top edge, and nobody has opened it in thirty years.]
+
 CHARACTER FIVE (character-five-01gkdyus, the coordinator's VAMILY 11/28: the implant leg, then the next weakest look; rules 482, 486, 495): 11/28 (aw) LATEST -- *** SHIPPED BUILD 11/28ze THE OLD GUARD'S POWERED KNEE (rule 486, ask row 754, CHARACTER 4's NEXT (1)). ***
 TAB: VOTE (character5-the-powered-knee-11-28); RUN (a hall's post that deals the old guard, his fights once hired). Record: records/BOHEMIA_CHARACTER_FIVE_THE_POWERED_KNEE_11_28_26.md.
 WHAT: HIRES' rare_5 (the old guard, a Guard sergeant) lost his left leg above the knee: a microprocessor knee of the C-Leg kind, salvaged: a pale socket

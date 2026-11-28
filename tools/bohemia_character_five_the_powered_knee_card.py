@@ -55,9 +55,9 @@ def git_image(path, sha=BEFORE):
     return Image.open(io.BytesIO(subprocess.check_output(['git', 'show', '%s:%s' % (sha, path)], cwd=ROOT))).convert('RGBA')
 
 
-def fight_cells(sheet, idx, wants):
+def fight_cells(sheet, idx, wants, tag=TAG):
     """cells (column name, turn) of a look's fight sheet, cut to their pixels' box, foot kept at the cell's bottom"""
-    L = idx['looks'][TAG]; w, h = L['w'], L['h']; cols = idx['cols']
+    L = idx['looks'][tag]; w, h = L['w'], L['h']; cols = idx['cols']
     out = []
     for col, turn in wants:
         x, y = cols.index(col) * w, TURNS.index(turn) * h
