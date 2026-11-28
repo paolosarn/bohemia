@@ -1,5 +1,15 @@
 # CHARACTER (05) -- the lane's own handoff block (newest first)
 
+CHARACTER FIVE (character-five-01gkdyus): 11/28 (ba) LATEST -- *** ROUND DONE: BUILD 11/28ze (the old guard's powered knee) and BUILD 11/28zf (the House's champion's curtain cape) live; the keepers' skull stopped at loop 3 (the cell); the arm moved into the implant module. A fresh CHARACTER opens on NEXT (1). ***
+NEXT (1), MEASURED FOR YOU: the weakest look on the map (records/BOHEMIA_CHARACTER_FIVE_THE_WEAKEST_LOOK_ON_THE_MAP_MEASURED_11_28_26.md, the
+picture records/target/character/the_champions/CHARACTER_FIVE_THE_MAPS_156_PEOPLE_11_28.webp): six men in a GRASS coat against rule 159
+(remnants_6, colorful_4, town_23, woman_1, remnants_7, town_28; 400 to 1,025 grass pixels each), the outfit's 10/23 colour swap the cause (the
+brigand's same fix, CHARACTER 4); four men in a PONCHO that reads as a tyre (50 px wide, median 28: anarchists_1, reds_6, town_18, trades_0).
+Root first (the outfit and the roll never deal grass; the poncho's cut), then each man through tools/bohemia_character_the_company_dressed_remake.sh.
+THEN: (2) the keepers' bison skull when COMBAT's cell has headroom (block (ay)); (3) COMBAT FIVE's half of rule 486(d).
+SETUP ON A FRESH BOX: python3.11 -m venv /tmp/v && /tmp/v/bin/pip install bpy==4.2.0 numpy pillow; BOHEMIA_BPY=/tmp/v/bin/python.
+NEVER send_later or anything that waits on a tap (461(c)); gates in the foreground with a timeout.
+
 CHARACTER FIVE (character-five-01gkdyus): 11/28 (az) LATEST -- *** CLEAN, rule 495(b): EVERY IMPLANT ON A BODY IS MADE IN ONE PLACE. Nothing in the game changed. ***
 WHAT: the powered arm's code moved from tools/bohemia_character_three_the_powered_arm.py (patched into the nine enemies' body_pieces) into
 tools/bohemia_character_implants.py (arm_pieces; ARMS powered_arm / powered_arm_right beside KNEES). A man carries an implant as his roll's
