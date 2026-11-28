@@ -4,7 +4,21 @@
 # FIXES FOUR (the chat answers to 'fixes 4', 11/27; FIXES 3 wrote HANDOFF READY at 02:13 11/27) carries this file on: same job, blocks named FIXES FOUR.
 # FIXES FIVE (the chat answers to 'fixes 5', 11/27; FIXES 4 wrote HANDOFF READY 11/27) carries this file on: same job, blocks named FIXES FIVE.
 # FIXES SIX (the chat answers to 'fixes 6', 11/28; FIXES 5 wrote HANDOFF READY 11/28) carries this file on: same job, blocks named FIXES SIX.
-FIXES SIX (session_01GKDyusWv8GAMztcUjyBUzh): 11/28 (a) LATEST -- [the new reds] IN FLIGHT, RUN's four walked. BUILD 11/28x - HIS MEN ON
+FIXES SIX (session_01GKDyusWv8GAMztcUjyBUzh): 11/28 (b) LATEST -- [the new reds] IN FLIGHT: RUN, PEOPLE and ANIMATION walked.
+BUILD 11/28za - HIS GUN IN HIS HAND, BUILT, NOT YET SEEN (BUILD 11/28x HIS MEN ON TIME is live, pages SUCCESS). Record sections 4, 5.
+REAL (ANIMATION, WHAT A MAN HOLDS 19/0): a rolled man copied his gang's gun table when he was packed; the caravans gang was packed
+again alone (its men skipped), its gun picture re-shelved, and the three caravans men held scraps of the wrong frames (450 of 450
+cells wrong, 92 off the picture). Fixed in the packer (tools/bohemia_animation_what_a_man_holds.py men_hold_their_gangs_guns, at the
+end of every pack and alone as 'pack_men'); gate P6 + planted P7. FOR ANIMATION AND COMBAT: the fight's readers following 'ref'
+would drop the copy outright (FIGHT holdLook, the roster screen, bohemia_idles.js).
+RETIRED (PEOPLE, archived lane): NO CLUMPING, WALKING COMPANION, A NAME read the walked street on the alpha, which opens on the map
+since 11/21 (rule 38(b)); post-mortem graveyard/POSTMORTEM_PEOPLE_WALK_GATES_RETIRED_11_28_26.txt; NOBODY STANDS ON ANYBODY is held
+by THE LIVING MAP (22/0). LOAD: ANY SIDE OF A TOWN IS ITS DOOR 18/0 (220 s).
+NEXT, IN THIS ORDER: ANIMATION's five slow ones not yet run (THE TOWNS ACTIVITIES, RAGDOLL HITS, RAGDOLL FALLS, THE CHOPPY FALL, THE
+FALL READS); BOSSES' newest three (4 TO 6, 7 TO 9, THE HARD PLACES); WORLD 14's last views; AUTO AT 4X's A6 under the full cap; then
+the fresh full-suite line (sharded). Never send_later or anything that waits on a tap.
+
+FIXES SIX (session_01GKDyusWv8GAMztcUjyBUzh): 11/28 (a) -- [the new reds] IN FLIGHT, RUN's four walked. BUILD 11/28x - HIS MEN ON
 TIME, BUILT, NOT YET SEEN. Record: records/BOHEMIA_FIXES_SIX_THE_LAST_OF_THE_NEW_REDS_11_28_26.md.
 REAL, WHERE IT LIVES: the shell's FIRST PLAY (__FIRST_PLAY_IS_LIGHT__) asked the map w.MODE, and the map's MODE is a let (never on its
 window), so 'the map is his first screen' never came and a game begun on the map held his men's sheets to the 45 s fallback (the bench:

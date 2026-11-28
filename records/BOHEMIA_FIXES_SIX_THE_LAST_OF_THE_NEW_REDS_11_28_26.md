@@ -41,3 +41,16 @@ themselves within seconds, not his stand-in figure for 45. TAB: RUN on the alpha
 PEOPLE's other nineteen: the eleven quick ones green alone (WEIGHTS SHAPE, WHO LIVES WHERE 27/0, THE PLAGUE 107/0, HEIRS BACKGROUNDS
 105/0, THE NAMES MIX 38/0, THE NAMES WIRED IN 66/0, ASK THE CROWD 46/0, GOOD BROS 43/0, THE KEEPERS SPEAK 53/0, THE KEEPERS 26/0, THE
 LONG INJURY 57/0); the eight slow ones not run (CAMP FOUR counted PEOPLE 3, and the three are these).
+
+## 5. ANIMATION's one (BUILD 11/28za - HIS GUN IN HIS HAND)
+
+| gate | verdict | the cause, and where it lives | after |
+|---|---|---|---|
+| WHAT A MAN HOLDS | REAL (felt, small) | P4 'every cell sits inside its sheet': person_caravans_0 guns 3, 9, 60, 72 (92 cells in all) ran past the foot of faction_caravans_guns.webp (1024 x 129). A ROLLED MAN HOLDS HIS GANG'S GUNS: tools/bohemia_animation_what_a_man_holds.py pack() copied the gang's gun table into the man's entry when HE was packed (guns_e = ref['guns']). The gang (faction_caravans) was packed again alone (pack <gang>, which skips its men; their renders need not be on the box), its gun picture re-shelved to 129 px and 450 cells, and the three caravans men kept the old 131 px, 453-cell table: ALL 450 cells pointed at the wrong place in the picture, so in a fight they held scraps of the wrong frames (records/fixes6_11_28/caravans_guns_before_after.png: top the old table, a bent scrap at the aiming fist; below, the pistol). | WHERE THE CAUSE WAS, the packer: men_hold_their_gangs_guns(index), run at the end of every pack and alone as 'pack_men' (no render needed: the table is purely the gang's), sets each man's table from his gang's as it is now; run: the three caravans men follow (the only stale ones of 30 looks). THE GATE: P6 a man's gun table is his gang's as it is now (P4 alone only sees a stale table that runs off the edge; one that fits draws the wrong scraps silently), P7 PLANTED (one cell a pixel off) caught. 19/0. The other way, the fight's readers following 'ref' themselves (slices/BOHEMIA_FIGHT.html holdLook, the roster screen, engine/bohemia_idles.js), would drop the copy outright; it is three files of three live lanes this round, so it is named for ANIMATION and COMBAT, not done here |
+
+ANIMATION's other seventeen: the nine quick ones green alone (THE SETTLEMENT PEOPLE IDLE 8/0, THE FIGHT CLIPS PLAY FROM THE TABLE 14/0,
+THE BEAST IN EIGHT 26/0, THE WOLF REDONE 31/0, THE FERAL DOG PACK pit, shepherd, cur 47/0 each, FOUR LEGS 22/0, HER BODY 9/0); THE CREW
+SCREEN SEES THE FIGHT 26/0 (150 s), THE AURA OF THE ONE YOU CONTROL 29/0, THE THING IN HIS HAND 29/0 (130 s).
+
+WHAT HE WOULD MEET (TAB: RUN on the alpha link, and the demo link; in a fight): a caravans man with a pistol holds a pistol, not a
+scrap of the wrong frame. It is a few pixels across at fight size.

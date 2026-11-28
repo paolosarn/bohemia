@@ -514,6 +514,34 @@ def preview(glb, out, clips='', facings='S,SE,E,N'):
 
 
 # ------------------------------------------------------------------------------------------------ pack (python3)
+def men_hold_their_gangs_guns(index):
+    """A ROLLED MAN HOLDS HIS GANG'S GUNS AS THEY ARE NOW (FIXES 6, 11/28, rule 495(a)(b); WHAT A MAN HOLDS P6). His entry's 'guns'
+    is his gang's table (the file, its size, its cells, its clips), never a table of his own: the skeleton, the poses and the scale
+    are one. pack() copied it when HE was packed, so a gang packed again alone (pack <gang>, which skips its men) re-shelved its gun
+    picture under men still holding the old table. MEASURED: faction_caravans_guns.webp re-shelved to 1024 x 129 and 450 cells, while
+    person_caravans_0, 1 and 2 kept a 1024 x 131 table of 453: all 450 cells pointed at the wrong place in the picture (scraps of the
+    wrong frames in their hands) and 92 ran off its foot. The table needs no render, so every pack ends by setting each man's from his
+    gang's (and 'pack_men' does only this)."""
+    out = []
+    for look, v in sorted(index['looks'].items()):
+        jp = os.path.join(ROOT, OUT, v['json'])
+        if not os.path.exists(jp): continue
+        e = json.load(open(jp)); ref = e.get('ref')
+        if not ref or ref not in index['looks']: continue
+        rp = os.path.join(ROOT, OUT, index['looks'][ref]['json'])
+        if not os.path.exists(rp): continue
+        g = json.load(open(rp)).get('guns')
+        if g and e.get('guns') != g:
+            e['guns'] = g; json.dump(e, open(jp, 'w'), separators=(',', ':')); out.append(look)
+    if out: print('HIS GANG\'S GUNS, AS THEY ARE NOW:', ' '.join(out), flush=True)
+    return out
+
+
+def pack_men():
+    ip = os.path.join(ROOT, OUT, 'rig_hold.json')
+    return men_hold_their_gangs_guns(json.load(open(ip)))
+
+
 def pack(only=None):
     import numpy as np
     from PIL import Image
@@ -631,6 +659,7 @@ def pack(only=None):
         json.dump(entry, open(os.path.join(ROOT, OUT, look + '.json'), 'w'), separators=(',', ':'))
         index['looks'][look] = dict(json=look + '.json')
         print('PACKED', look, body.size, os.path.getsize(os.path.join(ROOT, OUT, look + '.webp')), 'guns', gim.size if gim else 'his gang\'s (%s)' % fl['ref'], flush=True)
+    men_hold_their_gangs_guns(index)   # a gang packed alone leaves its men's tables behind: they follow it here, renders or none
     json.dump(index, open(ip, 'w'), separators=(',', ':'))
     print('INDEX', ip, len(index['looks']), 'looks')
 
@@ -651,4 +680,5 @@ if __name__ == '__main__':
             subprocess.call([sys.executable, os.path.abspath(__file__), 'person_one' if t.startswith('person_') else 'fight_one', t], cwd=ROOT)
     elif cmd == 'preview': preview(*a)
     elif cmd == 'pack': pack(a or None)
-    else: sys.exit('pose <in> <out> | fight [LOOK|ALL] [workers] | preview <glb> <png> [clips] [facings] | pack [LOOK ...]')
+    elif cmd == 'pack_men': pack_men()
+    else: sys.exit('pose <in> <out> | fight [LOOK|ALL] [workers] | preview <glb> <png> [clips] [facings] | pack [LOOK ...] | pack_men')

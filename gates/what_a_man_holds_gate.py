@@ -124,6 +124,21 @@ ok('P2 every man has every key of every clip in all eight facings', not miss, mi
 ok('P3 his gun is on every key its clip holds one, all eight facings (hidden by his body only where it says so)', not gmiss, gmiss[:4])
 ok('P4 every cell sits inside its sheet', not outside, outside[:4])
 ok('P5 every held picture wears his own fight sheet\'s colours, not one more', not pal, pal[:4])
+# P6 (FIXES 6, 11/28, rule 495(b)): a rolled man holds HIS GANG'S guns, so his gun table IS his gang's as it is now. A gang packed
+# again alone re-shelved its picture under men still holding the old table; P4 catches it only when a cell runs off the picture's
+# edge, and a stale table that fits draws scraps of the wrong frames in his hands (measured: the three caravans men, 450 of 450
+# cells wrong, 92 off the foot). tools/bohemia_animation_what_a_man_holds.py ends every pack by setting them (pack_men alone).
+def stale_tables(E):
+    return [k for k, e in sorted(E.items()) if e.get('ref') and (e['ref'] not in E or e.get('guns') != E[e['ref']].get('guns'))]
+st = stale_tables(E)
+ok('P6 a rolled man holds his gang\'s gun table as it is now (the same picture, the same cells and clips)', not st, st[:4])
+men = [k for k, e in sorted(E.items()) if e.get('ref') and e['ref'] in E]
+if men:
+    import copy
+    Em = dict(E); em = copy.deepcopy(E[men[0]]); c0 = em['guns']['cells'][0]; em['guns']['cells'][0] = [c0[0] + 1] + list(c0[1:]); Em[men[0]] = em
+    ok('P7 MUTATION: one man\'s gun table a shelf old (one cell moved a pixel) is caught', men[0] in stale_tables(Em), men[0])
+else:
+    ok('P7 MUTATION: one man\'s gun table a shelf old is caught', False, 'no rolled man packed to plant it on')
 
 
 def cell(e, n, k, f, part='sheet', gun=None):
