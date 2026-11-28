@@ -58,8 +58,10 @@ PYLON = (172, 170, 164)                                   # a bare tube, matte, 
 CLAMP = (30, 30, 32)                                      # the tube adapters' clamps
 PACK, PACK_DK = (192, 106, 42), (120, 66, 30)            # the outside battery in faded safety orange (the arm's: one warm spot)
 LEAD = (24, 24, 24)
+CARBON, CARBON_LT = (34, 34, 37), (66, 66, 70)          # the powered arm's matte carbon socket, its trim
+GUNMETAL, JOINT = (84, 86, 88), (42, 42, 44)             # the arm's hand shell, its knuckles and finger joints
 SOCK = (22, 21, 20)                                       # the rubber sock that closes the boot's collar round the pylon
-if os.environ.get('BOHEMIA_KNEE_PLANT'): PACK = (0, 255, 0)   # a planted test colour: where the pack lands in each turn
+if os.environ.get('BOHEMIA_KNEE_PLANT') or os.environ.get('BOHEMIA_PARM_PLANT'): PACK = (0, 255, 0)   # a planted test colour: where a pack lands in each turn
 
 # ---- THE HEIGHTS (the body's own units; tools/bohemia_character_garments_legs.py: hip 0.66, knee joint 0.352, ankle 0.09) ---------
 Z_TRIM = 0.478      # the trouser leg's ragged cut, a hand over the knee (loop 2: higher, so the socket shows as a band)
@@ -69,6 +71,7 @@ Z_HOUSING_END = 0.245  # the housing's foot; the pylon from there into the boot
 Z_PYLON_TOP = 0.262
 
 KNEES = {'powered_knee': 1, 'powered_knee_right': -1}   # +1 his left leg (+x, the 'L' bones), -1 his right
+ARMS = {'powered_arm': 1, 'powered_arm_right': -1}     # +1 his left forearm (his gun hand his own), -1 his right (CHARACTER 4: the heavies' champion)
 
 
 def sstep(a, b, t):
@@ -78,12 +81,13 @@ def sstep(a, b, t):
 
 def dress(L, implants):
     """the implants on a look (in memory): run LAST, after every other piece the look's extra() makes"""
-    names = [n for n in (implants or []) if n in KNEES]
-    unknown = [n for n in (implants or []) if n not in KNEES]
-    assert not unknown, 'no body piece for implant(s) %s here (the powered arm rides its own tool still)' % unknown
+    names = [n for n in (implants or []) if n in KNEES or n in ARMS]
+    unknown = [n for n in (implants or []) if n not in names]
+    assert not unknown, 'no body piece for implant(s) %s' % unknown
     if not names: return L
     old = L.get('extra')
-    L['extra'] = lambda X, old=old, names=names: ((old(X) or []) if old else []) + sum((knee_pieces(X, KNEES[n]) for n in names), [])
+    one = lambda X, n: knee_pieces(X, KNEES[n]) if n in KNEES else arm_pieces(X, ARMS[n])
+    L['extra'] = lambda X, old=old, names=names: ((old(X) or []) if old else []) + sum((one(X, n) for n in names), [])
     L['implants'] = list(names)
     return L
 
@@ -279,6 +283,89 @@ def knee_pieces(X, side=1):
     print('IMPLANT powered knee (%s leg): hip %.3f knee %.3f ankle %.3f, boot top %.3f; %d of his own leg drawn in, %d garment faces cut'
           % (s, HIP.z, KNEE.z, ANKLE.z, top_, taken, cut_faces), flush=True)
     return made
+
+
+def arm_pieces(X, side=1):
+    """THE POWERED ARM (CHARACTER 3, 11/27, records/BOHEMIA_CHARACTER_THREE_THE_POWERED_ARM_11_27_26.md; moved here by CHARACTER 5, 11/28,
+    from tools/bohemia_character_three_the_powered_arm.py, where it was patched into the nine enemies' body_pieces): a myoelectric hand
+    in a carbon socket below the elbow, salvaged: the socket taped where it did not fit, a gunmetal hand, an outside battery taped on.
+    Side 1 his left forearm (+x, garments_base arm_s and arm_ring), -1 his right."""
+    import bohemia_character_garments_base as BASE
+    K_ = BASE.kit(X)
+    V, M, cloth, band, arm_ring, arm_s, new_obj, finish = (K_[n] for n in ('V', 'M', 'cloth', 'band', 'arm_ring', 'arm_s', 'new_obj', 'finish'))
+    EL, WR = K_['EL'], K_['WR']
+    bmesh, mat, bpy = X['bmesh'], X['mat'], K_['bpy']
+    ring_i = 0 if side == 1 else 1
+    made = []
+
+    def paint(o, rules):
+        idx = []
+        for k, (col, _) in enumerate(rules):
+            o.data.materials.append(mat('%s_m%d' % (o.name, k), col)); idx.append(len(o.data.materials) - 1)
+        for f in o.data.polygons:
+            c = M @ f.center
+            for k, (_, test) in enumerate(rules):
+                if test(c, f): f.material_index = idx[k]; break
+        return o
+
+    def at(s):   # the left arm's axis point at arm parameter s (1 the elbow, 2 the wrist), mirrored to this side
+        a, b = EL, WR; p = a.lerp(b, max(0.0, min(1.5, s - 1.0)))
+        return V((p.x * side, p.y, p.z))
+
+    # the SOCKET: a rigid shell on the forearm, under the elbow to the wrist
+    keep = lambda fm, c: fm == 'fore' and c.x * side > 0 and 1.07 < arm_s(fm, c) < 1.97
+    sock = cloth('parm_socket', keep, lambda p: 0.016, CARBON, rim=0.007, fams=('fore',))
+    if sock is not None:
+        paint(sock, [(CARBON_LT, lambda c, f: arm_s('fore', c) < 1.12)])
+        made.append(sock)
+    # the TAPE where it was refitted: at the trim and round the middle
+    for i, (s_, w) in enumerate(((1.13, 0.034), (1.55, 0.026))):
+        made.append(band('parm_tape_%d' % i, [arm_ring(s_, 0.020)[ring_i]], w, 0.007, TAPE if i == 0 else TAPE_DK))
+    # the HAND: his own hand's shape 5 mm out, gunmetal, the joints darker
+    ax = (at(2.0) - at(1.0)).normalized()
+    for h in X['hands']:
+        g = X['hand_mesh'](*h)
+        xs = [(M @ v.co).x for v in g.data.vertices]
+        if not xs or (sum(xs) / len(xs)) * side <= 0:
+            bpy.data.objects.remove(g, do_unlink=True); continue
+        g.name = 'parm_hand'
+        for v in g.data.vertices: v.co = v.co + v.normal * 0.008   # loop 3: at 5 mm his own knuckles came through the shell
+        finish(g, GUNMETAL, 'parm_hand', 0, 0)
+        wr = at(2.0)
+        def joint(c, f, wr=wr):
+            d = (c - wr).dot(ax)                                    # along the hand from the wrist: the knuckles and two finger joints
+            return any(abs(d - k) < 0.007 for k in (0.088, 0.118, 0.142))
+        paint(g, [(JOINT, joint)])
+        made.append(g)
+    # the BATTERY: an outside pack on the socket's outer side near the elbow, black tape across it, its lead into the rim
+    # loop 1 (looking, powered_arm_0 x8): 2.4 x 5.6 x 6.6 cm sat inside the socket's own surface and drew nothing; the render is
+    # 57 px a metre (1.75 cm a pixel), so the pack is 9 cm long, 5.5 cm wide and 3.4 cm proud, on the front of his forearm's
+    # outer side, where the front three turns see it
+    # loop 3 (a flat render of the posed arm): placed off the ring's widest point it sat inside the socket; now off the forearm's
+    # own surface under a point 12 cm out to the front and side, along that surface's normal, past the socket and the tape
+    c0 = at(1.36); want = V((side * 0.72, -0.70, 0.0)).normalized()
+    loc, nrm = K_['surf'](c0 + want * 0.12)
+    out = (nrm - ax * nrm.dot(ax)).normalized()
+    pc = loc + out * (0.016 + 0.008 + 0.017)
+    r_out = (loc - c0).dot(out)
+    up = ax; across = up.cross(out).normalized()
+    bm = bmesh.new(); r = bmesh.ops.create_cube(bm, size=2.0)
+    for v in r['verts']:
+        x, y, z = v.co; v.co = pc + out * (x * 0.017) + across * (y * 0.0275) + up * (z * 0.045)
+    # loop 2 (a planted green, 0 pixels in eight turns): its four sides' centres sat on the tape's line, so the whole box took the
+    # tape's black; cut finer, the tape is a stripe
+    bmesh.ops.subdivide_edges(bm, edges=bm.edges[:], cuts=5, use_grid_fill=True)
+    pack = finish(new_obj(bm, 'parm_pack'), PACK, 'parm_pack', 1, 0)
+    paint(pack, [(LEAD, lambda c, f: abs((c - pc).dot(up)) < 0.008), (PACK_DK, lambda c, f: (c - pc).dot(out) < -0.012)])
+    made.append(pack)
+    p0 = pc + up * 0.045; p1 = at(1.10) + out * (r_out + 0.022); mid = (p0 + p1) * 0.5 + out * 0.018
+    bm = bmesh.new()
+    for a, b in ((p0, mid), (mid, p1)):
+        d = b - a; q = d.normalized().to_track_quat('Z', 'Y')
+        res = bmesh.ops.create_cone(bm, cap_ends=True, cap_tris=False, segments=8, radius1=0.0045, radius2=0.0045, depth=d.length)
+        for v in res['verts']: v.co = (a + b) * 0.5 + q @ v.co
+    made.append(finish(new_obj(bm, 'parm_lead'), LEAD, 'parm_lead', 0, 0))
+    return [m for m in made if m is not None]
 
 
 def worn():

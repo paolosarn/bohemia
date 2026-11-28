@@ -43,8 +43,7 @@ four or five, never a shelf. His low OLIVE BOOTS (shaft 0.16) leave the pole in 
   out so the socket never comes through.
 - THE DOOR: the barber's build (tools/bohemia_character_the_barber_on_the_skull.py), which every person goes through (the nine
   enemies, the champions, the rare men, RUN TWO's people), dresses a person's roll line 'implants' last. Nobody patches another's
-  module for it. (The powered arm still rides CHARACTER 3's tool, patched into the nine enemies' body_pieces; moving it into this
-  module is named below, not done: it is on champion_heavy_1 in the game and a move re-makes him.)
+  module for it. (The powered arm moved here the same round: section 8.1.)
 - THE DATA: HIRES' design row rare_5 carries implants=['powered_knee'] and resolve() writes it into the roll
   (records/hires/BOHEMIA_HIRES_THE_RARE_ROLL.json; the other thirteen rows re-roll byte for byte, measured).
 
@@ -68,7 +67,11 @@ close, a plain render of the same model; before and now in every turn at twice t
 one). tools/bohemia_character_five_the_powered_knee_card.py close|card.
 
 ## 8. NEXT (named)
-1. The powered arm into this module (dress by the roll's 'implants': ['powered_arm'], the same door), and champion_heavy_1 re-made.
+1. DONE 11/28 (CHARACTER 5, the commit after BUILD 11/28zf): the powered arm's code moved into tools/bohemia_character_implants.py
+   (arm_pieces, ARMS: powered_arm, powered_arm_right); its tool keeps its look and card steps; champion_heavy_1's and the two test
+   men's roll lines carry it as 'implants' (the nine enemies' roll_more copies a type's implants line). PROVED: champion_heavy_1 rebuilt
+   with the same pieces at the same vertex counts, his eight stills within 121 of ~20,700 pixels of the game's (render noise between
+   the two passes): his sheets in the game stand as they are.
 2. COMBAT FIVE's half of (d): a man of HIS company who lost a leg comes back on one (the injury rule and the price; then this lane
    dresses that man's look, the same module, a roll line).
 3. The eye and the ear stay the face's detail (portrait size), never the fight's.

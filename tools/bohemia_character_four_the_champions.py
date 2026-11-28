@@ -52,7 +52,7 @@ import json, os, re, shutil, subprocess, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
 import bohemia_character_the_nine_enemies as NE   # noqa: E402
-import bohemia_character_three_the_powered_arm as PA   # noqa: E402,F401  (its arm through the pieces' door; it sets NE.ROLL, ours is set below)
+# (the powered arm on champion_heavy_1 is his roll's 'implants' line, tools/bohemia_character_implants.py, since 11/28)
 
 ROLL = os.path.join(ROOT, 'records/character/BOHEMIA_THE_CHAMPIONS_ROLL.json')
 OUT = os.path.join(ROOT, 'records/target/character/the_champions')
@@ -113,7 +113,7 @@ TYPES = {
         hats=['WELDER DOWN', 'WELDER DOWN'], eyewear=[None, None],
         # the second wears the POWERED ARM (rule 486, CHARACTER 3's piece) on his right forearm, his left under the crash bar: a black
         # market part on a man rich and feared enough to own one (486(e): a status), and a part that can be taken off him (486(b))
-        pieces=[['exo', 'crashbar'], ['exo', 'crashbar', 'powered_arm_right']], outfit=False, cuts=['TEMPLE TAPER', 'HOME CLIPPERS', 'DRY TAPER', 'DEEP TAPER']),
+        pieces=[['exo', 'crashbar'], ['exo', 'crashbar']], implants=[None, ['powered_arm_right']], outfit=False, cuts=['TEMPLE TAPER', 'HOME CLIPPERS', 'DRY TAPER', 'DEEP TAPER']),
 }
 # ---- 11/28: THE OTHER EIGHT FACTIONS' CHAMPIONS (BESTIARY 4's roll makes a champion of any man of a human band; one man a faction:
 # a band carries one champion, so his pool of one is never two of him). Each is his band's own signature piece with plate a tier

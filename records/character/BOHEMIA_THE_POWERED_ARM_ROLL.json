@@ -30,15 +30,16 @@
   ],
   "type": "Powered Arm",
   "top": "BONE TANK",
-  "pieces": [
-   "powered_arm"
-  ],
+  "pieces": [],
   "dials": {
    "height": 0.25,
    "belly": 0.0,
    "shoulders": 0.45,
    "hips": 0.0
-  }
+  },
+  "implants": [
+   "powered_arm"
+  ]
  },
  {
   "id": "powered_arm_1",
@@ -70,14 +71,15 @@
   "top": "STORM GREY TEE",
   "coat": "TACTICAL VEST",
   "hat": "HAT CHARCOAL WATCH CAP",
-  "pieces": [
-   "powered_arm"
-  ],
+  "pieces": [],
   "dials": {
    "height": 0.05,
    "belly": 0.25,
    "shoulders": 0.55,
    "hips": 0.1
-  }
+  },
+  "implants": [
+   "powered_arm"
+  ]
  }
 ]

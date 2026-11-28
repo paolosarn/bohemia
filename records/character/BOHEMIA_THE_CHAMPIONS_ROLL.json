@@ -260,15 +260,17 @@
   "hat": "WELDER DOWN",
   "pieces": [
    "exo",
-   "crashbar",
-   "powered_arm_right"
+   "crashbar"
   ],
   "dials": {
    "height": 0.55,
    "belly": 1.0,
    "shoulders": 1.0,
    "hips": 0.4
-  }
+  },
+  "implants": [
+   "powered_arm_right"
+  ]
  },
  {
   "id": "champion_house_0",

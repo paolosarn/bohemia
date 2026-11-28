@@ -21,8 +21,8 @@ THE PIECES (his LEFT forearm, so his gun hand is his own; every piece weighted t
                  from it into the socket's rim: the one warm spot of colour, so the arm reads at the fight's size
 
 THE METHOD, REUSE FIRST: the nine enemies' pipe (tools/bohemia_character_the_nine_enemies.py: the barber's roll, the body build, its
-garments, RUN TWO's render on DIRECTION's master rig), imported and never edited: a type added in memory, a roll of its own, and
-this piece added beside its pieces.
+garments, RUN TWO's render on DIRECTION's master rig): a type added in memory and a roll of its own; the arm is the roll's 'implants'
+line, made in tools/bohemia_character_implants.py (moved there 11/28 from a patch on the nine enemies' body_pieces).
 
     python3 tools/bohemia_character_three_the_powered_arm.py roll
     BOHEMIA_BPY=/tmp/v/bin/python python3 tools/bohemia_character_three_the_powered_arm.py look [pid ...]   (the model, then eight stills)
@@ -39,13 +39,8 @@ ROLL = os.path.join(ROOT, 'records/character/BOHEMIA_THE_POWERED_ARM_ROLL.json')
 OUT = os.path.join(ROOT, 'records/target/character/the_powered_arm')
 T_NAME = 'Powered Arm'
 
-# ---- THE COLOURS AT THE SOURCE (the rig's source pass lays the grime and the light) -------------------------------------
-CARBON, CARBON_LT = (34, 34, 37), (66, 66, 70)          # matte carbon fibre, its trim
-TAPE, TAPE_DK = (156, 156, 148), (112, 112, 106)         # duct tape, its edge
-GUNMETAL, JOINT = (84, 86, 88), (42, 42, 44)             # the hand's shell, its knuckles and finger joints
-PACK, PACK_DK = (192, 106, 42), (120, 66, 30)            # an outside battery pack in faded safety orange (loop 4: a value up, it read brown at the fight's size)
-LEAD = (24, 24, 24)
-if os.environ.get('BOHEMIA_PARM_PLANT'): PACK = (0, 255, 0)   # a planted test colour: where the pack lands in each turn
+# THE ARM ITSELF (its colours and arm_pieces) lives in tools/bohemia_character_implants.py since 11/28 (CHARACTER 5, rule 495(b):
+# one thing, one place): a man carries it as his roll's 'implants' line and the barber's build dresses it last.
 
 NE.TYPES[T_NAME] = dict(
     row='powered_arm', faction='none', stand_in='Remnants', cell='faction_remnants', count=2,
@@ -57,7 +52,7 @@ NE.TYPES[T_NAME] = dict(
     feet=['TALL MOTO BOOTS', 'FIELD BOOTS'],
     kit=[['LEATHER BELT'], ['LEATHER BELT']],
     hats=[None, 'HAT CHARCOAL WATCH CAP'], eyewear=[None, None],
-    pieces=[['powered_arm']] * 2, cuts=['TEMPLE TAPER', 'DRY TAPER', 'DEEP TAPER', 'RAZOR SKULL'],
+    pieces=[[]] * 2, implants=[['powered_arm']] * 2, cuts=['TEMPLE TAPER', 'DRY TAPER', 'DEEP TAPER', 'RAZOR SKULL'],
     outfit=False)   # loop 1 (looking, powered_arm_0 x3): the outfit step gave the tank a long-sleeved jacket over the socket
 if T_NAME not in NE.ORDER: NE.ORDER.append(T_NAME)
 NE.POOL[T_NAME] = 'powered_arm'
@@ -142,24 +137,6 @@ def arm_pieces(X, spec, side=1):
         for v in res['verts']: v.co = (a + b) * 0.5 + q @ v.co
     made.append(finish(new_obj(bm, 'parm_lead'), LEAD, 'parm_lead', 0, 0))
     return [m for m in made if m is not None]
-
-
-_ORIG = NE.body_pieces
-
-
-ARMS = {'powered_arm': 1, 'powered_arm_right': -1}   # CHARACTER 4, 11/27: the right forearm too (the heavies' champion carries his crash bar on the left)
-
-
-def body_pieces(names, X, spec):
-    names = list(names or [])
-    mine = [n for n in names if n in ARMS]
-    rest = [n for n in names if n not in ARMS]
-    out = _ORIG(rest, X, spec) if rest else []
-    for n in mine: out += arm_pieces(X, spec, side=ARMS[n])
-    return out
-
-
-NE.body_pieces = body_pieces
 
 
 def roll():

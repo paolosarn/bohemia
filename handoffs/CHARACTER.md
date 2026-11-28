@@ -1,5 +1,16 @@
 # CHARACTER (05) -- the lane's own handoff block (newest first)
 
+CHARACTER FIVE (character-five-01gkdyus): 11/28 (az) LATEST -- *** CLEAN, rule 495(b): EVERY IMPLANT ON A BODY IS MADE IN ONE PLACE. Nothing in the game changed. ***
+WHAT: the powered arm's code moved from tools/bohemia_character_three_the_powered_arm.py (patched into the nine enemies' body_pieces) into
+tools/bohemia_character_implants.py (arm_pieces; ARMS powered_arm / powered_arm_right beside KNEES). A man carries an implant as his roll's
+'implants' line; the barber's build dresses it last. champion_heavy_1 and CHARACTER 3's two test men carry it so; the nine enemies' roll_more
+copies a type's implants line; the champions tool no longer imports the arm tool. PROVED: champion_heavy_1 rebuilt with the same pieces at the
+same vertex counts, his stills within 121 of ~20,700 px of the game's (noise between the passes): his sheets stand. Gates: ONE SKIN ONE PERSON
+15/0, THE ROLL CALL 8/0, THE CONE HAT IS DEAD 4/0. Record: records/BOHEMIA_CHARACTER_FIVE_THE_POWERED_KNEE_11_28_26.md s8.1.
+NEXT (in order): (1) the weakest look the map or his place shows (measure first: the twelve men of a map sheet side by side, the enemy pools
+at 1:1; check every sheet made for cells touching the cell's edge); (2) the keepers' bison skull when COMBAT's cell has headroom (block (ay));
+(3) COMBAT FIVE's half of rule 486(d): a man of his company who lost a limb comes back on one (then a roll line here dresses him).
+
 CHARACTER FIVE (character-five-01gkdyus): 11/28 (ay) LATEST -- *** THE KEEPERS' CHAMPION: BUILT, MEASURED, NOT SHIPPED (STOP PRODUCING's tell, three loops). Nothing in the game changed. ***
 WHAT: a lab-made ancient bison's skull as his helm (tools/bohemia_character_the_nine_enemies.py head_pieces 'BISON SKULL', in NEW_HATS, worn by
 nobody). It reads in his stills (horns out past his shoulders, where his men wear the coyote's head), but the fight's cell (110 px over the foot)
