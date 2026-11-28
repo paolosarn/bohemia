@@ -90,5 +90,18 @@ No crash and no reload over twenty fights each way; the heap flat (111 -> 113 an
 - CHARACTER 2, WORLD 13 (ask row 769 stands): the map's people and idle sheets, 236 to 253 MB of bitmaps all session, the biggest fixed
   block of the budget (idle sheets 2048 x 1502 for people the map draws a few dozen pixels tall).
 
+## ROW 770, THE SAME ROUND: HIS FIRST MAP TAP WAS NEVER DROPPED (THE MAP ANSWERS AFTER BEGIN, M1 red about 6 runs in 10)
+Probed his first tap the gate's way (the checkers' valley, the demo at 4x, every pointer event on the map's frame and the top page):
+every tap was taken (pointerdown, up and click on the map's canvas, the party set out). But it landed 25 px off its cell: the gate
+aimed it before BEGIN lit, and the glass is re-laid at BEGIN (a 49 px bar comes in at the top: the map's canvas 830 -> 781 px tall, its
+top 14 -> 63, the land 25 px lower on the screen). On open ground the party went to another cell; on a roof or water nothing, and M1
+read 'never'. The gate is re-aimed at the truth (rule 495(a)): the cell is picked as before and put on the glass the moment the finger
+lands, and M1 also checks it is open ground. 12/0, 12/0, 12/0 (M2 321 to 595 ms, M11 433 to 783 ms). The jump itself is filed: ask row
+801 (UI FIVE, RUN): lay the glass at its playing size before the door lifts. The alpha's block-a-time wake (PLUMBER 8's 11/26zr, taken
+back for 770) can go back in (ask row 724).
+(A stranger's new game is different: there the first tap after BEGIN lands on the squad's tape (#squadup, rule 236(a)) and skips it, as
+it should, and the game starts in a town.)
+
 ## NEXT (this lane)
-770 (his first map tap sometimes not taken); the frame walk's biggest red; P3 when 800 lands; C5 to 256 once the boardDay lever lands.
+The night fight's room (UI.boardDay with CAMP FOUR), then C5 to 256; the alpha's block-a-time wake back in (724); the frame walk's
+biggest red; P3 when 800 lands.

@@ -17,7 +17,7 @@
    his party is on the road; the late load sends nothing the map already asked for and got.
 
    LEGS, the demo at 4x served like Pages, the honest stopwatch (NEW GAME, BEGIN the moment it lights, one tap on
-   open ground a second later):
+   open ground a second later, aimed at the glass as it is then: the glass is re-laid at BEGIN, ask row 770):
      M1 *** HIS FIRST TAP MOVES THE PARTY *** the tap is taken and the party crosses its first block (the time from the
         link is printed: the row's own number)
      M2 *** NOTHING FREEZES OVER 2.5 s IN THE 20 s AFTER BEGIN *** (was 3.9 to 5.7 s)
@@ -81,7 +81,11 @@ const bakesDone = () => !!(window.__OLD_2D_SKIPPED || (window.CROWD_HOLD && type
         await fr.evaluate(() => { window.__FGAPS = []; let last = 0;
           const tick = (t) => { if (last) window.__FGAPS.push([Math.round(window.parent.performance.now() - (performance.now() - t)), Math.round(t - last)]); last = t; requestAnimationFrame(tick); };
           requestAnimationFrame(tick); });
-        /* aimed before BEGIN lights, the way a finger is: three blocks east of the party, open ground */
+        /* ASK ROW 770 (PLUMBER 10, 11/28): this tap was aimed here, before BEGIN lit, 'the way a finger is'. But the glass is re-laid at
+           BEGIN (a 49 px bar comes in at the top: the map's canvas 830 -> 781 px tall, the land 25 px lower on the screen), so a tap
+           aimed before it landed 25 px off its cell: on open ground the party went elsewhere, on a roof or water nothing (M1 'never',
+           about 6 runs in 10). A finger aims at the glass it sees: the cell is picked here (three blocks east of the party, open
+           ground) and put on the screen at the moment of the tap (aimAt below) */
         const tgt = await fr.evaluate(() => { const r = document.getElementById('cv').getBoundingClientRect(); const q = __CITY.isoAt(city.x + 3, city.y);
           window.__X0 = { x: city.x, y: city.y };
           (function w() { const t = window.parent.performance.now();
@@ -96,7 +100,11 @@ const bakesDone = () => !!(window.__OLD_2D_SKIPPED || (window.CROWD_HOLD && type
         R.lit = await now(page);
         R.begin = await now(page); await page.touchscreen.tap(b.x, b.y);
         await page.waitForTimeout(1000);
-        R.tap = await now(page); await page.touchscreen.tap(fb.x + tgt.x, fb.y + tgt.y);
+        /* the same cell, where the glass shows it now (the frame's own box and the map's own measure, read the moment before the tap) */
+        const fb2 = await (await fr.frameElement()).boundingBox();
+        const aimAt = await fr.evaluate(() => { const r = document.getElementById('cv').getBoundingClientRect(); const q = __CITY.isoAt(__X0.x + 3, __X0.y); return { x: r.left + q.sx, y: r.top + q.sy + TH / 2, open: typeof cityWalkable !== 'function' || !!cityWalkable(__X0.x + 3, __X0.y) }; });
+        R.aimMoved = Math.round(Math.hypot(fb2.x + aimAt.x - fb.x - tgt.x, fb2.y + aimAt.y - fb.y - tgt.y)); R.aimOpen = aimAt.open;
+        R.tap = await now(page); await page.touchscreen.tap(fb2.x + aimAt.x, fb2.y + aimAt.y);
         /* M3: what was still to bake when he set out (so the trip had something to hold back) */
         R.one0 = await fr.evaluate(() => window.ONE_RENDER ? ONE_RENDER.skipped : null);
         R.pending = await page.evaluate(() => ({ breath: CAST_BREATH.queue.length, crowd: !(CREST && CREST.done), walk: !(CWALK && CWALK.done) }));
@@ -111,7 +119,7 @@ const bakesDone = () => !!(window.__OLD_2D_SKIPPED || (window.CROWD_HOLD && type
     const page = d.page, fr = d.fr;
     const F = await fr.evaluate(() => ({ took: window.__TOOK, moved: window.__MOVED }));
     const sec = x => x ? (x / 1000).toFixed(1) + ' s' : 'never';
-    ok('*** M1 HIS FIRST TAP MOVES THE PARTY *** (from the link: BEGIN lit ' + sec(R.lit) + ', tapped ' + sec(R.begin) + '; the map tapped ' + sec(R.tap) + ', the tap taken ' + sec(F.took) + ', HIS FIRST BLOCK CROSSED ' + sec(F.moved) + ', at 4x)', !!F.moved && F.moved > R.tap);
+    ok('*** M1 HIS FIRST TAP MOVES THE PARTY *** (from the link: BEGIN lit ' + sec(R.lit) + ', tapped ' + sec(R.begin) + '; the map tapped ' + sec(R.tap) + ' on open ground ' + (R.aimOpen ? 'yes' : 'NO') + ' (the cell ' + R.aimMoved + ' px from where it stood before BEGIN: the glass re-laid at BEGIN), the tap taken ' + sec(F.took) + ', HIS FIRST BLOCK CROSSED ' + sec(F.moved) + ', at 4x)', !!F.moved && F.moved > R.tap && !!R.aimOpen);
     const left = R.begin + SECS * 1000 - await now(page); if (left > 0) await page.waitForTimeout(left + 300);
     const LT = (await page.evaluate(() => window.__LT)).filter(x => x[0] >= R.begin && x[0] < R.begin + SECS * 1000);
     const mx = LT.reduce((m, x) => Math.max(m, x[1]), 0), busy = LT.reduce((m, x) => m + x[1], 0);

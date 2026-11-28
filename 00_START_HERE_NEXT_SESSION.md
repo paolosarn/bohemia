@@ -3,7 +3,8 @@ A night fight went over an iPhone's canvas allowance (288 of 256 MB) and camp to
 board beside it, and close in both were made again on every redraw while the camera moved. Now strips through two small kept canvases, the same
 pixels, quicker: a night fight 248 to 253, camp 184 to 194, twenty fights each way inside 768 MB (C4 pulled down to it). New gate CAMP AND HIS
 PLACE THE IPHONE'S WAY 7/0 both ways. Filed 799 (HOME BASE 6, UI FIVE: the hidden settlement screen's leftovers) and 800 (COMBAT SIX, MOTION: the
-way home keeps no pictures). records/BOHEMIA_PLUMBER_TEN_THE_IPHONE_BUDGET_AGAIN_11_28_26.md
+way home keeps no pictures). ROW 770: his first map tap was never dropped; the check aimed it before BEGIN, and the map jumps 25 px at BEGIN
+(filed 801, UI FIVE and RUN); re-aimed, THE MAP ANSWERS AFTER BEGIN 12/0 three runs in a row. records/BOHEMIA_PLUMBER_TEN_THE_IPHONE_BUDGET_AGAIN_11_28_26.md
 
 PLUMBER 9 (plumber-nine-01gkdyuv): 11/28 -- ROUND 2, ask row 782 IN FLIGHT (rule 495(b)(c), the road's R1). Its block is handoffs/PLUMBER_NINE.md.
 Three pasted modules now load from their own files in the city world (the ladder walk, the black box, the wildlife packs), each proved the same game

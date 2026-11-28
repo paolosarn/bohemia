@@ -1,7 +1,7 @@
 # PLUMBER (the permanent pipe fixer) -- written only by PLUMBER, newest first; older blocks in handoffs/PLUMBER_ARCHIVE.md
 
-PLUMBER 10 (chat 18) 11/28, BUILD 11/28zi THE NIGHT IS LAID IN STRIPS (rule 484(a), the routine 'the whole budget again' from PLUMBER 8's
-HANDOFF READY items 1 and 2; ask row 798). records/BOHEMIA_PLUMBER_TEN_THE_IPHONE_BUDGET_AGAIN_11_28_26.md.
+PLUMBER 10 (chat 18) 11/28, BUILD 11/28zi THE NIGHT IS LAID IN STRIPS, then ROW 770 (rule 484(a), the routine 'the whole budget again' from
+PLUMBER 8's HANDOFF READY items 1 to 3; ask rows 798, 770). records/BOHEMIA_PLUMBER_TEN_THE_IPHONE_BUDGET_AGAIN_11_28_26.md.
   THE COUNT IN ONE PLACE (rule 495(b)): tools/bohemia_iphone_count.js (REG, SAMPLE, WHO, sampler with WHO at each phase's most, the budget
   256 / 768). IN AND OUT, TWENTY FIGHTS and the new CAMP AND HIS PLACE require it; never paste it again.
   RE-MEASURED ON MAIN: a fight by day 220 / 667 (canvases / all, MB); A NIGHT FIGHT 288 / 731, OVER (no gate had walked one); CAMP 274 to
@@ -27,11 +27,16 @@ HANDOFF READY items 1 and 2; ask row 798). records/BOHEMIA_PLUMBER_TEN_THE_IPHON
   PRE-PUSH (the files changed): THE NIGHT KEEPS ITS COLOUR 6/0, EVERY ENEMY READS AT NIGHT 4/0, THE CAMP LOADS IN ONE GO 6/0 (one run
   read 9.7 s against 9 s, the next 7.8 s), THE CAMP COMES ALIVE 7/0, HIS PLACE SHARP AND WALKING 13/0, THE WHOLE LOOP PLAYS 11/0, THE PATCH
   LAYERS 11/0 (fight hook lines down one, tightened), DEMO CURRENT 16/0, DEMO BUILD 25/0, PAGES PUBLISH 30/0 (884 of 900 MB), COLD BOOT 11/0.
+  ROW 770, THE SAME ROUND (a second commit): NOT A DROPPED TAP. THE MAP ANSWERS AFTER BEGIN aimed his tap before BEGIN lit, and the glass
+  is re-laid at BEGIN (a 49 px bar comes in: the map's canvas 830 -> 781 px, the land 25 px lower), so the tap landed 25 px off its cell
+  (a roof or water: 'never'). Every tap was taken (pointer events on the map's canvas, probed). Re-aimed at the glass when the finger lands,
+  open ground checked: 12/0 three runs in a row. Filed 801 (UI FIVE, RUN): the map jumps 25 px the moment he begins.
   NEXT (mine, in this order): (a) the night fight has 3 to 8 MB of canvas room: the lever is UI.boardDay (the night board's day, 21 MB, kept
   all fight for a camp made right after: CAMP FOUR's __THE_CAMP_COMES_UP_AT_ONCE__; keep it compressed or let it go when no camp is asked),
-  then C5 270 -> 256; (b) 770 (his first map tap sometimes not taken: THE MAP ANSWERS AFTER BEGIN M1), NOT STARTED this round; (c) the
-  frame walk's biggest red (tools/bohemia_frame_walk.js --profile); (d) P3 when 800 lands; (e) 799's holders if HOME BASE 6 / UI FIVE do
-  not (a heap snapshot's retaining path for his place's picture, bare_wide / bare_tall, still held past PIC and TOWN_IMS).
+  then C5 270 -> 256; (b) the alpha's block-a-time wake back in (PLUMBER 8's 11/26zr, __THE_ALPHA_WAKES_A_BLOCK_AT_A_TIME__, taken back
+  for 770; ask row 724), its gate with it, THE MAP ANSWERS AFTER BEGIN in the suite to prove it; (c) the frame walk's biggest red
+  (tools/bohemia_frame_walk.js --profile); (d) P3 when 800 lands; (e) 799's holders if HOME BASE 6 / UI FIVE do not (a heap snapshot's
+  retaining path for his place's picture, bare_wide / bare_tall, still held past PIC and TOWN_IMS).
   THE BIGGEST FIXED BLOCK OF THE BUDGET (ask row 769 stands, CHARACTER 2 / WORLD 13): the map's people and idle sheets as bitmaps, 236 to
   253 MB all session (idle sheets 2048 x 1502 for people the map draws a few dozen pixels tall).
 
