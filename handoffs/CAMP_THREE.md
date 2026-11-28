@@ -1,3 +1,26 @@
+CAMP FOUR (camp-four-01gkdyuu, the camp lane's fourth chat; written only by this lane): 11/28 LATEST -- BUILD 11/28zg - THE CAMP AT NIGHT,
+SMOOTH, BUILT, NOT YET SEEN (the routine 'camp at 60': rules 480(c), 495). Record: records/BOHEMIA_CAMP_FOUR_THE_CAMP_AT_NIGHT_SMOOTH_11_28_26.md.
+This lane schedules nothing and calls nothing that waits for a person; gates in the foreground with a timeout (461(c) amended).
+264(h) THE INJURY DAYS ON OUR CLOCK: live since 10/26 (e8299097), read again on main: nothing to build; the routine can drop the line.
+WHAT IS LIVE, each with its switch back:
+- THE CAMP DRAWS ON THE KEY (bohemia_camp_look.js rests/restSkip; __CAMP_EVERY_FRAME): a camp at rest is drawn once a key of the beat
+  (three a beat, what its men, fire and idles step on), never between; with the hours running too, but never through the dusk or the
+  dawn; a finger, a pinch, a flip, his main man walking or the view moving draws every frame. The screen calls it once in its loop.
+- THE MAP LEAVES THE GLASS UNDER A PLACE (BOHEMIA_CITY_WORLD.html mapLeavesTheGlass / mapOffWatch, inside MOTION 3's
+  __THE_MAP_RESTS_UNDER_A_PLACE__; __MAP_SHOWN_UNDER): its canvas hidden while a place covers the glass (towns too), never while the place
+  is pinched out over it, back the frame it stops covering.
+MEASURED (CPU 4x, the GPU canvas, the camp at 21:00 at rest, one session): upright 15 -> 39-41 fps, on its side 17 -> 47; the camp after a
+fight at rest 60 fps (F1 green); at full speed 60 fps, about 6 pictures a second drawn.
+GATES: THE CAMP RESTS ON THE KEY (new, solo, in the suite) 5/0 both ways; PINCH OUT 8/0; UI HOLDS ITS FRAMES 27/0; A TOWN IS SAFE 12/0;
+HIT THE ROAD 13/0; MAKE CAMP FROM THE FIGHT 11/0; HOLDS 14/0; COMES ALIVE 7/0; READS AT A GLANCE 15/0; HEAL BUTTON 16/0; WAITS FOR HIM
+18/0; PITCHED 8/0; LOADS IN ONE GO 6/0; THE CAMP IS THE FIGHT'S BOARD 33/3 (Cn3, Cn5 as on main). PATCH LAYERS: this lane's counts unchanged
+(its R5 red on plain main since STAFF 3's 688334b4e).
+NOT DONE, NEXT: (1) the phone over the camp costs frames (hidden: 35 against 22-29; its tick and the 'nothing pops' check read the page
+every frame): UI TWO's and UI's, routed in the record; (2) the key frames themselves measured on a GPU (PLUMBER 8's walk) before cutting
+the canvas; (3) his watchman half off the left edge of the upright glass at night; (4) HEAL cold, the followers' carts, Cn5.
+[bb Battle Brothers: the camp between contracts is a still screen; nothing moves that has no reason to.]
+[analog horror: a security camera at night records six frames a second, and nobody watching can tell.]
+
 CAMP FOUR (camp-four-01gkdyuu, the camp lane's fourth chat; written only by this lane): 11/27 LATEST -- BUILD 11/27zzh - THE CAMP ON THE
 PLACE AND THE NIGHT HOLDS, BUILT, NOT YET SEEN (the routine 'the next camp job': rules 482, 495, 480(c); 406(b)(c), 442(a)). Record:
 records/BOHEMIA_CAMP_FOUR_THE_CAMP_COMES_ALIVE_11_27_26.md, its last section. This lane schedules nothing and calls nothing that waits for

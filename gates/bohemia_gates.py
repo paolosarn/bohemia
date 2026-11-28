@@ -9868,6 +9868,12 @@ GATES = [
      "BLOCKED heard, the cover's mark, the glass kicks; a staged shot lights the street round him two frames and the glass answers; the "
      "frames' middle within 15% of the weight off; P1 and P2 the weight off (window.__FIGHT_WEIGHT_OFF) turn the block and the shot RED. "
      "Solo: it counts drawn frames. About 8 min", True),
+    ('THE CAMP RESTS ON THE KEY', ['node', 'gates/the_camp_rests_on_the_key_gate.js'],
+     "CAMP FOUR gate, 11/28, VAMILY rule 480(c) (the routine 'camp at night smooth'), rule 495. The demo upright and on its side, CPU 4x, "
+     "the GPU canvas, the camp at 21:00 at rest: the screen draws the camp once a key of the beat and skips the rest (BohemiaCampLook.rests, "
+     "restSkip), on the key 1.4x or more every frame's frames a second in the same session (measured 2.33x upright, 2.80x on its side: "
+     "39-47 fps against 15-17), the map's canvas off the glass under the camp and back the moment he hits the road (mapLeavesTheGlass), a "
+     "finger on the glass draws every frame; the old way planted (window.__CAMP_EVERY_FRAME) reads every frame drawn. about 9 min", True),
     ('THE CAMP LOADS IN ONE GO', ['node', 'gates/the_camp_loads_in_one_go_gate.js'],
      "PLUMBER 8 gate, 11/22, VAMILY rule 472(e) (Paolo 11/22: 'we made camp, it loads, it takes 30 seconds... it freezes for like 10 "
      "seconds'), rule 441. MAKE CAMP from the map on the demo upright, CPU 4x, the GPU canvas, a stranger's game on one valley (PTBTDN), a "

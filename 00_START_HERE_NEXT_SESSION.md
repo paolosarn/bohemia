@@ -133,6 +133,11 @@ labels); the wardrobe's wide brim is DUST RANCHER HAT; GATE THE CONE HAT IS DEAD
 page's thread (__A_SHEET_DECODES_OFF_THE_FRAME__: 4 frames over 50 ms -> 0 on the engine at 4x, the town exit 316.7 -> 200 ms). Its block is
 handoffs/CHARACTER.md; records/BOHEMIA_CHARACTER_TWO_THE_CONE_COMES_OFF_11_26_26.md; VOTE character2-the-cone-comes-off-11-26.
 
+CAMP FOUR (camp-four-01gkdyuu): 11/28 LATEST -- BUILD 11/28zg - THE CAMP AT NIGHT, SMOOTH, BUILT, NOT YET SEEN (rules 480(c), 495). Its block is handoffs/CAMP_THREE.md.
+A camp at rest is drawn once a key of the beat and the map's canvas leaves the glass under a place: the night camp on a phone slowed four times 15-17 -> 39-47 fps, the camp after a fight 60 (F1 green); new gate THE CAMP RESTS ON THE KEY 5/0 both ways.
+264(h) was already live. records/BOHEMIA_CAMP_FOUR_THE_CAMP_AT_NIGHT_SMOOTH_11_28_26.md.
+[bb Battle Brothers: the camp between contracts is a still screen]
+
 CAMP FOUR (camp-four-01gkdyuu): 11/27 LATEST -- BUILD 11/27zzh - THE CAMP ON THE PLACE AND THE NIGHT HOLDS, BUILT, NOT YET SEEN (rules 482, 495, 480(c); 406(b)(c), 442(a)). Its block is handoffs/CAMP_THREE.md.
 264(h) was already live (6 to 8 of our days on the map's clock, since 10/26). The door's three cell stamps live once (doorStampsTheCell), the camp's copy deleted: a camp on one of the 15 places stands on the place's board and a crew there fights him on it;
 after a win his men go through the dead past the upright glass; the night dusk is made once a picture (the camp after a fight 19-21 -> 30-32 fps here). THE CAMP IS PITCHED ON THE BOARD 8/0 both ways, LIFTED (THE RED DEBT 391/307).
