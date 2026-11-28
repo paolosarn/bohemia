@@ -1,0 +1,94 @@
+/* ============================================================================
+   THE IPHONE'S COUNT (PLUMBER 10, 11/28/26; VAMILY rule 484(a) AMENDED, Paolo 11/27: 'combat keeps crashing, like when I get into
+   combat and then when I finish it'; HIS ANSWER A: the page goes white or reloads by itself, which is Safari on an iPhone ending the
+   tab for memory; rule 495(b): one thing, one place).
+   ONE PLACE FOR THE COUNT. It was pasted, the same characters, in IN AND OUT THE IPHONE'S WAY and TWENTY FIGHTS HOLD MEMORY FLAT
+   (PLUMBER 8, 11/27); every gate that counts memory the iPhone's way requires it from here and never forks it.
+   THE BUDGET, FROM THE RESEARCH (records/BOHEMIA_PLUMBER_IN_AND_OUT_THE_IPHONES_WAY_11_27_26.md): WebKit capped the canvases of a page
+   at a share of the phone's memory (256 MB reported on an iPad on iOS 12, 288 MB on an iPhone X, 384 MB on iOS 15; the cap was taken
+   out of WebKit in June 2023 because pages were killed for memory first); an iPhone's tab process is killed past a soft limit of about
+   1.5 GB (lower on phones with less memory). So: the canvases at most 256 MB at every step, and every live picture (canvases, bitmaps,
+   decoded pictures) at most 768 MB, half the tab's limit, the rest for the code, the heap, the page and the sound.
+   WHAT IS COUNTED, NOTHING COLLECTED BY FORCE (an iPhone counts a canvas's pixels against the page until it is emptied or collected,
+   and cannot drop a bitmap's pixels under pressure):
+     REG      armed in every page before its own code runs (tools/bohemia_drive_the_demo.js opts.arm): every canvas and <img> made in
+              code (document.createElement, new Image) and every ImageBitmap (createImageBitmap) is kept as a WeakRef by the top page
+              with the page and the function that made it
+     SAMPLE   run in the top page: every canvas and <img> written in any page (walked through every frame) plus every one the
+              registry still holds; canvases width x height x 4, pictures their decoded size, bitmaps theirs; by page and maker
+     WHO      run in the top page: the bitmaps and the pictures alive, grouped by who made them, biggest first (where the memory is)
+     ren()    the box's renderer processes' resident memory (printed, never judged: this box's Chromium is not an iPhone)
+   ============================================================================ */
+'use strict';
+const { execSync } = require('child_process');
+
+const BUDGET_CANVAS_MB = 256, BUDGET_ALL_MB = 768;
+
+const REG = "(function(){ var T = window.top; if (window === T) { T.__R = { cv: [], im: [], bm: [] }; T.__radd = function (k, e, w) { T.__R[k].push({ r: new WeakRef(e), w: w }); }; }"
+  + " var who = function () { var st = ''; try { st = String(new Error().stack || '').split('\\n').slice(3, 5).map(function (l) { return l.trim().replace(/^at /, '').replace(/\\(?(https?|file):[^ )]*\\//, '(').replace(/:\\d+\\)?$/, ')'); }).join(' < ').slice(0, 100); } catch (x) {} return String(location.pathname).split('/').pop() + ' | ' + st; };"
+  + " var ce = Document.prototype.createElement; Document.prototype.createElement = function (n) { var e = ce.apply(this, arguments); try { var t = String(n).toLowerCase(); if (t === 'canvas') T.__radd('cv', e, who()); else if (t === 'img') T.__radd('im', e, who()); } catch (x) {} return e; };"
+  + " try { var I0 = window.Image; var I1 = function (a, b) { var e = new I0(a, b); try { T.__radd('im', e, who()); } catch (x) {} return e; }; I1.prototype = I0.prototype; window.Image = I1; } catch (x) {}"
+  + " try { var cib = window.createImageBitmap; if (cib) window.createImageBitmap = function () { var st = ''; try { st = String(new Error().stack || '').split('\\n').slice(2, 4).map(function (l) { return l.trim().replace(/^at /, '').replace(/\\(?(https?|file):[^ )]*\\//, '(').replace(/:\\d+\\)?$/, ')'); }).join(' < ').slice(0, 110); } catch (x) {} return cib.apply(window, arguments).then(function (b) { try { T.__radd('bm', b, who() + ' | ' + st); } catch (x) {} return b; }); }; } catch (x) {}"
+  + " })();";
+
+/* run in the top page (page.evaluate(SAMPLE)): { cv, im, bm } in MB, and by: canvases by page and maker */
+const SAMPLE = () => {
+  const T = window, R = T.__R; if (!R) return null;
+  const cs = new Set(), is = new Set(), by = {};
+  const walk = (w) => { try { const d = w.document; d.querySelectorAll('canvas').forEach(c => cs.add(c)); d.querySelectorAll('img').forEach(i => is.add(i)); for (let i = 0; i < w.frames.length; i++) walk(w.frames[i]); } catch (e) {} };
+  walk(T);
+  R.cv = R.cv.filter(x => { const e = x.r.deref(); if (e) { cs.add(e); e.__w = e.__w || x.w; } return !!e; });
+  R.im = R.im.filter(x => { const e = x.r.deref(); if (e) { is.add(e); e.__w = e.__w || x.w; } return !!e; });
+  R.bm = R.bm.filter(x => !!x.r.deref());
+  let cv = 0, im = 0, bm = 0;
+  cs.forEach(c => { const px = (c.width | 0) * (c.height | 0); cv += px; const k = (c.__w || ((c.ownerDocument && String(c.ownerDocument.location.pathname).split('/').pop()) + ' | in the page' + (c.id ? ' #' + c.id : '')) || '?'); by[k] = (by[k] || 0) + px; });
+  is.forEach(i => { if (i.complete && i.naturalWidth) im += i.naturalWidth * i.naturalHeight; });
+  const bby = {}; R.bm.forEach(x => { const b = x.r.deref(); if (b && b.width) { bm += b.width * b.height; bby[x.w] = bby[x.w] || [0, 0, '']; bby[x.w][0] += b.width * b.height; bby[x.w][1]++; if (!bby[x.w][2]) bby[x.w][2] = b.width + 'x' + b.height; } });
+  T.__BBY = bby;
+  const MB = (px) => Math.round(px * 4 / 1048576);
+  const byMB = {}; Object.keys(by).forEach(k => { const m = MB(by[k]); if (m) byMB[k] = m; });
+  return { cv: MB(cv), im: MB(im), bm: MB(bm), by: byMB };
+};
+
+/* run in the top page (page.evaluate(WHO)): where the bitmaps and pictures are, by maker (and the picture's file), biggest first */
+const WHO = () => {
+  const R = window.__R, out = { bm: {}, im: {}, cv: {} }; if (!R) return out;
+  R.bm.forEach(x => { const b = x.r.deref(); if (b && b.width) { const k = x.w.slice(0, 110); out.bm[k] = out.bm[k] || [0, 0, b.width + 'x' + b.height]; out.bm[k][0] += b.width * b.height * 4 / 1048576; out.bm[k][1]++; } });
+  const is = new Set(), cs = new Set();
+  const walk = (w) => { try { const d = w.document; d.querySelectorAll('img').forEach(i => is.add(i)); d.querySelectorAll('canvas').forEach(c => cs.add(c)); for (let i = 0; i < w.frames.length; i++) walk(w.frames[i]); } catch (e) {} };
+  walk(window);
+  R.im.forEach(x => { const i = x.r.deref(); if (i) { i.__w = i.__w || x.w; is.add(i); } });
+  R.cv.forEach(x => { const c = x.r.deref(); if (c) { c.__w = c.__w || x.w; cs.add(c); } });
+  is.forEach(i => { if (i.complete && i.naturalWidth) { const k = String(i.__w || ((i.ownerDocument && String(i.ownerDocument.location.pathname).split('/').pop()) + ' | in the page')).slice(0, 110) + ' ' + String(i.currentSrc || i.src).split('/').slice(-2).join('/').slice(0, 50); out.im[k] = out.im[k] || [0, 0]; out.im[k][0] += i.naturalWidth * i.naturalHeight * 4 / 1048576; out.im[k][1]++; } });
+  cs.forEach(c => { const px = (c.width | 0) * (c.height | 0); if (!px) return; const k = String(c.__w || ((c.ownerDocument && String(c.ownerDocument.location.pathname).split('/').pop()) + ' | in the page' + (c.id ? ' #' + c.id : ''))).slice(0, 110); out.cv[k] = out.cv[k] || [0, 0, c.width + 'x' + c.height]; out.cv[k][0] += px * 4 / 1048576; out.cv[k][1]++; });
+  return out;
+};
+/* WHO's answer as printable lines, the n biggest of each kind */
+function whoLines(w, n) {
+  const top = (o) => Object.entries(o || {}).sort((a, b) => b[1][0] - a[1][0]).slice(0, n || 8).map(([k, v]) => '      ' + String(Math.round(v[0])).padStart(4) + ' MB in ' + v[1] + (v[2] ? ' (' + v[2] + ')' : '') + ' ' + k);
+  return ['    bitmaps:'].concat(top(w.bm), ['    pictures:'], top(w.im), ['    canvases:'], top(w.cv)).join('\n');
+}
+
+/* the box's renderer processes' resident memory, MB (printed only) */
+function ren() { try { let r = 0; execSync('ps -eo rss,args --no-headers', { encoding: 'utf8', maxBuffer: 64e6 }).split('\n').forEach(l => { const m = l.trim().match(/^(\d+)\s+(.*)$/); if (m && /chrom/i.test(m[2]) && /--type=renderer/.test(m[2])) r += +m[1]; }); return Math.round(r / 1024); } catch (e) { return null; } }
+/* the renderer and the GPU process, MB (printed only) */
+function procMem() {
+  try { let r = 0, gpu = 0; execSync('ps -eo rss,args --no-headers', { encoding: 'utf8', maxBuffer: 64e6 }).split('\n').forEach(l => { const m = l.trim().match(/^(\d+)\s+(.*)$/); if (!m || !/chrom/i.test(m[2])) return;
+      if (/--type=renderer/.test(m[2])) r += +m[1]; else if (/--type=gpu-process/.test(m[2])) gpu += +m[1]; });
+    return { ren: Math.round(r / 1024), gpu: Math.round(gpu / 1024) }; } catch (e) { return { ren: null, gpu: null }; }
+}
+
+/* a sampler on a page: every `ms`, nothing collected, the most of each phase (canvases, bitmaps, pictures, all together); with
+   opts.who, WHO is read the moment a phase reaches a new most, so S.who[phase] says who held the memory at that phase's peak */
+function sampler(page, ms, opts) {
+  const sleep = (t) => new Promise(r => setTimeout(r, t));
+  const S = { phase: 'start', peak: {}, who: {}, run: true, hold: false };
+  S.done = (async () => { while (S.run) { if (!S.hold) { try { const s = await page.evaluate(SAMPLE); if (s) { const ph = S.phase, P = S.peak[ph] = S.peak[ph] || { cv: 0, im: 0, bm: 0, sum: 0, ren: 0 }, sum = s.cv + s.im + s.bm;
+          if (opts && opts.who && sum > P.sum) { try { const w = await page.evaluate(WHO); w.sum = sum; w.cvMB = s.cv; S.who[ph] = w; } catch (e) {} }
+          P.cv = Math.max(P.cv, s.cv); P.im = Math.max(P.im, s.im); P.bm = Math.max(P.bm, s.bm); P.sum = Math.max(P.sum, sum); P.ren = Math.max(P.ren, ren() || 0); } } catch (e) {} } await sleep(ms || 300); } })();
+  S.stop = async () => { S.run = false; try { await S.done; } catch (e) {} return S.peak; };
+  S.most = (k) => Object.keys(S.peak).reduce((q, p) => Math.max(q, S.peak[p][k || 'sum']), 0);
+  return S;
+}
+
+module.exports = { BUDGET_CANVAS_MB, BUDGET_ALL_MB, REG, SAMPLE, WHO, whoLines, ren, procMem, sampler };

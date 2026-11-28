@@ -9603,9 +9603,19 @@ GATES = [
      "finish it'), ask row 761, rule 441. The iPhone's count: nothing collected by force, every 300 ms through a fight from the map and "
      "home (every canvas in every page, made in code or written in the page; every ImageBitmap; every decoded picture). I1 the zoom-down "
      "empties its canvases at its end, I2 the fight page's written-in canvases and the map's zoom photographs emptied, I3 back on the map "
-     "at most 170 MB of canvas (the old way 212 to 316), I4 a ratchet on the most at any step (1,250 MB), P1 the old way past I3 "
+     "at most 170 MB of canvas (the old way 212 to 316), I4 every live picture at most 768 MB and I5 the canvases at most 256 MB at every "
+     "step (the iPhone budget itself), I6 the map's sheets let go under the fight; the second fight is at night (PLUMBER 10, 11/28: a night "
+     "board read 288 MB of canvas before the night was laid in strips, 249 after), P1 the old way past I3 "
      "(__AN_IPHONE_COUNTS_EVERY_CANVAS_UNTIL_IT_IS_EMPTIED__). records/BOHEMIA_PLUMBER_IN_AND_OUT_THE_IPHONES_WAY_11_27_26.md. "
      "Solo. About 4 min", True),
+    ('CAMP AND HIS PLACE THE IPHONE\'S WAY (UPRIGHT)', ['node', 'gates/camp_and_his_place_the_iphones_way_gate.js', '--upright'],
+     "PLUMBER 10 gate, 11/28, VAMILY rule 484(a) amended (Paolo 11/27: 'combat keeps crashing'; his answer A, Safari ending the tab for "
+     "memory), rules 480(c), 496(d). The iPhone's count (tools/bohemia_iphone_count.js) through camp made on the map and his place opened "
+     "by the map's own door, and back: K1 camp made, K2 camp inside the budget (768 MB in all, 256 MB of canvas; it read 274 to 295 MB of "
+     "canvas before the night was laid in strips), K3 camp's board page gone, H1 his place on its one camera with walkers, H2 his place "
+     "inside the budget, H3 nothing of it held, B1 a ratchet on what the hidden settlement screen still holds. Solo. About 4 min", True),
+    ('CAMP AND HIS PLACE THE IPHONE\'S WAY (SIDEWAYS)', ['node', 'gates/camp_and_his_place_the_iphones_way_gate.js', '--sideways'],
+     "PLUMBER 10 gate, 11/28: the same, the phone on its side (844 x 390; his place at 768 x 432). Solo. About 4 min", True),
     ('THE FIGHT HOLDS WHAT IT SHOWS', ['node', 'gates/the_fight_holds_what_it_shows_gate.js'],
      "COMBAT SIX gate, 11/27, VAMILY rule 484 amended (Paolo 11/27: 'combat keeps crashing, like when I get into combat and then when I "
      "finish it'; his A, Safari killing the tab for memory), built the rule 495 way. A sheet is cut to the cells the fight still shows "

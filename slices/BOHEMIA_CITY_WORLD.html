@@ -52966,7 +52966,12 @@ function vbCityLand(r){
   VBC.busy = false; if (VBC.askAt) VBC.landMs = Math.round(performance.now() - VBC.askAt);
   if (!r || r.seed !== om.seed) return;
   function cv(a){ var c = document.createElement('canvas'); c.width = r.P; c.height = r.P; (window.__VBC_MEM ? c.getContext('2d', { willReadFrequently: true }) : c.getContext('2d')).putImageData(new ImageData(a, r.P, r.P), 0, 0); return c; }
+  var was = [VBC.day, VBC.lights];
   VBC.day = cv(r.day); VBC.night = null; VBC.lights = r.lights ? cv(r.lights) : null; VBC.dep = r.dep || null; VBC.blk = r.blk || null; VBC.S = r.S; VBC.PAD = r.PAD;   /* __YOU_WALK_BEHIND_IT__ */   /* __ONE_MAP_AT_EVERY_ZOOM__: the night picture was a 2,400-square canvas (22 MB) nothing draws: the night pass lights the day picture */ VBC.key = r.key; VBC.seed = r.seed; VBC.ms = r.ms; VBC.P = r.P; VBC.stand = r.stand;
+  /* PLUMBER 10 11/28 (rule 484(a), the iPhone's count: a night fight read 269 MB of canvas, 13 over an iPhone's 256, three of them the
+     map's 2,400-square land, 22 MB each: it painted again while he fought and the pictures it replaced waited on a collector): the land
+     it replaces is emptied the moment the new one lands (every draw reads VBC.day and VBC.lights as it draws; nothing else holds them) */
+  was.forEach(function (c) { if (c && c !== VBC.day && c !== VBC.lights) { c.width = 0; c.height = 0; } });
   try { if (typeof MODE !== 'undefined' && MODE === 'city') { MAP_GROUND.key = ''; vbDrawSoon(); } } catch (_e) {}   /* __ONE_DRAW_FOR_WHAT_LANDS__ */
 }
 function vbCityReady(){

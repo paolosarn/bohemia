@@ -7310,9 +7310,8 @@ function bakeBoard() {
         const im = UI.imgs['fight_ground/' + l.src]; if (!im) return;
         g.drawImage(im, l.x_m * pxm * k - im.width * k / 2, l.y_m * pym * k - im.height * k, im.width * k, im.height * k);
       });
-      if (FIGHT.S.night && campBoardWanted()) {   /* __THE_BAKE_DOES_NOT_FREEZE__: on the camp's page the tint and the lamps are two tasks */
-        const N = nightTint2(g, c, B.lights || []);
-        if (N) return Promise.resolve(campBreath('the night')).then(function () { return nightLampsSteps(g, N, k, pxm, pym); }).then(function () { return campBreath('the bulbs'); })
+      if (FIGHT.S.night && campBoardWanted() && FIGHT.S.power && (B.lights || []).some(function (l) { return l.live; })) {   /* __THE_BAKE_DOES_NOT_FREEZE__: on the camp's page a lit night is laid in tasks */
+        return Promise.resolve(campBreath('the night')).then(function () { return nightSteps(nightBegin(g, c, B.lights || [], false), k, pxm, pym); }).then(function () { return campBreath('the bulbs'); })
           .then(function () { UI.groundLum = null; return oddsFirst() || null; });
       } else if (FIGHT.S.night) { try { if (!campBoardWanted() && !window.__CAMP_NO_QUICK) { const dd = document.createElement('canvas'); dd.width = c.width; dd.height = c.height; dd.getContext('2d').drawImage(c, 0, 0); UI.boardDay = dd; } } catch (_e) {}   /* CAMP FOUR __THE_CAMP_COMES_UP_AT_ONCE__ (rule 472(d)): the night fight's board by day, kept for a camp made off it (campQuick) */
         nightPools(g, c, B.lights || [], k, pxm, pym); }
@@ -7350,13 +7349,13 @@ const NIGHT_GROUND = [172, 182, 211], NIGHT_HUE = 0.45, POOL_GAIN = 0.6, LAMP_WA
 function brightness() { try { const b = parseFloat(localStorage.getItem('bohemia.brightness')); return isFinite(b) ? Math.max(0, Math.min(1, b)) : 0; } catch (_e) { return 0; } }
 function nightTint(lift, tint) { const b = Math.min(1, brightness() / 2 + (lift || 0)); return 'rgb(' + (tint || NIGHT_TINT).map(function (v) { return Math.round(v + (255 - v) * b); }).join(',') + ')'; }
 /* the night's colour on any picture: a third of the way to grey, then the moonlight multiplied in; keepAlpha for a figure.
-   dayOf (the GROUND's night, a device-space copy of the canvas as it was by day): the ground's moon, its own hues laid back */
-function nightPass(g, w, h, keep, lift, dayOf) {
+   dayOf (the GROUND's night, a device-space copy of the canvas as it was by day, its top at dayY when it is a strip): the ground's moon, its own hues laid back */
+function nightPass(g, w, h, keep, lift, dayOf, dayY) {
   g.save();
   if (!dayOf) { g.globalCompositeOperation = 'saturation'; g.fillStyle = 'rgba(128,128,128,' + NIGHT_GREY + ')'; g.fillRect(0, 0, w, h); }
   g.globalCompositeOperation = 'multiply'; g.fillStyle = nightTint(lift, dayOf ? NIGHT_GROUND : null); g.fillRect(0, 0, w, h);
   if (!dayOf && MOONLIT[lift]) { g.globalCompositeOperation = 'screen'; g.globalAlpha = MOONLIT[lift]; g.drawImage(g.canvas, 0, 0); g.globalAlpha = 1; }   /* COOK [every enemy reads at night]: moonlit, his darks lifted and his lights left (screened over himself: c(1 + a(1 - c))), his own colours */
-  if (dayOf) { g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'color'; g.globalAlpha = NIGHT_HUE; g.drawImage(dayOf, 0, 0); }
+  if (dayOf) { g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'color'; g.globalAlpha = NIGHT_HUE; g.drawImage(dayOf, 0, dayY || 0); }
   if (keep) { g.globalCompositeOperation = 'destination-in'; g.drawImage(keep, 0, 0); }
   g.restore();
 }
@@ -7367,39 +7366,73 @@ function nightPools(g, c, lights, k, pxm, pym, onGlass) {
      boards in six, the floor is 3) the day comes back, lifted warm, through one soft mask of the tiles' light levels
      (lightLevels: [light that interacts]). No rule moves: the set is S.lit.
      onGlass: the same, straight on the screen (the sharp ground, [the art at its own pixels]). */
-  const N = nightTint2(g, c, lights);
-  if (N) nightLamps(g, N, k, pxm, pym, onGlass);
+  const N = nightBegin(g, c, lights, onGlass);
+  for (let i = 0; i < N.n; i++) nightStrip(N, i);
+  if (N.live.length) nightBulbs(g, N, k, pxm, pym, onGlass);
+  nightEnd(N);
 }
-/* __THE_BAKE_DOES_NOT_FREEZE__ (FIXES 11/10, ask row 538, rule 441): nightPools in its two halves, the same work in the same order (the
-   fight calls them back to back, as before); the camp's page bakes them as two tasks with a breath between (a lit night board was one
-   task of 377 ms alone and 607 to 788 ms on the demo). nightTint2: the day kept, the night's colour down; null when no lamp is lit */
-function nightTint2(g, c, lights) {
-  const cv = g.canvas, T = g.getTransform(), day = document.createElement('canvas');
-  day.width = cv.width; day.height = cv.height; day.getContext('2d').drawImage(cv, 0, 0);
-  nightPass(g, c.width, c.height, null, 0, day);   /* the ground's night keeps the day's hues (COOK [eyes: the night board]) */
+/* THE NIGHT IS LAID IN STRIPS, NOTHING COPIED WHOLE (PLUMBER 10, 11/28/26; VAMILY rule 484(a) amended, Paolo 11/27: 'combat keeps
+   crashing, like when I get into combat and then when I finish it'; his answer A: the page goes white or reloads, Safari ending the
+   tab for memory; rule 495(a), the fix where the cause lives). MEASURED the iPhone's way (tools/bohemia_iphone_count.js; the demo, the
+   CPU slowed 4x): the ground's night was laid with two whole copies beside the board, the day as it was and the lamps' mask, each the
+   board's size. A night fight's bake held four board-sized canvases at once (the board, the day kept for a camp, these two; 3200 x
+   1696, 21 MB each) and the page's canvases went to 288 MB of an iPhone's 256 (IN AND OUT THE IPHONE'S WAY, its night fight); a camp's
+   board (4740 x 2513) held three, and camp went to 274 to 295 MB. And close in, where the ground is drawn straight on the glass, every
+   redraw while the camera moved made both again at the glass's size (1170 x 2532, 12 MB each) and threw them away (4 of each in 3 s at
+   4x; at sixty frames on his phone about 1.4 GB a second of canvas, all waiting on a collector that an iPhone counts against the page).
+   NOW the night is laid a strip at a time (NIGHT_STRIP_PX, half a megapixel): the strip's day copied into one kept scratch, the night's
+   colour laid on those rows (nightPass, the ground's way), the lamps' lift worked on the copy and cut by their mask drawn into a second
+   kept scratch, laid back. Every pass is pixel by pixel (multiply, color, lighter, screen, destination-in, source-over), so a strip is
+   the same pixels as the whole. Two strip-sized canvases kept for the page (the page's own let-go empties them with everything it made
+   in code), no whole copy, nothing made per frame but the lamps' small wash; the ring round the board the same way (nightGround). The
+   same pixels as the whole to one level in 255 (a rounding; the ring's exactly), and quicker (old and new interleaved on one page, the
+   demo's night board: the close-in ground 172 ms against 193, the bake 130 against 181, this box's software drawing).
+   window.__NIGHT_WHOLE_COPIES is the old way (the gate's plant): one strip the whole canvas, its two copies made new each time and
+   thrown away. */
+const NIGHT_STRIP_PX = 1 << 19;
+const NIGHT_SCRATCH = { d: null, m: null, made: 0, strips: 0 };
+function nightScratch(W, rows, whole) {
+  if (whole) { const d = document.createElement('canvas'), m = document.createElement('canvas'); d.width = m.width = W; d.height = m.height = rows; NIGHT_SCRATCH.made += 2; return { d: d, m: m }; }
+  ['d', 'm'].forEach(function (k) { let c = NIGHT_SCRATCH[k]; if (!c) { c = NIGHT_SCRATCH[k] = document.createElement('canvas'); NIGHT_SCRATCH.made++; }
+    if (c.width !== W || c.height < rows) { c.width = W; c.height = rows; } });
+  return NIGHT_SCRATCH;
+}
+/* the ground's night begun on g (its canvas in device space; c the size g's own transform draws, the board or the glass in points):
+   the lamps lit, their wash (null when no tile is lit), the strips it is laid in */
+function nightBegin(g, c, lights, onGlass) {
+  const cv = g.canvas, W = cv.width, H = cv.height, whole = !!window.__NIGHT_WHOLE_COPIES;
   const live = FIGHT.S.power ? lights.filter(function (l) { return l.live; }) : [];
   UI.poolsDrawn = live.length;
-  if (!live.length) return null;
-  return { cv: cv, T: T, day: day, live: live };
+  const rows = whole ? H : Math.max(1, Math.min(H, Math.floor(NIGHT_STRIP_PX / Math.max(1, W))));
+  return { g: g, T: g.getTransform(), cw: c.width, ch: c.height, W: W, H: H, live: live, wash: live.length ? lightWash(live) : null, onGlass: !!onGlass,
+           rows: rows, n: Math.ceil(H / rows), whole: whole, S: nightScratch(W, rows, whole) };
 }
-/* nightLamps: every live lamp's pool lifts the ground's own light, warmed, and its bulb glows */
-function nightLamps(g, N, k, pxm, pym, onGlass) {
-  const cv = N.cv, T = N.T, day = N.day, live = N.live;
-  const mk = document.createElement('canvas'); mk.width = cv.width; mk.height = cv.height;
-  const m = mk.getContext('2d'); m.setTransform(T);
-  lightMask(m, live, onGlass);
-  const lay = day.getContext('2d');
-  /* the lamp lifts the ground's own light, its detail kept; it once DOUBLED it, and pale concrete clipped to white (EYES 10/25):
-     a quarter more, the lamp's warm light screened over it (screen never passes white), then the lamp's sodium colour, so the
-     palest slab under it is a warm cream (COOK [eyes: the night board]) */
-  lay.globalCompositeOperation = 'lighter'; lay.globalAlpha = POOL_GAIN; lay.drawImage(day, 0, 0); lay.globalAlpha = 1;
-  lay.globalCompositeOperation = 'screen'; lay.fillStyle = LAMP_LIFT; lay.fillRect(0, 0, day.width, day.height);
-  lay.globalCompositeOperation = 'multiply'; lay.fillStyle = LAMP_WARM; lay.fillRect(0, 0, day.width, day.height);
-  lay.globalCompositeOperation = 'destination-in'; lay.drawImage(mk, 0, 0);
-  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(day, 0, 0); g.restore();
-  /* the bulb: the light comes from somewhere, a small hot glow at the head of each live lamp (the fire at a drum's mouth) */
+/* strip i of the ground's night: rows i * N.rows on of g's canvas */
+function nightStrip(N, i) {
+  const g = N.g, T = N.T, W = N.W, y0 = i * N.rows, h = Math.min(N.rows, N.H - y0); if (h <= 0) return;
+  const D = N.S.d, dg = D.getContext('2d');
+  dg.setTransform(1, 0, 0, 1, 0, 0); dg.globalAlpha = 1; dg.globalCompositeOperation = 'copy'; dg.drawImage(g.canvas, 0, y0, W, h, 0, 0, W, h);
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.beginPath(); g.rect(0, y0, W, h); g.clip(); g.setTransform(T);
+  nightPass(g, N.cw, N.ch, null, 0, D, y0);   /* the ground's night keeps the day's hues (COOK [eyes: the night board]) */
+  g.restore();
+  NIGHT_SCRATCH.strips++;
+  if (!N.wash) return;
+  /* every live lamp's pool lifts the ground's own light, warmed: the lamp lifts the ground's own light, its detail kept; it once
+     DOUBLED it, and pale concrete clipped to white (EYES 10/25): a quarter more, the lamp's warm light screened over it (screen never
+     passes white), then the lamp's sodium colour, so the palest slab under it is a warm cream (COOK [eyes: the night board]) */
+  const M = N.S.m, mg = M.getContext('2d');
+  mg.setTransform(1, 0, 0, 1, 0, 0); mg.globalAlpha = 1; mg.globalCompositeOperation = 'source-over'; mg.clearRect(0, 0, M.width, M.height);
+  mg.setTransform(T.a, T.b, T.c, T.d, T.e, T.f - y0); washDraw(mg, N.wash, N.onGlass);
+  dg.globalCompositeOperation = 'lighter'; dg.globalAlpha = POOL_GAIN; dg.drawImage(D, 0, 0, W, h, 0, 0, W, h); dg.globalAlpha = 1;
+  dg.globalCompositeOperation = 'screen'; dg.fillStyle = LAMP_LIFT; dg.fillRect(0, 0, W, h);
+  dg.globalCompositeOperation = 'multiply'; dg.fillStyle = LAMP_WARM; dg.fillRect(0, 0, W, h);
+  dg.globalCompositeOperation = 'destination-in'; dg.drawImage(M, 0, 0, W, h, 0, 0, W, h);
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(D, 0, 0, W, h, 0, y0, W, h); g.restore();
+}
+/* the bulb: the light comes from somewhere, a small hot glow at the head of each live lamp (the fire at a drum's mouth) */
+function nightBulbs(g, N, k, pxm, pym, onGlass) {
   g.save(); g.globalCompositeOperation = 'screen';
-  live.forEach(function (l) {
+  N.live.forEach(function (l) {
     const im = UI.imgs['fight_ground/' + l.src]; if (!im) return;
     let X = l.x_m * pxm * k, Y = l.y_m * pym * k - im.height * k * BULB_AT, r = im.height * k * BULB_R;
     if (onGlass) { X = sx(X); Y = sy(Y); r *= UI.zoom; }
@@ -7409,39 +7442,21 @@ function nightLamps(g, N, k, pxm, pym, onGlass) {
   });
   g.restore();
 }
-/* __THE_BAKE_DOES_NOT_FREEZE__ (FIXES 11/10, ask row 538): the camp's page lays the lamps in horizontal strips of about 2.5 megapixels, a
-   breath between each (the lamps over a lit 12-megapixel board were one task of 377 to 644 ms on the demo). Every pass is pixel by pixel
-   (lighter with itself at one to one, screen, multiply, the mask's destination-in, the copy onto the board), so a strip clipped to its own
-   rows is the same pixels: the whole of nightLamps, cut along its rows */
-function nightLampsSteps(g, N, k, pxm, pym) {
-  const cv = N.cv, T = N.T, day = N.day, live = N.live, W = day.width, H = day.height;
-  const mk = document.createElement('canvas'); mk.width = cv.width; mk.height = cv.height;
-  const m = mk.getContext('2d'); m.setTransform(T);
-  lightMask(m, live, false);
-  const lay = day.getContext('2d'), n = Math.max(1, Math.ceil(W * H / 2.5e6)), rows = Math.ceil(H / n);
+/* the ground's night with no lamps (the ring round the board, 3200 x 1979 on a phone: it was laid with a whole copy of itself beside
+   it), in the same strips; the board's count of lit pools (UI.poolsDrawn) is the board's and stays */
+function nightGround(g, c) { const p = UI.poolsDrawn, N = nightBegin(g, c, [], false); UI.poolsDrawn = p; for (let i = 0; i < N.n; i++) nightStrip(N, i); nightEnd(N); }
+/* the night laid: the lamps' wash emptied (the kept scratch stays for the next; the old way's copies are thrown away, not emptied) */
+function nightEnd(N) { if (N.wash) { N.wash.width = 0; N.wash.height = 0; N.wash = null; } }
+/* __THE_BAKE_DOES_NOT_FREEZE__ (FIXES 11/10, ask row 538, rule 441): the camp's page lays the night in tasks of about 2.5 megapixels, a
+   breath between each (the lamps over a lit 12-megapixel board were one task of 377 to 644 ms on the demo); each task its strips */
+function nightSteps(N, k, pxm, pym) {
+  const per = Math.max(1, Math.floor(2.5e6 / Math.max(1, N.W * N.rows))), tasks = Math.ceil(N.n / per);
   let p = Promise.resolve(campBreath('the lamps\' mask'));
-  for (let i = 0; i < n; i++) p = p.then(function () {
-    const y0 = i * rows, h = Math.min(rows, H - y0); if (h <= 0) return null;
-    lay.save(); lay.beginPath(); lay.rect(0, y0, W, h); lay.clip();
-    lay.globalCompositeOperation = 'lighter'; lay.globalAlpha = POOL_GAIN; lay.drawImage(day, 0, 0); lay.globalAlpha = 1;
-    lay.globalCompositeOperation = 'screen'; lay.fillStyle = LAMP_LIFT; lay.fillRect(0, 0, W, H);
-    lay.globalCompositeOperation = 'multiply'; lay.fillStyle = LAMP_WARM; lay.fillRect(0, 0, W, H);
-    lay.globalCompositeOperation = 'destination-in'; lay.drawImage(mk, 0, 0);
-    lay.restore();
-    g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(day, 0, y0, W, h, 0, y0, W, h); g.restore();
-    return campBreath('the lamps ' + (i + 1) + ' of ' + n);
+  for (let t = 0; t < tasks; t++) p = p.then(function () {
+    for (let i = t * per; i < Math.min(N.n, (t + 1) * per); i++) nightStrip(N, i);
+    return campBreath('the lamps ' + (t + 1) + ' of ' + tasks);
   });
-  return p.then(function () {
-    g.save(); g.globalCompositeOperation = 'screen';
-    live.forEach(function (l) {
-      const im = UI.imgs['fight_ground/' + l.src]; if (!im) return;
-      const X = l.x_m * pxm * k, Y = l.y_m * pym * k - im.height * k * BULB_AT, r = im.height * k * BULB_R;
-      const gr = g.createRadialGradient(X, Y, 0, X, Y, r);
-      gr.addColorStop(0, 'rgba(255,226,170,.95)'); gr.addColorStop(.35, 'rgba(255,190,110,.5)'); gr.addColorStop(1, 'rgba(255,160,80,0)');
-      g.fillStyle = gr; g.beginPath(); g.arc(X, Y, r, 0, Math.PI * (1 + 1)); g.fill();
-    });
-    g.restore(); mk.width = 0;
-  });
+  return p.then(function () { if (N.live.length) nightBulbs(N.g, N, k, pxm, pym, false); nightEnd(N); });
 }
 const BULB_AT = .86, BULB_R = .32;
 /* a man in a lamp's light throws his shadow on the ground, away from the lamp, as dark as the light on him is strong */
@@ -7479,13 +7494,18 @@ function lightLevels(live) {
   } }
   return L;
 }
-function lightMask(m, live, onGlass) {
+/* the lamps' light levels as a small wash, WASH_CELLS a tile (null when no tile is lit); washDraw lays it smoothed over the board */
+function lightWash(live) {
   const S = FIGHT.S, L = lightLevels(live);
   const w = document.createElement('canvas'); w.width = S.w * WASH_CELLS; w.height = S.h * WASH_CELLS;
   const wc = w.getContext('2d'); let n = 0;
   for (let y = 0; y < S.h; y++) for (let x = 0; x < S.w; x++) if (L[y][x] > 0) {
     wc.fillStyle = 'rgba(0,0,0,' + L[y][x] + ')'; wc.fillRect(x * WASH_CELLS, y * WASH_CELLS, WASH_CELLS, WASH_CELLS); n++; }
-  UI.washed = n; UI.lightLevels = L; if (!n) return;
+  UI.washed = n; UI.lightLevels = L; if (!n) { w.width = 0; w.height = 0; return null; }
+  return w;
+}
+function washDraw(m, w, onGlass) {
+  const S = FIGHT.S;
   m.save(); m.imageSmoothingEnabled = true; m.imageSmoothingQuality = 'high';
   if (onGlass) m.drawImage(w, sx(0), sy(0), S.w * UI.tw * UI.zoom, S.h * UI.th * UI.zoom);
   else m.drawImage(w, 0, 0, S.w * UI.tw, S.h * UI.th);
@@ -7826,7 +7846,7 @@ function ringCanvas() {
     laidDim(g, nx, ny, R, w, h, 0, 0);
   } else ring.forEach(function (q) { const im = UI.imgs['fight_ground/' + G.blocks[blockBase(q.n)].src]; if (!im) { holes++; return; }
     const x = (q.bx + R) * w, y = (q.by + R) * h; blockBlit(g, mipFor(im, w / DPR), q.n, x, y, w, h); dimCell(g, q, nx, ny, x, y, w, h); });
-  if (S.night) { const dc = document.createElement('canvas'); dc.width = c.width; dc.height = c.height; dc.getContext('2d').drawImage(c, 0, 0); nightPass(g, c.width, c.height, null, 0, dc); if (!window.__RING_NEW_EACH_TIME) { dc.width = 0; dc.height = 0; } }   /* the ground's night keeps its hues */
+  if (S.night) nightGround(g, c);   /* the ground's night keeps its hues, laid in strips (no whole copy of the ring beside it) */
   /* A RING WITH A HOLE IS NEVER KEPT (10/18, measured: a second fight from AGAIN drew this ring while its blocks were still
      loading, kept it, and 35.7% of the glass stayed flat dirt for the whole fight; the key could not tell, because a canvas
      reads the same as a string every time) */

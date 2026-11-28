@@ -1,5 +1,40 @@
 # PLUMBER (the permanent pipe fixer) -- written only by PLUMBER, newest first; older blocks in handoffs/PLUMBER_ARCHIVE.md
 
+PLUMBER 10 (chat 18) 11/28, BUILD 11/28zi THE NIGHT IS LAID IN STRIPS (rule 484(a), the routine 'the whole budget again' from PLUMBER 8's
+HANDOFF READY items 1 and 2; ask row 798). records/BOHEMIA_PLUMBER_TEN_THE_IPHONE_BUDGET_AGAIN_11_28_26.md.
+  THE COUNT IN ONE PLACE (rule 495(b)): tools/bohemia_iphone_count.js (REG, SAMPLE, WHO, sampler with WHO at each phase's most, the budget
+  256 / 768). IN AND OUT, TWENTY FIGHTS and the new CAMP AND HIS PLACE require it; never paste it again.
+  RE-MEASURED ON MAIN: a fight by day 220 / 667 (canvases / all, MB); A NIGHT FIGHT 288 / 731, OVER (no gate had walked one); CAMP 274 to
+  295 of canvas, OVER; his place 144 to 195 / 635 to 731; his place then a night fight 256 / 715. The cause, by WHO: the ground's night
+  was laid with two whole copies beside the board (its day, the lamps' mask), and close in on the glass both were made again at the
+  glass's size on every redraw while the camera moved (12 MB each, thrown away).
+  CUT (each where it lives): (1) slices/BOHEMIA_FIGHT.html: the night laid in strips of half a megapixel through two kept scratch canvases
+  (nightBegin, nightStrip, nightBulbs, nightEnd, nightSteps for the camp's page, nightGround for the ring; nightPass gains dayY; nightTint2,
+  nightLamps, nightLampsSteps, lightMask folded in and gone; old way __NIGHT_WHOLE_COPIES). Same pixels to one level in 255, the ring
+  exactly; quicker (interleaved: close-in ground 146-172 vs 167-193 ms, bake 130-170 vs 181-230). (2) slices/BOHEMIA_CITY_WORLD.html
+  vbCityLand: the 2,400-square land it replaces is emptied when the new one lands (it painted again mid-fight: 3 alive, 269 MB). (3)
+  slices/BOHEMIA_SETTLEMENT_SCREEN.html townLetGo: the town's own picture (PIC) and his place's footage pictures (HF.IM) let go when
+  hidden, the picture asked again when it shows (loop); townPreload and homeBarePre skip a hidden town.
+  AFTER (merged tree): a night fight 248 to 253 / 673 to 715 (IN AND OUT 7/0 and 8/0 with its plant; its second fight is AT NIGHT now);
+  camp 184 to 194 / 622 to 683; his place 137 to 191 / 592 to 714; twenty fights upright 226 to 247 (one 266) / 670 to 734, sideways 232 /
+  724, no crash, no reload (12/0 each way, no plants). C4 PULLED DOWN 800 -> 768 (the budget itself); C5 stays 270 (the one 266).
+  NEW GATE: CAMP AND HIS PLACE THE IPHONE'S WAY (two suite entries, upright and sideways, solo, ~4.5 min each): 7/0 both ways. Its B1 is a
+  ratchet (104 MB) on what the hidden settlement screen still holds after both (78 to 99): ask row 799. It earns his buildings first with
+  HOME BASE 6's tools/bohemia_home_earned.js (rule 497; without it his place drew nothing at full size on main after 11/28zd).
+  ASK ROW 798: P1 and P2 re-aimed and biting (the dive empties what it lays, so the old way needs __DIVE_FULL_PIXELS too: 183 -> 274 -> 358
+  MB); P3 still cannot bite: the way home keeps no pictures on this walk (DIVE.keptPics fills in a later() the landing clears first):
+  FILED 800 to COMBAT SIX and MOTION. TWENTY FIGHTS with its plants is therefore 2/1 (P3) until 800 lands; without the plants 12/0.
+  PRE-PUSH (the files changed): THE NIGHT KEEPS ITS COLOUR 6/0, EVERY ENEMY READS AT NIGHT 4/0, THE CAMP LOADS IN ONE GO 6/0 (one run
+  read 9.7 s against 9 s, the next 7.8 s), THE CAMP COMES ALIVE 7/0, HIS PLACE SHARP AND WALKING 13/0, THE WHOLE LOOP PLAYS 11/0, THE PATCH
+  LAYERS 11/0 (fight hook lines down one, tightened), DEMO CURRENT 16/0, DEMO BUILD 25/0, PAGES PUBLISH 30/0 (884 of 900 MB), COLD BOOT 11/0.
+  NEXT (mine, in this order): (a) the night fight has 3 to 8 MB of canvas room: the lever is UI.boardDay (the night board's day, 21 MB, kept
+  all fight for a camp made right after: CAMP FOUR's __THE_CAMP_COMES_UP_AT_ONCE__; keep it compressed or let it go when no camp is asked),
+  then C5 270 -> 256; (b) 770 (his first map tap sometimes not taken: THE MAP ANSWERS AFTER BEGIN M1), NOT STARTED this round; (c) the
+  frame walk's biggest red (tools/bohemia_frame_walk.js --profile); (d) P3 when 800 lands; (e) 799's holders if HOME BASE 6 / UI FIVE do
+  not (a heap snapshot's retaining path for his place's picture, bare_wide / bare_tall, still held past PIC and TOWN_IMS).
+  THE BIGGEST FIXED BLOCK OF THE BUDGET (ask row 769 stands, CHARACTER 2 / WORLD 13): the map's people and idle sheets as bitmaps, 236 to
+  253 MB all session (idle sheets 2048 x 1502 for people the map draws a few dozen pixels tall).
+
 PLUMBER 8 (chat 18) 11/28, HANDOFF READY: this chat is past its context; the routine 'the whole budget again' (11/28 19:25) is the
 next chat's first job, NOT STARTED here. What it asks, and where everything is:
   1. RE-MEASURE THE WHOLE IPHONE BUDGET ON MAIN (COMBAT SIX cut the fight's peak to 496 MB; his place renders at 432 x 768): the map,

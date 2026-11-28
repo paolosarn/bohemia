@@ -2466,7 +2466,7 @@ function homeEarned(){ var L = S.home && S.home.locks; if(!L) return null; var i
    it and, at the stall, people come to buy. Every other place is untouched; COOK's and CAMP TWO's files are not edited. ==== */
 var HOME_BARE = { 'custom.webp': 'bare_wide', 'custom_tall_left.webp': 'bare_tall', 'custom_tall_right.webp': 'bare_tall' };   /* one upright picture for either side of the phone: nothing stands in either corner */
 function homeBareOn(){ return !!(S.home && S.home.planted && !S.camp && S.place && VAR && VAR.comp && HOME_BARE[VAR.comp.src]); }
-function homeBarePre(){ Object.keys(HOME_BARE).forEach(function(k){ townIm('home_base/' + HOME_BARE[k] + '.webp'); townIm('home_base/' + HOME_BARE[k] + '_night.webp'); }); }   /* a turn of the phone finds its picture in */
+function homeBarePre(){ if(townHidden()) return; Object.keys(HOME_BARE).forEach(function(k){ townIm('home_base/' + HOME_BARE[k] + '.webp'); townIm('home_base/' + HOME_BARE[k] + '_night.webp'); }); }   /* a turn of the phone finds its picture in */
 function homeBare(){
   if(!homeBareOn()){ if(VAR) VAR.bare = null; return false; }
   var b = HOME_BARE[VAR.comp.src];
@@ -3618,7 +3618,7 @@ function townImDead(url){ var T = TOWNS && S.place && !S.camp ? TOWNS[S.place.na
   ['wide','tall','tall_left','tall_right'].forEach(function(sh){ var c = T[sh]; if(c && c.src && (url.slice(-c.src.length) === c.src || (c.night_src && url.slice(-c.night_src.length) === c.night_src))) c._ok = false; });
   try{ pickVariant(true); layout(); }catch(e){} }
 function picIn(){ var im = view.night ? PIC.night : PIC.day; return !!(VAR && im && im.complete && im.naturalWidth); }
-function townPreload(){ var T = TOWNS && S.place && !S.camp ? TOWNS[S.place.name] : null; if(!T) return;
+function townPreload(){ var T = TOWNS && S.place && !S.camp ? TOWNS[S.place.name] : null; if(!T || townHidden()) return;   /* a turn's pictures for a town he has left (its idle call can land after he goes) are only weight */
   ['tall','wide','tall_left','tall_right'].forEach(function(sh){ var c = T[sh]; if(!c || !c.src || !townOk(c)) return; townIm('settlement_ground_towns/' + c.src); townIm('settlement_ground_towns/' + (c.night_src || c.src)); }); }
 function flipEase(x){ var x1 = .2, y1 = 0, x2 = 0, y2 = 1, lo = 0, hi = 1, t = x;   /* Material's standard curve, cubic-bezier(0.2, 0, 0, 1), Material's ease for things that begin and end on screen; MOTION's emphasized-decelerate (its research's container transform) is for a piece that arrives, and from a standing start it threw a building two thirds of its way in one slow frame (measured 10/26) */
   for(var i = 0; i < 20; i++){ t = (lo + hi) / 2; var c = 3*x1*t*(1-t)*(1-t) + 3*x2*t*t*(1-t) + t*t*t; if(c < x) lo = t; else hi = t; }
@@ -4970,6 +4970,12 @@ function townLetGo(){
   try{ if(window.BohemiaIdles && BohemiaIdles.release) BohemiaIdles.release(); }catch(e){}
   try{ if(window.BohemiaRigBodies && BohemiaRigBodies.release) BohemiaRigBodies.release(); }catch(e){}
   try{ if(window.BohemiaCampLook && BohemiaCampLook.away) BohemiaCampLook.away(); }catch(e){}   /* MOTION 3 __THE_CAMP_LETS_GO_WHEN_HE_LEAVES__ (ask row 560): a broken camp's board page let go, never baking behind the map */
+  /* PLUMBER 10 11/28 (rule 484(a), the iPhone's count; gates/camp_and_his_place_the_iphones_way_gate.js B1): hidden, this screen still held
+     the town's own picture in both lights (his place's, 14 MB each at the loading screen's size) and his place's footage pictures; a
+     town's picture is asked again on every open, so holding it was only weight. Both let go; the picture is asked again the moment the
+     town shows (loop), the footage's on its next paint. A camp's pictures are its board's, handed in, and the camp's own to let go. */
+  if(!S.camp){ PIC = { day: null, night: null }; }
+  HF.IM = {};
   window.__TOWN_LET_GO = (window.__TOWN_LET_GO | 0) + 1;
 }
 /* ==== __THE_TOWN_RESTS_UNDER_ITS_SHEET__ (UI FIVE 11/26, VAMILY rule 480(c), the pattern of SCAVENGE 2's rest above). MEASURED (the
@@ -5011,6 +5017,7 @@ function townUnderSheet(){
 /* ==== end __THE_TOWN_RESTS_UNDER_ITS_SHEET__ ==== */
 function loop(){
   if(window.frameElement && townHidden()){ if(!TOWN_LET_GO){ TOWN_LET_GO = true; townLetGo(); } setTimeout(function(){ requestAnimationFrame(loop); }, 250); return; }
+  if(TOWN_LET_GO && VAR && !S.camp && !PIC.day){ try{ pickVariant(true); }catch(e){} }   /* shown again with no new open: its picture asked again */
   TOWN_LET_GO = false;
   /* __THE_TOWN_RESTS_UNDER_THE_GAME__ (SCAVENGE 2 11/10, rules 400 and 444(c)): while the scavenge game is on the glass this screen is
      under its cover (opaque, the whole glass), so nothing it draws is seen, and it was drawing every frame all the same. MEASURED on the
