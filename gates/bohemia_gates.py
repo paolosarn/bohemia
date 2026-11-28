@@ -8683,6 +8683,18 @@ GATES = [
      "at four AA a day, the implants' way): G1 every new piece a real and a game price; G2 inside its band (common x4, army kit x8, the "
      "burned drone x2) or HELD by name, at most 3; G3 the charge drone cheap (his word); G4 beat-up at 55%; G5 a rocket's refill near "
      "a real one; G6 the rounds scarce (x25, a belt over a night of food for three); G7 every number sourced. green at registration, 7/0", False),
+    ('THE PAY FOLLOWS THE MEN', ['node', 'gates/the_pay_follows_the_men_gate.js', 'data'],
+     "ECONOMY FIVE 11/28, rule 491(b) ('paid to match'), 493(a). records/BOHEMIA_ECONOMY_FIVE_THE_PAY_FOLLOWS_THE_MEN_11_28_26.md "
+     "(Battle Brothers pays by type, skulls and renown, never the roster: bb_all/0827, 0828). engine/bohemia_job_pay.js sized and offer, "
+     "job_pay.json size: Z1 a killing job's fights paid for the men it deals, never under the skulls' base, held to the cap; Z2 a walk "
+     "never moves; Z3 the strong purse a raise from day 20 and under double the old rule every day; Z4 the offer is the old sum part for "
+     "part; Z5 one sum (the map's loopJobPay and the town's payShown both the engine's); Z6 the row sourced, the words draft. green at "
+     "registration, 6/0", False),
+    ('THE PAY FOLLOWS THE MEN (demo)', ['node', 'gates/the_pay_follows_the_men_gate.js', 'demo', 'phone_portrait'],
+     "ECONOMY FIVE gate: THE REAL PAGE (demo | alpha [phone_portrait | phone_landscape]): P1 twelve men of level seven are paid more than "
+     "three for the same killing job on the phone's board, the engine's number, a walk the same; P2 the town's board by real taps says "
+     "the number and 'PAID FOR ALL N OF THEM', the take carries it; P3 no page error. green at registration, 3/0 on the demo upright "
+     "and the alpha sideways, about 3 min a walk", True),
     ('HIS MAP', ['node', 'gates/his_map_gate.js'],
      "WORLD TWO gate, 10/26, row [the best of both maps] (rule 243, Paolo 10/26: 'think about Valheim's map and how Battle "
      "Brothers' map is, let's do the best of both worlds... bosses where you're able to alter the map and what's going on in the "

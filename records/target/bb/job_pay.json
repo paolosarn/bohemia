@@ -163,6 +163,21 @@
     "why": "JOBS 2 11/26, rule 485(b) ('prices move with what is scarce'), the coordinator: 'a job's pay and its client follow what the city is short of; ECONOMY THREE has the calls'. The valley's own ledger (engine/bohemia_economy.js, the map's MKT_LEDGER: water, food, meds, fuel run down every day; salvage and power have no daily need) prices a good by its days of supply (scarcityMult: 1 at 30 days and more, 40 when out). A job that brings a good the valley is short of pays (1 + share x log2(that price)) of its pay, at most cap: food short from day one (8.5 days, x3.5) +18%, a week in (x12) +36%, out (x40) +50% capped. Log, not the price itself: the ledger's siege price would make one carrying job worth forty. A job's good is read from its title's words (this list); the board asks one such job first. ECONOMY THREE's call: the share, the cap and the words",
     "source": "engine/bohemia_economy.js scarcityMult and GOODS (need); Battle Brothers' settlement situations (a food shortage, a sickness) change what a town wants and pays (bb_all wiki, Settlements)"
   },
+  "size": {
+    "value": {
+      "exp": 1,
+      "cap": 3.25,
+      "words": {
+        "say": "PAID FOR ALL {men} OF THEM",
+        "draft": true
+      }
+    },
+    "draft": true,
+    "ours": true,
+    "why": "ECONOMY FIVE 11/28 (rule 491(b) 'paid to match', rule 493(a)). A killing job's FIGHT part (fights x per_fight x the skulls, its baked row) is paid for the men it deals his company (the map's partyMath count) over the skulls' base men (base_men: 4, 6, 8): x (men / base) ^ exp, never under 1 (a small crew is never paid less, rule 303), at most cap = party_math.json job.max 13 over the smallest base 4. Battle Brothers does NOT grow a contract's pay with the roster (bb_all/0827_Game Guide.txt 'How much do they pay?': type, a random 90 to 110, the skulls, renown, economic difficulty, negotiation; bb_all/0828_Game Mechanics.txt: roster strength sets the difficulty, renown the reward) and pays a strong company through renown and the loot of bigger parties; ours keeps renown (renown.json pay_mult) and pays the men too, because the client pays for the gang his job is (realism first: a head at the fight's price). exp 1, MEASURED (tools/bohemia_economy_job_pay.js --strong: 3 men to 12, a level a five days, wages 1.1 a level): day 30 x1.17 over the base and x1.49 the old rule, day 50 x1.39 and x1.81, under double at every day; exp 0.75 gives day 50 x1.65, 0.5 x1.52. The words (size.words.say) are draft:true, WORDS'.",
+    "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz bb_all/0827_Game Guide.txt L116-139; bb_all/0828_Game Mechanics.txt L105; reference/library/grok/GROK_ASK_105_KEYBOARD_CONTRACTS_SCALING_2026_10_24.md",
+    "quote": "Contract payment scales with: Type, Random modifier, Difficulty rating (skulls), Renown, Economic difficulty, Negotiations / Renown does not factor into contract difficulty, but it does factor heavily into contract rewards"
+  },
   "pays": {
     "jb-bid-hall-church": {
       "pay": 90,

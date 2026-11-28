@@ -6087,9 +6087,10 @@ function offerSpeak(o){
       sy.appendChild(ak); S.asks = AK; } }catch(e){}
   try{ var VW = window.BohemiaJobPay ? BohemiaJobPay.violenceWord(o.id) : ''; if(VW){ var vw = document.createElement('div'); vw.className = 'trip blood'; vw.textContent = VW; sy.appendChild(vw); } }catch(e){}   /* ECONOMY 2 (rule 323 amended, ask line 321): killing work or walking pay, said */
   try{ var ST = standHere(); if(ST.word){ var sw = document.createElement('div'); sw.className = 'trip stand'; sw.textContent = ST.word; sy.appendChild(sw); } }catch(e){}   /* ECONOMY 2: the standing, said on the offer */
+  try{ var ZW = sizeWord(o); if(ZW){ var zw = document.createElement('div'); zw.className = 'trip blood size'; zw.textContent = ZW; sy.appendChild(zw); } }catch(e){}   /* ECONOMY FIVE: a bigger crew, paid for, said (rule 491(b)) */
   w.appendChild(sy); body.appendChild(w);
   var acts = document.createElement('div'); acts.className = 'acts offer';
-  var take = function(){ S.held.push(o.id); (S.heldInfo = S.heldInfo || {})[o.id] = {title:o.title, place:S.place.name}; post('contract',{contract:Object.assign({}, o, {says:o.says.replace(/\{pay\}/g, payShown(o.pay, o)), standing:{mult:standHere().mult}, short:{mult:shortHere(o).mult, good:shortHere(o).good || null}})});   /* the base pay rides on, the map adds the start's bonus once (loopJobPay) */ heard('On your map: '+o.title+', for '+o.client.name+'.'); shelf(); };
+  var take = function(){ S.held.push(o.id); (S.heldInfo = S.heldInfo || {})[o.id] = {title:o.title, place:S.place.name}; post('contract',{contract:Object.assign({}, o, {says:o.says.replace(/\{pay\}/g, payShown(o.pay, o)), standing:{mult:standHere().mult}, short:{mult:shortHere(o).mult, good:shortHere(o).good || null}, size:sizeHere(o)})});   /* the base pay rides on, the map adds the start's bonus once (loopJobPay) */ heard('On your map: '+o.title+', for '+o.client.name+'.'); shelf(); };
   var out = S.held.length >= SLOTS ? swapOut() : null, oc = out ? heldCost(out) : null;
   if(out && jobsK()){   /* __DROP_A_JOB_RIGHT_IN_THE_TOWN__ (rule 197(b)): full, so he asks once and the yes swaps in the same tap */
     /* __TWO_JOBS_AT_ONCE__ (rule 228(b)): two is the most, said plainly, and the swap for either job he holds (this town's first) */
@@ -6125,8 +6126,18 @@ function standHere(){ try{ if(window.BohemiaJobPay) return BohemiaJobPay.standin
 /* JOBS 2 11/26 __THE_WORK_FOLLOWS_WHAT_IS_SHORT__ (rule 485(b)): a job that brings what the valley is short of pays more (the map's
    ledger through BohemiaJobKinds.short); the board's number rides with the contract (short), so what he is shown is what he is paid */
 function shortHere(o){ try{ var J = window.parent && window.parent.BohemiaJobKinds; var s = (o && J && J.short) ? J.short(o) : null; return (s && +s.mult > 0) ? s : { mult: 1 }; }catch(e){ return { mult: 1 }; } }
-function payShown(p, o){ var r = S.payRule, cm = (window.BohemiaRenown ? BohemiaRenown.payMult() : 1) * (standHere().mult || 1) * (o ? shortHere(o).mult : 1);   /* __CLOUT__: the map's loopJobPay, the same sum (and the standing) */
-  return r ? Math.max(1, Math.round(((p | 0) + (r.add | 0)) * (r.mult || 1) * cm)) : Math.max(1, Math.round((p | 0) * cm)); }
+/* ECONOMY FIVE 11/28 (rule 495(b): this page carried its own copy of the map's sum): the offer is the map's loopJobPay, one sum, with this
+   town's bar and what the valley is short of handed in, and the men the job deals (sizeHere, the map's party math: rule 491(b) 'paid
+   to match'); alone (no map above it) the engine's same sum, BohemiaJobPay.offer */
+function sizeHere(o){ try{ var L = window.parent && window.parent !== window && window.parent.loopJobMen; var n = (o && typeof L === 'function') ? (L(o) | 0) : 0;
+  var z = (n > 0 && window.BohemiaJobPay && BohemiaJobPay.sized) ? BohemiaJobPay.sized(o.pay | 0, o.id, n, o.skulls) : null; return z && z.size > 1 ? { men: n, mult: z.size, base: z.baseMen } : { men: n, mult: 1 }; }catch(e){ return { men: 0, mult: 1 }; } }
+function payShown(p, o){ var st = standHere(), sh = o ? shortHere(o) : { mult: 1 };
+  try{ var LJ = window.parent && window.parent !== window && window.parent.loopJobPay; if(typeof LJ === 'function') return LJ(p | 0, S.place && S.place.name, { mult: st.mult || 1 }, o ? Object.assign({}, o, { short: { mult: sh.mult }, size: sizeHere(o) }) : null); }catch(e){}
+  var r = S.payRule, parts = { add: r ? r.add : 0, mult: r ? r.mult : 1, renown: window.BohemiaRenown ? BohemiaRenown.payMult() : 1, standing: st.mult || 1, short: sh.mult };
+  return BohemiaJobPay.offer(p, parts); }
+/* the men, said on the offer when the job is paid for more than the skulls' base (job_pay.json size.words, draft:true) */
+function sizeWord(o){ try{ var z = sizeHere(o), D = window.BohemiaJobPay && BohemiaJobPay.data ? BohemiaJobPay.data() : null, W = D && D.size && D.size.value && D.size.value.words;
+  return (z.mult > 1 && W && W.say) ? String(W.say).replace('{men}', z.men).replace('{base}', z.base) : ''; }catch(e){ return ''; } }
 function boardHere(){
   var SH = window.BohemiaBoardShelf, ids = (S.traits||[]).map(function(t){ return t.id; });
   var gone = S.held.concat(S.done || []);   /* WORLD [eyes: a done job comes back] (EYES line 114): a finished job leaves the board for good */

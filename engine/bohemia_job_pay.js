@@ -24,6 +24,8 @@
 //   BohemiaJobPay.standing(score)           -> { band, mult, pct, word }   (word '' at neutral)
 //   BohemiaJobPay.scoreOf(place, day)       -> the place's bar as the town keeps it (browser only; 50 with nothing kept)
 //   BohemiaJobPay.at(place, day)            -> standing(scoreOf(place, day))
+//   BohemiaJobPay.sized(base, id, men, sk)  -> the pay grown by the men the job deals (ECONOMY FIVE 11/28, rule 491(b))
+//   BohemiaJobPay.offer(base, parts)        -> the one sum the map and the town both show
 // node: require('./bohemia_job_pay.js')   gate: gates/a_job_pays_for_the_time_and_the_risk_gate.js
 (function (root) {
   'use strict';
@@ -164,7 +166,46 @@
   /* a base pay at a place: the standing's multiplier on it, never under one */
   function bend(pay, st) { return Math.max(1, Math.round((pay | 0) * ((st && st.mult) || 1))); }
 
+  /* ECONOMY FIVE 11/28 __THE_PAY_FOLLOWS_THE_MEN_IT_DEALS__ (rule 491(b) 'paid to match', rule 493(a), Paolo 11/27: 'the jobs not
+     scaling with my team power level'). MEASURED: a job's enemies grow with his company (the map's partyMath: the skulls' base men x
+     Battle Brothers' contract multiplier 0.94 x (strength / 100)^0.89, held 0.75..5, at most 13), and its pay did not: twelve men of
+     level seven met 13 on a two-skull crew job and were paid for 6. Battle Brothers itself does not grow a contract's pay with the
+     roster (bb_all/0827_Game Guide.txt 'How much do they pay?': type, a random 90 to 110, skulls, renown, economic difficulty,
+     negotiation; bb_all/0828: 'Renown does not factor into contract difficulty'), and its late game is paid by the loot of bigger
+     parties. Ours pays the men he has to kill (realism first: the client pays for the gang his job is, a head at the fight's price):
+     the FIGHT part of a killing job's baked base (its fights x per_fight x the skulls) grows by the men the job deals over the
+     skulls' base men (job_pay.json size: never under 1, so a small crew is never paid less, rule 303; held to size.cap), bent by
+     size.exp so the renown it also earns does not double it (the probe in tools/bohemia_economy_job_pay.js --strong). A walk's pay
+     never moves: it brings no men. Pure: the map hands the men (partyMath's count), the engine says the pay.
+       BohemiaJobPay.size(skulls, men)          -> the multiplier on the fight part (1 when the file or the men are missing)
+       BohemiaJobPay.sized(base, id, men, sk)   -> { pay, size, extra, fight, men, baseMen, violent } */
+  function baseMen(s) { return (v('base_men', { 1: 4, 2: 6, 3: 8 }) || {})[sk(s)] || 4; }
+  function size(skulls, men) {
+    var Z = v('size', null); if (!Z || !(+men > 0)) return 1;
+    var x = +men / baseMen(skulls), z = Math.pow(Math.max(1, x), Z.exp == null ? 1 : +Z.exp);
+    return Math.round(Math.max(1, Math.min(Z.cap > 0 ? +Z.cap : 3, z)) * 1000) / 1000;
+  }
+  function sized(base, id, men, skulls) {
+    var r = D && D.pays && D.pays[id], b = base | 0, s = sk((r && r.skulls) || skulls);
+    var out = { pay: b, size: 1, extra: 0, fight: 0, men: +men || 0, baseMen: baseMen(s), violent: !!(r && r.violent) };
+    if (!r || !r.violent) return out;
+    var sm = (v('skull_mult', { 1: 1, 2: 2, 3: 3 }) || {})[s] || s;
+    out.fight = Math.round((+r.fights || 0) * v('per_fight', 26) * sm * 10) / 10;
+    out.size = size(s, men);
+    out.extra = Math.max(0, Math.round(out.fight * (out.size - 1)));
+    out.pay = b + out.extra;
+    return out;
+  }
+  /* THE OFFER, ONE SUM (rule 495(b): the map's loopJobPay and the town's payShown each carried it): (the base + the start's add) x the
+     start's multiplier x clout x the town's standing x what the valley is short of, never under one. The callers hand the parts */
+  function offer(base, P) {
+    P = P || {}; var m = 1;
+    ['mult', 'renown', 'standing', 'short'].forEach(function (k) { var x = +P[k]; if (x > 0 && isFinite(x)) m *= x; });
+    return Math.max(1, Math.round(((base | 0) + (P.add | 0)) * m));
+  }
+
   var api = { base: base, violenceWord: violenceWord, standing: standing, scoreOf: scoreOf, at: at, board: board, bend: bend, bandOf: bandOf, kindOf: kindOf,
+    size: size, sized: sized, offer: offer,
     data: function () { return D; }, set: function (d, rel) { if (d) D = d; if (rel) REL = rel; } };
   if (NODE) module.exports = api; else root.BohemiaJobPay = api;
 })(typeof window !== 'undefined' ? window : this);
