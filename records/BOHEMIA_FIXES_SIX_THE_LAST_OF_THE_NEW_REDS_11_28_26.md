@@ -54,3 +54,19 @@ SCREEN SEES THE FIGHT 26/0 (150 s), THE AURA OF THE ONE YOU CONTROL 29/0, THE TH
 
 WHAT HE WOULD MEET (TAB: RUN on the alpha link, and the demo link; in a fight): a caravans man with a pistol holds a pistol, not a
 scrap of the wrong frame. It is a few pixels across at fight size.
+
+## 6. ANIMATION's last five, and BOSSES' newest three
+
+ANIMATION's five slow ones green alone: THE TOWN'S ACTIVITIES 22/0 (89 s), THE RAGDOLL HITS 19/0, THE RAGDOLL FALLS 15/0, THE CHOPPY
+FALL 7/0, THE FALL READS 12/0. All 18 walked: the one red was WHAT A MAN HOLDS (section 5).
+
+| gate | owner | verdict | the cause, and where it lives | after |
+|---|---|---|---|---|
+| THE HARD PLACES | BOSSES | LOAD | 311 s alone | 6/0 alone |
+| THE BOSS ARRIVES 4 TO 6 | BOSSES | TIMEOUT, ITS SHAPE | 12/15 in 560 s: the walk behind it (tools/bohemia_bosses_the_whole_ladder_11_26_26.js, spawned with a 560 s limit) boots the demo, fells the earlier bosses the quick way and plays three fights on AUTO; on this box (1.18x the baseline) it was killed after THE BURN, so THE SURVEYOR and THE CLIMB read red unplayed. Each alone: THE BURN 2 min (S F M E), THE SURVEYOR 2.6 min, THE CLIMB 2 min, all green. THE BURN once read L1 null and M, E false inside the three-boss run; three solo runs (the walk alone, the gate alone twice) never showed it: SEEN ONCE, NOT REPRODUCED. FIXES 5 measured the first three at 403 s alone and named the same shape. | ONE BOSS A ROW: the three suite rows (THE BOSS ARRIVES, 4 TO 6, 7 TO 9) are nine (THE BOSS ARRIVES: THE POT ... THE MACHINIST), the same gate, legs and planted fails, one boss a walk; each description says why. Run here through the gate: THE POT 15/0 (166 s), THE BURN 15/0 (207 s; one earlier try ran past a 290 s cap of mine, the AUTO fight's length varies), THE LOCKSMITH 15/0 (256 s), THE CHARGE 15/0 (277 s), THE MACHINIST 15/0 (300 s); THE SURVEYOR and THE CLIMB green in the walk together (375 s) |
+| THE BOSS ARRIVES 7 TO 9 | BOSSES | (the same shape) | | split as above; its three 15/0 each |
+
+HANDED TO BOSSES (live; not changed here): G1 'he carries his own gun from his row' is asked only when the row's weapon NAME looks like
+a gun (/Shotgun|AR$|Rifle|SMG|.../). Since this round's named champion pieces (ECONOMY FIVE 533685e54, ARMORY 3's 11/28p) THE
+MACHINIST's row says 'The Machinist's Pipe', so G1 is skipped for him without a word (THE LENS's 'The Ground-Glass Rifle' still
+matches). The leg wants the piece's own class from ARMORY's data, not its name.
