@@ -106,6 +106,7 @@ import bohemia_character_garments_legs as LEGS_ONE  # noqa: E402   (GARMENTS LEG
 import bohemia_character_garments_gear as GEAR_ONE  # noqa: E402   (GEAR 1: the 68 bags, capes, pads, scarves, belts and gloves, 10/23)
 import bohemia_character_the_first_look as FIRST  # noqa: E402   (THE FIRST LOOK: the player's paper doll in 3D, 10/23)
 import bohemia_character_the_outfit as OUTFIT  # noqa: E402   (THE OUTFIT: a person's layers that show, 10/23)
+import bohemia_character_implants as IMPLANTS  # noqa: E402   (AN IMPLANT ON THE BODY: the powered knee, 11/28, rule 486)
 CUTS.update(HAIR_ONE.CUTS)
 CUTS.update(HAIR_TWO.CUTS)
 CUTS.update(HAIR_THREE.CUTS)
@@ -207,7 +208,10 @@ def build(cut):
         # person_body too) wears what the outfit says; the mid top and how each layer sits ride the DRESS hook
         O = OUTFIT.outfit(spec)
         if O: spec['top'], spec['coat'] = O['base'], O['outer']
-        CH.DRESS[tag.upper()] = lambda L, wear=wear, kit=kit, O=O, nm=tag.upper(): OUTFIT.dress(GEAR_ONE.dress(LEGS_ONE.dress(L, **wear), kit), O, nm)
+        # AN IMPLANT (CHARACTER 5, 11/28, rule 486): his roll's own 'implants' line, dressed LAST so it can take away what it
+        # replaces (the leg under a powered knee); tools/bohemia_character_implants.py is the one place it is made
+        imp = list(spec.get('implants') or [])
+        CH.DRESS[tag.upper()] = lambda L, wear=wear, kit=kit, O=O, nm=tag.upper(), imp=imp: IMPLANTS.dress(OUTFIT.dress(GEAR_ONE.dress(LEGS_ONE.dress(L, **wear), kit), O, nm), imp)
         person_body(spec)   # A PERSON (RUN TWO [no two people alike]): his gang's look in his own skin
     body_glb = spec.get('body', 'records/character/rig/barberbody.glb'); btag = os.path.basename(body_glb)[:-4]
     sk = tuple(spec.get('skin', ('skin_deep', 3)))   # the barber's mannequin is skin_deep 3; a person wears his own step

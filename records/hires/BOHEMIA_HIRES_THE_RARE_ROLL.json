@@ -230,7 +230,7 @@
   "face_name": "BULLDOG",
   "sex": "m",
   "rare": true,
-  "who": "old guard: a Guard sergeant whose pension died with the dollar; he still stands a line like it is drill",
+  "who": "old guard: a Guard sergeant whose pension died with the dollar; he still stands a line like it is drill; he lost his left leg above the knee and walks on a salvaged powered knee a back room fitted (rule 486)",
   "facial_hair": "PATCHY BEARD",
   "new_beard": "patchy",
   "stubble": true,
@@ -244,6 +244,9 @@
    "STEEL SHIN GUARDS",
    "KHAKI ELBOW PADS",
    "DUST BEDROLL"
+  ],
+  "implants": [
+   "powered_knee"
   ]
  },
  {

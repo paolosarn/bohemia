@@ -48,10 +48,12 @@ DESIGN = [
          heritage='hispanic', tone='tan', hair_cut='HOME CLIPPERS', hair='brown', face_name='HEAVY BROW', facial_hair='FULL BEARD',
          mark_name='STITCHED GASH', top='SAGE FLANNEL', coat='BARN COAT',
          legs='DUST TROUSERS', feet='DUST BROWN BOOTS', kit=['DUST BROWN BANDOLIER', 'OLIVE LEG WRAPS', 'SALVAGE SATCHEL']),
-    dict(id='rare_5', who='old guard: a Guard sergeant whose pension died with the dollar; he still stands a line like it is drill',
+    dict(id='rare_5', who='old guard: a Guard sergeant whose pension died with the dollar; he still stands a line like it is drill; '
+             'he lost his left leg above the knee and walks on a salvaged powered knee a back room fitted (rule 486)',
          heritage='black', tone='deep', hair_cut='SALT SKULL', hair='grey', face_name='BULLDOG', facial_hair='PATCHY BEARD',
          mark_name='CHEEK SCAR', top='FIELD BUTTON-UP', coat='FIELD JACKET',
-         legs='FIELD GREEN PANTS', feet='OLIVE BOOTS', kit=['STEEL SHIN GUARDS', 'KHAKI ELBOW PADS', 'DUST BEDROLL']),
+         legs='FIELD GREEN PANTS', feet='OLIVE BOOTS', kit=['STEEL SHIN GUARDS', 'KHAKI ELBOW PADS', 'DUST BEDROLL'],
+         implants=['powered_knee']),   # CHARACTER 5, 11/28: the body piece is tools/bohemia_character_implants.py (his own boot, low)
     dict(id='rare_6', who='pit fighter: a cage fighter out of the Mob\'s pit, the crowd\'s favourite the year the lights went half out',
          heritage='black', tone='ebony', hair_cut='RAZOR LINES', hair='black', face_name='BROAD AND SQUARE', facial_hair='GOATEE',
          mark_name='CAULIFLOWER EAR', top='BLACK TANK', coat='LEATHER VEST',
@@ -119,6 +121,7 @@ def resolve(B, d):
     if d.get('coat'): P['coat'] = one('coats', d['coat'])['name']
     P['legs'] = one('trousers', d['legs'])['name']; P['feet'] = one('shoes', d['feet'])['name']
     P['kit'] = [one('kit', k)['name'] for k in d.get('kit', [])]
+    if d.get('implants'): P['implants'] = list(d['implants'])   # CHARACTER 5, 11/28 (rule 486): the barber dresses it last
     return P
 
 

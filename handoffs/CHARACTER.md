@@ -1,5 +1,29 @@
 # CHARACTER (05) -- the lane's own handoff block (newest first)
 
+CHARACTER FIVE (character-five-01gkdyus, the coordinator's VAMILY 11/28: the implant leg, then the next weakest look; rules 482, 486, 495): 11/28 (aw) LATEST -- *** SHIPPED BUILD 11/28ze THE OLD GUARD'S POWERED KNEE (rule 486, ask row 754, CHARACTER 4's NEXT (1)). ***
+TAB: VOTE (character5-the-powered-knee-11-28); RUN (a hall's post that deals the old guard, his fights once hired). Record: records/BOHEMIA_CHARACTER_FIVE_THE_POWERED_KNEE_11_28_26.md.
+WHAT: HIRES' rare_5 (the old guard, a Guard sergeant) lost his left leg above the knee: a microprocessor knee of the C-Leg kind, salvaged: a pale socket
+laminated for another man (taped), the axle and a long graphite housing, a bare pole into his own boot (a rubber sock closes the collar), an outside
+orange pack taped on, its lead into the port. Three loops (record s5); it reads at 1:1 as one leg that turns into a pole.
+AT THE ROOT (rule 495): tools/bohemia_character_implants.py is the ONE place an implant is put on a body; a person carries it as data (his roll's
+'implants' line) and the barber's build dresses it LAST (after trousers, shoes, kit, outfit) so it can take away what it replaces: his own leg is
+drawn in to the pole's axis (vertices kept: later steps read the body by index), garment and kit faces on that leg between the boot's collar and the
+ragged cut removed, the cloth over the socket let out. HIRES' design row and resolve() carry 'implants' (the other 13 re-roll byte for byte).
+FOUND AND FIXED AT THE CAUSE: DIRECTION's master rig frames the portrait on every object whose NAME holds 'head'; my first build named the axle
+'knee_head' and his face was framed knee to crown (1.33 m). Renamed knee_axle, and the module refuses a piece named head. His face, portrait.json and
+the fight's face strip are main's, byte for byte (the street re-render matched to 0 pixels over 8).
+PROOF: DEMO BUILD 25/0, MORE RARE HIRES 14/0, THE SHEETS ARE PACKED 4/0, CHARACTER IN THE VOTE TAB 9/0, VOTE TAB 66/0, PAGES PUBLISH 30/0 (885 MB),
+THE FACE IS HIS OWN FACE 18/0, THE HIRE SHOWS THE WHOLE MAN 10/0, IN AND OUT THE IPHONE'S WAY 8/0 (673 of 768 MB).
+NEXT: (1) IN FLIGHT: the House's champion's mark, a cape cut from a casino showroom's gold stage curtain (the tool and his roll line edited, not
+built: tools/bohemia_character_four_the_champions.py model|look|make champion_house_0, pack, card); (2) the keepers' champion's mark; (3) the powered arm
+into tools/bohemia_character_implants.py (a roll line, the same door) and champion_heavy_1 re-made; (4) COMBAT FIVE's half of 486(d), a man of HIS
+company who lost a leg comes back on one: then this lane dresses him by a roll line.
+SETUP ON A FRESH BOX: python3.11 -m venv /tmp/v && /tmp/v/bin/pip install bpy==4.2.0 numpy pillow; BOHEMIA_BPY=/tmp/v/bin/python. A HIRES re-make
+re-renders his face too: check face/rest_128.png against main and put main's back if it moved (his head did not).
+NEVER send_later or anything that waits on a tap (461(c)); gates in the foreground with a timeout.
+[bb Battle Brothers' retired soldier is a rare background; its wounds stay on a brother for good. Ours bought a leg back, from a dead man.]
+[analog horror: the socket is the wrong colour for the man who wears it.]
+
 CHARACTER FOUR (character-four-01gkdyuu, the routine 'CHARACTER 4: the next looks' 11/28 19:26): 11/28 (av) LATEST -- *** HANDOFF READY: the session's working memory is near its end. SHIPPED BUILD 11/28u THE BRIGAND IS ONE MAN (STAFF's routed row); a fresh CHARACTER opens on this block's NEXT. ***
 TAB: VOTE (character4-the-brigand-redressed-11-28); RUN (his place, a fight, the map). Record: records/BOHEMIA_CHARACTER_FOUR_THE_BRIGAND_IS_ONE_MAN_11_28_26.md.
 WHAT: person_town_43's still wore a grass wrap coat (the outfit's 10/23 swap; rule 159 refused grass from 10/24), his fight sheet grey: one id, three looks.
