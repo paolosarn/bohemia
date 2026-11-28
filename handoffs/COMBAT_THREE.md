@@ -11,7 +11,11 @@ THE WAY IN AT 4x (ENGAGE = 0): come 0.95 s, hold 3.84, fight start 5.76, ground 
     to finish its data, or open it when the party is first seen. Under the hold the fight's build gets 8.4% of the main thread: 53% rendering, the phone 6.9%, the dive 6.8%,
     the map 5.4%, nothing-pops 4.8% (checkVisibility 653 ms, getBoundingClientRect 327, querySelectorAll 231) (UI and MOTION's too). ***
 *** FOR RUN TWO / PLUMBER 8: the end screen draws about 3.5 s after its dark cover at 4x (the page read cold at the win); a warm end screen read during the fight. ***
-THE NEXT COMBAT CHAT'S JOBS (unchanged order below in COMBAT SIX's first block): (1b) the held and melee sheets in play; (2) the way in: the board's first frame (the ring
+(1b) MEASURED THIS ROUND, NOT SHIPPED: the held sheets cut by the kinds their men carry. A melee man's keys borrow 7 of the 14 held clips (rig_melee.json composite:
+PCarryWalk, CoverPistol, CoverHit, PIdle, PHit, PAim, CoverLong), a pistol man's 9 (77% of the sheet with the bare cover clips): only a long-gun-only look cuts (to 40%,
+about 4 MB). Built and measured on the 11 v 16 (held 98.8 -> 94.5 MB at the most, 67 -> 59 late) and taken back: ~100 lines for 4 to 8 MB. The lever left is by FACING (a
+man shows 2 to 4 of 8; a turn would reload a whole 6.4 MB sheet mid-play) or ANIMATION's packer laying each facing's cells together; research first.
+THE NEXT COMBAT CHAT'S JOBS (unchanged order below in COMBAT SIX's first block): (1b) the held and melee sheets in play, by facing (above); (2) the way in: the board's first frame (the ring
 and the board's first blit, ~1.8 s on this box's software canvas, likely far less on his iPhone: measure there or with PLUMBER 8's GPU numbers first); (3), (4) as written.
 [bb Battle Brothers reads the battle while its card is up]
 [analog horror: the tape should already be cued when he presses play]
