@@ -34,8 +34,13 @@ PLUMBER 8's HANDOFF READY items 1 to 3; ask rows 798, 770). records/BOHEMIA_PLUM
   NEXT (mine, in this order): (a) the night fight has 3 to 8 MB of canvas room: the lever is UI.boardDay (the night board's day, 21 MB, kept
   all fight for a camp made right after: CAMP FOUR's __THE_CAMP_COMES_UP_AT_ONCE__; keep it compressed or let it go when no camp is asked),
   then C5 270 -> 256; (b) the alpha's block-a-time wake back in (PLUMBER 8's 11/26zr, __THE_ALPHA_WAKES_A_BLOCK_AT_A_TIME__, taken back
-  for 770; ask row 724), its gate with it, THE MAP ANSWERS AFTER BEGIN in the suite to prove it; (c) the frame walk's biggest red
-  (tools/bohemia_frame_walk.js --profile); (d) P3 when 800 lands; (e) 799's holders if HOME BASE 6 / UI FIVE do not (a heap snapshot's
+  for 770; ask row 724), its gate with it, THE MAP ANSWERS AFTER BEGIN in the suite to prove it (this clone is shallow: the 11/26zr
+  diff is not in its history; its record is records/BOHEMIA_PLUMBER_THE_ALPHA_WAKES_A_BLOCK_AT_A_TIME_11_26_26.md); (c) THE FRAME WALK,
+  read once this round to camp (--no-alpha --stop 'camp > map', ~9 min): 0 of 21 steps inside rule 480 on this box, 1,853 frames past
+  50 ms, 110 with the page's own code; the rest DRAWING (this box's software GPU, not judged). The page's biggest: THE PINCH OUT TO THE
+  FAR STOP, one 661 ms task in BOHEMIA_CITY_WORLD.html (263 ms another; the pinch in 136 to 181 ms), then map > town 294 ms in the
+  settlement screen. Profile it (--profile --stop 'the pinch out, to the far stop'). AND THE WALK IS STALE: it no longer presses into
+  the shop, the jobs board or the lot (NOT WALKED: 'not pressed'): its buttons are this lane's to re-aim first; (d) P3 when 800 lands; (e) 799's holders if HOME BASE 6 / UI FIVE do not (a heap snapshot's
   retaining path for his place's picture, bare_wide / bare_tall, still held past PIC and TOWN_IMS).
   THE BIGGEST FIXED BLOCK OF THE BUDGET (ask row 769 stands, CHARACTER 2 / WORLD 13): the map's people and idle sheets as bitmaps, 236 to
   253 MB all session (idle sheets 2048 x 1502 for people the map draws a few dozen pixels tall).
