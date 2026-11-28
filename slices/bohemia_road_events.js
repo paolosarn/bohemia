@@ -420,8 +420,13 @@
     var d = ev && ev.data; if (!d || d.type !== 'BOHEMIA_SETTLEMENT' || d.act !== 'scavenge') return;
     var s = st(); s.scav = { place: String(d.place || ''), day: day(), used: false }; put(s); root.__ROADEV_SCAV = s.scav;
   });
+  /* THE FIRST REAL MINUTE, IN ONE PLACE (FIXES 6, 11/28, rule 495(b)): the director's first_minute_s (60, the second votes: nothing
+     happens in the first minute), counted from when this director came up (T0). step, the scavenge meet and status() read it; before,
+     step read the data and the scavenge meet its own 60000, and a checker could only guess the clock from outside (the alpha's frame
+     loads this file 7 to 9 s in, so a check stepping at the frame's 62 s stepped inside the minute) */
+  function firstMinuteLeft() { var D = (EV && EV.director) || {}; return Math.max(0, (D.first_minute_s == null ? 60 : D.first_minute_s) * 1000 - (Date.now() - T0)); }
   function scavMeet(s) {
-    if (!SQ || !s.scav || s.scav.used || day() - (s.scav.day | 0) > 1 || Date.now() - T0 < 60000) return false;
+    if (!SQ || !s.scav || s.scav.used || day() - (s.scav.day | 0) > 1 || firstMinuteLeft() > 0) return false;
     var qid = Object.keys(SQ.quests).filter(function (k) { var m = SQ.quests[k].meet || {}; return m.on === 'scavenge' && !s.quests[k] && (!m.min_day || day() >= m.min_day); })[0];
     s.scav.used = true; put(s); if (!qid) return false;
     s.seen['quest:' + qid] = day(); s.met++; s.log.push({ id: 'quest:' + qid, day: day(), at: at(), on: 'scavenge' }); put(s);
@@ -442,7 +447,7 @@
     try { if (typeof root.townGround === 'function' && root.townGround(city.x, city.y)) return false; } catch (e) {}   /* rule 381, 273: a walk into a settlement is never stopped by a card on its ground */
     var s = st(), D = EV.director || {}; s.walked++;
     if (s.scav && !s.scav.used && scavMeet(s)) { s = st(); s.last = s.walked; put(s); return true; }
-    var gate = Date.now() - T0 < (D.first_minute_s == null ? 60 : D.first_minute_s) * 1000 || day() < (D.first_day_min || 0)
+    var gate = firstMinuteLeft() > 0 || day() < (D.first_day_min || 0)
       || s.walked - s.last < (D.gap_blocks || 22) || Math.random() >= (root.__ROADEV_CHANCE != null ? root.__ROADEV_CHANCE : (D.chance_per_block || 0.06));
     if (gate) { put(s); return false; }
     var c = candidates(s), e = pickOne(c);
@@ -583,7 +588,7 @@
   function status() {
     var s = st();
     return { ready: !!EV && !!SQ, events: EV ? EV.events.length : 0, quests: SQ ? Object.keys(SQ.quests).length : 0, walked: s.walked, last: s.last, met: s.met,
-      seen: Object.keys(s.seen), flags: s.flags, held: places(), questState: s.quests, card: !!UP, fighting: !!FIGHT };
+      seen: Object.keys(s.seen), flags: s.flags, held: places(), questState: s.quests, card: !!UP, fighting: !!FIGHT, firstMinuteLeftMs: Math.round(firstMinuteLeft()) };
   }
   root.BohemiaRoadEvents = { QUIET: QUIET, load: load, ready: function () { return !!EV && !!SQ; }, step: step, fire: fire, card: card, close: close, apply: apply, tagOf: tagOf,
     places: places, here: here, arrived: arrived, status: status, questBegin: questBegin, data: function () { return { events: EV, quests: SQ }; }, up: function () { return !!UP; },

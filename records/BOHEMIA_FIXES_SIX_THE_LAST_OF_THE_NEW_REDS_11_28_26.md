@@ -70,3 +70,10 @@ HANDED TO BOSSES (live; not changed here): G1 'he carries his own gun from his r
 a gun (/Shotgun|AR$|Rifle|SMG|.../). Since this round's named champion pieces (ECONOMY FIVE 533685e54, ARMORY 3's 11/28p) THE
 MACHINIST's row says 'The Machinist's Pipe', so G1 is skipped for him without a word (THE LENS's 'The Ground-Glass Rifle' still
 matches). The leg wants the piece's own class from ARMORY's data, not its name.
+
+## 7. WORLD 14's last views
+
+| gate | verdict | the cause, and where it lives | after |
+|---|---|---|---|
+| TWELVE MORE ON THE ROAD (alpha) | STALE CLOCK, AND A RULE IN TWO PLACES | 13/1: the alpha upright, P1 'fired false' at 62 s off a town. The road's director (slices/bohemia_road_events.js) counts its first minute from when IT came up (T0), and the alpha's map frame loads it 7 to 9 s in (measured: in at 7.1 and 8.6 s of the frame's clock; a step off a town refused at 61 and 66 s, fired at 71 s); the gate waited for the frame's 62 s, so it stepped inside the minute. The game keeps its rule. And the minute lived twice in the director: step read the data's first_minute_s, the scavenge meet its own 60000 | ONE PLACE, WHERE IT LIVES: firstMinuteLeft() in the director (the data's 60 s from T0), read by step, the scavenge meet and status() (firstMinuteLeftMs); the same 60 s, nothing he meets moves. The gate waits on status().firstMinuteLeftMs (90 s at most). 14/0 alpha (fired at 69.8 s upright, 79.0 s sideways), 14/0 demo |
+| THE ROAD KNOWS HIS PLACE (demo sideways, alpha upright, alpha sideways) | LOAD | 176 to 257 s | 10/0 each |

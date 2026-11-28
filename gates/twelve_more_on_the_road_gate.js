@@ -176,7 +176,13 @@ async function page(alpha, profile, full) {
       const n = (BohemiaRoadEvents.data().events.events || []).length, w14 = (BohemiaRoadEvents.data().events.events || []).filter(e => e.lane === 'WORLD 14').length;
       try { BohemiaRoadEvents.close(false); } catch (e) {}
       return { up: Math.round(up0), fired, n, w14 }; });
-    let waited = 0; while (waited < 70000 && (await fr.evaluate(() => performance.now())) < 62000) { await pg.waitForTimeout(1000); waited += 1000; }
+    /* RE-AIMED 11/28 BY FIXES 6 (CAMP FOUR's suite: the alpha upright, P1 'fired false' at 62 s, off a town): the director counts its first
+       minute from when IT came up, and the alpha's frame loads it 7 to 9 s in (measured: the script in at 7.1 and 8.6 s of the frame's
+       clock; a step off a town refused at 61 and 66 s, fired at 71 s), so waiting for the frame's 62 s stepped inside the minute. The
+       wait is now the director's own word (status().firstMinuteLeftMs, its one firstMinuteLeft() that its step reads), 90 s at most */
+    let waited = 0, left = null;
+    while (waited < 90000) { left = await fr.evaluate(() => { try { return BohemiaRoadEvents.status().firstMinuteLeftMs; } catch (e) { return null; } });
+      if (left === 0) break; await pg.waitForTimeout(1000); waited += 1000; }
     await fr.evaluate(() => { try { loopClose(); } catch (e) {} });
     let mapUp = true; try { await d.toMap(); } catch (e) { mapUp = false; }   /* the road's director runs on the map (MODE city); a standing alpha drops to the street, so he pinches out, as a player does */
     const p1b = await fr.evaluate(() => { try { const s = JSON.parse(localStorage.getItem('bohemia.roadevents.v1') || '{}'); s.walked = 500; s.last = 0; localStorage.setItem('bohemia.roadevents.v1', JSON.stringify(s)); } catch (e) {}
