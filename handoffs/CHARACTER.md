@@ -1,5 +1,17 @@
 # CHARACTER (05) -- the lane's own handoff block (newest first)
 
+CHARACTER FOUR (character-four-01gkdyuu, the routine 'CHARACTER 4: the next looks' 11/28 19:26): 11/28 (av) LATEST -- *** SHIPPED BUILD 11/28u THE BRIGAND IS ONE MAN (STAFF's routed row). ***
+TAB: VOTE (character4-the-brigand-redressed-11-28); RUN (his place, a fight, the map). Record: records/BOHEMIA_CHARACTER_FOUR_THE_BRIGAND_IS_ONE_MAN_11_28_26.md.
+WHAT: person_town_43's still wore a grass wrap coat (the outfit's 10/23 swap; rule 159 refused grass from 10/24), his fight sheet grey: one id, three looks.
+Re-dressed at the source (his roll: a BONE SHOULDER SHIRT under the ASH WRAP COAT, layers that read apart) and re-made through every set by each owner's
+command (tools/bohemia_character_the_company_dressed_remake.sh town_43; STAFF's camp bodies walk + pack; ANIMATION's people_pack). AT THE ROOT: STAFF's
+camp pack cuts a re-made man's face tile again (it kept the old one); RUN's bake gains bake_rows (one man's rows re-laid in a baked sheet with bake()'s own
+rule, for a sheet whose other men's renders are not on the box). FOR STAFF: his Stand matches his still now: render and pack his 'drink'.
+THE IMPLANT (the routine's second job), MEASURED, NOT BUILT: the arm reads only on a bare forearm and every rare recruit wears sleeves; the piece that reads
+next is the LEG (powered_knee: the pylon below a cut trouser leg), a body-model job (record section 5).
+NEXT: (1) the implant leg, with HIRES for who wears it; (2) the House's and the keepers' champions a bigger mark; (3) the weakest look the fight or the map
+shows (measure first: the twelve men of a map sheet side by side, the enemy pools at 1:1).
+
 CHARACTER FOUR (character-four-01gkdyuu): 11/28 (au) LATEST -- *** SHIPPED BUILD 11/28i EVERY BAND'S CHAMPION (the eight other factions; the block below's NEXT (1)). ***
 TAB: VOTE (character4-the-eight-champions-11-28); RUN (a three-star late fight of any human faction that carries a champion).
 WHAT: one champion a faction for the House, the watch, the keepers, the water people, the flock, the hired guns, the takers and the casino (FACTION_TYPES in

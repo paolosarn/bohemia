@@ -62,6 +62,30 @@ def frames(g, d):
     return out
 
 
+
+def bake_rows(png, js, look, src):
+    """ONE MAN RE-LAID IN A BAKED SHEET (CHARACTER 4, 11/28): a re-dressed man's rows of a sheet of twelve, from his new renders, with
+    bake()'s own rule (his picture's middle on the cell's middle, the lowest painted row of his eight standing turns on the cell's
+    ground line), every other man's cells as they were; the sheet held to 256 colours as bake() holds it. For a sheet whose other men's
+    renders are not on this box (they are .gitignore'd): a whole bake would need all twelve re-rendered"""
+    meta = json.load(open(js)); w, h, foot = meta['w'], meta['h'], meta['foot']; gi = meta['gangs'].index(look)
+    sheet = Image.open(png).convert('RGBA'); base = src(look)
+    st = [Image.open(os.path.join(base, 'rig_%s.png' % d)).convert('RGBA') for d in meta['dirs']]
+    gfoot = max(im.getbbox()[3] for im in st); laid = lost = 0
+    for di, d in enumerate(meta['dirs']):
+        row = gi * len(meta['dirs']) + di
+        for c in range(meta['cols']):
+            p = os.path.join(base, 'rig_%s.png' % d) if c == 0 else os.path.join(base, 'rig_Anim_0_%s_k%02d.png' % (d, c - 1))
+            if c and look not in meta.get('walks', []): continue   # a sheet that does not walk him keeps his walk cells empty
+            if not os.path.exists(p): continue
+            im = Image.open(p).convert('RGBA'); cell = Image.new('RGBA', (w, h), (0, 0, 0, 0))
+            cell.paste(im, (w // 2 - im.size[0] // 2, foot - gfoot), im)
+            lost += int(sum(1 for a in im.getchannel('A').getdata() if a)) - int(sum(1 for a in cell.getchannel('A').getdata() if a))
+            sheet.paste(cell, (c * w, row * h)); laid += 1
+    sheet.quantize(256, method=Image.FASTOCTREE, dither=Image.NONE).save(png, optimize=True)
+    print('%s: %s re-laid, %d cells, %d px outside his cells' % (os.path.basename(png), look, laid, lost))
+
+
 def main():
     global SET, GANGS
     for name in SETS:

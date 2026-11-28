@@ -115,13 +115,15 @@ def pack():
     have = set(F['order']) | set(l for M in more for l in M.get('order', []))
     mine = [t for t in camp if t in I['looks'] and t not in have and os.path.exists(os.path.join(ROOT, P.OUT, t, 'face', 'rest_128.png'))]
     M = next((m for m in more if m.get('file') == 'faces_camp.webp'), None)
-    if mine:
+    # CHARACTER 4, 11/28: a man of this run already on the strip was re-made (re-dressed at the source): his tile is cut again from his face
+    again = [t for t in camp if M is not None and t in M['order'] and os.path.exists(os.path.join(ROOT, P.OUT, t, 'face', 'rest_128.png'))]
+    if mine or again:
         if M is None: M = {'file': 'faces_camp.webp', 'order': [], 'what': 'STAFF [the camp bodies] 11/21 (VAMILY rule 468): the camp people\'s faces, the head of each one\'s own model (records/target/character/barber/person_<id>/face/rest_128.png)'}; more.append(M)
         order = M['order'] + mine
         out = Image.new('RGBA', (S * len(order), S), (0, 0, 0, 0))
         old = Image.open(os.path.join(FR, M['file'])).convert('RGBA') if M['order'] and os.path.exists(os.path.join(FR, M['file'])) else None
         for i, l in enumerate(order):
-            if old is not None and l in M['order']: j = M['order'].index(l); out.paste(old.crop((j * S, 0, j * S + S, S)), (i * S, 0))
+            if old is not None and l in M['order'] and l not in again: j = M['order'].index(l); out.paste(old.crop((j * S, 0, j * S + S, S)), (i * S, 0))
             else: out.paste(Image.open(os.path.join(ROOT, P.OUT, l, 'face', 'rest_128.png')).convert('RGBA').resize((S, S), Image.BOX), (i * S, 0))
         real_save(out, os.path.join(FR, M['file']), 'WEBP', quality=85, alpha_quality=100, method=6)
         M['order'] = order

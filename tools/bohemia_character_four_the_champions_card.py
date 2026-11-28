@@ -149,9 +149,49 @@ def card_eight():
     print('card', c.size, int((100 + 2 * cell_h) * 480 / W))
 
 
+
+def card_brigand(base):
+    """THE BRIGAND RE-DRESSED (11/28, STAFF's routed row): his still, his fight frame and his map cell, before (main <base>: the grass
+    wrap coat the outfit picked on 10/23 and rule 159 refused from 10/24, so no render could match the still) and now (his ash wrap
+    coat over a bone shoulder shirt, re-made through every set he is drawn in)"""
+    import io, subprocess
+    def at(path, sha=None):
+        if sha: return Image.open(io.BytesIO(subprocess.run(['git', 'show', '%s:%s' % (sha, path)], cwd=ROOT, capture_output=True).stdout)).convert('RGBA')
+        return Image.open(os.path.join(ROOT, path)).convert('RGBA')
+    def tight(im): return im.crop(im.getbbox())
+    def fightS(sha):
+        I = json.loads(subprocess.run(['git', 'show', '%s:slices/fight_rig/fight_rig.json' % sha], cwd=ROOT, capture_output=True).stdout) if sha else json.load(open(os.path.join(FR, 'fight_rig.json')))
+        e = I['looks']['person_town_43']; s = at('slices/fight_rig/' + e['file'], sha); return tight(s.crop((0, 0, e['w'], e['h'])))
+    def mapS(sha):
+        j = json.load(open(os.path.join(ROOT, 'slices/rig_mix/town_4.json'))); gi = j['gangs'].index('person_town_43'); w, h = j['w'], j['h']
+        return tight(at('slices/rig_mix/town_4.png', sha).crop((0, gi * 8 * h, w, gi * 8 * h + h)))
+    W = 1000; BG, INK, DIM, GROUND, GOLD = (24, 21, 18), (226, 214, 190), (150, 138, 116), (118, 106, 88), (224, 160, 64)
+    c = Image.new('RGB', (W, 600), BG); g = ImageDraw.Draw(c)
+    g.text((20, 16), 'THE BRIGAND AT YOUR PLACE, RE-DRESSED', font=font(28, True), fill=INK)
+    g.text((20, 56), 'His saved picture wore a grass-green coat the clothing rules now refuse, so no new render could match it', font=font(15), fill=DIM)
+    g.text((20, 78), 'and he could not be given his drink. Now one man everywhere: an ash wrap coat over a bone shirt.', font=font(15), fill=DIM)
+    y = 110
+    for tag, sha in (('BEFORE', base), ('NOW', None)):
+        g.rectangle((20, y, W - 20, y + 220), fill=GROUND); g.text((28, y + 6), tag, font=font(14, True), fill=(40, 34, 28))
+        x = 100
+        for f in ('S', 'SE', 'E'):
+            im = tight(at('records/target/character/barber/person_town_43/rig_%s.png' % f, sha)); big = im.resize((im.size[0] * 2, im.size[1] * 2), Image.NEAREST)
+            c.paste(big, (x, y + 212 - big.size[1]), big); x += big.size[0] + 14
+        x += 40
+        for lab, im in (('THE FIGHT', fightS(sha)), ('THE MAP', mapS(sha))):
+            c.paste(im, (x, y + 212 - im.size[1]), im); g.text((x - 6, y + 30), lab, font=font(11, True), fill=(40, 34, 28)); x += im.size[0] + 50
+        y += 236
+    g.text((20, y + 4), 'Left: his still at twice the size; then his fight frame and his map cell at the game\'s own size.', font=font(14), fill=DIM)
+    c = c.crop((0, 0, W, y + 30))
+    c.save(os.path.join(D, 'CHARACTER_FOUR_THE_BRIGAND_REDRESSED.webp'), 'WEBP', quality=90)
+    c.crop((0, 0, W, 346)).resize((480, 166), Image.LANCZOS).save(os.path.join(ROOT, 'records/target/vote_first/character4-the-brigand-redressed-11-28.webp'), 'WEBP', quality=86)
+    print('card', c.size)
+
+
 if __name__ == '__main__':
     import sys as _s
     if len(_s.argv) > 1 and _s.argv[1] == 'eight': card_eight(); raise SystemExit
+    if len(_s.argv) > 2 and _s.argv[1] == 'brigand': card_brigand(_s.argv[2]); raise SystemExit
     import sys
     if len(sys.argv) > 2: card_bands(sys.argv[1], sys.argv[2])
     else: card()

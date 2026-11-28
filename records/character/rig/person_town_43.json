@@ -1,14 +1,13 @@
 {
  "look": "PERSON_TOWN_43",
- "shape": "person_town_43: a person of the Body, his own skin skin_mid 3, SHOULDER LONGLINE under GRASS WRAP COAT",
+ "shape": "person_town_43: a person of the Body, his own skin skin_mid 3, BONE SHOULDER SHIRT under ASH WRAP COAT",
  "worn": {
   "hair": "TEMPLE TAPER",
-  "base": "SHOULDER LONGLINE",
+  "base": "BONE SHOULDER SHIRT",
   "legs": "CROPPED BLACK DENIM",
   "feet": "WHITE SNEAKERS",
-  "outer": "GRASS WRAP COAT",
+  "outer": "ASH WRAP COAT",
   "outfit": [
-   "SHOULDER LONGLINE read as one with ASH WRAP COAT (72 and 70 of 255) and no colour of that top reads apart: the same coat in GRASS WRAP COAT (160)",
    "the sleeve ends short of the cuff under it"
   ]
  },
@@ -42,7 +41,7 @@
   "person_town_43_shirt": 67584,
   "person_town_43_collar": 1536,
   "person_town_43_cuffs": 2048,
-  "person_town_43_longline": 4256,
+  "person_town_43_hem": 1792,
   "person_town_43_coat": 69340,
   "person_town_43_coat_skirt": 6048,
   "person_town_43_collar.001": 1536,
@@ -77,29 +76,29 @@
    0.8
   ],
   "person_town_43_belt": [
-   0.0545,
-   0.1878,
-   0.013
+   0.0232,
+   0.0232,
+   0.0262
   ],
   "person_town_43_coat": [
-   0.2016,
-   0.4508,
-   0.0999
+   0.0612,
+   0.0612,
+   0.0704
   ],
   "person_town_43_coat_skirt": [
-   0.2016,
-   0.4508,
-   0.0999
+   0.0612,
+   0.0612,
+   0.0704
   ],
   "person_town_43_collar": [
-   0.0595,
-   0.0648,
-   0.0802
+   0.3763,
+   0.3231,
+   0.2086
   ],
   "person_town_43_cuffs": [
-   0.0595,
-   0.0648,
-   0.0802
+   0.3763,
+   0.3231,
+   0.2086
   ],
   "person_town_43_eyes": [
    0.0212,
@@ -131,10 +130,15 @@
    0.3916,
    0.3372
   ],
+  "person_town_43_hem": [
+   0.3763,
+   0.3231,
+   0.2086
+  ],
   "person_town_43_knot": [
-   0.0545,
-   0.1878,
-   0.013
+   0.0232,
+   0.0232,
+   0.0262
   ],
   "person_town_43_laces_0": [
    0.4179,
@@ -145,11 +149,6 @@
    0.4179,
    0.3916,
    0.3372
-  ],
-  "person_town_43_longline": [
-   0.0595,
-   0.0648,
-   0.0802
   ],
   "person_town_43_midsole_0": [
    0.9131,
@@ -172,9 +171,9 @@
    0.0844
   ],
   "person_town_43_shirt": [
-   0.0595,
-   0.0648,
-   0.0802
+   0.3763,
+   0.3231,
+   0.2086
   ],
   "person_town_43_shoe": [
    0.6654,
@@ -232,9 +231,9 @@
    0.0176
   ],
   "person_town_43_wrap_edge": [
-   0.0545,
-   0.1878,
-   0.013
+   0.0232,
+   0.0232,
+   0.0262
   ]
  }
 }
