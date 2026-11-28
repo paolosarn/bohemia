@@ -19,7 +19,6 @@
   function CB() { return root.BohemiaCamp || null; }
   function W() { var C = CB(), R = C && C.staffRules ? C.staffRules() : null; return (R && R.words) || {}; }
   function fill(t, o) { return String(t || '').replace(/\{(\w+)\}/g, function (m, k) { return o[k] != null ? String(o[k]) : m; }); }
-  function esc(t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function people() { var C = CB(); try { return C && C.staff ? C.staff() : []; } catch (e) { return []; } }
   function first(p) { return String(p.name || p.role || '').split(' ')[0]; }
   function pron(p) { var C = CB(), r = C && C.row ? C.row(p.id) : null, f = (p.sex || (r && r.sex)) === 'f'; return { his: f ? 'her' : 'his', he: f ? 'she' : 'he' }; }
