@@ -352,7 +352,7 @@ TYPES = {
 ORDER = list(TYPES)
 POOL = {t: TYPES[t]['row'] for t in ORDER}
 NEW_HATS = ('HUBCAP KETTLE', 'MAIL COIF', 'COYOTE PELT', 'BIKE HELMET BONE', 'BIKE HELMET RED', 'BIKE HELMET ASH',
-            'GAMBLER HAT SOOT', 'GAMBLER HAT DUST')
+            'GAMBLER HAT SOOT', 'GAMBLER HAT DUST', 'BISON SKULL')   # BISON SKULL: CHARACTER 5, 11/28, the keepers' champion
 # the gambler's hat (11/18, the Duelist): its felt, its band (the hired guns' ink, dusted), its feather and the feather's bars
 GAMBLER = {'GAMBLER HAT SOOT': dict(felt=(38, 35, 33), band=(84, 92, 150), quill=(176, 160, 128), bar=(92, 56, 36)),
            'GAMBLER HAT DUST': dict(felt=(112, 98, 78), band=(84, 92, 150), quill=(30, 28, 30), bar=None)}
@@ -1210,6 +1210,60 @@ def head_pieces(cut, L):
             B0 = C + base
             multi(fe, [(G['bar'], lambda q: int(((q + C) - B0).length / 0.017) % 2 == 1 and ((q + C) - B0).length > 0.03)])
         made.append(fe)
+    # ---- THE BISON SKULL (CHARACTER 5, 11/28: the keepers' champion's mark; CHARACTER 4's NEXT 'the pelt's head over strips his men
+    # wear'): the bleached skull of a lab-made ancient bison (Bison antiquus, the valley's own Ice Age beast, the beasts law) worn as
+    # a helm: its cranium over his crown, its broad frontal plate down over his brow with the orbits dark at its sides, the horn cores
+    # in their dark sheaths out to the sides and up at the tips (about 80 cm tip to tip: a silhouette at 110 px where the pelt's head
+    # was ten pixels his men also wear), the lab's tag still wired to the left horn's base ------------------------------------------
+    # BUILT, NOT WORN YET (CHARACTER 5, 11/28, records/BOHEMIA_CHARACTER_FIVE_THE_HOUSE_CHAMPION_CAPE_11_28_26.md s6): on the keepers'
+    # champion it read, but the fight's cell (110 px over the foot) cut his skull in 110 of 200 cells (52 with the coyote's head);
+    # it goes on him when COMBAT's cell has the headroom
+    elif cut == 'BISON SKULL':
+        # loop 2 (looking, x3 beside his men): the bone came out near white and the horns read as a goat's: the bone a value
+        # dirtier, the horns 27 cm out from the skull (Bison antiquus spread about 90 cm), thicker at the root
+        SKULL, SKULL_DK, SHEATH, CORE = (176, 164, 138), (128, 116, 94), (46, 40, 36), (160, 148, 122)
+        def thick(pos, nor):   # bone: smooth, thicker over the crown where the skull's own bone is
+            return [0.020 + 0.012 * sstep(0.08, 0.17, (p - C).z) for p in pos]
+        capm = shell('skull_cap', lambda q: q.z > 0.070 - 0.090 * sstep(1.2, 2.6, abs(az_of(q))), thick, subdiv=2, rim=0.004)
+        capm.data.materials.clear(); capm.data.materials.append(mat('skull_bone', SKULL, 0.85))
+        multi(capm, [(SKULL_DK, lambda q: abs(math.sin(19 * az_of(q) + 37 * q.z)) > 0.985 or (abs(az_of(q)) > 2.4 and q.z < 0.10))])
+        made.append(capm)
+        # the frontal plate: broad and flat, lying forward and down over his brow from the crown's front, 2.8 cm thick
+        rb = skull_r(0.0, 0.090) or 0.118
+        base = C + Vector((0, -(rb + 0.012), 0.150)); fwd = Vector((0, -0.55, -1.0)).normalized()
+        bm = bmesh.new()
+        for vv in bmesh.ops.create_cube(bm, size=2.0)['verts']:
+            x, y, z = vv.co; t = (1 - z) / 2                      # 0 at the horns' line, 1 at the nose's stump over his brow
+            vv.co = base + Vector((x * (0.085 - 0.022 * t), -0.014 * (y + 1), 0)) + fwd * (t * 0.110)
+        bmesh.ops.subdivide_edges(bm, edges=bm.edges[:], cuts=2, use_grid_fill=True)
+        fp = solid_bm(bm, 'skull_plate', SKULL, 0.85)
+        multi(fp, [(SKULL_DK, lambda q: abs(q.x) < 0.010)])       # the suture down the middle
+        made.append(fp)
+        bm = bmesh.new()
+        for sx in (1, -1):   # the orbits at the plate's sides, empty
+            ballb(bm, base + fwd * 0.040 + Vector((sx * 0.082, -0.012, 0)), 0.020, seg=8, ring=5, sq=(0.8, 1.0, 1.1))
+        made.append(solid_bm(bm, 'skull_orbits', (22, 19, 17), 0.95))
+        # the horns: from the cranium's sides, out, a little forward, up at the tips; the bone core shows where the sheath broke
+        for sx in (1, -1):
+            az = sx * 1.30; r0 = skull_r(az, 0.138) or 0.105
+            out = Vector((math.sin(az), -math.cos(az), 0.0))
+            root = C + Vector((0, 0, 0.138)) + out * (r0 + 0.008)
+            N = 10; OUT = 0.235
+            # loop 3 (his fight sheet: 3,942 px outside the fight's cell, 2,237 of them over its 110 px headroom, the rest the tips at
+            # its sides in the falls): 23.5 cm out, the tips rising 3 cm, not 8, and reaching forward instead
+            pts = [root + Vector((sx * OUT * (k / N), -0.075 * (k / N) ** 1.5, 0.042 * (k / N) ** 2.4 - 0.012 * (k / N))) for k in range(N + 1)]
+            rad = lambda t: 0.050 * (1 - t) ** 1.2 + 0.008 * t
+            bm_c, bm_s = bmesh.new(), bmesh.new()
+            for k in range(N):
+                t0, t1 = k / N, (k + 1) / N; b_ = bm_c if t0 < 0.22 else bm_s
+                cylb(b_, pts[k], pts[k + 1], rad(t0), rad(t1), seg=12)
+                if k: ballb(b_, pts[k], rad(t0), seg=12, ring=6)
+            made.append(solid_bm(bm_c, 'skull_core_%d' % (sx > 0), CORE, 0.8))
+            made.append(solid_bm(bm_s, 'skull_sheath_%d' % (sx > 0), SHEATH, 0.6))
+            if sx > 0:   # the lab's tag, still wired to the horn's base
+                bm = bmesh.new(); tp = pts[2] + Vector((0, -0.030, -0.040))
+                for vv in bmesh.ops.create_cube(bm, size=1.0)['verts']: vv.co = tp + Vector((vv.co.x * 0.028, vv.co.y * 0.006, vv.co.z * 0.024))
+                made.append(solid_bm(bm, 'skull_tag', TAG, 0.8))
     return made
 
 

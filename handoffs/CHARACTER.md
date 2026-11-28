@@ -1,5 +1,23 @@
 # CHARACTER (05) -- the lane's own handoff block (newest first)
 
+CHARACTER FIVE (character-five-01gkdyus): 11/28 (ay) LATEST -- *** THE KEEPERS' CHAMPION: BUILT, MEASURED, NOT SHIPPED (STOP PRODUCING's tell, three loops). Nothing in the game changed. ***
+WHAT: a lab-made ancient bison's skull as his helm (tools/bohemia_character_the_nine_enemies.py head_pieces 'BISON SKULL', in NEW_HATS, worn by
+nobody). It reads in his stills (horns out past his shoulders, where his men wear the coyote's head), but the fight's cell (110 px over the foot)
+cuts his skull in his hit and fall frames: 110 of 200 cells touch the cell's edge, against 52 with the coyote (the House's champion 19, unchanged by
+the cape). His look is main's, byte for byte. Record: records/BOHEMIA_CHARACTER_FIVE_THE_HOUSE_CHAMPION_CAPE_11_28_26.md s6.
+FOR THE COORDINATOR / COMBAT: the cell's headroom is the blocker for every tall champion mark (CHARACTER 4 routed the road crews' crowns and plumes
+the same). When the cell has room: the Keeper Champion's hat 'BISON SKULL' in tools/bohemia_character_four_the_champions.py and champion_keepers_0's
+roll line, then that tool's make (delete his street made.txt first) and pack, tools/bohemia_run_the_sheets_packed.py, and a card in
+tools/bohemia_character_five_the_champion_marks_card.py (CARDS; the House's is there).
+ALSO THIS BLOCK: the House card's tool is now tools/bohemia_character_five_the_champion_marks_card.py (one tool, a card per champion); the VOTE
+card's recipe and the record name it.
+NEXT (in order): (1) the powered arm into tools/bohemia_character_implants.py (a roll line, the barber's door) and champion_heavy_1 re-made; (2) the
+weakest look the map or his place shows (measure first: the twelve men of a map sheet side by side, the enemy pools at 1:1), with the edge-touch
+count above as a check on every sheet made; (3) the keepers' skull when the cell allows; (4) COMBAT FIVE's half of rule 486(d).
+NEVER send_later or anything that waits on a tap (461(c)); gates in the foreground with a timeout.
+[bb Battle Brothers' barbarian champions wear horned helms; ours waits for the room to wear his.]
+[analog horror: a skull that does not fit in the frame, cut off at the top every time he is hit.]
+
 CHARACTER FIVE (character-five-01gkdyus): 11/28 (ax) LATEST -- *** SHIPPED BUILD 11/28zf THE HOUSE'S CHAMPION IN THE CURTAIN (CHARACTER 4's NEXT (2), half). ***
 TAB: VOTE (character5-the-house-champion-cape-11-28); RUN (a late hard fight against the House that carries its champion).
 Record: records/BOHEMIA_CHARACTER_FIVE_THE_HOUSE_CHAMPION_CAPE_11_28_26.md.

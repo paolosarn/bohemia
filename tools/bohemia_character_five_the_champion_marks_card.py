@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""THE HOUSE'S CHAMPION GETS HIS MARK: the VOTE card (CHARACTER 5, 11/28/26; CHARACTER 4's NEXT 'the gold sits small on his shoulders').
+"""THE CHAMPIONS' MARKS: the VOTE cards (CHARACTER 5, 11/28/26; CHARACTER 4's NEXT: the House's and the keepers' champions a bigger mark). A card per champion in CARDS.
 
 One of his men (enemy_house_shield_0), the champion BEFORE (main's stills and fight sheet out of git at BEFORE) and NOW (the cape cut
 from a casino showroom's gold stage curtain, over the tabard; tools/bohemia_character_four_the_champions.py), every turn at twice the
 fight's size, then the fight's own frames at one to one on the ground's colour. Helpers are the knee card's (one place).
 
-    python3 tools/bohemia_character_five_the_house_cape_card.py
+    python3 tools/bohemia_character_five_the_champion_marks_card.py [house]
 """
 import json, os, sys
 from PIL import Image, ImageDraw
@@ -15,13 +15,19 @@ sys.path.insert(0, os.path.join(ROOT, 'tools'))
 import bohemia_character_five_the_powered_knee_card as K   # noqa: E402
 
 D = os.path.join(ROOT, 'records/target/character/the_champions')
-FIRST = os.path.join(ROOT, 'records/target/vote_first/character5-the-house-champion-cape-11-28.webp')
-BEFORE = '09e8c170b'
-CHAMP, MAN = 'enemy_champion_house_0', 'enemy_house_shield_0'
 STILL = 'records/character/enemies_nine_street/%s/rig_%s.png'
+CARDS = {
+    'house': dict(champ='enemy_champion_house_0', man='enemy_house_shield_0', before='09e8c170b',
+                  out='CHARACTER_FIVE_THE_HOUSE_CHAMPION_CAPE.webp', first='character5-the-house-champion-cape-11-28.webp',
+                  title='THE HOUSE\'S CHAMPION: A CAPE YOU SEE FROM ACROSS THE BOARD',
+                  lines=('His gold was a thin edge on his shoulders, so he looked like one of his men. Now a cape',
+                         'cut from a casino showroom\'s gold stage curtain hangs over his tabard to below the knee.')),
+}
 
 
-def card():
+def card(which):
+    S = CARDS[which]; CHAMP, MAN, BEFORE = S['champ'], S['man'], S['before']
+    FIRST = os.path.join(ROOT, 'records/target/vote_first', S['first'])
     W = 1000
     BG, INK, DIM, GROUND = (24, 21, 18), (226, 214, 190), (150, 138, 116), (74, 66, 54)
     rows = [('ONE OF HIS MEN', [K.git_image(STILL % (MAN, t), BEFORE) for t in K.TURNS]),
@@ -33,9 +39,8 @@ def card():
               (CHAMP, Image.open(os.path.join(ROOT, 'slices/fight_rig/%s.webp' % CHAMP)).convert('RGBA'))]
     H = 110 + 3 * 270 + 250
     c = Image.new('RGB', (W, H), BG); g = ImageDraw.Draw(c)
-    g.text((20, 16), 'THE HOUSE\'S CHAMPION: A CAPE YOU SEE FROM ACROSS THE BOARD', font=K.font(24, True), fill=INK)
-    g.text((20, 54), 'His gold was a thin edge on his shoulders, so he looked like one of his men. Now a cape', font=K.font(17), fill=DIM)
-    g.text((20, 76), 'cut from a casino showroom\'s gold stage curtain hangs over his tabard to below the knee.', font=K.font(17), fill=DIM)
+    g.text((20, 16), S['title'], font=K.font(24, True), fill=INK)
+    for i, line in enumerate(S['lines']): g.text((20, 54 + 22 * i), line, font=K.font(17), fill=DIM)
     y = 110
     for name, row in rows:
         g.text((20, y), '%s, EVERY TURN, TWICE THE FIGHT\'S SIZE' % name, font=K.font(16, True), fill=DIM)
@@ -53,12 +58,12 @@ def card():
             bb = im.getbbox(); im = im.crop(bb) if bb else im
             c.paste(im, (x, y + 30 + 180 - im.size[1]), im); x += im.size[0] + 12
         x += 40
-    out = os.path.join(D, 'CHARACTER_FIVE_THE_HOUSE_CHAMPION_CAPE.webp')
+    out = os.path.join(D, S['out'])
     c.save(out, 'WEBP', quality=90)
     os.makedirs(os.path.dirname(FIRST), exist_ok=True)
     c.crop((0, 0, W, 650)).resize((480, 312), Image.LANCZOS).save(FIRST, 'WEBP', quality=86)
-    print('card', c.size, os.path.getsize(out) // 1024, 'KB')
+    print('card', which, c.size, os.path.getsize(out) // 1024, 'KB')
 
 
 if __name__ == '__main__':
-    card()
+    for w in (sys.argv[1:] or CARDS): card(w)
