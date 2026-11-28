@@ -1,6 +1,18 @@
 # WORLD THIRTEEN (one file per lane, written only by WORLD THIRTEEN and from 11/27 by WORLD SIXTEEN, its successor: the map's draw loop
 # and its people; newest block on top)
 
+WORLD SIXTEEN (11/28, round three, the routine 'the roads' own life, never choppy'; rules 485(b), 494, 495): BUILD 11/28o - THE ROADS'
+OWN LIFE, BUILT, NOT YET SEEN. Record: records/BOHEMIA_WORLD_SIXTEEN_THE_ROADS_OWN_LIFE_11_28_26.md. VOTE world16-the-roads-own-life-11-28.
+- RULE 495 FROM NOW: the map page's patch layers only go down (gates/the_patch_layers_only_go_down_gate.js). This round's work is its own
+  module, slices/bohemia_map_traffic.js (BohemiaTraffic: lines between towns not feuding, two trucks a line on the paved road by day,
+  the clock read smoothed so they roll every frame, burnt-car wrecks apart), called once a frame from the parties' pass; the old
+  one-column truck and its 420 ms tween retired (hook lines 1788 -> 1787, the ratchet lowered).
+- Gate THE ROADS' OWN LIFE 7/0 (new, in the suite). Caps: BohemiaAmbient road_truck 8, road_wreck 6.
+- NEXT, MINE: (1) fold __THE_CITY_GOES_TO_WORK__ and __THE_CARAVAN_DRIVES__ out of the map page into a module beside this one (rule
+  495(c): two blocks fewer); the commuters can read BohemiaTraffic.clockNow() for the same smooth roll; (2) a crew that meets a caravan of
+  the town it feuds with leaves a fresh wreck (4 such meetings in three days on the demo valley, most at a town's edge); (3) the map's
+  side of JOBS 2's new kinds as they land (GAP 1 the town-to-town patrol, GAP 2 the road crews). NEVER a tool that waits for a tap.
+
 WORLD SIXTEEN (11/27, round two, rule 494(d), the map's side of the caravan): BUILD 11/27zs - THE CARAVAN DRIVES, BUILT, NOT YET SEEN.
 Record: records/BOHEMIA_WORLD_SIXTEEN_THE_CARAVAN_DRIVES_11_27_26.md. VOTE world16-the-caravan-drives-11-27 (a clip, stand_in).
 - slices/BOHEMIA_CITY_WORLD.html __THE_CARAVAN_DRIVES__ (MAP_CARAVAN, mapCaravanSheet, mapCaravanDrive, mapCaravanRaiders): the escort's
