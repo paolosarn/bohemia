@@ -1,5 +1,20 @@
 # BESTIARY (one file per lane, written only by BESTIARY; newest block on top)
 
+BESTIARY 4 (session_01GKDyus69ru62vF18nJMSBU; the routine 'every gang hard for killers', rules 491(a), 493(a)(c), 482, 495, 461(c)): 11/28 LATEST -- BUILD 11/28n EVERY GANG IS HARD, BUILT, NOT YET SEEN.
+Record: records/BOHEMIA_BESTIARY_FOUR_EVERY_GANG_HARD_11_28_26.md. VOTE bestiary4-every-gang-hard-11-28 (TWO-TONE's skull; five killers lost to his three-star hired guns in 32 rounds; the table).
+- CAUSE: the act made the gangs' men lighter than their wiki soldiers (rows[].stats) and nothing grew them back; count_scale was set against the
+  first phase's thugs and never moved. Each alone: five killers still 100. BUILT in the enemy math (FIGHT): kitTier (numbers.kit_tier.by_phase 0/0/0.5/1
+  toward the wiki row; no typed number), phaseWorth (count_scale x the brigands' XP growth over the faction's own, kit_tier.thinning_follows), champOn
+  reads the tiered row (a late champion had worn his act-one armour).
+- MEASURED (banks/BOHEMIA_BESTIARY_FOUR_EVERY_GANG_HARD_{BEFORE,AFTER}_11_28_26.json; tools/bohemia_bestiary_four_five_killers.js --who weak,middling,killers
+  --factions ...): five killers' three stars: House 50, hired 13, heavies 75, takers 63, casino 38 (all were 100); middling's 25, 0, 25, 75, 88; weak
+  unchanged; one star easy. Gate THE ENEMY GROWS WITH HIS COMPANY 9/0 (G8, G9 new; PLANTS=kit,thin red).
+- NEXT: (1) the roles (BESTIARY 3's research: the machine gunner behind a shield, the rocket man, the breacher, the medic) into the gangs' late mixes;
+  (2) champions carry ARMORY 3's named pieces (armory.json 'named'); (3) the brigands' three-star job is lost every time by five killers and the
+  middling company (0 in 100, as on main): TUNING's to weigh; (4) the rest of the gangs (water, keepers, flock, watch) measured the same way.
+[bb Battle Brothers' noble footmen start in padded coats and end in mail: the days give the kit]
+[analog horror: the men who wore car doors in spring come back in the autumn wearing riot plate]
+
 BESTIARY 4 (session_01GKDyus69ru62vF18nJMSBU; rules 491(a), 493(a)(c), 482, 495, 461(c) amended, 441): 11/27 LATEST -- BUILD 11/27zzb THE ENEMY GROWS, BUILT, NOT YET SEEN.
 Record: records/BOHEMIA_BESTIARY_FOUR_THE_ENEMY_GROWS_AND_CHAMPIONS_11_27_26.md. VOTE bestiary4-the-enemy-grows-11-27 (a page: OLD VEGAS with his gold skull; the board; the table 100/100/100 -> 92/58/8).
 - MEASURED FIRST (tools/bohemia_bestiary_four_five_killers.js [--n] [--who] [--factions] [--json]; men's stats GROWN the crew screen's way, which the

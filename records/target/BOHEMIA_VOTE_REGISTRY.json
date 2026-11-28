@@ -25207,7 +25207,8 @@
      },
      "stage": "stand_in",
      "record": "records/BOHEMIA_WORLD_17_WHO_LIVES_THERE_THE_NIGHT_IS_PEOPLE_11_28_26.md"
-    }
+    },
+  {"id": "bestiary4-every-gang-hard-11-28", "kind": "animation", "lane": "bestiary", "sha": "50c4c2873", "made": "11/28", "draft": true, "title": "EVERY GANG IS HARD NOW: THE HOUSE, THE HIRED GUNS, THE HEAVIES, THE TAKERS AND THE CASINO GROW THEIR GEAR", "said": "I have five combat people [that] were absolute killers and there's no more challenges, nothing else to do", "why": "Late in the game every gang now wears a real soldier's kit and brings as many men as the road crews, so five killers win a three-star hired-guns job 13 times in 100 (it was 100) while a new crew meets exactly what it met before. You see it in the late game's hard jobs on the COMBAT screen.", "show": {"how": "page", "src": "vote/BESTIARY4_EVERY_GANG_HARD_11_28.html", "first": "../records/target/vote_first/bestiary4-every-gang-hard-11-28.webp", "firstAt": [0, 0, 390, 425]}, "before_after": {"before": "main fe64954eb: five men of level 11 won every three-star job of the House, the hired guns, the heavies, the takers and the casino, 100 in 100, nobody down; the middling company the same", "after": "five killers' three-star job: the House 50, the hired guns 13, the heavies 75, the takers 63, the casino 38 in 100; the middling company's 25, 0, 25, 75, 88; the weak company unchanged; one-star jobs easy", "scale": "the shipped fight page at phone size (390 x 844), AUTO on both sides, the band rolled by the fight's own setup; the table the live fight on the bench, 8 fights a cell"}, "stage": "stand_in", "record": "records/BOHEMIA_BESTIARY_FOUR_EVERY_GANG_HARD_11_28_26.md", "build": "BUILD 11/28n - EVERY GANG IS HARD"}
  ],
  "verdicts": [
   {
