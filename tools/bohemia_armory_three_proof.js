@@ -195,9 +195,42 @@ async function bosses() {
            lens: await bossHolds({ kind: 'arbalester', name: 'THE LENS', weapon: 'The Ground-Glass Rifle', hp_x: 2 }, 'armory3_boss_lens.jpg') };
 }
 
+/* ROUND SEVEN (11/28): a champion holding his named piece on the real page, in its own finish, and the same frame with the finish off */
+async function champHolds(kind, file) {
+  const arm = 'window.FIGHT_OPTS = ' + JSON.stringify({ seed: 7, speed: 1, auto: false, deploy: false, teach: false, company: [man('kalash', 0)], party: { faction: 'brigands', band: [kind, 'brigand_thug', 'brigand_thug'], days: 30 } }) + ';';
+  const d = await open({ file: 'BOHEMIA_FIGHT.html', bare: true, arm }), p = d.page, out = {};
+  await until(p, () => typeof FIGHT !== 'undefined' && FIGHT.S && FIGHT.S.units && FIGHT.S.units.length > 1 && !FIGHT.S.deploy, null, 60000);
+  await sleep(2500);
+  await p.evaluate(() => { for (let g = 0; g < 400 && FIGHT.current() && FIGHT.current().side !== 'you' && !FIGHT.S.over; g++) FIGHT.aiStep(FIGHT.current()); try { take(); } catch (e) {} });
+  await until(p, () => !(UI.anim && UI.anim.length), null, 20000); await sleep(3000);
+  const aim = () => p.evaluate(() => { const S = FIGHT.S, b = S.units.find(u => u.champion && FIGHT.onField(u)); if (!b) return null; b._face = 2;
+    UI.zoom = Math.max(UI.zoom, UI.far * 2.2); const q = aimAt(b.x, b.y); UI.cx = q[0]; UI.cy = q[1]; try { hud(); } catch (e) {}
+    const M = manBox(b.x, b.y), h = manH(), w = b.weapon || {}, n = (w.of || w).armory && (w.of || w).armory.named;
+    return { box: { x: Math.max(0, Math.round(M.x - h * 0.9)), y: Math.max(0, Math.round(M.head - h * 0.35)), width: Math.round(h * 1.8), height: Math.round(h * 1.5) }, name: b.name, title: b.champTitle, weapon: w.name, finish: n && n.finish, drawn: typeof finishOf === 'function' ? finishOf(b) : 'no finishOf', prize: b.prize }; });
+  const a = await aim(); out.champ = a; await sleep(5000);
+  if (a) await p.screenshot({ path: path.join(OUT, file + '.jpg'), clip: a.box, type: 'jpeg', quality: 88 });
+  if (a) { await p.evaluate(() => { const b = FIGHT.S.units.find(u => u.champion && FIGHT.onField(u)), w = b.weapon; const r = (w.of || w); r._keepFinish = r.armory.named.finish; r.armory.named.finish = null; });
+    await sleep(2500); await p.screenshot({ path: path.join(OUT, file + '_plain.jpg'), clip: a.box, type: 'jpeg', quality: 88 });
+    await p.evaluate(() => { const b = FIGHT.S.units.find(u => u.champion && FIGHT.onField(u)), r = (b.weapon.of || b.weapon); r.armory.named.finish = r._keepFinish; }); }
+  /* the piece as it is held, cut out of his own frame: plain, and in its finish, four times (fight size x4) */
+  out.cell = await p.evaluate(() => { const b = FIGHT.S.units.find(u => u.champion && FIGHT.onField(u)); const lo = b && b._laid, th = lo && (lo.over || lo.under || []).concat(lo.under || []).find(t => t && t[2] !== 'S');
+    const F = finishOf(b); if (!th || !F) return { none: true, laid: lo ? Object.keys(lo) : null, F };
+    const q = th[0], g = q[1], k = 4, c = document.createElement('canvas'); c.width = g[2] * k * 2 + 12; c.height = g[3] * k; const x = c.getContext('2d'); x.imageSmoothingEnabled = false;
+    x.fillStyle = '#5a4e40'; x.fillRect(0, 0, c.width, c.height);
+    x.drawImage(q[0], g[0], g[1], g[2], g[3], 0, 0, g[2] * k, g[3] * k); x.drawImage(finishCell(q[0], g, F), 0, 0, g[2], g[3], g[2] * k + 12, 0, g[2] * k, g[3] * k);
+    return { url: c.toDataURL('image/png'), key: th[1], how: th[2], w: g[2], h: g[3] }; });
+  if (out.cell && out.cell.url) { fs.writeFileSync(path.join(OUT, file + '_held.png'), Buffer.from(out.cell.url.split(',')[1], 'base64')); delete out.cell.url; }
+  out.errs = d.errs || []; await d.close(); return out;
+}
+async function champs() {   /* CHAMP=leader|heavy|kid: one a run, so a run fits the shell's clock */
+  const C = { leader: ['brigand_leader_champion', 'armory3_champ_leader'], heavy: ['orc_warrior_champion', 'armory3_champ_heavy'], kid: ['goblin_skirmisher_champion', 'armory3_champ_kid'] }, out = {};
+  for (const k of (process.env.CHAMP || 'leader,heavy,kid').split(',')) out[k] = await champHolds(C[k][0], C[k][1]);
+  return out;
+}
+
 (async () => {
   const only = process.env.ONLY ? process.env.ONLY.split(',') : null, want = k => !only || only.indexOf(k) >= 0;
-  for (const [k, f] of [['burst', burst], ['belt', belt], ['rocket', rocket], ['drone', drone], ['mine', mine], ['spot', spot], ['hands', hands], ['cross', cross], ['bosses', bosses]]) {
+  for (const [k, f] of [['burst', burst], ['belt', belt], ['rocket', rocket], ['drone', drone], ['mine', mine], ['spot', spot], ['hands', hands], ['cross', cross], ['bosses', bosses], ['champs', champs]]) {
     if (!want(k)) continue;
     try { proof[k] = await f(); } catch (e) { proof[k] = { crashed: String(e && e.stack || e).slice(0, 400) }; }
     console.log(k + ': ' + JSON.stringify(proof[k]).slice(0, 900));

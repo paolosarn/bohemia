@@ -1647,8 +1647,17 @@ const FIGHT = (function () {
     if (C.armour === 'top') { if (r.armor_head != null) { u.armH = rangeMax(r.armor_head); u.armHMax = u.armH; } if (r.armor_body != null) { u.armB = rangeMax(r.armor_body); u.armBMax = u.armB; } }
     const B = C.prize_batteries || [0, 0];
     u.prize = { batteries: B[0] + Math.floor(die() * (B[1] - B[0] + 1)) };
+    /* HIS NAMED PIECE (ARMORY 3 11/28, the coordinator's order 'the champions' drops'; Battle Brothers: a champion 'always has a named item',
+       bb_all/0291_Brigand Leader (Champion).txt, bb_all/0363_Champions.txt): the piece in his hand becomes the champion's named piece of its
+       class and grip (records/target/bb/armory.json 'named' champion, the best of its kind made better), the same reach and hands; it always
+       drops (engine/bohemia_spoils.js). A boss's own prize is never swapped; a gun is loaded as a boss's is. */
+    const nw = champNamed(u.weapon);
+    if (nw) { u.weapon = nw; u.prize.weapon = nw.id;
+      if (isRanged(nw)) { const am = nw.ammo ? String(nw.ammo).match(/\d+/) : null; u.ammo = nw.mag || (am ? Number(am[0]) : u.ammo); u.ammoMax = u.ammo; u.loaded = true; u.rounds = null; u.roundsMax = null; } }
     return u;
   }
+  function champNamed(w) { const b = w && (w.of || w); if (!b || b.fists || (b.armory && b.armory.named)) return null; const rg = isRanged(b);
+    return DB.weapons.rows.filter(function (r) { const n = r.armory && r.armory.named; return !!n && !!n.champion && r.class === b.class && (r.hands || 0) === (b.hands || 0) && isRanged(r) === rg; })[0] || null; }
   /* THE FALLBACK IS SIZED BY THE COMPANY (COMBAT [the ten changes: the fight's part], TUNING's change 1(b), rule 133, Paolo
      10/23: 'quicker and funner for normies'): a company handed with no party and no band met first_band, nine brigands, and a
      new crew of three won 0 in 100 (TUNING 10/19). The fallback is now the company's own size on TUNING's line
@@ -11046,7 +11055,7 @@ function holdDraw(v, p, L, gs, ox, oy, s, now) {
   cxDraw(im(img), c[0], c[1], c[2], c[3], ox + c[4] * s, oy + c[5] * s, c[2] * s, c[3] * s);
   wearOver(v, { img: img, x: c[0], y: c[1], w: c[2], h: c[3], dx: c[4], dy: c[5] }, ox, oy, s, dark, x, y);   /* __THE_ARMOUR_HE_WEARS_SHOWS__ */
   laidDraw(v, 'under', p, L, gs, ox, oy, s, now);   /* __WHAT_HE_CARRIES_IS_DRAWN__: a shield under his gun on this facing */
-  if (!(kind && ownGunDraw(ownGun(v, L), 'hold', hc[0], hc[1], f, ox, oy, s, im)) && gc !== null && gc !== undefined) { const g = d.guns.cells[gc]; cxDraw(im(gimg), g[0], g[1], g[2], g[3], ox + g[4] * s, oy + g[5] * s, g[2] * s, g[3] * s); }   /* __THE_SIX_GUNS__: his row's own gun first */
+  if (!(kind && ownGunDraw(ownGun(v, L), 'hold', hc[0], hc[1], f, ox, oy, s, im)) && gc !== null && gc !== undefined) { const g = d.guns.cells[gc], gfc = finishOf(v) ? finishCell(gimg, g, finishOf(v)) : null; cxDraw(im(gfc || gimg), gfc ? 0 : g[0], gfc ? 0 : g[1], g[2], g[3], ox + g[4] * s, oy + g[5] * s, g[2] * s, g[3] * s); }   /* __THE_SIX_GUNS__: his row's own gun first */
   const fl = hitFlash(v, now); if (fl > 0) tintOver(img, c[0], c[1], c[2], c[3], ox + c[4] * s, oy + c[5] * s, s, fl, '#d42a1a');   /* rule 145(a) on the held picture */
   punchTint(v, now, img, c[0], c[1], c[2], c[3], ox + c[4] * s, oy + c[5] * s, s);   /* THE PUNCH, on the held picture */
   UI.clipSeen['hold:' + hc[0]] = (UI.clipSeen['hold:' + hc[0]] || 0) + 1;
@@ -11248,7 +11257,7 @@ function meleeDraw(v, p, L, d, gs, ox, oy, s, now) {
     const im_ = holdImg(ps.file, 'rig_melee/'); if (!im_) { lay.push(false); return; }
     /* a thing off another man's sheet sits from that man's fight cell: moved by the difference of their feet, so it is in this fist */
     const fo = tg[0] === e ? null : DB.rig.looks[keyOf(tg[0])];
-    lay.push([im_, ps.cells[ix], fo ? L.foot[0] - fo.foot[0] : 0, fo ? L.foot[1] - fo.foot[1] : 0]);
+    lay.push([im_, ps.cells[ix], fo ? L.foot[0] - fo.foot[0] : 0, fo ? L.foot[1] - fo.foot[1] : 0, q === prop ? finishOf(v) : null]);   /* a named piece's own finish (ARMORY 3 11/28) */
   });
   if (lay.indexOf(false) >= 0) return null;   /* never a man without what he holds: as before until it is in */
   /* __WHAT_HE_CARRIES_IS_DRAWN__ (COMBAT 8, rule 408): a shield his own shield keys cannot hold is laid on him off the donor's layer */
@@ -11259,7 +11268,7 @@ function meleeDraw(v, p, L, d, gs, ox, oy, s, now) {
   const im = function (i) { return dark ? nightSheet(i, moonOf(x, y)) : i; }, bc = b[1];
   cxDraw(im(b[0]), bc[0], bc[1], bc[2], bc[3], ox + bc[4] * s, oy + bc[5] * s, bc[2] * s, bc[3] * s);
   wearOver(v, { img: b[0], x: bc[0], y: bc[1], w: bc[2], h: bc[3], dx: bc[4], dy: bc[5] }, ox, oy, s, dark, x, y);   /* __THE_ARMOUR_HE_WEARS_SHOWS__: under his shield and his weapon */
-  lay.forEach(function (q) { const g = q[1]; cxDraw(im(q[0]), g[0], g[1], g[2], g[3], ox + (g[4] + q[2]) * s, oy + (g[5] + q[3]) * s, g[2] * s, g[3] * s); });
+  lay.forEach(function (q) { const g = q[1], fc = q[4] ? finishCell(q[0], g, q[4]) : null; cxDraw(im(fc || q[0]), fc ? 0 : g[0], fc ? 0 : g[1], g[2], g[3], ox + (g[4] + q[2]) * s, oy + (g[5] + q[3]) * s, g[2] * s, g[3] * s); });
   const fl = hitFlash(v, now); if (fl > 0) tintOver(b[0], bc[0], bc[1], bc[2], bc[3], ox + bc[4] * s, oy + bc[5] * s, s, fl, '#d42a1a');
   punchTint(v, now, b[0], bc[0], bc[1], bc[2], bc[3], ox + bc[4] * s, oy + bc[5] * s, s);   /* THE PUNCH, on his idle */
   UI.clipSeen['melee:' + mc[0]] = (UI.clipSeen['melee:' + mc[0]] || 0) + 1;
@@ -11331,8 +11340,9 @@ function laidOf(v, p, L, gs, now) {
 function laidDraw(v, which, p, L, gs, ox, oy, s, now) {
   const o = laidOf(v, p, L, gs, now), list = o && o[which]; if (!list || !list.length) return;
   const x = Math.round(dx(v)), y = Math.round(dy(v)), dark = FIGHT.S.night && !FIGHT._t.litAt(x, y);
-  list.forEach(function (t) { const q = t[0], g = q[1];
-    cxDraw(dark ? nightSheet(q[0], moonOf(x, y)) : q[0], g[0], g[1], g[2], g[3], ox + (g[4] + q[2]) * s, oy + (g[5] + q[3]) * s, g[2] * s, g[3] * s);
+  const fin = finishOf(v);   /* a named piece's own finish (ARMORY 3 11/28) */
+  list.forEach(function (t) { const q = t[0], g = q[1], fc = fin && t[2] !== 'S' ? finishCell(q[0], g, fin) : null, src = fc || q[0];
+    cxDraw(dark ? nightSheet(src, moonOf(x, y)) : src, fc ? 0 : g[0], fc ? 0 : g[1], g[2], g[3], ox + (g[4] + q[2]) * s, oy + (g[5] + q[3]) * s, g[2] * s, g[3] * s);
     UI.clipSeen[(t[2] === 'S' ? 'shield:' : 'prop:') + t[1]] = (UI.clipSeen[(t[2] === 'S' ? 'shield:' : 'prop:') + t[1]] || 0) + 1;
     UI.clipSeen['laid:' + t[2]] = (UI.clipSeen['laid:' + t[2]] || 0) + 1; });
 }
@@ -11362,8 +11372,18 @@ function ownGun(v, L) {
   const ti = M.shift[L._key] && M.shift[L._key][M.kind[g]], T = ti === undefined ? null : M.shift_tables[ti]; if (!T) return null;
   const img = holdImg(M.guns[g].file, 'fight_rig/'); if (!img) return null;
   const Y = DB.rig.looks.you;
-  return { g: g, e: M.guns[g], img: img, T: T, ft: [L.foot[0] - Y.foot[0], L.foot[1] - Y.foot[1]] };
+  return { g: g, e: M.guns[g], img: img, T: T, ft: [L.foot[0] - Y.foot[0], L.foot[1] - Y.foot[1]], fin: finishOf(v) };
 }
+/* A NAMED PIECE'S OWN LOOK IN HAND (ARMORY 3 11/28, the coordinator's order: 'the prize gear... each with its own look in hand at fight size'):
+   a named prize (a boss's or a champion's) is drawn in his hand with its own finish over its picture (records/target/bb/armory.json
+   'finishes', ours.armory_finish: brass, chrome, blued, bone, blood, black), one small picture per cell and finish, made once and kept */
+const FINC = typeof WeakMap === 'function' ? new WeakMap() : null;
+function finishOf(v) { const w = v && v.weapon, b = w && (w.of || w), n = b && b.armory && b.armory.named; if (!n || !n.finish) return null;
+  let F = null; try { F = R('ours.armory_finish')[n.finish]; } catch (e) { F = null; } return typeof F === 'string' ? F : null; }
+function finishCell(img, c, F) { UI.finishAsked = (UI.finishAsked | 0) + 1; if (!FINC || !img || !(('naturalWidth' in img) ? img.complete && img.naturalWidth : img.width)) return null;   /* an image, or a decoded sheet (a canvas, a bitmap) */ let m = FINC.get(img); if (!m) { m = {}; FINC.set(img, m); }   /* UI.finishAsked: read only, for the gate */
+  const key = c[0] + ',' + c[1] + ',' + c[2] + ',' + c[3] + '|' + F; if (m[key]) return m[key];
+  const k = document.createElement('canvas'); k.width = Math.max(1, c[2]); k.height = Math.max(1, c[3]); const x = k.getContext('2d'); x.imageSmoothingEnabled = false; x.filter = F;
+  x.drawImage(img, c[0], c[1], c[2], c[3], 0, 0, c[2], c[3]); m[key] = k; return k; }
 /* his own gun's cell for this system, clip, key and facing laid over him: true when it is drawn (or behind him on this
    facing), false when it has no picture there (the class gun then, as before). Moved by his feet and by where his own class
    gun sits against YOU's in the same system, clip and facing (his table; his whole median where it has none) */
@@ -11372,8 +11392,8 @@ function ownGunDraw(og, sys, clip, key, f, ox, oy, s, im) {
   const ix = row[f]; UI.clipSeen['gun:' + og.g] = (UI.clipSeen['gun:' + og.g] || 0) + 1;
   if (ix === null || ix === undefined) return true;
   const T = og.T, q = sys === 'grid' ? T.g[clip] : sys === 'hold' ? T.h[clip] : T.i, t = (q && q[f]) || T.a;
-  const c = og.e.cells[ix], d = [og.ft[0] + t[0], og.ft[1] + t[1]];
-  cxDraw(im ? im(og.img) : og.img, c[0], c[1], c[2], c[3], ox + (c[4] + d[0]) * s, oy + (c[5] + d[1]) * s, c[2] * s, c[3] * s);
+  const c = og.e.cells[ix], d = [og.ft[0] + t[0], og.ft[1] + t[1]], fc = og.fin ? finishCell(og.img, c, og.fin) : null;   /* a named gun's own finish (ARMORY 3 11/28) */
+  cxDraw(im ? im(fc || og.img) : (fc || og.img), fc ? 0 : c[0], fc ? 0 : c[1], c[2], c[3], ox + (c[4] + d[0]) * s, oy + (c[5] + d[1]) * s, c[2] * s, c[3] * s);
   return true;
 }
 /* the grid's own gun (blitMan, chipBlit): the fight's clip and key */

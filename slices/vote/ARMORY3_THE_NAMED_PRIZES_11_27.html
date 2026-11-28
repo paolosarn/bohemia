@@ -32,7 +32,7 @@ img.shot { width:100%; display:block; border:1px solid var(--line); margin:0 0 6
 'use strict';
 const el = document.getElementById('list');
 fetch('../../records/target/bb/weapons.json').then(r => r.json()).then(W => {
-  W.rows.filter(r => r.armory && r.armory.named).forEach(r => {
+  W.rows.filter(r => r.armory && r.armory.named && r.armory.named.guarded_by).forEach(r => {   /* the bosses' (round seven's champions' pieces have their own card) */
     const d = document.createElement('div'); d.className = 'row';
     try { const M = window.BohemiaMaterials; d.appendChild(M.itemIcon(M.itemFromRow('weapon', r, W.rows), 48)); } catch (e) {}
     const w = document.createElement('div'); w.className = 'who';

@@ -1,21 +1,6 @@
 {
- "at": "2026-11-27T21:58:02.350Z",
- "bosses": {
-  "smith": {
-   "boss": {
-    "name": "THE SMITH",
-    "weapon": "The Last Hammer",
-    "named": true
-   },
-   "errs": []
-  },
-  "lens": {
-   "boss": {
-    "name": "THE LENS",
-    "weapon": "The Ground-Glass Rifle",
-    "named": true
-   },
-   "errs": []
-  }
+ "at": "2026-11-28T19:49:07.575Z",
+ "champs": {
+  "crashed": "page.evaluate: TypeError: Failed to execute 'drawImage' on 'CanvasRenderingContext2D': The provided value is not of type '(CSSImageValue or HTMLCanvasElement or HTMLImageElement or HTMLVideoElement or ImageBitmap or OffscreenCanvas or SVGImageElement or VideoFrame)'.\n    at sheetDraw (http://127.0.0.1:46579/slices/BOHEMIA_FIGHT.html:6928:38)\n    at CanvasRenderingContext2D.wrap [as drawImage] (htt"
  }
 }

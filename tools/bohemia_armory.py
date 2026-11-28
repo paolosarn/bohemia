@@ -202,7 +202,7 @@ def main(mode, part=None):
             if im.get('durability_pct') and isinstance(r.get('durability'), (int, float)): r['durability'] = int(round(r['durability'] * (1 + im['durability_pct'] / 100.0)))
             if im.get('sight'): r['sight'] = im['sight']
             r['value'] = r10(r['value'] * im.get('value_x', 3))
-            r['named'] = {'guarded_by': s['named']['guarded_by'], 'story': s['named']['story'], 'improve': im}
+            r['named'] = dict({k: v for k, v in s['named'].items() if k != 'improve'}, improve=im)   # round seven: champion, finish carried too
             r['source'] += ' | ARMORY 3 named' + (' of ' + s['named_of'] if s.get('named_of') else '') + ': ' + json.dumps(im)
         # ARMORY 3: WORN (a shot-out barrel, a loose action): the same gun, the same damage (rule 489(d)), its shot 'hit' points
         # harder to land and 'value_pct' of the price
@@ -216,7 +216,7 @@ def main(mode, part=None):
                        'role': s['role'], 'between': s['between'], 'across': s.get('across'), 'carried_by': s['carried_by'], 'draft': True}
         if s.get('fire'): r['armory']['fire'] = s['fire']
         if s.get('worn_of'): r['armory']['worn_of'] = s['worn_of']
-        if s.get('named'): r['armory']['named'] = {'guarded_by': s['named']['guarded_by'], 'story': s['named']['story']}
+        if s.get('named'): r['armory']['named'] = {k: v for k, v in s['named'].items() if k != 'improve'}   # guarded_by or champion, story, finish
         if s.get('named_of'): r['armory']['named_of'] = s['named_of']
         if s.get('own_gun'): r['armory']['own_gun'] = s['own_gun']
         if s.get('starter'): r['armory']['starter'] = True
@@ -312,6 +312,7 @@ def main(mode, part=None):
     G['armory'] = 'by_id, per_shot_by_id and consumable are written by tools/bohemia_armory.py from armory.json (ARMORY 3, ' + spec.get('record_4', '') + ')'
     t = ours_line(t, 'gun_rounds', G)
     if spec.get('fire_numbers'): t = ours_line(t, 'armory_fire', spec['fire_numbers'])
+    if spec.get('finishes'): t = ours_line(t, 'armory_finish', spec['finishes'])   # round seven: a named piece's own look in hand
     if spec.get('fire_bands'):
         RB = O['range_bands']
         for k, v in spec['fire_bands'].items():

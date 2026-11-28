@@ -68,7 +68,7 @@ leg(!ogBad.length && ['switched_pistol', 'pipe_smg', 'pipe_shotgun', 'auto_shotg
   ogBad.length ? 'unmapped: ' + ogBad.join(', ') : Object.keys(OG.by_row).filter(k => NEW.indexOf(k) >= 0).map(k => k + ' -> ' + OG.by_row[k]).join(', '));
 
 /* ---------------- ROUND THREE (rule 493(c): the gear a strong company fights for) ---------------- */
-const named = SPEC.weapons.filter(s => s.named), namedBad = [], BOSS = JSON.parse(fs.readFileSync(path.join(ROOT, 'records/target/bb/boss_act_one.json'), 'utf8')).bosses;
+const named = SPEC.weapons.filter(s => s.named && !s.named.champion), namedBad = []   /* round seven: a champion's named piece is guarded by no boss (its own leg below) */, BOSS = JSON.parse(fs.readFileSync(path.join(ROOT, 'records/target/bb/boss_act_one.json'), 'utf8')).bosses;
 named.forEach(s => { const r = row(s.id); if (!r || !r.armory || !r.armory.named) return namedBad.push(s.id + ' not written');
   const B = BOSS.find(b => b.n === s.named.guarded_by); if (!B || B.boss.weapon !== r.name) namedBad.push(s.id + ': ' + s.named.guarded_by + ' does not hold it');
   if (!s.named.story || !s.line) namedBad.push(s.id + ' has no story'); });
@@ -242,6 +242,31 @@ ctx.setSeed(9);
 F.setup({ seed: 9, kind: 'strip', auto: true, formation: null, boss: { kind: 'knight', name: 'THE SMITH', weapon: 'The Last Hammer', hp_x: 2 }, party: { faction: 'brigands', band: ['knight', 'brigand_thug'], days: 1 } });
 const smith = F.S.units.find(u => u.boss);
 leg(!!smith && smith.weapon && smith.weapon.id === 'named_last_hammer', 'THE BOSS HOLDS HIS PRIZE in the fight: THE SMITH swings The Last Hammer', smith ? smith.name + ' with ' + (smith.weapon && smith.weapon.name) : 'no boss: ' + (F.S.bossErr || ''));
+
+/* ---------------- THE CHAMPION'S NAMED PIECE (round seven, 11/28) ---------------- */
+/* Battle Brothers: a champion 'always has a named item' (bb_all/0291, 0363). Every champion dealt across three champion kinds and twelve
+   seeds holds the champion's named piece of his own weapon's class and grip, it is his prize, and it always drops; a boss's prize is never
+   swapped (THE SMITH above). PLANTED: the same check on a champion handed a plain piece reads red. */
+{
+  const champs = [], classes = {};
+  for (const kind of ['brigand_leader_champion', 'orc_warrior_champion', 'goblin_skirmisher_champion'])
+    for (let sd = 1; sd <= 12; sd++) { ctx.setSeed(100 + sd);
+      F.setup({ seed: 100 + sd, kind: 'strip', auto: true, formation: null, party: { faction: 'brigands', band: [kind, 'brigand_thug', 'brigand_thug'], days: 30 } });
+      F.S.units.filter(u => u.champion && !u.boss).forEach(u => { champs.push(u); const w = u.weapon || {}; classes[(w.class || '?') + '/' + (w.hands || 2)] = (classes[(w.class || '?') + '/' + (w.hands || 2)] || 0) + 1; }); }
+  const named = u => { const w = u.weapon || {}, n = w.armory && w.armory.named; return !!n && !!n.champion && u.prize && u.prize.weapon === w.id; };
+  const plain = champs.filter(u => !named(u));
+  leg(champs.length >= 30 && !plain.length, 'THE CHAMPION\'S NAMED PIECE: ' + champs.length + ' champions dealt, each holds the named piece of his class and grip, his prize (' + Object.keys(classes).map(k => k + ' ' + classes[k]).join(', ') + ')',
+      plain.slice(0, 5).map(u => u.kind + ' ' + (u.weapon && u.weapon.id)).join('; '));
+  const fake = { weapon: Object.assign({}, champs[0] && champs[0].weapon, { armory: {} }), prize: { weapon: 'x' } };
+  leg(!named(fake), 'THE CHAMPION\'S NAMED PIECE planted: a champion handed a plain piece reads red');
+  const W = JSON.parse(fs.readFileSync(path.join(ROOT, 'records/target/bb/weapons.json'), 'utf8')).rows, O = JSON.parse(fs.readFileSync(path.join(ROOT, 'records/target/bb/ours.json'), 'utf8'));
+  const N = W.filter(r => r.armory && r.armory.named), fin = (O.armory_finish || {}).value || {};
+  leg(N.length >= 30 && N.every(r => typeof fin[r.armory.named.finish] === 'string') && N.filter(r => r.armory.named.champion).length === 22,
+      'EACH ITS OWN LOOK IN HAND: all ' + N.length + ' named pieces (8 bosses\', ' + N.filter(r => r.armory.named.champion).length + ' champions\') carry a finish the fight has (' + Object.keys(fin).filter(k => k[0] !== '_').join(', ') + ')',
+      N.filter(r => typeof fin[r.armory.named.finish] !== 'string').map(r => r.id).join(','));
+  const gunsSame = N.filter(r => r.class === 'firearm').every(r => { const b = W.find(q => q.id === (r.armory.named_of || (r.armory.between || [])[0])); return !b || (b.damage_min === r.damage_min && b.damage_max === r.damage_max); });
+  leg(gunsSame, 'A NAMED GUN\'S DAMAGE IS ITS GUN\'S (rule 489(d)): ' + N.filter(r => r.class === 'firearm').map(r => r.name + ' ' + r.damage_min + '-' + r.damage_max).join(', '));
+}
 
 console.log('THE GUNS GROW UP: ' + pass + ' passed, ' + fail + ' failed (' + Math.round((Date.now() - t0) / 1000) + ' s)');
 process.exit(fail ? 1 : 0);

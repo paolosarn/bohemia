@@ -310,3 +310,30 @@ SELLS ONE, THE BOSS HOLDS HIS PRIZE); the spoils 18/1 (the walk's tap, quarantin
 god gear 37/0; THE BOSS ARRIVES 27/0; THE HARD PLACES 6/0; THE FIRST THREE BOSSES 55 legs green before the shell's ten minutes ran out
 (quarantined LOAD-leaning; bosses one to six untouched); shapes 9/0, no ammo 12/0, whip 13/0, bands 15/0, melee 10/0, icons 10/0, two
 hands 9/0, two-hander 8/0; demo build 25/0. Sourced numbers 85 typed (none added); model manifest 321/1 as main.
+
+## ROUND SEVEN (11/28): THE CHAMPIONS' PIECES, EACH ITS OWN LOOK IN HAND, AND A SECOND OF EVERY ONE-OFF GUN (BUILD 11/28m)
+The coordinator's order: 'the prize gear guarded by the bosses' lairs (with BOSSES) and the champions' drops (with BESTIARY 4), each with
+its own look in hand at fight size; more gun variations where a type has only one. Gun damage unchanged (489(d)).'
+RESEARCH (the library): Battle Brothers' champion 'always has a named item' (bb_all/0291_Brigand Leader (Champion).txt: '25% chance of a
+Named Axe, Named Billhook, Named Cleaver, Named Dagger, Named Flail, Named Greataxe, Named Greatsword, Named Longaxe...'; bb_all/0363:
+named items always drop); a named item is its type made better (bb_all/1403: durability always, two more stats).
+MEASURED BEFORE: BESTIARY 4's champion (champOn) wore his row's armour at its top and carried batteries, and his prize was his own plain
+weapon; the eight boss prizes looked in hand exactly like the plain pieces they were made from; six gun types had one version only.
+BUILT (rule 495: the owning data, the tool, the fight's own champOn and its own hand drawing; no new block, no hook line):
+- records/target/bb/armory.json: twenty-two 'named' {champion: true} pieces, one for each class and grip a man holds (the best regular
+  piece of it, kit a tier up), each a name, a story and a finish (draft:true): The Tax Collector, The Repo Man, The Quiet Limb, La
+  Carnicera, The Long Shift, The Notary, The Last Tip, The Eviction Notice, The Last Call (the Semi-Auto Shotgun's, its damage), Three
+  Strikes, The Wrecking Ball, The Foreclosure, The Gavel, The Jackpot, The Pit Boss, The Toll Gate, The Surveyor's Pin, The Pitchfork, The
+  Showman, The Headliner, The Bad Check, The Slingshot Kid. 'finishes' {value, source} -> ours.armory_finish (brass, chrome, blued, bone,
+  blood, black); the eight boss prizes each a finish. Six worn pieces: Rusted Belt-Fed, Patched Launcher, Expired Throwaway Tube, Patched
+  Charge Drone, Cracked Scout Drone, Fogged Thermal Rifle (the same damage, -10 to land, about half the price).
+- tools/bohemia_armory.py: a named piece's champion and finish carried to its row; ours.armory_finish written.
+- slices/BOHEMIA_FIGHT.html champOn: HIS NAMED PIECE (champNamed: the champion's named piece of his weapon's class and grip; a boss's
+  prize never swapped; a gun loaded as a boss's is); u.prize.weapon. A NAMED PIECE'S OWN LOOK IN HAND: finishOf / finishCell (one small
+  picture per cell and finish, made once) in meleeDraw, laidDraw, the held guns and ownGunDraw.
+PROOF: THE GUNS GROW UP 32/0 (new: THE CHAMPION'S NAMED PIECE, 36 champions across three kinds and twelve seeds each holding the named
+piece of his class and grip as his prize, planted red; EACH ITS OWN LOOK IN HAND, 30 named pieces each with a finish the fight has; A
+NAMED GUN'S DAMAGE IS ITS GUN'S; WORN covers the six new); WEAPON SHAPES 9/0; THE FIGHT READS ONLY SOURCED NUMBERS 85 typed as main
+(no new number); THE PATCH LAYERS R1-R3 green. On the real fight page: EL TANQUE holds La Carnicera, MAMA LOCA The Headliner, LIL SMOKE
+The Bad Check, each cut out plain and in its finish (records/target/armory/armory3_champ_*_held.png).
+NOT YET: the champion's named ARMOUR or HELMET (Battle Brothers' champion can carry a named armour, helmet or shield instead): the next.

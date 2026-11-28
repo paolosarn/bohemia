@@ -1,5 +1,13 @@
 # ARMORY (the lane's own block; newest on top, written only by ARMORY)
 
+## ARMORY 3, 11/28 round seven: THE CHAMPIONS' PIECES (BUILD 11/28m)
+BUILT, NOT YET SEEN. Record: the ROUND SEVEN section of records/BOHEMIA_ARMORY_THREE_THE_GUNS_GROW_UP_AND_THE_DRONE_11_27_26.md. VOTE card
+armory3-the-champions-pieces-11-28. 22 champion named pieces (armory.json 'named' champion), champOn puts the one of his class and grip in a
+champion's hand (always drops); every named piece (bosses' too) has its own finish in hand (ours.armory_finish, finishOf/finishCell in the
+fight's hand drawing); six worn guns for the one-off types. THE GUNS GROW UP 32/0.
+NEXT: the champion's named armour, helmet or shield (Battle Brothers' champion carries one of four), with CHARACTER 4's champion looks;
+icons of their own for the 22 (they use their class's icon in a gold frame now); the drone's sounds with SOUNDS 3.
+
 ## ARMORY 3, 11/28: PAOLO SPOKE TO THIS CHAT ABOUT HIS PLACE (ask rows 788, 789), NOT A WEAPONS ROUND
 He said his place's building was broken and asked for one camera; it was fixed in HOME BASE's code the same round (BUILD 11/28k, see
 handoffs/HOME_BASE.md's note from ARMORY 3). The weapons lane's own NEXT is unchanged: named armour and helmets, the champions' kit a tier
