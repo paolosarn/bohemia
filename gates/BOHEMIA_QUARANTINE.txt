@@ -297,7 +297,6 @@ THE TOWN AND THE HIRE | PORTRAIT | 11/10 | FILED ask row 564: REAL: the wound-fa
 THE TOWN'S PART | RUN TWO | 11/10 | UNSURE: E8 crowd taps: a man behind another opens someone else's sheet; the miss list decides
 THE UI BELONGS TO THE WORLD | UI | 11/10 | STALE: rule 301: the title carries the crashbox's live feed; held still like the clock (medium confidence) (re-aimed: gates/the_ui_belongs_to_the_world_gate.js, not yet run alone)
 THE VALLEY HAS AN EDGE | WORLD | 11/10 | UNSURE: E13's numbers cut off; a run alone decides
-THE ZOOM DOWN INTO THE BOARD | MOTION | 11/10 | LOAD: the 600 s cap with no leg printed (3 profiles and a traced run at 4x on a loaded box); a run alone decides
 THIS WEEK | RUN | 11/10 | ALIVE STALE (an old gate, before 10/1): phone: the main quest slot and the held jobs are this week's goal (rule 228c); the reckoning it waits for is dead; first failing line on d97cecd3: FAIL: the day really ended and the reckoning is up
 TILES ARE LEGOS | COMBAT TWO | 11/10 | LOAD: pure python, about 9 minutes even alone: over the 600 s cap in any pack
 TIME PASS | SOUNDS (guessed from its words) | 11/10 | ALIVE STALE (an old gate, before 10/1): map clock: hours passing are heard; keep the speed sound quiet (rule 361); first failing line on d97cecd3: 30 passed, 2 FAILED

@@ -4,7 +4,21 @@
 # FIXES FOUR (the chat answers to 'fixes 4', 11/27; FIXES 3 wrote HANDOFF READY at 02:13 11/27) carries this file on: same job, blocks named FIXES FOUR.
 # FIXES FIVE (the chat answers to 'fixes 5', 11/27; FIXES 4 wrote HANDOFF READY 11/27) carries this file on: same job, blocks named FIXES FIVE.
 # FIXES SIX (the chat answers to 'fixes 6', 11/28; FIXES 5 wrote HANDOFF READY 11/28) carries this file on: same job, blocks named FIXES SIX.
-FIXES SIX (session_01GKDyusWv8GAMztcUjyBUzh): 11/28 (b) LATEST -- [the new reds] IN FLIGHT: RUN, PEOPLE and ANIMATION walked.
+FIXES SIX (session_01GKDyusWv8GAMztcUjyBUzh): 11/28 (c) LATEST -- [the new reds] THE 95 ARE WALKED (FIXES 5's last 17 done this
+session; record records/BOHEMIA_FIXES_SIX_THE_LAST_OF_THE_NEW_REDS_11_28_26.md sections 1 to 8). Live: BUILD 11/28x HIS MEN ON TIME
+(pages SUCCESS), BUILD 11/28za HIS GUN IN HIS HAND (pushed e26757601). Since (b): BOSSES' THE BOSS ARRIVES is nine rows, one boss a
+walk (three overran the walk's 560 s cap; each alone 15/0); TWELVE MORE ON THE ROAD: the road director's first minute is one
+function (firstMinuteLeft, read by step, the scavenge meet and status()) and the gate waits on it (the alpha loads the director 7 to
+9 s into its frame); AUTO AT 4X: A6 green at last, A3's before-bar reads the night's own pictures (392.9 MB of darkened sheets
+against 44.8 MB of cells). THE ZOOM DOWN INTO THE BOARD ran green in the suite (32/0): struck, THE RED DEBT 389/305.
+HANDED: BOSSES (G1 skipped for THE MACHINIST: his row names 'The Machinist's Pipe'); ANIMATION and COMBAT (the fight's readers could
+follow a rolled man's 'ref' and drop the gun-table copy); COMBAT SIX (A3's bar, re-aimed, named).
+IN FLIGHT: the fresh full-suite line on main 7e22dcdf2, walked in foreground steps with a done file
+(records/BOHEMIA_FIXES_SIX_SUITE_DONE_11_28_26.jsonl, BOHEMIA_SUITE_DONE; the runner's 24 solo gates run one at a time first, up to
+400 s each). If this session ends first, the next FIXES takes the file up where it stopped (it is committed slim at the end).
+Never send_later or anything that waits on a tap.
+
+FIXES SIX (session_01GKDyusWv8GAMztcUjyBUzh): 11/28 (b) -- [the new reds] IN FLIGHT: RUN, PEOPLE and ANIMATION walked.
 BUILD 11/28za - HIS GUN IN HIS HAND, BUILT, NOT YET SEEN (BUILD 11/28x HIS MEN ON TIME is live, pages SUCCESS). Record sections 4, 5.
 REAL (ANIMATION, WHAT A MAN HOLDS 19/0): a rolled man copied his gang's gun table when he was packed; the caravans gang was packed
 again alone (its men skipped), its gun picture re-shelved, and the three caravans men held scraps of the wrong frames (450 of 450
