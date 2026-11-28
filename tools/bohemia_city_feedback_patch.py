@@ -71,6 +71,9 @@ MARK = '__CITY_FEEDBACK__'
 MOD_ANCHOR = '/* ==== engine/bohemia_demoquests.js ==== */'
 MOD_SRC = 'engine/bohemia_blackbox.js'
 MOD_BANNER = '/* ==== engine/bohemia_blackbox.js ==== */'
+# PLUMBER 9, 11/28/26 (VAMILY rule 495(b)): the city loads the module FROM ITS FILE now, not a pasted copy. This tag is the
+# module's own evidence in the page; module_body() writes it (the script element cut in two around it), never the copy.
+MOD_TAG = '<script src="../engine/bohemia_blackbox.js"></script>'
 
 # ---- 1. WHICH BUILD AM I -----------------------------------------------------
 # The city has never known, and "it froze when I went in the door" is
@@ -402,10 +405,9 @@ CSS_NEW = ("""    '#daycardIn .endstop{font:10px/1.6 ui-monospace,monospace;lett
 
 
 def module_body():
-    body = open(MOD_SRC, encoding='utf-8').read()
-    if not body.endswith('\n'):
-        body += '\n'
-    return MOD_BANNER + '\n' + body + MOD_BANNER + '\n'
+    # THE MODULE LOADS FROM ITS FILE (PLUMBER 9, 11/28/26, rule 495(b)): the old body pasted the module in whole, a second
+    # copy of it. The script element is cut in two around a plain tag instead (tools/bohemia_unpaste_module.js checks a cut).
+    return '</script>\n' + MOD_TAG + '\n<script>\n'
 
 
 def repair(html):
@@ -417,7 +419,7 @@ def repair(html):
     inlined module out of this file and left every call site in place.
     """
     healed = []
-    if MOD_BANNER not in html:
+    if MOD_BANNER not in html and MOD_TAG not in html:
         if html.count(MOD_ANCHOR) != 1:
             sys.exit('FAILED: cannot repair -- the day-loop module banner resolves %d times.'
                      % html.count(MOD_ANCHOR))
