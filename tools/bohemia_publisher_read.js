@@ -451,12 +451,17 @@ function classifyCopies(bodies, CORE, srcsOfPage) {
     const fl = [...b.files];
     const mods = fl.filter(f => f.endsWith('.js'));
     const corePages = fl.filter(f => f.endsWith('.html') && CORE.has(f));
-    if (mods.length && corePages.length) {
+    // A BODY IN TWO MODULES IS A HAND COPY BETWEEN THEM, whether or not a page also pastes one of them (PLUMBER 9, 11/28:
+    // the old rule counted such a body only under the pages' pairs, so the hash `h` copied in bohemia_packs.js, wildlife.js and
+    // hostiles.js was invisible while the city pasted packs, and showed up the moment packs loaded from its file; the same
+    // code then read as a new copy. Now it is counted the same way before and after a move.) Pairs count only the bodies one
+    // module owns alone.
+    if (mods.length > 1 && (mods.some(f => CORE.has(f)) || corePages.length)) {
+      pasted.push({ name: b.name, len: b.len, files: mods.sort(), extra: mods.length - 1 });
+    } else if (mods.length && corePages.length) {
       for (const mo of mods) for (const pg of corePages) { const k = mo + '|' + pg; pairs.set(k, (pairs.get(k) || 0) + 1); }
     } else if (!mods.length && corePages.length > 1) {
       pasted.push({ name: b.name, len: b.len, files: corePages.sort(), extra: corePages.length - 1 });
-    } else if (mods.length > 1 && mods.some(f => CORE.has(f))) {
-      pasted.push({ name: b.name, len: b.len, files: mods.sort(), extra: mods.length - 1 });
     }
   }
   // a pair is real when the page carries a fair share of the module, not one shared helper:

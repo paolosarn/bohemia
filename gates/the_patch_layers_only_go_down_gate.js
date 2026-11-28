@@ -112,9 +112,10 @@ function main() {
   const newCopies = (k) => { const got = newIn(names.copies[k], (rn.copies || {})[k]); return got.length ? ' New: ' + got.slice(0, 4).join('; ') : ''; };
   cleg('R4', 'inlined pairs (a module pasted into a big page)', 'inlinedPairs',
        'A module was pasted into one more page: load it with <script src> instead.' + newCopies('inlined'));
-  cleg('R5', 'pasted copies (a hand copy no module carries)', 'pastedCopies',
+  cleg('R5', 'pasted copies (one function written in two modules, or in two pages)', 'pastedCopies',
        'A function was copied: put it once in a module both files load (or, if nothing calls it, delete it).' + newCopies('pasted'));
   cleg('R6', 'loaded twice (by src and pasted)', 'loadedTwice', 'Take the pasted copy out; the page already loads the module');
+  const redLegs = failed;       // --tighten never writes while a leg is red (11/28: it once recorded a red leg's names and hid them)
 
   // ---- the plants: prove each count moves the way the ratchet needs it to
   const fightRel = 'slices/BOHEMIA_FIGHT.html';
@@ -161,7 +162,8 @@ function main() {
     held.copies.inlinedPairs + ' pairs, ' + held.copies.pastedCopies + ' pasted, ' + held.copies.loadedTwice + ' loaded twice');
   if (lower.length) {
     console.log('  BELOW THE RATCHET (good): ' + lower.join('; '));
-    if (tighten && r) {
+    if (tighten && r && redLegs) console.log('  --tighten REFUSED: ' + redLegs + ' leg(s) red; fix them first, then lower the ratchet');
+    else if (tighten && r) {
       const next = JSON.parse(JSON.stringify(r));
       for (const p of R.BIG_PAGES) for (const k of ['blocks', 'hookLines', 'overrides']) next.pages[p][k] = Math.min(r.pages[p][k], held.pages[p][k]);
       for (const k of ['inlinedPairs', 'pastedCopies', 'loadedTwice']) next.copies[k] = Math.min(r.copies[k], held.copies[k]);
