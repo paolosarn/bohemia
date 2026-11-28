@@ -18,6 +18,7 @@ WAYIN_PLANT=1); THE MAN'S SHEET 7/0; STATS ARE BARS 38/0; ICONS NOT NUMBERS 8/0;
 FOR BOSSES: the entrance's onGlass() asks the same question; wayInOver() (the dive's own state) is the one place if it wants it. FOR MOTION / COMBAT SIX:
 the fight's open clock (UI.openUntil) still starts behind the dive (AUTO, the haunting, the calls count from the bake).
 LESSON: stills a second apart miss a two-second overlap by luck; sample the moment densely (every 100 ms) or the plant passes.
+HANDOFF READY (11/28, this chat's context near its budget after 11/28c, 11/28h, 11/28v; a fresh FIGHT SCREEN opens on this block and takes NEXT (1), the phone card's fold).
 NEXT, in order:
  (1) Fold the phone card's marked blocks (slices/bohemia_phone.js: __THE_ROUNDS_ON_THE_CARD__, __NEVER_CHOPPY__, __HIS_TURN_IS_SPENT_ON_THE_CARD__,
      __NOTHING_TO_PRESS_ON_THEIR_TURN__, __THE_HIT_LANDS_ON_THE_CARD__, __THE_DRONE_ON_THE_BIG_ROW__, __THE_LAST_HIT_ON_THE_CARD__, __THE_MANS_CARD_ON_THE_PHONE__):
