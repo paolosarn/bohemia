@@ -1,5 +1,28 @@
 # PLUMBER (the permanent pipe fixer) -- written only by PLUMBER, newest first; older blocks in handoffs/PLUMBER_ARCHIVE.md
 
+PLUMBER 8 (chat 18) 11/28, HANDOFF READY: this chat is past its context; the routine 'the whole budget again' (11/28 19:25) is the
+next chat's first job, NOT STARTED here. What it asks, and where everything is:
+  1. RE-MEASURE THE WHOLE IPHONE BUDGET ON MAIN (COMBAT SIX cut the fight's peak to 496 MB; his place renders at 432 x 768): the map,
+     a fight in and out, camp, his place, each the iPhone's way (nothing collected, every 300 to 400 ms, every canvas in every page made
+     in code or written in it, every ImageBitmap, every decoded picture). The count is in gates/in_and_out_the_iphones_way_gate.js (REG,
+     SAMPLE: copy it, never fork it; better, per rule 495(b), move REG and SAMPLE into one tools/ module both gates require). Camp and
+     his place have no in-and-out walk yet: add them to that gate (make camp from the map; his place from the map) or a sibling.
+  2. PULL THE RATCHETS DOWN TO IT: TWENTY FIGHTS HOLD MEMORY FLAT's C4 (every live picture, 800 MB now) and C5 (canvases, 270 MB now) to
+     the budget itself, 768 and 256, once twenty fights each way read under them with room (they read 711 to 774 and 233 to 246 before
+     COMBAT SIX); its C2/C3 (after a collection) can tighten too. Run each side alone (upright with plants is about 11 min under its own
+     900 s cap in the suite; a 600 s tool call runs one side without plants: --upright --no-plant / --sideways --no-plant).
+  3. ROW 770: THE MAP ANSWERS AFTER BEGIN is unsteady on main (M1 his first map tap sometimes never taken; about 6 in 10 runs at 4x).
+     Find why the tap is dropped (a real bug if it happens on his phone) at its root (rule 495(a)); then the alpha's block-a-time wake
+     (11/26zr, taken back) can go back in.
+  4. THE NEXT BIGGEST FRAME RED: tools/bohemia_frame_walk.js --profile; gate NEVER CHOPPY (THE FRAME WALK).
+  ALSO OPEN: the site at about 900 of 900 MB published (PAGES PUBLISH red on main 11/27; tools/bohemia_publish_list.js --why); the
+  map's idle sheets (82 MB) pinned under the fight (bohemia_idles.js release only drops its own refs; BohemiaWear's once-a-sheet mask
+  is keyed by the sheet; close them only at the root, with every holder letting go); camp's HEAL at 7.5 s.
+  RULE 495 NOTE ON THIS LANE'S OWN: the four let-go switches (__FIGHT_KEEPS_ITS_PAGE, __FZ_KEEPS_ITS_SNAPS, __MAP_SHEETS_KEEP,
+  __WAKE_ALL_AT_ONCE) are planted-old-way switches for the gates, not runtime fixes; the shell's NFC setter (BOHEMIA_ALPHA_0_9.html,
+  __THE_MAP_LETS_ITS_SHEETS_GO_UNDER_THE_FIGHT__) reads the dive's landing from outside its file: when COMBAT's dive has a landed
+  event of its own, hang the let-go on that instead.
+
 PLUMBER 8 (chat 18) 11/27, BUILD 11/27zv TWENTY FIGHTS ON THE IPHONE BUDGET (rule 484(a), the routine 'the crash, next').
   ON MAIN (11/27x, CHARACTER 3's packed people, COMBAT FIVE's half-width ground in): IN AND OUT THE IPHONE'S WAY two fights INSIDE
   the budget (every live picture 671 to 686 of 768 MB, canvases 205 to 219 of 256); I4 and I5 now judge the budget itself.
