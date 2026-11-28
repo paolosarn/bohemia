@@ -1,4 +1,18 @@
 STAFF 3 (staff3-01gkdyuv, took over from STAFF 2's HANDOFF READY): rule 471 (THE STAFF PUSH A CART), rules 482, 495. Written only by this lane.
+*** 11/28 LATEST -- BUILD 11/28z - THE BRIGAND DRINKS, THE CARTS STAND BACK, BUILT, NOT YET SEEN (rule 482; STAFF 2's next). Record:
+records/BOHEMIA_STAFF_THREE_THE_BRIGAND_DRINKS_AND_THE_GAP_11_28_26.md. VOTE staff3-the-brigand-drinks-and-the-gap-11-28. ***
+(a) ALL 18 AT THEIR TRADE: CHARACTER 4 re-made the brigand (11/28u, the routed row); his 'drink' rendered on their still and packed
+(0.998 / 0.5), in rig_staff.json (14 bodies), retinue.json brigand "work": "drink". Gate C16 is 18 of 18. This lane's own re-make of
+him from the same hour was dropped unshipped (theirs shipped first, their system).
+(b) THE CARTS STAND BACK: ai.json staff_bell.gap = 1 empty column between his back row and the camp (deployStaff); 60 AUTO fights
+each way: wins the same (81.7 / 80.0), camp dead 14.4% -> 12.2%, touching his line 97% -> 0%. Gate S2c (a planted old placement: red).
+(c) FOUND: a full RUN TWO bake now adds +840 KB to the map's mix sheets town_2/3/4 (this lane's camp walks rendered 11/21-27, never
+baked); CHARACTER 4's bake_rows re-lays one man only. Routed in the record to RUN TWO and PLUMBER 8.
+(d) THE FOLD, NOT THIS ROUND: this lane's remaining layers sit in his place (ARMORY 3, HOME BASE 6 under rule 496) and the fight
+(COMBAT SIX); fold them into one owning file each when those settle (the crew screen's slices/bohemia_crew_camp.js is the pattern).
+NEXT, IN ORDER: (1) his fist on the handle (sized in the record: a second set of body keys per camp body, the left arm to the handle,
+through the melee tool's person pipeline; about 18 bodies, the site 879 of 900 MB); (2) the fold in (d) when those screens settle;
+(3) a scared run's sound with SOUNDS; (4) a handed weapon back to the stash when he falls on a held field. Gates in the foreground.
 *** 11/27 LATEST -- BUILD 11/27zze - THE CAMP ON THE CREW SCREEN, BUILT, NOT YET SEEN (rule 471(b); STAFF 2's next (3)). Record:
 records/BOHEMIA_STAFF_THREE_THE_CAMP_ON_THE_CREW_SCREEN_11_27_26.md. VOTE staff3-the-camp-on-the-crew-screen-11-27 (faaeb422e). ***
 (a) RULE 495 ON THIS LANE'S LAYERS (1a4e6c1b1, game identical): the trade is retinue.json 'work' (BohemiaCamp.workOf), the trade cells'
