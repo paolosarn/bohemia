@@ -130,7 +130,7 @@ const OLD = {}; if (BEFORE) for (const f of ['slices/bohemia_phone.js', 'slices/
   if (await READ().then(c => !c || c.none || c.them || !(c.pips > 0))) { T.hisPut = await f.evaluate(() => { const v = FIGHT.S.units.filter(u => u.side === 'you' && FIGHT.onField(u)).sort((a, b) => (b.main ? 1 : 0) - (a.main ? 1 : 0))[0]; if (!v) return null; UI.pend = { target: v }; hud(); return v.name; });
     await until(async () => { const c = await READ(); return c && !c.none && !c.them && c.pips > 0; }, 5000, 120); await wait(500); }
   /* where the fight stood when the card was read (a wait that ran out says why) */
-  T.hisAt = await f.evaluate(() => { const u = FIGHT.current(); return { deploy: !!FIGHT.S.deploy, round: FIGHT.S.round, cur: u ? u.name + ' (' + u.side + ')' : null, pend: UI.pend && UI.pend.target ? UI.pend.target.name : null, over: !!FIGHT.S.over, anim: UI.anim.length, card: document.getElementById('cnm').textContent, apData: document.getElementById('ap').dataset.rounds }; }).catch(e => String(e));
+  T.hisAt = await f.evaluate(() => { const u = FIGHT.current(); return { deploy: !!FIGHT.S.deploy, round: FIGHT.S.round, cur: u ? u.name + ' (' + u.side + ')' : null, pend: UI.pend && UI.pend.target ? UI.pend.target.name : null, over: !!FIGHT.S.over, anim: UI.anim.length, card: document.getElementById('cnm').textContent, apData: (function () { try { const c = cardSays(FIGHT.byId(UI.cardId)); return c && c.rounds ? c.rounds.join('/') : ''; } catch (e) { return String(e).slice(0, 60); } })() }; }).catch(e => String(e));
   log('HIS AT', JSON.stringify(T.hisAt));
   T.cards.his = await READ(); await shot('5_phone_his');
   log('HIS', JSON.stringify(T.cards.his));

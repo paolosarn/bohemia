@@ -189,6 +189,22 @@
   }
 
   /* ---------------------------------------------------------------- OUT: a copy as it was shrinks away; the real one is gone at once */
+  /* WHAT A COPY IN FLIGHT NEEDS (FIGHT SCREEN 5 11/28, rule 480: 'make sure fps is never choppy'; measured on the phone slowed four times:
+     closing a man's sheet in the fight froze one frame 617 ms and stuttered 2 s, copyOf 495 ms of it): the copy read every computed
+     property of every node (some 350 each, a sheet's 200-odd nodes); a copy that shrinks and fades in a third of a second needs only what
+     lays out and paints a box (its classes ride the clone, so the page's own rules still dress it). One list, read per node */
+  var COPY_PROPS = ['display', 'position', 'top', 'right', 'bottom', 'left', 'float', 'box-sizing', 'width', 'height', 'min-width', 'min-height', 'max-width', 'max-height',
+    'margin-top', 'margin-right', 'margin-bottom', 'margin-left', 'padding-top', 'padding-right', 'padding-bottom', 'padding-left',
+    'border-top-width', 'border-right-width', 'border-bottom-width', 'border-left-width', 'border-top-style', 'border-right-style', 'border-bottom-style', 'border-left-style',
+    'border-top-color', 'border-right-color', 'border-bottom-color', 'border-left-color', 'border-top-left-radius', 'border-top-right-radius', 'border-bottom-right-radius', 'border-bottom-left-radius',
+    'border-image-source', 'border-image-slice', 'border-image-width', 'border-image-repeat', 'outline-style', 'outline-width', 'outline-color', 'outline-offset',
+    'background-color', 'background-image', 'background-size', 'background-position-x', 'background-position-y', 'background-repeat', 'background-clip', 'background-origin', 'background-blend-mode',
+    'color', 'opacity', 'visibility', 'overflow-x', 'overflow-y', 'z-index', 'transform', 'transform-origin', 'rotate', 'scale', 'box-shadow', 'filter', 'mix-blend-mode', 'clip-path', 'image-rendering', 'object-fit',
+    'font-family', 'font-size', 'font-weight', 'font-style', 'font-variant-caps', 'line-height', 'letter-spacing', 'word-spacing', 'text-align', 'text-transform', 'text-indent', 'text-decoration-line', 'text-decoration-color',
+    'text-shadow', 'white-space', 'text-overflow', 'word-break', 'overflow-wrap', 'vertical-align', '-webkit-text-stroke-width', '-webkit-text-stroke-color', '-webkit-line-clamp', '-webkit-box-orient',
+    'flex-direction', 'flex-wrap', 'flex-grow', 'flex-shrink', 'flex-basis', 'order', 'justify-content', 'justify-items', 'align-items', 'align-self', 'align-content', 'row-gap', 'column-gap',
+    'grid-template-columns', 'grid-template-rows', 'grid-auto-flow', 'grid-auto-rows', 'grid-auto-columns', 'grid-column-start', 'grid-column-end', 'grid-row-start', 'grid-row-end',
+    'list-style-type', 'mask-image', 'mask-size', 'mask-position', '-webkit-mask-image', '-webkit-mask-size', '-webkit-mask-position'];
   function copyOf(src, doc, cap) {
     var win = src.ownerDocument.defaultView, n = 0;
     var c = src.cloneNode(true);
@@ -196,7 +212,7 @@
       if (!a || !b || a.nodeType !== 1 || b.nodeType !== 1) return;
       if (++n > cap) throw new Error('too big');
       var cs = win.getComputedStyle(a), txt = '';
-      for (var i = 0; i < cs.length; i++) { var p = cs[i]; if (p.indexOf('transition') === 0 || p.indexOf('animation') === 0 || p === 'pointer-events' || p === 'translate') continue; txt += p + ':' + cs.getPropertyValue(p) + ';'; }
+      for (var i = 0; i < COPY_PROPS.length; i++) { var p = COPY_PROPS[i], v = cs.getPropertyValue(p); if (v) txt += p + ':' + v + ';'; }
       b.setAttribute('style', txt + 'transition:none;animation:none;pointer-events:none;');
       ['id', 'name', 'for', 'onclick', 'tabindex', 'role', 'aria-label', 'data-morph'].forEach(function (k) { b.removeAttribute(k); });
       if (a.tagName === 'CANVAS') { try { var cc = doc.createElement('canvas'); cc.width = a.width; cc.height = a.height; cc.getContext('2d').drawImage(a, 0, 0); cc.setAttribute('style', b.getAttribute('style')); b.parentNode.replaceChild(cc, b); } catch (e) {} return; }

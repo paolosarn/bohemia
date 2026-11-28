@@ -12,8 +12,9 @@
      A3  THE ROCKET: 'The rocket takes the house and the 8 round it: 3 of theirs'
      A4  THE REST AS THEY WERE: the shotgun's 'The blast strikes 2 of theirs.'; a semi-auto's one chance and 'N left.', no 'a tap'
      A5  ON THE GLASS: every aim line, upright and on its side, shown, on the glass, nothing cut, nothing under 11 points
+     A6  THE TAGS OVER THE MEN (FIGHT SCREEN 5, row 797): one tag a man (the receipt says the picked man's take), none on another, on the glass
      errors  no page error
-     planted: the shapes file's aim words taken out (AIM_PLANT): A1 and A2 red
+     planted: the shapes file's aim words taken out (AIM_PLANT): A1 and A2 red; the receipt tag laid back on the hurt tag (TAG_PLANT): A6 red
    Run: node gates/the_press_is_said_gate.js      (about 6 min, one browser at a time)
    ========================================================================== */
 'use strict';
@@ -36,6 +37,10 @@ const a2 = (T) => { const L = lines(T, 'belt'), f = T && T.scenes.belt && T.scen
 const a3 = (T) => { const L = lines(T, 'rocket'), f = T && T.scenes.rocket && T.scenes.rocket.foes; return L.indexOf('The rocket takes the house and the 8 round it: ' + f + ' of theirs.') >= 0 && f === 3; };
 const a4 = (T) => { const C = lines(T, 'cone'), P = lines(T, 'plain'); return C.indexOf('The blast strikes 2 of theirs.') >= 0 && /^\d+% to hit\. A hit: /.test(P[0] || '') && /^\d+ left\.$/.test(P[P.length - 1] || '') && !P.some(l => /a tap/.test(l)); };
 const a5 = (T) => !!T && Object.keys(T.scenes).length === 6 && Object.keys(T.scenes).every(k => { const s = T.scenes[k].say; return s && s.shown && s.onGlass && !s.cut && s.smallest >= 11; });
+/* A6 (FIGHT SCREEN 5 11/28, ask row 797, FOUND BY EYES 2): the receipt tag 'SHOOT 55%' lay on the man's own hurt tag ('55% -23') and hid it,
+   on the belt's middle house and on every single shot: one tag a man (the receipt carries the picked man's take, '-23'; every other man
+   caught his own hurt tag), none lying on another, all on the glass */
+const a6 = (T) => Object.keys(T.scenes).length === 6 && Object.keys(T.scenes).every(k => { const g = T.scenes[k].tags, f = T.scenes[k].foes; return g && g.pickOn && g.his === 0 && g.tags.length === Math.max(1, f || 1) && g.tags[0].k === 'pick' && /-\d+/.test(g.tags[0].t) && !g.over.length && g.onGlass; });   /* one tag a man: the receipt carries the picked man's take, every other man caught his own */
 const W = [['upright', run('upright')], ['sideways', run('sideways')]];
 const both = (fn) => W.every(([, T]) => { try { return !!T && fn(T); } catch (e) { return false; } });
 const say = (k) => W.map(([w, T]) => w + ' ' + JSON.stringify(lines(T, k))).join(' | ');
@@ -45,7 +50,8 @@ check(both(a3), 'A3', 'the rocket: ' + say('rocket'));
 check(both(a4), 'A4', 'the rest as they were: shotgun ' + say('cone') + '; semi-auto ' + say('plain'));
 check(both(a5), 'A5', 'on the glass: ' + W.map(([w, T]) => w + ' ' + (T ? Object.keys(T.scenes).map(k => { const s = T.scenes[k].say || {}; return k + (s.shown ? '' : ' NOT SHOWN') + (s.onGlass ? '' : ' OFF') + (s.cut ? ' CUT' : '') + ' ' + s.smallest + 'pt ' + (s.box || []).join('x'); }).join(', ') : 'did not run')).join(' | '));
 check(both(T => Object.keys(T.scenes).every(k => !(T.scenes[k].errs || []).length && !T.scenes[k].err)), 'errors', W.map(([w, T]) => w + ' ' + (T ? Object.keys(T.scenes).map(k => (T.scenes[k].errs || []).length + (T.scenes[k].err ? 'E' : '')).join('/') : '-')).join(' | ') + ' page errors a scene');
-const PL = run('upright', { AIM_PLANT: '1' });
-check(!!PL && !a1(PL) && !a2(PL), 'planted', 'the aim words taken out: the carbine says ' + JSON.stringify(lines(PL, 'burst')) + ', the belt ' + JSON.stringify(lines(PL, 'belt')) + ' (A1, A2 red)');
+check(both(a6), 'A6', 'the tags over the men lie on none other (row 797): ' + W.map(([w, T]) => w + ' ' + (T ? Object.keys(T.scenes).map(k => { const g = T.scenes[k].tags || { tags: [], over: ['NO READ'] }; return k + ' ' + g.tags.length + ' tags' + (g.over.length ? ' OVER ' + g.over.join(',') : '') + (g.onGlass === false ? ' OFF' : ''); }).join(', ') : '-')).join(' | '));
+const PL = run('upright', { AIM_PLANT: '1', TAG_PLANT: '1' });
+check(!!PL && !a1(PL) && !a2(PL) && !a6(PL), 'planted', 'the aim words taken out: the carbine says ' + JSON.stringify(lines(PL, 'burst')) + ', the belt ' + JSON.stringify(lines(PL, 'belt')) + '; the receipt tag laid back on the hurt tag: ' + (PL ? Object.keys(PL.scenes).map(k => ((PL.scenes[k].tags || {}).over || []).join(',')).filter(Boolean).join(' ; ') : '-') + ' (A1, A2, A6 red)');
 console.log('\nTHE PRESS IS SAID: ' + pass + ' passed, ' + fail + ' failed');
 process.exit(fail ? 1 : 0);

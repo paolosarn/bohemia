@@ -52,7 +52,8 @@
      planted: their turn's row drawn as his (THEIRS_PLANT: P11 red)
      planted: the slip taken out (HIT_PLANT: P13 red)
      planted: the drone left among the small squares (DRONE_PLANT: P14 red)
-   Run: node gates/the_mans_card_on_the_phone_gate.js      (about nine minutes: eight boots of the demo) */
+   Run: node gates/the_mans_card_on_the_phone_gate.js      (about nine minutes: eight boots of the demo)
+        or in parts, each under ten minutes: --part=real, then --part=plantsA and --part=plantsB (they read the real part's runs of the same tree) */
 'use strict';
 const fs = require('fs'), path = require('path'), os = require('os'), { spawn } = require('child_process');
 const ROOT = path.join(__dirname, '..');
@@ -64,7 +65,18 @@ const run = (way, env) => new Promise((res) => { const out = fs.mkdtempSync(path
   c.on('exit', () => { clearTimeout(t); let T = null; try { T = JSON.parse(fs.readFileSync(path.join(out, 'phone_card.json'), 'utf8')); } catch (e) {} try { fs.rmSync(out, { recursive: true, force: true }); } catch (e) {} res(T); }); });
 (async () => {
   const src = fs.readFileSync(path.join(ROOT, 'slices/bohemia_phone.js'), 'utf8'), m = /var BW = (\d+), BH = (\d+)/.exec(src), BW = m ? +m[1] : 0, BH = m ? +m[2] : 0;
-  const [U, S] = await Promise.all([run('upright'), run('sideways')]);
+  /* IN TWO PARTS (FIGHT SCREEN 5 11/28; VAMILY rule 461(c): a gate runs in the foreground with a timeout, and the whole of this one outran ten
+     minutes on this box): --part=real boots the two real runs, checks them and keeps what they read, keyed by the tree's two files;
+     --part=plants reads that keep when it is the same tree (else boots them again) and boots the seven plants; --part=plantsA the first three,
+     --part=plantsB the last four (seven boots outran ten minutes too). No --part: all of it */
+  const HALF = { A: ['P', 'PL', 'PR'], B: ['PD', 'PH', 'PT', 'PN'] }, want = (k) => !/^plants[AB]$/.test(PART) || HALF[PART.slice(-1)].indexOf(k) >= 0;
+  const PART = ((process.argv.find(a => a.indexOf('--part=') === 0) || '').split('=')[1]) || '';
+  const KEY = require('crypto').createHash('sha1').update(src).update(fs.readFileSync(path.join(ROOT, 'slices/BOHEMIA_FIGHT.html'))).update(fs.readFileSync(path.join(ROOT, 'tools/bohemia_fight_screen_the_phone_card.js'))).digest('hex').slice(0, 16);
+  const KEEP = path.join(os.tmpdir(), 'phonecard_real_' + KEY + '.json');
+  let kept = null; if (/^plants/.test(PART)) { try { kept = JSON.parse(fs.readFileSync(KEEP, 'utf8')); } catch (e) { kept = null; } }
+  const [U, S] = kept || await Promise.all([run('upright'), run('sideways')]);
+  if (PART === 'real') { try { fs.writeFileSync(KEEP, JSON.stringify([U, S])); } catch (e) {} }
+  if (/^plants/.test(PART)) console.log(kept ? '(the real runs read from the real part of this tree: ' + KEY + ')' : '(no real part kept for this tree: booted again)');
   if (!U || !S || !U.cards || !S.cards || !U.cards.his || !S.cards.his) { check(false, 'ran', 'the page did not reach the fight (upright ' + !!(U && U.cards && U.cards.his) + ', sideways ' + !!(S && S.cards && S.cards.his) + ')'); console.log('\nTHE MAN\'S CARD ON THE PHONE: ' + pass + ' passed, ' + fail + ' failed'); process.exit(1); }
   const W = [['upright', U], ['on its side', S]], near = (a, b, e) => Math.abs(a - b) <= (e || 0.6), all = (fn) => W.every(w => fn(w[1], w[0]));
   const three = (T) => [T.cards.his, T.cards.theirs, T.cards.long];
@@ -114,19 +126,34 @@ const run = (way, env) => new Promise((res) => { const out = fs.mkdtempSync(path
   check(spOk(U) && spOk(S), 'P12', 'his turn spent on the card: ' + W.map(w => w[0] + ' ' + JSON.stringify((w[1].turns || {}).spent || null)).join(' | '));
   check(ncOk(U) && ncOk(S), 'P10', 'never choppy, no work done twice: ' + W.map(w => w[0] + ' ' + ncSay(w[1])).join(' | '));
   check(!(U.errs || []).length && !(S.errs || []).length, 'errors', (U.errs || []).length + (S.errs || []).length + ' page errors');
+  if (PART === 'real') { console.log('\nTHE MAN\'S CARD ON THE PHONE (the real part): ' + pass + ' passed, ' + fail + ' failed'); process.exit(fail ? 1 : 0); }
+  if (want('P')) {
   const P = await run('upright', { PLANT: '1' });
   check(!!P && !!P.cards && !!P.cards.long && (P.cards.long.nameCut || P.cards.long.cutText.length > 0), 'planted', 'the two-line fit taken out: the long name is ' + (P && P.cards && P.cards.long ? (P.cards.long.nameCut || P.cards.long.cutText.length ? 'cut (P2 is red on it)' : 'NOT cut') : 'not read'));
+  }
+  if (want('PL')) {
   const PL = await run('upright', { LASTHIT_PLANT: '1' });
   check(!!PL && !!PL.lastHit && !lhOk(PL), 'planted', 'the last hit\'s drawing taken out: P8 reads ' + (PL && PL.lastHit ? 'health ' + PL.lastHit.hp.lost + ' of ' + PL.lastHit.want.hp : 'nothing') + ' (red)');
+  }
+  if (want('PR')) {
   const PR = await run('upright', { ROUNDS_PLANT: '1' });
   check(!!PR && !!PR.rounds && !rdOk(PR), 'planted', 'the rounds\' drawing taken out: P9 reads ' + (PR && PR.rounds && PR.rounds.full ? (PR.rounds.full.shown ? PR.rounds.full.lit + ' lit' : 'no cartridges') : 'nothing') + ' (red)');
+  }
+  if (want('PD')) {
   const PD = await run('upright', { DRONE_PLANT: '1' });
   check(!!PD && !drOk(PD), 'planted', 'the drone left among the small squares: P14 reads ' + JSON.stringify(PD ? PD.drone : null) + ' (red)');
+  }
+  if (want('PH')) {
   const PH = await run('upright', { HIT_PLANT: '1' });
   check(!!PH && !hitOk(PH), 'planted', 'the slip taken out: P13 reads ' + JSON.stringify(PH ? PH.hit : null) + ' (red)');
+  }
+  if (want('PT')) {
   const PT = await run('upright', { THEIRS_PLANT: '1' });
   check(!!PT && !!PT.turns && !thOk(PT), 'planted', 'their turn\'s row drawn as his: P11 reads ' + JSON.stringify(PT && PT.turns ? PT.turns.theirs : null) + ' (red)');
+  }
+  if (want('PN')) {
   const PN = await run('upright', { NOCHOP_PLANT: '1' });
   check(!!PN && !!PN.noChop && !ncOk(PN), 'planted', 'the card painted whole on every change: P10 reads ' + (PN ? ncSay(PN) : 'nothing') + ' (red)');
+  }
   console.log('\nTHE MAN\'S CARD ON THE PHONE: ' + pass + ' passed, ' + fail + ' failed'); process.exit(fail ? 1 : 0);
 })();

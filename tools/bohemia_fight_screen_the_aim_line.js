@@ -11,7 +11,7 @@
      PLAIN   a semi-auto (the Ranch AR) at one man: the control
    For each: the lines, every line whole on the glass (nothing cut, nothing off), the type size.
    node tools/bohemia_fight_screen_the_aim_line.js <upright|sideways> <outdir>      BEFORE=1: the fight page as HEAD had it; AIM_PLANT=1: the
-   shapes file's aim words taken out
+   shapes file's aim words taken out; TAG_PLANT=1: the receipt tag laid back on its man's hurt tag as it is read (FIGHT SCREEN 5, row 797)
    ========================================================================== */
 'use strict';
 const fs = require('fs'), path = require('path'), { execSync } = require('child_process');
@@ -50,7 +50,7 @@ async function aim(p, offs) {
     const park = []; for (let y = 0; y < S.h; y++) for (let x = 0; x < S.w; x++) if (Math.max(Math.abs(x - spot.x), Math.abs(y - spot.y)) >= 8 && FIGHT._t.passable(x, y)) park.push({ x, y });
     S.units.filter(u => FIGHT.onField(u) && u !== a).forEach((u, i) => { const q = park[(i * 7) % park.length]; u.x = q.x; u.y = q.y; });
     a.x = spot.x; a.y = spot.y; a.ap = a.apTurn; a.fat = 0;
-    them.slice(0, offs.length).forEach((t, i) => { t.x = a.x + offs[i][0]; t.y = a.y + offs[i][1]; t.hp = Math.max(t.hp, 60); try { S.seen && (S.seen[t.id] = true); } catch (e) {} });
+    them.slice(0, offs.length).forEach((t, i) => { t.x = a.x + offs[i][0]; t.y = a.y + offs[i][1]; t.hp = Math.max(t.hp, 60); t.hpMax = Math.max(t.hpMax || 0, t.hp);   /* FIGHT SCREEN 5 (row 797): the staging grew his blood past his most (60/55 on his bar); his most grows with it */ try { S.seen && (S.seen[t.id] = true); } catch (e) {} });
     UI.zoom = Math.max(UI.zoom, UI.far * 1.5); const q = aimAt(a.x + 2, a.y); UI.cx = q[0]; UI.cy = q[1];
     const t = them[0]; UI.pend = { target: t, pv: FIGHT.preview(a, t) }; try { aimSay(a, t); hud(); } catch (e) {}   /* the tap's own door (the fight's pick: UI.pend and aimSay) */
     return { ok: true, gun: a.weapon && a.weapon.name, burst: FIGHT.burstOf(a.weapon), skill: (FIGHT.blowSkill(a, t) || {}).name || null, foes: FIGHT.shapeFoes(a, t, FIGHT.blowSkill(a, t)).length };
@@ -61,6 +61,18 @@ const READ = (p) => p.evaluate(() => { const e = document.getElementById('say');
   const fs = [...e.querySelectorAll('*')].concat([e]).map(x => parseFloat(getComputedStyle(x).fontSize)).filter(n => n > 0);
   return { shown: true, lines, box: [Math.round(r.left), Math.round(r.top), Math.round(r.width), Math.round(r.height)], onGlass: r.left >= -1 && r.top >= -1 && r.right <= innerWidth + 1 && r.bottom <= innerHeight + 1,
     cut: e.scrollHeight > e.clientHeight + 2 || e.scrollWidth > e.clientWidth + 2, smallest: Math.min.apply(null, fs) }; });
+/* THE TAGS OVER THE MEN (FIGHT SCREEN 5 11/28, ask row 797): the receipt tag (#pick, 'SHOOT 55%') and every hurt tag ('55% -23') on the
+   glass, their boxes, and every pair that lies on another (more than 2 points each way). TAG_PLANT=1: the read lays the receipt tag on a
+   hurt tag (10 points over it, the old sums), or gives the man picked his hurt tag back under it, in the same task, so the read proves it sees both */
+const TAGS = (p) => p.evaluate((plant) => { const vis = e => { if (!e) return false; const s = getComputedStyle(e); return s.display !== 'none' && s.visibility !== 'hidden' && e.offsetWidth > 2; };
+  const pk = document.getElementById('pick'), hs = [...document.querySelectorAll('#hurts .hurt')].filter(vis);
+  const tid = UI.pend && UI.pend.target ? UI.pend.target.id : null;
+  if (plant && vis(pk)) { const h = hs[0]; if (h) { pk.style.left = h.style.left; pk.style.top = (parseFloat(h.style.top) - 10) + 'px'; } else { const c = document.createElement('div'); c.className = 'hurt'; c.dataset.id = tid; c.textContent = '55% -23'; document.getElementById('hurts').appendChild(c); c.style.left = pk.style.left; c.style.top = (parseFloat(pk.style.top) + 10) + 'px'; hs.push(c); } }
+  const box = (e, k) => { const r = e.getBoundingClientRect(); return { k, t: (e.textContent || '').trim().slice(0, 30), x: Math.round(r.left), y: Math.round(r.top), w: Math.round(r.width), h: Math.round(r.height) }; };
+  const all = (vis(pk) ? [box(pk, 'pick')] : []).concat(hs.map(e => box(e, 'hurt:' + e.dataset.id))), over = [];
+  for (let i = 0; i < all.length; i++) for (let j = i + 1; j < all.length; j++) { const a = all[i], b = all[j];
+    const ix = Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x), iy = Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y); if (ix > 2 && iy > 2) over.push(a.k + '/' + b.k + ' ' + ix + 'x' + iy); }
+  return { tags: all, over, pickOn: tid, his: hs.filter(e => e.dataset.id === tid).length, onGlass: all.every(a => a.x >= -1 && a.y >= -1 && a.x + a.w <= innerWidth + 1 && a.y + a.h <= innerHeight + 1) }; }, !!process.env.TAG_PLANT);
 const SCENES = [
   ['burst', 'guard_carbine', [[3, 0]]],
   ['smg', 'box_smg', [[2, 0]]],
@@ -74,8 +86,8 @@ const SCENES = [
   for (const [k, gun, offs] of SCENES) {
     let d = null;
     try { d = await fight(gun); const p = d.page; const A = await aim(p, offs); await sleep(800);
-      const R = await READ(p); await p.screenshot({ path: path.join(OUT, 'shots', k + '.png') });
-      T.scenes[k] = Object.assign({ gun: gun }, A, { say: R, errs: d.errs || [] });
+      const R = await READ(p); const G = await TAGS(p); await p.screenshot({ path: path.join(OUT, 'shots', k + '.png') });
+      T.scenes[k] = Object.assign({ gun: gun }, A, { say: R, tags: G, errs: d.errs || [] });
       console.log(k, JSON.stringify(T.scenes[k]).slice(0, 600));
     } catch (e) { T.scenes[k] = { err: String(e).slice(0, 300) }; console.log(k, 'ERR', String(e).slice(0, 200)); }
     try { if (d) await d.close(); } catch (e) {}

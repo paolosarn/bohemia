@@ -399,7 +399,8 @@
     });
     var who = document.getElementById('cnm');
     return { key: (sk.dataset.key || '') + '|' + (sk.dataset.whose || '') + '|' + list.map(function (a) { return a.on + '' + a.off + (a.cross ? 'c' : ''); }).join(''), list: list, whose: sk.dataset.whose || '',   /* whose: __NOTHING_TO_PRESS_ON_THEIR_TURN__ */
-      name: who ? String(who.textContent || '').replace(/\s*\*$/, '') : '', face: document.getElementById('face') };
+      name: who ? String(who.textContent || '').replace(/\s*\*$/, '') : '', face: document.getElementById('face'),
+      row: (function () { try { var u = typeof rowMan === 'function' ? rowMan() : null; return u && u.side === 'you' ? (u.main ? '@you' : String(u.name || '')) : ''; } catch (e) { return ''; } })() };   /* '@you': his own lead, said 'You have' */   /* whose buttons these are, off the fight itself (BOHEMIA_FIGHT.html rowMan: the man he places on the lineup, else whose turn; the card can show another man: the one the finger picked) */
   };
   /* THE FIGHT'S COMMANDS (rule 238(a)): the big button (FIGHT at the line, then what the first tap picked: WALK, SHOOT, HIT,
      THROW with its chance, else END TURN), WAIT, RETREAT (two presses; END THE FIGHT when all of theirs run), AUTO (FINISHING, the
@@ -440,19 +441,21 @@
     var bar = function (id) { var e = g(id); if (!e) return null; var n = String(e.style.getPropertyValue('--n') || '').replace(/"/g, '').trim().split(' ').pop();
       return { w: parseFloat(e.style.width) || 0, c: String(e.style.backgroundColor || e.style.background || ''), n: /\d\/\d/.test(n) ? n : '', l: parseFloat(e.dataset.lost) || 0 }; };   /* l: __THE_LAST_HIT_ON_THE_CARD__ (FIGHT SCREEN THREE 11/20, a marked line): what was taken since his last turn */
     var ap = g('ap'), cl = g('cls'), r = g('round'), nm = g('cnm');
-    return { name: nm ? String(nm.textContent || '').replace(/\s*\*$/, '') : '', main: !!nm && /\*$/.test(String(nm.textContent || '')), face: g('face'),
+    return Object.assign({ name: nm ? String(nm.textContent || '').replace(/\s*\*$/, '') : '', main: !!nm && /\*$/.test(String(nm.textContent || '')), face: g('face'),
       hp: bar('bhp'), arm: bar('barm'), fat: bar('bfat'), ap: ap ? ap.querySelectorAll('i.on').length : 0, apTurn: ap ? ap.children.length : 0,
       cls: cl && cl.style.display !== 'none' ? String(cl.textContent || '').trim() : '', round: r ? String(r.textContent || '').trim() : '',
-      /* __THE_ROUNDS_ON_THE_CARD__ (FIGHT SCREEN THREE 11/22, rule 478(a), a marked line): the rounds in the gun in his hands [left, of], and dry */
-      rounds: ap && ap.dataset.rounds ? ap.dataset.rounds.split('/').map(Number) : null, dry: !!(ap && ap.dataset.dry),
-      carry: ap && ap.dataset.carry ? ap.dataset.carry.split('/').map(Number) : null, out: !!(ap && ap.dataset.out),   /* 11/26: what he carries, and out (gun slung) */
-      spent: !!(ap && ap.dataset.spent),   /* __HIS_TURN_IS_SPENT_ON_THE_CARD__ (FIGHT SCREEN THREE 11/26) */
       faceKey: (function () { try { return typeof UI !== 'undefined' && UI && UI.faceKey != null ? String(UI.faceKey) + '#' + (UI.faceN | 0) : null; } catch (e) { return null; } })(),   /* __NEVER_CHOPPY__: the fight's face changes only with this */
-      /* __THE_MANS_CARD_ON_THE_PHONE__ (FIGHT SCREEN TWO 11/17, a marked line by the coordinator's word): the plate as marks: [level, outclasses, dodges, armour] and the words they stand for */
       full: nm && nm.dataset.full ? String(nm.dataset.full) : '',
-      plate: cl && cl.style.display !== 'none' && cl.dataset.plate ? cl.dataset.plate.split(',').map(Number) : null, says: cl && cl.dataset.says ? String(cl.dataset.says).split('|') : [],
-      champ: champOn() };
+      champ: champOn() }, says());
   };
+  /* WHAT THE CARD SAYS OF HIM (FIGHT SCREEN 5 11/28, the fold, rule 495(b)(c)): rounds, dry, carry, out, spent, the plate and its words,
+     read off the fight itself in one call (BOHEMIA_FIGHT.html cardSays, the one place they are worked out) by the man on its card;
+     plain numbers and strings only. It was seven data attributes hud() wrote on the fight's bar every frame for this one reader */
+  function says() {
+    var none = { rounds: null, dry: false, carry: null, out: false, spent: false, plate: null, says: [] };
+    try { var v = typeof UI !== 'undefined' && UI.cardId != null && typeof FIGHT !== 'undefined' ? FIGHT.byId(UI.cardId) : null, c = v && typeof cardSays === 'function' ? cardSays(v) : null;
+      return c ? { rounds: c.rounds ? c.rounds.slice() : null, dry: !!c.dry, carry: c.carry ? c.carry.slice() : null, out: !!c.out, spent: !!c.spent, plate: c.plate ? c.plate.slice() : null, says: c.says.slice() } : none; } catch (e) { return none; }
+  }
   /* A CHAMPION READS (FIGHT SCREEN 4 11/27, rule 493(c)): the man on the card's champion read, off the fight itself (u.champRead: the one module,
      engine/bohemia_champion.js); plain strings only, so nothing of the fight's window is kept by the page that draws the card */
   function champOn() {
@@ -1784,7 +1787,7 @@
   function fightPaint(force) {
     var fw = fightWin(), F = fw && fw.BohemiaPhone && fw.BohemiaPhone.P; if (!F) return;
     manPaint(force);
-    var A = F.abilities(), C = F.cmds ? F.cmds() : null, key = A.key + '#' + (C ? JSON.stringify(C) : '');
+    var A = F.abilities(), C = F.cmds ? F.cmds() : null, key = A.key + '#' + (A.row || '') + '#' + (C ? JSON.stringify(C) : '');
     if (!force && key === H.fightKey) return; H.fightKey = key;
     cmdPaint(C);
     window.__PHONE_ABILITIES = A.list.length;
@@ -1826,7 +1829,9 @@
       ab.appendChild(b);
     });
     var rest = theirs ? 0 : A.list.length - mains.length, empty = Math.max(0, (rest ? 0 : 4));
-    if (!rest && !theirs) { var n = el('div', 'none'); n.textContent = 'No skills on this man yet. A level brings a perk.'; ab.appendChild(n); }   /* draft:true */
+    /* WHOSE ROW (FIGHT SCREEN 5 11/28, rule 482, measured on its side: a level 16 champion of theirs on the card, a finger on him, read 'No
+       skills on this man yet. A level brings a perk.' over HIS man's buttons): the note names the man the buttons are his */
+    if (!rest && !theirs) { var n = el('div', 'none'); n.textContent = (A.row === '@you' ? 'You have no skills yet.' : A.row ? A.row + ' has no skills yet.' : 'No skills on this man yet.') + ' A level brings a perk.'; ab.appendChild(n); }   /* draft:true */
     for (var k = 0; k < empty; k++) { var w = el('button', 'sk'); w.type = 'button'; w.disabled = true; w.setAttribute('aria-label', 'empty'); ab.appendChild(w); }
   }
 

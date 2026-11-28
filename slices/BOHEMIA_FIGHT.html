@@ -184,6 +184,7 @@ html[data-materials] #bend.hit::before{background-image:var(--mark-hit)}
   font-size:13px;letter-spacing:.5px;line-height:1.15;color:var(--paper-ink);background:var(--mat-receipt,#e2dac6) center/100% 100%;
   filter:drop-shadow(0 1px 0 rgba(0,0,0,.8));transform:rotate(-1.5deg);white-space:nowrap;text-align:center}
 #pick i{display:block;font-style:normal;font-size:10px;color:#a3261a}
+#pick b.tk{font-weight:700;color:#7a3d10;margin-left:2px}
 #pick em{display:block;font-style:normal;font-size:10px;color:#3b3326;letter-spacing:.5px}
 /* THE FIRST FIGHT TEACHES (COMBAT [the first fight teaches]): one veteran of the company says it, his own face beside his
    words, on receipt paper at the top of the board under the strip; it covers no man's middle and takes no tap */
@@ -8279,10 +8280,15 @@ function mixedClass(c) {
 function twoHandWord(own) { return FIGHT._t.bothHands(own) && mixedClass(own.class) ? 'two-hand ' : ''; }
 /* FIXES 11/9 (ask row 537, rule 424(c), EYES 11/8: a 'solid two-hand machete' on the one-hand machete's picture). A weapon is called by the OBJECT THE FIGHT DRAWS (slices/rig_melee/rig_melee.json by_class and two_by_class, WEAPONS 11/7): a two-handed sword is the claymore, a two-handed cleaver the ditch blade, a two-handed chain the tow chain, a two-handed mace or hammer the sledge, a two-handed spear the pole hook, a one-handed axe the hatchet, a one-handed hammer or pick the framing hammer. 'two-hand' is left only where no second object exists. The gate THE FOURTEEN EYES FOUND F537 holds every copy of this table to the fight's. */
 const OBJ1 = { axe: 'hatchet', hammer: 'framing hammer' }, OBJ2 = { sword: 'claymore', cleaver: 'ditch blade', flail: 'tow chain', mace: 'sledge', hammer: 'sledge', axe: 'fire axe', spear: 'pole hook', polearm: 'pole hook' };
-function objName(own) { const L = FIGHT.wlineOf(own), two = FIGHT._t.bothHands(own); return (two ? OBJ2[own.class] : OBJ1[own.class]) || (twoHandWord(own) + (L.name || own.class).toLowerCase()); }
+/* A NAMED PIECE IS CALLED BY ITS NAME (FIGHT SCREEN 5 11/28, ask row 796, FOUND BY EYES 2: a champion's well said CLAYMORE, his line SWORD
+   and his prize THE HEADLINER, one weapon): ARMORY 3's champions' pieces (weapons.json 'named') are their own name wherever the fight names
+   a weapon, as the prize line says them (engine/bohemia_champion.js prizeOf); every other piece the object the fight draws, as before.
+   'Your Headliner', not 'Your The Headliner': a sentence that owns it drops the name's 'the' (armName) */
+function objName(own) { if (own && own.named && own.name) return String(own.name).toLowerCase();
+  const L = FIGHT.wlineOf(own), two = FIGHT._t.bothHands(own); return (two ? OBJ2[own.class] : OBJ1[own.class]) || (twoHandWord(own) + (L.name || own.class).toLowerCase()); }
 function armName(v, arm) {
   const own = (arm.of || arm);
-  return objName(own);
+  return objName(own).replace(/^the /, '');
 }
 /* ---------------- THE BETTER ENEMY READS (COMBAT [the loss is understood], rule 143(b), Paolo 10/24: 'an enemy just kept
    dodging all of my bullets, I don't know how we can make it clear visually that the enemy is superior') ----------------
@@ -9480,7 +9486,7 @@ function placeHurts() {
   const want = (UI.anim && UI.anim.length) ? [] : (UI.hurtShown || []), have = {};
   Array.from(box.children).forEach(function (el) { have[el.dataset.id] = el; });
   want.forEach(function (h) {
-    const v = FIGHT.byId(h.id); if (!v) return;
+    const v = FIGHT.byId(h.id); if (!v || h.id === UI.pickOn) return;   /* row 797: the man the finger picked has one tag, the receipt (placePick says his take on it) */
     let el = have[h.id]; delete have[h.id];
     if (!el) { el = document.createElement('div'); el.className = 'hurt'; el.dataset.id = h.id; box.appendChild(el); }
     const txt = h.txt || (h.chance + '% ' + (h.say || '-' + h.hp));   /* ARMORY 2: DISARM takes no health */ if (el.textContent !== txt) el.textContent = txt;
@@ -9493,10 +9499,20 @@ function placeHurts() {
    edge stood 3 to 6 points off the glass): every tag over a man (the landed number, the breath back, the wind taken, the hurt tags) is
    laid by this one placer: centred over his head, 'gap' points above it and the k'th of a stack above that; where the glass has no room
    above him it stands as far under his feet, and it never leaves either side */
+/* NO TAG ON ANOTHER (FIGHT SCREEN 5 11/28, ask row 797, FOUND BY EYES 2: on the belt's traverse the receipt tag 'SHOOT 55%' hid the
+   middle house's '55% -23', and a shotgun's two men side by side had their tags on each other): every tag a frame lays is kept in
+   UI.tagsLaid (emptied at the frame's start, tick()); a tag that would lie on one already laid stands just above it (under it when the
+   glass has no room above), up to three times */
 function tagOver(el, v, gap, k) {
-  const X = sx((dx(v) + .5) * UI.tw), feet = sy((dy(v) + .9) * UI.th), top = feet - manH(), w = el.offsetWidth, h = el.offsetHeight, step = (k || 0) * (h + 2);
-  let y = top - gap - h - step; if (y < 2) y = feet + gap + step;
-  el.style.left = Math.round(Math.max(2, Math.min(innerWidth - w - 2, X - w / 2))) + 'px'; el.style.top = Math.round(y) + 'px';
+  const X = sx((dx(v) + .5) * UI.tw), feet = sy((dy(v) + .9) * UI.th), top = feet - manH(), w = el.offsetWidth, h = el.offsetHeight;
+  const x = Math.round(Math.max(2, Math.min(innerWidth - w - 2, X - w / 2))), laid = UI.tagsLaid || (UI.tagsLaid = []);
+  const step = (k || 0) * (h + 2);
+  let y = top - gap - h - step, under = y < 2; if (under) y = feet + gap + step;
+  for (let i = 0; i < 3; i++) { const hit = laid.filter(function (b) { return x < b.x + b.w + 2 && b.x < x + w + 2 && y < b.y + b.h + 2 && b.y < y + h + 2; });   /* 2 points clear each way */ if (!hit.length) break;
+    if (!under) { y = Math.min.apply(null, hit.map(function (b) { return b.y; })) - h - 2; if (y < 2) { under = true; y = feet + gap; } }
+    else y = Math.max.apply(null, hit.map(function (b) { return b.y + b.h; })) + 2; }
+  laid.push({ x: x, y: y, w: w, h: h });
+  el.style.left = x + 'px'; el.style.top = Math.round(y) + 'px';
 }
 function placeBreath() {
   const el = document.getElementById('breath'); if (!el) return;
@@ -12472,6 +12488,29 @@ function windBack(n) {
   if (B && B.mark) w.appendChild(B.mark('fatigue', n)); else w.textContent = '+' + n;
   return w;
 }
+/* WHAT THE CARD SAYS OF HIM (FIGHT SCREEN 5 11/28, rule 495(b)(c): the fold of this lane's card pieces, the rounds on the card, his turn spent
+   on the card, the plate as marks): what the phone's card draws of the man on it past his bars, read once off the fight when the phone asks
+   (slices/bohemia_phone.js P.man, by UI.cardId, as a champion's read is), never written into the fight's own bar for the phone to pick back
+   out (hud() wrote seven data attributes on #ap and #cls, every frame, for that one reader).
+   rounds [left, of] of the gun in his hands (FIGHT.rounds, COMBAT FOUR's count; Battle Brothers shows a ranged man's ammo on his own bar),
+   dry at none; carry [left, of] what he carries for it (FIGHT.carried); out: none left anywhere, the gun slung and his fists up (the card shows
+   the slung gun's cases out, never nothing); spent: OUT OF ACTION POINTS, his AP red on the beat until the turn passes (on its side the
+   fight's own badge is under the phone); plate [level, outclasses, dodges, armour] for a man of theirs (classOf, kept until the round
+   moves) and the words each mark stands for (CLASS_SAYS, never a second list) */
+/* THE MAN THE ROW IS FOR (FIGHT SCREEN 5 11/28): on the lineup the card and the buttons are the man he is placing, else his own lead
+   (FIGHT SCREEN THREE 11/20, his man in the lineup; this is that rule, moved out of hud()); past the lineup, the man whose turn it is. One answer, read by hud() and by the
+   phone (bohemia_phone.js P.abilities: whose buttons these are, by name) */
+function lineupMan() { const S = FIGHT.S; return S.deploy ? (UI.dsel || S.units.filter(function (v) { return v.side === 'you' && FIGHT.onField(v); }).sort(function (a, b) { return (b.main ? 1 : 0) - (a.main ? 1 : 0); })[0] || null) : null; }
+function rowMan() { return lineupMan() || FIGHT.current(); }
+function cardSays(v) {
+  if (!v) return null;
+  const outGun = v.weapon && v.weapon.fists && v.slung && v.slungState && v.slungState.rounds != null && v.slungState.rounds <= 0 ? v.slung : null;
+  const rdc = !FIGHT.onField(v) ? null : outGun ? { left: 0, of: outGun.mag || 1 } : FIGHT.rounds(v), cry = FIGHT.onField(v) && !outGun && FIGHT.carried ? FIGHT.carried(v) : null;
+  const pc = v.side === 'them' ? classOf(v) : null;
+  return { rounds: rdc && rdc.of > 0 ? [Math.max(0, rdc.left), rdc.of] : null, dry: !!(rdc && rdc.of > 0 && rdc.left <= 0),
+    carry: rdc && rdc.of > 0 && cry && cry.of > 0 ? [Math.max(0, cry.left), cry.of] : null, out: !!outGun, spent: !!(UI.spent && UI.spent.id === v.id),
+    plate: pc ? [pc.lv, pc.outclass ? 1 : 0, pc.dodge ? 1 : 0, pc.armour ? 1 : 0] : null, says: [CLASS_SAYS.outclass, CLASS_SAYS.dodge, CLASS_SAYS.armour] };
+}
 function hud() {
   const S = FIGHT.S, u = FIGHT.current();
   /* __NEVER_CHOPPY__ (FIGHT SCREEN THREE 11/26, rule 480(c)): the card's refresh writes only what changed (setting the same value still marks
@@ -12485,7 +12524,7 @@ function hud() {
   /* __HIS_MAN_IN_THE_LINEUP__ (FIGHT SCREEN THREE 11/20, rule 461's walk): before FIGHT the turn's first man is one of THEIRS, and the
      phone's card wore him (RAIDER LV 6, FIGHT, his STRIKE, 'No skills on this man yet') as if he were one of his to set. In the lineup the
      card is the man he is placing, else his own lead */
-  const lineup = S.deploy ? (UI.dsel || S.units.filter(function (v) { return v.side === 'you' && FIGHT.onField(v); }).sort(function (a, b) { return (b.main ? 1 : 0) - (a.main ? 1 : 0); })[0] || null) : null;
+  const lineup = lineupMan();
   const show = (UI.pend && UI.pend.target) || lineup || u || S.units[0];
   UI.cardId = show.id;   /* the man on the card, for what the phone reads of him off the fight itself (a champion's read: engine/bohemia_champion.js) */
   const fkey = show.id + ':' + show.morale + ':' + FIGHT.onField(show);
@@ -12520,22 +12559,7 @@ function hud() {
   const ap = document.getElementById('ap'), apk = show.id + ':' + show.ap + '/' + show.apTurn;
   if (ap.dataset.k !== apk || ap.children.length !== show.apTurn) { ap.dataset.k = apk; ap.textContent = '';
     for (let i = 0; i < show.apTurn; i++) { const q = document.createElement('i'); if (i < show.ap) q.className = 'on'; ap.appendChild(q); } }
-  /* __THE_ROUNDS_ON_THE_CARD__ (FIGHT SCREEN THREE 11/22; VAMILY rule 478(a): 'every gun carries its own rounds, shown on the man's card';
-     Battle Brothers shows a ranged man's ammo on his own bar): the gun in his hands, the rounds left of what it holds (FIGHT.rounds, the count
-     the board's mark over him and the aim line already read), and dry at none; the phone's card draws them. The count is COMBAT FOUR's */
-  /* 11/26 (rule 480(b), after COMBAT FOUR's __NO_AMMO_NO_SHOT__): what he CARRIES for that gun too (FIGHT.carried, a full load's share: the
-     magazine is filled from it), and OUT apart from EMPTY: a gun with none left anywhere is slung and his fists are up, so the card shows the
-     slung gun's cases out, never nothing; a magazine at none with rounds still carried is a reload, not out */
-  const outGun = show.weapon && show.weapon.fists && show.slung && show.slungState && show.slungState.rounds != null && show.slungState.rounds <= 0 ? show.slung : null;
-  const rdc = !FIGHT.onField(show) ? null : outGun ? { left: 0, of: outGun.mag || 1 } : FIGHT.rounds(show), cry = FIGHT.onField(show) && !outGun && FIGHT.carried ? FIGHT.carried(show) : null;
-  put(ap, 'rounds', rdc && rdc.of > 0 ? Math.max(0, rdc.left) + '/' + rdc.of : '');
-  put(ap, 'dry', rdc && rdc.of > 0 && rdc.left <= 0 ? '1' : '');
-  put(ap, 'carry', rdc && rdc.of > 0 && cry && cry.of > 0 ? Math.max(0, cry.left) + '/' + cry.of : '');
-  put(ap, 'out', outGun ? '1' : '');
-  /* __HIS_TURN_IS_SPENT_ON_THE_CARD__ (FIGHT SCREEN THREE 11/26, VAMILY rule 482): OUT OF ACTION POINTS was laid over the fight's own bar, which the
-     phone pushes below the glass (measured on its side: the badge off the glass, never seen); the card where he looks says it now (the phone
-     draws his spent AP red on the beat until the turn passes) */
-  put(ap, 'spent', UI.spent && UI.spent.id === show.id ? '1' : '');
+  /* the rounds, what he carries, out and spent are what the card says of him: cardSays(v), read by the phone when it asks (FIGHT SCREEN 5 11/28, the fold) */
   /* Battle Brothers' numbers (rule 125(b)): the AP and the wind left, where he already looks for them */
   /* ICONS, NOT NUMBERS (rule 224, newest; it amends 125(b)): the AP he spends said once (the pips are its picture); the wind left
      is the fatigue bar's own number, so it is no longer said twice */
@@ -12551,9 +12575,7 @@ function hud() {
   if (UI.drawer) drawer(show);
   /* THE PLATE SAYS WHO HE IS (rule 143(b)): a man of theirs on the bar carries LV, his marks, and OUTCLASSES YOU when he does */
   const cl = document.getElementById('cls'), clh = show.side === 'them' ? classLine(show) : '';
-  if (cl.dataset.h !== clh) { cl.dataset.h = clh; cl.innerHTML = clh; cl.style.display = clh ? 'block' : 'none';
-    /* __THE_MANS_CARD_ON_THE_PHONE__ (FIGHT SCREEN TWO 11/17, rule 450(a)): the plate as the phone draws it, marks not words: his level and which marks he wears, with the words each mark stands for (CLASS_SAYS, never a second list) */
-    const pc = clh ? classOf(show) : null; cl.dataset.plate = pc ? [pc.lv, pc.outclass ? 1 : 0, pc.dodge ? 1 : 0, pc.armour ? 1 : 0].join(',') : ''; cl.dataset.says = [CLASS_SAYS.outclass, CLASS_SAYS.dodge, CLASS_SAYS.armour].join('|'); }
+  if (cl.dataset.h !== clh) { cl.dataset.h = clh; cl.innerHTML = clh; cl.style.display = clh ? 'block' : 'none'; }
   const mine = crewControlled(u) && !UI.anim.length && !S.over;
   /* the skill row: STRIKE with his weapon, RELOAD, then the skills his perks unlock, each a 46-point square */
   const tgt = mine && UI.pend && UI.pend.target && (UI.pend.sweep ? FIGHT.canSweep(u, UI.pend.target, UI.pend.sweep) : FIGHT.canStrike(u, UI.pend.target)) ? UI.pend.target : null;
@@ -12716,6 +12738,7 @@ function nextAct(u) {
 function placePick() {
   const el = document.getElementById('pick'), u = FIGHT.current(), p = UI.pend;
   const act = p && crewControlled(u) && !UI.anim.length && !FIGHT.S.over && !FIGHT.S.deploy ? nextAct(u) : null;
+  UI.pickOn = null;
   if (!act) { if (el.style.display !== 'none') el.style.display = 'none'; return; }
   let X, top;
   if (p.target) { const v = p.target; X = sx((dx(v) + .5) * UI.tw); top = sy((dy(v) + .9) * UI.th) - manH() - 14; }
@@ -12723,9 +12746,13 @@ function placePick() {
   const at2 = p.far ? p.stop : p.tile, upN = !p.target && at2 ? FIGHT.level(at2.x, at2.y) : 0;
   /* rule 328: a walk that climbs a roof warns on the tag before he commits */
   const upWarn = !p.target && p.path && !FIGHT.climbedNow(u) && FIGHT.climbsOn(u, p.path) ? '<i class="climbw">' + (u.main ? CLIMB_SAYS.pickYou : CLIMB_SAYS.pick) + '</i>' : '';
-  const html = act.label + ' ' + act.sub + (upN ? '<em>' + (FIGHT.isRoof(at2.x, at2.y) ? 'ROOF ' : 'HIGH ') + upN + ' UP</em>' : '') + (p.swings ? '<i>' + p.swings + ' free swing' + (p.swings > 1 ? 's' : '') + '</i>' : '') + upWarn;
+  /* ONE TAG A MAN (row 797): the man picked carries the whole result on the receipt, his take after the chance ('SHOOT 55% -23'); his hurt tag is not laid */
+  const hu = p.target ? (UI.hurtShown || []).filter(function (x) { return x.id === p.target.id; })[0] : null, take = hu ? (hu.txt || hu.say || '-' + hu.hp) : '';
+  if (hu) UI.pickOn = p.target.id;
+  const html = act.label + ' ' + act.sub + (take ? ' <b class="tk">' + take + '</b>' : '') + (upN ? '<em>' + (FIGHT.isRoof(at2.x, at2.y) ? 'ROOF ' : 'HIGH ') + upN + ' UP</em>' : '') + (p.swings ? '<i>' + p.swings + ' free swing' + (p.swings > 1 ? 's' : '') + '</i>' : '') + upWarn;
   if (el.dataset.h !== html) { el.dataset.h = html; el.innerHTML = html; }
   el.style.display = 'block';
+  if (p.target) { tagOver(el, p.target, 4, 0); return; }   /* the one placer (row 797): over the man where his hurt tag stood, first of the frame's tags */
   const w = el.offsetWidth, h = el.offsetHeight;
   el.style.left = Math.round(Math.max(4, Math.min(W - w - 4, X - w / 2))) + 'px';
   el.style.top = Math.round(Math.max(TOPH + 4, Math.min(H - BOTH - h - 4, top - h))) + 'px';
@@ -12844,7 +12871,7 @@ function drawer(v) {
   let wname = ''; try { wname = own ? objName(own).toUpperCase() : ''; } catch (_e) { wname = w ? String(w.name || '').toUpperCase() : ''; }
   d.className = 'sheet ' + (yours ? 'yours' : 'theirs') + (innerWidth > innerHeight ? ' wide' : '');
   d.innerHTML = '<div class="sh-head"><canvas class="sh-face" width="144" height="144"></canvas><div class="sh-who"><b class="sh-name">' + sheetEsc(v.name) + '</b>'
-      + '<span class="sh-sub"><i class="sh-sr"> · </i>LEVEL ' + (yours ? (v.level || 1) : lvOf(v)) + ' · ' + sheetEsc(v.job.toUpperCase().replace('_', ' ')) + (yours ? '' : sheetPlate(v)) + '</span>'   /* a man of theirs: the level his plate says (lvOf), one number for one man; his marks ride the same line, so a tight sheet grows by nothing */
+      + '<span class="sh-sub"><i class="sh-sr"> · </i>LEVEL ' + (yours ? (v.level || 1) : lvOf(v)) + (wname ? '' : ' · ' + sheetEsc(v.job.toUpperCase().replace('_', ' '))) + (yours ? '' : sheetPlate(v)) + '</span>'   /* a man of theirs: the level his plate says (lvOf), one number for one man; his marks ride the same line, so a tight sheet grows by nothing. ONE WEAPON, ONE NAME (FIGHT SCREEN 5 11/28, ask row 796): his job is his weapon's class ('MACE' for a man of theirs, 'SWORD' for yours) and the well under it names the weapon in our words (PIPE, BLADE): the well says it, once; the job word only where no well is drawn */
       + (tell ? '<span class="sh-tell">' + sheetEsc(tell) + '</span>' : '') + sheetChamp(v) + '</div></div>'
     + '<div class="sh-slip">'
     + r('Health', v.hp + ' / ' + v.hpMax) + r('Armour, head', cbar(v.armH, v.armHMax)) + r('Armour, body', cbar(v.armB, v.armBMax))
@@ -14060,7 +14087,7 @@ function frame(now) {
   /* the board draws whatever the director threw (COMBAT [the fight is broken live]: a throw in tick skipped the draw, so a broken
      turn froze the picture too) */
   try { tick(now); } catch (e) { frameErr(e, now); }
-  try { draw(now); if (UI.cut) cutAfter(now); placeTag(); placeBreath(); placeWinds(); placeHurts(); placePick(); tickShot(now); tickWhy(now); tickVet(now); hauntTick(); teachNext(); tickCall(now); oddsTick(now); keptTick(); roundSkip(); if (++hudN % 6 === 0) hud(); }
+  try { draw(now); if (UI.cut) cutAfter(now); UI.tagsLaid = []; placePick(); placeTag(); placeBreath(); placeWinds(); placeHurts(); tickShot(now); tickWhy(now); tickVet(now); hauntTick(); teachNext(); tickCall(now); oddsTick(now); keptTick(); roundSkip(); if (++hudN % 6 === 0) hud(); }
   catch (e) { frameErr(e, now); }
 }
 function frameErr(e, now) { if (!UI.lastErr || now - UI.lastErr > 2000) { UI.lastErr = now; setTimeout(function () { throw e; }); } }

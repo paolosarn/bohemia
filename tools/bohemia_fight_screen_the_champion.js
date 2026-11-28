@@ -131,13 +131,14 @@ if (BEFORE) { for (const f of CHANGED) OLD[f] = execSync('git show ' + (process.
   /* S: a finger on his face: his sheet */
   await f.evaluate((id) => { const v = FIGHT.byId(id); if (v) { UI.pend = { target: v }; hud(); } }, T.champ.id); await wait(600);
   await tapSel(page.mainFrame(), '#bohphone .fh .fme'); await wait(1300); await shot('3_sheet');
-  T.sheet = await f.evaluate(() => { const d = document.getElementById('drawer'); if (!d || getComputedStyle(d).display === 'none') return { shown: false };
+  T.sheet = await f.evaluate((cid) => { const d = document.getElementById('drawer'); if (!d || getComputedStyle(d).display === 'none') return { shown: false };
     const R = e => { const r = e.getBoundingClientRect(); return [Math.round(r.left), Math.round(r.top), Math.round(r.width), Math.round(r.height)]; }, q = s => d.querySelector(s);
     const ch = q('.sh-champ'), b = d.getBoundingClientRect();
     return { shown: true, name: (q('.sh-name') || {}).textContent || '', sub: (q('.sh-sub') || {}).textContent || '', tell: (q('.sh-tell') || {}).textContent || '',
       champ: ch ? { text: ch.innerText.replace(/\s+/g, ' ').trim(), box: R(ch), prize: !!ch.querySelector('.sh-prize'), pic: (function () { const p = ch.querySelector('.sh-prize canvas, .sh-prize i'); return p ? R(p) : null; })() } : null,
       spill: (function () { const w = q('.sh-w'); if (!w) return []; const b = w.getBoundingClientRect(); return [...w.querySelectorAll('*')].filter(e => { const r = e.getBoundingClientRect(); return r.width > 0 && (r.right > b.right + 0.6 || r.left < b.left - 0.6); }).map(e => e.className || e.tagName); })(),
-      box: R(d), fits: UI.sheetFit || null, onGlass: b.top >= -1 && b.bottom <= innerHeight + 1 && b.left >= -1 && b.right <= innerWidth + 1 }; });
+      well: ((q('.sh-w b') || {}).textContent || '').trim(), job: (function () { const v = FIGHT.byId(cid); return v ? String(v.job || '').toUpperCase().replace('_', ' ') : ''; })(),   /* FIGHT SCREEN 5 (row 796): the weapon's name in the well, and his job's word */
+      box: R(d), fits: UI.sheetFit || null, onGlass: b.top >= -1 && b.bottom <= innerHeight + 1 && b.left >= -1 && b.right <= innerWidth + 1 }; }, T.champ.id);
   log('SHEET', JSON.stringify(T.sheet));
   await tapSel(page.mainFrame(), '#bohphone .fh .fme'); await wait(500); await f.evaluate(() => { UI.pend = null; hud(); });
   /* X: the prize is true: the fight's own spoils report (what rides home) carries the prize the card names, and the drop rule finds it */

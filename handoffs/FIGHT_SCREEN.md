@@ -5,7 +5,36 @@
 # the speaking cards) and the fight's opening line. NEVER EDITED BY THIS LANE: the boards, the hand-over from the map and AUTO (COMBAT
 # THREE's). UI THREE was told the fight's unit card; by rule 449 it is this lane's now.
 
-FIGHT SCREEN 4 (fight-screen-4-01gkdyuu): 11/28 LATEST -- [the way in] BUILD 11/28v - THE WAY IN IS CLEAR, BUILT, NOT YET SEEN (the coordinator's routine 'the next unclear thing', rules 482, 495). VOTE fight-screen-the-way-in-is-clear-11-28 (stand_in; the top of the glass at 0.3, 1, 2 and 3.5 s, before and now).
+FIGHT SCREEN 5 (fight-screen-5-01gkdyul): 11/28 LATEST -- [one name] BUILD 11/28zh - ONE NAME, ONE TAG A MAN, BUILT, NOT YET SEEN (the coordinator's round: five fights on a slowed phone against the new hard gangs and their champions, rules 482, 493, 495; EYES 2's rows 796, 797). VOTE fight-screen-one-name-one-tag-11-28 (stand_in; before and now: the belt's tags, a champion's sheet).
+Record: records/BOHEMIA_FIGHT_SCREEN_ONE_NAME_ONE_TAG_11_28_26.md. FIVE FIGHTS: heavies (orc_warrior_champion lead) upright FRAMES=1 + on its side
+FRAMES=1; hired guns (late, 3 skulls) upright and on its side with stills; a road champion on its side; the six guns staged both ways. The walk tool
+takes 'heavies' and 'hired' now (THE BANDS). BUILT, each where its cause was:
+(1) ROW 797: one tag a man: the man picked carries the receipt with his take ('SHOOT 55% -23'), his hurt tag not laid; tagOver keeps the frame's tags
+(UI.tagsLaid, emptied in tick) and stands a tag above one already laid. The aim tool's staging no longer reads 60/55. (2) The belt's and the rocket's
+aim words were wiped by ARMORY 3's armory writer (11/28p): they live in armory.json fire_shapes now, the writer reproduces the shapes file byte for byte.
+(3) ROW 796: the sheet's line drops his job word (the weapon's class) where the well names the weapon; objName() says a NAMED piece by its name
+('THE FORECLOSURE' in the well and the prize; armName drops 'the'). (4) The phone's 'no skills' note names whose buttons ('You have no skills yet.',
+'RAUL has...'), by rowMan() (BOHEMIA_FIGHT.html; hud() uses it too). (5) bohemia_ui_nothing_pops.js copyOf reads COPY_PROPS, not every computed
+property: a sheet's close 495 -> 62 ms at 4x (UI's file; the cause lived there).
+THE FOLD: cardSays(v) (BOHEMIA_FIGHT.html) is what the card says of the man past his bars (rounds, dry, carry, out, spent, plate, says); the phone's
+P.man reads it by UI.cardId; hud() writes none of the seven attributes. FIGHT hooks 427 -> 423, ratchet tightened.
+GATES: THE PRESS IS SAID 8/0 (A6 new, TAG_PLANT red); A CHAMPION READS 10/0 (C8 new, red on the page before); THE MAN'S CARD ON THE PHONE 22/0 in three
+parts (--part=real, --part=plantsA, --part=plantsB: whole it outran ten minutes); THE PHONE 268/0; THE PHONE IS THE DOOR 17/0; NOTHING POPS UP 23/0;
+DEMO BUILD 25/0; THE PATCH LAYERS 11/0.
+LESSON: a data file another lane's tool writes is that tool's output: put your words in its source (armory.json), never in the file it writes.
+NEXT, in order:
+ (1) ON ITS SIDE AT 4X the fight's frame loop starves around the sheet (3 hud() calls in 3.7 s, 4.9 fps; the profile: the board's drawMan/blitManNow
+     and sheetDraw/sheetIsPacked, COMBAT SIX's held sheets) and one manPaint took 196 ms: TRACE=07a_sheet_open,07b_sheet_close on the heavies sideways
+     (tools/bohemia_fight_screen_the_walk.js demo sideways <out> heavies); route the board's part to COMBAT SIX with numbers, fix the card's own.
+ (2) The rest of the phone card's marked blocks in slices/bohemia_phone.js (__NEVER_CHOPPY__ manPaint sub-keys, __THE_HIT_LANDS_ON_THE_CARD__,
+     __THE_LAST_HIT_ON_THE_CARD__'s bar 'lost' read, __THE_DRONE_ON_THE_BIG_ROW__): into one card module the phone only draws; cardSays is the start.
+ (3) The sheet on its side with many skills: the eight stat bars in two columns are a few points long.
+ (4) For his eye, not built: rule 133's OUTCLASSES YOU chevrons stand on every head of a late hard gang against a fresh crew (by rule).
+ (5) EYES' notes and his votes on 11/26d to 11/28v and 11/28zh (rule 441(b)).
+[bb Battle Brothers names a named weapon by its own name in its tooltip and the loot alike; ours now says it once, the same everywhere]
+[analog horror: one paper tag over each man, and the one your finger is on says what it will cost him]
+
+FIGHT SCREEN 4 (fight-screen-4-01gkdyuu): 11/28 -- [the way in] BUILD 11/28v - THE WAY IN IS CLEAR, BUILT, NOT YET SEEN (the coordinator's routine 'the next unclear thing', rules 482, 495). VOTE fight-screen-the-way-in-is-clear-11-28 (stand_in; the top of the glass at 0.3, 1, 2 and 3.5 s, before and now).
 Record: records/BOHEMIA_FIGHT_SCREEN_THE_WAY_IN_IS_CLEAR_11_28_26.md. FIVE FIGHTS walked (road and beasts, upright and on its side, the champion's last round):
 (1) 0.3-3.5 s the map's dive (bohemia_motion.js) burned REC + its timecode over the first sentence's first words: whyOpen now waits for wayInOver()
 (BohemiaMotion.dive.state() 'off', only after REC fades); UI.whyWaited. (2) on its side a hit's number stood off the top: ONE placer tagOver(el, v, gap, k)

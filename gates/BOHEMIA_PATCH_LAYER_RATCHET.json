@@ -5,7 +5,7 @@
  "pages": {
   "slices/BOHEMIA_FIGHT.html": {
    "blocks": 28,
-   "hookLines": 427,
+   "hookLines": 423,
    "overrides": 0
   },
   "slices/BOHEMIA_ALPHA_0_9.html": {
@@ -57,7 +57,6 @@
      "THE_GROUND_AT_WHAT_THE_GLASS_SHOWS",
      "THE_LASH",
      "THE_MANS_SHEET",
-     "THE_MANS_SHEET",
      "THE_SHEETS_ARE_PACKED",
      "THE_SIX_GUNS",
      "THE_SPOILS",
@@ -96,10 +95,10 @@
      "EVERY_TURN_READS": 2,
      "EVERY_ZONE_ITS_GROUND": 1,
      "HIS_MAN_IN_THE_LINEUP": 2,
-     "HIS_TURN_IS_SPENT_ON_THE_CARD": 2,
+     "HIS_TURN_IS_SPENT_ON_THE_CARD": 1,
      "NEVER_CHOPPY": 6,
      "NOTHING_TO_PRESS_ON_THEIR_TURN": 1,
-     "NO_AMMO_NO_SHOT": 3,
+     "NO_AMMO_NO_SHOT": 2,
      "NO_PICTURE_DECODED_MID_PLAY": 1,
      "ONE_AUDIOCONTEXT": 1,
      "ONE_BEAT_FOR_EVERYTHING": 1,
@@ -146,7 +145,7 @@
      "THE_GROUND_DECODES_OFF_THE_GLASS": 1,
      "THE_HELD_SHEETS_DECODE_OFF_THE_PAGE": 1,
      "THE_LAST_HIT_ON_THE_CARD": 4,
-     "THE_MANS_CARD_ON_THE_PHONE": 6,
+     "THE_MANS_CARD_ON_THE_PHONE": 5,
      "THE_MANS_SHEET": 2,
      "THE_OLD_LAYOUT_THE_NEW_HOUSES": 9,
      "THE_OTHER_LIGHT_IS_THE_SAME_BOARD": 1,
@@ -154,7 +153,6 @@
      "THE_RANGE_CARD_ON_THE_GROUND": 1,
      "THE_RECEIPT_IS_GONE": 3,
      "THE_RING_IS_ONE_CANVAS": 1,
-     "THE_ROUNDS_ON_THE_CARD": 1,
      "THE_ROWS_COME_BACK_IN_ONE_READ": 1,
      "THE_SCREEN_READS_THE_PERSON": 2,
      "THE_SECOND_FACE_STRIP": 2,
@@ -180,10 +178,7 @@
      "YOU_FEEL_IT": 1,
      "YOU_SEE_THEM_RUN": 9
     },
-    "overrides": {
-     "assigned over: drawer": 2,
-     "assigned over: weaponCard": 1
-    }
+    "overrides": {}
    },
    "slices/BOHEMIA_ALPHA_0_9.html": {
     "blocks": [
@@ -1274,7 +1269,6 @@
      "THE_REGION": 3,
      "THE_RENT_IS_ONE_LINE": 1,
      "THE_RETINUE": 1,
-     "THE_RIG_TRUCK_ON_THE_MAP": 1,
      "THE_RING_COMES_BAKED": 3,
      "THE_RING_WAITS_FOR_ITS_STREET": 1,
      "THE_ROADS_OUT_JOIN": 1,
@@ -1474,7 +1468,6 @@
      "CAMP_HOLDS": 1,
      "CAMP_TWO": 26,
      "CAMP_WAITS_FOR_HIM": 2,
-     "CLOUT": 1,
      "CLOUT_IS_FOLLOWERS": 1,
      "DEAREST_FIRST": 5,
      "DROP_A_JOB_RIGHT_IN_THE_TOWN": 3,

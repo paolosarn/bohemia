@@ -11,7 +11,7 @@
    crew's call, the strip, the sheet, the end, the wipe, the pick, the hurts), its box in points, whether it is off the glass, whether
    any of its words are cut (a box whose words overflow it), and EVERY PAIR OF THEM THAT LIE ON EACH OTHER (two cards at once is the
    defect this tool was written for), and whether the phone lies on any of them.
-   node tools/bohemia_fight_screen_the_walk.js <alpha|demo> <upright|sideways> <outdir> [road|beasts]
+   node tools/bohemia_fight_screen_the_walk.js <alpha|demo> <upright|sideways> <outdir> [road|beasts|heavies|hired]
    BEFORE=1 serves the fight's page (and this lane's files) as BEFORE_REF (default HEAD) has them. WAYIN_PLANT=1: the first sentence does
    not wait for the map's way in. Each still also carries g.dive: the dive's state and its REC overlay's box when it shows.
    FRAMES=1 (rule 480(c)(d), 11/26: 'make sure fps is never choppy for nothing'): once the map is up the phone is slowed four times
@@ -135,10 +135,17 @@ const READ_GLASS = () => {
     cdp = await ctx.newCDPSession(page); await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 }); if (PROF.length) await cdp.send('Profiler.enable'); cdp.on('Tracing.dataCollected', (m) => { for (const e of m.value) trcEv.push(e); });
     await wait(3000); await mark('map_idle'); await wait(4000); }
   if (FR) await mark('00a_meet_called');
-  W.met = await city().evaluate((CASE) => { const band = CASE === 'beasts' ? ['wolf', 'wolf', 'wolf'] : ['brigand_thug', 'brigand_thug', 'brigand_raider'];
+  /* THE BANDS (FIGHT SCREEN 5 11/28, the coordinator's 'against the new hard gangs and their champions', BESTIARY 4's 11/28n): road and beasts
+     as before; heavies: the heavies led by their champion's kind (orc_warrior_champion, handed, so the roll adds none) late, three skulls;
+     hired: a late three-skull hired-guns band (BESTIARY 4: five killers lost to one in 32 rounds), its champion the roll's own */
+  const BANDS = { road: { band: ['brigand_thug', 'brigand_thug', 'brigand_raider'], fac: 'brigands', label: 'the toll crew', why: 'road:toll_crew', days: 40, arch: 'human' },
+    beasts: { band: ['wolf', 'wolf', 'wolf'], fac: 'beasts', label: 'a pack', why: 'road:pack', days: 40, arch: 'beast' },
+    heavies: { band: ['heavy_bruiser', 'orc_warrior_champion', 'heavy_bruiser', 'heavy_bruiser'], fac: 'heavies', label: 'the heavies', why: 'road:heavies', days: 90, skulls: 3, arch: 'human' },
+    hired: { band: ['hired_gun', 'hired_duelist', 'hired_grenadier', 'hired_gun', 'hired_gun'], fac: 'hired', label: 'the hired guns', why: 'road:hired', days: 90, skulls: 3, arch: 'human' } };
+  W.met = await city().evaluate((B) => { const band = B.band;
     const at = (function () { try { return roadWhere(); } catch (e) { return [city.x, city.y]; } })();
-    const msg = { type: 'BOHEMIA_CITY_ENCOUNTER', label: CASE === 'beasts' ? 'a pack' : 'the toll crew', faction: null, draft: true, packageId: 1, roster: band.map(() => ({ arch: CASE === 'beasts' ? 'beast' : 'human' })), party: { count: band.length, days: 40, difficulty: 1, faction: CASE === 'beasts' ? 'beasts' : 'brigands', band: band, rolled: true }, street: true, why: CASE === 'beasts' ? 'road:pack' : 'road:toll_crew', at: { gx: at[0] | 0, gy: at[1] | 0 } };
-    try { MEET.on = true; return { ok: meetWalk(function () { return cityHandOver(msg); }), at: at }; } catch (e) { return { err: String(e) }; } }, CASE).catch(e => ({ err: String(e) }));
+    const msg = { type: 'BOHEMIA_CITY_ENCOUNTER', label: B.label, faction: null, draft: true, packageId: 1, roster: band.map(() => ({ arch: B.arch })), party: { count: band.length, days: B.days, difficulty: 1, faction: B.fac, band: band, rolled: true, skulls: B.skulls || 0 }, street: true, why: B.why, at: { gx: at[0] | 0, gy: at[1] | 0 } };
+    try { MEET.on = true; return { ok: meetWalk(function () { return cityHandOver(msg); }), at: at }; } catch (e) { return { err: String(e) }; } }, BANDS[CASE] || BANDS.road).catch(e => ({ err: String(e) }));
   const hasCard = await until(async () => city().evaluate(() => !!document.querySelector('#meetcard button[data-meet="go"]')), 8000);
   if (hasCard) { await until(async () => city().evaluate(() => { const L = window.BohemiaFightOpener && BohemiaFightOpener.last; return !!(L && L.read && (L.typed || L.read.none)); }), 8000, 60); await wait(1300); await still('00_card');
     await tapSel(city(), '#meetcard button[data-meet="go"]'); if (FR) await mark('00b_engage_tapped'); }
