@@ -66,7 +66,9 @@
     if (w) {
       var own = w.of || w, row = ((opt && opt.weapons) || []).filter(function (r) { return r.id === own.id; })[0] || null;
       var nm = ''; try { nm = opt && typeof opt.nameOf === 'function' ? String(opt.nameOf(own) || '') : ''; } catch (e) { nm = ''; }
-      P = { part: 'weapon', id: own.id, name: (nm || own.name || own.id || '').toUpperCase(), cls: row ? row.class : (own.class || null), durability: row ? row.durability : (own.durability != null ? own.durability : null) };
+      /* a NAMED piece (ARMORY 3's champions' pieces, armory.json 'named') is said by its own name, never the plain word for its kind */
+      var named = !!((row && row.named) || own.named || (own.armory && own.armory.named));
+      P = { part: 'weapon', id: own.id, named: named, name: (named ? (row && row.name) || own.name : nm || own.name || own.id || '').toUpperCase(), cls: row ? row.class : (own.class || null), durability: row ? row.durability : (own.durability != null ? own.durability : null) };
     }
     if (bat) P.batteries = bat;
     return P.part || P.batteries ? P : null;
@@ -74,7 +76,7 @@
   function prizeLine(P, R, sx) {
     var W = (R && R.prize) || {}; if (!P) return '';
     var bits = [];
-    if (P.part) bits.push(String(W.piece || '{his} {name}').replace('{name}', P.name || ''));
+    if (P.part) bits.push(String((P.named ? W.named : W.piece) || '{his} {name}').replace('{name}', P.name || ''));
     if (P.batteries) bits.push(String(W.batteries || '{n} BATTERIES').replace('{n}', P.batteries));
     return fill((W.on || '') + bits.join(W.and || ' AND ') + (W['if'] ? W['if'] : ''), sx || 'm', R);
   }

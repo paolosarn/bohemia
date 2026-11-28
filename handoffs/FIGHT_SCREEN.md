@@ -5,7 +5,31 @@
 # the speaking cards) and the fight's opening line. NEVER EDITED BY THIS LANE: the boards, the hand-over from the map and AUTO (COMBAT
 # THREE's). UI THREE was told the fight's unit card; by rule 449 it is this lane's now.
 
-FIGHT SCREEN 4 (fight-screen-4-01gkdyuu): 11/28 LATEST -- [the press said] BUILD 11/28h - THE PRESS IS SAID, BUILT, NOT YET SEEN (rule 482: 'the new guns and drones on the fight screen reading clear and punchy'; ARMORY 3's guns). VOTE fight-screen-the-press-is-said-11-28 (stand_in; before and now, upright and on its side).
+FIGHT SCREEN 4 (fight-screen-4-01gkdyuu): 11/28 LATEST -- [the way in] BUILD 11/28v - THE WAY IN IS CLEAR, BUILT, NOT YET SEEN (the coordinator's routine 'the next unclear thing', rules 482, 495). VOTE fight-screen-the-way-in-is-clear-11-28 (stand_in; the top of the glass at 0.3, 1, 2 and 3.5 s, before and now).
+Record: records/BOHEMIA_FIGHT_SCREEN_THE_WAY_IN_IS_CLEAR_11_28_26.md. FIVE FIGHTS walked (road and beasts, upright and on its side, the champion's last round):
+(1) 0.3-3.5 s the map's dive (bohemia_motion.js) burned REC + its timecode over the first sentence's first words: whyOpen now waits for wayInOver()
+(BohemiaMotion.dive.state() 'off', only after REC fades); UI.whyWaited. (2) on its side a hit's number stood off the top: ONE placer tagOver(el, v, gap, k)
+for the number, breath, wind and hurt tags (under his feet when no room above, never past a side; four copied placers gone).
+THE FOLD (rule 495(c)): drawer() was reassigned twice by wrappers (UI THREE's bars, the sheet's fit) and weaponCard once: one function each now, same
+order; the wrapper block gone. FIGHT blocks 29 -> 28, overrides 3 -> 0 (ratchet tightened).
+GATES: THE WAY IN IS CLEAR 5/0 (new, registered; the walk tool now samples the first 7 s every 100 ms into W.wayIn and reads g.dive at every still;
+WAYIN_PLANT=1); THE MAN'S SHEET 7/0; STATS ARE BARS 38/0; ICONS NOT NUMBERS 8/0; A CHAMPION READS 9/0; THE WHY IS A TAPE 5/0; THE WHY LINE 20/0; DEMO BUILD
+25/0; GEAR NEVER VANISHES 5/1 (its quarantined V1); PATCH LAYERS R5 42/41 on main (not this lane's).
+FOR BOSSES: the entrance's onGlass() asks the same question; wayInOver() (the dive's own state) is the one place if it wants it. FOR MOTION / COMBAT SIX:
+the fight's open clock (UI.openUntil) still starts behind the dive (AUTO, the haunting, the calls count from the bake).
+LESSON: stills a second apart miss a two-second overlap by luck; sample the moment densely (every 100 ms) or the plant passes.
+NEXT, in order:
+ (1) Fold the phone card's marked blocks (slices/bohemia_phone.js: __THE_ROUNDS_ON_THE_CARD__, __NEVER_CHOPPY__, __HIS_TURN_IS_SPENT_ON_THE_CARD__,
+     __NOTHING_TO_PRESS_ON_THEIR_TURN__, __THE_HIT_LANDS_ON_THE_CARD__, __THE_DRONE_ON_THE_BIG_ROW__, __THE_LAST_HIT_ON_THE_CARD__, __THE_MANS_CARD_ON_THE_PHONE__):
+     P.man reads the fight's DOM attributes hud() writes (#ap data-rounds/dry/carry/out/spent, #cls data-plate/says): one read off the fight itself (as
+     champOn does by UI.cardId), hud() writing none of them; the gates (THE MAN'S CARD ON THE PHONE 22, THE PHONE 268) are the net.
+ (2) FRAMES=1 with drones and rockets for hitches at the blast.
+ (3) The sheet on its side with many skills: the eight stat bars in two columns are a few points long.
+ (4) EYES' notes and his votes on 11/26d, 11/26p, 11/26zd, 11/27j, 11/27v, 11/28c, 11/28h, 11/28v (rule 441(b)).
+[bb Battle Brothers opens a fight with the board and nothing over it; ours lets the tape's REC finish before the first man speaks]
+[analog horror: the camera finishes recording before anybody says a word]
+
+FIGHT SCREEN 4 (fight-screen-4-01gkdyuu): 11/28 -- [the press said] BUILD 11/28h - THE PRESS IS SAID, BUILT, NOT YET SEEN (rule 482: 'the new guns and drones on the fight screen reading clear and punchy'; ARMORY 3's guns). VOTE fight-screen-the-press-is-said-11-28 (stand_in; before and now, upright and on its side).
 Record: records/BOHEMIA_FIGHT_SCREEN_THE_PRESS_IS_SAID_11_28_26.md. MEASURED: a burst gun's aim line said one chance ('55% to hit... 30 left') though a tap
 fires 3 (or 4, or the belt's 6) rounds, each a try 10 down; the belt's sweep read 'The blast'; on its side the strip held two lines and the third (the
 rounds left) was cut for the shotgun, the belt and the rocket. BUILT in the aim line's own section (slices/BOHEMIA_FIGHT.html aimPress, aimLines' first

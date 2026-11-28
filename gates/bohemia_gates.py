@@ -10236,6 +10236,12 @@ GATES = [
      "phone shapes, upright and on its side: every piece's name whole (a 34 point picture in a 45 point tile squeezed it to nothing or sliced it "
      "at the floor), its picture inside, a worn piece's bar never across its name, the picture never over it (L1); no picture squashed (L2). "
      "Planted: the rules taken out, L1 red. Under a minute", True),
+    ('THE WAY IN IS CLEAR', ['node', 'gates/the_way_in_is_clear_gate.js'],
+     "FIGHT SCREEN 4 gate, 11/28, VAMILY rule 482 (the coordinator's routine: 'play fights on a slowed phone, upright and sideways, and fix what "
+     "a new player would miss'). The walk, the demo upright and on its side: the fight's first sentence never up while the map's dive still "
+     "burns REC and its timecode over the glass's top corner, read every 100 ms for 7 s, and said once it is over (W1; it was typed under the "
+     "timecode from 0.3 to 3.5 s); every tag over a man (the number, the breath, the wind, the hurts) on the glass (W2; on its side a hit's "
+     "number stood off the top); the glass as a whole clean (W3). Planted: the sentence not waiting for the way in, W1 red. About 7 min", True),
     ('THE PRESS IS SAID', ['node', 'gates/the_press_is_said_gate.js'],
      "FIGHT SCREEN 4 gate, 11/28, VAMILY rule 482 ('the new guns and drones on the fight screen reading clear and punchy'; ARMORY 3's guns, "
      "rule 489). The aim line says what one tap does, in the rules' own numbers and the shapes file's words: the carbine '3 rounds a tap, each a "

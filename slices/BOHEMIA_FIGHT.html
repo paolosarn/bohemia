@@ -8935,6 +8935,12 @@ function whyNote(why, them) {
   const band = FIGHT.S.units.filter(function (v) { return v.side === 'them'; }).map(function (v) { return v.kind; }).join(',');
   return N.band === band ? N : null;
 }
+/* THE WAY IN IS OVER (FIGHT SCREEN 4 11/28, rule 482; measured on the slowed phone upright: from 0.3 to 3.5 s the map's dive into the board
+   (slices/bohemia_motion.js, its own state) burned REC and its running timecode across the fight's first sentence, its first words under
+   the timecode, REC on the speaker's face): the fight's open clock starts when the board is baked behind the dive, not when he can see it.
+   The dive says when it is over (BohemiaMotion.dive.state(): 'off' once REC has faded); a fight with no dive (the bare page, a camp) has
+   none to wait for */
+function wayInOver() { try { const P = window.parent, M = P && P !== window ? P.BohemiaMotion : null; return !(M && M.dive && typeof M.dive.state === 'function' && M.dive.state() !== 'off'); } catch (_e) { return true; } }
 function whyHandOver() {
   const o = window.FIGHT_OPTS || {};
   if (o.why !== undefined && o.why !== null) return String(typeof o.why === 'object' ? (o.why.why || '') : o.why);
@@ -8974,6 +8980,7 @@ function whyOpen(now) {
   const S = FIGHT.S, o = window.FIGHT_OPTS || {};
   if (o.campBoard || S.over) { UI.whyDone = true; return; }
   if (performance.now() - UI.t0 < Math.max(WHY_QUIET_MS, UI.openUntil - UI.t0)) return;   /* nothing happens in the first second (the lesson's own clock, so the sentence is first) */
+  if (!wayInOver()) { UI.whyWaited = performance.now() - UI.t0; return; }   /* the map's way in still has its tape (REC, the timecode) over the glass's top corner: the sentence waits for it to go */
   UI.whyDone = true; now = performance.now();
   if (UI.resumed || !DB.why || !window.BohemiaFightWhy) { UI.whySaid = { none: UI.resumed ? 'resumed' : !DB.why ? 'no table' : 'no chooser' }; return; }
   const them = S.units.filter(function (v) { return v.side === 'them' && FIGHT.onField(v); }); if (!them.length) { UI.whySaid = { none: 'nobody' }; return; }
@@ -9447,8 +9454,7 @@ function placeWinds() {
     const v = FIGHT.byId(el.dataset.id);
     if (!v || now > Number(el.dataset.until)) { el.remove(); return; }
     const k = stack[v.id] = (stack[v.id] || 0) + 1;
-    const X = sx((dx(v) + .5) * UI.tw), top = sy((dy(v) + .9) * UI.th) - manH();
-    el.style.left = Math.round(X - el.offsetWidth / 2) + 'px'; el.style.top = Math.round(top - 6 - k * (el.offsetHeight + 2)) + 'px';
+    tagOver(el, v, 8, k - 1);
   });
 }
 /* THE HURT TAGS (rule 312): over every man the picked blow will catch, before the tap that fires it: his chance and the health
@@ -9463,24 +9469,30 @@ function placeHurts() {
     if (!el) { el = document.createElement('div'); el.className = 'hurt'; el.dataset.id = h.id; box.appendChild(el); }
     const txt = h.txt || (h.chance + '% ' + (h.say || '-' + h.hp));   /* ARMORY 2: DISARM takes no health */ if (el.textContent !== txt) el.textContent = txt;
     el.classList.toggle('maybe', !h.sure); el.classList.toggle('spark', !!h.txt);   /* THE CELL VEST's risk (rule 305) */
-    const X = sx((dx(v) + .5) * UI.tw), top = sy((dy(v) + .9) * UI.th) - manH();
-    el.style.left = Math.round(X - el.offsetWidth / 2) + 'px'; el.style.top = Math.round(top - el.offsetHeight - 4) + 'px';
+    tagOver(el, v, 4, 0);
   });
   Object.keys(have).forEach(function (k) { have[k].remove(); });
+}
+/* A TAG OVER A MAN (FIGHT SCREEN 4 11/28, rule 482; measured on its side on the slowed phone: a hit's chance over a man near the top
+   edge stood 3 to 6 points off the glass): every tag over a man (the landed number, the breath back, the wind taken, the hurt tags) is
+   laid by this one placer: centred over his head, 'gap' points above it and the k'th of a stack above that; where the glass has no room
+   above him it stands as far under his feet, and it never leaves either side */
+function tagOver(el, v, gap, k) {
+  const X = sx((dx(v) + .5) * UI.tw), feet = sy((dy(v) + .9) * UI.th), top = feet - manH(), w = el.offsetWidth, h = el.offsetHeight, step = (k || 0) * (h + 2);
+  let y = top - gap - h - step; if (y < 2) y = feet + gap + step;
+  el.style.left = Math.round(Math.max(2, Math.min(innerWidth - w - 2, X - w / 2))) + 'px'; el.style.top = Math.round(y) + 'px';
 }
 function placeBreath() {
   const el = document.getElementById('breath'); if (!el) return;
   if (!UI.breath || performance.now() > UI.breath.until) { el.style.display = 'none'; return; }
   const v = FIGHT.byId(UI.breath.id); if (!v) return;
-  const X = sx((dx(v) + .5) * UI.tw), top = sy((dy(v) + .9) * UI.th) - manH();
-  el.style.left = Math.round(X - el.offsetWidth / 2) + 'px'; el.style.top = Math.round(top - el.offsetHeight - 24) + 'px';
+  tagOver(el, v, 24, 0);
 }
 function placeTag() {
   const el = document.getElementById('num'); if (!el) return;
   if (!UI.tag || performance.now() > UI.tag.until) { el.style.display = 'none'; return; }
   const v = FIGHT.byId(UI.tag.id); if (!v) return;
-  const X = sx((dx(v) + .5) * UI.tw), top = sy((dy(v) + .9) * UI.th) - manH();
-  el.style.left = Math.round(X - el.offsetWidth / 2) + 'px'; el.style.top = Math.round(top - el.offsetHeight - 6) + 'px';
+  tagOver(el, v, 6, 0);
 }
 function pop(u, text, col, big, line) {
   UI.pops.push({ x: u.x, y: u.y, col: col, big: !!big, t: performance.now() });
@@ -12804,8 +12816,13 @@ function sheetPlate(v) {
   const m = [['oc', c.outclass, CLASS_SAYS.outclass], ['dodge', c.dodge, CLASS_SAYS.dodge], ['armour', c.armour, CLASS_SAYS.armour]].filter(function (x) { return x[1]; });
   return m.length ? '<span class="sh-plate"><i class="sh-sr"> · </i>' + m.map(function (x) { return '<i class="pmk ' + x[0] + '" aria-hidden="true"></i><em>' + sheetEsc(x[2]) + '</em>'; }).join('') + '</span>' : '';
 }
+/* THE SHEET (rule 450(a)): built, UI THREE's eight bars stood in it, then fitted to the glass; rebuilt only when something on it changed, so a
+   finger on a skill meets the same piece twice. FIGHT SCREEN 4 11/28 (rule 495(c)): this was a builder reassigned twice by wrappers (UI
+   THREE's bars, then the fit), the newest copy silently winning; it is one function now, in the same order */
 function drawer(v) {
   const d = document.getElementById('drawer'), fm = FIGHT.fatMax(v), yours = v.side === 'you';
+  const sig = [v.id, v.hp, v.armH, v.armB, Math.round(v.fat), v.morale, v.ammo, v.loaded, v.perks.join(','), v.injuries.length, v.weapon && v.weapon.id, innerWidth, innerHeight, BOTH, UI.sheetPerk || ''].join('|');
+  if (UI.sheetSig === sig && d.style.display !== 'none' && d.querySelector('.sh-head')) return;
   const r = function (a, b) { return '<div class="r"><span>' + a + '</span><span>' + b + '</span></div>'; };
   const w = v.weapon, own = w ? (w.of || w) : null, L = own ? FIGHT.wlineOf(w) : {}, tell = sheetTell(v), many = v.perks.length > 4;
   let wname = ''; try { wname = own ? objName(own).toUpperCase() : ''; } catch (_e) { wname = w ? String(w.name || '').toUpperCase() : ''; }
@@ -12839,6 +12856,9 @@ function drawer(v) {
   const pz = d.querySelector('.sh-prize'), pic = pz && champPic(v.champRead, 16); if (pic) pz.insertBefore(pic, pz.firstChild);
   sheetLook();
   d.style.bottom = (BOTH + 10) + 'px'; d.style.display = 'grid';
+  try { if (window.BohemiaStats) fightBars(v); } catch (_e) {}   /* UI THREE's eight bars (fightBars, below) */
+  try { sheetLayout(v); } catch (e) { UI.sheetErr = String(e && e.message || e); }
+  UI.sheetSig = sig;
 }
 /* the board and the well are the kit's rendered pieces (light and form, never a flat fill); laid once */
 /* __THE_RECEIPT_IS_GONE__: the fight's own end card on the kit's board, never its receipt (UI's KIT_RULES dress '#over .box' as a receipt) */
@@ -12895,10 +12915,8 @@ function sheetLayout(v) {
    then lays his eight in HIS order as the one stat row (engine/bohemia_stats.js), in place of the six word rows (Health, Fatigue,
    the two skill / defence rows, Initiative, Resolve): each the icon, his stars (the crew screen's own, by name), the bar to the
    most possible with what he has NOW on it, and what this fight has taken (the wound, the fatigue spent) as the hatched part, the
-   tick at his ceiling. Armour, nerve, rounds, the hurt and the perks stay COMBAT's rows. A wrapper, nothing of COMBAT's rewritten;
-   NOTE on COMBAT's board. ==== */
-(function () { if (typeof drawer !== 'function') return; const base = drawer;
-  drawer = function (v) { base(v); try { if (window.BohemiaStats) fightBars(v); } catch (e) {} }; })();
+   tick at his ceiling. Armour, nerve, rounds, the hurt and the perks stay COMBAT's rows. drawer() calls fightBars itself (FIGHT SCREEN 4
+   11/28 folded the wrapper that reassigned it, rule 495(c)). ==== */
 function fightStars(name) {
   const read = function (k) { try { const a = JSON.parse(localStorage.getItem(k) || 'null'); return Array.isArray(a) ? a : []; } catch (e) { return []; } };
   const all = read('bohemia.company.v1').concat(read('bohemia.hired.v1'));
@@ -12931,22 +12949,13 @@ function fightBars(v) {
     + '#drawer .bst-fight .bst-bar{height:14px}#drawer .bst-fight .bst-bar>i.bst-n{line-height:12px}';
   (document.head || document.documentElement).appendChild(st); })();
 /* ==== end __UI_THREE_STATS__ ==== */
-/* ==== __THE_MANS_SHEET__, THE WRAPPER (FIGHT SCREEN 11/14, rule 450(a)): the sheet is built (the builder above, then UI THREE's bars),
-   then stood and fitted; it is rebuilt only when something on it changed, so a finger on a skill meets the same piece twice */
-(function () { const built = drawer;
-  drawer = function (v) { const d = document.getElementById('drawer');
-    const sig = [v.id, v.hp, v.armH, v.armB, Math.round(v.fat), v.morale, v.ammo, v.loaded, v.perks.join(','), v.injuries.length, v.weapon && v.weapon.id, innerWidth, innerHeight, BOTH, UI.sheetPerk || ''].join('|');
-    if (UI.sheetSig === sig && d.style.display !== 'none' && d.querySelector('.sh-head')) return;
-    built(v); try { sheetLayout(v); } catch (e) { UI.sheetErr = String(e && e.message || e); } UI.sheetSig = sig; };
-  const wcard = weaponCard; weaponCard = function (v) { const d = document.getElementById('drawer'); d.className = ''; d.style.maxHeight = ''; UI.sheetSig = null; return wcard(v); };
-})();
-/* ==== /__THE_MANS_SHEET__, THE WRAPPER ==== */
 /* THE WEAPON SAYS WHAT IT DOES (rule 75e; records/target/bb/weapon_lines.json): hold a finger on the strike square
    or on any man and his weapon's card comes up on the receipt: its name here, its Battle Brothers base in small print,
    its one plain line, and its numbers from weapons.json. A tap anywhere puts it away. */
 const HOLD_MS = 450;
 function weaponCard(v) {
   const w = v.weapon, own = w.of || w, d = document.getElementById('drawer'), L = FIGHT.wlineOf(w), sk = FIGHT.strikeSkill(w), rl = FIGHT.reloadSkill(w);
+  d.className = ''; d.style.maxHeight = ''; UI.sheetSig = null;   /* the weapon's card in the sheet's place: the sheet's look and fit let go, so the sheet is built again after */
   const r = function (a, b) { return '<div class="r"><span>' + a + '</span><span>' + b + '</span></div>'; };
   const esc = function (t) { return String(t).replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; }); };
   let h = '<div class="wt" style="color:#7a3d10;font-weight:700">' + esc(objName(own).toUpperCase()) + ' · ' + esc(v.name) + '</div>'

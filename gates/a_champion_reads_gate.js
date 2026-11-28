@@ -42,10 +42,14 @@ const EN = JSON.parse(fs.readFileSync(path.join(ROOT, 'records/target/bb/bohemia
   /* the words follow the person: MAMA LOCA is she (her name's first word), the fight's own sex wins over the name */
   const her = CH.read(Object.assign({}, champ, { name: 'MAMA LOCA' }), band, C, { nameOf: () => 'HATCHET' }), him = CH.read(Object.assign({}, champ, { name: 'MAMA LOCA', sex: 'm' }), band, C, { nameOf: () => 'HATCHET' });
   const sheOk = !!her && /HER MEN/.test(her.why) && !/HIS/.test(her.why) && /ON HER: HER HATCHET AND 30 BATTERIES\. YOURS IF SHE FALLS/.test(her.prizeLine) && !!him && /HIS MEN/.test(him.why) && /IF HE FALLS/.test(him.prizeLine);
+  /* a named piece (ARMORY 3's champions' pieces) is said by its own name */
+  const NW = JSON.parse(fs.readFileSync(path.join(ROOT, 'records/target/bb/weapons.json'), 'utf8')).rows, nr = NW.find(r => r.named);
+  const nu = Object.assign({}, champ, { weapon: { id: nr.id, name: nr.name, class: nr.class } }), NR = CH.read(nu, band, C, { weapons: NW, nameOf: () => 'HATCHET' });
+  const namedOk = !!NR && NR.prize.named && NR.prizeLine.indexOf('ON HIM: ' + nr.name.toUpperCase() + ' AND 30 BATTERIES') === 0;
   const words = R && /THE ARMOUR OF HIS MEN/.test(R.why) && /THE BLOOD OF HIS MEN/.test(R.why) && R.edges.length === (C.read.shown || 2);
   check(!!R && words && R.edges[0].x >= R.edges[1].x && R.prize && R.prize.part === 'weapon' && R.prize.id === 'fighting_axe' && R.prize.name === 'HATCHET' && R.prize.durability === 80 && R.prize.batteries === 30
-    && /ON HIM: HIS HATCHET AND 30 BATTERIES/.test(R.prizeLine) && plain && plain.why === C.read.plain && CH.read(man({}), band, C, {}) === null && sheOk,
-    'C1', 'the read: ' + JSON.stringify(R && { why: R.why, edges: order, prize: R.prize, line: R.prizeLine }) + '; no edge clears: ' + JSON.stringify(plain && plain.why) + '; the beast in the band was never his men; MAMA LOCA: ' + JSON.stringify(her && [her.why, her.prizeLine]) + ', with the fight\'s own sex m: ' + JSON.stringify(him && him.prizeLine));
+    && /ON HIM: HIS HATCHET AND 30 BATTERIES/.test(R.prizeLine) && plain && plain.why === C.read.plain && CH.read(man({}), band, C, {}) === null && sheOk && namedOk,
+    'C1', 'the read: ' + JSON.stringify(R && { why: R.why, edges: order, prize: R.prize, line: R.prizeLine }) + '; no edge clears: ' + JSON.stringify(plain && plain.why) + '; the beast in the band was never his men; MAMA LOCA: ' + JSON.stringify(her && [her.why, her.prizeLine]) + ', with the fight\'s own sex m: ' + JSON.stringify(him && him.prizeLine) + '; a named piece: ' + JSON.stringify(NR && NR.prizeLine));
 }
 /* ---- C2: the prize is true: the spoils' champion rule (engine/bohemia_spoils.js found(), BESTIARY 4's) gives what the read names ---- */
 {

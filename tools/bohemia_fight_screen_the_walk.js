@@ -12,7 +12,8 @@
    any of its words are cut (a box whose words overflow it), and EVERY PAIR OF THEM THAT LIE ON EACH OTHER (two cards at once is the
    defect this tool was written for), and whether the phone lies on any of them.
    node tools/bohemia_fight_screen_the_walk.js <alpha|demo> <upright|sideways> <outdir> [road|beasts]
-   BEFORE=1 serves the fight's page (and this lane's files) as BEFORE_REF (default HEAD) has them.
+   BEFORE=1 serves the fight's page (and this lane's files) as BEFORE_REF (default HEAD) has them. WAYIN_PLANT=1: the first sentence does
+   not wait for the map's way in. Each still also carries g.dive: the dive's state and its REC overlay's box when it shows.
    FRAMES=1 (rule 480(c)(d), 11/26: 'make sure fps is never choppy for nothing'): once the map is up the phone is slowed four times
    (Emulation.setCPUThrottlingRate 4, the rule's own slowed phone) and every painted frame of the whole page is counted (a 1-pixel canvas
    drawn each frame: an empty rAF chain is handed frames lazily, gates/bohemia_phone_perf.js); every still becomes a MARK instead of a
@@ -61,6 +62,9 @@ const READ_GLASS = () => {
   await ctx.route('**/*', async (route) => { const u = route.request().url(); if (!u.startsWith(BASE)) return route.abort();
     const rel = decodeURIComponent(u.slice(BASE.length).split('?')[0].split('#')[0]), f = path.join(ROOT, rel);
     if (OLD[rel]) return route.fulfill({ status: 200, body: OLD[rel], headers: { 'Content-Type': MIME[path.extname(rel)] } });
+    /* WAYIN_PLANT=1 (FIGHT SCREEN 4 11/28): the fight's first sentence no longer waits for the map's way in (wayInOver always true) */
+    if (process.env.WAYIN_PLANT && rel === 'slices/BOHEMIA_FIGHT.html') { const src = fs.readFileSync(path.join(ROOT, rel), 'utf8'), cut = src.replace('function wayInOver() { try {', 'function wayInOver() { return true; try {');
+      if (cut === src) { log('WAYIN_PLANT DID NOT TAKE'); process.exit(1); } return route.fulfill({ status: 200, contentType: 'text/html', body: cut }); }
     if (!PUBLISHED.some(p => rel.startsWith(p)) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) return route.fulfill({ status: 404, body: '' });
     return route.fulfill({ status: 200, body: fs.readFileSync(f), headers: { 'Content-Type': MIME[path.extname(f).toLowerCase()] || 'application/octet-stream', 'Cache-Control': 'max-age=600' } }); });
   const page = await ctx.newPage(), errs = []; page.on('pageerror', e => errs.push(String(e).slice(0, 200)));
@@ -105,6 +109,11 @@ const READ_GLASS = () => {
     if (profAt) await profStop(); if (cdp && PROF.includes(n)) { try { await cdp.send('Profiler.setSamplingInterval', { interval: 200 }); await cdp.send('Profiler.start'); profAt = n; } catch (e) {} } };
   const still = async (n) => { if (FR) { await mark(n); log('MARK', n); W.stills.push({ n, t: Date.now() }); return; } let g = null; const f = fightF(); if (f) { g = await f.evaluate(READ_GLASS).catch(e => ({ err: String(e).slice(0, 120) })); const fb = await box(f).catch(() => null);
       const ph = await phoneBox(); if (g && g.up && ph && fb) { g.phone = ph; g.underPhone = g.up.filter(c => ['why', 'vet', 'call', 'say', 'drawer', 'pick'].includes(c.id)).filter(c => { const x = c.x + fb.x, y = c.y + fb.y; return Math.min(x + c.w, ph.x + ph.w) - Math.max(x, ph.x) > 2 && Math.min(y + c.h, ph.y + ph.h) - Math.max(y, ph.y) > 2; }).map(c => c.id); } }
+    /* FIGHT SCREEN 4 11/28: the map's way in on the glass (the dive's own state, and its REC and timecode overlay still showing), so a card of the
+       fight's glass under it can be told (the first sentence under the timecode was the defect) */
+    g = Object.assign(g || {}, { dive: await page.evaluate(() => { try { const M = window.BohemiaMotion, st = M && M.dive && M.dive.state ? M.dive.state() : null;
+      const o = [...document.querySelectorAll('.osd')].find(e => { const r = e.getBoundingClientRect(), cs = getComputedStyle(e); return r.width > 1 && cs.display !== 'none' && cs.visibility !== 'hidden' && +cs.opacity > 0.05; });
+      const r = o ? o.getBoundingClientRect() : null; return { state: st, osd: r ? [Math.round(r.left), Math.round(r.top), Math.round(r.width), Math.round(r.height)] : null }; } catch (e) { return { err: String(e).slice(0, 80) }; } }).catch(() => null) });
     const sp = frame(/SPOILS_SCREEN/); if (sp) g = Object.assign(g || {}, { spoils: await sp.evaluate(() => (document.body.innerText || '').replace(/\s+/g, ' ').slice(0, 300)).catch(() => null) });
     try { await page.screenshot({ path: path.join(OUT, 'shots', n + '.png') }); } catch (e) {}
     W.stills.push({ n, t: Date.now(), g }); log('STILL', n, g && g.up ? g.up.map(c => c.id + (c.off ? '!OFF' : '') + (c.cut.length ? '!CUT' : '')).join(',') : '', g && g.over && g.over.length ? 'OVERLAP ' + g.over.join(';') : '', g && g.underPhone && g.underPhone.length ? 'UNDER PHONE ' + g.underPhone.join(',') : '', g && g.S ? JSON.stringify(g.S) : '', g && g.phone && g.phone.card ? 'PHONE ' + g.phone.card : '', g && Array.isArray(g.men) && g.men.some(m => m.off) ? 'MEN OFF ' + g.men.filter(m => m.off).map(m => m.s + m.cut).join(',') + ' z' + JSON.stringify(g.zoom) : '', g && g.spoils ? 'SPOILS ' + g.spoils.slice(0, 80) : ''); };
@@ -140,8 +149,17 @@ const READ_GLASS = () => {
   if (FR) { await f.evaluate((WRAP) => { window.__GL = []; ['hud', 'drawer'].concat((WRAP || '').split(',').filter(Boolean)).forEach(function (n) { const o = window[n]; if (typeof o !== 'function') return;
       window[n] = function () { const t = performance.now(); try { return o.apply(this, arguments); } finally { window.__GL.push([n, performance.timeOrigin + t, performance.now() - t]); } }; }); }, process.env.WRAP || '').catch(() => null);
     await page.evaluate(() => { window.__PHONE_MAN_T = { n: 0, ms: 0, max: 0, list: [] }; }).catch(() => null); }
+  /* FIGHT SCREEN 4 11/28: THE WAY IN, SAMPLED: every 100 ms for the first 7 s, whether the fight's first sentence is up and whether the map's
+     dive still shows its REC overlay (the stills are a second and more apart, too far to catch the two on the glass together) */
+  await page.evaluate(() => { const S = window.__WAYIN = [], t0 = performance.now();
+    const findFight = (w) => { try { if (/BOHEMIA_FIGHT\.html/.test(w.location.href)) return w; } catch (e) { return null; } for (let i = 0; i < w.frames.length; i++) { const r = findFight(w.frames[i]); if (r) return r; } return null; };
+    const id = setInterval(() => { const t = performance.now() - t0; if (t > 7000) { clearInterval(id); return; }
+      let why = false, osd = false; try { const fw = findFight(window), e = fw && fw.document.getElementById('why'); why = !!e && fw.getComputedStyle(e).display !== 'none'; } catch (e) {}
+      try { osd = [...document.querySelectorAll('.osd')].some(o => { const r = o.getBoundingClientRect(), cs = getComputedStyle(o); return r.width > 1 && cs.display !== 'none' && cs.visibility !== 'hidden' && +cs.opacity > 0.05; }); } catch (e) {}
+      S.push([Math.round(t), why ? 1 : 0, osd ? 1 : 0]); }, 100); }).catch(() => null);
   const t0 = Date.now();
   for (const [ms, n] of [[300, '01_first_0_3s'], [1000, '02_first_1s'], [2000, '03_first_2s'], [3500, '04_first_3_5s'], [5000, '05_first_5s']]) { const d = ms - (Date.now() - t0); if (d > 0) await wait(d); await still(n); }
+  { const d = 7300 - (Date.now() - t0); if (d > 0) await wait(d); W.wayIn = await page.evaluate(() => window.__WAYIN || null).catch(() => null); }
   /* END=withdraw: RETREAT from the lineup (rule 253: one press), nobody moved */
   if (process.env.END === 'withdraw') { await tapSel(page.mainFrame(), '#bohphone button[data-c="flee"]'); await wait(300); await still('06w_withdraw_pressed'); await wait(1200); await still('06w_withdraw_1_5s');
     await wait(2500); await still('06w_withdraw_4s'); W.overCard = await f.evaluate(() => { const o = document.getElementById('over'); const st = getComputedStyle(o); return { display: st.display, visibility: st.visibility, head: (document.getElementById('oh') || {}).textContent }; }).catch(() => null);
