@@ -5027,6 +5027,9 @@ function loop(){
   if(HF.on && HF.el && !S.camp){ window.__TOWN_UNDER_FEED = (window.__TOWN_UNDER_FEED | 0) + 1; try{ folkList(); }catch(e){} try{ busyHeard(performance.now()); }catch(e){} setTimeout(function(){ requestAnimationFrame(loop); }, 250); return; }
   var under = townUnderSheet();   /* __THE_TOWN_RESTS_UNDER_ITS_SHEET__: 2 all of it covered, 1 all but a thin band */
   if(under){ window.__TOWN_RESTED_SHEET = (window.__TOWN_RESTED_SHEET | 0) + 1; if(under === 1){ window.__TOWN_DRAWN = (window.__TOWN_DRAWN | 0) + 1; draw(); try{ crewOverDraw(); }catch(e){} } busyHeard(performance.now()); setTimeout(function(){ requestAnimationFrame(loop); }, 120); return; }
+  /* a camp at rest is drawn once a key of the beat, never between (the camp's own rule: BohemiaCampLook.restSkip, slices/bohemia_camp_look.js) */
+  if(S.camp && VAR && VAR.camp2 && window.BohemiaCampLook && BohemiaCampLook.restSkip){ var nK = performance.now(); try{ leadTick(nK); }catch(e){}
+    if(BohemiaCampLook.restSkip(nK, !!(PINCH.on || pinchN() || FLIP.on || view.outK < 0.999), [view.ox, view.oy, view.s, view.W, view.H, view.night ? 1 : 0, LEAD.x, LEAD.y, LEAD.face, Math.round(LEAD.lift || 0)].join(','))){ busyHeard(nK); requestAnimationFrame(loop); return; } }
   window.__TOWN_DRAWN = (window.__TOWN_DRAWN | 0) + 1;   /* every picture this screen draws, counted (gates/the_ui_holds_its_frames_gate.js) */
   draw(); try{ crewOverDraw(); }catch(e){} try{ restTrails(); }catch(e){} busyHeard(performance.now()); requestAnimationFrame(loop);   /* CAMP's call in the town (RUN THREE) */
 }

@@ -68999,6 +68999,21 @@ function mapUnderAPlace(){
     return true;
   }catch(_e){ return false; }
 }
+/* CAMP FOUR 11/28 (rule 480(c), the routine 'camp at night smooth'): resting is not enough, the map's canvas left the glass too. MEASURED,
+   the demo upright on a phone slowed four times, the camp at night at rest in one session: 23 to 29 frames a second with the map's canvas
+   under it, 34 with it hidden (the glass still laid the whole 1170 x 2343 map under the camp every frame it changed). While a place covers
+   the glass the map's canvas is hidden, never while the place is pinched out over it (its frame's background let through, data-bg), and
+   it is back in the same frame the place stops covering. The map draws only when asked, so under a place at rest nothing asks: it looks
+   once a frame (a frame callback: after the input that moved anything, before the glass is painted), a frame with no place open costs
+   one style read. window.__MAP_SHOWN_UNDER = the way it was. */
+var MAP_OFF_GLASS = false;
+function mapLeavesTheGlass(under){
+  var f = null; try{ f = (typeof LOOP !== 'undefined') && LOOP.frame; }catch(_e){ f = null; }
+  var open = !!(f && f.style.display === 'block'), hide = !!under && open && !window.__MAP_SHOWN_UNDER;
+  try{ if(hide && f.dataset && f.dataset.bg != null) hide = false; }catch(_e){}
+  if(hide !== MAP_OFF_GLASS){ MAP_OFF_GLASS = hide; try{ cv.style.visibility = hide ? 'hidden' : ''; }catch(_e){} window.__MAP_OFF_GLASS = (window.__MAP_OFF_GLASS|0) + (hide ? 1 : 0); }
+}
+(function mapOffWatch(){ try{ var f = (typeof LOOP !== 'undefined') && LOOP.frame; if(!window.__MAP_SHOWN_UNDER || MAP_OFF_GLASS) mapLeavesTheGlass(!!(f && f.style.display === 'block') && !window.__MAP_SHOWN_UNDER && mapUnderAPlace()); }catch(_e){} requestAnimationFrame(mapOffWatch); })();
 /* ==== end __THE_MAP_RESTS_UNDER_A_PLACE__ ==== */
 function render(){ try{ dayDistrictCheck(); }catch(_e){}   /* __DAY_LOOP__ */
   /* __THE_MAP_RESTS_UNDER_THE_FIGHT__ (RUN 10/25, [the crash before the fight], rule 173(c)): MEASURED, the map drew about 108 times a

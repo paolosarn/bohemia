@@ -1137,6 +1137,43 @@
       walking: Object.keys(K.walk || {}).filter(function (k) { var w = K.walk[k], n = root.performance ? performance.now() : Date.now(); return w.ms && n - w.t0 < w.ms; }),
       drawnPos: (K.folk || []).map(function (m) { return { name: m.name || (m.main ? 'YOU' : m.look), x: m.drawX != null ? Math.round(m.drawX) : null, y: m.drawY != null ? Math.round(m.drawY) : null, act: m.act }; }) };
   }
-  root.BohemiaCampLook = { cartAt: cartAt, cartCellOf: cartCellOf, fightScale: fightScale, fightView: function () { var C = CB(); return C && C.fvState ? C.fvState() : null; }, glass: function () { return K.st ? glassOf(K.st.layout) : null; }, ready: function () { return !!CL; }, variant: variant, board: function () { var C = CB(); return C ? C.state() : null; }, boardIn: boardIn, open: open, time: time, boxes: boxes, names: names, sheetKey: sheetKey, sleepers: sleepers, doing: doing,
+  /* ==== CAMP FOUR __THE_CAMP_DRAWS_ON_THE_KEY__ (rule 480(c), the routine 'camp at night smooth'; rule 495(a)): MEASURED, the demo upright
+     on a phone slowed four times, the camp at night at rest (the clock stopped, his men whole): 9.7 to 11 frames a second, every frame
+     over 33 ms, and not one long task: the page's own code was about 0.6 s of 4 s, the rest the glass redrawing the camp's whole canvas
+     (1170 x 2283) every frame. At rest nothing on it moves between keys: his men's acts and idles step on the beat's keys (three a beat,
+     engine/bohemia_idles.js keyMs), the fire is keyed (fireKey), and what runs smooth there (the firelight's flicker, a sleeper's breath)
+     reads the same sampled six times a second. rests(now): true only while nothing moves smoothly: the camp set up, its clock stopped,
+     no man walking, rising or sliding with a turn, the tape gone, no bar easing, no morph on the glass; the screen's loop then draws once
+     a key (BOHEMIA_SETTLEMENT_SCREEN.html loop) and the frames between keys cost nothing. window.__CAMP_EVERY_FRAME = the way it was. ==== */
+  function rests(now) {
+    if (root.__CAMP_EVERY_FRAME || !K.st || !K.info || boardWait()) return false;
+    if (!K.pitch || K.pitch.on || K.glide || motionBusy()) return false;
+    var whole = !!K.info.whole;
+    if (whole) {   /* the clock stopped: the tape shows three seconds then fades, the bars fade in a second */
+      if (K.tapeWholeT == null || now - K.tapeWholeT < 3700) return false;
+      if (K.barsShown || (K.barsAt && Object.keys(K.barsAt).length)) return false;
+    } else {   /* the hours running (two a second): each man stands at his hour's place, the tape and the acts step with the hour, a bar
+                  rises by the same easing a key at a time; only the dusk and the dawn (the night laid over the day from five to seven,
+                  BOHEMIA_SETTLEMENT_SCREEN.html campNightMix) light the whole glass smoothly, so they draw every frame */
+      var mn = ((K.info.min % 1440) + 1440) % 1440;
+      if ((mn >= 990 && mn < 1170) || (mn >= 270 && mn < 450)) return false;
+    }
+    var W = K.walk || {}; for (var k in W) { var w = W[k]; if (w && w.ms && now - w.t0 < w.ms) return false; }
+    var R = K.rise || {}; for (var r in R) { if (R[r] && now - R[r] < RISE_MS) return false; }
+    return true;
+  }
+  /* the screen's loop asks once a frame (busy: a pinch, a sheet's flip or the pinch out on its side; view: where its glass and his main man
+     stand, read after his step): true = this frame is between two keys of a camp at rest, so it is not drawn. A finger on the glass, or
+     0.7 s after one, draws every frame. */
+  var REST = { k: null, v: '', input: 0, skipped: 0, drawn: 0 }, KEY_MS = 500 / 3;   /* three keys a beat at 120 BPM, as the idles and the fire */
+  try { ['pointerdown', 'pointermove', 'pointerup', 'wheel', 'keydown', 'touchstart', 'touchmove'].forEach(function (t) { root.addEventListener(t, function () { REST.input = root.performance ? performance.now() : Date.now(); }, { capture: true, passive: true }); }); } catch (e) {}
+  function restSkip(now, busy, view) {
+    if (busy || now - REST.input < 700 || !rests(now)) { REST.k = null; return false; }
+    var k = Math.floor(now / KEY_MS);
+    if (k === REST.k && view === REST.v) { REST.skipped++; return true; }
+    REST.k = k; REST.v = view; REST.drawn++; return false;
+  }
+  function restState() { return { skipped: REST.skipped, drawn: REST.drawn, resting: REST.k != null }; }
+  root.BohemiaCampLook = { rests: rests, restSkip: restSkip, restState: restState, cartAt: cartAt, cartCellOf: cartCellOf, fightScale: fightScale, fightView: function () { var C = CB(); return C && C.fvState ? C.fvState() : null; }, glass: function () { return K.st ? glassOf(K.st.layout) : null; }, ready: function () { return !!CL; }, variant: variant, board: function () { var C = CB(); return C ? C.state() : null; }, boardIn: boardIn, open: open, time: time, boxes: boxes, names: names, sheetKey: sheetKey, sleepers: sleepers, doing: doing,
     folk: folk, hideLead: hideLead, leadSpot: leadSpot, phone: phone, phoneOn: phoneOn, compose: compose, wantTall: wantTall, tier: tier, wantsFlip: wantsFlip, flip: flip, holdFrame: holdFrame, drawn: drawn, blocks: blocks, items: items, lit: lit, under: under, over: over, tap: tap, pitchNow: pitchNow, reads: reads, peek: peek, close: close, away: away, awayN: function () { return { n: K.awayN | 0, how: K.awayHow || null }; }, settingUp: settingUp, state: state, ZK: ZK };
 })(typeof window !== 'undefined' ? window : this);
