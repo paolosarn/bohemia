@@ -20,9 +20,11 @@
      W1 THE BUY WORDS: every buy button on the glass says its words at 11 px or more, whole (nothing clamped)
      W2 NO LINE CUT: on every weapon, body armour and helmet, no word in the strip runs past the box that clips it (a box folded to
         nothing on purpose, and the name's own '...', are not a cut)
-     W3 THE SHIELDS, REPORTED: how many, and whether each is cut (NOT YET)
+     W3 A SHIELD: every shield tapped, no word cut (UI FIVE 11/28: its five numbers in two rows, the wide HOLDS and INITIATIVE second;
+        'ON YOU' folded so the man's three lines fit his box)
      W4 nothing threw
-   PLANTED (the service worker off): the words back at 9 px, W1 red; the class line back in its 92 px column, W2 red.
+   PLANTED (the service worker off): the words back at 9 px, W1 red; the class line back in its 92 px column, W2 red; the shield's
+   numbers back in one row, W3 red.
    node gates/the_narrow_strip_reads_whole_gate.js [--no-plant] */
 'use strict';
 const path = require('path');
@@ -67,6 +69,7 @@ async function walk(plant) {
       if (!plant) return;
       await pg.route(/BOHEMIA_SETTLEMENT_SCREEN\.html/, async route => { const r = await route.fetch(); let b = await r.text();
         if (plant === 'the words at 9 px') b = b.replace('text-align:center;font-size:11px;letter-spacing:0;line-height:1.05;', 'text-align:center;font-size:9px;letter-spacing:0;line-height:1.1;').replace('#buywear>span{font-size:11px;line-height:1.05}', '#buywear>span{font-size:9px;line-height:1.1}');
+        if (plant === 'the shield in one row') b = b.replace(/html body #sheet #shopstrip \.ss-facts\[data-kind=shield\] \.slots\.inums\.bic-strip\{.*?\.onwho\{display:none\}/, '');
         if (plant === 'the class in its column') b = b.replace('html body #sheet #shopstrip .onman .wcls{display:block;line-height:1.25}html body #sheet #shopstrip .onman .wcls .k{min-width:0;margin-right:6px}', '');
         await route.fulfill({ response: r, body: b }); }); } });
   } catch (e) { ok(tag + ': the page boots', false, String(e.message).slice(0, 160)); return; }
@@ -80,12 +83,12 @@ async function walk(plant) {
     if (!sf) { ok(tag + ': a town opens', false); return; }
     const fb = await (await sf.frameElement()).boundingBox();
     const shops = await sf.evaluate(S => S.filter(k => BohemiaSettlement.order().indexOf(k) >= 0), SHOPS);
-    const seen = [], badWords = [], badCuts = [], shields = [];
+    const seen = [], badWords = [], badCuts = [], shields = [], badShields = [];
     for (const shop of shops) {
       await sf.evaluate(() => { const c = document.getElementById('close'); if (BohemiaSettlement.state.open && c) c.click(); }); await P.waitForTimeout(600);
       for (let i = 0; i < 3; i++) { const w = await sf.evaluate(k => BohemiaSettlement.where(k), shop); if (w) await P.touchscreen.tap(fb.x + w.x, fb.y + w.y); await P.waitForTimeout(1600); if (await sf.evaluate(() => BohemiaSettlement.state.open) === shop) break; }
       if (await sf.evaluate(() => BohemiaSettlement.state.open) !== shop) { badCuts.push(shop + ' did not open'); continue; }
-      const n = await sf.evaluate(() => document.querySelectorAll('#sheet .grid .slot').length), lim = plant ? Math.min(n, 8) : n;
+      const n = await sf.evaluate(() => document.querySelectorAll('#sheet .grid .slot').length), lim = plant && plant !== 'the shield in one row' ? Math.min(n, 8) : n;
       const r0 = await sf.evaluate(READ);   /* nothing picked: 'Buy it' */
       if (r0) for (const w of r0.words) if (w.fs < 11 || w.clamped) badWords.push(shop + ' (nothing picked) "' + w.t + '" ' + w.fs + ' px' + (w.clamped ? ', clamped' : ''));
       for (let q = 0; q < lim; q++) {
@@ -94,17 +97,18 @@ async function walk(plant) {
         const r = await sf.evaluate(READ); if (!r) continue;
         seen.push(r.kind);
         for (const w of r.words) if (w.fs < 11 || w.clamped) badWords.push(r.name + ' "' + w.t + '" ' + w.fs + ' px' + (w.clamped ? ', clamped' : ''));
-        if (r.kind === 'shield') { shields.push(r.name + (r.cuts.length ? ': ' + r.cuts.length + ' cut' : ': whole')); continue; }
+        if (r.kind === 'shield') { shields.push(r.name + (r.cuts.length ? ': ' + r.cuts.join('; ') : '')); if (r.cuts.length) badShields.push(r.name + ': ' + r.cuts.join('; ')); continue; }
         if (r.cuts.length) badCuts.push(r.name + ' (' + r.kind + '): ' + r.cuts.join('; '));
       }
     }
     const tally = seen.reduce((a, k) => (a[k] = (a[k] || 0) + 1, a), {});
     const w1 = seen.length > 0 && !badWords.length, w2 = seen.length > 0 && !badCuts.length;
     if (plant === 'the words at 9 px') { ok(tag + ': W1 goes red (' + badWords.length + ' words under 11 px or clamped: ' + badWords.slice(0, 2).join(' | ') + ')', !w1); return; }
+    if (plant === 'the shield in one row') { ok(tag + ': W3 goes red (' + badShields.length + ' shields cut: ' + badShields.slice(0, 2).join(' | ') + ')', shields.length > 0 && badShields.length > 0); return; }
     if (plant === 'the class in its column') { ok(tag + ': W2 goes red (' + badCuts.length + ' pieces cut: ' + badCuts.slice(0, 2).join(' | ') + ')', !w2); return; }
     ok('W1 THE BUY WORDS at 11 px or more and whole, ' + shops.join(', ') + ' (' + seen.length + ' pieces: ' + JSON.stringify(tally) + ')', w1, badWords.slice(0, 3).join(' | '));
     ok('W2 NO LINE CUT on a weapon, a body armour or a helmet in the ' + (await sf.evaluate(() => Math.round(document.getElementById('shopstrip').getBoundingClientRect().width))) + ' px strip', w2, badCuts.slice(0, 3).join(' | '));
-    ok('W3 THE SHIELDS, REPORTED (NOT YET, their own layout): ' + (shields.length ? shields.slice(0, 4).join('; ') : 'none in these shops'), true);
+    ok('W3 A SHIELD: ' + shields.length + ' shield(s) tapped, no word cut (its five numbers in two rows, the wide HOLDS second; its man\'s lines under the faces)', !badShields.length, badShields.slice(0, 3).join(' | '));
     ok('W4 nothing threw', !errs.length, errs.slice(0, 2).join(' | '));
   } catch (e) { ok(tag + ' ran', false, String(e.stack).slice(0, 300)); }
   finally { await d.close().catch(() => {}); }
@@ -112,7 +116,7 @@ async function walk(plant) {
 
 (async () => {
   await walk(null);
-  if (!ARGS.includes('--no-plant')) { await walk('the words at 9 px'); await walk('the class in its column'); }
+  if (!ARGS.includes('--no-plant')) { await walk('the words at 9 px'); await walk('the class in its column'); await walk('the shield in one row'); }
   console.log('\nTHE NARROW STRIP READS WHOLE: ' + pass + ' passed, ' + fail + ' failed');
   process.exit(fail ? 1 : 0);
 })();

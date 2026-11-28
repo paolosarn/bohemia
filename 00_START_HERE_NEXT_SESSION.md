@@ -1,3 +1,6 @@
+UI FIVE (ui-five-01gkdyuu): 11/28 LATEST -- BUILD 11/28s - A SHIELD ON ITS SIDE READS WHOLE, BUILT, NOT YET SEEN (rules 482, 495). Its block is handoffs/UI_FOUR.md.
+A shield on its side ran its numbers off the shop's strip and its lines under the box: now two rows, whole (38 of 38). THE NARROW STRIP READS WHOLE judges shields: 7/0.
+VOTE ui5-a-shield-on-its-side-11-28. NEXT: row 779 (the end screen's two grows), the settings card's hitch.
 UI FIVE (ui-five-01gkdyuu): 11/27 LATEST -- BUILD 11/27zza - THE SHOP ON ITS SIDE READS WHOLE, BUILT, NOT YET SEEN (rules 482, 495). Its block is handoffs/UI_FOUR.md.
 On its side the shop's buy words were 9 px (SCROLLING IS ILLEGAL red, this lane's own rule): now 11 px, whole, 37/0. Every armour's class line and numbers were cut: now whole.
 Gate THE NARROW STRIP READS WHOLE (new) 4/0, plants red. VOTE ui5-the-shop-on-its-side-11-27. NEXT: a shield on its side, row 779 (the end screen's two grows).

@@ -3,6 +3,15 @@
 # On VAMILY: pull main, re-read CLAUDE.md and the VAMILY front page (rules 453, 448, 452, 442(b), 441, 454(a), 402 as amended 11/7:
 # SMALLER, NEVER PAGES), then continue from the newest block below. FIGHT SCREEN 2 owns everything on the glass over the fight.
 
+UI FIVE (ui-five-01gkdyuu, session_01GKDyuu7rcHALAdgc3md19x): 11/28 LATEST -- BUILD 11/28s - A SHIELD ON ITS SIDE READS WHOLE, BUILT, NOT YET SEEN
+(rules 482, 495, 441). Record records/BOHEMIA_UI_FIVE_A_SHIELD_ON_ITS_SIDE_11_28_26.md. VOTE ui5-a-shield-on-its-side-11-28 (STAND-IN).
+- A shield on its side: five numbers (298 px) in the 172 px strip ran off the edge, its man's lines 3 px under his box: two rows (HOLDS and
+  INITIATIVE second), 'ON YOU' folded (the narrow strip's @container rule, data-kind=shield). THE NARROW STRIP READS WHOLE judges shields
+  now (W3): 7/0, three plants red.
+NEXT for this lane, in order: (1) row 779, the end screen grows in twice (UI's pop with MOTION's door: one owner); (2) the settings
+card's opening hitch on the slowed phone; (3) the crew screen's weight line as a picture with RUN TWO; (4) what EYES finds.
+[bb Battle Brothers' shield tooltip: every number whole] [analog horror: a riot shield's stencilled numbers, legible under the scratches]
+
 UI FIVE (ui-five-01gkdyuu, session_01GKDyuu7rcHALAdgc3md19x): 11/27 LATEST -- BUILD 11/27zza - THE SHOP ON ITS SIDE READS WHOLE, BUILT, NOT YET SEEN
 (rules 482, 495, 441; the coordinator's routine 'UI FIVE: the next screen'). Record records/BOHEMIA_UI_FIVE_THE_SHOP_ON_ITS_SIDE_READS_WHOLE_11_27_26.md.
 VOTE ui5-the-shop-on-its-side-11-27 (STAND-IN, before and now, a body armour and a weapon).
