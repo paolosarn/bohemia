@@ -123,14 +123,32 @@
     return v === 'broke' ? 0 : v === 'well_off' ? 2 : 1;
   }
 
+  /* WHO LIVES THERE, a block at a time, from the one census (engine/bohemia_population.js, Paolo 7/29: about 300 people in all the
+     valley, 'some clusters, some no mans lands, some random spread'): 3 a settlement (a cluster's neighbourhood), 2 a few houses
+     with people (spread), 1 one household (a loner), 0 nobody. nbOf(x, y) -> the census's neighbourhood [nx, ny]; zoneAt(x, y) and
+     headsAt(x, y) are the census's own answers (asked once a neighbourhood). The census has always known; the map never showed it:
+     by day every house looked the same and at night every house on a lit street burned, the empty ones too. */
+  function occupancy(n, nbOf, zoneAt, headsAt) {
+    var N = n | 0, occ = new Uint8Array(N * N), memo = {};
+    for (var y = 0; y < N; y++) for (var x = 0; x < N; x++) {
+      var nb = null; try { nb = nbOf(x, y); } catch (_e) { nb = null; } if (!nb) continue;
+      var key = nb[0] + ',' + nb[1], m = memo[key];
+      if (m === undefined) { var z = null, hd = 0; try { z = zoneAt(x, y); hd = z && z !== 'empty' ? (headsAt(x, y) | 0) : 0; } catch (_e) { z = null; }
+        m = memo[key] = !hd ? 0 : z === 'cluster' ? 3 : z === 'spread' ? 2 : 1; }
+      occ[y * N + x] = m;
+    }
+    return occ;
+  }
+
   /* ---- THE PAINTER HALF (runs in the painter's worker as source: self-contained) ----
      One texel's daylight colour. b: the colour the painter has so far; K: 1 casino, 2 tower, 3 a house or a roof, 4 a town's own box;
      neon / win: the texel is the block's neon or its window; top / roof: a top face, and one that stands a storey up; lift: texels
      above the ground; Q: the painter's scale (texels a twelfth of a block); lit: the block has power; ws: the valley's state of the
      block (0 none, 1 burned, 2 looted, 3 rebuilt, 4 a frame the money left); tag: the faction's tag colour or null; wl: the town's
      money (0 broke, 1 getting by, 2 well off; -1 not a town); u, v: the texel's ground coordinates in the valley; sd: the painter's
-     seed; dust: the painter's dust grey */
-  function vbDistrictDay(b, K, neon, win, top, roof, lift, Q, lit, ws, tag, wl, u, v, sd, dust) {
+     seed; dust: the painter's dust grey; occ: who lives in this house (0 nobody .. 3 a settlement; -1 not a house or not known); yard:
+     the texel is a house lot's own ground */
+  function vbDistrictDay(b, K, neon, win, top, roof, lift, Q, lit, ws, tag, wl, u, v, sd, dust, occ, yard) {
     /* THE DEAD STRIP BY DAY (WORLD 15, 11/27, moved here as it was): a casino or a tower on a block with no power, the valley's state
        not on it, reads dead in daylight */
     if (!ws && !lit && (K === 1 || K === 2)) {
@@ -151,6 +169,15 @@
       var hr = (Math.imul(((u / (3 * Q)) | 0) ^ 0x51ed27, 0x2c1b3c6d) ^ Math.imul((v / (3 * Q)) | 0, 0x297a2d39) ^ (sd | 0)) >>> 0;
       if (hr % 100 < 14) return [b[0] * 0.45 + tag[0] * 0.55, b[1] * 0.45 + tag[1] * 0.55, b[2] * 0.45 + tag[2] * 0.55];
     }
+    /* WHO LIVES THERE: a house with people in it shows it from above (Paolo 7/29: 'turn parks and their houses into farms'): a tarp
+       over the roof where it leaks, water barrels, and the yard dug into rows (dark turned dirt and pale furrows, never green: rule
+       341, no water for a lawn); a settlement's yards nearly all dug, a lone household's one in four; an empty house is left as it is */
+    if (occ > 0 && K === 3 && ws !== 1 && ws !== 4) {
+      if (roof) { var ht = (Math.imul(((u / (3 * Q)) | 0) ^ 0x6b43a9b5, 0x2c1b3c6d) ^ Math.imul((v / (3 * Q)) | 0, 0x1b873593) ^ ((sd | 0) + 61)) >>> 0;
+        if (ht % 100 < 12) return (ht >>> 8) & 1 ? [80, 104, 130] : [122, 98, 72]; }   /* a tarp: faded blue or brown */
+      if (yard) { var hy = (Math.imul(((u / (4 * Q)) | 0) ^ 0x3c6ef372, 0x2c1b3c6d) ^ Math.imul((v / (4 * Q)) | 0, 0x297a2d39) ^ ((sd | 0) + 67)) >>> 0;
+        if (hy % 100 < (occ === 3 ? 70 : occ === 2 ? 40 : 25)) return (((v / Q) | 0) % 2) ? [94, 76, 58] : [138, 116, 88]; }   /* the yard dug into rows */
+    }
     /* WHAT THE PLACE CAN PAY FOR, on a town's own box */
     if (K === 4 && wl === 0) {
       var hb = vbHash(u, v + lift * 7, (sd | 0) + 41);
@@ -169,10 +196,22 @@
     }
     return b;
   }
+  /* WHICH HOUSE LIGHTS AT NIGHT: 0 dark, 1 its own lamps (the grid's power), 2 a fire (a stove, a candle, a barrel: people and no
+     power). occ: who lives there (-1 not known: as it always was, its lamps when it has power); fed: its street carries power; u, v,
+     Q, sd: the texel, the painter's scale and seed (one roll a house lot, so a house is lit or dark whole). An empty house burns
+     nothing, whatever its street carries: the light on the map is people. */
+  function vbDistrictLight(occ, fed, u, v, Q, sd) {
+    if (occ < 0) return fed ? 1 : 0;
+    if (!occ) return 0;
+    if (fed) return 1;
+    var hf = (Math.imul(((u / (3 * Q)) | 0) ^ 0x7f4a7c15, 0x2c1b3c6d) ^ Math.imul((v / (3 * Q)) | 0, 0x297a2d39) ^ ((sd | 0) + 71)) >>> 0;
+    return (hf % 100) < (occ === 3 ? 55 : occ === 2 ? 35 : 25) ? 2 : 0;
+  }
   /* the share of a town's tall floors lit at night where it has power, by its money (getting by: the 0.3 it always had) */
   function vbDistrictLit(wl) { return wl === 0 ? 0.12 : wl === 2 ? 0.55 : 0.3; }
 
-  var API = { palette: palette, markOf: markOf, grids: grids, wealthOf: wealthOf, day: vbDistrictDay, lit: vbDistrictLit, WORKER: [vbDistrictDay, vbDistrictLit], DRAB: DRAB };
+  var API = { palette: palette, markOf: markOf, grids: grids, occupancy: occupancy, wealthOf: wealthOf, day: vbDistrictDay, lit: vbDistrictLit, light: vbDistrictLight,
+              WORKER: [vbDistrictDay, vbDistrictLit, vbDistrictLight], DRAB: DRAB };
   if (HASREQ) module.exports = API;
   root.BohemiaDistrictLook = API;
 })(typeof window !== 'undefined' ? window : (typeof globalThis !== 'undefined' ? globalThis : this));

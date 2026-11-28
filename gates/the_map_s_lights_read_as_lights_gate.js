@@ -56,9 +56,10 @@ const READ = ([old, Ss]) => {
           if (isY && a < 255) pool++; else if (isY && a === 255) row.flatLamp++; else if (a === 255) row.head++; }
         row.pool += pool; row.poolBlocks++; }); });
     /* the windows' glow: a tile of houses with its power on in the painter's input (few houses have power on a valley; the painter
-       is what is asked here: a lit window, wherever one burns, glows), the painter's own count */
+       is what is asked here: a lit window, wherever one burns, glows), the painter's own count. WORLD 17 11/28: a window burns only
+       where people live (engine/bohemia_district_look.js vbDistrictLight), so the tile is given people as well as power */
     const houses = []; for (let y = 1; y < N - 1; y++) for (let x = 1; x < N - 1; x++) { const t = om.at(x, y); if (t && vbClassOf(t.district) === VB_CLASS.houses) houses.push([x, y]); }
-    tilesOf(houses, 1).forEach(([k]) => { const [tx, ty] = k.split(',').map(Number), inp = vbTileInput(tx, ty, S); inp.lightsOld = old; inp.live.fill(1); const c = vbCityCore(inp); row.glow += c.stand.lights.glow; row.lampTex += c.stand.lights.lampTex | 0; row.darkLamp += c.stand.lights.darkLamp | 0; });
+    tilesOf(houses, 1).forEach(([k]) => { const [tx, ty] = k.split(',').map(Number), inp = vbTileInput(tx, ty, S); inp.lightsOld = old; inp.live.fill(1); if (inp.occ) inp.occ.fill(3); const c = vbCityCore(inp); row.glow += c.stand.lights.glow; row.lampTex += c.stand.lights.lampTex | 0; row.darkLamp += c.stand.lights.darkLamp | 0; });
     out.at[S] = row; });
   return out;
 };

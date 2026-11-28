@@ -7,11 +7,16 @@
      2. after ten map days of ECONOMY FOUR's book: a BROKE town and a WELL-OFF town by day and at night.
    Writes the shots to records/target/world17_whose_streets/ (PNG, the frame cut round the spot) and the card's sheet
    records/target/WORLD17_WHOSE_STREETS_11_27.webp (rows: before | after) plus its first picture (the gang's street by day, after).
-   Run: node tools/bohemia_world17_whose_streets_card_11_27_26.js */
+   11/28, 'who' (VAMILY rule 485(a), the coordinator's 'the map's life at night'): WHO LIVES THERE. BEFORE is 11/27zzg (every house on a
+   lit street burns, every house looks the same by day); AFTER reads the census (engine/bohemia_population.js): a settlement's yards dug
+   and roofs tarped by day; at night an empty house dark whatever its street carries, a lived-in one its lamps or, with no power, a
+   fire. Sheet records/target/WORLD17_WHO_LIVES_THERE_11_28.webp, first picture vote_first/world17-who-lives-there-11-28.webp.
+   Run: node tools/bohemia_world17_whose_streets_card_11_27_26.js [who] */
 'use strict';
 const path = require('path'), fs = require('fs'), { spawnSync } = require('child_process');
 const ROOT = path.join(__dirname, '..');
-const OUT = path.join(ROOT, 'records', 'target', 'world17_whose_streets');
+const WHO = process.argv[2] === 'who';
+const OUT = path.join(ROOT, 'records', 'target', WHO ? 'world17_who_lives_there' : 'world17_whose_streets');
 const { open } = require(path.join(ROOT, 'tools', 'bohemia_drive_the_demo.js'));
 
 (async () => {
@@ -27,12 +32,13 @@ const { open } = require(path.join(ROOT, 'tools', 'bohemia_drive_the_demo.js'));
     const aim = (x, y, z, min, mode, off, pan) => fr.evaluate(async (a) => {
       try { loopClose(); } catch (e) {} try { travelStop(); } catch (e) {}
       if (!window.__W17) window.__W17 = { g: vbDistrictGrids, w: vbTownWealth };
-      vbDistrictGrids = a.mode === 'before' ? () => null : window.__W17.g; if (a.mode === 'before') VB_DL = null;
+      VB_DL = null; VBC.key = null;   /* every shot painted afresh */
+      vbDistrictGrids = a.mode !== 'before' ? window.__W17.g : !a.who ? () => null : () => { VB_DL = null; const G = window.__W17.g(); const G2 = G ? Object.assign({}, G, { occ: null }) : G; VB_DL = G2; return G2; };   /* 'who': before is the grids with no census */
       vbTownWealth = a.mode === 'before' ? () => null : window.__W17.w;
       DAY.min = a.min; try { T.min = a.min; } catch (e) {}
       if (a.move) { city.x = a.x + (a.off | 0); city.y = a.y; setZoomAt(a.z, CVW / 2, CVH / 2); panX = 0; panY = 0; }
       VBC.checked = 0; try { VBT.tiles.clear(); } catch (e) {}
-      const want = a.mode !== 'before';
+      const want = a.who || a.mode !== 'before';
       for (let i = 0; i < 80; i++) { MAP_GROUND.key = ''; vbCityReady(); render(); await new Promise(r => setTimeout(r, 200)); if (VBC.key && (VBC.key.indexOf(':d1:') >= 0) === want && !VBC.busy && i > 6) break; }
       for (let w = 0, last = '', still = 0; w < 120; w++) { await new Promise(r => setTimeout(r, 150)); render(); const now = MAP_DEPTH.ox + ',' + MAP_DEPTH.oy + ':' + (VBT.fly | 0) + ':' + VBT.queue.length;
         still = (now === last && !(VBT.fly | 0) && !VBT.queue.length) ? still + 1 : 0; if (still >= 4) break; last = now; }   /* every close tile landed, the camera still */
@@ -41,7 +47,7 @@ const { open } = require(path.join(ROOT, 'tools', 'bohemia_drive_the_demo.js'));
       for (let i = 0; i < 6; i++) { render(); await new Promise(r => setTimeout(r, 150)); }
       const p = iso(a.x + 0.5, a.y + 0.5, MAP_DEPTH.ox, MAP_DEPTH.oy);
       return { sx: p.sx, sy: p.sy, CVW, CVH, TW: Math.round(TW), key: (VBC.key || '').slice(-24) };
-    }, { x, y, z, min, mode, move: mode === 'before', off, pan: !!pan });
+    }, { x, y, z, min, mode, move: mode === 'before', off, pan: !!pan, who: WHO });
     const shot = async (name, at) => {
       const el = await pg.$('iframe'), bb = el ? await el.boundingBox() : null, b = bb || { x: 0, y: 0, width: 390, height: 844 };
       const k = b.width / at.CVW, w = 380, h = 330;
@@ -56,6 +62,16 @@ const { open } = require(path.join(ROOT, 'tools', 'bohemia_drive_the_demo.js'));
       rows.push({ label, before: f0, after: f1, at: [x, y], drift: [Math.round(a1.sx - a0.sx), Math.round(a1.sy - a0.sy)], keys: [a0.key, a1.key] });
       console.log(label, JSON.stringify(rows[rows.length - 1].drift), a1.key);
     };
+    if (WHO) {   /* the settlement: the most houses with people and no power, and empty houses on a lit street, in five by five blocks */
+      const sp = await fr.evaluate(() => { const G = vbDistrictGrids(), n = om.n; let best = null;
+        for (let y = 3; y < n - 3; y++) for (let x = 3; x < n - 3; x++) { let c = 0, e = 0, f = 0; for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) { const k = (y + dy) * n + x + dx;
+          if (vbClassOf((om.at(x + dx, y + dy) || {}).district) !== VB_CLASS.houses) continue; if (G.occ[k] && !G.live[k]) c++; if (G.occ[k] && G.live[k]) f++; if (!G.occ[k] && G.live[k]) e++; }
+          const sc = c + 2 * e + 2 * f; if (!best || sc > best.sc) best = { x, y, c, e, f, sc }; } return best; });
+      console.log('spot', JSON.stringify(sp));
+      await pair('a_settlement_day', sp.x, sp.y, 4, 12 * 60, 4);
+      await pair('a_settlement_night', sp.x, sp.y, 4, 23 * 60, 4);
+      fs.writeFileSync(path.join(OUT, 'shots.json'), JSON.stringify({ rows, spot: sp, errors: errs }, null, 1));
+    } else {
     /* 1. the gang's street: the built block with the most of one saturated faction's marks round it */
     const spot = await fr.evaluate(() => {
       const G = vbDistrictGrids(), P = G.pal, n = om.n, best = {};
@@ -80,6 +96,7 @@ const { open } = require(path.join(ROOT, 'tools', 'bohemia_drive_the_demo.js'));
       await pair(lab + '_day', mx, my, 4, 12 * 60, 5);   /* the crew five blocks off, the two towns in the frame with him */
       await pair(lab + '_night', mx, my, 4, 23 * 60, 5); } else console.log('no broke town beside a well-off one');
     fs.writeFileSync(path.join(OUT, 'shots.json'), JSON.stringify({ rows, book: v.v, day: v.day, errors: errs }, null, 1));
+    }
   } finally { await d.close(); }
   /* the sheet: a row a pair, before | after, its label on top; the first picture is the gang's street by day, after */
   const py = `
@@ -101,8 +118,8 @@ first = ims[0][2]; first.save(a['first'], 'WEBP', quality=90, method=6)
 print(json.dumps({'sheet': [sheet.width, sheet.height], 'firstAt': [W + G, T, first.width, first.height]}))
 `;
   const shots = JSON.parse(fs.readFileSync(path.join(OUT, 'shots.json'), 'utf8'));
-  const r = spawnSync('python3', ['-c', py, JSON.stringify({ rows: shots.rows, out: path.join(ROOT, 'records', 'target', 'WORLD17_WHOSE_STREETS_11_27.webp'),
-    first: path.join(ROOT, 'records', 'target', 'vote_first', 'world17-whose-streets-and-what-the-money-looks-like-11-27.webp') })], { encoding: 'utf8' });
+  const r = spawnSync('python3', ['-c', py, JSON.stringify({ rows: shots.rows, out: path.join(ROOT, 'records', 'target', WHO ? 'WORLD17_WHO_LIVES_THERE_11_28.webp' : 'WORLD17_WHOSE_STREETS_11_27.webp'),
+    first: path.join(ROOT, 'records', 'target', 'vote_first', WHO ? 'world17-who-lives-there-11-28.webp' : 'world17-whose-streets-and-what-the-money-looks-like-11-27.webp') })], { encoding: 'utf8' });
   console.log(r.stdout.trim(), r.stderr.trim().slice(0, 400));
   /* the raw shots are in the sheet: they go (31 MB of PNG nobody loads); shots.json keeps what each row was */
   for (const row of shots.rows) for (const k of ['before', 'after']) { try { fs.unlinkSync(row[k]); } catch (e) {} row[k] = path.basename(row[k]); }

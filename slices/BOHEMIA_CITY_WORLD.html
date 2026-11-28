@@ -53326,7 +53326,8 @@ function vbCityCore(inp){
   var CK = inp.cook || null, THM = inp.thm || null, DUSTG = 128;
   /* WHOSE STREETS, WHETHER THEY HAVE POWER, WHAT THE PLACE CAN PAY FOR: engine/bohemia_district_look.js (WORLD 17, rule 485(a)(b)) */
   var TURF = inp.turf || null, TPAL = inp.turfPal || null, DLD = typeof vbDistrictDay === 'function' ? vbDistrictDay : (typeof BohemiaDistrictLook !== 'undefined' ? BohemiaDistrictLook.day : null),
-      DLL = typeof vbDistrictLit === 'function' ? vbDistrictLit : (typeof BohemiaDistrictLook !== 'undefined' ? BohemiaDistrictLook.lit : null);
+      DLL = typeof vbDistrictLit === 'function' ? vbDistrictLit : (typeof BohemiaDistrictLook !== 'undefined' ? BohemiaDistrictLook.lit : null),
+      DLN = typeof vbDistrictLight === 'function' ? vbDistrictLight : (typeof BohemiaDistrictLook !== 'undefined' ? BohemiaDistrictLook.light : null), OCC = inp.occ || null;
   /* the grime stays (rule 137(b)): COOK's renders lay his dust and the sun over these colours, so the painting lays its share
      of dust too: the ground a little, a built face more */
   function mute(c, k){ k = k == null ? 0.14 : k; return [c[0] * (1 - k) + DUSTG * k, c[1] * (1 - k) + DUSTG * k, c[2] * (1 - k) + DUSTG * k]; }
@@ -53409,17 +53410,19 @@ function vbCityCore(inp){
       var dbx = Math.floor(qu / S) - PAD, dby = Math.floor(qv / S) - PAD, dbi = dbx >= 0 && dby >= 0 && dbx < N && dby < N ? dby * N + dbx : -1;
       var dK = cl2 === VB_CLASS.casino ? 1 : cl2 === VB_CLASS.tower ? 2 : (cl2 === VB_CLASS.houses || cl2 === VB_CLASS.roof) ? 3 : cl2 === TW_K ? 4 : 0;
       var dmk = TURF && dbi >= 0 ? TURF[dbi] : 0, dwl = dK === 4 && TWL && TWL[ci >> 10] && TWL[ci >> 10].wl != null ? TWL[ci >> 10].wl : -1;
+      var dHome = cl2 === VB_CLASS.houses, docc = dHome && OCC && dbi >= 0 ? OCC[dbi] : -1;   /* who lives in this house (-1 not a house, or not known) */
       if (dK && DLD) b = DLD(b, dK, part2 === PART.neon, part2 === PART.window, top, top && Hq >= 2 * T, liftk, Q, dbi < 0 || live[dbi] ? 1 : 0, wsv,
-                             dmk && TPAL ? TPAL.tag[dmk] : null, dwl, qu + XS, qv + YS, sd, DUSTG);
+                             dmk && TPAL ? TPAL.tag[dmk] : null, dwl, qu + XS, qv + YS, sd, DUSTG, docc, top && part2 === PART.ground);
       var o8 = (vv * P + uu) * 4;
       for (var z = 0; z < 3; z++) { day[o8 + z] = b[z] * sh; night[o8 + z] = b[z] * sh * NM[z]; }
       day[o8 + 3] = 255; night[o8 + 3] = 255;
       if (CUT && CUTM[qo]) { if (top && SHD[qo] > 0) { day[o8] = day[o8 + 1] = day[o8 + 2] = 8; day[o8 + 3] = Math.round(255 * 0.42 * Math.min(1, SHD[qo])); } else day[o8 + 3] = 0; continue; }   /* cut: the far land shows, under the town's own shadow */
       /* NIGHT: light only where the block has power, the way the map's lamps already decide */
       var cxl = Math.floor(qu / S) - PAD, cyl = Math.floor(qv / S) - PAD, lv = cxl >= 0 && cyl >= 0 && cxl < N && cyl < N && live[cyl * N + cxl];
+      var dli = dHome && DLN ? DLN(docc, lv ? 1 : 0, qu + XS, qv + YS, Q, sd) : (lv ? 1 : 0);   /* a house: 0 dark (nobody home), 1 its lamps, 2 a fire */
       if (lv) {
         var lr = vbHash(qu + XS, qv + YS, sd + 19), Lc = null;
-        if (part2 === PART.window && top) Lc = C.lit;
+        if (part2 === PART.window && top) Lc = dli === 1 ? C.lit : null;
         else if (!top && (cl2 === VB_CLASS.tower || cl2 === VB_CLASS.casino || (cl2 === TW_K && Hq > 3.5 * T)) && (((liftk / Q) | 0) % 2 === 1) && lr < (cl2 === TW_K ? (DLL ? DLL(dwl) : 0.3) : 0.45)) Lc = cl2 === VB_CLASS.casino ? ((dmk && TPAL && TPAL.light[dmk]) || C.neonN) : C.lit;   /* __EVERY_TOWN_ITS_OWN__: a town's lit floors where it has power */
         else if (part2 === PART.lampspot && LOLD) Lc = C.lamp;
         else if (part2 === PART.neon) Lc = dmk && TPAL && TPAL.light[dmk] && lr < 0.7 ? TPAL.light[dmk] : lr < 0.5 ? C.neonN : C.lit;   /* a gang's neon in its own colour on its own wire */
@@ -53427,7 +53430,7 @@ function vbCityCore(inp){
         else if (!LOLD) {   /* __THE_MAP_S_LIGHTS_READ_AS_LIGHTS__: the lamp's pool on the ground, and a lit window's glow round it */
           if (part2 === PART.lampspot) { LST.lampTex++; if (!(POOL && POOL[qo])) LST.darkLamp++; }   /* what the gate reads: no lamp left dark */
           var pl = POOL && top ? POOL[qo] : 0, gl = 0;
-          if (top && !pl && (cl2 === VB_CLASS.houses || cl2 === VB_CLASS.roof)) { var nbW = 0;
+          if (top && !pl && ((cl2 === VB_CLASS.houses && dli === 1) || cl2 === VB_CLASS.roof)) { var nbW = 0;
             if (qu > 0 && (COLI[qo - 1] & 15) === PART.window) nbW++; if (qu + 1 < P && (COLI[qo + 1] & 15) === PART.window) nbW++;
             if (qv > 0 && (COLI[qo - P] & 15) === PART.window) nbW++; if (qv + 1 < P && (COLI[qo + P] & 15) === PART.window) nbW++;
             if (nbW) gl = 40 + 22 * nbW; }
@@ -53435,6 +53438,11 @@ function vbCityCore(inp){
             for (var z7 = 0; z7 < 3; z7++) { lights[o8 + z7] = LK[z7]; night[o8 + z7] = night[o8 + z7] + (LK[z7] - night[o8 + z7]) * LA / 255; } lights[o8 + 3] = LA; }
         }
       }
+      if (dli === 2 && top && wsv !== 1 && wsv !== 4) {   /* people with no power: a fire in the window, its light on the sill and the yard round it */
+        if (part2 === PART.window) { var fr2 = vbHash(qu + XS, qv + YS, sd + 73) < 0.5 ? [214, 122, 50] : [176, 84, 36]; for (var z8 = 0; z8 < 3; z8++) { night[o8 + z8] = fr2[z8]; lights[o8 + z8] = fr2[z8]; } lights[o8 + 3] = 225; }
+        else { var fw = 0; if (qu > 0 && (COLI[qo - 1] & 15) === PART.window) fw++; if (qu + 1 < P && (COLI[qo + 1] & 15) === PART.window) fw++;
+          if (qv > 0 && (COLI[qo - P] & 15) === PART.window) fw++; if (qv + 1 < P && (COLI[qo + P] & 15) === PART.window) fw++;
+          if (fw) { var FA = 46 + 24 * fw, FK = [196, 104, 42]; for (var z9 = 0; z9 < 3; z9++) { lights[o8 + z9] = FK[z9]; night[o8 + z9] = night[o8 + z9] + (FK[z9] - night[o8 + z9]) * FA / 255; } lights[o8 + 3] = FA; } } }
       if (wsv === 3 && top && (part2 === PART.window || ((cl2 === VB_CLASS.houses || cl2 === VB_CLASS.roof) && vbHash(qu + XS, qv + YS, sd + 31) < 0.06))) { for (var z5 = 0; z5 < 3; z5++) { night[o8 + z5] = C.lit[z5]; lights[o8 + z5] = C.lit[z5]; } lights[o8 + 3] = 255; }   /* __A_DIFFERENT_VALLEY_EVERY_GAME__: rebuilt, its own panels light it */
       if (wsv === 1 && top) LST.burnTop++;   /* __THE_MAP_S_LIGHTS_READ_AS_LIGHTS__: what the gate reads */
       if (wsv === 1 && top && LOLD && vbHash(qu + XS, qv + YS, sd + 37) < 0.035) { LST.emberLight += 1; LST.emberCore++; LST.cells[(qu + XS) + ',' + (qv + YS)] = 1; var em5 = vbHash(qu + XS, qv + YS, sd + 41) < 0.5 ? [214, 84, 30] : [150, 50, 24]; for (var z6 = 0; z6 < 3; z6++) { night[o8 + z6] = em5[z6]; lights[o8 + z6] = em5[z6]; } lights[o8 + 3] = 255; }   /* an ember in the char (the old way: a roll a texel) */
@@ -53543,11 +53551,18 @@ function vbDistrictPal(){ try { return typeof BohemiaDistrictLook !== 'undefined
 var VB_DL = null;
 function vbDistrictGrids(){
   if (typeof BohemiaDistrictLook === 'undefined' || typeof POWER === 'undefined' || !POWER) return null;
-  try { var N = om.n, P = vbDistrictPal();
+  try { var N = om.n, P = vbDistrictPal(), dark = ''; try { dark = JSON.stringify(POWER.serialize()); } catch (_e) {}
+    var gf = ''; try { gf = typeof ctGridFaction === 'function' ? String(ctGridFaction() || '') : ''; } catch (_e) {}
+    /* the grids change only with the valley, its grid, its dark wires, the valley's state and the palette: the 5-second check asks
+       for them and gets the same answer back for nothing (measured: 13 ms a pass on a computer, about four times that on a slowed phone) */
+    var key = om.seed + ':' + dark + ':' + (window.__WS_KEY || '') + ':' + (P ? P.key : '') + ':' + gf;
+    if (VB_DL && VB_DL.key === key && VB_DL.power === POWER && VB_DL.n === N) return VB_DL;
     var G = BohemiaDistrictLook.grids(P, N, function (x, y){ return POWER.at(x, y); },
       function (x, y){ var t = om.at(x, y), c = vbClassOf(t && t.district); return c === VB_CLASS.road || c === VB_CLASS.blvd; },
       function (x, y){ var W = window.__WS_CELL, w = W ? W[y * N + x] : 0; return w === 1 || w === 4; });   /* a burned shell or a frame the money left never takes power */
-    G.pal = P; G.seed = om.seed; return (VB_DL = G); } catch (_e) { return null; }
+    try { G.occ = BohemiaDistrictLook.occupancy(N, function (x, y){ return BohemiaPopulation.neighbourhoodOf(x, y); },
+        function (x, y){ return BohemiaPopulation.zoneAt(om, POWER, x, y, seed); }, function (x, y){ return BohemiaPopulation.headsAt(om, POWER, x, y, seed); }); } catch (_e) { G.occ = null; }   /* who lives where: the census */
+    G.key = key; G.power = POWER; G.pal = P; G.seed = om.seed; return (VB_DL = G); } catch (_e) { return null; }
 }
 function vbCityInput(){
   var N = om.n, cls = new Uint8Array(N * N), live = new Uint8Array(N * N), sub = new Uint8Array(N * N), thm = new Uint8Array(N * N), h = 0;
@@ -53558,7 +53573,7 @@ function vbCityInput(){
   var lanes = vbLanesValley();   /* __A_STREET_IN_FRONT_OF_EVERY_HOUSE__ */
   var LYC = null; try { LYC = vbLayValley(); } catch (_e) { LYC = null; }   /* __THE_PLACES_ARE_LAID_OUT__ */
   return { kind: 'city', N: N, S: VB_CS, PAD: VB_CPAD, seed: om.seed, cls: cls, live: live, sub: sub, lanes: lanes, tracks: (VB_LANES && VB_LANES.tr) || null, lay: LYC ? LYC.idx : null, layx: LYC ? LYC.lx : null, layy: LYC ? LYC.ly : null, layT: LYC ? LYC.T : null, layK: LYC ? LYC.K : null, key: om.seed + ':' + h + ':c' + VB_COOK.v + (tws ? ':t' + VB_TOWNS.key : '') + (window.__WS_KEY ? ':ws' + window.__WS_KEY : '') + (DLP ? ':' + DLP.key : ''), wst: window.__WS_CELL || null,   /* __A_DIFFERENT_VALLEY_EVERY_GAME__ */
-           thm: VB_COOK.themes ? thm : null, cook: VB_COOK.themes, towns: tws, townPal: tws ? VB_TOWNS.pal : null, turf: turf, turfPal: DLP };
+           thm: VB_COOK.themes ? thm : null, cook: VB_COOK.themes, towns: tws, townPal: tws ? VB_TOWNS.pal : null, turf: turf, turfPal: DLP, occ: DLG ? DLG.occ : null };
 }
 var VB_CITY_ON_VB = false;   /* the old way (the painting on VB.worker, behind the land): the speed probe's --quick 0 and the gate's plant */
 function vbCityLand(r){
@@ -53688,11 +53703,12 @@ function vbBoxInput(x0, y0, n, S){
   var cls = new Uint8Array(n * n), live = new Uint8Array(n * n), sub = new Uint8Array(n * n), thm = new Uint8Array(n * n);
   var WSC = window.__WS_CELL || null, wst = WSC ? new Uint8Array(n * n) : null;   /* __A_DIFFERENT_VALLEY_EVERY_GAME__ */
   var DLG = VB_DL && VB_DL.seed === om.seed && VB_DL.n === N ? VB_DL : vbDistrictGrids(), DLP = DLG ? DLG.pal : null, turf = DLP ? new Uint8Array(n * n) : null;   /* the same grids as the whole painting whose key the tile carries */
+  var occ = DLG && DLG.occ ? new Uint8Array(n * n) : null;   /* who lives there */
   for (var y = 0; y < n; y++) for (var x = 0; x < n; x++) { var gx = x0 + x, gy = y0 + y, k = y * n + x;
     if (gx < 0 || gy < 0 || gx >= N || gy >= N) { cls[k] = 255; thm[k] = 255; continue; }
     var t = om.at(gx, gy); cls[k] = vbClassOf(t && t.district); sub[k] = vbSubOf(t && t.district); thm[k] = vbCookThemeOf(t && t.district);
     var lv = 0; if (DLG) lv = DLG.live[gy * N + gx]; else try { lv = POWER && POWER.at(gx, gy).live ? 1 : 0; } catch (_e) {} live[k] = lv; if (WSC) wst[k] = WSC[gy * N + gx];   /* __A_DIFFERENT_VALLEY_EVERY_GAME__ */
-    if (turf) turf[k] = DLG.turf[gy * N + gx]; }
+    if (turf) turf[k] = DLG.turf[gy * N + gx]; if (occ) occ[k] = DLG.occ[gy * N + gx]; }
   var jm = null, xg = null, rp = null;   /* __THE_STREETS_JOIN__: the valley's own masks for these blocks */
   try { var F = vbStreetFlagsValley(), W = F.w; jm = new Uint8Array(n * n); xg = new Uint8Array(n * n); rp = new Uint8Array(n * n);
     for (var y2 = 0; y2 < n; y2++) for (var x2 = 0; x2 < n; x2++) { var gx2 = x0 + x2, gy2 = y0 + y2; if (gx2 < 0 || gy2 < 0 || gx2 >= W || gy2 >= W) continue;
@@ -53708,7 +53724,7 @@ function vbBoxInput(x0, y0, n, S){
            lay: lay, layx: layx, layy: layy, layT: LYV ? LYV.T : null, layK: LYV ? LYV.K : null,
            thm: VB_COOK.themes ? thm : null, cook: VB_COOK.themes,
            jm: jm, xg: xg, rp: rp,
-           towns: VB_TOWNS.list, townPal: VB_TOWNS.list ? VB_TOWNS.pal : null, turf: turf, turfPal: DLP };   /* __THE_TOWN_IS_PAINTED_IN__: the same towns as the whole painting whose key the tile carries */
+           towns: VB_TOWNS.list, townPal: VB_TOWNS.list ? VB_TOWNS.pal : null, turf: turf, turfPal: DLP, occ: occ };   /* __THE_TOWN_IS_PAINTED_IN__: the same towns as the whole painting whose key the tile carries */
 }
 function vbTileLand(r){
   if (r && r.key && VBT.flying[r.key]) { var wk = VBT.flying[r.key]; delete VBT.flying[r.key]; VBT.fly = Math.max(0, VBT.fly - 1); if (wk.w) VBT.idle.push(wk.w); }   /* __THE_MAP_PAINTS_ON_EVERY_CORE__ */

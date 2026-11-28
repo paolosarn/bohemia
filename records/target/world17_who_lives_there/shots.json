@@ -1,0 +1,47 @@
+{
+ "rows": [
+  {
+   "label": "a_settlement_day",
+   "before": "a_settlement_day_before.png",
+   "after": "a_settlement_day_after.png",
+   "at": [
+    32,
+    17
+   ],
+   "drift": [
+    0,
+    0
+   ],
+   "keys": [
+    "2,3;36,22,2,3:d1:1ef7s8t",
+    "2,3;36,22,2,3:d1:1ef7s8t"
+   ]
+  },
+  {
+   "label": "a_settlement_night",
+   "before": "a_settlement_night_before.png",
+   "after": "a_settlement_night_after.png",
+   "at": [
+    32,
+    17
+   ],
+   "drift": [
+    0,
+    0
+   ],
+   "keys": [
+    "2,3;36,22,2,3:d1:1ef7s8t",
+    "2,3;36,22,2,3:d1:1ef7s8t"
+   ]
+  }
+ ],
+ "spot": {
+  "x": 32,
+  "y": 17,
+  "c": 4,
+  "e": 4,
+  "f": 7,
+  "sc": 26
+ },
+ "errors": []
+}

@@ -10031,7 +10031,9 @@ GATES = [
      "S2 whose street (a faction's wire, the Network's grid, a lit wire's ground); S3 a building has power beside a lit street (PLANTED: the old reading is red); "
      "S4 the dead Strip moved pixel for pixel; S5 the tags at the foot of a gang's walls and its colour on a share of its roofs, never a burned block, a frame or a "
      "town's box; S6 broke boards, holes and dust, well off panels, getting by untouched; S7 loaded once, handed to the worker, no copy; on the demo P1 the real "
-     "valley's grids, P2 the painting's key and pixels and night lights, P3 the towns read the book, P4 the 5-second input cheap, nothing threw. About 1 min", True),
+     "valley's grids, P2 the painting's key and pixels and night lights, P3 the towns read the book, P4 the 5-second input cheap, nothing threw. "
+     "11/28 (who lives there): S8 the census a block, asked once a neighbourhood; S9 the night is people (an empty house dark on a lit street, a lived-in one its "
+     "lamps or a fire); S10 a lived-in house dug and tarped by day, never green; P5 on the real valley, the grids made once and handed back. About 1 min", True),
     ('THE DEAD SHRINK WITH THE MAP', ['node', 'gates/the_dead_shrink_with_the_map_gate.js'],
      "WORLD 15 gate, 11/22 (rule 476(b), Paolo 11/22: 'as I zoom out their blood pool is so big when I zoomed out, it's so ugly'; ask row 717; rule 441). slices/bohemia_carcass.js draws a kill and its pool at the map's scale, full from a block 72 px, smaller as he pulls out, faded, gone under 10. On the real page, demo and alpha, upright and sideways: never bigger, the glass it changes far a quarter or less of close, far out it fades and no tap answers, up close as it was. About 6 min", True),
     ('THE PLACES GET THEIR USE', ['node', 'gates/the_places_get_their_use_gate.js'],

@@ -93,10 +93,29 @@ function statics() {
     if (D.day(wall, 3, false, false, true, true, 3, 2, 1, 0, null, 0, u, v, 7, DUST) === wall) sameNT++; }
   ok('S6 the money: broke boards ' + board + ' and grimes ' + grime + ' of ' + n6 + ' window-band texels, holes ' + hole + ' and dusts ' + dusty + ' roof texels; well off puts panels on ' + panel + ' roof texels (none on a wall: ' + panelWall + '); getting by and a block not a town untouched (' + same1 + ', ' + sameNT + ' of ' + n6 + '); lit floors ' + [0, 1, 2, -1].map(D.lit).join(' / '),
      board > 0.3 * n6 && board < 0.6 * n6 && grime === n6 - board && hole > 0.05 * n6 && hole < 0.25 * n6 && dusty === n6 - hole && panel > 0.3 * n6 && panel < 0.7 * n6 && !panelWall && same1 === n6 && sameNT === n6 && D.lit(0) < D.lit(1) && D.lit(1) === 0.3 && D.lit(2) > D.lit(1) && D.lit(-1) === 0.3);
+  /* S8 (11/28): who lives there, from the census, asked once a neighbourhood */
+  let asked = 0; const nbOf = (x, y) => [x >> 2, y >> 2];
+  const zone = (x, y) => { asked++; const k = (x >> 2) + ',' + (y >> 2); return { '0,0': 'cluster', '1,0': 'spread', '0,1': 'loner', '1,1': 'empty' }[k] || null; };
+  const heads = (x, y) => ({ '0,0': 13, '1,0': 3, '0,1': 0 })[(x >> 2) + ',' + (y >> 2)] || 0;
+  const O = D.occupancy(8, nbOf, zone, heads);
+  ok('S8 who lives there, from the census: a settlement 3, a few houses 2, a household whose roll came up empty 0, an empty neighbourhood 0; the census asked once a neighbourhood (' + asked + ' asks for 64 blocks)',
+     O[0] === 3 && O[7 * 8 + 0] === 0 && O[0 * 8 + 5] === 2 && O[5 * 8 + 5] === 0 && O[5 * 8 + 1] === 0 && asked === 4);
+  /* S9: the night is people */
+  const fires = occ => { let f = 0, t = 0; for (let u = 0; u < 120; u += 3) for (let v = 0; v < 120; v += 3) { t++; if (D.light(occ, 0, u, v, 1, 7) === 2) f++; } return f / t; };
+  const whole = (() => { for (let u = 0; u < 60; u += 3) for (let v = 0; v < 60; v += 3) { const a = D.light(2, 0, u, v, 1, 7); for (let du = 0; du < 3; du++) for (let dv = 0; dv < 3; dv++) if (D.light(2, 0, u + du, v + dv, 1, 7) !== a) return false; } return true; })();
+  const f3 = fires(3), f2 = fires(2), f1 = fires(1);
+  ok('S9 the night is people: an empty house dark even on a lit street (' + D.light(0, 1, 5, 5, 1, 7) + '), a lived-in one with power its lamps (' + D.light(2, 1, 5, 5, 1, 7) + '), without power a fire in ' + Math.round(100 * f3) + '% of a settlement\'s houses, ' + Math.round(100 * f2) + '% of a few, ' + Math.round(100 * f1) + '% of one household\'s; a house lit or dark whole (' + whole + '); not known: as before (' + D.light(-1, 1, 5, 5, 1, 7) + D.light(-1, 0, 5, 5, 1, 7) + ')',
+     D.light(0, 1, 5, 5, 1, 7) === 0 && D.light(2, 1, 5, 5, 1, 7) === 1 && f3 > f2 && f2 > f1 && f1 > 0.1 && f3 < 0.8 && whole && D.light(-1, 1, 5, 5, 1, 7) === 1 && D.light(-1, 0, 5, 5, 1, 7) === 0);
+  /* S10: the lived-in look by day */
+  const roofOf = occ => { let c = 0, t = 0; for (let u = 0; u < 90; u++) for (let v = 0; v < 90; v++) { t++; if (D.day(grey, 3, false, false, true, true, 0, 2, 1, 0, null, -1, u, v, 7, DUST, occ, false) !== grey) c++; } return c / t; };
+  const yardOf = occ => { let c = 0, t = 0, green = 0; for (let u = 0; u < 90; u++) for (let v = 0; v < 90; v++) { t++; const o = D.day(grey, 3, false, false, true, false, 0, 2, 1, 0, null, -1, u, v, 7, DUST, occ, true); if (o !== grey) { c++; if (o[1] > o[0] + 4 && o[1] > o[2] + 4) green++; } } return [c / t, green]; };
+  const y3 = yardOf(3), y1 = yardOf(1), y0 = yardOf(0), yb = (() => { let c = 0; for (let u = 0; u < 60; u++) if (D.day(grey, 3, false, false, true, false, 0, 2, 1, 1, null, -1, u, 0, 7, DUST, 3, true) !== grey) c++; return c; })();
+  ok('S10 a lived-in house shows it by day: tarps on ' + Math.round(100 * roofOf(3)) + '% of its roof, its yard dug in rows (a settlement ' + Math.round(100 * y3[0]) + '%, one household ' + Math.round(100 * y1[0]) + '%), never green (' + (y3[1] + y1[1]) + '); an empty or unknown house as it was (' + Math.round(100 * y0[0]) + '%, ' + Math.round(100 * roofOf(-1)) + '%), nor a burned one (' + yb + ')',
+     roofOf(3) > 0.06 && roofOf(3) < 0.2 && y3[0] > y1[0] && y1[0] > 0.1 && !y3[1] && !y1[1] && !y0[0] && !roofOf(-1) && !roofOf(0) && !yb);
   /* S7: the page */
   const tag7 = /<script src="\.\.\/engine\/bohemia_district_look\.js"><\/script>/.test(page), worker = /vbMixStorey\]\.concat\(typeof BohemiaDistrictLook !== 'undefined' \? BohemiaDistrictLook\.WORKER : \[\]\)\.map\(String\)/.test(page);
   const calls = (page.match(/b = DLD\(b, dK,/g) || []).length, copy = /function vbDistrictDay|function vbDistrictLit/.test(page);
-  const both = /var DLG = vbDistrictGrids\(\), DLP = DLG \? DLG\.pal : null, turf = DLP \? DLG\.turf : null;/.test(page) && /var DLG = VB_DL && VB_DL\.seed === om\.seed && VB_DL\.n === N \? VB_DL : vbDistrictGrids\(\)/.test(page) && /turf: turf, turfPal: DLP \};/.test(page);
+  const both = /var DLG = vbDistrictGrids\(\), DLP = DLG \? DLG\.pal : null, turf = DLP \? DLG\.turf : null;/.test(page) && /var DLG = VB_DL && VB_DL\.seed === om\.seed && VB_DL\.n === N \? VB_DL : vbDistrictGrids\(\)/.test(page) && /turf: turf, turfPal: DLP, occ: DLG \? DLG\.occ : null \};/.test(page) && /turf: turf, turfPal: DLP, occ: occ \};/.test(page);
   ok('S7 the page: the module loaded (' + tag7 + '), handed to the painter\'s worker as source (' + worker + '), called once by the painter (' + calls + '), no copy in the page (' + !copy + '), the whole painting and a tile cut from the same grids (' + both + ')',
      tag7 && worker && calls === 1 && !copy && both);
 }
@@ -139,6 +158,18 @@ async function pageRun() {
       return { a: a && a.wl, b: b && b.wl, key: key.indexOf(',w0') >= 0 && key.indexOf(',w2') >= 0, inKey: ci.key.indexOf(VB_TOWNS.key) >= 0, da: a2 ? paint(a2) : -1, db: b2 ? paint(b2) : -1 }; });
     ok('P3 the towns read the book: Anarchists made broke -> ' + w.a + ', Network made well off -> ' + w.b + ', the painting\'s key carries both (' + w.key + ', ' + w.inKey + '); their pixels change (' + w.da + ' broke, ' + w.db + ' well off)',
        w.a === 0 && w.b === 2 && w.key && w.inKey && w.da > 50 && w.db > 50);
+    const q = await fr.evaluate(() => {
+      VB_DL = null; const a0 = performance.now(), G = vbDistrictGrids(), first = performance.now() - a0, a1 = performance.now(), G2 = vbDistrictGrids(), again = performance.now() - a1;
+      const n = om.n, H = { houses: 0, occ: [0, 0, 0, 0], fedEmpty: 0 };
+      for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { const k = y * n + x; if (vbClassOf((om.at(x, y) || {}).district) !== VB_CLASS.houses) continue; H.houses++; H.occ[G.occ[k]]++; if (G.live[k] && !G.occ[k]) H.fedEmpty++; }
+      /* two spots: the most houses with people and no power (their fires), the most empty houses on a lit street (their lamps go out) */
+      let bc = null, be = null; for (let y = 0; y < n - 8; y += 2) for (let x = 0; x < n - 8; x += 2) { let c = 0, e = 0; for (let dy = 0; dy < 8; dy++) for (let dx = 0; dx < 8; dx++) { const k = (y + dy) * n + x + dx; if (vbClassOf((om.at(x + dx, y + dy) || {}).district) !== VB_CLASS.houses) continue; if (G.occ[k] && !G.live[k]) c++; if (!G.occ[k] && G.live[k]) e++; } if (!bc || c > bc.c) bc = { x, y, c }; if (!be || e > be.e) be = { x, y, e }; }
+      const paint = (b, occ) => { const i = vbBoxInput(b.x, b.y, 8, 24); if (!occ) i.occ = null; return vbCityCore(i); };
+      const A = paint(be, true), B = paint(be, false), C2 = paint(bc, true);
+      let la = 0, lb = 0, fire = 0; for (let i = 0; i < A.lights.length; i += 4) { if (A.lights[i + 3] === 255) la++; if (B.lights[i + 3] === 255) lb++; if (C2.lights[i + 3] === 225) fire++; }
+      return { H, best: { x: bc.x, y: bc.y, ex: be.x, ey: be.y, e: be.e }, la, lb, fire, first: Math.round(first), again: Math.round(again * 100) / 100, same: G === G2 }; });
+    ok('P5 who lives there on the real valley: ' + q.H.houses + ' house blocks, ' + q.H.occ.join('/') + ' (nobody, one household, a few, a settlement); ' + q.H.fedEmpty + ' empty houses on lit streets now dark; at ' + q.best.x + ',' + q.best.y + ' ' + q.fire + ' fire texels where people have no power; at ' + q.best.ex + ',' + q.best.ey + ' (' + q.best.e + ' empty houses on a lit street) ' + q.la + ' lit window texels against ' + q.lb + ' before; the grids made once (' + q.first + ' ms) and handed back after (' + q.again + ' ms, the same: ' + q.same + ')',
+       q.H.occ[0] > q.H.houses * 0.4 && q.H.occ[3] > 0 && q.H.fedEmpty > 0 && q.fire > 0 && q.la < q.lb && q.same && q.again < 2);
     ok('P4 the 5-second check stays cheap (the valley\'s input ' + r.inputMs + ' ms) and nothing threw', r.inputMs < 60 && !errs.length, errs.slice(0, 2).join(' | '));
   } finally { await d.close(); }
 }
