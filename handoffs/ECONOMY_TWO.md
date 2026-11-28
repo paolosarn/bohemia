@@ -4,7 +4,19 @@
 # ECONOMY THREE (rule 462, 11/20) carries this file on: same job, same table; its blocks are named ECONOMY THREE.
 # ECONOMY FOUR (11/27, from ECONOMY THREE's HANDOFF READY) carries it on: same job, same table; its blocks are named ECONOMY FOUR.
 
-ECONOMY FOUR (session_01GKDyutzGsUBG4o5BXk1Y2V): 11/27 LATEST -- BUILD 11/27zx - THE NEW GUNS PRICED, BUILT, NOT YET SEEN (rule 489(b),
+ECONOMY FOUR (session_01GKDyutzGsUBG4o5BXk1Y2V): 11/28 LATEST -- HANDOFF READY, no build this turn (the context is spent). The
+routine of 11/28 ('ECONOMY FOUR: job 4 and next') sets the next ECONOMY session's order:
+  1. JOB 4, JOB PAY BY COMPANY STRENGTH (rule 491(b) 'paid to match', 493(a)), with JOBS 2: the plan is in the block below (measure
+     with tools/bohemia_economy_job_pay.js --purse and tools/bohemia_world_most_jobs_fit.js --kit 1 first; the pay grows with the
+     fight's size as Battle Brothers' contract multiplier does, in the one table, the probe a raise and not an explosion).
+  2. THE PRIZES' WORTH AGAINST THE PRICE TABLE (rule 493(c): 'a prize only the hard thing gives... gear no stall sells, a battery haul'):
+     the champions' drops and the lairs' gear (BESTIARY's champions, BOSSES' lairs: find their data files first, then a where-row per
+     file in records/target/bb/battery_table.json and a band beside 'prize' and 'gear_piece'), each held against what the job that
+     reaches it pays and against the shop's dearest piece of its tier, so the hard thing is worth the blood.
+- STANDING: the three gates this session added stay green (THE VALLEY AT THE STALL, A PLACE EARNS OR GOES DARK, THE NEW GUNS PRICED);
+  the HELD three in records/target/bb/gun_street.json may only shrink. NEVER a tool that waits for a tap (461(c)).
+
+ECONOMY FOUR (session_01GKDyutzGsUBG4o5BXk1Y2V): 11/27 -- BUILD 11/27zx - THE NEW GUNS PRICED, BUILT, NOT YET SEEN (rule 489(b),
 job 3 of 4); HANDOFF READY (this session's context is spent: the next ECONOMY session takes job 4 from here). Record
 records/BOHEMIA_ECONOMY_FOUR_THE_NEW_GUNS_PRICED_11_27_26.md. Gate THE NEW GUNS PRICED 7/0 (in the suite). VOTE card
 economy4-the-new-guns-priced-11-27 (the ladder: each piece here over its real price).
