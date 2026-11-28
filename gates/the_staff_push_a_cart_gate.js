@@ -282,9 +282,9 @@ const nearest = (S, u) => S.units.filter(f => f.side !== u.side && F.onField(f) 
   const looks = {}, work = {}; (RET.followers.value || []).forEach(f => { looks[f.id] = f.look; work[f.id] = CAMP.workOf(f.id); });
   const has = id => { const L = T.looks[looks[id]] || staffActs[looks[id]]; return !!(L && L.acts && L.acts.indexOf(work[id]) >= 0); };
   const all = Object.keys(looks), working = all.filter(id => work[id] && has(id)), named = all.filter(id => !working.includes(id));   /* STAFF 2 11/27: every trade, its own act */
-  const okAll = working.length >= 17 && named.every(id => id === 'brigand') && Object.keys(staffActs).every(k => fs.existsSync(path.join(ROOT, 'slices/rig_town', staffActs[k].json)) && staffActs[k].acts.every(a => fs.existsSync(path.join(ROOT, 'slices/rig_town', k + '_' + a + '.webp'))));
+  const okAll = working.length === all.length && !named.length &&   /* STAFF 3 11/28: the brigand re-made by CHARACTER 4 (11/28u), all eighteen */ Object.keys(staffActs).every(k => fs.existsSync(path.join(ROOT, 'slices/rig_town', staffActs[k].json)) && staffActs[k].acts.every(a => fs.existsSync(path.join(ROOT, 'slices/rig_town', k + '_' + a + '.webp'))));
   ok('C16 EVERY TRADE AT ITS WORK: ' + working.length + ' of ' + all.length + ' camp people do their trade at camp (' + working.map(id => id + ' ' + work[id]).join(', ') + '); still: ' + (named.join(', ') || 'none'), okAll);
-  const okW = work.cook === 'cook' && work.surgeon === 'tend' && work.blacksmith === 'repair' && work.brigand === null;
+  const okW = work.cook === 'cook' && work.surgeon === 'tend' && work.blacksmith === 'repair' && work.brigand === 'drink';
   const okC = ['cook', 'surgeon', 'blacksmith'].every(has), okP = /act = campActOf\(CC\.workOf \? CC\.workOf\(p\.follower\) : null\) \|\| 'watch'/.test(cl) && /mend: 'repair'/.test(cl) && /if \(act === 'tend'\) \{ var hurt = out\.filter/.test(cl);
   const okF = ['cook', 'surgeon', 'blacksmith'].every(id => fs.existsSync(path.join(ROOT, 'slices/rig_town', looks[id] + '_' + work[id] + '.webp')));
   ok('C16 THE CAMP AT ITS WORK: ' + JSON.stringify(work) + '; the cells: ' + ['cook', 'surgeon', 'blacksmith'].map(id => id + ' (' + looks[id] + ') ' + (has(id) ? work[id] : 'NONE')).join(', '),

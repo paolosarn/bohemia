@@ -139,7 +139,7 @@
         "nums": { "caravans": 1 },
         "ask": "I hear where the trucks go. I will tell you before anybody else does.",
         "joins": "Rusty is with you. His scanner hisses all night.",
-        "reads": null, "shut": "RUN: the map draws has('brigand') caravans out of sight", "work": null },
+        "reads": null, "shut": "RUN: the map draws has('brigand') caravans out of sight", "work": "drink" },
       { "id": "cartographer", "bb": "The Cartographer", "name": "Ken Takeda", "look": "person_town_28", "sex": "m", "price": 250,
         "was": "A transit planner. He carries the dead city's bus maps in a tube and marks what is still there.",
         "does": "He pays you 10 to 40 batteries for every place you find on your own.",

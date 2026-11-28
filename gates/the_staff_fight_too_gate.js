@@ -71,7 +71,7 @@ const mineOf = S => S.units.filter(u => u.side === 'you');
 /* S2 WHERE THEY STAND, and S3's first half, over seeded boards */
 {
   const staff = freshCamp(['cook', 'scout', 'surgeon', 'blacksmith', 'paymaster']);
-  let n = 0, bad = 0, front = 0, beside = 0, wav = 0, why = '';
+  let n = 0, bad = 0, front = 0, beside = 0, wav = 0, why = '', crowd = 0;
   for (let i = 0; i < 60; i++) {
     ctx.setSeed(200 + i);
     const fac = ['brigands', 'beasts', 'water', 'house', 'wolves'][i % 5];
@@ -80,11 +80,16 @@ const mineOf = S => S.units.filter(u => u.side === 'you');
     mineOf(S).filter(u => u.staff).forEach(u => { n++;
       if (!(u.x < back)) { bad++; why = why || ('seed ' + (200 + i) + ' ' + u.name + ' at ' + u.x + ' back col ' + back); }
       if (u.x === S.cols[0]) front++;
+      if (u.x === back - 1 && u.slot === 'camp' && u.x - 1 >= 0) crowd++;   /* STAFF 3 11/28: the column right behind his back row, with a column behind it free to take */
       if (S.units.some(t => t.side === 'them' && Math.max(Math.abs(t.x - u.x), Math.abs(t.y - u.y)) === 1)) beside++;
       if (u.morale === 'Wavering') wav++; });
   }
   ok('S2a every staff member at the bell west of his back column (' + n + ' over 60 boards)', n > 0 && bad === 0, why || (n + ' of ' + n));
   ok('S2b none in the front column, none beside a man of theirs', front === 0 && beside === 0, front + ' in front, ' + beside + ' beside them');
+  /* S2c THE GAP (STAFF 3 11/28, ai.json staff_bell): an empty column between his back row and the camp at the bell, so the carts never
+     crowd his line; a board with no column there keeps the old column */
+  const AIJ = JSON.parse(fs.readFileSync(path.join(ROOT, 'records/target/bb/ai.json'), 'utf8')), gap = AIJ.staff_bell && AIJ.staff_bell.value && AIJ.staff_bell.value.gap;
+  ok('S2c THE GAP: ' + (gap | 0) + ' empty column between his back row and the camp at the bell; ' + crowd + ' of ' + n + ' staff right behind his back row', gap >= 1 && crowd === 0, crowd + ' crowding');
   ok('S3a every staff member starts Wavering', wav === n, wav + ' of ' + n);
 }
 

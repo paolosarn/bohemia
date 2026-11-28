@@ -3218,7 +3218,10 @@ const FIGHT = (function () {
       near.sort(function (a, b) { return a.d - b.d || a.x - b.x; });
       while (left.length && near.length) { const u = left.shift(), t = near.shift(); u.x = t.x; u.y = t.y; u.slot = 'camp:fire'; }
       S.campFire = { x: fx, y: fy }; }
-    for (let x = col + back + back; left.length && x >= 0 && x < S.w; x += back) {
+    /* STAFF 3 11/28: an empty column (ai.json staff_bell.gap) between his back row and the camp, so the carts never crowd his line; no
+       column there, the one right behind his back row as before */
+    const gapX = col + back + back + back * R('ai.staff_bell').gap, x0 = inBoard(gapX, 0) ? gapX : col + back + back;
+    for (let x = x0; left.length && x >= 0 && x < S.w; x += back) {
       const ys = []; for (let y = 0; y < S.h; y++) if (free(x, y)) ys.push(y);
       ys.sort(function (a, b) { return Math.abs(a - mid) - Math.abs(b - mid); });
       while (left.length && ys.length) { const u = left.shift(); u.x = x; u.y = ys.shift(); u.slot = 'camp'; }
