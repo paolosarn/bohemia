@@ -91,9 +91,15 @@ const log = (...a) => { const s = new Date().toISOString().slice(11, 19) + ' ' +
     log('dealt days 1-88', JSON.stringify(S.dealt)); log('first day dealt', JSON.stringify(S.firstDay)); log('built', JSON.stringify(S.built));
     await browser.close(); return;
   }
+  /* EYES_EVAL='expr': one expression read in the map's frame after the company and the day are set (a probe of the game's own math) */
+  if (process.env.EYES_EVAL) {
+    await city().evaluate((D) => { T.day = D; if (typeof DAY !== 'undefined' && DAY) DAY.day = D; }, DAYS[0]);
+    const v = await city().evaluate((x) => { try { return JSON.stringify((0, eval)(x)); } catch (e) { return 'THREW ' + String(e && e.stack || e).slice(0, 400); } }, process.env.EYES_EVAL);
+    log('eval', v.slice(0, 3000)); await browser.close(); return;
+  }
   const all = { first, killers: KILLERS, days: [] };
   for (const D of DAYS) {
-    await city().evaluate((D) => { T.day = D; }, D);
+    await city().evaluate((D) => { T.day = D; if (typeof DAY !== 'undefined' && DAY) DAY.day = D; }, D);   /* both clocks: the map's T and the day loop's DAY (partyMath reads loopDay(), DAY.day) */
     const st = await city().evaluate(() => { try { return { strength: BohemiaJobKinds.strength(), roster: BohemiaJobKinds.roster().men.map(m => m.name + ' L' + m.level) }; } catch (e) { return { err: String(e) }; } });
     log('day', D, 'strength', JSON.stringify(st).slice(0, 300));
     const read = async () => city().evaluate((D) => {
@@ -102,7 +108,10 @@ const log = (...a) => { const s = new Date().toISOString().slice(11, 19) + ' ' +
         jobs.forEach(o => { let r = null; try { r = BohemiaJobDanger.peek(o, p.name); } catch (e) { r = { err: String(e).slice(0, 60) }; }
           out.push({ place: p.name, tier: p.tier, id: o.id, title: o.title, skulls: o.skulls, pay: o.pay, kind: (function () { try { return BohemiaJobKinds.kindOf(o); } catch (e) { return '?'; } })(),
             state: r && r.state, clean: r && r.clean != null ? Math.round(r.clean * 100) : null, stars: (function () { try { return BohemiaJobDanger.stars(r); } catch (e) { return null; } })(),
-            party: o.party ? { count: o.party.count, faction: o.party.faction } : null }); }); });
+            party: o.party ? { count: o.party.count, faction: o.party.faction } : null,
+            /* each fight the read played: the band the fight deals, its faction, the day it is dressed for, its plays */
+            fights: r && Array.isArray(r.fights) ? r.fights.map(f => ({ what: f.what, p: f.p, n: f.n, band: (f.band || []).length, kinds: (f.band || []).filter((k, i, a) => a.indexOf(k) === i).slice(0, 6), champ: (f.band || []).filter(k => /champion/.test(k)).length,
+              faction: f.faction, days: f.days, skulls: f.skulls, road: !!f.road, clean: f.clean != null ? Math.round(f.clean * 100) : null, runs: f.runs, won: f.won })) : null }); }); });
       return { places: places.length, offers: out, sweat: window.__SWEAT_JOB || null };
     }, D);
     let R = null; const t0 = Date.now();

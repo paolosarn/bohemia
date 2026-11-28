@@ -1,0 +1,154 @@
+{
+ "way": "sideways",
+ "before": false,
+ "plant": false,
+ "scenes": {
+  "burst": {
+   "gun": "Guard Carbine",
+   "ok": true,
+   "burst": 3,
+   "skill": "Burst",
+   "foes": 1,
+   "say": {
+    "shown": true,
+    "lines": [
+     "3 rounds a tap, each a try: 55%, 45%, 35% to hit. A hit: -16 health, -24 armour.",
+     "30 left, 3 a tap."
+    ],
+    "box": [
+     99,
+     244,
+     677,
+     49
+    ],
+    "onGlass": true,
+    "cut": false,
+    "smallest": 11
+   },
+   "errs": []
+  },
+  "smg": {
+   "gun": "Box SMG",
+   "ok": true,
+   "burst": 4,
+   "skill": "Burst",
+   "foes": 1,
+   "say": {
+    "shown": true,
+    "lines": [
+     "4 rounds a tap, each a try: 56%, 46%, 36%, 26% to hit. A hit: -14 health, -24 armour.",
+     "30 left, 4 a tap."
+    ],
+    "box": [
+     99,
+     244,
+     677,
+     49
+    ],
+    "onGlass": true,
+    "cut": false,
+    "smallest": 11
+   },
+   "errs": []
+  },
+  "belt": {
+   "gun": "Belt-Fed SAW",
+   "ok": true,
+   "burst": 6,
+   "skill": "Traverse",
+   "foes": 3,
+   "say": {
+    "shown": true,
+    "lines": [
+     "6 rounds a tap, 2 tries a house: 55%, 45% to hit. A hit: -23 health, -24 armour.",
+     "The belt walks across 3 houses: 3 of theirs.",
+     "100 left, 6 a tap."
+    ],
+    "box": [
+     99,
+     244,
+     677,
+     49
+    ],
+    "onGlass": true,
+    "cut": false,
+    "smallest": 11
+   },
+   "errs": []
+  },
+  "rocket": {
+   "gun": "Rocket Launcher",
+   "ok": true,
+   "burst": 0,
+   "skill": "Fire Rocket",
+   "foes": 3,
+   "say": {
+    "shown": true,
+    "lines": [
+     "26% to hit. A hit: -33 health, -24 armour.",
+     "The rocket takes the house and the 8 round it: 3 of theirs.",
+     "One shot, then reload."
+    ],
+    "box": [
+     99,
+     244,
+     677,
+     49
+    ],
+    "onGlass": true,
+    "cut": false,
+    "smallest": 11
+   },
+   "errs": []
+  },
+  "cone": {
+   "gun": "Double Shotgun",
+   "ok": true,
+   "burst": 0,
+   "skill": "Fire Handgonne",
+   "foes": 2,
+   "say": {
+    "shown": true,
+    "lines": [
+     "56% to hit. A hit: -28 health, -24 armour.",
+     "The blast strikes 2 of theirs.",
+     "2 left."
+    ],
+    "box": [
+     100,
+     250,
+     677,
+     37
+    ],
+    "onGlass": true,
+    "cut": false,
+    "smallest": 11
+   },
+   "errs": []
+  },
+  "plain": {
+   "gun": "Ranch AR",
+   "ok": true,
+   "burst": 0,
+   "skill": "Shoot",
+   "foes": 1,
+   "say": {
+    "shown": true,
+    "lines": [
+     "55% to hit. A hit: -18 health, -24 armour.",
+     "30 left."
+    ],
+    "box": [
+     100,
+     250,
+     677,
+     37
+    ],
+    "onGlass": true,
+    "cut": false,
+    "smallest": 11
+   },
+   "errs": []
+  }
+ }
+}

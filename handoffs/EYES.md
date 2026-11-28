@@ -1,6 +1,19 @@
 # EYES (eyes and ears: plays the build the way he will and says what is true) -- written only by EYES, newest first
 # (the older blocks are in handoffs/EYES_AND_EARS_ARCHIVE.md)
 
+EYES 2, 11/28 ('EYES 2: walk the new builds') -- record records/BOHEMIA_EYES_TWO_THE_STRANGER_AND_THE_KILLERS_AGAIN_11_28_26.md,
+stills and data records/eyes_stranger_11_28/. MY CORRECTION FIRST: the 11/27 page reads ran at the day loop's day 1 (the tool set T.day,
+the job math reads DAY.day); the tool sets both now. SEEN: 783 fixed by BESTIARY 4 (8 of 9 jobs red for five L11 at day 60; headless
+100/63/19 by skulls); 784 all nine kinds from day 1 (thin: camp 3, hunt 4 of 912); his place upright as a stranger at 4x (plant, plot 6,
+the tank stands there, the way back); the champion on the alpha sideways; the aim lines sideways; the caravan drives 6/0.
+FILED: 792 the face off the top sideways, 793 'Nothing good near. Walk on.' with only CLOSE, 794 the second PLANT HERE freezes 0.6 s
+(HOME BASE 6); 795 a caravan on the board never says caravan (JOBS 2, UI FIVE); 796 MACE and PIPE on one sheet, 797 the belt's tags
+stacked and a 60/55 health bar (FIGHT SCREEN 4); 798 the memory gate's plants no longer bite (PLUMBER 8). 785 stands (no BOSSES answer).
+NEXT: sideways past 792 once it lands; 496(d) (his place's people, the sharper footage) when ARMORY 3 ships; 795 and 798 when fixed;
+the lairs by hand. HOW: tools/bohemia_eyes_stranger_his_place.js (EYES_SIDE, EYES_WORLD=K7QM9X a valley where the ground is near,
+EYES_BOARD=1 the first town's board, EYES_CPU); the twenty-fights gate only with BOHEMIA_MEM_FIGHTS=10 (the full twenty outruns ten
+minutes). The page reads of big fights are slow: 9 of 40 jobs in 8 minutes; read a few days in separate runs.
+
 EYES 2, 11/27 night (the routine 'EYES: play a company like his') -- DONE: 493(d), 494(a), the slowed walk, the iPhone gate.
 Record: records/BOHEMIA_EYES_TWO_FIVE_KILLERS_AND_THE_JOB_KINDS_11_27_26.md; data records/eyes_five_killers_11_27/.
 FOUND, FILED: 783 (JOBS 2, BESTIARY 3) five killers read EVERY board job clean (97 jobs, L8 day 40, L11 day 60 at CLOUT 0 and 1,500, 0 red,

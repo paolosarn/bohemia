@@ -91,7 +91,10 @@ function jobCount(str, skulls) {
     if (arg('--company-out', null)) fs.writeFileSync(arg('--company-out') + '_L' + L + '_' + kit + '.json', JSON.stringify(men.map(m => ({ name: m.name, background: m.background,
       level: m.level, perks: m.perks, stats: m.stats, marks: [], gear: Object.assign({ bag: [null, null] }, m.gear) }))));
     if (arg('--company-only', null)) continue;
-    const asks = [1, 2, 3].map(s => ({ skulls: s, count: jobCount(str, s) })).concat([{ skulls: 'most', count: PM.job.value.max }]);
+    /* --asks 1:9:100:1,3:13:100:1.377 (skulls:count:days:over): the map's own partyMath read off the page (EYES_EVAL) after 11/27zzb, in place
+       of this file's copy of the old math */
+    const asks = arg('--asks', null) ? arg('--asks').split(',').map(t => { const q = t.split(':').map(Number); return { skulls: q[0], count: q[1], days: q[2], over: q[3] || 1 }; })
+      : [1, 2, 3].map(s => ({ skulls: s, count: jobCount(str, s) })).concat([{ skulls: 'most', count: PM.job.value.max }]);
     /* --bosses 10-18: the hard places (BOSSES 11/27zu, slices/bohemia_bosses.js __THE_HARD_PLACES__): his band as the map hands it
        (him first, his crew, his lair's seven, records/target/bb/boss_act_one.json), the boss made the fight's own way (opts.boss) */
     if (arg('--bosses', null)) {
@@ -123,7 +126,7 @@ function jobCount(str, skulls) {
       const T = { won: 0, lost: 0, stall: 0, down: 0, dead: 0, rounds: 0, theirTop: 0 };
       for (let k = 0; k < N; k++) {
         ctx.setSeed(9100 + k);
-        F.setup({ auto: true, formation: null, company: men, cap: men.length, party: { faction: fac, count: A.count, days: A.skulls === 'most' ? 100 : dd, difficulty: 1 }, days: A.skulls === 'most' ? 100 : dd });
+        F.setup({ auto: true, formation: null, company: men, cap: men.length, party: { faction: fac, count: A.count, days: A.days || (A.skulls === 'most' ? 100 : dd), difficulty: 1, over: A.over || 1, skulls: A.skulls === 'most' ? 3 : A.skulls }, days: A.days || (A.skulls === 'most' ? 100 : dd) });
         let gq = 0; const idle = G.idleWatch(F);
         while (!F.S.over && gq < 400000) { const u = F.current(); if (!u) break; F.aiStep(u); gq++; if (idle()) break; }
         const S = F.S, ids = new Set(S.units.filter(u => u.side === 'you').map(u => u.id));
@@ -131,7 +134,7 @@ function jobCount(str, skulls) {
         T.rounds += S.round || 0;
         S.log.forEach(e => { if (ids.has(e.id) && e.t === 'down') T.down++; if (ids.has(e.id) && e.t === 'dead') T.dead++; });
       }
-      const row = { level: L, kit, faction: fac, strength: str, dressed_for_day: A.skulls === 'most' ? 100 : dd, skulls: A.skulls, enemies: A.count,
+      const row = { level: L, kit, faction: fac, strength: str, dressed_for_day: A.days || (A.skulls === 'most' ? 100 : dd), skulls: A.skulls, enemies: A.count,
         won_in_100: Math.round(100 * T.won / N), lost_in_100: Math.round(100 * T.lost / N), stalled_in_100: Math.round(100 * T.stall / N),
         his_men_down_a_fight: +(T.down / N).toFixed(2), his_men_dead_a_fight: +(T.dead / N).toFixed(2), rounds_a_fight: +(T.rounds / N).toFixed(1) };
       rows.push(row);

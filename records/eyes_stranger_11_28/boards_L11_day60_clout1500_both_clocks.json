@@ -1,0 +1,2452 @@
+{
+ "first": {
+  "town": "Mob",
+  "day": 1,
+  "origin": "newcrew",
+  "crew": [
+   "null L2",
+   "DESI L2",
+   "RAUL L2"
+  ]
+ },
+ "killers": "records/eyes_five_killers_11_27/killers_L11_late.json",
+ "days": [
+  {
+   "day": 60,
+   "strength": {
+    "strength": {
+     "strength": 171,
+     "levels": 150,
+     "kit": 21,
+     "men": 5,
+     "counted": 5,
+     "armourRead": true
+    },
+    "roster": [
+     "YOU L11",
+     "DESI L11",
+     "RAUL L11",
+     "TITO L11",
+     "BOOKIE L11"
+    ]
+   },
+   "places": 13,
+   "offers": [
+    {
+     "place": "Anarchists",
+     "tier": "town",
+     "id": "jb-turn-speakers",
+     "title": "Carry the speakers to the show",
+     "skulls": 1,
+     "pay": 34,
+     "kind": "turn",
+     "state": "reading",
+     "clean": null,
+     "stars": null,
+     "party": null,
+     "fights": [
+      {
+       "what": "leg1",
+       "p": 0.5,
+       "n": 9,
+       "band": 9,
+       "kinds": [
+        "brigand_leader",
+        "brigand_marauder",
+        "brigand_raider",
+        "brigand_marksman"
+       ],
+       "champ": 0,
+       "faction": "brigands",
+       "days": 100,
+       "skulls": 1,
+       "road": false,
+       "clean": null
+      },
+      {
+       "what": "road",
+       "p": 0.019554128553851635,
+       "n": 10,
+       "band": 10,
+       "kinds": [
+        "brigand_leader",
+        "brigand_marksman",
+        "brigand_thug",
+        "brigand_marauder",
+        "brigand_raider"
+       ],
+       "champ": 0,
+       "faction": "brigands",
+       "days": 60,
+       "skulls": 0,
+       "road": true,
+       "clean": null
+      }
+     ]
+    },
+    {
+     "place": "Anarchists",
+     "tier": "town",
+     "id": "jb-find-singer",
+     "title": "Find the singer who walked off",
+     "skulls": 1,
+     "pay": 15,
+     "kind": "find-person",
+     "state": "reading",
+     "clean": null,
+     "stars": null,
+     "party": null,
+     "fights": [
+      {
+       "what": "road",
+       "p": 0.024415839018415153,
+       "n": 11,
+       "band": 11,
+       "kinds": [
+        "brigand_leader",
+        "brigand_marauder",
+        "brigand_raider",
+        "brigand_marksman"
+       ],
+       "champ": 0,
+       "faction": "brigands",
+       "days": 60,
+       "skulls": 0,
+       "road": true,
+       "clean": null
+      }
+     ]
+    },
+    {
+     "place": "Anarchists",
+     "tier": "town",
+     "id": "jb-bid-tv-anarchists",
+     "title": "Clear the old TV station for the pirate radio",
+     "skulls": 2,
+     "pay": 60,
+     "kind": "bid",
+     "state": "reading",
+     "clean": null,
+     "stars": null,
+     "party": null,
+     "fights": [
+      {
+       "what": "leg0",
+       "p": 1,
+       "n": 13,
+       "band": 13,
+       "kinds": [
+        "brigand_leader",
+        "brigand_marauder",
+        "brigand_marksman",
+        "brigand_raider"
+       ],
+       "champ": 0,
+       "faction": "brigands",
+       "days": 100,
+       "skulls": 2,
+       "road": false,
+       "clean": null
+      },
+      {
+       "what": "road",
+       "p": 0.023219305036544347,
+       "n": 10,
+       "band": 10,
+       "kinds": [
+        "brigand_leader",
+        "brigand_thug",
+        "brigand_raider",
+        "brigand_marauder",
+        "brigand_marksman"
+       ],
+       "champ": 0,
+       "faction": "brigands",
+       "days": 60,
+       "skulls": 0,
+       "road": true,
+       "clean": null
+      }
+     ]
+    },
+    {
+     "place": "Blues",
+     "tier": "town",
+     "id": "jb-bid-water-blues",
+     "title": "Clear the water plant for the co-op",
+     "skulls": 1,
+     "pay": 34,
+     "kind": "bid",
+     "state": "reading",
+     "clean": null,
+     "stars": null,
+     "party": null,
+     "fights": [
+      {
+       "what": "leg0",
+       "p": 1,
+       "n": 9,
+       "band": 9,
+       "kinds": [
+        "brigand_leader",
+        "brigand_marauder",
+        "brigand_marksman",
+        "brigand_raider"
+       ],
+       "champ": 0,
+       "faction": "brigands",
+       "days": 100,
+       "skulls": 1,
+       "road": false,
+       "clean": null
+      },
+      {
+       "what": "road",
+       "p": 0.04518460418660264,
+       "n": 11,
+       "band": 11,
+       "kinds": [
+        "brigand_leader",
+        "brigand_raider",
+        "brigand_marksman",
+        "brigand_thug",
+        "brigand_marauder"
+       ],
+       "champ": 0,
+       "faction": "brigands",
+       "days": 60,
+       "skulls": 0,
+       "road": true,
+       "clean": null
+      }
+     ]
+    },
+    {
+     "place": "Blues",
+     "tier": "town",
+     "id": "jb-ring-gardens",
+     "title": "Break the ring round the co-op's gardens",
+     "skulls": 1,
+     "pay": 84,
+     "kind": "siege",
+     "state": "reading",
+     "clean": null,
+     "stars": null,
+     "party": null,
+     "fights": [
+      {
+       "what": "leg0",
+       "p": 1,
+       "n": 5,
+       "band": 5,
+       "kinds": [
+        "brigand_marauder",
+        "brigand_leader",
+        "brigand_raider"
+       ],
+       "champ": 0,
+       "faction": "brigands",
+       "days": 100,
+       "skulls": 1,
+       "road": false,
+       "clean": null
+      },
+      {
+       "what": "leg1",
+       "p": 1,
+       "n": 5,
+       "band": 3,
+       "kinds": [
+        "goblin_skirmisher"
+       ],
+       "champ": 0,
+       "faction": "kids",
+       "days": 100,
+       "skulls": 1,
+       "road": false,
+       "clean": null
+      },
+      {
+       "what": "leg2",
+       "p": 1,
+       "n": 5,
+       "band": 3,
+       "kinds": [
+        "goblin_wolfrider",
+        "goblin_skirmisher"
+       ],
+       "champ": 0,
+       "faction": "kids",
+       "days": 100,
+       "skulls": 1,
+       "road": false,
+       "clean": null
+      },
+      {
+       "what": "road",
+       "p": 0.021221819659465346,
+       "n": 10,
+       "band": 10,
+       "kinds": [
+        "brigand_leader",
+        "brigand_marauder",
+        "brigand_marksman",
+        "brigand_raider"
+       ],
+       "champ": 0,
+       "faction": "brigands",
+       "days": 60,
+       "skulls": 0,
+       "road": true,
+       "clean": null
+      }
+     ]
+    },
+    {
+     "place": "Blues",
+     "tier": "town",
+     "id": "jb-caravan-insulin",
+     "title": "Ride the cold van to the Reds",
+     "skulls": 2,
+     "pay": 80,
+     "kind": "haul-caravan",
+     "state": "reading",
+     "clean": null,
+     "stars": null,
+     "party": null,
+     "fights": [
+      {
+       "what": "raid",
+       "p": 1,
+       "n": 14,
+       "band": 14,
+       "kinds": [
+        "brigand_leader",
+        "brigand_raider",
+        "brigand_thug",
+        "brigand_marauder",
+        "brigand_marksman"
+       ],
+       "champ": 0,
+       "faction": "brigands",
+       "days": 100,
+       "skulls": 2,
+       "road": false,
+       "clean": null
+      },
+      {
+       "what": "gate",
+       "p": 0.1,
+       "n": 13,
+       "band": 8,
+       "kinds": [
+        "kids_horn",
+        "goblin_skirmisher",
+        "goblin_wolfrider"
+       ],
+       "champ": 0,
+       "faction": "kids",
+       "days": 100,
+       "skulls": 2,
+       "road": false,
+       "clean": null
+      },
+      {
+       "what": "road",
+       "p": 0.0427106054737878,
+       "n": 10,
+       "band": 10,
+       "kinds": [
+        "brigand_leader",
+        "brigand_marksman",
+        "brigand_raider",
+        "brigand_thug",
+        "brigand_marauder"
+       ],
+       "champ": 0,
+       "faction": "brigands",
+       "days": 60,
+       "skulls": 0,
+       "road": true,
+       "clean": null
+      }
+     ]
+    },
+    {
+     "place": "Caravans",
+     "tier": "fortress",
+     "id": "jb-escort-water",
+     "title": "Walk the water drums to the dry camp",
+     "skulls": 1,
+     "pay": 38,
+     "kind": "haul-caravan",
+     "state": "reading",
+     "clean": null,
+     "stars": null,
+     "party": null,
+     "fights": [
+      {
+       "what": "raid",
+       "p": 1,
+       "n": 10,
+       "band": 10,
+       "kinds": [
+        "brigand_leader",
+        "brigand_marauder",
+        "brigand_marksman",
+        "brigand_raider",
+        "brigand_thug"
+       ],
+       "champ": 0,
+       "faction": "brigands",
+       "days": 100,
+       "skulls": 1,
+       "road": false,
+       "clean": null
+      },
+      {
+       "what": "gate",
+       "p": 0.1,
+       "n": 9,
+       "band": 9,
+       "kinds": [
+        "brigand_leader",
+        "brigand_marksman",
+        "brigand_raider",
+        "brigand_marauder"
+       ],
+       "champ": 0,
+       "faction": "brigands",
+       "days": 100,
+       "skulls": 1,
+       "road": false,
+       "clean": null
+      },
+      {
+       "what": "road",
+       "p": 0.029253441721368678,
+       "n": 11,
+       "band": 11,
+       "kinds": [
+        "brigand_leader",
+        "brigand_marksman",
+        "brigand_thug",
+        "brigand_raider",
+        "brigand_marauder"
+       ],
+       "champ": 0,
+       "faction": "brigands",
+       "days": 60,
+       "skulls": 0,
+       "road": true,
+       "clean": null
+      }
+     ]
+    },
+    {
+     "place": "Caravans",
+     "tier": "fortress",
+     "id": "jb-ring-trucks",
+     "title": "Break the ring round the truck stop",
+     "skulls": 2,
+     "pay": 162,
+     "kind": "siege",
+     "state": "reading",
+     "clean": null,
+     "stars": null,
+     "party": null,
+     "fights": [
+      {
+       "what": "leg0",
+       "p": 1,
+       "n": 7,
+       "band": 7,
+       "kinds": [
+        "brigand_raider",
+        "brigand_thug",
+        "brigand_marauder"
+       ],
+       "champ": 0,
+       "faction": "brigands",
+       "days": 100,
+       "skulls": 2,
+       "road": false,
+       "clean": null
+      },
+      {
+       "what": "leg1",
+       "p": 1,
+       "n": 7,
+       "band": 4,
+       "kinds": [
+        "feral_hog"
+       ],
+       "champ": 0,
+       "faction": "hogs",
+       "days": 100,
+       "skulls": 2,
+       "road": false,
+       "clean": null
+      },
+      {
+       "what": "leg2",
+       "p": 1,
+       "n": 7,
+       "band": 1,
+       "kinds": [
+        "feral_bull"
+       ],
+       "champ": 0,
+       "faction": "bulls",
+       "days": 100,
+       "skulls": 2,
+       "road": false,
+       "clean": null
+      },
+      {
+       "what": "road",
+       "p": 0.023551822666530997,
+       "n": 10,
+       "band": 10,
+       "kinds": [
+        "brigand_leader",
+        "brigand_raider",
+        "brigand_marauder",
+        "brigand_thug",
+        "brigand_marksman"
+       ],
+       "champ": 0,
+       "faction": "brigands",
+       "days": 60,
+       "skulls": 0,
+       "road": true,
+       "clean": null
+      }
+     ]
+    },
+    {
+     "place": "Caravans",
+     "tier": "fortress",
+     "id": "jb-clear-yard",
+     "title": "Take back the bus yard",
+     "skulls": 3,
+     "pay": 120,
+     "kind": "clear-camp",
+     "state": "reading",
+     "clean": null,
+     "stars": null,
+     "party": null,
+     "fights": [
+      {
+       "what": "camp",
+       "p": 1,
+       "n": 15,
+       "band": 15,
+       "kinds": [
+        "brigand_leader",
+        "brigand_raider",
+        "brigand_marauder",
+        "brigand_marksman"
+       ],
+       "champ": 0,
+       "faction": "brigands",
+       "days": 100,
+       "skulls": 3,
+       "road": false,
+       "clean": null
+      },
+      {
+       "what": "road",
+       "p": 0.019220249525206734,
+       "n": 11,
+       "band": 11,
+       "kinds": [
+        "brigand_leader",
+        "brigand_marksman",
+        "brigand_raider",
+        "brigand_marauder",
+        "brigand_thug"
+       ],
+       "champ": 0,
+       "faction": "brigands",
+       "days": 60,
+       "skulls": 0,
+       "road": true,
+       "clean": null
+      }
+     ]
+    },
+    {
+     "place": "Caravans",
+     "tier": "fortress",
+     "id": "jk-patrol-dam",
+     "title": "Walk the two pump posts and back",
+     "skulls": 2,
+     "pay": 119,
+     "kind": "patrol",
+     "state": "reading",
+     "clean": null,
+     "stars": null,
+     "party": null,
+     "fights": [
+      {
+       "what": "band",
+       "p": 1,
+       "n": 8,
+       "band": 8,
+       "kinds": [
+        "brigand_leader",
+        "brigand_raider",
+        "brigand_marauder",
+        "brigand_marksman",
+        "brigand_thug"
+       ],
+       "champ": 0,
+       "faction": "brigands",
+       "days": 100,
+       "skulls": 2,
+       "road": false,
+       "clean": null
+      },
+      {
+       "what": "band",
+       "p": 1,
+       "n": 8,
+       "band": 5,
+       "kinds": [
+        "kids_horn",
+        "goblin_wolfrider",
+        "goblin_skirmisher"
+       ],
+       "champ": 0,
+       "faction": "kids",
+       "days": 100,
+       "skulls": 2,
+       "road": false,
+       "clean": null
+      },
+      {
+       "what": "road",
+       "p": 0.027202054609722803,
+       "n": 10,
+       "band": 10,
+       "kinds": [
+        "brigand_leader",
+        "brigand_marauder",
+        "brigand_marksman",
+        "brigand_raider"
+       ],
+       "champ": 0,
+       "faction": "brigands",
+       "days": 60,
+       "skulls": 0,
+       "road": true,
+       "clean": null
+      }
+     ]
+    },
+    {
+     "place": "Cartel",
+     "tier": "fortress",
+     "id": "qd-ar05",
+     "title": "Ride with three carts to Primm",
+     "skulls": 3,
+     "pay": 249,
+     "kind": "haul-caravan",
+     "state": "read",
+     "clean": 33,
+     "stars": null,
+     "party": null,
+     "fights": [
+      {
+       "what": "raid",
+       "p": 1,
+       "n": 9,
+       "band": 9,
+       "kinds": [
+        "brigand_leader",
+        "brigand_marauder",
+        "brigand_marksman",
+        "brigand_raider"
+       ],
+       "champ": 0,
+       "faction": "brigands",
+       "days": 100,
+       "skulls": 3,
+       "road": false,
+       "clean": 35,
+       "runs": 32,
+       "won": 20
+      },
+      {
+       "what": "raid",
+       "p": 1,
+       "n": 9,
+       "band": 1,
+       "kinds": [
+        "mountain_lion"
+       ],
+       "champ": 0,
+       "faction": "lions",
+       "days": 100,
+       "skulls": 3,
+       "road": false,
+       "clean": 100,
+       "runs": 32,
+       "won": 32
+      },
+      {
+       "what": "gate",
+       "p": 0.1,
+       "n": 13,
+       "band": 11,
+       "kinds": [
+        "water_slinger",
+        "water_needle",
+        "water_cutter",
+        "water_outlaw"
+       ],
+       "champ": 0,
+       "faction": "water",
+       "days": 100,
+       "skulls": 3,
+       "road": false,
+       "clean": 93,
+       "runs": 8,
+       "won": 8
+      },
+      {
+       "what": "road",
+       "p": 0.07909294011887869,
+       "n": 10,
+       "band": 10,
+       "kinds": [
+        "brigand_leader",
+        "brigand_thug",
+        "brigand_raider",
+        "brigand_marksman",
+        "brigand_marauder"
+       ],
+       "champ": 0,
+       "faction": "brigands",
+       "days": 60,
+       "skulls": 0,
+       "road": true,
+       "clean": 58,
+       "runs": 8,
+       "won": 7
+      }
+     ]
+    },
+    {
+     "place": "Cartel",
+     "tier": "fortress",
+     "id": "jk-farm-mob",
+     "title": "Hold the grow house when the power is out",
+     "skulls": 2,
+     "pay": 76,
+     "kind": "farm",
+     "state": "reading",
+     "clean": null,
+     "stars": null,
+     "party": null,
+     "fights": [
+      {
+       "what": "leg0",
+       "p": 1,
+       "n": 13,
+       "band": 13,
+       "kinds": [
+        "brigand_leader",
+        "brigand_marksman",
+        "brigand_raider",
+        "brigand_marauder"
+       ],
+       "champ": 0,
+       "faction": "brigands",
+       "days": 100,
+       "skulls": 2,
+       "road": false,
+       "clean": null
+      },
+      {
+       "what": "road",
+       "p": 0.04911934633818971,
+       "n": 11,
+       "band": 11,
+       "kinds": [
+        "brigand_leader",
+        "brigand_thug",
+        "brigand_marksman",
+        "brigand_raider",
+        "brigand_marauder"
+       ],
+       "champ": 0,
+       "faction": "brigands",
+       "days": 60,
+       "skulls": 0,
+       "road": true,
+       "clean": null
+      }
+     ]
+    },
+    {
+     "place": "Cartel",
+     "tier": "fortress",
+     "id": "jk-follow-courier",
+     "title": "Follow the man who brings the drug",
+     "skulls": 2,
+     "pay": 78,
+     "kind": "follow",
+     "state": "reading",
+     "clean": null,
+     "stars": null,
+     "party": null,
+     "fights": [
+      {
+       "what": "leg1",
+       "p": 0.5,
+       "n": 5,
+       "band": 5,
+       "kinds": [
+        "brigand_marksman",
+        "brigand_thug",
+        "brigand_leader",
+        "brigand_raider"
+       ],
+       "champ": 0,
+       "faction": "brigands",
+       "days": 100,
+       "skulls": 2,
+       "road": false,
+       "clean": null
+      },
+      {
+       "what": "road",
+       "p": 0.048147582601729244,
+       "n": 10,
+       "band": 10,
+       "kinds": [
+        "brigand_leader",
+        "brigand_marauder",
+        "brigand_marksman",
+        "brigand_raider"
+       ],
+       "champ": 0,
+       "faction": "brigands",
+       "days": 60,
+       "skulls": 0,
+       "road": true,
+       "clean": null
+      }
+     ]
+    },
+    {
+     "place": "Cartel",
+     "tier": "fortress",
+     "id": "qd-ap08",
+     "title": "Bring up the crates from Sunrise",
+     "skulls": 3,
+     "pay": 90,
+     "kind": "recover-return",
+     "state": "reading",
+     "clean": null,
+     "stars": null,
+     "party": null,
+     "fights": [
+      {
+       "what": "guards",
+       "p": 1,
+       "n": 13,
+       "band": 8,
+       "kinds": [
+        "teratorn"
+       ],
+       "champ": 0,
+       "faction": "teratorns",
+       "days": 100,
+       "skulls": 3,
+       "road": false,
+       "clean": null
+      },
+      {
+       "what": "road",
+       "p": 0.02288667399983846,
+       "n": 11,
+       "band": 11,
+       "kinds": [
+        "brigand_leader",
+        "brigand_marauder",
+        "brigand_marksman",
+        "brigand_raider",
+        "brigand_thug"
+       ],
+       "champ": 0,
+       "faction": "brigands",
+       "days": 60,
+       "skulls": 0,
+       "road": true,
+       "clean": null
+      }
+     ]
+    },
+    {
+     "place": "Church",
+     "tier": "town",
+     "id": "jb-bid-hall-church",
+     "title": "Clear the market hall for a shelter",
+     "skulls": 3,
+     "pay": 90,
+     "kind": "bid",
+     "state": "reading",
+     "clean": null,
+     "stars": null,
+     "party": null,
+     "fights": [
+      {
+       "what": "leg0",
+       "p": 1,
+       "n": 13,
+       "band": 13,
+       "kinds": [
+        "brigand_leader",
+        "brigand_marauder",
+        "brigand_marksman",
+        "brigand_raider"
+       ],
+       "champ": 0,
+       "faction": "brigands",
+       "days": 100,
+       "skulls": 3,
+       "road": false,
+       "clean": null
+      },
+      {
+       "what": "road",
+       "p": 0.01621021701516756,
+       "n": 10,
+       "band": 10,
+       "kinds": [
+        "brigand_leader",
+        "brigand_marksman",
+        "brigand_raider",
+        "brigand_marauder",
+        "brigand_thug"
+       ],
+       "champ": 0,
+       "faction": "brigands",
+       "days": 60,
+       "skulls": 0,
+       "road": true,
+       "clean": null
+      }
+     ]
+    },
+    {
+     "place": "Church",
+     "tier": "town",
+     "id": "jb-caravan-beans",
+     "title": "Walk the soup carts to the Volunteers",
+     "skulls": 1,
+     "pay": 40,
+     "kind": "haul-caravan",
+     "state": "reading",
+     "clean": null,
+     "stars": null,
+     "party": null,
+     "fights": [
+      {
+       "what": "raid",
+       "p": 1,
+       "n": 10,
+       "band": 10,
+       "kinds": [
+        "brigand_leader",
+        "brigand_raider",
+        "brigand_thug",
+        "brigand_marksman",
+        "brigand_marauder"
+       ],
+       "champ": 0,
+       "faction": "brigands",
+       "days": 100,
+       "skulls": 1,
+       "road": false,
+       "clean": null
+      },
+      {
+       "what": "gate",
+       "p": 0.1,
+       "n": 9,
+       "band": 9,
+       "kinds": [
+        "brigand_leader",
+        "brigand_raider",
+        "brigand_marksman",
+        "brigand_marauder"
+       ],
+       "champ": 0,
+       "faction": "brigands",
+       "days": 100,
+       "skulls": 1,
+       "road": false,
+       "clean": null
+      },
+      {
+       "what": "road",
+       "p": 0.016009220040755112,
+       "n": 10,
+       "band": 10,
+       "kinds": [
+        "brigand_leader",
+        "brigand_raider",
+        "brigand_marauder",
+        "brigand_marksman"
+       ],
+       "champ": 0,
+       "faction": "brigands",
+       "days": 60,
+       "skulls": 0,
+       "road": true,
+       "clean": null
+      }
+     ]
+    },
+    {
+     "place": "Church",
+     "tier": "town",
+     "id": "jb-restore-chapel",
+     "title": "Give the chapel by the overpass back",
+     "skulls": 2,
+     "pay": 84,
+     "kind": "restore",
+     "state": "reading",
+     "clean": null,
+     "stars": null,
+     "party": null,
+     "fights": [
+      {
+       "what": "leg0",
+       "p": 1,
+       "n": 13,
+       "band": 13,
+       "kinds": [
+        "brigand_leader",
+        "brigand_marksman",
+        "brigand_raider",
+        "brigand_marauder"
+       ],
+       "champ": 0,
+       "faction": "brigands",
+       "days": 100,
+       "skulls": 2,
+       "road": false,
+       "clean": null
+      },
+      {
+       "what": "road",
+       "p": 0.021888101504880964,
+       "n": 10,
+       "band": 10,
+       "kinds": [
+        "brigand_leader",
+        "brigand_raider",
+        "brigand_marksman",
+        "brigand_marauder",
+        "brigand_thug"
+       ],
+       "champ": 0,
+       "faction": "brigands",
+       "days": 60,
+       "skulls": 0,
+       "road": true,
+       "clean": null
+      }
+     ]
+    },
+    {
+     "place": "Colorful",
+     "tier": "camp",
+     "id": "jb-get-reels",
+     "title": "Get the club's film reels back",
+     "skulls": 3,
+     "pay": 90,
+     "kind": "obtain",
+     "state": "reading",
+     "clean": null,
+     "stars": null,
+     "party": null,
+     "fights": [
+      {
+       "what": "leg0",
+       "p": 0.5,
+       "n": 13,
+       "band": 13,
+       "kinds": [
+        "brigand_leader",
+        "brigand_marauder",
+        "brigand_marksman"
+       ],
+       "champ": 0,
+       "faction": "brigands",
+       "days": 100,
+       "skulls": 3,
+       "road": false,
+       "clean": null
+      },
+      {
+       "what": "road",
+       "p": 0.02951782158483207,
+       "n": 11,
+       "band": 11,
+       "kinds": [
+        "brigand_leader",
+        "brigand_raider",
+        "brigand_marauder",
+        "brigand_thug"
+       ],
+       "champ": 0,
+       "faction": "brigands",
+       "days": 60,
+       "skulls": 0,
+       "road": true,
+       "clean": null
+      }
+     ]
+    },
+    {
+     "place": "Colorful",
+     "tier": "camp",
+     "id": "jb-escort-trunks",
+     "title": "Walk the costume trunks to the old bandshell",
+     "skulls": 2,
+     "pay": 64,
+     "kind": "haul-caravan",
+     "state": "reading",
+     "clean": null,
+     "stars": null,
+     "party": null,
+     "fights": [
+      {
+       "what": "raid",
+       "p": 1,
+       "n": 14,
+       "band": 14,
+       "kinds": [
+        "brigand_leader",
+        "brigand_thug",
+        "brigand_marauder",
+        "brigand_marksman",
+        "brigand_raider"
+       ],
+       "champ": 0,
+       "faction": "brigands",
+       "days": 100,
+       "skulls": 2,
+       "road": false,
+       "clean": null
+      },
+      {
+       "what": "gate",
+       "p": 0.1,
+       "n": 13,
+       "band": 7,
+       "kinds": [
+        "house_hook",
+        "house_shield",
+        "house_crossbow",
+        "house_sergeant"
+       ],
+       "champ": 0,
+       "faction": "house",
+       "days": 100,
+       "skulls": 2,
+       "road": false,
+       "clean": null
+      },
+      {
+       "what": "road",
+       "p": 0.023551822711353365,
+       "n": 11,
+       "band": 11,
+       "kinds": [
+        "brigand_leader",
+        "brigand_raider",
+        "brigand_thug",
+        "brigand_marauder",
+        "brigand_marksman"
+       ],
+       "champ": 0,
+       "faction": "brigands",
+       "days": 60,
+       "skulls": 0,
+       "road": true,
+       "clean": null
+      }
+     ]
+    },
+    {
+     "place": "Homeless",
+     "tier": "camp",
+     "id": "qd-a02",
+     "title": "Ride shotgun to the salt camp",
+     "skulls": 1,
+     "pay": 38,
+     "kind": "haul-caravan",
+     "state": "read",
+     "clean": 49,
+     "stars": null,
+     "party": null,
+     "fights": [
+      {
+       "what": "raid",
+       "p": 1,
+       "n": 10,
+       "band": 10,
+       "kinds": [
+        "brigand_leader",
+        "brigand_marksman",
+        "brigand_raider",
+        "brigand_marauder"
+       ],
+       "champ": 0,
+       "faction": "brigands",
+       "days": 100,
+       "skulls": 1,
+       "road": false,
+       "clean": 49,
+       "runs": 96,
+       "won": 77
+      },
+      {
+       "what": "gate",
+       "p": 0.1,
+       "n": 9,
+       "band": 3,
+       "kinds": [
+        "hired_grenadier",
+        "hired_gun"
+       ],
+       "champ": 0,
+       "faction": "hired",
+       "days": 100,
+       "skulls": 1,
+       "road": false,
+       "clean": 100,
+       "runs": 8,
+       "won": 8
+      },
+      {
+       "what": "road",
+       "p": 0.027930461983945776,
+       "n": 11,
+       "band": 11,
+       "kinds": [
+        "brigand_leader",
+        "brigand_marauder",
+        "brigand_raider",
+        "brigand_thug",
+        "brigand_marksman"
+       ],
+       "champ": 0,
+       "faction": "brigands",
+       "days": 60,
+       "skulls": 0,
+       "road": true,
+       "clean": 70,
+       "runs": 8,
+       "won": 8
+      }
+     ]
+    },
+    {
+     "place": "Homeless",
+     "tier": "camp",
+     "id": "jb-restore-pumps",
+     "title": "Open the tunnel pump room again",
+     "skulls": 3,
+     "pay": 119,
+     "kind": "restore",
+     "state": "read",
+     "clean": 98,
+     "stars": null,
+     "party": null,
+     "fights": [
+      {
+       "what": "leg0",
+       "p": 1,
+       "n": 6,
+       "band": 2,
+       "kinds": [
+        "direwolf"
+       ],
+       "champ": 0,
+       "faction": "wolves",
+       "days": 100,
+       "skulls": 3,
+       "road": false,
+       "clean": 100,
+       "runs": 32,
+       "won": 32
+      },
+      {
+       "what": "road",
+       "p": 0.032816500448297425,
+       "n": 11,
+       "band": 11,
+       "kinds": [
+        "brigand_leader",
+        "brigand_raider",
+        "brigand_marksman",
+        "brigand_marauder",
+        "brigand_thug"
+       ],
+       "champ": 0,
+       "faction": "brigands",
+       "days": 60,
+       "skulls": 0,
+       "road": true,
+       "clean": 41,
+       "runs": 8,
+       "won": 7
+      }
+     ]
+    },
+    {
+     "place": "Mob",
+     "tier": "fortress",
+     "id": "qd-c02",
+     "title": "Get the clinic's cold box back",
+     "skulls": 1,
+     "pay": 34,
+     "kind": "recover-return",
+     "state": "read",
+     "clean": 72,
+     "stars": null,
+     "party": null,
+     "fights": [
+      {
+       "what": "guards",
+       "p": 1,
+       "n": 9,
+       "band": 9,
+       "kinds": [
+        "brigand_leader",
+        "brigand_raider",
+        "brigand_marauder",
+        "brigand_marksman"
+       ],
+       "champ": 0,
+       "faction": "brigands",
+       "days": 100,
+       "skulls": 1,
+       "road": false,
+       "clean": 72,
+       "runs": 96,
+       "won": 92
+      },
+      {
+       "what": "road",
+       "p": 0.0074625755715659325,
+       "n": 11,
+       "band": 11,
+       "kinds": [
+        "brigand_leader",
+        "brigand_raider",
+        "brigand_marauder",
+        "brigand_marksman",
+        "brigand_thug"
+       ],
+       "champ": 0,
+       "faction": "brigands",
+       "days": 60,
+       "skulls": 0,
+       "road": true,
+       "clean": 20,
+       "runs": 8,
+       "won": 4
+      }
+     ]
+    },
+    {
+     "place": "Mob",
+     "tier": "fortress",
+     "id": "qd-s06",
+     "title": "Move the fever camp off the well",
+     "skulls": 1,
+     "pay": 38,
+     "kind": "haul-caravan",
+     "state": "read",
+     "clean": 56,
+     "stars": null,
+     "party": null,
+     "fights": [
+      {
+       "what": "raid",
+       "p": 1,
+       "n": 10,
+       "band": 10,
+       "kinds": [
+        "brigand_leader",
+        "brigand_marauder",
+        "brigand_raider"
+       ],
+       "champ": 0,
+       "faction": "brigands",
+       "days": 100,
+       "skulls": 1,
+       "road": false,
+       "clean": 57,
+       "runs": 96,
+       "won": 76
+      },
+      {
+       "what": "gate",
+       "p": 0.1,
+       "n": 9,
+       "band": 5,
+       "kinds": [
+        "kids_horn",
+        "goblin_skirmisher",
+        "goblin_wolfrider"
+       ],
+       "champ": 0,
+       "faction": "kids",
+       "days": 100,
+       "skulls": 1,
+       "road": false,
+       "clean": 100,
+       "runs": 8,
+       "won": 8
+      },
+      {
+       "what": "road",
+       "p": 0.02315278767163964,
+       "n": 10,
+       "band": 10,
+       "kinds": [
+        "brigand_leader",
+        "brigand_marauder",
+        "brigand_marksman",
+        "brigand_thug",
+        "brigand_raider"
+       ],
+       "champ": 0,
+       "faction": "brigands",
+       "days": 60,
+       "skulls": 0,
+       "road": true,
+       "clean": 52,
+       "runs": 8,
+       "won": 6
+      }
+     ]
+    },
+    {
+     "place": "Mob",
+     "tier": "fortress",
+     "id": "jb-find-dealers",
+     "title": "Find the three dealers who skipped town",
+     "skulls": 3,
+     "pay": 30,
+     "kind": "find-person",
+     "state": "read",
+     "clean": 8,
+     "stars": null,
+     "party": null,
+     "fights": [
+      {
+       "what": "guards",
+       "p": 1,
+       "n": 13,
+       "band": 13,
+       "kinds": [
+        "brigand_leader",
+        "brigand_marauder",
+        "brigand_raider",
+        "brigand_marksman"
+       ],
+       "champ": 0,
+       "faction": "brigands",
+       "days": 100,
+       "skulls": 3,
+       "road": false,
+       "clean": 8,
+       "runs": 12,
+       "won": 2
+      },
+      {
+       "what": "road",
+       "p": 0.009892757449631584,
+       "n": 10,
+       "band": 10,
+       "kinds": [
+        "brigand_leader",
+        "brigand_marauder",
+        "brigand_marksman",
+        "brigand_raider"
+       ],
+       "champ": 0,
+       "faction": "brigands",
+       "days": 60,
+       "skulls": 0,
+       "road": true,
+       "clean": 68,
+       "runs": 8,
+       "won": 6
+      }
+     ]
+    },
+    {
+     "place": "Mob",
+     "tier": "fortress",
+     "id": "jb-bid-hall-mob",
+     "title": "Clear the market hall for a card room",
+     "skulls": 3,
+     "pay": 90,
+     "kind": "bid",
+     "state": "read",
+     "clean": 8,
+     "stars": null,
+     "party": null,
+     "fights": [
+      {
+       "what": "leg0",
+       "p": 1,
+       "n": 13,
+       "band": 13,
+       "kinds": [
+        "brigand_leader",
+        "brigand_marauder",
+        "brigand_marksman"
+       ],
+       "champ": 0,
+       "faction": "brigands",
+       "days": 100,
+       "skulls": 3,
+       "road": false,
+       "clean": 8,
+       "runs": 12,
+       "won": 1
+      },
+      {
+       "what": "road",
+       "p": 0.011172953547134323,
+       "n": 11,
+       "band": 11,
+       "kinds": [
+        "brigand_leader",
+        "brigand_raider",
+        "brigand_marauder",
+        "brigand_marksman"
+       ],
+       "champ": 0,
+       "faction": "brigands",
+       "days": 60,
+       "skulls": 0,
+       "road": true,
+       "clean": 51,
+       "runs": 8,
+       "won": 6
+      }
+     ]
+    },
+    {
+     "place": "Network",
+     "tier": "fortress",
+     "id": "jb-turn-courier",
+     "title": "Walk the courier to the old relay",
+     "skulls": 3,
+     "pay": 90,
+     "kind": "turn",
+     "state": "reading",
+     "clean": null,
+     "stars": null,
+     "party": null,
+     "fights": [
+      {
+       "what": "leg1",
+       "p": 0.5,
+       "n": 13,
+       "band": 13,
+       "kinds": [
+        "brigand_leader",
+        "brigand_marauder",
+        "brigand_marksman",
+        "brigand_raider"
+       ],
+       "champ": 0,
+       "faction": "brigands",
+       "days": 100,
+       "skulls": 3,
+       "road": false,
+       "clean": null
+      },
+      {
+       "what": "road",
+       "p": 0.013190946646585155,
+       "n": 10,
+       "band": 10,
+       "kinds": [
+        "brigand_leader",
+        "brigand_marauder",
+        "brigand_marksman",
+        "brigand_raider",
+        "brigand_thug"
+       ],
+       "champ": 0,
+       "faction": "brigands",
+       "days": 60,
+       "skulls": 0,
+       "road": true,
+       "clean": null
+      }
+     ]
+    },
+    {
+     "place": "Network",
+     "tier": "fortress",
+     "id": "jb-get-drive",
+     "title": "Get the drive out of the dead data center",
+     "skulls": 2,
+     "pay": 61,
+     "kind": "obtain",
+     "state": "reading",
+     "clean": null,
+     "stars": null,
+     "party": null,
+     "fights": [
+      {
+       "what": "leg0",
+       "p": 0.5,
+       "n": 13,
+       "band": 13,
+       "kinds": [
+        "brigand_leader",
+        "brigand_marauder",
+        "brigand_marksman",
+        "brigand_raider",
+        "brigand_thug"
+       ],
+       "champ": 0,
+       "faction": "brigands",
+       "days": 100,
+       "skulls": 2,
+       "road": false,
+       "clean": null
+      },
+      {
+       "what": "road",
+       "p": 0.0202215456030459,
+       "n": 11,
+       "band": 11,
+       "kinds": [
+        "brigand_leader",
+        "brigand_marksman",
+        "brigand_thug",
+        "brigand_marauder",
+        "brigand_raider"
+       ],
+       "champ": 0,
+       "faction": "brigands",
+       "days": 60,
+       "skulls": 0,
+       "road": true,
+       "clean": null
+      }
+     ]
+    },
+    {
+     "place": "Network",
+     "tier": "fortress",
+     "id": "jb-bid-tv-network",
+     "title": "Clear the old TV station for the Network",
+     "skulls": 2,
+     "pay": 60,
+     "kind": "bid",
+     "state": "reading",
+     "clean": null,
+     "stars": null,
+     "party": null,
+     "fights": [
+      {
+       "what": "leg0",
+       "p": 1,
+       "n": 13,
+       "band": 13,
+       "kinds": [
+        "brigand_leader",
+        "brigand_raider",
+        "brigand_marksman",
+        "brigand_marauder"
+       ],
+       "champ": 0,
+       "faction": "brigands",
+       "days": 100,
+       "skulls": 2,
+       "road": false,
+       "clean": null
+      },
+      {
+       "what": "road",
+       "p": 0.01721458614015703,
+       "n": 10,
+       "band": 10,
+       "kinds": [
+        "brigand_leader",
+        "brigand_thug",
+        "brigand_marksman",
+        "brigand_raider",
+        "brigand_marauder"
+       ],
+       "champ": 0,
+       "faction": "brigands",
+       "days": 60,
+       "skulls": 0,
+       "road": true,
+       "clean": null
+      }
+     ]
+    },
+    {
+     "place": "Network",
+     "tier": "fortress",
+     "id": "jb-escort-seed",
+     "title": "Bring the seed sacks up from the river",
+     "skulls": 2,
+     "pay": 80,
+     "kind": "haul-caravan",
+     "state": "reading",
+     "clean": null,
+     "stars": null,
+     "party": null,
+     "fights": [
+      {
+       "what": "raid",
+       "p": 1,
+       "n": 14,
+       "band": 14,
+       "kinds": [
+        "brigand_leader",
+        "brigand_marauder",
+        "brigand_raider",
+        "brigand_thug"
+       ],
+       "champ": 0,
+       "faction": "brigands",
+       "days": 100,
+       "skulls": 2,
+       "road": false,
+       "clean": null
+      },
+      {
+       "what": "gate",
+       "p": 0.1,
+       "n": 13,
+       "band": 13,
+       "kinds": [
+        "watch_captain",
+        "watch_spearman",
+        "watch_bowman",
+        "watch_siren"
+       ],
+       "champ": 0,
+       "faction": "watch",
+       "days": 100,
+       "skulls": 2,
+       "road": false,
+       "clean": null
+      },
+      {
+       "what": "road",
+       "p": 0.013795541096098152,
+       "n": 11,
+       "band": 11,
+       "kinds": [
+        "brigand_leader",
+        "brigand_raider",
+        "brigand_marksman",
+        "brigand_marauder",
+        "brigand_thug"
+       ],
+       "champ": 0,
+       "faction": "brigands",
+       "days": 60,
+       "skulls": 0,
+       "road": true,
+       "clean": null
+      }
+     ]
+    },
+    {
+     "place": "Reds",
+     "tier": "town",
+     "id": "qd-s04",
+     "title": "Haul eighty tyres to the co-op",
+     "skulls": 1,
+     "pay": 38,
+     "kind": "haul-caravan",
+     "state": "reading",
+     "clean": null,
+     "stars": null,
+     "party": null,
+     "fights": [
+      {
+       "what": "raid",
+       "p": 1,
+       "n": 10,
+       "band": 10,
+       "kinds": [
+        "brigand_leader",
+        "brigand_marksman",
+        "brigand_marauder",
+        "brigand_raider"
+       ],
+       "champ": 0,
+       "faction": "brigands",
+       "days": 100,
+       "skulls": 1,
+       "road": false,
+       "clean": null
+      },
+      {
+       "what": "gate",
+       "p": 0.1,
+       "n": 9,
+       "band": 5,
+       "kinds": [
+        "goblin_skirmisher",
+        "goblin_wolfrider"
+       ],
+       "champ": 0,
+       "faction": "kids",
+       "days": 100,
+       "skulls": 1,
+       "road": false,
+       "clean": null
+      },
+      {
+       "what": "road",
+       "p": 0.02028826238264425,
+       "n": 10,
+       "band": 10,
+       "kinds": [
+        "brigand_leader",
+        "brigand_thug",
+        "brigand_marauder",
+        "brigand_raider",
+        "brigand_marksman"
+       ],
+       "champ": 0,
+       "faction": "brigands",
+       "days": 60,
+       "skulls": 0,
+       "road": true,
+       "clean": null
+      }
+     ]
+    },
+    {
+     "place": "Reds",
+     "tier": "town",
+     "id": "jb-bid-water-reds",
+     "title": "Clear the water plant for the Reds",
+     "skulls": 1,
+     "pay": 34,
+     "kind": "bid",
+     "state": "reading",
+     "clean": null,
+     "stars": null,
+     "party": null,
+     "fights": [
+      {
+       "what": "leg0",
+       "p": 1,
+       "n": 9,
+       "band": 9,
+       "kinds": [
+        "brigand_leader",
+        "brigand_raider",
+        "brigand_thug",
+        "brigand_marauder",
+        "brigand_marksman"
+       ],
+       "champ": 0,
+       "faction": "brigands",
+       "days": 100,
+       "skulls": 1,
+       "road": false,
+       "clean": null
+      },
+      {
+       "what": "road",
+       "p": 0.016879910453659774,
+       "n": 10,
+       "band": 10,
+       "kinds": [
+        "brigand_leader",
+        "brigand_marauder",
+        "brigand_raider",
+        "brigand_marksman",
+        "brigand_thug"
+       ],
+       "champ": 0,
+       "faction": "brigands",
+       "days": 60,
+       "skulls": 0,
+       "road": true,
+       "clean": null
+      }
+     ]
+    },
+    {
+     "place": "Reds",
+     "tier": "town",
+     "id": "jb-find-clerk",
+     "title": "Find the clerk who ran with the ledgers",
+     "skulls": 2,
+     "pay": 22,
+     "kind": "find-person",
+     "state": "reading",
+     "clean": null,
+     "stars": null,
+     "party": null,
+     "fights": [
+      {
+       "what": "guards",
+       "p": 1,
+       "n": 13,
+       "band": 13,
+       "kinds": [
+        "brigand_leader",
+        "brigand_thug",
+        "brigand_marauder",
+        "brigand_marksman",
+        "brigand_raider"
+       ],
+       "champ": 0,
+       "faction": "brigands",
+       "days": 100,
+       "skulls": 2,
+       "road": false,
+       "clean": null
+      },
+      {
+       "what": "road",
+       "p": 0.01657860487155871,
+       "n": 11,
+       "band": 11,
+       "kinds": [
+        "brigand_leader",
+        "brigand_marauder",
+        "brigand_marksman",
+        "brigand_raider"
+       ],
+       "champ": 0,
+       "faction": "brigands",
+       "days": 60,
+       "skulls": 0,
+       "road": true,
+       "clean": null
+      }
+     ]
+    },
+    {
+     "place": "Remnants",
+     "tier": "fortress",
+     "id": "jb-caravan-diesel",
+     "title": "Ride the fuel convoy to the Anarchists",
+     "skulls": 3,
+     "pay": 168,
+     "kind": "haul-caravan",
+     "state": "reading",
+     "clean": null,
+     "stars": null,
+     "party": null,
+     "fights": [
+      {
+       "what": "raid",
+       "p": 1,
+       "n": 9,
+       "band": 9,
+       "kinds": [
+        "brigand_leader",
+        "brigand_marauder",
+        "brigand_raider",
+        "brigand_marksman"
+       ],
+       "champ": 0,
+       "faction": "brigands",
+       "days": 100,
+       "skulls": 3,
+       "road": false,
+       "clean": null
+      },
+      {
+       "what": "raid",
+       "p": 1,
+       "n": 9,
+       "band": 9,
+       "kinds": [
+        "brigand_leader",
+        "brigand_raider",
+        "brigand_marauder",
+        "brigand_marksman"
+       ],
+       "champ": 0,
+       "faction": "brigands",
+       "days": 100,
+       "skulls": 3,
+       "road": false,
+       "clean": null
+      },
+      {
+       "what": "gate",
+       "p": 0.1,
+       "n": 13,
+       "band": 13,
+       "kinds": [
+        "brigand_leader_champion",
+        "brigand_marauder",
+        "brigand_marksman"
+       ],
+       "champ": 1,
+       "faction": "brigands",
+       "days": 100,
+       "skulls": 3,
+       "road": false,
+       "clean": null
+      },
+      {
+       "what": "road",
+       "p": 0.04479433683634548,
+       "n": 10,
+       "band": 10,
+       "kinds": [
+        "brigand_leader",
+        "brigand_thug",
+        "brigand_marauder",
+        "brigand_marksman"
+       ],
+       "champ": 0,
+       "faction": "brigands",
+       "days": 60,
+       "skulls": 0,
+       "road": true,
+       "clean": null
+      }
+     ]
+    },
+    {
+     "place": "Remnants",
+     "tier": "fortress",
+     "id": "jb-watch-depot",
+     "title": "Hold the fuel depot until dawn",
+     "skulls": 3,
+     "pay": 189,
+     "kind": "night-watch",
+     "state": "read",
+     "clean": 37,
+     "stars": null,
+     "party": null,
+     "fights": [
+      {
+       "what": "leg0",
+       "p": 1,
+       "n": 8,
+       "band": 8,
+       "kinds": [
+        "brigand_leader",
+        "brigand_marauder",
+        "brigand_marksman"
+       ],
+       "champ": 0,
+       "faction": "brigands",
+       "days": 100,
+       "skulls": 3,
+       "road": false,
+       "clean": 46,
+       "runs": 96,
+       "won": 66
+      },
+      {
+       "what": "leg1",
+       "p": 1,
+       "n": 8,
+       "band": 8,
+       "kinds": [
+        "brigand_leader",
+        "brigand_marauder",
+        "brigand_raider"
+       ],
+       "champ": 0,
+       "faction": "brigands",
+       "days": 100,
+       "skulls": 3,
+       "road": false,
+       "clean": 83,
+       "runs": 96,
+       "won": 93
+      },
+      {
+       "what": "road",
+       "p": 0.05554088456675488,
+       "n": 10,
+       "band": 10,
+       "kinds": [
+        "brigand_leader",
+        "brigand_marauder",
+        "brigand_raider",
+        "brigand_thug"
+       ],
+       "champ": 0,
+       "faction": "brigands",
+       "days": 60,
+       "skulls": 0,
+       "road": true,
+       "clean": 66,
+       "runs": 8,
+       "won": 7
+      }
+     ]
+    },
+    {
+     "place": "Remnants",
+     "tier": "fortress",
+     "id": "jb-root-stash",
+     "title": "Root out the Cartel's stash houses",
+     "skulls": 1,
+     "pay": 62,
+     "kind": "root-out",
+     "state": "reading",
+     "clean": null,
+     "stars": null,
+     "party": null,
+     "fights": [
+      {
+       "what": "leg0",
+       "p": 1,
+       "n": 6,
+       "band": 6,
+       "kinds": [
+        "brigand_leader",
+        "brigand_marauder",
+        "brigand_raider"
+       ],
+       "champ": 0,
+       "faction": "brigands",
+       "days": 100,
+       "skulls": 1,
+       "road": false,
+       "clean": null
+      },
+      {
+       "what": "leg1",
+       "p": 1,
+       "n": 6,
+       "band": 4,
+       "kinds": [
+        "goblin_wolfrider",
+        "kids_horn",
+        "goblin_skirmisher"
+       ],
+       "champ": 0,
+       "faction": "kids",
+       "days": 100,
+       "skulls": 1,
+       "road": false,
+       "clean": null
+      },
+      {
+       "what": "road",
+       "p": 0.023219304995482526,
+       "n": 10,
+       "band": 10,
+       "kinds": [
+        "brigand_leader",
+        "brigand_raider",
+        "brigand_marksman",
+        "brigand_thug"
+       ],
+       "champ": 0,
+       "faction": "brigands",
+       "days": 60,
+       "skulls": 0,
+       "road": true,
+       "clean": null
+      }
+     ]
+    },
+    {
+     "place": "Remnants",
+     "tier": "fortress",
+     "id": "jb-carry-insulin",
+     "title": "Carry the cold box to the camp",
+     "skulls": 1,
+     "pay": 11,
+     "kind": "carry",
+     "state": "reading",
+     "clean": null,
+     "stars": null,
+     "party": null,
+     "fights": [
+      {
+       "what": "thief",
+       "p": 0.2,
+       "n": 8,
+       "band": 8,
+       "kinds": [
+        "brigand_leader",
+        "brigand_marksman",
+        "brigand_marauder",
+        "brigand_raider"
+       ],
+       "champ": 0,
+       "faction": "brigands",
+       "days": 100,
+       "skulls": 1,
+       "road": false,
+       "clean": null
+      },
+      {
+       "what": "road",
+       "p": 0.024216518471574244,
+       "n": 11,
+       "band": 11,
+       "kinds": [
+        "brigand_leader",
+        "brigand_marksman",
+        "brigand_raider",
+        "brigand_marauder"
+       ],
+       "champ": 0,
+       "faction": "brigands",
+       "days": 60,
+       "skulls": 0,
+       "road": true,
+       "clean": null
+      }
+     ]
+    },
+    {
+     "place": "Trades",
+     "tier": "camp",
+     "id": "qd-aa09",
+     "title": "Bring the freezer from the fossil beds",
+     "skulls": 1,
+     "pay": 27,
+     "kind": "find-place",
+     "state": "reading",
+     "clean": null,
+     "stars": null,
+     "party": null,
+     "fights": [
+      {
+       "what": "ambush",
+       "p": 0.2,
+       "n": 9,
+       "band": 9,
+       "kinds": [
+        "brigand_leader",
+        "brigand_marauder",
+        "brigand_marksman",
+        "brigand_raider",
+        "brigand_thug"
+       ],
+       "champ": 0,
+       "faction": "brigands",
+       "days": 100,
+       "skulls": 1,
+       "road": false,
+       "clean": null
+      },
+      {
+       "what": "road",
+       "p": 0.049142471535590704,
+       "n": 13,
+       "band": 13,
+       "kinds": [
+        "brigand_leader",
+        "brigand_marauder",
+        "brigand_raider",
+        "brigand_marksman"
+       ],
+       "champ": 0,
+       "faction": "brigands",
+       "days": 60,
+       "skulls": 0,
+       "road": true,
+       "clean": null
+      }
+     ]
+    },
+    {
+     "place": "Trades",
+     "tier": "camp",
+     "id": "jb-get-die",
+     "title": "Get the press die out of the old can plant",
+     "skulls": 1,
+     "pay": 35,
+     "kind": "obtain",
+     "state": "reading",
+     "clean": null,
+     "stars": null,
+     "party": null,
+     "fights": [
+      {
+       "what": "leg0",
+       "p": 0.5,
+       "n": 9,
+       "band": 9,
+       "kinds": [
+        "brigand_leader",
+        "brigand_raider",
+        "brigand_marksman",
+        "brigand_thug",
+        "brigand_marauder"
+       ],
+       "champ": 0,
+       "faction": "brigands",
+       "days": 100,
+       "skulls": 1,
+       "road": false,
+       "clean": null
+      },
+      {
+       "what": "road",
+       "p": 0.014198398213927765,
+       "n": 11,
+       "band": 11,
+       "kinds": [
+        "brigand_leader",
+        "brigand_raider",
+        "brigand_marauder",
+        "brigand_marksman",
+        "brigand_thug"
+       ],
+       "champ": 0,
+       "faction": "brigands",
+       "days": 60,
+       "skulls": 0,
+       "road": true,
+       "clean": null
+      }
+     ]
+    },
+    {
+     "place": "Volunteers",
+     "tier": "camp",
+     "id": "qd-ar06",
+     "title": "Bring medicine down from the lodge",
+     "skulls": 2,
+     "pay": 63,
+     "kind": "find-place",
+     "state": "read",
+     "clean": 78,
+     "stars": null,
+     "party": null,
+     "fights": [
+      {
+       "what": "ambush",
+       "p": 0.2,
+       "n": 13,
+       "band": 13,
+       "kinds": [
+        "brigand_leader",
+        "brigand_raider",
+        "brigand_marksman",
+        "brigand_marauder"
+       ],
+       "champ": 0,
+       "faction": "brigands",
+       "days": 100,
+       "skulls": 2,
+       "road": false,
+       "clean": 35,
+       "runs": 8,
+       "won": 7
+      },
+      {
+       "what": "road",
+       "p": 0.12946168574700045,
+       "n": 13,
+       "band": 13,
+       "kinds": [
+        "brigand_leader",
+        "brigand_marauder",
+        "brigand_thug",
+        "brigand_raider",
+        "brigand_marksman"
+       ],
+       "champ": 0,
+       "faction": "brigands",
+       "days": 60,
+       "skulls": 0,
+       "road": true,
+       "clean": 19,
+       "runs": 8,
+       "won": 3
+      }
+     ]
+    },
+    {
+     "place": "Volunteers",
+     "tier": "camp",
+     "id": "jb-restore-school",
+     "title": "Make the old school safe again",
+     "skulls": 1,
+     "pay": 50,
+     "kind": "restore",
+     "state": "reading",
+     "clean": null,
+     "stars": null,
+     "party": null,
+     "fights": [
+      {
+       "what": "leg0",
+       "p": 1,
+       "n": 9,
+       "band": 9,
+       "kinds": [
+        "brigand_leader",
+        "brigand_thug",
+        "brigand_raider",
+        "brigand_marksman",
+        "brigand_marauder"
+       ],
+       "champ": 0,
+       "faction": "brigands",
+       "days": 100,
+       "skulls": 1,
+       "road": false,
+       "clean": null
+      },
+      {
+       "what": "road",
+       "p": 0.01922024948468759,
+       "n": 10,
+       "band": 10,
+       "kinds": [
+        "brigand_leader",
+        "brigand_raider",
+        "brigand_marauder",
+        "brigand_marksman",
+        "brigand_thug"
+       ],
+       "champ": 0,
+       "faction": "brigands",
+       "days": 60,
+       "skulls": 0,
+       "road": true,
+       "clean": 85,
+       "runs": 8,
+       "won": 8
+      }
+     ]
+    }
+   ],
+   "sweat": null
+  }
+ ],
+ "errs": []
+}
