@@ -2047,6 +2047,21 @@
     "file": "records/target/bb/home_base.json",
     "path": "**.cost.tape",
     "why": "rolls of tape (HOME BASE's builds cost tape, and one AA each: the lot build's typed copy below)"
+   },
+   {
+    "file": "records/target/bb/home_worth.json",
+    "path": "**.cost.tape",
+    "why": "rolls of tape an earned build at his place costs (ECONOMY FIVE 11/28, rule 497), the same unit as home_base.json's"
+   },
+   {
+    "file": "records/target/bb/home_worth.json",
+    "path": "**.batteries",
+    "why": "what an earned solar panel gives a day, the same as home_base.json builds.solar (the table holds that one); this file only proposes it for HOME BASE 6"
+   },
+   {
+    "file": "records/target/bb/home_worth.json",
+    "path": "prices.value.*",
+    "why": "the units the tool prices in: six rounds to a battery and a battery itself, the one table's own (stall_prices.json goods.rounds, the floor), named here only as where to read them"
    }
   ]
  },
@@ -2503,6 +2518,13 @@
    "board_people.rows[id=jb-caravan-insulin].pay": 80,
    "board_people.rows[id=jb-caravan-cells].pay": 80,
    "board_people.rows[id=jb-caravan-diesel].pay": 168,
+   "board_people.rows[id=jb-road-scrap].pay": 60,
+   "board_people.rows[id=jb-road-clinic].pay": 112,
+   "board_people.rows[id=jb-road-freeway].pay": 164,
+   "board_people.rows[id=jb-line-volunteers].pay": 23,
+   "board_people.rows[id=jb-line-church].pay": 33,
+   "board_people.rows[id=jb-line-network].pay": 42,
+   "board_people.rows[id=jb-hunt-coyotes].pay": 40,
    "board_people.rows[id=jb-watch-clinic].pay": 85,
    "board_people.rows[id=jb-watch-tunnel].pay": 137,
    "board_people.rows[id=jb-watch-depot].pay": 189,
@@ -2572,12 +2594,19 @@
    "pays.jb-hold-market.pay": 121,
    "pays.jb-hold-pumps.pay": 43,
    "pays.jb-hold-substation.pay": 251,
+   "pays.jb-hunt-coyotes.pay": 40,
+   "pays.jb-line-church.pay": 33,
+   "pays.jb-line-network.pay": 42,
+   "pays.jb-line-volunteers.pay": 23,
    "pays.jb-restore-chapel.pay": 84,
    "pays.jb-restore-pumps.pay": 119,
    "pays.jb-restore-school.pay": 50,
    "pays.jb-ring-gardens.pay": 84,
    "pays.jb-ring-solar.pay": 240,
    "pays.jb-ring-trucks.pay": 162,
+   "pays.jb-road-clinic.pay": 112,
+   "pays.jb-road-freeway.pay": 164,
+   "pays.jb-road-scrap.pay": 60,
    "pays.jb-root-pures.pay": 114,
    "pays.jb-root-skims.pay": 166,
    "pays.jb-root-stash.pay": 62,
@@ -2879,7 +2908,7 @@
   }
  },
  "count": {
-  "rows": 711,
+  "rows": 725,
   "files": 19,
   "copies": 167,
   "prose": 17

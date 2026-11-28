@@ -3,8 +3,42 @@
 # the VAMILY front page (rules 459, 441, 454(a)), then continue from the newest block below.
 # ECONOMY THREE (rule 462, 11/20) carries this file on: same job, same table; its blocks are named ECONOMY THREE.
 # ECONOMY FOUR (11/27, from ECONOMY THREE's HANDOFF READY) carries it on: same job, same table; its blocks are named ECONOMY FOUR.
+# ECONOMY FIVE (11/28, from ECONOMY FOUR's HANDOFF READY) carries it on: same job, same table; its blocks are named ECONOMY FIVE.
 
-ECONOMY FOUR (session_01GKDyutzGsUBG4o5BXk1Y2V): 11/28 LATEST -- HANDOFF READY, no build this turn (the context is spent). The
+ECONOMY FIVE (session_01GKDyuuWojvFFqX8bcz4jmy): 11/28 LATEST -- the routine's three jobs: two BUILT, NOT YET SEEN, one DATA, NOT WIRED.
+1. BUILD 11/28r - THE PAY FOLLOWS THE MEN (rule 491(b) 'paid to match', 493(a); job 4 of ECONOMY FOUR's list). Record
+   records/BOHEMIA_ECONOMY_FIVE_THE_PAY_FOLLOWS_THE_MEN_11_28_26.md; VOTE card economy5-the-pay-follows-the-men-11-28. FINDING: Battle
+   Brothers never grows a contract's pay with the roster (bb_all/0827 L116-139: type, random, skulls, renown, economy, negotiation); ours
+   keeps renown and pays the men: engine/bohemia_job_pay.js sized() (a killing job's fight part x the men the map's partyMath deals over
+   the skulls' base, never under 1, cap 3.25) and offer() (THE ONE SUM: the map's loopJobPay and the town's payShown both call it now,
+   rule 495(b); bohemia_job_pay.js loads early in CITY_WORLD). job_pay.json size (exp 1). The card says 'PAID FOR ALL 13 OF THEM' and the
+   take carries the number (the Church's chapel 126 -> 248 for twelve of level 7). tools/bohemia_economy_job_pay.js --strong (the purse with
+   the company growing: day 50 x1.39 the base, x1.81 the old rule); dealt(skulls, strength) exported. Gate THE PAY FOLLOWS THE MEN (data
+   6/0; demo upright 3/0; alpha sideways 3/0). A JOB PAYS FOR THE TIME AND THE RISK: two source checks re-aimed to the one-place code.
+2. BUILD 11/28y - THE PRIZES ARE WORTH THE BLOOD (rule 493(c); job 2). Record records/BOHEMIA_ECONOMY_FIVE_THE_PRIZES_WORTH_11_28_26.md;
+   VOTE card economy5-the-prizes-worth-11-28. records/target/bb/prize_worth.json (the wiki's 50 named worths, bb_all/1403; twins; floor_x
+   1.25; scope champions; the hoard's yardstick) + tools/bohemia_economy_prize_worth.js (--table / write / --check). A champion's named
+   piece at its Battle Brothers twin (bow 1,050 -> 460); a boss's own piece keeps ARMORY 3's x3 (Last Hammer 690, the dearest weapon); every
+   lair's hoard through the one table (band a_hoard; where-rows owned by BOSSES and BESTIARY) at the median three-skull job five killers are
+   offered at the top of CLOUT (822) and up the ladder: 830 to 1,070 (was 300 to 540). The real fight: THE HARD PLACES H1 '+830 BATTERIES'.
+   The three worn pieces at the one worn share 55% (THE NEW GUNS PRICED G4 was red on main). Gate THE PRIZES ARE WORTH THE BLOOD 7/0.
+3. DATA, NOT WIRED - HIS PLACE, EARNED, PRICED (rule 497; with HOME BASE 6, who owns the locks). Record
+   records/BOHEMIA_ECONOMY_FIVE_HIS_PLACE_EARNED_11_28_26.md. records/target/bb/home_worth.json: the four basics (his list), seven earned
+   (pump by THE CISTERN, solar by two panels, forge by an anvil and a smith, stall by a trader, yard by a veteran, lookout by a patrol, roof
+   by four sheets), each with its face's line (draft), its cost and give; tools/bohemia_economy_home_worth.js. MEASURED: every build pays
+   back in half a day to 2.5 days (a worked garden half a day: TUNING's, routed); the live forge LOSES one every press (2 tape for 6 rounds),
+   the earned forge makes one (1 tape, 12 rounds). Gate HIS PLACE, EARNED, PRICED 6/0, H7 0 of 7 wired (HOME BASE 6's). No VOTE card.
+- THE ONE TABLE: green, 725 numbers in 19 files. It went red twice this round from other lanes' ships (JOBS 2's caravan, road, line and
+  coyote jobs never seeded; BESTIARY 4's champion pocket; ARMORY 3's bow): seed after every lane's ship that adds a job.
+- RED NOT MINE (clean main): THE PATCH LAYERS R5 pasted copies 42 > 41 (hz/rngOf/hash in the insides' files, PLUMBER 9's list).
+- NEXT FOR ECONOMY: (a) when HOME BASE 6 wires 497, hold the live builds to home_worth.json (H7 to 7 of 7, then make H7 a check);
+  (b) the job_at_the_top worked sum in the one table ignores the size raise (a two-skull job for 13 men; the most one job pays), and
+  job_pushed_twice is a dead mechanic (rule 466(c)): bring the sums to the truth; (c) THE PATCH LAYERS R5 is PLUMBER 9's, not ours.
+- NEVER a tool that waits for a tap (461(c)); gates in the foreground with a timeout.
+[bb Battle Brothers pays a contract by type, skulls and renown, never the roster; its named weapons are 1,400 to 5,000 crowns; its locations never follow the roster.]
+[analog horror: the padre reads the number off like a receipt; the hoard is counted out loud on the fall card.]
+
+ECONOMY FOUR (session_01GKDyutzGsUBG4o5BXk1Y2V): 11/28 -- HANDOFF READY, no build this turn (the context is spent). The
 routine of 11/28 ('ECONOMY FOUR: job 4 and next') sets the next ECONOMY session's order:
   1. JOB 4, JOB PAY BY COMPANY STRENGTH (rule 491(b) 'paid to match', 493(a)), with JOBS 2: the plan is in the block below (measure
      with tools/bohemia_economy_job_pay.js --purse and tools/bohemia_world_most_jobs_fit.js --kit 1 first; the pay grows with the

@@ -8702,6 +8702,12 @@ GATES = [
      "most; W2 a boss's own piece over a champion's; W3 every lair's hoard over the median hard job five killers are offered, rising, in "
      "its band; W4 the pockets and the hoards in the one table, the table whole; W5 the files are the tool's; W6 sourced; P1 planted. "
      "green at registration, 7/0", False),
+    ('HIS PLACE, EARNED, PRICED', ['node', 'gates/his_place_earned_worth_gate.js'],
+     "ECONOMY FIVE 11/28, rule 497 ('I definitely don't want... all buildings unlocked at the very start'): ECONOMY's half, "
+     "records/target/bb/home_worth.json and tools/bohemia_economy_home_worth.js (records/BOHEMIA_ECONOMY_FIVE_HIS_PLACE_EARNED_11_28_26.md): "
+     "H1 the four basics are 497(a)'s, every other build earned by a boss, a material, a person or a job kind with its line; H2 the "
+     "one table's prices; H3 an earned build over its basic kin; H4 no press loses value (the live forge does); H5 payback inside a "
+     "week; H6 a boss on the ladder; H7 how many HOME BASE 6 has wired (reported). green at registration, 6/0", False),
     ('THE PAY FOLLOWS THE MEN (demo)', ['node', 'gates/the_pay_follows_the_men_gate.js', 'demo', 'phone_portrait'],
      "ECONOMY FIVE gate: THE REAL PAGE (demo | alpha [phone_portrait | phone_landscape]): P1 twelve men of level seven are paid more than "
      "three for the same killing job on the phone's board, the engine's number, a walk the same; P2 the town's board by real taps says "

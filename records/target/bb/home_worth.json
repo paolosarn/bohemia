@@ -1,0 +1,135 @@
+{
+ "_about": "ECONOMY FIVE 11/28 (VAMILY rule 497: 'I definitely don't want... all buildings unlocked at the very start of the game'; the routine: what his place's earned buildings cost and give, all in data, with HOME BASE 6). ECONOMY's half of rule 497: for every build at his place, whether it is a BASIC one a crew puts up on bare ground (497(a)) or EARNED (497(b): a boss beaten, a material found, a person who joins, a job kind done), what earns it, what it costs, and what it gives a day, priced in the one table's units (records/target/bb/stall_prices.json goods: food 2, tape 1, six rounds 1; a battery 1). HOME BASE 6 owns the locks and the BUILD list (rule 497 (c)(e)) and reads this file; BOSSES name each boss's building. tools/bohemia_economy_home_worth.js prints it against what the live builds (records/target/bb/home_base.json, engine/bohemia_lotbuild.js) cost and give today. Words draft:true (WORDS'); every number TUNING's to move.",
+ "draft": true,
+ "prices": {
+  "value": {
+   "food": "stall_prices.json goods.food.buy",
+   "tape": "stall_prices.json goods.tape.buy",
+   "rounds_per_battery": 6,
+   "battery": 1
+  },
+  "why": "the one table's own prices, read by the tool, never typed: a unit of food (a man's night) 2, a roll of tape 1, six rounds 1, a battery 1"
+ },
+ "basic": {
+  "value": [
+   "garden",
+   "wall",
+   "tank",
+   "shed"
+  ],
+  "why": "rule 497(a), his list: 'a garden, a wall, a water tank, a shed': what a crew can put up on bare ground with what it carries. Their costs and gives stay HOME BASE's (home_base.json builds)"
+ },
+ "earned": {
+  "value": {
+   "pump": {
+    "by": "boss",
+    "from": "THE CISTERN",
+    "kin": "tank",
+    "gives": {
+     "food": 2
+    },
+    "worked": {
+     "food": 1
+    },
+    "cost": {
+     "tape": 3
+    },
+    "say": "Beat the man at the cistern and the pump is ours.",
+    "why": "his own example sentence (497(c)); a pump lifts what a tank only catches, so it gives twice the tank"
+   },
+   "solar": {
+    "by": "material",
+    "needs": {
+     "panels": 2
+    },
+    "kin": null,
+    "gives": {
+     "batteries": 1
+    },
+    "worked": {
+     "batteries": 1
+    },
+    "cost": {
+     "tape": 4
+    },
+    "say": "Bring me two panels that still take the sun and I will wire them.",
+    "why": "497(b): no solar array before he has found panels; the panel is what makes it, the tape only mounts it"
+   },
+   "forge": {
+    "by": "material",
+    "needs": {
+     "anvil": 1
+    },
+    "and": {
+     "person": "smith"
+    },
+    "kin": null,
+    "takes": {
+     "tape": 1
+    },
+    "makes": {
+     "rounds": 12
+    },
+    "cost": {
+     "tape": 4
+    },
+    "say": "An anvil and somebody who knows it, and we make our own rounds.",
+    "why": "497(b): no forge before an anvil and a smith. MEASURED: the live forge takes 2 tape (2) for 6 rounds (1), so every press loses one; earned, it makes 12 rounds (2) of 1 tape (1): rounds at half the stall's price, the reward for the anvil, still a roll of tape a press (rule 478: rounds stay scarce); it is paid by the press, not the day, so it has no daily kin (a basic shed mends, it does not make)"
+   },
+   "stall": {
+    "by": "person",
+    "from": "trader",
+    "kin": null,
+    "gives": null,
+    "worked": {
+     "food": 1
+    },
+    "cost": {
+     "tape": 2
+    },
+    "say": "Let me set up a table out front. People come where there is trade.",
+    "why": "497(b): a trader who joins opens the stall's trade (Battle Brothers' retinue: a follower joins when the company meets his condition)"
+   },
+   "yard": {
+    "by": "person",
+    "from": "veteran",
+    "kin": null,
+    "cost": {
+     "tape": 3
+    },
+    "say": "Give me a yard and a week and they will fight like they mean it.",
+    "why": "497(b): a veteran who joins opens the training yard; it gives experience, not goods (home_base.json places.yard: +35% for three fights, an AA a level)"
+   },
+   "lookout": {
+    "by": "job",
+    "from": "patrol",
+    "kin": null,
+    "cost": {
+     "tape": 2
+    },
+    "say": "You walked the posts. Put one here and we see them coming.",
+    "why": "497(b): a job kind done opens its trade: a patrol done opens the lookout"
+   },
+   "roof": {
+    "by": "material",
+    "needs": {
+     "sheet_metal": 4
+    },
+    "kin": null,
+    "cost": {
+     "tape": 4
+    },
+    "say": "Four sheets of roofing and a family can sleep dry here.",
+    "why": "a roof is the one build that brings a mouth to feed (a family eats a man's night, nightly_bill.json): it waits on the sheets that make it, never on the start"
+   }
+  },
+  "why": "OURS (draft), rule 497(b) realism first: each earned build waits on the thing that would really make it possible. Valheim: a piece opens when you bring home its material, a boss's trophy opens the next tier; Battle Brothers: a retinue follower joins when the company meets his condition (reference/library/grok/wiki/PAGES_ALL.tar.gz bb_all, the retinue pages; rule 'VALHEIM = the world's shape and progression'). An earned build gives at least its basic kin a day (its reward), and none loses value a day"
+ },
+ "payback": {
+  "value": {
+   "basic_days_max": 7,
+   "earned_days_max": 7
+  },
+  "why": "OURS: a build pays for itself (its cost in the one table's units over its worked give a day) inside a week, Stardew's crop rhythm (rule 343: the place changes because of him); MEASURED, the live builds pay back in 1 to 4 days: TUNING's call whether that is too fast (routed)"
+ }
+}

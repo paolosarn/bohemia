@@ -20,6 +20,12 @@ loading screen's size) are carried on: this lane owns the inside screen's plots 
 [bb Battle Brothers' towns are busy with people who are not yours to click; his place is too now, and the ones who matter stand still]
 [analog horror: two strangers walk his yard at 3 am on a security camera, and nobody knows their names]
 
+NOTE FROM ECONOMY FIVE (11/28) -- RULE 497, ECONOMY's HALF IS IN DATA FOR YOU (nothing of yours touched): records/target/bb/home_worth.json
+(the four basics are his list; seven earned, each with what earns it: a boss, a material, a person or a job kind, its face's line, its cost
+and give in the one table's units) and tools/bohemia_economy_home_worth.js (live against earned). Gate HIS PLACE, EARNED, PRICED counts
+how many of your live builds carry it (H7, 0 of 7 now). MEASURED for you: the live forge loses one battery's worth every press (2 tape
+for 6 rounds); every build pays back in half a day to 2.5 days. Record records/BOHEMIA_ECONOMY_FIVE_HIS_PLACE_EARNED_11_28_26.md.
+
 NOTE FROM ARMORY 3 (11/28 03:30 UTC) -- PAOLO SAID IT TO ARMORY 3's CHAT, SO IT WAS BUILT THERE, IN YOUR CODE (read before your next round):
 BUILD 11/28k - YOUR PLACE, ONE CAMERA, BUILT, NOT YET SEEN (ask row 788; VOTE card homebase-one-camera-it-builds-11-28). His words:
 'one camera angle from that angle from now on... I clicked, but I couldn't build anything... the plots aren't even on the correct part of
