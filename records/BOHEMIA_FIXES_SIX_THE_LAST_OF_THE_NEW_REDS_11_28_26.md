@@ -30,3 +30,14 @@ in the foreground with a timeout, never in the background, nothing outside the r
 BUILD 11/28x - HIS MEN ON TIME. On his own NEW GAME, nothing new: it starts in a town as before, and his people stream in behind it.
 A game that begins on the map with no town (the checkers' valley, or a start where no town comes up) now has his crew drawn as
 themselves within seconds, not his stand-in figure for 45. TAB: RUN on the alpha link, and the demo link.
+
+## 4. RUN's last, and PEOPLE's three
+
+| gate | owner | verdict | the cause, and where it lives | after |
+|---|---|---|---|---|
+| ANY SIDE OF A TOWN IS ITS DOOR | RUN | LOAD | 220 s alone | 18/0 alone |
+| NO CLUMPING, WALKING COMPANION, A NAME | PEOPLE (archived) | DEAD SURFACE, RETIRED | all three open the alpha and read the walked street's crowd (MODE 'human'); since FIXES 3's __THE_ALPHA_OPENS_ON_THE_MAP__ (11/21, rule 38(b): 'tile-to-tile through the city is dead, immediately') the alpha opens on the map, so render() draws the map: 0 bodies at every hour, no companion drawn, the bubble read the map's own labels (CHURCH, I-15, US 95). His ruling the first one answered, NOBODY STANDS ON ANYBODY, is held on the map by THE LIVING MAP (A, 22/0) and in the fight by NOBODY ON ANYBODY, THE WATER RUNS ON (FILED 594); the names by THE NAMES MIX and THE NAMES WIRED IN | to graveyard/people_walk_gates_retired_11_28_26/ with graveyard/POSTMORTEM_PEOPLE_WALK_GATES_RETIRED_11_28_26.txt (one line each, the ruling and where what lives is held); rows out of the table (1,275 gates, valid). Not re-aimed at the bench's walk (the driver's walk: true): FIXES 3 kept that switch for what still lives on the walk (the walk director, the pad's hold, the stride), and a street crowd nobody can reach is not that |
+
+PEOPLE's other nineteen: the eleven quick ones green alone (WEIGHTS SHAPE, WHO LIVES WHERE 27/0, THE PLAGUE 107/0, HEIRS BACKGROUNDS
+105/0, THE NAMES MIX 38/0, THE NAMES WIRED IN 66/0, ASK THE CROWD 46/0, GOOD BROS 43/0, THE KEEPERS SPEAK 53/0, THE KEEPERS 26/0, THE
+LONG INJURY 57/0); the eight slow ones not run (CAMP FOUR counted PEOPLE 3, and the three are these).

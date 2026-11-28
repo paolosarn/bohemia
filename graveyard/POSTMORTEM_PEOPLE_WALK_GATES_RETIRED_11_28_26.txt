@@ -1,0 +1,25 @@
+POST-MORTEM: THREE OF PEOPLE'S GATES RETIRED (FIXES 6, 11/28/26, the last of CAMP FOUR's 95 new reds; VAMILY rules 495, 13, 441).
+Each was red on main alone (main a33382961) and guarded the walked street, which a later ruling killed outright. Their files are in
+graveyard/people_walk_gates_retired_11_28_26/, their rows are out of gates/bohemia_gates.py. The PEOPLE lane is archived (no live
+owner); PLUMBER 8's retirement of 11/10 (POSTMORTEM_OLD_GATES_RETIRED_11_10_26.txt) is the precedent.
+
+WHY RED NOW AND GREEN ON 11/10: all three open the alpha and read the walked street's crowd (MODE 'human', the people pass of the
+close scale). Until FIXES 3's __THE_ALPHA_OPENS_ON_THE_MAP__ (11/21, rule 38(b); records/BOHEMIA_FIXES_THREE_THE_ALPHA_OPENS_ON_THE_
+MAP_11_21_26.md) the alpha still opened over the dead walk; since then it opens on the map, as the demo does, so their render()
+draws the map and the street's crowd is never drawn: 0 bodies at every hour, no companion drawn, no bubble but the map's own labels.
+The walk is not a surface he can reach any more (the alpha opens, reloads and zooms onto the map).
+
+One line each: NAME (its file): the ruling that killed what it guarded, and where what still lives is held now.
+
+NO CLUMPING (gates/no_clumping_gate.js): the walked street's crowd spacing and its hour-by-hour count: the exploration walk and
+  tile-to-tile city movement are dead (Paolo 9/28, rule 38(b): 'TILE-TO-TILE THROUGH THE CITY IS DEAD, immediately'); the city is
+  crossed on the map. HIS RULING IT ANSWERED STILL LIVES: NOBODY STANDS ON ANYBODY (first votes 9/21-22) is held on the map by THE
+  LIVING MAP (A: 72 hours, 0 ending with two on one cell; 22/0 on a33382961) and in the fight by NOBODY ON ANYBODY, THE WATER RUNS
+  ON (its file leg, FILED ask row 594). The name bank it also read is held by THE NAMES MIX (38/0) and THE NAMES WIRED IN (66/0).
+WALKING COMPANION (gates/walking_companion_gate.js): somebody on his walked block who joins him on foot (Paolo 9/7 'shuffle mode'):
+  the exploration walk is dead (9/28, rule 38(b)); who walks with him now is the company on the map (the crew, rules 236, 263) and
+  the camp and the hall's hires (HIRES, RETINUE), never a stranger off the pavement.
+A NAME (gates/a_name_gate.js): a stranger on the walked street who wants something says their name in their bubble, the gold tag
+  over their head: the walked street's bubbles and tags died with the walk (9/28, rule 38(b)); text now comes from a mouth with a
+  portrait (rule 20 9/20, A QUEST IS PEOPLE, PLACES AND THINGS): the road's event cards, the keepers' lines (THE KEEPERS SPEAK,
+  53/0) and the town's people, each with a face and a name.
