@@ -10,7 +10,7 @@
 //   STRONG TWELVE  JOBS 2's strong company: twelve at level 8 in the city shelf, day 90
 // It reads: the count the map sends, the day the party is dressed for (its phase), the band's armour and kinds, a champion in it,
 // his win in 100, his men struck down a fight. Nothing in the game reads this file.
-//   node tools/bohemia_bestiary_four_five_killers.js [--n 16] [--who killers|twelve|both] [--json out.json]
+//   node tools/bohemia_bestiary_four_five_killers.js [--n 16] [--who killers|twelve|both|weak,middling,killers] [--factions a,b] [--json out.json]
 'use strict';
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..');
@@ -69,8 +69,13 @@ function grown(men) {
 async function main() {
   const ctx = await G.engine(true, null), F = ctx.FIGHT, DB = ctx.DB;
   const companies = [];
-  if (WHO !== 'twelve') companies.push({ id: 'killers', name: 'FIVE KILLERS: 5 men, level 11, the city shelf, day 90', men: grown(G.companyOf(5, 'late').map(m => Object.assign({}, m, { level: 11 }))), day: 90 });
-  if (WHO !== 'killers') companies.push({ id: 'twelve', name: 'STRONG TWELVE: 12 men, level 8, the city shelf, day 90', men: grown(G.companyOf(12, 'late').map(m => Object.assign({}, m, { level: 8 }))), day: 90 });
+  /* --who: killers, twelve, both (the two), or a list (weak,middling,killers): the weak and middling companies are JOBS 2's (11/27y), grown */
+  const ALL = {
+    weak: () => ({ id: 'weak', name: 'WEAK: 3 men, level 2, their own kit, day 10', men: grown(G.companyOf(3, 'early').map(m => Object.assign({}, m, { level: 2 }))), day: 10 }),
+    middling: () => ({ id: 'middling', name: 'MIDDLING: 9 men, level 5, the town shelf (mail), day 50', men: grown(G.companyOf(9, 'middle').map(m => Object.assign({}, m, { level: 5 }))), day: 50 }),
+    killers: () => ({ id: 'killers', name: 'FIVE KILLERS: 5 men, level 11, the city shelf, day 90', men: grown(G.companyOf(5, 'late').map(m => Object.assign({}, m, { level: 11 }))), day: 90 }),
+    twelve: () => ({ id: 'twelve', name: 'STRONG TWELVE: 12 men, level 8, the city shelf, day 90', men: grown(G.companyOf(12, 'late').map(m => Object.assign({}, m, { level: 8 }))), day: 90 }) };
+  (WHO === 'both' ? ['killers', 'twelve'] : WHO.split(',')).forEach(w => { if (ALL[w]) companies.push(ALL[w]()); });
   const rows = [];
   for (const C of companies) {
     const cs = strengthOf(C.men);

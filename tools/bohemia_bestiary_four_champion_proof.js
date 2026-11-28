@@ -14,7 +14,7 @@ const K = require(path.join(ROOT, 'tools/bohemia_bestiary_four_five_killers.js')
 fs.mkdirSync(OUT, { recursive: true });
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 async function until(p, fn, arg, ms) { const t0 = Date.now(); while (Date.now() - t0 < ms) { try { if (await p.evaluate(fn, arg)) return true; } catch (e) {} await sleep(150); } return false; }
-const FAC = process.argv[2] || 'house', NAMES = ['YOU', 'DESI', 'RAMON', 'CHUY', 'LALO'];
+const FAC = process.argv[2] || 'house', TAG = FAC === 'house' ? 'champion' : 'champion_' + FAC, NAMES = ['YOU', 'DESI', 'RAMON', 'CHUY', 'LALO'];
 (async () => {
   const men = K.grown(G.companyOf(5, 'late').map(m => Object.assign({}, m, { level: 11 }))).map((m, i) => Object.assign({}, m, { name: NAMES[i], main: i === 0 }));
   const cs = K.strengthOf(men), P = K.jobParty(cs, 3, 90);
@@ -45,16 +45,16 @@ const FAC = process.argv[2] || 'house', NAMES = ['YOU', 'DESI', 'RAMON', 'CHUY',
     /* the ground loads first ('LOADING THE GROUND'): wait for his skull to be drawn on the board, the camera on him */
     const t0 = Date.now(); while (Date.now() - t0 < 150000) { await aim(1.8); if (await p.evaluate(() => { const c = (FIGHT.S.champions || [])[0]; const u = c && FIGHT.byId(c.id); return !!(u && u._champ && performance.now() - u._champ.at < 500); })) break; await sleep(400); }
     for (const [k, wait, z] of [['start', 900, 1.8], ['close', 700, 2.6]]) { await aim(z); await sleep(wait);
-      const f = path.join(OUT, 'champion_' + k + '.jpg'); await p.screenshot({ path: f, type: 'jpeg', quality: 78 });
+      const f = path.join(OUT, TAG + '_' + k + '.jpg'); await p.screenshot({ path: f, type: 'jpeg', quality: 78 });
       proof.shots.push({ file: path.relative(ROOT, f), mark: await p.evaluate(() => { const c = (FIGHT.S.champions || [])[0]; const u = c && FIGHT.byId(c.id); return u && u._champ ? { x: Math.round(u._champ.x), y: Math.round(u._champ.y) } : null; }) }); }
     await until(p, () => FIGHT.S.over, null, 300000);
     proof.over = await p.evaluate(() => { const c = (FIGHT.S.champions || [])[0], u = c && FIGHT.byId(c.id); return { result: FIGHT.S.result, rounds: FIGHT.S.round, champion_dead: !!(u && u.dead), champion_fled: !!(u && u.fled) }; });
     const sp = await p.evaluate(() => { try { return spoilsOf(); } catch (e) { return null; } });
     if (sp) { const D = LOOT;   /* the spoils screen hands the loot file itself (slices/BOHEMIA_SPOILS_SCREEN.html S.L) */ try { proof.prize = S.found(sp, D, () => 0.999); } catch (e) { proof.prize_err = String(e.message || e); }
       proof.champion_body = (sp.bodies || []).filter(b => b.champion).map(b => ({ name: b.name, weapon: b.weapon && b.weapon.id, body: b.body && b.body.id, head: b.head && b.head.id, prize: b.prize, dead: b.dead })); }
-    await sleep(400); await p.screenshot({ path: path.join(OUT, 'champion_end.jpg'), type: 'jpeg', quality: 78 }); proof.shots.push({ file: 'records/bestiary_proof/champion_end.jpg' });
+    await sleep(400); await p.screenshot({ path: path.join(OUT, TAG + '_end.jpg'), type: 'jpeg', quality: 78 }); proof.shots.push({ file: 'records/bestiary_proof/' + TAG + '_end.jpg' });
     proof.errors = d.errs.slice(0, 10);
   } finally { await d.close(); }
-  fs.writeFileSync(path.join(OUT, 'champion_proof.json'), JSON.stringify(proof, null, 1));
+  fs.writeFileSync(path.join(OUT, TAG + '_proof.json'), JSON.stringify(proof, null, 1));
   console.log(JSON.stringify({ champion: proof.champion, plain: proof.same_kind_plain, same: proof.same_man_on_the_page, over: proof.over, body: proof.champion_body, prize: proof.prize && { items: proof.prize.items, batteries: proof.prize.counts && proof.prize.counts.batteries, champions: proof.prize.champions }, err: proof.prize_err, errors: proof.errors, shots: proof.shots }, null, 0).slice(0, 3000));
 })().catch(e => { console.error(e); process.exit(1); });

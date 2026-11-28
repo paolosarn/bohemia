@@ -1,0 +1,134 @@
+{
+ "at": "2026-11-28T19:46:22.257Z",
+ "faction": "hired",
+ "party": {
+  "count": 13,
+  "days": 100,
+  "difficulty": 1,
+  "over": 1.377,
+  "raw": 17.9,
+  "strength": 171,
+  "dressStr": 410
+ },
+ "strength": {
+  "strength": 171,
+  "counted": 5
+ },
+ "rolled_at_seed": 2,
+ "band": [
+  "hired_gun",
+  "hired_gun",
+  "hired_gun",
+  "hired_grenadier",
+  "hired_gun",
+  "hired_gun",
+  "hired_grenadier",
+  "hired_grenadier",
+  "hired_grenadier",
+  "hired_gun"
+ ],
+ "champion": {
+  "name": "TWO-TONE",
+  "title": "the hired guns' top gun",
+  "kind": "hired_grenadier",
+  "hp": 122,
+  "armour": [
+   230,
+   260
+  ],
+  "mskill": 86,
+  "rskill": 75,
+  "mdef": 25,
+  "prize": {
+   "batteries": 12
+  }
+ },
+ "same_kind_plain": {
+  "hp": 90,
+  "armour": [
+   4,
+   252
+  ],
+  "mskill": 75,
+  "rskill": 65,
+  "mdef": 20
+ },
+ "shots": [
+  {
+   "file": "records/bestiary_proof/champion_hired_start.jpg",
+   "mark": {
+    "x": 342,
+    "y": 328
+   }
+  },
+  {
+   "file": "records/bestiary_proof/champion_hired_close.jpg",
+   "mark": {
+    "x": 276,
+    "y": 234
+   }
+  },
+  {
+   "file": "records/bestiary_proof/champion_hired_end.jpg"
+  }
+ ],
+ "page": {
+  "champions": [
+   {
+    "id": "e8",
+    "kind": "hired_grenadier",
+    "name": "TWO-TONE",
+    "title": "the hired guns' top gun",
+    "rolled": true,
+    "prize": {
+     "batteries": 12
+    }
+   }
+  ],
+  "band": [
+   "hired_gun",
+   "hired_gun",
+   "hired_gun",
+   "hired_grenadier",
+   "hired_gun",
+   "hired_gun",
+   "hired_grenadier",
+   "hired_grenadier",
+   "hired_grenadier",
+   "hired_gun"
+  ]
+ },
+ "same_man_on_the_page": true,
+ "over": {
+  "result": "lost",
+  "rounds": 32,
+  "champion_dead": false,
+  "champion_fled": false
+ },
+ "prize": {
+  "items": [],
+  "counts": {
+   "batteries": 0,
+   "rounds": 4,
+   "tape": 0
+  },
+  "from": 7,
+  "faction": "hired",
+  "winTape": 0,
+  "wreckTape": 0
+ },
+ "champion_body": [
+  {
+   "name": "TWO-TONE",
+   "weapon": "handaxe",
+   "body": null,
+   "head": null,
+   "prize": {
+    "batteries": 12,
+    "title": "the hired guns' top gun"
+   },
+   "dead": false
+  }
+ ],
+ "errors": []
+}

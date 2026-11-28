@@ -14,7 +14,10 @@
    G6 THE CARD     the danger reader and the alpha's door carry the stars and the over (the card's band and the fight's band, one man)
    G7 MEASURED     banks/..._BEFORE/_AFTER: five killers won every job before; after, the hardest brigand job is never an easy win (under
                    60 in 100) and a one-star brigand job is still easy (80 or more)
-   node gates/the_enemy_grows_with_his_company_gate.js [--plant]   (--plant: three planted reds must each go red) */
+   G8 THE KIT      (11/28) a lightened kind wears the act's armour early and its wiki soldier's late; a row nobody lightened is unchanged
+   G9 EVERY GANG   (11/28) a thinned faction's band grows with the phase; measured: the weak company unchanged, five killers' and the middling
+                   company's three-star job of every gang not an easy win
+   node gates/the_enemy_grows_with_his_company_gate.js [--plant]   (--plant: five planted reds must each go red) */
 'use strict';
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..');
@@ -49,6 +52,8 @@ async function run(plant) {
   const ctx = await G.engine(true, null), F = ctx.FIGHT, DB = ctx.DB;
   if (plant === 'over') DB.newEnemies.numbers.grows.value.rungs_max = 0;
   if (plant === 'one') DB.newEnemies.numbers.champion.value.by_skulls_pct['1'] = 0;
+  if (plant === 'kit') DB.newEnemies.numbers.kit_tier.value.by_phase.late = 0;
+  if (plant === 'thin') delete DB.newEnemies.numbers.kit_tier.value.thinning_follows;
   const band = (party, seed, men) => { ctx.setSeed(seed); F.setup({ auto: true, formation: null, company: men || killers, cap: 12, party: party, days: party.days }); return F.S.units.filter(u => u.side === 'them'); };
   /* G3 */
   let mar1 = 0, mar2 = 0, n1 = 0, n2 = 0, h1 = 0, h2 = 0, b1 = 0, b2 = 0;
@@ -74,12 +79,12 @@ async function run(plant) {
       if (!numbers) { const u = F.S.units.filter(v => v.side === 'them')[ci], row = DB.enemies.rows.filter(r => r.id === u.kind)[0];
         band({ faction: 'house', count: 1, band: [u.kind], days: 90, difficulty: 1, skulls: 0 }, 1); const plain = F.S.units.filter(v => v.side === 'them')[0];
         const top = v => { const m = String(v == null ? 0 : v).match(/\d+/g); return m ? Math.max.apply(null, m.map(Number)) : 0; };
-        numbers = { kind: u.kind, hp: u.hp, plainHp: plain.hp, armH: u.armH, armB: u.armB, topH: top(row.armor_head), topB: top(row.armor_body) }; } }
+        numbers = { kind: u.kind, hp: u.hp, plainHp: plain.hp, armH: u.armH, armB: u.armB, plainH: plain.armHMax, plainB: plain.armBMax, rowTopB: top(row.armor_body) }; } }
     const lb = band({ faction: 'brigands', count: 13, band: ['brigand_leader'].concat(Array(12).fill('brigand_thug')), days: 60 + (s % 41), difficulty: 1, skulls: 3 }, s);   /* the roll is off the band, its stars and its day: the day moves it */
     if (lb[0].kind === 'brigand_leader_champion' && lb[0].champion) leader++;
   }
   const hpx = J('records/target/bb/bohemia_enemies.json').numbers.champion.value.hp_x;
-  out.g4 = ok('G4 the champion', C.one === 0 && !C.week1 && C.three >= 0.25 * C.n && C.three <= 0.85 * C.n && C.twice === 0 && sameN > 0 && sameOk === sameN && numbers && numbers.hp >= Math.round(numbers.plainHp * hpx) - 1 && numbers.armH === numbers.topH && numbers.armB === numbers.topB && leader > 0,
+  out.g4 = ok('G4 the champion', C.one === 0 && !C.week1 && C.three >= 0.25 * C.n && C.three <= 0.85 * C.n && C.twice === 0 && sameN > 0 && sameOk === sameN && numbers && numbers.hp >= Math.round(numbers.plainHp * hpx) - 1 && numbers.armH >= numbers.plainH && numbers.armB >= numbers.plainB && numbers.armB > numbers.rowTopB && leader > 0,
     C.n + ' bands: one-star brigands ' + C.one + ' with a rolled champion; three-star House in the first week ' + (C.week1 | 0) + '; three-star House late ' + C.three + ', two rolled in one band ' + C.twice + '; the same man in a new fight ' + sameOk + ' of ' + sameN + '; ' + JSON.stringify(numbers) + '; a three-star leader became the wiki champion ' + leader + ' times');
   /* G5 */
   const SP = require(path.join(ROOT, 'engine/bohemia_spoils.js')), LOOT = J('records/target/bb/loot.json');
@@ -97,12 +102,33 @@ async function run(plant) {
   const bmin = Math.min.apply(null, B.filter(r => r.company === 'killers').map(r => r.won_in_100));
   out.g7 = ok('G7 measured', bmin >= 95 && cell(A, 'killers', 3, 'brigands') < 60 && cell(A, 'killers', 1, 'brigands') >= 80,
     'five killers before: the worst job won ' + bmin + ' in 100; after: brigands one star ' + cell(A, 'killers', 1, 'brigands') + ', two ' + cell(A, 'killers', 2, 'brigands') + ', three ' + cell(A, 'killers', 3, 'brigands') + ' (the House ' + cell(A, 'killers', 3, 'house') + ', the hired guns ' + cell(A, 'killers', 3, 'hired') + ': still easy, the next job)');
+  /* G8 THE DAYS GIVE THE KIT (11/28, numbers.kit_tier): a lightened House shield man and hired gun wear the act's armour early and the wiki
+     soldier's late; a row nobody lightened (the casino's gunner) is the same in both */
+  const one = (kind, days) => { const u = band({ faction: 'house', count: 1, band: [kind], days: days, difficulty: 1 }, 3)[0]; return u; };
+  const top = v => { const m = String(v == null ? 0 : v).match(/\d+/g); return m ? Math.max.apply(null, m.map(Number)) : 0; };
+  const W = id => DB.enemies.rows.filter(r => r.id === id)[0];
+  const e1 = one('house_shield', 3), l1 = one('house_shield', 90), e2 = one('hired_gun', 3), l2 = one('hired_gun', 90), g1 = one('casino_gunner', 3), g2 = one('casino_gunner', 90);
+  const fs = top(W('footman').armor_body), os = top(J('records/target/bb/bohemia_enemies.json').rows.filter(r => r.id === 'house_shield')[0].stats.armor_body);
+  out.g8 = ok('G8 the days give the kit', e1.armB <= os && l1.armB > os && l1.armB <= fs && l2.armB + l2.armH > e2.armB + e2.armH && g1.armB === g2.armB && l1.mskill >= e1.mskill,
+    'the House shield man: body armour ' + e1.armB + ' on day 3 (the act\'s top ' + os + '), ' + l1.armB + ' on day 90 (the wiki footman\'s top ' + fs + '), melee ' + e1.mskill + ' -> ' + l1.mskill + '; the hired gun ' + (e2.armB + e2.armH) + ' -> ' + (l2.armB + l2.armH) + '; the casino gunner (not lightened) ' + g1.armB + ' -> ' + g2.armB);
+  /* G9 THE THINNING FOLLOWS THE PHASE, AND EVERY GANG IS HARD (11/28): the House's band from a 13-man count is its act-one size on day 3 and
+     grows late; measured (banks/BOHEMIA_BESTIARY_FOUR_EVERY_GANG_HARD_*_11_28_26.json): the weak company's numbers did not move; five killers'
+     three-star job of every gang is not an easy win (under 80 in 100), nor the middling company's */
+  let hE = 0, hL = 0; for (let s2 = 1; s2 <= 6; s2++) { hE += band({ faction: 'house', count: 13, days: 3, difficulty: 1 }, s2).length; hL += band({ faction: 'house', count: 13, days: 90, difficulty: 1 }, s2).length; }
+  const csc = J('records/target/bb/bohemia_enemies.json').count_scale.house;
+  const GB = J('banks/BOHEMIA_BESTIARY_FOUR_EVERY_GANG_HARD_BEFORE_11_28_26.json').rows, GA = J('banks/BOHEMIA_BESTIARY_FOUR_EVERY_GANG_HARD_AFTER_11_28_26.json').rows;
+  const gc = (R, c, s, f) => (R.filter(r => r.company === c && r.skulls === s && r.faction === f)[0] || {}).won_in_100;
+  const gangs = ['house', 'hired', 'heavies', 'takers', 'casino'];
+  const weakSame = gangs.every(f => [1, 2, 3].every(s => gc(GB, 'weak', s, f) === gc(GA, 'weak', s, f)));
+  const hardK = gangs.filter(f => !(gc(GA, 'killers', 3, f) < 80)), hardM = gangs.filter(f => !(gc(GA, 'middling', 3, f) < 90));
+  out.g9 = ok('G9 every gang is hard', hE === 6 * Math.round(13 * csc) && hL > hE && weakSame && !hardK.length && !hardM.length,
+    'the House from a count of 13: ' + (hE / 6) + ' men on day 3 (13 x ' + csc + '), ' + (hL / 6).toFixed(1) + ' on day 90; the weak company unchanged ' + weakSame + '; five killers\' three stars won ' + gangs.map(f => f + ' ' + gc(GB, 'killers', 3, f) + '->' + gc(GA, 'killers', 3, f)).join(', ') + '; the middling company\'s ' + gangs.map(f => f + ' ' + gc(GB, 'middling', 3, f) + '->' + gc(GA, 'middling', 3, f)).join(', ') + (hardK.length || hardM.length ? '; STILL EASY: ' + hardK.concat(hardM).join(',') : ''));
   return out;
 }
 (async () => {
   if (PLANT) {
     const reds = [];
-    for (const p of ['over', 'one', 'prize']) { pass = 0; fail = 0; console.log('--- plant: ' + p); const o = await run(p); reds.push({ p, red: (p === 'over' ? !o.g3 : p === 'one' ? !o.g4 : !o.g5) }); }
+    for (const p of (process.env.PLANTS ? process.env.PLANTS.split(',') : ['over', 'one', 'prize', 'kit', 'thin'])) { pass = 0; fail = 0; console.log('--- plant: ' + p); const o = await run(p); reds.push({ p, red: (p === 'over' ? !o.g3 : p === 'one' ? !o.g4 : p === 'prize' ? !o.g5 : p === 'kit' ? !o.g8 : !o.g9) }); }
     const all = reds.every(r => r.red); console.log((all ? 'PASS' : 'FAIL') + ' PLANTS ' + reds.map(r => r.p + (r.red ? ' red' : ' GREEN')).join(', '));
     process.exit(all ? 0 : 1);
   }

@@ -1534,7 +1534,10 @@ const FIGHT = (function () {
     /* SIZED TO THE CREW (COMBAT [bestiary], rule 133; ours.enemy_tiers.count_scale): a tougher faction fields fewer for the same count */
     /* rule 491(a): the thinning reads what the math WANTED (p.count x p.over), never past the job's most (p.count);
        a beast's pack grows with nothing here (its hunt is sized by its own kind) */
-    const csc = (T.count_scale || {})[p.faction], beastF = Object.keys(raw).every(function (k) { return !!R('ours.beast_looks')[k]; });
+    const beastF = Object.keys(raw).every(function (k) { return !!R('ours.beast_looks')[k]; }), csc0 = (T.count_scale || {})[p.faction];
+    /* the thinning follows the phase (numbers.kit_tier.thinning_follows): set in the first phase against that phase's brigands, it moves
+       with the brigands' growth over the faction's own, both read off the mixes by the wiki's XP; a beast's is its own */
+    const csc = csc0 && !beastF ? csc0 * phaseWorth(p.faction, phase) : csc0;
     const want = p.count * (beastF ? 1 : Math.max(1, +p.over || 1)), count = csc ? Math.max(1, Math.min(p.count, Math.round(want * csc))) : p.count;
     const overN = beastF ? 1 : Math.max(1, (csc ? want * csc : want) / count);
     Object.keys(raw).forEach(function (k) { mix[k] = raw[k] * (AW.by_kind[k] || AW.default)[act - 1]; });
@@ -1563,6 +1566,31 @@ const FIGHT = (function () {
      faction's ladder (the kinds of its mix from this phase on, melee and shooters apart, by the wiki's XP), the weakest first, up to
      rungs_max rungs a man (bohemia_enemies.json numbers.grows); never into a leader or a champion kind, never a beast pack. No die. */
   function xpOf(k) { const r = DB.enemies.rows.filter(function (e) { return e.id === k; })[0]; if (!r) return 0; const m = String(r.xp == null ? 0 : r.xp).match(/\d+(\.\d+)?/g); return m ? Math.max.apply(null, m.map(Number)) : 0; }
+  /* THE DAYS GIVE THE KIT (BESTIARY 4 11/28, VAMILY rules 491(a), 493(a); the routine 'every gang hard for killers'; Battle Brothers: its
+     units take flat upgrades by day, the Marauder's heaviest armour after day 60, bb_all/0293_Brigand Marauder.txt; records/BOHEMIA_BESTIARY_
+     THREE_HOW_BATTLE_BROTHERS_SCALES_THE_ENEMY_11_27_26.md A4). FACTIONS made act one's men lighter than the wiki soldier each rides on (the
+     House's first men 'recruits... the low end of the armour', bohemia_enemies.json rows[].stats) and nothing let them grow back, so late a
+     House man wore armour 20-60 / 40-80 where the wiki's footman wears 80-230 / 115-150. Now each lightened stat moves toward its wiki row
+     by the band's phase (numbers.kit_tier.by_phase: none early, halfway in the middle, the wiki's own soldier late): no number is typed,
+     the act's and the wiki's are the two ends. A range moves end by end. No die. */
+  function mixXp(f, ph) { const M = (R('ours.enemy_tiers').mix[f] || {})[ph] || {}; let t = 0, x = 0; Object.keys(M).forEach(function (k) { if (M[k] > 0) { t += M[k]; x += M[k] * xpOf(k); } }); return t ? x / t : 0; }
+  function phaseWorth(f, phase) {
+    const N = DB.newEnemies && DB.newEnemies.numbers, ref = N && N.kit_tier ? NEW('kit_tier').thinning_follows : null; if (!ref || ref === f) return 1;
+    const PH = R('ours.enemy_tiers').phases.map(function (x) { return x.name; }), own0 = PH.map(function (ph) { return mixXp(f, ph); }).filter(Boolean)[0], own = mixXp(f, phase);
+    const r0 = mixXp(ref, PH[0]), r = mixXp(ref, phase);
+    return own0 && own && r0 && r ? (r / r0) / (own / own0) : 1;
+  }
+  function kitTier(r) {
+    const N = DB.newEnemies && DB.newEnemies.numbers; if (!r || !r.ours || !r.oursStats || !N || !N.kit_tier) return r;
+    const K = NEW('kit_tier'), f = +(K.by_phase || {})[tierPhase(S.days, S.difficulty)] || 0; if (!(f > 0)) return r;
+    const w = DB.enemies.rows.filter(function (e) { return e.id === r.from; })[0]; if (!w) return r;
+    const ends = function (v) { const m = String(v == null ? '' : v).match(/-?\d+(\.\d+)?/g); return m ? [Number(m[0]), Number(m[m.length - 1])] : null; };
+    const out = Object.assign({}, r);
+    (K.keys || []).forEach(function (k) { if (!(k in r.oursStats)) return; const a = ends(r[k]), b = ends(w[k]); if (!a || !b) return;
+      const lo = Math.round(a[0] + (b[0] - a[0]) * f), hi = Math.round(a[a.length - 1] + (b[b.length - 1] - a[a.length - 1]) * f);
+      out[k] = lo === hi ? lo : lo + '-' + hi; });
+    return out;
+  }
   function growUp(out, p, phase) {
     const over = +(p && p.over) || 1; if (!(over > 1) || !DB.newEnemies || !DB.newEnemies.numbers || !DB.newEnemies.numbers.grows) return out;
     const G = NEW('grows'), T = R('ours.enemy_tiers'), M = T.mix[p.faction || 'brigands'] || {}, PH = T.phases.map(function (x) { return x.name; });
@@ -1609,7 +1637,7 @@ const FIGHT = (function () {
   /* his numbers and his prize: a kind with no champion row of its own takes Battle Brothers' champion numbers (own); every champion wears
      his row's armour at its top (kit a tier up) and carries his prize (his weapon and armour drop whole, his pockets' batteries) */
   function champOn(u, own, die) {
-    const C = NEW('champion'), r = DB.enemies.rows.filter(function (e) { return e.id === u.kind; })[0] || {};
+    const C = NEW('champion'), r = kitTier(DB.enemies.rows.filter(function (e) { return e.id === u.kind; })[0]) || {};   /* the kit his phase gives, at its top */
     if (own) {
       u.hp = Math.round(u.hp * C.hp_x); u.hpMax = u.hp;
       u.mskill = Math.round(u.mskill * C.skill_x); u.rskill = Math.round(u.rskill * C.skill_x);
@@ -1697,7 +1725,7 @@ const FIGHT = (function () {
       const b = DB.enemies.rows.filter(function (e) { return e.id === o.from; })[0];
       if (!b) throw new Error('the new enemy ' + o.id + ' rides on no wiki row ' + o.from);
       const st = Object.assign({}, o.stats || {}); delete st.why;
-      DB.enemies.rows.push(Object.assign({}, b, st, { id: o.id, name: o.name, faction: o.faction, gear: o.gear || b.gear, ours: true, from: o.from }));
+      DB.enemies.rows.push(Object.assign({}, b, st, { id: o.id, name: o.name, faction: o.faction, gear: o.gear || b.gear, ours: true, from: o.from, oursStats: st }));   /* oursStats: what the act made lighter than the wiki's soldier (kitTier) */
       DB.ai.kinds[o.id] = { value: o.brain, source: N.brains[o.brain].source, quote: o.lesson_bb };
       B.names[o.id] = o.board_name; PL[o.id] = o.looks.slice();
       if (DB.racial && DB.racial.by_enemy[o.from] && !DB.racial.by_enemy[o.id]) DB.racial.by_enemy[o.id] = DB.racial.by_enemy[o.from];
@@ -1761,7 +1789,7 @@ const FIGHT = (function () {
   }
   /* ==== /__EVERYBODY_IS_STRAPPED__ ==== */
   function enemyUnit(id, i) {
-    const r = robotRow(id, DB.enemies.rows.filter(function (e) { return e.id === id; })[0]);
+    const r = kitTier(robotRow(id, DB.enemies.rows.filter(function (e) { return e.id === id; })[0]));
     if (!r) throw new Error('the fight has no enemy row ' + id);
     let gear = (r.gear || []).slice().sort(function () { return rng() - rng(); });
     const kind = DB.ai.kinds[id] ? R('ai.kinds.' + id) : 'line', Ak = DB.ai.archetypes[kind] ? R('ai.archetypes.' + kind) : {};
