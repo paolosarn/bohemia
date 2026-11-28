@@ -7,6 +7,8 @@
     "camp_smoke": { "at_once": 5, "persistent": true, "about": "the camps' smoke columns (Battle Brothers' smoke on the horizon), the five nearest the middle of the glass; the camp itself still stands at every place" },
     "mast_light": { "at_once": 6, "persistent": true, "about": "a radio mast's red light blinking on the beat, the six nearest the middle of the glass; the mast still stands" },
     "camp_embers": { "at_once": 7, "persistent": true, "about": "his own fire's embers going up while he makes camp (three beats), never more than seven" },
-    "kill_rise": { "at_once": 2, "per_minute": 20, "about": "the meat and the hide rising off a kill he tapped (rule 426(e)), two at a time, never more than twenty in a minute" }
+    "kill_rise": { "at_once": 2, "per_minute": 20, "about": "the meat and the hide rising off a kill he tapped (rule 426(e)), two at a time, never more than twenty in a minute" },
+    "road_truck": { "at_once": 8, "persistent": true, "about": "WORLD 16 11/28 (rules 485(b), 494, the roads' own life): the trucks between the valley's towns on the paved roads by day (slices/bohemia_map_traffic.js), two a line on six lines, at most eight on the glass at once" },
+    "road_wreck": { "at_once": 6, "persistent": true, "about": "WORLD 16 11/28: the burnt cars the roads keep, off the road's edge on two lines in three (slices/bohemia_map_traffic.js), at most six on the glass" }
   }
 }

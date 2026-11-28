@@ -17,7 +17,9 @@
     camp_smoke: { at_once: 5, persistent: true },  /* the camps' smoke columns, the nearest five to the middle of the glass */
     mast_light: { at_once: 6, persistent: true },  /* a mast's red light, blinking on the beat */
     camp_embers: { at_once: 7, persistent: true }, /* his own fire's embers while he makes camp (three beats) */
-    kill_rise: { at_once: 2, per_minute: 20 }      /* the meat and the hide rising off a kill he tapped */
+    kill_rise: { at_once: 2, per_minute: 20 },     /* the meat and the hide rising off a kill he tapped */
+    road_truck: { at_once: 8, persistent: true },  /* WORLD 16 11/28: the trucks between the towns (slices/bohemia_map_traffic.js) */
+    road_wreck: { at_once: 6, persistent: true }   /* WORLD 16 11/28: the burnt cars the roads keep */
   };
   var T = null, NOW = {}, PEAK = {}, MIN = {}, REFUSED = {}, ASKED = {};
   try { fetch('../records/target/bb/map_ambient.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (j) { if (j && j.kinds) T = j.kinds; }).catch(function () {}); } catch (e) {}

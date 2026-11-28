@@ -8542,6 +8542,11 @@ GATES = [
      "waterline, the bathtub ring on the sand and rock beside it, a stranded hull; the painter's own count (VBC.stand.shore) on the whole "
      "painting and a close tile, the demo upright and the alpha on its side; the palette apart by value; planted (the shore off) red. "
      "about 4 min", True),
+    ('THE ROADS\' OWN LIFE', ['node', 'gates/the_roads_own_life_gate.js'],
+     "WORLD 16 gate, 11/28, the routine 'the roads' own life, never choppy' (rules 485(b), 494, 495): slices/bohemia_map_traffic.js's "
+     "lines (paved chains between towns not feuding, found in idle time), trucks by day and none by night, on their paved line, never a "
+     "block between two frames with the clock stepped as a journey steps it; the burnt-car wrecks apart; the old one-column truck gone; "
+     "the caps; planted off red; the demo upright and the alpha on its side. about 2 min", True),
     ('THE CARAVAN DRIVES', ['node', 'gates/the_caravan_drives_gate.js'],
      "WORLD 16 gate, 11/27, rule 494(d) ('the caravan is a truck that follows his party town to town on the clock and raiders come for "
      "it on the road'): the voted truck's eight facings packed fresh from DIRECTION's renders (under 1 MB decoded); the board's own "
