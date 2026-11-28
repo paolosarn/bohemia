@@ -32,6 +32,7 @@
    P2 PLANTED: a function declared twice and one assigned over read as +2 overrides
    P3 PLANTED: a body in two core pages and no module reads as a pasted copy; a module's bodies in a
       page read as one inlined pair; a page that also loads it reads as loaded twice
+   P4 PLANTED: the names behind a red (a new block, hooks that grew) are found and printed
    About 30 s. No browser. */
 'use strict';
 const fs = require('fs');
@@ -48,32 +49,56 @@ function ok(name, cond, detail) {
 
 function now() {
   const c = R.census({});
-  const pages = {};
-  for (const p of R.BIG_PAGES) pages[p] = { blocks: c.pages[p].blocks, hookLines: c.pages[p].hookLines, overrides: c.pages[p].overrides };
-  return { c, held: { pages, copies: { inlinedPairs: c.copies.inlinedPairs, pastedCopies: c.copies.pastedCopies, loadedTwice: c.copies.loadedTwice } } };
+  const pages = {}, names = {};
+  for (const p of R.BIG_PAGES) {
+    pages[p] = { blocks: c.pages[p].blocks, hookLines: c.pages[p].hookLines, overrides: c.pages[p].overrides };
+    names[p] = { blocks: c.pages[p].blockNames, hooks: c.pages[p].hooksBy, overrides: c.pages[p].overridesBy };
+  }
+  return { c, held: { pages, copies: { inlinedPairs: c.copies.inlinedPairs, pastedCopies: c.copies.pastedCopies, loadedTwice: c.copies.loadedTwice } },
+           names: { pages: names, copies: { inlined: c.copies.inlinedKeys, pasted: c.copies.pastedKeys } } };
+}
+/* WHAT IS NEW, BY NAME (PLUMBER 9, 11/28): the first red on main (11/28, R5 42 > 41) named the BIGGEST copy as "the newest",
+   which was not the new one (the new one was STAFF 3's esc in bohemia_crew_camp.js). The ratchet now keeps the names as well as
+   the counts, so a red says exactly which block, which patch's hooks, which override, which copy is new. The counts decide; the
+   names only explain. */
+function newIn(list, was) {           // the items of list beyond what was had (a multiset difference)
+  const left = new Map(); for (const x of was || []) left.set(x, (left.get(x) || 0) + 1);
+  const out = []; for (const x of list || []) { if (left.get(x)) left.set(x, left.get(x) - 1); else out.push(x); }
+  return out;
+}
+function grewIn(now, was) {           // the keys of a count map that went up
+  const out = []; for (const k of Object.keys(now || {})) { const a = now[k], b = (was || {})[k] || 0; if (a > b) out.push(k + ' +' + (a - b)); }
+  return out;
 }
 
 function main() {
   console.log('\nTHE PATCH LAYERS ONLY GO DOWN\n');
   const tighten = process.argv.includes('--tighten');
-  const { c, held } = now();
+  const { c, held, names } = now();
   const r = fs.existsSync(RATCHET) ? JSON.parse(fs.readFileSync(RATCHET, 'utf8')) : null;
 
-  ok('M1 the ratchet names all five big pages and every copy number',
+  ok('M1 the ratchet names all five big pages, every copy number, and the names behind them',
      !!r && R.BIG_PAGES.every(p => r.pages && r.pages[p] && ['blocks', 'hookLines', 'overrides'].every(k => Number.isFinite(r.pages[p][k]))) &&
-     ['inlinedPairs', 'pastedCopies', 'loadedTwice'].every(k => r.copies && Number.isFinite(r.copies[k])),
+     ['inlinedPairs', 'pastedCopies', 'loadedTwice'].every(k => r.copies && Number.isFinite(r.copies[k])) &&
+     !!(r.names && r.names.pages && r.names.copies && R.BIG_PAGES.every(p => r.names.pages[p])),
      r ? 'gates/BOHEMIA_PATCH_LAYER_RATCHET.json' : 'no ratchet file');
   const rr = r || { pages: {}, copies: {} };
   const lower = [];
-  const leg = (id, what, key) => {
+  const rn = (r && r.names) || { pages: {}, copies: {} };
+  const what = (key, p) => {
+    const was = rn.pages[p] || {}, is = names.pages[p];
+    const got = key === 'blocks' ? newIn(is.blocks, was.blocks) : key === 'hookLines' ? grewIn(is.hooks, was.hooks) : grewIn(is.overrides, was.overrides);
+    return got.length ? ' (new: ' + got.slice(0, 6).join(', ') + (got.length > 6 ? ' and ' + (got.length - 6) + ' more' : '') + ')' : '';
+  };
+  const leg = (id, what_, key) => {
     const over = [], parts = [];
     for (const p of R.BIG_PAGES) {
       const have = held.pages[p][key], cap = (rr.pages[p] || {})[key];
       parts.push(path.basename(p, '.html').replace('BOHEMIA_', '') + ' ' + have + '/' + cap);
-      if (!(have <= cap)) over.push(path.basename(p) + ' ' + have + ' > ' + cap);
+      if (!(have <= cap)) over.push(path.basename(p) + ' ' + have + ' > ' + cap + what(key, p));
       else if (have < cap) lower.push(p + ' ' + key + ' ' + cap + ' -> ' + have);
     }
-    ok(id + ' ' + what + ', per big page, not above the ratchet', !over.length,
+    ok(id + ' ' + what_ + ', per big page, not above the ratchet', !over.length,
        over.length ? 'ABOVE: ' + over.join('; ') + '. Fold the fix into its owning module, or retire an older patch beside it' : parts.join(', '));
   };
   leg('R1', 'patch blocks', 'blocks');
@@ -84,11 +109,11 @@ function main() {
     if (have < cap) lower.push('copies ' + key + ' ' + cap + ' -> ' + have);
     ok(id + ' ' + what + ' not above the ratchet', have <= cap, have + ' (ratchet ' + cap + ')' + (have > cap ? '. ' + hint : ''));
   };
+  const newCopies = (k) => { const got = newIn(names.copies[k], (rn.copies || {})[k]); return got.length ? ' New: ' + got.slice(0, 4).join('; ') : ''; };
   cleg('R4', 'inlined pairs (a module pasted into a big page)', 'inlinedPairs',
-       'A module was pasted into one more page: load it with <script src> instead');
+       'A module was pasted into one more page: load it with <script src> instead.' + newCopies('inlined'));
   cleg('R5', 'pasted copies (a hand copy no module carries)', 'pastedCopies',
-       'A function was copied: put it once in a module both files load. The newest: ' +
-       c.copies.pasted.slice(0, 3).map(x => x.name + ' in ' + x.files.map(f => path.basename(f)).join(' and ')).join('; '));
+       'A function was copied: put it once in a module both files load (or, if nothing calls it, delete it).' + newCopies('pasted'));
   cleg('R6', 'loaded twice (by src and pasted)', 'loadedTwice', 'Take the pasted copy out; the page already loads the module');
 
   // ---- the plants: prove each count moves the way the ratchet needs it to
@@ -126,6 +151,10 @@ function main() {
      cc.pastedCopies === 1 && cc.inlinedPairs === 2 && cc.loadedTwice === 1,
      'pasted ' + cc.pastedCopies + ', pairs ' + cc.inlinedPairs + ', loaded twice ' + cc.loadedTwice);
 
+  const nb = newIn(['A', 'B', 'B', 'C'], ['A', 'B', 'C']), gh = grewIn({ X: 3, Y: 1, Z: 2 }, { X: 1, Y: 1 });
+  ok('P4 PLANTED: a block named twice where it was once, and hooks that grew, are named as new',
+     nb.join() === 'B' && gh.join() === 'X +2,Z +2', 'blocks new ' + JSON.stringify(nb) + ', hooks grew ' + JSON.stringify(gh));
+
   // ---- the numbers, and the way down
   console.log('\n  NOW: ' + R.BIG_PAGES.map(p => path.basename(p, '.html').replace('BOHEMIA_', '') + ' ' +
     held.pages[p].blocks + '/' + held.pages[p].hookLines + '/' + held.pages[p].overrides).join(', ') + ' (blocks/hooks/overrides); copies ' +
@@ -136,6 +165,7 @@ function main() {
       const next = JSON.parse(JSON.stringify(r));
       for (const p of R.BIG_PAGES) for (const k of ['blocks', 'hookLines', 'overrides']) next.pages[p][k] = Math.min(r.pages[p][k], held.pages[p][k]);
       for (const k of ['inlinedPairs', 'pastedCopies', 'loadedTwice']) next.copies[k] = Math.min(r.copies[k], held.copies[k]);
+      next.names = names;            // the names follow the tree the numbers were lowered on
       next.lowered = new Date().toISOString().slice(0, 10);
       fs.writeFileSync(RATCHET, JSON.stringify(next, null, 1) + '\n');
       console.log('  --tighten: the ratchet is lowered to these numbers; commit gates/BOHEMIA_PATCH_LAYER_RATCHET.json with your change');

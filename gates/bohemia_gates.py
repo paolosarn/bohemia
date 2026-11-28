@@ -9794,8 +9794,9 @@ GATES = [
      "to a publisher'): the census (tools/bohemia_publisher_read.js) of the five big pages and the scripts they load, held to "
      "gates/BOHEMIA_PATCH_LAYER_RATCHET.json, every number only going down: R1 patch blocks, R2 hook lines (a fix reaching back into "
      "older code), R3 overrides (a function declared twice or assigned over), per page; R4 inlined pairs (a module pasted into a page), "
-     "R5 pasted copies (a hand copy no module carries), R6 loaded twice; M1 the ratchet whole; P1 to P3 plants (one more block and two "
-     "hooks, two overrides, a copy, a pair, a double load) each read. Below the ratchet: --tighten lowers it. About 30 s", False),
+     "R5 pasted copies (a hand copy no module carries), R6 loaded twice; M1 the ratchet whole, with the names behind its numbers, so a "
+     "red names the new block, the patch whose hooks grew, the new override or copy (11/28); P1 to P4 plants (one more block and two "
+     "hooks, two overrides, a copy, a pair, a double load, the names found) each read. Below the ratchet: --tighten lowers it. About 30 s", False),
     ('THE RED DEBT ONLY SHRINKS', ['python3', 'gates/the_red_debt_only_shrinks_gate.py'],
      "PLUMBER 8 gate, 11/10, the coordinator's routine 'clear the red debt' (VAMILY rule 13, rule 441): the debt is "
      "gates/BOHEMIA_QUARANTINE.txt, every red on main named with its owner and verdict; NAMED (its lines) and LEFT (those not "

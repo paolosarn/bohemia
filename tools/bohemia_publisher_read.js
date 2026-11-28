@@ -338,6 +338,7 @@ function patchLayers(unit) {
   }
   const topHooked = [...hooksBy.entries()].sort((a, b) => b[1] - a[1]).slice(0, 12);
   return { namedPatches: names.size, blocks: openers.length, closedBlocks: blocks.filter(b => b.closed).length,
+           hooksBy: Object.fromEntries([...hooksBy.entries()].sort()), blockNames: openers.map(o => o.name).sort(),
            hookLines, topHooked, blockList: blocks.map(b => ({ name: b.name, from: b.from, to: b.to, closed: b.closed })) };
 }
 
@@ -422,6 +423,9 @@ function pageReport(rel, u, files, readMod, opts) {
     topHooked: pl.topHooked,
     redeclared, redeclaredNames: redeclaredNames.slice(0, 20),
     assignedOver, assignedOverNames: [...assignedNames.entries()].sort((a, b) => b[1] - a[1]).slice(0, 20),
+    hooksBy: pl.hooksBy, blockNames: pl.blockNames,
+    overridesBy: Object.fromEntries(redeclaredNames.map(n => ['declared twice: ' + n, declared.get(n) - 1])
+      .concat([...assignedNames.entries()].map(([n, c]) => ['assigned over: ' + n, c])).sort()),
     overrides: redeclared + assignedOver,
     loads: loaded.length, pagesNamed: [...pagesNamed].sort(), parentReach, frameReach, postMessage: postMsg,
     underscoreGlobals: globalsSet.size,
@@ -470,6 +474,8 @@ function classifyCopies(bodies, CORE, srcsOfPage) {
   pasted.sort((a, b) => (b.extra * b.len) - (a.extra * a.len) || b.extra - a.extra);
   const loadedTwice = inlined.filter(x => x.alsoLoaded);
   return {
+    inlinedKeys: inlined.map(x => x.module + ' | ' + x.page).sort(),
+    pastedKeys: pasted.map(x => x.name + ' | ' + x.files.join(' + ')).sort(),
     inlinedPairs: inlined.length,
     inlinedBodies: inlined.reduce((a, x) => a + x.bodies, 0),
     pastedCopies: pasted.reduce((a, x) => a + x.extra, 0),
