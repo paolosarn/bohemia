@@ -30,7 +30,7 @@
   }
  },
  "copies": {
-  "inlinedPairs": 170,
+  "inlinedPairs": 169,
   "pastedCopies": 41,
   "loadedTwice": 0
  },
@@ -1694,7 +1694,6 @@
     "engine/bohemia_overmap.js | slices/BOHEMIA_CITY_WORLD.html",
     "engine/bohemia_owing.js | slices/BOHEMIA_CITY_WORLD.html",
     "engine/bohemia_ownpower.js | slices/BOHEMIA_CITY_WORLD.html",
-    "engine/bohemia_packs.js | slices/BOHEMIA_CITY_WORLD.html",
     "engine/bohemia_park.js | slices/BOHEMIA_CITY_WORLD.html",
     "engine/bohemia_part_of_town.js | slices/BOHEMIA_ALPHA_0_9.html",
     "engine/bohemia_parties.js | slices/BOHEMIA_CITY_WORLD.html",
@@ -1765,6 +1764,7 @@
     "(1 helper of bohemia_fight_opener.js) | slices/bohemia_fight_opener.js + slices/BOHEMIA_CITY_WORLD.html",
     "(1 helper of bohemia_job_danger.js) | slices/bohemia_job_danger.js + slices/BOHEMIA_CITY_WORLD.html",
     "(1 helper of bohemia_motion.js) | slices/bohemia_motion.js + slices/BOHEMIA_CITY_WORLD.html",
+    "(1 helper of bohemia_packs.js) | engine/bohemia_packs.js + slices/BOHEMIA_CITY_WORLD.html",
     "(1 helper of bohemia_roster.js) | engine/bohemia_roster.js + slices/BOHEMIA_CITY_WORLD.html",
     "(1 helper of bohemia_slice_engine.js) | engine/bohemia_slice_engine.js + slices/BOHEMIA_CITY_WORLD.html",
     "(1 helper of bohemia_turfledger.js) | engine/bohemia_turfledger.js + slices/BOHEMIA_CITY_WORLD.html",
