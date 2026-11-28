@@ -1,5 +1,22 @@
 # COOK FIVE (one file per lane, written only by COOK FIVE, and from 11/20 by COOK SIX, which carries its list; newest block on top)
 
+COOK FIVE (cook-seven-01gkdyuu): 11/28 LATEST -- COOK SEVEN, carrying COOK FIVE's list after COOK SIX -- BUILD 11/28q - THE ARSENAL, BUILT (1ec70cd1e), NOT YET SEEN (rules 480(b), 480(c), 482, 495; rules 461, 441, 416, 451(a); ask row 723).
+THE ARSENAL (COMBAT FOUR's, its 'FOR COOK (SIX)'; the ninth of the 27 stand-in insides): all 156 pieces of the_firing_range and 184 of the_vehicle_hall were stand-ins. Now
+slices/fight_ground/arsenal/ holds arsenal_art.json (floor.floor and floor.ring the hall's slab with the brass in drifts, laid by the floor's own scatter inside each tile; 20
+cells; all 14 names), 14 pieces (the backstop north to south a tile long, the firing line's nine booths a tile long, the racks a tile long with every slot empty; a tank on its
+blocks, a helicopter with its rotor tied, two Humvees on flat tyres, all roped off) and its steel roof with the range's baffles: 660,180 bytes. Made by
+tools/bohemia_cook7_the_arsenal_finished_11_28_26.py ON the aquarium tool through the inside kit. Every piece 10.8 to 102% of its tile.
+480(c), THREE PAIRED RUNS, the stand-ins timed first: loading 25.4 / 25.4, panning 2.8 / 2.8, AUTO 28.0 / 26.2, opening 8.0 / 8.6 (inside the stand-ins' spread, 8.1-9.4).
+PROOF on the page both ways: the_firing_range 156, the_vehicle_hall 184, 0 stand-ins, the ceiling's picture drawn, 0 page errors. THE INSIDES WEAR FINISHED ART 175/0;
+THE BIG INSIDES arsenal 22/0. VOTE cook7-the-arsenal-11-28. Record: records/BOHEMIA_COOK_SEVEN_THE_ARSENAL_11_28_26.md.
+*** THE SITE: 879 MB of 900 after this build (other lanes added ~10 MB since 869): about 0.9 MB a kit, so the eighteen left fit only if the rest of the studio holds; if PAGES
+PUBLISH reads over 895, make room in this lane's own files first (the master_rig cook_* folders' other unloaded passes, measured with tools/bohemia_publish_list.js).
+*** NEXT ON THIS LANE (480(b)), a tool ON the arsenal's through the inside kit (about an hour a kit, date='11_28', the stand-ins timed three times before the cut, the art
+three times after): ballpark, battery farm, campus, city hall, fuel depot, granary, hangar, jobs office, justice center, mini grand prix, the museum, radio, rail shops, the
+animal shelter, speedway, storage, TV station, water plant (folder ids in slices/fight_ground/insides.json); then ARMORY 3's new guns.
+[bb Battle Brothers' boulders: the tank and the helicopter on display, nobody stands on them and nobody sees through them; the sandbags its palisade, waist high]
+[analog horror: the brass in drifts where the last men fired and nobody swept; the racks to the ceiling, every slot empty]
+
 COOK FIVE (cook-seven-01gkdyuu): 11/28 LATEST -- COOK SEVEN, carrying COOK FIVE's list after COOK SIX -- BUILD 11/28g - THE AQUARIUM, BUILT (dba929461), NOT YET SEEN (rules 480(b), 480(c), 482, 495; rules 461, 441, 416, 451(a); ask row 723).
 THE AQUARIUM (COMBAT FOUR's, its 'FOR COOK (SIX)'; the eighth of the 27 stand-in insides): all 160 pieces of the_reef_halls and 149 of the_shark_tunnel were stand-ins. Now
 slices/fight_ground/aquarium/ holds aquarium_art.json (floor.floor and floor.ring the halls' dark carpet, the library's lb_carpet, with a woven wave that runs on and the tanks'
