@@ -1,0 +1,156 @@
+{
+ "backstop": {
+  "w": 516,
+  "h": 533,
+  "foot": [
+   258.4,
+   516
+  ],
+  "piece": "backstop",
+  "src": "arsenal/ar_backstop.webp",
+  "facing": "S"
+ },
+ "booths": {
+  "w": 137,
+  "h": 478,
+  "foot": [
+   52.0,
+   424
+  ],
+  "piece": "booths",
+  "src": "arsenal/ar_booths.webp",
+  "facing": "S"
+ },
+ "targets": {
+  "w": 395,
+  "h": 240,
+  "foot": [
+   197.8,
+   198
+  ],
+  "piece": "targets",
+  "src": "arsenal/ar_targets.webp",
+  "facing": "S"
+ },
+ "counter": {
+  "w": 300,
+  "h": 259,
+  "foot": [
+   180.8,
+   229
+  ],
+  "piece": "counter",
+  "src": "arsenal/ar_counter.webp",
+  "facing": "S"
+ },
+ "sandbags": {
+  "w": 369,
+  "h": 216,
+  "foot": [
+   172.4,
+   189
+  ],
+  "piece": "sandbags",
+  "src": "arsenal/ar_sandbags.webp",
+  "facing": "S"
+ },
+ "barricade": {
+  "w": 369,
+  "h": 197,
+  "foot": [
+   180.4,
+   167
+  ],
+  "piece": "barricade",
+  "src": "arsenal/ar_barricade.webp",
+  "facing": "S"
+ },
+ "ammo": {
+  "w": 378,
+  "h": 163,
+  "foot": [
+   189.4,
+   130
+  ],
+  "piece": "ammo",
+  "src": "arsenal/ar_ammo.webp",
+  "facing": "S"
+ },
+ "drums": {
+  "w": 344,
+  "h": 156,
+  "foot": [
+   172.4,
+   129
+  ],
+  "piece": "drums",
+  "src": "arsenal/ar_drums.webp",
+  "facing": "S"
+ },
+ "racks": {
+  "w": 516,
+  "h": 341,
+  "foot": [
+   258.3,
+   340
+  ],
+  "piece": "racks",
+  "src": "arsenal/ar_racks.webp",
+  "facing": "S"
+ },
+ "tank": {
+  "w": 516,
+  "h": 311,
+  "foot": [
+   258.3,
+   293
+  ],
+  "piece": "tank",
+  "src": "arsenal/ar_tank.webp",
+  "facing": "S"
+ },
+ "helicopter": {
+  "w": 515,
+  "h": 339,
+  "foot": [
+   258.0,
+   327
+  ],
+  "piece": "helicopter",
+  "src": "arsenal/ar_helicopter.webp",
+  "facing": "S"
+ },
+ "humvee": {
+  "w": 515,
+  "h": 297,
+  "foot": [
+   257.7,
+   279
+  ],
+  "piece": "humvee",
+  "src": "arsenal/ar_humvee.webp",
+  "facing": "S"
+ },
+ "wall_ew": {
+  "w": 516,
+  "h": 184,
+  "foot": [
+   258.2,
+   175
+  ],
+  "piece": "wall_ew",
+  "src": "arsenal/ar_wall_ew.webp",
+  "facing": "S"
+ },
+ "wall_ns": {
+  "w": 52,
+  "h": 531,
+  "foot": [
+   26.7,
+   530
+  ],
+  "piece": "wall_ns",
+  "src": "arsenal/ar_wall_ns.webp",
+  "facing": "S"
+ }
+}

@@ -1,0 +1,261 @@
+{
+ "version": "cook7-arsenal-art-11-28",
+ "lane": "cook 7 (COOK FIVE's list, after COOK SIX)",
+ "stage": "finished",
+ "for": "COMBAT FOUR's arsenal (slices/fight_ground/arsenal/arsenal.json): the names its handoff asked for, the garage's format. floor.floor and floor.ring are the range's and the hall's sealed slab (the hall's calibrated ground), the lanes walked grey, scuffs, old oil, and the brass in drifts where men fired, every mark inside its tile; laid from twenty of the sheet's cells.",
+ "floor": {
+  "floor": [
+   "arsenal/arsenal_floor_0.webp#0,0",
+   "arsenal/arsenal_floor_0.webp#1,0",
+   "arsenal/arsenal_floor_0.webp#2,0",
+   "arsenal/arsenal_floor_0.webp#3,0",
+   "arsenal/arsenal_floor_0.webp#4,0",
+   "arsenal/arsenal_floor_0.webp#0,1",
+   "arsenal/arsenal_floor_0.webp#1,1",
+   "arsenal/arsenal_floor_0.webp#2,1",
+   "arsenal/arsenal_floor_0.webp#3,1",
+   "arsenal/arsenal_floor_0.webp#4,1",
+   "arsenal/arsenal_floor_0.webp#0,2",
+   "arsenal/arsenal_floor_0.webp#1,2",
+   "arsenal/arsenal_floor_0.webp#2,2",
+   "arsenal/arsenal_floor_0.webp#3,2",
+   "arsenal/arsenal_floor_0.webp#4,2",
+   "arsenal/arsenal_floor_0.webp#0,3",
+   "arsenal/arsenal_floor_0.webp#1,3",
+   "arsenal/arsenal_floor_0.webp#2,3",
+   "arsenal/arsenal_floor_0.webp#3,3",
+   "arsenal/arsenal_floor_0.webp#4,3"
+  ],
+  "ring": [
+   "arsenal/arsenal_floor_0.webp#0,0",
+   "arsenal/arsenal_floor_0.webp#1,0",
+   "arsenal/arsenal_floor_0.webp#2,0",
+   "arsenal/arsenal_floor_0.webp#3,0",
+   "arsenal/arsenal_floor_0.webp#4,0",
+   "arsenal/arsenal_floor_0.webp#0,1",
+   "arsenal/arsenal_floor_0.webp#1,1",
+   "arsenal/arsenal_floor_0.webp#2,1",
+   "arsenal/arsenal_floor_0.webp#3,1",
+   "arsenal/arsenal_floor_0.webp#4,1",
+   "arsenal/arsenal_floor_0.webp#0,2",
+   "arsenal/arsenal_floor_0.webp#1,2",
+   "arsenal/arsenal_floor_0.webp#2,2",
+   "arsenal/arsenal_floor_0.webp#3,2",
+   "arsenal/arsenal_floor_0.webp#4,2",
+   "arsenal/arsenal_floor_0.webp#0,3",
+   "arsenal/arsenal_floor_0.webp#1,3",
+   "arsenal/arsenal_floor_0.webp#2,3",
+   "arsenal/arsenal_floor_0.webp#3,3",
+   "arsenal/arsenal_floor_0.webp#4,3"
+  ]
+ },
+ "kit": {
+  "ar_backstop": {
+   "kind": "WALL",
+   "h": 3.8,
+   "name": "THE BACKSTOP",
+   "stage": "finished",
+   "src": "arsenal/ar_backstop.webp",
+   "w": 516,
+   "h_px": 533,
+   "foot": [
+    258.4,
+    516
+   ]
+  },
+  "ar_booths": {
+   "kind": "COVER",
+   "h": 2.5,
+   "name": "A SHOOTING BOOTH",
+   "stage": "finished",
+   "src": "arsenal/ar_booths.webp",
+   "w": 137,
+   "h_px": 478,
+   "foot": [
+    52.0,
+    424
+   ]
+  },
+  "ar_targets": {
+   "kind": "LOW_COVER",
+   "h": 1.95,
+   "name": "TARGET STANDS",
+   "stage": "finished",
+   "src": "arsenal/ar_targets.webp",
+   "w": 395,
+   "h_px": 240,
+   "foot": [
+    197.8,
+    198
+   ]
+  },
+  "ar_counter": {
+   "kind": "COVER",
+   "h": 2.4,
+   "name": "THE COUNTER",
+   "stage": "finished",
+   "src": "arsenal/ar_counter.webp",
+   "w": 300,
+   "h_px": 259,
+   "foot": [
+    180.8,
+    229
+   ]
+  },
+  "ar_sandbags": {
+   "kind": "LOW_COVER",
+   "h": 0.85,
+   "name": "SANDBAGS",
+   "stage": "finished",
+   "src": "arsenal/ar_sandbags.webp",
+   "w": 369,
+   "h_px": 216,
+   "foot": [
+    172.4,
+    189
+   ]
+  },
+  "ar_barricade": {
+   "kind": "LOW_COVER",
+   "h": 2.1,
+   "name": "A DRILL BARRICADE",
+   "stage": "finished",
+   "src": "arsenal/ar_barricade.webp",
+   "w": 369,
+   "h_px": 197,
+   "foot": [
+    180.4,
+    167
+   ]
+  },
+  "ar_ammo": {
+   "kind": "COVER",
+   "h": 1.3,
+   "name": "AMMO CRATES",
+   "stage": "finished",
+   "src": "arsenal/ar_ammo.webp",
+   "w": 378,
+   "h_px": 163,
+   "foot": [
+    189.4,
+    130
+   ]
+  },
+  "ar_drums": {
+   "kind": "LOW_COVER",
+   "h": 0.9,
+   "name": "DRUMS",
+   "stage": "finished",
+   "src": "arsenal/ar_drums.webp",
+   "w": 344,
+   "h_px": 156,
+   "foot": [
+    172.4,
+    129
+   ]
+  },
+  "ar_racks": {
+   "kind": "WALL",
+   "h": 3.2,
+   "name": "GUN RACKS",
+   "stage": "finished",
+   "src": "arsenal/ar_racks.webp",
+   "w": 516,
+   "h_px": 341,
+   "foot": [
+    258.3,
+    340
+   ]
+  },
+  "ar_tank": {
+   "kind": "WALL",
+   "h": 2.7,
+   "name": "A TANK",
+   "stage": "finished",
+   "src": "arsenal/ar_tank.webp",
+   "w": 516,
+   "h_px": 311,
+   "foot": [
+    258.3,
+    293
+   ]
+  },
+  "ar_helicopter": {
+   "kind": "WALL",
+   "h": 3.65,
+   "name": "A HELICOPTER",
+   "stage": "finished",
+   "src": "arsenal/ar_helicopter.webp",
+   "w": 515,
+   "h_px": 339,
+   "foot": [
+    258.0,
+    327
+   ]
+  },
+  "ar_humvee": {
+   "kind": "WALL",
+   "h": 1.9,
+   "name": "A HUMVEE",
+   "stage": "finished",
+   "src": "arsenal/ar_humvee.webp",
+   "w": 515,
+   "h_px": 297,
+   "foot": [
+    257.7,
+    279
+   ]
+  },
+  "ar_wall_ew": {
+   "kind": "WALL",
+   "h": 3.65,
+   "name": "THE ARSENAL'S WALL",
+   "stage": "finished",
+   "src": "arsenal/ar_wall_ew.webp",
+   "w": 516,
+   "h_px": 184,
+   "foot": [
+    258.2,
+    175
+   ]
+  },
+  "ar_wall_ns": {
+   "kind": "WALL",
+   "h": 3.65,
+   "name": "THE ARSENAL'S WALL",
+   "stage": "finished",
+   "src": "arsenal/ar_wall_ns.webp",
+   "w": 52,
+   "h_px": 531,
+   "foot": [
+    26.7,
+    530
+   ]
+  }
+ },
+ "how_it_lays": {
+  "the firing range": "ar_backstop runs north to south a tile long, sand to the west and its plates facing the line, so the column of K is one backstop; ar_booths is nine booths north to south a tile long, so a run of B is the firing line; ar_racks is three runs a tile long.",
+  "the vehicle hall": "ar_tank is one tank east to west, its gun west, so MMM is three on display nose to tail; ar_helicopter one fuselage with its rotor tied fore and aft, so HHHH is four; ar_humvee two side by side."
+ },
+ "bytes": {
+  "floor": 113082,
+  "ceiling": 31026
+ },
+ "ceiling": {
+  "sheet": "arsenal/arsenal_ceiling.webp",
+  "bays": [
+   5,
+   5
+  ],
+  "bay_px": [
+   129,
+   91
+  ],
+  "covers": [
+   10,
+   10
+  ],
+  "what": "the range's steel roof from under it: the deck, the girders, the open-web joists, a skylight and a dead lamp in every bay, and two overhead baffles across the lanes in every bay",
+  "contract": "arsenal.json 'ceiling' (COMBAT FOUR's: the fight draws it over the board at that alpha, rule 451(a)); five bays by five that repeat"
+ }
+}
