@@ -3,7 +3,24 @@
 # FIXES THREE (the chat answers to 'fixes 3', 11/21; FIXES 2 stopped on a spent model limit) carries this file on: same job, blocks named FIXES THREE.
 # FIXES FOUR (the chat answers to 'fixes 4', 11/27; FIXES 3 wrote HANDOFF READY at 02:13 11/27) carries this file on: same job, blocks named FIXES FOUR.
 # FIXES FIVE (the chat answers to 'fixes 5', 11/27; FIXES 4 wrote HANDOFF READY 11/27) carries this file on: same job, blocks named FIXES FIVE.
-FIXES FIVE (session_01GKDyuwkkCUgRe2NpmrgqwP): 11/28 (d) LATEST -- HANDOFF READY (this session's context is long: the next round goes to a
+# FIXES SIX (the chat answers to 'fixes 6', 11/28; FIXES 5 wrote HANDOFF READY 11/28) carries this file on: same job, blocks named FIXES SIX.
+FIXES SIX (session_01GKDyusWv8GAMztcUjyBUzh): 11/28 (a) LATEST -- [the new reds] IN FLIGHT, RUN's four walked. BUILD 11/28x - HIS MEN ON
+TIME, BUILT, NOT YET SEEN. Record: records/BOHEMIA_FIXES_SIX_THE_LAST_OF_THE_NEW_REDS_11_28_26.md.
+REAL, WHERE IT LIVES: the shell's FIRST PLAY (__FIRST_PLAY_IS_LIGHT__) asked the map w.MODE, and the map's MODE is a let (never on its
+window), so 'the map is his first screen' never came and a game begun on the map held his men's sheets to the 45 s fallback (the bench:
+his stand-in for 42 s). The map now says it once, beside its MODE: window.mapMode() and window.mapIsHisScreen() (up, his picks in, no
+town over it, no new game on its way into its first town: START_TOWN). The shell's two readers ask it (first play; the fight put back
+after a reload, whose cw.Function copy is gone). A first try ('city, no town') fired under the squad tape on a stranger's new game and
+FIRST PLAY IS LIGHT went red at 36.9 MB: measured, then fixed with START_TOWN; the stranger is back at his town, 18.9 MB, 5/0.
+GATE YOUR MAIN GUY LEADS THE WALK 18/0: waits for rigAllReady; new Y0 (bench), Y0s (a stranger: his town), Y0m PLANTED (45 s); Y3's
+pair drawn at one instant (the map's clock held: a ticking idle frame read a crew man's head as his, 2 runs in 4 on the computer).
+ALSO: THE FIGHT OPENS THE FIGHT 17/0 alone, struck off the quarantine (THE RED DEBT 390/306). LOAD (green alone): THE MAP FRAMES AROUND
+THE PHONE 24/0 (260 s), THE MAP FITS YOUR JOBS 12/0 (244 s).
+NEXT, IN THIS ORDER: ANY SIDE OF A TOWN IS ITS DOOR (RUN); PEOPLE 22 (3 reds); ANIMATION 18 (1); BOSSES' newest three (4 TO 6, 7 TO 9,
+THE HARD PLACES); WORLD 14's last views; AUTO AT 4X's A6 under the full cap; then the fresh full-suite line (sharded).
+Never send_later or anything that waits on a tap.
+
+FIXES FIVE (session_01GKDyuwkkCUgRe2NpmrgqwP): 11/28 (d) -- HANDOFF READY (this session's context is long: the next round goes to a
 fresh FIXES session on this block). [the new reds] IN FLIGHT, about 78 of the 95 walked. Record: records/BOHEMIA_FIXES_FIVE_THE_REST_OF_THE_
 NEW_REDS_11_27_26.md (sections 0 to 7: every gate walked, its verdict, the cause and where it lives). Shipped this session (all on main):
 9983d2bdc (4 stale), 9c8626704 BUILD 11/28j A NAME IS NEVER CUT (live, pages SUCCESS), 4d673b6d4 (3 stale).

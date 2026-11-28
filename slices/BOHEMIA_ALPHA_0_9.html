@@ -1588,7 +1588,7 @@ var BOH_FRONT_LOGO_B64 = "iVBORw0KGgoAAAANSUhEUgAAAZAAAACCCAIAAADntAm/AADrU0lEQV
        silent with every source check still green. The gate caught it.) -->
   <div id="standalonenote" style="display:none;position:absolute;left:14px;right:14px;bottom:34px;
        font:11px ui-monospace,monospace;color:#8d7c5e;letter-spacing:1px;line-height:1.5;text-align:center"></div>
-  <div id="buildstamp" style="position:absolute;bottom:10px;left:0;right:0;text-align:center;font:10px ui-monospace,monospace;color:#6a5a3e;letter-spacing:2px">BUILD 11/28w - HIS PLACE, SHARP AND WALKING</div>
+  <div id="buildstamp" style="position:absolute;bottom:10px;left:0;right:0;text-align:center;font:10px ui-monospace,monospace;color:#6a5a3e;letter-spacing:2px">BUILD 11/28x - HIS MEN ON TIME</div>
   <!-- THIS TAG CLOSES THE FRONT SPLASH. IT IS ON ITS OWN LINE ON PURPOSE.
        Twice on 8/2 a lane updating the build stamp above ate it, which nested
        the whole app inside the splash - so tapping the splash hid the splash
@@ -13070,7 +13070,7 @@ window.addEventListener('message', function(ev){
     if(CITYFIGHT || document.body.classList.contains('nf-on')){ clearInterval(iv); return; }
     var cf = document.getElementById('cityFrame'), cw = cf && cf.contentWindow, up = false;
     try{ var ti = document.getElementById('title'), fr = document.getElementById('front');
-      var mode = cw && new cw.Function('return typeof MODE !== "undefined" ? MODE : null')();
+      var mode = cw && typeof cw.mapMode === 'function' ? cw.mapMode() : null;   /* the map's one word for its mode (its window.mapMode, beside its MODE) */
       up = !!(cw && cw.RESTORE_ANSWERED && mode === 'city' && typeof cw.cityHandOver === 'function' && cf.offsetParent !== null
         && !(ti && !ti.classList.contains('gone')) && !(fr && getComputedStyle(fr).display !== 'none')); }catch(_e){ up = false; }
     if(!up){ steady = 0; return; }
@@ -23649,7 +23649,10 @@ drawLogoBig();requestAnimationFrame(loop);
       town = !!(L && L.open && L.frame && L.frame.style.display === 'block'); ready = town && !!L.ready;
       /* and drawn: the town's own picture is in (its picIn), so nothing held races the picture he is looking at */
       if (ready){ var sw = L.frame.contentWindow, BS = sw && sw.BohemiaSettlement; if (BS && typeof BS.picIn === 'function' && !BS.picIn()) ready = false; }
-      map = !town && w.MODE === 'city'; }catch(_e){}
+      /* the map's own word that it is his screen (its window.mapIsHisScreen, beside its MODE): up, his picks in, no town over it and
+         none on its way (the chair and the squad tape come first). Before, w.MODE: a let, never on the map's window, so this never
+         came and a game begun on the map held his men to the 45 s line (FIXES 6, 11/28) */
+      map = !town && typeof w.mapIsHisScreen === 'function' && w.mapIsHisScreen(); }catch(_e){}
     if (ready){ townUp = townUp || now; if (now - townUp >= 1500) return reach('the town he starts in'); } else townUp = 0;
     if (map && now - began >= 2500) return reach('the map, no town');
     if (now - began >= 45000) reach('45 s after BEGIN');

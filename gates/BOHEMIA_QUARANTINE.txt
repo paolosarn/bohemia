@@ -248,7 +248,6 @@ THE FIGHT BY HAND, QUICKER | COMBAT | 11/10 | UNSURE: without a browser the free
 THE FIGHT HOLDS THE WHOLE GRID | COMBAT | 11/10 | LOAD: 240 rolled fights under the 600 s cap
 THE FIGHT IS CLOSE | TUNING | 11/10 | ALIVE STALE (an old gate, before 10/1): the fight is close (rule 370, TUNING); stale: harness failure (browser did not launch / timed out); re-run alone before judging; first failing line on d97cecd3: timed out at 600 s in the pack (re-run it alone first: it may be load)
 THE FIGHT ON THE LIVE PATH | COMBAT | 11/10 | ROAD: patched (d702674c)
-THE FIGHT OPENS THE FIGHT | FIXES, UI | 11/10 | UNSURE: L1 LEVEL UP on the end screen: which part failed needs a run alone
 THE FIGHT READS ONLY SOURCED NUMBERS | COMBAT TWO | 11/10 | STALE + REAL: three legs re-aimed (the camp kit fetch rule 406(b)/442(a), the swing's breath list rule 313, offThread 764f1571); REAL SMALL: the fight's rules type 44 numbers no data row backs (an unarmed foe's 10 damage and 50 skill, the forced-shot cap 95, STREET_RING 10, a 0.1 tie-break from 145d
 THE FIGHT SAVES AT ITS START | FINISHER | 11/10 | LOAD: timed out with no leg printed (60 s and 90 s waits)
 THE FIGHTS MUSIC YOU CAN HEAR | SOUNDS | 11/10 | UNSURE: its road step patched (d702674c); the dB numbers on a run alone decide

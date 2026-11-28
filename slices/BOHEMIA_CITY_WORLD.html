@@ -40555,6 +40555,19 @@ function clockStr(){ const h=(T.min/60)|0, m=Math.floor(T.min%60); return 'DAY '
 })(typeof window!=='undefined'?window:(typeof globalThis!=='undefined'?globalThis:this));
 
 let MODE='city';                       // 'city' | 'human'
+/* THE MAP SAYS ITS MODE (FIXES 6, 11/28, rule 495(a)(b)): MODE is a top-level let, so it is never a property of this window and
+   the shell's w.MODE read undefined for ever: FIRST PLAY's 'the map, no town' (2.5 s after BEGIN with the map his screen) never came,
+   and a game that began on the map held his men's sheets to the 45 s fallback (measured on the bench: him the flat mark for 42 s).
+   The one way a page outside this frame reads the mode; the shell's two readers (first play, the fight put back) call it.
+   And whether the map is HIS SCREEN, asked by the shell's first play: the map is up (city), the new game's picks are in (LOOP.start,
+   handed in at BEGIN: the frame may boot after it on a slow phone), no town is over it, and no new game is on its way into its first
+   town (START_TOWN, RUN THREE's rule 236: the barber's chair, the squad up close, then the town). MEASURED, a plain 'city and no town'
+   fired during the squad tape on a stranger's NEW GAME (4 s after BEGIN at 4x CPU) and 36.9 MB came in before his town opened. */
+try { window.mapMode = function(){ return MODE; };
+  window.mapIsHisScreen = function(){
+    try { if (MODE !== 'city' || typeof LOOP === 'undefined' || !LOOP.start || mapUnderATown()) return false;
+      return !(typeof START_TOWN !== 'undefined' && START_TOWN.on && !START_TOWN.opened); } catch (_e) { return false; } };
+} catch (_e) {}
 const city={x:0,y:0};                  // marker on overmap slots
 /* __WORKING_DISTRICT__ (Paolo 8/2: "it keeps opening up in the very center of the map
    instead of the district that we're working on ... I should be starting off there").
