@@ -15,6 +15,8 @@
      H4 A CUT CELL DRAWN BRINGS THE WHOLE BACK: a cell the cut let go, drawn, has the whole sheet back on the board within 5 s, the same
         pixels as the whole
      H5 THE BOARD PLAYS ON: twenty seconds of AUTO after the cuts, no page error, men drawn every second
+     H7 THE RING IS PAINTED ONCE (COMBAT SIX 11/28): the ring round the board is painted one time in the board's first seconds (its key
+        was read before its deal, so every fight painted it twice), and the ground's halves decode in two lanes
      H6 THE END SCREEN LETS GO (through the demo: a won fight from the map, the phone slowed 4x): under the end screen every held and
         melee sheet is gone and every body sheet holds only its dead; the men's pictures (body, gun, face, held and melee sheets) at the end
         screen are at most 15% of what they were in the fight; LEAVE takes him home with no page error
@@ -36,11 +38,11 @@ function sides(nm, nb) {
   for (let i = 0; i < nb; i++) band.push(i % 4 === 3 ? 'brigand_marksman' : 'brigand_thug');
   return { company, band };
 }
-async function bare(night, whole) {
+async function bare(night, whole, extra) {
   const P = sides(11, 16);
   const fo = { seed: 7, kind: 'suburb', night: !!night, deploy: false, formation: null, auto: true, company: P.company, cap: 11, band: P.band, party: { band: P.band, count: 16, rolled: true } };
   const d = await D.open({ file: 'BOHEMIA_FIGHT.html', bare: true, profile: 'phone_portrait',
-    arm: 'try{localStorage.setItem("bohemia.fight.speed","1")}catch(e){};' + (whole ? 'window.__SHEETS_WHOLE=true;' : '') + 'window.FIGHT_OPTS=' + JSON.stringify(fo) + ';' });
+    arm: 'try{localStorage.setItem("bohemia.fight.speed","1")}catch(e){};' + (whole ? 'window.__SHEETS_WHOLE=true;' : '') + (extra || '') + 'window.FIGHT_OPTS=' + JSON.stringify(fo) + ';' });
   const errs = []; d.page.on('pageerror', e => errs.push(String(e.message || e).slice(0, 200)));
   const f = d.page.mainFrame();
   for (let i = 0; i < 120; i++) { if (await f.evaluate(() => !!(window.FIGHT && FIGHT.S && UI.board && typeof sheetsHeldSweep === 'function')).catch(() => false)) break; await sleep(500); }
@@ -55,6 +57,8 @@ const KILL = (K) => { const looks = []; FIGHT.S.units.forEach(v => { if (v.side 
   FIGHT.S.units.forEach(v => { if (only.indexOf(lookOf(v).file) >= 0) { v.dead = true; v.hp = 0; v._fallAt = performance.now() - beatMs() * 9; v.seenFall = true; } });
   return only; };
 /* in the page: one cell of s drawn off what the board holds now and off the whole sheet fetched again, the night's colour or not: same? */
+/* every ring painted (not a kept one handed back), counted from the page's first script on */
+const RING_ARM = "window.__RING_PAINTS=[];window.addEventListener('DOMContentLoaded',function(){try{var rc=ringCanvas;ringCanvas=function(){var k=FIGHT_UI.ringC,t=performance.now(),c=rc.apply(this,arguments);if(c!==k||FIGHT_UI.ringC!==k)__RING_PAINTS.push(performance.now()-t);return c;};}catch(e){}});";
 const SAME = async (a) => { const s = a.s, cells = a.cells, night = a.night;
   const Q = UI.imgs[s]; if (!Q) return { err: 'no sheet ' + s };
   let W = await sheetAgain(s); if (!W) return { err: 'no whole ' + s };
@@ -68,9 +72,13 @@ const SAME = async (a) => { const s = a.s, cells = a.cells, night = a.night;
 
 (async () => {
   console.log('\nTHE FIGHT HOLDS WHAT IT SHOWS\n');
-  /* ---- the day: H1, H2, H4, H5 ---- */
+  /* ---- the day: H1, H2, H4, H5, H7 ---- */
   {
-    const { d, f, errs } = await bare(false);
+    const { d, f, errs } = await bare(false, false, RING_ARM);
+    await sleep(4000);
+    const ring = await f.evaluate(() => ({ paints: (window.__RING_PAINTS || []).length, ms: (window.__RING_PAINTS || []).map(Math.round), lanes: typeof GROUND_LANES === 'number' ? GROUND_LANES : null }));
+    ok('H7 THE RING IS PAINTED ONCE: the ring round the board painted one time in the board\'s first seconds (its key read before its deal: twice), the ground decoded in two lanes',
+      ring.paints === 1 && ring.lanes === 2, ring.paints + ' paints (' + ring.ms.join(', ') + ' ms), ' + ring.lanes + ' lanes');
     const before = await f.evaluate(() => FIGHT_PICS());
     const dead = await f.evaluate(KILL, 4);
     const cuts = await f.evaluate(SETTLE);

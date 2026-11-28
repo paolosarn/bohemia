@@ -7153,6 +7153,13 @@ function rigLater(s) {
    lands. Paolo 10/10 voted the ground 'at its own pixels' NO ('Can't tell difference'). window.__GROUND_FULL: the old way */
 const GROUND_K = 0.5;
 let GROUND_Q = Promise.resolve();
+/* the halves decode TWO AT A TIME, in two lanes (MEASURED, COMBAT SIX 11/28, the demo upright, CPU 4x: one at a time, the board waited 2.5 to
+   4.3 s after its last picture was in for twelve blocks to decode in a row, each a file read, a decode and two waits for a slowed page's
+   turn; the dive held its picture all that time). Two at once is two whole decodes alive at most (36 MB a moment, under the iPhone budget).
+   window.__GROUND_ONE_AT_A_TIME: the old way */
+const GROUND_LANES = window.__GROUND_ONE_AT_A_TIME ? 1 : 2, GROUND_QS = [];
+for (let i = 0; i < GROUND_LANES; i++) GROUND_QS.push(Promise.resolve());
+let GROUND_LANE = 0;
 /* a phone or a tablet only (the memory that kills the page is a phone's; a computer keeps the bake from the whole art, measured 30% crisper
    there, 10% on a phone) */
 const GROUND_TOUCH = (function () { try { return (navigator.maxTouchPoints | 0) > 0 || /iPhone|iPad|iPod|Android/i.test(navigator.userAgent || ''); } catch (e) { return false; } })();
@@ -7166,7 +7173,7 @@ function webpSize(buf) {
   } catch (e) {} return null;
 }
 function groundHalf(blob, s) {
-  const job = GROUND_Q.then(function () { return blob.slice(0, 32).arrayBuffer(); }).then(function (head) {
+  const lane = GROUND_LANE++ % GROUND_LANES, job = GROUND_QS[lane].then(function () { return blob.slice(0, 32).arrayBuffer(); }).then(function (head) {
     const G = DB.ground, wh = webpSize(head) || [G.block_tiles * G.tile_px[0], G.block_tiles * G.tile_px[1]];
     const w = Math.max(1, Math.round(wh[0] * GROUND_K)), h = Math.max(1, Math.round(wh[1] * GROUND_K));
     return createImageBitmap(blob, { resizeWidth: w, resizeHeight: h, resizeQuality: 'high' }).then(function (bm) {
@@ -7177,7 +7184,7 @@ function groundHalf(blob, s) {
       return createImageBitmap(c).then(function (sm) { c.width = 0; c.height = 0; return sm; });
     }).then(function (bm) { bm.half = true; UI.groundHalf = UI.groundHalf || {}; UI.groundHalf[s] = true; return bm; });
   });
-  GROUND_Q = job.catch(function () {});
+  GROUND_QS[lane] = job.catch(function () {});
   return job;
 }
 /* the pinch went past what the half shows: the whole blocks, one at a time, each replacing its half */
@@ -7188,6 +7195,7 @@ function groundFullCheck() {
   const artDrawn = UI.zoom * DPR > 1.02 && !UI.bakedOnly;
   if (!artDrawn && UI.zoom * UI.tw * DPR <= DB.ground.tile_px[0] * GROUND_K * 1.02) return;
   UI.groundFullAsked = true; UI.groundFullAt = performance.now();
+  GROUND_Q = Promise.all(GROUND_QS.concat([GROUND_Q])).then(function () {});   /* a whole block lands after every half still decoding, never under one */
   Object.keys(UI.groundHalf).forEach(function (s) {
     GROUND_Q = GROUND_Q.then(function () { return fetch(s).then(function (r) { return r.ok ? r.blob() : null; }).then(function (b) { return b ? createImageBitmap(b) : null; }); })
       .then(function (bm) { if (!bm) return; const old = UI.imgs[s]; bm.src = new URL(s, location.href).href; UI.imgs[s] = bm; delete UI.groundHalf[s];
@@ -7202,6 +7210,7 @@ function groundFullCheck() {
 const MEN_GRACE = 3000;
 function bakeBoard() {
   const G = DB.ground, B = FIGHT.S.boardDef, bt = G.block_tiles;
+  UI.bakeN = (UI.bakeN | 0) + 1;   /* this bake's own number: the ring is kept by it (ringCanvas) */
   UI.th = UI.tw * G.tile_px[1] / G.tile_px[0];
   const c = document.createElement('canvas');
   c.width = Math.round(UI.tw * FIGHT.S.w); c.height = Math.round(UI.th * FIGHT.S.h);
@@ -7786,9 +7795,13 @@ function dimCell(g, q, nx, ny, x, y, w, h) {
 }
 /* the ring baked once at half size (it is the map you look at, not the board you fight on), the night's colour on it */
 function ringCanvas() {
-  const S = FIGHT.S, G = DB.ground, bt = G.block_tiles, R = SURROUND_BLOCKS, key = UI.ringKey + ':' + !!S.night + ':' + UI.board;
+  /* the ring's deal first, then its key: the key read UI.ringKey before surround() had set it for this board, so the first ring of
+     every fight was kept under the last board's key (or none) and painted again whole on the next frame (MEASURED, COMBAT SIX 11/28:
+     two full paints of 64 to 518 ms in the first two frames at 4x). Kept by the bake's own number: the board itself in the key read
+     the same text for every board ('[object HTMLCanvasElement]'), so a fight dealt again on the page could be shown the last ring */
+  const S = FIGHT.S, G = DB.ground, bt = G.block_tiles, R = SURROUND_BLOCKS, ring = surround(), key = UI.ringKey + ':' + !!S.night + ':' + (UI.bakeN | 0);
   if (UI.ringC && UI.ringCKey === key) return UI.ringC;
-  const ring = surround(), nx = Math.ceil(S.w / bt), ny = Math.ceil(S.h / bt);
+  const nx = Math.ceil(S.w / bt), ny = Math.ceil(S.h / bt);
   /* __THE_RING_IS_ONE_CANVAS__ (COMBAT FIVE 11/27/26, VAMILY rule 484 as amended; Paolo 11/27: 'combat keeps crashing, like when I get
      into combat'). MEASURED (tools/bohemia_combat_five_canvas_census.js, the demo upright at 4x): the ring is about 24 MB of pixels, and
      a ring with a hole (its blocks still loading: exactly the first frames of a fight) was never kept, so EVERY FRAME of the board's

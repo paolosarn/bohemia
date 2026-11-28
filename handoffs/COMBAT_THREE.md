@@ -1,5 +1,21 @@
 # COMBAT THREE (combat 3), FROM 11/20 COMBAT FOUR (combat 4, rule 462: the same lane on a fresh model) -- the handoff block (written only by this lane, newest first; COMBAT TWO is archived, its block is handoffs/COMBAT_TWO.md)
 
+COMBAT SIX (combat-six-01gkdyut; the routine 'COMBAT SIX: the way in' 11/28; rules 407, 420, 484, 495, 461(c)): 11/28 LATEST -- BUILD 11/28zb - THE RING ONCE, THE GROUND TWO AT A TIME, BUILT, NOT YET SEEN.
+Record: records/BOHEMIA_COMBAT_SIX_THE_WAY_IN_ON_A_SLOWED_PHONE_11_28_26.md (the way in on one clock, what each part is, who owns it). No VOTE card: nothing he sees changes but the wait.
+WHERE THE CAUSES WERE (rule 495(e)), slices/BOHEMIA_FIGHT.html: ringCanvas built its key before surround() set this board's ring key, so every fight painted its ring
+TWICE in its first frames (64 to 705 ms each at 4x): the deal first, then the key, kept by the bake's number (UI.bakeN), not the board canvas as text. The ground's halves
+decoded one at a time: two lanes now (GROUND_LANES; window.__GROUND_ONE_AT_A_TIME the old way): 2,230 -> 1,776 ms on the fight's own page, the same fight replayed.
+THE WAY IN AT 4x (ENGAGE = 0): come 0.95 s, hold 3.84, fight start 5.76, ground 8.47, board 8.99, turn 11.35, his 13.29. Gate THE FIGHT HOLDS WHAT IT SHOWS H7 (new) red on main.
+*** FOR PLUMBER 8 (your nfWarm / nfOpen): at a 2.5 s card on the slowed phone the warm page is dropped at ENGAGE ('engaged before it was read': its document complete
+    293 ms before, its data not in), so the fight page is made cold at the camera's stop: 1.9 s from the hold to the fight's start. Keep a page whose document is complete
+    to finish its data, or open it when the party is first seen. Under the hold the fight's build gets 8.4% of the main thread: 53% rendering, the phone 6.9%, the dive 6.8%,
+    the map 5.4%, nothing-pops 4.8% (checkVisibility 653 ms, getBoundingClientRect 327, querySelectorAll 231) (UI and MOTION's too). ***
+*** FOR RUN TWO / PLUMBER 8: the end screen draws about 3.5 s after its dark cover at 4x (the page read cold at the win); a warm end screen read during the fight. ***
+THE NEXT COMBAT CHAT'S JOBS (unchanged order below in COMBAT SIX's first block): (1b) the held and melee sheets in play; (2) the way in: the board's first frame (the ring
+and the board's first blit, ~1.8 s on this box's software canvas, likely far less on his iPhone: measure there or with PLUMBER 8's GPU numbers first); (3), (4) as written.
+[bb Battle Brothers reads the battle while its card is up]
+[analog horror: the tape should already be cued when he presses play]
+
 COMBAT SIX (combat-six-01gkdyut; VAMILY rule 484 as amended 11/27, his answer A; rules 407, 420, 495, 461(c)): 11/28 LATEST -- BUILD 11/28a - THE FIGHT HOLDS WHAT IT SHOWS, BUILT, NOT YET SEEN.
 Record: records/BOHEMIA_COMBAT_SIX_THE_FIGHT_HOLDS_WHAT_IT_SHOWS_11_27_26.md (every number, before and after). No VOTE card: a memory fix is the same pixels (gated).
 WHERE THE CAUSE WAS (rule 495(e)): the fight's sheet loaders kept every sheet whole to the end; the fix is in the packed sheets' own block of slices/BOHEMIA_FIGHT.html
