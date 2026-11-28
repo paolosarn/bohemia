@@ -116,6 +116,14 @@ function purse(quiet) {
    skulls' base men x 0.94 x (strength / 100)^0.89 held 0.75..5, at most job.max, SEEN IT's level), so the clout is earned off the men
    really met. One world, three pay rules: the old 30 a skull, the time-and-risk base, and the base grown by the men
    (engine/bohemia_job_pay.js sized()). opt.exp / opt.cap try a size row without writing it. */
+/* the men a job of these skulls deals a company of this strength: the map's party math (partyMath('job'), records/target/bb/party_math.json
+   job_bb, SEEN IT's level) read off the same file, for the probes (the live game reads the map's own function) */
+function dealt(s, S) {
+  const PM = J(path.join(ROOT, 'records/target/bb/party_math.json')), B = PM.job_bb.value, JM = PM.job.value;
+  const dm = (PM.difficulty_count_mult.value || [])[PM.difficulty_by_pick.value.seen] || 1;
+  const bm = Math.max(B.mult_min, Math.min(B.mult_max, B.k * Math.pow(S / 100, B.exp)));
+  return Math.max(JM.min, Math.min(JM.max, Math.floor(B.base_men[String(s)] * bm * dm + 0.5)));
+}
 function strong(quiet, opt) {
   opt = opt || {};
   const { PAY, rows } = jobs(), R = J(path.join(ROOT, 'records/target/bb/renown.json')), PM = J(path.join(ROOT, 'records/target/bb/party_math.json'));
@@ -128,7 +136,7 @@ function strong(quiet, opt) {
   const order = []; for (let k = 0; k < 6; k++) { const s = rows.slice(); for (let i = s.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [s[i], s[j]] = [s[j], s[i]]; } order.push(...s); }
   const oldRule = r => r.before > 0 ? r.before : r.skulls * PAY.floor_per_skull.value;
   const level = (d, from) => Math.min(11, 1 + Math.floor(Math.max(0, d - from) / perLevel));
-  const count = (s, S) => { const bm = Math.max(B.mult_min, Math.min(B.mult_max, B.k * Math.pow(S / 100, B.exp))); return Math.max(JM.min, Math.min(JM.max, Math.floor(B.base_men[String(s)] * bm * dm + 0.5))); };
+  const count = dealt;
   function run(rule) {
     let bats = start, clout = 0, t = 0, i = 0; const men = [1, 1, 1]; const day = {};
     for (let d = 1; d <= 50; d++) {
@@ -166,4 +174,4 @@ if (require.main === module) {
   else if (a.includes('--purse')) purse();
   else bake(true);
 }
-module.exports = { jobs, bake, table, purse, strong };
+module.exports = { jobs, bake, table, purse, strong, dealt };

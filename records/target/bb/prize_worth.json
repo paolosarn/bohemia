@@ -1,0 +1,118 @@
+{
+ "_about": "ECONOMY FIVE 11/28 (VAMILY rule 493(c): 'a prize only the hard thing gives (gear no stall sells, a battery haul, a man who joins) so it is worth the blood'; ECONOMY FOUR's handoff job 2: the champions' drops and the lairs' gear against the one price table). What the hard things give, held against what they cost: a champion's named piece is worth its Battle Brothers twin (the wiki's own named worth), never under its plain piece by floor_x; a boss's hoard is at least the hard job a company built for the bosses is offered. tools/bohemia_economy_prize_worth.js reads this file and moves the numbers (weapons.json value with value_by; a lair's haul through the one table, records/target/bb/battery_table.json, stamp). A modder edits this file and runs the tool.",
+ "draft": true,
+ "named_wiki": {
+  "value": {
+   "Named Axe": 4000,
+   "Named Orc Axe": 2400,
+   "Named Battle Whip": 2200,
+   "Named Cleaver": 3800,
+   "Named Khopesh": 3200,
+   "Named Orc Cleaver": 2400,
+   "Named Dagger": 1500,
+   "Named Qatal Dagger": 3000,
+   "Named Flail": 3400,
+   "Named Three-Headed Flail": 3400,
+   "Named Warhammer": 4200,
+   "Named Mace": 4000,
+   "Named Goblin Skewer": 2000,
+   "Named Spear": 3200,
+   "Named Cruel Falchion": 2600,
+   "Named Fencing Sword": 4000,
+   "Named Shamshir": 4000,
+   "Named Sword": 4200,
+   "Named Bardiche": 4600,
+   "Named Greataxe": 4600,
+   "Named Heavy Rusty Axe": 3400,
+   "Named Longaxe": 3000,
+   "Named Crypt Cleaver": 3200,
+   "Named Rusty Warblade": 3200,
+   "Named Two-Handed Scimitar": 3200,
+   "Named Two-Handed Flail": 2800,
+   "Named Polehammer": 3200,
+   "Named Two-Handed Hammer": 4000,
+   "Named Two-Handed Skull Hammer": 3200,
+   "Named Polemace": 2600,
+   "Named Two-Handed Mace": 3400,
+   "Named Two-Handed Spiked Mace": 3000,
+   "Named Billhook": 3200,
+   "Named Bladed Pike": 2200,
+   "Named Jagged Pike": 2400,
+   "Named Pike": 2800,
+   "Named Swordlance": 3200,
+   "Named Warscythe": 2800,
+   "Named Spetum": 2800,
+   "Named Greatsword": 4600,
+   "Named Warbrand": 4000,
+   "Named Executioner's Sword": 4300,
+   "Named Pollaxe": 4200,
+   "Named Estoc": 2600,
+   "Named Reinforced Boondock Bow": 2200,
+   "Named Warbow": 4600,
+   "Named Crossbow": 4400,
+   "Named Handgonne": 5000,
+   "Named Javelins": 1400,
+   "Named Throwing Axes": 1400
+  },
+  "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz bb_all/1403_Named Weapons.txt (the Worth column, every named weapon on the page, 50)",
+  "quote": "The item tables contain in-game possible values (minima and maxima if applicable) extrapolated from the game scripts"
+ },
+ "twins": {
+  "value": {
+   "fighting_axe": "Named Axe",
+   "greataxe": "Named Greataxe",
+   "masterwork_bow": "Named Warbow",
+   "military_cleaver": "Named Cleaver",
+   "two_handed_scimitar": "Named Two-Handed Scimitar",
+   "heavy_crossbow": "Named Crossbow",
+   "qatal_dagger": "Named Qatal Dagger",
+   "estoc": "Named Estoc",
+   "three_headed_flail": "Named Three-Headed Flail",
+   "two_handed_flail": "Named Two-Handed Flail",
+   "warhammer": "Named Warhammer",
+   "two_handed_hammer": "Named Two-Handed Hammer",
+   "heavy_southern_mace": "Named Mace",
+   "two_handed_flanged_mace": "Named Two-Handed Mace",
+   "pollaxe": "Named Pollaxe",
+   "fighting_spear": "Named Spear",
+   "spetum": "Named Spetum",
+   "noble_sword": "Named Sword",
+   "greatsword": "Named Greatsword",
+   "bundle_of_heavy_throwing_axes": "Named Throwing Axes"
+  },
+  "why": "OURS: the plain piece a named piece is made from (records/target/bb/armory.json between) and the wiki's named weapon of the same piece or, where the wiki names none of that exact piece, of its class and grip (the Heavy Southern Mace's twin is the Named Mace, the Two-Handed Flanged Mace's the Named Two-Handed Mace, the Masterwork Bow's the Named Warbow). A plain piece with no named twin on the page (the Nomad Sling, the Two-Handed Mallet) takes the median of the twins' own markups over their plain pieces"
+ },
+ "floor_x": {
+  "value": 1.25,
+  "why": "OURS: a named piece is never worth under a quarter over its plain piece. The wiki's Named Estoc reads 2,600 like its plain Estoc; every other twin is 1.3 to 4.7 times its plain piece (THE GUNS GROW UP holds named over plain)"
+ },
+ "cap_band": {
+  "value": "gear_piece_catalog",
+  "why": "what comes out stays inside the catalog's band (battery_table.json catalogs.band, 1 to 1,000 AA): ARMORY 3's flat three times put the champion's bow at 1,050, the dearest thing in the game"
+ },
+ "lair": {
+  "value": {
+   "company": {
+    "men": 5,
+    "level": 11,
+    "kit_strength": 180
+   },
+   "skulls": 3,
+   "yard": "median",
+   "step": 30,
+   "round_to": 10
+  },
+  "why": "A boss's hoard (records/target/bb/boss_act_one.json bosses[*].lair.haul) is at least the hard job a company built for the bosses is offered (rule 493(d): five men at their best, strength 180, JOBS 2 and BESTIARY 3's measure): the median three-skull killing job on the board (job_pay.json pays), sized to the men it deals that company (job_pay.json size: 13 of a base 8) and at the top of CLOUT (renown.json pay_mult.to, x4.5), neutral standing; then the ladder's own step a boss (30, BOSSES' 300 to 540 ladder kept), rounded up to 10. A lair is one fight against the boss and seven of his, a champion among them, and it hands over gear no stall sells besides: more than the hard job, never the dearest contract's three fights. Battle Brothers: a location's loot is its treasure and named items, and location difficulty does not follow the roster (bb_all/0828_Game Mechanics.txt L107), so the hoard is fixed by who he is, never by the company",
+  "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz bb_all/0828_Game Mechanics.txt L107; records/target/bb/job_pay.json; records/target/bb/renown.json"
+ },
+ "words": {
+  "value": {
+   "lair_card": "the boss's hoard is said by the fall card (BOSSES' lair.card), its number the table's"
+  },
+  "draft": true
+ },
+ "scope": {
+  "value": "champions",
+  "why": "the champions' named pieces only (armory.json named.champion): Battle Brothers' champion always carries a named item and its worth is on the wiki (bb_all/0363, 1403). A boss's own piece (named.guarded_by) is the legendary kind, the prize of a lair, and stays over a champion's: ARMORY 3's three times its plain piece stands (THE SMITH's Last Hammer 690 over a champion's Named Warhammer 420)"
+ }
+}

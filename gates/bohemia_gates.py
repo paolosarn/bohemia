@@ -8695,6 +8695,13 @@ GATES = [
      "never moves; Z3 the strong purse a raise from day 20 and under double the old rule every day; Z4 the offer is the old sum part for "
      "part; Z5 one sum (the map's loopJobPay and the town's payShown both the engine's); Z6 the row sourced, the words draft. green at "
      "registration, 6/0", False),
+    ('THE PRIZES ARE WORTH THE BLOOD', ['node', 'gates/the_prizes_are_worth_the_blood_gate.js'],
+     "ECONOMY FIVE 11/28, rule 493(c) ('a prize only the hard thing gives... so it is worth the blood'). records/BOHEMIA_ECONOMY_FIVE_"
+     "THE_PRIZES_WORTH_11_28_26.md; records/target/bb/prize_worth.json (the wiki's 50 named worths, bb_all/1403), tools/bohemia_economy_"
+     "prize_worth.js: W1 every champion's named piece at its wiki twin or the median markup, over its plain piece, under the catalog's "
+     "most; W2 a boss's own piece over a champion's; W3 every lair's hoard over the median hard job five killers are offered, rising, in "
+     "its band; W4 the pockets and the hoards in the one table, the table whole; W5 the files are the tool's; W6 sourced; P1 planted. "
+     "green at registration, 7/0", False),
     ('THE PAY FOLLOWS THE MEN (demo)', ['node', 'gates/the_pay_follows_the_men_gate.js', 'demo', 'phone_portrait'],
      "ECONOMY FIVE gate: THE REAL PAGE (demo | alpha [phone_portrait | phone_landscape]): P1 twelve men of level seven are paid more than "
      "three for the same killing job on the phone's board, the engine's number, a walk the same; P2 the town's board by real taps says "

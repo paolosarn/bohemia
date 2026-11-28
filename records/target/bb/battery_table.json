@@ -131,6 +131,11 @@
    "min": 1,
    "max": 2500,
    "say": "the most one job ever pays is ten car batteries: a crew can carry it"
+  },
+  "a_hoard": {
+   "min": 300,
+   "max": 2500,
+   "say": "a boss's hoard is three or four car batteries: more than the hard job a company built for him is offered (records/target/bb/prize_worth.json lair)"
   }
  },
  "catalogs": {
@@ -556,6 +561,24 @@
    "what": "the two things a boss's verb makes (a pipe gun, a pressed plate)",
    "band": "gear_piece",
    "owner": "BOSSES"
+  },
+  {
+   "file": "records/target/bb/boss_act_one.json",
+   "paths": [
+    "bosses[*].lair.haul"
+   ],
+   "what": "a boss's hoard when he falls in his lair (the fall card's +N BATTERIES), at least the hard job a company built for the bosses is offered (ECONOMY FIVE 11/28, prize_worth.json)",
+   "band": "a_hoard",
+   "owner": "BOSSES"
+  },
+  {
+   "file": "records/target/bb/bohemia_enemies.json",
+   "paths": [
+    "numbers.champion.value.prize_batteries[*]"
+   ],
+   "what": "the batteries in a champion's pockets when he falls, beside his named piece (BESTIARY 4, rule 493(c))",
+   "band": "prize",
+   "owner": "BESTIARY"
   },
   {
    "file": "records/target/bb/implants.json",
@@ -2474,6 +2497,12 @@
    "board_people.rows[id=jb-escort-water].pay": 38,
    "board_people.rows[id=jb-escort-trunks].pay": 64,
    "board_people.rows[id=jb-escort-strongbox].pay": 168,
+   "board_people.rows[id=jb-caravan-flour].pay": 40,
+   "board_people.rows[id=jb-caravan-copper].pay": 40,
+   "board_people.rows[id=jb-caravan-beans].pay": 40,
+   "board_people.rows[id=jb-caravan-insulin].pay": 80,
+   "board_people.rows[id=jb-caravan-cells].pay": 80,
+   "board_people.rows[id=jb-caravan-diesel].pay": 168,
    "board_people.rows[id=jb-watch-clinic].pay": 85,
    "board_people.rows[id=jb-watch-tunnel].pay": 137,
    "board_people.rows[id=jb-watch-depot].pay": 189,
@@ -2513,6 +2542,12 @@
    "pays.jb-bid-tv-network.pay": 60,
    "pays.jb-bid-water-blues.pay": 34,
    "pays.jb-bid-water-reds.pay": 34,
+   "pays.jb-caravan-beans.pay": 40,
+   "pays.jb-caravan-cells.pay": 80,
+   "pays.jb-caravan-copper.pay": 40,
+   "pays.jb-caravan-diesel.pay": 168,
+   "pays.jb-caravan-flour.pay": 40,
+   "pays.jb-caravan-insulin.pay": 80,
    "pays.jb-carry-deed.pay": 20,
    "pays.jb-carry-fuses.pay": 30,
    "pays.jb-carry-insulin.pay": 11,
@@ -2675,7 +2710,20 @@
    "bosses[10].tooth.tax": 3,
    "bosses[12].verb.cost": 1,
    "bosses[8].verb.item.price": 120,
-   "bosses[9].verb.item.price": 13
+   "bosses[9].verb.item.price": 13,
+   "bosses[9].lair.haul": 830,
+   "bosses[10].lair.haul": 860,
+   "bosses[11].lair.haul": 890,
+   "bosses[12].lair.haul": 920,
+   "bosses[13].lair.haul": 950,
+   "bosses[14].lair.haul": 980,
+   "bosses[15].lair.haul": 1010,
+   "bosses[16].lair.haul": 1040,
+   "bosses[17].lair.haul": 1070
+  },
+  "records/target/bb/bohemia_enemies.json": {
+   "numbers.champion.value.prize_batteries[0]": 6,
+   "numbers.champion.value.prize_batteries[1]": 12
   },
   "records/target/bb/implants.json": {
    "implants[id=powered_arm].price": 1200,
@@ -2790,9 +2838,9 @@
    "paid": "11 AA"
   },
   "dearest_weapon": {
-   "is": 350,
-   "how": "masterwork_bow, 3500 crowns of worth at 10 to one",
-   "paid": "1 CAR BATTERY, 5 TOOL PACKS"
+   "is": 690,
+   "how": "named_last_hammer, 6900 crowns of worth at 10 to one",
+   "paid": "2 CAR BATTERIES, 9 TOOL PACKS, 10 AA"
   },
   "dearest_body_armour": {
    "is": 800,
@@ -2831,8 +2879,8 @@
   }
  },
  "count": {
-  "rows": 688,
-  "files": 18,
+  "rows": 711,
+  "files": 19,
   "copies": 167,
   "prose": 17
  }

@@ -10073,7 +10073,7 @@
    "armor_ignore_pct": 40,
    "fatigue": -11,
    "durability": 54,
-   "value": 940,
+   "value": 1030,
    "range": 6,
    "range_min": 6,
    "range_max": 6,
@@ -10124,7 +10124,8 @@
      "per_shot": 30
     },
     "worn_of": "throwaway_rocket"
-   }
+   },
+   "value_by": "ECONOMY FIVE 11/28 (records/target/bb/gun_street.json worn_share 0.55, the one table's worn share; ARMORY 3 wrote 50 for three of its new worn pieces and 55 for the rest): a beat-up piece is a little over half its clean one, 188 -> 103"
   },
   {
    "id": "worn_charge_drone",
@@ -10137,7 +10138,7 @@
    "armor_ignore_pct": 45,
    "fatigue": -7,
    "durability": null,
-   "value": 150,
+   "value": 170,
    "range": 8,
    "range_min": 1,
    "range_max": 8,
@@ -10189,7 +10190,8 @@
      "consumable": true
     },
     "worn_of": "charge_drone"
-   }
+   },
+   "value_by": "ECONOMY FIVE 11/28 (records/target/bb/gun_street.json worn_share 0.55, the one table's worn share; ARMORY 3 wrote 50 for three of its new worn pieces and 55 for the rest): a beat-up piece is a little over half its clean one, 30 -> 17"
   },
   {
    "id": "worn_scout_drone",
@@ -10202,7 +10204,7 @@
    "armor_ignore_pct": 45,
    "fatigue": -6,
    "durability": null,
-   "value": 300,
+   "value": 330,
    "range": 8,
    "range_min": 1,
    "range_max": 8,
@@ -10254,7 +10256,8 @@
      "consumable": true
     },
     "worn_of": "scout_drone"
-   }
+   },
+   "value_by": "ECONOMY FIVE 11/28 (records/target/bb/gun_street.json worn_share 0.55, the one table's worn share; ARMORY 3 wrote 50 for three of its new worn pieces and 55 for the rest): a beat-up piece is a little over half its clean one, 60 -> 33"
   },
   {
    "id": "worn_thermal_rifle",
@@ -11173,7 +11176,7 @@
    "armor_ignore_pct": 30,
    "fatigue": -8,
    "durability": 112,
-   "value": 8400,
+   "value": 4000,
    "range": 1,
    "range_min": 1,
    "range_max": 1,
@@ -11245,7 +11248,8 @@
      "finish": "blued",
      "story": "Every road crew's champion who held it took a toll with it. The haft is wrapped in a dead man's belt."
     }
-   }
+   },
+   "value_by": "ECONOMY FIVE 11/28 (rule 493(c); records/target/bb/prize_worth.json; records/BOHEMIA_ECONOMY_FIVE_THE_PRIZES_WORTH_11_28_26.md): the wiki's Named Axe is worth 4000 crowns (bb_all/1403_Named Weapons.txt), its plain Fighting Axe 2800"
   },
   {
    "id": "champ_axe_2",
@@ -11258,7 +11262,7 @@
    "armor_ignore_pct": 40,
    "fatigue": -11,
    "durability": 112,
-   "value": 7200,
+   "value": 4600,
    "range": "1/1 (Split Man) 1/6 (Round Swing)",
    "range_min": null,
    "range_max": null,
@@ -11345,7 +11349,8 @@
      "finish": "chrome",
      "story": "It took back trucks, doors and arms when the banks still sent men. Nobody sends anybody now."
     }
-   }
+   },
+   "value_by": "ECONOMY FIVE 11/28 (rule 493(c); records/target/bb/prize_worth.json; records/BOHEMIA_ECONOMY_FIVE_THE_PRIZES_WORTH_11_28_26.md): the wiki's Named Greataxe is worth 4600 crowns (bb_all/1403_Named Weapons.txt), its plain Greataxe 2400"
   },
   {
    "id": "champ_bow",
@@ -11358,7 +11363,7 @@
    "armor_ignore_pct": 35,
    "fatigue": -4,
    "durability": 154,
-   "value": 10500,
+   "value": 4600,
    "range": 7,
    "range_min": 7,
    "range_max": 7,
@@ -11429,7 +11434,8 @@
      "finish": "bone",
      "story": "Laminated from a casino's oak bar top. It shoots without a sound the cameras catch."
     }
-   }
+   },
+   "value_by": "ECONOMY FIVE 11/28 (rule 493(c); records/target/bb/prize_worth.json; records/BOHEMIA_ECONOMY_FIVE_THE_PRIZES_WORTH_11_28_26.md): the wiki's Named Warbow is worth 4600 crowns (bb_all/1403_Named Weapons.txt), its plain Masterwork Bow 3500"
   },
   {
    "id": "champ_cleaver_1",
@@ -11442,7 +11448,7 @@
    "armor_ignore_pct": 25,
    "fatigue": -8,
    "durability": 112,
-   "value": 5700,
+   "value": 3800,
    "range": 1,
    "range_min": 1,
    "range_max": 1,
@@ -11513,7 +11519,8 @@
      "finish": "blood",
      "story": "A butcher's cleaver from the meat line, honed until the line closed. It still smells of the line."
     }
-   }
+   },
+   "value_by": "ECONOMY FIVE 11/28 (rule 493(c); records/target/bb/prize_worth.json; records/BOHEMIA_ECONOMY_FIVE_THE_PRIZES_WORTH_11_28_26.md): the wiki's Named Cleaver is worth 3800 crowns (bb_all/1403_Named Weapons.txt), its plain Military Cleaver 1900"
   },
   {
    "id": "champ_cleaver_2",
@@ -11526,7 +11533,7 @@
    "armor_ignore_pct": 25,
    "fatigue": -10,
    "durability": 90,
-   "value": 7200,
+   "value": 3200,
    "range": 1,
    "range_min": 1,
    "range_max": 1,
@@ -11612,7 +11619,8 @@
      "finish": "blued",
      "story": "Made from a truck's leaf spring on a night shift. Whoever worked it never clocked out."
     }
-   }
+   },
+   "value_by": "ECONOMY FIVE 11/28 (rule 493(c); records/target/bb/prize_worth.json; records/BOHEMIA_ECONOMY_FIVE_THE_PRIZES_WORTH_11_28_26.md): the wiki's Named Two-Handed Scimitar is worth 3200 crowns (bb_all/1403_Named Weapons.txt), its plain Two-Handed Scimitar 2400"
   },
   {
    "id": "champ_crossbow",
@@ -11625,7 +11633,7 @@
    "armor_ignore_pct": 50,
    "fatigue": -8,
    "durability": 90,
-   "value": 9600,
+   "value": 4400,
    "range": 6,
    "range_min": 6,
    "range_max": 6,
@@ -11693,7 +11701,8 @@
      "finish": "brass",
      "story": "Its bolts are signed. Every man it puts down is a deal closed."
     }
-   }
+   },
+   "value_by": "ECONOMY FIVE 11/28 (rule 493(c); records/target/bb/prize_worth.json; records/BOHEMIA_ECONOMY_FIVE_THE_PRIZES_WORTH_11_28_26.md): the wiki's Named Crossbow is worth 4400 crowns (bb_all/1403_Named Weapons.txt), its plain Heavy Crossbow 3200"
   },
   {
    "id": "champ_dagger_1",
@@ -11777,7 +11786,8 @@
      "finish": "chrome",
      "story": "A dealer's knife from the Strip, kept in a sleeve for forty years. One tip, paid in full."
     }
-   }
+   },
+   "value_by": "ECONOMY FIVE 11/28 (rule 493(c); records/target/bb/prize_worth.json; records/BOHEMIA_ECONOMY_FIVE_THE_PRIZES_WORTH_11_28_26.md): the wiki's Named Qatal Dagger is worth 3000 crowns (bb_all/1403_Named Weapons.txt), its plain Qatal Dagger 1000"
   },
   {
    "id": "champ_dagger_2",
@@ -11790,7 +11800,7 @@
    "armor_ignore_pct": 45,
    "fatigue": -6,
    "durability": 90,
-   "value": 7800,
+   "value": 3250,
    "range": 1,
    "range_min": 1,
    "range_max": 1,
@@ -11875,7 +11885,8 @@
      "finish": "black",
      "story": "A long spike for doors that would not open. It opens men the same way."
     }
-   }
+   },
+   "value_by": "ECONOMY FIVE 11/28 (rule 493(c); records/target/bb/prize_worth.json; records/BOHEMIA_ECONOMY_FIVE_THE_PRIZES_WORTH_11_28_26.md): the wiki's Named Estoc is worth 2600 crowns (bb_all/1403_Named Weapons.txt), its plain Estoc 2600, held to 1.25 over its plain piece"
   },
   {
    "id": "champ_firearm",
@@ -11888,7 +11899,7 @@
    "armor_ignore_pct": 30,
    "fatigue": -7,
    "durability": 112,
-   "value": 8850,
+   "value": 5330,
    "range": 2,
    "range_min": 2,
    "range_max": 2,
@@ -11969,7 +11980,8 @@
     },
     "named_of": "auto_shotgun",
     "own_gun": "pump_shotgun"
-   }
+   },
+   "value_by": "ECONOMY FIVE 11/28 (rule 493(c); records/target/bb/prize_worth.json; records/BOHEMIA_ECONOMY_FIVE_THE_PRIZES_WORTH_11_28_26.md): no named Semi-Auto Shotgun on the wiki: its plain 2950 x the twins' median 1.81"
   },
   {
    "id": "champ_flail_1",
@@ -11982,7 +11994,7 @@
    "armor_ignore_pct": 30,
    "fatigue": -7,
    "durability": 84,
-   "value": 4500,
+   "value": 3400,
    "range": 1,
    "range_min": 1,
    "range_max": 1,
@@ -12055,7 +12067,8 @@
      "finish": "black",
      "story": "Three heads on one chain, one for each time the law said no."
     }
-   }
+   },
+   "value_by": "ECONOMY FIVE 11/28 (rule 493(c); records/target/bb/prize_worth.json; records/BOHEMIA_ECONOMY_FIVE_THE_PRIZES_WORTH_11_28_26.md): the wiki's Named Three-Headed Flail is worth 3400 crowns (bb_all/1403_Named Weapons.txt), its plain Three-Headed Flail 1500"
   },
   {
    "id": "champ_flail_2",
@@ -12068,7 +12081,7 @@
    "armor_ignore_pct": 30,
    "fatigue": -11,
    "durability": 112,
-   "value": 4200,
+   "value": 2800,
    "range": 1,
    "range_min": 1,
    "range_max": 1,
@@ -12139,7 +12152,8 @@
      "finish": "chrome",
      "story": "A demolition crew's chain on a pole. It brought down a casino sign and kept going."
     }
-   }
+   },
+   "value_by": "ECONOMY FIVE 11/28 (rule 493(c); records/target/bb/prize_worth.json; records/BOHEMIA_ECONOMY_FIVE_THE_PRIZES_WORTH_11_28_26.md): the wiki's Named Two-Handed Flail is worth 2800 crowns (bb_all/1403_Named Weapons.txt), its plain Two-Handed Flail 1400"
   },
   {
    "id": "champ_hammer_1",
@@ -12152,7 +12166,7 @@
    "armor_ignore_pct": 50,
    "fatigue": -6,
    "durability": 140,
-   "value": 6900,
+   "value": 4200,
    "range": 1,
    "range_min": 1,
    "range_max": 1,
@@ -12223,7 +12237,8 @@
      "finish": "blued",
      "story": "A framing hammer that nailed the notices to every door on the block."
     }
-   }
+   },
+   "value_by": "ECONOMY FIVE 11/28 (rule 493(c); records/target/bb/prize_worth.json; records/BOHEMIA_ECONOMY_FIVE_THE_PRIZES_WORTH_11_28_26.md): the wiki's Named Warhammer is worth 4200 crowns (bb_all/1403_Named Weapons.txt), its plain Warhammer 2300"
   },
   {
    "id": "champ_hammer_2",
@@ -12236,7 +12251,7 @@
    "armor_ignore_pct": 50,
    "fatigue": -13,
    "durability": 168,
-   "value": 6000,
+   "value": 4000,
    "range": 1,
    "range_min": 1,
    "range_max": 1,
@@ -12321,7 +12336,8 @@
      "finish": "bone",
      "story": "Cut from a courthouse post. The last verdict in the valley was this."
     }
-   }
+   },
+   "value_by": "ECONOMY FIVE 11/28 (rule 493(c); records/target/bb/prize_worth.json; records/BOHEMIA_ECONOMY_FIVE_THE_PRIZES_WORTH_11_28_26.md): the wiki's Named Two-Handed Hammer is worth 4000 crowns (bb_all/1403_Named Weapons.txt), its plain Two-Handed Hammer 2000"
   },
   {
    "id": "champ_mace_1",
@@ -12334,7 +12350,7 @@
    "armor_ignore_pct": 40,
    "fatigue": -7,
    "durability": 112,
-   "value": 6000,
+   "value": 4000,
    "range": 1,
    "range_min": 1,
    "range_max": 1,
@@ -12405,7 +12421,8 @@
      "finish": "brass",
      "story": "A slot machine's lever, weighted with the coins nobody came to collect."
     }
-   }
+   },
+   "value_by": "ECONOMY FIVE 11/28 (rule 493(c); records/target/bb/prize_worth.json; records/BOHEMIA_ECONOMY_FIVE_THE_PRIZES_WORTH_11_28_26.md): the wiki's Named Mace is worth 4000 crowns (bb_all/1403_Named Weapons.txt), its plain Heavy Southern Mace 2000"
   },
   {
    "id": "champ_mace_2",
@@ -12418,7 +12435,7 @@
    "armor_ignore_pct": 50,
    "fatigue": -11,
    "durability": 168,
-   "value": 5700,
+   "value": 3400,
    "range": 1,
    "range_min": 1,
    "range_max": 1,
@@ -12505,7 +12522,8 @@
      "finish": "black",
      "story": "Flanged from a casino cage's bars. It keeps order the old way."
     }
-   }
+   },
+   "value_by": "ECONOMY FIVE 11/28 (rule 493(c); records/target/bb/prize_worth.json; records/BOHEMIA_ECONOMY_FIVE_THE_PRIZES_WORTH_11_28_26.md): the wiki's Named Two-Handed Mace is worth 3400 crowns (bb_all/1403_Named Weapons.txt), its plain Two-Handed Flanged Mace 1900"
   },
   {
    "id": "champ_polearm",
@@ -12518,7 +12536,7 @@
    "armor_ignore_pct": 40,
    "fatigue": -9,
    "durability": 101,
-   "value": 9000,
+   "value": 4200,
    "range": 1,
    "range_min": 1,
    "range_max": 1,
@@ -12603,7 +12621,8 @@
      "finish": "blood",
      "story": "The barrier arm of the last toll booth on the 95, sharpened. Nobody passes without paying."
     }
-   }
+   },
+   "value_by": "ECONOMY FIVE 11/28 (rule 493(c); records/target/bb/prize_worth.json; records/BOHEMIA_ECONOMY_FIVE_THE_PRIZES_WORTH_11_28_26.md): the wiki's Named Pollaxe is worth 4200 crowns (bb_all/1403_Named Weapons.txt), its plain Pollaxe 3000"
   },
   {
    "id": "champ_spear_1",
@@ -12616,7 +12635,7 @@
    "armor_ignore_pct": 25,
    "fatigue": -7,
    "durability": 101,
-   "value": 6750,
+   "value": 3200,
    "range": 1,
    "range_min": 1,
    "range_max": 1,
@@ -12686,7 +12705,8 @@
      "finish": "bone",
      "story": "A survey stake from the last subdivision, tipped with rebar. It still marks a man's line."
     }
-   }
+   },
+   "value_by": "ECONOMY FIVE 11/28 (rule 493(c); records/target/bb/prize_worth.json; records/BOHEMIA_ECONOMY_FIVE_THE_PRIZES_WORTH_11_28_26.md): the wiki's Named Spear is worth 3200 crowns (bb_all/1403_Named Weapons.txt), its plain Fighting Spear 2250"
   },
   {
    "id": "champ_spear_2",
@@ -12699,7 +12719,7 @@
    "armor_ignore_pct": 25,
    "fatigue": -10,
    "durability": 84,
-   "value": 2250,
+   "value": 2800,
    "range": "1 - 2",
    "range_min": 1,
    "range_max": 2,
@@ -12769,7 +12789,8 @@
      "finish": "blood",
      "story": "From the last farm in the valley that grew anything. It turned soil, then men."
     }
-   }
+   },
+   "value_by": "ECONOMY FIVE 11/28 (rule 493(c); records/target/bb/prize_worth.json; records/BOHEMIA_ECONOMY_FIVE_THE_PRIZES_WORTH_11_28_26.md): the wiki's Named Spetum is worth 2800 crowns (bb_all/1403_Named Weapons.txt), its plain Spetum 750"
   },
   {
    "id": "champ_sword_1",
@@ -12782,7 +12803,7 @@
    "armor_ignore_pct": 20,
    "fatigue": -6,
    "durability": 101,
-   "value": 9600,
+   "value": 4200,
    "range": 1,
    "range_min": 1,
    "range_max": 1,
@@ -12851,7 +12872,8 @@
      "finish": "chrome",
      "story": "A stage sword from a magic act, made real by a smith who needed the work."
     }
-   }
+   },
+   "value_by": "ECONOMY FIVE 11/28 (rule 493(c); records/target/bb/prize_worth.json; records/BOHEMIA_ECONOMY_FIVE_THE_PRIZES_WORTH_11_28_26.md): the wiki's Named Sword is worth 4200 crowns (bb_all/1403_Named Weapons.txt), its plain Noble Sword 3200"
   },
   {
    "id": "champ_sword_2",
@@ -12864,7 +12886,7 @@
    "armor_ignore_pct": 25,
    "fatigue": -8,
    "durability": 101,
-   "value": 9600,
+   "value": 4600,
    "range": "1 (1) Slash 1-2 (2) Split 1 (3) Swing",
    "range_min": null,
    "range_max": null,
@@ -12963,7 +12985,8 @@
      "finish": "brass",
      "story": "The steel frame of a marquee, forged into one long blade. Its name was in lights once."
     }
-   }
+   },
+   "value_by": "ECONOMY FIVE 11/28 (rule 493(c); records/target/bb/prize_worth.json; records/BOHEMIA_ECONOMY_FIVE_THE_PRIZES_WORTH_11_28_26.md): the wiki's Named Greatsword is worth 4600 crowns (bb_all/1403_Named Weapons.txt), its plain Greatsword 3200"
   },
   {
    "id": "champ_throwing_1",
@@ -12976,7 +12999,7 @@
    "armor_ignore_pct": 30,
    "fatigue": -4,
    "durability": null,
-   "value": 900,
+   "value": 1400,
    "range": 4,
    "range_min": 2,
    "range_max": 4,
@@ -13035,7 +13058,8 @@
      "finish": "blued",
      "story": "Throwing axes forged from a bank vault's hinges. Every one comes back unpaid."
     }
-   }
+   },
+   "value_by": "ECONOMY FIVE 11/28 (rule 493(c); records/target/bb/prize_worth.json; records/BOHEMIA_ECONOMY_FIVE_THE_PRIZES_WORTH_11_28_26.md): the wiki's Named Throwing Axes is worth 1400 crowns (bb_all/1403_Named Weapons.txt), its plain Bundle of Heavy Throwing Axes 300"
   },
   {
    "id": "champ_throwing_2",
@@ -13048,7 +13072,7 @@
    "armor_ignore_pct": 35,
    "fatigue": -4,
    "durability": 78,
-   "value": 900,
+   "value": 540,
    "range": 6,
    "range_min": 2,
    "range_max": 6,
@@ -13106,7 +13130,8 @@
      "finish": "bone",
      "story": "A sling braided from a slot machine's pay cord. The kid who made it never missed a window."
     }
-   }
+   },
+   "value_by": "ECONOMY FIVE 11/28 (rule 493(c); records/target/bb/prize_worth.json; records/BOHEMIA_ECONOMY_FIVE_THE_PRIZES_WORTH_11_28_26.md): no named Nomad Sling on the wiki: its plain 300 x the twins' median 1.81"
   }
  ],
  "_armory": {
