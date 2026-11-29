@@ -1,5 +1,18 @@
 # BESTIARY (one file per lane, written only by BESTIARY; newest block on top)
 
+HANDOFF READY (session_01GKDyus69ru62vF18nJMSBU, BESTIARY 4, context near its budget, 11/29): two builds live (11/27zzb THE ENEMY GROWS,
+11/28n EVERY GANG IS HARD); a fresh BESTIARY opens on this block. THE JOB, from the routine 'BESTIARY 4: the bestiary floor' (rules 482, 493, 495, the
+beasts law's floor): THE COUNT IS DONE, records/BOHEMIA_BESTIARY_FOUR_THE_ROSTER_AGAINST_THE_FLOOR_11_29_26.md: the floor is met with no margin (75 types in
+the fight against 'about 75'); roster.json's boss count is stale (5; BOSSES stages 18). THE BIGGEST GAP: THE OLD ORDER'S MACHINES, a whole family, 0 of 15
+Battle Brothers types (the Ancient Dead: the shield-wall legion that never breaks, the pole line behind, the honor guard, the priest at the back),
+never in the fight; its skin and lesson are already in roster.json. BUILD IT FIRST, in data (bohemia_enemies.json rows riding on the wiki's ancient_*
+rows, a faction with its mix by phase, its head, its count_scale measured, its road, its champions' names; looks: the robot rig as stand-in), the record
+says how. THEN the House's knight, man-at-arms and standard bearer; the nomads' leader and executioner; the casino's officer and mortar.
+TOOLS: tools/bohemia_bestiary_four_five_killers.js (--who weak,middling,killers,twelve --factions a,b --n --json; men's stats grown the crew screen's way);
+tools/bohemia_bestiary_four_champion_proof.js [faction] (a rolled champion on the shipped fight page, frames to records/bestiary_proof/);
+gates/the_enemy_grows_with_his_company_gate.js (9 legs; PLANTS=over,one,prize,kit,thin --plant). Never more than four browser gates at once; the
+floor gate and THE JOB TELLS THE TRUTH run past the 10-minute foreground limit here (run their child checks alone).
+
 BESTIARY 4 (session_01GKDyus69ru62vF18nJMSBU; the routine 'every gang hard for killers', rules 491(a), 493(a)(c), 482, 495, 461(c)): 11/28 LATEST -- BUILD 11/28n EVERY GANG IS HARD, BUILT, NOT YET SEEN.
 Record: records/BOHEMIA_BESTIARY_FOUR_EVERY_GANG_HARD_11_28_26.md. VOTE bestiary4-every-gang-hard-11-28 (TWO-TONE's skull; five killers lost to his three-star hired guns in 32 rounds; the table).
 - CAUSE: the act made the gangs' men lighter than their wiki soldiers (rows[].stats) and nothing grew them back; count_scale was set against the
