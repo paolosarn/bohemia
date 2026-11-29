@@ -1,0 +1,37 @@
+{
+ "file": "slices/vote/songs/fight_previews/more_songs/the_slot_machines_still_sing_to_nobody.mp3",
+ "mp3_md5": "218e29ffd48226a155db200234fc3909",
+ "bytes": 320618,
+ "audio": {
+  "seconds": 40,
+  "peak": 0.944,
+  "peak_db": -0.5,
+  "rms_db": -20.31,
+  "largest_jump": 0.4121,
+  "above_5k_pct": 0.32,
+  "above_8k_pct": 0.026,
+  "centroid_hz": 357.5,
+  "phone_rms_db": -28.05,
+  "bar_rms_db": [
+   -32,
+   -31,
+   -30.6,
+   -27.8,
+   -25.7,
+   -26.1,
+   -25.7,
+   -22.9,
+   -13.8,
+   -17.7,
+   -17.5,
+   -17.7,
+   -26.4,
+   -26.5,
+   -26.2,
+   -23.4,
+   -14.5,
+   -17.6,
+   -19.9
+  ]
+ }
+}

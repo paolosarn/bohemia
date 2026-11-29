@@ -1,0 +1,37 @@
+{
+ "file": "slices/vote/songs/fight_previews/more_songs/the_bingo_hall_calls_one_more_number.mp3",
+ "mp3_md5": "8aa27ed85d43cf02ac712dc9b0eb8305",
+ "bytes": 320618,
+ "audio": {
+  "seconds": 40,
+  "peak": 0.829,
+  "peak_db": -1.63,
+  "rms_db": -24.56,
+  "largest_jump": 0.4177,
+  "above_5k_pct": 1.004,
+  "above_8k_pct": 0.057,
+  "centroid_hz": 1140.5,
+  "phone_rms_db": -25.86,
+  "bar_rms_db": [
+   -32.1,
+   -32,
+   -32,
+   -30.2,
+   -28,
+   -27.9,
+   -27.9,
+   -24.4,
+   -21.4,
+   -22,
+   -22,
+   -19.1,
+   -27.6,
+   -27.6,
+   -27.5,
+   -24.3,
+   -21.3,
+   -22,
+   -24.5
+  ]
+ }
+}

@@ -1,0 +1,295 @@
+{
+ "name": "THE LAST CAB ON THE STRIP",
+ "made": "11/29",
+ "remade": null,
+ "tool": "tools/bohemia_sounds_more_songs.js",
+ "page_errors": 0,
+ "bars": 32,
+ "steps": 512,
+ "bpm": 120,
+ "key": "E flat phrygian",
+ "root": 6,
+ "mode": [
+  0,
+  1,
+  3,
+  5,
+  7,
+  8,
+  10
+ ],
+ "story": "one yellow cab still running the Strip at night on a tank of stolen gas, the driver taking batteries for fares and playing the same tape",
+ "lead": "jazzsax",
+ "lead_name": "a tenor sax on the cab's tape",
+ "bass": "rockabass",
+ "pad": "nightpad",
+ "drums": [
+  "4-218304-B-25",
+  "5-263775-B-26",
+  "3-112557-A-23"
+ ],
+ "kit_name": "sneakers on the kerb for the kick, a drunk laughing in the back seat for the snare, a fast breath for the hat",
+ "swing": 0.25,
+ "play_gain_db": 0,
+ "mp3_kbps": 64,
+ "gap": {
+  "target_over_level_1_db": {
+   "2": 3.6,
+   "3": 11.4
+  },
+  "phone_db": [
+   -36.5,
+   -32.94,
+   -25.1
+  ],
+  "full_range_lufs": [
+   -34.01,
+   -30.06,
+   -20.96
+  ]
+ },
+ "level_1_rerender_vs_the_approved_file_db": null,
+ "run": {
+  "from_bar": 5,
+  "bars_each": 4,
+  "parts": [
+   "THE MAP (level 1)",
+   "THEIR TURN (level 2)",
+   "YOUR TURN (level 3)",
+   "THEIR TURN (level 2)",
+   "YOUR TURN (level 3)"
+  ]
+ },
+ "levels": [
+  {
+   "level": 1,
+   "file": "slices/vote/songs/more_songs/the_last_cab_on_the_strip/level_1.mp3",
+   "mp3_md5": "3fcf1b7412ee297b7447f32d613e2816",
+   "bytes": 536494,
+   "clipped_samples": 0,
+   "fit": null,
+   "parts": {
+    "kick": 64,
+    "hat": 128,
+    "bass": 64,
+    "pad": 96,
+    "lead": 101
+   },
+   "audio": {
+    "seconds": 67,
+    "peak": 0.2287,
+    "peak_db": -12.82,
+    "rms_db": -32.22,
+    "largest_jump": 0.1534,
+    "above_5k_pct": 1.12,
+    "above_8k_pct": 0.064,
+    "centroid_hz": 624.6,
+    "phone_rms_db": -36.5,
+    "bar_rms_db": [
+     -34.4,
+     -34.2,
+     -34.4,
+     -34.2,
+     -32.8,
+     -32.2,
+     -31.9,
+     -32.6,
+     -32.5,
+     -31.9,
+     -31.8,
+     -32.4,
+     -31.9,
+     -31.7,
+     -31.7,
+     -31.6,
+     -31.8,
+     -31.9,
+     -31.7,
+     -31.5,
+     -31.4,
+     -30.9,
+     -30,
+     -31.8,
+     -31.4,
+     -30.7,
+     -30,
+     -31.7,
+     -32.2,
+     -33.1,
+     -34,
+     -33.5,
+     -43.3
+    ]
+   }
+  },
+  {
+   "level": 2,
+   "file": "slices/vote/songs/more_songs/the_last_cab_on_the_strip/level_2.mp3",
+   "mp3_md5": "f3330c3bd126f42ce3f8c571fdb1d843",
+   "bytes": 536494,
+   "clipped_samples": 0,
+   "fit": {
+    "limiter_worst_db": 0,
+    "limiter_mean_db": 0
+   },
+   "parts": {
+    "kick": 96,
+    "hat": 256,
+    "bass": 192,
+    "pad": 96,
+    "held": 96,
+    "lead": 101
+   },
+   "audio": {
+    "seconds": 67,
+    "peak": 0.336,
+    "peak_db": -9.47,
+    "rms_db": -28.66,
+    "largest_jump": 0.2652,
+    "above_5k_pct": 2.783,
+    "above_8k_pct": 0.184,
+    "centroid_hz": 794.4,
+    "phone_rms_db": -32.94,
+    "bar_rms_db": [
+     -30.6,
+     -30.4,
+     -30.4,
+     -30.3,
+     -29.3,
+     -28.7,
+     -28.3,
+     -29,
+     -28.9,
+     -28.3,
+     -28.2,
+     -28.8,
+     -28.3,
+     -28.3,
+     -28.2,
+     -28.1,
+     -28.2,
+     -28.5,
+     -28.3,
+     -28.2,
+     -28,
+     -27.5,
+     -26.7,
+     -28.2,
+     -28,
+     -27.3,
+     -26.7,
+     -28.3,
+     -28.6,
+     -29.1,
+     -29.7,
+     -29.6,
+     -37.6
+    ]
+   }
+  },
+  {
+   "level": 3,
+   "file": "slices/vote/songs/more_songs/the_last_cab_on_the_strip/level_3.mp3",
+   "mp3_md5": "8f9b856f28fb7ca605bb0a3178c93907",
+   "bytes": 536494,
+   "clipped_samples": 0,
+   "fit": {
+    "limiter_worst_db": 0,
+    "limiter_mean_db": 0
+   },
+   "parts": {
+    "kick": 96,
+    "hat": 256,
+    "bass": 256,
+    "pad": 96,
+    "lead": 199,
+    "snare": 84
+   },
+   "audio": {
+    "seconds": 67,
+    "peak": 0.9042,
+    "peak_db": -0.87,
+    "rms_db": -19.92,
+    "largest_jump": 0.5857,
+    "above_5k_pct": 3.83,
+    "above_8k_pct": 0.242,
+    "centroid_hz": 856.7,
+    "phone_rms_db": -25.1,
+    "bar_rms_db": [
+     -20.6,
+     -20.5,
+     -20.6,
+     -20.5,
+     -19.8,
+     -19.7,
+     -19.9,
+     -19.5,
+     -19.6,
+     -19.6,
+     -19.8,
+     -19.5,
+     -19.8,
+     -19.8,
+     -19.8,
+     -19.8,
+     -19.9,
+     -19.9,
+     -19.8,
+     -19.9,
+     -19.4,
+     -19.1,
+     -19,
+     -19.2,
+     -19.3,
+     -19,
+     -19,
+     -19.3,
+     -19.6,
+     -20.1,
+     -20.3,
+     -20.1,
+     -37.3
+    ]
+   }
+  }
+ ],
+ "hit": {
+  "file": "slices/vote/songs/more_songs/the_last_cab_on_the_strip/hit.mp3",
+  "mp3_md5": "aa41f82b40c15fafdf6287ca1954afe3",
+  "bytes": 20524,
+  "audio": {
+   "seconds": 2.5,
+   "peak": 0.617,
+   "peak_db": -4.19,
+   "rms_db": -31.75,
+   "largest_jump": 0.2141,
+   "above_5k_pct": 7.051,
+   "above_8k_pct": 0.357,
+   "centroid_hz": 1399.3,
+   "phone_rms_db": -35.35,
+   "bar_rms_db": [
+    -30.8
+   ]
+  }
+ },
+ "gain_to_his_loudness_db": -4.19,
+ "kit_scale_db": -18.33,
+ "tune_on_a_phone_vs_the_mix_db": -0.61,
+ "beat_on_a_phone_vs_the_mix_db": -8.65,
+ "beat_climbs_level_1_to_3_db": 8.83,
+ "chords_b": [
+  5,
+  4,
+  1,
+  0
+ ],
+ "balance": {
+  "target_bass_under_tune_k_db": -3,
+  "target_pad_under_tune_k_db": -9,
+  "bass_scale_db": 6.44,
+  "pad_scale_db": -15.84,
+  "tune_k_db": -32.37,
+  "bass_k_db": -41.82,
+  "pad_k_db": -25.54
+ }
+}

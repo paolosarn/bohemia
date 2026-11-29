@@ -22,7 +22,7 @@
    3 dB and the pad 9 dB under the tune on full-range speakers, where the four's synth-led songs measured (the bass +0.2
    to -8.5, the pad -3.9 to -12.2 against the tune, 11/27).
 
-     node tools/bohemia_sounds_more_songs.js record [slug|all]      levels 1, 2, 3, the hit, A FIGHT, measured.json
+     node tools/bohemia_sounds_more_songs.js record <slug>          levels 1, 2, 3, the hit, A FIGHT, measured.json
      node tools/bohemia_sounds_more_songs.js register [slug|all] [--write]   the VOTE cards and the list the cards read
    writes slices/vote/songs/more_songs/<slug>/. The game plays them (tools/bohemia_sounds_the_songs_go_in_patch.py reads
    this folder's list); the rotation plays every song in turn (engine/bohemia_every_song_in_turn.js).
@@ -241,7 +241,105 @@ const SONGS = [
       A: [[0, 0, 4, 4], [0, 4, 2, 4], [0, 8, 4, 4], [0, 12, 2, 4], [1, 0, 3, 4], [1, 4, 2, 4], [1, 8, 1, 8],
           [2, 0, 4, 4], [2, 4, 2, 4], [2, 8, 5, 4], [2, 12, 4, 4], [3, 0, 3, 4], [3, 4, 1, 4], [3, 8, 0, 8]],
       B: [[0, 0, 5, 4], [0, 4, 6, 4], [0, 8, 7, 8], [1, 0, 6, 4], [1, 4, 5, 4], [1, 8, 4, 8],
-          [2, 0, 5, 2], [2, 2, 4, 2], [2, 4, 3, 2], [2, 6, 2, 2], [2, 8, 3, 4], [2, 12, 4, 4], [3, 0, 3, 8], [3, 8, 4, 8]] } }
+          [2, 0, 5, 2], [2, 2, 4, 2], [2, 4, 3, 2], [2, 6, 2, 2], [2, 8, 3, 4], [2, 12, 4, 4], [3, 0, 3, 8], [3, 8, 4, 8]] } },  /* ===== THE SECOND BATCH, 11/29 (the routines 'the next batch of songs the same way as the good ones', rules 482 and 488): six more,
+     every lead, bass, pad and drum one no other song of the batch, the four or these twelve uses (the drums measured as hits again,
+     a late peak cut at its peak), each its own key. made '11/29' names their cards. ===== */
+  { name: 'THE SLOT MACHINES STILL SING TO NOBODY', made: '11/29', key: 'B major (ionian)', root: 2, mode: IONIAN,
+    story: 'a casino floor on the Strip with the power still on, a thousand slot machines blinking and singing their jingle to empty stools',
+    lead: { voice: 'toypiano', gain: 0.16, oct: 0 }, leadName: 'a toy piano, the machines\' own jingle',
+    bass: 'bass808', pad: 'bellpad',
+    kit: { kick: { stem: '5-243635-A-29', ms: 200, gain: 0.6, lp: 500 }, snare: { stem: '1-37226-A-29', ms: 180, gain: 0.7 }, hat: { stem: '3-169907-A-29', ms: 50, gain: 0.8, hp: 3000, at: 0.152 } },
+    kitName: 'a swallow for the kick, a drink going down at the bar for the snare, a spoon in a bowl at the buffet for the hat',
+    chords: [0, 3, 4, 0], chordsB: [5, 3, 1, 4], groove: {
+      1: { kick: [0, 8], hat: [0, 4, 8, 12] },
+      2: { kick: [0, 4, 8, 12], hat: [2, 6, 10, 14] },
+      3: { kick: [0, 6, 8], snare: [4, 12], hat: [0, 2, 4, 6, 8, 10, 12, 14] } },
+    bassLine: { 1: [[0, 8], [8, 8]], 2: [[0, 2], [4, 2], [8, 2], [12, 2]], 3: [[0, 2], [2, 2], [4, 2], [6, 2], [8, 2], [10, 2], [12, 2], [14, 2]] },
+    melody: {
+      A: [[0, 0, 0, 2], [0, 2, 2, 2], [0, 4, 4, 2], [0, 6, 7, 2], [0, 8, 6, 4], [0, 12, 4, 4], [1, 0, 5, 2], [1, 2, 4, 2], [1, 4, 3, 4], [1, 8, 2, 8],
+          [2, 0, 0, 2], [2, 2, 2, 2], [2, 4, 4, 2], [2, 6, 7, 2], [2, 8, 8, 4], [2, 12, 7, 4], [3, 0, 6, 2], [3, 2, 4, 2], [3, 4, 1, 4], [3, 8, 0, 8]],
+      B: [[0, 0, 5, 4], [0, 4, 4, 4], [0, 8, 3, 4], [0, 12, 5, 4], [1, 0, 4, 8], [1, 8, 2, 8],
+          [2, 0, 6, 4], [2, 4, 5, 4], [2, 8, 4, 4], [2, 12, 6, 4], [3, 0, 7, 8], [3, 8, 4, 8]] } },
+  { name: 'THE BUS TO BARSTOW NEVER COMES', made: '11/29', key: 'D mixolydian', root: 5, mode: MIXO, swing: 0.2,
+    story: 'a bus stop on Boulder Highway where people still wait every morning, bags packed, for a bus to California that stopped running',
+    lead: { voice: 'harmonica', gain: 0.12, oct: 0 }, leadName: 'a harmonica, somebody waiting',
+    bass: 'seedbass', pad: 'dawnpad',
+    kit: { kick: { stem: '4-117627-A-25', ms: 220, gain: 0.5, lp: 500, at: 0.241 }, snare: { stem: '2-123896-A-24', ms: 200, gain: 0.6, at: 0.099 }, hat: { stem: '4-194808-A-29', ms: 60, gain: 0.8, hp: 3000, at: 0.033 } },
+    kitName: 'a boot on the gravel shoulder for the kick, a cough at the stop for the snare, a sip of coffee for the hat',
+    chords: [0, 6, 3, 0], chordsB: [3, 0, 6, 4], groove: {
+      1: { kick: [0, 8], hat: [0, 4, 8, 12] },
+      2: { kick: [0, 8], hat: [0, 2, 4, 6, 8, 10, 12, 14] },
+      3: { kick: [0, 8, 10], snare: [4, 12], hat: [0, 2, 4, 6, 8, 10, 12, 14] } },
+    bassLine: { 1: [[0, 8], [8, 8]], 2: [[0, 4], [4, 4], [8, 4], [12, 4]], 3: [[0, 2], [3, 1], [4, 2], [8, 2], [11, 1], [12, 2]] },
+    melody: {
+      A: [[0, 0, 4, 4], [0, 4, 3, 2], [0, 6, 2, 2], [0, 8, 0, 8], [1, 0, 6, 4], [1, 4, 4, 4], [1, 8, 3, 4], [1, 12, 2, 4],
+          [2, 0, 4, 4], [2, 4, 5, 2], [2, 6, 4, 2], [2, 8, 7, 8], [3, 0, 6, 4], [3, 4, 4, 4], [3, 8, 0, 8]],
+      B: [[0, 0, 7, 4], [0, 4, 8, 4], [0, 8, 9, 8], [1, 0, 8, 4], [1, 4, 7, 4], [1, 8, 6, 8],
+          [2, 0, 7, 2], [2, 2, 6, 2], [2, 4, 4, 4], [2, 8, 6, 4], [2, 12, 7, 4], [3, 0, 4, 8], [3, 8, 2, 8]] } },
+  { name: 'THE POOL ON THE STRIP HAS GONE GREEN', made: '11/29', key: 'F minor (aeolian)', root: 8, mode: AEOLIAN,
+    story: 'a resort pool behind a dead hotel on the Strip, green and still, the cabanas torn, one inflatable flamingo going round in the wind',
+    lead: { voice: 'kalimba', gain: 0.2, oct: 0 }, leadName: 'a kalimba, light on the water',
+    bass: 'squatbass', pad: 'vaporpad',
+    kit: { kick: { stem: '4-210593-A-29', ms: 200, gain: 0.6, lp: 500, at: 0.702 }, snare: { stem: '2-76408-D-22', ms: 180, gain: 0.6, at: 0.128 }, hat: { stem: '5-232816-A-23', ms: 60, gain: 0.8, hp: 3000, at: 1.019 } },
+    kitName: 'a gulp of water for the kick, one clap by the pool for the snare, a held breath for the hat',
+    chords: [0, 3, 5, 4], chordsB: [5, 6, 0, 4], groove: {
+      1: { kick: [0, 8], hat: [0, 4, 8, 12] },
+      2: { kick: [0, 3, 8, 11], hat: [4, 12] },
+      3: { kick: [0, 3, 8, 11], snare: [4, 12], hat: [0, 2, 4, 6, 8, 10, 12, 14] } },
+    bassLine: { 1: [[0, 16]], 2: [[0, 3], [3, 3], [8, 3], [11, 3]], 3: [[0, 2], [3, 2], [6, 2], [8, 2], [11, 2], [14, 2]] },
+    melody: {
+      A: [[0, 0, 0, 2], [0, 2, 2, 2], [0, 4, 4, 2], [0, 6, 2, 2], [0, 8, 0, 2], [0, 10, 2, 2], [0, 12, 4, 4], [1, 0, 3, 2], [1, 2, 2, 2], [1, 4, 1, 4], [1, 8, 0, 8],
+          [2, 0, 0, 2], [2, 2, 2, 2], [2, 4, 4, 2], [2, 6, 5, 2], [2, 8, 4, 2], [2, 10, 2, 2], [2, 12, 4, 4], [3, 0, 5, 4], [3, 4, 4, 4], [3, 8, 2, 8]],
+      B: [[0, 0, 7, 4], [0, 4, 6, 4], [0, 8, 5, 4], [0, 12, 4, 4], [1, 0, 5, 8], [1, 8, 4, 8],
+          [2, 0, 6, 4], [2, 4, 5, 4], [2, 8, 4, 4], [2, 12, 6, 4], [3, 0, 7, 8], [3, 8, 6, 8]] } },
+  { name: 'THE NIGHT SHIFT AT THE DAM', made: '11/29', key: 'A dorian', root: 0, mode: DORIAN,
+    story: 'the men who never left Hoover Dam, still on the night shift, keeping the turbines turning for a city that stopped paying them',
+    lead: { voice: 'frenchhorn', gain: 0.14, oct: 0 }, leadName: 'a French horn, the shift change',
+    bass: 'megabass', pad: 'deeppad',
+    kit: { kick: { stem: '2-118624-A-30', ms: 220, gain: 0.5, lp: 500, at: 0.289 }, snare: { stem: '4-173865-B-9', ms: 200, gain: 0.6, at: 0.111 }, hat: { stem: '4-154443-A-24', ms: 50, gain: 0.5, hp: 3000, at: 0.084 } },
+    kitName: 'a heavy door for the kick, a crow over the spillway for the snare, a man\'s cough for the hat',
+    chords: [0, 3, 6, 0], chordsB: [2, 3, 4, 4], groove: {
+      1: { kick: [0, 8], hat: [0, 4, 8, 12] },
+      2: { kick: [0, 4, 8, 12], hat: [2, 6, 10, 14] },
+      3: { kick: [0, 4, 8, 12], snare: [4, 12], hat: [0, 2, 4, 6, 8, 10, 12, 14] } },
+    bassLine: { 1: [[0, 16]], 2: [[0, 4], [4, 4], [8, 4], [12, 4]], 3: [[0, 2], [2, 2], [4, 2], [6, 2], [8, 2], [10, 2], [12, 2], [14, 2]] },
+    melody: {
+      A: [[0, 0, 0, 4], [0, 4, 4, 4], [0, 8, 7, 8], [1, 0, 6, 4], [1, 4, 4, 4], [1, 8, 5, 4], [1, 12, 3, 4],
+          [2, 0, 4, 4], [2, 4, 7, 4], [2, 8, 9, 8], [3, 0, 8, 4], [3, 4, 7, 4], [3, 8, 4, 8]],
+      B: [[0, 0, 2, 4], [0, 4, 3, 4], [0, 8, 4, 8], [1, 0, 5, 4], [1, 4, 6, 4], [1, 8, 7, 8],
+          [2, 0, 9, 4], [2, 4, 8, 4], [2, 8, 7, 4], [2, 12, 6, 4], [3, 0, 7, 8], [3, 8, 4, 8]] } },
+  { name: 'THE BINGO HALL CALLS ONE MORE NUMBER', made: '11/29', key: 'B flat minor (aeolian)', root: 1, mode: AEOLIAN, swing: 0.15,
+    story: 'a bingo hall in North Las Vegas where an old woman still calls the numbers every Thursday, to six people, for a prize of canned peaches',
+    lead: { voice: 'mutetrumpet', gain: 0.12, oct: 0 }, leadName: 'a muted trumpet, the hall\'s old house band',
+    bass: 'pawnbass', pad: 'choralpad',
+    kit: { kick: { stem: '1-155858-B-25', ms: 220, gain: 0.5, lp: 500, at: 0.458 }, snare: { stem: '3-119459-A-26', ms: 200, gain: 0.7, at: 0.108 }, hat: { stem: '4-188191-C-29', ms: 60, gain: 0.8, hp: 3000, at: 0.259 } },
+    kitName: 'a step on the hall\'s floor for the kick, a man laughing at his card for the snare, ice in a paper cup for the hat',
+    chords: [0, 5, 3, 4], chordsB: [5, 6, 2, 4], groove: {
+      1: { kick: [0, 8], hat: [0, 4, 8, 12] },
+      2: { kick: [0, 8, 10], hat: [0, 4, 8, 12] },
+      3: { kick: [0, 8, 10], snare: [4, 12], hat: [0, 2, 4, 6, 8, 10, 12, 14] } },
+    bassLine: { 1: [[0, 8], [8, 8]], 2: [[0, 4], [8, 2], [10, 2], [12, 4]], 3: [[0, 2], [4, 2], [6, 2], [8, 2], [10, 2], [12, 2], [14, 2]] },
+    melody: {
+      A: [[0, 0, 4, 2], [0, 2, 4, 2], [0, 4, 4, 4], [0, 8, 2, 4], [0, 12, 0, 4], [1, 0, 1, 4], [1, 4, 2, 4], [1, 8, 4, 8],
+          [2, 0, 5, 2], [2, 2, 5, 2], [2, 4, 5, 4], [2, 8, 4, 4], [2, 12, 2, 4], [3, 0, 3, 4], [3, 4, 1, 4], [3, 8, 0, 8]],
+      B: [[0, 0, 7, 4], [0, 4, 6, 2], [0, 6, 5, 2], [0, 8, 4, 8], [1, 0, 5, 4], [1, 4, 4, 2], [1, 6, 3, 2], [1, 8, 2, 8],
+          [2, 0, 4, 4], [2, 4, 5, 4], [2, 8, 6, 4], [2, 12, 7, 4], [3, 0, 6, 8], [3, 8, 4, 8]] } },
+  { name: 'THE LAST CAB ON THE STRIP', made: '11/29', key: 'E flat phrygian', root: 6, mode: [0, 1, 3, 5, 7, 8, 10], swing: 0.25,
+    story: 'one yellow cab still running the Strip at night on a tank of stolen gas, the driver taking batteries for fares and playing the same tape',
+    lead: { voice: 'jazzsax', gain: 0.1, oct: 0 }, leadName: 'a tenor sax on the cab\'s tape',
+    bass: 'rockabass', pad: 'nightpad',
+    kit: { kick: { stem: '4-218304-B-25', ms: 220, gain: 0.5, lp: 500, at: 0.161 }, snare: { stem: '5-263775-B-26', ms: 200, gain: 0.6, at: 0.112 }, hat: { stem: '3-112557-A-23', ms: 60, gain: 1.5, hp: 3000, at: 0.094 } },
+    kitName: 'sneakers on the kerb for the kick, a drunk laughing in the back seat for the snare, a fast breath for the hat',
+    chords: [0, 1, 0, 6], chordsB: [5, 4, 1, 0], groove: {
+      1: { kick: [0, 8], hat: [0, 4, 8, 12] },
+      2: { kick: [0, 7, 8], hat: [0, 4, 8, 12] },
+      3: { kick: [0, 7, 8], snare: [4, 12], hat: [0, 2, 4, 6, 8, 10, 12, 14] } },
+    bassLine: { 1: [[0, 8], [8, 8]], 2: [[0, 2], [3, 1], [4, 2], [8, 2], [11, 1], [12, 2]], 3: [[0, 2], [2, 2], [4, 2], [6, 2], [8, 2], [10, 2], [12, 2], [14, 2]] },
+    melody: {
+      A: [[0, 0, 0, 3], [0, 3, 1, 1], [0, 4, 3, 4], [0, 8, 4, 2], [0, 10, 3, 2], [0, 12, 1, 4], [1, 0, 0, 8], [1, 8, 6, 4], [1, 12, 7, 4],
+          [2, 0, 7, 3], [2, 3, 8, 1], [2, 4, 7, 4], [2, 8, 5, 2], [2, 10, 4, 2], [2, 12, 3, 4], [3, 0, 1, 4], [3, 4, 3, 4], [3, 8, 0, 8]],
+      B: [[0, 0, 5, 4], [0, 4, 7, 4], [0, 8, 8, 8], [1, 0, 7, 4], [1, 4, 5, 4], [1, 8, 4, 8],
+          [2, 0, 4, 2], [2, 2, 5, 2], [2, 4, 7, 4], [2, 8, 8, 4], [2, 12, 10, 4], [3, 0, 8, 8], [3, 8, 7, 8]] } }
 ];
 
 /* THE CARDS (rule 488(c): each new song gets a VOTE card that plays it): the three-levels page (its own copy, naming the
@@ -251,8 +349,9 @@ const REG = path.join(ROOT, 'records', 'target', 'BOHEMIA_VOTE_REGISTRY.json');
 /* two sentences, the second says where he hears it (rule 22f, the VOTE tab's own gate) */
 const whyOf = S => 'A new song made the same way as the four you liked, ' + S.name + ': ' + S.leadName + ' over ' + S.kitName + ', in ' + S.key + ', already playing in the game in turn with the others. ' +
   'Tap 1, 2, 3 and A FIGHT and you hear it here in the VOTE tab, the turns changing on the bar.';
-const idOf = S => 'sounds-more-song-' + slug(S.name).replace(/_/g, '-') + '-11-27';
-const pageOf = S => 'BOHEMIA_MORE_SONG_' + slug(S.name).toUpperCase() + '_11_27_26.html';
+const madeOf = S => S.made || '11/27';   /* the first twelve 11/27, the second batch 11/29: the day names the card */
+const idOf = S => 'sounds-more-song-' + slug(S.name).replace(/_/g, '-') + '-' + madeOf(S).replace('/', '-');
+const pageOf = S => 'BOHEMIA_MORE_SONG_' + slug(S.name).toUpperCase() + '_' + madeOf(S).replace('/', '_') + '_26.html';
 function entry(S) {
   const M = JSON.parse(fs.readFileSync(path.join(OUTD, slug(S.name), 'measured.json'), 'utf8'));
   return { name: S.name, slug: slug(S.name), dir: 'vote/songs/more_songs/' + slug(S.name) + '/', id: idOf(S), levels_db: M.levels.map(x => x.audio.phone_rms_db), a_fight: 'vote/songs/fight_previews/more_songs/' + slug(S.name) + '.mp3',
@@ -305,7 +404,7 @@ function register(which, write) {
       if (write && it.sha !== sha) { console.log('the card\'s sha moved: ' + it.sha + ' -> ' + sha); it.sha = sha; } else console.log('already a card: ' + idOf(S));
       if (write && it.why !== whyOf(S)) it.why = whyOf(S);
       continue; }
-    const card = { id: idOf(S), kind: 'song', lane: 'sounds', sha: sha || 'unpushed', made: '11/27', title: 'A NEW SONG: ' + S.name,
+    const card = { id: idOf(S), kind: 'song', lane: 'sounds', sha: sha || 'unpushed', made: madeOf(S), title: 'A NEW SONG: ' + S.name,
       why: whyOf(S),
       options: ['A, keep it in the game', 'B, take it out'], show: { how: 'page', src: pageOf(S) }, draft: true };
     if (write) { reg.items.push(card); have.add(card.id); }
@@ -323,7 +422,10 @@ function writeIndex() {
 
 if (require.main === module) {
   const [cmd, arg, flag] = process.argv.slice(2);
-  if (cmd === 'record') F.record(arg || 'all', { songs: SONGS, outd: OUTD, made: '11/27', remade: null, tool: 'tools/bohemia_sounds_more_songs.js', balance: BALANCE, kbps: 64 })
+  /* one song at a time once more than one batch is here (a re-record of a recorded song re-renders its levels 2 and 3) */
+  const one = SONGS.find(S => slug(S.name) === arg);
+  if (cmd === 'record' && !one) { console.log('record one song by its slug: ' + SONGS.map(S => slug(S.name)).join(' ')); process.exit(2); }
+  if (cmd === 'record') F.record(arg, { songs: SONGS, outd: OUTD, made: madeOf(one), remade: null, tool: 'tools/bohemia_sounds_more_songs.js', balance: BALANCE, kbps: 64 })
     .then(writeIndex).catch(e => { console.error(e); process.exit(1); });
   else if (cmd === 'register') register(arg || 'all', flag === '--write');
   else if (cmd === 'index') writeIndex();

@@ -1,0 +1,295 @@
+{
+ "name": "THE POOL ON THE STRIP HAS GONE GREEN",
+ "made": "11/29",
+ "remade": null,
+ "tool": "tools/bohemia_sounds_more_songs.js",
+ "page_errors": 0,
+ "bars": 32,
+ "steps": 512,
+ "bpm": 120,
+ "key": "F minor (aeolian)",
+ "root": 8,
+ "mode": [
+  0,
+  2,
+  3,
+  5,
+  7,
+  8,
+  10
+ ],
+ "story": "a resort pool behind a dead hotel on the Strip, green and still, the cabanas torn, one inflatable flamingo going round in the wind",
+ "lead": "kalimba",
+ "lead_name": "a kalimba, light on the water",
+ "bass": "squatbass",
+ "pad": "vaporpad",
+ "drums": [
+  "4-210593-A-29",
+  "2-76408-D-22",
+  "5-232816-A-23"
+ ],
+ "kit_name": "a gulp of water for the kick, one clap by the pool for the snare, a held breath for the hat",
+ "swing": 0,
+ "play_gain_db": 0,
+ "mp3_kbps": 64,
+ "gap": {
+  "target_over_level_1_db": {
+   "2": 3.6,
+   "3": 11.4
+  },
+  "phone_db": [
+   -36.5,
+   -32.91,
+   -23.46
+  ],
+  "full_range_lufs": [
+   -33.03,
+   -27.08,
+   -19.26
+  ]
+ },
+ "level_1_rerender_vs_the_approved_file_db": null,
+ "run": {
+  "from_bar": 5,
+  "bars_each": 4,
+  "parts": [
+   "THE MAP (level 1)",
+   "THEIR TURN (level 2)",
+   "YOUR TURN (level 3)",
+   "THEIR TURN (level 2)",
+   "YOUR TURN (level 3)"
+  ]
+ },
+ "levels": [
+  {
+   "level": 1,
+   "file": "slices/vote/songs/more_songs/the_pool_on_the_strip_has_gone_green/level_1.mp3",
+   "mp3_md5": "26541a35a7c2145af41dad617e4f1284",
+   "bytes": 536494,
+   "clipped_samples": 0,
+   "fit": null,
+   "parts": {
+    "kick": 64,
+    "hat": 128,
+    "bass": 32,
+    "pad": 96,
+    "lead": 111
+   },
+   "audio": {
+    "seconds": 67,
+    "peak": 0.2645,
+    "peak_db": -11.55,
+    "rms_db": -32,
+    "largest_jump": 0.0435,
+    "above_5k_pct": 0.122,
+    "above_8k_pct": 0.023,
+    "centroid_hz": 532,
+    "phone_rms_db": -36.5,
+    "bar_rms_db": [
+     -33.6,
+     -33.4,
+     -33.3,
+     -33.5,
+     -30.6,
+     -31.6,
+     -30.6,
+     -32.2,
+     -30.6,
+     -31.6,
+     -30.6,
+     -32.2,
+     -31.6,
+     -32.3,
+     -31.6,
+     -32.5,
+     -31.6,
+     -32.3,
+     -31.6,
+     -32.5,
+     -30.6,
+     -31.5,
+     -30.6,
+     -32.1,
+     -30.5,
+     -31.5,
+     -30.6,
+     -32.1,
+     -31.9,
+     -33.2,
+     -33.3,
+     -33.5,
+     -45.7
+    ]
+   }
+  },
+  {
+   "level": 2,
+   "file": "slices/vote/songs/more_songs/the_pool_on_the_strip_has_gone_green/level_2.mp3",
+   "mp3_md5": "bde5f96891ebb043649cd6a23f07b155",
+   "bytes": 536494,
+   "clipped_samples": 0,
+   "fit": {
+    "limiter_worst_db": 0,
+    "limiter_mean_db": 0
+   },
+   "parts": {
+    "kick": 128,
+    "bass": 128,
+    "pad": 96,
+    "held": 96,
+    "hat": 192,
+    "lead": 111
+   },
+   "audio": {
+    "seconds": 67,
+    "peak": 0.3863,
+    "peak_db": -8.26,
+    "rms_db": -25.81,
+    "largest_jump": 0.0518,
+    "above_5k_pct": 0.047,
+    "above_8k_pct": 0.009,
+    "centroid_hz": 323.4,
+    "phone_rms_db": -32.91,
+    "bar_rms_db": [
+     -26,
+     -26.1,
+     -26,
+     -26.3,
+     -25.1,
+     -25.6,
+     -25.2,
+     -25.9,
+     -25.1,
+     -25.6,
+     -25.2,
+     -25.9,
+     -25.5,
+     -25.6,
+     -25.5,
+     -26,
+     -25.5,
+     -25.6,
+     -25.5,
+     -26,
+     -25.1,
+     -25.6,
+     -25.2,
+     -25.9,
+     -25.1,
+     -25.6,
+     -25.2,
+     -25.9,
+     -25.6,
+     -26,
+     -26,
+     -26.3,
+     -42
+    ]
+   }
+  },
+  {
+   "level": 3,
+   "file": "slices/vote/songs/more_songs/the_pool_on_the_strip_has_gone_green/level_3.mp3",
+   "mp3_md5": "856528a7939bf5828b283ed5ae00568a",
+   "bytes": 536494,
+   "clipped_samples": 0,
+   "fit": {
+    "limiter_worst_db": 0,
+    "limiter_mean_db": 0
+   },
+   "parts": {
+    "kick": 128,
+    "hat": 256,
+    "bass": 192,
+    "pad": 96,
+    "lead": 219,
+    "snare": 84
+   },
+   "audio": {
+    "seconds": 67,
+    "peak": 0.6763,
+    "peak_db": -3.4,
+    "rms_db": -18.43,
+    "largest_jump": 0.4377,
+    "above_5k_pct": 1.132,
+    "above_8k_pct": 0.098,
+    "centroid_hz": 520.2,
+    "phone_rms_db": -23.46,
+    "bar_rms_db": [
+     -19.6,
+     -19.7,
+     -19.5,
+     -19.8,
+     -18,
+     -18.3,
+     -18,
+     -17.7,
+     -18,
+     -18.3,
+     -18,
+     -17.7,
+     -18.2,
+     -18.2,
+     -18.3,
+     -17.7,
+     -18.2,
+     -18.2,
+     -18.3,
+     -17.7,
+     -18,
+     -18.3,
+     -18,
+     -17.7,
+     -18,
+     -18.3,
+     -18,
+     -17.7,
+     -18.3,
+     -18.5,
+     -18.4,
+     -17.8,
+     -42.2
+    ]
+   }
+  }
+ ],
+ "hit": {
+  "file": "slices/vote/songs/more_songs/the_pool_on_the_strip_has_gone_green/hit.mp3",
+  "mp3_md5": "5fdf1aabef1d77d5b52bf22069fde836",
+  "bytes": 20524,
+  "audio": {
+   "seconds": 2.5,
+   "peak": 0.6596,
+   "peak_db": -3.61,
+   "rms_db": -25.12,
+   "largest_jump": 0.3678,
+   "above_5k_pct": 1.591,
+   "above_8k_pct": 0.12,
+   "centroid_hz": 571,
+   "phone_rms_db": -29.84,
+   "bar_rms_db": [
+    -24.2
+   ]
+  }
+ },
+ "gain_to_his_loudness_db": -8.74,
+ "kit_scale_db": 3.49,
+ "tune_on_a_phone_vs_the_mix_db": -0.66,
+ "beat_on_a_phone_vs_the_mix_db": -7.91,
+ "beat_climbs_level_1_to_3_db": 14.36,
+ "chords_b": [
+  5,
+  6,
+  0,
+  4
+ ],
+ "balance": {
+  "target_bass_under_tune_k_db": -3,
+  "target_pad_under_tune_k_db": -9,
+  "bass_scale_db": 0.93,
+  "pad_scale_db": -6.23,
+  "tune_k_db": -27.72,
+  "bass_k_db": -31.65,
+  "pad_k_db": -30.49
+ }
+}

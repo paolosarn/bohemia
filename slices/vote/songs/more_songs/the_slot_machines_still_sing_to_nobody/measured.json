@@ -1,0 +1,295 @@
+{
+ "name": "THE SLOT MACHINES STILL SING TO NOBODY",
+ "made": "11/29",
+ "remade": null,
+ "tool": "tools/bohemia_sounds_more_songs.js",
+ "page_errors": 0,
+ "bars": 32,
+ "steps": 512,
+ "bpm": 120,
+ "key": "B major (ionian)",
+ "root": 2,
+ "mode": [
+  0,
+  2,
+  4,
+  5,
+  7,
+  9,
+  11
+ ],
+ "story": "a casino floor on the Strip with the power still on, a thousand slot machines blinking and singing their jingle to empty stools",
+ "lead": "toypiano",
+ "lead_name": "a toy piano, the machines' own jingle",
+ "bass": "bass808",
+ "pad": "bellpad",
+ "drums": [
+  "5-243635-A-29",
+  "1-37226-A-29",
+  "3-169907-A-29"
+ ],
+ "kit_name": "a swallow for the kick, a drink going down at the bar for the snare, a spoon in a bowl at the buffet for the hat",
+ "swing": 0,
+ "play_gain_db": 0,
+ "mp3_kbps": 64,
+ "gap": {
+  "target_over_level_1_db": {
+   "2": 3.6,
+   "3": 11.4
+  },
+  "phone_db": [
+   -36.5,
+   -32.88,
+   -25.06
+  ],
+  "full_range_lufs": [
+   -32.51,
+   -28.58,
+   -19.96
+  ]
+ },
+ "level_1_rerender_vs_the_approved_file_db": null,
+ "run": {
+  "from_bar": 5,
+  "bars_each": 4,
+  "parts": [
+   "THE MAP (level 1)",
+   "THEIR TURN (level 2)",
+   "YOUR TURN (level 3)",
+   "THEIR TURN (level 2)",
+   "YOUR TURN (level 3)"
+  ]
+ },
+ "levels": [
+  {
+   "level": 1,
+   "file": "slices/vote/songs/more_songs/the_slot_machines_still_sing_to_nobody/level_1.mp3",
+   "mp3_md5": "e417d2d54b983dc8259840d6ecb513b8",
+   "bytes": 536494,
+   "clipped_samples": 0,
+   "fit": null,
+   "parts": {
+    "kick": 64,
+    "hat": 128,
+    "bass": 64,
+    "pad": 96,
+    "lead": 108
+   },
+   "audio": {
+    "seconds": 67,
+    "peak": 0.2595,
+    "peak_db": -11.72,
+    "rms_db": -29.85,
+    "largest_jump": 0.1047,
+    "above_5k_pct": 0.47,
+    "above_8k_pct": 0.076,
+    "centroid_hz": 516.1,
+    "phone_rms_db": -36.5,
+    "bar_rms_db": [
+     -30.7,
+     -31.3,
+     -32.8,
+     -31.2,
+     -32,
+     -31,
+     -30.6,
+     -28.5,
+     -27.7,
+     -28.3,
+     -27.7,
+     -30.8,
+     -31.2,
+     -30,
+     -30.2,
+     -29,
+     -28.5,
+     -30.7,
+     -28.5,
+     -30.9,
+     -30.2,
+     -30.7,
+     -30.4,
+     -28.4,
+     -27.7,
+     -28.3,
+     -27.6,
+     -30.7,
+     -32,
+     -30.3,
+     -29,
+     -30.6,
+     -36.1
+    ]
+   }
+  },
+  {
+   "level": 2,
+   "file": "slices/vote/songs/more_songs/the_slot_machines_still_sing_to_nobody/level_2.mp3",
+   "mp3_md5": "b6781e45318a04a36033ef12fbc552a7",
+   "bytes": 536494,
+   "clipped_samples": 0,
+   "fit": {
+    "limiter_worst_db": 0,
+    "limiter_mean_db": 0
+   },
+   "parts": {
+    "kick": 128,
+    "bass": 128,
+    "pad": 96,
+    "held": 96,
+    "hat": 256,
+    "lead": 108
+   },
+   "audio": {
+    "seconds": 67,
+    "peak": 0.45,
+    "peak_db": -6.94,
+    "rms_db": -26.35,
+    "largest_jump": 0.1896,
+    "above_5k_pct": 0.504,
+    "above_8k_pct": 0.047,
+    "centroid_hz": 472.1,
+    "phone_rms_db": -32.88,
+    "bar_rms_db": [
+     -27,
+     -26.8,
+     -26.7,
+     -26.7,
+     -25.6,
+     -26,
+     -25.7,
+     -26,
+     -25.7,
+     -26.1,
+     -25.7,
+     -26.1,
+     -26.2,
+     -26.4,
+     -26.2,
+     -26.5,
+     -26.4,
+     -26.4,
+     -26.3,
+     -26.4,
+     -25.7,
+     -26,
+     -25.6,
+     -26,
+     -25.6,
+     -26.1,
+     -25.6,
+     -26.1,
+     -25.9,
+     -26.7,
+     -26.6,
+     -26.6,
+     -37.7
+    ]
+   }
+  },
+  {
+   "level": 3,
+   "file": "slices/vote/songs/more_songs/the_slot_machines_still_sing_to_nobody/level_3.mp3",
+   "mp3_md5": "52a144615b2423efdbae6f1b821e940c",
+   "bytes": 536494,
+   "clipped_samples": 0,
+   "fit": {
+    "limiter_worst_db": 0,
+    "limiter_mean_db": 0
+   },
+   "parts": {
+    "kick": 96,
+    "hat": 256,
+    "bass": 256,
+    "pad": 96,
+    "lead": 212,
+    "snare": 84
+   },
+   "audio": {
+    "seconds": 67,
+    "peak": 0.8609,
+    "peak_db": -1.3,
+    "rms_db": -17.81,
+    "largest_jump": 0.3558,
+    "above_5k_pct": 0.343,
+    "above_8k_pct": 0.029,
+    "centroid_hz": 395,
+    "phone_rms_db": -25.06,
+    "bar_rms_db": [
+     -18.3,
+     -18.3,
+     -18.5,
+     -18.3,
+     -17.4,
+     -17.6,
+     -17.3,
+     -17.2,
+     -17.4,
+     -17.7,
+     -17.4,
+     -17.3,
+     -17.6,
+     -17.7,
+     -17.5,
+     -17.6,
+     -17.8,
+     -17.8,
+     -17.5,
+     -17.5,
+     -17.4,
+     -17.6,
+     -17.3,
+     -17.2,
+     -17.4,
+     -17.7,
+     -17.3,
+     -17.3,
+     -17.6,
+     -18,
+     -18.1,
+     -17.5,
+     -30.2
+    ]
+   }
+  }
+ ],
+ "hit": {
+  "file": "slices/vote/songs/more_songs/the_slot_machines_still_sing_to_nobody/hit.mp3",
+  "mp3_md5": "79ec7608e117f39e6eb8188043aa930b",
+  "bytes": 20524,
+  "audio": {
+   "seconds": 2.5,
+   "peak": 0.7612,
+   "peak_db": -2.37,
+   "rms_db": -16.53,
+   "largest_jump": 0.2578,
+   "above_5k_pct": 0.024,
+   "above_8k_pct": 0.001,
+   "centroid_hz": 66.5,
+   "phone_rms_db": -32.56,
+   "bar_rms_db": [
+    -15.6
+   ]
+  }
+ },
+ "gain_to_his_loudness_db": -5.37,
+ "kit_scale_db": -6.99,
+ "tune_on_a_phone_vs_the_mix_db": -0.56,
+ "beat_on_a_phone_vs_the_mix_db": -9.07,
+ "beat_climbs_level_1_to_3_db": 11.85,
+ "chords_b": [
+  5,
+  3,
+  1,
+  4
+ ],
+ "balance": {
+  "target_bass_under_tune_k_db": -3,
+  "target_pad_under_tune_k_db": -9,
+  "bass_scale_db": -9.94,
+  "pad_scale_db": -10.92,
+  "tune_k_db": -29.78,
+  "bass_k_db": -22.84,
+  "pad_k_db": -27.86
+ }
+}

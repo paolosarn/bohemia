@@ -1,0 +1,295 @@
+{
+ "name": "THE NIGHT SHIFT AT THE DAM",
+ "made": "11/29",
+ "remade": null,
+ "tool": "tools/bohemia_sounds_more_songs.js",
+ "page_errors": 0,
+ "bars": 32,
+ "steps": 512,
+ "bpm": 120,
+ "key": "A dorian",
+ "root": 0,
+ "mode": [
+  0,
+  2,
+  3,
+  5,
+  7,
+  9,
+  10
+ ],
+ "story": "the men who never left Hoover Dam, still on the night shift, keeping the turbines turning for a city that stopped paying them",
+ "lead": "frenchhorn",
+ "lead_name": "a French horn, the shift change",
+ "bass": "megabass",
+ "pad": "deeppad",
+ "drums": [
+  "2-118624-A-30",
+  "4-173865-B-9",
+  "4-154443-A-24"
+ ],
+ "kit_name": "a heavy door for the kick, a crow over the spillway for the snare, a man's cough for the hat",
+ "swing": 0,
+ "play_gain_db": 0,
+ "mp3_kbps": 64,
+ "gap": {
+  "target_over_level_1_db": {
+   "2": 3.6,
+   "3": 11.4
+  },
+  "phone_db": [
+   -36.5,
+   -32.9,
+   -24.08
+  ],
+  "full_range_lufs": [
+   -33.34,
+   -28.45,
+   -20.65
+  ]
+ },
+ "level_1_rerender_vs_the_approved_file_db": null,
+ "run": {
+  "from_bar": 5,
+  "bars_each": 4,
+  "parts": [
+   "THE MAP (level 1)",
+   "THEIR TURN (level 2)",
+   "YOUR TURN (level 3)",
+   "THEIR TURN (level 2)",
+   "YOUR TURN (level 3)"
+  ]
+ },
+ "levels": [
+  {
+   "level": 1,
+   "file": "slices/vote/songs/more_songs/the_night_shift_at_the_dam/level_1.mp3",
+   "mp3_md5": "e94db81a9052c67f592fa004d41391e2",
+   "bytes": 536494,
+   "clipped_samples": 0,
+   "fit": null,
+   "parts": {
+    "kick": 64,
+    "hat": 128,
+    "bass": 32,
+    "pad": 96,
+    "lead": 79
+   },
+   "audio": {
+    "seconds": 67,
+    "peak": 0.1561,
+    "peak_db": -16.13,
+    "rms_db": -30.28,
+    "largest_jump": 0.0845,
+    "above_5k_pct": 1.899,
+    "above_8k_pct": 0.377,
+    "centroid_hz": 380.8,
+    "phone_rms_db": -36.5,
+    "bar_rms_db": [
+     -32,
+     -31.9,
+     -31.6,
+     -31.6,
+     -30,
+     -29.6,
+     -29.8,
+     -29.6,
+     -29.7,
+     -29.5,
+     -29.8,
+     -29.7,
+     -29.7,
+     -29.8,
+     -29.6,
+     -30,
+     -29.7,
+     -29.8,
+     -29.5,
+     -30,
+     -29.9,
+     -29.6,
+     -29.8,
+     -29.8,
+     -29.6,
+     -29.6,
+     -29.9,
+     -29.8,
+     -29.6,
+     -31.2,
+     -31.5,
+     -31.6,
+     -44.4
+    ]
+   }
+  },
+  {
+   "level": 2,
+   "file": "slices/vote/songs/more_songs/the_night_shift_at_the_dam/level_2.mp3",
+   "mp3_md5": "6669435ca137aedfcf06fd7bc4e6311b",
+   "bytes": 536494,
+   "clipped_samples": 0,
+   "fit": {
+    "limiter_worst_db": 0,
+    "limiter_mean_db": 0
+   },
+   "parts": {
+    "kick": 128,
+    "bass": 128,
+    "pad": 96,
+    "held": 96,
+    "hat": 256,
+    "lead": 79
+   },
+   "audio": {
+    "seconds": 67,
+    "peak": 0.2138,
+    "peak_db": -13.4,
+    "rms_db": -25.44,
+    "largest_jump": 0.1907,
+    "above_5k_pct": 4.731,
+    "above_8k_pct": 0.952,
+    "centroid_hz": 508.9,
+    "phone_rms_db": -32.9,
+    "bar_rms_db": [
+     -26.3,
+     -26.1,
+     -25.6,
+     -26,
+     -25.4,
+     -25,
+     -24.8,
+     -25.2,
+     -25.2,
+     -25,
+     -24.8,
+     -25.1,
+     -25.1,
+     -25.2,
+     -25.2,
+     -25.4,
+     -25.1,
+     -25.1,
+     -25.1,
+     -25.4,
+     -25.2,
+     -25,
+     -24.8,
+     -25.2,
+     -25.1,
+     -25,
+     -24.8,
+     -25.2,
+     -25.1,
+     -25.7,
+     -25.5,
+     -26,
+     -38.1
+    ]
+   }
+  },
+  {
+   "level": 3,
+   "file": "slices/vote/songs/more_songs/the_night_shift_at_the_dam/level_3.mp3",
+   "mp3_md5": "f6bee1143e164301947cec612c71f49e",
+   "bytes": 536494,
+   "clipped_samples": 0,
+   "fit": {
+    "limiter_worst_db": 0,
+    "limiter_mean_db": 0
+   },
+   "parts": {
+    "kick": 128,
+    "hat": 256,
+    "bass": 256,
+    "pad": 96,
+    "lead": 155,
+    "snare": 84
+   },
+   "audio": {
+    "seconds": 67,
+    "peak": 0.356,
+    "peak_db": -8.97,
+    "rms_db": -19.55,
+    "largest_jump": 0.2781,
+    "above_5k_pct": 4.05,
+    "above_8k_pct": 0.606,
+    "centroid_hz": 814.5,
+    "phone_rms_db": -24.08,
+    "bar_rms_db": [
+     -20.7,
+     -20.9,
+     -20.7,
+     -20.6,
+     -19.5,
+     -19.3,
+     -19.3,
+     -18.7,
+     -19.4,
+     -19.2,
+     -19.3,
+     -18.6,
+     -19.2,
+     -19.3,
+     -19.2,
+     -18.8,
+     -19.2,
+     -19.3,
+     -19.2,
+     -18.7,
+     -19.4,
+     -19.3,
+     -19.3,
+     -18.7,
+     -19.4,
+     -19.2,
+     -19.3,
+     -18.6,
+     -19.4,
+     -19.8,
+     -19.9,
+     -19.1,
+     -36
+    ]
+   }
+  }
+ ],
+ "hit": {
+  "file": "slices/vote/songs/more_songs/the_night_shift_at_the_dam/hit.mp3",
+  "mp3_md5": "620a98e5691a898ce5d96fc3b445f99a",
+  "bytes": 20524,
+  "audio": {
+   "seconds": 2.5,
+   "peak": 0.356,
+   "peak_db": -8.97,
+   "rms_db": -27.96,
+   "largest_jump": 0.2845,
+   "above_5k_pct": 6.613,
+   "above_8k_pct": 0.582,
+   "centroid_hz": 1730.8,
+   "phone_rms_db": -29.13,
+   "bar_rms_db": [
+    -27
+   ]
+  }
+ },
+ "gain_to_his_loudness_db": -14.89,
+ "kit_scale_db": 3.09,
+ "tune_on_a_phone_vs_the_mix_db": -0.43,
+ "beat_on_a_phone_vs_the_mix_db": -8.66,
+ "beat_climbs_level_1_to_3_db": 13.54,
+ "chords_b": [
+  2,
+  3,
+  4,
+  4
+ ],
+ "balance": {
+  "target_bass_under_tune_k_db": -3,
+  "target_pad_under_tune_k_db": -9,
+  "bass_scale_db": 12.17,
+  "pad_scale_db": -0.3,
+  "tune_k_db": -20.76,
+  "bass_k_db": -35.93,
+  "pad_k_db": -29.46
+ }
+}

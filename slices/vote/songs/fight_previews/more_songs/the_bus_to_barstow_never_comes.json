@@ -1,0 +1,37 @@
+{
+ "file": "slices/vote/songs/fight_previews/more_songs/the_bus_to_barstow_never_comes.mp3",
+ "mp3_md5": "1f399126a0ab7af0b453365498a63df5",
+ "bytes": 320618,
+ "audio": {
+  "seconds": 40,
+  "peak": 0.9349,
+  "peak_db": -0.58,
+  "rms_db": -20.02,
+  "largest_jump": 0.4064,
+  "above_5k_pct": 1.435,
+  "above_8k_pct": 0.169,
+  "centroid_hz": 468,
+  "phone_rms_db": -26.2,
+  "bar_rms_db": [
+   -29.8,
+   -29.4,
+   -29.1,
+   -27.4,
+   -23.8,
+   -23.6,
+   -23.5,
+   -20.5,
+   -15.6,
+   -17.1,
+   -17.2,
+   -16.3,
+   -23.4,
+   -23.4,
+   -23.5,
+   -20.3,
+   -15.6,
+   -17.1,
+   -19.6
+  ]
+ }
+}

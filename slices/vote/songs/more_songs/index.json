@@ -218,6 +218,114 @@
     "2": "2. THEIR TURN: tension. The tune stays, the chord is held, the kick on the beat, the bass pushing.",
     "3": "3. YOUR TURN: everything, much louder: the tune doubled an octave, the full kit, the bass driving, a hit when the turn comes back to you."
    }
+  },
+  {
+   "name": "THE SLOT MACHINES STILL SING TO NOBODY",
+   "slug": "the_slot_machines_still_sing_to_nobody",
+   "dir": "vote/songs/more_songs/the_slot_machines_still_sing_to_nobody/",
+   "id": "sounds-more-song-the-slot-machines-still-sing-to-nobody-11-29",
+   "levels_db": [
+    -36.5,
+    -32.88,
+    -25.06
+   ],
+   "a_fight": "vote/songs/fight_previews/more_songs/the_slot_machines_still_sing_to_nobody.mp3",
+   "sub": "A new song, THE SLOT MACHINES STILL SING TO NOBODY: a casino floor on the Strip with the power still on, a thousand slot machines blinking and singing their jingle to empty stools. Its own lead, a toy piano, the machines' own jingle, its own drums (a swallow for the kick, a drink going down at the bar for the snare, a spoon in a bowl at the buffet for the hat), in B major (ionian). It plays in the game now, in turn with the others.",
+   "what": {
+    "1": "1. THE MAP: the song as it plays on the map, the tune on top, a soft 120 beat under it.",
+    "2": "2. THEIR TURN: tension. The tune stays, the chord is held, the kick on the beat, the bass pushing.",
+    "3": "3. YOUR TURN: everything, much louder: the tune doubled an octave, the full kit, the bass driving, a hit when the turn comes back to you."
+   }
+  },
+  {
+   "name": "THE BUS TO BARSTOW NEVER COMES",
+   "slug": "the_bus_to_barstow_never_comes",
+   "dir": "vote/songs/more_songs/the_bus_to_barstow_never_comes/",
+   "id": "sounds-more-song-the-bus-to-barstow-never-comes-11-29",
+   "levels_db": [
+    -36.5,
+    -32.89,
+    -22.97
+   ],
+   "a_fight": "vote/songs/fight_previews/more_songs/the_bus_to_barstow_never_comes.mp3",
+   "sub": "A new song, THE BUS TO BARSTOW NEVER COMES: a bus stop on Boulder Highway where people still wait every morning, bags packed, for a bus to California that stopped running. Its own lead, a harmonica, somebody waiting, its own drums (a boot on the gravel shoulder for the kick, a cough at the stop for the snare, a sip of coffee for the hat), in D mixolydian. It plays in the game now, in turn with the others.",
+   "what": {
+    "1": "1. THE MAP: the song as it plays on the map, the tune on top, a soft 120 beat under it.",
+    "2": "2. THEIR TURN: tension. The tune stays, the chord is held, the kick on the beat, the bass pushing.",
+    "3": "3. YOUR TURN: everything, much louder: the tune doubled an octave, the full kit, the bass driving, a hit when the turn comes back to you."
+   }
+  },
+  {
+   "name": "THE POOL ON THE STRIP HAS GONE GREEN",
+   "slug": "the_pool_on_the_strip_has_gone_green",
+   "dir": "vote/songs/more_songs/the_pool_on_the_strip_has_gone_green/",
+   "id": "sounds-more-song-the-pool-on-the-strip-has-gone-green-11-29",
+   "levels_db": [
+    -36.5,
+    -32.91,
+    -23.46
+   ],
+   "a_fight": "vote/songs/fight_previews/more_songs/the_pool_on_the_strip_has_gone_green.mp3",
+   "sub": "A new song, THE POOL ON THE STRIP HAS GONE GREEN: a resort pool behind a dead hotel on the Strip, green and still, the cabanas torn, one inflatable flamingo going round in the wind. Its own lead, a kalimba, light on the water, its own drums (a gulp of water for the kick, one clap by the pool for the snare, a held breath for the hat), in F minor (aeolian). It plays in the game now, in turn with the others.",
+   "what": {
+    "1": "1. THE MAP: the song as it plays on the map, the tune on top, a soft 120 beat under it.",
+    "2": "2. THEIR TURN: tension. The tune stays, the chord is held, the kick on the beat, the bass pushing.",
+    "3": "3. YOUR TURN: everything, much louder: the tune doubled an octave, the full kit, the bass driving, a hit when the turn comes back to you."
+   }
+  },
+  {
+   "name": "THE NIGHT SHIFT AT THE DAM",
+   "slug": "the_night_shift_at_the_dam",
+   "dir": "vote/songs/more_songs/the_night_shift_at_the_dam/",
+   "id": "sounds-more-song-the-night-shift-at-the-dam-11-29",
+   "levels_db": [
+    -36.5,
+    -32.9,
+    -24.08
+   ],
+   "a_fight": "vote/songs/fight_previews/more_songs/the_night_shift_at_the_dam.mp3",
+   "sub": "A new song, THE NIGHT SHIFT AT THE DAM: the men who never left Hoover Dam, still on the night shift, keeping the turbines turning for a city that stopped paying them. Its own lead, a French horn, the shift change, its own drums (a heavy door for the kick, a crow over the spillway for the snare, a man's cough for the hat), in A dorian. It plays in the game now, in turn with the others.",
+   "what": {
+    "1": "1. THE MAP: the song as it plays on the map, the tune on top, a soft 120 beat under it.",
+    "2": "2. THEIR TURN: tension. The tune stays, the chord is held, the kick on the beat, the bass pushing.",
+    "3": "3. YOUR TURN: everything, much louder: the tune doubled an octave, the full kit, the bass driving, a hit when the turn comes back to you."
+   }
+  },
+  {
+   "name": "THE BINGO HALL CALLS ONE MORE NUMBER",
+   "slug": "the_bingo_hall_calls_one_more_number",
+   "dir": "vote/songs/more_songs/the_bingo_hall_calls_one_more_number/",
+   "id": "sounds-more-song-the-bingo-hall-calls-one-more-number-11-29",
+   "levels_db": [
+    -36.5,
+    -32.88,
+    -22.5
+   ],
+   "a_fight": "vote/songs/fight_previews/more_songs/the_bingo_hall_calls_one_more_number.mp3",
+   "sub": "A new song, THE BINGO HALL CALLS ONE MORE NUMBER: a bingo hall in North Las Vegas where an old woman still calls the numbers every Thursday, to six people, for a prize of canned peaches. Its own lead, a muted trumpet, the hall's old house band, its own drums (a step on the hall's floor for the kick, a man laughing at his card for the snare, ice in a paper cup for the hat), in B flat minor (aeolian). It plays in the game now, in turn with the others.",
+   "what": {
+    "1": "1. THE MAP: the song as it plays on the map, the tune on top, a soft 120 beat under it.",
+    "2": "2. THEIR TURN: tension. The tune stays, the chord is held, the kick on the beat, the bass pushing.",
+    "3": "3. YOUR TURN: everything, much louder: the tune doubled an octave, the full kit, the bass driving, a hit when the turn comes back to you."
+   }
+  },
+  {
+   "name": "THE LAST CAB ON THE STRIP",
+   "slug": "the_last_cab_on_the_strip",
+   "dir": "vote/songs/more_songs/the_last_cab_on_the_strip/",
+   "id": "sounds-more-song-the-last-cab-on-the-strip-11-29",
+   "levels_db": [
+    -36.5,
+    -32.94,
+    -25.1
+   ],
+   "a_fight": "vote/songs/fight_previews/more_songs/the_last_cab_on_the_strip.mp3",
+   "sub": "A new song, THE LAST CAB ON THE STRIP: one yellow cab still running the Strip at night on a tank of stolen gas, the driver taking batteries for fares and playing the same tape. Its own lead, a tenor sax on the cab's tape, its own drums (sneakers on the kerb for the kick, a drunk laughing in the back seat for the snare, a fast breath for the hat), in E flat phrygian. It plays in the game now, in turn with the others.",
+   "what": {
+    "1": "1. THE MAP: the song as it plays on the map, the tune on top, a soft 120 beat under it.",
+    "2": "2. THEIR TURN: tension. The tune stays, the chord is held, the kick on the beat, the bass pushing.",
+    "3": "3. YOUR TURN: everything, much louder: the tune doubled an octave, the full kit, the bass driving, a hit when the turn comes back to you."
+   }
   }
  ]
 }

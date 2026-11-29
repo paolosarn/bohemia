@@ -1,0 +1,295 @@
+{
+ "name": "THE BUS TO BARSTOW NEVER COMES",
+ "made": "11/29",
+ "remade": null,
+ "tool": "tools/bohemia_sounds_more_songs.js",
+ "page_errors": 0,
+ "bars": 32,
+ "steps": 512,
+ "bpm": 120,
+ "key": "D mixolydian",
+ "root": 5,
+ "mode": [
+  0,
+  2,
+  4,
+  5,
+  7,
+  9,
+  10
+ ],
+ "story": "a bus stop on Boulder Highway where people still wait every morning, bags packed, for a bus to California that stopped running",
+ "lead": "harmonica",
+ "lead_name": "a harmonica, somebody waiting",
+ "bass": "seedbass",
+ "pad": "dawnpad",
+ "drums": [
+  "4-117627-A-25",
+  "2-123896-A-24",
+  "4-194808-A-29"
+ ],
+ "kit_name": "a boot on the gravel shoulder for the kick, a cough at the stop for the snare, a sip of coffee for the hat",
+ "swing": 0.2,
+ "play_gain_db": 0,
+ "mp3_kbps": 64,
+ "gap": {
+  "target_over_level_1_db": {
+   "2": 3.6,
+   "3": 11.4
+  },
+  "phone_db": [
+   -36.5,
+   -32.89,
+   -22.97
+  ],
+  "full_range_lufs": [
+   -32.78,
+   -27.78,
+   -19.98
+  ]
+ },
+ "level_1_rerender_vs_the_approved_file_db": null,
+ "run": {
+  "from_bar": 5,
+  "bars_each": 4,
+  "parts": [
+   "THE MAP (level 1)",
+   "THEIR TURN (level 2)",
+   "YOUR TURN (level 3)",
+   "THEIR TURN (level 2)",
+   "YOUR TURN (level 3)"
+  ]
+ },
+ "levels": [
+  {
+   "level": 1,
+   "file": "slices/vote/songs/more_songs/the_bus_to_barstow_never_comes/level_1.mp3",
+   "mp3_md5": "482a0b6237e02ea00b9b2f296453b1a8",
+   "bytes": 536494,
+   "clipped_samples": 0,
+   "fit": null,
+   "parts": {
+    "kick": 64,
+    "hat": 128,
+    "bass": 64,
+    "pad": 96,
+    "lead": 89
+   },
+   "audio": {
+    "seconds": 67,
+    "peak": 0.1737,
+    "peak_db": -15.2,
+    "rms_db": -29.4,
+    "largest_jump": 0.0587,
+    "above_5k_pct": 0.405,
+    "above_8k_pct": 0.046,
+    "centroid_hz": 345.8,
+    "phone_rms_db": -36.5,
+    "bar_rms_db": [
+     -30.3,
+     -30.2,
+     -30.2,
+     -30.2,
+     -29.8,
+     -29.3,
+     -29.3,
+     -29.2,
+     -29.6,
+     -29.2,
+     -29.2,
+     -29.2,
+     -28.6,
+     -28.5,
+     -28.9,
+     -29.5,
+     -28.6,
+     -28.6,
+     -28.9,
+     -29.5,
+     -28.8,
+     -28.5,
+     -29,
+     -29,
+     -28.6,
+     -28.5,
+     -29,
+     -29,
+     -29.1,
+     -29.8,
+     -30,
+     -30.1,
+     -42.1
+    ]
+   }
+  },
+  {
+   "level": 2,
+   "file": "slices/vote/songs/more_songs/the_bus_to_barstow_never_comes/level_2.mp3",
+   "mp3_md5": "ac651c106d4edffd878cc94c3963e1b5",
+   "bytes": 536494,
+   "clipped_samples": 0,
+   "fit": {
+    "limiter_worst_db": 0,
+    "limiter_mean_db": 0
+   },
+   "parts": {
+    "kick": 64,
+    "hat": 384,
+    "bass": 128,
+    "pad": 96,
+    "held": 96,
+    "lead": 89
+   },
+   "audio": {
+    "seconds": 67,
+    "peak": 0.2697,
+    "peak_db": -11.38,
+    "rms_db": -23.82,
+    "largest_jump": 0.1415,
+    "above_5k_pct": 1.117,
+    "above_8k_pct": 0.138,
+    "centroid_hz": 319.3,
+    "phone_rms_db": -32.89,
+    "bar_rms_db": [
+     -24,
+     -24,
+     -24.1,
+     -24,
+     -23.8,
+     -23.7,
+     -23.8,
+     -23.6,
+     -23.7,
+     -23.6,
+     -23.7,
+     -23.5,
+     -23.5,
+     -23.3,
+     -23.5,
+     -23.9,
+     -23.5,
+     -23.3,
+     -23.5,
+     -23.9,
+     -23.4,
+     -23.3,
+     -23.6,
+     -23.5,
+     -23.3,
+     -23.3,
+     -23.6,
+     -23.5,
+     -23.5,
+     -23.8,
+     -23.9,
+     -23.8,
+     -37.3
+    ]
+   }
+  },
+  {
+   "level": 3,
+   "file": "slices/vote/songs/more_songs/the_bus_to_barstow_never_comes/level_3.mp3",
+   "mp3_md5": "8cf8c042b0f1a4bf256f53c7b98d4162",
+   "bytes": 536494,
+   "clipped_samples": 0,
+   "fit": {
+    "limiter_worst_db": 0,
+    "limiter_mean_db": 0
+   },
+   "parts": {
+    "kick": 96,
+    "hat": 256,
+    "bass": 192,
+    "pad": 96,
+    "lead": 175,
+    "snare": 84
+   },
+   "audio": {
+    "seconds": 67,
+    "peak": 0.3905,
+    "peak_db": -8.17,
+    "rms_db": -17.25,
+    "largest_jump": 0.2911,
+    "above_5k_pct": 1.585,
+    "above_8k_pct": 0.187,
+    "centroid_hz": 512.1,
+    "phone_rms_db": -22.97,
+    "bar_rms_db": [
+     -18.4,
+     -18.5,
+     -18.6,
+     -18.4,
+     -17.2,
+     -17.2,
+     -17.2,
+     -16.1,
+     -17.2,
+     -17.2,
+     -17.2,
+     -16.1,
+     -17.2,
+     -17,
+     -17.1,
+     -16.3,
+     -17.2,
+     -17,
+     -17.1,
+     -16.3,
+     -17.1,
+     -17.1,
+     -17.2,
+     -16.1,
+     -17.1,
+     -17.1,
+     -17.2,
+     -16.1,
+     -17.1,
+     -17.3,
+     -17.4,
+     -16.2,
+     -35.1
+    ]
+   }
+  }
+ ],
+ "hit": {
+  "file": "slices/vote/songs/more_songs/the_bus_to_barstow_never_comes/hit.mp3",
+  "mp3_md5": "a0fefccd467b9b3d91c7dd789802d798",
+  "bytes": 20524,
+  "audio": {
+   "seconds": 2.5,
+   "peak": 0.3906,
+   "peak_db": -8.17,
+   "rms_db": -24.26,
+   "largest_jump": 0.2577,
+   "above_5k_pct": 2.043,
+   "above_8k_pct": 0.236,
+   "centroid_hz": 648,
+   "phone_rms_db": -28.75,
+   "bar_rms_db": [
+    -23.3
+   ]
+  }
+ },
+ "gain_to_his_loudness_db": -12.54,
+ "kit_scale_db": 9.76,
+ "tune_on_a_phone_vs_the_mix_db": -0.31,
+ "beat_on_a_phone_vs_the_mix_db": -9.6,
+ "beat_climbs_level_1_to_3_db": 17.79,
+ "chords_b": [
+  3,
+  0,
+  6,
+  4
+ ],
+ "balance": {
+  "target_bass_under_tune_k_db": -3,
+  "target_pad_under_tune_k_db": -9,
+  "bass_scale_db": 6.75,
+  "pad_scale_db": -11.48,
+  "tune_k_db": -23.53,
+  "bass_k_db": -33.29,
+  "pad_k_db": -21.05
+ }
+}

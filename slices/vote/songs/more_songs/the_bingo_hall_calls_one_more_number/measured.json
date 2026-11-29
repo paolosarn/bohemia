@@ -1,0 +1,295 @@
+{
+ "name": "THE BINGO HALL CALLS ONE MORE NUMBER",
+ "made": "11/29",
+ "remade": null,
+ "tool": "tools/bohemia_sounds_more_songs.js",
+ "page_errors": 0,
+ "bars": 32,
+ "steps": 512,
+ "bpm": 120,
+ "key": "B flat minor (aeolian)",
+ "root": 1,
+ "mode": [
+  0,
+  2,
+  3,
+  5,
+  7,
+  8,
+  10
+ ],
+ "story": "a bingo hall in North Las Vegas where an old woman still calls the numbers every Thursday, to six people, for a prize of canned peaches",
+ "lead": "mutetrumpet",
+ "lead_name": "a muted trumpet, the hall's old house band",
+ "bass": "pawnbass",
+ "pad": "choralpad",
+ "drums": [
+  "1-155858-B-25",
+  "3-119459-A-26",
+  "4-188191-C-29"
+ ],
+ "kit_name": "a step on the hall's floor for the kick, a man laughing at his card for the snare, ice in a paper cup for the hat",
+ "swing": 0.15,
+ "play_gain_db": 0,
+ "mp3_kbps": 64,
+ "gap": {
+  "target_over_level_1_db": {
+   "2": 3.6,
+   "3": 11.4
+  },
+  "phone_db": [
+   -36.5,
+   -32.88,
+   -22.5
+  ],
+  "full_range_lufs": [
+   -33.56,
+   -29.33,
+   -21.51
+  ]
+ },
+ "level_1_rerender_vs_the_approved_file_db": null,
+ "run": {
+  "from_bar": 5,
+  "bars_each": 4,
+  "parts": [
+   "THE MAP (level 1)",
+   "THEIR TURN (level 2)",
+   "YOUR TURN (level 3)",
+   "THEIR TURN (level 2)",
+   "YOUR TURN (level 3)"
+  ]
+ },
+ "levels": [
+  {
+   "level": 1,
+   "file": "slices/vote/songs/more_songs/the_bingo_hall_calls_one_more_number/level_1.mp3",
+   "mp3_md5": "67a92965bc63b6fad74fa58ce6f14164",
+   "bytes": 536494,
+   "clipped_samples": 0,
+   "fit": null,
+   "parts": {
+    "kick": 64,
+    "hat": 128,
+    "bass": 64,
+    "pad": 96,
+    "lead": 95
+   },
+   "audio": {
+    "seconds": 67,
+    "peak": 0.1832,
+    "peak_db": -14.74,
+    "rms_db": -32.1,
+    "largest_jump": 0.0457,
+    "above_5k_pct": 0.592,
+    "above_8k_pct": 0.033,
+    "centroid_hz": 707,
+    "phone_rms_db": -36.5,
+    "bar_rms_db": [
+     -33.7,
+     -33.6,
+     -33.4,
+     -33.4,
+     -32.1,
+     -32,
+     -31.9,
+     -31.9,
+     -32.1,
+     -32,
+     -31.9,
+     -31.9,
+     -31.5,
+     -31.9,
+     -31.4,
+     -31.5,
+     -31.5,
+     -31.9,
+     -31.4,
+     -31.5,
+     -31.2,
+     -31.4,
+     -30.9,
+     -31.1,
+     -31.2,
+     -31.4,
+     -30.9,
+     -31.1,
+     -31.9,
+     -33.4,
+     -33.4,
+     -33.4,
+     -46.3
+    ]
+   }
+  },
+  {
+   "level": 2,
+   "file": "slices/vote/songs/more_songs/the_bingo_hall_calls_one_more_number/level_2.mp3",
+   "mp3_md5": "305c7871bb285d45fae58dbb893b3973",
+   "bytes": 536494,
+   "clipped_samples": 0,
+   "fit": {
+    "limiter_worst_db": 0,
+    "limiter_mean_db": 0
+   },
+   "parts": {
+    "kick": 96,
+    "hat": 256,
+    "bass": 128,
+    "pad": 96,
+    "held": 96,
+    "lead": 95
+   },
+   "audio": {
+    "seconds": 67,
+    "peak": 0.3283,
+    "peak_db": -9.67,
+    "rms_db": -28.02,
+    "largest_jump": 0.0856,
+    "above_5k_pct": 1.028,
+    "above_8k_pct": 0.055,
+    "centroid_hz": 686.3,
+    "phone_rms_db": -32.88,
+    "bar_rms_db": [
+     -29.2,
+     -29,
+     -28.8,
+     -28.6,
+     -28,
+     -27.9,
+     -27.9,
+     -27.6,
+     -28,
+     -28,
+     -27.9,
+     -27.7,
+     -27.5,
+     -27.6,
+     -27.5,
+     -27.6,
+     -27.6,
+     -27.7,
+     -27.5,
+     -27.6,
+     -27.5,
+     -27.5,
+     -27.2,
+     -27.2,
+     -27.4,
+     -27.5,
+     -27.3,
+     -27.2,
+     -27.9,
+     -28.7,
+     -28.8,
+     -28.5,
+     -38.3
+    ]
+   }
+  },
+  {
+   "level": 3,
+   "file": "slices/vote/songs/more_songs/the_bingo_hall_calls_one_more_number/level_3.mp3",
+   "mp3_md5": "6b0cb3d2650597a9efe11b2d6efd57b3",
+   "bytes": 536494,
+   "clipped_samples": 0,
+   "fit": {
+    "limiter_worst_db": 0,
+    "limiter_mean_db": 0
+   },
+   "parts": {
+    "kick": 96,
+    "hat": 256,
+    "bass": 224,
+    "pad": 96,
+    "lead": 187,
+    "snare": 84
+   },
+   "audio": {
+    "seconds": 67,
+    "peak": 0.7232,
+    "peak_db": -2.81,
+    "rms_db": -21.84,
+    "largest_jump": 0.4234,
+    "above_5k_pct": 0.969,
+    "above_8k_pct": 0.058,
+    "centroid_hz": 1264.2,
+    "phone_rms_db": -22.5,
+    "bar_rms_db": [
+     -31.2,
+     -31,
+     -31.1,
+     -31,
+     -22,
+     -22,
+     -22,
+     -19.2,
+     -22,
+     -22,
+     -22,
+     -19.2,
+     -22,
+     -22,
+     -22.1,
+     -19.2,
+     -22,
+     -22,
+     -22,
+     -19.2,
+     -22,
+     -22,
+     -22,
+     -19.2,
+     -22,
+     -22,
+     -22,
+     -19.2,
+     -22,
+     -22.1,
+     -22.1,
+     -19.2,
+     -48
+    ]
+   }
+  }
+ ],
+ "hit": {
+  "file": "slices/vote/songs/more_songs/the_bingo_hall_calls_one_more_number/hit.mp3",
+  "mp3_md5": "b2699490082940cd877881cd2108d071",
+  "bytes": 20524,
+  "audio": {
+   "seconds": 2.5,
+   "peak": 0.5571,
+   "peak_db": -5.08,
+   "rms_db": -26.49,
+   "largest_jump": 0.3053,
+   "above_5k_pct": 0.917,
+   "above_8k_pct": 0.055,
+   "centroid_hz": 1327.4,
+   "phone_rms_db": -26.84,
+   "bar_rms_db": [
+    -25.5
+   ]
+  }
+ },
+ "gain_to_his_loudness_db": 0.72,
+ "kit_scale_db": -6.98,
+ "tune_on_a_phone_vs_the_mix_db": -0.91,
+ "beat_on_a_phone_vs_the_mix_db": -7.18,
+ "beat_climbs_level_1_to_3_db": 23.49,
+ "chords_b": [
+  5,
+  6,
+  2,
+  4
+ ],
+ "balance": {
+  "target_bass_under_tune_k_db": -3,
+  "target_pad_under_tune_k_db": -9,
+  "bass_scale_db": 4.33,
+  "pad_scale_db": -1.07,
+  "tune_k_db": -36.77,
+  "bass_k_db": -44.1,
+  "pad_k_db": -44.7
+ }
+}
