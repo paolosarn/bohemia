@@ -6754,21 +6754,6 @@ GATES = [
      "one fact is the defect this lane has found in its own work three rounds running. The three controls also "
      "caught three defects in this gate: two table claims that were one claim wearing two hats, a turns-up claim "
      "that any voice on the street satisfied, and a length floor sitting fourteen characters under a real body", False),
-    ('PEOPLE NOT LATE',['node', 'gates/the_people_are_not_late_gate.js'],
-     "EYES E26 round 6 bounced PAOLO 9/15 back to this lane on the shipped row: 'the work is EARLIER and "
-     "UNFROZEN, not MORE'. *** HE WAS LOOKING AT HIMSELF. *** Measured on the demo, armed before any page script "
-     "and read off the CALL STACK so the answer knows whose body it is: the city first draws at 4.8 s, THE "
-     "PLAYER APPEARS AT 12.5 s, SOMEBODY ELSE AT 16.5 s, so he is on the glass alone for four seconds. And of "
-     "the 11.7 s wait before another person, 98% is the MAIN THREAD BEING HELD -- six whole seconds with no draw "
-     "of any kind while the ground bakes. That half is PLUMBER's [sixty fps] and EYES routed it themselves. This "
-     "lane's half is the 366 ms he is alone while the thread is FREE, and the promise it stays that small when "
-     "the freeze is fixed. THE RATIO DESCRIBES AND THE TRIPWIRE CATCHES, and the difference is written down: a "
-     "delay injected inside an already-blocked window left the ratio at 100%, so the claim that bites is the "
-     "time FREE AND ALONE, which the same delay pushed to 1,351 ms and turned red. *** AND THE INSTRUMENT "
-     "COUNTED THE PLAYER AS A HUMAN BEING FOR THREE CUTS *** -- the player is drawn on the same ladder, so a "
-     "body was not a person until the stack said whose it was, which is the tool making his exact complaint. "
-     "The controls plant the same square twice, once from a function called peoplePass and once not, and refuse "
-     "the classifier unless it separates them. NO GAME CODE CHANGED and nothing was added to the population", False),
     ('LOCK THEM',      ['node', 'gates/lock_them_gate.js'],
      "PAOLO 9/11: 'there has to be a way to make it easy to lock characters they don't want to die, "
      "companions, people in your company, not endgame bullshit.' *** THE CONTROL IS THE WHOLE FINDING AND IT IS "
@@ -7430,22 +7415,6 @@ GATES = [
      'message name, or raise the count by one and 4 go red. A FIFTH RED WAS THE GATE\'S OWN '
      'BUG, caught by mutating it: the class check was a substring that matched its own '
      'mutation (.sayZ contains .say), so it now asks for the rule\'s opening brace.', False),
-    ('THE DRIVER REACHES THE CITY', ['node', 'gates/the_driver_reaches_the_city_gate.js'],
-     'FACTIONS, THE FIVE MINUTES. Rule 14(g) points EVERY lane at one instrument, '
-     'tools/bohemia_drive_the_demo.js, and four gates already load it while nothing checked the '
-     'instrument itself. IT WAS BROKEN: pinchOut (fingers together, toward the city) did '
-     'NOTHING -- mode human, HZOOM 44, unchanged -- while pinchIn worked fine. The cause was '
-     'geometry, not the game: the pinch laid its fingers 150px apart across the middle, which '
-     'on a 390px phone puts the left one at x=45, and elementFromPoint there returns '
-     'DIV#rungbtn "STANDING". A pointerdown on a button never reaches the canvas, so the canvas '
-     'saw ONE finger and its two-finger branch never ran. The same squeeze laid UP AND DOWN '
-     'crossed on the first try: mode city, HZOOM 44 -> 11. THE GAME WAS RIGHT THE WHOLE TIME '
-     'and obeys Paolo 8/2 ("i should be able to ZOOM OUT UNTIL I GET INTO THE CITY BUILDER MODE '
-     'BRO"); a lane using the broken driver could have reported the city view, the map, the '
-     'territory and the feed all dead. This is PEOPLE\'s lesson made mechanical: before '
-     'believing a negative, prove the instrument can produce a positive. The pinch now asks the '
-     'page who is under each finger and picks a clear axis, so a rail added later cannot '
-     'silently break it again. Mutation: force the old across-the-rail axis, 2 red.', False),
     ('NO CELL GOES UNTEXTURED', ['node', 'gates/no_cell_goes_untextured_gate.js'],
      'VAMILY [no pool cells]. THE ROW\'S PREMISE IS FALSE AND TWO LANES REACHED IT THE SAME '
      'WRONG WAY. The row: "138 cells, SIXTEEN PERCENT, flat colour with no pool and no tile art '

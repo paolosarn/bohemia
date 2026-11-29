@@ -181,7 +181,6 @@ gates/the_head_snaps_back_gate.js
 gates/the_job_pays_gate.js
 gates/the_neck_holds_the_head_on_gate.js
 gates/the_one_that_is_you_gate.js
-gates/the_people_are_not_late_gate.js
 gates/the_people_ride_the_save_gate.js
 gates/the_road_interrupts_gate.js
 gates/the_road_is_a_decision_gate.js

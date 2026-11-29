@@ -147,3 +147,44 @@ THE 15 NEW REDS THAT STAND (alone, each with its first failing line; owners from
 
 WHAT HE WOULD MEET (TAB: RUN on the alpha link, the demo link): an enemy crew on the map says its line in Spanglish about one time in
 eight, as he ruled, instead of one time in three.
+
+## 11. THE 15, ROUND ONE CONTINUED, AND WHY 560 NEVER RAN
+
+THE 15 NOW: 4 fixed (section 10: TOOL IDEMPOTENT, SILENT MOMENTS, A JOB HAS ONE DOOR, THE VOICE IS HIS WORDS); NOTHING POPS, VOICES
+CLEAR, TOOLTIPS green alone on main (193 s; 28/1 was the old tree in the pack); 2 RETIRED (PEOPLE NOT LATE, THE DRIVER REACHES THE CITY:
+the dead walk, graveyard/POSTMORTEM_WALK_GATES_RETIRED_11_29_26.txt); 8 STAND, each handed with its line:
+| gate | to | the line |
+|---|---|---|
+| THE TEXTURE SET | CHARACTER FIVE | re-run tools/bohemia_cook_the_texture_set.js: DUST RANCHER HAT is on the rail, not in the set |
+| THE FIGHT DRAWS WHAT HE WEARS | COMBAT SIX | H2 is VACUOUS: 0 of 0 men dealt a body that carries its own weapon over 60 deals; either the deck stopped dealing those looks (then H2 needs a deal that does) or the bodies lost their weapons |
+| EVERY ACTION ON THE BEAT | COMBAT SIX | every motion within 5 ms of the beats the shell booked: red alone (121 s) |
+| AUTO NEVER WASTES A TURN | COMBAT SIX | G8: AUTO wins 70 of 100 against the old brain's 71 on the same fights: one fight in a hundred, inside the noise of a 100-fight sample; the bar wants a margin or more fights (COMBAT's call) |
+| EVERY TYPE THROUGH A FIGHT | BESTIARY | E4: the bands deal 78 kinds, the leg asks at least 80 (two kinds left the bands, or the floor is stale) |
+| A FLAT THING READS FLAT | WORLD 16 | B3: 163 decks and 166 dips stand against 168 and 172: five overpasses and six dips are gone from the map since the gate's count (his 8/15 freeway crossings): find which change took them |
+| BLOCK STRIKES | WORLD 16 | its one red leg reads walked-street bodies ('the demo sends the body in, so people are drawn (0 on screen)'); its other legs (the strike's three answers) pass: re-aim that leg at the map or retire it, the mechanic's owner's call |
+| CASING FACE | (this container) | fontTools missing (the runner's MISSING IMAGE STACK); green where gates/requirements.txt is installed |
+
+WHY 560 NEVER RAN (the walk on 3bca2e0ac): 559 of the 562 not answered are flagged slow. What ran: 421 browserless gates in 5,506 s
+(median 0.6 s), 297 browser gates in 16,033 s (median 33 s), 6 solo gates in 908 s. What did not: about 533 browser gates of several
+minutes each (three browsers at a time on four cores), 18 solo gates (one at a time, about 2 to 7 minutes each), 9 slow browserless
+ones. At the measured pace that is about 10 to 12 more hours of the box. FOUR CAUSES, EACH WHERE IT LIVES:
+ 1. THE WINDOW: rule 461(c) runs gates in the foreground, and a call holds 10 minutes, so a step cuts whatever is still running at its
+    end; the runner (gates/bohemia_gates.py) is built for one long run (PLUMBER 8's 8-hour clock, CAMP FOUR's 10-hour background run).
+ 2. THE RUNNER RUNS EVERY SOLO GATE FIRST, so each step starts with the remaining solos and two of them (TWENTY FIGHTS HOLD MEMORY FLAT,
+    cap 900 s) can never finish inside a window: the pack behind them never starts.
+ 3. 17 GATES ARE OVER THE WINDOW (started twice, cut twice): EVERY JOB KIND, MOST JOBS FIT THE COMPANY, THE JOB TELLS THE TRUTH IN BLOOD,
+    THE MAP PAINTS ON EVERY CORE (WORLD); JOBS THAT FIT THE COMPANY, THE NEW KINDS (JOBS); THE BESTIARY FLOOR (BESTIARY); THE BIG INSIDES
+    one, two, three (COMBAT THREE, FOUR); THE FIGHT IS CLOSE (TUNING); THE NEW ENEMIES (FACTIONS); THE STAFF FIGHT TOO (STAFF); TILES ARE
+    LEGOS (COMBAT TWO, about 9 min alone); TWENTY FIGHTS HOLD MEMORY FLAT both ways (PLUMBER 8, 900 s cap); TWENTY FIGHTS, NO CRASH (RUN).
+ 4. THE STATE OF A WALK LIVED IN ONE CONTAINER (CAMP FOUR's 95 names were never committed; mine is now records/BOHEMIA_FIXES_SIX_THE_
+    SUITE_11_28_26.json).
+THE HONEST WAY TO A LINE THAT COUNTS THEM ALL:
+ a. EACH OWNER SPLITS ITS OVER-WINDOW GATE so one row runs under 8 minutes alone (THE BOSS ARRIVES did it this session: one boss a row,
+    each 166 to 300 s, the same legs). The 17 above, by owner.
+ b. PLUMBER's RUNNER, in its own file: with BOHEMIA_SUITE_DONE it already keeps every answer; it should also (i) not run the solos first
+    when resuming (solos last, or each solo its own step), (ii) dispatch the quick gates of a tier first, (iii) note each start, and set
+    a gate started twice without an answer aside as OVER THE WINDOW in the line, never as red or green, (iv) stop dispatching early
+    enough that what it started can finish inside the step. FIXES 6's walk did these from outside the runner (a scratch driver over the
+    runner's own run(), caps and tiers); they belong in the runner, not in a second one.
+ c. THE DONE LIST IS COMMITTED after each step (slim: name, ok, secs), so any session continues the same walk on the same sha, and
+    the coordinator's routine can give a walk to a lane round after round until the line is whole.

@@ -1,0 +1,16 @@
+POST-MORTEM: TWO MORE GATES OF THE DEAD WALK RETIRED (FIXES 6, 11/29/26; the coordinator's routine 'FIXES 6: the 15, and a suite that
+finishes'; VAMILY rules 495, 13). Both were among the 15 new reds that stood after FIXES 6's suite line (records/BOHEMIA_FIXES_SIX_THE_
+LAST_OF_THE_NEW_REDS_11_28_26.md sections 9 and 10), red alone, and both guard the walked street, which a later ruling killed. Files in
+graveyard/walk_gates_retired_11_29_26/, rows out of gates/bohemia_gates.py, the first off gates/one_driver_baseline.txt (it only shrinks).
+The same class as graveyard/POSTMORTEM_PEOPLE_WALK_GATES_RETIRED_11_28_26.txt and PLUMBER 8's of 11/10.
+
+PEOPLE NOT LATE (gates/the_people_are_not_late_gate.js, PEOPLE lane 9/15, EYES E26): 'the walked city painted: no frame ever painted a
+  body': the people pass of the walked street, early and unfrozen. The exploration walk is dead (Paolo 9/28, rule 38(b): 'TILE-TO-TILE
+  THROUGH THE CITY IS DEAD, immediately'); since FIXES 3's __THE_ALPHA_OPENS_ON_THE_MAP__ (11/21) neither link opens on it. His people
+  on the map are held by THE MAP'S PEOPLE ARE PACKED, YOUR MAIN GUY LEADS THE WALK (18/0, the map's own 'the 3-D people are in') and THE
+  LIVING MAP.
+THE DRIVER REACHES THE CITY (gates/the_driver_reaches_the_city_gate.js, FACTIONS, the five minutes): 'one squeeze out, one spread back:
+  the seam costs the same in both directions': the pinch seam between the walk and the city view. The walk is dead (rule 38(b)), and
+  FIXES 3 (11/21) made the map stop at its closest zoom ('a pinch in at the map's closest stop walked' was the bug it fixed), so there
+  is no seam to spread back across. How the driver reaches the map is now the driver's own wait (tools/bohemia_drive_the_demo.js: MODE
+  'city' with the map's opener done), which every map gate stands on.

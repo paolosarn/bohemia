@@ -4,7 +4,20 @@
 # FIXES FOUR (the chat answers to 'fixes 4', 11/27; FIXES 3 wrote HANDOFF READY at 02:13 11/27) carries this file on: same job, blocks named FIXES FOUR.
 # FIXES FIVE (the chat answers to 'fixes 5', 11/27; FIXES 4 wrote HANDOFF READY 11/27) carries this file on: same job, blocks named FIXES FIVE.
 # FIXES SIX (the chat answers to 'fixes 6', 11/28; FIXES 5 wrote HANDOFF READY 11/28) carries this file on: same job, blocks named FIXES SIX.
-FIXES SIX (session_01GKDyusWv8GAMztcUjyBUzh): 11/29 (d) LATEST -- [the new reds] THE 95 WALKED; THE SUITE LINE WRITTEN (record section 9).
+FIXES SIX (session_01GKDyusWv8GAMztcUjyBUzh): 11/29 (e) LATEST -- HANDOFF READY (this session's context is long: the next round goes to a
+fresh FIXES session on this block). [the 15] round one: BUILD 11/29b - THEY TALK LIKE THEY SHOULD live-bound (3170ffe02): the map's
+inlined enemy talk was behind engine/bohemia_hostiles.js (Spanglish 2 in 6 against his 1 in 8), resynced with followers and ambitions.
+FIXED: TOOL IDEMPOTENT, SILENT MOMENTS, A JOB HAS ONE DOOR, THE VOICE IS HIS WORDS (+ THE KINDS HE MEETS); NOTHING POPS green alone;
+RETIRED: PEOPLE NOT LATE, THE DRIVER REACHES THE CITY (the dead walk). 8 STAND, handed with their lines (record section 11): THE TEXTURE
+SET (CHARACTER FIVE), THE FIGHT DRAWS WHAT HE WEARS, EVERY ACTION ON THE BEAT, AUTO NEVER WASTES A TURN (COMBAT SIX), EVERY TYPE THROUGH
+A FIGHT (BESTIARY), A FLAT THING READS FLAT, BLOCK STRIKES (WORLD 16), CASING FACE (this container's fontTools).
+WHY 560 NEVER RAN (record section 11): 559 are slow; the 10-minute foreground window; the runner runs every solo first; 17 gates over
+the window (by owner); the walk's state lived in one container. THE WAY: owners split the 17 (THE BOSS ARRIVES is the pattern); PLUMBER
+puts the walk into the runner itself (solos last, quick first, started-twice set aside, early stop, the done list committed each step).
+NEW SHARED PIECES: tools/bohemia_serve_the_site.js (a checker's server over the publish list), tools/bohemia_old_file.js (an old file
+in a shallow clone). Never send_later or anything that waits on a tap.
+
+FIXES SIX (session_01GKDyusWv8GAMztcUjyBUzh): 11/29 (d) -- [the new reds] THE 95 WALKED; THE SUITE LINE WRITTEN (record section 9).
 THE LINE, sha 3bca2e0ac, 1,286 gates: ANSWERED 726, GREEN 505, RED 221 (192 quarantined, 29 new); NEVER RAN 560 (533 browser, 18 solo,
 9 browserless; 17 OVER THE 10-MINUTE WINDOW, named in the record). The 29 new reds alone: 9 green (load), 20 red; 5 fixed: six old
 checkers served slices/ alone, so the map's ../engine/ 404'd and it threw 'BohemiaJobPay is not defined' under them (the live site
