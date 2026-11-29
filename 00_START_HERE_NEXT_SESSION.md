@@ -1726,7 +1726,9 @@ All 80 enemy kinds the bands deal fought on the demo and the alpha, a phone both
 TYPE THROUGH A FIGHT). Fixed: the wipe card named nine beast parties 'the road crew' (now 'A ground sloth keeps the field'); three freed sheets back in the
 road crew; the horn, bruiser and battery man's act weights (THE BESTIARY green). The biggest pack (17 men) is no choppier than 2 at 4x. Asked: 742 the thrown
 weapons never drop (FIGHT SCREEN 3), 743 every beast 'bites' (COMBAT FOUR), 744 the page grows ~340 MB a fight (PLUMBER 8), 745, 746. Block: handoffs/BESTIARY.md.
-WORLD SEVENTEEN (handoffs/WORLD_FOURTEEN.md): 11/28 LATEST -- BUILD 11/28m - WHO LIVES THERE, THE NIGHT IS PEOPLE, BUILT (a35b4e404), NOT YET SEEN
+WORLD SEVENTEEN (handoffs/WORLD_FOURTEEN.md): 11/29 LATEST -- BUILD 11/29a - THE POOLS ARE THE WATER, BUILT (a9d0672e6), small, no card: an estate's
+pool full where the census seats people, dry where nobody lives. HANDOFF READY: a fresh WORLD 17 takes THE TIME OF NIGHT next (its block).
+WORLD SEVENTEEN (handoffs/WORLD_FOURTEEN.md): 11/28 -- BUILD 11/28m - WHO LIVES THERE, THE NIGHT IS PEOPLE, BUILT (a35b4e404), NOT YET SEEN
 (rule 485(a)): the census decides the night: an empty house stays dark on a lit street, a lived-in one shows its lamps or a fire; by day lived-in
 yards dug and roofs tarped. VOTE world17-who-lives-there-11-28. Gate WHOSE STREETS 17/0.
 WORLD SEVENTEEN (handoffs/WORLD_FOURTEEN.md, WORLD FIFTEEN's successor): 11/27 -- BUILD 11/27zzg - WHOSE STREETS, WHAT THE MONEY LOOKS LIKE,

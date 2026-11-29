@@ -1,5 +1,25 @@
 # WORLD FOURTEEN (one file per lane, written only by WORLD FOURTEEN and from 11/21 by WORLD FIFTEEN, its successor, and from 11/27 by WORLD SEVENTEEN, WORLD FIFTEEN's; newest block on top)
 
+WORLD SEVENTEEN, ROUND THREE (11/29; the routine: the next districts reading who lives there and why, the economy's calls as ECONOMY
+FIVE lands them; rules 485(a), 482, 495). BUILD 11/29a - THE POOLS ARE THE WATER. BUILT (a9d0672e6), small, NO VOTE CARD (said so).
+Record: records/BOHEMIA_WORLD_17_WHO_LIVES_THERE_THE_NIGHT_IS_PEOPLE_11_28_26.md s6.
+- An estate's or gated block's pool now reads the census (vbDistrictDay(..., pool)): full where people live, dry and cracked where
+  nobody does (was one wet in five at random). 49 estate blocks on the demo's valley, 15 lived in; a pool is a few texels and does not
+  read on his phone (two framings thrown away). WHOSE STREETS 18/0 (S11), DEMO BUILD 25/0, PAGES PUBLISH 30/0, PATCH LAYERS 11/0.
+- ECONOMY FIVE has landed no town-going-dark or town-growing call yet (its rounds: the pay, the prizes, his place); the book's
+  broke / well-off look (11/27zzg) is what shows today. When it lands one, the hook is vbTownsInput's tw.wl (engine/bohemia_district_look.js
+  wealthOf) or a new per-town field the same way; the town key carries it.
+- NEXT, THE VISIBLE ONE (482(b)): THE TIME OF NIGHT. Lit at dusk, most houses dark past one in the morning, the gangs' blocks and the
+  Strip on all night, the fires last longest. The lights are one layer (VBC.lights, drawn with vbCityAlpha at isNight()); the cheap
+  way is two layers from the painter (homes' windows and fires apart from lamps, neon and towers), the homes' layer faded by the hour
+  in vbCityLightsDraw: measure the memory first (a P x P RGBA layer is about 6.7 MB on the whole painting; tiles too), PLUMBER 8's
+  memory line. Then the trailer parks and the gated estates' walls (lived-in: the gate shut with junk; empty: the wall broken).
+- PICTURES: node tools/bohemia_world17_whose_streets_card_11_27_26.js [who|pools] (pools mode frames badly: estates back onto the
+  mountain; pick a spot with city on both sides).
+- CONTEXT: this session is long; a fresh WORLD 17 takes the next round from this block. HANDOFF READY.
+[bb Battle Brothers places a settlement where its people can live; ours shows the water they stayed for.]
+[analog horror: one pool on the street still full, a ladder in it, and a bucket on a rope beside it.]
+
 WORLD SEVENTEEN, ROUND TWO (11/28; the coordinator's routine: the next districts reading who lives there, the map's life at night, never
 choppy; rules 485(a), 482, 495). BUILD 11/28m - WHO LIVES THERE, THE NIGHT IS PEOPLE. BUILT (a35b4e404), NOT YET SEEN.
 VOTE world17-who-lives-there-11-28 (tile, STAND-IN). Record: records/BOHEMIA_WORLD_17_WHO_LIVES_THERE_THE_NIGHT_IS_PEOPLE_11_28_26.md.
