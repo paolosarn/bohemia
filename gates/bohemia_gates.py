@@ -8451,6 +8451,10 @@ GATES = [
      "waterline, the bathtub ring on the sand and rock beside it, a stranded hull; the painter's own count (VBC.stand.shore) on the whole "
      "painting and a close tile, the demo upright and the alpha on its side; the palette apart by value; planted (the shore off) red. "
      "about 4 min", True),
+    ('THE TOLL CREWS STAND ON THE ROAD', ['node', 'gates/the_toll_crews_stand_on_the_road_gate.js'],
+     "WORLD 16 gate, 11/29, rule 494(d), the map's side of JOBS 2's road crews: the board's own road-crews offer taken, both toll legs "
+     "drawn where they wait (two of the job's men facing him behind a barricade and tyres, the fight kit's own pieces), the next place "
+     "marked; planted (the drawer gone) red; the demo upright and the alpha on its side. about 1 min", True),
     ('THE ROADS\' OWN LIFE', ['node', 'gates/the_roads_own_life_gate.js'],
      "WORLD 16 gate, 11/28, the routine 'the roads' own life, never choppy' (rules 485(b), 494, 495): slices/bohemia_map_traffic.js's "
      "lines (paved chains between towns not feuding, found in idle time), trucks by day and none by night, on their paved line, never a "

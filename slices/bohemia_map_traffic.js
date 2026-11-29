@@ -141,8 +141,8 @@
     if (TR.wrecks) { var bc = burntCar(); if (bc) { if (A) A.frame('road_wreck');
       P.wrecks.forEach(function (w) {
         if (fogHides(w.x, w.y)) return; var s = on(w.x, w.y, 60); if (!s) return; if (A && !A.allow('road_wreck', 1)) return;
-        var z = man / 98 * 0.6, ww = bc.naturalWidth * z, hh = bc.naturalHeight * z, fy = s.sy + TH / 2 - mapStandLift(w.x, w.y) + 2;
-        var x0 = mapSnap(s.sx - ww / 2), y0 = mapSnap(fy - hh * 0.8);
+        var z = man / KIT_MAN * 0.6, ww = bc.naturalWidth * z, hh = bc.naturalHeight * z, fy = s.sy + TH / 2 - mapStandLift(w.x, w.y) + 2;   /* the kit's own ruler (42.9 px a metre), at the truck's 0.6 */
+        var x0 = mapSnap(s.sx - ww / 2), y0 = mapSnap(fy - hh + 8 * z);   /* the kit's anchor: the sprite's bottom middle on the ground (8 px of air under it) */
         blit(bc, 0, 0, bc.naturalWidth, bc.naturalHeight, x0, y0, ww, hh, w.x, w.y);
         TR.wreckDrew++; }); } }
     if (!C) return false;
@@ -160,5 +160,35 @@
     } });
     return TR.drew > 0 && moving();
   }
-  TR.draw = draw; TR.truckAt = truckAt; TR.clockNow = clockNow; TR.planNow = plan;
+  /* ---- A TOLL CREW ON THE ROAD (11/29, the map's side of JOBS 2's road crews, rule 494(d)): a job's leg that is a fight sitting ON the
+     road is drawn where it waits: a barricade and a stack of tyres across the road, two of the job's men behind it facing him,
+     standing (they breathe: the map's idles), in depth with the city. The plate and the tap are the job's. Returns where it stands. ---- */
+  var KIT = {}, KIT_MAN = 1.72 * 42.916666666666664;   /* the fight kit's ruler: a man 1.72 m at 42.9 px a metre (kit_cover.json) */
+  function kit(name) { var B = KIT[name] || (KIT[name] = { state: 0, im: null });
+    if (!B.state) { B.state = 1; var im = new Image(); im.decoding = 'async'; im.onload = function () { B.im = im; B.state = 2; try { mapBarsRepaint(); } catch (e) {} }; im.onerror = function () { B.state = 3; }; im.src = 'fight_ground/kit_cover/cover_' + name + '.webp'; }
+    return B.state === 2 ? B.im : null; }
+  function tollDraw(L, ox, oy, bt, kp, n) {
+    if (!TR.on || root.__MAP_BARE || !L || L.x == null) return null;
+    var s = iso(L.x, L.y, ox, oy); if (s.sx < -60 || s.sx > CVW + 60 || s.sy < -60 || s.sy > CVH + 80) return { sx: s.sx, fy: s.sy, hh: 30 * kp, off: true };
+    if (fogHides(L.x, L.y)) return { sx: s.sx, fy: s.sy, hh: 30 * kp, off: true };
+    var man = 56 * MAP_PERSON_K * MAP_PEOPLE_K * 100 / 112, z = man / KIT_MAN * 0.7, fy = s.sy + TH / 2 - mapStandLift(L.x, L.y) + 2;
+    var f = MAP_FACE_OF[Math.sign(city.x - L.x) + ',' + Math.sign(city.y - L.y)] || 'S', toward = { x: Math.sign(city.x - L.x), y: Math.sign(city.y - L.y) };
+    var dx = (toward.x - toward.y) * 6 * kp, dy = (toward.x + toward.y) * 3 * kp;   /* the barrier stands on his side of them */
+    MAP_DEPTH.ref = mapDepthRef(L.x, L.y);
+    var men = 0, H = 30 * kp;
+    var drawMen = function () { if (typeof mapPeopleOf !== 'function' || !mapPeopleOf('job', 0)) return;
+      mapPersonDraw(mapPeopleOf('job', 11 + (n | 0)), f, bt + 2, s.sx + 8 * kp - dx * 0.3, fy - 3 * kp - dy * 0.3, null);
+      var a = mapPersonDraw(mapPeopleOf('job', 13 + (n | 0)), f, bt, s.sx - 6 * kp - dx * 0.3, fy - 1 * kp - dy * 0.3, null); if (a) H = a.h; men = 2; };
+    var drawKit = function () { [['barricade', 0, 0], ['tyres', 13, 2]].forEach(function (p) { var im = kit(p[0]); if (!im) return;
+      var w = im.naturalWidth * z, h = im.naturalHeight * z, x0 = mapSnap(s.sx + dx + p[1] * kp - w / 2), y0 = mapSnap(fy + dy + p[2] * kp - h + 8 * z);
+      mapDepthBlit(function () { g.imageSmoothingEnabled = false; g.drawImage(im, x0, y0, w, h); }, x0, y0, w, h, true); }); };
+    /* what is farther up the glass is drawn first: the barrier on his side stands behind them when he comes from up the glass (MEASURED:
+       drawn always after them, it hid both men when he came from the north-east) */
+    if (dy < 0) { drawKit(); drawMen(); } else { drawMen(); drawKit(); }
+    MAP_DEPTH.ref = null;
+    TR.tolls = (TR.tolls | 0) + 1;
+    try { (MAP_DREW.tolls = MAP_DREW.tolls || []).push({ at: [L.x, L.y], face: f, men: men, kit: !!(KIT.barricade && KIT.barricade.state === 2) }); } catch (e) {}
+    return { sx: s.sx, fy: fy, hh: H };
+  }
+  TR.draw = draw; TR.truckAt = truckAt; TR.clockNow = clockNow; TR.planNow = plan; TR.tollDraw = tollDraw;
 })(typeof window !== 'undefined' ? window : this);

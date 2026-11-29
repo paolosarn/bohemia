@@ -1915,7 +1915,7 @@
     H = held();
     H.forEach(function (j) {
       if (j.stage === 'wait') return;
-      try { (DRAWS[j.plays] || function () {})(j, ox, oy, bt, kp); } catch (e) { window.__JOB_DRAW_ERR = String(e && e.message || e); }
+      try { (DRAWS[j.plays] || (j.legs ? legsDraw : function () {}))(j, ox, oy, bt, kp); } catch (e) { window.__JOB_DRAW_ERR = String(e && e.message || e); }
     });
     try { MAP_DREW.jobKinds = H.length; } catch (e) {}
     FLASH_O = [ox, oy]; flashDraw();
@@ -2098,6 +2098,21 @@
     hit(j, plate('GET ' + String(j.item).toUpperCase(), q.sx, fy, '#f0b44c', hh + 14), [j.spot.x, j.spot.y]);
     HITS.push({ job: j.id, x: q.sx - 20 * kp, y: fy - hh - 4, w: 40 * kp, h: hh + 10, cell: [j.spot.x, j.spot.y], pack: null });
   };
+  /* A KIND TOLD AS LEGS, ON THE MAP (WORLD 16 11/29, the map's side of rule 494(d): 'each kind plays different on the map, never only a
+     different card'). MEASURED: JOBS 2's road crews (two toll crews on the paved road out of the client's town) drew nothing on the map
+     but the next place's ring and name: the crew he was sent to clear was not there. Now a leg that is a fight on the ROAD stands where
+     it waits, its men behind a barrier across the road (BohemiaTraffic.tollDraw, slices/bohemia_map_traffic.js), every such leg not yet
+     done; the next one keeps the next-place mark's plate, a later one says its own name; a tap on either goes there. */
+  function legsDraw(j, ox, oy, bt, kp) {
+    if (j.stage !== 'legs' || !root.BohemiaTraffic || !BohemiaTraffic.tollDraw) return;
+    var nx = legNow(j);
+    j.legs.forEach(function (L, i) {
+      if (L.done || L.go !== 'road' || !L.fight || L.x == null) return;
+      var r = BohemiaTraffic.tollDraw(L, ox, oy, bt, kp, i); if (!r || r.off) return;
+      if (L !== nx) hit(j, plate(String(L.name || 'THE TOLL').toUpperCase(), r.sx, r.fy, '#ff8f7a', r.hh + 14, true), [L.x, L.y]);
+      HITS.push({ job: j.id, x: r.sx - 22 * kp, y: r.fy - r.hh - 4, w: 44 * kp, h: r.hh + 10, cell: [L.x, L.y], pack: null });
+    });
+  }
   DRAWS['patrol'] = function (j, ox, oy, bt, kp) {
     /* WORLD [eyes: the normie hour, world] F29 (EYES round four: 'the patrol draws two POST 1 labels'): the post he goes to next is
        marked once, by the next-place mark (its ring and its name); the others keep their plates */
