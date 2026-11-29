@@ -4,7 +4,18 @@
 # FIXES FOUR (the chat answers to 'fixes 4', 11/27; FIXES 3 wrote HANDOFF READY at 02:13 11/27) carries this file on: same job, blocks named FIXES FOUR.
 # FIXES FIVE (the chat answers to 'fixes 5', 11/27; FIXES 4 wrote HANDOFF READY 11/27) carries this file on: same job, blocks named FIXES FIVE.
 # FIXES SIX (the chat answers to 'fixes 6', 11/28; FIXES 5 wrote HANDOFF READY 11/28) carries this file on: same job, blocks named FIXES SIX.
-FIXES SIX (session_01GKDyusWv8GAMztcUjyBUzh): 11/28 (c) LATEST -- [the new reds] THE 95 ARE WALKED (FIXES 5's last 17 done this
+FIXES SIX (session_01GKDyusWv8GAMztcUjyBUzh): 11/29 (d) LATEST -- [the new reds] THE 95 WALKED; THE SUITE LINE WRITTEN (record section 9).
+THE LINE, sha 3bca2e0ac, 1,286 gates: ANSWERED 726, GREEN 505, RED 221 (192 quarantined, 29 new); NEVER RAN 560 (533 browser, 18 solo,
+9 browserless; 17 OVER THE 10-MINUTE WINDOW, named in the record). The 29 new reds alone: 9 green (load), 20 red; 5 fixed: six old
+checkers served slices/ alone, so the map's ../engine/ 404'd and it threw 'BohemiaJobPay is not defined' under them (the live site
+serves engine/); one server over the publish list, tools/bohemia_serve_the_site.js, the six use it. 15 NEW REDS STAND, the table in the
+record with owners (three read the dead walk; THE TEXTURE SET and CASING FACE's fontTools known). THE QUARANTINE: 10 ran green, struck,
+THE RED DEBT 380/302; six were FILED ask rows (579, 674, 682, 684, 685): their gates pass now, the coordinator's to close.
+NEXT: the 533 browser and 18 solo gates the walk did not reach (the 17 over the window need a longer clock than a foreground call:
+PLUMBER's); the 15 new reds by owner. HOW TO WALK THE REST: the runner with BOHEMIA_SUITE_DONE, or the record's json as the done list.
+Never send_later or anything that waits on a tap.
+
+FIXES SIX (session_01GKDyusWv8GAMztcUjyBUzh): 11/28 (c) -- [the new reds] THE 95 ARE WALKED (FIXES 5's last 17 done this
 session; record records/BOHEMIA_FIXES_SIX_THE_LAST_OF_THE_NEW_REDS_11_28_26.md sections 1 to 8). Live: BUILD 11/28x HIS MEN ON TIME
 (pages SUCCESS), BUILD 11/28za HIS GUN IN HIS HAND (pushed e26757601). Since (b): BOSSES' THE BOSS ARRIVES is nine rows, one boss a
 walk (three overran the walk's 560 s cap; each alone 15/0); TWELVE MORE ON THE ROAD: the road director's first minute is one

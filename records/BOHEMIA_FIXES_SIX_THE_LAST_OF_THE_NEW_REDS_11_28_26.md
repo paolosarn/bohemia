@@ -87,3 +87,49 @@ matches). The leg wants the piece's own class from ARMORY's data, not its name.
 THE LIST, WALKED: RUN's four (one real, YOUR MAIN GUY: the shell's first play; three slow), PEOPLE's three (retired: the dead walk),
 ANIMATION's one (real: the caravans men's guns), BOSSES' three (one boss a row; HANDED: G1 skipped for THE MACHINIST), WORLD 14's last
 four (one stale clock and a rule in two places; three slow), AUTO AT 4X (A6 green; A3's bar re-aimed). The 95 are walked.
+
+## 9. THE SUITE LINE (the coordinator's ask: a fresh full-suite line so we know the count)
+
+HOW IT WAS RUN: on main 3bca2e0ac (1,286 gates), in foreground steps under 10 minutes (rule 461(c)), every answer written the moment it
+landed (the runner's own BOHEMIA_SUITE_DONE way), with the runner's own run(), caps and tiers kept apart: the browserless gates four at a
+time, the solo gates alone, the browser gates three at a time (the runner's BROWSER_JOBS). A gate started twice and cut both times at a
+step's end is set aside as OVER THE 10-MINUTE WINDOW (named below), never counted green or red. The new reds were then run ALONE, one at
+a time (the runner's own rule: a red in a pack may be load). Raw: records/BOHEMIA_FIXES_SIX_THE_SUITE_11_28_26.json.
+
+THE LINE: sha 3bca2e0ac, 1,286 gates: ANSWERED 726, GREEN 505, RED 221 (192 on the quarantine, 29 new); NEVER RAN 560 (533 browser
+gates and 18 solo gates the round did not reach, 9 browserless; 17 of them OVER THE WINDOW: EVERY JOB KIND, JOBS THAT FIT THE COMPANY,
+MOST JOBS FIT THE COMPANY, THE BESTIARY FLOOR, THE BIG INSIDES (one, two, three), THE FIGHT IS CLOSE, THE JOB TELLS THE TRUTH IN BLOOD,
+THE MAP PAINTS ON EVERY CORE, THE NEW ENEMIES, THE NEW KINDS, THE STAFF FIGHT TOO, TILES ARE LEGOS, TWENTY FIGHTS HOLD MEMORY FLAT
+(both, a 900 s cap), TWENTY FIGHTS NO CRASH). THE 29 NEW REDS ALONE: 9 GREEN (load in the pack: THE CROWD, THE EDGE IS THE WAY OUT,
+ONE THING THAT IS THEIRS, THE NEAR END IS THE BLOCK, THE MAP STREETS JOIN, THE START SCREEN, HIS PLACE HIS WAY, DERIVED FRESH, THE
+PLACES WEAR THEIR OWN PIECE), 20 RED; 5 of the 20 fixed this round (below), so 15 NEW REDS STAND. QUARANTINE: 10 ran green and are
+struck (THE ZOOM DOWN INTO THE BOARD; CHARACTER IN THE VOTE TAB, THE BESTIARY, THE ROLL CALL, NO RUN ENDS FOR TAPE, A JOB PAYS FOR THE
+TIME AND THE RISK, WALL FADE, THE FIGHT SAVES AT ITS START, THE LOSS IS UNDERSTOOD, THE NORMIE HOUR WORLD): THE RED DEBT 390/306 ->
+380/302. Six of the ten were FILED ask rows (579, 674, 682, 684, 685): their gates now pass, for the coordinator to close.
+A HONEST NOTE: for three steps of the browserless tier my cleanup's pattern did not match, so gates cut at a step's end ran on behind
+the next step (found and fixed); reds measured then may carry that load. The 29 new reds were all re-run alone on a clean box.
+
+FIXED FROM THE LINE: SIX OLD CHECKERS SERVED slices/ ALONE (FORETOLD, SCREEN FACE, CASING FACE, PHONE OBJECT, CITY RAIL, INSTALL PATH):
+the map now loads ../engine/bohemia_job_pay.js (ECONOMY FIVE 11/28r) and calls it unguarded in loopJobPay, so under those servers the
+demo threw 'BohemiaJobPay is not defined'. The live site publishes engine/ (the publish list's ROOTS), so a stranger never saw it.
+One server over the publish list, tools/bohemia_serve_the_site.js; the six use it (six pasted servers gone). After: 11/0, 14/0, 22/0,
+15/0, 27/0; CASING FACE 15/1 on this container's missing fontTools (the runner's MISSING IMAGE STACK), not the game.
+
+THE 15 NEW REDS THAT STAND (alone, each with its first failing line; owners from the description):
+| gate | owner | first failing line |
+|---|---|---|
+| THE TEXTURE SET | CHARACTER | DUST RANCHER HAT on the rail, not in the generated set (handed by FIXES 5) |
+| A JOB HAS ONE DOOR | JOBS 2 | O1p planted: the deal before this build [git show failed]: the plant reads a commit the restored history does not hold |
+| CASING FACE | DIRECTION | fontTools missing in this container (environment) |
+| THE VOICE IS HIS WORDS | WORDS TWO | 16/1 |
+| TOOL IDEMPOTENT | (the tools' idempotence) | 5/1 |
+| SILENT MOMENTS | SOUNDS | A PURSE CREDIT calls the PARTS sound (nothing) |
+| BLOCK STRIKES | (the walked city) | the demo sends the body in, so people are drawn (0 on screen): reads the dead walk |
+| PEOPLE NOT LATE | EYES E26 | the walked city painted: no frame ever painted a body (the dead walk) |
+| A FLAT THING READS FLAT | LIFE + CITY | B3 the real crossings: 163 decks and 166 dips against 168 and 172 before |
+| THE DRIVER REACHES THE CITY | FACTIONS | one squeeze out, one spread back: the seam (the dead walk's seam) |
+| EVERY ACTION ON THE BEAT | COMBAT | every motion within 5 ms of the booked beats |
+| THE FIGHT DRAWS WHAT HE WEARS | COMBAT | 18/1 |
+| NOTHING POPS, VOICES CLEAR, TOOLTIPS | UI 4 | 28/1 (38/0 alone for FIXES 5 on 11/28 morning: something since) |
+| EVERY TYPE THROUGH A FIGHT | BESTIARY 2 | E4 the count: 78 of the 78 kinds the bands deal (at least 80) |
+| AUTO NEVER WASTES A TURN | COMBAT | G8 AUTO wins 70 of 100 against the old brain's 71 |
