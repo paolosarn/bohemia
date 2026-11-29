@@ -326,7 +326,7 @@
     if (!c.open && !c.going) return c.later ? out('pill', [btn('pill', true)]) : out('offer', [btn('look', true), btn('later')]);
     if (c.picked && c.picked.g) return out(c.picked.rank === 0 ? 'pick' : 'spot', [btn('walk', true), btn('close')], { gives: gives(c.picked.g) });   /* a mark on the map tapped */
     if (g && g.ok) return out('good', [btn('plant', true), btn('close')]);
-    if (c.better) return out('bad', [btn('walk', true), btn('close')], { why: (F.why || {})[(g && g.why) || 'nothing'] || '', dir: String(c.better.dir || '').toLowerCase() });
+    if (c.better) return out('bad', [btn('walk', true), btn('close')], { why: (F.why || {})[c.better.far ? 'far' : ((g && g.why) || 'nothing')] || '', dir: String(c.better.dir || '').toLowerCase() });   /* row 793: far, 'Nothing good near.' and the way */
     return out('none', [btn('close', true)]);   /* the one thing left to do: put it away and walk on */
   }
   /* who says it: his crew's best man (rule 492(b)): the highest level, then the most experience; never him, never the dead; a man

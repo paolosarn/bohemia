@@ -95462,8 +95462,9 @@ function homeState(){
   try { homeUnclash(r); } catch (_e) {}
   var here = null, better = null, x = 0, y = 0; try { x = city.x | 0; y = city.y | 0; } catch (_e) {}
   if (!r.planted) { var hk = x + ',' + y;   /* measured once per block he stands on, not per frame */
-    if (!HOME.here || HOME.here.k !== hk) { var ch = homeChoose(x, y), hg = ch ? ch.g : null;   /* row 549: the block he stands on or the one beside it */
-      HOME.here = { k: hk, here: ch ? { x: ch.x, y: ch.y, g: hg, side: ch.side } : { x: x, y: y, g: null }, better: (hg && (!hg.ok || hg.score < 9)) ? homeBetter(x, y) : null }; }
+    if (!HOME.here || HOME.here.k !== hk || HOME.here.seek) { var ch = homeChoose(x, y), hg = ch ? ch.g : null;   /* row 549: the block he stands on or the one beside it */
+      HOME.here = { k: hk, here: ch ? { x: ch.x, y: ch.y, g: hg, side: ch.side } : { x: x, y: y, g: null }, better: (hg && (!hg.ok || hg.score < 9)) ? homeBetter(x, y) : null };
+      HOME.here.seek = !HOME.here.better && !!HOME.far && HOME.far.k === hk && !HOME.far.done; }   /* row 793: the search further out goes on a slice a look */
     here = HOME.here.here; better = HOME.here.better; }
   try { homeSeeBuilt(); } catch (_e) {}
   r.lastAct = homeAct(); r.lastDay = homeDay();
@@ -95587,10 +95588,23 @@ function homeCandidates(x, y){
   return list;
 }
 function homeBetter(x, y){
-  var b = BohemiaHome.best(homeCandidates(x, y)); if (!b) return null;
+  var b = BohemiaHome.best(homeCandidates(x, y)), far = false; if (!b) { b = homeFar(x, y); far = !!b; } if (!b) return null;
   var a = Math.atan2(b.y - y, b.x - x), i = ((Math.round(a / (Math.PI / 4)) % 8) + 8) % 8;
-  return { x: b.walk[0], y: b.walk[1], block: [b.x, b.y], d: b.d, g: b.g, dir: HOME_DIRS[i] };
+  return { x: b.walk[0], y: b.walk[1], block: [b.x, b.y], d: b.d, g: b.g, dir: HOME_DIRS[i], far: far };
 }
+/* ROW 793 (EYES 2: one new game in four, 'NOTHING GOOD NEAR. WALK ON.' and only CLOSE, the map black past his party, nothing to tap):
+   nothing good within twelve, so the nearest ground he can plant further out, ring by ring from 13 to 36 (every third block of a ring:
+   good ground is a district, never one block), the first ring that has any; about 12 ms a look, carried on at the next look, so it never
+   holds the phone. The face then says which way, with WALK THERE */
+function homeFar(x, y){
+  var k = x + ',' + y, S0 = HOME.far; if (!S0 || S0.k !== k) S0 = HOME.far = { k: k, r: 13, b: null, done: false };
+  var t0 = performance.now();
+  while (!S0.done && performance.now() - t0 < 12) { var r = S0.r, ring = [];
+    for (var i = 0; i < 8 * r; i += 3) { var sd = Math.floor(i / (2 * r)), j = i % (2 * r), dx = sd === 0 ? j - r : sd === 1 ? r : sd === 2 ? r - j : -r, dy = sd === 0 ? -r : sd === 1 ? j - r : sd === 2 ? r : r - j;
+      var bx = x + dx, by = y + dy, p = homeProbe(bx, by); if (!p) continue; var w = homeWalkBeside(bx, by, x, y); if (!w) continue;
+      ring.push({ x: bx, y: by, d: Math.max(Math.abs(w[0] - x), Math.abs(w[1] - y)), probe: p, walk: w }); }
+    var b = ring.length ? BohemiaHome.best(ring) : null; if (b) { S0.b = b; S0.done = true; } else if (++S0.r > 36) S0.done = true; }
+  return S0.b; }
 function homeBuildRow(id){ var B = HOME.data && HOME.data.builds; return B && B[id] ? B[id] : null; }
 function homeSupplies(){ try { return wagonGet() || {}; } catch (_e) { return {}; } }
 /* the goods a build at his place costs, out of the company's supplies; refused whole when short */

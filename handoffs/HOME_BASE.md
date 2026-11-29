@@ -1,4 +1,11 @@
-HOME BASE 6 (11/29 12:15 UTC): LATEST -- BUILD 11/29u - THE FACE STAYS ON THE GLASS, BUILT (row 792, EYES 2). slices/bohemia_your_place.js
+HOME BASE 6 (11/29 13:00 UTC): LATEST -- BUILD 11/29w - NOTHING NEAR, THE WAY, BUILT (row 793, EYES 2). homeFar in the map's
+__HOME_BASE__ (rings 13 to 36, every third block, ~12 ms a look, carried on by HOME.here.seek), homeBetter hands it 'far', the engine's
+'bad' step says flow.why.far 'Nothing good near.' and the way, WALK THERE. YOUR PLACE IS EASY Y4c. Card home-base-nothing-near-the-way-11-29.
+Row 794 MEASURED, NOT FIXED: the spot search is 68 ms at 4x, the state 2 ms; the 0.6 s task on the second PLANT HERE needs PLUMBER's frame
+walk. NEXT: 794 (frame walk), 799 (the hidden settlement screen's 78 to 99 MB), 804 (497(c): the map points to where a locked
+building's man is), plan A2, F, G, row 787, the made-of; 498's next step: his own things' sheets along the bottom sideways.
+
+HOME BASE 6 (11/29 12:15 UTC): BUILD 11/29u - THE FACE STAYS ON THE GLASS, BUILT (row 792, EYES 2). slices/bohemia_your_place.js
 clear(): beside the map's line (narrower, 220 px or more), else above it if the whole panel fits, else below, never off the glass; on the
 demo's 844 x 390 with the panel on the far side none clears it and it lies over the line's left end, whole. YOUR PLACE IS EASY Y4b (new)
 reads it (streetSay while the marks show), P planted the old rule. Card home-base-the-face-stays-on-the-glass-11-29 (EYES 2's picture and

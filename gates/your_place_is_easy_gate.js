@@ -203,6 +203,20 @@ async function laid(P, F) {
     if (y4b && y4b.line[1] - 8 - y4b.h < 0) ok('P planted: the old rule (always above the line: its top at ' + (y4b.line[1] - 8 - y4b.h) + ') reads red on Y4b', !whole(Object.assign({}, y4b, { top: y4b.line[1] - 8 - y4b.h, face: y4b.line[1] - 8 - y4b.h + 10 })));
     await P.screenshot({ path: path.join(require('os').tmpdir(), 'hb6_y4b_' + prof + '.png') });   /* the card's picture */
     await F.evaluate(() => { const l = document.getElementById('packline'); if (l) { l.textContent = ''; l.style.display = 'none'; } });
+    /* Y4c ROW 793 (EYES 2: one new game in four, 'NOTHING GOOD NEAR. WALK ON.' and only CLOSE): nothing good within twelve (the near list
+       emptied for this block, the valley EYES met), the map looks further out a slice at a time: ground 13 blocks or more away, no look
+       longer than 25 ms, and the face says which way with WALK THERE. P planted: the old answer (no way, only CLOSE) reads red */
+    const y4c = await F.evaluate(async () => { const x = city.x | 0, y = city.y | 0; HOME.cand = { k: x + ',' + y, t: Date.now() + 1e9, list: [] }; HOME.here = null; HOME.far = null; HOME.spots = null;
+      let b = null, worst = 0, looks = 0; for (let i = 0; i < 60 && !(b && b.far); i++) { const t = performance.now(); b = BohemiaHomeMap.state().better; worst = Math.max(worst, performance.now() - t); looks++; await new Promise(r => setTimeout(r, 60)); }
+      return { b: b && { far: b.far, d: b.d, ring: Math.max(Math.abs(b.block[0] - x), Math.abs(b.block[1] - y)), dir: b.dir, block: b.block }, worst: Math.round(worst), looks }; });
+    for (let i = 0; i < 24; i++) { const st = await GL.state(F); if (st && /^Nothing good near/.test(st.line || '')) break; await P.waitForTimeout(250); }   /* the panel's next look (every 250 ms) */
+    await P.waitForTimeout(400); const l4c = await laid(P, F);
+    await P.waitForTimeout(2600); await P.screenshot({ path: path.join(require('os').tmpdir(), 'hb6_y4c_' + prof + '.png') });   /* the card's picture, the line typed out */
+    const far4 = (q, l) => !!q && !!q.b && q.b.far && q.b.ring >= 13 && q.worst <= 25 && !!l && /^Nothing good near\. Go (north|south|east|west)/.test(l.line || '') && l.bs[0].id === 'walk' && l.bs[0].gold;
+    ok('Y4c (row 793) nothing good within twelve: the map found ground ' + (y4c && y4c.b ? y4c.b.ring + ' blocks ' + y4c.b.dir : 'nowhere') + ' in ' + (y4c && y4c.looks) + ' looks, the longest ' + (y4c && y4c.worst) + ' ms; the face: "' + (l4c && l4c.line) + '", ' + (l4c ? l4c.bs.map(b => b.id).join(', ') : '-'),
+       far4(y4c, l4c), JSON.stringify([y4c, l4c && [l4c.line, l4c.bs]]));
+    ok('P planted: the old answer ("Nothing good near. Walk on.", only CLOSE) reads red on Y4c', !far4(Object.assign({}, y4c, { b: null }), { line: 'Nothing good near. Walk on.', bs: [{ id: 'close', gold: true }] }));
+    await F.evaluate(() => { HOME.cand = null; HOME.here = null; HOME.far = null; HOME.spots = null; }); await P.waitForTimeout(800);
     /* A3 the marks on the map */
     const mk = async () => { const fb = await (await F.frameElement()).boundingBox(); return F.evaluate(fbx => [...document.querySelectorAll('#ypmarks.on button')].filter(b => b.style.visibility !== 'hidden').map(b => {
       const r = b.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2, h = document.elementFromPoint(cx, cy), x = +b.dataset.x, y = +b.dataset.y;
