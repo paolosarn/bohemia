@@ -2,7 +2,7 @@
 
 JOBS TWO (session_01GKDyuunbmA8XDuHfDsuDVe): 11/29 LATEST -- BUILD 11/29c - WALK HER SAFE, BURN IT, BUILT, NOT YET SEEN (rule 494; ask row
 776). VOTE jobs2-walk-her-safe-11-29 and jobs2-burn-it-11-29 (STAND-INS: each card on its town's board). Record
-records/BOHEMIA_JOBS_TWO_WALK_HER_SAFE_AND_BURN_IT_11_29_26.md.
+records/BOHEMIA_JOBS_TWO_WALK_HER_SAFE_AND_BURN_IT_11_29_26.md. Content dda0cf484.
 - Measured: of the coordinator's four, ESCORT (envoy) and BURN were one job each; WATCH (3) and GET (11) had enough. Built: three escorts
   (jb-envoy-nurse, -ledger, -truce; each its own walk-in words in the row's legs) and two burns (jb-burn-still, -fuel; each its own place
   in the row's legs). The envoy kind's act 'WALK HIM TO' -> 'WALK HIM IN' (the take line read 'walk him to at'); its twist label names
