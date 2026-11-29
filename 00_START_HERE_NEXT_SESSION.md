@@ -1907,6 +1907,10 @@ ahead. Gate THE FIGHT AS HE HEARS IT (with a planted fail). The whole block: han
 [bb Battle Brothers never changes its battle track on a turn; ours changes on every turn on the beat, so the beat must never slip.]
 [analog horror: his turn is the tape running hot; their turn the same tape with only the heartbeat and the ticking clock left on it.]
 
+SOUNDS THREE (sounds-three-01gkdyus): 11/29 (b) LATEST -- BUILD 11/29zs SIX MORE SONGS, BUILT, NOT YET SEEN (rules 482, 488): six more
+songs made the same way as the good ones, 31 on the road, the first repeat 74 minutes in; room made at the root first (a voted song's
+VOTE-only fight preview no longer ships: 885.5 -> 880.5 MB; now 893 of 900). Six VOTE cards. MORE SONGS 933/0, EVERY SONG IN TURN 24/0.
+
 SOUNDS THREE (sounds-three-01gkdyus): 11/29 LATEST -- BUILD 11/29s YOUR PLACE HEARD, BUILT, NOT YET SEEN (rule 496, ask row 720):
 his place no longer plays the town's desert bed under the one camera: the camera's own hum (feed b's night, its ballast on the beat) and
 every thing on his plots heard through the camera's mic, one at a time, nearer louder; gate HIS PLACE HEARD 16/0; VOTE card.

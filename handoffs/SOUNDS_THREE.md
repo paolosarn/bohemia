@@ -1,6 +1,16 @@
 # SOUNDS THREE -- the handoff block (written only by SOUNDS THREE; chat 08c, opened 11/27 by the coordinator for rule 488, ask row 756)
 
-SOUNDS THREE (sounds-three-01gkdyus): 11/29 LATEST -- BUILD 11/29s YOUR PLACE HEARD, BUILT, NOT YET SEEN (rule 496, ask row 720; the
+SOUNDS THREE (sounds-three-01gkdyus): 11/29 (b) LATEST -- BUILD 11/29zs SIX MORE SONGS, BUILT, NOT YET SEEN (rules 482, 488; the routines
+'the next batch of songs the same way as the good ones'). FIRST THE ROOM (1bd2e8d99, rule 495): the book names each song's folder and a
+named folder ships whole, so the VOTE-only A FIGHT previews shipped for good; they now live in slices/vote/songs/fight_previews/<list>/
+with their measurements, named by each list's index.json (tools/bohemia_sounds_three_levels.js previewOf), so a voted song's preview
+leaves the site (885.5 -> 880.5 MB). THEN six songs in tools/bohemia_sounds_more_songs.js (made '11/29'; record ONE slug at a time now,
+94 to 228 s each, never 'all': a re-record re-renders levels 2 and 3): 31 in the book, the first repeat 74.4 minutes in. Six cards
+sounds-more-song-<slug>-11-29 (a card's sha is the commit of its RECORDINGS now, not its folder). The VOTE tab gate's FULL SIZE leg takes
+its sample from behind MORE when the first screen has none (told to RUN TWO). The site is 893 of 900 MB: the next batch needs room again
+(the six previews leave when he votes, 1.9 MB). Record: records/BOHEMIA_SOUNDS_THREE_MORE_SONGS_THE_SAME_WAY_11_27_26.md round four.
+
+ROUND FIVE (BUILD 11/29s): YOUR PLACE HEARD, BUILT, NOT YET SEEN (rule 496, ask row 720; the
 routines 'his place's own sound under the one camera'). Under the one camera his place played the town's desert bed; now the camera's own
 bed (feed b's night made long: the ballast on keys 4 and 9 of every bar, the siren moved to the far pool; by day the wind) and every thing
 on his plots (all 15 the screen can stand, and a plot going up) heard through the camera's mic, one at a time on the shell's beat, louder by
@@ -58,7 +68,7 @@ SAID OUT LOUD:
   first bar (the phone's time to decode not measured this round).
 
 NEXT (this lane, in order): (1) the next batch (rule 237(e): the thirteen faction songs remade at three levels the same way,
-then more road songs) once PLUMBER 8 makes room under the 900 MB cap; (2) re-aim THE SONGS GO IN's 'THE BEAT ON THE GRID'
+then more road songs) when there is room under the 900 MB cap (893 on 11/29; his votes on the six free 1.9 MB); (2) re-aim THE SONGS GO IN's 'THE BEAT ON THE GRID'
 to read the kit, not a slow lead's swell (it reads the same file 0 ms at 44.1 kHz and 75 ms at 24 kHz); (3) EYES hears the
 twelve and the two origins on his phone (179).
 PENDING Paolo: nothing.

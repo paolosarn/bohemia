@@ -25230,6 +25230,114 @@
   {"id": "character5-the-house-champion-cape-11-28", "kind": "outfit", "stage": "made_from", "golden": "character-the-nine-enemies-their-own-clothes-11-7", "lane": "character", "made": "11/28", "sha": "95d321fb6", "draft": true, "build": "BUILD 11/28zf - THE HOUSE'S CHAMPION IN THE CURTAIN", "title": "THE HOUSE'S CHAMPION: A GOLD CAPE YOU SEE FROM ACROSS THE BOARD", "said": "I have five combat people that are absolute killers and there's no more challenges, nothing else to do", "why": "The House's champion only had a thin pale edge of gold on his shoulders, so from behind he looked like one of his own men; now a cape cut from a casino showroom's gold stage curtain hangs over his tabard to below the knee. You see it in the late game's hard fights against the House, in the RUN tab.", "options": ["A, yes, I can pick him out", "B, close, change something (say what)", "C, no, not like this"], "show": {"how": "image", "src": "../records/target/character/the_champions/CHARACTER_FIVE_THE_HOUSE_CHAMPION_CAPE.webp", "first": "../records/target/vote_first/character5-the-house-champion-cape-11-28.webp", "firstAt": [0, 0, 480, 312]}, "before_after": {"before": "main 09e8c170b: the House's champion in his men's black carpet tabard, a pale gold edge on his shoulders", "after": "the gold mantle kept and a long old-gold curtain cape over the tabard, in his stills and his fight sheet", "scale": "one of his men, him before and him now, every turn at twice the fight's size; the fight's frames at one to one"}, "twin": {"src": "records/target/cook3/rig/thug/rig_S.png", "diffs": ["THE BAR'S MAN: drab layers, nothing past the body's own outline.", "HIS MEN: the black carpet tabard and the hubcap kettle, front and back alike.", "THE CHAMPION NOW: a gold curtain cape to below the knee over the tabard, gold on his shoulders."]}, "recipe": "tools/bohemia_character_four_the_champions.py (GOLD CURTAIN CAPE, over 0.045) make champion_house_0, pack; the cape's 'over' in tools/bohemia_character_garments_gear.py and the body tool; tools/bohemia_character_five_the_champion_marks_card.py house", "record": "records/BOHEMIA_CHARACTER_FIVE_THE_HOUSE_CHAMPION_CAPE_11_28_26.md"},
   {"id": "camp4-the-camp-at-night-smooth-11-28", "kind": "ui", "lane": "camp 4", "sha": "26a43e821", "made": "11/28", "draft": true, "title": "CAMP AT NIGHT, SMOOTH: THE CAMP NO LONGER REDRAWS ITSELF WHEN NOTHING MOVED (ABOUT TWO AND A HALF TIMES THE FRAMES ON A SLOW PHONE)", "said": "make sure fps is never choppy for nothing", "why": "A camp at rest now redraws only when his men or the fire take their next step (six times a second, the beat they already move on), and the map hidden under it is taken off the screen, so a slow phone went from about 15 to about 40 frames a second upright and 47 on its side. You see it in the RUN tab: tap HEAL on the phone at night and watch the fire.", "show": {"how": "image", "src": "../records/target/CAMP_FOUR_THE_CAMP_AT_NIGHT_SMOOTH_11_28.webp", "first": "../records/target/vote_first/camp4-the-camp-at-night-smooth-11-28.webp", "firstAt": [14, 14, 351, 760]}, "before_after": {"before": "main: the camp at night at rest on a phone slowed four times, 10 to 17 frames a second, every frame over 33 ms (the camp's whole picture redrawn every frame, the map's whole picture still on the glass under it)", "after": "39 to 41 frames a second upright, 47 on its side, most frames at 16.7 ms; the camp after a fight at rest 60 frames a second", "scale": "the demo on a phone upright (390 x 844) and on its side (844 x 390), the camp at 21:00, the same picture as before (the pictures are the build's own frames)"}, "stage": "stand_in", "record": "records/BOHEMIA_CAMP_FOUR_THE_CAMP_AT_NIGHT_SMOOTH_11_28_26.md", "build": "BUILD 11/28zg - THE CAMP AT NIGHT, SMOOTH"},
   {"id": "fight-screen-one-name-one-tag-11-28", "kind": "ui", "lane": "fight screen", "sha": "7fd189e18", "made": "11/28", "draft": true, "title": "ONE TAG OVER EACH MAN, AND ONE NAME FOR EACH WEAPON", "said": "More cooking up cleaning up improving things we're already doing type shit", "why": "The SHOOT tag hid the tag of the man you aimed at, and a champion's sheet called one weapon three names (MACE, PIPE, THE JACKPOT); now each man has one tag ('SHOOT 55% -23') and each weapon one name. You see it in any fight when you tap a man, upright and on its side (left is before, right is now).", "show": {"how": "image", "src": "../records/target/FIGHT_SCREEN_ONE_NAME_ONE_TAG_11_28.webp", "first": "../records/target/vote_first/fight-screen-one-name-one-tag-11-28.webp", "firstAt": [0, 0, 700, 326]}, "before_after": {"before": "main 11/28: 'SHOOT 55%' over '55% -23' on the belt's middle house; 'LEVEL 16 · MACE', well 'PIPE', prize 'THE JACKPOT'", "after": "one tag a man ('SHOOT 55% -23'); the well and the prize say the piece's own name; the phone says whose buttons", "scale": "the demo on its side (844 x 390), half size"}, "stage": "stand_in", "record": "records/BOHEMIA_FIGHT_SCREEN_ONE_NAME_ONE_TAG_11_28_26.md", "build": "BUILD 11/28zh - ONE NAME, ONE TAG A MAN"},
+  {
+   "id": "sounds-more-song-the-slot-machines-still-sing-to-nobody-11-29",
+   "kind": "song",
+   "lane": "sounds",
+   "sha": "daba908c6",
+   "made": "11/29",
+   "title": "A NEW SONG: THE SLOT MACHINES STILL SING TO NOBODY",
+   "why": "A new song made the same way as the four you liked, THE SLOT MACHINES STILL SING TO NOBODY: a toy piano, the machines' own jingle over a swallow for the kick, a drink going down at the bar for the snare, a spoon in a bowl at the buffet for the hat, in B major (ionian), already playing in the game in turn with the others. Tap 1, 2, 3 and A FIGHT and you hear it here in the VOTE tab, the turns changing on the bar.",
+   "options": [
+    "A, keep it in the game",
+    "B, take it out"
+   ],
+   "show": {
+    "how": "page",
+    "src": "BOHEMIA_MORE_SONG_THE_SLOT_MACHINES_STILL_SING_TO_NOBODY_11_29_26.html"
+   },
+   "draft": true
+  },
+  {
+   "id": "sounds-more-song-the-bus-to-barstow-never-comes-11-29",
+   "kind": "song",
+   "lane": "sounds",
+   "sha": "daba908c6",
+   "made": "11/29",
+   "title": "A NEW SONG: THE BUS TO BARSTOW NEVER COMES",
+   "why": "A new song made the same way as the four you liked, THE BUS TO BARSTOW NEVER COMES: a harmonica, somebody waiting over a boot on the gravel shoulder for the kick, a cough at the stop for the snare, a sip of coffee for the hat, in D mixolydian, already playing in the game in turn with the others. Tap 1, 2, 3 and A FIGHT and you hear it here in the VOTE tab, the turns changing on the bar.",
+   "options": [
+    "A, keep it in the game",
+    "B, take it out"
+   ],
+   "show": {
+    "how": "page",
+    "src": "BOHEMIA_MORE_SONG_THE_BUS_TO_BARSTOW_NEVER_COMES_11_29_26.html"
+   },
+   "draft": true
+  },
+  {
+   "id": "sounds-more-song-the-pool-on-the-strip-has-gone-green-11-29",
+   "kind": "song",
+   "lane": "sounds",
+   "sha": "daba908c6",
+   "made": "11/29",
+   "title": "A NEW SONG: THE POOL ON THE STRIP HAS GONE GREEN",
+   "why": "A new song made the same way as the four you liked, THE POOL ON THE STRIP HAS GONE GREEN: a kalimba, light on the water over a gulp of water for the kick, one clap by the pool for the snare, a held breath for the hat, in F minor (aeolian), already playing in the game in turn with the others. Tap 1, 2, 3 and A FIGHT and you hear it here in the VOTE tab, the turns changing on the bar.",
+   "options": [
+    "A, keep it in the game",
+    "B, take it out"
+   ],
+   "show": {
+    "how": "page",
+    "src": "BOHEMIA_MORE_SONG_THE_POOL_ON_THE_STRIP_HAS_GONE_GREEN_11_29_26.html"
+   },
+   "draft": true
+  },
+  {
+   "id": "sounds-more-song-the-night-shift-at-the-dam-11-29",
+   "kind": "song",
+   "lane": "sounds",
+   "sha": "daba908c6",
+   "made": "11/29",
+   "title": "A NEW SONG: THE NIGHT SHIFT AT THE DAM",
+   "why": "A new song made the same way as the four you liked, THE NIGHT SHIFT AT THE DAM: a French horn, the shift change over a heavy door for the kick, a crow over the spillway for the snare, a man's cough for the hat, in A dorian, already playing in the game in turn with the others. Tap 1, 2, 3 and A FIGHT and you hear it here in the VOTE tab, the turns changing on the bar.",
+   "options": [
+    "A, keep it in the game",
+    "B, take it out"
+   ],
+   "show": {
+    "how": "page",
+    "src": "BOHEMIA_MORE_SONG_THE_NIGHT_SHIFT_AT_THE_DAM_11_29_26.html"
+   },
+   "draft": true
+  },
+  {
+   "id": "sounds-more-song-the-bingo-hall-calls-one-more-number-11-29",
+   "kind": "song",
+   "lane": "sounds",
+   "sha": "daba908c6",
+   "made": "11/29",
+   "title": "A NEW SONG: THE BINGO HALL CALLS ONE MORE NUMBER",
+   "why": "A new song made the same way as the four you liked, THE BINGO HALL CALLS ONE MORE NUMBER: a muted trumpet, the hall's old house band over a step on the hall's floor for the kick, a man laughing at his card for the snare, ice in a paper cup for the hat, in B flat minor (aeolian), already playing in the game in turn with the others. Tap 1, 2, 3 and A FIGHT and you hear it here in the VOTE tab, the turns changing on the bar.",
+   "options": [
+    "A, keep it in the game",
+    "B, take it out"
+   ],
+   "show": {
+    "how": "page",
+    "src": "BOHEMIA_MORE_SONG_THE_BINGO_HALL_CALLS_ONE_MORE_NUMBER_11_29_26.html"
+   },
+   "draft": true
+  },
+  {
+   "id": "sounds-more-song-the-last-cab-on-the-strip-11-29",
+   "kind": "song",
+   "lane": "sounds",
+   "sha": "daba908c6",
+   "made": "11/29",
+   "title": "A NEW SONG: THE LAST CAB ON THE STRIP",
+   "why": "A new song made the same way as the four you liked, THE LAST CAB ON THE STRIP: a tenor sax on the cab's tape over sneakers on the kerb for the kick, a drunk laughing in the back seat for the snare, a fast breath for the hat, in E flat phrygian, already playing in the game in turn with the others. Tap 1, 2, 3 and A FIGHT and you hear it here in the VOTE tab, the turns changing on the bar.",
+   "options": [
+    "A, keep it in the game",
+    "B, take it out"
+   ],
+   "show": {
+    "how": "page",
+    "src": "BOHEMIA_MORE_SONG_THE_LAST_CAB_ON_THE_STRIP_11_29_26.html"
+   },
+   "draft": true
+  },
   {"id": "jobs2-walk-her-safe-11-29", "kind": "ui", "lane": "jobs 2", "sha": "dda0cf484", "made": "11/29", "draft": true, "title": "WALK HER SAFE: THREE PEOPLE YOU WALK TO ANOTHER TOWN, PAID AT THEIR GATE", "said": "rule 494, Paolo 11/27: 'in Battle Brothers there's so many different quest types... I feel like we're not doing enough in a lot of that universe'", "why": "Three new people ask you to walk them to another town, a nurse, a debt man and a colonel, and they pay you at that town's gate. You see it in the RUN tab, on the BOARD at the Church, the Reds and the Remnants.", "stage": "stand_in", "show": {"how": "image", "src": "../records/target/JOBS_TWO_WALK_HER_SAFE.jpg"}, "before_after": {"before": "one job in the whole valley walked a person anywhere", "after": "four, from four towns, each paid at the far gate", "scale": "played start to end on the demo: the nurse from the Church to the Colorful, paid there"}, "record": "records/BOHEMIA_JOBS_TWO_WALK_HER_SAFE_AND_BURN_IT_11_29_26.md", "build": "BUILD 11/29c - WALK HER SAFE, BURN IT"},
   {"id": "jobs2-burn-it-11-29", "kind": "ui", "lane": "jobs 2", "sha": "dda0cf484", "made": "11/29", "draft": true, "title": "BURN IT: A STILL AND A FUEL DUMP, EACH ITS OWN PLACE TO BURN", "said": "rule 494, Paolo 11/27: 'in Battle Brothers there's so many different quest types... I feel like we're not doing enough in a lot of that universe'", "why": "Two new people ask you to burn a place down, a poison still in a car wash and the fuel dump the raiders run on, each with its guards to fight first. You see it in the RUN tab, on the BOARD at the Homeless and the Anarchists.", "stage": "stand_in", "show": {"how": "image", "src": "../records/target/JOBS_TWO_BURN_IT.jpg"}, "before_after": {"before": "one burn job in the valley, the tire yard", "after": "three, each at its own named place", "scale": "played start to end on the demo: the still burned after one fight, paid 76"}, "record": "records/BOHEMIA_JOBS_TWO_WALK_HER_SAFE_AND_BURN_IT_11_29_26.md", "build": "BUILD 11/29c - WALK HER SAFE, BURN IT"},
   {"id": "world16-the-toll-crews-11-29", "kind": "ui", "lane": "world 16", "sha": "537e9266f", "made": "11/29", "draft": true, "title": "THE ROAD JOB ON THE MAP: THE TOLL CREWS YOU ARE SENT TO CLEAR STAND ON THE ROAD BEHIND A BARRICADE", "said": "in Battle Brothers there's so many different quest types... I feel like we're not doing enough in a lot of that universe", "why": "Take a road job ('Clear the two tolls') and both toll crews now stand on the road out of town where they wait, two men behind a barricade and a stack of tyres, facing you, with the far one named. You see it on the map in the RUN tab when you hold a road job.", "show": {"how": "image", "src": "../records/target/WORLD16_THE_TOLL_CREWS_11_29.jpg"}, "before_after": {"before": "JOBS 2's BUILD 11/28t: the road job drew only a ring and a name where you had to go; the crews were not on the map", "after": "both toll crews drawn on the road (2 men each behind a barricade and tyres), facing you; the next one marked, the far one named 'THE SECOND TOLL'", "scale": "the demo on a phone upright (390 x 844), the dark lifted, his crew two blocks off the first toll"}, "stage": "stand_in", "record": "records/BOHEMIA_WORLD_SIXTEEN_THE_TOLL_CREWS_STAND_ON_THE_ROAD_11_29_26.md", "build": "BUILD 11/29d - THE TOLL CREWS"},

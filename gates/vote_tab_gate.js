@@ -534,9 +534,15 @@ const url = p => 'http://127.0.0.1:' + PORT + '/' + p;
     };
     const regItems = reg.items || [];
     const onFront = rows.slice();
-    const withFirst = onFront.map(id => regItems.find(i => i.id === id)).find(i => i && i.show && i.show.how === 'image' && i.show.first && i.show.firstAt);
+    const firstOf = ids => ids.map(id => regItems.find(i => i.id === id)).find(i => i && i.show && i.show.how === 'image' && i.show.first && i.show.firstAt);
+    /* THE SAMPLE IS WHERE IT IS (SOUNDS THREE 11/29): the viewer is measured on a real card with a first picture, his first screen's
+       first, else the first behind MORE (lookAt opens the fold). Measured 11/29: the day's seven cards came with no first picture,
+       so six song cards of the same day pushed the one sample card of 11/28 behind MORE and the leg read red with the viewer
+       untouched; a day's ordinary cards had made this leg depend on how many cards that day brought. */
+    let withFirst = firstOf(onFront);
+    if (!withFirst) { await p.evaluate(() => { const f = document.getElementById('fold'); if (f && !f.hidden && document.getElementById('more').hidden) f.click(); }); await p.waitForTimeout(120); withFirst = firstOf(await live()); }
     const plain = onFront.map(id => regItems.find(i => i.id === id)).find(i => i && i.show && i.show.how === 'image' && !i.show.first);
-    if (!withFirst) ok('FULL SIZE: a card on his first screen carries a first picture to measure', false, 'none on the front');
+    if (!withFirst) ok('FULL SIZE: a card he can open carries a first picture to measure', false, 'none on the front or behind MORE');
     else {
       const sel = '.row[data-id="' + withFirst.id + '"]';
       const st = await lookAt(withFirst.id);

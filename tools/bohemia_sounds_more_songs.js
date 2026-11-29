@@ -398,7 +398,8 @@ function register(which, write) {
     fs.writeFileSync(path.join(ROOT, 'slices', pageOf(S)), page);
     /* the sha: the commit that holds its recordings, on the branch that goes to main in the same push (a rebase before the
        push moves it, so a re-run puts the new one on the card) */
-    const sha = execFileSync('git', ['log', '-1', '--format=%h', process.env.REF || 'HEAD', '--', path.join('slices', 'vote', 'songs', 'more_songs', slug(S.name))], { cwd: ROOT, encoding: 'utf8' }).trim();
+    const rec = ['level_1', 'level_2', 'level_3', 'hit'].map(f => path.join('slices', 'vote', 'songs', 'more_songs', slug(S.name), f + '.mp3'));   /* the recordings, not the folder: a measurement moved is not a new song (11/29) */
+    const sha = execFileSync('git', ['log', '-1', '--format=%h', process.env.REF || 'HEAD', '--'].concat(rec), { cwd: ROOT, encoding: 'utf8' }).trim();
     if (!sha && write) throw new Error(S.name + ': commit the recordings first');
     if (have.has(idOf(S))) { const it = reg.items.find(x => x.id === idOf(S));
       if (write && it.sha !== sha) { console.log('the card\'s sha moved: ' + it.sha + ' -> ' + sha); it.sha = sha; } else console.log('already a card: ' + idOf(S));

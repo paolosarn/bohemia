@@ -132,3 +132,42 @@ FIGHT. Each asks: A, keep it in the game; B, take it out. They are in the game a
 - GATES: THE BULLET LANDS 17/0 (new legs: the three voices played and placed, the fallback, the fight naming them; the demo's real
   fight); THE GUNS GROW UP 23/0; ALPHA LOADS 20/0. The card's page on a phone: LOADING, then PLAYING; the file blocked, plain words.
 - THE CARD: sounds3-the-drone-heard-11-27 (TAB: VOTE), five buttons: it goes up, it lands, shot down, and the two as a fight plays them.
+
+## ROUND FOUR (11/29): A FIGHT IS THE CARD'S, THEN SIX MORE SONGS (BUILD 11/29zs SIX MORE SONGS; the routines 'the next batch of songs the same way as the good ones', rules 482, 488, 495)
+
+### THE ROOM, MADE AT THE ROOT (1bd2e8d99)
+- MEASURED: the site was 885.5 of its 900 MB. The game's song book names each song's FOLDER (the code builds 'level_' + n in it),
+  and a named folder ships whole (tools/bohemia_publish_list.js rule 3), so A FIGHT, a preview only a VOTE card plays, shipped with
+  every song for good, voted or not: 25 previews, 10.1 MB. Two more leaks named them: each song's measured.json (inside the shipped
+  folder) carried the preview's path, and a comment in this lane's own book block named the three-levels list's folder, which shipped
+  its index.json and every preview it names; the 27 song card pages carried a fallback list naming that index too.
+- FIXED in this lane's files: the record tools write A FIGHT and its measurement to slices/vote/songs/fight_previews/<list>/<slug>.{mp3,json}
+  (tools/bohemia_sounds_three_levels.js previewOf); each list's index.json names its songs' previews; measured.json keeps the game's
+  files only; the 25 moved (git mv); the 27 pages find A FIGHT by their list's a_fight, no fallback list; the book's comment names no
+  folder. 885.5 -> 880.5 MB: the 13 voted songs' previews are off the site; an open card's preview ships until he votes.
+- GATES: THREE LEVELS 218/0, FOUR NEW SONGS 106/0, MORE SONGS 555/0, THE SONGS GO IN 146/0, THE VOTE CARDS PLAY 16/0, PAGES PUBLISH 30/0;
+  A FIGHT tapped on four kinds of card, each fetched from its new place.
+
+### THE SIX (made '11/29' in tools/bohemia_sounds_more_songs.js, recorded one at a time: 94 to 228 s a song)
+| song | key | lead | bass | pad | drums (real recordings, CC0) | phone dB L1 / L2 / L3 | pulse L1/L2/L3/fight | closest of his |
+|---|---|---|---|---|---|---|---|---|
+| THE SLOT MACHINES STILL SING TO NOBODY | B major | toypiano | bass808 | bellpad | a swallow, a drink going down, a spoon in a bowl | -36.5 / -32.88 / -25.06 | 0.78/0.87/0.89/0.89 | 0.545 |
+| THE BUS TO BARSTOW NEVER COMES | D mixolydian, swing 0.2 | harmonica | seedbass | dawnpad | a boot on gravel, a cough at the stop, a sip of coffee | -36.5 / -32.89 / -22.97 | 0.90/0.94/0.60/0.70 | 0.898 |
+| THE POOL ON THE STRIP HAS GONE GREEN | F minor | kalimba | squatbass | vaporpad | a gulp of water, one clap, a held breath | -36.5 / -32.91 / -23.46 | 0.77/0.65/0.36/0.47 | 0.868 |
+| THE NIGHT SHIFT AT THE DAM | A dorian | frenchhorn | megabass | deeppad | a heavy door, a crow over the spillway, a cough | -36.5 / -32.9 / -24.08 | 0.96/0.97/0.92/0.90 | 0.635 |
+| THE BINGO HALL CALLS ONE MORE NUMBER | B flat minor, swing 0.15 | mutetrumpet | pawnbass | choralpad | a step on the hall floor, a man laughing, ice in a paper cup | -36.5 / -32.88 / -22.5 | 0.93/0.94/0.39/0.56 | 0.835 |
+| THE LAST CAB ON THE STRIP | E flat phrygian, swing 0.25 | jazzsax | rockabass | nightpad | sneakers on the kerb, a drunk laughing, a fast breath | -36.5 / -32.94 / -25.1 | 0.81/0.83/0.92/0.88 | 0.662 |
+- Every lead, bass, pad and drum is one no other of the 22 uses; eighteen unused CC0 recordings measured as hits (where the peak lands
+  after the onset, how bright), a late peak cut at its peak ('at'). His turn 7.8 to 10.4 dB over theirs; the beat climbs 8.8 to 23.5 dB
+  from level 1 to 3; the tune 0.3 to 0.9 dB under the mix; none clipped. The 22 against each other: the closest pitch fingerprint 0.924
+  (two older songs). Each song 1.6 MB in the game, its preview 0.3 MB while its card is open.
+- IN THE GAME: the book 31 songs in the alpha and the demo. EVERY SONG IN TURN 24/0: six hours of the street, every song once before
+  any twice, the first repeat 74.4 minutes in (it was 60 with 25). MORE SONGS 933/0, THE SONGS GO IN 176/0, ALPHA LOADS 20/0, PAGES
+  PUBLISH 30/0 (893 of 900 MB).
+- THE CARDS: six, sounds-more-song-<slug>-11-29 (TAB: VOTE), pages slices/BOHEMIA_MORE_SONG_<SLUG>_11_29_26.html; a card names the
+  commit that holds its RECORDINGS (the tool read the folder, so a measurement moved would have moved twelve cards' sha: fixed).
+- THE VOTE TAB's FULL SIZE leg (gates/vote_tab_gate.js) picked its sample card from his first screen only; the day's seven other cards
+  had no first picture, so the six song cards pushed the one sample card of 11/28 behind MORE and the leg read red with the viewer
+  untouched (any six cards of any lane would have). The sample is now the first screen's first, else the first behind MORE (the leg's
+  own lookAt already opens the fold); the viewer is measured the same. THE VOTE TAB 66/0. Told to RUN TWO on VAMILY.
+- Main's own reds, the same on main without this round: NOTHING COMES TWICE N1 (six fight data files fetched twice).
