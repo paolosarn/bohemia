@@ -66991,20 +66991,25 @@ function animalPass(ox, oy, C) {
      draft:true, every one. ALWAYS MAKE AN ATTEMPT (8/11): the words ship as a
      real attempt, the ruling waits. Spanglish per the 8/25 law.
      Nothing here promises a fight, because this module cannot start one. */
+  /* 10/24 (WORDS [spanglish at ten percent], rule 143a, Paolo: 'it should be 10 to 15% randomized'): the English is the button,
+     the Spanglish twin comes up on the crew's own roll, about 1 in 8 (it was 2 of 6) */
   var WORDS = {
-    you:  ['they know your face', 'esos te conocen', 'that one has your name'],
-    odds: ['they are watching everybody', 'nadie pasa por aqui', 'this is their corner']
+    you:  ['they know your face', 'that one has your name', 'they have seen you before'],
+    odds: ['they are watching everybody', 'this is their corner', 'nobody walks through here']
   };
+  var WORDS_ES = { you: ['esos te conocen'], odds: ['nadie pasa por aqui'] };
+  var ES_RATE = 0.125;
   function words(crew) {
     if (!crew) return null;
-    var list = WORDS[crew.why] || WORDS.odds;
+    var es = h(crew.at[0], crew.at[1], 0, 0x51) < ES_RATE;
+    var list = (es ? WORDS_ES[crew.why] || WORDS_ES.odds : WORDS[crew.why] || WORDS.odds);
     var i = Math.floor(h(crew.at[0], crew.at[1], 0, 0x77) * list.length);
     return { text: list[Math.min(i, list.length - 1)], draft: true };
   }
 
   return {
     VERSION: VERSION, SEE_YOU: SEE_YOU, CLOSE_AT: CLOSE_AT,
-    SPACING: SPACING, CREW: CREW, CORRIDOR: CORRIDOR, WORDS: WORDS,
+    SPACING: SPACING, CREW: CREW, CORRIDOR: CORRIDOR, WORDS: WORDS, WORDS_ES: WORDS_ES,
     dangerous: dangerous, near: near, stateOf: stateOf, ring: ring,
     words: words, hash: h
   };
@@ -88931,10 +88936,73 @@ try{ window.ctLadderWalk=ctLadderWalk; window.ctLadderReady=ctLadderReady;
 /* ==== /engine/bohemia_company.js (COMPANY IN ASKS) ==== */
 
 /* ==== engine/bohemia_ambitions.js ==== */
+// BOHEMIA AMBITIONS -- A GOAL THE COMPANY SETS ITSELF (9/30/26, PEOPLE lane)
+// VAMILY [ambitions], row A-GOAL-THE-COMPANY-SETS-ITSELF. Rule 48, the
+// translation table's own NOT STARTED: Battle Brothers' ambitions (a chosen
+// goal, a light reward in renown) translated for us.
+//
+// ============================================================================
+// THE REAL BATTLE BROTHERS SHAPE, READ FROM THE LIBRARY, NOT GUESSED
+// ============================================================================
+// reference/library/battle_brothers/07_ECONOMY.md: "AMBITIONS: chosen goals
+// with renown rewards, a light spine ('hire 12 men', 'amass 5,000 crowns',
+// 'win a contract with three skulls', 'defeat a champion', 'reach 1,000
+// renown', 'gain a legendary item')."
+//
+// THE ONE WORD THAT DOES NOT TRANSLATE: RENOWN. This game's currencies are
+// LOCKED AT EXACTLY THREE (laws/BOHEMIA_ADDENDUM_THREE_CURRENCIES_CENTURY_7_26_26.md,
+// engine/bohemia_purse.js CURRENCIES) -- resources, electricity, clout -- and
+// none of them is a renown-shaped accumulating score, and inventing a fourth
+// is the one thing this file is not allowed to do. So the reward is paid in
+// electricity (batteries), the currency every other "you did something, here
+// is a little something" moment in this game already pays in. A light reward
+// stays light: this file names an amount and TUNING owns whether it is right.
+//
+// ============================================================================
+// EVERY GOAL READS A REAL FACT THIS GAME ALREADY TRACKS, NOTHING NEW STORED
+// ============================================================================
+// "hire 12 men"       -> bohemia_company.js's yours(snapshot).length. NAMED
+//                        HONESTLY: yours() counts who a bond or a witness
+//                        already calls yours, which is a real, computed
+//                        headcount and not literally "recruited"; there is no
+//                        recruitment roster in this codebase to count instead
+//                        (bohemia_company.js's own header: "THEY ARE PEOPLE
+//                        WITH LEDGERS, NOT A ROSTER").
+// "amass 5,000 crowns" -> bohemia_purse.js's balance(purse,'electricity').
+// "reach 1,000 renown" -> the belonging ladder's own rung, reused rather than
+//                        invented: 'useful' or better with ANY ONE faction
+//                        (bohemia_belonging.js rungOf/gaveOf, the same organ
+//                        PEOPLE's own [somebody hires you] already reads).
+// MEASURED so these are not guessed: a fresh save reads 0 people, 0
+// electricity, every faction at 'stranger' (measured live, 9/30). Three
+// goals, not Battle Brothers' six -- a light spine stays light, and the
+// mechanism below is built so a fourth or fifth goal is one more table row,
+// never a new function.
+//
+// WHAT THIS FILE DOES NOT DO
+// - NO ROSTER, NO NEW SAVE FIELD FOR PROGRESS: every GOAL's check is a pure
+//   read of facts other modules already keep. The only new state anywhere is
+//   WHICH goal is currently chosen and WHETHER it has been paid -- two small
+//   facts, owned by the caller (this file holds no save of its own, matching
+//   bohemia_company.js's own rule: a module that can drift from the world is
+//   worse than a module that recomputes).
+// - NO NUMBER PRETENDS TO BE FINAL. Every threshold and the reward carry
+//   tuned:false; TUNING [respec]/the numbers table is who rules them for
+//   real. This file's job is the mechanism, not the difficulty curve.
+// - NO CARD. This file returns words and facts; whoever calls it puts the
+//   words in a mouth (rule 19/20), never a popup.
+//
+// node: require('./bohemia_ambitions.js')   Gate: gates/ambitions_gate.js
+// ============================================================================
 (function (root) {
   'use strict';
   var HASREQ = (typeof module !== 'undefined' && module.exports);
 
+  /* ==========================================================================
+     THE THREE GOALS. Each is DATA: an id, what the companion asks for it
+     (draft:true, WORDS corrects), the threshold, and a pure check(facts) that
+     reads ONLY the facts object handed in -- never a global, never the DOM.
+     A fourth goal is one more entry here, never a new function. ========== */
   var GOALS = [
     {
       id: 'keep-company',
@@ -88961,12 +89029,20 @@ try{ window.ctLadderWalk=ctLadderWalk; window.ctLadderReady=ctLadderReady;
       done: function (facts) { return !!(facts.usefulWith && facts.usefulWith.length); }
     }
   ];
+
+  /* THE REWARD. One number, one currency, named as a draft the way every
+     other reward this game hands out already is. */
   var REWARD = { currency: 'electricity', amount: 2, tuned: false };
 
   function byId(id) {
     for (var i = 0; i < GOALS.length; i++) if (GOALS[i].id === id) return GOALS[i];
     return null;
   }
+
+  /* progressOf(id, facts) -- {have, need, done}, or null for an id that is
+     not one of the three. Never throws on a malformed facts object: a
+     missing fact reads as zero/none, which is the honest state of a fresh
+     save, not an error. */
   function progressOf(id, facts) {
     var g = byId(id); if (!g) return null;
     facts = facts || {};
@@ -88975,6 +89051,13 @@ try{ window.ctLadderWalk=ctLadderWalk; window.ctLadderReady=ctLadderReady;
     try { done = !!g.done(facts); } catch (_e) { done = false; }
     return { id: g.id, have: have, need: g.need, done: done };
   }
+
+  /* offerFor(facts, excludeDone) -- which goal the companion should ask about
+     next: the FIRST one (declared order) that is not already done. Returns
+     null when every goal is done -- an honest "nothing left to ask for",
+     never a repeat. Deterministic: the same facts always offer the same
+     goal, so two people asking the same question on the same save get the
+     same answer, which is what "the company's own goal" has to mean. */
   function offerFor(facts) {
     facts = facts || {};
     for (var i = 0; i < GOALS.length; i++) {
@@ -88983,6 +89066,10 @@ try{ window.ctLadderWalk=ctLadderWalk; window.ctLadderReady=ctLadderReady;
     }
     return null;
   }
+
+  /* THE WORDS. Kept here, never inline at a call site, so ONE place says what
+     the mouth says (this lane's own recurring lesson: two writers for one
+     line drift). draft:true throughout; WORDS corrects the register. */
   function askLine(id) { var g = byId(id); return g ? g.ask : null; }
   function doneLine(id) { var g = byId(id); return g ? g.doneSays : null; }
 
@@ -88997,6 +89084,22 @@ try{ window.ctLadderWalk=ctLadderWalk; window.ctLadderReady=ctLadderReady;
    : (typeof globalThis !== 'undefined' ? globalThis : this));
 /* ==== /engine/bohemia_ambitions.js ==== */
 /* ==== engine/bohemia_followers.js ==== */
+// BOHEMIA FOLLOWERS -- THE RETINUE (10/1/26, PEOPLE lane, VAMILY [followers])
+// CORRECTED 10/9/26 under rule 56 (his fifth votes, LOCKED): "THE RETINUE IS
+// BOUGHT ONCE, NO DAILY WAGE... one time purchases." The first version of this
+// module charged a nightly wage; that was wrong by his own direct words, and
+// it is deleted here, root cause, not patched around.
+//
+// THE REAL SIX, from the wiki page itself (reference/library/grok/
+// GROK_121_UNDERBELLY_FOLLOWERS_2026_10_04.md, PASSED FILTER, cited:
+// https://battlebrothers.fandom.com/wiki/Retinue): cook, scout, lookout,
+// paymaster, blacksmith, surgeon. There is no "negotiator" in the real
+// retinue; this round's rebuild drops that guessed role and the other three
+// invented ones from the first draft and replaces them with the real six.
+// Prices are the wiki's crowns converted at the game's own established rate,
+// batteries = crowns at 10 to 1 (rule 63d, GROK_31_TEN_TO_ONE); every price
+// and every effect size is still tuned:false -- the ROLE and the EFFECT KIND
+// are the wiki's, the felt number is TUNING's to rule on.
 (function (root) {
   'use strict';
   var HASREQ = (typeof module !== 'undefined' && module.exports);
@@ -89006,7 +89109,7 @@ try{ window.ctLadderWalk=ctLadderWalk; window.ctLadderReady=ctLadderReady;
       ask: "I can keep food from going bad and nurse a man back up. A cook, for 200 batteries, once.",
       hireSays: "The cook falls in.",
       changes: { kind: 'food', mult: null, tuned: false,
-        note: "not yet live: this game has no food-duration or hourly-health clock to speed up yet (wiki: +3 days food, +1 health/hour)" } },
+        note: "LIVE (CAMP 10/26, rule 226): +1 hitpoint an hour on the map's clock (engine/bohemia_condition.js, records/target/bb/condition.json cook_hp_per_hour); the food cut is engine/bohemia_camp.js (wiki: +3 days food, +1 health/hour)" } },
     { id: 'scout', bb: 'scout', price: 250, tuned: false,
       ask: "I used to run routes before the roads got bad. A scout, for 250 batteries, once.",
       hireSays: "The scout falls in. The roads go by quicker now.",
@@ -89026,16 +89129,20 @@ try{ window.ctLadderWalk=ctLadderWalk; window.ctLadderReady=ctLadderReady;
       ask: "I can keep gear from falling apart. A blacksmith, for 290 batteries, once.",
       hireSays: "The blacksmith falls in.",
       changes: { kind: 'repair', mult: null, tuned: false,
-        note: "not yet live: this game has a flat plate-spent switch, not a repair meter, to make cheaper or faster yet (wiki: +20% repair speed, -20% tool use)" } },
+        note: "LIVE (CAMP 10/26, rule 226): armour is mended on the map's clock with tape now, 20% quicker and 20% less tape with him (engine/bohemia_condition.js; wiki: +20% repair speed, -20% tool use)" } },
     { id: 'surgeon', bb: 'surgeon', price: 350, tuned: false,
       ask: "I patched people up for a living. A surgeon, for 350 batteries, once.",
       hireSays: "The surgeon falls in.",
       changes: { kind: 'healing', mult: null, tuned: false,
-        note: "not yet live: this game has no wound/injury clock to shorten yet (wiki: -1 day injury time, saves a man from a fatal blow if the injury is not permanent -- NEVER applied to the main character, who is downed, never dead, by his own lock)" } }
+        note: "LIVE in part (CAMP 10/26, rule 226): a man laid up is back a day sooner (engine/bohemia_condition.js laidUpDays; wiki: -1 day injury time); saving a man from a fatal blow is not modeled -- NEVER applied to the main character, who is downed, never dead, by his own lock" } }
   ];
 
   function byId(id) { for (var i = 0; i < FOLLOWERS.length; i++) if (FOLLOWERS[i].id === id) return FOLLOWERS[i]; return null; }
 
+  // which role to offer next, in the wiki's own order, skipping any already
+  // hired AND any already declined (a decline is a free no, never asked
+  // twice; being unable to afford one is NOT a decline and is not tracked
+  // here at all, so it can come up again once the purse can pay).
   function offerFor(hired, declined) {
     hired = hired || {}; declined = declined || {};
     for (var i = 0; i < FOLLOWERS.length; i++) {
@@ -89052,6 +89159,9 @@ try{ window.ctLadderWalk=ctLadderWalk; window.ctLadderReady=ctLadderReady;
     return "Can't afford a " + f.id + " right now.";
   }
 
+  // the one-time price, discounted by a hired paymaster on every OTHER role
+  // (never its own). Rounded to a whole battery, same as every other price
+  // in this game.
   function hirePrice(id, hired) {
     var f = byId(id); if (!f) return 0;
     hired = hired || {};
@@ -89062,6 +89172,8 @@ try{ window.ctLadderWalk=ctLadderWalk; window.ctLadderReady=ctLadderReady;
     return f.price;
   }
 
+  // the real, live effect: the scout's cut on time-per-block. 1 with no
+  // scout hired, so the hook this plugs into is a no-op by default.
   function travelMultiplier(hired) {
     if (hired && hired.scout) { var f = byId('scout'); return (f && typeof f.changes.mult === 'number') ? f.changes.mult : 1; }
     return 1;
@@ -89072,8 +89184,7 @@ try{ window.ctLadderWalk=ctLadderWalk; window.ctLadderReady=ctLadderReady;
     hirePrice: hirePrice, travelMultiplier: travelMultiplier };
   if (HASREQ) module.exports = API;
   root.BohemiaFollowers = API;
-})(typeof window !== 'undefined' ? window
-   : (typeof globalThis !== 'undefined' ? globalThis : this));
+})(typeof window !== 'undefined' ? window : (typeof globalThis !== 'undefined' ? globalThis : this));
 /* ==== /engine/bohemia_followers.js ==== */
 
 /* __THE_WORLD_DOES_THE_ASKING__ -- the seam between the running valley and the

@@ -115,6 +115,12 @@ function pw(){for(const g of ['/opt/node22/lib/node_modules','/usr/lib/node_modu
         seen.length=0;
         const E=(k,a)=>({currency:'water',amount:a,kind:k,reason:'x',ref:'q',day:1});
         if(typeof PAYSTING!=='undefined'){
+          /* RE-AIMED 11/29 BY FIXES 6 (CAMP FOUR's 95 new reds, rule 495): a payday comes after BEGIN. Since __NO_SAVE_BEFORE_NEW_GAME__
+             (FIXES 2 11/11, rules 66a, 348; the workshop too since UI FIVE's __THE_ALPHA_SAYS_CONTINUE__ 11/26) a snapshot that lands
+             before play has begun is HELD and returns before PAYSTING reads it, and this probe never pressed BEGIN, so its two paydays
+             were held and nothing sounded ('(nothing)'). The game is begun the way BEGIN marks it (window.__PLAY_BEGAN, the shell's flag)
+             before the paydays; a payday before BEGIN rightly stays silent (there is no game to pay) */
+          window.__PLAY_BEGAN=true;
           PAYSTING.seen=null;
           window.postMessage({bohemiaCityState:{purse:{id:'p',day:1,entries:[E('source',1)]}}},'*');
           await wait(400);

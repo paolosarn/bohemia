@@ -79,7 +79,9 @@ ok('O2 no job stands at two doors (a place left with nothing may show one anothe
 const empty = PLACES.filter(p => !f0[p.name].length).map(p => p.name);
 const floored = []; PLACES.forEach(p => { if (f0[p.name].length > 1) f0[p.name].forEach(id => { if (r0.clean({ id }, p.name) < 0.35) floored.push(id + ' at ' + p.name); }); });
 ok('O3 no board is empty, and no job the floor keeps back is posted beside another', !empty.length && !floored.length, (empty.length ? 'empty: ' + empty.join(', ') + ' ' : '') + floored.slice(0, 4).join(' | '));
-let OLD = null; try { OLD = cp.execSync('git show c373aa657:slices/bohemia_board_shelf.js', { cwd: ROOT, encoding: 'utf8', maxBuffer: 1 << 24 }); } catch (e) { OLD = null; }
+/* FIXES 6 11/29 (rule 495): every session's clone is shallow (its history begins 11/27), so 'git show c373aa657' failed and O1p read red
+   over its fixture. The commit is named in full and fetched once when the clone lacks it (tools/bohemia_old_file.js) */
+let OLD = null; try { OLD = require(path.join(ROOT, 'tools', 'bohemia_old_file.js')).show('c373aa6570d1eabd697baa0193572445da455730', 'slices/bohemia_board_shelf.js'); } catch (e) { OLD = null; }
 if (OLD) { const B = check(OLD); ok('O1p planted: the deal before this build (the draft asks the floor) fails O1', B.diff.length > 0, B.diff.length ? 'differs: ' + B.diff.join(', ') + '; ' + firstDiff(B) : 'BLIND: the old deal was the same four ways'); }
 else ok('O1p planted: the deal before this build', false, 'git show failed');
 console.log('\nA JOB HAS ONE DOOR: ' + pass + ' passed, ' + fail + ' failed'); process.exit(fail ? 1 : 0);

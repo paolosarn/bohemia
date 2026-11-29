@@ -569,7 +569,7 @@
    },
    "pull": {
     "file": "slices/BOHEMIA_SETTLEMENT_SCREEN.html",
-    "re": "speak\\(k, line \\|\\| said \\|\\| '((?:[^'\\\\]|\\\\.)*)'\\)"
+    "re": "speak\\(k, [^\\n]*?\\|\\| '(I buy and I sell(?:[^'\\\\]|\\\\.)*)'\\)", "why": "FIXES 6 11/29: the stall's call gained the shutters' and the short goods' lines (and 'mijo'): the line is found by its first words at the end of the stall's speak(k, ...), whatever comes before it"
    },
    "teaches": "HAGGLING, or refusing to: how somebody who sells for a living talks about money",
    "n": 14,

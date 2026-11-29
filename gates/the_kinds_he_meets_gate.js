@@ -45,7 +45,9 @@ try { now = run(); } catch (e) { ok('K1 the measure ran', false, String(e).slice
 }
 function firstTownCaravan(r) { let d = null; (r.per_day_ids || []).forEach(x => { if (d == null && x.ids.some(id => townRows.indexOf(id) >= 0)) d = x.day; }); return d; }
 { let was = null; const src = path.join(TMP, 'shelf_before.js');
-  try { fs.writeFileSync(src, cp.execFileSync('git', ['show', '5be5b4041:slices/bohemia_board_shelf.js'], { cwd: ROOT, encoding: 'utf8', maxBuffer: 1 << 24 }));
+  /* FIXES 6 11/29: the commit named in full and fetched once if this (shallow) clone lacks it (tools/bohemia_old_file.js) */
+  try { const OLD = require(path.join(ROOT, 'tools', 'bohemia_old_file.js')).show('5be5b404115f2e2b752e058812c164e0049987af', 'slices/bohemia_board_shelf.js');
+    if (OLD == null) throw new Error('the old shelf could not be had'); fs.writeFileSync(src, OLD);
     was = run(['--no-kinds', '--counts', 'camp:1,town:2,fortress:3'], { SHELF_SRC: src }); } catch (e) { was = null; }
   ok('K1p planted: the deal before this build: ' + (was ? late(was).map(b => b.say + ' day ' + b.first).join(', ') || 'nothing late' : '?') + ' (K1 bites)', !!was && late(was).length > 0);
 }
