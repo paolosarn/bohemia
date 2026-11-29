@@ -36,12 +36,8 @@ const done = () => { console.log('\nTHE CASING HAS ITS OWN FACE: ' + pass + ' ok
 
 const TYPE = { '.html':'text/html','.js':'text/javascript','.css':'text/css','.png':'image/png',
                '.json':'application/json','.woff2':'font/woff2','.webmanifest':'application/manifest+json' };
-function serve(){ return new Promise(r=>{ const s=http.createServer((rq,rs)=>{
-  const rel=decodeURIComponent(rq.url.split('?')[0]).replace(/^\/+/,'');
-  const f=path.join(SLICES, rel);
-  if(!f.startsWith(SLICES)||!fs.existsSync(f)||fs.statSync(f).isDirectory()){rs.statusCode=404;return rs.end('no');}
-  rs.setHeader('content-type', TYPE[path.extname(f)]||'application/octet-stream');
-  fs.createReadStream(f).pipe(rs); }); s.listen(PORT,'127.0.0.1',()=>r(s)); }); }
+const SITE = require(path.join(ROOT, 'tools', 'bohemia_serve_the_site.js'));   /* FIXES 6 11/28: the site's own paths (slices, engine, records/target), never slices alone */
+function serve(){ return SITE.serve(PORT); }
 
 /* WAIT FOR THE SURFACE TO SAY IT IS READY, never for a number of seconds. Measured 9/13:
    this city needs 24.2 s before it answers at all and 30.8 s to finish, so a probe at 5 s
@@ -70,7 +66,7 @@ const ready = async p => { const t0 = Date.now();
                                    isMobile:true, hasTouch:true });
   const p = await ctx.newPage();
   const errs = []; p.on('pageerror', e => errs.push(String(e).slice(0,130)));
-  await p.goto('http://127.0.0.1:'+PORT+'/BOHEMIA_DEMO.html',{waitUntil:'load',timeout:120000});
+  await p.goto('http://127.0.0.1:'+PORT+'/slices/BOHEMIA_DEMO.html',{waitUntil:'load',timeout:120000});
   await p.waitForTimeout(1200);
   await p.mouse.click(195, 509);
   const c = await ready(p);

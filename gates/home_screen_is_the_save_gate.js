@@ -78,20 +78,8 @@ const done = () => {
 const TYPE = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css',
                '.png': 'image/png', '.json': 'application/json',
                '.webmanifest': 'application/manifest+json' };
-function serve() {
-  return new Promise(res => {
-    const s = http.createServer((rq, rs) => {
-      const rel = decodeURIComponent(rq.url.split('?')[0]).replace(/^\/+/, '');
-      const f = path.join(SLICES, rel);
-      if (!f.startsWith(SLICES) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) {
-        rs.statusCode = 404; return rs.end('no');
-      }
-      rs.setHeader('content-type', TYPE[path.extname(f)] || 'application/octet-stream');
-      fs.createReadStream(f).pipe(rs);
-    });
-    s.listen(0, '127.0.0.1', () => res(s));
-  });
-}
+const SITE = require(path.join(ROOT, 'tools', 'bohemia_serve_the_site.js'));   /* FIXES 6 11/28: the site's own paths (slices, engine, records/target), never slices alone */
+function serve() { return SITE.serve(0); }
 
 /* ---- 1. THE TWO SURFACES ARE TWO APPS ------------------------------------ */
 const SURFACES = [
@@ -172,7 +160,7 @@ ok('*** AND THE TWO SURFACES DO NOT SHARE ONE MANIFEST *** -- they did until 9/5
   catch (e) { ok('playwright is available', false); return done(); }
 
   const srv = await serve();
-  const base = 'http://127.0.0.1:' + srv.address().port + '/';
+  const base = 'http://127.0.0.1:' + srv.address().port + '/slices/';
   const browser = await chromium.launch({ args: ['--no-sandbox'] });
   try {
     const ctx = await browser.newContext({ viewport: { width: 390, height: 844 },

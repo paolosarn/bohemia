@@ -35,11 +35,8 @@ const done = () => { console.log('\nTHE CITY RAIL: ' + pass + ' ok, ' + fail + '
                      process.exit(fail ? 1 : 0); };
 const TYPE = { '.html':'text/html','.js':'text/javascript','.css':'text/css','.png':'image/png',
                '.woff2':'font/woff2','.webmanifest':'application/manifest+json' };
-function serve(){ return new Promise(r=>{ const s=http.createServer((rq,rs)=>{
-  const rel=decodeURIComponent(rq.url.split('?')[0]).replace(/^\/+/,''); const f=path.join(SLICES,rel);
-  if(!f.startsWith(SLICES)||!fs.existsSync(f)||fs.statSync(f).isDirectory()){rs.statusCode=404;return rs.end('no');}
-  rs.setHeader('content-type',TYPE[path.extname(f)]||'application/octet-stream');
-  fs.createReadStream(f).pipe(rs); }); s.listen(PORT,'127.0.0.1',()=>r(s)); }); }
+const SITE = require(path.join(ROOT, 'tools', 'bohemia_serve_the_site.js'));   /* FIXES 6 11/28: the site's own paths (slices, engine, records/target), never slices alone */
+function serve(){ return SITE.serve(PORT); }
 
 const cityFrame = p => p.frames().find(f => /CITY_WORLD/.test(f.url()));
 const ready = async (p, ms) => { const t0 = Date.now();
@@ -95,7 +92,7 @@ const LOOK = () => {
                                    isMobile:true, hasTouch:true });
   const pg = await ctx.newPage();
   const errs = []; pg.on('pageerror', e => errs.push(String(e).slice(0,140)));
-  await pg.goto('http://127.0.0.1:'+PORT+'/BOHEMIA_DEMO.html',{waitUntil:'load',timeout:120000});
+  await pg.goto('http://127.0.0.1:'+PORT+'/slices/BOHEMIA_DEMO.html',{waitUntil:'load',timeout:120000});
   await pg.waitForTimeout(1200);
   await pg.mouse.click(195, 509);
   const c = await ready(pg);
