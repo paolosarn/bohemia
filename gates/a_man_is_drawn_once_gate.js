@@ -24,6 +24,9 @@
      planted: P1 the old way on (window.__MAN_DRAWN_EVERY_FRAME): M1 reads nothing kept (caught); P2 a kept picture laid a pixel off
      (window.__MANC_PLANT_OFF): M2 reads men not the same (caught); M4p the held sheets taken the old way
      (window.__HELD_SHEETS_ON_THE_PAGE): copies on the page's thread counted (caught)
+     M7 THE KEPT WAY IS WATCHED (COMBAT SIX 11/29): the kept way, once picked, is timed every frame it is used; a kept way that costs a man
+        more than the straight way did (planted: the straight way's cost set near nothing) is dropped within its watch; M7p the old way
+        (window.__MANC_UNWATCHED) keeps it
      E1 nothing threw
    node gates/a_man_is_drawn_once_gate.js
    ============================================================================ */
@@ -136,6 +139,23 @@ const fineBoth = (m) => fine({ made: m.made }) && fine({ made: m.kept });
   leg(!o.err && !n.err && n.per <= o.per * .8, 'M5 THE MEN COST LESS', o.err || n.err || ('the CPU slowed 4x, AUTO at 4x, 6 s: the men drawn ' + o.per.toFixed(1) + ' ms a frame the old way (' + o.frames + ' frames), ' + n.per.toFixed(1) + ' ms the new (' + n.frames + ' frames): ' + Math.round(100 * n.per / Math.max(.01, o.per)) + '%'));
   const pk = (n.picked || []);
   leg(!n.err && pk.length > 0 && pk.every(q => q.mode === 'keep'), 'M6 THE GLASS PICKS THE CHEAPER WAY', 'the CPU slowed 4x: the glass timed the men both ways ' + pk.length + ' time(s) and kept the cheaper: ' + pk.map(q => 'straight ' + q.straight + ' ms a man, kept ' + q.kept + ' -> ' + q.mode).join('; ') + ' (at full speed on a big night fight it keeps them straight when that is cheaper: AUTO AT 4X NEVER CRASHES A3 holds the middle frame)');
+  /* ---- M7: THE KEPT WAY IS WATCHED (COMBAT SIX 11/29): the kept way picked on a trial it no longer earns (planted: the straight way's
+     cost set near nothing) is dropped within MANC_WATCH frames; the old way (window.__MANC_UNWATCHED) keeps it ---- */
+  const watch = async (old) => {
+    const d = await open({ file: 'BOHEMIA_FIGHT.html', bare: true, profile: 'phone_portrait', arm: (old ? 'window.__MANC_UNWATCHED=true;' : '') + 'window.FIGHT_OPTS=' + JSON.stringify(BASE) });
+    const p = d.page; p.on('pageerror', e => errs.push(String(e.message).slice(0, 140)));
+    try {
+      await up(p); await auto(p, 1); await p.waitForTimeout(1500);
+      await p.evaluate(() => { MANC.mode = 'keep'; MANC.n = 0; MANC.base = 0.0001; MANC.wT = MANC.wN = MANC.wF = 0; MANC.picked = []; });
+      await p.waitForTimeout(2500);
+      const r = await p.evaluate(() => ({ mode: MANC.mode, dropped: MANC.dropped | 0, why: (MANC.picked[MANC.picked.length - 1] || {}).why || null }));
+      await d.close(); return r;
+    } catch (e) { await d.close(); return { err: String(e).slice(0, 160) }; }
+  };
+  const wNew = await watch(false), wOld = await watch(true);
+  leg(!wNew.err && wNew.mode === 'straight' && wNew.dropped === 1 && wNew.why === 'the kept way grew', 'M7 THE KEPT WAY IS WATCHED: a kept way that costs a man more than the straight way did is dropped within its watch',
+    wNew.err || ('the kept way ' + (wNew.mode === 'straight' ? 'dropped (' + wNew.why + ')' : 'STILL ' + wNew.mode) + '; the old way: ' + (wOld.err || wOld.mode)));
+  leg(!wOld.err && wOld.mode === 'keep', 'M7p planted: the old way (window.__MANC_UNWATCHED) keeps the kept way it picked', wOld.err || wOld.mode);
   leg(!errs.length, 'E1 nothing threw', errs.slice(0, 3).join(' | ') || 'no page error');
   console.log('\nA MAN IS DRAWN ONCE: ' + pass + ' passed, ' + fail + ' failed');
   process.exit(fail ? 1 : 0);

@@ -1,5 +1,21 @@
 # COMBAT THREE (combat 3), FROM 11/20 COMBAT FOUR (combat 4, rule 462: the same lane on a fresh model) -- the handoff block (written only by this lane, newest first; COMBAT TWO is archived, its block is handoffs/COMBAT_TWO.md)
 
+COMBAT SIX (combat-six-01gkdyut; the routine 'COMBAT SIX: the fight sideways smooth' 11/29; rules 480(c), 484, 495, 461(c)): 11/29 LATEST -- BUILD 11/29zt - THE MEN DRAWN THE CHEAPER WAY, WATCHED, BUILT, NOT YET SEEN.
+Record: records/BOHEMIA_COMBAT_SIX_THE_FIGHT_SIDEWAYS_SMOOTH_11_29_26.md. No VOTE card: nothing he sees changes but the frame rate.
+WHERE THE CAUSE WAS (rule 495(e)): FIGHT SCREEN 5's choppiness on its side was the men's drawing picker (mancTune, __A_MAN_IS_DRAWN_ONCE__, slices/BOHEMIA_FIGHT.html):
+its 8-frame trial read the kept way (each man in his own canvas) at 0.6 to 1.2 ms a man, after it the kept way cost 17 to 25 ms a man, and the choice stood 240 frames
+(40 to 60 s at 4 to 6 fps). In one fight: kept 4.3 to 6 fps, straight 15.7 to 29.3. Now the kept way is timed every frame it is used and dropped within 12 frames when a man
+costs a quarter more than straight did (MANC_WATCH, MANC_WORSE, MANC_WORSE_MS); the next trial waits twice as long; dropped twice, not tried again that fight.
+window.__MANC_UNWATCHED the old way. After: his turn on its side 9.6 to 37 fps in four walks, never 4 to 6. The three-pixel setup keeps the kept way (it is cheaper there).
+GATES: A MAN IS DRAWN ONCE 12/1 (M7 new, M7p planted; M3 THE HIT'S RED red the same on main's page); THE FIGHT HOLDS WHAT IT SHOWS 10/0; PATCH LAYERS 11/0.
+TOOL NOTE: FIGHT SCREEN 5's walk runs one device pixel a point (SCALE=3 for his phone's); tools/bohemia_drive_the_demo.js profiles run three. They differ on this.
+NEXT, in order: (1) THE WAY BACK OUT, SMOOTH (the routine's second half: LEAVE to the map 6.3 s at 4x, frames of 200 to 583 ms; the end screen's dark cover ~3.5 s is RUN TWO's);
+(2) the held art lower: a fight sideways at three pixels opens at zoom 0.508, the glass draws the ground's art itself and groundFullCheck fetches every WHOLE block (233 to
+271 MB of ground) though the half (257 px a tile) covers the glass's 244: fetch the whole only past what the half holds (Paolo 10/10: 'Can't tell difference');
+(3) the earlier jobs below.
+[bb Battle Brothers draws its men the same way every frame; the cheap trick that stops being cheap is dropped]
+[analog horror: the tape should never stutter because the machine got clever]
+
 COMBAT SIX (combat-six-01gkdyut; the routine 'COMBAT SIX: the way in' 11/28; rules 407, 420, 484, 495, 461(c)): 11/28 LATEST -- BUILD 11/28zb - THE RING ONCE, THE GROUND TWO AT A TIME, BUILT, NOT YET SEEN.
 Record: records/BOHEMIA_COMBAT_SIX_THE_WAY_IN_ON_A_SLOWED_PHONE_11_28_26.md (the way in on one clock, what each part is, who owns it). No VOTE card: nothing he sees changes but the wait.
 WHERE THE CAUSES WERE (rule 495(e)), slices/BOHEMIA_FIGHT.html: ringCanvas built its key before surround() set this board's ring key, so every fight painted its ring

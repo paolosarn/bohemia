@@ -11611,19 +11611,30 @@ function mancSame(a, b) { if (!a || a.length !== b.length) return false; for (le
    middle frame 16.7 -> 33 ms): a phone draws on its GPU, where a draw is cheap and the bookkeeping is not. So the glass times the men's
    drawing (draw()'s loop over the standing) both ways on the device it runs on: 6 frames straight, 8 kept (the first 2 of them
    filling his canvases, not timed), and keeps the cheaper for the next 240 frames, then asks again. window.__MAN_DRAWN_EVERY_FRAME the
-   old way always; window.__MAN_KEPT_ALWAYS keeps always (the gate's legs on the keeping itself). */
-const MANC_TRY = 6, MANC_WARM = 2, MANC_HOLD = 240;
-Object.assign(MANC, { mode: 'try-straight', n: 0, tS: 0, nS: 0, tK: 0, nK: 0, picked: [] });
+   old way always; window.__MAN_KEPT_ALWAYS keeps always (the gate's legs on the keeping itself).
+   THE KEPT WAY IS WATCHED (COMBAT SIX 11/29, the routine 'the fight sideways smooth', rule 480(c)): MEASURED on a phone on its side at
+   4x (FIGHT SCREEN 5's walk, one device pixel a point), his turn at 4.3 to 6 fps whenever the glass had picked the kept way and 15.7 to
+   29.3 fps drawn straight, in the same fight; the kept way read 0.6 to 1.2 ms a man in its eight trial frames and 17 to 25 ms a man after,
+   and the choice stood 240 frames (40 to 60 s at that rate). Now the kept way is timed the same way every frame it is used: over each
+   MANC_WATCH frames, a man costing more than the straight way did by a quarter (and a quarter of a millisecond) drops it at once, and
+   the next trial waits twice as long (MANC_HOLD up to eight times); dropped twice, it is not tried again in that fight (each trial is eight
+   frames of the kept way). window.__MANC_UNWATCHED: the old way */
+const MANC_TRY = 6, MANC_WARM = 2, MANC_HOLD = 240, MANC_WATCH = 12, MANC_WORSE = 1.25, MANC_WORSE_MS = 0.25;
+Object.assign(MANC, { mode: 'try-straight', n: 0, tS: 0, nS: 0, tK: 0, nK: 0, picked: [], base: 0, hold: MANC_HOLD, wT: 0, wN: 0, wF: 0, dropped: 0 });
 function mancKeeping() { if (window.__MAN_DRAWN_EVERY_FRAME) return false; if (window.__MAN_KEPT_ALWAYS) return true; return MANC.mode === 'keep' || MANC.mode === 'try-keep'; }
 function mancTune(ms, men) {
   if (!men || window.__MAN_KEPT_ALWAYS || window.__MAN_DRAWN_EVERY_FRAME) return;
   const M = MANC; M.n++;
   if (M.mode === 'try-straight') { M.tS += ms; M.nS += men; if (M.n >= MANC_TRY) { M.mode = 'try-keep'; M.n = 0; } return; }
   if (M.mode === 'try-keep') { if (M.n > MANC_WARM) { M.tK += ms; M.nK += men; } if (M.n >= MANC_TRY + MANC_WARM) {
-      const s = M.tS / Math.max(1, M.nS), k = M.tK / Math.max(1, M.nK); M.mode = k < s ? 'keep' : 'straight'; M.n = 0;
+      const s = M.tS / Math.max(1, M.nS), k = M.tK / Math.max(1, M.nK); M.mode = k < s ? 'keep' : 'straight'; M.n = 0; M.base = s; M.wT = M.wN = M.wF = 0;
       M.picked.push({ straight: +s.toFixed(3), kept: +k.toFixed(3), mode: M.mode }); if (M.picked.length > 20) M.picked.shift();
       M.stats.mode = M.mode; M.stats.picked = M.picked; M.tS = M.nS = M.tK = M.nK = 0; } return; }
-  if (M.n >= MANC_HOLD) { M.mode = 'try-straight'; M.n = 0; }
+  if (M.mode === 'keep' && !window.__MANC_UNWATCHED) { M.wT += ms; M.wN += men; if (++M.wF >= MANC_WATCH) { const k = M.wT / Math.max(1, M.wN);
+    if (k > M.base * MANC_WORSE && k - M.base > MANC_WORSE_MS) { M.mode = 'straight'; M.n = 0; M.dropped++; M.hold = Math.min(MANC_HOLD * 8, M.hold * 2);
+      M.picked.push({ straight: +M.base.toFixed(3), kept: +k.toFixed(3), mode: 'straight', why: 'the kept way grew' }); if (M.picked.length > 20) M.picked.shift(); M.stats.mode = M.mode; M.stats.picked = M.picked; }
+    M.wT = M.wN = M.wF = 0; } }
+  if (M.n >= (window.__MANC_UNWATCHED ? MANC_HOLD : M.hold) && (window.__MANC_UNWATCHED || M.dropped < 2)) { M.mode = 'try-straight'; M.n = 0; }   /* dropped twice: this device has answered for this fight */
 }
 function blitMan(v, X, feet, now, alpha) {
   if (!mancKeeping() || v.ghost || v.machine || MANC.on) { if (v._mc) v._mc = null; return blitManNow(v, X, feet, now, alpha); }
