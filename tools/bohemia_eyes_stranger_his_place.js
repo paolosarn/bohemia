@@ -98,6 +98,18 @@ const METER = `(function(){ if (window.__EYES_FR) return; var F = window.__EYES_
     await browser.close(); return;
   }
   await step('LEAVE the town', '^LEAVE$', async () => city().evaluate(() => !LOOP.open), 30000);
+  /* EYES_NIGHT=1: the map at night on the slowed phone: the clock to 23:00, standing 6 s, a finger dragging it, then stop */
+  if (process.env.EYES_NIGHT) {
+    await city().evaluate(() => { T.min = 23 * 60; });
+    await wait(4000); await step('the map at night, standing', null, null);
+    const t0 = await meter(), cx = Math.round(VP.width / 2), y0 = Math.round(VP.height * 0.45);
+    for (let k = 0; k < 2; k++) { await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: cx, y: y0, id: 7 }] });
+      for (let i = 1; i <= 30; i++) { await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: cx + (k ? -4 : 4) * i, y: y0 + (k ? -3 : 3) * i, id: 7 }] }); await wait(17); }
+      await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }); await wait(800); }
+    const m = await span(t0), night = await city().evaluate(() => { try { return { night: isNight(), min: T.min }; } catch (e) { return String(e); } }), pic = await shot('the map at night, dragged');
+    steps.push({ name: 'the map at night, dragged', night, frames: m, pic }); log('STEP night drag', JSON.stringify(night), 'fps', m.fps, 'worst', m.worst, 'over50', m.over50, 'longest', JSON.stringify(m.longest));
+    fs.writeFileSync(path.join(OUT, 'walk.json'), JSON.stringify({ side: SIDE, cpu: CPU, steps, errs }, null, 1)); await browser.close(); return;
+  }
   /* the face speaks from day 2: the map's two clocks moved by hand, nothing else */
   await city().evaluate(() => { T.day = 2; if (typeof DAY !== 'undefined' && DAY) DAY.day = 2; });
   await step('day 2 on the map: does a face say the next thing?', null, async () => !!(await findText('button,div,span', '^LOOK FOR GROUND$')), 40000);
@@ -105,7 +117,8 @@ const METER = `(function(){ if (window.__EYES_FR) return; var F = window.__EYES_
   /* walk on until the face says plant it (WALK THERE as often as it is offered) */
   for (let k = 0; k < 4; k++) {
     if (await findText('button,div,span', '^PLANT HERE$')) break;
-    if (!(await findText('button,div,span', '^WALK THERE$'))) break;
+    if (!(await until(async () => !!(await findText('button,div,span', '^(WALK THERE|PLANT HERE)$')), 8000))) break;   /* the gold button fades in after his words */
+    if (await findText('button,div,span', '^PLANT HERE$')) break;
     await step('WALK THERE (' + (k + 1) + ')', '^WALK THERE$', async () => !!(await findText('button,div,span', '^(PLANT HERE|WALK THERE)$')) && await city().evaluate(() => !(TRAVEL && TRAVEL.path && TRAVEL.i < TRAVEL.path.length)), 150000);
   }
   await step('PLANT HERE', '^PLANT HERE$', async () => !!(await findText('button,div,span', '^(PLANT HERE|NOT YET)$')), 20000);
@@ -128,6 +141,11 @@ const METER = `(function(){ if (window.__EYES_FR) return; var F = window.__EYES_
     steps.push({ name: 'tap plot ' + pick.n, answered: !!ok, secs: +((Date.now() - w0) / 1000).toFixed(1), frames: m, buttons: g.buttons.slice(0, 14), desk, pic });
     log('STEP tap plot', pick.n, 'answered', !!ok, 'fps', m.fps, 'worst', m.worst, 'longest', JSON.stringify(m.longest), '| desk', (desk || '').slice(0, 400));
     log('  buttons', JSON.stringify(g.buttons).slice(0, 600));
+    /* a locked piece first (rule 497(c)): a finger on the greyed PUMP HOUSE: who says how to earn it, and does the map point? */
+    const lk = await hf.evaluate(() => { const e = document.querySelector('#sbody .act[data-build="pump"]'); if (!e) return null; const r = e.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, txt: e.innerText.replace(/\s+/g, ' ').trim(), dis: e.classList.contains('dis') || !!e.disabled }; });
+    if (lk) { await page.touchscreen.tap(fb.x + lk.x, fb.y + lk.y); await wait(3500);
+      const gl = await glass(), sh = await hf.evaluate(() => { const s = document.getElementById('sheet'); return s ? s.innerText.replace(/\s+/g, ' ').slice(0, 500) : null; }), pk = await shot('a locked piece tapped');
+      steps.push({ name: 'the locked PUMP HOUSE tapped', row: lk, said: gl.said, sheet: sh, pic: pk }); log('STEP locked pump', JSON.stringify(lk), '| said', JSON.stringify(gl.said), '| sheet', (sh || '').slice(0, 300)); }
     /* the first piece the desk lets stand there: the water tank (the desk's own row, as his thumb finds it) */
     const tk = await hf.evaluate(() => { const e = document.querySelector('#sbody .act[data-build="tank"]'); if (!e) return null; const r = e.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, dis: e.classList.contains('dis') || e.disabled }; });
     if (tk && !tk.dis) {

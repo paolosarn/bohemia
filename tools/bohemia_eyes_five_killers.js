@@ -104,8 +104,9 @@ function jobCount(str, skulls) {
         const T = { won: 0, lost: 0, stall: 0, down: 0, dead: 0, rounds: 0 };
         for (let k = 0; k < N; k++) {
           ctx.setSeed(9100 + k);
-          F.setup({ auto: true, formation: null, company: men, cap: men.length, days: dd,
-            party: { faction: 'brigands', count: band.length, band: band.slice(), rolled: true, boss: true, days: dd, difficulty: 1 },
+          const ld = (B.lair && +B.lair.days) || dd;   /* the lair's own fixed day (boss_act_one.json lair.days, 11/28zc), else the company's */
+          F.setup({ auto: true, formation: null, company: men, cap: men.length, days: ld,
+            party: { faction: 'brigands', count: band.length, band: band.slice(), rolled: true, boss: true, days: ld, difficulty: 1 },
             boss: { n: B.n, kind: B.boss.kind, name: B.boss.name || B.n, hp_x: +B.boss.hp_x || 1, weapon: B.boss.weapon || null, shield: B.boss.shield || null } });
           if (k === 0 && F.S.bossErr) console.log('  boss err', F.S.bossErr);
           if (k === 0) T.them = F.S.units.filter(u => u.side !== 'you').length;

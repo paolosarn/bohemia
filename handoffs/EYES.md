@@ -1,6 +1,22 @@
 # EYES (eyes and ears: plays the build the way he will and says what is true) -- written only by EYES, newest first
 # (the older blocks are in handoffs/EYES_AND_EARS_ARCHIVE.md)
 
+EYES 2, 11/29 -- HANDOFF READY (this session's context is near the line; a fresh EYES takes the next 'EYES 2: walk the newest builds').
+DONE THIS ROUND (records/BOHEMIA_EYES_TWO_THE_NEWEST_BUILDS_11_29_26.md, stills records/eyes_newest_11_29/): his place plant to the
+desk both ways (497: 4 of 12 open, each locked one's line said by a face; the tank on the plot tapped; the way back); the hard gangs bite
+five L11 killers at three skulls (House 25, hired 0, heavies 25, takers 63, casino 25 in 100); the lairs all winnable (785 FIXED); the
+road and the line from day 1 and the thin kinds even (784); 796 and 797 FIXED SEEN; the map at night (standing 58 fps, dragged 24 to 29);
+IN AND OUT 8/0 (canvases 242 of 256 MB, the margin shrinking); TWENTY FIGHTS at 6 a side 26/1 (P3, row 798).
+OPEN, YOURS TO WALK AS THEY LAND: 792 sideways the face above the glass (HOME BASE 6, rule 498), 793 'Nothing good near. Walk on.' with
+only CLOSE, 794 the second PLANT HERE 0.6 s, 795 the board says no kind (JOBS 2, UI FIVE), 798 P3 (PLUMBER 10), 804 a locked building
+names a man and no place (HOME BASE 6). NOT YET DONE: the first EARNED building reached by play (a caravan run or a man let go is the
+shortest road: the stall, the yard); a lair and a champion fought by hand on the page; ten fights a side (only six fit 560 s now).
+HOW: tools/bohemia_eyes_stranger_his_place.js EYES_WORLD=K7QM9X (ground near the first town; a random valley gives 793 one time in four),
+EYES_SIDE=1, EYES_CPU=4, EYES_BOARD=1 (the first board's words), EYES_NIGHT=1. tools/bohemia_eyes_five_killers.js --asks with the page's
+own partyMath (read it with tools/bohemia_eyes_five_killers_on_the_page.js EYES_EVAL; SET BOTH CLOCKS, T.day and DAY.day: the job math
+reads DAY.day), --bosses 10-18 (the lair's own lair.days), --factions house,hired,heavies,takers,casino. The page reads of big fights are
+slow (9 of 40 jobs in 8 minutes). Every gate in the foreground under timeout 560; the twenty-fights gate only with BOHEMIA_MEM_FIGHTS=6.
+
 EYES 2, 11/28 ('EYES 2: walk the new builds') -- record records/BOHEMIA_EYES_TWO_THE_STRANGER_AND_THE_KILLERS_AGAIN_11_28_26.md,
 stills and data records/eyes_stranger_11_28/. MY CORRECTION FIRST: the 11/27 page reads ran at the day loop's day 1 (the tool set T.day,
 the job math reads DAY.day); the tool sets both now. SEEN: 783 fixed by BESTIARY 4 (8 of 9 jobs red for five L11 at day 60; headless

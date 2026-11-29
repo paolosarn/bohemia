@@ -1,0 +1,101 @@
+{
+ "side": true,
+ "cpu": 4,
+ "steps": [
+  {
+   "name": "the first town",
+   "tapped": null,
+   "answered": true,
+   "secs": 2.2,
+   "frames": {
+    "fps": 40.4,
+    "worst": 67,
+    "over50": 2,
+    "longest": [
+     0,
+     ""
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "@nightshiftNight Shift. A ne 92x41",
+    "PLAY2x 45x45",
+    "HEAL 45x45",
+    "LEAVE 92x23",
+    "CREW 23x25",
+    "RELATIONS 23x25",
+    "SETTINGS 23x25",
+    "× 44x44"
+   ],
+   "pic": "01_the first town.png"
+  },
+  {
+   "name": "LEAVE the town",
+   "tapped": "LEAVE (29x7 in BOHEMIA_DEMO.html)",
+   "answered": true,
+   "secs": 2.1,
+   "frames": {
+    "fps": 28.8,
+    "worst": 400,
+    "over50": 4,
+    "longest": [
+     354,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "@mbell2020_weldsif you're in 92x41",
+    "PLAY2x 45x45",
+    "HEAL 45x45",
+    "CREW 23x25",
+    "RELATIONS 23x25",
+    "SETTINGS 23x25"
+   ],
+   "pic": "02_LEAVE the town.png"
+  },
+  {
+   "name": "the map at night, standing",
+   "tapped": null,
+   "answered": true,
+   "secs": 1.5,
+   "frames": {
+    "fps": 58.8,
+    "worst": 17,
+    "over50": 0,
+    "longest": [
+     0,
+     ""
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "@mbell2020_weldsif you're in 92x41",
+    "PLAY2x 45x45",
+    "HEAL 45x45",
+    "CREW 23x25",
+    "RELATIONS 23x25",
+    "SETTINGS 23x25"
+   ],
+   "pic": "03_the map at night, standing.png"
+  },
+  {
+   "name": "the map at night, dragged",
+   "night": {
+    "night": true,
+    "min": 1380
+   },
+   "frames": {
+    "fps": 28.7,
+    "worst": 200,
+    "over50": 60,
+    "longest": [
+     209,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "pic": "04_the map at night, dragged.png"
+  }
+ ],
+ "errs": []
+}

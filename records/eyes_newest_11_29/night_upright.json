@@ -1,0 +1,101 @@
+{
+ "side": false,
+ "cpu": 4,
+ "steps": [
+  {
+   "name": "the first town",
+   "tapped": null,
+   "answered": true,
+   "secs": 2.2,
+   "frames": {
+    "fps": 53.3,
+    "worst": 50,
+    "over50": 0,
+    "longest": [
+     52,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "@nightshiftNew page. Night S 102x46",
+    "PLAY2x 50x50",
+    "HEAL 50x50",
+    "LEAVE 102x26",
+    "CREW 26x28",
+    "RELATIONS 26x28",
+    "SETTINGS 26x28",
+    "× 44x44"
+   ],
+   "pic": "01_the first town.png"
+  },
+  {
+   "name": "LEAVE the town",
+   "tapped": "LEAVE (32x8 in BOHEMIA_DEMO.html)",
+   "answered": true,
+   "secs": 2.1,
+   "frames": {
+    "fps": 38.6,
+    "worst": 300,
+    "over50": 4,
+    "longest": [
+     275,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "@nightshiftNew page. Night S 102x46",
+    "PLAY2x 50x50",
+    "HEAL 50x50",
+    "CREW 26x28",
+    "RELATIONS 26x28",
+    "SETTINGS 26x28"
+   ],
+   "pic": "02_LEAVE the town.png"
+  },
+  {
+   "name": "the map at night, standing",
+   "tapped": null,
+   "answered": true,
+   "secs": 1.5,
+   "frames": {
+    "fps": 58.1,
+    "worst": 33,
+    "over50": 0,
+    "longest": [
+     0,
+     ""
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "@gary_mesq_cartsNight Shift  102x46",
+    "PLAY2x 50x50",
+    "HEAL 50x50",
+    "CREW 26x28",
+    "RELATIONS 26x28",
+    "SETTINGS 26x28"
+   ],
+   "pic": "03_the map at night, standing.png"
+  },
+  {
+   "name": "the map at night, dragged",
+   "night": {
+    "night": true,
+    "min": 1380
+   },
+   "frames": {
+    "fps": 23.8,
+    "worst": 217,
+    "over50": 67,
+    "longest": [
+     220,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "pic": "04_the map at night, dragged.png"
+  }
+ ],
+ "errs": []
+}
