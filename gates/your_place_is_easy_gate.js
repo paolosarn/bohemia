@@ -188,6 +188,21 @@ async function laid(P, F) {
     const y4 = await GL.until(F, ['bad', 'none', 'good'], 20000), l4 = await laid(P, F);
     ok('Y4 on ground that cannot be planted (' + (spot && spot.at) + '): "' + (l4 && l4.line) + '", the four marks (' + (l4 && l4.marks.map(m => m.k + ' ' + m.n).join(', ')) + '), WALK THERE gold under the finger',
        !!spot && !!y4 && y4.step === 'bad' && !!l4 && l4.thumbs && l4.marks.length === 4 && l4.bs[0].id === 'walk' && l4.bs[0].gold && / Go (north|south|east|west)/.test(l4.line), JSON.stringify([spot, y4, l4 && [l4.line, l4.bs]]));
+    /* Y4b ROW 792 (EYES 2): the map's own line at its foot (streetSay, a patrol came through) while the panel shows the four marks: the
+       whole panel stays on the glass (its face and words were above the top sideways) and off the line. P planted: the old rule (always
+       above the line) reads red where it would leave the glass */
+    const y4b = await F.evaluate(async () => { streetSay('ANARCHISTS CAME THROUGH HERE JUST NOW. A PATROL, AND THEY ARE CLOSE.'); await new Promise(r => setTimeout(r, 1500));
+      const d = document.getElementById('yourplace'), p = document.getElementById('packline'); if (!d || !p) return null; const b = d.getBoundingClientRect(), a = p.getBoundingClientRect(), f = d.querySelector('canvas');
+      const fr = f ? f.getBoundingClientRect() : null;
+      return { top: Math.round(b.top), bottom: Math.round(b.bottom), h: Math.round(b.height), H: innerHeight, line: [Math.round(a.left), Math.round(a.top), Math.round(a.right), Math.round(a.bottom)], box: [Math.round(b.left), Math.round(b.right)],
+        meets: !(a.right <= b.left || a.left >= b.right || a.bottom <= b.top || a.top >= b.bottom), face: fr ? Math.round(fr.top) : null, on: d.classList.contains('on') }; });
+    const room = q => !!q && (q.line[1] - 8 - q.h >= 8 || q.line[3] + 8 + q.h <= q.H - 8 || (q.line[0] < q.box[0] && q.box[1] - q.line[2] - 8 >= 220));   /* a clear place for the panel exists */
+    const whole = q => !!q && q.on && q.top >= 0 && q.bottom <= q.H && (!q.meets || !room(q)) && q.face != null && q.face >= 0;   /* off the line wherever a clear place exists; never off the glass */
+    ok('Y4b (row 792) the map\'s own line at its foot while the panel shows the marks: the panel ' + (y4b ? y4b.top + ' to ' + y4b.bottom + ' of ' + y4b.H + (y4b.meets ? (room(y4b) ? ', ON the line though a clear place exists' : ', over the line: no place on this glass clears it (above, below or beside), so the panel stays whole') : ', off the line') + ', its face at y ' + y4b.face : 'missing'),
+       whole(y4b), JSON.stringify(y4b));
+    if (y4b && y4b.line[1] - 8 - y4b.h < 0) ok('P planted: the old rule (always above the line: its top at ' + (y4b.line[1] - 8 - y4b.h) + ') reads red on Y4b', !whole(Object.assign({}, y4b, { top: y4b.line[1] - 8 - y4b.h, face: y4b.line[1] - 8 - y4b.h + 10 })));
+    await P.screenshot({ path: path.join(require('os').tmpdir(), 'hb6_y4b_' + prof + '.png') });   /* the card's picture */
+    await F.evaluate(() => { const l = document.getElementById('packline'); if (l) { l.textContent = ''; l.style.display = 'none'; } });
     /* A3 the marks on the map */
     const mk = async () => { const fb = await (await F.frameElement()).boundingBox(); return F.evaluate(fbx => [...document.querySelectorAll('#ypmarks.on button')].filter(b => b.style.visibility !== 'hidden').map(b => {
       const r = b.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2, h = document.elementFromPoint(cx, cy), x = +b.dataset.x, y = +b.dataset.y;

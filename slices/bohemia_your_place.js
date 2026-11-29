@@ -173,9 +173,17 @@
      stands above them when the two would meet */
   function clear(d) {
     try { var p = document.getElementById('packline'); if (!p || p.style.display === 'none' || !p.textContent.trim() || p.offsetWidth < 2) return;
-      var a = p.getBoundingClientRect(), b = d.getBoundingClientRect();
-      if (a.right <= b.left || a.left >= b.right || a.bottom <= b.top || a.top >= b.bottom) return;
-      d.style.top = ''; d.style.bottom = Math.round(innerHeight - a.top + 8) + 'px'; } catch (e) {}
+      var a = p.getBoundingClientRect(), meet = function () { var b = d.getBoundingClientRect(); return !(a.right <= b.left || a.left >= b.right || a.bottom <= b.top || a.top >= b.bottom); }, top = function () { return d.getBoundingClientRect().top; };
+      if (!meet()) return;
+      /* ROW 792 (EYES 2, sideways after LOOK FOR GROUND): it always stood above the line, and with the four marks it is taller than the room
+         above it, so the face and his words went off the top of the glass. Now: beside the line, narrower, when that leaves a face and a
+         few words (220 px); else above it when the whole panel fits under the top; else below it; never off the glass */
+      var b = d.getBoundingClientRect(), W0 = d.style.width;
+      if (a.left < b.left && b.right - a.right - 8 >= 220) { d.style.width = Math.round(b.right - a.right - 8) + 'px'; if (!d.style.right) d.style.left = Math.round(a.right + 8) + 'px'; if (!meet() && top() >= 8) return; d.style.width = W0; }
+      b = d.getBoundingClientRect(); var h = b.height;
+      if (a.top - 8 - h >= 8) { d.style.top = ''; d.style.bottom = Math.round(innerHeight - a.top + 8) + 'px'; return; }
+      if (a.bottom + 8 + h <= innerHeight - 8) { d.style.bottom = ''; d.style.top = Math.round(a.bottom + 8) + 'px'; return; }
+      if (top() < 8) { d.style.bottom = ''; d.style.top = '8px'; } } catch (e) {}
   }
   /* HIS PICK IS NEVER UNDER THE PANEL (sideways the panel beside the phone stands over the middle of the map, where he and the spots
      near him are): when the best man's mark would be under it, the panel goes to the other side of the glass, for as long as he looks */

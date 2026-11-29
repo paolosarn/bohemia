@@ -1,4 +1,11 @@
-HOME BASE 6 (11/29 11:30 UTC): LATEST -- BUILD 11/29t - HIS PLACE, LAID OUT LIKE THE TOWNS, BUILT, NOT YET SEEN (rule 498, first on the
+HOME BASE 6 (11/29 12:15 UTC): LATEST -- BUILD 11/29u - THE FACE STAYS ON THE GLASS, BUILT (row 792, EYES 2). slices/bohemia_your_place.js
+clear(): beside the map's line (narrower, 220 px or more), else above it if the whole panel fits, else below, never off the glass; on the
+demo's 844 x 390 with the panel on the far side none clears it and it lies over the line's left end, whole. YOUR PLACE IS EASY Y4b (new)
+reads it (streetSay while the marks show), P planted the old rule. Card home-base-the-face-stays-on-the-glass-11-29 (EYES 2's picture and
+now). Record records/BOHEMIA_HOME_BASE_THE_FACE_STAYS_ON_THE_GLASS_11_29_26.md. NEXT: 793, 794, 799, 804 (497(c) the map points where),
+then plan A2, F, G, row 787, the made-of.
+
+HOME BASE 6 (11/29 11:30 UTC): BUILD 11/29t - HIS PLACE, LAID OUT LIKE THE TOWNS, BUILT, NOT YET SEEN (rule 498, first on the
 list; ask row 802). VOTE card home-base-like-the-towns-11-29 (tools/bohemia_home_base_like_the_towns_card_11_29_26.js, one sideways run).
 Record records/BOHEMIA_HOME_BASE_LIKE_THE_TOWNS_11_29_26.md with pictures in records/home_base_like_the_towns_11_29/ (a town, his place
 before and now).
