@@ -9,6 +9,9 @@ leaves the site (885.5 -> 880.5 MB). THEN six songs in tools/bohemia_sounds_more
 sounds-more-song-<slug>-11-29 (a card's sha is the commit of its RECORDINGS now, not its folder). The VOTE tab gate's FULL SIZE leg takes
 its sample from behind MORE when the first screen has none (told to RUN TWO). The site is 893 of 900 MB: the next batch needs room again
 (the six previews leave when he votes, 1.9 MB). Record: records/BOHEMIA_SOUNDS_THREE_MORE_SONGS_THE_SAME_WAY_11_27_26.md round four.
+SAID OUT LOUD 11/29: THE FIGHT AS HE HEARS IT --fast reads D red on this box with and without the six (blows 103 of 115 and 105 of
+122 within 25 ms of a beat, 23 to 25 sounds reaching the shell late from the fight page's own thread); the songs' legs are green (all 31
+at least 7.8 dB his turn over theirs). The lateness is the fight page's thread under load: PLUMBER's, as the leg's own note says.
 
 ROUND FIVE (BUILD 11/29s): YOUR PLACE HEARD, BUILT, NOT YET SEEN (rule 496, ask row 720; the
 routines 'his place's own sound under the one camera'). Under the one camera his place played the town's desert bed; now the camera's own
