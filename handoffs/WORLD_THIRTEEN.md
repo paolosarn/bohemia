@@ -1,6 +1,15 @@
 # WORLD THIRTEEN (one file per lane, written only by WORLD THIRTEEN and from 11/27 by WORLD SIXTEEN, its successor: the map's draw loop
 # and its people; newest block on top)
 
+WORLD SIXTEEN (11/29, round four, rule 494(d), the map's side of JOBS 2's road crews): BUILD 11/29d - THE TOLL CREWS, BUILT, NOT YET SEEN.
+Record: records/BOHEMIA_WORLD_SIXTEEN_THE_TOLL_CREWS_STAND_ON_THE_ROAD_11_29_26.md. VOTE world16-the-toll-crews-11-29 (a picture, stand_in).
+- slices/bohemia_job_kinds.js legsDraw: a kind told as legs with no drawing of its own draws every road fight leg not done through
+  slices/bohemia_map_traffic.js BohemiaTraffic.tollDraw (two of the job's men facing him behind a barricade and tyres, back to front).
+- Gate THE TOLL CREWS STAND ON THE ROAD 5/0 (new, in the suite). No block or hook added to the big pages (the ratchet 11/0).
+- NEXT, MINE: (1) the line's walk on the map (the-line: his crew at a gate standing its hour; a crew that hates the colours waiting on the
+  road: tollDraw again); (2) the map's own events on the road for a strong company (the routine); (3) fold __THE_CITY_GOES_TO_WORK__ and
+  __THE_CARAVAN_DRIVES__ out of the map page into a module (rule 495(c)). NEVER a tool that waits for a tap (461(c)).
+
 WORLD SIXTEEN (11/28, round three, the routine 'the roads' own life, never choppy'; rules 485(b), 494, 495): BUILD 11/28o - THE ROADS'
 OWN LIFE, BUILT, NOT YET SEEN. Record: records/BOHEMIA_WORLD_SIXTEEN_THE_ROADS_OWN_LIFE_11_28_26.md. VOTE world16-the-roads-own-life-11-28.
 - RULE 495 FROM NOW: the map page's patch layers only go down (gates/the_patch_layers_only_go_down_gate.js). This round's work is its own
