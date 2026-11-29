@@ -1,0 +1,37 @@
+{
+ "file": "slices/vote/songs/fight_previews/three_levels/slow_bleed.mp3",
+ "mp3_md5": "df5e12960d75026beff23f3c7adca45a",
+ "bytes": 480907,
+ "audio": {
+  "seconds": 40,
+  "peak": 0.944,
+  "peak_db": -0.5,
+  "rms_db": -14.35,
+  "largest_jump": 0.1424,
+  "above_5k_pct": 0,
+  "above_8k_pct": 0,
+  "centroid_hz": 15.8,
+  "phone_rms_db": -37.07,
+  "bar_rms_db": [
+   -7.6,
+   -8.2,
+   -8.8,
+   -9.5,
+   -24.1,
+   -23.6,
+   -23.9,
+   -19.7,
+   -17.5,
+   -17.8,
+   -17.7,
+   -16.9,
+   -25.3,
+   -25.5,
+   -25.6,
+   -20.7,
+   -16.8,
+   -17.1,
+   -20.1
+  ]
+ }
+}

@@ -1,0 +1,37 @@
+{
+ "file": "slices/vote/songs/fight_previews/more_songs/the_motel_sign_says_vacancy.mp3",
+ "mp3_md5": "676b93b8a382666169baa4b25a8ce661",
+ "bytes": 320618,
+ "audio": {
+  "seconds": 40,
+  "peak": 0.944,
+  "peak_db": -0.5,
+  "rms_db": -23.94,
+  "largest_jump": 0.3444,
+  "above_5k_pct": 3.57,
+  "above_8k_pct": 0.232,
+  "centroid_hz": 827.6,
+  "phone_rms_db": -27.84,
+  "bar_rms_db": [
+   -32.6,
+   -32.4,
+   -32.3,
+   -30.2,
+   -27,
+   -27.3,
+   -27,
+   -25.4,
+   -20.3,
+   -20.6,
+   -20.5,
+   -20.8,
+   -26.9,
+   -27,
+   -27,
+   -25.1,
+   -19.9,
+   -20.5,
+   -22.8
+  ]
+ }
+}

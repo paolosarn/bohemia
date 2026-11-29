@@ -65,6 +65,7 @@ ok(index.songs.length > 0, 'no song in the index');
 const report = [];
 for (const S of index.songs) {
   const dir = path.join(SL, S.dir), M = JSON.parse(fs.readFileSync(path.join(dir, 'measured.json'), 'utf8'));
+  M.a_fight = JSON.parse(fs.readFileSync(path.join(SL, S.a_fight.replace(/\.mp3$/, '.json')), 'utf8'));   /* A FIGHT is the card's: measured beside it (11/29) */
   const files = M.levels.map(l => l.file).concat([M.a_fight.file]);
   files.forEach((f, i) => {
     const abs = path.join(ROOT, f); ok(fs.existsSync(abs), S.name + ' missing ' + f);

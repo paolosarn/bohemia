@@ -88,7 +88,7 @@
   function load(p){ if(BUF[p]) return Promise.resolve(BUF[p]);
     return fetch(p).then(function(r){ if(!r.ok) throw new Error('the file did not load ('+r.status+')'); return r.arrayBuffer(); })
       .then(decode).then(function(b){ return (BUF[p]=b); }); }
-  function file(f){ return S.dir+f+'.mp3'; }
+  function file(f){ return (f==='a_fight' && S.a_fight) || S.dir+f+'.mp3'; }   /* A FIGHT is the card's, in its own folder (11/29) */
   var BARS=function(){ return (S&&S.bars)||32; };
   /* the bar line: bar 1 starts 0.05 s into every file, a bar is 2 s at 120 BPM */
   function barAt(t0,at){ var x=(at-t0-0.05)/2; return Math.max(0,Math.ceil(x-1e-6)); }
@@ -175,7 +175,7 @@
   document.getElementById('fight').onclick=fight;
   document.getElementById('stop').onclick=function(){ stopAll(); mode='web'; say('Stopped.'); };
   var lm=document.querySelector('meta[name=list]');
-  fetch((lm&&lm.content)||'vote/songs/three_levels/index.json').then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); }).then(function(j){
+  fetch(lm&&lm.content).then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); }).then(function(j){
     IDX=j; var sel=document.getElementById('pick');
     j.songs.forEach(function(x){ var o=document.createElement('option'); o.value=x.slug; o.textContent=x.name; sel.appendChild(o); });
     sel.onchange=function(){ pickSong(sel.value); };

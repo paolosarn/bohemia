@@ -320,42 +320,5 @@
     -20.7
    ]
   }
- },
- "a_fight": {
-  "file": "slices/vote/songs/three_levels/satellite_prayer/a_fight.mp3",
-  "mp3_md5": "c70364f84510b00d9f2ca904141c042a",
-  "bytes": 480907,
-  "audio": {
-   "seconds": 40,
-   "peak": 0.944,
-   "peak_db": -0.5,
-   "rms_db": -15.94,
-   "largest_jump": 0.0866,
-   "above_5k_pct": 0.002,
-   "above_8k_pct": 0.002,
-   "centroid_hz": 170.3,
-   "phone_rms_db": -28.32,
-   "bar_rms_db": [
-    -23.9,
-    -24.2,
-    -24.2,
-    -22.8,
-    -19.9,
-    -19.5,
-    -19.6,
-    -17.9,
-    -12.2,
-    -12.2,
-    -12.4,
-    -12.4,
-    -20.1,
-    -20.5,
-    -20.6,
-    -18.9,
-    -11.7,
-    -12,
-    -14.8
-   ]
-  }
  }
 }

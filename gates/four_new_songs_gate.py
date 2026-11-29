@@ -88,6 +88,7 @@ def main():
     for S in idx['songs']:
         d = os.path.join(SL, S['dir'])
         m = json.load(open(os.path.join(d, 'measured.json')))
+        m['a_fight'] = json.load(open(os.path.join(SL, S['a_fight'][:-4] + '.json')))   # A FIGHT is the card's: measured beside it (11/29)
         M[S['name']] = m
         files = [l['file'] for l in m['levels']] + [m['a_fight']['file']]
         sums = [l['mp3_md5'] for l in m['levels']] + [m['a_fight']['mp3_md5']]

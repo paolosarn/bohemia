@@ -97,6 +97,7 @@ def main():
     for S in idx['songs']:
         d = os.path.join(SL, S['dir'])
         m = json.load(open(os.path.join(d, 'measured.json')))
+        m['a_fight'] = json.load(open(os.path.join(SL, S['a_fight'][:-4] + '.json')))   # A FIGHT is the card's: measured beside it (11/29)
         M[S['name']] = m
         ok(m.get('tool') == 'tools/bohemia_sounds_more_songs.js' and m.get('bars') == 32 and m.get('bpm') == 120, S['name'] + ': not the recipe\'s 32 bars at 120 (M1)')
         files = [l['file'] for l in m['levels']] + [m['a_fight']['file'], m['hit']['file']]

@@ -270,43 +270,6 @@
    ]
   }
  },
- "a_fight": {
-  "file": "slices/vote/songs/new_four/the_helicopter_that_never_lands/a_fight.mp3",
-  "mp3_md5": "05afa2ef1055351bbf94601626a9e8d6",
-  "bytes": 480907,
-  "audio": {
-   "seconds": 40,
-   "peak": 0.944,
-   "peak_db": -0.5,
-   "rms_db": -16.44,
-   "largest_jump": 0.4572,
-   "above_5k_pct": 0.599,
-   "above_8k_pct": 0.049,
-   "centroid_hz": 169.7,
-   "phone_rms_db": -28.31,
-   "bar_rms_db": [
-    -26.4,
-    -26.5,
-    -26.4,
-    -24.6,
-    -20.8,
-    -20.8,
-    -20.8,
-    -18.9,
-    -12.2,
-    -12.6,
-    -12.7,
-    -13.1,
-    -20.8,
-    -20.7,
-    -20.8,
-    -19,
-    -12.2,
-    -12.6,
-    -15.1
-   ]
-  }
- },
  "gain_to_his_loudness_db": -3.1,
  "kit_scale_db": -9.3,
  "tune_on_a_phone_vs_the_mix_db": -0.71,

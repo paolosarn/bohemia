@@ -255,7 +255,7 @@ const idOf = S => 'sounds-more-song-' + slug(S.name).replace(/_/g, '-') + '-11-2
 const pageOf = S => 'BOHEMIA_MORE_SONG_' + slug(S.name).toUpperCase() + '_11_27_26.html';
 function entry(S) {
   const M = JSON.parse(fs.readFileSync(path.join(OUTD, slug(S.name), 'measured.json'), 'utf8'));
-  return { name: S.name, slug: slug(S.name), dir: 'vote/songs/more_songs/' + slug(S.name) + '/', id: idOf(S), levels_db: M.levels.map(x => x.audio.phone_rms_db),
+  return { name: S.name, slug: slug(S.name), dir: 'vote/songs/more_songs/' + slug(S.name) + '/', id: idOf(S), levels_db: M.levels.map(x => x.audio.phone_rms_db), a_fight: 'vote/songs/fight_previews/more_songs/' + slug(S.name) + '.mp3',
     sub: 'A new song, ' + S.name + ': ' + S.story + '. Its own lead, ' + S.leadName + ', its own drums (' + S.kitName + '), in ' + S.key + '. It plays in the game now, in turn with the others.',
     what: { 1: '1. THE MAP: the song as it plays on the map, the tune on top, a soft 120 beat under it.',
             2: '2. THEIR TURN: tension. The tune stays, the chord is held, the kick on the beat, the bass pushing.',

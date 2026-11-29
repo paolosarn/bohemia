@@ -319,42 +319,5 @@
     -19.5
    ]
   }
- },
- "a_fight": {
-  "file": "slices/vote/songs/three_levels/the_organ_in_the_drowned_chapel/a_fight.mp3",
-  "mp3_md5": "a44c32a90cc292464754c9c6242f5b31",
-  "bytes": 480907,
-  "audio": {
-   "seconds": 40,
-   "peak": 0.944,
-   "peak_db": -0.5,
-   "rms_db": -14.7,
-   "largest_jump": 0.1781,
-   "above_5k_pct": 0.003,
-   "above_8k_pct": 0.003,
-   "centroid_hz": 118,
-   "phone_rms_db": -27.14,
-   "bar_rms_db": [
-    -23.1,
-    -23,
-    -23.1,
-    -20.1,
-    -19,
-    -19.6,
-    -19.8,
-    -16.5,
-    -11.4,
-    -10.8,
-    -11.1,
-    -10.7,
-    -18,
-    -17.3,
-    -17.6,
-    -15.7,
-    -10.9,
-    -11.3,
-    -14.1
-   ]
-  }
  }
 }

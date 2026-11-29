@@ -322,42 +322,5 @@
     -23.3
    ]
   }
- },
- "a_fight": {
-  "file": "slices/vote/songs/three_levels/slow_creep/a_fight.mp3",
-  "mp3_md5": "66ab98e11bfa2e1ebb47e26f8245bf24",
-  "bytes": 480907,
-  "audio": {
-   "seconds": 40,
-   "peak": 0.944,
-   "peak_db": -0.5,
-   "rms_db": -12.82,
-   "largest_jump": 0.0964,
-   "above_5k_pct": 0.001,
-   "above_8k_pct": 0.001,
-   "centroid_hz": 15.7,
-   "phone_rms_db": -35.46,
-   "bar_rms_db": [
-    -6,
-    -6.7,
-    -7.1,
-    -7.8,
-    -25.2,
-    -25.3,
-    -25.5,
-    -20.5,
-    -15.8,
-    -15.7,
-    -15.7,
-    -15.2,
-    -25.7,
-    -25.7,
-    -26.1,
-    -21.2,
-    -15.5,
-    -15.7,
-    -18.5
-   ]
-  }
  }
 }

@@ -45,6 +45,11 @@ const { execFileSync } = require('child_process');
 const ROOT = path.dirname(__dirname);
 const H = require(path.join(ROOT, 'tools', 'bohemia_sounds_his_machine.js'));   /* REUSE-FIRST: the alpha, opened read only */
 const OUTD = path.join(ROOT, 'slices', 'vote', 'songs', 'three_levels');
+/* A FIGHT IS THE CARD'S, NOT THE GAME'S (SOUNDS THREE 11/29, rule 495): the game's book names each song's folder, and a named folder
+   ships whole (tools/bohemia_publish_list.js rule 3), so a preview only a card plays shipped with every song for good, voted or not
+   (10.1 MB measured 11/29). Every list's A FIGHT lives here instead, one file a song, named by its list's index.json, so it ships
+   while its card is open and stops when he has voted. */
+const previewOf = (outd, sl) => path.join(ROOT, 'slices', 'vote', 'songs', 'fight_previews', path.basename(outd), sl + '.mp3');
 const HISM = path.join(ROOT, 'slices', 'vote', 'songs', 'his_night_songs', 'measured.json');
 /* SOUNDS TWO 11/7 (rule 427(a)): 32 bars, the length the game plays now and the cards he thumbed (64 doubled the published bytes,
    +40 MB against the 900 MB cap, for a pass that loops anyway) */
@@ -403,7 +408,7 @@ async function record(which) {
     [[1, 'level_1'], [2, 'level_2'], [3, 'level_3']].forEach(([lv, f]) => { const o = path.join(dir, f + '.mp3');
       if (lv === 1 && fs.existsSync(o) && !process.env.BOHEMIA_NEW_LEVEL_1) { files[f] = o; return; } toMp3(raws[lv - 1], o); files[f] = o; });
     const ho = path.join(dir, 'hit.mp3'); toMp3(hraw, ho); files.hit = ho;
-    const ro = path.join(dir, 'a_fight.mp3'); toMp3(runRaw, ro); files.a_fight = ro;
+    const ro = previewOf(OUTD, sl); fs.mkdirSync(path.dirname(ro), { recursive: true }); toMp3(runRaw, ro); files.a_fight = ro;
     const m = measure(raws.concat([runRaw, hraw]));
     const out = { name, made: '10/25', remade: '10/25 rule 207', tool: 'tools/bohemia_sounds_three_levels.js', page_errors: errs.length, bars: BARS, steps: BARS * 16, bpm: 120,
       key: { root: R[1].root, scale: R[1].scale_notes }, his_voices: { lead: R[1].lead, bass: R[1].bass, kick: R[1].kick, klay: R[1].klay }, form: { arr: R[1].arr, rt: R[1].rt },
@@ -416,6 +421,9 @@ async function record(which) {
         parts_added: R[lv].counts, audio: m[lv - 1] })),
       hit: { file: path.relative(ROOT, ho), mp3_md5: md5(fs.readFileSync(ho)), bytes: fs.statSync(ho).size, audio: m[4] },
       a_fight: { file: path.relative(ROOT, ro), mp3_md5: md5(fs.readFileSync(ro)), bytes: fs.statSync(ro).size, audio: m[3] } };
+    /* the preview's measurement lives beside the preview, never in the game's folder (11/29: measured.json ships with the song and would
+       name it) */
+    fs.writeFileSync(files.a_fight.replace(/\.mp3$/, '.json'), JSON.stringify(out.a_fight, null, 1) + '\n'); delete out.a_fight;
     fs.writeFileSync(path.join(dir, 'measured.json'), JSON.stringify(out, null, 1) + '\n');
     console.log(name + ' in ' + ((Date.now() - t0) / 1000).toFixed(1) + ' s; phone rms L1 ' + m[0].phone_rms_db + ' L2 ' + m[1].phone_rms_db + ' L3 ' + m[2].phone_rms_db + ' (L2-L1 ' + (m[1].phone_rms_db - m[0].phone_rms_db).toFixed(2) + ', L3-L2 ' + (m[2].phone_rms_db - m[1].phone_rms_db).toFixed(2) + '); full range LUFS ' + [F[1].k_db, F[2].k_db, F[3].k_db].join('/') + '; full band ' + m.slice(0, 3).map(x => x.rms_db).join('/') + '; limiter L2 ' + F[2].limiter_worst_db + ' L3 ' + F[3].limiter_worst_db + ' dB; clipped ' + [1, 2, 3].map(l => R[l].finalClip).join('/'));
   }
@@ -479,7 +487,7 @@ function rebuild(reg) {
     const sl = slug(name), m = path.join(OUTD, sl, 'measured.json'), id = 'sounds-three-levels-' + sl.replace(/_/g, '-') + '-10-25';
     if (!fs.existsSync(m) || !ids.has(id)) return null;
     const M = JSON.parse(fs.readFileSync(m, 'utf8'));
-    return { name, slug: sl, dir: 'vote/songs/three_levels/' + sl + '/', bars: M.bars || 32, levels_db: M.levels.map(x => x.audio.phone_rms_db), id };
+    return { name, slug: sl, dir: 'vote/songs/three_levels/' + sl + '/', bars: M.bars || 32, levels_db: M.levels.map(x => x.audio.phone_rms_db), id, a_fight: 'vote/songs/fight_previews/three_levels/' + sl + '.mp3' };
   }).filter(Boolean);
   fs.writeFileSync(path.join(OUTD, 'index.json'), JSON.stringify({ made: '10/25', tool: 'tools/bohemia_sounds_three_levels.js', songs }, null, 1) + '\n');
   console.log('the list: ' + songs.map(x => x.name).join(', '));
@@ -492,4 +500,4 @@ if (require.main === module) {
   else if (cmd === 'index') rebuild();
   else { console.log('usage: record "<his song>" | record all | register "<his song>"|all [--write]'); process.exit(2); }
 }
-module.exports = { level, SONGS, RUN, GAP, slug, phoneDb, kDb, limit, fit, f32, i16, fightRun, hp20 };
+module.exports = { level, SONGS, RUN, GAP, slug, phoneDb, kDb, limit, fit, f32, i16, fightRun, hp20, previewOf };

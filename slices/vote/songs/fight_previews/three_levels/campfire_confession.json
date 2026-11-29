@@ -1,0 +1,37 @@
+{
+ "file": "slices/vote/songs/fight_previews/three_levels/campfire_confession.mp3",
+ "mp3_md5": "1122ce3438528211e1059dd122913cb9",
+ "bytes": 480907,
+ "audio": {
+  "seconds": 40,
+  "peak": 0.944,
+  "peak_db": -0.5,
+  "rms_db": -15.85,
+  "largest_jump": 0.078,
+  "above_5k_pct": 0.001,
+  "above_8k_pct": 0.001,
+  "centroid_hz": 96.4,
+  "phone_rms_db": -30.16,
+  "bar_rms_db": [
+   -21.8,
+   -21.4,
+   -21.3,
+   -20.2,
+   -19.4,
+   -19.6,
+   -19.8,
+   -18.5,
+   -12.1,
+   -12.3,
+   -12.2,
+   -12.3,
+   -17.6,
+   -18.6,
+   -19.1,
+   -18.1,
+   -11.6,
+   -13.3,
+   -16.5
+  ]
+ }
+}

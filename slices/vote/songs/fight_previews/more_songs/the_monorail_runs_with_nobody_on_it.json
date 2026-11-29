@@ -1,0 +1,37 @@
+{
+ "file": "slices/vote/songs/fight_previews/more_songs/the_monorail_runs_with_nobody_on_it.mp3",
+ "mp3_md5": "f03eab1fca57dbb505a7ab30579618a9",
+ "bytes": 320618,
+ "audio": {
+  "seconds": 40,
+  "peak": 0.944,
+  "peak_db": -0.5,
+  "rms_db": -21.15,
+  "largest_jump": 0.2606,
+  "above_5k_pct": 0.522,
+  "above_8k_pct": 0.023,
+  "centroid_hz": 499.2,
+  "phone_rms_db": -26.92,
+  "bar_rms_db": [
+   -30.7,
+   -30.8,
+   -30,
+   -29.1,
+   -24.4,
+   -24.8,
+   -24.5,
+   -22.3,
+   -17,
+   -18.1,
+   -17.8,
+   -17.6,
+   -24.7,
+   -24.7,
+   -24.4,
+   -21.6,
+   -16.9,
+   -18.1,
+   -20.4
+  ]
+ }
+}

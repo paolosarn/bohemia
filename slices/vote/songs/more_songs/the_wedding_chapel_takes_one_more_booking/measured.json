@@ -272,43 +272,6 @@
    ]
   }
  },
- "a_fight": {
-  "file": "slices/vote/songs/more_songs/the_wedding_chapel_takes_one_more_booking/a_fight.mp3",
-  "mp3_md5": "c97874655e61ad580d068a049a242a5f",
-  "bytes": 320618,
-  "audio": {
-   "seconds": 40,
-   "peak": 0.944,
-   "peak_db": -0.5,
-   "rms_db": -25.71,
-   "largest_jump": 0.4046,
-   "above_5k_pct": 7.847,
-   "above_8k_pct": 0.415,
-   "centroid_hz": 1166.4,
-   "phone_rms_db": -27.76,
-   "bar_rms_db": [
-    -33.8,
-    -33.8,
-    -32.8,
-    -32.2,
-    -29.7,
-    -30,
-    -29.4,
-    -25,
-    -22.2,
-    -22.3,
-    -22.5,
-    -22.2,
-    -29.4,
-    -29.4,
-    -29.8,
-    -24.9,
-    -22,
-    -22.5,
-    -25.3
-   ]
-  }
- },
  "gain_to_his_loudness_db": -9.07,
  "kit_scale_db": -10.05,
  "tune_on_a_phone_vs_the_mix_db": -1.02,

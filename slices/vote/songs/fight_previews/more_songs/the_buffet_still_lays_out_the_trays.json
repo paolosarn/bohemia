@@ -1,0 +1,37 @@
+{
+ "file": "slices/vote/songs/fight_previews/more_songs/the_buffet_still_lays_out_the_trays.mp3",
+ "mp3_md5": "f5ab3921d8db8c3689a85be7318a8a38",
+ "bytes": 320618,
+ "audio": {
+  "seconds": 40,
+  "peak": 0.944,
+  "peak_db": -0.5,
+  "rms_db": -21.02,
+  "largest_jump": 0.262,
+  "above_5k_pct": 1.542,
+  "above_8k_pct": 0.269,
+  "centroid_hz": 403.2,
+  "phone_rms_db": -27.61,
+  "bar_rms_db": [
+   -30,
+   -29.9,
+   -29.8,
+   -28,
+   -24.7,
+   -24.8,
+   -24.8,
+   -21.8,
+   -17.3,
+   -17.6,
+   -17.6,
+   -17,
+   -24.9,
+   -24.7,
+   -24.8,
+   -21.6,
+   -17.3,
+   -17.6,
+   -20.2
+  ]
+ }
+}

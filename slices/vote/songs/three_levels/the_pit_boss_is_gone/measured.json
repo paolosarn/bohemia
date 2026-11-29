@@ -320,42 +320,5 @@
     -19.8
    ]
   }
- },
- "a_fight": {
-  "file": "slices/vote/songs/three_levels/the_pit_boss_is_gone/a_fight.mp3",
-  "mp3_md5": "394ec407d749a00b0a6fd50f250a7645",
-  "bytes": 480907,
-  "audio": {
-   "seconds": 40,
-   "peak": 0.944,
-   "peak_db": -0.5,
-   "rms_db": -14.21,
-   "largest_jump": 0.1146,
-   "above_5k_pct": 0.002,
-   "above_8k_pct": 0.001,
-   "centroid_hz": 92.9,
-   "phone_rms_db": -28.68,
-   "bar_rms_db": [
-    -22.6,
-    -22.6,
-    -22.5,
-    -19.9,
-    -17.2,
-    -17,
-    -17.3,
-    -15.5,
-    -10.8,
-    -10.7,
-    -10.6,
-    -10.5,
-    -17.9,
-    -18,
-    -18.1,
-    -16.5,
-    -10.5,
-    -10.5,
-    -13.2
-   ]
-  }
  }
 }

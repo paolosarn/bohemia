@@ -109,8 +109,8 @@ BLOCK = r'''<!-- __THE_SONGS_GO_IN__ (SOUNDS 10/25, rule 207) -->
    PAOLO 10/25: 'I like the songs, I want you to implement them; there has to be a pretty big difference between the
    opponent's turn and my turn... it can't just be one quiet thing that's the difference between their turn and your turn.'
 
-   THE THIRTEEN SONGS PLAY FROM THEIR RECORDINGS (slices/vote/songs/three_levels/ and new_four/, the same files the VOTE
-   cards play): level 1 on the map and in the towns, level 2 on their turn, level 3 on his turn, every level of a song one
+   THE THIRTEEN SONGS PLAY FROM THEIR RECORDINGS (the THREE LEVELS and NEW FOUR lists, the same level files the VOTE
+   cards play; a folder named in a comment ships whole, 11/29): level 1 on the map and in the towns, level 2 on their turn, level 3 on his turn, every level of a song one
    timeline. Through a phone's speaker level 2 is 3.6 dB over level 1 and level 3 6.8 dB over level 2, and level 3 is the
    only one with the full drums and the lead (tools/bohemia_sounds_three_levels.js measures and sets it).
    HOW: the game's transport still books every sixteenth on the 120 beat (the one grid: THE ONE BEAT, the fight's beat, the

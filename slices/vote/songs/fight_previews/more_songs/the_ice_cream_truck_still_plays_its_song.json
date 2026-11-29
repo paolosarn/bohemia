@@ -1,0 +1,37 @@
+{
+ "file": "slices/vote/songs/fight_previews/more_songs/the_ice_cream_truck_still_plays_its_song.mp3",
+ "mp3_md5": "7175869c4058d41d834a5aca1b382250",
+ "bytes": 320618,
+ "audio": {
+  "seconds": 40,
+  "peak": 0.944,
+  "peak_db": -0.5,
+  "rms_db": -20.13,
+  "largest_jump": 0.5914,
+  "above_5k_pct": 7.991,
+  "above_8k_pct": 3.038,
+  "centroid_hz": 975.2,
+  "phone_rms_db": -27.05,
+  "bar_rms_db": [
+   -30.4,
+   -30.8,
+   -30.4,
+   -29.5,
+   -26,
+   -25.9,
+   -26.2,
+   -22.1,
+   -15.6,
+   -16.6,
+   -16.5,
+   -16.3,
+   -25.3,
+   -25.4,
+   -25.4,
+   -21.8,
+   -15.5,
+   -16.6,
+   -18.6
+  ]
+ }
+}

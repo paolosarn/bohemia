@@ -1,0 +1,37 @@
+{
+ "file": "slices/vote/songs/fight_previews/more_songs/the_drive_in_shows_the_same_reel.mp3",
+ "mp3_md5": "f8c2128040a62020ec855fd2d4f7d620",
+ "bytes": 320618,
+ "audio": {
+  "seconds": 40,
+  "peak": 0.944,
+  "peak_db": -0.5,
+  "rms_db": -24.62,
+  "largest_jump": 0.4484,
+  "above_5k_pct": 0.574,
+  "above_8k_pct": 0.253,
+  "centroid_hz": 1010.2,
+  "phone_rms_db": -27.87,
+  "bar_rms_db": [
+   -31.8,
+   -32.2,
+   -32.1,
+   -29.6,
+   -27.5,
+   -27.7,
+   -27.7,
+   -25.4,
+   -21.2,
+   -21.4,
+   -21.4,
+   -20.6,
+   -27.7,
+   -27.6,
+   -27.6,
+   -25.3,
+   -21.2,
+   -21.5,
+   -24.4
+  ]
+ }
+}

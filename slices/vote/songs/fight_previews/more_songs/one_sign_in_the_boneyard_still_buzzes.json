@@ -1,0 +1,37 @@
+{
+ "file": "slices/vote/songs/fight_previews/more_songs/one_sign_in_the_boneyard_still_buzzes.mp3",
+ "mp3_md5": "e9950889a2e6694eeb8fa9d3701ecbe1",
+ "bytes": 320618,
+ "audio": {
+  "seconds": 40,
+  "peak": 0.944,
+  "peak_db": -0.5,
+  "rms_db": -20.98,
+  "largest_jump": 0.7121,
+  "above_5k_pct": 4.599,
+  "above_8k_pct": 1.995,
+  "centroid_hz": 697.6,
+  "phone_rms_db": -28.25,
+  "bar_rms_db": [
+   -32,
+   -32.4,
+   -31.7,
+   -30.1,
+   -26,
+   -26.1,
+   -26,
+   -23.3,
+   -16.5,
+   -17.5,
+   -17.4,
+   -17,
+   -25.8,
+   -26,
+   -25.9,
+   -22.9,
+   -16.4,
+   -17.5,
+   -19.7
+  ]
+ }
+}

@@ -320,42 +320,5 @@
     -22.2
    ]
   }
- },
- "a_fight": {
-  "file": "slices/vote/songs/three_levels/ghost_in_the_grid/a_fight.mp3",
-  "mp3_md5": "49f9bf400940439026e368b1ffdb0c18",
-  "bytes": 480907,
-  "audio": {
-   "seconds": 40,
-   "peak": 0.944,
-   "peak_db": -0.5,
-   "rms_db": -16.59,
-   "largest_jump": 0.3934,
-   "above_5k_pct": 0.044,
-   "above_8k_pct": 0.029,
-   "centroid_hz": 197.8,
-   "phone_rms_db": -26.86,
-   "bar_rms_db": [
-    -24.6,
-    -24.6,
-    -24.6,
-    -22.6,
-    -20.5,
-    -20.6,
-    -20.7,
-    -19.5,
-    -12.7,
-    -12.9,
-    -13.1,
-    -13.4,
-    -20.6,
-    -20.7,
-    -20.9,
-    -19.7,
-    -12.3,
-    -12.5,
-    -15.3
-   ]
-  }
  }
 }

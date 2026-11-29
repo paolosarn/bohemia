@@ -269,7 +269,7 @@ async function record(which, opts) {
     fs.writeFileSync(hraw, Buffer.from(hq.buffer, hq.byteOffset, hq.byteLength));
     const run = TL.i16(TL.fightRun({ 1: F[1].y, 2: F[2].y, 3: F[3].y }, hitY, 0.125, RUN)), rraw = path.join(tmp, sl + '_run.raw'); fs.writeFileSync(rraw, Buffer.from(run.buffer, run.byteOffset, run.byteLength));
     /* level 1 is the approved file: written only when there is none (its re-render is checked against it below) */
-    const files = {}; [['level_1', raws[0]], ['level_2', raws[1]], ['level_3', raws[2]], ['hit', hraw], ['a_fight', rraw]].forEach(([f, r]) => { const o = path.join(dir, f + '.mp3'); if (f !== 'level_1' || !fs.existsSync(o)) toMp3(r, o, opts.kbps); files[f] = o; });
+    const files = {}; [['level_1', raws[0]], ['level_2', raws[1]], ['level_3', raws[2]], ['hit', hraw], ['a_fight', rraw]].forEach(([f, r]) => { const o = f === 'a_fight' ? TL.previewOf(OUT, sl) : path.join(dir, f + '.mp3'); fs.mkdirSync(path.dirname(o), { recursive: true });   /* A FIGHT is the card's: its own folder (TL.previewOf) */ if (f !== 'level_1' || !fs.existsSync(o)) toMp3(r, o, opts.kbps); files[f] = o; });
     const m = measure(raws.concat([rraw, traw, braw, b3raw, hraw]));
     const old1 = (() => { try { return JSON.parse(fs.readFileSync(path.join(dir, 'measured.json'), 'utf8')).levels[0].audio.phone_rms_db; } catch (e) { return null; } })();
     const out = { name: S.name, made: opts.made || '10/25', remade: 'remade' in opts ? opts.remade : '10/25 rule 207', tool: opts.tool || 'tools/bohemia_sounds_four_new_songs.js', page_errors: errs.length, bars: BARS, steps: BARS * 16, bpm: 120,
@@ -289,6 +289,9 @@ async function record(which, opts) {
     if (S.chordsB) out.chords_b = S.chordsB;
     if (opts.balance) { out.balance = Object.assign({ target_bass_under_tune_k_db: opts.balance.bass_k_db, target_pad_under_tune_k_db: opts.balance.pad_k_db,
       bass_scale_db: +(20 * Math.log10(S.bassScale)).toFixed(2), pad_scale_db: +(20 * Math.log10(S.padScale)).toFixed(2) }, S._balance); if (S.origin) out.origin = S.origin; }
+    /* the preview's measurement lives beside the preview, never in the game's folder (11/29: measured.json ships with the song and would
+       name it) */
+    fs.writeFileSync(files.a_fight.replace(/\.mp3$/, '.json'), JSON.stringify(out.a_fight, null, 1) + '\n'); delete out.a_fight;
     fs.writeFileSync(path.join(dir, 'measured.json'), JSON.stringify(out, null, 1) + '\n');
     console.log(S.name + ' in ' + ((Date.now() - t0) / 1000).toFixed(1) + ' s; phone rms ' + m.slice(0, 4).map(x => x.phone_rms_db).join(' / ') + ' (L2-L1 ' + (m[1].phone_rms_db - m[0].phone_rms_db).toFixed(2) + ', L3-L2 ' + (m[2].phone_rms_db - m[1].phone_rms_db).toFixed(2) + '); full range LUFS ' + [F[1].k_db, F[2].k_db, F[3].k_db].join('/') + '; level 1 re-render vs the approved file ' + out.level_1_rerender_vs_the_approved_file_db + ' dB; limiter L2 ' + F[2].limiter_worst_db + ' L3 ' + F[3].limiter_worst_db + '; clipped ' + [1, 2, 3].map(l => R[l].clipped).join('/'));
   }
@@ -304,7 +307,7 @@ const idOf = S => 'sounds-new-song-' + slug(S.name).replace(/_/g, '-') + '-10-25
 const pageOf = S => 'BOHEMIA_NEW_SONG_' + slug(S.name).toUpperCase() + '_10_25_26.html';
 function entry(S) {
   const M = JSON.parse(fs.readFileSync(path.join(OUTD, slug(S.name), 'measured.json'), 'utf8'));
-  return { name: S.name, slug: slug(S.name), dir: 'vote/songs/new_four/' + slug(S.name) + '/', id: idOf(S), levels_db: M.levels.map(x => x.audio.phone_rms_db),
+  return { name: S.name, slug: slug(S.name), dir: 'vote/songs/new_four/' + slug(S.name) + '/', id: idOf(S), levels_db: M.levels.map(x => x.audio.phone_rms_db), a_fight: 'vote/songs/fight_previews/new_four/' + slug(S.name) + '.mp3',
     sub: 'A new song, ' + S.name + ': ' + S.story + '. Its own lead, ' + S.leadName + ', its own drums (' + S.kitName + '), in ' + S.key + '. In nothing until you say it joins.',
     what: { 1: '1. THE MAP: the song as it would play on the map, the tune on top, a soft 120 beat under it.',
             2: '2. THEIR TURN: tension only. The tune waits, the chord is held, the kick on the beat, the ticking, the bass pushing.',

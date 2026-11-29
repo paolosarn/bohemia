@@ -319,42 +319,5 @@
     -19.6
    ]
   }
- },
- "a_fight": {
-  "file": "slices/vote/songs/three_levels/the_vault/a_fight.mp3",
-  "mp3_md5": "1c6eaea59f34efaf6fe24a64e80ddf1b",
-  "bytes": 480907,
-  "audio": {
-   "seconds": 40,
-   "peak": 0.944,
-   "peak_db": -0.5,
-   "rms_db": -14.37,
-   "largest_jump": 0.1849,
-   "above_5k_pct": 0.003,
-   "above_8k_pct": 0.003,
-   "centroid_hz": 112.2,
-   "phone_rms_db": -27.08,
-   "bar_rms_db": [
-    -22.9,
-    -22.1,
-    -22.1,
-    -19.2,
-    -16.9,
-    -17.1,
-    -17.5,
-    -15.4,
-    -11.1,
-    -10.9,
-    -10.9,
-    -10.7,
-    -17.4,
-    -17.2,
-    -17.4,
-    -15.7,
-    -10.6,
-    -11.3,
-    -13.9
-   ]
-  }
  }
 }

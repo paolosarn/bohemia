@@ -271,43 +271,6 @@
    ]
   }
  },
- "a_fight": {
-  "file": "slices/vote/songs/new_four/the_church_clock_strikes_twelve/a_fight.mp3",
-  "mp3_md5": "23545059d79bfe2b3bc4b9331f410aff",
-  "bytes": 480907,
-  "audio": {
-   "seconds": 40,
-   "peak": 0.8007,
-   "peak_db": -1.93,
-   "rms_db": -26.48,
-   "largest_jump": 0.4667,
-   "above_5k_pct": 9.671,
-   "above_8k_pct": 0.954,
-   "centroid_hz": 2108.3,
-   "phone_rms_db": -27.46,
-   "bar_rms_db": [
-    -33.5,
-    -35.1,
-    -32.4,
-    -35,
-    -30,
-    -30.9,
-    -29.3,
-    -26.6,
-    -22.8,
-    -23.2,
-    -22,
-    -23.6,
-    -31.6,
-    -30.7,
-    -29.3,
-    -26.9,
-    -22.6,
-    -24,
-    -25.3
-   ]
-  }
- },
  "gain_to_his_loudness_db": -17.43,
  "kit_scale_db": 3.89,
  "tune_on_a_phone_vs_the_mix_db": -0.36,

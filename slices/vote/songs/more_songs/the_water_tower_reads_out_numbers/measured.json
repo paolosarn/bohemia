@@ -270,43 +270,6 @@
    ]
   }
  },
- "a_fight": {
-  "file": "slices/vote/songs/more_songs/the_water_tower_reads_out_numbers/a_fight.mp3",
-  "mp3_md5": "a2e437027c48ac2ab3da04d5507e8810",
-  "bytes": 320618,
-  "audio": {
-   "seconds": 40,
-   "peak": 0.944,
-   "peak_db": -0.5,
-   "rms_db": -22.85,
-   "largest_jump": 0.2112,
-   "above_5k_pct": 1.317,
-   "above_8k_pct": 0.134,
-   "centroid_hz": 756.5,
-   "phone_rms_db": -27.55,
-   "bar_rms_db": [
-    -32.3,
-    -32.6,
-    -31.5,
-    -31,
-    -28.7,
-    -29.5,
-    -28.7,
-    -24,
-    -18.6,
-    -19.2,
-    -19.1,
-    -18.9,
-    -26.9,
-    -27.4,
-    -27.7,
-    -23.5,
-    -18.6,
-    -19.6,
-    -21.8
-   ]
-  }
- },
  "gain_to_his_loudness_db": -9.49,
  "kit_scale_db": -6.98,
  "tune_on_a_phone_vs_the_mix_db": -0.79,

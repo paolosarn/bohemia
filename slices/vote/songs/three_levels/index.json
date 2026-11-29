@@ -11,7 +11,8 @@
     -32.43,
     -30.04
    ],
-   "id": "sounds-three-levels-the-vault-10-25"
+   "id": "sounds-three-levels-the-vault-10-25",
+   "a_fight": "vote/songs/fight_previews/three_levels/the_vault.mp3"
   },
   {
    "name": "GHOST IN THE GRID",
@@ -22,7 +23,8 @@
     -31.39,
     -30.35
    ],
-   "id": "sounds-three-levels-ghost-in-the-grid-10-25"
+   "id": "sounds-three-levels-ghost-in-the-grid-10-25",
+   "a_fight": "vote/songs/fight_previews/three_levels/ghost_in_the_grid.mp3"
   },
   {
    "name": "SLOW BLEED",
@@ -33,7 +35,8 @@
     -42.67,
     -39.65
    ],
-   "id": "sounds-three-levels-slow-bleed-10-25"
+   "id": "sounds-three-levels-slow-bleed-10-25",
+   "a_fight": "vote/songs/fight_previews/three_levels/slow_bleed.mp3"
   },
   {
    "name": "SATELLITE PRAYER",
@@ -44,7 +47,8 @@
     -37.13,
     -31.38
    ],
-   "id": "sounds-three-levels-satellite-prayer-10-25"
+   "id": "sounds-three-levels-satellite-prayer-10-25",
+   "a_fight": "vote/songs/fight_previews/three_levels/satellite_prayer.mp3"
   },
   {
    "name": "SLOW CREEP",
@@ -55,7 +59,8 @@
     -42.05,
     -39.65
    ],
-   "id": "sounds-three-levels-slow-creep-10-25"
+   "id": "sounds-three-levels-slow-creep-10-25",
+   "a_fight": "vote/songs/fight_previews/three_levels/slow_creep.mp3"
   },
   {
    "name": "THE PIT BOSS IS GONE",
@@ -66,7 +71,8 @@
     -32.96,
     -30.81
    ],
-   "id": "sounds-three-levels-the-pit-boss-is-gone-10-25"
+   "id": "sounds-three-levels-the-pit-boss-is-gone-10-25",
+   "a_fight": "vote/songs/fight_previews/three_levels/the_pit_boss_is_gone.mp3"
   },
   {
    "name": "THE ORGAN IN THE DROWNED CHAPEL",
@@ -77,7 +83,8 @@
     -31.63,
     -30.45
    ],
-   "id": "sounds-three-levels-the-organ-in-the-drowned-chapel-10-25"
+   "id": "sounds-three-levels-the-organ-in-the-drowned-chapel-10-25",
+   "a_fight": "vote/songs/fight_previews/three_levels/the_organ_in_the_drowned_chapel.mp3"
   },
   {
    "name": "CAMPFIRE CONFESSION",
@@ -88,7 +95,8 @@
     -33.31,
     -30.15
    ],
-   "id": "sounds-three-levels-campfire-confession-10-25"
+   "id": "sounds-three-levels-campfire-confession-10-25",
+   "a_fight": "vote/songs/fight_previews/three_levels/campfire_confession.mp3"
   },
   {
    "name": "REPO MAN",
@@ -99,7 +107,8 @@
     -33.14,
     -31.87
    ],
-   "id": "sounds-three-levels-repo-man-10-25"
+   "id": "sounds-three-levels-repo-man-10-25",
+   "a_fight": "vote/songs/fight_previews/three_levels/repo_man.mp3"
   }
  ]
 }

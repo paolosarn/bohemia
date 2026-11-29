@@ -16,7 +16,8 @@
     -39.65
    ],
    "id": "sounds3-every-origin-its-own-song-11-27",
-   "sub": "THE HUNTERS now open on SLOW CREEP, their own: 'You track what came out of the lab. It tracks you back.' Before, they shared another origin's song. It plays the moment the tape starts, from his own engine, and at home from its recording."
+   "sub": "THE HUNTERS now open on SLOW CREEP, their own: 'You track what came out of the lab. It tracks you back.' Before, they shared another origin's song. It plays the moment the tape starts, from his own engine, and at home from its recording.",
+   "a_fight": "vote/songs/fight_previews/three_levels/slow_creep.mp3"
   },
   {
    "name": "THE ORGAN IN THE DROWNED CHAPEL",
@@ -28,7 +29,8 @@
     -30.45
    ],
    "id": "sounds3-every-origin-its-own-song-11-27",
-   "sub": "THE PROMISE KEEPERS now open on THE ORGAN IN THE DROWNED CHAPEL, their own: 'Two of you and a promise you made at a grave.' Before, they shared another origin's song. It plays the moment the tape starts, from his own engine, and at home from its recording."
+   "sub": "THE PROMISE KEEPERS now open on THE ORGAN IN THE DROWNED CHAPEL, their own: 'Two of you and a promise you made at a grave.' Before, they shared another origin's song. It plays the moment the tape starts, from his own engine, and at home from its recording.",
+   "a_fight": "vote/songs/fight_previews/three_levels/the_organ_in_the_drowned_chapel.mp3"
   }
  ]
 }
