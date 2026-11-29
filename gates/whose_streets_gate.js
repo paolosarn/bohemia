@@ -17,6 +17,7 @@
         getting by (and a place that is not a town) is exactly as it was; the lit floors 0.12 / 0.3 / 0.55
      S7 the page: the module is loaded, handed to the painter's worker as source, called once by the painter (no inline copy, no
         second declaration), and both inputs (the whole painting and a tile) carry the same grids
+     S11 (11/29) an estate's pool: full where people live, dry and cracked where nobody does
      ON THE PAGE (the demo, a phone upright)
      P1 the grids on the real valley: buildings have power only beside a lit street, more of them than before, every mark a faction's
      P2 the painting carries it (its key), and the painter changes pixels on a gang's street and lights more at night
@@ -112,6 +113,15 @@ function statics() {
   const y3 = yardOf(3), y1 = yardOf(1), y0 = yardOf(0), yb = (() => { let c = 0; for (let u = 0; u < 60; u++) if (D.day(grey, 3, false, false, true, false, 0, 2, 1, 1, null, -1, u, 0, 7, DUST, 3, true) !== grey) c++; return c; })();
   ok('S10 a lived-in house shows it by day: tarps on ' + Math.round(100 * roofOf(3)) + '% of its roof, its yard dug in rows (a settlement ' + Math.round(100 * y3[0]) + '%, one household ' + Math.round(100 * y1[0]) + '%), never green (' + (y3[1] + y1[1]) + '); an empty or unknown house as it was (' + Math.round(100 * y0[0]) + '%, ' + Math.round(100 * roofOf(-1)) + '%), nor a burned one (' + yb + ')',
      roofOf(3) > 0.06 && roofOf(3) < 0.2 && y3[0] > y1[0] && y1[0] > 0.1 && !y3[1] && !y1[1] && !y0[0] && !roofOf(-1) && !roofOf(0) && !yb);
+  /* S11 (11/29): why they live there: an estate's pool is the settlement's water */
+  let wet = 0, dry = 0, keep = 0, burnP = 0, np = 0;
+  for (let u = 0; u < 40; u++) for (let v = 0; v < 40; v++) { np++;
+    const a = D.day(grey, 3, false, false, true, false, 0, 2, 1, 0, null, -1, u, v, 7, DUST, 2, false, true); if (a[2] > a[0] + 15) wet++;
+    const b = D.day(grey, 3, false, false, true, false, 0, 2, 1, 0, null, -1, u, v, 7, DUST, 0, false, true); if (b !== grey && b[2] <= b[0]) dry++;
+    if (D.day(grey, 3, false, false, true, false, 0, 2, 1, 0, null, -1, u, v, 7, DUST, -1, false, true) === grey) keep++;
+    if (D.day(grey, 3, false, false, true, false, 0, 2, 1, 1, null, -1, u, v, 7, DUST, 2, false, true) !== grey) burnP++; }
+  ok('S11 why they live there: an estate\'s pool full where people live (' + wet + ' of ' + np + ' texels water), dry and cracked where nobody does (' + dry + '), as it was when not known (' + keep + '), not on a burned block (' + burnP + ')',
+     wet === np && dry === np && keep === np && !burnP);
   /* S7: the page */
   const tag7 = /<script src="\.\.\/engine\/bohemia_district_look\.js"><\/script>/.test(page), worker = /vbMixStorey\]\.concat\(typeof BohemiaDistrictLook !== 'undefined' \? BohemiaDistrictLook\.WORKER : \[\]\)\.map\(String\)/.test(page);
   const calls = (page.match(/b = DLD\(b, dK,/g) || []).length, copy = /function vbDistrictDay|function vbDistrictLit/.test(page);

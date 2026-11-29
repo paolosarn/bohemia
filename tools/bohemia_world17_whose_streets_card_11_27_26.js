@@ -15,8 +15,8 @@
 'use strict';
 const path = require('path'), fs = require('fs'), { spawnSync } = require('child_process');
 const ROOT = path.join(__dirname, '..');
-const WHO = process.argv[2] === 'who';
-const OUT = path.join(ROOT, 'records', 'target', WHO ? 'world17_who_lives_there' : 'world17_whose_streets');
+const POOLS = process.argv[2] === 'pools', WHO = process.argv[2] === 'who' || POOLS;   /* 'pools' (11/29): an estate's pool, full where people live */
+const OUT = path.join(ROOT, 'records', 'target', POOLS ? 'world17_the_pools' : WHO ? 'world17_who_lives_there' : 'world17_whose_streets');
 const { open } = require(path.join(ROOT, 'tools', 'bohemia_drive_the_demo.js'));
 
 (async () => {
@@ -63,13 +63,16 @@ const { open } = require(path.join(ROOT, 'tools', 'bohemia_drive_the_demo.js'));
       console.log(label, JSON.stringify(rows[rows.length - 1].drift), a1.key);
     };
     if (WHO) {   /* the settlement: the most houses with people and no power, and empty houses on a lit street, in five by five blocks */
-      const sp = await fr.evaluate(() => { const G = vbDistrictGrids(), n = om.n; let best = null;
+      const sp = await fr.evaluate((POOLS) => { const G = vbDistrictGrids(), n = om.n; let best = null;
+        const est = (x, y) => { const t = om.at(x, y); if (!t || vbClassOf(t.district) !== VB_CLASS.houses) return 0; const sb = vbSubOf(t.district); return sb && sb !== VB_SUB.trailer && sb !== VB_SUB.apartment ? 1 : 0; };
+        if (POOLS) { for (let y = 3; y < n - 3; y++) for (let x = 3; x < n - 3; x++) { let a = 0, b = 0; for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) { if (!est(x + dx, y + dy)) continue; if (G.occ[(y + dy) * n + x + dx]) a++; else b++; } const sc = a * 2 + Math.min(a, b); if (!best || sc > best.sc) best = { x, y, a, b, sc }; } return best; }
         for (let y = 3; y < n - 3; y++) for (let x = 3; x < n - 3; x++) { let c = 0, e = 0, f = 0; for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) { const k = (y + dy) * n + x + dx;
           if (vbClassOf((om.at(x + dx, y + dy) || {}).district) !== VB_CLASS.houses) continue; if (G.occ[k] && !G.live[k]) c++; if (G.occ[k] && G.live[k]) f++; if (!G.occ[k] && G.live[k]) e++; }
-          const sc = c + 2 * e + 2 * f; if (!best || sc > best.sc) best = { x, y, c, e, f, sc }; } return best; });
+          const sc = c + 2 * e + 2 * f; if (!best || sc > best.sc) best = { x, y, c, e, f, sc }; } return best; }, POOLS);
       console.log('spot', JSON.stringify(sp));
-      await pair('a_settlement_day', sp.x, sp.y, 4, 12 * 60, 4);
-      await pair('a_settlement_night', sp.x, sp.y, 4, 23 * 60, 4);
+      if (POOLS) await pair('the_estates_pools_day', sp.x, sp.y, 5, 12 * 60, -4);   /* the crew on the city side: these estates back onto the mountain */
+      else { await pair('a_settlement_day', sp.x, sp.y, 4, 12 * 60, 4);
+      await pair('a_settlement_night', sp.x, sp.y, 4, 23 * 60, 4); }
       fs.writeFileSync(path.join(OUT, 'shots.json'), JSON.stringify({ rows, spot: sp, errors: errs }, null, 1));
     } else {
     /* 1. the gang's street: the built block with the most of one saturated faction's marks round it */
@@ -118,8 +121,8 @@ first = ims[0][2]; first.save(a['first'], 'WEBP', quality=90, method=6)
 print(json.dumps({'sheet': [sheet.width, sheet.height], 'firstAt': [W + G, T, first.width, first.height]}))
 `;
   const shots = JSON.parse(fs.readFileSync(path.join(OUT, 'shots.json'), 'utf8'));
-  const r = spawnSync('python3', ['-c', py, JSON.stringify({ rows: shots.rows, out: path.join(ROOT, 'records', 'target', WHO ? 'WORLD17_WHO_LIVES_THERE_11_28.webp' : 'WORLD17_WHOSE_STREETS_11_27.webp'),
-    first: path.join(ROOT, 'records', 'target', 'vote_first', WHO ? 'world17-who-lives-there-11-28.webp' : 'world17-whose-streets-and-what-the-money-looks-like-11-27.webp') })], { encoding: 'utf8' });
+  const r = spawnSync('python3', ['-c', py, JSON.stringify({ rows: shots.rows, out: path.join(ROOT, 'records', 'target', POOLS ? 'WORLD17_THE_POOLS_11_29.webp' : WHO ? 'WORLD17_WHO_LIVES_THERE_11_28.webp' : 'WORLD17_WHOSE_STREETS_11_27.webp'),
+    first: path.join(ROOT, 'records', 'target', 'vote_first', POOLS ? 'world17-the-pools-are-the-water-11-29.webp' : WHO ? 'world17-who-lives-there-11-28.webp' : 'world17-whose-streets-and-what-the-money-looks-like-11-27.webp') })], { encoding: 'utf8' });
   console.log(r.stdout.trim(), r.stderr.trim().slice(0, 400));
   /* the raw shots are in the sheet: they go (31 MB of PNG nobody loads); shots.json keeps what each row was */
   for (const row of shots.rows) for (const k of ['before', 'after']) { try { fs.unlinkSync(row[k]); } catch (e) {} row[k] = path.basename(row[k]); }

@@ -147,8 +147,8 @@
      block (0 none, 1 burned, 2 looted, 3 rebuilt, 4 a frame the money left); tag: the faction's tag colour or null; wl: the town's
      money (0 broke, 1 getting by, 2 well off; -1 not a town); u, v: the texel's ground coordinates in the valley; sd: the painter's
      seed; dust: the painter's dust grey; occ: who lives in this house (0 nobody .. 3 a settlement; -1 not a house or not known); yard:
-     the texel is a house lot's own ground */
-  function vbDistrictDay(b, K, neon, win, top, roof, lift, Q, lit, ws, tag, wl, u, v, sd, dust, occ, yard) {
+     the texel is a house lot's own ground; pool: the texel is an estate's swimming pool */
+  function vbDistrictDay(b, K, neon, win, top, roof, lift, Q, lit, ws, tag, wl, u, v, sd, dust, occ, yard, pool) {
     /* THE DEAD STRIP BY DAY (WORLD 15, 11/27, moved here as it was): a casino or a tower on a block with no power, the valley's state
        not on it, reads dead in daylight */
     if (!ws && !lit && (K === 1 || K === 2)) {
@@ -172,6 +172,14 @@
     /* WHO LIVES THERE: a house with people in it shows it from above (Paolo 7/29: 'turn parks and their houses into farms'): a tarp
        over the roof where it leaks, water barrels, and the yard dug into rows (dark turned dirt and pale furrows, never green: rule
        341, no water for a lawn); a settlement's yards nearly all dug, a lone household's one in four; an empty house is left as it is */
+    /* WHY THEY LIVE THERE (11/29): the census only seats a settlement where there is power or water (bohemia_population.js zoneAt), and an
+       estate's pool is the water: where people live it is kept full, their tank (dark water, the light on it now and then); where
+       nobody lives it is dry, cracked, the dirt blown into its deep end (it was one wet in five at random, people or none) */
+    if (pool && K === 3 && occ >= 0 && ws !== 1 && ws !== 4) {
+      var hp = vbHash(u, v, (sd | 0) + 79);
+      if (occ > 0) return hp < 0.12 ? [98, 118, 132] : [56, 74, 90];
+      return hp < 0.2 ? [110, 104, 96] : [158, 154, 146];
+    }
     if (occ > 0 && K === 3 && ws !== 1 && ws !== 4) {
       if (roof) { var ht = (Math.imul(((u / (3 * Q)) | 0) ^ 0x6b43a9b5, 0x2c1b3c6d) ^ Math.imul((v / (3 * Q)) | 0, 0x1b873593) ^ ((sd | 0) + 61)) >>> 0;
         if (ht % 100 < 12) return (ht >>> 8) & 1 ? [80, 104, 130] : [122, 98, 72]; }   /* a tarp: faded blue or brown */

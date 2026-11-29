@@ -51,3 +51,15 @@ copies 42 > 41 (other lanes' files, named to PLUMBER 9 on 11/27).
 
 [bb Battle Brothers' settlements look like what lives in them; ours shows it in its windows.]
 [analog horror: one window lit on a street of black ones, and it is a fire, not a lamp.]
+
+## 6. 11/29: THE POOLS ARE THE WATER (BUILD 11/29a, round three; the coordinator's routine: 'the next districts reading who lives there
+## and why')
+
+- WHY THEY LIVE THERE: the census only seats a settlement where there is power or water (bohemia_population.js zoneAt). An estate's
+  pool was wet one in five at random, people or none. Now vbDistrictDay(..., pool): where people live the pool is kept full (dark water,
+  their tank); where nobody lives it is dry and cracked, dirt in its deep end; not known: as before. The painter hands it an estate's or
+  a gated block's pool texels (houses, sub kind not trailer or apartment, PART.row or PART.line).
+- MEASURED: the demo's valley has 49 estate and gated blocks, 15 lived in. A pool is a few texels; in the game at a block 90 px the
+  change does NOT read on his phone (two framings shot and thrown away). Shipped as a small fix with no VOTE card: it is correct and
+  free, and not something he can see. The visible next build is the time of night (handoff).
+- GATES: WHOSE STREETS 18/0 (S11 new); DEMO BUILD 25/0; PAGES PUBLISH 30/0; THE PATCH LAYERS 11/0.

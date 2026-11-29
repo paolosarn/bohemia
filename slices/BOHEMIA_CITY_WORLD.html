@@ -52797,7 +52797,8 @@ function vbCityCore(inp){
       var dmk = TURF && dbi >= 0 ? TURF[dbi] : 0, dwl = dK === 4 && TWL && TWL[ci >> 10] && TWL[ci >> 10].wl != null ? TWL[ci >> 10].wl : -1;
       var dHome = cl2 === VB_CLASS.houses, docc = dHome && OCC && dbi >= 0 ? OCC[dbi] : -1;   /* who lives in this house (-1 not a house, or not known) */
       if (dK && DLD) b = DLD(b, dK, part2 === PART.neon, part2 === PART.window, top, top && Hq >= 2 * T, liftk, Q, dbi < 0 || live[dbi] ? 1 : 0, wsv,
-                             dmk && TPAL ? TPAL.tag[dmk] : null, dwl, qu + XS, qv + YS, sd, DUSTG, docc, top && part2 === PART.ground);
+                             dmk && TPAL ? TPAL.tag[dmk] : null, dwl, qu + XS, qv + YS, sd, DUSTG, docc, top && part2 === PART.ground,
+                             dHome && top && (part2 === PART.row || part2 === PART.line) && (ci >> 10) > 0 && (ci >> 10) !== VB_SUB.trailer && (ci >> 10) !== VB_SUB.apartment);   /* an estate's pool */
       var o8 = (vv * P + uu) * 4;
       for (var z = 0; z < 3; z++) { day[o8 + z] = b[z] * sh; night[o8 + z] = b[z] * sh * NM[z]; }
       day[o8 + 3] = 255; night[o8 + 3] = 255;
