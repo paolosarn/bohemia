@@ -1,4 +1,23 @@
-HOME BASE 6 (11/28 23:30 UTC): LATEST -- BUILD 11/28zd - HIS PLACE IS EARNED, BUILT, NOT YET SEEN (rule 497; ask row 791). VOTE card
+HOME BASE 6 (11/29 11:30 UTC): LATEST -- BUILD 11/29t - HIS PLACE, LAID OUT LIKE THE TOWNS, BUILT, NOT YET SEEN (rule 498, first on the
+list; ask row 802). VOTE card home-base-like-the-towns-11-29 (tools/bohemia_home_base_like_the_towns_card_11_29_26.js, one sideways run).
+Record records/BOHEMIA_HOME_BASE_LIKE_THE_TOWNS_11_29_26.md with pictures in records/home_base_like_the_towns_11_29/ (a town, his place
+before and now).
+- SIDEWAYS homeFeedFit covers the glass (k = max), the plots' middle in the middle of what the phone leaves free; HF.fit.kc is the old
+  fitted size, the camera's own text keeps it and is drawn over the part of the footage on the glass (homeFeedOsd's O rect). UPRIGHT
+  untouched.
+- homeDeskRegion: a full-width sheet always has the footage above it (it fell to 'beside' under 30 percent: 12 px).
+- The desk sideways (CSS only, the desk's style lines; the same media test as UI's no-scroll short wide glass): the man's line across the
+  top, A NIGHT / LIVING HERE / NAME IT beside what the place can do and the count; 213 px of 310 (a town's hall 206 to 286).
+- GATES: HIS PLACE, LAID OUT LIKE THE TOWNS (new, in the suite) 5/0 sideways, 2/0 upright; ONE CAMERA 13/0, HIS WAY 26/0, SHARP AND
+  WALKING 9/0, YOUR PLACE IS EASY 26/0 sideways; EARNED 22/0; ONCE EVERYWHERE 12/0; YOUR PLACE PLANTED 147/1 sideways (D22, row 787).
+- NEXT: (1) EYES 2's rows 792 (sideways the face off the top after LOOK FOR GROUND), 793 ('NOTHING GOOD NEAR. WALK ON.' with only
+  CLOSE), 794 (the second PLANT HERE freezes 0.6 s), PLUMBER 10's 799 (the hidden settlement screen holds 78 to 99 MB); (2) his own
+  things' sheets sideways still open HOME BASE 4's column beside the footage, a town opens every sheet along the bottom: the next step
+  of 498 if he wants it; (3) plan A2, F, G, row 787; (4) the made-of (tin, block, wood) inside the 900 MB cap (884 now).
+[bb Battle Brothers' town screen is one picture across the screen with the building's window over it; his place is that now]
+[analog horror: the security camera fills the whole screen now, and the desk slides up under it like a VCR's menu]
+
+HOME BASE 6 (11/28 23:30 UTC): BUILD 11/28zd - HIS PLACE IS EARNED, BUILT, NOT YET SEEN (rule 497; ask row 791). VOTE card
 home-base-his-place-is-earned-11-28 (tools/bohemia_home_base_earned_card_11_28_26.js --only <profile>, once each way). Record
 records/BOHEMIA_HOME_BASE_EARNED_BUILDINGS_11_28_26.md (the research: Valheim's pickup and boss-trophy tiers, Battle Brothers' retinue,
 Stardew's bundles and plaque).

@@ -101,6 +101,7 @@ html body #sheet #sbody .act.hlock{box-shadow:inset 0 0 0 300px rgba(24,19,14,.7
 @media (orientation:landscape){.hcan{flex-direction:row;align-items:center;gap:6px}.hcan b{display:inline}}
 .hplanrow .hcan{position:static;flex-direction:row;flex-wrap:wrap;align-items:center;gap:4px 5px;margin:3px 0 1px}.hplanrow .hcan b{display:inline}   /* __HIS_PLACE_SEEN_AS_HE_WILL_SEE_IT__: no plan beside it (rule 458(c)), what his place can do is one row under the speaker */   /* __WHAT_YOU_BUILD_OPENS_A_DOOR__: lit what his place can do, dashed and dim what is still shut */
 .hdesk b{display:block;color:var(--gold);font-weight:400;font-size:10px;letter-spacing:1px}.hdesk button{min-height:44px;font:inherit;background:var(--plate);color:var(--ink);border:1px solid var(--line);border-radius:5px;padding:0 8px}
+@media (min-aspect-ratio:4/3) and (max-height:620px){html body #sheet.on #sbody:has(>.hdesk):has(>.who){display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:8px;row-gap:3px;align-items:start}html body #sheet.on #sbody:has(>.hdesk):has(>.who)>*{grid-column:1/-1}html body #sheet.on #sbody:has(>.hdesk):has(>.who)>.who{grid-row:1}html body #sheet.on #sbody:has(>.hdesk):has(>.who)>.hdesk{grid-column:1;grid-row:2/span 2;margin:0}html body #sheet.on #sbody:has(>.hdesk):has(>.who)>.hplanrow{grid-column:2;grid-row:2}html body #sheet.on #sbody:has(>.hdesk):has(>.who)>.hplanrow .hcan{justify-content:flex-start;margin:0}html body #sheet.on #sbody:has(>.hdesk):has(>.who)>.hearned{grid-column:2;grid-row:3;margin:0}}   /* rule 498 (HOME BASE 6 11/29): on its side his desk is laid the towns' way (UI's short wide glass: the man's line across the top, never cut), and its three small parts in one band under it, what a night costs, who lives there and NAME IT on the left, what the place can do and the count on the right: the sheet is about 200 px of the 310 and the footage stands above it, as a town's picture stands above the hall's sheet */
 .hplan{display:block;width:100%;max-height:8vh;object-fit:contain;object-position:left center;margin-top:2px;image-rendering:pixelated;border-radius:4px;touch-action:manipulation}
 @media (orientation:landscape){.hplan{max-height:15vh}.acts.two{grid-template-columns:repeat(4,minmax(0,1fr))}.hdesk{margin-top:4px}}   /* on its side: the plan short, the list four across, everything on the glass */
 /* __HIS_PLACE_HIS_WAY__ (HOME BASE 5, rule 347(c)): MOVE, PAINT, SIGN under a thing of his; the five paints; WORKS AT */
@@ -2560,9 +2561,18 @@ function homeFeedSlots(){ var M = HF.M; if(!M) return {}; var R = homeFeedRows()
 function homeFeedRowFull(pid){ var M = HF.M; if(!M || !pid || !M.pieces[pid]) return false; homeFeedSlots(); var R = homeFeedRows();
   return homeFeedRowsOf(pid).every(function(rw, i){ return (R[rw] || []).every(function(n){ return !!HF.slots[n] || (i > 0 && !homeFeedHasPic(pid, n)); }); }); }
 function homeFeedFit(){ var sc = document.getElementById('scene'), W = sc.clientWidth || 1, H = sc.clientHeight || 1, sh = H >= W ? 'tall' : 'wide', cw = sh === 'tall' ? 180 : 320, ch = sh === 'tall' ? 320 : 180;
-  var k = Math.min(W / cw, H / ch), w = cw * k, h = ch * k, x = Math.round((W - w) / 2), P = FIT.phone;
-  if(sh === 'wide' && P && P.width){ var r = sc.getBoundingClientRect(), pc = P.left + P.width / 2 - r.left; x = pc > W / 2 ? 0 : Math.round(W - w); }   /* on its side the footage stands away from the phone, the black on the phone's side */
-  HF.fit = { sh: sh, cw: cw, ch: ch, k: k, x: x, y: sh === 'tall' ? 0 : Math.round((H - h) / 2), w: w, h: h, W: W, H: H }; return HF.fit; }
+  var k = Math.min(W / cw, H / ch), w = cw * k, h = ch * k, x = Math.round((W - w) / 2), y = sh === 'tall' ? 0 : Math.round((H - h) / 2), P = FIT.phone;
+  /* HIS PLACE SIDEWAYS IS LAID OUT LIKE THE TOWNS (HOME BASE 6 11/29, VAMILY rule 498, Paolo: 'my custom sideways settlements still suck,
+     you have to learn how you did the other regular settlements'): a town's picture covers the glass on its side and the phone stands
+     over its edge; his footage stood in the left 551 px of 844 with 293 px of black on the phone's side. Now it covers the glass the
+     same way, at one size (never pushed in past cover), the plots in the middle of what the phone leaves free. Upright as it was. */
+  if(sh === 'wide'){ k = Math.max(W / cw, H / ch); w = cw * k; h = ch * k;
+    var G = HF.M && HF.M.ground_px ? HF.M.ground_px[(HF.cam || 1) + '_wide'] : null, b = null;
+    if(G) Object.keys(G).forEach(function(n){ var q = hfBox(G[n]); b = b ? [Math.min(b[0], q[0]), Math.min(b[1], q[1]), Math.max(b[2], q[2]), Math.max(b[3], q[3])] : q; });
+    var fx0 = 0, fx1 = W; if(P && P.width){ var r = sc.getBoundingClientRect(); if(P.left + P.width / 2 - r.left > W / 2) fx1 = Math.max(W * .5, P.left - r.left); else fx0 = Math.min(W * .5, P.left + P.width - r.left); }
+    var cx = b ? (b[0] + b[2]) / 2 : cw / 2, cy = b ? (b[1] + b[3]) / 2 : ch / 2;
+    x = Math.round(Math.max(W - w, Math.min(0, (fx0 + fx1) / 2 - cx * k))); y = Math.round(Math.max(H - h, Math.min(0, H / 2 - cy * k))); }
+  HF.fit = { sh: sh, cw: cw, ch: ch, k: k, kc: Math.min(W / cw, H / ch), x: x, y: y, w: w, h: h, W: W, H: H }; return HF.fit; }   /* kc: the size the camera's own text keeps (the footage fitted whole) */
 /* the people of his place on the footage: the ones who live there along the front row, his men at the buildings they work */
 function homeFeedPeople(){ var F = (VAR && VAR.folk) || [], M = HF.M, sh = HF.fit.sh, T = M.tap_px[HF.cam + '_' + sh] || {}, out = [], at = {};
   for(var n in HF.slots){ var t = HF.slots[n]; if(t.kind === 'place') at[t.id] = +n; }
@@ -2817,7 +2827,8 @@ function hfBox(P){ var b = [Infinity, Infinity, -Infinity, -Infinity]; P.forEach
 /* what the open sheet leaves of the glass, for the BUILD desk on a plot (the desk is not a station: its own layout stays) */
 function homeDeskRegion(){ var sh = document.getElementById('sheet'); if(!sh || !sh.classList.contains('on') || !HF.el) return null; var g = HF.el.getBoundingClientRect(), r = sh.getBoundingClientRect(), W = g.width, H = g.height;
   var top = r.top - g.top, left = r.left - g.left, right = r.right - g.left;
-  if(top > H * .3) return { X: 0, Y: 0, W: W, H: top }; if(left > W * .3) return { X: 0, Y: 0, W: left, H: H }; return { X: right, Y: 0, W: Math.max(1, W - right), H: H }; }
+  if(top > H * .3 || (left < W * .3 && right > W * .7)) return { X: 0, Y: 0, W: W, H: Math.max(1, top) };   /* rule 498: a sheet the glass's width has the footage above it, the towns' way (sideways a tall desk left 72 px above it and the footage went into the 12 px beside it) */
+  if(left > W * .3) return { X: 0, Y: 0, W: left, H: H }; return { X: right, Y: 0, W: Math.max(1, W - right), H: H }; }
 function homeStationTarget(now){ var f = HF.fit, M = HF.M, full = { x: 0, y: 0, w: f.cw, h: f.ch, X: f.x, Y: f.y, W: f.w, H: f.h };
   var desk = !HST.on && S.open === 'build' && S.homeLot != null, R = HST.on ? HST.R : desk ? homeDeskRegion() : null; if(!R) return full;
   var n = desk ? +S.homeLot : homeStationLot(HST.k), T = n != null ? (M.tap_px[HF.cam + '_' + f.sh] || {})[n] : null; if(!T) return full;
@@ -2840,7 +2851,9 @@ function homeStationView(now){ var f = HF.fit, T = homeStationTarget(now), dt = 
 function homeFeedV(){ var f = HF.fit; return HF.V || { x: 0, y: 0, w: f.cw, h: f.ch, X: f.x, Y: f.y, W: f.w, H: f.h, z: 1 }; }
 /* the camera's own text, at the footage's own pixel, on the part of the glass the footage has: the camera, REC, the clock, the place;
    zoomed in, the zoom and the tracking brackets round the lot with what stands there */
-function homeFeedOsd(c, now, fr, V){ var f = HF.fit, M = HF.M, k = f.k, w = Math.max(40, Math.round(V.W / k)), h = Math.max(30, Math.round(V.H / k));
+function homeFeedOsd(c, now, fr, V){ var f = HF.fit, M = HF.M, k = f.kc || f.k,
+    O = { X: Math.max(0, V.X), Y: Math.max(0, V.Y) }; O.W = Math.max(1, Math.min(f.W, V.X + V.W) - O.X); O.H = Math.max(1, Math.min(f.H, V.Y + V.H) - O.Y);   /* rule 498: on the part of the footage the glass shows (it covers the glass on its side), at the text's own size */
+  var w = Math.max(40, Math.round(O.W / k)), h = Math.max(30, Math.round(O.H / k));
   if(!HF.osd){ HF.osd = document.createElement('canvas'); HF.ox = HF.osd.getContext('2d'); }
   if(HF.osd.width !== w || HF.osd.height !== h){ HF.osd.width = w; HF.osd.height = h; } else HF.ox.clearRect(0, 0, w, h);
   var g = HF.ox; g.font = '8px monospace'; g.textBaseline = 'top'; var tx = function(x, y, s){ g.fillStyle = '#0a0a0a'; g.fillText(s, x + 1, y + 1); g.fillStyle = '#e2e6de'; g.fillText(s, x, y); };
@@ -2849,12 +2862,12 @@ function homeFeedOsd(c, now, fr, V){ var f = HF.fit, M = HF.M, k = f.k, w = Math
   tx(4, h - 12, '01-01-80  ' + p2(Math.floor(t / 3600) % 24) + ':' + p2(Math.floor(t / 60) % 60) + ':' + p2(t % 60));
   tx(4, h - 22, String(S.home.name || '').toUpperCase().slice(0, 22) + '  DAY ' + buildDay());
   if((HST.on || HTOUR.k) && HST.box && V.z > 1.04){ tx(4, 13, HST.on ? 'ZOOM ' + V.z.toFixed(1) + 'X' : HTOUR.k.why === 'work' ? 'MOTION  ' + V.z.toFixed(1) + 'X' : 'AUTO  ' + V.z.toFixed(1) + 'X');
-    var b = HST.box, sx = V.W / V.w / k, bx0 = (b[0] - V.x) * sx, by0 = (b[1] - V.y) * sx, bx1 = (b[2] - V.x) * sx, by1 = (b[3] - V.y) * sx, L = 5;
+    var b = HST.box, sv = V.W / V.w, bx0 = ((b[0] - V.x) * sv - (O.X - V.X)) / k, by0 = ((b[1] - V.y) * sv - (O.Y - V.Y)) / k, bx1 = ((b[2] - V.x) * sv - (O.X - V.X)) / k, by1 = ((b[3] - V.y) * sv - (O.Y - V.Y)) / k, L = 5;
     var br = function(col, o){ g.fillStyle = col; [[bx0, by0, 1, 1], [bx1, by0, -1, 1], [bx0, by1, 1, -1], [bx1, by1, -1, -1]].forEach(function(q){ var x = Math.round(q[0]) + o, y = Math.round(q[1]) + o;
       g.fillRect(q[2] > 0 ? x : x - L + 1, y, L, 1); g.fillRect(x, q[3] > 0 ? y : y - L + 1, 1, L); }); };
     br('#0a0a0a', 1); br('#e2e6de', 0);
     var tt = HF.slots[HST.n], tk = !HST.on && HTOUR.k, nm = String(HST.on && /^p:/.test(HST.k || '') ? homeCalled(HST.k.slice(2)) : tk && tk.why === 'home' ? tk.who : (tk && tk.who ? tk.who + '  ' : '') + ((tt && tt.name) || '')).toUpperCase().slice(0, 26); if(nm) tx(Math.max(2, Math.min(w - nm.length * 5 - 4, Math.round(bx0))), Math.max(24, Math.round(by0) - 11), nm); }
-  c.drawImage(HF.osd, 0, 0, w, h, V.X, V.Y, V.W, V.H); }
+  c.drawImage(HF.osd, 0, 0, w, h, O.X, O.Y, O.W, O.H); }
 function homeFeedShow(now, fr){ var f = HF.fit, c = HF.el.getContext('2d'), dpr = Math.min(2, devicePixelRatio || 1);
   c.setTransform(dpr, 0, 0, dpr, 0, 0); c.imageSmoothingEnabled = false;
   c.fillStyle = '#0c0b0a'; c.fillRect(0, 0, f.W, f.H);

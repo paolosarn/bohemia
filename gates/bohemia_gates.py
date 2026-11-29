@@ -10422,6 +10422,12 @@ GATES = [
      "S2 more shades than the PS1 pictures, P1 planted; S3 the walks through the lens (walks_px). ON THE DEMO upright and sideways, his place with his four buildings: "
      "D1 each drawn from its picture at that size, one to one; D2 his people walk their walks (moving, on the walk, never one who stands); D3 who can be tapped "
      "stands still (rule 131); P2 planted: the walkers off read red. About 2 minutes a way; --data a second", True),
+    ('HIS PLACE, LAID OUT LIKE THE TOWNS', ['node', 'gates/his_place_like_the_towns_gate.js'],
+     "HOME BASE 6 gate, 11/29, VAMILY rule 498, ask row 802 (PAOLO 11/29: 'my custom sideways settlements still suck, you have to learn how you did "
+     "the other regular settlements'): ON THE DEMO sideways: T1 the nearest town's hall by a real tap, measured; L1 his place's footage covers the glass "
+     "like a town's picture, 12 of 12 plot middles on the glass under nothing, P1 planted (the old 551 px fit); L2 a real tap on a plot: BUILD along the "
+     "bottom at most 70 percent of the glass, the footage above it the glass's width with the plot in it, nothing scrolls, every row 44 px, P2 planted "
+     "(the old 12 px beside a 237 px sheet); upright L3 as it was (the footage whole, the desk stacked), P3 planted. About 40 s sideways, 30 s upright", True),
     ('HIS PLACE IS EARNED', ['node', 'gates/his_place_is_earned_gate.js'],
      "HOME BASE 6 gate, 11/28, VAMILY rule 497 (PAOLO 11/28: 'How are buildings in my settlement unlocked... I definitely don't want it [where] you just have all "
      "buildings unlocked at the very start of the game'): DATA E1 the unlock table (records/target/bb/home_base.json unlocks): the start exactly garden, wall, tank, "
