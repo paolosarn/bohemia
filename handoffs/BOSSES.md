@@ -1,5 +1,21 @@
 # BOSSES (written only by the BOSSES lane)
 
+## BOSSES, 11/29/26: THE SOIL (20), ACT TWO'S FIRST, AND YOUR FIELDS AT YOUR PLACE (the routine 'BOSSES: 19 and up, each a building'; rule 497; ask row 791), BUILD 11/29v
+Record: records/BOHEMIA_BOSSES_THE_SOIL_11_29_26.md. Gates: THE SOIL (new, 10/0, about 7 min), THE LAIRS ARE WORTH IT (ten lairs, 10/0).
+- Rows: boss_map.json row 20 (act 2; WHAT ACT TWO IS IS UNRULED, his sign follows THE MIDWIFE's); boss_act_one.json THE SOIL (the one
+  ladder table; rows from 20 are act two's); 'sow' in verbs_order. slices/bohemia_bosses.js (29) 'fairways' joins REACH (tanks' way);
+  SOW in applies()/use(); BohemiaBosses.fairways(n).
+- HIS BUILDING (497): home_base.json builds.field + unlocks.field (by boss verb 'sow'), home_worth.json earned.field, engine/bohemia_lotbuild.js
+  CATALOG 'field', the settlement screen's HF_PIECE field -> garden_bed (STAND-IN: FOR HOME BASE, its own piece at the one camera).
+  HOME BASE's HIS PLACE IS EARNED and ECONOMY's THE PRIZES ARE WORTH THE BLOOD had the table's size pinned (12, 9): brought to 13 and 10.
+- Art: tools/bohemia_bosses_the_soil_places_11_29_26.py (BOHEMIA_BPY = a Python 3.11 venv with bpy 4.2, pillow, numpy, scipy: rebuild it in
+  the scratchpad, it is not on the box); the icon tool's 'seedbag' (its VENV is /tmp/v/bin/python: run its 'model' and 'rig' steps with the
+  bpy venv's python directly, then 'cut').
+- FIXED (mine, 11/27): every lair's card_none; lairFell says it when nothing was paid. EVERY BOSS HOLDS ITS FRAMES 13/0.
+- The walk: LADDER_QUICK=read, LADDER_AFTER=1 (tools/bohemia_bosses_the_whole_ladder_11_26_26.js).
+- NEXT: (1) THE SOIL's own body (the men's tool, the sixteen-to-eighteen way: roll | look | batch | pack | purple | cards) and his face;
+  (2) THE SEED (21), then the rest of act two in the ladder's order, one a build, each a building at your place.
+
 ## BOSSES, 11/28/26: THE LAIRS WORTH IT: THE NINE EVENED FOR FIVE KILLERS, EACH GUARDS ITS PRIZE, HIS CARD SAYS IT (the routine 'BOSSES: the lairs worth it'; ask row 785), BUILD 11/28zc
 Record: records/BOHEMIA_BOSSES_THE_LAIRS_WORTH_IT_11_28_26.md. Gates: THE LAIRS ARE WORTH IT (new, 10/0, about 3 min), THE HARD PLACES (8/0).
 - tools/bohemia_bosses_lair_odds.js (new): the lairs as the map hands them on four cores, EYES' company (its --company-out), trial files

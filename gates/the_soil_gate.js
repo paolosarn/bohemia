@@ -1,0 +1,59 @@
+#!/usr/bin/env node
+/* BOHEMIA -- BOSSES gate, 11/29, the routine 'BOSSES: 19 and up, each a building' (rules 482, 493, 495, 497: 'bosses 19 and up toward
+   the 60, each found by a sign, each handing a verb, and each beaten boss opening his building at his place'). THE SOIL, the ladder's
+   20th and act two's first. Records: records/BOHEMIA_BOSSES_THE_SOIL_11_29_26.md.
+
+     D1  his rows: WORLD TWO's map row (his sign, act two) after THE MIDWIFE's; his boss row (his place, his verb SOW, his fairways, a
+         lair a named prize guards); YOUR FIELDS in his place's table, earned by SOW alone, its cost and give, ECONOMY's worth, the lot
+         catalogue's row; his pictures on disk (his clubhouse and his fairway before and after, the seed tray, SOW's icon)
+     W1  played for real on the demo upright (the nineteen before him found by their signs and felled the map's own way): found by his
+         sign, fought to LEAVE, his map changed ('FAIRWAYS ARE FIELDS' on his card), no page error
+     V1  his verb: at his place the phone's band is SOW, a tap on it puts FOOD in the wagon
+     R1  his ground: a stop on one of his fairways picks FOOD (once a day a field)
+     B1  his building: the home engine's own locks, read from the bosses beaten, open YOUR FIELDS (and it was shut before him: D1)
+   Planted fails for each. One phone, under ten minutes, in the foreground. */
+'use strict';
+const path = require('path'), fs = require('fs'), os = require('os'), cp = require('child_process');
+const ROOT = path.join(__dirname, '..');
+let pass = 0, fail = 0;
+const ok = (n, c, w) => { if (c) pass++; else fail++; console.log((c ? '  ok   ' : '  FAIL ') + n + (w != null ? '  [' + w + ']' : '')); };
+const J = f => JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8'));
+const MAP = J('records/target/bb/boss_map.json').bosses, ROWS = J('records/target/bb/boss_act_one.json').bosses;
+const HB = J('records/target/bb/home_base.json'), HW = J('records/target/bb/home_worth.json').earned.value, W = J('records/target/bb/weapons.json').rows;
+const LB = fs.readFileSync(path.join(ROOT, 'engine/bohemia_lotbuild.js'), 'utf8');
+console.log('\nTHE SOIL (the ladder\'s 20th, act two\'s first; rule 497)\n');
+
+const pics = ['clubhouse_before_0', 'clubhouse_after_0', 'fairway_before_0', 'fairway_after_0', 'seedtray_0'].map(k => 'slices/boss_places/' + k + '.png').concat(['slices/boss_places/hand_sow.png']);
+const D1 = (mapRows, rows, hb) => {
+  const mi = mapRows.findIndex(b => b.n === 'THE SOIL'), m = mapRows[mi], r = rows.filter(b => b.n === 'THE SOIL')[0], u = hb.unlocks && hb.unlocks.field;
+  const prize = r && W.filter(w => w.name === r.boss.weapon)[0];
+  return !!m && mi > 0 && mapRows[mi - 1].n === 'THE MIDWIFE' && m.sign && m.sign.says && !!r && r.verb && r.verb.id === 'sow' && r.fairways && r.lair
+    && !!prize && prize.named && prize.named.guarded_by === 'THE SOIL'
+    && !!u && !u.start && (u.by || []).length === 1 && u.by[0].kind === 'boss' && u.by[0].verb === 'sow' && !!hb.builds.field && !!HW.field && HW.field.from === 'THE SOIL'
+    && /id: 'field'/.test(LB) && pics.every(p => fs.existsSync(path.join(ROOT, p)));
+};
+ok('D1 his rows, YOUR FIELDS earned by SOW alone, and his pictures on disk', D1(MAP, ROWS, HB), pics.filter(p => !fs.existsSync(path.join(ROOT, p))).join(', ') || 'all there');
+const hbOpen = JSON.parse(JSON.stringify(HB)); hbOpen.unlocks.field = { start: true };
+ok('P1 planted: YOUR FIELDS open from the start turns D1 red', !D1(MAP, ROWS, hbOpen), 'start: true');
+
+const out = fs.mkdtempSync(path.join(os.tmpdir(), 'thesoil-'));
+cp.spawnSync('node', [path.join(ROOT, 'tools/bohemia_bosses_the_whole_ladder_11_26_26.js'), 'phone_portrait', out],
+  { env: Object.assign({}, process.env, { LADDER_ONLY: 'THE SOIL', LADDER_QUICK: 'read', LADDER_AFTER: '1', LADDER_THROTTLE: '1', LADDER_SPEED: '4' }), encoding: 'utf8', timeout: 540000 });
+let x = null; try { x = fs.readFileSync(path.join(out, 'ladder.jsonl'), 'utf8').trim().split('\n').map(l => JSON.parse(l)).filter(r => r.n === 'THE SOIL' && r.ok)[0]; } catch (e) {}
+const W1 = q => !!q && q.ok.S && q.ok.F && q.ok.M && q.ok.E && (Array.isArray(q.errs) ? q.errs.length === 0 : (q.errs | 0) === 0) && /FAIRWAYS ARE FIELDS|GREENS ARE FIELDS/.test(String(q.cardText || '') + ' ' + JSON.stringify(q.cardLines || []));
+ok('W1 played for real: found by his sign, fought to LEAVE, his map changed, his card says the fairways are fields', W1(x),
+  x ? JSON.stringify({ ok: x.ok, errs: x.errs, card: (x.cardLines || []).join(' | ') }) : 'not walked');
+ok('P2 planted: a walk with no map change turns W1 red', !W1(x && Object.assign({}, x, { ok: Object.assign({}, x.ok, { M: false }) })), 'M false');
+const A = x && x.after;
+const V1 = a => !!a && a.verbHere && a.verbHere.id === 'sow' && /button/.test(String(a.tapped)) && a.verbFood > 0;
+ok('V1 his verb: the phone\'s band is SOW at his place, a real tap on it puts FOOD in the wagon', V1(A), A ? JSON.stringify({ band: A.verbHere && A.verbHere.button, tapped: A.tapped, food: A.verbFood }) : 'not walked');
+ok('P3 planted: a tap that paid nothing turns V1 red', !V1(A && Object.assign({}, A, { verbFood: 0 })), 'food 0');
+const R1 = a => !!a && a.held && a.held.marks > 0 && a.stop && a.stop.food > 0;
+ok('R1 his ground: a stop on one of his fairways picks FOOD', R1(A), A ? JSON.stringify({ held: A.held, stop: A.stop && { food: A.stop.food } }) : 'not walked');
+ok('P4 planted: a fairway that gave nothing turns R1 red', !R1(A && Object.assign({}, A, { stop: { food: 0 } })), 'food 0');
+const B1 = a => !!a && a.locks && a.locks.field && a.locks.field.open && a.locks.field.by === 'boss';
+ok('B1 his building: the home engine opens YOUR FIELDS from the bosses beaten', B1(A), A && A.locks ? JSON.stringify(A.locks.field) : 'not walked');
+ok('P5 planted: FIELDS still shut turns B1 red', !B1(A && Object.assign({}, A, { locks: { field: { open: false } } })), 'shut');
+try { fs.rmSync(out, { recursive: true, force: true }); } catch (e) {}
+console.log('\nTHE SOIL: ' + pass + ' passed, ' + fail + ' failed');
+process.exit(fail ? 1 : 0);

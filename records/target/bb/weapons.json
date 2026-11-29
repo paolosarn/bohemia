@@ -11412,6 +11412,89 @@
    }
   },
   {
+   "id": "named_seven_iron",
+   "name": "The Seven Iron",
+   "class": "mace",
+   "hands": 1,
+   "damage_min": 25,
+   "damage_max": 35,
+   "armor_damage_pct": 65,
+   "armor_ignore_pct": 40,
+   "fatigue": -5,
+   "durability": 67,
+   "value": 180,
+   "range": 1,
+   "range_min": 1,
+   "range_max": 1,
+   "skills": [
+    {
+     "name": "Bash",
+     "ap": 4,
+     "fatigue": 13,
+     "hit_bonus": null,
+     "range": null,
+     "effect": "Target gets additional 10Fatigue, 40% Direct Damage (50% Direct Damage for Barbarian mace)",
+     "page": "Bash (13 fatigue)",
+     "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/0199_Bash (13 fatigue).txt",
+     "missing": [
+      "hit_bonus (no base chance-to-hit modifier stated on skill page)",
+      "range (skill page states no range; the weapon range applies)"
+     ]
+    },
+    {
+     "name": "Knock Out",
+     "ap": 4,
+     "fatigue": 25,
+     "hit_bonus": null,
+     "range": null,
+     "effect": "75% chance to stun target, does -50%Damage, target gets additional 10Fatigue, 40% Direct Damage (50% Direct Damage for Barbarian mace)",
+     "page": "Knock Out (25 fatigue)",
+     "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1131_Knock Out (25 fatigue).txt",
+     "missing": [
+      "hit_bonus (no base chance-to-hit modifier stated on skill page)",
+      "range (skill page states no range; the weapon range applies)"
+     ]
+    }
+   ],
+   "source": "records/BOHEMIA_ARMORY_TWELVE_GUNS_AND_BLADES_AND_NINE_ARMOURS_11_2_26.md | ARMORY 11/2: the mean of wooden_stick and bludgeon, fought with wooden_stick's skills | A: reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1224_Maces.txt | reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/2239_Wooden Stick.txt | B: reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1224_Maces.txt | reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/0260_Bludgeon.txt | ARMORY 3 named of golf_club: {\"damage\": 5, \"lighter_pct\": 30, \"durability_pct\": 40, \"value_x\": 3, \"why\": \"Battle Brothers' named weapon, durability always better and two more stats: the blow 5 harder at both ends (its 'Damage Regular') and a third lighter; three times the worth\"}",
+   "class_page_section": "One-Handed Maces",
+   "hands_basis": "Maces page heading \"One-Handed Maces\"",
+   "skills_basis": "weapon page Skills section",
+   "named": {
+    "guarded_by": "THE SOIL",
+    "story": "The last club out of the pro shop, its grip rewound with irrigation tape. He kept the greens with it, and the people off them.",
+    "finish": "chrome",
+    "improve": {
+     "damage": 5,
+     "lighter_pct": 30,
+     "durability_pct": 40,
+     "value_x": 3,
+     "why": "Battle Brothers' named weapon, durability always better and two more stats: the blow 5 harder at both ends (its 'Damage Regular') and a third lighter; three times the worth"
+    }
+   },
+   "armory": {
+    "name": "the seven iron",
+    "object": "the seven iron",
+    "line": "His iron. One hand, long and light. It rings a helmet.",
+    "tier": "named",
+    "kind": "named",
+    "role": "the Golf Club made his: Battle Brothers' named club (BOSSES 11/29, rule 493(c): his lair's prize)",
+    "between": [
+     "wooden_stick",
+     "bludgeon"
+    ],
+    "across": null,
+    "carried_by": [],
+    "draft": true,
+    "named": {
+     "guarded_by": "THE SOIL",
+     "story": "The last club out of the pro shop, its grip rewound with irrigation tape. He kept the greens with it, and the people off them.",
+     "finish": "chrome"
+    },
+    "named_of": "golf_club"
+   }
+  },
+  {
    "id": "champ_axe_1",
    "name": "The Tax Collector",
    "class": "axe",
@@ -13381,7 +13464,7 @@
   }
  ],
  "_armory": {
-  "count": 87,
+  "count": 88,
   "by": "tools/bohemia_armory.py from armory.json",
   "record": "records/BOHEMIA_ARMORY_TWELVE_GUNS_AND_BLADES_AND_NINE_ARMOURS_11_2_26.md"
  }

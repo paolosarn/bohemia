@@ -110,7 +110,7 @@
     if (!S.line) S.line = {};
     if (!S.ink) { S.ink = {}; INK_DIRTY = true; }
     if (!S.packs) S.packs = {};
-    if (!S.ward) S.ward = {}; if (!S.tanks) S.tanks = {}; if (!S.anvils) S.anvils = {}; if (!S.cradles) S.cradles = {};
+    if (!S.ward) S.ward = {}; if (!S.tanks) S.tanks = {}; if (!S.anvils) S.anvils = {}; if (!S.cradles) S.cradles = {}; if (!S.fairways) S.fairways = {};
     if (DATA) DATA.bosses.forEach(function (r) { if (r.verb && h.boss.fallen[r.n] && !S.verbs[r.verb.id]) grant(r, h.boss.fallen[r.n]); });   /* a save from before this file */
     groundCatchUp();   /* (8) his ground follows WORLD TWO's fallen flag */
     pipeCatchUp();     /* (9) his pipe too */
@@ -263,7 +263,7 @@
   /* (8) under it, what his ground did, in one plain line with its numbers (the streets open, his till) */
   function groundOnCard(r) {
     try {
-      var g = S && S.ground && S.ground[r.n]; if (!g || !g.said) g = S && S.pipe && S.pipe[r.n]; if (!g || !g.said) g = S && S.machines && S.machines[r.n]; if (!g || !g.said) g = S && S.dark && S.dark[r.n]; if (!g || !g.said) g = S && S.hole && S.hole[r.n]; if (!g || !g.said) g = S && S.riggers && S.riggers[r.n]; if (!g || !g.said) g = S && S.curfew && S.curfew[r.n]; if (!g || !g.said) g = S && S.mines && S.mines[r.n]; if (!g || !g.said) g = S && S.nails && S.nails[r.n]; if (!g || !g.said) g = S && S.wagon && S.wagon[r.n]; if (!g || !g.said) g = S && S.tooth && S.tooth[r.n]; if (!g || !g.said) g = S && S.lens && S.lens[r.n]; if (!g || !g.said) g = S && S.line && S.line[r.n]; if (!g || !g.said) g = S && S.ink && S.ink[r.n]; if (!g || !g.said) g = S && S.packs && S.packs[r.n]; if (!g || !g.said) g = S && S.ward && S.ward[r.n]; if (!g || !g.said) g = S && S.tanks && S.tanks[r.n]; if (!g || !g.said) g = S && S.anvils && S.anvils[r.n]; if (!g || !g.said) g = S && S.cradles && S.cradles[r.n]; if (!g || !g.said) return;   /* (8) his ground, (9) his pipe, (10) his machines or (11) his dark */
+      var g = S && S.ground && S.ground[r.n]; if (!g || !g.said) g = S && S.pipe && S.pipe[r.n]; if (!g || !g.said) g = S && S.machines && S.machines[r.n]; if (!g || !g.said) g = S && S.dark && S.dark[r.n]; if (!g || !g.said) g = S && S.hole && S.hole[r.n]; if (!g || !g.said) g = S && S.riggers && S.riggers[r.n]; if (!g || !g.said) g = S && S.curfew && S.curfew[r.n]; if (!g || !g.said) g = S && S.mines && S.mines[r.n]; if (!g || !g.said) g = S && S.nails && S.nails[r.n]; if (!g || !g.said) g = S && S.wagon && S.wagon[r.n]; if (!g || !g.said) g = S && S.tooth && S.tooth[r.n]; if (!g || !g.said) g = S && S.lens && S.lens[r.n]; if (!g || !g.said) g = S && S.line && S.line[r.n]; if (!g || !g.said) g = S && S.ink && S.ink[r.n]; if (!g || !g.said) g = S && S.packs && S.packs[r.n]; if (!g || !g.said) g = S && S.ward && S.ward[r.n]; if (!g || !g.said) g = S && S.tanks && S.tanks[r.n]; if (!g || !g.said) g = S && S.anvils && S.anvils[r.n]; if (!g || !g.said) g = S && S.cradles && S.cradles[r.n]; if (!g || !g.said) g = S && S.fairways && S.fairways[r.n]; if (!g || !g.said) return;   /* (8) his ground, (9) his pipe, (10) his machines or (11) his dark */
       var el = document.getElementById('roadcard'), at = el && (el.querySelector('.rchand') || el.querySelector('.rctext')); if (!at) return;
       var d = document.createElement('div'); d.className = 'rcground'; d.setAttribute('data-draft', 'true');
       d.style.cssText = 'margin-top:6px;padding:5px 8px;background:rgba(10,8,6,.45);box-shadow:inset 0 0 0 1px #3a2e20;font:400 11px BohemiaCasing,ui-monospace,monospace;letter-spacing:.8px;line-height:1.35;color:#e2b45a';
@@ -501,6 +501,11 @@
       var lm = S.verbs.smelt.last; if (lm != null && day() - lm < (V.cooldown_days || 1)) return { id: id, off: true, why: 'cooling' };
       return { id: id };
     }
+    if (id === 'sow') {   /* BOSSES 11/29: THE SOIL's seed, at your place or his clubhouse, once a day */
+      if (!hisPlace('sow', x, y) && !homeNear(x, y)) return null;
+      var lw = S.verbs.sow.last; if (lw != null && day() - lw < (V.cooldown_days || 1)) return { id: id, off: true, why: 'cooling' };
+      return { id: id };
+    }
     if (id === 'weld') {
       if (!hisPlace('weld', x, y) && !nearKind(x, y, V.scrap_districts || [])) return null;
       var ld = S.verbs.weld.last; if (ld != null && day() - ld < (V.cooldown_days || 1)) return { id: id, off: true, why: 'cooling' };
@@ -576,11 +581,12 @@
     if (id === 'treat') { got = treatAll(); S.verbs.treat.last = day(); }
     if (id === 'catch') { got = { food: supply('food', V.food | 0 || 2) }; S.verbs['catch'].last = day(); }
     if (id === 'smelt') { got = { tape: supply('tape', V.tape | 0 || 3) }; S.verbs.smelt.last = day(); }
+    if (id === 'sow') { got = { food: supply('food', V.food | 0 || 3) }; S.verbs.sow.last = day(); }
     if (id === 'deliver') { got = deliverAt(V, h[0], h[1]); S.verbs.deliver.last = day(); }
     if (id === 'pick') { got = { paid: V.pay_batteries | 0 }; try { if (got.paid > 0) BohemiaPurse.credit(purseGet(), 'electricity', got.paid, 'a locked door on ' + w, 'boss-verb:pick:' + h[0] + ',' + h[1], day()); } catch (e) { got.paid = 0; } }
     var nums = { where: w, name: (got && got.name) || '', NAME: String((got && got.name) || '').toUpperCase(), healed: (got && got.healed) | 0, men: (got && got.men) | 0, paid: (got && got.paid) | 0, blocks: (got && got.blocks) | 0, clout: (got && got.clout) | 0, food: (got && got.food) | 0, tape: (got && got.tape) | 0 };
     nums.wounds = nums.men + (nums.men === 1 ? ' wound' : ' wounds'); nums.WOUNDS = nums.wounds.toUpperCase();   /* '1 wound', never '1 wounds' */
-    var none = (id === 'cook' && !nums.healed) || (id === 'purify' && !nums.men) || (id === 'survey' && !nums.blocks) || ((id === 'climb' || id === 'pick') && !nums.paid) || (id === 'blow' && !nums.blocks) || ((id === 'weld' || id === 'press') && !(got && got.made)) || (id === 'fix' && !(got && got.name)) || (id === 'look' && !nums.blocks) || ((id === 'fade' || id === 'mark') && !nums.clout) || (id === 'track' && !nums.blocks) || (id === 'treat' && !nums.men) || (id === 'catch' && !nums.food) || (id === 'smelt' && !nums.tape) || (id === 'deliver' && !(got && got.births)), F = V.first || {};   /* nothing to heal: say so plainly, never '0 blood back' */
+    var none = (id === 'cook' && !nums.healed) || (id === 'purify' && !nums.men) || (id === 'survey' && !nums.blocks) || ((id === 'climb' || id === 'pick') && !nums.paid) || (id === 'blow' && !nums.blocks) || ((id === 'weld' || id === 'press') && !(got && got.made)) || (id === 'fix' && !(got && got.name)) || (id === 'look' && !nums.blocks) || ((id === 'fade' || id === 'mark') && !nums.clout) || (id === 'track' && !nums.blocks) || (id === 'treat' && !nums.men) || ((id === 'catch' || id === 'sow') && !nums.food) || (id === 'smelt' && !nums.tape) || (id === 'deliver' && !(got && got.births)), F = V.first || {};   /* nothing to heal: say so plainly, never '0 blood back' */
     var mk = { k: id, x: h[0], y: h[1], day: day(), first: first ? fill((none && F.plate_none) || F.plate, nums) : null, t: Date.now() };
     if (id === 'climb') { var tw = towerOf(h[0], h[1]); if (tw) { mk.tx = tw[0]; mk.ty = tw[1]; } }
     if (id === 'pick') { var dr = doorOf(h[0], h[1]); if (dr) { mk.tx = dr[0]; mk.ty = dr[1]; } }
@@ -2428,7 +2434,11 @@
        spend no tape (the same elapse, its mending rate held at nothing); his anvils chained under his scrap. WHEN HE FALLS each anvil
        is anybody's: a stop on its block mends the company's armour whole, once a day an anvil, no tape.
      Battle Brothers: a location's owners hold what is round it (its resources) until it is taken. */
-  var REACH = ['ward', 'tanks', 'anvils'], REACH_SALT = { ward: 0x3c6ef372, tanks: 0x5be0cd19, anvils: 0x1f83d9ab };
+  /* BOSSES 11/29: (29) HIS FAIRWAYS. THE SOIL, the ladder's 20th and act two's first (the golf courses, irrigation already in the ground).
+     WHILE HE STANDS his greens are fenced, his flag up and his sprinklers running on grass nobody eats; the first time a day the crew is
+     in his reach the number says whose ground. WHEN HE FALLS each fairway is a strip-field: a stop on its block picks 'give' FOOD, once
+     a day a field (the tanks' own way). His SOW and YOUR FIELDS at your place are his verb's (home_base.json unlocks, rule 497). */
+  var REACH = ['ward', 'tanks', 'anvils', 'fairways'], REACH_SALT = { ward: 0x3c6ef372, tanks: 0x5be0cd19, anvils: 0x1f83d9ab, fairways: 0x9b05688c };
   function reachRow(n, k) { var r = row(n); return r && r[k] ? r : null; }
   function reachDown(n, Q) { var h = hs(); return Q.fell != null || !!(h && h.boss.fallen[n]); }
   function reachR(G) { return Math.max(3, G.radius | 0 || 6); }
@@ -2482,12 +2492,12 @@
           }
           continue;
         }
-        if (down && (k === 'tanks' || k === 'anvils')) {   /* what he held is anybody's: a stop on its block, once a day each */
+        if (down && (k === 'tanks' || k === 'anvils' || k === 'fairways')) {   /* what he held is anybody's: a stop on its block, once a day each */
           Q.marks.forEach(function (m) {
             if (m.used === d || cheb(m.at[0], m.at[1], me[0], me[1]) > 0) return;
-            var got = k === 'tanks' ? supply('food', G.give | 0 || 1) : mendAll();
+            var got = (k === 'tanks' || k === 'fairways') ? supply('food', G.give | 0 || 1) : mendAll();
             m.used = d; dirty = true; if (!got) return;
-            RISES.push({ x: me[0], y: me[1], t0: performance.now(), txt: fill(G.rise_after || '+{n}', { n: got }), col: k === 'tanks' ? '#7fb2e0' : '#cfc6b0' }); tick();
+            RISES.push({ x: me[0], y: me[1], t0: performance.now(), txt: fill(G.rise_after || '+{n}', { n: got }), col: k === 'tanks' ? '#7fb2e0' : k === 'fairways' ? '#9fc46a' : '#cfc6b0' }); tick();
             LAST.reachUsed = { k: k, n: n, at: me.slice(), got: got, t: Date.now() }; root.__BOSS_REACH_USED = LAST.reachUsed;
           });
         }
@@ -3089,7 +3099,7 @@
     Q = S.lair[r.n] = { paid: 0, day: day(), draft: true };
     if (haul > 0) { try { BohemiaPurse.credit(purseGet(), 'electricity', haul, String(G.word || 'his hoard').toLowerCase(), 'boss-lair:' + r.n, day()); Q.paid = haul; }
       catch (e) { Q.paid = 0; Q.err = String(e && e.message || e); } }
-    Q.said = fill(G.card || '{WORD}: +{haul} BATTERIES', { WORD: G.word || 'HIS HOARD', haul: Q.paid });
+    Q.said = Q.paid > 0 ? fill(G.card || '{WORD}: +{haul} BATTERIES', { WORD: G.word || 'HIS HOARD', haul: Q.paid }) : (G.card_none || null);   /* never '+0 BATTERIES' */
     save(); LAST.lairFell = { n: r.n, paid: Q.paid, said: Q.said, at: Date.now() };
     return Q;
   }
@@ -3148,7 +3158,8 @@
     inkRadius: function (n) { sync(); var Q = S && S.ink && S.ink[n], r = inkRow(n); return Q && r ? inkRadius(Q, r.ink) : 0; }, inkDirty: function () { INK_DIRTY = true; },
     packs: function (n) { sync(); return S && S.packs ? (n ? (S.packs[n] || null) : S.packs) : null; }, packsTick: function () { sync(); return packsTick(); },   /* (23) */
     ward: function (n) { sync(); return S && S.ward ? (n ? (S.ward[n] || null) : S.ward) : null; }, tanks: function (n) { sync(); return S && S.tanks ? (n ? (S.tanks[n] || null) : S.tanks) : null; },
-    anvils: function (n) { sync(); return S && S.anvils ? (n ? (S.anvils[n] || null) : S.anvils) : null; }, reachTick: function () { sync(); return reachTick(); }, reachHolds: function () { sync(); return reachHolds(); },
+    anvils: function (n) { sync(); return S && S.anvils ? (n ? (S.anvils[n] || null) : S.anvils) : null; },
+    fairways: function (n) { sync(); return S && S.fairways ? (n ? (S.fairways[n] || null) : S.fairways) : null; },   /* (29) THE SOIL's */ reachTick: function () { sync(); return reachTick(); }, reachHolds: function () { sync(); return reachHolds(); },
     wrapElapse: function () { wrapElapse(); return !!(root.BohemiaCondition && root.BohemiaCondition.__bossReach); },   /* (24) (25) (26) */
     cradles: function (n) { sync(); return S && S.cradles ? (n ? (S.cradles[n] || null) : S.cradles) : null; }, actOne: function () { sync(); return S ? (S.actOne || null) : null; },
     lair: function (n) { sync(); return S && S.lair ? (n ? (S.lair[n] || null) : S.lair) : null; },

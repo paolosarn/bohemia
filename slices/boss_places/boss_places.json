@@ -1226,6 +1226,66 @@
     "cradles_after_1.png"
    ],
    "through_the_rig": true
+  },
+  "clubhouse_before": {
+   "w": 166,
+   "h": 164,
+   "bx": 83,
+   "by": 115,
+   "plate": 150,
+   "frames": [
+    "clubhouse_before_0.png",
+    "clubhouse_before_1.png"
+   ],
+   "through_the_rig": true
+  },
+  "clubhouse_after": {
+   "w": 166,
+   "h": 168,
+   "bx": 82,
+   "by": 120,
+   "plate": 150,
+   "frames": [
+    "clubhouse_after_0.png",
+    "clubhouse_after_1.png"
+   ],
+   "through_the_rig": true
+  },
+  "seedtray": {
+   "w": 62,
+   "h": 62,
+   "bx": 34,
+   "by": 43,
+   "plate": 46,
+   "frames": [
+    "seedtray_0.png",
+    "seedtray_1.png"
+   ],
+   "through_the_rig": true
+  },
+  "fairway_before": {
+   "w": 128,
+   "h": 116,
+   "bx": 64,
+   "by": 78,
+   "plate": 116,
+   "frames": [
+    "fairway_before_0.png",
+    "fairway_before_1.png"
+   ],
+   "through_the_rig": true
+  },
+  "fairway_after": {
+   "w": 128,
+   "h": 116,
+   "bx": 64,
+   "by": 78,
+   "plate": 116,
+   "frames": [
+    "fairway_after_0.png",
+    "fairway_after_1.png"
+   ],
+   "through_the_rig": true
   }
  }
 }

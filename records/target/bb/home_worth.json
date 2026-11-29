@@ -37,6 +37,22 @@
     "say": "Beat the man at the cistern and the pump is ours.",
     "why": "his own example sentence (497(c)); a pump lifts what a tank only catches, so it gives twice the tank"
    },
+   "field": {
+    "by": "boss",
+    "from": "THE SOIL",
+    "kin": "garden",
+    "gives": {
+     "food": 3
+    },
+    "worked": {
+     "food": 2
+    },
+    "cost": {
+     "tape": 3
+    },
+    "say": "Beat the man at the clubhouse and we plow our own rows.",
+    "why": "BOSSES 11/29 (rule 497(b), the ladder's 20th: 'farm the fairways: strip-fields on the dogleg ghosts, greens as seedbeds'): rows off his seed give three times the garden bed a day, worked twice its food; the price the pump's, a build of the same weight"
+   },
    "solar": {
     "by": "material",
     "needs": {

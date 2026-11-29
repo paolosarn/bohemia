@@ -34,7 +34,8 @@ THINGS = {'pot': 'cook', 'wrench': 'open', 'filter': 'purify',
           'mallet': 'press', 'forceps': 'fix', 'spyglass': 'look',   # BOSSES 11/14: THE PLATE's, THE TOOTH's, THE LENS's
           'razor': 'fade', 'needles': 'mark', 'dog': 'track',   # BOSSES 11/17: THE BARBER's, THE INK's, THE DOGS'
           'medbag': 'treat', 'tarp': 'catch', 'crucible': 'smelt',   # BOSSES 11/18: THE WARD's, THE CISTERN's, THE SMITH's
-          'midbag': 'deliver'}   # BOSSES 11/21: THE MIDWIFE's
+          'midbag': 'deliver',   # BOSSES 11/21: THE MIDWIFE's
+          'seedbag': 'sow'}   # BOSSES 11/29: THE SOIL's (act two's first)
 
 
 def ship_of(n):
@@ -234,6 +235,13 @@ def build(n, bpy, P, IC):
         P.rod(bpy, 'handle2', dark, (0.06, 0, 0.17), (0.02, 0, 0.24), 0.008, verts=8)
         P.rod(bpy, 'handle3', dark, (-0.02, 0, 0.24), (0.02, 0, 0.24), 0.008, verts=8)
         P.box(bpy, 'towel', towel, (0.10, 0.12, 0.05), (0.08, 0.0, 0.19), bevel=0.02)
+    elif n == 'seedbag':               # BOSSES 11/29: THE SOIL's seed, a burlap sack open at its mouth, seed showing, a hand trowel by it
+        burlap, dark, seed, steel, wood = M('burlap', 'clay_bone', 2), M('dark', 'rubber', 2), M('seed', 'clay_rust', 4), M('steel', 'tape_grey', 3), M('wood', 'clay_rust', 2)
+        IC.lathe(bpy, 'sack', burlap, [(0, 0.0), (0.10, 0.0), (0.12, 0.03), (0.125, 0.14), (0.11, 0.2), (0.115, 0.23), (0.09, 0.235), (0, 0.22)], n=20)
+        P.cyl(bpy, 'seed', seed, 0.09, 0.01, (0, 0, 0.225), verts=18)
+        P.cyl(bpy, 'tie', dark, 0.118, 0.012, (0, 0, 0.195), verts=20)
+        P.box(bpy, 'blade', steel, (0.05, 0.11, 0.008), (0.18, -0.06, 0.004), bevel=0.003)
+        P.rod(bpy, 'grip', wood, (0.18, 0.0, 0.008), (0.19, 0.09, 0.03), 0.012, verts=8)
     else:
         raise KeyError(n)
 

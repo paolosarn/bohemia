@@ -124,6 +124,10 @@ const say = (s) => console.log(s);
 
   const quick = async (n) => {   /* LADDER_ONLY: the ones before the part asked for fall the quick way (the map's own fell()), and say so */
     const w = await waitSign(n); let s = w.s;
+    /* LADDER_QUICK=read (BOSSES 11/29: the 20th sits behind nineteen quick falls, about eight minutes of walking to signs): the map's own
+       way somebody on the road tells him where the boss is (BohemiaHisMap.readSign, WORLD 14's 'found, his place out of the dark,
+       kept'), never a walk; only for the ones before the part asked for, never the boss walked */
+    if (process.env.LADDER_QUICK === 'read') { await fr.evaluate(() => { try { BohemiaHisMap.readSign(); } catch (e) {} }).catch(() => {}); await page.waitForTimeout(600); await clearCards(); s = await st(); }
     /* three tries to stand on his sign, the way the walked path does (MEASURED 11/27: THE CLIMB's flyer, one try, the crew stopped short
        twice in four runs and the whole part failed with nobody walked) */
     for (let k = 0; k < 3; k++) { s = await st(); if (!(s.boss.sign && s.boss.sign.n === n && !s.boss.found[n])) break; await go([s.boss.sign.x, s.boss.sign.y]); await settle(); await clearCards(n); }
@@ -240,6 +244,32 @@ const say = (s) => console.log(s);
     R.lair = await fr.evaluate((n) => { try { return BohemiaBosses.lair(n); } catch (e) { return null; } }, n).catch(() => null);
     R.cardLines = await fr.evaluate(() => [].slice.call(document.querySelectorAll('#roadcard .rcground')).map(x => x.textContent)).catch(() => null);
     R.frames = { fight: fightM, beat: beatM };
+    /* LADDER_AFTER=1 (BOSSES 11/29, rule 497): what his fall hands over, used for real on the map after it: his verb where the phone's
+       band lights it (a real tap on its button), a stop on one of what he held, and the building it opens at your place (the home
+       engine's own locks read from the bosses beaten) */
+    if (process.env.LADDER_AFTER === '1' && R.fallen) {
+      const wagon = () => fr.evaluate(() => { try { return JSON.parse(localStorage.getItem('bohemia.supplies.v1') || 'null'); } catch (e) { return null; } }).catch(() => null);
+      const A = {};
+      A.locks = await fr.evaluate(() => { try { const v = BohemiaBosses.state().verbs || {}; return BohemiaHome.locks({ verbs: v }); } catch (e) { return String(e); } }).catch(() => null);
+      A.verbHere = await fr.evaluate(() => { try { return BohemiaBosses.verbHere(); } catch (e) { return String(e); } }).catch(() => null);
+      const w0 = await wagon();
+      if (A.verbHere && A.verbHere.id && !A.verbHere.off) {
+        await page.waitForTimeout(1200);   /* the phone's band repaints on its own beat (bohemia_phone.js __THE_BOSS_VERB_ON_THE_PHONE__) */
+        const b = await page.$('button.vb'), vis = b && await b.isVisible().catch(() => false);
+        if (vis) { await tapEl(b); A.tapped = 'the phone\'s button'; } else { A.tapped = 'use() (the band was not up)'; await fr.evaluate((id) => { try { BohemiaBosses.use(id); } catch (e) {} }, A.verbHere.id); }
+        await page.waitForTimeout(1500);
+      }
+      const w1 = await wagon(); A.verbFood = w0 && w1 ? (w1.food | 0) - (w0.food | 0) : null; A.verbTape = w0 && w1 ? (w1.tape | 0) - (w0.tape | 0) : null;
+      A.used = await fr.evaluate(() => { try { return (BohemiaBosses.last().used || []).slice(-1)[0] || null; } catch (e) { return null; } }).catch(() => null);
+      const held = await fr.evaluate((n) => { try { const B = BohemiaBosses; const q = (B.fairways && B.fairways(n)) || (B.anvils && B.anvils(n)) || null; return q ? JSON.parse(JSON.stringify(q)) : null; } catch (e) { return null; } }, n).catch(() => null);
+      A.held = held ? { marks: (held.marks || []).length, fell: held.fell, said: held.said } : null;
+      if (held && held.marks && held.marks.length) {
+        const m = held.marks[0].at, f0 = await wagon(); await go(m); await settle(); await page.waitForTimeout(1500);
+        const f1 = await wagon(); A.stop = { at: m, food: f0 && f1 ? (f1.food | 0) - (f0.food | 0) : null,
+          used: await fr.evaluate(() => { try { return BohemiaBosses.last().reachUsed || window.__BOSS_REACH_USED || null; } catch (e) { return null; } }).catch(() => null) };
+      }
+      R.after = A;
+    }
     R.errs = errs.slice(R.errs0); delete R.errs0;
     R.minutes = +((Date.now() - t0) / 60000).toFixed(1); R.gameDay = s.day;
     R.ok = { S: R.found, F: row.meet ? /^met, never fought/.test(R.fight) : (R.board && /LEAVE tapped/.test(R.leave || '')), M: R.fallen && R.verb && !!R.afterCard && (row.meet || onTape >= 1), E: !!(hold && hold.on) };

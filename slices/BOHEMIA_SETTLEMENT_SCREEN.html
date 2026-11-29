@@ -2522,7 +2522,7 @@ window.__HOME_BARE_AT = function(){ var F = (VAR && VAR.folk) || [], W = (VAR &&
 var HF = { M: null, on: false, el: null, src: null, sx: null, cam: 1, t0: performance.now(), lastCut: performance.now(), cut: null, down: false, fit: null, slots: {}, unplaced: [], ppl: [], raf: 0, IM: {} };
 var HF_FPS = 6, HF_BASE = '../records/target/home_settlement/';
 var HF_GRADE = 'grayscale(.9) sepia(.35) hue-rotate(52deg) saturate(.8) contrast(1.15) brightness(.72)';   /* a person in the footage's own green, as the plate was baked */
-var HF_PIECE = { build: { garden: 'garden_bed', tank: 'water_tank', solar: 'solar_panel', roof: 'house_plain', wall: 'wall', shed: 'shed', pump: 'pump', stall: 'stall' },
+var HF_PIECE = { build: { garden: 'garden_bed', field: 'garden_bed', tank: 'water_tank', solar: 'solar_panel', roof: 'house_plain', wall: 'wall', shed: 'shed', pump: 'pump', stall: 'stall' },   /* field: BOSSES 11/29, THE SOIL's rows stand in the garden bed's piece until HOME BASE cuts their own */
                  place: { yard: 'yard', forge: 'forge', lookout: 'lookout', grinder: 'grinder' }, prize: { cook: 'kitchen', open: 'main', purify: 'purifier' } };
 try{ fetch(HF_BASE + 'manifest.json').then(function(r){ return r.json(); }).then(function(m){ HF.M = m; try{ homeFeedSync(); }catch(e){} }).catch(function(){}); }catch(e){}
 function hfImg(u){ var i = HF.IM[u]; if(!i){ i = HF.IM[u] = new Image(); i.src = u; } return i; }

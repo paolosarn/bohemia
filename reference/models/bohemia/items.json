@@ -718,7 +718,8 @@
    "say": "",
    "made": "COOK 10/25 (bohemia_cook_a_model_for_every_item_10_25_26.py)",
    "rows": [
-    "wooden_stick"
+    "wooden_stick",
+    "named_seven_iron"
    ],
    "sha1": "4aabfda9ec4545e744536501ffcd36bd0625c761",
    "hands": 1,

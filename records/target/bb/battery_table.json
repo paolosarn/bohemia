@@ -2748,7 +2748,8 @@
    "bosses[14].lair.haul": 980,
    "bosses[15].lair.haul": 1010,
    "bosses[16].lair.haul": 1040,
-   "bosses[17].lair.haul": 1070
+   "bosses[17].lair.haul": 1070,
+   "bosses[19].lair.haul": 1100
   },
   "records/target/bb/bohemia_enemies.json": {
    "numbers.champion.value.prize_batteries[0]": 6,

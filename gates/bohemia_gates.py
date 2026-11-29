@@ -8828,6 +8828,12 @@ GATES = [
      "lairs, Battle Brothers' legendary places as the model (a fixed fight far bigger than an ordinary one, a prize no shop sells): seven "
      "of his own a tier up with a champion, about eleven round him, a hoard growing up the ladder (D1); THE PLATE played for real stands 11 "
      "(F1) and his fall pays his hoard once and says it on his card (H1). Planted: no champion, his old four, an unpaid hoard. under 10 min", True),
+    ('THE SOIL', ['node', 'gates/the_soil_gate.js'],
+     "BOSSES gate, 11/29, the routine 'BOSSES: 19 and up, each a building' (rules 482, 493, 497): THE SOIL, the ladder's 20th and act two's "
+     "first: his rows, YOUR FIELDS earned by his SOW alone (home_base.json unlocks, ECONOMY's worth, the lot catalogue), his pictures (D1); "
+     "played for real on the demo upright, the nineteen before him found by their signs the map's own way: found, fought to LEAVE, his map "
+     "changed (W1); the phone's band is SOW at his place and a real tap puts FOOD in the wagon (V1); a stop on his fairway picks FOOD (R1); "
+     "the home engine opens YOUR FIELDS from the bosses beaten (B1). Planted fails. about 7 min", True),
     ('THE LAIRS ARE WORTH IT', ['node', 'gates/the_lairs_are_worth_it_gate.js'],
      "BOSSES gate, 11/28, rules 493(c)(d) (the routine 'BOSSES: the lairs worth it': EYES 2 measured five killers at 0 to 100 of 100 "
      "across the lairs): EYES' five killers at their best (level 14, the late kit, EYES' own tool) against the nine lairs as the map hands "
