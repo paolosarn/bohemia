@@ -1,0 +1,24 @@
+{
+ "about": "CHARACTER 5, 11/29 (gates/no_rainbow_on_a_person_gate.py, rule 159): every loud cloth a roll deals outside its wearer's gang colour, frozen; the number may only go down. First to go: the three grass coats on town people (town_23, town_28, woman_1; records/BOHEMIA_CHARACTER_FIVE_THE_WEAKEST_LOOK_ON_THE_MAP_MEASURED_11_28_26.md). The House champion's gold mantle is the House's own gold, which no gang look carries yet (a CH.LOOKS line for the House would own it); the rare road knight's denim is HIRES' hand-picked blue.",
+ "lines": [
+  "BOHEMIA_HIRES_THE_RARE_ROLL.json | rare_9 | coat DENIM JACKET",
+  "BOHEMIA_HIRES_THE_RARE_ROLL.json | rare_9 | legs BLUE JEANS",
+  "BOHEMIA_RUN2_THE_PEOPLE_ROLL.json | town_10 | top RED SHIRT",
+  "BOHEMIA_RUN2_THE_PEOPLE_ROLL.json | town_21 | top TEAL STRIPED TEE",
+  "BOHEMIA_RUN2_THE_PEOPLE_ROLL.json | town_23 | coat GRASS WRAP COAT",
+  "BOHEMIA_RUN2_THE_PEOPLE_ROLL.json | town_24 | top TEAL WORK SHIRT",
+  "BOHEMIA_RUN2_THE_PEOPLE_ROLL.json | town_26 | top COBALT SHIRT",
+  "BOHEMIA_RUN2_THE_PEOPLE_ROLL.json | town_28 | coat GRASS CAR COAT",
+  "BOHEMIA_RUN2_THE_PEOPLE_ROLL.json | town_33 | top SIGNAL RED SHIRT",
+  "BOHEMIA_RUN2_THE_PEOPLE_ROLL.json | town_35 | coat COBALT COCOON COAT",
+  "BOHEMIA_RUN2_THE_PEOPLE_ROLL.json | town_35 | top MOB PINSTRIPE SHIRT",
+  "BOHEMIA_RUN2_THE_PEOPLE_ROLL.json | town_39 | top GREEN FLANNEL",
+  "BOHEMIA_RUN2_THE_PEOPLE_ROLL.json | town_7 | top VESTMENT GOLD SHIRT",
+  "BOHEMIA_RUN2_THE_PEOPLE_ROLL.json | woman_0 | legs CUTOFF DENIM SHORTS",
+  "BOHEMIA_RUN2_THE_PEOPLE_ROLL.json | woman_1 | coat GRASS WRAP COAT",
+  "BOHEMIA_RUN2_THE_PEOPLE_ROLL.json | woman_1 | top VESTMENT GOLD SHIRT",
+  "BOHEMIA_RUN2_THE_PEOPLE_ROLL.json | woman_2 | top TEAL STRIPED TEE",
+  "BOHEMIA_THE_CHAMPIONS_ROLL.json | champion_house_0 | kit GOLD SHOULDER MANTLE",
+  "BOHEMIA_THE_NINE_ENEMIES_ROLL.json | watch_neighbor_5 | top GREEN FLANNEL"
+ ]
+}

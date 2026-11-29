@@ -8861,6 +8861,11 @@ GATES = [
      "them, 40 seeded fights a lair, the fight's own rules and brain both sides: every lair guards its prize (his own named weapon, "
      "ARMORY's, guarded by him; a hoard; a fixed day; said on his card) (G1); every lair won 20 to 92 in 100 (O1); the ladder climbs, the "
      "first three won 15 in 100 more than the last three (O2); every lair costs blood (O3); every boss stood (O4). Planted fails. about 3 min", True),
+    ('NO RAINBOW ON A PERSON', ['python3', 'gates/no_rainbow_on_a_person_gate.py'],
+     "CHARACTER gate, 11/29, rule 159 (Paolo 10/24: 'it's an economic apocalypse... there shouldn't be so much colour') and COLOUR IS "
+     "TERRITORY: no roll a person is built from deals a loud cloth outside its wearer's gang colour (the outfit step's own loud() and "
+     "gang_hue()); the 19 dealt before the rule are a frozen debt that may only shrink (gates/BOHEMIA_NO_RAINBOW_ON_A_PERSON_DEBT.json). "
+     "Planted: a town man in a grass coat. under 1 min", True),
     ('THE BOSS ARRIVES: THE LOCKSMITH', ['node', 'gates/the_boss_arrives_gate.js', 'THE LOCKSMITH'],
      "BOSSES gate, 11/27, rule 482 ('bosses 7 to 9 the same way as 4 to 6... and the strapped bosses carry the new guns where it fits them, ARMORY 3's data, damage unchanged'): THE BOSS ARRIVES for THE LOCKSMITH, THE CHARGE and THE MACHINIST, and THE MACHINIST fights with his own Pipe Shotgun (G1; planted: his gun dropped for his kind's own). under 10 min ONE BOSS A ROW (FIXES 6, 11/28, rule 495(a)): three bosses in one walk (a boot, the earlier ones fallen the quick way, three fights on AUTO) ran past the walk's own 560 s cap on a box 1.18x the baseline: 4 TO 6 was killed after THE BURN and read THE SURVEYOR and THE CLIMB red unplayed; each alone is 2 to 2.6 min and green (THE BURN S F M E, THE SURVEYOR, THE CLIMB). The same legs and planted fails, one boss a walk.", True),
     ('THE BOSS ARRIVES: THE CHARGE', ['node', 'gates/the_boss_arrives_gate.js', 'THE CHARGE'],

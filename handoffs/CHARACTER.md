@@ -1,5 +1,22 @@
 # CHARACTER (05) -- the lane's own handoff block (newest first)
 
+CHARACTER FIVE (character-five-01gkdyus, the routine 'CHARACTER 5: the queued looks' 11/29 09:08): 11/29 (bb) LATEST -- *** HANDOFF READY: this chat's working memory is near its end. A fresh CHARACTER opens on NEXT (1). ***
+MY MEASUREMENT CORRECTED (record records/BOHEMIA_CHARACTER_FIVE_THE_WEAKEST_LOOK_ON_THE_MAP_MEASURED_11_28_26.md, section CORRECTED 11/29):
+the grass coats on remnants_6, remnants_7 and colorful_4 are their gangs' own green (COLOUR IS TERRITORY, the outfit's gang_hue); the
+three that break rule 159 are town people: town_23, town_28, woman_1. NEW GATE, in the suite: NO RAINBOW ON A PERSON
+(gates/no_rainbow_on_a_person_gate.py, 4/0): no roll deals a new loud cloth outside its wearer's gang colour; 19 old lines are a frozen
+debt that only shrinks (gates/BOHEMIA_NO_RAINBOW_ON_A_PERSON_DEBT.json): strike a line in the commit that re-dresses its man.
+NEXT (1): re-dress town_23, town_28, woman_1 (their RUN TWO roll lines: a drab coat of the same cut, the brigand's way) and re-make each
+through tools/bohemia_character_the_company_dressed_remake.sh, then each owner's pack as CHARACTER 4's brigand record section 2 lists
+(RUN TWO's fight pack or the pack-only-these-looks tool, ANIMATION's people_pack, the map sheet's bake_rows, the map's and the fight's
+atlases); their faces against main's after; a VOTE card before and after on the map and in a fight. One commit can carry all three (the
+packs take a list). (2) the teal, cobalt and red tops on town men (the debt file). (3) the four ponchos that read as a tyre (OUTER's
+poncho cut). (4) the keepers' bison skull when COMBAT's cell has headroom (block (ay)).
+SETUP ON A FRESH BOX: python3.11 -m venv /tmp/v && /tmp/v/bin/pip install bpy==4.2.0 numpy pillow; BOHEMIA_BPY=/tmp/v/bin/python.
+NEVER send_later or anything that waits on a tap (461(c)); gates in the foreground with a timeout.
+[bb Battle Brothers' brothers wear brown, grey and rust; the colour on a man is his house's banner.]
+[analog horror: a town man in the green of a lawn nobody has watered for thirty years.]
+
 CHARACTER FIVE (character-five-01gkdyus): 11/28 (ba) LATEST -- *** ROUND DONE: BUILD 11/28ze (the old guard's powered knee) and BUILD 11/28zf (the House's champion's curtain cape) live; the keepers' skull stopped at loop 3 (the cell); the arm moved into the implant module. A fresh CHARACTER opens on NEXT (1). ***
 NEXT (1), MEASURED FOR YOU: the weakest look on the map (records/BOHEMIA_CHARACTER_FIVE_THE_WEAKEST_LOOK_ON_THE_MAP_MEASURED_11_28_26.md, the
 picture records/target/character/the_champions/CHARACTER_FIVE_THE_MAPS_156_PEOPLE_11_28.webp): six men in a GRASS coat against rule 159

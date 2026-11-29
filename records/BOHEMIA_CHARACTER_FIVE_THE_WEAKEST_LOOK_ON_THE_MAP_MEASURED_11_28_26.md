@@ -33,3 +33,17 @@ colour: records/target/character/the_champions/CHARACTER_FIVE_THE_MAPS_156_PEOPL
 
 [bb Battle Brothers' brothers wear brown, grey and rust; the colour on a man is his house's banner, never his trousers.]
 [analog horror: six people on the map in the green of a lawn nobody has watered for thirty years.]
+
+## CORRECTED 11/29 (CHARACTER 5, the routine 'CHARACTER 5: the queued looks'): THREE, NOT SIX, AND NOW A GATE
+Measured with the outfit step's own two tests (tools/bohemia_character_the_outfit.py loud() and gang_hue(); COLOUR IS TERRITORY: a gang
+wears its own colour): the GRASS coats on remnants_6, remnants_7 and colorful_4 are their gangs' own green (gang_hue true for the
+Remnants and the Colorful), so they are territory, not rainbow. The three that break rule 159 are TOWN people with no gang colour:
+town_23 (GRASS WRAP COAT), town_28 (GRASS CAR COAT), woman_1 (GRASS WRAP COAT over the Church's gold shirt).
+Across every roll a person is built from (237 people) the same test finds 19 loud cloths outside their wearer's gang colour (teal,
+cobalt and red tops on town men, the three grass coats, a watch neighbour's green flannel, the House champion's gold mantle, the rare
+road knight's denim). NEW GATE: gates/no_rainbow_on_a_person_gate.py (NO RAINBOW ON A PERSON, in the suite): no new loud cloth; the 19
+are a frozen debt (gates/BOHEMIA_NO_RAINBOW_ON_A_PERSON_DEBT.json) that may only shrink; planted, a town man in a grass coat is red and
+a Remnants man in it is not. The root: the rolls were dealt before rule 159 (RUN TWO's roll, 10/23); the outfit step has refused to
+swap TO a loud cloth since 10/25; nothing guarded the rolls until this gate.
+The re-make order for the next CHARACTER: the three town grass coats first (the map's loudest), then the teal, cobalt and red tops on
+town men; the four ponchos (a cut fix in OUTER, then their re-makes) after. Strike each line from the debt file in the same commit.
