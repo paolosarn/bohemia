@@ -2,7 +2,7 @@
 // JOBS TWO 11/28 -- THE ROAD AND THE LINE, the pictures for their two VOTE cards (rule 494(c)(d)(e)). The demo on a phone held upright
 // (390 x 844), a new crew, the valley K7QM9X, the clock on the day the town's own people's turn is the job's (the Trades' third board window,
 // day 7; the Volunteers' first, day 1): for each kind its town's board opened with a finger on BOARD and its person tapped, so the card says where the job goes.
-// node tools/bohemia_jobs_the_road_and_the_line_picture.js --dir shots --out-road records/target/JOBS_TWO_THE_ROAD.jpg --out-line records/target/JOBS_TWO_THE_LINE.jpg
+// node tools/bohemia_jobs_the_road_and_the_line_picture.js [--set walk --out-a a.jpg --out-b b.jpg] --dir shots --out-road records/target/JOBS_TWO_THE_ROAD.jpg --out-line records/target/JOBS_TWO_THE_LINE.jpg
 'use strict';
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..');
@@ -10,8 +10,14 @@ const drive = require(path.join(ROOT, 'tools/bohemia_drive_the_demo.js'));
 const { chromium } = require('playwright');
 const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
 const DIR = path.resolve(arg('--dir', 'records/target/jobs_11_28')); fs.mkdirSync(DIR, { recursive: true });
-const JOBS = [{ kind: 'THE ROAD', town: 'Trades', id: 'jb-road-scrap', day: 7, out: arg('--out-road', 'records/target/JOBS_TWO_THE_ROAD.jpg') },
+const SETS = {
+  road: null,
+  /* --set walk: JOBS 2 11/29, a person walked somewhere safe and a camp burned (the coordinator's list) */
+  walk: [{ kind: 'WALK HER SAFE', town: 'Church', id: 'jb-envoy-nurse', day: 4, out: arg('--out-a', 'records/target/JOBS_TWO_WALK_HER_SAFE.jpg') },
+    { kind: 'BURN IT', town: 'Homeless', id: 'jb-burn-still', day: 1, out: arg('--out-b', 'records/target/JOBS_TWO_BURN_IT.jpg') }] };
+const JOBS0 = [{ kind: 'THE ROAD', town: 'Trades', id: 'jb-road-scrap', day: 7, out: arg('--out-road', 'records/target/JOBS_TWO_THE_ROAD.jpg') },
   { kind: 'THE LINE', town: 'Volunteers', id: 'jb-line-volunteers', day: 1, out: arg('--out-line', 'records/target/JOBS_TWO_THE_LINE.jpg') }];
+const JOBS = SETS[arg('--set', 'road')] || JOBS0;
 (async () => {
   const d = await drive.open({ profile: 'phone_portrait', alpha: false, fog: false, keepCards: true, engage: true,
     arm: "try { var s = JSON.parse(localStorage.getItem('bohemia.start') || '{}'); s.origin = 'newcrew'; localStorage.setItem('bohemia.start', JSON.stringify(s)); localStorage.setItem('bohemia.world.next.v1', 'K7QM9X'); } catch (e) {}" });

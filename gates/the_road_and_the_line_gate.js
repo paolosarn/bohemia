@@ -17,6 +17,10 @@
          take turns asking first, rule 425), but the two three-skull jobs at a fortress, which wait for a name (rule 453)
      R3  THE ROAD START TO END on the demo: taken at the board, each toll a fight on the road, back to the client, paid
      R4  THE LINE START TO END on the demo: taken at the board, each gate an hour on the clock, back to the client, paid
+     R6  A PERSON WALKED SOMEWHERE SAFE, A CAMP BURNED (JOBS 2 11/29, the coordinator's list): three people each for ESCORT (envoy) and
+         BURN (each burn its own place, the row's legs), at their own towns, a face each; on the demo every envoy goes to another town and
+         every burn to its own named place
+     R7  BOTH START TO END on the demo: the nurse walked to the next town and paid there; the still burned (a fight at it), back, paid
      R5  THE COYOTES READ OVER THE DAY'S FLOOR for a new crew of three on day 1 (the reader's own read), and nothing threw
    node gates/the_road_and_the_line_gate.js        ROAD_FILES=1 the files only (R1)
    ========================================================================== */
@@ -28,7 +32,8 @@ const ok = (n, c, w) => { if (c) pass++; else fail++; console.log((c ? '  ok   '
 const done = () => { console.log('\nTHE ROAD AND THE LINE: ' + pass + ' passed, ' + fail + ' failed'); process.exit(fail ? 1 : 0); };
 const K = JSON.parse(fs.readFileSync(path.join(ROOT, 'records/target/BOHEMIA_JOB_KINDS.json'), 'utf8'));
 const ROAD = ['jb-road-scrap', 'jb-road-clinic', 'jb-road-freeway'], LINE = ['jb-line-volunteers', 'jb-line-church', 'jb-line-network'];
-const BIG = ['jb-road-freeway', 'jb-line-network'];   /* three skulls at a fortress: they wait for a name, 1,050 FOLLOWERS (rule 453, job_clout.json) */
+const BIG = ['jb-road-freeway', 'jb-line-network'];
+const ENVOY = ['jk-envoy-clerk', 'jb-envoy-nurse', 'jb-envoy-ledger', 'jb-envoy-truce'], BURN = ['jk-burn-tires', 'jb-burn-still', 'jb-burn-fuel'];   /* three skulls at a fortress: they wait for a name, 1,050 FOLLOWERS (rule 453, job_clout.json) */
 { const kr = K.kinds['road-crews'], kl = K.kinds['the-line'], rows = K.board_people.rows, row = id => rows.find(r => r.id === id) || {};
   const shape = (k, want) => !!k && Array.isArray(k.legs) && k.legs.map(L => L.go).join(',') === want;
   const people = ids => ids.every((id, i) => { const r = row(id); return (K.offers[id] || {}).kind && (r.skulls === i + 1) && r.towns && r.towns.length === 1 && r.client && r.client.look && /\{pay\}/.test(r.says || '') && r.draft; });
@@ -128,6 +133,25 @@ const drive = require(path.join(ROOT, 'tools/bohemia_drive_the_demo.js'));
         try { BohemiaJobDanger.read(o, pl.name); } catch (e) {}   /* asked as the card asks it (a board's ask plans in the gaps, behind every other job) */
         const Q = BohemiaJobDanger.peek(o, pl.name), f = Q && Q.state === 'read' ? BohemiaJobDanger.fits(o, pl.name, 1, [], 2) : null; return { f, state: Q && Q.state, clean: Q && Q.clean, floor: 0.5, place: pl.name }; });
       if (q && q.state === 'read') break; await d.page.waitForTimeout(3000); }
+    /* R6 the envoys and the burns, planned at their own towns */
+    const r6 = await fr.evaluate((ids) => { const all = BohemiaBoardShelf.shelf().offers, bs = ctBases(), out = [];
+      ids.forEach(id => { const o = all.find(x => x.id === id); if (!o) { out.push({ id, missing: true }); return; } const from = (o.towns && o.towns[0]) || 'Church', b = bs[from];
+        const j = BohemiaJobKinds.plan(o, { name: from, x: b.x, y: b.y }), L = (j && j.legs) || [];
+        out.push({ id, from, plays: j && j.plays, legs: L.map(x => x.go + ':' + (x.townName || x.name || '')), first: L[0] ? (L[0].townName || L[0].name) : null, town: !!(L[0] && L[0].town) }); });
+      return out; }, ENVOY.concat(BURN));
+    const D6 = { envoy: r6.filter(x => ENVOY.indexOf(x.id) >= 0), burn: r6.filter(x => BURN.indexOf(x.id) >= 0) }, rowsK = K.board_people.rows;
+    const faces = ENVOY.concat(BURN).filter(id => /^jb-/.test(id)).every(id => { const r = rowsK.find(x => x.id === id); return r && r.towns && r.client && r.client.look && /\{pay\}/.test(r.says); });
+    ok('R6 a person walked somewhere safe, a camp burned: ' + D6.envoy.length + ' envoys (' + D6.envoy.map(x => x.from + ' to ' + x.first).join(', ') + '), ' + D6.burn.length + ' burns (' + D6.burn.map(x => x.from + ': ' + x.first).join(', ') + ')',
+      faces && D6.envoy.length === 4 && D6.envoy.every(x => x.plays === 'envoy' && x.town && x.first && x.first !== x.from) && D6.burn.length === 3 && D6.burn.every(x => x.plays === 'burn' && !x.town && x.first)
+        && new Set(D6.burn.map(x => x.first)).size === 3, JSON.stringify(r6));
+    /* R7 both start to end */
+    const e0 = await bats(); const tE = await toTown('Church'), titleE = tE ? await take('jb-envoy-nurse') : null; await leave();
+    const jE = await job('jb-envoy-nurse'), pe = jE ? await play('jb-envoy-nurse') : null, paidE = (await fr.evaluate(() => window.__JOB_PAID || [])).filter(p => p.id === 'jb-envoy-nurse')[0];
+    const f0 = await bats(); const tB = await toTown('Homeless'), titleB = tB ? await take('jb-burn-still') : null; await leave();
+    const jB = await job('jb-burn-still'), pb = jB ? await play('jb-burn-still') : null, paidB = (await fr.evaluate(() => window.__JOB_PAID || [])).filter(p => p.id === 'jb-burn-still')[0], f1 = await bats();
+    ok('R7 both start to end: "' + titleE + '": ' + (pe ? pe.legs.join(' | ') : 'not played') + ', paid ' + (paidE ? paidE.paid : 'nothing') + '; "' + titleB + '": ' + (pb ? pb.legs.join(' | ') + ', ' + pb.fights + ' fight' : 'not played') + ', paid ' + (paidB ? paidB.paid : 'nothing') + ' (batteries ' + e0 + ' -> ' + f0 + ' -> ' + f1 + ')',
+      !!jE && jE.plays === 'envoy' && jE.from === 'Church' && !!paidE && paidE.paid > 0 && !(await job('jb-envoy-nurse')) && !!jB && jB.plays === 'burn' && jB.from === 'Homeless' && !!pb && pb.fights >= 1 && !!paidB && paidB.paid > 0 && !(await job('jb-burn-still')),
+      JSON.stringify({ pe, pb }));
     ok('R5 the coyotes read over the day\'s floor for a new crew of three on day 1 (' + (q ? q.place + ': ' + q.state + ', clean ' + q.clean + ', fits ' + q.f : '?') + '); nothing threw',
       !!q && q.state === 'read' && +q.clean >= q.floor && q.f !== false && !errs.length, errs.slice(0, 2).join(' | '));
   } catch (e) { ok('the drive ran [' + String(e && e.message || e).slice(0, 200) + ']', false); }

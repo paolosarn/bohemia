@@ -239,6 +239,26 @@
       "fights": 1,
       "why": "killing work: 2.6 h x 2.75 + 1 fight x 26 x 1"
     },
+    "jb-burn-fuel": {
+      "pay": 120,
+      "before": 120,
+      "violent": true,
+      "kind": "burn",
+      "skulls": 3,
+      "hours": 2.6,
+      "fights": 1,
+      "why": "killing work: 2.6 h x 2.75 + 1 fight x 26 x 3, the floor 120"
+    },
+    "jb-burn-still": {
+      "pay": 40,
+      "before": 40,
+      "violent": true,
+      "kind": "burn",
+      "skulls": 1,
+      "hours": 2.6,
+      "fights": 1,
+      "why": "killing work: 2.6 h x 2.75 + 1 fight x 26 x 1, the floor 40"
+    },
     "jb-caravan-beans": {
       "pay": 40,
       "before": 40,
@@ -388,6 +408,36 @@
       "hours": 2.3,
       "fights": 1,
       "why": "killing work: 2.3 h x 2.75 + 1 fight x 26 x 1"
+    },
+    "jb-envoy-ledger": {
+      "pay": 27,
+      "before": 80,
+      "violent": false,
+      "kind": "envoy",
+      "skulls": 2,
+      "hours": 2.6,
+      "fights": 0.4,
+      "why": "no killing: 2.6 h x 2.06 + 0.4 fights (the chance) x 26 x 2"
+    },
+    "jb-envoy-nurse": {
+      "pay": 16,
+      "before": 40,
+      "violent": false,
+      "kind": "envoy",
+      "skulls": 1,
+      "hours": 2.6,
+      "fights": 0.4,
+      "why": "no killing: 2.6 h x 2.06 + 0.4 fights (the chance) x 26 x 1"
+    },
+    "jb-envoy-truce": {
+      "pay": 37,
+      "before": 120,
+      "violent": false,
+      "kind": "envoy",
+      "skulls": 3,
+      "hours": 2.6,
+      "fights": 0.4,
+      "why": "no killing: 2.6 h x 2.06 + 0.4 fights (the chance) x 26 x 3"
     },
     "jb-escort-clinic": {
       "pay": 168,

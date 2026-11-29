@@ -1,6 +1,20 @@
 # JOBS (one file per lane, written only by JOBS; newest block on top)
 
-JOBS TWO (session_01GKDyuunbmA8XDuHfDsuDVe): 11/28 LATEST -- BUILD 11/28t - THE ROAD AND THE LINE, BUILT, NOT YET SEEN (rule 494(c)(d)(e);
+JOBS TWO (session_01GKDyuunbmA8XDuHfDsuDVe): 11/29 LATEST -- BUILD 11/29c - WALK HER SAFE, BURN IT, BUILT, NOT YET SEEN (rule 494; ask row
+776). VOTE jobs2-walk-her-safe-11-29 and jobs2-burn-it-11-29 (STAND-INS: each card on its town's board). Record
+records/BOHEMIA_JOBS_TWO_WALK_HER_SAFE_AND_BURN_IT_11_29_26.md.
+- Measured: of the coordinator's four, ESCORT (envoy) and BURN were one job each; WATCH (3) and GET (11) had enough. Built: three escorts
+  (jb-envoy-nurse, -ledger, -truce; each its own walk-in words in the row's legs) and two burns (jb-burn-still, -fuel; each its own place
+  in the row's legs). The envoy kind's act 'WALK HIM TO' -> 'WALK HIM IN' (the take line read 'walk him to at'); its twist label names
+  'the one you walk'.
+- GATES: THE ROAD AND THE LINE 7/0 (R6 planned at home, R7 the nurse and the still start to end on the demo), THE KINDS HE MEETS 4/0
+  files, THE NEW KINDS 6/0, VOTE TAB 66/0, DEMO BUILD 25/0, DEMO IS CURRENT 16/0, pay --check.
+- NEXT: (1) 493(c) the company's next goal on the phone, a face says it (Battle Brothers' ambitions: bb_all/0053 Ambitions and GROK_123;
+  renown.json gains.ambition 100; reuse HOME BASE 6's 'your best man tells you the next step', one voice). (2) 497(b) the job ways in:
+  told to HOME BASE 6 in the record (the line fits the lookout, a delivery the stall); theirs to add with the best man's line. (3) GAP 3
+  draw him out, GAP 4 the dirty work. (4) THE JOBS' PART roster read. (5) paid-to-match.
+
+JOBS TWO (session_01GKDyuunbmA8XDuHfDsuDVe): 11/28 -- BUILD 11/28t - THE ROAD AND THE LINE, BUILT, NOT YET SEEN (rule 494(c)(d)(e);
 ask row 776). VOTE jobs2-the-road-11-28 and jobs2-the-line-11-28 (STAND-INS: each kind's card on its town's board). Record
 records/BOHEMIA_JOBS_TWO_THE_ROAD_AND_THE_LINE_11_28_26.md. Content 00c10bd30.
 - Two kinds told as legs (BOHEMIA_JOB_KINDS.json): road-crews (road, road, client: two toll crews on the paved road) and the-line (town
