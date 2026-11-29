@@ -1,0 +1,970 @@
+{
+ "_readme": "HIS PLACE, HEARD THROUGH ITS ONE CAMERA (SOUNDS THREE, 11/28/26; VAMILY rule 496, ask row 720).",
+ "made": "11/28/26",
+ "lane": "SOUNDS THREE",
+ "rule": [
+  496,
+  720
+ ],
+ "draft": true,
+ "mic": {
+  "band_hz": [
+   300,
+   5000
+  ],
+  "order": 4,
+  "tape_band_hz": [
+   250,
+   6000
+  ],
+  "tape_depth": 0.6,
+  "agc": {
+   "threshold_db": -26,
+   "ratio": 3.0,
+   "attack_ms": 4,
+   "release_ms": 260
+  },
+  "mono": true
+ },
+ "bpm": 120.0,
+ "loop_seconds": 25.0,
+ "loop_step_seconds": 24.0,
+ "kbps": 48,
+ "thing_rms_db": -27.0,
+ "beds": {
+  "cam_day": {
+   "file": "slices/vote/his_place_heard/cam_day.mp3",
+   "bytes": 150535,
+   "md5": "121f5101d63b728b2a18dab4d9fe5ba6",
+   "peak_db": -13.94,
+   "rms_db": -25.56,
+   "seconds": 25.0,
+   "title": "THE CAMERA, BY DAY",
+   "what": "the desert wind across his lot and one dog a long way off, through the camera's mic; the lamp is off, so no ballast",
+   "rms_asked_db": -25.11,
+   "ballast_ticks_s": [],
+   "layers": [
+    {
+     "stem": "5-179496-A-16",
+     "mode": "loop",
+     "db": 0.0
+    },
+    {
+     "stem": "2-117271-A-0",
+     "mode": "once",
+     "db": -22.0
+    }
+   ]
+  },
+  "cam_night": {
+   "file": "slices/vote/his_place_heard/cam_night.mp3",
+   "bytes": 150535,
+   "md5": "2171abe5a934b3cf3412e1e38319d395",
+   "peak_db": -11.78,
+   "rms_db": -24.67,
+   "seconds": 25.0,
+   "title": "THE CAMERA, BY NIGHT",
+   "what": "feed b's own night: a thin wind, one far cricket (at the town bed's own -18, his 10/17 note: not a chorus) and the lamp's ballast ticking twice a bar on the beat, the siren gone to the far pool",
+   "rms_asked_db": -24.24,
+   "ballast_ticks_s": [
+    0.6667,
+    1.5,
+    2.6667,
+    3.5,
+    4.6667,
+    5.5,
+    6.6667,
+    7.5,
+    8.6667,
+    9.5,
+    10.6667,
+    11.5,
+    12.6667,
+    13.5,
+    14.6667,
+    15.5,
+    16.6667,
+    17.5,
+    18.6667,
+    19.5,
+    20.6667,
+    21.5,
+    22.6667,
+    23.5,
+    24.6667
+   ],
+   "layers": [
+    {
+     "stem": "3-117504-A-16",
+     "mode": "loop",
+     "db": 0.0
+    },
+    {
+     "stem": "4-202749-A-13",
+     "mode": "loop",
+     "db": -18.0
+    },
+    {
+     "stem": "2-152895-A-31",
+     "mode": "ballast",
+     "db": -8.0,
+     "keys": [
+      4,
+      9
+     ]
+    }
+   ]
+  }
+ },
+ "things": {
+  "garden": {
+   "file": "slices/vote/his_place_heard/garden.mp3",
+   "bytes": 22640,
+   "md5": "258a2dc4242e92c5ce9b189fa851e09f",
+   "peak_db": -7.9,
+   "rms_db": -27.38,
+   "seconds": 3.7,
+   "title": "THE GARDEN: SOMEONE WATERS THE BEDS",
+   "what": "real steps on gravel, then real water poured out of a can onto the beds",
+   "room": null,
+   "wet": 0.0,
+   "layers": [
+    {
+     "stem": "4-117627-A-25",
+     "win": [
+      0.0,
+      1.4
+     ],
+     "speed": 1.0,
+     "db": -6,
+     "at": 0.0
+    },
+    {
+     "stem": "5-207781-A-17",
+     "win": [
+      0.2,
+      2.6
+     ],
+     "speed": 1.0,
+     "db": 0.0,
+     "at": 1.0
+    }
+   ]
+  },
+  "tank": {
+   "file": "slices/vote/his_place_heard/tank.mp3",
+   "bytes": 35335,
+   "md5": "0c4ec6e3e6beb1cc1d61ef288a5688bb",
+   "peak_db": -3.48,
+   "rms_db": -25.94,
+   "seconds": 5.821,
+   "title": "THE TANK: A DRIP INSIDE IT",
+   "what": "real water drops, a little slower, ringing inside the steel of the tank",
+   "room": "small",
+   "wet": 0.5,
+   "layers": [
+    {
+     "stem": "3-164594-A-15",
+     "win": [
+      0.0,
+      2.3
+     ],
+     "speed": 0.85,
+     "db": 0.0,
+     "at": 0.0
+    },
+    {
+     "stem": "3-164593-A-15",
+     "win": [
+      0.0,
+      2.85
+     ],
+     "speed": 0.8,
+     "db": -4,
+     "at": 1.6
+    }
+   ]
+  },
+  "solar": {
+   "file": "slices/vote/his_place_heard/solar.mp3",
+   "bytes": 17154,
+   "md5": "141943fe0cd75ab3f2002698f0eadda3",
+   "peak_db": -3.11,
+   "rms_db": -27.62,
+   "seconds": 2.789,
+   "title": "THE PANELS: THEY TICK IN THE HEAT",
+   "what": "a real clock's tick cut into single ticks: the metal frames ticking as the sun warms them and leaves them",
+   "room": null,
+   "wet": 0.0,
+   "layers": [
+    {
+     "stem": "1-62849-A-38",
+     "win": [
+      0.03,
+      0.2
+     ],
+     "speed": 1.0,
+     "db": 0.0,
+     "at": 0.0
+    },
+    {
+     "stem": "1-62849-A-38",
+     "win": [
+      0.24,
+      0.42
+     ],
+     "speed": 1.0,
+     "db": -3,
+     "at": 0.9
+    },
+    {
+     "stem": "1-62849-A-38",
+     "win": [
+      0.03,
+      0.2
+     ],
+     "speed": 0.9,
+     "db": -5,
+     "at": 2.3
+    }
+   ]
+  },
+  "roof": {
+   "file": "slices/vote/his_place_heard/roof.mp3",
+   "bytes": 16684,
+   "md5": "afac8a47a4f34cd4cd2d4ef26136b2d5",
+   "peak_db": -9.45,
+   "rms_db": -27.36,
+   "seconds": 2.709,
+   "title": "THE HOUSE: ITS DOOR",
+   "what": "a real wooden door creaking on its hinge, somebody going in",
+   "room": "small",
+   "wet": 0.2,
+   "layers": [
+    {
+     "stem": "3-94355-A-33",
+     "win": [
+      0.15,
+      2.2
+     ],
+     "speed": 1.0,
+     "db": 0.0,
+     "at": 0.0
+    }
+   ]
+  },
+  "wall": {
+   "file": "slices/vote/his_place_heard/wall.mp3",
+   "bytes": 20289,
+   "md5": "8fb85ca6e1726cecb87cfbf8b9cf1b4c",
+   "peak_db": -4.11,
+   "rms_db": -27.41,
+   "seconds": 3.3,
+   "title": "THE WALL: IT RATTLES IN THE WIND",
+   "what": "a real drum shell's ticks slowed into loose tin on the wall, twice, the wind leaning on it",
+   "room": null,
+   "wet": 0.0,
+   "layers": [
+    {
+     "stem": "1-103995-A-30",
+     "win": [
+      0.0,
+      1.75
+     ],
+     "speed": 0.75,
+     "db": 0.0,
+     "at": 0.0
+    },
+    {
+     "stem": "1-103995-A-30",
+     "win": [
+      0.0,
+      1.75
+     ],
+     "speed": 0.7,
+     "db": -6,
+     "at": 0.5
+    }
+   ]
+  },
+  "shed": {
+   "file": "slices/vote/his_place_heard/shed.mp3",
+   "bytes": 14333,
+   "md5": "747acd916258d34b4c6c0b9bb217a8bd",
+   "peak_db": -9.36,
+   "rms_db": -27.42,
+   "seconds": 2.3,
+   "title": "THE SHED: ITS DOOR SWINGS",
+   "what": "a real cupboard door's long creak, slower: the shed door the wind moves",
+   "room": null,
+   "wet": 0.0,
+   "layers": [
+    {
+     "stem": "3-103401-C-33",
+     "win": [
+      0.1,
+      1.9
+     ],
+     "speed": 0.9,
+     "db": 0.0,
+     "at": 0.0
+    }
+   ]
+  },
+  "pump": {
+   "file": "slices/vote/his_place_heard/pump.mp3",
+   "bytes": 26872,
+   "md5": "cb95f33e21c3cc2932fb57395d180725",
+   "peak_db": -11.46,
+   "rms_db": -27.41,
+   "seconds": 4.4,
+   "title": "THE PUMP: THREE STROKES AND THE WATER",
+   "what": "a real hinge creak quickened into a hand pump's lever, three strokes, then real water",
+   "room": null,
+   "wet": 0.0,
+   "layers": [
+    {
+     "stem": "4-107120-A-33",
+     "win": [
+      0.0,
+      0.9
+     ],
+     "speed": 1.5,
+     "db": 0.0,
+     "at": 0.0
+    },
+    {
+     "stem": "4-107120-A-33",
+     "win": [
+      0.0,
+      0.9
+     ],
+     "speed": 1.5,
+     "db": 0.0,
+     "at": 0.8
+    },
+    {
+     "stem": "4-107120-A-33",
+     "win": [
+      0.0,
+      0.9
+     ],
+     "speed": 1.5,
+     "db": -1,
+     "at": 1.6
+    },
+    {
+     "stem": "5-207781-A-17",
+     "win": [
+      0.0,
+      2.0
+     ],
+     "speed": 1.0,
+     "db": -3,
+     "at": 2.1
+    }
+   ]
+  },
+  "stall": {
+   "file": "slices/vote/his_place_heard/stall.mp3",
+   "bytes": 10728,
+   "md5": "767901984b26ba433b5ee6d31fc1961f",
+   "peak_db": -4.18,
+   "rms_db": -27.3,
+   "seconds": 1.7,
+   "title": "THE STALL: A CAN SET DOWN",
+   "what": "a real can set down on the stall's board",
+   "room": null,
+   "wet": 0.0,
+   "layers": [
+    {
+     "stem": "5-252248-A-34",
+     "win": [
+      0.0,
+      1.4
+     ],
+     "speed": 1.0,
+     "db": 0.0,
+     "at": 0.0
+    }
+   ]
+  },
+  "yard": {
+   "file": "slices/vote/his_place_heard/yard.mp3",
+   "bytes": 24207,
+   "md5": "c8fb686dc6a32573fd7da0e28cbdd68c",
+   "peak_db": -3.33,
+   "rms_db": -24.26,
+   "seconds": 3.95,
+   "title": "THE YARD: SOMEONE DRILLS",
+   "what": "real sneakers on gravel and a man breathing hard",
+   "room": null,
+   "wet": 0.0,
+   "layers": [
+    {
+     "stem": "4-218304-A-25",
+     "win": [
+      0.0,
+      3.0
+     ],
+     "speed": 1.0,
+     "db": 0.0,
+     "at": 0.0
+    },
+    {
+     "stem": "5-238492-A-23",
+     "win": [
+      0.0,
+      3.05
+     ],
+     "speed": 1.0,
+     "db": -8,
+     "at": 0.6
+    }
+   ]
+  },
+  "forge": {
+   "file": "slices/vote/his_place_heard/forge.mp3",
+   "bytes": 21386,
+   "md5": "2666b2fb3d52201f9ec5c8a4dcc7683f",
+   "peak_db": -3.14,
+   "rms_db": -24.3,
+   "seconds": 3.48,
+   "title": "THE FORGE: THE HAMMER, AND THE FIRE UNDER IT",
+   "what": "a real knock quickened into a hammer on steel, three blows, over a real fire",
+   "room": null,
+   "wet": 0.0,
+   "layers": [
+    {
+     "stem": "4-181563-A-12",
+     "win": [
+      0.6,
+      3.2
+     ],
+     "speed": 1.0,
+     "db": -10,
+     "at": 0.0
+    },
+    {
+     "stem": "5-235644-A-30",
+     "win": [
+      0.0,
+      2.6
+     ],
+     "speed": 1.25,
+     "db": 0.0,
+     "at": 0.0
+    },
+    {
+     "stem": "5-235644-A-30",
+     "win": [
+      0.0,
+      2.6
+     ],
+     "speed": 1.25,
+     "db": -1,
+     "at": 0.55
+    },
+    {
+     "stem": "5-235644-A-30",
+     "win": [
+      0.0,
+      2.6
+     ],
+     "speed": 1.25,
+     "db": -2,
+     "at": 1.1
+    }
+   ]
+  },
+  "lookout": {
+   "file": "slices/vote/his_place_heard/lookout.mp3",
+   "bytes": 20289,
+   "md5": "c452433177f45e82f7acd1ec610c3989",
+   "peak_db": -11.85,
+   "rms_db": -27.43,
+   "seconds": 3.3,
+   "title": "THE LOOKOUT: IT CREAKS UP HIGH",
+   "what": "the real cupboard creak slowed into timbers up high, in a real winter wind",
+   "room": null,
+   "wet": 0.0,
+   "layers": [
+    {
+     "stem": "3-103401-C-33",
+     "win": [
+      2.0,
+      3.6
+     ],
+     "speed": 0.7,
+     "db": 0.0,
+     "at": 0.0
+    },
+    {
+     "stem": "3-117504-A-16",
+     "win": [
+      0.5,
+      3.5
+     ],
+     "speed": 1.0,
+     "db": -10,
+     "at": 0.0
+    }
+   ]
+  },
+  "grinder": {
+   "file": "slices/vote/his_place_heard/grinder.mp3",
+   "bytes": 24050,
+   "md5": "5e8411d397d1b75ade059f7f0cf68a05",
+   "peak_db": -11.71,
+   "rms_db": -27.45,
+   "seconds": 3.936,
+   "title": "THE GRINDER",
+   "what": "a real motor slowed to half, and something wet going through it",
+   "room": null,
+   "wet": 0.0,
+   "layers": [
+    {
+     "stem": "5-231551-A-36",
+     "win": [
+      0.3,
+      2.3
+     ],
+     "speed": 0.55,
+     "db": 0.0,
+     "at": 0.0
+    },
+    {
+     "stem": "2-122763-A-29",
+     "win": [
+      0.0,
+      1.8
+     ],
+     "speed": 0.8,
+     "db": -6,
+     "at": 1.0
+    }
+   ]
+  },
+  "cook": {
+   "file": "slices/vote/his_place_heard/cook.mp3",
+   "bytes": 22640,
+   "md5": "0f870a13361657ba55111d2cda901ca7",
+   "peak_db": -3.15,
+   "rms_db": -25.6,
+   "seconds": 3.7,
+   "title": "THE KITCHEN: A FIRE UNDER A POT",
+   "what": "a real fire and a real wood knock, lower: the lid on the pot",
+   "room": null,
+   "wet": 0.0,
+   "layers": [
+    {
+     "stem": "4-182369-A-12",
+     "win": [
+      0.5,
+      3.0
+     ],
+     "speed": 1.0,
+     "db": -2,
+     "at": 0.0
+    },
+    {
+     "stem": "1-103999-A-30",
+     "win": [
+      0.0,
+      1.7
+     ],
+     "speed": 0.85,
+     "db": -6,
+     "at": 1.4
+    }
+   ]
+  },
+  "open": {
+   "file": "slices/vote/his_place_heard/open.mp3",
+   "bytes": 22326,
+   "md5": "8ef7b2a9697991e332fab009f03d9cb5",
+   "peak_db": -7.39,
+   "rms_db": -27.43,
+   "seconds": 3.657,
+   "title": "THE MAIN: WATER IN THE PIPE",
+   "what": "a real knock slowed into a pipe banging, then real water running through it",
+   "room": null,
+   "wet": 0.0,
+   "layers": [
+    {
+     "stem": "2-133889-A-30",
+     "win": [
+      0.0,
+      2.35
+     ],
+     "speed": 0.7,
+     "db": -4,
+     "at": 0.0
+    },
+    {
+     "stem": "5-207781-A-17",
+     "win": [
+      0.0,
+      2.4
+     ],
+     "speed": 1.0,
+     "db": 0.0,
+     "at": 0.3
+    }
+   ]
+  },
+  "purify": {
+   "file": "slices/vote/his_place_heard/purify.mp3",
+   "bytes": 30163,
+   "md5": "01bdaed21d46d04ef03b24bf568392bb",
+   "peak_db": -14.17,
+   "rms_db": -27.45,
+   "seconds": 4.95,
+   "title": "THE PURIFIER HUMS",
+   "what": "a real spin cycle slowed into the purifier's pump, and the clean water dropping",
+   "room": null,
+   "wet": 0.0,
+   "layers": [
+    {
+     "stem": "5-207811-A-35",
+     "win": [
+      0.5,
+      3.0
+     ],
+     "speed": 0.7,
+     "db": 0.0,
+     "at": 0.0
+    },
+    {
+     "stem": "3-164593-A-15",
+     "win": [
+      0.0,
+      2.85
+     ],
+     "speed": 1.0,
+     "db": -6,
+     "at": 1.8
+    }
+   ]
+  },
+  "building": {
+   "file": "slices/vote/his_place_heard/building.mp3",
+   "bytes": 21386,
+   "md5": "9933de8abc97e1ce0b9e5cef3e9885f2",
+   "peak_db": -3.89,
+   "rms_db": -27.37,
+   "seconds": 3.5,
+   "title": "A PLOT BEING BUILT: A SAW AND A HAMMER",
+   "what": "a real saw and real wood knocks: what he paid for going up",
+   "room": null,
+   "wet": 0.0,
+   "layers": [
+    {
+     "stem": "3-96606-A-49",
+     "win": [
+      0.0,
+      2.4
+     ],
+     "speed": 1.0,
+     "db": -5,
+     "at": 0.0
+    },
+    {
+     "stem": "1-103999-A-30",
+     "win": [
+      0.0,
+      1.7
+     ],
+     "speed": 1.0,
+     "db": 0.0,
+     "at": 0.4
+    },
+    {
+     "stem": "1-103999-A-30",
+     "win": [
+      0.0,
+      1.7
+     ],
+     "speed": 1.0,
+     "db": -2,
+     "at": 1.5
+    }
+   ]
+  }
+ },
+ "far": {
+  "cam_far_horn": {
+   "file": "slices/vote/his_place_heard/cam_far_horn.mp3",
+   "bytes": 13392,
+   "md5": "21ee527263226ab2b8a67101bce584e5",
+   "peak_db": -14.04,
+   "rms_db": -30.12,
+   "seconds": 2.15,
+   "heard_from": "slices/vote/settlement_heard/far_horn.mp3"
+  },
+  "cam_far_helicopter": {
+   "file": "slices/vote/his_place_heard/cam_far_helicopter.mp3",
+   "bytes": 18408,
+   "md5": "b64a67fa83a1b55fe1bb292725af315f",
+   "peak_db": -12.56,
+   "rms_db": -29.63,
+   "seconds": 3.0,
+   "heard_from": "slices/vote/settlement_heard/far_helicopter.mp3"
+  },
+  "cam_far_crow": {
+   "file": "slices/vote/his_place_heard/cam_far_crow.mp3",
+   "bytes": 13706,
+   "md5": "18cd55e6e2212d1b037adc47ab1ffff3",
+   "peak_db": -13.27,
+   "rms_db": -27.06,
+   "seconds": 2.2,
+   "heard_from": "slices/vote/settlement_heard/far_crow.mp3"
+  },
+  "cam_far_siren": {
+   "file": "slices/vote/his_place_heard/cam_far_siren.mp3",
+   "bytes": 29223,
+   "md5": "e449b85e1219d584345d5a3c79e79622",
+   "peak_db": -15.48,
+   "rms_db": -23.57,
+   "seconds": 4.8,
+   "heard_from": "slices/vote/settlement_heard/far_siren.mp3"
+  }
+ },
+ "sources": {
+  "1-103995-A-30": {
+   "author": "RutgerMuller",
+   "category": "Door knock",
+   "file": "1-103995-A-30.wav",
+   "freesound_id": "103995",
+   "licence": "CC0",
+   "source": "Bassdrum_Shell_Ticks.aif",
+   "url": "http://www.freesound.org/people/RutgerMuller/sounds/103995/"
+  },
+  "1-103999-A-30": {
+   "author": "RutgerMuller",
+   "category": "Door knock",
+   "file": "1-103999-A-30.wav",
+   "freesound_id": "103999",
+   "licence": "CC0",
+   "source": "Wood_Knocks_2.aif",
+   "url": "http://www.freesound.org/people/RutgerMuller/sounds/103999/"
+  },
+  "1-62849-A-38": {
+   "author": "life_interconnected",
+   "category": "Clock tick",
+   "file": "1-62849-A-38.wav",
+   "freesound_id": "62849",
+   "licence": "CC0",
+   "source": "clock_tick_close.wav",
+   "url": "http://www.freesound.org/people/life_interconnected/sounds/62849/"
+  },
+  "2-117271-A-0": {
+   "author": "polipa",
+   "category": "Dog",
+   "file": "2-117271-A-0.wav",
+   "freesound_id": "117271",
+   "licence": "CC0",
+   "source": "angry_dogs.wav",
+   "url": "http://www.freesound.org/people/polipa/sounds/117271/"
+  },
+  "2-122763-A-29": {
+   "author": "alienistcog",
+   "category": "Drinking - sipping",
+   "file": "2-122763-A-29.wav",
+   "freesound_id": "122763",
+   "licence": "CC0",
+   "source": "gurgles.aif",
+   "url": "http://www.freesound.org/people/alienistcog/sounds/122763/"
+  },
+  "2-133889-A-30": {
+   "author": "aroth4",
+   "category": "Door knock",
+   "file": "2-133889-A-30.wav",
+   "freesound_id": "133889",
+   "licence": "CC0",
+   "source": "Large wood door Knocking",
+   "url": "http://www.freesound.org/people/aroth4/sounds/133889/"
+  },
+  "2-152895-A-31": {
+   "author": "davidkyoku",
+   "category": "Mouse click",
+   "file": "2-152895-A-31.wav",
+   "freesound_id": "152895",
+   "licence": "CC0",
+   "source": "Sound of a mouse being clicked ",
+   "url": "http://www.freesound.org/people/davidkyoku/sounds/152895/"
+  },
+  "3-103401-C-33": {
+   "author": "stijnjobse",
+   "category": "Door - wood creaks",
+   "file": "3-103401-C-33.wav",
+   "freesound_id": "103401",
+   "licence": "CC0",
+   "source": "kast_extreem_kraken.mp3",
+   "url": "http://www.freesound.org/people/stijnjobse/sounds/103401/"
+  },
+  "3-117504-A-16": {
+   "author": "klangfabrik",
+   "category": "Wind",
+   "file": "3-117504-A-16.wav",
+   "freesound_id": "117504",
+   "licence": "CC0",
+   "source": "winter wind 01a.aiff",
+   "url": "http://www.freesound.org/people/klangfabrik/sounds/117504/"
+  },
+  "3-164593-A-15": {
+   "author": "Adam_N",
+   "category": "Water drops",
+   "file": "3-164593-A-15.wav",
+   "freesound_id": "164593",
+   "licence": "CC0",
+   "source": "Water splash 2.wav",
+   "url": "http://www.freesound.org/people/Adam_N/sounds/164593/"
+  },
+  "3-164594-A-15": {
+   "author": "Adam_N",
+   "category": "Water drops",
+   "file": "3-164594-A-15.wav",
+   "freesound_id": "164594",
+   "licence": "CC0",
+   "source": "Water splash 1.wav",
+   "url": "http://www.freesound.org/people/Adam_N/sounds/164594/"
+  },
+  "3-94355-A-33": {
+   "author": "Ryding",
+   "category": "Door - wood creaks",
+   "file": "3-94355-A-33.wav",
+   "freesound_id": "94355",
+   "licence": "CC0",
+   "source": "Knakande d\\xf6rr.wav",
+   "url": "http://www.freesound.org/people/Ryding/sounds/94355/"
+  },
+  "3-96606-A-49": {
+   "author": "Ohrwurm",
+   "category": "Hand saw",
+   "file": "3-96606-A-49.wav",
+   "freesound_id": "96606",
+   "licence": "CC0",
+   "source": "Wood saw.wav",
+   "url": "http://www.freesound.org/people/Ohrwurm/sounds/96606/"
+  },
+  "4-107120-A-33": {
+   "author": "tec studios",
+   "category": "Door - wood creaks",
+   "file": "4-107120-A-33.wav",
+   "freesound_id": "107120",
+   "licence": "CC0",
+   "source": "CrDr_005.wav",
+   "url": "http://www.freesound.org/people/tec%20studios/sounds/107120/"
+  },
+  "4-117627-A-25": {
+   "author": "soundmary",
+   "category": "Footsteps",
+   "file": "4-117627-A-25.wav",
+   "freesound_id": "117627",
+   "licence": "CC0",
+   "source": "footsteps - gravel pavement.wav",
+   "url": "http://www.freesound.org/people/soundmary/sounds/117627/"
+  },
+  "4-181563-A-12": {
+   "author": "kingsrow",
+   "category": "Crackling fire",
+   "file": "4-181563-A-12.wav",
+   "freesound_id": "181563",
+   "licence": "CC0",
+   "source": "Fire Crackling 01.wav",
+   "url": "http://www.freesound.org/people/kingsrow/sounds/181563/"
+  },
+  "4-182369-A-12": {
+   "author": "kingsrow",
+   "category": "Crackling fire",
+   "file": "4-182369-A-12.wav",
+   "freesound_id": "182369",
+   "licence": "CC0",
+   "source": "Fire Crackling 01.mp3",
+   "url": "http://www.freesound.org/people/kingsrow/sounds/182369/"
+  },
+  "4-202749-A-13": {
+   "author": "rayjensen",
+   "category": "Crickets",
+   "file": "4-202749-A-13.wav",
+   "freesound_id": "202749",
+   "licence": "CC0",
+   "source": "Soft, Chilled Crickets Field Recording",
+   "url": "http://www.freesound.org/people/rayjensen/sounds/202749/"
+  },
+  "4-218304-A-25": {
+   "author": "MentalSanityOff",
+   "category": "Footsteps",
+   "file": "4-218304-A-25.wav",
+   "freesound_id": "218304",
+   "licence": "CC0",
+   "source": "01-21 Footsteps, sneakers on gravel and leaves.wav",
+   "url": "http://www.freesound.org/people/MentalSanityOff/sounds/218304/"
+  },
+  "5-179496-A-16": {
+   "author": "toiletrolltube",
+   "category": "Wind",
+   "file": "5-179496-A-16.wav",
+   "freesound_id": "179496",
+   "licence": "CC0",
+   "source": "111224_04 wind.WAV",
+   "url": "http://www.freesound.org/people/toiletrolltube/sounds/179496/"
+  },
+  "5-207781-A-17": {
+   "author": "Dvideoguy",
+   "category": "Pouring water",
+   "file": "5-207781-A-17.wav",
+   "freesound_id": "207781",
+   "licence": "CC0",
+   "source": "Pouring Liquid.wav",
+   "url": "http://www.freesound.org/people/Dvideoguy/sounds/207781/"
+  },
+  "5-207811-A-35": {
+   "author": "GJOS",
+   "category": "Washing machine",
+   "file": "5-207811-A-35.wav",
+   "freesound_id": "207811",
+   "licence": "CC0",
+   "source": "washing machine spin cycle.wav",
+   "url": "http://www.freesound.org/people/GJOS/sounds/207811/"
+  },
+  "5-231551-A-36": {
+   "author": "MrAuralization",
+   "category": "Vacuum cleaner",
+   "file": "5-231551-A-36.wav",
+   "freesound_id": "231551",
+   "licence": "CC0",
+   "source": "Vacuum cleaner",
+   "url": "http://www.freesound.org/people/MrAuralization/sounds/231551/"
+  },
+  "5-235644-A-30": {
+   "author": "Coonick",
+   "category": "Door knock",
+   "file": "5-235644-A-30.wav",
+   "freesound_id": "235644",
+   "licence": "CC0",
+   "source": "Door Knock.mp3",
+   "url": "http://www.freesound.org/people/Coonick/sounds/235644/"
+  },
+  "5-238492-A-23": {
+   "author": "mariiao2",
+   "category": "Breathing",
+   "file": "5-238492-A-23.wav",
+   "freesound_id": "238492",
+   "licence": "CC0",
+   "source": "3_Breath sport.wav",
+   "url": "http://www.freesound.org/people/mariiao2/sounds/238492/"
+  },
+  "5-252248-A-34": {
+   "author": "Reitanna",
+   "category": "Can opening",
+   "file": "5-252248-A-34.wav",
+   "freesound_id": "252248",
+   "licence": "CC0",
+   "source": "can opening.wav",
+   "url": "http://www.freesound.org/people/Reitanna/sounds/252248/"
+  }
+ },
+ "far_sources": "the town's own far files, their recordings and licences in slices/vote/settlement_heard/manifest.json"
+}

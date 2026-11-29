@@ -8958,6 +8958,11 @@ GATES = [
      "the alpha and the demo carry the one clock (every effect asked for now starts on the song's next sixteenth of the same audio clock, a DelayNode between the one-shot player and its bus; `at` books a heard moment exactly); "
      "the live demo, phone at 4x and computer: the map (eight taps' ticks at random moments), the fight by hand (a blow, walks) and on AUTO: every effect within 20 ms of a sixteenth on the audio clock; "
      "AS HEARD: an AudioWorklet on the effects bus and on the music, folded on the sixteenth from the booked grid: both within 20 ms (MEASURED BEFORE: the effects -35 ms, smeared). green at registration: computer 7/0, phone 7/0, about 7 minutes", True),
+    ('HIS PLACE HEARD', ['node', 'gates/his_place_heard_gate.js'],
+     "SOUNDS THREE gate, 11/28, rule 496 and ask row 720 (Paolo 11/28: 'one intimate security camera perspective'; MEASURED BEFORE: under the one camera his place played the town's desert bed and nothing he built made a sound): "
+     "every build, place and prize the screen can stand, and a plot going up, has its file (tools/bohemia_his_place_heard.py, CC0 recordings through the camera's mic: 300 Hz to 5 kHz, its AGC, the footage's tape) and the engine plays the same list; "
+     "each camera bed at the town bed's level, the night ballast on keys 4 and 9 of every bar; ON THE DEMO by real taps: at his place the camera's bed, the wall, tank and garden heard going up and then as themselves, "
+     "nearer louder by the camera's real metres, one at a time on the shell's beat, a tap answers up close, at night no watering, hidden is silent; THE PLANT: the beat out of reach. green at registration 16/0, about 2 minutes", True),
     ('THE BULLET LANDS', ['node', 'gates/bullet_lands_gate.js'],
      "SOUNDS gate, 10/24, row [the bullet lands] (rule 120: 'the guns were supposed to be the main way this is gonna be solved'; rule 126(c): every hit, kill and fall is heard): the landings from banked CC0 recordings, the crack cut before the report, "
      "the levels through the game's own chain within 0.75 dB, the router with what COMBAT can tell it and with ev alone, never the same take twice running, the count-up on the beat, the alpha and the demo carry both engines byte for byte, "

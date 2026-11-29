@@ -2873,7 +2873,7 @@ function homeFeedLoop(now){ HF.raf = 0; if(!HF.on) return;
   window.__HOME_FEED.cam = HF.cam; HF.raf = requestAnimationFrame(homeFeedLoop); }
 function homeFeedSize(){ if(!HF.el) return; homeFeedFit(); var dpr = Math.min(2, devicePixelRatio || 1); HF.el.width = Math.round(HF.fit.W * dpr); HF.el.height = Math.round(HF.fit.H * dpr); HF.el.style.width = HF.fit.W + 'px'; HF.el.style.height = HF.fit.H + 'px'; HF.dirty = true; HST.V = null; HF.V = null; }   /* __THE_STATION__: a resized canvas is blank until painted again */
 function homeFeedSync(){ var want = homeFeedWant(), sc = document.getElementById('scene');
-  if(!want){ if(HF.on){ HF.on = false; if(HF.el){ HF.el.remove(); HF.el = null; } if(HF.raf) cancelAnimationFrame(HF.raf); HF.raf = 0; } window.__HOME_FEED = { on: false }; return; }
+  if(!want){ if(HF.on){ HF.on = false; if(HF.el){ HF.el.remove(); HF.el = null; } if(HF.raf) cancelAnimationFrame(HF.raf); HF.raf = 0; } window.__HOME_FEED = { on: false }; homeFeedHeard(); return; }
   if(!HF.el){ HF.el = document.createElement('canvas'); HF.el.id = 'hfeed'; HF.el.setAttribute('aria-label', 'your place, on its security cameras');
     HF.el.style.cssText = 'position:absolute;left:0;top:0;touch-action:none;image-rendering:pixelated;image-rendering:crisp-edges';
     if(cv.nextSibling) sc.insertBefore(HF.el, cv.nextSibling); else sc.appendChild(HF.el);
@@ -2883,8 +2883,11 @@ function homeFeedSync(){ var want = homeFeedWant(), sc = document.getElementById
     HF.el.addEventListener('click', function(e){ e.stopPropagation(); }); }
   if(!HF.on){ HF.on = true; HF.cam = HF_CAM; HF.lastCut = performance.now(); }
   homeFeedSize(); homeFeedSlots(); HF.pileAt = 0; HF.dirty = true; setTimeout(function(){ try{ homeFeedWarm(); }catch(e){} }, 900);   /* __THE_STATION__: what changed is painted, the pile read again, the other cameras warmed */
-  window.__HOME_FEED = { on: true, cam: HF.cam, sh: HF.fit.sh, k: HF.fit.k, slots: (function(){ var o = {}; for(var n in HF.slots) o[n] = { key: HF.slots[n].key, door: (VAR.bareShopOf && VAR.bareShopOf[HF.slots[n].key]) || HF.slots[n].key, pid: HF.slots[n].pid || null, kind: HF.slots[n].kind, id: HF.slots[n].id || null }; return o; })(), unplaced: HF.unplaced.slice(), over: (HF.over || []).slice() };
+  window.__HOME_FEED = { on: true, cam: HF.cam, sh: HF.fit.sh, k: HF.fit.k, slots: (function(){ var o = {}; for(var n in HF.slots) o[n] = { key: HF.slots[n].key, door: (VAR.bareShopOf && VAR.bareShopOf[HF.slots[n].key]) || HF.slots[n].key, pid: HF.slots[n].pid || null, kind: HF.slots[n].kind, id: HF.slots[n].id || null, done: HF.slots[n].done !== false }; return o; })(), unplaced: HF.unplaced.slice(), over: (HF.over || []).slice() };
+  homeFeedHeard();
   if(!HF.raf) HF.raf = requestAnimationFrame(homeFeedLoop); }
+/* what stands at his place is heard through the camera (SOUNDS THREE 11/28, rule 496, ask row 720): the sound's own module is told, here, the one place that knows */
+function homeFeedHeard(){ if(window.BohemiaHeard && BohemiaHeard.home) try{ BohemiaHeard.home(window.__HOME_FEED); }catch(e){} }
 /* the frame's pixel under a finger, and what answers there: a person first, then the smallest lot box the camera sees */
 function homeFeedPx(cxp, cyp){ var r = HF.el.getBoundingClientRect(), V = HF.tapV || homeFeedV(), gx = cxp - r.left, gy = cyp - r.top;   /* __THE_STATION__: through the camera where it points now */
   return { x: V.x + (gx - V.X) * V.w / V.W, y: V.y + (gy - V.Y) * V.h / V.H, off: gx < V.X || gy < V.Y || gx > V.X + V.W || gy > V.Y + V.H }; }
@@ -6229,7 +6232,7 @@ function openB(k, line){
   if(LIT_DOORS.indexOf(k) >= 0 && !litSeen()[k]){ litSeen()[k] = 1; try{ localStorage.setItem(LITKEY, JSON.stringify(litAll())); }catch(e){} }
   if(k==='clinic' && S.open!=='clinic') sfx('door_open', view.night ? NIGHT_TRIM : null);
   S.open = k;
-  if(/^h\d+$/.test(k)){ homeThingSheet(k); return; }   /* __EVERYTHING_HIS_LIVES_THERE__ */
+  if(/^h\d+$/.test(k)){ if(window.BohemiaHeard) BohemiaHeard.opened(k, view.night ? NIGHT_TRIM : null); homeThingSheet(k); return; }   /* __EVERYTHING_HIS_LIVES_THERE__; what stands there answers (SOUNDS THREE 11/28) */
   var hShut = homeShut(k); if(hShut){ homeShutSheet(k, hShut); return; }   /* __WHAT_YOU_BUILD_OPENS_A_DOOR__ */
   if(S.camp){ campSheet(k); return; }   /* __THE_CAMP__ */
   if(window.BohemiaHeard){ BohemiaHeard.night(view.night); BohemiaHeard.opened(k, view.night ? NIGHT_TRIM : null); }   /* SOUNDS 10/18: the building answers with its recording */
