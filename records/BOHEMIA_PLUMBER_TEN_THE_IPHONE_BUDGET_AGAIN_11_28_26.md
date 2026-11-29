@@ -105,3 +105,20 @@ it should, and the game starts in a town.)
 ## NEXT (this lane)
 The night fight's room (UI.boardDay with CAMP FOUR), then C5 to 256; the alpha's block-a-time wake back in (724); the frame walk's
 biggest red; P3 when 800 lands.
+
+## THE PINCH OUT TO THE FAR STOP (11/29, the routine 'the map's zoom-out freeze'; ask row 803)
+The frame walk's page red (661 ms 'PAGE' in the map during the pinch out) taken apart on the demo upright at 4x, four pinches out:
+- A CPU profile inside every long task: each is one map draw (render > renderCity), and inside it the time sits in the canvas calls:
+  drawImage under mapGroundBlit (7.8 s of the 32 s) and fill under a person's shadow (2.7 s). Measured alone on the page, the same blit
+  is 0 ms to record and 10 ms when this box's software GPU draws it, the same for any picture that size; one whole map draw standing at
+  the far stop is 17 ms. So those seconds are the page's thread waiting on this box's GPU, not the page's own work.
+- The split, every draw timed during the same pinch: 50 ms median, 184 at the 90th percentile, 264 at most at 3 pixels a point; 22, 70
+  and 92 at 1 pixel a point. Nine times fewer pixels, 2.7 times less time: about two thirds pixels, a third code (about 5 ms a draw at
+  a phone's speed).
+- What is real on any phone: 107 of 118 draws in the pinch repaint the whole ground. The map's own zoom shortcut (lay the last picture at
+  the new size while the zoom moves) never serves a zoom out at the far stop: no margin round the glass there (MAP_GROUND.M = 0), so a
+  shrunk picture never covers the screen; and a pinch draws outside the map's own animation frames, where the exact paint is always
+  made. Filed 803 (WORLD 13, RUN): draw from the last picture for the whole gesture with a margin to show, paint exact when the fingers
+  stop, measured on a real GPU. Not built here: it changes what the pinch looks like, and its proof needs a phone's GPU.
+- For this lane's instrument: the frame walk calls a hitch PAGE when the page's thread is busy, and on this box that includes waiting
+  on the software GPU inside a canvas call. A walk at 1 pixel a point beside the 3 tells the two apart; the walk does not do it yet.

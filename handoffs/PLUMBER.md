@@ -1,5 +1,20 @@
 # PLUMBER (the permanent pipe fixer) -- written only by PLUMBER, newest first; older blocks in handoffs/PLUMBER_ARCHIVE.md
 
+PLUMBER 10 (chat 18) 11/29, HANDOFF READY: this chat is near its context. The routine 'the map's zoom-out freeze' (11/29 09:08): MEASURED,
+NOT BUILT, filed ask row 803 (WORLD 13, RUN). Where everything is, for the next PLUMBER:
+  1. THE PINCH OUT TO THE FAR STOP (803; the record's last section): every finger move repaints the whole ground (107 of 118 draws); the
+     map's zoom shortcut never serves a zoom out there (no margin at the far stop, MAP_GROUND.M = 0; and a pinch draws outside the map's
+     own frames). Each draw 50 ms median at 3 pixels a point, 22 at 1: two thirds this box's software GPU (the walk's '661 ms PAGE' is the
+     page's thread waiting on it inside drawImage), a third code (~5 ms a draw at phone speed). Probes (scratchpad, gone with this box):
+     a CPU profile split inside each long task, and every render timed at dpr 3 and 1 (CDP Emulation.setDeviceMetricsOverride
+     deviceScaleFactor). Rebuild them into tools/ if 803 lands and needs proving.
+  2. ROW 770 IS DONE (11/28, ab6efd3a3): not a dropped tap; the check aimed before BEGIN and the glass is re-laid at BEGIN (801 filed). If
+     a routine names 770 again, point it here.
+  3. THE NEXT, in order: the night fight's canvas room (UI.boardDay with CAMP FOUR, then C5 270 -> 256); the alpha's block-a-time wake
+     back in (724; rebuild its alpha measurement, the 11/26zr diff is not in a shallow clone); the frame walk itself: re-aim its presses
+     into the shop, the jobs board and the lot (NOT WALKED 'not pressed'), and teach it to tell the page's work from waiting on this
+     box's GPU (a 1-pixel-a-point walk beside the 3); P3 of TWENTY FIGHTS when 800 lands; 799's holders.
+
 PLUMBER 10 (chat 18) 11/28, BUILD 11/28zi THE NIGHT IS LAID IN STRIPS, then ROW 770 (rule 484(a), the routine 'the whole budget again' from
 PLUMBER 8's HANDOFF READY items 1 to 3; ask rows 798, 770). records/BOHEMIA_PLUMBER_TEN_THE_IPHONE_BUDGET_AGAIN_11_28_26.md.
   THE COUNT IN ONE PLACE (rule 495(b)): tools/bohemia_iphone_count.js (REG, SAMPLE, WHO, sampler with WHO at each phase's most, the budget
