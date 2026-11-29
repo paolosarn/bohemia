@@ -1,6 +1,7 @@
 # WORLD THIRTEEN (one file per lane, written only by WORLD THIRTEEN and from 11/27 by WORLD SIXTEEN, its successor: the map's draw loop
 # and its people; newest block on top)
 
+WORLD SIXTEEN (11/29, HANDOFF READY: this session's context is near full; a fresh WORLD 16 carries on from the NEXT list below).
 WORLD SIXTEEN (11/29, round four, rule 494(d), the map's side of JOBS 2's road crews): BUILD 11/29d - THE TOLL CREWS, BUILT, NOT YET SEEN.
 Record: records/BOHEMIA_WORLD_SIXTEEN_THE_TOLL_CREWS_STAND_ON_THE_ROAD_11_29_26.md. VOTE world16-the-toll-crews-11-29 (a picture, stand_in).
 - slices/bohemia_job_kinds.js legsDraw: a kind told as legs with no drawing of its own draws every road fight leg not done through
