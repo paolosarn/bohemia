@@ -1907,11 +1907,15 @@ ahead. Gate THE FIGHT AS HE HEARS IT (with a planted fail). The whole block: han
 [bb Battle Brothers never changes its battle track on a turn; ours changes on every turn on the beat, so the beat must never slip.]
 [analog horror: his turn is the tape running hot; their turn the same tape with only the heartbeat and the ticking clock left on it.]
 
+SOUNDS THREE (sounds-three-01gkdyus): 11/29 LATEST -- BUILD 11/29s YOUR PLACE HEARD, BUILT, NOT YET SEEN (rule 496, ask row 720):
+his place no longer plays the town's desert bed under the one camera: the camera's own hum (feed b's night, its ballast on the beat) and
+every thing on his plots heard through the camera's mic, one at a time, nearer louder; gate HIS PLACE HEARD 16/0; VOTE card.
+
 SOUNDS THREE (sounds-three-01gkdyus): 11/27 LATEST -- BUILD 11/27zr THE DRONE HEARD, BUILT, NOT YET SEEN: the drone whines going up,
 lands with a blast (the rocket too) and pops shot down, from real recordings, where the fight's sounds live (rule 495); VOTE card.
 BEFORE IT, BUILD 11/27w EVERY ORIGIN ITS OWN SONG: THE PROMISE KEEPERS
 and THE HUNTERS no longer share another origin's song (his THE ORGAN IN THE DROWNED CHAPEL and SLOW CREEP, played at once on the tape,
-before any recording may load); fifteen origins, fifteen songs; VOTE card. The next song batch waits on room: the site is 899 of 900 MB.
+before any recording may load); fifteen origins, fifteen songs; VOTE card. The next song batch: the site is 885 of 900 MB (11/29).
 BEFORE IT, BUILD 11/27i TWELVE MORE SONGS, EVERY ONE IN TURN (rule 488, ask row 756): measured first, an hour on the road played 11.5 different songs of 13 and repeated one 12 minutes in. Twelve new songs made
 exactly the way the four of 10/25 were (their own tool, form, tape, three levels, gap, hit, 120 beat), 25 in the alpha's and the demo's
 book; the rotation plays every song once before any twice, never twice in a row, the least played next (an hour never repeats). Twelve

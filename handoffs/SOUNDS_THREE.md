@@ -1,6 +1,15 @@
 # SOUNDS THREE -- the handoff block (written only by SOUNDS THREE; chat 08c, opened 11/27 by the coordinator for rule 488, ask row 756)
 
-SOUNDS THREE (sounds-three-01gkdyus): 11/27 LATEST -- BUILD 11/27zr THE DRONE HEARD, BUILT, NOT YET SEEN (rule 490, the routine's
+SOUNDS THREE (sounds-three-01gkdyus): 11/29 LATEST -- BUILD 11/29s YOUR PLACE HEARD, BUILT, NOT YET SEEN (rule 496, ask row 720; the
+routines 'his place's own sound under the one camera'). Under the one camera his place played the town's desert bed; now the camera's own
+bed (feed b's night made long: the ballast on keys 4 and 9 of every bar, the siren moved to the far pool; by day the wind) and every thing
+on his plots (all 15 the screen can stand, and a plot going up) heard through the camera's mic, one at a time on the shell's beat, louder by
+the camera's real metres; at night the people's work stops; a tap answers up close. tools/bohemia_his_place_heard.py ->
+slices/vote/his_place_heard/ (709 KB, CC0); engine/bohemia_settlement_heard.js home(); the screen's homeFeedSync tells it (three lines).
+HIS PLACE HEARD 16/0 (in the suite). Card sounds3-his-place-heard-11-28 (TAB: VOTE). Record:
+records/BOHEMIA_SOUNDS_THREE_HIS_PLACE_HEARD_11_28_26.md. NEXT HERE: his people's steps on the footage once 496(d) walks them.
+
+ROUND THREE (BUILD 11/27zr): THE DRONE HEARD, BUILT, NOT YET SEEN (rule 490, the routine's
 'the next songs and the drone'). The drone whines going up, lands with a blast (the rocket's house too), pops and clatters shot
 down, from real recordings (tools/bohemia_bullet_lands.py voices drone_whine, blast, drone_down; the fight names them in its own
 sound lines; engine/bohemia_bullet_lands.js plays them, the old power-on and shot until loaded). BULLET LANDS 17/0, THE GUNS GROW UP
@@ -14,7 +23,7 @@ those two origins no longer borrow another's song: THE PROMISE KEEPERS open on T
 SLOW CREEP, his own songs, from the tape's first beat (his engine plays them at once; the tape ends 3 s before any recording may
 load). Fifteen origins, fifteen songs. engine/bohemia_part_of_town.js ORIGIN_SONG 'SONG:<name>'; the part-of-town patch now
 replaces the demo's block too; THE MAP PLAYS THE PART OF TOWN 17/0 (every origin its own, no two the same).
-THE NEXT BATCH WAITS ON ROOM: the published site is 899 of 900 MB; a song is about 2 MB. The cap and the publish list are PLUMBER
+THE NEXT BATCH WAITS ON ROOM: the published site was 899 of 900 MB (885 on 11/29); a song is about 2 MB. The cap and the publish list are PLUMBER
 8's (10.1 MB of the songs' A FIGHT previews ship though only cards play them, 13 of those cards already voted). Not squeezed in.
 
 ROUND ONE (BUILD 11/27i):
