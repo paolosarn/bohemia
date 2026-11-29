@@ -53,3 +53,19 @@ over 1.02), and groundFullCheck then fetches every WHOLE ground block (gFull 10 
 
 [bb Battle Brothers draws its men the same way every frame; the cheap trick that stops being cheap is dropped]
 [analog horror: the tape should never stutter because the machine got clever]
+
+## THE WAY BACK OUT, MEASURED (the routine's second half; not this lane's code, routed)
+
+The demo upright at 4x, a won road fight, LEAVE pressed with a finger, two runs (a scratch probe timing the way home's parts, every
+frame of the top page and the browser's own long tasks), and FIGHT SCREEN 5's walk with TRACE on the end screen and after LEAVE:
+- LEAVE to the map settled: 6.8 and 9.1 s; the top page's frames at 1.9 to 2.3 a second, the worst 1.1 to 2.2 s.
+- THE FIGHT'S OWN PART IS SMALL: __fightLetGo (every bitmap closed, every canvas emptied) 55 to 57 ms; the fight's frame removed 4 to
+  19 ms; cityFightHome 14 to 18 ms.
+- The way home's one task (MOTION's nfHome wrapper, bohemia_motion.js homeW) 463 to 509 ms (the bar and tray copied, the climb's
+  pictures made); then the climb's own long tasks 280 to 830 ms (the map drawn for the climb's pictures) -> MOTION.
+- The map's job plans (bohemia_job_danger.js planSlice, an idle callback) 208 and 221 ms each, run under the climb: motionBusy() reads
+  BohemiaMotion.busy(), which counts the screen-to-screen changes and not the dive or the climb, and gives up waiting after 1.5 s of
+  motion anyway -> JOBS (count the dive; wait out a climb he is watching).
+- Under the end screen, before LEAVE: one 929 ms task, the phone board's paint (bohemia_phone_board.js paint, in the map's page) ->
+  the phone's lane (UI / FIGHT SCREEN).
+- The map's sheets and frames waking after the fight -> PLUMBER 8 (its __mapSheetsAgain is asked while the climb plays).

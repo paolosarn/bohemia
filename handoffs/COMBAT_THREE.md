@@ -9,7 +9,11 @@ costs a quarter more than straight did (MANC_WATCH, MANC_WORSE, MANC_WORSE_MS); 
 window.__MANC_UNWATCHED the old way. After: his turn on its side 9.6 to 37 fps in four walks, never 4 to 6. The three-pixel setup keeps the kept way (it is cheaper there).
 GATES: A MAN IS DRAWN ONCE 12/1 (M7 new, M7p planted; M3 THE HIT'S RED red the same on main's page); THE FIGHT HOLDS WHAT IT SHOWS 10/0; PATCH LAYERS 11/0.
 TOOL NOTE: FIGHT SCREEN 5's walk runs one device pixel a point (SCALE=3 for his phone's); tools/bohemia_drive_the_demo.js profiles run three. They differ on this.
-NEXT, in order: (1) THE WAY BACK OUT, SMOOTH (the routine's second half: LEAVE to the map 6.3 s at 4x, frames of 200 to 583 ms; the end screen's dark cover ~3.5 s is RUN TWO's);
+THE WAY BACK OUT, MEASURED (record, last section): LEAVE to the map 6.8 to 9.1 s at 4x, the top page at ~2 fps; the fight's own part is 75 ms (__fightLetGo 55, the frame
+removed 4 to 19, cityFightHome 14 to 18). *** FOR MOTION: the way home's task 463 to 509 ms and the climb's long tasks 280 to 830 ms (the map drawn for its pictures). FOR JOBS:
+planSlice's 208 and 221 ms plans run under the climb (motionBusy() reads BohemiaMotion.busy(), which does not count the dive, and gives up after 1.5 s). FOR THE PHONE (UI /
+FIGHT SCREEN): bohemia_phone_board.js paint 929 ms under the end screen. FOR PLUMBER 8: the map's sheets and frames waking under the climb. ***
+NEXT, in order: (1) the fight's own way out is done (75 ms); keep the routes above moving;
 (2) the held art lower: a fight sideways at three pixels opens at zoom 0.508, the glass draws the ground's art itself and groundFullCheck fetches every WHOLE block (233 to
 271 MB of ground) though the half (257 px a tile) covers the glass's 244: fetch the whole only past what the half holds (Paolo 10/10: 'Can't tell difference');
 (3) the earlier jobs below.
