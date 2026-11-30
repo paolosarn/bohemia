@@ -264,8 +264,11 @@ const mineOf = S => S.units.filter(u => u.side === 'you');
   const A = fs.readFileSync(path.join(ROOT, 'slices/BOHEMIA_ALPHA_0_9.html'), 'utf8'), FI = fs.readFileSync(path.join(ROOT, 'slices/BOHEMIA_FIGHT.html'), 'utf8');
   ok('S11a the door hands opts.staff beside the company, none in the pit', /if\(!o\.arena && !window\.__STAFF_OFF\)\{ var BCs = nfCamp\(\); if\(BCs && BCs\.staff\)\{ var sf = BCs\.staff\(\); if\(sf && sf\.length\) o\.staff = sf; \} \}/.test(A));
   ok('S11b after the fight the dead and the taken leave the camp', /BCl\.lose\(r\.id, r\.dead \? 'dead' : 'taken'/.test(A));
-  ok('S11c the hand-back: staff in their own list, never in crew', /staff: FIGHT\.staffOut\(result\)/.test(FI) && /crew: S\.units\.filter\(function \(v\) \{ return v\.side === 'you' && !v\.staff; \}\)/.test(FI));
-  ok('S11d the camp is never his hand\'s', /function crewControlled\(u\) \{ return u && u\.side === 'you' && !u\.staff/.test(FI));
+  /* COMBAT SEVEN 11/30 (rule 499(f), the dog): 'never the camp' became one shared test, fighter(v) (never the camp, never a dog he let go);
+     both legs read that the hand-back and his hand go through it and that it still shuts the staff out */
+  const FIGHTER = /function fighter\(v\) \{ return !!v && !v\.staff && !v\.dog; \}/.test(FI);
+  ok('S11c the hand-back: staff in their own list, never in crew', /staff: FIGHT\.staffOut\(result\)/.test(FI) && FIGHTER && /crew: S\.units\.filter\(function \(v\) \{ return v\.side === 'you' && FIGHT\.fighter\(v\); \}\)/.test(FI));
+  ok('S11d the camp is never his hand\'s', FIGHTER && /function crewControlled\(u\) \{ return u && u\.side === 'you' && FIGHT\.fighter\(u\)/.test(FI));
 }
 
 console.log('THE STAFF FIGHT TOO: ' + pass + ' passed, ' + fail + ' failed' + (PLANT ? ' (PLANTED: ' + red.join(' ') + ')' : ''));

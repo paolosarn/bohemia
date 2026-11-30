@@ -9362,6 +9362,15 @@ GATES = [
      "stake, AUTO halves, never two within the gap; every style on a real kill; the camera never moves; a tap skips; a kill's frames within "
      "3 ms of the same kills with the cams off; rule 379 (ask line 408, 'Toggle kill cams on or off'): the game's default fight never cuts, the "
      "gear's card carries KILL CAMS ON / OFF under FIGHTS, OFF lit, his taps set and clear it. About 12 minutes", True),
+    ('THE DOG, THE WAY OUT AND THE GOOD TILE', ['node', 'gates/the_dog_the_way_out_and_the_good_tile_gate.js'],
+     "COMBAT SEVEN gate, 11/30, VAMILY rules 499 and 500 (Paolo 11/30 playing Battle Brothers from the top: 'I usually release him when all the "
+     "enemies are surrounding me... they will auto aggro to hit me, not my dog'; 'it can be hard, but it doesn't have to be impossible where I have to "
+     "keep re-rolling my saves'; 'I need to pull up to the defensive tile and then do a round swing'). Headless on the fight's own rules: G1 LET GO "
+     "from the belt's dog at 3 AP and 15 fatigue (hounds.json), G2 the dog next to him, the file's numbers, the next turn, it bites, never swung at "
+     "while he is in reach, G3 dead for good, no fear through his line, its kill feeds his men, G4 a dog alone holds no board, G5 AUTO lets it go "
+     "when he is ringed, G6 ours.retreat_guard (Dev Blog 105) by the door's pick, G7 RETREAT mid-board gets more men out with it, G8 the good tiles "
+     "(HIGH, ONLY n) right on 24 boards; the page, upright: P1 the LET GO square and the dog, P2 the tape, P3 the big blade's SWING and SPLIT. "
+     "--plant (LET GO at 4 AP, no guard): G1, G6, G7 red. About 2 min", True),
     ("THE DECOY", ['node', 'gates/the_decoy_gate.js'],
      "COMBAT 7 gate, 11/3, rule 367, ask line 391 (Paolo 11/3: 'did you seriously just walk around with a cardboard cutout... you can set it "
      "down, enemy can as well'): the perk is data; headless his cutout is struck, takes no turn, never swings, holds no zone, never counts as "

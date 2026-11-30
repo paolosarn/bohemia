@@ -41,6 +41,16 @@
    "source": "bb_all/0629_Direwolf.txt",
    "quote": "Direwolves rush you even if they will have no AP left to attack."
   },
+  "wardog": {
+   "value": "rusher",
+   "source": "bb_all/2174_Wardog.txt",
+   "quote": "Dogs rush the enemy. If they have a choice, they prioritize fleeing units, ranged units, specialists and those who is not engaged in melee."
+  },
+  "armored_wardog": {
+   "value": "rusher",
+   "source": "bb_all/2174_Wardog.txt",
+   "quote": "Dogs rush the enemy."
+  },
   "brigand_marauder": {
    "value": "line",
    "source": "bb_all/0293_Brigand Marauder.txt",
