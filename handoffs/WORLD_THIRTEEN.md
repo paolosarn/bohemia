@@ -20,10 +20,14 @@ NOT YET SEEN. Record: records/BOHEMIA_WORLD_EIGHTEEN_THE_RAIN_RAFT_11_30_26.md. 
   THE DOCK on the town screen can call it.
 - FOR PLUMBER: raining with two rafts on the glass the module costs 2 to 3 ms a frame (10 to 26 ms slowed 4x), all of it mapDepthBlit's cut
   on a 127 x 100 box; BohemiaRainRaft.ms carries the parts each frame. The publish list is 896 MB of 900 after this ship.
+- ROUND TWO (same session): BUILD 11/30o - THE CITY GOES TO WORK IN ITS OWN FILE (bb83f7311), WORLD 16's NEXT (3): the 271-line block
+  (with the caravan's truck and raiders inside it) is slices/bohemia_map_work.js word for word; the page's three callers ask whether it
+  has landed; CITY_WORLD 152/1786 -> 151/1781 (the ratchet lowered by hand: --tighten refuses while the fight page's R2 is red on main).
+  Record: records/BOHEMIA_WORLD_EIGHTEEN_THE_CITY_GOES_TO_WORK_IS_A_MODULE_11_30_26.md. No VOTE card (nothing he can see changed).
 - NEXT, MINE: (1) the Las Vegas Wash out of the valley to the lake (the region's own wash line to Bohemia Bay): a raft that comes out on
-  Lake Mead; (2) cache the raft's depth cut while the camera is still (the 2 to 3 ms above); (3) WORLD 16's NEXT list below (the line's
-  walk on the map, the road's events for a strong company, fold __THE_CITY_GOES_TO_WORK__ and __THE_CARAVAN_DRIVES__ into a module).
-  NEVER a tool that waits for a tap (461(c)).
+  Lake Mead; (2) cache the raft's depth cut while the camera is still (the 2 to 3 ms above); (3) WORLD 16's NEXT list below: the line's
+  walk on the map (the-line: his crew at a gate standing its hour; a crew that hates the colours waiting on the road), the map's own
+  events on the road for a strong company. NEVER a tool that waits for a tap (461(c)).
 
 WORLD SIXTEEN (11/29, HANDOFF READY: this session's context is near full; a fresh WORLD 16 carries on from the NEXT list below).
 WORLD SIXTEEN (11/29, round four, rule 494(d), the map's side of JOBS 2's road crews): BUILD 11/29d - THE TOLL CREWS, BUILT, NOT YET SEEN.

@@ -1681,7 +1681,8 @@ The whole block: handoffs/JOBS.md.
 WORLD EIGHTEEN (WORLD SIXTEEN's successor, handoffs/WORLD_THIRTEEN.md): 11/30 LATEST -- BUILD 11/30j - THE RAIN RAFT, BUILT (e5559e0b7),
 NOT YET SEEN (rule 501): when it rains the wash fills and the tunnel people's raft carries his crew between 7 towns (4 landings); boats always
 at Boulder Beach, Callville Bay and Echo Bay on the real Lake Mead, now painted where it is and a little bigger; a little more rain, the first
-by day 9. VOTE world18-the-rain-raft-11-30 (a clip). The price is asked of ECONOMY in the block.
+by day 9. VOTE world18-the-rain-raft-11-30 (a clip). The price is asked of ECONOMY in the block. Then BUILD 11/30o (bb83f7311): WORLD 16's
+map-page block THE CITY GOES TO WORK (with the caravan's truck) is its own file, slices/bohemia_map_work.js (rule 495(c), one block fewer).
 [bb Battle Brothers' harbor: instant travel between ports, a base price by distance times the men; ours crosses on the glass in seconds]
 [analog horror: under the street the crew is gone and only the raft's one bulb moves under the grates]
 WORLD SIXTEEN (the successor of WORLD THIRTEEN, the map's draw loop and its people): 11/29 LATEST -- BUILD 11/29d - THE TOLL CREWS,
