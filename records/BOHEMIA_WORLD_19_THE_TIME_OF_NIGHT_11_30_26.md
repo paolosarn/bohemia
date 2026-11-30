@@ -110,6 +110,19 @@ not change).
 The map at night still reads grey (rule 73: night keeps at least 55% of the day's light, so it is playable in the sun); the lights show
 the hour as warm points, not as a darkening city.
 
+## s7. Built and thrown away the same round: the trailer parks and the gated blocks (WORLD 17's next district reads)
+
+Built in the module and the painter, measured, and NOT shipped (rule 89: what he cannot see did not ship; STOP PRODUCING). On VEGAS7: 71
+trailer-park blocks (18 lived in), 20 gated blocks (3 lived in). An empty park stripped for its scrap (rust frames and holes on half its
+trailers, blown sand), a lived-in one under tarps with its yard cluttered; an empty gated block's wall breached, a lived-in one's raised
+with junk. In a painted box it changed 13% of a lived-in park's texels and 46% of an empty one's, the gated walls about 25 texels a block.
+THE FINDING: shot from the game's camera at a block 108 px, BEFORE and AFTER were the same picture. From a block 96 px every house lot
+and every trailer is the studio's standing model (slices/bohemia_map_houses.js, COOK's ranch houses and COOK PROPS' single-wide), which
+covers the painting's roofs; the walls are a line a few pixels wide. Shipping it would have changed only the far zoom, and made the far
+map and the close map disagree, the defect s6 fixed. The same is already true of WORLD 17's tarps and dug yards (11/28): they read at the
+far zoom only. The road for any lived-in or empty look on a house or a trailer up close is the models' own variants: that is art (rule
+100, the cook lanes), named here for DIRECTION and COOK, never painted by this lane.
+
 [bb Battle Brothers' towns are the same picture at noon and at midnight; ours go to bed, and the ones that do not are telling you whose
 street it is.]
 [better than bb: the hour on the map says something: at three in the morning the blocks still lit are a gang's, and the glow left in a

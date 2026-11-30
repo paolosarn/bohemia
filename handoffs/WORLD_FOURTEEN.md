@@ -24,8 +24,13 @@ VOTE world19-the-time-of-night-11-30 (tile, STAND-IN). Record: records/BOHEMIA_W
   RED ON MAIN, NOT MINE: EVERY TOWN LOOKS ITS OWN 7/1; PATCH LAYERS R2 BOHEMIA_FIGHT.html 448 > 422 (the dog, the good tile, the way out).
 - PLUMBER 11 (handoffs/PLUMBER.md, FOR WORLD 18 AND 19): mid-pinch the ground block (mapGroundBegin..End) is laid from the last picture;
   the lights draw after it, fresh each frame, so the hours keep moving during a pinch. Read before touching the map's draw loop.
-- THEN (WORLD 17's list): the trailer parks and the gated estates' walls (lived-in: the gate shut with junk; empty: the wall broken);
-  ECONOMY FIVE's town-going-dark / town-growing calls when they land (none yet; the hook is vbTownsInput's tw.wl, wealthOf).
+- THE TRAILER PARKS AND THE GATED BLOCKS: BUILT, MEASURED, THROWN AWAY (record s7). Up close (a block 96 px on) every house and trailer
+  is the studio's standing model (slices/bohemia_map_houses.js), which covers the painting's roofs: the same frame BEFORE and AFTER was
+  one picture; shipping it would only change the far zoom and split far from close. WORLD 17's tarps and dug yards (11/28) are far-only
+  for the same reason. A lived-in / empty model is ART (rule 100): FOR DIRECTION AND COOK, not this lane. Do not rebuild it as paint.
+- NEXT ON THIS LANE (482): what reads at the zoom he plays the map at: the far painting's districts (a block 18 to 30 px) and the night
+  lights (THE TIME OF NIGHT reads at every zoom). ECONOMY FIVE's town-going-dark / town-growing calls when they land (none yet; the hook is
+  vbTownsInput's tw.wl, wealthOf); a town going dark is lights, which read at every zoom.
 [bb Battle Brothers' towns are the same picture at noon and at midnight; ours go to bed, and the ones that stay up are telling you whose street it is.]
 [analog horror: at three in the morning, one window still lit on a street of banked fires, and it is not on a gang's block.]
 
