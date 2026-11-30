@@ -1,3 +1,26 @@
+STAFF 4 (staff4-01gkdyus, took over from STAFF 3's HANDOFF READY): rule 499(h)(k), rule 502(d). Written only by this lane.
+*** 11/30 LATEST -- BUILD 11/30s - EARNED THE BATTLE BROTHERS WAY (9db61f0f0), BUILT, NOT YET SEEN (rule 499(h), 499(k)). Record:
+records/BOHEMIA_STAFF_FOUR_EARNED_THE_BATTLE_BROTHERS_WAY_11_30_26.md. VOTE staff4-earned-the-battle-brothers-way-11-30. ***
+(a) 16 of 18 followers open by Battle Brothers' own requirement (retinue.json earn: 'bb' word for word, 'as_bb'); the Scavenger open
+from the start; the Cook (no food kinds) and the Alchemist (no crafting) keep stand-ins and say why. The camp book counts each deed
+where it happens: did(kind, key, more, count) for mend/treat/sell_trade/discovered/legendary/raid/retire_hurt, most(what, n) for
+roster/named/bar/valley_towns (named and bar read live), allOf('valley_towns', n) from the map's ctBases (13, less 'Custom').
+HOME BASE's evaluator knows 'did' and 'most' ('all' true: against how many there are).
+(b) OURS ON TOP: the end screen's __THE_CAMP_OPENS__ (the shell hands fight.campOpened after the won fight's did); on the map
+slices/bohemia_camp_moments.js (new): his best man (BohemiaYourPlace.who, else campSpeaker) says his name's rank ('OUR NAME'),
+a new place by the fire ('BY THE FIRE', only while one stands empty) and a follower earned on the map, in the map's voice
+(BohemiaMaterials.ten.say) and as his feed post; once each (BohemiaCamp.seen), a new game quiet. Voice tags stay short: past
+about 19 letters the tag runs under the phone (seen).
+(c) GATE FOLLOWERS ARE EARNED 11/0, IN THE SUITE NOW (STAFF 3 never registered it); AS_BB_FLOOR 16 may only rise. SETTLEMENT
+SCREEN's hall-hire leg re-aimed to earn first (red since 11/30d). THE STAFF FIGHT TOO: the full S10 runs past 10 min on this box
+(--quick 38/0). Phone proof tools/bohemia_staff_followers_earned_on_the_phone.js [--alpha] F1-F5.
+NEXT, IN ORDER: (1) RULE 502(d) THE CAMP'S PEOPLE FEAR GUNS (Paolo angry 11/30: 'My staff are not optimized to be scared of ranged
+weapons'): out of a shooter's line, behind the cart or cover, never in the open against guns (ai.json staff_ground, staffGround in
+the fight); (2) the end screen's row walked on the phone (needs a beast fight; a hunt job's fight); (3) the Cook and the Alchemist
+the day food has kinds and the game crafts; (4) STAFF 3's list: his fist on the handle, the fold of this lane's blocks.
+[bb Battle Brothers: each follower's page names one thing you did; do it and he is yours to buy; a slot that opens empty is said once]
+[analog horror: DESI's face in the corner of the map, a helmet and a flat mouth, saying the valley has a word for you now]
+
 STAFF 3 (staff3-01gkdyuv, took over from STAFF 2's HANDOFF READY): rule 471 (THE STAFF PUSH A CART), rules 482, 495. Written only by this lane.
 *** 11/30 HANDOFF READY (context near full) -- FOR THE NEXT STAFF: BUILD 11/30d - FOLLOWERS ARE EARNED, BUILT, NOT YET SEEN (rule 499,
 his note 3). Record records/BOHEMIA_STAFF_THREE_FOLLOWERS_ARE_EARNED_11_30_26.md. VOTE staff3-followers-are-earned-11-30. ***
