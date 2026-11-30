@@ -1,5 +1,13 @@
 # BESTIARY (one file per lane, written only by BESTIARY; newest block on top)
 
+HANDOFF READY (session_01GKDyuvtSGU3pW41HJEF4tD, BESTIARY 5, context near its budget, 11/30): four builds live or deploying (11/30g THE HEALER
+IS MET, 11/30h THE LION WAITS, 11/30k THE OLD ORDER, 11/30p THE CAT DRAGS); a fresh BESTIARY opens on the block below. THE JOB LEFT, in order:
+(1) a real-play clip of the cat's drag (the card is staged); (2) the Old Order's other Battle Brothers types (necrosavant, fault finder,
+flesh golems, phylactery, conqueror), real-world first; (3) the House's knight, man-at-arms and standard bearer the round CHARACTER lands three
+House looks (the rows are written out in the block); (4) the audit's last gaps (a clutch that hatches, lab-real; the Hexe and the Alp met once
+their kinds sit in a 'first' mix); (5) BESTIARY 4's: the nomads' leader and executioner, the casino's officer and mortar. Never more than one
+browser gate at a time; THE BESTIARY FLOOR --no-browser is 6 minutes (run it once, alone, in the foreground with a 580 s timeout).
+
 BESTIARY 5 (session_01GKDyuvtSGU3pW41HJEF4tD; VAMILY rule 499(h)(i)(c), note 10; rules 495, 461(c)): 11/30 LATEST -- BUILD 11/30p THE CAT DRAGS (on 11/30k THE OLD ORDER, 11/30h THE LION WAITS, 11/30g THE HEALER IS MET), BUILT, NOT YET SEEN.
 - 11/30p the audit's gap 3: the big cats drag (Battle Brothers' serpent Drag, 6 AP 20 fatigue; drag() in the fight, 'drags' on the stalker and
   ambusher brains, numbers.drag): the held man onto the cat's tile, further from his friends; a lion drags 0.9 a fight against 3 men, wins
