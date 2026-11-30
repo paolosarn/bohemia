@@ -160,3 +160,26 @@ FOR THE LANES: BESTIARY (a fresh chat) makes the bear and the sloth roam where h
 the beast's bar refilling) and audits EVERY Battle Brothers beast's special the same way (in the data, wired in the fight,
 seen on screen, MET in play), Battle Brothers first, then ours (rule 499(h)); JOBS adds Battle Brothers' beast-hunt contracts
 (Hunting Unholds and Roaming Beasts first) that send him to them.
+
+## NOTE 11 (11/30): THE SECOND MAN, AND THE GAME CHANGES
+HIS WORDS: 'is a got him on day 25 of Battle Brothers. Day 23 or 24. But his background is a wild man. Strong stats all around.
+And stars in melee defense, melee offense, and health. Ideally, I would want him to have stars in fatigue. But now that the game
+became a little different, I was kind of running through everyone with my single guy. But now that I got this second guy, like
+I'm trying to keep him alive. Wildmen get a boost of stamina, and fatigue is super important for the end game and wearing heavy
+armor and stuff. I mean, a method could be that I have him run away so that we can still get experience. Not as much though. Or
+I can just have him right behind my other guy. And anyone trying to attack my weak guy, my strong ass guy will kill, right? So
+they both have dogs right now. And yeah.'
+CHECKED (bb_all/2209_Wildman (Background), 1926_Talents, 1165_Level and Experience): the Wildman is a cheap hire (12 a day)
+with a strong body and a big stamina pool. Every new man has stars on up to three stats (one star 60%, two 30%, three 10%); a
+star raises the roll on that stat at every level up, so stars decide what a man becomes. A kill's experience goes 20% to the
+killer and 80% shared by the whole party, so a weak man who just stays in the fight still grows. Heavy armour eats fatigue, so
+fatigue (stamina) decides who can wear the heavy gear late.
+WHAT IT MEANS: the game changes when the second man joins. Alone he ran through everyone; now the play is KEEP THE NEW MAN
+ALIVE: put him right behind the strong man, the enemy goes for the weak one, and the strong man kills whoever tries. He reads a
+recruit by his stars and wants the right stars for the late game.
+OURS: the stars exist (engine/bohemia_roster.js, 60/30/10 on up to three stats); the 20/80 experience split is in the fight
+(slices/BOHEMIA_FIGHT.html 'a kill's experience: 20% to the killer, 80% shared'); a level-up pick exists (CHARACTER 5). FOR THE
+LANES: COMBAT checks the enemy goes for the weak new man, that standing in front of him really shields him (the zone of control:
+walking past the strong man costs a free hit) and that heavy armour eats stamina; CHARACTER shows each man's stars plainly on his
+card and at hiring the way Battle Brothers does, in Battle Brothers' words first with his beside them (stamina = fatigue,
+confidence = resolve, speed = initiative).
