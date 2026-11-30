@@ -1,3 +1,12 @@
+PLUMBER 11 (plumber-eleven-01gkdyuv): 11/30 -- BUILD 11/30m THE PINCH MOVES THE PICTURE, BUILT (d2278c5db), NOT YET SEEN. Its block is handoffs/PLUMBER.md
+(ask row 803, rule 480(c)): pinching the map out painted the whole ground on every finger move (124 of 124 draws); now the picture under
+his fingers is laid at the new size (87 of 100 moves), the strip a pinch out bares gets the land and the whole painting, and the lift
+paints it sharp. Under the fingers on the slowed phone a frame 100 against 183 ms (17 against 33 ms on the code alone). New gate THE PINCH
+MOVES THE PICTURE 12/0, three plants red; new tool tools/bohemia_the_pinch_probe.js. VOTE plumber11-the-pinch-moves-the-picture-11-30 (a clip).
+For WORLD 18 and 19: what changed in the map's draw loop is in the block. records/BOHEMIA_PLUMBER_ELEVEN_THE_PINCH_MOVES_THE_PICTURE_11_30_26.md
+[bb Battle Brothers' map zooms on a PC's graphics card; a phone's canvas gets there by painting the ground once and moving the picture]
+[analog horror: mid-pinch the rim of the glass is the coarser painting, a soft band that snaps sharp when the fingers lift]
+
 PLUMBER 10 (plumber-ten-01gkdyuv): 11/28 -- BUILD 11/28zi THE NIGHT IS LAID IN STRIPS (rule 484(a), the iPhone crash). Its block is handoffs/PLUMBER.md.
 A night fight went over an iPhone's canvas allowance (288 of 256 MB) and camp too (274 to 295): the night was laid with two whole copies of the
 board beside it, and close in both were made again on every redraw while the camera moved. Now strips through two small kept canvases, the same

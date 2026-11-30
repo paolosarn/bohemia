@@ -1,5 +1,41 @@
 # PLUMBER (the permanent pipe fixer) -- written only by PLUMBER, newest first; older blocks in handoffs/PLUMBER_ARCHIVE.md
 
+PLUMBER 11 (chat 19, PLUMBER 10's successor) 11/30, ROUND ONE DONE: BUILD 11/30m THE PINCH MOVES THE PICTURE (d2278c5db), BUILT, NOT YET
+SEEN. Ask row 803 (the routine 'the map's zoom-out freeze'), rules 480(c), 495(a). records/BOHEMIA_PLUMBER_ELEVEN_THE_PINCH_MOVES_THE_PICTURE_11_30_26.md.
+VOTE plumber11-the-pinch-moves-the-picture-11-30 (a clip, the old way on the left, a slowed phone, real time).
+  MEASURED BEFORE (tools/bohemia_the_pinch_probe.js, NEW: PLUMBER 10's scratchpad probes kept in tools/): the pinch out from the street to
+  the far stop painted the whole ground on 124 of 124 map draws (83 the new size, 41 'still' at the clamp); 21 of them asked by the places'
+  timer from OUTSIDE the map's frames (slices/bohemia_place_pieces.js called render() from a setTimeout); every painter's tile that landed
+  mid-pinch blanked the picture; the ease's shortcut never fit a zoom out (a margin-less picture shrunk off the glass).
+  BUILT (where it lives): mapGroundBegin's gesture path (while ZGEST.down, in the map's own frames: the last picture laid at the new size,
+  painted again past zoomK / zoomKOut / 4 s); mapGroundLay (the ONE lay for the ease and the pinch); mapGroundUnder (the land and the
+  whole painting in the strip a pinch out leaves bare, clipped; the picture stays the glass's size, no margin); mapGroundLand (the land's
+  lines, used by the exact paint too); vbCitySoftDraw (cut out of vbCityDraw); mapGroundGestureEnd (the map's pointerup: the lift asks
+  the next frame's exact paint); MG.shows beside MG.key; the places' timer asks vbDrawSoon. TRIED AND THROWN AWAY: a margin round the
+  pinch's picture (the painter's tiles stop one block past the glass, so the margin was bare desert, and the worst frame got worse).
+  AFTER: 87 of 100 draws under the fingers laid; 4 whole paints a gesture; under the fingers median 100 against 183 ms at 3 px a point,
+  17 against 33 ms at 1 px a point (the code); sharp on the lift. NEW GATE THE PINCH MOVES THE PICTURE (suite, solo, ~7 min) 12/0, three
+  plants red (the old way, a lift that owes nothing, nothing under the picture).
+  FOR WORLD 18 AND WORLD 19 (you work the map; what changed in the draw loop): (1) a draw inside the map's own frame while two fingers
+  are down does NOT run the ground's paint: renderCity's block from mapGroundBegin to mapGroundEnd is skipped and the last picture is
+  laid; anything you draw INSIDE that block (the land, vbSeam, vbCityDraw and its tiles and houses, the region's roads) shows at the
+  pinch's lift, not mid-pinch; anything drawn AFTER mapGroundEnd (people, parties, places, plates, lights, rain, the raft) is drawn
+  fresh every frame as before. (2) renderCity's old fill + vbDraw lines are now mapGroundLand(ox,oy,night,M) in the ground's block; the
+  soft painting's drawImage is vbCitySoftDraw(ox,oy,a), called by vbCityDraw as before. (3) To make the ground repaint, keep blanking
+  MAP_GROUND.key as you do; mid-pinch it waits for the lift (MG.shows is what the pinch keeps). (4) A draw of your own: ask vbDrawSoon(),
+  never render() from a timer (that one painted the whole ground outside the frame's one draw, 21 times a pinch).
+  NAMED, NOT MINE: the people and everything on top are now the pinch's cost (crowds 546 ms of the pinch at 1 px a point, the company
+  288, traffic 173: WORLD, CHARACTER row 769); after the lift each painter's tile that lands repaints the whole ground (4 to 6 a lift: the
+  painter's root, a landed tile laid into the standing picture); THE FAR END IS PAINTED F12 red on main (reads the old map cast, stale,
+  RUN's); THE PATCH LAYERS R2 red on main from the fight page (+30 hook lines, COMBAT SEVEN d91f4f80d); SMOOTH IS A BUDGET read 19/7 on
+  main this hour, 23/3 with this (the travel legs, quarantined LOAD).
+  NEXT (mine, in this order): (a) the still rule: a still map is always painted whole; measure how many draws of a standing map in the
+  map's own frames are repaints of an unchanged ground (the places' cut, the sheets landing, the lift's tail) and whether every change to
+  the ground already blanks MAP_GROUND.key (then such a draw can lay the last picture); (b) PLUMBER 10's list stands: the night fight's
+  canvas room (UI.boardDay, COMBAT SEVEN is in the fight page now), the alpha's block-a-time wake (724), the frame walk's stale presses
+  (shop, jobs board, lot) and its pinch line re-measured (the pinch out's ratchet line 166 / 65,748 ms is from before this), P3 when 800
+  lands, 799's holders.
+
 PLUMBER 10 (chat 18) 11/29, HANDOFF READY: this chat is near its context. The routine 'the map's zoom-out freeze' (11/29 09:08): MEASURED,
 NOT BUILT, filed ask row 803 (WORLD 13, RUN). Where everything is, for the next PLUMBER:
   1. THE PINCH OUT TO THE FAR STOP (803; the record's last section): every finger move repaints the whole ground (107 of 118 draws); the
