@@ -110,3 +110,19 @@ OURS: rule 494 already gives us every kind of job (caravans, The Road, The Line,
 harder thing always. FOR THE BATCH: JOBS checks we have a get-back-what-was-stolen job; that the job list starts small and
 grows with his name the way Battle Brothers' does; and that EVERY plain job carries a small chance to turn (a worse crowd at
 the end of the tracks, or a stranger with a better offer that costs you the town).
+
+## NOTE 7 (11/30): HE SPAWNED A GREATSWORD; HARD, NEVER IMPOSSIBLE (THIS ONE IS A RULING: VAMILY rule 500)
+HIS WORDS: 'Oh, and I forgot to mention I spawned myself in a great sword that's like rare. Yeah. So I did cheat a little bit,
+but Battle Brothers is hard as fuck, bro. For real. Like the early game is the hardest part of the game. And I'm not trying to
+pussy out or nothing, but like that's the reality, and that's one thing I want our game to like at least recognize. Like it
+can be hard, but it doesn't have to be like impossible where I have to keep re-rolling my saves, you know?'
+CHECKED (bb_all/0908_Greatsword): the Greatsword is worth 3,200 crowns, 85 to 100 damage, the same four moves as the longsword
+(Overhead Strike, Split, Swing for three, Split Shield), heavier. So the longsword play in note 4 still holds, harder hitting.
+WHAT IT MEANS: even on the easiest setting, Battle Brothers' first hours pushed him to cheat. In Battle Brothers the start is
+the hardest part (few men, thin gear, little money) and a loss can end the company, so players reload old saves to undo it.
+OURS (rule 500): hard is fine, impossible is not. THE BAR: a player never has to reload a save to keep going. Most of it
+is already ruled: the main man never dies (the third votes); the Lone Wolf who loses wakes up in the nearest town; a struck man
+is 20% dead, else hurt for a long time. FOR THE BATCH: TUNING writes down how hard the start should be against Battle Brothers'
+easiest; JOBS makes sure a fresh crew always sees jobs it can win and the danger shows honestly before he takes it; COMBAT
+makes sure a losing fight always has a way out (back off and live); ECONOMY makes sure a bad loss costs money and men but always
+leaves a road back (cheap men to hire, a cheap job to do).
