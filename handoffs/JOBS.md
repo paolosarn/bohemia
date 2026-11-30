@@ -2,7 +2,7 @@
 
 HANDOFF READY (session_01GKDyuunbmA8XDuHfDsuDVe, JOBS 2, context near its budget, 11/30): a fresh JOBS opens on this block.
 LATEST: BUILD 11/30e - THE BEAST HUNTS, BUILT, NOT YET SEEN (rule 499 (h)(i); ask row 818). VOTE jobs2-the-beast-hunts-11-30. Record
-records/BOHEMIA_JOBS_TWO_THE_BEAST_HUNTS_11_30_26.md. Before it: 11/30b GET IT BACK (Return Item, every plain job can turn), 11/29c WALK
+records/BOHEMIA_JOBS_TWO_THE_BEAST_HUNTS_11_30_26.md (content 21d6111c1). Before it: 11/30b GET IT BACK (Return Item, every plain job can turn), 11/29c WALK
 HER SAFE, BURN IT, 11/28t THE ROAD AND THE LINE, 11/27zzd THE CARAVAN GOES TOWN TO TOWN (their blocks below).
 - THE BEAST HUNTS: three hunt-kind rows for BESTIARY 5's healers (jb-hunt-bear, jb-hunt-sloth: one beast; jb-hunt-two-bears: two lone
   ones), every town's, rare 0.5 (rule 389's giants are few); gate GET IT BACK G6 (each plans as a hunt, its fights those beasts). FIXED:
