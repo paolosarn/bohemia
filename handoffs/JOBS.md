@@ -1,6 +1,24 @@
 # JOBS (one file per lane, written only by JOBS; newest block on top)
 
-JOBS TWO (session_01GKDyuunbmA8XDuHfDsuDVe): 11/29 LATEST -- BUILD 11/29c - WALK HER SAFE, BURN IT, BUILT, NOT YET SEEN (rule 494; ask row
+JOBS TWO (session_01GKDyuunbmA8XDuHfDsuDVe): 11/30 LATEST -- BUILD 11/30b - GET IT BACK, BUILT, NOT YET SEEN (rules 499 note 6, 500; ask rows
+811, 812). VOTE jobs2-get-it-back-11-30 (STAND-IN: the stranger's card on the phone). Record records/BOHEMIA_JOBS_TWO_GET_IT_BACK_11_30_26.md.
+- (a) kind stolen (GET IT BACK, Battle Brothers' Return Item): spot with a 30-minute read of the tracks, spot with the thieves' fight,
+  client; five people (jb-stolen-*), one and two skulls, no town of their own.
+- (b) slices/bohemia_job_kinds.js makeLegs __EVERY_PLAIN_JOB_CAN_TURN__: k.turns (several turns, one roll; a single twist plays as
+  before); legTalk pay_x (a choice paid as a share of the job); engine/bohemia_job_pay.js counts every turn (a marked line, ECONOMY's
+  file). stolen: worse_crowd 0.15, better_offer 0.15 (go 'lost', pay_x 1.5); 13 leg-told kinds that fight: worse_crowd 0.1. The kinds
+  file's 13 multi-line kinds were re-written one line each (json, same content).
+- (c) checked: job_clout.json opens the big work with his name; ours mixes kinds early on purpose (rule 494).
+- (d) checked: a new crew sees 17 to 23 green jobs on day 1; the turn is on the card. NOTE 1 FOUND: a first job's thugs each carry a
+  pistol (rule 489(a)); Battle Brothers' early thugs carry none: A FORK FOR THE COORDINATOR (rule 489 or note 1 for the first days).
+- GATES: GET IT BACK 5/0 (new; G2 the odds and the card over 3,900 plans; G3 and G4 played on the demo; BACK_SHOT=file the picture),
+  THE KINDS HE MEETS 4/0 files, THE NEW KINDS 6/0, THE NIGHT, THE TURN AND THE BID 7/0, EVERY FOE AGREES 4/0, A JOB HAS ONE DOOR 4/0,
+  pay 23/0, DEMO BUILD 25/0, DEMO IS CURRENT 16/0. NOT RUN this round: EVERY JOB KIND (live, 7 min; 13 kinds can now turn).
+- NEXT: (1) 493(c) the company's next goal on the phone, a face says it (bb_all/0053 Ambitions, GROK_123; reuse HOME BASE 6's best man).
+  (2) 497(b) the job ways in: the line fits the lookout, a delivery the stall (told to HOME BASE 6). (3) GAP 3 draw him out, GAP 4 the
+  dirty work. (4) THE JOBS' PART roster read. (5) run EVERY JOB KIND once on the turns.
+
+JOBS TWO (session_01GKDyuunbmA8XDuHfDsuDVe): 11/29 -- BUILD 11/29c - WALK HER SAFE, BURN IT, BUILT, NOT YET SEEN (rule 494; ask row
 776). VOTE jobs2-walk-her-safe-11-29 and jobs2-burn-it-11-29 (STAND-INS: each card on its town's board). Record
 records/BOHEMIA_JOBS_TWO_WALK_HER_SAFE_AND_BURN_IT_11_29_26.md. Content dda0cf484.
 - Measured: of the coordinator's four, ESCORT (envoy) and BURN were one job each; WATCH (3) and GET (11) had enough. Built: three escorts

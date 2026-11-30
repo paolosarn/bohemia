@@ -300,38 +300,7 @@
       },
       "draft": true
     },
-    "bounty": {
-      "verb": "BOUNTY",
-      "word": "BOUNTY",
-      "bb": "Bounty (Confront a named man)",
-      "blocks": [
-        8,
-        16
-      ],
-      "plays": "a named man at a place out there who only comes out after dark; he waits for dark there; the man and his boys are the fight; back with proof to be paid",
-      "legs": [
-        {
-          "go": "spot",
-          "blocks": [
-            8,
-            16
-          ],
-          "act": "BOUNTY",
-          "name": "CHUY LENTO",
-          "dark": true,
-          "fight": {
-            "foe": "brigands",
-            "n": "party",
-            "label": "Chuy Lento and his boys"
-          },
-          "say": "Chuy Lento is done. You take his red ring for proof."
-        },
-        {
-          "go": "client"
-        }
-      ],
-      "draft": true
-    },
+    "bounty": {"verb": "BOUNTY", "word": "BOUNTY", "bb": "Bounty (Confront a named man)", "blocks": [8, 16], "plays": "a named man at a place out there who only comes out after dark; he waits for dark there; the man and his boys are the fight; back with proof to be paid", "legs": [{"go": "spot", "blocks": [8, 16], "act": "BOUNTY", "name": "CHUY LENTO", "dark": true, "fight": {"foe": "brigands", "n": "party", "label": "Chuy Lento and his boys"}, "say": "Chuy Lento is done. You take his red ring for proof."}, {"go": "client"}], "draft": true, "turns": [{"id": "worse_crowd", "rate": 0.1, "at": 1, "leg": {"go": "again", "at": 0, "act": "FIGHT", "name": "A WORSE CROWD", "fight": {"foe": "brigands", "n": "party", "share": 0.65, "share_why": "JOBS 2 11/30: two fights of one job share its contract, job_contract.split 2 (0.65); TUNING's one table section Y", "label": "a worse crowd than anybody said"}, "say": "There were more of them than anybody said. It is done anyway."}}], "turns_why": "JOBS 2 11/30 __EVERY_PLAIN_JOB_CAN_TURN__ (Paolo's note 6): one time in ten a worse crowd than the client said, Battle Brothers' Return Item's 15% made small for every plain job; shown on the card when it is the job's (rule 500)"},
     "scout": {
       "verb": "SCOUT",
       "word": "SCOUT",
@@ -378,147 +347,9 @@
       ],
       "draft": true
     },
-    "burn": {
-      "verb": "BURN",
-      "word": "BURN",
-      "bb": "Raze",
-      "blocks": [
-        6,
-        12
-      ],
-      "plays": "a rival's stockpile out there; its watchmen are the fight; it burns; the people it belonged to think less of the client's helpers; back to be paid",
-      "legs": [
-        {
-          "go": "spot",
-          "blocks": [
-            6,
-            12
-          ],
-          "act": "BURN",
-          "name": "THE TIRE YARD",
-          "fight": {
-            "foe": "brigands",
-            "n": "party",
-            "share": 0.4,
-            "share_why": "JOBS 11/10 (rule 443(c)): the row's two men, now a share of the contract (two at Battle Brothers' floor, more as the company grows); TUNING's one table section Y",
-            "label": "the yard's watchmen"
-          },
-          "say": "It goes up black. Everybody in the valley will see that smoke tonight.",
-          "fx": {
-            "mood": {
-              "act": "minor_offensive_action",
-              "place": "near"
-            }
-          }
-        },
-        {
-          "go": "client"
-        }
-      ],
-      "draft": true
-    },
-    "collect": {
-      "verb": "COLLECT",
-      "word": "COLLECT",
-      "bb": "Collect a debt (our own: the economy is the story)",
-      "blocks": [
-        5,
-        11
-      ],
-      "plays": "a man who owes the client, out there; he talks; take it all (his nephews are the fight), take half and leave, or pay his debt yourself; back to the client",
-      "legs": [
-        {
-          "go": "spot",
-          "blocks": [
-            5,
-            11
-          ],
-          "act": "COLLECT",
-          "name": "DON BETO",
-          "fight": {
-            "foe": "brigands",
-            "n": "party",
-            "share": 0.67,
-            "share_why": "JOBS 11/10 (rule 443(c)): the row's two men, now a share of the contract (two at Battle Brothers' floor, more as the company grows); TUNING's one table section Y",
-            "label": "Don Beto's nephews"
-          },
-          "talk": {
-            "name": "DON BETO",
-            "look": "cast_apron",
-            "from": "a man fixing a fan with no motor",
-            "says": "Sí, sí, I owe. Forty batteries, I know the number, I dream the number. But mira, my kids eat with what I have. Take it and they don't. So. What kind of man are you?",
-            "opts": [
-              {
-                "t": "Take all of it.",
-                "go": "fight",
-                "fx": {
-                  "say": "Then you take it from my nephews first. ¡Muchachos!"
-                }
-              },
-              {
-                "t": "Take half. Leave him the rest.",
-                "go": "next",
-                "pay": 0.5,
-                "fx": {
-                  "mood": {
-                    "act": "civilian_contract_poor",
-                    "place": "near"
-                  },
-                  "say": "Half. Okay. Half I can live with. Dios te bendiga."
-                }
-              },
-              {
-                "t": "Pay his debt yourself: 20 batteries.",
-                "go": "next",
-                "fx": {
-                  "bats": -20,
-                  "mood": {
-                    "act": "favor",
-                    "place": "near"
-                  },
-                  "say": "You... why? Okay. Okay. I won't forget this. Nobody on this street will."
-                }
-              }
-            ]
-          }
-        },
-        {
-          "go": "client"
-        }
-      ],
-      "draft": true
-    },
-    "big-game": {
-      "verb": "BIG GAME",
-      "word": "BIG GAME",
-      "bb": "Big Game Hunt",
-      "blocks": [
-        10,
-        20
-      ],
-      "plays": "one beast, the big one, far out; one fight against it alone; back with the skin to be paid",
-      "legs": [
-        {
-          "go": "far",
-          "blocks": [
-            10,
-            20
-          ],
-          "act": "BIG GAME",
-          "name": "THE OLD LION",
-          "fight": {
-            "foe": "prides",
-            "n": 1,
-            "label": "the lab lion"
-          },
-          "say": "The old lion is down. It took six of you to drag the skin."
-        },
-        {
-          "go": "client"
-        }
-      ],
-      "draft": true
-    },
+    "burn": {"verb": "BURN", "word": "BURN", "bb": "Raze", "blocks": [6, 12], "plays": "a rival's stockpile out there; its watchmen are the fight; it burns; the people it belonged to think less of the client's helpers; back to be paid", "legs": [{"go": "spot", "blocks": [6, 12], "act": "BURN", "name": "THE TIRE YARD", "fight": {"foe": "brigands", "n": "party", "share": 0.4, "share_why": "JOBS 11/10 (rule 443(c)): the row's two men, now a share of the contract (two at Battle Brothers' floor, more as the company grows); TUNING's one table section Y", "label": "the yard's watchmen"}, "say": "It goes up black. Everybody in the valley will see that smoke tonight.", "fx": {"mood": {"act": "minor_offensive_action", "place": "near"}}}, {"go": "client"}], "draft": true, "turns": [{"id": "worse_crowd", "rate": 0.1, "at": 1, "leg": {"go": "again", "at": 0, "act": "FIGHT", "name": "A WORSE CROWD", "fight": {"foe": "brigands", "n": "party", "share": 0.65, "share_why": "JOBS 2 11/30: two fights of one job share its contract, job_contract.split 2 (0.65); TUNING's one table section Y", "label": "a worse crowd than anybody said"}, "say": "There were more of them than anybody said. It is done anyway."}}], "turns_why": "JOBS 2 11/30 __EVERY_PLAIN_JOB_CAN_TURN__ (Paolo's note 6): one time in ten a worse crowd than the client said, Battle Brothers' Return Item's 15% made small for every plain job; shown on the card when it is the job's (rule 500)"},
+    "collect": {"verb": "COLLECT", "word": "COLLECT", "bb": "Collect a debt (our own: the economy is the story)", "blocks": [5, 11], "plays": "a man who owes the client, out there; he talks; take it all (his nephews are the fight), take half and leave, or pay his debt yourself; back to the client", "legs": [{"go": "spot", "blocks": [5, 11], "act": "COLLECT", "name": "DON BETO", "fight": {"foe": "brigands", "n": "party", "share": 0.67, "share_why": "JOBS 11/10 (rule 443(c)): the row's two men, now a share of the contract (two at Battle Brothers' floor, more as the company grows); TUNING's one table section Y", "label": "Don Beto's nephews"}, "talk": {"name": "DON BETO", "look": "cast_apron", "from": "a man fixing a fan with no motor", "says": "Sí, sí, I owe. Forty batteries, I know the number, I dream the number. But mira, my kids eat with what I have. Take it and they don't. So. What kind of man are you?", "opts": [{"t": "Take all of it.", "go": "fight", "fx": {"say": "Then you take it from my nephews first. ¡Muchachos!"}}, {"t": "Take half. Leave him the rest.", "go": "next", "pay": 0.5, "fx": {"mood": {"act": "civilian_contract_poor", "place": "near"}, "say": "Half. Okay. Half I can live with. Dios te bendiga."}}, {"t": "Pay his debt yourself: 20 batteries.", "go": "next", "fx": {"bats": -20, "mood": {"act": "favor", "place": "near"}, "say": "You... why? Okay. Okay. I won't forget this. Nobody on this street will."}}]}}, {"go": "client"}], "draft": true, "turns": [{"id": "worse_crowd", "rate": 0.1, "at": 1, "leg": {"go": "again", "at": 0, "act": "FIGHT", "name": "A WORSE CROWD", "fight": {"foe": "brigands", "n": "party", "share": 0.65, "share_why": "JOBS 2 11/30: two fights of one job share its contract, job_contract.split 2 (0.65); TUNING's one table section Y", "label": "a worse crowd than anybody said"}, "say": "There were more of them than anybody said. It is done anyway."}}], "turns_why": "JOBS 2 11/30 __EVERY_PLAIN_JOB_CAN_TURN__ (Paolo's note 6): one time in ten a worse crowd than the client said, Battle Brothers' Return Item's 15% made small for every plain job; shown on the card when it is the job's (rule 500)"},
+    "big-game": {"verb": "BIG GAME", "word": "BIG GAME", "bb": "Big Game Hunt", "blocks": [10, 20], "plays": "one beast, the big one, far out; one fight against it alone; back with the skin to be paid", "legs": [{"go": "far", "blocks": [10, 20], "act": "BIG GAME", "name": "THE OLD LION", "fight": {"foe": "prides", "n": 1, "label": "the lab lion"}, "say": "The old lion is down. It took six of you to drag the skin."}, {"go": "client"}], "draft": true, "turns": [{"id": "worse_crowd", "rate": 0.1, "at": 1, "leg": {"go": "again", "at": 0, "act": "FIGHT", "name": "A WORSE CROWD", "fight": {"foe": "prides", "n": "party", "share": 0.65, "share_why": "JOBS 2 11/30: two fights of one job share its contract, job_contract.split 2 (0.65); TUNING's one table section Y", "label": "a worse crowd than anybody said"}, "say": "There were more of them than anybody said. It is done anyway."}}], "turns_why": "JOBS 2 11/30 __EVERY_PLAIN_JOB_CAN_TURN__ (Paolo's note 6): one time in ten a worse crowd than the client said, Battle Brothers' Return Item's 15% made small for every plain job; shown on the card when it is the job's (rule 500)"},
     "signal": {
       "verb": "LISTEN",
       "word": "THE SIGNAL",
@@ -597,78 +428,8 @@
       ],
       "draft": true
     },
-    "free": {
-      "verb": "FREE",
-      "word": "FREE",
-      "bb": "Free the Prisoners",
-      "blocks": [
-        7,
-        14
-      ],
-      "plays": "a pen out there where people are held; its guards are the fight; one of the freed walks home with the crew and joins it when the client pays",
-      "legs": [
-        {
-          "go": "spot",
-          "blocks": [
-            7,
-            14
-          ],
-          "act": "FREE",
-          "name": "THE PEN",
-          "fight": {
-            "foe": "brigands",
-            "n": "party",
-            "label": "the pen's guards"
-          },
-          "say": "The pen is open. Five people walk out. One of them won't leave your side."
-        },
-        {
-          "go": "client",
-          "fx": {
-            "man": {
-              "n": 1,
-              "name": "MARISOL PEÑA",
-              "look": "cast_shortcoat",
-              "bg": "militia"
-            }
-          }
-        }
-      ],
-      "draft": true
-    },
-    "lair": {
-      "verb": "ROOT OUT",
-      "word": "THE DEN",
-      "bb": "Destroy the lair (Battle Brothers: root out the beasts where they sleep, not where they roam)",
-      "blocks": [
-        6,
-        13
-      ],
-      "plays": "one den out there; what sleeps in it is the fight, all at once, in its own yard; back to the client to be paid",
-      "legs": [
-        {
-          "go": "spot",
-          "blocks": [
-            6,
-            13
-          ],
-          "act": "THE DEN",
-          "name": "THE DEN",
-          "dark": false,
-          "fight": {
-            "foe": "beasts",
-            "n": "party",
-            "label": "what sleeps in the den"
-          },
-          "say": "The den is quiet now. Goat bones, a dog collar with a name on it, and a nest of old blankets."
-        },
-        {
-          "go": "client"
-        }
-      ],
-      "draft": true,
-      "by": "WORLD 9 11/5"
-    },
+    "free": {"verb": "FREE", "word": "FREE", "bb": "Free the Prisoners", "blocks": [7, 14], "plays": "a pen out there where people are held; its guards are the fight; one of the freed walks home with the crew and joins it when the client pays", "legs": [{"go": "spot", "blocks": [7, 14], "act": "FREE", "name": "THE PEN", "fight": {"foe": "brigands", "n": "party", "label": "the pen's guards"}, "say": "The pen is open. Five people walk out. One of them won't leave your side."}, {"go": "client", "fx": {"man": {"n": 1, "name": "MARISOL PEÑA", "look": "cast_shortcoat", "bg": "militia"}}}], "draft": true, "turns": [{"id": "worse_crowd", "rate": 0.1, "at": 1, "leg": {"go": "again", "at": 0, "act": "FIGHT", "name": "A WORSE CROWD", "fight": {"foe": "brigands", "n": "party", "share": 0.65, "share_why": "JOBS 2 11/30: two fights of one job share its contract, job_contract.split 2 (0.65); TUNING's one table section Y", "label": "a worse crowd than anybody said"}, "say": "There were more of them than anybody said. It is done anyway."}}], "turns_why": "JOBS 2 11/30 __EVERY_PLAIN_JOB_CAN_TURN__ (Paolo's note 6): one time in ten a worse crowd than the client said, Battle Brothers' Return Item's 15% made small for every plain job; shown on the card when it is the job's (rule 500)"},
+    "lair": {"verb": "ROOT OUT", "word": "THE DEN", "bb": "Destroy the lair (Battle Brothers: root out the beasts where they sleep, not where they roam)", "blocks": [6, 13], "plays": "one den out there; what sleeps in it is the fight, all at once, in its own yard; back to the client to be paid", "legs": [{"go": "spot", "blocks": [6, 13], "act": "THE DEN", "name": "THE DEN", "dark": false, "fight": {"foe": "beasts", "n": "party", "label": "what sleeps in the den"}, "say": "The den is quiet now. Goat bones, a dog collar with a name on it, and a nest of old blankets."}, {"go": "client"}], "draft": true, "by": "WORLD 9 11/5", "turns": [{"id": "worse_crowd", "rate": 0.1, "at": 1, "leg": {"go": "again", "at": 0, "act": "FIGHT", "name": "A WORSE CROWD", "fight": {"foe": "beasts", "n": "party", "share": 0.65, "share_why": "JOBS 2 11/30: two fights of one job share its contract, job_contract.split 2 (0.65); TUNING's one table section Y", "label": "a worse crowd than anybody said"}, "say": "There were more of them than anybody said. It is done anyway."}}], "turns_why": "JOBS 2 11/30 __EVERY_PLAIN_JOB_CAN_TURN__ (Paolo's note 6): one time in ten a worse crowd than the client said, Battle Brothers' Return Item's 15% made small for every plain job; shown on the card when it is the job's (rule 500)"},
     "investigate": {
       "verb": "FIND OUT",
       "word": "FIND OUT",
@@ -790,122 +551,16 @@
       "draft": true,
       "by": "WORLD 9 11/5"
     },
-    "follow": {
-      "verb": "FOLLOW",
-      "word": "FOLLOW",
-      "bb": "none by that name: Battle Brothers' Investigate leads; ours is rule 391, the long game (who keeps the drug coming), told through the factions we have (rule 374)",
-      "blocks": [
-        6,
-        16
-      ],
-      "plays": "follow the man who brings the drug down the road after dark, see who he meets, and choose: take what he carries, or let it go and tell the client who it was",
-      "legs": [
-        {
-          "go": "road",
-          "blocks": [
-            5,
-            10
-          ],
-          "act": "FOLLOW",
-          "name": "THE COURIER",
-          "dark": true,
-          "say": "He walks like a man who has done this a hundred times. He never looks back."
-        },
-        {
-          "go": "spot",
-          "blocks": [
-            3,
-            6
-          ],
-          "act": "WATCH",
-          "name": "WHERE HE STOPS",
-          "fight": {
-            "foe": "brigands",
-            "n": "party",
-            "share": 0.4,
-            "share_why": "JOBS 11/10 (rule 443(c)): the row's two men, now a share of the contract (two at Battle Brothers' floor, more as the company grows); TUNING's one table section Y",
-            "label": "the courier and the man he meets"
-          },
-          "talk": {
-            "name": "A MAN IN A CLEAN JACKET",
-            "look": "faction_network",
-            "from": "who was waiting for the courier",
-            "says": "You followed him all the way out here? Okay. Here is how it goes. You never saw me, I never saw you, and your crew eats this week. Or you try something and we see how good you are in the dark.",
-            "opts": [
-              {
-                "t": "Take the bag.",
-                "go": "fight",
-                "fx": {
-                  "say": "Bad choice, amigo."
-                }
-              },
-              {
-                "t": "Let him go. Tell the client.",
-                "go": "next",
-                "fx": {
-                  "say": "Smart. Tell them whatever you want. Nobody is going to believe you."
-                }
-              },
-              {
-                "t": "Take his batteries and forget it.",
-                "go": "next",
-                "pay": 0,
-                "fx": {
-                  "bats": 15,
-                  "say": "Fifteen. That is what forgetting costs today."
-                }
-              }
-            ]
-          }
-        },
-        {
-          "go": "client",
-          "say": "A clean jacket and a Network pin, way out there. She writes it down in a notebook she keeps under the floor."
-        }
-      ],
-      "draft": true,
-      "by": "WORLD 9 11/5"
-    },
-    "farm": {
-      "verb": "HOLD",
-      "word": "THE FARM",
-      "bb": "Defend the settlement (Battle Brothers), on one farm: ours is the Mob's grow house when the power fails",
-      "blocks": [
-        5,
-        12
-      ],
-      "plays": "the farm's pumps are down and the lights are off; get there, wait for dark with them, and hold off the ones who come for the crop; back to be paid",
-      "legs": [
-        {
-          "go": "spot",
-          "blocks": [
-            5,
-            12
-          ],
-          "act": "HOLD",
-          "name": "THE GROW HOUSE",
-          "dark": true,
-          "fight": {
-            "foe": "brigands",
-            "n": "party",
-            "label": "the ones who came for the crop"
-          },
-          "say": "They ran when the generator coughed back on. The crop is still in the dirt."
-        },
-        {
-          "go": "client"
-        }
-      ],
-      "draft": true,
-      "by": "WORLD 9 11/5"
-    },
-    "root-out": {"verb": "ROOT OUT", "word": "ROOT OUT", "bb": "Root Out Undead (bb_all/1705: 'Destroy objective A and B, then return'), a civilian job of ours", "blocks": [6, 14], "plays": "two places out there, one after the other; each is a fight and is put down for good (CLOUT for each, Battle Brothers' 'Destroying a Location'); back to be paid", "legs": [{"go": "spot", "blocks": [6, 12], "act": "ROOT OUT", "name": "THE FIRST PLACE", "fight": {"foe": "brigands", "n": "party", "share": 0.65, "share_why": "JOBS 11/11 (rule 425): two fights of one job share its contract, job_contract.split 2 (0.65); TUNING's one table section Y", "label": "the crew at the first place"}, "clout": "place_destroyed", "say": "One down. One to go."}, {"go": "spot", "blocks": [3, 8], "act": "ROOT OUT", "name": "THE SECOND PLACE", "fight": {"foe": "brigands", "n": "party", "share": 0.65, "share_why": "JOBS 11/11 (rule 425): two fights of one job share its contract, job_contract.split 2 (0.65); TUNING's one table section Y", "label": "the crew at the second place"}, "clout": "place_destroyed", "say": "Both gone."}, {"go": "client"}], "draft": true, "by": "JOBS 11/11"},
-    "siege": {"verb": "BREAK THE RING", "word": "BREAK", "bb": "Break Siege (bb_all/0287: 'Destroy any siege engines and greenskins around the settlement'; 2-3 raiding parties and 1-2 siege camps)", "blocks": [2, 6], "plays": "the client's own town is ringed: a crew on each of two roads in and their camp at its edge; three fights round the town, each from the town (round); the camp is put down; paid at the gate", "legs": [{"go": "road", "round": true, "blocks": [2, 4], "act": "BREAK", "name": "THE ROAD IN", "fight": {"foe": "brigands", "n": "party", "share": 0.5, "share_why": "JOBS 11/11 (rule 425): three fights of one job share its contract, job_contract.split 3 (0.5); TUNING's one table section Y", "label": "the crew on the road in"}}, {"go": "road", "round": true, "blocks": [2, 4], "act": "BREAK", "name": "THE OTHER ROAD", "fight": {"foe": "brigands", "n": "party", "share": 0.5, "share_why": "JOBS 11/11 (rule 425): three fights of one job share its contract, job_contract.split 3 (0.5); TUNING's one table section Y", "label": "the crew on the other road"}}, {"go": "spot", "round": true, "blocks": [2, 5], "act": "BREAK", "name": "THEIR CAMP", "fight": {"foe": "brigands", "n": "party", "share": 0.5, "share_why": "JOBS 11/11 (rule 425): three fights of one job share its contract, job_contract.split 3 (0.5); TUNING's one table section Y", "label": "the ones who ringed the town"}, "clout": "place_destroyed", "say": "Their camp burns. The roads are open."}, {"go": "client"}], "draft": true, "by": "JOBS 11/11"},
-    "obtain": {"verb": "GET IT", "word": "GET IT", "bb": "Obtain Item (bb_all/1478: 'You get the relic right before the confrontation begins and could just retreat if you dont wish to fight')", "blocks": [8, 16], "plays": "a thing kept at a place out there; it is in your hands when its keepers come: stand and fight for it (all the pay), run with it (part of the pay), or put it back (the job is lost); back to be paid", "legs": [{"go": "spot", "blocks": [8, 14], "act": "GET IT", "name": "THE PLACE", "fight": {"foe": "brigands", "n": "party", "share": 1, "share_why": "JOBS 11/11 (rule 425): the job's one sure fight is the whole contract (split 1); TUNING's one table section Y", "label": "its keepers"}, "talk": {"name": "THE KEEPER", "look": "cast_poncho", "from": "who keeps it", "says": "That is ours. Put it down.", "opts": [{"t": "Stand and fight for it.", "go": "fight"}, {"t": "Run with it.", "go": "next", "pay": 0.6}, {"t": "Put it back.", "go": "lost"}]}}, {"go": "client"}], "draft": true, "by": "JOBS 11/11"},
+    "follow": {"verb": "FOLLOW", "word": "FOLLOW", "bb": "none by that name: Battle Brothers' Investigate leads; ours is rule 391, the long game (who keeps the drug coming), told through the factions we have (rule 374)", "blocks": [6, 16], "plays": "follow the man who brings the drug down the road after dark, see who he meets, and choose: take what he carries, or let it go and tell the client who it was", "legs": [{"go": "road", "blocks": [5, 10], "act": "FOLLOW", "name": "THE COURIER", "dark": true, "say": "He walks like a man who has done this a hundred times. He never looks back."}, {"go": "spot", "blocks": [3, 6], "act": "WATCH", "name": "WHERE HE STOPS", "fight": {"foe": "brigands", "n": "party", "share": 0.4, "share_why": "JOBS 11/10 (rule 443(c)): the row's two men, now a share of the contract (two at Battle Brothers' floor, more as the company grows); TUNING's one table section Y", "label": "the courier and the man he meets"}, "talk": {"name": "A MAN IN A CLEAN JACKET", "look": "faction_network", "from": "who was waiting for the courier", "says": "You followed him all the way out here? Okay. Here is how it goes. You never saw me, I never saw you, and your crew eats this week. Or you try something and we see how good you are in the dark.", "opts": [{"t": "Take the bag.", "go": "fight", "fx": {"say": "Bad choice, amigo."}}, {"t": "Let him go. Tell the client.", "go": "next", "fx": {"say": "Smart. Tell them whatever you want. Nobody is going to believe you."}}, {"t": "Take his batteries and forget it.", "go": "next", "pay": 0, "fx": {"bats": 15, "say": "Fifteen. That is what forgetting costs today."}}]}}, {"go": "client", "say": "A clean jacket and a Network pin, way out there. She writes it down in a notebook she keeps under the floor."}], "draft": true, "by": "WORLD 9 11/5", "turns": [{"id": "worse_crowd", "rate": 0.1, "at": 2, "leg": {"go": "again", "at": 1, "act": "FIGHT", "name": "A WORSE CROWD", "fight": {"foe": "brigands", "n": "party", "share": 0.65, "share_why": "JOBS 2 11/30: two fights of one job share its contract, job_contract.split 2 (0.65); TUNING's one table section Y", "label": "a worse crowd than anybody said"}, "say": "There were more of them than anybody said. It is done anyway."}}], "turns_why": "JOBS 2 11/30 __EVERY_PLAIN_JOB_CAN_TURN__ (Paolo's note 6): one time in ten a worse crowd than the client said, Battle Brothers' Return Item's 15% made small for every plain job; shown on the card when it is the job's (rule 500)"},
+    "farm": {"verb": "HOLD", "word": "THE FARM", "bb": "Defend the settlement (Battle Brothers), on one farm: ours is the Mob's grow house when the power fails", "blocks": [5, 12], "plays": "the farm's pumps are down and the lights are off; get there, wait for dark with them, and hold off the ones who come for the crop; back to be paid", "legs": [{"go": "spot", "blocks": [5, 12], "act": "HOLD", "name": "THE GROW HOUSE", "dark": true, "fight": {"foe": "brigands", "n": "party", "label": "the ones who came for the crop"}, "say": "They ran when the generator coughed back on. The crop is still in the dirt."}, {"go": "client"}], "draft": true, "by": "WORLD 9 11/5", "turns": [{"id": "worse_crowd", "rate": 0.1, "at": 1, "leg": {"go": "again", "at": 0, "act": "FIGHT", "name": "A WORSE CROWD", "fight": {"foe": "brigands", "n": "party", "share": 0.65, "share_why": "JOBS 2 11/30: two fights of one job share its contract, job_contract.split 2 (0.65); TUNING's one table section Y", "label": "a worse crowd than anybody said"}, "say": "There were more of them than anybody said. It is done anyway."}}], "turns_why": "JOBS 2 11/30 __EVERY_PLAIN_JOB_CAN_TURN__ (Paolo's note 6): one time in ten a worse crowd than the client said, Battle Brothers' Return Item's 15% made small for every plain job; shown on the card when it is the job's (rule 500)"},
+    "root-out": {"verb": "ROOT OUT", "word": "ROOT OUT", "bb": "Root Out Undead (bb_all/1705: 'Destroy objective A and B, then return'), a civilian job of ours", "blocks": [6, 14], "plays": "two places out there, one after the other; each is a fight and is put down for good (CLOUT for each, Battle Brothers' 'Destroying a Location'); back to be paid", "legs": [{"go": "spot", "blocks": [6, 12], "act": "ROOT OUT", "name": "THE FIRST PLACE", "fight": {"foe": "brigands", "n": "party", "share": 0.65, "share_why": "JOBS 11/11 (rule 425): two fights of one job share its contract, job_contract.split 2 (0.65); TUNING's one table section Y", "label": "the crew at the first place"}, "clout": "place_destroyed", "say": "One down. One to go."}, {"go": "spot", "blocks": [3, 8], "act": "ROOT OUT", "name": "THE SECOND PLACE", "fight": {"foe": "brigands", "n": "party", "share": 0.65, "share_why": "JOBS 11/11 (rule 425): two fights of one job share its contract, job_contract.split 2 (0.65); TUNING's one table section Y", "label": "the crew at the second place"}, "clout": "place_destroyed", "say": "Both gone."}, {"go": "client"}], "draft": true, "by": "JOBS 11/11", "turns": [{"id": "worse_crowd", "rate": 0.1, "at": 2, "leg": {"go": "again", "at": 1, "act": "FIGHT", "name": "A WORSE CROWD", "fight": {"foe": "brigands", "n": "party", "share": 0.65, "share_why": "JOBS 2 11/30: two fights of one job share its contract, job_contract.split 2 (0.65); TUNING's one table section Y", "label": "a worse crowd than anybody said"}, "say": "There were more of them than anybody said. It is done anyway."}}], "turns_why": "JOBS 2 11/30 __EVERY_PLAIN_JOB_CAN_TURN__ (Paolo's note 6): one time in ten a worse crowd than the client said, Battle Brothers' Return Item's 15% made small for every plain job; shown on the card when it is the job's (rule 500)"},
+    "siege": {"verb": "BREAK THE RING", "word": "BREAK", "bb": "Break Siege (bb_all/0287: 'Destroy any siege engines and greenskins around the settlement'; 2-3 raiding parties and 1-2 siege camps)", "blocks": [2, 6], "plays": "the client's own town is ringed: a crew on each of two roads in and their camp at its edge; three fights round the town, each from the town (round); the camp is put down; paid at the gate", "legs": [{"go": "road", "round": true, "blocks": [2, 4], "act": "BREAK", "name": "THE ROAD IN", "fight": {"foe": "brigands", "n": "party", "share": 0.5, "share_why": "JOBS 11/11 (rule 425): three fights of one job share its contract, job_contract.split 3 (0.5); TUNING's one table section Y", "label": "the crew on the road in"}}, {"go": "road", "round": true, "blocks": [2, 4], "act": "BREAK", "name": "THE OTHER ROAD", "fight": {"foe": "brigands", "n": "party", "share": 0.5, "share_why": "JOBS 11/11 (rule 425): three fights of one job share its contract, job_contract.split 3 (0.5); TUNING's one table section Y", "label": "the crew on the other road"}}, {"go": "spot", "round": true, "blocks": [2, 5], "act": "BREAK", "name": "THEIR CAMP", "fight": {"foe": "brigands", "n": "party", "share": 0.5, "share_why": "JOBS 11/11 (rule 425): three fights of one job share its contract, job_contract.split 3 (0.5); TUNING's one table section Y", "label": "the ones who ringed the town"}, "clout": "place_destroyed", "say": "Their camp burns. The roads are open."}, {"go": "client"}], "draft": true, "by": "JOBS 11/11", "turns": [{"id": "worse_crowd", "rate": 0.1, "at": 3, "leg": {"go": "again", "at": 2, "act": "FIGHT", "name": "A WORSE CROWD", "fight": {"foe": "brigands", "n": "party", "share": 0.65, "share_why": "JOBS 2 11/30: two fights of one job share its contract, job_contract.split 2 (0.65); TUNING's one table section Y", "label": "a worse crowd than anybody said"}, "say": "There were more of them than anybody said. It is done anyway."}}], "turns_why": "JOBS 2 11/30 __EVERY_PLAIN_JOB_CAN_TURN__ (Paolo's note 6): one time in ten a worse crowd than the client said, Battle Brothers' Return Item's 15% made small for every plain job; shown on the card when it is the job's (rule 500)"},
+    "obtain": {"verb": "GET IT", "word": "GET IT", "bb": "Obtain Item (bb_all/1478: 'You get the relic right before the confrontation begins and could just retreat if you dont wish to fight')", "blocks": [8, 16], "plays": "a thing kept at a place out there; it is in your hands when its keepers come: stand and fight for it (all the pay), run with it (part of the pay), or put it back (the job is lost); back to be paid", "legs": [{"go": "spot", "blocks": [8, 14], "act": "GET IT", "name": "THE PLACE", "fight": {"foe": "brigands", "n": "party", "share": 1, "share_why": "JOBS 11/11 (rule 425): the job's one sure fight is the whole contract (split 1); TUNING's one table section Y", "label": "its keepers"}, "talk": {"name": "THE KEEPER", "look": "cast_poncho", "from": "who keeps it", "says": "That is ours. Put it down.", "opts": [{"t": "Stand and fight for it.", "go": "fight"}, {"t": "Run with it.", "go": "next", "pay": 0.6}, {"t": "Put it back.", "go": "lost"}]}}, {"go": "client"}], "draft": true, "by": "JOBS 11/11", "turns": [{"id": "worse_crowd", "rate": 0.1, "at": 1, "leg": {"go": "again", "at": 0, "act": "FIGHT", "name": "A WORSE CROWD", "fight": {"foe": "brigands", "n": "party", "share": 0.65, "share_why": "JOBS 2 11/30: two fights of one job share its contract, job_contract.split 2 (0.65); TUNING's one table section Y", "label": "a worse crowd than anybody said"}, "say": "There were more of them than anybody said. It is done anyway."}}], "turns_why": "JOBS 2 11/30 __EVERY_PLAIN_JOB_CAN_TURN__ (Paolo's note 6): one time in ten a worse crowd than the client said, Battle Brothers' Return Item's 15% made small for every plain job; shown on the card when it is the job's (rule 500)"},
     "restore": {"verb": "RESTORE", "word": "RESTORE", "bb": "Restore Location (bb_all/1686: 'Secure the ruined location near the settlement, then return to the settlement and escort the workers to the location')", "blocks": [6, 12], "plays": "two parts: clear a ruin out there; back to the client for the workers; walk them to it (the same place, 'again'); paid back at the client's; one in three, somebody wants the workers' tools on the way", "legs": [{"go": "spot", "blocks": [6, 12], "act": "CLEAR", "name": "THE RUIN", "fight": {"foe": "brigands", "n": "party", "share": 1, "share_why": "JOBS 11/11 (rule 425): the job's one sure fight is the whole contract (split 1); TUNING's one table section Y", "label": "the ones squatting the ruin"}, "say": "It is clear. Now the workers."}, {"go": "client", "act": "FETCH THE WORKERS", "say": "The workers walk behind you, tools on their backs."}, {"go": "again", "at": 0, "act": "WALK THEM THERE", "say": "They are at work before you set your pack down."}, {"go": "client"}], "twist": {"id": "tools", "rate": 0.33, "at": 2, "leg": {"go": "road", "blocks": [2, 5], "act": "GUARD THEM", "name": "ON THE WAY", "fight": {"foe": "brigands", "n": "party", "share": 0.5, "share_why": "JOBS 11/11 (rule 425): the twist's fight on the walk with the workers is half a contract; the ruin's fight stays whole, so a restore that meets it is 1.5 contracts one time in three (the stars count it); TUNING's one table section Y", "label": "the ones after the workers' tools"}}}, "twist_why": "Battle Brothers' Restore Location: '30% webknechts, 40% brigands' at the ruin; ours keeps the ruin's fight sure and puts one in three on the walk back with the workers, a second fight (split 2)", "draft": true, "by": "JOBS 11/11"},
-    "road-crews": {"verb": "CLEAR THE ROAD", "word": "THE ROAD", "bb": "Intercept Raiding Parties (bb_all/1089: 'Intercept all southern raiding parties near the settlement') and Marauding Greenskins (bb_all/1241: 'Kill marauding greenskins around the settlement')", "blocks": [4, 10], "plays": "two crews that sit on the paved road out of the client's town and charge a toll; the first a few blocks out ON THE ROAD, the second farther along the same way; each is a fight; back to be paid. Ours: the crash's toll crews, the road is the money", "legs": [{"go": "road", "blocks": [4, 8], "act": "CLEAR", "name": "THE FIRST TOLL", "fight": {"foe": "brigands", "n": "party", "share": 0.65, "share_why": "JOBS 2 11/28 (rule 425): two fights of one job share its contract, job_contract.split 2 (0.65); TUNING's one table section Y", "label": "the crew at the first toll"}, "say": "The first toll is down. The road goes on, and so does the second crew."}, {"go": "road", "blocks": [3, 7], "act": "CLEAR", "name": "THE SECOND TOLL", "fight": {"foe": "brigands", "n": "party", "share": 0.65, "share_why": "JOBS 2 11/28 (rule 425): two fights of one job share its contract, job_contract.split 2 (0.65); TUNING's one table section Y", "label": "the crew at the second toll"}, "say": "The road is open. Carts will be on it by morning."}, {"go": "client"}], "draft": true, "by": "JOBS 2 11/28 __THE_ROAD_CREWS__ (rule 494(c), GAP 2 of records/BOHEMIA_JOBS_TWO_BATTLE_BROTHERS_WHOLE_CONTRACT_LIST_11_27_26.md)"},
+    "road-crews": {"verb": "CLEAR THE ROAD", "word": "THE ROAD", "bb": "Intercept Raiding Parties (bb_all/1089: 'Intercept all southern raiding parties near the settlement') and Marauding Greenskins (bb_all/1241: 'Kill marauding greenskins around the settlement')", "blocks": [4, 10], "plays": "two crews that sit on the paved road out of the client's town and charge a toll; the first a few blocks out ON THE ROAD, the second farther along the same way; each is a fight; back to be paid. Ours: the crash's toll crews, the road is the money", "legs": [{"go": "road", "blocks": [4, 8], "act": "CLEAR", "name": "THE FIRST TOLL", "fight": {"foe": "brigands", "n": "party", "share": 0.65, "share_why": "JOBS 2 11/28 (rule 425): two fights of one job share its contract, job_contract.split 2 (0.65); TUNING's one table section Y", "label": "the crew at the first toll"}, "say": "The first toll is down. The road goes on, and so does the second crew."}, {"go": "road", "blocks": [3, 7], "act": "CLEAR", "name": "THE SECOND TOLL", "fight": {"foe": "brigands", "n": "party", "share": 0.65, "share_why": "JOBS 2 11/28 (rule 425): two fights of one job share its contract, job_contract.split 2 (0.65); TUNING's one table section Y", "label": "the crew at the second toll"}, "say": "The road is open. Carts will be on it by morning."}, {"go": "client"}], "draft": true, "by": "JOBS 2 11/28 __THE_ROAD_CREWS__ (rule 494(c), GAP 2 of records/BOHEMIA_JOBS_TWO_BATTLE_BROTHERS_WHOLE_CONTRACT_LIST_11_27_26.md)", "turns": [{"id": "worse_crowd", "rate": 0.1, "at": 2, "leg": {"go": "again", "at": 1, "act": "FIGHT", "name": "A WORSE CROWD", "fight": {"foe": "brigands", "n": "party", "share": 0.65, "share_why": "JOBS 2 11/30: two fights of one job share its contract, job_contract.split 2 (0.65); TUNING's one table section Y", "label": "a worse crowd than anybody said"}, "say": "There were more of them than anybody said. It is done anyway."}}], "turns_why": "JOBS 2 11/30 __EVERY_PLAIN_JOB_CAN_TURN__ (Paolo's note 6): one time in ten a worse crowd than the client said, Battle Brothers' Return Item's 15% made small for every plain job; shown on the card when it is the job's (rule 500)"},
     "the-line": {"verb": "WALK THE LINE", "word": "THE LINE", "bb": "Patrol (bb_all/1529: 'Patrol two settlements, then come back to where the contract was accepted')", "blocks": [6, 16], "plays": "the client's colours walked to two other towns and back: at each gate the crew stands an hour so the town sees whose crew it is (the clock runs); a crew that hates the colours may wait on the road; back to be paid. Ours: in a crash a faction shows the road who it pays", "legs": [{"go": "town", "blocks": [6, 16], "act": "SHOW THE COLOURS", "wait": 60, "waitSay": "You stand an hour at their gate. Everybody going in and out sees whose crew you are.", "alt": "THE OLD CROSSROADS"}, {"go": "town", "blocks": [5, 14], "act": "SHOW THE COLOURS", "wait": 60, "waitSay": "Another hour at another gate. A kid points at your colours and runs inside.", "alt": "THE WATER TOWER"}, {"go": "client"}], "twist": {"id": "hates_the_colours", "rate": 0.35, "at": 1, "leg": {"go": "road", "blocks": [3, 7], "act": "TROUBLE", "name": "A CREW THAT HATES THE COLOURS", "fight": {"foe": "brigands", "n": "party", "label": "the crew that hates whose colours you walk in"}, "say": "They wanted the colours in the dirt. They are in the dirt instead."}}, "wait_why": "JOBS 2 11/28: an hour at each gate, Battle Brothers' Patrol has you 'visit' each settlement; ours makes the visit the clock", "draft": true, "by": "JOBS 2 11/28 __THE_LINE__ (rule 494(c), GAP 1 of records/BOHEMIA_JOBS_TWO_BATTLE_BROTHERS_WHOLE_CONTRACT_LIST_11_27_26.md)"},
-    "night-watch": {"verb": "WATCH", "word": "WATCH", "bb": "Defend Settlement (bb_all/0441: 'Defend a settlement against a single or multiple waves of enemies'), at a place out there and through one night", "blocks": [5, 11], "plays": "a place out there held through one night: he gets there and waits for dark, they come; he waits out the small hours where he stands (the clock runs), they come again; back to be paid", "legs": [{"go": "spot", "blocks": [5, 11], "act": "WATCH", "name": "THE PLACE", "dark": true, "fight": {"foe": "brigands", "n": "party", "share": 0.65, "share_why": "JOBS 11/14 (rule 447): two fights of one job share its contract, job_contract.split 2 (0.65); TUNING's one table section Y", "label": "the first ones over the fence"}}, {"go": "again", "at": 0, "act": "WATCH TILL DAWN", "wait": 150, "waitSay": "Past three in the morning. Something moves out there again.", "fight": {"foe": "brigands", "n": "party", "share": 0.65, "share_why": "JOBS 11/14 (rule 447): two fights of one job share its contract, job_contract.split 2 (0.65); TUNING's one table section Y", "label": "the ones who came back before dawn"}, "say": "The sky goes grey. Nobody else comes."}, {"go": "client"}], "wait_why": "JOBS 11/14: two and a half hours of the small hours between the two fights, TUNING's one table section Y", "draft": true, "by": "JOBS 11/14"},
+    "stolen": {"verb": "GET IT BACK", "word": "GET IT BACK", "bb": "Return Item (bb_all/1693_Return Item: 'Follow the tracks near the settlement and return the item'; 70% the thieves, 15% a worse crowd with them, 15% a stranger offers more and taking it fails the contract)", "blocks": [2, 9], "plays": "follow the tracks out of town: read them where they start (the clock), the thieves where they end (a fight), the thing back to the client; one time in seven the thieves ran to a worse crowd, one time in seven a stranger offers more for it than the town pays, and selling it to him loses the job with the town", "legs": [{"go": "spot", "blocks": [2, 4], "act": "READ THE TRACKS", "name": "WHERE THE TRACKS START", "wait": 30, "waitSay": "Boot prints and a drag mark in the dust, going off at a walk with something heavy between them."}, {"go": "spot", "blocks": [3, 7], "act": "GET IT BACK", "name": "WHERE THE TRACKS END", "fight": {"foe": "brigands", "n": "party", "label": "the thieves"}, "say": "They drop it and run. It is back in your hands."}, {"go": "client", "say": "You put it in their hands. They check it twice, like it might be a trick."}], "turns": [{"id": "worse_crowd", "rate": 0.15, "at": 2, "leg": {"go": "again", "at": 1, "act": "FIGHT", "name": "THE WORSE CROWD", "fight": {"foe": "brigands", "n": "party", "share": 0.65, "share_why": "JOBS 2 11/30: two fights of one job share its contract, job_contract.split 2 (0.65); TUNING's one table section Y", "label": "the worse crowd the thieves ran to"}, "say": "The thieves had friends, and the friends were worse. It is back in your hands anyway."}}, {"id": "better_offer", "rate": 0.15, "at": 2, "leg": {"go": "again", "at": 1, "act": "TALK", "name": "A STRANGER WITH AN OFFER", "talk": {"name": "A STRANGER", "from": "who was waiting where the tracks end", "look": "cast_longcoat", "says": "I give you more for that than they ever will, and nobody needs to know. Look, the batteries are right here.", "opts": [{"t": "Sell it to him", "go": "lost", "pay_x": 1.5, "tag": "MORE, AND THE TOWN NEVER FORGIVES IT"}, {"t": "It goes back to the town", "say": "He shrugs and walks off. You never saw his face properly."}]}}}], "turns_why": "Battle Brothers' Return Item (bb_all/1693): 70% the thieves, 15% the thieves are with a worse crowd, 15% a man offers more and taking it fails the contract; ours the same shares, the town's standing the price (fail_civilian_contract)", "draft": true, "by": "JOBS 2 11/30 __GET_IT_BACK__ (Paolo's note 6, records/BOHEMIA_PAOLO_PLAYS_BATTLE_BROTHERS_FROM_THE_TOP_11_30_26.md)"},
+    "night-watch": {"verb": "WATCH", "word": "WATCH", "bb": "Defend Settlement (bb_all/0441: 'Defend a settlement against a single or multiple waves of enemies'), at a place out there and through one night", "blocks": [5, 11], "plays": "a place out there held through one night: he gets there and waits for dark, they come; he waits out the small hours where he stands (the clock runs), they come again; back to be paid", "legs": [{"go": "spot", "blocks": [5, 11], "act": "WATCH", "name": "THE PLACE", "dark": true, "fight": {"foe": "brigands", "n": "party", "share": 0.65, "share_why": "JOBS 11/14 (rule 447): two fights of one job share its contract, job_contract.split 2 (0.65); TUNING's one table section Y", "label": "the first ones over the fence"}}, {"go": "again", "at": 0, "act": "WATCH TILL DAWN", "wait": 150, "waitSay": "Past three in the morning. Something moves out there again.", "fight": {"foe": "brigands", "n": "party", "share": 0.65, "share_why": "JOBS 11/14 (rule 447): two fights of one job share its contract, job_contract.split 2 (0.65); TUNING's one table section Y", "label": "the ones who came back before dawn"}, "say": "The sky goes grey. Nobody else comes."}, {"go": "client"}], "wait_why": "JOBS 11/14: two and a half hours of the small hours between the two fights, TUNING's one table section Y", "draft": true, "by": "JOBS 11/14", "turns": [{"id": "worse_crowd", "rate": 0.1, "at": 2, "leg": {"go": "again", "at": 1, "act": "FIGHT", "name": "A WORSE CROWD", "fight": {"foe": "brigands", "n": "party", "share": 0.65, "share_why": "JOBS 2 11/30: two fights of one job share its contract, job_contract.split 2 (0.65); TUNING's one table section Y", "label": "a worse crowd than anybody said"}, "say": "There were more of them than anybody said. It is done anyway."}}], "turns_why": "JOBS 2 11/30 __EVERY_PLAIN_JOB_CAN_TURN__ (Paolo's note 6): one time in ten a worse crowd than the client said, Battle Brothers' Return Item's 15% made small for every plain job; shown on the card when it is the job's (rule 500)"},
     "turn": {"verb": "CARRY", "word": "CARRY", "bb": "Battle Brothers' contracts that turn on the road (bb_all/1693 Return Item: 'you are offered a higher reward for the object by a shady man. Accepting the offer will result in the failure of the contract'; Escort Caravan's ambush that is not what it seemed)", "blocks": [6, 12], "plays": "two parts: pick a thing up; halfway on the road the truth comes out and the job changes: finish it and fight for it, or end it there for the other side (part of the pay from them), or worse; back to be paid if he finishes", "legs": [{"go": "spot", "blocks": [5, 10], "act": "PICK IT UP", "name": "THE PLACE", "say": "It is loaded. Now the road."}, {"go": "road", "blocks": [2, 5], "act": "THE ROAD", "name": "HALFWAY", "fight": {"foe": "brigands", "n": "party", "share": 1, "share_why": "JOBS 11/14 (rule 447): the job's one sure fight is the whole contract (split 1); TUNING's one table section Y", "label": "the ones it belongs to"}, "talk": {"name": "SOMEBODY ON THE ROAD", "look": "cast_poncho", "from": "who says it is theirs", "says": "That is ours.", "opts": [{"t": "Finish the job.", "go": "fight"}, {"t": "Give it back to them.", "go": "paid", "pay": 0.5}, {"t": "Walk away from it.", "go": "lost"}]}}, {"go": "client"}], "draft": true, "by": "JOBS 11/14"},
     "bid": {"verb": "TAKE A SIDE", "word": "TAKE A SIDE", "bb": "Battle Brothers' noble houses at war (bb_all/0441 noble contracts; bb_all/1670 Relations: working for one house is against its enemy): here two towns bid on one place; he works for one, and the other hears of it", "blocks": [6, 12], "plays": "one place two towns want: each town's person offers it on that town's board; he takes one, the other is gone from the other board; the place is cleared for the one he took; back to be paid, and the town he turned down likes him less", "legs": [{"go": "spot", "blocks": [6, 12], "act": "CLEAR IT", "name": "THE PLACE", "fight": {"foe": "brigands", "n": "party", "share": 1, "share_why": "JOBS 11/14 (rule 447): the job's one sure fight is the whole contract (split 1); TUNING's one table section Y", "label": "the ones holding the place"}}, {"go": "client"}], "draft": true, "by": "JOBS 11/14"}
   },
@@ -931,6 +586,11 @@
     "jb-envoy-truce": {"kind": "envoy", "legs": [{"go": "town", "blocks": [8, 24], "act": "WALK HER IN", "say": "The colonel signs at their gate and pays you herself.", "alt": "THE OLD CROSSROADS"}], "by": "JOBS 2 11/29"},
     "jb-burn-still": {"kind": "burn", "legs": [{"go": "spot", "blocks": [6, 12], "act": "BURN", "name": "THE CAR WASH STILL", "fight": {"foe": "brigands", "n": "party", "share": 0.4, "share_why": "JOBS 11/10 (rule 443(c)): the row's two men, now a share of the contract (two at Battle Brothers' floor, more as the company grows); TUNING's one table section Y", "label": "the still's watchmen"}, "say": "The still goes up blue, then black. Nobody drinks from it again.", "fx": {"mood": {"act": "minor_offensive_action", "place": "near"}}}, {"go": "client"}], "by": "JOBS 2 11/29"},
     "jb-burn-fuel": {"kind": "burn", "legs": [{"go": "spot", "blocks": [6, 12], "act": "BURN", "name": "THE FUEL DUMP", "fight": {"foe": "brigands", "n": "party", "share": 0.4, "share_why": "JOBS 11/10 (rule 443(c)): the row's two men, now a share of the contract (two at Battle Brothers' floor, more as the company grows); TUNING's one table section Y", "label": "the dump's guards"}, "say": "The drums go one after another. You feel it in your teeth from a block away.", "fx": {"mood": {"act": "minor_offensive_action", "place": "near"}}}, {"go": "client"}], "by": "JOBS 2 11/29"},
+    "jb-stolen-handle": {"kind": "stolen", "by": "JOBS 2 11/30"},
+    "jb-stolen-radio": {"kind": "stolen", "by": "JOBS 2 11/30"},
+    "jb-stolen-seeds": {"kind": "stolen", "by": "JOBS 2 11/30"},
+    "jb-stolen-meds": {"kind": "stolen", "by": "JOBS 2 11/30"},
+    "jb-stolen-cashbox": {"kind": "stolen", "by": "JOBS 2 11/30"},
     "jb-watch-clinic": {"kind": "night-watch", "legs": [{"go": "spot", "blocks": [5, 11], "act": "WATCH", "name": "THE CLINIC TENT", "dark": true, "fight": {"foe": "brigands", "n": "party", "share": 0.65, "share_why": "JOBS 11/14 (rule 447): two fights of one job share its contract, job_contract.split 2 (0.65); TUNING's one table section Y", "label": "the ones who came for the medicine"}}, {"go": "again", "at": 0, "act": "WATCH TILL DAWN", "wait": 150, "waitSay": "Past three in the morning. Something moves out there again.", "fight": {"foe": "brigands", "n": "party", "share": 0.65, "share_why": "JOBS 11/14 (rule 447): two fights of one job share its contract, job_contract.split 2 (0.65); TUNING's one table section Y", "label": "the ones who came back for the medicine"}, "say": "The sky goes grey. Nobody else comes."}, {"go": "client", "say": "The nurse packs her bag.", "fx": {"home": {"kind": "person", "name": "A NURSE FROM THE CLINIC", "look": "cast_apron", "says": "She sets up a shelf of bandages the first hour and nobody touches it."}}}]},
     "jb-watch-tunnel": {"kind": "night-watch", "legs": [{"go": "spot", "blocks": [5, 11], "act": "WATCH", "name": "THE TUNNEL MOUTH", "dark": true, "fight": {"foe": "beasts", "n": "party", "share": 0.65, "share_why": "JOBS 11/14 (rule 447): two fights of one job share its contract, job_contract.split 2 (0.65); TUNING's one table section Y", "label": "whatever came up the tunnel"}}, {"go": "again", "at": 0, "act": "WATCH TILL DAWN", "wait": 150, "waitSay": "Past three in the morning. Something moves out there again.", "fight": {"foe": "beasts", "n": "party", "share": 0.65, "share_why": "JOBS 11/14 (rule 447): two fights of one job share its contract, job_contract.split 2 (0.65); TUNING's one table section Y", "label": "whatever came up the tunnel again"}, "say": "The sky goes grey. Nobody else comes."}, {"go": "client"}]},
     "jb-watch-depot": {"kind": "night-watch", "legs": [{"go": "spot", "blocks": [5, 11], "act": "WATCH", "name": "THE FUEL DEPOT", "dark": true, "fight": {"foe": "brigands", "n": "party", "share": 0.65, "share_why": "JOBS 11/14 (rule 447): two fights of one job share its contract, job_contract.split 2 (0.65); TUNING's one table section Y", "label": "the Cartel's night crew"}}, {"go": "again", "at": 0, "act": "WATCH TILL DAWN", "wait": 150, "waitSay": "Past three in the morning. Something moves out there again.", "fight": {"foe": "brigands", "n": "party", "share": 0.65, "share_why": "JOBS 11/14 (rule 447): two fights of one job share its contract, job_contract.split 2 (0.65); TUNING's one table section Y", "label": "the Cartel's crew again, before dawn"}, "say": "The sky goes grey. Nobody else comes."}, {"go": "client"}]},
@@ -1545,7 +1205,7 @@
         "id": "jk-bounty-chuy",
         "title": "Bring in the man they call Chuy Lento",
         "skulls": 2,
-        "pay": 78,
+        "pay": 84,
         "tiers": [
           "camp",
           "fortress"
@@ -1585,7 +1245,7 @@
         "id": "jk-burn-tires",
         "title": "Burn the tire yard down",
         "skulls": 2,
-        "pay": 60,
+        "pay": 65,
         "tiers": [
           "town",
           "fortress"
@@ -1628,7 +1288,7 @@
         "skulls": 3,
         "rare": 0.2,
         "rare_why": "WORLD 9 11/5 (rules 389, 399(c)): a slow giant is a named rare hunt, up on a place's board one window in five (bohemia_job_danger.js rareUp)",
-        "pay": 90,
+        "pay": 98,
         "tiers": [
           "fortress",
           "town"
@@ -1668,7 +1328,7 @@
         "id": "jk-free-pen",
         "title": "Get our people out of the pen",
         "skulls": 2,
-        "pay": 65,
+        "pay": 66,
         "tiers": [
           "town",
           "fortress",
@@ -1689,7 +1349,7 @@
         "id": "jk-lair-waterpark",
         "title": "Clear the den in the old water park",
         "skulls": 2,
-        "pay": 60,
+        "pay": 65,
         "tiers": [
           "camp",
           "town"
@@ -1750,7 +1410,7 @@
         "id": "jk-follow-courier",
         "title": "Follow the man who brings the drug",
         "skulls": 2,
-        "pay": 78,
+        "pay": 83,
         "tiers": [
           "town",
           "fortress"
@@ -1770,7 +1430,7 @@
         "id": "jk-farm-mob",
         "title": "Hold the grow house when the power is out",
         "skulls": 2,
-        "pay": 76,
+        "pay": 81,
         "tiers": [
           "town",
           "fortress"
@@ -1813,7 +1473,7 @@
         "skulls": 3,
         "rare": 0.2,
         "rare_why": "WORLD 9 11/5 (rules 389, 399(c)): a slow giant is a named rare hunt, up on a place's board one window in five (bohemia_job_danger.js rareUp)",
-        "pay": 95,
+        "pay": 98,
         "tiers": [
           "fortress",
           "town"
@@ -1841,18 +1501,18 @@
       {"id": "jb-clear-lot", "title": "Run the squatters off the car lot", "skulls": 1, "pay": 43, "tiers": ["camp", "town"], "when": null, "client": {"name": "Chuy Valdés", "from": "who wants his lot back", "look": "cast_widebrim", "draft": true}, "says": "A crew moved onto my car lot and strips the cars at night. Run them off, and {pay} batteries, and more for every one you put down.", "draft": true, "by": "JOBS 11/10"},
       {"id": "jb-clear-motel", "title": "Clear the crew out of the motel", "skulls": 2, "pay": 80, "tiers": ["town", "fortress"], "when": null, "client": {"name": "Madre Inés", "from": "who runs the soup line", "look": "cast_cape", "draft": true}, "says": "The motel by the freeway was ours, beds for the soup line. A crew took it and charges at the door. Clear them out, and {pay} batteries.", "draft": true, "by": "JOBS 11/10"},
       {"id": "jb-clear-yard", "title": "Take back the bus yard", "skulls": 3, "pay": 120, "tiers": ["fortress"], "when": null, "client": {"name": "Comandante Ruelas", "from": "who wants the buses running", "look": "cast_pack", "draft": true}, "says": "Forty buses and the diesel to move them, and a gang sitting on all of it. Take the yard back, and it pays {pay} batteries.", "draft": true, "by": "JOBS 11/10"},
-      {"id": "jb-collect-tito", "title": "Collect what Tito owes the bar", "skulls": 1, "pay": 33, "tiers": ["camp", "town"], "when": null, "client": {"name": "Mama Ceci", "from": "who runs the bar with no sign", "look": "faction_anarchists", "draft": true}, "says": "Tito drank a month on my tab and moved across the wash. Bring back what he owes, however you do it, and {pay} batteries.", "draft": true, "by": "JOBS 11/10"},
-      {"id": "jb-collect-rent", "title": "Collect the rent from the garage", "skulls": 2, "pay": 60, "tiers": ["town", "fortress"], "when": null, "client": {"name": "Don Ignacio", "from": "who owns the street, on paper", "look": "cast_shortcoat", "draft": true}, "says": "The garage on my street has not paid in three months and keeps the lights on with my power. Collect the rent, and {pay} batteries.", "draft": true, "by": "JOBS 11/10"},
-      {"id": "jb-collect-chips", "title": "Collect the casino's markers", "skulls": 3, "pay": 90, "tiers": ["fortress"], "when": null, "client": {"name": "El Gordo Baez", "from": "who still keeps the casino's books", "look": "faction_mob", "draft": true}, "says": "A man owes the house markers from before the money died, and the house never forgets. Collect them, and {pay} batteries.", "draft": true, "by": "JOBS 11/10"},
-      {"id": "jb-root-stash", "title": "Root out the Cartel's stash houses", "skulls": 1, "pay": 62, "tiers": ["camp", "town", "fortress"], "towns": ["Remnants"], "when": null, "client": {"name": "Sargento Dolores Quintero", "from": "who runs the Remnants' night watch", "look": "faction_remnants", "draft": true}, "says": "The Cartel keeps two stash houses past the wash, and every gun in them ends up pointed at us. Put both out of business, and {pay} batteries.", "draft": true, "by": "JOBS 11/11"},
-      {"id": "jb-root-pures", "title": "Close the two houses the Pures keep", "skulls": 2, "pay": 114, "tiers": ["camp", "town", "fortress"], "towns": ["Church"], "when": null, "client": {"name": "Hermana Luz Ocampo", "from": "who runs the Church's soup line", "look": "faction_church", "draft": true}, "says": "The Pures keep two houses on our side of the wash, and they recruit out of my soup line. Close both houses, mijo, and {pay} batteries.", "draft": true, "by": "JOBS 11/11"},
-      {"id": "jb-root-skims", "title": "Root out the skim rooms off the Strip", "skulls": 3, "pay": 166, "tiers": ["camp", "town", "fortress"], "towns": ["Mob"], "when": null, "client": {"name": "Tony Calabrese", "from": "who counts for the Mob on the Strip", "look": "faction_mob", "draft": true}, "says": "Somebody runs two skim rooms off my tables. I want them gone, both, the same night. {pay} batteries, and the Strip remembers your face.", "draft": true, "by": "JOBS 11/11"},
-      {"id": "jb-ring-trucks", "title": "Break the ring round the truck stop", "skulls": 2, "pay": 162, "tiers": ["camp", "town", "fortress"], "towns": ["Caravans"], "when": null, "client": {"name": "Mamá Ruth Okafor", "from": "who runs the Caravans' yard", "look": "faction_caravans", "draft": true}, "says": "The Cartel has us ringed: a crew on each road in, and their tow trucks parked at the edge so nothing leaves. Break all three, and {pay} batteries.", "draft": true, "by": "JOBS 11/11"},
-      {"id": "jb-ring-gardens", "title": "Break the ring round the co-op's gardens", "skulls": 1, "pay": 84, "tiers": ["camp", "town", "fortress"], "towns": ["Blues"], "when": null, "client": {"name": "Wren Halvorsen", "from": "who keeps the co-op's water", "look": "faction_blues", "draft": true}, "says": "Three crews are sitting on the roads round our gardens, waiting for us to starve. We voted on it: {pay} batteries to move them.", "draft": true, "by": "JOBS 11/11"},
-      {"id": "jb-ring-solar", "title": "Break the ring round the solar yard", "skulls": 3, "pay": 240, "tiers": ["camp", "town", "fortress"], "towns": ["Trades"], "when": null, "client": {"name": "Ignacio “Nacho” Villaseñor", "from": "who keeps the Trades' panels", "look": "faction_trades", "draft": true}, "says": "Two crews and a dozer have the solar yard boxed in. The Trades do not take sides, so I am not asking you to. Just open the roads. {pay} batteries.", "draft": true, "by": "JOBS 11/11"},
-      {"id": "jb-get-drive", "title": "Get the drive out of the dead data center", "skulls": 2, "pay": 61, "tiers": ["camp", "town", "fortress"], "towns": ["Network"], "when": null, "client": {"name": "Celeste Varga", "from": "who speaks for the Network", "look": "faction_network", "draft": true}, "says": "There is a drive in the old data center, and the people sleeping there do not know what it is. Bring it to me, and {pay} batteries. Do not plug it in.", "draft": true, "by": "JOBS 11/11"},
-      {"id": "jb-get-die", "title": "Get the press die out of the old can plant", "skulls": 1, "pay": 35, "tiers": ["camp", "town", "fortress"], "towns": ["Trades"], "when": null, "client": {"name": "Abuela Rosario Tafoya", "from": "who runs the Trades' machine shop", "look": "faction_trades", "draft": true}, "says": "The die for the can press is still in the old plant. No die, no cans, and no cans means nobody keeps food. Bring it back, {pay} batteries.", "draft": true, "by": "JOBS 11/11"},
-      {"id": "jb-get-reels", "title": "Get the club's film reels back", "skulls": 3, "pay": 90, "tiers": ["camp", "town", "fortress"], "towns": ["Colorful"], "when": null, "client": {"name": "Mari Duarte", "from": "who runs the Colorful's club", "look": "faction_colorful", "draft": true}, "says": "Our old club burned, but the film reels in the basement did not. Fifty years of us, on film. Bring them home, and {pay} batteries.", "draft": true, "by": "JOBS 11/11"},
+      {"id": "jb-collect-tito", "title": "Collect what Tito owes the bar", "skulls": 1, "pay": 35, "tiers": ["camp", "town"], "when": null, "client": {"name": "Mama Ceci", "from": "who runs the bar with no sign", "look": "faction_anarchists", "draft": true}, "says": "Tito drank a month on my tab and moved across the wash. Bring back what he owes, however you do it, and {pay} batteries.", "draft": true, "by": "JOBS 11/10"},
+      {"id": "jb-collect-rent", "title": "Collect the rent from the garage", "skulls": 2, "pay": 64, "tiers": ["town", "fortress"], "when": null, "client": {"name": "Don Ignacio", "from": "who owns the street, on paper", "look": "cast_shortcoat", "draft": true}, "says": "The garage on my street has not paid in three months and keeps the lights on with my power. Collect the rent, and {pay} batteries.", "draft": true, "by": "JOBS 11/10"},
+      {"id": "jb-collect-chips", "title": "Collect the casino's markers", "skulls": 3, "pay": 93, "tiers": ["fortress"], "when": null, "client": {"name": "El Gordo Baez", "from": "who still keeps the casino's books", "look": "faction_mob", "draft": true}, "says": "A man owes the house markers from before the money died, and the house never forgets. Collect them, and {pay} batteries.", "draft": true, "by": "JOBS 11/10"},
+      {"id": "jb-root-stash", "title": "Root out the Cartel's stash houses", "skulls": 1, "pay": 65, "tiers": ["camp", "town", "fortress"], "towns": ["Remnants"], "when": null, "client": {"name": "Sargento Dolores Quintero", "from": "who runs the Remnants' night watch", "look": "faction_remnants", "draft": true}, "says": "The Cartel keeps two stash houses past the wash, and every gun in them ends up pointed at us. Put both out of business, and {pay} batteries.", "draft": true, "by": "JOBS 11/11"},
+      {"id": "jb-root-pures", "title": "Close the two houses the Pures keep", "skulls": 2, "pay": 119, "tiers": ["camp", "town", "fortress"], "towns": ["Church"], "when": null, "client": {"name": "Hermana Luz Ocampo", "from": "who runs the Church's soup line", "look": "faction_church", "draft": true}, "says": "The Pures keep two houses on our side of the wash, and they recruit out of my soup line. Close both houses, mijo, and {pay} batteries.", "draft": true, "by": "JOBS 11/11"},
+      {"id": "jb-root-skims", "title": "Root out the skim rooms off the Strip", "skulls": 3, "pay": 174, "tiers": ["camp", "town", "fortress"], "towns": ["Mob"], "when": null, "client": {"name": "Tony Calabrese", "from": "who counts for the Mob on the Strip", "look": "faction_mob", "draft": true}, "says": "Somebody runs two skim rooms off my tables. I want them gone, both, the same night. {pay} batteries, and the Strip remembers your face.", "draft": true, "by": "JOBS 11/11"},
+      {"id": "jb-ring-trucks", "title": "Break the ring round the truck stop", "skulls": 2, "pay": 167, "tiers": ["camp", "town", "fortress"], "towns": ["Caravans"], "when": null, "client": {"name": "Mamá Ruth Okafor", "from": "who runs the Caravans' yard", "look": "faction_caravans", "draft": true}, "says": "The Cartel has us ringed: a crew on each road in, and their tow trucks parked at the edge so nothing leaves. Break all three, and {pay} batteries.", "draft": true, "by": "JOBS 11/11"},
+      {"id": "jb-ring-gardens", "title": "Break the ring round the co-op's gardens", "skulls": 1, "pay": 86, "tiers": ["camp", "town", "fortress"], "towns": ["Blues"], "when": null, "client": {"name": "Wren Halvorsen", "from": "who keeps the co-op's water", "look": "faction_blues", "draft": true}, "says": "Three crews are sitting on the roads round our gardens, waiting for us to starve. We voted on it: {pay} batteries to move them.", "draft": true, "by": "JOBS 11/11"},
+      {"id": "jb-ring-solar", "title": "Break the ring round the solar yard", "skulls": 3, "pay": 248, "tiers": ["camp", "town", "fortress"], "towns": ["Trades"], "when": null, "client": {"name": "Ignacio “Nacho” Villaseñor", "from": "who keeps the Trades' panels", "look": "faction_trades", "draft": true}, "says": "Two crews and a dozer have the solar yard boxed in. The Trades do not take sides, so I am not asking you to. Just open the roads. {pay} batteries.", "draft": true, "by": "JOBS 11/11"},
+      {"id": "jb-get-drive", "title": "Get the drive out of the dead data center", "skulls": 2, "pay": 67, "tiers": ["camp", "town", "fortress"], "towns": ["Network"], "when": null, "client": {"name": "Celeste Varga", "from": "who speaks for the Network", "look": "faction_network", "draft": true}, "says": "There is a drive in the old data center, and the people sleeping there do not know what it is. Bring it to me, and {pay} batteries. Do not plug it in.", "draft": true, "by": "JOBS 11/11"},
+      {"id": "jb-get-die", "title": "Get the press die out of the old can plant", "skulls": 1, "pay": 38, "tiers": ["camp", "town", "fortress"], "towns": ["Trades"], "when": null, "client": {"name": "Abuela Rosario Tafoya", "from": "who runs the Trades' machine shop", "look": "faction_trades", "draft": true}, "says": "The die for the can press is still in the old plant. No die, no cans, and no cans means nobody keeps food. Bring it back, {pay} batteries.", "draft": true, "by": "JOBS 11/11"},
+      {"id": "jb-get-reels", "title": "Get the club's film reels back", "skulls": 3, "pay": 95, "tiers": ["camp", "town", "fortress"], "towns": ["Colorful"], "when": null, "client": {"name": "Mari Duarte", "from": "who runs the Colorful's club", "look": "faction_colorful", "draft": true}, "says": "Our old club burned, but the film reels in the basement did not. Fifty years of us, on film. Bring them home, and {pay} batteries.", "draft": true, "by": "JOBS 11/11"},
       {"id": "jb-restore-school", "title": "Make the old school safe again", "skulls": 1, "pay": 50, "tiers": ["camp", "town", "fortress"], "towns": ["Volunteers"], "when": null, "client": {"name": "Ms. Adaeze Nwosu", "from": "who teaches for the Volunteers", "look": "faction_volunteers", "draft": true}, "says": "The old school on the east side has people squatting in it. Clear it, come back for my teachers, and walk them there. {pay} batteries when the kids can sit down.", "draft": true, "by": "JOBS 11/11"},
       {"id": "jb-restore-chapel", "title": "Give the chapel by the overpass back", "skulls": 2, "pay": 84, "tiers": ["camp", "town", "fortress"], "towns": ["Church"], "when": null, "client": {"name": "Padre Teodoro Alcalá", "from": "who keeps the Church's books", "look": "faction_church", "draft": true}, "says": "The chapel by the overpass was ours before the crash. Clear out who took it, then walk my people back in. {pay} batteries, and a prayer if you want one.", "draft": true, "by": "JOBS 11/11"},
       {"id": "jb-restore-pumps", "title": "Open the tunnel pump room again", "skulls": 3, "pay": 119, "tiers": ["camp", "town", "fortress"], "towns": ["Homeless"], "when": null, "client": {"name": "Old Man Cassius", "from": "who speaks for the King Hobo", "look": "faction_homeless", "draft": true}, "says": "The pump room keeps the tunnels dry, and something moved into it. Clear it, then walk my fixers down. {pay} batteries, and the tunnels are open to you.", "draft": true, "by": "JOBS 11/11"},
@@ -1868,9 +1528,9 @@
       {"id": "jb-caravan-insulin", "title": "Ride the cold van to the Reds", "skulls": 2, "pay": 80, "tiers": ["camp", "town", "fortress"], "towns": ["Blues"], "when": null, "client": {"name": "Ofelia Strand", "from": "who runs the Blues' pharmacy", "look": "faction_blues", "draft": true}, "says": "The Reds pay double for insulin and they will not cross the valley to get it. Ride with the cold van to the Reds, and every box that arrives cold is part of {pay} batteries.", "draft": true, "by": "JOBS 2 11/27 __THE_CARAVAN_GOES_TOWN_TO_TOWN__"},
       {"id": "jb-caravan-cells", "title": "Escort the battery truck to the Network", "skulls": 2, "pay": 80, "tiers": ["camp", "town", "fortress"], "towns": ["Mob"], "when": null, "client": {"name": "Sal Bruno", "from": "who counts for the Mob", "look": "faction_mob", "draft": true}, "says": "Forty cells go to the Network for the antenna work, and every crew in the valley can count to forty. Ride with the truck to the Network, and every crate that gets there is part of {pay} batteries.", "draft": true, "by": "JOBS 2 11/27 __THE_CARAVAN_GOES_TOWN_TO_TOWN__"},
       {"id": "jb-caravan-diesel", "title": "Ride the fuel convoy to the Anarchists", "skulls": 3, "pay": 168, "tiers": ["camp", "town", "fortress"], "towns": ["Remnants"], "when": null, "client": {"name": "Lorna Yates", "from": "who keeps the Remnants' fuel", "look": "faction_remnants", "draft": true}, "says": "Three trucks of diesel for the Anarchists, who hate us and need it anyway, and half the valley would kill for one truck. Ride the whole road to the Anarchists with us, {pay} batteries for what arrives.", "draft": true, "by": "JOBS 2 11/27 __THE_CARAVAN_GOES_TOWN_TO_TOWN__"},
-      {"id": "jb-road-scrap", "title": "Clear the two tolls on the scrap road", "skulls": 1, "pay": 60, "tiers": ["camp", "town", "fortress"], "towns": ["Trades"], "when": null, "client": {"name": "Ruth Delgado", "from": "who runs the Trades' scrap scale", "look": "faction_trades", "draft": true}, "says": "Two crews sit on the road out of here and take a battery off every cart, uno y luego otro. Drive both off the road and {pay} batteries are yours.", "draft": true, "by": "JOBS 2 11/28"},
-      {"id": "jb-road-clinic", "title": "Clear the road to the clinic", "skulls": 2, "pay": 112, "tiers": ["camp", "town", "fortress"], "towns": ["Blues"], "when": null, "client": {"name": "Chema Robles", "from": "who drives the Blues' clinic van", "look": "faction_blues", "draft": true}, "says": "The road to the clinic has two toll crews on it now, and a sick kid does not wait for a toll. Clear the road, both of them, and {pay} batteries.", "draft": true, "by": "JOBS 2 11/28"},
-      {"id": "jb-road-freeway", "title": "Take the freeway road back", "skulls": 3, "pay": 164, "tiers": ["camp", "town", "fortress"], "towns": ["Mob"], "when": null, "client": {"name": "Vinnie Caruso", "from": "who runs the Mob's trucks", "look": "faction_mob", "draft": true}, "says": "Two crews work the freeway road like it is theirs, and the Mob's trucks pay them twice a week. The Mob wants its road back, and the Mob pays {pay} batteries.", "draft": true, "by": "JOBS 2 11/28"},
+      {"id": "jb-road-scrap", "title": "Clear the two tolls on the scrap road", "skulls": 1, "pay": 62, "tiers": ["camp", "town", "fortress"], "towns": ["Trades"], "when": null, "client": {"name": "Ruth Delgado", "from": "who runs the Trades' scrap scale", "look": "faction_trades", "draft": true}, "says": "Two crews sit on the road out of here and take a battery off every cart, uno y luego otro. Drive both off the road and {pay} batteries are yours.", "draft": true, "by": "JOBS 2 11/28"},
+      {"id": "jb-road-clinic", "title": "Clear the road to the clinic", "skulls": 2, "pay": 117, "tiers": ["camp", "town", "fortress"], "towns": ["Blues"], "when": null, "client": {"name": "Chema Robles", "from": "who drives the Blues' clinic van", "look": "faction_blues", "draft": true}, "says": "The road to the clinic has two toll crews on it now, and a sick kid does not wait for a toll. Clear the road, both of them, and {pay} batteries.", "draft": true, "by": "JOBS 2 11/28"},
+      {"id": "jb-road-freeway", "title": "Take the freeway road back", "skulls": 3, "pay": 171, "tiers": ["camp", "town", "fortress"], "towns": ["Mob"], "when": null, "client": {"name": "Vinnie Caruso", "from": "who runs the Mob's trucks", "look": "faction_mob", "draft": true}, "says": "Two crews work the freeway road like it is theirs, and the Mob's trucks pay them twice a week. The Mob wants its road back, and the Mob pays {pay} batteries.", "draft": true, "by": "JOBS 2 11/28"},
       {"id": "jb-line-volunteers", "title": "Walk our colours through two towns", "skulls": 1, "pay": 23, "tiers": ["camp", "town", "fortress"], "towns": ["Volunteers"], "when": null, "client": {"name": "Tomasa Reyes", "from": "who keeps the Volunteers' roll", "look": "faction_volunteers", "draft": true}, "says": "Walk our colours to two towns so the crews out there know who we pay, an hour at each gate. Then come home, {pay} batteries.", "draft": true, "by": "JOBS 2 11/28"},
       {"id": "jb-line-church", "title": "Show the Church's crew at two gates", "skulls": 2, "pay": 33, "tiers": ["camp", "town", "fortress"], "towns": ["Church"], "when": null, "client": {"name": "Hermana Clara Vidal", "from": "who carries the Church's letters", "look": "faction_church", "draft": true}, "says": "The Church wants its crew seen at two towns before the fair, an hour at each gate so people talk. Then back here, {pay} batteries, y que Dios te acompañe.", "draft": true, "by": "JOBS 2 11/28"},
       {"id": "jb-line-network", "title": "Walk the Network's line past the towers", "skulls": 3, "pay": 42, "tiers": ["camp", "town", "fortress"], "towns": ["Network"], "when": null, "client": {"name": "Ivo Marsh", "from": "who keeps the Network's towers up", "look": "faction_network", "draft": true}, "says": "Every crew in the valley watches whose colours walk the road past our towers. Walk the line through two towns, an hour at each, come back, {pay} batteries.", "draft": true, "by": "JOBS 2 11/28"},
@@ -1880,9 +1540,14 @@
       {"id": "jb-envoy-truce", "title": "Get the colonel to the truce", "skulls": 3, "pay": 37, "tiers": ["camp", "town", "fortress"], "towns": ["Remnants"], "when": null, "client": {"name": "Coronel Ada Voss", "from": "who speaks for the Remnants", "look": "faction_remnants", "draft": true}, "says": "The Remnants send me to sign a truce, and the ones who want the war would rather I never arrive. Get me to the next town in one piece, {pay} batteries when I am through their gate.", "draft": true, "by": "JOBS 2 11/29"},
       {"id": "jb-burn-still", "title": "Burn the still in the car wash", "skulls": 1, "pay": 40, "tiers": ["camp", "town", "fortress"], "towns": ["Homeless"], "when": null, "client": {"name": "Pepe Garza", "from": "who keeps the Homeless' fire going", "look": "faction_homeless", "draft": true}, "says": "A crew cooks poison in the old car wash and sells it to our kids, la llaman agua. Burn the still to the ground, {pay} batteries.", "draft": true, "by": "JOBS 2 11/29"},
       {"id": "jb-burn-fuel", "title": "Burn the fuel dump the raiders run on", "skulls": 3, "pay": 120, "tiers": ["camp", "town", "fortress"], "towns": ["Anarchists"], "when": null, "client": {"name": "Kira Solis", "from": "who sets the Anarchists' fires", "look": "faction_anarchists", "draft": true}, "says": "Every raid in the valley runs on the drums in that fuel dump, and the guards know it. Burn it and the raids go quiet for a month, {pay} batteries.", "draft": true, "by": "JOBS 2 11/29"},
-      {"id": "jb-watch-clinic", "title": "Watch the clinic tent through the night", "skulls": 1, "pay": 85, "tiers": ["camp", "town", "fortress"], "towns": ["Volunteers"], "when": null, "client": {"name": "Dr. Imani Okoye", "from": "who runs the Volunteers' clinic tent", "look": "faction_volunteers", "draft": true}, "says": "Somebody wants our medicine, and they come at night. Stand by the tent till morning. {pay} batteries, and one of my nurses goes home with you.", "draft": true, "by": "JOBS 11/14"},
-      {"id": "jb-watch-tunnel", "title": "Keep the tunnel mouth through the night", "skulls": 2, "pay": 137, "tiers": ["camp", "town", "fortress"], "towns": ["Homeless"], "when": null, "client": {"name": "Little Abe", "from": "who keeps the King Hobo's doors", "look": "faction_homeless", "draft": true}, "says": "Something comes up out of the old flood tunnel after dark and takes what it wants. Sit on the tunnel mouth till sunup. {pay} batteries.", "draft": true, "by": "JOBS 11/14"},
-      {"id": "jb-watch-depot", "title": "Hold the fuel depot until dawn", "skulls": 3, "pay": 189, "tiers": ["camp", "town", "fortress"], "towns": ["Remnants"], "when": null, "client": {"name": "Teniente Marco Ybarra", "from": "who keeps the Remnants' fuel", "look": "faction_remnants", "draft": true}, "says": "The Cartel hits the fuel depot every night we leave it. Not tonight. Hold it until dawn, and {pay} batteries.", "draft": true, "by": "JOBS 11/14"},
+      {"id": "jb-stolen-handle", "title": "Get the pump handle back", "skulls": 1, "pay": 40, "tiers": ["camp", "town"], "when": null, "client": {"name": "Don Félix Ramos", "from": "who works the camp well", "look": "cast_poncho", "draft": true}, "says": "Somebody walked off with our pump handle last night, and without it the well is just a hole. Follow their tracks and bring it back, {pay} batteries.", "draft": true, "by": "JOBS 2 11/30"},
+      {"id": "jb-stolen-radio", "title": "Get the radio back", "skulls": 1, "pay": 40, "tiers": ["town", "fortress"], "when": null, "client": {"name": "Marisa Cole", "from": "who listens to the radio for everybody", "look": "cast_satchel", "draft": true}, "says": "Our radio went out the back door with two men in hoods, and it is the only one that reaches the dam. Get it back before they sell it, {pay} batteries.", "draft": true, "by": "JOBS 2 11/30"},
+      {"id": "jb-stolen-seeds", "title": "Get the seed tin back", "skulls": 1, "pay": 40, "tiers": ["camp", "town"], "when": null, "client": {"name": "Joaquín Peña", "from": "who keeps the garden behind the wall", "look": "cast_widebrim", "draft": true}, "says": "The seed tin is gone, the whole spring in one tin, and somebody dragged it out through the garden. Follow the drag marks and bring it back, {pay} batteries.", "draft": true, "by": "JOBS 2 11/30"},
+      {"id": "jb-stolen-meds", "title": "Get the clinic's boxes back", "skulls": 2, "pay": 80, "tiers": ["camp", "town", "fortress"], "when": null, "client": {"name": "Enfermero Tito Lara", "from": "who counts the pills at the clinic", "look": "cast_apron", "draft": true}, "says": "Three boxes of antibiotics walked out of the clinic, and the tracks go straight past the fence. Bring the boxes back, {pay} batteries, y rápido.", "draft": true, "by": "JOBS 2 11/30"},
+      {"id": "jb-stolen-cashbox", "title": "Get the cash box back", "skulls": 2, "pay": 80, "tiers": ["town", "fortress"], "when": null, "client": {"name": "Doña Elvira Soto", "from": "who keeps a shop that is mostly empty shelves", "look": "cast_shortcoat", "draft": true}, "says": "The cash box went in the night, forty cells, and the boot prints are still in the dust out back. Bring it home and {pay} of them are yours.", "draft": true, "by": "JOBS 2 11/30"},
+      {"id": "jb-watch-clinic", "title": "Watch the clinic tent through the night", "skulls": 1, "pay": 88, "tiers": ["camp", "town", "fortress"], "towns": ["Volunteers"], "when": null, "client": {"name": "Dr. Imani Okoye", "from": "who runs the Volunteers' clinic tent", "look": "faction_volunteers", "draft": true}, "says": "Somebody wants our medicine, and they come at night. Stand by the tent till morning. {pay} batteries, and one of my nurses goes home with you.", "draft": true, "by": "JOBS 11/14"},
+      {"id": "jb-watch-tunnel", "title": "Keep the tunnel mouth through the night", "skulls": 2, "pay": 142, "tiers": ["camp", "town", "fortress"], "towns": ["Homeless"], "when": null, "client": {"name": "Little Abe", "from": "who keeps the King Hobo's doors", "look": "faction_homeless", "draft": true}, "says": "Something comes up out of the old flood tunnel after dark and takes what it wants. Sit on the tunnel mouth till sunup. {pay} batteries.", "draft": true, "by": "JOBS 11/14"},
+      {"id": "jb-watch-depot", "title": "Hold the fuel depot until dawn", "skulls": 3, "pay": 197, "tiers": ["camp", "town", "fortress"], "towns": ["Remnants"], "when": null, "client": {"name": "Teniente Marco Ybarra", "from": "who keeps the Remnants' fuel", "look": "faction_remnants", "draft": true}, "says": "The Cartel hits the fuel depot every night we leave it. Not tonight. Hold it until dawn, and {pay} batteries.", "draft": true, "by": "JOBS 11/14"},
       {"id": "jb-turn-speakers", "title": "Carry the speakers to the show", "skulls": 1, "pay": 34, "tiers": ["camp", "town", "fortress"], "towns": ["Anarchists"], "when": null, "client": {"name": "Jinx Calloway", "from": "who runs the Anarchists' sound", "look": "faction_anarchists", "draft": true}, "says": "We got speakers for the show, a whole stack, do not ask from where. Carry them over to the stage, {pay} batteries.", "draft": true, "by": "JOBS 11/14"},
       {"id": "jb-turn-panels", "title": "Bring the panels down off the old school roof", "skulls": 2, "pay": 60, "tiers": ["camp", "town", "fortress"], "towns": ["Trades"], "when": null, "client": {"name": "Benito Saldaña", "from": "who buys for the Trades' yard", "look": "faction_trades", "draft": true}, "says": "The old school roof has six good panels nobody is using. Bring them down to the yard, {pay} batteries. Nobody will miss them.", "draft": true, "by": "JOBS 11/14"},
       {"id": "jb-turn-courier", "title": "Walk the courier to the old relay", "skulls": 3, "pay": 90, "tiers": ["camp", "town", "fortress"], "towns": ["Network"], "when": null, "client": {"name": "Celeste Varga", "from": "who speaks for the Network", "look": "faction_network", "draft": true}, "says": "A courier of ours needs to reach the old relay tower with what he carries. Walk him there, and do not let him talk to anyone. {pay} batteries.", "draft": true, "by": "JOBS 11/14"},

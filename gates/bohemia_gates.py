@@ -2446,6 +2446,11 @@ GATES = [
      '(Battle Brothers\' arena guard at half), the math past the job\'s most fills a thinned faction and sends men a rung up, and a champion '
      'is rolled Battle Brothers\' way (none on one star, about half the three-star late bands) with his numbers, his skull, his kit at the '
      'top and a prize that always drops (records/BOHEMIA_BESTIARY_FOUR_THE_ENEMY_GROWS_AND_CHAMPIONS_11_27_26.md).', True),
+    ('GET IT BACK', ['node', 'gates/get_it_back_gate.js'],
+     'JOBS 2 11/30, Paolo\'s note 6 (rules 494, 500): Battle Brothers\' Return Item built (follow the tracks, the thieves, back), its two '
+     'turns at its shares (a worse crowd 15, a stranger\'s offer 15: sell and the job is lost with the town), a worse crowd one time in ten on '
+     'every plain leg-told job that fights, every turn on the card before yes; played on the demo both ways '
+     '(records/BOHEMIA_JOBS_TWO_GET_IT_BACK_11_30_26.md).', True),
     ('THE ROAD AND THE LINE', ['node', 'gates/the_road_and_the_line_gate.js'],
      'JOBS 2 11/28, rule 494(c)(d)(e): two Battle Brothers contract kinds we did not have, told as legs: THE ROAD (Intercept Raiding '
      'Parties: two toll crews on the paved road, each a fight) and THE LINE (Patrol: the colours walked through two other towns, an hour at '

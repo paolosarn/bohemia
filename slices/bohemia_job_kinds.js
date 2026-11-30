@@ -1205,7 +1205,11 @@
   }
   function makeLegs(job, k, row, town, R) {
     var legs = ((row && Array.isArray(row.legs) && row.legs.length) ? row.legs : k.legs).map(function (L) { return JSON.parse(JSON.stringify(L)); });   /* WORLD 9: a board row may carry its own legs (a named giant's hunt is big game with its own animal) */
-    if (k.twist && k.twist.leg && R() < (+k.twist.rate || 0)) { legs.splice(clamp(k.twist.at | 0, 0, legs.length - 1), 0, JSON.parse(JSON.stringify(k.twist.leg))); job.twist = k.twist.id || 'twist'; }
+    /* JOBS 2 11/30 __EVERY_PLAIN_JOB_CAN_TURN__ (Paolo's note 6, 11/30: Battle Brothers' Return Item goes 70% the thieves, 15% a worse crowd,
+       15% a stranger's better offer): a kind may carry several turns (k.turns), one roll for all of them, the first whose share it falls in
+       is the job's; a kind with one twist plays as before (the same single roll). The turn is in the plan, so the card shows it before yes */
+    var TW = Array.isArray(k.turns) ? k.turns : (k.twist && k.twist.leg ? [k.twist] : []), roll = TW.length ? R() : 1, acc = 0;
+    for (var ti = 0; ti < TW.length; ti++) { var tw = TW[ti]; acc += +tw.rate || 0; if (tw.leg && roll < acc) { legs.splice(clamp(tw.at | 0, 0, legs.length - 1), 0, JSON.parse(JSON.stringify(tw.leg))); job.twist = tw.id || 'twist'; break; } }
     var prev = { x: town.x, y: town.y }, usedTowns = [];
     for (var i = 0; i < legs.length; i++) { var L = legs[i], A = L.go === 'again' ? legs[clamp(L.at | 0, 0, i - 1)] : null,   /* JOBS 11/11: 'again' is a leg before it (Restore Location's walk back with the workers); 'round' is out from the client's own town (Break Siege) */
         p = A ? { x: A.x, y: A.y, town: A.town, name: A.townName } : legSpot(L, town, L.round ? { x: town.x, y: town.y } : prev, R, usedTowns); if (!p) return false;
@@ -1240,7 +1244,8 @@
     RE.card({ look: T.look, name: T.name, from: T.from, text: T.says, head: String(job.word || 'JOB') + ' · ' + String(job.title).toUpperCase(),
       opts: (T.opts || []).slice(0, 3).map(function (o) { return { t: o.t, tag: o.tag || (o.go === 'fight' ? 'A FIGHT' : o.pay != null ? Math.round(o.pay * 100) + '% PAY' : RE.tagOf(o)), fn: function () {
         L.talked = true; root.__JOB_TALKS = (root.__JOB_TALKS || []).concat([{ id: job.id, t: o.t }]).slice(-20);
-        var r = legsFx(job, o.fx, T.name); if (o.pay != null) job.payMult = +o.pay;
+        var ofx = o.fx; if (o.pay_x != null) { ofx = {}; for (var fk in (o.fx || {})) ofx[fk] = o.fx[fk]; ofx.bats = Math.round((job.pay | 0) * +o.pay_x); }   /* JOBS 2 11/30: the stranger pays a share of the job */
+        var r = legsFx(job, ofx, T.name); if (o.pay != null) job.payMult = +o.pay;
         RE.close(false);
         var said = (r && r.say) ? T.name + ': ' + r.say : '';
         if (o.go === 'fight') { if (!(L.fight && L.fight.left > 0)) L.fight = { left: 2, foe: 'brigands', label: T.name }; if (said) sayLine(said); legFight(job, L); return; }

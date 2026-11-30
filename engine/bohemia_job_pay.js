@@ -91,7 +91,7 @@
             if (L.dark && !dark) { waitH += waitDark; dark = true; }   /* once dark, the next legs are the same night */
             if (L.fight) fights += 1;
           });
-          if (k.twist && k.twist.leg) { blocks += (k.twist.rate || 0) * mid(k.twist.leg.blocks, 0); if (k.twist.leg.fight) risk += (k.twist.rate || 0); }
+          (Array.isArray(k.turns) ? k.turns : (k.twist && k.twist.leg ? [k.twist] : [])).forEach(function (tw) { if (!tw.leg) return; blocks += (tw.rate || 0) * mid(tw.leg.blocks, 0); if (tw.leg.fight) risk += (tw.rate || 0); });   /* JOBS 2 11/30: every turn a kind carries */
         } else { blocks = crewBlocks; fights = 1; }
     }
     var hours = blocks * mpb / 60 + waitH;

@@ -246,8 +246,8 @@
       "kind": "burn",
       "skulls": 3,
       "hours": 2.6,
-      "fights": 1,
-      "why": "killing work: 2.6 h x 2.75 + 1 fight x 26 x 3, the floor 120"
+      "fights": 1.1,
+      "why": "killing work: 2.6 h x 2.75 + 1.1 fights x 26 x 3, the floor 120"
     },
     "jb-burn-still": {
       "pay": 40,
@@ -256,8 +256,8 @@
       "kind": "burn",
       "skulls": 1,
       "hours": 2.6,
-      "fights": 1,
-      "why": "killing work: 2.6 h x 2.75 + 1 fight x 26 x 1, the floor 40"
+      "fights": 1.1,
+      "why": "killing work: 2.6 h x 2.75 + 1.1 fights x 26 x 1, the floor 40"
     },
     "jb-caravan-beans": {
       "pay": 40,
@@ -380,34 +380,34 @@
       "why": "killing work: 1.1 h x 2.75 + 1.25 fights x 26 x 3, the floor 120"
     },
     "jb-collect-chips": {
-      "pay": 90,
+      "pay": 93,
       "before": 90,
       "violent": true,
       "kind": "collect",
       "skulls": 3,
       "hours": 2.3,
-      "fights": 1,
-      "why": "killing work: 2.3 h x 2.75 + 1 fight x 26 x 3, the floor 90"
+      "fights": 1.1,
+      "why": "killing work: 2.3 h x 2.75 + 1.1 fights x 26 x 3"
     },
     "jb-collect-rent": {
-      "pay": 60,
+      "pay": 64,
       "before": 60,
       "violent": true,
       "kind": "collect",
       "skulls": 2,
       "hours": 2.3,
-      "fights": 1,
-      "why": "killing work: 2.3 h x 2.75 + 1 fight x 26 x 2, the floor 60"
+      "fights": 1.1,
+      "why": "killing work: 2.3 h x 2.75 + 1.1 fights x 26 x 2"
     },
     "jb-collect-tito": {
-      "pay": 33,
+      "pay": 35,
       "before": 30,
       "violent": true,
       "kind": "collect",
       "skulls": 1,
       "hours": 2.3,
-      "fights": 1,
-      "why": "killing work: 2.3 h x 2.75 + 1 fight x 26 x 1"
+      "fights": 1.1,
+      "why": "killing work: 2.3 h x 2.75 + 1.1 fights x 26 x 1"
     },
     "jb-envoy-ledger": {
       "pay": 27,
@@ -530,34 +530,34 @@
       "why": "no killing: 4.1 h x 2.06 + 0.25 fights (the chance) x 26 x 1"
     },
     "jb-get-die": {
-      "pay": 35,
+      "pay": 38,
       "before": 0,
       "violent": true,
       "kind": "obtain",
       "skulls": 1,
       "hours": 3.3,
-      "fights": 1,
-      "why": "killing work: 3.3 h x 2.75 + 1 fight x 26 x 1"
+      "fights": 1.1,
+      "why": "killing work: 3.3 h x 2.75 + 1.1 fights x 26 x 1"
     },
     "jb-get-drive": {
-      "pay": 61,
+      "pay": 67,
       "before": 0,
       "violent": true,
       "kind": "obtain",
       "skulls": 2,
       "hours": 3.3,
-      "fights": 1,
-      "why": "killing work: 3.3 h x 2.75 + 1 fight x 26 x 2"
+      "fights": 1.1,
+      "why": "killing work: 3.3 h x 2.75 + 1.1 fights x 26 x 2"
     },
     "jb-get-reels": {
-      "pay": 90,
+      "pay": 95,
       "before": 0,
       "violent": true,
       "kind": "obtain",
       "skulls": 3,
       "hours": 3.3,
-      "fights": 1,
-      "why": "killing work: 3.3 h x 2.75 + 1 fight x 26 x 3, the floor 90"
+      "fights": 1.1,
+      "why": "killing work: 3.3 h x 2.75 + 1.1 fights x 26 x 3"
     },
     "jb-hold-market": {
       "pay": 121,
@@ -661,94 +661,144 @@
       "why": "killing work: 5.3 h x 2.75 + 1.33 fights x 26 x 1"
     },
     "jb-ring-gardens": {
-      "pay": 84,
+      "pay": 86,
       "before": 0,
       "violent": true,
       "kind": "siege",
       "skulls": 1,
       "hours": 1.9,
-      "fights": 3,
-      "why": "killing work: 1.9 h x 2.75 + 3 fights x 26 x 1"
+      "fights": 3.1,
+      "why": "killing work: 1.9 h x 2.75 + 3.1 fights x 26 x 1"
     },
     "jb-ring-solar": {
-      "pay": 240,
+      "pay": 248,
       "before": 0,
       "violent": true,
       "kind": "siege",
       "skulls": 3,
       "hours": 1.9,
-      "fights": 3,
-      "why": "killing work: 1.9 h x 2.75 + 3 fights x 26 x 3"
+      "fights": 3.1,
+      "why": "killing work: 1.9 h x 2.75 + 3.1 fights x 26 x 3"
     },
     "jb-ring-trucks": {
-      "pay": 162,
+      "pay": 167,
       "before": 0,
       "violent": true,
       "kind": "siege",
       "skulls": 2,
       "hours": 1.9,
-      "fights": 3,
-      "why": "killing work: 1.9 h x 2.75 + 3 fights x 26 x 2"
+      "fights": 3.1,
+      "why": "killing work: 1.9 h x 2.75 + 3.1 fights x 26 x 2"
     },
     "jb-road-clinic": {
-      "pay": 112,
+      "pay": 117,
       "before": 80,
       "violent": true,
       "kind": "road-crews",
       "skulls": 2,
       "hours": 2.6,
-      "fights": 2,
-      "why": "killing work: 2.6 h x 2.75 + 2 fights x 26 x 2"
+      "fights": 2.1,
+      "why": "killing work: 2.6 h x 2.75 + 2.1 fights x 26 x 2"
     },
     "jb-road-freeway": {
-      "pay": 164,
+      "pay": 171,
       "before": 120,
       "violent": true,
       "kind": "road-crews",
       "skulls": 3,
       "hours": 2.6,
-      "fights": 2,
-      "why": "killing work: 2.6 h x 2.75 + 2 fights x 26 x 3"
+      "fights": 2.1,
+      "why": "killing work: 2.6 h x 2.75 + 2.1 fights x 26 x 3"
     },
     "jb-road-scrap": {
-      "pay": 60,
+      "pay": 62,
       "before": 40,
       "violent": true,
       "kind": "road-crews",
       "skulls": 1,
       "hours": 2.6,
-      "fights": 2,
-      "why": "killing work: 2.6 h x 2.75 + 2 fights x 26 x 1"
+      "fights": 2.1,
+      "why": "killing work: 2.6 h x 2.75 + 2.1 fights x 26 x 1"
     },
     "jb-root-pures": {
-      "pay": 114,
+      "pay": 119,
       "before": 0,
       "violent": true,
       "kind": "root-out",
       "skulls": 2,
       "hours": 3.5,
-      "fights": 2,
-      "why": "killing work: 3.5 h x 2.75 + 2 fights x 26 x 2"
+      "fights": 2.1,
+      "why": "killing work: 3.5 h x 2.75 + 2.1 fights x 26 x 2"
     },
     "jb-root-skims": {
-      "pay": 166,
+      "pay": 174,
       "before": 0,
       "violent": true,
       "kind": "root-out",
       "skulls": 3,
       "hours": 3.5,
-      "fights": 2,
-      "why": "killing work: 3.5 h x 2.75 + 2 fights x 26 x 3"
+      "fights": 2.1,
+      "why": "killing work: 3.5 h x 2.75 + 2.1 fights x 26 x 3"
     },
     "jb-root-stash": {
-      "pay": 62,
+      "pay": 65,
       "before": 0,
       "violent": true,
       "kind": "root-out",
       "skulls": 1,
       "hours": 3.5,
-      "fights": 2,
-      "why": "killing work: 3.5 h x 2.75 + 2 fights x 26 x 1"
+      "fights": 2.1,
+      "why": "killing work: 3.5 h x 2.75 + 2.1 fights x 26 x 1"
+    },
+    "jb-stolen-cashbox": {
+      "pay": 80,
+      "before": 80,
+      "violent": true,
+      "kind": "stolen",
+      "skulls": 2,
+      "hours": 2.4,
+      "fights": 1.15,
+      "why": "killing work: 2.4 h x 2.75 + 1.15 fights x 26 x 2, the floor 80"
+    },
+    "jb-stolen-handle": {
+      "pay": 40,
+      "before": 40,
+      "violent": true,
+      "kind": "stolen",
+      "skulls": 1,
+      "hours": 2.4,
+      "fights": 1.15,
+      "why": "killing work: 2.4 h x 2.75 + 1.15 fights x 26 x 1, the floor 40"
+    },
+    "jb-stolen-meds": {
+      "pay": 80,
+      "before": 80,
+      "violent": true,
+      "kind": "stolen",
+      "skulls": 2,
+      "hours": 2.4,
+      "fights": 1.15,
+      "why": "killing work: 2.4 h x 2.75 + 1.15 fights x 26 x 2, the floor 80"
+    },
+    "jb-stolen-radio": {
+      "pay": 40,
+      "before": 40,
+      "violent": true,
+      "kind": "stolen",
+      "skulls": 1,
+      "hours": 2.4,
+      "fights": 1.15,
+      "why": "killing work: 2.4 h x 2.75 + 1.15 fights x 26 x 1, the floor 40"
+    },
+    "jb-stolen-seeds": {
+      "pay": 40,
+      "before": 40,
+      "violent": true,
+      "kind": "stolen",
+      "skulls": 1,
+      "hours": 2.4,
+      "fights": 1.15,
+      "why": "killing work: 2.4 h x 2.75 + 1.15 fights x 26 x 1, the floor 40"
     },
     "jb-turn-courier": {
       "pay": 90,
@@ -781,34 +831,34 @@
       "why": "killing work: 2.8 h x 2.75 + 1 fight x 26 x 1"
     },
     "jb-watch-clinic": {
-      "pay": 85,
+      "pay": 88,
       "before": 0,
       "violent": true,
       "kind": "night-watch",
       "skulls": 1,
       "hours": 11.9,
-      "fights": 2,
-      "why": "killing work: 11.9 h x 2.75 + 2 fights x 26 x 1"
+      "fights": 2.1,
+      "why": "killing work: 11.9 h x 2.75 + 2.1 fights x 26 x 1"
     },
     "jb-watch-depot": {
-      "pay": 189,
+      "pay": 197,
       "before": 0,
       "violent": true,
       "kind": "night-watch",
       "skulls": 3,
       "hours": 11.9,
-      "fights": 2,
-      "why": "killing work: 11.9 h x 2.75 + 2 fights x 26 x 3"
+      "fights": 2.1,
+      "why": "killing work: 11.9 h x 2.75 + 2.1 fights x 26 x 3"
     },
     "jb-watch-tunnel": {
-      "pay": 137,
+      "pay": 142,
       "before": 0,
       "violent": true,
       "kind": "night-watch",
       "skulls": 2,
       "hours": 11.9,
-      "fights": 2,
-      "why": "killing work: 11.9 h x 2.75 + 2 fights x 26 x 2"
+      "fights": 2.1,
+      "why": "killing work: 11.9 h x 2.75 + 2.1 fights x 26 x 2"
     },
     "jk-ambush-cut": {
       "pay": 76,
@@ -821,14 +871,14 @@
       "why": "killing work: 4.7 h x 2.75 + 1.2 fights x 26 x 2"
     },
     "jk-biggame-lion": {
-      "pay": 90,
+      "pay": 98,
       "before": 90,
       "violent": true,
       "kind": "big-game",
       "skulls": 3,
       "hours": 4.3,
-      "fights": 1,
-      "why": "killing work: 4.3 h x 2.75 + 1 fight x 26 x 3, the floor 90"
+      "fights": 1.1,
+      "why": "killing work: 4.3 h x 2.75 + 1.1 fights x 26 x 3"
     },
     "jk-biggame-sabre": {
       "pay": 110,
@@ -837,38 +887,38 @@
       "kind": "big-game",
       "skulls": 3,
       "hours": 4.3,
-      "fights": 1,
-      "why": "killing work: 4.3 h x 2.75 + 1 fight x 26 x 3, the floor 110"
+      "fights": 1.1,
+      "why": "killing work: 4.3 h x 2.75 + 1.1 fights x 26 x 3, the floor 110"
     },
     "jk-biggame-sloth": {
-      "pay": 95,
+      "pay": 98,
       "before": 95,
       "violent": true,
       "kind": "big-game",
       "skulls": 3,
       "hours": 4.3,
-      "fights": 1,
-      "why": "killing work: 4.3 h x 2.75 + 1 fight x 26 x 3, the floor 95"
+      "fights": 1.1,
+      "why": "killing work: 4.3 h x 2.75 + 1.1 fights x 26 x 3"
     },
     "jk-bounty-chuy": {
-      "pay": 78,
+      "pay": 84,
       "before": 70,
       "violent": true,
       "kind": "bounty",
       "skulls": 2,
       "hours": 9.4,
-      "fights": 1,
-      "why": "killing work: 9.4 h x 2.75 + 1 fight x 26 x 2"
+      "fights": 1.1,
+      "why": "killing work: 9.4 h x 2.75 + 1.1 fights x 26 x 2"
     },
     "jk-burn-tires": {
-      "pay": 60,
+      "pay": 65,
       "before": 55,
       "violent": true,
       "kind": "burn",
       "skulls": 2,
       "hours": 2.6,
-      "fights": 1,
-      "why": "killing work: 2.6 h x 2.75 + 1 fight x 26 x 2, the floor 60"
+      "fights": 1.1,
+      "why": "killing work: 2.6 h x 2.75 + 1.1 fights x 26 x 2"
     },
     "jk-collect-beto": {
       "pay": 40,
@@ -877,8 +927,8 @@
       "kind": "collect",
       "skulls": 1,
       "hours": 2.3,
-      "fights": 1,
-      "why": "killing work: 2.3 h x 2.75 + 1 fight x 26 x 1, the floor 40"
+      "fights": 1.1,
+      "why": "killing work: 2.3 h x 2.75 + 1.1 fights x 26 x 1, the floor 40"
     },
     "jk-envoy-clerk": {
       "pay": 16,
@@ -891,14 +941,14 @@
       "why": "no killing: 2.6 h x 2.06 + 0.4 fights (the chance) x 26 x 1"
     },
     "jk-farm-mob": {
-      "pay": 76,
+      "pay": 81,
       "before": 55,
       "violent": true,
       "kind": "farm",
       "skulls": 2,
       "hours": 8.4,
-      "fights": 1,
-      "why": "killing work: 8.4 h x 2.75 + 1 fight x 26 x 2"
+      "fights": 1.1,
+      "why": "killing work: 8.4 h x 2.75 + 1.1 fights x 26 x 2"
     },
     "jk-find-out-stew": {
       "pay": 10,
@@ -911,34 +961,34 @@
       "why": "no killing: 2.9 h x 2.06 + 0 fights x 26 x 1, the quiet floor 10"
     },
     "jk-follow-courier": {
-      "pay": 78,
+      "pay": 83,
       "before": 40,
       "violent": true,
       "kind": "follow",
       "skulls": 2,
       "hours": 9.3,
-      "fights": 1,
-      "why": "killing work: 9.3 h x 2.75 + 1 fight x 26 x 2"
+      "fights": 1.1,
+      "why": "killing work: 9.3 h x 2.75 + 1.1 fights x 26 x 2"
     },
     "jk-free-pen": {
-      "pay": 65,
+      "pay": 66,
       "before": 65,
       "violent": true,
       "kind": "free",
       "skulls": 2,
       "hours": 3,
-      "fights": 1,
-      "why": "killing work: 3 h x 2.75 + 1 fight x 26 x 2, the floor 65"
+      "fights": 1.1,
+      "why": "killing work: 3 h x 2.75 + 1.1 fights x 26 x 2"
     },
     "jk-lair-waterpark": {
-      "pay": 60,
+      "pay": 65,
       "before": 45,
       "violent": true,
       "kind": "lair",
       "skulls": 2,
       "hours": 2.7,
-      "fights": 1,
-      "why": "killing work: 2.7 h x 2.75 + 1 fight x 26 x 2, the floor 60"
+      "fights": 1.1,
+      "why": "killing work: 2.7 h x 2.75 + 1.1 fights x 26 x 2"
     },
     "jk-meat-vultures": {
       "pay": 10,
