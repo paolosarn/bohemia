@@ -1,5 +1,21 @@
 # COMBAT THREE (combat 3), FROM 11/20 COMBAT FOUR (combat 4, rule 462: the same lane on a fresh model) -- the handoff block (written only by this lane, newest first; COMBAT TWO is archived, its block is handoffs/COMBAT_TWO.md)
 
+COMBAT SIX (combat-six-01gkdyut): 11/30 HANDOFF READY (context past the line). The routine 'COMBAT SIX: the big sword and the dog' (VAMILY rules 499, 500).
+Record: records/BOHEMIA_COMBAT_SIX_THE_BIG_BLADE_AND_THE_DOG_11_30_26.md (every place to start). Built and live this session: 11/28a THE FIGHT HOLDS WHAT IT SHOWS,
+11/28zb THE RING ONCE, THE GROUND TWO AT A TIME, 11/29zt THE MEN DRAWN THE CHEAPER WAY, WATCHED.
+THE NEXT COMBAT CHAT'S JOBS, IN THIS ORDER (rule 499 first, then the older list in the blocks below):
+(a) THE BIG BLADE'S TWO MOVES ARE ALREADY REAL, PROVED: the greatsword and longsword offer SPLIT and SWING as icon buttons (6 AP); armed, every tile they would hit is
+    hatched before he taps; a tapped man shows 'SWING 52% -77' and the strike button reads SWING until he confirms. Probe: tools/bohemia_combat_six_the_big_blade_probe_11_30_26.js;
+    stills records/combat6_11_30/. LEFT: the VOTE card (re-take the stills with the camera on his man), a gate leg holding both buttons and their tiles.
+(b) THE DOG, FIGHT SIDE: UNLEASH on the decoy's path (slices/BOHEMIA_FIGHT.html near 5117: a unit set on the board mid-fight) with the wardog's row (records/target/bb/enemies.json
+    'wardog'), ARMORY's dog item (handoffs/ARMORY.md, its file); no morale hit when it dies; men keep their target.
+(c) RULE 500: measure a losing fight mid-board (hurt, surrounded): how often backing off lives (retreatStep ~5158, getOut ~5107); close the holes.
+(d) THE GOOD TILE: mark the good ones among his lit move tiles before he steps (FIGHT.hides, FIGHT.isRoof, FIGHT.level; how many can come at him there).
+THEN: the held art lower (a sideways fight at three pixels fetches every whole ground block, 233 to 271 MB: fetch the whole only past what the half holds), and the routes in the
+11/29 blocks below (MOTION, JOBS, the phone, PLUMBER 8: the way out's long tasks).
+[bb Battle Brothers' longsword: Swing three counterclockwise, Split two in a line; the wardog unleashed from a man's bag]
+[analog horror: the blade's arc is chalked on the tape before it falls]
+
 COMBAT SIX (combat-six-01gkdyut; the routine 'COMBAT SIX: the fight sideways smooth' 11/29; rules 480(c), 484, 495, 461(c)): 11/29 LATEST -- BUILD 11/29zt - THE MEN DRAWN THE CHEAPER WAY, WATCHED, BUILT, NOT YET SEEN.
 Record: records/BOHEMIA_COMBAT_SIX_THE_FIGHT_SIDEWAYS_SMOOTH_11_29_26.md. No VOTE card: nothing he sees changes but the frame rate.
 WHERE THE CAUSE WAS (rule 495(e)): FIGHT SCREEN 5's choppiness on its side was the men's drawing picker (mancTune, __A_MAN_IS_DRAWN_ONCE__, slices/BOHEMIA_FIGHT.html):
