@@ -350,7 +350,25 @@
     if (w.kind === 'job') return ((f.plays || {})[w.plays] | 0) >= (w.n || 1);
     if (w.kind === 'hired') return !!(f.hired && f.hired[w.who]);
     if (w.kind === 'found') return ((f.found || {})[w.what] | 0) >= (w.n || 1);
+    /* STAFF 3 11/30 (VAMILY rule 499, his note 3: 'for people to join your retinue, you have to do certain things to unlock that type of
+       retinue slot'): the camp followers are earned through this same table of ways, so four more kinds of deed, counted once each by the
+       camp book's tally (engine/bohemia_camp.js did/facts): men recruited, fights won (or won against one family: 'beasts'), towns
+       stood in, jobs done (any kind; 'job' above is one kind) */
+    if (w.kind === 'recruited') return (+f.recruited || 0) >= (w.n || 1);
+    if (w.kind === 'won') return (w.family ? ((f.wonBy || {})[w.family] | 0) : (+f.won || 0)) >= (w.n || 1);
+    if (w.kind === 'towns') return (+f.towns || 0) >= (w.n || 1);
+    if (w.kind === 'jobs') return (+f.jobs || 0) >= (w.n || 1);
     return false;
+  }
+  /* how far along one way is: { have, need } (the line that says how far he has come) */
+  function wayHave(w, f) {
+    f = f || {}; if (!w) return { have: 0, need: 1 };
+    var need = w.kind === 'clout' ? (+w.at || 0) : (w.n || 1), have = 0;
+    if (w.kind === 'recruited') have = +f.recruited || 0; else if (w.kind === 'won') have = w.family ? ((f.wonBy || {})[w.family] | 0) : (+f.won || 0);
+    else if (w.kind === 'towns') have = +f.towns || 0; else if (w.kind === 'jobs') have = +f.jobs || 0; else if (w.kind === 'job') have = (f.plays || {})[w.plays] | 0;
+    else if (w.kind === 'clout') have = +f.clout || 0; else if (w.kind === 'lives_there') have = (f.residents || []).filter(function (r) { return !w.why || (r && r.why === w.why); }).length;
+    else have = lockMet(w, f) ? need : 0;
+    return { have: Math.min(have, need), need: need };
   }
   function locks(f) {
     var U = (D && D.unlocks) || {}, out = {}; f = f || {};
@@ -370,7 +388,8 @@
 
   var API = { setData: setData, data: data, grade: grade, best: best, make: make, planted: planted, plant: plant, nameOf: nameOf, rename: rename,
               addResident: addResident, prizesFrom: prizesFrom, note: note, tell: tell, whoFor: whoFor, give: give, placeWaiting: placeWaiting, buildPlace: buildPlace, placesOf: placesOf, trainCost: trainCost, train: train, trained: trained, bill: bill, plan: plan, roadCheck: roadCheck, lotsOpen: lotsOpen, save: save, load: load,
-              lookOf: lookOf, setLook: setLook, signText: signText, step: step, bestMan: bestMan, spots: spots, gives: gives, locks: locks, isOpen: isOpen };
+              lookOf: lookOf, setLook: setLook, signText: signText, step: step, bestMan: bestMan, spots: spots, gives: gives, locks: locks, isOpen: isOpen,
+              /* STAFF 3 (rule 499): one way judged, and how far along it is, for the camp book's earned followers */ wayMet: lockMet, wayHave: wayHave };
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
   root.BohemiaHome = API;
 })(typeof window !== 'undefined' ? window : this);

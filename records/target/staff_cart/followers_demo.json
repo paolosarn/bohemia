@@ -1,0 +1,87 @@
+{
+ "town": "Volunteers",
+ "before": {
+  "followers": [
+   {
+    "id": "drill_sergeant",
+    "locked": false,
+    "line": "New men learn a fifth faster, two in a hundred less each level after."
+   },
+   {
+    "id": "scout",
+    "locked": true,
+    "line": "Beat five packs of the lab's beasts and I'll drive you round the rest. (0 of 5 won against beasts)"
+   },
+   {
+    "id": "recruiter",
+    "locked": true,
+    "line": "Hire twelve men. Then I'll know you're serious, and I'll find you better ones. (11 of 12 hired)"
+   }
+  ],
+  "hires": [
+   {
+    "id": "rc0",
+    "price": null
+   },
+   {
+    "id": "rc1",
+    "price": null
+   }
+  ],
+  "heard": ""
+ },
+ "png": [
+  "records/target/staff_cart/demo_upright_followers_1_the_hall_shut.png",
+  "records/target/staff_cart/demo_upright_followers_2_the_recruiter_opens.png",
+  "records/target/staff_cart/demo_upright_followers_3_more_men_with_her.png"
+ ],
+ "after": {
+  "opened": [
+   "paymaster",
+   "drill_sergeant",
+   "recruiter"
+  ],
+  "heard": "THE RECRUITER: Yolanda Reyes will work for you now. Find her in a town's hall.",
+  "recruited": 12,
+  "earned": true
+ },
+ "withHer": {
+  "followers": [
+   {
+    "id": "drill_sergeant",
+    "locked": false,
+    "line": "New men learn a fifth faster, two in a hundred less each level after."
+   },
+   {
+    "id": "scout",
+    "locked": true,
+    "line": "Beat five packs of the lab's beasts and I'll drive you round the rest. (0 of 5 won against beasts)"
+   }
+  ],
+  "hires": [
+   {
+    "id": "rc3",
+    "price": null
+   },
+   {
+    "id": "rc0",
+    "price": null
+   },
+   {
+    "id": "rc2",
+    "price": null
+   },
+   {
+    "id": "rc1",
+    "price": null
+   }
+  ],
+  "heard": "THE RECRUITER: Yolanda Reyes will work for you now. Find her in a town's hall."
+ },
+ "F1": true,
+ "F2": true,
+ "F3": true,
+ "more": 3,
+ "P": true,
+ "errs": []
+}

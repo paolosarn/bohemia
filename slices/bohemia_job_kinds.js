@@ -2154,6 +2154,7 @@
     window.__JOB_SETTLED_ACTS = (window.__JOB_SETTLED_ACTS || []).concat([{ id: job.id, place: job.from, act: act, delta: relVal(act) }]).slice(-20);
     try { if (window.BohemiaRenown) BohemiaRenown.fromAct(act, job.id); } catch (e) {}
     try { if (root.BohemiaHomeMap && /^civilian_contract_(done|poor)$/.test(act)) root.BohemiaHomeMap.give({ id: 'deed:' + job.id, kind: 'deed', name: job.title || '', from: String(job.from), saved: job.plays === 'find-person', plays: job.plays || null, day: day() }); } catch (e) {}   /* HOME BASE's seam (rule 453(3)): a job done is a deed pinned at his place, its kind kept (rule 497: a hunt done opens the grinder, a caravan the stall) */   /* RUN TWO __CLOUT__ (rule 151(d)): the company's name moves with every job that ends, the wiki's renown */
+    try { if (root.BohemiaCamp && root.BohemiaCamp.did && /^civilian_contract_(done|poor)$/.test(act)) root.BohemiaCamp.did('job', job.id, job.plays || null); } catch (e) {}   /* STAFF 3 (rule 499): a job done, for the followers' ways in (the negotiator's fifteen, the quartermaster's five caravans) */
   }
   /* the acts on their way to the towns' bars, taken by the next town that opens (the map's loopPostOpen) */
   function settledTake() { var q = settledQ(); if (!q.length) return undefined; try { localStorage.removeItem(SETKEY); } catch (e) {} return q.map(function (c) { return { place: c.place, act: c.act }; }); }

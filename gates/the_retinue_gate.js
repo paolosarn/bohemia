@@ -174,7 +174,7 @@ const srv = http.createServer((rq, rs) => {
     await p.goto('http://127.0.0.1:' + PORT + '/slices/BOHEMIA_SETTLEMENT_SCREEN.html', { waitUntil: 'load' });
     await p.waitForFunction(() => window.BohemiaSettlement && BohemiaSettlement.ready() && window.BohemiaCamp, null, { timeout: 30000 });
     await p.waitForFunction(() => BohemiaCamp.LOADED && BohemiaCamp.LOADED.read, null, { timeout: 8000 }).catch(() => {});
-    await p.evaluate(() => { localStorage.removeItem('bohemia.camp.v1'); });
+    await p.evaluate(() => { localStorage.removeItem('bohemia.camp.v1'); var s = JSON.parse(localStorage.getItem('bohemia.camp.v1') || 'null') || { cart: 0, retinue: [] }; s.did = { n: { recruit: 99, won: 99, 'won:beasts': 99, town: 99, job: 99, 'job:haul-caravan': 99 }, keys: [] }; localStorage.setItem('bohemia.camp.v1', JSON.stringify(s)); });   /* STAFF 3 (rule 499): the followers earned first, as his place's gates earn its buildings */
     return { ctx, p };
   };
   const hall = async (p, name, day, batteries) => {
@@ -296,7 +296,7 @@ const srv = http.createServer((rq, rs) => {
     let sf = null; for (let k = 0; k < 60 && !sf; k++) { for (const x of p.frames().filter(x => /SETTLEMENT_SCREEN/.test(x.url()))) if (await x.evaluate(() => { try { return BohemiaSettlement.ready() && !BohemiaSettlement.camp().camp; } catch (e) { return false; } }).catch(() => false)) sf = x; if (!sf) await p.waitForTimeout(250); }
     if (!sf) ok('R9 ON THE DEMO: a town opens', false, 'town ' + town + ', no town screen');
     else {
-      await fr.evaluate(() => { BohemiaRenown.add(300, 'the gate: a first place', 'gate:retinue'); loopSettleBats(loopBats() + 400, 'the gate'); });
+      await fr.evaluate(() => { BohemiaRenown.add(300, 'the gate: a first place', 'gate:retinue'); loopSettleBats(loopBats() + 400, 'the gate'); var s = JSON.parse(localStorage.getItem('bohemia.camp.v1') || 'null') || { cart: 0, retinue: [] }; s.did = { n: { recruit: 99, won: 99, 'won:beasts': 99, town: 99, job: 99, 'job:haul-caravan': 99 }, keys: [] }; localStorage.setItem('bohemia.camp.v1', JSON.stringify(s)); });   /* STAFF 3 (rule 499): earned first */
       await p.waitForTimeout(800);
       const box = await (await sf.frameElement()).boundingBox(), w = await sf.evaluate(() => BohemiaSettlement.where('hall'));
       await p.touchscreen.tap(box.x + w.x, box.y + w.y); await p.waitForTimeout(3500);

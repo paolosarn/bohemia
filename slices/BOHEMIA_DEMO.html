@@ -498,7 +498,7 @@ button.opt.on{ border-color:var(--acc); color:var(--acc); }
 }
 </script>
 <script id="demo-flag-early">window.__BOHEMIA_DEMO_BUILD = true;</script>
-<script id="demo-cast-early">window.__DEMO_CAST={state:"none",key:"a9ea475af5c12794",raw:null,wait:[],at:0,end:function(){}};</script>
+<script id="demo-cast-early">window.__DEMO_CAST={state:"none",key:"0ca901de0ee8cbe0",raw:null,wait:[],at:0,end:function(){}};</script>
 <style id="demo-cut">
 /* THE DEMO HAS NO TAB BAR. #app is a flex column of #tabs then
    #stage{flex:1}, so hiding the bar hands the game the whole screen.
@@ -1602,7 +1602,7 @@ var BOH_FRONT_LOGO_B64 = "iVBORw0KGgoAAAANSUhEUgAAAZAAAACCCAIAAADntAm/AADrU0lEQV
        silent with every source check still green. The gate caught it.) -->
   <div id="standalonenote" style="display:none;position:absolute;left:14px;right:14px;bottom:34px;
        font:11px ui-monospace,monospace;color:#8d7c5e;letter-spacing:1px;line-height:1.5;text-align:center"></div>
-  <div id="buildstamp" style="position:absolute;bottom:10px;left:0;right:0;text-align:center;font:10px ui-monospace,monospace;color:#6a5a3e;letter-spacing:2px">DEMO - BUILD 11/30c - THE DOG AND THE BLADE</div>
+  <div id="buildstamp" style="position:absolute;bottom:10px;left:0;right:0;text-align:center;font:10px ui-monospace,monospace;color:#6a5a3e;letter-spacing:2px">DEMO - BUILD 11/30d - FOLLOWERS ARE EARNED</div>
   <!-- THIS TAG CLOSES THE FRONT SPLASH. IT IS ON ITS OWN LINE ON PURPOSE.
        Twice on 8/2 a lane updating the build stamp above ate it, which nested
        the whole app inside the splash - so tapping the splash hid the splash
@@ -12615,7 +12615,7 @@ function nfOpen(d){
      a fight the page died in opens again from here (engine/bohemia_fight_start.js), and nothing in the fight is saved but its start */
   try{ if(d && d.__deal == null) d.__deal = (Math.random() * 4294967296) >>> 0; }catch(_e){}   /* the die the ground is dealt from, kept with the start */
   try{ if(window.BohemiaFightStart){ if(!(d && d.__resumed)) NF.startAt = BohemiaFightStart.write(d); else NF.startAt = window.__FIGHT_START_AT || null; } }catch(_e){}
-  NF.opts = nfOpts(d); NF.over = null; NF.homeAt = null; NF.opened = performance.now();
+  NF.opts = nfOpts(d); NF.over = null; NF.homeAt = null; NF.opened = performance.now(); NF._campWon = 0;   /* STAFF 3: each fight counts once */
   /* FIXES 11/9 (ask row 530): what this fight is, for the end screen: the job's own name for its enemy when a leg names one ('the
      yard's watchmen'), set fresh for every fight so the last job's name never rides into a road fight */
   window.__FIGHT_NOW = { at: Date.now(), why: (d && d.why) || null, label: (d && d.label) || null, foe: (d && d.foe) || null };
@@ -13018,6 +13018,8 @@ function nfOverIn(d, src){
   try{ nfAfterKeep(d); }catch(_e){}   /* __WHO_YOU_HIRE_FIGHTS__ (RUN TWO): who died, who fell, who climbed, kept for the crew screen */
   /* __THE_STAFF_FIGHT_TOO__ (C7, C8): a camp follower struck down is dead, one still on the board when his side lost or left is taken with
      the company's taken; each leaves the camp for good (his help with him), his face on the dead list, his kind back in the town deal */
+  /* STAFF 3 11/30 (rule 499, his note 3): a fight won is a deed the camp followers are earned by (the scout's five won against beasts) */
+  try{ var BCw = nfCamp(); if(won && BCw && BCw.did && !NF._campWon){ NF._campWon = 1; var beastW = false; try{ beastW = nfFight(NF.frame.contentWindow).S.units.some(function(u){ return u.side === 'them' && u.beast; }); }catch(_e){} BCw.did('won', null, beastW ? 'beasts' : null); } }catch(_e){}
   try{ var BCl = nfCamp(); window.__NF_STAFF_LOST = [];
     if(BCl && BCl.lose && d && Array.isArray(d.staff)) d.staff.forEach(function(r){ if(!r || !r.id || !(r.dead || r.taken)) return;
       var gone = BCl.lose(r.id, r.dead ? 'dead' : 'taken', { day: NF.day | 0, board: outcome.board || null, held: !!won });   /* __THE_STAFF_PUSH_A_CART__: his cart is kept only when the field was held */ if(gone){ window.__NF_STAFF_LOST.push({ id: r.id, name: gone.name, why: gone.why, spilt: gone.spilt || null });

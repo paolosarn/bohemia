@@ -376,7 +376,7 @@ html body #sheet .hire .hstats span.up{color:#0f2a06;font-weight:bold}html body 
 <script src="../engine/bohemia_arrivaltraits.js"></script>
 <script src="../engine/bohemia_relations.js"></script>  <script src="../engine/bohemia_job_pay.js"></script>
 <script src="../engine/bohemia_bag_sort.js"></script>  <!-- RUN TWO [the bag sorts]: one sort for both bags -->  <!-- FACTIONS [beef]: the wiki's relation bar; RUN TWO [the opinion moves] keeps one per place -->  <!-- FACTIONS [raids make traits]: the raid ledger; RAIDED comes from it, never the dice (ECONOMY day 70) -->
-<script src="../engine/bohemia_crew_door.js"></script>  <script src="../engine/bohemia_stall_prices.js"></script>  <!-- RUN TWO __TAPE_AT_EVERY_STALL__ (rules 265(a), 276(b)): ECONOMY's tape shelf -->  <script src="../engine/bohemia_shop_wear.js"></script>  <!-- RUN TWO __WHAT_YOU_BUY_GOES_ON_THE_MAN__ (rule 210) -->  <script src="../engine/bohemia_renown.js"></script>  <script src="../engine/bohemia_camp.js"></script>  <script src="../engine/bohemia_wages.js"></script>  <!-- RUN TWO [the camp and the retinue] (rule 151(d)): the company's CLOUT, its cart and its retinue -->  <!-- PEOPLE [good bros]: the recruits at the post, the wiki's stats and prices -->
+<script src="../engine/bohemia_crew_door.js"></script>  <script src="../engine/bohemia_stall_prices.js"></script>  <!-- RUN TWO __TAPE_AT_EVERY_STALL__ (rules 265(a), 276(b)): ECONOMY's tape shelf -->  <script src="../engine/bohemia_shop_wear.js"></script>  <!-- RUN TWO __WHAT_YOU_BUY_GOES_ON_THE_MAN__ (rule 210) -->  <script src="../engine/bohemia_renown.js"></script>  <script src="../engine/bohemia_home.js"></script>  <!-- STAFF 3 (rule 499): the one table of ways in judges the camp followers here too (BohemiaHome.wayMet, pure; his place's code keeps reading window.parent.BohemiaHome) -->  <script src="../engine/bohemia_camp.js"></script>  <script src="../engine/bohemia_wages.js"></script>  <!-- RUN TWO [the camp and the retinue] (rule 151(d)): the company's CLOUT, its cart and its retinue -->  <!-- PEOPLE [good bros]: the recruits at the post, the wiki's stats and prices -->
 <script src="bohemia_board_shelf.js"></script>  <!-- RUN TWO [the board's quests are people]: the board's people from QUESTS' act-one shelf; the phone picks the same -->
 <script src="../engine/bohemia_livingmap.js"></script>  <!-- RUN TWO [the bar names the news]: the map's own dice for every town (traitsFor), so the news is what you find there -->
 <script src="bohemia_bar_news.js"></script>  <!-- RUN TWO [the bar names the news]: the keeper's free one, a true thing from a town near here (ECONOMY day 75) -->
@@ -4598,9 +4598,19 @@ function staffWords(k, c){ var W = (window.BohemiaCamp && BohemiaCamp.staffRules
   return t.replace('{cap}', String(k === 'take' ? c.field : c.cap)).replace('{n}', String(c.all)); }
 function companyFull(){ var c = companyNow(); return c.all >= c.cap ? c : null; }
 /* ==== end __THE_STAFF_FIGHT_TOO__ ==== */
+/* STAFF 3 11/30 (rule 499, his note 3: followers are earned): a deed counted once in the camp book (BohemiaCamp.did), then the moment a
+   follower's way in is met it is said here, once, by the hall's line (retinue.json staff.words.opened; draft:true) */
+function campDeed(kind, key, more){
+  var C = window.BohemiaCamp; if(!C || !C.did) return [];
+  try{ C.did(kind, key, more); var ids = C.opened ? C.opened() : [], W = (C.staffRules && C.staffRules() && C.staffRules().words) || {};
+    ids.forEach(function(id){ var r = (C.row && C.row(id)) || {}, f = r.sex === 'f';
+      heard(String(W.opened || '{name} will work for you now.').replace('{name}', r.name || id).replace('{word}', 'THE ' + String(id).toUpperCase().replace(/_/g, ' ')).replace('{him}', f ? 'her' : 'him').replace('{his}', f ? 'her' : 'his')); });
+    window.__CAMP_OPENED = (window.__CAMP_OPENED || []).concat(ids); return ids; }catch(e){ return []; }
+}
 function retinueTake(f, where){
   var C = window.BohemiaCamp, R = window.BohemiaRenown, sl = R ? R.slots() : 0, mine = C ? C.retinue() : [];
   if(!C) return false;
+  if(C.earned && !C.earned(f.id)){ heard(f.how || C.earnLine(f.id)); return false; }   /* STAFF 3 (rule 499): not earned yet */
   if(mine.length >= sl){ heard(sl ? 'No place left by the fire.' : 'Nobody follows a crew with no name.'); return false; }
   var full0 = companyFull(); if(full0){ heard(staffWords('full', full0)); return false; }   /* __THE_STAFF_FIGHT_TOO__ (C6) */
   var pr = C.price(f.id);
@@ -4624,7 +4634,8 @@ function retinueCard(f, o){
   var w = document.createElement('span'); w.textContent = f.word.replace(/^THE /, '') + (f.hired ? '  \u00b7  WITH YOU' : lostHere.length ? '  \u00b7  YOUR LAST ONE FELL' : f.met && !o.town ? '  \u00b7  MET IN ' + String(f.met).toUpperCase() : ''); nm.appendChild(w);   /* draft:true */
   if(lostHere.length){ row.dataset.lost = lostHere[lostHere.length - 1].name || ''; }
   row.appendChild(nm);
-  var d = document.createElement('p'); d.className = 'rdoes'; d.textContent = f.says; row.appendChild(d);   /* draft:true */
+  var d = document.createElement('p'); d.className = 'rdoes'; d.textContent = f.locked && !f.hired ? f.how : f.says; row.appendChild(d);   /* draft:true; STAFF 3 (rule 499): a follower not earned yet says how */
+  if(f.locked && !f.hired) row.dataset.locked = '1';
   var ck = !f.soon && C && C.cartOf ? C.cartOf(f.id) : null;   /* __THE_STAFF_PUSH_A_CART__ (rule 480(b)): his cart's line, on his opened row and in the fullest hall's held finger; draft:true */
   if(ck){ row.dataset.cartId = ck.id; row.dataset.cartLine = (staffWords('cart', companyNow()) || 'Pushes {cart}. One hand only.').replace('{cart}', String(ck.word).toLowerCase()); }
   var more = document.createElement('div'); more.className = 'rmore';
@@ -4643,7 +4654,8 @@ function retinueCard(f, o){
   fc.addEventListener('click', open); nm.addEventListener('click', open);
   var again = o.again || function(){}, bt;
   if(o.nobutton){ row.appendChild(more); return row; }
-  if(f.soon && !f.hired) bt = act('Not yet', String(f.price), function(){ heard((f.name || f.word) + ' is not with anybody yet.'); }, true);   /* his work waits on its screen: his hire stays shut, nobody pays for nothing; draft:true */
+  if(f.locked && !f.hired) bt = act('Not yet', String(f.price), function(){ heard(f.how); }, true);   /* STAFF 3 (rule 499): his way in, said */
+  else if(f.soon && !f.hired) bt = act('Not yet', String(f.price), function(){ heard((f.name || f.word) + ' is not with anybody yet.'); }, true);   /* his work waits on its screen: his hire stays shut, nobody pays for nothing; draft:true */
   else if(f.hired) bt = act('Let go', '', function(){ C.letGo(f.id); post('retinue', {retinue:C.retinue()}); heard((f.name || f.word) + ' walks off.'); again(); });
   else bt = act('Take on', String(f.price), function(){
     if(retinueTake(f, o.town ? S.place.name : null)){ again(); var nw = document.querySelector('#sbody .retf[data-id="' + f.id + '"] .rface'); if(nw) retinueSay(nw, f, f.hireSays); } }, mine.length >= sl || bats() < f.price || !!companyFull());   /* __THE_STAFF_FIGHT_TOO__: shut at the company's cap */
@@ -4656,12 +4668,13 @@ function retinueCard(f, o){
    tiles (a tap there opens the rest of him) */
 function retinueTile(f, o){
   var C = window.BohemiaCamp, R = window.BohemiaRenown, sl = R ? R.slots() : 0, mine = C ? C.retinue() : [];
-  var t = document.createElement('div'); t.className = 'campf rett' + (f.hired ? ' with' : '') + (f.soon && !f.hired ? ' shut' : '') + (o.sel ? ' sel' : ''); t.dataset.id = f.id; if(f.look) t.dataset.look = f.look;
+  var t = document.createElement('div'); t.className = 'campf rett' + (f.hired ? ' with' : '') + ((f.soon || f.locked) && !f.hired ? ' shut' : '') + (o.sel ? ' sel' : ''); t.dataset.id = f.id; if(f.look) t.dataset.look = f.look;
   var fc = face(null, 'retinue:' + f.id, f.look || null); fc.classList.add('rface'); t.appendChild(fc);
   var w = document.createElement('span'); w.className = 'rrole'; w.textContent = f.word.replace(/^THE /, ''); t.appendChild(w);
   var pick = function(){ o.pick(f.id); }; fc.addEventListener('click', pick); w.addEventListener('click', pick);
   var again = o.again || function(){}, bt;
-  if(f.soon && !f.hired) bt = act('Not yet', '', function(){ heard((f.name || f.word) + ' is not with anybody yet.'); }, true);   /* draft:true */
+  if(f.locked && !f.hired) bt = act('Not yet', '', function(){ heard(f.how); }, true);   /* STAFF 3 (rule 499): his way in, said; draft:true */
+  else if(f.soon && !f.hired) bt = act('Not yet', '', function(){ heard((f.name || f.word) + ' is not with anybody yet.'); }, true);   /* draft:true */
   else if(f.hired) bt = act('Let go', '', function(){ C.letGo(f.id); post('retinue', {retinue:C.retinue()}); heard((f.name || f.word) + ' walks off.'); again(); });
   else bt = act('', String(f.price), function(){ if(retinueTake(f, null)){ again(); var nw = document.querySelector('#sbody .retf[data-id="' + f.id + '"] .rface') || document.querySelector('#sbody .rett[data-id="' + f.id + '"] .rface'); if(nw) retinueSay(nw, f, f.hireSays); } }, mine.length >= sl || bats() < f.price);
   bt.dataset.price = f.price; bt.setAttribute('aria-label', (f.hired ? 'Let go ' : f.soon ? 'Not yet ' : 'Take on for ' + f.price + ' batteries ') + (f.name || f.word));
@@ -5931,6 +5944,7 @@ function hireIntoCompany(def){
   try{ var h = JSON.parse(localStorage.getItem('bohemia.hired.v1') || '[]') || []; if(!def.hid || !h.some(function(x){ return x && x.hid === def.hid; })) h.push(def); localStorage.setItem('bohemia.hired.v1', JSON.stringify(h));
     var back = JSON.parse(localStorage.getItem('bohemia.hired.v1') || '[]') || []; if(!back.some(function(x){ return x && x.hid === def.hid; })){ back.push(def); localStorage.setItem('bohemia.hired.v1', JSON.stringify(back)); }
     window.__HIRED_LOCKED = { name: def.name, hid: def.hid, n: back.length }; }catch(e){}
+  campDeed('recruit', def.hid || def.name);   /* STAFF 3 (rule 499): a man recruited, for the followers' ways in */
   /* his gear goes in the bag, as items the bag already speaks */
   var worn = def.gear || {};
   (def.kit||[]).forEach(function(id, i){ if(!id || id === worn.main || id === worn.body || id === worn.off || id === worn.head) return;   /* what he walks in wearing is on him, not in the bag (10/24; the rare man's shield and helm too, 10/25) */
@@ -6851,7 +6865,7 @@ function open(o){
   if(window.BohemiaHeard) BohemiaHeard.night(view.night);   /* SOUNDS 10/18: the bed follows the screen's own hour */
   /* THE ARRIVAL: once per new place, before the picture is touched. It plays when the GAME sends a place (the
      BOHEMIA_SETTLEMENT_OPEN message, arrival:false skips it); the page's own open() is the screen at rest */
-  if(o.place && o.arrival === true && S.arrivedAt !== S.place.name){ S.arrivedAt = S.place.name; S.arriveTries = 0; arriveWhenReady(); }
+  if(o.place && o.arrival === true && S.arrivedAt !== S.place.name){ S.arrivedAt = S.place.name; S.arriveTries = 0; arriveWhenReady(); campDeed('town', S.place.name); }   /* STAFF 3 (rule 499): a town stood in */
 }
 /* THE CREW BUTTON (RUN TWO [equip from the stash]): the company screen over the place, the stash as its bag; closing it
    re-reads the bag the roster changed */
