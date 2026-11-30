@@ -20,7 +20,8 @@
       HIGH one above where he stands, a narrow one's count the open tiles round it and no more than narrow_max; both kinds are dealt
    P1 BY HIS FINGER (the upright phone): tools/bohemia_combat_seven_the_dog_probe_11_30_26.js (the LET GO square, the tiles lit, the dog out
       and biting, his crew home without the dog)
-   P2 THE TAPE ON THE GROUND (the upright phone): tools/bohemia_combat_seven_the_good_tile_probe_11_30_26.js
+   P2 THE TAPE ON THE GROUND (the upright phone): tools/bohemia_combat_seven_the_good_tile_probe_11_30_26.js (and a finger held on ONLY n
+      says why: 'Only 2 of them can stand next to you here')
    P3 THE BIG BLADE'S TWO MOVES (COMBAT SIX's probe, the upright phone): SWING lights the ring and strikes two or more, SPLIT the line and two
    --plant: LET GO typed at 4 AP and the guard at none: G1, G6 and G7 red.
    Run: node gates/the_dog_the_way_out_and_the_good_tile_gate.js [--plant] [--no-page]   About 2 min */
@@ -123,7 +124,7 @@ if (PAGE) {
   const p1 = probe('tools/bohemia_combat_seven_the_dog_probe_11_30_26.js', [tmp]);
   leg(p1.code === 0 && /DOG HOLDS/.test(p1.out), '*** P1 BY HIS FINGER ***: LET GO on his bar, the free tiles lit, the dog out and biting, his crew home without it', (p1.out.match(/AFTER .*/) || [''])[0].slice(0, 200));
   const p2 = probe('tools/bohemia_combat_seven_the_good_tile_probe_11_30_26.js', [tmp]);
-  leg(p2.code === 0 && /GOOD HOLDS/.test(p2.out), '*** P2 THE TAPE ON THE GROUND ***: the good tiles taped on the page as the rules found them', (p2.out.match(/TAPED .*/) || [''])[0].slice(0, 200));
+  leg(p2.code === 0 && /GOOD HOLDS/.test(p2.out), '*** P2 THE TAPE ON THE GROUND ***: the good tiles taped on the page as the rules found them; a finger held on ONLY n says why', (p2.out.match(/TAPED .*/) || [''])[0].slice(0, 200));
   const p3 = probe('tools/bohemia_combat_six_the_big_blade_probe_11_30_26.js', [tmp]);
   const sw = (p3.out.match(/SWING (\{.*\})/) || [])[1], sp = (p3.out.match(/SPLIT (\{.*\})/) || [])[1];
   let swO = null, spO = null; try { swO = JSON.parse(sw); spO = JSON.parse(sp); } catch (e) {}

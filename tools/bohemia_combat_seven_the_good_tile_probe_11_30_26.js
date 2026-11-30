@@ -30,7 +30,14 @@ setTimeout(() => { log('DEADLINE'); process.exit(3); }, 240000);
     await sleep(900);
     const taped = await p.evaluate(() => UI.goodLit ? UI.goodLit.tiles.map(g => [g.x, g.y, g.high ? 'HIGH' : 'ONLY ' + g.n]) : null);
     log('SEED', seed, JSON.stringify(r), 'TAPED', JSON.stringify(taped));
-    if (r.good.length && taped && taped.length === r.good.length && r.right) {
+    /* a finger held on a taped narrow tile says why (goodSay), the way a held building says its height */
+    let held = null;
+    const nw = r.good.filter(g => !g.high)[0];
+    if (nw) { const at = await p.evaluate((g) => ({ x: sx((g.x + .5 + stagger(g.y)) * UI.tw), y: sy((g.y + .6) * UI.th), hold: HOLD_MS }), nw);
+      await p.mouse.move(at.x, at.y); await p.mouse.down(); await sleep(at.hold + 250);
+      held = await p.evaluate(() => (document.getElementById('say') || {}).textContent || ''); await p.mouse.up(); await sleep(200); }
+    log('HELD', JSON.stringify(held));
+    if (r.good.length && taped && taped.length === r.good.length && r.right && (!nw || /^Only \d of them/.test(held || ''))) {
       await p.screenshot({ path: path.join(OUT, '5_the_good_tile_seed' + seed + '.png') });
       ok = !errs.length; errsAll = errs; await d.close(); break;
     }

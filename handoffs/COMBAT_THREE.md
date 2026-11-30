@@ -1,7 +1,7 @@
 # COMBAT THREE (combat 3), FROM 11/20 COMBAT FOUR (combat 4, rule 462: the same lane on a fresh model) -- the handoff block (written only by this lane, newest first; COMBAT TWO is archived, its block is handoffs/COMBAT_TWO.md)
 
 COMBAT SEVEN (combat-seven-01gkdyut; the routine 'COMBAT SEVEN: the dog, the way out, the good tile', VAMILY rules 499, 500): 11/30 LATEST -- BUILD 11/30i -
-THE DOG, THE WAY OUT, THE GOOD TILE, BUILT, NOT YET SEEN (d91f4f80d). Record: records/BOHEMIA_COMBAT_SEVEN_THE_DOG_THE_WAY_OUT_AND_THE_GOOD_TILE_11_30_26.md.
+THE DOG, THE WAY OUT, THE GOOD TILE, BUILT, NOT YET SEEN (d91f4f80d); BUILD 11/30l - THE GOOD TILE SAYS WHY on top. Record: records/BOHEMIA_COMBAT_SEVEN_THE_DOG_THE_WAY_OUT_AND_THE_GOOD_TILE_11_30_26.md.
 VOTE card combat7-the-dog-the-way-out-and-the-good-tile-11-30. Gate THE DOG, THE WAY OUT AND THE GOOD TILE 11/0 (G1-G8 headless, P1-P3 the page; --plant red).
 (b) THE DOG: hounds.json is a fight data file (DB.hounds, hound()); a man whose gear.belt names a dog has LET GO (skill 'unleash', 3 AP 15 fat); letGo
     puts the file's dog (wardog numbers, bite, ai.json kinds.wardog 'rusher' NEW) on a free tile beside him, next in S.order; fighter(v) = never staff,
@@ -16,7 +16,8 @@ THE NEXT COMBAT CHAT'S JOBS, IN THIS ORDER:
     gear[hounds.slot.value]); the shell takes a fallen dog off his belt from BOHEMIA_FIGHT_OVER.dogs (RUN/ARMORY); SOUNDS: sfx 'let_go' (a real leash
     clip and a real dog); the houndmaster's dog unleashed Confident (bb_all/1031).
 (2) The dog's walk toward its pick (dogWants picks the runner/shooter/lone man when in reach; its walk still closes on the nearest: huntField).
-(3) A held finger on a taped tile says why ('Only two of them can get at you here'); cover for a shooter.
+(3) DONE 11/30 (BUILD 11/30k THE GOOD TILE SAYS WHY): a finger held on a taped narrow tile says 'Only 2 of them can stand next to you here. Hold it
+    and let them come to you.' (goodSay; a roof already says its height). LEFT: cover for a shooter.
 (4) DONE 11/30 (second commit): COMBAT SIX's big blade stills re-taken framed on him (the probe also waits for the page to open his turn, which
     clears an armed sweep) into records/target/combat7/6_*, section 4 of the same VOTE card's page; the gate's P3 holds the two moves.
 THEN the older list in COMBAT SIX's blocks below (the held art lower, MOTION, JOBS, the phone, PLUMBER 8's long tasks).

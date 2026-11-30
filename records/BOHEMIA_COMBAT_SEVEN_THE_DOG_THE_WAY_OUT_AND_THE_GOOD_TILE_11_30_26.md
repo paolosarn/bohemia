@@ -86,7 +86,9 @@ MEASURED: on the headless template boards, 191 of his turns over six kinds of bo
 spot (58 ONLY 3, 20 ONLY 2, 7 ONLY 1). On the page's own laid boards (the city's blocks), first turns on 18 boards: every one showed
 HIGH, 2 showed a narrow spot (the suburb's roofs are everywhere); suburb board 1 puts ONLY 2 in the gap between two warehouses beside
 him. Still: records/target/combat7/5_the_good_tile_seed1.webp.
-NEXT: a held finger on a taped tile says why in words ('Only two of them can get at you here'); cover for a shooter.
+BUILD 11/30l - THE GOOD TILE SAYS WHY: a finger held on a taped narrow tile says 'Only 2 of them can stand next to you here. Hold it and
+let them come to you.' (goodSay beside buildingSay; a roof already says its height); proved on the page (the probe's HELD line, gate P2).
+NEXT: cover for a shooter.
 
 ## (a) COMBAT SIX's big blade: now held by a gate leg
 

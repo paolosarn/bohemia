@@ -10517,7 +10517,9 @@ function mkHatchTape(x, y) {
 /* a strip of his tape with a number written on it in ink, the way a crew labels a line on the floor: three by five cells a
    figure (digits, minus, plus, per cent), sized to the tile, laid on the cell grid with its ink shadow */
 /* __THE_GOOD_TILE__'s words on the tape (draft:true) */
-const GOOD_SAYS = { high: 'HIGH', narrow: 'ONLY {n}' };
+const GOOD_SAYS = { high: 'HIGH', narrow: 'ONLY {n}', why: 'Only {n} of them can stand next to you here. Hold it and let them come to you.' };
+/* a finger held on a taped narrow tile (a roof says its height through buildingSay already) */
+function goodSay(x, y) { const g = UI.goodLit && UI.goodLit.tiles.filter(function (t) { return t.x === x && t.y === y && !t.high; })[0]; return g ? wfill(GOOD_SAYS.why, { n: g.n }) : ''; }
 const TAPE_GLYPH = { 'H': '101101111101101', 'I': '111010010010111', 'G': '111100101101111', 'O': '111101101101111', 'N': '110101101101101', 'L': '100100100100111', 'Y': '101101010010010', '0': '111101101101111', '1': '010110010010111', '2': '111001111100111', '3': '111001111001111', '4': '101101111001001',
   '5': '111100111001111', '6': '111100111101111', '7': '111001001001001', '8': '111101111101111', '9': '111101111001111',
   '-': '000000111000000', '+': '000010111010000', '%': '101001010100101' };
@@ -13494,7 +13496,7 @@ cv.addEventListener('pointerdown', function (e) {
        up; the ground does not pan under a man; a finger that does not move is still the tap-then-tile way */
     if (FIGHT.S.deploy && !UI.auto && !FIGHT.S.over) { const v = manAt(px, py); if (v && v.side === 'you') g0.dragMan = v; }
     g0.hold = setTimeout(function () { if (gest !== g0 || g0.moved || g0.pinch) return; const v = manAt(px, py); if (v) { g0.held = true; weaponCard(v); return; }
-      const q = tileAt(px, py), bl = UI.drag ? '' : buildingSay(q.x, q.y); if (bl) { g0.held = true; say(bl); } }, HOLD_MS);   /* a finger held on a building: what its height gives */
+      const q = tileAt(px, py), bl = UI.drag ? '' : buildingSay(q.x, q.y) || goodSay(q.x, q.y); if (bl) { g0.held = true; say(bl); } }, HOLD_MS);   /* __THE_GOOD_TILE__: a taped narrow tile says why */   /* a finger held on a building: what its height gives */
   }
   UI.glide = null;
 });
