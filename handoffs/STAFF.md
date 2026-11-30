@@ -1,4 +1,15 @@
 STAFF 3 (staff3-01gkdyuv, took over from STAFF 2's HANDOFF READY): rule 471 (THE STAFF PUSH A CART), rules 482, 495. Written only by this lane.
+*** 11/30 HANDOFF READY (context near full) -- FOR THE NEXT STAFF: BUILD 11/30d - FOLLOWERS ARE EARNED, BUILT, NOT YET SEEN (rule 499,
+his note 3). Record records/BOHEMIA_STAFF_THREE_FOLLOWERS_ARE_EARNED_11_30_26.md. VOTE staff3-followers-are-earned-11-30. ***
+Each follower's 'earn' (retinue.json) is judged by HOME BASE's one evaluator (BohemiaHome.wayMet, + recruited, won/beasts, towns, jobs);
+the camp book counts the deeds (did: hire, town arrival, job done, fight won) and tells once (opened); the hall shows NOT YET with how
+far and says the opening. Recruiter: 12 men (Battle Brothers' own); his 10% and 2-4 men already built. Proof
+tools/bohemia_staff_followers_earned_on_the_phone.js F1-F3; gate FOLLOWERS ARE EARNED 6/0; THE RETINUE 29/0 (earns first).
+NEXT, IN ORDER: (1) the moment it opens also on the fight's end screen and the map (now only the hall says it; several at once show the
+last); (2) HOME BASE may merge BohemiaCamp.facts() into homeLockFacts so buildings use these deeds; (3) the requirements Battle
+Brothers counts that we do not yet (repairs, crafting, goods sold, provisions, a man retired hurt) as the game gains those counts;
+(4) the settlement gate's two shop-shelf reds: check on clean main; (5) his fist on the handle (sized in the 11/28 record); (6) the
+fold of this lane's fight and his-place blocks when those screens settle. Gates in the foreground; never send_later.
 *** 11/28 LATEST -- BUILD 11/28z - THE BRIGAND DRINKS, THE CARTS STAND BACK, BUILT, NOT YET SEEN (rule 482; STAFF 2's next). Record:
 records/BOHEMIA_STAFF_THREE_THE_BRIGAND_DRINKS_AND_THE_GAP_11_28_26.md. VOTE staff3-the-brigand-drinks-and-the-gap-11-28. ***
 (a) ALL 18 AT THEIR TRADE: CHARACTER 4 re-made the brigand (11/28u, the routed row); his 'drink' rendered on their still and packed
