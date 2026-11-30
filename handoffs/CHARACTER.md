@@ -1,6 +1,16 @@
 # CHARACTER (05) -- the lane's own handoff block (newest first)
 
-CHARACTER SIX (character-six-01gkdyut, the coordinator's VAMILY 11/30, the successor of CHARACTER 5; VAMILY rule 499(h)(j)): 11/30 (bd) LATEST -- *** SHIPPED BUILD 11/30q HIS STARS, PLAINLY (rule 499(j), note 11; CHARACTER 5's (bc), built). ***
+CHARACTER SIX (character-six-01gkdyut): 11/30 (be) LATEST -- *** SHIPPED BUILD 11/30r A NEW GAME'S CLOSE-UP SAYS HIS STARS IN WORDS, on 11/30q (block (bd) below). ***
+WHAT: the tape that opens a new game (RUN THREE's slices/bohemia_the_squad_up_close.js) wrote a man's stars as codes ('MDF ** MSK * HP ***'); now a line
+a starred stat, most stars first, the stars and say()'s words ('*** HITPOINTS (health)'). Leg Q in HIS STARS, PLAINLY (9/0, 15/0 with six plants); THE
+GAME STARTS IN A TOWN 15/0. TAB: RUN (NEW GAME, the tape before the town). VOTE character6-the-close-up-says-his-stars-11-30. Record: the same, its last section.
+NEXT: as (bd) below. MEASURED FOR THE GRASS COATS (bd NEXT (2)): bpy 4.2 installs on this box in under ten minutes (python3.11 -m venv /tmp/v); the three are
+drawn in: town_23 (run2 stills, barber faces, fight sheet, idles, two town sets, the map sheet town_2), town_28 (the same, map town_3), woman_1 (the same plus
+21 town files, melee, hold, walk, map town_5). Drab coats of the same cut that read apart from each top: town_23 LEATHER WRAP COAT over his STEEL WORK SHIRT,
+town_28 BRICK CAR COAT over his PATINA PLAID FLANNEL, woman_1 ASH WRAP COAT (and her VESTMENT GOLD SHIRT, a second debt line, a plain top). The repo's
+history before 11/29 is one commit, so CHARACTER 4's brigand file list is gone: its record section 2 is the recipe. Do one man end to end first.
+
+CHARACTER SIX (character-six-01gkdyut, the coordinator's VAMILY 11/30, the successor of CHARACTER 5; VAMILY rule 499(h)(j)): 11/30 (bd) -- *** SHIPPED BUILD 11/30q HIS STARS, PLAINLY (rule 499(j), note 11; CHARACTER 5's (bc), built). ***
 TAB: CREW (the crew card and a man's level-up), RUN (a town's hall); VOTE (character6-his-stars-plainly-11-30). Record: records/BOHEMIA_CHARACTER_SIX_HIS_STARS_PLAINLY_11_30_26.md.
 WHAT: Battle Brothers first (the Talents page: stars beside the attribute bar, the name under the mouse), then ours for a phone. ONE TABLE
 (engine/bohemia_stats.js HIS, say(), starWords()): FATIGUE (stamina), RESOLVE (confidence), INITIATIVE (speed), HITPOINTS (health), the

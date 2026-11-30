@@ -23,7 +23,27 @@
 (function (root) {
   'use strict';
   var BEAT = 500, QUIET = 1000;
-  var STAT_SHORT = { hp: 'HP', fatigue: 'FAT', resolve: 'RES', initiative: 'INI', melee_skill: 'MSK', ranged_skill: 'RSK', melee_defense: 'MDF', ranged_defense: 'RDF' };
+  /* ==== CHARACTER 6 __HIS_STARS_IN_WORDS__ (VAMILY rule 499(j), Paolo 11/30, note 11: a man read by his stars, 'stars in melee
+     defense, melee offense, and health'; the coordinator: Battle Brothers' words with his beside them). The close-up said 'FAT **
+     RES * INI *', letters he never learned; now one line a starred stat, most stars first: the stars, then Battle Brothers' word with
+     his in brackets ('FATIGUE (stamina)'), from the one table (engine/bohemia_stats.js say(), loaded beside the faces; a page without
+     it writes the stat's whole name). The kit's drawn star where the page has it (rule 146(e)), the glyph where it does not. ==== */
+  function stats(base) {
+    if (root.BohemiaStats) return;
+    try { var s = document.createElement('script'); s.src = (base || '../engine/') + 'bohemia_stats.js'; document.head.appendChild(s); } catch (e) {}
+  }
+  function starLines(doc, st, stars, ks) {
+    var B = root.BohemiaStats, M = root.BohemiaMaterials, ORD = B && B.ORDER ? B.ORDER : ks;
+    ks.slice().sort(function (a, b) { return (stars[b] | 0) - (stars[a] | 0) || ORD.indexOf(a) - ORD.indexOf(b); }).forEach(function (k) {
+      var ln = doc.createElement('div'); ln.className = 'stl'; ln.dataset.stat = k; ln.dataset.stars = stars[k] | 0;
+      var mk = null; try { mk = M && M.stars ? M.stars(stars[k] | 0, { gap: 0 }) : null; } catch (e) { mk = null; }
+      if (!mk) { mk = doc.createElement('span'); mk.textContent = new Array((stars[k] | 0) + 1).join('\u2605'); }
+      mk.classList.add('sts'); ln.appendChild(mk);
+      ln.appendChild(doc.createTextNode(B && B.say ? B.say(k) : (STAT_SHORT_WHOLE[k] || String(k).replace(/_/g, ' ').toUpperCase())));
+      st.appendChild(ln); });
+  }
+  var STAT_SHORT_WHOLE = { hp: 'HITPOINTS', fatigue: 'FATIGUE', resolve: 'RESOLVE', initiative: 'INITIATIVE', melee_skill: 'MELEE SKILL', ranged_skill: 'RANGED SKILL', melee_defense: 'MELEE DEFENCE', ranged_defense: 'RANGED DEFENCE' };
+  /* ==== end __HIS_STARS_IN_WORDS__ ==== */
   function faces(base, cb) {
     if (root.BohemiaCrewFaces) return root.BohemiaCrewFaces.ready ? root.BohemiaCrewFaces.ready(cb) : cb();
     try { var s = document.createElement('script'); s.src = (base || '../engine/') + 'bohemia_crew_faces.js';
@@ -88,7 +108,8 @@
       + '#squadup .stage canvas:not(.cell){image-rendering:pixelated;filter:contrast(1.18) saturate(.55) brightness(.86) sepia(.18) drop-shadow(2px 0 rgba(255,30,60,.35)) drop-shadow(-2px 0 rgba(0,210,255,.3))}'
       + '#squadup .nm{font-size:clamp(20px,6vw,34px);letter-spacing:4px;color:#f4cf7c;text-shadow:2px 0 rgba(255,30,60,.45),-2px 0 rgba(0,210,255,.4)}'
       + '#squadup .tr{font-size:clamp(12px,3.4vw,16px);letter-spacing:3px;color:#d9c8a6}'
-      + '#squadup .st{font-size:12px;letter-spacing:2px;color:#c9a75c}'
+      + '#squadup .st{font-size:12px;letter-spacing:2px;color:#c9a75c;display:flex;flex-direction:column;align-items:flex-start;gap:4px}'
+      + '#squadup .st .stl{display:flex;align-items:baseline;gap:8px;white-space:nowrap}#squadup .st .sts{display:inline-block;min-width:23px;text-align:right;letter-spacing:0}'   /* CHARACTER 6: a line a starred stat, its stars in one column */
       + '#squadup .group{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;opacity:0;transition:opacity .3s;padding:0 16px}'
       + '#squadup .row{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;max-width:min(92vw,720px)}'
       + '#squadup .row canvas:not(.cell){width:clamp(44px,12vw,84px);height:clamp(44px,12vw,84px);image-rendering:pixelated;filter:contrast(1.18) saturate(.5) brightness(.85) sepia(.2)}'
@@ -102,7 +123,7 @@
     var doc = o.doc || document, men = (o.men || []).filter(Boolean), done = false, t0 = performance.now(), timers = [], raf = 0;
     var live = [];
     var S = root.__SQUAD_UP = { origin: o.origin || null, men: men.map(function (m) { return m.name; }), shown: [], started: Date.now(), armedAt: null, skipped: false, endedAt: null, group: false };
-    css(doc);
+    css(doc); stats(o.base);   /* CHARACTER 6: the stat's words, loaded in the tape's quiet second */
     var old = doc.getElementById('squadup'); if (old) old.remove();
     var w = doc.createElement('div'); w.id = 'squadup'; w.setAttribute('role', 'dialog'); w.setAttribute('aria-label', 'your crew');
     var gc = doc.createElement('canvas'); gc.className = 'grain'; gc.width = 160; gc.height = 120; w.appendChild(gc);
@@ -157,7 +178,7 @@
           var nm = doc.createElement('div'); nm.className = 'nm'; nm.textContent = String(m.name || '').toUpperCase(); stage.appendChild(nm);
           if (m.trade) { var tr = doc.createElement('div'); tr.className = 'tr'; tr.textContent = String(m.trade).toUpperCase() + (m.level > 1 ? '  ·  LEVEL ' + m.level : ''); stage.appendChild(tr); }
           var ks = Object.keys(m.stars || {}).filter(function (k) { return m.stars[k] > 0; });
-          if (ks.length) { var st = doc.createElement('div'); st.className = 'st'; st.textContent = ks.map(function (k) { return (STAT_SHORT[k] || k) + ' ' + '★'.repeat(m.stars[k]); }).join('   '); stage.appendChild(st); }
+          if (ks.length) { var st = doc.createElement('div'); st.className = 'st'; starLines(doc, st, m.stars, ks); stage.appendChild(st); }
           root.requestAnimationFrame(function () { stage.style.opacity = 1; });
           S.shown.push(m.name);
         }, at));

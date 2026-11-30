@@ -2467,7 +2467,7 @@ GATES = [
      'INITIATIVE (speed), HITPOINTS (health)); on his phone a starred stat\'s bar names it on the crew card, all eight picks named on the '
      'level-up, every name whole and 11 px or more (on its side a short bar drops the name rather than cut it); the hall as the game lays '
      'it shows a man\'s stars side by side over their stat, never stacked into an arrow, and a held finger names each stat in both words; '
-     'five planted defects each turn their leg red (records/BOHEMIA_CHARACTER_SIX_HIS_STARS_PLAINLY_11_30_26.md). about 4 min', True),
+     'a new game\'s close-up says each starred stat in words, never FAT or RES; six planted defects each turn their leg red (records/BOHEMIA_CHARACTER_SIX_HIS_STARS_PLAINLY_11_30_26.md). about 4 min', True),
     ('GET IT BACK', ['node', 'gates/get_it_back_gate.js'],
      'JOBS 2 11/30, Paolo\'s note 6 (rules 494, 500): Battle Brothers\' Return Item built (follow the tracks, the thieves, back), its two '
      'turns at its shares (a worse crowd 15, a stranger\'s offer 15: sell and the job is lost with the town), a worse crowd one time in ten on '

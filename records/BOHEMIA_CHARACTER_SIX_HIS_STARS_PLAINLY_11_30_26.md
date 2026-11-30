@@ -68,6 +68,17 @@ character6-his-stars-plainly-11-30: records/target/character/his_stars/CHARACTER
 tools/bohemia_character_six_his_stars_card.js --before <a checkout of d100429b0> (the crew card, the level-up and the hall, before
 beside now, his phone upright at 2).
 
+## BUILD 11/30r: A NEW GAME'S CLOSE-UP SAYS HIS STARS IN WORDS
+The first place he meets his men's stars is the tape that opens a new game (RUN THREE's slices/bohemia_the_squad_up_close.js, rule
+236(a)): it wrote them as three-letter codes on one line ('MDF ** MSK * HP ***'), letters he never learned. NOW (a marked block,
+__HIS_STARS_IN_WORDS__): a line a starred stat, most stars first, the stars in one column and say()'s words beside them ('*** HITPOINTS
+(health)', '** MELEE DEFENCE', '* MELEE SKILL (attack)'); the one table is loaded in the tape's quiet second beside the faces (a page
+without it writes the whole name); the kit's drawn star where the page has it, the glyph where it does not. The old code table is gone.
+Gate leg Q in HIS STARS, PLAINLY (and a sixth plant: the words not from the table): 9/0, 15/0. THE GAME STARTS IN A TOWN 15/0; MAKE YOUR
+MAIN GUY is on the quarantine list (RUN's, STALE; its three reds are the main man's record and the map's lead, not the stars).
+VOTE character6-the-close-up-says-his-stars-11-30: records/target/character/his_stars/CHARACTER_SIX_THE_CLOSE_UP_SAYS_HIS_STARS.webp
+(tools/bohemia_character_six_his_stars_card.js --before <checkout> --squad).
+
 [bb Battle Brothers draws a brother's talents as stars beside the attribute bar and names it under the mouse; a phone has no mouse,
 so ours writes the name on the bar.]
 [analog horror: the stars are stamped, not lit; the names sit on the same yellowed tag as the number, like a label typed onto a

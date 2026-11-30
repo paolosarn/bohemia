@@ -19,9 +19,11 @@
    H1 every man's stars are the kit's 7 px star, side by side (one top, x rising), above their stat's number (their bottom at or over
       the number's top), inside their own column, and as many as his talents hold.
    H2 a held finger names each stat in both words (its title is say()).
+   Q  THE SQUAD UP CLOSE (a new game's first look at his men; it said 'FAT ** RES * INI *'): a line a starred stat, most stars first,
+      the stars and say()'s words (HITPOINTS (health), MELEE DEFENCE, MELEE SKILL (attack)), 11 px or more, no three-letter codes.
    E  nothing thrown.
    --plant: the card's name on every row; the names at 10 px; UI 9's stacked marks put back; the hall's title Battle Brothers' word
-   alone: each must turn its leg red.
+   alone; the close-up's words not from the table: each must turn its leg red.
    Run: node gates/his_stars_plainly_gate.js [--plant] */
 'use strict';
 const fs = require('fs'), path = require('path'), http = require('http');
@@ -36,10 +38,13 @@ const HOST = '<!doctype html><html><head><meta charset="utf-8"><meta name="viewp
   + '<style>html,body{margin:0;height:100%;background:#120e0a}</style></head><body>'
   + '<script>window.BOH_START={picks:function(){return window.__PICKS;}};window.__PICKS=null;</script>'
   + '<script src="engine/bohemia_crew_door.js"></script></body></html>';
+const SQUAD = '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body>'
+  + '<script src="bohemia_ui_materials.js"></script><script src="bohemia_the_squad_up_close.js"></script></body></html>';
 function serve(plant) {
   const srv = http.createServer((rq, rs) => {
     const u = decodeURIComponent(rq.url.split('?')[0]);
     if (u === '/__host.html') { rs.setHeader('content-type', 'text/html'); return rs.end(HOST); }
+    if (u === '/slices/__squad.html') { rs.setHeader('content-type', 'text/html'); return rs.end(SQUAD); }
     const f = path.join(ROOT, u.replace(/^\/+/, ''));
     if (!f.startsWith(ROOT) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { rs.statusCode = 404; return rs.end(); }
     rs.setHeader('content-type', TYPE[path.extname(f)] || 'application/octet-stream');
@@ -162,10 +167,37 @@ async function hall(b, plant, L) {
   srv.close();
 }
 
+/* Q THE SQUAD UP CLOSE (a new game's first look at his men, slices/bohemia_the_squad_up_close.js): it said 'FAT ** RES * INI *' */
+async function squad(b, plant, L) {
+  const srv = await serve(plant), port = srv.address().port, errs = [];
+  const ctx = await b.newContext(T.PROFILES.phone), p = await ctx.newPage(); p.on('pageerror', e => errs.push(e.message));
+  try {
+    await p.goto('http://127.0.0.1:' + port + '/slices/__squad.html', { waitUntil: 'load' });
+    const STARS = { melee_defense: 2, melee_skill: 1, hp: 3 };   /* his Wildman: 'stars in melee defense, melee offense, and health' */
+    await p.evaluate(st => BohemiaSquadUpClose.play({ men: [{ name: 'THE WILDMAN', look: 'you', trade: 'wildman', stars: st }], origin: 'wolf', base: '../engine/' }), STARS);
+    await p.waitForFunction(() => document.querySelectorAll('#squadup .stl').length > 0, null, { timeout: 8000 }).catch(() => {});
+    await p.waitForTimeout(300);
+    const Q = await p.evaluate(() => ({ lines: [...document.querySelectorAll('#squadup .stl')].map(l => ({ k: l.dataset.stat, n: +l.dataset.stars, text: l.textContent.replace(/\u2605/g, '').trim(),
+      px: parseFloat(getComputedStyle(l).fontSize), drawn: l.querySelectorAll('.bmstar').length })), all: (document.querySelector('#squadup .st') || {}).textContent || '',
+      say: window.BohemiaStats ? BohemiaStats.ORDER.reduce((o, k) => (o[k] = BohemiaStats.say(k), o), {}) : null }));
+    const q = [], want = ['hp', 'melee_defense', 'melee_skill'];
+    if (!Q.say) q.push('the one table never loaded');
+    if (Q.lines.map(l => l.k).join(',') !== want.join(',')) q.push('order ' + Q.lines.map(l => l.k + l.n).join(','));
+    Q.lines.forEach(l => { if (Q.say && l.text !== Q.say[l.k]) q.push(l.k + ' says ' + JSON.stringify(l.text)); if (l.n !== STARS[l.k]) q.push(l.k + ' ' + l.n + ' stars');
+      if (l.drawn && l.drawn !== STARS[l.k]) q.push(l.k + ' draws ' + l.drawn); if (l.px < 11) q.push(l.k + ' ' + l.px + ' px'); });
+    if (/\b(FAT|RES|INI|MSK|RSK|MDF|RDF)\b/.test(Q.all)) q.push('letters: ' + Q.all);
+    L.Q = ok('Q THE SQUAD UP CLOSE: a line a starred stat, most stars first, the stars and Battle Brothers\' word with his (HITPOINTS (health), MELEE DEFENCE, MELEE SKILL (attack)), no letters', !q.length, q.join('; ') || Q.lines.map(l => l.n + ' ' + l.text).join(' | '));
+  } catch (e) { ok('the squad up close ran', false, e && e.message); }
+  await ctx.close();
+  L.errs = (L.errs || []).concat(errs.filter(e => !/ResizeObserver/.test(e)));
+  srv.close();
+}
+
 async function run(b, plant) {
   const L = {};
   await crew(b, plant, L);
   await hall(b, plant, L);
+  await squad(b, plant, L);
   ok('E nothing thrown', !L.errs.length, L.errs.slice(0, 3).join(' | '));
   return L;
 }
@@ -175,6 +207,7 @@ const PLANTS = [
   { name: 'the names at 10 px', want: ['L1'], plant: { '/engine/bohemia_stats.js': [['font-size:11px;line-height:11px;font-weight:400;letter-spacing:.4px', 'font-size:10px;line-height:10px;font-weight:400;letter-spacing:.4px']] } },
   { name: 'UI 9\'s stacked marks put back in the hall', want: ['H1'], plant: { '/slices/BOHEMIA_SETTLEMENT_SCREEN.html': [["cs.id = 'ch6-hall-stars';", "cs.id = 'ch6-hall-stars'; return;"]] } },
   { name: 'the hall\'s title Battle Brothers\' word alone', want: ['H2'], plant: { '/slices/BOHEMIA_SETTLEMENT_SCREEN.html': [['e.title = B.say(e.dataset.stat);', 'e.title = B.NAME[e.dataset.stat];']] } },
+  { name: 'the close-up writes the stat\'s name without the one table', want: ['Q'], plant: { '/slices/bohemia_the_squad_up_close.js': [['B && B.say ? B.say(k) :', 'false ? 0 :']] } },
   { name: 'his words gone from the one table', want: ['S', 'L1'], plant: { '/engine/bohemia_stats.js': [["resolve: 'confidence', initiative: 'speed' };", "resolve: '', initiative: '' };"]] } }
 ];
 

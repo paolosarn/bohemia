@@ -7,7 +7,9 @@
    waiting), and the first man at the hall as the game lays it (UI 9's fit). The crew screen is opened the game's way
    (engine/bohemia_crew_door.js via tools/bohemia_ui_company_screen_count.js openCrew).
      git worktree add /tmp/before d100429b0
-     node tools/bohemia_character_six_his_stars_card.js --before /tmp/before
+     node tools/bohemia_character_six_his_stars_card.js --before /tmp/before [--squad]
+   --squad makes the second card instead: a new game's close-up of his men, before beside now
+   (records/target/character/his_stars/CHARACTER_SIX_THE_CLOSE_UP_SAYS_HIS_STARS.webp).
    Writes records/target/character/his_stars/CHARACTER_SIX_HIS_STARS_PLAINLY.webp and its first frame
    records/target/vote_first/character6-his-stars-plainly-11-30.webp (python3 + Pillow turn the page's PNG into WEBP).
    ========================================================================== */
@@ -61,8 +63,42 @@ async function shoot(b, root) {
   return out;
 }
 const img = buf => 'data:image/png;base64,' + buf.toString('base64');
+/* --squad: the new game's close-up of his men (slices/bohemia_the_squad_up_close.js), before beside now: his Wildman's stars */
+const SQUAD_HOST = '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0;background:#000}</style></head><body>'
+  + '<script src="bohemia_ui_materials.js"></script><script src="bohemia_the_squad_up_close.js"></script></body></html>';
+async function squadShot(b, root) {
+  const f = path.join(root, 'slices', '__ch6_squad_card.html'); fs.writeFileSync(f, SQUAD_HOST);
+  const srv = await serve(root), port = srv.address().port;
+  const ctx = await b.newContext(PHONE), p = await ctx.newPage();
+  try {
+    await p.goto('http://127.0.0.1:' + port + '/slices/__ch6_squad_card.html', { waitUntil: 'load' });
+    await p.evaluate(() => BohemiaSquadUpClose.play({ men: [{ name: 'THE WILDMAN', look: 'you', trade: 'wildman', stars: { melee_defense: 2, melee_skill: 1, hp: 3 } }], origin: 'wolf', base: '../engine/' }));
+    await p.waitForTimeout(1900);
+    const r = await p.evaluate(() => { const a = document.querySelector('#squadup .nm').getBoundingClientRect(), z = document.querySelector('#squadup .st').getBoundingClientRect(); return { x: 0, y: Math.max(0, a.top - 230), width: innerWidth, height: Math.min(innerHeight, z.bottom + 24) - Math.max(0, a.top - 230) }; });
+    return await p.screenshot({ clip: r });
+  } finally { await ctx.close(); srv.close(); fs.unlinkSync(f); }
+}
+async function squadCard(b) {
+  const was = await squadShot(b, BEFORE), now = await squadShot(b, ROOT);
+  const html = '<!doctype html><html><head><meta charset="utf-8"><style>body{margin:0;background:#18150f;color:#e2d6be;font:16px ui-monospace,monospace;width:1000px}'
+    + 'h1{font-size:23px;margin:0;padding:18px 20px 4px;letter-spacing:1px}p{margin:0;padding:0 20px;color:#968a74;font-size:15px;line-height:21px}'
+    + '.pair{display:flex;gap:20px;padding:14px 20px 16px}figure{margin:0;flex:1}figcaption{font-size:13px;color:#c9b27c;margin:0 0 4px}img{display:block;width:470px;border:1px solid #3b3326}</style></head><body>'
+    + '<h1>A NEW GAME\'S CLOSE-UP SAYS HIS STARS IN WORDS</h1>'
+    + '<p>The tape that opens a new game showed each man\'s stars as FAT, RES, INI. Now a line a starred stat, most stars first,</p>'
+    + '<p>Battle Brothers\' word with yours: his Wildman, \'stars in melee defense, melee offense, and health\'.</p>'
+    + '<div class="pair"><figure><figcaption>BEFORE</figcaption><img src="' + img(was) + '"></figure><figure><figcaption>NOW</figcaption><img src="' + img(now) + '"></figure></div></body></html>';
+  const ctx = await b.newContext({ viewport: { width: 1000, height: 600 }, deviceScaleFactor: 1 }), p = await ctx.newPage();
+  await p.setContent(html, { waitUntil: 'load' });
+  const png = path.join(OUT, '_squad.png'); fs.mkdirSync(OUT, { recursive: true });
+  await p.screenshot({ path: png, fullPage: true }); await ctx.close();
+  const card = path.join(OUT, 'CHARACTER_SIX_THE_CLOSE_UP_SAYS_HIS_STARS.webp'), first = path.join(ROOT, 'records/target/vote_first/character6-the-close-up-says-his-stars-11-30.webp');
+  cp.execFileSync('python3', ['-c', ['import sys', 'from PIL import Image', 'im = Image.open(sys.argv[1]).convert("RGB"); im.save(sys.argv[2], "WEBP", quality=90)',
+    'f = im.resize((480, round(im.size[1] * 480 / im.size[0])), Image.LANCZOS); f.save(sys.argv[3], "WEBP", quality=86); print("card", im.size, "first", f.size)'].join('\n'), png, card, first], { stdio: 'inherit' });
+  fs.unlinkSync(png);
+}
 (async () => {
   const b = await chromium.launch();
+  if (process.argv.includes('--squad')) { await squadCard(b); await b.close(); return; }
   const was = await shoot(b, BEFORE), now = await shoot(b, ROOT);
   const row = (label, a, c) => '<div class="row"><h2>' + label + '</h2><div class="pair"><figure><figcaption>BEFORE</figcaption><img src="' + img(a) + '"></figure>'
     + '<figure><figcaption>NOW</figcaption><img src="' + img(c) + '"></figure></div></div>';
