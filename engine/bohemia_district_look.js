@@ -92,28 +92,31 @@
          live wire; a wire's own block, when its circuit is live.
        turf: WHOSE STREET IT IS (markOf), and a building is its street's: the mark of the lit street it faces, else of any marked
          street it faces (N, E, S, W, the same answer every time).
+       own (WORLD 19, 11/30): 1 where that mark is the wire's OWN faction's (a faction's circuit, the Network's grid), 0 where it is only
+         the ground a neighbourhood's wire runs under: a gang's block, as the time of night reads it.
      cellAt(x, y): the grid's answer (POWER.at); streetAt(x, y): a street a building can face; deadAt(x, y) (optional): a block that
      cannot take power whatever its street carries (a burned shell, a frame the money left: WORLD 15's 'never powered'). Returns { live, turf, n } */
   function grids(pal, n, cellAt, streetAt, deadAt) {
-    var N = n | 0, live = new Uint8Array(N * N), turf = new Uint8Array(N * N), st = new Uint8Array(N * N), lit0 = new Uint8Array(N * N);
+    var N = n | 0, live = new Uint8Array(N * N), turf = new Uint8Array(N * N), st = new Uint8Array(N * N), lit0 = new Uint8Array(N * N), own = new Uint8Array(N * N);
     for (var y = 0; y < N; y++) for (var x = 0; x < N; x++) {
       var k = y * N + x, c = null; try { c = cellAt(x, y); } catch (_e) { c = null; }
       lit0[k] = c && c.live ? 1 : 0; turf[k] = pal ? markOf(pal, c) : 0;
+      own[k] = turf[k] && c && c.faction ? 1 : 0;   /* the mark is the wire's own faction's (its circuit), not only the ground it runs under */
       try { st[k] = streetAt(x, y) ? 1 : 0; } catch (_e) { st[k] = 0; }
     }
     var D = [[0, -1], [1, 0], [0, 1], [-1, 0]];
     for (var y2 = 0; y2 < N; y2++) for (var x2 = 0; x2 < N; x2++) {
       var k2 = y2 * N + x2; live[k2] = lit0[k2];
       if (st[k2] || lit0[k2]) continue;
-      var litMark = 0, anyMark = 0;
+      var litMark = 0, anyMark = 0, litOwn = 0, anyOwn = 0;
       for (var i = 0; i < 4; i++) { var nx = x2 + D[i][0], ny = y2 + D[i][1]; if (nx < 0 || ny < 0 || nx >= N || ny >= N) continue;
         var q = ny * N + nx; if (!st[q]) continue;
-        if (lit0[q]) { live[k2] = 1; if (!litMark && turf[q]) litMark = turf[q]; }
-        if (!anyMark && turf[q]) anyMark = turf[q]; }
-      if (!turf[k2]) turf[k2] = litMark || anyMark;
+        if (lit0[q]) { live[k2] = 1; if (!litMark && turf[q]) { litMark = turf[q]; litOwn = own[q]; } }
+        if (!anyMark && turf[q]) { anyMark = turf[q]; anyOwn = own[q]; } }
+      if (!turf[k2]) { turf[k2] = litMark || anyMark; own[k2] = litMark ? litOwn : anyOwn; }
     }
     if (deadAt) for (var k3 = 0; k3 < N * N; k3++) { var dx3 = k3 % N, dy3 = (k3 / N) | 0; try { if (live[k3] && !st[k3] && !lit0[k3] && deadAt(dx3, dy3)) live[k3] = 0; } catch (_e) {} }   /* a building only: a street keeps its own lamps as it always did */
-    return { live: live, turf: turf, n: N };
+    return { live: live, turf: turf, own: own, n: N };
   }
 
   /* WHAT A PLACE CAN PAY FOR, as the painter reads it: 0 broke, 1 getting by (or no verdict yet: as it always looked), 2 well off.
@@ -218,8 +221,140 @@
   /* the share of a town's tall floors lit at night where it has power, by its money (getting by: the 0.3 it always had) */
   function vbDistrictLit(wl) { return wl === 0 ? 0.12 : wl === 2 ? 0.55 : 0.3; }
 
+  /* ---- THE TIME OF NIGHT (WORLD 19, 11/30; WORLD 17's NEXT: 'lit at dusk, most houses dark past one in the morning, the gangs' blocks
+     and the Strip on all night, the fires last longest'). A home's light has hours. Everything else the painter lights (a street's
+     lamps, the Strip's neon and casino floors, a tower's floors, a town's own fires, a rebuilt block's panels, the embers in the char)
+     is left on all night, as it was. REALISM FIRST (records/BOHEMIA_WORLD_19_THE_TIME_OF_NIGHT_11_30_26.md s2): a lamp costs a battery,
+     and batteries are the money, so a house on the grid lights at dusk and goes to bed early (half by about half past ten, nearly nine
+     in ten by one); a house on a faction's wire keeps late hours (the light is theirs, and so is the show of it); a fire is not put out
+     but BANKED, covered with its ash to keep the coals till morning (the old curfew, couvre-feu: cover the fire), so it burns low through
+     the small hours and is stoked up again before dawn; a few lamps come back on before six (the early risers).
+     Times are four-minute steps from dusk (18:00 is 0, 06:00 is 180). Packed on | bank << 8 | off << 16 | wake << 24, 255 'never'.
+     kind 1 its lamps, 2 a fire; mk the faction mark of its street (0 nobody); hx, hy the home's cell on the VALLEY's own grid (four a
+     block a side, so the far painting and the close tiles roll the same home the same way); sd the painter's seed. */
+  function vbDistrictHours(kind, mk, hx, hy, sd) {
+    var s = sd | 0, h1 = vbHash(hx, hy, s + 89), h2 = vbHash(hx + 7, hy, s + 97), h3 = vbHash(hx, hy + 5, s + 101), h4 = vbHash(hx + 3, hy + 11, s + 103);
+    var on, bank = 255, off = 255, wake = 255;
+    if (kind === 2) {
+      on = (h1 * 11) | 0;                                                     /* lit for the cooking before it is dark: 18:00 to 18:40 */
+      bank = mk ? 90 + ((h3 * 60) | 0) : 38 + ((Math.pow(h3, 1.2) * 62) | 0);  /* banked at bedtime, 20:30 to 00:40 (a faction's block: midnight to 04:00) */
+      if (h2 < 0.45) off = Math.max(bank + 8, 105 + ((h4 * 70) | 0));          /* nearly half go out between 01:00 and 05:40; the rest glow till dawn */
+      if (vbHash(hx, hy + 13, s + 107) < 0.3) wake = 158 + ((h1 * 15) | 0);    /* stoked again from 04:30 */
+    } else {
+      on = (h1 * 21) | 0;                                                     /* the lamps come on through the first hour of dark: 18:00 to 19:20 */
+      if (mk) { if (h2 >= 0.35) off = 90 + ((h3 * 68) | 0); }                /* a faction's street: bed from midnight to half past four, a third up till dawn */
+      else if (h2 >= 0.06) off = 38 + ((Math.pow(h3, 1.3) * 75) | 0);       /* the grid's houses: bed from 20:30 to 01:30, one in sixteen up all night */
+      if (off !== 255 && vbHash(hx, hy + 17, s + 109) < 0.12) wake = 158 + ((h4 * 19) | 0);   /* the early risers: 04:30 to 05:45 */
+    }
+    if (off !== 255 && off <= on) off = on + 1;
+    if (bank !== 255 && off !== 255 && bank >= off) bank = 255;
+    if (wake !== 255 && off !== 255 && wake <= off) wake = 255;
+    return ((on & 255) | ((bank & 255) << 8) | ((off & 255) << 16) | ((wake & 255) << 24)) >>> 0;
+  }
+  /* the home lights the painter wrote, grouped by home and run-length coded: ti the texel indices (row * P + column, each once), tk each
+     one's home key (its cell and its hours), ts its hours, P the picture's width, L the lights bytes. Returns { n homes, sch hours a
+     home, rs a home's first run (n + 1), ri a run's first texel, rl its length (same row, same colour) } */
+  function vbDistrictHomes(ti, tk, ts, P, L) {
+    var m = ti.length, ids = new Map(), hs = [], cnt = [], hid = new Int32Array(m);
+    for (var i = 0; i < m; i++) { var h = ids.get(tk[i]); if (h === undefined) { h = hs.length; ids.set(tk[i], h); hs.push(ts[i]); cnt.push(0); } hid[i] = h; cnt[h]++; }
+    var n = hs.length, st = new Uint32Array(n + 1);
+    for (var a = 0; a < n; a++) st[a + 1] = st[a] + cnt[a];
+    var fill = st.slice(0, n), flat = new Uint32Array(m);
+    for (var j = 0; j < m; j++) flat[fill[hid[j]]++] = ti[j];
+    var ri = [], rl = [], rs = new Uint32Array(n + 1);
+    for (var b = 0; b < n; b++) {
+      var seg = flat.subarray(st[b], st[b + 1]); seg.sort(); rs[b] = ri.length;
+      for (var k = 0; k < seg.length; k++) {
+        var t = seg[k], q = ri.length - 1, o1 = t * 4, o0 = o1 - 4;
+        if (q >= rs[b] && ri[q] + rl[q] === t && (t % P) !== 0 && rl[q] < 65535 && L[o0] === L[o1] && L[o0 + 1] === L[o1 + 1] && L[o0 + 2] === L[o1 + 2] && L[o0 + 3] === L[o1 + 3]) rl[q]++;
+        else { ri.push(t); rl.push(1); }
+      }
+    }
+    rs[n] = ri.length;
+    return { n: n, sch: Uint32Array.from(hs), rs: rs, ri: Uint32Array.from(ri), rl: Uint16Array.from(rl) };
+  }
+
+  /* ---- THE TIME OF NIGHT, THE PAGE HALF: the one lights picture is edited in place, a home's runs cleared when it goes dark and put
+     back when it lights, a few hundred runs a frame (a second whole lights layer would be 23 MB on a 2,400-texel painting: PLUMBER 10's
+     iPhone count stood at 269 MB of canvas against 256, so the hours ride on a list of a few hundred KB instead) ---- */
+  var LOW = 0.3;   /* a banked fire: its coals under the ash, under a third of the flame's light */
+  /* the hour as four-minute steps from dusk; min: the map clock's minute of the day */
+  function nightStep(min) { var m = (((+min || 0) - 1080) % 1440 + 1440) % 1440; return (m / 4) | 0; }
+  /* what a home shows at step nm: 0 dark, 1 lit, 2 banked low */
+  function hoursWant(s, nm) {
+    var on = s & 255, bank = (s >>> 8) & 255, off = (s >>> 16) & 255, wake = (s >>> 24) & 255;
+    if (wake !== 255 && nm >= wake) return 1;
+    if (nm < on) return 0;
+    if (off !== 255 && nm >= off) return 0;
+    if (bank !== 255 && nm >= bank) return 2;
+    return 1;
+  }
+  /* a picture's homes, ready to edit: L the lights bytes as painted (P wide), H the painter's homes, crop [x0, y0, w, h] the part kept
+     (a close tile keeps only its own blocks), or null for the whole picture. Every home starts as painted: lit */
+  function nightStore(L, P, H, crop) {
+    if (!H || !H.n || !L) return null;
+    var x0 = crop ? crop[0] : 0, y0 = crop ? crop[1] : 0, cw = crop ? crop[2] : P, ch = crop ? crop[3] : P;
+    var R = H.ri.length, rx = new Uint16Array(R), ry = new Uint16Array(R), rw = new Uint16Array(R), rc = new Uint32Array(R), rs = new Uint32Array(H.n + 1), k = 0;
+    for (var h = 0; h < H.n; h++) {
+      rs[h] = k;
+      for (var r = H.rs[h]; r < H.rs[h + 1]; r++) {
+        var t = H.ri[r], x = (t % P) - x0, y = ((t / P) | 0) - y0, w = H.rl[r];
+        if (y < 0 || y >= ch) continue;
+        if (x < 0) { w += x; x = 0; }
+        if (x + w > cw) w = cw - x;
+        if (w <= 0) continue;
+        var o = ((y + y0) * P + x + x0) * 4;
+        rx[k] = x; ry[k] = y; rw[k] = w; rc[k] = ((L[o] << 24) | (L[o + 1] << 16) | (L[o + 2] << 8) | L[o + 3]) >>> 0; k++;
+      }
+    }
+    rs[H.n] = k;
+    var st = new Uint8Array(H.n); st.fill(1);
+    return { n: H.n, sch: H.sch, rs: rs, rx: rx.slice(0, k), ry: ry.slice(0, k), rw: rw.slice(0, k), rc: rc.slice(0, k), w: cw, st: st, nm: -1, pend: [], pi: 0, cc: {},
+             bytes: k * 10 + H.n * 9, runs: k, ops: 0 };
+  }
+  /* the hour laid straight into the bytes, before they become a picture (a close tile's lights wait as bytes until night asks) */
+  function nightBytes(S, B, nm) {
+    if (!S || !B) return 0;
+    var did = 0;
+    for (var h = 0; h < S.n; h++) {
+      var w = hoursWant(S.sch[h], nm); if (w === S.st[h]) continue;
+      for (var r = S.rs[h]; r < S.rs[h + 1]; r++) {
+        var c = S.rc[r], a = w === 0 ? 0 : w === 2 ? Math.round((c & 255) * LOW) : (c & 255);
+        for (var x = S.rx[r], o = (S.ry[r] * S.w + x) * 4, e = o + S.rw[r] * 4; o < e; o += 4) { B[o] = c >>> 24; B[o + 1] = (c >>> 16) & 255; B[o + 2] = (c >>> 8) & 255; B[o + 3] = a; }
+        did++;
+      }
+      S.st[h] = w;
+    }
+    S.nm = nm; S.pend.length = 0; S.pi = 0;
+    return did;
+  }
+  /* the hour on a picture already made: the homes whose light differs from the hour change, at most `budget` runs this call; returns
+     the runs changed (the rest wait for the next frame, so a jump of hours never stalls a frame) */
+  function nightApply(S, ctx, nm, budget) {
+    if (!S || !ctx) return 0;
+    if (nm !== S.nm) { S.nm = nm; S.pend.length = 0; S.pi = 0; for (var h = 0; h < S.n; h++) if (hoursWant(S.sch[h], nm) !== S.st[h]) S.pend.push(h); }
+    var used = 0, lim = budget > 0 ? budget : 1e9;
+    while (S.pi < S.pend.length && used < lim) {
+      var hh = S.pend[S.pi++], w = hoursWant(S.sch[hh], nm);
+      for (var r = S.rs[hh]; r < S.rs[hh + 1]; r++) {
+        ctx.clearRect(S.rx[r], S.ry[r], S.rw[r], 1);
+        if (w) { var c = S.rc[r], kk = c + ':' + w, f = S.cc[kk];
+          if (!f) f = S.cc[kk] = 'rgba(' + (c >>> 24) + ',' + ((c >>> 16) & 255) + ',' + ((c >>> 8) & 255) + ',' + (((c & 255) / 255) * (w === 2 ? LOW : 1)).toFixed(3) + ')';
+          ctx.fillStyle = f; ctx.fillRect(S.rx[r], S.ry[r], S.rw[r], 1); }
+        used++;
+      }
+      S.st[hh] = w;
+    }
+    S.ops += used;
+    return used;
+  }
+  /* how many homes show at step nm: [dark, lit, low] (the gate's and the record's count) */
+  function nightCount(S, nm) { var c = [0, 0, 0]; if (S) for (var h = 0; h < S.n; h++) c[hoursWant(S.sch[h], nm)]++; return c; }
+
   var API = { palette: palette, markOf: markOf, grids: grids, occupancy: occupancy, wealthOf: wealthOf, day: vbDistrictDay, lit: vbDistrictLit, light: vbDistrictLight,
-              WORKER: [vbDistrictDay, vbDistrictLit, vbDistrictLight], DRAB: DRAB };
+              hours: vbDistrictHours, homes: vbDistrictHomes, nightStep: nightStep, want: hoursWant, nightStore: nightStore, nightBytes: nightBytes,
+              nightApply: nightApply, nightCount: nightCount, LOW: LOW,
+              WORKER: [vbDistrictDay, vbDistrictLit, vbDistrictLight, vbDistrictHours, vbDistrictHomes], DRAB: DRAB };
   if (HASREQ) module.exports = API;
   root.BohemiaDistrictLook = API;
 })(typeof window !== 'undefined' ? window : (typeof globalThis !== 'undefined' ? globalThis : this));

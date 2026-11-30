@@ -1,0 +1,98 @@
+{
+ "spot": {
+  "x": 33,
+  "y": 45,
+  "fed": 1,
+  "fire": 30,
+  "own": 0,
+  "big": 0,
+  "sc": 92
+ },
+ "shots": [
+  {
+   "name": "before_01_00",
+   "label": "BEFORE  1 AM, EVERY HOME LIT ALL NIGHT",
+   "file": "before_01_00.png",
+   "min": 60,
+   "TW": 90,
+   "homes": 2365,
+   "count": [
+    297,
+    203,
+    1865
+   ],
+   "step": 105
+  },
+  {
+   "name": "after_01_00",
+   "label": "AFTER  1 AM",
+   "file": "after_01_00.png",
+   "min": 60,
+   "TW": 90,
+   "homes": 2365,
+   "count": [
+    297,
+    203,
+    1865
+   ],
+   "step": 105
+  },
+  {
+   "name": "after_19_30",
+   "label": "AFTER  7:30 PM",
+   "file": "after_19_30.png",
+   "min": 1170,
+   "TW": 90,
+   "homes": 2365,
+   "count": [
+    0,
+    2365,
+    0
+   ],
+   "step": 22
+  },
+  {
+   "name": "after_22_30",
+   "label": "AFTER  10:30 PM",
+   "file": "after_22_30.png",
+   "min": 1350,
+   "TW": 90,
+   "homes": 2365,
+   "count": [
+    133,
+    1228,
+    1004
+   ],
+   "step": 67
+  },
+  {
+   "name": "after_03_00",
+   "label": "AFTER  3 AM",
+   "file": "after_03_00.png",
+   "min": 180,
+   "TW": 90,
+   "homes": 2365,
+   "count": [
+    714,
+    138,
+    1513
+   ],
+   "step": 135
+  },
+  {
+   "name": "after_05_30",
+   "label": "AFTER  5:30 AM",
+   "file": "after_05_30.png",
+   "min": 330,
+   "TW": 90,
+   "homes": 2365,
+   "count": [
+    954,
+    651,
+    760
+   ],
+   "step": 172
+  }
+ ],
+ "errors": []
+}

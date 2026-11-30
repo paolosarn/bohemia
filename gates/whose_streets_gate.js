@@ -125,7 +125,7 @@ function statics() {
   /* S7: the page */
   const tag7 = /<script src="\.\.\/engine\/bohemia_district_look\.js"><\/script>/.test(page), worker = /vbMixStorey\]\.concat\(typeof BohemiaDistrictLook !== 'undefined' \? BohemiaDistrictLook\.WORKER : \[\]\)\.map\(String\)/.test(page);
   const calls = (page.match(/b = DLD\(b, dK,/g) || []).length, copy = /function vbDistrictDay|function vbDistrictLit/.test(page);
-  const both = /var DLG = vbDistrictGrids\(\), DLP = DLG \? DLG\.pal : null, turf = DLP \? DLG\.turf : null;/.test(page) && /var DLG = VB_DL && VB_DL\.seed === om\.seed && VB_DL\.n === N \? VB_DL : vbDistrictGrids\(\)/.test(page) && /turf: turf, turfPal: DLP, occ: DLG \? DLG\.occ : null \};/.test(page) && /turf: turf, turfPal: DLP, occ: occ \};/.test(page);
+  const both = /var DLG = vbDistrictGrids\(\), DLP = DLG \? DLG\.pal : null, turf = DLP \? DLG\.turf : null;/.test(page) && /var DLG = VB_DL && VB_DL\.seed === om\.seed && VB_DL\.n === N \? VB_DL : vbDistrictGrids\(\)/.test(page) && /turf: turf, turfPal: DLP, occ: DLG \? DLG\.occ : null, own: DLG \? DLG\.own : null \};/.test(page) && /turf: turf, turfPal: DLP, occ: occ, own: own \};/.test(page);   /* 11/30 WORLD 19: and a gang's own block, the same grids (the time of night) */
   ok('S7 the page: the module loaded (' + tag7 + '), handed to the painter\'s worker as source (' + worker + '), called once by the painter (' + calls + '), no copy in the page (' + !copy + '), the whole painting and a tile cut from the same grids (' + both + ')',
      tag7 && worker && calls === 1 && !copy && both);
 }

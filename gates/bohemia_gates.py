@@ -10038,6 +10038,14 @@ GATES = [
      "valley's grids, P2 the painting's key and pixels and night lights, P3 the towns read the book, P4 the 5-second input cheap, nothing threw. "
      "11/28 (who lives there): S8 the census a block, asked once a neighbourhood; S9 the night is people (an empty house dark on a lit street, a lived-in one its "
      "lamps or a fire); S10 a lived-in house dug and tarped by day, never green; P5 on the real valley, the grids made once and handed back. About 1 min", True),
+    ('THE TIME OF NIGHT', ['node', 'gates/the_time_of_night_gate.js'],
+     "WORLD 19 gate, 11/30 (WORLD 17's NEXT: 'lit at dusk, most houses dark past one in the morning, the gangs' blocks and the Strip on all night, the fires last "
+     "longest'; rules 485(a), 482(b), 480(c), 495). The map's one lights picture keeps the hour, edited in place a budget a frame (no repaint, no second layer). "
+     "T1 a lamp home's hours (most dark by one); T2 a gang's own block keeps late hours; T3 a fire banked low by one, glowing till dawn, stoked from 04:30; T4 one "
+     "roll a home, every packed time in order; T5 the painter's runs, a crop, a jump carried a budget a frame ends where the bytes laid at once end (PLANTED); "
+     "T6 the page hands the hours to the worker, calls them once, both lights draws keep the hour, no second layer; T7 a gang's block is a faction's own circuit "
+     "(PLANTED grids); on the demo P1 the real valley's homes and the store's bytes, P2 every light that is not a home's the same at 19:30 and 03:00, P3 a close "
+     "tile made at three has the hour in it, P4 a jump of hours a budget a frame, cheap, nothing threw. About 1 min", True),
     ('THE DEAD SHRINK WITH THE MAP', ['node', 'gates/the_dead_shrink_with_the_map_gate.js'],
      "WORLD 15 gate, 11/22 (rule 476(b), Paolo 11/22: 'as I zoom out their blood pool is so big when I zoomed out, it's so ugly'; ask row 717; rule 441). slices/bohemia_carcass.js draws a kill and its pool at the map's scale, full from a block 72 px, smaller as he pulls out, faded, gone under 10. On the real page, demo and alpha, upright and sideways: never bigger, the glass it changes far a quarter or less of close, far out it fades and no tap answers, up close as it was. About 6 min", True),
     ('THE PLACES GET THEIR USE', ['node', 'gates/the_places_get_their_use_gate.js'],

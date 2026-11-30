@@ -52724,7 +52724,9 @@ function vbCityCore(inp){
   /* WHOSE STREETS, WHETHER THEY HAVE POWER, WHAT THE PLACE CAN PAY FOR: engine/bohemia_district_look.js (WORLD 17, rule 485(a)(b)) */
   var TURF = inp.turf || null, TPAL = inp.turfPal || null, DLD = typeof vbDistrictDay === 'function' ? vbDistrictDay : (typeof BohemiaDistrictLook !== 'undefined' ? BohemiaDistrictLook.day : null),
       DLL = typeof vbDistrictLit === 'function' ? vbDistrictLit : (typeof BohemiaDistrictLook !== 'undefined' ? BohemiaDistrictLook.lit : null),
-      DLN = typeof vbDistrictLight === 'function' ? vbDistrictLight : (typeof BohemiaDistrictLook !== 'undefined' ? BohemiaDistrictLook.light : null), OCC = inp.occ || null;
+      DLN = typeof vbDistrictLight === 'function' ? vbDistrictLight : (typeof BohemiaDistrictLook !== 'undefined' ? BohemiaDistrictLook.light : null), OCC = inp.occ || null,
+      DLH = typeof vbDistrictHours === 'function' ? vbDistrictHours : (typeof BohemiaDistrictLook !== 'undefined' ? BohemiaDistrictLook.hours : null),
+      DLHM = typeof vbDistrictHomes === 'function' ? vbDistrictHomes : (typeof BohemiaDistrictLook !== 'undefined' ? BohemiaDistrictLook.homes : null), OWN = inp.own || null;   /* THE TIME OF NIGHT (WORLD 19): a home's light has hours; a gang's own block keeps late ones */
   /* the grime stays (rule 137(b)): COOK's renders lay his dust and the sun over these colours, so the painting lays its share
      of dust too: the ground a little, a built face more */
   function mute(c, k){ k = k == null ? 0.14 : k; return [c[0] * (1 - k) + DUSTG * k, c[1] * (1 - k) + DUSTG * k, c[2] * (1 - k) + DUSTG * k]; }
@@ -52769,6 +52771,7 @@ function vbCityCore(inp){
           var lpd = Math.hypot(lxx - lcx, lyy - lcy); if (lpd >= lrr) continue; var ltt = 1 - lpd / lrr, lvv2 = Math.round(255 * ltt * ltt), lpk = lyy * P + lxx; if (lvv2 > POOL[lpk]) POOL[lpk] = lvv2; } } } }
   /* the picture: along each view diagonal, near to far, the nearest column that rises over a texel owns it */
   var day = new Uint8ClampedArray(P * P * 4), night = new Uint8ClampedArray(P * P * 4), lights = new Uint8ClampedArray(P * P * 4), dq = new Int32Array(P), NM = [0.26, 0.254, 0.295];
+  var HTI = [], HTK = [], HTS = [];   /* THE TIME OF NIGHT: every lights texel a home wrote last (its index, its home, its hours) */
   /* __YOU_WALK_BEHIND_IT__ (RUN 10/25, rule 196(b)): what owns each pixel of the picture, as how far the owning column stands
      toward the camera along the view (its lift, in texels: the owner is (u + k, v + k)), so the map can tell, for any pixel of a
      walker drawn over the picture, whether what is painted there stands between him and the camera; and each block's ground
@@ -52811,7 +52814,7 @@ function vbCityCore(inp){
       if (dK && DLD) b = DLD(b, dK, part2 === PART.neon, part2 === PART.window, top, top && Hq >= 2 * T, liftk, Q, dbi < 0 || live[dbi] ? 1 : 0, wsv,
                              dmk && TPAL ? TPAL.tag[dmk] : null, dwl, qu + XS, qv + YS, sd, DUSTG, docc, top && part2 === PART.ground,
                              dHome && top && (part2 === PART.row || part2 === PART.line) && (ci >> 10) > 0 && (ci >> 10) !== VB_SUB.trailer && (ci >> 10) !== VB_SUB.apartment);   /* an estate's pool */
-      var o8 = (vv * P + uu) * 4;
+      var o8 = (vv * P + uu) * 4, hk = 0;   /* hk: the home that wrote this texel's light last (1 its lamps, 2 a fire), 0 anything else */
       for (var z = 0; z < 3; z++) { day[o8 + z] = b[z] * sh; night[o8 + z] = b[z] * sh * NM[z]; }
       day[o8 + 3] = 255; night[o8 + 3] = 255;
       if (CUT && CUTM[qo]) { if (top && SHD[qo] > 0) { day[o8] = day[o8 + 1] = day[o8 + 2] = 8; day[o8 + 3] = Math.round(255 * 0.42 * Math.min(1, SHD[qo])); } else day[o8 + 3] = 0; continue; }   /* cut: the far land shows, under the town's own shadow */
@@ -52824,7 +52827,7 @@ function vbCityCore(inp){
         else if (!top && (cl2 === VB_CLASS.tower || cl2 === VB_CLASS.casino || (cl2 === TW_K && Hq > 3.5 * T)) && (((liftk / Q) | 0) % 2 === 1) && lr < (cl2 === TW_K ? (DLL ? DLL(dwl) : 0.3) : 0.45)) Lc = cl2 === VB_CLASS.casino ? ((dmk && TPAL && TPAL.light[dmk]) || C.neonN) : C.lit;   /* __EVERY_TOWN_ITS_OWN__: a town's lit floors where it has power */
         else if (part2 === PART.lampspot && LOLD) Lc = C.lamp;
         else if (part2 === PART.neon) Lc = dmk && TPAL && TPAL.light[dmk] && lr < 0.7 ? TPAL.light[dmk] : lr < 0.5 ? C.neonN : C.lit;   /* a gang's neon in its own colour on its own wire */
-        if (Lc) { for (var z2 = 0; z2 < 3; z2++) { night[o8 + z2] = Lc[z2]; lights[o8 + z2] = Lc[z2]; } lights[o8 + 3] = 255; }
+        if (Lc) { for (var z2 = 0; z2 < 3; z2++) { night[o8 + z2] = Lc[z2]; lights[o8 + z2] = Lc[z2]; } lights[o8 + 3] = 255; hk = dHome && part2 === PART.window && top ? 1 : 0; }
         else if (!LOLD) {   /* __THE_MAP_S_LIGHTS_READ_AS_LIGHTS__: the lamp's pool on the ground, and a lit window's glow round it */
           if (part2 === PART.lampspot) { LST.lampTex++; if (!(POOL && POOL[qo])) LST.darkLamp++; }   /* what the gate reads: no lamp left dark */
           var pl = POOL && top ? POOL[qo] : 0, gl = 0;
@@ -52833,26 +52836,29 @@ function vbCityCore(inp){
             if (qv > 0 && (COLI[qo - P] & 15) === PART.window) nbW++; if (qv + 1 < P && (COLI[qo + P] & 15) === PART.window) nbW++;
             if (nbW) gl = 40 + 22 * nbW; }
           if (pl || gl) { var LA = pl ? Math.round(pl * 0.62) : gl, LK = pl ? C.lamp : C.lit; if (pl) { LST.pool++; LST.poolLight += LA / 255; } else LST.glow++;
-            for (var z7 = 0; z7 < 3; z7++) { lights[o8 + z7] = LK[z7]; night[o8 + z7] = night[o8 + z7] + (LK[z7] - night[o8 + z7]) * LA / 255; } lights[o8 + 3] = LA; }
+            for (var z7 = 0; z7 < 3; z7++) { lights[o8 + z7] = LK[z7]; night[o8 + z7] = night[o8 + z7] + (LK[z7] - night[o8 + z7]) * LA / 255; } lights[o8 + 3] = LA; hk = !pl && dHome ? 1 : 0; }
         }
       }
       if (dli === 2 && top && wsv !== 1 && wsv !== 4) {   /* people with no power: a fire in the window, its light on the sill and the yard round it */
-        if (part2 === PART.window) { var fr2 = vbHash(qu + XS, qv + YS, sd + 73) < 0.5 ? [214, 122, 50] : [176, 84, 36]; for (var z8 = 0; z8 < 3; z8++) { night[o8 + z8] = fr2[z8]; lights[o8 + z8] = fr2[z8]; } lights[o8 + 3] = 225; }
+        if (part2 === PART.window) { var fr2 = vbHash(qu + XS, qv + YS, sd + 73) < 0.5 ? [214, 122, 50] : [176, 84, 36]; for (var z8 = 0; z8 < 3; z8++) { night[o8 + z8] = fr2[z8]; lights[o8 + z8] = fr2[z8]; } lights[o8 + 3] = 225; hk = 2; }
         else { var fw = 0; if (qu > 0 && (COLI[qo - 1] & 15) === PART.window) fw++; if (qu + 1 < P && (COLI[qo + 1] & 15) === PART.window) fw++;
           if (qv > 0 && (COLI[qo - P] & 15) === PART.window) fw++; if (qv + 1 < P && (COLI[qo + P] & 15) === PART.window) fw++;
-          if (fw) { var FA = 46 + 24 * fw, FK = [196, 104, 42]; for (var z9 = 0; z9 < 3; z9++) { lights[o8 + z9] = FK[z9]; night[o8 + z9] = night[o8 + z9] + (FK[z9] - night[o8 + z9]) * FA / 255; } lights[o8 + 3] = FA; } } }
-      if (wsv === 3 && top && (part2 === PART.window || ((cl2 === VB_CLASS.houses || cl2 === VB_CLASS.roof) && vbHash(qu + XS, qv + YS, sd + 31) < 0.06))) { for (var z5 = 0; z5 < 3; z5++) { night[o8 + z5] = C.lit[z5]; lights[o8 + z5] = C.lit[z5]; } lights[o8 + 3] = 255; }   /* __A_DIFFERENT_VALLEY_EVERY_GAME__: rebuilt, its own panels light it */
+          if (fw) { var FA = 46 + 24 * fw, FK = [196, 104, 42]; for (var z9 = 0; z9 < 3; z9++) { lights[o8 + z9] = FK[z9]; night[o8 + z9] = night[o8 + z9] + (FK[z9] - night[o8 + z9]) * FA / 255; } lights[o8 + 3] = FA; hk = 2; } } }
+      if (wsv === 3 && top && (part2 === PART.window || ((cl2 === VB_CLASS.houses || cl2 === VB_CLASS.roof) && vbHash(qu + XS, qv + YS, sd + 31) < 0.06))) { for (var z5 = 0; z5 < 3; z5++) { night[o8 + z5] = C.lit[z5]; lights[o8 + z5] = C.lit[z5]; } lights[o8 + 3] = 255; hk = 0; }   /* __A_DIFFERENT_VALLEY_EVERY_GAME__: rebuilt, its own panels light it */
       if (wsv === 1 && top) LST.burnTop++;   /* __THE_MAP_S_LIGHTS_READ_AS_LIGHTS__: what the gate reads */
-      if (wsv === 1 && top && LOLD && vbHash(qu + XS, qv + YS, sd + 37) < 0.035) { LST.emberLight += 1; LST.emberCore++; LST.cells[(qu + XS) + ',' + (qv + YS)] = 1; var em5 = vbHash(qu + XS, qv + YS, sd + 41) < 0.5 ? [214, 84, 30] : [150, 50, 24]; for (var z6 = 0; z6 < 3; z6++) { night[o8 + z6] = em5[z6]; lights[o8 + z6] = em5[z6]; } lights[o8 + 3] = 255; }   /* an ember in the char (the old way: a roll a texel) */
+      if (wsv === 1 && top && LOLD && vbHash(qu + XS, qv + YS, sd + 37) < 0.035) { LST.emberLight += 1; LST.emberCore++; LST.cells[(qu + XS) + ',' + (qv + YS)] = 1; var em5 = vbHash(qu + XS, qv + YS, sd + 41) < 0.5 ? [214, 84, 30] : [150, 50, 24]; for (var z6 = 0; z6 < 3; z6++) { night[o8 + z6] = em5[z6]; lights[o8 + z6] = em5[z6]; } lights[o8 + 3] = 255; hk = 0; }   /* an ember in the char (the old way: a roll a texel) */
       else if (wsv === 1 && top && !LOLD) {   /* __THE_MAP_S_LIGHTS_READ_AS_LIGHTS__: a few real embers, a cell in sixteen of a five-a-side grid, the same at every zoom */
         var eg = S / 5, ecx = Math.floor((qu + XS) / eg), ecy = Math.floor((qv + YS) / eg);
         if (vbHash(ecx, ecy, sd + 43) < 0.0625) {
           var ejx = (ecx + 0.3 + 0.4 * vbHash(ecy, ecx, sd + 47)) * eg, ejy = (ecy + 0.3 + 0.4 * vbHash(ecx + 3, ecy, sd + 53)) * eg, er = Math.max(0.55, S / 30),
               ed = Math.sqrt((qu + XS + 0.5 - ejx) * (qu + XS + 0.5 - ejx) + (qv + YS + 0.5 - ejy) * (qv + YS + 0.5 - ejy));
           if (ed < er * 2.2) { var core = ed < er, ec = core ? (ed < er * 0.5 ? [255, 168, 72] : [222, 92, 32]) : [150, 50, 24], ea = core ? 255 : Math.round(140 * (1 - (ed - er) / (er * 1.2)));
-            for (var z6b = 0; z6b < 3; z6b++) { lights[o8 + z6b] = ec[z6b]; night[o8 + z6b] = night[o8 + z6b] + (ec[z6b] - night[o8 + z6b]) * ea / 255; } lights[o8 + 3] = ea;
+            for (var z6b = 0; z6b < 3; z6b++) { lights[o8 + z6b] = ec[z6b]; night[o8 + z6b] = night[o8 + z6b] + (ec[z6b] - night[o8 + z6b]) * ea / 255; } lights[o8 + 3] = ea; hk = 0;
             LST.emberLight += ea / 255; if (core) { LST.emberCore++; LST.cells[ecx + ',' + ecy] = 1; } } } }
-      if (cl2 === TW_K && part2 === PART.window && top) { var fire = (TWL && TWL[ci >> 10] && TWL[ci >> 10].pal && TWL[ci >> 10].pal[0]) || (TWP && TWP[0]); if (fire) { for (var z3 = 0; z3 < 3; z3++) { night[o8 + z3] = fire[z3]; lights[o8 + z3] = fire[z3]; } lights[o8 + 3] = 255; } }   /* __THE_TOWN_IS_PAINTED_IN__: a town's fires burn without the grid, firelight, never the grid's lamp colour */
+      if (cl2 === TW_K && part2 === PART.window && top) { var fire = (TWL && TWL[ci >> 10] && TWL[ci >> 10].pal && TWL[ci >> 10].pal[0]) || (TWP && TWP[0]); if (fire) { for (var z3 = 0; z3 < 3; z3++) { night[o8 + z3] = fire[z3]; lights[o8 + z3] = fire[z3]; } lights[o8 + 3] = 255; hk = 0; } }   /* __THE_TOWN_IS_PAINTED_IN__: a town's fires burn without the grid, firelight, never the grid's lamp colour */
+      if (hk && DLH && lights[o8 + 3]) {   /* THE TIME OF NIGHT: a home's light, keyed to its cell on the valley's own grid (four a block a side) */
+        var hcx = (Math.floor(qu / S) - PAD + X0) * 4 + (((qu % S) * 4 / S) | 0), hcy = (Math.floor(qv / S) - PAD + Y0) * 4 + (((qv % S) * 4 / S) | 0), hmk = OWN && dbi >= 0 && OWN[dbi] ? dmk : 0, hsc = DLH(hk, hmk, hcx, hcy, sd);
+        HTI.push(vv * P + uu); HTK.push((((hcx + 4096) * 16384 + hcy + 4096) * 4 + hk) * 64 + (hmk & 63)); HTS.push(hsc); }
     }
   }
   ST.T = T; ST.strip = STRIP_ST;   /* __THE_STRIP_READS_AS_THE_STRIP__ */
@@ -52860,7 +52866,8 @@ function vbCityCore(inp){
   ST.lay = LAY_ST;   /* __THE_PLACES_ARE_LAID_OUT__ */
   ST.lights = { burnTop: LST.burnTop, embers: Object.keys(LST.cells).length, emberCore: LST.emberCore, emberLight: Math.round(LST.emberLight * 10) / 10, pool: LST.pool, poolLight: Math.round(LST.poolLight * 10) / 10, glow: LST.glow, lampTex: LST.lampTex, darkLamp: LST.darkLamp, old: LOLD };   /* __THE_MAP_S_LIGHTS_READ_AS_LIGHTS__ */
   if (inp.wantH) { ST.HS = HS; ST.COLI = COLI; }   /* a checker's own reading of every texel's height (never in the game: the gate asks) */
-  return { seed: inp.seed, key: inp.key, P: P, S: S, PAD: PAD, day: day, night: night, lights: lights, stand: ST, dep: DEP, blk: BLK, ms: Math.round(performance.now() - t0), coli: inp.coli ? COLI : undefined, hs: inp.coli ? HS : undefined, lots: LOTS, flat: FLATH };   /* __THE_HOUSES_STAND_UP_CLOSE__ */   /* __THE_STREETS_JOIN__ (WORLD 11/2): the parts, for the join gate's reading only */
+  var HOMES = DLHM && HTI.length ? DLHM(HTI, HTK, HTS, P, lights) : null;   /* THE TIME OF NIGHT */
+  return { seed: inp.seed, key: inp.key, P: P, S: S, PAD: PAD, day: day, night: night, lights: lights, homes: HOMES, stand: ST, dep: DEP, blk: BLK, ms: Math.round(performance.now() - t0), coli: inp.coli ? COLI : undefined, hs: inp.coli ? HS : undefined, lots: LOTS, flat: FLATH };   /* __THE_HOUSES_STAND_UP_CLOSE__ */   /* __THE_STREETS_JOIN__ (WORLD 11/2): the parts, for the join gate's reading only */
 }
 function vbInput(m){
   var V = m || om;   /* any valley: the one he is in, or one a checker rolls */
@@ -52916,7 +52923,7 @@ function vbWorker(){
         + '\nvar VB_STOREYS=' + JSON.stringify(vbStoreysTable()) + ';'   /* __FIGHT_KINDS__ */
         + '\nonmessage=function(e){ if(e.data&&e.data.kind===\'view\'){ var v=vbView(e.data); postMessage(v, v.px?[v.px.buffer]:[]); return; }'
         + ' if(e.data&&e.data.kind===\'city\'){ var c=vbCityCore(e.data); c.kind=\'city\'; postMessage(c,[c.day.buffer,c.night.buffer,c.lights.buffer,c.dep.buffer,c.blk.buffer]); return; }'
-        + ' if(e.data&&e.data.kind===\'tile\'){ var t=vbCityCore(e.data); postMessage({kind:\'tile\',key:e.data.key,seed:e.data.seed,tx:e.data.tx,ty:e.data.ty,org:e.data.org,S:t.S,P:t.P,ms:t.ms,day:t.day,lights:t.lights,dep:t.dep,lots:t.lots,flat:t.flat},[t.day.buffer,t.lights.buffer,t.dep.buffer]); return; }'
+        + ' if(e.data&&e.data.kind===\'tile\'){ var t=vbCityCore(e.data); postMessage({kind:\'tile\',key:e.data.key,seed:e.data.seed,tx:e.data.tx,ty:e.data.ty,org:e.data.org,S:t.S,P:t.P,ms:t.ms,day:t.day,lights:t.lights,homes:t.homes,dep:t.dep,lots:t.lots,flat:t.flat},[t.day.buffer,t.lights.buffer,t.dep.buffer]); return; }'
         + ' var r=vbCore(e.data); postMessage(r,[r.day.buffer,r.night.buffer,r.tile.buffer,r.tileNight.buffer,r.seam.buffer,r.seamNight.buffer]); };';
       var w = new Worker(URL.createObjectURL(new Blob([src], { type: 'text/javascript' })));
       w.onmessage = function (e) { if (e.data && e.data.kind === 'view') vbViewLand(e.data); else if (e.data && e.data.kind === 'city') vbCityLand(e.data); else if (e.data && e.data.kind === 'tile') vbTileLand(e.data); else vbLand(e.data); };
@@ -52971,7 +52978,7 @@ function vbCityInput(){
   var lanes = vbLanesValley();   /* __A_STREET_IN_FRONT_OF_EVERY_HOUSE__ */
   var LYC = null; try { LYC = vbLayValley(); } catch (_e) { LYC = null; }   /* __THE_PLACES_ARE_LAID_OUT__ */
   return { kind: 'city', N: N, S: VB_CS, PAD: VB_CPAD, seed: om.seed, cls: cls, live: live, sub: sub, lanes: lanes, tracks: (VB_LANES && VB_LANES.tr) || null, lay: LYC ? LYC.idx : null, layx: LYC ? LYC.lx : null, layy: LYC ? LYC.ly : null, layT: LYC ? LYC.T : null, layK: LYC ? LYC.K : null, key: om.seed + ':' + h + ':c' + VB_COOK.v + (tws ? ':t' + VB_TOWNS.key : '') + (window.__WS_KEY ? ':ws' + window.__WS_KEY : '') + (DLP ? ':' + DLP.key : ''), wst: window.__WS_CELL || null,   /* __A_DIFFERENT_VALLEY_EVERY_GAME__ */
-           thm: VB_COOK.themes ? thm : null, cook: VB_COOK.themes, towns: tws, townPal: tws ? VB_TOWNS.pal : null, turf: turf, turfPal: DLP, occ: DLG ? DLG.occ : null };
+           thm: VB_COOK.themes ? thm : null, cook: VB_COOK.themes, towns: tws, townPal: tws ? VB_TOWNS.pal : null, turf: turf, turfPal: DLP, occ: DLG ? DLG.occ : null, own: DLG ? DLG.own : null };
 }
 var VB_CITY_ON_VB = false;   /* the old way (the painting on VB.worker, behind the land): the speed probe's --quick 0 and the gate's plant */
 function vbCityLand(r){
@@ -52980,6 +52987,7 @@ function vbCityLand(r){
   if (!r || r.seed !== om.seed) return;
   function cv(a){ var c = document.createElement('canvas'); c.width = r.P; c.height = r.P; (window.__VBC_MEM ? c.getContext('2d', { willReadFrequently: true }) : c.getContext('2d')).putImageData(new ImageData(a, r.P, r.P), 0, 0); return c; }
   var was = [VBC.day, VBC.lights];
+  VBC.homes = null; try { if (r.lights && r.homes && typeof BohemiaDistrictLook !== 'undefined') { VBC.homes = BohemiaDistrictLook.nightStore(r.lights, r.P, r.homes, null); BohemiaDistrictLook.nightBytes(VBC.homes, r.lights, vbNightStep()); } } catch (_e) { VBC.homes = null; }   /* THE TIME OF NIGHT */
   VBC.day = cv(r.day); VBC.night = null; VBC.lights = r.lights ? cv(r.lights) : null; VBC.dep = r.dep || null; VBC.blk = r.blk || null; VBC.S = r.S; VBC.PAD = r.PAD;   /* __YOU_WALK_BEHIND_IT__ */   /* __ONE_MAP_AT_EVERY_ZOOM__: the night picture was a 2,400-square canvas (22 MB) nothing draws: the night pass lights the day picture */ VBC.key = r.key; VBC.seed = r.seed; VBC.ms = r.ms; VBC.P = r.P; VBC.stand = r.stand;
   /* PLUMBER 10 11/28 (rule 484(a), the iPhone's count: a night fight read 269 MB of canvas, 13 over an iPhone's 256, three of them the
      map's 2,400-square land, 22 MB each: it painted again while he fought and the pictures it replaced waited on a collector): the land
@@ -53076,7 +53084,7 @@ function vbTileSend(inp){
   } catch (e) { VBT.err = String(e && e.message || e); VBT.onPage = (VBT.onPage | 0) + 1; VBT.flying[inp.key] = { w: null, at: performance.now() };
     setTimeout(function () { var c = vbCityCore(inp);
       if (inp.kind === 'city') { c.kind = 'city'; c.key = inp.key; vbCityLand(c); return; }
-      vbTileLand({ key: inp.key, seed: inp.seed, tx: inp.tx, ty: inp.ty, org: inp.org, S: c.S, P: c.P, ms: c.ms, day: c.day, lights: c.lights, dep: c.dep, lots: c.lots, flat: c.flat }); }, 0); }
+      vbTileLand({ key: inp.key, seed: inp.seed, tx: inp.tx, ty: inp.ty, org: inp.org, S: c.S, P: c.P, ms: c.ms, day: c.day, lights: c.lights, homes: c.homes, dep: c.dep, lots: c.lots, flat: c.flat }); }, 0); }
 }
 window.VBT = VBT;
 /* three steps of detail, not one a pixel of zoom: a pinch crosses few, so it rarely waits on new tiles */
@@ -53107,11 +53115,12 @@ function vbBoxInput(x0, y0, n, S){
   var WSC = window.__WS_CELL || null, wst = WSC ? new Uint8Array(n * n) : null;   /* __A_DIFFERENT_VALLEY_EVERY_GAME__ */
   var DLG = VB_DL && VB_DL.seed === om.seed && VB_DL.n === N ? VB_DL : vbDistrictGrids(), DLP = DLG ? DLG.pal : null, turf = DLP ? new Uint8Array(n * n) : null;   /* the same grids as the whole painting whose key the tile carries */
   var occ = DLG && DLG.occ ? new Uint8Array(n * n) : null;   /* who lives there */
+  var own = DLG && DLG.own ? new Uint8Array(n * n) : null;   /* THE TIME OF NIGHT: a gang's own block */
   for (var y = 0; y < n; y++) for (var x = 0; x < n; x++) { var gx = x0 + x, gy = y0 + y, k = y * n + x;
     if (gx < 0 || gy < 0 || gx >= N || gy >= N) { cls[k] = 255; thm[k] = 255; continue; }
     var t = om.at(gx, gy); cls[k] = vbClassOf(t && t.district); sub[k] = vbSubOf(t && t.district); thm[k] = vbCookThemeOf(t && t.district);
     var lv = 0; if (DLG) lv = DLG.live[gy * N + gx]; else try { lv = POWER && POWER.at(gx, gy).live ? 1 : 0; } catch (_e) {} live[k] = lv; if (WSC) wst[k] = WSC[gy * N + gx];   /* __A_DIFFERENT_VALLEY_EVERY_GAME__ */
-    if (turf) turf[k] = DLG.turf[gy * N + gx]; if (occ) occ[k] = DLG.occ[gy * N + gx]; }
+    if (turf) turf[k] = DLG.turf[gy * N + gx]; if (occ) occ[k] = DLG.occ[gy * N + gx]; if (own) own[k] = DLG.own[gy * N + gx]; }
   var jm = null, xg = null, rp = null;   /* __THE_STREETS_JOIN__: the valley's own masks for these blocks */
   try { var F = vbStreetFlagsValley(), W = F.w; jm = new Uint8Array(n * n); xg = new Uint8Array(n * n); rp = new Uint8Array(n * n);
     for (var y2 = 0; y2 < n; y2++) for (var x2 = 0; x2 < n; x2++) { var gx2 = x0 + x2, gy2 = y0 + y2; if (gx2 < 0 || gy2 < 0 || gx2 >= W || gy2 >= W) continue;
@@ -53127,7 +53136,7 @@ function vbBoxInput(x0, y0, n, S){
            lay: lay, layx: layx, layy: layy, layT: LYV ? LYV.T : null, layK: LYV ? LYV.K : null,
            thm: VB_COOK.themes ? thm : null, cook: VB_COOK.themes,
            jm: jm, xg: xg, rp: rp,
-           towns: VB_TOWNS.list, townPal: VB_TOWNS.list ? VB_TOWNS.pal : null, turf: turf, turfPal: DLP, occ: occ };   /* __THE_TOWN_IS_PAINTED_IN__: the same towns as the whole painting whose key the tile carries */
+           towns: VB_TOWNS.list, townPal: VB_TOWNS.list ? VB_TOWNS.pal : null, turf: turf, turfPal: DLP, occ: occ, own: own };   /* __THE_TOWN_IS_PAINTED_IN__: the same towns as the whole painting whose key the tile carries */
 }
 function vbTileLand(r){
   if (r && r.key && VBT.flying[r.key]) { var wk = VBT.flying[r.key]; delete VBT.flying[r.key]; VBT.fly = Math.max(0, VBT.fly - 1); if (wk.w) VBT.idle.push(wk.w); }   /* __THE_MAP_PAINTS_ON_EVERY_CORE__ */
@@ -53148,7 +53157,9 @@ function vbTileLand(r){
   var by = cw * ch * 4 * (lit ? 2 : 1);
   if (r.dep) by += r.dep.length;   /* __YOU_WALK_BEHIND_IT__: a tile's depth, a byte a pixel, counted in the budget */
   VBT.tiles.set(r.key, { day: cv(r.day), lights: null, lraw: lit && grid ? crop(r.lights) : null, cx: cx0, cy: cy0, cw: cw, ch: ch, ax: grid ? cw - iw : 0, ay: grid ? ch - ih : 0, dep: r.dep || null, P: r.P, org: r.org, tx: r.tx, ty: r.ty, S: r.S, at: performance.now(), bytes: by, seen: VBT.frame, lots: r.lots || null, flat: !!r.flat });   /* __THE_HOUSES_STAND_UP_CLOSE__ */
-  if (lit && !grid) VBT.tiles.get(r.key).lights = cv(r.lights);
+  var TN = null; try { if (lit && r.homes && typeof BohemiaDistrictLook !== 'undefined') TN = BohemiaDistrictLook.nightStore(r.lights, r.P, r.homes, grid ? [cx0, cy0, cw, ch] : null); } catch (_e) { TN = null; }   /* THE TIME OF NIGHT */
+  if (TN) { VBT.tiles.get(r.key).night = TN; by += TN.bytes; VBT.tiles.get(r.key).bytes = by; }
+  if (lit && !grid) { if (TN) BohemiaDistrictLook.nightBytes(TN, r.lights, vbNightStep()); VBT.tiles.get(r.key).lights = cv(r.lights); }
   VBT.bytes += by; VBT.landed++; VBT.last = { key: r.key, ms: r.ms, P: r.P };
   /* a memory budget, never a count: the oldest let go first, never one on the glass this paint */
   for (var it = VBT.tiles.keys(), k = it.next(); VBT.bytes > VBT.budget && !k.done; k = it.next()) {
@@ -53198,7 +53209,9 @@ function vbTilesDraw(ox, oy, lights){
       if (!T) { if (S >= 96) want[want.length - 1].bare = true; continue; } }   /* __THE_MAP_PAINTS_ON_EVERY_CORE__: nothing at any detail yet */
     VBT.tiles.delete(key); VBT.tiles.set(key, T); T.seen = VBT.frame;   /* in use: the newest */
     if (!lights && VBT.onGlass) VBT.onGlass[ty * NT + tx] = T;   /* __YOU_WALK_BEHIND_IT__ */
-    if (lights && !T.lights && T.lraw) { var lc = document.createElement('canvas'); lc.width = T.cw; lc.height = T.ch; lc.getContext('2d').putImageData(new ImageData(T.lraw, T.cw, T.ch), 0, 0); T.lights = lc; T.lraw = null; }   /* __THE_MAP_SHARPENS_TO_ITS_OWN_PIXELS__: night asks, the lights become a picture */
+    if (lights && !T.lights && T.lraw) { if (T.night) try { BohemiaDistrictLook.nightBytes(T.night, T.lraw, vbNightStep()); } catch (_e) {}   /* THE TIME OF NIGHT: laid in before the picture is made */
+      var lc = document.createElement('canvas'); lc.width = T.cw; lc.height = T.ch; lc.getContext('2d').putImageData(new ImageData(T.lraw, T.cw, T.ch), 0, 0); T.lights = lc; T.lraw = null; }
+    if (lights && T.lights && T.night) vbNightApply(T.night, T.lights);   /* THE TIME OF NIGHT: the homes that changed since */   /* __THE_MAP_SHARPENS_TO_ITS_OWN_PIXELS__: night asks, the lights become a picture */
     var cv0 = lights ? T.lights : T.day; if (!cv0) continue;
     var St = T.S, o = iso(T.org[0], T.org[1], ox, oy), ix = (tx * VB_TILE - T.org[0]) * St, iy = (ty * VB_TILE - T.org[1]) * St;
     var w = Math.min(VB_TILE, N - tx * VB_TILE) * St, h = Math.min(VB_TILE, N - ty * VB_TILE) * St, kx = T.cx || 0, ky = T.cy || 0;
@@ -53242,12 +53255,25 @@ function vbPatternDraw(ox, oy, tw){
   g.fillStyle = VB.pat; g.fillRect(u0, v0, Math.ceil(Math.max.apply(null, us)) - u0, Math.ceil(Math.max.apply(null, vs)) - v0);
   g.restore();
 }
+/* ==== THE TIME OF NIGHT (WORLD 19, 11/30/26; WORLD 17's NEXT, rule 485(a) 'every district reads who lives there and why', 482(b)):
+   the map's one lights picture keeps the hour. A home lights at dusk and goes to bed (most by one in the morning), a faction's street
+   keeps late hours, a fire is banked low through the small hours and stoked before dawn; the Strip, the lamps, the towers and the
+   towns' fires stay on all night. The hours are the painter's (engine/bohemia_district_look.js vbDistrictHours, one roll a home on the
+   valley's own grid); this page only says what time it is and how many changes a frame may carry. No repaint, no second layer
+   (one would be 23 MB on the whole painting); the picture is edited where a home's light is, a few hundred runs a frame at most. ==== */
+var VB_NIGHT = { budget: 480, left: 480, step: -1 };
+window.VB_NIGHT = VB_NIGHT;
+function vbNightStep(){ try { return BohemiaDistrictLook.nightStep(T.min); } catch (_e) { return 0; } }
+function vbNightApply(S, cv){ if (!S || !cv || VB_NIGHT.left <= 0) return 0; var n = 0;
+  try { n = BohemiaDistrictLook.nightApply(S, cv.getContext('2d'), VB_NIGHT.step >= 0 ? VB_NIGHT.step : vbNightStep(), VB_NIGHT.left); } catch (_e) { n = 0; }
+  VB_NIGHT.left -= n; return n; }
 function vbCityLightsDraw(ox, oy){
   if ((!VB_ONE_MAP && TW >= VB_CITY_NONE) || !VBC.lights || VBC.seed !== om.seed) return;
   var a = vbCityAlpha(), S = VB_CS, sm = g.imageSmoothingEnabled;
   g.save(); g.imageSmoothingEnabled = (TW / S) * ((typeof CV_DPR === 'number' && CV_DPR) || 1) < 1; g.globalAlpha = a;   /* under a device pixel a texel: averaged down */
   g.transform(TW / 2 / S, TH / 2 / S, -TW / 2 / S, TH / 2 / S, ox, oy - VB_CPAD * TH);
-  if (!(VB_ONE_MAP && TW >= VB_TILE_FROM)) g.drawImage(VBC.lights, 0, 0);   /* __ONE_MAP_AT_EVERY_ZOOM__: close in, the tiles carry their own lights */
+  VB_NIGHT.left = VB_NIGHT.budget; VB_NIGHT.step = vbNightStep();   /* THE TIME OF NIGHT: this frame's share of changes */
+  if (!(VB_ONE_MAP && TW >= VB_TILE_FROM)) { if (VBC.homes) vbNightApply(VBC.homes, VBC.lights); g.drawImage(VBC.lights, 0, 0); }   /* __ONE_MAP_AT_EVERY_ZOOM__: close in, the tiles carry their own lights */
   g.restore(); g.imageSmoothingEnabled = sm; VBC.lightDraws = (VBC.lightDraws | 0) + 1;
   try { vbTilesDraw(ox, oy, true); } catch (_e) {}
 }
