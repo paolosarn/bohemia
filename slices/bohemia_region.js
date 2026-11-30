@@ -50,6 +50,7 @@
         R.pass = r.pass; R.D = r.D; R.K = r.K; R.N = om.n; R.ready = true; R.compass = r.compass || null;
         R.lastLand = r;
         if (!adoptRealLand(r)) placeTowns(r);
+        else if (!r.realLake) paintTheRealLake();
         try { if (typeof render === 'function') render(); } catch(_e){}
       }
     } catch(_e){}
@@ -91,7 +92,7 @@
         fetch('../engine/BOHEMIA_REGION_LAND.json').then(function(r){ return r.json(); }).then(function(j){
           if (typeof BohemiaRegionLand === 'undefined') return;
           R.land = BohemiaRegionLand.load(j); R.metresPerBlock = R.land.metresPerCell || 384;
-          if (R.lastLand && adoptRealLand(R.lastLand)) { try { if (typeof render === 'function') render(); } catch(_e){} }
+          if (R.lastLand && adoptRealLand(R.lastLand)) { try { if (!R.lastLand.realLake) paintTheRealLake(); } catch(_e){} try { if (typeof render === 'function') render(); } catch(_e){} }   /* the land came after the first painting: the lake is asked for here too (WORLD 18) */
         }).catch(function(){});
       };
       (document.head || document.documentElement).appendChild(s);
@@ -152,6 +153,39 @@
       .map(function(p){ return { name: p.name, x: p.x, y: p.y, tier: p.tier, role: p.role, km: p.km, road: passAt(p.x, p.y) === 1, what: p.what }; });
     return true;
   }
+  /* THE REAL LAKE ON THE PAINTING (WORLD 18, 11/30, VAMILY rule 501(a)): the land painter drew its own lake past the valley's
+     corner while the party walked on this file's real one; Lake Mead's marinas (BOULDER BEACH, CALLVILLE BAY, ECHO BAY) stood on dry
+     painted ground beside water that was only a wall in the pass grid. waterMask() is that water (the pass grid's 3: the lake; a
+     peak is 4) for the painter's input (vbInput); when the real land lands after the first painting, the land is painted once
+     more with it (off the main thread, in the painter's worker), and the painting's own tiles are dropped so they repaint. */
+  R.waterMask = function () {
+    if (!R.real || !R.pass || !R.D) return null;
+    var m = new Uint8Array(R.D * R.D), n = 0;
+    for (var k = 0; k < m.length; k++) if (R.pass[k] === 3) { m[k] = 1; n++; }
+    R.waterCells = n;
+    return n ? m : null;
+  };
+  function paintTheRealLake() {
+    /* one ask at a time; a painting without the lake that lands after one with it (the boot's own re-ask racing ours) is asked over */
+    if (R.lakeAsking === om.seed && performance.now() - (R.lakeAskedAt || 0) < 8000) return;
+    R.lakeAsking = om.seed; R.lakeAsks = (R.lakeAsks | 0) + 1;
+    try {
+      if (typeof vbInput !== 'function') return;
+      var inp = vbInput(); if (!inp.water) return;
+      R.lakeAskedAt = performance.now();
+      if (typeof VB !== 'undefined' && VB.worker) { VB.busy = true; VB.worker.postMessage(inp); }
+      else if (typeof vbCore === 'function') setTimeout(function () { vbLand(vbCore(inp)); }, 0);
+    } catch (_e) { R.lakeErr = String(_e && _e.message || _e); }
+  }
+  R.paintTheRealLake = paintTheRealLake;
+  var _vbLandLake = vbLand;
+  vbLand = function (r) {
+    var out = _vbLandLake.apply(this, arguments);
+    try { if (r && r.realLake && r.seed === om.seed) { R.lakePainted = om.seed; R.lakeAsking = null; R.lakeMs = R.lakeAskedAt ? Math.round(performance.now() - R.lakeAskedAt) : null;
+      try { VB_STF.seed = null; } catch (_e) {} try { VBC.key = null; VBT.tiles.clear(); } catch (_e) {} } } catch (_e) {}
+    return out;
+  };
+
   /* the minutes on the clock for one block out there, the real land's way */
   function realMins(x, y){
     var a = R.land.at(x, y, R.compass); if (!a || a.minutes == null) return null;

@@ -1,0 +1,440 @@
+/* ==== THE RAIN RAFT AND THE LAKE BOAT (WORLD 18, 11/30/26) ====
+   VAMILY rule 501 (Paolo 11/30: 'Vegas has a huge wash and sewer system... if it's raining in the city, maybe that allows people
+   to fast travel between the settlements, and it's this creepy sewage boat thing, hop on some makeshift ass economic apocalypse
+   raft... in Battle Brothers... only 3 through 4 are on the coast... we could play with Lake Mead a little bit, maybe make it a
+   little bigger'). Rule 495: one thing, one place: this module owns the raft, the boat, the water in the washes and the rain on
+   the map; the map page calls BohemiaRainRaft.draw once a frame (the parties' pass) and .tap from its tap resolver, nothing more.
+   Data: records/target/BOHEMIA_RAIN_RAFT.json. Pictures: slices/map_markers/rain_raft.webp (tools/bohemia_world_eighteen_the_rain_raft_bake.py).
+   Record: records/BOHEMIA_WORLD_EIGHTEEN_THE_RAIN_RAFT_11_30_26.md. Gate: gates/the_rain_raft_gate.js.
+
+   (a) THE LAKE BOAT, ALWAYS. Battle Brothers' harbor (bb_all/1763): Lake Mead's three marinas on the region's real land (BOULDER
+       BEACH, CALLVILLE BAY, ECHO BAY) each have a pier out to the water (the drawdown left them short of it: the pier is how a real
+       marina followed the water down) and a boat tied at its end, every hour of every day. A tap on the boat (or on the town when
+       he stands at it) and the boatman says where he goes and what it costs; a choice and the boat crosses the lake on the glass,
+       the clock paying the crossing, and he lands at the other town's door and walks in.
+   (b) THE WASH RAFT, ONLY WHILE THE WASHES RUN. engine/bohemia_weather.js flow() > 0 (the rain and three hours after): the open
+       wash fills with brown water, and every town within reach of the wash or a storm-drain trunk (om.under.storm, the valley's
+       own) has a raft at its landing. The same card, the same crossing: in the open the raft rides the channel with his crew on
+       it; under the street the crew is gone from the glass and only the raft's one bulb moves under the grates.
+   (c) A LITTLE MORE RAIN: engine/bohemia_weather.js (11/30). And the rain is SEEN on the map now: a light layer of its own over
+       the map (the map does not redraw for it), sparse streaks and a darker sky, only while it rains.
+   (d) THE RIDE CAN STOP: real flash floods are deadly. A ride may meet one of the file's events halfway, through the road's own
+       mouth card (BohemiaRoadEvents.card / apply): the grate, the body in the rack, the woman on the ledge, the wall of water,
+       and on the lake the drifting houseboat, the man on the intake tower. Some put him ashore where he is.
+   THE PRICE is ECONOMY's (rule 501(e)); until it is set, the file's 'price' block: the bill the walk would have cost.
+   [bb] the harbor: instant travel between ports, a base price by distance times the men; ours crosses on the glass in seconds.
+   [analog horror] one bulb on a pole moving under the street in the dark, and nobody on the raft you can see.
+   ==== */
+(function (root) {
+  'use strict';
+  var RR = root.BohemiaRainRaft = { on: true, data: null, ride: null, pending: null, hits: [], drew: { water: 0, rafts: 0, boats: 0, rain: 0 },
+    netKey: null, net: null, docksKey: null, docks: null, wasFlow: null, err: null, rides: 0, events: 0 };
+  var SHEET = { state: 0, im: null, j: null };
+  function get(u, cb) { try { fetch(u).then(function (r) { return r.ok ? r.json() : null; }).then(cb).catch(function () { cb(null); }); } catch (e) { cb(null); } }
+  get('../records/target/BOHEMIA_RAIN_RAFT.json', function (j) { if (j && j.raft && j.lake) RR.data = j; });
+  function sheet() {
+    if (!SHEET.state) { SHEET.state = 1;
+      get('map_markers/rain_raft.json', function (j) { SHEET.j = j; });
+      var im = new Image(); im.decoding = 'async'; im.onload = function () { SHEET.im = im; SHEET.state = 2; }; im.onerror = function () { SHEET.state = 3; }; im.src = 'map_markers/rain_raft.webp'; }
+    return SHEET.state === 2 && SHEET.j ? SHEET : null;
+  }
+
+  /* ---------------- THE CLOCK AND THE WATER ---------------- */
+  function seed() { try { return BOH_ONE_SEED() >>> 0; } catch (e) { return 0; } }
+  function dayT() { try { return { day: T.day | 0, t: (+T.min || 0) / 1440 }; } catch (e) { return { day: 0, t: 0 }; } }
+  function flowNow() { var W = root.BohemiaWeather; if (!W || !W.flow) return 0; var d = dayT(); return W.flow(seed(), d.day, d.t); }
+  function rainNow() { var W = root.BohemiaWeather; if (!W) return false; var d = dayT(); try { return !!W.at(seed(), d.day, d.t).raining; } catch (e) { return false; } }
+  RR.flow = flowNow; RR.raining = rainNow;
+
+  /* ---------------- THE WASH NETWORK AND ITS LANDINGS (per valley) ---------------- */
+  function K(x, y) { return x + ',' + y; }
+  function walk(x, y) { try { return cityWalkable(x, y); } catch (e) { return false; } }
+  function townsNow() {
+    var out = [], bs = null; try { bs = ctBases(); } catch (e) { bs = null; }
+    if (!bs) return out;
+    for (var nm in bs) { var b = bs[nm]; if (!b) continue; var tier = 'town'; try { tier = mapTierOf(nm) || 'town'; } catch (e) {}
+      out.push({ name: nm, x: b.x | 0, y: b.y | 0, tier: tier }); }
+    return out;
+  }
+  function footDist(t, x, y) { try { return townFootDist(townFoot(t), x, y); } catch (e) { return Math.max(Math.abs(t.x - x), Math.abs(t.y - y)); } }
+  function buildNet() {
+    var n = 0; try { n = om.n | 0; } catch (e) { return null; }
+    if (!n || !RR.data) return null;
+    var cells = {}, list = [];
+    for (var y = 0; y < n; y++) for (var x = 0; x < n; x++) { var t = om.at(x, y); if (t && t.district === 'wash') { cells[K(x, y)] = { x: x, y: y, open: true }; list.push(cells[K(x, y)]); } }
+    /* where a street crosses the wash the water goes under it in a culvert (the real valley's box culverts): the wash's own line, block
+       by block (its legs are straight, 90 degrees), joins the open pieces under every crossing */
+    try { var WL = (om.layout && om.layout.wash) || []; for (var li = 1; li < WL.length; li++) { var a0 = WL[li - 1], a1 = WL[li], sx = Math.sign(a1[0] - a0[0]), sy = Math.sign(a1[1] - a0[1]);
+      for (var cx0 = a0[0], cy0 = a0[1], gd = 0; gd < 400; gd++) { var kk0 = K(cx0, cy0); if (!cells[kk0] && cx0 >= 0 && cy0 >= 0 && cx0 < n && cy0 < n) { cells[kk0] = { x: cx0, y: cy0, open: false }; list.push(cells[kk0]); }
+        if (cx0 === a1[0] && cy0 === a1[1]) break; if (cx0 !== a1[0]) cx0 += sx; else cy0 += sy; } } } catch (e) {}
+    try { (om.under && om.under.storm ? Array.from(om.under.storm) : []).forEach(function (k) { if (cells[k]) return; var p = k.split(','), cx = +p[0], cy = +p[1];
+      if (cx < 0 || cy < 0 || cx >= n || cy >= n) return; cells[k] = { x: cx, y: cy, open: false }; list.push(cells[k]); }); } catch (e) {}
+    if (!list.length) return null;
+    /* the main water: the biggest connected run (4 ways) */
+    var comp = {}, best = null, bestN = 0, cid = 0;
+    list.forEach(function (c) { var k0 = K(c.x, c.y); if (comp[k0] != null) return; var q = [c], m = 0; comp[k0] = cid;
+      while (q.length) { var a = q.pop(); m++; [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(function (d) { var kk = K(a.x + d[0], a.y + d[1]); if (cells[kk] && comp[kk] == null) { comp[kk] = cid; q.push(cells[kk]); } }); }
+      if (m > bestN) { bestN = m; best = cid; } cid++; });
+    var C = {}; list.forEach(function (c) { if (comp[K(c.x, c.y)] === best) C[K(c.x, c.y)] = c; });
+    /* the open wash flows to its far end: each open cell's distance from the end, so the water's streaks run downhill */
+    var reach = RR.data.raft.reach_blocks | 0 || 4, merge = RR.data.raft.merge_blocks | 0 || 3, stops = [];
+    townsNow().forEach(function (t) {
+      var bc = null, bd = 1e9;
+      for (var k in C) { var c = C[k], d = footDist(t, c.x, c.y); if (d > reach) continue;
+        var score = d * 10 + (c.open ? 0 : 3) + Math.max(Math.abs(c.x - t.x), Math.abs(c.y - t.y)) * 0.01;
+        if (score < bd) { bd = score; bc = c; } }
+      if (!bc) return;
+      /* the landing: the cell he steps off onto, walkable, nearest the town (the stop's own cell if he can stand on it) */
+      var land = null, ld = 1e9;
+      for (var r = 0; r <= 3 && !land; r++) for (var dy = -r; dy <= r; dy++) for (var dx = -r; dx <= r; dx++) {
+        if (Math.max(Math.abs(dx), Math.abs(dy)) !== r) continue; var lx = bc.x + dx, ly = bc.y + dy; if (!walk(lx, ly)) continue;
+        var dd = footDist(t, lx, ly) * 4 + r; if (dd < ld) { ld = dd; land = [lx, ly]; } }
+      if (!land) return;
+      var near = null; stops.forEach(function (s) { if (Math.max(Math.abs(s.at[0] - bc.x), Math.abs(s.at[1] - bc.y)) <= merge) near = s; });
+      if (near) { near.towns.push(t); return; }
+      stops.push({ id: 'w' + bc.x + '_' + bc.y, kind: 'raft', at: [bc.x, bc.y], open: bc.open, land: land, towns: [t] });
+    });
+    stops.forEach(function (s) { s.name = s.towns.map(function (t) { return String(t.name).toUpperCase(); }).join(' · '); });
+    return { key: om.seed, cells: C, stops: stops, n: Object.keys(C).length };
+  }
+  function net() { var k = null; try { k = om.seed; } catch (e) {} if (!RR.data) return null; if (RR.netKey !== k || !RR.net) { RR.net = buildNet(); RR.netKey = k; } return RR.net; }
+  function netRoute(a, b) {
+    var N = net(); if (!N) return null; var C = N.cells, s = K(a[0], a[1]), e = K(b[0], b[1]); if (!C[s] || !C[e]) return null;
+    var from = {}, q = [s], h = 0; from[s] = '';
+    while (h < q.length) { var k = q[h++]; if (k === e) break; var c = C[k];
+      [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(function (d) { var kk = K(c.x + d[0], c.y + d[1]); if (C[kk] && from[kk] == null) { from[kk] = k; q.push(kk); } }); }
+    if (from[e] == null) return null;
+    var path = [], cur = e; while (cur) { var cc = C[cur]; path.push([cc.x, cc.y, cc.open ? 1 : 0]); cur = from[cur]; }
+    return path.reverse();
+  }
+
+  /* ---------------- THE DOCKS (the region's real land) ---------------- */
+  function region() { var R = root.BOH_REGION; return R && R.ready && R.real && R.pass ? R : null; }
+  function isWater(R, x, y) { try { return R.passAt(x, y) === 3; } catch (e) { return false; } }
+  function buildDocks() {
+    var R = region(); if (!R || !RR.data) return null;
+    var out = [];
+    (RR.data.lake.docks || []).forEach(function (d) {
+      var p = null; (R.places || []).forEach(function (q) { if (q.name === d.place) p = q; }); if (!p) return;
+      var w = null, wd = 1e9, max = RR.data.lake.pier_max | 0 || 8;
+      for (var r = 1; r <= max && !w; r++) for (var dy = -r; dy <= r; dy++) for (var dx = -r; dx <= r; dx++) {
+        if (Math.max(Math.abs(dx), Math.abs(dy)) !== r) continue; if (!isWater(R, p.x + dx, p.y + dy)) continue;
+        var dd = Math.hypot(dx, dy); if (dd < wd) { wd = dd; w = [p.x + dx, p.y + dy]; } }
+      if (!w) return;
+      /* the pier: straight from the town's block to the water, one plank-run a block (Bresenham) */
+      var pier = [], x0 = p.x, y0 = p.y, x1 = w[0], y1 = w[1], ddx = Math.abs(x1 - x0), ddy = Math.abs(y1 - y0), sx = x0 < x1 ? 1 : -1, sy = y0 < y1 ? 1 : -1, err = ddx - ddy;
+      for (var guard = 0; guard < 40; guard++) { pier.push([x0, y0]); if (x0 === x1 && y0 === y1) break; var e2 = 2 * err; if (e2 > -ddy) { err -= ddy; x0 += sx; } if (e2 < ddx) { err += ddx; y0 += sy; } }
+      /* where he steps off: the first block of the pier he can stand on past the town's own (so a walk to the boat does not open the town) */
+      var land = [p.x, p.y]; for (var pi = 1; pi < pier.length; pi++) { if (isWater(R, pier[pi][0], pier[pi][1])) break; try { if (cityWalkable(pier[pi][0], pier[pi][1])) { land = pier[pi]; break; } } catch (e) {} }
+      out.push({ id: 'd' + d.place.replace(/\W+/g, '_'), kind: 'boat', place: p, at: w, land: land, pier: pier, who: d.who, name: d.place, towns: [{ name: p.name, x: p.x, y: p.y, tier: p.tier, region: true }] });
+    });
+    return out;
+  }
+  function docks() { var R = region(); var k = R ? (om.seed + ':' + (R.lakePainted || 0) + ':' + (R.places || []).length) : null; if (!R) return []; if (RR.docksKey !== k || !RR.docks) { RR.docks = buildDocks() || []; RR.docksKey = k; } return RR.docks; }
+  function lakeRoute(a, b) {
+    var R = region(); if (!R) return null; var s = K(a[0], a[1]), e = K(b[0], b[1]), from = {}, q = [a], h = 0; from[s] = '';
+    while (h < q.length && h < 20000) { var c = q[h++], kc = K(c[0], c[1]); if (kc === e) break;
+      for (var dy = -1; dy <= 1; dy++) for (var dx = -1; dx <= 1; dx++) { if (!dx && !dy) continue; var nx = c[0] + dx, ny = c[1] + dy, kk = K(nx, ny);
+        if (from[kk] != null || !isWater(R, nx, ny)) continue; if (dx && dy && !(isWater(R, nx, c[1]) && isWater(R, c[0], ny))) continue; from[kk] = kc; q.push([nx, ny]); } }
+    if (from[e] == null) return null;
+    var path = [], cur = e; while (cur) { var p = cur.split(','); path.push([+p[0], +p[1], 1]); cur = from[cur]; }
+    return path.reverse();
+  }
+  function route(from, to) {
+    if (from.kind === 'raft') return netRoute(from.at, to.at);
+    var w = lakeRoute(from.at, to.at); if (!w) return null;
+    var a = from.pier.map(function (c) { return [c[0], c[1], 1]; }), b = to.pier.slice().reverse().map(function (c) { return [c[0], c[1], 1]; });
+    return a.slice(0, -1).concat(w).concat(b.slice(1));
+  }
+  RR.route = route;
+
+  /* ---------------- THE PRICE (ECONOMY's: rule 501(e); the file's block until it is set) ---------------- */
+  var NIGHT = { v: null }, FLOOR = { v: null };
+  get('../records/target/bb/nightly_bill.json', function (j) { if (j && j.per_man_per_night) NIGHT.v = +j.per_man_per_night.value; });
+  get('../records/target/bb/price_table.json', function (j) { if (j && j.conversion) FLOOR.v = +j.conversion.floorBatteries; });
+  function men() { try { return Math.max(1, crewCount() | 0); } catch (e) { return 1; } }
+  function purse() { try { return loopBats() | 0; } catch (e) { return 0; } }
+  function blockMins() { try { return (typeof MIN_PER_CELL === 'number' ? MIN_PER_CELL : 0.084) * (typeof FN === 'number' ? FN : 128); } catch (e) { return 10.752; } }
+  function priceOf(from, to, m) {
+    var P = RR.data && RR.data.price; if (!P || NIGHT.v == null) return null;
+    var blocks = Math.hypot(to.at[0] - from.at[0], to.at[1] - from.at[1]), days = blocks * blockMins() / 1440;
+    var p = Math.ceil((m == null ? men() : m) * NIGHT.v * days * (+P.k || 1));
+    return Math.max(FLOOR.v == null ? 1 : FLOOR.v, p);
+  }
+  RR.price = priceOf;
+  function rideMins(kind, cells) { var D = RR.data && RR.data[kind === 'raft' ? 'raft' : 'lake']; return D ? cells * (+D.mins_per_block || 2) : 0; }
+  function hm(m) { m = Math.round(m); return m >= 60 ? (Math.round(m / 6) / 10) + ' H' : m + ' MIN'; }
+
+  /* ---------------- WHERE HE IS ---------------- */
+  function stopsNow() { var out = []; if (flowNow() > 0) { var N = net(); if (N) out = out.concat(N.stops); } return out.concat(docks()); }
+  function near(s) { try { if (Math.max(Math.abs(city.x - s.land[0]), Math.abs(city.y - s.land[1])) <= 2) return true; for (var i = 0; i < s.towns.length; i++) if (footDist(s.towns[i], city.x, city.y) <= 1) return true; } catch (e) {} return false; }
+  RR.stops = stopsNow; RR.near = near;
+
+  /* ---------------- THE CARD: who rows, where he goes, what it costs ---------------- */
+  function words() { return (RR.data && RR.data.words) || {}; }
+  function fill(t, c) { return String(t == null ? '' : t).replace(/\{([a-z_]+)\}/g, function (m, k) { return c[k] != null ? String(c[k]) : m; }); }
+  function offer(s) {
+    var E = root.BohemiaRoadEvents; if (!E || !E.card || !RR.data) return false;
+    var W = words(), all = s.kind === 'raft' ? ((net() || {}).stops || []) : docks(), m = men(), have = purse();
+    var dests = all.filter(function (o) { return o !== s && o.id !== s.id; }).map(function (o) { var r = route(s, o); return r ? { s: o, r: r, p: priceOf(s, o, m), mins: rideMins(s.kind, r.length - 1) } : null; })
+      .filter(Boolean).sort(function (a, b) { return a.mins - b.mins; }).slice(0, 5);
+    if (!dests.length) return false;
+    var who = s.kind === 'raft' ? RR.data.raft.who : (s.who || {}), first = dests[0];
+    var says = (s.kind === 'raft' ? W.raft_says : W.boat_says) || [''];
+    var text = fill(says[(RR.rides + (s.at[0] | 0)) % says.length], { town: first.s.name, price_line: fill(W.price_line, { men: m, price: first.p }) });
+    var opts = dests.map(function (d) {
+      var short = d.p != null && have < d.p;
+      return { t: fill(W.to || 'TO {to}', { to: d.s.name }), tag: (d.p != null ? d.p + ' BAT · ' : '') + hm(d.mins), off: short || d.p == null,
+        fn: function () { try { E.close(false); } catch (e) {} go(s, d); } };
+    });
+    opts.push({ t: W.not_today || 'Not today.', fn: function () { try { E.close(); } catch (e) {} } });
+    E.card({ look: who.look, name: who.name, from: who.from, head: s.kind === 'raft' ? (W.raft_head || 'THE WASH') : (W.boat_head || 'THE DOCK') + ' · ' + s.name, text: text, opts: opts });
+    RR.offered = { stop: s.id, kind: s.kind, dests: dests.map(function (d) { return { to: d.s.name, price: d.p, mins: Math.round(d.mins), cells: d.r.length - 1 }; }), men: m, have: have };
+    return true;
+  }
+  RR.offer = function (id) { var s = stopsNow().filter(function (x) { return x.id === id; })[0]; return s ? offer(s) : false; };
+
+  /* ---------------- THE RIDE ---------------- */
+  var KEY = 'bohemia.rainraft.ride.v1';
+  function go(s, d) {
+    var E = root.BohemiaRoadEvents; if (!d || !d.r || RR.ride) return false;
+    if (d.p != null && d.p > 0) { if (purse() < d.p) { say(fill(words().cant_pay, { price: d.p })); return false; }
+      try { if (E && E.apply) E.apply({ bats: -d.p }, { id: 'rainraft', why: (s.kind === 'raft' ? 'the raft to ' : 'the boat to ') + d.s.name }); } catch (e) { RR.err = String(e && e.message || e); } }
+    try { if (typeof travelStop === 'function') travelStop(); } catch (e) {}
+    var D = RR.data[s.kind === 'raft' ? 'raft' : 'lake'], n = d.r.length - 1, lo = D.ride_ms[0] / Math.max(1, n), hi = D.ride_ms[1] / Math.max(1, n);
+    var ms = Math.max(lo, Math.min(hi, +D.ms_per_block || 100));
+    var ride = { kind: s.kind, from: s, to: d.s, path: d.r, i: 0, t0: performance.now(), ms: ms, minsPer: +D.mins_per_block || 2, acc: 0, mins: 0, lastAdv: performance.now(), held: false, ev: null, evAt: -1, price: d.p };
+    /* an event halfway, maybe (rule 501(d)) */
+    var evs = ((RR.data.events || {})[s.kind] || []).filter(function (e) { if (/UNDER/.test(e.head || '') && !d.r.some(function (c) { return !c[2]; })) return false; return true; });
+    if (evs.length && Math.random() < (+D.event_chance || 0)) { ride.ev = evs[Math.floor(Math.random() * evs.length)];
+      var under = [], lo2 = Math.floor(n * 0.3), hi2 = Math.max(lo2 + 1, Math.floor(n * 0.7));
+      for (var i = lo2; i < hi2; i++) if (!d.r[i][2]) under.push(i);
+      ride.evAt = /UNDER/.test(ride.ev.head || '') && under.length ? under[Math.floor(Math.random() * under.length)] : lo2 + Math.floor(Math.random() * (hi2 - lo2)); }
+    RR.ride = ride; RR.rides++;
+    try { localStorage.setItem(KEY, JSON.stringify({ to: d.s.land, seed: om.seed })); } catch (e) {}
+    try { camHold(); } catch (e) {}
+    requestAnimationFrame(tick);
+    return true;
+  }
+  RR.go = function (fromId, toId) { var all = stopsNow(), s = all.filter(function (x) { return x.id === fromId; })[0], t = all.filter(function (x) { return x.id === toId; })[0];
+    if (!s || !t) return false; var r = route(s, t); return r ? go(s, { s: t, r: r, p: priceOf(s, t), mins: rideMins(s.kind, r.length - 1) }) : false; };
+  function payClock(force) {
+    var R = RR.ride; if (!R || R.acc <= 0) return; var now = performance.now();
+    if (!force && now - R.lastAdv < 220) return;
+    var m = R.acc; R.acc = 0; R.lastAdv = now; R.mins += m;
+    try { advance(m); } catch (e) { RR.err = String(e && e.message || e); }
+  }
+  function cellOf(R) { return R.path[Math.min(R.i, R.path.length - 1)]; }
+  function tick() { RR.inTick = true; try { tickBody(); } finally { RR.inTick = false; } }
+  function tickBody() {
+    var R = RR.ride; if (!R) return;
+    try { if (typeof MODE !== 'undefined' && MODE !== 'city') { land(cellOf(R), true); return; } } catch (e) {}
+    try { if (typeof LOOP !== 'undefined' && LOOP.fighting) { land(cellOf(R), true); return; } } catch (e) {}
+    try { if (typeof TRAVEL !== 'undefined' && TRAVEL) travelStop(); } catch (e) {}
+    if (R.held) { requestAnimationFrame(tick); return; }
+    var now = performance.now(), target = Math.min(R.path.length - 1, Math.floor((now - R.t0) / R.ms));
+    while (R.i < target) {
+      R.i++; var c = R.path[R.i];
+      try { city.x = c[0]; city.y = c[1]; } catch (e) {}
+      R.acc += R.minsPer;
+      if (R.i === R.evAt && R.ev && !R.evDone) { R.evDone = true; payClock(true); event(R); break; }
+    }
+    root.__MAP_YOU_AWAY = R.kind === 'raft' && !cellOf(R)[2];
+    payClock(false);
+    try { render(); } catch (e) {}
+    if (!RR.ride) return;
+    if (R.i >= R.path.length - 1 && !R.held) { land(R.to.land, false); return; }
+    requestAnimationFrame(tick);
+  }
+  function nearestLand(c) {
+    for (var r = 0; r <= 6; r++) for (var dy = -r; dy <= r; dy++) for (var dx = -r; dx <= r; dx++) { if (Math.max(Math.abs(dx), Math.abs(dy)) !== r) continue; if (walk(c[0] + dx, c[1] + dy)) return [c[0] + dx, c[1] + dy]; }
+    return null;
+  }
+  function land(at, early, line) {
+    var R = RR.ride; if (!R) return;
+    payClock(true);
+    var to = (early ? nearestLand(at) : at) || R.from.land;
+    try { city.x = to[0]; city.y = to[1]; } catch (e) {}
+    root.__MAP_YOU_AWAY = false; RR.ride = null;
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    RR.last = { kind: R.kind, from: R.from.name, to: R.to.name, mins: Math.round(R.mins), cells: R.path.length - 1, early: !!early, ev: R.ev ? R.ev.id : null, price: R.price };
+    var W = words();
+    say(line || (early ? (W.ashore || '') : fill(R.kind === 'raft' ? W.landed_raft : W.landed_boat, { to: R.to.name, mins: hm(R.mins) })));
+    try { if (typeof saveNow === 'function') setTimeout(function () { try { saveNow('raft'); } catch (e) {} }, 0); } catch (e) {}
+    try { render(); } catch (e) {}
+    /* he arrives where he paid to go: the town opens, as any walk to a town does (Battle Brothers' port: you are in the town) */
+    if (!early) setTimeout(function () { try { var t = R.to.towns && R.to.towns[0], moving = typeof TRAVEL !== 'undefined' && !!TRAVEL;
+      if (t && typeof townTap === 'function' && !RR.ride && !moving && city.x === to[0] && city.y === to[1]) townTap(t); } catch (e) {} }, 650);   /* only if he is still standing where he landed */
+  }
+  function say(s) { try { if (s && typeof travelSay === 'function') travelSay(s); } catch (e) {} }
+  /* a crash, a closed tab: a ride that never landed puts him on its landing at the next load */
+  try { var lost = JSON.parse(localStorage.getItem(KEY) || 'null'); if (lost && lost.to) { RR.lost = lost; setTimeout(function () { try { if (om && om.seed === lost.seed && !RR.ride) { city.x = lost.to[0]; city.y = lost.to[1]; } localStorage.removeItem(KEY); } catch (e) {} }, 4000); } } catch (e) {}
+
+  /* the ride's event: the road's own mouth card, the file's words */
+  function crewName() { try { var M = root.BohemiaRoadMore && root.BohemiaRoadMore.men ? root.BohemiaRoadMore.men() : []; if (M.length) return M[Math.floor(Math.random() * M.length)].name; } catch (e) {} return 'the new one'; }
+  function event(R) {
+    var E = root.BohemiaRoadEvents, ev = R.ev; if (!E || !E.card) return;
+    R.held = true; R.heldAt = performance.now(); RR.events++;
+    var dock = R.kind === 'boat' ? (R.from.who || {}) : {}, cx = { man: crewName(), dockman: dock.name || 'THE BOATMAN', docklook: dock.look || 'cast_widebrim' };
+    var fx = function (o) { try { return JSON.parse(fill(JSON.stringify(o.fx || {}), cx)); } catch (e) { return o.fx || {}; } };
+    var need = function (n) { if (!n) return true; if (n.food) { try { var w = wagonGet(); if (!w || (w.food | 0) < n.food) return false; } catch (e) { return false; } } return true; };
+    var tag = function (f) { if (f.ashore) return 'GET OFF HERE'; if (f.fight || (f.chance && f.chance.no && f.chance.no.fight)) return 'MAYBE A FIGHT'; if (f.chance) return 'A CHANCE'; if (f.food) return (f.food > 0 ? '+' : '') + f.food + ' FOOD'; if (f.mins) return hm(f.mins); return ''; };
+    var who = ev.who || {};
+    E.card({ quiet: !!ev.quiet, look: fill(who.look, cx), name: fill(who.name, cx), from: fill(who.from, cx), head: ev.head, text: fill(ev.says, cx),
+      opts: (ev.opts || []).map(function (o) { var f = fx(o); return { t: fill(o.t, cx), tag: tag(f), off: !need(o.need), fn: function () { chose(R, ev, f); } }; }) });
+    RR.lastEvent = { id: ev.id, at: R.i, of: R.path.length - 1, kind: R.kind };
+  }
+  function chose(R, ev, f) {
+    var E = root.BohemiaRoadEvents, ashore = !!f.ashore, f2 = {}; Object.keys(f).forEach(function (k) { if (k !== 'ashore') f2[k] = f[k]; });
+    var r = { say: f.say || '', got: [], fight: false };
+    try { r = E.apply(f2, { id: ev.id, name: (ev.who || {}).name, why: R.kind === 'raft' ? 'the wash' : 'the lake' }); } catch (e) { RR.err = String(e && e.message || e); }
+    try { E.close(false); } catch (e) {}
+    var line = (r.say || '') + (r.got && r.got.length ? ' (' + r.got.join(', ') + ')' : '');
+    RR.chosen = { id: ev.id, ashore: ashore, fight: !!r.fight, got: r.got || [] };
+    if (!RR.ride) return;
+    if (ashore || r.fight) { land(cellOf(R), true, line); return; }
+    R.t0 += performance.now() - (R.heldAt || performance.now()); R.held = false; say(line);
+    if (!RR.inTick) requestAnimationFrame(tick);   /* a quiet event answers inside the frame that met it: that frame goes on */
+  }
+
+  /* ---------------- THE TAP ---------------- */
+  function tap(sx, sy) {
+    if (RR.ride) return true;   /* on the water nothing on the map answers a finger */
+    for (var i = RR.hits.length - 1; i >= 0; i--) { var h = RR.hits[i], b = h.box;
+      if (sx < b.x - 6 || sx > b.x + b.w + 6 || sy < b.y - 6 || sy > b.y + b.h + 6) continue;
+      if (near(h.s)) { RR.pending = null; return offer(h.s) || true; }
+      RR.pending = { s: h.s, at: performance.now() };
+      try { if (typeof townTap === 'function' && h.s.towns && h.s.towns[0] && h.s.kind === 'boat') { RR.pending.town = true; } } catch (e) {}
+      try { travelTo(0, 0, h.s.land); } catch (e) { RR.pending = null; }
+      return true; }
+    return false;
+  }
+  RR.tap = tap;
+
+  /* ---------------- THE DRAWING (the parties' pass, once a frame) ---------------- */
+  function onGlass(s, pad) { return !(s.sx < -pad || s.sx > CVW + pad || s.sy < -pad || s.sy > CVH + pad); }
+  function hidden(x, y) { try { return typeof fogHides === 'function' && fogHides(x, y); } catch (e) { return false; } }
+  function manPx() { try { return 56 * MAP_PERSON_K * MAP_PEOPLE_K * 100 / 112; } catch (e) { return 50; } }
+  function nightNow() { try { return !!isNight(); } catch (e) { return false; } }
+  /* a vessel: its picture along '\' (block x) or mirrored for '/' (block y), the waterline on (sx, fy) */
+  function vessel(S, cell, sx, fy, along, bob) {
+    var q = S.j.cells[cell]; if (!q) return null;
+    var z = manPx() / (1.75 * S.j.px_per_m), w = q.rect[2] * z, h = q.rect[3] * z, ax = q.anchor[0] * z, ay = q.anchor[1] * z, flip = along === 'y';
+    var x0 = flip ? sx - (w - ax) : sx - ax, y0 = fy - ay + (bob || 0);
+    g.save(); g.imageSmoothingEnabled = false;
+    /* the hull sits IN the water: a dark band at the waterline */
+    g.fillStyle = 'rgba(16,14,12,0.35)'; g.beginPath(); g.ellipse(sx, fy + 1, w * 0.42, Math.max(3, h * 0.12), 0, 0, 7); g.fill();
+    if (flip) { g.translate(x0 + w, y0); g.scale(-1, 1); g.drawImage(S.im, q.rect[0], q.rect[1], q.rect[2], q.rect[3], 0, 0, w, h); }
+    else g.drawImage(S.im, q.rect[0], q.rect[1], q.rect[2], q.rect[3], x0, y0, w, h);
+    g.restore();
+    var bm = q.marks && q.marks.bulb; if (bm) { var bx = flip ? x0 + (w - bm[0] * z) : x0 + bm[0] * z, by = y0 + bm[1] * z, rr = (nightNow() ? 22 : 10) * z * 0.8 + 4;
+      g.save(); g.globalCompositeOperation = 'lighter'; var gr = g.createRadialGradient(bx, by, 0, bx, by, rr);
+      gr.addColorStop(0, 'rgba(255,214,140,' + (nightNow() ? 0.55 : 0.25) + ')'); gr.addColorStop(1, 'rgba(255,214,140,0)'); g.fillStyle = gr; g.fillRect(bx - rr, by - rr, rr * 2, rr * 2); g.restore(); }
+    return { x: x0, y: y0, w: w, h: h };
+  }
+  function diamond(s, k, fill) { var hw = TW / 2 * k, hh = TH / 2 * k; g.beginPath(); g.moveTo(s.sx, s.sy - hh); g.lineTo(s.sx + hw, s.sy); g.lineTo(s.sx, s.sy + hh); g.lineTo(s.sx - hw, s.sy); g.closePath(); g.fillStyle = fill; g.fill(); }
+  function along(path, i) { var a = path[Math.max(0, i - 1)], b = path[Math.min(path.length - 1, i + 1)]; return Math.abs(b[0] - a[0]) >= Math.abs(b[1] - a[1]) ? 'x' : 'y'; }
+  function draw(ox, oy) {
+    RR.hits = []; RR.drew = { water: 0, rafts: 0, boats: 0, piers: 0, ride: 0 };
+    if (!RR.on || root.__MAP_BARE || !RR.data) return false;
+    var f = flowNow(), S = sheet(), anim = false, t0 = performance.now(), ms = RR.ms = { water: 0, rafts: 0, docks: 0, ride: 0, all: 0 };
+    /* the feed hears the water come and go (rule 371's way: a post, never a card) */
+    var fl = f > 0; if (RR.wasFlow !== null && fl !== RR.wasFlow) { var W = words(), p = fl ? W.feed_rain : W.feed_dry;
+      try { if (p && root.BohemiaFeed && root.BohemiaFeed.mouth) root.BohemiaFeed.mouth({ who: p.who, txt: p.txt, kind: 'world', draft: true }); } catch (e) {} RR.feedSaid = (RR.feedSaid | 0) + 1; }
+    RR.wasFlow = fl;
+    /* (b) THE WATER IN THE WASH: brown, the banks left showing, its level the flow's */
+    if (fl) { var N = net(); if (N) { var tw = performance.now();
+      /* flood water in a concrete channel is chocolate brown and fast, with dirty foam on it (the 2012 and 1999 floods' own pictures) */
+      var nt0 = nightNow(), a = 0.7 + 0.25 * f, col = nt0 ? 'rgba(52,46,38,' + a.toFixed(2) + ')' : 'rgba(118,98,72,' + a.toFixed(2) + ')',
+        hi = nt0 ? 'rgba(120,114,100,' + (0.45 * f).toFixed(2) + ')' : 'rgba(218,208,186,' + (0.55 * f).toFixed(2) + ')', lw = Math.max(1, TW * 0.025);
+      for (var k in N.cells) { var c = N.cells[k]; if (!c.open) continue; var s0 = iso(c.x, c.y, ox, oy); if (!onGlass(s0, TW)) continue; if (hidden(c.x, c.y)) continue;
+        s0 = { sx: s0.sx, sy: s0.sy + TH / 2 }; diamond(s0, 0.9, col);
+        var ax = N.cells[K(c.x + 1, c.y)] || N.cells[K(c.x - 1, c.y)], dxs = ax ? TW * 0.5 : -TW * 0.5, dys = TH * 0.5, j = ((c.x * 7 + c.y * 13) % 5) / 10 - 0.2;
+        g.strokeStyle = hi; g.lineWidth = lw; g.beginPath();
+        g.moveTo(s0.sx - dxs * 0.35 + j * TW * 0.2, s0.sy - dys * 0.35); g.lineTo(s0.sx - dxs * 0.05 + j * TW * 0.2, s0.sy - dys * 0.05);
+        g.moveTo(s0.sx + dxs * 0.1 - j * TW * 0.2, s0.sy + dys * 0.1 + TH * 0.06); g.lineTo(s0.sx + dxs * 0.38 - j * TW * 0.2, s0.sy + dys * 0.38 + TH * 0.06); g.stroke();
+        RR.drew.water++; }
+      ms.water = performance.now() - tw; tw = performance.now();
+      /* the landings: a flooded drain where the stop is under the street, and the raft tied at it */
+      N.stops.forEach(function (st) { var s1 = iso(st.at[0], st.at[1], ox, oy); if (!onGlass(s1, 80) || hidden(st.at[0], st.at[1])) return;
+        var fy = s1.sy + TH / 2; if (!st.open) diamond({ sx: s1.sx, sy: fy }, 0.8, 'rgba(58,52,42,' + (0.5 + 0.35 * f).toFixed(2) + ')');
+        if (!S || (RR.ride && RR.ride.from === st)) return;
+        MAP_DEPTH.ref = mapDepthRef(st.at[0], st.at[1]);
+        var bob = (mapArtBeat() & 1) ? 1 : 0, bx = null;
+        var alx = !!(N.cells[K(st.at[0] + 1, st.at[1])] || N.cells[K(st.at[0] - 1, st.at[1])]);   /* it lies along its channel */
+        mapDepthBlit(function () { bx = vessel(S, 'raft', s1.sx, fy, alx ? 'x' : 'y', bob); }, s1.sx - 60, fy - 80, 120, 100, true);
+        MAP_DEPTH.ref = null;
+        if (bx) { RR.hits.push({ box: { x: bx.x, y: bx.y, w: bx.w, h: bx.h }, s: st }); RR.drew.rafts++; } });
+      ms.rafts = performance.now() - tw;
+    } }
+    var td = performance.now();
+    /* (a) THE DOCKS: the pier to the water, the boat at its end, every hour */
+    docks().forEach(function (d) {
+      var s1 = iso(d.at[0], d.at[1], ox, oy); if (!onGlass(s1, 140)) return; if (hidden(d.at[0], d.at[1]) && hidden(d.land[0], d.land[1])) return;
+      /* the planks, block by block, on posts */
+      g.save(); for (var i = 0; i < d.pier.length; i++) { var c = d.pier[i], s2 = iso(c[0], c[1], ox, oy), n2 = d.pier[Math.min(d.pier.length - 1, i + 1)], s3 = iso(n2[0], n2[1], ox, oy);
+        var y2 = s2.sy + TH / 2, y3 = s3.sy + TH / 2, wdt = Math.max(2, TW * 0.08);
+        g.strokeStyle = nightNow() ? '#3a3026' : '#6e5c46'; g.lineWidth = wdt; g.lineCap = 'butt'; g.beginPath(); g.moveTo(s2.sx, y2); g.lineTo(s3.sx, y3); g.stroke();
+        g.strokeStyle = nightNow() ? '#211b15' : '#4a3d2e'; g.lineWidth = Math.max(1, wdt * 0.25); g.beginPath(); g.moveTo(s2.sx, y2 + wdt * 0.6); g.lineTo(s3.sx, y3 + wdt * 0.6); g.stroke(); }
+      g.restore(); RR.drew.piers++;
+      if (!S || (RR.ride && RR.ride.from === d)) return;
+      var last = d.pier.length > 1 ? d.pier[d.pier.length - 2] : d.land, al = Math.abs(d.at[0] - last[0]) >= Math.abs(d.at[1] - last[1]) ? 'x' : 'y';
+      var bx = vessel(S, 'boat', s1.sx, s1.sy + TH / 2, al, (mapArtBeat() & 1) ? 1 : 0);
+      if (bx) { RR.hits.push({ box: { x: bx.x, y: bx.y, w: bx.w, h: bx.h }, s: d }); RR.drew.boats++; }
+    });
+    ms.docks = performance.now() - td; td = performance.now();
+    /* THE RIDE: the vessel under his crew where the crew is drawn (the glide); under the street only the bulb moves */
+    var R = RR.ride; if (R && S) { anim = true;
+      var gp = null; try { gp = cityGlidePos(performance.now()); } catch (e) { gp = { x: city.x, y: city.y }; }
+      var c0 = cellOf(R), s4 = iso(gp.x, gp.y, ox, oy), fy4 = s4.sy + TH / 2;
+      try { fy4 -= mapStandLift(gp.x, gp.y); } catch (e) {}   /* the boat under his feet wherever the map stands him */
+      if (R.kind === 'raft' && !c0[2]) { var rr = 26; g.save(); g.globalCompositeOperation = 'lighter'; var gr = g.createRadialGradient(s4.sx, fy4 - 6, 0, s4.sx, fy4 - 6, rr);
+        gr.addColorStop(0, 'rgba(255,210,140,0.5)'); gr.addColorStop(1, 'rgba(255,210,140,0)'); g.fillStyle = gr; g.fillRect(s4.sx - rr, fy4 - 6 - rr, rr * 2, rr * 2); g.restore(); }
+      else { diamond({ sx: s4.sx, sy: fy4 }, 0.5, 'rgba(70,64,52,0.55)'); vessel(S, R.kind === 'raft' ? 'raft' : 'boat', s4.sx, fy4 + 2, along(R.path, R.i), 0); }
+      RR.drew.ride = 1; }
+    /* a tap that walked him to a landing: the card when he gets there */
+    if (RR.pending) { var P = RR.pending; var moving = false; try { moving = !!TRAVEL; } catch (e) {}
+      if (!moving) { RR.pending = null; if (near(P.s) && (P.s.kind === 'boat' || flowNow() > 0)) setTimeout(function () { offer(P.s); }, 0); } }
+    ms.ride = performance.now() - td;
+    rainLayer(rainNow());
+    ms.all = performance.now() - t0;
+    return anim;
+  }
+  RR.draw = draw;
+
+  /* ---------------- THE RAIN ON THE MAP: its own light layer over the map, only while it rains ---------------- */
+  var RAIN = { cv: null, raf: 0, on: false, last: 0, frames: 0 };
+  function rainLayer(on) {
+    var mapOn = false; try { mapOn = typeof MODE !== 'undefined' && MODE === 'city'; } catch (e) {}
+    on = on && mapOn && RR.on && !root.__MAP_BARE;
+    if (on === RAIN.on) return; RAIN.on = on;
+    if (on) { if (!RAIN.cv) { var base = document.getElementById('cv'); if (!base || !base.parentNode) { RAIN.on = false; return; }
+        RAIN.cv = document.createElement('canvas'); RAIN.cv.id = 'rainraft-rain'; RAIN.cv.setAttribute('aria-hidden', 'true');
+        RAIN.cv.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none';
+        base.parentNode.insertBefore(RAIN.cv, base.nextSibling); }
+      RAIN.cv.style.display = 'block'; if (!RAIN.raf) RAIN.raf = requestAnimationFrame(rainFrame); }
+    else if (RAIN.cv) { RAIN.cv.style.display = 'none'; var x = RAIN.cv.getContext('2d'); x.clearRect(0, 0, RAIN.cv.width, RAIN.cv.height); }
+  }
+  function rainFrame(now) {
+    RAIN.raf = 0; if (!RAIN.on || !RAIN.cv) return;
+    try { if (typeof MODE !== 'undefined' && MODE !== 'city') { rainLayer(false); return; } } catch (e) {}
+    if (now - RAIN.last < 33) { RAIN.raf = requestAnimationFrame(rainFrame); return; }   /* 30 a second is rain enough; the map keeps its own frames */
+    RAIN.last = now; RAIN.frames++;
+    var cv = RAIN.cv, r = cv.getBoundingClientRect(), dpr = Math.min(2, root.devicePixelRatio || 1), W = Math.max(1, Math.round(r.width * dpr)), H = Math.max(1, Math.round(r.height * dpr));
+    if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
+    var x = cv.getContext('2d'), nt = nightNow(), t = now / 1000;
+    x.clearRect(0, 0, W, H);
+    x.fillStyle = nt ? 'rgba(6,8,12,0.22)' : 'rgba(28,32,40,0.20)'; x.fillRect(0, 0, W, H);   /* the sky comes down */
+    var n = Math.round(W * H / (dpr * dpr) / 2000), L = 16 * dpr;
+    x.strokeStyle = nt ? 'rgba(150,160,170,0.32)' : 'rgba(210,214,218,0.40)'; x.lineWidth = Math.max(1, dpr * 0.75); x.beginPath();
+    for (var i = 0; i < n; i++) { var h1 = (Math.sin(i * 12.9898) * 43758.5453) % 1, h2 = (Math.sin(i * 78.233) * 12345.6789) % 1; h1 = h1 < 0 ? h1 + 1 : h1; h2 = h2 < 0 ? h2 + 1 : h2;
+      var sp = 0.9 + h2 * 0.6, px = (h1 * W + t * 60 * dpr * sp) % W, py = ((h2 * H + t * 520 * dpr * sp) % (H + L)) - L;
+      x.moveTo(px, py); x.lineTo(px - L * 0.18, py + L); }
+    x.stroke();
+    /* the tape: now and then one band of the picture goes grey for a frame (the analog horror is in the signal, not on top of it) */
+    if ((Math.floor(t * 3) % 17) === 0) { var by = ((Math.sin(Math.floor(t * 3)) * 9999) % 1 + 1) % 1 * H; x.fillStyle = 'rgba(180,184,186,0.06)'; x.fillRect(0, by, W, 3 * dpr); }
+    RR.drew.rain = RAIN.frames;
+    RAIN.raf = requestAnimationFrame(rainFrame);
+  }
+  RR.rainLayer = function () { return { on: RAIN.on, frames: RAIN.frames, el: !!RAIN.cv }; };
+})(typeof window !== 'undefined' ? window : this);

@@ -15,6 +15,12 @@
  *     system is the single easiest thing in a game to grow a snow type onto.
  *  2. IT RAINS ABOUT ONCE A MONTH, MEASURED OVER A YEAR, not asserted in a comment. "Once
  *     a month fr" is a number and it either holds or it does not.
+ *     RE-AIMED 11/30 TO HIS AMENDMENT (VAMILY rule 501(c), the 7/28 law's AMENDED line: "a little
+ *     more rain... just a little bit though"): measured over 570 valleys a year at a time, more
+ *     than the 7/28 rate (0.99 a month) and at most half again plus a margin (1.2 to 1.9), still the
+ *     rarest weather by a long way; and THE FIRST RAIN lands by day 9 in every valley.
+ *  7. THE WASHES RUN ONLY IN AND AFTER RAIN (rule 501(b)(d)): flow() is 1 while it rains, drains
+ *     to 0 within FLOW_HOURS, carries past midnight, and is 0 on every dry hour of the year.
  *  3. RAIN IS AN EVENT, NOT A DAY. Mojave monsoon rain is short and loud. A rain day that
  *     rains from dawn to dusk is a different climate.
  *  4. DEAD FOLIAGE IS THE BASELINE AND RAIN NEVER REVIVES ANYTHING. His point 3, and the
@@ -64,9 +70,18 @@ ok('and the distribution table only has rows for those three',
     if (perMonth < worstLo) worstLo = perMonth;
     if (perMonth > worstHi) worstHi = perMonth;
   }
-  ok('IT RAINS ABOUT ONCE A MONTH, over a full year, on every seed (' +
+  ok('IT RAINS ABOUT ONCE A MONTH, A LITTLE MORE (11/30), over a full year, on every seed (' +
      worstLo.toFixed(2) + '-' + worstHi.toFixed(2) + ' rain days per 30)',
-     worstLo >= 0.6 && worstHi <= 1.8);
+     worstLo >= 0.6 && worstHi <= 2.4);
+  /* his 11/30 "a little more... just a little bit": the mean over many valleys, against the 7/28 rate */
+  let tot = 0, nv = 0, late = 0;
+  for (let sd = 1; sd < 4000; sd += 7) { tot += W.census(sd, 360).RAIN; nv++;
+    let d = 1; while (W.dayState(sd, d) !== W.RAIN && d < 400) d++; if (d > W.FIRST_RAIN.to) late++; }
+  const mean = tot / nv / 12;
+  ok('A LITTLE MORE RAIN THAN 7/28, JUST A LITTLE (' + mean.toFixed(2) + ' a month over ' + nv +
+     ' valleys; 7/28 was 0.99): more than once, under twice', mean > 1.1 && mean < 1.9);
+  ok('THE FIRST RAIN comes by day ' + W.FIRST_RAIN.to + ' in every valley (' + late + ' late), never before day ' +
+     W.FIRST_RAIN.from + ' unless the dice rolled it', late === 0);
   const c = W.census(12345, 365);
   ok('sunny is the default state, most days (' + c.SUNNY + '/365)', c.SUNNY > 365 * 0.55);
   ok('cloudy is common enough to notice but not the norm (' + c.CLOUDY + '/365)',
@@ -140,7 +155,31 @@ ok('and the distribution table only has rows for those three',
      'the player saw', !/Math\.random|new Date|Date\.now/.test(code));
 }
 
-console.log('WEATHER GATE: ' + pass + ' passed, ' + fail + ' failed  (three states, ~1 rain ' +
-            'day per 30 measured over a year, rain is a short event, and it only ever dims ' +
-            'the day cycle)');
+// ---- 7. THE WASHES RUN ONLY IN AND AFTER RAIN (11/30, rule 501) ------------------------
+{
+  let rd = -1;
+  for (let d = 10; d < 400 && rd < 0; d++) if (W.dayState(12345, d) === W.RAIN) rd = d;
+  const win = W.at(12345, rd, 0).window;
+  ok('the washes run while it rains', W.flow(12345, rd, (win[0] + win[1]) / 2) === 1);
+  ok('and still run an hour after', W.flow(12345, rd, win[1] + 1 / 24) > 0.4);
+  ok('and are dry ' + W.FLOW_HOURS + ' hours after the rain stops',
+     W.flow(12345, rd, Math.min(0.999, win[1] + W.FLOW_HOURS / 24 + 0.01)) === 0 || win[1] + W.FLOW_HOURS / 24 >= 1);
+  ok('dry before the rain starts', W.flow(12345, rd, win[0] - 0.02) === 0);
+  let wetDry = 0, hrs = 0;
+  for (let d = 1; d < 365; d++) { const st = W.dayState(12345, d), prev = W.dayState(12345, d - 1);
+    if (st === W.RAIN || prev === W.RAIN) continue;
+    for (let h = 0; h < 24; h++) { hrs++; if (W.flow(12345, d, h / 24) > 0) wetDry++; } }
+  ok('THE WASHES ARE DRY EVERY OTHER HOUR OF THE YEAR (' + wetDry + ' wet of ' + hrs + ' dry hours)', wetDry === 0);
+  /* a rain that ends late runs on past midnight */
+  let spill = null;
+  for (let sd = 1; sd < 3000 && !spill; sd++) for (let d = 1; d < 200; d++) { if (W.dayState(sd, d) !== W.RAIN) continue;
+    const w2 = W.at(sd, d, 0).window; if (w2[1] + W.FLOW_HOURS / 24 > 1.02) { spill = [sd, d]; break; } }
+  ok('a late rain still drains past midnight into the next day', !spill || W.flow(spill[0], spill[1] + 1, 0.005) > 0);
+  const nf = W.nextFlow(12345, 1, 0.1, 400);
+  ok('nextFlow finds the next time the washes run', !!nf && W.flow(12345, nf.day, nf.t + 0.01) === 1);
+}
+
+console.log('WEATHER GATE: ' + pass + ' passed, ' + fail + ' failed  (three states, a little more than ' +
+            'one rain day per 30 measured over a year (11/30), rain is a short event, it only ever dims ' +
+            'the day cycle, and the washes run only in and after it)');
 process.exit(fail ? 1 : 0);

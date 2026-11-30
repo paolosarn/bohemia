@@ -18340,6 +18340,18 @@ if(typeof module!=='undefined')module.exports=BOH_DAYCYCLE;
 // MECHANISM-MINE / CONTENTS-PAOLO'S: the state machine and the transition timing are the
 // fleet's; the DISTRIBUTION is his ruling and ships as this table's contents, tunable only
 // while it still feels like "it rains about once a month for real".
+//
+// AMENDED 11/30 (Paolo, VAMILY rule 501(c), THE RAIN RAFT; records/BOHEMIA_PAOLO_THE_RAIN_RAFT_11_30_26.md):
+//   "A little more rain in our Vegas, in our Bohemia than regular, but hey, I'm just taking
+//    liberties to make the game fun. Just a little bit though."
+// So rain goes from one day in thirty to ONE AND A HALF (three in sixty): half again, still the
+// rarest weather by a long way, still an event. And it now OPENS something: while the washes
+// run (the rain, and the hours after it while the channels drain) the tunnel people put their
+// rafts in (slices/bohemia_rain_raft.js). flow() is the one answer to "is there water in the
+// washes", so the raft, the map's drawing of the water and any checker read the same clock.
+// REAL: the valley's flood channels are dry almost all year and run only during and just after
+// a storm; a monsoon storm's runoff peaks inside the hour and the channel is a trickle again a
+// few hours later (Clark County Regional Flood Control District; the 1999 and 2012 storms).
 (function (root) {
   var HASREQ = (typeof module !== 'undefined' && module.exports && typeof require !== 'undefined');
   var DAY = HASREQ ? require('./bohemia_daycycle.js')
@@ -18348,10 +18360,12 @@ if(typeof module!=='undefined')module.exports=BOH_DAYCYCLE;
   var SUNNY = 'SUNNY', CLOUDY = 'CLOUDY', RAIN = 'RAIN';
   var STATES = [SUNNY, CLOUDY, RAIN];        // THREE. Not four. Ever.
 
-  /* HIS DISTRIBUTION, as contents. Days out of thirty, straight off the real valley and his
-     "once a month fr": rain is one day in thirty and short; cloudy is common enough to
-     notice; everything else is sun. */
-  var DIST = { SUNNY: 22, CLOUDY: 7, RAIN: 1 };
+  /* HIS DISTRIBUTION, as contents. Days out of sixty (7/28: thirty), off the real valley and his
+     "once a month fr", then his 11/30 "a little more rain... just a little bit though": rain is
+     three days in sixty (one and a half a month, was one) and short; cloudy is common enough to
+     notice; everything else is sun. The sun and the cloud keep their 7/28 shares (22 and 7 in
+     thirty is 44 and 14 in sixty); the extra rain day comes out of the sun. */
+  var DIST = { SUNNY: 43, CLOUDY: 14, RAIN: 3 };
 
   /* A RAIN DAY IS NOT A RAIN DAY. Monsoon rain in the Mojave is a short loud event, so when
      a day rolls RAIN it rains for a WINDOW inside that day and is otherwise cloudy. This is
@@ -18370,12 +18384,31 @@ if(typeof module!=='undefined')module.exports=BOH_DAYCYCLE;
   /* THE DAY'S WEATHER IS DERIVED FROM THE DAY, not stored and not rolled live. Same seed
      and same day always gives the same sky, on every device and after any reload, which is
      what lets the resolver fast-forward a week and still agree with what the player saw. */
-  function dayState(seed, day) {
+  function rolled(seed, day) {
     var total = DIST.SUNNY + DIST.CLOUDY + DIST.RAIN;
     var r = hash(seed >>> 0, day >>> 0) % total;
     if (r < DIST.RAIN) return RAIN;
     if (r < DIST.RAIN + DIST.CLOUDY) return CLOUDY;
     return SUNNY;
+  }
+  /* THE FIRST RAIN (11/30, rule 501): MEASURED over 570 valleys, the first rain fell on day 14 at the
+     median and a third of games had none by day 20, so most players would never learn the washes carry
+     you. If the dice give no rain by FIRST_RAIN.to, one day between .from and .to rains (its own hash),
+     once, early enough to meet and late enough that nothing happens in the first second (the second
+     votes). After it, the dice alone: still rare, still an event. */
+  var FIRST_RAIN = { from: 5, to: 9 };
+  var FIRST_MEMO = { seed: null, day: -1 };
+  function firstRain(seed) {
+    if (FIRST_MEMO.seed === (seed >>> 0)) return FIRST_MEMO.day;
+    var d = -1, any = false;
+    for (var k = 1; k <= FIRST_RAIN.to; k++) if (rolled(seed, k) === RAIN) { any = true; break; }
+    if (!any) d = FIRST_RAIN.from + hash(seed >>> 0, 0x5701) % (FIRST_RAIN.to - FIRST_RAIN.from + 1);
+    FIRST_MEMO.seed = seed >>> 0; FIRST_MEMO.day = d;
+    return d;
+  }
+  function dayState(seed, day) {
+    if (day >= FIRST_RAIN.from && day <= FIRST_RAIN.to && day === firstRain(seed)) return RAIN;
+    return rolled(seed, day);
   }
 
   /* WHAT IT IS DOING RIGHT NOW. t is the day fraction the day cycle already uses (0..1), so
@@ -18420,6 +18453,39 @@ if(typeof module!=='undefined')module.exports=BOH_DAYCYCLE;
     return Math.max(0, 1 - since / DRY_HOURS);
   }
 
+  /* THE WASHES RUN (11/30, rule 501(b)(d)): 1 while it rains, then the channel drains to nothing
+     over FLOW_HOURS after the rain stops; 0 every other hour of the year. A storm late in the
+     evening runs on past midnight into the next day, so the day before is asked too. This is
+     water in the CHANNELS, not on the ground (wetness() is the ground): the raft rides this. */
+  var FLOW_HOURS = 3;
+  function flowOf(seed, day, t) {
+    var w = at(seed, day, t);
+    if (w.state !== RAIN) return 0;
+    if (w.raining) return 1;
+    var end = w.window[1];
+    if (t < w.window[0]) return 0;
+    var since = (t - end) * 24;
+    return since >= FLOW_HOURS ? 0 : 1 - since / FLOW_HOURS;
+  }
+  function flow(seed, day, t) {
+    var f = flowOf(seed, day, t);
+    if (day > 0) f = Math.max(f, flowOf(seed, day - 1, t + 1));   /* yesterday's storm, still draining */
+    return f;
+  }
+  /* when the washes next run, from (day, t): { day, t } of the next rain's start, or null in `within` days */
+  function nextFlow(seed, day, t, within) {
+    within = within == null ? 60 : within;
+    for (var d = day; d <= day + within; d++) {
+      var w = at(seed, d, 0.5);
+      if (w.state !== RAIN) continue;
+      var s0 = (function () { var a = at(seed, d, 0); return a.window ? a.window[0] : null; })();
+      if (s0 == null) continue;
+      if (d === day && t >= s0 + RAIN_WINDOW + FLOW_HOURS / 24) continue;
+      return { day: d, t: s0 };
+    }
+    return null;
+  }
+
   /* A SANITY READOUT FOR A WHOLE MONTH, so "once a month for real" is measurable rather
      than asserted. The gate uses it; so can anybody tuning the table. */
   function census(seed, days) {
@@ -18431,7 +18497,8 @@ if(typeof module!=='undefined')module.exports=BOH_DAYCYCLE;
   var API = {
     SUNNY: SUNNY, CLOUDY: CLOUDY, RAIN: RAIN, STATES: STATES, DIST: DIST,
     RAIN_WINDOW: RAIN_WINDOW, CLOUD_MULT: CLOUD_MULT, RAIN_MULT: RAIN_MULT,
-    dayState: dayState, at: at, ambient: ambient, wetness: wetness, census: census
+    FLOW_HOURS: FLOW_HOURS, FIRST_RAIN: FIRST_RAIN,
+    dayState: dayState, at: at, ambient: ambient, wetness: wetness, flow: flow, nextFlow: nextFlow, census: census
   };
   if (HASREQ) module.exports = API;
   root.BohemiaWeather = API;
@@ -45323,6 +45390,7 @@ function mapTapWhat(sx, sy){
      now; a job's label answers only where no town's is under the finger */
   var r0 = null; try{ r0 = mapTapWhich(sx, sy); }catch(_e){}
   if(r0 && r0.what === 'town'){ try{ window.__MAP_TAP = { sx: Math.round(sx), sy: Math.round(sy), what: 'town', name: r0.name, towns: MAP_TOWN_HIT.length, parties: MAP_PARTY_HIT.length, first: true }; }catch(_e){} return townTap(r0.t); }
+  try{ if(window.BohemiaRainRaft && BohemiaRainRaft.tap(sx, sy)) return true; }catch(_e){}   /* the raft and the lake boat (slices/bohemia_rain_raft.js) */
   try{ if(window.BohemiaCarcass && BohemiaCarcass.tap && BohemiaCarcass.tap(sx, sy)) return true; }catch(_e){}   /* __THE_CARCASS__ (WORLD 12, rule 426(e)): one tap on a kill puts its meat and hide in the stash */
   try{ if(window.BohemiaJobKinds && BohemiaJobKinds.tap(sx, sy)) return true; }catch(_e){}   /* __EVERY_JOB_KIND__: a pack, the raiders, a camp, a ring */
   var r = r0;
@@ -49980,6 +50048,7 @@ function mapDepthRef(gx, gy){ return { d: gx + gy + 1, cx: Math.round(gx), cy: M
 /* the ground's height under a walker, in CSS px (a man on the freeway stands on its berm) */
 function mapStandLift(gx, gy){
   var B = VBC.blk, N = om && om.n; if (!B || !N || !MAP_DEPTH.on) return 0;
+  if (gx < -0.5 || gy < -0.5 || gx > N - 0.5 || gy > N - 0.5) return 0;   /* WORLD 18 11/30: out on the region there is no berm (the clamp below read the valley's rim, so a crew by the lake floated a mountain's height over the water) */
   /* the block his feet are on (the glide's whole numbers are block middles), the step to the next at its edge (a berm's bank is
      steep): stepping off the freeway he drops to the street beside it, the berm in front of him, never slides down a ramp in the air */
   var x0 = Math.floor(gx), y0 = Math.floor(gy), sh = function (f){ return Math.max(0, Math.min(1, (f - 0.44) / 0.12)); }, fx = sh(gx - x0), fy = sh(gy - y0);
@@ -51245,7 +51314,28 @@ function vbCore(inp){
     H[j1 * D + i1] = (H[ja * D + ia] * (1 - fa) + H[ja * D + ib] * fa) * (1 - fb) + (H[jb * D + ia] * (1 - fa) + H[jb * D + ib] * fa) * fb; }
   /* LAKE MEAD: out past the corner the map's mead sits in, filling the low ground between ranges */
   var lake = null;
-  if (L.mead) { var mx = L.mead.x + L.mead.w / 2, my = L.mead.y + L.mead.h / 2, ox = 0, oy = 0;
+  /* THE REAL LAKE (WORLD 18, 11/30, VAMILY rule 501(a): 'we could play with Lake Mead a little bit, maybe make it a little bigger').
+     MEASURED on the demo: the painter drew its own lake past the valley's corner (round Railroad Pass, about 103 blocks down the
+     glass) while the real land the party walks on (engine/BOHEMIA_REGION_LAND.json) has Lake Mead 30 to 220 blocks east, where
+     BOULDER BEACH, CALLVILLE BAY, THE INTAKE and ECHO BAY stand: the marinas sat on dry painted ground beside water nobody could
+     see or cross. When the real land is in, the lake is painted from its own water (inp.water, the region's pass grid's lake), so
+     the docks are on the shore he sees; the made-up corner lake stays only for a valley with no real land. */
+  if (inp.water && inp.water.length === D * D) {
+    var DW = new Float32Array(D * D).fill(99), wsx = 0, wsy = 0, wn = 0, wsxN = 0, wsyN = 0, wnN = 0;
+    for (var jw = 0; jw < D; jw++) for (var iw = 0; iw < D; iw++) { var kw = jw * D + iw; if (inp.water[kw] !== 1) continue;
+      var gxw = iw - K + 0.5, gyw = jw - K + 0.5; if (gxw > 0 && gxw < N && gyw > 0 && gyw < N) continue;
+      KIND[kw] = 1; H[kw] = 0; DW[kw] = 0; wsx += gxw; wsy += gyw; wn++;
+      if (Math.max(-gxw, gxw - N, -gyw, gyw - N) < 22) { wsxN += gxw; wsyN += gyw; wnN++; } }
+    /* the land comes down to the water: a chamfer distance in two passes, the old lake's own 7 blocks of slope */
+    for (var jf = 0; jf < D; jf++) for (var i_f = 0; i_f < D; i_f++) { var kf = jf * D + i_f, vf = DW[kf]; if (!vf) continue;
+      if (i_f > 0) vf = Math.min(vf, DW[kf - 1] + 1); if (jf > 0) { vf = Math.min(vf, DW[kf - D] + 1); if (i_f > 0) vf = Math.min(vf, DW[kf - D - 1] + 1.414); if (i_f < D - 1) vf = Math.min(vf, DW[kf - D + 1] + 1.414); } DW[kf] = vf; }
+    for (var jb = D - 1; jb >= 0; jb--) for (var ib = D - 1; ib >= 0; ib--) { var kb2 = jb * D + ib, vb2 = DW[kb2]; if (!vb2) continue;
+      if (ib < D - 1) vb2 = Math.min(vb2, DW[kb2 + 1] + 1); if (jb < D - 1) { vb2 = Math.min(vb2, DW[kb2 + D] + 1); if (ib < D - 1) vb2 = Math.min(vb2, DW[kb2 + D + 1] + 1.414); if (ib > 0) vb2 = Math.min(vb2, DW[kb2 + D - 1] + 1.414); } DW[kb2] = vb2; }
+    for (var kc = 0; kc < D * D; kc++) if (DW[kc] > 0 && DW[kc] < 8) CARVE[kc] = Math.min(CARVE[kc], vbSm(0, 7, DW[kc] - 1));
+    if (wn) lake = { x: wsx / wn, y: wsy / wn };
+    if (wnN) lake = { x: wsxN / wnN, y: wsyN / wnN };
+  }
+  else if (L.mead) { var mx = L.mead.x + L.mead.w / 2, my = L.mead.y + L.mead.h / 2, ox = 0, oy = 0;
     if (L.mead.x <= 1) ox--; if (L.mead.x + L.mead.w >= N - 1) ox++; if (L.mead.y <= 1) oy--; if (L.mead.y + L.mead.h >= N - 1) oy++;
     var ol = Math.hypot(ox, oy) || 1; ox /= ol; oy /= ol;
     var px = -oy, py = ox, ax = mx + ox * 30, ay = my + oy * 30, bx = ax + px * 34 + ox * 10, by = ay + py * 34 + oy * 10;
@@ -51420,7 +51510,7 @@ function vbCore(inp){
   var PASS = new Uint8Array(D * D);
   for (var pj = 0; pj < D; pj++) for (var pi = 0; pi < D; pi++) { var pk = pj * D + pi, ph = H[pk];
     PASS[pk] = KIND[pk] === 1 ? 3 : ph > 8 ? 3 : (RD[pk] <= RW[pk] + 0.7 ? 1 : (ph > 3.5 ? 2 : 0)); }
-  return { seed: inp.seed, pass: PASS, clear: pxc, D: D, K: K, P: P, S: S, HS: inp.keepHeights ? HS : undefined, day: px8, night: nd, TP: TP, tile: tile, tileNight: tileN, SP: SP, seam: seam, seamNight: seamNt, seamN: seamN, labels: labels, peak: peak, lake: lake, compass: C,
+  return { seed: inp.seed, pass: PASS, clear: pxc, D: D, K: K, P: P, S: S, HS: inp.keepHeights ? HS : undefined, day: px8, night: nd, TP: TP, tile: tile, tileNight: tileN, SP: SP, seam: seam, seamNight: seamNt, seamN: seamN, labels: labels, peak: peak, lake: lake, realLake: !!(inp.water && inp.water.length === D * D), compass: C,
     roads: roads.map(function (r) { return { edge: r.edge, name: r.name || null, c: r.c }; }), ms: Math.round(performance.now() - t0) };
 }
 /* ==== __THE_FAR_END_AT_THE_PHONES_PIXELS__ (RUN 10/10, [the far end at two million pixels], rules 60, 65, 88) ====
@@ -52876,7 +52966,8 @@ function vbInput(m){
     mtn[y * N + x] = d === 'mountain' ? 1 : 0; road[y * N + x] = /^(freeway|beltway|interchange)$/.test(d || '') ? 1 : 0;
     soft[y * N + x] = /^(mountain|desert|wash)$/.test(d || '') ? 1 : 0; }
   return { N: N, K: VB_K, S: VB_S, seed: V.seed, mtn: mtn, road: road, soft: soft,
-    L: { fwyX: L.fwyX, stripX: L.stripX, mead: L.mead, bendNorthY: L.bendNorthY, i15Exit: L.i15Exit, axisFlip: !!L.axisFlip } };   /* __THE_MAP_CAN_TURN__ */
+    L: { fwyX: L.fwyX, stripX: L.stripX, mead: L.mead, bendNorthY: L.bendNorthY, i15Exit: L.i15Exit, axisFlip: !!L.axisFlip },   /* __THE_MAP_CAN_TURN__ */
+    water: (function(){ try { return (!m && window.BOH_REGION && BOH_REGION.waterMask) ? BOH_REGION.waterMask() : null; } catch (_e) { return null; } })() };   /* the real lake, once the real land is in (slices/bohemia_region.js) */
 }
 /* ==== __ONE_DRAW_FOR_WHAT_LANDS__ (PLUMBER 4, 11/5/26, ask line 454, rule 400(e), his brother: 'zooming in and out seems to glitch out
    a little'). MEASURED on the demo at 390 x 844 (records/BOHEMIA_PLUMBER_THE_BROTHERS_THREE_GLITCHES_11_5_26.md): one pinch out from the
@@ -52898,7 +52989,7 @@ function vbLand(r){
   var t = performance.now();
   VB.day = cv(r.day); VB.clear = r.clear ? cv(r.clear) : null; VB.night = cv(r.night); VB.tile = cv(r.tile, r.TP); VB.tileNight = cv(r.tileNight, r.TP); VB.seam = cv(r.seam, r.SP); VB.seamNight = cv(r.seamNight, r.SP); VB.seamN = r.seamN; VB.seed = r.seed; VB.P = r.P;
   VB.labels = r.labels; try { VB.labels = VB.labels.concat(vbFreewayNames()); } catch (_e) {}   /* __THE_STREETS_JOIN__: the city's own freeways by their real names */
-  VB.peak = r.peak; VB.lake = r.lake; VB.compass = r.compass; VB.roads = r.roads; VB.ms = r.ms;
+  VB.peak = r.peak; VB.lake = r.lake; VB.realLake = !!r.realLake; VB.compass = r.compass; VB.roads = r.roads; VB.ms = r.ms;
   VB.landMs = Math.round(performance.now() - t); VB.waitMs = Math.round(performance.now() - VB.asked);
   vbDrawSoon();   /* __ONE_DRAW_FOR_WHAT_LANDS__ */
 }
@@ -54428,7 +54519,8 @@ function renderCity(){
     }
   } catch (_e) {}
   try { if (mapWorkDraw(ox, oy)) __partyMoving = true; } catch (_e) { try { MAP_DREW.workErr = String(_e && _e.message || _e); } catch (_e2) {} }
-  try { if (window.BohemiaTraffic && BohemiaTraffic.draw(ox, oy)) __partyMoving = true; } catch (_e) { try { MAP_DREW.trafficErr = String(_e && _e.message || _e); } catch (_e2) {} }   /* the roads' own trucks and wrecks (slices/bohemia_map_traffic.js) */   /* __THE_CITY_GOES_TO_WORK__: the crowd's workers and the collectors, in the parties' depth */
+  try { if (window.BohemiaTraffic && BohemiaTraffic.draw(ox, oy)) __partyMoving = true; } catch (_e) { try { MAP_DREW.trafficErr = String(_e && _e.message || _e); } catch (_e2) {} }   /* the roads' own trucks and wrecks (slices/bohemia_map_traffic.js) */
+  try { if (window.BohemiaRainRaft && BohemiaRainRaft.draw(ox, oy)) __partyMoving = true; } catch (_e) { try { MAP_DREW.raftErr = String(_e && _e.message || _e); } catch (_e2) {} }   /* the rain, the water in the washes, the raft and the lake boat (slices/bohemia_rain_raft.js) */   /* __THE_CITY_GOES_TO_WORK__: the crowd's workers and the collectors, in the parties' depth */
   MAP_DEPTH.ref = null;
   window.__MAP_OXY = { ox: ox, oy: oy };   /* __THE_MOMENTS_BETWEEN__: where this frame put the valley, so the fire and the dark sit on him */
   /* __LOOK_BEFORE_YOU_FIGHT__: the party coming for him, its plate always up (they are coming), and the road away */
@@ -54493,7 +54585,7 @@ function renderCity(){
      still when he stops. COOK's banner stands on its pole beside him and stirs on the
      beat while he travels, hanging dead when he stops (cook-the-map-has-markers-9-24).
      Drawn LAST, so nothing covers him, and at ONE size at every zoom. */
-  if (!window.__MAP_BARE) { const p=iso(__G.x,__G.y,ox,oy);                  /* __THE_MAP_GLIDES__: he rides the glide */   /* COMBAT FIVE __THE_MEN_COME_INTO_FOCUS__: not in the dive's in-between pictures */
+  if (!window.__MAP_BARE && !window.__MAP_YOU_AWAY) { const p=iso(__G.x,__G.y,ox,oy);                  /* __THE_MAP_GLIDES__: he rides the glide */   /* COMBAT FIVE __THE_MEN_COME_INTO_FOCUS__: not in the dive's in-between pictures */
     const __gx=p.sx, __gy=p.sy+TH*0.5-mapStandLift(__G.x,__G.y);   /* where his feet are (__YOU_WALK_BEHIND_IT__: on the berm on the freeway) */
     MAP_DEPTH.ox=ox; MAP_DEPTH.oy=oy; MAP_DEPTH.ref=mapDepthRef(__G.x,__G.y);   /* __YOU_WALK_BEHIND_IT__: him and his two, in depth with the city */
     try{ if(window.BohemiaCampMap) BohemiaCampMap.drawAt(g,__gx,__gy); }catch(_e){}   /* __CAMP_TWO__ (rule 257(a)): camped, his tents, his cart and his fire stand round him */
@@ -95345,7 +95437,7 @@ window.BOHEMIA_SKIN = (function(){
 <script src="bohemia_place_pieces.js"></script>  <!-- __THE_PLACES_WEAR_THEIR_OWN_PIECE__ COOK FIVE (rules 453, 408, 409(c)): a real place draws its own piece on its block (place_pieces/place_pieces.json): the bus yard, the greenhouses; one with no piece wears its kind's kit art as before -->
 <script src="../engine/bohemia_renown.js"></script>  <script src="../engine/bohemia_arena.js"></script>  <!-- __THE_ARENA__ (ARENA, rule 375): the pit's purse, ranks and prizes when the fight comes home -->  <script src="../engine/bohemia_camp.js"></script>  <script src="../engine/bohemia_condition.js"></script>  <script src="../engine/bohemia_hire_lock.js"></script>  <!-- A HIRE IS LOCKED IN (rule 295) -->  <script src="../engine/bohemia_camp_life.js"></script>  <script src="bohemia_camp_map.js"></script>  <!-- __CAMP_TWO__ (rules 257, 260(b), 269(b)): his camp at his spot, MAP from the camp, the compass reads -->  <script src="../engine/bohemia_long_injury.js"></script>  <!-- CAMP rule 234: the wound, its debuff and the face's stage wherever the condition is read (injuryOf) -->  <!-- CAMP [the heal button, damage that stays] (rule 226): the company's wounds and broken armour between fights, healed by the clock -->  <script src="../engine/bohemia_wages.js"></script>  <!-- RUN TWO [money teaches] (rule 151(b)): the hired are paid at nightfall -->  <!-- RUN TWO [the camp and the retinue] (rule 151(d)): CLOUT, the company's name; it opens the retinue's slots and lifts a job's pay -->
 <script src="bohemia_job_kinds.js"></script>  <!-- WORLD [every job kind] (rule 153(b)): escort, find, hunt, camp beside the one job loop -->
-<script src="bohemia_map_ambient.js"></script>  <script src="bohemia_map_traffic.js"></script>  <!-- __WHAT_LIVES_ON_THE_MAP_HAS_A_CAP__ WORLD 12 (rule 431(b), ask line 511): every thing that moves on the map on its own asks here how many may show at once and how often (records/target/bb/map_ambient.json); a kind not in the table never shows; the vultures are at nought -->
+<script src="bohemia_map_ambient.js"></script>  <script src="bohemia_map_traffic.js"></script>  <script src="bohemia_rain_raft.js"></script>  <!-- __WHAT_LIVES_ON_THE_MAP_HAS_A_CAP__ WORLD 12 (rule 431(b), ask line 511): every thing that moves on the map on its own asks here how many may show at once and how often (records/target/bb/map_ambient.json); a kind not in the table never shows; the vultures are at nought -->
 <script src="../engine/bohemia_stall_prices.js"></script>  <!-- WORLD 12 (rule 426(e)): ECONOMY's own tradeItem makes the kill's roll of HIDES, the same good the stalls buy -->
 <script src="bohemia_carcass.js"></script>  <!-- __THE_CARCASS__ __THE_VULTURES__ WORLD 12 (rule 426(e), ask line 496; it replaces WORLD 11's carcass, voted NO): a won beast fight leaves the kill on the map; one tap puts its meat and hide in the stash; the vultures circle a kill nobody took (records/target/bb/carcass.json) -->
 <script src="bohemia_road_events.js"></script>  <script src="bohemia_radio.js"></script>  <!-- CONTENT [twenty-five things on the road] (11/2): the road's events with a face and two or three choices, and five side quests met on the road (records/target/BOHEMIA_ROAD_EVENTS.json, BOHEMIA_SIDE_QUESTS.json) -->

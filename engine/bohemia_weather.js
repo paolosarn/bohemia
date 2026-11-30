@@ -36,6 +36,18 @@
 // MECHANISM-MINE / CONTENTS-PAOLO'S: the state machine and the transition timing are the
 // fleet's; the DISTRIBUTION is his ruling and ships as this table's contents, tunable only
 // while it still feels like "it rains about once a month for real".
+//
+// AMENDED 11/30 (Paolo, VAMILY rule 501(c), THE RAIN RAFT; records/BOHEMIA_PAOLO_THE_RAIN_RAFT_11_30_26.md):
+//   "A little more rain in our Vegas, in our Bohemia than regular, but hey, I'm just taking
+//    liberties to make the game fun. Just a little bit though."
+// So rain goes from one day in thirty to ONE AND A HALF (three in sixty): half again, still the
+// rarest weather by a long way, still an event. And it now OPENS something: while the washes
+// run (the rain, and the hours after it while the channels drain) the tunnel people put their
+// rafts in (slices/bohemia_rain_raft.js). flow() is the one answer to "is there water in the
+// washes", so the raft, the map's drawing of the water and any checker read the same clock.
+// REAL: the valley's flood channels are dry almost all year and run only during and just after
+// a storm; a monsoon storm's runoff peaks inside the hour and the channel is a trickle again a
+// few hours later (Clark County Regional Flood Control District; the 1999 and 2012 storms).
 (function (root) {
   var HASREQ = (typeof module !== 'undefined' && module.exports && typeof require !== 'undefined');
   var DAY = HASREQ ? require('./bohemia_daycycle.js')
@@ -44,10 +56,12 @@
   var SUNNY = 'SUNNY', CLOUDY = 'CLOUDY', RAIN = 'RAIN';
   var STATES = [SUNNY, CLOUDY, RAIN];        // THREE. Not four. Ever.
 
-  /* HIS DISTRIBUTION, as contents. Days out of thirty, straight off the real valley and his
-     "once a month fr": rain is one day in thirty and short; cloudy is common enough to
-     notice; everything else is sun. */
-  var DIST = { SUNNY: 22, CLOUDY: 7, RAIN: 1 };
+  /* HIS DISTRIBUTION, as contents. Days out of sixty (7/28: thirty), off the real valley and his
+     "once a month fr", then his 11/30 "a little more rain... just a little bit though": rain is
+     three days in sixty (one and a half a month, was one) and short; cloudy is common enough to
+     notice; everything else is sun. The sun and the cloud keep their 7/28 shares (22 and 7 in
+     thirty is 44 and 14 in sixty); the extra rain day comes out of the sun. */
+  var DIST = { SUNNY: 43, CLOUDY: 14, RAIN: 3 };
 
   /* A RAIN DAY IS NOT A RAIN DAY. Monsoon rain in the Mojave is a short loud event, so when
      a day rolls RAIN it rains for a WINDOW inside that day and is otherwise cloudy. This is
@@ -66,12 +80,31 @@
   /* THE DAY'S WEATHER IS DERIVED FROM THE DAY, not stored and not rolled live. Same seed
      and same day always gives the same sky, on every device and after any reload, which is
      what lets the resolver fast-forward a week and still agree with what the player saw. */
-  function dayState(seed, day) {
+  function rolled(seed, day) {
     var total = DIST.SUNNY + DIST.CLOUDY + DIST.RAIN;
     var r = hash(seed >>> 0, day >>> 0) % total;
     if (r < DIST.RAIN) return RAIN;
     if (r < DIST.RAIN + DIST.CLOUDY) return CLOUDY;
     return SUNNY;
+  }
+  /* THE FIRST RAIN (11/30, rule 501): MEASURED over 570 valleys, the first rain fell on day 14 at the
+     median and a third of games had none by day 20, so most players would never learn the washes carry
+     you. If the dice give no rain by FIRST_RAIN.to, one day between .from and .to rains (its own hash),
+     once, early enough to meet and late enough that nothing happens in the first second (the second
+     votes). After it, the dice alone: still rare, still an event. */
+  var FIRST_RAIN = { from: 5, to: 9 };
+  var FIRST_MEMO = { seed: null, day: -1 };
+  function firstRain(seed) {
+    if (FIRST_MEMO.seed === (seed >>> 0)) return FIRST_MEMO.day;
+    var d = -1, any = false;
+    for (var k = 1; k <= FIRST_RAIN.to; k++) if (rolled(seed, k) === RAIN) { any = true; break; }
+    if (!any) d = FIRST_RAIN.from + hash(seed >>> 0, 0x5701) % (FIRST_RAIN.to - FIRST_RAIN.from + 1);
+    FIRST_MEMO.seed = seed >>> 0; FIRST_MEMO.day = d;
+    return d;
+  }
+  function dayState(seed, day) {
+    if (day >= FIRST_RAIN.from && day <= FIRST_RAIN.to && day === firstRain(seed)) return RAIN;
+    return rolled(seed, day);
   }
 
   /* WHAT IT IS DOING RIGHT NOW. t is the day fraction the day cycle already uses (0..1), so
@@ -116,6 +149,39 @@
     return Math.max(0, 1 - since / DRY_HOURS);
   }
 
+  /* THE WASHES RUN (11/30, rule 501(b)(d)): 1 while it rains, then the channel drains to nothing
+     over FLOW_HOURS after the rain stops; 0 every other hour of the year. A storm late in the
+     evening runs on past midnight into the next day, so the day before is asked too. This is
+     water in the CHANNELS, not on the ground (wetness() is the ground): the raft rides this. */
+  var FLOW_HOURS = 3;
+  function flowOf(seed, day, t) {
+    var w = at(seed, day, t);
+    if (w.state !== RAIN) return 0;
+    if (w.raining) return 1;
+    var end = w.window[1];
+    if (t < w.window[0]) return 0;
+    var since = (t - end) * 24;
+    return since >= FLOW_HOURS ? 0 : 1 - since / FLOW_HOURS;
+  }
+  function flow(seed, day, t) {
+    var f = flowOf(seed, day, t);
+    if (day > 0) f = Math.max(f, flowOf(seed, day - 1, t + 1));   /* yesterday's storm, still draining */
+    return f;
+  }
+  /* when the washes next run, from (day, t): { day, t } of the next rain's start, or null in `within` days */
+  function nextFlow(seed, day, t, within) {
+    within = within == null ? 60 : within;
+    for (var d = day; d <= day + within; d++) {
+      var w = at(seed, d, 0.5);
+      if (w.state !== RAIN) continue;
+      var s0 = (function () { var a = at(seed, d, 0); return a.window ? a.window[0] : null; })();
+      if (s0 == null) continue;
+      if (d === day && t >= s0 + RAIN_WINDOW + FLOW_HOURS / 24) continue;
+      return { day: d, t: s0 };
+    }
+    return null;
+  }
+
   /* A SANITY READOUT FOR A WHOLE MONTH, so "once a month for real" is measurable rather
      than asserted. The gate uses it; so can anybody tuning the table. */
   function census(seed, days) {
@@ -127,7 +193,8 @@
   var API = {
     SUNNY: SUNNY, CLOUDY: CLOUDY, RAIN: RAIN, STATES: STATES, DIST: DIST,
     RAIN_WINDOW: RAIN_WINDOW, CLOUD_MULT: CLOUD_MULT, RAIN_MULT: RAIN_MULT,
-    dayState: dayState, at: at, ambient: ambient, wetness: wetness, census: census
+    FLOW_HOURS: FLOW_HOURS, FIRST_RAIN: FIRST_RAIN,
+    dayState: dayState, at: at, ambient: ambient, wetness: wetness, flow: flow, nextFlow: nextFlow, census: census
   };
   if (HASREQ) module.exports = API;
   root.BohemiaWeather = API;

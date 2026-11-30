@@ -1,0 +1,45 @@
+{
+ "_about": "THE RAIN RAFT AND THE LAKE BOAT (WORLD 18, 11/30/26, rule 501): baked by tools/bohemia_world_eighteen_the_rain_raft_bake.py. Each cell: [x, y, w, h] in this sheet, anchor [u, v] = the waterline under the middle of the hull, marks (the bulb). px_per_m: a man 1.75 m tall is 1.75 x px_per_m pixels in this picture. Both lie along the block-x direction; mirror for block-y.",
+ "px_per_m": 20.0,
+ "cells": {
+  "raft": {
+   "rect": [
+    0,
+    0,
+    85,
+    70
+   ],
+   "anchor": [
+    44.0,
+    50.0
+   ],
+   "marks": {
+    "bulb": [
+     34.0,
+     2.0
+    ]
+   },
+   "blocks": 1413
+  },
+  "boat": {
+   "rect": [
+    89,
+    0,
+    169,
+    117
+   ],
+   "anchor": [
+    84.0,
+    79.0
+   ],
+   "marks": {
+    "bulb": [
+     116.0,
+     56.0
+    ]
+   },
+   "blocks": 5411
+  }
+ },
+ "draft": true
+}

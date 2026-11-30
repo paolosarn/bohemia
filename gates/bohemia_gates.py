@@ -8462,6 +8462,13 @@ GATES = [
      "waterline, the bathtub ring on the sand and rock beside it, a stranded hull; the painter's own count (VBC.stand.shore) on the whole "
      "painting and a close tile, the demo upright and the alpha on its side; the palette apart by value; planted (the shore off) red. "
      "about 4 min", True),
+    ('THE RAIN RAFT', ['node', 'gates/the_rain_raft_gate.js'],
+     "WORLD 18 gate, 11/30, rule 501 (THE RAIN RAFT): the data (three docks, the raft's reach, speeds and the price ECONOMY's, every "
+     "event with a mouth, no typed batteries); THE LAKE A LITTLE BIGGER (the docks' water one lake on the region's land); the real lake "
+     "painted block for block; dry: no raft, the boats at their piers; the first rain by the weather's own clock: water in the wash, "
+     "rafts at 4 landings for 7 towns, the rain's own layer; a real tap on a raft opens the raftman's card at the file's prices; a real "
+     "tap rides it (purse, clock, under the street, landed, town open); an event and 'up the bank'; the boat Boulder Beach to Echo Bay "
+     "on water with the crew on it; planted (a dry sky, a dock off the land) red; the demo upright and the alpha on its side. about 3 min", True),
     ('THE TOLL CREWS STAND ON THE ROAD', ['node', 'gates/the_toll_crews_stand_on_the_road_gate.js'],
      "WORLD 16 gate, 11/29, rule 494(d), the map's side of JOBS 2's road crews: the board's own road-crews offer taken, both toll legs "
      "drawn where they wait (two of the job's men facing him behind a barricade and tyres, the fight kit's own pieces), the next place "

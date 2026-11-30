@@ -154,6 +154,14 @@ WATER_CHANNELS = [
     ([(36.06, -114.74), (36.016, -114.737)], 0.5),                      # Black Canyon to the dam
     ([(36.016, -114.737), (35.95, -114.72), (35.85, -114.68), (35.75, -114.66), (35.60, -114.67)], 0.35),   # the Colorado below the dam
     ([(36.14, -114.68), (36.15, -114.58)], 1.2),                        # Boulder Canyon
+    # THE LAKE A LITTLE BIGGER (WORLD 18, 11/30, VAMILY rule 501(a), Paolo: 'we could play with Lake Mead a little bit, maybe
+    # make it a little bigger'). MEASURED: the discs left the Overton Arm (135 blocks, ECHO BAY's water) and the Virgin Basin
+    # as ponds cut off from Boulder Basin; on the real lake they are one water, joined at the Narrows (Boulder Canyon's east
+    # mouth into the Virgin Basin) and where the Overton Arm opens off the Virgin Basin's north shore. These two channels are
+    # those real joins, drawn a little wider than the drawn-down lake has them, so a boat goes from BOULDER BEACH to ECHO BAY.
+    ([(36.15, -114.58), (36.14, -114.53)], 1.0),                        # the Narrows, into the Virgin Basin
+    ([(36.14, -114.48), (36.17, -114.46), (36.20, -114.45)], 1.0),      # the Virgin Basin up into the Overton Arm
+    ([(36.20, -114.45), (36.25, -114.42), (36.30, -114.39), (36.40, -114.36)], 0.8),   # the Overton Arm is one long arm, not three pools
 ]
 # the washes: dry channels, sand and tamarisk, slow going
 WASHES = [

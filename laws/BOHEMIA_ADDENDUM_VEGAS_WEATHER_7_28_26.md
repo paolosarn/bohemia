@@ -41,3 +41,7 @@ Routed: BOHEMIA_BACKLOG.md WORLD ER(c). Reality map §4 pending list updated.
 
 
 AMENDED 11/30 (Paolo, VAMILY rule 501): a LITTLE more rain than real Vegas ("just a little bit though"), still rare, still an event, and now it opens the wash raft between settlements: records/BOHEMIA_PAOLO_THE_RAIN_RAFT_11_30_26.md
+BUILT 11/30 (WORLD 18, rule 501(c)): engine/bohemia_weather.js DIST is 43 / 14 / 3 days in sixty (rain 1.5 a month, measured
+1.54 over 570 valleys; 7/28 was 0.99); THE FIRST RAIN: a valley whose dice give no rain by day 9 rains once between day 5 and 9,
+so the washes are met early; flow() is the one answer to 'is water in the washes' (1 in the rain, draining to 0 over 3 hours).
+gates/weather_gate.js re-aimed to this line (33/0).
