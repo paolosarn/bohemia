@@ -59,3 +59,18 @@ more men up for hire in every settlement. Every follower has a requirement like 
 OURS: camp followers exist (records/target/bb/retinue.json); rule 497 already opens his place's buildings by what he does,
 and a camp follower joining is one of the ways in. Check each of our followers has a Battle Brothers-style requirement he
 earns by playing (hire N men, win N fights, visit N towns...) and that the hiring screen shows the extra men a recruiter brings.
+
+## NOTE 4 (11/30): THE LONGSWORD'S SWING, FROM THE GOOD TILE
+HIS WORDS: 'And I forgot to mention, like, in Battle Brothers, I have a long sword, which means, like, I can kill 3 opponents
+with one swing if I really wanted to, if I am accurate and hit them all. So it's really important, like, I need to pull up to
+the defensive tile and then do a round swing. Yeah.'
+CHECKED (bb_all/1200_Longsword): the Lone Wolf origin STARTS with the Longsword (65 to 85 damage, two-handed). Its skills are
+Overhead Strike, Split (two tiles in a line), Swing (up to 3 men next to you, counterclockwise, 30 fatigue) and Split Shield.
+'Round swing' in his words is the Longsword's SWING (3 men); the true Round Swing (up to 6) belongs to the two-handed axe.
+WHAT IT MEANS: the lone man's whole fight is ONE MOVE done right: walk to the tile they must come at you on (the hill, the
+door, the corner), let them crowd you, then one swing hits three. Position first, then the big hit. That is the feel.
+OURS: the shape is in our data (records/target/bb/weapon_shapes.json: Swing = the man struck plus the next two tiles of your
+ring, counterclockwise; Round Swing = all eight around you). OUR Lone Wolf starts as a level 4 hedge knight but the origin
+row names no starting weapon. FOR THE BATCH: COMBAT checks the swing is a real button in the fight and hits three; ARMORY
+gives THE LONE WOLF the big two-handed blade at the start; the good tile (a roof, a doorway, a corner) shows as good before
+you step on it, so the play he describes (get to the tile, then swing) can be read on a phone.
