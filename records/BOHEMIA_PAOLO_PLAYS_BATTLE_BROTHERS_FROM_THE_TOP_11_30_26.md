@@ -94,3 +94,19 @@ OURS: the 'dog man' background exists (the houndmaster, engine/bohemia_roster.js
 look in the fight; THERE IS NO DOG HE CARRIES AND LETS GO. FOR THE BATCH: ARMORY makes a dog an item on the belt with a let-go
 button in the fight (one free tile next to you, acts at once, dies for good); COMBAT makes men already on you keep hitting
 you; BESTIARY dresses our dog (lab-made beasts law: a real breed, our own way); a dog for sale at a town with barracks.
+
+## NOTE 6 (11/30): EARLY ON, EVERY TOWN WANTS THE STOLEN THING BACK
+HIS WORDS: 'And right now, across all cities and settlements, it's just a bunch of quests where I'm chasing down thugs that
+stole something and I need to return it type shit.'
+CHECKED (bb_all/1693_Return Item, 0441_Contracts): that is Battle Brothers' RETURN ITEM contract: follow the tracks near the
+town and bring the thing back. Even this plain job has three ways to go: 70% you fight the thieves; 15% the thieves are with
+a necromancer (the 'pale man in black' event); 15% once you hold the thing a shady man offers you more for it, and taking
+his offer fails the contract (the 'good deal' event). Only one contract at a time; pay grows with your name (renown); some
+contracts (the noble houses) only open at a certain renown; danger is shown in skulls, more skulls more pay.
+WHAT IT MEANS: the start is plain on purpose. A new nobody gets small town jobs, mostly the same one, and the bigger kinds
+open as his name grows. And even the plain job can turn: a worse enemy than you were told, or a choice to betray the town
+for more money. Same job, different story each time.
+OURS: rule 494 already gives us every kind of job (caravans, The Road, The Line, walk her safe, burn a camp) and rule 493 a
+harder thing always. FOR THE BATCH: JOBS checks we have a get-back-what-was-stolen job; that the job list starts small and
+grows with his name the way Battle Brothers' does; and that EVERY plain job carries a small chance to turn (a worse crowd at
+the end of the tracks, or a stranger with a better offer that costs you the town).
