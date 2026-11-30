@@ -581,6 +581,15 @@
    "owner": "BESTIARY"
   },
   {
+   "file": "records/target/bb/hounds.json",
+   "paths": [
+    "dogs[*].price.aa"
+   ],
+   "what": "a dog he buys to carry on his belt (rule 499 note 5): a trained guard dog at its real price in working days, as every gun is priced (gun_street.json)",
+   "band": "gear_piece",
+   "owner": "ARMORY"
+  },
+  {
    "file": "records/target/bb/implants.json",
    "paths": [
     "implants[*].price",
@@ -2049,6 +2058,16 @@
     "why": "rolls of tape (HOME BASE's builds cost tape, and one AA each: the lot build's typed copy below)"
    },
    {
+    "file": "records/target/bb/hounds.json",
+    "path": "dogs[*].price.usd",
+    "why": "the real dog's price in US dollars, the source the AA is worked from (gun_street.json day_usd), never paid in the game"
+   },
+   {
+    "file": "records/target/bb/hounds.json",
+    "path": "dogs[*].price.crowns",
+    "why": "the same price in the wiki's crowns, ten to the battery (catalogs), carried for the fight's worth line; the AA is the price"
+   },
+   {
     "file": "records/target/bb/home_worth.json",
     "path": "**.cost.tape",
     "why": "rolls of tape an earned build at his place costs (ECONOMY FIVE 11/28, rule 497), the same unit as home_base.json's"
@@ -2525,6 +2544,11 @@
    "board_people.rows[id=jb-line-church].pay": 33,
    "board_people.rows[id=jb-line-network].pay": 42,
    "board_people.rows[id=jb-hunt-coyotes].pay": 40,
+   "board_people.rows[id=jb-envoy-nurse].pay": 16,
+   "board_people.rows[id=jb-envoy-ledger].pay": 27,
+   "board_people.rows[id=jb-envoy-truce].pay": 37,
+   "board_people.rows[id=jb-burn-still].pay": 40,
+   "board_people.rows[id=jb-burn-fuel].pay": 120,
    "board_people.rows[id=jb-watch-clinic].pay": 85,
    "board_people.rows[id=jb-watch-tunnel].pay": 137,
    "board_people.rows[id=jb-watch-depot].pay": 189,
@@ -2564,6 +2588,8 @@
    "pays.jb-bid-tv-network.pay": 60,
    "pays.jb-bid-water-blues.pay": 34,
    "pays.jb-bid-water-reds.pay": 34,
+   "pays.jb-burn-fuel.pay": 120,
+   "pays.jb-burn-still.pay": 40,
    "pays.jb-caravan-beans.pay": 40,
    "pays.jb-caravan-cells.pay": 80,
    "pays.jb-caravan-copper.pay": 40,
@@ -2579,6 +2605,9 @@
    "pays.jb-collect-chips.pay": 90,
    "pays.jb-collect-rent.pay": 60,
    "pays.jb-collect-tito.pay": 33,
+   "pays.jb-envoy-ledger.pay": 27,
+   "pays.jb-envoy-nurse.pay": 16,
+   "pays.jb-envoy-truce.pay": 37,
    "pays.jb-escort-clinic.pay": 168,
    "pays.jb-escort-seed.pay": 80,
    "pays.jb-escort-strongbox.pay": 168,
@@ -2755,6 +2784,9 @@
    "numbers.champion.value.prize_batteries[0]": 6,
    "numbers.champion.value.prize_batteries[1]": 12
   },
+  "records/target/bb/hounds.json": {
+   "dogs[id=guard_dog].price.aa": 41
+  },
   "records/target/bb/implants.json": {
    "implants[id=powered_arm].price": 1200,
    "implants[id=powered_arm].price_range[0]": 400,
@@ -2909,8 +2941,8 @@
   }
  },
  "count": {
-  "rows": 725,
-  "files": 19,
+  "rows": 737,
+  "files": 20,
   "copies": 167,
   "prose": 17
  }

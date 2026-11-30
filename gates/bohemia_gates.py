@@ -8616,6 +8616,23 @@ GATES = [
      "H1 the four basics are 497(a)'s, every other build earned by a boss, a material, a person or a job kind with its line; H2 the "
      "one table's prices; H3 an earned build over its basic kin; H4 no press loses value (the live forge does); H5 payback inside a "
      "week; H6 a boss on the ladder; H7 how many HOME BASE 6 has wired (reported). green at registration, 6/0", False),
+    ('ONE MAN IS CHEAP', ['node', 'gates/one_man_is_cheap_gate.js', 'data'],
+     "ECONOMY FIVE 11/30, VAMILY rule 499 note 2 (Paolo, playing Battle Brothers: 'it's pretty chill... I'm a one-man... all the battles "
+     "I'm winning, that I'm just getting food'). records/BOHEMIA_ECONOMY_FIVE_ONE_MAN_IS_CHEAP_AND_THE_ROAD_BACK_11_30_26.md: C1 the ground "
+     "billed by heads (engine/bohemia_towns.js rentOn, heads; nightly_bill.json rent_heads: 34 blocks bill one man 3, twelve 34); C2 every "
+     "night cost grows with the men; C3 one cheapest win feeds a lone man ten quiet nights, five after a long walk; C4 twelve men ten "
+     "times one; C5 the city page's pasted rentOn line for line. green at registration, 5/0", False),
+    ('ONE MAN IS CHEAP (demo)', ['node', 'gates/one_man_is_cheap_gate.js', 'demo', 'phone_portrait'],
+     "ECONOMY FIVE gate: THE REAL PAGE (demo | alpha [phone_portrait | phone_landscape]): P1 the Lone Wolf at nightfall, 34 blocks of a "
+     "fortress's ground billed by his one head (3, paid); P2 the same ground for twelve bills 34; P3 no page error. green at "
+     "registration, 3/0, about 3 min", True),
+    ('THE ROAD BACK', ['node', 'gates/the_road_back_gate.js'],
+     "ECONOMY FIVE 11/30, VAMILY rule 500 ('it can be hard, but it doesn't have to be impossible where I have to keep re-rolling my "
+     "saves'), the gate it owed: a fresh-start sim on the live fight (AUTO, seeded, 16 seeds a company): A NEW CREW and THE LONE WOLF "
+     "on the bare purse lose their first fight, wake in town by the game's rules (the dead dead, the down taken, the batteries kept), "
+     "hire the post's cheapest, get their men back and take a one-skull job: R1 every first fight lost; R2 every seed wins a paid job "
+     "without a reload inside six tries; R3 the batteries never under zero; R4 inside ten map days. green at registration, 4/0 "
+     "(48 of 48 at 24 seeds), about 25 s", False),
     ('THE PAY FOLLOWS THE MEN (demo)', ['node', 'gates/the_pay_follows_the_men_gate.js', 'demo', 'phone_portrait'],
      "ECONOMY FIVE gate: THE REAL PAGE (demo | alpha [phone_portrait | phone_landscape]): P1 twelve men of level seven are paid more than "
      "three for the same killing job on the phone's board, the engine's number, a walk the same; P2 the town's board by real taps says "

@@ -16,5 +16,13 @@
     "about": "the days-left number reads red at this many nightfalls or fewer",
     "source": "ECONOMY Day 74 section 6 (red at 2 days)"
   },
-  "draft": true
+  "draft": true,
+  "rent_heads": {
+    "value": {
+      "full": 12
+    },
+    "why": "ECONOMY FIVE 11/30 (VAMILY rule 499 note 2, rule 500): the gangs bill the ground he used by his heads, the way Battle Brothers' upkeep is all per man: a full company of twelve (Battle Brothers counts its twelve strongest, party_math.json roster_strength.strongest) pays the tier's share of every block, one man a twelfth, never under one block (engine/bohemia_towns.js rentOn, heads). MEASURED before: a lone walk paid 34 for the ground and 2 for his food",
+    "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz bb_all/0828_Game Mechanics.txt (wages per man, the twelve strongest); records/BOHEMIA_PAOLO_PLAYS_BATTLE_BROTHERS_FROM_THE_TOP_11_30_26.md note 2",
+    "draft": true
+  }
 }

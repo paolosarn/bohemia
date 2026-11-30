@@ -984,8 +984,19 @@
      HONEST LIMIT, stated rather than hidden: with ONE block used they all bill 1,
      because a third of one block rounds up to one. The tiers only separate once
      you have walked more of somebody's ground, which is when it should matter. */
+  /* ECONOMY FIVE 11/30 THE GROUND IS BILLED BY HEADS (VAMILY rules 499 note 2 and 500; Paolo 11/30, playing Battle Brothers: 'it's
+     pretty chill... I'm a one-man... all the battles I'm winning, that I'm just getting food'). Battle Brothers' upkeep is all per man
+     (food, wages, repairs: one man eats little and his wins cover him; the pressure grows with the crew). MEASURED: our rent was the
+     one night's cost that ignored the men, a block a block for one man or twelve (a night took 34 on a lone walk while his food was
+     2). A gang bills a company by its heads, the way a checkpoint takes its toll a head: a full company (the map hands it, records/
+     target/bb/nightly_bill.json rent_heads.full, Battle Brothers' twelve) pays the tier's share of every block it used, one man a
+     twelfth, never under one block. COUNTS, never a price (EVERYTHING COSTS ONE): the same Math.ceil the tiers use. The map sets the
+     heads once (heads(men, full)) and every caller (the bill, the preview, the own-power saving) reads the same number */
+  var HEADS = null;
+  function heads(men, full) { HEADS = (men > 0 && full > 0) ? { men: Math.max(1, men | 0), full: +full } : null; return HEADS; }
+  function headShare() { return HEADS ? Math.min(1, HEADS.men / HEADS.full) : 1; }
   function rentOn(used, towns) {
-    var out = { rows: [], total: 0, ruling: 'EVERYTHING COSTS ONE (8/15)' };
+    var out = { rows: [], total: 0, ruling: 'EVERYTHING COSTS ONE (8/15)', heads: HEADS ? { men: HEADS.men, full: HEADS.full } : null };
     if (!used || !towns || !towns.length) return out;
     var tier = {};
     for (var i = 0; i < towns.length; i++) tier[towns[i].faction] = towns[i].tier;
@@ -996,7 +1007,7 @@
       if (n <= 0) continue;
       var t = tier[f] || 'camp';
       var share = Object.prototype.hasOwnProperty.call(DEPTH, t) ? DEPTH[t] : DEPTH.camp;
-      var billed = Math.max(1, Math.ceil(n * share));
+      var billed = Math.max(1, Math.ceil(n * share * headShare() - 1e-9));
       if (billed > n) billed = n;
       out.rows.push({ faction: f, tier: t, used: n, billed: billed });
       out.total += billed;
@@ -1517,7 +1528,7 @@
 
   var API = {
     TIERS: TIERS, SEATS: SEATS, TIER: TIER, DEPTH: DEPTH, REACH: REACH,
-    MAKES: MAKES.slice(), MINE_RULING: MINE_RULING, rentOn: rentOn,
+    MAKES: MAKES.slice(), MINE_RULING: MINE_RULING, rentOn: rentOn, heads: heads,
     rentAhead: rentAhead, rentShape: rentShape,
     trackOf: trackOf, tracksAt: tracksAt,
     joinersOn: joinersOn, JOIN_NO: JOIN_NO, JOIN_SAY: JOIN_SAY, JOIN_RUNG: JOIN_RUNG,
