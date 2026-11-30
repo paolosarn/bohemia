@@ -39,3 +39,23 @@ WHAT IT MEANS (Battle Brothers' names in brackets):
    danger reader) and the hiring screen; check both make that loop feel the same.
 
 STATUS: recorded; the comparison and the batch to the lanes come after more notes (he is still playing).
+
+## NOTE 2 (11/30): A ONE-MAN COMPANY IS CHILL EARLY
+HIS WORDS: 'And it's pretty chill. I don't really have to buy food or repair items or any really items right now because
+I'm a one-me. Like I'm just, all the battles I'm winning, that I'm just getting food. And so it's great for a one-person
+play style right now in the very beginning of this game.'
+WHAT IT MEANS: in Battle Brothers the upkeep scales with the roster (food per man, wages per man, repairs per man's kit),
+so one man eats little and the loot from each win covers him; the early game is calm for a lone wolf and the pressure
+grows as the company grows. OURS: check our daily bill (food, water, batteries, wages) scales per man the same way, that a
+lone man's wins feed him, and that the calm-then-pressure curve is there.
+
+## NOTE 3 (11/30): FOLLOWERS ARE UNLOCKED BY WHAT YOU DO
+HIS WORDS: 'And in Battle Brothers, for people to join your retinue, you have to do certain things to unlock that type of
+retinue slot, right? So I know for the retinue guy that helps with more people that I can get at settlements, actually
+have to hire 12 people, right?'
+CHECKED (the library: reference/library/grok/wiki PAGES_ALL bb_all/1971_The Recruiter (Follower)): YES. The Recruiter costs
+3,000 crowns and needs 'Recruit 12 men'; he makes hiring 10% cheaper up front and tryouts 50% cheaper, and puts 2 to 4
+more men up for hire in every settlement. Every follower has a requirement like this (do a thing, then you may buy him).
+OURS: camp followers exist (records/target/bb/retinue.json); rule 497 already opens his place's buildings by what he does,
+and a camp follower joining is one of the ways in. Check each of our followers has a Battle Brothers-style requirement he
+earns by playing (hire N men, win N fights, visit N towns...) and that the hiring screen shows the extra men a recruiter brings.
