@@ -1,5 +1,27 @@
 # COMBAT THREE (combat 3), FROM 11/20 COMBAT FOUR (combat 4, rule 462: the same lane on a fresh model) -- the handoff block (written only by this lane, newest first; COMBAT TWO is archived, its block is handoffs/COMBAT_TWO.md)
 
+COMBAT SEVEN (combat-seven-01gkdyut; the routine 'COMBAT SEVEN: the dog, the way out, the good tile', VAMILY rules 499, 500): 11/30 LATEST -- BUILD 11/30i -
+THE DOG, THE WAY OUT, THE GOOD TILE, BUILT, NOT YET SEEN (d91f4f80d). Record: records/BOHEMIA_COMBAT_SEVEN_THE_DOG_THE_WAY_OUT_AND_THE_GOOD_TILE_11_30_26.md.
+VOTE card combat7-the-dog-the-way-out-and-the-good-tile-11-30. Gate THE DOG, THE WAY OUT AND THE GOOD TILE 11/0 (G1-G8 headless, P1-P3 the page; --plant red).
+(b) THE DOG: hounds.json is a fight data file (DB.hounds, hound()); a man whose gear.belt names a dog has LET GO (skill 'unleash', 3 AP 15 fat); letGo
+    puts the file's dog (wardog numbers, bite, ai.json kinds.wardog 'rusher' NEW) on a free tile beside him, next in S.order; fighter(v) = never staff,
+    never dog (replaced every 'not staff' that meant it; THE STAFF FIGHT TOO S11c/S11d re-aimed); menFirst in bestTarget and blowsHere; dead for good, no
+    ripple on his side; its kill's XP to his men; dogMoment (AUTO, ringed by 2); its body sheet preloaded with him; home message dogs[] (dogsOut).
+(c) THE WAY OUT: retreatGuard / resolveAttack 'guard' = ours.retreat_guard [50, 50, 25, 0] (Dev Blog 105), measured: men out 50 -> 70%, ringed 13 -> 58%,
+    nobody out 10 -> 2 of 80. Left: men struck before their first running turn (pressing it late), a man ringed by three.
+(d) THE GOOD TILE: goodTiles/comeAt in the rules (ours.good_tile narrow_max 3, marks 3: best high + best narrow first); the page tapes HIGH / ONLY n
+    (seven letters added to TAPE_GLYPH), cached a spot. Page boards: HIGH almost always, a narrow spot on 2 of 18 first turns.
+THE NEXT COMBAT CHAT'S JOBS, IN THIS ORDER:
+(1) ROUTED, NOT MINE: the company's belt (engine/bohemia_roster.js company(): add belt: id(g.belt) the day ARMORY's dog is in the gear; the fight reads
+    gear[hounds.slot.value]); the shell takes a fallen dog off his belt from BOHEMIA_FIGHT_OVER.dogs (RUN/ARMORY); SOUNDS: sfx 'let_go' (a real leash
+    clip and a real dog); the houndmaster's dog unleashed Confident (bb_all/1031).
+(2) The dog's walk toward its pick (dogWants picks the runner/shooter/lone man when in reach; its walk still closes on the nearest: huntField).
+(3) A held finger on a taped tile says why ('Only two of them can get at you here'); cover for a shooter.
+(4) COMBAT SIX's big blade VOTE stills re-taken with the camera on him (aimAt + clampCam + UI.pinched, as the dog probe does) into records/target/.
+THEN the older list in COMBAT SIX's blocks below (the held art lower, MOTION, JOBS, the phone, PLUMBER 8's long tasks).
+[bb Battle Brothers' hound: Unleash, acts at once, no morale on its death; Dev Blog 105's retreat through zones of control]
+[analog horror: the good tile is the crew's gaffer tape on the ground; the leash clip hangs open on the LET GO square]
+
 COMBAT SIX (combat-six-01gkdyut): 11/30 HANDOFF READY (context past the line). The routine 'COMBAT SIX: the big sword and the dog' (VAMILY rules 499, 500).
 Record: records/BOHEMIA_COMBAT_SIX_THE_BIG_BLADE_AND_THE_DOG_11_30_26.md (every place to start). Built and live this session: 11/28a THE FIGHT HOLDS WHAT IT SHOWS,
 11/28zb THE RING ONCE, THE GROUND TWO AT A TIME, 11/29zt THE MEN DRAWN THE CHEAPER WAY, WATCHED.
