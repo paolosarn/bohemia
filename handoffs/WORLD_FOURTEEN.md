@@ -1,4 +1,29 @@
-# WORLD FOURTEEN (one file per lane, written only by WORLD FOURTEEN and from 11/21 by WORLD FIFTEEN, its successor, and from 11/27 by WORLD SEVENTEEN, WORLD FIFTEEN's; newest block on top)
+# WORLD FOURTEEN (one file per lane, written only by WORLD FOURTEEN and from 11/21 by WORLD FIFTEEN, its successor, and from 11/27 by WORLD SEVENTEEN, WORLD FIFTEEN's, and from 11/30 by WORLD NINETEEN, WORLD SEVENTEEN's; newest block on top)
+
+WORLD NINETEEN, ROUND ONE (11/30; WORLD 17's NEXT, the time of night first; rules 485(a)(b), 482(b), 480(c), 495; WORLD 18 holds the roads,
+the travel code and engine/bohemia_weather.js this round, untouched here). BUILD 11/30f - THE TIME OF NIGHT. BUILT (d583fc446), NOT YET SEEN.
+VOTE world19-the-time-of-night-11-30 (tile, STAND-IN). Record: records/BOHEMIA_WORLD_19_THE_TIME_OF_NIGHT_11_30_26.md.
+- MEASURED FIRST: a second lights layer is 23 MB (the painting 2,400 a side; PLUMBER 10's iPhone count 269 MB of 256), so NO second layer:
+  the one picture (VBC.lights, a close tile's T.lights) is edited in place, a home's runs cleared or put back. 2,356 homes, 12,092 runs,
+  a 139 KB list. 836 of 922 lived-in house blocks live by FIRE (86 powered), so fires go to bed too: banked to coals (0.3 of the flame) at
+  bedtime 20:30-00:40, nearly half out 01:00-05:40, three in ten stoked from 04:30. Lamps on 18:00-19:20, 87% dark by one, 6% all night,
+  12% early risers. A gang's OWN circuit (POWER.at().faction; grids() now returns 'own') keeps late hours: 85% lit at one, 56% at three.
+  The Strip, lamps, towers, towns' fires, rebuilt panels, embers: all night, untouched (gate P2: 35,733 of 35,733 the same 19:30 vs 03:00).
+- THE MODULE (engine/bohemia_district_look.js): vbDistrictHours + vbDistrictHomes (worker), nightStep / want / nightStore / nightBytes /
+  nightApply / nightCount (page). THE PAGE: vbCityCore lists every lights texel a home wrote LAST (hk; a later non-home write takes it back),
+  HOMES in its result (whole and tile messages); vbCityLand and vbTileLand build the store and lay the hour into the bytes before the
+  picture is made; vbCityLightsDraw / vbTilesDraw keep it inside VB_NIGHT (480 runs a frame, shared). A jump 19:30 -> 03:00: 22 frames, 0.2 ms.
+- GATES: THE TIME OF NIGHT 13/0 (new, in the suite); WHOSE STREETS 18/0 (S7 re-aimed to 'own'); THE MAP'S LIGHTS 9/0; PATCH LAYERS 11/0;
+  DEMO BUILD 25/0 (re-cut); VOTE TAB 66/0; PAGES PUBLISH 30/0 (894 of 900 MB: the cap is close, FOR PLUMBER).
+- PICTURES: node tools/bohemia_world19_the_time_of_night_card_11_30_26.js (W19_Z=5 the zoom; the spot: the most fires and lamps).
+- READ FROM THE CODE, NOT MEASURED YET: the painter's texel rolls (vbDistrictLight's fire-or-dark, tarps, dug yards) hash u = qu + XS,
+  which counts from the pad (2 blocks) on the whole painting and from the valley's edge on a close tile: the far map and the close tiles
+  may give the fire to different houses. The hours roll on the valley grid and agree. NEXT, FIRST: measure it (a box painted as a tile
+  against the whole painting's lights for the same blocks); if real, move those rolls onto the valley grid in the module.
+- THEN (WORLD 17's list): the trailer parks and the gated estates' walls (lived-in: the gate shut with junk; empty: the wall broken);
+  ECONOMY FIVE's town-going-dark / town-growing calls when they land (none yet; the hook is vbTownsInput's tw.wl, wealthOf).
+[bb Battle Brothers' towns are the same picture at noon and at midnight; ours go to bed, and the ones that stay up are telling you whose street it is.]
+[analog horror: at three in the morning, one window still lit on a street of banked fires, and it is not on a gang's block.]
 
 WORLD SEVENTEEN, ROUND THREE (11/29; the routine: the next districts reading who lives there and why, the economy's calls as ECONOMY
 FIVE lands them; rules 485(a), 482, 495). BUILD 11/29a - THE POOLS ARE THE WATER. BUILT (a9d0672e6), small, NO VOTE CARD (said so).
