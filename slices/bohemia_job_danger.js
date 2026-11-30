@@ -180,6 +180,7 @@
     pleistocene_jaguar: ['JAGUAR', 'JAGUARS'], large_headed_llama: ['LLAMA', 'LLAMAS'], long_horned_bison: ['LONGHORN', 'LONGHORNS'], columbian_mammoth: ['MAMMOTH', 'MAMMOTHS'], shrub_ox: ['SHRUB-OX', 'SHRUB-OXEN'] };   /* draft:true */
   var FACTION_WORDS = { beasts: ['BEAST', 'BEASTS'], ghosts: ['DEAD ONE', 'DEAD'], machines: ['ROBOT', 'ROBOTS'], kids: ['KID', 'KIDS'],
     flock: ['FAITHFUL', 'THE FLOCK'], hired: ['HIRED GUN', 'HIRED GUNS'], takers: ['HEAD TAKER', 'HEAD TAKERS'], casino: ['GUNNER', 'THE EYE IN THE SKY'],   /* BESTIARY 11/17; draft:true */
+    old_order: ['GUARD UNIT', 'THE OLD ORDER'],   /* BESTIARY 5 11/30 (the Old Order's machines); draft:true */
     house: ['HOUSE MAN', 'HOUSE MEN'], watch: ['NEIGHBOR', 'BLOCK WATCH'], keepers: ['KEEPER', 'KEEPERS'], water: ['WATER MAN', 'WATER PEOPLE'],
     wolves: ['DIRE WOLF', 'DIRE WOLVES'], hyenas: ['HYENA', 'HYENAS'], dogs: ['DOG', 'DOGS'], coyotes: ['COYOTE', 'COYOTES'], lions: ['LION', 'LIONS'],
     hogs: ['HOG', 'HOGS'], camels: ['CAMEL', 'CAMELS'], bulls: ['BULL', 'BULLS'], bears: ['BEAR', 'BEARS'], sloths: ['GROUND SLOTH', 'GROUND SLOTHS'],

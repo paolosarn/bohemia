@@ -2452,6 +2452,11 @@ GATES = [
      'held and filling on the beat, the whisper, the veteran\'s line once); until he has fought one they walk his road eight times as often '
      '(18 in 100 road parties, was 0.6), from his third fight; the page keeps what he met and NEW GAME forgets it; the unhold\'s throw plays '
      'its own picture (records/BOHEMIA_BESTIARY_FIVE_THE_HEALER_IS_MET_11_30_26.md).', True),
+    ('THE OLD ORDER HOLDS', ['node', 'gates/the_old_order_holds_gate.js'],
+     'BESTIARY 5 11/30, rule 499(i)(c), BESTIARY 4\'s handoff (0 of 15 Battle Brothers types of the Ancient Dead in the fight): five '
+     'machines on the Ancient Dead\'s rows (the patrol, the riot line, the lance, the heavy suit, the command unit), one machine test, '
+     'immune to morale, no pistol, never on the road in act one, the command unit heading every band with the priest\'s Horror '
+     '(records/BOHEMIA_BESTIARY_FIVE_THE_OLD_ORDER_11_30_26.md).', True),
     ('GET IT BACK', ['node', 'gates/get_it_back_gate.js'],
      'JOBS 2 11/30, Paolo\'s note 6 (rules 494, 500): Battle Brothers\' Return Item built (follow the tracks, the thieves, back), its two '
      'turns at its shares (a worse crowd 15, a stranger\'s offer 15: sell and the job is lost with the town), a worse crowd one time in ten on '

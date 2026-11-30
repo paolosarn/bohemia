@@ -11,8 +11,8 @@
  },
  "count": {
   "families": 14,
-  "types": 185,
-  "types_in_the_fight": 75,
+  "types": 190,
+  "types_in_the_fight": 80,
   "beasts": 17,
   "bosses": 5,
   "champions": 21
@@ -317,12 +317,19 @@
     "flesh_golem",
     "greater_flesh_golem",
     "necrosavant",
+    "oo_command",
+    "oo_heavy",
+    "oo_lance",
+    "oo_patrol",
+    "oo_riot",
     "phylactery",
     "the_conqueror",
     "the_grand_diviner",
     "the_lorekeeper"
    ],
-   "in_the_fight": [],
+   "in_the_fight": [
+    "old_order"
+   ],
    "draft": true
   },
   {
@@ -3389,6 +3396,111 @@
    "champion": true,
    "boss": false,
    "page": "bb_all/1480_Officer.txt"
+  },
+  {
+   "type": "oo_command",
+   "bb_name": "Command Unit",
+   "bb_faction": "ancient_dead",
+   "family": "old_orders_machines",
+   "rows": [
+    "oo_command"
+   ],
+   "name": "COMMAND",
+   "act_weights": [
+    1,
+    1,
+    1
+   ],
+   "fielded": [
+    "old_order"
+   ],
+   "champion": false,
+   "boss": false,
+   "page": "bb_all/0104_Ancient Priest.txt"
+  },
+  {
+   "type": "oo_heavy",
+   "bb_name": "Heavy Suit",
+   "bb_faction": "ancient_dead",
+   "family": "old_orders_machines",
+   "rows": [
+    "oo_heavy"
+   ],
+   "name": "HEAVY SUIT",
+   "act_weights": [
+    1,
+    1,
+    1
+   ],
+   "fielded": [
+    "old_order"
+   ],
+   "champion": false,
+   "boss": false,
+   "page": "bb_all/0089_Ancient Honor Guard.txt"
+  },
+  {
+   "type": "oo_lance",
+   "bb_name": "Stun Lance",
+   "bb_faction": "ancient_dead",
+   "family": "old_orders_machines",
+   "rows": [
+    "oo_lance"
+   ],
+   "name": "LANCE",
+   "act_weights": [
+    1,
+    1,
+    1
+   ],
+   "fielded": [
+    "old_order"
+   ],
+   "champion": false,
+   "boss": false,
+   "page": "bb_all/0099_Ancient Legionary with Polearm.txt"
+  },
+  {
+   "type": "oo_patrol",
+   "bb_name": "Patrol Unit",
+   "bb_faction": "ancient_dead",
+   "family": "old_orders_machines",
+   "rows": [
+    "oo_patrol"
+   ],
+   "name": "PATROL",
+   "act_weights": [
+    1,
+    1,
+    1
+   ],
+   "fielded": [
+    "old_order"
+   ],
+   "champion": false,
+   "boss": false,
+   "page": "bb_all/0082_Ancient Auxiliary.txt"
+  },
+  {
+   "type": "oo_riot",
+   "bb_name": "Riot Line",
+   "bb_faction": "ancient_dead",
+   "family": "old_orders_machines",
+   "rows": [
+    "oo_riot"
+   ],
+   "name": "RIOT LINE",
+   "act_weights": [
+    1,
+    1,
+    1
+   ],
+   "fielded": [
+    "old_order"
+   ],
+   "champion": false,
+   "boss": false,
+   "page": "bb_all/0096_Ancient Legionary.txt"
   },
   {
    "type": "orc_berserker",

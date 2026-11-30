@@ -1722,6 +1722,13 @@ const FIGHT = (function () {
   /* THE ROBOTS FIGHT (ROBOT [the robots fight], ask 277, Paolo 11/2: 'you made a robot and you didn't even implement it, where did
      that robot go'): THE MECHANIC's machines are his rebuilt robots, DIRECTION's master-rig robot; their own row (ours.robot) is laid
      over the wiki's row of the kind they stand in for, so the robot's numbers live in one data row a modder can edit */
+  /* A MACHINE IS A MACHINE (BESTIARY 5 11/30, the Old Order's machines, rule 495(b): one test, one place): the mechanic's robots
+     (ours.bestiary.mechanic.machines, which he raises and which drop with him; isMachine stays his) and every bohemia_enemies.json row
+     that says machine:true (it never wavers, never carries a pistol, steps in steel, the live wire burns it, drawn as a machine) */
+  function machineKind(id) {
+    if (!DB.machineKinds) { DB.machineKinds = new Set(R('ours.bestiary').mechanic.machines); ((DB.newEnemies && DB.newEnemies.rows) || []).forEach(function (o) { if (o.machine) DB.machineKinds.add(o.id); }); }
+    return DB.machineKinds.has(id);
+  }
   function robotRow(id, r) {
     const B = DB.ours.robot && DB.ours.robot.value, o = r && B && B.rows && B.rows[id];
     if (!o) return r;
@@ -1776,7 +1783,7 @@ const FIGHT = (function () {
      puts it back when a man is. Dry, it goes on its sling and his own weapon comes back out of the bag. It drops like his weapon. ==== */
   function strapOf(id, r, w, side, i) {
     const N = DB.newEnemies && DB.newEnemies.numbers && DB.newEnemies.numbers.strapped; if (!N || !N.value || !w) return null;
-    if (R('ours.beast_looks')[id] || R('ours.bestiary').mechanic.machines.indexOf(id) >= 0 || (r.traits || []).indexOf('Incorporeal') >= 0) return null;
+    if (R('ours.beast_looks')[id] || machineKind(id) || (r.traits || []).indexOf('Incorporeal') >= 0) return null;
     if ((isGun(w) && !droneOf(w)) || (side && isGun(side))) return null;   /* a gun in his hands already (a pistol, a shotgun, a rifle; a drone is not one: its operator carries his pistol too) */
     const P = NEW('strapped');
     let row = null;
@@ -1837,7 +1844,7 @@ const FIGHT = (function () {
     const strap = strapOf(id, r, w, side, i);   /* __EVERYBODY_IS_STRAPPED__ */
     const lp = R('ours.bestiary').look_pools[id], pl = R('ours.people_looks').band, pool = (lp && pl[lp]) || pl[id] || pl['default'], beast = R('ours.beast_looks')[id] || null;
     return strapOn(makeUnit({ look: beast ? pool[i % pool.length] : freeLook(pool, i, w, !!strap), beast: beast, id: 'e' + i, side: 'them', name: R('ours.bestiary').names[id] || r.name.replace(/^(Lower )?Brigand /, '').replace(/Direwolf/, 'Dire Wolf').replace(/^Geist$/, 'Ghost').toUpperCase(),
-      racial: (DB.racial && DB.racial.by_enemy[id]) || [], traits: (r.traits || []).slice(), ghost: (r.traits || []).indexOf('Incorporeal') >= 0, kind: id, machine: R('ours.bestiary').mechanic.machines.indexOf(id) >= 0, job: w.class, perks: (R('ours.decoy').enemy_archetypes.indexOf(kind) >= 0 ? ['decoy'] : []).concat(perksByName(r.perks, S.days)),
+      racial: (DB.racial && DB.racial.by_enemy[id]) || [], traits: (r.traits || []).slice(), ghost: (r.traits || []).indexOf('Incorporeal') >= 0, kind: id, machine: machineKind(id), job: w.class, perks: (R('ours.decoy').enemy_archetypes.indexOf(kind) >= 0 ? ['decoy'] : []).concat(perksByName(r.perks, S.days)),
       hp: stat(r.hp), fatigue: stat(r.fatigue), resolve: r.resolve === null ? null : stat(r.resolve), initiative: stat(r.initiative),
       mskill: dayStat(r.melee_skill), rskill: dayStat(r.ranged_skill), mdef: dayStat(r.melee_defense), rdef: dayStat(r.ranged_defense),
       apTurn: stat(r.ap) || R('ap.per_turn'), weapon: w, shield: sh, bodyRow: null, headRow: null, gearNames: gear, immune: r.immune || [],   /* gearNames: his armour's weight (rule 377) */

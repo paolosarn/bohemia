@@ -1,6 +1,15 @@
 # BESTIARY (one file per lane, written only by BESTIARY; newest block on top)
 
-BESTIARY 5 (session_01GKDyuvtSGU3pW41HJEF4tD; VAMILY rule 499(h)(i), note 10; rules 495, 461(c)): 11/30 LATEST -- BUILD 11/30h THE LION WAITS (on 11/30g THE HEALER IS MET), BUILT, NOT YET SEEN.
+BESTIARY 5 (session_01GKDyuvtSGU3pW41HJEF4tD; VAMILY rule 499(h)(i)(c), note 10; rules 495, 461(c)): 11/30 LATEST -- BUILD 11/30k THE OLD ORDER (on 11/30h THE LION WAITS and 11/30g THE HEALER IS MET), BUILT, NOT YET SEEN.
+- 11/30k (c) THE OLD ORDER'S MACHINES (records/BOHEMIA_BESTIARY_FIVE_THE_OLD_ORDER_11_30_26.md; VOTE bestiary5-the-old-order-11-30): five rows on
+  the Ancient Dead's (oo_patrol, oo_riot, oo_lance, oo_heavy, oo_command; machine:true), faction old_order (mix, head the command unit,
+  count_scale 0.5, road 0/0.15/0.35, holds the pumps and the plants, champions named, meet-card words); ONE MACHINE TEST machineKind in the
+  fight (the mechanic's list and machine:true rows; isMachine stays his); the command unit carries horrific_scream (racial_skills.json).
+  Looks: faction uniforms no pool holds under the chip wash (STAND-IN, CHARACTER's). Fielded 75 -> 80. Five killers 100/88/38 (House 100/100/38).
+  Gate THE OLD ORDER HOLDS 5/0 (new); THE BESTIARY FLOOR 13/0 --no-browser (6 min; its men child alone is 6 min).
+  NEXT: the family's other ten Battle Brothers types (necrosavant, fault finder, flesh golems, phylactery, conqueror: real-world first);
+  then the House's knight, man-at-arms, standard bearer; the nomads' leader and executioner; the casino's officer and mortar.
+  MAIN'S RED, NOT MINE: THE PATCH LAYERS R2 447 > 422 (COMBAT SEVEN 11/30i: THE_DOG_ON_HIS_BELT +22, THE_GOOD_TILE +4, THE_WAY_OUT +4).
 - 11/30h: the audit's first gap closed: the mountain lion (our Battle Brothers serpent: waits unseen, springs, holds) joins road.until_met at x4:
   2.0 -> 7.8 in 100 road parties until he has fought one (gate H2's lion leg). The Hexe and the Alp NOT pushed: their tricks' kinds (the
   flock's preacher, the takers' darter) are in no 'first' phase mix, so their crews early would bring neither (record section 5b).

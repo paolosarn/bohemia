@@ -103,6 +103,7 @@
   },
   "by_enemy": {
     "kids_horn": ["horrific_scream"],
+    "oo_command": ["horrific_scream"],
     "geist": [
       "horrific_scream",
       "incorporeal",
