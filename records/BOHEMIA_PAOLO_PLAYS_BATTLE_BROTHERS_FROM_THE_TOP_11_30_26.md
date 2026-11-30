@@ -74,3 +74,23 @@ ring, counterclockwise; Round Swing = all eight around you). OUR Lone Wolf start
 row names no starting weapon. FOR THE BATCH: COMBAT checks the swing is a real button in the fight and hits three; ARMORY
 gives THE LONE WOLF the big two-handed blade at the start; the good tile (a roof, a doorway, a corner) shows as good before
 you step on it, so the play he describes (get to the tile, then swing) can be read on a phone.
+
+## NOTE 5 (11/30): THE DOG ON HIS BELT
+HIS WORDS: 'And I forgot to mention that I also got a dog that can be my accessory that I can release at any time. I usually
+release him when all the enemies are surrounding me from all angles. And then I kill 1 or 2. And then basically the way
+Battle Brothers works is that if there's an enemy on the tower next to me and they're attacking me, they will auto aggro to
+hit me, not my dog. So that means, because if my dog died, it's dead, right? So, yeah.'
+('the tower next to me' is the garble of 'the tile next to me'.)
+CHECKED (bb_all/1033_Hounds, 2174_Wardog): a hound rides in the ACCESSORY slot at no fatigue cost and gives the UNLEASH
+skill: release it on any free tile next to you; it acts right away; 50 hit points, fast (initiative 130); if it dies it is
+gone for good and the men's morale does not drop. The wiki's own tips: unleash to hold some of the charging enemies for a
+round or two, or to run down men who flee (move 3, unleash, it catches them up to 9 tiles out); do not unleash it for a free
+kill that makes the enemy confident. Bought at markets in towns with barracks and a watchtower, or at a kennel. The library
+does not write a rule that men next to you ignore the dog; that is how it plays for him (men already swinging at the strong
+man keep swinging at him), so OURS SHOULD PLAY THE SAME WAY.
+WHAT IT MEANS: the lone man has ONE helper he chooses when to use: the dog is a card he holds until he is surrounded, then
+plays it, and it can die for good. Holding it is the fun.
+OURS: the 'dog man' background exists (the houndmaster, engine/bohemia_roster.js) and an enemy wardog borrows the dire wolf
+look in the fight; THERE IS NO DOG HE CARRIES AND LETS GO. FOR THE BATCH: ARMORY makes a dog an item on the belt with a let-go
+button in the fight (one free tile next to you, acts at once, dies for good); COMBAT makes men already on you keep hitting
+you; BESTIARY dresses our dog (lab-made beasts law: a real breed, our own way); a dog for sale at a town with barracks.
