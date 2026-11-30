@@ -1,0 +1,41 @@
+# PAOLO PLAYS BATTLE BROTHERS FROM THE TOP (11/30, VAMILY rule 499; a running record, newest notes at the bottom)
+
+Paolo is playing Battle Brothers from a new game and telling the coordinator what he enjoys, so the studio learns the feel
+of the game and not only its parts. His frame: 'We have a lot of the building blocks correct, but not really a lot of the
+game correct.' Every note he gives lands here, word for word, with what it means for Bohemia and what we already have.
+The notes go out to the lanes in one batch (the brief, section 4: 'his playtest notes recorded and sent out in one batch').
+
+## NOTE 1 (11/30): THE START, LONE WOLF, ON THE EASIEST DIFFICULTY
+HIS WORDS (voice to text, kept as said): 'I'm playing Battle Brothers from the top, and we're gonna go through this shit
+together so I really get a feel of the awesome gameplay. We have a lot of the building blocks correct, but not really a lot
+of the game correct... on Lone Wolf, which is how I like to play... in the beginning of the game, I spawn in with a god. I
+actually use a mod to adjust and beef up some of the stats of my character, helping out with his stamina, his confidence,
+whatever that one is, and his speed in battle... all my contracts and jobs, they're spawning in like 1v7 against these
+thugs. And the only way I can survive the battles... I actually have to like move backwards, like move left on the left
+side of the map, and try to find a tile that has a defensive stat bonus, so like the tile's higher. In Battle Brothers,
+it's like a little hill, just one tile hill. In our game, it's probably a one-story house that I can be on top of, and I
+just have a defensive buff. In the beginning of the game, there's no ranged opponents, at least while I'm taking on these
+early thug contracts.' And: 'I am on the easiest difficulty because I feel like right now Battle Brothers is a lot harder
+than our game. We will be adjusting that in whatever shape, way, or form we have to... I'm literally just going around
+seeing if the contracts would kill me or not, doing them, and then going to settlements and trying to recruit killers,
+certified killers only.'
+
+WHAT IT MEANS (Battle Brothers' names in brackets):
+1. HOW HE LIKES TO START: one strong man alone [the Lone Wolf origin: one avatar, a small roster cap, he must not die].
+   OURS: THE LONE WOLF is already one of our 15 origins (records/target/bb/origins.json 'wolf', roster cap 12, Hard).
+2. THE THREE STATS HE BOOSTS: stamina [Fatigue], confidence [Resolve], speed in battle [Initiative]. OURS: all three exist
+   in the fight's numbers (fatigue, resolve, initiative); check that each READS on his man's card in plain words and that
+   he can feel each one in a fight.
+3. THE EARLY FIGHT IS ONE AGAINST SEVEN THUGS, and he wins it by retreating to the map's edge onto ONE high tile [a one-tile
+   hill: a defence bonus for being higher]. OURS: high ground is a roof (the third votes, 9/27, rule 'high ground is a
+   roof'): a one-story house he can stand on. Check: does the early board always offer one, can he see it, does it give a
+   bonus he can feel, does a lone man beat seven thugs from it the way he does in Battle Brothers.
+4. NO RANGED ENEMIES in the early thug jobs [brigand thugs and raiders carry melee early]. OURS: check what the first jobs'
+   enemies carry (rule 489 made every armed human carry a pistol: that changes the early high-ground play; weigh it).
+5. DIFFICULTY: Battle Brothers on its easiest is still harder than ours. Ours gets harder 'in whatever shape, way, or form'
+   (rules 380, 491, 493 already move this way).
+6. THE LOOP HE ENJOYS: look at a job and judge whether it would kill him, take it, win it, then go to towns and hire
+   'certified killers only' [recruit by background and stats, the hiring screen]. OURS: the job's stars and blood (the
+   danger reader) and the hiring screen; check both make that loop feel the same.
+
+STATUS: recorded; the comparison and the batch to the lanes come after more notes (he is still playing).
