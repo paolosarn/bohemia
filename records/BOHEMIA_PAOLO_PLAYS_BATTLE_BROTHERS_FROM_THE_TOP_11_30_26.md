@@ -183,3 +183,22 @@ LANES: COMBAT checks the enemy goes for the weak new man, that standing in front
 walking past the strong man costs a free hit) and that heavy armour eats stamina; CHARACTER shows each man's stars plainly on his
 card and at hiring the way Battle Brothers does, in Battle Brothers' words first with his beside them (stamina = fatigue,
 confidence = resolve, speed = initiative).
+
+## NOTE 12 (11/30): RENOWN GOES UP, YOU HEAR ABOUT IT, AND YOUR COMPANY CAN GROW
+HIS WORDS: 'Like in Battle Brothers, I'm getting notifications when my renown is going up and stuff, and I can have more people
+in my party and stuff. So you gotta keep that in mind, bro. Do whatever big brain research you need to do.'
+CHECKED (bb_all/1679_Renown; CORE_WIKITEXT Retinue 'Unlocking Follower Slots'; bb_all/1688_Retinue Slot; bb_all/0053_Ambitions,
+1707 to 1709 Roster of 12/16/20; a web search of the Battle Brothers forums):
+- Renown has 15 named ranks (Unknown 0, Recognized 250, Reliable 500, Competent 750, Professional 1050, Reputable 1400, Famed
+  1800, Great 2250, Glorious 2750, Fabled 3350, Legendary 4000, Invincible 8000, Immortal 14000; below zero Unreliable,
+  Incompetent, Treacherous). Win a fight +5, destroy a place +10, finish a contract +25, finish an ambition +100; retreat -15,
+  fail a contract -75, betray one -200; -3 a day. Higher renown = more, harder, better-paid contracts.
+- RETINUE SLOTS open with renown: 250, 750, 1400, 2250, 3350 (one more follower each), and an event tells you each time.
+- Ambitions ('have a roster of 12 / 16 / 20 men', 'have 2750 renown') give +100 renown each and push you to grow.
+- In plain Battle Brothers renown does NOT raise how many men you can hire (the Lone Wolf is capped at 12 for good); forum posts
+  say the LEGENDS MOD grows the party by two at renown milestones (about 500, 750, 1050): unverified, and a mod.
+OURS: renown is FOLLOWERS (records/target/bb/renown.json, engine/bohemia_renown.js): the same ranks in our words (NOBODY, SEEN
+AROUND, GOOD FOR IT, GETS IT DONE, PROFESSIONALS...), the follower slots at 250/750/1400/2250/3350. MISSING: THE MOMENT. Nothing
+tells him when his rank goes up or a slot opens. FOR THE LANES: STAFF 4 makes the moment, inside the 9/20 law (nothing pops up,
+text comes from a mouth with a portrait): the rank-up and the new slot arrive on the phone feed as a post and from his best man's
+mouth with a face, the new rank's name said out loud. If his party-size growth is the Legends mod's, that waits on his word.
