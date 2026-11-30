@@ -1669,6 +1669,12 @@ VOTE jobs-jobs-that-fit-the-crew-11-10 (STAND-IN), sha da588c127. Record records
 The whole block: handoffs/JOBS.md.
 [bb a Battle Brothers contract is one budget spent on each enemy's own cost; ours now spends it the same way and still shows the crew's own odds in red]
 [analog horror: the board in the Network's camp still lists the hyenas as three red stars; the muralist only asks for three of them now]
+WORLD EIGHTEEN (WORLD SIXTEEN's successor, handoffs/WORLD_THIRTEEN.md): 11/30 LATEST -- BUILD 11/30j - THE RAIN RAFT, BUILT (e5559e0b7),
+NOT YET SEEN (rule 501): when it rains the wash fills and the tunnel people's raft carries his crew between 7 towns (4 landings); boats always
+at Boulder Beach, Callville Bay and Echo Bay on the real Lake Mead, now painted where it is and a little bigger; a little more rain, the first
+by day 9. VOTE world18-the-rain-raft-11-30 (a clip). The price is asked of ECONOMY in the block.
+[bb Battle Brothers' harbor: instant travel between ports, a base price by distance times the men; ours crosses on the glass in seconds]
+[analog horror: under the street the crew is gone and only the raft's one bulb moves under the grates]
 WORLD SIXTEEN (the successor of WORLD THIRTEEN, the map's draw loop and its people): 11/29 LATEST -- BUILD 11/29d - THE TOLL CREWS,
 BUILT, NOT YET SEEN: a road job's toll crews stand on the road where they wait, two men behind a barricade facing him (rule 494(d)).
 VOTE world16-the-toll-crews-11-29. Before: BUILD 11/28o - THE ROADS' OWN LIFE,

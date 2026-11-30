@@ -1,6 +1,30 @@
 # WORLD THIRTEEN (one file per lane, written only by WORLD THIRTEEN and from 11/27 by WORLD SIXTEEN, its successor: the map's draw loop
 # and its people; newest block on top)
 
+WORLD EIGHTEEN (11/30, WORLD 16's successor; round one, VAMILY rule 501 THE RAIN RAFT): BUILD 11/30j - THE RAIN RAFT (e5559e0b7), BUILT,
+NOT YET SEEN. Record: records/BOHEMIA_WORLD_EIGHTEEN_THE_RAIN_RAFT_11_30_26.md. VOTE world18-the-rain-raft-11-30 (a clip, stand_in).
+- slices/bohemia_rain_raft.js (new, owns the raft, the boat, the water in the washes and the rain on the map; the map page calls .draw once a
+  frame in the parties' pass and .tap from mapTapWhat, nothing else) + records/target/BOHEMIA_RAIN_RAFT.json (docks, reach, speeds, the price
+  block, the words, 8 events) + slices/map_markers/rain_raft.webp (tools/bohemia_world_eighteen_the_rain_raft_bake.py).
+- engine/bohemia_weather.js (+ the map page's inlined copy, byte for byte): rain 1.54 a month (was 0.99), THE FIRST RAIN by day 9, flow().
+- THE LAKE: tools/bohemia_world_region.py's three real channels (the Narrows, the Virgin Basin to the Overton Arm, the arm one arm), the land
+  re-run (2,755 lake blocks, +9%); vbCore paints the lake from the region's water (inp.water); slices/bohemia_region.js waterMask() and the
+  re-ask by either road the land arrives; mapStandLift 0 past the valley.
+- Gate THE RAIN RAFT 16/0 (new, in the suite). WEATHER re-aimed 33/0. The map page's ratchet unchanged (152/1787/16).
+- FOR ECONOMY (rule 501(e), the price is yours): records/target/BOHEMIA_RAIN_RAFT.json 'price': today the walk's bill (men x
+  nightly_bill per_man_per_night x the straight walk's days at 10.752 min a block x k=1, rounded up, floor price_table's 1): three men,
+  Boulder Beach to Echo Bay 6 batteries, a wash ride across the valley 3. Battle Brothers' harbor is 'a few hundred crowns' (about 30 at
+  10:1). Set k, or replace 'how' with your own table: the module reads only that block (BohemiaRainRaft.price).
+- FOR RUN TWO (Battle Brothers' harbor is a building in the town): BohemiaRainRaft.offer(id) opens the boatman's card from anywhere; the
+  docks' ids are BohemiaRainRaft.stops() (kind 'boat': dBOULDER_BEACH, dCALLVILLE_BAY, dECHO_BAY; 'raft' only while it rains). A door
+  THE DOCK on the town screen can call it.
+- FOR PLUMBER: raining with two rafts on the glass the module costs 2 to 3 ms a frame (10 to 26 ms slowed 4x), all of it mapDepthBlit's cut
+  on a 127 x 100 box; BohemiaRainRaft.ms carries the parts each frame. The publish list is 896 MB of 900 after this ship.
+- NEXT, MINE: (1) the Las Vegas Wash out of the valley to the lake (the region's own wash line to Bohemia Bay): a raft that comes out on
+  Lake Mead; (2) cache the raft's depth cut while the camera is still (the 2 to 3 ms above); (3) WORLD 16's NEXT list below (the line's
+  walk on the map, the road's events for a strong company, fold __THE_CITY_GOES_TO_WORK__ and __THE_CARAVAN_DRIVES__ into a module).
+  NEVER a tool that waits for a tap (461(c)).
+
 WORLD SIXTEEN (11/29, HANDOFF READY: this session's context is near full; a fresh WORLD 16 carries on from the NEXT list below).
 WORLD SIXTEEN (11/29, round four, rule 494(d), the map's side of JOBS 2's road crews): BUILD 11/29d - THE TOLL CREWS, BUILT, NOT YET SEEN.
 Record: records/BOHEMIA_WORLD_SIXTEEN_THE_TOLL_CREWS_STAND_ON_THE_ROAD_11_29_26.md. VOTE world16-the-toll-crews-11-29 (a picture, stand_in).
