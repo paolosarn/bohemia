@@ -16,12 +16,13 @@ setTimeout(() => { console.log('DEADLINE'); process.exit(3); }, 200000);
   const p = d.page, errs = []; p.on('pageerror', e => errs.push(String(e.message).slice(0, 160)));
   for (let i = 0; i < 120; i++) { if (await p.evaluate(() => typeof FIGHT !== 'undefined' && !!FIGHT.S && !!UI.board && !!UI.t0).catch(() => false)) break; await sleep(300); }
   for (let i = 0; i < 80; i++) { if (await p.evaluate(() => { const u = FIGHT.current(); return !!u && crewControlled(u) && !UI.anim.length; })) break; await sleep(250); }
+  for (let i = 0; i < 40; i++) { if (await p.evaluate(() => UI.turnKey === turnKeyOf(FIGHT.current()))) break; await sleep(150); }   /* COMBAT SEVEN 11/30: the page has opened his turn (it clears an armed sweep when it does) */
   const setup = await p.evaluate(() => { const S = FIGHT.S, u = FIGHT.current(), them = S.units.filter(v => v.side === 'them' && FIGHT.onField(v));
     const free = (x, y) => x >= 0 && y >= 0 && x < S.w && y < S.h && FIGHT._t.passable(x, y) && !S.units.some(o => FIGHT.onField(o) && o.x === x && o.y === y);
     /* three around him (east, south-east, north-east) and one behind the east man (the line) */
     const want = [[1, 0], [1, 1], [1, -1], [2, 0]]; const placed = [];
     want.forEach((d, i) => { const t = them[i]; if (!t) return; const x = u.x + d[0], y = u.y + d[1]; if (free(x, y) || (t.x === x && t.y === y)) { t.x = x; t.y = y; placed.push([t.name, x, y]); } });
-    UI.zoom = UI.near; try { centerOn && centerOn(u); } catch (e) {}
+    UI.zoom = UI.near * .72; const aim = aimAt(u.x, u.y); UI.cx = aim[0]; UI.cy = aim[1]; clampCam(); UI.pinched = true; hud();   /* COMBAT SEVEN 11/30: the camera on his man, held (centerOn never existed) */
     return { me: [u.name, u.x, u.y, u.weapon && u.weapon.id, u.weapon && u.weapon.skills.map(s => s.name)], placed, sweeps: FIGHT.sweepSkills(u.weapon).map(s => s.name) }; });
   console.log('SETUP', JSON.stringify(setup));
   await sleep(800); await p.screenshot({ path: path.join(OUT, '1_his_turn.png') });

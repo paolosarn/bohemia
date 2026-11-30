@@ -91,7 +91,10 @@ NEXT: a held finger on a taped tile says why in words ('Only two of them can get
 ## (a) COMBAT SIX's big blade: now held by a gate leg
 
 P3 of the gate runs COMBAT SIX's probe (tools/bohemia_combat_six_the_big_blade_probe_11_30_26.js): SWING lights three tiles of the ring
-and strikes the men on them, SPLIT two in a line. Its VOTE stills are still the old ones (records/combat6_11_30, not published).
+and strikes the men on them, SPLIT two in a line. Its stills re-taken framed on his man (the probe's centerOn never existed; aimAt +
+clampCam + a held camera now; it also waits for the page to open his turn, which clears an armed sweep, or SWING read as a plain HIT):
+records/target/combat7/6_big_blade_swing_on_him.webp (SWING 52% -77 on the man tapped, 52% -32 on the second) and 6_big_blade_split_on_him,
+section 4 of the same VOTE card's page.
 
 ## PROOF
 THE DOG, THE WAY OUT AND THE GOOD TILE 11/0 (G1 to G8 headless, P1 to P3 on the page); planted 5/3 as meant. THE DECOY 6/0; A BEAST

@@ -17,7 +17,8 @@ THE NEXT COMBAT CHAT'S JOBS, IN THIS ORDER:
     clip and a real dog); the houndmaster's dog unleashed Confident (bb_all/1031).
 (2) The dog's walk toward its pick (dogWants picks the runner/shooter/lone man when in reach; its walk still closes on the nearest: huntField).
 (3) A held finger on a taped tile says why ('Only two of them can get at you here'); cover for a shooter.
-(4) COMBAT SIX's big blade VOTE stills re-taken with the camera on him (aimAt + clampCam + UI.pinched, as the dog probe does) into records/target/.
+(4) DONE 11/30 (second commit): COMBAT SIX's big blade stills re-taken framed on him (the probe also waits for the page to open his turn, which
+    clears an armed sweep) into records/target/combat7/6_*, section 4 of the same VOTE card's page; the gate's P3 holds the two moves.
 THEN the older list in COMBAT SIX's blocks below (the held art lower, MOTION, JOBS, the phone, PLUMBER 8's long tasks).
 [bb Battle Brothers' hound: Unleash, acts at once, no morale on its death; Dev Blog 105's retreat through zones of control]
 [analog horror: the good tile is the crew's gaffer tape on the ground; the leash clip hangs open on the LET GO square]
