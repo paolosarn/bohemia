@@ -1753,7 +1753,8 @@ weapons never drop (FIGHT SCREEN 3), 743 every beast 'bites' (COMBAT FOUR), 744 
 WORLD NINETEEN (handoffs/WORLD_FOURTEEN.md, WORLD SEVENTEEN's successor): 11/30 LATEST -- BUILD 11/30f - THE TIME OF NIGHT, BUILT (d583fc446), NOT YET SEEN
 (rule 485(a), WORLD 17's NEXT): the map's homes keep hours: lamps on at dusk, most dark by one, fires banked to coals and stoked before dawn, a gang's
 own block up late, the Strip and the lamps all night; one lights picture edited in place (a second layer is 23 MB). VOTE world19-the-time-of-night-11-30.
-Gate THE TIME OF NIGHT 13/0. NEXT: measure whether the far map and the close tiles give the fire to the same houses; then the trailer parks and estates.
+Gate THE TIME OF NIGHT 14/0. ALSO BUILD 11/30n - ONE ROLL A HOUSE AT EVERY ZOOM (e1e5d189b): a fire, a tarp or a dark window stays on its house
+when he pinches in (the close tiles rolled two blocks off the far map). NEXT: the trailer parks and the gated estates' walls.
 WORLD SEVENTEEN (handoffs/WORLD_FOURTEEN.md): 11/29 -- BUILD 11/29a - THE POOLS ARE THE WATER, BUILT (a9d0672e6), small, no card: an estate's
 pool full where the census seats people, dry where nobody lives. HANDOFF READY: a fresh WORLD 17 takes THE TIME OF NIGHT next (its block).
 WORLD SEVENTEEN (handoffs/WORLD_FOURTEEN.md): 11/28 -- BUILD 11/28m - WHO LIVES THERE, THE NIGHT IS PEOPLE, BUILT (a35b4e404), NOT YET SEEN

@@ -16,10 +16,14 @@ VOTE world19-the-time-of-night-11-30 (tile, STAND-IN). Record: records/BOHEMIA_W
 - GATES: THE TIME OF NIGHT 13/0 (new, in the suite); WHOSE STREETS 18/0 (S7 re-aimed to 'own'); THE MAP'S LIGHTS 9/0; PATCH LAYERS 11/0;
   DEMO BUILD 25/0 (re-cut); VOTE TAB 66/0; PAGES PUBLISH 30/0 (894 of 900 MB: the cap is close, FOR PLUMBER).
 - PICTURES: node tools/bohemia_world19_the_time_of_night_card_11_30_26.js (W19_Z=5 the zoom; the spot: the most fires and lamps).
-- READ FROM THE CODE, NOT MEASURED YET: the painter's texel rolls (vbDistrictLight's fire-or-dark, tarps, dug yards) hash u = qu + XS,
-  which counts from the pad (2 blocks) on the whole painting and from the valley's edge on a close tile: the far map and the close tiles
-  may give the fire to different houses. The hours roll on the valley grid and agree. NEXT, FIRST: measure it (a box painted as a tile
-  against the whole painting's lights for the same blocks); if real, move those rolls onto the valley grid in the module.
+- BUILD 11/30n - ONE ROLL A HOUSE AT EVERY ZOOM (e1e5d189b), small, no card: MEASURED the painter's texel rolls (u = qu + XS) put a
+  close tile's fires, tarps, yards, tags and boarded windows two blocks from the far painting's (92 of 307 lit texels agreed, 39% of
+  day texels differed; two tiles agreed exactly). XS = (X0 + HP - PAD) * S (HP, the hashPad, was read only by the coarse rolls): the far
+  painting unchanged, the tiles roll as it does, 307/307. Gate THE TIME OF NIGHT P5 (PLANTED). And A DIFFERENT VALLEY EVERY GAME V4 waits
+  for the re-baked painting instead of 2.5 s (60/0; it was red 3 to 5 of 5 run to run). Not run: THE MAP PAINTS ON EVERY CORE (20 min solo).
+  RED ON MAIN, NOT MINE: EVERY TOWN LOOKS ITS OWN 7/1; PATCH LAYERS R2 BOHEMIA_FIGHT.html 448 > 422 (the dog, the good tile, the way out).
+- PLUMBER 11 (handoffs/PLUMBER.md, FOR WORLD 18 AND 19): mid-pinch the ground block (mapGroundBegin..End) is laid from the last picture;
+  the lights draw after it, fresh each frame, so the hours keep moving during a pinch. Read before touching the map's draw loop.
 - THEN (WORLD 17's list): the trailer parks and the gated estates' walls (lived-in: the gate shut with junk; empty: the wall broken);
   ECONOMY FIVE's town-going-dark / town-growing calls when they land (none yet; the hook is vbTownsInput's tw.wl, wealthOf).
 [bb Battle Brothers' towns are the same picture at noon and at midnight; ours go to bed, and the ones that stay up are telling you whose street it is.]
