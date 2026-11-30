@@ -838,3 +838,6 @@ Status: SHIPPED (on main and live), RUNNING (a lane is on it now), QUEUED (on a 
 | 811 | right now across all towns it's just quests chasing thugs that stole something and returning it | 499 note 6 (checked: Return Item, 70/15/15 twists) | JOBS (in the batch) | RECORDED 11/30, BATCH PENDING |
 | 812 | I spawned a rare great sword, cheated a bit; BB's early game is the hardest part; ours can be hard but not impossible where I keep re-rolling saves | 500 (+ 499 note 7) | TUNING, JOBS, COMBAT, ECONOMY (in the batch) | RULED 11/30, BATCH PENDING |
 | 813 | the great sword hits 3 enemies around me, or 2 tiles in a line, the one in front and the one behind it | 499 note 8 (checked: Swing 3, Split 2; both in our weapon shapes) | COMBAT (in the batch) | ANSWERED 11/30, BATCH PENDING |
+| 814 | when it rains, a creepy makeshift raft runs the washes and sewers between settlements: fast travel | 501(b) | WORLD (fresh chat), ECONOMY | RULED 11/30, OPENING |
+| 815 | a little more rain than real Vegas, just a little | 501(c), amends the 7/28 weather law | WORLD | RULED 11/30, OPENING |
+| 816 | like Battle Brothers' 3 or 4 coast towns, a few always-open boats on Lake Mead, maybe a little bigger lake | 501(a) | WORLD | RULED 11/30, OPENING |

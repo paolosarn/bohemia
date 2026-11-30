@@ -38,3 +38,6 @@ THE RULING:
    through the TILE REQUEST BOARD like everything else.
 
 Routed: BOHEMIA_BACKLOG.md WORLD ER(c). Reality map §4 pending list updated.
+
+
+AMENDED 11/30 (Paolo, VAMILY rule 501): a LITTLE more rain than real Vegas ("just a little bit though"), still rare, still an event, and now it opens the wash raft between settlements: records/BOHEMIA_PAOLO_THE_RAIN_RAFT_11_30_26.md
