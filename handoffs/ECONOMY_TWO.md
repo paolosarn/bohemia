@@ -5,7 +5,28 @@
 # ECONOMY FOUR (11/27, from ECONOMY THREE's HANDOFF READY) carries it on: same job, same table; its blocks are named ECONOMY FOUR.
 # ECONOMY FIVE (11/28, from ECONOMY FOUR's HANDOFF READY) carries it on: same job, same table; its blocks are named ECONOMY FIVE.
 
-ECONOMY FIVE (session_01GKDyuuWojvFFqX8bcz4jmy): 11/28 LATEST -- the routine's three jobs: two BUILT, NOT YET SEEN, one DATA, NOT WIRED.
+ECONOMY FIVE (session_01GKDyuuWojvFFqX8bcz4jmy): 11/30 LATEST -- BUILD 11/30a - ONE MAN IS CHEAP, AND THE ROAD BACK, BUILT, NOT YET SEEN
+(the coordinator's round from his Battle Brothers playthrough: VAMILY rule 499 note 2, rule 500). Record
+records/BOHEMIA_ECONOMY_FIVE_ONE_MAN_IS_CHEAP_AND_THE_ROAD_BACK_11_30_26.md; VOTE card economy5-one-man-is-cheap-11-30.
+- (a) ONE MAN IS CHEAP: every night cost was per man except the gangs' ground (a block a block for one man or twelve: the Lone Wolf on
+  the demo, 'Caravans took 34 batteries for the ground we crossed today', his food 2). engine/bohemia_towns.js rentOn bills by heads now
+  (heads(men, full); the city page's PASTED COPY changed line for line: edit both, the gate's C5 holds them equal), the tier's share x
+  men / nightly_bill.json rent_heads.full (12), never under one block; the map sets the heads at rentBillable. A night: one man 36 -> 5,
+  three 40 -> 15, twelve 67. Gate ONE MAN IS CHEAP (data 5/0; demo upright 3/0). A lone man's night 3 quiet, 5 after a long walk; the
+  cheapest killing job feeds him 10 and 6 nights (Battle Brothers' lone wolf looser: TUNING's).
+- (b) THE ROAD BACK (rule 500's owed gate): gates/the_road_back_gate.js, the live fight on AUTO, seeded: A NEW CREW and THE LONE WOLF on
+  the bare purse lose their first fight, wake in town by the game's rules, hire the post's cheapest, get their men back, take a one-skull
+  job: 48 of 48 win a paid job without a reload (1 to 5 tries, 6 map days at most); the Lone Wolf who hires bottoms out at 11. 4/0.
+- THE ONE TABLE whole, 737 numbers in 20 files: JOBS 2's burn and envoy jobs seeded; ARMORY 3's guard dog (hounds.json) placed, band
+  gear_piece, its usd and crowns named as sources. The table goes red after nearly every lane's ship that adds a job: seed first, always.
+- RED NOT MINE: FACTION TOWNS crashes on '#daycardIn .dcgo' (the old day card, on clean main too).
+- NEXT: (a) from 11/28 still: hold HOME BASE 6's live builds to home_worth.json when 497 is wired; the table's job_at_the_top sum to the
+  size raise; (b) a lone man's slack is TUNING's to set; (c) the road back reads AUTO's losses only (COMBAT owns the way out of a fight).
+- NEVER a tool that waits for a tap (461(c)); gates in the foreground with a timeout.
+[bb Battle Brothers' upkeep is all per man and it has no tolls; ours bills even the gangs' ground by heads.]
+[analog horror: a toll booth of a shopping cart and a lawn chair, a man counting heads, not wheels.]
+
+ECONOMY FIVE (session_01GKDyuuWojvFFqX8bcz4jmy): 11/28 -- the routine's three jobs: two BUILT, NOT YET SEEN, one DATA, NOT WIRED.
 1. BUILD 11/28r - THE PAY FOLLOWS THE MEN (rule 491(b) 'paid to match', 493(a); job 4 of ECONOMY FOUR's list). Record
    records/BOHEMIA_ECONOMY_FIVE_THE_PAY_FOLLOWS_THE_MEN_11_28_26.md; VOTE card economy5-the-pay-follows-the-men-11-28. FINDING: Battle
    Brothers never grows a contract's pay with the roster (bb_all/0827 L116-139: type, random, skulls, renown, economy, negotiation); ours
