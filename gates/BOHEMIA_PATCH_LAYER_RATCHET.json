@@ -20,7 +20,7 @@
   },
   "slices/BOHEMIA_CITY_WORLD.html": {
    "blocks": 152,
-   "hookLines": 1787,
+   "hookLines": 1786,
    "overrides": 16
   },
   "slices/BOHEMIA_SETTLEMENT_SCREEN.html": {
@@ -34,7 +34,7 @@
   "pastedCopies": 98,
   "loadedTwice": 0
  },
- "lowered": "2026-11-28",
+ "lowered": "2026-11-30",
  "names": {
   "pages": {
    "slices/BOHEMIA_FIGHT.html": {
@@ -1316,7 +1316,7 @@
      "THE_VALLEY_DRAWS_ITS_LAMPS_KIT": 2,
      "THE_VALLEY_DRAWS_ITS_LAMPS_SUB": 2,
      "THE_VALLEY_HAS_ANIMALS": 1,
-     "THE_VALLEY_HAS_AN_EDGE": 3,
+     "THE_VALLEY_HAS_AN_EDGE": 2,
      "THE_VALLEY_HAS_ITS_ZONES": 2,
      "THE_VALLEY_IS_A_PLACE": 10,
      "THE_VALLEY_KEEPS_BREATHING": 3,

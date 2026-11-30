@@ -9606,6 +9606,14 @@ GATES = [
      "takes the big clones off; the tournament five days in eighteen); then the Mob's real town screen on his phone: THE PIT last in the "
      "order and nowhere else, drawn by day and night, the bookie under his face with tonight's card (every foe in his own body, the count, "
      "the purse, the house rules), nobody walking into the pool; then the demo driven by a finger: the pick (the best three picked, every accessory crossed out), FIGHT takes only them in without their accessories against every foe on the card on a small board; in the pit no retreat and nobody spared, the crowd answering the fight's own sounds (cheer, gasp, boo, the long cheer), nothing off the dead, home paid the purse with the bookie saying so; the crowd made of real recordings", True),
+    ('THE PINCH MOVES THE PICTURE', ['node', 'gates/the_pinch_moves_the_picture_gate.js'],
+     "PLUMBER 11 gate, 11/30, ask row 803, rule 480(c) ('the map with its pan and pinch... no slideshow, no hitch'), rule 495(a): the "
+     "census's pinch out from the street to the far stop on the demo upright at 4x: while two fingers hold the map the ground is the last "
+     "picture laid at the new size (70 in 100 draws at least, 87 measured), painted again at most once per 1.3x of zoom; every lift "
+     "settles on the exact paint within 500 ms; a quiet lift alone brings it; the picture stays the glass's size; every frame that shrinks "
+     "it off an edge lays the land and the whole painting under it (a glass painted #ff00fe keeps none at its corners); under the fingers "
+     "the median frame at most 0.75 of the old way's in the same boot. Plants: the old way, a lift that owes nothing, nothing under the "
+     "picture, each red. records/BOHEMIA_PLUMBER_ELEVEN_THE_PINCH_MOVES_THE_PICTURE_11_30_26.md. about 7 min, solo", True),
     ('SMOOTH IS A BUDGET', ['node', 'gates/smooth_is_a_budget_gate.js'],
      "PLUMBER 4 gate, 11/5, rule 400(a)(e) and 384(f), ask lines 436, 440, 454 (his brother: 'zooming in and out seems to glitch out a "
      "little, and when you start a battle it glitches out a little too; some of the fight scenes seem to glitch out in the middle'): the "

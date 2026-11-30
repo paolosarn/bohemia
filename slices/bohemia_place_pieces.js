@@ -56,8 +56,11 @@
         PP.last[c.id] = { x: x, y: y, w: w, h: h, at: [c.x, c.y], frame: fi, cut: cut, box: box, sc: sc };
       });
       /* a cut still owed (the zoom moving, or a crowd new on the glass): one more frame once the zoom has held, so a map left
-         still never keeps a scaled or uncut place */
-      if (PP.again && !PP.timer) PP.timer = setTimeout(function () { PP.timer = 0; try { if (typeof render === 'function' && typeof MODE !== 'undefined' && MODE === 'city') render(); } catch (_e) {} }, PP.waiting ? 16 : PP.HOLD + 20);
+         still never keeps a scaled or uncut place. THE MAP'S OWN NEXT FRAME, never a draw of its own (PLUMBER 11, 11/30, ask row 803,
+         rule 495(a)): this timer called render() straight, outside the map's frames, so it was never folded into a frame's one draw
+         (__ONE_RENDER_A_FRAME__) and every one painted the whole ground again: 21 of the 62 whole paints in one pinch out on a phone
+         upright at 4x (tools/bohemia_the_pinch_probe.js), each 200 ms on this box. vbDrawSoon is the map's one draw on the next frame. */
+      if (PP.again && !PP.timer) PP.timer = setTimeout(function () { PP.timer = 0; try { vbDrawSoon(); } catch (_e) {} }, PP.waiting ? 16 : PP.HOLD + 20);
     } catch (e) { PP.err = String(e && e.message || e); }
   };
 

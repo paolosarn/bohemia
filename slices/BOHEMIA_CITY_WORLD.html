@@ -51048,7 +51048,8 @@ var MAP_DREW = null;
    only movers redrawn), built on the map that is RUN's, and the row stays PLUMBER's. */
 var MAP_GROUND_FRESH_MS = 4000;   /* [DIAL] the oldest a sliding picture may be */
 var MAP_GROUND = { cv:null, x:null, key:'', ox:0, oy:0, M:0, t:0, cb:null, lamps:null, builds:0, reuses:0, on:true,
-  zoomSlide:true, zoomMs:400, zoomK:2.2, zoomKOut:1.45, zoomRunMax:2, zoomRun:0, tw:0 };   /* __THE_ZOOM_SLIDES_THE_LAST_PICTURE__: [DIAL] how old (ms), how far in and out (times) and for how many frames in a row a picture may be grown */
+  zoomSlide:true, zoomMs:400, zoomK:2.2, zoomKOut:1.45, zoomRunMax:2, zoomRun:0, tw:0,   /* __THE_ZOOM_SLIDES_THE_LAST_PICTURE__: [DIAL] how old (ms), how far in and out (times) and for how many frames in a row a picture may be grown */
+  gesture:true, gestureReuses:0, shows:'', fromGesture:false };   /* THE PINCH MOVES THE PICTURE (mapGroundBegin): a pinch lays the last picture (zoomK and zoomKOut bound it too) */
 window.MAP_GROUND = MAP_GROUND;
 function mapGroundMoving(G){
   if(G && G.u<1) return true;
@@ -51073,6 +51074,48 @@ function mapGroundBlit(dx,dy){
   } else g.drawImage(MG.cv, 0,0,MG.cv.width,MG.cv.height, dx-MG.M, dy-MG.M, CVW+2*MG.M, CVH+2*MG.M);
   g.imageSmoothingEnabled=sm;
 }
+/* THE LAND UNDER THE GROUND (one place for the two that lay it): the valley floor at this camera, the old fill only until the land is
+   baked (the far land covers the glass after); M is the margin of the picture being painted. The exact paint begins with it, and a
+   pinch lays it under its picture where that has shrunk off the glass (mapGroundUnder). */
+function mapGroundLand(ox,oy,night,M){
+  if(!(typeof VB!=='undefined'&&VB.tile&&VB.seed===om.seed)){ g.fillStyle=night?'#241f1a':'#7a7572'; g.fillRect(-M,-M,CVW+2*M,CVH+2*M); }
+  try{ vbDraw(ox,oy,night); }catch(_e){ VB.err=String(_e&&_e.message||_e); }   /* the valley has an edge: the land goes on past the map */
+}
+/* what a pinch shows where its picture has shrunk off the glass: the land and the whole painting at this camera (the painting the sharp
+   tiles are made from, coarser), never a bare edge; it is there for the frames until the next picture is painted or the fingers lift.
+   Laid only in the strip the picture leaves bare (clipped; the picture's own box less a pixel, so the two meet with no seam): the
+   strip is a quarter of the glass at a pinch of 0.85, and the land and the painting were two whole glasses of pixels a frame */
+function mapGroundUnder(ox,oy,night,X0,Y0,W,H){
+  g.save(); g.beginPath(); g.rect(-1,-1,CVW+2,CVH+2); g.rect(X0+1,Y0+1,Math.max(0,W-2),Math.max(0,H-2)); g.clip('evenodd');
+  try{
+    mapGroundLand(ox,oy,night,0);
+    if(VB_ONE_MAP && vbCityReady()) vbCitySoftDraw(ox,oy,vbCityAlpha());
+  }catch(_e){} finally { g.restore(); }
+  MAP_GROUND.unders=(MAP_GROUND.unders|0)+1;
+}
+/* THE LAST PICTURE LAID AT A NEW SIZE AND PLACE (one place for the two that do it: a zoom the map eases itself, and a pinch,
+   THE PINCH MOVES THE PICTURE; both in mapGroundBegin): the picture painted at (MG.ox, MG.oy) with a block MG.tw wide, laid where the
+   camera (ox, oy) at k times the size puts the same ground; what a tap is tested against (CB_DREW) and the lamps move with it. Where
+   it would leave an edge of the glass bare: a pinch (under: the night flag) lays the land and the whole painting under it first; the
+   map's own ease gets null, and nothing drawn. */
+function mapGroundLay(ox,oy,k,under){
+  var MG=MAP_GROUND, X0=ox+(-MG.M-MG.ox)*k, Y0=oy+(-MG.M-MG.oy)*k, Wk=(CVW+2*MG.M)*k, Hk=(CVH+2*MG.M)*k;
+  var bare=!(X0<=0 && Y0<=0 && X0+Wk>=CVW && Y0+Hk>=CVH);
+  if(bare && under===undefined) return null;
+  if(bare) mapGroundUnder(ox,oy,under,X0,Y0,Wk,Hk);
+  var sm0=g.imageSmoothingEnabled; g.imageSmoothingEnabled=false;
+  g.drawImage(MG.cv, 0,0,MG.cv.width,MG.cv.height, X0,Y0,Wk,Hk);
+  g.imageSmoothingEnabled=sm0;
+  var mp=function(x,y){ return [ox+(x-MG.ox)*k, oy+(y-MG.oy)*k]; };
+  MG.cb.forEach(function(v,kk){ var r=Object.assign({},v), a=mp(v.sx,v.sy); r.sx=a[0]; r.sy=a[1];
+    if(r.dx!==undefined){ var b2=mp(v.dx,v.dy); r.dx=b2[0]; r.dy=b2[1]; } if(r.w!==undefined) r.w*=k; if(r.h!==undefined) r.h*=k; CB_DREW.set(kk,r); });
+  window.__LAMPQ = MG.lamps ? MG.lamps.map(function(q){ var a=mp(q.sx,q.sy); return {sx:a[0], sy:a[1]}; }) : null;
+  return { reused:true, M:MG.M, zoom:k, under:bare };
+}
+/* THE PINCH MOVES THE PICTURE: the fingers hold the map (the input's own gesture, ZGEST: two fingers down until fewer than two) */
+function mapGroundGesture(){ return typeof ZGEST!=='undefined' && !!ZGEST.down; }
+/* the fingers lift: a glass showing a pinch's picture gets its exact paint on the next frame (with no fingers down, a draw is exact) */
+function mapGroundGestureEnd(){ if(MAP_GROUND.fromGesture){ MAP_GROUND.settles=(MAP_GROUND.settles|0)+1; vbDrawSoon(); } }
 /* ==== __THE_STREETS_JOIN__ (RUN [the districts connect on the map], 10/18) ====
    PAOLO 10/18, on the map's card: "the districts are looking like shit, the streets looking like shit,
    doesn't look like shit's connected that smart like it should."
@@ -51170,27 +51213,47 @@ function mapGroundBegin(ox,oy,night,G){
      frame; this serves the map's own eases: the camera coming back in from a fight, a zoom the map animates itself.) */
   /* ONLY IN THIS MAP'S OWN ANIMATION FRAMES: a draw asked from outside (a tap, a checker, the shell's zoom down photographing the
      map at its zooms, MOTION 2's compositor dive) is always the exact paint */
+  var __inFrame = !!(window.ONE_RENDER && ONE_RENDER.inFrame && ONE_RENDER.inFrame());
+  /* THE PINCH MOVES THE PICTURE (PLUMBER 11, 11/30/26, ask row 803, rule 480(c) 'the map with its pan and pinch', rule 495(a)).
+     MEASURED (tools/bohemia_the_pinch_probe.js: the demo upright, the CPU slowed 4x, the census's pinch out from the street to the far
+     stop): 124 map draws, ALL 124 painted the whole ground (83 for the new size, 41 'still' at the clamp), 200 ms each on this box, the
+     page at 11 frames a second. The slide below never served it: a zoom OUT shrinks a picture painted with no margin, so it never covers
+     the glass; at the far stop the size stops changing and every move is a 'still' map painted whole; and every painter's tile that
+     landed during the pinch blanked the picture (the one draw for what lands) so the next move painted it all again.
+     THE ROOT: a pinch moves the CAMERA, not the ground. While two fingers hold the map (ZGEST.down, the input's own gesture) the ground
+     is the picture already painted, laid at the camera's new size and place (the way a phone's map grows and shrinks its tiles under
+     the fingers); the people, the parties, the plates and everything that moves are still drawn fresh on it. The picture is painted
+     again only when it runs out: grown past zoomK, shrunk past zoomKOut, or older than MAP_GROUND_FRESH_MS. It is painted at the
+     glass's own size, no margin: where a pinch out shrinks it off an edge, the land and the whole painting (the coarser picture the
+     sharp tiles are made from) are laid under it (mapGroundUnder), the way a phone's map shows its coarser tiles until the sharp ones
+     come. TRIED FIRST AND THROWN AWAY: a margin round a pinch's picture for it to shrink into (2.8 times the glass's pixels): the
+     painter's sharp tiles stop one block past the glass (vbTilesDraw), so the margin was bare desert where the city stands, and the
+     bigger picture made the worst frame worse (667 against 400 ms on this box).
+     WHAT LANDS DURING A PINCH SHOWS WHEN THE FINGERS LIFT: a landing blanks MG.key (the picture is no longer current); the pinch reads
+     MG.shows (what the picture shows), so it keeps the picture under the fingers, and the lift (mapGroundGestureEnd) asks for one draw:
+     with no fingers down that draw is the exact paint, every time. MAP_GROUND.zoomSlide = false paints every move (the old way). */
+  var __gest = MG.zoomSlide && MG.gesture && mapGroundGesture() && __inFrame;
+  if(__gest && MG.cv && MG.x && MG.cv.width>0 && MG.shows && MG.tw>0 && now-MG.t<MAP_GROUND_FRESH_MS
+     && MG.shows.split('|').slice(2).join('|')===key.split('|').slice(2).join('|')){
+    var kg=TW/MG.tw;
+    var rg = (kg < MG.zoomK && kg > 1/MG.zoomKOut) ? mapGroundLay(ox,oy,kg,!!night) : null;
+    if(rg){ MG.lastTW=TW; MG.gestureReuses=(MG.gestureReuses|0)+1; MG.fromGesture=true; return rg; }
+  }
   var __zk = MG.cv && MG.zoomSlide && MG.key && MG.tw > 0 && MG.lastTW!==undefined && MG.lastTW!==TW && now-MG.t < MG.zoomMs
-             && !!(window.ONE_RENDER && ONE_RENDER.inFrame && ONE_RENDER.inFrame())
+             && __inFrame
              && (MG.zoomRun|0) < MG.zoomRunMax && MG.key.split('|').slice(2).join('|')===key.split('|').slice(2).join('|');
   if(__zk){
-    var k=TW/MG.tw, X0=ox+(-MG.M-MG.ox)*k, Y0=oy+(-MG.M-MG.oy)*k, Wk=(CVW+2*MG.M)*k, Hk=(CVH+2*MG.M)*k;
-    if(k < MG.zoomK && k > 1/MG.zoomKOut && X0<=0 && Y0<=0 && X0+Wk>=CVW && Y0+Hk>=CVH){
+    var k=TW/MG.tw;
+    var rz = (k < MG.zoomK && k > 1/MG.zoomKOut) ? mapGroundLay(ox,oy,k) : null;
+    if(rz){
       MG.zoomRun=(MG.zoomRun|0)+1;
       MG.twAt=now; MG.lastTW=TW;
-      var sm0=g.imageSmoothingEnabled; g.imageSmoothingEnabled=false;
-      g.drawImage(MG.cv, 0,0,MG.cv.width,MG.cv.height, X0,Y0,Wk,Hk);
-      g.imageSmoothingEnabled=sm0;
-      var mp=function(x,y){ return [ox+(x-MG.ox)*k, oy+(y-MG.oy)*k]; };
-      MG.cb.forEach(function(v,kk){ var r=Object.assign({},v), a=mp(v.sx,v.sy); r.sx=a[0]; r.sy=a[1];
-        if(r.dx!==undefined){ var b2=mp(v.dx,v.dy); r.dx=b2[0]; r.dy=b2[1]; } if(r.w!==undefined) r.w*=k; if(r.h!==undefined) r.h*=k; CB_DREW.set(kk,r); });
-      window.__LAMPQ = MG.lamps ? MG.lamps.map(function(q){ var a=mp(q.sx,q.sy); return {sx:a[0], sy:a[1]}; }) : null;
       MG.zoomReuses=(MG.zoomReuses|0)+1;
-      return { reused:true, M:MG.M, zoom:k };
+      return rz;
     }
   }
-  /* why it is painted fresh, counted, so the next person can see what the cache is losing to */
-  var why = !MG.cv ? 'first' : MG.key!==key ? 'key' : !mapGroundMoving(G) ? 'still'
+  /* why it is painted fresh, counted, so the next person can see what the cache is losing to ('gesture': a pinch's picture ran out) */
+  var why = !MG.cv ? 'first' : __gest ? 'gesture' : MG.key!==key ? 'key' : !mapGroundMoving(G) ? 'still'
           : now-MG.t>=MAP_GROUND_FRESH_MS ? 'age' : 'margin';
   MG.why=MG.why||{}; MG.why[why]=(MG.why[why]||0)+1;
   var M=Math.min(220, Math.max(64, Math.ceil(TW*4)));   /* capped: at the near stop TW*4 would make the picture 14 million px */
@@ -51203,6 +51266,7 @@ function mapGroundBegin(ox,oy,night,G){
   if(MG.lastTW!==undefined && MG.lastTW!==TW) MG.twAt=now;
   MG.lastTW=TW;
   if(!mapGroundMoving(G) || (MG.twAt && now-MG.twAt<400)){ M=0; MG.lean=(MG.lean|0)+1; }
+  if(__gest){ M=0; MG.lastTW=TW; }   /* THE PINCH MOVES THE PICTURE: a pinch's picture is laid at new sizes, never slid; the glass's own size */
   var W=Math.round((CVW+2*M)*CV_DPR), H=Math.round((CVH+2*M)*CV_DPR);
   if(!MG.cv) MG.cv=document.createElement('canvas');
   if(MG.cv.width!==W || MG.cv.height!==H || !MG.x){ MG.cv.width=W; MG.cv.height=H; MG.x=MG.cv.getContext('2d'); }
@@ -51220,7 +51284,8 @@ function mapGroundEnd(st){
   var MG=MAP_GROUND;
   g=st.g0;
   MG.key=st.key; MG.ox=st.ox; MG.oy=st.oy; MG.M=st.M; MG.t=st.t; MG.tw=st.tw; MG.zoomRun=0; MG.builds++;
-  if(!st.done){ MG.key=''; MG.broken=(MG.broken||0)+1; }   /* a paint that threw half way is shown once, the way it always was, and never slid */
+  MG.shows=st.key; MG.fromGesture=false;   /* THE PINCH MOVES THE PICTURE: what this picture shows (MG.key is blanked when it stops being current) */
+  if(!st.done){ MG.key=''; MG.shows=''; MG.broken=(MG.broken||0)+1; }   /* a paint that threw half way is shown once, the way it always was, and never slid */
   MG.cb=new Map(); CB_DREW.forEach(function(v,k){ MG.cb.set(k,v); });
   MG.lamps=window.__LAMPQ ? window.__LAMPQ.slice() : null;
   mapGroundBlit(0,0);
@@ -53124,14 +53189,22 @@ function vbCityAlpha(){
   if (TW <= VB_CITY_HOLD) return VB_CITY_GRAIN;
   return Math.max(0, VB_CITY_GRAIN * (VB_CITY_NONE - TW) / (VB_CITY_NONE - VB_CITY_HOLD));
 }
-function vbCityDraw(ox, oy, night){
-  if ((!VB_ONE_MAP && TW >= VB_CITY_NONE) || !vbCityReady()) return;
-  var a = vbCityAlpha(), S = VB_CS, sm = g.imageSmoothingEnabled;
+/* the whole painting at this camera, soft (one picture): under the sharp tiles, and under a pinch's picture where it has shrunk off the
+   glass (mapGroundLay, PLUMBER 11 11/30: the map's own coarser picture shows where the sharp one has not been painted yet, the way a
+   phone's map shows its coarser tiles) */
+function vbCitySoftDraw(ox, oy, a){
+  var S = VB_CS, sm = g.imageSmoothingEnabled;
   g.save(); g.imageSmoothingEnabled = (TW / S) * ((typeof CV_DPR === 'number' && CV_DPR) || 1) < 1; g.globalAlpha = a;   /* under a device pixel a texel: averaged down */
   g.transform(TW / 2 / S, TH / 2 / S, -TW / 2 / S, TH / 2 / S, ox, oy - VB_CPAD * TH);
+  g.drawImage(VBC.day, 0, 0);   /* unlit: the city's night pass lights it like everything else (rule 70a) */
+  g.restore(); g.imageSmoothingEnabled = sm;
+}
+function vbCityDraw(ox, oy, night){
+  if ((!VB_ONE_MAP && TW >= VB_CITY_NONE) || !vbCityReady()) return;
+  var a = vbCityAlpha();
   var hid = a >= 0.999 && vbTilesCover(ox, oy);   /* __THE_MAP_SHARPENS_TO_ITS_OWN_PIXELS__: under a glass the sharp tiles cover whole, the soft painting is never seen */
-  if (!hid) g.drawImage(VBC.day, 0, 0);   /* unlit: the city's night pass lights it like everything else (rule 70a) */
-  g.restore(); g.imageSmoothingEnabled = sm; VBC.draws++; VBC.alpha = a; VBC.hid = hid ? (VBC.hid | 0) + 1 : (VBC.hid | 0);
+  if (!hid) vbCitySoftDraw(ox, oy, a);
+  VBC.draws++; VBC.alpha = a; VBC.hid = hid ? (VBC.hid | 0) + 1 : (VBC.hid | 0);
   try { vbTilesDraw(ox, oy, false); } catch (_e) { VBT.err = String(_e && _e.message || _e); }   /* __ONE_MAP_AT_EVERY_ZOOM__ */
   try { if (window.BohemiaMapHouses) BohemiaMapHouses.draw(ox, oy); } catch (_e) {}   /* __THE_HOUSES_STAND_UP_CLOSE__: the models on their lots */
 }
@@ -53663,8 +53736,7 @@ function renderCity(){
      view showed a city floating in an ocean -- "still in blue around the city"
      (Paolo 8/16). Beyond the mapped 96x96 there is more desert, because the map is
      a window onto the Mojave and not an island. */
-  else { if(!(typeof VB!=='undefined'&&VB.tile&&VB.seed===om.seed)){ g.fillStyle=night?'#241f1a':'#7a7572'; g.fillRect(__mg?-__mg.M:0,__mg?-__mg.M:0,CVW+(__mg?2*__mg.M:0),CVH+(__mg?2*__mg.M:0)); }   /* the old fill, only until the land is baked: the far land covers the glass after */
-    try{ vbDraw(ox,oy,night); }catch(_e){ VB.err=String(_e&&_e.message||_e); }   /* __THE_VALLEY_HAS_AN_EDGE__: the land goes on past the map */ }
+  else mapGroundLand(ox,oy,night,__mg?__mg.M:0);
   // view radius auto-scales with zoom: enough slots to fill the screen at the
   // current tile size, so zooming out reveals the whole valley, in caps the work.
   const __M=__mg?__mg.M:0;   /* __THE_MAP_GROUND_IS_PAINTED_ONCE__: the cache is the screen plus a margin */
@@ -70562,7 +70634,7 @@ document.getElementById('bikebtn').addEventListener('click',()=>{
        is the gesture; fewer than two and whatever comes next is a new one. A timer
        here would have to guess how long a thumb takes, and would be wrong on a slow
        hand in exactly the way that reads as a dead control. */
-    if(pts.size<2){ SEAM_GUARD=false; if(typeof ZGEST!=='undefined') ZGEST.down=false; }
+    if(pts.size<2){ SEAM_GUARD=false; if(typeof ZGEST!=='undefined' && ZGEST.down){ ZGEST.down=false; mapGroundGestureEnd(); } }   /* THE PINCH MOVES THE PICTURE (mapGroundGestureEnd): the lift owes the exact paint */
   }
   cv.addEventListener('pointerup',up);
   cv.addEventListener('pointercancel',up);
