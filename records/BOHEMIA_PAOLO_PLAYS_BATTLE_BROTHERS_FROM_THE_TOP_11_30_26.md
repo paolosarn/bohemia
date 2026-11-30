@@ -136,3 +136,10 @@ the longsword and the greatsword.
 OURS: both shapes are already in our data (records/target/bb/weapon_shapes.json: Split = line of 2, Swing = arc of 3; on our
 square grid the arc walks our ring of eight). FOR THE BATCH (with note 4): COMBAT checks both are real buttons on the big
 two-handed blade and that the tiles they will hit light up BEFORE he taps, so he can pick: three around him, or two in a row.
+
+## NOTE 9 (11/30): BATTLE BROTHERS FIRST, THEN WE ADD (his answer to the plain-start question)
+HIS WORDS: 'i like what we got but we need to always think about how battle brothers did it and then we add to it. so if
+thats what they did its as simple as adding a quest that i exlpained to you'
+RULED: A. The start stays plain like Battle Brothers' (small jobs, mostly get-it-back, bigger kinds open as his name grows).
+THE METHOD, his words: first how Battle Brothers did it, then we add to it. A note that names a Battle Brothers thing is built
+as Battle Brothers has it first. The get-it-back job is already built (JOBS 2, BUILD 11/30b GET IT BACK).

@@ -841,3 +841,4 @@ Status: SHIPPED (on main and live), RUNNING (a lane is on it now), QUEUED (on a 
 | 814 | when it rains, a creepy makeshift raft runs the washes and sewers between settlements: fast travel | 501(b) | WORLD (fresh chat), ECONOMY | RULED 11/30, OPENING |
 | 815 | a little more rain than real Vegas, just a little | 501(c), amends the 7/28 weather law | WORLD | RULED 11/30, OPENING |
 | 816 | like Battle Brothers' 3 or 4 coast towns, a few always-open boats on Lake Mead, maybe a little bigger lake | 501(a) | WORLD | RULED 11/30, OPENING |
+| 817 | i like what we got, but always think how Battle Brothers did it and then add to it; if that's what they did, it's as simple as adding the quest I explained | 499(h): A, the start stays plain; BB first, then ours | ALL LANES (in every prompt) | RULED 11/30; get-it-back built (JOBS 2, 11/30b) |
