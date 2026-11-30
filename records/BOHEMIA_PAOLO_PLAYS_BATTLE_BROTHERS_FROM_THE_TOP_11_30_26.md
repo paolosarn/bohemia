@@ -143,3 +143,20 @@ thats what they did its as simple as adding a quest that i exlpained to you'
 RULED: A. The start stays plain like Battle Brothers' (small jobs, mostly get-it-back, bigger kinds open as his name grows).
 THE METHOD, his words: first how Battle Brothers did it, then we add to it. A note that names a Battle Brothers thing is built
 as Battle Brothers has it first. The get-it-back job is already built (JOBS 2, BUILD 11/30b GET IT BACK).
+
+## NOTE 10 (11/30): THE UNHOLD THAT HEALS, AND WE HAVE NOTHING HE HAS MET LIKE IT
+HIS WORDS: 'For example, Battle Brothers has unholds, that regenerate a lot of health every turn, enough to notice,
+especially for a one-man lone wolf playstyle until I find God Bros. We don't even have any enemies like that, bro. That's
+what I'm saying.' ('God Bros' is the garble of 'good bros': good men to hire.)
+CHECKED (bb_all/2071_Unhold, 1661_Regeneration): the Unhold has 500 hit points and Regeneration: 'heal for 15% of their max
+Hitpoints at the start of each turn'; plus Fling Back (throws the man next to it behind it) and Sweep (hits 3). For a lone man
+it is a wall: you cannot out-hit 75 a turn alone, so you need good men or a big hit. Battle Brothers sends you to them with
+beast-hunt contracts (Hunting Unholds, Roaming Beasts) and they roam the map.
+OURS, THE HONEST STATE: ON PAPER we have two unhold-type beasts with the regeneration WIRED in the fight (records/target/bb/
+bohemia_enemies.json: the Short-Faced Bear and the Shasta Ground Sloth, brain 'unhold', 15% a turn; slices/BOHEMIA_FIGHT.html
+'THE UNHOLD HEALS', BEASTS 2 11/3). BUT HE HAS NEVER MET ONE: they do not come to him in play, no job sends him to them, and
+nothing loud on screen says 'it heals'. On paper is not in the game (rule 494: he meets them).
+FOR THE LANES: BESTIARY (a fresh chat) makes the bear and the sloth roam where he goes and shows the heal big (a green number,
+the beast's bar refilling) and audits EVERY Battle Brothers beast's special the same way (in the data, wired in the fight,
+seen on screen, MET in play), Battle Brothers first, then ours (rule 499(h)); JOBS adds Battle Brothers' beast-hunt contracts
+(Hunting Unholds and Roaming Beasts first) that send him to them.
