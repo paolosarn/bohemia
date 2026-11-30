@@ -1,5 +1,23 @@
 # CHARACTER (05) -- the lane's own handoff block (newest first)
 
+CHARACTER FIVE (character-five-01gkdyus, the routine 'CHARACTER 5: the stats he raises' 11/30 20:57, VAMILY rule 499): 11/30 (bc) LATEST -- *** HANDOFF READY: this chat is past its working memory; the job below is MEASURED, NOT BUILT. A fresh CHARACTER opens on it. ***
+THE JOB (records/BOHEMIA_PAOLO_PLAYS_BATTLE_BROTHERS_FROM_THE_TOP_11_30_26.md note 1, item 2): he raises STAMINA [Fatigue], CONFIDENCE
+[Resolve] and SPEED [Initiative] on his Lone Wolf; check the man's card shows those three in plain words a phone reads, and a level up lets
+him pick which to raise with Battle Brothers-style rolls.
+MEASURED (main 17df93454+): THE PICK EXISTS. engine/bohemia_roster.js levelUp() (line ~226) rolls all eight stats on his star column
+(D.xp.stat_gains_by_stars, the wiki's Talents page), waits in m.rolls, and raise() takes exactly per_level.attributes_raised of them; the
+ROSTER screen (slices/BOHEMIA_ROSTER_SCREEN.html ~957-970) shows each roll on the card, 'Pick N more', RAISE THEM. Past 11 the veteran +1.
+WHAT IS MISSING: HIS WORDS. engine/bohemia_roster.js line 20 STAT_NAME says FATIGUE, RESOLVE, INITIATIVE (Battle Brothers' own names);
+he says stamina, confidence, speed. The card's one-liners already say it plainly (STAT_SAYS ~1021: 'How long he swings and runs before
+he is spent', 'How long he holds when it goes bad', 'Who moves first'). The fix lives in ONE place (STAT_NAME, which the roster, the
+level-up and the hire card read through C.STAT_NAME / BohemiaStats): STAMINA, NERVE or CONFIDENCE (his word), SPEED; then grep the gates
+for the old names (a gate that reads 'FATIGUE' re-aims to the new word, never loosened) and check every screen that prints them at a
+phone's width (the fight's card, the hire card, the level-up row). Then a VOTE card: his man's card before and after, and a level-up
+with the three highlighted. Also check he FEELS each in a fight (item 2's second half: COMBAT's).
+STILL QUEUED (block (bb)): the three town grass coats (town_23, town_28, woman_1) with NO RAINBOW ON A PERSON's debt; the ponchos; the
+keepers' skull when the cell has headroom.
+NEVER send_later or anything that waits on a tap (461(c)); gates in the foreground with a timeout.
+
 CHARACTER FIVE (character-five-01gkdyus, the routine 'CHARACTER 5: the queued looks' 11/29 09:08): 11/29 (bb) LATEST -- *** HANDOFF READY: this chat's working memory is near its end. A fresh CHARACTER opens on NEXT (1). ***
 MY MEASUREMENT CORRECTED (record records/BOHEMIA_CHARACTER_FIVE_THE_WEAKEST_LOOK_ON_THE_MAP_MEASURED_11_28_26.md, section CORRECTED 11/29):
 the grass coats on remnants_6, remnants_7 and colorful_4 are their gangs' own green (COLOUR IS TERRITORY, the outfit's gang_hue); the
