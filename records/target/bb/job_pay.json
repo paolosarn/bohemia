@@ -589,16 +589,49 @@
       "fights": 3,
       "why": "killing work: 6 h x 2.75 + 3 fights x 26 x 3"
     },
+    "jb-hunt-bear": {
+      "pay": 80,
+      "before": 80,
+      "violent": true,
+      "kind": "hunt-kind",
+      "skulls": 2,
+      "hours": 3,
+      "fights": 1,
+      "heads": 1,
+      "why": "killing work: 3 h x 2.75 + 1 heads / 1 a fight x 26 x 2, the floor 80"
+    },
     "jb-hunt-coyotes": {
-      "pay": 40,
+      "pay": 65,
       "before": 40,
       "violent": true,
       "kind": "hunt-kind",
       "skulls": 1,
+      "hours": 4.5,
+      "fights": 2,
+      "heads": 3,
+      "why": "killing work: 4.5 h x 2.75 + 3 heads / 1.5 a fight x 26 x 1"
+    },
+    "jb-hunt-sloth": {
+      "pay": 80,
+      "before": 80,
+      "violent": true,
+      "kind": "hunt-kind",
+      "skulls": 2,
       "hours": 3,
       "fights": 1,
-      "heads": 3,
-      "why": "killing work: 3 h x 2.75 + 3 heads / 3 a fight x 26 x 1, the floor 40"
+      "heads": 1,
+      "why": "killing work: 3 h x 2.75 + 1 heads / 1 a fight x 26 x 2, the floor 80"
+    },
+    "jb-hunt-two-bears": {
+      "pay": 169,
+      "before": 120,
+      "violent": true,
+      "kind": "hunt-kind",
+      "skulls": 3,
+      "hours": 4.5,
+      "fights": 2,
+      "heads": 2,
+      "why": "killing work: 4.5 h x 2.75 + 2 heads / 1 a fight x 26 x 3"
     },
     "jb-line-church": {
       "pay": 33,
@@ -1072,15 +1105,15 @@
       "why": "no killing: 10.5 h x 2.06 + 0.2 fights (the chance) x 26 x 1"
     },
     "qd-aa15": {
-      "pay": 60,
+      "pay": 61,
       "before": 60,
       "violent": true,
       "kind": "hunt-kind",
       "skulls": 2,
       "hours": 3,
-      "fights": 0.67,
+      "fights": 1,
       "heads": 2,
-      "why": "killing work: 3 h x 2.75 + 2 heads / 3 a fight x 26 x 2, the floor 60"
+      "why": "killing work: 3 h x 2.75 + 2 heads / 2 a fight x 26 x 2"
     },
     "qd-ae09": {
       "pay": 38,

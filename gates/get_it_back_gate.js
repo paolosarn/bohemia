@@ -16,6 +16,9 @@
          paid
      G4  THE STRANGER'S OFFER on the demo: a day the job turns, taken, the tracks, the thieves, the stranger; 'Sell it to him': the job is
          lost (the town's standing), and he pays half again what the town would have
+     G6  THE TOWN SENDS HIM TO THE BEASTS (rule 499 (h)(i), Battle Brothers' Hunting Unholds, bb_all/1052): three hunts for the healers
+         (the giant bear, the ground sloth, two lone bears), every town's, half the board windows; on the demo each plans as a hunt and
+         its fights are those beasts (the danger reader's own fights for the job)
      G5  nothing threw
    node gates/get_it_back_gate.js        BACK_FILES=1 the files only (G1)   BACK_SHOT=file.png the stranger's card on a phone upright
    ========================================================================== */
@@ -124,6 +127,13 @@ const drive = require(path.join(ROOT, 'tools/bohemia_drive_the_demo.js'));
       r4 = { title, twist: j && j.twist, legs: j && j.legs.map(L => L.name || L.go), pl, b0, b1, pay: j && j.pay, lost: lostL.length, gone: !(await job('jb-stolen-handle')) }; }
     ok('G4 the stranger\'s offer: "' + (r4 && r4.title) + '" (turn ' + (r4 && r4.twist) + '; ' + (r4 && r4.legs ? r4.legs.join(' > ') : '') + '); sold to him: the job lost with the town ' + (r4 && r4.lost) + ', batteries ' + (r4 && r4.b0) + ' -> ' + (r4 && r4.b1) + ' (the town would have paid ' + (r4 && r4.pay) + ')',
       !!r4 && r4.twist === 'better_offer' && r4.lost >= 1 && r4.gone && r4.b1 - r4.b0 >= Math.round(r4.pay * 1.5) - 2 && r4.pl && r4.pl.talks >= 1, JSON.stringify(r4));
+    const g6 = await fr.evaluate(() => { const all = BohemiaBoardShelf.shelf().offers, b = ctBases().Colorful, out = [];
+      ['jb-hunt-bear', 'jb-hunt-sloth', 'jb-hunt-two-bears'].forEach(id => { const o = all.find(x => x.id === id); if (!o) { out.push({ id, missing: true }); return; }
+        const j = BohemiaJobKinds.plan(o, { name: 'Colorful', x: b.x, y: b.y }); let ff = []; try { ff = BohemiaJobDanger.fightsFor(o, 'Colorful') || []; } catch (e) { ff = []; }
+        out.push({ id, plays: j && j.plays, need: j && j.need, band: [].concat.apply([], ff.filter(f => !f.road).map(f => f.band || [])) }); });
+      return out; });
+    ok('G6 the town sends him to the beasts: ' + g6.map(x => x.id + ' ' + x.plays + ' ' + (x.band || []).join('+')).join('; '),
+      g6.length === 3 && g6.every(x => x.plays === 'hunt-kind' && (x.band || []).length >= 1) && g6[0].band.every(k => /bear/.test(k)) && g6[1].band.every(k => /sloth/.test(k)), JSON.stringify(g6));
     ok('G5 nothing threw', !errs.length, errs.slice(0, 2).join(' | '));
   } catch (e) { ok('the drive ran [' + String(e && e.message || e).slice(0, 200) + ']', false); }
   finally { try { await d.close(); } catch (e) {} }

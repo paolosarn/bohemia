@@ -15,6 +15,7 @@ const SETS = {
   /* --set walk: JOBS 2 11/29, a person walked somewhere safe and a camp burned (the coordinator's list) */
   walk: [{ kind: 'WALK HER SAFE', town: 'Church', id: 'jb-envoy-nurse', day: 4, out: arg('--out-a', 'records/target/JOBS_TWO_WALK_HER_SAFE.jpg') },
     { kind: 'BURN IT', town: 'Homeless', id: 'jb-burn-still', day: 1, out: arg('--out-b', 'records/target/JOBS_TWO_BURN_IT.jpg') }] };
+SETS.beasts = [{ kind: 'THE BEAST HUNTS', town: null, id: 'jb-hunt-bear', day: null, out: arg('--out-a', 'records/target/JOBS_TWO_THE_BEAST_HUNTS.jpg') }];   /* --set beasts: JOBS 2 11/30, the town and the day are looked for */
 const JOBS0 = [{ kind: 'THE ROAD', town: 'Trades', id: 'jb-road-scrap', day: 7, out: arg('--out-road', 'records/target/JOBS_TWO_THE_ROAD.jpg') },
   { kind: 'THE LINE', town: 'Volunteers', id: 'jb-line-volunteers', day: 1, out: arg('--out-line', 'records/target/JOBS_TWO_THE_LINE.jpg') }];
 const JOBS = SETS[arg('--set', 'road')] || JOBS0;
@@ -25,6 +26,9 @@ const JOBS = SETS[arg('--set', 'road')] || JOBS0;
   await fr.waitForFunction(() => window.BohemiaJobKinds && BohemiaJobKinds.ready() && window.BohemiaPhoneBoard && BohemiaPhoneBoard.loaded() && window.LOOP && LOOP.start, null, { timeout: 300000 });
   await page.waitForTimeout(4000);
   for (const J of JOBS) {
+    if (!J.town) { const f = await fr.evaluate((id) => { for (let dd = 1; dd <= 40; dd++) { const pl = BohemiaBoardShelf.mapPlaces(dd) || [];
+        for (const p of pl) if ((BohemiaBoardShelf.pick(p, dd, { places: pl, traits: p.traits, held: [], done: [] }) || []).some(x => x.id === id)) return { town: p.name, day: dd }; } return null; }, J.id);
+      if (!f) { console.log(J.kind + ': ' + J.id + ' is on no board in 40 days'); continue; } J.town = f.town; J.day = f.day; console.log(J.kind + ': on the ' + f.town + ' board on day ' + f.day); }
     await fr.evaluate((dd) => { T.day = dd; try { if (typeof DAY !== "undefined" && DAY) DAY.day = dd; } catch (e) {} try { render(); } catch (e) {} }, J.day);   /* the board window when the town's own people's turn is this job's */
     await fr.evaluate((n) => { try { loopClose(); } catch (e) {} const b = ctBases()[n]; travelStop(); city.x = b.x; city.y = b.y; townTap({ name: n, x: b.x, y: b.y }); }, J.town);
     const t0 = Date.now(); while (Date.now() - t0 < 90000 && !(await fr.evaluate(() => !!(LOOP.frame && LOOP.frame.style.display === 'block' && LOOP.ready)).catch(() => false))) await page.waitForTimeout(500);

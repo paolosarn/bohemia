@@ -1,6 +1,32 @@
 # JOBS (one file per lane, written only by JOBS; newest block on top)
 
-JOBS TWO (session_01GKDyuunbmA8XDuHfDsuDVe): 11/30 LATEST -- BUILD 11/30b - GET IT BACK, BUILT, NOT YET SEEN (rules 499 note 6, 500; ask rows
+HANDOFF READY (session_01GKDyuunbmA8XDuHfDsuDVe, JOBS 2, context near its budget, 11/30): a fresh JOBS opens on this block.
+LATEST: BUILD 11/30e - THE BEAST HUNTS, BUILT, NOT YET SEEN (rule 499 (h)(i); ask row 818). VOTE jobs2-the-beast-hunts-11-30. Record
+records/BOHEMIA_JOBS_TWO_THE_BEAST_HUNTS_11_30_26.md. Before it: 11/30b GET IT BACK (Return Item, every plain job can turn), 11/29c WALK
+HER SAFE, BURN IT, 11/28t THE ROAD AND THE LINE, 11/27zzd THE CARAVAN GOES TOWN TO TOWN (their blocks below).
+- THE BEAST HUNTS: three hunt-kind rows for BESTIARY 5's healers (jb-hunt-bear, jb-hunt-sloth: one beast; jb-hunt-two-bears: two lone
+  ones), every town's, rare 0.5 (rule 389's giants are few); gate GET IT BACK G6 (each plans as a hunt, its fights those beasts). FIXED:
+  engine/bohemia_job_pay.js read the kind's pack size, never the row's (a lone giant was paid as a walk at 24, 'NO KILLING EXPECTED');
+  now 80/80/169; the lions 61 and coyotes 65 moved too (tell ECONOMY if asked).
+- HOW THIS LANE BUILDS A KIND (the fast way): a leg-told kind in records/target/BOHEMIA_JOB_KINDS.json kinds (legs: go spot/road/town/
+  again/client, wait, dark, fight {foe, n 'party', share, label}, talk {opts go fight/lost/paid, pay, pay_x}, turns [{id, rate, at, leg}]),
+  its people in board_people.rows (two sentences, {pay} in the second, a face), offers[id] = {kind, legs?}; then
+  node tools/bohemia_economy_job_pay.js (the bake) and --check. A row may carry its own legs (its place, its words).
+- TOOLS: tools/bohemia_jobs_the_kinds_he_meets.js (a run like his on the real board code), tools/bohemia_jobs_the_road_and_the_line_picture.js
+  (--set road|walk|beasts: a card on its town's board on the phone; beasts looks for the town and day), EYES' sweep
+  (tools/bohemia_eyes_five_killers_on_the_page.js EYES_SWEEP=1: the live truth of what boards deal).
+- GATES (this lane, all green at hand-over): GET IT BACK 6/0 (BACK_SHOT=file: the stranger's card), THE ROAD AND THE LINE 7/0, THE KINDS
+  HE MEETS 7/0, A JOB HAS ONE DOOR 4/0, THE BOARDS ALWAYS HAVE WORK 24/0, THE WORK SPANS HIS STRENGTH 6/0. Never in the background; each
+  under ten minutes in the foreground. MAIN'S OWN REDS of this lane: THE JOBS' PART 5/3 (the meet card's roster reads null, line 217),
+  EVERY JOB KIND 36/1 (F5; NOT RUN since 13 kinds can turn: run it once).
+- NEXT, in order: (1) 493(c) THE COMPANY'S NEXT GOAL on the phone, a face says it (Battle Brothers' ambitions: bb_all/0053 Ambitions,
+  reference/library/grok/GROK_123_UNDERBELLY_AMBITIONS; renown.json gains.ambition 100; reuse HOME BASE 6's 'your best man tells you the
+  next step', one voice, never a pop-up). (2) The rest of Battle Brothers' Hunting pages and Roaming Beasts, each to one of our lab beasts
+  once BESTIARY 5 names which. (3) The fork for the coordinator (rule 489 vs note 1): day-one thugs carry pistols here, none in Battle
+  Brothers. (4) 497(b): the line fits the lookout, a delivery the stall (HOME BASE 6's table). (5) GAP 3 draw him out, GAP 4 the dirty
+  work (records/BOHEMIA_JOBS_TWO_BATTLE_BROTHERS_WHOLE_CONTRACT_LIST_11_27_26.md). (6) THE JOBS' PART roster read.
+
+JOBS TWO (session_01GKDyuunbmA8XDuHfDsuDVe): 11/30 -- BUILD 11/30b - GET IT BACK, BUILT, NOT YET SEEN (rules 499 note 6, 500; ask rows
 811, 812). VOTE jobs2-get-it-back-11-30 (STAND-IN: the stranger's card on the phone). Record records/BOHEMIA_JOBS_TWO_GET_IT_BACK_11_30_26.md. Content 2c51ac01d.
 - (a) kind stolen (GET IT BACK, Battle Brothers' Return Item): spot with a 30-minute read of the tracks, spot with the thieves' fight,
   client; five people (jb-stolen-*), one and two skulls, no town of their own.

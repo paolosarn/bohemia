@@ -349,7 +349,8 @@ The swap meet's tool is the newest pattern (ON the school's; a whole inside is a
 [bb Battle Brothers' brush: the trampled goods slow you, the racks and the vans hide a man]
 [analog horror: a television still on, showing snow, at a stall nobody stands at; a tape deck blinking 12:00]
 
-JOBS TWO (jobs-two-01gkdyuu): 11/30 LATEST -- BUILD 11/30b - GET IT BACK, BUILT, NOT YET SEEN (note 6: Battle Brothers' Return Item and its turns; every plain job can turn; rule 500 checked). Its block is handoffs/JOBS.md.
+JOBS TWO (jobs-two-01gkdyuu): 11/30 LATEST -- HANDOFF READY. BUILD 11/30e - THE BEAST HUNTS, BUILT, NOT YET SEEN (Battle Brothers' unhold hunts for the healers; a lone giant was paid as a walk, fixed). A fresh JOBS opens on handoffs/JOBS.md's top block.
+JOBS TWO (jobs-two-01gkdyuu): 11/30 -- BUILD 11/30b - GET IT BACK, BUILT, NOT YET SEEN (note 6: Battle Brothers' Return Item and its turns; every plain job can turn; rule 500 checked). Its block is handoffs/JOBS.md.
 JOBS TWO (jobs-two-01gkdyuu): 11/29 -- BUILD 11/29c - WALK HER SAFE, BURN IT, BUILT, NOT YET SEEN (rule 494: three people walked to another town, two places to burn, played start to end). Its block is handoffs/JOBS.md.
 JOBS TWO (jobs-two-01gkdyuu): 11/28 -- BUILD 11/28t - THE ROAD AND THE LINE, BUILT, NOT YET SEEN (rule 494(c): two new kinds, raiders driven off a road and Battle Brothers' patrol town to town, played start to end; every kind on a board on day 1). Its block is handoffs/JOBS.md.
 JOBS TWO (jobs-two-01gkdyuu): 11/27 -- BUILD 11/27zzd - THE CARAVAN GOES TOWN TO TOWN, BUILT, NOT YET SEEN (rules 493(a), 494(a)(b): six caravans town to town, every kind on a board early, boards of 2/3/4; the five killers' half was BESTIARY 4's, mine dropped). Its block is handoffs/JOBS.md.

@@ -63,7 +63,7 @@
      measured minutes a block; every constant is job_pay.json's. */
   function base(offer, kinds) {
     var s = sk(offer.skulls), K = kindOf(offer, kinds), k = K.kind, row = K.row, name = K.name;
-    var mpb = v('minutes_per_block', 8.5), crewBlocks = mid(v('crew_blocks', [6, 10]), 8), packSize = mid(k.pack_size, v('pack_size', 3));
+    var mpb = v('minutes_per_block', 8.5), crewBlocks = mid(v('crew_blocks', [6, 10]), 8), packSize = mid((row && row.pack_size) || k.pack_size, v('pack_size', 3));   /* JOBS 2 11/30: a row's own packs first (a lone giant bear is one fight, not a third of one: it was paid as a walk) */
     var baseMen = v('base_men', { 1: 4, 2: 6, 3: 8 })[s] || 4, waitHold = v('hold_wait_hours', 6), waitDark = v('dark_wait_hours', 6);
     /* fights: the ones the job is for (the violence); risk: the ones a twist may bring (the chance a walk turns bloody) */
     var pb = placeBlocks(row), blocks = 0, waitH = 0, fights = 0, risk = 0, heads = 0, legs = null, dark = false;
