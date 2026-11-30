@@ -358,6 +358,12 @@
     if (w.kind === 'won') return (w.family ? ((f.wonBy || {})[w.family] | 0) : (+f.won || 0)) >= (w.n || 1);
     if (w.kind === 'towns') return (+f.towns || 0) >= (w.n || 1);
     if (w.kind === 'jobs') return (+f.jobs || 0) >= (w.n || 1);
+    /* STAFF 4 11/30 (VAMILY rule 499(h): 'always think about how battle brothers did it and then we add to it'): each follower's way in
+       is now Battle Brothers' own requirement, so two more kinds read the camp book: 'did', any deed it counts by name (f.did, e.g.
+       { what: 'mend', n: 5 } for the Blacksmith's 'Repair 5 items at the smith'), and 'most', the most of a thing he has held at once
+       (f.most, e.g. { what: 'roster', n: 16 } for the Paymaster's 'Have a roster of 16 men'); { what, all: true } is every one there is
+       (f.all[what], the Minstrel's 'Visit every settlement on the map'), never met while the count of all is unknown */
+    if (w.kind === 'did' || w.kind === 'most') { var hv = wayHave(w, f); return hv.need > 0 && hv.have >= hv.need; }
     return false;
   }
   /* how far along one way is: { have, need } (the line that says how far he has come) */
@@ -367,6 +373,7 @@
     if (w.kind === 'recruited') have = +f.recruited || 0; else if (w.kind === 'won') have = w.family ? ((f.wonBy || {})[w.family] | 0) : (+f.won || 0);
     else if (w.kind === 'towns') have = +f.towns || 0; else if (w.kind === 'jobs') have = +f.jobs || 0; else if (w.kind === 'job') have = (f.plays || {})[w.plays] | 0;
     else if (w.kind === 'clout') have = +f.clout || 0; else if (w.kind === 'lives_there') have = (f.residents || []).filter(function (r) { return !w.why || (r && r.why === w.why); }).length;
+    else if (w.kind === 'did' || w.kind === 'most') { have = +((w.kind === 'did' ? f.did : f.most) || {})[w.what] || 0; if (w.all) need = +((f.all || {})[w.what]) || 0; }   /* STAFF 4 (rule 499(h)) */
     else have = lockMet(w, f) ? need : 0;
     return { have: Math.min(have, need), need: need };
   }

@@ -45663,6 +45663,7 @@ function mapContact(){
     var p = partyById(PARTY_CHASE); if(!p) { PARTY_CHASE = null; return false; }
     if(Math.max(Math.abs((p.at.x | 0) - city.x), Math.abs((p.at.y | 0) - city.y)) > 1) return false;
     var id = PARTY_CHASE; PARTY_CHASE = null; PARTY_SEL = null; PARTY_FOUGHT[id] = loopDay();
+    try{ if(p.agenda === 'caravan') (window.__RAIDED_CARAVAN = window.__RAIDED_CARAVAN || {})[id] = 1; }catch(_e){}   /* STAFF 4 (rule 499(h)): a caravan he chose to hit, for the Brigand's count below */
     var n = partySizeOf(p), r = []; for(var k = 0; k < n; k++) r.push({ arch: 'human' });
     var pm = null; try{ pm = partyMath('roaming', { x: city.x, y: city.y }); pm.count = n; pm.word = partyWord(n); pm.faction = 'brigands'; }catch(_e){}
     var w2 = [city.x, city.y]; try{ w2 = roadWhere(); }catch(_e){}
@@ -45742,6 +45743,10 @@ window.addEventListener('message', function(ev){ var d = ev && ev.data; if(!d ||
      key read 'fight:[object Object]' and only the company's FIRST won fight ever paid its five a man (measured on the demo: a job's
      4 men +20, the next job's 2 men +0). The key is now the hand-over that started this fight (FIGHT_STAMP, below), the same for a
      repeated end message and new for the next fight */
+  /* STAFF 4 11/30 (VAMILY rule 499(h), Battle Brothers' Brigand: 'Raid 4 caravans'): a caravan he chased down on the map and beat is a
+     caravan raided, counted once by its party in the camp book (BohemiaCamp.did('raid', id)) */
+  try{ var oc4 = d.outcome || {}, st4 = String(FIGHT_STAMP || ''), pid4 = /^party:/.test(st4) ? st4.slice(6).split('@')[0] : null;
+    if(pid4 && (oc4.victory || oc4.result === 'win') && window.__RAIDED_CARAVAN && window.__RAIDED_CARAVAN[pid4] && window.BohemiaCamp && BohemiaCamp.did) BohemiaCamp.did('raid', pid4); }catch(_e){}
   try{ var oc = d.outcome || {}; if(window.BohemiaRenown && (oc.victory || oc.result === 'win') && !((oc.alive | 0) > 0)) BohemiaRenown.fightWon((oc.dead | 0) + (oc.fled | 0), FIGHT_STAMP || (d.at && typeof d.at === 'object' ? JSON.stringify(d.at) : d.at) || Date.now()); }catch(_e){}
   setTimeout(function(){ try{ if(TRAVEL_SPEED === 0) travelSpeedSet(TRAVEL_SPEED_LAST || 1); window.__RESUMED_AFTER_FIGHT = (window.__RESUMED_AFTER_FIGHT | 0) + 1; }catch(_e){} }, 0); });
 /* ==== /__THE_FIRST_TAP_GOES_SOMEWHERE__ + __LOOK_BEFORE_YOU_FIGHT__ ==== */
@@ -45912,11 +45917,22 @@ function fogRadius(){
   try { var dk = (window.BohemiaBosses && BohemiaBosses.dark) ? BohemiaBosses.dark(city.x, city.y) : 0; if (dk > 0) r = Math.min(r, dk); } catch (_e) {}   /* __THE_BURNS_DARK__ (BOSSES 11/10, rule 443(a)): at night on THE BURN's side, while he stands, no fire but his: the crew sees one block (slices/bohemia_bosses.js (11)) */
   return r;
 }
+/* STAFF 4 11/30 (VAMILY rule 499(h), Battle Brothers' Lookout: 'Discovered 10 locations on your own'): a town of the valley or a named
+   place of the region whose ground was still under the fog when his own walk lifted it is a place he found himself, counted once by
+   name in the camp book (BohemiaCamp.did('discovered', name)); a place the REVEAL THE TOWNS pick, a sign, a rumour or the region's reveal
+   showed him first was not under the fog, so it never counts */
+function fogFoundNear(cx, cy, r){
+  var out = [], rr = (r + 0.5) * (r + 0.5); if (!window.BohemiaCamp || !BohemiaCamp.did) return out;
+  try { var bs = ctBases() || {}; Object.keys(bs).forEach(function(n){ var b = bs[n]; if (!b || n === 'Custom') return; var dx = (b.x | 0) - cx, dy = (b.y | 0) - cy; if (dx * dx + dy * dy <= rr && !fogSeen(b.x, b.y)) out.push({ n: n, x: b.x | 0, y: b.y | 0 }); }); } catch (_e) {}
+  try { var R = window.BOH_REGION; if (R && R.ready && R.places) R.places.forEach(function(p){ if (!p || !p.name) return; var dx = (p.x | 0) - cx, dy = (p.y | 0) - cy; if (dx * dx + dy * dy <= rr && !fogSeen(p.x, p.y)) out.push({ n: p.name, x: p.x | 0, y: p.y | 0 }); }); } catch (_e) {}
+  return out;
+}
+function fogFoundCount(list){ (list || []).forEach(function(p){ try { if (fogSeen(p.x, p.y)) BohemiaCamp.did('discovered', p.n); } catch (_e) {} }); }
 /* each frame: where he stands clears; the region's places once the region is in (reveal-all) */
 function fogTick(){
   if (!FOG.on || !FOG.ready || FOG.all) return;
   var k = city.x + ',' + city.y + (isNight() ? 'n' : 'd');
-  if (FOG.last !== k) { FOG.last = k; fogReveal(city.x, city.y, fogRadius()); }
+  if (FOG.last !== k) { FOG.last = k; var fr0 = fogRadius(), fp = fogFoundNear(city.x, city.y, fr0); fogReveal(city.x, city.y, fr0); fogFoundCount(fp); }
   if (FOG.reveal && !FOG.regionShown) { try { var R = window.BOH_REGION; if (R && R.ready && R.places && R.places.length) { R.places.forEach(function(p){ fogReveal(p.x, p.y, 1.6); }); FOG.regionShown = true; } } catch (_e) {} }
 }
 function fogDraw(ox, oy){
@@ -95835,4 +95851,5 @@ window.BohemiaHomeMap = { placeBuild: homePlaceBuild, press: homePress, watch: h
 /* ==== /__HOME_BASE__ ==== */
 </script>
 <script src="bohemia_your_place.js"></script>  <!-- HOME BASE 6 (rule 492(a)): YOUR PLACE on the glass, the next step said by a face -->
+<script src="bohemia_camp_moments.js"></script>  <!-- STAFF 4 (rule 499(h)(k)): his name's rank, a new place by the fire, a follower earned: said by his best man, on the feed -->
 </body></html>

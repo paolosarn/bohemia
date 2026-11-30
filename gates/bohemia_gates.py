@@ -10604,6 +10604,16 @@ GATES = [
      "a new face and name), S8 the hall's Hire and TAKE ON shut at the company cap, S9 the data (the engine's copy, roster.json's families, the "
      "five bad traits), S10 a full company with five staff wins less, S11 the door and the hand-back; and --plant (staff outside the cap, staff "
      "rolling 20%): S1a and S4a red. About 8 min", False),
+    ('FOLLOWERS ARE EARNED', ['node', 'gates/followers_are_earned_gate.js'],
+     "STAFF 3 gate 11/30, STAFF 4 11/30, VAMILY rule 499 (his note 3: \"for people to join your retinue, you have to do certain things to unlock "
+     "that type of retinue slot\"; 499(h): \"always think about how battle brothers did it and then we add to it\"): E1 every follower carries Battle "
+     "Brothers' requirement word for word and as_bb on the 16 of 18 whose way IS its count (floor 16, may only rise), E2 the camp book opens exactly the "
+     "ones met, once each, the Scavenger open from the start, E3 the hall refuses and says how far, and every deed is counted where it happens (hire, "
+     "town, job, won fight, a smith's mend, a clinic's treatment, a man let go marked for life, a trade good sold, a place found under the fog, a "
+     "caravan beaten, a landmark seen, the company's size, the valley's towns), E4 the Recruiter's 10% and 2-4 men, E5 each Battle Brothers count "
+     "short then met, E6 the fight that met one hands him to the end screen, E7 (rule 499(k)) his name's rank, a new place by the fire and a "
+     "follower earned each said once on the map by his best man's face and posted on the feed. PLANT: an unknown way and an 'every one' with no count read shut. "
+     "Under 5 s", False),
 ]
 
 # THE PER-GATE CAP, AND WHY IT CAME DOWN FROM 1800 (8/19/26).

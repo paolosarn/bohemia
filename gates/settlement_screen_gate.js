@@ -392,7 +392,11 @@ const srv = http.createServer((rq, rs) => {
   /* the hall hires through a mouth. RE-AIMED 11/7 (RETINUE, rule 425(c)): the old CAMP STAFF ('Take the cook on') took 200 batteries
      and nobody joined (it posted 'hire', which only the retired loop page reads); the hall's followers are the retinue's now, a person
      with his face (records/target/bb/retinue.json), and a hire is his for real: he is in BohemiaCamp's retinue, his price taken once */
-  await p.evaluate(() => { localStorage.removeItem('bohemia.camp.v1'); if (window.BohemiaRenown) BohemiaRenown.add(300, 'the gate: a first place', 'gate:hall');
+  /* STAFF 4 11/30 (VAMILY rule 499(h)): since STAFF 3's 11/30 a follower is EARNED before he can be hired (Battle Brothers' own requirement,
+     gates/followers_are_earned_gate.js); this leg is about the hire taking his price once, so the camp book's deeds are met first, the
+     way gates/the_retinue_gate.js does it */
+  await p.evaluate(() => { localStorage.removeItem('bohemia.camp.v1'); localStorage.setItem('bohemia.camp.v1', JSON.stringify({ cart: 0, retinue: [], did: { n: { recruit: 99, won: 99, 'won:beasts': 99, town: 99, job: 99, 'job:haul-caravan': 99, mend: 99, treat: 99, discovered: 99, legendary: 99, raid: 99, retire_hurt: 99, sell_trade: 99 }, keys: [] }, most: { roster: 99, named: 99, bar: 99, valley_towns: 99 }, all: { valley_towns: 99 } }));
+    if (window.BohemiaRenown) BohemiaRenown.add(300, 'the gate: a first place', 'gate:hall');
     const S = BohemiaSettlement.state; BohemiaSettlement.open({ batteries: BohemiaPurse.balance(S.purse, 'electricity') + 1000 }); });
   await tapB('hall'); await p.waitForTimeout(300);
   const hallCard = await p.evaluate(() => { const c = document.querySelector('#sbody .retf'); return c ? { id: c.dataset.id, price: BohemiaCamp.price(c.dataset.id), b0: BohemiaPurse.balance(BohemiaSettlement.state.purse, 'electricity') } : null; });

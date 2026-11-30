@@ -110,6 +110,7 @@ button{font-family:var(--rom)}
 .state{margin-top:4px;font-size:11px}
 .state.hurt{color:var(--red)}
 .state.gone{color:var(--red);font:12px var(--casing);letter-spacing:1px}
+.man.camp.opens .lv,.man.camp .state.opens{color:var(--gold)}.man.camp .state.opens{font:12px var(--casing);letter-spacing:1px;margin-top:2px}   /* STAFF 4: the follower this fight earned */
 .man.camp .state.cartgone,.man.camp .state.hall{color:var(--ink2,#a8977c);font:11px var(--casing);letter-spacing:1px;margin-top:2px}   /* STAFF 2: the camp's lost, what went with him and where another waits */
 .perk{margin-top:8px;min-height:44px;padding:0 16px;background:var(--gold);color:#1a120a;border:0;border-radius:6px;font-size:12px;letter-spacing:1px}
 #counts{display:flex;flex-wrap:wrap;gap:8px;margin:0 14px 8px}
@@ -422,6 +423,7 @@ function drawCrew(){
     /* VOTE FIXES 11/2 (Paolo: 'Only in the crew menu not any other menu'): no hold card of his kills on the end screen */
   });
   var campGone = drawCampGone(el);   /* STAFF 2 (rule 482): the camp's people who fell or were taken, under his men */
+  drawCampOpened(el);   /* STAFF 4 (rule 499(h)): the follower this fight earned, under them */
   var fell = S.men.filter(function(m){ return m.dead; }).length + campGone, hurt = S.men.filter(function(m){ return m.down && !m.dead && !m.main; }).length;
   /* a level is a level, never 'climbed' (EYES [eyes: the road crew ran]) */
   var lv = S.men.reduce(function(t, m){ return t + (m.up && !m.dead ? Math.max(1, (m.to | 0) - (m.from | 0)) : 0); }, 0);
@@ -463,6 +465,28 @@ function drawCampGone(el){
   return gone.filter(function(r){ return r.dead; }).length;
 }
 /* ==== /__THE_CAMP_IS_MOURNED__ ==== */
+/* ==== __THE_CAMP_OPENS__ (STAFF 4 11/30, VAMILY rule 499(h): 'always think about how battle brothers did it and then we add to it').
+   Battle Brothers unlocks a follower when his requirement is met and says so on the retinue screen; ours says it where it happened:
+   the fight that met it (the Scout's five won against beasts, the Blacksmith's... any won fight a way counts) has the follower's row
+   under the men: his face, his name, his trade, and the hall's own line ('THE SCOUT: Danny Nguyen will work for you now. Find him in a
+   town's hall.', retinue.json staff.words.opened). The shell hands what the camp book opened (fight.campOpened). */
+function drawCampOpened(el){
+  var op = (S.fight && Array.isArray(S.fight.campOpened) ? S.fight.campOpened : []).filter(function(r){ return r && r.name; });
+  op.forEach(function(r){
+    if(r.look) S.looks[r.name] = S.looks[r.name] || r.look; if(r.sex) S.sexes[r.name] = S.sexes[r.name] || r.sex;
+    var d = document.createElement('div'); d.className = 'man camp opens'; d.dataset.man = r.name; d.dataset.camp = r.id || '';
+    var fw = document.createElement('div'); fw.className = 'face'; fw.appendChild(faceCanvas(r.name)); d.appendChild(fw);
+    var w = document.createElement('div'); w.className = 'w';
+    var nm = document.createElement('div'); nm.className = 'nm';
+    var a = document.createElement('span'); a.textContent = r.name; nm.appendChild(a);
+    var trade = String(r.word || '').replace(/^THE /, ''); if(trade){ var tw = document.createElement('span'); tw.className = 'lv'; tw.textContent = trade; nm.appendChild(tw); }
+    w.appendChild(nm);
+    var st = document.createElement('div'); st.className = 'state opens'; st.textContent = String(r.line || '').replace(/^THE [A-Z ]+: /, ''); w.appendChild(st);
+    d.appendChild(w); el.appendChild(d);
+  });
+  return op.length;
+}
+/* ==== /__THE_CAMP_OPENS__ ==== */
 /* PICK A PERK: the one crew screen, over this one; it reads this fight (kept by the shell) and opens on the man with a point */
 function openCrew(name){
   if(!window.BohemiaCrewDoor) return;

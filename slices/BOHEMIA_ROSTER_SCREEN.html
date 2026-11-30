@@ -1211,6 +1211,10 @@ function dismiss(i){
   /* the line loses him, and every index past his moves down one */
   ['front','back'].forEach(function(row){ S[row] = S[row].map(function(ix){ return ix == null || ix === i ? null : ix > i ? ix - 1 : ix; }); });
   S.crew.splice(i, 1);
+  /* STAFF 4 11/30 (VAMILY rule 499(h)): Battle Brothers' Drill Sergeant waits until you 'Retired a brother with a Permanent Injury':
+     a man he lets go who carries a mark for life (engine/bohemia_condition.js marks, the wiki's permanent injuries) is that deed */
+  try{ var inj4 = window.BohemiaCondition && BohemiaCondition.injuryOf ? BohemiaCondition.injuryOf(m.name) : null;
+    if(((inj4 && inj4.marks && inj4.marks.length) || (m.marks && m.marks.length) || m.mark) && window.BohemiaCamp && BohemiaCamp.did) BohemiaCamp.did('retire_hurt', m.name); }catch(e){}
   /* ONE COMPANY (PLUMBER 2, rule 327): the one write, engine/bohemia_hire_lock.js dismiss: the let-go list once, and out of the
      hired, the hand-over and the line, so the shop, the town, the camp, the map and the phone all lose him at once */
   try{ if(window.BohemiaHireLock && BohemiaHireLock.dismiss) BohemiaHireLock.dismiss({ name: m.name, look: m.look || null, hired: !!m.hired, day: S.today || null });

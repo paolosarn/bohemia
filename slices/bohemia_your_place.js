@@ -319,5 +319,6 @@
     /* the map's voice is made the first time it speaks: catch it being put on the page, so its very first line is alone too */
     try { new MutationObserver(function () { watch(); var o = someoneElse(); if (o && S.el && S.el.classList.contains('on')) { hide(o); marksShow(false); out(S.step); } }).observe(document.body, { childList: true }); } catch (e) {} }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
-  window.BohemiaYourPlace = { state: function () { return window.__YOUR_PLACE || null; }, open: function () { press('pill'); return true; }, press: press, on: function () { return true; } };
+  window.BohemiaYourPlace = { state: function () { return window.__YOUR_PLACE || null; }, open: function () { press('pill'); return true; }, press: press, on: function () { return true; },
+    /* STAFF 4 11/30 (rule 499(k)): his crew's best man, the one face the map's camp moments speak with too (slices/bohemia_camp_moments.js) */ who: who };
 })();

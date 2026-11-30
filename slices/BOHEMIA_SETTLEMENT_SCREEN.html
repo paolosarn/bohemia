@@ -878,6 +878,7 @@ function shopSell(k, it){
   var back = sellBack(it), slot = S.stash.indexOf(it);
   P.credit(S.purse, 'electricity', back, 'sell:' + it.id, S.place.name, S.day);
   S.stash.splice(slot, 1); bagSave(); soldToShelf(k, it, back, slot);   /* __WHAT_YOU_SELL_SITS_ON_THEIR_SHELF__ */
+  if(it && it.trade) campDeed('sell_trade', null);   /* STAFF 4 (rule 499(h)): a trade good sold at a shop is the Trader's count too */
   post('sellArms', {item:it, got:back}); shelf(); shopRedo(k, 'Sold. ' + back + ' batteries. It is on their shelf, back for the same.');
 }
 /* the strip: always there, always one size; a selection only changes what is in it */
@@ -1879,6 +1880,7 @@ function tradeDo(row, side){
     S.stash.splice(slot, 1);
     if(x.back){ lots.bought.pop(); tradeTake(row.id, -1); } else lots.sold.push({p:x.p, it:sold, slot:slot});   /* rule 248: on their shelf, back for the same */
     bagSave(); post('sellTrade', {good:row.id, got:x.p, back:!!x.back, paid:sold.paid, from:sold.from});
+    if(!x.back) campDeed('sell_trade', null);   /* STAFF 4 (rule 499(h)): the Trader's 'Sell 25 Trade Goods' (a buy taken back is no sale) */
     var gain = !x.back && sold.paid != null ? x.p - sold.paid : null;
     S.stallSel = null;
     S.stallSaid = 'Sold. +' + moneyWord(x.p) + (gain != null && sold.from !== S.place.name ? (gain >= 0 ? ', ' + gain + ' over what you paid at ' + sold.from + '.' : ', ' + (-gain) + ' under what you paid at ' + sold.from + '.') : '.');   /* draft:true */
@@ -1937,6 +1939,7 @@ function mendPay(k, cost, keys, who){
   if(bats() < cost) return openB(k, 'That is ' + moneyWord(cost) + '. You have ' + bats() + '.');
   P.debit(S.purse, 'electricity', cost, 'mend', S.place.name, S.day);
   var done = C.mend(keys), M = mendList();
+  campDeed('mend', null, null, done && done.pieces);   /* STAFF 4 (rule 499(h)): the Blacksmith's 'Repair 5 items at the smith in a settlement' */
   try{ if(window.parent && window.parent !== window && typeof window.parent.advance === 'function') window.parent.advance(60 * ((M && M.hours) || 1)); }catch(e){}   /* about an hour of town time (rule 277(c)) */
   window.__MENDED = {cost:cost, keys:keys || null, done:done, n:(window.__MENDED ? window.__MENDED.n : 0) + 1};
   post('mend', {cost:cost, men:done.men, pieces:done.pieces, points:Math.round(done.points)}); sfx('equip', view.night ? NIGHT_TRIM : null); shelf();
@@ -4545,7 +4548,7 @@ function campLine(acts, t, cls){ var d = document.createElement('div'); d.classN
 function retinueWeek(){ return Math.floor(buildDay() / 7); }
 function retinueHere(){
   var C = window.BohemiaCamp; if(!C || !C.inTown || !S.place) return [];
-  var all = C.offer(), by = {}; all.forEach(function(o){ by[o.id] = o; });
+  campCounts(); var all = C.offer(), by = {}; all.forEach(function(o){ by[o.id] = o; });   /* STAFF 4: the company's size, for the Paymaster */
   return C.inTown(S.place.name, retinueWeek()).map(function(id){ return by[id]; }).filter(Boolean);
 }
 function retinueSlotWords(){
@@ -4600,9 +4603,17 @@ function companyFull(){ var c = companyNow(); return c.all >= c.cap ? c : null; 
 /* ==== end __THE_STAFF_FIGHT_TOO__ ==== */
 /* STAFF 3 11/30 (rule 499, his note 3: followers are earned): a deed counted once in the camp book (BohemiaCamp.did), then the moment a
    follower's way in is met it is said here, once, by the hall's line (retinue.json staff.words.opened; draft:true) */
-function campDeed(kind, key, more){
+/* STAFF 4 11/30 (rule 499(h), Battle Brothers' own requirements): count is how many (the pieces a smith mended); every deed also hands
+   the camp book the company's size now (the Paymaster's 'Have a roster of 16 men') and how many towns the valley has (the Minstrel's
+   'Visit every settlement on the map'), both counted here where the hall already counts them */
+function campCounts(){ var C = window.BohemiaCamp; if(!C || !C.most) return;
+  try{ C.most('roster', companyNow().fighters); }catch(e){}
+  try{ var W = window.parent, bs = W && W !== window && typeof W.ctBases === 'function' ? W.ctBases() : null;   /* the map's towns (a key a town), less his own outfit's base */
+    if(bs && C.allOf && C.doneKeys){ var names = Object.keys(bs).filter(function(n){ return n !== 'Custom'; }), been = C.doneKeys('town');
+      C.allOf('valley_towns', names.length); C.most('valley_towns', names.filter(function(n){ return been.indexOf(n) >= 0; }).length); } }catch(e){} }
+function campDeed(kind, key, more, count){
   var C = window.BohemiaCamp; if(!C || !C.did) return [];
-  try{ C.did(kind, key, more); var ids = C.opened ? C.opened() : [], W = (C.staffRules && C.staffRules() && C.staffRules().words) || {};
+  try{ C.did(kind, key, more, count); campCounts(); var ids = C.opened ? C.opened() : [], W = (C.staffRules && C.staffRules() && C.staffRules().words) || {};
     ids.forEach(function(id){ var r = (C.row && C.row(id)) || {}, f = r.sex === 'f';
       heard(String(W.opened || '{name} will work for you now.').replace('{name}', r.name || id).replace('{word}', 'THE ' + String(id).toUpperCase().replace(/_/g, ' ')).replace('{him}', f ? 'her' : 'him').replace('{his}', f ? 'her' : 'his')); });
     window.__CAMP_OPENED = (window.__CAMP_OPENED || []).concat(ids); return ids; }catch(e){ return []; }
@@ -4717,7 +4728,7 @@ function campSheet(k){
     campLine(acts, (R ? R.WORD : 'FOLLOWERS') + ' ' + sc + '   ' + band.word + '   ' + mine.length + ' OF ' + sl + (sl === 1 ? ' PLACE' : ' PLACES') + (nx ? '   THE NEXT AT ' + nx.at : ''));
     /* __THE_RETINUE__ (RETINUE 11/7): all eighteen, each his face and his own button, the ones with you first, the shut last; the
        one picked (the follower whose piece was tapped, else the last picked, else the first with you) has his line under them */
-    var OF = C ? C.offer() : [], OS = OF.filter(function(f){ return f.hired; }).concat(OF.filter(function(f){ return !f.hired; }));
+    campCounts(); var OF = C ? C.offer() : [], OS = OF.filter(function(f){ return f.hired; }).concat(OF.filter(function(f){ return !f.hired; }));   /* STAFF 4 */
     var pk = /^f_/.test(tapped || '') ? tapped.slice(2) : (S.retSel && OF.some(function(f){ return f.id === S.retSel; }) ? S.retSel : (OS[0] || {}).id);
     S.retSel = pk;
     acts.appendChild(retinueGrid(OS, pk, function(id){ S.retSel = id; campSheet('retinue'); }, function(){ campSheet('retinue'); }));
@@ -6430,6 +6441,7 @@ function openB(k, line){
           if(bats() < price) return openB('clinic', 'That is ' + price + ' batteries for ' + cw.name + '. You have ' + bats() + '.');
           P.debit(S.purse, 'electricity', price, 'clinic:' + cw.name, S.place.name, S.day);
           var t = BohemiaCondition.treat(cw.name, { medic: medic });
+          if(t) campDeed('treat', null);   /* STAFF 4 (rule 499(h)): the Surgeon's 'Treat 5 men with Injuries at a temple' */
           post('clinic', {who:cw.name, before:cw.days, days:t ? Math.ceil(t.left - 1e-9) : cw.days, price:price, halved:true}); shelf();
           openB('clinic', 'Done. ' + cw.name + ' walks out with you. ' + (t ? Math.ceil(t.left - 1e-9) : cw.days) + ' days instead of ' + cw.days + ', and the wound bites half as hard. What he lost for good stays lost.');
         }, cw.treated || bats() < price);
@@ -6448,7 +6460,7 @@ function openB(k, line){
       acts.appendChild(act('Treat ' + w.name + ': ' + w.days + ' days to ' + Math.max(1, cut), moneyWord(price), function(){
         if(bats() < price) return openB('clinic', 'That is ' + price + ' batteries for ' + w.name + '. You have ' + bats() + '.');
         P.debit(S.purse, 'electricity', price, 'clinic:' + w.name, S.place.name, S.day);
-        var before = w.days; w.days = Math.max(1, cut); w.treated = true;
+        var before = w.days; w.days = Math.max(1, cut); w.treated = true; campDeed('treat', null);   /* STAFF 4 (rule 499(h)) */
         post('clinic', {who:w.name, before:before, days:w.days, price:price}); shelf();
         openB('clinic', w.name + ' stays with me. ' + w.days + ' day' + (w.days===1?'':'s') + ' instead of ' + before + '.');
       }, w.treated || bats() < price));

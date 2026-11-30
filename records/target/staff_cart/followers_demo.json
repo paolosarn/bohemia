@@ -4,8 +4,8 @@
   "followers": [
    {
     "id": "drill_sergeant",
-    "locked": false,
-    "line": "New men learn a fifth faster, two in a hundred less each level after."
+    "locked": true,
+    "line": "Let a man go who's marked for life. Then you need somebody to make the new ones men. (0 of 1 let go)"
    },
    {
     "id": "scout",
@@ -33,12 +33,25 @@
  "png": [
   "records/target/staff_cart/demo_upright_followers_1_the_hall_shut.png",
   "records/target/staff_cart/demo_upright_followers_2_the_recruiter_opens.png",
-  "records/target/staff_cart/demo_upright_followers_3_more_men_with_her.png"
+  "records/target/staff_cart/demo_upright_followers_3_more_men_with_her.png",
+  "records/target/staff_cart/demo_upright_followers_4_the_smith_mends_the_blacksmith_opens.png",
+  "records/target/staff_cart/demo_upright_followers_5_his_best_man_says_the_rank.png"
  ],
+ "hireBtns": [
+  {
+   "id": "rc0",
+   "off": false,
+   "t": "Hire68 batteries  ·  3 batteries a night"
+  },
+  {
+   "id": "rc1",
+   "off": false,
+   "t": "Hire20 batteries  ·  3 batteries a night"
+  }
+ ],
+ "hiredId": "rc0",
  "after": {
   "opened": [
-   "paymaster",
-   "drill_sergeant",
    "recruiter"
   ],
   "heard": "THE RECRUITER: Yolanda Reyes will work for you now. Find her in a town's hall.",
@@ -49,8 +62,8 @@
   "followers": [
    {
     "id": "drill_sergeant",
-    "locked": false,
-    "line": "New men learn a fifth faster, two in a hundred less each level after."
+    "locked": true,
+    "line": "Let a man go who's marked for life. Then you need somebody to make the new ones men. (0 of 1 let go)"
    },
    {
     "id": "scout",
@@ -78,10 +91,86 @@
   ],
   "heard": "THE RECRUITER: Yolanda Reyes will work for you now. Find her in a town's hall."
  },
+ "broke": {
+  "key": "YOU",
+  "broken": 1
+ },
+ "smith": "arms",
+ "mendBefore": 4,
+ "mend": {
+  "mended": 5,
+  "earned": true,
+  "opened": [
+   "recruiter",
+   "blacksmith"
+  ],
+  "heard": "THE BLACKSMITH: Walt Hensley will work for you now. Find him in a town's hall.",
+  "MENDED": {
+   "cost": 4,
+   "keys": null,
+   "done": {
+    "men": 1,
+    "pieces": 1,
+    "points": 30
+   },
+   "n": 1
+  }
+ },
+ "bandBefore": "SEEN AROUND",
+ "voice": {
+  "on": true,
+  "text": "DESIOUR NAMEThey're saying it about us now: good for it.",
+  "face": true,
+  "log": [
+   {
+    "id": "rank:250",
+    "kind": "rank",
+    "tag": "OUR NAME",
+    "line": "They're saying it about us now: seen around.",
+    "who": "DESI",
+    "look": "person_town_0",
+    "said": true,
+    "posted": true,
+    "at": 1796082261793
+   },
+   {
+    "id": "slot:1",
+    "kind": "slot",
+    "tag": "BY THE FIRE",
+    "line": "We can feed one more by the fire now. Somebody in a town's hall would follow us.",
+    "who": "DESI",
+    "look": "person_town_0",
+    "said": true,
+    "posted": true,
+    "at": 1796082261793
+   },
+   {
+    "id": "rank:500",
+    "kind": "rank",
+    "tag": "OUR NAME",
+    "line": "They're saying it about us now: good for it.",
+    "who": "DESI",
+    "look": "person_town_0",
+    "said": true,
+    "posted": true,
+    "at": 1796082295787
+   }
+  ],
+  "why": null
+ },
+ "feed": [
+  {
+   "who": "DESI",
+   "txt": "They're saying it about us now: good for it."
+  }
+ ],
  "F1": true,
+ "F1b": true,
  "F2": true,
  "F3": true,
- "more": 3,
+ "F4": true,
+ "F5": true,
+ "more": 2,
  "P": true,
  "errs": []
 }

@@ -506,7 +506,8 @@
     var cx = city.x, cy = city.y;
     LM.list.forEach(function(m){
       var p = lmXY(m), d = Math.sqrt((p.x - cx) * (p.x - cx) + (p.y - cy) * (p.y - cy));
-      if (d <= (m.seeBlocks || 16) && !LM.st.seen[m.id]) { LM.st.seen[m.id] = 1; lmSave(); }
+      if (d <= (m.seeBlocks || 16) && !LM.st.seen[m.id]) { LM.st.seen[m.id] = 1; lmSave();
+        try { if (window.BohemiaCamp && BohemiaCamp.did) BohemiaCamp.did('legendary', m.id); } catch(_e){} }   /* STAFF 4 (rule 499(h)): the Cartographer's 'Discover 1 of the Legendary Locations' */
       if (LM.st.seen[m.id]) { try { if (window.fogHides && window.fogHides(p.x, p.y) && typeof fogReveal === 'function') fogReveal(p.x, p.y, 1.6); } catch(_e){} }
       if (d <= 1.5 && !LM.st.climbed[m.id]) {
         LM.st.climbed[m.id] = 1; lmSave();
