@@ -1,5 +1,11 @@
 # ARMORY (the lane's own block; newest on top, written only by ARMORY)
 
+## ARMORY 3, 11/30 round eight: THE DOG AND THE LONE WOLF'S BLADE (BUILD 11/30c), BUILT, NOT YET SEEN
+VOTE card armory3-the-dog-and-the-lone-wolfs-blade-11-30. The Lone Wolf starts with the Longsword in both hands (origins.json wolf kit);
+the Greatsword is prize gear (The Headliner). FOR TUNING: alone against two and three dire wolves he now wins 14 of 20 (17+ with sword and
+shield); EACH ORIGIN ITS OWN O5's bar is two in three; re-measure the god (rule 500). NEXT HERE: the dog on a shelf in towns and forts and
+in the company's gear (the belt slot), the armoured dog (55 and 85), its own icon; the champion's named armour, helmet or shield.
+
 ## ARMORY 3, 11/30: THE DOG ON THE BELT, ITS FILE (for COMBAT SIX, the moment it exists)
 THE DOG'S FILE: records/target/bb/hounds.json. slot (belt, no fatigue, one a man), unleash (3 AP, 15 fatigue, a free tile next to him,
 acts at once, on its own), behaviour (rushes fleeing/ranged/specialists/men not in melee; men already on him keep on him; area hits the

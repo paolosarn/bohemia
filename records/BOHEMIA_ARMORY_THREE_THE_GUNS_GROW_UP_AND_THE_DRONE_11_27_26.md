@@ -337,3 +337,24 @@ NAMED GUN'S DAMAGE IS ITS GUN'S; WORN covers the six new); WEAPON SHAPES 9/0; TH
 (no new number); THE PATCH LAYERS R1-R3 green. On the real fight page: EL TANQUE holds La Carnicera, MAMA LOCA The Headliner, LIL SMOKE
 The Bad Check, each cut out plain and in its finish (records/target/armory/armory3_champ_*_held.png).
 NOT YET: the champion's named ARMOUR or HELMET (Battle Brothers' champion can carry a named armour, helmet or shield instead): the next.
+
+## ROUND EIGHT (11/30): THE DOG ON THE BELT AND THE LONE WOLF'S BLADE (BUILD 11/30c, the coordinator's round on VAMILY rules 499, 500)
+Paolo plays Battle Brothers from the top (records/BOHEMIA_PAOLO_PLAYS_BATTLE_BROTHERS_FROM_THE_TOP_11_30_26.md, notes 4, 5, 7).
+RESEARCH (the library): bb_all/1033_Hounds ('carried by a brother into battle in the accessory slot. It costs no fatigue... release the
+hound in any adjacent and unoccupied hex for a cost of 3 AP and 15 fatigue'; markets in settlements with Barracks and a Stone Watchtower,
+and kennels); bb_all/2174_Wardog (50 blood, initiative 130; acts at once, on its own; rushes the fleeing, the ranged, specialists and men
+not in melee; no morale checks when it dies; 'Enemies prioritize brothers over dogs, however will still hit dogs with area attacks');
+bb_all/2176 (the bite 20 to 35, 40% armour, 10% direct); bb_all/2175 (Wardog Armor 55, Heavy 85); bb_all/1200 (the Lone Wolf's Longsword,
+65 to 85, two hands, Swing three); bb_all/0908 (the Greatsword, 85 to 100, 3,200).
+BUILT:
+- records/target/bb/hounds.json (NEW, for COMBAT SIX's Unleash): the belt slot at no fatigue, LET GO 3 AP 15 fatigue onto a free tile,
+  the behaviour, guard_dog (a German Shepherd, a real breed; the wardog's numbers and bite; the fight's Shepherd sheet; 41 AA by ECONOMY's
+  gun_street table: $2,500 / $243 a day x 4 AA; sold in towns and forts, never a camp), the armoured dogs later.
+- records/target/bb/origins.json wolf: the Longsword in both hands at the start (was an arming sword, a noble sword or a fighting axe and a
+  kite shield); kit_why. The Greatsword is prize gear: The Headliner (champ_sword_2, round seven), always dropped.
+- MEASURED: alone against two and three dire wolves the Lone Wolf now wins 14 of 20 (17 or more with sword and shield): the longsword
+  trades the shield's safety for three at a swing. EACH ORIGIN ITS OWN O5's bar set to two in three; EVERY ORIGIN STARTS LIKE ITSELF W1
+  and W2 re-aimed at the longsword (their other five reds are main's). Handed to TUNING to re-measure the god.
+PROOF: THE GUNS GROW UP 35/0 (new: THE DOG ON THE BELT, the file against the library's and the wardog's numbers and the price table,
+planted red; THE LONE WOLF'S BLADE); EACH ORIGIN ITS OWN 19/0; EVERY ORIGIN STARTS LIKE ITSELF 10/5 as main; THE ORIGINS ARE DATA 6/0.
+NOT YET: the dog for sale on a shelf and carried in the company's gear (the shop and the belt slot), the armoured dog, its own icon.

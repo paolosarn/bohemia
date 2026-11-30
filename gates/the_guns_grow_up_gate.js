@@ -268,5 +268,26 @@ leg(!!smith && smith.weapon && smith.weapon.id === 'named_last_hammer', 'THE BOS
   leg(gunsSame, 'A NAMED GUN\'S DAMAGE IS ITS GUN\'S (rule 489(d)): ' + N.filter(r => r.class === 'firearm').map(r => r.name + ' ' + r.damage_min + '-' + r.damage_max).join(', '));
 }
 
+/* ---------------- THE DOG ON THE BELT AND THE LONE WOLF'S BLADE (11/30, the coordinator's round on rules 499, 500) ---------------- */
+{
+  const H = JSON.parse(fs.readFileSync(path.join(ROOT, 'records/target/bb/hounds.json'), 'utf8')), EN = JSON.parse(fs.readFileSync(path.join(ROOT, 'records/target/bb/enemies.json'), 'utf8'));
+  const BA = JSON.parse(fs.readFileSync(path.join(ROOT, 'records/target/bb/beast_attacks.json'), 'utf8')), GS = JSON.parse(fs.readFileSync(path.join(ROOT, 'records/target/bb/gun_street.json'), 'utf8'));
+  const wd = (EN.rows || EN).find(r => r.id === 'wardog'), d0 = (H.dogs || [])[0] || {}, U = (H.unleash || {}).value || {}, B = (H.behaviour || {}).value || {};
+  const baRows = Array.isArray(BA) ? BA : (BA.rows || BA.attacks || []), biteRow = JSON.stringify(BA).indexOf('"' + d0.bite + '"') >= 0;
+  const dogOk = d => !!wd && ['hp', 'initiative', 'melee_skill', 'melee_defense', 'ranged_defense', 'resolve', 'ap'].every(k => d.numbers && d.numbers[k] === wd[k]) && biteRow
+    && d.price && d.price.aa === Math.round(d.price.usd / GS.day_usd.value * GS.aa_a_day.value) && d.price.crowns === d.price.aa * 10
+    && (d.sold_at || {}).tiers && d.sold_at.tiers.indexOf('camp') < 0 && fs.existsSync(path.join(ROOT, d.look.fight)) && !!d.breed;
+  leg(H.slot.value === 'belt' && H.slot.carry_fatigue === 0 && U.ap === 3 && U.fatigue === 15 && U.acts_at_once === true && B.dies_for_good === true && B.men_on_him_keep_on_him === true && dogOk(d0),
+      'THE DOG ON THE BELT (records/target/bb/hounds.json): ' + d0.name + ', a ' + d0.breed + ', on the belt at no fatigue; LET GO for 3 AP and 15 fatigue onto a free tile, acts at once, gone for good; Battle Brothers\' wardog numbers and bite; ' + (d0.price && d0.price.aa) + ' AA by the price table; sold in ' + ((d0.sold_at || {}).tiers || []).join(' and '),
+      JSON.stringify({ d0: d0.numbers, wd: wd && { hp: wd.hp, initiative: wd.initiative }, biteRow, price: d0.price }));
+  leg(!dogOk(Object.assign({}, d0, { price: Object.assign({}, d0.price, { aa: d0.price.aa + 9 }) })), 'THE DOG planted: a price typed off the table reads red');
+  const OR = JSON.parse(fs.readFileSync(path.join(ROOT, 'records/target/bb/origins.json'), 'utf8')), wolf = OR.origins.find(o => o.id === 'wolf'), kit = wolf.door.men[0].kit;
+  const ls = row('longsword'), gs = row('greatsword'), hd = DB.weapons.rows.find(r => r.armory && r.armory.named && r.armory.named.champion && r.class === 'sword' && r.hands === 2);
+  leg(JSON.stringify(kit.main) === '["longsword"]' && !kit.off && !!ls && ls.hands === 2 && ls.damage_min === 65 && ls.damage_max === 85 && (ls.skills || []).some(s => s.name === 'Swing')
+      && !!gs && gs.damage_min === 85 && gs.damage_max === 100 && gs.value === 3200 && !!hd && (hd.armory.between || [])[0] === 'greatsword',
+      'THE LONE WOLF\'S BLADE: he starts with the Longsword in both hands (65 to 85, Swing hits three); the rarer, heavier Greatsword (85 to 100, 3,200) is prize gear: ' + (hd && hd.name) + ', a champion\'s, always dropped',
+      JSON.stringify({ kit, ls: ls && [ls.damage_min, ls.damage_max, ls.hands], gs: gs && [gs.damage_min, gs.damage_max, gs.value], hd: hd && hd.id }));
+}
+
 console.log('THE GUNS GROW UP: ' + pass + ' passed, ' + fail + ' failed (' + Math.round((Date.now() - t0) / 1000) + ' s)');
 process.exit(fail ? 1 : 0);

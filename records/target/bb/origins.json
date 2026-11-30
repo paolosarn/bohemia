@@ -2401,13 +2401,9 @@
       ],
       "kit": {
        "main": [
-        "arming_sword",
-        "noble_sword",
-        "fighting_axe"
+        "longsword"
        ],
-       "off": [
-        "kite_shield"
-       ],
+       "off": null,
        "body": [
         "wolf_gilded_riot_armour"
        ],

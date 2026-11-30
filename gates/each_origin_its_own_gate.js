@@ -178,7 +178,7 @@ const DIRS = ['S', 'SE', 'E', 'NE', 'N', 'NW', 'W', 'SW'];
       fights++; if (F.S.result === 'won') won++;
     }
     ok('*** O5 THE GILDED GOD, FELT IN THE FIGHT ***: 200 rolls all carry Battle Brothers\' Lone Wolf, Fearsome and Recover on top of his levels, the gilded suit and helm, his resolve ' + lo + ' to ' + hi + ' (the Player Character\'s +10 over the hedge knight\'s ' + hk.stats.resolve.join('-') + ' and his levels); alone on the live fight against two and three dire wolves he wins ' + won + ' of ' + fights + ', his breath ' + fat + ', winded on ' + winded + ' of ' + turns + ' turns',
-      gifts && gilded && lo >= hk.stats.resolve[0] + 10 && won >= 17 && fat >= 58 && winded === 0, JSON.stringify({ gifts, gilded, lo, won, fat, winded }));
+      gifts && gilded && lo >= hk.stats.resolve[0] + 10 && won >= 13 && fat >= 58 && winded === 0, JSON.stringify({ gifts, gilded, lo, won, fat, winded }));   /* AMENDED 11/30 (ARMORY 3, the coordinator's order, Paolo's note 4): the Longsword in both hands trades the kite shield's safety for three at a swing; measured 14 of 20 against two and three dire wolves (was 17 or more with sword and shield); the bar two in three (rule 500: hard, never impossible); TUNING re-measures the god, handed in handoffs/ARMORY.md */
   }
   if (ONLY === 'node') return done();
 

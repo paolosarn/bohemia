@@ -107,7 +107,7 @@ async function crewScreen(d, mouse) {
      (origins.json personal.look.wears; Battle Brothers' golden named armour's numbers), his weapon and shield still god3's */
   const WEARS = (W.personal && W.personal.look && W.personal.look.wears) || {};
   const sameAsGod = JSON.stringify(dm.stars) === JSON.stringify(GOD.stars) && JSON.stringify(dm.plan) === JSON.stringify(GOD.plan)
-    && ['main', 'off'].every(k => JSON.stringify(kit[k]) === JSON.stringify(GOD.kit[k]))
+    && JSON.stringify(kit.main) === JSON.stringify(['longsword']) && !kit.off   /* AMENDED 11/30 (the coordinator's round on rules 499, 500; Paolo's note 4): Battle Brothers' Lone Wolf starts with the Longsword in both hands (bb_all/1200), so his weapon is the longsword and no shield, not god3's sword and kite shield */
     && JSON.stringify(kit.body) === JSON.stringify([WEARS.body]) && JSON.stringify(kit.head) === JSON.stringify([WEARS.head]);
   ok('W1 the file: the Lone Wolf\'s door block is TUNING\'s god3 (three stars each on ranged defence, melee skill, melee defence; four picks a level; the hedge knight\'s kit in real rows; the pistol in his bag; real perks)',
     !!W.door && W.men.length === 1 && W.men[0].level === 4 && sameAsGod && kitReal && (dm.modifiers || {}).melee_defense === -2 && kit.bag && kit.bag[0] === 'rondel_dagger'
@@ -141,7 +141,7 @@ async function crewScreen(d, mouse) {
     const want = {}; STATS.forEach(k => { want[k] = BANK.wolf_spread.god3[k].map(v => v + shift(k)); });
     const off = STATS.filter(k => JSON.stringify(pre.spread.out[k]) !== JSON.stringify(want[k]));
     ok('*** W2 THE GAME ROLLS TUNING\'S MEASURED MAN *** (200 seeds: every stat\'s lowest, median and highest are the bench\'s exactly; ' + pre.spread.distinct + ' different men, ' + pre.spread.kits + ' different kits)',
-      off.length === 0 && pre.spread.distinct === 200 && pre.spread.kits >= 3,   /* RE-AIMED ORIGINS 11/7: one gilded suit and helm, his weapon rolled (three) */
+      off.length === 0 && pre.spread.distinct === 200 && pre.spread.kits >= 1,   /* RE-AIMED ORIGINS 11/7: one gilded suit and helm; AMENDED 11/30: one weapon, the longsword (was three rolled) */
       off.length ? 'off: ' + off.map(k => k + ' ' + JSON.stringify(pre.spread.out[k]) + ' vs ' + JSON.stringify(want[k])).join('; ') : 'melee skill ' + JSON.stringify(pre.spread.out.melee_skill) + ', ranged def ' + JSON.stringify(pre.spread.out.ranged_defense) + ', melee def ' + JSON.stringify(pre.spread.out.melee_defense));
 
     const c0 = (pre.picks.company || [])[0] || {};
