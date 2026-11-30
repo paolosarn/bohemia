@@ -22,6 +22,9 @@
         every home's texel is lit, low or clear as its hour says
      P3 a close tile made at three in the morning is made with the hour already in it
      P4 a jump from 19:30 to 03:00 is carried a budget a frame, each frame's share cheap, and nothing threw
+     P5 (11/30, measured) one roll a house at every zoom: a close tile painted at the far painting's scale matches the far painting texel for
+        texel (its lights and its day), so a fire, a tarp or a dark window stays on the same house when he pinches in; PLANTED: the tile
+        rolling on its own corner (the old way) is red
    Run: node gates/the_time_of_night_gate.js [static] */
 'use strict';
 const path = require('path'), fs = require('fs');
@@ -143,6 +146,21 @@ async function pageRun() {
       try { for (; frames < 120; frames++) { render(); await new Promise(r => setTimeout(r, 16)); if (VBC.homes.pi >= VBC.homes.pend.length && VBC.homes.nm === L.nightStep(T.min)) break; } } finally { L.nightApply = apply0; }
       ms.sort((a, b) => a - b);
       return { frames, max: Math.max.apply(null, per.concat([0])), budget: VB_NIGHT.budget, worst: Math.round(ms[ms.length - 1] * 10) / 10, med: Math.round(ms[ms.length >> 1] * 10) / 10, left: VBC.homes.pend.length - VBC.homes.pi, TW: Math.round(TW) }; });
+    const g = await fr.evaluate(() => {
+      const G = vbDistrictGrids(), n = om.n, S = VB_CS; let best = null;
+      for (let y = 4; y < n - 12; y += 2) for (let x = 4; x < n - 12; x += 2) { let c = 0; for (let dy = 2; dy < 10; dy++) for (let dx = 2; dx < 10; dx++) if (G.occ[(y + dy) * n + x + dx]) c++; if (!best || c > best.c) best = { x, y, c }; }
+      const W = vbCityCore(vbCityInput()), cmp = (B) => { let lw = 0, both = 0, day = 0;
+        for (let by = 2; by < 10; by++) for (let bx = 2; bx < 10; bx++) for (let fy = 0; fy < S; fy++) for (let fx = 0; fx < S; fx++) {
+          const ob = ((by * S + fy) * B.P + bx * S + fx) * 4, ow = (((best.y + by + VB_CPAD) * S + fy) * W.P + (best.x + bx + VB_CPAD) * S + fx) * 4;
+          const a = B.lights[ob + 3] > 0, b = W.lights[ow + 3] > 0; if (b) lw++; if (a && b) both++;
+          if (Math.abs(B.day[ob] - W.day[ow]) + Math.abs(B.day[ob + 1] - W.day[ow + 1]) + Math.abs(B.day[ob + 2] - W.day[ow + 2]) > 12) day++; }
+        return { lw, both, day }; };
+      const t = cmp(vbCityCore(vbBoxInput(best.x, best.y, 12, S))), i0 = vbBoxInput(best.x, best.y, 12, S); i0.hashPad = 0;
+      const p = cmp(vbCityCore(i0));   /* PLANTED: the tile rolling on its own corner, as it did before 11/30 */
+      return { box: best, t, p }; });
+    ok('P5 one roll a house at every zoom: the close tile painted at the far painting\'s scale over ' + g.box.c + ' lived-in blocks at ' + g.box.x + ',' + g.box.y + ' lights ' + g.t.both + ' of ' + g.t.lw +
+       ' of the far painting\'s lit texels where it does, ' + g.t.day + ' day texels different; PLANTED (rolled on its own corner, the old way): ' + g.p.both + ' of ' + g.p.lw + ', ' + g.p.day + ' different',
+       g.t.lw > 50 && g.t.both === g.t.lw && g.t.day === 0 && g.p.both < g.p.lw * 0.8 && g.p.day > 1000);
     ok('P4 a jump from 19:30 to 03:00 carried in ' + j.frames + ' frames at a block ' + j.TW + ' px, at most ' + j.max + ' runs a frame (budget ' + j.budget + '), ' + j.med + ' ms a frame typically, ' + j.worst + ' ms at worst; ' + j.left + ' left; nothing threw',
        j.left === 0 && j.max <= j.budget + 60 && j.worst < 12 && !errs.length, errs.slice(0, 2).join(' | '));
   } finally { await d.close(); }

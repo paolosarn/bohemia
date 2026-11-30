@@ -86,15 +86,29 @@ the typical frame pays 0.2 ms (gate P4).
   3 AM, 5:30 AM): the settlement at block (33, 45), 30 people's fires and one powered house in five by five blocks, the map at a block
   90 px. Before against after at 1 AM: the orange fire windows across the settlement are banked to coals.
 
-## s6. Known, not done
+## s6. Fixed the same round: one roll a house at every zoom (BUILD 11/30n - ONE ROLL A HOUSE AT EVERY ZOOM)
 
-- READ FROM THE CODE, NOT MEASURED: the painter's own texel rolls (vbDistrictLight's fire-or-dark, the tarps, the dug yards) hash on
-  `u = qu + XS`, which for the whole painting counts from the pad (two blocks before the valley) and for a close tile from the valley's
-  own edge; if so, the far painting and the close tiles may give a fire to different houses of the same street. The hours themselves
-  roll on the valley's grid and agree. Next round measures it (a box painted as a tile against the whole painting's lights for the
-  same blocks) and, if real, moves those rolls onto the valley grid in the module.
-- The map at night still reads grey (rule 73: night keeps at least 55% of the day's light, so it is playable in the sun); the lights
-  show the hour as warm points, not as a darkening city.
+MEASURED (s6 of the first draft said "read from the code, not measured"): on the demo's valley, the box of 8 x 8 blocks with the most
+lived-in houses (22, 18), the whole painting against a close tile painted at the same scale (24 texels a block): only 92 of the far
+painting's 307 lit texels were lit where the tile lit them, and 14,220 of 36,864 day texels (39%) differed. The control (two tiles of the
+same blocks from different corners) agreed texel for texel, so the comparison was sound and the far painting was the one rolling
+elsewhere. THE CAUSE: vbCityCore rolls every texel on u = qu + XS. The painter already had HP (hashPad, a tile's VB_CPAD) so a tile's
+COARSE rolls (rq) land where the whole painting's do (block + the pad), but XS left HP out, so every per-texel and per-house roll on a
+close tile landed two blocks from the far painting's: which house shows a fire or stays dark, the tarps, the dug yards, the gang tags,
+the boarded windows and the ground's noise all moved to other houses when he pinched in past the hand-over (a block 27 px).
+THE FIX (one line, at the root): XS = (X0 + HP - PAD) * S. The whole painting (HP = PAD, no org) is exactly as it was; the close tiles
+now roll as it does. AFTER: 307 of 307, 0 day texels different. Gate THE TIME OF NIGHT P5 (PLANTED: the old way, 92 of 307, red).
+
+Also fixed: A DIFFERENT VALLEY EVERY GAME's V4 'the painting re-baked with the state' waited a fixed 2.5 s for a painting that takes 2 to
+4 s on a painter of its own, and went red on 3 to 5 of its 5 valleys run to run (the same on the tree before 11/30). It now waits for the
+painting carrying the state to land (40 s at most); the check itself is unchanged: 60/0.
+
+Still red on main, not this lane's build: EVERY TOWN LOOKS ITS OWN 7/1 (THE HEART LOOKS LIKE THE CITY), as WORLD 17 named it 11/27.
+Not run: THE MAP PAINTS ON EVERY CORE (about 20 minutes, solo, longer than one foreground call; it times the painters, which this does
+not change).
+
+The map at night still reads grey (rule 73: night keeps at least 55% of the day's light, so it is playable in the sun); the lights show
+the hour as warm points, not as a darkening city.
 
 [bb Battle Brothers' towns are the same picture at noon and at midnight; ours go to bed, and the ones that do not are telling you whose
 street it is.]

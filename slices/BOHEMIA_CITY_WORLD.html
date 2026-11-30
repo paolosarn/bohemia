@@ -51917,7 +51917,13 @@ function vbCityCore(inp){
   /* __ONE_MAP_AT_EVERY_ZOOM__ (RUN 10/24): a TILE of the city is this same painting of a piece of it: org is the piece's
      corner in the valley's blocks and NF the valley's size, and every roll below is made on the valley's own coordinates,
      so a house stands where it stands in the whole painting, only drawn with more texels (Q scales every size) */
-  var X0 = inp.org ? inp.org[0] | 0 : 0, Y0 = inp.org ? inp.org[1] | 0 : 0, NF = inp.NF || N, XS = X0 * S, YS = Y0 * S, HP = inp.hashPad != null ? inp.hashPad : PAD;
+  /* ONE ROLL A HOUSE AT EVERY ZOOM (WORLD 19, 11/30, measured): every texel roll is made on (block + HP) * S + f, the whole painting's own
+     texels. HP (hashPad, a tile's VB_CPAD) already put the coarse rolls (rq below) there, but XS left it out, so a close tile rolled its
+     texels two blocks away from the whole painting: every per-house roll (a fire or a dark window, a tarp, a dug yard, a gang's tag, a
+     boarded window) and the ground's noise moved to other houses when he pinched in past the hand-over (on the demo's valley, an 8 x 8
+     box of lived-in houses: 92 of 307 lit texels where the same-scale tile had them, 39% of the day's texels different; two tiles from
+     different corners agree texel for texel). The whole painting (HP = PAD, no org) is unchanged; the tiles now roll as it does. */
+  var X0 = inp.org ? inp.org[0] | 0 : 0, Y0 = inp.org ? inp.org[1] | 0 : 0, NF = inp.NF || N, HP = inp.hashPad != null ? inp.hashPad : PAD, XS = (X0 + HP - PAD) * S, YS = (Y0 + HP - PAD) * S;
   /* the picture was drawn at 12 texels a block; Q scales every size in it, so a finer S is the same city at more pixels (RUN 10/19) */
   var Q = Math.max(1, Math.round(S / 12));
   var LOTS = inp.lots ? [] : null, FLATH = !!inp.flat;   /* __THE_HOUSES_STAND_UP_CLOSE__: the house lots it paints, and whether the models stand on them */

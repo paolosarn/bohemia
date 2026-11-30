@@ -170,6 +170,10 @@ const farOut = (fr) => fr.evaluate(() => { try { const zb = zoomBounds(); setZoo
           JSON.stringify(r.burnMsg) + ' ' + JSON.stringify(r.lootMsg) + ' open ground: ' + JSON.stringify(r.openMsg));
       }
       await farOut(d.fr); await d.page.waitForTimeout(2500);
+      /* WORLD 19 11/30: the painting re-bakes on a painter of its own (2 to 4 s on this box, more under load); a fixed 2.5 s wait raced it
+         (red on 3 to 5 of the 5 valleys run to run, the same on the tree before 11/30's builds). Wait for the painting that carries the
+         state to LAND, up to 40 s; the check below is unchanged */
+      for (let w = 0; w < 75; w++) { const ok2 = await d.fr.evaluate(() => { try { render(); } catch (e) {} const I = BohemiaWorldStateMap.info(); return !!(I && I.key && (VBC.key || '').indexOf(':ws' + I.key) >= 0 && !VBC.busy); }); if (ok2) break; await d.page.waitForTimeout(500); }
       const r2 = await d.fr.evaluate(() => { try { render(); } catch (e) {} return { I: BohemiaWorldStateMap.info(), key: VBC.key || '' }; });
       ok('V4 ' + code + (side ? ' sideways' : '') + ': the painting re-baked with the state, and the landmarks drawn', r2.key.indexOf(':ws' + r2.I.key) >= 0 && r2.I.drew && (r2.I.drew.camps + r2.I.drew.lairs + r2.I.drew.ruins + r2.I.drew.masts) >= 5,
         JSON.stringify(r2.I.drew));
