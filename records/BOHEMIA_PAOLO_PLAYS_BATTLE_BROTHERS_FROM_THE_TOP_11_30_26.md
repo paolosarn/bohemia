@@ -202,3 +202,17 @@ AROUND, GOOD FOR IT, GETS IT DONE, PROFESSIONALS...), the follower slots at 250/
 tells him when his rank goes up or a slot opens. FOR THE LANES: STAFF 4 makes the moment, inside the 9/20 law (nothing pops up,
 text comes from a mouth with a portrait): the rank-up and the new slot arrive on the phone feed as a post and from his best man's
 mouth with a face, the new rank's name said out loud. If his party-size growth is the Legends mod's, that waits on his word.
+
+## NOTE 13 (11/30): HE PLAYS WITH A MOD THAT ADDS RENOWN LAYERS
+HIS WORDS: 'I downloaded a mod that there's more renown layers and stuff. Look into that.'
+RESEARCHED (web search, two passes; nexusmods.com itself is outside this session's network, so the mod pages were read
+through search results only, NOT opened):
+- The best match: MaJin's Retinue Overhaul / 'Retinue Overhaul and Cart Expansion - ReMastered' (Nexus mod 1107): up to 10
+  follower seats instead of 5, each unlocking at a renown tier; seats past the fifth cost more (x2 for the 6th, x3 for the 7th);
+  every follower upgradable; a fully upgraded cart takes inventory from 180 to 400 slots and the roster from 20 to 24 (another
+  listing says 23).
+- The Legends mod: forum reports say the party size grows with renown there (not documented).
+- Other roster mods (one more slot for Lone Wolf and Gladiators; 18 fielded and 27 in the roster) are not renown-gated.
+NOT CONFIRMED WHICH MOD HE HAS: asked him its name (one question). When he names it, read its page and copy its renown
+layers the way rule 499(h) says (the mod's way first, then ours), into records/target/bb/renown.json's slots and STAFF 4's moment.
+Sources: nexusmods.com/battlebrothers/mods/1107, /332, /76, /445; steamcommunity.com/app/365360/discussions/3/3959288052804960391.
