@@ -13,6 +13,7 @@
       carries them at 0.2 or more each, every word draft
    H2 UNTIL HE MEETS ONE: of the road parties of act one over every district of the valley, by day and by night, at least 10 in
       100 are a healer while he has met none; with both met, between 1 and 4 in 100; a roll that keeps no list rolls as with both met
+      and the mountain lion (Battle Brothers' serpent: it waits unseen, springs and holds) at least 5 in 100 until met, under 5 after
    H3 THE FIRST TWO FIGHTS ARE NOT PUSHED: fight 0 is brigands (the lesson fight), fight 1 rolls the act's weight only (from_met)
    H4 THE HEAL IN THE RULES: a hurt bear's turn begins and it is 15% of its health back (Battle Brothers' Regeneration), the event says how much
    H5 THE ROLL KNOWS WHAT HE MET: the map's roll (bohemia_job_danger.js) hands the list to the fight's rules; NEW GAME forgets it
@@ -32,7 +33,7 @@ let pass = 0, fail = 0;
 const ok = (m, g, x) => { g ? pass++ : fail++; console.log((g ? '  ok   ' : '  FAIL ') + m + (x !== undefined ? '  [' + x + ']' : '')); };
 const read = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
 const N = JSON.parse(read('records/target/bb/bohemia_enemies.json'));
-const HEAL = ['bears', 'sloths'];
+const HEAL = ['bears', 'sloths'];   /* the factions a share counts (the lion's leg swaps it) */
 
 const ctx = engine(), F = ctx.FIGHT, DB = ctx.DB, ds = DB.boardKinds.districts;
 function share(metKinds, met, road) {
@@ -52,9 +53,12 @@ function share(metKinds, met, road) {
   ok('H1 THE DATA: road.until_met names the bear and the sloth (x' + (U && U.value.mult.bears) + ', x' + (U && U.value.mult.sloths) + ', from fight ' + (U && U.value.from_met) + '), act one carries them, draft',
     !!U && U.value.mult.bears > 1 && U.value.mult.sloths > 1 && U.value.from_met >= 2 && a1.bears >= 0.2 && a1.sloths >= 0.2 && U.draft === true && U.tuned === false, 'act one bears ' + a1.bears + ', sloths ' + a1.sloths); }
 /* H2, H3 */
-const unmet = share([], 3), both = share(['bears', 'sloths'], 3), none = share(null, 3), f0 = share([], 0), f1 = share([], 1), f1met = share(['bears', 'sloths'], 1);
+const lionShare = (mk) => { const was = HEAL.slice(); HEAL.length = 0; HEAL.push('lions'); const v = share(mk, 3); HEAL.length = 0; HEAL.push.apply(HEAL, was); return v; };
+const lionsUnmet = lionShare([]), lionsMet = lionShare(['bears', 'sloths', 'lions']);
+const unmet = share([], 3), both = share(['bears', 'sloths', 'lions'], 3), none = share(null, 3), f0 = share([], 0), f1 = share([], 1), f1met = share(['bears', 'sloths'], 1);
 ok('H2 UNTIL HE MEETS ONE: ' + unmet + ' in 100 road parties are a healer while he has met none (10 or more)', unmet >= 10);
-ok('H2   with both met it goes back to the act\'s weight: ' + both + ' in 100 (1 to 4); a roll with no list: ' + none, both >= 1 && both <= 4 && none === both);
+ok('H2   with every one met it goes back to the act\'s weight: ' + both + ' in 100 (1 to 4); a roll with no list: ' + none, both >= 1 && both <= 4 && none === both);
+ok('H2   THE SERPENT\'S GRAB too: the mountain lion ' + lionsUnmet + ' in 100 until he has fought one (5 or more), then ' + lionsMet + ' (under 5)', lionsUnmet >= 5 && lionsMet < 5 && N.road.until_met.value.mult.lions > 1);
 ok('H3 THE FIRST TWO FIGHTS ARE NOT PUSHED: fight 0 deals no road faction (' + f0 + ' in 100), fight 1 the act\'s weight only (' + f1 + ' = ' + f1met + ')', f0 === 0 && f1 === f1met);
 /* H4 */
 { ctx.setSeed(5); F.setup({ kind: 'ruin', deploy: false, formation: null, flat: true, party: { count: 2, faction: 'bears', days: 3, difficulty: 1 } });

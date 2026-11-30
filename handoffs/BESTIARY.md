@@ -1,6 +1,9 @@
 # BESTIARY (one file per lane, written only by BESTIARY; newest block on top)
 
-BESTIARY 5 (session_01GKDyuvtSGU3pW41HJEF4tD; VAMILY rule 499(h)(i), note 10; rules 495, 461(c)): 11/30 LATEST -- BUILD 11/30g THE HEALER IS MET, BUILT, NOT YET SEEN.
+BESTIARY 5 (session_01GKDyuvtSGU3pW41HJEF4tD; VAMILY rule 499(h)(i), note 10; rules 495, 461(c)): 11/30 LATEST -- BUILD 11/30h THE LION WAITS (on 11/30g THE HEALER IS MET), BUILT, NOT YET SEEN.
+- 11/30h: the audit's first gap closed: the mountain lion (our Battle Brothers serpent: waits unseen, springs, holds) joins road.until_met at x4:
+  2.0 -> 7.8 in 100 road parties until he has fought one (gate H2's lion leg). The Hexe and the Alp NOT pushed: their tricks' kinds (the
+  flock's preacher, the takers' darter) are in no 'first' phase mix, so their crews early would bring neither (record section 5b).
 Record: records/BOHEMIA_BESTIARY_FIVE_THE_HEALER_IS_MET_11_30_26.md. VOTE bestiary5-the-healer-is-met-11-30 (a clip: three men against one bear, the green +68, the bar filling).
 - (a) SEEN: the bear's and the sloth's heal (beginTurn, 15%) now plays on the glass: a green +N over the beast (#heals, 16 px), its bar held
   then filling with the healed part lit green (healShown, u._healOwed), a beat long, the whisper, the line, the veteran once (TEACH.healer).

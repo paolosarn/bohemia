@@ -98,6 +98,13 @@ THE GAPS, BIGGEST FEEL FIRST (Battle Brothers first, then ours; the lab-made law
      nest on the board that hatches if left), measured, never invented past what real DNA allows.
   5. THE OLD ORDER'S MACHINES (BESTIARY 4's handoff, 0 of 15 Battle Brothers types) follow.
 
+## 5b. THE FIRST GAP CLOSED, THE SAME ROUND (BUILD 11/30h - THE LION WAITS): THE SERPENT'S GRAB, MET
+The mountain lion is ours of Battle Brothers' serpent (the stalker brain: it lies unseen until a man is near, springs and holds him down,
+wired and seen) and came 2.0 road parties in 100 in act one. road.until_met now carries it at x4 until he has fought one: 7.8 in 100
+(9.5 once the healers are met), then the act's weight (3.2, the sample's). Measured on the same 348 rolls (gate THE HEALER IS MET, H2's lion
+leg). The Hexe's charm and the Alp's sleep stay where they are: the flock's preacher and the takers' darter are in no 'first' phase mix,
+so pushing their crews early would only bring the faithful and the head takers (Battle Brothers' Hexen and Alps come later too).
+
 ## 6. FOR JOBS 2: WHICH OF OURS IS WHICH (their handoff asked)
   Hunting Unholds   -> the bear, the sloth (built, 11/30e)
   Roaming Beasts    -> direwolves 35: the giant lion's pride or the cheetahs; nachzehrers 30: coyotes (they eat the dead); webknechts 30:
