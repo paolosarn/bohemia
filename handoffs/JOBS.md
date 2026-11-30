@@ -1,7 +1,7 @@
 # JOBS (one file per lane, written only by JOBS; newest block on top)
 
 JOBS TWO (session_01GKDyuunbmA8XDuHfDsuDVe): 11/30 LATEST -- BUILD 11/30b - GET IT BACK, BUILT, NOT YET SEEN (rules 499 note 6, 500; ask rows
-811, 812). VOTE jobs2-get-it-back-11-30 (STAND-IN: the stranger's card on the phone). Record records/BOHEMIA_JOBS_TWO_GET_IT_BACK_11_30_26.md.
+811, 812). VOTE jobs2-get-it-back-11-30 (STAND-IN: the stranger's card on the phone). Record records/BOHEMIA_JOBS_TWO_GET_IT_BACK_11_30_26.md. Content 2c51ac01d.
 - (a) kind stolen (GET IT BACK, Battle Brothers' Return Item): spot with a 30-minute read of the tracks, spot with the thieves' fight,
   client; five people (jb-stolen-*), one and two skulls, no town of their own.
 - (b) slices/bohemia_job_kinds.js makeLegs __EVERY_PLAIN_JOB_CAN_TURN__: k.turns (several turns, one roll; a single twist plays as
