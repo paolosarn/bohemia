@@ -141,6 +141,7 @@
 
   /* ---------- THE BAND, ROLLED BY THE FIGHT'S OWN SETUP ---------- */
   function metNow() { return Number(ls('bohemia.fight.met.v1', 0)) || 0; }
+  function metKindsNow() { var a = null; try { a = JSON.parse(ls('bohemia.fight.met_kinds.v1', '[]')); } catch (e) { a = null; } return Array.isArray(a) ? a : []; }
   function dayNow() { try { return loopDay() | 0; } catch (e) { return 1; } }
   function crewNow() { try { return crewCount() | 0; } catch (e) { return 3; } }
   function districtAt(at) { try { var t = om.at(at[0] | 0, at[1] | 0); return t ? t.district : null; } catch (e) { return null; } }
@@ -156,7 +157,7 @@
     var gy = false; try { gy = !!ctx.district && E.F.isGraveyard({ district: ctx.district }); } catch (e) {}
     /* FACTIONS 11/3 (records/target/bb/bohemia_enemies.json road): the ground he meets them on picks WHO they are (roadDistrict), never
        the board, which stays dealt from the seed alone */
-    var o = { auto: true, formation: null, party: P, met: ctx.met != null ? ctx.met : metNow(), district: gy ? ctx.district : null, roadDistrict: ctx.district || null, act: P.act };
+    var o = { auto: true, formation: null, party: P, met: ctx.met != null ? ctx.met : metNow(), metKinds: metKindsNow(), district: gy ? ctx.district : null, roadDistrict: ctx.district || null, act: P.act };   /* BESTIARY 5 (rule 499(i)): the kinds he has met, so a beast he never met comes sooner (road.until_met) */
     try { if (typeof isNight === 'function') o.night = !!isNight(); } catch (e) {}   /* the hour picks who walks (FACTIONS 11/3) */
     if (ctx.night != null) o.night = !!ctx.night;   /* JOBS 11/20 __THE_CARD_READS_THE_NIGHT__: a card reads a fight at its own hour and after the fights it comes after */
     ROLLN++;   /* a roll deals on the same rules a phone's slices play on: the slice in flight starts its run again */

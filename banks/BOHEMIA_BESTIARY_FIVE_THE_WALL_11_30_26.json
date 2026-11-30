@@ -1,0 +1,73 @@
+{
+ "before": false,
+ "road": {},
+ "first": {},
+ "wall": [
+  {
+   "faction": "bears",
+   "men": 1,
+   "them": 1,
+   "won_in_100": 17,
+   "heals_a_fight": 3,
+   "healed_a_fight": 133,
+   "heal_each": 44,
+   "down_a_fight": 0.83,
+   "stalls": 0
+  },
+  {
+   "faction": "bears",
+   "men": 3,
+   "them": 1,
+   "won_in_100": 33,
+   "heals_a_fight": 8.8,
+   "healed_a_fight": 556,
+   "heal_each": 63,
+   "down_a_fight": 2.17,
+   "stalls": 0
+  },
+  {
+   "faction": "bears",
+   "men": 6,
+   "them": 1,
+   "won_in_100": 83,
+   "heals_a_fight": 3.7,
+   "healed_a_fight": 235,
+   "heal_each": 64,
+   "down_a_fight": 1.67,
+   "stalls": 0
+  },
+  {
+   "faction": "sloths",
+   "men": 1,
+   "them": 1,
+   "won_in_100": 50,
+   "heals_a_fight": 5.3,
+   "healed_a_fight": 259,
+   "heal_each": 49,
+   "down_a_fight": 0.5,
+   "stalls": 0
+  },
+  {
+   "faction": "sloths",
+   "men": 3,
+   "them": 1,
+   "won_in_100": 33,
+   "heals_a_fight": 8.7,
+   "healed_a_fight": 558,
+   "heal_each": 64,
+   "down_a_fight": 2.33,
+   "stalls": 0
+  },
+  {
+   "faction": "sloths",
+   "men": 6,
+   "them": 1,
+   "won_in_100": 100,
+   "heals_a_fight": 3.8,
+   "healed_a_fight": 271,
+   "heal_each": 71,
+   "down_a_fight": 0.83,
+   "stalls": 0
+  }
+ ]
+}

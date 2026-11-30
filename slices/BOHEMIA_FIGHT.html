@@ -408,6 +408,9 @@ html[data-screen=tablet] #top,html[data-screen=computer] #top{left:50%;right:aut
   background:rgba(20,32,44,.82);border:1px solid #6a8fb0;filter:drop-shadow(rgba(0,0,0,.6) 0px 1px 0px);white-space:nowrap}
 #breath svg{vertical-align:-1px;margin-right:3px}
 /* STAMINA SEEN (rule 313): what their blows took off his breath, the breath tag's plate turned rust, a worn misprint under it */
+/* THE UNHOLD HEALS, SEEN (BESTIARY 5, rule 499(i)): the beast's heal over it, the breath tag's plate turned green and bigger, a green misprint under it */
+#heals .heal{position:fixed;z-index:3;padding:1px 7px;font-weight:800;font-size:16px;pointer-events:none;color:#dcffd4;white-space:nowrap;
+  background:rgba(12,40,16,.9);border:1px solid #5fbf6a;filter:drop-shadow(rgba(0,0,0,.6) 0px 1px 0px);text-shadow:1px 1px rgba(60,200,90,.5)}
 #winds .wind{position:fixed;z-index:3;padding:1px 6px;font-weight:700;font-size:12px;pointer-events:none;color:#f1c9a4;white-space:nowrap;
   background:rgba(46,24,14,.86);border:1px solid #9a5a3a;filter:drop-shadow(rgba(0,0,0,.6) 0px 1px 0px);text-shadow:1px 0 rgba(160,60,40,.45)}
 #winds .wind svg{vertical-align:-1px;margin-right:3px}
@@ -457,6 +460,7 @@ html[data-screen=tablet] #top,html[data-screen=computer] #top{left:50%;right:aut
 <div id="num"></div>
 <div id="breath"></div>
 <div id="winds"></div>
+<div id="heals"></div>
 <div id="hurts"></div>
 <div id="pick"></div>
 <div id="shotflash"></div>
@@ -2470,6 +2474,11 @@ const FIGHT = (function () {
        water, the camel the open desert); a beast faction is district_mult times as likely where its animal lives */
     if (RD && dr) DB.newEnemies.rows.forEach(function (o) { if (o.habitat && w[o.faction] !== undefined && o.habitat.indexOf(dr.ground) >= 0 && !(o.faction in (RD.holds || {}))) w[o.faction] *= RD.district_mult; });
     if (RD && S.night) Object.keys(RD.night).forEach(function (f) { if (w[f] !== undefined) w[f] *= RD.night[f]; });
+    /* THE HEALER IS MET (BESTIARY 5, rule 499(i), Paolo 11/30: 'Battle Brothers has unholds that regenerate a lot of health every turn...
+       We don't even have any enemies like that'): a beast he has never fought walks his road road.until_met's times as often until he
+       fights one (opts.metKinds: the factions this game has fought, kept by the page's start; a caller that keeps none rolls as before) */
+    const UM = RD && RD.until_met && RD.until_met.value;
+    if (UM && Array.isArray(opts.metKinds) && (opts.met || 0) >= UM.from_met) Object.keys(UM.mult).forEach(function (f) { if (w[f] !== undefined && opts.metKinds.indexOf(f) < 0) w[f] *= UM.mult[f]; });
     let r = rng() * ks.reduce(function (t, k) { return t + w[k]; }, 0);
     const f = ks.filter(function (k) { r -= w[k]; return r < 0; })[0] || ks[0];
     S.roadFaction = f;
@@ -8232,6 +8241,7 @@ function take() {
     else if (NOTE_BEATS[e.t] !== undefined) UI.anim.push({ k: 'note', e: e, dur: e.unplugged || e.hand ? beatMs() / 4 : beatMs() * NOTE_BEATS[e.t] });   /* __EVERY_TURN_READS__: a turn he closed himself holds the glass a sixteenth, no more */   /* his machines drop a sixteenth apart */
     else if (e.t === 'over') UI.anim.push({ k: 'over', e: e, dur: beatMs() });
     if (e.t === 'skill' && e.skill === 'back_door') { const u = FIGHT.byId(e.id); if (u && !walkOf(u)) u._at = { x: e.fx, y: e.fy }; }   /* BESTIARY 11/20: where he was until the door */
+    if (e.t === 'skill' && e.skill === 'regenerates') { const u = FIGHT.byId(e.id), n = UI.anim[UI.anim.length - 1]; if (u) u._healOwed = (u._healOwed || 0) + (e.hp | 0); if (n && n.e === e) n.dur = beatMs() * HEAL_HOLD; }   /* BESTIARY 5: its bar keeps what it had until the heal plays, and the heal holds the glass a beat */
   });
   /* when each motion was chosen (rule 274(c): a choice that comes after its grid point takes the next one) */
   const asked = performance.now(); for (let i = Math.max(0, n0 - 1); i < UI.anim.length; i++) if (UI.anim[i].askedAt === undefined) UI.anim[i].askedAt = asked;
@@ -8774,6 +8784,7 @@ const TEACH = {   /* draft:true; written in Spanglish, spoken through BohemiaSpa
   mechanic: 'Oye, shoot the one in back first. His machines drop.',
   kids: 'Those kids throw and run. Do not chase them. Shoot them.',
   heavy: 'Big suit shoves. Put your back to a wall.',
+  healer: 'Mira, it heals every turn. Hit it all at once.',   /* BESTIARY 5 (rule 499(i)): Battle Brothers' tip, 'concentrate damage rather than spread it' (bb_all/2071_Unhold.txt); draft:true */
   ring: 'See the orange stripes, compa? Step through and they swing free.'   /* FIXES 2 11/11, ask row 588: 17 words cut to 11 (the first fight's 12-word cap, rule 225(d)); draft:true */
 };
 /* the moment each queued line belongs to: past it, the line is dropped, never said late */
@@ -8788,7 +8799,8 @@ const TEACH_STILL = {
   mechanic: function () { return FIGHT.S.units.some(function (v) { return v.side === 'them' && FIGHT.racial(v, 'raise_undead') && FIGHT.onField(v); }); },
   kids: function () { return FIGHT.S.units.some(function (v) { return v.side === 'them' && FIGHT.racial(v, 'throw_net') && FIGHT.onField(v); }); },
   heavy: function () { return FIGHT.S.units.some(function (v) { return v.side === 'them' && FIGHT.racial(v, 'line_breaker') && FIGHT.onField(v); }); },
-  ring: function () { const u = FIGHT.current(); return !FIGHT.S.deploy && crewControlled(u) && ringsShown(u); }
+  ring: function () { const u = FIGHT.current(); return !FIGHT.S.deploy && crewControlled(u) && ringsShown(u); },
+  healer: function () { return Object.keys(UI.heals || {}).some(function (id) { const v = FIGHT.byId(id); return !!v && FIGHT.onField(v); }); }
 };
 function teachSoon(k) {
   const T = taughtNow(); UI.teachQ = UI.teachQ || [];
@@ -9409,6 +9421,9 @@ function startAnimHeard(a) {
     else if (e.t === 'skill' && e.skill === 'burst') { /* the rounds of the press speak for themselves */ }
     else if (e.t === 'skill' && e.skill === 'call_lands') { sfx('shot', { side: u.side }); pop(u, '', '#e04030', false, e.n ? 'The roof hits ' + e.n + '.' : 'The roof hits nothing.'); }
     else if (e.t === 'skill' && e.skill === 'charge') { sfx('door_drag'); pop(u, 'CHARGE', '#e8a07c', false, u.name + (u.beast ? ' puts its head down and runs at ' : ' runs straight at ') + nameOf(e.to) + '.'); }   /* BESTIARY 11/11: a man runs straight in (the water outlaw); draft:true */
+    else if (e.t === 'skill' && e.skill === 'regenerates') healPlays(u, e, a.at, B);   /* BESTIARY 5 (rule 499(i)) */
+    else if (e.t === 'skill' && e.skill === 'flings') { const t = FIGHT.byId(e.to); sfx('swing_air'); later(function () { sfx('body_land', { side: t ? t.side : null }); }, B * 0.4);   /* BESTIARY 5: the unhold's Fling Back had no picture of its own (the 'uses' line); draft:true */
+      if (t) pop(t, 'THROWN', '#e8a07c', true, u.name + (u.beast ? ' throws ' + t.name + ' over its back.' : ' throws ' + t.name + ' over his shoulder.')); }
     else if (e.t === 'skill' && e.skill === 'feeds') { pop(u, 'FEEDS', '#c06050', false, u.name + ' eats from ' + nameOf(e.to) + ' and gets back up.'); }
     else if (e.t === 'skill' && e.skill === 'hook') { sfx('swing_air'); pop(u, e.hit ? 'HOOK' : '', '#e8c39c', false, u.name + (e.hit ? ' hooks ' + nameOf(e.to) + ' into the wall.' : ' swings the hook at ' + nameOf(e.to) + ' and misses.')); }
     else if (e.t === 'skill') pop(u, '', '#9cc3e8', false, u.name + ' uses ' + perkName(e.skill) + (e.to ? ' on ' + nameOf(e.to) : '') + '.');
@@ -9533,6 +9548,47 @@ function tagOver(el, v, gap, k) {
     else y = Math.max.apply(null, hit.map(function (b) { return b.y + b.h; })) + 2; }
   laid.push({ x: x, y: y, w: w, h: h });
   el.style.left = x + 'px'; el.style.top = Math.round(y) + 'px';
+}
+/* THE UNHOLD HEALS, SEEN (BESTIARY 5, VAMILY rule 499(i), Paolo 11/30: 'Battle Brothers has unholds that regenerate a lot of health
+   every turn, enough to notice, especially for a one-man lone wolf playstyle... We don't even have any enemies like that'). The rules
+   heal the bear and the sloth 15% at the start of each turn (Battle Brothers' Regeneration, bb_all/1661_Regeneration.txt) and it was
+   said only as a line in the kept feed: nothing on the glass. Battle Brothers floats the green number off the unhold and fills its bar.
+   Ours, on the beat, a beat long: the green +N over the beast (the breath tag's plate, green and bigger), its bar held where it was
+   until the heal plays and then filling over three quarters of a beat with the part that came back lit green, a green ring, the tape's
+   whisper (SOUNDS owes the wound closing), the line in the kept feed, and the first time on this phone his veteran: hit it all at once.
+   A beast in the dark heals unseen. UI.healLog keeps the last forty, for the gates */
+const HEAL_GREEN = '#7ee08a', HEAL_BEATS = 1.5, HEAL_HOLD = 1, HEAL_FILL = .75;
+function healPlays(u, e, at, B) {
+  if (!u) return;
+  const g = e.hp | 0;
+  u._healOwed = Math.max(0, (u._healOwed || 0) - g);
+  (UI.heals = UI.heals || {})[u.id] = { at: at, hp: g, B: B };
+  const seen = u.side === 'you' || FIGHT.shown(u);
+  UI.healLog = (UI.healLog || []).concat([{ id: u.id, kind: u.kind, hp: g, round: FIGHT.S.round, at: at, seen: seen }]).slice(-40);
+  if (!seen) return;
+  sfx('ghost_whisper', { side: u.side });
+  const box = document.getElementById('heals');
+  if (box) { const el = document.createElement('div'); el.className = 'heal'; el.dataset.id = u.id; el.dataset.until = String(at + B * HEAL_BEATS); el.textContent = '+' + g; box.appendChild(el); }
+  pop(u, '+' + g, HEAL_GREEN, true, u.name + ' heals: +' + g + ' health (' + Math.max(0, u.hp) + ' of ' + u.hpMax + ').');   /* draft:true */
+  teachSoon('healer');
+}
+/* the health its bar shows: what it had until the heal plays, then filling; null when no heal is owed or playing */
+function healShown(v, now) {
+  const owed = v._healOwed || 0, h = UI.heals && UI.heals[v.id];
+  let g = 0, k = 1;
+  if (h && now - h.at < h.B * HEAL_BEATS) { g = h.hp; k = Math.max(0, Math.min(1, (now - h.at) / (h.B * HEAL_FILL))); }
+  if (!owed && !g) return null;
+  const top = Math.max(0, v.hp - owed), from = Math.max(0, top - g);
+  return { hp: from + (top - from) * k, from: from };
+}
+function placeHeals() {
+  const box = document.getElementById('heals'); if (!box || !box.firstChild) return;
+  const now = performance.now();
+  Array.from(box.children).forEach(function (el) {
+    const v = FIGHT.byId(el.dataset.id);
+    if (!v || now > Number(el.dataset.until) || !(v.side === 'you' || FIGHT.shown(v))) { el.remove(); return; }
+    tagOver(el, v, 10, 0);
+  });
 }
 function placeBreath() {
   const el = document.getElementById('breath'); if (!el) return;
@@ -9804,6 +9860,7 @@ function skipTurn() {
   UI.skip = false;
   const S = FIGHT.S, r0 = S.round, all = [];
   UI.anim.forEach(function (a) { if (a.k === 'step') { const v = FIGHT.byId(a.e.id); if (v) v._at = undefined; } }); UI.anim = [];
+  S.units.forEach(function (v) { v._healOwed = 0; });   /* BESTIARY 5: a skipped turn's heal is not owed to the bar */
   for (let guard = 0; guard < 2000 && !S.over; guard++) {
     const u = FIGHT.current(); if (!u || crewControlled(u) || (UI.auto && S.round !== r0)) break;
     S.byHand = !UI.auto; try { FIGHT.aiStep(u); } catch (e) { turnBroke(u, e); } all.push.apply(all, S.events); S.events = [];
@@ -10188,7 +10245,7 @@ function camLayer() {
     c.style.cssText = 'position:fixed;left:0;top:0;width:100vw;height:100vh;z-index:2;pointer-events:none;display:none;image-rendering:pixelated';
     cv.parentNode.insertBefore(c, cv.nextSibling);
     const st = document.createElement('style'); st.id = 'killcamcss';
-    st.textContent = 'body.cutting #breath,body.cutting #hurts,body.cutting #num,body.cutting #pick,body.cutting #winds{visibility:hidden}';
+    st.textContent = 'body.cutting #breath,body.cutting #hurts,body.cutting #num,body.cutting #pick,body.cutting #winds,body.cutting #heals{visibility:hidden}';
     document.head.appendChild(st);
   }
   if (c.width !== cv.width || c.height !== cv.height) { c.width = cv.width; c.height = cv.height; }
@@ -12200,7 +12257,9 @@ function drawMan(v, tw, th) {
       TENT_MARK.forEach(function (row, j) { for (let i = 0; i < row.length; i++) if (row[i] === '#') { mkCell(c0 + i * k, r0 + j * k, k, k, CAMP_MARK); } });
       mkOff(); v._camp = { x: (c0 + k) * MKU / DPR, y: r0 * MKU / DPR, at: now }; }
     cx.fillStyle = '#9aa6b0'; cx.fillRect(bx, by, bw * Math.max(0, (v.armB + v.armH) / Math.max(1, v.armBMax + v.armHMax)), BAR_PT);
-    cx.fillStyle = you ? '#8fae6a' : '#c4553f'; cx.fillRect(bx, by + BAR_PT + 1, bw * Math.max(0, v.hp / v.hpMax), BAR_PT);
+    const hs = healShown(v, now);   /* BESTIARY 5: a heal fills its bar on the beat, the part that came back lit green */
+    cx.fillStyle = you ? '#8fae6a' : '#c4553f'; cx.fillRect(bx, by + BAR_PT + 1, bw * Math.max(0, (hs ? hs.hp : v.hp) / v.hpMax), BAR_PT);
+    if (hs && hs.hp > hs.from) { cx.fillStyle = HEAL_GREEN; cx.fillRect(Math.round(bx + bw * hs.from / v.hpMax), by + BAR_PT + 1, Math.max(1, Math.round(bw * (hs.hp - hs.from) / v.hpMax)), BAR_PT); }
     chipOn(v, bx, by, bw, now);   /* THE PUNCH: what the blow took stays bright on his bars, then drains */
     /* WHAT THE BLOW TAKES, ON HIS BARS (one tap to see): the part of his armour and of his health one hit takes, blinking on
        the beat, before the second tap */
@@ -14118,11 +14177,11 @@ function frame(now) {
   /* the board draws whatever the director threw (COMBAT [the fight is broken live]: a throw in tick skipped the draw, so a broken
      turn froze the picture too) */
   try { tick(now); } catch (e) { frameErr(e, now); }
-  try { draw(now); if (UI.cut) cutAfter(now); UI.tagsLaid = []; placePick(); placeTag(); placeBreath(); placeWinds(); placeHurts(); tickShot(now); tickWhy(now); tickVet(now); hauntTick(); teachNext(); tickCall(now); oddsTick(now); keptTick(); roundSkip(); if (++hudN % 6 === 0) hud(); }
+  try { draw(now); if (UI.cut) cutAfter(now); UI.tagsLaid = []; placePick(); placeTag(); placeBreath(); placeWinds(); placeHeals(); placeHurts(); tickShot(now); tickWhy(now); tickVet(now); hauntTick(); teachNext(); tickCall(now); oddsTick(now); keptTick(); roundSkip(); if (++hudN % 6 === 0) hud(); }
   catch (e) { frameErr(e, now); }
 }
 function frameErr(e, now) { if (!UI.lastErr || now - UI.lastErr > 2000) { UI.lastErr = now; setTimeout(function () { throw e; }); } }
-const MET_KEY = 'bohemia.fight.met.v1';
+const MET_KEY = 'bohemia.fight.met.v1', MET_KINDS_KEY = 'bohemia.fight.met_kinds.v1';
 function start() {
   const o = window.FIGHT_OPTS || {};
   window.__FIGHT_T = { start: performance.now() };   /* the start's own clock (bakeBoard adds its steps) */
@@ -14139,7 +14198,16 @@ function start() {
   /* THE ROAD SETS THE ENEMY (COMBAT [bestiary]): how many fights this phone has opened, so his first stays the lesson fight */
   let met = 0; try { met = Number(localStorage.getItem(MET_KEY)) || 0; localStorage.setItem(MET_KEY, String(met + 1)); } catch (_e) {}
   if (o.met === undefined) o.met = met;
+  /* THE HEALER IS MET (BESTIARY 5, rule 499(i)): the factions this game has fought, read by the road's roll (road.until_met), and this
+     fight's own added the moment it begins (met is a fight begun: he has seen it) */
+  let metKinds = []; try { metKinds = JSON.parse(localStorage.getItem(MET_KINDS_KEY) || '[]') || []; } catch (_e) {}
+  if (o.metKinds === undefined) o.metKinds = metKinds;
   FIGHT.setup(o);
+  try { const rows = (DB.newEnemies && DB.newEnemies.rows) || [], now = metKinds.slice();
+    [FIGHT.S.roadFaction || (o.party && !Array.isArray(o.party) && o.party.faction)].concat(FIGHT.S.units.filter(function (u) { return u.side === 'them'; })
+      .map(function (u) { const r = rows.filter(function (x) { return x.id === u.kind; })[0]; return r && r.faction; }))
+      .forEach(function (f) { if (f && now.indexOf(f) < 0) now.push(f); });
+    if (now.length > metKinds.length) localStorage.setItem(MET_KINDS_KEY, JSON.stringify(now)); } catch (_e) {}
   if (o.seed === undefined && o.deal !== undefined) SEED = ((Date.now() >>> 0) ^ Math.imul(o.deal >>> 0, 2654435761)) >>> 0;   /* FINISHER 11/2: fresh dice after the kept deal */
   /* change 10(e): the same fight opened again (a fresh page: the tab died, a phone call) goes on from his last turn's start;
      AGAIN, or a fight started on this page, starts clean and clears the copy */
@@ -14147,7 +14215,8 @@ function start() {
   if (!UI.resumed) { keptClear(); haunt(); }   /* 134(e): in act one a ghost is one of the dead (before the board loads their bodies) */
   UI.hauntSeen = null; UI.hauntName = null;
   UI.wipe = null; UI.dodge = {}; UI.stains = []; UI.drops = []; UI.flash = {}; UI.fleeArm = 0; document.getElementById('bflee').classList.remove('arm'); UI.call = null; UI.callQ = null; UI.callOdds = false; UI.callBetter = null; UI.callLastAt = 0; UI.calls = []; UI.callLast = false; UI.callCrewMax = 0; UI.callFallSeen = -1; UI.fallN = 0; document.getElementById('call').style.display = 'none'; document.body.classList.remove('wiped'); document.getElementById('wipe').style.display = 'none';   /* rule 143: a new fight starts clean */
-  UI.anim = []; UI.pops = []; UI.beats = 0; UI.feedLines = []; FIGHT.S.events = []; clearTimeout(UI.beatT); UI.beatFor = null; UI.onBeat = []; SONG.read = -1e9;
+  UI.anim = []; UI.pops = []; UI.beats = 0; UI.feedLines = []; UI.heals = {}; UI.healLog = []; { const hb = document.getElementById('heals'); if (hb) hb.innerHTML = ''; }   /* BESTIARY 5 */
+  FIGHT.S.events = []; clearTimeout(UI.beatT); UI.beatFor = null; UI.onBeat = []; SONG.read = -1e9;
   UI.lastMan = null;   /* __THE_LAST_HIT_ON_THE_CARD__ */
   UI.vet = null; UI.teachQ = []; UI.tapped = false; UI.pend = null; document.getElementById('vet').style.display = 'none';
   UI.why = null; UI.whyDone = false; UI.whySaid = null; document.getElementById('why').style.display = 'none';   /* __THE_WHY_LINE__ */

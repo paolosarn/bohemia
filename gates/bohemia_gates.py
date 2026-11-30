@@ -2446,6 +2446,12 @@ GATES = [
      '(Battle Brothers\' arena guard at half), the math past the job\'s most fills a thinned faction and sends men a rung up, and a champion '
      'is rolled Battle Brothers\' way (none on one star, about half the three-star late bands) with his numbers, his skull, his kit at the '
      'top and a prize that always drops (records/BOHEMIA_BESTIARY_FOUR_THE_ENEMY_GROWS_AND_CHAMPIONS_11_27_26.md).', True),
+    ('THE HEALER IS MET', ['node', 'gates/the_healer_is_met_gate.js'],
+     'BESTIARY 5 11/30, rule 499(i) (Paolo 11/30: \'Battle Brothers has unholds that regenerate a lot of health every turn... We don\'t '
+     'even have any enemies like that\'): the bear and the sloth heal 15% a turn and the glass shows it (a green +N over the beast, its bar '
+     'held and filling on the beat, the whisper, the veteran\'s line once); until he has fought one they walk his road eight times as often '
+     '(18 in 100 road parties, was 0.6), from his third fight; the page keeps what he met and NEW GAME forgets it; the unhold\'s throw plays '
+     'its own picture (records/BOHEMIA_BESTIARY_FIVE_THE_HEALER_IS_MET_11_30_26.md).', True),
     ('GET IT BACK', ['node', 'gates/get_it_back_gate.js'],
      'JOBS 2 11/30, Paolo\'s note 6 (rules 494, 500): Battle Brothers\' Return Item built (follow the tracks, the thieves, back), its two '
      'turns at its shares (a worse crowd 15, a stranger\'s offer 15: sell and the job is lost with the town), a worse crowd one time in ten on '

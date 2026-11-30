@@ -1,5 +1,27 @@
 # BESTIARY (one file per lane, written only by BESTIARY; newest block on top)
 
+BESTIARY 5 (session_01GKDyuvtSGU3pW41HJEF4tD; VAMILY rule 499(h)(i), note 10; rules 495, 461(c)): 11/30 LATEST -- BUILD 11/30g THE HEALER IS MET, BUILT, NOT YET SEEN.
+Record: records/BOHEMIA_BESTIARY_FIVE_THE_HEALER_IS_MET_11_30_26.md. VOTE bestiary5-the-healer-is-met-11-30 (a clip: three men against one bear, the green +68, the bar filling).
+- (a) SEEN: the bear's and the sloth's heal (beginTurn, 15%) now plays on the glass: a green +N over the beast (#heals, 16 px), its bar held
+  then filling with the healed part lit green (healShown, u._healOwed), a beat long, the whisper, the line, the veteran once (TEACH.healer).
+  Fling Back plays its own picture (THROWN). No new block or hook (FIGHT 28/422/0).
+- (a) MET: bohemia_enemies.json road: the bear and the sloth up in act one (0.25/0.2) and road.until_met {from_met 2, x8}: a beast he has
+  never fought walks his road eight times as often (roadOpts reads opts.metKinds; the fight's start keeps bohemia.fight.met_kinds.v1;
+  bohemia_job_danger.js hands it; the alpha's and demo's forget lists drop it). 0.6 -> 18.4 in 100 road parties; met by road fight 8: 8 -> 74 in 100.
+  THE WALL: one bear beats a lone man 83 in 100, three men 67, six men lose to it 17.
+- (b) THE AUDIT: tools/bohemia_bestiary_five_every_beast_trick.js --md (the table in the record, section 5). Every flag we have is wired and
+  seen now. GAPS, in order: (1) MET: the Hexe's charm (the flock's preacher 1.1 in 100) and the Alp's sleep (the takers' darter 0.6) into
+  road.until_met, measured first; (2) the coyote that has eaten grows (Battle Brothers' nachzehrer sizes); (3) the big cats DRAG a man off
+  his line (the serpent's Drag); (4) a clutch that hatches (the eggs, the saplings, the split), lab-real only; (5) then (c) the Old Order's
+  Machines (BESTIARY 4's block below: 0 of 15 types).
+- TOOLS: tools/bohemia_bestiary_five_the_healer_met.js (--before --part road,first,wall --runs --n --json; the wall part is slow: run
+  --n 6 alone), tools/bohemia_bestiary_five_the_healer_clip.js (the clip and the card's first frame). Gate THE HEALER IS MET 12/0 (about 60 s).
+- FOR SOUNDS: the heal plays ghost_whisper as a stand-in; a 'beast_heals' sound (the wound closing) is theirs to make.
+- FOR WORLD: a road party the map draws as two men can turn out a bear at the meet card (the faction is rolled at the door, cityHandOver);
+  Battle Brothers draws the unhold on the map. Named, not built (the map's party drawing is WORLD's).
+[bb Battle Brothers' unhold stands in the hills from the first day; the green number teaches you to hit it all at once]
+[analog horror: the wound closes on the tape's whisper, and the number over it is green like an old terminal]
+
 HANDOFF READY (session_01GKDyus69ru62vF18nJMSBU, BESTIARY 4, context near its budget, 11/29): two builds live (11/27zzb THE ENEMY GROWS,
 11/28n EVERY GANG IS HARD); a fresh BESTIARY opens on this block. THE JOB, from the routine 'BESTIARY 4: the bestiary floor' (rules 482, 493, 495, the
 beasts law's floor): THE COUNT IS DONE, records/BOHEMIA_BESTIARY_FOUR_THE_ROSTER_AGAINST_THE_FLOOR_11_29_26.md: the floor is met with no margin (75 types in

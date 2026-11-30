@@ -1,0 +1,39 @@
+{
+ "before": true,
+ "road": {
+  "never met a healer": {
+   "rolls": 348,
+   "healers": 2,
+   "in_100": 0.6,
+   "by": {
+    "bears": 1,
+    "sloths": 1
+   }
+  },
+  "met the bear": {
+   "rolls": 348,
+   "healers": 2,
+   "in_100": 0.6,
+   "by": {
+    "bears": 1,
+    "sloths": 1
+   }
+  },
+  "met both": {
+   "rolls": 348,
+   "healers": 2,
+   "in_100": 0.6,
+   "by": {
+    "bears": 1,
+    "sloths": 1
+   }
+  }
+ },
+ "first": {
+  "by_road_fight_3": 3,
+  "by_road_fight_5": 3,
+  "by_road_fight_8": 8,
+  "by_road_fight_12": 10
+ },
+ "wall": []
+}
