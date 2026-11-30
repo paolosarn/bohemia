@@ -36,7 +36,12 @@ const PORT = 8917;   /* a port no other gate holds (8873 is three gates') */
 const BEFORE = { phone: { open: 132, third: 169, four: 10, scrolls: 2 }, computer: { open: 132, third: 169, four: 10, scrolls: 0 } };   /* four: the taps for the first four steps (open, the third man, the armour, his level); the fifth was impossible */
 /* THE BUDGET: this round's screen counts 98 open and 121 with a man picked (his PERK tab waiting) on both; the gate holds the gain, a little room
    for a word added where it earns its place, never back toward the 10/25 screen (rule 178: a gate is a floor) */
-const BUDGET = { open: 105, third: 130 };
+/* RAISED 11/30 BY CHARACTER 6, by exactly what it measured and no more (VAMILY rule 499(j), Paolo 11/30: a man read by his stars, 'stars
+   in melee defense, melee offense, and health'; the coordinator: name the stats in Battle Brothers' words with his beside them): the
+   screen counted 104 open and 124 with the third man, one and six under the old 105 and 130; the stat's name on a starred row's bar
+   is +3 open (a man has at most three starred stats) and the eight picks named on the level-up are +8 (132). The budget is that plus
+   one, still far under the 10/25 screen's 132 and 169; the rest of the rule stands. records/BOHEMIA_CHARACTER_SIX_HIS_STARS_PLAINLY_11_30_26.md */
+const BUDGET = { open: 108, third: 133 };
 let pass = 0, fail = 0;
 const ok = (m, g, x) => { g ? pass++ : fail++; console.log((g ? '  ok   ' : '  FAIL ') + m + (x !== undefined ? '  [' + x + ']' : '')); };
 

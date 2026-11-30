@@ -2461,6 +2461,13 @@ GATES = [
      'BESTIARY 5 11/30, rule 499(i), the audit\'s gap 3: Battle Brothers\' serpent Drag (6 AP, 20 fatigue) as the big cat\'s: the man it '
      'holds down hauled onto its tile while it backs away, only when that takes him further from his friends; his wall and guard end '
      '(records/BOHEMIA_BESTIARY_FIVE_THE_HEALER_IS_MET_11_30_26.md section 5c).', True),
+    ('HIS STARS, PLAINLY', ['node', 'gates/his_stars_plainly_gate.js', '--plant'],
+     'CHARACTER 6 11/30, rule 499(j) (Paolo 11/30, note 11: \'stars in melee defense, melee offense, and health... ideally I would want '
+     'him to have stars in fatigue\'): Battle Brothers\' word with his beside it from one table (FATIGUE (stamina), RESOLVE (confidence), '
+     'INITIATIVE (speed), HITPOINTS (health)); on his phone a starred stat\'s bar names it on the crew card, all eight picks named on the '
+     'level-up, every name whole and 11 px or more (on its side a short bar drops the name rather than cut it); the hall as the game lays '
+     'it shows a man\'s stars side by side over their stat, never stacked into an arrow, and a held finger names each stat in both words; '
+     'five planted defects each turn their leg red (records/BOHEMIA_CHARACTER_SIX_HIS_STARS_PLAINLY_11_30_26.md). about 4 min', True),
     ('GET IT BACK', ['node', 'gates/get_it_back_gate.js'],
      'JOBS 2 11/30, Paolo\'s note 6 (rules 494, 500): Battle Brothers\' Return Item built (follow the tracks, the thieves, back), its two '
      'turns at its shares (a worse crowd 15, a stranger\'s offer 15: sell and the job is lost with the town), a worse crowd one time in ten on '

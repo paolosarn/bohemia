@@ -1,5 +1,30 @@
 # CHARACTER (05) -- the lane's own handoff block (newest first)
 
+CHARACTER SIX (character-six-01gkdyut, the coordinator's VAMILY 11/30, the successor of CHARACTER 5; VAMILY rule 499(h)(j)): 11/30 (bd) LATEST -- *** SHIPPED BUILD 11/30q HIS STARS, PLAINLY (rule 499(j), note 11; CHARACTER 5's (bc), built). ***
+TAB: CREW (the crew card and a man's level-up), RUN (a town's hall); VOTE (character6-his-stars-plainly-11-30). Record: records/BOHEMIA_CHARACTER_SIX_HIS_STARS_PLAINLY_11_30_26.md.
+WHAT: Battle Brothers first (the Talents page: stars beside the attribute bar, the name under the mouse), then ours for a phone. ONE TABLE
+(engine/bohemia_stats.js HIS, say(), starWords()): FATIGUE (stamina), RESOLVE (confidence), INITIATIVE (speed), HITPOINTS (health), the
+skills (attack), the defences his word none. A starred stat's bar on the crew card names it after the number, his word in brackets (11 px,
+under the tick); the level-up names all eight picks; a tap says both words and the stars. THE HALL upright: the stars were 5 px marks stacked
+into an arrow (UI 9's dense row); now the kit's 7 px star side by side on top of their stat (a 10 px strip), a held finger names each stat in
+both words. engine/bohemia_roster.js STAT_NAME (Battle Brothers' words) untouched.
+NOT DONE, SAID: the hall on its side keeps UI 9's marks (MEASURED: the small hall at the last step fills the glass, 257 of 257 px; the strip
+sent it to UI FOUR's tight step, the followers' lines to a held finger); the crew card on its side has 70 px bars, so no names there (the
+level-up on its side names without his word). The crew screen's count budget raised +3 open, +8 level-up, with the reason in the gate (NOTE on
+UI's board). He FEELS each stat in a fight is COMBAT's (COMBAT SEVEN's SHIELD THE NEW MAN).
+PROOF: HIS STARS, PLAINLY 8/0 and 13/0 with five plants (new, in the suite); STATS ARE BARS IN HIS ORDER 38/0, THE COMPANY SCREEN 48/0, NO LINE
+CUT 12/0, ROSTER SCREEN 15/0, EVERY LEVEL WAITS 12/0, CARD FOLD 18/0, PERKS FIT 10/0, STAT ICONS 5/0, ARMOUR HE WEARS 18/0, HEAVY ARMOUR 8/0;
+red on clean main d100429b0 the same way, not mine: SCROLLING IS ILLEGAL 36/1 (N3), CLIMBING (line 59), ROSTER AND POSTS LOOK 25/3,
+SETTLEMENT SCREEN (the follower button waits to be earned, STAFF 3), THE MAN'S SHEET 6/1.
+NEXT (in order): (1) the hiring screen as Battle Brothers' fuller hire (rule 499(d) 'certified killers only'): a held finger on a hall man
+says his stars whole (starWords is ready; the card's own data-tip belongs to UI 9's fit, so join, never replace); (2) CHARACTER 5's queue:
+the three town grass coats (town_23, town_28, woman_1) and the NO RAINBOW ON A PERSON debt, the ponchos, the keepers' skull when the cell
+has headroom.
+CARD: node tools/bohemia_character_six_his_stars_card.js --before <git worktree of the sha before>.
+NEVER send_later or anything that waits on a tap (461(c)); gates in the foreground with a timeout.
+[bb Battle Brothers names a brother's talent under the mouse; a phone has no mouse, so ours writes it on the bar.]
+[analog horror: the names sit on the same yellowed tag as the number, typed onto a personnel file thirty years ago.]
+
 CHARACTER FIVE (character-five-01gkdyus, the routine 'CHARACTER 5: the stats he raises' 11/30 20:57, VAMILY rule 499): 11/30 (bc) LATEST -- *** HANDOFF READY: this chat is past its working memory; the job below is MEASURED, NOT BUILT. A fresh CHARACTER opens on it. ***
 THE JOB (records/BOHEMIA_PAOLO_PLAYS_BATTLE_BROTHERS_FROM_THE_TOP_11_30_26.md note 1, item 2): he raises STAMINA [Fatigue], CONFIDENCE
 [Resolve] and SPEED [Initiative] on his Lone Wolf; check the man's card shows those three in plain words a phone reads, and a level up lets

@@ -954,20 +954,20 @@ function drawCard(){
     (window.BohemiaStats ? BohemiaStats.ORDER : C.STATS).forEach(function(k){ var b = document.createElement('button'); b.type = 'button'; b.dataset.raise = k; b.className = S.raise.keys.indexOf(k) >= 0 ? 'on' : '';
       var on = S.raise.keys.indexOf(k) >= 0, sh = shownL(k);
       b.dataset.shown = on ? sh + rl.gains[k] : sh;
-      if(window.BohemiaStats) BohemiaStats.row(k, {into:b, icon:'span', n:on ? sh + rl.gains[k] : sh, from:on ? sh : null, delta:rl.gains[k], stars:m.stars[k] | 0, ceil:BohemiaStats.ceilingOf(m, k, sh), glass:!on, label:C.STAT_NAME[k]});
+      if(window.BohemiaStats) BohemiaStats.row(k, {into:b, icon:'span', n:on ? sh + rl.gains[k] : sh, from:on ? sh : null, delta:rl.gains[k], stars:m.stars[k] | 0, ceil:BohemiaStats.ceilingOf(m, k, sh), glass:!on, label:SAYK(k), name:true});   /* CHARACTER 6 (rule 499(j)): every pick named, so stamina, confidence and speed are found by word */
       else { var n1 = document.createElement('span'); n1.setAttribute('aria-label', C.STAT_NAME[k]); b.appendChild(n1);
         var n0 = document.createElement('span'); n0.className = 'v'; n0.textContent = sh; var n2 = document.createElement('b'); n2.textContent = '+' + rl.gains[k]; n0.appendChild(n2); b.appendChild(n0); }
-      b.title = C.STAT_NAME[k];
+      b.title = SAYK(k);
       /* ==== end __UI_THREE_STATS__ ==== */
       b.addEventListener('click', function(){ var ks = S.raise.keys, i = ks.indexOf(k); if(i >= 0) ks.splice(i, 1); else { if(ks.length >= rl.pick) ks.shift(); ks.push(k); }
-        var l2 = rl.pick - ks.length; say(C.STAT_NAME[k] + (ks.indexOf(k) >= 0 ? ' +' + rl.gains[k] + '.' : ' left as it is.') + (l2 > 0 ? ' Pick ' + l2 + ' more.' : ' RAISE THEM puts them on him.')); drawCard(); });
+        var l2 = rl.pick - ks.length; say(SAYK(k) + (ks.indexOf(k) >= 0 ? ' +' + rl.gains[k] + '.' : ' left as it is.') + (l2 > 0 ? ' Pick ' + l2 + ' more.' : ' RAISE THEM puts them on him.')); drawCard(); });
       lg.appendChild(b); });
     lu.appendChild(lg);
     var go = document.createElement('button'); go.type = 'button'; go.className = 'pick'; go.id = 'raise';
     go.textContent = left > 0 ? 'PICK ' + left + ' MORE' : 'RAISE THEM'; go.disabled = left > 0;
     go.addEventListener('click', function(){ var got = C.raise(m, S.raise.keys); if(!got) return; m.gained = got; S.raise = null; saveClimb(); post('raise', {who:m.name, stats:got}); sfx('equip');
       if(m.points > 0) S.tab = 'perk';   /* the perk is next: its tab opens itself */
-      say(m.name + ': ' + Object.keys(got).map(function(k){ return C.STAT_NAME[k] + ' +' + got[k]; }).join(', ') + '.' + (m.points > 0 ? ' Now one perk.' : '')); draw(); });
+      say(m.name + ': ' + Object.keys(got).map(function(k){ return SAYK(k) + ' +' + got[k]; }).join(', ') + '.' + (m.points > 0 ? ' Now one perk.' : '')); draw(); });
     lu.appendChild(go); el.appendChild(lu);
   } else {
     var st = document.createElement('div'); st.className = 'stats';
@@ -991,8 +991,8 @@ function drawCard(){
       else { var v = document.createElement('span'); v.textContent = shown; if(m.stars[k]){ var s = document.createElement('span'); s.className = 'stars'; s.textContent = stars(m.stars[k]); v.appendChild(s); }
         r.appendChild(a); r.appendChild(v); }
       /* ==== end __UI_THREE_STATS__ ==== */
-      r.dataset.stat = k; r.dataset.shown = shown; r.title = C.STAT_NAME[k]; r.setAttribute('role', 'button');
-      r.addEventListener('click', function(){ say(C.STAT_NAME[k] + ' ' + shown + (gearPart ? ' (' + m.stats[k] + ' his own, ' + (gearPart > 0 ? '+' : '') + gearPart + ' from what he wears)' : '') + (m.stars[k] ? ', ' + m.stars[k] + (m.stars[k] === 1 ? ' star' : ' stars') + ': it climbs faster' : '') + '. ' + (STAT_SAYS[k] || '')); });
+      r.dataset.stat = k; r.dataset.shown = shown; r.title = SAYK(k); r.setAttribute('role', 'button');
+      r.addEventListener('click', function(){ say(SAYK(k) + ' ' + shown + (gearPart ? ' (' + m.stats[k] + ' his own, ' + (gearPart > 0 ? '+' : '') + gearPart + ' from what he wears)' : '') + (m.stars[k] ? ', ' + m.stars[k] + (m.stars[k] === 1 ? ' star' : ' stars') + ': it climbs faster' : '') + '. ' + (STAT_SAYS[k] || '')); });
       st.appendChild(r); });
     el.appendChild(st);
     /* __HEAVY_ARMOUR_COSTS_A_TILE__ (COMBAT 7, rule 377(5), ask line 406): his armour's class and what it does to his walk, the
@@ -1081,9 +1081,12 @@ function statsPreview(m){
   var o = {}; ['melee_defense', 'ranged_defense', 'fatigue', 'initiative'].forEach(function(k){ if(w.after[k] !== w.before[k]) o[k] = w.after[k]; });
   return o;
 }
+/* CHARACTER 6 __HIS_WORDS_BESIDE_THEIRS__ (VAMILY rule 499(j), Paolo 11/30): a stat said in words is Battle Brothers' word with his
+   beside it, 'FATIGUE (stamina)', from the one table (engine/bohemia_stats.js say) */
+function SAYK(k){ return window.BohemiaStats && BohemiaStats.say ? BohemiaStats.say(k) : C.STAT_NAME[k]; }
 function statRow(r, m, k, shown, pv){
   var was = pv && pv[k] != null && pv[k] !== shown ? shown : (m.gained && m.gained[k] ? shown - m.gained[k] : null), now = pv && pv[k] != null ? pv[k] : shown;
-  r.textContent = ''; BohemiaStats.row(k, {into:r, icon:'span', n:now, from:was, stars:m.stars[k] | 0, ceil:BohemiaStats.ceilingOf(m, k, now), label:C.STAT_NAME[k]});
+  r.textContent = ''; BohemiaStats.row(k, {into:r, icon:'span', n:now, from:was, stars:m.stars[k] | 0, ceil:BohemiaStats.ceilingOf(m, k, now), label:SAYK(k), name:'starred'});   /* CHARACTER 6 __HIS_WORDS_BESIDE_THEIRS__ (rule 499(j)): a starred stat says its name on its bar, Battle Brothers' word and his */
   r.dataset.now = now;
   var gch = !(pv && pv[k] != null) && m.gained && m.gained[k] ? r.querySelector('b.bst-chg') : null; if(gch) gch.classList.add('gain');   /* a level just taken: the green gain */
 }

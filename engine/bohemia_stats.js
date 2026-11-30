@@ -38,6 +38,29 @@
   var ORDER = ['hp', 'fatigue', 'ranged_skill', 'melee_skill', 'ranged_defense', 'melee_defense', 'resolve', 'initiative'];
   var NAME = { hp: 'HITPOINTS', fatigue: 'FATIGUE', ranged_skill: 'RANGED SKILL', melee_skill: 'MELEE SKILL',
     ranged_defense: 'RANGED DEFENCE', melee_defense: 'MELEE DEFENCE', resolve: 'RESOLVE', initiative: 'INITIATIVE' };
+  /* ==== __HIS_WORDS_BESIDE_THEIRS__ (CHARACTER 6, VAMILY rule 499(j), Paolo 11/30, note 11: 'stars in melee defense, melee
+     offense, and health. Ideally, I would want him to have stars in fatigue'; note 1: he raises 'his stamina, his confidence...
+     and his speed in battle'). The coordinator: Battle Brothers' words first, his beside them (FATIGUE = stamina, RESOLVE =
+     confidence, INITIATIVE = speed); his 10/26 words for the rest (rule 247: 'ranged attack, melee attack'), 'health' his 11/30.
+     ONE PLACE: every screen that names a stat in words reads say() or HIS from here; the defences carry no word of his (he says
+     them as Battle Brothers does). ==== */
+  var HIS = { hp: 'health', fatigue: 'stamina', ranged_skill: 'attack', melee_skill: 'attack', ranged_defense: '', melee_defense: '',
+    resolve: 'confidence', initiative: 'speed' };
+  /* the name as it fits on a bar on his phone (the crew screen's own short forms) */
+  var SHORT = { hp: 'HITPOINTS', fatigue: 'FATIGUE', ranged_skill: 'RANGED SKILL', melee_skill: 'MELEE SKILL', ranged_defense: 'RANGED DEF',
+    melee_defense: 'MELEE DEF', resolve: 'RESOLVE', initiative: 'INITIATIVE' };
+  function say(k) { return (NAME[k] || String(k).toUpperCase()) + (HIS[k] ? ' (' + HIS[k] + ')' : ''); }
+  /* his stars in words, most stars first then his order: 'FATIGUE (stamina) 2 stars, RESOLVE (confidence) 1 star' */
+  function starred(stars) {
+    var s = stars || {};
+    return ORDER.filter(function (k) { return (s[k] | 0) > 0; }).sort(function (a, b) { return (s[b] | 0) - (s[a] | 0) || ORDER.indexOf(a) - ORDER.indexOf(b); });
+  }
+  function starWords(stars) {
+    var ks = starred(stars);
+    if (!ks.length) return 'No stars: he climbs like anybody.';
+    return 'Stars in ' + ks.map(function (k) { var n = stars[k] | 0; return say(k) + ' ' + n + (n === 1 ? ' star' : ' stars'); }).join(', ') + '. A star climbs faster every level.';
+  }
+  /* ==== end __HIS_WORDS_BESIDE_THEIRS__ ==== */
   /* rules.json names the columns its own way */
   var RULE_KEY = { hp: 'HP', fatigue: 'Fatigue', resolve: 'Resolve', initiative: 'Initiative', melee_skill: 'Melee Skill',
     ranged_skill: 'Ranged Skill', melee_defense: 'Melee Defense', ranged_defense: 'Ranged Defense' };
@@ -91,7 +114,7 @@
   /* his ceiling on the bar: the number shown now (his own, or with what he wears) plus what is left to gain */
   function ceilingOf(man, k, shown) { var n = shown != null ? +shown : ((man && man.stats && man.stats[k]) || 0); return n + growth(man, k); }
 
-  var API = { ORDER: ORDER, NAME: NAME, RULE_KEY: RULE_KEY, DATA: DATA, compute: compute, load: load, maxOf: maxOf, fill: fill, growth: growth, ceilingOf: ceilingOf };
+  var API = { ORDER: ORDER, NAME: NAME, HIS: HIS, say: say, starred: starred, starWords: starWords, RULE_KEY: RULE_KEY, DATA: DATA, compute: compute, load: load, maxOf: maxOf, fill: fill, growth: growth, ceilingOf: ceilingOf };
   root.BohemiaStats = API;
   if (typeof document === 'undefined') return;
 
@@ -126,6 +149,16 @@
     /* the number on a see-through tag of the surface's own paper (or glass): the fill shows through it and runs on past it,
        and the number passes 4.5 to 1 in the sun (rule 73; the fill alone behind dark ink measured 3.3 in the sun) */
     + '.bst-bar>i.bst-n{position:relative;z-index:3;align-self:stretch;display:flex;align-items:center;padding:0 4px;background:var(--bst-tag);font-family:"BohemiaCasing",ui-sans-serif,sans-serif;font-size:13px;line-height:12px;font-weight:400;letter-spacing:.4px;color:var(--bst-ink)}'
+    /* __HIS_WORDS_BESIDE_THEIRS__: the name on the same see-through tag as the number, 11 px (the floor every word on his glass
+       holds), his word after it in brackets; z-index 1, so the tick (2) crosses it and the number (3) stays over it. A word is never
+       cut: a bar too short for both drops his word (under 150 px), too short for the name drops the name (under 105 px; his phone
+       on its side), and the icon and the stars say it as before, a tap saying it in words. MEASURED at 11 px: the longest, RANGED
+       SKILL (ATTACK), is 122 px beside a 21 px number. */
+    + '.bst-bar[data-named]{container-type:inline-size}'
+    + '.bst-row .bst-bar>i.bst-nm.bst-nm{position:relative;z-index:1;align-self:stretch;display:flex;align-items:center;gap:4px;min-width:0;flex:0 1 auto;overflow:hidden;margin-left:1px;padding:0 4px 0 3px;background:var(--bst-tag);font-family:"BohemiaCasing",ui-sans-serif,sans-serif;font-size:11px;line-height:11px;font-weight:400;letter-spacing:.4px;white-space:nowrap;color:var(--bst-ink)}'
+    + '.bst-row .bst-bar>i.bst-nm.bst-nm[data-his]::after{content:"(" attr(data-his) ")";text-transform:lowercase;letter-spacing:.3px;opacity:.8}'
+    + '@container (max-width:149px){.bst-row .bst-bar>i.bst-nm.bst-nm[data-his]::after{display:none}}'
+    + '@container (max-width:104px){.bst-row .bst-bar>i.bst-nm.bst-nm{display:none}}'
     + 'b.bst-chg{display:inline-flex;align-items:center;gap:2px;font-family:"BohemiaCasing",ui-sans-serif,sans-serif;font-weight:400;font-size:12px;letter-spacing:.3px}'
     + 'b.bst-chg.up{color:var(--bst-up)}b.bst-chg.dn{color:var(--bst-dn)}b.bst-chg.eq{color:var(--bst-edge)}'
     + 'b.bst-chg>i.bst-arw{display:inline-block;width:9px;height:9px;background:0 0/9px 9px no-repeat;image-rendering:pixelated}'
@@ -164,6 +197,9 @@
     }
     if (o.ceil != null) { var c = fill(k, o.ceil), tk = el('i', 'bst-tick'); tk.style.left = pct(c); b.dataset.ceil = c.toFixed(5); b.dataset.ceilN = Math.round(o.ceil); b.appendChild(tk); }
     if (o.number !== false) b.appendChild(el('i', 'bst-n', String(o.shownText != null ? o.shownText : n)));
+    /* __HIS_WORDS_BESIDE_THEIRS__: the stat's name on its bar after the number, Battle Brothers' word with his beside it (one tag:
+       his word in brackets is the tag's own ::after, so the number tag stays the number alone); under the tick, so his ceiling still shows */
+    if (o.name) { var nm = el('i', 'bst-nm', SHORT[k] || NAME[k]); if (HIS[k]) nm.dataset.his = HIS[k]; b.appendChild(nm); b.dataset.named = '1'; }
     return b;
   }
   /* a change: the arrow and the amount, never 'X to Y' */
@@ -187,7 +223,7 @@
       r.appendChild(ic);
     } else if (o.label !== false) r.appendChild(el('i', 'bst-sr', (o.label || NAME[k]) + ' '));
     r.appendChild(starsCol(o.stars | 0));
-    r.appendChild(bar(k, { n: o.n, ceil: o.ceil, from: o.from }));
+    r.appendChild(bar(k, { n: o.n, ceil: o.ceil, from: o.from, name: o.name === 'starred' ? (o.stars | 0) > 0 : !!o.name }));
     if (o.arrow !== false && (o.delta != null || o.from != null)) { r.appendChild(el('i', 'bst-sr', ' ')); r.appendChild(change(o.delta != null ? o.delta : (+o.n - +o.from), o)); }
     else r.appendChild(el('i', 'bst-pad'));
     return r;

@@ -5896,6 +5896,31 @@ function hallBars(c, r){
         + P + ' .bst-bar>.bst-tick{display:block!important;position:absolute!important;top:auto!important;bottom:-1px!important;height:6px!important;z-index:2}'; })();
   (document.head || document.documentElement).appendChild(cs); })();
 /* ==== end __UI_THREE_STATS__ ==== */
+/* ==== CHARACTER 6 __THE_STARS_READ_IN_THE_HALL__ (VAMILY rule 499(j), Paolo 11/30, note 11: a recruit read by his stars, 'stars in
+   melee defense, melee offense, and health... ideally I would want him to have stars in fatigue'; 'certified killers only', note 1).
+   MEASURED on his phone upright (390 x 844), the hall as the game lays it (UI 9's dense row, #sheet.ns-d1): a man's stars were 5 px
+   marks stacked in a 5 px column after the number, so two stars read as an arrow ('110' and a mark like a tick up) and three ran off
+   the bottom of the 15 px row onto the bar. NOW, the kit's one star (seven cells on seven, crisp, rule 146(e)) side by side ON TOP of
+   the stat it belongs to, like a rating over it, in a strip of its own above the row (the row's cells keep their size and place:
+   UI 9's and UI THREE's boxes untouched). NOT on the last step on its side (ns-d3, two lines of four): MEASURED there, a small town's
+   hall fills the glass to the pixel (257 of 257), and the strip's 18 px sent it to UI FOUR's tight step, which puts the followers'
+   lines on a held finger; that step keeps UI 9's marks. A held finger on a stat names it in Battle Brothers' word with his beside it (engine/bohemia_stats.js
+   say: 'FATIGUE (STAMINA)'). Nothing of UI 9's or UI THREE's files rewritten; three ids beat theirs; NOTE on UI's board. ==== */
+(function(){ if(typeof hireCard !== 'function') return; var base = hireCard;
+  hireCard = function(r){ var c = base(r); try{ if(c && window.BohemiaStats && BohemiaStats.say) hallStarsSay(c, r); }catch(e){} return c; }; })();
+function hallStarsSay(c, r){
+  var B = window.BohemiaStats, st = c.querySelector('.hstats'); if(!st) return;
+  [].forEach.call(st.querySelectorAll('span[data-stat]'), function(e){ e.title = B.say(e.dataset.stat); });
+  var s = {}; (hireTalents(r) || []).forEach(function(x){ if(x && x.k) s[x.k] = x.n; });
+  st.dataset.starWords = B.starWords(s);   /* the same sentence the crew screen says, for whoever reads the card whole */
+}
+(function(){ var cs = document.createElement('style'); cs.id = 'ch6-hall-stars';
+  var P = 'html body #sheet.ns-d1:not(#ch6-a):not(#ch6-b):not(#ch6-c):not(.ns-d3) .hire .hstats';
+  cs.textContent = P + '{padding-top:10px!important}'
+    + P + ' span.bst-row .bst-st{position:absolute!important;top:-9px!important;left:0!important;display:flex!important;flex-direction:row!important;width:auto!important;height:7px!important;gap:1px!important;margin:0!important;order:0!important;z-index:3}'
+    + P + ' span.bst-row .bst-st .bmstar{flex:0 0 7px!important;width:7px!important;height:7px!important;margin:0!important;background-size:7px 7px!important}';
+  (document.head || document.documentElement).appendChild(cs); })();
+/* ==== end __THE_STARS_READ_IN_THE_HALL__ ==== */
 /* what he wears in: his gun in his main hand, his cloth on his back (Battle Brothers' recruits come in their own gear); the rest goes in the bag */
 function hireWears(kit, gun){
   var o = {main: gun ? gun.id : null, body: null};
