@@ -1,0 +1,117 @@
+{
+ "_about": "ARMORY 3 11/30 (the coordinator's round on VAMILY rules 499 and 500; Paolo 11/30, records/BOHEMIA_PAOLO_PLAYS_BATTLE_BROTHERS_FROM_THE_TOP_11_30_26.md note 5: 'I also got a dog that can be my accessory that I can release at any time. I usually release him when all the enemies are surrounding me'). THE DOG ON THE BELT: a dog is an ITEM a man carries, Battle Brothers' hound in the accessory slot, let go with UNLEASH onto a free tile next to him; it acts at once, on its own, and if it dies it is gone for good. A real breed drawn our own way (the lab-made beasts law covers the lab's beasts; a dog is a dog). COMBAT SIX reads this file for the Unleash button and the dog's fight; the shops read 'sold_at' and 'price'. Words draft:true (WORDS).",
+ "draft": true,
+ "sources": [
+  "reference/library/grok/wiki/PAGES_ALL.tar.gz bb_all/1033_Hounds.txt",
+  "bb_all/2174_Wardog.txt",
+  "bb_all/2175_Wardog Armor.txt",
+  "bb_all/2176_Wardog Bite (10 fatigue).txt",
+  "records/target/bb/enemies.json (wardog)",
+  "records/target/bb/beast_attacks.json (wardog_bite_10)"
+ ],
+ "slot": {
+  "value": "belt",
+  "carry_fatigue": 0,
+  "one_a_man": true,
+  "source": "bb_all/1033_Hounds.txt: 'carried by a brother into battle in the accessory slot. It costs no fatigue to do so.' Ours: the belt (the accessory slot), one dog a man"
+ },
+ "unleash": {
+  "value": {
+   "skill": "Unleash",
+   "button": "LET GO",
+   "ap": 3,
+   "fatigue": 15,
+   "where": "a free tile next to him",
+   "acts_at_once": true,
+   "under_his_hand": false
+  },
+  "source": "bb_all/1033_Hounds.txt: 'the Unleash skill which allows you to release the hound in any adjacent and unoccupied hex for a cost of 3 AP and 15 fatigue'; bb_all/2174_Wardog.txt: 'When you unleash them, they will act immediately. You can not control Wardogs you release, they act on their own.'"
+ },
+ "behaviour": {
+  "value": {
+   "rushes": [
+    "fleeing",
+    "ranged",
+    "specialist",
+    "not_in_melee"
+   ],
+   "men_on_him_keep_on_him": true,
+   "area_hits_the_dog": true,
+   "morale_when_it_dies": false,
+   "dies_for_good": true
+  },
+  "source": "bb_all/2174_Wardog.txt Behavior: 'Dogs rush the enemy. If they have a choice, they prioritize fleeing units, ranged units, specialists and those who is not engaged in melee'; 'When they flee or die, dogs don't cause morale checks on their allies'; Tips: 'Enemies prioritize brothers over dogs, however will still hit dogs with area attacks'. Paolo 11/30: 'they will auto aggro to hit me, not my dog'"
+ },
+ "dogs": [
+  {
+   "id": "guard_dog",
+   "name": "Guard Dog",
+   "breed": "German Shepherd, a working line",
+   "line": "A shepherd that still knows its words. It waits at your hip until you let it go.",
+   "line_draft": true,
+   "why_this_breed": "the working dog of every police and army kennel in the valley before the money died (Las Vegas Metro's K9 and Nellis' military working dogs are Shepherds and Malinois); a real breed, about 30 to 35 kg (records/target/bb/carcass.json wardog: 'a shepherd-sized feral dog')",
+   "enemy_row": "wardog",
+   "bite": "wardog_bite_10",
+   "numbers": {
+    "hp": 50,
+    "fatigue": 130,
+    "resolve": 40,
+    "initiative": 130,
+    "melee_skill": 50,
+    "melee_defense": 20,
+    "ranged_defense": 25,
+    "ap": 12
+   },
+   "bite_numbers": {
+    "damage": [
+     20,
+     35
+    ],
+    "armour_damage_pct": 40,
+    "direct_pct": 10,
+    "source": "bb_all/2176_Wardog Bite (10 fatigue).txt: 'does 20-35 Damage with 40% Armor Damage and 10% Direct Damage'"
+   },
+   "numbers_source": "records/target/bb/enemies.json wardog, Battle Brothers' own (bb_all/2174_Wardog.txt)",
+   "look": {
+    "fight": "slices/fight_rig/beast_feral_dog_shepherd.webp",
+    "kg": 32,
+    "note": "the Shepherd already drawn for the fight in our look (the feral dog); BESTIARY dresses our own dog (collar, the company's mark) on it"
+   },
+   "price": {
+    "usd": 2500,
+    "band": "rare",
+    "real": "a working-line German Shepherd trained to guard: about $1,500 to $2,500 as a pup from working lines, $5,000 and up trained for protection; the middle of a trained guard dog",
+    "aa": 41,
+    "crowns": 410,
+    "by": "records/target/bb/gun_street.json (ECONOMY's one price table): usd / day_usd (243) x aa_a_day (4), as every gun is priced"
+   },
+   "sold_at": {
+    "tiers": [
+     "town",
+     "fortress"
+    ],
+    "never": [
+     "camp"
+    ],
+    "why": "Battle Brothers: 'Wardogs can occasionally be purchased from ordinary Markets in settlements with Barracks and Stone Watchtower', and kennels (bb_all/1033_Hounds.txt); ours have no barracks: the towns and the forts keep a watch, a camp does not"
+   },
+   "armored": null,
+   "draft": true
+  }
+ ],
+ "armored_later": {
+  "value": [
+   {
+    "id": "guard_dog_vest",
+    "armour": 55,
+    "bb": "Wardog Armor"
+   },
+   {
+    "id": "guard_dog_heavy_vest",
+    "armour": 85,
+    "bb": "Heavy Wardog Armor (the player's only)"
+   }
+  ],
+  "source": "bb_all/2174_Wardog.txt: 'Can be equipped with a Heavy Wardog Armor (85) or Wardog Armor (55)'; bb_all/2175_Wardog Armor.txt (50 crowns): later, ARMORY's next"
+ }
+}

@@ -1,5 +1,12 @@
 # ARMORY (the lane's own block; newest on top, written only by ARMORY)
 
+## ARMORY 3, 11/30: THE DOG ON THE BELT, ITS FILE (for COMBAT SIX, the moment it exists)
+THE DOG'S FILE: records/target/bb/hounds.json. slot (belt, no fatigue, one a man), unleash (3 AP, 15 fatigue, a free tile next to him,
+acts at once, on its own), behaviour (rushes fleeing/ranged/specialists/men not in melee; men already on him keep on him; area hits the
+dog; no morale when it dies; dies for good), dogs[0] guard_dog (German Shepherd, enemy_row wardog, bite wardog_bite_10, numbers, look
+slices/fight_rig/beast_feral_dog_shepherd.webp, price 41 AA by gun_street.json, sold_at town and fortress, never a camp), armored_later.
+Every number cites bb_all/1033_Hounds, 2174_Wardog, 2175_Wardog Armor, 2176_Wardog Bite.
+
 ## ARMORY 3, 11/28 round seven: THE CHAMPIONS' PIECES (BUILD 11/28m)
 BUILT, NOT YET SEEN. Record: the ROUND SEVEN section of records/BOHEMIA_ARMORY_THREE_THE_GUNS_GROW_UP_AND_THE_DRONE_11_27_26.md. VOTE card
 armory3-the-champions-pieces-11-28. 22 champion named pieces (armory.json 'named' champion), champOn puts the one of his class and grip in a
