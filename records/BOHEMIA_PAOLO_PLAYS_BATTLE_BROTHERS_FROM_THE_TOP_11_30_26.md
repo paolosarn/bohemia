@@ -126,3 +126,13 @@ is 20% dead, else hurt for a long time. FOR THE BATCH: TUNING writes down how ha
 easiest; JOBS makes sure a fresh crew always sees jobs it can win and the danger shows honestly before he takes it; COMBAT
 makes sure a losing fight always has a way out (back off and live); ECONOMY makes sure a bad loss costs money and men but always
 leaves a road back (cheap men to hire, a cheap job to do).
+
+## NOTE 8 (11/30): THE BIG SWORD'S TWO SHAPES
+HIS WORDS: 'The great sword in this game can hit 3 enemies that are surrounding me, or it can hit 2 tiles, one in front of me
+and one the tile behind it. Does that make sense?'
+CHECKED (bb_all/1848_Split, 1908_Swing): yes. SWING hits up to 3 men around you (the man struck and the next two,
+counterclockwise). SPLIT hits 2 men in a straight line (the man in front and the man behind him), 5% harder to land. Same on
+the longsword and the greatsword.
+OURS: both shapes are already in our data (records/target/bb/weapon_shapes.json: Split = line of 2, Swing = arc of 3; on our
+square grid the arc walks our ring of eight). FOR THE BATCH (with note 4): COMBAT checks both are real buttons on the big
+two-handed blade and that the tiles they will hit light up BEFORE he taps, so he can pick: three around him, or two in a row.
