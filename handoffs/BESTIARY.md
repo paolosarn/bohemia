@@ -1,6 +1,14 @@
 # BESTIARY (one file per lane, written only by BESTIARY; newest block on top)
 
-BESTIARY 5 (session_01GKDyuvtSGU3pW41HJEF4tD; VAMILY rule 499(h)(i)(c), note 10; rules 495, 461(c)): 11/30 LATEST -- BUILD 11/30k THE OLD ORDER (on 11/30h THE LION WAITS and 11/30g THE HEALER IS MET), BUILT, NOT YET SEEN.
+BESTIARY 5 (session_01GKDyuvtSGU3pW41HJEF4tD; VAMILY rule 499(h)(i)(c), note 10; rules 495, 461(c)): 11/30 LATEST -- BUILD 11/30p THE CAT DRAGS (on 11/30k THE OLD ORDER, 11/30h THE LION WAITS, 11/30g THE HEALER IS MET), BUILT, NOT YET SEEN.
+- 11/30p the audit's gap 3: the big cats drag (Battle Brothers' serpent Drag, 6 AP 20 fatigue; drag() in the fight, 'drags' on the stalker and
+  ambusher brains, numbers.drag): the held man onto the cat's tile, further from his friends; a lion drags 0.9 a fight against 3 men, wins
+  unchanged. Gate THE CAT DRAGS 4/0. Record section 5c. LEFT of the audit: the eater that grows (realism says no: a fed coyote does not grow;
+  written, not built), a clutch that hatches (lab-real only), the Hexe and the Alp met once their kinds are in a 'first' mix.
+- FOR CHARACTER: the House's knight, man-at-arms and standard bearer (Battle Brothers' noble ranks, rule 493's harder thing) wait on three
+  looks in the House's clothes: every enemy_house_* look is taken and F10 refuses another faction's uniform (COLOUR IS TERRITORY);
+  the rows are ready to write the round the looks land (knight on 'knight' with the Captain aura, man-at-arms on 'man_at_arms'
+  spear_line, standard bearer on 'standard_bearer' rallier with a Sign-Post Halberd for the House's flag).
 - 11/30k (c) THE OLD ORDER'S MACHINES (records/BOHEMIA_BESTIARY_FIVE_THE_OLD_ORDER_11_30_26.md; VOTE bestiary5-the-old-order-11-30): five rows on
   the Ancient Dead's (oo_patrol, oo_riot, oo_lance, oo_heavy, oo_command; machine:true), faction old_order (mix, head the command unit,
   count_scale 0.5, road 0/0.15/0.35, holds the pumps and the plants, champions named, meet-card words); ONE MACHINE TEST machineKind in the

@@ -105,6 +105,16 @@ wired and seen) and came 2.0 road parties in 100 in act one. road.until_met now 
 leg). The Hexe's charm and the Alp's sleep stay where they are: the flock's preacher and the takers' darter are in no 'first' phase mix,
 so pushing their crews early would only bring the faithful and the head takers (Battle Brothers' Hexen and Alps come later too).
 
+## 5c. THE SECOND GAP CLOSED (BUILD 11/30p - THE CAT DRAGS): THE SERPENT'S DRAG
+Battle Brothers' serpent: 'Drag pulls the target closer to the serpent, ends Shieldwall, Spearwall and Riposte' (6 AP, 20 fatigue,
+bb_all/0661_Drag (20 fatigue).txt). Ours pinned and never dragged. Now the big cat (the stalker and ambusher brains: the mountain lion,
+the jaguar, the sabre-tooth, and the water people's cutter who shares the ambusher's brain) hauls the man it holds down onto the tile it
+leaves while it backs a tile further from his friends, only when that takes him further from them (a big cat moves its kill to cover);
+his wall and his guard end; the page shows DRAGGED on him with the drag's sound. slices/BOHEMIA_FIGHT.html drag(), the brains' 'drags',
+numbers.drag. MEASURED (10 AUTO fights a cell, night, day 20): a lion against 3 men drags 0.9 times a fight (6 men: 0.1, his friends are
+near), a sabre-tooth 0.7 (6 men: 0.2); the wins do not move (3 men beat a lion 90 in 100, a sabre-tooth 70; 6 men 100): the drag is a
+feel, not a wall. Gate THE CAT DRAGS 4/0 (D2 the drag, D3 never toward his friends, P1 planted).
+
 ## 6. FOR JOBS 2: WHICH OF OURS IS WHICH (their handoff asked)
   Hunting Unholds   -> the bear, the sloth (built, 11/30e)
   Roaming Beasts    -> direwolves 35: the giant lion's pride or the cheetahs; nachzehrers 30: coyotes (they eat the dead); webknechts 30:

@@ -3546,7 +3546,7 @@ const FIGHT = (function () {
     u.threw = false; u.kited = false; u.shoved = false; u.swappedFree = false;   /* Quick Hands: one free swap a turn */
     /* THE NET: his melee skill against it, -10 the first try, +10 for every try that failed (the Throwing Net's page) */
     if (u.netted && u.netted.by && !onField(byId(u.netted.by))) { u.netted = null; emit({ t: 'free', id: u.id }); }   /* THE PIN (FIVE MORE BEASTS): the lion gone, he is up */
-    u.kicked = false; u.charged = false; u.flung = false; u.trampled = false; if (u.lurking) u.lurkTurns = (u.lurkTurns || 0) + 1;
+    u.kicked = false; u.charged = false; u.flung = false; u.trampled = false; u.dragged = false; if (u.lurking) u.lurkTurns = (u.lurkTurns || 0) + 1;
     if (u.netted) { const nr = DB.racial.rows.throw_net, ch = u.mskill + nr.free_penalty + nr.free_per_fail * u.netted.fails;
       if (die() <= ch) { u.netted = null; emit({ t: 'free', id: u.id }); } else { u.netted.fails++; emit({ t: 'stuck', id: u.id, chance: Math.max(0, Math.round(ch)) }); } }
     if (u.morale === 'Fleeing' && !u.givesUp && !foes(u).some(function (f) { return dist(f, u) === 1; })) {
@@ -4678,6 +4678,31 @@ const FIGHT = (function () {
     const n = Math.min(Math.max(0, t.hp), F.fall_min + Math.floor(rng() * (F.fall_max - F.fall_min + 1)));
     t.hp -= n; t.taken = (t.taken || 0) + n; emit({ t: 'bled', id: t.id, hp: n });
     if (t.hp <= 0) fall(t, u);
+    afterAction(u); return true;
+  }
+  /* THE DRAG (BESTIARY 5 11/30, rule 499(i), the audit's gap 3: Battle Brothers' serpent, 'Drag pulls the target closer to the serpent,
+     ends Shieldwall, Spearwall and Riposte', 6 AP, 20 fatigue, bb_all/0661_Drag (20 fatigue).txt). Ours is the big cat's, the way a
+     big cat moves its kill: the man it holds down (the pin) is hauled into the tile it leaves while it backs a tile further from his
+     friends; only when that takes him further from them. His wall, his spears and his guard end. A man dragged off his line is a man alone */
+  function drag(u) {
+    const D = NEW('drag'); if (u.dragged || climbedNow(u) || u.ap < D.ap) return false;
+    const t = foes(u).filter(function (f) { return dist(f, u) === 1 && onField(f) && f.netted && f.netted.by === u.id && (f.immune || []).indexOf('Forced movement') < 0; })[0];
+    if (!t) return false;
+    const mates = friends(t), near = function (x, y) { return mates.length ? Math.min.apply(null, mates.map(function (f) { return Math.max(Math.abs(f.x - x), Math.abs(f.y - y)); })) : 99; };
+    const was = { x: u.x, y: u.y };
+    if (noRoof(t, was.x, was.y) || near(was.x, was.y) <= near(t.x, t.y)) return false;
+    let best = null, bs = -1;
+    for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) {
+      const x = u.x + dx, y = u.y + dy;
+      if ((!dx && !dy) || !inBoard(x, y) || !passable(x, y) || unitAt(x, y) || noRoof(u, x, y) || (x === t.x && y === t.y)) continue;
+      const sc = near(x, y); if (sc > bs) { bs = sc; best = { x: x, y: y }; }
+    }
+    if (!best) return false;
+    u.ap -= D.ap; u.fat += D.fatigue; u.dragged = true;
+    t.walled = false; t.onGuard = false;   /* his wall and his guard end (the page's Shieldwall and Riposte) */
+    emit({ t: 'skill', id: u.id, skill: 'drags', to: t.id });
+    emit({ t: 'step', id: u.id, fx: u.x, fy: u.y, x: best.x, y: best.y }); u.x = best.x; u.y = best.y;
+    emit({ t: 'step', id: t.id, fx: t.x, fy: t.y, x: was.x, y: was.y, shoved: true }); t.x = was.x; t.y = was.y;
     afterAction(u); return true;
   }
   /* THE CHARGE (the feral bull, the Ijirok's Gore: 'knockback and staggers the target on hit, a range of 3 to 6 tiles'): a man of
@@ -6551,6 +6576,7 @@ const FIGHT = (function () {
     /* FIVE MORE BEASTS (FACTIONS 11/3): the coyote feeds while hurt, Camelops kicks everyone beside it, the bull charges down a line */
     if (A.feeds && u.hp < u.hpMax && !adj.length) { const bb = bodyBeside(u); if (bb && feed(u, bb)) return true; }
     if (A.flings && fling(u)) return true;   /* BEASTS 2: the bear and the sloth throw (the unhold's Fling Back) */
+    if (A.drags && drag(u)) return true;   /* BESTIARY 5: the big cat hauls the man it holds away from his friends (the serpent's Drag) */
     if (A.kicks && kickAll(u)) return true;
     if (A.tramples) { const tl = trampleLine(u); if (tl) return trample(u, tl); }   /* BESTIARY 11/17: the mammoth walks through a line */
     if (A.ripostes && canGuard(u, foes(u).filter(function (f) { return dist(f, u) === 1; }))) return onGuard(u);   /* BESTIARY 11/17: the duelist, after his blow or with two on him */
@@ -9531,6 +9557,7 @@ function startAnimHeard(a) {
     else if (e.t === 'skill' && e.skill === 'call_lands') { sfx('shot', { side: u.side }); pop(u, '', '#e04030', false, e.n ? 'The roof hits ' + e.n + '.' : 'The roof hits nothing.'); }
     else if (e.t === 'skill' && e.skill === 'charge') { sfx('door_drag'); pop(u, 'CHARGE', '#e8a07c', false, u.name + (u.beast ? ' puts its head down and runs at ' : ' runs straight at ') + nameOf(e.to) + '.'); }   /* BESTIARY 11/11: a man runs straight in (the water outlaw); draft:true */
     else if (e.t === 'skill' && e.skill === 'regenerates') healPlays(u, e, a.at, B);   /* BESTIARY 5 (rule 499(i)) */
+    else if (e.t === 'skill' && e.skill === 'drags') { const t = FIGHT.byId(e.to); sfx('door_drag'); if (t) pop(t, 'DRAGGED', '#e8c39c', true, u.name + ' drags ' + t.name + ' away from his men.'); }   /* BESTIARY 5; draft:true */
     else if (e.t === 'skill' && e.skill === 'flings') { const t = FIGHT.byId(e.to); sfx('swing_air'); later(function () { sfx('body_land', { side: t ? t.side : null }); }, B * 0.4);   /* BESTIARY 5: the unhold's Fling Back had no picture of its own (the 'uses' line); draft:true */
       if (t) pop(t, 'THROWN', '#e8a07c', true, u.name + (u.beast ? ' throws ' + t.name + ' over its back.' : ' throws ' + t.name + ' over his shoulder.')); }
     else if (e.t === 'skill' && e.skill === 'feeds') { pop(u, 'FEEDS', '#c06050', false, u.name + ' eats from ' + nameOf(e.to) + ' and gets back up.'); }

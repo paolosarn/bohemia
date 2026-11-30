@@ -2457,6 +2457,10 @@ GATES = [
      'machines on the Ancient Dead\'s rows (the patrol, the riot line, the lance, the heavy suit, the command unit), one machine test, '
      'immune to morale, no pistol, never on the road in act one, the command unit heading every band with the priest\'s Horror '
      '(records/BOHEMIA_BESTIARY_FIVE_THE_OLD_ORDER_11_30_26.md).', True),
+    ('THE CAT DRAGS', ['node', 'gates/the_cat_drags_gate.js'],
+     'BESTIARY 5 11/30, rule 499(i), the audit\'s gap 3: Battle Brothers\' serpent Drag (6 AP, 20 fatigue) as the big cat\'s: the man it '
+     'holds down hauled onto its tile while it backs away, only when that takes him further from his friends; his wall and guard end '
+     '(records/BOHEMIA_BESTIARY_FIVE_THE_HEALER_IS_MET_11_30_26.md section 5c).', True),
     ('GET IT BACK', ['node', 'gates/get_it_back_gate.js'],
      'JOBS 2 11/30, Paolo\'s note 6 (rules 494, 500): Battle Brothers\' Return Item built (follow the tracks, the thieves, back), its two '
      'turns at its shares (a worse crowd 15, a stranger\'s offer 15: sell and the job is lost with the town), a worse crowd one time in ten on '

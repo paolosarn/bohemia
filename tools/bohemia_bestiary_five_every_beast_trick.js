@@ -16,7 +16,7 @@ const W = J('records/target/bb/enemies.json').rows, N = J('records/target/bb/boh
 const html = fs.readFileSync(path.join(ROOT, 'slices/BOHEMIA_FIGHT.html'), 'utf8');
 /* the trick a flag carries, and the event it shows itself with (a skill name or an event kind) */
 const FLAG_EVENT = { regenerates: 'regenerates', flings: 'flings', feeds: 'feeds', kicks: 'kick', charges: 'charge', tramples: 'trample',
-  gashes: 'bleeding', pins: 'pinned', springs: 'lurk', poisons: 'poisoned', acid: 'acid', screams: 'horrific_scream', throws: 'throw_net', hooks: 'hook', darts: 'dart' };
+  gashes: 'bleeding', pins: 'pinned', springs: 'lurk', poisons: 'poisoned', acid: 'acid', screams: 'horrific_scream', throws: 'throw_net', hooks: 'hook', darts: 'dart', drags: 'drags' };
 const wired = f => new RegExp('\\b(A|Ak|arche\\([a-z]+\\))\\.' + f + '\\b').test(html);
 const seen = ev => new RegExp("e\\.skill === '" + ev + "'|e\\.t === '" + ev + "'").test(html);
 const RF = O.road_factions.value.by_act[0], RD = N.road.by_act[0], UM = (N.road.until_met || {}).value || { mult: {} };
@@ -32,7 +32,7 @@ const FAMILY = [
   { bb: 'hyena', tricks: ['Hyena Bite: bleeding'], flags: ['gashes'] },
   { bb: 'nachzehrer', tricks: ['Gruesome Feast: eats a body, heals, grows', 'Swallow Whole (the large one)'], flags: ['feeds'] },
   { bb: 'webknecht', tricks: ['Weave Web: a man held where he stands', 'poison bite', 'the eggs hatch more'], flags: ['throws', 'poisons'] },
-  { bb: 'serpent', tricks: ['Drag: pulls a man two tiles to it', 'hides on the ground'], flags: ['springs', 'pins', 'lurks'] },
+  { bb: 'serpent', tricks: ['Drag: pulls a man two tiles to it', 'hides on the ground'], flags: ['springs', 'pins', 'lurks', 'drags'] },
   { bb: 'hexe', tricks: ['Charm: your man fights for her', 'Hex: what hurts her hurts him'], flags: ['turns', 'binds'] },
   { bb: 'alp', tricks: ['Sleep', 'Nightmare (hurts the sleeper)', 'Fade: it is never where you aimed'], flags: ['darts'] },
   { bb: 'lindwurm', tricks: ['Acid Blood: a blow on it burns your armour', 'Gorge: swallows a man', 'the tail sweeps'], flags: ['acid'] },
