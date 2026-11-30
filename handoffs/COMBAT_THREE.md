@@ -11,7 +11,14 @@ VOTE card combat7-the-dog-the-way-out-and-the-good-tile-11-30. Gate THE DOG, THE
     nobody out 10 -> 2 of 80. Left: men struck before their first running turn (pressing it late), a man ringed by three.
 (d) THE GOOD TILE: goodTiles/comeAt in the rules (ours.good_tile narrow_max 3, marks 3: best high + best narrow first); the page tapes HIGH / ONLY n
     (seven letters added to TAPE_GLYPH), cached a spot. Page boards: HIGH almost always, a narrow spot on 2 of 18 first turns.
+RULE 499(j) SHIELD THE NEW MAN (routine 'COMBAT SEVEN: shield the new man'): (1) they go for the new man: REAL (106 of 107); (2) the zone of
+    control: REAL, Battle Brothers' own (G10); (3) heavy armour eats stamina: REAL (90/83/74/48, initiative 100 to 58; G11). Gate legs G9-G11.
+    THE SHIELD DOES NOT SAVE HIM YET: down 26 of 40 behind the strong man, 29 apart, 21 at the edge (square grid: 7 open sides, they reach
+    his flank tiles by diagonals without leaving the strong man's reach). Bench: tools/bohemia_combat_seven_shield_the_new_man_bench_11_30_26.js.
 THE NEXT COMBAT CHAT'S JOBS, IN THIS ORDER:
+(0) MAKE THE SHIELD REAL: find Battle Brothers' own answer first (how its enemies weigh a tile inside a strong man's reach, the danger
+    of where they strike from; research, the library has nothing), then build it in their brain (blowsHere / the walk's tile score) and
+    prove it with the bench: the new man behind the strong man must go down clearly less than standing apart (26 vs 29 of 40 today).
 (1) ROUTED, NOT MINE: the company's belt (engine/bohemia_roster.js company(): add belt: id(g.belt) the day ARMORY's dog is in the gear; the fight reads
     gear[hounds.slot.value]); the shell takes a fallen dog off his belt from BOHEMIA_FIGHT_OVER.dogs (RUN/ARMORY); SOUNDS: sfx 'let_go' (a real leash
     clip and a real dog); the houndmaster's dog unleashed Confident (bb_all/1031).

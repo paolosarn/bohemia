@@ -98,6 +98,29 @@ clampCam + a held camera now; it also waits for the page to open his turn, which
 records/target/combat7/6_big_blade_swing_on_him.webp (SWING 52% -77 on the man tapped, 52% -32 on the second) and 6_big_blade_split_on_him,
 section 4 of the same VOTE card's page.
 
+## RULE 499(j), SHIELD THE NEW MAN (the coordinator's routine 'COMBAT SEVEN: shield the new man', his note 11)
+
+HIS WORDS: 'I can just have him right behind my other guy. And anyone trying to attack my weak guy, my strong ass guy will kill.'
+MEASURED (tools/bohemia_combat_seven_shield_the_new_man_bench_11_30_26.js, headless on the fight's own rules; his strong man holds his
+tile and swings at whoever comes beside him, the new man's attackers first; three thugs; 12 rounds):
+(1) THEY GO FOR THE NEW MAN: REAL. A man of theirs who stands beside both picks the new man 106 of 107 times (behind), 171 of 176 (at the
+    board's edge). Gate G9 holds it (8 of 8).
+(2) THE ZONE OF CONTROL: REAL AND BATTLE BROTHERS' OWN (rules.json zone_of_control: leaving costs every free swing, a landed swing holds
+    him). Walking off the strong man costs his free swing: gate G10, 8 of 8. Every man who struck the new man from beside both stood in the
+    strong man's reach; the strong man put down 86 of 120 thugs over 40 fights.
+    BUT THE SHIELD DOES NOT SAVE THE NEW MAN YET (40 fights each, the new man in his own kit): down 26 of 40 right behind the strong man,
+    29 of 40 standing apart, 21 of 40 behind him with his back to the board's edge (a level-one knife man with nothing on: 29, 29, 28 of
+    30). WHY: on our square board (his third votes: the grid is square) the new man behind has 7 open sides, 4 of them beside the strong
+    man too; diagonal steps bring them to those tiles from two tiles out, so they ENTER the strong man's reach and never LEAVE it (no free
+    swing), and two or three of them strike the new man before the strong man's turn comes. Battle Brothers' hexes give him 5 open
+    sides, 2 shared; the library says nothing about how its enemies weigh standing in a strong man's reach.
+    NOT CHANGED THIS ROUND, on purpose: the fix is in their brain's choice of where to strike from and moves every fight's balance; it
+    needs Battle Brothers' own answer first (rule 499(h)), then this bench to prove it. Handed to the next combat chat as job (1).
+(3) HEAVY ARMOUR EATS STAMINA: REAL (gearFat, Battle Brothers' weight off his maximum fatigue, and off his initiative). The same man,
+    stamina 100: bare 90, a padded vest and cap 83, a mail shirt and coif 74, scale armour and a mail-backed helmet 48; initiative 100,
+    93, 84, 58. Gate G11.
+The 20/80 experience split: left as it is (the routine's word).
+
 ## PROOF
 THE DOG, THE WAY OUT AND THE GOOD TILE 11/0 (G1 to G8 headless, P1 to P3 on the page); planted 5/3 as meant. THE DECOY 6/0; A BEAST
 BITES LIKE A BEAST 8/0; THE GUNS GROW UP 35/0; RETREAT IS A RUN FOR THE EDGE 5/0; AN EARLY RETREAT GETS OUT 5/0; A RETREAT GETS HIM

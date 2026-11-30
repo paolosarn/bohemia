@@ -117,6 +117,31 @@ const H = JSON.parse(fs.readFileSync(path.join(ROOT, 'records/target/bb/hounds.j
       else { narrow++; if (t.n !== F.comeAt(t.x, t.y, u) || t.n > G.narrow_max) { bad++; why.push(kind + sd + ' narrow ' + t.n); } } }); } });
   leg(!bad && high > 0 && narrow > 0, '*** G8 THE GOOD TILE ***: ' + turns + ' boards: every taped tile in reach, HIGH above him, ONLY n counted right; both kinds dealt', JSON.stringify({ high, narrow, bad, why: why.slice(0, 3) })); }
 
+/* G9 to G11: SHIELD THE NEW MAN (rule 499(j), note 11: 'I can just have him right behind my other guy. And anyone trying to attack my weak guy,
+   my strong ass guy will kill'): what is already true, held so it stays true (records/... SHIELD THE NEW MAN) */
+const pair = (ctx, seed, kitB) => { ctx.setSeed(seed); ctx.FIGHT.setup({ auto: true, formation: null, seed, kind: 'suburb', night: false, deploy: false, flat: true,
+  company: [{ gear: { main: 'longsword', body: 'scale_armor', head: 'kettle_hat_with_mail' }, level: 6 }, kitB || { gear: { main: 'knife' }, level: 1 }], cap: 2, band: ['brigand_thug', 'brigand_thug'] });
+  const S = ctx.FIGHT.S, me = S.units.filter(v => v.side === 'you'); return { S, A: me[0], B: me[1], th: S.units.filter(v => v.side === 'them') }; };
+{ const ctx = engine(), F = ctx.FIGHT; let pickB = 0, n = 0, free = 0, nf = 0;
+  for (let sd = 1; sd <= 8; sd++) {
+    /* G9: a thug beside both of his men, his turn: he swings at the new man */
+    { const { S, A, B, th } = pair(ctx, sd); const e = th[0]; e.x = A.x; e.y = A.y - 1; th[1].x = S.w - 1; th[1].y = 0;
+      S.order = [e.id].concat(S.units.filter(v => v !== e).map(v => v.id)); S.idx = 0; e.ap = e.apTurn; e.begun = true;
+      if (Math.max(Math.abs(e.x - B.x), Math.abs(e.y - B.y)) === 1) { const L0 = S.log.length; F.aiStep(e); const hit = S.log.slice(L0).filter(x => x.t === 'attack' && x.id === e.id && !x.free)[0]; if (hit) { n++; if (hit.to === B.id) pickB++; } } }
+    /* G10: a thug beside the strong man walks off to a tile out of his reach: the strong man's free swing comes first */
+    { const { S, A, th } = pair(ctx, sd); const e = th[0]; e.x = A.x + 1; e.y = A.y; th[1].x = S.w - 1; th[1].y = 0;
+      S.order = [e.id].concat(S.units.filter(v => v !== e).map(v => v.id)); S.idx = 0; e.ap = e.apTurn; e.begun = true;
+      const L0 = S.log.length; F._t.moveTo ? F._t.moveTo(e, A.x + 3, A.y) : F.moveTo(e, A.x + 3, A.y); nf++;
+      if (S.log.slice(L0).some(x => x.t === 'attack' && x.id === A.id && x.to === e.id && x.free)) free++; }
+  }
+  leg(n >= 6 && pickB === n, '*** G9 THEY GO FOR THE NEW MAN ***: a man of theirs beside both of his men swings at the new man, the easy kill', pickB + ' of ' + n);
+  leg(free === nf, '*** G10 WALKING OFF THE STRONG MAN COSTS A FREE SWING ***: Battle Brothers\' zone of control, his reach', free + ' of ' + nf);
+  /* G11: heavy armour eats stamina and speed, by its weight (gearFat, curIni) */
+  const st = { hp: 60, fatigue: 100, resolve: 50, initiative: 110, melee_skill: 60, ranged_skill: 40, melee_defense: 10, ranged_defense: 5 };
+  const man = (g) => { ctx.setSeed(5); F.setup({ auto: true, formation: null, seed: 5, kind: 'suburb', night: false, deploy: false, flat: true, company: [{ gear: g, stats: st }], cap: 1, band: ['brigand_thug'] }); const u = F.S.units.filter(v => v.side === 'you')[0]; return [F.fatMax(u), F._t.curIni ? F._t.curIni(u) : 0]; };
+  const bare = man({ main: 'longsword' }), mail = man({ main: 'longsword', body: 'basic_mail_shirt', head: 'rusty_mail_coif' }), heavy = man({ main: 'longsword', body: 'scale_armor', head: 'kettle_hat_with_mail' });
+  leg(bare[0] > mail[0] && mail[0] > heavy[0] && bare[1] > heavy[1], '*** G11 HEAVY ARMOUR EATS STAMINA ***: the same man, stamina 100: bare, mail, scale', JSON.stringify({ stamina: [bare[0], mail[0], heavy[0]], initiative: [bare[1], mail[1], heavy[1]] })); }
+
 /* P1 to P3: the page, by his finger */
 if (PAGE) {
   const probe = (tool, args) => { const r = cp.spawnSync('node', [path.join(ROOT, tool)].concat(args || []), { cwd: ROOT, encoding: 'utf8', timeout: 240000 }); return { code: r.status, out: (r.stdout || '') + (r.stderr || '') }; };

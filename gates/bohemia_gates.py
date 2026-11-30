@@ -9381,7 +9381,7 @@ GATES = [
      "from the belt's dog at 3 AP and 15 fatigue (hounds.json), G2 the dog next to him, the file's numbers, the next turn, it bites, never swung at "
      "while he is in reach, G3 dead for good, no fear through his line, its kill feeds his men, G4 a dog alone holds no board, G5 AUTO lets it go "
      "when he is ringed, G6 ours.retreat_guard (Dev Blog 105) by the door's pick, G7 RETREAT mid-board gets more men out with it, G8 the good tiles "
-     "(HIGH, ONLY n) right on 24 boards; the page, upright: P1 the LET GO square and the dog, P2 the tape, P3 the big blade's SWING and SPLIT. "
+     "(HIGH, ONLY n) right on 24 boards; G9-G11 rule 499(j): a man beside both picks the new man, walking off the strong man costs his free swing, heavy armour eats stamina; the page, upright: P1 the LET GO square and the dog, P2 the tape, P3 the big blade's SWING and SPLIT. "
      "--plant (LET GO at 4 AP, no guard): G1, G6, G7 red. About 2 min", True),
     ("THE DECOY", ['node', 'gates/the_decoy_gate.js'],
      "COMBAT 7 gate, 11/3, rule 367, ask line 391 (Paolo 11/3: 'did you seriously just walk around with a cardboard cutout... you can set it "
