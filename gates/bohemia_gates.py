@@ -9406,6 +9406,12 @@ GATES = [
      "when he is ringed, G6 ours.retreat_guard (Dev Blog 105) by the door's pick, G7 RETREAT mid-board gets more men out with it, G8 the good tiles "
      "(HIGH, ONLY n) right on 24 boards; G9-G11 rule 499(j): a man beside both picks the new man, walking off the strong man costs his free swing, heavy armour eats stamina; the page, upright: P1 the LET GO square and the dog, P2 the tape, P3 the big blade's SWING and SPLIT. "
      "--plant (LET GO at 4 AP, no guard): G1, G6, G7 red. About 2 min", True),
+    ('THE SHIELD HOLDS', ['node', 'gates/the_shield_holds_gate.js'],
+     "COMBAT 8 gate, 12/1, VAMILY rule 499(j) and (h) (Paolo 11/30 note 11: 'I can just have him right behind my other guy. And anyone trying "
+     "to attack my weak guy, my strong ass guy will kill'). Battle Brothers' own ai_engage_melee: a tile they would fight from pays for every "
+     "ring of ours past the first (ringsPast, ours.the_shield_holds). Headless, same seeds row on and off: H1 the row is data; H2 in the open the "
+     "blows on the new man from a tile beside both men at most half; H3 at the map's edge the new man down less, fewer melee blows, no fewer "
+     "fights won; H4 his AUTO pays nothing, a pistol holds no ring (rule 103); H5 nothing threw. --plant (the row off): H2, H3 red. About 10 s", False),
     ("THE DECOY", ['node', 'gates/the_decoy_gate.js'],
      "COMBAT 7 gate, 11/3, rule 367, ask line 391 (Paolo 11/3: 'did you seriously just walk around with a cardboard cutout... you can set it "
      "down, enemy can as well'): the perk is data; headless his cutout is struck, takes no turn, never swings, holds no zone, never counts as "

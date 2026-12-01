@@ -1,5 +1,35 @@
 # COMBAT THREE (combat 3), FROM 11/20 COMBAT FOUR (combat 4, rule 462: the same lane on a fresh model) -- the handoff block (written only by this lane, newest first; COMBAT TWO is archived, its block is handoffs/COMBAT_TWO.md)
 
+COMBAT 8 (combat-eight-01gkdyut; VAMILY rule 499(j) and (h), 502, 461(c)): 12/1 LATEST -- BUILD 12/1zu - THE SHIELD HOLDS, BUILT, NOT YET SEEN.
+Record: records/BOHEMIA_COMBAT_EIGHT_THE_SHIELD_HOLDS_12_1_26.md. VOTE card combat8-the-shield-holds-12-1 (the real page, same seed off and on).
+Gate THE SHIELD HOLDS (gates/the_shield_holds_gate.js, ~10 s, in the suite) 5/0, --plant 2 red.
+(0) THE SHIELD, BATTLE BROTHERS FIRST: their own enemy melee brain is readable: the Legends mod ships a full copy (github.com/Battle-Brothers-Legends/
+    Legends-public, mod_legends/hooks/ai/tactical/behaviors/ai_engage_melee.nut; github clones through this box's proxy, battlebrothersgame.com does not).
+    A tile they fight from: tileScore -= zocs x EngageMultipleOpponentsPenalty x the agent's mult; zocs > 1 multiplies the engage by (1/mult)^zocs.
+    BUILT (slices/BOHEMIA_FIGHT.html __THE_SHIELD_HOLDS__, ringsPast, three marked places; ours.the_shield_holds, draft, TUNING's): their side only, the
+    rings of ours past the first: the closing walk counts extra_ring_steps (1) steps a ring; the best turn's walk-then-blow keeps walk_keep_per_extra_ring
+    (0.25) of the deal a ring. MEASURED (30 seeds, the new man a club): at the edge the new man down 25 -> 17, melee on him 51 -> 30, won 10 -> 13; in the
+    open blows from a tile beside both 23 -> 6 but they go round the back (Battle Brothers' own do too: its rule only holds where every tile beside him is
+    beside the strong man). FOUND: COMBAT SEVEN's bench's 'knife' is a PISTOL row (every dagger row is, rule 120(a)), a gun holds no ring (rule 103), so
+    that bench measured nothing of the ring; the gate and probe give him a wooden_stick.
+    THE SECOND LEAK, NOT BUILT: their thugs carry a pistol (rule 489) and shoot the new man from three tiles: 58 shots against 53 melee blows in 30 open
+    fights. Battle Brothers' blocked shot is in (rule 230) only on the line through the strong man. Next: measure how often the line passes him; research first.
+*** FOR BESTIARY 6 (rule 502, what in the fight makes his crew untouchable; record s5, five level-8 killers in late kit vs 10 and 12 brigands day 42):
+    the brain is NOT it (their spread off: no change; their old walk: 0.17 -> 0.33 down). THREE THINGS ARE: (1) the armour, by far (a padded coat and no
+    helmet: 0.17 -> 3.42 down a fight, won 100 -> 42); (2) the defensive perks stacked (all off: 0.17 -> 1.5, won 75; nine_lives, battle_forged,
+    steel_brow, colossus, underdog each alone 2 to 7 times the downs); (3) the door's Beginner shift (ours.hit_roll_shift +5/-5: off, 0.17 -> 0.92).
+    The cliff is steep: 13 brigands of day 100 win 75 of 100 against the same five. All Battle Brothers' own; its answer is the enemy's kit and rung
+    rising with the days (maces and hammers through mail), your s5 (2). Nothing of it changed here. ***
+GATES ON THIS TREE: THE SHIELD HOLDS 5/0; THE DOG, THE WAY OUT AND THE GOOD TILE 14/0; THE ENEMY WANTS TO LIVE 4/0; THE SHIELD COVERS THE MAN BEHIND 6/0;
+THE EDGE IS THE WAY OUT 7/0 (6/1 once under four gates at once; 7/0 twice alone); VOTE TAB 66/0; DEMO BUILD green. RED THE SAME ON CLEAN MAIN: AUTO PLAYS THE
+BEST TURN B6 (won 18 vs 20, down 71 vs 65, the same numbers with and without this build); PAGES PUBLISH (902 MB over its 900 MB cap before this build).
+THE NEXT COMBAT CHAT, IN THIS ORDER: (1) the pistol at the new man (above, research first); (2) COMBAT SEVEN's (1) to (4) below (the dog's belt and shell
+are routed; the dog's walk to its pick; cover for a shooter's good tile); (3) his AUTO and the same ring rule (Battle Brothers' brain is one for every
+side; AUTO's gates measure its walks, so measure first); then the older lists below.
+TOOLS: tools/bohemia_combat_eight_the_shield_holds_probe_12_1_26.js <seeds> (SHOTS=dir: the page, the edge layout, off and on, a still at their arrival).
+[bb Battle Brothers' ai_engage_melee: a tile in two zones of control is a tile they avoid]
+[analog horror: the tape shows the gap they will not step into]
+
 COMBAT SEVEN (combat-seven-01gkdyut): 12/1 HANDOFF READY (context near the line). Since 11/30l: rule 499(j) MEASURED IN A REAL FIGHT
 (tools/bohemia_combat_seven_shield_in_a_real_fight_11_30_26.js, the page, the suburb's laid board, 4x; 9 fights a layout): the new man right
 behind the strong man down 3 of 9, 5.2 blows a fight; apart down 4 of 9, 7.1 a fight; the strong man drops 24 of 27 who come; won 8 of 9 both.

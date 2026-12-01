@@ -3693,6 +3693,16 @@ const FIGHT = (function () {
     if (Z) Z.at[zk] = out.slice();
     return out;
   }
+  /* __THE_SHIELD_HOLDS__ (COMBAT 8, VAMILY rule 499(j) and (h), Paolo 11/30 note 11: 'I can just have him right behind my other guy.
+     And anyone trying to attack my weak guy, my strong ass guy will kill'). Battle Brothers' own enemy brain (ai_engage_melee): a tile
+     it would fight from pays for every man of the other side whose zone of control covers it, and two or more cut the engage again.
+     Every tile a man can strike from is in his target's own ring, so what counts is the rings PAST the first: how many more of the
+     other side cover x,y. Their side only (his AUTO keeps its own brain); 0 when the row is off. Numbers: ours.the_shield_holds. */
+  function ringsPast(u, x, y) {
+    if (u.side === 'you') return 0;
+    const T = R('ours.the_shield_holds'); if (!T.on) return 0;
+    return Math.max(0, zocOn(u, x, y).length - 1);
+  }
   let ZOC = null;
   /* every tile u can reach on its AP this turn. through=false (the brains): a path stops on entering a
      zone of control. through=true (your finger): a path may walk on past a lone man, and each tile it
@@ -6309,6 +6319,9 @@ const FIGHT = (function () {
           if (runOnly(o) && o.pk < B.kill_on_offer) return;   /* COMBAT 7: no walk for a blow on a runner while a man of theirs stands within reach, unless it drops him (a kill on offer, rule 332) */
           if (dig && nearFoe(u, x, y) < nearFoe(u, u.x, u.y) && o.pk < B.kill_on_offer) return;   /* rule 428(d): outmatched, he does not close for a blow */
           o.walk = true; add(o, { x: x, y: y }, pass, zone, function () { u.btMoves++; return moveTo(u, x, y); });
+          /* __THE_SHIELD_HOLDS__: a walk to a blow from a tile in more than one of the other side's rings keeps walk_keep_per_extra_ring
+             of what it deals a ring past the first (Battle Brothers' engage multiplier) */
+          const rp = ringsPast(u, x, y); if (rp && o.deal > 0) { o.ringCut = o.deal * (1 - Math.pow(R('ours.the_shield_holds').walk_keep_per_extra_ring, rp)); o.value -= pass * o.ringCut; }
         });
       });
     }
@@ -6784,6 +6797,9 @@ const FIGHT = (function () {
         }
       }
       if (A.high_ground && sc > -Infinity) sc += heightGain(x, y, u, ranged);
+      /* __THE_SHIELD_HOLDS__: the tile he will fight from (now, or next turn when he cannot strike this one) counts extra_ring_steps
+         steps farther a ring of theirs past the first (Battle Brothers' tileScore -= zocs x EngageMultipleOpponentsPenalty) */
+      if (sc > -Infinity) { const rp = ringsPast(u, x, y); if (rp) sc -= rp * R('ours.the_shield_holds').extra_ring_steps * R('hit_chance.cap').max; }
       /* THE ENEMY WANTS TO LIVE (COMBAT 7, rule 366, Paolo 11/3: 'they try to preserve their [lives]'): a man of theirs with nothing
          to hit from a tile does not end his walk alone where alone_into or more of ours can hit him next turn; that tile counts
          alone_penalty_tiles steps farther from the fight, so he waits for his friends or comes round the side (Battle Brothers'
