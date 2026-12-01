@@ -9953,6 +9953,11 @@ GATES = [
      "BLOCKED heard, the cover's mark, the glass kicks; a staged shot lights the street round him two frames and the glass answers; the "
      "frames' middle within 15% of the weight off; P1 and P2 the weight off (window.__FIGHT_WEIGHT_OFF) turn the block and the shot RED. "
      "Solo: it counts drawn frames. About 8 min", True),
+    ('THE DOG BY THE FIRE', ['node', 'gates/the_dog_by_the_fire_gate.js'],
+     "CAMP FOUR gate, 12/1, VAMILY rule 499(f) (the coordinator's round: the guard dog he carries, ARMORY's records/target/bb/hounds.json, "
+     "lying by the fire). The demo upright and on its side, the start's men saved as his company with the guard dog on a man's belt, HEAL "
+     "off a town: the dog drawn by the fire (its owner, the fall's middle frame, within two men's heights, facing it), off his men, at "
+     "night with the dusk; no belt, no dog; BohemiaRoster.company() hands the belt with his gear. about 4 min", True),
     ('THE CAMP RESTS ON THE KEY', ['node', 'gates/the_camp_rests_on_the_key_gate.js'],
      "CAMP FOUR gate, 11/28, VAMILY rule 480(c) (the routine 'camp at night smooth'), rule 495. The demo upright and on its side, CPU 4x, "
      "the GPU canvas, the camp at 21:00 at rest: the screen draws the camp once a key of the beat and skips the rest (BohemiaCampLook.rests, "
