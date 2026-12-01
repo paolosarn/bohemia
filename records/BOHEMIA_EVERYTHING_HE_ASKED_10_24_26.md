@@ -856,3 +856,4 @@ Status: SHIPPED (on main and live), RUNNING (a lane is on it now), QUEUED (on a 
 | 829 | every battle, once it's done, advances time by one hour | 505 | COMBAT 8 | RULED 12/1, SENT |
 | 830 | the big castle cities won't give you their quests until your renown/clout is high enough; you can still do everything else there | 506(a)(b)(d) (Battle Brothers' scripts: the big noble war jobs need 1,500 to 1,600 renown) | JOBS 3 | SENT 12/1 |
 | 831 | research how Battle Brothers sets up the castle cities on its map, the rhyme or reason | 506(c) RESEARCH | TUNING 3 | SENT 12/1 |
+| 832 | do we have a renown/clout/follower equivalent, are we scaling it the same way or is it fucked up | 506(e): ranks and slots match Battle Brothers; the gains are 4 to 10x too fast and the losses are missing; fix sent | JOBS 3 | ANSWERED 12/1, FIX SENT |
