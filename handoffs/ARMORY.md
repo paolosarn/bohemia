@@ -1,5 +1,17 @@
 # ARMORY (the lane's own block; newest on top, written only by ARMORY)
 
+## ARMORY 3 -> ARMORY 4 (12/1): HANDOFF READY. THE ROUND THE COORDINATOR SENT (not started here: this chat is past its length)
+'Your NEXT list (the rare greatsword as prize gear, gun variations), Battle Brothers first (499(h)). Rule 503 is coming: not every town
+sells guns or armour (WORLD 19 builds each town's mix from records/BOHEMIA_BATTLE_BROTHERS_THE_TOWN_MIX_12_1_26.md: gear lives in forts);
+make sure your shop stock reads a town's mix and does not assume every town has everything. Register a VOTE card.'
+WHERE TO START: read the town mix record first; the shelf is slices/BOHEMIA_SETTLEMENT_SCREEN.html restock() (line ~653; round three
+already keeps named pieces off every shelf there); the armory's tier (camp/town/fort) is each piece's armory.tier in weapons.json; the
+dog's file says sold_at town and fortress (records/target/bb/hounds.json) and should read the same mix once WORLD 19 writes it.
+STILL OPEN FROM THIS CHAT: the dog on a shelf and in the company's gear (a belt slot), the armoured dogs (55, 85), the dog's icon; the
+champion's named armour, helmet or shield; own icons for the 22 champion pieces; TUNING to re-measure the Lone Wolf with the longsword
+(14 of 20 against two and three dire wolves). The greatsword as prize gear exists (The Headliner, a champion's); a boss or a lair's own
+greatsword is the next step if BOSSES wants one. Gate: gates/the_guns_grow_up_gate.js (35/0), every leg planted.
+
 ## ARMORY 3, 11/30 round eight: THE DOG AND THE LONE WOLF'S BLADE (BUILD 11/30c), BUILT, NOT YET SEEN
 VOTE card armory3-the-dog-and-the-lone-wolfs-blade-11-30. The Lone Wolf starts with the Longsword in both hands (origins.json wolf kit);
 the Greatsword is prize gear (The Headliner). FOR TUNING: alone against two and three dire wolves he now wins 14 of 20 (17+ with sword and
