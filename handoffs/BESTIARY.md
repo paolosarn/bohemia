@@ -1,5 +1,37 @@
 # BESTIARY (one file per lane, written only by BESTIARY; newest block on top)
 
+BESTIARY 6 (session_01GKDyuwZS3XY1hPsYpesjZJ; VAMILY rule 502(b)(c)(f), ask rows 823, 825; rules 495, 499(h), 461(c)): 12/1 LATEST -- BUILD 12/1d EVERY FIGHT MATCHES HIS COMPANY (7974cffc7), BUILT, NOT YET SEEN. EYES 2: THE AFTER is owed on 12/1d.
+Record: records/BOHEMIA_BESTIARY_SIX_EVERY_FIGHT_MATCHES_HIS_COMPANY_12_1_26.md. VOTE bestiary6-every-fight-matches-his-company-12-1 (two real frames on the demo:
+a patrol he runs down scatters and his man says so; twelve killers against the 7 hogs a 13-strong hunt rolled).
+- THE COORDINATOR'S READ, VERIFIED: half right. Every map door goes through the one door, whose first step rolls the band through the fight's own
+  partyFor, so the 491 growth is not skipped; it never fires for a roaming band (over only past 13). The cause: the roaming band reads him at 0.01 a
+  point (Battle Brothers' 'slightly') and every door fed it to him as it came; tougher factions then thin it (a bear is 6.7 thugs); the hunt's lone
+  man came as two at any company; a beast band never passed count x its thinning.
+- BATTLE BROTHERS (the library, cited in the record s2): roaming bands grow 'mostly with distance... and time, slightly with player strength', and a
+  strong company is not fed them: the AI avoids stronger parties (0626 L528), 'weaker' is read against the player (1415 L3048), a small party is the
+  faster one (1415 L2955). The arena's 12 / roster read (0131 L203).
+- BUILT, at the root, no copy, no new patch block or hook (census unchanged): engine/bohemia_band_stands.js (the one line: Battle Brothers' contract
+  weighing on his strength with the 12 / roster read; STANDS = one-skull men, COMES up to two-skull men by the band's own die; the weaker party);
+  partyMath asks it (ctx.comes, ctx.key); the road, hunt and raid doors come for him; the chase door scatters a band under the line (his man says it,
+  THEY RAN, draft), a caravan stands (roaming.stands.never_runs); a lone man under the line is held off (crazed man, casino bot); the one door gives a
+  head count with no party the map's math; partyFor: a beast band takes the over as more animals. Data party_math.json roaming.stands (TUNING's).
+- MEASURED FROM HIS SEAT (tools/bohemia_bestiary_six_from_his_seat.js; banks/BOHEMIA_BESTIARY_SIX_FROM_HIS_SEAT_{BEFORE,AFTER}_12_1_26.json): twelve
+  L10 day 20, road crews of one or two in 5 of 40 places -> 1 of 40, mean 7.0 -> 10.7; crazed man 2 -> never; patrols 8 to 12 he ran down -> scatter;
+  hunts and raids 6 to 8 -> 13 asked. Recruits' line 1.3 men: the first hour the same. Demo and alpha read alike.
+- GATES: EVERY FIGHT MATCHES HIS COMPANY 9/0 (new, ~20 s, --plant 4 red); THE ENEMY GROWS 9/0 (G3 re-aimed: a beast band grows); THE HEALER IS MET
+  13/0; A FEW NOT TWELVE 7/0; NO CAP ON A ROAD FIGHT 7/0; A RETREAT 14/0; A TOWN IS ALWAYS A DOOR 7/0; DEMO BUILD 25/0; VOTE TAB 66/0. Main's own,
+  red without this build: MEET BEFORE YOU FIGHT 9/6, EVERYONE IN THE FIGHT HOLDS E2, the census's FIGHT hooks and 'fill' copy.
+- NEXT, IN ORDER: (1) THE WEIGHING READS A GEARED COMPANY LOW (record s5, measured on the live fight: every band at the line is won 100 by 5 L5, 8 L7
+  and 12 L10 in late kit, nobody down; a fair fight for the twelve is about 8 bears where the line asks 2 to 3). Mine: numbers.grows.rungs_max past
+  1 for a big over (Battle Brothers: 'past a budget, swap units up'), the beast thinning against a strong company; TUNING's: kit_per_armour and
+  perks in the strength; DIFFICULTY and PLUMBER: the most (13 bodies) and what more cost on a phone (rule 484). Measure with this tool's three
+  companies (tools/bohemia_eyes_five_killers.js --men 12 --levels 10 --kit late --company-out). (2) Row 825 (3): a caravan sized 8 meets him as 4
+  to 6 (count_scale), named. (3) BESTIARY 5's list below: a real-play clip of the cat's drag; the Old Order's other types; the House's knight,
+  man-at-arms, standard bearer when CHARACTER lands their looks; a clutch that hatches; the nomads' leader and executioner, the casino's officer and mortar.
+- FOR WORLD: the plate's first tap could say a band is weaker and will run (Battle Brothers' label); a band that scattered could be drawn running.
+[bb Battle Brothers never feeds a strong company its small bands: they run, and the fights that find you think they can win]
+[analog horror: the band you chase is gone before you reach it, only the tracks and a dropped radio still talking]
+
 HANDOFF READY (session_01GKDyuvtSGU3pW41HJEF4tD, BESTIARY 5, context near its budget, 11/30): four builds live or deploying (11/30g THE HEALER
 IS MET, 11/30h THE LION WAITS, 11/30k THE OLD ORDER, 11/30p THE CAT DRAGS); a fresh BESTIARY opens on the block below. THE JOB LEFT, in order:
 (1) a real-play clip of the cat's drag (the card is staged); (2) the Old Order's other Battle Brothers types (necrosavant, fault finder,
