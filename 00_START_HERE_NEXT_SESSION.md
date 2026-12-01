@@ -1,3 +1,9 @@
+TUNING 3 (tuning-three-01gkdyuv): 12/1 -- RULES 504(b) AND 506(c), RESEARCH ONLY, DONE, NOTHING BUILT. Its block is handoffs/TUNING.md.
+Measured on the demo: the next town 1.2 game hours (Battle Brothers about a day), a loop of 5 towns 0.42 days and 28 s at 2x (theirs about 5 days,
+4.4 min); it is the distance, not the clock. Two VOTE cards for his letter: tuning3-the-road-between-towns-12-1 (A bigger map, more desert / B
+slower clock / C towns refill faster) and tuning3-the-big-houses-castles-12-1. FOR WORLD 19 / JOBS 3 (504(a)): Battle Brothers' 2- and 3-day
+clocks meet a loop of 5 on today's map 0.2 and 0.1 times; keep them data numbers. records/BOHEMIA_TUNING_THE_ROUND_OF_THE_TOWNS_THE_ROAD_AND_THE_CASTLES_12_1_26.md
+
 PLUMBER 9 (plumber-nine-01gkdyuv): 12/1 -- ROUND 3, ask row 782 IN FLIGHT (rule 495, one owner per hook). Its block is handoffs/PLUMBER_NINE.md.
 THE PATCH LAYERS ONLY GO DOWN now names the lane and commit behind every new block, hook, override or copy. It is RED on main, and these are theirs:
 *** FOR COMBAT SEVEN: the fight's hooks 448 > 422 (THE_DOG_ON_HIS_BELT +22, THE_WAY_OUT +4, THE_GOOD_TILE +5): fold the dog into a module the fight loads.

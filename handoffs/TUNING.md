@@ -1,5 +1,31 @@
 # TUNING (the numbers; and DIFFICULTY, the lane the coordinator started 11/3 for rule 351(c)(d)) -- written only by these lanes, newest first
 
+TUNING 3 (tuning-three-01gkdyuv): 12/1 LATEST -- RULES 504(b) AND 506(c), RESEARCH ONLY, DONE (no game file changed, nothing on
+the map moved; his words 'Don't do anything in regards to that. Maybe just do some research').
+RECORD: records/BOHEMIA_TUNING_THE_ROUND_OF_THE_TOWNS_THE_ROAD_AND_THE_CASTLES_12_1_26.md. VOTE: tuning3-the-road-between-towns-12-1 (A a
+bigger map, more desert / B a slower clock / C same map, towns refill faster) and tuning3-the-big-houses-castles-12-1 (A three houses with
+land / B the castles out in the desert / C one gang, one place); kind verdict, the options drawn (records/target/tuning_round_of_the_towns_12_1/
+road.webp, castles.webp). TOOLS: tools/bohemia_tuning_the_round_of_the_towns_12_1_26.js (the probe: the demo, every town-to-town route on
+cityRoute at cityStepMins, the clock standing still) and tools/bohemia_tuning_the_round_of_the_towns_card_12_1_26.js (the math, numbers.json,
+both pictures; Battle Brothers' inputs with sources and labels in bb_inputs.json). Draft bank banks/BOHEMIA_TUNING_THE_ROUND_OF_THE_TOWNS_12_1_26.json.
+MEASURED: the next town 1.2 game hours (Battle Brothers about a day, DERIVED); a usual trip 3.9 h (his 'like 6 hours'); a loop of 5 nearby
+towns 0.42 days and 28 real s at 2x (Battle Brothers about 5 days, 4.4 min); all 13 in 1.2 days; the clock 0 minutes in 6 s standing still
+(Battle Brothers' runs). THE FINDING: it is the distance, not the clock (our day already runs 67 real s on a road at 2x against their 52.5).
+THE OPTIONS ON ONE LOOP OF 5: A the desert towns already on the map 3.55 days, 3.5 min, new men 1.8 times; B x10 a block 4.2 days, 28 s, a day
+in 7 s; C new men every 4 h, stock every 6 h, the bill x12 to bite. CASTLES: Battle Brothers' 3 houses own every town, 6 forts, at least 1 a
+house; ours 13 gangs one place each, the 3 strongest (Remnants, Mob, Cartel) fortresses in the middle, the Cartel and the Remnants 1.2 h apart;
+by nearest the Mob 6, the Cartel 3, the Remnants 1.
+NOT REACHED, SAID: the decompiled scripts were not on this box and attaching them asks for a tap (461(c)); the 2/3-day clocks are the
+coordinator's read of settlement.nut; Battle Brothers' town-to-town and loop are DERIVED (map size, settlements, players' days across);
+fandom, battlebrothersgame.com and Reddit are egress-blocked here (search excerpts only).
+ROUTED (record s7): WORLD 19 / JOBS 3 building 504(a) (2- and 3-day clocks on today's map meet a loop of 5 0.2 and 0.1 times: keep them data
+numbers); WORLD (A: the desert towns need the mix, men, jobs); FACTIONS (castles A/B); ECONOMY (C's bill); TUNING after his pick (the pace
+math: healing x5, the tape shelf, trade, injury days, measured again on the picked map).
+NEXT IF REOPENED: his letters on the two cards; then the pace math re-measured on the picked map.
+[bb the round: Battle Brothers puts the next town about a day out and a loop of five about five days long, so every town has new men when you
+come back; ours puts the next town an hour out, so a loop finds the same faces]
+[analog horror: the road between two towns is long enough to be afraid on; an hour of road is not]
+
 TUNING 2 (session_01GKDyuv8sejYGSXYyFMacNf): 11/3 LATEST -- HEAVY ARMOUR COSTS A TILE, THE NUMBERS (rule 377, ask line 406). BUILT, NOT YET SEEN
 (no card of mine: the shop and the crew card already name the class, COMBAT 7's; the numbers his meet there are now TUNING's, sourced).
 HEAVY ARMOUR (records/BOHEMIA_TUNING_HEAVY_ARMOUR_COSTS_A_TILE_11_3_26.md; tools/bohemia_tuning_armour_weight.py writes it): ours.armour_weight
