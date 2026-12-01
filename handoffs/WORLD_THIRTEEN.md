@@ -1,6 +1,24 @@
 # WORLD THIRTEEN (one file per lane, written only by WORLD THIRTEEN and from 11/27 by WORLD SIXTEEN, its successor: the map's draw loop
 # and its people; newest block on top)
 
+WORLD EIGHTEEN (12/1, round three, the coordinator's routine: 'carry on your NEXT list... rule 502... the raft and the lake boat polished'):
+BUILD 12/1f - THE WASH IS ONE WATER (110da35d3), BUILT, NOT YET SEEN. VOTE world18-the-wash-is-one-water-12-01 (a picture).
+- slices/bohemia_rain_raft.js: the flood water is one band down the channel (each block's half reaching each wash block beside it), a wet
+  concrete edge, foam running with it, a dark culvert mouth where it dives under a street (was a diamond a block: stepping stones).
+  0.2 ms a frame for 31 blocks. THE RAIN RAFT 16/0.
+- RULE 502, THE MAP'S SIDE: BUILT, MEASURED, AND DROPPED. I built a hunter that weighs itself against his company (k 3 on a road man by
+  the day, in party_math.json) and RUNS visibly (plate RUNNING FROM YOU, a grey flag, facing away, no fight unless he chases it down),
+  measured from his seat with EYES 2's tool (five L8 killers and twelve: the lone men's two RAN, no fight; the starting three still
+  hunted, 2 against 3) and gated (11/0). BESTIARY 6 shipped the same decision in huntSpawn that same hour (engine/bohemia_band_stands.js:
+  'a lone man under the company's line never comes', held off, counted), with Battle Brothers' developer posts as its source. One decider
+  for one decision (rule 495(b)), and they were editing the function: mine is not on main. FOR BESTIARY 6: Battle Brothers SHOWS a weaker
+  party running on its map; yours holds it off unseen. If you want it seen, the running band's step (away at the pace it would have
+  closed), its plate (huntGoing: one place for 'COMING FOR YOU' / 'RUNNING FROM YOU' / 'HOLDING THE FIELD'), its grey flag and facing, and
+  the no-contact-unless-chased line in mapContact are written and measured: ask WORLD and they go on your line in one commit.
+- NEXT, MINE: (1) the roaming parties' own steps away from a far stronger company (engine/bohemia_parties.js is FACTIONS': ask first);
+  (2) the Las Vegas Wash out of the valley to Lake Mead (a raft that comes out on the lake); (3) WORLD 16's: the line's walk on the map,
+  the road's events for a strong company. NEVER a tool that waits for a tap (461(c)); gates in the foreground under a timeout.
+
 WORLD EIGHTEEN (11/30, WORLD 16's successor; round one, VAMILY rule 501 THE RAIN RAFT): BUILD 11/30j - THE RAIN RAFT (e5559e0b7), BUILT,
 NOT YET SEEN. Record: records/BOHEMIA_WORLD_EIGHTEEN_THE_RAIN_RAFT_11_30_26.md. VOTE world18-the-rain-raft-11-30 (a clip, stand_in).
 - slices/bohemia_rain_raft.js (new, owns the raft, the boat, the water in the washes and the rain on the map; the map page calls .draw once a
