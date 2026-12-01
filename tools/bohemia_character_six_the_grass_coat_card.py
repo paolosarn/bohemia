@@ -90,4 +90,5 @@ if __name__ == '__main__':
     pids = [(a[i], a[i + 1]) for i in range(0, len(a), 2)]
     name = '_'.join(p for p, _ in pids)
     card(pids, os.path.join(OUT, 'CHARACTER_SIX_THE_GRASS_COAT_COMES_OFF_%s.webp' % name.upper()),
-         os.path.join(ROOT, 'records/target/vote_first/character6-the-grass-coat-comes-off-11-30.webp'))
+         os.path.join(ROOT, 'records/target/vote_first/character6-the-grass-coat-comes-off-%s.webp'
+                      % ('11-30' if name == 'town_23' else name.replace('_', '-') + '-' + os.environ.get('BOHEMIA_CARD_DAY', '12-1'))))   # one preview a card

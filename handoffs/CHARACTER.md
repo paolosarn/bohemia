@@ -1,6 +1,19 @@
 # CHARACTER (05) -- the lane's own handoff block (newest first)
 
-CHARACTER SIX (character-six-01gkdyut): 11/30 (bf) LATEST -- *** SHIPPED BUILD 11/30t THE GRASS COAT COMES OFF (town_23; CHARACTER 5's (bb) NEXT (1), one of three). ***
+CHARACTER SIX (character-six-01gkdyut, the routine's VAMILY 12/1): 12/1 (bg) LATEST -- *** SHIPPED BUILD 12/1c THE BRICK COAT (town_28; the grass coats 2 of 3). ***
+TAB: RUN (the camp: Ken Takeda sits by the fire; the map's people; his fights once he follows you); VOTE character6-the-grass-coat-comes-off-town-28-12-1.
+WHAT: town_28's GRASS CAR COAT -> BRICK CAR COAT over his plaid; the same recipe as (bf), every place he is drawn; his face main's. The rainbow debt 18 -> 17.
+Record: records/BOHEMIA_CHARACTER_SIX_THE_GRASS_COAT_COMES_OFF_11_30_26.md, section 12/1. PROOF: NO RAINBOW 4/0, THE ROLL CALL 8/0, ONE SKIN ONE PERSON 15/0,
+THE SHEETS ARE PACKED 4/0, THE MAP'S PEOPLE ARE PACKED 9/0, THE STAFF PUSH A CART 21/0, THE TOWN'S ACTIVITIES 22/0, THE PACKERS MERGE 4/0, EVERYBODY IDLES
+37/4 (main's four, nothing of his), HIS STARS, PLAINLY 9/0 on 12/1's main.
+A SIXTH TRAP: a man whose town work is in the 'town' set gets a NEW records/animation/town_joints/<look>.json from the towns render, and THE TOWN'S
+ACTIVITIES E1 then wants every town activity posed for him; main had none for town_28, so it stays out (and the gate reads this box's own render
+folders records/target/animation/towns/<look>: move them aside before you trust a red there).
+NEXT: (1) woman_1, her own round (20 town activities across all four sets, melee, hold, walk, her face on the main strip, map town_5; ASH WRAP COAT and a
+plain top for her VESTMENT GOLD SHIRT, two debt lines); (2) the implants where they read at fight size (CHARACTER 4's s5: only a bare forearm or a cut
+trouser leg reads at 112 px); (3) as (bd) below.
+
+CHARACTER SIX (character-six-01gkdyut): 11/30 (bf) -- *** SHIPPED BUILD 11/30t THE GRASS COAT COMES OFF (town_23; CHARACTER 5's (bb) NEXT (1), one of three). ***
 TAB: RUN (the camp: he pushes the wagon with the tape; the map's people; his fights once he follows you); VOTE character6-the-grass-coat-comes-off-11-30.
 Record: records/BOHEMIA_CHARACTER_SIX_THE_GRASS_COAT_COMES_OFF_11_30_26.md (THE RECIPE FOR A RE-DRESSED CAMP FOLLOWER, step by step, with each trap).
 WHAT: town_23's GRASS WRAP COAT -> LEATHER WRAP COAT in the roll; his stills, fight sheet (and its walk), map cell, idles, fight carry idles and his repair

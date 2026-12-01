@@ -212,17 +212,17 @@
 "stem": "town_2"
 },
 "rig_mix/town_3": {
-"ah": 659,
+"ah": 660,
 "aw": 508,
-"bytes": 125569,
+"bytes": 123677,
 "ch": 113,
 "cols": 7,
 "cw": 38,
 "decodedMB": 11.01,
-"fileKB": 111.9,
+"fileKB": 109.3,
 "packedMB": 1.28,
 "rows": 96,
-"sheetKB": 122.6,
+"sheetKB": 120.8,
 "stem": "town_3"
 },
 "rig_mix/town_4": {

@@ -7,12 +7,12 @@
   0.442,
   1.763
  ],
- "scale_from_model": 1.1169,
+ "scale_from_model": 1.1168,
  "still_frame": 1.021,
  "still": "the passing pose of Stand, frame 1.02",
  "ground_screen": [
   108.0,
-  158.2455
+  158.24264999999997
  ],
  "z_stretch": 1.4142,
  "base_turn_deg": 180,
@@ -81,7 +81,7 @@
    "value grain at 28 a metre, about two pixels at 57 ppm, its middle band stretched to the full step, its strength driven by the wear masks (0.60 in a patch, 0.24 on clean panel); even grain is a leopard print, measured cycle 4"
   ],
   "seed": 0,
-  "masks_in": "metres, stuck to the surface (each mesh's own coordinates x its object scale x 1.1169)"
+  "masks_in": "metres, stuck to the surface (each mesh's own coordinates x its object scale x 1.1168)"
  },
  "proportions": null,
  "calibration": null,
@@ -145,7 +145,7 @@
   16,
   54
  ],
- "colours": 10106,
+ "colours": 9735,
  "keys_per_beat": 3,
  "bpm": 120,
  "ruler": "records/BOHEMIA_THE_BODY_IN_METERS_10_13_26.md (98 px = 1.72 m)",
@@ -536,19 +536,19 @@
   "out": 2,
   "rows": [
    "OK   long side >= floor 96: 116",
-   "OUT  colours >= 2330: 1724",
-   "OK   top 8 carry <= 11%: 3.2",
-   "OK   value span >= 118: 138",
-   "OK   saturation <= 0.81: 0.265",
-   "OUT  light: top minus bottom >= -2.5: -12.9",
-   "OK   edge between -35 and +7: -19.1",
-   "OK   grain <= 2.22 px a run: 1.53"
+   "OUT  colours >= 2330: 1726",
+   "OK   top 8 carry <= 11%: 2.6",
+   "OK   value span >= 118: 120",
+   "OK   saturation <= 0.81: 0.261",
+   "OUT  light: top minus bottom >= -2.5: -11.1",
+   "OK   edge between -35 and +7: -17.7",
+   "OK   grain <= 2.22 px a run: 1.63"
   ],
   "craft": [
-   "OK   stray pixels at 8 steps <= 14%: 4.9%",
+   "OK   stray pixels at 8 steps <= 14%: 4.0%",
    "OK   one pixel size (block 1): 1",
    "OK   no banding: 0.0",
-   "OUT  light from above (180 to 360 degrees, or flat): 107.2"
+   "OUT  light from above (180 to 360 degrees, or flat): 110.0"
   ],
   "verdict": "2 of 8 out -> to DIRECTION",
   "file": "records/target/character/barber/person_town_28/rig_S.png"
@@ -559,13 +559,13 @@
   "out": 1,
   "rows": [
    "OK   long side >= floor 96: 116",
-   "OK   colours >= 797 (field 5: the class floor, or 370 per 1,000 of 2153 px): 1724",
-   "OK   top 8 carry <= 11%: 3.2",
-   "OK   value span >= 118: 138",
-   "OK   saturation <= 0.81: 0.265",
-   "OUT  light: top minus bottom >= -2.5: -12.9",
-   "OK   edge between -35 and +7: -19.1",
-   "OK   grain <= 2.22 px a run: 1.53"
+   "OK   colours >= 796 (field 5: the class floor, or 370 per 1,000 of 2151 px): 1726",
+   "OK   top 8 carry <= 11%: 2.6",
+   "OK   value span >= 118: 120",
+   "OK   saturation <= 0.81: 0.261",
+   "OUT  light: top minus bottom >= -2.5: -11.1",
+   "OK   edge between -35 and +7: -17.7",
+   "OK   grain <= 2.22 px a run: 1.63"
   ],
   "reread": [
    "colours by field 5"
@@ -575,8 +575,8 @@
    28,
    111
   ],
-  "opaque_px": 2153,
-  "colours": 1724
+  "opaque_px": 2151,
+  "colours": 1726
  },
  "rig_settings": {
   "engine": "CYCLES",
