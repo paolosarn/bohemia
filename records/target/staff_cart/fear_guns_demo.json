@@ -1,0 +1,56 @@
+{
+ "tag": "demo",
+ "day": 2,
+ "bell": {
+  "camp": [
+   {
+    "id": "cook",
+    "cart": "shopping_cart"
+   },
+   {
+    "id": "surgeon",
+    "cart": "shopping_cart"
+   },
+   {
+    "id": "scout",
+    "cart": "shopping_cart"
+   }
+  ],
+  "guns": [
+   "dagger",
+   "dagger",
+   "dagger"
+  ],
+  "them": 3
+ },
+ "png": [
+  "records/target/staff_cart/demo_upright_fear_guns_the_camp_behind_cover.png"
+ ],
+ "cover": {
+  "id": "surgeon",
+  "at": [
+   4,
+   7
+  ],
+  "shots": 0,
+  "cover": 1,
+  "round": 1
+ },
+ "fg": {
+  "turns": 30,
+  "exp": 0,
+  "open": 0,
+  "covered": 9,
+  "steps": 40,
+  "worstMs": 8,
+  "medMs": 0.6,
+  "over": true,
+  "result": "won",
+  "rounds": 10
+ },
+ "G1": true,
+ "G2": true,
+ "G3": true,
+ "P": true,
+ "errs": []
+}

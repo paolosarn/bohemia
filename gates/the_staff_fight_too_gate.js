@@ -259,6 +259,35 @@ const mineOf = S => S.units.filter(u => u.side === 'you');
   ok('S12e their ground is the file\'s (ai.json staff_ground read)', mine2.read);
 }
 
+/* S13 THEY FEAR GUNS (STAFF 4 11/30, VAMILY rule 502(d), Paolo 11/30: 'My staff are not optimized to be scared of ranged weapons. You know
+   the guys pushing the carts and combat'): the same camp on the same seeds against crews that carry guns, once with its own brain and
+   once with the shots left out of its sums (the control: the brain before 502(d), which weighed a rifleman's sights as safe as a wall).
+   At the end of every camp turn: the shots of theirs that could reach him there next turn (the sum of their real chances, the fight's
+   own staffShotsAt), and in the open (a shooter has a line and no cover, cart or shield takes any of it); the shots on the camp a fight */
+{
+  const staff = freshCamp(['cook', 'scout', 'surgeon']);
+  const blind = engine({ patch: rules => (patch ? patch(rules) : rules).replace('        + shots * G.shot };', '        + 0 };') });
+  const run = (C) => { const FF = C.FIGHT; let n = 0, exp = 0, open = 0, shots = 0, dead = 0, campN = 0, guns = 0;
+    for (let i = 0; i < (QUICK ? 30 : 60); i++) {
+      C.setSeed(13000 + i);
+      FF.setup({ auto: true, formation: null, company: men(8, 3), cap: 12, staff, party: { count: 8, faction: ['brigands', 'water', 'house'][i % 3], days: 20 } });
+      guns += FF.S.units.filter(v => v.side === 'them' && C.FIGHT._t.staffGunOf(v)).length;
+      let g = 0; while (!FF.S.over && g < 20000) { const u = FF.current(); if (!u) break; const was = u.staff ? u.x + ',' + u.y : null; FF.aiStep(u); g++;
+        if (u.staff && FF.current() !== u && FF.onField(u) && u.morale !== 'Fleeing') {
+          const t = (was !== u.x + ',' + u.y ? u.staffWent : u.staffHere); if (!t || t.shots == null) continue; n++; exp += t.shots;
+          if (t.shots > 0 && !t.cover) open++; } }
+      const by = {}; FF.S.units.forEach(v => { by[v.id] = v; }); FF.S.log.forEach(e => { if (e.t === 'attack' && by[e.to] && by[e.to].staff && by[e.id] && by[e.id].side === 'them' && (C.FIGHT._t.isRanged(by[e.id].weapon) || e.ranged || e.shot)) shots++; });
+      FF.S.units.forEach(v => { if (v.staff) { campN++; if (v.dead) dead++; } });
+    }
+    const F = QUICK ? 30 : 60; return { n, exp: exp / Math.max(1, n), open: 100 * open / Math.max(1, n), shots: shots / F, dead: 100 * dead / Math.max(1, campN), guns: guns / F }; };
+  const own = run(ctx), ctl = run(blind), f2 = x => x.toFixed(2), f1 = x => x.toFixed(1);
+  console.log('       his camp\'s own way: ' + own.n + ' turns, ' + f2(own.exp) + ' sure shots on him a turn, in the open against guns ' + f1(own.open) + '%, ' + f1(own.shots) + ' shots on the camp a fight, the camp dead ' + f1(own.dead) + '% (' + f1(own.guns) + ' guns of theirs a fight)');
+  console.log('       the shots left out (the control): ' + ctl.n + ' turns, ' + f2(ctl.exp) + ' a turn, in the open ' + f1(ctl.open) + '%, ' + f1(ctl.shots) + ' shots a fight, dead ' + f1(ctl.dead) + '%');
+  ok('S13a they end their turns in fewer shooters\' sights than with the shots left out', own.guns > 0 && own.exp < ctl.exp, f2(own.exp) + ' against ' + f2(ctl.exp) + ' sure shots a turn');
+  ok('S13b they stand in the open against guns less', own.open < ctl.open, f1(own.open) + '% against ' + f1(ctl.open) + '%');
+  ok('S13c the camp takes fewer shots a fight', own.shots <= ctl.shots, f1(own.shots) + ' against ' + f1(ctl.shots));
+}
+
 /* S11 THE DOOR */
 {
   const A = fs.readFileSync(path.join(ROOT, 'slices/BOHEMIA_ALPHA_0_9.html'), 'utf8'), FI = fs.readFileSync(path.join(ROOT, 'slices/BOHEMIA_FIGHT.html'), 'utf8');

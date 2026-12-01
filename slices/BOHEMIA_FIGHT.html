@@ -3343,10 +3343,43 @@ const FIGHT = (function () {
     const camp = S.units.filter(function (v) { return v !== u && v.staff && onField(v) && d(v, at) === 1; }).length;
     const guard = mine.filter(function (g) { return d(g, at) === 1; }).length;
     const ahead = lineX === null ? 0 : Math.max(0, x - (lineX - G.behind_line_by));
-    const danger = dangerAt(u, x, y);
-    return { danger: danger, unscreened: unscreened, beside: beside, behind: behind, open: open, cover: cover, up: up, camp: camp, guard: guard, ahead: ahead,
+    const danger = dangerAt(u, x, y), shots = G.shot ? staffShotsAt(u, x, y, theirs, G) : 0;
+    return { danger: danger, unscreened: unscreened, beside: beside, behind: behind, open: open, cover: cover, up: up, camp: camp, guard: guard, ahead: ahead, shots: shots,
       score: danger * G.danger + unscreened * G.unscreened + beside * G.foe_beside + behind * G.foe_behind + open * G.open_side
-        - cover * G.cover_piece - up * G.high_ground + ahead * G.ahead_of_line - Math.min(camp, G.huddle_cap) * G.camp_beside - Math.min(guard, 1) * G.fighter_beside };
+        - cover * G.cover_piece - up * G.high_ground + ahead * G.ahead_of_line - Math.min(camp, G.huddle_cap) * G.camp_beside - Math.min(guard, 1) * G.fighter_beside
+        + shots * G.shot };
+  }
+  /* THE CAMP'S PEOPLE FEAR GUNS (STAFF 4 11/30, VAMILY rule 502(d), Paolo 11/30 playing our game, angry: 'My staff are not optimized
+     to be scared of ranged weapons. You know the guys pushing the carts and combat'). MEASURED: dangerAt is Battle Brothers'
+     PotentialDanger, the clubs that could stand beside a tile next turn, and it skips every man of theirs with a gun (isRanged), so a
+     camp person weighed a tile in a rifleman's sights as safe as one behind a wall. NOW each shooter of theirs who could shoot him
+     there next turn (inRange: his gun's reach, the storeys, the line of sight) adds that shot's own chance (the fight's chanceWith:
+     the board's cover beside him, his cart turned the way it turns when he stops there, a shield-bearer of his in front, the height)
+     times the share of its damage its band carries; a shooter one step short of reach counts G.shot_step of it. So he keeps out of a
+     shooter's line, ducks behind cover, his cart or a man with a shield, and never stands in the open against guns. Weights in
+     ai.json staff_ground (shot per sure hit, shot_step), a modder's row. Nothing on the board is left moved. */
+  /* his gun: the one in his hands, else the pistol strapped in his bag with rounds left (rule 489: everybody strapped; he draws it
+     to shoot, strapOn/strapHome), else none */
+  function staffGunOf(f) {
+    if (isRanged(f.weapon)) return f.weapon;
+    const g = f.strapped && f.bag && f.bag[0], st = f.bagState && f.bagState[0];
+    return g && isRanged(g) && st && ((st.ammo | 0) > 0 || (st.rounds | 0) > 0) ? g : null;
+  }
+  function staffShotsAt(u, x, y, theirs, G) {
+    const guns = theirs.filter(function (f) { return !f.stunned && onField(f) && staffGunOf(f); });
+    if (!guns.length) return 0;
+    const keep = { x: u.x, y: u.y, face: u.cartFace }, held = guns.map(function (f) { return f.weapon; }); let sum = 0;
+    try {
+      u.x = x; u.y = y; if (u.cart) cartTurn(u);   /* the cart faces where it will when he stops here */
+      guns.forEach(function (f) {
+        const w = staffGunOf(f), d = dist(f, u), far = rangeMax(w.range) + reachUp(f, u);
+        if (d > far + 1 || d < rangeLo(w)) return;   /* past his reach and a step: no shot */
+        f.weapon = w;   /* the gun he would shoot with (his pistol drawn), for its reach, band and chance; given back below */
+        const k = inRange(f, u, w) ? 1 : (d === far + 1 && sees(f, u) ? (G.shot_step || 0) : 0); if (!k) return;
+        const bd = band(f, u); sum += k * hitChance(f, u, strikeSkill(w)).chance / 100 * (bd ? bd.dmg : 1);
+      });
+    } finally { u.x = keep.x; u.y = keep.y; u.cartFace = keep.face; guns.forEach(function (f, i) { f.weapon = held[i]; }); }
+    return sum;
   }
   function staffLineX(mine) {
     if (!mine.length) return null;
@@ -6869,7 +6902,7 @@ const FIGHT = (function () {
     deployMove: deployMove, startFight: startFight, inZone: inZone, /* __THE_DOG_ON_HIS_BELT__ */ fighter: fighter, dogsOut: dogsOut, dogRow: dogRow, dogMoment: dogMoment, menFirst: menFirst, /* __THE_GOOD_TILE__ */ goodTiles: goodTiles, comeAt: comeAt, retreatGuard: retreatGuard, /* __THE_STAFF_PUSH_A_CART__ */ cartFront: cartFront, cartDef: cartDef, staffArms: staffArms, cartTurn: cartTurn, /* __THE_STAFF_FIGHT_TOO__ */ staffZone: staffZone, campPull: campPull, guardsCamp: guardsCamp, staffOut: staffOut, staffTile: function (u) { const G = staffGround(u), mine = friends(u).filter(function (g) { return !g.staff && g.morale !== 'Fleeing'; }); return G ? staffTile(u, u.x, u.y, G, mine, foes(u).filter(function (f) { return f.morale !== 'Fleeing' && !f.decoy; }), staffLineX(mine)) : null; },
     setPull: function (n) { FIGHT_OPTS_PULL = n === null || n === undefined ? null : +n; }, shown: shown, freeze: freeze, thaw: thaw, pieceDef: pieceDef, pieceSrc: pieceSrc, isGraveyard: isGraveyard,
     saveFormation: saveFormation, readFormation: readFormation, forgetFormation: forgetFormation, formationNow: formationNow, FORMATION_KEY: FORMATION_KEY,
-    _t: { neverIdle: neverIdle, reach: reach, nearFoe: nearFoe, actedNow: actedNow, expected: expected, nerve: check /* __EACH_ORIGIN_ITS_OWN__: the morale check, for the origins' gate */, keepsRoof: keepsRoof, holdsRoof: holdsRoof, roofSeen: roofSeen, tightFight: tightFight, bestTurn: bestTurn, inRange: inRange, wornWeight: wornWeight, weightClass: weightClass, walkCap: walkCap, walkLeft: walkLeft, dangerOn: dangerOn, threatReach: threatReach, longChase: longChase, endSpend: endSpend, sparkDanger: sparkDanger, fearsSpark: fearsSpark, sparkHurt: sparkHurt, burnTick: burnTick, byWall: byWall, unitAt: unitAt, hook: hook, hookTarget: hookTarget, hasHook: hasHook, attackAfter: attackAfter, vantage: vantage, chaseRun: chaseRun, worthChase: worthChase, blowWorth: blowWorth, nameFocus: nameFocus, focusOf: focusOf, killOdds: killOdds, deathWorth: deathWorth, threatOf: threatOf, blowsOn: blowsOn, joinFrom: joinFrom, bothHands: bothHands, beginTurn: beginTurn, turnOver: turnOver, moraleCheck: check, rangeMin: rangeMin, rangeLo: rangeLo, pistolShot: pistolShot, dealKit: dealKit, rollShift: rollShift, fall: fall, deathChance: deathChance, cropToParty: cropToParty, ledBy: ledBy, softness: softness, partyFor: partyFor, tierPhase: tierPhase, bandOf: bandOf, bandFor: bandFor, zoneCols: zoneCols, rowsOf: rowsOf, litAt: litAt, darkAt: darkAt, sees: sees, sightBlock: sightBlock, vision: vision, passable: passable, bestTarget: bestTarget, lineOf: lineOf, huntField: huntField, climb: climb, level: level, arche: arche, PK: PK, stepCost: stepCost, curIni: curIni, gearFat: gearFat, skillAP: skillAP, skillFat: skillFat, apply: apply,
+    _t: { /* STAFF 4 (rule 502(d)): the camp's fear of guns, for its gate */ isRanged: isRanged, staffShotsAt: staffShotsAt, staffGunOf: staffGunOf, neverIdle: neverIdle, reach: reach, nearFoe: nearFoe, actedNow: actedNow, expected: expected, nerve: check /* __EACH_ORIGIN_ITS_OWN__: the morale check, for the origins' gate */, keepsRoof: keepsRoof, holdsRoof: holdsRoof, roofSeen: roofSeen, tightFight: tightFight, bestTurn: bestTurn, inRange: inRange, wornWeight: wornWeight, weightClass: weightClass, walkCap: walkCap, walkLeft: walkLeft, dangerOn: dangerOn, threatReach: threatReach, longChase: longChase, endSpend: endSpend, sparkDanger: sparkDanger, fearsSpark: fearsSpark, sparkHurt: sparkHurt, burnTick: burnTick, byWall: byWall, unitAt: unitAt, hook: hook, hookTarget: hookTarget, hasHook: hasHook, attackAfter: attackAfter, vantage: vantage, chaseRun: chaseRun, worthChase: worthChase, blowWorth: blowWorth, nameFocus: nameFocus, focusOf: focusOf, killOdds: killOdds, deathWorth: deathWorth, threatOf: threatOf, blowsOn: blowsOn, joinFrom: joinFrom, bothHands: bothHands, beginTurn: beginTurn, turnOver: turnOver, moraleCheck: check, rangeMin: rangeMin, rangeLo: rangeLo, pistolShot: pistolShot, dealKit: dealKit, rollShift: rollShift, fall: fall, deathChance: deathChance, cropToParty: cropToParty, ledBy: ledBy, softness: softness, partyFor: partyFor, tierPhase: tierPhase, bandOf: bandOf, bandFor: bandFor, zoneCols: zoneCols, rowsOf: rowsOf, litAt: litAt, darkAt: darkAt, sees: sees, sightBlock: sightBlock, vision: vision, passable: passable, bestTarget: bestTarget, lineOf: lineOf, huntField: huntField, climb: climb, level: level, arche: arche, PK: PK, stepCost: stepCost, curIni: curIni, gearFat: gearFat, skillAP: skillAP, skillFat: skillFat, apply: apply,
       makeUnit: makeUnit, pickPerks: pickPerks, perksByName: perksByName, perkRow: perkRow, squeezes: squeezes, bleedTick: bleedTick }
   };
 })();
