@@ -1682,7 +1682,8 @@ VOTE jobs-jobs-that-fit-the-crew-11-10 (STAND-IN), sha da588c127. Record records
 The whole block: handoffs/JOBS.md.
 [bb a Battle Brothers contract is one budget spent on each enemy's own cost; ours now spends it the same way and still shows the crew's own odds in red]
 [analog horror: the board in the Network's camp still lists the hyenas as three red stars; the muralist only asks for three of them now]
-WORLD EIGHTEEN (WORLD SIXTEEN's successor, handoffs/WORLD_THIRTEEN.md): 12/1 LATEST -- BUILD 12/1f - THE WASH IS ONE WATER (110da35d3): in the rain
+WORLD EIGHTEEN (WORLD SIXTEEN's successor, handoffs/WORLD_THIRTEEN.md): HANDOFF READY 12/1 (THE NEXT JOB in the block: the line's hour at the gate).
+12/1 LATEST -- BUILD 12/1f - THE WASH IS ONE WATER (110da35d3): in the rain
 the flood water is one brown channel across the city, diving under the streets. VOTE world18-the-wash-is-one-water-12-01. Rule 502's map side
 built and dropped for BESTIARY 6's same fix (see the block). Before: BUILD 11/30j - THE RAIN RAFT, BUILT (e5559e0b7),
 NOT YET SEEN (rule 501): when it rains the wash fills and the tunnel people's raft carries his crew between 7 towns (4 landings); boats always

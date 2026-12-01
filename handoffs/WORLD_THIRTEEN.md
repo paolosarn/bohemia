@@ -1,6 +1,33 @@
 # WORLD THIRTEEN (one file per lane, written only by WORLD THIRTEEN and from 11/27 by WORLD SIXTEEN, its successor: the map's draw loop
 # and its people; newest block on top)
 
+WORLD EIGHTEEN (12/1, HANDOFF READY: this session's context is near its line; a fresh WORLD carries on from THE NEXT JOB below).
+Live from this session: BUILD 11/30j THE RAIN RAFT, 11/30o THE CITY GOES TO WORK IN ITS OWN FILE, 12/1f THE WASH IS ONE WATER (blocks below).
+THE NEXT JOB, measured for you (the routine 12/1 23:30: 'carry on your NEXT list (the roads, the road's events for a strong company)';
+rule 504(b) is TUNING 3's research only: never change the map's size or the travel time):
+(1) THE LINE'S HOUR AT THE GATE (WORLD 16's NEXT (1)). JOBS 2's kind 'the-line' (records/target/BOHEMIA_JOB_KINDS.json line 561: walk the
+    client's colours to two towns, 'at each gate the crew stands an hour so the town sees whose crew it is'). MEASURED: its road crew that
+    hates the colours (the twist leg, go 'road' with a fight) is ALREADY drawn by slices/bohemia_job_kinds.js legsDraw ->
+    BohemiaTraffic.tollDraw (WORLD 16 11/29, any kind told as legs). What is NOT seen is the hour: slices/bohemia_job_kinds.js line ~1263
+    'if (L.wait && !L.waited) { L.waited = true; advance(L.wait); now(L.waitSay) }' jumps the clock an hour at once and says a line;
+    nothing stands at the gate. The map's side: while a 'the-line' leg's wait runs, his crew stands at the town's gate with the client's
+    colours on a pole (mapFlagDraw with the client faction's colour, COLOUR IS TERRITORY), the hour passing on the map's clock in steps
+    (the camp's way: the clock runs, the world steps, he can break it), the town's own people looking (the crowd). The wait is JOBS 2's
+    mechanism (ask JOBS before touching line 1263; the drawing hook is ours, as legsDraw is). A VOTE card: the crew at the gate under the
+    colours, from the game's camera.
+(2) THE ROAD'S EVENTS FOR A STRONG COMPANY (WORLD 16's NEXT (2)): the road director (slices/bohemia_road_events.js, CONTENT's; the data
+    records/target/BOHEMIA_ROAD_EVENTS.json) picks by ground, hour, flags and what he has (needs.men, needs.bats), never by his company's
+    strength. Rule 502: BESTIARY 6's engine/bohemia_band_stands.js line (BohemiaBandStands.line) is the one read of how strong he is. A strong
+    company's road: people who want to hire it or test it, bands that see it and get out of its way (Battle Brothers SHOWS a weaker party
+    running: my running band was built and dropped for BESTIARY 6's same fix, the block below), a 'needs.stands' on a row read off that line.
+    Content is CONTENT's and the line BESTIARY's: the map's part is the director reading the line and the band seen leaving.
+(3) Mine still open: the Las Vegas Wash out of the valley to Lake Mead (a raft that comes out on the lake: the region's wash line runs to
+    Bohemia Bay); the roaming parties' own steps away from a far stronger company (engine/bohemia_parties.js, FACTIONS': ask first);
+    ECONOMY's price for the raft and the boat (asked, not yet answered); RUN TWO's town-screen door for the dock (BohemiaRainRaft.offer(id)).
+HOW: every gate in the foreground under 'timeout 560'; one browser gate at a time (three at once made THE ROADS' OWN LIFE's smoothness leg
+red); EVERYONE IN THE FIGHT HOLDS does not finish in 500 s on this box. The demo re-cut: node tools/bohemia_cut_the_demo.js after the stamp.
+NEVER a tool that waits for a tap (461(c)).
+
 WORLD EIGHTEEN (12/1, round three, the coordinator's routine: 'carry on your NEXT list... rule 502... the raft and the lake boat polished'):
 BUILD 12/1f - THE WASH IS ONE WATER (110da35d3), BUILT, NOT YET SEEN. VOTE world18-the-wash-is-one-water-12-01 (a picture).
 - slices/bohemia_rain_raft.js: the flood water is one band down the channel (each block's half reaching each wash block beside it), a wet
