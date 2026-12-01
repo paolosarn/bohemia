@@ -32,7 +32,7 @@
    P2 PLANTED: a function declared twice and one assigned over read as +2 overrides
    P3 PLANTED: a body in two core pages and no module reads as a pasted copy; a module's bodies in a
       page read as one inlined pair; a page that also loads it reads as loaded twice
-   P4 PLANTED: the names behind a red (a new block, hooks that grew) are found and printed
+   P4 PLANTED: the names behind a red (a new block, hooks that grew) are found and printed, each with its owner from git
    About 30 s. No browser. */
 'use strict';
 const fs = require('fs');
@@ -61,6 +61,26 @@ function now() {
    which was not the new one (the new one was STAFF 3's esc in bohemia_crew_camp.js). The ratchet now keeps the names as well as
    the counts, so a red says exactly which block, which patch's hooks, which override, which copy is new. The counts decide; the
    names only explain. */
+/* ONE OWNER PER HOOK (PLUMBER 9, 12/1, the coordinator's routine: 'the patch layers only going down, one owner per hook'): every
+   name a red prints carries the commit and the lane that last changed it, read from git (the newest commit that changed how many
+   times the name is in the file), so the debt goes to one owner by itself and nobody has to hunt for it. */
+const OWNERS = new Map();
+function ownerOf(needle, files) {
+  const key = needle + '@' + files.join(',');
+  if (OWNERS.has(key)) return OWNERS.get(key);
+  let best = null;
+  for (const f of files) {
+    try {
+      const r = require('child_process').spawnSync('git', ['log', '-1', '--format=%ct %h %s', '-S', needle, '--', f], { cwd: ROOT, encoding: 'utf8', timeout: 60000 });
+      const line = String(r.stdout || '').trim(); if (!line) continue;
+      const m = /^(\d+) (\w+) (.*)$/.exec(line); if (!m) continue;
+      if (!best || +m[1] > best.t) best = { t: +m[1], sha: m[2], lane: m[3].split(':')[0].trim().slice(0, 40) };
+    } catch (_) {}
+  }
+  const out = best ? best.lane + ' ' + best.sha : 'owner not found in git';
+  OWNERS.set(key, out);
+  return out;
+}
 function newIn(list, was) {           // the items of list beyond what was had (a multiset difference)
   const left = new Map(); for (const x of was || []) left.set(x, (left.get(x) || 0) + 1);
   const out = []; for (const x of list || []) { if (left.get(x)) left.set(x, left.get(x) - 1); else out.push(x); }
@@ -88,7 +108,11 @@ function main() {
   const what = (key, p) => {
     const was = rn.pages[p] || {}, is = names.pages[p];
     const got = key === 'blocks' ? newIn(is.blocks, was.blocks) : key === 'hookLines' ? grewIn(is.hooks, was.hooks) : grewIn(is.overrides, was.overrides);
-    return got.length ? ' (new: ' + got.slice(0, 6).join(', ') + (got.length > 6 ? ' and ' + (got.length - 6) + ' more' : '') + ')' : '';
+    const named = got.slice(0, 6).map(g => {
+      const nm = g.replace(/ \+\d+$/, '').replace(/^(declared twice|assigned over): /, '');
+      return g + ' [' + ownerOf(key === 'overrides' ? nm : '__' + nm + '__', [p]) + ']';
+    });
+    return got.length ? ' (new: ' + named.join(', ') + (got.length > 6 ? ' and ' + (got.length - 6) + ' more' : '') + ')' : '';
   };
   const leg = (id, what_, key) => {
     const over = [], parts = [];
@@ -109,7 +133,14 @@ function main() {
     if (have < cap) lower.push('copies ' + key + ' ' + cap + ' -> ' + have);
     ok(id + ' ' + what + ' not above the ratchet', have <= cap, have + ' (ratchet ' + cap + ')' + (have > cap ? '. ' + hint : ''));
   };
-  const newCopies = (k) => { const got = newIn(names.copies[k], (rn.copies || {})[k]); return got.length ? ' New: ' + got.slice(0, 4).join('; ') : ''; };
+  const newCopies = (k) => {
+    const got = newIn(names.copies[k], (rn.copies || {})[k]);
+    const named = got.slice(0, 4).map(g => {
+      const nm = g.split(' | ')[0], files = (g.split(' | ')[1] || '').split(' + ').filter(f => /^(slices|engine)\//.test(f));
+      return g + (files.length && !/^\(/.test(nm) ? ' [' + ownerOf('function ' + nm + '(', files) + ']' : '');
+    });
+    return got.length ? ' New: ' + named.join('; ') : '';
+  };
   cleg('R4', 'inlined pairs (a module pasted into a big page)', 'inlinedPairs',
        'A module was pasted into one more page: load it with <script src> instead.' + newCopies('inlined'));
   cleg('R5', 'pasted copies (one function written in two modules, or in two pages)', 'pastedCopies',

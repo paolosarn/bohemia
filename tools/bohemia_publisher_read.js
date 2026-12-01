@@ -298,7 +298,9 @@ function patchLayers(unit) {
   const mentions = new Map();   // line -> Set(names)
   const openers = [];           // {name, line}
   const closers = [];           // {name, line}
-  const OPEN = /^\s*(?:\/\*|<!--)\s*={3,}\s*__([A-Z][A-Z0-9_]*[A-Z0-9])__/;
+  // an opener may name its lane before the marker ('/* ==== CHARACTER 6 __THE_STARS_READ_IN_THE_HALL__', PLUMBER 9 12/1: such a block
+  // was read as two hook lines and no block)
+  const OPEN = /^\s*(?:\/\*|<!--)\s*={3,}\s*(?:[A-Z][A-Z0-9]*(?: [A-Z0-9]+){0,3} )?__([A-Z][A-Z0-9_]*[A-Z0-9])__/;
   const CLOSE = /^\s*(?:\/\*|<!--)\s*={3,}\s*(?:end\b\s*_*|\/\s*_*|END\b\s*_*)__([A-Z][A-Z0-9_]*[A-Z0-9])__/;
   for (const [s, e] of cr) {
     const body = text.slice(s, e);
