@@ -8274,13 +8274,14 @@ const SND = {
   /* THE PUNCH HEARD (SOUNDS 11/3, ask 266): a machine's step is steel and servo; who swung */
   step: function () { tone(70, 0.05, 0.05, 'triangle'); },
   metal: function (u) { if (u && u.machine) sfx('fight_step', { side: u.side, machine: true }); },   /* a man's step stays this one (his DOWN on REAL SHOES IN THE FIGHT, 10/18) */
-  swing: function (u) { sfx('swing_air', u ? { side: u.side, machine: !!u.machine } : undefined); },
+  swing: function (u, e) { sfx('swing_air', u ? { side: u.side, machine: !!u.machine, heavy: !!(e && e.hands === 2) } : undefined); },   /* a two-handed weapon's sweep is heavier (SOUNDS THREE 12/1, rule 499 note 8) */
   /* a blow is a blow (melee), its kind (blunt or blade, SND.death's rule) and whether it landed on steel; a beast's blow names the
      beast (striker: its kind), so the shell plays the animal, never the pipe (FIXES 4 11/27, ask row 749) */
   blow: function (u, t) { const w = u && u.weapon, c = w && ((w.of && w.of.class) || w.class), bk = SND.beastOf(u);
     const f = { melee: true, side: u ? u.side : null, target_machine: !!(t && t.machine),
       blow: ['mace', 'hammer', 'flail', 'natural', 'throwing'].indexOf(c) >= 0 || !c ? 'blunt' : ['dagger', 'spear', 'polearm'].indexOf(c) >= 0 ? 'piercing' : 'cutting' };
     if (bk) f.striker = bk;
+    if (u && u.dog) f.dog = true;   /* his dog on the belt bites as a dog (SOUNDS THREE 12/1, rule 499(f)) */
     return f; },
   /* the beast a unit is (its kind), or null for a man: one reading for its blow and its death */
   beastOf: function (u) { return u && (u.beast || /wolf|hyena|dog|hound|unhold|lindwurm|schrat|kraken|ghoul|nachzehrer|serpent|spider|webknecht/.test(u.kind || '')) ? (u.kind || String(u.beast)) : null; },
@@ -8386,7 +8387,7 @@ function bullet(moment, a, t, e) {
 /* THE NOTES' LENGTHS (rule 121 [smooth]: 'turns flow without dead pauses'): a note holds the board only as long as it shows
    something: the fall plays whole (three keys, one beat), a ring for a skill or a rally half a beat, a reload or a held step a
    quarter, a morale word or an injury nothing (they are rings on the man already) */
-const NOTE_BEATS = { idle: .75, decoy: .5, knocked: .5, spark: 1, burn: .25, allflee: .5, free: .25, stuck: .25, dead: 1, down: 1, skill: .5, rally: .5, nine: .5, berserk: .5, reload: .25, held: .25, fled: .25, morale: 0, injury: 0,
+const NOTE_BEATS = { idle: .75, decoy: .5, dog: .5, knocked: .5, spark: 1, burn: .25, allflee: .5, free: .25, stuck: .25, dead: 1, down: 1, skill: .5, rally: .5, nine: .5, berserk: .5, reload: .25, held: .25, fled: .25, morale: 0, injury: 0,
   bleeding: 0, bled: .25, stunned: 0, stunned_turn: .25, disarmed: 0, cell: 0, cut: 0, crack: 0, flood_warn: .5, flood: 1, flood_gone: .25,
   dry: 0, swap: 0 };   /* __EVERYBODY_IS_STRAPPED__ (BESTIARY 3 11/27): 'dry' (rule 478's NO ROUNDS) and 'swap' (their man's pistol out of his waistband) were never in this table, so neither flash ever played; at no length, so no turn takes longer */   /* __THE_FLOOD_TUNNELS__: the flood's three notes */   /* ARMORY 2: the whip's marks */
 function take() {
@@ -9444,7 +9445,7 @@ function startAnimHeard(a) {
     if (!(gest && gest.moved) && (UI.pinched ? e.free && !framed(u.x, u.y) : !allFramed()) && !keepAll(a.dur / (1 + 1)) && UI.zoom > UI.far * 1.05) { const q = aimAt(u.x, u.y); glideTo(q[0], q[1], UI.zoom, a.dur / (1 + 1)); }
     /* the shot and the swing sound on the clip's second key (the kick, the blow), a third of a beat in */
     const sling = ranged && u.weapon.class === 'throwing' && !FIGHT.isGun(u.weapon);   /* THE KIDS' SLING: a whoosh, never a gunshot */
-    later(function () { ranged && !sling ? SND.shot(bullet('fired', u, t, e)) : SND.swing(u); }, B * 0.35);
+    later(function () { if (ranged && !sling) SND.shot(bullet('fired', u, t, e)); else if (!e.sweep) SND.swing(u, e); }, B * 0.35);   /* a sweep is ONE swing: the men past the first take their blows, not three more whooshes (12/1) */
     if (ranged && !sling && FIGHT.isGun(u.weapon)) wShot(u, t, a.at + B * 0.35, B);   /* __THE_FIGHTS_WEIGHT__: the shot flares */
     if (ranged && !sling && FIGHT.isGun(u.weapon)) shotFelt(u, t, a.at + B * 0.35, B);   /* __EVERY_SHOT_IS_FELT__ (rule 450(b)): the barrel's flash and the white hit, anyone's gun */
     if (sling && e.hit) later(function () { sfx('stone_bite', { side: u.side }); }, B * 0.45);
@@ -9490,6 +9491,8 @@ function startAnimHeard(a) {
     if (e.t === 'burn' && u) pop(u, '-' + e.hp, '#f08a3a', false);
     if (e.t === 'flood_warn' || e.t === 'flood' || e.t === 'flood_gone') say(e.say, true);   /* __THE_FLOOD_TUNNELS__: the roar, the water, the silt */
     /* THE DECOY (rule 367): set down and knocked over, said on the board (draft:true) */
+    /* THE DOG LET GO IS PLAYED (SOUNDS THREE 12/1): 'dog' was missing from NOTE_BEATS, so take() never made it a note and this line never ran:
+       no LET GO said over the dog, no sound (measured on the bare fight, the Lone Wolf letting it go: 0 let_go asked) */
     if (e.t === 'dog' && u) { const by = FIGHT.byId(e.by); pop(u, DOG_SAYS.tag, '#e0b062', true, wfill(DOG_SAYS.gone, { name: by ? (by.main ? 'You' : by.name) : 'Someone' })); sfx('let_go', { side: u.side }); }   /* __THE_DOG_ON_HIS_BELT__ */
     if (e.t === 'decoy' && u) { const by = FIGHT.byId(e.by); pop(u, 'cutout', '#d8c8a0', true, (by ? by.name : 'Someone') + ' sets down a cardboard cutout.'); sfx('set_down', { side: u.side }); }
     if (e.t === 'knocked' && u) { pop(u, 'cardboard', '#c8b890', true, 'The cutout goes over. It was cardboard.'); sfx('body_land', { side: u.side }); }

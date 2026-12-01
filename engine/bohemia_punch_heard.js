@@ -16,6 +16,8 @@
      hurt               {melee}     a blow on one of his, close; returns null so his ruled 'that was you' plays on top
      went_down                      a man struck down by a blow (a shot heard in the last 1.4 s leaves it to the bullets)
      kill / went_down {victim:'machine'}  a machine going down
+     let_go                         the dog on his belt let go: a big dog's bark (12/1)
+     swing_air {heavy}              a two-handed weapon's sweep, heavier (12/1); a blow {dog} the dog's own bite (12/1)
      body_land, high_ground, fight_step {machine: a machine's only; a man's step stays the fight's own, his DOWN 10/18}, road_stop, boss_found, they_come, camp_make, camp_break,
      phone_tap, phone_open, phone_close
    Until its sprite is in (300 KB, late), it claims nothing and the game plays what it played before.
@@ -31,7 +33,8 @@
     WITHIN: 1400                  /* ms: a fall with no facts belongs to a shot heard this long before it (the bullets') */
   };
   var ONLY = { high_ground: ['high'], road_stop: ['road_stop'], boss_found: ['boss_found'], they_come: ['they_come'],
-    camp_make: ['camp_make'], camp_break: ['camp_break'], phone_tap: ['phone_tap'], phone_open: ['phone_open'], phone_close: ['phone_close'] };
+    camp_make: ['camp_make'], camp_break: ['camp_break'], phone_tap: ['phone_tap'], phone_open: ['phone_open'], phone_close: ['phone_close'],
+    let_go: ['dog_bark'] };   /* the dog on his belt let go: a real big dog barking, running (SOUNDS THREE 12/1, rule 499(f)) */
   function blowOf(m) { return (m.blow === 'cutting' || m.blow === 'piercing') ? 'blade' : 'blunt'; }
   /* A BEAST'S BLOW (FIXES 4 11/27, ask row 749, rule 482: 'each moves and sounds like the animal it is'): the fight names the beast
      that struck (m.striker, its kind); the animal is the death player's own word for it (BOH_DEATH.animalOf: canine, cat, big), so
@@ -45,14 +48,14 @@
   function voicesOf(m, recentShot) {
     var ev = m.ev, mach = !!m.machine;
     if (ONLY[ev]) return ONLY[ev];
-    if (ev === 'swing_air') return mach ? ['servo', 'swing'] : ['swing'];
+    if (ev === 'swing_air') { var sw = m.heavy ? 'swing_big' : 'swing'; return mach ? ['servo', sw] : [sw]; }   /* a two-handed weapon's sweep is heavier (12/1, rule 499 note 8) */
     if (ev === 'fight_step') return mach ? ['metal_step', 'servo'] : null;   /* a man's step stays the fight's own (his DOWN, 10/18) */
     if (ev === 'body_land') return mach ? ['thud', 'metal_step'] : ['thud'];
     if ((ev === 'kill' || ev === 'went_down') && m.victim === 'machine') return ['machine_fall'];
     if (!m.melee) { if (ev === 'went_down' && !m.gun && !recentShot) return ['down']; return null; }
-    if (ev === 'melee_hit' || ev === 'vital') return [m.target_machine ? 'machine_hit' : beastOf(m) || blowOf(m)];
+    if (ev === 'melee_hit' || ev === 'vital') return [m.target_machine ? 'machine_hit' : m.dog ? 'dog_bite' : beastOf(m) || blowOf(m)];   /* his dog bites as a dog, never a coyote (12/1) */
     if (ev === 'miss') return ['scuff'];
-    if (ev === 'hurt') return [beastOf(m) || 'hurt_body'];
+    if (ev === 'hurt') return [(m.dog && 'dog_bite') || beastOf(m) || 'hurt_body'];
     if (ev === 'went_down') return ['down'];
     return null;
   }

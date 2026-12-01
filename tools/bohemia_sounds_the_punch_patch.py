@@ -77,9 +77,9 @@ FIGHT_EDITS = [
     ("  miss: function (f) { sfx('miss', f); },\n",
      "  miss: function (f, u) { sfx('miss', f || (u ? SND.blow(u, null) : undefined)); },\n", "miss: function (f, u) {"),
     ("  if (a.k === 'step') { SND.step();", "  if (a.k === 'step') { SND.step(); SND.metal(FIGHT.byId(e.id));", "SND.metal(FIGHT.byId(e.id));"),
-    ("SND.swing(); }, sd(B * 0.35));", "SND.swing(u); }, sd(B * 0.35));", "SND.swing(u); }, sd(B * 0.35));"),
-    ("SND.resolve(ranged, !!e.head, t.side === 'you', bf) : SND.miss(bf);", "SND.resolve(ranged, !!e.head, t.side === 'you', bf, u, t) : SND.miss(bf, ranged ? null : u);", "bf, u, t) : SND.miss(bf, ranged ? null : u);"),
-    ("SND.resolve(ranged, !!o.head, ot.side === 'you', bf) : SND.miss(bf);", "SND.resolve(ranged, !!o.head, ot.side === 'you', bf, u, ot) : SND.miss(bf, ranged ? null : u);", "bf, u, ot) : SND.miss(bf, ranged ? null : u);"),
+    ("SND.swing(); }, sd(B * 0.35));", "SND.swing(u); }, sd(B * 0.35));", "SND.swing(u"),   # the swing is told who swung (the line has moved on since: SND.swing(u, e), 12/1)
+    ("SND.resolve(ranged, !!e.head, t.side === 'you', bf) : SND.miss(bf);", "SND.resolve(ranged, !!e.head, t.side === 'you', bf, u, t) : SND.miss(bf, ranged ? null : u);", "SND.resolve(ranged, !!e.head, t.side === 'you', bf, u, t)"),   # the blow told who struck whom (the line grew a blocked branch since, 12/1)
+    ("SND.resolve(ranged, !!o.head, ot.side === 'you', bf) : SND.miss(bf);", "SND.resolve(ranged, !!o.head, ot.side === 'you', bf, u, ot) : SND.miss(bf, ranged ? null : u);", "SND.resolve(ranged, !!o.head, ot.side === 'you', bf, u, ot)"),
     ("      if (u.side === 'you' || u._seen) thudAt(a.at, B);", "      if (u.side === 'you' || u._seen) { thudAt(a.at, B); SND.thud(u, a.at, B); }", "{ thudAt(a.at, B); SND.thud(u, a.at, B); }"),
     ("SND.fall(true, { side: u.side }); say('The mechanic", "SND.fall(true, { side: u.side, victim: 'machine' }); say('The mechanic", "victim: 'machine' }); say('The mechanic"),
     ("if (e.t === 'down') { SND.fall(false, { side: u.side });", "if (e.t === 'down') { SND.fall(false, { side: u.side, victim: u.machine ? 'machine' : undefined });", "SND.fall(false, { side: u.side, victim: u.machine ? 'machine' : undefined });"),
@@ -137,6 +137,11 @@ def main():
         if s.count(RECV_OLD) != 1: die('the BOHEMIA_SFX line is not in the alpha once')
         s = s.replace(RECV_OLD, RECV_NEW)
     open(ALPHA, 'w', encoding='utf-8').write(s)
+    # THE DEMO CARRIES THE SAME BLOCK (SOUNDS THREE 12/1): it is cut from the alpha only when RUN re-cuts it, so a changed player
+    # would sit in the alpha alone; its block, where it has one, is replaced with the same bytes
+    DEMO = P('slices', 'BOHEMIA_DEMO.html'); d = open(DEMO, encoding='utf-8').read()
+    if START in d:
+        a = d.index(START); b = d.index(END, a) + len(END); d = d[:a] + block + d[b:]; open(DEMO, 'w', encoding='utf-8').write(d)
     print('alpha: block + receiver; fight %d, map %d, his map %d, phone %d edits' % (
         apply(FIGHT, FIGHT_EDITS), apply(CITY, CITY_EDITS), apply(HISMAP, HISMAP_EDITS), apply(PHONE, PHONE_EDITS)))
 

@@ -1602,7 +1602,7 @@ var BOH_FRONT_LOGO_B64 = "iVBORw0KGgoAAAANSUhEUgAAAZAAAACCCAIAAADntAm/AADrU0lEQV
        silent with every source check still green. The gate caught it.) -->
   <div id="standalonenote" style="display:none;position:absolute;left:14px;right:14px;bottom:34px;
        font:11px ui-monospace,monospace;color:#8d7c5e;letter-spacing:1px;line-height:1.5;text-align:center"></div>
-  <div id="buildstamp" style="position:absolute;bottom:10px;left:0;right:0;text-align:center;font:10px ui-monospace,monospace;color:#6a5a3e;letter-spacing:2px">DEMO - BUILD 12/1g - WHAT A SPOT GIVES</div>
+  <div id="buildstamp" style="position:absolute;bottom:10px;left:0;right:0;text-align:center;font:10px ui-monospace,monospace;color:#6a5a3e;letter-spacing:2px">DEMO - BUILD 12/1zs - THE DOG AND THE BIG BLADE</div>
   <!-- THIS TAG CLOSES THE FRONT SPLASH. IT IS ON ITS OWN LINE ON PURPOSE.
        Twice on 8/2 a lane updating the build stamp above ate it, which nested
        the whole app inside the splash - so tapping the splash hid the splash
@@ -23285,6 +23285,8 @@ drawLogoBig();requestAnimationFrame(loop);
      hurt               {melee}     a blow on one of his, close; returns null so his ruled 'that was you' plays on top
      went_down                      a man struck down by a blow (a shot heard in the last 1.4 s leaves it to the bullets)
      kill / went_down {victim:'machine'}  a machine going down
+     let_go                         the dog on his belt let go: a big dog's bark (12/1)
+     swing_air {heavy}              a two-handed weapon's sweep, heavier (12/1); a blow {dog} the dog's own bite (12/1)
      body_land, high_ground, fight_step {machine: a machine's only; a man's step stays the fight's own, his DOWN 10/18}, road_stop, boss_found, they_come, camp_make, camp_break,
      phone_tap, phone_open, phone_close
    Until its sprite is in (300 KB, late), it claims nothing and the game plays what it played before.
@@ -23300,7 +23302,8 @@ drawLogoBig();requestAnimationFrame(loop);
     WITHIN: 1400                  /* ms: a fall with no facts belongs to a shot heard this long before it (the bullets') */
   };
   var ONLY = { high_ground: ['high'], road_stop: ['road_stop'], boss_found: ['boss_found'], they_come: ['they_come'],
-    camp_make: ['camp_make'], camp_break: ['camp_break'], phone_tap: ['phone_tap'], phone_open: ['phone_open'], phone_close: ['phone_close'] };
+    camp_make: ['camp_make'], camp_break: ['camp_break'], phone_tap: ['phone_tap'], phone_open: ['phone_open'], phone_close: ['phone_close'],
+    let_go: ['dog_bark'] };   /* the dog on his belt let go: a real big dog barking, running (SOUNDS THREE 12/1, rule 499(f)) */
   function blowOf(m) { return (m.blow === 'cutting' || m.blow === 'piercing') ? 'blade' : 'blunt'; }
   /* A BEAST'S BLOW (FIXES 4 11/27, ask row 749, rule 482: 'each moves and sounds like the animal it is'): the fight names the beast
      that struck (m.striker, its kind); the animal is the death player's own word for it (BOH_DEATH.animalOf: canine, cat, big), so
@@ -23314,14 +23317,14 @@ drawLogoBig();requestAnimationFrame(loop);
   function voicesOf(m, recentShot) {
     var ev = m.ev, mach = !!m.machine;
     if (ONLY[ev]) return ONLY[ev];
-    if (ev === 'swing_air') return mach ? ['servo', 'swing'] : ['swing'];
+    if (ev === 'swing_air') { var sw = m.heavy ? 'swing_big' : 'swing'; return mach ? ['servo', sw] : [sw]; }   /* a two-handed weapon's sweep is heavier (12/1, rule 499 note 8) */
     if (ev === 'fight_step') return mach ? ['metal_step', 'servo'] : null;   /* a man's step stays the fight's own (his DOWN, 10/18) */
     if (ev === 'body_land') return mach ? ['thud', 'metal_step'] : ['thud'];
     if ((ev === 'kill' || ev === 'went_down') && m.victim === 'machine') return ['machine_fall'];
     if (!m.melee) { if (ev === 'went_down' && !m.gun && !recentShot) return ['down']; return null; }
-    if (ev === 'melee_hit' || ev === 'vital') return [m.target_machine ? 'machine_hit' : beastOf(m) || blowOf(m)];
+    if (ev === 'melee_hit' || ev === 'vital') return [m.target_machine ? 'machine_hit' : m.dog ? 'dog_bite' : beastOf(m) || blowOf(m)];   /* his dog bites as a dog, never a coyote (12/1) */
     if (ev === 'miss') return ['scuff'];
-    if (ev === 'hurt') return [beastOf(m) || 'hurt_body'];
+    if (ev === 'hurt') return [(m.dog && 'dog_bite') || beastOf(m) || 'hurt_body'];
     if (ev === 'went_down') return ['down'];
     return null;
   }
@@ -23410,8 +23413,7 @@ drawLogoBig();requestAnimationFrame(loop);
   var since = 0, iv = setInterval(function () {
     try {
       if (P.ready() || P.loading) { clearInterval(iv); return; }
-      if (typeof MUS !== 'undefined' && MUS.AC && MUS.AC.state === 'running' && !(window.bohemiaFirstPlayHeld && bohemiaFirstPlayHeld())) { since = since || Date.now();   /* __FIRST_PLAY_IS_LIGHT__: 'the music first runs' counts from first play (the title's own tap runs it now) */
-        if (Date.now() - since > 6000) { P.load(); clearInterval(iv); } }
+      if (typeof MUS !== 'undefined' && MUS.AC && MUS.AC.state === 'running') { since = since || Date.now(); if (Date.now() - since > 6000) { P.load(); clearInterval(iv); } }
     } catch (_e) {}
   }, 1000);
 })();

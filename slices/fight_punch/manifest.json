@@ -413,6 +413,66 @@
     "4-132383-B-2",
     "5-234855-A-25"
    ]
+  },
+  "swing_big": {
+   "takes": [
+    {
+     "at_s": 43.0084,
+     "dur_s": 0.72
+    },
+    {
+     "at_s": 43.8484,
+     "dur_s": 0.72
+    },
+    {
+     "at_s": 44.6884,
+     "dur_s": 0.72
+    }
+   ],
+   "sources": [
+    "3-117504-A-16",
+    "5-238492-A-23"
+   ]
+  },
+  "dog_bark": {
+   "takes": [
+    {
+     "at_s": 45.5284,
+     "dur_s": 0.614
+    },
+    {
+     "at_s": 46.2624,
+     "dur_s": 0.614
+    }
+   ],
+   "sources": [
+    "3-94344-A-25",
+    "4-199261-A-0",
+    "5-231762-A-0"
+   ]
+  },
+  "dog_bite": {
+   "takes": [
+    {
+     "at_s": 46.9964,
+     "dur_s": 0.3091
+    },
+    {
+     "at_s": 47.4255,
+     "dur_s": 0.2854
+    },
+    {
+     "at_s": 47.8309,
+     "dur_s": 0.3091
+    }
+   ],
+   "sources": [
+    "1-51147-A-25",
+    "1-59513-A-0",
+    "4-207124-A-0",
+    "5-204114-A-29",
+    "5-234855-A-25"
+   ]
   }
  },
  "sources": {
@@ -631,6 +691,34 @@
    "source": "Black_Pigs_Fighting_Alentejo_Portugal_2011.wav",
    "author": "ideiasemvideo",
    "url": "http://www.freesound.org/people/ideiasemvideo/sounds/132383/",
+   "licence": "CC0"
+  },
+  "5-231762-A-0": {
+   "category": "Dog",
+   "source": "FX_Dog Barking.wav",
+   "author": "davidmenke",
+   "url": "http://www.freesound.org/people/davidmenke/sounds/231762/",
+   "licence": "CC0"
+  },
+  "4-199261-A-0": {
+   "category": "Dog",
+   "source": "A dog barking (close recording)",
+   "author": "felix.blume",
+   "url": "http://www.freesound.org/people/felix.blume/sounds/199261/",
+   "licence": "CC0"
+  },
+  "1-59513-A-0": {
+   "category": "Dog",
+   "source": "Blaffende hond2.wav",
+   "author": "zeshoog",
+   "url": "http://www.freesound.org/people/zeshoog/sounds/59513/",
+   "licence": "CC0"
+  },
+  "4-207124-A-0": {
+   "category": "Dog",
+   "source": "DogBARKING.wav",
+   "author": "ahill86",
+   "url": "http://www.freesound.org/people/ahill86/sounds/207124/",
    "licence": "CC0"
   }
  }

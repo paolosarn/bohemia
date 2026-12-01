@@ -20,7 +20,9 @@ const MARK = {
   metal_step: -22, servo: -25, machine_hit: -15, machine_fall: -14,
   road_stop: -26, boss_found: -25, they_come: -25, camp_make: -28, camp_break: -28,
   phone_tap: -30, phone_open: -29, phone_close: -30,
-  beast_canine: -15, beast_cat: -15, beast_big: -14   /* a beast's blow lands where the eye is, like a man's (FIXES 4 11/27, row 749); the big one's mass a dB over */
+  beast_canine: -15, beast_cat: -15, beast_big: -14,   /* a beast's blow lands where the eye is, like a man's (FIXES 4 11/27, row 749); the big one's mass a dB over */
+  swing_big: -19,               /* the big blade's sweep 3 dB over a swing: more air, still under the blows it lands (SOUNDS THREE 12/1, rule 499 note 8) */
+  dog_bark: -14, dog_bite: -15  /* the dog let go, as loud as a man going down; its bite where a beast's bite is (rule 499(f)) */
 };
 
 const srv = http.createServer((rq, rs) => {

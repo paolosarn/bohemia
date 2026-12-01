@@ -201,6 +201,24 @@ def beast_big(k): return finish(mix([(hit(PIGS_FIGHT, k, 0.2, spd=0.62, jump=6),
                                       (hit(KNOCK, k, 0.16, spd=0.55), 0.004, 0),                     # the mass behind the horns (a 120 BPM beat long, no more)
                                       (slam(DOOR_SHUT, 0.25, spd=0.7 - 0.04 * k), 0.01, -6)]), lo=50, tape=1.0)
 
+# ---- THE DOG ON HIS BELT AND THE BIG BLADE (SOUNDS THREE 12/1; VAMILY rule 499 (e)(f), note 8; the routine 'the dog's bark and bite,
+# the big blade's Swing'). Battle Brothers' hound (Unleash) and the two-handed sword's Swing and Split, built by ARMORY 3 and COMBAT SEVEN.
+# A guard dog is not a coyote: its bark and its bite are a real big dog's, never lowered (beast_canine is a dog's bark lowered into the
+# wild animal). Four big dogs measured among ESC-50's 26 CC0 dog clips (the bark's peak 455 to 625 Hz; the small dogs, 800 to 1,980 Hz,
+# left out): two close barks for the moment he lets it go, two deep ones cut short for its bite.
+BARK_CLOSE, BARK_NEAR, BARK_DEEP, BARK_YARD = '5-231762-A-0', '4-199261-A-0', '1-59513-A-0', '4-207124-A-0'
+def dog_bark(k): return finish(mix([(hit([BARK_CLOSE, BARK_NEAR][k % 2], 0, 0.32, jump=7), 0.0, 0),          # the bark as he lets it go
+                                     (hit([BARK_CLOSE, BARK_NEAR][k % 2], 1, 0.3, jump=7), 0.3, -2),          # and again, running
+                                     (hit(GRAVEL, k + 1, 0.12, spd=1.6, jump=5), 0.05, -12)]), lo=120, tape=1.0)   # its claws off the ground
+def dog_bite(k): return finish(mix([(hit([BARK_DEEP, BARK_YARD][k % 2], k, 0.13, jump=6), 0.0, 0),           # the snap: a bark's attack, cut short
+                                     (hit(SIP, k + 2, 0.14, spd=0.8, jump=6), 0.01, -3),                       # the teeth in: the wet
+                                     (hit(CARPET, k + 1, 0.16, spd=0.75), 0.006, -5),                          # the body taking it
+                                     (hit(WET, k, 0.1), 0.03, -9)]), lo=100, tape=1.0)
+# THE BIG BLADE: a two-handed weapon moves more air for longer than a knife or a pipe; the same breath and wind as the swing, slower and
+# longer, the top of it kept lower (a sword's flat through air reads under 6 kHz), so his Swing that strikes three is one heavy sweep.
+def swing_big(k): return finish(mix([(hit(SPORT, k + 1, 0.42, spd=1.15, pre=0.05, jump=5), 0.0, 0),
+                                      (FR.hp(span(WIND, 1.2 + k * 1.0, 2.1 + k * 1.0, spd=1.25, fi=0.12, fo=0.16), 250), 0.0, -4)]), lo=150, hi=6500, tape=0.7)
+
 def phone_tap(k): return finish(mix([(hit(CLICK, k, 0.06), 0.0, 0), (hit(TOOTH, k, 0.05, spd=1.2), 0.004, -6)]), lo=300, tape=0.3)
 def phone_open(k):
     gears = np.concatenate([hit(RELAY, i, 0.035, spd=1.5) for i in range(5)])
@@ -221,6 +239,9 @@ VOICES = [  # name, takes, maker, the sources it reads
     # appended last, so every take above keeps its place in the sprite (FIXES 4 11/27, ask row 749)
     ('beast_canine', 3, beast_canine, [DOG, CARPET, SIP, WET]), ('beast_cat', 3, beast_cat, [CAT_ATTACK, SAW, CARPET, SIP]),
     ('beast_big', 3, beast_big, [PIGS_FIGHT, CARPET, KNOCK, DOOR_SHUT]),
+    # appended last again (SOUNDS THREE 12/1): the big blade's sweep, the dog let go, the dog's bite
+    ('swing_big', 3, swing_big, [SPORT, WIND]), ('dog_bark', 2, dog_bark, [BARK_CLOSE, BARK_NEAR, GRAVEL]),
+    ('dog_bite', 3, dog_bite, [BARK_DEEP, BARK_YARD, SIP, CARPET, WET]),
 ]
 
 

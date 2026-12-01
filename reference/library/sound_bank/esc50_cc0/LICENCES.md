@@ -19,6 +19,7 @@ Nothing from a CC-BY, CC-BY-NC or Sampling+ source is in this folder; tools/bohe
 | 1-37226-A-29 | Drinking - sipping | drinking.wav | sagetyrtle | http://www.freesound.org/people/sagetyrtle/sounds/37226/ | CC0 |
 | 1-51147-A-25 | Footsteps | Wet Footsteps in Small Shower Cabin.wav | RutgerMuller | http://www.freesound.org/people/RutgerMuller/sounds/51147/ | CC0 |
 | 1-54084-A-42 | Siren | civildefense.wav | guitarguy1985 | http://www.freesound.org/people/guitarguy1985/sounds/54084/ | CC0 |
+| 1-59513-A-0 | Dog | Blaffende hond2.wav | zeshoog | http://www.freesound.org/people/zeshoog/sounds/59513/ | CC0 |
 | 1-62849-A-38 | Clock tick | clock_tick_close.wav | life_interconnected | http://www.freesound.org/people/life_interconnected/sounds/62849/ | CC0 |
 | 1-9886-A-49 | Hand saw | WoodSaw1.wav | Pingel | http://www.freesound.org/people/Pingel/sounds/9886/ | CC0 |
 | 2-117271-A-0 | Dog | angry_dogs.wav | polipa | http://www.freesound.org/people/polipa/sounds/117271/ | CC0 |
@@ -78,9 +79,11 @@ Nothing from a CC-BY, CC-BY-NC or Sampling+ source is in this folder; tools/bohe
 | 4-188191-C-29 | Drinking - sipping | Fast food soda with ice, sip slurp straw.wav | MentalSanityOff | http://www.freesound.org/people/MentalSanityOff/sounds/188191/ | CC0 |
 | 4-188287-A-9 | Crow | crow 1 | pepv | http://www.freesound.org/people/pepv/sounds/188287/ | CC0 |
 | 4-194808-A-29 | Drinking - sipping | Sip of coffee, swallow then "ah" | odditonic | http://www.freesound.org/people/odditonic/sounds/194808/ | CC0 |
+| 4-199261-A-0 | Dog | A dog barking (close recording) | felix.blume | http://www.freesound.org/people/felix.blume/sounds/199261/ | CC0 |
 | 4-200330-A-6 | Hen | chicken_chatter.aif | jsbarrett | http://www.freesound.org/people/jsbarrett/sounds/200330/ | CC0 |
 | 4-202749-A-13 | Crickets | Soft, Chilled Crickets Field Recording | rayjensen | http://www.freesound.org/people/rayjensen/sounds/202749/ | CC0 |
 | 4-204777-A-39 | Glass breaking | Breaking Glass  | ngruber | http://www.freesound.org/people/ngruber/sounds/204777/ | CC0 |
+| 4-207124-A-0 | Dog | DogBARKING.wav | ahill86 | http://www.freesound.org/people/ahill86/sounds/207124/ | CC0 |
 | 4-210593-A-29 | Drinking - sipping | Different Gulps | Mafon2 | http://www.freesound.org/people/Mafon2/sounds/210593/ | CC0 |
 | 4-218304-A-25 | Footsteps | 01-21 Footsteps, sneakers on gravel and leaves.wav | MentalSanityOff | http://www.freesound.org/people/MentalSanityOff/sounds/218304/ | CC0 |
 | 4-218304-B-25 | Footsteps | 01-21 Footsteps, sneakers on gravel and leaves.wav | MentalSanityOff | http://www.freesound.org/people/MentalSanityOff/sounds/218304/ | CC0 |
@@ -94,6 +97,7 @@ Nothing from a CC-BY, CC-BY-NC or Sampling+ source is in this folder; tools/bohe
 | 5-207811-A-35 | Washing machine | washing machine spin cycle.wav | GJOS | http://www.freesound.org/people/GJOS/sounds/207811/ | CC0 |
 | 5-219044-A-46 | Church bells | Church Clock Strikes 12.wav | JarredGibb | http://www.freesound.org/people/JarredGibb/sounds/219044/ | CC0 |
 | 5-231551-A-36 | Vacuum cleaner | Vacuum cleaner | MrAuralization | http://www.freesound.org/people/MrAuralization/sounds/231551/ | CC0 |
+| 5-231762-A-0 | Dog | FX_Dog Barking.wav | davidmenke | http://www.freesound.org/people/davidmenke/sounds/231762/ | CC0 |
 | 5-232816-A-23 | Breathing | Contained Breath | xavimuse | http://www.freesound.org/people/xavimuse/sounds/232816/ | CC0 |
 | 5-233312-A-28 | Snoring | Man Snoring - Freesound.wav | trentbh | http://www.freesound.org/people/trentbh/sounds/233312/ | CC0 |
 | 5-234855-A-25 | Footsteps | Footsteps_Carpet.wav | mlsulli | http://www.freesound.org/people/mlsulli/sounds/234855/ | CC0 |
@@ -101,8 +105,6 @@ Nothing from a CC-BY, CC-BY-NC or Sampling+ source is in this folder; tools/bohe
 | 5-236288-A-28 | Snoring | human snore.wav | mffm | http://www.freesound.org/people/mffm/sounds/236288/ | CC0 |
 | 5-238492-A-23 | Breathing | 3_Breath sport.wav | mariiao2 | http://www.freesound.org/people/mariiao2/sounds/238492/ | CC0 |
 | 5-243635-A-29 | Drinking - sipping | swallowing.wav | freakinbehemoth | http://www.freesound.org/people/freakinbehemoth/sounds/243635/ | CC0 |
-| 5-243773-A-44 | Engine | Diesel-drive2.wav | fastson | http://www.freesound.org/people/fastson/sounds/243773/ | CC0 |
-| 5-243783-A-44 | Engine | Diesel-drive.wav | fastson | http://www.freesound.org/people/fastson/sounds/243783/ | CC0 |
 | 5-252248-A-34 | Can opening | can opening.wav | Reitanna | http://www.freesound.org/people/Reitanna/sounds/252248/ | CC0 |
 | 5-261464-A-23 | Breathing | Werewolf breathing and sniffing  | kd_jack | http://www.freesound.org/people/kd_jack/sounds/261464/ | CC0 |
 | 5-263775-A-26 | Laughing | Laughing Man | scottemoil | http://www.freesound.org/people/scottemoil/sounds/263775/ | CC0 |
