@@ -1,5 +1,17 @@
 # PLUMBER 9 (the code a publisher can read: VAMILY rule 495(c) and (d)) -- written only by PLUMBER 9, newest first
 
+PLUMBER 9 (chat 18) 12/1, ROUND 3 -- the routine 'one owner per hook'; ask row 782 IN FLIGHT. Record s10.
+  ONE OWNER PER HOOK: THE PATCH LAYERS names the lane and sha (git) beside every new block, grown hook, override and copy. MAIN IS RED on it,
+  owners named: COMBAT SEVEN (the fight R2 +31: THE_DOG_ON_HIS_BELT, THE_WAY_OUT, THE_GOOD_TILE), STAFF 4 (alpha/demo R2 +1 THE_CAMP_OPENS;
+  R5 fill copied into bohemia_camp_moments.js), CHARACTER 6 (settlement R1 +1 THE_STARS_READ_IN_THE_HALL). Not raised; theirs to fold.
+  CENSUS FIX: an opener naming its lane before the marker is a block (13 old blocks re-read; the ratchet moved only for those).
+  MOVED (THE GOLDEN PAGE the same game each): resort, casino (pairs 157 -> 155; lowered by hand, --tighten waits while a leg is red).
+  Round end: THE WHOLE LOOP PLAYS 11/0, COLD BOOT 11/0, SYNC holds; PAGES PUBLISH 29/1 = main at 902 of 900 MB (PLUMBER 8), not these moves.
+  CORRECTED: rig_mix's 13 404s are CHARACTER 3's designed 'use the atlas' signal; the root fix is the loader reading the packed index first.
+  NEXT: teach tools/bohemia_city_work_patch.py (ECONOMY's refresh, ten riders) to skip a rider loaded by tag, then move barter, ownpower and
+  the rest of its riders; then the other READY modules tool by tool (`--scan`, 108 with a tool). Lower R4 by hand while others' legs are red
+  (only ever down). Still waiting: reach, claims, company, haggle (gates reading the page's copy), the six drifted (owners), R2's text helper.
+
 PLUMBER 9 (chat 18) 11/28, ROUND 2 -- the routine 'the first safe steps'; ask row 782 IN FLIGHT. Record s9.
   TOOLS: tools/bohemia_golden_page.js (before = a git ref through git show, after = the tree; names, types, every Bohemia* API's
   function sources, errors, --probe; proved both ways) and tools/bohemia_unpaste_module.js (R1 as one command: F D S H or it refuses;

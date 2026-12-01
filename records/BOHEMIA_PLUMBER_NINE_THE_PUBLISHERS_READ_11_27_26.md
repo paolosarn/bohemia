@@ -279,3 +279,40 @@ module, with the gate's owner. bohemia_claims.js and bohemia_company.js are READ
 city page ("ships in the walked city, verbatim", S1 of CHECK THE CLAIM): re-aimed to "the city loads it" with their owners, they move.
 The six drifted copies (s2) wait for their owners' word. The `h` hash in three modules is R2's first job, with hostiles' owner (WORDS),
 since hostiles is one of the drifted six.
+
+## 10. ROUND 3 (12/1, the routine "carry on rule 495: the road's safe steps, the patch layers only going down, one owner per hook")
+
+MAIN WAS RED ON THE GATE WHEN THE ROUND OPENED, FROM FOUR LANES' WORK SINCE ROUND 2 (156 commits). ONE OWNER PER HOOK: the gate now
+looks every new block, grown hook, override and copy up in git (the newest commit that changed how often it is in its file) and prints
+the lane and sha beside it. What it says on main, 12/1:
+- R2 THE FIGHT 448 > 422: THE_DOG_ON_HIS_BELT +22 and THE_WAY_OUT +4 (COMBAT SEVEN d91f4f80d, BUILD 11/30i), THE_GOOD_TILE +5 (COMBAT
+  SEVEN 1c4979e60). Read: most are one-line calls into the dog's own section of the fight (letGo, dogTiles, dogWants...), each tagged
+  with the patch's name; the fold the gate asks for is that section as a module the fight loads (slices/bohemia_fight_dog.js), the
+  calls naming it, the tags gone because the call says who owns it.
+- R2 THE ALPHA AND THE DEMO +1: THE_CAMP_OPENS (STAFF 4 9db61f0f0), a comment pointing at the end screen's line.
+- R1 THE SETTLEMENT SCREEN 58 > 57: THE_STARS_READ_IN_THE_HALL (CHARACTER 6 fa66eb27f), a new block.
+- R5 99 > 98: `fill` written a third time, in slices/bohemia_camp_moments.js (STAFF 4 9db61f0f0); the same three lines are in
+  bohemia_bosses.js and bohemia_ui_materials.js. The fold: one small text module (fill, esc) the pages load first; two of the three are
+  loaded outside the browser by gates, so it needs those harnesses too: STAFF 4 with R2's helper.
+Gone since round 2, by other lanes: the fight's three overrides (3 -> 0) and one of its blocks.
+
+WHERE A CAUSE WAS MINE: the census read an opener that names its lane before the marker ('/* ==== CHARACTER 6 __X__') as hook lines and
+no block. Fixed. The ratchet moved ONLY for the 13 blocks that were already on its tree and are now read as blocks (the alpha and the
+demo: ENTER_ZOOM, FIRST_FIGHT_TEACHES_THE_BEAT, HEAL_IS_WARM, LOOT_KEPT; the city: CARD_SURVIVES_A_STEP, CONTACT_FIGHT twice,
+ENTER_ZOOM, FIGHT_KNOWS_DAY, PLATE_COSTS_TAPE, SAVE_BEFORE_THE_BELL, THE_WALK_IS_A_FIGHT, YOU_CAN_START_IT), never for a block added
+since: CHARACTER 6's stays new debt with its owner. (A first pass shifted it for CHARACTER 6's too; caught by its unnamed red, redone.)
+
+THE MOVES (each its own commit, THE GOLDEN PAGE the same game, R4 lowered by hand because --tighten waits while any leg is red):
+engine/bohemia_resort.js and engine/bohemia_casino.js load from their files (157 -> 155 pasted-module pairs). Round end: THE WHOLE
+LOOP PLAYS 11/0, COLD BOOT 11/0, ENGINE SYNC holds, INLINED FRESH 2/1 and BANNER 12/2 their old reds. PAGES PUBLISH 29/1: the site is
+902 MB of its 900 on main; both modules were already on it through the page's banners, so these moves add nothing (PLUMBER 8's cap).
+
+A CORRECTION TO s6: the 13 slices/rig_mix/*.png the loop asks for are a DESIGNED 404 (CHARACTER 3, f73ddbad4, the publish list's
+DEAD_KINDS): when the packed atlas is fresh the map still asks for each whole sheet and reads the 404 as "use the atlas". So the people
+are drawn, and s6's "the map's people never get their packed sheets" was wrong. It is still a symptom used as a signal (rule 495(a)): 13
+failed requests on every phone, and THE SITE SERVES red on L2/L4. The root fix is in the map's loader: read
+slices/rig_mix_packed/index.json first and never ask for a sheet the atlas holds. CHARACTER 3's.
+
+NEXT (R1): the 108 READY modules that a paste tool names; teach each tool the tag first. The biggest single step is
+tools/bohemia_city_work_patch.py, ECONOMY's refresh tool: it cuts and re-pastes ten riders (work, parties, powerbuild, stayed, ownpower,
+hunger, owing, lend, barter...) on every run; taught to skip a rider the page loads by tag, all ten can move.
