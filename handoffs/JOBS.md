@@ -19,6 +19,14 @@ HER SAFE, BURN IT, 11/28t THE ROAD AND THE LINE, 11/27zzd THE CARAVAN GOES TOWN 
   HE MEETS 7/0, A JOB HAS ONE DOOR 4/0, THE BOARDS ALWAYS HAVE WORK 24/0, THE WORK SPANS HIS STRENGTH 6/0. Never in the background; each
   under ten minutes in the foreground. MAIN'S OWN REDS of this lane: THE JOBS' PART 5/3 (the meet card's roster reads null, line 217),
   EVERY JOB KIND 36/1 (F5; NOT RUN since 13 kinds can turn: run it once).
+- THE ROUND OF 12/1 (the routine, not started here, this session's context spent): its first three are ALREADY BUILT: every plain job can
+  turn (11/30b GET IT BACK: Return Item's 70/15/15, a worse crowd one time in ten on 13 more kinds, gate GET IT BACK G2), the list grows
+  with his name (job_clout.json, checked in records/BOHEMIA_JOBS_TWO_GET_IT_BACK_11_30_26.md (c)), rule 500 (a new crew sees 17 to 23 green
+  jobs on day 1, same record (d)). NEW: RULE 502 (a crew of killers never meets one or two men; BESTIARY 6 owns the enemy math): read
+  handoffs/BESTIARY.md, then make sure every job fight hands the math his company's strength. WHERE TO LOOK: job fights sized by
+  partyMath('job', {skulls}) read partyRosterStrength() = BohemiaJobKinds.strength() (fine); but a leg's fixed count ('n': a number, not
+  'party') and a row's fixed men (collect's debtors, a hunt's pack_size) never see his strength: list them (grep '"n": [0-9]' and
+  'pack_size' in BOHEMIA_JOB_KINDS.json) and hand the human ones to the math (beasts and the lone giants stay one by rule 389).
 - NEXT, in order: (1) 493(c) THE COMPANY'S NEXT GOAL on the phone, a face says it (Battle Brothers' ambitions: bb_all/0053 Ambitions,
   reference/library/grok/GROK_123_UNDERBELLY_AMBITIONS; renown.json gains.ambition 100; reuse HOME BASE 6's 'your best man tells you the
   next step', one voice, never a pop-up). (2) The rest of Battle Brothers' Hunting pages and Roaming Beasts, each to one of our lab beasts
