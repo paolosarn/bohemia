@@ -5,7 +5,35 @@
 # ECONOMY FOUR (11/27, from ECONOMY THREE's HANDOFF READY) carries it on: same job, same table; its blocks are named ECONOMY FOUR.
 # ECONOMY FIVE (11/28, from ECONOMY FOUR's HANDOFF READY) carries it on: same job, same table; its blocks are named ECONOMY FIVE.
 
-ECONOMY FIVE (session_01GKDyuuWojvFFqX8bcz4jmy): 11/30 LATEST -- BUILD 11/30a - ONE MAN IS CHEAP, AND THE ROAD BACK, BUILT, NOT YET SEEN
+ECONOMY FIVE (session_01GKDyuuWojvFFqX8bcz4jmy): 12/1 LATEST -- HANDOFF READY, no build this turn (the context is spent: the next ECONOMY
+session takes the round the coordinator sent on 12/1, 'the raft's and the lake boat's price, then rule 503's town mix priced'). SCOPED, IN ORDER:
+1. THE RAIN RAFT AND THE LAKE BOAT'S PRICE (rule 501(a)(b)(e): 'priced by distance times men', ECONOMY prices it). WORLD 18 built it
+   (BUILD 11/30j, slices/bohemia_rain_raft.js; the art slices/map_markers/rain_raft.json). Its STAND-IN price is priceOf() at line ~158:
+   ceil(men x nightly_bill per_man_per_night x the straight walk's days x RR.data.price.k), floored at price_table.json floorBatteries;
+   RR.data is the raft's own data block (find where RR.data loads: the 'price' block with k). DO: Battle Brothers first (the wiki's harbor:
+   reference/library/grok/wiki/PAGES_ALL.tar.gz, grep 'harbor|port|ferry|passage' in bb_all; its fare is a base by distance times the
+   brothers), then one data row (the fare a man a block for the raft and the boat, a floor, the rain raft dearer or cheaper than the boat
+   by realism: a flood ride is a risk), in records/target/bb/ (a where-row in battery_table.json, band 'the_road' or a new one), the
+   function reading it (the 495 way: the price lives in data, priceOf reads it), a gate (one man vs twelve, a short hop vs across the lake,
+   never cheaper than the walk's own bill? decide and say why), the boatman's line already says the price (W.price_line).
+2. RULE 503, EACH TOWN'S OWN MIX, PRICED THE BATTLE BROTHERS WAY (WORLD 19 builds the mix from
+   records/BOHEMIA_BATTLE_BROTHERS_THE_TOWN_MIX_12_1_26.md). Its section 3 (line ~74): Battle Brothers' shop price multiplier is 0.95 /
+   1.02 / 1.10 by size, +0.03 for each active usable attached location, buying and selling both; the coordinator's order adds 'a
+   specialist shop about 25% dearer than the market' (find its source in the record or the wiki's Settlement buildings page before using
+   it). OURS: stall_prices.json and the town's traitMult already price by size (95/102/110: rule 266's numbers, check they are the same);
+   add the attached places' +0.03 each and the specialist shop's markup as data, read by the one owning module (engine/bohemia_stall_prices.js
+   / the settlement's priceOf), never a page copy; measure first what a town's prices are today against Battle Brothers' and gate it.
+   Coordinate with WORLD 19 (who owns the mix: read its handoff first; it may not have landed).
+3. THE NEXT LIST, still open: hold HOME BASE 6's live builds to home_worth.json when rule 497 is wired (gate HIS PLACE, EARNED, PRICED H7);
+   the one table's job_at_the_top sum to the size raise (and job_pushed_twice is a dead mechanic, rule 466(c)); a lone man's slack is
+   TUNING's.
+- STANDING: SEED THE ONE TABLE FIRST every round (tools/bohemia_economy_two_the_battery_table.js seed, then check): other lanes' new jobs
+  and prices land unseeded almost every round (JOBS 2's jobs, ARMORY 3's dog). Never a tool that waits for a tap (461(c)); gates in the
+  foreground with a timeout (the handoff gate needs about 2 minutes on this box).
+- THIS SESSION'S GATES (all in the suite, all green at their registration): THE PAY FOLLOWS THE MEN, THE PRIZES ARE WORTH THE BLOOD,
+  HIS PLACE EARNED PRICED, ONE MAN IS CHEAP, THE ROAD BACK (plus THE NEW GUNS PRICED G4 and A JOB PAYS FOR THE TIME AND THE RISK re-aimed).
+
+ECONOMY FIVE (session_01GKDyuuWojvFFqX8bcz4jmy): 11/30 -- BUILD 11/30a - ONE MAN IS CHEAP, AND THE ROAD BACK, BUILT, NOT YET SEEN
 (the coordinator's round from his Battle Brothers playthrough: VAMILY rule 499 note 2, rule 500). Record
 records/BOHEMIA_ECONOMY_FIVE_ONE_MAN_IS_CHEAP_AND_THE_ROAD_BACK_11_30_26.md; VOTE card economy5-one-man-is-cheap-11-30.
 - (a) ONE MAN IS CHEAP: every night cost was per man except the gangs' ground (a block a block for one man or twelve: the Lone Wolf on
