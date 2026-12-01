@@ -110,6 +110,9 @@ THINGS = [
        layers=[L('2-133889-A-30', 'auto', spd=0.7, db=-4), L('5-207781-A-17', (0.0, 2.4), hi=1500, at=0.3)]),
   dict(id='purify', title='THE PURIFIER HUMS', what='a real spin cycle slowed into the purifier\'s pump, and the clean water dropping',
        layers=[L('5-207811-A-35', (0.5, 3.0), spd=0.7, hi=2000), L('3-164593-A-15', 'auto', db=-6, at=1.8)]),
+  dict(id='field', title='THE FIELD: A HOE IN THE ROWS', what='a real boot on gravel slowed into a hoe chopping dry ground, twice, and the wind in the stalks (THE SOIL\'s rows, BOSSES 11/29)',
+       layers=[L('4-117627-A-25', (0.2, 0.6), spd=0.7, lo=120), L('4-117627-A-25', (1.0, 1.4), spd=0.68, db=-1, at=0.9, lo=120),
+               L('3-117504-A-16', (2.0, 4.6), db=-12, hi=3500)]),
   dict(id='building', title='A PLOT BEING BUILT: A SAW AND A HAMMER', what='a real saw and real wood knocks: what he paid for going up',
        layers=[L('3-96606-A-49', (0.0, 2.4), db=-5), L('1-103999-A-30', 'auto', at=0.4), L('1-103999-A-30', 'auto', db=-2, at=1.5)]),
 ]

@@ -6,6 +6,8 @@ bites as a big dog (not the coyote's lowered bark), the longsword's sweep is hea
 voices swing_big, dog_bark, dog_bite (appended; ESC-50 CC0, four big dogs measured); engine/bohemia_punch_heard.js routes let_go, {heavy},
 {dog}; the punch patch now also replaces the demo's block. Gate THE DOG AND THE BIG BLADE, HEARD 9/0 (the real fight, bare). Card
 sounds3-the-dog-and-the-big-blade-12-01. Record records/BOHEMIA_SOUNDS_THREE_THE_DOG_AND_THE_BIG_BLADE_12_01_26.md.
+ALSO 12/1: THE SOIL's field (BOSSES 11/29, a thing he can stand at his place) was silent there: it has its sound now (a hoe in dry
+ground, the wind in the stalks; by day only), and HIS PLACE HEARD reads the screen's list whole (a comment on its line had blinded D1).
 NEXT (the same routine, not started): THE RAIN, THE RAFT AND THE LAKE BOAT HEARD (rule 501). Found: WORLD 18's slices/bohemia_rain_raft.js owns
 the raft (RR.raining(), RR.flow(), RR.ride); the map's state (slices/BOHEMIA_CITY_WORLD.html mapState(), RUN's) carries no weather and no
 ride, and the map's sounds are the shell's MAPDESERT (inline in the alpha/demo, the desert bed on 'bohemia-mapstate'). The way: two fields

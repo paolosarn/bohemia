@@ -46,7 +46,9 @@ const MAN = JSON.parse(fs.readFileSync(path.join(DIR, 'manifest.json'), 'utf8'))
 const SCREEN = fs.readFileSync(path.join(ROOT, 'slices/BOHEMIA_SETTLEMENT_SCREEN.html'), 'utf8');
 const ENGINE = fs.readFileSync(path.join(ROOT, 'engine/bohemia_settlement_heard.js'), 'utf8');
 console.log('DATA');
-const pm = SCREEN.match(/var HF_PIECE = \{ build: \{([^}]*)\},\s*place: \{([^}]*)\}, prize: \{([^}]*)\} \};/);
+/* the screen's own list, read whole: its lines may carry comments (BOSSES 11/29 added THE SOIL's field with one) */
+const pieceSrc = (() => { const i = SCREEN.indexOf('var HF_PIECE = {'); if (i < 0) return ''; return SCREEN.slice(i, SCREEN.indexOf('};', i) + 2).replace(/\/\*[\s\S]*?\*\//g, ''); })();
+const pm = pieceSrc.match(/build: \{([^}]*)\},\s*place: \{([^}]*)\},\s*prize: \{([^}]*)\}/);
 const keys = s => (s || '').split(',').map(x => x.split(':')[0].trim()).filter(Boolean);
 const STAND = pm ? keys(pm[1]).concat(keys(pm[2]), keys(pm[3])) : [];
 const em = ENGINE.match(/var HOME_IDS = \[([^\]]*)\]/), EIDS = em ? em[1].split(',').map(x => x.trim().replace(/'/g, '')) : [];

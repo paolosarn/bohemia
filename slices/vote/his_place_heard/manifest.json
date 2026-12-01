@@ -647,6 +647,50 @@
     }
    ]
   },
+  "field": {
+   "file": "slices/vote/his_place_heard/field.mp3",
+   "bytes": 17938,
+   "md5": "a13ee2b9eb4a5ddf55593c5e5ebd5b0d",
+   "peak_db": -9.32,
+   "rms_db": -27.47,
+   "seconds": 2.901,
+   "title": "THE FIELD: A HOE IN THE ROWS",
+   "what": "a real boot on gravel slowed into a hoe chopping dry ground, twice, and the wind in the stalks (THE SOIL's rows, BOSSES 11/29)",
+   "room": null,
+   "wet": 0.0,
+   "layers": [
+    {
+     "stem": "4-117627-A-25",
+     "win": [
+      0.2,
+      0.6
+     ],
+     "speed": 0.7,
+     "db": 0.0,
+     "at": 0.0
+    },
+    {
+     "stem": "4-117627-A-25",
+     "win": [
+      1.0,
+      1.4
+     ],
+     "speed": 0.68,
+     "db": -1,
+     "at": 0.9
+    },
+    {
+     "stem": "3-117504-A-16",
+     "win": [
+      2.0,
+      4.6
+     ],
+     "speed": 1.0,
+     "db": -12,
+     "at": 0.0
+    }
+   ]
+  },
   "building": {
    "file": "slices/vote/his_place_heard/building.mp3",
    "bytes": 21386,
