@@ -6,7 +6,8 @@
    G2 THE MAP      the map's job math (BOHEMIA_CITY_WORLD.html partyMath, its anchors) and the bench's copy of it: five men of level 11 are
                    dressed for the late men and sized nearer a company of twelve like them; three recruits are sized and dressed as before
    G3 THE BAND     the live fight's partyFor: a brigand band handed over > 1 sends men up a rung (more marauders, same count); a thinned
-                   faction (the House) fills toward what the math wanted; a beast pack does not grow; over 1 changes nothing
+                   faction (the House) fills toward what the math wanted; a beast pack takes it as more animals, never past its count
+                   (re-aimed 12/1 to rule 502(b), BESTIARY 6); over 1 changes nothing
    G4 THE CHAMPION Battle Brothers' roll on the live fight: none on a one-star job; a three-star late band carries one 25 to 85 in 100; never
                    two rolled; the same band, stars and day name the same man whatever the fight's seed; a kind with no champion row takes
                    his numbers (health x hp_x) and his row's armour at its top; a brigand leader becomes the wiki's champion row
@@ -63,7 +64,9 @@ async function run(plant) {
     h1 += band({ faction: 'house', count: 13, days: 90, difficulty: 1, over: 1 }, s).length; h2 += band({ faction: 'house', count: 13, days: 90, difficulty: 1, over: 1.7 }, s).length;
     b1 += band({ faction: 'bison', count: 6, days: 90, difficulty: 1, over: 1 }, s).length; b2 += band({ faction: 'bison', count: 6, days: 90, difficulty: 1, over: 1.7 }, s).length;
   }
-  out.g3 = ok('G3 the band', mar2 > mar1 * 1.3 && n1 === n2 && h2 > h1 && b1 === b2,
+  /* RE-AIMED 12/1 (BESTIARY 6, rule 502(b), the newer rule wins): a beast band past its most now comes as more animals (it has no rung to
+     climb), never past its count; gates/every_fight_matches_his_company_gate.js F1 holds it */
+  out.g3 = ok('G3 the band', mar2 > mar1 * 1.3 && n1 === n2 && h2 > h1 && b2 > b1 && b2 <= 20 * 6,
     '20 bands of 13 brigands on day 90: marauders ' + mar1 + ' at over 1, ' + mar2 + ' at over 1.7 (' + n1 + ' and ' + n2 + ' men); the House ' + h1 + ' -> ' + h2 + ' men; bison ' + b1 + ' -> ' + b2);
   /* G4 */
   const C = { one: 0, three: 0, two: 0, twice: 0, n: 120 };

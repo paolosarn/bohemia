@@ -2457,6 +2457,12 @@ GATES = [
      'machines on the Ancient Dead\'s rows (the patrol, the riot line, the lance, the heavy suit, the command unit), one machine test, '
      'immune to morale, no pistol, never on the road in act one, the command unit heading every band with the priest\'s Horror '
      '(records/BOHEMIA_BESTIARY_FIVE_THE_OLD_ORDER_11_30_26.md).', True),
+    ('EVERY FIGHT MATCHES HIS COMPANY', ['node', 'gates/every_fight_matches_his_company_gate.js'],
+     'BESTIARY 6 12/1, rule 502(b)(c) (Paolo 11/30: \'I\'m just getting a bunch of killers... and then I\'m still facing like one or two '
+     'enemies\'): the one line his company reads (engine/bohemia_band_stands.js, Battle Brothers\' contract weighing, the arena\'s 12 / roster): '
+     'a road crew, a hunting crew and the crew at his gate come at it or above; a band he runs down under it scatters, a caravan stands; '
+     'a lone man under it never comes; the plain roaming read unchanged; the first hour unchanged; a beast band past its most comes as '
+     'more animals (records/BOHEMIA_BESTIARY_SIX_EVERY_FIGHT_MATCHES_HIS_COMPANY_12_1_26.md).', True),
     ('THE CAT DRAGS', ['node', 'gates/the_cat_drags_gate.js'],
      'BESTIARY 5 11/30, rule 499(i), the audit\'s gap 3: Battle Brothers\' serpent Drag (6 AP, 20 fatigue) as the big cat\'s: the man it '
      'holds down hauled onto its tile while it backs away, only when that takes him further from his friends; his wall and guard end '

@@ -1542,12 +1542,15 @@ const FIGHT = (function () {
     const AW = R('ours.act_weights'), act = Math.max(1, Math.min(AW.acts, p.act || S.act || 1)), mix = {};
     /* SIZED TO THE CREW (COMBAT [bestiary], rule 133; ours.enemy_tiers.count_scale): a tougher faction fields fewer for the same count */
     /* rule 491(a): the thinning reads what the math WANTED (p.count x p.over), never past the job's most (p.count);
-       a beast's pack grows with nothing here (its hunt is sized by its own kind) */
+       a beast's pack takes it as more animals (BESTIARY 6, below), never a rung */
     const beastF = Object.keys(raw).every(function (k) { return !!R('ours.beast_looks')[k]; }), csc0 = (T.count_scale || {})[p.faction];
     /* the thinning follows the phase (numbers.kit_tier.thinning_follows): set in the first phase against that phase's brigands, it moves
        with the brigands' growth over the faction's own, both read off the mixes by the wiki's XP; a beast's is its own */
     const csc = csc0 && !beastF ? csc0 * phaseWorth(p.faction, phase) : csc0;
-    const want = p.count * (beastF ? 1 : Math.max(1, +p.over || 1)), count = csc ? Math.max(1, Math.min(p.count, Math.round(want * csc))) : p.count;
+    /* THE BAND THAT STANDS (BESTIARY 6 12/1, VAMILY rule 502(b)): a beast band takes what the math wanted past the most as more of
+       itself, the only way it grows (it has no rung to climb): MEASURED BEFORE, twelve killers of level 10 met two bears on a crew the
+       math wanted at 18 (13 x 0.15, capped), so a bear band never passed two whatever his company; never past the band's own count */
+    const want = p.count * Math.max(1, +p.over || 1), count = csc ? Math.max(1, Math.min(p.count, Math.round(want * csc))) : p.count;
     const overN = beastF ? 1 : Math.max(1, (csc ? want * csc : want) / count);
     Object.keys(raw).forEach(function (k) { mix[k] = raw[k] * (AW.by_kind[k] || AW.default)[act - 1]; });
     const out = [], ids = Object.keys(mix), lead = ids.filter(function (k) { return /leader/.test(k); })[0];

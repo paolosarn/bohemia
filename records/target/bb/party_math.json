@@ -154,11 +154,20 @@
    "per_block_from_town": 0.1,
    "per_strength": 0.01,
    "min": 2,
-   "max": 13
+   "max": 13,
+   "stands": {
+    "from_skulls": 1,
+    "to_skulls": 2,
+    "never_runs": [
+     "caravan"
+    ]
+   }
   },
   "ours": true,
   "source": "ours (draft): roaming parties 'scale mostly with distance to civilization and time... also slightly with player strength, but less so than contracts' (reference/library/grok/wiki/PAGES_ALL.tar.gz bb_all/0828_Game Mechanics.txt:107); two on day one at a town's edge (rule 75b), about lots by day 100",
-  "quote": "Difficulty of non-contract locations and roaming parties scales mostly with distance to civilization and time. Roaming parties also scale slightly with player strength, but less so than contracts"
+  "quote": "Difficulty of non-contract locations and roaming parties scales mostly with distance to civilization and time. Roaming parties also scale slightly with player strength, but less so than contracts",
+  "stands_ours": true,
+  "stands_why": "BESTIARY 6 12/1 (VAMILY rule 502(b), Paolo 11/30: 'I'm just getting a bunch of killers, racking them up, getting more and more, and then I'm still facing like one or two enemies'). THE BAND THAT STANDS (slices/BOHEMIA_CITY_WORLD.html partyStandLine, partyWeaker): one line read off his company the contract's way (partyRosterStrength, the arena's 12 / roster guard as job_bb.grows.small, Battle Brothers' 0.94 x (strength / 100)^0.89 with no floor): the men job_bb.base_men sizes at from_skulls (Battle Brothers' smallest contract for him) is the STANDS line; a band under it is Battle Brothers' 'weaker' party. A band that COMES for him (the road crew, the hunting crew, the crew at his gate, a street crew) comes at the line or above, up to the men of to_skulls by its own die ('the strength of roaming parties also includes a significant random factor', bb_all/0626_Developer Posts.txt L5399); a band he goes after that is under the line scatters ('make it avoid stronger parties', 0626 L528; a small party is the faster one, 1415_News and Dev Blogs.txt L2955), except an agenda in never_runs (a caravan's carts cannot outrun a company); a lone man under it never comes. The plain roaming read is unchanged ('slightly with player strength', bb_all/0828_Game Mechanics.txt). Measured from his seat: records/BOHEMIA_BESTIARY_SIX_EVERY_FIGHT_MATCHES_HIS_COMPANY_12_1_26.md. Draft: TUNING's to move."
  },
  "difficulty_levels": {
   "ours": true,
