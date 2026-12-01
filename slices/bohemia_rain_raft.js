@@ -347,13 +347,26 @@
       /* flood water in a concrete channel is chocolate brown and fast, with dirty foam on it (the 2012 and 1999 floods' own pictures) */
       var nt0 = nightNow(), a = 0.7 + 0.25 * f, col = nt0 ? 'rgba(52,46,38,' + a.toFixed(2) + ')' : 'rgba(118,98,72,' + a.toFixed(2) + ')',
         hi = nt0 ? 'rgba(120,114,100,' + (0.45 * f).toFixed(2) + ')' : 'rgba(218,208,186,' + (0.55 * f).toFixed(2) + ')', lw = Math.max(1, TW * 0.025);
+      /* ONE CHANNEL, NOT TILES (WORLD 18 12/1, the coordinator's 'the raft and the lake boat polished'; the first cut drew a diamond a
+         block and the water read as stepping stones): the water is a band down the middle of the channel, each block's half reaching
+         to each block of the wash beside it, so the run is one water; foam runs with it; where the next block is under a street the band
+         stops at a dark culvert mouth (the box culvert the water dives into). */
+      var bw = Math.max(3, TW * 0.36), segs = [], mouths = [], gp = function (x, y) { var q = iso(x, y, ox, oy); return { x: q.sx, y: q.sy + TH / 2 }; };
       for (var k in N.cells) { var c = N.cells[k]; if (!c.open) continue; var s0 = iso(c.x, c.y, ox, oy); if (!onGlass(s0, TW)) continue; if (hidden(c.x, c.y)) continue;
-        s0 = { sx: s0.sx, sy: s0.sy + TH / 2 }; diamond(s0, 0.9, col);
-        var ax = N.cells[K(c.x + 1, c.y)] || N.cells[K(c.x - 1, c.y)], dxs = ax ? TW * 0.5 : -TW * 0.5, dys = TH * 0.5, j = ((c.x * 7 + c.y * 13) % 5) / 10 - 0.2;
-        g.strokeStyle = hi; g.lineWidth = lw; g.beginPath();
-        g.moveTo(s0.sx - dxs * 0.35 + j * TW * 0.2, s0.sy - dys * 0.35); g.lineTo(s0.sx - dxs * 0.05 + j * TW * 0.2, s0.sy - dys * 0.05);
-        g.moveTo(s0.sx + dxs * 0.1 - j * TW * 0.2, s0.sy + dys * 0.1 + TH * 0.06); g.lineTo(s0.sx + dxs * 0.38 - j * TW * 0.2, s0.sy + dys * 0.38 + TH * 0.06); g.stroke();
+        var cc = gp(c.x, c.y), any = false;
+        [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(function (d) { var nb = N.cells[K(c.x + d[0], c.y + d[1])]; if (!nb) return; any = true;
+          var e = gp(c.x + d[0] * 0.5, c.y + d[1] * 0.5); segs.push([cc, e, (c.x * 7 + c.y * 13 + d[0] * 3 + d[1] * 5) % 5]); if (!nb.open) mouths.push(e); });
+        if (!any) segs.push([cc, cc, 0]);
         RR.drew.water++; }
+      g.save(); g.lineCap = 'round'; g.lineJoin = 'round';
+      g.strokeStyle = nt0 ? 'rgba(30,27,22,' + a.toFixed(2) + ')' : 'rgba(84,70,52,' + a.toFixed(2) + ')'; g.lineWidth = bw * 1.22; g.beginPath();   /* the wet concrete edge */
+      segs.forEach(function (sg) { g.moveTo(sg[0].x, sg[0].y); g.lineTo(sg[1].x, sg[1].y); }); g.stroke();
+      g.strokeStyle = col; g.lineWidth = bw; g.stroke();
+      g.strokeStyle = hi; g.lineWidth = lw; g.beginPath();   /* the foam, running with the water */
+      segs.forEach(function (sg) { var dx = sg[1].x - sg[0].x, dy = sg[1].y - sg[0].y, L = Math.hypot(dx, dy) || 1, nx = -dy / L, ny = dx / L, o = (sg[2] - 2) * bw * 0.12;
+        g.moveTo(sg[0].x + dx * 0.15 + nx * o, sg[0].y + dy * 0.15 + ny * o); g.lineTo(sg[0].x + dx * 0.7 + nx * o, sg[0].y + dy * 0.7 + ny * o); }); g.stroke();
+      mouths.forEach(function (m) { g.fillStyle = 'rgba(14,12,10,0.9)'; g.beginPath(); g.ellipse(m.x, m.y - bw * 0.15, bw * 0.62, bw * 0.42, 0, Math.PI, 0); g.closePath(); g.fill(); });   /* the culvert's mouth */
+      g.restore();
       ms.water = performance.now() - tw; tw = performance.now();
       /* the landings: a flooded drain where the stop is under the street, and the raft tied at it */
       N.stops.forEach(function (st) { var s1 = iso(st.at[0], st.at[1], ox, oy); if (!onGlass(s1, 80) || hidden(st.at[0], st.at[1])) return;
