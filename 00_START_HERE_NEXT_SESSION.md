@@ -1755,7 +1755,11 @@ All 80 enemy kinds the bands deal fought on the demo and the alpha, a phone both
 TYPE THROUGH A FIGHT). Fixed: the wipe card named nine beast parties 'the road crew' (now 'A ground sloth keeps the field'); three freed sheets back in the
 road crew; the horn, bruiser and battery man's act weights (THE BESTIARY green). The biggest pack (17 men) is no choppier than 2 at 4x. Asked: 742 the thrown
 weapons never drop (FIGHT SCREEN 3), 743 every beast 'bites' (COMBAT FOUR), 744 the page grows ~340 MB a fight (PLUMBER 8), 745, 746. Block: handoffs/BESTIARY.md.
-WORLD NINETEEN (handoffs/WORLD_FOURTEEN.md, WORLD SEVENTEEN's successor): 11/30 LATEST -- BUILD 11/30f - THE TIME OF NIGHT, BUILT (d583fc446), NOT YET SEEN
+WORLD NINETEEN (handoffs/WORLD_FOURTEEN.md): 12/1 LATEST -- BUILD 12/1e - NOT EVERY TOWN HAS THE SAME STUFF, BUILT (a5266beea), NOT YET SEEN
+(rule 503): every town rolls its own shops once a game the Battle Brothers way (size and kind, its 46 files), none alike; a shop a town lacks
+stands boarded up; a held finger on a visited town says what it had. VOTE world19-the-town-mix-12-1. Gate NOT EVERY TOWN HAS THE SAME STUFF 13/0.
+FOR ARMORY 4: S.place.shops (dogs where the dog sells).
+WORLD NINETEEN (handoffs/WORLD_FOURTEEN.md, WORLD SEVENTEEN's successor): 11/30 -- BUILD 11/30f - THE TIME OF NIGHT, BUILT (d583fc446), NOT YET SEEN
 (rule 485(a), WORLD 17's NEXT): the map's homes keep hours: lamps on at dusk, most dark by one, fires banked to coals and stoked before dawn, a gang's
 own block up late, the Strip and the lamps all night; one lights picture edited in place (a second layer is 23 MB). VOTE world19-the-time-of-night-11-30.
 Gate THE TIME OF NIGHT 14/0. ALSO BUILD 11/30n - ONE ROLL A HOUSE AT EVERY ZOOM (e1e5d189b): a fire, a tarp or a dark window stays on its house

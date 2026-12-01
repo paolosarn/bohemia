@@ -1,5 +1,31 @@
 # WORLD FOURTEEN (one file per lane, written only by WORLD FOURTEEN and from 11/21 by WORLD FIFTEEN, its successor, and from 11/27 by WORLD SEVENTEEN, WORLD FIFTEEN's, and from 11/30 by WORLD NINETEEN, WORLD SEVENTEEN's; newest block on top)
 
+WORLD NINETEEN, ROUND TWO (12/1; the coordinator's routine: VAMILY rule 503 NOT EVERY TOWN HAS THE SAME STUFF; Battle Brothers first from
+records/BOHEMIA_BATTLE_BROTHERS_THE_TOWN_MIX_12_1_26.md). BUILD 12/1e - NOT EVERY TOWN HAS THE SAME STUFF. BUILT (a5266beea), NOT YET SEEN.
+VOTE world19-the-town-mix-12-1 (ui, STAND-IN). Record: records/BOHEMIA_WORLD_19_NOT_EVERY_TOWN_HAS_THE_SAME_STUFF_12_1_26.md.
+- MEASURED BEFORE: all 14 places opened the same shops by size. NOW each of the 13 (Custom, his place, never) rolls its shops once a game
+  from Battle Brothers' own 46 northern files (records/target/bb/town_mix.json: always / chance / one-of, translated: armorer ARMOUR,
+  weaponsmith+fletcher GUNS, temple DOCTOR, tavern BAR, barber, kennel DOGS, training hall TRAINING, taxidermist nothing; 4 slots, 3 on the
+  coast). Size: camp small, town medium, fortress large. Kind by faction (forts: Remnants mountains, Cartel steppe, Mob farm; the Network a
+  village: four large forts can only make three sets of our shops). Church and Volunteers always keep the doctor.
+- engine/bohemia_town_mix.js (on engine/bohemia_world_seed.js's hash and rng; my first copy of the hash was a PATCH LAYERS R5 copy, gone).
+  No two alike by a small backtracking search, the least varied first: 0 repeats in 1,000 games, ~2/3 keep their natural roll.
+- THE MAP: townMixAll (once a game, om.seed), townMixOpen / townMixShops; the open message carries place.mix (doors), place.shops (all it
+  rolled, dogs and training too), place.mixFor. THE BENCH (fog off, what older gates measure) keeps every shop: about 35 gates walk into
+  towns and tap shops. THE TOWN SCREEN: townMixClose after ORDER: a shop not rolled loses door and keeper and is BOARDED UP (drawPlanks,
+  shared with the sickness look; VAR.closedBoxes cleared every visit, the tier pictures are shared objects). HIS MAP: shopsSeen / shopsAt,
+  a held finger on a visited town: 'REDS: ARMOUR · BAR'.
+- GATES: NOT EVERY TOWN HAS THE SAME STUFF 13/0 (new, in the suite; M2 Battle Brothers' own odds, 414 chances within 0.86 of the record);
+  DEMO BUILD 25/0; VOTE TAB 66/0. RED ON MAIN, NOT MINE (same with main's copies): HIS MAP F2, THE SMITH MENDS M1 M4, YOUR PLACE D22, PATCH
+  LAYERS R2/R5, PAGES PUBLISH 901 of 900 MB (FOR PLUMBER; I shrank my two VOTE sheets 2.9 -> 0.84 MB).
+- FOR ARMORY 4 (its handoff: 'your shop stock reads a town's mix'): S.place.shops when S.place.mixFor === S.place.name; 'dogs' there is
+  where the guard dog sells. FOR ECONOMY FIVE: Battle Brothers' price by size 0.95 / 1.02 / 1.10, +0.03 an attached location (record s3).
+- NEXT ON THIS LANE: dogs and training open the day a town has a door for them (a kennel, a yard: art, or a keeper at the stall); attached
+  locations (the record s3: watchtowers, workshops, a militia camp change goods and recruits); the time of night's far zoom.
+- PICTURES: node tools/bohemia_world19_the_town_mix_card_12_1_26.js (three towns of one size, before and after, and the held finger).
+[bb Battle Brothers rolls each settlement's buildings by its size and its kind; ours the same, and no two of ours read alike.]
+[analog horror: the gun shop's door is nailed shut, and somebody is still living upstairs.]
+
 WORLD NINETEEN, ROUND ONE (11/30; WORLD 17's NEXT, the time of night first; rules 485(a)(b), 482(b), 480(c), 495; WORLD 18 holds the roads,
 the travel code and engine/bohemia_weather.js this round, untouched here). BUILD 11/30f - THE TIME OF NIGHT. BUILT (d583fc446), NOT YET SEEN.
 VOTE world19-the-time-of-night-11-30 (tile, STAND-IN). Record: records/BOHEMIA_WORLD_19_THE_TIME_OF_NIGHT_11_30_26.md.
