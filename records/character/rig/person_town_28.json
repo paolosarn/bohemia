@@ -1,16 +1,16 @@
 {
  "look": "PERSON_TOWN_28",
- "shape": "person_town_28: a person of the Body, his own skin skin_deep 4, PATINA PLAID FLANNEL under GRASS CAR COAT",
+ "shape": "person_town_28: a person of the Body, his own skin skin_deep 4, PATINA PLAID FLANNEL under BRICK CAR COAT",
  "worn": {
   "hair": "TEMPLE TAPER",
   "base": "PATINA PLAID FLANNEL",
   "legs": "SOOT CARGOS",
   "feet": "SLOUCH BOOT",
-  "outer": "GRASS CAR COAT",
+  "outer": "BRICK CAR COAT",
   "waist": "LEAD WAIST WRAP",
   "gear": "SCAV KNEEPADS",
   "outfit": [
-   "GRASS CAR COAT worn open to the neck",
+   "BRICK CAR COAT worn open to the neck",
    "the shirt's collar out over the lapels",
    "the sleeve ends short of the cuff under it"
   ]
@@ -103,14 +103,14 @@
    0.0382
   ],
   "person_town_28_coat": [
-   0.2016,
-   0.4508,
-   0.0999
+   0.2195,
+   0.0369,
+   0.0212
   ],
   "person_town_28_coat_skirt": [
-   0.2016,
-   0.4508,
-   0.0999
+   0.2195,
+   0.0369,
+   0.0212
   ],
   "person_town_28_collar": [
    0.063,
@@ -143,9 +143,9 @@
    0.008
   ],
   "person_town_28_lapels": [
-   0.0545,
-   0.1878,
-   0.013
+   0.0931,
+   0.0168,
+   0.011
   ],
   "person_town_28_lead_waist_wrap": [
    0.0612,
@@ -178,14 +178,14 @@
    0.8
   ],
   "person_town_28_pocket_flaps": [
-   0.0545,
-   0.1878,
-   0.013
+   0.0931,
+   0.0168,
+   0.011
   ],
   "person_town_28_pockets": [
-   0.2016,
-   0.4508,
-   0.0999
+   0.2195,
+   0.0369,
+   0.0212
   ],
   "person_town_28_rolled_hem": [
    0.0823,

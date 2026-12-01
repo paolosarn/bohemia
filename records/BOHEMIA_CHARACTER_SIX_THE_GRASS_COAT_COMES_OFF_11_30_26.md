@@ -28,6 +28,17 @@ WRAP COAT', nothing swapped). Every place he is drawn, each owner's own command,
    behaviours he never had (his town file holds only 'repair'); a man re-dressed is the same man in the same screens, nothing more.
 THE DEBT: 19 -> 18 lines (town_23's struck in the same commit); NO RAINBOW ON A PERSON 4/0.
 
+## 12/1: town_28 (Ken Takeda, the camp follower who sits), THE SAME RECIPE
+GRASS CAR COAT -> BRICK CAR COAT over his PATINA PLAID FLANNEL (the outfit kept it). make 111 s (his face and portrait.json main's),
+fight-make 188 s, STAFF's walk 99 s (his 48 stowed walk frames deleted first), STAFF's camp pack with CAMP = ['town_28'] (fight_rig.json
+unchanged, faces_camp.webp main's), the fight atlas (1 stale), bake_rows on town_3 (8 cells, 0 px outside) and its meta's coat words,
+the map atlas (1), ANIMATION's idles person_one and people_pack, his one town activity alone (person_one person_town_28 sit) and the
+towns pack with rig_town.json put back (he lives in rig_staff.json). The rainbow debt 18 -> 17.
+woman_1 IS THE BIG ONE, MEASURED: she is in the town crew (rig_town.json looks) with 20 activities across all four sets (drink, smoke,
+talk, flirt, sit, stall, loot, tend, bind, breath, lie, sleep, mend, repair, cook, clean, rise, unpack, stake, light), a melee sheet, a
+hold sheet, four walk sheets, her face on the fight's main face strip, ANIMATION's her body (records/target/animation/BOHEMIA_HER_BODY.json),
+map sheet town_5. At about 25 minutes a set, her four sets alone are near two hours of render: a round of its own.
+
 ## FOR THE NEXT ROUND: town_28 and woman_1
 town_28: BRICK CAR COAT over his PATINA PLAID FLANNEL (read apart); drawn in run2 stills, faces, fight sheet, idles, two town files,
 map sheet town_3. woman_1: ASH WRAP COAT, and her VESTMENT GOLD SHIRT (the Church's signature on a Body woman, a second debt line) a

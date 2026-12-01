@@ -1388,10 +1388,10 @@
 "packedMB": 4.06
 },
 "person_town_28.webp": {
-"bytes": 275242,
+"bytes": 276592,
 "decodedMB": 17.69,
 "fill": 0.194,
-"packedMB": 3.99
+"packedMB": 3.85
 },
 "person_town_29.webp": {
 "bytes": 265840,
@@ -1576,7 +1576,7 @@
 },
 "totals": {
 "decodedMB": 5189.9,
-"packedMB": 1077.5,
+"packedMB": 1077.4,
 "sheets": 262
 }
 }
