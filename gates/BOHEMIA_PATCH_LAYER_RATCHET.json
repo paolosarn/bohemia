@@ -30,11 +30,11 @@
   }
  },
  "copies": {
-  "inlinedPairs": 157,
+  "inlinedPairs": 156,
   "pastedCopies": 98,
   "loadedTwice": 0
  },
- "lowered": "2026-11-30",
+ "lowered": "2026-12-01",
  "names": {
   "pages": {
    "slices/BOHEMIA_FIGHT.html": {
@@ -1713,7 +1713,6 @@
     "engine/bohemia_railyard.js | slices/BOHEMIA_CITY_WORLD.html",
     "engine/bohemia_reach.js | slices/BOHEMIA_CITY_WORLD.html",
     "engine/bohemia_resolve.js | slices/BOHEMIA_CITY_WORLD.html",
-    "engine/bohemia_resort.js | slices/BOHEMIA_CITY_WORLD.html",
     "engine/bohemia_retreat.js | slices/BOHEMIA_CITY_WORLD.html",
     "engine/bohemia_save.js | slices/BOHEMIA_ALPHA_0_9.html",
     "engine/bohemia_scene.js | slices/BOHEMIA_ALPHA_0_9.html",
