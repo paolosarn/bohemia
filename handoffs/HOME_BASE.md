@@ -1,4 +1,11 @@
-HOME BASE 6 (11/29 13:00 UTC): LATEST -- BUILD 11/29w - NOTHING NEAR, THE WAY, BUILT (row 793, EYES 2). homeFar in the map's
+HOME BASE 6 (12/1 23:59 UTC): LATEST -- BUILD 12/1g - WHAT A SPOT GIVES, BUILT (plan A2). homeProbe records the nearest town (not his)
+and the holder (turfAt); BohemiaHome.grade carries g.town {name, d} and g.crew; the panel's spotFacts row under the four marks ('⌂ CHURCH 3
+BLOCKS', 'HELD BY MOB' in BOHEMIA_FACTION_COLOURS' hex); words home_base.json flow.facts. YOUR PLACE IS EASY Y4d. Card
+home-base-what-a-spot-gives-12-1. Record records/BOHEMIA_HOME_BASE_WHAT_A_SPOT_GIVES_12_1_26.md. NOTE: the panel module has a facts()
+(the flow's); helpers need their own names. NEXT: plan F (empty lots breathe once), G (first desk short), H (YOUR PLACE in the band),
+A2's scrap/food/jobs when the map has a per-block count; rows 794, 799, 804; rule 498's next (his own things' sheets along the bottom).
+
+HOME BASE 6 (11/29 13:00 UTC): BUILD 11/29w - NOTHING NEAR, THE WAY, BUILT (row 793, EYES 2). homeFar in the map's
 __HOME_BASE__ (rings 13 to 36, every third block, ~12 ms a look, carried on by HOME.here.seek), homeBetter hands it 'far', the engine's
 'bad' step says flow.why.far 'Nothing good near.' and the way, WALK THERE. YOUR PLACE IS EASY Y4c. Card home-base-nothing-near-the-way-11-29.
 Row 794 MEASURED, NOT FIXED: the spot search is 68 ms at 4x, the state 2 ms; the 0.6 s task on the second PLANT HERE needs PLUMBER's frame

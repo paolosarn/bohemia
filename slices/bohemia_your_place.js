@@ -56,6 +56,8 @@
       + '#yourplace .mk b{font-family:"BohemiaCasing",ui-sans-serif,sans-serif;font-weight:400;font-size:10px;letter-spacing:1px;line-height:1}'
       + '#yourplace .mk s{display:flex;gap:2px;text-decoration:none}#yourplace .mk s u{display:block;width:8px;height:8px;background:#3d3a2e;box-shadow:inset 0 0 0 1px #0e0a05}'
       + '#yourplace .mk s u.f{background:#e6c475}#yourplace .mk.low s u.f{background:#c0533a}'
+      + '#yourplace .facts{display:flex;gap:6px}#yourplace .facts span{flex:1 1 0;min-width:0;display:flex;align-items:center;gap:5px;padding:4px 6px 5px;background:#26281f;color:#e7dcc6;font-family:"BohemiaCasing",ui-sans-serif,sans-serif;font-size:11px;letter-spacing:1px;line-height:1.15;' + kit('tin_dark', .5) + '}'
+      + '#yourplace .facts b{font-weight:400;color:#e6c475;font-size:13px;line-height:1}#yourplace .facts i{flex:0 0 auto;width:10px;height:10px;box-shadow:inset 0 0 0 1px #0e0a05}'   /* plan A2 */
       + '#yourplace .btns{display:flex;gap:8px}'
       + '#yourplace button{flex:0 0 auto;min-height:48px;min-width:48px;box-sizing:border-box;border:0;margin:0;padding:6px 12px;cursor:pointer;white-space:nowrap;'
       + 'font-family:"BohemiaCasing",ui-sans-serif,sans-serif;font-size:20px;letter-spacing:1px;line-height:1;color:#1f1710;background:#b9b39c;' + kit('tin', 1) + 'text-shadow:none}'
@@ -214,6 +216,7 @@
       words.forEach(function (w, i) { if (i) line.appendChild(document.createTextNode(' ')); line.appendChild(el('i', null, w)); });
       say.appendChild(el('span', 'who', man.name)); say.appendChild(line); top.appendChild(face); top.appendChild(say); d.appendChild(top);
       if (g) d.appendChild(marks(g, (window.BohemiaHome.data().flow || {}).marks));
+      if (g && (g.town || g.crew !== undefined)) d.appendChild(spotFacts(g, (window.BohemiaHome.data().flow || {}).facts || {}));   /* plan A2: the nearest town, whose streets */
     }
     if (st.buttons.length) { var bs = el('div', 'btns');
       st.buttons.forEach(function (b) { var e = el('button', b.gold ? 'gold' : null); e.type = 'button'; e.dataset.yp = b.id; if (pill) e.appendChild(el('i')); e.appendChild(document.createTextNode(b.label)); bs.appendChild(e); });
@@ -232,6 +235,19 @@
     var at = 0; S.wordT = words.map(function (w, i) { var t = at; at += syl(w) * BEAT / 2; return setTimeout(function () { if (is[i]) is[i].classList.add('on'); }, t); });
     S.log.push({ step: st.id, who: man.name, line: st.line, t: Math.round(performance.now()) });
   }
+  /* PLAN A2 (HOME BASE 6 12/1): what else a spot gives, said as Battle Brothers' map says a town's goods, on the thing itself: the nearest
+     town and how far (its board, its market), and whose streets these are in that crew's own colour (COLOUR IS TERRITORY: the colour
+     measured off their clothes, BOHEMIA_FACTION_COLOURS), or nobody's */
+  function spotFacts(g, W) {
+    var f = el('div', 'facts'), t = el('span', 'ft'), c = el('span', 'fc'), sq = el('i');
+    var near = g.town && g.town.d <= 1;
+    t.appendChild(el('b', null, '\u2302')); t.appendChild(document.createTextNode(g.town ? String(near ? (W.next || '{town} NEXT DOOR') : (W.town || '{town} {d} BLOCKS')).replace('{town}', String(g.town.name).toUpperCase()).replace('{d}', g.town.d) : (W.no_town || 'NO TOWN NEAR')));
+    var hex = null; try { var FC = window.BOHEMIA_FACTION_COLOURS && BOHEMIA_FACTION_COLOURS.factions; hex = g.crew && FC && FC[g.crew] ? FC[g.crew].hex : null; } catch (e) {}
+    sq.style.background = hex || '#3d3a2e'; c.appendChild(sq);
+    c.appendChild(document.createTextNode(g.crew ? String(W.crew || 'HELD BY {crew}').replace('{crew}', String(g.crew).toUpperCase()) : (W.nobody || 'NOBODY HOLDS IT')));
+    t.dataset.town = g.town ? g.town.name : ''; t.dataset.d = g.town ? g.town.d : ''; c.dataset.crew = g.crew || '';
+    f.appendChild(t); f.appendChild(c); return f;
+  }
   function stillMotion() { try { return !!(window.top.BOHEMIA_SETTINGS && window.top.BOHEMIA_SETTINGS.motion && window.top.BOHEMIA_SETTINGS.motion()); } catch (e) { return false; } }
   function hide(why) { if (S.el && S.el.classList.contains('on')) { S.el.classList.remove('on'); (S.wordT || []).forEach(clearTimeout); } S.hidden = why; S.sig = ''; }
 
@@ -245,7 +261,7 @@
     var other = someoneElse(); if (other) { hide(other); return out(st); }
     var man = who(); if (!man && !isPill(st)) { hide('no face'); return out(st); }
     S.who = man; S.hidden = '';
-    var g = (S.picked && S.picked.g) || (c.here && c.here.g), sig = JSON.stringify([st.id, st.line, st.buttons.map(function (b) { return b.id; }), man && man.look, g && [g.water, g.power, g.road, g.danger], innerWidth, innerHeight]);
+    var g = (S.picked && S.picked.g) || (c.here && c.here.g), sig = JSON.stringify([st.id, st.line, st.buttons.map(function (b) { return b.id; }), man && man.look, g && [g.water, g.power, g.road, g.danger, g.town && g.town.name, g.town && g.town.d, g.crew], innerWidth, innerHeight]);
     if (sig !== S.sig || !S.el.classList.contains('on')) { S.sig = sig; paint(st, man); }
     else { place(S.el, isPill(st)); clear(S.el); if (!isPill(st)) avoidPick(S.el); }   /* the phone can move (turned, flipped to the other side); the map's line can come and go */
     out(st);

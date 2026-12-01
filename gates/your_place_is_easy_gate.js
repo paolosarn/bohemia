@@ -188,6 +188,17 @@ async function laid(P, F) {
     const y4 = await GL.until(F, ['bad', 'none', 'good'], 20000), l4 = await laid(P, F);
     ok('Y4 on ground that cannot be planted (' + (spot && spot.at) + '): "' + (l4 && l4.line) + '", the four marks (' + (l4 && l4.marks.map(m => m.k + ' ' + m.n).join(', ')) + '), WALK THERE gold under the finger',
        !!spot && !!y4 && y4.step === 'bad' && !!l4 && l4.thumbs && l4.marks.length === 4 && l4.bs[0].id === 'walk' && l4.bs[0].gold && / Go (north|south|east|west)/.test(l4.line), JSON.stringify([spot, y4, l4 && [l4.line, l4.bs]]));
+    /* Y4d PLAN A2 (12/1): what else the spot gives, under the four marks: the nearest town and how far, whose streets in their colour,
+       the same answers the map itself gives for that block (ctBases, turfAt); P planted: the row missing reads red */
+    const a2 = await F.evaluate(() => { const c = BohemiaHomeMap.state(), h = c && c.here; if (!h) return null; const bs = ctBases(), m = BohemiaBetween.mine(); let nt = null;
+      Object.keys(bs).forEach(n => { if (n === m) return; const d = Math.max(Math.abs((bs[n].x | 0) - h.x), Math.abs((bs[n].y | 0) - h.y)); if (!nt || d < nt.d) nt = { name: n, d }; });
+      const tf = turfAt(h.x, h.y), ft = document.querySelector('#yourplace .facts .ft'), fc = document.querySelector('#yourplace .facts .fc');
+      const r = ft ? ft.getBoundingClientRect() : null, sq = fc ? fc.querySelector('i') : null;
+      return { want: { town: nt, crew: tf && tf.faction || null }, shown: ft ? { town: ft.dataset.town, d: +ft.dataset.d, text: ft.textContent, crew: fc.dataset.crew || null, ctext: fc.textContent, colour: sq ? getComputedStyle(sq).backgroundColor : null, h: Math.round(r.height), top: Math.round(r.top) } : null, H: innerHeight }; });
+    const a2ok = q => !!q && !!q.shown && !!q.want.town && q.shown.town === q.want.town.name && q.shown.d === q.want.town.d && (q.shown.crew || null) === q.want.crew && q.shown.h >= 18 && q.shown.top >= 0 && q.shown.top + q.shown.h <= q.H;
+    ok('Y4d (plan A2) under the marks: "' + (a2 && a2.shown ? a2.shown.text + '" and "' + a2.shown.ctext + '" (' + a2.shown.colour + ')' : 'no row"') + '; the map says ' + (a2 && a2.want.town ? a2.want.town.name + ' ' + a2.want.town.d + ' blocks, ' + (a2.want.crew || 'nobody') : '?'),
+       a2ok(a2), JSON.stringify(a2));
+    ok('P planted: the row missing reads red on Y4d', !a2ok(Object.assign({}, a2, { shown: null })));
     /* Y4b ROW 792 (EYES 2): the map's own line at its foot (streetSay, a patrol came through) while the panel shows the four marks: the
        whole panel stays on the glass (its face and words were above the top sideways) and off the line. P planted: the old rule (always
        above the line) reads red where it would leave the glass */

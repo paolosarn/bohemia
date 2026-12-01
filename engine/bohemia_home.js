@@ -42,7 +42,8 @@
     if (!D) return null;
     var G = D.grade, n = (p && p.near) || {};
     var g = { water: mark(n.water, G.water.near), power: mark(n.power, G.power.near), road: mark(n.road, G.road.near),
-              danger: mark(n.danger, G.danger.near), district: p && p.district || null, ok: true, why: null };
+              danger: mark(n.danger, G.danger.near), district: p && p.district || null, ok: true, why: null,
+              town: p && p.nearest ? { name: String(p.nearest.name), d: p.nearest.d | 0 } : null, crew: p ? (p.crew || null) : null };   /* plan A2: the nearest town and whose streets, as measured by the map */
     if (!p || !p.district) { g.ok = false; g.why = 'nothing'; }
     else if (G.never_on.indexOf(p.district) >= 0) { g.ok = false; g.why = NEVER_WHY[p.district] || 'ground'; }   /* FIXES 11/10 (ask row 553): the true reason, the road a road */
     else if (p.town) { g.ok = false; g.why = 'town'; }

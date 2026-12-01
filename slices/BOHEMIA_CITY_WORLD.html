@@ -95424,16 +95424,17 @@ function homeProbe(x, y){
   for (var dy = -R; dy <= R; dy++) for (var dx = -R; dx <= R; dx++) {
     var c = om.at(x + dx, y + dy); if (!c) continue; var d = Math.max(Math.abs(dx), Math.abs(dy)), k = c.district;
     ['water', 'power', 'road'].forEach(function(w){ if (G[w].kinds.indexOf(k) >= 0 && (near[w] == null || d < near[w])) near[w] = d; }); }
-  var m = homeMine(), town = false;
+  var m = homeMine(), town = false, nt = null;
   try { var bs = ctBases() || {}; for (var n in bs) { var b = bs[n]; if (!b || n === m) continue;
-    var dd = Math.max(Math.abs((b.x | 0) - x), Math.abs((b.y | 0) - y)); if (near.danger == null || dd < near.danger) near.danger = dd;
+    var dd = Math.max(Math.abs((b.x | 0) - x), Math.abs((b.y | 0) - y)); if (near.danger == null || dd < near.danger) near.danger = dd; if (!nt || dd < nt.d) nt = { name: n, d: dd };
     if (townFootDist(townFoot({ name: n, x: b.x | 0, y: b.y | 0 }), x, y) <= 1) town = true; } } catch (_e) {}
   try { (partiesAll() || []).forEach(function(p){ if (!p || p.home === m || !isFinite(p.x) || !isFinite(p.y)) return;
     var dd = Math.max(Math.abs(p.x - x), Math.abs(p.y - y)); if (near.danger == null || dd < near.danger) near.danger = dd; }); } catch (_e) {}
   var boss = false;
   try { var h = window.BohemiaHisMap && BohemiaHisMap.state && BohemiaHisMap.state(), f = (h && h.boss && h.boss.found) || {};
     for (var q in f) { var a = f[q]; if (a && isFinite(a.x) && Math.max(Math.abs(a.x - x), Math.abs(a.y - y)) <= 1) boss = true; } } catch (_e) {}
-  return { district: t.district, near: near, town: town, boss: boss };
+  var crew = null; try { var tf = turfAt(x, y); crew = tf && tf.faction ? String(tf.faction) : null; } catch (_e) {}
+  return { district: t.district, near: near, town: town, boss: boss, nearest: nt, crew: crew };   /* plan A2 (HOME BASE 6 12/1): the nearest town and how far, whose streets */
 }
 var HOME_DIRS = ['EAST', 'SOUTH-EAST', 'SOUTH', 'SOUTH-WEST', 'WEST', 'NORTH-WEST', 'NORTH', 'NORTH-EAST'];
 /* the phone's band: PLANT is offered on the map, unplanted, from the data's first day, never in a town, a fight or camp */
