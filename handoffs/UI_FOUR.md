@@ -3,6 +3,19 @@
 # On VAMILY: pull main, re-read CLAUDE.md and the VAMILY front page (rules 453, 448, 452, 442(b), 441, 454(a), 402 as amended 11/7:
 # SMALLER, NEVER PAGES), then continue from the newest block below. FIGHT SCREEN 2 owns everything on the glass over the fight.
 
+UI FIVE (ui-five-01gkdyuu, session_01GKDyuu7rcHALAdgc3md19x): 12/1 LATEST -- HANDOFF READY: THE ROUND OF THE TOWNS, HOW IT READS (rule 504(a),
+the routine 'help WORLD 19 make rule 504(a) read'). Nothing built: no refill clock is on main (searched), and WORLD 19 owns it. Written for
+WORLD 19 and the heir: records/BOHEMIA_UI_FIVE_THE_ROUND_OF_THE_TOWNS_HOW_IT_READS_12_1_26.md -- the one interface the reading needs
+(BohemiaTownClock.of(place, day, min) -> men/stock fresh + next, jobs open/most/next; .seen(place, what); one module in engine/, numbers in
+TUNING's table), and how it reads: three marks (a man, a pinned job, a crate) on the phone's 26 px place line, lit when new, dim with
+their time ('2D', '14H'); the same marks lit under each town's marker on the map (WORLD draws them from the same of()); the gate THE
+ROUND READS with a planted clock. This session's context is near its limit: the heir builds it the day the clock lands.
+NEXT for the heir, in order: (1) 504(a)'s reading, as written, with WORLD 19's clock; (2) row 779, the end screen grows in twice (UI's
+pop with MOTION's door: one owner); (3) the settings card's opening hitch on the slowed phone; (4) the crew screen's weight line as a
+picture with RUN TWO; (5) what EYES finds. Gates this lane keeps: THE NARROW STRIP READS WHOLE, HIS FINGER ON THE DOOR, THE CLOCK UP
+TOP, THE ALPHA SAYS CONTINUE, THE UI HOLDS ITS FRAMES, ONE HAND OR TWO, EACH SLOT ITS OWN PICTURE, THE PERKS FIT.
+[bb Battle Brothers shows none of its timers; his ask is to make them plain] [analog horror: the times chalked by the door, rubbed out]
+
 UI FIVE (ui-five-01gkdyuu, session_01GKDyuu7rcHALAdgc3md19x): 11/28 LATEST -- BUILD 11/28s - A SHIELD ON ITS SIDE READS WHOLE, BUILT, NOT YET SEEN
 (rules 482, 495, 441). Record records/BOHEMIA_UI_FIVE_A_SHIELD_ON_ITS_SIDE_11_28_26.md. VOTE ui5-a-shield-on-its-side-11-28 (STAND-IN).
 - A shield on its side: five numbers (298 px) in the 172 px strip ran off the edge, its man's lines 3 px under his box: two rows (HOLDS and

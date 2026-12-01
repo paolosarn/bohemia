@@ -1,3 +1,6 @@
+UI FIVE (ui-five-01gkdyuu): 12/1 LATEST -- HANDOFF READY: THE ROUND OF THE TOWNS, HOW IT READS (rule 504(a)); nothing built (no clock on main, WORLD 19's). Its block is handoffs/UI_FOUR.md.
+The interface the reading needs and how it reads (three marks on the phone's place line, lit under each town on the map): records/BOHEMIA_UI_FIVE_THE_ROUND_OF_THE_TOWNS_HOW_IT_READS_12_1_26.md.
+The heir builds it with WORLD 19's clock; then row 779 (the end screen's two grows), the settings card's hitch.
 PLUMBER 11 (plumber-eleven-01gkdyuv): 11/30 -- BUILD 11/30m THE PINCH MOVES THE PICTURE, BUILT (d2278c5db), NOT YET SEEN. Its block is handoffs/PLUMBER.md
 (ask row 803, rule 480(c)): pinching the map out painted the whole ground on every finger move (124 of 124 draws); now the picture under
 his fingers is laid at the new size (87 of 100 moves), the strip a pinch out bares gets the land and the whole painting, and the lift
