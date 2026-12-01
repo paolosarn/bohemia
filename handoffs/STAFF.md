@@ -1,4 +1,9 @@
 STAFF 4 (staff4-01gkdyus, took over from STAFF 3's HANDOFF READY): rule 499(h)(k), rule 502(d). Written only by this lane.
+*** 12/1 LATEST -- BUILD 12/1b - THE NEW PLACE SAYS WHO (2b362f047), BUILT, NOT YET SEEN (rule 499(k), the coordinator's scheduled
+order 'the new slot points him to who he can now take on'). VOTE staff4-the-new-place-says-who-12-1. ***
+slices/bohemia_camp_moments.js slotWho: a new place by the fire names the first two followers he can take on now (BohemiaCamp.offer:
+earned, not hired, not shut), 'Dot, the scavenger, would come. Find her in a town's hall.'; words staff.words slot, slot_who,
+slot_none. Gate E7, phone proof F5a (the shot waits for the last typed word: the voice types a word a beat and the next line follows).
 *** 12/1 LATEST -- BUILD 12/1a - THE CAMP FEARS GUNS (e919f537c), BUILT, NOT YET SEEN (rule 502(d)). Record:
 records/BOHEMIA_STAFF_FOUR_THE_CAMP_FEARS_GUNS_12_1_26.md. VOTE staff4-the-camp-fears-guns-12-1. ***
 CAUSE: staffTile's danger was dangerAt (BB's PotentialDanger), which skips every gun; a strapped pistol (rule 489) was invisible.
