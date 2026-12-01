@@ -1,5 +1,19 @@
 # COMBAT THREE (combat 3), FROM 11/20 COMBAT FOUR (combat 4, rule 462: the same lane on a fresh model) -- the handoff block (written only by this lane, newest first; COMBAT TWO is archived, its block is handoffs/COMBAT_TWO.md)
 
+COMBAT SEVEN (combat-seven-01gkdyut): 12/1 HANDOFF READY (context near the line). Since 11/30l: rule 499(j) MEASURED IN A REAL FIGHT
+(tools/bohemia_combat_seven_shield_in_a_real_fight_11_30_26.js, the page, the suburb's laid board, 4x; 9 fights a layout): the new man right
+behind the strong man down 3 of 9, 5.2 blows a fight; apart down 4 of 9, 7.1 a fight; the strong man drops 24 of 27 who come; won 8 of 9 both.
+The shield works a little (a quarter fewer blows), not yet clearly. Nothing in the game changed this round; no VOTE card (no picture read on
+a phone; the card combat7-the-dog-the-way-out-and-the-good-tile-11-30 stands). The record's '12/1' section has it all.
+THE NEXT COMBAT CHAT, IN THIS ORDER:
+(0) THE SHIELD, Battle Brothers first: their AI dev blogs (Dev Blog 27 'AI in Battle Brothers' and its part 2) are on battlebrothersgame.com
+    and vrdb.com, both refused by this session's network: get them into reference/library first (the coordinator's call), then weigh, in
+    their brain's choice of where to strike from (blowsHere, the walk's tile score near 'THE ENEMY WANTS TO LIVE'), the strong man's reach;
+    prove it with both benches (headless: tools/bohemia_combat_seven_shield_the_new_man_bench_11_30_26.js; the page: the real-fight probe)
+    that the new man behind falls clearly less than apart, and with G7/the retreat gates that fights do not stall. Do not touch the enemy
+    count (BESTIARY 6, rule 502).
+(1) to (4): the list in the 11/30 block below (the belt and the shell for the dog, the dog's walk, cover for a shooter's good tile).
+
 COMBAT SEVEN (combat-seven-01gkdyut; the routine 'COMBAT SEVEN: the dog, the way out, the good tile', VAMILY rules 499, 500): 11/30 LATEST -- BUILD 11/30i -
 THE DOG, THE WAY OUT, THE GOOD TILE, BUILT, NOT YET SEEN (d91f4f80d); BUILD 11/30l - THE GOOD TILE SAYS WHY on top. Record: records/BOHEMIA_COMBAT_SEVEN_THE_DOG_THE_WAY_OUT_AND_THE_GOOD_TILE_11_30_26.md.
 VOTE card combat7-the-dog-the-way-out-and-the-good-tile-11-30. Gate THE DOG, THE WAY OUT AND THE GOOD TILE 11/0 (G1-G8 headless, P1-P3 the page; --plant red).

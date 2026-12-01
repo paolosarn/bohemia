@@ -121,6 +121,21 @@ tile and swings at whoever comes beside him, the new man's attackers first; thre
     93, 84, 58. Gate G11.
 The 20/80 experience split: left as it is (the routine's word).
 
+### 12/1: THE SAME, MEASURED IN A REAL FIGHT (the routine 'Paolo said go: next round')
+tools/bohemia_combat_seven_shield_in_a_real_fight_11_30_26.js: the fight's own page, upright, at 4x, the suburb's own laid board (the
+city's blocks, not the headless template), his strong man (level 6, longsword, scale armour, mail-backed helmet) and a new man in the
+company's own kit (DESI, the militia crossbow) against three thugs; his two played the way he plays them (the strong man holds and swings,
+SWING when it catches two, the new man's attackers first; the new man holds and strikes back), theirs on the page's own brain. 9 fights each:
+  behind the strong man: the new man down 3 of 9, 47 blows on him (5.2 a fight); the strong man dropped 24 of 27 thugs; won 8 of 9
+  three tiles apart:      the new man down 4 of 9, 64 blows on him (7.1 a fight); the strong man dropped 21 of 27; won 8 of 9
+So on the real board the shield works, a little: about a quarter fewer blows on the new man, and the strong man kills nearly everyone who
+comes for him (Paolo's 'my strong ass guy will kill'). It is not yet the clear protection he describes. No picture went to the VOTE tab: the
+stills the probe took (SHOTS=<dir>) were several rounds after the moment and did not read on a phone; nothing in the game changed this round.
+BATTLE BROTHERS' OWN ANSWER (rule 499(h)) COULD NOT BE READ FROM HERE: the library has no page on how its enemies weigh a tile in a strong
+man's reach; its AI dev blogs (Dev Blog 27, 'AI in Battle Brothers', a utility-based AI) live on battlebrothersgame.com and vrdb.com, and
+this session's network refuses both hosts (ENOTFOUND). Bring those two pages into the library (or the hosts into the environment) before
+anyone changes their brain's choice of where to strike from; the enemy count is BESTIARY 6's (rule 502), untouched here.
+
 ## PROOF
 THE DOG, THE WAY OUT AND THE GOOD TILE 11/0 (G1 to G8 headless, P1 to P3 on the page); planted 5/3 as meant. THE DECOY 6/0; A BEAST
 BITES LIKE A BEAST 8/0; THE GUNS GROW UP 35/0; RETREAT IS A RUN FOR THE EDGE 5/0; AN EARLY RETREAT GETS OUT 5/0; A RETREAT GETS HIM
