@@ -1,0 +1,9 @@
+{
+ "_about": "PROVISIONAL, replaced when the sourced numbers land",
+ "recruitDays": 2, "shopDays": 3,
+ "roundDays": 8, "roundRealLabel": "7 min",
+ "nextTownLabel": "1 to 2 d",
+ "slowerClockFactor": 8,
+ "refillsPerRound": 3,
+ "castleSummary": "placeholder"
+}

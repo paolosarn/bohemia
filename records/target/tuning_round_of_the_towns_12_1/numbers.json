@@ -1,0 +1,244 @@
+{
+ "at": "2026-12-01T23:47:06.207Z",
+ "from": "tools/bohemia_tuning_the_round_of_the_towns_card_12_1_26.js on probe.json 2026-12-01T23:41:11.374Z",
+ "ours": {
+  "valleyTowns": 13,
+  "desertTowns": 21,
+  "nextTownH": {
+   "median": 1.2,
+   "min": 1,
+   "max": 4.1
+  },
+  "typicalTripH": 3.9,
+  "farthestH": 9.7,
+  "valleyRound": {
+   "mins": 1725,
+   "days": 1.1979166666666667,
+   "blocks": 319,
+   "order": [
+    "Anarchists",
+    "Caravans",
+    "Cartel",
+    "Remnants",
+    "Reds",
+    "Colorful",
+    "Homeless",
+    "Volunteers",
+    "Mob",
+    "Network",
+    "Church",
+    "Trades",
+    "Blues"
+   ],
+   "legsH": [
+    1.6,
+    2.6,
+    1.2,
+    2.2,
+    1.7,
+    5,
+    4.1,
+    1,
+    1.3,
+    2.1,
+    1.4,
+    3,
+    1.7
+   ],
+   "hours": 28.8,
+   "realSec2x": 80,
+   "realSec4x": 40
+  },
+  "desertRing": {
+   "mins": 7730,
+   "days": 5.368055555555555,
+   "blocks": 1210,
+   "order": [
+    "Mob",
+    "MOAPA",
+    "INDIAN SPRINGS",
+    "PAHRUMP",
+    "PRIMM",
+    "SEARCHLIGHT",
+    "BOULDER CITY"
+   ],
+   "legsH": [
+    16.7,
+    26.7,
+    21.6,
+    21.2,
+    19.7,
+    14.6,
+    8.3
+   ],
+   "realSec2x": 303,
+   "realSec4x": 151
+  },
+  "desertNextTownH": {
+   "median": 4.1
+  },
+  "dayRealSec2x": {
+   "road": 67,
+   "open": 33
+  },
+  "clockStandingStill": 0,
+  "foodPerManPerDay": 2,
+  "forts": [
+   "Caravans",
+   "Cartel",
+   "Mob",
+   "Network",
+   "Remnants"
+  ],
+  "fortGaps": [
+   {
+    "a": "Caravans",
+    "b": "Cartel",
+    "h": 2.6
+   },
+   {
+    "a": "Caravans",
+    "b": "Mob",
+    "h": 4.8
+   },
+   {
+    "a": "Caravans",
+    "b": "Network",
+    "h": 6.1
+   },
+   {
+    "a": "Caravans",
+    "b": "Remnants",
+    "h": 3.5
+   },
+   {
+    "a": "Cartel",
+    "b": "Mob",
+    "h": 3.6
+   },
+   {
+    "a": "Cartel",
+    "b": "Network",
+    "h": 4.8
+   },
+   {
+    "a": "Cartel",
+    "b": "Remnants",
+    "h": 1.2
+   },
+   {
+    "a": "Mob",
+    "b": "Network",
+    "h": 1.3
+   },
+   {
+    "a": "Mob",
+    "b": "Remnants",
+    "h": 3.9
+   },
+   {
+    "a": "Network",
+    "b": "Remnants",
+    "h": 4.8
+   }
+  ],
+  "bigHouses": [
+   "Remnants",
+   "Mob",
+   "Cartel"
+  ],
+  "bigGaps": {
+   "Remnants-Mob": 3.9,
+   "Remnants-Cartel": 1.2,
+   "Mob-Cartel": 3.6
+  },
+  "lands": {
+   "Remnants": [
+    {
+     "name": "Colorful",
+     "h": 2.4
+    }
+   ],
+   "Mob": [
+    {
+     "name": "Church",
+     "h": 2.1
+    },
+    {
+     "name": "Homeless",
+     "h": 5.1
+    },
+    {
+     "name": "Network",
+     "h": 1.3
+    },
+    {
+     "name": "Reds",
+     "h": 2
+    },
+    {
+     "name": "Trades",
+     "h": 1
+    },
+    {
+     "name": "Volunteers",
+     "h": 1
+    }
+   ],
+   "Cartel": [
+    {
+     "name": "Anarchists",
+     "h": 4.2
+    },
+    {
+     "name": "Blues",
+     "h": 3.2
+    },
+    {
+     "name": "Caravans",
+     "h": 2.6
+    }
+   ]
+  }
+ },
+ "bb": {
+  "_about": "PROVISIONAL, replaced when the sourced numbers land",
+  "recruitDays": 2,
+  "shopDays": 3,
+  "roundDays": 8,
+  "roundRealLabel": "7 min",
+  "nextTownLabel": "1 to 2 d",
+  "slowerClockFactor": 8,
+  "refillsPerRound": 3,
+  "castleSummary": "placeholder"
+ },
+ "options": {
+  "A": {
+   "what": "a bigger map: the round goes out to the desert towns",
+   "roundDays": 5.4,
+   "realMin2x": 5,
+   "nextTownH": 19.7,
+   "refillsPerRound": 2.7
+  },
+  "B": {
+   "what": "a slower clock, the same map (x8 the hours a block)",
+   "roundDays": 9.6,
+   "realMin2x": 1.3,
+   "nextTownH": 9.3,
+   "refillsPerRound": 4.8,
+   "dayRealSec2x": 8
+  },
+  "C": {
+   "what": "the same map, the towns refill on our road",
+   "roundDays": 1.2,
+   "realMin2x": 1.3,
+   "nextTownH": 1.2,
+   "refillHours": 9.6,
+   "refillsPerRound": 3
+  },
+  "now": {
+   "roundDays": 1.2,
+   "refillsPerRound": 0.6
+  }
+ }
+}

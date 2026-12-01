@@ -1,0 +1,5559 @@
+{
+ "at": "2026-12-01T23:41:11.374Z",
+ "tool": "tools/bohemia_tuning_the_round_of_the_towns_12_1_26.js",
+ "stillClock": {
+  "before": {
+   "V": 1,
+   "day": 1,
+   "min": 360,
+   "WAKE_MIN": 360,
+   "NIGHT_MIN": 1320
+  },
+  "after": {
+   "V": 1,
+   "day": 1,
+   "min": 360,
+   "WAKE_MIN": 360,
+   "NIGHT_MIN": 1320
+  },
+  "hudBefore": null,
+  "hudAfter": null,
+  "speed": 2
+ },
+ "routes": {
+  "valley": [
+   {
+    "name": "Anarchists",
+    "x": 12,
+    "y": 35,
+    "where": "valley"
+   },
+   {
+    "name": "Blues",
+    "x": 24,
+    "y": 37,
+    "where": "valley"
+   },
+   {
+    "name": "Caravans",
+    "x": 22,
+    "y": 26,
+    "where": "valley"
+   },
+   {
+    "name": "Cartel",
+    "x": 43,
+    "y": 19,
+    "where": "valley"
+   },
+   {
+    "name": "Church",
+    "x": 37,
+    "y": 67,
+    "where": "valley"
+   },
+   {
+    "name": "Colorful",
+    "x": 69,
+    "y": 37,
+    "where": "valley"
+   },
+   {
+    "name": "Homeless",
+    "x": 78,
+    "y": 83,
+    "where": "valley"
+   },
+   {
+    "name": "Mob",
+    "x": 50,
+    "y": 55,
+    "where": "valley"
+   },
+   {
+    "name": "Network",
+    "x": 55,
+    "y": 65,
+    "where": "valley"
+   },
+   {
+    "name": "Reds",
+    "x": 50,
+    "y": 37,
+    "where": "valley"
+   },
+   {
+    "name": "Remnants",
+    "x": 55,
+    "y": 23,
+    "where": "valley"
+   },
+   {
+    "name": "Trades",
+    "x": 40,
+    "y": 53,
+    "where": "valley"
+   },
+   {
+    "name": "Volunteers",
+    "x": 61,
+    "y": 53,
+    "where": "valley"
+   }
+  ],
+  "region": [
+   {
+    "name": "BOULDER CITY",
+    "x": 125,
+    "y": 91,
+    "tier": "fortress",
+    "role": "base",
+    "km": 34.9,
+    "road": true,
+    "where": "region"
+   },
+   {
+    "name": "HOOVER DAM",
+    "x": 148,
+    "y": 81,
+    "tier": "fortress",
+    "role": "fight",
+    "km": 41,
+    "road": true,
+    "where": "region"
+   },
+   {
+    "name": "RAILROAD PASS",
+    "x": 105,
+    "y": 95,
+    "tier": "camp",
+    "role": "base",
+    "km": 28.9,
+    "road": true,
+    "where": "region"
+   },
+   {
+    "name": "LAKE BOHEMIA",
+    "x": 103,
+    "y": 57,
+    "tier": "camp",
+    "role": "base",
+    "km": 21.8,
+    "road": true,
+    "where": "region"
+   },
+   {
+    "name": "BOULDER BEACH",
+    "x": 132,
+    "y": 72,
+    "tier": "camp",
+    "role": "base",
+    "km": 34.5,
+    "road": true,
+    "where": "region"
+   },
+   {
+    "name": "BOHEMIA BAY",
+    "x": 118,
+    "y": 50,
+    "tier": "camp",
+    "role": "fight",
+    "km": 27.8,
+    "road": true,
+    "where": "region"
+   },
+   {
+    "name": "THE INTAKE",
+    "x": 125,
+    "y": 62,
+    "tier": "fortress",
+    "role": "fight",
+    "km": 30.2,
+    "road": true,
+    "where": "region"
+   },
+   {
+    "name": "ELDORADO SOLAR",
+    "x": 91,
+    "y": 144,
+    "tier": "fortress",
+    "role": "fight",
+    "km": 40.9,
+    "road": true,
+    "where": "region"
+   },
+   {
+    "name": "NELSON",
+    "x": 126,
+    "y": 170,
+    "tier": "camp",
+    "role": "base",
+    "km": 56.2,
+    "road": true,
+    "where": "region"
+   },
+   {
+    "name": "APEX",
+    "x": 103,
+    "y": -21,
+    "tier": "camp",
+    "role": "base",
+    "km": 33.8,
+    "road": true,
+    "where": "region"
+   },
+   {
+    "name": "APEX LANDFILL",
+    "x": 96,
+    "y": -27,
+    "tier": "camp",
+    "role": "fight",
+    "km": 34,
+    "road": false,
+    "where": "region"
+   },
+   {
+    "name": "SLOAN",
+    "x": 38,
+    "y": 103,
+    "tier": "camp",
+    "role": "base",
+    "km": 21.9,
+    "road": true,
+    "where": "region"
+   },
+   {
+    "name": "JEAN",
+    "x": 10,
+    "y": 150,
+    "tier": "camp",
+    "role": "base",
+    "km": 41.9,
+    "road": true,
+    "where": "region"
+   },
+   {
+    "name": "GOODSPRINGS",
+    "x": -14,
+    "y": 135,
+    "tier": "camp",
+    "role": "base",
+    "km": 41.1,
+    "road": true,
+    "where": "region"
+   },
+   {
+    "name": "SANDY VALLEY",
+    "x": -58,
+    "y": 138,
+    "tier": "camp",
+    "role": "base",
+    "km": 53.4,
+    "road": true,
+    "where": "region"
+   },
+   {
+    "name": "BLUE DIAMOND",
+    "x": -7,
+    "y": 72,
+    "tier": "camp",
+    "role": "base",
+    "km": 22.7,
+    "road": true,
+    "where": "region"
+   },
+   {
+    "name": "RED ROCK",
+    "x": -14,
+    "y": 48,
+    "tier": "camp",
+    "role": "fight",
+    "km": 23.3,
+    "road": true,
+    "where": "region"
+   },
+   {
+    "name": "MT CHARLESTON LODGE",
+    "x": -63,
+    "y": 11,
+    "tier": "camp",
+    "role": "base",
+    "km": 44.4,
+    "road": true,
+    "where": "region"
+   },
+   {
+    "name": "CORN CREEK",
+    "x": 3,
+    "y": -41,
+    "tier": "camp",
+    "role": "base",
+    "km": 37.9,
+    "road": true,
+    "where": "region"
+   },
+   {
+    "name": "TULE SPRINGS",
+    "x": 24,
+    "y": -6,
+    "tier": "camp",
+    "role": "fight",
+    "km": 22.4,
+    "road": false,
+    "where": "region"
+   },
+   {
+    "name": "GYPSUM CAVE",
+    "x": 105,
+    "y": 28,
+    "tier": "camp",
+    "role": "fight",
+    "km": 23.5,
+    "road": false,
+    "where": "region"
+   },
+   {
+    "name": "INDIAN SPRINGS",
+    "x": -70,
+    "y": -79,
+    "tier": "town",
+    "role": "base",
+    "km": 65.9,
+    "road": true,
+    "where": "region"
+   },
+   {
+    "name": "CREECH",
+    "x": -72,
+    "y": -85,
+    "tier": "fortress",
+    "role": "fight",
+    "km": 68.1,
+    "road": true,
+    "where": "region"
+   },
+   {
+    "name": "MERCURY",
+    "x": -144,
+    "y": -105,
+    "tier": "fortress",
+    "role": "fight",
+    "km": 93.8,
+    "road": true,
+    "where": "region"
+   },
+   {
+    "name": "PAHRUMP",
+    "x": -142,
+    "y": 25,
+    "tier": "fortress",
+    "role": "base",
+    "km": 73.1,
+    "road": true,
+    "where": "region"
+   },
+   {
+    "name": "PRIMM",
+    "x": -4,
+    "y": 199,
+    "tier": "town",
+    "role": "base",
+    "km": 61.5,
+    "road": true,
+    "where": "region"
+   },
+   {
+    "name": "IVANPAH SOLAR",
+    "x": -6,
+    "y": 204,
+    "tier": "fortress",
+    "role": "fight",
+    "km": 63.9,
+    "road": true,
+    "where": "region"
+   },
+   {
+    "name": "MOAPA",
+    "x": 180,
+    "y": -111,
+    "tier": "camp",
+    "role": "base",
+    "km": 79.2,
+    "road": true,
+    "where": "region"
+   },
+   {
+    "name": "SEARCHLIGHT",
+    "x": 105,
+    "y": 239,
+    "tier": "camp",
+    "role": "base",
+    "km": 77.1,
+    "road": true,
+    "where": "region"
+   },
+   {
+    "name": "VALLEY OF FIRE",
+    "x": 199,
+    "y": -38,
+    "tier": "camp",
+    "role": "fight",
+    "km": 66.8,
+    "road": true,
+    "where": "region"
+   },
+   {
+    "name": "ECHO BAY",
+    "x": 220,
+    "y": -4,
+    "tier": "camp",
+    "role": "base",
+    "km": 69.1,
+    "road": true,
+    "where": "region"
+   },
+   {
+    "name": "GLENDALE",
+    "x": 192,
+    "y": -122,
+    "tier": "camp",
+    "role": "base",
+    "km": 85.5,
+    "road": true,
+    "where": "region"
+   },
+   {
+    "name": "OVERTON",
+    "x": 217,
+    "y": -70,
+    "tier": "camp",
+    "role": "base",
+    "km": 79.4,
+    "road": true,
+    "where": "region"
+   },
+   {
+    "name": "GASS PEAK",
+    "x": 45,
+    "y": -30,
+    "tier": "camp",
+    "role": "fight",
+    "km": 29.4,
+    "road": true,
+    "where": "region"
+   },
+   {
+    "name": "TULE SPRINGS LAB",
+    "x": 32,
+    "y": -2,
+    "tier": "fortress",
+    "role": "fight",
+    "km": 19.7,
+    "road": false,
+    "where": "region"
+   },
+   {
+    "name": "LENZIE STATION",
+    "x": 105,
+    "y": -25,
+    "tier": "fortress",
+    "role": "fight",
+    "km": 35.5,
+    "road": false,
+    "where": "region"
+   },
+   {
+    "name": "SPRING MOUNTAIN RANCH",
+    "x": -18,
+    "y": 65,
+    "tier": "camp",
+    "role": "fight",
+    "km": 26.2,
+    "road": true,
+    "where": "region"
+   },
+   {
+    "name": "CALLVILLE BAY",
+    "x": 151,
+    "y": 45,
+    "tier": "camp",
+    "role": "fight",
+    "km": 39.8,
+    "road": false,
+    "where": "region"
+   }
+  ],
+  "vv": [
+   [
+    0,
+    1,
+    {
+     "blocks": 19,
+     "mins": 102,
+     "roadBlocks": 19
+    }
+   ],
+   [
+    0,
+    2,
+    {
+     "blocks": 18,
+     "mins": 97,
+     "roadBlocks": 18
+    }
+   ],
+   [
+    0,
+    3,
+    {
+     "blocks": 46,
+     "mins": 253,
+     "roadBlocks": 45
+    }
+   ],
+   [
+    0,
+    4,
+    {
+     "blocks": 53,
+     "mins": 285,
+     "roadBlocks": 53
+    }
+   ],
+   [
+    0,
+    5,
+    {
+     "blocks": 63,
+     "mins": 344,
+     "roadBlocks": 62
+    }
+   ],
+   [
+    0,
+    6,
+    {
+     "blocks": 106,
+     "mins": 575,
+     "roadBlocks": 105
+    }
+   ],
+   [
+    0,
+    7,
+    {
+     "blocks": 53,
+     "mins": 290,
+     "roadBlocks": 52
+    }
+   ],
+   [
+    0,
+    8,
+    {
+     "blocks": 67,
+     "mins": 366,
+     "roadBlocks": 66
+    }
+   ],
+   [
+    0,
+    9,
+    {
+     "blocks": 44,
+     "mins": 242,
+     "roadBlocks": 43
+    }
+   ],
+   [
+    0,
+    10,
+    {
+     "blocks": 55,
+     "mins": 301,
+     "roadBlocks": 54
+    }
+   ],
+   [
+    0,
+    11,
+    {
+     "blocks": 44,
+     "mins": 237,
+     "roadBlocks": 44
+    }
+   ],
+   [
+    0,
+    12,
+    {
+     "blocks": 64,
+     "mins": 349,
+     "roadBlocks": 63
+    }
+   ],
+   [
+    1,
+    2,
+    {
+     "blocks": 11,
+     "mins": 59,
+     "roadBlocks": 11
+    }
+   ],
+   [
+    1,
+    3,
+    {
+     "blocks": 35,
+     "mins": 194,
+     "roadBlocks": 34
+    }
+   ],
+   [
+    1,
+    4,
+    {
+     "blocks": 42,
+     "mins": 226,
+     "roadBlocks": 42
+    }
+   ],
+   [
+    1,
+    5,
+    {
+     "blocks": 45,
+     "mins": 247,
+     "roadBlocks": 44
+    }
+   ],
+   [
+    1,
+    6,
+    {
+     "blocks": 96,
+     "mins": 521,
+     "roadBlocks": 95
+    }
+   ],
+   [
+    1,
+    7,
+    {
+     "blocks": 42,
+     "mins": 231,
+     "roadBlocks": 41
+    }
+   ],
+   [
+    1,
+    8,
+    {
+     "blocks": 56,
+     "mins": 306,
+     "roadBlocks": 55
+    }
+   ],
+   [
+    1,
+    9,
+    {
+     "blocks": 26,
+     "mins": 145,
+     "roadBlocks": 25
+    }
+   ],
+   [
+    1,
+    10,
+    {
+     "blocks": 43,
+     "mins": 237,
+     "roadBlocks": 42
+    }
+   ],
+   [
+    1,
+    11,
+    {
+     "blocks": 33,
+     "mins": 177,
+     "roadBlocks": 33
+    }
+   ],
+   [
+    1,
+    12,
+    {
+     "blocks": 52,
+     "mins": 285,
+     "roadBlocks": 51
+    }
+   ],
+   [
+    2,
+    3,
+    {
+     "blocks": 28,
+     "mins": 156,
+     "roadBlocks": 27
+    }
+   ],
+   [
+    2,
+    4,
+    {
+     "blocks": 53,
+     "mins": 285,
+     "roadBlocks": 53
+    }
+   ],
+   [
+    2,
+    5,
+    {
+     "blocks": 55,
+     "mins": 301,
+     "roadBlocks": 54
+    }
+   ],
+   [
+    2,
+    6,
+    {
+     "blocks": 107,
+     "mins": 581,
+     "roadBlocks": 106
+    }
+   ],
+   [
+    2,
+    7,
+    {
+     "blocks": 53,
+     "mins": 290,
+     "roadBlocks": 52
+    }
+   ],
+   [
+    2,
+    8,
+    {
+     "blocks": 67,
+     "mins": 366,
+     "roadBlocks": 66
+    }
+   ],
+   [
+    2,
+    9,
+    {
+     "blocks": 36,
+     "mins": 199,
+     "roadBlocks": 35
+    }
+   ],
+   [
+    2,
+    10,
+    {
+     "blocks": 38,
+     "mins": 210,
+     "roadBlocks": 37
+    }
+   ],
+   [
+    2,
+    11,
+    {
+     "blocks": 44,
+     "mins": 237,
+     "roadBlocks": 44
+    }
+   ],
+   [
+    2,
+    12,
+    {
+     "blocks": 63,
+     "mins": 344,
+     "roadBlocks": 62
+    }
+   ],
+   [
+    3,
+    4,
+    {
+     "blocks": 52,
+     "mins": 280,
+     "roadBlocks": 52
+    }
+   ],
+   [
+    3,
+    5,
+    {
+     "blocks": 40,
+     "mins": 215,
+     "roadBlocks": 40
+    }
+   ],
+   [
+    3,
+    6,
+    {
+     "blocks": 95,
+     "mins": 511,
+     "roadBlocks": 95
+    }
+   ],
+   [
+    3,
+    7,
+    {
+     "blocks": 40,
+     "mins": 215,
+     "roadBlocks": 40
+    }
+   ],
+   [
+    3,
+    8,
+    {
+     "blocks": 54,
+     "mins": 290,
+     "roadBlocks": 54
+    }
+   ],
+   [
+    3,
+    9,
+    {
+     "blocks": 22,
+     "mins": 118,
+     "roadBlocks": 22
+    }
+   ],
+   [
+    3,
+    10,
+    {
+     "blocks": 13,
+     "mins": 70,
+     "roadBlocks": 13
+    }
+   ],
+   [
+    3,
+    11,
+    {
+     "blocks": 43,
+     "mins": 231,
+     "roadBlocks": 43
+    }
+   ],
+   [
+    3,
+    12,
+    {
+     "blocks": 50,
+     "mins": 269,
+     "roadBlocks": 50
+    }
+   ],
+   [
+    4,
+    5,
+    {
+     "blocks": 59,
+     "mins": 323,
+     "roadBlocks": 58
+    }
+   ],
+   [
+    4,
+    6,
+    {
+     "blocks": 54,
+     "mins": 296,
+     "roadBlocks": 53
+    }
+   ],
+   [
+    4,
+    7,
+    {
+     "blocks": 23,
+     "mins": 129,
+     "roadBlocks": 22
+    }
+   ],
+   [
+    4,
+    8,
+    {
+     "blocks": 22,
+     "mins": 124,
+     "roadBlocks": 21
+    }
+   ],
+   [
+    4,
+    9,
+    {
+     "blocks": 41,
+     "mins": 226,
+     "roadBlocks": 40
+    }
+   ],
+   [
+    4,
+    10,
+    {
+     "blocks": 60,
+     "mins": 328,
+     "roadBlocks": 59
+    }
+   ],
+   [
+    4,
+    11,
+    {
+     "blocks": 15,
+     "mins": 81,
+     "roadBlocks": 15
+    }
+   ],
+   [
+    4,
+    12,
+    {
+     "blocks": 34,
+     "mins": 188,
+     "roadBlocks": 33
+    }
+   ],
+   [
+    5,
+    6,
+    {
+     "blocks": 56,
+     "mins": 301,
+     "roadBlocks": 56
+    }
+   ],
+   [
+    5,
+    7,
+    {
+     "blocks": 36,
+     "mins": 194,
+     "roadBlocks": 36
+    }
+   ],
+   [
+    5,
+    8,
+    {
+     "blocks": 42,
+     "mins": 226,
+     "roadBlocks": 42
+    }
+   ],
+   [
+    5,
+    9,
+    {
+     "blocks": 19,
+     "mins": 102,
+     "roadBlocks": 19
+    }
+   ],
+   [
+    5,
+    10,
+    {
+     "blocks": 27,
+     "mins": 145,
+     "roadBlocks": 27
+    }
+   ],
+   [
+    5,
+    11,
+    {
+     "blocks": 44,
+     "mins": 242,
+     "roadBlocks": 43
+    }
+   ],
+   [
+    5,
+    12,
+    {
+     "blocks": 26,
+     "mins": 140,
+     "roadBlocks": 26
+    }
+   ],
+   [
+    6,
+    7,
+    {
+     "blocks": 57,
+     "mins": 306,
+     "roadBlocks": 57
+    }
+   ],
+   [
+    6,
+    8,
+    {
+     "blocks": 52,
+     "mins": 280,
+     "roadBlocks": 52
+    }
+   ],
+   [
+    6,
+    9,
+    {
+     "blocks": 73,
+     "mins": 392,
+     "roadBlocks": 73
+    }
+   ],
+   [
+    6,
+    10,
+    {
+     "blocks": 83,
+     "mins": 446,
+     "roadBlocks": 83
+    }
+   ],
+   [
+    6,
+    11,
+    {
+     "blocks": 63,
+     "mins": 344,
+     "roadBlocks": 62
+    }
+   ],
+   [
+    6,
+    12,
+    {
+     "blocks": 46,
+     "mins": 247,
+     "roadBlocks": 46
+    }
+   ],
+   [
+    7,
+    8,
+    {
+     "blocks": 14,
+     "mins": 75,
+     "roadBlocks": 14
+    }
+   ],
+   [
+    7,
+    9,
+    {
+     "blocks": 22,
+     "mins": 118,
+     "roadBlocks": 22
+    }
+   ],
+   [
+    7,
+    10,
+    {
+     "blocks": 43,
+     "mins": 231,
+     "roadBlocks": 43
+    }
+   ],
+   [
+    7,
+    11,
+    {
+     "blocks": 10,
+     "mins": 59,
+     "roadBlocks": 9
+    }
+   ],
+   [
+    7,
+    12,
+    {
+     "blocks": 11,
+     "mins": 59,
+     "roadBlocks": 11
+    }
+   ],
+   [
+    8,
+    9,
+    {
+     "blocks": 32,
+     "mins": 172,
+     "roadBlocks": 32
+    }
+   ],
+   [
+    8,
+    10,
+    {
+     "blocks": 52,
+     "mins": 285,
+     "roadBlocks": 51
+    }
+   ],
+   [
+    8,
+    11,
+    {
+     "blocks": 23,
+     "mins": 129,
+     "roadBlocks": 22
+    }
+   ],
+   [
+    8,
+    12,
+    {
+     "blocks": 16,
+     "mins": 86,
+     "roadBlocks": 16
+    }
+   ],
+   [
+    9,
+    10,
+    {
+     "blocks": 25,
+     "mins": 134,
+     "roadBlocks": 25
+    }
+   ],
+   [
+    9,
+    11,
+    {
+     "blocks": 26,
+     "mins": 145,
+     "roadBlocks": 25
+    }
+   ],
+   [
+    9,
+    12,
+    {
+     "blocks": 28,
+     "mins": 151,
+     "roadBlocks": 28
+    }
+   ],
+   [
+    10,
+    11,
+    {
+     "blocks": 45,
+     "mins": 247,
+     "roadBlocks": 44
+    }
+   ],
+   [
+    10,
+    12,
+    {
+     "blocks": 38,
+     "mins": 210,
+     "roadBlocks": 37
+    }
+   ],
+   [
+    11,
+    12,
+    {
+     "blocks": 21,
+     "mins": 118,
+     "roadBlocks": 20
+    }
+   ]
+  ],
+  "vr": [
+   [
+    0,
+    0,
+    {
+     "blocks": 138,
+     "mins": 758,
+     "roadBlocks": 135
+    }
+   ],
+   [
+    0,
+    2,
+    {
+     "blocks": 120,
+     "mins": 656,
+     "roadBlocks": 118
+    }
+   ],
+   [
+    0,
+    3,
+    {
+     "blocks": 104,
+     "mins": 570,
+     "roadBlocks": 102
+    }
+   ],
+   [
+    0,
+    4,
+    {
+     "blocks": 133,
+     "mins": 726,
+     "roadBlocks": 131
+    }
+   ],
+   [
+    0,
+    8,
+    {
+     "blocks": 202,
+     "mins": 1102,
+     "roadBlocks": 199
+    }
+   ],
+   [
+    0,
+    9,
+    {
+     "blocks": 107,
+     "mins": 613,
+     "roadBlocks": 100
+    }
+   ],
+   [
+    0,
+    11,
+    {
+     "blocks": 75,
+     "mins": 435,
+     "roadBlocks": 69
+    }
+   ],
+   [
+    0,
+    12,
+    {
+     "blocks": 121,
+     "mins": 688,
+     "roadBlocks": 114
+    }
+   ],
+   [
+    0,
+    13,
+    {
+     "blocks": 125,
+     "mins": 672,
+     "roadBlocks": 125
+    }
+   ],
+   [
+    0,
+    14,
+    {
+     "blocks": 168,
+     "mins": 903,
+     "roadBlocks": 168
+    }
+   ],
+   [
+    0,
+    15,
+    {
+     "blocks": 47,
+     "mins": 263,
+     "roadBlocks": 45
+    }
+   ],
+   [
+    0,
+    17,
+    {
+     "blocks": 93,
+     "mins": 548,
+     "roadBlocks": 84
+    }
+   ],
+   [
+    0,
+    18,
+    {
+     "blocks": 92,
+     "mins": 500,
+     "roadBlocks": 91
+    }
+   ],
+   [
+    0,
+    21,
+    {
+     "blocks": 122,
+     "mins": 656,
+     "roadBlocks": 122
+    }
+   ],
+   [
+    0,
+    24,
+    {
+     "blocks": 184,
+     "mins": 989,
+     "roadBlocks": 184
+    }
+   ],
+   [
+    0,
+    25,
+    {
+     "blocks": 170,
+     "mins": 952,
+     "roadBlocks": 163
+    }
+   ],
+   [
+    0,
+    27,
+    {
+     "blocks": 202,
+     "mins": 1102,
+     "roadBlocks": 199
+    }
+   ],
+   [
+    0,
+    28,
+    {
+     "blocks": 249,
+     "mins": 1414,
+     "roadBlocks": 235
+    }
+   ],
+   [
+    0,
+    30,
+    {
+     "blocks": 225,
+     "mins": 1226,
+     "roadBlocks": 222
+    }
+   ],
+   [
+    0,
+    31,
+    {
+     "blocks": 213,
+     "mins": 1161,
+     "roadBlocks": 210
+    }
+   ],
+   [
+    0,
+    32,
+    {
+     "blocks": 233,
+     "mins": 1484,
+     "roadBlocks": 190
+    }
+   ],
+   [
+    1,
+    0,
+    {
+     "blocks": 126,
+     "mins": 694,
+     "roadBlocks": 123
+    }
+   ],
+   [
+    1,
+    2,
+    {
+     "blocks": 108,
+     "mins": 591,
+     "roadBlocks": 106
+    }
+   ],
+   [
+    1,
+    3,
+    {
+     "blocks": 92,
+     "mins": 505,
+     "roadBlocks": 90
+    }
+   ],
+   [
+    1,
+    4,
+    {
+     "blocks": 121,
+     "mins": 661,
+     "roadBlocks": 119
+    }
+   ],
+   [
+    1,
+    8,
+    {
+     "blocks": 190,
+     "mins": 1038,
+     "roadBlocks": 187
+    }
+   ],
+   [
+    1,
+    9,
+    {
+     "blocks": 96,
+     "mins": 554,
+     "roadBlocks": 89
+    }
+   ],
+   [
+    1,
+    11,
+    {
+     "blocks": 69,
+     "mins": 403,
+     "roadBlocks": 63
+    }
+   ],
+   [
+    1,
+    12,
+    {
+     "blocks": 116,
+     "mins": 656,
+     "roadBlocks": 110
+    }
+   ],
+   [
+    1,
+    13,
+    {
+     "blocks": 131,
+     "mins": 704,
+     "roadBlocks": 131
+    }
+   ],
+   [
+    1,
+    14,
+    {
+     "blocks": 174,
+     "mins": 935,
+     "roadBlocks": 174
+    }
+   ],
+   [
+    1,
+    15,
+    {
+     "blocks": 53,
+     "mins": 296,
+     "roadBlocks": 51
+    }
+   ],
+   [
+    1,
+    17,
+    {
+     "blocks": 100,
+     "mins": 575,
+     "roadBlocks": 93
+    }
+   ],
+   [
+    1,
+    18,
+    {
+     "blocks": 98,
+     "mins": 527,
+     "roadBlocks": 98
+    }
+   ],
+   [
+    1,
+    21,
+    {
+     "blocks": 127,
+     "mins": 683,
+     "roadBlocks": 127
+    }
+   ],
+   [
+    1,
+    24,
+    {
+     "blocks": 190,
+     "mins": 1021,
+     "roadBlocks": 190
+    }
+   ],
+   [
+    1,
+    25,
+    {
+     "blocks": 165,
+     "mins": 919,
+     "roadBlocks": 159
+    }
+   ],
+   [
+    1,
+    27,
+    {
+     "blocks": 191,
+     "mins": 1043,
+     "roadBlocks": 188
+    }
+   ],
+   [
+    1,
+    28,
+    {
+     "blocks": 240,
+     "mins": 1360,
+     "roadBlocks": 227
+    }
+   ],
+   [
+    1,
+    30,
+    {
+     "blocks": 214,
+     "mins": 1167,
+     "roadBlocks": 211
+    }
+   ],
+   [
+    1,
+    31,
+    {
+     "blocks": 202,
+     "mins": 1102,
+     "roadBlocks": 199
+    }
+   ],
+   [
+    1,
+    32,
+    {
+     "blocks": 221,
+     "mins": 1425,
+     "roadBlocks": 177
+    }
+   ],
+   [
+    2,
+    0,
+    {
+     "blocks": 133,
+     "mins": 731,
+     "roadBlocks": 130
+    }
+   ],
+   [
+    2,
+    2,
+    {
+     "blocks": 115,
+     "mins": 629,
+     "roadBlocks": 113
+    }
+   ],
+   [
+    2,
+    3,
+    {
+     "blocks": 97,
+     "mins": 548,
+     "roadBlocks": 92
+    }
+   ],
+   [
+    2,
+    4,
+    {
+     "blocks": 126,
+     "mins": 704,
+     "roadBlocks": 121
+    }
+   ],
+   [
+    2,
+    8,
+    {
+     "blocks": 198,
+     "mins": 1075,
+     "roadBlocks": 196
+    }
+   ],
+   [
+    2,
+    9,
+    {
+     "blocks": 93,
+     "mins": 532,
+     "roadBlocks": 87
+    }
+   ],
+   [
+    2,
+    11,
+    {
+     "blocks": 80,
+     "mins": 457,
+     "roadBlocks": 75
+    }
+   ],
+   [
+    2,
+    12,
+    {
+     "blocks": 126,
+     "mins": 710,
+     "roadBlocks": 120
+    }
+   ],
+   [
+    2,
+    13,
+    {
+     "blocks": 139,
+     "mins": 747,
+     "roadBlocks": 139
+    }
+   ],
+   [
+    2,
+    14,
+    {
+     "blocks": 182,
+     "mins": 978,
+     "roadBlocks": 182
+    }
+   ],
+   [
+    2,
+    15,
+    {
+     "blocks": 61,
+     "mins": 339,
+     "roadBlocks": 59
+    }
+   ],
+   [
+    2,
+    17,
+    {
+     "blocks": 91,
+     "mins": 532,
+     "roadBlocks": 83
+    }
+   ],
+   [
+    2,
+    18,
+    {
+     "blocks": 89,
+     "mins": 484,
+     "roadBlocks": 88
+    }
+   ],
+   [
+    2,
+    21,
+    {
+     "blocks": 119,
+     "mins": 640,
+     "roadBlocks": 119
+    }
+   ],
+   [
+    2,
+    24,
+    {
+     "blocks": 197,
+     "mins": 1064,
+     "roadBlocks": 196
+    }
+   ],
+   [
+    2,
+    25,
+    {
+     "blocks": 175,
+     "mins": 973,
+     "roadBlocks": 169
+    }
+   ],
+   [
+    2,
+    27,
+    {
+     "blocks": 189,
+     "mins": 1032,
+     "roadBlocks": 186
+    }
+   ],
+   [
+    2,
+    28,
+    {
+     "blocks": 259,
+     "mins": 1403,
+     "roadBlocks": 257
+    }
+   ],
+   [
+    2,
+    30,
+    {
+     "blocks": 212,
+     "mins": 1156,
+     "roadBlocks": 209
+    }
+   ],
+   [
+    2,
+    31,
+    {
+     "blocks": 199,
+     "mins": 1091,
+     "roadBlocks": 195
+    }
+   ],
+   [
+    2,
+    32,
+    {
+     "blocks": 220,
+     "mins": 1414,
+     "roadBlocks": 177
+    }
+   ],
+   [
+    3,
+    0,
+    {
+     "blocks": 123,
+     "mins": 672,
+     "roadBlocks": 121
+    }
+   ],
+   [
+    3,
+    2,
+    {
+     "blocks": 105,
+     "mins": 570,
+     "roadBlocks": 104
+    }
+   ],
+   [
+    3,
+    3,
+    {
+     "blocks": 86,
+     "mins": 462,
+     "roadBlocks": 86
+    }
+   ],
+   [
+    3,
+    4,
+    {
+     "blocks": 115,
+     "mins": 618,
+     "roadBlocks": 115
+    }
+   ],
+   [
+    3,
+    8,
+    {
+     "blocks": 186,
+     "mins": 1016,
+     "roadBlocks": 183
+    }
+   ],
+   [
+    3,
+    9,
+    {
+     "blocks": 70,
+     "mins": 398,
+     "roadBlocks": 66
+    }
+   ],
+   [
+    3,
+    11,
+    {
+     "blocks": 86,
+     "mins": 715,
+     "roadBlocks": 39
+    }
+   ],
+   [
+    3,
+    12,
+    {
+     "blocks": 134,
+     "mins": 968,
+     "roadBlocks": 88
+    }
+   ],
+   [
+    3,
+    13,
+    {
+     "blocks": 156,
+     "mins": 1086,
+     "roadBlocks": 110
+    }
+   ],
+   [
+    3,
+    14,
+    {
+     "blocks": 201,
+     "mins": 1081,
+     "roadBlocks": 201
+    }
+   ],
+   [
+    3,
+    15,
+    {
+     "blocks": 80,
+     "mins": 441,
+     "roadBlocks": 78
+    }
+   ],
+   [
+    3,
+    17,
+    {
+     "blocks": 105,
+     "mins": 613,
+     "roadBlocks": 96
+    }
+   ],
+   [
+    3,
+    18,
+    {
+     "blocks": 59,
+     "mins": 564,
+     "roadBlocks": 13
+    }
+   ],
+   [
+    3,
+    21,
+    {
+     "blocks": 134,
+     "mins": 720,
+     "roadBlocks": 134
+    }
+   ],
+   [
+    3,
+    24,
+    {
+     "blocks": 217,
+     "mins": 1167,
+     "roadBlocks": 217
+    }
+   ],
+   [
+    3,
+    25,
+    {
+     "blocks": 183,
+     "mins": 1231,
+     "roadBlocks": 137
+    }
+   ],
+   [
+    3,
+    27,
+    {
+     "blocks": 165,
+     "mins": 887,
+     "roadBlocks": 165
+    }
+   ],
+   [
+    3,
+    28,
+    {
+     "blocks": 248,
+     "mins": 1344,
+     "roadBlocks": 246
+    }
+   ],
+   [
+    3,
+    30,
+    {
+     "blocks": 189,
+     "mins": 1016,
+     "roadBlocks": 189
+    }
+   ],
+   [
+    3,
+    31,
+    {
+     "blocks": 175,
+     "mins": 946,
+     "roadBlocks": 174
+    }
+   ],
+   [
+    3,
+    32,
+    {
+     "blocks": 194,
+     "mins": 1269,
+     "roadBlocks": 152
+    }
+   ],
+   [
+    4,
+    0,
+    {
+     "blocks": 97,
+     "mins": 538,
+     "roadBlocks": 94
+    }
+   ],
+   [
+    4,
+    2,
+    {
+     "blocks": 79,
+     "mins": 435,
+     "roadBlocks": 77
+    }
+   ],
+   [
+    4,
+    3,
+    {
+     "blocks": 72,
+     "mins": 392,
+     "roadBlocks": 71
+    }
+   ],
+   [
+    4,
+    4,
+    {
+     "blocks": 101,
+     "mins": 548,
+     "roadBlocks": 100
+    }
+   ],
+   [
+    4,
+    8,
+    {
+     "blocks": 161,
+     "mins": 876,
+     "roadBlocks": 159
+    }
+   ],
+   [
+    4,
+    9,
+    {
+     "blocks": 113,
+     "mins": 618,
+     "roadBlocks": 111
+    }
+   ],
+   [
+    4,
+    11,
+    {
+     "blocks": 37,
+     "mins": 215,
+     "roadBlocks": 34
+    }
+   ],
+   [
+    4,
+    12,
+    {
+     "blocks": 84,
+     "mins": 468,
+     "roadBlocks": 81
+    }
+   ],
+   [
+    4,
+    13,
+    {
+     "blocks": 106,
+     "mins": 586,
+     "roadBlocks": 103
+    }
+   ],
+   [
+    4,
+    14,
+    {
+     "blocks": 150,
+     "mins": 823,
+     "roadBlocks": 147
+    }
+   ],
+   [
+    4,
+    15,
+    {
+     "blocks": 45,
+     "mins": 247,
+     "roadBlocks": 44
+    }
+   ],
+   [
+    4,
+    17,
+    {
+     "blocks": 119,
+     "mins": 769,
+     "roadBlocks": 95
+    }
+   ],
+   [
+    4,
+    18,
+    {
+     "blocks": 132,
+     "mins": 720,
+     "roadBlocks": 130
+    }
+   ],
+   [
+    4,
+    21,
+    {
+     "blocks": 162,
+     "mins": 876,
+     "roadBlocks": 161
+    }
+   ],
+   [
+    4,
+    24,
+    {
+     "blocks": 180,
+     "mins": 973,
+     "roadBlocks": 179
+    }
+   ],
+   [
+    4,
+    25,
+    {
+     "blocks": 133,
+     "mins": 731,
+     "roadBlocks": 130
+    }
+   ],
+   [
+    4,
+    27,
+    {
+     "blocks": 204,
+     "mins": 1102,
+     "roadBlocks": 203
+    }
+   ],
+   [
+    4,
+    28,
+    {
+     "blocks": 206,
+     "mins": 1183,
+     "roadBlocks": 192
+    }
+   ],
+   [
+    4,
+    30,
+    {
+     "blocks": 189,
+     "mins": 1086,
+     "roadBlocks": 176
+    }
+   ],
+   [
+    4,
+    31,
+    {
+     "blocks": 214,
+     "mins": 1161,
+     "roadBlocks": 212
+    }
+   ],
+   [
+    4,
+    32,
+    {
+     "blocks": 238,
+     "mins": 1344,
+     "roadBlocks": 226
+    }
+   ],
+   [
+    5,
+    0,
+    {
+     "blocks": 90,
+     "mins": 495,
+     "roadBlocks": 88
+    }
+   ],
+   [
+    5,
+    2,
+    {
+     "blocks": 73,
+     "mins": 392,
+     "roadBlocks": 73
+    }
+   ],
+   [
+    5,
+    3,
+    {
+     "blocks": 52,
+     "mins": 280,
+     "roadBlocks": 52
+    }
+   ],
+   [
+    5,
+    4,
+    {
+     "blocks": 81,
+     "mins": 435,
+     "roadBlocks": 81
+    }
+   ],
+   [
+    5,
+    8,
+    {
+     "blocks": 155,
+     "mins": 839,
+     "roadBlocks": 154
+    }
+   ],
+   [
+    5,
+    9,
+    {
+     "blocks": 66,
+     "mins": 355,
+     "roadBlocks": 66
+    }
+   ],
+   [
+    5,
+    11,
+    {
+     "blocks": 78,
+     "mins": 435,
+     "roadBlocks": 75
+    }
+   ],
+   [
+    5,
+    12,
+    {
+     "blocks": 126,
+     "mins": 688,
+     "roadBlocks": 124
+    }
+   ],
+   [
+    5,
+    13,
+    {
+     "blocks": 148,
+     "mins": 806,
+     "roadBlocks": 146
+    }
+   ],
+   [
+    5,
+    14,
+    {
+     "blocks": 192,
+     "mins": 1043,
+     "roadBlocks": 190
+    }
+   ],
+   [
+    5,
+    15,
+    {
+     "blocks": 91,
+     "mins": 500,
+     "roadBlocks": 89
+    }
+   ],
+   [
+    5,
+    17,
+    {
+     "blocks": 139,
+     "mins": 796,
+     "roadBlocks": 130
+    }
+   ],
+   [
+    5,
+    18,
+    {
+     "blocks": 88,
+     "mins": 710,
+     "roadBlocks": 44
+    }
+   ],
+   [
+    5,
+    21,
+    {
+     "blocks": 167,
+     "mins": 914,
+     "roadBlocks": 164
+    }
+   ],
+   [
+    5,
+    24,
+    {
+     "blocks": 225,
+     "mins": 1226,
+     "roadBlocks": 222
+    }
+   ],
+   [
+    5,
+    25,
+    {
+     "blocks": 174,
+     "mins": 952,
+     "roadBlocks": 171
+    }
+   ],
+   [
+    5,
+    27,
+    {
+     "blocks": 155,
+     "mins": 839,
+     "roadBlocks": 154
+    }
+   ],
+   [
+    5,
+    28,
+    {
+     "blocks": 217,
+     "mins": 1167,
+     "roadBlocks": 217
+    }
+   ],
+   [
+    5,
+    30,
+    {
+     "blocks": 170,
+     "mins": 919,
+     "roadBlocks": 169
+    }
+   ],
+   [
+    5,
+    31,
+    {
+     "blocks": 166,
+     "mins": 898,
+     "roadBlocks": 165
+    }
+   ],
+   [
+    5,
+    32,
+    {
+     "blocks": 218,
+     "mins": 1177,
+     "roadBlocks": 217
+    }
+   ],
+   [
+    6,
+    0,
+    {
+     "blocks": 51,
+     "mins": 280,
+     "roadBlocks": 50
+    }
+   ],
+   [
+    6,
+    2,
+    {
+     "blocks": 33,
+     "mins": 177,
+     "roadBlocks": 33
+    }
+   ],
+   [
+    6,
+    3,
+    {
+     "blocks": 36,
+     "mins": 199,
+     "roadBlocks": 35
+    }
+   ],
+   [
+    6,
+    4,
+    {
+     "blocks": 66,
+     "mins": 355,
+     "roadBlocks": 66
+    }
+   ],
+   [
+    6,
+    8,
+    {
+     "blocks": 115,
+     "mins": 624,
+     "roadBlocks": 114
+    }
+   ],
+   [
+    6,
+    9,
+    {
+     "blocks": 109,
+     "mins": 586,
+     "roadBlocks": 109
+    }
+   ],
+   [
+    6,
+    11,
+    {
+     "blocks": 45,
+     "mins": 247,
+     "roadBlocks": 44
+    }
+   ],
+   [
+    6,
+    12,
+    {
+     "blocks": 91,
+     "mins": 500,
+     "roadBlocks": 89
+    }
+   ],
+   [
+    6,
+    13,
+    {
+     "blocks": 114,
+     "mins": 618,
+     "roadBlocks": 113
+    }
+   ],
+   [
+    6,
+    14,
+    {
+     "blocks": 158,
+     "mins": 855,
+     "roadBlocks": 157
+    }
+   ],
+   [
+    6,
+    15,
+    {
+     "blocks": 87,
+     "mins": 473,
+     "roadBlocks": 86
+    }
+   ],
+   [
+    6,
+    17,
+    {
+     "blocks": 181,
+     "mins": 1011,
+     "roadBlocks": 174
+    }
+   ],
+   [
+    6,
+    18,
+    {
+     "blocks": 137,
+     "mins": 1000,
+     "roadBlocks": 88
+    }
+   ],
+   [
+    6,
+    21,
+    {
+     "blocks": 207,
+     "mins": 1118,
+     "roadBlocks": 206
+    }
+   ],
+   [
+    6,
+    24,
+    {
+     "blocks": 222,
+     "mins": 1199,
+     "roadBlocks": 221
+    }
+   ],
+   [
+    6,
+    25,
+    {
+     "blocks": 140,
+     "mins": 763,
+     "roadBlocks": 138
+    }
+   ],
+   [
+    6,
+    27,
+    {
+     "blocks": 199,
+     "mins": 1070,
+     "roadBlocks": 199
+    }
+   ],
+   [
+    6,
+    28,
+    {
+     "blocks": 162,
+     "mins": 925,
+     "roadBlocks": 152
+    }
+   ],
+   [
+    6,
+    30,
+    {
+     "blocks": 154,
+     "mins": 892,
+     "roadBlocks": 142
+    }
+   ],
+   [
+    6,
+    31,
+    {
+     "blocks": 210,
+     "mins": 1129,
+     "roadBlocks": 210
+    }
+   ],
+   [
+    6,
+    32,
+    {
+     "blocks": 202,
+     "mins": 1150,
+     "roadBlocks": 190
+    }
+   ],
+   [
+    7,
+    0,
+    {
+     "blocks": 92,
+     "mins": 500,
+     "roadBlocks": 91
+    }
+   ],
+   [
+    7,
+    2,
+    {
+     "blocks": 74,
+     "mins": 398,
+     "roadBlocks": 74
+    }
+   ],
+   [
+    7,
+    3,
+    {
+     "blocks": 58,
+     "mins": 312,
+     "roadBlocks": 58
+    }
+   ],
+   [
+    7,
+    4,
+    {
+     "blocks": 87,
+     "mins": 468,
+     "roadBlocks": 87
+    }
+   ],
+   [
+    7,
+    8,
+    {
+     "blocks": 156,
+     "mins": 844,
+     "roadBlocks": 155
+    }
+   ],
+   [
+    7,
+    9,
+    {
+     "blocks": 96,
+     "mins": 516,
+     "roadBlocks": 96
+    }
+   ],
+   [
+    7,
+    11,
+    {
+     "blocks": 52,
+     "mins": 290,
+     "roadBlocks": 50
+    }
+   ],
+   [
+    7,
+    12,
+    {
+     "blocks": 99,
+     "mins": 543,
+     "roadBlocks": 97
+    }
+   ],
+   [
+    7,
+    13,
+    {
+     "blocks": 121,
+     "mins": 661,
+     "roadBlocks": 119
+    }
+   ],
+   [
+    7,
+    14,
+    {
+     "blocks": 165,
+     "mins": 898,
+     "roadBlocks": 163
+    }
+   ],
+   [
+    7,
+    15,
+    {
+     "blocks": 63,
+     "mins": 344,
+     "roadBlocks": 62
+    }
+   ],
+   [
+    7,
+    17,
+    {
+     "blocks": 132,
+     "mins": 758,
+     "roadBlocks": 123
+    }
+   ],
+   [
+    7,
+    18,
+    {
+     "blocks": 130,
+     "mins": 710,
+     "roadBlocks": 128
+    }
+   ],
+   [
+    7,
+    21,
+    {
+     "blocks": 160,
+     "mins": 866,
+     "roadBlocks": 159
+    }
+   ],
+   [
+    7,
+    24,
+    {
+     "blocks": 197,
+     "mins": 1070,
+     "roadBlocks": 195
+    }
+   ],
+   [
+    7,
+    25,
+    {
+     "blocks": 148,
+     "mins": 806,
+     "roadBlocks": 146
+    }
+   ],
+   [
+    7,
+    27,
+    {
+     "blocks": 185,
+     "mins": 1000,
+     "roadBlocks": 184
+    }
+   ],
+   [
+    7,
+    28,
+    {
+     "blocks": 218,
+     "mins": 1172,
+     "roadBlocks": 218
+    }
+   ],
+   [
+    7,
+    30,
+    {
+     "blocks": 175,
+     "mins": 1005,
+     "roadBlocks": 163
+    }
+   ],
+   [
+    7,
+    31,
+    {
+     "blocks": 196,
+     "mins": 1059,
+     "roadBlocks": 195
+    }
+   ],
+   [
+    7,
+    32,
+    {
+     "blocks": 224,
+     "mins": 1263,
+     "roadBlocks": 213
+    }
+   ],
+   [
+    8,
+    0,
+    {
+     "blocks": 86,
+     "mins": 468,
+     "roadBlocks": 85
+    }
+   ],
+   [
+    8,
+    2,
+    {
+     "blocks": 68,
+     "mins": 366,
+     "roadBlocks": 68
+    }
+   ],
+   [
+    8,
+    3,
+    {
+     "blocks": 52,
+     "mins": 280,
+     "roadBlocks": 52
+    }
+   ],
+   [
+    8,
+    4,
+    {
+     "blocks": 81,
+     "mins": 435,
+     "roadBlocks": 81
+    }
+   ],
+   [
+    8,
+    8,
+    {
+     "blocks": 150,
+     "mins": 812,
+     "roadBlocks": 149
+    }
+   ],
+   [
+    8,
+    9,
+    {
+     "blocks": 101,
+     "mins": 543,
+     "roadBlocks": 101
+    }
+   ],
+   [
+    8,
+    11,
+    {
+     "blocks": 43,
+     "mins": 242,
+     "roadBlocks": 41
+    }
+   ],
+   [
+    8,
+    12,
+    {
+     "blocks": 89,
+     "mins": 495,
+     "roadBlocks": 86
+    }
+   ],
+   [
+    8,
+    13,
+    {
+     "blocks": 112,
+     "mins": 613,
+     "roadBlocks": 110
+    }
+   ],
+   [
+    8,
+    14,
+    {
+     "blocks": 156,
+     "mins": 849,
+     "roadBlocks": 154
+    }
+   ],
+   [
+    8,
+    15,
+    {
+     "blocks": 64,
+     "mins": 349,
+     "roadBlocks": 63
+    }
+   ],
+   [
+    8,
+    17,
+    {
+     "blocks": 142,
+     "mins": 817,
+     "roadBlocks": 132
+    }
+   ],
+   [
+    8,
+    18,
+    {
+     "blocks": 141,
+     "mins": 769,
+     "roadBlocks": 139
+    }
+   ],
+   [
+    8,
+    21,
+    {
+     "blocks": 171,
+     "mins": 930,
+     "roadBlocks": 169
+    }
+   ],
+   [
+    8,
+    24,
+    {
+     "blocks": 199,
+     "mins": 1075,
+     "roadBlocks": 198
+    }
+   ],
+   [
+    8,
+    25,
+    {
+     "blocks": 138,
+     "mins": 758,
+     "roadBlocks": 135
+    }
+   ],
+   [
+    8,
+    27,
+    {
+     "blocks": 190,
+     "mins": 1027,
+     "roadBlocks": 189
+    }
+   ],
+   [
+    8,
+    28,
+    {
+     "blocks": 212,
+     "mins": 1140,
+     "roadBlocks": 212
+    }
+   ],
+   [
+    8,
+    30,
+    {
+     "blocks": 170,
+     "mins": 973,
+     "roadBlocks": 159
+    }
+   ],
+   [
+    8,
+    31,
+    {
+     "blocks": 202,
+     "mins": 1086,
+     "roadBlocks": 202
+    }
+   ],
+   [
+    8,
+    32,
+    {
+     "blocks": 218,
+     "mins": 1231,
+     "roadBlocks": 207
+    }
+   ],
+   [
+    9,
+    0,
+    {
+     "blocks": 103,
+     "mins": 559,
+     "roadBlocks": 102
+    }
+   ],
+   [
+    9,
+    2,
+    {
+     "blocks": 84,
+     "mins": 457,
+     "roadBlocks": 83
+    }
+   ],
+   [
+    9,
+    3,
+    {
+     "blocks": 66,
+     "mins": 366,
+     "roadBlocks": 64
+    }
+   ],
+   [
+    9,
+    4,
+    {
+     "blocks": 95,
+     "mins": 521,
+     "roadBlocks": 93
+    }
+   ],
+   [
+    9,
+    8,
+    {
+     "blocks": 167,
+     "mins": 903,
+     "roadBlocks": 166
+    }
+   ],
+   [
+    9,
+    9,
+    {
+     "blocks": 80,
+     "mins": 446,
+     "roadBlocks": 77
+    }
+   ],
+   [
+    9,
+    11,
+    {
+     "blocks": 70,
+     "mins": 387,
+     "roadBlocks": 68
+    }
+   ],
+   [
+    9,
+    12,
+    {
+     "blocks": 116,
+     "mins": 640,
+     "roadBlocks": 113
+    }
+   ],
+   [
+    9,
+    13,
+    {
+     "blocks": 139,
+     "mins": 758,
+     "roadBlocks": 137
+    }
+   ],
+   [
+    9,
+    14,
+    {
+     "blocks": 183,
+     "mins": 995,
+     "roadBlocks": 181
+    }
+   ],
+   [
+    9,
+    15,
+    {
+     "blocks": 71,
+     "mins": 398,
+     "roadBlocks": 68
+    }
+   ],
+   [
+    9,
+    17,
+    {
+     "blocks": 119,
+     "mins": 704,
+     "roadBlocks": 107
+    }
+   ],
+   [
+    9,
+    18,
+    {
+     "blocks": 79,
+     "mins": 699,
+     "roadBlocks": 28
+    }
+   ],
+   [
+    9,
+    21,
+    {
+     "blocks": 148,
+     "mins": 812,
+     "roadBlocks": 145
+    }
+   ],
+   [
+    9,
+    24,
+    {
+     "blocks": 206,
+     "mins": 1124,
+     "roadBlocks": 203
+    }
+   ],
+   [
+    9,
+    25,
+    {
+     "blocks": 165,
+     "mins": 903,
+     "roadBlocks": 162
+    }
+   ],
+   [
+    9,
+    27,
+    {
+     "blocks": 173,
+     "mins": 930,
+     "roadBlocks": 173
+    }
+   ],
+   [
+    9,
+    28,
+    {
+     "blocks": 228,
+     "mins": 1231,
+     "roadBlocks": 227
+    }
+   ],
+   [
+    9,
+    30,
+    {
+     "blocks": 189,
+     "mins": 1021,
+     "roadBlocks": 188
+    }
+   ],
+   [
+    9,
+    31,
+    {
+     "blocks": 184,
+     "mins": 989,
+     "roadBlocks": 184
+    }
+   ],
+   [
+    9,
+    32,
+    {
+     "blocks": 237,
+     "mins": 1279,
+     "roadBlocks": 236
+    }
+   ],
+   [
+    10,
+    0,
+    {
+     "blocks": 109,
+     "mins": 607,
+     "roadBlocks": 105
+    }
+   ],
+   [
+    10,
+    2,
+    {
+     "blocks": 91,
+     "mins": 505,
+     "roadBlocks": 88
+    }
+   ],
+   [
+    10,
+    3,
+    {
+     "blocks": 74,
+     "mins": 398,
+     "roadBlocks": 74
+    }
+   ],
+   [
+    10,
+    4,
+    {
+     "blocks": 103,
+     "mins": 554,
+     "roadBlocks": 103
+    }
+   ],
+   [
+    10,
+    8,
+    {
+     "blocks": 173,
+     "mins": 952,
+     "roadBlocks": 169
+    }
+   ],
+   [
+    10,
+    9,
+    {
+     "blocks": 59,
+     "mins": 339,
+     "roadBlocks": 55
+    }
+   ],
+   [
+    10,
+    11,
+    {
+     "blocks": 89,
+     "mins": 489,
+     "roadBlocks": 87
+    }
+   ],
+   [
+    10,
+    12,
+    {
+     "blocks": 135,
+     "mins": 742,
+     "roadBlocks": 132
+    }
+   ],
+   [
+    10,
+    13,
+    {
+     "blocks": 158,
+     "mins": 876,
+     "roadBlocks": 153
+    }
+   ],
+   [
+    10,
+    14,
+    {
+     "blocks": 202,
+     "mins": 1113,
+     "roadBlocks": 197
+    }
+   ],
+   [
+    10,
+    15,
+    {
+     "blocks": 85,
+     "mins": 484,
+     "roadBlocks": 80
+    }
+   ],
+   [
+    10,
+    17,
+    {
+     "blocks": 121,
+     "mins": 683,
+     "roadBlocks": 115
+    }
+   ],
+   [
+    10,
+    18,
+    {
+     "blocks": 66,
+     "mins": 634,
+     "roadBlocks": 14
+    }
+   ],
+   [
+    10,
+    21,
+    {
+     "blocks": 146,
+     "mins": 790,
+     "roadBlocks": 145
+    }
+   ],
+   [
+    10,
+    24,
+    {
+     "blocks": 221,
+     "mins": 1210,
+     "roadBlocks": 217
+    }
+   ],
+   [
+    10,
+    25,
+    {
+     "blocks": 185,
+     "mins": 1005,
+     "roadBlocks": 183
+    }
+   ],
+   [
+    10,
+    27,
+    {
+     "blocks": 154,
+     "mins": 828,
+     "roadBlocks": 154
+    }
+   ],
+   [
+    10,
+    28,
+    {
+     "blocks": 235,
+     "mins": 1279,
+     "roadBlocks": 232
+    }
+   ],
+   [
+    10,
+    30,
+    {
+     "blocks": 177,
+     "mins": 952,
+     "roadBlocks": 177
+    }
+   ],
+   [
+    10,
+    31,
+    {
+     "blocks": 165,
+     "mins": 887,
+     "roadBlocks": 165
+    }
+   ],
+   [
+    10,
+    32,
+    {
+     "blocks": 185,
+     "mins": 1210,
+     "roadBlocks": 145
+    }
+   ],
+   [
+    11,
+    0,
+    {
+     "blocks": 103,
+     "mins": 559,
+     "roadBlocks": 102
+    }
+   ],
+   [
+    11,
+    2,
+    {
+     "blocks": 84,
+     "mins": 457,
+     "roadBlocks": 83
+    }
+   ],
+   [
+    11,
+    3,
+    {
+     "blocks": 68,
+     "mins": 371,
+     "roadBlocks": 67
+    }
+   ],
+   [
+    11,
+    4,
+    {
+     "blocks": 97,
+     "mins": 527,
+     "roadBlocks": 96
+    }
+   ],
+   [
+    11,
+    8,
+    {
+     "blocks": 166,
+     "mins": 903,
+     "roadBlocks": 164
+    }
+   ],
+   [
+    11,
+    9,
+    {
+     "blocks": 100,
+     "mins": 559,
+     "roadBlocks": 96
+    }
+   ],
+   [
+    11,
+    11,
+    {
+     "blocks": 51,
+     "mins": 290,
+     "roadBlocks": 48
+    }
+   ],
+   [
+    11,
+    12,
+    {
+     "blocks": 98,
+     "mins": 667,
+     "roadBlocks": 72
+    }
+   ],
+   [
+    11,
+    13,
+    {
+     "blocks": 120,
+     "mins": 661,
+     "roadBlocks": 117
+    }
+   ],
+   [
+    11,
+    14,
+    {
+     "blocks": 164,
+     "mins": 898,
+     "roadBlocks": 161
+    }
+   ],
+   [
+    11,
+    15,
+    {
+     "blocks": 54,
+     "mins": 290,
+     "roadBlocks": 54
+    }
+   ],
+   [
+    11,
+    17,
+    {
+     "blocks": 128,
+     "mins": 720,
+     "roadBlocks": 122
+    }
+   ],
+   [
+    11,
+    18,
+    {
+     "blocks": 125,
+     "mins": 672,
+     "roadBlocks": 125
+    }
+   ],
+   [
+    11,
+    21,
+    {
+     "blocks": 154,
+     "mins": 828,
+     "roadBlocks": 154
+    }
+   ],
+   [
+    11,
+    24,
+    {
+     "blocks": 188,
+     "mins": 1016,
+     "roadBlocks": 187
+    }
+   ],
+   [
+    11,
+    25,
+    {
+     "blocks": 147,
+     "mins": 930,
+     "roadBlocks": 121
+    }
+   ],
+   [
+    11,
+    27,
+    {
+     "blocks": 192,
+     "mins": 1043,
+     "roadBlocks": 190
+    }
+   ],
+   [
+    11,
+    28,
+    {
+     "blocks": 214,
+     "mins": 1215,
+     "roadBlocks": 202
+    }
+   ],
+   [
+    11,
+    30,
+    {
+     "blocks": 186,
+     "mins": 1064,
+     "roadBlocks": 174
+    }
+   ],
+   [
+    11,
+    31,
+    {
+     "blocks": 203,
+     "mins": 1102,
+     "roadBlocks": 201
+    }
+   ],
+   [
+    11,
+    32,
+    {
+     "blocks": 234,
+     "mins": 1322,
+     "roadBlocks": 222
+    }
+   ],
+   [
+    12,
+    0,
+    {
+     "blocks": 81,
+     "mins": 441,
+     "roadBlocks": 80
+    }
+   ],
+   [
+    12,
+    2,
+    {
+     "blocks": 63,
+     "mins": 339,
+     "roadBlocks": 63
+    }
+   ],
+   [
+    12,
+    3,
+    {
+     "blocks": 47,
+     "mins": 253,
+     "roadBlocks": 47
+    }
+   ],
+   [
+    12,
+    4,
+    {
+     "blocks": 76,
+     "mins": 409,
+     "roadBlocks": 76
+    }
+   ],
+   [
+    12,
+    8,
+    {
+     "blocks": 145,
+     "mins": 785,
+     "roadBlocks": 144
+    }
+   ],
+   [
+    12,
+    9,
+    {
+     "blocks": 86,
+     "mins": 473,
+     "roadBlocks": 84
+    }
+   ],
+   [
+    12,
+    11,
+    {
+     "blocks": 56,
+     "mins": 312,
+     "roadBlocks": 54
+    }
+   ],
+   [
+    12,
+    12,
+    {
+     "blocks": 102,
+     "mins": 564,
+     "roadBlocks": 99
+    }
+   ],
+   [
+    12,
+    13,
+    {
+     "blocks": 125,
+     "mins": 683,
+     "roadBlocks": 123
+    }
+   ],
+   [
+    12,
+    14,
+    {
+     "blocks": 169,
+     "mins": 919,
+     "roadBlocks": 167
+    }
+   ],
+   [
+    12,
+    15,
+    {
+     "blocks": 74,
+     "mins": 403,
+     "roadBlocks": 73
+    }
+   ],
+   [
+    12,
+    17,
+    {
+     "blocks": 141,
+     "mins": 812,
+     "roadBlocks": 131
+    }
+   ],
+   [
+    12,
+    18,
+    {
+     "blocks": 101,
+     "mins": 828,
+     "roadBlocks": 48
+    }
+   ],
+   [
+    12,
+    21,
+    {
+     "blocks": 170,
+     "mins": 925,
+     "roadBlocks": 168
+    }
+   ],
+   [
+    12,
+    24,
+    {
+     "blocks": 208,
+     "mins": 1129,
+     "roadBlocks": 206
+    }
+   ],
+   [
+    12,
+    25,
+    {
+     "blocks": 152,
+     "mins": 828,
+     "roadBlocks": 150
+    }
+   ],
+   [
+    12,
+    27,
+    {
+     "blocks": 178,
+     "mins": 957,
+     "roadBlocks": 178
+    }
+   ],
+   [
+    12,
+    28,
+    {
+     "blocks": 207,
+     "mins": 1113,
+     "roadBlocks": 207
+    }
+   ],
+   [
+    12,
+    30,
+    {
+     "blocks": 165,
+     "mins": 946,
+     "roadBlocks": 154
+    }
+   ],
+   [
+    12,
+    31,
+    {
+     "blocks": 188,
+     "mins": 1016,
+     "roadBlocks": 187
+    }
+   ],
+   [
+    12,
+    32,
+    {
+     "blocks": 213,
+     "mins": 1204,
+     "roadBlocks": 202
+    }
+   ]
+  ],
+  "rr": [
+   [
+    0,
+    2,
+    {
+     "blocks": 20,
+     "mins": 108,
+     "roadBlocks": 20
+    }
+   ],
+   [
+    0,
+    3,
+    {
+     "blocks": 65,
+     "mins": 355,
+     "roadBlocks": 64
+    }
+   ],
+   [
+    0,
+    4,
+    {
+     "blocks": 34,
+     "mins": 294,
+     "roadBlocks": 15
+    }
+   ],
+   [
+    0,
+    8,
+    {
+     "blocks": 80,
+     "mins": 462,
+     "roadBlocks": 74
+    }
+   ],
+   [
+    0,
+    9,
+    {
+     "blocks": 141,
+     "mins": 769,
+     "roadBlocks": 139
+    }
+   ],
+   [
+    0,
+    11,
+    {
+     "blocks": 94,
+     "mins": 521,
+     "roadBlocks": 91
+    }
+   ],
+   [
+    0,
+    12,
+    {
+     "blocks": 143,
+     "mins": 774,
+     "roadBlocks": 142
+    }
+   ],
+   [
+    0,
+    13,
+    {
+     "blocks": 164,
+     "mins": 892,
+     "roadBlocks": 162
+    }
+   ],
+   [
+    0,
+    14,
+    {
+     "blocks": 209,
+     "mins": 1129,
+     "roadBlocks": 208
+    }
+   ],
+   [
+    0,
+    15,
+    {
+     "blocks": 139,
+     "mins": 753,
+     "roadBlocks": 138
+    }
+   ],
+   [
+    0,
+    17,
+    {
+     "blocks": 222,
+     "mins": 1247,
+     "roadBlocks": 212
+    }
+   ],
+   [
+    0,
+    18,
+    {
+     "blocks": 175,
+     "mins": 1242,
+     "roadBlocks": 119
+    }
+   ],
+   [
+    0,
+    21,
+    {
+     "blocks": 251,
+     "mins": 1360,
+     "roadBlocks": 249
+    }
+   ],
+   [
+    0,
+    24,
+    {
+     "blocks": 274,
+     "mins": 1478,
+     "roadBlocks": 273
+    }
+   ],
+   [
+    0,
+    25,
+    {
+     "blocks": 192,
+     "mins": 1038,
+     "roadBlocks": 191
+    }
+   ],
+   [
+    0,
+    27,
+    {
+     "blocks": 231,
+     "mins": 1253,
+     "roadBlocks": 229
+    }
+   ],
+   [
+    0,
+    28,
+    {
+     "blocks": 162,
+     "mins": 876,
+     "roadBlocks": 161
+    }
+   ],
+   [
+    0,
+    30,
+    {
+     "blocks": 153,
+     "mins": 949,
+     "roadBlocks": 131
+    }
+   ],
+   [
+    0,
+    31,
+    {
+     "blocks": 242,
+     "mins": 1312,
+     "roadBlocks": 240
+    }
+   ],
+   [
+    0,
+    32,
+    {
+     "blocks": 201,
+     "mins": 1207,
+     "roadBlocks": 179
+    }
+   ],
+   [
+    2,
+    3,
+    {
+     "blocks": 47,
+     "mins": 253,
+     "roadBlocks": 47
+    }
+   ],
+   [
+    2,
+    4,
+    {
+     "blocks": 42,
+     "mins": 369,
+     "roadBlocks": 17
+    }
+   ],
+   [
+    2,
+    8,
+    {
+     "blocks": 83,
+     "mins": 452,
+     "roadBlocks": 82
+    }
+   ],
+   [
+    2,
+    9,
+    {
+     "blocks": 124,
+     "mins": 667,
+     "roadBlocks": 124
+    }
+   ],
+   [
+    2,
+    11,
+    {
+     "blocks": 75,
+     "mins": 419,
+     "roadBlocks": 72
+    }
+   ],
+   [
+    2,
+    12,
+    {
+     "blocks": 124,
+     "mins": 672,
+     "roadBlocks": 123
+    }
+   ],
+   [
+    2,
+    13,
+    {
+     "blocks": 145,
+     "mins": 790,
+     "roadBlocks": 143
+    }
+   ],
+   [
+    2,
+    14,
+    {
+     "blocks": 189,
+     "mins": 1027,
+     "roadBlocks": 187
+    }
+   ],
+   [
+    2,
+    15,
+    {
+     "blocks": 120,
+     "mins": 650,
+     "roadBlocks": 119
+    }
+   ],
+   [
+    2,
+    17,
+    {
+     "blocks": 205,
+     "mins": 1145,
+     "roadBlocks": 197
+    }
+   ],
+   [
+    2,
+    18,
+    {
+     "blocks": 157,
+     "mins": 1140,
+     "roadBlocks": 102
+    }
+   ],
+   [
+    2,
+    21,
+    {
+     "blocks": 231,
+     "mins": 1258,
+     "roadBlocks": 228
+    }
+   ],
+   [
+    2,
+    24,
+    {
+     "blocks": 255,
+     "mins": 1376,
+     "roadBlocks": 254
+    }
+   ],
+   [
+    2,
+    25,
+    {
+     "blocks": 172,
+     "mins": 935,
+     "roadBlocks": 170
+    }
+   ],
+   [
+    2,
+    27,
+    {
+     "blocks": 214,
+     "mins": 1150,
+     "roadBlocks": 214
+    }
+   ],
+   [
+    2,
+    28,
+    {
+     "blocks": 144,
+     "mins": 774,
+     "roadBlocks": 144
+    }
+   ],
+   [
+    2,
+    30,
+    {
+     "blocks": 165,
+     "mins": 946,
+     "roadBlocks": 154
+    }
+   ],
+   [
+    2,
+    31,
+    {
+     "blocks": 225,
+     "mins": 1210,
+     "roadBlocks": 225
+    }
+   ],
+   [
+    2,
+    32,
+    {
+     "blocks": 213,
+     "mins": 1204,
+     "roadBlocks": 202
+    }
+   ],
+   [
+    3,
+    4,
+    {
+     "blocks": 29,
+     "mins": 156,
+     "roadBlocks": 29
+    }
+   ],
+   [
+    3,
+    8,
+    {
+     "blocks": 129,
+     "mins": 699,
+     "roadBlocks": 128
+    }
+   ],
+   [
+    3,
+    9,
+    {
+     "blocks": 80,
+     "mins": 554,
+     "roadBlocks": 69
+    }
+   ],
+   [
+    3,
+    11,
+    {
+     "blocks": 79,
+     "mins": 441,
+     "roadBlocks": 76
+    }
+   ],
+   [
+    3,
+    12,
+    {
+     "blocks": 128,
+     "mins": 694,
+     "roadBlocks": 127
+    }
+   ],
+   [
+    3,
+    13,
+    {
+     "blocks": 148,
+     "mins": 812,
+     "roadBlocks": 145
+    }
+   ],
+   [
+    3,
+    14,
+    {
+     "blocks": 193,
+     "mins": 1048,
+     "roadBlocks": 191
+    }
+   ],
+   [
+    3,
+    15,
+    {
+     "blocks": 114,
+     "mins": 618,
+     "roadBlocks": 113
+    }
+   ],
+   [
+    3,
+    17,
+    {
+     "blocks": 191,
+     "mins": 1059,
+     "roadBlocks": 185
+    }
+   ],
+   [
+    3,
+    18,
+    {
+     "blocks": 140,
+     "mins": 989,
+     "roadBlocks": 96
+    }
+   ],
+   [
+    3,
+    21,
+    {
+     "blocks": 214,
+     "mins": 1177,
+     "roadBlocks": 209
+    }
+   ],
+   [
+    3,
+    24,
+    {
+     "blocks": 249,
+     "mins": 1344,
+     "roadBlocks": 248
+    }
+   ],
+   [
+    3,
+    25,
+    {
+     "blocks": 176,
+     "mins": 957,
+     "roadBlocks": 174
+    }
+   ],
+   [
+    3,
+    27,
+    {
+     "blocks": 170,
+     "mins": 1038,
+     "roadBlocks": 159
+    }
+   ],
+   [
+    3,
+    28,
+    {
+     "blocks": 191,
+     "mins": 1027,
+     "roadBlocks": 191
+    }
+   ],
+   [
+    3,
+    30,
+    {
+     "blocks": 117,
+     "mins": 694,
+     "roadBlocks": 105
+    }
+   ],
+   [
+    3,
+    31,
+    {
+     "blocks": 181,
+     "mins": 1097,
+     "roadBlocks": 170
+    }
+   ],
+   [
+    3,
+    32,
+    {
+     "blocks": 166,
+     "mins": 952,
+     "roadBlocks": 155
+    }
+   ],
+   [
+    4,
+    8,
+    {
+     "blocks": 113,
+     "mins": 750,
+     "roadBlocks": 88
+    }
+   ],
+   [
+    4,
+    9,
+    {
+     "blocks": 108,
+     "mins": 581,
+     "roadBlocks": 108
+    }
+   ],
+   [
+    4,
+    11,
+    {
+     "blocks": 107,
+     "mins": 597,
+     "roadBlocks": 103
+    }
+   ],
+   [
+    4,
+    12,
+    {
+     "blocks": 157,
+     "mins": 849,
+     "roadBlocks": 156
+    }
+   ],
+   [
+    4,
+    13,
+    {
+     "blocks": 178,
+     "mins": 968,
+     "roadBlocks": 176
+    }
+   ],
+   [
+    4,
+    14,
+    {
+     "blocks": 221,
+     "mins": 1204,
+     "roadBlocks": 218
+    }
+   ],
+   [
+    4,
+    15,
+    {
+     "blocks": 143,
+     "mins": 774,
+     "roadBlocks": 142
+    }
+   ],
+   [
+    4,
+    17,
+    {
+     "blocks": 216,
+     "mins": 1226,
+     "roadBlocks": 204
+    }
+   ],
+   [
+    4,
+    18,
+    {
+     "blocks": 163,
+     "mins": 1113,
+     "roadBlocks": 119
+    }
+   ],
+   [
+    4,
+    21,
+    {
+     "blocks": 243,
+     "mins": 1333,
+     "roadBlocks": 238
+    }
+   ],
+   [
+    4,
+    24,
+    {
+     "blocks": 278,
+     "mins": 1500,
+     "roadBlocks": 277
+    }
+   ],
+   [
+    4,
+    25,
+    {
+     "blocks": 207,
+     "mins": 1113,
+     "roadBlocks": 207
+    }
+   ],
+   [
+    4,
+    27,
+    {
+     "blocks": 198,
+     "mins": 1064,
+     "roadBlocks": 198
+    }
+   ],
+   [
+    4,
+    28,
+    {
+     "blocks": 185,
+     "mins": 1138,
+     "roadBlocks": 160
+    }
+   ],
+   [
+    4,
+    30,
+    {
+     "blocks": 132,
+     "mins": 715,
+     "roadBlocks": 131
+    }
+   ],
+   [
+    4,
+    31,
+    {
+     "blocks": 209,
+     "mins": 1124,
+     "roadBlocks": 209
+    }
+   ],
+   [
+    4,
+    32,
+    {
+     "blocks": 181,
+     "mins": 973,
+     "roadBlocks": 181
+    }
+   ],
+   [
+    8,
+    9,
+    {
+     "blocks": 206,
+     "mins": 1113,
+     "roadBlocks": 205
+    }
+   ],
+   [
+    8,
+    11,
+    {
+     "blocks": 157,
+     "mins": 866,
+     "roadBlocks": 153
+    }
+   ],
+   [
+    8,
+    12,
+    {
+     "blocks": 207,
+     "mins": 1118,
+     "roadBlocks": 206
+    }
+   ],
+   [
+    8,
+    13,
+    {
+     "blocks": 228,
+     "mins": 1236,
+     "roadBlocks": 226
+    }
+   ],
+   [
+    8,
+    14,
+    {
+     "blocks": 272,
+     "mins": 1473,
+     "roadBlocks": 270
+    }
+   ],
+   [
+    8,
+    15,
+    {
+     "blocks": 200,
+     "mins": 1097,
+     "roadBlocks": 196
+    }
+   ],
+   [
+    8,
+    17,
+    {
+     "blocks": 284,
+     "mins": 1591,
+     "roadBlocks": 272
+    }
+   ],
+   [
+    8,
+    18,
+    {
+     "blocks": 239,
+     "mins": 1586,
+     "roadBlocks": 183
+    }
+   ],
+   [
+    8,
+    21,
+    {
+     "blocks": 313,
+     "mins": 1704,
+     "roadBlocks": 309
+    }
+   ],
+   [
+    8,
+    24,
+    {
+     "blocks": 338,
+     "mins": 1822,
+     "roadBlocks": 337
+    }
+   ],
+   [
+    8,
+    25,
+    {
+     "blocks": 257,
+     "mins": 1382,
+     "roadBlocks": 257
+    }
+   ],
+   [
+    8,
+    27,
+    {
+     "blocks": 296,
+     "mins": 1597,
+     "roadBlocks": 295
+    }
+   ],
+   [
+    8,
+    28,
+    {
+     "blocks": 69,
+     "mins": 489,
+     "roadBlocks": 47
+    }
+   ],
+   [
+    8,
+    30,
+    {
+     "blocks": 246,
+     "mins": 1392,
+     "roadBlocks": 233
+    }
+   ],
+   [
+    8,
+    31,
+    {
+     "blocks": 307,
+     "mins": 1656,
+     "roadBlocks": 306
+    }
+   ],
+   [
+    8,
+    32,
+    {
+     "blocks": 295,
+     "mins": 1650,
+     "roadBlocks": 283
+    }
+   ],
+   [
+    9,
+    11,
+    {
+     "blocks": 142,
+     "mins": 785,
+     "roadBlocks": 138
+    }
+   ],
+   [
+    9,
+    12,
+    {
+     "blocks": 190,
+     "mins": 1038,
+     "roadBlocks": 187
+    }
+   ],
+   [
+    9,
+    13,
+    {
+     "blocks": 213,
+     "mins": 1156,
+     "roadBlocks": 211
+    }
+   ],
+   [
+    9,
+    14,
+    {
+     "blocks": 256,
+     "mins": 1392,
+     "roadBlocks": 253
+    }
+   ],
+   [
+    9,
+    15,
+    {
+     "blocks": 148,
+     "mins": 823,
+     "roadBlocks": 143
+    }
+   ],
+   [
+    9,
+    17,
+    {
+     "blocks": 179,
+     "mins": 1005,
+     "roadBlocks": 171
+    }
+   ],
+   [
+    9,
+    18,
+    {
+     "blocks": 113,
+     "mins": 844,
+     "roadBlocks": 69
+    }
+   ],
+   [
+    9,
+    21,
+    {
+     "blocks": 205,
+     "mins": 1113,
+     "roadBlocks": 203
+    }
+   ],
+   [
+    9,
+    24,
+    {
+     "blocks": 283,
+     "mins": 1548,
+     "roadBlocks": 278
+    }
+   ],
+   [
+    9,
+    25,
+    {
+     "blocks": 238,
+     "mins": 1301,
+     "roadBlocks": 234
+    }
+   ],
+   [
+    9,
+    27,
+    {
+     "blocks": 93,
+     "mins": 505,
+     "roadBlocks": 92
+    }
+   ],
+   [
+    9,
+    28,
+    {
+     "blocks": 267,
+     "mins": 1441,
+     "roadBlocks": 266
+    }
+   ],
+   [
+    9,
+    30,
+    {
+     "blocks": 148,
+     "mins": 968,
+     "roadBlocks": 116
+    }
+   ],
+   [
+    9,
+    31,
+    {
+     "blocks": 104,
+     "mins": 564,
+     "roadBlocks": 103
+    }
+   ],
+   [
+    9,
+    32,
+    {
+     "blocks": 127,
+     "mins": 887,
+     "roadBlocks": 89
+    }
+   ],
+   [
+    11,
+    12,
+    {
+     "blocks": 47,
+     "mins": 253,
+     "roadBlocks": 47
+    }
+   ],
+   [
+    11,
+    13,
+    {
+     "blocks": 69,
+     "mins": 371,
+     "roadBlocks": 69
+    }
+   ],
+   [
+    11,
+    14,
+    {
+     "blocks": 113,
+     "mins": 607,
+     "roadBlocks": 113
+    }
+   ],
+   [
+    11,
+    15,
+    {
+     "blocks": 52,
+     "mins": 333,
+     "roadBlocks": 42
+    }
+   ],
+   [
+    11,
+    17,
+    {
+     "blocks": 147,
+     "mins": 957,
+     "roadBlocks": 116
+    }
+   ],
+   [
+    11,
+    18,
+    {
+     "blocks": 167,
+     "mins": 925,
+     "roadBlocks": 162
+    }
+   ],
+   [
+    11,
+    21,
+    {
+     "blocks": 196,
+     "mins": 1081,
+     "roadBlocks": 191
+    }
+   ],
+   [
+    11,
+    24,
+    {
+     "blocks": 188,
+     "mins": 1059,
+     "roadBlocks": 179
+    }
+   ],
+   [
+    11,
+    25,
+    {
+     "blocks": 96,
+     "mins": 516,
+     "roadBlocks": 96
+    }
+   ],
+   [
+    11,
+    27,
+    {
+     "blocks": 232,
+     "mins": 1269,
+     "roadBlocks": 228
+    }
+   ],
+   [
+    11,
+    28,
+    {
+     "blocks": 198,
+     "mins": 1134,
+     "roadBlocks": 185
+    }
+   ],
+   [
+    11,
+    30,
+    {
+     "blocks": 196,
+     "mins": 1134,
+     "roadBlocks": 181
+    }
+   ],
+   [
+    11,
+    31,
+    {
+     "blocks": 245,
+     "mins": 1328,
+     "roadBlocks": 243
+    }
+   ],
+   [
+    11,
+    32,
+    {
+     "blocks": 245,
+     "mins": 1392,
+     "roadBlocks": 231
+    }
+   ],
+   [
+    12,
+    13,
+    {
+     "blocks": 24,
+     "mins": 129,
+     "roadBlocks": 24
+    }
+   ],
+   [
+    12,
+    14,
+    {
+     "blocks": 68,
+     "mins": 366,
+     "roadBlocks": 68
+    }
+   ],
+   [
+    12,
+    15,
+    {
+     "blocks": 99,
+     "mins": 532,
+     "roadBlocks": 99
+    }
+   ],
+   [
+    12,
+    17,
+    {
+     "blocks": 194,
+     "mins": 1210,
+     "roadBlocks": 163
+    }
+   ],
+   [
+    12,
+    18,
+    {
+     "blocks": 213,
+     "mins": 1177,
+     "roadBlocks": 207
+    }
+   ],
+   [
+    12,
+    21,
+    {
+     "blocks": 242,
+     "mins": 1333,
+     "roadBlocks": 236
+    }
+   ],
+   [
+    12,
+    24,
+    {
+     "blocks": 189,
+     "mins": 1016,
+     "roadBlocks": 189
+    }
+   ],
+   [
+    12,
+    25,
+    {
+     "blocks": 49,
+     "mins": 263,
+     "roadBlocks": 49
+    }
+   ],
+   [
+    12,
+    27,
+    {
+     "blocks": 278,
+     "mins": 1521,
+     "roadBlocks": 273
+    }
+   ],
+   [
+    12,
+    28,
+    {
+     "blocks": 245,
+     "mins": 1387,
+     "roadBlocks": 232
+    }
+   ],
+   [
+    12,
+    30,
+    {
+     "blocks": 243,
+     "mins": 1387,
+     "roadBlocks": 228
+    }
+   ],
+   [
+    12,
+    31,
+    {
+     "blocks": 291,
+     "mins": 1581,
+     "roadBlocks": 288
+    }
+   ],
+   [
+    12,
+    32,
+    {
+     "blocks": 293,
+     "mins": 1645,
+     "roadBlocks": 280
+    }
+   ],
+   [
+    13,
+    14,
+    {
+     "blocks": 44,
+     "mins": 237,
+     "roadBlocks": 44
+    }
+   ],
+   [
+    13,
+    15,
+    {
+     "blocks": 76,
+     "mins": 409,
+     "roadBlocks": 76
+    }
+   ],
+   [
+    13,
+    17,
+    {
+     "blocks": 184,
+     "mins": 1118,
+     "roadBlocks": 160
+    }
+   ],
+   [
+    13,
+    18,
+    {
+     "blocks": 213,
+     "mins": 1150,
+     "roadBlocks": 212
+    }
+   ],
+   [
+    13,
+    21,
+    {
+     "blocks": 243,
+     "mins": 1306,
+     "roadBlocks": 243
+    }
+   ],
+   [
+    13,
+    24,
+    {
+     "blocks": 166,
+     "mins": 892,
+     "roadBlocks": 166
+    }
+   ],
+   [
+    13,
+    25,
+    {
+     "blocks": 72,
+     "mins": 387,
+     "roadBlocks": 72
+    }
+   ],
+   [
+    13,
+    27,
+    {
+     "blocks": 302,
+     "mins": 1640,
+     "roadBlocks": 299
+    }
+   ],
+   [
+    13,
+    28,
+    {
+     "blocks": 267,
+     "mins": 1505,
+     "roadBlocks": 254
+    }
+   ],
+   [
+    13,
+    30,
+    {
+     "blocks": 267,
+     "mins": 1505,
+     "roadBlocks": 254
+    }
+   ],
+   [
+    13,
+    31,
+    {
+     "blocks": 313,
+     "mins": 1699,
+     "roadBlocks": 310
+    }
+   ],
+   [
+    13,
+    32,
+    {
+     "blocks": 314,
+     "mins": 1763,
+     "roadBlocks": 300
+    }
+   ],
+   [
+    14,
+    15,
+    {
+     "blocks": 119,
+     "mins": 640,
+     "roadBlocks": 119
+    }
+   ],
+   [
+    14,
+    17,
+    {
+     "blocks": 226,
+     "mins": 1349,
+     "roadBlocks": 201
+    }
+   ],
+   [
+    14,
+    18,
+    {
+     "blocks": 257,
+     "mins": 1382,
+     "roadBlocks": 257
+    }
+   ],
+   [
+    14,
+    21,
+    {
+     "blocks": 278,
+     "mins": 1538,
+     "roadBlocks": 270
+    }
+   ],
+   [
+    14,
+    24,
+    {
+     "blocks": 209,
+     "mins": 1124,
+     "roadBlocks": 209
+    }
+   ],
+   [
+    14,
+    25,
+    {
+     "blocks": 116,
+     "mins": 624,
+     "roadBlocks": 116
+    }
+   ],
+   [
+    14,
+    27,
+    {
+     "blocks": 344,
+     "mins": 1876,
+     "roadBlocks": 339
+    }
+   ],
+   [
+    14,
+    28,
+    {
+     "blocks": 311,
+     "mins": 1742,
+     "roadBlocks": 298
+    }
+   ],
+   [
+    14,
+    30,
+    {
+     "blocks": 309,
+     "mins": 1742,
+     "roadBlocks": 294
+    }
+   ],
+   [
+    14,
+    31,
+    {
+     "blocks": 357,
+     "mins": 1935,
+     "roadBlocks": 354
+    }
+   ],
+   [
+    14,
+    32,
+    {
+     "blocks": 358,
+     "mins": 2000,
+     "roadBlocks": 344
+    }
+   ],
+   [
+    15,
+    17,
+    {
+     "blocks": 111,
+     "mins": 731,
+     "roadBlocks": 86
+    }
+   ],
+   [
+    15,
+    18,
+    {
+     "blocks": 139,
+     "mins": 753,
+     "roadBlocks": 138
+    }
+   ],
+   [
+    15,
+    21,
+    {
+     "blocks": 169,
+     "mins": 909,
+     "roadBlocks": 169
+    }
+   ],
+   [
+    15,
+    24,
+    {
+     "blocks": 135,
+     "mins": 726,
+     "roadBlocks": 135
+    }
+   ],
+   [
+    15,
+    25,
+    {
+     "blocks": 147,
+     "mins": 790,
+     "roadBlocks": 147
+    }
+   ],
+   [
+    15,
+    27,
+    {
+     "blocks": 239,
+     "mins": 1312,
+     "roadBlocks": 234
+    }
+   ],
+   [
+    15,
+    28,
+    {
+     "blocks": 245,
+     "mins": 1387,
+     "roadBlocks": 232
+    }
+   ],
+   [
+    15,
+    30,
+    {
+     "blocks": 232,
+     "mins": 1312,
+     "roadBlocks": 220
+    }
+   ],
+   [
+    15,
+    31,
+    {
+     "blocks": 251,
+     "mins": 1371,
+     "roadBlocks": 247
+    }
+   ],
+   [
+    15,
+    32,
+    {
+     "blocks": 280,
+     "mins": 1570,
+     "roadBlocks": 268
+    }
+   ],
+   [
+    17,
+    18,
+    {
+     "blocks": 78,
+     "mins": 554,
+     "roadBlocks": 53
+    }
+   ],
+   [
+    17,
+    21,
+    {
+     "blocks": 90,
+     "mins": 489,
+     "roadBlocks": 89
+    }
+   ],
+   [
+    17,
+    24,
+    {
+     "blocks": 79,
+     "mins": 860,
+     "roadBlocks": 46
+    }
+   ],
+   [
+    17,
+    25,
+    {
+     "blocks": 243,
+     "mins": 1473,
+     "roadBlocks": 212
+    }
+   ],
+   [
+    17,
+    27,
+    {
+     "blocks": 271,
+     "mins": 1495,
+     "roadBlocks": 264
+    }
+   ],
+   [
+    17,
+    28,
+    {
+     "blocks": 346,
+     "mins": 1925,
+     "roadBlocks": 334
+    }
+   ],
+   [
+    17,
+    30,
+    {
+     "blocks": 298,
+     "mins": 1634,
+     "roadBlocks": 292
+    }
+   ],
+   [
+    17,
+    31,
+    {
+     "blocks": 283,
+     "mins": 1554,
+     "roadBlocks": 277
+    }
+   ],
+   [
+    17,
+    32,
+    {
+     "blocks": 303,
+     "mins": 1876,
+     "roadBlocks": 257
+    }
+   ],
+   [
+    18,
+    21,
+    {
+     "blocks": 84,
+     "mins": 452,
+     "roadBlocks": 84
+    }
+   ],
+   [
+    18,
+    24,
+    {
+     "blocks": 157,
+     "mins": 1414,
+     "roadBlocks": 99
+    }
+   ],
+   [
+    18,
+    25,
+    {
+     "blocks": 263,
+     "mins": 1441,
+     "roadBlocks": 258
+    }
+   ],
+   [
+    18,
+    27,
+    {
+     "blocks": 204,
+     "mins": 1333,
+     "roadBlocks": 160
+    }
+   ],
+   [
+    18,
+    28,
+    {
+     "blocks": 301,
+     "mins": 1903,
+     "roadBlocks": 248
+    }
+   ],
+   [
+    18,
+    30,
+    {
+     "blocks": 235,
+     "mins": 1500,
+     "roadBlocks": 191
+    }
+   ],
+   [
+    18,
+    31,
+    {
+     "blocks": 215,
+     "mins": 1392,
+     "roadBlocks": 171
+    }
+   ],
+   [
+    18,
+    32,
+    {
+     "blocks": 237,
+     "mins": 1715,
+     "roadBlocks": 155
+    }
+   ],
+   [
+    21,
+    24,
+    {
+     "blocks": 127,
+     "mins": 1295,
+     "roadBlocks": 18
+    }
+   ],
+   [
+    21,
+    25,
+    {
+     "blocks": 292,
+     "mins": 1597,
+     "roadBlocks": 287
+    }
+   ],
+   [
+    21,
+    27,
+    {
+     "blocks": 296,
+     "mins": 1602,
+     "roadBlocks": 294
+    }
+   ],
+   [
+    21,
+    28,
+    {
+     "blocks": 375,
+     "mins": 2032,
+     "roadBlocks": 372
+    }
+   ],
+   [
+    21,
+    30,
+    {
+     "blocks": 323,
+     "mins": 1742,
+     "roadBlocks": 322
+    }
+   ],
+   [
+    21,
+    31,
+    {
+     "blocks": 308,
+     "mins": 1667,
+     "roadBlocks": 306
+    }
+   ],
+   [
+    21,
+    32,
+    {
+     "blocks": 328,
+     "mins": 1984,
+     "roadBlocks": 287
+    }
+   ],
+   [
+    24,
+    25,
+    {
+     "blocks": 237,
+     "mins": 1274,
+     "roadBlocks": 237
+    }
+   ],
+   [
+    24,
+    27,
+    {
+     "blocks": 375,
+     "mins": 2038,
+     "roadBlocks": 371
+    }
+   ],
+   [
+    24,
+    28,
+    {
+     "blocks": 380,
+     "mins": 2113,
+     "roadBlocks": 367
+    }
+   ],
+   [
+    24,
+    30,
+    {
+     "blocks": 366,
+     "mins": 2038,
+     "roadBlocks": 353
+    }
+   ],
+   [
+    24,
+    31,
+    {
+     "blocks": 386,
+     "mins": 2097,
+     "roadBlocks": 382
+    }
+   ],
+   [
+    24,
+    32,
+    {
+     "blocks": 415,
+     "mins": 2296,
+     "roadBlocks": 403
+    }
+   ],
+   [
+    25,
+    27,
+    {
+     "blocks": 328,
+     "mins": 1785,
+     "roadBlocks": 324
+    }
+   ],
+   [
+    25,
+    28,
+    {
+     "blocks": 111,
+     "mins": 1183,
+     "roadBlocks": 2
+    }
+   ],
+   [
+    25,
+    30,
+    {
+     "blocks": 292,
+     "mins": 1650,
+     "roadBlocks": 277
+    }
+   ],
+   [
+    25,
+    31,
+    {
+     "blocks": 340,
+     "mins": 1844,
+     "roadBlocks": 337
+    }
+   ],
+   [
+    25,
+    32,
+    {
+     "blocks": 340,
+     "mins": 1908,
+     "roadBlocks": 325
+    }
+   ],
+   [
+    27,
+    28,
+    {
+     "blocks": 357,
+     "mins": 1925,
+     "roadBlocks": 356
+    }
+   ],
+   [
+    27,
+    30,
+    {
+     "blocks": 107,
+     "mins": 823,
+     "roadBlocks": 61
+    }
+   ],
+   [
+    27,
+    31,
+    {
+     "blocks": 13,
+     "mins": 70,
+     "roadBlocks": 13
+    }
+   ],
+   [
+    27,
+    32,
+    {
+     "blocks": 41,
+     "mins": 419,
+     "roadBlocks": 4
+    }
+   ],
+   [
+    28,
+    30,
+    {
+     "blocks": 308,
+     "mins": 1720,
+     "roadBlocks": 296
+    }
+   ],
+   [
+    28,
+    31,
+    {
+     "blocks": 369,
+     "mins": 1984,
+     "roadBlocks": 369
+    }
+   ],
+   [
+    28,
+    32,
+    {
+     "blocks": 357,
+     "mins": 1978,
+     "roadBlocks": 346
+    }
+   ],
+   [
+    30,
+    31,
+    {
+     "blocks": 118,
+     "mins": 882,
+     "roadBlocks": 72
+    }
+   ],
+   [
+    30,
+    32,
+    {
+     "blocks": 66,
+     "mins": 403,
+     "roadBlocks": 57
+    }
+   ],
+   [
+    31,
+    32,
+    {
+     "blocks": 52,
+     "mins": 478,
+     "roadBlocks": 15
+    }
+   ]
+  ],
+  "cityN": 96
+ },
+ "routesMs": 5594,
+ "clock": {
+  "steps": [
+   1,
+   2,
+   4
+  ],
+  "regular": 1,
+  "pick": 2,
+  "from": "file",
+  "beatMs": 500,
+  "minPerCell": 0.084,
+  "FN": 128,
+  "paved": 0.5
+ },
+ "errs": []
+}
