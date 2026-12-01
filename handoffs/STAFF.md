@@ -1,4 +1,13 @@
 STAFF 4 (staff4-01gkdyus, took over from STAFF 3's HANDOFF READY): rule 499(h)(k), rule 502(d). Written only by this lane.
+*** 12/1 LATEST -- BUILD 12/1a - THE CAMP FEARS GUNS (e919f537c), BUILT, NOT YET SEEN (rule 502(d)). Record:
+records/BOHEMIA_STAFF_FOUR_THE_CAMP_FEARS_GUNS_12_1_26.md. VOTE staff4-the-camp-fears-guns-12-1. ***
+CAUSE: staffTile's danger was dangerAt (BB's PotentialDanger), which skips every gun; a strapped pistol (rule 489) was invisible.
+NOW staffShotsAt + staffGunOf (slices/BOHEMIA_FIGHT.html beside staffTile; exported on FIGHT._t): each gun of theirs that could shoot
+the tile next turn adds the fight's own chanceWith there (cover, the cart's facing at that tile, a shield in front, storeys, band),
+one step short half; ai.json staff_ground shot 25, shot_step 0.5. S13 (30 fights, day 20): in the open 22.6% -> 14.0%, shots on the
+camp 4.1 -> 2.6 a fight, camp dead 50.0% -> 27.8%; S12 unchanged. Phone proof tools/bohemia_staff_fear_guns_on_the_phone.js
+(advance 14 days first: day one's crews carry no guns; the bounty squad). NOT DONE: the cart still faces the nearest foe (turning it
+to the gun needs his body to turn too: the UI's facing); standing in the line of a shot at one of his men is not weighed.
 *** 11/30 LATEST -- BUILD 11/30s - EARNED THE BATTLE BROTHERS WAY (9db61f0f0), BUILT, NOT YET SEEN (rule 499(h), 499(k)). Record:
 records/BOHEMIA_STAFF_FOUR_EARNED_THE_BATTLE_BROTHERS_WAY_11_30_26.md. VOTE staff4-earned-the-battle-brothers-way-11-30. ***
 (a) 16 of 18 followers open by Battle Brothers' own requirement (retinue.json earn: 'bb' word for word, 'as_bb'); the Scavenger open
@@ -14,10 +23,9 @@ about 19 letters the tag runs under the phone (seen).
 (c) GATE FOLLOWERS ARE EARNED 11/0, IN THE SUITE NOW (STAFF 3 never registered it); AS_BB_FLOOR 16 may only rise. SETTLEMENT
 SCREEN's hall-hire leg re-aimed to earn first (red since 11/30d). THE STAFF FIGHT TOO: the full S10 runs past 10 min on this box
 (--quick 38/0). Phone proof tools/bohemia_staff_followers_earned_on_the_phone.js [--alpha] F1-F5.
-NEXT, IN ORDER: (1) RULE 502(d) THE CAMP'S PEOPLE FEAR GUNS (Paolo angry 11/30: 'My staff are not optimized to be scared of ranged
-weapons'): out of a shooter's line, behind the cart or cover, never in the open against guns (ai.json staff_ground, staffGround in
-the fight); (2) the end screen's row walked on the phone (needs a beast fight; a hunt job's fight); (3) the Cook and the Alchemist
-the day food has kinds and the game crafts; (4) STAFF 3's list: his fist on the handle, the fold of this lane's blocks.
+NEXT, IN ORDER: (1) DONE 12/1a, see above; (2) the end screen's row walked on the phone (needs a beast fight; a hunt job's fight);
+(3) the cart turned to the gun with his body (with CHARACTER/COMBAT's facing); (4) the Cook and the Alchemist the day food has kinds
+and the game crafts; (5) STAFF 3's list: his fist on the handle, the fold of this lane's blocks.
 [bb Battle Brothers: each follower's page names one thing you did; do it and he is yours to buy; a slot that opens empty is said once]
 [analog horror: DESI's face in the corner of the map, a helmet and a flat mouth, saying the valley has a word for you now]
 
