@@ -45,6 +45,7 @@
     "shield": "Wooden Shield",
     "look": "boss_pot_0"
    },
+   "rises": {"from": 60, "per": 12, "max": 8, "guards": ["militia_captain", "brigand_marauder"], "draft": true, "why": "BOSSES 12/1, rule 502: measured against five killers (records/BOHEMIA_BOSSES_NO_BOSS_A_SURE_WIN_12_1_26.md)"},
    "crew": [
     "militia",
     "militia",
@@ -148,6 +149,7 @@
     "shield": null,
     "look": "boss_tap_0"
    },
+   "rises": {"from": 60, "per": 12, "max": 8, "guards": ["brigand_marauder", "brigand_marksman"], "draft": true, "why": "BOSSES 12/1, rule 502: measured against five killers (records/BOHEMIA_BOSSES_NO_BOSS_A_SURE_WIN_12_1_26.md)"},
    "crew": [
     "lower_brigand_marksman",
     "lower_brigand_marksman",
@@ -256,6 +258,7 @@
     "shield": null,
     "look": "boss_filter_0"
    },
+   "rises": {"from": 60, "per": 8, "max": 12, "guards": ["fallen_hero", "armored_wiederganger"], "draft": true, "why": "BOSSES 12/1, rule 502: measured against five killers (records/BOHEMIA_BOSSES_NO_BOSS_A_SURE_WIN_12_1_26.md)"},
    "crew": [
     "wiederganger",
     "wiederganger",
@@ -376,6 +379,7 @@
     "look": "boss_burn_0",
     "says": "Warm costs. Everybody pays the Burn."
    },
+   "rises": {"from": 60, "per": 12, "max": 8, "guards": ["brigand_marauder", "brigand_raider"], "draft": true, "why": "BOSSES 12/1, rule 502: measured against five killers (records/BOHEMIA_BOSSES_NO_BOSS_A_SURE_WIN_12_1_26.md)"},
    "crew": [
     "brigand_thug",
     "brigand_thug",
@@ -483,6 +487,7 @@
     "look": "boss_surveyor_0",
     "says": "Every street has a price. I sell it by the piece."
    },
+   "rises": {"from": 60, "per": 12, "max": 6, "guards": ["bounty_hunter", "mercenary"], "draft": true, "why": "BOSSES 12/1, rule 502: measured against five killers (records/BOHEMIA_BOSSES_NO_BOSS_A_SURE_WIN_12_1_26.md)"},
    "crew": [
     "bounty_hunter_marksman",
     "bounty_hunter_marksman",
@@ -598,6 +603,7 @@
     "look": "boss_climb_0",
     "says": "Going up? Not you."
    },
+   "rises": {"from": 60, "per": 12, "max": 8, "guards": ["brigand_raider", "brigand_marksman"], "draft": true, "why": "BOSSES 12/1, rule 502: measured against five killers (records/BOHEMIA_BOSSES_NO_BOSS_A_SURE_WIN_12_1_26.md)"},
    "crew": [
     "brigand_raider",
     "brigand_raider",
@@ -737,6 +743,7 @@
     "look": "boss_locksmith_0",
     "says": "Every door is mine. You want in? Knock."
    },
+   "rises": {"from": 60, "per": 12, "max": 8, "guards": ["brigand_raider", "mercenary"], "draft": true, "why": "BOSSES 12/1, rule 502: measured against five killers (records/BOHEMIA_BOSSES_NO_BOSS_A_SURE_WIN_12_1_26.md)"},
    "crew": [
     "brigand_thug",
     "brigand_thug",
@@ -849,6 +856,7 @@
     "look": "boss_charge_0",
     "says": "You want a door? I make doors."
    },
+   "rises": {"from": 60, "per": 12, "max": 8, "guards": ["brigand_marauder", "brigand_raider"], "draft": true, "why": "BOSSES 12/1, rule 502: measured against five killers (records/BOHEMIA_BOSSES_NO_BOSS_A_SURE_WIN_12_1_26.md)"},
    "crew": [
     "lower_brigand_raider",
     "brigand_thug",
@@ -965,6 +973,7 @@
     "look": "boss_machinist_0",
     "says": "Pipe, a cap, a nail. That's a gun. That's my gun."
    },
+   "rises": {"from": 60, "per": 12, "max": 8, "guards": ["mercenary_marksman", "brigand_marauder"], "draft": true, "why": "BOSSES 12/1, rule 502: measured against five killers (records/BOHEMIA_BOSSES_NO_BOSS_A_SURE_WIN_12_1_26.md)"},
    "crew": [
     "brigand_marksman",
     "lower_brigand_marksman",

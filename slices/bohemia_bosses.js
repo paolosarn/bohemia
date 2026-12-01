@@ -332,6 +332,12 @@
     var band = [b.boss.kind].concat(b.crew || []);
     /* __THE_HARD_PLACES__ (rule 493(c)): his lair's guards stand with him, a fixed fight whatever the day (Battle Brothers' legendary places) */
     if (b.lair && b.lair.guards) b.lair.guards.forEach(function (g) { for (var gi = 0; gi < (g.count | 0); gi++) band.push(g.kind); });
+    /* __HIS_MEN_RISE_WITH_YOUR_NAME__ (BOSSES 12/1, rule 502: 'no boss a sure win for a geared company'; Paolo 11/30: 'there's no
+       scaling, there's no more enemies'). MEASURED: bosses one to nine, no lair, were won 100 in 100 by five killers at level 8 and at
+       14, nobody even struck down. Battle Brothers first: a party's strength follows the company's. A crew no stronger than a fresh
+       start meets him as he always stood; past the row's 'from', one more of his own ('guards', in turn) stands with him every 'per' of
+       the company's strength (the game's own number, BohemiaJobKinds.strength()), at most 'max'. */
+    var rose = risesFor(b); for (var ri = 0; ri < rose; ri++) band.push(b.rises.guards[ri % b.rises.guards.length]);
     msg.party = msg.party || {};
     msg.party.band = band.slice(); msg.party.count = band.length; msg.party.rolled = true; msg.party.boss = true;
     /* BOSSES 11/28 (the lairs worth it): the lair's own day, so its men are the same men whatever the day he comes (the row's lair.days,
@@ -343,8 +349,14 @@
     msg.roster = band.map(function (id) { return { arch: 'human' }; });
     msg.boss = { n: b.n, kind: b.boss.kind, name: b.boss.name || b.n, title: b.boss.title || null, hp_x: +b.boss.hp_x || 1, weapon: b.boss.weapon || null,
       shield: b.boss.shield || null, look: b.boss.look || null, lesson: b.lesson || null, tip: b.tip || null, board: b.board || null, place: b.place && b.place.name, draft: true };
-    root.__BOSS_DRESSED = { n: b.n, band: band.slice(), board: b.board, look: b.boss.look || null, at: Date.now() };
+    root.__BOSS_DRESSED = { n: b.n, band: band.slice(), board: b.board, look: b.boss.look || null, rose: rose, strength: RISE_AT, at: Date.now() };
     return true;
+  }
+  var RISE_AT = null;
+  function risesFor(b) {   /* __HIS_MEN_RISE_WITH_YOUR_NAME__: how many of his own rise for the company he meets */
+    var R = b && b.rises; RISE_AT = null; if (!R || !R.guards || !R.guards.length) return 0;
+    var st = 0; try { var cs = root.BohemiaJobKinds && BohemiaJobKinds.strength ? BohemiaJobKinds.strength() : null; st = cs && cs.strength > 0 ? +cs.strength : 0; } catch (e) { st = 0; }
+    RISE_AT = st; return Math.max(0, Math.min(R.max | 0, Math.floor((st - (+R.from || 0)) / Math.max(1, +R.per || 14))));
   }
   /* his card (RUN's meet card, __THE_BOSSES__ hook): his face, talking, his title and the one thing to know, over the card's men */
   function onCard(el, msg) {

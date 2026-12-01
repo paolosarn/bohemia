@@ -8885,6 +8885,10 @@ GATES = [
      "lairs, Battle Brothers' legendary places as the model (a fixed fight far bigger than an ordinary one, a prize no shop sells): seven "
      "of his own a tier up with a champion, about eleven round him, a hoard growing up the ladder (D1); THE PLATE played for real stands 11 "
      "(F1) and his fall pays his hoard once and says it on his card (H1). Planted: no champion, his old four, an unpaid hoard. under 10 min", True),
+    ('NO BOSS A SURE WIN', ['node', 'gates/no_boss_a_sure_win_gate.js'],
+     "BOSSES gate, 12/1, rule 502 (Paolo 11/30: 'I'm still facing like one or two enemies'): EYES' five killers at their best against every "
+     "boss who fights, his men rising with the company (slices/bohemia_bosses.js risesFor): none a sure win, each costs men (S1); a fresh "
+     "crew meets him as he stood (S2); at strength 201 each of bosses 1 to 9 stands with more than his crew (S3). Planted fails. about 3 min", True),
     ('THE SOIL', ['node', 'gates/the_soil_gate.js'],
      "BOSSES gate, 11/29, the routine 'BOSSES: 19 and up, each a building' (rules 482, 493, 497): THE SOIL, the ladder's 20th and act two's "
      "first: his rows, YOUR FIELDS earned by his SOW alone (home_base.json unlocks, ECONOMY's worth, the lot catalogue), his pictures (D1); "

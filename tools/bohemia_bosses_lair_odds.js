@@ -20,9 +20,12 @@ const ROOT = path.join(__dirname, '..');
 const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
 
 /* the band, as the row hands it (slices/bohemia_bosses.js dress(): [him].concat(crew), then the lair's guards, count each) */
-function bandOf(B) {
+function bandOf(B, strength) {
   const band = [B.boss.kind].concat(B.crew || []);
   (B.lair && B.lair.guards || []).forEach(g => { for (let q = 0; q < (g.count | 0); q++) band.push(g.kind); });
+  /* his men rise with the company's strength (slices/bohemia_bosses.js risesFor, the row's 'rises'; the strength is EYES' measure of the
+     company, records/BOHEMIA_EYES_TWO_FIVE_KILLERS_AND_THE_JOB_KINDS_11_27_26.md: L8 141, L11 171, L14 201) */
+  const R = B.rises; if (R && R.guards && R.guards.length && strength > 0) { const n = Math.max(0, Math.min(R.max | 0, Math.floor((strength - (+R.from || 0)) / Math.max(1, +R.per || 14)))); for (let q = 0; q < n; q++) band.push(R.guards[q % R.guards.length]); }
   return band;
 }
 
@@ -33,7 +36,7 @@ async function worker(jobs, rowsFile) {
   const out = [];
   for (const j of jobs) {
     const B = rows[j.i], men = companies[j.company] || (companies[j.company] = JSON.parse(fs.readFileSync(j.company, 'utf8')));
-    const band = bandOf(B), days = (B.lair && +B.lair.days) || 60;
+    const band = bandOf(B, j.strength), days = (B.lair && +B.lair.days) || +process.env.ODDS_DAYS || 60;
     ctx.setSeed(j.seed + j.k);
     F.setup({ auto: true, formation: null, company: men, cap: men.length, days: days,
       party: { faction: 'brigands', count: band.length, band: band.slice(), rolled: true, boss: true, days: days, difficulty: 1 },
@@ -57,9 +60,13 @@ if (process.argv[2] === '--worker') {
   const [a, b] = String(arg('--bosses', '10-18')).split('-').map(Number), N = +arg('--n', 16), W = +arg('--workers', 4), SEED = +arg('--seed', 9100);
   const rowsFile = path.resolve(arg('--rows', path.join(ROOT, 'records/target/bb/boss_act_one.json')));
   /* by place in the file, so a trial file may carry a lair's variants after the ladder (a row's 'variant' names it) */
-  const all = JSON.parse(fs.readFileSync(rowsFile, 'utf8')).bosses.map((r, i) => Object.assign({ i }, r)).slice(a - 1, b).filter(r => r.lair);
+  /* --all (BOSSES 12/1, rule 502: 'no boss a sure win for a geared company'): every boss who fights, lair or not (THE MIDWIFE is met) */
+  const MEET = new Set(JSON.parse(fs.readFileSync(path.join(ROOT, 'records/target/bb/boss_map.json'), 'utf8')).bosses.filter(m => m.how === 'meet').map(m => m.n));
+  const ALL = process.argv.indexOf('--all') > 0;
+  const all = JSON.parse(fs.readFileSync(rowsFile, 'utf8')).bosses.map((r, i) => Object.assign({ i }, r)).slice(a - 1, b).filter(r => ALL ? (r.boss && r.boss.kind && !MEET.has(r.n)) : r.lair);
   const jobs = [];
-  for (const c of companies) for (const B of all) for (let k = 0; k < N; k++) jobs.push({ i: B.i, boss: B.n + (B.variant ? ' ' + B.variant : ''), company: c, k, seed: SEED });
+  const STR = String(arg('--strength', '')).split(',').map(Number);   /* the company's strength, one a company file, in its order */
+  for (const [ci, c] of companies.entries()) for (const B of all) for (let k = 0; k < N; k++) jobs.push({ i: B.i, boss: B.n + (B.variant ? ' ' + B.variant : ''), company: c, k, seed: SEED, strength: STR[ci] || 0 });
   const tmp = fs.mkdtempSync(path.join(require('os').tmpdir(), 'lairodds-'));
   const parts = Array.from({ length: W }, () => []); jobs.forEach((j, i) => parts[i % W].push(j));
   const t0 = Date.now();

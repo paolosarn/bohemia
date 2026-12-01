@@ -1,5 +1,13 @@
 # BOSSES (written only by the BOSSES lane)
 
+## BOSSES, 12/1/26: NO BOSS A SURE WIN (rule 502; ask row 823), BUILD 12/1zt
+Record: records/BOHEMIA_BOSSES_NO_BOSS_A_SURE_WIN_12_1_26.md. Gate: NO BOSS A SURE WIN (new, 6/0, about 3 min).
+- boss_act_one.json bosses 1-9 'rises' {from 60, per, max, guards}; slices/bohemia_bosses.js risesFor() reads BohemiaJobKinds.strength().
+- tools/bohemia_bosses_lair_odds.js --all (every boss who fights) and --strength (one a company file); the walk records R.dressed.
+- FOR EYES 2 (502(c)): a strong company on the real page against bosses 1-9 (the headless proof uses the same rows and formula).
+- NEXT: THE SOIL's own body (the men's tool); THE SEED (21) and act two in the ladder's order, each a building at your place (497),
+  each measured with --all so none is a sure win.
+
 ## BOSSES, 11/29/26: THE SOIL (20), ACT TWO'S FIRST, AND YOUR FIELDS AT YOUR PLACE (the routine 'BOSSES: 19 and up, each a building'; rule 497; ask row 791), BUILD 11/29v
 Record: records/BOHEMIA_BOSSES_THE_SOIL_11_29_26.md. Gates: THE SOIL (new, 10/0, about 7 min), THE LAIRS ARE WORTH IT (ten lairs, 10/0).
 - Rows: boss_map.json row 20 (act 2; WHAT ACT TWO IS IS UNRULED, his sign follows THE MIDWIFE's); boss_act_one.json THE SOIL (the one
