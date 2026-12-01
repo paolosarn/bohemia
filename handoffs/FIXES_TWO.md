@@ -4,7 +4,17 @@
 # FIXES FOUR (the chat answers to 'fixes 4', 11/27; FIXES 3 wrote HANDOFF READY at 02:13 11/27) carries this file on: same job, blocks named FIXES FOUR.
 # FIXES FIVE (the chat answers to 'fixes 5', 11/27; FIXES 4 wrote HANDOFF READY 11/27) carries this file on: same job, blocks named FIXES FIVE.
 # FIXES SIX (the chat answers to 'fixes 6', 11/28; FIXES 5 wrote HANDOFF READY 11/28) carries this file on: same job, blocks named FIXES SIX.
-FIXES SIX (session_01GKDyusWv8GAMztcUjyBUzh): 11/29 (e) LATEST -- HANDOFF READY (this session's context is long: the next round goes to a
+FIXES SIX (session_01GKDyusWv8GAMztcUjyBUzh): 12/1 (f) LATEST -- HANDOFF READY, NOT STARTED: the coordinator's routine of 12/1 23:31 UTC
+('Paolo said go: next round') came to a session whose context is spent, so it goes to a fresh FIXES session whole, from this line:
+THE ASK: the suite's reds on main now, at the root (rule 495), bugs he can feel first; BESTIARY 6 names some: MEET BEFORE YOU FIGHT (its
+leg 9/6), EVERYONE IN THE FIGHT HOLDS (E2), and THE PATCH LAYERS' census (the FIGHT page's hook lines, and a pasted 'fill' copy); then
+the full suite ONCE and its line. FOR THE SUITE, read section 11 of records/BOHEMIA_FIXES_SIX_THE_LAST_OF_THE_NEW_REDS_11_28_26.md first:
+a 10-minute foreground window cannot hold it as the runner is built (559 slow gates; every solo first; 17 over the window). Walk it in
+steps with BOHEMIA_SUITE_DONE (commit the slim done list each step), quick gates first, solos last, a gate cut twice set aside as OVER THE
+WINDOW and named, the new reds confirmed alone; or first ask PLUMBER whether the runner has those changes by now. The last line:
+sha 3bca2e0ac, 726 answered (505 green, 221 red), 560 never ran. Never send_later or anything that waits on a tap.
+
+FIXES SIX (session_01GKDyusWv8GAMztcUjyBUzh): 11/29 (e) -- HANDOFF READY (this session's context is long: the next round goes to a
 fresh FIXES session on this block). [the 15] round one: BUILD 11/29b - THEY TALK LIKE THEY SHOULD live-bound (3170ffe02): the map's
 inlined enemy talk was behind engine/bohemia_hostiles.js (Spanglish 2 in 6 against his 1 in 8), resynced with followers and ambitions.
 FIXED: TOOL IDEMPOTENT, SILENT MOMENTS, A JOB HAS ONE DOOR, THE VOICE IS HIS WORDS (+ THE KINDS HE MEETS); NOTHING POPS green alone;
