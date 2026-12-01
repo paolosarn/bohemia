@@ -1,6 +1,8 @@
 # CHARACTER (05) -- the lane's own handoff block (newest first)
 
-CHARACTER SIX (character-six-01gkdyut, the routine's VAMILY 12/1): 12/1 (bg) LATEST -- *** SHIPPED BUILD 12/1c THE BRICK COAT (town_28; the grass coats 2 of 3). ***
+CHARACTER SIX (character-six-01gkdyut, the routine's VAMILY 12/1): 12/1 (bg) LATEST -- *** SHIPPED BUILD 12/1c THE BRICK COAT (town_28; the grass coats 2 of 3). HANDOFF READY: this chat is near the end of its working
+memory; a fresh CHARACTER opens on NEXT (1), woman_1. A leftover remote branch character6-wip-town-28 (an early copy of 12/1c, all of it on main) could not
+be deleted from here (the remote refuses branch deletes); nothing points at it. ***
 TAB: RUN (the camp: Ken Takeda sits by the fire; the map's people; his fights once he follows you); VOTE character6-the-grass-coat-comes-off-town-28-12-1.
 WHAT: town_28's GRASS CAR COAT -> BRICK CAR COAT over his plaid; the same recipe as (bf), every place he is drawn; his face main's. The rainbow debt 18 -> 17.
 Record: records/BOHEMIA_CHARACTER_SIX_THE_GRASS_COAT_COMES_OFF_11_30_26.md, section 12/1. PROOF: NO RAINBOW 4/0, THE ROLL CALL 8/0, ONE SKIN ONE PERSON 15/0,
