@@ -1,6 +1,18 @@
 # EYES (eyes and ears: plays the build the way he will and says what is true) -- written only by EYES, newest first
 # (the older blocks are in handoffs/EYES_AND_EARS_ARCHIVE.md)
 
+EYES 2, 12/1 -- HANDOFF READY (rule 502(c), the coordinator's round; this session's context is at the line). DONE: THE BEFORE, every door
+into a fight entered from his seat (records/BOHEMIA_EYES_TWO_EVERY_DOOR_BEFORE_12_01_26.md, data records/eyes_every_door_12_01/): five
+and twelve L8 killers on the demo and the alpha: patrol/crew 8 and 10, caravan 4 to 6 (sized 6 to 8), job 7/11/13, lair 8 to 12; TWO MEN
+from the road's lone-man events that hunt him (crazed wanderer, casino bot) whatever the company, and the shakedown's card 2 bears
+against twelve. Row 825 to BESTIARY 6. STAFF 4's camp fears guns SEEN (822: 1 of 15 turns in the open).
+OWED, FIRST FOR THE NEXT EYES: THE AFTER, the round BESTIARY 6 ships its fix (handoffs/BESTIARY.md): node
+tools/bohemia_eyes_every_door_fights.js <out> with EYES_KILLERS=records/eyes_every_door_12_01/crew5_L8_late.json (then crew12_L8_late.json),
+EYES_WORLD=K7QM9X, EYES_PAGE=alpha for the alpha, EYES_DOORS split in runs of four doors (each run under 560 s): band:patrol,band:crew,
+band:caravan,hunt:crazed_wanderer / hunt:casino_security_bot,card:scavenger_shakedown,card:patrols_collide; say plainly whether killers
+still meet one or two anywhere. Known misses of the tool: toll_crew's card and the bounty squad's hunt came to no fight (twice).
+Also still open from 11/29: 792, 793, 794, 795, 798 P3, 804.
+
 EYES 2, 11/29 -- HANDOFF READY (this session's context is near the line; a fresh EYES takes the next 'EYES 2: walk the newest builds').
 DONE THIS ROUND (records/BOHEMIA_EYES_TWO_THE_NEWEST_BUILDS_11_29_26.md, stills records/eyes_newest_11_29/): his place plant to the
 desk both ways (497: 4 of 12 open, each locked one's line said by a face; the tank on the plot tapped; the way back); the hard gangs bite

@@ -1,0 +1,74 @@
+{
+ "page": "slices/BOHEMIA_DEMO.html",
+ "day": 40,
+ "clout": 500,
+ "who": {
+  "strength": {
+   "strength": 141,
+   "levels": 120,
+   "kit": 21,
+   "men": 5,
+   "counted": 5,
+   "armourRead": true
+  },
+  "men": [
+   "YOU L8",
+   "DESI L8",
+   "RAUL L8",
+   "TITO L8",
+   "BOOKIE L8"
+  ]
+ },
+ "rows": [
+  {
+   "door": "hunt:bounty_squad",
+   "fired": "no hunter made (true)",
+   "fight": null
+  },
+  {
+   "door": "hunt:casino_security_bot",
+   "fired": {
+    "hunter": "caught",
+    "sized": 2
+   },
+   "fight": {
+    "them": 2,
+    "mine": 5,
+    "kinds": {
+     "brigand_raider": 2
+    },
+    "champ": 0,
+    "boss": 0,
+    "theirHp": 150,
+    "theirArmour": 262,
+    "myHp": 481,
+    "myArmour": 2100,
+    "faction": "brigands",
+    "days": 40,
+    "result": "won"
+   }
+  },
+  {
+   "door": "card:scavenger_shakedown",
+   "fired": {
+    "card": "scavenger_shakedown"
+   },
+   "fight": null
+  },
+  {
+   "door": "card:toll_crew",
+   "fired": {
+    "card": "toll_crew"
+   },
+   "fight": null
+  },
+  {
+   "door": "card:patrols_collide",
+   "fired": {
+    "card": "patrols_collide"
+   },
+   "fight": null
+  }
+ ],
+ "errs": []
+}

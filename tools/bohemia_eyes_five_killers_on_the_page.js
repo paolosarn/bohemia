@@ -94,8 +94,10 @@ const log = (...a) => { const s = new Date().toISOString().slice(11, 19) + ' ' +
   /* EYES_EVAL='expr': one expression read in the map's frame after the company and the day are set (a probe of the game's own math) */
   if (process.env.EYES_EVAL) {
     await city().evaluate((D) => { T.day = D; if (typeof DAY !== 'undefined' && DAY) DAY.day = D; }, DAYS[0]);
+    await until(async () => city().evaluate(() => !!(window.BohemiaJobDanger && BohemiaJobDanger.ready && BohemiaJobDanger.ready())), 90000);   /* the fight's own rules loaded in the page */
+    await wait(3000);
     const v = await city().evaluate((x) => { try { return JSON.stringify((0, eval)(x)); } catch (e) { return 'THREW ' + String(e && e.stack || e).slice(0, 400); } }, process.env.EYES_EVAL);
-    log('eval', v.slice(0, 3000)); await browser.close(); return;
+    fs.writeFileSync(path.join(OUT, 'eval.json'), v); log('eval', v.slice(0, 600)); await browser.close(); return;
   }
   const all = { first, killers: KILLERS, days: [] };
   for (const D of DAYS) {

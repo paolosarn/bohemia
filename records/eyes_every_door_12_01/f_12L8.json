@@ -1,0 +1,168 @@
+{
+ "page": "slices/BOHEMIA_DEMO.html",
+ "day": 40,
+ "clout": 500,
+ "who": {
+  "strength": {
+   "strength": 338.4,
+   "levels": 288,
+   "kit": 50.4,
+   "men": 12,
+   "counted": 12,
+   "armourRead": true
+  },
+  "men": [
+   "YOU L8",
+   "DESI L8",
+   "RAUL L8",
+   "TITO L8",
+   "BOOKIE L8",
+   "OSO L8",
+   "MARCOS L8",
+   "CHEWY L8",
+   "LALO L8",
+   "GRIZ L8",
+   "DEUCE L8",
+   "NENO L8"
+  ]
+ },
+ "rows": [
+  {
+   "door": "band:patrol",
+   "fired": {
+    "party": "Custom:patrol:62,62",
+    "faction": "Custom",
+    "sized": 10
+   },
+   "fight": {
+    "them": 10,
+    "mine": 12,
+    "kinds": {
+     "brigand_leader": 1,
+     "brigand_thug": 2,
+     "brigand_marksman": 2,
+     "brigand_raider": 3,
+     "brigand_poacher": 2
+    },
+    "champ": 0,
+    "boss": 0,
+    "theirHp": 665,
+    "theirArmour": 1107,
+    "myHp": 1191,
+    "myArmour": 5040,
+    "faction": "brigands",
+    "days": 40,
+    "result": "won"
+   }
+  },
+  {
+   "door": "band:crew",
+   "fired": {
+    "party": "Caravans:crew:82,58",
+    "faction": "Caravans",
+    "sized": 10
+   },
+   "fight": {
+    "them": 10,
+    "mine": 12,
+    "kinds": {
+     "brigand_leader": 1,
+     "brigand_thug": 4,
+     "brigand_marksman": 3,
+     "brigand_poacher": 1,
+     "brigand_marauder": 1
+    },
+    "champ": 0,
+    "boss": 0,
+    "theirHp": 670,
+    "theirArmour": 1092,
+    "myHp": 1191,
+    "myArmour": 5040,
+    "faction": "brigands",
+    "days": 40,
+    "result": "won"
+   }
+  },
+  {
+   "door": "band:caravan",
+   "fired": {
+    "party": "Anarchists:caravan:58,17",
+    "faction": "Anarchists",
+    "sized": 8
+   },
+   "fight": {
+    "them": 5,
+    "mine": 12,
+    "kinds": {
+     "keeper_feral": 1,
+     "keeper_reaver": 1,
+     "keeper_drummer": 3
+    },
+    "champ": 0,
+    "boss": 0,
+    "theirHp": 570,
+    "theirArmour": 480,
+    "myHp": 1191,
+    "myArmour": 5040,
+    "faction": "keepers",
+    "days": 40,
+    "result": "won"
+   }
+  },
+  {
+   "door": "hunt:crazed_wanderer",
+   "fired": {
+    "hunter": "caught",
+    "sized": 2
+   },
+   "fight": {
+    "them": 2,
+    "mine": 12,
+    "kinds": {
+     "watch_captain": 1,
+     "watch_siren": 1
+    },
+    "champ": 0,
+    "boss": 0,
+    "theirHp": 120,
+    "theirArmour": 207,
+    "myHp": 1191,
+    "myArmour": 5040,
+    "faction": "watch",
+    "days": 40,
+    "result": "won"
+   }
+  },
+  {
+   "door": "hunt:casino_security_bot",
+   "fired": {
+    "hunter": "caught",
+    "sized": 2
+   },
+   "fight": null
+  },
+  {
+   "door": "card:scavenger_shakedown",
+   "fired": {
+    "card": "scavenger_shakedown"
+   },
+   "fight": {
+    "them": 2,
+    "mine": 12,
+    "kinds": {
+     "short_faced_bear": 2
+    },
+    "champ": 0,
+    "boss": 0,
+    "theirHp": 950,
+    "theirArmour": 0,
+    "myHp": 1191,
+    "myArmour": 5040,
+    "faction": "bears",
+    "days": 40,
+    "result": "won"
+   }
+  }
+ ],
+ "errs": []
+}

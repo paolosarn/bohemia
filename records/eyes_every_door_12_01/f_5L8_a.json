@@ -1,0 +1,129 @@
+{
+ "page": "slices/BOHEMIA_DEMO.html",
+ "day": 40,
+ "clout": 500,
+ "who": {
+  "strength": {
+   "strength": 141,
+   "levels": 120,
+   "kit": 21,
+   "men": 5,
+   "counted": 5,
+   "armourRead": true
+  },
+  "men": [
+   "YOU L8",
+   "DESI L8",
+   "RAUL L8",
+   "TITO L8",
+   "BOOKIE L8"
+  ]
+ },
+ "rows": [
+  {
+   "door": "band:patrol",
+   "fired": {
+    "party": "Custom:patrol:62,62",
+    "faction": "Custom",
+    "sized": 8
+   },
+   "fight": {
+    "them": 8,
+    "mine": 5,
+    "kinds": {
+     "brigand_leader": 1,
+     "brigand_raider": 3,
+     "brigand_thug": 3,
+     "brigand_marksman": 1
+    },
+    "champ": 0,
+    "boss": 0,
+    "theirHp": 550,
+    "theirArmour": 1187,
+    "myHp": 481,
+    "myArmour": 2100,
+    "faction": "brigands",
+    "days": 40,
+    "result": "won"
+   }
+  },
+  {
+   "door": "band:caravan",
+   "fired": {
+    "party": "Anarchists:caravan:58,17",
+    "faction": "Anarchists",
+    "sized": 6
+   },
+   "fight": {
+    "them": 4,
+    "mine": 5,
+    "kinds": {
+     "kids_horn": 1,
+     "goblin_skirmisher": 3
+    },
+    "champ": 0,
+    "boss": 0,
+    "theirHp": 190,
+    "theirArmour": 468,
+    "myHp": 481,
+    "myArmour": 2100,
+    "faction": "kids",
+    "days": 40,
+    "result": "won"
+   }
+  },
+  {
+   "door": "band:crew",
+   "fired": {
+    "party": "Caravans:crew:82,58",
+    "faction": "Caravans",
+    "sized": 8
+   },
+   "fight": {
+    "them": 8,
+    "mine": 5,
+    "kinds": {
+     "brigand_leader": 1,
+     "brigand_marauder": 1,
+     "brigand_marksman": 3,
+     "brigand_thug": 1,
+     "brigand_raider": 2
+    },
+    "champ": 0,
+    "boss": 0,
+    "theirHp": 600,
+    "theirArmour": 1085,
+    "myHp": 481,
+    "myArmour": 2100,
+    "faction": "brigands",
+    "days": 40,
+    "result": "won"
+   }
+  },
+  {
+   "door": "hunt:crazed_wanderer",
+   "fired": {
+    "hunter": "caught",
+    "sized": 2
+   },
+   "fight": {
+    "them": 2,
+    "mine": 5,
+    "kinds": {
+     "watch_captain": 1,
+     "watch_siren": 1
+    },
+    "champ": 0,
+    "boss": 0,
+    "theirHp": 120,
+    "theirArmour": 261,
+    "myHp": 481,
+    "myArmour": 2100,
+    "faction": "watch",
+    "days": 40,
+    "result": "won"
+   }
+  }
+ ],
+ "errs": []
+}
