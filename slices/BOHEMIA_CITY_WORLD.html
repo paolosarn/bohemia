@@ -1357,7 +1357,8 @@ body.onmap #qline{display:none !important}   /* RULE 61b (Paolo 10/1: 'the quest
 <script src="../engine/bohemia_band_stands.js"></script>  <!-- BESTIARY 6 12/1 (rule 502(b), 495(b)): the one line his company reads, which band comes for him and which scatters -->
 <script src="../engine/bohemia_job_pay.js"></script>  <!-- ECONOMY FIVE 11/28 (rule 495(b)): the one pay sum, loaded before any page code can ask for a pay (the map's loopJobPay calls it from the first board) -->
 <script src="../engine/bohemia_place_book.js"></script>  <!-- __A_PLACE_EARNS_OR_GOES_DARK__ ECONOMY FOUR (rule 485(b)): what a place takes in, feeds its men, and whether its wires stay lit (records/target/bb/place_book.json) -->
-<script src="../engine/bohemia_district_look.js"></script>  <!-- WORLD 17 (rule 485(a)(b)): whose streets, whether they have power, what the place can pay for; the painter asks it -->
+<script src="../engine/bohemia_district_look.js"></script>
+<script src="../engine/bohemia_town_mix.js"></script>  <!-- WORLD 19 (rule 503): not every town has the same stuff; each rolls its shops the Battle Brothers way -->  <!-- WORLD 17 (rule 485(a)(b)): whose streets, whether they have power, what the place can pay for; the painter asks it -->
 <script src="../engine/bohemia_fight_kinds.js"></script>  <!-- __FIGHT_KINDS__ WORLD THIRTEEN (rule 429(b), ask line 505): every map kind's fight answer (records/target/bb/map_fight_kinds.json); the painter stands a house as tall as the fight will read it -->
 <script>/* ==== __ONLY_THE_FINAL_LOOK__ (RUN 10/25, [only the final look loads], rule 174; Paolo 10/25: 'I'm still seeing the months-ago
    2-D character skins underneath everything... just have things that are going to be final visuals load... we don't need a whole
@@ -46507,6 +46508,30 @@ function loopSay(txt){
 }
 function loopBats(){ try{ return BohemiaPurse.balance(purseGet(), 'electricity') | 0; }catch(_e){ return 0; } }
 function loopDay(){ return (typeof DAY !== 'undefined' && DAY.day) ? DAY.day : 0; }
+/* ==== NOT EVERY TOWN HAS THE SAME STUFF (WORLD 19, 12/1/26, VAMILY rule 503; Paolo 12/1: 'Not all of them have armory. Not all of
+   them have weapons. There's a mix. That's why you want to go explore.'). The map rolls every place's shops once a game, the Battle
+   Brothers way (engine/bohemia_town_mix.js, records/target/bb/town_mix.json: by its size and its kind), hands a town its own when he
+   walks in (the screen opens only those), and his map remembers what a town had once he has been there. ==== */
+var TOWN_MIX = { data: null, err: null, key: null, all: null };
+window.TOWN_MIX = TOWN_MIX;
+try { fetch('../records/target/bb/town_mix.json').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (j) { TOWN_MIX.data = j; TOWN_MIX.key = null; }).catch(function (e) { TOWN_MIX.err = String(e && e.message || e); }); } catch (_e) {}
+function townMixAll(){
+  if (!TOWN_MIX.data || typeof BohemiaTownMix === 'undefined' || typeof ctBases !== 'function') return null;
+  var bs = null; try { bs = ctBases(); } catch (_e) { bs = null; } if (!bs) return null;
+  var key = om.seed + ':' + Object.keys(bs).sort().join(',');
+  if (TOWN_MIX.key === key && TOWN_MIX.all) return TOWN_MIX.all;
+  var places = []; for (var n in bs) { var b = bs[n]; if (!b) continue; var wet = false;
+    for (var dy = -2; dy <= 2 && !wet; dy++) for (var dx = -2; dx <= 2 && !wet; dx++) { try { var c = om.at((b.x | 0) + dx, (b.y | 0) + dy); if (c && vbClassOf(c.district) === VB_CLASS.water) wet = true; } catch (_e) {} }   /* on Lake Mead's shore: the dock takes a slot */
+    places.push({ name: n, tier: mapTierOf(n), coastal: wet }); }
+  TOWN_MIX.all = BohemiaTownMix.roll(TOWN_MIX.data, places, om.seed); TOWN_MIX.key = key;
+  return TOWN_MIX.all;
+}
+/* a place's stations for the town screen (null: not rolled, it opens what its picture has: his own place, or no data yet). THE BENCH
+   (localStorage bohemia.fog.off, rule 155(b): what the checkers in gates/ measure, every town's shops on the one valley with nothing
+   hidden) keeps every shop open, as it keeps the fog and his map's signs off; the mix is the stranger's game, the one he plays */
+function townMixOpen(name){ try { if (typeof FOG !== 'undefined' && FOG && !FOG.on) return null; } catch (_e) {} var A = townMixAll(), e = A && A[name]; return e ? e.open.slice() : null; }
+/* every shop the place rolled, the ones no town opens yet among them (dogs, training): what a shelf reads (ARMORY's dog) */
+function townMixShops(name){ if (!townMixOpen(name)) return null; var e = townMixAll()[name]; return Object.keys(e.shops).sort(); }
 function loopTownAt(x, y, r){
   var bs = null; try{ bs = (typeof ctBases === 'function') ? ctBases() : null; }catch(_e){}
   if(!bs) return null;
@@ -46530,8 +46555,9 @@ function loopPostOpen(){
   var t = LOOP.open; if(!t || !LOOP.frame || !LOOP.ready) return;
   if(t.camp){ campPost(); return; }   /* __THE_CAMP__ (RUN TWO): the same screen, your own camp */
   var dist = null; try{ var c = om.at(t.x, t.y); dist = c && c.district; }catch(_e){}
+  try{ var __mx = townMixOpen(t.name); if(__mx && window.BohemiaHisMap && BohemiaHisMap.shopsSeen) BohemiaHisMap.shopsSeen(t.name, __mx, [t.x, t.y]); }catch(_e){}   /* WORLD 19 (rule 503): his map remembers what this town had */
   try{ LOOP.frame.contentWindow.postMessage({ type: 'BOHEMIA_SETTLEMENT_OPEN',
-    place: { name: t.name, tier: t.tier, district: dist || 'commercial', block: [t.x, t.y] },
+    place: { name: t.name, tier: t.tier, district: dist || 'commercial', block: [t.x, t.y], mix: townMixOpen(t.name), shops: townMixShops(t.name), mixFor: t.name },   /* WORLD 19 (rule 503): its own shops (mix: the doors it opens; shops: all it rolled) */
     batteries: loopBats(), contracts: LOOP.held.map(function(c){ return c.id; }), hired: {},
     /* WORLD [eyes: a done job comes back] (EYES line 114, k24: 'Bring the Salcedo family home' paid, and the same board offered it again
        at once): every job he finished, so the town's board never offers a deed already done (the phone already skips them) */

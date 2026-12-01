@@ -543,10 +543,20 @@ function traitLine(k){
    placed on a building already in that tier's picture (picked by eye). */
 var LOOKBOX = {burnt:{camp:[840,220,1000,420], town:[1600,0,2060,370], fortress:[1116,122,1631,486]}};
 function lookBox(){ var c = VAR && VAR.comp; return c && c.boxes && c.boxes.look ? c.boxes.look : (LOOKBOX.burnt[S.place.tier] || LOOKBOX.burnt.town); }
+/* planks across a building's front (the box's lower part): a sick town's clinic, and (WORLD 19, rule 503) a shop the town does not have */
+function drawPlanks(c, s){
+  var y0 = c.y + c.h*.62;
+  cx.fillStyle = '#6b5236'; cx.strokeStyle = '#3a2a1a'; cx.lineWidth = 1;
+  for(var k2=0;k2<5;k2++){ var px2 = c.x + c.w*(.08 + k2*.18);
+    for(var r=0;r<2;r++){ cx.save(); cx.translate(px2 + c.w*.07, y0 + r*c.h*.12); cx.rotate(r ? -.12 : .1);
+      cx.fillRect(-c.w*.08, -2.5*s*3, c.w*.16, 5*s*3); cx.strokeRect(-c.w*.08, -2.5*s*3, c.w*.16, 5*s*3); cx.restore(); } }
+}
 function drawTraitLooks(s){
-  if(!VAR || !(S.traits||[]).length) return;
-  var now = performance.now(), tier = S.place.tier;
+  if(!VAR) return;
   function box(b){ return {x:view.ox+b[0]*s, y:view.oy+b[1]*s, w:(b[2]-b[0])*s, h:(b[3]-b[1])*s}; }
+  var CB = VAR.closedBoxes || {}; for(var ck in CB) drawPlanks(box(CB[ck]), s);   /* WORLD 19: a shop this town did not roll stands boarded up */
+  if(!(S.traits||[]).length) return;
+  var now = performance.now(), tier = S.place.tier;
   S.traits.forEach(function(t){
     if(t.look === 'burnt'){
       var b = box(lookBox());   /* __THE_TOWNS_WIRED_TALL_AND_WIDE__: the composition's own burnt house */
@@ -556,13 +566,7 @@ function drawTraitLooks(s){
       for(var j=0;j<6;j++){ var ph = ((now/1000*.25) + j/6) % 1; cx.fillStyle = 'rgba(60,56,52,' + (0.35*(1-ph)).toFixed(3) + ')';
         cx.beginPath(); cx.arc(b.x + b.w*.55 + Math.sin(j*2+now/1400)*b.w*.06, b.y - ph*b.h*.9, (6 + ph*22)*s*3, 0, 7); cx.fill(); }
     }
-    if(t.look === 'boarded' && VAR.boxes.clinic){
-      var c = box(VAR.boxes.clinic), y0 = c.y + c.h*.62;
-      cx.fillStyle = '#6b5236'; cx.strokeStyle = '#3a2a1a'; cx.lineWidth = 1;
-      for(var k2=0;k2<5;k2++){ var px2 = c.x + c.w*(.08 + k2*.18);
-        for(var r=0;r<2;r++){ cx.save(); cx.translate(px2 + c.w*.07, y0 + r*c.h*.12); cx.rotate(r ? -.12 : .1);
-          cx.fillRect(-c.w*.08, -2.5*s*3, c.w*.16, 5*s*3); cx.strokeRect(-c.w*.08, -2.5*s*3, c.w*.16, 5*s*3); cx.restore(); } }
-    }
+    if(t.look === 'boarded' && VAR.boxes.clinic) drawPlanks(box(VAR.boxes.clinic), s);   /* a town with no doctor has it boarded already (above) */
   });
 }
 
@@ -3380,6 +3384,17 @@ function offThePhone(out){
     if(best){ p.x = best.x; p.y = best.y; p.offPhone = true; } });
 }
 /* ==== end __NOTHING_TAPPABLE_UNDER_THE_PHONE__ ==== */
+/* ==== NOT EVERY TOWN HAS THE SAME STUFF (WORLD 19, 12/1/26, VAMILY rule 503; Paolo 12/1: 'Not all of them have armory. Not all of
+   them have weapons. There's a mix. That's why you want to go explore.'). The map rolls every town's shops once a game, the Battle
+   Brothers way (engine/bohemia_town_mix.js), and hands this screen the town's own (place.mix, for place.mixFor); a shop it did not roll
+   has no door and no keeper here. A place the map did not roll (his own place, a camp, an old message) opens what its picture has. ==== */
+function townMixClose(){
+  if(VAR) VAR.closedBoxes = {};   /* every visit afresh: a tier's picture object is shared by the towns that use it */
+  var P = S.place || {}, M = P.mix; if(S.camp || !Array.isArray(M) || P.mixFor !== P.name) return;
+  var RL = ['arms','smith','armourer','bar','barber','clinic'];
+  ORDER = ORDER.filter(function(k){ if(RL.indexOf(k) >= 0 && M.indexOf(k) < 0){ VAR.closedBoxes[k] = VAR.boxes[k]; delete VAR.boxes[k]; return false; } return true; });   /* its building stands boarded up (drawTraitLooks) */
+  window.__TOWN_MIX_HERE = { place: P.name, mix: M.slice(), order: ORDER.slice(), boxes: Object.keys(VAR.boxes), boarded: Object.keys(VAR.closedBoxes) };   /* what the gate reads */
+}
 function pickVariant(onlyPic){   /* __THE_TOWNS_WIRED_TALL_AND_WIDE__: onlyPic, the flip: the picture and its boxes, never the traits or the shelf */
   if(!GROUND) return;
   var t = GROUND.tiers[S.place.tier] || GROUND.tiers.town, vs = t.variants || [t], own = townComp();
@@ -3398,6 +3413,7 @@ function pickVariant(onlyPic){   /* __THE_TOWNS_WIRED_TALL_AND_WIDE__: onlyPic, 
   var vb = BOXBYPIC[VAR.src] || {}; for(var vk in vb) VAR.boxes[vk] = vb[vk];   /* the second picture of a tier lays out differently */
   }
   ORDER = ['hall','board','stall','bar','arms','smith','armourer','barber','clinic','lot','build'].filter(function(k){ return VAR.boxes[k]; });
+  townMixClose();   /* WORLD 19 (rule 503): only the shops this town rolled */
   try{ var asp = window.BohemiaArenaTown && BohemiaArenaTown.spot(VAR); if(asp){ VAR.boxes.arena = asp.box; ORDER.push('arena'); if(VAR.pic && VAR.pic.blocks) VAR.pic.blocks = VAR.pic.blocks.concat([asp.block]); } }catch(e){}   /* __THE_ARENA__ (ARENA, rule 375): the Mob's pit, last in the order so every other door keeps its man; nobody walks into the pool */
   }
   if(!onlyPic){ placeTraits(); restock(); }

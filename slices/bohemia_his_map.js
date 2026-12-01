@@ -54,7 +54,7 @@
     /* __A_NEW_VALLEY_EVERY_GAME__ (WORLD 6, rule 318): a seeded campaign's boss signs and places come off its code, so the same code is the same world */
     var ws = null; try { if (root.WORLD_SEED && root.BohemiaWorldSeed) ws = root.BohemiaWorldSeed.hash(root.WORLD_SEED + ':bosses'); } catch (e) {}
     return { v: 1, seed: ws != null ? ws : (Math.floor(Math.random() * 0x7fffffff) ^ (Date.now() & 0x7fffffff)) >>> 0, pins: [], crosses: [], deadSeen: {},
-      boss: { i: 0, sign: null, found: {}, fallen: {} }, open: [], lit: [], places: [], fighting: null, prices: {}, heard: {} };
+      boss: { i: 0, sign: null, found: {}, fallen: {} }, open: [], lit: [], places: [], fighting: null, prices: {}, heard: {}, shops: {} };
   }
   function load() {
     var st = null; try { st = JSON.parse(root.localStorage.getItem(KEY) || 'null'); } catch (e) { st = null; }
@@ -64,6 +64,7 @@
     if (!S.boss.found) S.boss.found = {}; if (!S.boss.fallen) S.boss.fallen = {};
     S.fighting = null;   /* a fight is never carried across a reload: the fight saves at its start (rule 233) and comes home once */
     if (!S.prices || typeof S.prices !== 'object') S.prices = {}; if (!S.heard || typeof S.heard !== 'object') S.heard = {};
+    if (!S.shops || typeof S.shops !== 'object') S.shops = {};   /* WORLD 19 (rule 503): what each town he walked into had */
     openMap();
     if (!st) seedDead();
   }
@@ -561,6 +562,24 @@
     fetch('../records/target/bb/stall_prices.json').then(function (r) { return r.json(); }).then(function (j) { SELL.file = j; if (cb) cb(j); try { render(); } catch (e) {} }).catch(function () { SELL.asked = false; });
   }
   function goodName(id) { try { var g = (SELL.file.trade.goods || []).filter(function (x) { return x.id === id; })[0]; return g ? (g.name || id) : id; } catch (e) { return String(id).replace(/_/g, ' ').toUpperCase(); } }
+  /* (6) NOT EVERY TOWN HAS THE SAME STUFF (WORLD 19, 12/1, VAMILY rule 503: 'the map shows what a place has once he has been there';
+     Battle Brothers shows a known town's buildings over it, Valheim's map fills in where you have been): the map tells this file what a
+     town opened when he walked in (open: the town screen's stations, engine/bohemia_town_mix.js), and a held finger on that town says it
+     (rule 433: a detail when he asks for it, never at rest) */
+  function shopsSeen(place, open, at) {
+    if (!S || !place || !Array.isArray(open)) return false;
+    S.shops[place] = { open: open.slice(), at: Array.isArray(at) ? [at[0] | 0, at[1] | 0] : null, day: day() };
+    save(); return true;
+  }
+  function shopsAt(x, y) {
+    if (!S || !S.shops) return null; var best = null, bd = 3;
+    for (var n in S.shops) { var e = S.shops[n]; if (!e || !e.at) continue; var d = cheb(x, y, e.at[0], e.at[1]); if (d < bd) { bd = d; best = { name: n, open: e.open, day: e.day }; } }
+    return best;
+  }
+  function shopsLine(t) {
+    var W = (root.BohemiaTownMix && root.BohemiaTownMix.words) ? root.BohemiaTownMix.words(t.open) : t.open.map(function (k) { return String(k).toUpperCase(); });
+    return String(t.name).toUpperCase() + ': ' + (W.length ? W.join(' \u00b7 ') : 'NOTHING TO BUY');   /* draft:true */
+  }
   function pricesSeen(place, day, goods, src) {
     if (!S || !place || !goods) return false;
     S.prices[place] = { day: +day || 0, src: src || 'visit', goods: goods };
@@ -692,6 +711,9 @@
     var pi = pinAt(b[0], b[1]), ci = crossAt(b[0], b[1]);
     var head = document.createElement('div'); head.style.cssText = 'margin:0 2px 5px;opacity:0.8';
     head.textContent = ci >= 0 ? S.crosses[ci].name : (pi >= 0 ? (S.pins[pi].w || WORDS[S.pins[pi].k]) : 'PIN IT');   /* draft:true */
+    var tw = shopsAt(b[0], b[1]);   /* (6) a town he has walked into: what it had */
+    if (tw) { var sl = document.createElement('div'); sl.dataset.k = 'shops'; sl.style.cssText = 'margin:0 2px 6px;color:#d8b657;max-width:260px;line-height:1.35';
+      sl.textContent = shopsLine(tw); MENU.appendChild(sl); }
     MENU.appendChild(head);
     var rowEl = document.createElement('div'); rowEl.style.cssText = 'display:flex;gap:4px';
     KINDS.forEach(function (k) {
@@ -763,7 +785,9 @@
     readSign: function () { if (!S || !S.boss || !S.boss.sign) return null; var sg = S.boss.sign, b = sg.boss || {}; readSign(); return { n: sg.n, x: b.x, y: b.y }; },
     reload: load, KEY: KEY,
     /* (5) where it sells best: the stash calls sellMarks(id) and sellMarks(null); the feed calls priceHeard */
-    sellMarks: sellMarks, sellRank: sellRank, priceHeard: priceHeard, pricesSeen: pricesSeen, knownPrice: function (p, g) { return S ? knownPrice(p, g) : null; }
+    sellMarks: sellMarks, sellRank: sellRank, priceHeard: priceHeard, pricesSeen: pricesSeen, knownPrice: function (p, g) { return S ? knownPrice(p, g) : null; },
+    /* (6) what a town he walked into had (WORLD 19, rule 503) */
+    shopsSeen: shopsSeen, shopsAt: shopsAt, shopsLine: shopsLine
   };
   root.mapSellMarks = sellMarks; root.mapPriceHeard = priceHeard;
 })(typeof window !== 'undefined' ? window : this);

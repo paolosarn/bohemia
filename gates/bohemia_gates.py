@@ -10090,6 +10090,14 @@ GATES = [
      "valley's grids, P2 the painting's key and pixels and night lights, P3 the towns read the book, P4 the 5-second input cheap, nothing threw. "
      "11/28 (who lives there): S8 the census a block, asked once a neighbourhood; S9 the night is people (an empty house dark on a lit street, a lived-in one its "
      "lamps or a fire); S10 a lived-in house dug and tarped by day, never green; P5 on the real valley, the grids made once and handed back. About 1 min", True),
+    ('NOT EVERY TOWN HAS THE SAME STUFF', ['node', 'gates/not_every_town_has_the_same_stuff_gate.js'],
+     "WORLD 19 gate, 12/1 (VAMILY rule 503, Paolo 12/1: 'Not all of them have armory. Not all of them have weapons. There's a mix. That's why you want to go "
+     "explore'). Every settlement rolls its shops once a game the Battle Brothers way by its size and kind (engine/bohemia_town_mix.js, records/target/bb/"
+     "town_mix.json, from records/BOHEMIA_BATTLE_BROTHERS_THE_TOWN_MIX_12_1_26.md). M1 the data; M2 every file's odds within 2.5 points of the record's table "
+     "(PLANTED: a one-of-three as separate rolls); M3 four slots, three on the coast; M4 the translation; M5 no two places alike in 400 games; M6 forts keep "
+     "gear, camps thin, the Church and the Volunteers their doctor; M7 one roll a game; M8 the page wiring, the bench keeps every shop; on the demo (the "
+     "stranger's game) P1 thirteen places, none alike, P2 three towns open exactly what they rolled and the bench every shop, P3 his map remembers on a held "
+     "finger, P4 nothing threw. About 1 min", True),
     ('THE TIME OF NIGHT', ['node', 'gates/the_time_of_night_gate.js'],
      "WORLD 19 gate, 11/30 (WORLD 17's NEXT: 'lit at dusk, most houses dark past one in the morning, the gangs' blocks and the Strip on all night, the fires last "
      "longest'; rules 485(a), 482(b), 480(c), 495). The map's one lights picture keeps the hour, edited in place a budget a frame (no repaint, no second layer). "

@@ -1,0 +1,96 @@
+{
+ "towns": [
+  "Anarchists",
+  "Blues",
+  "Church"
+ ],
+ "mix": {
+  "Anarchists": [
+   "smith",
+   "bar"
+  ],
+  "Blues": [
+   "bar",
+   "barber"
+  ],
+  "Caravans": [
+   "armourer",
+   "bar",
+   "barber",
+   "clinic"
+  ],
+  "Cartel": [
+   "smith",
+   "armourer",
+   "clinic"
+  ],
+  "Church": [
+   "bar",
+   "clinic"
+  ],
+  "Colorful": [
+   "bar"
+  ],
+  "Homeless": [],
+  "Mob": [
+   "smith",
+   "armourer"
+  ],
+  "Network": [
+   "smith",
+   "bar",
+   "barber",
+   "clinic"
+  ],
+  "Reds": [
+   "armourer",
+   "bar"
+  ],
+  "Remnants": [
+   "smith",
+   "armourer",
+   "bar"
+  ],
+  "Trades": [
+   "arms"
+  ],
+  "Volunteers": [
+   "clinic"
+  ]
+ },
+ "shots": [
+  {
+   "label": "BEFORE  ANARCHISTS: EVERY SHOP",
+   "file": "Anarchists_before.png"
+  },
+  {
+   "label": "AFTER  ANARCHISTS: GUNS BAR",
+   "file": "Anarchists_after.png"
+  },
+  {
+   "label": "BEFORE  BLUES: EVERY SHOP",
+   "file": "Blues_before.png"
+  },
+  {
+   "label": "AFTER  BLUES: BAR BARBER",
+   "file": "Blues_after.png"
+  },
+  {
+   "label": "BEFORE  CHURCH: EVERY SHOP",
+   "file": "Church_before.png"
+  },
+  {
+   "label": "AFTER  CHURCH: BAR DOCTOR",
+   "file": "Church_after.png"
+  },
+  {
+   "label": "BEFORE  THE MAP, A HELD FINGER",
+   "file": "map_before.png"
+  },
+  {
+   "label": "AFTER  IT REMEMBERS CHURCH",
+   "file": "map_after.png"
+  }
+ ],
+ "errors": []
+}

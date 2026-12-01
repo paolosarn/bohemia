@@ -1,0 +1,1214 @@
+{
+ "_about": "NOT EVERY TOWN HAS THE SAME STUFF (WORLD 19, 12/1/26; VAMILY rule 503, Paolo 12/1: 'Not all of them have armory. Not all of them have weapons. There's a mix. That's why you want to go explore.'). Every settlement rolls its own shops the Battle Brothers way, by its SIZE (our tier: camp = small, town = medium, fortress = large) and its KIND (village or fort and the Battle Brothers type its place translates to), once a game, so no two read the same. engine/bohemia_town_mix.js rolls it; the map hands each town its shops; the town screen opens only those; the map remembers what a town had once he has been there (a held finger on it).",
+ "draft": true,
+ "source": "records/BOHEMIA_BATTLE_BROTHERS_THE_TOWN_MIX_12_1_26.md (the coordinator's count of Battle Brothers' own decompiled settlement scripts, ninkjin/battle-brothers-scripts, scripts/entity/world/settlements, 46 northern files, steady state, DLC on): every 'files' row below is that record's per-file table s4 and its notes, the 'one' groups are its 'or' and 'never both' and chained second rolls, read as written",
+ "how": {
+  "always": "the shop is built",
+  "chance": "its own roll: [chance, shop, p]",
+  "one": "exactly one of the list by its odds (null: nothing): [one, [[shop, p], ...]]",
+  "slots": "Battle Brothers' settlement.nut: 6 building slots, recruits and the market take two, so 4 shops inland and 3 on the coast (the port takes a slot): a shop past the slots is dropped (the record s2); ours: a place on Lake Mead's shore is coastal",
+  "unique": "no two places of a game read the same (the shops he can walk into): a place that rolls the same set as one before it rolls again, at most 24 times, from its own next seed (ours, rule 503(c); Battle Brothers' first-of-its-kind forcing, caveat 1, is the same idea and is left out)"
+ },
+ "translate": {
+  "_why": "each Battle Brothers building to the shop of ours that does its job (rule 48, the translation table); null: nothing of ours does it yet",
+  "armorer": "armourer",
+  "weaponsmith": "smith",
+  "fletcher": "smith",
+  "temple": "clinic",
+  "barber": "barber",
+  "kennel": "dogs",
+  "tavern": "bar",
+  "training": "training",
+  "taxidermist": null,
+  "_fletcher": "Battle Brothers' fletcher sells the bows and the arrows; ours has no bow shop, the gun shop sells the ranged weapons and their rounds, so a fletcher is the gun shop",
+  "_temple": "Battle Brothers' temple heals a man's injuries for money; ours is the doctor (the clinic)",
+  "_taxidermist": "Battle Brothers' taxidermist makes gear from beast parts; ours has no such shop yet (null), so the slot it takes is lost, as a slot is",
+  "_dogs_training": "rolled and kept, NOT YET OPENED: no town picture has a kennel or a training yard to walk into, and a dog cannot be carried until the stash and the crew screen have the belt (ARMORY 3's hounds.json, slot 'belt'); the day one exists the town opens it with no change here"
+ },
+ "stations": {
+  "_why": "what a town's screen opens for each shop: a camp has one stall for weapons and armour both (Battle Brothers' shape, the screen's ARMSBOX), a town and a fortress a gun shop and an armour shop",
+  "camp": {
+   "smith": "arms",
+   "armourer": "arms",
+   "bar": "bar",
+   "barber": "barber",
+   "clinic": "clinic"
+  },
+  "town": {
+   "smith": "smith",
+   "armourer": "armourer",
+   "bar": "bar",
+   "barber": "barber",
+   "clinic": "clinic"
+  },
+  "fortress": {
+   "smith": "smith",
+   "armourer": "armourer",
+   "bar": "bar",
+   "barber": "barber",
+   "clinic": "clinic"
+  },
+  "rolled": [
+   "arms",
+   "smith",
+   "armourer",
+   "bar",
+   "barber",
+   "clinic"
+  ],
+  "never_rolled": [
+   "hall",
+   "board",
+   "stall",
+   "lot",
+   "build",
+   "arena"
+  ],
+  "_never": "the recruits (the hall), the market (the stall), the job board, the scavenge lot, building and the Mob's pit are in every place, as Battle Brothers' recruits and marketplace are (100%)"
+ },
+ "size_of_tier": {
+  "camp": "small",
+  "town": "medium",
+  "fortress": "large"
+ },
+ "kinds": {
+  "_why": "each place's KIND: village or fort by what the faction is (BOHEMIA_FACTION_GRAPH's own notes), and the Battle Brothers type its ground in Las Vegas is. Draft, his to change. Custom is his own place (HOME BASE's), never rolled",
+  "Remnants": {
+   "kind": "mountains_fort",
+   "why": "military and police survivors with Nellis under the Sunrise and Frenchman mountains: the mountains fort is the one with no roll, both smiths and the bar every time"
+  },
+  "Cartel": {
+   "kind": "steppe_fort",
+   "why": "organized predation along the dry desert roads south (I-15 to Jean and Primm): Battle Brothers' steppe is its dry south"
+  },
+  "Mob": {
+   "kind": "farm_fort",
+   "why": "the Strip held as a fort that must feed itself on tribute: the farm fort keeps both smiths and one comfort"
+  },
+  "Network": {
+   "kind": "tundra_village",
+   "why": "the Amalgamation's MANUFACTURED protection, the feed's own town: it sells comfort, not war (the bar, the doctor, a barber, one smith), and Battle Brothers' four large forts can only open three different sets of our shops (guns and armour always, never a barber), so a fourth fort would always read like another: the Network reads like itself"
+  },
+  "Caravans": {
+   "kind": "steppe_village",
+   "why": "neutral trade on the desert roads: a trading post has the comforts (Battle Brothers' steppe village: the bar, the doctor, the barber)"
+  },
+  "Reds": {
+   "kind": "mining_village",
+   "why": "the economic engine, not military: the mining village, a bar and one of the armour shop, the gun shop or the doctor"
+  },
+  "Blues": {
+   "kind": "farming_village",
+   "why": "the environmentalists who farm: the farming village"
+  },
+  "Anarchists": {
+   "kind": "steppe_village",
+   "why": "culture, no territory to hold: a village of the dry ground"
+  },
+  "Church": {
+   "kind": "farming_village",
+   "why": "the best crisis organization, a village that feeds its flock",
+   "always": [
+    "clinic"
+   ],
+   "always_why": "a church heals: Battle Brothers' every large village has a temple; ours keeps one at every size"
+  },
+  "Volunteers": {
+   "kind": "farming_village",
+   "why": "healthcare, education, food",
+   "always": [
+    "clinic"
+   ],
+   "always_why": "healthcare is what they are"
+  },
+  "Colorful": {
+   "kind": "steppe_village",
+   "why": "a community, not a territory: a small dry village"
+  },
+  "Homeless": {
+   "kind": "swamp_village",
+   "why": "the flood tunnels under the wash (the real Las Vegas storm drains): Battle Brothers' swamp is the wet low ground"
+  },
+  "Trades": {
+   "kind": "snow_village",
+   "why": "the skilled-worker guild: the snow village is the small one that makes gear (an armourer or a gun maker)"
+  }
+ },
+ "files": {
+  "small_coast_fort": [
+   [
+    "one",
+    [
+     [
+      "armorer",
+      0.3333
+     ],
+     [
+      "weaponsmith",
+      0.3333
+     ],
+     [
+      "kennel",
+      0.3333
+     ]
+    ]
+   ]
+  ],
+  "small_farm_fort": [
+   [
+    "one",
+    [
+     [
+      "armorer",
+      0.3333
+     ],
+     [
+      "weaponsmith",
+      0.3333
+     ],
+     [
+      "kennel",
+      0.3333
+     ]
+    ]
+   ]
+  ],
+  "small_forest_fort": [
+   [
+    "one",
+    [
+     [
+      "armorer",
+      0.3333
+     ],
+     [
+      "fletcher",
+      0.3333
+     ],
+     [
+      "kennel",
+      0.3333
+     ]
+    ]
+   ]
+  ],
+  "small_mountains_fort": [
+   [
+    "chance",
+    "armorer",
+    0.5
+   ],
+   [
+    "chance",
+    "weaponsmith",
+    0.5
+   ]
+  ],
+  "small_snow_fort": [
+   [
+    "one",
+    [
+     [
+      "armorer",
+      0.3333
+     ],
+     [
+      "weaponsmith",
+      0.3333
+     ],
+     [
+      "kennel",
+      0.3333
+     ]
+    ]
+   ]
+  ],
+  "small_steppe_fort": [
+   [
+    "one",
+    [
+     [
+      "armorer",
+      0.3333
+     ],
+     [
+      "weaponsmith",
+      0.3333
+     ],
+     [
+      "kennel",
+      0.3333
+     ]
+    ]
+   ]
+  ],
+  "small_swamp_fort": [
+   [
+    "one",
+    [
+     [
+      "armorer",
+      0.3333
+     ],
+     [
+      "weaponsmith",
+      0.3333
+     ],
+     [
+      "kennel",
+      0.3333
+     ]
+    ]
+   ]
+  ],
+  "small_tundra_fort": [
+   [
+    "one",
+    [
+     [
+      "armorer",
+      0.3333
+     ],
+     [
+      "weaponsmith",
+      0.3333
+     ],
+     [
+      "kennel",
+      0.3333
+     ]
+    ]
+   ]
+  ],
+  "small_farming_village": [
+   [
+    "one",
+    [
+     [
+      "temple",
+      0.25
+     ],
+     [
+      "tavern",
+      0.1875
+     ],
+     [
+      null,
+      0.5625
+     ]
+    ]
+   ]
+  ],
+  "small_fishing_village": [
+   [
+    "chance",
+    "temple",
+    0.2
+   ]
+  ],
+  "small_lumber_village": [
+   [
+    "one",
+    [
+     [
+      "taxidermist",
+      0.33
+     ],
+     [
+      "fletcher",
+      0.335
+     ],
+     [
+      null,
+      0.335
+     ]
+    ]
+   ]
+  ],
+  "small_mining_village": [
+   [
+    "one",
+    [
+     [
+      "taxidermist",
+      0.33
+     ],
+     [
+      "fletcher",
+      0.335
+     ],
+     [
+      null,
+      0.335
+     ]
+    ]
+   ]
+  ],
+  "small_snow_village": [
+   [
+    "one",
+    [
+     [
+      "armorer",
+      0.3
+     ],
+     [
+      "weaponsmith",
+      0.21
+     ],
+     [
+      null,
+      0.49
+     ]
+    ]
+   ]
+  ],
+  "small_steppe_village": [
+   [
+    "one",
+    [
+     [
+      "tavern",
+      0.25
+     ],
+     [
+      "fletcher",
+      0.1875
+     ],
+     [
+      "temple",
+      0.1406
+     ],
+     [
+      null,
+      0.4219
+     ]
+    ]
+   ]
+  ],
+  "small_swamp_village": [
+   [
+    "one",
+    [
+     [
+      "taxidermist",
+      0.33
+     ],
+     [
+      "temple",
+      0.221
+     ],
+     [
+      null,
+      0.449
+     ]
+    ]
+   ]
+  ],
+  "small_tundra_village": [
+   [
+    "one",
+    [
+     [
+      "weaponsmith",
+      0.4
+     ],
+     [
+      "taxidermist",
+      0.6
+     ]
+    ]
+   ]
+  ],
+  "medium_coast_fort": [
+   [
+    "one",
+    [
+     [
+      "armorer",
+      0.5
+     ],
+     [
+      "weaponsmith",
+      0.5
+     ]
+    ]
+   ],
+   [
+    "one",
+    [
+     [
+      "temple",
+      0.3333
+     ],
+     [
+      "kennel",
+      0.3333
+     ],
+     [
+      "tavern",
+      0.3333
+     ]
+    ]
+   ]
+  ],
+  "medium_farm_fort": [
+   [
+    "always",
+    "armorer"
+   ],
+   [
+    "always",
+    "weaponsmith"
+   ],
+   [
+    "one",
+    [
+     [
+      "temple",
+      0.3333
+     ],
+     [
+      "kennel",
+      0.3333
+     ],
+     [
+      "tavern",
+      0.3333
+     ]
+    ]
+   ]
+  ],
+  "medium_forest_fort": [
+   [
+    "one",
+    [
+     [
+      "armorer",
+      0.5
+     ],
+     [
+      "weaponsmith",
+      0.5
+     ]
+    ]
+   ],
+   [
+    "always",
+    "fletcher"
+   ],
+   [
+    "one",
+    [
+     [
+      "temple",
+      0.3333
+     ],
+     [
+      "kennel",
+      0.3333
+     ],
+     [
+      "tavern",
+      0.3333
+     ]
+    ]
+   ]
+  ],
+  "medium_mountains_fort": [
+   [
+    "always",
+    "armorer"
+   ],
+   [
+    "always",
+    "weaponsmith"
+   ],
+   [
+    "always",
+    "tavern"
+   ]
+  ],
+  "medium_snow_fort": [
+   [
+    "always",
+    "armorer"
+   ],
+   [
+    "always",
+    "weaponsmith"
+   ],
+   [
+    "one",
+    [
+     [
+      "temple",
+      0.3333
+     ],
+     [
+      "kennel",
+      0.3333
+     ],
+     [
+      "tavern",
+      0.3333
+     ]
+    ]
+   ]
+  ],
+  "medium_steppe_fort": [
+   [
+    "always",
+    "armorer"
+   ],
+   [
+    "always",
+    "weaponsmith"
+   ],
+   [
+    "one",
+    [
+     [
+      "fletcher",
+      0.3333
+     ],
+     [
+      "temple",
+      0.3333
+     ],
+     [
+      "kennel",
+      0.3333
+     ]
+    ]
+   ]
+  ],
+  "medium_swamp_fort": [
+   [
+    "always",
+    "armorer"
+   ],
+   [
+    "always",
+    "weaponsmith"
+   ],
+   [
+    "one",
+    [
+     [
+      "temple",
+      0.3333
+     ],
+     [
+      "kennel",
+      0.3333
+     ],
+     [
+      "tavern",
+      0.3333
+     ]
+    ]
+   ]
+  ],
+  "medium_tundra_fort": [
+   [
+    "always",
+    "armorer"
+   ],
+   [
+    "always",
+    "weaponsmith"
+   ],
+   [
+    "one",
+    [
+     [
+      "kennel",
+      0.3333
+     ],
+     [
+      "tavern",
+      0.6667
+     ]
+    ]
+   ]
+  ],
+  "medium_farming_village": [
+   [
+    "always",
+    "tavern"
+   ],
+   [
+    "one",
+    [
+     [
+      "temple",
+      0.5
+     ],
+     [
+      "barber",
+      0.5
+     ]
+    ]
+   ]
+  ],
+  "medium_fishing_village": [
+   [
+    "always",
+    "tavern"
+   ],
+   [
+    "one",
+    [
+     [
+      "temple",
+      0.33
+     ],
+     [
+      "barber",
+      0.33
+     ],
+     [
+      null,
+      0.34
+     ]
+    ]
+   ]
+  ],
+  "medium_lumber_village": [
+   [
+    "always",
+    "tavern"
+   ],
+   [
+    "one",
+    [
+     [
+      "fletcher",
+      0.25
+     ],
+     [
+      "temple",
+      0.25
+     ],
+     [
+      "barber",
+      0.25
+     ],
+     [
+      "taxidermist",
+      0.25
+     ]
+    ]
+   ]
+  ],
+  "medium_mining_village": [
+   [
+    "always",
+    "tavern"
+   ],
+   [
+    "one",
+    [
+     [
+      "armorer",
+      0.3333
+     ],
+     [
+      "weaponsmith",
+      0.3333
+     ],
+     [
+      "temple",
+      0.3333
+     ]
+    ]
+   ]
+  ],
+  "medium_snow_village": [
+   [
+    "always",
+    "tavern"
+   ],
+   [
+    "one",
+    [
+     [
+      "armorer",
+      0.3333
+     ],
+     [
+      "weaponsmith",
+      0.3333
+     ],
+     [
+      "barber",
+      0.3333
+     ]
+    ]
+   ]
+  ],
+  "medium_steppe_village": [
+   [
+    "always",
+    "tavern"
+   ],
+   [
+    "one",
+    [
+     [
+      "fletcher",
+      0.3333
+     ],
+     [
+      "barber",
+      0.3333
+     ],
+     [
+      null,
+      0.3333
+     ]
+    ]
+   ]
+  ],
+  "medium_swamp_village": [
+   [
+    "always",
+    "tavern"
+   ],
+   [
+    "one",
+    [
+     [
+      "temple",
+      0.3333
+     ],
+     [
+      "barber",
+      0.3333
+     ],
+     [
+      "taxidermist",
+      0.3333
+     ]
+    ]
+   ]
+  ],
+  "medium_tundra_village": [
+   [
+    "always",
+    "tavern"
+   ],
+   [
+    "one",
+    [
+     [
+      "armorer",
+      0.25
+     ],
+     [
+      "temple",
+      0.25
+     ],
+     [
+      "barber",
+      0.25
+     ],
+     [
+      "taxidermist",
+      0.25
+     ]
+    ]
+   ]
+  ],
+  "large_coast_fort": [
+   [
+    "one",
+    [
+     [
+      "armorer",
+      0.5
+     ],
+     [
+      "weaponsmith",
+      0.5
+     ]
+    ]
+   ],
+   [
+    "always",
+    "tavern"
+   ],
+   [
+    "always",
+    "training"
+   ]
+  ],
+  "large_farm_fort": [
+   [
+    "always",
+    "armorer"
+   ],
+   [
+    "always",
+    "weaponsmith"
+   ],
+   [
+    "always",
+    "training"
+   ],
+   [
+    "one",
+    [
+     [
+      "fletcher",
+      0.3333
+     ],
+     [
+      "temple",
+      0.3333
+     ],
+     [
+      "tavern",
+      0.3333
+     ]
+    ]
+   ]
+  ],
+  "large_forest_fort": [
+   [
+    "always",
+    "armorer"
+   ],
+   [
+    "always",
+    "weaponsmith"
+   ],
+   [
+    "always",
+    "fletcher"
+   ],
+   [
+    "one",
+    [
+     [
+      "training",
+      0.8
+     ],
+     [
+      "tavern",
+      0.2
+     ]
+    ]
+   ]
+  ],
+  "large_mountains_fort": [
+   [
+    "always",
+    "armorer"
+   ],
+   [
+    "always",
+    "weaponsmith"
+   ],
+   [
+    "always",
+    "tavern"
+   ],
+   [
+    "always",
+    "training"
+   ]
+  ],
+  "large_snow_fort": [
+   [
+    "always",
+    "armorer"
+   ],
+   [
+    "always",
+    "weaponsmith"
+   ],
+   [
+    "always",
+    "training"
+   ],
+   [
+    "one",
+    [
+     [
+      "temple",
+      0.4
+     ],
+     [
+      "tavern",
+      0.6
+     ]
+    ]
+   ]
+  ],
+  "large_steppe_fort": [
+   [
+    "always",
+    "armorer"
+   ],
+   [
+    "one",
+    [
+     [
+      "fletcher",
+      0.5
+     ],
+     [
+      "weaponsmith",
+      0.5
+     ]
+    ]
+   ],
+   [
+    "always",
+    "training"
+   ],
+   [
+    "one",
+    [
+     [
+      "temple",
+      0.3
+     ],
+     [
+      "tavern",
+      0.7
+     ]
+    ]
+   ]
+  ],
+  "large_tundra_fort": [
+   [
+    "always",
+    "armorer"
+   ],
+   [
+    "always",
+    "weaponsmith"
+   ],
+   [
+    "always",
+    "training"
+   ],
+   [
+    "one",
+    [
+     [
+      "temple",
+      0.5
+     ],
+     [
+      "tavern",
+      0.5
+     ]
+    ]
+   ]
+  ],
+  "large_farming_village": [
+   [
+    "chance",
+    "armorer",
+    0.5
+   ],
+   [
+    "always",
+    "temple"
+   ],
+   [
+    "always",
+    "barber"
+   ],
+   [
+    "always",
+    "tavern"
+   ]
+  ],
+  "large_fishing_village": [
+   [
+    "always",
+    "temple"
+   ],
+   [
+    "always",
+    "tavern"
+   ],
+   [
+    "one",
+    [
+     [
+      "barber",
+      0.6
+     ],
+     [
+      "training",
+      0.4
+     ]
+    ]
+   ]
+  ],
+  "large_lumber_village": [
+   [
+    "always",
+    "fletcher"
+   ],
+   [
+    "always",
+    "temple"
+   ],
+   [
+    "always",
+    "tavern"
+   ],
+   [
+    "always",
+    "taxidermist"
+   ]
+  ],
+  "large_snow_village": [
+   [
+    "one",
+    [
+     [
+      "armorer",
+      0.5
+     ],
+     [
+      "weaponsmith",
+      0.5
+     ]
+    ]
+   ],
+   [
+    "always",
+    "temple"
+   ],
+   [
+    "always",
+    "tavern"
+   ],
+   [
+    "one",
+    [
+     [
+      "barber",
+      0.5
+     ],
+     [
+      "training",
+      0.5
+     ]
+    ]
+   ]
+  ],
+  "large_steppe_village": [
+   [
+    "one",
+    [
+     [
+      "armorer",
+      0.8
+     ],
+     [
+      "fletcher",
+      0.2
+     ]
+    ]
+   ],
+   [
+    "always",
+    "temple"
+   ],
+   [
+    "always",
+    "tavern"
+   ],
+   [
+    "one",
+    [
+     [
+      "barber",
+      0.9
+     ],
+     [
+      "training",
+      0.1
+     ]
+    ]
+   ]
+  ],
+  "large_swamp_village": [
+   [
+    "one",
+    [
+     [
+      "armorer",
+      0.5
+     ],
+     [
+      "fletcher",
+      0.5
+     ]
+    ]
+   ],
+   [
+    "always",
+    "temple"
+   ],
+   [
+    "always",
+    "tavern"
+   ],
+   [
+    "always",
+    "taxidermist"
+   ]
+  ],
+  "large_tundra_village": [
+   [
+    "one",
+    [
+     [
+      "armorer",
+      0.5
+     ],
+     [
+      "weaponsmith",
+      0.5
+     ]
+    ]
+   ],
+   [
+    "always",
+    "temple"
+   ],
+   [
+    "always",
+    "tavern"
+   ],
+   [
+    "one",
+    [
+     [
+      "barber",
+      0.75
+     ],
+     [
+      "training",
+      0.25
+     ]
+    ]
+   ]
+  ]
+ },
+ "missing": {
+  "_why": "a size and kind Battle Brothers never wrote (its 46 northern files have no large mining village): the data names the file that stands in, the nearest in what it keeps",
+  "large_mining_village": "large_snow_village",
+  "_large_mining_village": "Battle Brothers' mining village stops at medium; its large neighbour that keeps a smith is the snow village (armorer or weaponsmith 50/50, a temple and a tavern always)"
+ }
+}
