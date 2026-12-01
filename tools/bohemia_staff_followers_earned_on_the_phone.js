@@ -9,6 +9,7 @@
 //   F4 THE SMITH (Battle Brothers' Blacksmith: 'Repair 5 items at the smith in a settlement'): four pieces mended before (the camp
 //      book's count, said), his body armour broken (the condition's own record, said); a real tap on MEND IT ALL at the town's smith:
 //      the fifth piece, and the hall's line says the Blacksmith will work for him now
+//   F5a THE FIRST PLACE BY THE FIRE (499(k), the coordinator's order): the same face says it and names who he can take on now
 //   F5 ON THE MAP (499(k)): his name climbs to GOOD FOR IT; past the first sixty seconds his best man says it on the glass with his
 //      face ("They're saying it about us now: good for it."), and the same line is his post on the phone's feed
 //   P  nothing threw
@@ -66,6 +67,12 @@ const NOUN = { paymaster: /men\)/, blacksmith: /mended\)/, surgeon: /treated\)/,
     await fr.evaluate(() => { try { loopClose(); } catch (e) {} });
     await p.evaluate(() => { window.__PLAY_BEGAN = true; });
     for (let k = 0; k < 90; k++) { const ok = await fr.evaluate(() => !!window.HUNT_T0 && performance.now() - window.HUNT_T0 > 61000).catch(() => false); if (ok) break; await p.waitForTimeout(1000); }
+    /* F5a the first place by the fire (his name passed 250 in the town): the line names who he can take on now, said by the same face */
+    let sv = null; for (let k = 0; k < 120 && !(sv && sv.on && /would come/.test(sv.text || '')); k++) { await p.waitForTimeout(500);
+      sv = await fr.evaluate(() => { const e = document.getElementById('bmvoice'); return { on: !!(e && e.classList.contains('on') && e.offsetWidth > 0), text: e ? e.textContent : '', face: !!(e && e.querySelector('.face canvas')) }; }).catch(() => null); }
+    /* the line types a word a beat: the shot once its last word is on the glass, before the next line takes its place */
+    for (let k = 0; k < 40; k++) { const done = await fr.evaluate(() => { const e = document.getElementById('bmvoice'), is = e ? e.querySelectorAll('.line i') : []; return !!(e && /would come/.test(e.textContent) && is.length && is[is.length - 1].classList.contains('on')); }).catch(() => false); if (done) break; await p.waitForTimeout(250); }
+    R.slotVoice = sv; await p.waitForTimeout(400); await shot('5a_by_the_fire_who_would_come');
     R.bandBefore = await fr.evaluate(() => BohemiaRenown.band().word);
     await fr.evaluate(() => { BohemiaRenown.add(250, 'the walk: a job well done', 'walk:followers2'); });
     let v = null; for (let k = 0; k < 160 && !(v && v.on && /good for it/.test(v.text || '')); k++) { await p.waitForTimeout(500);
@@ -81,11 +88,13 @@ const NOUN = { paymaster: /men\)/, blacksmith: /mended\)/, surgeon: /treated\)/,
   const hired0 = R.hiredId, more = (w.hires || []).length - (b.hires || []).length + (hired0 && !(w.hires || []).some(h => h.id === hired0) ? 1 : 0);   /* the man he hired may stay on the post's list as hired */
   R.F3 = more >= 2 && more <= 4;
   R.F4 = R.mendBefore === 4 && m.mended >= 5 && m.earned === true && (m.opened || []).indexOf('blacksmith') >= 0 && /THE BLACKSMITH: Walt Hensley will work for you now/.test(m.heard || '');
+  const sv = R.slotVoice || {};
+  R.F5a = !!sv.on && sv.face && /BY THE FIRE/.test(sv.text || '') && /We can feed one more by the fire now\. .+, would come\. Find (her|him|them) in a town's hall\./.test(sv.text || '');
   R.F5 = !!v.on && v.face && /They're saying it about us now: good for it\./.test(v.text || '') && (v.log || []).some(l => l.kind === 'rank' && l.posted);
   R.more = more; R.P = !R.err && !errs.length; R.errs = errs.slice(0, 3);
-  console.log(JSON.stringify({ F1: R.F1, F1b: R.F1b, F2: R.F2, F3: R.F3, F4: R.F4, F5: R.F5, P: R.P }));
-  console.log('  ' + JSON.stringify({ town: R.town, shut: shut.map(f => f.id + ' ' + (f.line || '').replace(/^.*\(/, '(')), after: a, more, smith: R.smith, broke: R.broke, mend: m, band: R.bandBefore, voice: v, feed: R.feed, err: R.err, errs: R.errs }).slice(0, 2600));
+  console.log(JSON.stringify({ F1: R.F1, F1b: R.F1b, F2: R.F2, F3: R.F3, F4: R.F4, F5a: R.F5a, F5: R.F5, P: R.P }));
+  console.log('  ' + JSON.stringify({ town: R.town, shut: shut.map(f => f.id + ' ' + (f.line || '').replace(/^.*\(/, '(')), after: a, more, smith: R.smith, broke: R.broke, mend: m, band: R.bandBefore, slotVoice: R.slotVoice, voice: v, feed: R.feed, err: R.err, errs: R.errs }).slice(0, 2600));
   fs.writeFileSync(path.join(OUTD, 'followers_' + TAG + '.json'), JSON.stringify(R, null, 1));
   await d.close().catch(() => {});
-  process.exit(R.F1 && R.F1b && R.F2 && R.F3 && R.F4 && R.F5 && R.P ? 0 : 1);
+  process.exit(R.F1 && R.F1b && R.F2 && R.F3 && R.F4 && R.F5a && R.F5 && R.P ? 0 : 1);
 })();

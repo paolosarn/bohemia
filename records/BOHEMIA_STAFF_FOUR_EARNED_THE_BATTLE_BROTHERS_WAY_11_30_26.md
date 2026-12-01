@@ -73,3 +73,13 @@ Cartographer, Quartermaster, Trader); their counts are real now, so the day a la
 [bb Battle Brothers: each follower's page names one thing you did; you do that thing, he is yours to buy, and a slot that opens
 empty is said once]
 [analog horror: the line on the end screen is the same typewriter gold as a level-up, under the dead]
+
+## 12/1, BUILD 12/1b THE NEW PLACE SAYS WHO (the coordinator's order on rule 499(k): 'the new slot points him to who he can now take on')
+Battle Brothers' Retinue Slot event only reminds him a slot stands empty; ours now names who would come. When a place by the fire
+opens and stands empty, his best man says "We can feed one more by the fire now." and then the first two followers whose way is
+met, not with him and whose work the game does (BohemiaCamp.offer: not locked, not hired, not shut), by first name and trade:
+"Dot, the scavenger, would come. Find her in a town's hall." With nobody earned: "Somebody in a town's hall would follow us."
+Words: retinue.json staff.words slot, slot_who, slot_none (draft). The rank line was already the rank's own name said plainly.
+PROOF: gate FOLLOWERS ARE EARNED E7 (the first place names Dot, the second Walt the blacksmith after five mends) 11/0;
+tools/bohemia_staff_followers_earned_on_the_phone.js F5a on the demo and the alpha: DESI with his face, tag BY THE FIRE, the whole
+line on the glass. THE RETINUE 29/0, DEMO BUILD 25/0. VOTE staff4-the-new-place-says-who-12-1.

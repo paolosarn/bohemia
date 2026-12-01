@@ -20,7 +20,8 @@
    map's own voice (BohemiaMaterials.ten.say: it waits for a card, a town, a fight and the first sixty seconds), and the same
    line goes on the phone's feed as his post:
      HIS NAME CLIMBS A RANK   tag 'OUR NAME'      "They're saying it about us now: good for it." (the rank's own word)
-     A PLACE BY THE FIRE      tag 'BY THE FIRE'   said only while one stands empty, as Battle Brothers' event
+     A PLACE BY THE FIRE      tag 'BY THE FIRE'   said only while one stands empty, as Battle Brothers' event, and it names
+                              who he can take on now ("Dot, the scavenger, would come. Find her in a town's hall.")
      A FOLLOWER IS EARNED     tag 'THE LOOKOUT'              the hall's own line ('Earl Pruitt will work for you now...')
    Each said once for this company (BohemiaCamp.seen / opened: a reload never says it again, a new game starts quiet).
    ONE OWNER (rule 495): the camp book keeps what was told and the words (retinue.json staff.words rank, slot, opened; draft);
@@ -49,6 +50,15 @@
     LOG.push({ id: id, kind: kind, tag: tag, line: line, who: w ? w.name : null, look: w ? w.look : null, said: said, posted: posted, at: Date.now() });
     if (LOG.length > 40) LOG.splice(0, LOG.length - 40);
   }
+  /* the new place points him to who he can take on now (the coordinator's order on 499(k)): the followers whose way is met, not yet
+     with him and whose work the game does (BohemiaCamp.offer: not locked, not hired, not shut), the first two by name and trade */
+  function slotWho(C, W) {
+    var can = (C.offer ? C.offer() : []).filter(function (o) { return o && !o.hired && !o.locked && !o.soon; }).slice(0, 2);
+    if (!can.length) return String(W.slot_none || '');
+    var names = can.map(function (o) { return String(o.name || o.word).split(' ')[0] + ', the ' + String(o.word || '').replace(/^THE /, '').toLowerCase() + ','; });   /* 'Dot, the scavenger, would come' */
+    var them = can.length > 1 ? 'them' : (C.row && C.row(can[0].id) && C.row(can[0].id).sex === 'f' ? 'her' : 'him');
+    return fill(W.slot_who, { names: names.join(' or '), them: them });
+  }
   function tick() {
     var C = camp(), R = window.BohemiaRenown, W = words(); if (!C || !C.seen) return;
     if (R && R.band && R.slots) {
@@ -56,7 +66,7 @@
       if (up.rose) tell('rank:' + b.at, 'OUR NAME', fill(W.rank, { band: String(b.word).toLowerCase() }), 'rank');   /* a short tag: the voice's tag runs under the phone past about 19 letters (seen 11/30) */
       var sl = R.slots(), su = C.seen('slots', sl);
       /* Battle Brothers' Retinue Slot event: only while a place stands empty */
-      if (su.rose && (C.retinue ? C.retinue().length : 0) < sl) tell('slot:' + sl, 'BY THE FIRE', W.slot, 'slot');
+      if (su.rose && (C.retinue ? C.retinue().length : 0) < sl) tell('slot:' + sl, 'BY THE FIRE', String(W.slot || '') + ' ' + slotWho(C, W), 'slot');
     }
     if (C.opened) C.opened().forEach(function (id) {
       var r = (C.row && C.row(id)) || {}, f = r.sex === 'f', wd = (C.WORD && C.WORD[id]) || ('THE ' + String(id).toUpperCase().replace(/_/g, ' '));

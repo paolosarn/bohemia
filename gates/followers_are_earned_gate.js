@@ -127,11 +127,13 @@ console.log('\nFOLLOWERS ARE EARNED\n');
   C.did('mend', null, null, 5); M.tick(); const op = said.find(o => o.id === 'opens:blacksmith');
   C.hire('scavenger'); RN.add(250, 'the gate'); M.tick(); const at760 = said.slice(at250.length + at510.length + 1).map(o => o.id);
   const rank = said.find(o => o.id === 'rank:500');
+  const s1 = said.find(o => o.id === 'slot:1'), s2 = said.find(o => o.id === 'slot:2');   /* the new place names who he can take on now */
   const okM = quiet === 0 && JSON.stringify(at250) === '["rank:250","slot:1"]' && again === 2 && JSON.stringify(at510) === '["rank:500"]' && JSON.stringify(at760) === '["rank:750","slot:2"]' &&
     op && op.tag === 'THE BLACKSMITH' && /^Walt Hensley will work for you now\. Find him in a town's hall\.$/.test(op.line) && rank && rank.tag === 'OUR NAME' && /good for it\.$/.test(rank.line) &&
+    s1 && /^We can feed one more by the fire now\. Dot, the scavenger, would come\. Find her in a town's hall\.$/.test(s1.line) && s2 && /Walt, the blacksmith, would come\. Find him in a town's hall\.$/.test(s2.line) &&
     said.every(o => o.who && o.who.name === 'ROSA' && o.who.look) && feed.length === said.length && feed.every(p => p.who === 'ROSA' && p.kind === 'company' && p.draft === true);
-  ok("E7 THE CAMP'S MOMENTS: a new game quiet; 250 FOLLOWERS says the rank and the first place by the fire once; 500 the rank alone; five mends the Blacksmith; 760 the rank and the second place; each by his best man's face and on the feed",
-    okM, JSON.stringify({ quiet, at250, again, at510, at760, op: op && [op.tag, op.line], rank: rank && [rank.tag, rank.line], feed: feed.length }));
+  ok("E7 THE CAMP'S MOMENTS: a new game quiet; 250 FOLLOWERS says the rank and the first place by the fire once, naming who would come (the Scavenger, open from the start); 500 the rank alone; five mends the Blacksmith; 760 the rank and the second place; each by his best man's face and on the feed",
+    okM, JSON.stringify({ quiet, at250, again, at510, at760, op: op && [op.tag, op.line], rank: rank && [rank.tag, rank.line], slots: [s1 && s1.line, s2 && s2.line], feed: feed.length }));
   const cw = fs.readFileSync(path.join(ROOT, 'slices/BOHEMIA_CITY_WORLD.html'), 'utf8'), yp = fs.readFileSync(path.join(ROOT, 'slices/bohemia_your_place.js'), 'utf8');
   ok("E7 ON THE MAP: the map loads the watcher after YOUR PLACE, whose best man it speaks with", /<script src="bohemia_your_place\.js"><\/script>[^\n]*\n<script src="bohemia_camp_moments\.js"><\/script>/.test(cw) && /who: who \};/.test(yp)); }
 { const f = C.facts(); clear();

@@ -1,11 +1,11 @@
 {
- "town": "Volunteers",
+ "town": "Mob",
  "before": {
   "followers": [
    {
-    "id": "drill_sergeant",
+    "id": "lookout",
     "locked": true,
-    "line": "Let a man go who's marked for life. Then you need somebody to make the new ones men. (0 of 1 let go)"
+    "line": "Find ten places yourself, before anybody tells you where. Then I'll watch for you. (0 of 10 found)"
    },
    {
     "id": "scout",
@@ -13,18 +13,42 @@
     "line": "Beat five packs of the lab's beasts and I'll drive you round the rest. (0 of 5 won against beasts)"
    },
    {
-    "id": "recruiter",
-    "locked": true,
-    "line": "Hire twelve men. Then I'll know you're serious, and I'll find you better ones. (11 of 12 hired)"
+    "id": "scavenger",
+    "locked": false,
+    "line": "After a fight she brings back tape off the broken armour and some of the rounds you fired."
    }
   ],
   "hires": [
+   {
+    "id": "rc2",
+    "price": null
+   },
+   {
+    "id": "rc4",
+    "price": null
+   },
+   {
+    "id": "rc3",
+    "price": null
+   },
+   {
+    "id": "rc5",
+    "price": null
+   },
+   {
+    "id": "rc6",
+    "price": null
+   },
+   {
+    "id": "rc1",
+    "price": null
+   },
    {
     "id": "rc0",
     "price": null
    },
    {
-    "id": "rc1",
+    "id": "rc7",
     "price": null
    }
   ],
@@ -35,21 +59,52 @@
   "records/target/staff_cart/demo_upright_followers_2_the_recruiter_opens.png",
   "records/target/staff_cart/demo_upright_followers_3_more_men_with_her.png",
   "records/target/staff_cart/demo_upright_followers_4_the_smith_mends_the_blacksmith_opens.png",
+  "records/target/staff_cart/demo_upright_followers_5a_by_the_fire_who_would_come.png",
   "records/target/staff_cart/demo_upright_followers_5_his_best_man_says_the_rank.png"
  ],
  "hireBtns": [
   {
-   "id": "rc0",
+   "id": "rc2",
    "off": false,
-   "t": "Hire68 batteries  ·  3 batteries a night"
+   "t": "Hire41 batteries  ·  3 batteries a night"
+  },
+  {
+   "id": "rc4",
+   "off": false,
+   "t": "Hire39 batteries  ·  3 batteries a night"
+  },
+  {
+   "id": "rc3",
+   "off": false,
+   "t": "Hire17 batteries  ·  3 batteries a night"
+  },
+  {
+   "id": "rc5",
+   "off": false,
+   "t": "Hire25 batteries  ·  3 batteries a night"
+  },
+  {
+   "id": "rc6",
+   "off": false,
+   "t": "Hire17 batteries  ·  3 batteries a night"
   },
   {
    "id": "rc1",
    "off": false,
-   "t": "Hire20 batteries  ·  3 batteries a night"
+   "t": "Hire50 batteries  ·  3 batteries a night"
+  },
+  {
+   "id": "rc0",
+   "off": false,
+   "t": "Hire39 batteries  ·  3 batteries a night"
+  },
+  {
+   "id": "rc7",
+   "off": false,
+   "t": "Hire50 batteries  ·  3 batteries a night"
   }
  ],
- "hiredId": "rc0",
+ "hiredId": "rc2",
  "after": {
   "opened": [
    "recruiter"
@@ -61,19 +116,48 @@
  "withHer": {
   "followers": [
    {
-    "id": "drill_sergeant",
+    "id": "lookout",
     "locked": true,
-    "line": "Let a man go who's marked for life. Then you need somebody to make the new ones men. (0 of 1 let go)"
+    "line": "Find ten places yourself, before anybody tells you where. Then I'll watch for you. (0 of 10 found)"
    },
    {
     "id": "scout",
     "locked": true,
     "line": "Beat five packs of the lab's beasts and I'll drive you round the rest. (0 of 5 won against beasts)"
+   },
+   {
+    "id": "scavenger",
+    "locked": false,
+    "line": "After a fight she brings back tape off the broken armour and some of the rounds you fired."
    }
   ],
   "hires": [
    {
+    "id": "rc2",
+    "price": null
+   },
+   {
+    "id": "rc4",
+    "price": null
+   },
+   {
+    "id": "rc8",
+    "price": null
+   },
+   {
     "id": "rc3",
+    "price": null
+   },
+   {
+    "id": "rc5",
+    "price": null
+   },
+   {
+    "id": "rc6",
+    "price": null
+   },
+   {
+    "id": "rc1",
     "price": null
    },
    {
@@ -81,11 +165,11 @@
     "price": null
    },
    {
-    "id": "rc2",
+    "id": "rc9",
     "price": null
    },
    {
-    "id": "rc1",
+    "id": "rc7",
     "price": null
    }
   ],
@@ -95,7 +179,7 @@
   "key": "YOU",
   "broken": 1
  },
- "smith": "arms",
+ "smith": "smith",
  "mendBefore": 4,
  "mend": {
   "mended": 5,
@@ -106,7 +190,7 @@
   ],
   "heard": "THE BLACKSMITH: Walt Hensley will work for you now. Find him in a town's hall.",
   "MENDED": {
-   "cost": 4,
+   "cost": 6,
    "keys": null,
    "done": {
     "men": 1,
@@ -115,6 +199,11 @@
    },
    "n": 1
   }
+ },
+ "slotVoice": {
+  "on": true,
+  "text": "DESIBY THE FIREWe can feed one more by the fire now. Dot, the scavenger, would come. Find her in a town's hall.",
+  "face": true
  },
  "bandBefore": "SEEN AROUND",
  "voice": {
@@ -131,18 +220,18 @@
     "look": "person_town_0",
     "said": true,
     "posted": true,
-    "at": 1796082261793
+    "at": 1796085823886
    },
    {
     "id": "slot:1",
     "kind": "slot",
     "tag": "BY THE FIRE",
-    "line": "We can feed one more by the fire now. Somebody in a town's hall would follow us.",
+    "line": "We can feed one more by the fire now. Dot, the scavenger, would come. Find her in a town's hall.",
     "who": "DESI",
     "look": "person_town_0",
     "said": true,
     "posted": true,
-    "at": 1796082261793
+    "at": 1796085823886
    },
    {
     "id": "rank:500",
@@ -153,7 +242,7 @@
     "look": "person_town_0",
     "said": true,
     "posted": true,
-    "at": 1796082295787
+    "at": 1796085869544
    }
   ],
   "why": null
@@ -169,6 +258,7 @@
  "F2": true,
  "F3": true,
  "F4": true,
+ "F5a": true,
  "F5": true,
  "more": 2,
  "P": true,

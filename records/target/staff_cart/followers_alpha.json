@@ -1,42 +1,30 @@
 {
- "town": "Church",
+ "town": "Colorful",
  "before": {
   "followers": [
    {
-    "id": "scavenger",
-    "locked": false,
-    "line": "After a fight she brings back tape off the broken armour and some of the rounds you fired."
+    "id": "minstrel",
+    "locked": true,
+    "line": "Every town in the valley. Then I've got a song about you everywhere. (1 of 13 towns)"
    },
    {
-    "id": "paymaster",
+    "id": "lookout",
     "locked": true,
-    "line": "Sixteen men with you at once and you'll need somebody counting. (3 of 16 men)"
+    "line": "Find ten places yourself, before anybody tells you where. Then I'll watch for you. (0 of 10 found)"
    },
    {
-    "id": "cook",
+    "id": "blacksmith",
     "locked": true,
-    "line": "Two towns, and I know you eat like a crew. Then I cook for you. (0 of 2 towns)"
+    "line": "Pay a town's smith to mend five of your pieces. Then you'll want one who travels with you. (4 of 5 mended)"
    }
   ],
   "hires": [
    {
-    "id": "rc1",
-    "price": null
-   },
-   {
-    "id": "rc2",
-    "price": null
-   },
-   {
-    "id": "rc3",
-    "price": null
-   },
-   {
-    "id": "rc4",
-    "price": null
-   },
-   {
     "id": "rc0",
+    "price": null
+   },
+   {
+    "id": "rc1",
     "price": null
    }
   ],
@@ -47,9 +35,22 @@
   "records/target/staff_cart/alpha_upright_followers_2_the_recruiter_opens.png",
   "records/target/staff_cart/alpha_upright_followers_3_more_men_with_her.png",
   "records/target/staff_cart/alpha_upright_followers_4_the_smith_mends_the_blacksmith_opens.png",
+  "records/target/staff_cart/alpha_upright_followers_5a_by_the_fire_who_would_come.png",
   "records/target/staff_cart/alpha_upright_followers_5_his_best_man_says_the_rank.png"
  ],
- "hiredId": "rc1",
+ "hireBtns": [
+  {
+   "id": "rc0",
+   "off": false,
+   "t": "Hire34 batteries  ·  3 batteries a night"
+  },
+  {
+   "id": "rc1",
+   "off": false,
+   "t": "Hire54 batteries  ·  3 batteries a night"
+  }
+ ],
+ "hiredId": "rc0",
  "after": {
   "opened": [
    "recruiter"
@@ -61,28 +62,24 @@
  "withHer": {
   "followers": [
    {
-    "id": "scavenger",
-    "locked": false,
-    "line": "After a fight she brings back tape off the broken armour and some of the rounds you fired."
+    "id": "minstrel",
+    "locked": true,
+    "line": "Every town in the valley. Then I've got a song about you everywhere. (1 of 13 towns)"
    },
    {
-    "id": "paymaster",
+    "id": "lookout",
     "locked": true,
-    "line": "Sixteen men with you at once and you'll need somebody counting. (4 of 16 men)"
+    "line": "Find ten places yourself, before anybody tells you where. Then I'll watch for you. (0 of 10 found)"
    },
    {
-    "id": "cook",
+    "id": "blacksmith",
     "locked": true,
-    "line": "Two towns, and I know you eat like a crew. Then I cook for you. (0 of 2 towns)"
+    "line": "Pay a town's smith to mend five of your pieces. Then you'll want one who travels with you. (4 of 5 mended)"
    }
   ],
   "hires": [
    {
-    "id": "rc1",
-    "price": null
-   },
-   {
-    "id": "rc5",
+    "id": "rc0",
     "price": null
    },
    {
@@ -94,23 +91,15 @@
     "price": null
    },
    {
-    "id": "rc7",
-    "price": null
-   },
-   {
     "id": "rc4",
     "price": null
    },
    {
-    "id": "rc8",
+    "id": "rc1",
     "price": null
    },
    {
-    "id": "rc6",
-    "price": null
-   },
-   {
-    "id": "rc0",
+    "id": "rc5",
     "price": null
    }
   ],
@@ -120,7 +109,7 @@
   "key": "YOU",
   "broken": 1
  },
- "smith": "smith",
+ "smith": "arms",
  "mendBefore": 4,
  "mend": {
   "mended": 5,
@@ -141,6 +130,11 @@
    "n": 1
   }
  },
+ "slotVoice": {
+  "on": true,
+  "text": "DESIBY THE FIREWe can feed one more by the fire now. Dot, the scavenger, would come. Find her in a town's hall.",
+  "face": true
+ },
  "bandBefore": "SEEN AROUND",
  "voice": {
   "on": true,
@@ -156,18 +150,18 @@
     "look": "person_town_0",
     "said": true,
     "posted": true,
-    "at": 1796077719971
+    "at": 1796085614414
    },
    {
     "id": "slot:1",
     "kind": "slot",
     "tag": "BY THE FIRE",
-    "line": "We can feed one more by the fire now. Somebody in a town's hall would follow us.",
+    "line": "We can feed one more by the fire now. Dot, the scavenger, would come. Find her in a town's hall.",
     "who": "DESI",
     "look": "person_town_0",
     "said": true,
     "posted": true,
-    "at": 1796077719971
+    "at": 1796085614415
    },
    {
     "id": "rank:500",
@@ -178,7 +172,7 @@
     "look": "person_town_0",
     "said": true,
     "posted": true,
-    "at": 1796077747968
+    "at": 1796085648299
    }
   ],
   "why": null
@@ -198,6 +192,7 @@
  "F2": true,
  "F3": true,
  "F4": true,
+ "F5a": true,
  "F5": true,
  "more": 4,
  "P": true,
