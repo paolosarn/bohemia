@@ -4,15 +4,15 @@
  "ortho_scale": 3.754385964912281,
  "real_dims_m": [
   0.496,
-  0.441,
-  1.74
+  0.445,
+  1.741
  ],
  "scale_from_model": 1.1168,
  "still_frame": 1.021,
  "still": "the passing pose of Stand, frame 1.02",
  "ground_screen": [
   107.0,
-  156.60139999999998
+  156.6071
  ],
  "z_stretch": 1.4142,
  "base_turn_deg": 180,
@@ -150,7 +150,7 @@
   16,
   53
  ],
- "colours": 10369,
+ "colours": 9458,
  "keys_per_beat": 3,
  "bpm": 120,
  "ruler": "records/BOHEMIA_THE_BODY_IN_METERS_10_13_26.md (98 px = 1.72 m)",
@@ -573,19 +573,19 @@
   "out": 2,
   "rows": [
    "OK   long side >= floor 96: 115",
-   "OUT  colours >= 2330: 1799",
-   "OK   top 8 carry <= 11%: 1.8",
-   "OK   value span >= 118: 125",
-   "OK   saturation <= 0.81: 0.297",
-   "OUT  light: top minus bottom >= -2.5: -5.4",
-   "OK   edge between -35 and +7: -20.7",
-   "OK   grain <= 2.22 px a run: 1.47"
+   "OUT  colours >= 2330: 1733",
+   "OK   top 8 carry <= 11%: 2.1",
+   "OUT  value span >= 118: 114",
+   "OK   saturation <= 0.81: 0.281",
+   "OK   light: top minus bottom >= -2.5: 7.0",
+   "OK   edge between -35 and +7: -18.3",
+   "OK   grain <= 2.22 px a run: 1.67"
   ],
   "craft": [
-   "OK   stray pixels at 8 steps <= 14%: 6.0%",
+   "OK   stray pixels at 8 steps <= 14%: 4.3%",
    "OK   one pixel size (block 1): 1",
    "OK   no banding: 0.0",
-   "OK   light from above (180 to 360 degrees, or flat): 193.6"
+   "OK   light from above (180 to 360 degrees, or flat): 256.2"
   ],
   "verdict": "2 of 8 out -> to DIRECTION",
   "file": "records/target/character/barber/person_town_23/rig_S.png"
@@ -596,13 +596,13 @@
   "out": 1,
   "rows": [
    "OK   long side >= floor 96: 115",
-   "OK   colours >= 797 (field 5: the class floor, or 370 per 1,000 of 2153 px): 1799",
-   "OK   top 8 carry <= 11%: 1.8",
-   "OK   value span >= 118: 125",
-   "OK   saturation <= 0.81: 0.297",
-   "OUT  light: top minus bottom >= -2.5: -5.4",
-   "OK   edge between -35 and +7: -20.7",
-   "OK   grain <= 2.22 px a run: 1.47"
+   "OK   colours >= 793 (field 5: the class floor, or 370 per 1,000 of 2142 px): 1733",
+   "OK   top 8 carry <= 11%: 2.1",
+   "OUT  value span >= 118: 114",
+   "OK   saturation <= 0.81: 0.281",
+   "OK   light: top minus bottom >= -2.5: 7.0",
+   "OK   edge between -35 and +7: -18.3",
+   "OK   grain <= 2.22 px a run: 1.67"
   ],
   "reread": [
    "colours by field 5"
@@ -612,8 +612,8 @@
    28,
    109
   ],
-  "opaque_px": 2153,
-  "colours": 1799
+  "opaque_px": 2142,
+  "colours": 1733
  },
  "rig_settings": {
   "engine": "CYCLES",

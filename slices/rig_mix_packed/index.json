@@ -200,15 +200,15 @@
 "rig_mix/town_2": {
 "ah": 661,
 "aw": 507,
-"bytes": 132849,
+"bytes": 131273,
 "ch": 114,
 "cols": 7,
 "cw": 52,
 "decodedMB": 15.2,
-"fileKB": 110.1,
+"fileKB": 107.8,
 "packedMB": 1.28,
 "rows": 96,
-"sheetKB": 129.7,
+"sheetKB": 128.2,
 "stem": "town_2"
 },
 "rig_mix/town_3": {

@@ -1,0 +1,93 @@
+#!/usr/bin/env python3
+"""THE GRASS COAT COMES OFF: the VOTE card (CHARACTER 6, 11/30/26; rule 159 'no rainbow', CHARACTER 5's measurement
+records/BOHEMIA_CHARACTER_FIVE_THE_WEAKEST_LOOK_ON_THE_MAP_MEASURED_11_28_26.md, the debt gates/BOHEMIA_NO_RAINBOW_ON_A_PERSON_DEBT.json).
+
+One re-dressed town person, BEFORE (the files at a git sha) beside NOW (the tree), every place he is drawn: his still in four turns at
+twice the street's size, the fight's own frames (stand, walk, aim) at one to one, his cell on the map's people sheet at one to one,
+and his work at the camp (the towns' activity sheet) when he has one. The ground's colour behind, the street's.
+
+    python3 tools/bohemia_character_six_the_grass_coat_card.py <pid> <before-sha> [<pid> <before-sha> ...]
+"""
+import io, json, os, subprocess, sys
+from PIL import Image, ImageDraw, ImageFont
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUT = os.path.join(ROOT, 'records/target/character/the_grass_coats')
+BG, INK, DIM, GROUND = (24, 21, 18), (226, 214, 190), (150, 138, 116), (74, 66, 54)
+
+
+def font(n, bold=False):
+    for p in ('/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf' if bold else '/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf',):
+        if os.path.exists(p): return ImageFont.truetype(p, n)
+    return ImageFont.load_default()
+
+
+def at(rel, sha):
+    if sha is None: return Image.open(os.path.join(ROOT, rel)).convert('RGBA')
+    b = subprocess.run(['git', 'show', '%s:%s' % (sha, rel)], cwd=ROOT, capture_output=True).stdout
+    return Image.open(io.BytesIO(b)).convert('RGBA')
+
+
+def jat(rel, sha):
+    if sha is None: return json.load(open(os.path.join(ROOT, rel)))
+    return json.loads(subprocess.run(['git', 'show', '%s:%s' % (sha, rel)], cwd=ROOT, capture_output=True, text=True).stdout)
+
+
+def pieces(pid, sha):
+    tag = 'person_' + pid
+    stills = [at('records/target/character/barber/%s/rig_%s.png' % (tag, d), sha) for d in ('S', 'SE', 'E', 'N')]
+    I = jat('slices/fight_rig/fight_rig.json', sha)['looks'][tag]; sh = at('slices/fight_rig/' + I['file'], sha); w, h = I['w'], I['h']
+    cols = jat('slices/fight_rig/fight_rig.json', sha)['cols']
+    fight = [sh.crop((cols.index(c) * w, r * h, cols.index(c) * w + w, r * h + h)) for c, r in (('stand', 0), ('walk@2', 1), ('aim@1', 3))]
+    cell = None
+    for s in [x for x in os.listdir(os.path.join(ROOT, 'slices/rig_mix')) if x.endswith('.json') and x != 'index.json']:
+        m = jat('slices/rig_mix/' + s, sha)
+        if isinstance(m.get('gangs'), list) and tag in m['gangs']:
+            gi = m['gangs'].index(tag); png = at('slices/rig_mix/' + s.replace('.json', '.png'), sha)
+            cell = [png.crop((0, (gi * len(m['dirs']) + r) * m['h'], m['w'], (gi * len(m['dirs']) + r + 1) * m['h'])) for r in (0, 1)]
+            break
+    work = None
+    tp = 'slices/rig_town/%s.json' % tag
+    if os.path.exists(os.path.join(ROOT, tp)):
+        T = jat(tp, sha)
+        for act, S in (T.get('sheets') or {}).items():
+            png = at('slices/rig_town/' + S['file'], sha); x, y, cw, ch = S['cells'][0][:4]
+            work = (act, png.crop((x, y, x + cw, y + ch))); break
+    return stills, fight, cell, work
+
+
+def card(pids, out, first):
+    rows = []
+    for pid, sha in pids:
+        rows.append((pid, pieces(pid, sha), pieces(pid, None)))
+    W = 1000; H = 96 + len(rows) * 2 * 300
+    c = Image.new('RGB', (W, H), BG); g = ImageDraw.Draw(c)
+    g.text((20, 16), 'THE GRASS COAT COMES OFF: A TOWN PERSON IN A DRAB COAT OF THE SAME CUT', font=font(22, True), fill=INK)
+    g.text((20, 50), 'No rainbow on a person (rule 159): a town man in lawn green. Now the same cut in leather, brick or ash,', font=font(15), fill=DIM)
+    g.text((20, 70), 'every place he is drawn: his still, his fight frames, his map cell, his work at the camp.', font=font(15), fill=DIM)
+    y = 96
+    for pid, was, now in rows:
+        for label, (stills, fight, cell, work) in (('BEFORE', was), ('NOW', now)):
+            g.text((20, y + 4), '%s  person_%s' % (label, pid), font=font(15, True), fill=DIM)
+            g.rectangle((20, y + 26, W - 20, y + 290), fill=GROUND); x = 30
+            for im in stills:
+                bb = im.getbbox(); im = im.crop(bb) if bb else im; big = im.resize((im.size[0] * 2, im.size[1] * 2), Image.NEAREST)
+                c.paste(big, (x, y + 282 - big.size[1]), big); x += big.size[0] + 10
+            x += 16
+            for im in fight + (cell or []) + ([work[1]] if work else []):
+                bb = im.getbbox(); im = im.crop(bb) if bb else im
+                c.paste(im, (x, y + 282 - im.size[1]), im); x += im.size[0] + 10
+            y += 300
+    c.save(out, 'WEBP', quality=90)
+    c.crop((0, 0, W, 96 + 600)).resize((480, round((96 + 600) * 480 / W)), Image.LANCZOS).save(first, 'WEBP', quality=86)
+    print('card', c.size, 'first', (480, round((96 + 600) * 480 / W)))
+
+
+if __name__ == '__main__':
+    a = sys.argv[1:]
+    if len(a) < 2 or len(a) % 2: sys.exit(__doc__)
+    os.makedirs(OUT, exist_ok=True)
+    pids = [(a[i], a[i + 1]) for i in range(0, len(a), 2)]
+    name = '_'.join(p for p, _ in pids)
+    card(pids, os.path.join(OUT, 'CHARACTER_SIX_THE_GRASS_COAT_COMES_OFF_%s.webp' % name.upper()),
+         os.path.join(ROOT, 'records/target/vote_first/character6-the-grass-coat-comes-off-11-30.webp'))

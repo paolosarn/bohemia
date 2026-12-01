@@ -1,6 +1,21 @@
 # CHARACTER (05) -- the lane's own handoff block (newest first)
 
-CHARACTER SIX (character-six-01gkdyut): 11/30 (be) LATEST -- *** SHIPPED BUILD 11/30r A NEW GAME'S CLOSE-UP SAYS HIS STARS IN WORDS, on 11/30q (block (bd) below). ***
+CHARACTER SIX (character-six-01gkdyut): 11/30 (bf) LATEST -- *** SHIPPED BUILD 11/30t THE GRASS COAT COMES OFF (town_23; CHARACTER 5's (bb) NEXT (1), one of three). ***
+TAB: RUN (the camp: he pushes the wagon with the tape; the map's people; his fights once he follows you); VOTE character6-the-grass-coat-comes-off-11-30.
+Record: records/BOHEMIA_CHARACTER_SIX_THE_GRASS_COAT_COMES_OFF_11_30_26.md (THE RECIPE FOR A RE-DRESSED CAMP FOLLOWER, step by step, with each trap).
+WHAT: town_23's GRASS WRAP COAT -> LEATHER WRAP COAT in the roll; his stills, fight sheet (and its walk), map cell, idles, fight carry idles and his repair
+work re-made through each owner's own command; his face is main's (same head). The rainbow debt 19 -> 18. PROOF: NO RAINBOW 4/0, THE ROLL CALL 8/0, ONE SKIN
+ONE PERSON 15/0, THE SHEETS ARE PACKED 4/0, THE MAP'S PEOPLE ARE PACKED 9/0, THE STAFF PUSH A CART 21/0, THE TOWN'S ACTIVITIES 22/0, THE PACKERS MERGE 4/0,
+THE STAFF FIGHT TOO (no FAIL), EVERYBODY IDLES 37/4 (main's four, nothing of town_23).
+TRAPS (measured, in the record): the remake script's four town sets render EVERY activity (about 25 min a set) and add ones he never had: render only the
+activities his slices/rig_town/<look>.json holds (person_one <look> <act>); a camp follower's walk is STAFF's (delete his stowed rig_Anim_0 frames first) and
+his fight sheet is STAFF's camp pack with CAMP set to him (RUN TWO's fight-pack leaves him out); a follower lives in rig_staff.json, so the towns pack must
+not add him (or four march stubs) to rig_town.json: put that file back; people_pack skips a fight carry file newer than its sources: delete it after a
+fight sheet changes; put main's faces_camp.webp back when his face did not change.
+NEXT: (1) town_28 (BRICK CAR COAT) and woman_1 (ASH WRAP COAT and a plain top for the VESTMENT GOLD SHIRT) the same way, map sheets town_3 and town_5;
+(2) as (bd) below.
+
+CHARACTER SIX (character-six-01gkdyut): 11/30 (be) -- *** SHIPPED BUILD 11/30r A NEW GAME'S CLOSE-UP SAYS HIS STARS IN WORDS, on 11/30q (block (bd) below). ***
 WHAT: the tape that opens a new game (RUN THREE's slices/bohemia_the_squad_up_close.js) wrote a man's stars as codes ('MDF ** MSK * HP ***'); now a line
 a starred stat, most stars first, the stars and say()'s words ('*** HITPOINTS (health)'). Leg Q in HIS STARS, PLAINLY (9/0, 15/0 with six plants); THE
 GAME STARTS IN A TOWN 15/0. TAB: RUN (NEW GAME, the tape before the town). VOTE character6-the-close-up-says-his-stars-11-30. Record: the same, its last section.

@@ -1,15 +1,16 @@
 {
  "look": "PERSON_TOWN_23",
- "shape": "person_town_23: a person of the Body, his own skin skin_deep 4, STEEL WORK SHIRT under GRASS WRAP COAT",
+ "shape": "person_town_23: a person of the Body, his own skin skin_deep 4, STEEL WORK SHIRT under LEATHER WRAP COAT",
  "worn": {
   "hair": "TEMPLE TAPER",
   "base": "STEEL WORK SHIRT",
   "legs": "BONE WORK PANTS",
   "feet": "TALL MOTO BOOTS",
-  "outer": "GRASS WRAP COAT",
+  "outer": "LEATHER WRAP COAT",
   "waist": "SOOT TOOL BELT",
   "back": "CHARCOAL SHOULDER MANTLE",
   "outfit": [
+   "STEEL WORK SHIRT and LEATHER WRAP COAT read as one, and no colour of either cut reads apart",
    "the sleeve ends short of the cuff under it"
   ]
  },
@@ -83,8 +84,8 @@
   ],
   "person_town_23_belt": [
    0.0545,
-   0.1878,
-   0.013
+   0.0222,
+   0.0075
   ],
   "person_town_23_boot_collar": [
    0.0685,
@@ -107,14 +108,14 @@
    0.305
   ],
   "person_town_23_coat": [
-   0.2016,
-   0.4508,
-   0.0999
+   0.1301,
+   0.0513,
+   0.016
   ],
   "person_town_23_coat_skirt": [
-   0.2016,
-   0.4508,
-   0.0999
+   0.1301,
+   0.0513,
+   0.016
   ],
   "person_town_23_collar": [
    0.063,
@@ -158,8 +159,8 @@
   ],
   "person_town_23_knot": [
    0.0545,
-   0.1878,
-   0.013
+   0.0222,
+   0.0075
   ],
   "person_town_23_mantle": [
    0.0382,
@@ -258,8 +259,8 @@
   ],
   "person_town_23_wrap_edge": [
    0.0545,
-   0.1878,
-   0.013
+   0.0222,
+   0.0075
   ]
  }
 }
