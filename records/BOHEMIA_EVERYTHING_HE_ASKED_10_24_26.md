@@ -858,3 +858,4 @@ Status: SHIPPED (on main and live), RUNNING (a lane is on it now), QUEUED (on a 
 | 831 | research how Battle Brothers sets up the castle cities on its map, the rhyme or reason | 506(c) RESEARCH | TUNING 3 | SENT 12/1 |
 | 832 | do we have a renown/clout/follower equivalent, are we scaling it the same way or is it fucked up | 506(e): ranks and slots match Battle Brothers; the gains are 4 to 10x too fast and the losses are missing; fix sent | JOBS 3 | ANSWERED 12/1, FIX SENT |
 | 833 | the game crashes way too much now: can't do two battles in a row without a crash, leaving in and out of cities too | 507 (crash first; bisect since 11/28; a two-fights-and-ten-towns gate before every ship) | PLUMBER 11 (first) | SENT 12/1 |
+| 834 | it's not the top priority, I don't need it to be, just understand that; you don't have to interrupt all the sessions | 507(e): the crash is PLUMBER 11's normal job, no freeze; never interrupt a lane for a note | COORDINATOR | RULED 12/1 |
