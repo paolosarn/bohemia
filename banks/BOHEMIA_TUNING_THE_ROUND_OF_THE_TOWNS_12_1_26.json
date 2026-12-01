@@ -1,0 +1,482 @@
+{
+ "draft": true,
+ "what": "TUNING 3, 12/1, rules 504(b) and 506(c): the round of the towns measured on the live demo and Battle Brothers' beside it; RESEARCH ONLY, never read by the game",
+ "record": "records/BOHEMIA_TUNING_THE_ROUND_OF_THE_TOWNS_THE_ROAD_AND_THE_CASTLES_12_1_26.md",
+ "numbers": {
+  "at": "2026-12-01T23:53:33.621Z",
+  "from": "tools/bohemia_tuning_the_round_of_the_towns_card_12_1_26.js on probe.json 2026-12-01T23:41:11.374Z",
+  "ours": {
+   "valleyTowns": 13,
+   "desertTowns": 21,
+   "nextTownH": {
+    "median": 1.2,
+    "min": 1,
+    "max": 4.1
+   },
+   "typicalTripH": 3.9,
+   "farthestH": 9.7,
+   "valleyRound": {
+    "mins": 1725,
+    "days": 1.1979166666666667,
+    "blocks": 319,
+    "order": [
+     "Anarchists",
+     "Caravans",
+     "Cartel",
+     "Remnants",
+     "Reds",
+     "Colorful",
+     "Homeless",
+     "Volunteers",
+     "Mob",
+     "Network",
+     "Church",
+     "Trades",
+     "Blues"
+    ],
+    "legsH": [
+     1.6,
+     2.6,
+     1.2,
+     2.2,
+     1.7,
+     5,
+     4.1,
+     1,
+     1.3,
+     2.1,
+     1.4,
+     3,
+     1.7
+    ],
+    "hours": 28.8,
+    "realSec2x": 80,
+    "realSec4x": 40
+   },
+   "desertRing": {
+    "mins": 7730,
+    "days": 5.368055555555555,
+    "blocks": 1210,
+    "order": [
+     "Mob",
+     "MOAPA",
+     "INDIAN SPRINGS",
+     "PAHRUMP",
+     "PRIMM",
+     "SEARCHLIGHT",
+     "BOULDER CITY"
+    ],
+    "legsH": [
+     16.7,
+     26.7,
+     21.6,
+     21.2,
+     19.7,
+     14.6,
+     8.3
+    ],
+    "realSec2x": 303,
+    "realSec4x": 151
+   },
+   "desertNextTownH": {
+    "median": 4.1
+   },
+   "dayRealSec2x": {
+    "road": 67,
+    "open": 33
+   },
+   "clockStandingStill": 0,
+   "foodPerManPerDay": 2,
+   "forts": [
+    "Caravans",
+    "Cartel",
+    "Mob",
+    "Network",
+    "Remnants"
+   ],
+   "fortGaps": [
+    {
+     "a": "Caravans",
+     "b": "Cartel",
+     "h": 2.6
+    },
+    {
+     "a": "Caravans",
+     "b": "Mob",
+     "h": 4.8
+    },
+    {
+     "a": "Caravans",
+     "b": "Network",
+     "h": 6.1
+    },
+    {
+     "a": "Caravans",
+     "b": "Remnants",
+     "h": 3.5
+    },
+    {
+     "a": "Cartel",
+     "b": "Mob",
+     "h": 3.6
+    },
+    {
+     "a": "Cartel",
+     "b": "Network",
+     "h": 4.8
+    },
+    {
+     "a": "Cartel",
+     "b": "Remnants",
+     "h": 1.2
+    },
+    {
+     "a": "Mob",
+     "b": "Network",
+     "h": 1.3
+    },
+    {
+     "a": "Mob",
+     "b": "Remnants",
+     "h": 3.9
+    },
+    {
+     "a": "Network",
+     "b": "Remnants",
+     "h": 4.8
+    }
+   ],
+   "bigHouses": [
+    "Remnants",
+    "Mob",
+    "Cartel"
+   ],
+   "bigGaps": {
+    "Remnants-Mob": 3.9,
+    "Remnants-Cartel": 1.2,
+    "Mob-Cartel": 3.6
+   },
+   "lands": {
+    "Remnants": [
+     {
+      "name": "Colorful",
+      "h": 2.4
+     }
+    ],
+    "Mob": [
+     {
+      "name": "Church",
+      "h": 2.1
+     },
+     {
+      "name": "Homeless",
+      "h": 5.1
+     },
+     {
+      "name": "Network",
+      "h": 1.3
+     },
+     {
+      "name": "Reds",
+      "h": 2
+     },
+     {
+      "name": "Trades",
+      "h": 1
+     },
+     {
+      "name": "Volunteers",
+      "h": 1
+     }
+    ],
+    "Cartel": [
+     {
+      "name": "Anarchists",
+      "h": 4.2
+     },
+     {
+      "name": "Blues",
+      "h": 3.2
+     },
+     {
+      "name": "Caravans",
+      "h": 2.6
+     }
+    ]
+   }
+  },
+  "bb": {
+   "_about": "TUNING 3, 12/1 (rule 504(b), 506(c)): Battle Brothers' numbers the two cards print, each with its source and label. SOURCED = a page states it; DERIVED = computed from sourced numbers (the arithmetic is in 'how'); RECALL = forum or modder hearsay. The fandom wiki, battlebrothersgame.com and Reddit are egress-blocked from this container: the web numbers came through search excerpts (a research agent, 12/1), the day and food also through our own wiki copy reference/library/grok/wiki/PAGES_ALL.tar.gz. The decompiled scripts (ninkjin/battle-brothers-scripts) were not on this box; the 2- and 3-day refill clocks are the coordinator's reading of scripts/entity/world/settlement.nut (VAMILY rule 504(a)).",
+   "dayRealSec1x": {
+    "value": 105,
+    "label": "SOURCED",
+    "src": "bb_all/0828_Game Mechanics.txt: 'A complete day in-game is about 1 minute 45 seconds in real time'; 'halted while in town, while in an event dialogue, or during combat'"
+   },
+   "speeds": {
+    "value": [
+     "pause",
+     "1x",
+     "2x",
+     "Very Fast (3x, mod page only)"
+    ],
+    "label": "SOURCED (2x, Very Fast from patch 1.5.2.2); 3x RECALL",
+    "src": "steamcommunity 365360/discussions/0/350542683211971718; steamdb patchnotes 23763856; nexusmods battlebrothers/mods/1082"
+   },
+   "clockWhenStill": {
+    "value": "runs (only pause, a town, an event or a fight stops it)",
+    "label": "SOURCED",
+    "src": "Game Mechanics"
+   },
+   "terrainMove": {
+    "value": {
+     "plains": 1,
+     "farmland": 1,
+     "steppe": 1,
+     "tundra": 0.9,
+     "oasis": 0.9,
+     "badlands": 0.9,
+     "snow": 0.75,
+     "desert": 0.75,
+     "forest": 0.65,
+     "hills": 0.65,
+     "shore": 0.5,
+     "swamp": 0.5,
+     "mountains": 0.25
+    },
+    "label": "SOURCED",
+    "src": "battlebrothers.fandom.com/wiki/Global_Map terrain table (excerpt)"
+   },
+   "roads": {
+    "value": "the fastest way over land (no multiplier published)",
+    "label": "SOURCED words, number NOT FOUND",
+    "src": "fandom Loading_Screen_Tips"
+   },
+   "night": {
+    "value": "slower travel, shorter sight (size not published)",
+    "label": "SOURCED",
+    "src": "Game Mechanics"
+   },
+   "scout": {
+    "value": "+15% travel speed",
+    "label": "SOURCED",
+    "src": "fandom Retinue"
+   },
+   "mapTiles": {
+    "value": "about 140 x 140 hexes; Beasts and Exploration made the world 25% larger",
+    "label": "RECALL (modders) + SOURCED (+25%, rpgcodex 11058)",
+    "src": "nexusmods mods/27 and 732; rpgcodex.net article 11058"
+   },
+   "settlements": {
+    "value": "19 northern (1 coastal of each size, 6 small villages, 2 medium, 2 large, 2 of each size of fort) + 3 southern city states with Blazing Deserts; the old wiki: a typical 17",
+    "label": "RECALL (forum, current) + SOURCED (wiki, 17)",
+    "src": "steamcommunity 365360/discussions/0/604155424534469322; fandom Global_Map"
+   },
+   "daysAcross": {
+    "value": [
+     3,
+     5
+    ],
+    "label": "RECALL",
+    "src": "steamcommunity 365360/discussions/0/2802882052696879485 ('3-5 days from one end of the map to the other'); EYES 10/17 read 2 to 4"
+   },
+   "tilesPerDay": {
+    "value": [
+     28,
+     40
+    ],
+    "label": "DERIVED",
+    "how": "140 tiles / 3.5 to 5 days"
+   },
+   "nextTownDays": {
+    "value": [
+     0.9,
+     1.3
+    ],
+    "label": "DERIVED",
+    "how": "about 22 places on 140 x 140 x 1.25 = 24,500 tiles is 1,100 tiles a place; on a hex lattice the nearest neighbour is sqrt(2 x 1100 / sqrt 3) = 36 tiles; at 28 to 40 tiles a day, 0.9 to 1.3 days. Players: 'most of the other contracts can be finished within half a day', early escorts 'a day or less', escorts of 3 days avoided (steamcommunity 365360/discussions/0/2959418287740285806). Paolo 12/1: 'a couple of days from settlement to settlement'."
+   },
+   "loopTowns": 5,
+   "loopDays": {
+    "value": 5,
+    "label": "DERIVED",
+    "how": "five legs of about a day (0.9 to 1.3): 4.5 to 6.5 days; players run '3-city trade loops' picking up jobs on the way (steamcommunity 365360/discussions/0/1649918058731675996), one full circle '~1.5k - 2k profit'"
+   },
+   "recruitDays": 2,
+   "recruitWhy": {
+    "label": "SOURCED",
+    "src": "the coordinator's read of scripts/entity/world/settlement.nut (VAMILY rule 504(a)); the vanilla value also on nexusmods battlebrothers/mods/1159; 6 to 12 to hire a town"
+   },
+   "shopDays": 3,
+   "shopWhy": {
+    "label": "SOURCED",
+    "src": "rule 504(a); nexusmods mods/1159; our wiki copy bb_all/0827_Game Guide.txt 'Shops resupply every 3 days'"
+   },
+   "foodPerManPerDay": {
+    "value": 2,
+    "terrain": {
+     "steppe": 1.1,
+     "snow": 1.1,
+     "hills": 1.1,
+     "swamp": 1.1,
+     "badlands": 1.25,
+     "desert": 1.5,
+     "mountains": 2
+    },
+    "label": "SOURCED",
+    "src": "fandom Provisions; bb_all/1608_Provisions.txt"
+   },
+   "wagePerManPerDay": {
+    "value": [
+     3,
+     35
+    ],
+    "when": "once a day at noon",
+    "label": "SOURCED",
+    "src": "fandom Game_Guide ('a base daily cost which ranges from 3 to 35'); Game_Mechanics (paid as the afternoon begins)"
+   },
+   "slowerClockFactor": 10,
+   "slowerClockWhy": "B's factor: our loop of five nearby towns is about 11 game hours, Battle Brothers' about 5 days (120 hours): 120 / 11 is about 11, rounded down to 10",
+   "castles": {
+    "houses": {
+     "value": "3 noble houses, made fresh each campaign; every northern town belongs to one; the split runs from 6/6/5 to 10/5/2",
+     "label": "SOURCED",
+     "src": "fandom Noble_Houses, Factions_and_Relations ('all human settlements are now aligned with a noble house'), Global_Map"
+    },
+    "forts": {
+     "value": "6 forts a map: 2 fortified manors, 2 castles, 2 strongholds (small, medium, large); at least one military settlement a house; a house keeps its capital through the noble war",
+     "label": "SOURCED (wiki, 17-town setup) + RECALL (forum, current; nexusmods mods/732 'at least 1 military settlement per faction')",
+     "src": "fandom Global_Map; steamcommunity 365360/discussions/0/1693788384146376393"
+    },
+    "lands": {
+     "value": "the design: 'noble houses each start with a small region consisting of several settlements under their control'; the exact rule (nearest castle or not) NOT FOUND",
+     "label": "SOURCED design words (pre-release)",
+     "src": "moddb battle-brothers news factions-explained-part-two"
+    },
+    "spacing": {
+     "value": "no published minimum; a modder's default 12 tiles between places; tight village spacing can leave 'no room for the noble houses' fortresses'",
+     "label": "RECALL",
+     "src": "nexusmods mods/732"
+    },
+    "roads": {
+     "value": "'Roads connect these beacons of civilization, often snaking around the dark forests'",
+     "label": "SOURCED",
+     "src": "battlebrothersgame.com blog-post-7-worldmap"
+    },
+    "forts_jobs": {
+     "value": "a fort offers only its house's jobs; the big war jobs wait on renown (rule 506(a): 1,500 to 1,600 from the scripts)",
+     "label": "SOURCED",
+     "src": "steamcommunity 365360/discussions/0/2906376154314205448; VAMILY rule 506(a)"
+    },
+    "south": {
+     "value": "3 city states, each its own power ruled by a vizier, as big as the north's largest cities, where water is in the southern desert; most maps have no road between them",
+     "label": "SOURCED (Dev Blog 129) + RECALL (roads)",
+     "src": "battlebrothersgame.com dev-blog-129-city-states-part-i"
+    }
+   }
+  },
+  "loop5": {
+   "now": {
+    "mins": 602,
+    "hours": 10,
+    "days": 0.42,
+    "blocks": 110,
+    "order": [
+     "Volunteers",
+     "Colorful",
+     "Trades",
+     "Mob",
+     "Network"
+    ],
+    "legsH": [
+     2.3,
+     4,
+     1,
+     1.3,
+     1.4
+    ],
+    "realSec2x": 28,
+    "rangeH": [
+     6.8,
+     15.8
+    ]
+   },
+   "A": {
+    "mins": 5118,
+    "hours": 85.3,
+    "days": 3.55,
+    "blocks": 837,
+    "order": [
+     "BOULDER CITY",
+     "MOAPA",
+     "Mob",
+     "PRIMM",
+     "SEARCHLIGHT"
+    ],
+    "legsH": [
+     20.9,
+     16.7,
+     13.4,
+     19.7,
+     14.6
+    ],
+    "realSec2x": 209,
+    "rangeH": [
+     81.7,
+     92.8
+    ]
+   }
+  },
+  "options": {
+   "bb": {
+    "loopDays": 5,
+    "realSec2x": 263,
+    "nextTownDays": [
+     0.9,
+     1.3
+    ],
+    "recruitsPerLoop": 2.5,
+    "stockPerLoop": 1.7,
+    "foodPerManPerLoop": 10
+   },
+   "now": {
+    "loopDays": 0.42,
+    "realSec2x": 28,
+    "nextTownH": 1.2,
+    "recruitsPerLoop": 0.2,
+    "stockPerLoop": 0.1,
+    "foodPerManPerLoop": 0.8
+   },
+   "A": {
+    "what": "a bigger map, more desert: the round goes out to the real towns around the valley (the region already on the map)",
+    "loopDays": 3.55,
+    "realSec2x": 209,
+    "nextTownH": 19.7,
+    "recruitsPerLoop": 1.8,
+    "stockPerLoop": 1.2,
+    "foodPerManPerLoop": 7.1
+   },
+   "B": {
+    "what": "a slower clock, the same map: every block costs x10 the game minutes",
+    "loopDays": 4.2,
+    "realSec2x": 28,
+    "nextTownH": 11.7,
+    "recruitsPerLoop": 2.1,
+    "stockPerLoop": 1.4,
+    "foodPerManPerLoop": 8.4,
+    "dayRealSec2x": 7,
+    "dayRealSec2xNow": 67
+   },
+   "C": {
+    "what": "the same map, the towns' clocks run on our road: each refill as often as a loop of five meets it in Battle Brothers",
+    "loopDays": 0.42,
+    "realSec2x": 28,
+    "nextTownH": 1.2,
+    "recruitEveryH": 4,
+    "stockEveryH": 5.9,
+    "recruitsPerLoop": 2.5,
+    "stockPerLoop": 1.7,
+    "billMultToMatchFood": 12
+   }
+  }
+ }
+}

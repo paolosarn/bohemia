@@ -59,10 +59,19 @@ const bigGaps = {}; BIG.forEach((a, x) => BIG.slice(x + 1).forEach(b => bigGaps[
 const forts = V.filter(v => GT[v.name] && GT[v.name].tier === 'fortress').map(v => v.name);
 const fortGaps = []; forts.forEach((a, x) => forts.slice(x + 1).forEach(b => fortGaps.push({ a, b, h: +(D[vi(a)][vi(b)] / 60).toFixed(1) })));
 
-/* B, the slower clock: the factor that puts the valley's typical trip at Battle Brothers' town-to-town (his 'a couple of days' read
-   against our 'like six hours') */
+/* THE LOOP OF FIVE: the same yardstick for both games (players run small loops, 'a 3-city trade loop', never the whole map): from
+   each place, the shortest closed loop through it and its four nearest in the same set; the median loop of the set */
+function loop5(set) {
+  const L = set.map(s => round([s].concat(set.filter(j => j !== s).sort((a, b) => D[s][a] - D[s][b]).slice(0, 4))));
+  L.sort((a, b) => a.mins - b.mins); const m = L[L.length >> 1];
+  return { mins: m.mins, hours: +(m.mins / 60).toFixed(1), days: +(m.mins / 1440).toFixed(2), blocks: m.blocks, order: m.order, legsH: m.legsH,
+    realSec2x: Math.round(realSec(m.blocks)), rangeH: [+(L[0].mins / 60).toFixed(1), +(L[L.length - 1].mins / 60).toFixed(1)] };
+}
+const ringSet = [hub].concat(bases.filter(k => ringNames.includes(G[k].name)).map(k => idx.get('G' + k)));
+const L5 = { now: loop5(valley), A: loop5(ringSet) };
+/* B, the slower clock: the factor that puts our loop of five at Battle Brothers' (bb_inputs slowerClockWhy) */
 const typicalH = med(pairs) / 60;
-const bK = BB.slowerClockFactor;
+const bK = BB.slowerClockFactor, bbLoop = BB.loopDays.value, bbPerLoop = bbLoop / BB.recruitDays;
 const NUM = {
   at: new Date().toISOString(), from: 'tools/bohemia_tuning_the_round_of_the_towns_card_12_1_26.js on probe.json ' + P.at,
   ours: {
@@ -79,14 +88,21 @@ const NUM = {
   },
   bb: BB,
 };
+NUM.loop5 = L5;
+const per = (days, every) => +(days / every).toFixed(1);
 NUM.options = {
-  A: { what: 'a bigger map: the round goes out to the desert towns', roundDays: +RING.days.toFixed(1), realMin2x: +(realSec(RING.blocks) / 60).toFixed(1),
-       nextTownH: +med(RING.legsH).toFixed(1), refillsPerRound: +(RING.days / BB.recruitDays).toFixed(1) },
-  B: { what: 'a slower clock, the same map (x' + bK + ' the hours a block)', roundDays: +(VR.days * bK).toFixed(1), realMin2x: +(realSec(VR.blocks) / 60).toFixed(1),
-       nextTownH: +(med(nn) / 60 * bK).toFixed(1), refillsPerRound: +(VR.days * bK / BB.recruitDays).toFixed(1), dayRealSec2x: Math.round(1440 / 5.376 / blocksPerSec2x / bK) },
-  C: { what: 'the same map, the towns refill on our road', roundDays: +VR.days.toFixed(1), realMin2x: +(realSec(VR.blocks) / 60).toFixed(1),
-       nextTownH: +(med(nn) / 60).toFixed(1), refillHours: +(VR.mins / 60 / BB.refillsPerRound).toFixed(1), refillsPerRound: BB.refillsPerRound },
-  now: { roundDays: +VR.days.toFixed(1), refillsPerRound: +(VR.days / BB.recruitDays).toFixed(1) },
+  bb: { loopDays: bbLoop, realSec2x: Math.round(bbLoop * BB.dayRealSec1x.value / 2), nextTownDays: BB.nextTownDays.value, recruitsPerLoop: per(bbLoop, BB.recruitDays), stockPerLoop: per(bbLoop, BB.shopDays),
+        foodPerManPerLoop: bbLoop * 2 },
+  now: { loopDays: L5.now.days, realSec2x: L5.now.realSec2x, nextTownH: +(med(nn) / 60).toFixed(1), recruitsPerLoop: per(L5.now.days, BB.recruitDays), stockPerLoop: per(L5.now.days, BB.shopDays),
+        foodPerManPerLoop: +(L5.now.days * 2).toFixed(1) },
+  A: { what: 'a bigger map, more desert: the round goes out to the real towns around the valley (the region already on the map)', loopDays: L5.A.days, realSec2x: L5.A.realSec2x,
+       nextTownH: +med(RING.legsH).toFixed(1), recruitsPerLoop: per(L5.A.days, BB.recruitDays), stockPerLoop: per(L5.A.days, BB.shopDays), foodPerManPerLoop: +(L5.A.days * 2).toFixed(1) },
+  B: { what: 'a slower clock, the same map: every block costs x' + bK + ' the game minutes', loopDays: +(L5.now.days * bK).toFixed(2), realSec2x: L5.now.realSec2x,
+       nextTownH: +(med(nn) / 60 * bK).toFixed(1), recruitsPerLoop: per(L5.now.days * bK, BB.recruitDays), stockPerLoop: per(L5.now.days * bK, BB.shopDays),
+       foodPerManPerLoop: +(L5.now.days * bK * 2).toFixed(1), dayRealSec2x: Math.round(1440 / 5.376 / blocksPerSec2x / bK), dayRealSec2xNow: Math.round(1440 / 5.376 / blocksPerSec2x) },
+  C: { what: 'the same map, the towns\' clocks run on our road: each refill as often as a loop of five meets it in Battle Brothers', loopDays: L5.now.days, realSec2x: L5.now.realSec2x,
+       nextTownH: +(med(nn) / 60).toFixed(1), recruitEveryH: +(L5.now.hours / bbPerLoop).toFixed(1), stockEveryH: +(L5.now.hours / per(bbLoop, BB.shopDays)).toFixed(1),
+       recruitsPerLoop: per(bbLoop, BB.recruitDays), stockPerLoop: per(bbLoop, BB.shopDays), billMultToMatchFood: Math.round(bbLoop / L5.now.days) },
 };
 fs.writeFileSync(path.join(DIR, 'numbers.json'), JSON.stringify(NUM, null, 1));
 
@@ -111,23 +127,24 @@ svg text{font-family:-apple-system,'Helvetica Neue',Arial,sans-serif}
 .legend{font-size:11.5px;color:var(--ink2);margin:2px 0 4px}
 `;
 function roadPage() {
+  const O = NUM.options, rs = s => s < 90 ? s + ' s' : (s / 60).toFixed(1) + ' min', dd = d => (d < 1 ? d.toFixed(1) : d.toFixed(1)) + ' d';
   const rows = [
-    { lab: 'BATTLE BROTHERS', d: BB.roundDays, ticks: BB.recruitDays, real: BB.roundRealLabel, bb: true },
-    { lab: 'OURS NOW', d: NUM.options.now.roundDays, ticks: BB.recruitDays, real: Math.round(NUM.ours.valleyRound.realSec2x) + ' s' },
-    { lab: 'A  BIGGER MAP', d: NUM.options.A.roundDays, ticks: BB.recruitDays, real: NUM.options.A.realMin2x + ' min' },
-    { lab: 'B  SLOWER CLOCK', d: NUM.options.B.roundDays, ticks: BB.recruitDays, real: Math.round(NUM.ours.valleyRound.realSec2x) + ' s' },
-    { lab: 'C  TOWNS ON OUR CLOCK', d: NUM.options.C.roundDays, ticks: NUM.options.C.refillHours / 24, real: Math.round(NUM.ours.valleyRound.realSec2x) + ' s' },
+    { lab: 'BATTLE BROTHERS', d: O.bb.loopDays, ticks: BB.recruitDays, real: rs(O.bb.realSec2x), bb: true },
+    { lab: 'OURS NOW', d: O.now.loopDays, ticks: BB.recruitDays, real: rs(O.now.realSec2x) },
+    { lab: 'A  BIGGER MAP, MORE DESERT', d: O.A.loopDays, ticks: BB.recruitDays, real: rs(O.A.realSec2x) },
+    { lab: 'B  SLOWER CLOCK', d: O.B.loopDays, ticks: BB.recruitDays, real: rs(O.B.realSec2x) },
+    { lab: 'C  SAME MAP, TOWNS REFILL FASTER', d: O.C.loopDays, ticks: O.C.recruitEveryH / 24, real: rs(O.C.realSec2x) },
   ];
-  const W = 358, L = 0, X0 = 6, RH = 46, max = Math.max(12, Math.ceil(Math.max(...rows.map(r => r.d)) + 1)), sx = d => X0 + d / max * (W - 70);
+  const W = 358, L = 0, X0 = 6, RH = 46, max = Math.max(6, Math.ceil(Math.max(...rows.map(r => r.d)) + 1)), sx = d => X0 + d / max * (W - 70);
   let s = `<svg width="${W}" height="${rows.length * RH + 22}" viewBox="0 0 ${W} ${rows.length * RH + 22}">`;
-  for (let d = 0; d <= max; d += 2) s += `<line x1="${sx(d)}" y1="0" x2="${sx(d)}" y2="${rows.length * RH}" stroke="#2c2a28" stroke-width="1"/><text x="${sx(d)}" y="${rows.length * RH + 14}" fill="#9c9c9c" font-size="10.5" text-anchor="middle">${d}${d === max - (max % 2) ? ' days' : ''}</text>`;
+  for (let d = 0; d <= max; d += 1) s += `<line x1="${sx(d)}" y1="0" x2="${sx(d)}" y2="${rows.length * RH}" stroke="#2c2a28" stroke-width="1"/><text x="${sx(d)}" y="${rows.length * RH + 14}" fill="#9c9c9c" font-size="10.5" text-anchor="middle">${d}${d === max ? ' days' : ''}</text>`;
   rows.forEach((r, i) => {
     const y = i * RH + 14, w = Math.max(3, sx(r.d) - X0), col = r.bb ? 'var(--bb)' : 'var(--ours)';
     s += `<text x="${X0}" y="${y - 3}" fill="#efefef" font-size="11.5" font-weight="700">${r.lab}</text>`;
     s += `<rect x="${X0}" y="${y + 1}" width="${w}" height="14" rx="4" fill="${col}"/>`;
     for (let t = r.ticks; t < r.d - 1e-6; t += r.ticks) s += `<rect x="${sx(t) - 1}" y="${y - 1}" width="2" height="18" fill="#191919"/>`;
     const n = Math.max(0, Math.floor((r.d - 1e-6) / r.ticks));
-    s += `<text x="${sx(r.d) + 5}" y="${y + 12}" fill="#efefef" font-size="11.5">${r.d} d</text>`;
+    s += `<text x="${sx(r.d) + 5}" y="${y + 12}" fill="#efefef" font-size="11.5">${dd(r.d)}</text>`;
     s += `<text x="${W}" y="${y + 12}" fill="#9c9c9c" font-size="10.5" text-anchor="end">${r.real}</text>`;
     s += `<text x="${X0}" y="${y + 28}" fill="#9c9c9c" font-size="10.5">${n === 0 ? 'no town gets new men before you are back' : 'new men ' + n + (n === 1 ? ' time' : ' times') + ' on the way round'}</text>`;
   });
@@ -136,16 +153,16 @@ function roadPage() {
 <h1>THE ROAD BETWEEN TOWNS: HOURS HERE, DAYS IN BATTLE BROTHERS</h1>
 <div class="sub">Measured on the demo's own map and clock. Nothing in the game was changed. You pick.</div>
 <div class="two">
- <div class="tile"><div class="k"><span class="sw" style="background:var(--bb)"></span>BATTLE BROTHERS</div><div class="v">${BB.nextTownLabel}</div><div class="n">to the next town. New men every ${BB.recruitDays} days, new stock every ${BB.shopDays}.</div></div>
- <div class="tile"><div class="k"><span class="sw" style="background:var(--ours)"></span>OURS NOW</div><div class="v">${NUM.ours.nextTownH.median} h</div><div class="n">to the next town, ${NUM.ours.typicalTripH} h a usual trip. All ${V.length} towns in ${NUM.ours.valleyRound.days.toFixed(1)} days.</div></div>
+ <div class="tile"><div class="k"><span class="sw" style="background:var(--bb)"></span>BATTLE BROTHERS</div><div class="v">about 1 day</div><div class="n">to the next town. New men every ${BB.recruitDays} days, new stock every ${BB.shopDays}. A day is 105 seconds.</div></div>
+ <div class="tile"><div class="k"><span class="sw" style="background:var(--ours)"></span>OURS NOW</div><div class="v">${NUM.ours.nextTownH.median} hours</div><div class="n">to the next town, about ${Math.round(NUM.ours.typicalTripH)} on a usual trip. All ${V.length} towns in ${NUM.ours.valleyRound.days.toFixed(1)} days.</div></div>
 </div>
-<div class="h2">ONE ROUND OF THE TOWNS, IN GAME DAYS</div>
-<div class="legend">Each gap in a bar is a town getting new men. Right side: real time at your speed (2x).</div>
+<div class="h2">A LOOP OF 5 NEARBY TOWNS, IN GAME DAYS</div>
+<div class="legend">Each gap in a bar is the towns getting new men. Right side: real time at your speed (2x).</div>
 ${s}
 <div class="h2" style="margin-top:4px">YOUR PICK</div>
-<div class="opt"><b>A. A bigger map, more desert.</b> <span class="n">The round goes out to the real towns around Vegas (Boulder City, Searchlight, Primm, Pahrump, Indian Springs, Moapa), about ${NUM.options.A.nextTownH} h apart. Food and pay bite like Battle Brothers. Big build.</span></div>
-<div class="opt"><b>B. A slower clock, same map.</b> <span class="n">Every road costs ${bK} times the hours. Still quick to play, but a whole day flies by in ${NUM.options.B.dayRealSec2x} seconds of walking.</span></div>
-<div class="opt"><b>C. Same map, towns refill on our road.</b> <span class="n">New men about every ${NUM.options.C.refillHours} h, so a round still finds fresh faces. Towns still feel close.</span></div>
+<div class="opt"><b>A. A bigger map, more desert.</b> <span class="n">The loop goes out to the real towns around Vegas already on the map (Boulder City, Searchlight, Primm, Pahrump, Indian Springs, Moapa), about ${Math.round(O.A.nextTownH)} hours apart. Food and pay bite like Battle Brothers. The biggest build.</span></div>
+<div class="opt"><b>B. A slower clock, same map.</b> <span class="n">Every road costs ${bK} times the hours. Just as quick to play, but a day goes by in ${O.B.dayRealSec2x} seconds of walking (now ${O.B.dayRealSec2xNow}).</span></div>
+<div class="opt"><b>C. Same map, towns refill faster.</b> <span class="n">New men about every ${Math.round(O.C.recruitEveryH)} hours, so a loop still finds fresh faces. The towns still feel close.</span></div>
 </body></html>`;
 }
 function castlePage() {
@@ -160,23 +177,23 @@ function castlePage() {
       const r = t === 'fortress' ? 6 : (t === 'town' ? 4.5 : 3.5);
       if (t === 'fortress') s += `<rect x="${v.x * sc - r}" y="${v.y * sc - r}" width="${2 * r}" height="${2 * r}" rx="1.5" fill="${c}" stroke="#191919" stroke-width="2"/>`;
       else s += `<circle cx="${v.x * sc}" cy="${v.y * sc}" r="${r}" fill="${c}" stroke="#191919" stroke-width="2"/>`;
-      if (big) { const LBL = { Cartel: ['end', -8, -8], Remnants: ['start', 8, -8], Mob: ['middle', 0, 17] }[v.name] || ['middle', 0, -9];
+      if (big) { const LBL = { Cartel: ['end', -8, -8], Remnants: ['start', 8, -8], Mob: ['middle', 0, -10] }[v.name] || ['middle', 0, -9];
         s += `<text x="${v.x * sc + LBL[1]}" y="${v.y * sc + LBL[2]}" fill="#efefef" font-size="10" font-weight="700" text-anchor="${LBL[0]}">${v.name.toUpperCase()}</text>`; }
     });
     return s + '</svg>';
   };
   return `<!DOCTYPE html><html><head><meta charset="utf-8"><style>${css}</style></head><body>
-<h1>THE BIG HOUSES' CASTLES: HOW BATTLE BROTHERS PLACES THEM, AND OURS</h1>
+<h1>THE BIG HOUSES' CASTLES: BATTLE BROTHERS' WAY AND OURS</h1>
 <div class="sub">Research only. Nothing on the map moved. You pick.</div>
-<div class="opt"><b><span class="sw" style="background:var(--bb)"></span>BATTLE BROTHERS</b> <span class="n">${BB.castleSummary}</span></div>
-<div class="opt"><b><span class="sw" style="background:var(--ours)"></span>OURS NOW</b> <span class="n">${V.length} gangs, one place each. The three strongest (Remnants, Mob, Cartel) are fortresses, but they sit in the middle, and the Cartel and the Remnants, at war forever, are ${bigGaps['Remnants-Cartel'] || bigGaps['Cartel-Remnants'] || bigGaps['Remnants-Cartel']} h apart. Two pairs of fortresses are ${Math.min(...fortGaps.map(f => f.h))} h apart.</span></div>
+<div class="opt"><b><span class="sw" style="background:var(--bb)"></span>BATTLE BROTHERS</b> <span class="n">3 noble houses own every town, split anywhere from 6/6/5 to 10/5/2. About 6 forts a map (2 small, 2 medium, 2 large), at least 1 per house, and a fort only gives its own house's jobs. Each house holds a patch of towns together. In the south, 3 big desert cities by the water, each its own power.</span></div>
+<div class="opt"><b><span class="sw" style="background:var(--ours)"></span>OURS NOW</b> <span class="n">${V.length} gangs, one place each. The three strongest (Remnants, Mob, Cartel) are fortresses in the middle, and the Cartel and the Remnants, at war forever, sit ${bigGaps['Remnants-Cartel']} hours apart.</span></div>
 <div class="two" style="align-items:flex-start">
  <div><div class="h2">OURS NOW (squares are fortresses)</div>${mapSvg(false)}</div>
  <div><div class="h2">A: THREE HOUSES, EACH ITS LAND</div>${mapSvg(true)}</div>
 </div>
-<div class="legend">Right: every small place joined to the nearest of the three: the Mob gets ${lands.Mob.length}, the Cartel ${lands.Cartel.length}, the Remnants ${lands.Remnants.length}. Battle Brothers is lopsided like this too (10/5/2 happens).</div>
+<div class="legend">Right: each place joined to the nearest of the three: Mob ${lands.Mob.length}, Cartel ${lands.Cartel.length}, Remnants ${lands.Remnants.length}. Lopsided, like Battle Brothers' 10/5/2.</div>
 <div class="h2">YOUR PICK</div>
-<div class="opt"><b>A. Three big houses with land, Battle Brothers' way.</b> <span class="n">The Remnants, the Mob and the Cartel each hold a castle-city, and the small places nearest it fly their colours and get their patrols. Their big jobs wait on your name (already ruled).</span></div>
+<div class="opt"><b>A. Three big houses with land, Battle Brothers' way.</b> <span class="n">The Remnants, the Mob and the Cartel each hold a castle-city, and the small places nearest it fly their colours and get their patrols. Their big jobs wait on your name.</span></div>
 <div class="opt"><b>B. The castles go out into the desert.</b> <span class="n">The big houses' seats are the strongholds past the valley (Boulder City, the Dam, Pahrump), a day or more out, with the valley's towns between. Goes with A on the road card.</span></div>
 <div class="opt"><b>C. Keep one gang, one place.</b> <span class="n">No lands. Only the clout gate marks the big places.</span></div>
 </body></html>`;
