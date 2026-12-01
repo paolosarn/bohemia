@@ -30,7 +30,7 @@
   }
  },
  "copies": {
-  "inlinedPairs": 156,
+  "inlinedPairs": 155,
   "pastedCopies": 98,
   "loadedTwice": 0
  },
@@ -1613,7 +1613,6 @@
     "engine/bohemia_bq.js | slices/BOHEMIA_CITY_WORLD.html",
     "engine/bohemia_bullet_lands.js | slices/BOHEMIA_ALPHA_0_9.html",
     "engine/bohemia_campus.js | slices/BOHEMIA_CITY_WORLD.html",
-    "engine/bohemia_casino.js | slices/BOHEMIA_CITY_WORLD.html",
     "engine/bohemia_cells.js | slices/BOHEMIA_CITY_WORLD.html",
     "engine/bohemia_cemetery.js | slices/BOHEMIA_CITY_WORLD.html",
     "engine/bohemia_century.js | slices/BOHEMIA_CITY_WORLD.html",
