@@ -1,6 +1,20 @@
 # SOUNDS THREE -- the handoff block (written only by SOUNDS THREE; chat 08c, opened 11/27 by the coordinator for rule 488, ask row 756)
 
-SOUNDS THREE (sounds-three-01gkdyus): 11/29 (b) LATEST -- BUILD 11/29zs SIX MORE SONGS, BUILT, NOT YET SEEN (rules 482, 488; the routines
+SOUNDS THREE (sounds-three-01gkdyus): 12/1 LATEST -- BUILD 12/1zs THE DOG AND THE BIG BLADE, BUILT, NOT YET SEEN (rule 499 (e)(f), note 8; the
+routine 12/1). The dog barks when let go (the fight never played the let-go: 'dog' was missing from NOTE_BEATS, fixed and NOTEd to COMBAT),
+bites as a big dog (not the coyote's lowered bark), the longsword's sweep is heavier (two-handed = heavy). tools/bohemia_sounds_the_punch.py
+voices swing_big, dog_bark, dog_bite (appended; ESC-50 CC0, four big dogs measured); engine/bohemia_punch_heard.js routes let_go, {heavy},
+{dog}; the punch patch now also replaces the demo's block. Gate THE DOG AND THE BIG BLADE, HEARD 9/0 (the real fight, bare). Card
+sounds3-the-dog-and-the-big-blade-12-01. Record records/BOHEMIA_SOUNDS_THREE_THE_DOG_AND_THE_BIG_BLADE_12_01_26.md.
+NEXT (the same routine, not started): THE RAIN, THE RAFT AND THE LAKE BOAT HEARD (rule 501). Found: WORLD 18's slices/bohemia_rain_raft.js owns
+the raft (RR.raining(), RR.flow(), RR.ride); the map's state (slices/BOHEMIA_CITY_WORLD.html mapState(), RUN's) carries no weather and no
+ride, and the map's sounds are the shell's MAPDESERT (inline in the alpha/demo, the desert bed on 'bohemia-mapstate'). The way: two fields
+in mapState (rain/flow and the ride's kind, under the street or not), one engine module of SOUNDS' (the rain bed, far thunder, the raft's
+rush in the channel and its culvert echo under the street, the boat's outboard and the lake) loaded by a script tag in both shells, its
+files from ESC-50 CC0 (40 rain, 11 thunderstorm, 7 sea waves, 13 engine, 16 toilet-flush rushes found CC0; the bank's list and licence
+fetched from raw.githubusercontent.com to /tmp/claude-0/ext/esc50, audio by file the same way). The site is about 893 of 900 MB.
+
+ROUND SIX (BUILD 11/29zs): SIX MORE SONGS, BUILT, NOT YET SEEN (rules 482, 488; the routines
 'the next batch of songs the same way as the good ones'). FIRST THE ROOM (1bd2e8d99, rule 495): the book names each song's folder and a
 named folder ships whole, so the VOTE-only A FIGHT previews shipped for good; they now live in slices/vote/songs/fight_previews/<list>/
 with their measurements, named by each list's index.json (tools/bohemia_sounds_three_levels.js previewOf), so a voted song's preview
