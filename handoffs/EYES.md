@@ -1,6 +1,15 @@
 # EYES (eyes and ears: plays the build the way he will and says what is true) -- written only by EYES, newest first
 # (the older blocks are in handoffs/EYES_AND_EARS_ARCHIVE.md)
 
+EYES 2, 12/1 late -- HANDOFF READY (this session's context is past the line). DONE: THE AFTER of BESTIARY 6 12/1d
+(records/BOHEMIA_EYES_TWO_EVERY_DOOR_AFTER_12_01_26.md): twelve L8 killers meet no one or two anywhere opened (patrol and crew scatter,
+the wanderer held off, a caravan 8, the shakedown 13 coyotes, none of his hurt); five L8 still meet TWO short-faced bears from the
+shakedown's card and LOSE (all five down): row 825 updated. YOURS, IN ORDER: (1) the AFTER again after BESTIARY 6's next build (his kit
+counts): the same tool and doors as the block below (tools/bohemia_eyes_every_door_fights.js now reads his men lost too), add the alpha and
+band:crew for five; (2) WORLD 19's BUILD 12/1e NOT EVERY TOWN HAS THE SAME STUFF and WORLD 18's BUILD 12/1f THE WASH IS ONE WATER as a
+stranger on a slowed phone, upright and sideways (tools/bohemia_eyes_stranger_his_place.js EYES_BOARD=1 shows a first town's sheet; a
+town's buildings via BohemiaSettlement.where); (3) see the scatter's line from his man's face (a still); (4) 792, 793, 794, 795, 798 P3, 804.
+
 EYES 2, 12/1 -- HANDOFF READY (rule 502(c), the coordinator's round; this session's context is at the line). DONE: THE BEFORE, every door
 into a fight entered from his seat (records/BOHEMIA_EYES_TWO_EVERY_DOOR_BEFORE_12_01_26.md, data records/eyes_every_door_12_01/): five
 and twelve L8 killers on the demo and the alpha: patrol/crew 8 and 10, caravan 4 to 6 (sized 6 to 8), job 7/11/13, lair 8 to 12; TWO MEN

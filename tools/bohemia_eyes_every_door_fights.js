@@ -99,7 +99,11 @@ const ENGAGE = "setInterval(function(){ try { if (window.MEET && MEET.up && wind
     /* AUTO at 4x to the end, then LEAVE */
     await fightF().evaluate(() => { try { UI.auto = true; UI.hand = 4; } catch (e) {} });
     const over = await until(async () => { const f = fightF(); if (!f) return 'closed'; return await f.evaluate(() => FIGHT.S.over ? (FIGHT.S.result || 'over') : null).catch(() => null); }, 100000);
-    S.result = over || 'NOT OVER IN 100 s'; rows.push({ door, fired, fight: S });
+    S.result = over || 'NOT OVER IN 100 s';
+    /* did he lose a man: his men dead or struck down at the end, read off the fight's own units */
+    try { const f = fightF(); if (f) S.lost = await f.evaluate(() => { const m = FIGHT.S.units.filter(u => u.side === 'you'); return { dead: m.filter(u => u.dead).length, down: m.filter(u => u.down).length, fled: m.filter(u => u.fled).length }; }); } catch (e) {}
+    log('  ended', S.result, 'his men', JSON.stringify(S.lost || null));
+    rows.push({ door, fired, fight: S });
     fs.writeFileSync(path.join(OUT, 'doors.json'), JSON.stringify({ page: FILE, day: DAY, clout: CLOUT, who, rows, errs }, null, 1));
     for (let i = 0; i < 10; i++) { const sp = frame(/SPOILS_SCREEN/); if (!sp && !fightF()) break; await tapText('button', '^LEAVE$'); await wait(2500); }
     await until(async () => !fightF() && !frame(/SPOILS_SCREEN/) && await city().evaluate(() => !LOOP.fighting), 40000);
