@@ -116,12 +116,25 @@ takes the -75 blocked shot when a clear one is a step away, rule 191(a)). Battle
 pistols by his ruling 489). Nothing to build in the brain; a question for TUNING (the pistol's reach and chance at two to four
 tiles against a man with nothing on) and for the next combat chat: whether the crew screen should give the new man the car door.
 
+## 5c. THE DOG'S WALK TO ITS PICK (COMBAT SEVEN's (2)): BUILT, MEASURED, TAKEN BACK
+
+Battle Brothers first: the wardog runs the common engage brain (the Legends copy adds only a retreat behaviour to it), which walks to
+the destination its target value scores best against the walk; the wiki row in hounds.json: 'If they have a choice, they prioritize
+fleeing units, ranged units, specialists and those who is not engaged in melee'. Built two pieces in huntField and the closing walk:
+with nobody in reach, the hunt field from its top-want men when one is within two of its walks; of the tiles it can bite from, a want
+worth a step. MEASURED (/tmp probe, his man L6 with the guard dog, three or four thugs and a brigand marksman, 20 seeds):
+- let go on his first turn: bites on the man it wanted most 19 of 112 -> 22 of 113; its first bite on that man 0 of 20 -> 0 of 20.
+- let go by AUTO when he is ringed (Paolo's way): 1 of 81 -> 1 of 81.
+WHY: the man it wants most is the shooter, who stands out of its reach when it is let go (shooters stand back); in reach there are only
+the thugs on its man, and it already bites among them by its wants. Nothing to gain, so nothing shipped (rule 495: no change that
+does not change what he feels). If the dog should run past the thugs for the shooter, that is a ruling, not Battle Brothers' own.
+
 ## 6. NEXT for the combat lane
 
 - The pistol shot at the new man: MEASURED in 5b (0 of 137 blocked; they step to a clear angle). Not a brain fix: TUNING's pistol
   numbers at two to four tiles, and the new man's car door (Battle Brothers' answer).
-- COMBAT SEVEN's (1) to (4) stand: the belt and the shell for the dog (routed), the dog's walk to its pick, cover for a shooter's
-  good tile.
+- COMBAT SEVEN's (1) and (3) stand: the belt and the shell for the dog (routed), cover for a shooter's good tile. Its (2), the dog's walk
+  to its pick, measured in 5c: nothing to gain, taken back.
 - His AUTO could take the same rule (Battle Brothers' AI is one brain for every side); not done: AUTO's gates measure its own walks.
 
 [bb Battle Brothers' ai_engage_melee: a tile in two zones of control is a tile they avoid]
