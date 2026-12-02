@@ -197,13 +197,14 @@ function panelNow() {
 /* Cyberpunk 2.0's shape as a diagram: five columns, the attribute's number gates the bands (4, 9, 15, 20); a big node is a
    thing you do, the small ones under it tune it; the perk's card plays a short clip of it. Names checked in the record. */
 function panelCP(CP) {
-  const W = 378, colW = (W - 30) / 5, x0 = 30, bands = [{ v: '0', y: 40 }, { v: '4', y: 130 }, { v: '9', y: 230 }, { v: '15', y: 330 }, { v: '20', y: 430 }];
+  /* it reads from the bottom up (gamerguides: 'investing in perks at the bottom... to unlock... the higher tier perks above them'): 4 at the foot, 20 at the top */
+  const W = 378, colW = (W - 30) / 5, x0 = 30, bands = [{ v: '4', y: 440 }, { v: '9', y: 320 }, { v: '15', y: 200 }, { v: '20', y: 80 }];
   let s = `<svg width="${W}" height="520" viewBox="0 0 ${W} 520">`;
-  bands.forEach(b => { s += `<line x1="22" x2="${W - 4}" y1="${b.y - 34}" y2="${b.y - 34}" stroke="#3a3d45" stroke-dasharray="3 4"/><text x="4" y="${b.y - 22}" font-family="Casing" font-size="11" fill="#e4c76b">${b.v}</text>`; });
+  bands.forEach(b => { s += `<line x1="22" x2="${W - 4}" y1="${b.y - 52}" y2="${b.y - 52}" stroke="#3a3d45" stroke-dasharray="3 4"/><text x="4" y="${b.y - 40}" font-family="Casing" font-size="11" fill="#e4c76b">${b.v}</text>`; });
   CP.cols.forEach((c, i) => {
     const cx = x0 + colW * i + colW / 2;
     s += `<text x="${cx}" y="12" text-anchor="middle" font-family="Casing" font-size="10" fill="#fff">${c.name}</text>`;
-    s += `<line x1="${cx}" x2="${cx}" y1="${bands[0].y}" y2="${bands[4].y}" stroke="#4b4f59" stroke-width="2"/>`;
+    s += `<line x1="${cx}" x2="${cx}" y1="${bands[0].y}" y2="${bands[3].y}" stroke="#8a3a3a" stroke-width="2"/>`;
     bands.forEach((b, j) => {
       const big = c.big[j];
       if (big) {
