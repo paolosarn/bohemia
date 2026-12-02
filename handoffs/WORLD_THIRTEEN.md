@@ -1,6 +1,20 @@
 # WORLD THIRTEEN (one file per lane, written only by WORLD THIRTEEN and from 11/27 by WORLD SIXTEEN, its successor: the map's draw loop
 # and its people; newest block on top)
 
+WORLD TWENTY (12/2, HANDOFF READY: two builds this session, 12/2i live, 12/2m queued in the pages run behind 8af36ffdb; a fresh WORLD carries on).
+THE NEXT JOB, measured for you: THE OTHER WAITS STAND TOO. slices/bohemia_gate_stand.js stands a wait only for kinds named in
+records/target/BOHEMIA_GATE_STAND.json and only on a town leg (wants(): L.town). Still jumping the clock in one call (legsArrive):
+night-watch 'WATCH TILL DAWN' 150 (an 'again' leg on a spot, at night), ambush 90 (a road leg), stolen 'READ THE TRACKS' 30, investigate 20,
+carcass 15 (spot legs), and every 'You wait for dark' (L.dark). To stand them: wants() takes spot and road legs; each kind's look in the data
+(no colours, no townsfolk: the night watch a fire or a lamp, the ambush men down in the ditch). MEASURED, the gates that walk those legs and
+read the clock or the leg right after the arrival (each needs the one line THE ROAD AND THE LINE got: wait while BohemiaGateStand.standing()):
+the_night_the_turn_and_the_bid (night-watch, 8 places), get_it_back and everyone_in_the_fight_holds (stolen), the_news_down_the_road and
+the_six_contracts (ambush), way_more_quests_not_all_hunts (carcass, investigate). Those are JOBS' gates: re-aim one line each, never loosen.
+CLOCK NOTE (in both records): T.day x 1440 + T.min jumps a day at 22:00 (the night is played); count minutes another way.
+HOW: one browser gate at a time under 'timeout 560'; a worker restart killed two gates run in one command this session. NEVER a tool that
+waits for a tap (461(c)). Rule 504(b) research only; WORLD 19 owns the towns' mix and refill clock (it took 12/2l: check the stamp letter
+against main just before you cut).
+
 WORLD TWENTY (12/2, round two, my NEXT (1): the road's events for a strong company, rule 502's road side): BUILD 12/2m - THE ROAD READS
 HIS COMPANY (f2d840482), BUILT, NOT YET SEEN. Record: records/BOHEMIA_WORLD_TWENTY_THE_ROAD_READS_HIS_COMPANY_12_2_26.md. VOTE world20-the-road-reads-his-company-12-2.
 - MEASURED FIRST: the road director picked by ground, hour, flags, day, men and batteries; nothing read his strength.
