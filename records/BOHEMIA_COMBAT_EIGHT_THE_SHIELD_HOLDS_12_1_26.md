@@ -105,11 +105,21 @@ battle forged, steel brow, colossus, underdog: each alone is worth 2 to 7 times 
 enemy's kit and rung rising with the days (Raider, then Marauder and Leader, maces and hammers that go through mail), which is
 BESTIARY 6's own (2) in its record s5 (rungs past one, swap units up). This lane changed none of it.
 
+## 5b. THE PISTOL AT THE NEW MAN, MEASURED (research, nothing built)
+
+/tmp probe on the fight's own rules (coverCut read from the shooter's tile at the shot): the new man a club behind the strong man,
+three thugs (rule 489: a pistol in the bag), 30 seeds each. At the edge: 53 shots at him, 0 blocked by the strong man, 53 clear,
+all 53 from a tile off his row and column, 2.4 tiles away on average. In the open: 84 shots, 0 blocked, 84 clear, all off-axis.
+So the strong man never covers him from a gun: a shooter of theirs steps to an angle where the line is clear (their brain never
+takes the -75 blocked shot when a clear one is a step away, rule 191(a)). Battle Brothers' own answers are the new man's shield
+(the car door here, its ranged defence and the shield wall, which the fight has) and range (its early thugs carry none; ours carry
+pistols by his ruling 489). Nothing to build in the brain; a question for TUNING (the pistol's reach and chance at two to four
+tiles against a man with nothing on) and for the next combat chat: whether the crew screen should give the new man the car door.
+
 ## 6. NEXT for the combat lane
 
-- The pistol shot at the new man (section 2): a strong man covers him from a shot only on the line; Battle Brothers' own answer is
-  the shield wall and the new man in the second row. Measure how often the line passes the strong man with the new man behind; a
-  research question before any rule.
+- The pistol shot at the new man: MEASURED in 5b (0 of 137 blocked; they step to a clear angle). Not a brain fix: TUNING's pistol
+  numbers at two to four tiles, and the new man's car door (Battle Brothers' answer).
 - COMBAT SEVEN's (1) to (4) stand: the belt and the shell for the dog (routed), the dog's walk to its pick, cover for a shooter's
   good tile.
 - His AUTO could take the same rule (Battle Brothers' AI is one brain for every side); not done: AUTO's gates measure its own walks.
