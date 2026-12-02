@@ -1,5 +1,30 @@
 # COOK FIVE (one file per lane, written only by COOK FIVE, and from 11/20 by COOK SIX, which carries its list; newest block on top)
 
+COOK FIVE (cook-seven-01gkdyuu): 12/2 LATEST -- COOK SEVEN, carrying COOK FIVE's list after COOK SIX -- BUILD 12/2d - THE BALLPARK, BUILT (2fbf03a64), NOT YET SEEN (rules 480(b), 480(c), 482, 495, 503; rules 461, 441, 416, 451(a); ask row 723).
+THE BALLPARK (COMBAT FOUR's, its 'FOR COOK (SIX)'; the tenth of the 27 stand-in insides): all 162 pieces of the_concourse and 170 of the_clubhouse were stand-ins. Now
+slices/fight_ground/ballpark/ holds ballpark_art.json (the concourse's sticky concrete, 260 cups; 20 cells; all 18 names), 18 pieces (the stands, store, lockers and cages a
+tile long, the restrooms a tile wide; the jerseys still on the hooks) and the stands' raked underside: 666,974 bytes. tools/bohemia_cook7_the_ballpark_finished_12_1_26.py
+ON the arsenal tool. 480(c), three paired runs, the stand-ins first: level or better (opening 12.8 / 11.4, loading 27.1 / 27.0). THE INSIDES WEAR FINISHED ART 182/0;
+THE BIG INSIDES ballpark 22/0. VOTE cook7-the-ballpark-12-1. Record: records/BOHEMIA_COOK_SEVEN_THE_BALLPARK_12_1_26.md.
+ROOM (f1bdd9d82, 482(c)): PAGES PUBLISH read 904 of 900 (the studio grew ~24 MB since 879); 5.39 MB of COOK's own unloaded renders off the site (the camp trailers'
+turns, the dressing renders, COOK THREE's render passes): 898 MB. THE SITE IS STILL TIGHT: the next kit (~0.9 MB) needs room found first, or PLUMBER 9's call on the cap.
+*** RULE 503, THE SHOPS (the coordinator's 12/1 routine: each shop an inside and a front that reads which it is; armour, guns, dogs, barber, doctor, training hall), SCOPED,
+NOT STARTED: measured (read-only) this round. A shop's FRONT is a box laid over ONE WHOLE-TOWN RENDER, 14 towns x 8 files in slices/settlement_ground_towns/ (<slug>.webp
+3260x1092 day/night, _tall 1024x1820, _tall_left/_right 1024x2080), drawn by COOK's tools (bohemia_cook_every_town_its_own_screen_10_25_26.py, _tall_and_wide_10_26_26.py
+roles table L498, _wide_relaid, _the_glide; RUN FIVE's bohemia_run5_the_town_drawn_whole_11_6_26.py wrote the shipped wides) from records/target/cook_towns/
+BOHEMIA_EVERY_TOWN_ITS_OWN.json. NOTHING HAS AN INSIDE: a tap opens the bottom sheet (BOHEMIA_SETTLEMENT_SCREEN.html openB L6308, shopSheet L951). DOGS has nothing;
+TRAINING has a half-built station (KEEPERS.train L1406, B.train L430 'THE YARD', openB L6486) that ORDER (L3415) and RL (L3394) leave out; town_mix.json's
+stations[tier] has no dogs/training entry (engine/bohemia_town_mix.js L55 drops them). THE WORK, IN ORDER: (1) COOK: a readable front for each shop kind (signage and
+props that say GUNS / ARMOUR / DOCTOR / BARBER / KENNEL / YARD by shape, not text), a kennel and a training yard as scene objects, and the 14 towns re-rendered in all
+8 files with their boxes, doors, walk blocks and glide pairs (gates every_town_screen_its_own_gate.py: a new HOTSPOT key fails L79, use a BOX key;
+every_town_tall_and_wide_gate.py; the_town_is_one_picture_gate.js; nothing_tappable_under_the_phone_gate.js); (2) RUN TWO: dogs and training into ORDER and RL, a kennel
+sheet; WORLD 19: dogs and training into town_mix.json stations and its gate's M4; (3) an INSIDE per shop needs a screen nobody has (a UI lane's), then COOK draws them
+with the inside kit. A fresh COOK session takes (1); the coordinator routes (2) and (3).
+*** NEXT ON THIS LANE (480(b)): battery farm, campus, city hall, fuel depot, granary, hangar, jobs office, justice center, mini grand prix, the museum, radio, rail
+shops, the animal shelter, speedway, storage, TV station, water plant; then ARMORY 3's new guns.
+[bb Battle Brothers' palisade you see through: the batting cage's netting stops a man and not his eyes]
+[analog horror: the jerseys still on their hooks under names nobody calls; a pitching machine's bucket still full beside a cage nobody bats in]
+
 COOK FIVE (cook-seven-01gkdyuu): 11/28 LATEST -- COOK SEVEN, carrying COOK FIVE's list after COOK SIX -- BUILD 11/28q - THE ARSENAL, BUILT (1ec70cd1e), NOT YET SEEN (rules 480(b), 480(c), 482, 495; rules 461, 441, 416, 451(a); ask row 723).
 THE ARSENAL (COMBAT FOUR's, its 'FOR COOK (SIX)'; the ninth of the 27 stand-in insides): all 156 pieces of the_firing_range and 184 of the_vehicle_hall were stand-ins. Now
 slices/fight_ground/arsenal/ holds arsenal_art.json (floor.floor and floor.ring the hall's slab with the brass in drifts, laid by the floor's own scatter inside each tile; 20
