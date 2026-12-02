@@ -22,8 +22,15 @@ VOTE ui6-the-round-reads-12-2 (STAND-IN, before and now, upright and on its side
   door while MOTION is on (slices/bohemia_ui_nothing_pops.js __ONE_DOOR_ONE_GROW__, row.door 'spoils', document.__bmM3spoils): the loot
   screen grew in twice and out twice (1+1 each way, measured), now MOTION's once each; MOTION off, the layer's once each. Gate ONE DOOR,
   ONE GROW 10/0 (new, in the suite), plant red. records/BOHEMIA_UI_SIX_ONE_DOOR_ONE_GROW_12_2_26.md. No VOTE card (nothing new to see).
-NEXT for this lane, in order: (1) the settings card's opening hitch on the slowed phone; (2) the crew screen's weight line as a picture
-with RUN TWO; (3) when JOBS builds 506(b) (the bosses' face and rank gate), check the padlock still reads it (it reads
+- MEASURED FOR NEXT (1), NOTHING CHANGED: the settings card opened from the phone on the demo upright at 4x CPU, five opens: 1 to 4
+  frames over 50 ms, worst 67 to 250 ms (the first open the worst); MOTION off 117/117/117/117, the pop layer off 83 to 117, both off 83 to
+  117: NOT the moves. From the tap to the second frame 352 ms, the open's own script 29 ms; in that second the map's canvas 'fill' 293 ms
+  and native rendering most of the rest: the map keeps painting at full rate under a card that covers the glass. THE WAY: hold the map's
+  paint while #setwrap covers the glass, as THE UI HOLDS ITS FRAMES did for the town under a shop (the map's loop is RUN's/PLUMBER's:
+  ask them or do it with their hook), then measure again; the pop layer's checkVisibility is 98 ms of that second (its own rest rule).
+  Scratch tool used: a rAF gap sampler + PerformanceObserver('longtask') + CDP Profiler around BohemiaPhone.open('settings').
+NEXT for this lane, in order: (1) the settings card's opening hitch on the slowed phone (measured above); (2) the crew screen's weight
+line as a picture with RUN TWO; (3) when JOBS builds 506(b) (the bosses' face and rank gate), check the padlock still reads it (it reads
 BohemiaBoardShelf.waits); (4) what EYES finds in 12/2r and 12/2s.
 [bb Battle Brothers shows none of its timers; ours says them where he already looks, the phone's top line]
 [analog horror: three status lights on a cracked phone, the kind that blink when somebody left a message you are afraid to play]
