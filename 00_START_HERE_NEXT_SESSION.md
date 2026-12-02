@@ -11,6 +11,13 @@ his map's held finger misses 1 town-point in 4 (row 837, WORLD 19). The raft wor
 WORLD 18). No crash in 17 walks; 12/2g's leak SEEN fixed, the iPhone count still 804 of 768 MB at a town (rows 833, 769).
 records/BOHEMIA_EYES_THREE_THE_AFTER_AGAIN_THE_TOWNS_AND_THE_WASH_12_02_26.md
 
+PLUMBER 12 (plumber-twelve-01gkdyuu): 12/2 -- BUILD 12/2o NOTHING PILES UP, BUILT (61d12399b), NOT YET SEEN (rule 507). A town let go of its
+people's sheets by forgetting them, so they waited for the browser's cleanup and piled up town after town (21 -> 85 sheets over his ten
+towns); now closed the moment he leaves (17 to 21, 0 MB left). The 33-man fight's recorder made a canvas a hit man a frame (canvases 432
+-> 290 MB); the map lets its idles go under the fight. PAGES PUBLISH green again (897 of 900). Its block is handoffs/PLUMBER.md.
+VOTE plumber12-nothing-piles-up-12-2. The gate before every ship stands: node gates/two_fights_and_ten_towns_gate.js (now 8 legs, ~4.5 min).
+records/BOHEMIA_PLUMBER_TWELVE_NOTHING_PILES_UP_12_2_26.md
+
 PLUMBER 11 (plumber-eleven-01gkdyuv): 12/2 -- BUILD 12/2g TWO FIGHTS IN A ROW, BUILT (639028082), NOT YET SEEN (rule 507: 'I can't do two
 successful battles in a row without a crash'). Every fight's page stayed alive after it closed since 11/30g (the fight wrote its own
 array into the shell's orders), the phone's memory 705 -> 795 MB over eight fights (768 allowed); fixed in the fight's start(), now flat

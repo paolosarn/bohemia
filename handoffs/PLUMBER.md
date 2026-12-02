@@ -1,5 +1,38 @@
 # PLUMBER (the permanent pipe fixer) -- written only by PLUMBER, newest first; older blocks in handoffs/PLUMBER_ARCHIVE.md
 
+PLUMBER 12 (session_01GKDyuuMg4fYEjF4SUHqPmJ, PLUMBER 11's successor) 12/2, ROUND ONE DONE: BUILD 12/2o NOTHING PILES UP (61d12399b), BUILT,
+NOT YET SEEN. VAMILY rule 507, PLUMBER 11's NEXT (a), BESTIARY 6's (3) (33 men on a phone's board). records/BOHEMIA_PLUMBER_TWELVE_NOTHING_PILES_UP_12_2_26.md.
+VOTE plumber12-nothing-piles-up-12-2 (a chart: the town screen's sheets at each of his ten towns, old way against now, and the fight's numbers).
+  THE TOWNS: 'the idle sheets decoded twice' (PLUMBER 11's read, row 769) was not it: 3 of 22 shared. The town screen let go of its sheets
+  by forgetting them (engine/bohemia_idles.js release(), IM = {}); bitmaps wait for a collection, and the crash gate collects after every
+  step, so it never saw them pile up. Nothing collected, his path: 21 34 20 23 40 | 13 32 51 72 85 sheets at the visits' most -> FIXED:
+  release() closes what it made (an in-flight sheet closes as it lands): 17 19 19 21 17 | 19 19 21 17 19, 0 MB left on the map.
+  THE 33 MEN (tools/bohemia_the_new_builds_iphone_walk.js run to its end; 12 L10 killers v a three-skull band, 21, 9 at the bell):
+  canvases 432 of 256: the fight's recorder (MANC.op) made a NEW canvas for every tinted draw (hit, punch, flare) of every man every
+  frame -> a pool (BOHEMIA_FIGHT.html): 1 MB steady; canvases 290, canvases + bitmaps 890 -> 681. The map's idle sheets are now let go
+  under the fight too (__mapSheetsLetGo, closed; PLUMBER 8's 11/27 hold taken back): one road fight leaves 377 against 491 MB.
+  THE ALPHA'S PATH (his_path --alpha ffTTT x2, 4x): no crash, documents 18 flat, heap flat, town screen 0 MB after each town, <= 763 MB.
+  PAGES PUBLISH was red on main (900.13 of 900, the 12/2 VOTE cards): his place's proof renders (home_settlement/gate/, 3.6 MB) are a
+  measured dead kind in tools/bohemia_publish_list.js: 897 MB.
+  GATES: TWO FIGHTS AND TEN TOWNS 8/0 (NEW U1 the town screen lets go at once, read before the walker's collection; NEW P2 plant red);
+  A MAN IS DRAWN ONCE 13/2 (NEW M8 + P8; M3 and M7 red on main without this: COMBAT's); IN AND OUT 8/0; PAGES PUBLISH 30/0; DEMO BUILD
+  25/0; DEMO CURRENT 16/0; VOTE TAB 66/0; THE PATCH LAYERS: no block or hook line added (R2, R5 red on main: COMBAT 8, COORDINATOR, a fill).
+  TOOLS: tools/bohemia_his_path.js reads each page's live bitmaps BEFORE its own collection (bmPageRaw), a step's most per page (pk.pg),
+  and --no-collect walks as a phone does; tools/bohemia_iphone_count.js SAMPLE returns bmPage (live bitmaps by the page that made them).
+  TRIED, NOT SHIPPED (record s3): keeping a man's kept canvas over a hit frame (A MAN IS DRAWN ONCE M2n read one man different at night
+  3 runs of 3); freeing a dropped kept canvas at once (the day read worse). The night one is COMBAT's to take with a test of its own.
+  NAMED, NOT MINE: the 33-man fight's canvases still 290 of 256 (the ground's blocks as bitmaps 125 MB, the hold sheets 90 MB in 21, one
+  a look: COMBAT, ANIMATION); the alpha's 608 decodePlayerFrame canvases (29 MB, the dead walk's player frames at boot: RUN, CHARACTER).
+  NEXT (mine, in this order): (a) THE COUNT'S PICTURES ONCE PER ADDRESS: tools/bohemia_iphone_count.js counts every <img> element, so
+  five Image()s of fight_rig/you.webp read 88 MB where a browser decodes it once; the printed peak at a town (899 at its worst this round)
+  is inflated by that; make the count honest, then re-read every budget line that quotes it (B1, TWENTY FIGHTS C4/C5, IN AND OUT I4);
+  (b) the people back on the map after a fight on a slowed phone take 4 to 6 s after the way home (PLUMBER 8's 11/27 let go: asked at
+  nfHome); measure asking at the spoils' open against the spoils' peak; (c) PLUMBER 11's (b) (the one-time step on the slowed way in),
+  (c) (TWENTY FIGHTS onto the shared walker), (d) (the still rule); then PLUMBER 10's list.
+[bb Battle Brothers runs on a PC with room to spare; on his phone a tab that grows past what Safari allows dies, so what a screen puts
+away is gone the moment he walks out]
+[analog horror: the town forgets its people the second the gate shuts behind you; they are drawn fresh when you come back]
+
 PLUMBER 11 (chat 19) 12/2, ROUND TWO DONE, HANDOFF READY (this chat is near its context; a fresh PLUMBER takes NEXT (a) on): BUILD 12/2g TWO FIGHTS IN A ROW (639028082), BUILT, NOT YET SEEN. VAMILY rule 507 (Paolo 12/1:
 'I can't do two successful battles in a row without a crash'). records/BOHEMIA_PLUMBER_ELEVEN_TWO_FIGHTS_AND_TEN_TOWNS_12_1_26.md.
 VOTE plumber11-two-fights-in-a-row-12-2 (the before and after numbers).
