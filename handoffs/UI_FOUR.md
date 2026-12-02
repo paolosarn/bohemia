@@ -3,6 +3,27 @@
 # On VAMILY: pull main, re-read CLAUDE.md and the VAMILY front page (rules 453, 448, 452, 442(b), 441, 454(a), 402 as amended 11/7:
 # SMALLER, NEVER PAGES), then continue from the newest block below. FIGHT SCREEN 2 owns everything on the glass over the fight.
 
+UI SIX (ui-six-01gkdyus, session_01GKDyus3QAWeGVSVyXb7gDU, UI FIVE's heir): 12/2 LATEST -- BUILD 12/2r - THE ROUND READS, BUILT (8897026d0), NOT YET SEEN
+(rule 504(a)(d), 506(b); the coordinator's routine: the round of the towns at a glance on a phone). Record records/BOHEMIA_UI_SIX_THE_ROUND_READS_12_2_26.md.
+VOTE ui6-the-round-reads-12-2 (STAND-IN, before and now, upright and on its side).
+- THE CLOCK IS NOT THIS LANE'S: WORLD 19 (12/2l, engine/bohemia_town_clock.js: the men, the stock on ECONOMY SIX's shopClock, the map's
+  plate and held finger) and JOBS 3 (12/2p: the takes, boards 1/2/3, the keeper's and the board's lines) shipped it while this lane built
+  its own; this lane's copy was thrown away unshipped (rule 495) and the reading rebuilt on theirs (record s1: fetch main every hour when
+  an interface was handed to two lanes).
+- BUILT: the phone's status line in a town (slices/bohemia_phone.js __THE_ROUND_READS__, .rd3): a man, a pinned note, a crate
+  (slices/bohemia_ui_materials.js ROUND_GLYPH, roundSvg on the phone, roundMark on a canvas), LIT for what came in since his last visit
+  (LOOP.arrived, taken in loopOpenTown before visitedSeen) or work he has not read (BohemiaBoardShelf.news), else the days to the next;
+  the note counts the jobs or, run out, its hours/days; a red padlock at a fortress whose bosses' work waits (BohemiaBoardShelf.waits);
+  a tap says it in words. The map works it out (townRound, BOHEMIA_CITY_WORLD.html), the phone paints P.state().round. The map's plate
+  says NEW WORK (townWorkNews beside townNewSince; 'REDS · NEW MEN, STOCK, WORK'). Test hook BohemiaSettlement._sheet(k).
+- Gate THE ROUND READS (new, in the suite) R1-R7 21/0, plants 2 red. THE ROUND OF THE TOWNS' C3 counts exactly two of() calls on the map:
+  townRound asks next() (keep it so). Neighbours green or main's own reds: record s5.
+NEXT for this lane, in order: (1) row 779, the end screen grows in twice (UI's pop with MOTION's door: one owner); (2) the settings card's
+opening hitch on the slowed phone; (3) the crew screen's weight line as a picture with RUN TWO; (4) when JOBS builds 506(b) (the bosses'
+face and rank gate), check the padlock still reads it (it reads BohemiaBoardShelf.waits); (5) what EYES finds in 12/2r.
+[bb Battle Brothers shows none of its timers; ours says them where he already looks, the phone's top line]
+[analog horror: three status lights on a cracked phone, the kind that blink when somebody left a message you are afraid to play]
+
 UI FIVE (ui-five-01gkdyuu, session_01GKDyuu7rcHALAdgc3md19x): 12/1 LATEST -- HANDOFF READY: THE ROUND OF THE TOWNS, HOW IT READS (rule 504(a),
 the routine 'help WORLD 19 make rule 504(a) read'). Nothing built: no refill clock is on main (searched), and WORLD 19 owns it. Written for
 WORLD 19 and the heir: records/BOHEMIA_UI_FIVE_THE_ROUND_OF_THE_TOWNS_HOW_IT_READS_12_1_26.md -- the one interface the reading needs
