@@ -1,6 +1,6 @@
 {
 "what": "every pose's joints in the armature's space, metres of the model (k model units a real metre); f u l = forward, up, his left",
-"k": 0.9553608927821443,
+"k": 0.9554155415541554,
 "joints": [
 "P",
 "C",

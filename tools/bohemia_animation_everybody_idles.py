@@ -1007,6 +1007,13 @@ def people_pack():
         # the master rig's frame two pixels wider: measured on person_trades_0, 230 against 232)
         off = (mine['crop_box_px'][0] + mine['ground_px'][0] - rj['crop_box_px'][0] - rj['ground_px'][0],
                mine['crop_box_px'][1] + mine['ground_px'][1] - rj['crop_box_px'][1] - rj['ground_px'][1])
+        # THE GROUND IS A POINT, NOT A PIXEL (CHARACTER 7, 12/1, rule 495(a)): each render rounds its own ground to a pixel, so
+        # two renders of one man whose ground falls either side of a half pixel were laid a pixel apart and read as two men
+        # (person_woman_1 re-dressed: the still's ground 152.50095, her idles' 152.49525, rounded 153 against 152; 0.939 against
+        # 0.98, and her old green idles stood on the map). The two grounds are laid on each other where the master rig put them
+        # (ground_screen, the full frame's own float), rounded once; a render without it keeps the pixels' way
+        gs, gi = mine.get('ground_screen'), rj.get('ground_screen')
+        if gs and gi: off = (round(gs[0] - gi[0]), round(gs[1] - gi[1]))
         mfull = lambda fn: full(fn, rj, off, mine['res'])
         # THE MATCH, all eight facings
         worst = (1.0, 0.0)

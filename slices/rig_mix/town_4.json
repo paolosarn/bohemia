@@ -185,16 +185,16 @@
    "face": null,
    "beard": "PATCHY BEARD",
    "mark": null,
-   "top": "SHOULDER LONGLINE",
-   "coat": "GRASS WRAP COAT",
+   "top": "BONE SHOULDER SHIRT",
+   "coat": "ASH WRAP COAT",
    "heritage": "white",
    "skin": "intermediate",
    "sex": "m",
    "wears": {
-    "base": "SHOULDER LONGLINE",
+    "base": "BONE SHOULDER SHIRT",
     "legs": "CROPPED BLACK DENIM",
     "feet": "WHITE SNEAKERS",
-    "outer": "GRASS WRAP COAT"
+    "outer": "ASH WRAP COAT"
    }
   },
   {

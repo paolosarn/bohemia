@@ -7,6 +7,7 @@ twice the street's size, the fight's own frames (stand, walk, aim) at one to one
 and his work at the camp (the towns' activity sheet) when he has one. The ground's colour behind, the street's.
 
     python3 tools/bohemia_character_six_the_grass_coat_card.py <pid> <before-sha> [<pid> <before-sha> ...]
+    BOHEMIA_CARD_BY=character7 BOHEMIA_CARD_DAY=12-2 ... names the preview by the chat that made it and the day (the VOTE id)
 """
 import io, json, os, subprocess, sys
 from PIL import Image, ImageDraw, ImageFont
@@ -63,8 +64,8 @@ def card(pids, out, first):
     W = 1000; H = 96 + len(rows) * 2 * 300
     c = Image.new('RGB', (W, H), BG); g = ImageDraw.Draw(c)
     g.text((20, 16), 'THE GRASS COAT COMES OFF: A TOWN PERSON IN A DRAB COAT OF THE SAME CUT', font=font(22, True), fill=INK)
-    g.text((20, 50), 'No rainbow on a person (rule 159): a town man in lawn green. Now the same cut in leather, brick or ash,', font=font(15), fill=DIM)
-    g.text((20, 70), 'every place he is drawn: his still, his fight frames, his map cell, his work at the camp.', font=font(15), fill=DIM)
+    g.text((20, 50), 'No rainbow on a person (rule 159): a town person in lawn green. Now the same cut in leather, brick or ash,', font=font(15), fill=DIM)
+    g.text((20, 70), 'every place the person is drawn: the still, the fight frames, the map cells, the work in a town or the camp.', font=font(15), fill=DIM)
     y = 96
     for pid, was, now in rows:
         for label, (stills, fight, cell, work) in (('BEFORE', was), ('NOW', now)):
@@ -90,5 +91,5 @@ if __name__ == '__main__':
     pids = [(a[i], a[i + 1]) for i in range(0, len(a), 2)]
     name = '_'.join(p for p, _ in pids)
     card(pids, os.path.join(OUT, 'CHARACTER_SIX_THE_GRASS_COAT_COMES_OFF_%s.webp' % name.upper()),
-         os.path.join(ROOT, 'records/target/vote_first/character6-the-grass-coat-comes-off-%s.webp'
+         os.path.join(ROOT, 'records/target/vote_first/' + os.environ.get('BOHEMIA_CARD_BY', 'character6') + '-the-grass-coat-comes-off-%s.webp'
                       % ('11-30' if name == 'town_23' else name.replace('_', '-') + '-' + os.environ.get('BOHEMIA_CARD_DAY', '12-1'))))   # one preview a card

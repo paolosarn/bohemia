@@ -57,16 +57,16 @@
    "face": null,
    "beard": null,
    "mark": null,
-   "top": "VESTMENT GOLD SHIRT",
-   "coat": "GRASS WRAP COAT",
+   "top": "BONE BUTTON-UP",
+   "coat": "ASH WRAP COAT",
    "heritage": "hispanic",
    "skin": "tan",
    "sex": "f",
    "wears": {
-    "base": "VESTMENT GOLD SHIRT",
+    "base": "BONE BUTTON-UP",
     "legs": "WIDE PLEAT TROUSER",
     "feet": "SANDWALKERS",
-    "outer": "GRASS WRAP COAT",
+    "outer": "ASH WRAP COAT",
     "back": "RUCK PACK",
     "neck": "PATINA SCARF"
    }

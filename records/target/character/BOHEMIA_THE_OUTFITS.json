@@ -2,93 +2,88 @@
  "what": "CHARACTER [the clothes look real] THE OUTFIT BOOK (rule 129 as corrected): each person of the roll and the layers his build wears (tools/bohemia_character_the_outfit.py outfit(), off his id; the barber builds them)",
  "roll": "records/run2/BOHEMIA_RUN2_THE_PEOPLE_ROLL.json",
  "counts": {
-  "2 layers": 143,
-  "top swapped for value": 58,
-  "coat swapped for value": 14,
-  "1 layers": 9
+  "2 layers": 150,
+  "top swapped for value": 56,
+  "coat swapped for value": 12,
+  "1 layers": 6
  },
  "people": [
   {
    "id": "anarchists_0",
    "gang": "Anarchists",
-   "base": "BLACK TANK",
-   "mid": "DUST PLAID SHIRT",
-   "outer": null,
+   "base": "SAND HOODIE",
+   "mid": null,
+   "outer": "LEATHER JACKET",
    "rolled": {
-    "top": "BLACK TANK",
-    "coat": null
+    "top": "SAND HOODIE",
+    "coat": "LEATHER JACKET"
    },
    "layers": {
     "base": {
-     "under": "mid",
-     "arms_covered": true
+     "under": "JACKET",
+     "hood_over": 0.022,
+     "hem_drop": 0.05,
+     "arms_covered": true,
+     "cuff_to": 1.89
     },
-    "mid": {
-     "role": "mid",
-     "lift": 0.01,
+    "mid": {},
+    "outer": {
+     "lift": 0.006,
      "open": true,
-     "ohw": 0.05
-    },
-    "outer": {}
+     "ohw": 0.05,
+     "collar_z": 1.12,
+     "fo_add": 0.25,
+     "collar": false,
+     "neck_top": 1.12,
+     "sleeve_to": 1.7
+    }
    },
    "why": [
-    "an open DUST PLAID SHIRT over the BLACK TANK"
+    "LEATHER JACKET worn open to the neck",
+    "the hood heaped over the coat's collar",
+    "the hoodie's hem below the jacket",
+    "the sleeve ends short of the cuff under it"
    ]
   },
   {
    "id": "anarchists_1",
    "gang": "Anarchists",
    "base": "ARC SHOULDER TEE",
-   "mid": "DUST PLAID SHIRT",
-   "outer": null,
+   "mid": null,
+   "outer": "OXBLOOD PONCHO",
    "rolled": {
     "top": "ARC SHOULDER TEE",
-    "coat": null
+    "coat": "OXBLOOD PONCHO"
    },
    "layers": {
-    "base": {
-     "under": "mid",
-     "arms_covered": true
-    },
-    "mid": {
-     "role": "mid",
-     "lift": 0.012,
-     "open": true,
-     "ohw": 0.05
-    },
+    "base": {},
+    "mid": {},
     "outer": {}
    },
-   "why": [
-    "an open DUST PLAID SHIRT over the ARC SHOULDER TEE"
-   ]
+   "why": []
   },
   {
    "id": "anarchists_2",
    "gang": "Anarchists",
-   "base": "STORM GREY TEE",
-   "mid": "PATINA PLAID FLANNEL",
-   "outer": null,
+   "base": "BONE TANK",
+   "mid": null,
+   "outer": "LEATHER WRAP COAT",
    "rolled": {
-    "top": "STORM GREY TEE",
-    "coat": null
+    "top": "SOOT TANK",
+    "coat": "LEATHER WRAP COAT"
    },
    "layers": {
     "base": {
-     "under": "mid",
+     "under": "WRAP COAT",
      "arms_covered": true
     },
-    "mid": {
-     "role": "mid",
-     "lift": 0.012,
-     "open": true,
-     "ohw": 0.05,
-     "sleeves": "rolled"
-    },
-    "outer": {}
+    "mid": {},
+    "outer": {
+     "lift": 0.0028
+    }
    },
    "why": [
-    "an open PATINA PLAID FLANNEL over the STORM GREY TEE",
-    "its sleeves rolled"
+    "SOOT TANK read as one with LEATHER WRAP COAT (52 and 69 of 255): the same cut in BONE TANK (154)"
    ]
   },
   {
@@ -348,9 +343,9 @@
   {
    "id": "blues_4",
    "gang": "Blues",
-   "base": "MOSS GREEN SHIRT",
+   "base": "COBALT SHIRT",
    "mid": null,
-   "outer": "DENIM VEST",
+   "outer": "BONE VEST",
    "rolled": {
     "top": "COBALT SHIRT",
     "coat": "DENIM VEST"
@@ -370,8 +365,8 @@
     }
    },
    "why": [
-    "COBALT SHIRT read as one with DENIM VEST (104 and 78 of 255): the same cut in MOSS GREEN SHIRT (160)",
-    "DENIM VEST worn open to the neck",
+    "COBALT SHIRT read as one with DENIM VEST (104 and 78 of 255) and no colour of that top reads apart: the same coat in BONE VEST (154)",
+    "BONE VEST worn open to the neck",
     "the longsleeve's hem below the vest"
    ]
   },
@@ -675,11 +670,11 @@
   {
    "id": "cartel_0",
    "gang": "Cartel",
-   "base": "LONGLINE JERSEY",
-   "mid": "SAGE FLANNEL",
+   "base": "RUST HENLEY",
+   "mid": "DUST PLAID SHIRT",
    "outer": null,
    "rolled": {
-    "top": "LONGLINE JERSEY",
+    "top": "RUST HENLEY",
     "coat": null
    },
    "layers": {
@@ -696,44 +691,46 @@
     "outer": {}
    },
    "why": [
-    "an open SAGE FLANNEL over the LONGLINE JERSEY"
+    "an open DUST PLAID SHIRT over the RUST HENLEY"
    ]
   },
   {
    "id": "cartel_1",
    "gang": "Cartel",
-   "base": "STORM GREY TEE",
-   "mid": "SAGE FLANNEL",
-   "outer": null,
+   "base": "BONE HENLEY",
+   "mid": null,
+   "outer": "KHAKI JACKET",
    "rolled": {
-    "top": "STORM GREY TEE",
-    "coat": null
+    "top": "OLIVE HENLEY",
+    "coat": "KHAKI JACKET"
    },
    "layers": {
     "base": {
-     "under": "mid",
-     "arms_covered": true
+     "under": "JACKET",
+     "hem_drop": 0.05,
+     "arms_covered": true,
+     "cuff_to": 1.89
     },
-    "mid": {
-     "role": "mid",
-     "lift": 0.012,
-     "open": true,
-     "ohw": 0.05
-    },
-    "outer": {}
+    "mid": {},
+    "outer": {
+     "lift": 0.0039,
+     "sleeve_to": 1.7
+    }
    },
    "why": [
-    "an open SAGE FLANNEL over the STORM GREY TEE"
+    "OLIVE HENLEY read as one with KHAKI JACKET (76 and 111 of 255): the same cut in BONE HENLEY (154)",
+    "the henley's hem below the jacket",
+    "the sleeve ends short of the cuff under it"
    ]
   },
   {
    "id": "cartel_2",
    "gang": "Cartel",
    "base": "WHITE TEE",
-   "mid": "ASH HOODIE",
+   "mid": "OLIVE HOODIE",
    "outer": null,
    "rolled": {
-    "top": "ASH HOODIE",
+    "top": "OLIVE HOODIE",
     "coat": null
    },
    "layers": {
@@ -751,7 +748,7 @@
     "outer": {}
    },
    "why": [
-    "his ASH HOODIE over a longer WHITE TEE, its hem under the band"
+    "his OLIVE HOODIE over a longer WHITE TEE, its hem under the band"
    ]
   },
   {
@@ -1112,30 +1109,31 @@
   {
    "id": "colorful_0",
    "gang": "Colorful",
-   "base": "OLIVE TANK",
-   "mid": "PATINA PLAID FLANNEL",
-   "outer": null,
+   "base": "BONE TANK",
+   "mid": null,
+   "outer": "LEATHER VEST",
    "rolled": {
     "top": "OLIVE TANK",
-    "coat": null
+    "coat": "LEATHER VEST"
    },
    "layers": {
     "base": {
-     "under": "mid",
-     "arms_covered": true
+     "under": "VEST",
+     "hem_drop": 0.04
     },
-    "mid": {
-     "role": "mid",
-     "lift": 0.01,
+    "mid": {},
+    "outer": {
+     "lift": 0.0028,
      "open": true,
-     "ohw": 0.05,
-     "sleeves": "rolled"
-    },
-    "outer": {}
+     "ohw": 0.056,
+     "collar_z": 1.115,
+     "fo_add": 0.25
+    }
    },
    "why": [
-    "an open PATINA PLAID FLANNEL over the OLIVE TANK",
-    "its sleeves rolled"
+    "OLIVE TANK read as one with LEATHER VEST (76 and 69 of 255): the same cut in BONE TANK (154)",
+    "LEATHER VEST worn open to the neck",
+    "the tank's hem below the vest"
    ]
   },
   {
@@ -1327,19 +1325,36 @@
   {
    "id": "homeless_0",
    "gang": "Homeless",
-   "base": "SAGE STRIPED HENLEY",
+   "base": "BONE HENLEY",
    "mid": null,
-   "outer": null,
+   "outer": "WORK JACKET",
    "rolled": {
     "top": "SAGE STRIPED HENLEY",
-    "coat": null
+    "coat": "WORK JACKET"
    },
    "layers": {
-    "base": {},
+    "base": {
+     "under": "JACKET",
+     "hem_drop": 0.05,
+     "arms_covered": true,
+     "cuff_to": 1.89
+    },
     "mid": {},
-    "outer": {}
+    "outer": {
+     "lift": 0.0039,
+     "open": true,
+     "ohw": 0.05,
+     "collar_z": 1.12,
+     "fo_add": 0.25,
+     "sleeve_to": 1.7
+    }
    },
-   "why": []
+   "why": [
+    "SAGE STRIPED HENLEY read as one with WORK JACKET (99 and 80 of 255): the same cut in BONE HENLEY (154)",
+    "WORK JACKET worn open to the neck",
+    "the henley's hem below the jacket",
+    "the sleeve ends short of the cuff under it"
+   ]
   },
   {
    "id": "homeless_1",
@@ -1540,29 +1555,35 @@
   {
    "id": "mob_0",
    "gang": "Mob",
-   "base": "SLATE HENLEY",
-   "mid": "CHARCOAL STRIPED TEE",
-   "outer": null,
+   "base": "SAGE TEE",
+   "mid": null,
+   "outer": "OXBLOOD JACKET",
    "rolled": {
     "top": "CHARCOAL STRIPED TEE",
-    "coat": null
+    "coat": "OXBLOOD JACKET"
    },
    "layers": {
     "base": {
-     "hem_drop": 0.04,
-     "under": "mid",
+     "under": "JACKET",
+     "hem_drop": 0.05,
      "arms_covered": true
     },
-    "mid": {
-     "role": "mid",
-     "lift": 0.012,
-     "open": false,
-     "ohw": 0.0
-    },
-    "outer": {}
+    "mid": {},
+    "outer": {
+     "lift": 0.0039,
+     "open": true,
+     "ohw": 0.05,
+     "collar_z": 1.12,
+     "fo_add": 0.25,
+     "sleeve_to": 1.42,
+     "push": true
+    }
    },
    "why": [
-    "his CHARCOAL STRIPED TEE over a SLATE HENLEY, its sleeves and hem out from under"
+    "CHARCOAL STRIPED TEE read as one with OXBLOOD JACKET (52 and 56 of 255): the same cut in SAGE TEE (99)",
+    "OXBLOOD JACKET worn open to the neck",
+    "the tee's hem below the jacket",
+    "the sleeves pushed up the forearm"
    ]
   },
   {
@@ -1980,12 +2001,12 @@
   {
    "id": "reds_0",
    "gang": "Reds",
-   "base": "MOSS GREEN SHIRT",
+   "base": "SIGNAL RED SHIRT",
    "mid": null,
-   "outer": "RUST VEST",
+   "outer": "BONE VEST",
    "rolled": {
     "top": "SIGNAL RED SHIRT",
-    "coat": "RUST VEST"
+    "coat": "LEATHER VEST"
    },
    "layers": {
     "base": {
@@ -2002,8 +2023,8 @@
     }
    },
    "why": [
-    "SIGNAL RED SHIRT read as one with RUST VEST (81 and 79 of 255): the same cut in MOSS GREEN SHIRT (160)",
-    "RUST VEST worn open to the neck",
+    "SIGNAL RED SHIRT read as one with LEATHER VEST (81 and 69 of 255) and no colour of that top reads apart: the same coat in BONE VEST (154)",
+    "BONE VEST worn open to the neck",
     "the longsleeve's hem below the vest"
    ]
   },
@@ -2014,7 +2035,7 @@
    "mid": null,
    "outer": "LEATHER HALF APRON",
    "rolled": {
-    "top": "BRICK TEE",
+    "top": "STRIPED TEE",
     "coat": "LEATHER HALF APRON"
    },
    "layers": {
@@ -2026,9 +2047,7 @@
      "lift": 0.0039
     }
    },
-   "why": [
-    "BRICK TEE read as one with LEATHER HALF APRON (68 and 69 of 255): the same cut in STRIPED TEE (154)"
-   ]
+   "why": []
   },
   {
    "id": "reds_2",
@@ -2195,17 +2214,27 @@
    "gang": "Remnants",
    "base": "WORK COVERALLS",
    "mid": null,
-   "outer": null,
+   "outer": "QUILTED VEST",
    "rolled": {
     "top": "WORK COVERALLS",
-    "coat": null
+    "coat": "QUILTED VEST"
    },
    "layers": {
-    "base": {},
+    "base": {
+     "under": "VEST"
+    },
     "mid": {},
-    "outer": {}
+    "outer": {
+     "lift": 0.005,
+     "open": true,
+     "ohw": 0.056,
+     "collar_z": 1.115,
+     "fo_add": 0.25
+    }
    },
-   "why": []
+   "why": [
+    "QUILTED VEST worn open to the neck"
+   ]
   },
   {
    "id": "remnants_1",
@@ -2480,7 +2509,7 @@
   {
    "id": "trades_3",
    "gang": "Trades",
-   "base": "MOSS GREEN SHIRT",
+   "base": "SIGNAL RED SHIRT",
    "mid": null,
    "outer": "LEATHER HALF APRON",
    "rolled": {
@@ -2497,7 +2526,7 @@
     }
    },
    "why": [
-    "SIGNAL RED SHIRT read as one with LEATHER HALF APRON (81 and 69 of 255): the same cut in MOSS GREEN SHIRT (160)"
+    "SIGNAL RED SHIRT and LEATHER HALF APRON read as one, and no colour of either cut reads apart"
    ]
   },
   {
@@ -2878,26 +2907,33 @@
    "gang": "Body",
    "base": "DUST PLAID SHIRT",
    "mid": null,
-   "outer": "SLATE CAR COAT",
+   "outer": "LEATHER JACKET",
    "rolled": {
     "top": "DUST PLAID SHIRT",
-    "coat": "SAGE CAR COAT"
+    "coat": "LEATHER JACKET"
    },
    "layers": {
     "base": {
-     "under": "CAR COAT",
+     "under": "JACKET",
+     "collar_out": 0.0199,
+     "hem_drop": 0.05,
      "arms_covered": true
     },
     "mid": {},
     "outer": {
      "lift": 0.0039,
-     "sleeve_to": 1.42,
-     "push": true
+     "open": true,
+     "ohw": 0.05,
+     "collar_z": 1.12,
+     "fo_add": 0.25,
+     "collar": false,
+     "neck_top": 1.1
     }
    },
    "why": [
-    "DUST PLAID SHIRT read as one with SAGE CAR COAT (111 and 99 of 255) and no colour of that top reads apart: the same coat in SLATE CAR COAT (77)",
-    "the sleeves pushed up the forearm"
+    "LEATHER JACKET worn open to the neck",
+    "the shirt's collar out over the lapels",
+    "the flannel's hem below the jacket"
    ]
   },
   {
@@ -2935,55 +2971,66 @@
   {
    "id": "town_4",
    "gang": "Body",
-   "base": "ASH ARC SHIRT",
+   "base": "BONE HENLEY",
    "mid": null,
-   "outer": "BARN COAT",
+   "outer": "RUST WORK COAT",
    "rolled": {
-    "top": "ASH ARC SHIRT",
-    "coat": "STORM CHORE COAT"
+    "top": "BONE HENLEY",
+    "coat": "RUST WORK COAT"
    },
    "layers": {
     "base": {
      "under": "CHORE COAT",
-     "arms_covered": true,
-     "cuff_to": 1.89
+     "arms_covered": true
     },
     "mid": {},
     "outer": {
      "lift": 0.0039,
-     "sleeve_to": 1.7
+     "sleeve_to": 1.42,
+     "push": true
     }
    },
    "why": [
-    "ASH ARC SHIRT read as one with STORM CHORE COAT (70 and 72 of 255) and no colour of that top reads apart: the same coat in BARN COAT (111)",
-    "the sleeve ends short of the cuff under it"
+    "the sleeves pushed up the forearm"
    ]
   },
   {
    "id": "town_5",
    "gang": "Body",
-   "base": "SLATE SHORT-SLEEVE",
+   "base": "KHAKI BUTTON-UP",
    "mid": null,
-   "outer": null,
+   "outer": "LEATHER VEST",
    "rolled": {
-    "top": "SLATE SHORT-SLEEVE",
-    "coat": null
+    "top": "KHAKI BUTTON-UP",
+    "coat": "LEATHER VEST"
    },
    "layers": {
-    "base": {},
+    "base": {
+     "under": "VEST",
+     "hem_drop": 0.04
+    },
     "mid": {},
-    "outer": {}
+    "outer": {
+     "lift": 0.0039,
+     "open": true,
+     "ohw": 0.056,
+     "collar_z": 1.115,
+     "fo_add": 0.25
+    }
    },
-   "why": []
+   "why": [
+    "LEATHER VEST worn open to the neck",
+    "the button shirt's hem below the vest"
+   ]
   },
   {
    "id": "town_6",
    "gang": "Body",
-   "base": "COAL HOODIE",
+   "base": "SAND HOODIE",
    "mid": null,
-   "outer": "SAGE FIELD COAT",
+   "outer": "FIELD GREEN COAT",
    "rolled": {
-    "top": "COAL HOODIE",
+    "top": "SAND HOODIE",
     "coat": "FIELD GREEN COAT"
    },
    "layers": {
@@ -2996,18 +3043,13 @@
     "mid": {},
     "outer": {
      "lift": 0.006,
-     "open": true,
-     "ohw": 0.046,
-     "collar_z": 1.1,
-     "fo_add": 0.25,
      "collar": false,
      "neck_top": 1.12,
      "sleeve_to": 1.7
     }
    },
    "why": [
-    "COAL HOODIE read as one with FIELD GREEN COAT (48 and 76 of 255) and no colour of that top reads apart: the same coat in SAGE FIELD COAT (99)",
-    "SAGE FIELD COAT worn open to the neck",
+    "SAND HOODIE and FIELD GREEN COAT read as one, and no colour of either cut reads apart",
     "the hood heaped over the coat's collar",
     "the sleeve ends short of the cuff under it"
    ]
@@ -3015,30 +3057,35 @@
   {
    "id": "town_7",
    "gang": "Body",
-   "base": "BLACK TANK",
-   "mid": "VESTMENT GOLD SHIRT",
-   "outer": null,
+   "base": "VESTMENT GOLD SHIRT",
+   "mid": null,
+   "outer": "OXBLOOD JACKET",
    "rolled": {
     "top": "VESTMENT GOLD SHIRT",
-    "coat": null
+    "coat": "OXBLOOD JACKET"
    },
    "layers": {
     "base": {
-     "under": "mid",
+     "under": "JACKET",
+     "collar_out": 0.0199,
+     "hem_drop": 0.05,
      "arms_covered": true
     },
-    "mid": {
-     "role": "mid",
-     "lift": 0.01,
+    "mid": {},
+    "outer": {
+     "lift": 0.0039,
      "open": true,
      "ohw": 0.05,
-     "sleeves": "rolled"
-    },
-    "outer": {}
+     "collar_z": 1.12,
+     "fo_add": 0.25,
+     "collar": false,
+     "neck_top": 1.1
+    }
    },
    "why": [
-    "his VESTMENT GOLD SHIRT worn open over a BLACK TANK",
-    "its sleeves rolled"
+    "OXBLOOD JACKET worn open to the neck",
+    "the shirt's collar out over the lapels",
+    "the button shirt's hem below the jacket"
    ]
   },
   {
@@ -3072,11 +3119,11 @@
   {
    "id": "town_9",
    "gang": "Body",
-   "base": "ROLLED WORK SHIRT",
+   "base": "BONE HENLEY",
    "mid": null,
    "outer": "SPLIT-TAIL WORK COAT",
    "rolled": {
-    "top": "ROLLED WORK SHIRT",
+    "top": "BONE HENLEY",
     "coat": "SPLIT-TAIL WORK COAT"
    },
    "layers": {
@@ -3092,7 +3139,6 @@
     }
    },
    "why": [
-    "ROLLED WORK SHIRT and SPLIT-TAIL WORK COAT read as one, and no colour of either cut reads apart",
     "the sleeves pushed up the forearm"
    ]
   },
@@ -3126,11 +3172,11 @@
   {
    "id": "town_11",
    "gang": "Body",
-   "base": "SAGE STRIPED HENLEY",
-   "mid": "BLACK TANK",
+   "base": "BONE HENLEY",
+   "mid": "RUST TANK",
    "outer": null,
    "rolled": {
-    "top": "BLACK TANK",
+    "top": "RUST TANK",
     "coat": null
    },
    "layers": {
@@ -3148,7 +3194,7 @@
     "outer": {}
    },
    "why": [
-    "his BLACK TANK over a SAGE STRIPED HENLEY, its sleeves and hem out from under"
+    "his RUST TANK over a BONE HENLEY, its sleeves and hem out from under"
    ]
   },
   {
@@ -3320,7 +3366,7 @@
   {
    "id": "town_19",
    "gang": "Body",
-   "base": "MOSS GREEN SHIRT",
+   "base": "FADED BLACK LONGSLEEVE",
    "mid": null,
    "outer": "LEATHER WRAP COAT",
    "rolled": {
@@ -3330,18 +3376,18 @@
    "layers": {
     "base": {
      "under": "WRAP COAT",
-     "arms_covered": true
+     "arms_covered": true,
+     "cuff_to": 1.89
     },
     "mid": {},
     "outer": {
      "lift": 0.0039,
-     "sleeve_to": 1.42,
-     "push": true
+     "sleeve_to": 1.7
     }
    },
    "why": [
-    "FADED BLACK LONGSLEEVE read as one with LEATHER WRAP COAT (48 and 69 of 255): the same cut in MOSS GREEN SHIRT (160)",
-    "the sleeves pushed up the forearm"
+    "FADED BLACK LONGSLEEVE and LEATHER WRAP COAT read as one, and no colour of either cut reads apart",
+    "the sleeve ends short of the cuff under it"
    ]
   },
   {
@@ -3434,10 +3480,10 @@
    "gang": "Body",
    "base": "STEEL WORK SHIRT",
    "mid": null,
-   "outer": "GRASS WRAP COAT",
+   "outer": "LEATHER WRAP COAT",
    "rolled": {
     "top": "STEEL WORK SHIRT",
-    "coat": "GRASS WRAP COAT"
+    "coat": "LEATHER WRAP COAT"
    },
    "layers": {
     "base": {
@@ -3452,6 +3498,7 @@
     }
    },
    "why": [
+    "STEEL WORK SHIRT and LEATHER WRAP COAT read as one, and no colour of either cut reads apart",
     "the sleeve ends short of the cuff under it"
    ]
   },
@@ -3567,10 +3614,10 @@
    "gang": "Body",
    "base": "PATINA PLAID FLANNEL",
    "mid": null,
-   "outer": "GRASS CAR COAT",
+   "outer": "BRICK CAR COAT",
    "rolled": {
     "top": "PATINA PLAID FLANNEL",
-    "coat": "GRASS CAR COAT"
+    "coat": "BRICK CAR COAT"
    },
    "layers": {
     "base": {
@@ -3592,7 +3639,7 @@
     }
    },
    "why": [
-    "GRASS CAR COAT worn open to the neck",
+    "BRICK CAR COAT worn open to the neck",
     "the shirt's collar out over the lapels",
     "the sleeve ends short of the cuff under it"
    ]
@@ -3718,7 +3765,7 @@
   {
    "id": "town_33",
    "gang": "Body",
-   "base": "COBALT SHIRT",
+   "base": "SIGNAL RED SHIRT",
    "mid": null,
    "outer": "BRICK LONGCOAT",
    "rolled": {
@@ -3728,8 +3775,7 @@
    "layers": {
     "base": {
      "under": "LONGCOAT",
-     "arms_covered": true,
-     "cuff_to": 1.89
+     "arms_covered": true
     },
     "mid": {},
     "outer": {
@@ -3738,13 +3784,14 @@
      "ohw": 0.046,
      "collar_z": 1.1,
      "fo_add": 0.25,
-     "sleeve_to": 1.7
+     "sleeve_to": 1.42,
+     "push": true
     }
    },
    "why": [
-    "SIGNAL RED SHIRT read as one with BRICK LONGCOAT (81 and 68 of 255): the same cut in COBALT SHIRT (104)",
+    "SIGNAL RED SHIRT and BRICK LONGCOAT read as one, and no colour of either cut reads apart",
     "BRICK LONGCOAT worn open to the neck",
-    "the sleeve ends short of the cuff under it"
+    "the sleeves pushed up the forearm"
    ]
   },
   {
@@ -4007,11 +4054,11 @@
   {
    "id": "town_43",
    "gang": "Body",
-   "base": "SHOULDER LONGLINE",
+   "base": "BONE SHOULDER SHIRT",
    "mid": null,
-   "outer": "GRASS WRAP COAT",
+   "outer": "ASH WRAP COAT",
    "rolled": {
-    "top": "SHOULDER LONGLINE",
+    "top": "BONE SHOULDER SHIRT",
     "coat": "ASH WRAP COAT"
    },
    "layers": {
@@ -4027,7 +4074,6 @@
     }
    },
    "why": [
-    "SHOULDER LONGLINE read as one with ASH WRAP COAT (72 and 70 of 255) and no colour of that top reads apart: the same coat in GRASS WRAP COAT (160)",
     "the sleeve ends short of the cuff under it"
    ]
   },
@@ -4153,6 +4199,116 @@
    "why": [
     "LEATHER VEST worn open to the neck",
     "the tattered's hem below the vest"
+   ]
+  },
+  {
+   "id": "woman_0",
+   "gang": "Body",
+   "base": "WHITE TEE",
+   "mid": "ROLLED FLANNEL",
+   "outer": null,
+   "rolled": {
+    "top": "WHITE TEE",
+    "coat": null
+   },
+   "layers": {
+    "base": {
+     "under": "mid",
+     "arms_covered": true
+    },
+    "mid": {
+     "role": "mid",
+     "lift": 0.012,
+     "open": true,
+     "ohw": 0.05
+    },
+    "outer": {}
+   },
+   "why": [
+    "an open ROLLED FLANNEL over the WHITE TEE"
+   ]
+  },
+  {
+   "id": "woman_1",
+   "gang": "Body",
+   "base": "BONE BUTTON-UP",
+   "mid": null,
+   "outer": "ASH WRAP COAT",
+   "rolled": {
+    "top": "BONE BUTTON-UP",
+    "coat": "ASH WRAP COAT"
+   },
+   "layers": {
+    "base": {
+     "under": "WRAP COAT",
+     "arms_covered": true,
+     "cuff_to": 1.89
+    },
+    "mid": {},
+    "outer": {
+     "lift": 0.0039,
+     "sleeve_to": 1.7
+    }
+   },
+   "why": [
+    "the sleeve ends short of the cuff under it"
+   ]
+  },
+  {
+   "id": "woman_2",
+   "gang": "Body",
+   "base": "TEAL STRIPED TEE",
+   "mid": null,
+   "outer": "LEATHER HALF APRON",
+   "rolled": {
+    "top": "TEAL STRIPED TEE",
+    "coat": "LEATHER HALF APRON"
+   },
+   "layers": {
+    "base": {
+     "under": "HALF APRON"
+    },
+    "mid": {},
+    "outer": {
+     "lift": 0.0039
+    }
+   },
+   "why": []
+  },
+  {
+   "id": "woman_3",
+   "gang": "Body",
+   "base": "SAND HOODIE",
+   "mid": null,
+   "outer": "BRICK CAR COAT",
+   "rolled": {
+    "top": "STEEL HOODIE",
+    "coat": "BRICK CAR COAT"
+   },
+   "layers": {
+    "base": {
+     "under": "CAR COAT",
+     "hood_over": 0.022,
+     "arms_covered": true,
+     "cuff_to": 1.89
+    },
+    "mid": {},
+    "outer": {
+     "lift": 0.006,
+     "open": true,
+     "ohw": 0.048,
+     "collar_z": 1.11,
+     "fo_add": 0.25,
+     "collar": false,
+     "neck_top": 1.12,
+     "sleeve_to": 1.7
+    }
+   },
+   "why": [
+    "STEEL HOODIE read as one with BRICK CAR COAT (88 and 68 of 255): the same cut in SAND HOODIE (111)",
+    "BRICK CAR COAT worn open to the neck",
+    "the hood heaped over the coat's collar",
+    "the sleeve ends short of the cuff under it"
    ]
   }
  ]

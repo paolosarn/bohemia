@@ -66,3 +66,37 @@ fight's stand, walk and aim at one to one, his two map cells, his work at the ca
 
 [bb Battle Brothers dresses its brothers in brown, grey and rust; colour on a man is his house's banner.]
 [analog horror: a coat of a lawn nobody has watered for thirty years, gone; the leather is cracked where his arms bend.]
+
+## 12/1 (CHARACTER 7, the successor of CHARACTER 6): woman_1, THE THIRD OF THREE. The grass coats are done.
+Yolanda Reyes (person_woman_1, the Recruiter of the camp, records/target/bb/retinue.json; a Body woman of the town crew) wore a
+GRASS WRAP COAT over a VESTMENT GOLD SHIRT, two debt lines: the lawn green, and the Church's gold on a woman of no church (the outfit's
+own SIGNATURE says the vestment is the Church's). THE ROLL: the same cuts, plain: an ASH WRAP COAT over a BONE BUTTON-UP (the gold
+shirt's own cut, a button shirt with long sleeves, in bone). The outfit step keeps both (apart: 70 against 154 of 255). Her trousers
+(WIDE PLEAT TROUSER, grey) and her PATINA SCARF stay: the scarf is now the one colour on her, at the neck, where a face is read.
+The rainbow debt 17 -> 15 (both her lines struck in the same commit).
+EVERY PLACE SHE IS DRAWN, each owner's own command, in order (they share her model file, so never two at once; 4 cores):
+ 1. RUN TWO's make (135 s; build 43, render 92). Her head did not change: her face files and portrait.json are main's, byte for byte
+    (the re-render moved 25% of the 128 face's pixels, all of it the coil crown's curls; measured, not assumed).
+ 2. RUN TWO's fight-make (194 s) and fight-pack (she is in its fight list: the women after every man); main's faces.webp put back (the
+    pack re-encodes the whole 16,256 px strip though her tile is the same face); the fight atlas (1 stale, re-packed; 262, 0 stale).
+ 3. Her walk sheet: RUN TWO's walk-sheets (6 made; her sheet kept, person_blues_4's put back: see FOUND below).
+ 4. Her map cells: bake_rows on town_5 (56 cells, 0 px outside), the meta's words from RUN TWO's own who(), CHARACTER 3's map atlas (1).
+ 5. ANIMATION's idles: person_idles and carry_one called alone (person_one would also render a work she never had, job_of() deals one
+    to everyone; her walk sheet has none), 434 s; people_pack (her bare idles, her cells on map_town_5, her fight carry idles).
+ 6. ANIMATION's holds (365 s) and melee (335 s), each packed for her alone.
+ 7. ANIMATION's towns, her four sets whole (they are exactly her twenty acts): town 754 s, after 441 s, camp, pitch; the towns pack.
+FIXED AT THE ROOT (rule 495(a)), IN ANIMATION'S IDLES PACK (tools/bohemia_animation_everybody_idles.py people_pack): her new idles
+read NO MATCH against her new still (0.939 against 0.98) and the pack kept her OLD GREEN idles on the map. The two renders agree to the
+pixel; the master rig put both grounds at 152.5 px (the still 152.50095, the idles 152.49525), each rounded its own (153 and 152), and
+the pack laid the idles a pixel low. It now lays the two grounds on each other from the master rig's own float (ground_screen), rounded
+once; a render without it keeps the pixels' way. Her match 0.995. The towns pack already searched a few pixels either way.
+TRAPS NEW THIS ROUND (for the next re-dress):
+ 7. ANIMATION's melee pack rebuilds slices/rig_melee/rig_melee.json's weapon rows from its source and DROPS the 25 rows ARMORY's tool
+    (tools/bohemia_armory.py) writes into that index after it (named weapons, champions' weapons, the drones). Her look's own entry did not
+    change: keep main's index (git checkout) and commit only her sheets. ARMORY or ANIMATION: the rows belong in the source.
+ 8. RUN TWO's index (engine/bohemia_people_mix.js) re-run from the tree today would also mark ten camp people fight:true (they are on
+    fight_rig.json since STAFF's camp pack), and the hall may hire a fight:true man. Not this lane's call: only the four re-dressed
+    people's words were written (town_23, town_28, town_43 had been left in their old coats' words since 11/28 to 12/1; woman_1), from who().
+FOUND, NOT MINE: person_blues_4's walk sheet is a pixel shorter than his stowed frames (RUN TWO's walk-sheets remakes it 124 tall).
+THE OUTFIT BOOK (records/target/character/BOHEMIA_THE_OUTFITS.json, this lane's) was written before the women and before 27 men were
+re-rolled: written again from its own tool (156 people). Nothing reads it but the tool; it is true again.

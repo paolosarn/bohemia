@@ -1,12 +1,12 @@
 {
  "look": "PERSON_WOMAN_1",
- "shape": "person_woman_1: a person of the Body, his own skin skin_mid 2, VESTMENT GOLD SHIRT under GRASS WRAP COAT",
+ "shape": "person_woman_1: a person of the Body, his own skin skin_mid 2, BONE BUTTON-UP under ASH WRAP COAT",
  "worn": {
   "hair": "TEMPLE TAPER",
-  "base": "VESTMENT GOLD SHIRT",
+  "base": "BONE BUTTON-UP",
   "legs": "WIDE PLEAT TROUSER",
   "feet": "SANDWALKERS",
-  "outer": "GRASS WRAP COAT",
+  "outer": "ASH WRAP COAT",
   "back": "RUCK PACK",
   "neck": "PATINA SCARF",
   "outfit": [
@@ -86,39 +86,39 @@
    0.0203
   ],
   "person_woman_1_belt": [
-   0.0545,
-   0.1878,
-   0.013
+   0.0232,
+   0.0232,
+   0.0262
   ],
   "person_woman_1_buttons": [
-   0.3813,
-   0.2623,
-   0.0723
+   0.2122,
+   0.1746,
+   0.1046
   ],
   "person_woman_1_coat": [
-   0.2016,
-   0.4508,
-   0.0999
+   0.0612,
+   0.0612,
+   0.0704
   ],
   "person_woman_1_coat_skirt": [
-   0.2016,
-   0.4508,
-   0.0999
+   0.0612,
+   0.0612,
+   0.0704
   ],
   "person_woman_1_collar": [
-   0.8469,
-   0.6795,
-   0.2918
+   0.3763,
+   0.3231,
+   0.2086
   ],
   "person_woman_1_collar_points": [
-   0.8469,
-   0.6795,
-   0.2918
+   0.3763,
+   0.3231,
+   0.2086
   ],
   "person_woman_1_cuffs": [
-   0.8469,
-   0.6795,
-   0.2918
+   0.3763,
+   0.3231,
+   0.2086
   ],
   "person_woman_1_eyes": [
    0.0212,
@@ -131,9 +131,9 @@
    0.008
   ],
   "person_woman_1_knot": [
-   0.0545,
-   0.1878,
-   0.013
+   0.0232,
+   0.0232,
+   0.0262
   ],
   "person_woman_1_patina_scarf": [
    0.063,
@@ -151,9 +151,9 @@
    0.1095
   ],
   "person_woman_1_placket": [
-   0.8469,
-   0.6795,
-   0.2918
+   0.3763,
+   0.3231,
+   0.2086
   ],
   "person_woman_1_ruck_pack_buckle": [
    0.2664,
@@ -186,9 +186,9 @@
    0.0273
   ],
   "person_woman_1_shirt": [
-   0.8469,
-   0.6795,
-   0.2918
+   0.3763,
+   0.3231,
+   0.2086
   ],
   "person_woman_1_shoe": [
    0.2918,
@@ -236,9 +236,9 @@
    0.0423
   ],
   "person_woman_1_tail": [
-   0.8469,
-   0.6795,
-   0.2918
+   0.3763,
+   0.3231,
+   0.2086
   ],
   "person_woman_1_trouser": [
    0.0595,
@@ -251,9 +251,9 @@
    0.0802
   ],
   "person_woman_1_wrap_edge": [
-   0.0545,
-   0.1878,
-   0.013
+   0.0232,
+   0.0232,
+   0.0262
   ]
  }
 }
