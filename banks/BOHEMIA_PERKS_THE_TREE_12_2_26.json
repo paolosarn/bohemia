@@ -1,0 +1,873 @@
+{
+ "draft": true,
+ "what": "PERKS, 12/2, VAMILY rule 509: our 51 perks marked against Cyberpunk 2.0's test (does it change what he DOES, or is it only a number); RESEARCH ONLY, never read by the game",
+ "record": "records/BOHEMIA_PERKS_EVERY_PERK_CHANGES_HOW_YOU_PLAY_12_2_26.md",
+ "measured_on": "main a1b6721dd: records/target/bb/perks.json (51 rows), records/target/bb/perk_translation.json (our names), slices/BOHEMIA_FIGHT.html fight-rules (which ids the fight reads), engine/bohemia_roster.js perkChoices (every row is offered)",
+ "count": {
+  "a new move": 8,
+  "changes how he plays": 17,
+  "only a number": 26
+ },
+ "changes_what_he_does": 25,
+ "offered_and_do_nothing": [
+  "student",
+  "gifted",
+  "resilient",
+  "nimble"
+ ],
+ "rows": [
+  {
+   "id": "adrenaline",
+   "bb_name": "Adrenaline",
+   "ours": "FIRST OUT THE DOOR",
+   "row": 1,
+   "mark": "a new move",
+   "why": "a button: he goes first next round",
+   "the_fight_reads_it": true,
+   "translation_says": "live"
+  },
+  {
+   "id": "bags_and_belts",
+   "bb_name": "Bags and Belts",
+   "ours": "CARGO POCKETS",
+   "row": 1,
+   "mark": "changes how he plays",
+   "why": "he carries a second weapon and the bottles; the kit changes",
+   "the_fight_reads_it": true,
+   "translation_says": "outside the fight (camp, levels, inventory)"
+  },
+  {
+   "id": "colossus",
+   "bb_name": "Colossus",
+   "ours": "BUILT LIKE A DOOR",
+   "row": 1,
+   "mark": "only a number",
+   "why": "+25% hitpoints",
+   "the_fight_reads_it": true,
+   "translation_says": "live",
+   "fix": {
+    "how": "ADD",
+    "what": "he can carry a downed friend off the board (half speed)",
+    "draft": true
+   }
+  },
+  {
+   "id": "crippling_strikes",
+   "bb_name": "Crippling Strikes",
+   "ours": "LEAVES A MARK",
+   "row": 1,
+   "mark": "only a number",
+   "why": "injures with a third less damage",
+   "the_fight_reads_it": true,
+   "translation_says": "live",
+   "fix": {
+    "how": "ADD",
+    "what": "he picks the limb: a leg hit costs the man a tile of walk, an arm hit 10% to hit",
+    "draft": true
+   }
+  },
+  {
+   "id": "fast_adaptation",
+   "bb_name": "Fast Adaptation",
+   "ours": "READS YOU",
+   "row": 1,
+   "mark": "only a number",
+   "why": "+10% to hit after each miss; nothing he chooses changes",
+   "the_fight_reads_it": true,
+   "translation_says": "live",
+   "fix": {
+    "how": "ADD",
+    "what": "after a miss, the same attack on the same man costs 1 AP less",
+    "draft": true
+   }
+  },
+  {
+   "id": "nine_lives",
+   "bb_name": "Nine Lives",
+   "ours": "ALLEY CAT",
+   "row": 1,
+   "mark": "changes how he plays",
+   "why": "he can take the risky step: the first killing hit leaves him standing",
+   "the_fight_reads_it": true,
+   "translation_says": "live"
+  },
+  {
+   "id": "pathfinder",
+   "bb_name": "Pathfinder",
+   "ours": "KNOWS THE BLOCK",
+   "row": 1,
+   "mark": "changes how he plays",
+   "why": "he takes the rubble and the yards the others go around",
+   "the_fight_reads_it": true,
+   "translation_says": "live"
+  },
+  {
+   "id": "recover",
+   "bb_name": "Recover",
+   "ours": "CATCH YOUR BREATH",
+   "row": 1,
+   "mark": "a new move",
+   "why": "a button: a turn spent breathing for half his fatigue back",
+   "the_fight_reads_it": true,
+   "translation_says": "live"
+  },
+  {
+   "id": "student",
+   "bb_name": "Student",
+   "ours": "STREET SCHOOL",
+   "row": 1,
+   "mark": "only a number",
+   "why": "+20% XP; a free point at level 11",
+   "the_fight_reads_it": false,
+   "translation_says": "outside the fight (camp, levels, inventory)",
+   "fix": {
+    "how": "KEEP",
+    "what": "growing, not fighting; but it must do what it says (today it does nothing)",
+    "draft": true
+   }
+  },
+  {
+   "id": "bullseye",
+   "bb_name": "Bullseye",
+   "ours": "THREADS THE NEEDLE",
+   "row": 2,
+   "mark": "only a number",
+   "why": "a blocked shot costs 50% not 75%",
+   "the_fight_reads_it": true,
+   "translation_says": "live",
+   "fix": {
+    "how": "FOLD",
+    "what": "PISTOL WORK and RIFLE WORK",
+    "draft": true
+   }
+  },
+  {
+   "id": "dodge",
+   "bb_name": "Dodge",
+   "ours": "SLIPPERY",
+   "row": 2,
+   "mark": "only a number",
+   "why": "15% of initiative added to defense",
+   "the_fight_reads_it": true,
+   "translation_says": "live",
+   "fix": {
+    "how": "FOLD",
+    "what": "SIDESTEP (footwork)",
+    "draft": true
+   }
+  },
+  {
+   "id": "executioner",
+   "bb_name": "Executioner",
+   "ours": "FINISHER",
+   "row": 2,
+   "mark": "only a number",
+   "why": "+20% damage to the injured",
+   "the_fight_reads_it": true,
+   "translation_says": "live",
+   "fix": {
+    "how": "FOLD",
+    "what": "LEAVES A MARK (crippling strikes)",
+    "draft": true
+   }
+  },
+  {
+   "id": "fortified_mind",
+   "bb_name": "Fortified Mind",
+   "ours": "NOTHING SCARES HIM",
+   "row": 2,
+   "mark": "only a number",
+   "why": "+25% resolve",
+   "the_fight_reads_it": true,
+   "translation_says": "live",
+   "fix": {
+    "how": "FOLD",
+    "what": "ON ME (rally)",
+    "draft": true
+   }
+  },
+  {
+   "id": "gifted",
+   "bb_name": "Gifted",
+   "ours": "NATURAL",
+   "row": 2,
+   "mark": "only a number",
+   "why": "one level-up at the top of every roll",
+   "the_fight_reads_it": false,
+   "translation_says": "outside the fight (camp, levels, inventory)",
+   "fix": {
+    "how": "KEEP",
+    "what": "growing, not fighting; but it must do what it says (today it does nothing)",
+    "draft": true
+   }
+  },
+  {
+   "id": "quick_hands",
+   "bb_name": "Quick Hands",
+   "ours": "QUICK HANDS",
+   "row": 2,
+   "mark": "changes how he plays",
+   "why": "pistol then pipe in one turn: the swap is free once",
+   "the_fight_reads_it": true,
+   "translation_says": "outside the fight (camp, levels, inventory)"
+  },
+  {
+   "id": "resilient",
+   "bb_name": "Resilient",
+   "ours": "SHAKES IT OFF",
+   "row": 2,
+   "mark": "only a number",
+   "why": "bad effects last one turn",
+   "the_fight_reads_it": false,
+   "translation_says": "live when the fight has dazed and stunned",
+   "fix": {
+    "how": "ADD",
+    "what": "once a fight, his first AP shakes off one bad effect right now",
+    "draft": true
+   }
+  },
+  {
+   "id": "steel_brow",
+   "bb_name": "Steel Brow",
+   "ours": "HARD HEAD",
+   "row": 2,
+   "mark": "only a number",
+   "why": "no extra damage to the head",
+   "the_fight_reads_it": true,
+   "translation_says": "live",
+   "fix": {
+    "how": "FOLD",
+    "what": "BUILT LIKE A DOOR (colossus)",
+    "draft": true
+   }
+  },
+  {
+   "id": "anticipation",
+   "bb_name": "Anticipation",
+   "ours": "SEES IT COMING",
+   "row": 3,
+   "mark": "only a number",
+   "why": "more ranged defense the farther the shooter",
+   "the_fight_reads_it": true,
+   "translation_says": "live",
+   "fix": {
+    "how": "ADD",
+    "what": "hit the deck: once a round, when a shooter aims from 3 or more tiles, he drops flat (the shot is harder, he loses 2 AP next turn)",
+    "draft": true
+   }
+  },
+  {
+   "id": "backstabber",
+   "bb_name": "Backstabber",
+   "ours": "PILE ON",
+   "row": 3,
+   "mark": "changes how he plays",
+   "why": "the company gangs up: every friend on his man counts double",
+   "the_fight_reads_it": true,
+   "translation_says": "live"
+  },
+  {
+   "id": "brawny",
+   "bb_name": "Brawny",
+   "ours": "CARRIES THE WEIGHT",
+   "row": 3,
+   "mark": "only a number",
+   "why": "armour costs 30% less fatigue and initiative",
+   "the_fight_reads_it": true,
+   "translation_says": "live",
+   "fix": {
+    "how": "FOLD",
+    "what": "PLATED (battle forged)",
+    "draft": true
+   }
+  },
+  {
+   "id": "decoy",
+   "bb_name": "Decoy",
+   "ours": "DECOY",
+   "row": 3,
+   "mark": "a new move",
+   "why": "a button: the cardboard cutout draws the fire (ours, Paolo 11/3)",
+   "the_fight_reads_it": true,
+   "translation_says": "live (ours)"
+  },
+  {
+   "id": "rally_the_troops",
+   "bb_name": "Rally the Troops",
+   "ours": "ON ME",
+   "row": 3,
+   "mark": "a new move",
+   "why": "a button: a shout that pulls the runners back",
+   "the_fight_reads_it": true,
+   "translation_says": "live"
+  },
+  {
+   "id": "relentless",
+   "bb_name": "Relentless",
+   "ours": "NO QUIT",
+   "row": 3,
+   "mark": "only a number",
+   "why": "tiredness costs half the initiative",
+   "the_fight_reads_it": true,
+   "translation_says": "live",
+   "fix": {
+    "how": "FOLD",
+    "what": "FIRST OUT THE DOOR (adrenaline)",
+    "draft": true
+   }
+  },
+  {
+   "id": "rotation",
+   "bb_name": "Rotation",
+   "ours": "SWAP OUT",
+   "row": 3,
+   "mark": "a new move",
+   "why": "a button: trade places with a friend in trouble",
+   "the_fight_reads_it": true,
+   "translation_says": "live"
+  },
+  {
+   "id": "shield_expert",
+   "bb_name": "Shield Expert",
+   "ours": "DOOR MAN",
+   "row": 3,
+   "mark": "only a number",
+   "why": "+25% shield defense",
+   "the_fight_reads_it": true,
+   "translation_says": "live",
+   "fix": {
+    "how": "ADD",
+    "what": "he holds the car door for the man behind him: that friend gets his shield against shots",
+    "draft": true
+   }
+  },
+  {
+   "id": "taunt",
+   "bb_name": "Taunt",
+   "ours": "COME AT ME",
+   "row": 3,
+   "mark": "a new move",
+   "why": "a button: the man in front has to pick him",
+   "the_fight_reads_it": true,
+   "translation_says": "live"
+  },
+  {
+   "id": "axe_mastery",
+   "bb_name": "Axe Mastery",
+   "ours": "AXE WORK",
+   "row": 4,
+   "mark": "only a number",
+   "why": "25% less fatigue, shields split 50% faster",
+   "the_fight_reads_it": true,
+   "translation_says": "live",
+   "fix": {
+    "how": "ADD",
+    "what": "a swing with all his AP splits a shield outright",
+    "draft": true
+   }
+  },
+  {
+   "id": "bow_mastery",
+   "bb_name": "Bow Mastery",
+   "ours": "BOW WORK",
+   "row": 4,
+   "mark": "only a number",
+   "why": "25% less fatigue, one tile farther",
+   "the_fight_reads_it": true,
+   "translation_says": "live",
+   "fix": {
+    "how": "ADD",
+    "what": "quiet: a bow kill does not wake the next man",
+    "draft": true
+   }
+  },
+  {
+   "id": "cleaver_mastery",
+   "bb_name": "Cleaver Mastery",
+   "ours": "CLEAVER WORK",
+   "row": 4,
+   "mark": "only a number",
+   "why": "25% less fatigue, bleed 10 not 5",
+   "the_fight_reads_it": true,
+   "translation_says": "live",
+   "fix": {
+    "how": "ADD",
+    "what": "a cut man who walks bleeds double, so they hold still",
+    "draft": true
+   }
+  },
+  {
+   "id": "crossbow_mastery",
+   "bb_name": "Crossbow and Firearms Mastery",
+   "ours": "RIFLE WORK",
+   "row": 4,
+   "mark": "only a number",
+   "why": "+20% through armour, the shotgun reloads at 6",
+   "the_fight_reads_it": true,
+   "translation_says": "live",
+   "fix": {
+    "how": "ADD",
+    "what": "braced: a shot from cover he did not leave this turn reaches one tile farther",
+    "draft": true
+   }
+  },
+  {
+   "id": "dagger_mastery",
+   "bb_name": "Dagger Mastery",
+   "ours": "PISTOL WORK",
+   "row": 4,
+   "mark": "changes how he plays",
+   "why": "the pistol fires at 3 AP: a third shot a turn",
+   "the_fight_reads_it": true,
+   "translation_says": "live"
+  },
+  {
+   "id": "flail_mastery",
+   "bb_name": "Flail Mastery",
+   "ours": "CHAIN WORK",
+   "row": 4,
+   "mark": "changes how he plays",
+   "why": "the chain goes round the shield: he picks the shield man",
+   "the_fight_reads_it": true,
+   "translation_says": "live"
+  },
+  {
+   "id": "hammer_mastery",
+   "bb_name": "Hammer Mastery",
+   "ours": "SLEDGE WORK",
+   "row": 4,
+   "mark": "only a number",
+   "why": "25% less fatigue, +33% to armour",
+   "the_fight_reads_it": true,
+   "translation_says": "live",
+   "fix": {
+    "how": "ADD",
+    "what": "a sledge hit on a door or a fence breaks it and opens the way",
+    "draft": true
+   }
+  },
+  {
+   "id": "mace_mastery",
+   "bb_name": "Mace Mastery",
+   "ours": "PIPE WORK",
+   "row": 4,
+   "mark": "changes how he plays",
+   "why": "a knockout always stuns: a plan, not a roll",
+   "the_fight_reads_it": true,
+   "translation_says": "live"
+  },
+  {
+   "id": "polearm_mastery",
+   "bb_name": "Polearm Mastery",
+   "ours": "POLE WORK",
+   "row": 4,
+   "mark": "changes how he plays",
+   "why": "the pole hits up close and costs 5: he can stand in front",
+   "the_fight_reads_it": true,
+   "translation_says": "live"
+  },
+  {
+   "id": "spear_mastery",
+   "bb_name": "Spear Mastery",
+   "ours": "SPEAR WORK",
+   "row": 4,
+   "mark": "changes how he plays",
+   "why": "the spear wall stays a wall after one gets through",
+   "the_fight_reads_it": true,
+   "translation_says": "live"
+  },
+  {
+   "id": "sword_mastery",
+   "bb_name": "Sword Mastery",
+   "ours": "MACHETE WORK",
+   "row": 4,
+   "mark": "only a number",
+   "why": "25% less fatigue, wide swings +10%",
+   "the_fight_reads_it": true,
+   "translation_says": "live",
+   "fix": {
+    "how": "ADD",
+    "what": "when a swing at him misses, he cuts back for free",
+    "draft": true
+   }
+  },
+  {
+   "id": "throwing_mastery",
+   "bb_name": "Throwing Mastery",
+   "ours": "BOTTLE WORK",
+   "row": 4,
+   "mark": "only a number",
+   "why": "+30% at two tiles, +20% at three",
+   "the_fight_reads_it": true,
+   "translation_says": "live",
+   "fix": {
+    "how": "ADD",
+    "what": "a bottle can go on a tile, not just a man: the ground burns a turn",
+    "draft": true
+   }
+  },
+  {
+   "id": "footwork",
+   "bb_name": "Footwork",
+   "ours": "SIDESTEP",
+   "row": 5,
+   "mark": "a new move",
+   "why": "a button: walk out of reach with no free hit",
+   "the_fight_reads_it": true,
+   "translation_says": "live"
+  },
+  {
+   "id": "lone_wolf",
+   "bb_name": "Lone Wolf",
+   "ours": "LONE WOLF",
+   "row": 5,
+   "mark": "changes how he plays",
+   "why": "he stands apart on purpose: nobody within three houses",
+   "the_fight_reads_it": true,
+   "translation_says": "live"
+  },
+  {
+   "id": "overwhelm",
+   "bb_name": "Overwhelm",
+   "ours": "GETS THERE FIRST",
+   "row": 5,
+   "mark": "changes how he plays",
+   "why": "he hits the men who have not moved yet, first",
+   "the_fight_reads_it": true,
+   "translation_says": "live"
+  },
+  {
+   "id": "reach_advantage",
+   "bb_name": "Reach Advantage",
+   "ours": "KEEPS YOU OUT",
+   "row": 5,
+   "mark": "only a number",
+   "why": "+5 melee defense a hit, up to +25",
+   "the_fight_reads_it": true,
+   "translation_says": "live",
+   "fix": {
+    "how": "ADD",
+    "what": "a two-hander hit shoves the man back a tile when there is room",
+    "draft": true
+   }
+  },
+  {
+   "id": "underdog",
+   "bb_name": "Underdog",
+   "ours": "BACK TO THE WALL",
+   "row": 5,
+   "mark": "changes how he plays",
+   "why": "he can be the one in the middle",
+   "the_fight_reads_it": true,
+   "translation_says": "live"
+  },
+  {
+   "id": "battle_forged",
+   "bb_name": "Battle Forged",
+   "ours": "PLATED",
+   "row": 6,
+   "mark": "changes how he plays",
+   "why": "it decides what he wears: the heaviest plate",
+   "the_fight_reads_it": true,
+   "translation_says": "live"
+  },
+  {
+   "id": "berserk",
+   "bb_name": "Berserk",
+   "ours": "SEES RED",
+   "row": 6,
+   "mark": "changes how he plays",
+   "why": "kill first, then act again: the turn is planned around the kill",
+   "the_fight_reads_it": true,
+   "translation_says": "live"
+  },
+  {
+   "id": "head_hunter",
+   "bb_name": "Head Hunter",
+   "ours": "HEADHUNTER",
+   "row": 6,
+   "mark": "only a number",
+   "why": "after a head hit the next one is on the head too",
+   "the_fight_reads_it": true,
+   "translation_says": "live",
+   "fix": {
+    "how": "ADD",
+    "what": "the dial's head zone opens wider for him: he calls the head",
+    "draft": true
+   }
+  },
+  {
+   "id": "nimble",
+   "bb_name": "Nimble",
+   "ours": "LIGHT ON HIS FEET",
+   "row": 6,
+   "mark": "changes how he plays",
+   "why": "it decides what he wears: light kit or nothing",
+   "the_fight_reads_it": false,
+   "translation_says": "waiting on the formula: the wiki says \"lowered exponentially\" and gives no curve"
+  },
+  {
+   "id": "duelist",
+   "bb_name": "Duelist",
+   "ours": "ONE ON ONE",
+   "row": 7,
+   "mark": "changes how he plays",
+   "why": "he drops the shield: a free other hand is the perk",
+   "the_fight_reads_it": true,
+   "translation_says": "live"
+  },
+  {
+   "id": "fearsome",
+   "bb_name": "Fearsome",
+   "ours": "THE NAME THEY WHISPER",
+   "row": 7,
+   "mark": "only a number",
+   "why": "any blood he draws makes them check their nerve",
+   "the_fight_reads_it": true,
+   "translation_says": "live",
+   "fix": {
+    "how": "ADD",
+    "what": "a shout (1 AP): every enemy within two tiles checks his nerve against this man",
+    "draft": true
+   }
+  },
+  {
+   "id": "indomitable",
+   "bb_name": "Indomitable",
+   "ours": "IMMOVABLE",
+   "row": 7,
+   "mark": "a new move",
+   "why": "a button: plant his feet, half damage until his turn",
+   "the_fight_reads_it": true,
+   "translation_says": "live"
+  },
+  {
+   "id": "killing_frenzy",
+   "bb_name": "Killing Frenzy",
+   "ours": "BLOOD UP",
+   "row": 7,
+   "mark": "only a number",
+   "why": "a kill: +25% damage for two turns",
+   "the_fight_reads_it": true,
+   "translation_says": "live",
+   "fix": {
+    "how": "FOLD",
+    "what": "SEES RED (berserk)",
+    "draft": true
+   }
+  }
+ ],
+ "option_c_his_peoples_branch": {
+  "draft": true,
+  "what": "OPTION C's attempt, never in the game: a short branch only his people teach, earned by working for them (jobs done for that people), not by level; Cyberpunk 2.0's Relic tree is earned by story terminals, not levels. Each is a NEW MOVE or a rule grounded in what that people really is (engine/BOHEMIA_faction_graph.json notes). Words are attempts; WORDS owns the voice; numbers are TUNING's.",
+  "earned": "one point for every 3 jobs done for that people (attempt); a man from that people starts with the first one",
+  "peoples": [
+   {
+    "people": "Remnants",
+    "who": "military and police survivors, the floor of civilization",
+    "perks": [
+     [
+      "CALL THE TARGET",
+      "a new move (1 AP): every friend's next attack on that man +10%"
+     ],
+     [
+      "FIRE TEAM",
+      "two Remnants next to each other: the second shot at the same man ignores half its cover"
+     ]
+    ]
+   },
+   {
+    "people": "Mob",
+    "who": "controls the Strip; ownership, protection, tribute, an honour code",
+    "perks": [
+     [
+      "MAKE HIM AN OFFER",
+      "a new move: one enemy with low nerve takes batteries and walks off the board"
+     ],
+     [
+      "PROTECTION",
+      "the friend he stands beside cannot be the first man hit this round"
+     ]
+    ]
+   },
+   {
+    "people": "Cartel",
+    "who": "organized predation, the one people the game calls evil",
+    "perks": [
+     [
+      "MAKE AN EXAMPLE",
+      "a kill up close makes every enemy who saw it check his nerve"
+     ],
+     [
+      "THE TAX",
+      "after a won fight, the company takes a share of the losers' batteries"
+     ]
+    ]
+   },
+   {
+    "people": "Church",
+    "who": "the best crisis organization",
+    "perks": [
+     [
+      "LAY HANDS",
+      "a new move (3 AP): stop a friend's bleeding next to him"
+     ],
+     [
+      "THE HYMN",
+      "a new move: runners within 2 tiles stop and stand"
+     ],
+     [
+      "THE PLATE",
+      "after a job, the Church feeds the company for a day"
+     ]
+    ]
+   },
+   {
+    "people": "Network",
+    "who": "the manufactured protection; the feed",
+    "perks": [
+     [
+      "READ THE FEED",
+      "once a fight: see where every enemy moves next turn"
+     ],
+     [
+      "GHOST",
+      "he does not show on the enemy's side of the board until he attacks"
+     ]
+    ]
+   },
+   {
+    "people": "Homeless",
+    "who": "the tunnels under the King Hobo; talk face to face",
+    "perks": [
+     [
+      "THE DRAINS",
+      "a new move: down a storm drain on one tile, up another on the board"
+     ],
+     [
+      "NOBODY LOOKS",
+      "enemies pick him last while a friend is in reach of them"
+     ]
+    ]
+   },
+   {
+    "people": "Trades",
+    "who": "the skilled-worker guild: vehicles, solar, building",
+    "perks": [
+     [
+      "FIELD FIX",
+      "a new move (4 AP): mend a friend's armour mid-fight"
+     ],
+     [
+      "SHORE IT UP",
+      "a new move: a broken wall or door on the board stands again as cover"
+     ]
+    ]
+   },
+   {
+    "people": "Caravans",
+    "who": "neutral outside trade; neutrality is survival",
+    "perks": [
+     [
+      "HAND IT OVER",
+      "a new move (1 AP): pass ammo, a bottle or a weapon to a friend in reach"
+     ],
+     [
+      "THE ROAD KNOWS ME",
+      "on the map, events on the road turn friendly more often"
+     ]
+    ]
+   },
+   {
+    "people": "Volunteers",
+    "who": "healthcare, education, food; nobody wants to be seen attacking them",
+    "perks": [
+     [
+      "TRIAGE",
+      "once a fight: a downed friend he reaches gets back up with a few hitpoints"
+     ],
+     [
+      "RED CROSS",
+      "while he carries no weapon, enemies do not pick him"
+     ]
+    ]
+   },
+   {
+    "people": "Blues",
+    "who": "environmentalist, large, decides together",
+    "perks": [
+     [
+      "STAND TOGETHER",
+      "next to two friends he cannot be surrounded"
+     ],
+     [
+      "THE ASSEMBLY",
+      "a new move: the whole company waits and goes again together, in his order"
+     ]
+    ]
+   },
+   {
+    "people": "Reds",
+    "who": "the economic engine; compound interest",
+    "perks": [
+     [
+      "COLLECT",
+      "a new move (1 AP): take a downed man's batteries next to him, mid-fight"
+     ],
+     [
+      "INTEREST",
+      "every fight he lives through, his wage buys a little more"
+     ]
+    ]
+   },
+   {
+    "people": "Anarchists",
+    "who": "anti-establishment, culturally huge, overwhelming when provoked",
+    "perks": [
+     [
+      "RIOT",
+      "a new move (all his AP): every friend within 2 tiles takes a free step at the nearest enemy"
+     ],
+     [
+      "NO MASTERS",
+      "he cannot be taunted, and a shout cannot make him run"
+     ]
+    ]
+   },
+   {
+    "people": "Colorful",
+    "who": "community, the smallest, members across friendly peoples",
+    "perks": [
+     [
+      "CHOSEN FAMILY",
+      "a new move: take the next hit meant for a friend next to him"
+     ],
+     [
+      "FRIENDS EVERYWHERE",
+      "in any friendly people's town, one man there will talk to him first"
+     ]
+    ]
+   }
+  ]
+ },
+ "the_look": {
+  "draft": true,
+  "x_one_file": "a dead county skills form the company kept using; a perk is a rubber stamp; the same for every man",
+  "y_his_colour": "the same form, his people's measured colour as the ink, the band and its words (BOHEMIA_FACTION_COLOURS)",
+  "z_their_own_record": {
+   "Remnants": "a qualification board: a badge with a bar per weapon, ribbons, stencil (the US Army's marksman badge carries one bar per weapon qualified)",
+   "Church": "a hymn board: black felt, white letters, a number per perk",
+   "Homeless": "chalk marks on the tunnel wall, our own strokes (the Depression-era travellers' signs were chalk, about fifty, taught by mouth; the charts online are partly folklore)",
+   "Network": "an app, too clean, too calm, one line drawn twice",
+   "Mob": "a casino marker book: each perk a chip on the felt",
+   "Cartel": "a debt ledger, black on black, a name crossed out per perk",
+   "Reds": "a passbook: a perk a stamped deposit line",
+   "Blues": "the co-op's minutes: a perk is a motion carried, hands up counted",
+   "Anarchists": "a photocopied flyer wall: a perk is a sticker slapped on",
+   "Trades": "a union card with punched holes, the journeyman's ladder",
+   "Caravans": "a road atlas: a perk is a stamp from a town on the route",
+   "Volunteers": "a clipboard checklist with a first-aid card clipped on",
+   "Colorful": "a jacket of sewn patches: a perk is a patch"
+  }
+ }
+}
