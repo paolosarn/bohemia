@@ -1,5 +1,33 @@
 # CHARACTER (05) -- the lane's own handoff block (newest first)
 
+CHARACTER SEVEN (character-seven-01gkdyuq, the routine's VAMILY 12/1, the successor of CHARACTER 6): 12/2 (bh) LATEST -- *** SHIPPED BUILD 12/2h THE ASH COAT, 8664a0f35 (woman_1; the grass coats 3 of 3, DONE). ***
+TAB: RUN (the camp once Yolanda Reyes the Recruiter is hired: she flirts by the fire; any town where the crew drinks, talks, cooks and sleeps; the map's
+people; her fights once she follows you); VOTE character7-the-grass-coat-comes-off-woman-1-12-2.
+WHAT: woman_1 out of the GRASS WRAP COAT and the Church's VESTMENT GOLD SHIRT into an ASH WRAP COAT over a BONE BUTTON-UP (the same cuts, plain), every
+place she is drawn: stills, fight sheet and atlas, walk sheet, map cells (town_5) and atlas, idles, carry idles, holds, melee, all twenty town acts.
+Her face main's. The rainbow debt 17 -> 15. Record: records/BOHEMIA_CHARACTER_SIX_THE_GRASS_COAT_COMES_OFF_11_30_26.md, section 12/1 (CHARACTER 7).
+AT THE ROOT (rule 495(a)): ANIMATION's idles pack laid a re-made man's idles by two ROUNDED ground pixels; hers fell either side of a half pixel
+(152.50095 and 152.49525) and her new idles read NO MATCH, so her OLD GREEN idles stayed on the map. It now lays the master rig's own float grounds
+(ground_screen) on each other, rounded once (tools/bohemia_animation_everybody_idles.py people_pack). Her match 0.995.
+ALSO: the people mix (engine/bohemia_people_mix.js) and town_4's map meta named town_23, town_28 and town_43 in their old grass coats since their
+re-dresses (nobody re-ran the words): written from RUN TWO's who() for the four. The outfit book written again from its tool (it predated the women).
+TRAPS FOR THE NEXT RE-DRESS (record, 7 and 8): ANIMATION's melee pack drops the 25 weapon rows ARMORY writes into rig_melee.json (keep main's index);
+RUN TWO's index re-run today would mark ten camp people fight:true (hireable) -- FOR RUN TWO / STAFF, not changed here. FOUND: person_blues_4's walk
+sheet is a pixel shorter than his stowed frames (RUN TWO's).
+PROOF: NO RAINBOW 4/0, THE ROLL CALL 8/0, ONE SKIN ONE PERSON 15/0, THE SHEETS ARE PACKED 4/0, THE MAP'S PEOPLE ARE PACKED 9/0, THE PACKERS MERGE
+4/0, HER BODY 9/0, A FEW WOMEN AT THE POST 4/0, WHAT A MAN HOLDS 19/0, THE THING IN HIS HAND 29/0, THE TOWNS ACTIVITIES 22/0, DEMO BUILD 25/0,
+VOTE TAB 66/0, CHARACTER IN THE VOTE TAB 9/0, PAGES PUBLISH 30/0 (899.35 MB on a clean checkout; a box with render caches reads 900.6 and red:
+measure in a git worktree), IN AND OUT THE IPHONE'S WAY 8/0 (724 of 768 MB, canvases 253 of 256); EVERYBODY IDLES 37/4 and NO TWO PEOPLE
+ALIKE 21/2 are main's, none names her.
+NEXT: (1) the rest of the NO RAINBOW debt (15 lines): the teal, cobalt and red tops on town men (town_10 RED SHIRT, town_21 TEAL STRIPED TEE, town_24
+TEAL WORK SHIRT, town_26 COBALT SHIRT, town_33 SIGNAL RED SHIRT, town_35 COBALT COCOON COAT + MOB PINSTRIPE, town_39 GREEN FLANNEL, town_7 VESTMENT
+GOLD SHIRT, woman_0 CUTOFF DENIM SHORTS, woman_2 TEAL STRIPED TEE), the same recipe; check first who is town crew (four sets, 25 to 45 min), who is a
+camp follower (STAFF's walk and pack), who stands only; (2) the implants where they read at fight size (CHARACTER 4's s5); (3) as (bd) below.
+SETUP: python3.11 -m venv /tmp/v && /tmp/v/bin/pip install bpy==4.2.0 numpy pillow (5 minutes here). A whole town-crew man is about 50 minutes of render.
+NEVER send_later or anything that waits on a tap (461(c)); gates in the foreground with a timeout.
+[bb Battle Brothers' brothers dress in what the road gives them; a colour is a banner, never a lawn.]
+[analog horror: a casino floor manager's shirt, bleached to bone; the ash coat holds the smoke of rooms that closed thirty years ago.]
+
 CHARACTER SIX (character-six-01gkdyut, the routine's VAMILY 12/1): 12/1 (bg) LATEST -- *** SHIPPED BUILD 12/1c THE BRICK COAT (town_28; the grass coats 2 of 3). HANDOFF READY: this chat is near the end of its working
 memory; a fresh CHARACTER opens on NEXT (1), woman_1. A leftover remote branch character6-wip-town-28 (an early copy of 12/1c, all of it on main) could not
 be deleted from here (the remote refuses branch deletes); nothing points at it. ***
