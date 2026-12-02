@@ -27,6 +27,11 @@
      M7 THE KEPT WAY IS WATCHED (COMBAT SIX 11/29): the kept way, once picked, is timed every frame it is used; a kept way that costs a man
         more than the straight way did (planted: the straight way's cost set near nothing) is dropped within its watch; M7p the old way
         (window.__MANC_UNWATCHED) keeps it
+     M8 THE RECORDER MAKES NO CANVAS A FRAME (PLUMBER 12, 12/2/26, VAMILY rule 507, BESTIARY 6's 33 men): over M1's 6 s of AUTO, the
+        canvases made while a man is taken down are the copies' pool (at most 8), with blows landing (at least 10 men's draws taken down
+        with a tinted copy). MEASURED before (twelve killers against a three-skull band on the demo): a new canvas a tinted draw a man a
+        frame, 305 alive at once between collections, 162 MB, the canvases 432 MB of the iPhone's 256. P8 planted: the old way
+        (window.__MANC_COPY_EACH) makes one a copy (caught)
      E1 nothing threw
    node gates/a_man_is_drawn_once_gate.js
    ============================================================================ */
@@ -37,6 +42,9 @@ const { open } = require(path.join(ROOT, 'tools/bohemia_drive_the_demo.js'));
 let pass = 0, fail = 0;
 const leg = (ok, name, msg) => { ok ? pass++ : fail++; console.log((ok ? 'PASS ' : 'FAIL ') + name + '  ' + msg); return ok; };
 const BASE = { seed: 5, speed: 1, kind: 'freeway', deploy: false, formation: null, teach: false };
+/* M8: every canvas the page makes while a man is taken down (the recorder's copies), counted from the page's start */
+const MCV = "(function(){window.__MANC_CV=0;var ce=Document.prototype.createElement;Document.prototype.createElement=function(n){try{if(String(n).toLowerCase()==='canvas'&&window.MANC&&window.MANC.on)window.__MANC_CV++;}catch(e){}return ce.apply(this,arguments);};})();";
+const REMADE = 'a canvas remade between frames';
 /* every createImageBitmap of a decoded <img> from a held, melee or carried sheet, counted from the page's start */
 const CIB = "(function(){var c=window.createImageBitmap;window.__CIB_IMG=0;if(!c)return;window.createImageBitmap=function(a){try{if(typeof HTMLImageElement!=='undefined'&&a instanceof HTMLImageElement&&/rig_hold\\/|rig_melee\\//.test(a.src||''))window.__CIB_IMG++;}catch(e){}return c.apply(window,arguments);};})();";
 const up = (p) => p.waitForFunction(() => typeof FIGHT_UI !== 'undefined' && FIGHT_UI.board && FIGHT.S.round && performance.now() > FIGHT_UI.openUntil, null, { timeout: 120000 });
@@ -63,18 +71,24 @@ const fineBoth = (m) => fine({ made: m.made }) && fine({ made: m.kept });
   const errs = [];
   /* ---- the day page: M1, M2, M3, M4, P1, P2 ---- */
   {
-    const d = await open({ file: 'BOHEMIA_FIGHT.html', bare: true, profile: 'phone_portrait', arm: CIB + 'window.__MAN_KEPT_ALWAYS=true;window.FIGHT_OPTS=' + JSON.stringify(BASE) });
+    const d = await open({ file: 'BOHEMIA_FIGHT.html', bare: true, profile: 'phone_portrait', arm: CIB + MCV + 'window.__MAN_KEPT_ALWAYS=true;window.FIGHT_OPTS=' + JSON.stringify(BASE) });
     const p = d.page; p.on('pageerror', e => errs.push(String(e.message).slice(0, 140)));
     try {
       await up(p);
       const cib0 = await p.evaluate(() => window.__CIB_IMG);
       await auto(p, 1);
       await p.waitForTimeout(2000);
-      await p.evaluate(() => { const s = window.__MANCACHE_STATS; window.__S0 = { kept: s.kept, made: s.made, plain: s.plain }; });
+      await p.evaluate((R) => { const s = window.__MANCACHE_STATS; window.__S0 = { kept: s.kept, made: s.made, plain: s.plain, cv: window.__MANC_CV, remade: (s.why || {})[R] | 0 }; }, REMADE);
       await p.waitForTimeout(6000);
-      const m1 = await p.evaluate(() => { const s = window.__MANCACHE_STATS, a = window.__S0; return { kept: s.kept - a.kept, made: s.made - a.made, plain: s.plain - a.plain, why: s.why }; });
+      const m1 = await p.evaluate((R) => { const s = window.__MANCACHE_STATS, a = window.__S0; return { kept: s.kept - a.kept, made: s.made - a.made, plain: s.plain - a.plain, why: s.why, cv: window.__MANC_CV - a.cv, remade: ((s.why || {})[R] | 0) - a.remade }; }, REMADE);
       const all1 = m1.kept + m1.made + m1.plain;
       leg(m1.kept > 50 && m1.made > 0 && m1.kept >= all1 / 2, 'M1 KEPT ON AUTO', 'over 6 s on AUTO: ' + m1.kept + ' of ' + all1 + ' man-draws laid as his kept picture (' + Math.round(100 * m1.kept / Math.max(1, all1)) + '%), ' + m1.made + ' made again, ' + m1.plain + ' straight (' + JSON.stringify(m1.why) + ')');
+      leg(m1.remade >= 10 && m1.cv <= 8, 'M8 THE RECORDER MAKES NO CANVAS A FRAME', 'over the same 6 s: ' + m1.cv + ' canvases made while a man was taken down (the pool), for ' + m1.remade + ' men\'s draws taken down with a tinted copy');
+      /* P8: the old way, a new canvas a copy */
+      await p.evaluate((R) => { window.__MANC_COPY_EACH = true; window.__S8 = { cv: window.__MANC_CV, remade: (window.__MANCACHE_STATS.why || {})[R] | 0 }; }, REMADE);
+      await p.waitForTimeout(6000);
+      const p8 = await p.evaluate((R) => { window.__MANC_COPY_EACH = false; return { cv: window.__MANC_CV - window.__S8.cv, remade: ((window.__MANCACHE_STATS.why || {})[R] | 0) - window.__S8.remade }; }, REMADE);
+      leg(p8.remade > 0 && p8.cv >= p8.remade && p8.cv > 8, 'P8 planted: the old way (a new canvas a copy) is caught by M8\'s test', p8.cv + ' canvases made while a man was taken down, for ' + p8.remade + ' tinted men\'s draws in 6 s');
       /* M4 over the AUTO above and a little more */
       await p.waitForTimeout(2000);
       const m4 = await p.evaluate(() => { let bm = 0, all = 0; Object.keys(HOLD.ims).forEach(k => { all++; if (typeof ImageBitmap !== 'undefined' && HOLD.ims[k].b instanceof ImageBitmap) bm++; }); return { img: window.__CIB_IMG, bm, all }; });

@@ -12,7 +12,9 @@
      WHAT IT LEAVES BEHIND (after two collections): the canvases alive (count, megapixels; the dive's own pictures among them), the
        documents, the JS heap, the box's renderer and GPU processes (printed: this box's Chromium is not an iPhone)
    and the page watched for a crash or a load of its own (a reload is what his phone does after it kills the tab).
-   USE: node tools/bohemia_his_path.js [--plan ffT] [--rounds 5] [--throttle 4] [--alpha] [--sideways] [--json out.json]
+   AND (PLUMBER 12, 12/2) a step's most per page (pk.pg: the live bitmaps by the page that made them) and, with --no-collect, a walk
+   as a phone walks it: nothing collected for the count, so what a page let go without freeing is still counted.
+   USE: node tools/bohemia_his_path.js [--plan ffT] [--rounds 5] [--throttle 4] [--alpha] [--sideways] [--no-collect] [--json out.json]
         --plan: one round's steps, f a fight, T a town (default ffT: a fight, back to the map, a second fight, in and out of a town)
    The gates that read it: TWENTY FIGHTS HOLD MEMORY FLAT, TWO FIGHTS AND TEN TOWNS (rule 507(c)).
    ============================================================================ */
@@ -49,7 +51,10 @@ async function walk(opts) {
   const slow = async (r) => { if (throttle > 1) await d.cdp.send('Emulation.setCPUThrottlingRate', { rate: r }).catch(() => {}); };
   const census = async () => {
     await slow(1);
-    await d.cdp.send('HeapProfiler.enable').catch(() => {}); for (let i = 0; i < 2; i++) { await d.cdp.send('HeapProfiler.collectGarbage').catch(() => {}); await sleep(300); }
+    /* what a phone carries: each page's live bitmaps BEFORE anything is collected (PLUMBER 12: a sheet let go but not freed is still
+       here until the phone's own collection, which comes when it likes); collect: false walks with nothing collected at all */
+    let raw = null; try { const s0 = await M(IC.SAMPLE); raw = s0 ? s0.bmPage || {} : null; } catch (e) {}
+    if (opts.collect !== false) { await d.cdp.send('HeapProfiler.enable').catch(() => {}); for (let i = 0; i < 2; i++) { await d.cdp.send('HeapProfiler.collectGarbage').catch(() => {}); await sleep(300); } }
     const c = await M((re) => { const R = window.__CVREG, RE = new RegExp(re); if (!R) return null; let mp = 0, dive = 0, n = 0;
       R.list = R.list.filter(x => !!x.r.deref());
       R.list.forEach(x => { const e = x.r.deref(); n++; mp += (e.width | 0) * (e.height | 0); if (RE.test(x.w)) dive++; });
@@ -57,7 +62,8 @@ async function walk(opts) {
       /* who made what is left (the page and the function that made each canvas), megapixels and count */
       const by = {}; R.list.forEach(x => { const e = x.r.deref(); if (!e) return; const k = (x.p || '') + ' | ' + (x.w || '?'); by[k] = by[k] || [0, 0]; by[k][0] += (e.width | 0) * (e.height | 0) / 1e6; by[k][1]++; });
       return { n, mp: +(mp / 1e6).toFixed(1), dive, letGo: lg, by: Object.keys(by).map(k => [k, +by[k][0].toFixed(2), by[k][1]]).sort((a, b) => b[1] - a[1]).slice(0, 40) }; }, DIVE_PICS.source);
-    try { const s = await M(IC.SAMPLE); if (s) c.after = { cv: Math.round(s.cv), all: Math.round(s.cv + s.im + s.bm) }; } catch (e) {}
+    try { const s = await M(IC.SAMPLE); if (s) { c.after = { cv: Math.round(s.cv), all: Math.round(s.cv + s.im + s.bm) }; c.bmPage = s.bmPage || {}; } } catch (e) {}
+    c.bmPageRaw = raw;
     try { c.heap = Math.round((await d.cdp.send('Runtime.getHeapUsage')).usedSize / 1048576); } catch (e) {}
     try { c.docs = (await d.cdp.send('Memory.getDOMCounters')).documents; } catch (e) {}
     c.proc = IC.procMem(); return c; };
@@ -66,7 +72,8 @@ async function walk(opts) {
   let PK = { cv: 0, all: 0 }, run = true, hold = false;
   const sampler = (async () => { while (run) { if (!hold) { try { const x = await M(IC.SAMPLE); if (x) { if (x.cv > PK.cv && x.cv >= 240) { try { PK.who = await M(IC.WHO); PK.who.cvMB = x.cv; } catch (e) {} }
           if (x.cv + x.im + x.bm > PK.all && x.cv + x.im + x.bm >= 740) { try { PK.whoAll = await M(IC.WHO); PK.whoAll.sum = x.cv + x.im + x.bm; } catch (e) {} }
-          PK.cv = Math.max(PK.cv, x.cv); PK.all = Math.max(PK.all, x.cv + x.im + x.bm); } } catch (e) {} } await sleep(400); } })();
+          PK.cv = Math.max(PK.cv, x.cv); PK.all = Math.max(PK.all, x.cv + x.im + x.bm);
+          PK.pg = PK.pg || {}; Object.keys(x.bmPage || {}).forEach(k => { if (!PK.pg[k] || x.bmPage[k][0] > PK.pg[k][0]) PK.pg[k] = x.bmPage[k]; }); } } catch (e) {} } await sleep(400); } })();
   const done = async (kind, k, extra) => { hold = true; const c = await census(); await slow(throttle); c.pk = PK; PK = { cv: 0, all: 0 }; hold = false; c.crashed = crashed; c.loads = loads; c.kind = kind; c.k = k; Object.assign(c, extra || {}); rows.push(c);
     if (opts.log !== false) console.log('  ' + label + ' ' + kind + ' ' + k + ' (' + T() + '): the iPhone\'s count at its most ' + Math.round(c.pk.all) + ' MB (' + Math.round(c.pk.cv) + ' of canvas); left behind ' + (c.after ? c.after.all + ' MB (' + c.after.cv + ' of canvas)' : '?') + ', canvases ' + c.n + ' (' + c.mp + ' Mpx; the dive\'s ' + c.dive + '), documents ' + c.docs + ', JS heap ' + c.heap + ' MB; renderer ' + c.proc.ren + ' MB, gpu ' + c.proc.gpu + ' MB' + (extra && extra.town ? '; ' + extra.town : '')); };
   try {
@@ -115,7 +122,7 @@ module.exports = { walk, planSteps, REG, DIVE_PICS };
 
 if (require.main === module) {
   const a = process.argv.slice(2), arg = (k) => { const i = a.indexOf(k); return i >= 0 ? a[i + 1] : null; };
-  walk({ steps: planSteps(arg('--plan') || 'ffT', +(arg('--rounds') || 5)), throttle: +(arg('--throttle') || 1), alpha: a.includes('--alpha'), side: a.includes('--sideways'), label: a.includes('--alpha') ? 'alpha' : 'demo' }).then(R => {
+  walk({ steps: planSteps(arg('--plan') || 'ffT', +(arg('--rounds') || 5)), throttle: +(arg('--throttle') || 1), alpha: a.includes('--alpha'), side: a.includes('--sideways'), collect: !a.includes('--no-collect'), label: a.includes('--alpha') ? 'alpha' : 'demo' }).then(R => {
     const j = arg('--json'); if (j) fs.writeFileSync(j, JSON.stringify({ rows: R, crashed: R.crash(), loads: R.loads(), errs: R.errs }, null, 1));
     console.log('crashed ' + R.crash() + ', page loads ' + R.loads() + (R.errs.length ? ', page errors: ' + R.errs.slice(0, 3).join(' | ') : '') + (R.filter(r => r.err).length ? ', ' + R.filter(r => r.err).map(r => r.err).join('; ') : ''));
     process.exit(0);

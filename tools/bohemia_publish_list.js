@@ -137,6 +137,13 @@ const DEAD_KINDS = [
       return { test: (f) => fresh.has(f), toString: () => 'a sheet with a fresh atlas (' + fresh.size + ')', size: fresh.size };
     })(), tell: /rig_mix\/['"`]\s*\+[^;\n]*['"`]\.png['"`]|rig_mix\/[A-Za-z0-9_]+\.png/,
     why: "the map's people sheets whose atlas is fresh: the map draws them from slices/rig_mix_packed and reads a missing whole sheet as the atlas being fresh" },
+  /* PLUMBER 12, 12/2/26 (PAGES PUBLISH at 900.13 MB of 900 on main after the 12/2 VOTE cards): his place's proof renders, every lot seen
+     from every camera (records/target/home_settlement/gate/gate_cam<n>_<shape>_lot<k>.png and _all, 78 files, 3.6 MB), taken whole
+     because his place's two loaders name the folder (BOHEMIA_SETTLEMENT_SCREEN.html HF_BASE, BOHEMIA_YOUR_SETTLEMENT.html BASE); they
+     build manifest.json, plates/ and plates_hi/, near/ and near_hi/, pieces/ and pieces_hi/ only, and the one reader of these is
+     gates/home_settlement_gate.py, on the disk */
+  { dir: 'records/target/home_settlement', kind: /\/gate\/gate_cam\d+_(wide|tall)_(lot\d+|all)\.png$/, tell: /gate_cam|home_settlement\/gate\//,
+    why: "his place's proof renders (every lot from every camera): the loaders build manifest.json, plates, near and pieces only; the home settlement gate reads these from the disk" },
 ];
 /* and rule 3 does not take a folder whole that the code names only in prose (a path in a comment broken at the line's end) */
 const NOT_WHOLE = new Map([
