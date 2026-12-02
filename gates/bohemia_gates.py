@@ -9788,6 +9788,11 @@ GATES = [
      "next; R4 his map's plate says WORK past a read board's turn, a town never visited its bare name; R5 a fortress whose bosses' work waits: "
      "the padlock, the FOLLOWERS in words; R6 a tap says it in words; R7 nothing threw; PLANTED: the marks never painted, the plate deaf to "
      "the board's news. About 2 min a walk", True),
+    ('ONE DOOR, ONE GROW', ['node', 'gates/one_door_one_grow_gate.js'],
+     "UI SIX gate, 12/2, ask row 779 (FOUND BY FIXES 4 11/27: 'the end screen grows in twice, and the first is never seen'): the pop "
+     "layer's 'end screen' row defers to MOTION's door (__ONE_DOOR_ONE_GROW__). On the demo upright and on its side and the alpha upright, "
+     "the loot screen opened and closed the shell's own way: G1 MOTION on, one grow in and one fold out, both MOTION's; G2 MOTION off, the "
+     "pop layer's once each; G3 nothing threw; PLANTED: the row's door taken off, two grows in, red. About 30 s a walk", True),
     ('THE NARROW STRIP READS WHOLE', ['node', 'gates/the_narrow_strip_reads_whole_gate.js'],
      "UI FIVE gate, 11/27, rules 441, 482, 495(a) (SCROLLING IS ILLEGAL N3/N9 on its side, words under 11 px): the demo on its side, a "
      "town's smith, arms and armourer, every piece tapped: W1 every buy button's words at 11 px or more and whole; W2 no word cut in the "

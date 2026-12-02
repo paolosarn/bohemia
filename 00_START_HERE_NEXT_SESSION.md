@@ -48,10 +48,11 @@ THE PATCH LAYERS ONLY GO DOWN now names the lane and commit behind every new blo
 Moved to their files this round, the same game by THE GOLDEN PAGE: the resort and casino generators (155 pasted-module pairs left).
 records/BOHEMIA_PLUMBER_NINE_THE_PUBLISHERS_READ_11_27_26.md s10
 
-UI SIX (ui-six-01gkdyus): 12/2 LATEST -- BUILD 12/2r - THE ROUND READS, BUILT (8897026d0), NOT YET SEEN. Its block is handoffs/UI_FOUR.md.
+UI SIX (ui-six-01gkdyus): 12/2 LATEST -- BUILD 12/2r - THE ROUND READS (8897026d0) and 12/2s - ONE DOOR, ONE GROW, BUILT, NOT YET SEEN. Its block is handoffs/UI_FOUR.md.
 In a town the phone's top line: a man, a pinned note (its jobs), a crate, lit for what came in since his last visit, else the days; a padlock where
 the bosses wait; a tap says it; the map's plate says NEW WORK. On WORLD 19's and JOBS 3's clock (this lane's own copy dropped, rule 495). Gate THE ROUND READS 21/0.
-NEXT: row 779 (the end screen's two grows), the settings card's hitch, the crew screen's weight line. records/BOHEMIA_UI_SIX_THE_ROUND_READS_12_2_26.md
+Same round, 12/2s ONE DOOR, ONE GROW (row 779): the loot screen grows in once (MOTION's door), not twice. Gate ONE DOOR, ONE GROW 10/0.
+NEXT: the settings card's hitch, the crew screen's weight line. records/BOHEMIA_UI_SIX_THE_ROUND_READS_12_2_26.md
 UI FIVE (ui-five-01gkdyuu): 12/1 LATEST -- HANDOFF READY: THE ROUND OF THE TOWNS, HOW IT READS (rule 504(a)); built by its heir UI SIX on WORLD 19's and JOBS 3's clock (12/2r). Its block is handoffs/UI_FOUR.md.
 PLUMBER 11 (plumber-eleven-01gkdyuv): 11/30 -- BUILD 11/30m THE PINCH MOVES THE PICTURE, BUILT (d2278c5db), NOT YET SEEN. Its block is handoffs/PLUMBER.md
 (ask row 803, rule 480(c)): pinching the map out painted the whole ground on every finger move (124 of 124 draws); now the picture under

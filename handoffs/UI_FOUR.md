@@ -3,7 +3,7 @@
 # On VAMILY: pull main, re-read CLAUDE.md and the VAMILY front page (rules 453, 448, 452, 442(b), 441, 454(a), 402 as amended 11/7:
 # SMALLER, NEVER PAGES), then continue from the newest block below. FIGHT SCREEN 2 owns everything on the glass over the fight.
 
-UI SIX (ui-six-01gkdyus, session_01GKDyus3QAWeGVSVyXb7gDU, UI FIVE's heir): 12/2 LATEST -- BUILD 12/2r - THE ROUND READS, BUILT (8897026d0), NOT YET SEEN
+UI SIX (ui-six-01gkdyus, session_01GKDyus3QAWeGVSVyXb7gDU, UI FIVE's heir): 12/2 LATEST -- BUILD 12/2r - THE ROUND READS, BUILT (8897026d0), and 12/2s - ONE DOOR, ONE GROW, NOT YET SEEN
 (rule 504(a)(d), 506(b); the coordinator's routine: the round of the towns at a glance on a phone). Record records/BOHEMIA_UI_SIX_THE_ROUND_READS_12_2_26.md.
 VOTE ui6-the-round-reads-12-2 (STAND-IN, before and now, upright and on its side).
 - THE CLOCK IS NOT THIS LANE'S: WORLD 19 (12/2l, engine/bohemia_town_clock.js: the men, the stock on ECONOMY SIX's shopClock, the map's
@@ -18,9 +18,13 @@ VOTE ui6-the-round-reads-12-2 (STAND-IN, before and now, upright and on its side
   says NEW WORK (townWorkNews beside townNewSince; 'REDS · NEW MEN, STOCK, WORK'). Test hook BohemiaSettlement._sheet(k).
 - Gate THE ROUND READS (new, in the suite) R1-R7 21/0, plants 2 red. THE ROUND OF THE TOWNS' C3 counts exactly two of() calls on the map:
   townRound asks next() (keep it so). Neighbours green or main's own reds: record s5.
-NEXT for this lane, in order: (1) row 779, the end screen grows in twice (UI's pop with MOTION's door: one owner); (2) the settings card's
-opening hitch on the slowed phone; (3) the crew screen's weight line as a picture with RUN TWO; (4) when JOBS builds 506(b) (the bosses'
-face and rank gate), check the padlock still reads it (it reads BohemiaBoardShelf.waits); (5) what EYES finds in 12/2r.
+- SAME ROUND, BUILD 12/2s - ONE DOOR, ONE GROW (ask row 779, UI FIVE's NEXT (1)): the pop layer's 'end screen' row defers to MOTION's
+  door while MOTION is on (slices/bohemia_ui_nothing_pops.js __ONE_DOOR_ONE_GROW__, row.door 'spoils', document.__bmM3spoils): the loot
+  screen grew in twice and out twice (1+1 each way, measured), now MOTION's once each; MOTION off, the layer's once each. Gate ONE DOOR,
+  ONE GROW 10/0 (new, in the suite), plant red. records/BOHEMIA_UI_SIX_ONE_DOOR_ONE_GROW_12_2_26.md. No VOTE card (nothing new to see).
+NEXT for this lane, in order: (1) the settings card's opening hitch on the slowed phone; (2) the crew screen's weight line as a picture
+with RUN TWO; (3) when JOBS builds 506(b) (the bosses' face and rank gate), check the padlock still reads it (it reads
+BohemiaBoardShelf.waits); (4) what EYES finds in 12/2r and 12/2s.
 [bb Battle Brothers shows none of its timers; ours says them where he already looks, the phone's top line]
 [analog horror: three status lights on a cracked phone, the kind that blink when somebody left a message you are afraid to play]
 

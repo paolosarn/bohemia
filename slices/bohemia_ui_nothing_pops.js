@@ -79,7 +79,7 @@
     { id: 'fight over', page: /FIGHT/, sel: '#over', inner: ':scope > *', how: 'card', from: 'top' },
     { id: 'injury card', page: /FIGHT|SPOILS|ROSTER/, sel: '.injc', how: 'piece', from: 'piece' },
     { id: 'settings', page: /DEMO|ALPHA/, sel: '#setwrap', inner: ':scope > *', how: 'card', from: 'phone' },
-    { id: 'end screen', page: /DEMO|ALPHA/, sel: '#spoilsdoor', how: 'card', plate: true, from: 'phone' },
+    { id: 'end screen', page: /DEMO|ALPHA/, sel: '#spoilsdoor', how: 'card', plate: true, from: 'phone', door: 'spoils' },   /* UI SIX (row 779): MOTION's door grows it; this row only when MOTION is off */
     { id: 'kills card', page: /./, sel: '#bkt-card', how: 'card', voice: '#bkt-card', from: 'phone' },
     { id: 'tooltip', page: /./, sel: '#bptip', how: 'card', voice: '#bptip', from: 'finger' }
   ];
@@ -141,6 +141,16 @@
   }
   function moving(el) {   /* a pop-up that brings its own move (a CSS transition or animation) is left to it */
     try { return el.getAnimations().some(function (a) { return a.playState === 'running' && !a.__bpops; }); } catch (e) { return false; }
+  }
+  /* UI SIX __ONE_DOOR_ONE_GROW__ (ask row 779, FOUND BY FIXES 4 11/27: 'THE END SCREEN GROWS IN TWICE, AND THE FIRST IS NEVER SEEN'):
+     this layer popped #spoilsdoor out of the phone the moment it was on the page (a 263 ms stepped grow, will-change on a full-glass
+     layer) while MOTION's door (slices/bohemia_motion.js watchSpoils) held it at opacity 0 until the loot page was drawn and then grew it
+     again from the phone; moving() cannot see a door that has not started moving yet. A row that names a MOTION door is MOTION's while
+     MOTION has armed that door on the page and is not switched off (__MOTION_THREE_OFF): this layer neither grows it in nor shrinks it
+     out (MOTION's spoilsClose fold does). MOTION off: this row as before. One owner, one grow. */
+  function motionDoor(doc, row) {
+    if (!row.door) return false;
+    try { var w = doc.defaultView; if (w.__MOTION_THREE_OFF) return false; return row.door === 'spoils' ? !!doc.__bmM3spoils : false; } catch (e) { return false; }
   }
   function innerOf(el, row) { if (!row.inner) return el; try { return el.querySelector(row.inner) || el; } catch (e) { return el; } }
 
@@ -309,13 +319,14 @@
         if (!S.first && !OFF) {
           if (!before && on.length) {
             var t = epochNow();
-            if (t - (S.left[row.id] || 0) > REDRAW_MS && !(row.own && moving(on[0])) && !moving(on[0])) on.forEach(function (el) { popIn(el, row, S); });
+            if (motionDoor(doc, row)) { try { W.__POPS_TO_MOTION = (W.__POPS_TO_MOTION | 0) + 1; } catch (e) {} }   /* __ONE_DOOR_ONE_GROW__ */
+            else if (t - (S.left[row.id] || 0) > REDRAW_MS && !(row.own && moving(on[0])) && !moving(on[0])) on.forEach(function (el) { popIn(el, row, S); });
           } else if (before && !on.length) {
             var rec = null;
             if (!before.isConnected) removed.forEach(function (x) { if (x.n === before || (x.n.contains && x.n.contains(before))) rec = x.rec; });
             /* a page that takes its pop-up out and puts the same one back, in one go, redrew it: nothing left */
             if (!(rec && rec.addedNodes && Array.prototype.some.call(rec.addedNodes, function (a) { return a.nodeType === 1 && (a.matches && a.matches(row.sel)); }))) {
-              if (!moving(before)) popOut(before, row, S, rec && before.isConnected ? null : rec);
+              if (!moving(before) && !motionDoor(doc, row)) popOut(before, row, S, rec && before.isConnected ? null : rec);   /* __ONE_DOOR_ONE_GROW__: MOTION folds its own door */
             }
             S.left[row.id] = epochNow();
           }
