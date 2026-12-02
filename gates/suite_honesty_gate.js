@@ -418,5 +418,57 @@ ok('A10 every gate line carries its position in the table, so a killed run\'s '
     planted > 100, planted + ' line(s) written');
 }
 
+/* ---- 9. A WALK IN STEPS KEEPS ITS PROMISES ----------------------------------
+   FIXES SEVEN 12/2 (FIXES SIX's record section 11 'b'): on 3bca2e0ac 562 of 1,288 gates never ran, because a lane's call holds ten
+   minutes, the runner ran every solo gate first (two of them can never finish inside a step), and nothing remembered a gate a step
+   had cut, so the next step started it again, for ever. BOHEMIA_SUITE_STEP now makes a run one step of a walk over BOHEMIA_SUITE_DONE.
+   TESTED BY RUNNING IT, the runner's own _run_all on three stand-in gates and a stand-in run(): a quick one answers; one the step cuts
+   (run gives no answer) leaves its start and NO answer (never red or green); one already started twice is never started again and is
+   named OVER THE WINDOW; the step writes nothing that was not started. PLANTED: the same step the old way (BOHEMIA_SUITE_STEP_PLANT_OLD:
+   a start not remembered) starts the twice-started gate again, so A22's 'never again' can see the bug it was written for. */
+{
+  const os4 = require('os');
+  const dir = fs.mkdtempSync(path.join(os4.tmpdir(), 'bohstep-'));
+  const probe = path.join(dir, 'stepprobe.py');
+  fs.writeFileSync(probe,
+    'import sys, os, json, importlib.util, io, contextlib\n'
+    + 'f=sys.argv[1]; step=sys.argv[2]\n'
+    + 'open(f,"w").write(json.dumps({"name":"TWICE","started":1})+"\\n"+json.dumps({"name":"TWICE","started":2})+"\\n")\n'
+    + 'os.environ["BOHEMIA_SUITE_DONE"]=f\n'
+    + 'if step: os.environ["BOHEMIA_SUITE_STEP"]=step\n'
+    + 'if len(sys.argv)>3: os.environ["BOHEMIA_SUITE_STEP_PLANT_OLD"]="1"\n'
+    + 'spec=importlib.util.spec_from_file_location("bg", ' + JSON.stringify(RUNNER) + ')\n'
+    + 'm=importlib.util.module_from_spec(spec); sys.argv=["x"]; spec.loader.exec_module(m)\n'
+    + 'm.GATES=[("QUICK",["true","quick"],"answers",False),("CUT",["true","cut"],"cut by the step",False),("TWICE",["true","twice"],"started twice",False)]\n'
+    + 'm.load_quarantine=lambda: {}\n'
+    + 'def fake(argv, cap=None):\n'
+    + '    if argv[-1]=="cut" and cap is not None: return (None, "cut")\n'
+    + '    return (0, "ok")\n'
+    + 'm.run=fake\n'
+    + 'buf=io.StringIO()\n'
+    + 'with contextlib.redirect_stdout(buf): m._run_all(False, False, lenient=True)\n'
+    + 'L=[json.loads(x) for x in open(f) if x.strip()]\n'
+    + 'print("RESULT " + json.dumps({"lines": L, "out": buf.getvalue()[-3000:]}))\n');
+  const go = (step, plant) => {
+    const f = path.join(dir, 'done_' + (plant ? 'plant' : 'step') + '.jsonl');
+    let res = '';
+    try { res = execFileSync('python3', [probe, f, step].concat(plant ? ['plant'] : []), { cwd: ROOT, encoding: 'utf8', timeout: 180000 }); } catch (e) { res = String((e.stdout || '') + (e.stderr || '')); }
+    const m = res.match(/RESULT (.*)$/m); let r = null; try { r = m ? JSON.parse(m[1]) : null; } catch (e) { r = null; }
+    return { r, res };
+  };
+  const a = go('300'), p = go('300', true);
+  const L = (a.r && a.r.lines) || [], has = (nm, k) => L.some(x => x.name === nm && k in x);
+  const started = (nm) => L.filter(x => x.name === nm && x.started).length;
+  ok('A22 A WALK IN STEPS: the quick gate starts and answers; the one the step cuts leaves its start and no answer (never red or green)',
+    !!a.r && started('QUICK') === 1 && has('QUICK', 'ok') && started('CUT') === 1 && !has('CUT', 'ok') && /CUT BY THE STEP[^\n]*CUT/.test(a.r.out),
+    a.r ? JSON.stringify(L.map(x => x.name + (x.started ? ':start' : ':' + x.ok))) : a.res.slice(-300));
+  ok('A22 …a gate started twice with no answer is never started again and is named OVER THE WINDOW',
+    !!a.r && started('TWICE') === 2 && !has('TWICE', 'ok') && /OVER THE WINDOW[^\n]*TWICE/.test(a.r.out), a.r ? 'TWICE starts ' + started('TWICE') : 'no probe');
+  const PL = (p.r && p.r.lines) || [];
+  ok('A22 …PLANTED: the old way (a start not remembered, BOHEMIA_SUITE_STEP_PLANT_OLD) runs TWICE again, so the leg above can see its bug',
+    !!p.r && PL.some(x => x.name === 'TWICE' && 'ok' in x), p.r ? JSON.stringify(PL.map(x => x.name + (x.started ? ':start' : ':' + x.ok))) : p.res.slice(-300));
+  try { fs.rmSync(dir, { recursive: true, force: true }); } catch (_e) { }
+}
+
 console.log('\nSUITE HONESTY GATE: ' + pass + ' passed, ' + fail + ' failed');
 process.exit(fail ? 1 : 0);

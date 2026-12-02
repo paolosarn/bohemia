@@ -10887,8 +10887,10 @@ def _cap(argv):
     return GATE_CAP
 
 
-def run(argv):
+def run(argv, cap=None):
     """A TIMED-OUT GATE HAS TO ACTUALLY STOP, AND subprocess.run DOES NOT DO THAT.
+    (cap: a walk's step gives a gate no more than what is left of the step; a gate cut by that, not by its own cap, returns rc None:
+    no answer, never a red.)
 
     MEASURED 8/19, and it is the reason the suite was slower than the sum of its
     parts: subprocess.run(timeout=...) kills the CHILD it started and nothing
@@ -10906,8 +10908,9 @@ def run(argv):
                              text=True, start_new_session=True)
     except FileNotFoundError:
         return 127, 'gate file missing: ' + argv[-1]
+    limit = _cap(argv) if cap is None else min(_cap(argv), cap)
     try:
-        out, err = p.communicate(timeout=_cap(argv))
+        out, err = p.communicate(timeout=limit)
         return p.returncode, (out or '') + (err or '')
     except subprocess.TimeoutExpired:
         _kill_group(p)
@@ -10916,6 +10919,8 @@ def run(argv):
             out, err = p.communicate(timeout=10)
         except Exception:
             pass
+        if limit < _cap(argv):
+            return None, (out or '') + (err or '') + '\ncut by the step at %ds (BOHEMIA_SUITE_STEP): no answer' % limit
         return 124, ((out or '') + (err or '')
                      + '\ntimed out after %ds (BOHEMIA_GATE_CAP, or its own _CAP_FOR) and the whole '
                        'process GROUP was killed. A gate that cannot answer in '
@@ -11246,21 +11251,70 @@ def _run_all(fast, strict, only=None, dry=False, shard=None, pure=False, lenient
     if dry and not os.environ.get('BOHEMIA_SUITE_DONE_PLANT_DRY'):
         DONE_FILE = None
     DONE_NAMES = set()
+    # A WALK IN STEPS (FIXES SEVEN 12/2; FIXES SIX's record section 11 'b', measured on 3bca2e0ac: 562 of 1,288 never ran because a lane's
+    # call holds ten minutes (rule 461(c)), the runner ran every solo first so two of them could never finish in a step, and nothing
+    # remembered a gate the step had cut). BOHEMIA_SUITE_STEP=<seconds> makes this run ONE STEP of a walk over BOHEMIA_SUITE_DONE:
+    # the pool's quick gates first (BOHEMIA_SUITE_TIMES: a times file, FIXES SIX's json or a done list; else a guess by kind), the solo
+    # gates after the pool, nothing started that its time says cannot finish inside the step, each gate capped at what is left of it;
+    # each start is written to the done file, a gate the step cut leaves only its start (no answer, never red or green), and a gate
+    # started twice with no answer is set aside as OVER THE WINDOW and named (its owner splits it, as THE BOSS ARRIVES was split).
+    # Without BOHEMIA_SUITE_STEP nothing here changes how a run runs.
+    try:
+        STEP = float(os.environ.pop('BOHEMIA_SUITE_STEP', None) or 0)
+    except ValueError:
+        STEP = 0.0
+    TIMES_FILE = os.environ.pop('BOHEMIA_SUITE_TIMES', None) or None
+    STARTS = {}
     if DONE_FILE and os.path.exists(DONE_FILE):
         try:
             for ln in open(DONE_FILE):
                 try:
-                    DONE_NAMES.add(json.loads(ln)['name'])
+                    r = json.loads(ln)
                 except Exception:
-                    pass
+                    continue
+                if r.get('started') and 'ok' not in r:
+                    STARTS[r['name']] = STARTS.get(r['name'], 0) + 1
+                elif 'name' in r:
+                    DONE_NAMES.add(r['name'])
         except Exception:
             pass
         print('  BOHEMIA_SUITE_DONE: %d gates already answered in %s, not run again' % (len(DONE_NAMES), DONE_FILE), flush=True)
+    OVER = sorted(n for n, c in STARTS.items() if c >= 2 and n not in DONE_NAMES)
+    if os.environ.pop('BOHEMIA_SUITE_STEP_PLANT_OLD', None):
+        OVER = []   # SUITE HONESTY A22's plant: the old way, a start not remembered (a cut gate is started again, for ever)
+    TIMES = {}
+    if TIMES_FILE and os.path.exists(TIMES_FILE):
+        try:
+            raw = open(TIMES_FILE).read()
+            try:
+                j = json.loads(raw)
+                for n, g in (j.get('gates') or {}).items():
+                    if isinstance(g, dict) and g.get('secs') is not None:
+                        TIMES[n] = float(g['secs'])
+            except ValueError:
+                for ln in raw.splitlines():
+                    try:
+                        r = json.loads(ln)
+                        if r.get('secs') is not None and 'ok' in r:
+                            TIMES[r['name']] = float(r['secs'])
+                    except Exception:
+                        pass
+        except Exception:
+            pass
+
+    def _expect(name, argv):
+        if name in TIMES:
+            return TIMES[name]
+        if is_solo_gate(argv):
+            return float(_cap(argv))
+        return 240.0 if is_browser_gate(argv) else 60.0
     for i, (name, argv, what, slow) in enumerate(GATES):
         if suite_from and i < suite_from - 1:
             continue
         if name in DONE_NAMES:
             continue
+        if name in OVER:
+            continue   # started twice in a walk's steps with no answer: OVER THE WINDOW, named at the end
         if fast and slow:
             print('  %-15s SKIP     %s' % (name, what))
             continue
@@ -11274,6 +11328,9 @@ def _run_all(fast, strict, only=None, dry=False, shard=None, pure=False, lenient
         # in this runner, and silently redefining a flag other lanes already
         # type is how a tool starts lying about what it did.
         if pure and is_browser_gate(argv):
+            continue
+        if STEP and _expect(name, argv) > STEP and not dry:
+            OVER.append(name)   # A WALK IN STEPS: its own measured time is longer than a whole step, so it can never fit one
             continue
         work.append((i, name, argv, what))
 
@@ -11328,6 +11385,10 @@ def _run_all(fast, strict, only=None, dry=False, shard=None, pure=False, lenient
     # original bug of this file's own sweep wearing a new costume.
     solo_work = [w for w in work if is_solo_gate(w[2])]
     work = [w for w in work if not is_solo_gate(w[2])]
+    if STEP:   # a walk's step: the quick ones first, in the pool and among the solos (which run after the pool, below)
+        work.sort(key=lambda w: (_expect(w[1], w[2]), w[0]))
+        solo_work.sort(key=lambda w: (_expect(w[1], w[2]), w[0]))
+    cut_by_step = []
 
     results = {}
     lock = threading.Lock()
@@ -11381,8 +11442,17 @@ def _run_all(fast, strict, only=None, dry=False, shard=None, pure=False, lenient
             if time.time() - t0 > SUITE_BUDGET:
                 stop.set()
                 return
+            left = (STEP - (time.time() - t0)) if STEP else None
+            if STEP and _expect(name, argv) > left:
+                return   # A WALK IN STEPS: it cannot finish in what is left of this step; never started, a later step takes it
             with lock:
                 dispatched.add(i)
+                if STEP and DONE_FILE and not dry:
+                    try:
+                        with open(DONE_FILE, 'a') as fh:
+                            fh.write(json.dumps({'i': i, 'name': name, 'started': round(time.time())}) + '\n')
+                    except Exception:
+                        pass
             t = time.time()
             _trace('IN', name)
             try:
@@ -11400,9 +11470,13 @@ def _run_all(fast, strict, only=None, dry=False, shard=None, pure=False, lenient
                     if _trace_path:
                         time.sleep(0.01)
                 else:
-                    rc, out = run(argv)
+                    rc, out = run(argv, cap=max(10, left)) if STEP else run(argv)
             finally:
                 _trace('OUT', name)
+            if rc is None:   # A WALK IN STEPS: the step's end cut it: no answer (its start stays in the done file)
+                with lock:
+                    cut_by_step.append(name)
+                return
             with lock:
                 results[i] = (name, what, rc == 0, out, time.time() - t)
                 # BOHEMIA_SUITE_DONE (PLUMBER 8, 11/20): every answer is written the moment it lands, so a run the container kills
@@ -11461,7 +11535,7 @@ def _run_all(fast, strict, only=None, dry=False, shard=None, pure=False, lenient
                 state['ran'] += 1
                 state['nxt'] += 1
 
-    if solo_work:
+    if solo_work and not STEP:
         print('  --- %d SOLO GATE(S) FIRST, one at a time, nothing else running ---'
               % len(solo_work), flush=True)
         for item in solo_work:
@@ -11483,8 +11557,21 @@ def _run_all(fast, strict, only=None, dry=False, shard=None, pure=False, lenient
             time.sleep(0.05)
     for th in threads:
         th.join()
+    if solo_work and STEP:   # A WALK IN STEPS: the solos after the pool, one at a time, each only if it fits what is left
+        print('  --- %d SOLO GATE(S) LAST (a walk\'s step), one at a time, nothing else running ---' % len(solo_work), flush=True)
+        for item in solo_work:
+            if stop.is_set():
+                break
+            one(item)
     drain(final=True)
     ran = state['ran']
+    if STEP:
+        unrun[:] = [n for n in unrun if n not in cut_by_step]
+        print('  A WALK IN STEPS (%ds): %d answered this step; %d CUT BY THE STEP (started, no answer; a second cut sets it aside): %s'
+              % (STEP, len(results), len(cut_by_step), ', '.join(cut_by_step) or '-'), flush=True)
+    if OVER:
+        print('  %d OVER THE WINDOW (started twice in a walk\'s steps, never answered; never red or green, their owners split them): %s'
+              % (len(OVER), ', '.join(OVER)), flush=True)
 
     # A RED UNDER LOAD IS NOT A VERDICT YET.
     # Running four gates at once is what makes the suite finish, and it is also
@@ -11542,7 +11629,13 @@ def _run_all(fast, strict, only=None, dry=False, shard=None, pure=False, lenient
             if not ent:
                 confirmed.append(nm)
                 continue
-            rc2, out2 = run(ent[1])
+            if STEP and time.time() - t0 + _expect(nm, ent[1]) > STEP:
+                unconfirmed.append(nm)   # A WALK IN STEPS: no time left in this step to run it alone
+                continue
+            rc2, out2 = run(ent[1], cap=max(10, STEP - (time.time() - t0))) if STEP else run(ent[1])
+            if rc2 is None:
+                unconfirmed.append(nm)
+                continue
             if rc2 == 0:
                 load_flakes.append(nm)
                 # DO NOT NAME A CAUSE YOU DID NOT MEASURE (8/20). This said
@@ -11600,8 +11693,12 @@ def _run_all(fast, strict, only=None, dry=False, shard=None, pure=False, lenient
     # with unrun gates is NEVER a pass -- it is an unfinished run, and it says
     # so by name and by count rather than trailing off.
     if unrun:
-        print('  %d GATE(S) NEVER RAN -- the suite hit its %ds budget with %d left.'
-              % (len(unrun), SUITE_BUDGET, len(unrun)))
+        if STEP:
+            print('  %d GATE(S) NEVER RAN -- they did not fit what was left of this %ds step; the next step takes them.'
+                  % (len(unrun), STEP))
+        else:
+            print('  %d GATE(S) NEVER RAN -- the suite hit its %ds budget with %d left.'
+                  % (len(unrun), SUITE_BUDGET, len(unrun)))
         print('  NOT GREEN AND NOT RED: UNFINISHED. These held nothing this run:')
         for j in range(0, len(unrun), 6):
             print('    ' + ', '.join(unrun[j:j + 6]))
