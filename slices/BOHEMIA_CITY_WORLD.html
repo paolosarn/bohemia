@@ -49194,10 +49194,10 @@ window.__mapSheetsLetGo = function(){
   /* THE IDLE SHEETS WERE NOT LET GO (PLUMBER 8, 11/27, taken back the same round): the idle module's release only dropped its own
      references and the sheet's bitmap is held elsewhere too (the map's own MAP_IDLE_CV: a standing man's frame keeps the sheet it was
      cut from), so every fight fetched the sheets again beside the old ones: 71 idle bitmaps (632 MB) alive after six fights.
-     __THE_MAP_LETS_ITS_IDLES_GO_UNDER_THE_FIGHT__ (PLUMBER 12, 12/2/26, VAMILY rule 507, BESTIARY 6's 33 men). MEASURED (the demo
+     THE MAP LETS ITS IDLES GO UNDER THE FIGHT (PLUMBER 12, 12/2/26, VAMILY rule 507, BESTIARY 6's 33 men). MEASURED (the demo
      upright, twelve killers against a three-skull band, the iPhone's count): under the fight the map still held its idle sheets,
      122 to 147 MB of bitmaps nobody sees, beside the fight's own (the ground's blocks 125 MB, the hold sheets 90 MB). NOW the idle
-     module's release CLOSES every sheet (__A_SHEET_LET_GO_IS_CLOSED__: its pixels go that moment, whoever still holds it), the
+     module's release CLOSES every sheet (engine/bohemia_idles.js, a sheet let go is closed: its pixels go that moment, whoever still holds it), the
      frames cut from them are forgotten with them, and none is fetched while held; as the fight ends (__mapSheetsAgain) the next
      draw asks again, and a standing man shows his still until his idle sheet is in (under the way up). */
   try { if (window.BohemiaIdles && BohemiaIdles.release) { MAP_IDLE_CV = {}; window.__IDLES_HELD = true; BohemiaIdles.release(); MAP_SHEETS_HELD.idles++; } } catch (_e) {}
@@ -49206,7 +49206,7 @@ window.__mapSheetsLetGo = function(){
 window.__mapSheetsAgain = function(){
   if (!MAP_SHEETS_HELD.on) return 0;
   MAP_SHEETS_HELD.on = false; MAP_SHEETS_HELD.quiet = true;
-  window.__IDLES_HELD = false;   /* __THE_MAP_LETS_ITS_IDLES_GO_UNDER_THE_FIGHT__: the next draw asks for them again */
+  window.__IDLES_HELD = false;   /* the map's idles, let go under the fight: the next draw asks for them again */
   var L = MAP_SHEETS_HELD.released; MAP_SHEETS_HELD.released = []; MAP_SHEETS_HELD.last = L;
   L.forEach(function(S){ try { S.__again = true; rigSheetLoad(S, S.__name); } catch (_e) {} });
   MAP_SHEETS_HELD.again += L.length;
