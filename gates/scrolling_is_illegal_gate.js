@@ -196,7 +196,9 @@ async function fullHall(b, port, prof, PV, size) {
   await p.addScriptTag({ url: 'bohemia_ui_materials.js' }); await p.addScriptTag({ url: 'bohemia_ui_no_scroll.js' });
   await p.evaluate((n) => { const o = JSON.parse(localStorage.getItem('bohemia.camp.v1') || '{}'); o.retinue = ['recruiter']; o.cart = o.cart || 0; localStorage.setItem('bohemia.camp.v1', JSON.stringify(o));
     if (n == null) localStorage.removeItem('bohemia.uisize.v1'); else localStorage.setItem('bohemia.uisize.v1', String(n)); }, size == null ? null : size);
-  const traits = JSON.parse(fs.readFileSync(path.join(ROOT, 'records/target/settlement_traits.json'), 'utf8')).traits.filter(t => t && t.recruits_mult > 1);
+  /* FIXED 12/1 (WORLD 19): the town takes its cards by NAME (open({traits}) is S.forceTraits, matched on t.id); the whole cards went in and
+     no card took, so the fair never came and 'ten men or more' rested on the recruiter's roll (6 and his 4 on main) */
+  const traits = JSON.parse(fs.readFileSync(path.join(ROOT, 'records/target/settlement_traits.json'), 'utf8')).traits.filter(t => t && t.recruits_mult > 1).map(t => t.id);
   await p.evaluate(tr => BohemiaSettlement.open({ place: { name: 'NELLIS GATE', tier: 'fortress' }, traits: tr, day: 9, batteries: 400 }), traits);
   await p.waitForTimeout(1500);
   const xy = await p.evaluate(() => BohemiaSettlement.where('hall')); if (xy) await p.mouse.click(xy.x, xy.y); await p.waitForTimeout(2500);

@@ -542,8 +542,9 @@ const srv = http.createServer((rq, rs) => {
   await p.evaluate(() => BohemiaSettlement.open({ place: { tier: 'fortress', name: 'THE FORT, HENDERSON' }, night: true }));
   await p.waitForTimeout(800);
   await p.screenshot({ path: SHOT.replace('_10_1', '_FORTRESS_10_1') });
-  /* THE POSTS (Battle Brothers' recruits, PEOPLE's roll): a camp two, a town four, a fortress six,
-     a quarter more on market day; every card shows the man before you pay; hiring puts him on the roster */
+  /* THE POSTS (Battle Brothers' recruits, PEOPLE's roll): a camp three, a town five, a fortress seven (WORLD 19 12/1, rule 504(a):
+     Battle Brothers' settlement.nut, records/target/bb/town_clock.json; they were two, four and six a week), a quarter more on market
+     day; every card shows the man before you pay; hiring puts him on the roster */
   await p.evaluate(() => { try { localStorage.removeItem('bohemia.hired.v1'); localStorage.removeItem('bohemia.bag.v1'); } catch (e) {} BohemiaSettlement.state.stash.length = 0; });
   const posts = {};
   for (const [t, extra] of [['camp', []], ['town', []], ['fortress', []], ['town', ['market_day']]]) {
@@ -552,7 +553,7 @@ const srv = http.createServer((rq, rs) => {
     await tapB('hall'); await p.waitForTimeout(250);
     posts[t + (extra.length ? '+market' : '')] = await p.evaluate(() => document.querySelectorAll('#sbody .hire').length);
   }
-  ok('the posts: a camp two, a town four, a fortress six, a quarter more on market day (the Seasonal Fair card)', posts.camp === 2 && posts.town === 4 && posts.fortress === 6 && posts['town+market'] === 5, JSON.stringify(posts));
+  ok('the posts: a camp three, a town five, a fortress seven (Battle Brothers\' 3 / 5 / 7, rule 504(a)), a quarter more on market day (the Seasonal Fair card)', posts.camp === 3 && posts.town === 5 && posts.fortress === 7 && posts['town+market'] === 6, JSON.stringify(posts));
   const card = await p.evaluate(() => { const c = document.querySelector('#sbody .hire'); return { stats: c.querySelectorAll('.hstats span').length, star: c.querySelectorAll('.hstats .star').length, nm: c.querySelector('.nm').textContent, price: c.querySelector('.act em').textContent,
     face: (() => { const d = c.querySelector('canvas.face').getContext('2d').getImageData(0, 0, 64, 64).data; let n = 0; for (let i = 3; i < d.length; i += 4) if (d[i] > 0) n++; return n; })() }; });
   /* 10/24 (RUN TWO [the hire shows the whole man], TUNING's change 9: 'his 3 best things as stars'): three starred stats, the post's own first */

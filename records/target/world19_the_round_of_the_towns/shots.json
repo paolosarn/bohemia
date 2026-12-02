@@ -1,0 +1,58 @@
+{
+ "town": "Anarchists",
+ "info": {
+  "hall": {
+   "before": {
+    "men": 4,
+    "say": {
+     "men": "",
+     "stock": "on day 3"
+    },
+    "line": "RAUL RENNER, AT THE HALLFewer signing on with the cough going around. The ones here are not coughing, I checked.",
+    "top": 140.265625
+   },
+   "after": {
+    "men": 5,
+    "say": {
+     "men": "on day 3",
+     "stock": "on day 3"
+    },
+    "line": "RAUL RENNER, AT THE HALLFewer signing on with the cough going around. The ones here are not coughing, I checked. New faces come on day 3.",
+    "top": 82.75
+   }
+  },
+  "map": {
+   "before": {
+    "sy": 284,
+    "plate": "ANARCHISTS",
+    "line": null,
+    "day": 3
+   },
+   "after": {
+    "sy": 284,
+    "plate": "ANARCHISTS · NEW MEN, NEW STOCK",
+    "line": "NEW MEN IN · NEW STOCK IN",
+    "day": 3
+   }
+  }
+ },
+ "shots": [
+  {
+   "label": "BEFORE  ANARCHISTS'S HALL: NO WHEN",
+   "file": "hall_before.png"
+  },
+  {
+   "label": "AFTER  THE KEEPER SAYS WHEN",
+   "file": "hall_after.png"
+  },
+  {
+   "label": "BEFORE  REFILL DAY: ANARCHISTS",
+   "file": "map_before.png"
+  },
+  {
+   "label": "AFTER  ANARCHISTS · NEW MEN, NEW STOCK",
+   "file": "map_after.png"
+  }
+ ],
+ "errors": []
+}

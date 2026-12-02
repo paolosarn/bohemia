@@ -93,8 +93,13 @@ const srv = http.createServer((rq, rs) => {
 
   /* the post is the map's week (it read S.day, which stays 0: one week forever, the same men at a town every visit) */
   const wk = async d => (await hall(s.p, 'THE SAME TOWN', 'town', d, 500)).map(c => c.backgroundId + c.priceCrowns).join(',');
-  const w0 = await wk(4), w0b = await wk(6), w1 = await wk(11), w5 = await wk(39);
-  ok('the post changes with the map\'s week: the same men all week, new men the next', w0 === w0b && w0 !== w1 && w1 !== w5, 'day 4 = day 6, day 11 and day 39 new');
+  /* RE-AIMED 12/1 (WORLD 19, rule 504(a), Battle Brothers' settlement.nut): the men roll on the town's own refill, every 2 days, not a
+     week; the days are the clock's own (engine/bohemia_town_clock.js) */
+  const TC = require(path.join(ROOT, 'engine', 'bohemia_town_clock.js')), TF = JSON.parse(fs.readFileSync(path.join(ROOT, 'records', 'target', 'bb', 'town_clock.json'), 'utf8'));
+  let d0 = 4; while (TC.period(TF, 'men', 'THE SAME TOWN', d0) !== TC.period(TF, 'men', 'THE SAME TOWN', d0 + 1)) d0++;
+  const d1 = TC.next(TF, 'men', 'THE SAME TOWN', d0);
+  const w0 = await wk(d0), w0b = await wk(d0 + 1), w1 = await wk(d1), w5 = await wk(d1 + 20);
+  ok('the post changes on the town\'s own refill (every ' + TF.recruits_days + ' days, rule 504(a)): the same men through a refill, new men the next', w0 === w0b && w0 !== w1 && w1 !== w5, 'day ' + d0 + ' = day ' + (d0 + 1) + ', day ' + d1 + ' and day ' + (d1 + 20) + ' new');
 
   /* Hire takes exactly the shown price */
   const cards = await hall(s.p, 'PAY HERE', 'town', 11, 200);

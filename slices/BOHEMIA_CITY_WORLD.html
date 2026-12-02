@@ -1358,7 +1358,8 @@ body.onmap #qline{display:none !important}   /* RULE 61b (Paolo 10/1: 'the quest
 <script src="../engine/bohemia_job_pay.js"></script>  <!-- ECONOMY FIVE 11/28 (rule 495(b)): the one pay sum, loaded before any page code can ask for a pay (the map's loopJobPay calls it from the first board) -->
 <script src="../engine/bohemia_place_book.js"></script>  <!-- __A_PLACE_EARNS_OR_GOES_DARK__ ECONOMY FOUR (rule 485(b)): what a place takes in, feeds its men, and whether its wires stay lit (records/target/bb/place_book.json) -->
 <script src="../engine/bohemia_district_look.js"></script>
-<script src="../engine/bohemia_town_mix.js"></script>  <!-- WORLD 19 (rule 503): not every town has the same stuff; each rolls its shops the Battle Brothers way -->  <!-- WORLD 17 (rule 485(a)(b)): whose streets, whether they have power, what the place can pay for; the painter asks it -->
+<script src="../engine/bohemia_town_mix.js"></script>
+<script src="../engine/bohemia_town_clock.js"></script>  <!-- WORLD 19 (rule 504(a)): the round of the towns, one refill clock -->  <!-- WORLD 19 (rule 503): not every town has the same stuff; each rolls its shops the Battle Brothers way -->  <!-- WORLD 17 (rule 485(a)(b)): whose streets, whether they have power, what the place can pay for; the painter asks it -->
 <script src="../engine/bohemia_fight_kinds.js"></script>  <!-- __FIGHT_KINDS__ WORLD THIRTEEN (rule 429(b), ask line 505): every map kind's fight answer (records/target/bb/map_fight_kinds.json); the painter stands a house as tall as the fight will read it -->
 <script>/* ==== __ONLY_THE_FINAL_LOOK__ (RUN 10/25, [only the final look loads], rule 174; Paolo 10/25: 'I'm still seeing the months-ago
    2-D character skins underneath everything... just have things that are going to be final visuals load... we don't need a whole
@@ -46201,6 +46202,26 @@ function townMixAll(){
   TOWN_MIX.all = BohemiaTownMix.roll(TOWN_MIX.data, places, om.seed); TOWN_MIX.key = key;
   return TOWN_MIX.all;
 }
+/* ==== THE ROUND OF THE TOWNS (WORLD 19, 12/1/26, VAMILY rule 504(a); Paolo 12/1: 'it takes a certain amount of time for quests to
+   recharge and settlements to get new recruits... you plan your route'). One refill clock (engine/bohemia_town_clock.js): a town he has
+   walked into names itself on the map with what came in since (NEW MEN, NEW STOCK), and a held finger on it says when the next comes. ==== */
+var TOWN_CLOCK = { data: null };
+window.TOWN_CLOCK = TOWN_CLOCK;
+try { Promise.all(['../records/target/bb/town_clock.json', '../records/target/bb/stall_prices.json'].map(function (u) { return fetch(u).then(function (r) { return r.json(); }); }))
+  .then(function (j) { j[0].stall = j[1]; TOWN_CLOCK.data = j[0]; }).catch(function () {}); } catch (_e) {}   /* the stock is ECONOMY SIX's clock (its file, read by BohemiaTownClock), the men the town clock's */
+function townLastVisit(name){ try { var v = window.BohemiaHisMap && BohemiaHisMap.state() && BohemiaHisMap.state().visited; var e = v && v[name]; return e && e.day >= 0 ? e.day : null; } catch (_e) { return null; } }
+/* what came in since he was last there: ['men', 'stock'] or [] (a town never walked into: nothing, it keeps its secrets) */
+function townNewSince(name){
+  var F = TOWN_CLOCK.data, C = window.BohemiaTownClock, last = townLastVisit(name); if (!F || !C || last == null) return [];
+  var o = C.of(F, name, loopDay(), last); return ['men', 'stock'].filter(function (k) { return o[k].fresh; }); }   /* the clock's own reading (UI FIVE's of()) */
+/* the town's name on the map: the name, and what came in since he was there (draft:true) */
+function townPlateText(name){ var nm = String(name).toUpperCase(), ns = townNewSince(name); if (!ns.length) return nm;
+  return nm + ' \u00b7 ' + (ns.length === 2 ? 'NEW MEN, NEW STOCK' : ns[0] === 'men' ? 'NEW MEN' : 'NEW STOCK'); }
+/* when the next refills come, for his map's held finger (draft:true): 'NEW MEN TOMORROW · NEW STOCK DAY 7' */
+function townClockLine(name){ var F = TOWN_CLOCK.data, C = window.BohemiaTownClock; if (!F || !C || townLastVisit(name) == null) return null;
+  var d = loopDay(), o = C.of(F, name, d, townLastVisit(name));
+  return ['men', 'stock'].filter(function (k) { return o[k].fresh || o[k].next; }).map(function (k) { var w = k === 'men' ? 'NEW MEN' : 'NEW STOCK'; return o[k].fresh ? w + ' IN' : w + ' ' + C.when(o[k].next.day, d); }).join(' \u00b7 '); }
+window.townClockLine = townClockLine;
 /* a place's stations for the town screen (null: not rolled, it opens what its picture has: his own place, or no data yet). THE BENCH
    (localStorage bohemia.fog.off, rule 155(b): what the checkers in gates/ measure, every town's shops on the one valley with nothing
    hidden) keeps every shop open, as it keeps the fog and his map's signs off; the mix is the stranger's game, the one he plays */
@@ -46231,6 +46252,7 @@ function loopPostOpen(){
   if(t.camp){ campPost(); return; }   /* __THE_CAMP__ (RUN TWO): the same screen, your own camp */
   var dist = null; try{ var c = om.at(t.x, t.y); dist = c && c.district; }catch(_e){}
   try{ var __mx = townMixOpen(t.name); if(__mx && window.BohemiaHisMap && BohemiaHisMap.shopsSeen) BohemiaHisMap.shopsSeen(t.name, __mx, [t.x, t.y]); }catch(_e){}   /* WORLD 19 (rule 503): his map remembers what this town had */
+  try{ if(window.BohemiaHisMap && BohemiaHisMap.visitedSeen) BohemiaHisMap.visitedSeen(t.name, loopDay(), [t.x, t.y]); }catch(_e){}   /* WORLD 19 (rule 504(a)): the day he was here, for what comes in since */
   try{ LOOP.frame.contentWindow.postMessage({ type: 'BOHEMIA_SETTLEMENT_OPEN',
     place: { name: t.name, tier: t.tier, district: dist || 'commercial', block: [t.x, t.y], mix: townMixOpen(t.name), shops: townMixShops(t.name), mixFor: t.name },   /* WORLD 19 (rule 503): its own shops (mix: the doors it opens; shops: all it rolled) */
     batteries: loopBats(), contracts: LOOP.held.map(function(c){ return c.id; }), hired: {},
@@ -47729,8 +47751,8 @@ function streetRender(ox, oy, G, night){
         var col = null; try { col = mapFactionColour(o.name); } catch (_e) {}
         g.save(); g.globalAlpha = 0.55 + 0.15 * (beat % 2); g.strokeStyle = col || '#d8c8a0'; g.lineWidth = 2;
         g.beginPath(); g.moveTo(c1.x, c1.y); g.lineTo(c2.x, c2.y); g.lineTo(c3.x, c3.y); g.lineTo(c4.x, c4.y); g.closePath(); g.stroke(); g.restore();
-        var nm = String(o.name).toUpperCase(); g.font = '700 9px ' + FACE('casing'); var w = g.measureText(nm).width;
-        var lit = (typeof PHONE_LIT !== 'undefined' && PHONE_LIT && String(PHONE_LIT.place).toUpperCase() === nm);
+        var nm = townPlateText(o.name); g.font = '700 9px ' + FACE('casing'); var w = g.measureText(nm).width;   /* WORLD 19 (rule 504(a)): and what came in since he was here */
+        var lit = (typeof PHONE_LIT !== 'undefined' && PHONE_LIT && String(PHONE_LIT.place).toUpperCase() === String(o.name).toUpperCase());
         var foot = c3.y > c4.y ? c3 : c4, fx = Math.max(w / 2 + 6, Math.min(CVW - w / 2 - 6, (c3.x + c4.x) / 2)), fy = Math.max(14, Math.min(CVH - 16, Math.max(c3.y, c4.y) - 18));
         var plate = { x: fx - w / 2 - 3, y: fy, w: w + 6, h: 11 };
         MAP_TOWN_HIT.push({ name: o.name, x: o.bx, y: o.by, plate: plate, bld: { x: bx0, y: by0, w: bx1 - bx0, h: by1 - by0 }, street: true });
@@ -53968,7 +53990,7 @@ function renderCity(){
         }
         if(__named || __is || __lit || __jobN || __norm(__n) === __norm(__near)){
           g.globalAlpha = 1;
-          var __t = String(__n).toUpperCase();
+          var __t = townPlateText(__n);   /* WORLD 19 (rule 504(a)): the name, and what came in since he was here */
           g.font = '700 9px ' + FACE('casing');
           g.textAlign = 'center';
           var __w = g.measureText(__t).width;

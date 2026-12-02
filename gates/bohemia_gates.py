@@ -10157,6 +10157,13 @@ GATES = [
      "gear, camps thin, the Church and the Volunteers their doctor; M7 one roll a game; M8 the page wiring, the bench keeps every shop; on the demo (the "
      "stranger's game) P1 thirteen places, none alike, P2 three towns open exactly what they rolled and the bench every shop, P3 his map remembers on a held "
      "finger, P4 nothing threw. About 1 min", True),
+    ('THE ROUND OF THE TOWNS', ['node', 'gates/the_round_of_the_towns_gate.js'],
+     "WORLD 19 gate, 12/1 (VAMILY rule 504(a), Paolo 12/1: 'make it clear it takes a certain amount of time for quests to recharge and settlements to get new "
+     "recruits... you plan your route'). One refill clock (engine/bohemia_town_clock.js, records/target/bb/town_clock.json, Battle Brothers' settlement.nut): new "
+     "men every 2 days (3 / 5 / 7 by size), new stock every 3 days, each town on its own day, the jobs' numbers for JOBS 3. C1 the data; C2 the clock steady, the "
+     "next within its days, since() exact, the towns spread (PLANTED: one world clock); C3 the page wiring, no copy; on the demo (the stranger's game) P1 a town's "
+     "men are the clock's count and its keepers say the clock's days, P2 the map's plate says NEW MEN once they came and a held finger says when, P3 nothing "
+     "threw. About 1 min", True),
     ('THE TIME OF NIGHT', ['node', 'gates/the_time_of_night_gate.js'],
      "WORLD 19 gate, 11/30 (WORLD 17's NEXT: 'lit at dusk, most houses dark past one in the morning, the gangs' blocks and the Strip on all night, the fires last "
      "longest'; rules 485(a), 482(b), 480(c), 495). The map's one lights picture keeps the hour, edited in place a budget a frame (no repaint, no second layer). "

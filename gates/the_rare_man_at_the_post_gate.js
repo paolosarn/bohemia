@@ -131,7 +131,7 @@ const FITS = () => { const sh = document.getElementById('sheet'); return { sw: s
     if (!sf) { ok('R5 a town through the map\'s door', false, JSON.stringify(town)); throw new Error('no town'); }
     /* the first week from the map's own day whose post holds a rare man; the map's clock is set to it and the town entered again */
     const wk = await sf.evaluate(() => { const d0 = (BohemiaSettlement.state.mapDay | 0) || 1, n = BohemiaSettlement.recruits().length;
-      for (let w = Math.floor(d0 / 7); w < Math.floor(d0 / 7) + 600; w++) { const key = BohemiaSettlement.rareKey(w * 7); for (let i = 0; i < n; i++) if (BohemiaSettlement.rareAt(key, i)) return { w, i, d0 }; } return null; });
+      for (let w = Math.floor(d0 / 7); w < Math.floor(d0 / 7) + 600; w++) { const key = BohemiaSettlement.rareKey(w * 7 + 1); for (let i = 0; i < n; i++) if (BohemiaSettlement.rareAt(key, i)) return { w, i, d0 }; } return null; });   /* the key of the day the map is set to (WORLD 19 12/1, rule 504(a): the men roll every 2 days, so day w*7 and w*7+1 can be two rolls) */
     await sf.evaluate(() => { const l = document.getElementById('leave'); if (l) l.click(); }); await P.waitForTimeout(1200);
     await fr.evaluate((w) => { T.day = w * 7 + 1; if (typeof DAY !== 'undefined' && DAY) DAY.day = w * 7 + 1; }, wk.w);   /* the map hands the town loopDay() = DAY.day */
     sf = await enter();

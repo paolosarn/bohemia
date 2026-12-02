@@ -1,0 +1,28 @@
+{
+ "_about": "THE ROUND OF THE TOWNS (WORLD 19, 12/1/26; VAMILY rule 504(a), Paolo 12/1: 'Battle Brothers is a game that makes me want to hit all the cities looking for recruits. So we have to make it clear to the player that it takes a certain amount of time for quests to recharge and settlements to get new recruits... you plan your route'). One clock for every town's refills, read by engine/bohemia_town_clock.js: the town screen's hall (new men) and shops (new stock), JOBS 3's board (504(d): the jobs run out and come back), ECONOMY 6's stock. Draft, the numbers TUNING's to move.",
+ "draft": true,
+ "source": "Battle Brothers' own scripts, scripts/entity/world/settlement.nut, read 12/1 for VAMILY rule 504 (the recruits re-roll every 2 days, the shops restock every 3 days, the men for hire 3, 5 or 7 by size plus one per attached place) and scripts/factions/settlement_faction.nut (504(d): jobs at once by size, the days before a new one); the size and slot counts agree with records/BOHEMIA_BATTLE_BROTHERS_THE_TOWN_MIX_12_1_26.md s2 ('hiring roster minimum 3 / 5 / 7 by size; the maximum is that minimum plus one per active attached location')",
+ "recruits_days": 2,
+ "stock": "ECONOMY SIX's clock, not this file's (rule 495(b), one clock a thing): engine/bohemia_stall_prices.js shopClock over records/target/bb/stall_prices.json shop_restock (every 3 days, each place its own). BohemiaTownClock reads it; the page hands that file in as F.stall.",
+ "men": {
+  "camp": 3,
+  "town": 5,
+  "fortress": 7
+ },
+ "men_per_attached": 1,
+ "_men": "our camp is Battle Brothers' small place, our town its medium, our fortress its large (records/target/bb/town_mix.json size_of_tier); no town of ours has attached places yet, so plus none",
+ "jobs": {
+  "_for": "JOBS 3 builds 504(d) on this clock (the board is theirs); the numbers stand here so the board and the town screen read one place",
+  "most_at_once": {
+   "camp": 1,
+   "town": 2,
+   "fortress": 3
+  },
+  "days_before_a_new_one": {
+   "camp": 5,
+   "town": 4,
+   "fortress": 3
+  }
+ },
+ "phase": "each town's clock is set by its own name (the world seed's hash, modulo the days), so the towns refill on different days and his round has an order: Battle Brothers keeps a timer per settlement, not one for the world"
+}

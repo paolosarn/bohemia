@@ -54,7 +54,7 @@
     /* __A_NEW_VALLEY_EVERY_GAME__ (WORLD 6, rule 318): a seeded campaign's boss signs and places come off its code, so the same code is the same world */
     var ws = null; try { if (root.WORLD_SEED && root.BohemiaWorldSeed) ws = root.BohemiaWorldSeed.hash(root.WORLD_SEED + ':bosses'); } catch (e) {}
     return { v: 1, seed: ws != null ? ws : (Math.floor(Math.random() * 0x7fffffff) ^ (Date.now() & 0x7fffffff)) >>> 0, pins: [], crosses: [], deadSeen: {},
-      boss: { i: 0, sign: null, found: {}, fallen: {} }, open: [], lit: [], places: [], fighting: null, prices: {}, heard: {}, shops: {} };
+      boss: { i: 0, sign: null, found: {}, fallen: {} }, open: [], lit: [], places: [], fighting: null, prices: {}, heard: {}, shops: {}, visited: {} };
   }
   function load() {
     var st = null; try { st = JSON.parse(root.localStorage.getItem(KEY) || 'null'); } catch (e) { st = null; }
@@ -65,6 +65,7 @@
     S.fighting = null;   /* a fight is never carried across a reload: the fight saves at its start (rule 233) and comes home once */
     if (!S.prices || typeof S.prices !== 'object') S.prices = {}; if (!S.heard || typeof S.heard !== 'object') S.heard = {};
     if (!S.shops || typeof S.shops !== 'object') S.shops = {};   /* WORLD 19 (rule 503): what each town he walked into had */
+    if (!S.visited || typeof S.visited !== 'object') S.visited = {};   /* WORLD 19 (rule 504(a)): the day he was last in each town */
     openMap();
     if (!st) seedDead();
   }
@@ -575,6 +576,16 @@
     S.shops[place] = { open: open.slice(), at: Array.isArray(at) ? [at[0] | 0, at[1] | 0] : null, day: day() };
     save(); return true;
   }
+  /* (7) THE ROUND OF THE TOWNS (WORLD 19, 12/1, rule 504(a)): the day he was last in a town, so the map can say what came in since */
+  function visitedSeen(place, dayN, at) {
+    if (!S || !place) return false;
+    S.visited[place] = { day: +dayN || 0, at: Array.isArray(at) ? [at[0] | 0, at[1] | 0] : null }; save(); return true;
+  }
+  function visitedAt(x, y) {
+    if (!S || !S.visited) return null; var best = null, bd = 3;
+    for (var n in S.visited) { var e = S.visited[n]; if (!e || !e.at) continue; var d = cheb(x, y, e.at[0], e.at[1]); if (d < bd) { bd = d; best = n; } }
+    return best;
+  }
   function shopsAt(x, y) {
     if (!S || !S.shops) return null; var best = null, bd = 3;
     for (var n in S.shops) { var e = S.shops[n]; if (!e || !e.at) continue; var d = cheb(x, y, e.at[0], e.at[1]); if (d < bd) { bd = d; best = { name: n, open: e.open, day: e.day }; } }
@@ -718,6 +729,9 @@
     var tw = shopsAt(b[0], b[1]);   /* (6) a town he has walked into: what it had */
     if (tw) { var sl = document.createElement('div'); sl.dataset.k = 'shops'; sl.style.cssText = 'margin:0 2px 6px;color:#d8b657;max-width:260px;line-height:1.35';
       sl.textContent = shopsLine(tw); MENU.appendChild(sl); }
+    var vn = visitedAt(b[0], b[1]), cl = null; try { cl = vn && root.townClockLine ? root.townClockLine(vn) : null; } catch (e) { cl = null; }   /* (7) when it refills */
+    if (cl) { var cle = document.createElement('div'); cle.dataset.k = 'clock'; cle.style.cssText = 'margin:0 2px 6px;color:#e8dcc0;opacity:0.85;max-width:260px;line-height:1.35';
+      cle.textContent = (tw ? '' : String(vn).toUpperCase() + ': ') + cl; MENU.appendChild(cle); }
     MENU.appendChild(head);
     var rowEl = document.createElement('div'); rowEl.style.cssText = 'display:flex;gap:4px';
     KINDS.forEach(function (k) {
@@ -791,7 +805,9 @@
     /* (5) where it sells best: the stash calls sellMarks(id) and sellMarks(null); the feed calls priceHeard */
     sellMarks: sellMarks, sellRank: sellRank, priceHeard: priceHeard, pricesSeen: pricesSeen, knownPrice: function (p, g) { return S ? knownPrice(p, g) : null; },
     /* (6) what a town he walked into had (WORLD 19, rule 503) */
-    shopsSeen: shopsSeen, shopsAt: shopsAt, shopsLine: shopsLine
+    shopsSeen: shopsSeen, shopsAt: shopsAt, shopsLine: shopsLine,
+    /* (7) the day he was last in each town (WORLD 19, rule 504(a)) */
+    visitedSeen: visitedSeen, visitedAt: visitedAt
   };
   root.mapSellMarks = sellMarks; root.mapPriceHeard = priceHeard;
 })(typeof window !== 'undefined' ? window : this);

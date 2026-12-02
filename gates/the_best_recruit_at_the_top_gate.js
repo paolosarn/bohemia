@@ -95,13 +95,15 @@ const HALL = () => { const S = BohemiaSettlement, R = S.recruits(), med = S.hall
 
     /* ---- C2, C3, C5, C6 over many halls on the phone ---- */
     const halls = [], places = [['camp', 'DRY WELL'], ['camp', 'SALT CAMP'], ['town', 'BLUE DIAMOND'], ['town', 'GOODSPRINGS'], ['fortress', 'NELLIS GATE'], ['fortress', 'THE CHURCH']];
-    for (const [tier, name] of places) for (let w = 0; w < 6; w++) halls.push(Object.assign({ tier, name, w }, await openHall(p, name, tier, 1 + w * 7, true)));
+    /* WORLD 19 12/1 (rule 504(a)): ten weeks, was six. The men now roll every 2 days, 3 / 5 / 7 of them, so the old 36 halls drew a new
+       sample, and C6's floor of a quarter melee sat inside one sample's luck (39 of 167, 23%, where 600 men measure 29.7%, main 28.8%) */
+    for (const [tier, name] of places) for (let w = 0; w < 10; w++) halls.push(Object.assign({ tier, name, w }, await openHall(p, name, tier, 1 + w * 7, true)));
     const men = [].concat(...halls.map(h => h.cards));
     const before = (a, b) => b.rank > a.rank + 1e-12 || (Math.abs(b.rank - a.rank) <= 1e-12 && b.ceil > a.ceil + 1e-9);   /* b should have stood above a */
     const disorder = halls.filter(h => h.cards.some((c, i) => i && before(h.cards[i - 1], c)));
     const wrong = men.filter(c => c.ceil == null || Math.abs(c.ceil - c.again) > 1e-9 || Math.abs(c.rank - c.againRank) > 1e-12 || c.kind !== c.againKind || !/^CEILING/.test(c.words) || !/(MELEE|GUN)/.test(c.words)
       || c.score !== Math.min(99, Math.floor(100 * c.rank)) || c.onBar !== c.score || c.fillOff > 1 || !/BETTER THAN \d+ OF 100/.test(c.title) || c.price !== c.btn || !c.btn);
-    ok('*** C2 THE BEST AT THE ABSOLUTE TOP *** (phone, a real tap on the door): ' + halls.length + ' halls at camps, towns and fortresses over six weeks, ' + men.length + ' men, every hall by the ceiling, highest first; every card CEILING as a bar (his rank among the posts\' roll on it, the fill to it within a pixel, the exact figures a long press away), his kind and his price, the Hire button\'s',
+    ok('*** C2 THE BEST AT THE ABSOLUTE TOP *** (phone, a real tap on the door): ' + halls.length + ' halls at camps, towns and fortresses over ten weeks, ' + men.length + ' men, every hall by the ceiling, highest first; every card CEILING as a bar (his rank among the posts\' roll on it, the fill to it within a pixel, the exact figures a long press away), his kind and his price, the Hire button\'s',
       halls.every(h => h.bar || h.cards.length < 2) && men.length >= 80 && disorder.length === 0 && wrong.length === 0, (disorder.length ? 'out of order: ' + disorder.map(h => h.name + ' w' + h.w).join(', ') + '; ' : '') + (wrong.length ? 'wrong: ' + JSON.stringify(wrong[0]).slice(0, 240) : 'example ' + (halls[2].cards[0] || {}).words));
 
     /* C3 the bargain and the why, against the hall's own medians worked here */
@@ -136,7 +138,7 @@ const HALL = () => { const S = BohemiaSettlement, R = S.recruits(), med = S.hall
       return out; });
     /* a fortress week where he stands: his card in the order like any man */
     const rw = await p.evaluate(() => { const S = BohemiaSettlement; S.open({ place: { name: 'NELLIS GATE', tier: 'fortress' }, traits: [], day: 1, batteries: 100 });
-      for (let w = 0; w < 400; w++) { const key = S.rareKey(w * 7); for (let i = 0; i < 6; i++) if (S.rareAt(key, i)) return w; } return null; });
+      for (let w = 0; w < 400; w++) { const key = S.rareKey(w * 7 + 1); for (let i = 0; i < 6; i++) if (S.rareAt(key, i)) return w; } return null; });   /* the key of the day the hall is opened on (WORLD 19 12/1: the men roll every 2 days, rule 504(a), so day w*7 and w*7+1 can be two rolls) */
     const rh = rw == null ? null : await openHall(p, 'NELLIS GATE', 'fortress', rw * 7 + 1, true), rc = rh && rh.cards.find(c => c.rare);
     const ordered = h => h.cards.every((c, i) => !i || !(c.rank > h.cards[i - 1].rank + 1e-12 || (Math.abs(c.rank - h.cards[i - 1].rank) <= 1e-12 && c.ceil > h.cards[i - 1].ceil + 1e-9)));
     ok('C6 THE RARE MAN AT HIS RATE: ' + rate.town + ' and ' + rate.fortress + ' slots in 100 at a town and a fortress over 500 weeks, ' + rate.camp + ' at a camp; when he stands (week ' + rw + ') his card is in the order by his ceiling (' + (rc ? rc.score + ' of 100, place ' + (rh.cards.indexOf(rc) + 1) + ' of ' + rh.cards.length : 'not found') + ')',
