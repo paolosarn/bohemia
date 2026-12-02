@@ -1,0 +1,7 @@
+01:09:04 in the first town after 39 s 
+01:09:09 first town {"name":"Anarchists","x":50,"y":8}
+01:09:11 STEP LEAVE the first town | answered true 2.2 s | fps 28.7 worst 350 over50 6 longest [296,"BOHEMIA_DEMO.html"] | said [] | more null
+01:09:16 LANDING {"stop":"MOB","land":[52,48],"open":false,"own":{"water":0,"rafts":1,"boats":0,"piers":0,"ride":0},"z26":{"water":0,"rafts":1,"boats":0,"piers":0,"ride":0}}
+01:09:16 LANDING {"stop":"REDS","land":[52,41],"open":false,"own":{"water":0,"rafts":2,"boats":0,"piers":0,"ride":0},"z26":{"water":0,"rafts":2,"boats":0,"piers":0,"ride":0}}
+01:09:17 THE WASH {"cells":145,"open":39,"under":106,"openInTheDark":39,"stops":2}
+01:09:17 page errors 0 | trouble []

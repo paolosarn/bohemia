@@ -1,0 +1,96 @@
+{
+ "page": "slices/BOHEMIA_DEMO.html",
+ "day": 40,
+ "clout": 500,
+ "who": {
+  "strength": {
+   "strength": 141,
+   "levels": 120,
+   "kit": 21,
+   "men": 5,
+   "counted": 5,
+   "armourRead": true
+  },
+  "men": [
+   "YOU L8",
+   "DESI L8",
+   "RAUL L8",
+   "TITO L8",
+   "BOOKIE L8"
+  ]
+ },
+ "rows": [
+  {
+   "door": "hunt:casino_security_bot",
+   "fired": "no hunter made (true)",
+   "fight": null
+  },
+  {
+   "door": "card:scavenger_shakedown",
+   "fired": {
+    "card": "scavenger_shakedown"
+   },
+   "fight": {
+    "them": 10,
+    "mine": 5,
+    "kinds": {
+     "brigand_leader": 1,
+     "brigand_marauder": 4,
+     "brigand_marksman": 4,
+     "brigand_thug": 1
+    },
+    "champ": 1,
+    "boss": 0,
+    "theirHp": 895,
+    "theirArmour": 2190,
+    "myHp": 481,
+    "myArmour": 2100,
+    "faction": "brigands",
+    "days": 90,
+    "result": "lost",
+    "lost": {
+     "dead": 1,
+     "down": 4,
+     "fled": 0
+    }
+   }
+  },
+  {
+   "door": "card:patrols_collide",
+   "fired": {
+    "card": "patrols_collide"
+   },
+   "fight": {
+    "them": 7,
+    "mine": 1,
+    "kinds": {
+     "watch_captain": 1,
+     "watch_siren": 1,
+     "watch_bowman": 5
+    },
+    "champ": 0,
+    "boss": 0,
+    "theirHp": 370,
+    "theirArmour": 410,
+    "myHp": 99,
+    "myArmour": 420,
+    "faction": "watch",
+    "days": 67,
+    "result": "lost",
+    "lost": {
+     "dead": 0,
+     "down": 1,
+     "fled": 0
+    }
+   }
+  },
+  {
+   "door": "card:toll_crew",
+   "fired": {
+    "card": "toll_crew"
+   },
+   "fight": null
+  }
+ ],
+ "errs": []
+}

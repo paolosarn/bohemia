@@ -1,0 +1,9 @@
+00:35:55 the company {"strength":{"strength":141,"levels":120,"kit":21,"men":5,"counted":5,"armourRead":true},"men":["YOU L8","DESI L8","RAUL L8","TITO L8","BOOKIE L8"]} day 40 clout 500 page slices/BOHEMIA_ALPHA_0_9.html
+00:35:58 DOOR band:patrol | fired {"party":"Custom:patrol:62,62","faction":"Custom","sized":8} | THEIRS 8 vs HIS 5 | kinds {"brigand_leader":1,"brigand_raider":3,"brigand_thug":3,"brigand_marksman":1} | blood+armour theirs 550+874 his 481+2100 | dressed d40
+00:36:34   ended won his men {"dead":0,"down":0,"fled":0}
+00:36:44 DOOR band:crew | fired {"party":"Caravans:crew:82,58","faction":"Caravans","sized":8} | THEIRS 8 vs HIS 5 | kinds {"brigand_leader":1,"brigand_marauder":1,"brigand_marksman":3,"brigand_thug":1,"brigand_raider":2} | blood+armour theirs 600+1296 his 481+2100 | dressed d40
+00:37:55   ended won his men {"dead":0,"down":2,"fled":0}
+00:38:47 DOOR band:caravan | fired {"party":"Anarchists:caravan:58,17","faction":"Anarchists","sized":6} | NO FIGHT CAME
+00:38:49 DOOR card:scavenger_shakedown | fired {"card":"scavenger_shakedown"} | THEIRS 3 vs HIS 5 | kinds {"short_faced_bear":3} | blood+armour theirs 1500+0 his 477+2100 | dressed d90
+00:39:29   ended lost his men {"dead":0,"down":5,"fled":0}
+00:39:36 page errors 0

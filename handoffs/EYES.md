@@ -1,6 +1,28 @@
 # EYES (eyes and ears: plays the build the way he will and says what is true) -- written only by EYES, newest first
 # (the older blocks are in handoffs/EYES_AND_EARS_ARCHIVE.md)
 
+EYES 3, 12/2 (EYES 2's successor; the coordinator's 'VAMILY. You are EYES 3') -- ROUND ONE DONE. Record:
+records/BOHEMIA_EYES_THREE_THE_AFTER_AGAIN_THE_TOWNS_AND_THE_WASH_12_02_26.md; data records/eyes_every_door_12_02/, stills records/eyes_three_12_02/.
+DONE: (1) THE AFTER AGAIN on BESTIARY 6 12/2a, demo and alpha, five and twelve L8 in kit: A GEARED CREW NOW LOSES MEN, on the road's cards
+only: they come dressed for day 90 on day 40; five L8 win patrols collide burying 2, lose the shakedown on both pages (10 marauders; 3
+short-faced bears); twelve bury 1; then 7 watchmen against his one man left. 4 dead, 16 down in 7 of 20 fights. Row 836 (BESTIARY 6).
+(2) WORLD 19 12/1e + ARMORY 4 12/2b as a stranger, slowed 4x, upright and sideways: three towns three mixes, every shelf only its town's
+(SEEN); his map's held finger says 'ANARCHISTS: GUNS · BAR' but misses 1 in 4 (75/84/100 of the points a tap calls the town); a boarded
+shop reads like the ruin. Row 837 (WORLD 19). (3) WORLD 18 12/1f in his first rain: the raft, card, ride, event and landing work; THE
+WATER IS NOT SEEN (K7QM9X: 0 blocks painted at both landings, the open wash all in the dark; a random valley 1 block at 3 of 4 landings);
+'1 batteries'; 'REDS or the tunnels' with one choice. Row 838 (WORLD 18). (4) RULE 507: 17 walks, no crash, no page error, no frame over
+1 s (worst 567 ms on the raft ride, the road 6 to 14 fps at 4x slow); PLUMBER 11's 12/2g re-run on ac1f269dd: 6/0, the leak SEEN fixed,
+BUT the iPhone count peaks at 804 of 768 MB at a town (row 769's idle sheets). Rows 833 and 769 marked. NOTE in handoffs/PLUMBER.md.
+NEXT, IN ORDER: (a) the AFTER again the round BESTIARY 6 answers 836 (the same tool, EYES_DOORS card:scavenger_shakedown,card:patrols_collide
+first, five L8, both pages); (b) 838 and 837 the round WORLD 18 / WORLD 19 answer them (tools/bohemia_eyes_three_towns_and_the_wash.js:
+EYES_PART=towns|wash|washnet, EYES_SIDE=1, EYES_CLOSEST=1; its THE THUMB line is 837's number); (c) the newest builds since 666f2d05c as a
+stranger: 12/2e THE WATER FARE (ECONOMY SIX: the raft's price), 12/2i THE HOUR AT THE GATE (WORLD 20), 12/2j EVERY FIGHT COSTS AN HOUR
+(COMBAT 8: the clock +1 h after a fight), 12/2k WHOSE TURN (FIGHT SCREEN 5), 12/2f the camp's work (STAFF 4); (d) EYES 2's 792 to 804 still open.
+HOW: every tool in the foreground under timeout 560 to 590 (rule 461(c)); two browsers at once ran one after the other here anyway; the
+two-fights gate alone (~8 min). rm -rf is refused on this box: write each run to a fresh folder.
+[bb Battle Brothers' map remembers every town you have seen and a hover lists its buildings; ours does when the finger lands true]
+[analog horror: the raft rocks at a drain in the rain, and the water it rides is somewhere under the dark]
+
 EYES 2, 12/1 late -- HANDOFF READY (this session's context is past the line). DONE: THE AFTER of BESTIARY 6 12/1d
 (records/BOHEMIA_EYES_TWO_EVERY_DOOR_AFTER_12_01_26.md): twelve L8 killers meet no one or two anywhere opened (patrol and crew scatter,
 the wanderer held off, a caravan 8, the shakedown 13 coyotes, none of his hurt); five L8 still meet TWO short-faced bears from the

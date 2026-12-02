@@ -1,0 +1,264 @@
+{
+ "side": false,
+ "cpu": 4,
+ "towns": [
+  {
+   "name": "Anarchists",
+   "how": "the first town (a new game opens in it)",
+   "mix": {
+    "place": "Anarchists",
+    "mix": [
+     "smith",
+     "bar"
+    ],
+    "order": [
+     "hall",
+     "board",
+     "stall",
+     "bar",
+     "smith",
+     "lot",
+     "build"
+    ],
+    "boxes": [
+     "stall",
+     "hall",
+     "board",
+     "bar",
+     "smith",
+     "lot",
+     "build"
+    ],
+    "boarded": [
+     "armourer",
+     "barber",
+     "clinic"
+    ]
+   },
+   "shelves": [
+    {
+     "k": "smith",
+     "sheet": "× EFRAIN ESCOBAR, THE SMITH Keep your hands off my tools if you have been near the clinic. MEND YOUR GEAR Nothing of yours is broken. THEIR SHELF 400 150 138 138 138 94 63 59 45 29 YOUR BAG 0 / 36 NO JUNK IN YOUR BAG what you keep says KEEP Tap a piece to see it on your men. Tap it twice to buy it. Buy it",
+     "stock": {
+      "arms": [
+       "weapon:solid framing hammer",
+       "weapon:beat-up box smg",
+       "weapon:beat-up ranch ar",
+       "weapon:beat-up snub revolver",
+       "weapon:extension cord",
+       "weapon:beat-up tow chain",
+       "weapon:beat-up scoped deer rifle",
+       "weapon:pipe smg",
+       "weapon:good rebar spear"
+      ],
+      "smith": [
+       "weapon:good claymore",
+       "weapon:box cutter",
+       "weapon:broom bayonet",
+       "weapon:good bottles",
+       "weapon:good pole hook",
+       "weapon:barbed wire",
+       "weapon:solid sledge",
+       "weapon:night-sight ar",
+       "weapon:good cleaver",
+       "weapon:beat-up fire axe"
+      ],
+      "armourer": []
+     }
+    }
+   ],
+   "boarded": [
+    "armourer",
+    "barber",
+    "clinic"
+   ],
+   "pic": "01_town_1_Anarchists_the_town_as_it_opens.png"
+  },
+  {
+   "name": "Church",
+   "how": "a finger on the town where the map draws it (186,392)",
+   "blocks": 9,
+   "mix": {
+    "place": "Church",
+    "mix": [
+     "bar",
+     "clinic"
+    ],
+    "order": [
+     "hall",
+     "board",
+     "stall",
+     "bar",
+     "clinic",
+     "lot",
+     "build"
+    ],
+    "boxes": [
+     "clinic",
+     "stall",
+     "hall",
+     "board",
+     "bar",
+     "lot",
+     "build"
+    ],
+    "boarded": [
+     "smith",
+     "armourer",
+     "barber"
+    ]
+   },
+   "shelves": [],
+   "boarded": [
+    "smith",
+    "armourer",
+    "barber"
+   ],
+   "pic": "05_town_2_Church_the_town_as_it_opens.png"
+  },
+  {
+   "name": "Caravans",
+   "how": "a finger on the town where the map draws it (42,275)",
+   "blocks": 13,
+   "mix": {
+    "place": "Caravans",
+    "mix": [
+     "armourer",
+     "bar",
+     "barber",
+     "clinic"
+    ],
+    "order": [
+     "hall",
+     "board",
+     "stall",
+     "bar",
+     "armourer",
+     "barber",
+     "clinic",
+     "lot",
+     "build"
+    ],
+    "boxes": [
+     "clinic",
+     "barber",
+     "stall",
+     "board",
+     "hall",
+     "armourer",
+     "bar",
+     "lot",
+     "build"
+    ],
+    "boarded": [
+     "smith"
+    ]
+   },
+   "shelves": [
+    {
+     "k": "armourer",
+     "sheet": "× DANTE MARSH, THE ARMOURER Sold three pieces before noon at market prices. Market day does that. MEND YOUR GEAR Nothing of yours is broken. THEIR SHELF 250 175 156 75 63 56 31 28 21 19 YOUR BAG 0 / 36 NO JUNK IN YOUR BAG what you keep says KEEP Tap a piece to see it on your men. Tap it twice to buy it. Buy it",
+     "stock": {
+      "arms": [
+       "body:a static listener's padded vest",
+       "body:rotted plate-coat full riot armour",
+       "body:a long chain plate carrier",
+       "head:a dog man's riot helmet",
+       "head:a chromed full riot helm",
+       "head:a plain full riot helm",
+       "shield:a police riot shield",
+       "shield:a border riot shield"
+      ],
+      "smith": [],
+      "armourer": [
+       "body:a leather plate carrier",
+       "body:a doubled old-army plate carrier",
+       "body:a hide-and-bone padded vest",
+       "body:a contract man's plate carrier",
+       "head:a chromed closed flat-top full riot helm",
+       "head:a rusty-chain nose-guard riot helmet",
+       "head:a rotted closed flat-top full riot helm",
+       "head:a gas-mask hard hat",
+       "shield:a cracked riot shield",
+       "shield:a cop car door"
+      ]
+     }
+    }
+   ],
+   "boarded": [
+    "smith"
+   ],
+   "pic": "08_town_3_Caravans_the_town_as_it_opens.png"
+  }
+ ],
+ "heldFinger": [
+  {
+   "town": "Anarchists",
+   "block": [
+    50,
+    8
+   ],
+   "finger": [
+    312,
+    298
+   ],
+   "menu": "ANARCHISTS: GUNS · BAR PIN IT CAMP DANGER LOOT SHOP WORD",
+   "remembered": {
+    "name": "Anarchists",
+    "open": [
+     "smith",
+     "bar"
+    ],
+    "day": 1
+   },
+   "pic": "11_held_finger_on_Anarchists.png"
+  },
+  {
+   "town": "Church",
+   "block": [
+    58,
+    17
+   ],
+   "finger": [
+    300,
+    376
+   ],
+   "menu": "CHURCH: BAR · DOCTOR PIN IT CAMP DANGER LOOT SHOP WORD",
+   "remembered": {
+    "name": "Church",
+    "open": [
+     "bar",
+     "clinic"
+    ],
+    "day": 1
+   },
+   "pic": "12_held_finger_on_Church.png"
+  },
+  {
+   "town": "Caravans",
+   "block": [
+    43,
+    19
+   ],
+   "finger": [
+    150,
+    316
+   ],
+   "menu": "CARAVANS: ARMOUR · BAR · BARBER · DOCTOR PIN IT CAMP DANGER LOOT SHOP WORD",
+   "remembered": {
+    "name": "Caravans",
+    "open": [
+     "armourer",
+     "bar",
+     "barber",
+     "clinic"
+    ],
+    "day": 1
+   },
+   "pic": "13_held_finger_on_Caravans.png"
+  }
+ ],
+ "menu": "Anarchists: ANARCHISTS: GUNS · BAR PIN IT CAMP DANGER LOOT SHOP WORD | Church: CHURCH: BAR · DOCTOR PIN IT CAMP DANGER LOOT SHOP WORD | Caravans: CARAVANS: ARMOUR · BAR · BARBER · DOCTOR PIN IT CAMP DANGER LOOT SHOP WORD",
+ "trouble": [],
+ "errs": []
+}

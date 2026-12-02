@@ -1,0 +1,126 @@
+{
+ "page": "slices/BOHEMIA_DEMO.html",
+ "day": 40,
+ "clout": 500,
+ "who": {
+  "strength": {
+   "strength": 338.4,
+   "levels": 288,
+   "kit": 50.4,
+   "men": 12,
+   "counted": 12,
+   "armourRead": true
+  },
+  "men": [
+   "YOU L8",
+   "DESI L8",
+   "RAUL L8",
+   "TITO L8",
+   "BOOKIE L8",
+   "OSO L8",
+   "MARCOS L8",
+   "CHEWY L8",
+   "LALO L8",
+   "GRIZ L8",
+   "DEUCE L8",
+   "NENO L8"
+  ]
+ },
+ "rows": [
+  {
+   "door": "hunt:casino_security_bot",
+   "fired": "no hunter made (true)",
+   "fight": null
+  },
+  {
+   "door": "card:scavenger_shakedown",
+   "fired": {
+    "card": "scavenger_shakedown"
+   },
+   "fight": {
+    "them": 16,
+    "mine": 12,
+    "kinds": {
+     "brigand_leader": 1,
+     "brigand_raider": 3,
+     "brigand_marksman": 4,
+     "brigand_thug": 1,
+     "brigand_marauder": 7
+    },
+    "champ": 0,
+    "boss": 0,
+    "theirHp": 1425,
+    "theirArmour": 3464,
+    "myHp": 1191,
+    "myArmour": 5040,
+    "faction": "brigands",
+    "days": 90,
+    "result": "won",
+    "lost": {
+     "dead": 0,
+     "down": 1,
+     "fled": 0
+    }
+   }
+  },
+  {
+   "door": "card:patrols_collide",
+   "fired": {
+    "card": "patrols_collide"
+   },
+   "fight": {
+    "them": 11,
+    "mine": 12,
+    "kinds": {
+     "keeper_feral": 1,
+     "keeper_reaver": 6,
+     "keeper_drummer": 2,
+     "keeper_thrall": 2
+    },
+    "champ": 1,
+    "boss": 0,
+    "theirHp": 1322,
+    "theirArmour": 1579,
+    "myHp": 1189,
+    "myArmour": 5040,
+    "faction": "keepers",
+    "days": 90,
+    "result": "won",
+    "lost": {
+     "dead": 1,
+     "down": 1,
+     "fled": 0
+    }
+   }
+  },
+  {
+   "door": "hunt:bounty_squad",
+   "fired": {
+    "hunter": "caught",
+    "sized": 15
+   },
+   "fight": {
+    "them": 5,
+    "mine": 11,
+    "kinds": {
+     "feral_bull": 5
+    },
+    "champ": 0,
+    "boss": 0,
+    "theirHp": 2500,
+    "theirArmour": 0,
+    "myHp": 1093,
+    "myArmour": 4620,
+    "faction": "bulls",
+    "days": 90,
+    "result": "won",
+    "lost": {
+     "dead": 0,
+     "down": 0,
+     "fled": 0
+    }
+   }
+  }
+ ],
+ "errs": []
+}

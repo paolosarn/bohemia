@@ -1,0 +1,89 @@
+{
+ "side": false,
+ "cpu": 4,
+ "part": "washnet",
+ "steps": [
+  {
+   "name": "LEAVE the first town",
+   "answered": true,
+   "secs": 2.2,
+   "frames": {
+    "fps": 28.7,
+    "worst": 350,
+    "over50": 6,
+    "longest": [
+     296,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "@nightshiftNight Shift. A ne",
+    "PLAY2x",
+    "HEAL",
+    "CREW",
+    "RELATIONS",
+    "SETTINGS"
+   ],
+   "pic": "01_LEAVE_the_first_town.png"
+  },
+  {
+   "name": "every raft landing in the first rain",
+   "rows": [
+    {
+     "stop": "MOB",
+     "land": [
+      52,
+      48
+     ],
+     "open": false,
+     "own": {
+      "water": 0,
+      "rafts": 1,
+      "boats": 0,
+      "piers": 0,
+      "ride": 0
+     },
+     "z26": {
+      "water": 0,
+      "rafts": 1,
+      "boats": 0,
+      "piers": 0,
+      "ride": 0
+     }
+    },
+    {
+     "stop": "REDS",
+     "land": [
+      52,
+      41
+     ],
+     "open": false,
+     "own": {
+      "water": 0,
+      "rafts": 2,
+      "boats": 0,
+      "piers": 0,
+      "ride": 0
+     },
+     "z26": {
+      "water": 0,
+      "rafts": 2,
+      "boats": 0,
+      "piers": 0,
+      "ride": 0
+     }
+    }
+   ],
+   "net": {
+    "cells": 145,
+    "open": 39,
+    "under": 106,
+    "openInTheDark": 39,
+    "stops": 2
+   }
+  }
+ ],
+ "errs": [],
+ "trouble": []
+}

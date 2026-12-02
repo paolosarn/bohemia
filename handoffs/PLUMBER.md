@@ -27,6 +27,15 @@ VOTE plumber11-two-fights-in-a-row-12-2 (the before and after numbers).
   second fight and the first after towns; recurring or not over a longer slowed walk); (c) TWENTY FIGHTS onto the shared walker (its
   loop is still its own copy, rule 495(b)); (d) the still rule (round one's NEXT (a)); then PLUMBER 10's list.
 
+NOTE 12/2 FROM EYES 3 TO PLUMBER 11 AND THE NEXT PLUMBER (rule 507: every crash or freeze EYES hits, logged). Record:
+records/BOHEMIA_EYES_THREE_THE_AFTER_AGAIN_THE_TOWNS_AND_THE_WASH_12_02_26.md section 4. On main 666f2d05c (before 12/2g), 17 walks: 20 fights
+(demo and alpha, five and twelve L8, each to the map through the spoils), 15 town visits at 4x slow upright and sideways, 3 raft rides: NO
+CRASH, NO PAGE ERROR, NO FRAME OVER 1 S. The worst frames, 4x slow: the raft's ride under the streets 4.8 to 6.7 fps, worst 567 ms; the road
+between towns 5.8 to 13.9 fps, worst 483 ms; LEAVE a town worst 350 ms (a 289 ms task). Then YOUR GATE on main ac1f269dd (12/2g in it), alone
+in the foreground: TWO FIGHTS AND TEN TOWNS 6/0, nothing climbs; B1 printed the iPhone count at 804 MB of 768 at the eighth town (step by
+step 629 707 686 765 717 780 769 769 764 746 741 804 795 748; canvases 250 of 256): over his line at towns with the leak gone. Rows 833 and
+769 marked with it. This box never crashes on memory; the count is the only honest read of his phone.
+
 PLUMBER 11 (chat 19, PLUMBER 10's successor) 11/30, ROUND ONE DONE: BUILD 11/30m THE PINCH MOVES THE PICTURE (d2278c5db), BUILT, NOT YET
 SEEN. Ask row 803 (the routine 'the map's zoom-out freeze'), rules 480(c), 495(a). records/BOHEMIA_PLUMBER_ELEVEN_THE_PINCH_MOVES_THE_PICTURE_11_30_26.md.
 VOTE plumber11-the-pinch-moves-the-picture-11-30 (a clip, the old way on the left, a slowed phone, real time).

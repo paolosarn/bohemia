@@ -1,0 +1,8 @@
+00:40:22 the company {"strength":{"strength":338.4,"levels":288,"kit":50.4,"men":12,"counted":12,"armourRead":true},"men":["YOU L8","DESI L8","RAUL L8","TITO L8","BOOKIE L8","OSO L8","MARCOS L8","CHEWY L8","LALO L8","GRIZ L8","DEUCE L8","NENO L8"]} day 40 clout 500 page slices/BOHEMIA_ALPHA_0_9.html
+00:41:08 DOOR band:patrol | fired {"party":"Custom:patrol:62,62","faction":"Custom","sized":10} | NO FIGHT CAME
+00:41:11 DOOR band:caravan | fired {"party":"Anarchists:caravan:58,17","faction":"Anarchists","sized":8} | THEIRS 8 vs HIS 12 | kinds {"brigand_leader":1,"brigand_raider":3,"brigand_marksman":3,"brigand_marauder":1} | blood+armour theirs 620+1296 his 1191+5040 | dressed d40
+00:42:03   ended won his men {"dead":0,"down":0,"fled":0}
+00:42:12 DOOR card:scavenger_shakedown | fired {"card":"scavenger_shakedown"} | THEIRS 11 vs HIS 12 | kinds {"orc_warrior":7,"orc_young":2,"heavy_bruiser":2} | blood+armour theirs 2150+5294 his 1191+5040 | dressed d90
+00:43:03   ended won his men {"dead":0,"down":0,"fled":0}
+00:43:54 DOOR card:patrols_collide | fired {"card":"patrols_collide"} | NO FIGHT CAME
+00:43:54 page errors 0

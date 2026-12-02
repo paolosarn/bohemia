@@ -1,0 +1,165 @@
+{
+ "side": false,
+ "cpu": 4,
+ "part": "wash",
+ "steps": [
+  {
+   "name": "LEAVE the first town",
+   "answered": true,
+   "secs": 1.9,
+   "frames": {
+    "fps": 41,
+    "worst": 250,
+    "over50": 3,
+    "longest": [
+     201,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "@nightshiftNight Shift is op",
+    "PLAY2x",
+    "HEAL",
+    "CREW",
+    "RELATIONS",
+    "SETTINGS"
+   ],
+   "pic": "01_LEAVE_the_first_town.png"
+  },
+  {
+   "name": "the rain at the map's own zoom",
+   "answered": true,
+   "secs": 1.9,
+   "frames": {
+    "fps": 32.7,
+    "worst": 150,
+    "over50": 5,
+    "longest": [
+     161,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "@tucson_mesquitemy dad drove",
+    "PLAY2x",
+    "HEAL",
+    "CREW",
+    "RELATIONS",
+    "SETTINGS"
+   ],
+   "pic": "02_the_rain_at_the_map_s_own_zoom.png",
+   "more": {
+    "weather": {
+     "state": "RAIN",
+     "raining": true,
+     "day": 2,
+     "window": [
+      0.655,
+      0.755
+     ]
+    },
+    "flow": 1,
+    "raft": 1
+   }
+  },
+  {
+   "name": "the wash closer (zoom 2.6)",
+   "answered": true,
+   "secs": 3,
+   "frames": {
+    "fps": 27.2,
+    "worst": 217,
+    "over50": 4,
+    "longest": [
+     223,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "said": [
+    "We need a place of our own."
+   ],
+   "buttons": [
+    "@ruthann_prayerextra squash ",
+    "PLAY2x",
+    "HEAL",
+    "CREW",
+    "RELATIONS",
+    "SETTINGS",
+    "LOOK FOR GROUND",
+    "LATER"
+   ],
+   "pic": "03_the_wash_closer_zoom_2_6_.png"
+  },
+  {
+   "name": "a finger on the raft",
+   "answered": false,
+   "secs": 17,
+   "frames": {
+    "fps": 47.5,
+    "worst": 167,
+    "over50": 32,
+    "longest": [
+     189,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "@waterlinedon't reply to it,",
+    "PLAY2x",
+    "HEAL",
+    "CREW",
+    "RELATIONS",
+    "SETTINGS",
+    "TO REDS1 BAT · 11 MIN",
+    "Not today."
+   ],
+   "pic": "04_a_finger_on_the_raft.png",
+   "more": "THE WASH IS RUNNING LALO the tunnel people's raft Water's up. I go where the water goes, REDS or the tunnels, your call. 3 of you, so it's 1 batteries a trip. TO REDS 1 BAT · 11 MIN Not today."
+  },
+  {
+   "name": "the ride: TO REDS1 BAT · 11 MIN",
+   "secs": 7.8,
+   "under": true,
+   "frames": {
+    "fps": 6.7,
+    "worst": 567,
+    "over50": 36,
+    "longest": [
+     132,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "landed": {
+    "last": {
+     "kind": "raft",
+     "from": "MOB",
+     "to": "REDS",
+     "mins": 11,
+     "cells": 7,
+     "early": false,
+     "ev": null,
+     "price": 1
+    },
+    "x": 50,
+    "y": 39,
+    "open": "Reds"
+   },
+   "shots": [
+    "05_the_raft_under_a_street.png",
+    "06_the_raft_riding_4.png"
+   ],
+   "pic": "07_landed.png"
+  }
+ ],
+ "errs": [],
+ "trouble": [
+  {
+   "kind": "NO ANSWER",
+   "at": "a finger on the raft",
+   "secs": 17
+  }
+ ]
+}

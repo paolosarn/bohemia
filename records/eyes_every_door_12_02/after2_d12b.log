@@ -1,0 +1,9 @@
+00:31:24 the company {"strength":{"strength":338.4,"levels":288,"kit":50.4,"men":12,"counted":12,"armourRead":true},"men":["YOU L8","DESI L8","RAUL L8","TITO L8","BOOKIE L8","OSO L8","MARCOS L8","CHEWY L8","LALO L8","GRIZ L8","DEUCE L8","NENO L8"]} day 40 clout 500 page slices/BOHEMIA_DEMO.html
+00:32:09 DOOR hunt:casino_security_bot | fired "no hunter made (true)" | NO FIGHT CAME
+00:32:12 DOOR card:scavenger_shakedown | fired {"card":"scavenger_shakedown"} | THEIRS 16 vs HIS 12 | kinds {"brigand_leader":1,"brigand_raider":3,"brigand_marksman":4,"brigand_thug":1,"brigand_marauder":7} | blood+armour theirs 1425+3464 his 1191+5040 | dressed d90
+00:33:32   ended won his men {"dead":0,"down":1,"fled":0}
+00:33:41 DOOR card:patrols_collide | fired {"card":"patrols_collide"} | THEIRS 11 vs HIS 12 | kinds {"keeper_feral":1,"keeper_reaver":6,"keeper_drummer":2,"keeper_thrall":2} | blood+armour theirs 1322+1579 his 1189+5040 | dressed d90
+00:34:26   ended won his men {"dead":1,"down":1,"fled":0}
+00:34:35 DOOR hunt:bounty_squad | fired {"hunter":"caught","sized":15} | THEIRS 5 vs HIS 11 | kinds {"feral_bull":5} | blood+armour theirs 2500+0 his 1093+4620 | dressed d90
+00:34:55   ended won his men {"dead":0,"down":0,"fled":0}
+00:35:01 page errors 0

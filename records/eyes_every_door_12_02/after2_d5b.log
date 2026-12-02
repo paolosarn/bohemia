@@ -1,0 +1,8 @@
+00:27:17 the company {"strength":{"strength":141,"levels":120,"kit":21,"men":5,"counted":5,"armourRead":true},"men":["YOU L8","DESI L8","RAUL L8","TITO L8","BOOKIE L8"]} day 40 clout 500 page slices/BOHEMIA_DEMO.html
+00:28:02 DOOR hunt:casino_security_bot | fired "no hunter made (true)" | NO FIGHT CAME
+00:28:05 DOOR card:scavenger_shakedown | fired {"card":"scavenger_shakedown"} | THEIRS 10 vs HIS 5 | kinds {"brigand_leader":1,"brigand_marauder":4,"brigand_marksman":4,"brigand_thug":1} | blood+armour theirs 895+2190 his 481+2100 | dressed d90
+00:29:27   ended lost his men {"dead":1,"down":4,"fled":0}
+00:29:37 DOOR card:patrols_collide | fired {"card":"patrols_collide"} | THEIRS 7 vs HIS 1 | kinds {"watch_captain":1,"watch_siren":1,"watch_bowman":5} | blood+armour theirs 370+410 his 99+420 | dressed d67
+00:29:52   ended lost his men {"dead":0,"down":1,"fled":0}
+00:30:44 DOOR card:toll_crew | fired {"card":"toll_crew"} | NO FIGHT CAME
+00:30:44 page errors 0

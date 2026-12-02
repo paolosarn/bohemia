@@ -1,0 +1,9 @@
+01:10:03 in the first town after 40 s 
+01:10:08 first town {"name":"Remnants","x":40,"y":23}
+01:10:11 STEP LEAVE the first town | answered true 2.8 s | fps 10.8 worst 300 over50 6 longest [204,"BOHEMIA_DEMO.html"] | said [] | more null
+01:10:19 LANDING {"stop":"BLUES","land":[59,46],"open":false,"own":{"water":1,"rafts":2,"boats":0,"piers":0,"ride":0},"z26":{"water":1,"rafts":1,"boats":0,"piers":0,"ride":0}}
+01:10:19 LANDING {"stop":"CHURCH","land":[44,48],"open":false,"own":{"water":1,"rafts":3,"boats":0,"piers":0,"ride":0},"z26":{"water":0,"rafts":1,"boats":0,"piers":0,"ride":0}}
+01:10:19 LANDING {"stop":"COLORFUL","land":[19,71],"open":true,"own":{"water":10,"rafts":1,"boats":0,"piers":0,"ride":0},"z26":{"water":10,"rafts":1,"boats":0,"piers":0,"ride":0}}
+01:10:19 LANDING {"stop":"REMNANTS","land":[41,26],"open":false,"own":{"water":1,"rafts":3,"boats":0,"piers":0,"ride":0},"z26":{"water":1,"rafts":2,"boats":0,"piers":0,"ride":0}}
+01:10:20 THE WASH {"cells":150,"open":60,"under":90,"openInTheDark":49,"stops":4}
+01:10:20 page errors 0 | trouble []

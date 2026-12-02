@@ -1,0 +1,10 @@
+01:04:50 in the first town after 38 s 
+01:04:55 first town {"name":"Anarchists","x":50,"y":8}
+01:04:57 STEP LEAVE the first town | answered true 1.9 s | fps 24 worst 250 over50 6 longest [197,"BOHEMIA_DEMO.html"] | said [] | more null
+01:04:58 the first rain by its own clock, him by the landing {"stop":"MOB","id":"w52_48","land":[52,48],"day":2,"min":958,"zoom":null}
+01:05:05 STEP the rain at the map's own zoom | answered true 1.6 s | fps 43.4 worst 100 over50 4 longest [116,"BOHEMIA_DEMO.html"] | said [] | more {"weather":{"state":"RAIN","raining":true,"day":2,"window":[0.655,0.755]},"flow":1,"raft":1}
+01:05:12 STEP the wash closer (zoom 2.6) | answered true 2.9 s | fps 21.6 worst 333 over50 7 longest [347,"BOHEMIA_DEMO.html"] | said ["We need a place of our own."] | more null
+01:05:18 STEP the wash at the closest zoom | answered true 2.6 s | fps 24.5 worst 383 over50 4 longest [379,"BOHEMIA_DEMO.html"] | said ["We need a place of our own."] | more null
+01:05:23 STEP a finger on the raft | answered true 2.2 s | fps 36.7 worst 150 over50 5 longest [135,"BOHEMIA_DEMO.html"] | said [] | more "THE WASH IS RUNNING LALO the tunnel people's raft Water's up. I go where the water goes, REDS or the tunnels, your call. 3 of you, so it's 1 batteries a trip. TO REDS 1 BAT · 11 MIN Not today."
+01:06:01 STEP the ride TO REDS1 BAT · 11 MIN | secs 38.3 | under a street true | fps 12.1 worst 350 over50 390 longest [280,"BOHEMIA_DEMO.html"] | landed {"x":52,"y":45,"open":null}
+01:06:01 page errors 0 | trouble []
