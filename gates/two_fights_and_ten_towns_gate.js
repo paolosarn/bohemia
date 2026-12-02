@@ -23,6 +23,15 @@
         over twelve steps: the painter's tile cache filling to its own 28 MB budget; a ratchet, it may only come down)
      B1 THE IPHONE BUDGET (printed, judged by TWENTY FIGHTS C4 and C5): every step's most, every live picture and the canvases
      P1 PLANT the class of the leak (an object made on the fight's page kept by the shell, __PLANT_A_PAGE_KEPT): L1 reads red
+   AND A PHONE COLLECTS WHEN IT LIKES (PLUMBER 12, 12/2/26, rule 507): this walk collects twice after every step to read what is
+   LEFT, and that hid a pile-up: the town screen let go of its sheets by forgetting them, so with nothing collected the same people
+   were fetched again beside their uncollected copies (walked fight, fight, five towns, fight, fight, five towns, nothing collected:
+   the town screen's sheets at a visit's most 21 34 20 23 40 | 13 32 51 72 85, ~290 MB at the tenth town). engine/bohemia_idles.js
+   release() now closes them (__A_SHEET_LET_GO_IS_CLOSED__; the same walk 17 19 19 21 17 | 19 19 21 17 19). Each step is now read
+   BEFORE the collection too (what a phone carries):
+     U1 THE TOWN SCREEN LETS GO AT ONCE: on the map after every one of the ten towns, before anything is collected, the town
+        screen's sheets alive <= 1 MB (the old way read 62 to 83)
+     P2 PLANT the old release (window.__SHEETS_LET_GO_UNCLOSED: forgotten, not closed), on the plant's walk: U1 reads red
    About 8 minutes. node gates/two_fights_and_ten_towns_gate.js [--no-plant]
    ============================================================================ */
 'use strict';
@@ -32,9 +41,11 @@ const HP = require(path.join(ROOT, 'tools', 'bohemia_his_path.js'));
 const IC = require(path.join(ROOT, 'tools', 'bohemia_iphone_count.js'));
 let pass = 0, fail = 0;
 const ok = (n, c, w) => { if (c) pass++; else fail++; console.log((c ? '  ok   ' : '  FAIL ') + n + (w != null ? '  [' + w + ']' : '')); };
-const DOCS_UP = 1, HEAP_MB = 8, CANVAS_MPX = 12;
+const DOCS_UP = 1, HEAP_MB = 8, CANVAS_MPX = 12, TOWN_LEFT_MB = 1;
 const PLAN = ['fight', 'fight', 'town', 'town', 'town', 'town', 'town', 'fight', 'fight', 'town', 'town', 'town', 'town', 'town'];
 /* the plant: every fight page, as it opens, hands the shell an object made on its own page and the shell keeps it (the leak's class) */
+/* the second plant: the town screen's release as it was before 12/2 (its sheets forgotten, not closed) */
+const PLANT_UNCLOSED = " window.__SHEETS_LET_GO_UNCLOSED = true;";
 const PLANT = "if (/BOHEMIA_FIGHT/.test(location.pathname)) addEventListener('load', function () { try { var T = window.top; (T.__PLANT_A_PAGE_KEPT = T.__PLANT_A_PAGE_KEPT || []).push({ from: location.pathname }); } catch (e) {} });";
 
 const judge = (R) => { const g = R.filter(r => !r.err), f2 = g.filter(r => r.kind === 'fight')[1], last = g[g.length - 1]; return { g, f2, last }; };
@@ -58,11 +69,17 @@ const judge = (R) => { const g = R.filter(r => !r.err), f2 = g.filter(r => r.kin
     + ' (TWENTY FIGHTS C4 and C5 judge it); by step: ' + g.map(r => r.kind[0] + Math.round((r.pk || {}).all || 0)).join(' '));
   const top = g.filter(r => r.pk && r.pk.whoAll).sort((x, y) => y.pk.whoAll.sum - x.pk.whoAll.sum)[0];
   if (top) console.log('  WHO at the biggest step\'s most (' + top.kind + ' ' + top.k + ', ' + Math.round(top.pk.whoAll.sum) + ' MB):\n' + IC.whoLines(top.pk.whoAll, 4));
+  /* U1: what the town screen still holds on the map after each town, read before the walk's own collection */
+  const TS = 'BOHEMIA_SETTLEMENT_SCREEN.html', held = (r) => ((r.bmPageRaw || {})[TS] || [0, 0]), most = (r) => (((r.pk || {}).pg || {})[TS] || [0, 0]);
+  ok('U1 THE TOWN SCREEN LETS GO AT ONCE: on the map after each of the ten towns, before anything is collected, the town screen\'s sheets alive <= ' + TOWN_LEFT_MB + ' MB', walked && Tn.every(r => !!r.bmPageRaw && held(r)[0] <= TOWN_LEFT_MB),
+    walked ? 'left on the map ' + Tn.map(r => held(r)[0]).join(' ') + ' MB; at a visit\'s most ' + Tn.map(r => most(r)[0] + '/' + most(r)[1]).join(' ') + ' (MB/sheets)' : 'not walked');
   if (!a.includes('--no-plant')) {
-    const Q = await HP.walk({ steps: ['fight', 'fight', 'fight', 'fight', 'fight', 'town'], throttle: 1, arm: PLANT, label: 'the plant', log: false });
+    const Q = await HP.walk({ steps: ['fight', 'fight', 'fight', 'fight', 'fight', 'town', 'town'], throttle: 1, arm: PLANT + PLANT_UNCLOSED, label: 'the plant', log: false });
     const q = judge(Q);
     const QF = q.g.filter(r => r.kind === 'fight'), a4 = QF[3], a5 = QF[4];
     ok('P1 PLANT an object made on the fight\'s page kept by the shell (the leak\'s class): L1\'s test reads red (a fight after a fight adds a document)', !!a4 && !!a5 && a5.docs > a4.docs + DOCS_UP - 1, a4 && a5 ? 'fights 4 -> 5: ' + a4.docs + ' -> ' + a5.docs + ' documents (' + q.g.map(r => r.docs).join(' ') + ')' : 'the plant\'s path never walked');
+    const QT = q.g.filter(r => r.kind === 'town');
+    ok('P2 PLANT the old release (the town\'s sheets forgotten, not closed): U1\'s test reads red (the town screen still holds its sheets on the map)', QT.length === 2 && QT.some(r => held(r)[0] > TOWN_LEFT_MB), QT.length ? 'left on the map ' + QT.map(r => held(r)[0] + ' MB/' + held(r)[1]).join(' ') : 'the plant\'s towns never walked');
   }
   console.log('\nTWO FIGHTS AND TEN TOWNS: ' + pass + ' passed, ' + fail + ' failed');
   process.exit(fail ? 1 : 0);

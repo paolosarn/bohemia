@@ -43,11 +43,14 @@ const SAMPLE = () => {
   let cv = 0, im = 0, bm = 0;
   cs.forEach(c => { const px = (c.width | 0) * (c.height | 0); cv += px; const k = (c.__w || ((c.ownerDocument && String(c.ownerDocument.location.pathname).split('/').pop()) + ' | in the page' + (c.id ? ' #' + c.id : '')) || '?'); by[k] = (by[k] || 0) + px; });
   is.forEach(i => { if (i.complete && i.naturalWidth) im += i.naturalWidth * i.naturalHeight; });
-  const bby = {}; R.bm.forEach(x => { const b = x.r.deref(); if (b && b.width) { bm += b.width * b.height; bby[x.w] = bby[x.w] || [0, 0, '']; bby[x.w][0] += b.width * b.height; bby[x.w][1]++; if (!bby[x.w][2]) bby[x.w][2] = b.width + 'x' + b.height; } });
+  const bby = {}, bpg = {}; R.bm.forEach(x => { const b = x.r.deref(); if (b && b.width) { bm += b.width * b.height; bby[x.w] = bby[x.w] || [0, 0, '']; bby[x.w][0] += b.width * b.height; bby[x.w][1]++; if (!bby[x.w][2]) bby[x.w][2] = b.width + 'x' + b.height;
+    const pg = String(x.w || '?').split(' | ')[0]; bpg[pg] = bpg[pg] || [0, 0]; bpg[pg][0] += b.width * b.height; bpg[pg][1]++; } });
   T.__BBY = bby;
   const MB = (px) => Math.round(px * 4 / 1048576);
   const byMB = {}; Object.keys(by).forEach(k => { const m = MB(by[k]); if (m) byMB[k] = m; });
-  return { cv: MB(cv), im: MB(im), bm: MB(bm), by: byMB };
+  /* bmPage: the live bitmaps by the page that made them, [MB, count] (PLUMBER 12: what a page holds that it no longer draws) */
+  const bmPage = {}; Object.keys(bpg).forEach(k => { bmPage[k] = [MB(bpg[k][0]), bpg[k][1]]; });
+  return { cv: MB(cv), im: MB(im), bm: MB(bm), by: byMB, bmPage };
 };
 
 /* run in the top page (page.evaluate(WHO)): where the bitmaps and pictures are, by maker (and the picture's file), biggest first */

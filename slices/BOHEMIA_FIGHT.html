@@ -11863,7 +11863,17 @@ MANC.op = function (k, a) {
                        draws played later show what this draw showed; such a man is drawn straight, never kept */
         mancNo('a canvas remade between frames');
         if (typeof src.width === 'number' && src.width > 0 && src.height > 0 && typeof src.getContext === 'function') {
-          const cp = document.createElement('canvas'); cp.width = src.width; cp.height = src.height; const cg = cp.getContext('2d'); sheetNative(cg).call(cg, src, 0, 0);
+          /* __THE_RECORDER_MAKES_NO_CANVAS_A_FRAME__ (PLUMBER 12, 12/2/26, VAMILY rule 507, BESTIARY 6's 33 men; rule 495(a)). MEASURED (the
+             demo upright, twelve killers against a three-skull job's band on AUTO at 4x, the iPhone's count): this copy was a NEW canvas
+             for every tinted draw of every man every frame (the hit's red, the punch, the weapon's flare: tintOver's one scratch), 305
+             of them alive at once between collections, 162 MB, the canvases 432 MB against the iPhone's 256. A copy lives only until
+             this man is played straight at the end of blitMan (a man with one is never kept), so the copies are a pool, emptied at
+             each man's start, each canvas used again (window.__MANC_COPY_EACH: the old way, a new canvas each, the gate's plant) */
+          const P = MANC.cps || (MANC.cps = []);
+          let cp = window.__MANC_COPY_EACH ? null : P[MANC.cpi]; if (!cp) { cp = document.createElement('canvas'); if (!window.__MANC_COPY_EACH) P[MANC.cpi] = cp; } MANC.cpi++;
+          const cg = cp.getContext('2d');
+          if (cp.width !== src.width || cp.height !== src.height) { cp.width = src.width; cp.height = src.height; } else cg.clearRect(0, 0, cp.width, cp.height);
+          sheetNative(cg).call(cg, src, 0, 0);
           buf[at + 2] = cp; }
       }
       if (n >= 9) mancRect(B, a[5], a[6], a[7], a[8]); else if (n >= 5) mancRect(B, a[1], a[2], a[3], a[4]); else mancRect(B, a[1], a[2], src.width || 0, src.height || 0);
@@ -11947,7 +11957,7 @@ function blitMan(v, X, feet, now, alpha) {
   for (let i = 0; i < np; i++) { const d = D[MANC_PROPS[i]]; init[i] = d ? d.get.call(cx) : undefined; }
   const T0 = F.getTransform.call(cx), m0 = [T0.a, T0.b, T0.c, T0.d, T0.e, T0.f];
   const S = MANC.st = mancState(); for (let i = 0; i < np; i++) S.p[i] = init[i]; S.t = 0; for (let i = 0; i < 6; i++) S.m[i] = m0[i]; S.dash = null;
-  MANC.stack = []; MANC.buf.length = 0; MANC.used = 0; MANC.ok = true; MANC.why = '';
+  MANC.stack = []; MANC.buf.length = 0; MANC.used = 0; MANC.ok = true; MANC.why = ''; MANC.cpi = 0;   /* __THE_RECORDER_MAKES_NO_CANVAS_A_FRAME__: the copies' pool from its first */
   const B = MANC.box; B[0] = Infinity; B[1] = Infinity; B[2] = -Infinity; B[3] = -Infinity;
   /* taken down with his feet at the glass's corner (the same man to the pixel: ox and oy are whole pixels off his feet), so the camera
      gliding on AUTO does not make him new; laid back at his own spot (ax, ay) */

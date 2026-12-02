@@ -130,6 +130,7 @@
     var ms = (root.performance ? performance.now() : 0) - t; WARMST.n++; WARMST.ms += ms; WARMST.max = Math.max(WARMST.max, ms);
   }
   function loaded(e) {
+    if (e.gone) return;   /* __A_SHEET_LET_GO_IS_CLOSED__: let go before it landed */
     if (root.__IDLES_NO_WARM || typeof document === 'undefined' || !e.im.naturalWidth) { e.ok = true; return; }
     WARM.push(e); warmSoon();
   }
@@ -147,7 +148,8 @@
     try {
       fetch(u).then(function (r) { if (!r.ok) throw new Error('' + r.status); return r.blob(); })
         .then(function (b) { return root.createImageBitmap(b); })
-        .then(function (bm) { try { bm.naturalWidth = bm.width; bm.naturalHeight = bm.height; bm.complete = true; bm.src = bm.currentSrc = new URL(u, document.baseURI).href; } catch (x) {} e.im = bm; e.ok = true; WARMST.n++; WARMST.off++; }, asPicture);   /* its address too: BohemiaWear's once-a-sheet mask is keyed by it (__A_SHEET_IS_READ_ONCE__) */
+        .then(function (bm) { if (e.gone) { try { bm.close(); } catch (x) {} return; }   /* __A_SHEET_LET_GO_IS_CLOSED__: let go while it was on its way */
+          try { bm.naturalWidth = bm.width; bm.naturalHeight = bm.height; bm.complete = true; bm.src = bm.currentSrc = new URL(u, document.baseURI).href; } catch (x) {} e.im = bm; e.ok = true; WARMST.n++; WARMST.off++; }, function () { if (!e.gone) asPicture(); });   /* its address too: BohemiaWear's once-a-sheet mask is keyed by it (__A_SHEET_IS_READ_ONCE__) */
     } catch (x) { asPicture(); }
     return true;
   }
@@ -317,8 +319,25 @@
     town: function () { townLoad(); return TOWN; }, staffLooks: function () { townLoad(); return STAFFIX; },
     meta: function () { return META; },
     /* __THE_TOWN_LETS_GO__ (RUN 10/24, rule 141(e)): a screen that is put away lets go of every sheet it drew from (the town's
-       idles were 188 MB decoded across three places and none was ever let go); the next frame() fetches what it needs again */
-    release: function () { IM = {}; },
+       idles were 188 MB decoded across three places and none was ever let go); the next frame() fetches what it needs again.
+       __A_SHEET_LET_GO_IS_CLOSED__ (PLUMBER 12, 12/2/26, VAMILY rule 507, rule 495(a)). MEASURED (the demo upright, a town opened
+       and left, the iPhone's count): the town screen let go of its 62 to 83 MB of idle sheets only by forgetting them, so their
+       pixels stayed alive until the next garbage collection, 9 s and more on the map and into the next town, where that town's
+       own sheets came in beside them. Walked fight, fight, five towns, fight, fight, five towns with nothing collected (a phone
+       collects when it likes): the town screen's sheets at a visit's most 21 34 20 23 40 | 13 32 51 72 85, the same people
+       fetched again beside their uncollected copies (85 sheets, ~290 MB, at the tenth town). Since 11/26 a sheet is a bitmap
+       (__A_SHEET_DECODES_OFF_THE_FRAME__), and a bitmap can be closed: its pixels go that moment. NOW a let go closes every
+       bitmap this page made (a picture, the old way, is forgotten as before), and one still on its way is closed as it lands:
+       the same walk 17 19 19 21 17 | 19 19 21 17 19, and 0 MB of them on the map after a town. The page that lets go must hold
+       no cell of them past this call (the town's own caches are emptied by townLetGo beside it); every cell is asked again with
+       frame() / cell() / activity(), which fetch the sheet anew. Gate: TWO FIGHTS AND TEN TOWNS U1 and U2.
+       window.__SHEETS_LET_GO_UNCLOSED = true: the old way (forgotten, not closed), the gate's plant. */
+    release: function () {
+      if (root.__SHEETS_LET_GO_UNCLOSED) { IM = {}; return; }
+      for (var u in IM) { var e = IM[u]; if (!e) continue; e.gone = true; e.ok = false;
+        try { if (e.im && typeof e.im.close === 'function' && !(typeof HTMLImageElement !== 'undefined' && e.im instanceof HTMLImageElement)) e.im.close(); } catch (x) {}
+        e.im = null; }
+      WARM.length = 0; IM = {}; },
     warmed: function () { return { n: WARMST.n, ms: Math.round(WARMST.ms), max: Math.round(WARMST.max), waiting: WARM.length, off: WARMST.off }; } };   /* __A_SHEET_IS_UNPACKED_BEFORE_IT_IS_DRAWN__ */
   if (typeof module !== 'undefined') module.exports = root.BohemiaIdles;
 })(typeof window !== 'undefined' ? window : this);
