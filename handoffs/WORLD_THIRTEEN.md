@@ -2,7 +2,7 @@
 # and its people; newest block on top)
 
 WORLD TWENTY (12/2, round two, my NEXT (1): the road's events for a strong company, rule 502's road side): BUILD 12/2m - THE ROAD READS
-HIS COMPANY, BUILT, NOT YET SEEN. Record: records/BOHEMIA_WORLD_TWENTY_THE_ROAD_READS_HIS_COMPANY_12_2_26.md. VOTE world20-the-road-reads-his-company-12-2.
+HIS COMPANY (f2d840482), BUILT, NOT YET SEEN. Record: records/BOHEMIA_WORLD_TWENTY_THE_ROAD_READS_HIS_COMPANY_12_2_26.md. VOTE world20-the-road-reads-his-company-12-2.
 - MEASURED FIRST: the road director picked by ground, hour, flags, day, men and batteries; nothing read his strength.
 - BUILT, one seam, no page touched: slices/bohemia_road_more.js needs.company {stands | under} (the one line: partyMath('roaming').line, BESTIARY 6's
   engine/bohemia_band_stands.js; recruits 1.62, five L5 4.5, twelve L10 12.52), {company_men} in words; fx.scatter {n} -> slices/bohemia_map_traffic.js
