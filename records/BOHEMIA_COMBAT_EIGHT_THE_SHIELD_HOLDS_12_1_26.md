@@ -141,7 +141,7 @@ shotFrom already lived in the same closure (the later one wins in JavaScript), s
 MEASURED: a pistol man's first turn on 36 boards (six kinds, six seeds): COVER on 41, 0 wrong (each in reach, covered, a shot from it); a
 club man never. Gate leg G12 (24 boards x two men): 28 COVER, 0 wrong, 0 on a club man. On the page: five suburb seeds, all taped.
 
-## 8. EVERY FIGHT COSTS AN HOUR (VAMILY rule 505, the coordinator's routine 12/1 23:32), VOTE combat8-every-fight-costs-an-hour-12-2
+## 8. EVERY FIGHT COSTS AN HOUR (VAMILY rule 505, the coordinator's routine 12/1 23:32), BUILD 12/2j (b6d65f66f), VOTE combat8-every-fight-costs-an-hour-12-2
 
 Paolo 12/1: 'And fuck it, every battle, once it's done, it advances time by one hour. Fuck it.' Ours, his decision: Battle Brothers stops
 the clock in a fight and starts it again after.
