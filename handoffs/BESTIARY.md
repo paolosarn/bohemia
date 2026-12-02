@@ -1,5 +1,26 @@
 # BESTIARY (one file per lane, written only by BESTIARY; newest block on top)
 
+BESTIARY 6 (session_01GKDyuwZS3XY1hPsYpesjZJ; the coordinator's routine 12/1 23:30 'his company's weight, the band's ceiling and its rungs', rule 502;
+rules 495, 499(h), 500, 461(c)): 12/2 LATEST -- BUILD 12/2a BIG COMPANY, BIG BANDS (44f79e4dc), BUILT, NOT YET SEEN, on 12/1d. EYES 2: THE AFTER owed on 12/2a.
+Record: records/BOHEMIA_BESTIARY_SIX_EVERY_FIGHT_MATCHES_HIS_COMPANY_12_1_26.md section 7. VOTE bestiary6-big-company-big-bands-12-2 (the demo: his twelve against
+a three-skull job's 21 at the bell, and the numbers).
+- BATTLE BROTHERS FIRST: strength is levels only (0827 L229; gear 'does not appear to have an impact', 0828 L111; perks come with the level); the contract
+  budget reaches 5x; 'the maximum number... is limited by the spawn list' (0827 L238), late lists 'a plethora'. No unit costs in the library.
+- MEASURED: bodies, not rungs (twelve L10 beat 13 marauders 100 in 100, 0.9 down; 18 brigands 75; 24 lost every one). Kit at 0.02 REJECTED: it dresses
+  jobs later too and turned five L5's one-skull job into 63 won (party_math.json roster_strength.kit_bestiary6). COMBAT 8's read (handoffs/COMBAT_THREE.md):
+  armour by far, then the defensive perks stacked, then the Beginner hit shift; not the brain.
+- BUILT: engine/bohemia_band_stands.js most() + party_math.json most {per_man 1.75, cap 21} (twelve men 21, eight 14, five 13); rungs_max 2; a crew that
+  comes for him wears a one-skull contract's dress for him (the hunt's contact too); a beast band follows the days (phaseWorth, partyFor). Census unchanged.
+- AFTER (the bands the doors ask, on the live fight, banks/BOHEMIA_BESTIARY_SIX_BIG_COMPANY_BIG_BANDS_12_2_26.json): twelve L10 day 50 jobs 13/19/21 won
+  100/100/90, 0.4/1.0/2.4 down; six bears 80, 3.2 down; road crews 0.6 to 1 man. Eight L7 100/60/10. Five L5 100/100/90.
+- GATES: EVERY FIGHT MATCHES HIS COMPANY 12/0 (E3, S7, F2 new); THE ENEMY GROWS 9/0; THE HEALER IS MET 13/0; THE ROSTER SCALES 6/0; A HUNT FITS 5/0; A FEW
+  NOT TWELVE 7/0 alone; DEMO BUILD 25/0; VOTE TAB 66/0. Main's: THE JOB'S STARS S4 red without this build.
+- NEXT, IN ORDER: (1) the bulls (count_scale 0.2: 4 for 19 asked, sure win), with FACTIONS and TUNING; (2) eight L7's three-skull job wins 10 in 100 (so
+  before too; the dress ahead, JOBS and TUNING); (3) PLUMBER: 33 men on a phone's board (most.cap the knob, rule 484); (4) the caravan thinned to 4 to 6
+  (row 825 (3)); (5) BESTIARY 5's list (below).
+[bb Battle Brothers sends a late company a plethora, marauders and a leader in front, and dresses them by the days]
+[analog horror: the board fills from the right edge, more of them than the radio said]
+
 BESTIARY 6 (session_01GKDyuwZS3XY1hPsYpesjZJ; VAMILY rule 502(b)(c)(f), ask rows 823, 825; rules 495, 499(h), 461(c)): 12/1 LATEST -- BUILD 12/1d EVERY FIGHT MATCHES HIS COMPANY (7974cffc7), BUILT, NOT YET SEEN. EYES 2: THE AFTER is owed on 12/1d.
 Record: records/BOHEMIA_BESTIARY_SIX_EVERY_FIGHT_MATCHES_HIS_COMPANY_12_1_26.md. VOTE bestiary6-every-fight-matches-his-company-12-1 (two real frames on the demo:
 a patrol he runs down scatters and his man says so; twelve killers against the 7 hogs a 13-strong hunt rolled).
