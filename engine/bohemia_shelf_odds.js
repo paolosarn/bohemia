@@ -1,0 +1,60 @@
+// BOHEMIA THE SHELF'S ODDS -- what a town's own shops put on their shelves, the Battle Brothers way (ARMORY 4, 12/1/26)
+//
+// VAMILY rule 503 (Paolo 12/1, playing Battle Brothers: 'Not all of them have armory. Not all of them have weapons. There's a mix.
+// That's why you want to go explore.'), rule 499(h) (Battle Brothers first, then ours). WORLD 19 rolls each town's shops once a game
+// (engine/bohemia_town_mix.js) and the map hands the town screen what it rolled (place.shops, for place.mixFor). MEASURED BEFORE this
+// file: the shelf rolled a gun shelf, an armour shelf and a camp's stall of both for EVERY place, whatever it rolled, so a camp that
+// rolled only Battle Brothers' armorer sold guns at its one stall.
+//
+// BATTLE BROTHERS FIRST (its own decompiled scripts, ninkjin/battle-brothers-scripts,
+// scripts/entity/world/settlements/buildings/*_building.nut onUpdateShopList and building.nut fillStash): every shop keeps its own
+// list, each piece with a rarity R, and a piece is on the shelf when rand(0, 100) >= R. The weaponsmith sells the weapons, the
+// armorer the armour and the shields, the fletcher the ranged ones; the Greatsword is on the weaponsmith's list at R 60 and on no
+// other shop's (the marketplace and the armorer never sell one); an ore smelter beside a fort adds a second roll at R 45.
+//
+// ONE THING, ONE PLACE (rule 495): this file says which halves of the trade a place has and deals the pieces that carry their own
+// roll (weapons.json 'shop', written by tools/bohemia_armory.py from records/target/bb/armory.json shop_odds); the town screen's
+// restock (slices/BOHEMIA_SETTLEMENT_SCREEN.html) asks it. Gate: gates/the_guns_grow_up_gate.js, THE SHELF READS THE TOWN legs.
+// node: require('./bohemia_shelf_odds.js')
+(function (root) {
+  'use strict';
+
+  /* which halves of the gear trade a place has: guns where it rolled a gun shop (Battle Brothers' weaponsmith or fletcher, ours
+     'smith'), armour where it rolled an armour shop (its armorer, ours 'armourer'), dogs where it rolled a kennel; null for a place the
+     map did not roll (his own place, the bench with the fog off, an old message): every shelf, as before */
+  function trades(place) {
+    if (!place || !Array.isArray(place.shops) || place.mixFor !== place.name) return null;
+    var has = function (k) { return place.shops.indexOf(k) >= 0; };
+    return { guns: has('smith'), armour: has('armourer'), dogs: has('dogs') };
+  }
+
+  /* a row that Battle Brothers' shop lists deal by its own rarity: never in the value band's roll */
+  function own(r) { return !!(r && r.shop && Array.isArray(r.shop.rolls) && r.shop.rolls.length); }
+
+  /* fillStash: on the shelf when rand(0, 100) >= R, 101 outcomes; u a 0..1 draw */
+  function stocked(R, u) { return Math.floor(u * 101) >= R; }
+
+  /* the rows a shop ('smith' or 'armourer') deals by their own rolls this delivery; rnd the shelf's seeded stream (per place and
+     delivery), so a visit reads the same shelf until the next delivery. A row with two rolls (a smelter's) is on it if either comes. */
+  function rare(rows, at, rnd) {
+    var out = [];
+    (rows || []).forEach(function (r) {
+      if (!own(r) || r.shop.at !== at) return;
+      var hit = false;
+      for (var i = 0; i < r.shop.rolls.length; i++) if (stocked(r.shop.rolls[i], rnd())) hit = true;
+      if (hit) out.push(r);
+    });
+    return out;
+  }
+
+  /* the chance a delivery carries it, from its rolls (the gate's yardstick): 1 - every roll missing */
+  function chance(rolls) {
+    var none = 1;
+    (rolls || []).forEach(function (R) { none *= Math.max(0, Math.min(101, R)) / 101; });
+    return 1 - none;
+  }
+
+  var API = { trades: trades, own: own, stocked: stocked, rare: rare, chance: chance };
+  if (typeof module !== 'undefined' && module.exports) module.exports = API;
+  root.BohemiaShelfOdds = API;
+})(typeof window !== 'undefined' ? window : (typeof globalThis !== 'undefined' ? globalThis : this));

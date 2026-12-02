@@ -1187,7 +1187,14 @@
    "shield_damage": 16,
    "head_hit_chance": 5,
    "skills_basis": "weapon page Skills section",
-   "missing": []
+   "missing": [],
+   "shop": {
+    "at": "smith",
+    "rolls": [
+     60
+    ],
+    "source": "armory.json shop_odds (ARMORY 4): Battle Brothers' weaponsmith: {R = 60, P = 1.0, S = \"weapons/greatsword\"} (weaponsmith_building.nut onUpdateShopList), stocked when rand(0, 100) >= 60 (building.nut fillStash): about 4 deliveries in 10 at a shop that sells weapons, never at the market or the armourer; bb_all/0908_Greatsword.txt 'Can be bought from a Weaponsmith. Ore Smelters increase availability. Can be looted from Brigand Leader, Hedge Knight, Zweihander.'"
+   }
   },
   {
    "id": "executioner_s_sword",
@@ -10414,6 +10421,519 @@
    }
   },
   {
+   "id": "worn_snub_revolver",
+   "name": "Beat-up Snub Revolver",
+   "class": "dagger",
+   "hands": 1,
+   "damage_min": 20,
+   "damage_max": 35,
+   "armor_damage_pct": 65,
+   "armor_ignore_pct": 20,
+   "fatigue": -3,
+   "durability": 47,
+   "value": 210,
+   "range": 1,
+   "range_min": 1,
+   "range_max": 1,
+   "skills": [
+    {
+     "name": "Slash",
+     "ap": 4,
+     "fatigue": 10,
+     "hit_bonus": 0,
+     "range": null,
+     "effect": "+10% chance to hit, 20% Direct Damage",
+     "page": "Slash (10 fatigue)",
+     "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1807_Slash (10 fatigue).txt",
+     "missing": [
+      "range (skill page states no range; the weapon range applies)"
+     ]
+    },
+    {
+     "name": "Puncture",
+     "ap": 4,
+     "fatigue": 20,
+     "hit_bonus": -25,
+     "range": null,
+     "effect": "-15% chance to hit, completely ignores armor (100% Direct Damage), no critical hits (body hits only), no Double Grip damage bonus",
+     "page": "Puncture (20 fatigue)",
+     "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1610_Puncture (20 fatigue).txt",
+     "missing": [
+      "range (skill page states no range; the weapon range applies)"
+     ]
+    }
+   ],
+   "source": "records/BOHEMIA_ARMORY_TWELVE_GUNS_AND_BLADES_AND_NINE_ARMOURS_11_2_26.md | ARMORY 11/2: the mean of notched_blade and rondel_dagger, fought with notched_blade's skills | A: reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/0503_Daggers.txt | reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1461_Notched Blade.txt | B: reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/0503_Daggers.txt | reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1701_Rondel Dagger.txt | ARMORY 3 worn of snub_revolver: {\"hit\": -10, \"value_pct\": 55, \"why\": \"a shot-out barrel and a loose action: the same gun and the same damage (rule 489(d)), ten points harder to land (one Battle Brothers step), a little over half the price (a used gun's); ARMORY 4 12/1 (the coordinator's 'gun variations'): the seven pre-collapse guns that had one version\"}",
+   "class_page_section": "One-Handed Daggers",
+   "hands_basis": "Daggers page heading \"One-Handed Daggers\"",
+   "skills_basis": "weapon page Skills section",
+   "also_listed_in": [
+    "Swords page / One-Handed Swords"
+   ],
+   "worn": {
+    "hit": -10,
+    "value_pct": 55,
+    "why": "a shot-out barrel and a loose action: the same gun and the same damage (rule 489(d)), ten points harder to land (one Battle Brothers step), a little over half the price (a used gun's); ARMORY 4 12/1 (the coordinator's 'gun variations'): the seven pre-collapse guns that had one version"
+   },
+   "armory": {
+    "name": "beat-up snub revolver",
+    "object": "snub revolver",
+    "line": "A pocket revolver with a gritty cylinder. One hand. Five rounds, when it turns.",
+    "tier": "camp",
+    "kind": "scavenged",
+    "role": "Battle Brothers' rondel dagger: the sidearm that finds the gap in armour",
+    "between": [
+     "notched_blade",
+     "rondel_dagger"
+    ],
+    "across": null,
+    "carried_by": [],
+    "draft": true,
+    "worn_of": "snub_revolver",
+    "own_gun": "snub_revolver"
+   }
+  },
+  {
+   "id": "worn_lever_rifle",
+   "name": "Beat-up Lever Rifle",
+   "class": "crossbow",
+   "hands": null,
+   "damage_min": 35,
+   "damage_max": 55,
+   "armor_damage_pct": 65,
+   "armor_ignore_pct": 50,
+   "fatigue": -7,
+   "durability": 44,
+   "value": 290,
+   "range": 6,
+   "range_min": 6,
+   "range_max": 6,
+   "skills": [
+    {
+     "name": "Shoot Bolt",
+     "ap": 3,
+     "fatigue": 5,
+     "hit_bonus": 5,
+     "range": null,
+     "effect": "+15% chance to hit, -3% chance to hit per tile of distance, 50% Direct Damage",
+     "page": "Shoot Bolt (5 fatigue)",
+     "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1782_Shoot Bolt (5 fatigue).txt",
+     "missing": [
+      "range (skill page states no range; the weapon range applies)"
+     ]
+    },
+    {
+     "name": "Reload",
+     "ap": 4,
+     "fatigue": 20,
+     "hit_bonus": null,
+     "range": null,
+     "effect": "Reloads the crossbow",
+     "page": "Reload (20 fatigue)",
+     "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1677_Reload (20 fatigue).txt",
+     "missing": [
+      "hit_bonus (no base chance-to-hit modifier stated on skill page)",
+      "range (skill page states no range; the weapon range applies)"
+     ]
+    }
+   ],
+   "source": "records/BOHEMIA_ARMORY_TWELVE_GUNS_AND_BLADES_AND_NINE_ARMOURS_11_2_26.md | ARMORY 11/2: the mean of light_crossbow and crossbow, fought with light_crossbow's skills | A: reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/0461_Crossbows.txt | reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1166_Light Crossbow.txt | B: reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/0461_Crossbows.txt | reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/0458_Crossbow.txt | ARMORY 3 worn of lever_rifle: {\"hit\": -10, \"value_pct\": 55, \"why\": \"a shot-out barrel and a loose action: the same gun and the same damage (rule 489(d)), ten points harder to land (one Battle Brothers step), a little over half the price (a used gun's); ARMORY 4 12/1 (the coordinator's 'gun variations'): the seven pre-collapse guns that had one version\"}",
+   "skills_basis": "weapon page Skills section",
+   "worn": {
+    "hit": -10,
+    "value_pct": 55,
+    "why": "a shot-out barrel and a loose action: the same gun and the same damage (rule 489(d)), ten points harder to land (one Battle Brothers step), a little over half the price (a used gun's); ARMORY 4 12/1 (the coordinator's 'gun variations'): the seven pre-collapse guns that had one version"
+   },
+   "armory": {
+    "name": "beat-up lever rifle",
+    "object": "lever rifle",
+    "line": "A ranch gun with its stock wired shut. Both hands. The lever sticks.",
+    "tier": "camp",
+    "kind": "scavenged",
+    "role": "Battle Brothers' crossbow: the steady shot across the street",
+    "between": [
+     "light_crossbow",
+     "crossbow"
+    ],
+    "across": null,
+    "carried_by": [],
+    "draft": true,
+    "worn_of": "lever_rifle",
+    "own_gun": "lever_rifle"
+   }
+  },
+  {
+   "id": "worn_night_sight_ar",
+   "name": "Beat-up Night-Sight AR",
+   "class": "crossbow",
+   "hands": null,
+   "damage_min": 35,
+   "damage_max": 55,
+   "armor_damage_pct": 65,
+   "armor_ignore_pct": 45,
+   "fatigue": -6,
+   "durability": 60,
+   "value": 610,
+   "range": 6,
+   "range_min": 6,
+   "range_max": 6,
+   "skills": [
+    {
+     "name": "Shoot",
+     "ap": 4,
+     "fatigue": 15,
+     "hit_bonus": 5,
+     "range": null,
+     "effect": "+15% chance to hit, -3% chance to hit per tile of distance, 50% Direct Damage; ARMORY 3: from a magazine of 30, no reload between shots; Quick Shot's cost, two a turn",
+     "page": "Shoot Bolt (5 fatigue)",
+     "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1782_Shoot Bolt (5 fatigue).txt",
+     "missing": [
+      "range (skill page states no range; the weapon range applies)"
+     ],
+     "bb_name": "Shoot Bolt",
+     "cost_from": "Quick Shot (15 fatigue) (reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1614_Quick Shot (15 fatigue).txt)"
+    },
+    {
+     "name": "Reload",
+     "ap": 4,
+     "fatigue": 20,
+     "hit_bonus": null,
+     "range": null,
+     "effect": "Reloads the crossbow",
+     "page": "Reload (20 fatigue)",
+     "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1677_Reload (20 fatigue).txt",
+     "missing": [
+      "hit_bonus (no base chance-to-hit modifier stated on skill page)",
+      "range (skill page states no range; the weapon range applies)"
+     ]
+    }
+   ],
+   "source": "records/BOHEMIA_ARMORY_TWELVE_GUNS_AND_BLADES_AND_NINE_ARMOURS_11_2_26.md | ARMORY 11/2: the mean of light_crossbow and composite_bow, fought with light_crossbow's skills | A: reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/0461_Crossbows.txt | reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1166_Light Crossbow.txt | B: reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/0273_Bows.txt | reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/0430_Composite Bow.txt | ARMORY 2 tune: {\"set\": {\"value\": 1100}} (a tube night sight costs about three times the rifle under it) | ARMORY 3 worn of night_sight_ar: {\"hit\": -10, \"value_pct\": 55, \"why\": \"a shot-out barrel and a loose action: the same gun and the same damage (rule 489(d)), ten points harder to land (one Battle Brothers step), a little over half the price (a used gun's); ARMORY 4 12/1 (the coordinator's 'gun variations'): the seven pre-collapse guns that had one version\"}",
+   "skills_basis": "weapon page Skills section",
+   "sight": "night",
+   "fire": "semi",
+   "mag": 30,
+   "ammo": "For 30 uses",
+   "worn": {
+    "hit": -10,
+    "value_pct": 55,
+    "why": "a shot-out barrel and a loose action: the same gun and the same damage (rule 489(d)), ten points harder to land (one Battle Brothers step), a little over half the price (a used gun's); ARMORY 4 12/1 (the coordinator's 'gun variations'): the seven pre-collapse guns that had one version"
+   },
+   "armory": {
+    "name": "beat-up night-sight ar",
+    "object": "night-sight ar",
+    "line": "The ranch AR with a night tube that flickers. Both hands. It still sees them in the dark.",
+    "tier": "town",
+    "kind": "scavenged",
+    "role": "the ranch AR with a police night tube on top: the dark does not hide a man from his shot",
+    "between": [
+     "light_crossbow",
+     "composite_bow"
+    ],
+    "across": "the semi-automatic rifle: the light crossbow's bolt and the composite bow's arrow",
+    "carried_by": [],
+    "draft": true,
+    "fire": {
+     "mode": "semi",
+     "mag": 30,
+     "rounds": 30,
+     "sight": "night"
+    },
+    "worn_of": "night_sight_ar",
+    "own_gun": "scoped_deer_rifle"
+   }
+  },
+  {
+   "id": "worn_scoped_deer_rifle",
+   "name": "Beat-up Scoped Deer Rifle",
+   "class": "crossbow",
+   "hands": null,
+   "damage_min": 45,
+   "damage_max": 65,
+   "armor_damage_pct": 75,
+   "armor_ignore_pct": 50,
+   "fatigue": -10,
+   "durability": 56,
+   "value": 1090,
+   "range": 8,
+   "range_min": 8,
+   "range_max": 8,
+   "skills": [
+    {
+     "name": "Shoot Bolt",
+     "ap": 3,
+     "fatigue": 5,
+     "hit_bonus": 5,
+     "range": null,
+     "effect": "+15% chance to hit, -3% chance to hit per tile of distance, 50% Direct Damage",
+     "page": "Shoot Bolt (5 fatigue)",
+     "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1782_Shoot Bolt (5 fatigue).txt",
+     "missing": [
+      "range (skill page states no range; the weapon range applies)"
+     ]
+    },
+    {
+     "name": "Reload",
+     "ap": 4,
+     "fatigue": 20,
+     "hit_bonus": null,
+     "range": null,
+     "effect": "Reloads the crossbow",
+     "page": "Reload (20 fatigue)",
+     "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1677_Reload (20 fatigue).txt",
+     "missing": [
+      "hit_bonus (no base chance-to-hit modifier stated on skill page)",
+      "range (skill page states no range; the weapon range applies)"
+     ]
+    }
+   ],
+   "source": "records/BOHEMIA_ARMORY_TWELVE_GUNS_AND_BLADES_AND_NINE_ARMOURS_11_2_26.md | ARMORY 11/2: the mean of crossbow and heavy_crossbow, fought with crossbow's skills | A: reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/0461_Crossbows.txt | reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/0458_Crossbow.txt | B: reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/0461_Crossbows.txt | reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/0962_Heavy Crossbow.txt | ARMORY 2 tune: {\"set\": {\"band\": \"scope\", \"range\": 8, \"range_min\": 8, \"range_max\": 8}} (WEAPONS 11/7 (VAMILY rule 187(a), ask line 108: a scoped rifle best far): the glass is its band, ours.range_bands.scope (TUNING s4, the one table section N: -20 at the next tile, -10 at two, -1 a tile past two, reach 8; magnification narrows the view close and holds the shot far)) | ARMORY 3 worn of scoped_deer_rifle: {\"hit\": -10, \"value_pct\": 55, \"why\": \"a shot-out barrel and a loose action: the same gun and the same damage (rule 489(d)), ten points harder to land (one Battle Brothers step), a little over half the price (a used gun's); ARMORY 4 12/1 (the coordinator's 'gun variations'): the seven pre-collapse guns that had one version\"}",
+   "skills_basis": "weapon page Skills section",
+   "band": "scope",
+   "worn": {
+    "hit": -10,
+    "value_pct": 55,
+    "why": "a shot-out barrel and a loose action: the same gun and the same damage (rule 489(d)), ten points harder to land (one Battle Brothers step), a little over half the price (a used gun's); ARMORY 4 12/1 (the coordinator's 'gun variations'): the seven pre-collapse guns that had one version"
+   },
+   "armory": {
+    "name": "beat-up scoped deer rifle",
+    "object": "deer rifle",
+    "line": "A deer rifle with a knocked scope. Both hands. Far, slow, a little off.",
+    "tier": "town",
+    "kind": "scavenged",
+    "role": "Battle Brothers' heavy crossbow: the one shot that drops a man in plate",
+    "between": [
+     "crossbow",
+     "heavy_crossbow"
+    ],
+    "across": null,
+    "carried_by": [],
+    "draft": true,
+    "worn_of": "scoped_deer_rifle",
+    "own_gun": "scoped_deer_rifle"
+   }
+  },
+  {
+   "id": "worn_double_shotgun",
+   "name": "Beat-up Double Shotgun",
+   "class": "firearm",
+   "hands": null,
+   "damage_min": 40,
+   "damage_max": 70,
+   "armor_damage_pct": 75,
+   "armor_ignore_pct": 30,
+   "fatigue": -10,
+   "durability": 70,
+   "value": 220,
+   "range": 2,
+   "range_min": 2,
+   "range_max": 2,
+   "skills": [
+    {
+     "name": "Fire Handgonne",
+     "ap": 4,
+     "fatigue": 15,
+     "hit_bonus": 0,
+     "range": null,
+     "effect": "+10% chance to hit, -10% chance to hit per tile of distance, chance is unaffected by objects or characters in the line of fire, can hit 5 tiles behind the target, 25% Direct Damage; ARMORY 3: from a magazine of 2, no reload between shots; Quick Shot's cost, two a turn",
+     "page": "Fire Handgonne (5 fatigue)",
+     "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/0766_Fire Handgonne (5 fatigue).txt",
+     "missing": [
+      "range (skill page states no range; the weapon range applies)"
+     ],
+     "bb_name": "Fire Handgonne",
+     "cost_from": "Quick Shot (15 fatigue) (reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1614_Quick Shot (15 fatigue).txt)"
+    },
+    {
+     "name": "Reload Handgonne",
+     "ap": 9,
+     "fatigue": 20,
+     "hit_bonus": null,
+     "range": null,
+     "effect": "Reloads the Handgonne",
+     "page": "Reload Handgonne (20 fatigue)",
+     "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1678_Reload Handgonne (20 fatigue).txt",
+     "missing": [
+      "hit_bonus (no base chance-to-hit modifier stated on skill page)",
+      "range (skill page states no range; the weapon range applies)"
+     ]
+    }
+   ],
+   "source": "records/BOHEMIA_ARMORY_TWELVE_GUNS_AND_BLADES_AND_NINE_ARMOURS_11_2_26.md | ARMORY 11/2: the mean of handgonne and hunting_bow, fought with handgonne's skills | A: reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/0771_Firearms.txt | reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/0935_Handgonne.txt | B: reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/0273_Bows.txt | reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1043_Hunting Bow.txt | ARMORY 2 tune: {\"set\": {\"value\": 400}} (the gun on every farmhouse wall: common and cheap (40 batteries)) | ARMORY 3 worn of double_shotgun: {\"hit\": -10, \"value_pct\": 55, \"why\": \"a shot-out barrel and a loose action: the same gun and the same damage (rule 489(d)), ten points harder to land (one Battle Brothers step), a little over half the price (a used gun's); ARMORY 4 12/1 (the coordinator's 'gun variations'): the seven pre-collapse guns that had one version\"}",
+   "range_basis": "class table Range 2; weapon page tilerange \"2 - 2\"",
+   "skills_basis": "weapon page Skills section",
+   "fire": "semi",
+   "mag": 2,
+   "ammo": "For 2 uses",
+   "worn": {
+    "hit": -10,
+    "value_pct": 55,
+    "why": "a shot-out barrel and a loose action: the same gun and the same damage (rule 489(d)), ten points harder to land (one Battle Brothers step), a little over half the price (a used gun's); ARMORY 4 12/1 (the coordinator's 'gun variations'): the seven pre-collapse guns that had one version"
+   },
+   "armory": {
+    "name": "beat-up double shotgun",
+    "object": "double shotgun",
+    "line": "Grandpa's side-by-side with a loose hinge. Both hands. Two blasts, then fight the latch.",
+    "tier": "camp",
+    "kind": "scavenged",
+    "role": "Battle Brothers' handgonne with two barrels: the farm's side-by-side 12-gauge, two shots then open it and load",
+    "between": [
+     "handgonne",
+     "hunting_bow"
+    ],
+    "across": "Battle Brothers has one firearm, so B is the hunting bow",
+    "carried_by": [],
+    "draft": true,
+    "fire": {
+     "mode": "semi",
+     "mag": 2,
+     "rounds": 7
+    },
+    "worn_of": "double_shotgun",
+    "own_gun": "sawed_off"
+   }
+  },
+  {
+   "id": "worn_sawed_off",
+   "name": "Beat-up Sawed-Off Shotgun",
+   "class": "firearm",
+   "hands": null,
+   "damage_min": 35,
+   "damage_max": 65,
+   "armor_damage_pct": 75,
+   "armor_ignore_pct": 40,
+   "fatigue": -10,
+   "durability": 50,
+   "value": 910,
+   "range": 2,
+   "range_min": 2,
+   "range_max": 2,
+   "skills": [
+    {
+     "name": "Fire Handgonne",
+     "ap": 3,
+     "fatigue": 5,
+     "hit_bonus": 0,
+     "range": null,
+     "effect": "+10% chance to hit, -10% chance to hit per tile of distance, chance is unaffected by objects or characters in the line of fire, can hit 5 tiles behind the target, 25% Direct Damage",
+     "page": "Fire Handgonne (5 fatigue)",
+     "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/0766_Fire Handgonne (5 fatigue).txt",
+     "missing": [
+      "range (skill page states no range; the weapon range applies)"
+     ]
+    },
+    {
+     "name": "Reload Handgonne",
+     "ap": 9,
+     "fatigue": 20,
+     "hit_bonus": null,
+     "range": null,
+     "effect": "Reloads the Handgonne",
+     "page": "Reload Handgonne (20 fatigue)",
+     "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1678_Reload Handgonne (20 fatigue).txt",
+     "missing": [
+      "hit_bonus (no base chance-to-hit modifier stated on skill page)",
+      "range (skill page states no range; the weapon range applies)"
+     ]
+    }
+   ],
+   "source": "records/BOHEMIA_ARMORY_TWELVE_GUNS_AND_BLADES_AND_NINE_ARMOURS_11_2_26.md | ARMORY 11/2: the mean of handgonne and light_crossbow, fought with handgonne's skills | A: reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/0771_Firearms.txt | reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/0935_Handgonne.txt | B: reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/0461_Crossbows.txt | reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1166_Light Crossbow.txt | ARMORY 3 worn of sawed_off: {\"hit\": -10, \"value_pct\": 55, \"why\": \"a shot-out barrel and a loose action: the same gun and the same damage (rule 489(d)), ten points harder to land (one Battle Brothers step), a little over half the price (a used gun's); ARMORY 4 12/1 (the coordinator's 'gun variations'): the seven pre-collapse guns that had one version\"}",
+   "range_basis": "class table Range 2; weapon page tilerange \"2 - 2\"",
+   "skills_basis": "weapon page Skills section",
+   "worn": {
+    "hit": -10,
+    "value_pct": 55,
+    "why": "a shot-out barrel and a loose action: the same gun and the same damage (rule 489(d)), ten points harder to land (one Battle Brothers step), a little over half the price (a used gun's); ARMORY 4 12/1 (the coordinator's 'gun variations'): the seven pre-collapse guns that had one version"
+   },
+   "armory": {
+    "name": "beat-up sawed-off shotgun",
+    "object": "sawed-off shotgun",
+    "line": "A sawed-off with rust in both barrels. Both hands. Still wide, still loud.",
+    "tier": "camp",
+    "kind": "scavenged",
+    "role": "Battle Brothers' handgonne: the cone up close",
+    "between": [
+     "handgonne",
+     "light_crossbow"
+    ],
+    "across": "Battle Brothers has one firearm, so B is the rifle family (our crossbow), the other long gun",
+    "carried_by": [],
+    "draft": true,
+    "worn_of": "sawed_off",
+    "own_gun": "sawed_off"
+   }
+  },
+  {
+   "id": "worn_pump_shotgun",
+   "name": "Beat-up Pump Shotgun",
+   "class": "firearm",
+   "hands": null,
+   "damage_min": 45,
+   "damage_max": 75,
+   "armor_damage_pct": 85,
+   "armor_ignore_pct": 40,
+   "fatigue": -13,
+   "durability": 62,
+   "value": 1710,
+   "range": 2,
+   "range_min": 2,
+   "range_max": 2,
+   "skills": [
+    {
+     "name": "Fire Handgonne",
+     "ap": 3,
+     "fatigue": 5,
+     "hit_bonus": 0,
+     "range": null,
+     "effect": "+10% chance to hit, -10% chance to hit per tile of distance, chance is unaffected by objects or characters in the line of fire, can hit 5 tiles behind the target, 25% Direct Damage",
+     "page": "Fire Handgonne (5 fatigue)",
+     "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/0766_Fire Handgonne (5 fatigue).txt",
+     "missing": [
+      "range (skill page states no range; the weapon range applies)"
+     ]
+    },
+    {
+     "name": "Reload Handgonne",
+     "ap": 9,
+     "fatigue": 20,
+     "hit_bonus": null,
+     "range": null,
+     "effect": "Reloads the Handgonne",
+     "page": "Reload Handgonne (20 fatigue)",
+     "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1678_Reload Handgonne (20 fatigue).txt",
+     "missing": [
+      "hit_bonus (no base chance-to-hit modifier stated on skill page)",
+      "range (skill page states no range; the weapon range applies)"
+     ]
+    }
+   ],
+   "source": "records/BOHEMIA_ARMORY_TWELVE_GUNS_AND_BLADES_AND_NINE_ARMOURS_11_2_26.md | ARMORY 11/2: the mean of handgonne and heavy_crossbow, fought with handgonne's skills | A: reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/0771_Firearms.txt | reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/0935_Handgonne.txt | B: reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/0461_Crossbows.txt | reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/0962_Heavy Crossbow.txt | ARMORY 3 worn of pump_shotgun: {\"hit\": -10, \"value_pct\": 55, \"why\": \"a shot-out barrel and a loose action: the same gun and the same damage (rule 489(d)), ten points harder to land (one Battle Brothers step), a little over half the price (a used gun's); ARMORY 4 12/1 (the coordinator's 'gun variations'): the seven pre-collapse guns that had one version\"}",
+   "range_basis": "class table Range 2; weapon page tilerange \"2 - 2\"",
+   "skills_basis": "weapon page Skills section",
+   "worn": {
+    "hit": -10,
+    "value_pct": 55,
+    "why": "a shot-out barrel and a loose action: the same gun and the same damage (rule 489(d)), ten points harder to land (one Battle Brothers step), a little over half the price (a used gun's); ARMORY 4 12/1 (the coordinator's 'gun variations'): the seven pre-collapse guns that had one version"
+   },
+   "armory": {
+    "name": "beat-up pump shotgun",
+    "object": "pump shotgun",
+    "line": "A police pump gun with a sticky slide. Both hands. Still the loudest thing on the street.",
+    "tier": "town",
+    "kind": "scavenged",
+    "role": "Battle Brothers' handgonne, the good one",
+    "between": [
+     "handgonne",
+     "heavy_crossbow"
+    ],
+    "across": "Battle Brothers has one firearm, so B is the rifle family (our crossbow), the other long gun",
+    "carried_by": [],
+    "draft": true,
+    "worn_of": "pump_shotgun",
+    "own_gun": "pump_shotgun"
+   }
+  },
+  {
    "id": "double_shotgun",
    "name": "Double Shotgun",
    "class": "firearm",
@@ -13464,7 +13984,7 @@
   }
  ],
  "_armory": {
-  "count": 88,
+  "count": 95,
   "by": "tools/bohemia_armory.py from armory.json",
   "record": "records/BOHEMIA_ARMORY_TWELVE_GUNS_AND_BLADES_AND_NINE_ARMOURS_11_2_26.md"
  }

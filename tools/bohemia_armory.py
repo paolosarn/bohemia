@@ -252,6 +252,16 @@ def main(mode, part=None):
     for r in out_w: print('  %-18s %-8s %sh  dmg %s-%s  vs armour %s%%  %s batteries' % (r['id'], r['class'], r.get('hands') or 2, r['damage_min'], r['damage_max'], r['armor_damage_pct'], max(1, rint(r['value'] / 10.0))))
     for k in ('body', 'head'):
         for r in out_a[k]: print('  %-18s %-4s holds %s  weight %s  %s batteries' % (r['id'], k, r['durability'], r['fatigue'], max(1, rint(r['value'] / 10.0))))
+    # ARMORY 4 (12/1, rules 503, 499(h)): a row Battle Brothers' own shop lists deal by their own rarity (armory.json 'shop_odds':
+    # weaponsmith_building.nut's {R, S}, stocked when rand(0, 100) >= R) carries it as 'shop' {at, rolls}; the town screen's shelf deals
+    # it by that roll at that shop only, never by its value band. A row taken off the list loses its 'shop'.
+    odds = (spec.get('shop_odds') or {}).get('value') or {}
+    for r in W['rows']:
+        if 'armory' in r: continue
+        if r['id'] in odds: r['shop'] = {'at': odds[r['id']]['at'], 'rolls': list(odds[r['id']]['rolls']), 'source': 'armory.json shop_odds (ARMORY 4): ' + odds[r['id']]['why']}
+        else: r.pop('shop', None)
+    miss = [k for k in odds if k not in wid]
+    if miss: print('ARMORY: REFUSED\n  shop_odds names no row: ' + ', '.join(miss)); return 1
     if mode != 'write': return 0
     W['rows'] += out_w; W['_armory'] = {'count': len(out_w), 'by': 'tools/bohemia_armory.py from armory.json', 'record': rec}
     if wonly:   # the armour as it is on disk, untouched

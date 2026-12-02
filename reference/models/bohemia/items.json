@@ -178,6 +178,9 @@
     "worn_rocket_launcher",
     "worn_throwaway_rocket",
     "worn_auto_shotgun",
+    "worn_double_shotgun",
+    "worn_sawed_off",
+    "worn_pump_shotgun",
     "double_shotgun",
     "named_machinist_pipe",
     "champ_firearm"
@@ -208,6 +211,9 @@
     "worn_guard_carbine",
     "worn_belt_fed",
     "worn_thermal_rifle",
+    "worn_lever_rifle",
+    "worn_night_sight_ar",
+    "worn_scoped_deer_rifle",
     "named_ground_glass",
     "champ_crossbow"
    ],
@@ -1952,7 +1958,8 @@
     "worn_box_smg",
     "named_pearl_six",
     "champ_dagger_1",
-    "champ_dagger_2"
+    "champ_dagger_2",
+    "worn_snub_revolver"
    ],
    "sha1": "6c879bb22832be3078f6ba1f7528002b53e05650",
    "hand_grow": "1.35 over real about the grip, WEAPONS 11/7 rule 426(c): what his fist leaves showing reads its real length (the pistol a forearm's)",

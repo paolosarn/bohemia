@@ -1,0 +1,292 @@
+{
+ "facts": {
+  "camp": "Trades",
+  "all": {
+   "Anarchists": {
+    "tier": "town",
+    "shops": [
+     "bar",
+     "smith"
+    ],
+    "open": [
+     "smith",
+     "bar"
+    ]
+   },
+   "Blues": {
+    "tier": "town",
+    "shops": [
+     "bar",
+     "barber"
+    ],
+    "open": [
+     "bar",
+     "barber"
+    ]
+   },
+   "Caravans": {
+    "tier": "fortress",
+    "shops": [
+     "armourer",
+     "clinic",
+     "bar",
+     "barber"
+    ],
+    "open": [
+     "armourer",
+     "bar",
+     "barber",
+     "clinic"
+    ]
+   },
+   "Cartel": {
+    "tier": "fortress",
+    "shops": [
+     "armourer",
+     "smith",
+     "training",
+     "clinic"
+    ],
+    "open": [
+     "smith",
+     "armourer",
+     "clinic"
+    ]
+   },
+   "Church": {
+    "tier": "town",
+    "shops": [
+     "bar",
+     "clinic"
+    ],
+    "open": [
+     "bar",
+     "clinic"
+    ]
+   },
+   "Colorful": {
+    "tier": "camp",
+    "shops": [
+     "bar"
+    ],
+    "open": [
+     "bar"
+    ]
+   },
+   "Homeless": {
+    "tier": "camp",
+    "shops": [],
+    "open": []
+   },
+   "Mob": {
+    "tier": "fortress",
+    "shops": [
+     "armourer",
+     "smith",
+     "training"
+    ],
+    "open": [
+     "smith",
+     "armourer"
+    ]
+   },
+   "Network": {
+    "tier": "fortress",
+    "shops": [
+     "smith",
+     "clinic",
+     "bar",
+     "barber"
+    ],
+    "open": [
+     "smith",
+     "bar",
+     "barber",
+     "clinic"
+    ]
+   },
+   "Reds": {
+    "tier": "town",
+    "shops": [
+     "bar",
+     "armourer"
+    ],
+    "open": [
+     "armourer",
+     "bar"
+    ]
+   },
+   "Remnants": {
+    "tier": "fortress",
+    "shops": [
+     "armourer",
+     "smith",
+     "bar",
+     "training"
+    ],
+    "open": [
+     "smith",
+     "armourer",
+     "bar"
+    ]
+   },
+   "Trades": {
+    "tier": "camp",
+    "shops": [
+     "smith"
+    ],
+    "open": [
+     "arms"
+    ]
+   },
+   "Volunteers": {
+    "tier": "camp",
+    "shops": [
+     "clinic"
+    ],
+    "open": [
+     "clinic"
+    ]
+   }
+  },
+  "campBefore": {
+   "open": "arms",
+   "stock": [
+    "weapon:beat-up chain",
+    "weapon:good two-hand bottles",
+    "weapon:beat-up switched pistol",
+    "weapon:beat-up compound bow",
+    "weapon:beat-up hatchet",
+    "body:a leather dune padded vest",
+    "body:a leather work jacket",
+    "head:a closed chain hard hat",
+    "head:a chain hard hat",
+    "weapon:pool pole spear",
+    "weapon:extension cord"
+   ],
+   "rolled": [
+    "smith"
+   ]
+  },
+  "campAfter": {
+   "open": "arms",
+   "stock": [
+    "weapon:beat-up chain",
+    "weapon:good two-hand bottles",
+    "weapon:beat-up switched pistol",
+    "weapon:beat-up compound bow",
+    "weapon:beat-up hatchet",
+    "weapon:cracked scout drone",
+    "weapon:beat-up cleaver",
+    "weapon:beat-up bottles",
+    "weapon:beat-up two-hand bottles",
+    "weapon:pool pole spear",
+    "weapon:extension cord"
+   ],
+   "rolled": [
+    "smith"
+   ]
+  },
+  "gunShop": {
+   "open": "smith",
+   "stock": [
+    "weapon:good claymore (RARE ROLL)",
+    "weapon:box cutter",
+    "weapon:broom bayonet",
+    "weapon:good bottles",
+    "weapon:good pole hook",
+    "weapon:barbed wire",
+    "weapon:solid sledge",
+    "weapon:night-sight ar",
+    "weapon:good cleaver",
+    "weapon:beat-up fire axe"
+   ],
+   "rolled": [
+    "bar",
+    "smith"
+   ]
+  },
+  "held": {
+   "open": "smith",
+   "stock": [
+    "weapon:good claymore (RARE ROLL)",
+    "weapon:box cutter",
+    "weapon:broom bayonet",
+    "weapon:good bottles",
+    "weapon:good pole hook",
+    "weapon:barbed wire",
+    "weapon:solid sledge",
+    "weapon:night-sight ar",
+    "weapon:good cleaver",
+    "weapon:beat-up fire axe"
+   ],
+   "rolled": [
+    "bar",
+    "smith"
+   ]
+  },
+  "icons": [
+   {
+    "a": "snub revolver",
+    "b": "beat-up snub revolver",
+    "pa": 38,
+    "pb": 21
+   },
+   {
+    "a": "lever rifle",
+    "b": "beat-up lever rifle",
+    "pa": 53,
+    "pb": 29
+   },
+   {
+    "a": "night-sight ar",
+    "b": "beat-up night-sight ar",
+    "pa": 110,
+    "pb": 61
+   },
+   {
+    "a": "scoped deer rifle",
+    "b": "beat-up scoped deer rifle",
+    "pa": 198,
+    "pb": 109
+   },
+   {
+    "a": "double shotgun",
+    "b": "beat-up double shotgun",
+    "pa": 40,
+    "pb": 22
+   },
+   {
+    "a": "sawed-off shotgun",
+    "b": "beat-up sawed-off shotgun",
+    "pa": 165,
+    "pb": 91
+   },
+   {
+    "a": "pump shotgun",
+    "b": "beat-up pump shotgun",
+    "pa": 310,
+    "pb": 171
+   }
+  ]
+ },
+ "shots": [
+  {
+   "label": "BEFORE: TRADES SOLD BOTH",
+   "file": "camp_before.png"
+  },
+  {
+   "label": "AFTER: GUNS ONLY",
+   "file": "camp_after.png"
+  },
+  {
+   "label": "ANARCHISTS GUN SHOP",
+   "file": "gunshop_greatsword.png"
+  },
+  {
+   "label": "A GREATSWORD CAME",
+   "file": "gunshop_greatsword_held.png"
+  }
+ ],
+ "errors": []
+}

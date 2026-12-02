@@ -10107,6 +10107,12 @@ GATES = [
      "valley's grids, P2 the painting's key and pixels and night lights, P3 the towns read the book, P4 the 5-second input cheap, nothing threw. "
      "11/28 (who lives there): S8 the census a block, asked once a neighbourhood; S9 the night is people (an empty house dark on a lit street, a lived-in one its "
      "lamps or a fire); S10 a lived-in house dug and tarped by day, never green; P5 on the real valley, the grids made once and handed back. About 1 min", True),
+    ('THE SHELF READS THE TOWN', ['node', 'gates/the_shelf_reads_the_town_gate.js'],
+     "ARMORY 4 gate, 12/1 (VAMILY rule 503, Paolo 12/1: 'Not all of them have armory. Not all of them have weapons. There's a mix.'; rule 499(h) "
+     "Battle Brothers first, from its own shop scripts). S1 the shelf reads the town's own shops (engine/bohemia_shelf_odds.js trades, PLANTED); S2 the "
+     "greatsword rolls its own, Battle Brothers' weaponsmith R 60, 41 deliveries in 101 on the screen's own stream (PLANTED); S3 the town screen's wiring; "
+     "S4 the Two-Hander (Battle Brothers' Zweihander) holds the Greatsword and drops it; S5 every pre-collapse gun has a beat-up one; on the demo (fog on) "
+     "P1 thirteen towns, each shelf only what the town rolled, P2 the greatsword only on a shelf that sells weapons, P3 nothing threw. About 2 min", True),
     ('NOT EVERY TOWN HAS THE SAME STUFF', ['node', 'gates/not_every_town_has_the_same_stuff_gate.js'],
      "WORLD 19 gate, 12/1 (VAMILY rule 503, Paolo 12/1: 'Not all of them have armory. Not all of them have weapons. There's a mix. That's why you want to go "
      "explore'). Every settlement rolls its shops once a game the Battle Brothers way by its size and kind (engine/bohemia_town_mix.js, records/target/bb/"
