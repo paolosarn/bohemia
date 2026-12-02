@@ -124,9 +124,45 @@
     return B.state === 2 ? B.im : null;
   }
   /* ---- THE DRAW, once a frame in the parties' pass; true while a truck rolls (the map keeps drawing until the clock settles) ---- */
+  /* ---- THE BAND THAT GETS OFF THE ROAD (WORLD 20, 12/2; rule 502's road side: Battle Brothers SHOWS a weaker party leaving a strong
+     company, bb_all/0626 L528 'make it avoid stronger parties'). A road event's fx.scatter (slices/bohemia_road_more.js) puts n of them a
+     block and a half up his road, and they walk off the way they face, away from his crew, over about ten beats, then they are gone.
+     Their walk is the clock of the glass (real time), not the map's: it is a few seconds of the road's life while he reads the card. ---- */
+  TR.leaving = null;
+  function leave(o) {
+    var f = 'S', v = [1, 1]; try { f = mapFaceNow(); v = MAP_VEC_OF[f] || v; } catch (e) {}
+    var n = Math.max(1, Math.min(6, (o && o.n) | 0 || 3)), x = city.x | 0, y = city.y | 0;
+    TR.leaving = { n: n, at: [x, y], v: [v[0], v[1]], face: f, t0: performance.now(), dur: (typeof BEAT === 'number' ? BEAT : 500) * 10, drew: 0, seen: 0 };
+    TR.left = (TR.left | 0) + 1; root.__ROAD_LEFT = { n: n, at: [x, y], face: f, t: Date.now() };
+    try { render(); } catch (e) {}
+    return TR.leaving;
+  }
+  function leavingDraw(ox, oy) {
+    var B = TR.leaving; if (!B) return false;
+    var now = performance.now(), u = (now - B.t0) / B.dur; if (u >= 1) { TR.leaving = null; return false; }
+    if (typeof mapPeopleOf !== 'function' || !mapPeopleOf('job', 0)) return true;
+    var vx = B.v[0], vy = B.v[1], vl = Math.hypot(vx, vy) || 1; vx /= vl; vy /= vl;
+    var d = 1.5 + 3.5 * u, spots = [];
+    for (var i = 0; i < B.n; i++) { var o = (i % 2 ? 1 : -1) * Math.ceil(i / 2) * 0.36, back = (i % 3) * 0.22, gx = B.at[0] + vx * (d - back) - vy * o, gy = B.at[1] + vy * (d - back) + vx * o;
+      if (typeof fogHides === 'function' && fogHides(Math.round(gx), Math.round(gy))) continue;
+      var s = iso(gx, gy, ox, oy); if (s.sx < -60 || s.sx > CVW + 60 || s.sy < -80 || s.sy > CVH + 80) continue;
+      spots.push({ sx: s.sx, fy: s.sy + TH / 2 - mapStandLift(Math.round(gx), Math.round(gy)) + 2, gx: gx, gy: gy, i: i }); }
+    spots.sort(function (a, b) { return a.fy - b.fy; });
+    var ph = (now - B.t0) / ((typeof BEAT === 'number' ? BEAT : 500) * 2), fade = u > 0.8 ? (1 - u) / 0.2 : 1;
+    g.save(); g.globalAlpha = Math.max(0, Math.min(1, fade));
+    spots.forEach(function (p) { MAP_DEPTH.ref = mapDepthRef(p.gx, p.gy); if (mapPersonDraw(mapPeopleOf('job', 17 + p.i), B.face, mapArtBeat() + p.i, p.sx, p.fy, ph + p.i * 0.3)) B.drew++; MAP_DEPTH.ref = null; });
+    g.restore();
+    B.seen = Math.max(B.seen, spots.length);
+    try { (MAP_DREW.leaving = MAP_DREW.leaving || []).push(spots.length); } catch (e) {}
+    return true;   /* they walk: the map keeps drawing */
+  }
   function draw(ox, oy) {
     TR.drew = 0; TR.wreckDrew = 0; TR.at = {};
     if (!TR.on || root.__MAP_BARE) return false;
+    var walking = false; try { walking = leavingDraw(ox, oy); } catch (e) { TR.err = String(e && e.message || e); }
+    return draw0(ox, oy) || walking;
+  }
+  function draw0(ox, oy) {
     var P = plan(); if (!P) return false;
     var C = typeof mapCaravanSheet === 'function' ? mapCaravanSheet() : null;
     var S = clockNow(), man = 56 * MAP_PERSON_K * MAP_PEOPLE_K * 100 / 112, A = root.BohemiaAmbient;
@@ -190,5 +226,5 @@
     try { (MAP_DREW.tolls = MAP_DREW.tolls || []).push({ at: [L.x, L.y], face: f, men: men, kit: !!(KIT.barricade && KIT.barricade.state === 2) }); } catch (e) {}
     return { sx: s.sx, fy: fy, hh: H };
   }
-  TR.draw = draw; TR.truckAt = truckAt; TR.clockNow = clockNow; TR.planNow = plan; TR.tollDraw = tollDraw;
+  TR.draw = draw; TR.truckAt = truckAt; TR.clockNow = clockNow; TR.planNow = plan; TR.tollDraw = tollDraw; TR.leave = leave;
 })(typeof window !== 'undefined' ? window : this);

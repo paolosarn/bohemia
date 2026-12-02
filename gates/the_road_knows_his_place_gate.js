@@ -101,8 +101,9 @@ function nodeChecks() {
   ok('K2 the three subjects: his place ' + home.length + ' (a gift in a choice), the bosses ' + boss.length + ' (a sign read ' + bs.sign + ', a found boss ' + bs.found + ', a fallen one ' + bs.fallen + '), his jobs ' + job.length + ' (the client\'s town hears)',
      home.length >= 4 && boss.length >= 4 && bs.sign >= 1 && bs.found >= 1 && bs.fallen >= 1 && job.length >= 3 && mine2.filter(e => e.needs && e.needs.job).length >= 4);
   const ev = read('slices/bohemia_road_events.js'), rm = read('slices/bohemia_road_more.js'), hm = read('slices/bohemia_his_map.js');
-  const seam = [[ev, /n\.crew \|\| n\.place \|\| n\.home \|\| n\.boss \|\| n\.job( \|\| n\.deed)?\) \{ var X = null;/], [ev, /n\.place \|\| n\.home \|\| n\.boss \|\| n\.job( \|\| n\.deed)?\) && !ctxOf\(n, s\)\) return false;/],
-    [ev, /fx\.home \|\| fx\.boss\) && root\.BohemiaRoadMore && root\.BohemiaRoadMore\.apply/], [ev, /if \(fx\.home\) t\.push\('FOR YOUR PLACE'\)/],
+  /* WORLD 20 12/2: the seam grew by one need (n.company, his company by the one line) and one consequence (fx.scatter, the band seen leaving) */
+  const seam = [[ev, /n\.crew \|\| n\.place \|\| n\.home \|\| n\.boss \|\| n\.job( \|\| n\.deed)?( \|\| n\.company)?\) \{ var X = null;/], [ev, /n\.place \|\| n\.home \|\| n\.boss \|\| n\.job( \|\| n\.deed)?( \|\| n\.company)?\) && !ctxOf\(n, s\)\) return false;/],
+    [ev, /fx\.home \|\| fx\.boss( \|\| fx\.scatter)?\) && root\.BohemiaRoadMore && root\.BohemiaRoadMore\.apply/], [ev, /if \(fx\.home\) t\.push\('FOR YOUR PLACE'\)/],
     [rm, /M\.give\(o\)/], [rm, /H\.readSign\(\)/], [rm, /function homeNow\(\)/], [rm, /function bossNow\(want\)/], [rm, /function jobNow\(\)/], [rm, /function deedNow\(want\)/], [rm, /__JOB_SETTLED_ACTS/],
     [hm, /__THE_ROAD_MORE__[\s\S]{0,300}readSign: function \(\) \{ if \(!S \|\| !S\.boss \|\| !S\.boss\.sign\) return null;/]];
   const miss = seam.filter(([s, r]) => !r.test(s)).map(([, r]) => String(r).slice(0, 60));

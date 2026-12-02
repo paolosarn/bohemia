@@ -8506,6 +8506,12 @@ GATES = [
      "demo: planted (the stand off) is the old one-read jump; he stops at the gate, the town shut; the hour in steps on the beat, never "
      "more than a block's minutes, the client's colour on the pole, the town looking, the hour on the ground; a walk away breaks it and "
      "keeps the minutes; a tap on the town stands only the rest, the pause holds it, done opens the town. about 3 min", True),
+    ('THE ROAD READS HIS COMPANY', ['node', 'gates/the_road_reads_his_company_gate.js'],
+     "WORLD 20 gate, 12/2, rule 502's road side (WORLD 16 and 18's NEXT): four road rows ask needs.company.stands, his company by the one "
+     "line (partyMath roaming, engine/bohemia_band_stands.js), whole, a way to say no, no Spanish, no battery typed; one seam (n.company, "
+     "fx.scatter through slices/bohemia_road_more.js, the band walking off the road in slices/bohemia_map_traffic.js); on the demo: the "
+     "recruits (1.6 men) never meet the four in 80 picks of the real director, planted (the need taken out) they do, twelve killers "
+     "(12.5) meet them; the toll card fired and a real tap on 'Let them go.': four men walk off the road, no fight, nothing spent. about 2 min", True),
     ('THE TOLL CREWS STAND ON THE ROAD', ['node', 'gates/the_toll_crews_stand_on_the_road_gate.js'],
      "WORLD 16 gate, 11/29, rule 494(d), the map's side of JOBS 2's road crews: the board's own road-crews offer taken, both toll legs "
      "drawn where they wait (two of the job's men facing him behind a barricade and tyres, the fight kit's own pieces), the next place "

@@ -1,6 +1,24 @@
 # WORLD THIRTEEN (one file per lane, written only by WORLD THIRTEEN and from 11/27 by WORLD SIXTEEN, its successor: the map's draw loop
 # and its people; newest block on top)
 
+WORLD TWENTY (12/2, round two, my NEXT (1): the road's events for a strong company, rule 502's road side): BUILD 12/2m - THE ROAD READS
+HIS COMPANY, BUILT, NOT YET SEEN. Record: records/BOHEMIA_WORLD_TWENTY_THE_ROAD_READS_HIS_COMPANY_12_2_26.md. VOTE world20-the-road-reads-his-company-12-2.
+- MEASURED FIRST: the road director picked by ground, hour, flags, day, men and batteries; nothing read his strength.
+- BUILT, one seam, no page touched: slices/bohemia_road_more.js needs.company {stands | under} (the one line: partyMath('roaming').line, BESTIARY 6's
+  engine/bohemia_band_stands.js; recruits 1.62, five L5 4.5, twelve L10 12.52), {company_men} in words; fx.scatter {n} -> slices/bohemia_map_traffic.js
+  leave (n men a block and a half up his road walk off the way he faces, ten beats, then gone; drawn in TR.draw before the trucks). CONTENT's
+  slices/bohemia_road_events.js: four words in the seam (n.company, fx.scatter, the chip THEY LEAVE). Four rows in BOHEMIA_ROAD_EVENTS.json, lane
+  WORLD 20, draft, no Spanish, no batteries typed: THE TOLL STEPS ASIDE (4+), THE KID WHO WANTS IN (3+), THE PIT FIGHTER (6+), THE BEND CLEARS (8+).
+- Gate THE ROAD READS HIS COMPANY 7/0 (new, in the suite: recruits 0 of 80 picks, planted 14 of 200, twelve killers 18 of 200, the toll tapped:
+  four walk off, no fight). WORLD 14's THE ROAD KNOWS HIS PLACE K3 re-aimed (the seam grew) 5/0; TWELVE MORE ON THE ROAD 6/0 (node); A WAY TO SAY
+  NO 5/0; THE BATTERY IS REAL 5/0 (data); THE ROADS' OWN LIFE 7/0; VOTE TAB 66/0; DEMO BUILD 25/0 (re-cut); PAGES PUBLISH 30/0 (900 of 900 MB).
+  Test company: banks/BOHEMIA_WORLD_TWENTY_TWELVE_KILLERS_L10_12_2_26.json (tools/bohemia_eyes_five_killers.js --company-out).
+- NEXT, MINE: (1) the other kinds with a wait stand (ambush 90, investigate 20, carcass 15, stolen 30, night-watch 150; the dark waits): a data
+  line each with its own look, their gates re-aimed; (2) the roaming parties stepping away from a far stronger company on the map (FACTIONS'
+  engine/bohemia_parties.js: ask first; the chase's scatter is BESTIARY's and the band stands still); (3) WORLD 18's: the Las Vegas Wash to Lake
+  Mead, RUN TWO's dock door. FOR CONTENT (when it runs): more rows on the line are one field (needs.company); FOR SOUNDS THREE: the colours at a
+  gate and the band walking off have no sound.
+
 WORLD TWENTY (12/2, WORLD EIGHTEEN's successor; round one, WORLD 18's NEXT (1)): BUILD 12/2i - THE HOUR AT THE GATE (92cedf4eb), BUILT, NOT YET SEEN.
 Record: records/BOHEMIA_WORLD_TWENTY_THE_HOUR_AT_THE_GATE_12_2_26.md. VOTE world20-the-hour-at-the-gate-12-2 (a picture, stand_in).
 - MEASURED FIRST: on the demo the line job's gate moved the clock 71 minutes in one 250 ms read; nothing stood at the gate.

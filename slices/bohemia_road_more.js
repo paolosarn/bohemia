@@ -31,6 +31,14 @@
      needs.deed  {failed: true} | {helped: true}   a town where he failed a job / finished one or did it a favour, the newest
                                             first, within 14 days: {deed_town}; kept by this file from the jobs' own settled acts
                                             (window.__JOB_SETTLED_ACTS, which a reload forgets) in localStorage bohemia.roadmore.deeds.v1
+   12/2 (WORLD 20; rule 502's road side, WORLD 16 and 18's NEXT 'the road's events for a strong company'): THE ROAD READS HIS COMPANY
+     needs.company {stands: N} | {under: N}  his company read by the one line (partyMath('roaming') -> engine/bohemia_band_stands.js
+                                            line.stands: the men Battle Brothers' smallest contract sizes for him; recruits 1.3, five
+                                            level 5 men 4.5, twelve level 10 men 12.5): the row is a candidate at N or over (under N):
+                                            {company_men} (his men, in words)
+     fx.scatter  {n}                        the band that saw him gets off the road: n of them walk away from his crew on the glass
+                                            (slices/bohemia_map_traffic.js leave: the roads' own life), Battle Brothers' weaker party
+                                            SEEN leaving
    Loaded by BOHEMIA_CITY_WORLD.html after bohemia_road_events.js.
      BohemiaRoadMore.ctx(needs)        the words a row asks for, or null (then the row is not a candidate)
      BohemiaRoadMore.apply(fx, ctx, out)  the three new consequences
@@ -101,8 +109,17 @@
     if (n.boss) { var B = bossNow(n.boss); if (!B) return null; c.boss = B.name; c.boss_place = B.place; c.boss_blocks = String(B.blocks || 1); }
     if (n.job) { var J = jobNow(); if (!J) return null; c.job = J.title; c.job_from = J.from; c.job_pay = String(J.pay || 0); }
     if (n.deed) { var Dd = deedNow(n.deed); if (!Dd) return null; c.deed_town = Dd.town; }
+    if (n.company) { var Lc = lineNow(); if (!Lc) return null;   /* WORLD 20 12/2: his company by the one line */
+      if (n.company.stands != null && !(Lc.stands >= +n.company.stands)) return null;
+      if (n.company.under != null && !(Lc.stands < +n.company.under)) return null;
+      var cm = 1; try { cm = crewCount() | 0; } catch (e) {} c.company_men = say(cm); }
     return c;
   };
+  /* his company's line (the roaming read where he stands: the one read every door asks, rule 502) */
+  function lineNow() { try { var pm = partyMath('roaming', { x: city.x, y: city.y }); return pm && pm.line ? pm.line : null; } catch (e) { return null; } }
+  var WORDS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty'];
+  function say(n) { n = n | 0; return n >= 0 && n < WORDS.length ? WORDS[n] : String(n); }   /* a mouth says 'twelve', not '12' */
+  RM.line = lineNow;
   /* ---- WHAT HE DID: the jobs' settled acts kept (finished, done poorly, failed, dropped; the road's own favours) ---- */
   var DEEDS_KEY = 'bohemia.roadmore.deeds.v1';
   function deedsSync() {
@@ -252,6 +269,8 @@
     if (fx.open && fx.open.id) { var p = open(fx.open.id); if (p) out.got.push(String(p.name).toUpperCase() + ' ON THE MAP'); }
     if (fx.home && fx.home.kind) { var g = gift(fx.home, ctx); if (g) out.got.push(String(g.name).toUpperCase() + (g.waiting ? ' WAITS FOR YOUR PLACE' : ' AT YOUR PLACE')); }
     if (fx.boss && fx.boss.find) { var b = find(); if (b) out.got.push(String(b.n).toUpperCase() + ' ON THE MAP'); }
+    if (fx.scatter) { var sc = null; try { sc = root.BohemiaTraffic && BohemiaTraffic.leave ? BohemiaTraffic.leave({ n: fx.scatter.n | 0 || 3 }) : null; } catch (e) { RM.err = String(e && e.message || e); }
+      if (sc) out.got.push('THEY WALK OFF'); }   /* WORLD 20 12/2: the band seen leaving the road */
     return out;
   };
   RM.status = function () { return { men: men().map(function (m) { return m.name + ':' + (m.bg || '-'); }), hidden: hiddenPlaces().length, wounded: RM.wounded.slice(-10), left: RM.left.slice(-10), opened: RM.opened.slice(-10), gifts: RM.gifts.slice(-10), found: RM.found.slice(-10), err: RM.err }; };

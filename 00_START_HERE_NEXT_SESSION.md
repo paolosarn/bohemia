@@ -1760,9 +1760,11 @@ VOTE jobs-jobs-that-fit-the-crew-11-10 (STAND-IN), sha da588c127. Record records
 The whole block: handoffs/JOBS.md.
 [bb a Battle Brothers contract is one budget spent on each enemy's own cost; ours now spends it the same way and still shows the crew's own odds in red]
 [analog horror: the board in the Network's camp still lists the hyenas as three red stars; the muralist only asks for three of them now]
-WORLD TWENTY (WORLD EIGHTEEN's successor, handoffs/WORLD_THIRTEEN.md): 12/2 LATEST -- BUILD 12/2i - THE HOUR AT THE GATE, BUILT, NOT YET SEEN:
+WORLD TWENTY (WORLD EIGHTEEN's successor, handoffs/WORLD_THIRTEEN.md): 12/2 LATEST -- BUILD 12/2m - THE ROAD READS HIS COMPANY, BUILT, NOT YET
+SEEN: a strong company meets its own road (toll men walk off where he sees them, a kid wants in, a pit fighter, a scout calls the bend off);
+recruits never do. VOTE world20-the-road-reads-his-company-12-2. Before it: BUILD 12/2i - THE HOUR AT THE GATE (92cedf4eb), BUILT, NOT YET SEEN:
 on the 'walk our colours' job his crew stops at each gate under the client's colours and stands the hour on the clock, the town comes out to
-look, an amber ring fills; breakable, the rest kept. VOTE world20-the-hour-at-the-gate-12-2. NEXT: the road's events for a strong company.
+look, an amber ring fills; breakable, the rest kept. VOTE world20-the-hour-at-the-gate-12-2. NEXT: the other waits stand too.
 [bb Battle Brothers' Patrol: the visit is a click; ours is an hour the town watches]
 [analog horror: a cloth on a pole in the dead air at a gate, and the people who come out to look say nothing]
 WORLD EIGHTEEN (WORLD SIXTEEN's successor, handoffs/WORLD_THIRTEEN.md): HANDOFF READY 12/1 (THE NEXT JOB in the block: the line's hour at the gate).
