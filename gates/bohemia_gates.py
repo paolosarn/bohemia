@@ -9778,6 +9778,16 @@ GATES = [
      "the game's own day and hour, the sun's dial, the hour 14 px or more; K2 it moves as the game's clock moves, night at 22:15 (the moon), "
      "day at 09:40; K3 no day and no hour on the phone; K4 nothing threw; PLANTED: the clock off the bar (K1 red), the time back on the "
      "phone (K3 red); K5 K1 and K2 again with the game's clock running fast, each read against the bar's own painted reading. About 1 min a walk", True),
+    ('THE ROUND READS', ['node', 'gates/the_round_reads_gate.js'],
+     "UI SIX gate, 12/2, rule 504(a)(d) and 506(b) (Paolo 12/1: 'make it clear to the player that it takes a certain amount of time for "
+     "quests to recharge and settlements to get new recruits... you plan your route'): the reading at a glance on the one town clock "
+     "(WORLD 19's, JOBS 3's, ECONOMY SIX's; THE ROUND OF THE TOWNS and THE JOBS RUN OUT hold the clock). On the demo upright and on its "
+     "side and the alpha upright, in real towns, the game's own day loop moved: R1 the phone's status line shows a man, a pinned note and "
+     "a crate, the days the clock's own, the note's number the people on that town's board; R2 a refill since his last visit lights the man "
+     "as he walks in (the plate said NEW MEN), out and in again it is dim with its days; R3 every job taken, the note shows the time to the "
+     "next; R4 his map's plate says WORK past a read board's turn, a town never visited its bare name; R5 a fortress whose bosses' work waits: "
+     "the padlock, the FOLLOWERS in words; R6 a tap says it in words; R7 nothing threw; PLANTED: the marks never painted, the plate deaf to "
+     "the board's news. About 2 min a walk", True),
     ('THE NARROW STRIP READS WHOLE', ['node', 'gates/the_narrow_strip_reads_whole_gate.js'],
      "UI FIVE gate, 11/27, rules 441, 482, 495(a) (SCROLLING IS ILLEGAL N3/N9 on its side, words under 11 px): the demo on its side, a "
      "town's smith, arms and armourer, every piece tapped: W1 every buy button's words at 11 px or more and whole; W2 no word cut in the "

@@ -3346,9 +3346,42 @@
     window.__KEYS = KEYS;
   }
 
+  /* ==== __THE_ROUND_OF_THE_TOWNS__ (UI SIX 12/2, VAMILY rule 504(a)(d), 506): the three marks a town's clock is read by, one picture
+     each, the same pixels on the map's glass (a canvas) and on the phone's top line (an image): A MAN (the hall: new men), A PINNED NOTE
+     (the board: its jobs), A CRATE (the shops: new stock), and a PADLOCK (a big place's bosses' work waits for his name). Lit = new since
+     he last looked; dim = waiting, its time beside it. Read from engine/bohemia_town_clock.js, never guessed here. ==== */
+  var ROUND_GLYPH = {
+    men:   ['..XXX..', '..XXX..', '...X...', '.XXXXX.', 'X.XXX.X', '..XXX..', '..X.X..', '..X.X..'],
+    jobs:  ['...X...', '.XXXXX.', '.X...X.', '.XXXXX.', '.X...X.', '.XXXXX.', '.X...X.', '.XXXXX.'],
+    stock: ['XXXXXXX', 'XX...XX', 'X.X.X.X', 'X..X..X', 'X.X.X.X', 'XX...XX', 'XXXXXXX', '.......'],
+    lock:  ['.XXX.', 'X...X', 'X...X', 'XXXXX', 'XX.XX', 'XX.XX', 'XXXXX', '.....']
+  };
+  var ROUND_INK = { lit: '#f2c56a', dim: '#8d8068', lock: '#d0745c', shade: 'rgba(8,6,4,0.9)' };
+  /* on a canvas: px the size of one pixel of the picture; a one-pixel shade under it so it reads on the light valley floor */
+  function roundMark(g, kind, x, y, col, px) {
+    var G = ROUND_GLYPH[kind]; if (!G || !g) return 0; px = px || 1;
+    g.fillStyle = ROUND_INK.shade;
+    for (var r = 0; r < G.length; r++) for (var c = 0; c < G[r].length; c++) if (G[r].charAt(c) === 'X') g.fillRect(x + (c + 1) * px, y + (r + 1) * px, px, px);
+    g.fillStyle = col || ROUND_INK.lit;
+    for (var r2 = 0; r2 < G.length; r2++) for (var c2 = 0; c2 < G[r2].length; c2++) if (G[r2].charAt(c2) === 'X') g.fillRect(x + c2 * px, y + r2 * px, px, px);
+    return (G[0].length + 1) * px;
+  }
+  /* as an image, for the DOM (the phone): a crisp SVG of the same pixels */
+  var ROUND_SVG = {};
+  function roundSvg(kind, col) {
+    var k = kind + '|' + (col || ''); if (ROUND_SVG[k]) return ROUND_SVG[k];
+    var G = ROUND_GLYPH[kind]; if (!G) return '';
+    var w = G[0].length + 1, h = G.length + 1, d = '', d2 = '';
+    for (var r = 0; r < G.length; r++) for (var c = 0; c < G[r].length; c++) if (G[r].charAt(c) === 'X') { d += 'M' + (c + 1) + ' ' + (r + 1) + 'h1v1h-1z'; d2 += 'M' + c + ' ' + r + 'h1v1h-1z'; }
+    var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + w + ' ' + h + '" width="' + w + '" height="' + h + '" shape-rendering="crispEdges"><path fill="' + ROUND_INK.shade + '" d="' + d + '"/><path fill="' + (col || ROUND_INK.lit) + '" d="' + d2 + '"/></svg>';
+    return (ROUND_SVG[k] = 'data:image/svg+xml,' + encodeURIComponent(svg));
+  }
+  /* ==== /__THE_ROUND_OF_THE_TOWNS__ ==== */
+
   window.BohemiaMaterials = { apply: apply, kit: kit, KIT: KIT, dressKit: dressKit, partyPlate: partyPlate, ten: TEN, cardboard: cardboard, tape: tape, receipt: receipt, glass: glass, cardedge: cardedge, mark: mark, SKIN: SKIN,
     startScreen: startScreen, dressFrontDoor: dressFrontDoor, frontJustTheFont: frontJustTheFont, groundBare: groundBare, settleTag: settleTag, dressSettlement: dressSettlement,
     itemIcon: itemIcon, itemFromRow: itemFromRow, statIcon: statIcon, STAT_ICONS: STAT_ICONS, SIX: SIX, packIcon: packIcon, supplyCounts: supplyCounts, OBJECTS: OBJECTS, supplyIcon: supplyIcon, dressMapBar: dressMapBar, topBar: topBar, topBarFacts: tbFacts, hudParts: hudParts, hudScreen: function () { return HUD.screen; }, hudNoteOpen: hudNoteOpen, fightNoTop: fightNoTop, dressPhone: dressPhone, dressRoster: dressRoster, dressPosts: dressPosts, drawStars: drawStars, stars: stars,
+    roundMark: roundMark, roundSvg: roundSvg, ROUND_GLYPH: ROUND_GLYPH, ROUND_INK: ROUND_INK,
     hitRead: hitRead, hitReadPlace: hitReadPlace, hitChanceOnButton: hitChanceOnButton, HIT: HIT, bleed: bleed, bloodStage: bloodStage, bloodStageOf: bloodStageOf, bloodHoles: bloodHoles, BLOOD: BLOOD };
   /* __ONE_PHONE__ (UI TWO, 10/26, rules 212 and 213): the phone is its own file, slices/bohemia_phone.js; every page that wears
      this HUD loads it, the topmost page of the game draws it once, and every page answers BOH_PHONE_RECT() */

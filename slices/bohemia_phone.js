@@ -213,6 +213,8 @@
     try { o.sky = !!SKY; } catch (e) {}
     try { o.day = T.day; var h = (T.min / 60) | 0, m = Math.floor(T.min % 60); o.clock = (h < 10 ? '0' : '') + h + ':' + (m < 10 ? '0' : '') + m; } catch (e) {}
     try { var pl = document.querySelector('#bmtb [data-f=place]'); o.place = pl ? String(pl.textContent || '').trim() : ''; } catch (e) {}
+    /* UI SIX __THE_ROUND_READS__ (rule 504(a)): in a town (never his own place), its round, read by the map off the one clock (townRound) */
+    try { if (o.town && typeof townRound === 'function' && LOOP.open && LOOP.open.name && !(typeof homeMine === 'function' && mapNorm(LOOP.open.name) === mapNorm(homeMine()))) o.round = townRound(LOOP.open.name); } catch (e) {}
     /* EYES [eyes: the ground on the phone] (rule 262(a)): no line names the ground he stands on; the place is the bar's (a town's
        name, CAMP), and on the map the status line says nothing */
     return o;
@@ -647,7 +649,18 @@
          round and the beat's trace are its line there, and the fight's clock does not run) */
       + '#bohphone .stat .wh{flex:0 1 auto;min-width:0}'
       + '#bohphone .stat .dt{flex:0 0 auto;margin-left:auto;white-space:pre;letter-spacing:.3px;color:#f4e8cc}'
-      + '#bohphone .stat .dt{display:none!important}'   /* __THE_CLOCK_UP_TOP__ (UI FIVE 11/27, rule 487): the phone no longer carries the day and the hour */
+      + '#bohphone .stat .dt{display:none!important}'
+      /* UI SIX __THE_ROUND_READS__ (rule 504(a)(d), 506(b)): in a town the status line carries its round the way a phone's own top bar carries
+         its notifications: a man (the hall), a pinned note (the board, with how many jobs are up), a crate (the shops); LIT gold when it came
+         in since his last visit (the board: work he has not read), else dim with the days or hours to the next; a padlock where a big place's
+         bosses' work waits for his name. A tap says it in words (the held finger's own lines) */
+      + '#bohphone .stat .rd3{display:none;flex:0 0 auto;margin-left:auto;padding-left:3px;gap:3px;align-items:center;height:11px;cursor:pointer}'
+      + '#bohphone.rd3on .stat .rd3{display:flex}#bohphone.rd3on .stat .tl{display:none}'
+      + '#bohphone .stat .rd3 i.rk{display:flex;position:static;align-items:center;gap:1px;font-style:normal;font-size:6.5px;line-height:9px;letter-spacing:.2px;color:#c9bda4;white-space:nowrap}'
+      + '#bohphone .stat .rd3 img{width:8px;height:9px;image-rendering:pixelated;pointer-events:none;flex:none}'
+      + '#bohphone .stat .rd3 i.lk img{width:6px;height:8px}'
+      + '#bohphone .stat .rd3 i.rk.lit{color:#f6cf74}'
+      + '@keyframes bohRoundLit{0%{filter:brightness(1.7)}50%{filter:brightness(.8)}100%{filter:none}}#bohphone .stat .rd3 i.rk.lit.now{animation:bohRoundLit ' + BEAT + 'ms steps(2,end) 2}'   /* __THE_CLOCK_UP_TOP__ (UI FIVE 11/27, rule 487): the phone no longer carries the day and the hour */
       + '#bohphone .stat .wh+.dt{padding-left:4px}#bohphone.tl .stat .tl{margin-left:3px}'
       + '#bohphone .stat .tl{display:none;height:11px;padding:0 3px;border:0;cursor:pointer;font:6.5px "BohemiaROM",ui-monospace,monospace;letter-spacing:.4px;color:#1f1710;background:#f2c96a}'
       + '#bohphone.tl .stat .tl{display:block}#bohphone.tl .stat .wh{max-width:64px}'
@@ -1050,7 +1063,7 @@
     var st = document.createElement('style'); st.id = 'bohphone-css'; st.textContent = CSS() + '#bohphone{transition:translate .5s cubic-bezier(.2,0,0,1),opacity .5s cubic-bezier(.2,0,0,1)}#bohphone.away{translate:0 calc(100% + 40px);opacity:0;pointer-events:none}'; document.head.appendChild(st);
     var ph = el('div'); ph.id = 'bohphone'; ph.className = 'reach'; ph.setAttribute('role', 'group'); ph.setAttribute('aria-label', 'your phone');   /* __A_FINGERS_REACH__ (ask row 527) */
     ph.innerHTML = '<div class="scr"><canvas class="wall" aria-hidden="true"></canvas><div class="dim"></div>'
-      + '<div class="stat"><span class="wh"></span><span class="dt" aria-label="the day and the hour"></span><button type="button" class="tl" aria-label="switch timeline">TIMELINE</button><canvas class="ecg" width="108" height="27" aria-hidden="true"></canvas></div>'
+      + '<div class="stat"><span class="wh"></span><span class="dt" aria-label="the day and the hour"></span><span class="rd3" role="button" tabindex="0" data-draft="true" aria-label="what is new in this town"></span><button type="button" class="tl" aria-label="switch timeline">TIMELINE</button><canvas class="ecg" width="108" height="27" aria-hidden="true"></canvas></div>'
       + '<div class="home"></div>'
       + '<div class="page" data-page=""><div class="ph" role="button" tabindex="0"><i>&lsaquo;</i><span></span></div><div class="pb"></div></div>'
       + '<div class="fight" aria-label="your fight">'
@@ -1247,6 +1260,40 @@
     rowApps().forEach(function (a) { row.appendChild(appButton(a, 'sm')); });
     home.appendChild(row);
     H.homeSig = null; H.jobSig = null; H.stripSig = null;
+  }
+
+  /* UI SIX __THE_ROUND_READS__: the status line's marks, painted from the map's reading (P.state().round, the map's townRound) */
+  function roundPaint(r) {
+    var el = H.el && H.el.querySelector('.stat .rd3'); if (!el) return;
+    H.el.classList.toggle('rd3on', !!r); H.round = r || null;
+    if (!r) { if (el.childNodes.length) el.textContent = ''; window.__PHONE_ROUND = null; return; }
+    var M = window.BohemiaMaterials, ink = M && M.ROUND_INK ? M.ROUND_INK : { lit: '#f2c56a', dim: '#8d8068', lock: '#d0745c' };
+    var was = H.roundLit || {}, now = {};
+    var mk = function (kind, lit, txt, col) { var i = document.createElement('i'); i.className = 'rk' + (lit ? ' lit' : '') + (lit && !was[kind] ? ' now' : ''); i.dataset.k = kind;
+      var im = document.createElement('img'); im.alt = ''; im.src = M && M.roundSvg ? M.roundSvg(kind, col || (lit ? ink.lit : ink.dim)) : ''; i.appendChild(im);
+      if (txt) i.appendChild(document.createTextNode(txt)); if (lit) now[kind] = 1; return i; };
+    el.textContent = '';
+    el.appendChild(mk('men', r.men.lit, r.men.txt));
+    el.appendChild(mk('jobs', r.jobs.lit, r.jobs.txt));
+    if (r.big) { var lk = mk('lock', false, '', ink.lock); lk.className = 'rk lk'; el.appendChild(lk); }
+    el.appendChild(mk('stock', r.stock.lit, r.stock.txt));
+    H.roundLit = now;
+    el.setAttribute('aria-label', (r.words || []).join('. ').toLowerCase() || 'what is new in this town');
+    window.__PHONE_ROUND = { name: r.name, men: r.men.lit ? 'new' : r.men.txt, jobs: r.jobs.txt, jobsLit: !!r.jobs.lit, stock: r.stock.lit ? 'new' : r.stock.txt, lock: r.big ? r.big.need : null, words: (r.words || []).slice() };
+    if (!el.__wired) { el.__wired = true; var go = function (e) { if (e) { e.preventDefault(); e.stopPropagation(); } roundTip(el); };
+      el.addEventListener('click', go); el.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') go(e); }); }
+  }
+  function roundTip(el) {   /* the marks in words, under the status line, for a few seconds (the boss verb's own paper; rule 433: a detail when he asks) */
+    var r = H.round; if (!r) return;
+    var old = document.getElementById('bohroundtip'); if (old) old.remove();
+    var b = el.getBoundingClientRect(), d = document.createElement('div'); d.id = 'bohroundtip'; d.setAttribute('role', 'status'); d.setAttribute('data-draft', 'true');
+    var w = Math.min(220, Math.max(150, (window.innerWidth || 360) - 24));
+    d.style.cssText = 'position:fixed;z-index:90;left:' + Math.round(Math.max(8, Math.min((window.innerWidth || 360) - w - 8, b.right - w))) + 'px;top:' + Math.round(b.bottom + 4)
+      + 'px;width:' + w + 'px;box-sizing:border-box;padding:6px 9px;background:#e6dcc4;color:#1f1710;font:400 11px BohemiaROM,ui-monospace,monospace;line-height:1.45;box-shadow:2px 2px 0 rgba(10,6,3,.6);pointer-events:none';
+    var lines = r.words || [];
+    d.innerHTML = '<b style="display:block;font:400 10px BohemiaCasing,ui-monospace,monospace;letter-spacing:.8px;margin-bottom:2px">' + String(r.name).toUpperCase().replace(/[<>&]/g, '') + '</b>' + lines.map(function (x) { return String(x).replace(/[<>&]/g, ''); }).join('<br>');
+    document.body.appendChild(d); window.__ROUND_TIP = { name: r.name, lines: lines.slice(), at: Date.now() };
+    setTimeout(function () { try { d.remove(); } catch (e) {} }, 4000);
   }
 
   function verbTip(vb) {   /* __THE_BOSS_VERB_ON_THE_PHONE__: the plain line, over the button, for a few seconds */
@@ -1590,7 +1637,10 @@
     var cd = L ? L.condition() : null;
     var vh = null; try { vh = scr === 'map' && cw && cw.BohemiaBosses ? cw.BohemiaBosses.verbHere() : null; } catch (e) { vh = null; }   /* __THE_BOSS_VERB_ON_THE_PHONE__ */
     var sig = [scr, running, mark, s && s.clock, s && s.day, s && s.place, s && s.camp, s && s.campWhole ? 'W' + s.campWhole.t : '', cd && [cd.hp, cd.hpMax, cd.arm, cd.armMax].join(), vh ? vh.id + vh.off : '', (function () { try { return cw && cw.BohemiaHomeMap ? (cw.BohemiaHomeMap.offer() ? 'p' : '') + (cw.BohemiaHomeMap.label() || '') : ''; } catch (e) { return ''; } })()].join('|');
+    var rnd = (scr === 'town' && s && s.round) ? s.round : null;   /* UI SIX __THE_ROUND_READS__ */
+    sig += '|' + (rnd ? [rnd.name, rnd.men.lit, rnd.men.txt, rnd.jobs.lit, rnd.jobs.txt, rnd.stock.lit, rnd.stock.txt, rnd.big ? rnd.big.need : '', rnd.words.join('/')].join(',') : '');
     if (!force && sig === H.homeSig) return; H.homeSig = sig;
+    try { roundPaint(rnd); } catch (e) {}
     H.verb = vh;
     var cxv = H.el.querySelector('.home .bpctx'), vb = cxv && cxv.querySelector('.vb');
     if (vb) { cxv.classList.toggle('verb', !!vh && scr === 'map'); vb.classList.toggle('off', !!(vh && vh.off)); vb.dataset.verb = vh ? vh.id : '';

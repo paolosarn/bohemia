@@ -46263,10 +46263,54 @@ function townLastVisit(name){ try { var v = window.BohemiaHisMap && BohemiaHisMa
 /* what came in since he was last there: ['men', 'stock'] or [] (a town never walked into: nothing, it keeps its secrets) */
 function townNewSince(name){
   var F = TOWN_CLOCK.data, C = window.BohemiaTownClock, last = townLastVisit(name); if (!F || !C || last == null) return [];
-  var o = C.of(F, name, loopDay(), last); return ['men', 'stock'].filter(function (k) { return o[k].fresh; }); }   /* the clock's own reading (UI FIVE's of()) */
-/* the town's name on the map: the name, and what came in since he was there (draft:true) */
+  var o = C.of(F, name, loopDay(), last); return ['men', 'stock'].filter(function (k) { return o[k].fresh; }).concat(townWorkNews(name) ? ['work'] : []); }   /* the clock's own reading (UI FIVE's of()); UI SIX: and the board's new work */
+/* UI SIX __THE_ROUND_READS__ (rule 504(a)(d), the coordinator's routine 'which towns have new men, new jobs and new stock'): the third
+   thing a town he has been in can have waiting, NEW WORK: people on its board he has not read since he last read it (the board's own
+   news, JOBS 3's BohemiaBoardShelf.news, the same deal the phone and the board make). Asked of every plate a frame, so it is kept for
+   ten minutes of the map's clock and until he takes or drops a job or reads a board. */
+var TOWN_WORK = { key: '', map: {} };
+function townWorkNews(name){
+  try { var SH = window.BohemiaBoardShelf; if (!SH || !SH.ready() || !SH.news || townLastVisit(name) == null) return false;
+    var day = loopDay(), held = (LOOP.held || []).map(function(h){ return h.id; }), rd = ''; try { rd = localStorage.getItem('bohemia.board.read.v1') || ''; } catch (_e) {}
+    var k = day + ':' + ((T.min / 10) | 0) + ':' + held.join(',') + ':' + (LOOP.doneIds || []).length + ':' + rd.length;
+    if (TOWN_WORK.key !== k) TOWN_WORK = { key: k, map: {} };
+    if (name in TOWN_WORK.map) return TOWN_WORK.map[name];
+    var tier = (typeof mapTierOf === 'function' && mapTierOf(name)) || 'camp', tr = [];
+    try { tr = BohemiaLivingMap.traitsFor(LIVING_MAP.traits, name, day).map(function(x){ return x.id; }); } catch (_e) {}
+    var list = SH.pick({ name: name, tier: tier }, day, { traits: tr, held: held, done: (LOOP.doneIds || []).slice(), places: SH.mapPlaces ? SH.mapPlaces(day) : null }) || [];
+    return (TOWN_WORK.map[name] = !!(list.length && SH.news(name, day, list.map(function(o){ return o.id; })))); } catch (_e) { return false; }
+}
+/* the town's name on the map: the name, and what came in since he was there (draft:true): 'REDS · NEW MEN', 'REDS · NEW MEN, STOCK, WORK' */
 function townPlateText(name){ var nm = String(name).toUpperCase(), ns = townNewSince(name); if (!ns.length) return nm;
-  return nm + ' \u00b7 ' + (ns.length === 2 ? 'NEW MEN, NEW STOCK' : ns[0] === 'men' ? 'NEW MEN' : 'NEW STOCK'); }
+  return nm + ' \u00b7 NEW ' + ns.map(function (k) { return { men: 'MEN', stock: 'STOCK', work: 'WORK' }[k]; }).join(', '); }
+/* UI SIX __THE_ROUND_READS__ (rule 504(a)(d), 506(b)): THE PHONE AT A GLANCE IN A TOWN. What the phone's top line says about the town he
+   stands in, read off the same clock and the same board: a man (the hall), a pinned note (the board), a crate (the shops), each LIT when it
+   came in since his last visit (what his map's plate said as he walked in: LOOP.arrived, taken before the visit is written down) or when
+   the board holds work he has not read, else the time to the next; the note says how many jobs are up, or, run out, when the next comes;
+   a padlock where a big place's bosses' work waits for his name (the board's own CLOUT needs). The words are the held finger's. Draft. */
+function townRound(name){
+  var F = TOWN_CLOCK.data, C = window.BohemiaTownClock, SH = window.BohemiaBoardShelf; if (!F || !C || !name) return null;
+  var d = loopDay(), tier = (typeof mapTierOf === 'function' && mapTierOf(name)) || 'camp', A = (LOOP.arrived && LOOP.arrived.name === name) ? LOOP.arrived.news : [];
+  var days = function (k) { var nx = C.next(F, k, name, d); return nx != null ? Math.max(1, nx - d) : null; };   /* the refill's own next day (BohemiaTownClock.next) */
+  var out = { name: name, tier: tier, men: { lit: A.indexOf('men') >= 0, days: days('men') }, stock: { lit: A.indexOf('stock') >= 0, days: days('stock') }, jobs: { lit: false, n: null, mins: null }, big: null, words: [] };
+  out.men.txt = out.men.lit ? '' : (out.men.days != null ? out.men.days + 'D' : '');
+  out.stock.txt = out.stock.lit ? '' : (out.stock.days != null ? out.stock.days + 'D' : '');
+  try { if (SH && SH.ready()) { var tr = []; try { tr = BohemiaLivingMap.traitsFor(LIVING_MAP.traits, name, d).map(function(x){ return x.id; }); } catch (_e) {}
+      var list = SH.pick({ name: name, tier: tier }, d, { traits: tr, held: (LOOP.held || []).map(function(h){ return h.id; }), done: (LOOP.doneIds || []).slice(), places: SH.mapPlaces ? SH.mapPlaces(d) : null }) || [];
+      var J = SH.clockOf ? SH.clockOf({ name: name, tier: tier }, d, list.length) : null;
+      out.jobs.n = list.length; out.jobs.lit = !!(list.length && SH.news && SH.news(name, d, list.map(function(x){ return x.id; })));
+      if (J && J.ranOut) out.jobs.mins = J.next; else if (!list.length && J) out.jobs.mins = J.next != null ? J.next : J.turn;
+      out.jobs.txt = list.length ? String(list.length) : (out.jobs.mins != null ? (out.jobs.mins >= 36 * 60 ? Math.round(out.jobs.mins / 1440) + 'D' : Math.max(1, Math.ceil(out.jobs.mins / 60)) + 'H') : '0');
+      if (tier === 'fortress' && SH.waits) { var W = SH.waits(name, tier, d); if (W && W.need) out.big = { need: W.need | 0, have: W.have | 0 }; } } } catch (_e) {}
+  if (out.jobs.txt == null) out.jobs.txt = '';
+  var cl = null; try { cl = townClockLine(name); } catch (_e) { cl = null; }
+  out.words = [out.men.lit ? 'NEW MEN HERE' : (out.men.days != null ? 'NEW MEN ' + C.when(d + out.men.days, d) : ''),
+    (function(){ try { return townJobsLine(name) || ''; } catch (_e) { return ''; } })(),
+    out.stock.lit ? 'NEW STOCK HERE' : (out.stock.days != null ? 'NEW STOCK ' + C.when(d + out.stock.days, d) : '')].filter(Boolean);
+  if (out.big) out.words.push('THE BOSSES\' WORK WAITS FOR ' + out.big.need + ' ' + ((window.BohemiaRenown && BohemiaRenown.WORD) || 'FOLLOWERS'));
+  return out;
+}
+window.townRound = townRound;
 /* when the next refills come, for his map's held finger (draft:true): 'NEW MEN TOMORROW · NEW STOCK DAY 7' */
 function townClockLine(name){ var F = TOWN_CLOCK.data, C = window.BohemiaTownClock; if (!F || !C || townLastVisit(name) == null) return null;
   var d = loopDay(), o = C.of(F, name, d, townLastVisit(name));
@@ -46326,6 +46370,7 @@ function loopPostOpen(){
     places: (function(){ try{ return window.BohemiaBoardShelf && BohemiaBoardShelf.mapPlaces ? BohemiaBoardShelf.mapPlaces(T.day | 0) : null; }catch(_e2){ return null; } })() }, '*'); }catch(_e){}
 }
 function loopOpenTown(t){
+  try{ LOOP.arrived = { name: t.name, day: loopDay(), news: townNewSince(t.name) }; }catch(_e){ LOOP.arrived = null; }   /* UI SIX __THE_ROUND_READS__: what his map's plate said as he walked in, before the visit is written down */
   LOOP.open = t; try{ TOWN_EXIT = null; }catch(_e){}   /* CAMP __A_TOWN_IS_SAFE__: in the town, not at its door */
   try{ if(PHONE_LIT && mapNorm(PHONE_LIT.place) === mapNorm(t.name)){ PHONE_LIT = null; PHONE_LIT_PATH = null; } }catch(_e){}   /* he is there: the light did its job */
   var f = loopFrame(); f.style.display = 'block';
