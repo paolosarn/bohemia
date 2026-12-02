@@ -85,3 +85,35 @@ there, git blame's floor, not the author); R5 'fill' copied into bohemia_bosses.
 The fight page's hooks are COMBAT 8's live file this round (12/2c, 12/2j landed this hour): folding 38 hook lines there is the same
 system as a running lane (ONE SYSTEM, ONE SESSION) and is handed to COMBAT 8 in its own lines; the 'fill' copy is next on this lane's
 list (a module none of them is editing).
+
+## 5. A WALK IN STEPS (c4e3dcdba; FIXES SIX's section 11 'b', built in the runner)
+gates/bohemia_gates.py _run_all: BOHEMIA_SUITE_STEP=<s> makes one run one step of a walk over BOHEMIA_SUITE_DONE (quick first by
+BOHEMIA_SUITE_TIMES, solos after the pool, nothing started that cannot finish in what is left, each gate capped at what is left; a start
+written; a cut gives no answer; started twice, or its own time longer than a step: OVER THE WINDOW, named; the confirm-alone answer
+written after the pack's). Unchanged without the step. SUITE HONESTY 31/0 (A22 new, planted with BOHEMIA_SUITE_STEP_PLANT_OLD).
+THE WALK'S ONE COMMAND (each call under the 10-minute window, foreground; the book is the state, commit a slim copy each few steps):
+  BOHEMIA_SUITE_DONE=<book.jsonl> BOHEMIA_SUITE_STEP=520 BOHEMIA_SUITE_TIMES=records/BOHEMIA_FIXES_SIX_THE_SUITE_11_28_26.json \
+    timeout -k 10 590 python3 gates/bohemia_gates.py
+  (pip install -r gates/requirements.txt first: without PIL/fontTools eight python gates fail for that alone)
+The book: records/BOHEMIA_FIXES_SEVEN_SUITE_DONE_12_2_26.jsonl (slim: name, ok, secs, started, alone, note; a later line for a name is
+its verdict). Continue it by copying it to a scratch path and pointing BOHEMIA_SUITE_DONE at the copy.
+
+## 6. BUILD 12/2q - THE FIELDS ON THE MAP (f15632b2d): the walk's first reds at the root
+- TOOL IDEMPOTENT: BOSSES 11/29's FIELDS lot (engine/bohemia_lotbuild.js, THE SOIL's reward) was never resynced into the map page's
+  inlined copy: resynced (the tool's own change). TOOL IDEMPOTENT 6/0; ENGINE SYNC holds.
+- THE NAMES WIRED IN ('armsWord is not defined', alone): keeperName calls armsWord since ARMORY 4's 12/2b; the gate lifts both. 66/0.
+- NO AMMO, NO SHOT N7: FIGHT SCREEN 5 folded the card's writer into cardSays (11/28); re-aimed there and to the phone's M.carry. 12/0.
+- Green alone (load in the pack): THE CROWD 16/0, DOOR SWING 11/0, HEAVY ARMOUR COSTS A TILE 8/0, FACTION MEMBERSHIP.
+- TWO FIGHTS AND TEN TOWNS 8/0, DEMO BUILD 25/0 on the ship.
+
+## 7. THE WALK SO FAR (c4e3dcdba, then f15632b2d: the same game but the four fixes above)
+615 answered of ~1,278: 462 green, 153 red = 147 quarantined + 6 NEW, each with its owner:
+| gate | owner | the line |
+|---|---|---|
+| THE TEXTURE SET | CHARACTER FIVE | FIXES SIX's: DUST RANCHER HAT on the rail, not in the set (re-run tools/bohemia_cook_the_texture_set.js) |
+| PAGES PUBLISH | PLUMBER | the publish list over its 900 MB cap (PLUMBER 9: 902 of 900, PLUMBER 8's) |
+| THE VOICE IS HIS WORDS | WORDS TWO | V6: homework sheet 09's waiting cards are OFF THE DATA (words-two-hw09-06, -08, ...): the sheet's lines are not in the words data |
+| FACING MEASURED | WORLD | red alone: 133 road cells with no decided direction against its ceiling 115 (arterial 119, freeway 10, interchange 4): the ceiling grew past, find the change |
+| THE PATCH LAYERS ONLY GO DOWN | COMBAT 8 (R2), PLUMBER 9 (R5) | section 4 |
+| BLOCK STRIKES | WORLD 16's heir | FIXES SIX's: its one leg reads walked-street bodies (re-aim at the map or retire) |
+NOT YET ANSWERED: ~660, nearly all browser gates of minutes each (about 20 a step now): the walk goes on from the book.

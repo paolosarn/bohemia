@@ -5,7 +5,16 @@
 # FIXES FIVE (the chat answers to 'fixes 5', 11/27; FIXES 4 wrote HANDOFF READY 11/27) carries this file on: same job, blocks named FIXES FIVE.
 # FIXES SIX (the chat answers to 'fixes 6', 11/28; FIXES 5 wrote HANDOFF READY 11/28) carries this file on: same job, blocks named FIXES SIX.
 # FIXES SEVEN (the chat answers to 'fixes 7', 12/2; FIXES 6 wrote HANDOFF READY 12/1) carries this file on: same job, blocks named FIXES SEVEN.
-FIXES SEVEN (session_01GKDyutnRK2T4aUciziMMCV): 12/2 (a) LATEST -- BUILD 12/2n - THE CHASE WALKS ON, BUILT, NOT YET SEEN. The routine of
+FIXES SEVEN (session_01GKDyutnRK2T4aUciziMMCV): 12/2 (b) LATEST -- BUILD 12/2q - THE FIELDS ON THE MAP (f15632b2d), BUILT, NOT YET SEEN, on
+12/2n THE CHASE WALKS ON (8a3c26a0a, LIVE, pages SUCCESS). Record sections 5 to 7. (1) A WALK IN STEPS, in the runner (c4e3dcdba;
+SUITE HONESTY 31/0, A22 planted): BOHEMIA_SUITE_STEP=520 + BOHEMIA_SUITE_DONE + BOHEMIA_SUITE_TIMES, one command a step (record s5).
+(2) THE WALK: 615 of ~1,278 answered, 147 quarantined red, 6 NEW reds each with its owner (record s7); the book is
+records/BOHEMIA_FIXES_SEVEN_SUITE_DONE_12_2_26.jsonl. (3) 12/2q at the root: the map's lot list resynced (BOSSES' FIELDS, never
+synced into the map page); THE NAMES WIRED IN and NO AMMO N7 re-aimed (each read code a lane had moved). NEXT: the walk's ~660 (about
+20 a step), each new red at its root or to its owner; then R5 'fill' (PLUMBER 9's road, record s4). Never send_later or anything that
+waits on a tap.
+
+FIXES SEVEN (session_01GKDyutnRK2T4aUciziMMCV): 12/2 (a) -- BUILD 12/2n - THE CHASE WALKS ON, BUILT, NOT YET SEEN. The routine of
 12/1 23:31 (FIXES 6's block below), rules 495, 461(c). Record: records/BOHEMIA_FIXES_SEVEN_THE_CHASE_WALKS_ON_12_2_26.md.
 - REAL, AT THE ROOT (slices/BOHEMIA_CITY_WORLD.html, the map's travel; no patch block, no hook, census 160/1761/16 unchanged):
   (1) A CHASE THAT ENDED SHORT STOOD FOREVER, AND STEERED HIS NEXT WALK (MEET BEFORE YOU FIGHT M6, M9, M11): a walk is now HIS CHASE (it
