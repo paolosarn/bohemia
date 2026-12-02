@@ -26,6 +26,13 @@ the kennel ('dogs' in place.shops; Battle Brothers' kennel R 0, 0.75 times; the 
 guard dog onto a man's belt; it needs a door (WORLD 19: no town picture has a kennel; a keeper at the stall is the cheap way). Then the
 market's cheap and damaged gear where a town has no smith (with ECONOMY); the champion's named armour, helmet or shield; own icons for
 the 22 champion pieces.
+MEASURED FOR THE CHAMPION'S NAMED PIECE (not built: it lives in the fight's champOn and the spoils' wear(), BOHEMIA_FIGHT.html, where COMBAT 8
+was working this round; one system, one session): Battle Brothers' own bandit_leader.nut makeMiniboss gives a champion ONE named piece, 1 in
+4 each a named melee weapon, a named shield, a named armour, a named helmet (bb_all/0291's '25% chance of a Named Axe...' is the weapon's
+quarter). Ours hands the named weapon every time (round seven). To build it: named body/head rows (armory.json 'body'/'head' with 'named',
+but a full `python3 tools/bohemia_armory.py write` rewrites ORIGINS' armour rows: make the tool keep them first), a named shield row, champOn
+rolls the quarter and sets the piece (an enemy's armour is numbers, armB/armH, until wear() names its row), the spoils' partFound always
+drops a named body/head/shield, and THE GUNS GROW UP's champion leg re-aimed to the four kinds.
 [bb Battle Brothers' shops each keep their own list, every piece rolled by its rarity; the greatsword is the weaponsmith's, R 60]
 [analog horror: the greatsword hangs behind the gun counter on two bent nails, its price on masking tape]
 
