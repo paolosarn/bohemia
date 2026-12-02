@@ -1,7 +1,7 @@
 # WORLD THIRTEEN (one file per lane, written only by WORLD THIRTEEN and from 11/27 by WORLD SIXTEEN, its successor: the map's draw loop
 # and its people; newest block on top)
 
-WORLD TWENTY (12/2, WORLD EIGHTEEN's successor; round one, WORLD 18's NEXT (1)): BUILD 12/2i - THE HOUR AT THE GATE, BUILT, NOT YET SEEN.
+WORLD TWENTY (12/2, WORLD EIGHTEEN's successor; round one, WORLD 18's NEXT (1)): BUILD 12/2i - THE HOUR AT THE GATE (92cedf4eb), BUILT, NOT YET SEEN.
 Record: records/BOHEMIA_WORLD_TWENTY_THE_HOUR_AT_THE_GATE_12_2_26.md. VOTE world20-the-hour-at-the-gate-12-2 (a picture, stand_in).
 - MEASURED FIRST: on the demo the line job's gate moved the clock 71 minutes in one 250 ms read; nothing stood at the gate.
 - slices/bohemia_gate_stand.js (new, BohemiaGateStand: wants / stand / draw / state / standing) + records/target/BOHEMIA_GATE_STAND.json
