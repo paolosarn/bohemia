@@ -205,8 +205,8 @@ async function run(b, plant) {
 const PLANTS = [
   { name: 'the card names every row, starred or not', want: ['C1'], plant: { '/slices/BOHEMIA_ROSTER_SCREEN.html': [["label:SAYK(k), name:'starred'});", 'label:SAYK(k), name:true});']] } },
   { name: 'the names at 10 px', want: ['L1'], plant: { '/engine/bohemia_stats.js': [['font-size:11px;line-height:11px;font-weight:400;letter-spacing:.4px', 'font-size:10px;line-height:10px;font-weight:400;letter-spacing:.4px']] } },
-  { name: 'UI 9\'s stacked marks put back in the hall', want: ['H1'], plant: { '/slices/BOHEMIA_SETTLEMENT_SCREEN.html': [["cs.id = 'ch6-hall-stars';", "cs.id = 'ch6-hall-stars'; return;"]] } },
-  { name: 'the hall\'s title Battle Brothers\' word alone', want: ['H2'], plant: { '/slices/BOHEMIA_SETTLEMENT_SCREEN.html': [['e.title = B.say(e.dataset.stat);', 'e.title = B.NAME[e.dataset.stat];']] } },
+  { name: 'UI 9\'s stacked marks put back in the hall', want: ['H1'], plant: { '/slices/BOHEMIA_SETTLEMENT_SCREEN.html': [[":not(.ns-d3) .hire .hstats';", ":not(.ns-d3) .hire .hstats-planted-away';"]] } },
+  { name: 'the hall\'s title Battle Brothers\' word alone', want: ['H2'], plant: { '/slices/BOHEMIA_SETTLEMENT_SCREEN.html': [['e.title = B.say ? B.say(k) : B.NAME[k];', 'e.title = B.NAME[k];']] } },
   { name: 'the close-up writes the stat\'s name without the one table', want: ['Q'], plant: { '/slices/bohemia_the_squad_up_close.js': [['B && B.say ? B.say(k) :', 'false ? 0 :']] } },
   { name: 'his words gone from the one table', want: ['S', 'L1'], plant: { '/engine/bohemia_stats.js': [["resolve: 'confidence', initiative: 'speed' };", "resolve: '', initiative: '' };"]] } }
 ];
