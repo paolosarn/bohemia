@@ -10351,6 +10351,13 @@ GATES = [
      "burns REC and its timecode over the glass's top corner, read every 100 ms for 7 s, and said once it is over (W1; it was typed under the "
      "timecode from 0.3 to 3.5 s); every tag over a man (the number, the breath, the wind, the hurts) on the glass (W2; on its side a hit's "
      "number stood off the top); the glass as a whole clean (W3). Planted: the sentence not waiting for the way in, W1 red. About 7 min", True),
+    ('A BIG FIGHT READS', ['node', 'gates/a_big_fight_reads_gate.js'],
+     "FIGHT SCREEN 5 gate, 12/1, the coordinator's round ('make a 10 to 13 man fight read clear and punchy on a phone (who is who, who is hurt, "
+     "whose turn), and the new Swing and Split tiles and the dog's Unleash read at a glance'; BESTIARY 6's 12/1d bands). The demo, twelve of his "
+     "(a longsword, a guard dog on a belt) against a road crew of twelve: twelve a side (B1); at every still of his turn the man acting carries "
+     "his name on a tag over him, lying on no talking card (B2); SWING, SPLIT and LET GO are wells of the phone's big row with their word, lit "
+     "when armed, as tall as STRIKE (B3); the glass clean (B4); upright and on its side. Planted: the tag never laid, the swings kept off the "
+     "big row, B2 and B3 red. About 12 min (--part=upright, sideways, plant each under ten)", True),
     ('THE PRESS IS SAID', ['node', 'gates/the_press_is_said_gate.js'],
      "FIGHT SCREEN 4 gate, 11/28, VAMILY rule 482 ('the new guns and drones on the fight screen reading clear and punchy'; ARMORY 3's guns, "
      "rule 489). The aim line says what one tap does, in the rules' own numbers and the shapes file's words: the carbine '3 rounds a tap, each a "

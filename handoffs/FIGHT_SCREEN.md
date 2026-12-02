@@ -5,7 +5,29 @@
 # the speaking cards) and the fight's opening line. NEVER EDITED BY THIS LANE: the boards, the hand-over from the map and AUTO (COMBAT
 # THREE's). UI THREE was told the fight's unit card; by rule 449 it is this lane's now.
 
-FIGHT SCREEN 5 (fight-screen-5-01gkdyul): 11/28 LATEST -- [one name] BUILD 11/28zh - ONE NAME, ONE TAG A MAN, BUILT, NOT YET SEEN (the coordinator's round: five fights on a slowed phone against the new hard gangs and their champions, rules 482, 493, 495; EYES 2's rows 796, 797). VOTE fight-screen-one-name-one-tag-11-28 (stand_in; before and now: the belt's tags, a champion's sheet).
+FIGHT SCREEN 5 (fight-screen-5-01gkdyul): 12/1 LATEST -- [whose turn] BUILD 12/2k - WHOSE TURN, AND THE BIG BLADE AT A GLANCE, BUILT, NOT YET SEEN (the coordinator's routine 12/1: 'make a 10 to 13 man fight read clear and punchy on a phone (who is who, who is hurt, whose turn), and the new Swing and Split tiles and the dog's Unleash read at a glance'; BESTIARY 6's 12/1d). VOTE fight-screen-the-big-fight-reads-12-1 (stand_in).
+Record: records/BOHEMIA_FIGHT_SCREEN_THE_BIG_FIGHT_READS_12_1_26.md. STAGED on the real demo, twelve a side (the walk tool: COMPANY=<file>, case 'big',
+BIG=1: the board, SWING, SPLIT and LET GO armed through the fight's own buttons, the phone's big row read). BUILT:
+(1) WHOSE TURN: placeTurn/#turntag (BOHEMIA_FIGHT.html): the man acting's name on a paper tag over him, his side's rim, the frame's first tag (tagOver).
+(2) NO TAG ON A TALKING CARD: tagsLaid() seeds the frame's laid list from #why, #vet, #call, #say (on its side the tag lay on the veteran 30 x 16).
+(3) THE WEAPON'S OWN ON THE BIG ROW (bohemia_phone.js): after drone/reload/STRIKE, the weapon's sweeps and the dog (kind 'dog') as wells with their
+word, lit when armed, three at most (.abig.three a size down); the 'no skills yet' note never under a man with a press.
+GATES: A BIG FIGHT READS 11/0 in three parts (new, registered; --part=upright|sideways|plant; BIG_PLANT red); THE PRESS IS SAID 8/0; THE MAN'S CARD ON
+THE PHONE 22/0 (three parts); THE PHONE 268/0; THE WAY IN IS CLEAR 5/0. THE PATCH LAYERS: this build adds nothing (FIGHT 28/448/0 either way); main red on
+COMBAT SEVEN's THE_DOG_ON_HIS_BELT +22 / THE_GOOD_TILE +5 / THE_WAY_OUT +4 hooks, CHARACTER 6's settlement block, the pasted 'fill' (PLUMBER 9's list).
+PAGES PUBLISH red on main before this build (902 MB of 900; this build +0.15 MB): PLUMBER's / RUN's.
+LESSON: a tool that moves the turn must let a frame pass before it presses: a new turn puts an armed sweep away (UI.turnKey), correctly. And packed twelve deep a dog man
+can be boxed in: LET GO is then honestly dim; the gate presses with a dog man who has a free tile (FIGHT.skillTargets).
+NEXT, in order:
+ (1) The fight opens at the far zoom (0.27): twelve men shoulder to shoulder, their bars 3 points tall. The camera is COMBAT's: send them the numbers
+     (A BIG FIGHT READS' walk, 07b_board) and ask whether the first framing should open nearer on his line in a big fight; the glass is ready either way.
+ (2) Who is hurt in a big fight: the board's bars; if he asks, a hurt man of his could wear his blood on the phone's turn strip (no strip on the phone yet).
+ (3) From 11/28: the frame loop on its side at 4x around the sheet (TRACE, three plain runs); the rest of the phone card's marked blocks into one module.
+ (4) EYES' notes and his votes on 11/28zh and 12/2k (rule 441(b)).
+[bb Battle Brothers rings the man acting and lays his weapon's skills first in the bar; ours names him over his head and puts SWING and SPLIT beside STRIKE with their word]
+[analog horror: a strip of paper tape with a name on it follows whoever's turn it is, like a label on a tape in an evidence box]
+
+FIGHT SCREEN 5 (fight-screen-5-01gkdyul): 11/28 -- [one name] BUILD 11/28zh - ONE NAME, ONE TAG A MAN, BUILT, NOT YET SEEN (the coordinator's round: five fights on a slowed phone against the new hard gangs and their champions, rules 482, 493, 495; EYES 2's rows 796, 797). VOTE fight-screen-one-name-one-tag-11-28 (stand_in; before and now: the belt's tags, a champion's sheet).
 Record: records/BOHEMIA_FIGHT_SCREEN_ONE_NAME_ONE_TAG_11_28_26.md. FIVE FIGHTS: heavies (orc_warrior_champion lead) upright FRAMES=1 + on its side
 FRAMES=1; hired guns (late, 3 skulls) upright and on its side with stills; a road champion on its side; the six guns staged both ways. The walk tool
 takes 'heavies' and 'hired' now (THE BANDS). BUILT, each where its cause was:

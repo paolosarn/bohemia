@@ -394,7 +394,8 @@
     var list = abilityButtons(sk).map(function (b, i) {
       var lab = b.querySelector('b');
       return { i: i, title: b.title || '', ap: lab ? String(lab.textContent || '') : '', on: b.classList.contains('on'), off: !!b.disabled,
-        cv: b.querySelector('canvas'), kind: b.id === 'bstrike' ? 'strike' : b.id === 'breload' ? 'reload' : b.id === 'bback' ? 'back' : b.classList.contains('bag') ? 'bag' : b.dataset.sweep ? 'sweep' : b.dataset.skill === 'shoot_drone' ? 'drone' : 'skill',
+        cv: b.querySelector('canvas'), kind: b.id === 'bstrike' ? 'strike' : b.id === 'breload' ? 'reload' : b.id === 'bback' ? 'back' : b.classList.contains('bag') ? 'bag' : b.dataset.sweep ? 'sweep' : b.dataset.skill === 'shoot_drone' ? 'drone' : b.dataset.skill === 'unleash' ? 'dog' : 'skill',
+        word: b.dataset.sweep ? String(b.dataset.sweep).toUpperCase() : b.dataset.skill === 'unleash' && !b.dataset.why ? String(b.title || '').toUpperCase() : '',   /* FIGHT SCREEN 5 12/1: a weapon's swing and the dog said on the big row by their own word (the fight's: the sweep's name, the dog's button) */
         cross: b.classList.contains('cross') };   /* drone, cross: __THE_DRONE_ON_THE_BIG_ROW__ (FIGHT SCREEN THREE 11/27) */
     });
     var who = document.getElementById('cnm');
@@ -907,6 +908,7 @@
       + '#bohphone .abig .bg.on{outline:2px solid #f6cf74;outline-offset:-2px}'
       + '#bohphone .abig .bg:active{transform:translateY(1px)}'
       + '#bohphone .abig .bg[disabled]{opacity:.45;cursor:default}'
+      + '#bohphone .abig.three .bg b{letter-spacing:.2px;font-size:7px}#bohphone .abig.three .bg canvas{width:22px;height:22px}'   /* FIGHT SCREEN 5 12/1: three wells (STRIKE, SWING, SPLIT) */
       + '#bohphone .ab{flex:1;display:grid;grid-template-columns:repeat(4,24px);grid-auto-rows:25px;gap:2px;justify-content:center;align-content:start;padding:2px 0;overflow:hidden}'
       + '#bohphone .ab .sk{position:relative;width:24px;height:25px;padding:0;margin:0;border:0;cursor:pointer;color:inherit;font:inherit;' + kit('well', 0.5) + '}'
       + '#bohphone .ab .sk canvas{position:absolute;left:2px;top:2px;width:20px;height:20px;pointer-events:none}'
@@ -1803,12 +1805,17 @@
     /* __THE_DRONE_ON_THE_BIG_ROW__ (FIGHT SCREEN THREE 11/27, rule 482; ARMORY THREE's drone, rule 490): SHOOT THE DRONE was a 24 point square among
        the skills; a drone diving on his man is the fight's most urgent press: it stands first in the big row, named, its chance on it, red on the
        beat while its lit cross is on HIS man */
-    var mains = theirs ? [] : A.list.filter(function (a) { return a.kind === 'drone'; }).slice(0, 1).concat(A.list.filter(function (a) { return a.kind === 'reload'; }), A.list.filter(function (a) { return a.kind === 'strike'; }));
+    /* THE WEAPON'S OWN ON THE BIG ROW (FIGHT SCREEN 5 12/1, the coordinator's 'the new Swing and Split tiles and the dog's Unleash read at a
+       glance'; measured on the 12-a-side fight upright: SWING, SPLIT and the dog were 20-point squares with no word under a STRIKE well five
+       times their size). Battle Brothers lays a weapon's own skills first in the bar, beside its plain attack: after the drone, the reload and
+       STRIKE come the weapon's sweeps and the dog on his belt, each a well with its word, three wells at the most; the rest stay squares */
+    var mains = theirs ? [] : A.list.filter(function (a) { return a.kind === 'drone'; }).slice(0, 1).concat(A.list.filter(function (a) { return a.kind === 'reload'; }), A.list.filter(function (a) { return a.kind === 'strike'; }),
+      A.list.filter(function (a) { return (a.kind === 'sweep' || a.kind === 'dog') && a.word; })).slice(0, 3);
     mains.forEach(function (a) {
       var b = el('button', 'bg ' + a.kind + (a.on ? ' on' : '') + (a.cross ? ' cross' : '')); b.type = 'button'; b.disabled = a.off; b.title = a.title; b.setAttribute('aria-label', a.kind);
       var c = document.createElement('canvas'); c.width = 52; c.height = 52;
       try { if (a.cv && a.cv.width) c.getContext('2d').drawImage(a.cv, 0, 0, 52, 52); } catch (e) {}
-      b.appendChild(c); var w = el('b'); w.textContent = a.kind === 'reload' ? 'RELOAD' : a.kind === 'drone' ? 'DRONE' : 'STRIKE'; b.appendChild(w);   /* draft:true */
+      b.appendChild(c); var w = el('b'); w.textContent = a.kind === 'reload' ? 'RELOAD' : a.kind === 'drone' ? 'DRONE' : a.word || 'STRIKE'; b.appendChild(w);   /* draft:true */
       if (a.ap) { var t = el('i'); t.textContent = a.ap; b.appendChild(t); }
       b.addEventListener('click', function () { F.press(a.i); setTimeout(function () { fightPaint(true); }, 80); });
       big.appendChild(b);
@@ -1816,7 +1823,7 @@
     /* __NOTHING_TO_PRESS_ON_THEIR_TURN__ (11/27): their turn keeps the big row's room as two dark empty wells, so nothing under the card moves when
        the turn changes hands (hiding the row lifted the wells under it, every turn: THE MAN'S CARD ON THE PHONE P1 saw it) */
     if (theirs) for (var e2 = 0; e2 < 2; e2++) { var eb = el('button', 'bg empty'); eb.type = 'button'; eb.disabled = true; eb.setAttribute('aria-label', 'empty'); big.appendChild(eb); }
-    big.classList.toggle('none', !mains.length && !theirs);
+    big.classList.toggle('none', !mains.length && !theirs); big.classList.toggle('three', mains.length >= 3);   /* three wells: the words and pictures a size down */
     window.__PHONE_BIG = mains.map(function (a) { return a.kind; }).join(',');
     A.list.forEach(function (a, i) { a.i = i; });
     (theirs ? [] : A.list).filter(function (a) { return mains.indexOf(a) < 0; }).slice(0, 12).forEach(function (a) {
@@ -1831,7 +1838,7 @@
     var rest = theirs ? 0 : A.list.length - mains.length, empty = Math.max(0, (rest ? 0 : 4));
     /* WHOSE ROW (FIGHT SCREEN 5 11/28, rule 482, measured on its side: a level 16 champion of theirs on the card, a finger on him, read 'No
        skills on this man yet. A level brings a perk.' over HIS man's buttons): the note names the man the buttons are his */
-    if (!rest && !theirs) { var n = el('div', 'none'); n.textContent = (A.row === '@you' ? 'You have no skills yet.' : A.row ? A.row + ' has no skills yet.' : 'No skills on this man yet.') + ' A level brings a perk.'; ab.appendChild(n); }   /* draft:true */
+    if (!rest && !theirs && !mains.some(function (a) { return a.kind === 'sweep' || a.kind === 'dog'; })) { var n = el('div', 'none');   /* a man whose weapon or belt gives him a press is never told he has none */ n.textContent = (A.row === '@you' ? 'You have no skills yet.' : A.row ? A.row + ' has no skills yet.' : 'No skills on this man yet.') + ' A level brings a perk.'; ab.appendChild(n); }   /* draft:true */
     for (var k = 0; k < empty; k++) { var w = el('button', 'sk'); w.type = 'button'; w.disabled = true; w.setAttribute('aria-label', 'empty'); ab.appendChild(w); }
   }
 

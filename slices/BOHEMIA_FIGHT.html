@@ -418,6 +418,10 @@ html[data-screen=tablet] #top,html[data-screen=computer] #top{left:50%;right:aut
 #hurts .hurt{position:fixed;z-index:3;padding:1px 5px;font-weight:700;font-size:12px;pointer-events:none;color:#7a3d10;white-space:nowrap;
   background:var(--mat-receipt,#e2dac6) center/cover;filter:drop-shadow(rgba(0,0,0,.6) 0px 1px 0px);transform:rotate(1.5deg)}
 #hurts .hurt.maybe{opacity:.62}
+/* WHOSE TURN, OVER HIM (FIGHT SCREEN 5 12/1): the man acting carries his name on a paper tag, his side's rim under it and a point to his head */
+#turntag{position:fixed;z-index:3;display:none;padding:1px 5px 2px;font-family:var(--face-casing,ui-monospace,monospace);font-size:11px;line-height:13px;letter-spacing:1px;
+  pointer-events:none;color:#2a221a;white-space:nowrap;background:var(--mat-receipt,#e2dac6) center/cover;filter:drop-shadow(rgba(0,0,0,.7) 0 1px 0);box-shadow:inset 0 -2px 0 var(--rim,#d9a85a)}
+#turntag::after{content:'';position:absolute;left:50%;bottom:-5px;margin-left:-4px;border:4px solid transparent;border-bottom:0;border-top:5px solid var(--rim,#d9a85a)}
 #winds .wind.held{color:#2a1a10;background:#d89a62;border-color:#5a3018;letter-spacing:.12em;transform:rotate(-2deg)}
 /* ICONS, NOT NUMBERS (rule 224, COMBAT's fight): what comes back next turn is UI's mark (the lungs, a green up arrow and how much);
    the card's armour a bar with the number on it, rounds as rounds, the weapon's reach as tiles, the shield's defences as marks */
@@ -462,6 +466,7 @@ html[data-screen=tablet] #top,html[data-screen=computer] #top{left:50%;right:aut
 <div id="winds"></div>
 <div id="heals"></div>
 <div id="hurts"></div>
+<div id="turntag"></div>
 <div id="pick"></div>
 <div id="shotflash"></div>
 <div id="why"><canvas id="whyface" width="156" height="156"></canvas><div><b id="whyname"></b><span id="whyline"></span><i id="whychamp" class="why-champ"></i></div></div>
@@ -9740,11 +9745,22 @@ function placeHurts() {
    above him it stands as far under his feet, and it never leaves either side */
 /* NO TAG ON ANOTHER (FIGHT SCREEN 5 11/28, ask row 797, FOUND BY EYES 2: on the belt's traverse the receipt tag 'SHOOT 55%' hid the
    middle house's '55% -23', and a shotgun's two men side by side had their tags on each other): every tag a frame lays is kept in
-   UI.tagsLaid (emptied at the frame's start, tick()); a tag that would lie on one already laid stands just above it (under it when the
+   UI.tagsLaid (begun again at the frame's start, tick(), from the talking cards up: tagsLaid()); a tag that would lie on one already laid stands just above it (under it when the
    glass has no room above), up to three times */
+/* AND NEVER ON A CARD THAT TALKS (FIGHT SCREEN 5 12/1, measured on its side at twelve a side: the man acting stood under the veteran's card
+   and his name tag lay on it, 30 x 16): the frame's first tag reads the boxes of the talking cards up (the bell's sentence, the veteran, the
+   crew's call, the hint line) into the frame's laid list, so every tag steps round them as round another tag; a frame with no tag reads none */
+const TAG_SHY = ['why', 'vet', 'call', 'say'];
+function tagsLaid() {
+  if (UI.tagsLaid) return UI.tagsLaid;
+  const L = UI.tagsLaid = [];
+  TAG_SHY.forEach(function (id) { const e = document.getElementById(id); if (!e) return; const st = getComputedStyle(e); if (st.display === 'none' || st.visibility === 'hidden' || +st.opacity < 0.05) return;
+    const r = e.getBoundingClientRect(); if (r.width > 4 && r.height > 4) L.push({ x: r.left, y: r.top, w: r.width, h: r.height }); });
+  return L;
+}
 function tagOver(el, v, gap, k) {
   const X = sx((dx(v) + .5) * UI.tw), feet = sy((dy(v) + .9) * UI.th), top = feet - manH(), w = el.offsetWidth, h = el.offsetHeight;
-  const x = Math.round(Math.max(2, Math.min(innerWidth - w - 2, X - w / 2))), laid = UI.tagsLaid || (UI.tagsLaid = []);
+  const x = Math.round(Math.max(2, Math.min(innerWidth - w - 2, X - w / 2))), laid = tagsLaid();
   const step = (k || 0) * (h + 2);
   let y = top - gap - h - step, under = y < 2; if (under) y = feet + gap + step;
   for (let i = 0; i < 3; i++) { const hit = laid.filter(function (b) { return x < b.x + b.w + 2 && b.x < x + w + 2 && y < b.y + b.h + 2 && b.y < y + h + 2; });   /* 2 points clear each way */ if (!hit.length) break;
@@ -9793,6 +9809,20 @@ function placeHeals() {
     if (!v || now > Number(el.dataset.until) || !(v.side === 'you' || FIGHT.shown(v))) { el.remove(); return; }
     tagOver(el, v, 10, 0);
   });
+}
+/* WHOSE TURN, OVER HIM (FIGHT SCREEN 5 12/1, the coordinator's 'a 10 to 13 man fight read clear and punchy on a phone (who is who, who is
+   hurt, whose turn)', BESTIARY 6's 12/1d bands; measured on the demo upright at twelve a side: the phone's card said MEMO, and on the board
+   the man acting was told only by four tape corners on his tile, under twelve bars like his at the far zoom). Battle Brothers rings the
+   man acting and puts his face first on the turn bar; ours names him on a paper tag over his head, the first tag a frame lays (tagOver),
+   his side's rim (SIDE_RIM) under it: the name the phone's card says. Never on the lineup, at the end, in a cut, or over a man of theirs
+   the glass does not show */
+function placeTurn() {
+  const el = document.getElementById('turntag'); if (!el) return;
+  const S = FIGHT.S, u = FIGHT.current();
+  if (!u || S.over || S.deploy || UI.cut || !FIGHT.onField(u) || !(u.side === 'you' || FIGHT.shown(u))) { if (el.style.display !== 'none') el.style.display = 'none'; return; }
+  if (el.dataset.id !== u.id) { el.dataset.id = u.id; el.textContent = String(u.name || '').toUpperCase(); el.style.setProperty('--rim', SIDE_RIM[u.side] || SIDE_RIM.you); }
+  if (el.style.display !== 'block') el.style.display = 'block';
+  tagOver(el, u, 7, 0);
 }
 function placeBreath() {
   const el = document.getElementById('breath'); if (!el) return;
@@ -14402,7 +14432,7 @@ function frame(now) {
   /* the board draws whatever the director threw (COMBAT [the fight is broken live]: a throw in tick skipped the draw, so a broken
      turn froze the picture too) */
   try { tick(now); } catch (e) { frameErr(e, now); }
-  try { draw(now); if (UI.cut) cutAfter(now); UI.tagsLaid = []; placePick(); placeTag(); placeBreath(); placeWinds(); placeHeals(); placeHurts(); tickShot(now); tickWhy(now); tickVet(now); hauntTick(); teachNext(); tickCall(now); oddsTick(now); keptTick(); roundSkip(); if (++hudN % 6 === 0) hud(); }
+  try { draw(now); if (UI.cut) cutAfter(now); UI.tagsLaid = null; placeTurn(); placePick(); placeTag(); placeBreath(); placeWinds(); placeHeals(); placeHurts(); tickShot(now); tickWhy(now); tickVet(now); hauntTick(); teachNext(); tickCall(now); oddsTick(now); keptTick(); roundSkip(); if (++hudN % 6 === 0) hud(); }
   catch (e) { frameErr(e, now); }
 }
 function frameErr(e, now) { if (!UI.lastErr || now - UI.lastErr > 2000) { UI.lastErr = now; setTimeout(function () { throw e; }); } }

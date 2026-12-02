@@ -11,7 +11,8 @@
    crew's call, the strip, the sheet, the end, the wipe, the pick, the hurts), its box in points, whether it is off the glass, whether
    any of its words are cut (a box whose words overflow it), and EVERY PAIR OF THEM THAT LIE ON EACH OTHER (two cards at once is the
    defect this tool was written for), and whether the phone lies on any of them.
-   node tools/bohemia_fight_screen_the_walk.js <alpha|demo> <upright|sideways> <outdir> [road|beasts|heavies|hired]
+   node tools/bohemia_fight_screen_the_walk.js <alpha|demo> <upright|sideways> <outdir> [road|beasts|heavies|hired|big]
+   COMPANY=<file>: his company is the file's men (bohemia.company.v1); BIG=1: on his first turn the board, SWING, SPLIT and UNLEASH armed, a still each
    BEFORE=1 serves the fight's page (and this lane's files) as BEFORE_REF (default HEAD) has them. WAYIN_PLANT=1: the first sentence does
    not wait for the map's way in. Each still also carries g.dive: the dive's state and its REC overlay's box when it shows.
    FRAMES=1 (rule 480(c)(d), 11/26: 'make sure fps is never choppy for nothing'): once the map is up the phone is slowed four times
@@ -33,12 +34,17 @@ for (const d of ['', 'shots']) fs.mkdirSync(path.join(OUT, d), { recursive: true
 const { offTheTown } = require(path.join(ROOT, 'tools/bohemia_drive_the_demo.js'));
 const { execSync } = require('child_process');
 const log = (...a) => console.log(new Date().toISOString().slice(11, 19), a.join(' '));
-const MINE = ['slices/BOHEMIA_FIGHT.html', 'slices/bohemia_fight_why.js', 'slices/bohemia_fight_opener.js', 'slices/bohemia_fight_face.js', 'slices/bohemia_fight_glass.js', 'slices/BOHEMIA_SPOILS_SCREEN.html'];
+const MINE = ['slices/bohemia_phone.js', 'slices/BOHEMIA_FIGHT.html', 'slices/bohemia_fight_why.js', 'slices/bohemia_fight_opener.js', 'slices/bohemia_fight_face.js', 'slices/bohemia_fight_glass.js', 'slices/BOHEMIA_SPOILS_SCREEN.html'];
 const OLD = {}; if (process.env.BEFORE) for (const f of MINE) { try { OLD[f] = execSync('git show ' + (process.env.BEFORE_REF || 'HEAD') + ':' + f, { cwd: ROOT, maxBuffer: 1 << 28, stdio: ['ignore', 'pipe', 'ignore'] }); } catch (e) { OLD[f] = Buffer.from('/* not on ' + (process.env.BEFORE_REF || 'HEAD') + ' */'); } }
+/* BIG_PLANT=1 (FIGHT SCREEN 5 12/1): the fight served with its turn tag never laid, the phone with the weapon's swings and the dog kept off the big
+   row (the 20-point squares as before), so the big fight's gate can see itself fail */
+if (process.env.BIG_PLANT) { const cut = (f, a, b) => { const src = (OLD[f] || fs.readFileSync(path.join(ROOT, f))).toString(); if (src.indexOf(a) < 0) throw new Error('BIG_PLANT: ' + f + ' no longer carries its line'); OLD[f] = Buffer.from(src.replace(a, b)); };
+  cut('slices/BOHEMIA_FIGHT.html', 'UI.tagsLaid = null; placeTurn();', 'UI.tagsLaid = null;');
+  cut('slices/bohemia_phone.js', "A.list.filter(function (a) { return (a.kind === 'sweep' || a.kind === 'dog') && a.word; })", 'A.list.filter(function () { return false; })'); }
 
 /* THE GLASS, READ IN THE FIGHT'S FRAME: every card of the fight's own glass that is up */
 const READ_GLASS = () => {
-  const ids = ['why', 'vet', 'call', 'say', 'drawer', 'over', 'wipe', 'pick', 'hurts', 'winds', 'outap', 'num', 'top', 'bot'];
+  const ids = ['why', 'vet', 'call', 'say', 'drawer', 'over', 'wipe', 'pick', 'hurts', 'winds', 'outap', 'num', 'top', 'bot', 'turntag'];
   const W = innerWidth, H = innerHeight, up = [];
   for (const id of ids) { const e = document.getElementById(id); if (!e) continue; const st = getComputedStyle(e);
     if (st.display === 'none' || st.visibility === 'hidden' || +st.opacity < 0.05) continue; const r = e.getBoundingClientRect(); if (r.width < 4 || r.height < 4) continue;
@@ -141,7 +147,13 @@ const READ_GLASS = () => {
   const BANDS = { road: { band: ['brigand_thug', 'brigand_thug', 'brigand_raider'], fac: 'brigands', label: 'the toll crew', why: 'road:toll_crew', days: 40, arch: 'human' },
     beasts: { band: ['wolf', 'wolf', 'wolf'], fac: 'beasts', label: 'a pack', why: 'road:pack', days: 40, arch: 'beast' },
     heavies: { band: ['heavy_bruiser', 'orc_warrior_champion', 'heavy_bruiser', 'heavy_bruiser'], fac: 'heavies', label: 'the heavies', why: 'road:heavies', days: 90, skulls: 3, arch: 'human' },
-    hired: { band: ['hired_gun', 'hired_duelist', 'hired_grenadier', 'hired_gun', 'hired_gun'], fac: 'hired', label: 'the hired guns', why: 'road:hired', days: 90, skulls: 3, arch: 'human' } };
+    hired: { band: ['hired_gun', 'hired_duelist', 'hired_grenadier', 'hired_gun', 'hired_gun'], fac: 'hired', label: 'the hired guns', why: 'road:hired', days: 90, skulls: 3, arch: 'human' },
+    /* big (FIGHT SCREEN 5 12/1, BESTIARY 6's 12/1d: a fight is 10 to 13 a side now): twelve of the road crew; with COMPANY=<file> his twelve */
+    big: { band: ['brigand_thug', 'brigand_thug', 'brigand_raider', 'brigand_thug', 'brigand_marksman', 'brigand_raider', 'brigand_thug', 'brigand_raider', 'brigand_marksman', 'brigand_thug', 'brigand_raider', 'brigand_thug'], fac: 'brigands', label: 'the toll crew', why: 'road:toll_crew', days: 40, arch: 'human' } };
+  /* COMPANY=<file> (FIGHT SCREEN 5 12/1): his company swapped for the file's men as the crew screen keeps them (bohemia.company.v1), as
+     BESTIARY 6's from-his-seat tool does, before the meet */
+  if (process.env.COMPANY) { const co = JSON.parse(fs.readFileSync(process.env.COMPANY, 'utf8'));
+    await page.evaluate((co) => { localStorage.setItem('bohemia.company.v1', JSON.stringify(co)); localStorage.removeItem('bohemia.company.line.v1'); localStorage.setItem('bohemia.hired.v1', '[]'); }, co); }
   W.met = await city().evaluate((B) => { const band = B.band;
     const at = (function () { try { return roadWhere(); } catch (e) { return [city.x, city.y]; } })();
     const msg = { type: 'BOHEMIA_CITY_ENCOUNTER', label: B.label, faction: null, draft: true, packageId: 1, roster: band.map(() => ({ arch: B.arch })), party: { count: band.length, days: B.days, difficulty: 1, faction: B.fac, band: band, rolled: true, skulls: B.skulls || 0 }, street: true, why: B.why, at: { gx: at[0] | 0, gy: at[1] | 0 } };
@@ -177,6 +189,32 @@ const READ_GLASS = () => {
   await tapSel(page.mainFrame(), '#bohphone .fgo'); await wait(400); await still('06_after_fight_pressed');
   const his = await until(async () => f.evaluate(() => { const u = FIGHT.current(); return !!u && u.side === 'you' && !UI.anim.length && !FIGHT.S.deploy; }), FR ? 120000 : 30000, 200);
   await wait(700); await still('07_his_turn');
+  /* BIG=1 (FIGHT SCREEN 5 12/1: 'a 10 to 13 man fight read clear and punchy on a phone (who is who, who is hurt, whose turn), and the new
+     Swing and Split tiles and the dog's Unleash read at a glance'): the whole board read (every man on the field: his side, his blood, whether
+     the glass marks him), then his big-blade man's SWING and SPLIT and his dog man's UNLEASH armed through the fight's own buttons, each a still
+     with what is lit; the turn put back after each */
+  if (process.env.BIG && his) {
+    W.big = { board: await f.evaluate(() => { const S = FIGHT.S, on = S.units.filter(v => FIGHT.onField(v));
+      return { you: on.filter(v => v.side === 'you').length, them: on.filter(v => v.side === 'them').length, hurt: on.filter(v => v.hp < v.hpMax).length, cur: (FIGHT.current() || {}).name, card: UI.cardId }; }).catch(e => String(e)) };
+    await still('07b_board');
+    const arm = async (pick, sel, n) => { await f.evaluate((pick) => { const S = FIGHT.S, i = S.order.findIndex((id, k) => k >= S.idx && (function (v) { return v && v.side === 'you' && FIGHT.onField(v) && new Function('v', 'return ' + pick)(v); })(FIGHT.byId(id)));
+        if (i > S.idx) S.order.splice(S.idx, 0, S.order.splice(i, 1)[0]); UI.pend = null; UI.sweep = null; try { hud(); } catch (e) {} }, pick).catch(() => null);
+      await wait(500);   /* the turn lands first: a new turn puts any armed sweep away (UI.turnKey), so the press comes on a frame after it */
+      W.big[n] = await f.evaluate(([pick, sel]) => { if (!new Function('v', 'return ' + pick)(FIGHT.current() || {})) return { ok: false, why: 'no man for ' + pick };
+        const b = document.querySelector(sel); if (!b) return { ok: false, why: 'no button ' + sel, man: FIGHT.current().name }; b.click(); try { hud(); } catch (e) {}
+        return { ok: true, man: FIGHT.current().name, sweep: UI.sweep || null, armed: UI.armed || UI.skillArmed || null, title: b.title, disabled: b.disabled, say: (document.getElementById('say') || {}).textContent || '' }; }, [pick, sel]).catch(e => ({ err: String(e).slice(0, 160) }));
+      await wait(900);
+      /* the phone paints the press on its own tick (it holds off while the board moves): up to 3 s more for an armed well, read whatever it shows */
+      for (let t = 0; t < 12 && W.big[n] && W.big[n].ok; t++) { const on = await page.evaluate(() => !!document.querySelector('#bohphone .abig .bg.on, #bohphone .ab .sk.on')).catch(() => false); if (on) break; await wait(250); }
+      if (W.big[n]) W.big[n].phone = await page.evaluate(() => [...document.querySelectorAll('#bohphone .abig .bg')].map(b => { const r = b.getBoundingClientRect(); return { w: String((b.querySelector('b') || {}).textContent || '').trim(), on: b.classList.contains('on'), off: !!b.disabled, h: Math.round(r.height), wd: Math.round(r.width) }; })).catch(() => null);
+      if (W.big[n]) W.big[n].fightNow = await f.evaluate(() => { const b = document.querySelector('#skills button[data-skill="unleash"]'); return { mode: UI.skillMode || null, sweep: UI.sweep || null, cur: (FIGHT.current() || {}).name, anim: UI.anim.length, dogOn: b ? b.className : null, dogDis: b ? b.disabled : null }; }).catch(e => String(e).slice(0, 80));
+      if (W.big[n]) W.big[n].small = await page.evaluate(() => document.querySelectorAll('#bohphone .ab .sk:not([disabled])').length).catch(() => null);
+      await still(n); await tapSel(f, sel).catch(() => null); await f.evaluate(() => { UI.pend = null; UI.sweep = null; try { hud(); } catch (e) {} }).catch(() => null); await wait(400); };
+    await arm("v.main", '#skills button[data-sweep="Swing"]', '07c_swing');
+    await arm("v.main", '#skills button[data-sweep="Split"]', '07d_split');
+    await arm("!!v.belt && FIGHT.skillTargets(v, 'unleash').length > 0", '#skills button[data-skill="unleash"]', '07e_unleash');   /* a dog man with a free tile beside him (the fight's own skillTargets): packed twelve deep, a man boxed in honestly cannot let it go */
+    log('BIG', JSON.stringify(W.big).slice(0, 900));
+  }
   /* FRAMES: his sheet, opened and closed by a finger on his face on the phone's card */
   if (FR && his) { await wait(1500); await mark('07a_sheet_open'); await tapSel(page.mainFrame(), '#bohphone .fh .fme'); await wait(2000); await mark('07b_sheet_close'); await tapSel(page.mainFrame(), '#bohphone .fh .fme'); await wait(2000); await mark('07c_his_turn_idle'); await wait(1500); }
   /* a step by hand: a finger on a lit square of his reach */
