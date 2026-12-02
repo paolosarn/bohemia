@@ -20,8 +20,10 @@
      K6 no page error on the map with its people packed
      P1 PLANT the way before (window.__MAP_SHEETS_WHOLE): K2 bites (every sheet whole)
      P2 PLANT a stale table (rig_mix/town's bytes off by one in the index): that sheet comes whole, never old art
-     K7 ON THE SITE: a sheet whose atlas is fresh is not published (tools/bohemia_publish_list.js); its size asked answers 404 and the
-        map draws from the atlas
+     K7 ON THE SITE: a sheet whose atlas is fresh is not published (tools/bohemia_publish_list.js) and the map ASKS FOR NONE OF THEM
+        (CHARACTER 7, 12/2: it asked each one's size and read the 404 as 'fresh', 13 failed requests on every phone); it draws from the atlas
+     K8 THE SHEET SAYS ITS OWN SIZE: every map people sheet's meta carries its png's bytes, equal to the file on disk (written by
+        tools/bohemia_bake_the_rig_cast.py stamp(), the one module that writes the sheets); P3 PLANT a meta one byte off: K8 bites
    The demo upright at full speed. About 5 minutes.
    ============================================================================ */
 'use strict';
@@ -49,6 +51,20 @@ async function boot(arm) {
   const pv = spawnSync('python3', [TOOL, '--prove'], { cwd: ROOT, encoding: 'utf8', timeout: 600000 });
   ok('K1 every map people sheet has a fresh atlas, and every cell of every atlas is its sheet\'s cell, pixel for pixel', ck.status === 0 && pv.status === 0,
      (ck.stdout || ck.stderr || '').trim().split('\n').pop() + '; ' + (pv.stdout || pv.stderr || '').trim().split('\n').pop());
+
+  /* K8: every sheet the atlas index names (and every sheet in slices/rig_mix) tells its own size, the file's on disk */
+  const fs = require('fs');
+  const told = (fix) => { const bad = [], ix = JSON.parse(fs.readFileSync(path.join(ROOT, 'slices/rig_mix_packed/index.json'), 'utf8')).sheets || {};
+    const names = new Set(Object.keys(ix).concat(fs.readdirSync(path.join(ROOT, 'slices/rig_mix')).filter(f => /\.png$/.test(f)).map(f => 'rig_mix/' + f.slice(0, -4))));
+    for (const n of names) { let m = null, b = -1;
+      try { m = JSON.parse(fs.readFileSync(path.join(ROOT, 'slices', n + '.json'), 'utf8')); b = fs.statSync(path.join(ROOT, 'slices', n + '.png')).size; } catch (e) {}
+      if (m && fix) fix(n, m);
+      if (!m || m.bytes !== b) bad.push(n + ' ' + (m ? m.bytes : 'no meta') + ' against ' + b); }
+    return { n: names.size, bad }; };
+  const T8 = told();
+  ok('K8 THE SHEET SAYS ITS OWN SIZE: every map people sheet\'s meta carries its png\'s bytes, the file on disk (' + T8.n + ' sheets)', T8.n >= 18 && !T8.bad.length, T8.bad.slice(0, 3).join('; ') || 'all told');
+  const P8 = told((n, m) => { if (n === 'rig_mix/town') m.bytes += 1; });
+  ok('P3 PLANT a meta one byte off (rig_mix/town): K8 bites on that sheet alone', P8.bad.length === 1 && /^rig_mix\/town /.test(P8.bad[0]), P8.bad.join('; '));
 
   /* K2 to K5 */
   let d = await boot();
@@ -138,10 +154,10 @@ async function boot(arm) {
   } finally { try { await d.close(); } catch (e) {} }
 
   /* K7 */
-  d = await boot("(function(){ var f0 = window.fetch; window.fetch = function(u, o){ var s = String(u && u.url || u); if (o && o.method === 'HEAD' && /rig_mix\\/[a-z_0-9]+\\.png$/.test(s)) return Promise.resolve(new Response(null, { status: 404 })); return f0.apply(this, arguments); }; })();");
+  d = await boot("(function(){ window.__SHEET_ASKS = 0; var f0 = window.fetch; window.fetch = function(u, o){ var s = String(u && u.url || u); if (/rig_mix\\/[a-z_0-9]+\\.png$/.test(s)) { window.__SHEET_ASKS++; return Promise.resolve(new Response(null, { status: 404 })); } return f0.apply(this, arguments); }; })();");
   try {
-    const q = await d.fr.evaluate(() => ({ used: MAP_PACKED.used, whole: MAP_PACKED.whole, un: MAP_PACKED.unpublished | 0, drawn: (MAP_DREW && MAP_DREW.art && MAP_DREW.art.rigPeople) | 0 }));
-    ok('K7 ON THE SITE: the whole sheets not published (their size asked, a 404), the map draws its people from the atlases', q.used >= 6 && q.whole === 0 && q.un >= 5 && q.drawn > 0, q.used + ' packed, ' + q.whole + ' whole, ' + q.un + ' sheets not on the server, ' + q.drawn + ' people drawn');
+    const q = await d.fr.evaluate(() => ({ used: MAP_PACKED.used, whole: MAP_PACKED.whole, asks: window.__SHEET_ASKS | 0, drawn: (MAP_DREW && MAP_DREW.art && MAP_DREW.art.rigPeople) | 0 }));
+    ok('K7 ON THE SITE: the whole sheets not published, the map asks for none of them and draws its people from the atlases', q.used >= 6 && q.whole === 0 && q.asks === 0 && q.drawn > 0, q.used + ' packed, ' + q.whole + ' whole, ' + q.asks + ' whole sheets asked, ' + q.drawn + ' people drawn');
   } finally { try { await d.close(); } catch (e) {} }
 
   console.log('\nTHE MAP\'S PEOPLE ARE PACKED: ' + pass + ' passed, ' + fail + ' failed');

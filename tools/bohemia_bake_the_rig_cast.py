@@ -83,7 +83,20 @@ def bake_rows(png, js, look, src):
             lost += int(sum(1 for a in im.getchannel('A').getdata() if a)) - int(sum(1 for a in cell.getchannel('A').getdata() if a))
             sheet.paste(cell, (c * w, row * h)); laid += 1
     sheet.quantize(256, method=Image.FASTOCTREE, dither=Image.NONE).save(png, optimize=True)
+    stamp(png, js)
     print('%s: %s re-laid, %d cells, %d px outside his cells' % (os.path.basename(png), look, laid, lost))
+
+
+def stamp(png, js):
+    """THE SHEET SAYS ITS OWN SIZE (CHARACTER 7, 12/2; rule 495(a), PLUMBER 9's routed red s10): the map asked the server for every
+    whole people sheet (a HEAD) only to learn whether its packed atlas was cut from the sheet as it is now, and read the 404 the site
+    answers for a fresh one as 'use the atlas': 13 failed requests on every phone. The sheet's meta, which the map reads first anyway,
+    carries the png's bytes, written here by the one module that writes the sheets (bake and bake_rows), so the map compares it with
+    the atlas's table and asks nothing; THE MAP'S PEOPLE ARE PACKED holds every meta's bytes to its png on disk"""
+    meta = json.load(open(js)); meta['bytes'] = os.path.getsize(png)
+    with open(js, 'w') as f:
+        json.dump(meta, f, indent=1)
+        f.write('\n')
 
 
 def main():
@@ -140,7 +153,7 @@ def bake():
     sheet.quantize(256, method=Image.FASTOCTREE, dither=Image.NONE).save(SET['png'], optimize=True)
     meta = {'what': SET['what'], 'src': SET['frm'],
             'walks': [g for g in GANGS if all(os.path.exists(p) for d in DIRS for p in frames(g, d))],
-            'w': w, 'h': h, 'foot': foot, 'cols': cols, 'gangs': GANGS, 'dirs': DIRS}
+            'w': w, 'h': h, 'foot': foot, 'cols': cols, 'gangs': GANGS, 'dirs': DIRS, 'bytes': os.path.getsize(SET['png'])}   # stamp()
     with open(SET['json'], 'w') as f:
         json.dump(meta, f, indent=1)
         f.write('\n')
@@ -149,4 +162,12 @@ def bake():
 
 
 if __name__ == '__main__':
-    main()
+    if sys.argv[1:2] == ['stamp']:   # every map people sheet's meta told its png's bytes, nothing baked
+        D = os.path.join(ROOT, 'slices/rig_mix')
+        pairs = [(S_['png'], S_['json']) for S_ in SETS.values()] + [(os.path.join(D, n), os.path.join(D, n[:-4] + '.json'))
+                                                                    for n in sorted(os.listdir(D)) if n.endswith('.png')]
+        pairs = [(a_, b_) for a_, b_ in pairs if os.path.exists(a_) and os.path.exists(b_)]
+        for a_, b_ in pairs: stamp(a_, b_)
+        print('stamped', len(pairs), 'sheets (the gangs, the people, slices/rig_mix)')
+    else:
+        main()

@@ -49232,10 +49232,12 @@ function mapPackedFor(name, m){   /* the atlas's table when it was cut from the 
   return mapPackedIndex().then(function(ix){
     var e = ix && ix[name];
     if (!e || !m || e.cw !== m.w || e.ch !== m.h || e.cols !== m.cols) return null;
-    /* ON THE SITE a sheet whose atlas is fresh is not published (tools/bohemia_publish_list.js, rule 6's kind for slices/rig_mix): its
-       size asked, a 404 says the deploy found the atlas fresh; a sheet re-rendered since its pack ships whole and answers its size */
-    return fetch(name + '.png', { method: 'HEAD' }).then(function(r){ if (r.status === 404) { MAP_PACKED.unpublished = (MAP_PACKED.unpublished | 0) + 1; return e.bytes; } return +(r.headers.get('content-length') || 0); }, function(){ return 0; })
-      .then(function(bytes){
+    /* ON THE SITE a sheet whose atlas is fresh is not published (tools/bohemia_publish_list.js, rule 6's kind for slices/rig_mix).
+       THE SHEET SAYS ITS OWN SIZE (CHARACTER 7, 12/2, rule 495(a)): its meta carries the png's bytes (tools/bohemia_bake_the_rig_cast.py
+       stamp(), the one module that writes the sheets), so the map asks nothing: it was a HEAD per sheet and a 404 read as 'fresh', 13
+       failed requests on every phone. A meta without them (an older one) asks as before: a 404 says fresh, else the size answers */
+    var told = typeof m.bytes === 'number' ? Promise.resolve(m.bytes) : fetch(name + '.png', { method: 'HEAD' }).then(function(r){ if (r.status === 404) { MAP_PACKED.unpublished = (MAP_PACKED.unpublished | 0) + 1; return e.bytes; } return +(r.headers.get('content-length') || 0); }, function(){ return 0; });
+    return told.then(function(bytes){
         if (!bytes || bytes !== e.bytes) { MAP_PACKED.stale++; return null; }
         return fetch('rig_mix_packed/' + e.stem + '.json').then(function(r){ return r.ok ? r.json() : null; }).then(function(pk){
           if (!pk || pk.bytes !== e.bytes || pk.cw !== m.w || pk.ch !== m.h) return null;
