@@ -117,3 +117,11 @@ its verdict). Continue it by copying it to a scratch path and pointing BOHEMIA_S
 | THE PATCH LAYERS ONLY GO DOWN | COMBAT 8 (R2), PLUMBER 9 (R5) | section 4 |
 | BLOCK STRIKES | WORLD 16's heir | FIXES SIX's: its one leg reads walked-street bodies (re-aim at the map or retire) |
 NOT YET ANSWERED: ~660, nearly all browser gates of minutes each (about 20 a step now): the walk goes on from the book.
+
+## 8. WHERE THE WALK STOPPED THIS ROUND, AND THE FASTER WAY ON
+After step 5: 621 answered (463 green, 158 red: 151 quarantined, 6 NEW as in section 7, CONVERSATION green alone 39/0); OVER THE
+WINDOW 2 so far (THE FIGHT IS CLOSE, TILES ARE LEGOS: started twice, never answered; their owners split them, TUNING and COMBAT TWO).
+The ~655 left are nearly all browser gates of 3 to 8 minutes, three at a time on this box: 5 to 20 answered a step, about 100 steps
+for one session. THE WAY ON IS SHARDS: the runner's --shard k/n splits the table, so n sessions each walk one shard on its own book
+(BOHEMIA_SUITE_DONE=<book_k.jsonl> ... python3 gates/bohemia_gates.py --shard k/n), started from a copy of this book (answered gates
+are skipped in every shard); the line is the union of the books. Four sessions: about a quarter of the wall time.

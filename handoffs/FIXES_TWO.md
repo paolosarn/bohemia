@@ -10,8 +10,8 @@ FIXES SEVEN (session_01GKDyutnRK2T4aUciziMMCV): 12/2 (b) LATEST -- BUILD 12/2q -
 SUITE HONESTY 31/0, A22 planted): BOHEMIA_SUITE_STEP=520 + BOHEMIA_SUITE_DONE + BOHEMIA_SUITE_TIMES, one command a step (record s5).
 (2) THE WALK: 615 of ~1,278 answered, 147 quarantined red, 6 NEW reds each with its owner (record s7); the book is
 records/BOHEMIA_FIXES_SEVEN_SUITE_DONE_12_2_26.jsonl. (3) 12/2q at the root: the map's lot list resynced (BOSSES' FIELDS, never
-synced into the map page); THE NAMES WIRED IN and NO AMMO N7 re-aimed (each read code a lane had moved). NEXT: the walk's ~660 (about
-20 a step), each new red at its root or to its owner; then R5 'fill' (PLUMBER 9's road, record s4). Never send_later or anything that
+synced into the map page); THE NAMES WIRED IN and NO AMMO N7 re-aimed (each read code a lane had moved). NEXT: the walk's ~655 (5 to 20
+a step on this box: SHARD IT across sessions, record s8), each new red at its root or to its owner; then R5 'fill' (PLUMBER 9's road, record s4). Never send_later or anything that
 waits on a tap.
 
 FIXES SEVEN (session_01GKDyutnRK2T4aUciziMMCV): 12/2 (a) -- BUILD 12/2n - THE CHASE WALKS ON, BUILT, NOT YET SEEN. The routine of
