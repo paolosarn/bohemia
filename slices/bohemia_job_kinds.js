@@ -1260,7 +1260,12 @@
     var L = legNow(job); if (!L || !legThere(L, x, y)) return false;
     if (L.go === 'client') { legDone(job, L.say || null); return false; }
     if (L.dark && !L.darked) { L.darked = true; var m = 0; try { if (!isNight()) m = Math.max(0, NIGHT_FROM - T.min); } catch (e) {} if (m > 0) { try { advance(m); } catch (e) {} now('You wait for dark: ' + timeWords(m) + '.'); } }   /* draft:true */
-    if (L.wait && !L.waited) { L.waited = true; try { advance(L.wait | 0); } catch (e) {} now(L.waitSay || ('You wait ' + timeWords(L.wait) + '.')); }   /* draft:true */
+    if (L.wait && !L.waited) {
+      /* WORLD 20 (12/2, slices/bohemia_gate_stand.js): a kind its data names stands the wait on the map (stopped at the gate, the clock
+         on the beat, the world stepping, breakable; the rest kept on L.waitLeft); it hands back here when the time is stood */
+      var GSt = root.BohemiaGateStand;
+      if (GSt && GSt.wants(job, L)) return GSt.stand(job, L, function () { L.waited = true; now(L.waitSay || ('You wait ' + timeWords(L.wait) + '.')); return legsArrive(job, city.x, city.y); });   /* draft:true */
+      L.waited = true; try { advance(L.wait | 0); } catch (e) {} now(L.waitSay || ('You wait ' + timeWords(L.wait) + '.')); }   /* draft:true */
     if (L.talk && !L.talked) return legTalk(job, L);
     if (L.fight && L.fight.left > 0) return legFight(job, L);
     legDone(job, L.say || null);
@@ -1425,7 +1430,7 @@
         if (!add(legTo(sx, sy, TL ? { town: TL } : pt(Lg), 1), Lg.name || null, TL ? TL.name : null)) break;
         var wt = 0, at = (nowMin + (t0 || 0) + W.mins) % 1440;
         if (Lg.dark && !Lg.darked && !(at >= NF || at < 6 * 60)) { wt += NF - at; W.dark += NF - at; }
-        if (Lg.wait && !Lg.waited) wt += Lg.wait | 0;
+        if (Lg.wait && !Lg.waited) wt += (Lg.waitLeft != null ? Lg.waitLeft : Lg.wait) | 0;   /* WORLD 20: what is left of a wait he broke off */
         if (wt) { W.legs[W.legs.length - 1].wait = wt; W.mins += wt; W.waits += wt; }
       }
     }
@@ -2109,6 +2114,7 @@
      it waits, its men behind a barrier across the road (BohemiaTraffic.tollDraw, slices/bohemia_map_traffic.js), every such leg not yet
      done; the next one keeps the next-place mark's plate, a later one says its own name; a tap on either goes there. */
   function legsDraw(j, ox, oy, bt, kp) {
+    if (j.stage === 'legs' && root.BohemiaGateStand) BohemiaGateStand.draw(j, ox, oy, bt, kp);   /* WORLD 20: the hour at the gate (the colours, the town looking) */
     if (j.stage !== 'legs' || !root.BohemiaTraffic || !BohemiaTraffic.tollDraw) return;
     var nx = legNow(j);
     j.legs.forEach(function (L, i) {

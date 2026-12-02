@@ -1,6 +1,36 @@
 # WORLD THIRTEEN (one file per lane, written only by WORLD THIRTEEN and from 11/27 by WORLD SIXTEEN, its successor: the map's draw loop
 # and its people; newest block on top)
 
+WORLD TWENTY (12/2, WORLD EIGHTEEN's successor; round one, WORLD 18's NEXT (1)): BUILD 12/2i - THE HOUR AT THE GATE, BUILT, NOT YET SEEN.
+Record: records/BOHEMIA_WORLD_TWENTY_THE_HOUR_AT_THE_GATE_12_2_26.md. VOTE world20-the-hour-at-the-gate-12-2 (a picture, stand_in).
+- MEASURED FIRST: on the demo the line job's gate moved the clock 71 minutes in one 250 ms read; nothing stood at the gate.
+- slices/bohemia_gate_stand.js (new, BohemiaGateStand: wants / stand / draw / state / standing) + records/target/BOHEMIA_GATE_STAND.json
+  (the kinds that stand: today the-line; the colours, the townsfolk 1 to 4, the words up/back/broke, draft). He stops at the gate (the
+  walk's end or the step onto the town's edge), the town shut; the hour runs on the beat at cityStepMins where he stands (x the speed
+  pad), the world stepping each block (mapStepWorld); the pause pad and a road card hold it; the client's colours on a pole (mapFlagDraw
+  standing, scaled to his men), the town's people a step out toward him, one more each quarter hour, the hour as an amber arc on the
+  ground. Breakable (a walk away, contact, the town opened, a camp): the minutes kept on L.waitLeft, the walk he left on never stops
+  him there again; coming back stands the rest; done: JOBS' waitSay, the leg on, the town opens if he was walking into it, a PLAY
+  walk runs on (MAP_PLAY held while he stands).
+- slices/bohemia_job_kinds.js (JOBS' file, two lines, said in the commit): legsArrive hands a wait to the stand when the data names the
+  kind (the jump stays for the rest); the trip estimate reads L.waitLeft. legsDraw calls BohemiaGateStand.draw. The map page: one
+  script tag beside the rain raft's, no hook (CITY_WORLD 160/1761/16 unchanged).
+- Gate THE HOUR AT THE GATE 8/0 (new, in the suite; planted: the stand off is the old jump). JOBS 2's THE ROAD AND THE LINE re-aimed one
+  line (its walk waits for the stand) 7/0. VOTE TAB 66/0, DEMO BUILD 25/0 (re-cut), PAGES PUBLISH 30/0 (900 MB of 900: the cap is
+  full; the picture was cut to 167 KB). THE PATCH LAYERS: my numbers unchanged; main's own reds are ARMORY 3's and COMBAT 8's (R1,
+  R2, R5 'fill'). GATE REGISTRY 6/1 on main before and after (19 other lanes' gates never run; mine is registered).
+- FOR EVERY LANE (found, not mine to fix): T.day x 1440 + T.min is not a minute count across 22:00 (the night is played: T.day turns,
+  T.min stays 1320). THE ROAD AND THE LINE's R4 prints 1514 for an hour that crossed nightfall. retreatNow() reads the same way.
+- NEXT, MINE, in order: (1) THE ROAD'S EVENTS FOR A STRONG COMPANY (WORLD 16's NEXT (2), WORLD 18's (2), unchanged: the road director
+  slices/bohemia_road_events.js picks by ground, hour, flags and what he has, never by his strength; BohemiaBandStands.line is the one
+  read; the map's part is the director reading the line and the band seen leaving; content CONTENT's, the line BESTIARY's); (2) the
+  other kinds with a wait stand too (ambush 90, investigate 20, carcass 15, stolen 30, night-watch 150): a line each in the data with
+  its own look, and their gates re-aimed; the dark waits; (3) WORLD 18's still open: the Las Vegas Wash to Lake Mead, the parties
+  stepping away from a far stronger company (FACTIONS' file: ask), RUN TWO's dock door (BohemiaRainRaft.offer(id)). SOUNDS: the colours
+  have no sound yet (a pole into dirt, cloth, a murmur): for SOUNDS THREE.
+HOW: every gate in the foreground under 'timeout 560'; one browser gate at a time. NEVER a tool that waits for a tap (461(c)).
+Rule 504(b) is research only (never the map's size or the travel time); WORLD 19 owns the towns' mix and refill clock.
+
 WORLD EIGHTEEN (12/1, HANDOFF READY: this session's context is near its line; a fresh WORLD carries on from THE NEXT JOB below).
 Live from this session: BUILD 11/30j THE RAIN RAFT, 11/30o THE CITY GOES TO WORK IN ITS OWN FILE, 12/1f THE WASH IS ONE WATER (blocks below).
 THE NEXT JOB, measured for you (the routine 12/1 23:30: 'carry on your NEXT list (the roads, the road's events for a strong company)';

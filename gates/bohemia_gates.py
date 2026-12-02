@@ -8499,6 +8499,13 @@ GATES = [
      "Battle Brothers' few hundred crowns; never cheaper than the walk's food for 1 to 14 men and 1 to 300 blocks; the raft dearer than "
      "the boat; the card prices by fare() only; planted (a stand-in, a cheap raft, a fare under the walk, a fare that forgets the men) "
      "red. No browser, under a second", True),
+    ('THE HOUR AT THE GATE', ['node', 'gates/the_hour_at_the_gate_gate.js'],
+     "WORLD 20 gate, 12/2, WORLD 18's NEXT (1), JOBS 2's the-line (Battle Brothers' Patrol): the data (the-line stands with its colours "
+     "and its townsfolk, the words draft, JOBS' 60 at each gate untouched, no felt number); one thing one place (the job module hands "
+     "the wait to slices/bohemia_gate_stand.js and keeps the jump for the rest, legsDraw draws it, the map page only loads it); on the "
+     "demo: planted (the stand off) is the old one-read jump; he stops at the gate, the town shut; the hour in steps on the beat, never "
+     "more than a block's minutes, the client's colour on the pole, the town looking, the hour on the ground; a walk away breaks it and "
+     "keeps the minutes; a tap on the town stands only the rest, the pause holds it, done opens the town. about 3 min", True),
     ('THE TOLL CREWS STAND ON THE ROAD', ['node', 'gates/the_toll_crews_stand_on_the_road_gate.js'],
      "WORLD 16 gate, 11/29, rule 494(d), the map's side of JOBS 2's road crews: the board's own road-crews offer taken, both toll legs "
      "drawn where they wait (two of the job's men facing him behind a barricade and tyres, the fight kit's own pieces), the next place "

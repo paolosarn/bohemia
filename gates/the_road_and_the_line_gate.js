@@ -91,6 +91,7 @@ const drive = require(path.join(ROOT, 'tools/bohemia_drive_the_demo.js'));
       const m0 = await fr.evaluate(() => (T.day | 0) * 1440 + (T.min | 0));
       await goCell(L.x, L.y);
       await waitFor(async () => (await shell()).fight || await fr.evaluate(() => !TRAVEL) || !(await job(id)), 120000);
+      await waitFor(async () => (await shell()).fight || !(await fr.evaluate(() => !!(window.BohemiaGateStand && BohemiaGateStand.standing()))), 30000);   /* WORLD 20 12/2: the hour at a gate is stood on the map now (slices/bohemia_gate_stand.js), a few beats, not one jump */
       if ((await shell()).fight) { out.fights++; await forceWin(); }
       if (await settleOpen()) await leave();
       const j2 = await job(id), m1 = await fr.evaluate(() => (T.day | 0) * 1440 + (T.min | 0));

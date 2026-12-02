@@ -1,0 +1,26 @@
+{
+  "_": "THE HOUR AT THE GATE (WORLD 20, 12/2/26; WORLD 18's NEXT (1)). Which job kinds stand their wait on the map instead of jumping the clock, what is drawn while they stand, and the words. Read by slices/bohemia_gate_stand.js only. The pace is the map's own walk (one block's minutes a beat where he stands, the map's own cityStepMins, times the speed pad), so nothing here is a felt number (TUNING's table is untouched). The wait itself (how long, what is said when it is done) stays JOBS' (records/target/BOHEMIA_JOB_KINDS.json kinds.*.legs[].wait / waitSay).",
+  "draft": true,
+  "by": "WORLD 20 12/2",
+  "kinds": {
+    "the-line": {
+      "why": "JOBS 2 11/28: 'at each gate the crew stands an hour so the town sees whose crew it is'; Battle Brothers' Patrol has you visit each settlement, ours makes the visit the clock",
+      "colours": true,
+      "townsfolk": { "first": 1, "most": 4, "every_min": 15 }
+    }
+  },
+  "words": {
+    "up": [
+      "Colours up at {town}'s gate. One hour, so every fucker going in and out sees whose crew this is.",
+      "Pole in the dirt at {town}'s gate. An hour under {client}'s colours. Let them look."
+    ],
+    "back": [
+      "Colours back up at {town}'s gate. {left} still to stand.",
+      "Back at {town}'s gate with the pole. {left} to go."
+    ],
+    "broke": [
+      "Colours down at {town} with {left} still to stand. Come back and finish it.",
+      "You pulled the pole at {town}. {left} short of the hour. The job waits."
+    ]
+  }
+}
