@@ -75,6 +75,16 @@ const SEEN = (process_dbg) => { const you = (window.MAP_DREW && MAP_DREW.you) ? 
   return { at, you: !!you, cells, drawn, easing: (typeof FZOOMING !== 'undefined' && !!FZOOMING), card: !!(MEET && MEET.up), road: !!(window.BohemiaRoadEvents && BohemiaRoadEvents.up && BohemiaRoadEvents.up()), trav: !!TRAVEL,
     open: !!(LOOP.frame && LOOP.frame.style.display === 'block'), openName: LOOP.open && LOOP.open.name, fight: !!LOOP.fighting || !!document.querySelector('#meetcard'), tw, th }; };
 
+/* A MAN STILL MENDING (FIXES SEVEN 12/2, re-aimed to rule 472(a), CAMP FOUR 11/22: 'the hours run only while a man of his is under 99
+   percent... a camp made with everybody whole stops the moment it stands'). Q and F pass the half day and the two days the player's way,
+   camped; this gate was written 11/7, when a whole company's camp ran the hours on, and since 11/22 its camps stood on one minute (Q: the
+   quiet never ended; F: 0 game hours). A retreat leaves wounds, so his company is hurt the way the camp gates hurt it (the condition
+   store's own shape), and held under the mend line each look, so the camp's clock runs; what is read (the hold, the cards) is unchanged */
+const HURT_KEPT = () => { try { const KEY = 'bohemia.condition.v1', s = JSON.parse(localStorage.getItem(KEY) || 'null') || { men: {}, dead: [] }; s.men = s.men || {}; s.dead = s.dead || [];
+  (BohemiaCondition.company().names || []).forEach(k => { const m = s.men[k] = Object.assign({ shown: k, main: k === 'YOU', hpMax: 60, lostHp: 0, armHMax: 20, lostH: 0, armBMax: 80, lostB: 0, wound: null }, s.men[k] || {});
+    if (!(m.hpMax > 0)) m.hpMax = 60; m.lostHp = Math.max(m.lostHp || 0, Math.round(m.hpMax * 0.8)); });
+  localStorage.setItem(KEY, JSON.stringify(s)); return true; } catch (e) { return false; } };
+
 /* ---- the contact, the game's own way, one kind each ---- */
 const SETUP = (kind) => {
   const bs = ctBases(); let T = null, td = 1e9; for (const nm in bs) { const b = bs[nm], dd = Math.max(Math.abs(b.x - city.x), Math.abs(b.y - city.y)); if (dd < td) { td = dd; T = { name: nm, x: b.x | 0, y: b.y | 0 }; } }
@@ -241,10 +251,11 @@ async function leg(kind, how, opts) {
     window.__ROADEV_ON = true; window.__ROADEV_CHANCE = 1; let roadCard = false; try { for (let i = 0; i < 30; i++) { if (BohemiaRoadEvents.step()) { roadCard = true; break; } } } catch (e) {} out.road = roadCard;
     window.__ROADEV_ON = false; window.__ROADEV_CHANCE = null; try { BohemiaRoadEvents.close(false); } catch (e) {}
     j.ambush = []; j.walked = 0; window.__QJ = j.id;
-    out.camp = (() => { try { return !!BohemiaMapCamp.make(); } catch (e) { return false; } })();   /* the half day passes the player's way: camp */
     return out; });
+  qq.hurt = await fr.evaluate(HURT_KEPT);   /* a man still mending: the camp's hours run (rule 472(a)) */
+  qq.camp = await fr.evaluate(() => { try { return !!BohemiaMapCamp.make(); } catch (e) { return false; } });   /* the half day passes the player's way: camp */
   /* camp until the half day is spent (an hour a beat), then the road works again: the control, the quiet is the only thing that kept it */
-  await waitFor(() => fr.evaluate(() => { try { if (MEET && MEET.up) MEET_DONE(false); } catch (e) {} if (!(window.CAMP && CAMP.on)) { try { BohemiaMapCamp.make(); } catch (e) {} } return !retreatQuiet(); }), 60000, 400);
+  await waitFor(async () => { await fr.evaluate(HURT_KEPT); return fr.evaluate(() => { try { if (MEET && MEET.up) MEET_DONE(false); } catch (e) {} if (!(window.CAMP && CAMP.on)) { try { BohemiaMapCamp.make(); } catch (e) {} } return !retreatQuiet(); }); }, 90000, 400);
   Object.assign(qq, await fr.evaluate(() => { try { if (window.CAMP && CAMP.on) campBreak('left'); } catch (e) {} const out = { after: !retreatQuiet() };
     HUNT = null; HUNT_T0 = 1; huntSpawn({ id: 'toll_crew', seq: 5 }); out.huntersAfter = !!HUNT; HUNT = null;
     const j = LOOP.held.filter(x => x.id === window.__QJ)[0]; if (j) { j.raid = null; j.ambush = [0]; j.walked = 5; BohemiaJobKinds.step(); } out.ambushAfter = !!(j && j.raid); return out; }));
@@ -253,13 +264,14 @@ async function leg(kind, how, opts) {
   if (WANT('F')) {
   /* F: FULLY (the amendment): two game days camped three blocks from where the raiders held the field: never a card; they leave the job after half a day */
   const fl = await fr.evaluate('(function(){ (' + RESET + ')(false); (' + PLACE + ')(); return (' + SETUP + ')("raiders"); })()');
+  await fr.evaluate(HURT_KEPT);   /* a man still mending: the camp's hours run (rule 472(a)) */
   const f0 = await fr.evaluate(() => { const j = LOOP.held[LOOP.held.length - 1]; let c = null; for (const q of DIRS) { const x = city.x + q[0], y = city.y + q[1]; if (cityWalkable(x, y) && !townGround(x, y)) { c = [x, y]; break; } }
     j.__gate = 'F'; j.ambush = []; j.raid = { x: c[0], y: c[1], n: 6 }; LOOP.fighting = j.id; j.fight = { what: 'raid', n: 6, pack: null }; window.__BAND_WENT = [];   /* no second ambush pending: a new crew on the job later is not the one he ran from */
     meetFallBack({ type: 'BOHEMIA_CITY_ENCOUNTER', why: 'contract:' + j.id + ':raid', at: { gx: c[0], gy: c[1] } });
     let st = null; for (let y = c[1] - 4; y <= c[1] + 4 && !st; y++) for (let x = c[0] - 4; x <= c[0] + 4 && !st; x++) if (Math.max(Math.abs(x - c[0]), Math.abs(y - c[1])) === 3 && cityWalkable(x, y) && !townGround(x, y)) st = [x, y];
     if (st) { city.x = st[0]; city.y = st[1]; } const made = (() => { try { return !!BohemiaMapCamp.make(); } catch (e) { return false; } })(); return { raid: c, at: st, camp: made, t0: retreatNow(), id: j.id }; });
   let fcards = 0, wentAt = null; const fwhy = [];
-  for (let i = 0; i < 140; i++) { await sleep(450);
+  for (let i = 0; i < 200; i++) { await sleep(450); await fr.evaluate(HURT_KEPT);
     if (process.env.DBG) console.log(JSON.stringify(await fr.evaluate((id) => { const j = LOOP.held.filter(x => x.id === id)[0]; return { t: retreatNow(), now: retreatNow(), mark: j && j.__gate, n: LOOP.held.length, ids: LOOP.held.map(x => x.id + ':' + (x.__gate || '-')), went: (window.__BAND_WENT || []).length, raid: j && j.raid, stage: j && j.stage, camp: !!(window.CAMP && CAMP.on), why: window.CAMP && CAMP.why, posted: CITY_CONTACT_POSTED, fighting: LOOP.fighting }; }, f0.id)));
     const s = await fr.evaluate((id) => { const j = LOOP.held.filter(x => x.id === id)[0]; return { t: retreatNow(), card: !!(MEET && MEET.up) || !!LOOP.fighting || !!window.parent.document.getElementById('fightFrame'), raid: j ? j.raid : 'nojob', camp: !!(window.CAMP && CAMP.on) }; }, f0.id);
     if (s.card) { fcards++; const why = await fr.evaluate(() => { const w = (MEET && MEET.up && MEET.up.msg) ? String(MEET.up.msg.why) : (LOOP.fighting ? 'fighting ' + LOOP.fighting : 'frame'); try { MEET_DONE(false); } catch (e) {} return w; }); if (fwhy.indexOf(why) < 0) fwhy.push(why); }

@@ -99,7 +99,13 @@ async function stillMeet(fr, page) {
   const go = await fr.evaluate(() => { const j = LOOP.held[0]; if (!j) return null; const nx = BohemiaJobKinds.nextOf(j); if (!nx) return null;
     T.min = 13 * 60; travelStop(); travelTo(0, 0, [nx.x | 0, nx.y | 0]); travelGoes(); return { kind: j.plays, them: [nx.x | 0, nx.y | 0] }; });
   if (!go) return null;
-  for (let i = 0; i < 160; i++) { await page.waitForTimeout(400); if (await fr.evaluate(() => !!document.getElementById('meetcard'))) break; }
+  /* walked into them where they stand NOW: a job's thing can be moved when he gets there ('they moved it', JOBS 11/21: the first
+     place empty, its next place the new one; FIXES SEVEN 12/2, this leg stood at the empty place since), so a walk that ends with no
+     card and the job's next place moved walks on to it, the player's way (the place on his map moved) */
+  for (let i = 0; i < 160; i++) { await page.waitForTimeout(400); if (await fr.evaluate(() => !!document.getElementById('meetcard'))) break;
+    const moved = await fr.evaluate((was) => { if (TRAVEL || MEET.up || LOOP.fighting) return null; const j = LOOP.held[0], nx = j ? BohemiaJobKinds.nextOf(j) : null; if (!nx) return null;
+      const at = [nx.x | 0, nx.y | 0]; if (at[0] === was[0] && at[1] === was[1]) return null; travelTo(0, 0, at); travelGoes(); return at; }, go.them);
+    if (moved) go.them = moved; }
   return fr.evaluate((go) => { const e = document.getElementById('meetcard'); if (!e) return null;
     return { kind: go.kind, them: go.them, why: (window.__MEET_UP || {}).why, still: (window.__MEET_UP || {}).still, camp: !!e.querySelector('[data-meet="camp"]'), go: !!e.querySelector('[data-meet="go"]'), back: !!e.querySelector('[data-meet="back"]'),
       buttons: [...e.querySelectorAll('[data-meet]')].map(b => b.textContent).join(' / ') }; }, go);
@@ -116,6 +122,26 @@ async function getAway(fr, page) {
     if (!s.travel) await fr.evaluate(() => { townTap(window.__GATE_TOWN); }); }
   const held = await fr.evaluate(() => MEET_BACK.held);
   return { town: t, cards, opened, held };
+}
+/* M11's walk (FIXES SEVEN 12/2, re-aimed): FALL BACK, then a walk on PAST THE PACK (four blocks beyond it, from where he stands). The
+   old walk on to the town proved nothing once FALL BACK stepped him to the town's side of the pack (measured on the bench valley: at
+   Church's edge, the pack behind him and held off the town's ground; 0 cards with the get-away on or off). Past them, the get-away off
+   brings the card back; on, it never would (M10's half) */
+async function walkPast(fr, page) {
+  const go = await fr.evaluate(() => { MEET_DONE(false); const j = LOOP.held.filter(h => h.plays === 'hunt-kind')[0], p = j && j.packs && j.packs[0]; if (!p) return null;
+    const dx = Math.sign(p.x - city.x), dy = Math.sign(p.y - city.y); let c = null;
+    for (const k of [4, 5, 3, 6, 2]) for (let r = 0; r <= 3 && !c; r++) for (let a = -r; a <= r && !c; a++) for (let b = -r; b <= r && !c; b++) { const x = p.x + dx * k + a, y = p.y + dy * k + b;
+      if (cityWalkable(x, y) && !townGround(x, y) && Math.max(Math.abs(x - city.x), Math.abs(y - city.y)) > Math.max(Math.abs(p.x - city.x), Math.abs(p.y - city.y)) && cityRoute(city.x, city.y, x, y)) c = [x, y]; }
+    if (!c) return { err: 'no ground past the pack at ' + p.x + ',' + p.y + ' from ' + city.x + ',' + city.y };
+    travelTo(0, 0, c); travelGoes(); return { to: c, pack: [p.x, p.y] }; });
+  if (!go || go.err) return { town: go ? go.err : 'no pack', cards: 0, opened: false, held: 0 };
+  let cards = 0;
+  for (let i = 0; i < 160; i++) { await page.waitForTimeout(300);
+    const s = await fr.evaluate(() => ({ card: !!document.getElementById('meetcard'), travel: !!TRAVEL }));
+    if (s.card) { cards++; break; }
+    if (!s.travel) break; }
+  await fr.evaluate(() => { try { if (MEET.up) MEET_DONE(false); } catch (e) {} travelStop(); });
+  return { town: 'past the pack at ' + go.pack + ' to ' + go.to, cards, opened: false, held: await fr.evaluate(() => MEET_BACK.held) };
 }
 
 (async () => {
@@ -174,6 +200,16 @@ async function getAway(fr, page) {
   for (let i = 0; i < 20; i++) { await page.waitForTimeout(500); if ((await page.evaluate(() => window.__POSTS.length)) > 0) break; }
   const posts3 = await page.evaluate(() => window.__POSTS.slice());
   ok('M6 again, and ENGAGE: the fight goes to the shell through the one door, as their party', up2 && posts3.length === 1 && /^party:/.test(posts3[0]), posts3.join(' '));
+  /* M6's ENGAGE opened a real fight over the map (FIXES SEVEN 12/2: M6 was red on main, so no fight ever opened and the legs below ran on
+     the map; green, its fight stood over the map and every walk below met nothing). Back to the map the player's way: RETREAT at the
+     lineup (nothing happened), LEAVE on the end screen if it shows; the legs below start on a map with no retreat's quiet half day */
+  if (posts3.length) {
+    let ff = null; for (let i = 0; i < 60 && !ff; i++) { const e = await page.$('#fightFrame'), c = e && await e.contentFrame(); ff = c && await c.evaluate(() => (typeof FIGHT !== 'undefined' && FIGHT.S && FIGHT.S.board) ? true : null).catch(() => null) ? c : null; if (!ff) await page.waitForTimeout(500); }
+    if (ff) { for (let k = 0; k < 8 && !(await ff.evaluate(() => !!(FIGHT.S.retreat || FIGHT.S.withdrew || FIGHT.S.over)).catch(() => true)); k++) { await ff.evaluate(() => { const e = document.getElementById('bflee'); if (e && e.onclick) e.onclick.call(e); }).catch(() => {}); await page.waitForTimeout(600); } }
+    for (let i = 0; i < 120; i++) { const gone = await page.evaluate(() => !document.getElementById('fightFrame') && !document.body.classList.contains('nf-on')); if (gone) break;
+      await page.evaluate(() => { const f = document.querySelector('#spoilsdoor iframe'), b = f && f.contentDocument && f.contentDocument.getElementById('leave'); if (b) b.click(); }).catch(() => {}); await page.waitForTimeout(500); }
+    await fr.evaluate(() => { try { RETREAT_QUIET.till = 0; } catch (e) {} MEET_BACK.list = []; });
+  }
   /* M9 to M11: a pack of beasts, by day */
   await fr.evaluate(() => { try { if (window.MEET_DONE && MEET.up) MEET_DONE(false); } catch (e) {} LOOP.fighting = null; CITY_CONTACT_POSTED = false; travelStop(); });
   await page.waitForTimeout(1500);
@@ -186,11 +222,16 @@ async function getAway(fr, page) {
   ok('M10 FALL BACK from the pack, then a walk to a town on the far side: no card again, the town opens', !!away && away.cards === 0 && away.opened,
      away ? 'to ' + away.town + ' past the pack, cards ' + away.cards + ', contacts held ' + away.held + ', opened ' + away.opened : 'no walk');
   /* M11: the same with the get-away off */
+  /* the get-away off is BOTH halves of it since 11/7 (FIXES SEVEN 12/2, re-aimed): the card's hold (MEET_BACK.steps 0, 10/26) and rule
+     413's (window.__RETREAT_ALL_OFF, the hold everyone in the fight keeps and its quiet half day). M10's FALL BACK already set the second
+     on this pack (it holds its field, the road is quiet for half a day), so with only the first switched off the walk met nothing: what
+     M10 left is undone with the switch, as packMeet undoes its lost scent */
   await fr.evaluate(() => { try { loopClose(); } catch (e) {} LOOP.fighting = null; CITY_CONTACT_POSTED = false; travelStop(); MEET_BACK.steps = 0; MEET_BACK.list = [];
+    window.__RETREAT_ALL_OFF = true; try { RETREAT_QUIET.till = 0; } catch (e) {} LOOP.held.forEach(j => (j.packs || []).forEach(p => { delete p.held; }));
     /* back where the first walk began */ const t = window.__GATE_TOWN; });
   const beast2 = await packMeet(fr, page, true);
-  const away2 = beast2 ? await getAway(fr, page) : null;
-  await fr.evaluate(() => { MEET_BACK.steps = 10; });
+  const away2 = beast2 ? await walkPast(fr, page) : null;
+  await fr.evaluate(() => { MEET_BACK.steps = 10; window.__RETREAT_ALL_OFF = false; });
   ok('M11 MUTATION: the get-away off, the same walk brings the card back', !!away2 && away2.cards > 0, away2 ? 'cards ' + away2.cards + ', opened ' + away2.opened : 'no walk (' + (beast2 ? 'met' : 'no meet') + ')');
   /* M13 to M15: a still enemy */
   await fr.evaluate(() => { try { if (window.MEET_DONE && MEET.up) MEET_DONE(false); } catch (e) {} try { loopClose(); } catch (e) {} LOOP.fighting = null; CITY_CONTACT_POSTED = false; travelStop(); LOOP.held = []; });

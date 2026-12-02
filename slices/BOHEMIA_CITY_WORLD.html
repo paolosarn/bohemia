@@ -44822,7 +44822,7 @@ function travelTo(sx,sy,cell){
     if(!best){ travelSay('No road that way.'); return false; }
     tx=best[0]; ty=best[1];
   }
-  if(Math.max(Math.abs(tx-city.x),Math.abs(ty-city.y))<=1){
+  if(Math.max(Math.abs(tx-city.x),Math.abs(ty-city.y))<=1 && !chaseWalk([tx,ty])){   /* his chase aimed again beside him is a step after them, never an arrival (chaseWalk) */
     /* __THE_LOOP_ON_THE_MAP__: a touch on the JOB or the town he is standing at IS the arrival:
        the fight starts, the town opens. Without this a walked-out job could never be retried
        from where he stood (driven: the second touch said "You are standing there"). */
@@ -44839,7 +44839,9 @@ function travelPath(p,to,yard,town){
   if(!p || p.length<2) return false;
   var tx=to[0], ty=to[1];
   var mins=0; for(var i=1;i<p.length;i++) mins+=cityStepMins(p[i][0],p[i][1]);
-  TRAVEL={ path:p, i:1, cells:0, mins:0, to:[tx,ty], yard:!!yard, town:town||null };
+  var chase=(!town && chaseWalk([tx,ty])) ? PARTY_CHASE : null;   /* the walk at the party he is chasing, or his own other walk */
+  if(PARTY_CHASE && !chase) chaseLetGo();   /* a walk is his chase or his order (chaseWalk): his own other walk ends the chase */
+  TRAVEL={ path:p, i:1, cells:0, mins:0, to:[tx,ty], yard:!!yard, town:town||null, chase:chase };
   try{ camHold(); }catch(_e){}   /* __THE_CAMERA_KEEPS_THE_CREW__: a journey takes the camera back */
   try{ travelGoes(); }catch(_e){}   /* __THE_FIRST_TAP_GOES_SOMEWHERE__: a tap on a place always goes */
   travelSay('Setting out: '+(p.length-1)+' blocks, about '+Math.round(mins/60*10)/10+' h.');
@@ -44877,7 +44879,7 @@ function travelNext(){
 
 function travelStepped(moved){
   MEET.walk++;   /* __MEET_BEFORE_YOU_FIGHT__: what his walking meets asks first */
-  try{ travelSteppedCore(moved); } finally { try{ if(moved){ try{ mapStepWorld(); }catch(_e){} } } finally { MEET.walk--; } }   /* __LOOK_BEFORE_YOU_FIGHT__: the hunters and the chase move on his step */
+  try{ travelSteppedCore(moved); } finally { try{ if(moved){ try{ mapStepWorld(true); }catch(_e){} } } finally { MEET.walk--; } }   /* __LOOK_BEFORE_YOU_FIGHT__: the hunters and the chase move on his step */
   if(moved){ try{ if(window.BohemiaRoadEvents) BohemiaRoadEvents.step(); }catch(_e){} }   /* CONTENT 11/2: a block walked on the map may meet somebody on the road (a face, two or three choices) */
 }
 function travelSteppedCore(moved){
@@ -44890,9 +44892,11 @@ function travelSteppedCore(moved){
   try{ if(typeof window.__barPaintRead==='function') window.__barPaintRead(); }catch(_e){}
   if(TRAVEL.i>=TRAVEL.path.length){
     var to=TRAVEL.to, cells=TRAVEL.cells, town=TRAVEL.town, play=TRAVEL.play||null;
+    var chasing=!!(TRAVEL.chase && TRAVEL.chase===PARTY_CHASE);   /* his chase's walk ended: no arrival anywhere, the chase walks on (chaseWalk) */
     /* __THE_WALK_BACK_ASKS__ (FIXES 2 11/17, ask row 592): the walk that just ended, kept while its arrival is handed over (below) */
     window.__WALK_ARRIVING = { to: to ? [to[0], to[1]] : null, town: town || null };
     TRAVEL=null;
+    if(chasing){ window.__WALK_ARRIVING = null; try{ render(); }catch(_e){} return; }
     /* ARRIVAL IS ALREADY BUILT: the seam lands him on the street of the cell the
        marker is standing on (swapMode, SEAM_INTENT). So arriving says where he is
        and leaves the spread to him -- no teleport, no mode (rule 24). */
@@ -44933,6 +44937,24 @@ function travelSteppedCore(moved){
 var MAP_TOWN_HIT = [], MAP_PARTY_HIT = [];
 var PHONE_LIT = null, PHONE_LIT_PATH = null, PHONE_LIT_KEY = '';
 var PARTY_SEL = null, PARTY_CHASE = null, PARTY_SIZE = {}, PARTY_FOUGHT = {};
+/* A WALK IS HIS CHASE OR HIS ORDER (FIXES SEVEN 12/2, MEET BEFORE YOU FIGHT M6, M9, M11 red on main; rules 150, 413). MEASURED on
+   the demo's bench valley: after FALL BACK he chased the Church patrol three blocks off; they stepped away with each of his blocks, his
+   walk ended two blocks short beside the Church, the arrival opened the town (any walk that ends beside a town opens it) and stopped the
+   walk the chase had just aimed again; the chase stayed on with no word and no clock to end it, and his NEXT walk, to Blues for a hunt,
+   was turned back onto the patrol at every step (the chase re-aims any walk whose end is not on them) and met their card instead of the
+   pack's. contact_stops_him_dead_gate.js already let the chase go by hand ('or every walk re-aims at the party beside him').
+   NOW A WALK IS ONE OF TWO THINGS, read from where it ends: HIS CHASE (it ends within two blocks of the party he is chasing: his second
+   tap, the chase aimed again) or HIS OWN ORDER (anything else: a town, the ground, a job, the phone), and his own order ends the chase,
+   as Battle Brothers' party follows the last place clicked. The chase's walk ending short of them is no arrival anywhere (no town opens
+   in passing, nothing is touched there): the chase walks on (mapStepWorld) until it meets them, they reach a town, or it is lost and
+   says so (the four-hour chase's end, mapStepWorld) */
+function chaseAt(){
+  if(!PARTY_CHASE) return null;
+  try{ if(HUNT && PARTY_CHASE === HUNT.id) return [HUNT.at[0] | 0, HUNT.at[1] | 0]; }catch(_e){}
+  var p = partyById(PARTY_CHASE); return p ? [p.at.x | 0, p.at.y | 0] : null;
+}
+function chaseWalk(to){ var a = chaseAt(); return !!(a && to && Math.max(Math.abs(to[0] - a[0]), Math.abs(to[1] - a[1])) <= 2); }
+function chaseLetGo(){ if(PARTY_SEL === PARTY_CHASE) PARTY_SEL = null; PARTY_CHASE = null; try{ CHASE_AT = { id: null, t0: 0 }; }catch(_e){} }
 var HUNT = null, HUNT_T0 = 0, HUNT_N = 0, HUNT_FLEE = null;
 var CHASE_AT = { id: null, t0: 0 };   /* __A_CHASE_ENDS_AND_SAYS_SO__ */
 var HUNT_SIGHT = 5, HUNT_GIVE_UP = 9, HUNT_MAX_STEPS = 40;   /* blocks; Battle Brothers' numbers when Grok ask 20 lands in TUNING's table */
@@ -45248,7 +45270,7 @@ function huntHoldTick(){
   return true;
 }
 /* one of his steps: they close in (a road is his), the chase re-aims, and contact is the fight */
-function mapStepWorld(){
+function mapStepWorld(walked){   /* walked: called on his own step (travelStepped), not the camp's hour */
   if(LOOP.fighting || (LOOP.frame && LOOP.frame.style.display === 'block' && !(CAMP && CAMP.on))) return;   /* __THE_CAMP__: a camp is the world moving while he rests */
   try{ if(CITY_CONTACT_POSTED) return; }catch(_e){}
   try{ if(window.BohemiaJobKinds && BohemiaJobKinds.step()) return; }catch(_e){}   /* __EVERY_JOB_KIND__: the cargo follows, the packs and the raiders move */
@@ -45292,8 +45314,14 @@ function mapStepWorld(){
   }
   if(PARTY_CHASE && !(HUNT && PARTY_CHASE === HUNT.id)){
     var p = partyById(PARTY_CHASE);
+    var chaseFar = function(a){ return Math.max(Math.abs(a[0] - (p.at.x | 0)), Math.abs(a[1] - (p.at.y | 0))) > 1; };
     if(!p){ PARTY_CHASE = null; }
-    else if(TRAVEL && TRAVEL.to && Math.max(Math.abs(TRAVEL.to[0] - (p.at.x | 0)), Math.abs(TRAVEL.to[1] - (p.at.y | 0))) > 1){
+    /* the walk after them is aimed again when they step off its end; AND WALKED ON WHEN IT ENDS SHORT OF THEM (FIXES SEVEN 12/2, MEET
+       BEFORE YOU FIGHT M6 on main: after FALL BACK he chased the Church patrol 3 blocks off; they stepped a block away with each of his,
+       his walk ended where they had stood, two blocks short, and this re-aim only ran while a walk was still going, so he stood there
+       with the chase on, no card, no word, and no clock to end it; the chase still on then met him on his next walk to a town, as their
+       card instead of the pack's). The step that ends his walk is the one that walks on: walked (his own step, never the camp's hour) */
+    else if((TRAVEL && TRAVEL.to && chaseFar(TRAVEL.to)) || (!TRAVEL && walked && !MEET.up && chaseFar([city.x, city.y]))){
       var c = cityWalkable(p.at.x | 0, p.at.y | 0) ? [p.at.x | 0, p.at.y | 0] : townDoor(p.at.x | 0, p.at.y | 0);
       if(c){ var keep = TRAVEL_SPEED; travelTo(0, 0, c); if(keep > 0) travelSpeedSet(keep); }
     }
@@ -69453,14 +69481,19 @@ function meetFallBack(msg, how){
   } catch (_e) {} }
   if (!from && msg.at && msg.at.gx != null) from = [msg.at.gx | 0, msg.at.gy | 0];
   if (!from) from = [city.x, city.y];
-  /* two blocks, each to the walkable neighbour farthest from them (a tie keeps the road) */
+  /* two blocks, each to the walkable neighbour farthest from them (a tie keeps the road). THEM is the crew he fought and, on a get-away,
+     everyone else in or near the fight (retreatEveryone, the list the hold reads): the nearest of them first, then all of them, then the
+     crew he fought. With nobody else near it is the old step exactly (one of them: blocks x 10 + the walk) */
+  var them = [from]; if (away) { try { retreatEveryone(from).forEach(function (e) { them.push(e.at); }); } catch (_e) {} }
   for (var s = 0; s < 2; s++) {
-    var best = null, bd = -1;
+    var best = null, bd = null;
     for (var d = 0; d < DIRS.length; d++) {
       var nx = city.x + DIRS[d][0], ny = city.y + DIRS[d][1];
       if (!cityWalkable(nx, ny)) continue;
-      var dd = Math.max(Math.abs(nx - from[0]), Math.abs(ny - from[1])) * 10 + Math.abs(nx - from[0]) + Math.abs(ny - from[1]);
-      if (dd > bd) { bd = dd; best = [nx, ny]; }
+      var nearest = 1e9, all = 0;
+      for (var t = 0; t < them.length; t++) { var bl = Math.max(Math.abs(nx - them[t][0]), Math.abs(ny - them[t][1])); nearest = Math.min(nearest, bl); all += bl; }
+      var dd = [nearest, all, Math.abs(nx - from[0]) + Math.abs(ny - from[1])];
+      if (!bd || dd[0] > bd[0] || (dd[0] === bd[0] && (dd[1] > bd[1] || (dd[1] === bd[1] && dd[2] > bd[2])))) { bd = dd; best = [nx, ny]; }
     }
     if (!best) break;
     city.x = best[0]; city.y = best[1];
@@ -69518,19 +69551,32 @@ function retreatHoldKey(key, at){
   MEET_BACK.list.push({ key: key, from: [at[0] | 0, at[1] | 0], d0: Math.max(Math.abs(city.x - at[0]), Math.abs(city.y - at[1])), left: 1e9, away: true, pack: null });
 }
 function retreatForget(key){ MEET_BACK.list = MEET_BACK.list.filter(function (b) { return b.key !== key; }); }   /* that crew is gone; a new one on the same job is a new crew */
+/* WHO IS IN OR NEAR THE FIGHT, where each stands: every band a held job has on the map (a band that came at him is in the fight,
+   wherever it stands now), the ones holding a job's thing, every pack within RETREAT_NEAR blocks of the fight or of him, the hunters
+   wherever they stand. ONE LIST, two readers: retreatHoldAll holds them, and meetFallBack's two-block step goes away from all of them
+   (FIXES SEVEN 12/2: the step read only the crew he fought, so a retreat from a job's crew stepped him two blocks TOWARD the hunters
+   standing four blocks the other side, and his walk away passed beside their count, his 11/6 'on my ass' picture) */
+function retreatEveryone(from){
+  from = from || [city.x, city.y];
+  var out = [];
+  var near = function (x, y) { return Math.max(Math.abs(x - from[0]), Math.abs(y - from[1])) <= RETREAT_NEAR || Math.max(Math.abs(x - city.x), Math.abs(y - city.y)) <= RETREAT_NEAR; };
+  try { LOOP.held.forEach(function (j) {
+    ['raid', 'thief', 'band'].forEach(function (w) { var r = j[w]; if (r) out.push({ w: w, j: j, o: r, at: [r.x | 0, r.y | 0] }); });
+    if (j.holders) out.push({ w: 'holders', j: j, o: j.holders, at: [j.holders.x | 0, j.holders.y | 0] });   /* they never move; their card waits on his own walk */
+    (j.packs || []).forEach(function (p) { if (near(p.x | 0, p.y | 0)) out.push({ w: 'pack', j: j, o: p, at: [p.x | 0, p.y | 0] }); });
+  }); } catch (_e) {}
+  try { if (HUNT && HUNT.at) out.push({ w: 'hunt', o: HUNT, at: [HUNT.at[0] | 0, HUNT.at[1] | 0] }); } catch (_e) {}
+  return out;
+}
 function retreatHoldAll(from, key){
   if (window.__RETREAT_ALL_OFF) return null;
   from = from || [city.x, city.y];
   var till = retreatNow() + RETREAT_HOLD_MIN, out = { bands: [], packs: [], hunt: null, till: till, at: from.slice(), you: [city.x, city.y] };
   RETREAT_QUIET.till = Math.max(RETREAT_QUIET.till | 0, till); RETREAT_QUIET.at = from.slice(); RETREAT_QUIET.n++;
-  var near = function (x, y) { return Math.max(Math.abs(x - from[0]), Math.abs(y - from[1])) <= RETREAT_NEAR || Math.max(Math.abs(x - city.x), Math.abs(y - city.y)) <= RETREAT_NEAR; };
-  try { LOOP.held.forEach(function (j) {
-    ['raid', 'thief', 'band'].forEach(function (w) { var r = j[w]; if (!r) return;   /* a band that came at him is in the fight, wherever it stands now */
-      r.held = { till: till, at: [r.x | 0, r.y | 0] }; retreatHoldKey('contract:' + j.id + ':' + w, [r.x, r.y]); out.bands.push(w + '@' + r.x + ',' + r.y); });
-    if (j.holders) { retreatHoldKey('contract:' + j.id + ':' + j.holders.what, [j.holders.x, j.holders.y]); out.bands.push('holders@' + j.holders.x + ',' + j.holders.y); }   /* they never move; their card waits on his own walk */
-    (j.packs || []).forEach(function (p) { if (!near(p.x | 0, p.y | 0)) return;
-      p.shy = 1e9; p.smelt = false; p.held = { till: till, at: [p.x | 0, p.y | 0] }; retreatHoldKey('contract:' + j.id + ':pack:pack' + p.id, [p.x, p.y]); out.packs.push(p.id + '@' + p.x + ',' + p.y); });
-  }); } catch (_e) {}
+  retreatEveryone(from).forEach(function (e) { var o = e.o, j = e.j;
+    if (e.w === 'holders') { retreatHoldKey('contract:' + j.id + ':' + o.what, [o.x, o.y]); out.bands.push('holders@' + o.x + ',' + o.y); }
+    else if (e.w === 'pack') { o.shy = 1e9; o.smelt = false; o.held = { till: till, at: e.at.slice() }; retreatHoldKey('contract:' + j.id + ':pack:pack' + o.id, [o.x, o.y]); out.packs.push(o.id + '@' + o.x + ',' + o.y); }
+    else if (e.w !== 'hunt') { o.held = { till: till, at: e.at.slice() }; retreatHoldKey('contract:' + j.id + ':' + e.w, [o.x, o.y]); out.bands.push(e.w + '@' + o.x + ',' + o.y); } });
   try { if (HUNT && !HUNT.hold) { HUNT.hold = { till: till, at: HUNT.at.slice() }; HUNT_FLEE = null; retreatHoldKey('hunt:' + HUNT.id, HUNT.at); window.__HUNT_HELD = { id: HUNT.id, till: till, at: HUNT.hold.at }; }   /* the hunters, wherever they were */
     if (HUNT) out.hunt = HUNT.id; } catch (_e) {}
   try { if (PARTY_CHASE && !(HUNT && PARTY_CHASE === HUNT.id)) { PARTY_CHASE = null; PARTY_SEL = null; } } catch (_e) {}   /* his own chase ends with the retreat */

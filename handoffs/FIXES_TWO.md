@@ -4,7 +4,32 @@
 # FIXES FOUR (the chat answers to 'fixes 4', 11/27; FIXES 3 wrote HANDOFF READY at 02:13 11/27) carries this file on: same job, blocks named FIXES FOUR.
 # FIXES FIVE (the chat answers to 'fixes 5', 11/27; FIXES 4 wrote HANDOFF READY 11/27) carries this file on: same job, blocks named FIXES FIVE.
 # FIXES SIX (the chat answers to 'fixes 6', 11/28; FIXES 5 wrote HANDOFF READY 11/28) carries this file on: same job, blocks named FIXES SIX.
-FIXES SIX (session_01GKDyusWv8GAMztcUjyBUzh): 12/1 (f) LATEST -- HANDOFF READY, NOT STARTED: the coordinator's routine of 12/1 23:31 UTC
+# FIXES SEVEN (the chat answers to 'fixes 7', 12/2; FIXES 6 wrote HANDOFF READY 12/1) carries this file on: same job, blocks named FIXES SEVEN.
+FIXES SEVEN (session_01GKDyutnRK2T4aUciziMMCV): 12/2 (a) LATEST -- BUILD 12/2n - THE CHASE WALKS ON, BUILT, NOT YET SEEN. The routine of
+12/1 23:31 (FIXES 6's block below), rules 495, 461(c). Record: records/BOHEMIA_FIXES_SEVEN_THE_CHASE_WALKS_ON_12_2_26.md.
+- REAL, AT THE ROOT (slices/BOHEMIA_CITY_WORLD.html, the map's travel; no patch block, no hook, census 160/1761/16 unchanged):
+  (1) A CHASE THAT ENDED SHORT STOOD FOREVER, AND STEERED HIS NEXT WALK (MEET BEFORE YOU FIGHT M6, M9, M11): a walk is now HIS CHASE (it
+  ends within two blocks of the party: chaseAt, chaseWalk) or HIS ORDER, which lets the chase go (chaseLetGo, in travelPath); a chase
+  walk ending short is no arrival (no town opens in passing) and walks on (mapStepWorld(walked), the re-aim that was there).
+  (2) A RETREAT STEPPED HIM TOWARD THE OTHER CREW (EVERYONE IN THE FIGHT HOLDS E2, job crew): retreatEveryone(from) is the one list of
+  who is in or near the fight; retreatHoldAll holds it, meetFallBack's two-block step goes away from all of them (alone: the old step).
+- STALE, RE-AIMED (never loosened): EVERYONE Q and F camp with a man still mending (rule 472(a): a whole camp stops its clock); MEET M6
+  leaves its own fight the player's way; M11's 'before' is both halves of the get-away (MEET_BACK.steps 0 and __RETREAT_ALL_OFF), its
+  walk goes past the pack (planted: red without the switches); M13 follows a moved thing ('they moved it', JOBS 11/21).
+- GATES: MEET BEFORE YOU FIGHT 9/6 -> 15/0 (70 s); EVERYONE IN THE FIGHT HOLDS every leg green in --only pieces (whole it runs past the
+  10-minute window; NOT in gates/bohemia_gates.py); TWO FIGHTS AND TEN TOWNS 6/0; DEMO BUILD 25/0 (re-cut); CONTACT STOPS HIM DEAD 18/0;
+  A RETREAT GETS HIM AWAY 14/0; NO CAP ON A ROAD FIGHT 7/0; TAP A QUEST, YOUR PEOPLE GO 10/0; A TOWN IS ALWAYS A DOOR 7/0 twice (6/1
+  once under load: K2's 10 s wait for the catch).
+- THE PATCH LAYERS, main's three reds, NOT FOLDED: R2 the fight page 455 > 422 is COMBAT SEVEN's dog/good tile/way out (+31) and COMBAT
+  8's shield/cover (+7): COMBAT 8 is in that file this hour (ONE SYSTEM, ONE SESSION), so it is theirs to fold; the census writes
+  'ARMORY 3 54b747aa8' for all of it because the clone's history starts there (git blame's floor), not the author. R5 'fill' copied
+  into bohemia_bosses.js, bohemia_camp_moments.js, bohemia_ui_materials.js (STAFF 4's per PLUMBER 9): NEXT on this lane.
+- NEXT, IN THIS ORDER: (1) R5 'fill' into one module the three load; (2) the full suite ONCE and its line (FIXES 6's section 11 way:
+  BOHEMIA_SUITE_DONE, quick first, solos last); (3) EVERYONE IN THE FIGHT HOLDS into the suite as solo pieces (it is not in it).
+  Never send_later or anything that waits on a tap.
+[bb Battle Brothers' party follows the last place you clicked: a chase is a click on them, and any other click ends it]
+[analog horror: you stop two blocks short and the patrol's radio keeps talking just past the houses]
+FIXES SIX (session_01GKDyusWv8GAMztcUjyBUzh): 12/1 (f) -- HANDOFF READY, TAKEN BY FIXES SEVEN 12/2: the coordinator's routine of 12/1 23:31 UTC
 ('Paolo said go: next round') came to a session whose context is spent, so it goes to a fresh FIXES session whole, from this line:
 THE ASK: the suite's reds on main now, at the root (rule 495), bugs he can feel first; BESTIARY 6 names some: MEET BEFORE YOU FIGHT (its
 leg 9/6), EVERYONE IN THE FIGHT HOLDS (E2), and THE PATCH LAYERS' census (the FIGHT page's hook lines, and a pasted 'fill' copy); then
