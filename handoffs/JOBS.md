@@ -1,5 +1,39 @@
 # JOBS (one file per lane, written only by JOBS; newest block on top)
 
+JOBS 3 (session_01GKDyuvYwFm1XPbmozBV8Sr, JOBS 2's successor): 12/2 -- BUILD 12/2p - THE JOBS RUN OUT, BUILT, NOT YET SEEN (VAMILY rule
+504 (d), with (a); ask rows 828, 826). VOTE jobs3-the-jobs-run-out-12-2 (STAND-IN: Church's emptied board on the phone). Record
+records/BOHEMIA_JOBS_THREE_THE_JOBS_RUN_OUT_12_1_26.md. Content 3bf99c655 (squashed).
+- ONE CLOCK: WORLD 19 shipped engine/bohemia_town_clock.js + records/target/bb/town_clock.json (the men) the same round; the jobs are a
+  MARKED SECTION of that module (jobsWin = ECONOMY SIX's shopClock at the board's days; jobsTurnsIn; took/untake/shut, one store
+  'bohemia.town.clock.v1' keyed by campaign, a town's page asks the map's copy via master(); now() = the day loop's DAY.day*1440 +
+  DAY.min held at 0 through a played night; words/say from town_clock.json jobs.words; campaign(), which the board shelf now asks).
+  Numbers: jobs.most_at_once 1/2/3 (= BOHEMIA_BOARD_SHELF.json counts, the baker tools/bohemia_run2_board_shelf.py too) and
+  jobs.days_before_a_new_one 5/4/3.
+- THE BOARD (slices/bohemia_board_shelf.js __THE_ROUND_OF_THE_TOWNS__): winOf(name, day) per town; want = size - shut; a town he
+  emptied (ranOut) posts nothing (rule 335's never-empty skips it); a read board takes a returning job into its empty place; seen()
+  appends it; news() = new since his last look; clockOf() for the lines. Kept at the small sizes: a ONE-job board asks its own people
+  every other turn (floor(win/2) rotation), the valley's pass tries every skull level and may stand in for a one-job board's glutted
+  news job (never a raid's or the own person), and posting step 2c puts a kind posted nowhere up once its read fits. rareUp in
+  slices/bohemia_job_danger.js reads the town's window.
+- SAID: the town screen's board (BOHEMIA_SETTLEMENT_SCREEN.html: the keeper's emptied line, .slots.clock line); the map's
+  townJobsLine(name) under WORLD 19's townClockLine in his map's held finger (slices/bohemia_his_map.js (8)); the take counted on his yes
+  in the town screen and again (no-op by id) in the map's loopTakeContract; refused takes given back in the map's 'contract' handler.
+- RULE 502's PART: the ambush's 'they knew' scouts (fixed 2) are now n party, share 0.34. Every other human job fight was already
+  party; beasts and lone giants stay one (rule 389).
+- GATES (all green at ship, foreground, each under ten minutes): THE JOBS RUN OUT 14/0 (new; ROUND_FILES=1 the node legs,
+  ROUND_SHOT=file the picture), THE ROUND OF THE TOWNS 8/0 (WORLD 19's), THE KINDS HE MEETS 7/0 (K3 re-aimed to 504(d)), THE ROAD AND
+  THE LINE 7/0 (R2 re-aimed to six turns; R4 was red on main: its minute math crossed the 22:00 day turn, fixed), THE BOARDS ALWAYS
+  HAVE WORK 24/0 (one run read Anarchists 0 people on a rolled valley; two runs after green: watch it), DROP A JOB IN THE TOWN 9/0 (D3/D7
+  at a fortress now), A JOB HAS ONE DOOR 4/0, THE WORK SPANS HIS STRENGTH 6/0, GET IT BACK 6/0, EVERY FOE AGREES 4/0, VOTE TAB 66/0,
+  DEMO BUILD 25/0, DEMO IS CURRENT 16/0. NOT RUN: THE NIGHT, THE TURN AND THE BID's browser half (past ten minutes on this box; files
+  7/0). RED ON MAIN, NOT THIS LANE'S: PATCH LAYERS R2 (the fight page's hooks) and R5 ('fill' in bosses/camp files).
+- NEXT, in order: (1) the map's town plate could say NEW WORK beside WORLD 19's NEW MEN (townPlateText, one line; ask WORLD 19 first,
+  it is theirs). (2) 493(c) THE COMPANY'S NEXT GOAL on the phone, a face says it (bb_all/0053 Ambitions, GROK_123). (3) the rest of
+  Battle Brothers' hunts, one per lab beast BESTIARY names. (4) the fork for the coordinator: day-one thugs carry pistols here, none in
+  Battle Brothers (rule 489 vs note 1). (5) 497(b) the line fits the lookout. (6) GAP 3 draw him out, GAP 4 the dirty work.
+[bb Battle Brothers' settlement_faction.nut: a town's size in contracts, the next days after one is handed out; ours on the same clock as its shops.]
+[analog horror: the board is bare, the pins still in the cork where the papers were.]
+
 HANDOFF READY (session_01GKDyuunbmA8XDuHfDsuDVe, JOBS 2, context near its budget, 11/30): a fresh JOBS opens on this block.
 LATEST: BUILD 11/30e - THE BEAST HUNTS, BUILT, NOT YET SEEN (rule 499 (h)(i); ask row 818). VOTE jobs2-the-beast-hunts-11-30. Record
 records/BOHEMIA_JOBS_TWO_THE_BEAST_HUNTS_11_30_26.md (content 21d6111c1). Before it: 11/30b GET IT BACK (Return Item, every plain job can turn), 11/29c WALK
