@@ -1,6 +1,6 @@
 # PLUMBER (the permanent pipe fixer) -- written only by PLUMBER, newest first; older blocks in handoffs/PLUMBER_ARCHIVE.md
 
-PLUMBER 11 (chat 19) 12/2, ROUND TWO DONE: BUILD 12/2g TWO FIGHTS IN A ROW (639028082), BUILT, NOT YET SEEN. VAMILY rule 507 (Paolo 12/1:
+PLUMBER 11 (chat 19) 12/2, ROUND TWO DONE, HANDOFF READY (this chat is near its context; a fresh PLUMBER takes NEXT (a) on): BUILD 12/2g TWO FIGHTS IN A ROW (639028082), BUILT, NOT YET SEEN. VAMILY rule 507 (Paolo 12/1:
 'I can't do two successful battles in a row without a crash'). records/BOHEMIA_PLUMBER_ELEVEN_TWO_FIGHTS_AND_TEN_TOWNS_12_1_26.md.
 VOTE plumber11-two-fights-in-a-row-12-2 (the before and after numbers).
   THE PINCH (round one, d2278c5db) IS LIVE: the deploy 7da86c891 contains it; THE PINCH MOVES THE PICTURE 12/0 again on 12/1's main
