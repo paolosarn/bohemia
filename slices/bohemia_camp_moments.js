@@ -75,5 +75,5 @@
   }
   /* every two seconds while the map is on the glass (a town's hall and a fight's end tell their own the moment they happen) */
   setInterval(function () { try { if (!document.hidden) tick(); } catch (e) {} }, 2000);
-  window.BohemiaCampMoments = { tick: tick, log: function () { return LOG.slice(); } };
+  window.BohemiaCampMoments = { tick: tick, log: function () { return LOG.slice(); }, /* STAFF 4 12/1: one voice for the camp's other moments (the cartographer's pay) */ tell: tell };
 })();

@@ -50,7 +50,7 @@
       "shakes_staff": true,
       "in_the_pit": false,
       "rehire_price": "the same",
-      "words": { "take": "Stands in your fights. One of your {cap}.", "full": "No room: your company is {n} of {cap}.", "camp": "CAMP", "cart": "Pushes {cart}. One hand only.", "hand": "In {his} hand: {weapon}.", "only": "ONE HAND ONLY", "pick": "Tap a piece in the stash to put it in {his} hand.", "given": "{name} takes the {weapon}. The {tool} goes in the cart.", "swap": "{name} takes the {weapon}. The {old} goes back in the stash.", "back": "{name} hands the {weapon} back. It is in the stash.", "none": "Nothing in the stash {he} can hold in one hand.", "stash_full": "Your stash is full.", "give_back": "HAND IT BACK", "opened": "{word}: {name} will work for you now. Find {him} in a town's hall.", "rank": "They're saying it about us now: {band}.", "slot": "We can feed one more by the fire now.", "slot_none": "Somebody in a town's hall would follow us.", "slot_who": "{names} would come. Find {them} in a town's hall." }
+      "words": { "take": "Stands in your fights. One of your {cap}.", "full": "No room: your company is {n} of {cap}.", "camp": "CAMP", "cart": "Pushes {cart}. One hand only.", "hand": "In {his} hand: {weapon}.", "only": "ONE HAND ONLY", "pick": "Tap a piece in the stash to put it in {his} hand.", "given": "{name} takes the {weapon}. The {tool} goes in the cart.", "swap": "{name} takes the {weapon}. The {old} goes back in the stash.", "back": "{name} hands the {weapon} back. It is in the stash.", "none": "Nothing in the stash {he} can hold in one hand.", "stash_full": "Your stash is full.", "give_back": "HAND IT BACK", "opened": "{word}: {name} will work for you now. Find {him} in a town's hall.", "rank": "They're saying it about us now: {band}.", "slot": "We can feed one more by the fire now.", "slot_none": "Somebody in a town's hall would follow us.", "slot_who": "{names} would come. Find {them} in a town's hall.", "place_paid": "{name} paid us {n} batteries for {place}. It's not on any of his maps." }
     },
     "draft": true,
     "source": "VAMILY rule 468 (Paolo 11/21: 'they are forced to being in combat... the game becomes more about protecting your staff... they're not gonna have the best traits... they try to run away way quicker'); records/BOHEMIA_RESEARCH_THE_STAFF_FIGHT_TOO_11_21_26.md section C3, C4, C7: Battle Brothers' Indebted row at level one (bb_all/1073 Indebted (Background): hitpoints 40-50, resolve 25-40, initiative 95-105, 'Is permanently dead if struck down', no brave traits; bb_all/0368 the Daytaler's base for the rest)",
@@ -94,7 +94,7 @@
         "ask": "I watched forty screens a shift. I will see them coming before you hear them.",
         "joins": "Earl takes the high spot. Nothing gets close without him saying so.",
         "reads": "the map's sight and the camp's warning (BohemiaCamp.plus('street'), mult('open'), plus('warn'))", "shut": null, "work": "smoke",
-        "earn": {"by": [{"kind": "did", "what": "discovered", "n": 10}], "how": "Find ten places yourself, before anybody tells you where. Then I'll watch for you. ({have} of {need} found)", "bb": "Discovered 10 locations on your own", "as_bb": true, "why": "Battle Brothers' own: a town or a named place whose ground was under the fog until his own walk lifted it (the map's fogTick; never one the REVEAL THE TOWNS pick, a sign or a rumour showed first)"} },
+        "earn": {"by": [{"kind": "did", "what": "discovered", "n": 10}], "how": "Find ten places yourself, before anybody tells you where. Then I'll watch for you. ({have} of {need} found)", "bb": "Discovered 10 locations on your own", "as_bb": true, "why": "Battle Brothers' own: a location found on his own: a boss's place by reading its sign on his walk (Battle Brothers' locations are its camps, ruins and lairs), or a town or a named place whose ground was under the fog until his walk lifted it (the map's fogTick; never one the REVEAL THE TOWNS pick or a rumour on the road showed first)"} },
       { "id": "paymaster", "bb": "The Paymaster", "name": "Hector Salas", "look": "person_town_36", "sex": "m", "price": 350,
         "was": "Counted the cage at a downtown casino. He can weigh a brick of bills in his hand and tell you if it is short.",
         "does": "The hired men take 15% less pay a night, and every other follower costs 15% less.",
@@ -149,15 +149,15 @@
         "nums": { "caravans": 1 },
         "ask": "I hear where the trucks go. I will tell you before anybody else does.",
         "joins": "Rusty is with you. His scanner hisses all night.",
-        "reads": null, "shut": "RUN: the map draws has('brigand') caravans out of sight", "work": "drink",
+        "reads": "the map: every caravan on the road drawn past his sight (slices/BOHEMIA_CITY_WORLD.html mapSeesParty, BohemiaCamp.has('brigand'))", "shut": null, "work": "drink",
         "earn": {"by": [{"kind": "did", "what": "raid", "n": 4}], "how": "Hit four caravans on the road. Then I'll tell you where the trucks go. ({have} of {need} caravans)", "bb": "Raid 4 caravans", "as_bb": true, "why": "Battle Brothers' own: a caravan party he chased down on the map and beat (the map's party chase, agenda 'caravan')"} },
       { "id": "cartographer", "bb": "The Cartographer", "name": "Ken Takeda", "look": "person_town_28", "sex": "m", "price": 250,
         "was": "A transit planner. He carries the dead city's bus maps in a tube and marks what is still there.",
         "does": "He pays you 10 to 40 batteries for every place you find on your own.",
-        "nums": { "placePayLo": 10, "placePayHi": 40 },
+        "nums": { "placePayLo": 10, "placePayHi": 40, "placeFar": 24 },
         "ask": "Every place you find that is not on my maps, I will pay you for it.",
         "joins": "Ken is with you. He unrolls a bus map on the fire's crate.",
-        "reads": null, "shut": "RUN: the map that fills in (rule 243) pays has('cartographer')", "work": "sit",
+        "reads": "the map: a place found on his own walk (a boss's place by its sign, slices/bohemia_his_map.js; a town or named place under the fog, slices/BOHEMIA_CITY_WORLD.html cartographerPay, BohemiaCamp.placePay), a landmark seen (slices/bohemia_region.js) double", "shut": null, "work": "sit",
         "earn": {"by": [{"kind": "did", "what": "legendary", "n": 1}], "how": "Find one of the places people tell stories about. Then I'll pay you for the ones off my maps. ({have} of {need} found)", "bb": "Discover 1 of the Legendary Locations", "as_bb": true, "why": "Battle Brothers' own: a landmark of the region seen for the first time (landmarks.json, Seven Magic Mountains)"} },
       { "id": "drill_sergeant", "bb": "The Drill Sergeant", "name": "Darnell Price", "look": "person_town_14", "sex": "m", "price": 350,
         "was": "A high-school football coach. He never stopped blowing the whistle.",
@@ -213,7 +213,7 @@
         "nums": { "tradeGoods": 1 },
         "ask": "I know every stall in the valley. I will find you goods worth carrying.",
         "joins": "Memo is with you. He already has a buyer in mind.",
-        "reads": null, "shut": "ECONOMY: the trade goods read plus('tradeGoods')", "work": "stall",
+        "reads": "the stall's trade goods: one more of each good a place makes (engine/bohemia_stall_prices.js tradeStock ctx.more, BohemiaCamp.plus('tradeGoods'))", "shut": null, "work": "stall",
         "earn": {"by": [{"kind": "did", "what": "sell_trade", "n": 25}], "how": "Sell twenty-five trade goods. Then I know who'll buy what you carry. ({have} of {need} sold)", "bb": "Sell 25 Trade Goods", "as_bb": true, "why": "Battle Brothers' own: a trade good sold at a stall or a shop (a buy taken back the same visit is no sale)"} }
     ]
   }

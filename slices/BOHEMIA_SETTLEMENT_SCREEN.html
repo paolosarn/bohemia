@@ -1832,7 +1832,7 @@ function stallGearTap(i, it, now1, e){
    KNOWS for it (his map's own knowledge: the towns he stood in and what he heard), never the valley for free. ==== */
 var TRADEKEY = 'bohemia.trade.bought.v1', TRADETAP = {key:null, t:0};
 function tradeOn(){ return !!(STALLP && STALLP.trade && window.BohemiaStallPrices && BohemiaStallPrices.tradeItem && !S.camp); }
-function tradeCtx(){ var m = traitMult(), r = relPrice(); return {place:S.place.name, tier:S.place.tier, attached:attachedNow(), buyMult:m.buy, sellMult:m.sell, relBase:r.buySub, stockMult:m.stock}; }
+function tradeCtx(){ var m = traitMult(), r = relPrice(); return {place:S.place.name, tier:S.place.tier, attached:attachedNow(), buyMult:m.buy, sellMult:m.sell, relBase:r.buySub, stockMult:m.stock, more:(window.BohemiaCamp && BohemiaCamp.plus ? BohemiaCamp.plus('tradeGoods') : 0)}; }   /* STAFF 4 12/1: the Trader's one more */
 function tradeWeek(){ var d = STALLP.trade.restock_days; return S.place.name + ':' + Math.floor(buildDay() / ((d && d.value) || 7)); }
 function tradeTakenAll(){ try{ var a = JSON.parse(localStorage.getItem(TRADEKEY) || '{}'); return a && typeof a === 'object' ? a : {}; }catch(e){ return {}; } }
 function tradeTaken(id){ var a = tradeTakenAll()[tradeWeek()]; return a ? (a[id] | 0) : 0; }

@@ -136,6 +136,19 @@ console.log('\nFOLLOWERS ARE EARNED\n');
     okM, JSON.stringify({ quiet, at250, again, at510, at760, op: op && [op.tag, op.line], rank: rank && [rank.tag, rank.line], slots: [s1 && s1.line, s2 && s2.line], feed: feed.length }));
   const cw = fs.readFileSync(path.join(ROOT, 'slices/BOHEMIA_CITY_WORLD.html'), 'utf8'), yp = fs.readFileSync(path.join(ROOT, 'slices/bohemia_your_place.js'), 'utf8');
   ok("E7 ON THE MAP: the map loads the watcher after YOUR PLACE, whose best man it speaks with", /<script src="bohemia_your_place\.js"><\/script>[^\n]*\n<script src="bohemia_camp_moments\.js"><\/script>/.test(cw) && /who: who \};/.test(yp)); }
+{ /* E8 THREE MORE DO THEIR WORK (STAFF 4 12/1, rule 499(h)): Battle Brothers' Cartographer, Trader and Brigand, their work real; four
+     stay shut and say why (no crafting, no carry caps, no remote town card, no champion pay yet) */
+  clear(); const pay0 = C.placePay(24, false); C.hire('cartographer');
+  const pays = [C.placePay(0, false), C.placePay(12, false), C.placePay(24, false), C.placePay(60, false), C.placePay(24, true)];
+  const SP = require(path.join(ROOT, 'engine/bohemia_stall_prices.js')), SPF = JSON.parse(fs.readFileSync(path.join(ROOT, 'records/target/bb/stall_prices.json'), 'utf8'));
+  const g = SPF.trade.goods.value || SPF.trade.goods, gid = (Array.isArray(g) ? g : Object.keys(g)).map(x => typeof x === 'string' ? x : x.id).find(id => SP.madeHere(SPF, id, 'Colorful'));
+  const st0 = SP.tradeStock(SPF, gid, { place: 'Colorful', tier: 'town' }); C.hire('trader'); const st1 = SP.tradeStock(SPF, gid, { place: 'Colorful', tier: 'town', more: C.plus('tradeGoods') });
+  const cw = fs.readFileSync(path.join(ROOT, 'slices/BOHEMIA_CITY_WORLD.html'), 'utf8'), hm = fs.readFileSync(path.join(ROOT, 'slices/bohemia_his_map.js'), 'utf8'), rg = fs.readFileSync(path.join(ROOT, 'slices/bohemia_region.js'), 'utf8'), ss = fs.readFileSync(path.join(ROOT, 'slices/BOHEMIA_SETTLEMENT_SCREEN.html'), 'utf8');
+  const wired = (cw.match(/!mapSeesParty\((p|__q|q)\)/g) || []).length === 3 && !/!mapSees\((p|__q|q)\.at\.x \| 0, \1\.at\.y \| 0\)\) (continue|return|\{)/.test(cw) && /if \(fogSeen\(p\.x, p\.y\) && BohemiaCamp\.did\('discovered', p\.n\)\) cartographerPay\(p, false\);/.test(cw) &&
+    /root\.BohemiaCamp\.did\('discovered', 'boss:' \+ sgn\) && root\.cartographerPay/.test(hm) && /BohemiaCamp\.did\('legendary', m\.id\) && window\.cartographerPay\) window\.cartographerPay\(\{[^}]*\}, true\)/.test(rg) && /more:\(window\.BohemiaCamp && BohemiaCamp\.plus \? BohemiaCamp\.plus\('tradeGoods'\) : 0\)/.test(ss);
+  const shut = F.filter(r => r.shut).map(r => r.id).sort();
+  ok('E8 THREE MORE DO THEIR WORK: the Cartographer pays ' + pays.slice(0, 4).join(', ') + ' batteries for a place 0, 12, 24, 60 blocks from a town, ' + pays[4] + ' for a landmark, 0 before he is with you; the Trader puts ' + st0 + ' -> ' + st1 + ' of ' + gid + ' on its maker\'s shelf; the Brigand\'s caravans, the boss place found, the landmark and the shelf wired; still shut: ' + shut.join(', '),
+    pay0 === 0 && JSON.stringify(pays) === '[10,25,40,40,80]' && st1 === st0 + 1 && wired && JSON.stringify(shut) === '["agent","alchemist","bounty_hunter","quartermaster"]', 'wired ' + wired + ' ' + JSON.stringify(pays)); }
 { const f = C.facts(); clear();
   ok("P1 PLANTED: a way of an unknown kind reads shut; 'all' with no count of all reads shut", H.wayMet({ kind: 'dance', n: 1 }, f) === false && H.wayMet({ kind: 'recruited', n: 1 }, { recruited: 1 }) === true &&
     H.wayMet({ kind: 'did', what: 'town', all: true }, { did: { town: 99 }, all: {} }) === false && H.wayMet({ kind: 'did', what: 'town', all: true }, { did: { town: 10 }, all: { town: 10 } }) === true); }

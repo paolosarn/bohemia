@@ -1,0 +1,89 @@
+{
+ "tag": "alpha",
+ "town": "Blues",
+ "trade": {
+  "place": "Blues",
+  "tier": "town",
+  "made": [
+   "salt"
+  ],
+  "without": [
+   2
+  ],
+  "withHim": [
+   3
+  ]
+ },
+ "goal": {
+  "n": "sign:THE POT",
+  "x": 62,
+  "y": 84,
+  "d": 13,
+  "kind": "boss",
+  "went": true,
+  "bats": 290,
+  "from": [
+   73,
+   71
+  ]
+ },
+ "paid": [
+  {
+   "place": "THE POT",
+   "far": 8,
+   "pay": 20,
+   "legendary": false
+  }
+ ],
+ "bats": 310,
+ "walk": {
+  "at": [
+   62,
+   84
+  ],
+  "fog": {
+   "on": true,
+   "ready": true,
+   "all": false
+  },
+  "speed": 4,
+  "found": 2,
+  "keys": [
+   "Blues",
+   "boss:THE POT"
+  ]
+ },
+ "voice": {
+  "on": true,
+  "text": "DESITHE CARTOGRAPHERKen paid us 20 batteries for The Pot. It's not on any of his maps.",
+  "face": true,
+  "done": true,
+  "log": [
+   {
+    "id": "paid:THE POT",
+    "kind": "paid",
+    "tag": "THE CARTOGRAPHER",
+    "line": "Ken paid us 20 batteries for The Pot. It's not on any of his maps.",
+    "who": "DESI",
+    "look": "person_town_0",
+    "said": true,
+    "posted": true,
+    "at": 1796169416595
+   }
+  ]
+ },
+ "png": [
+  "records/target/staff_cart/alpha_upright_camp_works_the_cartographer_pays.png"
+ ],
+ "brigand": {
+  "caravans": 10,
+  "past": 1,
+  "before": 0,
+  "after": 1
+ },
+ "C3": true,
+ "C1": true,
+ "C2": true,
+ "P": true,
+ "errs": []
+}

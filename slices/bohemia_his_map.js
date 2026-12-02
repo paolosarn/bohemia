@@ -320,7 +320,11 @@
       setTimeout(function () { PLACING = false; try { if (root.BohemiaBosses && BohemiaBosses.busy && BohemiaBosses.busy()) return; } catch (e) {} try { if (!S.boss.sign && !moving() && placeSign()) { if (root.ONE_RENDER && ONE_RENDER.soon) ONE_RENDER.soon(render); else render(); } } catch (e) {} }, 1500);   /* BOSSES 11/26, rule 480(c): the redraw on the next frame, merged with it (measured: the draw forced here was 63 to 81 ms a placing, 235 to 282 ms on the slowed phone, on top of the frame's own) */
     }
     var s = S.boss.sign;
-    if (s && cheb(h2[0], h2[1], s.x, s.y) <= 1) readSign();
+    if (s && cheb(h2[0], h2[1], s.x, s.y) <= 1) { var sgn = s.n, sgb = s.boss || {}, sgr = row(sgn) || {}; readSign();
+      /* STAFF 4 12/1 (VAMILY rule 499(h)): a boss's place is Battle Brothers' 'location' (its camps, ruins and lairs; the towns are its
+         settlements): found by reading its sign on his own walk (a sign told on the road is not his find) it counts for the Lookout
+         ('Discovered 10 locations on your own') and the Cartographer pays for it (the map's cartographerPay) */
+      try { if (root.BohemiaCamp && root.BohemiaCamp.did && root.BohemiaCamp.did('discovered', 'boss:' + sgn) && root.cartographerPay) root.cartographerPay({ n: String(sgr.n || sgn), x: sgb.x | 0, y: sgb.y | 0 }, false); } catch (e) {} }
     for (var n in S.boss.found) {
       if (S.boss.fallen[n]) continue;
       var f = S.boss.found[n];

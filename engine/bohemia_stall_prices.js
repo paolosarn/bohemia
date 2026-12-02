@@ -223,7 +223,7 @@
     ctx = ctx || {};
     if (!madeHere(file, id, ctx.place)) return 0;
     var s = file.trade.stock.value, n = s[ctx.tier] != null ? s[ctx.tier] : s.camp;
-    return Math.max(1, Math.round(n * (ctx.stockMult > 0 ? ctx.stockMult : 1)));
+    return Math.max(1, Math.round(n * (ctx.stockMult > 0 ? ctx.stockMult : 1))) + Math.max(0, ctx.more | 0);   /* STAFF 4 12/1: ctx.more, Battle Brothers' Trader: one more of each good a place makes (bb_all/1975) */
   }
 
   /* ---- THE CRAFTSMAN'S PRICE (rule 277(b)): a smith or armourer mends a piece without his tape: the tape that much damage

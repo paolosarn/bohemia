@@ -1,0 +1,88 @@
+{
+ "tag": "demo",
+ "town": "Caravans",
+ "trade": {
+  "place": "Caravans",
+  "tier": "fortress",
+  "made": [
+   "coffee"
+  ],
+  "without": [
+   2
+  ],
+  "withHim": [
+   3
+  ]
+ },
+ "goal": {
+  "n": "sign:THE POT",
+  "x": 84,
+  "y": 64,
+  "d": 2,
+  "kind": "boss",
+  "went": true,
+  "bats": 290,
+  "from": [
+   82,
+   62
+  ]
+ },
+ "paid": [
+  {
+   "place": "THE POT",
+   "far": 10,
+   "pay": 23,
+   "legendary": false
+  }
+ ],
+ "bats": 313,
+ "walk": {
+  "at": [
+   84,
+   64
+  ],
+  "fog": {
+   "on": true,
+   "ready": true,
+   "all": false
+  },
+  "speed": 4,
+  "found": 1,
+  "keys": [
+   "boss:THE POT"
+  ]
+ },
+ "voice": {
+  "on": true,
+  "text": "DESITHE CARTOGRAPHERKen paid us 23 batteries for The Pot. It's not on any of his maps.",
+  "face": true,
+  "done": true,
+  "log": [
+   {
+    "id": "paid:THE POT",
+    "kind": "paid",
+    "tag": "THE CARTOGRAPHER",
+    "line": "Ken paid us 23 batteries for The Pot. It's not on any of his maps.",
+    "who": "DESI",
+    "look": "person_town_0",
+    "said": true,
+    "posted": true,
+    "at": 1796171111193
+   }
+  ]
+ },
+ "png": [
+  "records/target/staff_cart/demo_upright_camp_works_the_cartographer_pays.png"
+ ],
+ "brigand": {
+  "caravans": 10,
+  "past": 1,
+  "before": 0,
+  "after": 1
+ },
+ "C3": true,
+ "C1": true,
+ "C2": true,
+ "P": true,
+ "errs": []
+}

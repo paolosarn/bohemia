@@ -45594,7 +45594,28 @@ function fogFoundNear(cx, cy, r){
   try { var R = window.BOH_REGION; if (R && R.ready && R.places) R.places.forEach(function(p){ if (!p || !p.name) return; var dx = (p.x | 0) - cx, dy = (p.y | 0) - cy; if (dx * dx + dy * dy <= rr && !fogSeen(p.x, p.y)) out.push({ n: p.name, x: p.x | 0, y: p.y | 0 }); }); } catch (_e) {}
   return out;
 }
-function fogFoundCount(list){ (list || []).forEach(function(p){ try { if (fogSeen(p.x, p.y)) BohemiaCamp.did('discovered', p.n); } catch (_e) {} }); }
+function fogFoundCount(list){ (list || []).forEach(function(p){ try { if (fogSeen(p.x, p.y) && BohemiaCamp.did('discovered', p.n)) cartographerPay(p, false); } catch (_e) {} }); }
+/* STAFF 4 12/1 (rule 499(h)): THE CARTOGRAPHER PAYS for a place found on his own walk (Battle Brothers': 100 to 400 crowns, more the
+   further from civilization, a legendary location double; ours BohemiaCamp.placePay, the batteries into his purse) and says so in the
+   map's voice (slices/bohemia_camp_moments.js tell, his best man's face, and the feed); nothing while he is not with the company */
+function cartographerPay(p, legendary){
+  try { if (!window.BohemiaCamp || !BohemiaCamp.placePay || !p) return 0;
+    var far = 99, bs = ctBases() || {}; Object.keys(bs).forEach(function(n){ var b = bs[n]; if (!b || n === 'Custom' || n === p.n) return; var d = Math.max(Math.abs((b.x | 0) - (p.x | 0)), Math.abs((b.y | 0) - (p.y | 0))); if (d < far) far = d; });
+    var pay = BohemiaCamp.placePay(far, !!legendary); if (!(pay > 0)) return 0;
+    loopSettleBats(loopBats() + pay, 'the cartographer: ' + p.n);
+    var W = (BohemiaCamp.staffRules && BohemiaCamp.staffRules().words) || {}, r = BohemiaCamp.row('cartographer') || {};
+    var line = String(W.place_paid || '{name} paid us {n} batteries for {place}.').replace('{name}', String(r.name || 'The cartographer').split(' ')[0]).replace('{n}', String(pay)).replace('{place}', String(p.n).toLowerCase().replace(/\b[a-z]/g, function(c){ return c.toUpperCase(); }));   /* 'THE POT' says 'The Pot' */
+    window.__CARTOGRAPHER_PAID = (window.__CARTOGRAPHER_PAID || []).concat([{ place: p.n, far: far, pay: pay, legendary: !!legendary }]);
+    if (window.BohemiaCampMoments && BohemiaCampMoments.tell) BohemiaCampMoments.tell('paid:' + p.n, 'THE CARTOGRAPHER', line, 'paid');
+    return pay; } catch (_e) { return 0; }
+}
+/* STAFF 4 12/1 (rule 499(h)): Battle Brothers' Brigand 'Makes you see the position of some caravans at all times and even if outside your
+   sight radius' (bb_all/1949): with him, a caravan on the road is drawn past his sight (never under the fog: nobody walks where he has
+   not been). One test for every party drawn on the map */
+function mapSeesParty(p){
+  if (!p || !p.at) return false; if (mapSees(p.at.x | 0, p.at.y | 0)) return true;
+  try { return p.agenda === 'caravan' && !!(window.BohemiaCamp && BohemiaCamp.has('brigand')); } catch (_e) { return false; }
+}
 /* each frame: where he stands clears; the region's places once the region is in (reveal-all) */
 function fogTick(){
   if (!FOG.on || !FOG.ready || FOG.all) return;
@@ -47721,7 +47742,7 @@ function streetRender(ox, oy, G, night){
         if (!p || !p.at) continue;
         if (p.from && !p.arrived && Math.max(Math.abs((p.at.x | 0) - (p.from.x | 0)), Math.abs((p.at.y | 0) - (p.from.y | 0))) < 2) continue;
         if (fogHides(p.at.x | 0, p.at.y | 0)) continue;
-        if (!(HUNT && HUNT.id === p.id) && !mapSees(p.at.x | 0, p.at.y | 0)) continue;
+        if (!(HUNT && HUNT.id === p.id) && !mapSeesParty(p)) continue;
         var pid = p.id != null ? p.id : ('i' + pi), gq = partyGlidePos(pid, p.at.x | 0, p.at.y | 0, performance.now());
         var sp = streetTo(gq.x, gq.y); if (sp.x < -60 || sp.x > CVW + 60 || sp.y < -20 || sp.y > CVH + 80) continue;
         if (liftK > 0) { MAP_DEPTH.on = depthWas; sp.y -= liftOf(gq.x, gq.y); MAP_DEPTH.on = false; }
@@ -54019,7 +54040,7 @@ function renderCity(){
       /* 10/1: within a block of home they are still IN the town: drawn as people under flags they
          piled onto the base and hid it (photographed). Two blocks out, they are on the road. */
       if (fogHides(__q.at.x | 0, __q.at.y | 0)) continue;   /* __A_FRESH_START_AND_A_FOG_OF_WAR__: nobody walks where he has not been */
-      if (!(HUNT && HUNT.id === __q.id) && !mapSees(__q.at.x | 0, __q.at.y | 0)) { try { MAP_DREW.unseen = (MAP_DREW.unseen | 0) + 1; } catch (_e) {} continue; }   /* __SIGHT_DOWN_THE_STREET__ */
+      if (!(HUNT && HUNT.id === __q.id) && !mapSeesParty(__q)) { try { MAP_DREW.unseen = (MAP_DREW.unseen | 0) + 1; } catch (_e) {} continue; }   /* __SIGHT_DOWN_THE_STREET__ */
       var __gq = partyGlidePos(__q.id != null ? __q.id : ('i' + __pi2), __q.at.x | 0, __q.at.y | 0, performance.now());   /* __THE_PARTIES_WALK__ */
       if (__gq.u < 1) __partyMoving = true;
       try { (MAP_DREW.partyAt = MAP_DREW.partyAt || {})[__q.id != null ? __q.id : ('i' + __pi2)] = [__gq.x, __gq.y]; } catch (_e) {}   /* where it was DRAWN, for the gate */
@@ -93142,7 +93163,7 @@ window.BOHEMIA_FEED = (function(){
         if (!q || !q.at || !q.from) return;
         if (!q.arrived && Math.max(Math.abs((q.at.x | 0) - (q.from.x | 0)), Math.abs((q.at.y | 0) - (q.from.y | 0))) < 2) return;
         try { if (fogHides(q.at.x | 0, q.at.y | 0)) return; } catch(_e){}
-        if (!mapSees(q.at.x | 0, q.at.y | 0)) return;
+        if (!mapSeesParty(q)) return;
         nowIn[q.id] = 1;
         if (S.sighted[q.id]) return;
         var qd = districtAt(q.at.x, q.at.y);
