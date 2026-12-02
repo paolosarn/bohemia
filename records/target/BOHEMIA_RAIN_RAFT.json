@@ -31,12 +31,25 @@
     "event_chance": 0.2
   },
   "price": {
-    "how": "THE BILL THE WALK WOULD HAVE COST: men x a man's night (records/target/bb/nightly_bill.json per_man_per_night) x the days the walk takes in a straight line on open ground (the map's own MIN_PER_CELL x FN = 10.752 minutes a block) x k, rounded up, never under the price table's floor (records/target/bb/price_table.json conversion.floorBatteries). Battle Brothers' shape (a base by distance, times the men) with no new number typed.",
-    "k": 1,
+    "how": "BATTLE BROTHERS' HARBOR, distance times men (ECONOMY SIX 12/1, rule 501(e)): a man's fare is `batteries` for every `blocks` straight blocks between the two stops (the boat one for 40, the raft one for 25), never under min_per_man; times the men; rounded to a whole battery (Battle Brothers truncates to ten crowns, one battery at the 10:1 ruling, records/target/bb/price_table.json), never under the price table's floor. slices/bohemia_rain_raft.js fare() reads only this block; gate THE WATER FARE.",
+    "lake": {
+      "batteries": 1,
+      "blocks": 40,
+      "why": "BATTLE BROTHERS SELLS THE DAYS, NOT THE MONEY: its fare is about the company's upkeep for the days the walk would take (a few hundred crowns for a company of about twelve that skips two or three days of wages and food). Ours the same: a plain man's day is 3 (a night of food 2, records/target/bb/nightly_bill.json, and the plainest wage 1: records/target/bb/backgrounds.json's least daily wage, 3 crowns, at ten to one and never under one, engine/bohemia_roster.js), and he walks 134 blocks a day on open ground (the map's 10.752 minutes a block), so the days a block cost 0.022 a man; one battery for 40 blocks is 0.025, the walk's own upkeep and an eighth more for the boatman. Across the whole lake (BOULDER BEACH to ECHO BAY, 117 straight blocks, 0.88 of a day on foot): 3 a man, 9 for three, 35 for twelve: 350 crowns, Battle Brothers' 'few hundred'."
+    },
+    "raft": {
+      "batteries": 1,
+      "blocks": 25,
+      "why": "DEARER BY THE DANGER AND THE RAIN: a ride on a flood meets the water's events 35 in 100 against the boat's 20 (this file's event_chance, x1.75: real flash floods kill, 31 in the valley's channels since 1960), and it runs only while the washes run, when nobody else will take you (the tunnel people hold the rafts); the boat's fare a block x1.6, written as a count a person can say: one battery for every 25 blocks. On the demo valley's first rain (gate THE RAIN RAFT L4, a real tap): from ANARCHISTS, HOMELESS 3 for three (a battery a head), CHURCH 5, the north towns (MOB, NETWORK, REDS, VOLUNTEERS) 6, 2 a man, 24 for twelve."
+    },
+    "min_per_man": {
+      "value": 1,
+      "why": "nobody rides for nothing: a short hop (BOULDER BEACH to CALLVILLE BAY, 31 blocks) is still a battery a head, the way a ferry has a least fare; one man alone never pays less than the walk's own night of food would cost him for the same blocks (gate THE WATER FARE W4)"
+    },
     "owner": "ECONOMY",
-    "stand_in": true,
-    "ask": "ECONOMY: price the raft and the boat (Battle Brothers' harbor is 'a few hundred crowns' for a company; ours reads about 6 batteries for 3 men from Boulder Beach to Echo Bay and about 3 for a wash ride across the valley). Set k here, or replace 'how' with your own table; the module reads only this block. Asked in handoffs/WORLD_THIRTEEN.md (WORLD 18's block).",
-    "source": "bb_all/1763_Settlement buildings (the Harbor)"
+    "stand_in": false,
+    "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz bb_all/1763_Settlement buildings (the Harbor): 'There is a base price for each port (determined by distance), which is multiplied by the number of men in the party (and likely truncated to nearest 10) to give the final price. Prices of a few hundred crowns are typical.' Battle Brothers' developer blog (Oceans, Sea Travel and big Update Preview, moddb.com): 'a small fee (depending on distance and the number of men in your employ)'.",
+    "record": "records/BOHEMIA_ECONOMY_SIX_THE_WATER_FARE_AND_THE_SHOP_BY_SIZE_12_1_26.md"
   },
   "words": {
     "draft": true,

@@ -1,0 +1,29 @@
+{
+ "shots": [
+  {
+   "label": "THE RAFT, FIRST RAIN, 3 MEN",
+   "file": "raft.png"
+  },
+  {
+   "label": "THE BOAT, BOULDER BEACH, 3 MEN",
+   "file": "boat.png"
+  },
+  {
+   "label": "CAMP STALL (TRADES): x0.95 SIZE MARKET x1.25 CARD",
+   "file": "camp.png"
+  },
+  {
+   "label": "TOWN GUN SHOP (ANARCHISTS): x1.02 SIZE x1.25 SHOP x1.25 CARD",
+   "file": "town.png"
+  },
+  {
+   "label": "FORT GUN SHOP (CARTEL): x1.10 SIZE x1.25 SHOP x1.25 CARD",
+   "file": "fortress.png"
+  },
+  {
+   "label": "FORT ARMOUR SHOP: x1.10 SIZE x1.25 SHOP x1.25 CARD",
+   "file": "fortress_armour.png"
+  }
+ ],
+ "errors": []
+}

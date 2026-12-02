@@ -44,12 +44,36 @@
     var s = file && file.size_mult && file.size_mult.value;
     return (s && s[tier] != null) ? s[tier] : 1;
   }
+  /* ---- RULE 503 (ECONOMY SIX 12/1, Paolo 12/1: 'Not all of them have armory... There's a mix'; priced the Battle Brothers way) ----
+     THE TOWN'S OWN MULTIPLIER, on everything it sells and buys: Battle Brothers' Game Guide (bb_all/0827): 'The base price multiplier
+     is defined by the settlement level: small 95%, medium 102%, large 110%. To that value is added the number of attached locations x
+     3%' (the standing is added to or taken from that same base; the situations multiply the result). ctx.attached is how many attached
+     places the town keeps working (none are rolled yet: WORLD's; 0 adds nothing). Every price in this file reads it. */
+  function townMult(file, ctx) {
+    ctx = ctx || {};
+    return sizeOf(file, ctx.tier) + num(file && file.attached_add, 0) * Math.max(0, ctx.attached | 0);
+  }
+  /* THE SHOP'S OWN: Battle Brothers' Settlement buildings (bb_all/1763): the armorer, the weaponsmith and the fletcher sell 'about 25%
+     higher than a similar item in the Market'; ours stall_prices.json shop_mult (a town's gun shop and armour shop; a camp's one arms
+     stall is the market). A shop the file does not name is the market, 1. */
+  function shopMult(file, shop) {
+    var m = file && file.shop_mult && file.shop_mult.value;
+    return (m && shop && m[shop] != null) ? m[shop] : 1;
+  }
+  /* WHAT A GEAR SHOP CHARGES for a piece worth `worth` batteries (its catalog value at ten to one): the worth x (the town's multiplier
+     less the standing's cut, Battle Brothers adds them) x the shop's own x the town's card, a whole battery, never under the floor.
+     ctx: {tier, attached, shop: 'arms' | 'smith' | 'armourer', relBuySub, buyMult} */
+  function gearBuy(file, worth, ctx) {
+    ctx = ctx || {};
+    var v = (+worth || 0) * (townMult(file, ctx) - (ctx.relBuySub || 0)) * shopMult(file, ctx.shop) * (ctx.buyMult || 1);
+    return Math.max(num(file && file.buy_floor, 1), Math.round(v));
+  }
 
   function buyEach(file, good, ctx) {
     var g = goodOf(file, good); if (!g) return null;
     ctx = ctx || {};
     var need = ctx.need > 0 ? ctx.need : 1;
-    return num(g.buy, 1) * sizeOf(file, ctx.tier) * need * (1 - (ctx.relBuySub || 0)) * (ctx.buyMult || 1);
+    return num(g.buy, 1) * townMult(file, ctx) * need * (1 - (ctx.relBuySub || 0)) * (ctx.buyMult || 1);
   }
   /* what the stall shows and charges for ONE unit: the stall's own rounding today (round, floor at one) */
   function buyShown(file, good, ctx) {
@@ -65,7 +89,7 @@
     var cut = cutOf(file), model = (file && file.need_model && file.need_model.value) || 'constant_cut', share;
     if (model === 'proportional') share = need * (1 - cut) + (ctx.relSellAdd || 0);   /* Battle Brothers' own: need moves both sides alike */
     else share = need - cut + (ctx.relSellAdd || 0);                                  /* the realistic: the stall keeps the same cut, the rise is yours */
-    var v = num(g.buy, 1) * sizeOf(file, ctx.tier) * Math.max(0, share) * (ctx.sellMult || 1);
+    var v = num(g.buy, 1) * townMult(file, ctx) * Math.max(0, share) * (ctx.sellMult || 1);
     /* the stall always keeps something: never more than sell_share_max of what it charges a stranger for the same
        unit (the standing left out, so a company it likes is never paid LESS for being liked) */
     var stranger = buyEach(file, good, Object.assign({}, ctx, { need: cardNeed || need, relBuySub: 0 }));
@@ -171,14 +195,14 @@
   function tradeBuy(file, id, ctx) {
     var g = tradeGood(file, id); if (!g) return null;
     ctx = ctx || {};
-    var v = g.worth * (sizeOf(file, ctx.tier) - (ctx.relBase || 0)) * tradeSides(file, id, ctx).buy * (ctx.buyMult || 1);
+    var v = g.worth * (townMult(file, ctx) - (ctx.relBase || 0)) * tradeSides(file, id, ctx).buy * (ctx.buyMult || 1);
     return Math.max(num(file.buy_floor, 1), Math.round(v));
   }
   /* what one unit brings, whole batteries, never as much as the same stall charges for it */
   function tradeSell(file, id, ctx) {
     var g = tradeGood(file, id); if (!g) return null;
     ctx = ctx || {};
-    var v = g.worth * (sizeOf(file, ctx.tier) + (ctx.relBase || 0)) * tradeSides(file, id, ctx).sell * (ctx.sellMult || 1);
+    var v = g.worth * (townMult(file, ctx) + (ctx.relBase || 0)) * tradeSides(file, id, ctx).sell * (ctx.sellMult || 1);
     /* rule 265(b): a stall pays less, never nothing (trade.sold_floor, 1); where the stall's own price is the floor too, it pays
        back exactly what it charges, so a buy and a sell at one stall can never make a battery */
     return Math.max(num(file.trade.sold_floor, 0), Math.min(Math.floor(v + 1e-9), tradeBuy(file, id, ctx) - 1));
@@ -209,7 +233,7 @@
     var m = file && file.mend; if (!m || !(missing > 0)) return 0;
     ctx = ctx || {};
     var rolls = missing / num(m.durability_per_roll, 15);
-    var tape = rolls * num(file.goods.tape.buy, 1) * sizeOf(file, ctx.tier) * (ctx.buyMult || 1);
+    var tape = rolls * num(file.goods.tape.buy, 1) * townMult(file, ctx) * (ctx.buyMult || 1);
     var price = Math.max(num(m.min_a_piece, 1), Math.round(tape * (1 + num(m.hands, 1))));
     /* ECONOMY THREE 11/26 (rule 480(b): a player never sees a number that feels wrong): a mend never costs more than the same
        piece new at this stall (ctx.worth). Measured: 3 of 204 pieces (a cultist hood, a headscarf, a leather headband) cost 1 to 2
@@ -282,8 +306,22 @@
     return (at > hours[0] && at < hours[1] && at <= m) ? at : null;
   }
 
-  var API = { mendPrice: mendPrice, theDay: theDay, valleyCard: valleyCard, restockMin: restockMin, buyEach: buyEach, buyShown: buyShown, sellEach: sellEach, sellEachAt: sellEachAt, pays: pays,
-              handful: handful, line: line, needUnits: needUnits, needAt: needAt, warns: warns, cutOf: cutOf, sizeOf: sizeOf,
+  /* ---- RULE 504(a) (ECONOMY SIX 12/1, Paolo 12/1: 'make it clear to the player that it takes a certain amount of time for... settlements
+     to get new [stock]... you plan your route'): THE SHOPS' CLOCK, one place for it. Battle Brothers' Game Guide (bb_all/0827): 'Shops
+     resupply every 3 days'; its Settlement buildings (bb_all/1763): the market 'usually refreshes every 3 days'; and each settlement keeps
+     its own clock (scripts/entity/world/settlement.nut, the coordinator's read 12/1, rule 504(a)). Ours: file.shop_restock: every `days`,
+     each place's clock offset by its own name, so the valley's towns do not all restock the same night and a round can be planned.
+     Returns { period: the delivery number (the shelf's seed and what was bought from it), days, from: the day this delivery came,
+     next: the day the next one comes, left: days until it, today: it came today }. day is the map's whole day (0 the first). */
+  function shopClock(file, place, day) {
+    var R = file && file.shop_restock, n = Math.max(1, num(R && R.days, 3) | 0), d = Math.max(0, Math.floor(+day || 0));
+    var off = (R && R.own_clock && R.own_clock.value === false) ? 0 : Math.floor(seedOf('restock:' + String(place == null ? '' : place)) * n);
+    var period = Math.floor((d + off) / n), from = period * n - off, next = from + n;
+    return { period: period, days: n, from: Math.max(0, from), next: next, left: next - d, today: d > 0 && from === d };
+  }
+
+  var API = { shopClock: shopClock, mendPrice: mendPrice, theDay: theDay, valleyCard: valleyCard, restockMin: restockMin, buyEach: buyEach, buyShown: buyShown, sellEach: sellEach, sellEachAt: sellEachAt, pays: pays,
+              handful: handful, line: line, needUnits: needUnits, needAt: needAt, warns: warns, cutOf: cutOf, sizeOf: sizeOf, townMult: townMult, shopMult: shopMult, gearBuy: gearBuy,
               tapeShelf: tapeShelf, tapePrice: tapePrice,
               tradeGood: tradeGood, madeHere: madeHere, makes: makes, tradeBuy: tradeBuy, tradeSell: tradeSell, tradeStock: tradeStock,
               tradeItem: tradeItem };

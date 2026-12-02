@@ -21,7 +21,8 @@
    (d) THE RIDE CAN STOP: real flash floods are deadly. A ride may meet one of the file's events halfway, through the road's own
        mouth card (BohemiaRoadEvents.card / apply): the grate, the body in the rack, the woman on the ledge, the wall of water,
        and on the lake the drifting houseboat, the man on the intake tower. Some put him ashore where he is.
-   THE PRICE is ECONOMY's (rule 501(e)); until it is set, the file's 'price' block: the bill the walk would have cost.
+   THE PRICE is ECONOMY's (rule 501(e)), set 12/1 by ECONOMY SIX: the file's 'price' block, Battle Brothers' harbor (a man's fare by
+   the straight distance, the boat one battery for 40 blocks, the raft one for 25, at least one a head, times the men).
    [bb] the harbor: instant travel between ports, a base price by distance times the men; ours crosses on the glass in seconds.
    [analog horror] one bulb on a pole moving under the street in the dark, and nobody on the raft you can see.
    ==== */
@@ -148,18 +149,23 @@
   }
   RR.route = route;
 
-  /* ---------------- THE PRICE (ECONOMY's: rule 501(e); the file's block until it is set) ---------------- */
-  var NIGHT = { v: null }, FLOOR = { v: null };
-  get('../records/target/bb/nightly_bill.json', function (j) { if (j && j.per_man_per_night) NIGHT.v = +j.per_man_per_night.value; });
+  /* ---------------- THE PRICE (ECONOMY's, rule 501(e): ECONOMY SIX 12/1, Battle Brothers' harbor, distance times men) ----------------
+     The file's price block is the whole rule (records/target/BOHEMIA_RAIN_RAFT.json price: a man's fare is `batteries` for every
+     `blocks` straight blocks between the stops, the boat's and the raft's own, never under min_per_man; times the men; a whole battery,
+     Battle Brothers' ten crowns). fare() is pure and is the one place it is worked: the card, the ride and gate THE WATER FARE all call it. */
+  var FLOOR = { v: null };
   get('../records/target/bb/price_table.json', function (j) { if (j && j.conversion) FLOOR.v = +j.conversion.floorBatteries; });
   function men() { try { return Math.max(1, crewCount() | 0); } catch (e) { return 1; } }
   function purse() { try { return loopBats() | 0; } catch (e) { return 0; } }
-  function blockMins() { try { return (typeof MIN_PER_CELL === 'number' ? MIN_PER_CELL : 0.084) * (typeof FN === 'number' ? FN : 128); } catch (e) { return 10.752; } }
+  function fare(P, kind, blocks, m, floor) {
+    var R = P && P[kind === 'raft' ? 'raft' : 'lake']; if (!R || !(+R.blocks > 0)) return null;
+    var each = Math.max(+((P.min_per_man || {}).value) || 0, (+R.batteries || 0) * (+blocks || 0) / +R.blocks);
+    return Math.max(floor == null ? 1 : +floor, Math.round(Math.max(1, m | 0) * each));
+  }
+  RR.fare = fare;
   function priceOf(from, to, m) {
-    var P = RR.data && RR.data.price; if (!P || NIGHT.v == null) return null;
-    var blocks = Math.hypot(to.at[0] - from.at[0], to.at[1] - from.at[1]), days = blocks * blockMins() / 1440;
-    var p = Math.ceil((m == null ? men() : m) * NIGHT.v * days * (+P.k || 1));
-    return Math.max(FLOOR.v == null ? 1 : FLOOR.v, p);
+    var P = RR.data && RR.data.price; if (!P) return null;
+    return fare(P, from.kind === 'raft' ? 'raft' : 'lake', Math.hypot(to.at[0] - from.at[0], to.at[1] - from.at[1]), m == null ? men() : m, FLOOR.v);
   }
   RR.price = priceOf;
   function rideMins(kind, cells) { var D = RR.data && RR.data[kind === 'raft' ? 'raft' : 'lake']; return D ? cells * (+D.mins_per_block || 2) : 0; }
@@ -181,7 +187,8 @@
     if (!dests.length) return false;
     var who = s.kind === 'raft' ? RR.data.raft.who : (s.who || {}), first = dests[0];
     var says = (s.kind === 'raft' ? W.raft_says : W.boat_says) || [''];
-    var text = fill(says[(RR.rides + (s.at[0] | 0)) % says.length], { town: first.s.name, price_line: fill(W.price_line, { men: m, price: first.p }) });
+    var li = (((RR.rides + (s.at[0] | 0)) % says.length) + says.length) % says.length;   /* ECONOMY SIX 12/1: a dock west of the valley sits at a negative block (BOULDER BEACH -37), and -37 % 2 is -1 in JS: the boatman said nothing, his fare line with it */
+    var text = fill(says[li], { town: first.s.name, price_line: fill(W.price_line, { men: m, price: first.p }) });
     var opts = dests.map(function (d) {
       var short = d.p != null && have < d.p;
       return { t: fill(W.to || 'TO {to}', { to: d.s.name }), tag: (d.p != null ? d.p + ' BAT · ' : '') + hm(d.mins), off: short || d.p == null,

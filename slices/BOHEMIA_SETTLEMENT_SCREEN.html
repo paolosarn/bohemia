@@ -176,7 +176,7 @@ html body #sheet.hside.hstation .act[data-grind]>span{flex:none;text-align:cente
 html body #sheet.hside.hstation .act[data-grind][disabled]>span{font-size:13px;letter-spacing:2px;margin-right:0}
 html body #sheet.hside.hstation .act[data-grind]>em{white-space:normal;text-align:center;border-left:0!important;padding:5px 10px 0!important;border-top:1px dashed rgba(42,34,26,.4)}
 /* the shelf and the bag: square slots, Battle Brothers' stash grid */
-.gridh{margin:10px 0 4px;font-size:11px;letter-spacing:1px;color:var(--dim)}
+.gridh{margin:10px 0 4px;font-size:11px;letter-spacing:1px;color:var(--dim)}.gridh .newstock{float:right;letter-spacing:1px;color:var(--dim)}.gridh .newstock.fresh{color:var(--gold)}   /* the shops' clock (ECONOMY SIX, rule 504(a)) */
 .campf{margin:8px 0;padding:8px 8px 2px;border:1px solid var(--line);background:rgba(255,235,200,.03)}.campf b{display:block;font-size:12px;letter-spacing:1px;color:var(--gold)}.campf p{margin:4px 0 6px;font-size:11px;line-height:1.4;color:var(--ink)}.gridh.warn{color:#e2a35a}   /* __THE_CAMP__ */
 .retf{display:grid;grid-template-columns:40px minmax(0,1fr) 80px;grid-template-areas:"face nm act" "face does act" "more more more";gap:0 8px;padding:5px 6px;margin:4px 0;align-items:start}
 .retf .rface{grid-area:face;width:40px!important;height:40px!important;flex:none;cursor:pointer}.retf .rname{grid-area:nm;min-width:0;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11px;line-height:15px}.retf .rname b{display:inline!important;font-size:11px!important;letter-spacing:1px;color:var(--gold)}.retf .rname span{margin-left:6px;font-size:11px;letter-spacing:1px;opacity:.8}
@@ -599,6 +599,21 @@ var PLAIN = {pistol:'A few houses off or right beside him, spends rounds.',   /*
   cleaver:'Opens wounds.', chain:'Goes over a shield.', 'pole hook':'Reaches over your own front row.', 'compound bow':'Quiet, far, rounds-free.'};
 var SELL_CUT = 1/7;  /* TUNING 10/10 (tuning-what-a-settlement-pays-you-10-10): Battle Brothers pays back about a seventh of what you paid */
 function priceOf(v){ return Math.max(1, Math.round((v||0)/10)); }
+/* THE SHOP BY SIZE (ECONOMY SIX 12/1, VAMILY rule 503, Paolo 12/1: 'Not all of them have armory. Not all of them have weapons.
+   There's a mix'; priced the Battle Brothers way). MEASURED: every gear shop in every place charged a piece's bare worth, a fortress's
+   gun shop and a camp's stall the same 30 for the same gun, and what a shop paid for his gear ignored the place's size (only the stall
+   took it, by its own sum). NOW every piece a shop sells is its worth x the town's own multiplier (Battle Brothers' Game Guide: small
+   95, medium 102, large 110, plus 3 for each attached place it keeps working, the standing added to it) x the shop's own (the gun shop
+   and the armour shop about 25% over the market, Battle Brothers' weaponsmith and armorer; a camp's arms stall is the market) x the
+   town's card; what any shop or stall pays for his gear is the town's multiplier too, never the shop's markup. The rule is
+   engine/bohemia_stall_prices.js (townMult, shopMult, gearBuy), the numbers records/target/bb/stall_prices.json; this page hands it the
+   town. The shelves wait for the price file, so a price never changes in front of him. */
+function attachedNow(){ var a = S.place && S.place.attached; return Array.isArray(a) ? a.filter(function(x){ return x && x.active !== false; }).length : 0; }
+function gearCtx(shop){ var rp = relPrice(), tm = traitMult(); return {tier:S.place.tier, attached:attachedNow(), shop:shop, relBuySub:rp.buySub, relSellAdd:rp.sellAdd, buyMult:tm.buy, sellMult:tm.sell}; }
+function gearPrice(shop, base){ var c = gearCtx(shop);
+  if(!window.BohemiaStallPrices) return Math.max(1, Math.round(base * (1 - c.relBuySub) * c.buyMult));
+  return BohemiaStallPrices.gearBuy(STALLP, base, c); }
+function townSellMult(){ return window.BohemiaStallPrices ? BohemiaStallPrices.townMult(STALLP, gearCtx(null)) : 1; }
 function qualityWord(rank, n){ var q = rank/(Math.max(1,n-1)); return q < .34 ? 'beat-up' : q < .67 ? 'solid' : 'good'; }
 function armourName(kind, dur){
   if(kind==='head') return dur < 40 ? 'a rag hood' : dur < 100 ? 'a hard hat' : dur < 180 ? 'a riot helmet' : 'a full riot helm';
@@ -639,7 +654,13 @@ function armourItem(kind, r){
    the game's day / 3 (the map's clock, open({day}); never the phone's, never the scavenge hours), so the same visit
    reads the same shelf, a bought piece stays gone until the next delivery, and three days on the shelf is a new roll
    at the same tier, the sold-out slot refilled. Day 0 to 2 keep the old seed, so nothing already shown moves. */
-var RESTOCK_DAYS = 3;
+/* THE SHOPS' CLOCK (ECONOMY SIX 12/1, VAMILY rule 504(a), Paolo 12/1: 'make it clear to the player that it takes a certain amount
+   of time for... settlements to get new [stock]'): the delivery is the engine's one clock (engine/bohemia_stall_prices.js shopClock,
+   records/target/bb/stall_prices.json shop_restock: every 3 days, Battle Brothers', each place on its own clock), and the shelf's head
+   says when the next one comes. The old fixed 3 (RESTOCK_DAYS) is the file's now. */
+function shopClockNow(){ var d = (typeof S.mapDay === 'number') ? S.mapDay : 0;
+  return window.BohemiaStallPrices && BohemiaStallPrices.shopClock ? BohemiaStallPrices.shopClock(STALLP, S.place.name, d) : {period:Math.floor(d / 3), left:3 - d % 3, today:false}; }
+function shopClockWords(c){ c = c || shopClockNow(); return c.today ? 'NEW STOCK TODAY' : c.left === 1 ? 'NEW STOCK TOMORROW' : 'NEW STOCK IN ' + c.left + ' DAYS'; }   /* draft:true */
 /* RUN TWO [the sell price by the bar] 10/18: a town that likes you charges less and pays more (the wiki's Market prices
    page, numbers in settlement_traits.json relation_prices): from Neutral 50 to Allied 100 the buy side drops up to 15% of
    worth and the sell side gains up to 2% of worth, both added before the situations multiply; below 50 the page is
@@ -652,11 +673,11 @@ function relPrice(){
   var L = R.below; if(L && op < L.from){ var g = Math.max(0, Math.min(1, (L.from - op) / (L.from - L.to))); out.buySub = -L.buy_add_at_0 * g; out.sellAdd = -L.sell_sub_at_0 * g; }   /* JOBS 11/17 (rule 453 (1)): below Neutral a town charges more and pays less (the wiki's Game Guide, settlement_traits.json relation_prices.below) */
   return out;
 }
-function restockPeriod(){ return Math.floor(((typeof S.mapDay === 'number') ? S.mapDay : 0) / RESTOCK_DAYS); }
+function restockPeriod(){ return shopClockNow().period; }   /* the shops' clock (ECONOMY SIX, rule 504(a)) */
 function soldKey(){ return S.place.name + ':' + restockPeriod(); }
 /* the shelf: what a place this size carries, rolled from its name so it is the same every visit */
 function restock(){
-  if(!BB.weapons || !BB.armor || BB.names === undefined || !VAR) return;
+  if(!BB.weapons || !BB.armor || BB.names === undefined || !VAR || !STALLP_READY) return;   /* the prices' own file first (ECONOMY SIX, rule 503) */
   var tier = S.place.tier, band = tier==='camp' ? [0,.4] : tier==='town' ? [.15,.75] : [.3,1];
   /* ARMORY 4 (VAMILY rule 503, Paolo 12/1: 'Not all of them have armory. Not all of them have weapons. There's a mix.'): the shelf
      reads what the map rolled for this town (engine/bohemia_shelf_odds.js trades: WORLD 19's place.shops for place.mixFor). No gun shop,
@@ -706,7 +727,7 @@ function restock(){
       if(r && !S.stock.armourer.some(function(it){ return it.id === id; })){ var it = armourItem(k, r); it.own = true; S.stock.armourer.unshift(it); } }); } }catch(e){}
   /* a trait moves every price on the shelves, never below one battery */
   var rp = relPrice();
-  for(var sk in S.stock) S.stock[sk].forEach(function(it){ it.base = it.price; it.price = Math.max(1, Math.round(it.price * (1 - rp.buySub) * tm.buy)); });
+  for(var sk in S.stock) S.stock[sk].forEach(function(it){ it.base = it.price; it.price = gearPrice(sk, it.base); });   /* the town's size and the shop's own (ECONOMY SIX, rule 503) */
   /* what you bought here this delivery stays bought */
   var gone = ((S.sold||{})[soldKey()] || []).slice();
   for(var sk2 in S.stock) S.stock[sk2] = S.stock[sk2].filter(function(it){ var j = gone.indexOf(sk2 + ':' + it.id); if(j >= 0){ gone.splice(j, 1); return false; } return true; });
@@ -727,7 +748,7 @@ function soldToSave(a){ try{ localStorage.setItem(SOLDTO, JSON.stringify(a)); }c
 function soldToHere(){ return soldToAll()[soldKey()] || []; }
 function soldToItem(r){ var it = JSON.parse(JSON.stringify(r.it)); it.soldRow = r.uid;
   if(r.visit === S.visit){ it.yours = true; it.price = r.paid; }   /* this visit: what they paid him */
-  else { var rp = relPrice(), tm = traitMult(); it.price = Math.max(1, Math.round((it.base || it.price) * (1 - rp.buySub) * tm.buy)); }   /* after he left: their stock, their price */
+  else it.price = gearPrice(r.k, it.base || it.price);   /* after he left: their stock, their price (rule 503) */
   return it; }
 function soldToShelf(k, it, paid, slot){
   var a = soldToAll(), key = soldKey(), r = {uid:Date.now().toString(36) + Math.random().toString(36).slice(2, 7), k:k, it:JSON.parse(JSON.stringify(it)), paid:paid, visit:S.visit, slot:slot};
@@ -972,6 +993,7 @@ function shopSheet(k, body, acts, line){
   if(S.shopSel && (S.shopSel.k !== k || (S.shopSel.from === 'shelf' ? items.indexOf(S.shopSel.it) < 0 : S.stash.indexOf(S.shopSel.it) < 0))) S.shopSel = null;
   var strip = document.createElement('div'); strip.className = 'shopstrip'; strip.id = 'shopstrip';   /* laid last: it stands at the foot of the sheet while the shelf and the bag scroll behind it */
   var h1 = document.createElement('div'); h1.className = 'gridh'; h1.textContent = 'THEIR SHELF'; acts.appendChild(h1);
+  var ck = shopClockNow(), nw = document.createElement('span'); nw.className = 'newstock' + (ck.today ? ' fresh' : ''); nw.id = 'newstock'; nw.dataset.left = ck.left; nw.textContent = shopClockWords(ck); h1.appendChild(nw);   /* the shops' clock (rule 504(a)) */
   var shelfG = document.createElement('div'); shelfG.className = 'grid'; shelfG.id = 'shelfgrid'; acts.appendChild(shelfG);
   shelfView(k).forEach(function(it){
     if(!it){ var gone = iconTile(null); gone.className += ' gone'; shelfG.appendChild(gone); return; }   /* bought this visit: its place stays */
@@ -1381,7 +1403,7 @@ function sellBack(it){
   /* __THE_SPOILS__: a piece looted worn sells for what is left of it (Battle Brothers: an item is worth its value times its
      condition; the Game Guide's repair table weighs worth against wear) */
   var worn = it && it.condMax > 0 ? Math.max(0, Math.min(1, it.cond / it.condMax)) : 1;
-  return Math.max(1, Math.floor((it.base || it.price) * worn * (SELL_CUT + relPrice().sellAdd) * traitMult().sell));
+  return Math.max(1, Math.floor((it.base || it.price) * worn * (SELL_CUT + relPrice().sellAdd) * townSellMult() * traitMult().sell));   /* the place's size, Battle Brothers' both ways (rule 503) */
 }
 /* the button is the kit's amber tin, what you press (UI's rendered piece, laid on through BohemiaMaterials.kit) */
 function dressJunk(){
@@ -1549,8 +1571,8 @@ var P = window.BohemiaPurse;
    of 20 in a camp, 40 in a town, 60 in a fortress, twice where Trades make it, a card thins or fills it but never under a stack,
    restocked by the file's restock_days (every map day since ECONOMY's Day 84); a roll is the stall's own price (1 battery here), past the shelf the back room's (twice), never sold out.
    One roll or a stack of 20 in one tap; it goes into TAPE on the bar (bohemia.supplies.v1). ==== */
-var STALLP = null, TAPEKEY = 'bohemia.tape.sold.v1', TAPE_STACK = 20;
-try{ fetch('../records/target/bb/stall_prices.json').then(function(r){ return r.json(); }).then(function(j){ STALLP = j; if(S.open === 'stall') openB('stall'); }).catch(function(){}); }catch(e){}
+var STALLP = null, STALLP_READY = false, TAPEKEY = 'bohemia.tape.sold.v1', TAPE_STACK = 20;
+try{ fetch('../records/target/bb/stall_prices.json').then(function(r){ return r.json(); }).then(function(j){ STALLP = j; STALLP_READY = true; restock(); if(S.open === 'stall') openB('stall'); }).catch(function(){ STALLP_READY = true; restock(); }); }catch(e){ STALLP_READY = true; }   /* the shelves price from it (rule 503) */
 function tapeOn(){ return !!(STALLP && window.BohemiaStallPrices && STALLP.tape_shelf && !S.camp); }
 function tapePeriod(){ var d = STALLP && STALLP.tape_shelf && STALLP.tape_shelf.restock_days; return Math.floor(buildDay() / ((d && d.value) || 3)); }
 function tapeKey(){ return S.place.name + ':' + tapePeriod(); }
@@ -1558,7 +1580,7 @@ function tapeSoldAll(){ try{ var a = JSON.parse(localStorage.getItem(TAPEKEY) ||
 function tapeSold(){ return tapeSoldAll()[tapeKey()] | 0; }
 function tapeTook(n){ var a = tapeSoldAll(), k = tapeKey(); Object.keys(a).forEach(function(x){ if(x !== k && x.slice(0, x.lastIndexOf(':')) === S.place.name) delete a[x]; });   /* a new restock forgets the old */
   a[k] = (a[k] | 0) + n; try{ localStorage.setItem(TAPEKEY, JSON.stringify(a)); }catch(e){} }
-function tapeCtx(){ var m = traitMult(), r = relPrice(); return {place:S.place.name, tier:S.place.tier, stockMult:m.stock, buyMult:m.buy, relBuySub:r.buySub, soldThisRestock:tapeSold()}; }
+function tapeCtx(){ var m = traitMult(), r = relPrice(); return {place:S.place.name, tier:S.place.tier, attached:attachedNow(), stockMult:m.stock, buyMult:m.buy, relBuySub:r.buySub, soldThisRestock:tapeSold()}; }
 function tapeShelfNow(){ return Math.max(0, BohemiaStallPrices.tapeShelf(STALLP, tapeCtx()) - tapeSold()); }
 function tapeCost(n){ var c = tapeCtx(), t = 0; for(var i = 0; i < n; i++){ t += BohemiaStallPrices.tapePrice(STALLP, c); c.soldThisRestock++; } return t; }
 function tapeIcon(){ var im = document.createElement('img'); im.className = 'pk'; im.alt = ''; im.src = 'supply_icons/tape.png'; return im; }
@@ -1586,7 +1608,7 @@ function stallNeedAdd(good, n){ var A = stallNeedAll(), k = stallWeek(); Object.
    the caravan road, handed by the map (S.valley), read by the engine (BohemiaStallPrices.valleyCard): off the roads the whole valley's
    running down, on a road a quarter of it and the convoy's card; it multiplies the town's own card. No map (the VOTE shot): calm. ==== */
 function stallValley(good){ try{ return (S.valley && STALLP && window.BohemiaStallPrices && BohemiaStallPrices.valleyCard) ? BohemiaStallPrices.valleyCard(STALLP, good, S.valley) : null; }catch(e){ return null; } }
-function stallCtx(good){ var m = traitMult(), r = relPrice(), vc = stallValley(good); return {tier:S.place.tier, need:(good === 'food' ? m.food : good === 'meds' ? m.meds : 1) * (vc ? vc.need : 1), buyMult:m.buy, sellMult:m.sell, relBuySub:r.buySub, relSellAdd:r.sellAdd, soldToNeed:stallNeedSold(good)}; }
+function stallCtx(good){ var m = traitMult(), r = relPrice(), vc = stallValley(good); return {tier:S.place.tier, attached:attachedNow(), need:(good === 'food' ? m.food : good === 'meds' ? m.meds : 1) * (vc ? vc.need : 1), buyMult:m.buy, sellMult:m.sell, relBuySub:r.buySub, relSellAdd:r.sellAdd, soldToNeed:stallNeedSold(good)}; }
 /* the stall's lines: the three goods, and tape by the roll and the stack */
 function stallRows(){ var R = STALL.map(function(g){ return {key:g.good, good:g.good, label:g.label, units:1, per:g.adds || 1, price:g.price || 1}; });
   if(tapeOn()) R.push({key:'tape1', good:'tape', label:'A roll of tape', units:1, per:1}, {key:'tape' + TAPE_STACK, good:'tape', label:'A stack of tape, ' + TAPE_STACK + ' rolls', units:TAPE_STACK, per:1});
@@ -1760,9 +1782,7 @@ function stallSheet(k, body, acts, line){
    Brothers way (ECONOMY's size_mult: a camp 95, a town 102, a fortress 110), the fortress paying the smith's price. It never
    refuses. Trade goods join this list the day they ride in the stash (rule 266(a), not in the game yet). ==== */
 var STALLGEAR = {i:-1, t:0, sel:-1};
-function stallGearPays(it){ var f = 1;
-  try{ if(STALLP && window.BohemiaStallPrices) f = BohemiaStallPrices.sizeOf(STALLP, S.place.tier) / Math.max(0.01, BohemiaStallPrices.sizeOf(STALLP, 'fortress')); }catch(e){}
-  return Math.max(1, Math.floor(sellBack(it) * Math.min(1, f))); }
+function stallGearPays(it){ return Math.max(1, sellBack(it)); }   /* sellBack carries the place's size now (rule 503) (a camp 95, a fortress 110), the town's one price for his gear at any counter */
 function stallGearList(){ return (S.stash || []).map(function(it, i){ return {it:it, i:i}; }).filter(function(x){ return x.it && x.it.id && !x.it.trade && (x.it.base || x.it.price); }); }   /* __TRADE_GOODS_CARRIED__: a good has its own line */
 function stallGearLines(){
   var w = document.createElement('div'); w.className = 'stgear'; w.id = 'stallgear';
@@ -1812,7 +1832,7 @@ function stallGearTap(i, it, now1, e){
    KNOWS for it (his map's own knowledge: the towns he stood in and what he heard), never the valley for free. ==== */
 var TRADEKEY = 'bohemia.trade.bought.v1', TRADETAP = {key:null, t:0};
 function tradeOn(){ return !!(STALLP && STALLP.trade && window.BohemiaStallPrices && BohemiaStallPrices.tradeItem && !S.camp); }
-function tradeCtx(){ var m = traitMult(), r = relPrice(); return {place:S.place.name, tier:S.place.tier, buyMult:m.buy, sellMult:m.sell, relBase:r.buySub, stockMult:m.stock}; }
+function tradeCtx(){ var m = traitMult(), r = relPrice(); return {place:S.place.name, tier:S.place.tier, attached:attachedNow(), buyMult:m.buy, sellMult:m.sell, relBase:r.buySub, stockMult:m.stock}; }
 function tradeWeek(){ var d = STALLP.trade.restock_days; return S.place.name + ':' + Math.floor(buildDay() / ((d && d.value) || 7)); }
 function tradeTakenAll(){ try{ var a = JSON.parse(localStorage.getItem(TRADEKEY) || '{}'); return a && typeof a === 'object' ? a : {}; }catch(e){ return {}; } }
 function tradeTaken(id){ var a = tradeTakenAll()[tradeWeek()]; return a ? (a[id] | 0) : 0; }
@@ -6881,7 +6901,7 @@ function arrive(){
 }
 /* __HIS_MAP__ WORLD TWO [where it sells best]: what this stall pays for one of a trade good today: ECONOMY's tradeSell with this town's tier, its cards
    and what it thinks of him (ECONOMY's NOTE: relBase is relPrice().buySub); the stall's sell button reads the same call when goods go on the shelf */
-function tradeSellHere(id){ if(!STALLP || !window.BohemiaStallPrices) return null; var m = traitMult(), r = relPrice(); return BohemiaStallPrices.tradeSell(STALLP, id, {place:S.place.name, tier:S.place.tier, sellMult:m.sell, relBase:r.buySub}); }
+function tradeSellHere(id){ if(!STALLP || !window.BohemiaStallPrices) return null; return BohemiaStallPrices.tradeSell(STALLP, id, tradeCtx()); }   /* the one town context, its attached places too (rule 503) */
 function arriveWhenReady(){ if((TRAITS && ARR && (!window.BohemiaBarNews || BohemiaBarNews.ready())) || S.arriveTries > 20){ arrive(); return; }   /* the refugees read the map's towns */ S.arriveTries = (S.arriveTries||0) + 1; setTimeout(arriveWhenReady, 50); }
 
 /* ---------- OPEN ---------- */
@@ -6945,6 +6965,7 @@ function open(o){
 document.getElementById('crew').addEventListener('click', function(){ if(!window.BohemiaCrewDoor) return;
   BohemiaCrewDoor.open({ onDone: function(m){ bagLoad(); if(S.open === 'person' && S.person) openPerson(S.person); else if(S.open) openB(S.open); post('crew', {company:m.company, formation:m.formation}); } }); });
 window.BohemiaSettlement = {restock:function(){ restock(); },
+  _price:function(it){ return {sell:it ? sellBack(it) : null, stall:it ? stallGearPays(it) : null, ctx:gearCtx(S.open), clock:shopClockNow(), words:shopClockWords(), file:STALLP}; },   /* ECONOMY SIX (rules 503, 504(a)): what the town charges and pays, and its clock, for the gate */
   _valley:function(good){ var r = stallRowOf(good), p = r ? stallPrice(r) : null; return {card:stallValley(good), word:p ? p.word : null, buy:p ? p.buy : null, day:p ? p.day : null}; },   /* ECONOMY FOUR __THE_VALLEY_AT_THE_STALL__: what the valley does to this stall's line, for the gate */
   _hall:function(){ openB('hall'); return S.open === 'hall'; },   /* __THE_STAFF_PUSH_A_CART__ (rule 480(b)): the town hall's sheet as a tap on the hall opens it, for the phone proof */
   _forge:function(){ S.home = S.home || {placeRows:{}, places:[]}; S.home.placeRows = S.home.placeRows || {}; homePlaceSheet('hforge', {id:'forge', name:'FORGE', done:true, key:'hforge'}); return true; },   /* __THE_STAFF_PUSH_A_CART__: the forge's sheet opened as his built forge opens it, for the phone proof's real tap */

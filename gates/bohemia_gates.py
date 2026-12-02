@@ -8491,6 +8491,14 @@ GATES = [
      "rafts at 4 landings for 7 towns, the rain's own layer; a real tap on a raft opens the raftman's card at the file's prices; a real "
      "tap rides it (purse, clock, under the street, landed, town open); an event and 'up the bank'; the boat Boulder Beach to Echo Bay "
      "on water with the crew on it; planted (a dry sky, a dock off the land) red; the demo upright and the alpha on its side. about 3 min", True),
+    ('THE WATER FARE', ['node', 'gates/the_water_fare_gate.js'],
+     "ECONOMY SIX gate, 12/1, rule 501(e) ('WORLD builds it, ECONOMY prices it'; 501(a) 'Battle Brothers' harbor... priced by distance "
+     "times men'): the raft file's price block set by ECONOMY (the boat one battery a man for 40 straight blocks, the raft one for 25, "
+     "at least one a head, times the men, a whole battery; bb_all/1763 quoted) and held in the one table; the real module's fare() asked "
+     "(no copy of the rule): twelve men pay twelve times one; the real docks' short hop cheapest, across the lake dearest, twelve across "
+     "Battle Brothers' few hundred crowns; never cheaper than the walk's food for 1 to 14 men and 1 to 300 blocks; the raft dearer than "
+     "the boat; the card prices by fare() only; planted (a stand-in, a cheap raft, a fare under the walk, a fare that forgets the men) "
+     "red. No browser, under a second", True),
     ('THE TOLL CREWS STAND ON THE ROAD', ['node', 'gates/the_toll_crews_stand_on_the_road_gate.js'],
      "WORLD 16 gate, 11/29, rule 494(d), the map's side of JOBS 2's road crews: the board's own road-crews offer taken, both toll legs "
      "drawn where they wait (two of the job's men facing him behind a barricade and tyres, the fight kit's own pieces), the next place "
@@ -10113,6 +10121,14 @@ GATES = [
      "greatsword rolls its own, Battle Brothers' weaponsmith R 60, 41 deliveries in 101 on the screen's own stream (PLANTED); S3 the town screen's wiring; "
      "S4 the Two-Hander (Battle Brothers' Zweihander) holds the Greatsword and drops it; S5 every pre-collapse gun has a beat-up one; on the demo (fog on) "
      "P1 thirteen towns, each shelf only what the town rolled, P2 the greatsword only on a shelf that sells weapons, P3 nothing threw. About 2 min", True),
+    ('THE SHOP BY SIZE', ['node', 'gates/the_shop_by_size_gate.js'],
+     "ECONOMY SIX gate, 12/1, rules 503(d) (each town's mix priced the Battle Brothers way) and 504(a) (the shops restock on a clock and say "
+     "it). D1 the file (size 0.95 / 1.02 / 1.10, 0.03 an attached place, the gun and armour shops 1.25 over the market, a delivery every 3 "
+     "days on each place's own clock; each quoted from the wiki); D2 the engine's one rule for every worth 1 to 600; D3 attached places add "
+     "3 each, none adds nothing; D4 the standing added to the size; D5 the clock over 14 places and 60 days; D6 one place (the town page "
+     "prices gear only through the engine); on the town's page upright P1 every shelf at worth x size x shop, P2 what he sells by the size "
+     "and never the markup, P3 the shelf's head says NEW STOCK TODAY / TOMORROW / IN N DAYS by the engine's clock, a new roll on the day; "
+     "P4 the demo's real town; PLANT (the markup out of the engine, one global clock) red. About 2 min", True),
     ('NOT EVERY TOWN HAS THE SAME STUFF', ['node', 'gates/not_every_town_has_the_same_stuff_gate.js'],
      "WORLD 19 gate, 12/1 (VAMILY rule 503, Paolo 12/1: 'Not all of them have armory. Not all of them have weapons. There's a mix. That's why you want to go "
      "explore'). Every settlement rolls its shops once a game the Battle Brothers way by its size and kind (engine/bohemia_town_mix.js, records/target/bb/"

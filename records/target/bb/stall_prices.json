@@ -94,6 +94,42 @@
   "quote": "Level 1 (small): 95%",
   "why": "rule 265(b), his: 'a small place pays less'. Battle Brothers' base multiplier by settlement level, the same page: small 95%, medium 102%, large 110%; ours camp, town, fortress (engine/bohemia_towns.js). It moves everything the stall charges and pays, so 'they pay half' is half of what THIS stall charges. Battle Brothers adds 3% an attached location on top; our places have none yet, so none"
  },
+ "attached_add": {
+  "value": 0.03,
+  "unit": "added to the town's size multiplier for each attached place it keeps working (a watchtower, a workshop, a farm outside the walls)",
+  "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz bb_all/0827_Game Guide.txt",
+  "quote": "To that value is added the number of attached locations \u00d7 3%. This number ranges from 3 to 8 (9-24%). It is therefore best to buy in small villages with few attached locations and sell in large developed cities.",
+  "why": "ECONOMY SIX 12/1, rule 503(d) (WORLD builds each town's mix with ECONOMY's prices): a town that keeps more working around it is busier and dearer, both ways, on everything it sells and buys (engine/bohemia_stall_prices.js townMult). NO TOWN OF OURS HAS AN ATTACHED PLACE YET (WORLD 19's record: 'not rolled yet'), so this adds nothing today; the town screen counts S.place.attached (each {id, active}) the day WORLD rolls them",
+  "draft": true
+ },
+ "shop_restock": {
+  "days": {
+   "value": 3,
+   "unit": "map days between two deliveries to a town's gun shop, armour shop and arms stall (a new roll of the shelf, what he bought from the last one back in stock)",
+   "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz bb_all/0827_Game Guide.txt",
+   "quote": "Shops resupply every 3 days",
+   "also": "bb_all/1763_Settlement buildings.txt (the Marketplace): 'Barring caravans and special settlement situations, the selection of market items usually refreshes every 3 days.'"
+  },
+  "own_clock": {
+   "value": true,
+   "why": "each settlement keeps its own clock in Battle Brothers (scripts/entity/world/settlement.nut, read by the coordinator 12/1, VAMILY rule 504(a): 'the shops restock every 3 days'); ours offsets each place's clock by its name (engine/bohemia_stall_prices.js shopClock), so the valley's thirteen towns do not all restock the same night and 'the big circle through the towns' (rule 504(c)) has a reason to be planned. false puts every town on one clock (day 0, 3, 6...)"
+  },
+  "why": "ECONOMY SIX 12/1, rule 504(a): the town refills on a clock and SAYS it: the shelf's head reads NEW STOCK TODAY / TOMORROW / IN N DAYS (slices/BOHEMIA_SETTLEMENT_SCREEN.html shopClockNow); the map can ask the same clock (BohemiaStallPrices.shopClock(file, place, day)). The stall's food, meds and rounds keep their own day (the_day: every morning); the tape its own (tape_shelf.restock_days)",
+  "draft": true
+ },
+ "shop_mult": {
+  "value": {
+   "smith": 1.25,
+   "armourer": 1.25,
+   "arms": 1
+  },
+  "unit": "times the town's price, on what the shop SELLS (never on what it pays him for his gear)",
+  "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz bb_all/1763_Settlement buildings.txt",
+  "quote": "Not cheap. Typical prices here are about 25% higher than a similar item in the Market.",
+  "also": "the same page, the Weaponsmith and the Fletcher: 'Price modifiers for items here are about 25% higher than the corresponding settlement Market'",
+  "why": "ECONOMY SIX 12/1, rule 503 (the coordinator's order: 'a specialist shop about 25% dearer than the market'): a town's gun shop (Battle Brothers' weaponsmith and fletcher, records/target/bb/town_mix.json translate) and its armour shop (the armorer) are the specialists; a camp's one ARMS stall for guns and armour both (town_mix.json stations camp) is the market's gear, the camp's junk off the bottom of the list (the shelf's band 0 to 40%), so it charges the market. Before this every shop in every place charged a piece's bare worth: a fortress's gun shop and a camp's stall the same 30 for the same gun",
+  "draft": true
+ },
  "sell_floor_share": {
   "value": 0.15,
   "unit": "of what the stall charges, the least it pays for anything",

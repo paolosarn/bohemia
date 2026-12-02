@@ -5,7 +5,7 @@
 
    THE DATA (no browser):
      D1 the file (records/target/BOHEMIA_RAIN_RAFT.json): three docks, the raft's reach and both speeds with their sources, the price
-        block ECONOMY's (owner, stand_in, the ask), every event with a mouth (who, look, a line, choices), every word draft; no event
+        block ECONOMY's (owner, set, the boat's and the raft's fare each with its why), every event with a mouth (who, look, a line, choices), every word draft; no event
         types a number of batteries (the battery table is ECONOMY's, rule 459)
      D2 THE LAKE A LITTLE BIGGER: on the region's land the three docks' water is ONE lake (BOULDER BEACH, CALLVILLE BAY, ECHO BAY),
         each dock within its pier's reach of it, and the lake bigger than the 7/28 file's 2,527 blocks by under a fifth
@@ -15,8 +15,8 @@
      L2 DRY: no raft, no water drawn, no rain layer; the three boats at their piers on the glass when the camera is there
      L3 THE FIRST RAIN (the weather's own clock, not a switch): the washes run, at least 4 landings serve at least 7 towns, the water
         and the rafts drawn, the rain's own layer on, the feed told
-     L4 A REAL TAP on a raft at his landing opens the raftman's card: every other landing, its price the file's formula (men x a
-        man's night x the straight walk's days, rounded up)
+     L4 A REAL TAP on a raft at his landing opens the raftman's card: every other landing, its price the file's fare (ECONOMY SIX 12/1:
+        a man one battery for every 25 straight blocks, at least one, times the men, a whole battery)
      L5 A REAL TAP on a destination: the purse down by the price, the clock up by the blocks x 1.6 minutes, the crew off the glass
         while the raft is under the street, landed on the landing he paid for, the town opened
      L6 AN EVENT (the chance forced): the ride stops on the road's own mouth card; 'get off here' puts him on a block he can stand on
@@ -42,7 +42,7 @@ const J = JSON.parse(fs.readFileSync(path.join(ROOT, 'records/target/BOHEMIA_RAI
   ok('D1 THE FILE: ' + docks.length + ' docks (' + docks.map(d => d.place).join(', ') + '), the raft reach ' + J.raft.reach_blocks + ' and both speeds sourced, the price ECONOMY\'s, ' +
      evs.length + ' events each with a mouth, every word draft, no typed batteries in an event',
      docks.length === 3 && docks.every(d => d.who && d.who.look && d.who.name) && J.raft.reach_why && J.raft.mins_why && J.lake.mins_why &&
-     J.price && J.price.owner === 'ECONOMY' && J.price.stand_in === true && /ECONOMY/.test(J.price.ask || '') &&
+     J.price && J.price.owner === 'ECONOMY' && J.price.stand_in === false && ['lake', 'raft'].every(k => J.price[k] && J.price[k].blocks > 0 && J.price[k].why) &&   /* ECONOMY SIX 12/1: set (gate THE WATER FARE) */
      evs.length >= 6 && evs.every(e => e.who && e.who.look && e.says && (e.opts || []).length && e.draft === true) && J.words.draft === true && J.draft === true && noBats);
   /* the land */
   const L = JSON.parse(fs.readFileSync(path.join(ROOT, 'engine/BOHEMIA_REGION_LAND.json'), 'utf8')), K = L.K, D = L.D;
@@ -104,7 +104,8 @@ async function live(file, profile, full) {
   const l4 = await fr.evaluate(() => { const o = BohemiaRainRaft.offered, el = document.getElementById('roadcard'); if (!o || !el) return { none: true, card: !!el };
     const bs = Array.from(el.querySelectorAll('button')).map(b => { const r = b.getBoundingClientRect(); return { t: b.textContent, x: r.left + r.width / 2, y: r.top + r.height / 2, off: b.disabled }; });
     const st = BohemiaRainRaft.stops().filter(s => s.kind === 'raft'), me = st.find(s => s.id === o.stop);
-    const want = o.dests.map(dd => { const t = st.find(s => s.name === dd.to); const days = Math.hypot(t.at[0] - me.at[0], t.at[1] - me.at[1]) * MIN_PER_CELL * FN / 1440; return Math.max(1, Math.ceil(o.men * 2 * days)); });
+    const P = BohemiaRainRaft.data.price, R = P.raft;   /* ECONOMY SIX 12/1: the file's fare, worked here from the file (a man: batteries for every `blocks` straight blocks, at least min_per_man; times the men; a whole battery) */
+    const want = o.dests.map(dd => { const t = st.find(s => s.name === dd.to); const b = Math.hypot(t.at[0] - me.at[0], t.at[1] - me.at[1]); return Math.max(1, Math.round(o.men * Math.max(P.min_per_man.value, R.batteries * b / R.blocks))); });
     return { o, bs, want, n: st.length }; });
   ok('L4 ' + tag + ': A REAL TAP on the raft opens the raftman\'s card: ' + (l4.o ? l4.o.dests.map(x => x.to + ' ' + x.price + ' BAT ' + x.mins + ' MIN').join(', ') : 'nothing') + '; the prices the file\'s formula (' + (l4.want || []).join(', ') + ')',
      !l4.none && l4.o.dests.length === l4.n - 1 && l4.o.dests.every((x, i) => x.price === l4.want[i]) && l4.bs.length === l4.o.dests.length + 1, JSON.stringify(l4).slice(0, 300));
