@@ -1,5 +1,24 @@
 # JOBS (one file per lane, written only by JOBS; newest block on top)
 
+HANDOFF READY (session_01GKDyuvYwFm1XPbmozBV8Sr, JOBS 3, context heavy after the 504 round's merges, 12/2): a fresh JOBS opens on this
+block and the JOBS 3 block under it. LIVE: BUILD 12/2p - THE JOBS RUN OUT (build 3bf99c655, card on 78f26ed20).
+- THE ROUND ADDED (the coordinator's routine, 12/1 23:36; read VAMILY rule 506 whole): 504(d) is DONE (12/2p). OPEN, in this order:
+  (1) 506(e) FIRST ('before the 506 gates: they mean nothing if he climbs too fast'): FOLLOWERS gains become Battle Brothers' table
+      exactly (bb_all/1679_Renown in reference/library/grok/wiki/PAGES_ALL.tar.gz: win a fight +5, destroy a place +10, job done +25,
+      ambition +100, done poorly -25, fail -75, cancel -100, betray -200, retreat -15, -3 a day), each wired where it happens, then
+      measured from his seat: days and jobs to each rank against Battle Brothers. WHERE: records/target/bb/renown.json gains.value
+      (now civilian_contract_done 100, _poor 50, fight_won_per_enemy 5: the 'RECALL, unverified' numbers), engine/bohemia_renown.js.
+      ALREADY BUILT, CHECK BEFORE BUILDING: the -3 a day is JOBS' 11/20 A NAME FADES (records/target/bb/job_clout.json fade 3,
+      records/BOHEMIA_JOBS_A_NAME_FADES_11_20_26.md); the audit calls it missing, so measure whether it runs on the demo.
+      MISSING: betray -200, retreat -15 (the fight's retreat end), poor -25 (a 'part' settle), a won FIGHT +5 (not per enemy).
+  (2) 506(b): the big places (our castle-cities: fortresses held by the powers that run Vegas) let him in, trade and hire, but
+      their bosses' big jobs open only at his FOLLOWERS rank, and the door says it from a face ('come back when people know your
+      name'); small towns serve anybody. WHERE: slices/bohemia_board_shelf.js __THE_BIG_WORK_WAITS_FOR_A_NAME__ already holds a
+      fortress's 2-skull work to 250 and 3-skull to 1,050 (records/target/bb/job_clout.json needs) and the town board says MORE WORK
+      HERE AT 250 FOLLOWERS; 506 wants Battle Brothers' numbers (war jobs 1,500 to 1,600, beast hunts 350 to 1,500) and the refusal
+      in a mouth. A noble house: one job at a time, the next 3 days after (fits this clock: jobsWin / shut).
+  Register a VOTE card for each; gates in the foreground with a timeout.
+
 JOBS 3 (session_01GKDyuvYwFm1XPbmozBV8Sr, JOBS 2's successor): 12/2 -- BUILD 12/2p - THE JOBS RUN OUT, BUILT, NOT YET SEEN (VAMILY rule
 504 (d), with (a); ask rows 828, 826). VOTE jobs3-the-jobs-run-out-12-2 (STAND-IN: Church's emptied board on the phone). Record
 records/BOHEMIA_JOBS_THREE_THE_JOBS_RUN_OUT_12_1_26.md. Content 3bf99c655 (squashed).
