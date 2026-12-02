@@ -24,8 +24,9 @@ GATES ON THIS TREE: THE SHIELD HOLDS 5/0; THE DOG, THE WAY OUT AND THE GOOD TILE
 THE EDGE IS THE WAY OUT 7/0 (6/1 once under four gates at once; 7/0 twice alone); VOTE TAB 66/0; DEMO BUILD green. RED THE SAME ON CLEAN MAIN: AUTO PLAYS THE
 BEST TURN B6 (won 18 vs 20, down 71 vs 65, the same numbers with and without this build); PAGES PUBLISH (902 MB over its 900 MB cap before this build).
 THE NEXT COMBAT CHAT, IN THIS ORDER: (1) the pistol at the new man, MEASURED (record 5b): 0 of 137 shots at him blocked by the strong man, every
-one from a clear angle 2.4 tiles off; not a brain fix: TUNING's pistol at two to four tiles, and the car door on the new man (Battle Brothers' answer); (2) COMBAT SEVEN's (1) and (3) below (the dog's belt and shell
-are routed; cover for a shooter's good tile); its (2), the dog's walk to its pick, BUILT, MEASURED, TAKEN BACK (record 5c: its top pick is the shooter, out of
+one from a clear angle 2.4 tiles off; not a brain fix: TUNING's pistol at two to four tiles, and the car door on the new man (Battle Brothers' answer); (2) COMBAT SEVEN's (1) below (the dog's belt and shell are
+routed); its (3), COVER for a shooter's good tile, DONE: BUILD 12/2c THE SHOOTER'S COVER (record 5d, VOTE combat8-the-shooters-cover-12-2, gate G12; probe
+tools/bohemia_combat_eight_the_shooters_cover_probe_12_2_26.js); its (2), the dog's walk to its pick, BUILT, MEASURED, TAKEN BACK (record 5c: its top pick is the shooter, out of
 reach when it is let go; 19 -> 22 of 112 bites, 1 -> 1 of 81 when let go ringed); (3) his AUTO and the same ring rule (Battle Brothers' brain is one for every
 side; AUTO's gates measure its walks, so measure first); then the older lists below.
 TOOLS: tools/bohemia_combat_eight_the_shield_holds_probe_12_1_26.js <seeds> (SHOTS=dir: the page, the edge layout, off and on, a still at their arrival).

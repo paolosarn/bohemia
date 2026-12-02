@@ -16,6 +16,7 @@
       a man of his leaving their reach during RETREAT lands that many points less often, never at theirs, never outside a retreat
    G7 THE WAY OUT WORKS: losing fights in the middle of the board (four men in their kit, nine brigands), RETREAT from round 2: with the
       guard more of his men get out, and more of the ringed ones, than without it
+   G12 THE SHOOTER'S COVER (COMBAT 8): a pistol man's COVER tiles are in reach, covered and give a shot; a club man never gets one.
    G8 THE GOOD TILE: across six kinds of board his first turn's taped tiles are all in his walk's reach, at most ours.good_tile.marks, a
       HIGH one above where he stands, a narrow one's count the open tiles round it and no more than narrow_max; both kinds are dealt
    P1 BY HIS FINGER (the upright phone): tools/bohemia_combat_seven_the_dog_probe_11_30_26.js (the LET GO square, the tiles lit, the dog out
@@ -116,6 +117,17 @@ const H = JSON.parse(fs.readFileSync(path.join(ROOT, 'records/target/bb/hounds.j
       if (t.high) { high++; if (!(F.level(t.x, t.y) > F.level(u.x, u.y))) { bad++; why.push(kind + sd + ' high not above'); } }
       else { narrow++; if (t.n !== F.comeAt(t.x, t.y, u) || t.n > G.narrow_max) { bad++; why.push(kind + sd + ' narrow ' + t.n); } } }); } });
   leg(!bad && high > 0 && narrow > 0, '*** G8 THE GOOD TILE ***: ' + turns + ' boards: every taped tile in reach, HIGH above him, ONLY n counted right; both kinds dealt', JSON.stringify({ high, narrow, bad, why: why.slice(0, 3) })); }
+/* G12 THE SHOOTER'S COVER (COMBAT 8, COMBAT SEVEN's 'LEFT: cover for a shooter'): a pistol man's first turn across the same six kinds of
+   board: every COVER tile taped is in his walk's reach, has at least that many cover pieces, and gives him a shot at a man of theirs;
+   at least one is dealt; a club man never gets COVER */
+{ const ctx = engine(), F = ctx.FIGHT; let turns = 0, bad = 0, cover = 0, clubCover = 0; const why = [];
+  ['suburb', 'strip', 'downtown', 'industrial', 'trailer', 'desert'].forEach(kind => { for (let sd = 50; sd < 54; sd++) for (const main of ['knife', 'longsword']) {
+    try { ctx.setSeed(sd); F.setup({ auto: true, formation: null, seed: sd, kind, night: false, deploy: false, company: [{ gear: { main } }], cap: 1, band: ['brigand_thug', 'brigand_thug', 'brigand_thug'] }); } catch (e) { continue; }
+    const S = F.S, u = S.units.filter(v => v.side === 'you')[0], keys = Object.keys(F._t.reach(u, null, true).best), set = new Set(keys.map(Number)), good = F.goodTiles(u, keys); turns++;
+    good.filter(t => t.cover).forEach(t => { if (main !== 'knife') { clubCover++; return; } cover++;
+      const ox = u.x, oy = u.y; u.x = t.x; u.y = t.y; const shot = S.units.some(e => e.side === 'them' && F.onField(e) && F._t.inRange(u, e)); u.x = ox; u.y = oy;
+      if (!set.has(t.y * S.w + t.x) || !(S.coverCount[t.y][t.x] >= t.cover) || !shot) { bad++; why.push(kind + sd + ' ' + t.x + ',' + t.y); } }); } });
+  leg(!bad && cover > 0 && !clubCover, "*** G12 THE SHOOTER'S COVER ***: " + turns + ' first turns: every COVER tile in reach, covered, a shot from it; a club man never', JSON.stringify({ cover, bad, clubCover, why: why.slice(0, 3) })); }
 
 /* G9 to G11: SHIELD THE NEW MAN (rule 499(j), note 11: 'I can just have him right behind my other guy. And anyone trying to attack my weak guy,
    my strong ass guy will kill'): what is already true, held so it stays true (records/... SHIELD THE NEW MAN) */

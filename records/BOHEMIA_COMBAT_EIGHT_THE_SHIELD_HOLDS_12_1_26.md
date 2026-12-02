@@ -129,11 +129,23 @@ WHY: the man it wants most is the shooter, who stands out of its reach when it i
 the thugs on its man, and it already bites among them by its wants. Nothing to gain, so nothing shipped (rule 495: no change that
 does not change what he feels). If the dog should run past the thugs for the shooter, that is a ruling, not Battle Brothers' own.
 
+## 5d. THE SHOOTER'S COVER (COMBAT SEVEN's 'LEFT: cover for a shooter'), BUILD 12/2c, VOTE combat8-the-shooters-cover-12-2
+
+Battle Brothers has no cover on the ground (its only good tile for a shooter is height, which HIGH already tapes); cover pieces are ours
+(ours.cover_defence: their shots at a man on the tile ranged_per_piece 10 worse a piece, at most 3). So this is ours on Battle Brothers'
+good-tile idea. BUILT (slices/BOHEMIA_FIGHT.html __THE_SHOOTERS_COVER__): goodTiles, for a shooter, keeps a tile with cover pieces from
+which he still has a shot at a man of theirs his side sees (coverShotFrom); ordered more cover first; taped COVER (four letters added to
+TAPE_GLYPH); a finger held on it says 'Cover here. Their shots at you are 10 points worse, and you can still shoot from it.' (draft). The
+range card's strip never lands on a taped good tile (it covered COVER on the first picture). FOUND ON THE WAY: a second function named
+shotFrom already lived in the same closure (the later one wins in JavaScript), so the first try called the wrong one; renamed.
+MEASURED: a pistol man's first turn on 36 boards (six kinds, six seeds): COVER on 41, 0 wrong (each in reach, covered, a shot from it); a
+club man never. Gate leg G12 (24 boards x two men): 28 COVER, 0 wrong, 0 on a club man. On the page: five suburb seeds, all taped.
+
 ## 6. NEXT for the combat lane
 
 - The pistol shot at the new man: MEASURED in 5b (0 of 137 blocked; they step to a clear angle). Not a brain fix: TUNING's pistol
   numbers at two to four tiles, and the new man's car door (Battle Brothers' answer).
-- COMBAT SEVEN's (1) and (3) stand: the belt and the shell for the dog (routed), cover for a shooter's good tile. Its (2), the dog's walk
+- COMBAT SEVEN's (1) stands: the belt and the shell for the dog (routed). Its (3), cover for a shooter's good tile: DONE, 5d. Its (2), the dog's walk
   to its pick, measured in 5c: nothing to gain, taken back.
 - His AUTO could take the same rule (Battle Brothers' AI is one brain for every side); not done: AUTO's gates measure its own walks.
 

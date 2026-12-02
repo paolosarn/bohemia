@@ -2527,15 +2527,25 @@ const FIGHT = (function () {
     return DIRS.filter(function (d) { const ax = x + d[0], ay = y + d[1], o = unitAt(ax, ay);
       return passable(ax, ay) && !squeezes(ax, ay, x, y, null) && !(o && o !== u && o.side === u.side); }).length;
   }
+  /* u standing on x,y has a shot at a man of the other side his side sees (everything put back) */
+  function coverShotFrom(u, x, y) {
+    const ox = u.x, oy = u.y; u.x = x; u.y = y;
+    try { return foes(u).some(function (t) { return onField(t) && sideSees(u.side, t) && inRange(u, t); }); } finally { u.x = ox; u.y = oy; }
+  }
   function goodTiles(u, keys) {
     const G = R('ours.good_tile'), L0 = R('board.height_levels')[0], ranged = isRanged(u.weapon), out = [];
     (keys || []).forEach(function (k) { k = Number(k); const x = k % S.w, y = Math.floor(k / S.w);
       if (x === u.x && y === u.y) return;
       const high = level(x, y) > L0 && level(x, y) > level(u.x, u.y), n = comeAt(x, y, u);   /* high: a step up from where he stands (on a roof, the roof is no news) */
-      if (!high && (ranged || n > G.narrow_max)) return;
-      out.push({ x: x, y: y, high: high, n: n, d: Math.max(Math.abs(x - u.x), Math.abs(y - u.y)) }); });
-    /* the best high one and the best narrow one first (a roof never crowds out the doorway), then the rest in the same order */
-    const order = function (a, b) { return (b.high - a.high) || (a.n - b.n) || (a.d - b.d); }, all = out.sort(order);
+      /* __THE_SHOOTERS_COVER__ (COMBAT 8, COMBAT SEVEN's (3) 'LEFT: cover for a shooter'; rule 499(e) note 4's good tile, for a gun): for a
+         shooter, a tile with cover pieces on it (ours.cover_defence: their shots at him ranged_per_piece worse a piece, max_pieces at most)
+         from which he still has a shot at a man of theirs he sees is a good tile too, taped COVER */
+      const cover = ranged && !high ? Math.min(R('ours.cover_defence').max_pieces, (S.coverCount[y] || [])[x] || 0) : 0, shoots = cover > 0 && coverShotFrom(u, x, y);
+      if (!high && !shoots && (ranged || n > G.narrow_max)) return;
+      out.push({ x: x, y: y, high: high, n: n, cover: shoots ? cover : 0, d: Math.max(Math.abs(x - u.x), Math.abs(y - u.y)) }); });
+    /* the best high one and the best narrow (or, for a shooter, covered) one first (a roof never crowds out the doorway), then the rest in
+       the same order: more cover first, then fewer who can come at him, then the nearer */
+    const order = function (a, b) { return (b.high - a.high) || (b.cover - a.cover) || (a.n - b.n) || (a.d - b.d); }, all = out.sort(order);
     const hi = all.filter(function (g) { return g.high; })[0], nw = all.filter(function (g) { return !g.high; })[0];
     const first = [hi, nw].filter(Boolean);
     return first.concat(all.filter(function (g) { return first.indexOf(g) < 0; })).slice(0, G.marks);
@@ -10602,12 +10612,16 @@ function mkHatchTape(x, y) {
 /* a strip of his tape with a number written on it in ink, the way a crew labels a line on the floor: three by five cells a
    figure (digits, minus, plus, per cent), sized to the tile, laid on the cell grid with its ink shadow */
 /* __THE_GOOD_TILE__'s words on the tape (draft:true) */
-const GOOD_SAYS = { high: 'HIGH', narrow: 'ONLY {n}', why: 'Only {n} of them can stand next to you here. Hold it and let them come to you.' };
+const GOOD_SAYS = { high: 'HIGH', narrow: 'ONLY {n}', why: 'Only {n} of them can stand next to you here. Hold it and let them come to you.',
+  cover: 'COVER', coverWhy: 'Cover here. Their shots at you are {d} points worse, and you can still shoot from it.' };
 /* a finger held on a taped narrow tile (a roof says its height through buildingSay already) */
-function goodSay(x, y) { const g = UI.goodLit && UI.goodLit.tiles.filter(function (t) { return t.x === x && t.y === y && !t.high; })[0]; return g ? wfill(GOOD_SAYS.why, { n: g.n }) : ''; }
+function goodSay(x, y) { const g = UI.goodLit && UI.goodLit.tiles.filter(function (t) { return t.x === x && t.y === y && !t.high; })[0];
+  if (g && g.cover) return wfill(GOOD_SAYS.coverWhy, { d: g.cover * R('ours.cover_defence').ranged_per_piece });   /* __THE_SHOOTERS_COVER__ */
+  return g ? wfill(GOOD_SAYS.why, { n: g.n }) : ''; }
 const TAPE_GLYPH = { 'H': '101101111101101', 'I': '111010010010111', 'G': '111100101101111', 'O': '111101101101111', 'N': '110101101101101', 'L': '100100100100111', 'Y': '101101010010010', '0': '111101101101111', '1': '010110010010111', '2': '111001111100111', '3': '111001111001111', '4': '101101111001001',
   '5': '111100111001111', '6': '111100111101111', '7': '111001001001001', '8': '111101111101111', '9': '111101111001111',
-  '-': '000000111000000', '+': '000010111010000', '%': '101001010100101' };
+  '-': '000000111000000', '+': '000010111010000', '%': '101001010100101',
+  'C': '111100100100111', 'V': '101101101101010', 'E': '111100111100111', 'R': '110101110101101' };   /* __THE_SHOOTERS_COVER__: COVER */
 function mkTapeLabel(x, y, text) {
   const T = mkTile(x, y), tw = T.x1 - T.x0, n = text.length;
   let k = Math.max(2, Math.min(3, Math.round(tw / 18))); while (k > 1 && n * 4 * k + 2 * k + 2 > tw - 4) k--;   /* a hand-written strip: two or three cells a stroke, never wider than the tile */
@@ -10631,7 +10645,8 @@ function bandLabels(u, card, weak) {
     if (!r.weak) return;
     const want = { x: u.x + Math.round(tx * r.d / m), y: u.y + Math.round(ty * r.d / m) };
     let at = null, bd = Infinity;
-    Object.keys(weak).forEach(function (k) { if (weak[k] !== r) return; k = Number(k); const x = k % S.w, y = Math.floor(k / S.w), e = Math.abs(x - want.x) + Math.abs(y - want.y) + (FIGHT._t.unitAt(x, y) ? 3 : 0); if (e < bd) { bd = e; at = { x: x, y: y }; } });   /* never under a man: his body would hide it */
+    Object.keys(weak).forEach(function (k) { if (weak[k] !== r) return; k = Number(k); const x = k % S.w, y = Math.floor(k / S.w), e = Math.abs(x - want.x) + Math.abs(y - want.y) + (FIGHT._t.unitAt(x, y) ? 3 : 0);
+      if (UI.goodLit && UI.goodLit.tiles.some(function (g) { return g.x === x && g.y === y; })) return;   /* __THE_SHOOTERS_COVER__: never over a good tile's tape */ if (e < bd) { bd = e; at = { x: x, y: y }; } });   /* never under a man: his body would hide it */
     if (at) out.push({ x: at.x, y: at.y, d: r.d, text: r.dmg < 1 ? Math.round(r.dmg * 100) + '%' : String(r.less < 0 ? r.less : r.close) });
   });
   return out;
@@ -10727,7 +10742,7 @@ function draw(now) {
        roof, ONLY 2 or ONLY 3 where that many of theirs can come at him (a doorway, a corner). Worked out once a spot, never a frame */
     const gk = u.id + ':' + u.x + ',' + u.y + ':' + u.ap + ':' + S.log.length;
     if (!UI.goodLit || UI.goodLit.key !== gk) UI.goodLit = { key: gk, tiles: FIGHT.goodTiles(u, Object.keys(f.best)) };
-    UI.goodLit.tiles.forEach(function (g) { mkTapeLabel(g.x, g.y, g.high ? GOOD_SAYS.high : wfill(GOOD_SAYS.narrow, { n: g.n })); });
+    UI.goodLit.tiles.forEach(function (g) { mkTapeLabel(g.x, g.y, g.high ? GOOD_SAYS.high : g.cover ? GOOD_SAYS.cover : wfill(GOOD_SAYS.narrow, { n: g.n })); });
     /* WHERE HIS GUN REACHES (rule 120(a): 'rule 83's ranges lit on the tiles'): a gunman's shooting ground from where he stands,
        two tiles out to his gun's last, every tile he can see, taped off in one unbroken line of gaffer tape (the man's own
        material: it is his) */
