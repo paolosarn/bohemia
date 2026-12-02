@@ -1,5 +1,37 @@
 # WORLD FOURTEEN (one file per lane, written only by WORLD FOURTEEN and from 11/21 by WORLD FIFTEEN, its successor, and from 11/27 by WORLD SEVENTEEN, WORLD FIFTEEN's, and from 11/30 by WORLD NINETEEN, WORLD SEVENTEEN's; newest block on top)
 
+WORLD NINETEEN, ROUND THREE (12/1 to 12/2; the coordinator's routine: VAMILY rule 504(a) THE ROUND OF THE TOWNS, Paolo 12/1: 'make it clear
+to the player that it takes a certain amount of time for quests to recharge and settlements to get new recruits... you plan your route').
+BUILD 12/2l - THE ROUND OF THE TOWNS. BUILT (612bdab43), NOT YET SEEN. VOTE world19-the-round-of-the-towns-12-1 (ui, STAND-IN).
+Record: records/BOHEMIA_WORLD_19_THE_ROUND_OF_THE_TOWNS_12_1_26.md. Gate: THE ROUND OF THE TOWNS 8/0 (gates/the_round_of_the_towns_gate.js).
+- MEASURED BEFORE: a town's men re-rolled once a WEEK (2 / 4 / 6), the shelves every 3 days, every town on the same day, nobody said when.
+- NOW, Battle Brothers' settlement.nut: men every 2 days, 3 / 5 / 7 by size, each town on its own day (a phase from its name, the world
+  seed's hash). engine/bohemia_town_clock.js + records/target/bb/town_clock.json own the MEN (and the jobs' cap and days for JOBS 3, 504(d),
+  and of(F, place, day, last, tier), UI FIVE's reading). THE STOCK is ECONOMY SIX's shopClock (engine/bohemia_stall_prices.js, shipped the
+  same round): my clock READS it (the page hands stall_prices.json in as F.stall); my own stock clock and a shop keeper's second saying of
+  it came out at the merge (rule 495(b), one clock a thing; ECONOMY's START line asked exactly this).
+- HE SEES IT: the hall's keeper says 'More come looking on day 3' / 'New faces come tomorrow, ya sabes' (after a sick town's news too); the
+  shelf's head (ECONOMY's) 'NEW STOCK TOMORROW'; on the map a town he walked into reads 'REDS · NEW MEN' (or NEW STOCK, or both) once they
+  came since his visit; a held finger: 'NEW MEN IN · NEW STOCK TOMORROW'. His map keeps the visit (visitedSeen, saved with it).
+- FOUND AND FIXED AT THE ROOT: odd counts stood a post man on the hall's tap spot; tapping him opened the hall and HE walked onto that spot,
+  so the next tap on the hall within two seconds was a tap on himself (the crew screen). The post line now stands either side of the door
+  (18 of 18 halls answer the first tap). One postWeek(day) key for the post, the recruiter, the rare man, a man's trait, the rareKey hook.
+- CHECKERS RE-AIMED to 504(a), the reason in a comment in each: SETTLEMENT SCREEN (posts 3 / 5 / 7, market 6), THE HIRE PRICE IS THE
+  FORMULA (the post changes on the town's own refill, its days from the clock), THE RARE MAN AT THE POST and THE BEST RECRUIT AT THE TOP
+  (the rare man searched on the day the hall opens; ten weeks of halls: C6 sat in one sample's luck, 600 men measure 29.7% melee, main
+  28.8%). SCROLLING IS ILLEGAL handed the town its cards as objects (the fair never came): fixed; it now finds an old red FOR UI: phone
+  sideways, the fullest hall's retinue faces (div.campf.retf) off the glass (main the same with the fair on).
+- RULE 507(d): twelve town visits, heap after a forced collection: clock off 92.3 -> 98.1 MB, on 90.8 -> 95.9 MB; adds nothing. FOR PLUMBER
+  11: about half a megabyte a town visit climbs with the clock off too (the probe is in the record s4).
+- RED, NOT MINE, each also red on main's own screen this round: SETTLEMENT SCREEN stops at the shelf's buy (#shopstrip .act disabled,
+  ECONOMY's), THE HIRE PRICE's camp staff (no follower in the hall), THE FACE IS HIS OWN FACE's board client, THE ROSTER AND POSTS LOOK's
+  three, THE BEST RECRUIT's C7, STATS ARE BARS' fight plant; PATCH LAYERS R2 (the fight page) and R5 ('fill', STAFF 4).
+- NOT TOUCHED (rule 504(b), TUNING 3's research): the map's size and the travel time. TUNING 3 measured the 2-day clock meets a loop of 5
+  towns 0.2 times on today's map: the numbers are data (town_clock.json), his letter on their card decides.
+NEXT, in order: (1) EYES 3's row 837: his map's held finger misses 1 town-point in 4 (rule 503's shops line and now this clock line ride
+it). (2) JOBS 3's board on of().jobs (theirs; mine if they ask). (3) Attached places (+1 man each, rule 503 s6) once a town has them.
+(4) The trailer parks and gated estates' walls (rule 485, WORLD 17's NEXT, reverted 11/30 because the models stood over them).
+
 WORLD NINETEEN, ROUND TWO (12/1; the coordinator's routine: VAMILY rule 503 NOT EVERY TOWN HAS THE SAME STUFF; Battle Brothers first from
 records/BOHEMIA_BATTLE_BROTHERS_THE_TOWN_MIX_12_1_26.md). BUILD 12/1e - NOT EVERY TOWN HAS THE SAME STUFF. BUILT (a5266beea), NOT YET SEEN.
 VOTE world19-the-town-mix-12-1 (ui, STAND-IN). Record: records/BOHEMIA_WORLD_19_NOT_EVERY_TOWN_HAS_THE_SAME_STUFF_12_1_26.md.

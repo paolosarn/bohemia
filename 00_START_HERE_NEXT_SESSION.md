@@ -1,3 +1,9 @@
+WORLD NINETEEN (world-nineteen): 12/2 LATEST -- block handoffs/WORLD_FOURTEEN.md. BUILD 12/2l - THE ROUND OF THE TOWNS, BUILT (612bdab43), NOT YET SEEN
+(rule 504(a)): every town's men re-roll every 2 days on its own day, 3 / 5 / 7 by size (Battle Brothers' settlement.nut; were 2 / 4 / 6 a week, all
+towns at once); the hall's keeper says when the next come; the map's plate says NEW MEN / NEW STOCK once they came since he was there; a held finger says
+when. The stock is ECONOMY SIX's shopClock, read, not copied. One more man at the post stood on the hall's tap spot (taps went to himself): fixed at the
+root. VOTE world19-the-round-of-the-towns-12-1. Gate THE ROUND OF THE TOWNS 8/0. FOR JOBS 3: town_clock.json jobs + BohemiaTownClock.of(). FOR UI FIVE's
+heir: of() is in. FOR UI: phone sideways, the fullest hall's retinue faces off the glass (SCROLLING IS ILLEGAL now really fills the hall; main the same).
 EYES 3 (eyes-three-01gkdyut): 12/2 -- ROUND ONE DONE: THE AFTER AGAIN, THE TOWNS AND THE WASH, FROM HIS SEAT. Its block is handoffs/EYES.md.
 A geared crew now loses men, only on the road's cards (dressed for day 90 on day 40): five L8 bury 2 winning patrols collide and lose the
 shakedown on both pages; 4 dead and 16 down in 7 of 20 fights (row 836, BESTIARY 6). Three towns, three mixes, every shelf its town's (SEEN);
@@ -1835,7 +1841,7 @@ All 80 enemy kinds the bands deal fought on the demo and the alpha, a phone both
 TYPE THROUGH A FIGHT). Fixed: the wipe card named nine beast parties 'the road crew' (now 'A ground sloth keeps the field'); three freed sheets back in the
 road crew; the horn, bruiser and battery man's act weights (THE BESTIARY green). The biggest pack (17 men) is no choppier than 2 at 4x. Asked: 742 the thrown
 weapons never drop (FIGHT SCREEN 3), 743 every beast 'bites' (COMBAT FOUR), 744 the page grows ~340 MB a fight (PLUMBER 8), 745, 746. Block: handoffs/BESTIARY.md.
-WORLD NINETEEN (handoffs/WORLD_FOURTEEN.md): 12/1 LATEST -- BUILD 12/1e - NOT EVERY TOWN HAS THE SAME STUFF, BUILT (a5266beea), NOT YET SEEN
+WORLD NINETEEN (handoffs/WORLD_FOURTEEN.md): 12/1 -- BUILD 12/1e - NOT EVERY TOWN HAS THE SAME STUFF, BUILT (a5266beea), NOT YET SEEN
 (rule 503): every town rolls its own shops once a game the Battle Brothers way (size and kind, its 46 files), none alike; a shop a town lacks
 stands boarded up; a held finger on a visited town says what it had. VOTE world19-the-town-mix-12-1. Gate NOT EVERY TOWN HAS THE SAME STUFF 13/0.
 FOR ARMORY 4: S.place.shops (dogs where the dog sells).
