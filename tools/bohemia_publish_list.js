@@ -96,6 +96,20 @@ const DEAD_KINDS = [
      where its picture was cut from. No published code reads that key or names a cook_bld_ folder (measured: the houses' readers,
      slices/bohemia_street_board.js, bohemia_map_houses.js, bohemia_freeway_boards.js, engine/bohemia_fight_kinds.js and the city and fight
      pages, draw each house from its 'src' under slices/fight_ground/); the only master_rig folders code loads are cook_cart/ and truck/ */
+  /* COOK SEVEN, 12/2/26 (rule 482(c), PAGES PUBLISH at 904 MB of 900 after BUILD 12/2b THE BALLPARK): three more kinds of COOK's own that
+     nothing loads, 5.39 MB. (1) The camp trailers' turns (master_rig/cook_trailer/ and cook_camp_trailer/ rig_<turn>.png, 2.85 MB): taken
+     whole because slices/camp_two/kit.json names the folders ('trailer_rig', 'camp_trailer_rig'); no published code names either key or
+     folder (measured: the camp's loaders build cook_cart/ and truck/ only). (2) The street board's dressing renders (master_rig/cook_container/
+     and cook_heap/ rig_<turn>.png, 0.47 MB): named only in dressing.json's 'rig' key, where a piece was cut from, as the houses' were.
+     (3) COOK THREE's render passes for the people it rigged (records/target/cook3/rig/<look>/ raw_, id_ and the raw walk keys, 2.07 MB):
+     taken whole because BOHEMIA_RIG_PEOPLE.json names each look's folder; the folder's loader builds <look>/rig_<turn>.png only. */
+  { dir: 'records/target/master_rig', kind: /\/(cook_trailer|cook_camp_trailer)\/rig_[^/]*\.png$/, tell: /cook_trailer|camp_trailer|trailer_rig/,
+    why: "the camp trailers' turns: named only by camp_two/kit.json's folder keys; the camp's loaders build cook_cart/ and truck/ only" },
+  { dir: 'records/target/master_rig', kind: /\/(cook_container|cook_heap)\/rig_[^/]*\.png$/, tell: /cook_container|cook_heap/,
+    why: "the street board's dressing renders: named only by dressing.json's 'rig' key, where each piece was cut from" },
+  { dir: 'records/target/cook3/rig', kind: /\/((raw|obj|id|rigobj|rigid|shadow)_[^/]*|calibration_(cube|sphere))\.png$/,
+    tell: /(['"`\/])(raw|obj|id|rigobj|rigid|shadow)_(S|SE|E|NE|N|NW|W|SW)\b|calibration_(cube|sphere)|(raw|obj|rigobj|rigid|shadow)_['"`]\s*\+|raw_Anim|cook3\/rig\/[^'"`\s]*\/(raw|id)_/,
+    why: "COOK THREE's render passes: the folder's loader builds <look>/rig_<turn>.png and reads no pass" },
   { dir: 'records/target/master_rig', kind: /\/cook_bld_[^/]*\/rig_S\.png$/, tell: /cook_bld_/,
     why: "COOK's building renders, named only by the street board's data as where each house was cut from ('rig'); every house is drawn from its 'src' under slices/fight_ground/, and no code names a cook_bld_ folder" },
   /* CHARACTER 3, 11/27/26 (ask row 769, PAGES PUBLISH at 910 MB of 900 after BUILD 11/27u THE MAP'S PEOPLE ARE PACKED): the walk renders
