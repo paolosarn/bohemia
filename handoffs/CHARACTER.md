@@ -1,5 +1,21 @@
 # CHARACTER (05) -- the lane's own handoff block (newest first)
 
+CHARACTER SEVEN (character-seven-01gkdyuq): 12/2 (bi) LATEST -- *** PLUMBER 9's TWO ROUTED REDS FOR THIS LANE, BOTH DONE AT THE ROOT (rule 495; START page s10). Nothing on screen moved. ***
+(1) THE PATCH LAYERS R1, settlement screen 58 -> 57 (8d74b1572): CHARACTER 6's __THE_STARS_READ_IN_THE_HALL__ block (a second wrapper on hireCard
+and its own style element) folded into the hall's own reading: hallBars (UI THREE's) names each stat with say() and writes starWords; the
+stars-on-top styles sit in the same hall stylesheet after UI 9's fit, the same selector. HIS STARS, PLAINLY's H1/H2 plants re-aimed at the new
+text; 15/0 with all six plants red. STATS ARE BARS 38/0, NO LINE CUT 12/0, MORE RARE HIRES 14/0; SCROLLING IS ILLEGAL 36/1 and THE BEST RECRUIT
+AT THE TOP C7 are main's.
+(2) THE SHEET SAYS ITS OWN SIZE (6347e35b1): the map sent a HEAD for every whole people sheet to learn its atlas was fresh and read the site's
+404 as 'fresh' (13 failed requests a phone; THE SITE SERVES WHAT THE GAME LOADS L4 red). tools/bohemia_bake_the_rig_cast.py stamp() writes the
+png's bytes into the sheet's meta (bake and bake_rows call it; 'stamp' wrote all 20), and the map's mapPackedFor compares them with the atlas
+and asks nothing. THE MAP'S PEOPLE ARE PACKED 11/0 (K7 re-aimed: 0 whole sheets asked; K8 every meta's bytes equal its png; P3 plant);
+THE SITE SERVES --loop 3/0 (clean main 2/1). A FUTURE SHEET WRITER: call stamp(png, js) after saving, or K8 goes red.
+NEXT: as (bh) below: (1) the rest of the NO RAINBOW debt (15 lines); (2) the implants at fight size; (3) as (bd).
+NEVER send_later or anything that waits on a tap (461(c)); gates in the foreground with a timeout.
+[bb Battle Brothers loads a brother's sheet once and never asks again; a map that keeps asking is a map that does not trust its own pack.]
+[analog horror: thirteen calls to a number that was disconnected years ago, every time the map wakes up; now it stops dialling.]
+
 CHARACTER SEVEN (character-seven-01gkdyuq, the routine's VAMILY 12/1, the successor of CHARACTER 6): 12/2 (bh) LATEST -- *** SHIPPED BUILD 12/2h THE ASH COAT, 8664a0f35 (woman_1; the grass coats 3 of 3, DONE). ***
 TAB: RUN (the camp once Yolanda Reyes the Recruiter is hired: she flirts by the fire; any town where the crew drinks, talks, cooks and sleeps; the map's
 people; her fights once she follows you); VOTE character7-the-grass-coat-comes-off-woman-1-12-2.

@@ -100,3 +100,7 @@ TRAPS NEW THIS ROUND (for the next re-dress):
 FOUND, NOT MINE: person_blues_4's walk sheet is a pixel shorter than his stowed frames (RUN TWO's walk-sheets remakes it 124 tall).
 THE OUTFIT BOOK (records/target/character/BOHEMIA_THE_OUTFITS.json, this lane's) was written before the women and before 27 men were
 re-rolled: written again from its own tool (156 people). Nothing reads it but the tool; it is true again.
+THE SAME ROUND, AFTER THE BUILD (rule 461(c), PLUMBER 9's two routed reds for this lane, records/BOHEMIA_PLUMBER_NINE_THE_PUBLISHERS_READ_11_27_26.md
+s10): the hall's stars block folded into hallBars and its stylesheet (THE PATCH LAYERS R1 settlement 58 -> 57, 8d74b1572); the map's
+people sheets say their own size in their meta (tools/bohemia_bake_the_rig_cast.py stamp()), so the map sends no HEAD and reads no 404
+(THE SITE SERVES WHAT THE GAME LOADS L4 green, 6347e35b1). The handoff's (bi) carries the proofs.
