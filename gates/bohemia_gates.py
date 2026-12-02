@@ -9793,6 +9793,14 @@ GATES = [
      "layer's 'end screen' row defers to MOTION's door (__ONE_DOOR_ONE_GROW__). On the demo upright and on its side and the alpha upright, "
      "the loot screen opened and closed the shell's own way: G1 MOTION on, one grow in and one fold out, both MOTION's; G2 MOTION off, the "
      "pop layer's once each; G3 nothing threw; PLANTED: the row's door taken off, two grows in, red. About 30 s a walk", True),
+    ('THE BAG AND THE MAN', ['node', 'gates/the_bag_and_the_man_gate.js'],
+     "UI SIX gate, 12/2, VAMILY rule 508 (Paolo 12/2: 'you keep trying to have the inventory and level up perk choice on the same screen, "
+     "it should be toggle for real'): the crew screen's one flip (BAG / LEVEL UP, in its top bar, carried by the phone). On the demo upright "
+     "and on its side and the alpha upright, a man given a level and a piece in the stash: B1 a waiting level opens LEVEL UP, BAG tapped shows "
+     "the stash and his numbers, no picks, no perks; B2 LEVEL UP: the eight picks, no stash piece or tab, his body and gear slots clear, no "
+     "scroll; B3 RAISE THEM: his perks beside him, no stash, he stays clear; B4 his perks taken, then BAG: the stash back; B5 the phone carries "
+     "the flip and a press on it flips the screen; B6 a tap on a gear slot opens BAG; B7 nothing threw; PLANTED: LEVEL UP drawing the stash "
+     "beside the level-up, red. About 1 min a walk", True),
     ('THE NARROW STRIP READS WHOLE', ['node', 'gates/the_narrow_strip_reads_whole_gate.js'],
      "UI FIVE gate, 11/27, rules 441, 482, 495(a) (SCROLLING IS ILLEGAL N3/N9 on its side, words under 11 px): the demo on its side, a "
      "town's smith, arms and armourer, every piece tapped: W1 every buy button's words at 11 px or more and whole; W2 no word cut in the "

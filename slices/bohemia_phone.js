@@ -365,6 +365,8 @@
      on the phone'): the company screen's DONE and its stash's tabs (the perk to pick, ALL, WEAPONS, ARMOUR..., SORT) are the phone's
      while the screen is up, read here and pressed through the screen's own buttons (one handler each; their copies step off the glass,
      286(b)). The men, their slots and the stash's pockets stay on the screen: they are the screen's own things, as a town's buildings */
+  /* UI SIX __THE_BAG_AND_THE_MAN__ (rule 508): the screen's BAG / LEVEL UP flip (#viewflip, in its top bar) first, then the stash's tabs */
+  function rosterButtons(t) { var vf = document.getElementById('viewflip'); return (vf ? [vf] : []).concat([].slice.call(t.querySelectorAll('button'))); }
   P.roster = function () {
     var d = document.getElementById('done'), t = document.getElementById('tabs'); if (!d || !t || !document.getElementById('bag')) return null;
     var ti = document.getElementById('title'), n = t.querySelector('.n');
@@ -374,11 +376,11 @@
     var xi = document.querySelector('#card .xpbar i'), tr = cq('.trait');
     var man = { name: cq('.nm'), sub: cq('.sub'), tally: cq('.ktally'), trait: tr ? tr.split(/\s{2,}/)[0] : '', xp: xi ? (parseFloat(xi.style.width) || 0) / 100 : null };
     return { man: man, title: ti ? String(ti.textContent || '').replace(/\s+/g, ' ').trim() : '', n: n ? String(n.textContent || '').trim() : '',
-      tabs: [].slice.call(t.querySelectorAll('button')).map(function (b, i) { return { i: i, t: String(b.textContent || '').replace(/\s+/g, ' ').trim(), on: b.classList.contains('on'), perk: b.id === 'pick' || b.classList.contains('perk'), off: !!b.disabled }; }) };
+      tabs: rosterButtons(t).map(function (b, i) { return { i: i, t: String(b.textContent || '').replace(/\s+/g, ' ').trim(), on: b.classList.contains('on'), perk: b.id === 'pick' || b.classList.contains('perk'), off: !!b.disabled }; }) };
   };
   P.rosterPress = function (k) {
     try { var d = document.getElementById('done'), t = document.getElementById('tabs');
-      var b = k === 'done' ? d : (t ? t.querySelectorAll('button')[k] : null); if (!b) return false; b.click(); window.__PHONE_ROSTER = (window.__PHONE_ROSTER | 0) + 1; return true; } catch (e) { return false; }
+      var b = k === 'done' ? d : (t ? rosterButtons(t)[k] : null); if (!b) return false; b.click(); window.__PHONE_ROSTER = (window.__PHONE_ROSTER | 0) + 1; return true; } catch (e) { return false; }
   };
   P.isFight = function () { return !!document.getElementById('skills') && !!document.getElementById('bot') && !document.getElementById('cityFrame') && !document.getElementById('fightFrame'); };
   function isAbility(b) { return b.classList.contains('bag') || !!b.dataset.sweep || !!b.dataset.skill; }
@@ -538,7 +540,7 @@
       +   'html.boh-phone-on.boh-phone-left body:has(#bag) #stash{padding-left:calc(var(--boh-phone-gap-l) + 6px)!important}'
       +   'html.boh-phone-on body:has(#bag) #tabs{flex-wrap:wrap!important;row-gap:3px}}'
       /* ask 281: the company screen's DONE and its stash's tabs are on the phone (the phone's YOUR COMPANY face); the stash's count stays */
-      + 'html.boh-phone-on body:has(#bag) #done,html.boh-phone-on body:has(#bag) #tabs button{display:none!important}';
+      + 'html.boh-phone-on body:has(#bag) #done,html.boh-phone-on body:has(#bag) #tabs button,html.boh-phone-on body:has(#bag) #viewflip{display:none!important}';   /* UI SIX (rule 508): the BAG / LEVEL UP flip too */
     var st = document.createElement('style'); st.id = 'bohphone-local'; st.textContent = css;
     (document.head || document.documentElement).appendChild(st);
   }

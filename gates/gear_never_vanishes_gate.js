@@ -83,6 +83,8 @@ const done = () => { console.log('=== GEAR NEVER VANISHES GATE: ' + pass + ' pas
     await fr.locator('#lines .cell.full[aria-label="' + WHO + '"]').first().click(); await p.waitForTimeout(400);
     const nameOf = id => R.evaluate(id => { const it = BohemiaRosterScreen.state.bag.find(i => i.id === id); return it && it.name; }, id);
     const n1 = await nameOf(SPEAR), n2 = await nameOf(CAR_DOOR);
+    await R.evaluate(() => { const v = document.getElementById('viewflip'); if (BohemiaRosterScreen.state.view === 'level' && v) v.click(); });   /* RE-AIMED 12/2 BY UI SIX (rule 508): a man with a perk waiting opens on LEVEL UP; one tap to the bag */
+    await p.waitForTimeout(400);
     await drag(await centre(fr.locator('#bag .slot.full[aria-label="' + n1 + '"]').first()), await centre(fr.locator('#card .gslot[data-slot="main"]').first()));
     await drag(await centre(fr.locator('#bag .slot.full[aria-label="' + n2 + '"]').first()), await centre(fr.locator('#card .gslot[data-slot="off"]').first()));
     const eq = await read(R);

@@ -41,7 +41,7 @@ const BEFORE = { phone: { open: 132, third: 169, four: 10, scrolls: 2 }, compute
    screen counted 104 open and 124 with the third man, one and six under the old 105 and 130; the stat's name on a starred row's bar
    is +3 open (a man has at most three starred stats) and the eight picks named on the level-up are +8 (132). The budget is that plus
    one, still far under the 10/25 screen's 132 and 169; the rest of the rule stands. records/BOHEMIA_CHARACTER_SIX_HIS_STARS_PLAINLY_11_30_26.md */
-const BUDGET = { open: 108, third: 133 };
+const BUDGET = { open: 110, third: 133 };   /* open RAISED 12/2 BY UI SIX by the toggle's two buttons, BAG and LEVEL UP (VAMILY rule 508), and no more */
 let pass = 0, fail = 0;
 const ok = (m, g, x) => { g ? pass++ : fail++; console.log((g ? '  ok   ' : '  FAIL ') + m + (x !== undefined ? '  [' + x + ']' : '')); };
 
@@ -118,6 +118,25 @@ async function run(b, name, prof, screen, quiet) {
       icons: [].filter.call(document.querySelectorAll('#card [data-raise]>span:first-child, #card .stats [data-stat]>span:first-child'), s => /url\(/.test(getComputedStyle(s, '::before').backgroundImage)).length }; });
     leg('him', me.name === T.THIRD && me.body3d && me.slots === 'head,main,body,bag1,bag2,acc,off,ammo' && me.bags === 2 && me.stats === 8 && me.icons === 8,
       '  the screen is him: his 3D body, the slots around it (head, both hands, body, accessory, ammo), his two bag slots, eight numbers with their icons', me.name + ' ' + me.slots + ', icons ' + me.icons);
+    /* RE-AIMED 12/2 BY UI SIX (VAMILY rule 508, Paolo 12/2: 'the inventory and level up perk choice on the same screen, it should be
+       toggle for real'): the bag and the level-up are two sides of one switch, BAG and LEVEL UP, the man in view on both; picked with
+       a level waiting, the third man opens on LEVEL UP, so the stranger does what the screen shows first (his level, his perk) and one
+       tap on BAG puts the stash beside him for the armour. The four steps are then the 10/25 screen's ten taps, not under them: the one
+       tap is the toggle he asked for; the scrolls stay none (the 10/25 screen needed two on the phone). */
+    /* (3) the level-up, in his numbers */
+    const lv = await fr.evaluate(n => { const m = BohemiaRosterScreen.state.crew.find(m => m.name === n); return { picks: document.querySelectorAll('#levelup [data-raise]').length, stats: Object.assign({}, m.stats), gains: m.rolls[0].gains }; }, T.THIRD);
+    leg('lv_open', lv.picks === 8, '  his numbers ARE the level-up while it waits: eight picks with their rolls, no extra tap to open it', lv.picks + ' picks');
+    const keys = ['hp', 'melee_skill', 'melee_defense'];
+    for (const k of keys) await tap('#levelup [data-raise="' + k + '"]');
+    await tap('#raise');
+    const up = await fr.evaluate(n => { const S = BohemiaRosterScreen.state, m = S.crew.find(m => m.name === n); return { stats: m.stats, rolls: (m.rolls || []).length, perk: !!document.querySelector('#plist button'), tab: S.tab, view: S.view }; }, T.THIRD);
+    const rose = keys.every(k => up.stats[k] === lv.stats[k] + lv.gains[k]) && Object.keys(lv.stats).filter(k => keys.indexOf(k) < 0).every(k => up.stats[k] === lv.stats[k]);
+    leg('raised', rose && up.rolls === 0, '  three taps and RAISE THEM raise exactly those three by their rolls', keys.map(k => k + ' ' + lv.stats[k] + '->' + up.stats[k]).join(', '));
+    leg('perk_tab', up.perk && up.view === 'level', '  his perk stands beside him on LEVEL UP (UI SIX, rule 508: the bag and the level-up are two sides, toggled)');
+    const pid = await fr.evaluate(() => document.querySelector('#plist button').dataset.perk);
+    await tap('#plist button');
+    const pk = await fr.evaluate(n => { const m = BohemiaRosterScreen.state.crew.find(m => m.name === n); return { perks: m.perks.slice(), points: m.points, plus: !!document.querySelector('.cell.sel i.up') }; }, T.THIRD);
+    await tap('#viewflip[data-view="bag"]');   /* rule 508: one tap to the bag */
     /* the best armour: the body piece whose own number is highest, read off the tiles as a stranger reads them */
     const best = await fr.evaluate(() => { const S = BohemiaRosterScreen.state; let top = null;
       [].forEach.call(document.querySelectorAll('#bag .slot[data-bag]'), t => { const it = S.bag[+t.dataset.bag]; if (!it || it.kind !== 'body') return; const n = +t.querySelector('b').textContent; if (!top || n > top.n) top = { n, sel: '#bag .slot[data-bag="' + t.dataset.bag + '"]', id: it.id, green: t.querySelector('b').classList.contains('up') }; });
@@ -139,19 +158,6 @@ async function run(b, name, prof, screen, quiet) {
     const wore = await fr.evaluate(({ n, old, had }) => { const S = BohemiaRosterScreen.state, m = S.crew.find(m => m.name === n); return { body: m.gear.body && m.gear.body.id, back: S.bag.filter(x => x.id === old).length === had + 1, n: S.bag.length,
       kept: (JSON.parse(localStorage.getItem('bohemia.company.v1') || '[]').find(x => x.name === n) || {}).gear }; }, { n: T.THIRD, old: me.body, had: me.had });
     leg('equipped', wore.body === T.BEST_ARMOUR && wore.back && wore.kept && wore.kept.body === T.BEST_ARMOUR, '  ' + (name === 'computer' ? 'a right-click' : 'the second tap') + ' puts it on, his old one back in the stash, the fight\'s hand-over has it', JSON.stringify(wore.kept && wore.kept.body));
-    /* (3) the level-up, in his numbers */
-    const lv = await fr.evaluate(n => { const m = BohemiaRosterScreen.state.crew.find(m => m.name === n); return { picks: document.querySelectorAll('#levelup [data-raise]').length, stats: Object.assign({}, m.stats), gains: m.rolls[0].gains }; }, T.THIRD);
-    leg('lv_open', lv.picks === 8, '  his numbers ARE the level-up while it waits: eight picks with their rolls, no extra tap to open it', lv.picks + ' picks');
-    const keys = ['hp', 'melee_skill', 'melee_defense'];
-    for (const k of keys) await tap('#levelup [data-raise="' + k + '"]');
-    await tap('#raise');
-    const up = await fr.evaluate(n => { const S = BohemiaRosterScreen.state, m = S.crew.find(m => m.name === n); return { stats: m.stats, rolls: (m.rolls || []).length, perk: !!document.querySelector('#plist button'), tab: S.tab }; }, T.THIRD);
-    const rose = keys.every(k => up.stats[k] === lv.stats[k] + lv.gains[k]) && Object.keys(lv.stats).filter(k => keys.indexOf(k) < 0).every(k => up.stats[k] === lv.stats[k]);
-    leg('raised', rose && up.rolls === 0, '  three taps and RAISE THEM raise exactly those three by their rolls', keys.map(k => k + ' ' + lv.stats[k] + '->' + up.stats[k]).join(', '));
-    leg('perk_tab', up.perk && up.tab === 'perk', '  the PERK tab opens itself beside him');
-    const pid = await fr.evaluate(() => document.querySelector('#plist button').dataset.perk);
-    await tap('#plist button');
-    const pk = await fr.evaluate(n => { const m = BohemiaRosterScreen.state.crew.find(m => m.name === n); return { perks: m.perks.slice(), points: m.points, plus: !!document.querySelector('.cell.sel i.up') }; }, T.THIRD);
     R.four = R.taps;
     leg('perk', pk.perks.indexOf(pid) >= 0 && pk.points === 0 && !pk.plus, '  one tap takes the perk; his plus is gone', pk.perks.join(','));
     /* (4) dismiss the fifth man */
@@ -181,7 +187,7 @@ async function run(b, name, prof, screen, quiet) {
     const feed = await page.evaluate(n => window.BOHEMIA_FEED.posts.filter(p => p.txt.indexOf(n) >= 0).map(p => p.txt), T.FIFTH);
     leg('feed', feed.length === 1, '  the phone\'s feed says it', feed[0]);
     /* the path, counted */
-    leg('taps', R.four < BEFORE[name].four && R.taps <= R.four + 3 && R.scrolls === 0, '  THE STRANGER\'S PATH: ' + R.taps + ' taps in all, ' + R.four + ' for the first four steps, ' + R.scrolls + ' scrolls, every press on the glass (the 10/25 screen: ' + BEFORE[name].four + ' taps and ' + BEFORE[name].scrolls + ' scrolls for the first four, the fifth impossible)');
+    leg('taps', R.four <= BEFORE[name].four && R.taps <= R.four + 3 && R.scrolls === 0, '  THE STRANGER\'S PATH: ' + R.taps + ' taps in all, ' + R.four + ' for the first four steps, ' + R.scrolls + ' scrolls, every press on the glass (the 10/25 screen: ' + BEFORE[name].four + ' taps and ' + BEFORE[name].scrolls + ' scrolls for the first four, the fifth impossible)');
     /* YOU have no DISMISS */
     await fr.evaluate(() => BohemiaRosterScreen.choose(BohemiaRosterScreen.state.crew.findIndex(m => m.main))); await page.waitForTimeout(200);
     leg('you', await fr.evaluate(() => !document.getElementById('dismiss') && BohemiaRosterScreen.dismiss(BohemiaRosterScreen.state.crew.findIndex(m => m.main)) === false), '  YOU have no DISMISS, and the call refuses him');

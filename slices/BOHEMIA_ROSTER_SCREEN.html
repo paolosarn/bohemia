@@ -148,6 +148,11 @@ button{font:inherit;color:inherit}
 #tabs button{min-height:44px;padding:0 8px;text-align:left;background:var(--plate);border:1px solid var(--line);border-radius:4px;font-size:10px;font-weight:700;letter-spacing:.5px}
 #tabs button.on{border-color:var(--gold);color:var(--gold)}
 #tabs button.perk{background:linear-gradient(#5a4320,#3a2b16);color:var(--gold);border-color:var(--gold)}
+/* UI SIX __THE_BAG_AND_THE_MAN__ (rule 508): the toggle, one button naming the other side */
+#viewflip{min-height:44px;min-width:64px;padding:0 10px;margin-left:auto;margin-right:6px;text-align:left;background:var(--plate);border:1px solid var(--line);border-radius:4px;font-size:11px;font-weight:700;letter-spacing:.5px}   /* a press is read from the left (UI 10/23, the Crashbox way) */
+#viewflip{font-family:'BohemiaCasing',ui-monospace,monospace}
+#viewflip.perk{background:linear-gradient(#f4cf7c,#d9a650);color:#120c06;border-color:#d9a650}   /* the house's amber pick (bohemia_ui_materials.js, #tabs button.perk): a point to spend */
+.plist.had .pk1{display:flex;align-items:center;gap:5px;min-height:40px;background:#1d1610;border:1px solid var(--line);border-radius:3px;padding:3px 5px;font-size:10px}
 #bag{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px;margin-top:4px;max-height:40vh;overflow-y:auto;align-content:start}
 #bag .slot{position:relative;height:54px;background:linear-gradient(#2e241a,#1d1610);border:1px solid #4a3b2c;border-radius:3px;padding:2px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;touch-action:none;cursor:pointer}
 #bag .slot canvas,#bag .slot img,#bag .slot .bm-icon{width:30px;height:30px;image-rendering:pixelated;pointer-events:none}
@@ -333,7 +338,7 @@ html.bm-camp-live.boh-phone-on[data-bm-roster]:not(#bm-x) body .who{justify-cont
 'use strict';
 var C = window.BohemiaRoster, N = C.SLOTS_PER_ROW, BAG_SLOTS = (window.BohemiaCamp ? BohemiaCamp.stashSlots() : 36),   /* RUN TWO __THE_CAMP__: 36, and 12 a step of the cart */
     BAGKEY = 'bohemia.bag.v1', FKEY = 'bohemia.formation.v1';
-var S = {crew:[], bag:[], front:[], back:[], sel:0, standalone:(window.parent===window), sheets:{}, tab:'all', cmp:null, pick:null, ask:null};
+var S = {crew:[], bag:[], front:[], back:[], sel:0, standalone:(window.parent===window), sheets:{}, tab:'all', view:'bag', cmp:null, pick:null, ask:null};   /* UI SIX __THE_BAG_AND_THE_MAN__: view 'bag' or 'level' */
 var GLYPH = {weapon:'⚔', body:'⛨', head:'∩', shield:'▣'};
 function post(act, o){ var m = {type:'BOHEMIA_ROSTER', act:act}; for(var k in (o||{})) m[k] = o[k];
   window.__rosterLog = (window.__rosterLog||[]); window.__rosterLog.push(m);
@@ -730,6 +735,7 @@ function order(){ var o = []; S.front.concat(S.back).forEach(function(i){ if(i !
   S.crew.forEach(function(m, i){ if(laid(m) && !m.dead && o.indexOf(i) < 0) o.push(i); }); return o; }
 function choose(i){ if(i == null || !S.crew[i]) return;   /* his own face again: he is drawn fresh, whatever was waiting */
   S.sel = i; S.cmp = null; S.pick = null; S.ask = null; S.raise = null; if(S.tab === 'perk') S.tab = 'all';
+  if(!S.viewHis) S.view = viewFor(S.crew[i]);   /* UI SIX __THE_BAG_AND_THE_MAN__: until he touches the toggle the screen follows the man he picks */
   say(''); draw(); }
 function step(by){ var o = order(); if(!o.length) return; var at = o.indexOf(S.sel); choose(o[((at < 0 ? 0 : at + by) % o.length + o.length) % o.length]); }
 function waiting(m){ return !!(m && !m.dead && ((m.rolls && m.rolls.length) || m.points > 0)); }
@@ -933,7 +939,7 @@ function drawCard(){
   doll.appendChild(L); doll.appendChild(M); doll.appendChild(R); el.appendChild(doll);
   /* HIS NUMBERS, or, while a level waits on him, the numbers ARE the level-up (Battle Brothers' plus on each bar) */
   var rl = (m.rolls || [])[0];
-  if(rl){
+  if(rl && S.view === 'level'){   /* UI SIX __THE_BAG_AND_THE_MAN__ (rule 508): the picks only in LEVEL UP; in BAG his numbers, for the stash's comparisons */
     /* __HIS_LEVEL_UP__ (VAMILY rule 162(a), Paolo 10/24: 'in Battle Brothers you had to really prioritise when you levelled'): all
        eight stats with what each rolled on his stars; three taps and RAISE THEM (engine/bohemia_roster.js raise); the perk is
        its own tap after, on the PERK tab beside him */
@@ -966,9 +972,12 @@ function drawCard(){
     var go = document.createElement('button'); go.type = 'button'; go.className = 'pick'; go.id = 'raise';
     go.textContent = left > 0 ? 'PICK ' + left + ' MORE' : 'RAISE THEM'; go.disabled = left > 0;
     go.addEventListener('click', function(){ var got = C.raise(m, S.raise.keys); if(!got) return; m.gained = got; S.raise = null; saveClimb(); post('raise', {who:m.name, stats:got}); sfx('equip');
-      if(m.points > 0) S.tab = 'perk';   /* the perk is next: its tab opens itself */
+      /* the perk is next: it stands beside him in LEVEL UP (UI SIX __THE_BAG_AND_THE_MAN__) */
       say(m.name + ': ' + Object.keys(got).map(function(k){ return SAYK(k) + ' +' + got[k]; }).join(', ') + '.' + (m.points > 0 ? ' Now one perk.' : '')); draw(); });
     lu.appendChild(go); el.appendChild(lu);
+  } else if(S.view === 'level' && m.points > 0){
+    /* UI SIX __THE_BAG_AND_THE_MAN__: choosing his perk, the perks stand beside his body and gear; his numbers (just raised) are BAG's.
+       MEASURED upright: with them the fit crammed his eight numbers into the middle of his body to fit the nine perks */
   } else {
     var st = document.createElement('div'); st.className = 'stats';
     /* __THE_SHOP_SAYS_WHAT_IT_DOES__ (RUN TWO's lines in UI's file, NOTE on UI's board; rule 202(c), Paolo 10/25: 'when you wear the
@@ -1027,16 +1036,40 @@ function inTab(it){ if(S.pick && S.pick.man === S.sel) return fits(it, S.pick.sl
   return S.tab === 'weapons' ? (it.kind === 'weapon' || it.kind === 'shield') : S.tab === 'armour' ? (it.kind === 'body' || it.kind === 'head') : true; }
 function drawBag(){
   var m = S.crew[S.sel], tb = document.getElementById('tabs'); tb.textContent = '';
-  var n = document.createElement('span'); n.className = 'n'; n.id = 'bagh'; n.textContent = 'STASH ' + S.bag.length + '/' + BAG_SLOTS; tb.appendChild(n);
   var pickOn = S.pick && S.pick.man === S.sel;
-  if(m && m.points > 0){ var pb = document.createElement('button');   /* a point waiting is a perk to take, whatever levels still wait on his numbers (Battle Brothers: each level its three, then its perk) */ pb.type = 'button'; pb.id = 'pick'; pb.className = 'perk' + (S.tab === 'perk' ? ' on' : ''); pb.textContent = 'PERK';
-    pb.addEventListener('click', function(){ S.tab = 'perk'; S.pick = null; S.cmp = null; draw(); }); tb.appendChild(pb); }
+  /* ==== UI SIX __THE_BAG_AND_THE_MAN__ (VAMILY rule 508, Paolo 12/2: 'The inventory screen and the character screen are kind of two
+     separate things... you keep trying to have the inventory and level up perk choice on the same screen, it should be toggle for
+     real. It's very annoying trying to combine them.'). Battle Brothers first: its man's screen keeps the man (his body, his gear
+     slots, his numbers) on one side and a TOGGLE on the other between the stash and the perk tree. MEASURED BEFORE: a waiting level
+     turned his numbers into the raise picks while the stash stood beside them, and the perk to take was a fourth tab among the
+     stash's ALL / WEAPONS / ARMOUR. NOW one button heads this panel and flips it, naming the other side (LEVEL UP, gold while a level or a perk waits; BAG): BAG is
+     the stash and his own numbers (what a piece does to them, the stash's comparisons); LEVEL UP is his numbers as the raise picks
+     (CHARACTER 7's raise) and the perks beside him (takePerk), never the stash. The man, his body and his gear stay where they are.
+     A tap on one of his gear slots is a change of gear: it opens BAG. The phone carries it as it carries every tab here. ==== */
+  if(pickOn && S.view !== 'bag'){ S.view = 'bag'; S.viewHis = true; }
+  var lvWait = !!(m && (((m.rolls || []).length > 0) || m.points > 0));
+  var vbtn = function(v, t){ var b = document.createElement('button'); b.type = 'button'; b.dataset.view = v; b.textContent = t;
+    b.className = 'view' + (v === 'level' && lvWait ? ' perk' : '');   /* gold while a level or a perk waits */ b.id = 'viewflip'; b.setAttribute('aria-label', v === 'level' ? 'level up: his numbers and his perks' : 'the bag: the stash');
+    b.addEventListener('click', function(){ S.viewHis = true; if(S.view === v) return; S.view = v; S.pick = null; S.cmp = null; S.pkLit = null;
+      say(v === 'level' ? (lvWait ? ((m.rolls || []).length ? 'Pick his numbers on his card, then his perk.' : 'Take his perk.') : 'Nothing to pick. He climbs with every fight he lives through.') : ''); draw(); });   /* draft:true */
+    return b; };
+  /* ONE BUTTON, THE OTHER SIDE'S NAME, IN THE TOP BAR BESIDE DONE: on the BAG side it reads LEVEL UP (gold while a level or a perk
+     waits), on the LEVEL UP side BAG and its count; one tap flips. MEASURED: in the panel's head it made six presses in the side column
+     a phone on its side gives the stash (SCROLLING IS ILLEGAL N6: SORT under the glass, the page 442 of 390; main's column has no pixel
+     to spare), so it stands in the bar with the screen's other whole-screen press. With the phone on the glass the phone carries it,
+     first on its crew page (slices/bohemia_phone.js P.roster), as it carries DONE */
+  var bar = document.getElementById('bar'), vf0 = document.getElementById('viewflip'); if(vf0) vf0.remove();
+  var vf = S.view === 'level' ? vbtn('bag', 'BAG ' + S.bag.length + '/' + BAG_SLOTS) : vbtn('level', 'LEVEL UP');
+  if(bar) bar.insertBefore(vf, document.getElementById('done'));
+  var n = document.createElement('span'); n.className = 'n'; n.id = 'bagh'; n.textContent = S.view === 'level' ? 'LEVEL ' + (m ? m.level : '') : 'STASH ' + S.bag.length + '/' + BAG_SLOTS; tb.appendChild(n);
+  if(S.view === 'level'){ var el0 = document.getElementById('bag'); el0.textContent = ''; el0.dataset.view = 'level'; drawLevel(m, el0); return; }
+  document.getElementById('bag').dataset.view = 'bag';
+  /* ==== end __THE_BAG_AND_THE_MAN__ (the head) ==== */
   TABS.forEach(function(t){ var b = document.createElement('button'); b.type = 'button'; b.dataset.tab = t[0]; b.textContent = t[1];
     b.className = !pickOn && S.tab === t[0] ? 'on' : ''; b.addEventListener('click', function(){ S.tab = t[0]; S.pick = null; S.cmp = null; say(''); draw(); }); tb.appendChild(b); });
   if(S.bag.length > 1 && window.BohemiaBagSort){ var sb = document.createElement('button'); sb.type = 'button'; sb.id = 'sortbag'; sb.textContent = 'SORT';
     sb.addEventListener('click', function(){ S.bag = BohemiaBagSort.sort(S.bag); S.cmp = null; saveBag(); post('sort', {bag:S.bag.map(function(i){ return i.id; })}); say('Sorted: weapons, armour, heads, then the rest.'); draw(); }); tb.appendChild(sb); }   /* RUN TWO [the bag sorts] */
   var el = document.getElementById('bag'); el.textContent = '';
-  if(S.tab === 'perk' && m && m.points > 0 && !pickOn){ drawPerks(m, el); return; }
   /* TAKE OFF first when his tapped slot holds something */
   if(pickOn && m.gear[S.pick.slot]){ var off = document.createElement('button'); off.type = 'button'; off.className = 'slot off'; off.dataset.pick = 'off'; off.textContent = 'TAKE OFF';
     off.addEventListener('click', function(){ var s = S.pick.slot; S.pick = null; unequip(s); }); el.appendChild(off); }
@@ -1152,9 +1185,24 @@ function drawPerks(m, el){
         say('<b>' + esc(String(r.name).toUpperCase()) + '</b> ' + esc(r.skin) + ' <b>TAP IT AGAIN TO TAKE IT</b>', true); return; }   /* draft:true */
       S.pkLit = null;
       if(!C.takePerk(m, r.id)) return; saveClimb(); post('perk', {who:m.name, perk:r.id}); sfx('equip');
-      if(!(m.points > 0)) S.tab = 'all'; say(m.name + ' took ' + r.name + '.' + (m.points > 0 ? ' ' + m.points + ' more to take.' : '')); draw(); });
+      say(m.name + ' took ' + r.name + '.' + (m.points > 0 ? ' ' + m.points + ' more to take.' : '')); draw(); });
     pl.appendChild(x); });
   el.appendChild(pl);
+}
+/* UI SIX __THE_BAG_AND_THE_MAN__: where the screen opens on a man: LEVEL UP while his level or a perk waits, else BAG */
+function viewFor(m){ return (m && (((m.rolls || []).length > 0) || m.points > 0)) ? 'level' : 'bag'; }
+/* UI SIX __THE_BAG_AND_THE_MAN__: LEVEL UP's side: the perks he may take now, else the ones he has, each its picture and its name */
+function drawLevel(m, el){
+  if(!m) return;
+  /* one thing at a time, his numbers first (three taps, RAISE THEM), then his perk: the picks and the nine perks together ran past
+     the glass and the fit laid the picks over his body (MEASURED upright: the paper doll under them); one at a time, he stays in view */
+  if(m.points > 0 && !(m.rolls || []).length){ drawPerks(m, el); return; }
+  var nd = document.createElement('div'); nd.className = 'none'; nd.id = 'lvnone';
+  nd.textContent = (m.rolls || []).length ? 'Pick his numbers on his card. His perk comes with them.' : 'Nothing to pick now. He climbs with every fight he lives through.';   /* draft:true */
+  el.appendChild(nd);
+  if(m.perks.length){ var pl = document.createElement('div'); pl.className = 'plist had'; pl.id = 'phad';
+    m.perks.forEach(function(id){ var x = document.createElement('div'); x.className = 'pk1'; var ic = perkIcon(id, 32); if(ic) x.appendChild(ic); var t = document.createElement('span'); t.className = 'pkt'; t.textContent = C.perkName(id); x.appendChild(t); pl.appendChild(x); });
+    el.appendChild(pl); }
 }
 /* who does it, said right: 'You take', 'BOOKIE takes' */
 function doer(m, v){ return m.main ? 'You ' + v.replace(/s$/, '') : m.name + ' ' + v; }
@@ -1374,6 +1422,7 @@ function open(o){
   S.crew.forEach(function(m, i){ if(laid(m) || m.dead || S.front.indexOf(i) >= 0 || S.back.indexOf(i) >= 0) return;   /* never a laid-up or dead man (he stood in the line AND the laid-up strip, measured 10/18) */
     var j = S.front.indexOf(null); if(j >= 0){ S.front[j] = i; return; } j = S.back.indexOf(null); if(j >= 0) S.back[j] = i; });
   S.sel = S.front.concat(S.back).filter(function(i){ return i != null; })[0] || 0;
+  S.view = viewFor(S.crew[S.sel]); S.viewHis = false;   /* UI SIX __THE_BAG_AND_THE_MAN__: the screen opens on LEVEL UP when his level waits, else BAG; his own tap on the toggle is kept until the screen closes */
   S.ready = true; draw();
   /* __THE_DEAD_STAY_DEAD__ (CAMP [eyes: the dead stand up], 10/26): MEASURED, inside the game this screen's own boot opens on its
      placeholder twelve before the door's message lands; it read the fight's queue onto THOSE men (marking the dead), emptied the
@@ -1381,9 +1430,9 @@ function open(o){
      Until the door has spoken, nothing is read from the fights and nothing is kept */
   var held = S.defaultCrew && !S.doorSpoke && window.parent && window.parent !== window;
   if(!held){ afterTheFights(); healToToday(); if(syncCondition()) draw(); }   /* CAMP rule 234: the one clock for a wound */
-  if(o.select){ var si = S.crew.findIndex(function(m){ return m.name === o.select; }); if(si >= 0) choose(si); }   /* __THE_SPOILS__: open on the man he tapped */
+  if(o.select){ var si = S.crew.findIndex(function(m){ return m.name === o.select; }); if(si >= 0){ S.view = viewFor(S.crew[si]); choose(si); } }   /* UI SIX __THE_BAG_AND_THE_MAN__: the end screen's LEVEL UP opens on LEVEL UP */   /* __THE_SPOILS__: open on the man he tapped */
   if(!held) keep();   /* __WHO_YOU_HIRE_FIGHTS__: the screen he sees is the company the fight gets, from the first look */
-  if(Array.isArray(o.fight)) afterFight(o.fight);
+  if(Array.isArray(o.fight)){ afterFight(o.fight); if(viewFor(S.crew[S.sel]) === 'level' && S.view !== 'level'){ S.view = 'level'; draw(); } }   /* a level he just earned opens on LEVEL UP */
   try{ campSoon(); }catch(e){}   /* __THEIR_CAMP_BEHIND__ */
 }
 /* ==== __THEIR_CAMP_BEHIND__ (UI [the crew screen shows their camp where they stand], rule 239, Paolo 10/26: 'anytime you're in
