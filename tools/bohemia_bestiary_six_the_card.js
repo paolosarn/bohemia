@@ -19,6 +19,22 @@ fs.mkdirSync(OUT, { recursive: true });
     await page.evaluate((co) => { localStorage.setItem('bohemia.company.v1', JSON.stringify(co)); localStorage.removeItem('bohemia.company.line.v1'); localStorage.setItem('bohemia.hired.v1', '[]');
       localStorage.setItem('bohemia.fight.met.v1', '40'); localStorage.setItem('bohemia.fight.met_kinds.v1', JSON.stringify(['brigands', 'kids', 'machines', 'heavies', 'house', 'hired', 'takers', 'casino', 'watch', 'keepers', 'water', 'flock', 'bears', 'sloths', 'lions', 'coyotes', 'hogs'])); }, co);
     await fr.evaluate(() => { T.day = 50; if (typeof DAY !== 'undefined' && DAY) DAY.day = 50; window.__COMPANY_STRENGTH = null; try { BohemiaJobKinds.strength(); } catch (e) {} });
+    /* JOB3 (the second round's card): a three-skull job through the one door, the way the job door asks (partyMath 'job'), into the fight */
+    if (process.argv[4] === 'job3') {
+      const j = await fr.evaluate(() => { CITY_CONTACT_POSTED = false; const party = partyMath('job', { skulls: 3 }); const r = []; for (let k = 0; k < party.count; k++) r.push({ arch: 'human' });
+        const ok = cityHandOver({ type: 'BOHEMIA_CITY_ENCOUNTER', label: 'a three-skull job', faction: null, draft: true, roster: r, party: party, street: true, why: 'contract:card3', at: { gx: city.x, gy: city.y } });
+        return { ok, asked: party.count, over: party.over, days: party.days, rolled: window.__JOB_ROLLED || null }; });
+      console.log('J', JSON.stringify(j).slice(0, 500));
+      let cf = null; const t0 = Date.now();
+      while (Date.now() - t0 < 90000) { const h = await page.$('#fightFrame'); cf = h && await h.contentFrame();
+        if (cf && await cf.evaluate(() => typeof FIGHT !== 'undefined' && !!FIGHT.S && !!FIGHT.S.board && FIGHT.S.units.length > 0).catch(() => false)) break; cf = null; await page.waitForTimeout(400); }
+      const sides = cf ? await cf.evaluate(() => ({ us: FIGHT.S.units.filter(u => u.side !== 'them').length, them: FIGHT.S.units.filter(u => u.side === 'them').map(u => u.kind) })) : null;
+      console.log('J board', JSON.stringify(sides));
+      await page.waitForTimeout(15000);   /* the camera's dive onto a board of 33 men takes longer than onto 19 */
+      await page.screenshot({ path: path.join(OUT, 'C_three_skulls.png') });
+      fs.writeFileSync(path.join(OUT, 'card3.json'), JSON.stringify({ j, sides }, null, 1));
+      return;
+    }
     const home0 = await fr.evaluate(() => [city.x, city.y]);
     await page.waitForTimeout(65000);   /* past the first sixty seconds of play: nothing speaks before (the second votes) */
     /* B: a patrol he runs down, under his line */

@@ -24,7 +24,14 @@
    S4 THE RAID: the crew at his place's gate comes at his line or above
    S5 THE PLAIN READ: partyMath('roaming') with no door is Battle Brothers' 'slightly' as before (days, distance, 0.01 a point of him)
    S6 THE FIRST HOUR: the same page with the start crew back: the line is under two men, the crazed man still comes, nothing scatters
+   S7 THE MOST AND THE DRESS (12/1, second round: twelve killers won 100 against the most, 13, nobody down): his three-skull job asks
+      past 13 and never past party_math.json most.cap; a crew that comes for him is dressed for him (at least the day a one-skull contract
+      for him is dressed for); the start crew's three-skull job stays within 13 and its road crew is dressed for the calendar
+   E3 THE MOST: thirteen until his men need more (men x most.per_man), never past most.cap; the band climbs up to numbers.grows.rungs_max
+      (two) rungs
    F1 THE BEAST BAND: in the live fight a beast band handed past its most (over) comes as more animals, never past its count
+   F2 A BEAST BAND FOLLOWS THE DAYS (12/1 second round): the same count is more animals on day 100 than on day 5 (the brigands' growth,
+      phaseWorth), and the first week is as it was (two bears for fifteen asked)
    P1 PLANTED (--plant): roaming.stands at a skull with no base men (no line): S1, S2, S3 and S4 read red
    About 3 minutes (one demo boot). Run: node gates/every_fight_matches_his_company_gate.js */
 'use strict';
@@ -57,6 +64,10 @@ const PLANT = process.argv.indexOf('--plant') > 0;
   ok('E2 the line', rec.stands < 2 && rec.comes < 2.5 && five.stands >= 4 && five.comes <= 7 && twelve.stands >= 12 && twelve.stands <= 13 && a.comes === b.comes && a.comes >= twelve.stands && c.comes <= hi12 + 1e-9 && a.comes !== c.comes,
     'recruits ' + rec.stands.toFixed(1) + '/' + rec.comes.toFixed(1) + ', five L5 ' + five.stands.toFixed(1) + '..' + (JB.base_men[String(RS.to_skulls)] * five.weigh).toFixed(1) + ', twelve L10 ' + twelve.stands.toFixed(1) + '..' + hi12.toFixed(1) + '; one key ' + a.comes.toFixed(2) + ' = ' + b.comes.toFixed(2) + ', another ' + c.comes.toFixed(2));
 
+  /* E3 */
+  const M = (PM.most || {}).value || {}, NE = J('records/target/bb/bohemia_enemies.json'), rungs = NE.numbers.grows.value.rungs_max;
+  ok('E3 the most', typeof B.most === 'function' && B.most(13, 12, M) === Math.min(M.cap, Math.round(12 * M.per_man)) && B.most(13, 12, M) > 13 && B.most(13, 5, M) === 13 && B.most(13, 30, M) === M.cap && rungs >= 2,
+    'most ' + JSON.stringify(M) + ': twelve men ' + B.most(13, 12, M) + ', eight ' + B.most(13, 8, M) + ', five ' + B.most(13, 5, M) + '; rungs_max ' + rungs);
   /* the company: twelve killers made the crew screen's own way */
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'b6gate-'));
   cp.execFileSync('node', [path.join(ROOT, 'tools/bohemia_eyes_five_killers.js'), '--men', '12', '--levels', '10', '--kit', 'late', '--n', '1', '--company-only', '1', '--company-out', path.join(tmp, 'co')], { stdio: 'ignore', timeout: 120000 });
@@ -74,6 +85,8 @@ const PLANT = process.argv.indexOf('--plant') > 0;
     await fr.evaluate(SEAT.PROBE);
     const first = await fr.evaluate(SEAT.DOORS, { perAgenda: 2, chases: 6, sweep: 0 });
     const firstLine = await fr.evaluate(() => partyMath('roaming', { x: city.x, y: city.y }).line);
+    const firstMost = await fr.evaluate(() => ({ j3: partyMath('job', { skulls: 3 }).count, cal: partyDays() }));
+    const firstRoad = first.filter(x => x.door === 'road' && x.handed)[0];
     const fLone = first.filter(x => x.door === 'hunt' && x.what === 'crazed_wanderer')[0], fScat = first.filter(x => x.door === 'chase' && !x.handed);
     ok('S6 the first hour: the start crew reads a line under two men, the crazed man still comes, nothing scatters', firstLine && firstLine.stands < 2 && fLone && fLone.handed && !fScat.length,
       'line ' + JSON.stringify(firstLine) + '; the crazed man ' + (fLone && fLone.handed ? 'came, ' + fLone.cap.party.count : 'held off') + '; scattered ' + fScat.length);
@@ -98,6 +111,13 @@ const PLANT = process.argv.indexOf('--plant') > 0;
     ok('S4 the raid: the crew at his gate comes at his line or above', raid && raid.handed && asked(raid) >= floor, raid && raid.handed ? asked(raid) + ' asked, ' + met(raid) + ' ' + raid.cap.party.faction : 'no fight');
     const R = st.R, plain = Math.max(R.min, Math.min(R.max, Math.floor((R.base + R.per_day * (st.days - 1) + R.per_block_from_town * st.dist + R.per_strength * st.strength) * st.mult + 0.5)));
     ok('S5 the plain read: no door, Battle Brothers\' slightly, as before', st.plain === plain, 'partyMath ' + st.plain + ', the formula ' + plain + ' (day ' + st.days + ', ' + st.dist + ' blocks out, x' + st.mult + ')');
+    const most = await fr.evaluate(() => ({ j3: partyMath('job', { skulls: 3 }), j1days: partyMath('job', { skulls: 1 }).days, cal: partyDays() }));
+    const roadDays = road.filter(x => x.handed).map(x => x.cap.party.days), raidDays = raid && raid.handed ? raid.cap.party.days : null;
+    ok('S7 the most and the dress: his three-skull job asks past 13 and within the cap; a crew that comes for him is dressed for him; the start crew as it was',
+      most.j3.count > 13 && most.j3.count <= M.cap && roadDays.length && roadDays.every(x => x >= most.j1days) && raidDays >= most.j1days && most.j1days >= most.cal
+        && firstMost.j3 <= 13 && firstRoad && firstRoad.cap.party.days === firstMost.cal,
+      'twelve: three skulls ' + most.j3.count + ' (over ' + most.j3.over + ', cap ' + M.cap + '); road crews dressed for day ' + roadDays.join('/') + ', the raid ' + raidDays + ', a one-skull job ' + most.j1days + ', the calendar ' + most.cal
+        + '; the start crew: three skulls ' + firstMost.j3 + ', its road crew dressed for day ' + (firstRoad && firstRoad.cap.party.days) + ' (calendar ' + firstMost.cal + ')');
   } finally { await d.close(); }
 
   /* F1 the live fight */
@@ -105,6 +125,11 @@ const PLANT = process.argv.indexOf('--plant') > 0;
   const band = (party, seed) => { ctx.setSeed(seed); F.setup({ auto: true, formation: null, company: G.companyOf(5, 'late'), cap: 12, party, days: party.days }); return F.S.units.filter(u => u.side === 'them'); };
   let b1 = 0, b2 = 0, top = 0;
   for (let s = 1; s <= 12; s++) { b1 += band({ faction: 'bears', count: 13, days: 50, difficulty: 1, over: 1 }, s).length; const x = band({ faction: 'bears', count: 13, days: 50, difficulty: 1, over: 2.5 }, s).length; b2 += x; top = Math.max(top, x); }
+  let e5 = 0, e100 = 0, h5 = 0, h100 = 0;
+  for (let s = 1; s <= 6; s++) { e5 += band({ faction: 'bears', count: 15, days: 5, difficulty: 1, over: 1 }, s).length; e100 += band({ faction: 'bears', count: 15, days: 100, difficulty: 1, over: 1 }, s).length;
+    h5 += band({ faction: 'house', count: 9, days: 5, difficulty: 1, over: 1 }, s).length; h100 += band({ faction: 'house', count: 9, days: 100, difficulty: 1, over: 1 }, s).length; }
+  ok('F2 a beast band follows the days as a gang does: the same count is more animals late, the first week as it was', e100 > e5 && e5 / 6 === 2 && h100 > h5,
+    'bears asked 15: ' + (e5 / 6).toFixed(1) + ' on day 5, ' + (e100 / 6).toFixed(1) + ' on day 100; the House asked 9: ' + (h5 / 6).toFixed(1) + ' -> ' + (h100 / 6).toFixed(1));
   ok('F1 the beast band: past its most it comes as more animals, never past its count', b2 > b1 * 1.5 && top <= 13, '12 bands of bears asked 13: ' + (b1 / 12).toFixed(1) + ' a band at over 1, ' + (b2 / 12).toFixed(1) + ' at over 2.5 (most ' + top + ')');
 
   console.log('\nEVERY FIGHT MATCHES HIS COMPANY: ' + pass + ' passed, ' + fail + ' failed');

@@ -117,7 +117,7 @@ if (require.main === module) (async () => {
     const fr = d.fr;
     await fr.evaluate(D.offTheTown).catch(() => null);
     /* the fight's own rules, read into the map's window (the roll needs them) */
-    for (let i = 0; i < 120; i++) { const ok = await fr.evaluate(() => { try { if (!BohemiaJobDanger.ready()) BohemiaJobDanger.engine(); return BohemiaJobDanger.ready(); } catch (e) { return false; } }).catch(() => false); if (ok) break; await d.page.waitForTimeout(1000); }
+    for (let i = 0; i < 120; i++) { const ok = await fr.evaluate(() => { try { if (!BohemiaJobDanger.ready()) BohemiaJobDanger.engine(); return BohemiaJobDanger.ready() && PARTY_MATH.loaded; } catch (e) { return false; } }).catch(() => false); if (ok) break; await d.page.waitForTimeout(1000); }
     await fr.evaluate(PROBE);
     const S = all.surfaces[surf] = [];
     for (const cf of COMPANIES) {

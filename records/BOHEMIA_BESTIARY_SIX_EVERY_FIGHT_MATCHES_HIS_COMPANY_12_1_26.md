@@ -138,3 +138,57 @@ weighing reads a geared company low, and the math's top (13 bodies, one rung) is
 
 [bb Battle Brothers never feeds a strong company its small bands: they run, and the fights that find you think they can win]
 [analog horror: the band you chase is gone before you reach it, only the tracks and a dropped radio still talking]
+
+## 7. ROUND TWO, BUILD 12/2a BIG COMPANY, BIG BANDS (the coordinator's routine 12/1 23:30: 'his company's weight must read his kit and perks for what they are, the band's ceiling and its men's rungs must rise with it, and the AFTER from his seat must show a geared crew of killers losing men and sometimes losing')
+
+BATTLE BROTHERS FIRST (the library): its strength is levels only, 'Each character is valued at 10 + (level - 1) x 2' (0827_Game Guide L229),
+'gear does not appear to have an impact on roster strength' (0828 L111); a man earns a perk a level, so the perks are in the level. Its
+contract budget is a type base of 40 to 200 x the skulls' roll (70-85 / 95-105 / 105-135%) x 0.94 x (strength / 100)^0.89 held to 0.75..5
+(0827 L214-232), and 'The maximum number and type of enemies is limited by the spawn list used' (L238); its late lists run to 'a
+plethora', 14 and more (0828). It holds a strong player's gear against him by dressing its enemies by the days (BESTIARY 3's A4). The
+library has no unit costs; so the ceiling and the weights are ours, measured on our own fight.
+
+MEASURED (the live fight, both sides on AUTO, 8 to 10 runs a cell; banks/BOHEMIA_BESTIARY_SIX_BIG_COMPANY_BIG_BANDS_12_2_26.json):
+- RUNGS ARE NOT ENOUGH, BODIES ARE: twelve killers of level 10 (late kit, day 90 brigands) beat 13 marauders (over 3, three rungs) 100 in 100
+  with 0.9 men down; 18 brigands won 75; 24 lost 100. The House the same (18: 75, 24: 88).
+- KIT MATTERS, BUT IT ALSO SETS THE DRESS: eight of level 7 in heavier armour (late -> endgame) went 63 -> 88 won against 18 of day 50; at
+  kit_per_armour 0.02 the company reads 14% stronger, but its jobs are dressed for a later day: five killers of level 5 went from day 39 to
+  72 and their ONE-skull job (6 brigands) from a sure win to 63 won, 38 lost; eight of level 7 lost a two-skull job 88 in 100. REJECTED:
+  the kit stays 0.01 (party_math.json roster_strength.kit_bestiary6 says why). Perks: read through the level, Battle Brothers' way.
+- COMBAT 8 (handoffs/COMBAT_THREE.md, the fight's side, five L8 killers): the armour by far (a padded coat and no helmet: 0.17 -> 3.42 down),
+  the defensive perks stacked (all off: 0.17 -> 1.5), and the Beginner door's hit shift (+5/-5: off 0.17 -> 0.92); not the brain. The demo's
+  start reads Beginner (partyMath difficulty 0) in these runs.
+
+BUILT (each where its cause lives; no new patch block, hook or copy in a big page; census unchanged):
+- THE MOST FOLLOWS HIS COMPANY: engine/bohemia_band_stands.js most(base, counted, M): 13 until his men need more, his counted men x
+  party_math.json most.per_man (1.75), never past most.cap (21): twelve men 21, eight 14, five 13. partyMath reads it for the job and the
+  roaming band; the in-page defaults carry it so the first second reads the same.
+- TWO RUNGS: bohemia_enemies.json numbers.grows.rungs_max 1 -> 2 (Battle Brothers: 'past a budget, swap units up').
+- A CREW THAT COMES FOR HIM IS DRESSED FOR HIM: partyMath('roaming', ctx.comes) wears the dress a one-skull contract for him would (the
+  job's own dress), never earlier than the calendar; the hunt's contact asks it too (it had re-read the plain band and lost it).
+- A BEAST BAND FOLLOWS THE DAYS (slices/BOHEMIA_FIGHT.html partyFor): the phase thinning (phaseWorth) now covers beasts: bears asked 15,
+  2 on day 5 (as before), 3 on day 50, 4 on day 100 ('mostly with distance to civilization and time', 0828).
+
+FROM HIS SEAT, AFTER (the demo and the alpha read alike; the doors' asked men, then those bands on the live fight):
+| company | door | asked (dress day) | won | men down | dead |
+|---|---|---|---|---|---|
+| 12 at level 10, day 50 | job 1 skull | 13 (100) | 100 | 0.4 | 0.1 |
+| | job 2 skulls | 19 (100) | 100 | 1.0 | 0.1 |
+| | job 3 skulls | 21, over 1.19 (100) | 90 | 2.4 | 0.7 |
+| | road crew, raid | 14 to 16 (100) | 100 | 0.6 to 1.0 | 0.1 |
+| | bears, job 3 skulls | about 6 bears | 80 | 3.2 | 0.7 |
+| 8 at level 7, day 50 | job 1 / 2 / 3 skulls | 8 / 12 / 14 (84) | 100 / 60 / 10 | 0.6 / 3.4 / 6.2 | 0.3 / 0.6 / 1.2 |
+| | road crew | 9 (84) | 100 | 0.7 | 0.4 |
+| 5 at level 5, day 20 | job 1 / 2 / 3 skulls | 4 / 7 / 9 (39) | 100 / 100 / 90 | 0.1 / 0.5 / 1.0 | 0 / 0 / 0.3 |
+BEFORE (main 7974cffc7, the same companies): every job and road crew of the twelve topped out at 13 and was won 100 in 100 with 0 to 0.4
+down. The road across the valley for the twelve, day 50: one-or-two-man bands 3 of 40 (first build) -> 1 -> 0, the mean 9.5 -> 10.7 -> 12.1.
+
+STILL OPEN, NAMED: (1) the bulls stay soft (count_scale 0.2: 4 bulls for 19 asked, won 100, nobody down); TUNING's with FACTIONS. (2) Eight
+of level 7's three-skull job wins 10 in 100 (dressed for day 84): hard, close to impossible (rule 500); it was so before this build (13 at
+over 1.1); TUNING's and JOBS' to weigh (the dress ahead, job_bb.dress_ahead). (3) 33 men on one board on a phone: PLUMBER to measure
+(rule 484); most.cap is the knob. (4) The Beginner hit shift (COMBAT 8's (3)) is DIFFICULTY's.
+GATES: EVERY FIGHT MATCHES HIS COMPANY 12/0 (E3 the most, S7 the most and the dress, F2 the beasts follow the days); THE ENEMY GROWS 9/0;
+THE HEALER IS MET 13/0; THE ROSTER SCALES THE ENEMY 6/0; A HUNT FITS THE CREW 5/0; A FEW NOT TWELVE 7/0 (5/2 with four browsers at once, 7/0
+alone); DEMO BUILD 25/0. Red on main without this build: THE JOB'S STARS S4 (4/1, the same alone on a worktree of 521b9d1f1).
+VOTE bestiary6-big-company-big-bands-12-2 (records/target/BESTIARY6_BIG_COMPANY_BIG_BANDS_12_2.webp: the demo, his twelve against the
+three-skull job's 21, the board at the bell, and the numbers).

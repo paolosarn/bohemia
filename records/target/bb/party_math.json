@@ -14,7 +14,8 @@
   },
   "kit_ours": "JOBS 2 11/27 (rule 491(e), Paolo: 'one number from every man's level and kit'): Battle Brothers counts men and levels only (GROK_60: 'Gear does not count'); ours adds each man's armour, head and body durability together (records/target/bb/armor.json), at kit_per_armour a point: a rag kit (40) +0.4, a middling kit (210) +2.1 (one level), the best kit (600) +6 (three levels). MEASURED (tools/bohemia_world_most_jobs_fit.js --kit 1, n 24): at 0.02 nine men of level 5 in mail won a two-star job 4 in 100 and a three-star never (the dress ran to day 67); at 0.005 nothing moved; at 0.01 one star 96, two 75, three 29 (some easy, most fair, one to sweat for, rule 491(b)). Draft: TUNING's and BESTIARY 3's call",
   "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz bb_all/0828_Game Mechanics.txt:105,111; reference/library/grok/GROK_60_ENEMY_MATH_2026_10_02.md",
-  "quote": "the strength of your roster (which equals a sum of individual strengths [10 + 2*(lvl-1)] of 12 strongest brothers) / (GROK_60) Peasant militia and manhunters use 14"
+  "quote": "the strength of your roster (which equals a sum of individual strengths [10 + 2*(lvl-1)] of 12 strongest brothers) / (GROK_60) Peasant militia and manhunters use 14",
+  "kit_bestiary6": "BESTIARY 6 12/1 (the coordinator's routine, rule 502: 'his company's weight must read his kit and perks for what they are'). MEASURED on the live fight (tools/bohemia_eyes_five_killers.js, both sides on AUTO): kit matters: the same eight men of level 7 in heavier armour (late -> endgame) went from 63 to 88 wins in 100 against 18 brigands of day 50. But the weight also sets the DRESS (a job is dressed for the day a company that strong stands, job_bb.dress), and at 0.02 five killers of level 5 read 132 instead of 111, their jobs dressed for day 72 instead of 40, and a ONE-skull job (6 brigands) went from a 98-in-100 clean win to 63 won, 38 lost; eight of level 7 lost a two-skull job 88 in 100. At 0.01, with the dress, the fight lands where the stars say for five and eight killers; what twelve could not feel was the most (13), see 'most'. So the kit stays at 0.01. PERKS are read through the level, Battle Brothers' way (a man earns one a level; gear and perks are not in its strength, bb_all/0828). Draft: TUNING's."
  },
  "count_words": {
   "value": [
@@ -461,5 +462,14 @@
   },
   "pack_flat_why": "the flat four fifths a hunt's pack was before (WORLD's 'a beast fights harder than a man, so a pack is four fifths of a crew job's count'), moved out of the code into this file: a beast the table does not cost keeps it, and a costed beast's kills are asked in its cost over this",
   "split_why": "JOBS 11/10 (rule 443(c)): Battle Brothers' contract type carries the whole job in one base value (bb_all/0827), so a job of N same fights (a defence's waves, a caravan's raids, a patrol's bands) splits one contract: each fight is this share of the contract's count (one fight keeps the whole; two 0.65 each, 1.3 in all; three 0.5 each, 1.5 in all: more fights stay a bigger job, never two or three jobs). MEASURED before (the 11/10d survey): each wave took the whole count and a new crew of three lost 19 in 100 of its defences; the after is in records/BOHEMIA_JOBS_MORE_CONTRACT_KINDS_THE_BATTLE_BROTHERS_WAY_11_10_26.md"
+ },
+ "most": {
+  "value": {
+   "per_man": 1.75,
+   "cap": 21
+  },
+  "ours": true,
+  "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz bb_all/0827_Game Guide.txt L238 ('The maximum number and type of enemies is limited by the spawn list used (the difficulty doesn't scale indefinitely)'); bb_all/0828_Game Mechanics.txt (the count words to 'A plethora', 14+)",
+  "why": "BESTIARY 6 12/1 (rule 502, the coordinator's routine: 'the band's ceiling and its men's rungs must rise with it'). A band's most was 13 for every company (job.max, roaming.max), so twelve killers of level 10 met at most thirteen men and the over went into one rung: MEASURED on the live fight, thirteen marauders lost to them 100 in 100 with one man down; eighteen brigands won 25 in 100 (day 90), twenty-four 100 in 100. Now the most is the base until his company needs more: his counted men x per_man (1.75: twelve men 21, eight men 14, five and fewer 13), never past cap (21: the fight holds the grid at 36 to 40 against animals, rule 117(e); what more bodies cost on a phone is PLUMBER's to measure, rule 484). engine/bohemia_band_stands.js most. Draft: TUNING's and DIFFICULTY's."
  }
 }

@@ -45307,7 +45307,7 @@ function mapContact(){
     var H = HUNT; HUNT = null; HUNT_FLEE = null; PARTY_SEL = null; PARTY_CHASE = null; try{ delete H.hold; }catch(_e){}
     var roster = []; for(var i = 0; i < H.count; i++) roster.push({ arch: H.arch });
     var w = [city.x, city.y]; try{ w = roadWhere(); }catch(_e){}
-    var party = null; try{ party = partyMath('roaming', { x: city.x, y: city.y }); party.count = H.count; party.word = partyWord(H.count); }catch(_e){}
+    var party = null; try{ party = partyMath('roaming', { x: city.x, y: city.y, comes: true, key: 'hunt:' + ((H.ev && H.ev.id) || '') + ':caught' }); party.count = H.count; party.word = partyWord(H.count); }catch(_e){}   /* BESTIARY 6: the crew that came for him, dressed for the company it came for; its count the one it set out with */
     var ok = false;
     try{ ok = cityHandOver({ type: 'BOHEMIA_CITY_ENCOUNTER', label: H.name, faction: null, draft: true, roster: roster, party: party,
       street: true, why: 'road:' + (H.ev && H.ev.id) + ':caught', at: { gx: w[0] | 0, gy: w[1] | 0 }, __hunt: H }); }catch(_e){}   /* __MEET_BEFORE_YOU_FIGHT__: FALL BACK puts them back */
@@ -45787,7 +45787,7 @@ var PARTY_MATH = { roster_strength: { value: { per_man: 10, per_level: 2, strong
   count_words: { value: [{ word: 'A FEW', lo: 2, hi: 3 }, { word: 'SOME', lo: 4, hi: 6 }, { word: 'MANY', lo: 7, hi: 10 }, { word: 'LOTS', lo: 11, hi: 13 }, { word: 'A PLETHORA', lo: 14, hi: 99 }] },
   day_cap: { value: 100 }, difficulty_by_pick: { value: { 'new': 0, seen: 1, out: 2 } }, difficulty_count_mult: { value: [0.85, 1, 1.15, 1.3] },
   job: { value: { strength_per_enemy: 10, skull_mult: { '1': 0.8, '2': 1.0, '3': 1.3 }, min: 2, max: 13 } },
-  roaming: { value: { base: 2, per_day: 0.1, per_block_from_town: 0.1, per_strength: 0.01, min: 2, max: 13, stands: { from_skulls: 1, to_skulls: 2, never_runs: ['caravan'] } } }, loaded: false,
+  roaming: { value: { base: 2, per_day: 0.1, per_block_from_town: 0.1, per_strength: 0.01, min: 2, max: 13, stands: { from_skulls: 1, to_skulls: 2, never_runs: ['caravan'] } } }, most: { value: { per_man: 1.75, cap: 21 } }, loaded: false,
   job_bb: { value: { k: 0.94, exp: 0.89, mult_min: 0.75, mult_max: 5, base_men: { '1': 4, '2': 6, '3': 8 }, dress: [[30, 1], [84, 20], [162, 50], [288, 90]] } } };   /* the file's numbers until it loads */
 try{ fetch('../records/target/bb/party_math.json').then(function(r){ return r.json(); }).then(function(j){ j.loaded = true; PARTY_MATH = j; }).catch(function(){}); }catch(_e){}
 function partyV(k){ return PARTY_MATH[k] && PARTY_MATH[k].value; }
@@ -45866,8 +45866,14 @@ function partyMath(kind, ctx){
        one or two enemies'): the line his company reads (engine/bohemia_band_stands.js); a band that COMES for him (ctx.comes: the road
        crew that stops him, the crew hunting him, the crew at his gate) is one that thinks it can take him, never under it */
     var __line = null; try{ __line = BohemiaBandStands.line({ str: str, jobBB: partyV('job_bb'), roaming: P, company: (ctx.strength == null && window.__COMPANY_STRENGTH) || null, mult: mult, key: ctx.key, day: days }); }catch(_e){}
-    if(__line && ctx.comes && n < __line.comes) n = __line.comes; }
+    if(__line && ctx.comes && n < __line.comes) n = __line.comes;
+    /* and it comes dressed for the company it thinks it can take (BESTIARY 6 12/1, second round): the dress a contract for him would wear
+       (the job's own dress, job_bb.dress and dress_ahead), never earlier than the calendar. MEASURED: twelve killers of level 10 on day 50
+       met 16 and 17 brigands dressed for day 50 and won 100 in 100 with nobody down */
+    if(__line && ctx.comes){ try{ var __jd = partyMath('job', { skulls: (P.stands && P.stands.from_skulls) || 1 }).days; if(__jd > days) days = __jd; }catch(_e){} } }
   var mx = (kind === 'job' && P.max_by_difficulty && P.max_by_difficulty[dif]) || P.max;   /* __THE_THREAT_MEETS_THE_COMPANY__: the job's most, by level (party_math.json job) */
+  /* BESTIARY 6 12/1 (rule 502): the most follows his company past its base (engine/bohemia_band_stands.js most, party_math.json most) */
+  try{ if(ctx.strength == null && window.BohemiaBandStands){ var __cs = window.__COMPANY_STRENGTH; mx = BohemiaBandStands.most(mx, (__cs && __cs.counted) || crewCount(), partyV('most')); } }catch(_e){}
   var __raw = n; n = Math.max(P.min, Math.min(mx, Math.floor(n + 0.5)));
   /* rule 491(a): what the math wanted past the most rides to the fight, which sends that many men up a rung */
   var __gw = (partyV('job_bb') || {}).grows, over = (__gw && n > 0 && __raw > n + 0.5) ? +Math.max(1, __raw / n).toFixed(3) : 1;

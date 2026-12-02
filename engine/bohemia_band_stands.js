@@ -57,5 +57,16 @@
     if (agenda && (S.never_runs || []).indexOf(agenda) >= 0) return false;
     return !!(pm && pm.line && (n | 0) < pm.line.stands);
   }
-  root.BohemiaBandStands = { read: read, line: line, weaker: weaker };
+  /* THE MOST FOLLOWS HIS COMPANY (BESTIARY 6 12/1 second round, the coordinator's routine 'his company's weight, the band's ceiling and
+     its rungs', rule 502; Battle Brothers: 'The maximum number and type of enemies is limited by the spawn list used', bb_all/0827_Game
+     Guide.txt L238, and its late lists run to 'a plethora', 14 and more, bb_all/0828). MEASURED (the live fight, both sides on AUTO,
+     records/BOHEMIA_BESTIARY_SIX_EVERY_FIGHT_MATCHES_HIS_COMPANY_12_1_26.md s7): twelve killers of level 10 beat thirteen marauders 100 in
+     100 with one man down, and lose to twenty-four; bodies, not rungs, are what a big company feels. So a band's most is the base (13)
+     until his company is big enough to need more: his men x M.per_man, never past M.cap (what a phone's board carries, PLUMBER's to
+     measure). M: party_math.json most. counted: the men his strength counted. */
+  function most(base, counted, M) {
+    if (!M || !(M.per_man > 0) || !(counted > 0)) return base;
+    return Math.max(base, Math.min(M.cap || base, Math.round(counted * M.per_man)));
+  }
+  root.BohemiaBandStands = { read: read, line: line, weaker: weaker, most: most };
 })(typeof window !== 'undefined' ? window : this);

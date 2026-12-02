@@ -1545,8 +1545,11 @@ const FIGHT = (function () {
        a beast's pack takes it as more animals (BESTIARY 6, below), never a rung */
     const beastF = Object.keys(raw).every(function (k) { return !!R('ours.beast_looks')[k]; }), csc0 = (T.count_scale || {})[p.faction];
     /* the thinning follows the phase (numbers.kit_tier.thinning_follows): set in the first phase against that phase's brigands, it moves
-       with the brigands' growth over the faction's own, both read off the mixes by the wiki's XP; a beast's is its own */
-    const csc = csc0 && !beastF ? csc0 * phaseWorth(p.faction, phase) : csc0;
+       with the brigands' growth over the faction's own, both read off the mixes by the wiki's XP; a beast's too (BESTIARY 6, below) */
+    /* BESTIARY 6 12/1 (rule 502): a beast band follows the phase too (Battle Brothers' roaming bands scale 'mostly with distance to
+       civilization and time', bb_all/0828): its own worth does not grow with the days while the brigands' does, so the same count is more
+       animals late (MEASURED: twelve killers of level 10 met 3 and 4 bulls for a crew of 15 and 19, day 100) */
+    const csc = csc0 ? csc0 * phaseWorth(p.faction, phase) : csc0;
     /* THE BAND THAT STANDS (BESTIARY 6 12/1, VAMILY rule 502(b)): a beast band takes what the math wanted past the most as more of
        itself, the only way it grows (it has no rung to climb): MEASURED BEFORE, twelve killers of level 10 met two bears on a crew the
        math wanted at 18 (13 x 0.15, capped), so a bear band never passed two whatever his company; never past the band's own count */
