@@ -48,7 +48,7 @@ THE PATCH LAYERS ONLY GO DOWN now names the lane and commit behind every new blo
 Moved to their files this round, the same game by THE GOLDEN PAGE: the resort and casino generators (155 pasted-module pairs left).
 records/BOHEMIA_PLUMBER_NINE_THE_PUBLISHERS_READ_11_27_26.md s10
 
-UI SIX (ui-six-01gkdyus): 12/2 LATEST -- BUILD 12/2r - THE ROUND READS (8897026d0) and 12/2s - ONE DOOR, ONE GROW, BUILT, NOT YET SEEN. Its block is handoffs/UI_FOUR.md.
+UI SIX (ui-six-01gkdyus): 12/2 LATEST -- HANDOFF READY. 12/2t THE BAG AND THE MAN (rule 508: the crew screen's one BAG / LEVEL UP flip, fc76e0de4), 12/2r THE ROUND READS (8897026d0), 12/2s ONE DOOR, ONE GROW; all BUILT, NOT YET SEEN. Its block is handoffs/UI_FOUR.md.
 In a town the phone's top line: a man, a pinned note (its jobs), a crate, lit for what came in since his last visit, else the days; a padlock where
 the bosses wait; a tap says it; the map's plate says NEW WORK. On WORLD 19's and JOBS 3's clock (this lane's own copy dropped, rule 495). Gate THE ROUND READS 21/0.
 Same round, 12/2s ONE DOOR, ONE GROW (row 779): the loot screen grows in once (MOTION's door), not twice. Gate ONE DOOR, ONE GROW 10/0.

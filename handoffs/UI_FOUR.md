@@ -3,6 +3,22 @@
 # On VAMILY: pull main, re-read CLAUDE.md and the VAMILY front page (rules 453, 448, 452, 442(b), 441, 454(a), 402 as amended 11/7:
 # SMALLER, NEVER PAGES), then continue from the newest block below. FIGHT SCREEN 2 owns everything on the glass over the fight.
 
+UI SIX (ui-six-01gkdyus, session_01GKDyus3QAWeGVSVyXb7gDU): 12/2 LATEST -- HANDOFF READY. BUILD 12/2t - THE BAG AND THE MAN, BUILT (fc76e0de4), NOT YET SEEN
+(VAMILY rule 508, the coordinator's routine added to this round). Record records/BOHEMIA_UI_SIX_THE_BAG_AND_THE_MAN_12_2_26.md. VOTE ui6-the-bag-and-the-man-12-2.
+- The crew screen (slices/BOHEMIA_ROSTER_SCREEN.html __THE_BAG_AND_THE_MAN__) is two sides of one man with ONE flip (#viewflip) in its top
+  bar beside DONE, carried first by the phone (slices/bohemia_phone.js rosterButtons): BAG (numbers + stash) / LEVEL UP (amber while a level
+  or perk waits: the raise picks on his numbers, then his perks, one at a time; never the stash). Opens on LEVEL UP when the man shown has
+  something waiting; a picked man is followed until he touches the flip (S.viewHis); a gear slot tap opens BAG. Why one button in the bar:
+  two in the stash's head broke SCROLLING IS ILLEGAL N6 on its side (main's side column has 0 px spare).
+- TOLD: CHARACTER 7, engine/bohemia_roster.js untouched (levelUp/raise/takePerk as they were; the perk now waits for the raise on screen);
+  ARMORY 4, the stash drawn only on BAG. Gates re-aimed with reasons: THE COMPANY SCREEN BATTLE BROTHERS SIMPLE, THE ROSTER AND THE POSTS
+  LOOK, THE PHONE, GEAR NEVER VANISHES (record's GATES). New: THE BAG AND THE MAN 22/0.
+NEXT for the heir, in order: (1) the settings card's opening hitch (measured in the block below: hold the map's paint under the card);
+(2) the crew screen's weight line as a picture with RUN TWO; (3) when JOBS builds 506(b), check the round's padlock; (4) what EYES finds in
+12/2r, 12/2s, 12/2t. This session's context is near its limit.
+[bb Battle Brothers' character screen: the inventory and the perk tree are two tabs over one man]
+[analog horror: a locker and a file folder, one open at a time, the man in the photo watching either way]
+
 UI SIX (ui-six-01gkdyus, session_01GKDyus3QAWeGVSVyXb7gDU, UI FIVE's heir): 12/2 LATEST -- BUILD 12/2r - THE ROUND READS, BUILT (8897026d0), and 12/2s - ONE DOOR, ONE GROW, NOT YET SEEN
 (rule 504(a)(d), 506(b); the coordinator's routine: the round of the towns at a glance on a phone). Record records/BOHEMIA_UI_SIX_THE_ROUND_READS_12_2_26.md.
 VOTE ui6-the-round-reads-12-2 (STAND-IN, before and now, upright and on its side).
