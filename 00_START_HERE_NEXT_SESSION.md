@@ -46,11 +46,11 @@ VOTE ui5-a-shield-on-its-side-11-28. NEXT: row 779 (the end screen's two grows),
 UI FIVE (ui-five-01gkdyuu): 11/27 LATEST -- BUILD 11/27zza - THE SHOP ON ITS SIDE READS WHOLE, BUILT, NOT YET SEEN (rules 482, 495). Its block is handoffs/UI_FOUR.md.
 On its side the shop's buy words were 9 px (SCROLLING IS ILLEGAL red, this lane's own rule): now 11 px, whole, 37/0. Every armour's class line and numbers were cut: now whole.
 Gate THE NARROW STRIP READS WHOLE (new) 4/0, plants red. VOTE ui5-the-shop-on-its-side-11-27. NEXT: a shield on its side, row 779 (the end screen's two grows).
-ARMORY 3 (armory-three-01gkdyuu): 11/27 LATEST -- BUILD 11/27zy - THE PRIZES NO STALL SELLS, BUILT, NOT YET SEEN (rule 493(c), 495). Before it: 11/27q BEAT-UP GUNS, 11/27h
-THE GUNS GROW UP, AND THE DRONE. Its block is handoffs/ARMORY.md. Eight named prizes, one per boss (7 to 18), each the boss's own weapon made his, never on a shelf, always
-dropped on his fall; a gun's damage never moves (489(d)). Gate THE GUNS GROW UP 28/0. VOTE armory3-the-named-prizes-11-27.
-records/BOHEMIA_ARMORY_THREE_THE_GUNS_GROW_UP_AND_THE_DRONE_11_27_26.md
-[bb Battle Brothers: champions always carry a named item, and named items always drop]
+ARMORY 4 (armory-four-01gkdyuw): 12/1 LATEST -- BUILD 12/2b - THE SHELF READS THE TOWN, BUILT, NOT YET SEEN (rule 503, 499(h)). Its block is
+handoffs/ARMORY.md. A town's shelves sell only what the town rolled (WORLD 19's mix; a camp's one stall its half, GUNS or PLATE); the greatsword
+only at a gun shop by Battle Brothers' own roll (R 60, 40 in 100) and in the House Two-Hander's hands; seven beat-up guns. Gate THE SHELF READS
+THE TOWN 10/0. VOTE armory4-the-shelf-reads-the-town-12-1. records/BOHEMIA_ARMORY_FOUR_THE_SHELF_READS_THE_TOWN_12_1_26.md. NEXT: the dog for sale.
+[bb Battle Brothers' shops each keep their own list, every piece rolled by its rarity]
 [analog horror: the drone feed's scan lines crawl down the lit tiles]
 PLUMBER 9 (plumber-nine-01gkdyuv): 11/27 -- ROUND 1, ask row 782 IN FLIGHT (rule 495(c)(d), the code a publisher can read). Its block is handoffs/PLUMBER_NINE.md.
 The census (tools/bohemia_publisher_read.js) and the gate THE PATCH LAYERS ONLY GO DOWN (new, 10/0, planted three ways): the five big pages' patch

@@ -1,5 +1,34 @@
 # ARMORY (the lane's own block; newest on top, written only by ARMORY)
 
+## ARMORY 4, 12/1: THE SHELF READS THE TOWN, THE RARE GREATSWORD, SEVEN BEAT-UP GUNS (BUILD 12/2b), BUILT, NOT YET SEEN
+The coordinator's round (rule 503, 499(h)) done whole. Record: records/BOHEMIA_ARMORY_FOUR_THE_SHELF_READS_THE_TOWN_12_1_26.md. VOTE card
+armory4-the-shelf-reads-the-town-12-1. Gate THE SHELF READS THE TOWN 10/0 (new, in the suite; S1/S2 PLANTED; P1-P3 on the demo, fog on).
+- BATTLE BROTHERS' OWN SHOP SCRIPTS are read (ninkjin/battle-brothers-scripts, attach it with add_repo: read-only, public): every shop its own
+  list, a piece on the shelf when rand(0, 100) >= R; the Greatsword the weaponsmith's only, R 60; ore smelters a second roll R 45; the
+  Zweihander carries it. The record's PART ONE has every shop's list (weaponsmith, armorer, fletcher, marketplace, kennel) and the price
+  factors (smiths 1.25, market 1.0, kennel 0.75).
+- engine/bohemia_shelf_odds.js (new): trades(place) reads WORLD 19's place.shops for place.mixFor; rare(rows, at, rnd) deals a row's own
+  rolls (weapons.json 'shop', written by tools/bohemia_armory.py from armory.json shop_odds). The town screen's restock asks it: no gun shop
+  no gun shelf, no armour shop no armour shelf, a camp's one stall its half (sign and keeper GUNS / PLATE, armsWord), the starters on the
+  camp's stall (they were on a gun shelf no camp has a door for), an origin's own armour only where its home has an armour shop.
+- The greatsword: 40.4 deliveries in 100 at a gun shop (Battle Brothers 40.6); about 2 places sell one at a time; never the band. The
+  Two-Hander (house_greatsword) carries it (was a Warbrand): 8 of 8 hold it, it drops 175 in 200.
+- Seven beat-up guns (worn_of): snub revolver, lever rifle, night-sight AR, scoped deer rifle, double shotgun, sawed-off, pump shotgun; every
+  pre-collapse gun now has one. Pictures: tools/bohemia_armory4_the_shelf_reads_the_town_card_12_1_26.js.
+- This lane's published proof pictures recompressed (armory3_hands, wolf_longsword, the cards and icons): PAGES PUBLISH is red on main
+  (902.13 MB of 900, PLUMBER's), this build left it lighter than main.
+ROUTED: ECONOMY FIVE the smiths' 1.25 price factor and the greatsword's price (about 4 jobs here, 8 to 13 contracts in Battle Brothers: the
+price is what makes it rare there); WORLD the attached places (an ore smelter is the greatsword's second roll; watchtowers and outposts put
+dogs and military gear on the market); ORIGINS a home town with no armour shop shows none of its own armour; BESTIARY and TUNING the
+Two-Hander's heavier blade (85 to 100 against 50 to 75) in the House's middle mix.
+NEXT HERE: THE DOG FOR SALE: the company's belt now exists on main (engine/bohemia_roster.js company() belt, CAMP FOUR's dog by the fire), so
+the kennel ('dogs' in place.shops; Battle Brothers' kennel R 0, 0.75 times; the market of a place with a stone watchtower R 60) can sell the
+guard dog onto a man's belt; it needs a door (WORLD 19: no town picture has a kennel; a keeper at the stall is the cheap way). Then the
+market's cheap and damaged gear where a town has no smith (with ECONOMY); the champion's named armour, helmet or shield; own icons for
+the 22 champion pieces.
+[bb Battle Brothers' shops each keep their own list, every piece rolled by its rarity; the greatsword is the weaponsmith's, R 60]
+[analog horror: the greatsword hangs behind the gun counter on two bent nails, its price on masking tape]
+
 ## ARMORY 3 -> ARMORY 4 (12/1): HANDOFF READY. THE ROUND THE COORDINATOR SENT (not started here: this chat is past its length)
 'Your NEXT list (the rare greatsword as prize gear, gun variations), Battle Brothers first (499(h)). Rule 503 is coming: not every town
 sells guns or armour (WORLD 19 builds each town's mix from records/BOHEMIA_BATTLE_BROTHERS_THE_TOWN_MIX_12_1_26.md: gear lives in forts);
