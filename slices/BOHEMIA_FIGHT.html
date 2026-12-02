@@ -14405,9 +14405,17 @@ function frame(now) {
 function frameErr(e, now) { if (!UI.lastErr || now - UI.lastErr > 2000) { UI.lastErr = now; setTimeout(function () { throw e; }); } }
 const MET_KEY = 'bohemia.fight.met.v1', MET_KINDS_KEY = 'bohemia.fight.met_kinds.v1';
 function start() {
-  const o = window.FIGHT_OPTS || {};
+  /* THE ORDERS ARE READ, NEVER WRITTEN BACK (PLUMBER 11, 12/1/26, VAMILY rule 507, Paolo 12/1: 'I can't do two successful battles in a
+     row without a crash'). The orders are the shell's object (NF.opts, the camp board's, the alpha's warm-up's), and the shell keeps it.
+     start() wrote into it, and since BESTIARY 5's 11/30g THE HEALER IS MET one of the writes was an array made on this page (o.metKinds,
+     read from the phone's storage here): an object keeps the page that made it alive, so every fight's whole page (its document, its
+     pictures, its heap) stayed alive behind the shell after the fight closed. MEASURED (tools/bohemia_his_path.js, the demo upright, one
+     fight after another): one more document and about 11 MB more heap left behind every fight, the iPhone's count over its 768 MB by
+     the sixth fight; bisected over the 44 builds since 11/28 to 26f150ab0. The fight now works on its own copy of the orders and the
+     shell's object is never written by this page; UI.startedWith keeps the shell's own (the shell compares it: a fight starts once). */
+  const given = window.FIGHT_OPTS || {}, o = Object.assign({}, given);
   window.__FIGHT_T = { start: performance.now() };   /* the start's own clock (bakeBoard adds its steps) */
-  UI.startedWith = o;   /* __A_FIGHT_STARTS_ONCE__ (PLUMBER 8, 11/22): the orders this start read, so the shell starts it again only when they were not its own */
+  UI.startedWith = given;   /* __A_FIGHT_STARTS_ONCE__ (PLUMBER 8, 11/22): the orders this start read, so the shell starts it again only when they were not its own */
   if (o.seed !== undefined) SEED = o.seed >>> 0;
   /* FINISHER 11/2 (rule 233, the game's __THE_FIGHT_SAVES_AT_ITS_START__): o.deal deals the ground and the lineup from a kept die, so a
      fight the page died in opens again on the same board; the dice after the deal roll fresh (a reload is a new try, never a replay) */

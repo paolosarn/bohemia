@@ -1,0 +1,69 @@
+#!/usr/bin/env node
+/* __BOHEMIA_SOLO__ -- THIS GATE READS THE BROWSER'S MEMORY, SO IT RUNS WITH THE BOX TO ITSELF (gates/bohemia_gates.py reads the marker).
+   ============================================================================
+   TWO FIGHTS AND TEN TOWNS (PLUMBER 11, 12/1/26; VAMILY rule 507(c), Paolo 12/1: 'I can't do two successful battles in a row without a
+   crash, and that includes leaving in and out of cities too'; rule 484(a) as amended: on his iPhone a crash is Safari ending the tab
+   for memory). records/BOHEMIA_PLUMBER_ELEVEN_TWO_FIGHTS_AND_TEN_TOWNS_12_1_26.md.
+   WHAT BROKE (measured with tools/bohemia_his_path.js, bisected over the 44 builds since 11/28 to 26f150ab0, BUILD 11/30g): the fight
+   wrote an array made on its own page into the shell's orders object (o.metKinds), the shell keeps that object, and an object keeps
+   the page that made it alive: every fight's whole page stayed behind it, one more document and about 11 MB more heap a fight, the
+   iPhone's count over its 768 MB by the sixth fight. Fixed at the source (BOHEMIA_FIGHT.html start(): the orders are read, never
+   written back). This gate walks HIS PATH on the demo upright (the shared walker, tools/bohemia_his_path.js): two fights in a row, five
+   towns in and out, two fights in a row, five towns (4 fights, 10 town visits; the way into each fight on the CPU slowed 4x), counting
+   after every step:
+     W1 the whole path walked: every fight came and came home, every town opened and closed
+     C1 NO CRASH, NO RELOAD: the page never died and never loaded again
+     L1 NOTHING CLIMBS, THE DOCUMENTS: the second fight of the second pair leaves no more alive than the first of it, and five towns in
+        a row leave no more than the fight before them (the leak added one at EVERY fight; measured with the fix, the way in slowed 4x:
+        15 17 | 17 x5 | 19 19 | 19 x5, two added at the second fight and at the first after the towns, none at the fourth or in any
+        town; at 1x 16 18 then 18 flat over six more fights and four towns. Whether that step recurs over a longer slowed walk is
+        unmeasured: the next PLUMBER's)
+     L2 NOTHING CLIMBS, THE HEAP: the same two spans, at most 8 MB each (measured 1 and 5; the leak added about 11 MB a fight)
+     L3 NOTHING CLIMBS, THE CANVASES LEFT BEHIND: at most 12 megapixels more from the second fight to the last step (measured 8.4 to 8.9
+        over twelve steps: the painter's tile cache filling to its own 28 MB budget; a ratchet, it may only come down)
+     B1 THE IPHONE BUDGET (printed, judged by TWENTY FIGHTS C4 and C5): every step's most, every live picture and the canvases
+     P1 PLANT the class of the leak (an object made on the fight's page kept by the shell, __PLANT_A_PAGE_KEPT): L1 reads red
+   About 8 minutes. node gates/two_fights_and_ten_towns_gate.js [--no-plant]
+   ============================================================================ */
+'use strict';
+const path = require('path');
+const ROOT = path.dirname(__dirname);
+const HP = require(path.join(ROOT, 'tools', 'bohemia_his_path.js'));
+const IC = require(path.join(ROOT, 'tools', 'bohemia_iphone_count.js'));
+let pass = 0, fail = 0;
+const ok = (n, c, w) => { if (c) pass++; else fail++; console.log((c ? '  ok   ' : '  FAIL ') + n + (w != null ? '  [' + w + ']' : '')); };
+const DOCS_UP = 1, HEAP_MB = 8, CANVAS_MPX = 12;
+const PLAN = ['fight', 'fight', 'town', 'town', 'town', 'town', 'town', 'fight', 'fight', 'town', 'town', 'town', 'town', 'town'];
+/* the plant: every fight page, as it opens, hands the shell an object made on its own page and the shell keeps it (the leak's class) */
+const PLANT = "if (/BOHEMIA_FIGHT/.test(location.pathname)) addEventListener('load', function () { try { var T = window.top; (T.__PLANT_A_PAGE_KEPT = T.__PLANT_A_PAGE_KEPT || []).push({ from: location.pathname }); } catch (e) {} });";
+
+const judge = (R) => { const g = R.filter(r => !r.err), f2 = g.filter(r => r.kind === 'fight')[1], last = g[g.length - 1]; return { g, f2, last }; };
+
+(async () => {
+  const a = process.argv.slice(2);
+  const R = await HP.walk({ steps: PLAN, throttle: 4, label: 'demo' });
+  const { g, f2, last } = judge(R);
+  const walked = g.length === PLAN.length && !R.some(r => r.err);
+  ok('W1 the whole path walked: ' + PLAN.filter(s => s === 'fight').length + ' fights (two in a row, twice) and ' + PLAN.filter(s => s === 'town').length + ' town visits, in his order', walked, (R.filter(r => r.err)[0] || {}).err || g.length + ' steps');
+  ok('C1 NO CRASH, NO RELOAD over the path', R.crash() === 0 && g.every(r => r.loads === (g[0] || {}).loads), 'crashes ' + R.crash() + ', page loads ' + R.loads());
+  /* the spans: the second fight of a pair against the first; five towns against the fight before them */
+  const F = g.filter(r => r.kind === 'fight'), Tn = g.filter(r => r.kind === 'town'), f3 = F[2], f4 = F[3], t5 = Tn[4], t10 = Tn[9];
+  const spans = walked ? [['the second fight of the second pair', f3, f4], ['five towns after the first pair', f2, t5], ['five towns after the second pair', f4, t10]] : [];
+  ok('L1 NOTHING CLIMBS, THE DOCUMENTS: a second fight in a row and five towns in a row add none (+' + (DOCS_UP - 1) + ')', walked && spans.every(x => x[2].docs <= x[1].docs + DOCS_UP - 1),
+    spans.map(x => x[0] + ' ' + x[1].docs + ' -> ' + x[2].docs).join('; ') + ' (' + g.map(r => r.docs).join(' ') + ')');
+  ok('L2 NOTHING CLIMBS, THE HEAP: the same spans grow it at most ' + HEAP_MB + ' MB each', walked && spans.every(x => x[2].heap - x[1].heap <= HEAP_MB), spans.map(x => x[1].heap + ' -> ' + x[2].heap).join('; ') + ' MB');
+  ok('L3 NOTHING CLIMBS, THE CANVASES LEFT BEHIND: at most ' + CANVAS_MPX + ' megapixels more from the second fight to the last step', !!f2 && !!last && last.mp - f2.mp <= CANVAS_MPX, f2 && last ? f2.mp + ' -> ' + last.mp + ' Mpx (' + f2.n + ' -> ' + last.n + ' canvases)' : 'not walked');
+  const pkAll = g.reduce((q, r) => Math.max(q, (r.pk || {}).all || 0), 0), pkCv = g.reduce((q, r) => Math.max(q, (r.pk || {}).cv || 0), 0);
+  console.log('  B1 (printed) THE IPHONE BUDGET over the path: every live picture at its most ' + Math.round(pkAll) + ' MB of ' + IC.BUDGET_ALL_MB + ', the canvases ' + Math.round(pkCv) + ' MB of ' + IC.BUDGET_CANVAS_MB
+    + ' (TWENTY FIGHTS C4 and C5 judge it); by step: ' + g.map(r => r.kind[0] + Math.round((r.pk || {}).all || 0)).join(' '));
+  const top = g.filter(r => r.pk && r.pk.whoAll).sort((x, y) => y.pk.whoAll.sum - x.pk.whoAll.sum)[0];
+  if (top) console.log('  WHO at the biggest step\'s most (' + top.kind + ' ' + top.k + ', ' + Math.round(top.pk.whoAll.sum) + ' MB):\n' + IC.whoLines(top.pk.whoAll, 4));
+  if (!a.includes('--no-plant')) {
+    const Q = await HP.walk({ steps: ['fight', 'fight', 'fight', 'fight', 'fight', 'town'], throttle: 1, arm: PLANT, label: 'the plant', log: false });
+    const q = judge(Q);
+    const QF = q.g.filter(r => r.kind === 'fight'), a4 = QF[3], a5 = QF[4];
+    ok('P1 PLANT an object made on the fight\'s page kept by the shell (the leak\'s class): L1\'s test reads red (a fight after a fight adds a document)', !!a4 && !!a5 && a5.docs > a4.docs + DOCS_UP - 1, a4 && a5 ? 'fights 4 -> 5: ' + a4.docs + ' -> ' + a5.docs + ' documents (' + q.g.map(r => r.docs).join(' ') + ')' : 'the plant\'s path never walked');
+  }
+  console.log('\nTWO FIGHTS AND TEN TOWNS: ' + pass + ' passed, ' + fail + ' failed');
+  process.exit(fail ? 1 : 0);
+})().catch(e => { console.error(e); console.log('\nTWO FIGHTS AND TEN TOWNS: ' + pass + ' passed, ' + (fail + 1) + ' failed'); process.exit(1); });

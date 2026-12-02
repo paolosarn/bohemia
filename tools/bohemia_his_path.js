@@ -1,0 +1,123 @@
+#!/usr/bin/env node
+/* ============================================================================
+   HIS PATH, THE IPHONE'S WAY (PLUMBER 11, 12/1/26; VAMILY rule 507, Paolo 12/1: 'this game is crashing way too fucking much now, I
+   can't do two successful battles in a row without a crash, and that includes leaving in and out of cities too'; rule 484(a) as
+   amended: on his iPhone a crash is Safari ending the tab for memory).
+   ONE WALKER FOR HIS PATH (rule 495(b)): the loop TWENTY FIGHTS HOLD MEMORY FLAT walked (PLUMBER 8 and 10: a road fight from the map,
+   won, the spoils, the way home, the count after each) lifted out of that gate into this one place and given the step he named too:
+   IN AND OUT OF A TOWN (the map's own door, loopOpenTown, the town's screen up, then LEAVE). A walk is a PLAN of steps, 'fight' and
+   'town', in his order; every step is counted twice:
+     THE IPHONE'S COUNT AT ITS MOST (tools/bohemia_iphone_count.js SAMPLE every 400 ms, nothing collected: the canvases, and every live
+       picture: canvases + bitmaps + pictures), with WHO read when the canvases pass 240 MB
+     WHAT IT LEAVES BEHIND (after two collections): the canvases alive (count, megapixels; the dive's own pictures among them), the
+       documents, the JS heap, the box's renderer and GPU processes (printed: this box's Chromium is not an iPhone)
+   and the page watched for a crash or a load of its own (a reload is what his phone does after it kills the tab).
+   USE: node tools/bohemia_his_path.js [--plan ffT] [--rounds 5] [--throttle 4] [--alpha] [--sideways] [--json out.json]
+        --plan: one round's steps, f a fight, T a town (default ffT: a fight, back to the map, a second fight, in and out of a town)
+   The gates that read it: TWENTY FIGHTS HOLD MEMORY FLAT, TWO FIGHTS AND TEN TOWNS (rule 507(c)).
+   ============================================================================ */
+'use strict';
+const path = require('path');
+const fs = require('fs');
+const ROOT = path.dirname(__dirname);
+const D = require(path.join(ROOT, 'tools', 'bohemia_drive_the_demo.js'));
+const IC = require(path.join(ROOT, 'tools', 'bohemia_iphone_count.js'));
+const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+
+/* every canvas any page makes, kept as a WeakRef by the top page (made in the top page's own context, so the registry never keeps a
+   page alive itself) with the function that made it */
+const REG = "(function(){ var T = window.top; if (window === T) { T.__CVREG = { list: [] }; T.__cvAdd = function (e, w, p) { T.__CVREG.list.push({ r: new WeakRef(e), w: w, p: p }); }; } var ce = Document.prototype.createElement;"
+  + " var who = function () { try { return String(new Error().stack || '').split('\\n').slice(2, 4).map(function (l) { return l.trim().replace(/^at /, '').replace(/\\(?(https?|file):[^ )]*\\//, '(').replace(/:\\d+\\)?$/, ')'); }).join(' < ').slice(0, 120); } catch (e) { return '?'; } };"
+  + " Document.prototype.createElement = function (n) { var e = ce.apply(this, arguments); try { if (String(n).toLowerCase() === 'canvas' && T.__cvAdd) T.__cvAdd(e, who(), String(location.pathname).split('/').pop()); } catch (x) {} return e; };"
+  + " })();";
+const DIVE_PICS = /\b(picOf|turnIn|diveUp)\b/;
+
+/* opts: steps (['fight', 'town', ...]), arm, label, side (true: the phone on its side), throttle (the way IN runs at it; the rest at
+   1x: memory does not care how fast the CPU is), alpha (walk the alpha instead of the demo), log (print a line a step) */
+async function walk(opts) {
+  opts = opts || {};
+  const steps = opts.steps || [], throttle = opts.throttle || 1, label = opts.label || '';
+  const d = await D.open({ profile: opts.side ? 'phone_landscape' : 'phone_portrait', door: 180000, engage: true, pages: true, gpu: true, throttle, alpha: !!opts.alpha, arm: REG + IC.REG + (opts.arm || '') });
+  const p = d.page, fr = d.fr, M = (fn, a) => p.evaluate(fn, a), rows = [];
+  let crashed = 0, loads = 0; p.on('crash', () => { crashed++; }); p.on('load', () => { loads++; }); rows.crash = () => crashed; rows.loads = () => loads;
+  const errs = []; p.on('pageerror', e => errs.push(String(e && e.message || e).slice(0, 160))); rows.errs = errs;
+  const waitFor = async (fn, ms) => { const t0 = Date.now(); while (Date.now() - t0 < ms) { try { const v = await fn(); if (v) return v; } catch (e) {} await sleep(250); } return null; };
+  const fightFrame = async () => { const h = await p.$('#fightFrame'); const c = h && await h.contentFrame(); return c && await c.evaluate(() => typeof FIGHT !== 'undefined' && !!FIGHT.S && !!FIGHT.S.board && FIGHT.S.units.length > 0).catch(() => false) ? c : null; };
+  const townOpen = () => fr.evaluate(() => !!(LOOP.frame && LOOP.frame.style.display === 'block')).catch(() => false);
+  /* the count is the measurement's own work, not the game's: the slowed CPU is lifted for the collection and the count and put back
+     (a collection at 4x took up to 11 s a fight and would push twenty fights past the suite's ten minutes) */
+  const slow = async (r) => { if (throttle > 1) await d.cdp.send('Emulation.setCPUThrottlingRate', { rate: r }).catch(() => {}); };
+  const census = async () => {
+    await slow(1);
+    await d.cdp.send('HeapProfiler.enable').catch(() => {}); for (let i = 0; i < 2; i++) { await d.cdp.send('HeapProfiler.collectGarbage').catch(() => {}); await sleep(300); }
+    const c = await M((re) => { const R = window.__CVREG, RE = new RegExp(re); if (!R) return null; let mp = 0, dive = 0, n = 0;
+      R.list = R.list.filter(x => !!x.r.deref());
+      R.list.forEach(x => { const e = x.r.deref(); n++; mp += (e.width | 0) * (e.height | 0); if (RE.test(x.w)) dive++; });
+      let lg = null; try { lg = BohemiaMotion.dive.letGo ? BohemiaMotion.dive.letGo() : null; } catch (e) {}
+      /* who made what is left (the page and the function that made each canvas), megapixels and count */
+      const by = {}; R.list.forEach(x => { const e = x.r.deref(); if (!e) return; const k = (x.p || '') + ' | ' + (x.w || '?'); by[k] = by[k] || [0, 0]; by[k][0] += (e.width | 0) * (e.height | 0) / 1e6; by[k][1]++; });
+      return { n, mp: +(mp / 1e6).toFixed(1), dive, letGo: lg, by: Object.keys(by).map(k => [k, +by[k][0].toFixed(2), by[k][1]]).sort((a, b) => b[1] - a[1]).slice(0, 40) }; }, DIVE_PICS.source);
+    try { const s = await M(IC.SAMPLE); if (s) c.after = { cv: Math.round(s.cv), all: Math.round(s.cv + s.im + s.bm) }; } catch (e) {}
+    try { c.heap = Math.round((await d.cdp.send('Runtime.getHeapUsage')).usedSize / 1048576); } catch (e) {}
+    try { c.docs = (await d.cdp.send('Memory.getDOMCounters')).documents; } catch (e) {}
+    c.proc = IC.procMem(); return c; };
+  const t0 = Date.now(), T = () => Math.round((Date.now() - t0) / 1000) + ' s';
+  /* every 400 ms, nothing collected: the most alive this step (canvases, and every live picture) */
+  let PK = { cv: 0, all: 0 }, run = true, hold = false;
+  const sampler = (async () => { while (run) { if (!hold) { try { const x = await M(IC.SAMPLE); if (x) { if (x.cv > PK.cv && x.cv >= 240) { try { PK.who = await M(IC.WHO); PK.who.cvMB = x.cv; } catch (e) {} }
+          if (x.cv + x.im + x.bm > PK.all && x.cv + x.im + x.bm >= 740) { try { PK.whoAll = await M(IC.WHO); PK.whoAll.sum = x.cv + x.im + x.bm; } catch (e) {} }
+          PK.cv = Math.max(PK.cv, x.cv); PK.all = Math.max(PK.all, x.cv + x.im + x.bm); } } catch (e) {} } await sleep(400); } })();
+  const done = async (kind, k, extra) => { hold = true; const c = await census(); await slow(throttle); c.pk = PK; PK = { cv: 0, all: 0 }; hold = false; c.crashed = crashed; c.loads = loads; c.kind = kind; c.k = k; Object.assign(c, extra || {}); rows.push(c);
+    if (opts.log !== false) console.log('  ' + label + ' ' + kind + ' ' + k + ' (' + T() + '): the iPhone\'s count at its most ' + Math.round(c.pk.all) + ' MB (' + Math.round(c.pk.cv) + ' of canvas); left behind ' + (c.after ? c.after.all + ' MB (' + c.after.cv + ' of canvas)' : '?') + ', canvases ' + c.n + ' (' + c.mp + ' Mpx; the dive\'s ' + c.dive + '), documents ' + c.docs + ', JS heap ' + c.heap + ' MB; renderer ' + c.proc.ren + ' MB, gpu ' + c.proc.gpu + ' MB' + (extra && extra.town ? '; ' + extra.town : '')); };
+  try {
+    await sleep(3000); await fr.evaluate(() => { try { loopClose(); } catch (e) {} }); await sleep(3000);
+    const towns = await fr.evaluate(() => { const bs = ctBases(); return Object.keys(bs).map(n => ({ name: n, x: bs[n].x | 0, y: bs[n].y | 0, d: Math.abs((bs[n].x | 0) - city.x) + Math.abs((bs[n].y | 0) - city.y) })).sort((a, b) => a.d - b.d).slice(0, 4); });
+    let nf = 0, nt = 0;
+    for (const st of steps) {
+      if (st === 'fight') {
+        nf++;
+        await fr.evaluate(() => { try { HUNT = null; } catch (_e) {} try { contactClear(); } catch (_e) {} }); await sleep(500);
+        await fr.evaluate(() => { const pm = partyMath('job', { skulls: 1 }), roster = []; for (let i = 0; i < pm.count; i++) roster.push({ arch: 'human' });
+          cityHandOver({ type: 'BOHEMIA_CITY_ENCOUNTER', label: 'A road crew', faction: null, draft: true, roster, party: pm, street: true, why: 'party:memflat', at: { gx: city.x + 2, gy: city.y + 1 }, __deal: 424242 }); });
+        const f = await waitFor(fightFrame, 120000); if (!f) { rows.push({ err: 'fight ' + nf + ' never came', kind: 'fight', k: nf }); break; }
+        await waitFor(() => M(() => !window.NFC || NFC.state === 'off'), 15000); await sleep(800);
+        /* the way IN is on the slowed phone (rule 484(a): 'going from the map into a fight never crashes'); the win, the loot and the
+           way home run unslowed. The slowed CPU goes back on before the next step */
+        await slow(1);
+        await f.evaluate(() => { FIGHT.S.units.forEach(u => { if (u.side === 'them') u.dead = true; }); FIGHT.S.over = true; FIGHT.S.result = 'won'; try { showOver('won'); } catch (e) {} });
+        await waitFor(() => M(() => !!(window.SPOILS && SPOILS.frame) || !document.getElementById('fightFrame')), 60000); await sleep(800);
+        await M(() => { try { if (window.SPOILS && SPOILS.frame && typeof spoilsLeave === 'function') spoilsLeave(); else if (typeof nfHome === 'function') nfHome(); } catch (e) {} });
+        const home = await waitFor(() => M(() => !document.getElementById('fightFrame') && !document.body.classList.contains('nf-on') && (!window.BohemiaMotion || BohemiaMotion.dive.state() === 'off')), 90000); await sleep(800);
+        if (!home) { rows.push({ err: 'fight ' + nf + ': the way home never landed', kind: 'fight', k: nf }); break; }
+        await done('fight', nf);
+      } else if (st === 'town') {
+        nt++;
+        const t = towns[(nt - 1) % Math.max(1, towns.length)];
+        if (!t) { rows.push({ err: 'no town to visit', kind: 'town', k: nt }); break; }
+        await fr.evaluate((t) => { try { loopOpenTown({ name: t.name, x: t.x, y: t.y, tier: mapTierOf(t.name) }); } catch (e) {} }, t);
+        const up = await waitFor(townOpen, 30000);
+        if (!up) { rows.push({ err: 'town ' + nt + ' (' + t.name + ') never opened', kind: 'town', k: nt }); break; }
+        await sleep(3500);
+        await fr.evaluate(() => { try { loopClose(); } catch (e) {} });
+        const out = await waitFor(async () => !(await townOpen()), 30000); await sleep(1500);
+        if (!out) { rows.push({ err: 'town ' + nt + ' (' + t.name + ') never closed', kind: 'town', k: nt }); break; }
+        await done('town', nt, { town: t.name });
+      }
+    }
+  } finally { run = false; try { await sampler; } catch (e) {} try { await d.close(); } catch (e) {} }
+  return rows;
+}
+
+/* a plan string into steps: 'ffT' x rounds */
+const planSteps = (plan, rounds) => { const one = String(plan || 'ffT').split('').map(c => c === 'T' || c === 't' ? 'town' : 'fight'); let s = []; for (let i = 0; i < (rounds || 1); i++) s = s.concat(one); return s; };
+
+module.exports = { walk, planSteps, REG, DIVE_PICS };
+
+if (require.main === module) {
+  const a = process.argv.slice(2), arg = (k) => { const i = a.indexOf(k); return i >= 0 ? a[i + 1] : null; };
+  walk({ steps: planSteps(arg('--plan') || 'ffT', +(arg('--rounds') || 5)), throttle: +(arg('--throttle') || 1), alpha: a.includes('--alpha'), side: a.includes('--sideways'), label: a.includes('--alpha') ? 'alpha' : 'demo' }).then(R => {
+    const j = arg('--json'); if (j) fs.writeFileSync(j, JSON.stringify({ rows: R, crashed: R.crash(), loads: R.loads(), errs: R.errs }, null, 1));
+    console.log('crashed ' + R.crash() + ', page loads ' + R.loads() + (R.errs.length ? ', page errors: ' + R.errs.slice(0, 3).join(' | ') : '') + (R.filter(r => r.err).length ? ', ' + R.filter(r => r.err).map(r => r.err).join('; ') : ''));
+    process.exit(0);
+  }).catch(e => { console.error(e); process.exit(1); });
+}
