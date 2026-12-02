@@ -36,7 +36,9 @@ glow, two men asleep by the tents. On its side the same.
 
 THE DOG BY THE FIRE (new, in the suite) 5/0 upright, 4/0 on its side (D1 by the fire, owner DESI, frame 16, facing it; D2 off his men;
 D3 at night with the dusk; D4 no belt, no dog; D5 the save carries the belt). THE CAMP READS AT A GLANCE 15/0, CAMP HOLDS UNTIL HE ENDS IT
-14/0, THE CAMP COMES ALIVE 7/0. THE CAMP RESTS ON THE KEY (last round's) still 5/0 both ways on the tree before this.
+14/0, THE CAMP COMES ALIVE 7/0. THE CAMP RESTS ON THE KEY (last round's) still 5/0 both ways on the tree before this. THE VOTE TAB GATE 66/0. PAGES PUBLISH 29/1 ON PLAIN MAIN 0e6980aa9 TOO: the published surface 902 MB against its
+900 MB cap before this build's two pictures (0.12 MB); not this lane's, named for whoever keeps the cap. VOTE camp4-the-dog-by-the-fire-12-1
+names 619a7a096.
 
 ## Camp at night smooth (the NEXT the routine named first)
 
