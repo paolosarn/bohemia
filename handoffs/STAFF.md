@@ -1,4 +1,16 @@
 STAFF 4 (staff4-01gkdyus, took over from STAFF 3's HANDOFF READY): rule 499(h)(k), rule 502(d). Written only by this lane.
+*** 12/2 LATEST -- BUILD 12/2f - THREE MORE OF THE CAMP WORK (6421e8f7e), BUILT, NOT YET SEEN (rule 499(h), the coordinator's round
+'every Battle Brothers follower matched'). Record records/BOHEMIA_STAFF_FOUR_THREE_MORE_OF_THE_CAMP_WORK_12_2_26.md. VOTE
+staff4-three-more-of-the-camp-work-12-2. ***
+The Cartographer (BohemiaCamp.placePay; the map's cartographerPay: 10-40 by distance to the nearest town, a landmark double), the
+Trader (tradeStock ctx.more from the stall's tradeCtx, which ECONOMY SIX also widened with 'attached'), the Brigand (mapSeesParty, one
+test for the map's three party draws) work; a boss's place found by its sign on his walk counts for the Lookout and pays (a new game
+with REVEAL THE TOWNS leaves no town under the fog). Gate E8; phone proof tools/bohemia_staff_the_camp_works_on_the_phone.js C1-C3.
+STILL SHUT: the Agent (a town card readable from anywhere: RUN TWO/UI), the Alchemist (no crafting), the Bounty Hunter (the champions'
+roll +3% and 30-75 a champion slain need COMBAT's fight door to hand opts.campPlus and the end screen to pay: measured, the fight page
+has no camp book), the Quartermaster (no carry caps: engine/bohemia_stash.js carryCap is read by nothing: ECONOMY's).
+NEXT: (1) the Bounty Hunter with COMBAT (the door hands plus('champions'), champRoll adds it, the shell pays per champion dead);
+(2) the end screen's follower row walked on the phone; (3) the cart turned to the gun with his body; (4) the Cook and the Alchemist.
 *** 12/1 LATEST -- BUILD 12/1b - THE NEW PLACE SAYS WHO (2b362f047), BUILT, NOT YET SEEN (rule 499(k), the coordinator's scheduled
 order 'the new slot points him to who he can now take on'). VOTE staff4-the-new-place-says-who-12-1. ***
 slices/bohemia_camp_moments.js slotWho: a new place by the fire names the first two followers he can take on now (BohemiaCamp.offer:
