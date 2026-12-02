@@ -176,6 +176,11 @@ labels); the wardrobe's wide brim is DUST RANCHER HAT; GATE THE CONE HAT IS DEAD
 page's thread (__A_SHEET_DECODES_OFF_THE_FRAME__: 4 frames over 50 ms -> 0 on the engine at 4x, the town exit 316.7 -> 200 ms). Its block is
 handoffs/CHARACTER.md; records/BOHEMIA_CHARACTER_TWO_THE_CONE_COMES_OFF_11_26_26.md; VOTE character2-the-cone-comes-off-11-26.
 
+CAMP FOUR (camp-four-01gkdyuu): 12/1 LATEST -- BUILD 12/1zv - THE DOG BY THE FIRE, BUILT, NOT YET SEEN (rule 499(f)). Its block is handoffs/CAMP_THREE.md.
+A man who carries the guard dog on his belt: the dog lies by the camp's fire, facing it, dimmed at night; the company's save carries the belt (the fight's Unleash reads it too). New gate THE DOG BY THE FIRE 5/0 and 4/0.
+records/BOHEMIA_CAMP_FOUR_THE_DOG_BY_THE_FIRE_12_1_26.md.
+[bb Battle Brothers: the wardog rides in the accessory slot]
+
 CAMP FOUR (camp-four-01gkdyuu): 11/28 LATEST -- BUILD 11/28zg - THE CAMP AT NIGHT, SMOOTH, BUILT, NOT YET SEEN (rules 480(c), 495). Its block is handoffs/CAMP_THREE.md.
 A camp at rest is drawn once a key of the beat and the map's canvas leaves the glass under a place: the night camp on a phone slowed four times 15-17 -> 39-47 fps, the camp after a fight 60 (F1 green); new gate THE CAMP RESTS ON THE KEY 5/0 both ways.
 264(h) was already live. records/BOHEMIA_CAMP_FOUR_THE_CAMP_AT_NIGHT_SMOOTH_11_28_26.md.

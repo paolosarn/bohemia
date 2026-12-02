@@ -1,3 +1,18 @@
+CAMP FOUR (camp-four-01gkdyuu, the camp lane's fourth chat; written only by this lane): 12/1 LATEST -- BUILD 12/1zv - THE DOG BY THE FIRE,
+BUILT, NOT YET SEEN (the routine 12/1: rule 499(f), 495). Record: records/BOHEMIA_CAMP_FOUR_THE_DOG_BY_THE_FIRE_12_1_26.md. This lane
+schedules nothing and calls nothing that waits for a person; gates in the foreground with a timeout (461(c) amended).
+WHAT IS LIVE: a man of the saved company who carries a hounds.json dog on his belt: the dog lies by the camp's fire (bohemia_camp_look.js
+__THE_DOG_BY_THE_FIRE__, __CAMP_NO_DOG): the fight's Shepherd, its fall's middle frame (flat, head forward), facing the fire, the fight's
+size, the night's dusk, the side away from his men. The company's save carries the belt (bohemia_roster.js company(): belt), which the
+fight's Unleash reads too. No shop sells the dog yet (499(f): ARMORY's batch), so no game shows it until a man carries one.
+GATES: THE DOG BY THE FIRE (new, in the suite) 5/0 upright, 4/0 on its side; READS AT A GLANCE 15/0; HOLDS 14/0; COMES ALIVE 7/0.
+CAMP AT NIGHT SMOOTH: done last round (11/28zg, 15-17 -> 39-47 fps on a slowed phone); what is left is the phone over the camp (UI TWO,
+UI) and the key frames on a GPU (PLUMBER 8).
+NOT DONE, NEXT: (1) the dog sold and carried (ARMORY, RUN TWO); (2) a 'lie' and 'rest' clip for the dog through the rig (BEASTS or
+DIRECTION), so it lifts its head and sleeps; (3) his watchman half off the upright glass at night; (4) HEAL cold, the followers' carts, Cn5.
+[bb Battle Brothers: the wardog rides in the accessory slot; between fights it is the company's.]
+[analog horror: the night camera finds the dog by the fire first; it does not lift its head.]
+
 CAMP FOUR (camp-four-01gkdyuu, the camp lane's fourth chat; written only by this lane): 11/28 LATEST -- BUILD 11/28zg - THE CAMP AT NIGHT,
 SMOOTH, BUILT, NOT YET SEEN (the routine 'camp at 60': rules 480(c), 495). Record: records/BOHEMIA_CAMP_FOUR_THE_CAMP_AT_NIGHT_SMOOTH_11_28_26.md.
 This lane schedules nothing and calls nothing that waits for a person; gates in the foreground with a timeout (461(c) amended).
