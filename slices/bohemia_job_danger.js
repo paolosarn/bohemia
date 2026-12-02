@@ -532,7 +532,8 @@
      in a month (10 fights against the dogs' 43). Kept back, never lost: a board with nothing else still posts it (rule 335) */
   function rareUp(o, place, day) {
     var r = o && o.rare; if (r == null || !(r < 1)) return true;
-    var win = Math.floor((day | 0) / 3), h = seedOf(o.id + ':rare:' + place + ':' + win);
+    var SHw = null; try { SHw = root.BohemiaBoardShelf || (root.parent && root.parent !== root && root.parent.BohemiaBoardShelf); } catch (e) { SHw = null; }
+    var win = (SHw && SHw.winOf) ? SHw.winOf(place, day | 0) : Math.floor((day | 0) / 3), h = seedOf(o.id + ':rare:' + place + ':' + win);   /* JOBS 3 __THE_ROUND_OF_THE_TOWNS__: the town's own turn, so a giant posted stays up until its town's morning */
     return ((h % 10000) / 10000) < +r;
   }
   function fits(o, place, day, have, size) {

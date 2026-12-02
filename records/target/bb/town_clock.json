@@ -12,7 +12,7 @@
  "men_per_attached": 1,
  "_men": "our camp is Battle Brothers' small place, our town its medium, our fortress its large (records/target/bb/town_mix.json size_of_tier); no town of ours has attached places yet, so plus none",
  "jobs": {
-  "_for": "JOBS 3 builds 504(d) on this clock (the board is theirs); the numbers stand here so the board and the town screen read one place",
+  "_for": "JOBS 3 builds 504(d) on this clock (the board is theirs); the numbers stand here so the board and the town screen read one place BUILT BY JOBS 3 12/1 (engine/bohemia_town_clock.js, its jobs section; slices/bohemia_board_shelf.js; gate THE JOBS RUN OUT): most_at_once equals the board shelf's counts (records/target/BOHEMIA_BOARD_SHELF.json, the gate holds them equal); every job he takes leaves its place empty for days_before_a_new_one, one place coming back at a time; a town's board turns the morning its stock does (ECONOMY SIX's shopClock at the shelf's refresh_days).",
   "most_at_once": {
    "camp": 1,
    "town": 2,
@@ -21,7 +21,19 @@
   "days_before_a_new_one": {
    "camp": 5,
    "town": 4,
-   "fortress": 3
+   "fortress": 3,
+   "home": 4
+  },
+  "words": {
+   "next_job": "NEXT JOB HERE IN {t}",
+   "none_left": "NO JOBS LEFT HERE. THE NEXT ONE IN {t}",
+   "new_board": "NEW JOBS HERE IN {t}",
+   "new_since": "NEW SINCE YOU WERE HERE",
+   "map_new": "NEW WORK",
+   "map_none": "NO JOBS · NEXT IN {t}",
+   "map_next": "NEW JOBS IN {t}",
+   "draft": true,
+   "_about": "JOBS 3 (rule 454(a), draft): the town board's line and the map's held-finger line; {t} is the clock's own words (2 DAYS 5 HRS, 9 HRS, UNDER AN HOUR)."
   }
  },
  "phase": "each town's clock is set by its own name (the world seed's hash, modulo the days), so the towns refill on different days and his round has an order: Battle Brothers keeps a timer per settlement, not one for the world"

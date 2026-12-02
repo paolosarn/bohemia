@@ -6,7 +6,8 @@
    NOW (__DROP_A_JOB_RIGHT_IN_THE_TOWN__): the town's board lists every job he is on at the top with DROP and its cost; a full
    board's new job asks once and swaps in the same tap; both are the phone's own drop (slices/bohemia_job_kinds.js).
 
-   LEGS, on the demo, through Church's own door, real taps, the settlement screen never closing:
+   LEGS, on the demo, through Church's own door, real taps, the settlement screen never closing (D3 and D7 at a fortress's door,
+   JOBS 3 12/1: rule 504(d), a town's jobs run out):
      D1 the board shows the jobs he is on at the top, each with DROP and its cost in plain words (the phone's dropCost)
      D2 *** THE DROP IN TWO TAPS FROM THE BOARD *** (DROP, then yes): the job is gone from the map, the town's standing takes the
         phone's cost once, the board says the phone's own line; no map screen between
@@ -68,6 +69,16 @@ async function run(profile, legs) {
     ok('*** D2 ' + profile.toUpperCase() + ': THE DROP IN TWO TAPS FROM THE BOARD *** (' + taps + ' taps; ' + h0.length + ' -> ' + after.length + ' jobs; the town takes ' + (c0 && c0.delta) + ' once; "' + said.replace(/\s+/g, ' ').slice(0, 120) + '")',
       taps === 2 && after.length === h0.length - 1 && after.indexOf(target) < 0 && added.length === 1 && added[0].act === 'cancel_contract' && added[0].place === c0.place && /Dropped: /.test(said) && !mapBetween);
     if (legs.indexOf('D3') >= 0) {
+      /* RE-AIMED BY JOBS 3 12/1 (VAMILY rule 504(d), Paolo 12/1: 'in Battle Brothers there's 2 or 3 jobs max before you can't get any
+         more jobs'): a town's jobs run out, and Church's two are both taken by now (a dropped job does not come back to its board), so
+         the swap is asked at the fortress with the most people on its board, through its own door */
+      const T2 = await fr.evaluate(() => { const bs = ctBases(), SH = BohemiaBoardShelf, day = T.day | 0, places = SH.mapPlaces(day) || [], held = LOOP.held.map(h => h.id);
+        const fs = Object.keys(bs).filter(k => !/church/i.test(k) && mapTierOf(k) === 'fortress').map(n => ({ n, k: (SH.pick({ name: n, tier: 'fortress' }, day, { places, held, done: [], traits: [] }) || []).length })).sort((a, b) => b.k - a.k);
+        if (!fs.length) return null; const n = fs[0].n, t = { name: n, x: bs[n].x, y: bs[n].y, tier: mapTierOf(n) }; try { loopClose(); } catch (e) {} city.x = t.x; city.y = t.y; loopOpenTown(t); return n; });
+      sf = null; for (let k = 0; k < 60 && !sf && T2; k++) { await P.waitForTimeout(400);
+        for (const x of P.frames().filter(x => /SETTLEMENT_SCREEN/.test(x.url()))) if (await x.evaluate((n) => { try { return BohemiaSettlement.ready() && !!BohemiaSettlement.state.place && BohemiaSettlement.state.place.name === n; } catch (e) { return false; } }, T2).catch(() => false)) { sf = x; break; } }
+      if (!sf) { ok('D3 ' + profile + ': a fortress through the map\'s door (' + T2 + ')', false); return d; }
+      await sf.waitForFunction(() => !document.getElementById('arrive'), null, { timeout: 8000 }).catch(() => {});
       const h2 = await fill();
       await openBoard();
       const q2 = await fr.evaluate(() => BohemiaJobKinds.settledPeek().length);

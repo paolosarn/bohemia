@@ -57,7 +57,87 @@
     return { men: one('men'), stock: one('stock'), jobs: { open: null, most: most != null ? most : null, every: every != null ? every : null, next: null } };
   }
 
-  var API = { daysOf: daysOf, phase: phase, period: period, next: next, since: since, men: men, when: when, of: of };
+  /* ==== THE JOBS RUN OUT (JOBS 3, 12/1/26, VAMILY rule 504(d), on this one clock; Paolo 12/1: 'in our game the jobs just refill,
+     unlimited, automatically; in Battle Brothers there's 2 or 3 jobs max before you can't get any more jobs, or I guess you could camp
+     there for like 3 days'). Battle Brothers' scripts/factions/settlement_faction.nut (the coordinator's read): a town offers at most its
+     size in contracts at once (this file's jobs.most_at_once, the board shelf's counts) and after it hands one out offers no new one for
+     jobs.days_before_a_new_one (5, 4, 3). MEASURED BEFORE: every board in the valley turned on one morning every 3 days and a job he took
+     was replaced at once by the town's next, so a board never ran out.
+       jobsWin(name, day)          the turn a town's board is in: THE SHOPS' OWN TURN (ECONOMY SIX's shopClock at the board's days), so a
+                                   town's new jobs come the morning its new stock does, and the towns turn on different mornings
+       jobsTurnsIn(name, now)      minutes until that board's next turn
+       took(name, tier, at, id)    he took a job from this town's board (the town's screen on his yes, the map when it lands; once a job)
+       untake(name, id)            a take the map refused
+       shut(name, tier, now)       the places on that board his takes still hold empty: one comes back at a time, each a cooldown after
+                                   the later of his take and the one before {n, next (minutes), at, ats}
+       now()                       the map's own minute: the day loop's day (the board's day) and minute, its night held at the day's first
+       words(minutes), say(key, m) the clock's words for the board's line and the map's held finger (jobs.words, draft)
+     A town's page asks the map's copy (master()), so there is one store of takes and one set of numbers. ==== */
+  var JOBS_DEF = { most_at_once: { camp: 1, town: 2, fortress: 3 }, days_before_a_new_one: { camp: 5, town: 4, fortress: 3, home: 4 },
+    words: { next_job: 'NEXT JOB HERE IN {t}', none_left: 'NO JOBS LEFT HERE. THE NEXT ONE IN {t}', new_board: 'NEW JOBS HERE IN {t}',
+      new_since: 'NEW SINCE YOU WERE HERE', map_new: 'NEW WORK', map_none: 'NO JOBS · NEXT IN {t}', map_next: 'NEW JOBS IN {t}' } };
+  var KEY = 'bohemia.town.clock.v1', DAY_MIN = 1440;
+  function master() { try { var P = root.parent && root.parent !== root && root.parent.BohemiaTownClock; return P && P !== API && P.took ? P : null; } catch (e) { return null; } }
+  function jobsCfg() { var J = null; try { var TC = root.TOWN_CLOCK; J = TC && ((TC.data && TC.data.jobs) || TC.jobs); } catch (e) { J = null; } return J || JOBS_DEF; }
+  function cooldown(tier) { var c = jobsCfg().days_before_a_new_one || JOBS_DEF.days_before_a_new_one; return +(c[tier] || c.town || JOBS_DEF.days_before_a_new_one.town); }
+  function campaign() { try { var w = root.WORLD_SEED; if (w == null && root.parent && root.parent !== root) w = root.parent.WORLD_SEED; return String(w || ''); } catch (e) { return ''; } }
+  function jobsWin(name, day, d) {
+    d = d > 0 ? d | 0 : 3; var P = SP || root.BohemiaStallPrices;
+    if (P && P.shopClock) return P.shopClock({ shop_restock: { days: { value: d } } }, String(name), day | 0).period;   /* the shops' own turn */
+    var h = seed() ? seed().hash('restock:' + String(name)) >>> 0 : 0; return Math.floor(((day | 0) + Math.floor(h / 4294967296 * d)) / d);
+  }
+  function jobsTurnsIn(name, nowMin, d) { var day = Math.floor(nowMin / DAY_MIN), w = jobsWin(name, day, d), k = day + 1; while (jobsWin(name, k, d) === w && k < day + 40) k++; return k * DAY_MIN - nowMin; }
+  /* MEASURED (THE ROAD AND THE LINE R4, 12/2): a night played turns the map's day at 22:00 (DAY.min starts the new day at -120), so
+     T.day * 1440 + T.min reads a day ahead from 22:00 to midnight; the day loop's own day is the board's day and never runs backwards */
+  function now() {
+    var M = master(); if (M) return M.now();
+    try { if (typeof DAY !== 'undefined' && DAY && typeof DAY.day === 'number' && typeof DAY.min === 'number') return (DAY.day | 0) * DAY_MIN + Math.max(0, Math.min(DAY_MIN - 1, DAY.min | 0)); } catch (e) {}
+    try { if (typeof T !== 'undefined' && T && typeof T.day === 'number') return (T.day | 0) * DAY_MIN + (T.min | 0); } catch (e) {}
+    return null;
+  }
+  var RAW = null, ST = null;
+  function store() {
+    var raw = null; try { raw = root.localStorage ? root.localStorage.getItem(KEY) : null; } catch (e) { raw = null; }
+    if (ST && raw === RAW) return ST;
+    var s = null; try { s = raw ? JSON.parse(raw) : null; } catch (e) { s = null; }
+    if (!s || typeof s !== 'object' || s.camp !== campaign() || !s.takes || typeof s.takes !== 'object') s = { camp: campaign(), takes: {} };
+    RAW = raw; ST = s; return s;
+  }
+  function save(s) { try { var raw = JSON.stringify(s); if (root.localStorage) root.localStorage.setItem(KEY, raw); RAW = raw; ST = s; } catch (e) { ST = s; } }
+  function took(name, tier, at, id) {
+    var M = master(); if (M) return M.took(name, tier, at, id);
+    if (!name) return false; if (at == null) at = now(); if (at == null) return false;
+    var s = store(), L = (s.takes[name] || []).filter(function (x) { return x && x[0] <= at && x[0] > at - 40 * DAY_MIN; });   /* a clock that ran backwards is a new game */
+    if (id != null && L.some(function (x) { return x[2] === String(id); })) return false;
+    L.push(id != null ? [at, String(tier || 'town'), String(id)] : [at, String(tier || 'town')]); if (L.length > 40) L = L.slice(-40);
+    s.takes[name] = L; save(s); return true;
+  }
+  function untake(name, id) {
+    var M = master(); if (M) return M.untake(name, id);
+    if (!name || id == null) return false;
+    var s = store(), L = s.takes[name] || [], K = L.filter(function (x) { return !(x && x[2] === String(id)); });
+    if (K.length === L.length) return false; s.takes[name] = K; save(s); return true;
+  }
+  function shut(name, tier, nowMin) {
+    var M = master(); if (M) return M.shut(name, tier, nowMin);
+    if (nowMin == null) nowMin = now();
+    var out = { n: 0, next: null, at: null, ats: [] }; if (nowMin == null || !name) return out;
+    var L = (store().takes[name] || []).filter(function (x) { return x && x[0] <= nowMin; }).sort(function (a, b) { return a[0] - b[0]; }), r = -Infinity;
+    L.forEach(function (x) { r = Math.max(x[0], r) + cooldown(x[1] || tier) * DAY_MIN; if (r > nowMin) { out.n++; out.ats.push(r); } });
+    if (out.n) { out.at = out.ats[0]; out.next = out.at - nowMin; }
+    return out;
+  }
+  function reset() { try { if (root.localStorage) root.localStorage.removeItem(KEY); } catch (e) {} RAW = null; ST = null; }
+  function words(m) {
+    m = Math.max(0, Math.round(m || 0)); var d = Math.floor(m / DAY_MIN), h = Math.round((m - d * DAY_MIN) / 60); if (h === 24) { d++; h = 0; }
+    if (d === 0 && h === 0) return 'UNDER AN HOUR';
+    var out = []; if (d) out.push(d + (d === 1 ? ' DAY' : ' DAYS')); if (h) out.push(h + (h === 1 ? ' HR' : ' HRS')); return out.join(' ');
+  }
+  function say(key, m) { var W = jobsCfg().words || JOBS_DEF.words, s = W[key] || JOBS_DEF.words[key] || ''; return s.replace('{t}', words(m)); }
+
+  var API = { daysOf: daysOf, phase: phase, period: period, next: next, since: since, men: men, when: when, of: of,
+    JOBS_DEF: JOBS_DEF, KEY: KEY, jobsWin: jobsWin, jobsTurnsIn: jobsTurnsIn, now: now, took: took, untake: untake, shut: shut, reset: reset,
+    cooldown: cooldown, words: words, say: say, campaign: campaign };
   if (HASREQ) module.exports = API;
   root.BohemiaTownClock = API;
 })(typeof window !== 'undefined' ? window : (typeof globalThis !== 'undefined' ? globalThis : this));

@@ -11,12 +11,14 @@
      K1p PLANTED: the deal before this build (main's board code at 5be5b4041 without the kinds reader, QUESTS QR-O's camp 1, town 2,
          fortress 3): a kind is first offered past day 6 (K1 bites)
      K2  A BOARD MIXES KINDS: of the board-days with two or more jobs, at most 1 in 100 are all one kind
-     K3  THE CHOICE IS REAL: the shelf's counts camp 2, town 3, fortress 4 (never over 4: it fits the phone, row 737); on day 1
-         every camp and town board holds at least two jobs, and the valley at least 26
+     K3  THE CHOICE IS REAL, AT BATTLE BROTHERS' SIZES (RE-AIMED BY JOBS 3 12/1 to VAMILY rule 504(d), newer than 494(b): 'in Battle
+         Brothers there's 2 or 3 jobs max'): the shelf's counts camp 1, town 2, fortress 3 (never over 4: it fits the phone, row 737);
+         on day 1 every camp and town board holds its size, and the valley at least 20 (was: 2, 3, 4, every board two, the valley 26)
      K4  THE CARAVAN GOES TOWN TO TOWN (slices/bohemia_job_kinds.js __THE_CARAVAN_GOES_TOWN_TO_TOWN__, on the demo upright): every
          town-to-town caravan row, planned at its own town, goes to the town its words name, to that town's door
      K6  ON THE DEMO, THE BOARDS AS THE PAGE DEALS THEM (EYES 2's sweep, ask row 784: no name, every window, his crew's reads as they
-         come): every one of the nine by day 10, at least seven on day 1, the caravan on day 1. What comes later is what the day's floor
+         come): every one of the nine by day 10, at least seven on day 1, the caravan on day 1 (held at Battle Brothers' boards of 1, 2, 3,
+         rule 504(d), JOBS 3 12/2: a one-job camp's turns and the valley's pass into a market day's glutted work). What comes later is what the day's floor
          keeps back from a new crew of three until a read says it fits (rule 255, Paolo 10/26: 'I don't even want you to have jobs
          available like six wolves'): every hunt on the shelf, and a patrol when its read is in
      K5  nothing threw
@@ -55,9 +57,9 @@ function firstTownCaravan(r) { let d = null; (r.per_day_ids || []).forEach(x => 
   ok('K2 a board mixes kinds: ' + now.boards_one_kind + ' of ' + now.boards_two_plus + ' board-days of two or more jobs are all one kind' + (now.one_kind_examples.length ? ' (' + now.one_kind_examples.slice(0, 2).join('; ') + ')' : ''), share <= 0.01);
 }
 { const C = SH.counts || {}, d1 = (now.per_day_mix || []).find(x => x.day === 1) || { mix: [] };
-  const thin = !d1.mix.length ? [{ no: 'day 1 not measured' }] : d1.mix.filter(m => (m.tier === 'camp' || m.tier === 'town') && m.n < 2), total = (now.per_town[0] || {}).total;
-  ok('K3 the choice is real: counts camp ' + C.camp + ', town ' + C.town + ', fortress ' + C.fortress + ', at most ' + C.max + '; day 1: ' + total + ' jobs in the valley, ' + thin.length + ' camp or town boards under two',
-    C.camp === 2 && C.town === 3 && C.fortress === 4 && C.max === 4 && total >= 26 && !thin.length, JSON.stringify(thin));
+  const size = { camp: 1, town: 2 }, thin = !d1.mix.length ? [{ no: 'day 1 not measured' }] : d1.mix.filter(m => (m.tier === 'camp' || m.tier === 'town') && m.n < size[m.tier]), total = (now.per_town[0] || {}).total;   /* rule 504(d) */
+  ok('K3 the choice is real: counts camp ' + C.camp + ', town ' + C.town + ', fortress ' + C.fortress + ', at most ' + C.max + '; day 1: ' + total + ' jobs in the valley, ' + thin.length + ' camp or town boards under their size',
+    C.camp === 1 && C.town === 2 && C.fortress === 3 && C.max === 4 && total >= 20 && !thin.length, JSON.stringify(thin));
 }
 if (process.env.KINDS_FILES) done();
 (async () => {

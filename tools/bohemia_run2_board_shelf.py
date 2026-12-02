@@ -160,8 +160,15 @@ doc = {
                "{pay} in the second; {crew} is the party that raided the place."),
     'version': 'board-shelf-10-18',
     'draft': True,
-    'counts': {'camp': 2, 'town': 3, 'fortress': 4, 'raided': 1, 'max': 4,
-               'why': ("JOBS 2 11/27 (rule 494(b), Paolo 11/27: 'in Battle Brothers there's so many different quest types'): a board "
+    'counts': {'camp': 1, 'town': 2, 'fortress': 3, 'raided': 1, 'max': 4,
+               'why': ("JOBS 3 12/1 (VAMILY rule 504(d), Paolo 12/1: 'in Battle Brothers there's 2 or 3 jobs max before you can't get any "
+                       "more jobs, or I guess you could camp there for like 3 days'): Battle Brothers' own scripts (scripts/factions/"
+                       "settlement_faction.nut, the coordinator's read): a town offers at most as many contracts at once as its size, small 1, "
+                       "medium 2, large 3, and after it hands one out the next comes 5, 4 or 3 days later (records/target/bb/town_clock.json "
+                       "run_out, engine/bohemia_town_clock.js). Ours: camp 1, town 2, fortress 3; a town that likes him one more (rule 453 "
+                       "__THE_TOWN_REMEMBERS__, max 4); a raided place its one. BEFORE (JOBS 2 11/27, rule 494(b)): 2, 3, 4, for a real choice "
+                       "of kinds on each board; the valley's pass still puts every kind on offer somewhere. "
+                       "JOBS 2 11/27 (rule 494(b), Paolo 11/27: 'in Battle Brothers there's so many different quest types'): a board "
                        "carries enough offers that the choice is real. Battle Brothers: 'The number of contracts on offer in a single "
                        "settlement is no longer limited to just 3' (reference/library/grok/wiki/PAGES_ALL.tar.gz bb_all/1415 News and Dev "
                        "Blogs), a village's few and a city's more. MEASURED (tools/bohemia_jobs_the_kinds_he_meets.js): at QUESTS QR-O's "

@@ -20,6 +20,21 @@
   function rng(seed) { var x = seed >>> 0 || 1; return function () { x ^= x << 13; x ^= x >>> 17; x ^= x << 5; return ((x >>> 0) % 100000) / 100000; }; }
   function shuffled(list, R) { var a = list.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(R() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
   function set(doc) { SHELF = doc && Array.isArray(doc.offers) ? doc : null; var w = WAIT; WAIT = []; w.forEach(function (f) { try { f(SHELF); } catch (e) {} }); }
+  /* *** JOBS 3 12/1 __THE_ROUND_OF_THE_TOWNS__ (VAMILY rule 504 (a) and (d); Paolo 12/1: 'make it clear to the player that it takes
+     a certain amount of time for quests to recharge' and 'in our game the jobs just refill, unlimited, automatically; in Battle
+     Brothers there's 2 or 3 jobs max before you can't get any more jobs, or I guess you could camp there for like 3 days').
+     MEASURED BEFORE: every board in the valley turned on one morning every refresh_days (floor(day / 3)), and a job he took was
+     replaced at once by the town's next (the draft filled the board back to its count), so a town never ran out. NOW, read from the
+     towns' one clock (WORLD 19's engine/bohemia_town_clock.js, its jobs section; records/target/bb/town_clock.json jobs): (1) each
+     town's board turns on its own morning (its phase), so the valley has a round; (2) every job he takes from a town leaves its place
+     on that board EMPTY until the town's cooldown is up (Battle Brothers' settlement_faction.nut: 5, 4, 3 days by size), one place at
+     a time, so a town's jobs run out and come back on a clock the screen can say; rule 335's 'never empty' still holds for what the
+     floor keeps back, never for what he took (rule 504(d) is newer). No clock: the boards deal as they did. *** */
+  function clockTC() { try { var C = root.BohemiaTownClock || (root.parent && root.parent !== root && root.parent.BohemiaTownClock) || null; return C && C.jobsWin && C.shut ? C : null; } catch (e) { return null; } }
+  function winOf(name, day) { var d = (SHELF && SHELF.refresh_days) || 3, TC = clockTC(); return TC && TC.jobsWin ? TC.jobsWin(String(name), day || 0, d) : Math.floor((day || 0) / d); }
+  function nowFor(day, opt) { if (opt && typeof opt.now === 'number') return opt.now; var TC = clockTC(), n = TC && TC.now ? TC.now() : null;
+    return (n != null && Math.floor(n / 1440) === (day | 0)) ? n : (day | 0) * 1440; }
+  function shutOf(name, tier, day, opt) { var TC = clockTC(); if (!TC || !TC.shut) return 0; try { return TC.shut(String(name), tier || 'camp', nowFor(day, opt)).n | 0; } catch (e) { return 0; } }
   function load(url, cb) {
     if (cb) { if (SHELF) cb(SHELF); else WAIT.push(cb); }
     if (SHELF || LOADING || typeof fetch === 'undefined') return;
@@ -112,7 +127,8 @@
   var READKEY = 'bohemia.board.read.v1';   /* __A_READ_BOARD_STAYS_READ__: what he read, by town, its own record (a deal for another day never writes it) */
   function readGet() { try { var m = JSON.parse(root.localStorage.getItem(READKEY) || '{}'); return m && typeof m === 'object' ? m : {}; } catch (e) { return {}; } }
   function readPut(m) { try { root.localStorage.setItem(READKEY, JSON.stringify(m)); } catch (e) {} }
-  function campaign() { try { var w = root.WORLD_SEED; if (w == null && root.parent && root.parent !== root) w = root.parent.WORLD_SEED; return String(w || ''); } catch (e) { return ''; } }
+  function campaign() { var TC = clockTC(); if (TC && TC.campaign) return TC.campaign();   /* JOBS 3: the towns' one clock keeps the campaign's code (engine/bohemia_town_clock.js) */
+    var w = null; try { w = root.WORLD_SEED != null ? root.WORLD_SEED : (root.parent && root.parent !== root ? root.parent.WORLD_SEED : null); } catch (e) { w = null; } return w == null ? '' : String(w); }
   /* JOBS 11/20 (__THE_TOWNS_BAR_ON_ITS_BOARD__): the towns' bars size the boards (trust, 11/17), so a bar that moved deals again (a
      board dealt at Neutral kept a Neutral size after the town turned Friendly or Cold until something else changed the key; measured
      with the cache: Anarchists 2 people at Neutral and at Friendly; without it, 2 and 3). The towns' own record and what is still on its
@@ -132,28 +148,31 @@
      (gates/a_job_has_one_door_gate.js). A board he has read stays what he read (__A_READ_BOARD_STAYS_READ__). */
   var DRAFT = { key: null }, RESERVE = 4;
   function draft(day, opt) {
-    var win = Math.floor((day || 0) / (SHELF.refresh_days || 3)), C = SHELF.counts || {};
-    var key = win + '|' + (day | 0) + '|' + (opt.held || []).join(',') + '|' + (opt.done || []).join(',') + '|' + (opt.crew || '') + '|' + cloutLevel(clout()) + '|' + barsSig() + '|' + shortSig() + '|' + opt.places.map(function (p) { return p.name + ':' + p.tier + ':' + (p.traits || []).join('+'); }).join(';');
+    var win = Math.floor((day || 0) / (SHELF.refresh_days || 3)), C = SHELF.counts || {};   /* the valley's window: the draft's order only; each town's own is winOf (__THE_ROUND_OF_THE_TOWNS__) */
+    var SHUT = {}, ranOut = {}; opt.places.forEach(function (p) { SHUT[p.name] = shutOf(p.name, p.tier, day, opt); });   /* __THE_ROUND_OF_THE_TOWNS__: the places his takes hold empty */
+    var key = win + '|' + (day | 0) + '|' + (opt.held || []).join(',') + '|' + (opt.done || []).join(',') + '|' + (opt.crew || '') + '|' + cloutLevel(clout()) + '|' + barsSig() + '|' + shortSig() + '|' + opt.places.map(function (p) { return p.name + ':' + p.tier + ':' + (p.traits || []).join('+') + ':' + SHUT[p.name]; }).join(';');
     if (DRAFT.key === key) return DRAFT;
     var order = opt.places.slice().sort(function (a, b) { return seedOf(a.name + ':order:' + win) - seedOf(b.name + ':order:' + win) || (a.name < b.name ? -1 : 1); });
-    var taken = {}, own = {}, want = {}, frozen = {}, dup = {};
-    order.forEach(function (p) { own[p.name] = []; var tr = p.traits || []; want[p.name] = tr.indexOf('raided') >= 0 ? (C.raided || 1) : sized(Math.min(C[p.tier || 'camp'] || 1, C.max || 4), trust(p.name, day), C); });   /* __THE_TOWN_REMEMBERS__ */
+    var taken = {}, own = {}, want = {}, frozen = {}, dup = {}, readN = {};
+    order.forEach(function (p) { own[p.name] = []; var tr = p.traits || []; var w0 = tr.indexOf('raided') >= 0 ? (C.raided || 1) : sized(Math.min(C[p.tier || 'camp'] || 1, C.max || 4), trust(p.name, day), C);   /* __THE_TOWN_REMEMBERS__ */
+      want[p.name] = Math.max(0, w0 - (SHUT[p.name] | 0)); if (w0 > 0 && !want[p.name]) ranOut[p.name] = 1; });   /* __THE_ROUND_OF_THE_TOWNS__: a town he emptied posts nothing until its next comes */
     var MEMO = postedGet(), camp = campaign(), byId = {}, held = opt.held || [], done = opt.done || [];   /* __A_POSTED_JOB_STAYS_POSTED__ */
     SHELF.offers.forEach(function (o) { byId[o.id] = o; });
-    var READ = readGet(), wasRead = function (n) { var r = READ[n]; return !!(r && r.win === win && r.camp === camp); };
+    var READ = readGet(), wasRead = function (n) { var r = READ[n]; return !!(r && r.win === winOf(n, day) && r.camp === camp); };
     var gone = function (o) { return held.indexOf(o.id) >= 0 || done.indexOf(o.id) >= 0 || (o.rival && (held.indexOf(o.rival) >= 0 || done.indexOf(o.rival) >= 0)); };
     var readFirst = order.slice().sort(function (a, b) { return (wasRead(b.name) ? 1 : 0) - (wasRead(a.name) ? 1 : 0); });   /* a board he read keeps its people before any other place's memory claims one */
-    readFirst.forEach(function (p) { var m = wasRead(p.name) ? { win: win, camp: camp, ids: READ[p.name].ids, seen: true } : MEMO[p.name]; if (!m || m.win !== win || m.camp !== camp) return;
+    readFirst.forEach(function (p) { var pw = winOf(p.name, day), m = wasRead(p.name) ? { win: pw, camp: camp, ids: READ[p.name].ids, seen: true } : MEMO[p.name]; if (!m || m.win !== pw || m.camp !== camp) return;
       if (m.seen) {   /* __A_READ_BOARD_STAYS_READ__: the board is what he read until its window ends; only a job he took or finished leaves it */
         (m.ids || []).forEach(function (id) { var o = byId[id]; if (!o || taken[id] || gone(o)) return; taken[id] = p.name; own[p.name].push(said(o, p.crew || opt.crew)); });
-        if (own[p.name].length) { frozen[p.name] = 1; return; } }
+        if (own[p.name].length) { frozen[p.name] = 1; readN[p.name] = own[p.name].length; return; } }
+      if (ranOut[p.name]) return;   /* __THE_ROUND_OF_THE_TOWNS__: what it posted and nobody took stays for its window, never in a place he emptied */
       if ((p.traits || []).indexOf('raided') >= 0) return;   /* a place raided since deals again (the raid is news) */
       (m.ids || []).forEach(function (id) { var o = byId[id]; if (!o || taken[id] || gone(o) || own[p.name].length >= want[p.name] + RESERVE || o.when) return;
         if (o.towns && o.towns.indexOf(p.name) < 0) return;
         taken[id] = p.name; own[p.name].push(said(o, p.crew || opt.crew)); }); });
     var po = function (p, extra) { return { traits: p.traits || [], held: opt.held, done: opt.done, crew: p.crew || opt.crew, draft: true, reserve: !!extra }; };
     for (var round = 0; round < (C.max || 4); round++) order.forEach(function (p) {   /* the boards' counts first: every place its first before any its second */
-      if (frozen[p.name] || own[p.name].length > round || own[p.name].length >= want[p.name]) return;
+      if (own[p.name].length > round || own[p.name].length >= want[p.name]) return;   /* __THE_ROUND_OF_THE_TOWNS__: a board he read takes a new job into a place that came back (it was frozen whole) */
       var got = pickOwn(p, day, po(p), taken, own[p.name].length + 1, own[p.name]);
       got.forEach(function (o) { taken[o.id] = p.name; }); own[p.name] = got; });
     /* __EVERY_KIND_HE_MEETS__ (JOBS 2 11/27, rule 494(b)): THE VALLEY'S PASS. Every kind with a play of its own (the nine: escort, find a
@@ -173,11 +192,11 @@
            place too (MEASURED on the demo: in the first days every board was its market day's work and its own person, and hunting was
            never dealt by day 13), so no kind leaves the valley's boards for the one that comes */
         for (var pass = 0; pass < 2; pass++) { var placed = false;
-          for (var i = 0; i < order.length && !placed; i++) { var p = order[i], mine = own[p.name] || [], w = want[p.name] || 1; if (frozen[p.name]) continue;
+          for (var i = 0; i < order.length && !placed; i++) { var p = order[i], mine = own[p.name] || [], w = want[p.name]; if (frozen[p.name] || !w) continue;   /* __THE_ROUND_OF_THE_TOWNS__: never into a place he emptied */
             var kinds = mine.slice(0, w).map(function (o) { return kindOfJ(KJd, o); }), slot = mine.length < w ? mine.length : -1;
             if (slot < 0) { var j = w - 1, lk = kinds[j];
               if (pass === 0 && mine[j] && !mine[j].when && !mine[j].towns && (legsK(lk) || kinds.indexOf(lk) < j)) slot = j;
-              if (pass === 1 && j > 0 && mine[j] && offerN(lk) >= 2) slot = j; }
+              if (pass === 1 && mine[j] && (j > 0 || (w === 1 && mine[j].when !== 'raided' && !mine[j].towns)) && offerN(lk) >= 2) slot = j; }   /* __THE_ROUND_OF_THE_TOWNS__: a one-job board's job too (its market day or sick spell's work when that kind is up twice elsewhere), never a raid's or its own person */
             if (slot < 0) continue;
             var got = pickOwn(p, day, { traits: p.traits || [], held: opt.held, done: opt.done, crew: p.crew || opt.crew, draft: true, kind: k }, taken, 1, [])[0];
             if (!got) continue;
@@ -185,12 +204,12 @@
             own[p.name] = mine; taken[got.id] = p.name; placed = true; }
           if (placed) break; } }); }
     for (var r2 = 0; r2 < RESERVE; r2++) order.forEach(function (p) {   /* then each place's next, what it posts when the floor keeps one back */
-      if (frozen[p.name] || own[p.name].length >= want[p.name] + RESERVE || own[p.name].length > want[p.name] + r2) return;
+      if (frozen[p.name] || !want[p.name] || own[p.name].length >= want[p.name] + RESERVE || own[p.name].length > want[p.name] + r2) return;   /* __THE_ROUND_OF_THE_TOWNS__: a place he emptied holds no next */
       var got = pickOwn(p, day, po(p, true), taken, own[p.name].length + 1, own[p.name]);
       got.forEach(function (o) { taken[o.id] = p.name; }); own[p.name] = got; });
-    order.forEach(function (p) { if (!own[p.name].length) { own[p.name] = pickOwn(p, day, po(p), {}, 1, [], true); dup[p.name] = 1; } });   /* the last pass: never empty (rule 335) */
-    order.forEach(function (p) { MEMO[p.name] = { win: win, camp: camp, ids: own[p.name].map(function (o) { return o.id; }) }; }); postedPut(MEMO);   /* __A_POSTED_JOB_STAYS_POSTED__: what a place drafted */
-    DRAFT = { key: key, own: own, want: want, frozen: frozen, dup: dup, order: order };
+    order.forEach(function (p) { if (!own[p.name].length && !ranOut[p.name]) { own[p.name] = pickOwn(p, day, po(p), {}, 1, [], true); dup[p.name] = 1; } });   /* the last pass: never empty (rule 335), but a town he emptied is empty until its next comes (rule 504(d), newer) */
+    order.forEach(function (p) { MEMO[p.name] = { win: winOf(p.name, day), camp: camp, ids: own[p.name].map(function (o) { return o.id; }) }; }); postedPut(MEMO);   /* __A_POSTED_JOB_STAYS_POSTED__: what a place drafted, for its own window */
+    DRAFT = { key: key, own: own, want: want, frozen: frozen, dup: dup, order: order, readN: readN, ranOut: ranOut, shut: SHUT };
     return DRAFT;
   }
   function dealt(day, opt) {
@@ -199,14 +218,18 @@
     var map = {}, posted = {}, C = SHELF.counts || {};
     var mark = function (name) { (map[name] || []).forEach(function (o) { posted[o.id] = name; }); };
     /* 1. every place posts from its own list what the floor lets through, in the draft's order */
-    D.order.forEach(function (p) { var list = D.own[p.name] || [], w = D.want[p.name] || 1;
-      if (D.frozen[p.name] || !FW) { map[p.name] = D.frozen[p.name] ? list.slice() : list.slice(0, w); mark(p.name); return; }
+    var wantOf = function (n) { return D.want[n] != null ? D.want[n] : 1; };   /* __THE_ROUND_OF_THE_TOWNS__: 0 is a town he emptied, never 1 */
+    D.order.forEach(function (p) { var list = D.own[p.name] || [], w = wantOf(p.name);
+      if (D.frozen[p.name] && FW) {   /* what he read stands as he read it; a job that came back to an emptied place is asked of the floor */
+        var rn = D.readN[p.name] | 0, fr = list.slice(0, rn); list.slice(rn).forEach(function (o) { if (fr.length >= Math.max(rn, w) || posted[o.id]) return; if (FW.fits(o, p.name, day, fr, w) === false) return; fr.push(o); });
+        map[p.name] = fr; mark(p.name); return; }
+      if (D.frozen[p.name] || !FW) { map[p.name] = D.frozen[p.name] ? list.slice(0, Math.max(D.readN[p.name] | 0, w)) : list.slice(0, w); mark(p.name); return; }
       var out = []; list.forEach(function (o) { if (out.length >= w || posted[o.id]) return; if (FW.fits(o, p.name, day, out, w) === false) return; out.push(o); });
       map[p.name] = out; mark(p.name); });
     /* 2. a place the floor left short takes, the floor asked, work no place posts (rule 255: a job under the floor is not posted, the
        place posts its next); whatever the order the reads came in, the same reads post the same boards */
     if (FW) for (var round = 0; round < (C.max || 4); round++) D.order.forEach(function (p) {
-      var w = D.want[p.name] || 1; if (D.frozen[p.name] || D.dup[p.name] || map[p.name].length > round || map[p.name].length >= w) return;
+      var w = wantOf(p.name); if (D.frozen[p.name] || D.dup[p.name] || map[p.name].length > round || map[p.name].length >= w) return;
       var got = pickOwn(p, day, { traits: p.traits || [], held: opt.held, done: opt.done, crew: p.crew || opt.crew }, posted, map[p.name].length + 1, map[p.name]);
       map[p.name] = got; mark(p.name); });
     /* 2b. JOBS 2 11/27 __ONE_JOB_TO_SWEAT_FOR__ (rule 491(b), Paolo 11/27: 'the jobs not scaling with my team power level'): the work
@@ -216,15 +239,34 @@
        posts it in place of its last job: the job keeps its one door, and the same reads post the same boards */
     if (FW && FW.peek && FW.cfg) { var CUT = (FW.cfg().cut_one) || 0.8, redOf = function (o, n) { try { var Q = FW.peek(o, n); return !!(Q && Q.state === 'read' && +Q.clean < CUT); } catch (e) { return false; } };
       var anyRed = D.order.some(function (p) { return (map[p.name] || []).some(function (o) { return redOf(o, p.name); }); });
-      if (!anyRed) D.order.some(function (p) { if (D.frozen[p.name] || D.dup[p.name]) return false; var w = D.want[p.name] || 1, cur = map[p.name] || [];
+      if (!anyRed) D.order.some(function (p) { var w = wantOf(p.name); if (D.frozen[p.name] || D.dup[p.name] || !w) return false; var cur = map[p.name] || [];
         var cand = (D.own[p.name] || []).filter(function (o) { return !posted[o.id] && cur.indexOf(o) < 0; }), keep = cur.length >= w ? cur.slice(0, w - 1) : cur.slice();
         cand.slice(0, 2).forEach(function (o) { try { FW.fits(o, p.name, day, keep, w); } catch (e) {} });   /* its next two are asked for (read in the worker, never here) */
         var red = cand.filter(function (o) { return redOf(o, p.name) && FW.fits(o, p.name, day, keep, w) !== false; })[0];
         if (!red) return false;
         if (cur.length >= w) { var out = cur[cur.length - 1]; delete posted[out.id]; }
         map[p.name] = keep.concat([red]); posted[red.id] = p.name; root.__SWEAT_JOB = { place: p.name, id: red.id }; return true; }); }
+    /* 2c. JOBS 3 12/1 __THE_ROUND_OF_THE_TOWNS__ with __EVERY_KIND_HE_MEETS__ (rules 504(d) and 494(b)): with Battle Brothers' small
+       boards (1, 2, 3) the draft's valley pass puts a missing kind up in one place, and the floor (rule 255) can keep that one job back
+       from a new crew while the same kind waits, fit, in another place's next. MEASURED on the demo (K7QM9X, a new crew of three): no
+       hunt was posted anywhere by day 13 while every camp's next held one. NOW, at the posting, from the reads as they stand: a kind of
+       the map's plays posted nowhere in the valley goes up in place of a board's last job, when the read says the job fits (true, never
+       'reading'), the job is in that place's own list, and the job it stands in for is a kind posted twice or more (never its news, its
+       own person or the job to sweat for). The same reads post the same boards. */
+    var KJp = kindsJK(); if (FW && KJp) { var DP = null; try { DP = KJp.data ? KJp.data() : null; } catch (e) { DP = null; }
+      var legsP = function (k) { var r = DP && DP.kinds && DP.kinds[k]; return !!(r && Array.isArray(r.legs) && r.legs.length); };
+      var postedK = {}; D.order.forEach(function (p) { (map[p.name] || []).forEach(function (o) { var k = kindOfJ(KJp, o); if (k) postedK[k] = (postedK[k] || 0) + 1; }); });
+      var missing = {}; SHELF.offers.forEach(function (o) { var k = kindOfJ(KJp, o); if (k && !postedK[k] && KJp.built(k) && !legsP(k) && k !== 'clear-crew') missing[k] = 1; });
+      Object.keys(missing).sort(function (a, b) { return kindsHeld(KJp, a) - kindsHeld(KJp, b) || (a < b ? -1 : 1); }).forEach(function (k) {
+        D.order.some(function (p) { if (D.frozen[p.name] || D.dup[p.name]) return false; var w = wantOf(p.name), cur = map[p.name] || []; if (!w || !cur.length) return false;
+          var j = cur.length - 1, last = cur[j], lk = kindOfJ(KJp, last), sw = root.__SWEAT_JOB;
+          if (!last || last.when || last.towns || (postedK[lk] || 0) < 2 || (sw && sw.id === last.id)) return false;
+          var keep = cur.slice(0, j), got = (D.own[p.name] || []).filter(function (o) { return !posted[o.id] && cur.indexOf(o) < 0 && kindOfJ(KJp, o) === k; })
+            .filter(function (o) { try { return FW.fits(o, p.name, day, keep, w) === true; } catch (e) { return false; } })[0];
+          if (!got) return false;
+          delete posted[last.id]; map[p.name] = keep.concat([got]); posted[got.id] = p.name; postedK[lk]--; postedK[k] = 1; return true; }); }); }
     /* 3. the last pass: never empty (rule 335), the least dangerous of what the floor kept back */
-    D.order.forEach(function (p) { if (!map[p.name].length) { map[p.name] = pickOwn(p, day, { traits: p.traits || [], held: opt.held, done: opt.done, crew: p.crew || opt.crew }, {}, 1, [], true); mark(p.name); } });
+    D.order.forEach(function (p) { if (!map[p.name].length && !D.ranOut[p.name]) { map[p.name] = pickOwn(p, day, { traits: p.traits || [], held: opt.held, done: opt.done, crew: p.crew || opt.crew }, {}, 1, [], true); mark(p.name); } });   /* a town he emptied: rule 504(d) */
     DEAL = { key: key, map: map };
     return map;
   }
@@ -236,9 +278,29 @@
        page's idle time, so a tap on a person opens the card at once (BohemiaJobKinds.warm, the map's) */
     try { var JKw = (root.parent && root.parent !== root && root.parent.BohemiaJobKinds) || root.BohemiaJobKinds; if (JKw && JKw.warm) { var byId = {}; (SHELF.offers || []).forEach(function (o) { byId[o.id] = o; });
       JKw.warm((ids || []).map(function (id) { return byId[id]; }).filter(Boolean), name); } } catch (e) {}
-    var win = Math.floor((day || 0) / (SHELF.refresh_days || 3)), M = readGet(), m = M[name], camp = campaign();
-    if (m && m.win === win && m.camp === camp) return;   /* the first look is what he read */
+    var win = winOf(name, day), M = readGet(), m = M[name], camp = campaign();   /* __THE_ROUND_OF_THE_TOWNS__: the town's own window */
+    if (m && m.win === win && m.camp === camp) {   /* the first look is what he read; a job that came back to a place he emptied is read too */
+      var add = (ids || []).filter(function (id) { return (m.ids || []).indexOf(id) < 0; });
+      if (!add.length) return;
+      m.ids = (m.ids || []).concat(add); M[name] = m; readPut(M); DEAL.key = null; DRAFT.key = null; return; }
     M[name] = { win: win, camp: camp, ids: (ids || []).slice() }; readPut(M); DEAL.key = null; DRAFT.key = null;
+  }
+  /* __THE_ROUND_OF_THE_TOWNS__: is there work on this board he has not seen since he was last here (its window turned, or a job came
+     back to a place he emptied)? Asked by the town's screen BEFORE seen() writes this look; false on his first look at a town */
+  function news(name, day, ids) {
+    if (!SHELF || !name) return false;
+    var m = readGet()[name]; if (!m || m.camp !== campaign()) return false;
+    if (m.win !== winOf(name, day)) return !!(ids && ids.length);
+    return (ids || []).some(function (id) { return (m.ids || []).indexOf(id) < 0; });
+  }
+  /* __THE_ROUND_OF_THE_TOWNS__: what this town's board says about its clock, for the town's line and the map's held finger:
+     {posted, shut, next (minutes to the next job that comes back), turn (minutes to the board's next turn), ranOut} */
+  function clockOf(place, day, posted, opt) {
+    var TC = clockTC(); if (!TC || !place || !place.name) return null;
+    var n = nowFor(day, opt), sh = null; try { sh = TC.shut(String(place.name), place.tier || 'camp', n); } catch (e) { sh = null; }
+    var turn = null; try { turn = TC.jobsTurnsIn(String(place.name), n, (SHELF && SHELF.refresh_days) || 3); } catch (e) { turn = null; }
+    var k = posted == null ? null : posted | 0;
+    return { posted: k, shut: sh ? sh.n : 0, next: sh && sh.n ? sh.next : null, turn: turn, ranOut: !!(sh && sh.n && k === 0) };
   }
   /* JOBS 11/21: PUSH THE PAY is dead (rule 466(c), graveyard/jobs_push_the_pay_11_17_26): no one walks out of a board */
   function pick(place, day, opt) {
@@ -249,13 +311,15 @@
       var mine = dealt(day, opt)[place.name] || [];
       return mine.filter(stay).map(function (o) { return said(o, opt.crew); });
     }
-    return pickOwn(place, day, opt, {}, null, [], true).filter(stay);
+    var C0 = SHELF.counts || {}, base0 = Math.min(C0[place.tier || 'camp'] || 1, C0.max || 4), sh0 = shutOf(place.name, place.tier, day, opt);   /* __THE_ROUND_OF_THE_TOWNS__: a town dealt alone runs out the same */
+    if (sh0 >= base0) return [];
+    return pickOwn(place, day, opt, {}, null, [], true).filter(stay).slice(0, base0 - sh0);
   }
   /* one place's own board: skipping what another place already posts ({id: place}), up to `upto` jobs (its tier's count when
      null), keeping the ones it already has first; `last` (the deal's last pass, or a place dealt alone): never empty (rule 335) */
   function pickOwn(place, day, opt, taken, upto, have, last) {
     var C = SHELF.counts || {}, tier = place.tier || 'camp', traits = opt.traits || [], held = opt.held || [], done = opt.done || [];
-    var win = Math.floor((day || 0) / (SHELF.refresh_days || 3));
+    var win = winOf(place.name, day);   /* __THE_ROUND_OF_THE_TOWNS__: the town's own window */
     var R = rng(seedOf(String(place.name) + ':board:' + win));
     var all = SHELF.offers, out = (have || []).slice(), seen = {}, kept = [];
     out.forEach(function (o) { seen[o.id] = 1; });
@@ -277,8 +341,9 @@
     if (CL != null) ordinary = ordinary.filter(function (o) { var nd = needOf(o, tier); if (CL >= nd) return true; waiting.push(o); waitNeed = waitNeed ? Math.min(waitNeed, nd) : nd; return false; });   /* __THE_BIG_WORK_WAITS_FOR_A_NAME__ */
     WAITS[String(place.name)] = waiting.length ? { need: waitNeed, have: CL } : null;
     if (opt.kind && KJ) {   /* __EVERY_KIND_HE_MEETS__: the valley's pass asks a place for one job of a kind, its least dangerous */
-      var ofK = ordinary.filter(function (o) { return kindOfJ(KJ, o) === opt.kind && free(o); }), lo = Math.min.apply(null, ofK.map(function (o) { return (o.skulls | 0) || 1; }).concat([9]));
-      take(ofK.filter(function (o) { return ((o.skulls | 0) || 1) === lo; }), out.length + 1); return out; }
+      var ofK = ordinary.filter(function (o) { return kindOfJ(KJ, o) === opt.kind && free(o); }), had = out.length;
+      [1, 2, 3, 4, 5].forEach(function (sk) { if (out.length > had) return; take(ofK.filter(function (o) { return Math.min(5, (o.skulls | 0) || 1) === sk; }), had + 1); });   /* JOBS 3 __THE_ROUND_OF_THE_TOWNS__: the least dangerous it can post, one skull up when the gentlest is a giant not up this turn */
+      return out; }
     if (opt.reserve) { take(ordinary, upto != null ? upto : out.length + 1); return out; }   /* __A_JOB_HAS_ONE_DOOR__: the place's next, past its board's count */
     var own = ordinary.filter(function (o) { return !!o.towns; });   /* JOBS 11/11 (rule 425): a job that fits its town is posted there only, and the town's own person asks first, one of them */
     if (traits.indexOf('raided') >= 0) {   /* the raid leaves one job, and it is the crew that hit it */
@@ -290,13 +355,21 @@
       return never(out, kept, raid.concat(ordinary));
     }
     var n = sized(Math.min(C[tier] || 1, C.max || 4), TR, C);   /* __THE_TOWN_REMEMBERS__ */
+    /* JOBS 2 11/28 __THE_TOWNS_PEOPLE_TAKE_TURNS__: with several of its own people a town's first asker turns with the window (MEASURED:
+       the Trades' two, the copper truck and the scrap road, and the copper truck asked first in every one of the first four windows) */
+    var askOwn = function (turn) { if (!own.length) return; var ro = own.slice().sort(function (a, b) { return a.id < b.id ? -1 : 1; }), st = turn % ro.length, had0 = out.length; ro = ro.slice(st).concat(ro.slice(0, st));
+      for (var q = 0; q < ro.length && out.length === had0; q++) take([ro[q]], Math.min(n, out.length + 1), true); };
+    /* JOBS 3 12/1 __THE_ROUND_OF_THE_TOWNS__: a board of ONE job (Battle Brothers' small place, rule 504(d)) takes turns: on one turn of
+       its board its own people ask (each in turn, so every one of them comes round), on the next what is happening there (its sick
+       spell, its market day) or the valley's work. MEASURED on the demo (K7QM9X): with the camps at one job the news held a sick camp's
+       board for every turn of its spell and its own person every other turn, so a camp's own people (the Trades' scrap road) and the
+       valley's hunts were never posted in forty days. A board of two or three: the news first, then its own person, every turn. */
+    var oneOwnTurn = n === 1 && own.length > 0 && win % 2 === 0;
+    if (oneOwnTurn) askOwn(Math.floor(win / 2));
     ['sickness', 'market_day'].forEach(function (t) {   /* what is happening here asks first */
       if (traits.indexOf(t) >= 0) take(all.filter(function (o) { return o.when === t && trusted(o, TR); }), Math.min(n, out.length + 1));   /* __THE_TOWN_REMEMBERS__: the news's work is trusted the same */
     });
-    if (own.length) {   /* JOBS 2 11/28 __THE_TOWNS_PEOPLE_TAKE_TURNS__: with several of its own people a town's first asker turns with the window (MEASURED:
-      the Trades' two, the copper truck and the scrap road, and the copper truck asked first in every one of the first four windows) */
-      var ro = own.slice().sort(function (a, b) { return a.id < b.id ? -1 : 1; }), st = win % ro.length, had0 = out.length; ro = ro.slice(st).concat(ro.slice(0, st));
-      for (var q = 0; q < ro.length && out.length === had0; q++) take([ro[q]], Math.min(n, out.length + 1), true); }
+    if (n > 1) askOwn(win);
     var SJ = shortJK();   /* __THE_WORK_FOLLOWS_WHAT_IS_SHORT__: what the valley is short of asks next: one job that brings it */
     if (SJ && shortSig()) take(ordinary.filter(function (o) { try { return SJ.short(o).mult > 1; } catch (e) { return false; } }), Math.min(n, out.length + 1), true);
     take(ordinary, n);
@@ -336,6 +409,6 @@
         out.push({ name: name, tier: tier, traits: tr }); });
       return out.length ? out : null; } catch (e) { return null; }
   }
-  root.BohemiaBoardShelf = { load: load, set: set, ready: function () { return !!SHELF; }, pick: pick, mapPlaces: mapPlaces, seen: seen, waits: waits,
+  root.BohemiaBoardShelf = { load: load, set: set, ready: function () { return !!SHELF; }, pick: pick, mapPlaces: mapPlaces, seen: seen, waits: waits, news: news, clockOf: clockOf, winOf: winOf,
     shelf: function () { return SHELF; } };
 })(typeof window !== 'undefined' ? window : this);

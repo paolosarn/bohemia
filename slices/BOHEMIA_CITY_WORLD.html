@@ -46212,6 +46212,23 @@ function loopSay(txt){
 }
 function loopBats(){ try{ return BohemiaPurse.balance(purseGet(), 'electricity') | 0; }catch(_e){ return 0; } }
 function loopDay(){ return (typeof DAY !== 'undefined' && DAY.day) ? DAY.day : 0; }
+/* JOBS 3 12/1 __THE_ROUND_OF_THE_TOWNS__ (VAMILY rule 504 (a)(d)): what a town's board says about its clock, in one line for his map's
+   held finger on a town he has been in (slices/bohemia_his_map.js, under WORLD 19's refill line, townClockLine; rule 433: a detail when he asks):
+   '2 JOBS · NEW JOBS IN 1 DAY 4 HRS', '2 JOBS · NEW WORK' (work he has not read since he was there), 'NO JOBS · NEXT IN 2 DAYS'.
+   The same deal the phone and the town's board make (BohemiaBoardShelf.pick with the map's places), the towns' one clock. Draft. */
+function townJobsLine(name){
+  try{ var SH = window.BohemiaBoardShelf, TC = window.BohemiaTownClock; if(!SH || !SH.ready() || !SH.clockOf || !TC || !TC.say || !name) return '';
+    var day = T.day | 0, tier = (typeof mapTierOf === 'function' && mapTierOf(name)) || 'camp', tr = [];
+    try{ tr = BohemiaLivingMap.traitsFor(LIVING_MAP.traits, name, day).map(function(x){ return x.id; }); }catch(_e){}
+    var list = SH.pick({ name: name, tier: tier }, day, { traits: tr, held: (LOOP.held || []).map(function(h){ return h.id; }), done: (LOOP.doneIds || []).slice(), places: SH.mapPlaces ? SH.mapPlaces(day) : null }) || [];
+    var C = SH.clockOf({ name: name, tier: tier }, day, list.length); if(!C) return '';
+    if(C.ranOut) return TC.say('map_none', C.next);
+    var head = list.length + (list.length === 1 ? ' JOB' : ' JOBS');
+    if(SH.news && SH.news(name, day, list.map(function(o){ return o.id; }))) return head + ' \u00b7 ' + TC.say('map_new');
+    return head + ' \u00b7 ' + TC.say('map_next', C.next != null ? Math.min(C.next, C.turn) : C.turn);
+  }catch(_e){ return ''; }
+}
+window.townJobsLine = townJobsLine;
 /* ==== NOT EVERY TOWN HAS THE SAME STUFF (WORLD 19, 12/1/26, VAMILY rule 503; Paolo 12/1: 'Not all of them have armory. Not all of
    them have weapons. There's a mix. That's why you want to go explore.'). The map rolls every place's shops once a game, the Battle
    Brothers way (engine/bohemia_town_mix.js, records/target/bb/town_mix.json: by its size and its kind), hands a town its own when he
@@ -47005,6 +47022,7 @@ function loopTakeContract(c){
      is and how it plays (escort, find, hunt, camp: slices/bohemia_job_kinds.js); a kind not built yet plays as this crew */
   try{ if(window.BohemiaJobKinds) BohemiaJobKinds.make(job, c, town, tg); }catch(_e){}
   LOOP.held.push(job);
+  try{ if(window.BohemiaTownClock && town && town.name && town.name !== '?') BohemiaTownClock.took(town.name, (typeof mapTierOf === 'function' && mapTierOf(town.name)) || town.tier || 'town', null, job.id); }catch(_e){}   /* JOBS 3 __THE_ROUND_OF_THE_TOWNS__ (rule 504(d)): the town handed one out; its place stays empty for the town's cooldown */
   try{ if(!(LOOP.frame && LOOP.frame.style.display === 'block')) setTimeout(function(){ try{ mapFitJobs('take'); }catch(_e){} }, 60); }catch(_e){}   /* __THE_MAP_FITS_YOUR_JOBS__: a job taken out on the map */
   try{ if(typeof DAY !== 'undefined' && DAY.happened) DAY.happened('Took a contract in ' + town.name + ': ' + job.title + '.', 'contract'); }catch(_e){}
   loopSay(job.sayTake || ('Contract from ' + town.name + ': ' + job.title + '. Pays ' + job.pay + (job.pay === 1 ? ' battery' : ' batteries') + '. The job is marked on the map.'));   /* WORDS [eyes: one blocks], rule 150: '45 batteries', never '45 battery' */
@@ -47024,7 +47042,7 @@ window.addEventListener('message', function(ev){
   if(LOOP.frame && ev.source !== LOOP.frame.contentWindow) return;
   LOOP.log.push(d.act);
   if(d.act !== 'contract') loopSettleBats(d.batteries, 'settlement: ' + d.act);
-  if(d.act === 'contract') loopTakeContract(d.contract || null);
+  if(d.act === 'contract'){ var __took = loopTakeContract(d.contract || null); if(!__took) try{ if(window.BohemiaTownClock && d.contract && LOOP.open && !LOOP.held.some(function(h){ return h.id === d.contract.id; })) BohemiaTownClock.untake(LOOP.open.name, d.contract.id); }catch(_e){} }   /* JOBS 3 __THE_ROUND_OF_THE_TOWNS__: a take the map refused never emptied the town's board */
   if(d.act === 'leave'){ try{ if(LOOP.open && !LOOP.open.camp && LOOP.open.name) TOWN_EXIT = { x: city.x | 0, y: city.y | 0, town: { name: LOOP.open.name, x: LOOP.open.x, y: LOOP.open.y, tier: LOOP.open.tier } }; }catch(_e){}   /* CAMP __A_TOWN_IS_SAFE__: the tile his LEAVE puts him on */
     loopClose(); try{ if(LOOP.held.length) setTimeout(function(){ try{ mapFocusRead(true); mapFitJobs('leave'); }catch(_e){} }, 350); }catch(_e){} }   /* __THE_MAP_FITS_YOUR_JOBS__: out of the town, his jobs in view (a beat's wait: the phone comes back over the map first, and the open area is measured with it) */
   try{ saveNow('settlement:' + d.act); }catch(_e){}   /* __THE_SAVE_REMEMBERS__: a hire, a buy, a job taken, the way out */

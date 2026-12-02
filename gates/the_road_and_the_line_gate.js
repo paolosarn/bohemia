@@ -13,7 +13,8 @@
          people each at their own town, one, two and three skulls, a face each; the coyote hunt; paid by ECONOMY's bake (the line, a walk,
          pays under the road, killing work)
      R2  ON THE DEMO, PLANNED AT THEIR OWN TOWNS: every road job's two tolls stand on a paved road, apart; every line job's two stops are
-         two other towns, never the same one twice; each is posted at its own town in its first four board windows (a town's own people
+         two other towns, never the same one twice; each is posted at its own town in its first six board turns (RE-AIMED BY JOBS 3 12/1, rule 504(d): a camp's one job asks its
+         own people every other turn; was four) (a town's own people
          take turns asking first, rule 425), but the two three-skull jobs at a fortress, which wait for a name (rule 453)
      R3  THE ROAD START TO END on the demo: taken at the board, each toll a fight on the road, back to the client, paid
      R4  THE LINE START TO END on the demo: taken at the board, each gate an hour on the clock, back to the client, paid
@@ -88,13 +89,13 @@ const drive = require(path.join(ROOT, 'tools/bohemia_drive_the_demo.js'));
   /* play a legs job: to each leg in turn, a fight there won, a town there left, until it is paid or gone */
   const play = async (id) => { const out = { legs: [], fights: 0, minutes: [] };
     for (let k = 0; k < 8; k++) { const j = await job(id); if (!j) break; const L = j.legs[j.li | 0]; if (!L) break;
-      const m0 = await fr.evaluate(() => (T.day | 0) * 1440 + (T.min | 0));
+      const m0 = await fr.evaluate(() => (DAY.day | 0) * 1440 + (DAY.min | 0));   /* JOBS 3 12/2: the day loop's own minute; a night played turns T.day at 22:00 while T.min reads 22:00, so T's sum ran a day ahead to midnight (R4 read 1529/-1363) */
       await goCell(L.x, L.y);
       await waitFor(async () => (await shell()).fight || await fr.evaluate(() => !TRAVEL) || !(await job(id)), 120000);
       await waitFor(async () => (await shell()).fight || !(await fr.evaluate(() => !!(window.BohemiaGateStand && BohemiaGateStand.standing()))), 30000);   /* WORLD 20 12/2: the hour at a gate is stood on the map now (slices/bohemia_gate_stand.js), a few beats, not one jump */
       if ((await shell()).fight) { out.fights++; await forceWin(); }
       if (await settleOpen()) await leave();
-      const j2 = await job(id), m1 = await fr.evaluate(() => (T.day | 0) * 1440 + (T.min | 0));
+      const j2 = await job(id), m1 = await fr.evaluate(() => (DAY.day | 0) * 1440 + (DAY.min | 0));
       out.legs.push((L.go || '?') + ':' + (L.name || L.townName || '') + (j2 ? ' -> leg ' + (j2.li | 0) : ' -> done')); out.minutes.push(m1 - m0);
       if (j2 && (j2.li | 0) === (j.li | 0) && !(await shell()).fight) { await fr.evaluate(([x, y]) => { try { BohemiaJobKinds.arrived(x, y); } catch (e) {} }, [L.x, L.y]); await d.page.waitForTimeout(600); if ((await shell()).fight) { out.fights++; await forceWin(); } } }
     return out; };
@@ -106,7 +107,7 @@ const drive = require(path.join(ROOT, 'tools/bohemia_drive_the_demo.js'));
       ids.forEach(id => { const o = all.find(x => x.id === id); if (!o) { out.push({ id, missing: true }); return; } const from = o.towns[0], b = bs[from];
         const j = BohemiaJobKinds.plan(o, { name: from, x: b.x, y: b.y }), legs = (j && j.legs) || [];
         const paved = legs.filter(L => L.go === 'road').map(L => { let c = null; try { c = om.at(L.x, L.y); } catch (e) {} return !!(c && CITY_PAVED[c.district]); });
-        let firstDay = null; [1, 4, 7, 10].forEach(D => { if (firstDay != null) return; const pl = BohemiaBoardShelf.mapPlaces(D) || [], p = pl.find(q => q.name === from);
+        let firstDay = null; [1, 4, 7, 10, 13, 16].forEach(D => {   /* RE-AIMED BY JOBS 3 12/1 (rule 504(d)): a camp's one job asks its own people every other turn: the first six turns */ if (firstDay != null) return; const pl = BohemiaBoardShelf.mapPlaces(D) || [], p = pl.find(q => q.name === from);
           if (p && (BohemiaBoardShelf.pick(p, D, { places: pl, traits: p.traits, held: [], done: [] }) || []).some(x => x.id === id)) firstDay = D; });
         const board = firstDay != null ? [id] : [];
         out.push({ id, from, plays: j && j.plays, legs: legs.map(L => L.go + ':' + (L.townName || L.name || '') + '@' + L.x + ',' + L.y), paved, apart: legs.length >= 2 ? Math.max(Math.abs(legs[0].x - legs[1].x), Math.abs(legs[0].y - legs[1].y)) : 0,
@@ -115,7 +116,7 @@ const drive = require(path.join(ROOT, 'tools/bohemia_drive_the_demo.js'));
     const roadOk = r2.filter(x => ROAD.indexOf(x.id) >= 0).every(x => x.plays === 'road-crews' && x.paved.length === 2 && x.paved.every(Boolean) && x.apart >= 2);
     const lineOk = r2.filter(x => LINE.indexOf(x.id) >= 0).every(x => x.plays === 'the-line' && x.towns.length === 2 && x.towns[0] !== x.towns[1] && x.towns.indexOf(x.from) < 0);
     ok('R2 planned at their own towns: the road\'s tolls on paved road, apart (' + r2.filter(x => ROAD.indexOf(x.id) >= 0).map(x => x.from + ' ' + x.apart + ' blocks').join(', ') + '); the line through two other towns (' +
-      r2.filter(x => LINE.indexOf(x.id) >= 0).map(x => x.from + ': ' + x.towns.join(' and ')).join('; ') + '); posted at its own town in its first four board windows: ' + r2.filter(x => x.posted).length + ' of 6 (days ' + r2.map(x => x.firstDay).join(', ') + ')',
+      r2.filter(x => LINE.indexOf(x.id) >= 0).map(x => x.from + ': ' + x.towns.join(' and ')).join('; ') + '); posted at its own town in its first six board turns: ' + r2.filter(x => x.posted).length + ' of 6 (days ' + r2.map(x => x.firstDay).join(', ') + ')',
       roadOk && lineOk && r2.filter(x => BIG.indexOf(x.id) < 0).every(x => x.posted), JSON.stringify(r2));
     /* R3 THE ROAD start to end */
     const b0 = await bats(); let tR = await toTown('Trades'), titleR = tR ? await take('jb-road-scrap') : null; await leave();

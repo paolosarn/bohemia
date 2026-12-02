@@ -10170,6 +10170,15 @@ GATES = [
      "next within its days, since() exact, the towns spread (PLANTED: one world clock); C3 the page wiring, no copy; on the demo (the stranger's game) P1 a town's "
      "men are the clock's count and its keepers say the clock's days, P2 the map's plate says NEW MEN once they came and a held finger says when, P3 nothing "
      "threw. About 1 min", True),
+    ('THE JOBS RUN OUT', ['node', 'gates/the_jobs_run_out_gate.js'],
+     "JOBS 3 gate, 12/1 (VAMILY rule 504 (d), with (a), Paolo 12/1: 'make it clear to the player that it takes a certain amount of time for quests to "
+     "recharge' and 'in Battle Brothers there's 2 or 3 jobs max before you can't get any more jobs, or I guess you could camp there for like 3 days'). "
+     "On WORLD 19's one clock (engine/bohemia_town_clock.js, its jobs section; records/target/bb/town_clock.json jobs): a town's board turns the morning its stock does (ECONOMY SIX's shopClock); a town posts its size "
+     "at once (1, 2, 3) and every job he takes leaves its place empty for 5, 4 or 3 days, one at a time. C1 the file, the module and the shelf agree; C2 "
+     "the towns turn on their own mornings; C3 'turns in' is the minute; C4 one clock with the shops; D1 sizes; D2 the jobs run out and come back on the day; D3 the rest of the "
+     "valley still works; D4 the words; D5 a posted job stays posted; D6 MUTATION (the takes out of the shelf, the board refills at once); on the demo "
+     "P1 a town emptied by real taps: no one on the board, the keeper and the line say when the next comes; P2 his map's held finger; P3 the clock moved "
+     "past the cooldown: one person, NEW SINCE YOU WERE HERE; P4 nothing threw (records/BOHEMIA_JOBS_THREE_THE_JOBS_RUN_OUT_12_1_26.md). About 1 min", True),
     ('THE TIME OF NIGHT', ['node', 'gates/the_time_of_night_gate.js'],
      "WORLD 19 gate, 11/30 (WORLD 17's NEXT: 'lit at dusk, most houses dark past one in the morning, the gangs' blocks and the Strip on all night, the fires last "
      "longest'; rules 485(a), 482(b), 480(c), 495). The map's one lights picture keeps the hour, edited in place a budget a frame (no repaint, no second layer). "

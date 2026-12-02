@@ -124,6 +124,8 @@ html body #sheet.hside.hstation .hlook,html body #sheet.hside.hstation .hpaint,h
 .act em{font-style:normal;color:var(--gold);white-space:nowrap}
 .slots{margin-top:10px;color:var(--dim);font-size:12px}
 .slots.waits{color:#c98a6a;letter-spacing:.6px;margin-top:6px}   /* JOBS 11/18 __THE_BIG_WORK_WAITS_FOR_A_NAME__ */
+.slots.clock{color:var(--ink);letter-spacing:.6px;margin-top:6px}   /* JOBS 3 12/1 __THE_ROUND_OF_THE_TOWNS__: when the next work comes */
+.slots.clock b{color:var(--gold);font-weight:700}
 .slots.bar{letter-spacing:.6px;margin-top:6px;max-width:340px}   /* JOBS 11/20 __THE_TOWNS_BAR_ON_ITS_BOARD__: the arrival card's own look */
 .slots.bar .bandw{color:var(--ink)}
 .slots.bar .cap{display:inline-flex;vertical-align:middle}
@@ -6286,7 +6288,9 @@ function offerSpeak(o){
   try{ var ZW = sizeWord(o); if(ZW){ var zw = document.createElement('div'); zw.className = 'trip blood size'; zw.textContent = ZW; sy.appendChild(zw); } }catch(e){}   /* ECONOMY FIVE: a bigger crew, paid for, said (rule 491(b)) */
   w.appendChild(sy); body.appendChild(w);
   var acts = document.createElement('div'); acts.className = 'acts offer';
-  var take = function(){ S.held.push(o.id); (S.heldInfo = S.heldInfo || {})[o.id] = {title:o.title, place:S.place.name}; post('contract',{contract:Object.assign({}, o, {says:o.says.replace(/\{pay\}/g, payShown(o.pay, o)), standing:{mult:standHere().mult}, short:{mult:shortHere(o).mult, good:shortHere(o).good || null}, size:sizeHere(o)})});   /* the base pay rides on, the map adds the start's bonus once (loopJobPay) */ heard('On your map: '+o.title+', for '+o.client.name+'.'); shelf(); };
+  var take = function(){ S.held.push(o.id); (S.heldInfo = S.heldInfo || {})[o.id] = {title:o.title, place:S.place.name};
+    try{ var TCt = window.BohemiaTownClock || (window.parent && window.parent !== window && window.parent.BohemiaTownClock); if(TCt) TCt.took(S.place.name, S.place.tier, null, o.id); }catch(e){}   /* JOBS 3 __THE_ROUND_OF_THE_TOWNS__ (rule 504(d)): counted on his yes, so the board drawn next is already short */
+    post('contract',{contract:Object.assign({}, o, {says:o.says.replace(/\{pay\}/g, payShown(o.pay, o)), standing:{mult:standHere().mult}, short:{mult:shortHere(o).mult, good:shortHere(o).good || null}, size:sizeHere(o)})});   /* the base pay rides on, the map adds the start's bonus once (loopJobPay) */ heard('On your map: '+o.title+', for '+o.client.name+'.'); shelf(); };
   var out = S.held.length >= SLOTS ? swapOut() : null, oc = out ? heldCost(out) : null;
   if(out && jobsK()){   /* __DROP_A_JOB_RIGHT_IN_THE_TOWN__ (rule 197(b)): full, so he asks once and the yes swaps in the same tap */
     /* __TWO_JOBS_AT_ONCE__ (rule 228(b)): two is the most, said plainly, and the swap for either job he holds (this town's first) */
@@ -6404,10 +6408,22 @@ function openB(k, line){
        in two sentences with the pay in his mouth; Take it or Not now are the only answers, and Not now
        costs nothing (rule 35c). The phone only lists (UI's board); accepting happens here, from a face. */
     var full = S.held.length>=SLOTS;
-    body.appendChild(speak(k, line || (full ? 'You carry ' + (SLOTS === 1 ? 'a job' : 'two jobs') + '. Drop one here, or take a new one and I will tear up the old.' : 'These came to the board today and they are still waiting, mijo. Talk to them yourself, the pay is theirs to say.')));
+    /* *** JOBS 3 12/1 __THE_ROUND_OF_THE_TOWNS__ (VAMILY rule 504 (a) and (d); Paolo 12/1: 'make it clear to the player that it
+       takes a certain amount of time for quests to recharge' and 'in Battle Brothers there's 2 or 3 jobs max before you can't get any
+       more jobs, or I guess you could camp there for like 3 days'). A town's jobs run out: every job he takes from this board leaves
+       its place empty until the town's cooldown is up (Battle Brothers' settlement_faction.nut: 5, 4, 3 days by size), and the board
+       turns on the town's own morning (engine/bohemia_town_clock.js, the slices/bohemia_board_shelf.js deal). The keeper SAYS it when
+       the board is empty (rule 19(c): words come from a mouth), and one line under the board says when the next work comes, and that
+       the work is new since he was last here. Draft words, records/target/bb/town_clock.json (rule 454(a)). *** */
+    var bh = boardHere(), CK = null, TCk = null, isNew = false;
+    try{ TCk = window.BohemiaTownClock || (window.parent && window.parent !== window && window.parent.BohemiaTownClock) || null;
+      var SHk = window.BohemiaBoardShelf; CK = (TCk && SHk && SHk.clockOf) ? SHk.clockOf(S.place, buildDay(), bh.length) : null;
+      isNew = !!(CK && SHk.news && SHk.news(S.place.name, buildDay(), bh.map(function(o){ return o.id; }))); }catch(e){ CK = null; }
+    var emptied = !!(CK && CK.ranOut && TCk);
+    body.appendChild(speak(k, line || (emptied ? 'You took all the work this town had, mijo. The next job comes up in ' + TCk.words(CK.next).toLowerCase() + '. Ride the round, come back.' : full ? 'You carry ' + (SLOTS === 1 ? 'a job' : 'two jobs') + '. Drop one here, or take a new one and I will tear up the old.' : isNew ? 'New work came up since you were here. Talk to them yourself, the pay is theirs to say.' : 'These came to the board today and they are still waiting, mijo. Talk to them yourself, the pay is theirs to say.')));
     S.held.map(heldRow).forEach(function(c){ acts.appendChild(heldAct(c)); });   /* __DROP_A_JOB_RIGHT_IN_THE_TOWN__: the jobs he is on, on top; __TWO_JOBS_AT_ONCE__: both, from the tap */
     setTimeout(function(){ heldFill(0); }, 150);
-    var bh = boardHere(); bh.forEach(function(o){ acts.appendChild(clientAct(o, full && !jobsK())); });   /* full or not, a person can be talked to: a full board asks to swap */
+    bh.forEach(function(o){ acts.appendChild(clientAct(o, full && !jobsK())); });   /* full or not, a person can be talked to: a full board asks to swap */
     /* __THE_TOWNS_BAR_ON_ITS_BOARD__ (JOBS 11/20, rule 461; the handoff's next since 11/17): how this town feels about him already sizes
        this board (relations.json board, BohemiaJobPay.board: below Neutral two skulls at most, at Hostile one job, from Friendly up one
        more) and bends every offer's pay, and the board never said so: it showed on the arrival card for a moment and on the phone's
@@ -6429,6 +6445,10 @@ function openB(k, line){
         body.appendChild(bl); } }catch(e){}   /* draft */
     try{ var WN = window.BohemiaBoardShelf && BohemiaBoardShelf.waits ? BohemiaBoardShelf.waits(S.place.name, S.place.tier, buildDay()) : null;   /* JOBS 11/18 __THE_BIG_WORK_WAITS_FOR_A_NAME__: the CLOUT that opens more of this board's work, said in numbers */
       if(WN && WN.need){ var wn = document.createElement('div'); wn.className = 'slots waits'; wn.textContent = 'MORE WORK HERE AT ' + WN.need + ' ' + ((window.BohemiaRenown && BohemiaRenown.WORD) || 'FOLLOWERS') + ' \u00b7 YOU HAVE ' + (WN.have | 0); body.appendChild(wn); } }catch(e){}   /* draft; JOBS 2 11/22 __CLOUT_IS_FOLLOWERS__: the count's own word (rule 470(b)) */
+    try{ if(CK && TCk){ var cl = document.createElement('div'); cl.className = 'slots clock'; cl.dataset.clock = CK.ranOut ? 'none' : (CK.next != null && CK.next <= CK.turn ? 'next' : 'turn');   /* __THE_ROUND_OF_THE_TOWNS__ */
+        var txt = CK.ranOut ? TCk.say('none_left', CK.next) : (CK.next != null && CK.next <= CK.turn) ? TCk.say('next_job', CK.next) : TCk.say('new_board', CK.turn);
+        if(isNew && !CK.ranOut){ var nb = document.createElement('b'); nb.textContent = TCk.say('new_since'); cl.appendChild(nb); cl.appendChild(document.createTextNode(' \u00b7 ')); }
+        cl.appendChild(document.createTextNode(txt)); body.appendChild(cl); } }catch(e){}   /* draft */
     try{ if(window.BohemiaBoardShelf && BohemiaBoardShelf.seen && bh.length) BohemiaBoardShelf.seen(S.place.name, bh.map(function(o){ return o.id; }), buildDay()); }catch(e){}   /* __A_READ_BOARD_STAYS_READ__ (JOBS 11/14, row 610): what he reads here is the board until its time is up */
     var sl = document.createElement('div'); sl.className = 'slots';
     sl.textContent = 'Held: '+S.held.length+' of '+SLOTS+' contracts. They show on your map.';   /* EYES [eyes: the phone line] (rule 150): the phone shows the city's two best-paying jobs (rule 148); a held job is the map's plate */

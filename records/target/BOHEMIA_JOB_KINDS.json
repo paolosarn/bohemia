@@ -249,7 +249,9 @@
           "name": "THEIR SCOUTS",
           "fight": {
             "foe": "brigands",
-            "n": 2,
+            "n": "party",
+            "share": 0.34,
+            "share_why": "JOBS 3 12/1 (VAMILY rule 502(b): every way into a fight sizes the enemy to his company): the convoy's scouts were always two men, whatever crew he brought; now a third of the contract's party (partyMath job, his strength): two at the start, more as the company grows",
             "label": "the convoy's scouts"
           },
           "say": "Their scouts are down. They didn't get back to warn it."
