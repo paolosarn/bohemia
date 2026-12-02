@@ -1,7 +1,9 @@
-{"draft": true, "cols": [
- {"name": "BODY", "big": ["?", "?", "?", "?", "?"]},
- {"name": "REFLEXES", "big": ["?", "?", "?", "?", "?"]},
- {"name": "TECHNICAL", "big": ["?", "?", "?", "?", "?"]},
- {"name": "INTELLIGENCE", "big": ["?", "?", "?", "?", "?"]},
- {"name": "COOL", "big": ["?", "?", "?", "?", "?"]}],
- "card": {"name": "?", "line": "?"}}
+{"draft": true,
+ "what": "PERKS 12/2, rule 509: Cyberpunk 2.0's tree as a diagram for the VOTE card (its layout, never its art). Bands bottom up: attribute 4, 9, 15, 20. One big perk named per band, from search excerpts (record s1); the two small dots under each are the small perks that tune it.",
+ "cols": [
+  {"name": "BODY", "big": ["PAINKILLER", "WRECKING\nBALL", "ADRENALINE\nRUSH", "RIP AND\nTEAR"]},
+  {"name": "REFLEXES", "big": ["SLIPPERY", "DASH", "AIR DASH", "TAILWIND"]},
+  {"name": "TECHNICAL", "big": ["GLUTTON\nFOR WAR", "HEALTH\nFREAK", "LICENSE TO\nCHROME", "EDGE-\nRUNNER"]},
+  {"name": "INTELLIGENCE", "big": ["EYE IN\nTHE SKY", "EMBEDDED\nEXPLOIT", "OVERCLOCK", "QUEUE\nMASTERY"]},
+  {"name": "COOL", "big": ["FELINE\nFOOTWORK", "FOCUS", "NINJUTSU", "NERVES OF\nTUNGSTEN"]}],
+ "card": {"name": "AIR DASH (REFLEXES 15, 3 LEVELS)", "line": "Cheaper, faster dashes; at level 3 you dash in midair. Every top perk is a new thing to do like this; the small ones under it are mostly numbers that tune it."}}

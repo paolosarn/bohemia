@@ -869,5 +869,21 @@
    "Volunteers": "a clipboard checklist with a first-aid card clipped on",
    "Colorful": "a jacket of sewn patches: a perk is a patch"
   }
+ },
+ "cyberpunk_2_0_counted": {
+  "draft": true,
+  "from": "search excerpts only (record s1); 188 perks before 2.5, 147 named in the five trees + 9 Relic",
+  "five_trees_named": 147,
+  "change_what_you_do": 73,
+  "only_a_number": 70,
+  "unknown": 4,
+  "capstones_named": 16,
+  "capstones_change": 16,
+  "big_perks_named": 46,
+  "big_perks_change": 35,
+  "small_perks_named": 101,
+  "small_perks_change": 38,
+  "small_perks_number": 59,
+  "lesson": "the big perks are things to do and the percents hang under them; by count it is about half, like ours"
  }
 }

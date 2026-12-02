@@ -208,10 +208,10 @@ function panelCP(CP) {
     bands.forEach((b, j) => {
       const big = c.big[j];
       if (big) {
-        s += `<circle cx="${cx}" cy="${b.y}" r="17" fill="#2a2d34" stroke="#e4c76b" stroke-width="2"/>`;
-        s += `<circle cx="${cx - 13}" cy="${b.y + 25}" r="5" fill="#2a2d34" stroke="#9aa0aa" stroke-width="1.5"/><circle cx="${cx + 13}" cy="${b.y + 25}" r="5" fill="#2a2d34" stroke="#9aa0aa" stroke-width="1.5"/>`;
-        s += `<line x1="${cx}" y1="${b.y + 17}" x2="${cx - 13}" y2="${b.y + 20}" stroke="#4b4f59"/><line x1="${cx}" y1="${b.y + 17}" x2="${cx + 13}" y2="${b.y + 20}" stroke="#4b4f59"/>`;
-        big.split('\n').forEach((ln, k) => { s += `<text x="${cx}" y="${b.y + 3 + k * 9 - (big.split('\n').length - 1) * 4}" text-anchor="middle" font-family="Body" font-size="7.5" fill="#fff">${ln}</text>`; });
+        s += `<circle cx="${cx}" cy="${b.y}" r="24" fill="#2a2d34" stroke="#e4c76b" stroke-width="2"/>`;
+        s += `<circle cx="${cx - 15}" cy="${b.y + 33}" r="5" fill="#2a2d34" stroke="#9aa0aa" stroke-width="1.5"/><circle cx="${cx + 15}" cy="${b.y + 33}" r="5" fill="#2a2d34" stroke="#9aa0aa" stroke-width="1.5"/>`;
+        s += `<line x1="${cx}" y1="${b.y + 24}" x2="${cx - 15}" y2="${b.y + 28}" stroke="#4b4f59"/><line x1="${cx}" y1="${b.y + 24}" x2="${cx + 15}" y2="${b.y + 28}" stroke="#4b4f59"/>`;
+        big.split('\n').forEach((ln, k) => { s += `<text x="${cx}" y="${b.y + 3 + k * 9 - (big.split('\n').length - 1) * 4}" text-anchor="middle" font-family="Body" font-size="7" fill="#fff">${ln}</text>`; });
       }
     });
   });
@@ -350,10 +350,10 @@ if (require.main === module) (async () => {
   const CP = JSON.parse(fs.readFileSync(path.join(OUT, 'cyberpunk_shape.json'), 'utf8'));
   const n1 = 5, W1 = 20 * 2 + n1 * 390 + (n1 - 1) * 20;
   const c1 = `<div class="title">THE PERK TREE: WHAT WE HAVE, CYBERPUNK'S SHAPE, AND THREE WAYS FOR OURS</div>
-    <div class="sub">Of our 51 perks, 25 change what a man does and 26 are only a number. Pick A, B or C. Nothing in the game changes until you pick.</div>
+    <div class="sub">Of our 51 perks, 25 change what a man does and 26 are only a number. Cyberpunk 2.0 is about half too, but every top perk does something and its numbers hang under a big one. Pick A, B or C.</div>
     <div class="panels">
     ${panel('NOW, ON HIS PHONE', '', panelNow(), 'Nine buttons from row 1. No tree: he cannot see what comes next, and <i>4 of the 51 he can pick do nothing</i>.')}
-    ${panel('CYBERPUNK 2.0, THE SHAPE', '', panelCP(CP), 'Five trees. The number you raise opens the next band (4, 9, 15, 20). A big perk is a thing you do; the small ones under it tune it. Each perk shows a clip of itself.')}
+    ${panel('CYBERPUNK 2.0, THE SHAPE', '', panelCP(CP), 'Five trees, read from the bottom up. The number you raise opens the next band (4, 9, 15, 20). All 16 named top perks are a new thing to do; the small ones under each big one are mostly numbers. Some perks show a clip of themselves.')}
     ${panel('BATTLE BROTHERS\' TREE, EVERY PERK DOES SOMETHING', 'A', panelA(), 'Keep the 7 rows and the point a level. Show the whole tree. <i>The 26 that are only a number each get a job</i> (16 a new thing to do, 8 fold under a big one, 2 about growing).')}
     ${panel('CYBERPUNK\'S GATES ON OUR NUMBERS', 'B', panelB(), 'Five branches tied to the numbers he raises at a level. Raise RANGED 4 times and its next band opens. The level-up pick becomes the road to the perk.')}
     ${panel('A, PLUS A BRANCH HIS PEOPLE TEACH', 'C', panelC(), 'A\'s tree, and a short branch only his people have, earned by working for them, not by level (Cyberpunk\'s Relic tree did this with its story).')}
