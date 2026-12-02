@@ -13576,7 +13576,10 @@ function homeMessage(result) {
       look: v.look || null, hp: Math.max(0, Math.round(v.hp || 0)), hpMax: v.hpMax, armH: Math.max(0, Math.round(v.armH || 0)), armHMax: v.armHMax || 0,
       armB: Math.max(0, Math.round(v.armB || 0)), armBMax: v.armBMax || 0, head: v.headRow ? v.headRow.id : null, body: v.bodyRow ? v.bodyRow.id : null }; }),
     spoils: result === 'withdrew' ? null : (function () { try { return spoilsOf(); } catch (_e) { return null; } })(),   /* __THE_SPOILS__; rule 253: nothing taken from a lineup left */
-    ammo: (function () { try { return FIGHT.settleRounds(); } catch (_e) { return null; } })() };   /* __NO_AMMO_NO_SHOT__ (rule 478(c)): what his guns spent, what the company's rounds filled back, what is left. Its own name, 'ammo': 'rounds' above is the fight's turn count (the home's outcome.turns, the spoils' seed), and a second 'rounds' key overwrote it (COMBAT FOUR 11/26, found on ask row 722) */
+    ammo: (function () { try { return FIGHT.settleRounds(); } catch (_e) { return null; } })(),
+    /* __EVERY_FIGHT_COSTS_AN_HOUR__ (COMBAT 8, VAMILY rule 505, Paolo 12/1: 'every battle, once it's done, it advances time by one hour'):
+       the hours this fight took off the world's clock, his number (ours.every_fight_costs_an_hour); a lineup left is no fight */
+    hours: result === 'withdrew' ? 0 : (function () { try { return R('ours.every_fight_costs_an_hour').hours; } catch (_e) { return null; } })() };   /* __NO_AMMO_NO_SHOT__ (rule 478(c)): what his guns spent, what the company's rounds filled back, what is left. Its own name, 'ammo': 'rounds' above is the fight's turn count (the home's outcome.turns, the spoils' seed), and a second 'rounds' key overwrote it (COMBAT FOUR 11/26, found on ask row 722) */
 }
 /* ---------------- input: tap, drag, pinch ---------------- */
 const touches = {}; let gest = null;

@@ -141,6 +141,27 @@ shotFrom already lived in the same closure (the later one wins in JavaScript), s
 MEASURED: a pistol man's first turn on 36 boards (six kinds, six seeds): COVER on 41, 0 wrong (each in reach, covered, a shot from it); a
 club man never. Gate leg G12 (24 boards x two men): 28 COVER, 0 wrong, 0 on a club man. On the page: five suburb seeds, all taped.
 
+## 8. EVERY FIGHT COSTS AN HOUR (VAMILY rule 505, the coordinator's routine 12/1 23:32), VOTE combat8-every-fight-costs-an-hour-12-2
+
+Paolo 12/1: 'And fuck it, every battle, once it's done, it advances time by one hour. Fuck it.' Ours, his decision: Battle Brothers stops
+the clock in a fight and starts it again after.
+WHERE THE ONE CLOCK IS: the map's T (slices/BOHEMIA_CITY_WORLD.html), moved by advance(mins) (the day loop's food and pay at nightfall, the
+roaming parties, the men's mending, the carcasses, then the top bar's clock, which reads T twice a second: UI FIVE's __THE_CLOCK_UP_TOP__).
+The towns' refill clocks of rule 504 read the same day. WHERE A FIGHT ENDS FOR THE MAP: one consumer, __THE_FIGHT_COMES_HOME__, the listener on
+BOHEMIA_CITY_COMBAT_END; its 8/21 note said 'no time cost either', which rule 505 now amends.
+BUILT (__EVERY_FIGHT_COSTS_AN_HOUR__, three small marked places, no copy): the fight's homeMessage carries hours from ours.every_fight_costs_an_hour
+(1, his number, not a draft; 0 for a lineup left); the shell's nfOverIn puts it on the outcome; the map's consumer calls advance(hours x 60)
+once per fight (the hand-over's FIGHT_STAMP), before its won / lost / retreat / wipe branches, never for a lineup left. A wipe's four hours of
+coming to stay on top (five in all). A loss that reloads the last save gets the save's clock, as a reload should.
+MEASURED ON THE DEMO (gates/every_fight_costs_an_hour_gate.js, tools/bohemia_combat_eight_every_fight_costs_an_hour_probe_12_2_26.js): a road
+fight through the map's own door handed at 06:05 and won: home at 07:05, the top bar the same; the same end message again: nothing; a retreat
+outcome: one hour; a lineup left: none. The probe's stills: 06:05 before he set off, met at 06:21, home at 07:21.
+RE-AIMED: THE CAMP WAITS FOR HIM's W8 (CAMP FOUR's 'the clock still through the set-up') measured the one jump of the fight's hour at the
+very start of MAKE CAMP's set-up; the leg now holds the clock still after the fight's hour lands, and the jump before it exactly that hour.
+GATES: EVERY FIGHT COSTS AN HOUR 5/0 (new, --plant 2 red); THE CAMP WAITS FOR HIM 18/0 (W8 re-aimed); MAKE CAMP FROM THE FIGHT 11/0;
+THE WHOLE LOOP PLAYS 11/0; EVERY FIGHT WON COUNTS 4/0; A RETREAT GETS HIM AWAY 14/0; RETREAT FROM THE LINEUP 5/0; LEAVE WAITS FOR THE
+SCREEN 7/0; DEMO BUILD 25/0; VOTE TAB 66/0. Red the same on clean main: THE WIPE WAKES IN TOWN W5b (a crewman speaks after the wipe).
+
 ## 6. NEXT for the combat lane
 
 - The pistol shot at the new man: MEASURED in 5b (0 of 137 blocked; they step to a clear angle). Not a brain fix: TUNING's pistol

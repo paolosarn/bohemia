@@ -155,10 +155,15 @@ if (require.main === module) (async () => {
       const cb = settle(p) ? await settle(p).evaluate(() => BohemiaCampBoard.state()).catch(() => null) : null;
       const Sw = (r.watch && r.watch.samples) || [], first = Sw.find(q => q.campShown && q.first), tapAtT = await p.evaluate(() => { const W = window.__CAMPWATCH, G = window.__G472; return W && G ? Math.round(W.t0 - G.t0) : 0; });
       const firstT = first ? first.t : null, gapsIn = gaps.filter(g => g[0] >= tapAtT - 50 && firstT != null && g[0] <= tapAtT + firstT), worst = gapsIn.reduce((m, g) => Math.max(m, g[1]), 0);
-      const setW = Sw.filter(q => q.pitch === 'on'), endW = setW.length ? setW[setW.length - 1].t : 0, cW = Sw.find(q => q.clock != null), movedW = Sw.filter(q => q.t <= endW && cW && q.clock !== cW.clock);
+      /* RE-AIMED 12/2 by COMBAT 8 to VAMILY rule 505 (Paolo 12/1: 'every battle, once it's done, it advances time by one hour'): the fight's
+         own hour lands once as the map hears the fight end (window.__FIGHT_HOUR); the camp's set-up runs no clock after it. The jump before
+         it must be exactly that hour */
+      const fhW = await fr.evaluate(() => window.__FIGHT_HOUR || null).catch(() => null), fhAbs = fhW && fhW.now ? fhW.now.day * 1440 + fhW.now.min : null;
+      const setW = Sw.filter(q => q.pitch === 'on'), endW = setW.length ? setW[setW.length - 1].t : 0, cW = Sw.find(q => q.clock != null && (fhAbs == null || q.clock === fhAbs));
+      const movedW = Sw.filter(q => q.t <= endW && cW && q.t >= cW.t && q.clock !== cW.clock), preW = cW ? Sw.filter(q => q.clock != null && q.t < cW.t && q.clock !== fhAbs - 60 * fhW.hours) : [];
       ok('W8 ' + tag + ': AFTER A FIGHT, AT ONCE: the camp stands on the fight\'s own board handed at the tap, its first frame within ' + FIRST_MS + ' ms of MAKE CAMP, no frame held over ' + MAX_GAP_MS + ' ms, the clock still through the set-up',
-        !r.err && !!cb && !!cb.quick && cb.quick.landed >= 1 && firstT != null && firstT <= FIRST_MS && worst <= MAX_GAP_MS && !movedW.length && setW.length >= 5,
-        JSON.stringify({ err: r.err, quick: cb && cb.quick, tl: cb && cb.tl, firstMs: firstT, worstGap: worst, gaps: gapsIn.slice(0, 8), clockMoved: movedW.length, setup: setW.length }));
+        !r.err && !!cb && !!cb.quick && cb.quick.landed >= 1 && firstT != null && firstT <= FIRST_MS && worst <= MAX_GAP_MS && !!cW && !movedW.length && !preW.length && setW.length >= 5,
+        JSON.stringify({ err: r.err, quick: cb && cb.quick, tl: cb && cb.tl, firstMs: firstT, worstGap: worst, gaps: gapsIn.slice(0, 8), clockMoved: movedW.length, beforeTheHour: preW.length, fightHour: fhW, setup: setW.length }));
       if (way.profile === 'phone_portrait') {
         /* W7: two fingers spread on the camp */
         const sf7 = settle(p);

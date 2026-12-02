@@ -9421,6 +9421,12 @@ GATES = [
      "when he is ringed, G6 ours.retreat_guard (Dev Blog 105) by the door's pick, G7 RETREAT mid-board gets more men out with it, G8 the good tiles "
      "(HIGH, ONLY n) right on 24 boards; G9-G11 rule 499(j): a man beside both picks the new man, walking off the strong man costs his free swing, heavy armour eats stamina; the page, upright: P1 the LET GO square and the dog, P2 the tape, P3 the big blade's SWING and SPLIT. "
      "--plant (LET GO at 4 AP, no guard): G1, G6, G7 red. About 2 min", True),
+    ('EVERY FIGHT COSTS AN HOUR', ['node', 'gates/every_fight_costs_an_hour_gate.js'],
+     "COMBAT 8 gate, 12/2, VAMILY rule 505 (Paolo 12/1: 'every battle, once it's done, it advances time by one hour'). The fight's end message "
+     "carries ours.every_fight_costs_an_hour, the shell's outcome carries it, the map's one consumer of a fight's end moves the one world clock "
+     "with advance(), once a fight. E1 the hour is data; E2 on the demo a road fight won and left: the map's clock one hour on from the "
+     "hand-over and the top bar the same; E3 the same end message again moves nothing; E4 a run from is an hour, a lineup left none; E5 nothing "
+     "threw. --plant (the map's advance taken out of the page served): E2, E4 red. About 30 s", False),
     ('THE SHIELD HOLDS', ['node', 'gates/the_shield_holds_gate.js'],
      "COMBAT 8 gate, 12/1, VAMILY rule 499(j) and (h) (Paolo 11/30 note 11: 'I can just have him right behind my other guy. And anyone trying "
      "to attack my weak guy, my strong ass guy will kill'). Battle Brothers' own ai_engage_melee: a tile they would fight from pays for every "

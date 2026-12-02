@@ -74492,6 +74492,14 @@ window.addEventListener('message',function(ev){
   if(!__campHeldZ){ try{ fightZoomIn(); }catch(_e){} } else { try{ window.__ZOOM_SKIPPED_UNDER_CAMP = (window.__ZOOM_SKIPPED_UNDER_CAMP | 0) + 1; }catch(_e){} }
   var o=d.outcome||{};
   var __kh = null; try{ __kh = window.__MEET_HUNT_KEPT || null; window.__MEET_HUNT_KEPT = null; }catch(_e){}   /* __A_RETREAT_GETS_HIM_AWAY__: the crew he met, kept while he fought */
+  /* __EVERY_FIGHT_COSTS_AN_HOUR__ (COMBAT 8, VAMILY rule 505; Paolo 12/1: 'every battle, once it's done, it advances time by one hour'):
+     AMENDS this handler's 8/21 'no time cost either'. A fight that was fought (won, lost, run from, a wipe) moves the one world clock by
+     the hours the fight sent (ours.every_fight_costs_an_hour, through the shell's outcome) with advance(), the same call travel makes:
+     the day loop's food and pay at nightfall, the roaming parties, the mending, the carcasses, the towns' clocks and the night move with
+     it, and the top bar's clock shows it as he comes back. Once a fight (the hand-over's FIGHT_STAMP); a lineup left is no fight. */
+  try{ var __fh = (typeof o.hours === 'number' && o.hours > 0 && !o.withdrew) ? o.hours : 0, __fs = String(FIGHT_STAMP || (d.at ? JSON.stringify(d.at) : ''));
+    if(__fh && window.__FIGHT_HOUR_PAID !== __fs){ window.__FIGHT_HOUR_PAID = __fs; window.__FIGHT_HOUR = { stamp: __fs, hours: __fh, was: { day: T.day, min: T.min } };
+      advance(__fh * 60); window.__FIGHT_HOUR.now = { day: T.day, min: T.min }; } }catch(_e){}
   /* WON is the explicit flag the shell sends; anything else is not a win. A
      fight that ended some third way is still a thing that HAPPENED to him. */
   var won = !!(o.victory||o.result==='win');

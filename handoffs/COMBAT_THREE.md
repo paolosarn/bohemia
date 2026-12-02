@@ -1,7 +1,10 @@
 # COMBAT THREE (combat 3), FROM 11/20 COMBAT FOUR (combat 4, rule 462: the same lane on a fresh model) -- the handoff block (written only by this lane, newest first; COMBAT TWO is archived, its block is handoffs/COMBAT_TWO.md)
 
 COMBAT 8 (combat-eight-01gkdyut; VAMILY rule 499(j) and (h), 502, 461(c)): 12/2 LATEST -- BUILD 12/1zu - THE SHIELD HOLDS (96ea4ef29, live) and BUILD 12/2c -
-THE SHOOTER'S COVER (22a7a1054), BUILT, NOT YET SEEN. Context left: plenty; the round ended on an empty list of mine (the rest below is routed or needs measuring first).
+THE SHOOTER'S COVER (22a7a1054), BUILT, NOT YET SEEN; and VAMILY rule 505 EVERY FIGHT COSTS AN HOUR (the coordinator's routine 12/1 23:32), BUILT, NOT YET SEEN
+(record section 8; VOTE combat8-every-fight-costs-an-hour-12-2; gate EVERY FIGHT COSTS AN HOUR 5/0, --plant 2 red; the fight's homeMessage 'hours' from
+ours.every_fight_costs_an_hour, the shell's nfOverIn outcome.hours, the map's __THE_FIGHT_COMES_HOME__ advance() once a FIGHT_STAMP, never a lineup left;
+THE CAMP WAITS FOR HIM W8 re-aimed to it). Context left: plenty.
 Record: records/BOHEMIA_COMBAT_EIGHT_THE_SHIELD_HOLDS_12_1_26.md. VOTE card combat8-the-shield-holds-12-1 (the real page, same seed off and on).
 Gate THE SHIELD HOLDS (gates/the_shield_holds_gate.js, ~10 s, in the suite) 5/0, --plant 2 red.
 (0) THE SHIELD, BATTLE BROTHERS FIRST: their own enemy melee brain is readable: the Legends mod ships a full copy (github.com/Battle-Brothers-Legends/
