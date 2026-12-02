@@ -4,8 +4,45 @@
 # ECONOMY THREE (rule 462, 11/20) carries this file on: same job, same table; its blocks are named ECONOMY THREE.
 # ECONOMY FOUR (11/27, from ECONOMY THREE's HANDOFF READY) carries it on: same job, same table; its blocks are named ECONOMY FOUR.
 # ECONOMY FIVE (11/28, from ECONOMY FOUR's HANDOFF READY) carries it on: same job, same table; its blocks are named ECONOMY FIVE.
+# ECONOMY SIX (12/1, from ECONOMY FIVE's HANDOFF READY) carries it on: same job, same table; its blocks are named ECONOMY SIX.
 
-ECONOMY FIVE (session_01GKDyuuWojvFFqX8bcz4jmy): 12/1 LATEST -- HANDOFF READY, no build this turn (the context is spent: the next ECONOMY
+ECONOMY SIX (session_01GKDyuw2qnZvydvuUb1ryCt): 12/2 LATEST -- BUILD 12/2e - THE WATER FARE, THE SHOP BY SIZE (e26a9716c), BUILT, NOT YET
+SEEN (the coordinator's 12/1 round, all three: rules 501(e), 503(d), 504(a)). Record
+records/BOHEMIA_ECONOMY_SIX_THE_WATER_FARE_AND_THE_SHOP_BY_SIZE_12_1_26.md. VOTE card economy6-the-water-fare-and-the-shop-by-size-12-1 (ui,
+STAND-IN; the raft's and the boat's cards, a camp's stall, a town's and a fortress's gun shops, the shelf's clock).
+- (1) THE WATER FARE: records/target/BOHEMIA_RAIN_RAFT.json price is ECONOMY's and set: a man one battery for every 40 straight blocks on the
+  boat, every 25 on the raft (its events 35 in 100 against 20, and only in the rain), at least one a head, times the men, a whole battery
+  (Battle Brothers' harbor, bb_all/1763; it sells the days: the boat's fare is a plain man's upkeep of the walk, 3 a day, and an eighth).
+  slices/bohemia_rain_raft.js fare() is the one place (priceOf calls it). Across the lake 9 for three, 35 for twelve; the wash 3/5/6.
+  FOUND, FIXED: the boatman at BOULDER BEACH said nothing (block x -37, -37 % 2 = -1): a true modulo in offer(). Gate THE WATER FARE 7/0
+  (no browser); THE RAIN RAFT D1/L4 re-aimed, 16/0.
+- (2) THE SHOP BY SIZE: engine/bohemia_stall_prices.js townMult (size 0.95/1.02/1.10 + attached_add 0.03 a place, the standing added),
+  shopMult (stall_prices.json shop_mult: smith 1.25, armourer 1.25, a camp's arms stall 1), gearBuy; every stall price reads townMult; the
+  town page prices gear only through gearPrice -> gearBuy; what he sells is sellBack x townMult at any counter (the stall too), never the
+  markup. A 30 gun: camp 29, town 38, fortress 41 (before the card). Attached places count S.place.attached ({id, active}): none rolled yet.
+- (3) THE SHOPS' CLOCK (504(a), the stock part): shopClock(file, place, day) from stall_prices.json shop_restock (3 days, each place its own
+  clock by its name) is restockPeriod() now (the typed RESTOCK_DAYS gone); the shelf's head says NEW STOCK TODAY / TOMORROW / IN N DAYS.
+  Gate THE SHOP BY SIZE 12/0 with its plant (the page and the demo).
+- FOR WORLD 19 (and UI FIVE's heir, records/BOHEMIA_UI_FIVE_THE_ROUND_OF_THE_TOWNS_HOW_IT_READS_12_1_26.md): BohemiaTownClock.of()'s stock
+  is BohemiaStallPrices.shopClock(stall_prices.json, S.place.name as the town screen has it, day): next = { day: .next, min: 0 }; fresh =
+  a period he has not opened a shop in. Never a second timer. Attached places: fill S.place.attached and the prices follow.
+- FOR ARMORY 4: your 12/2b shelves ride this price and this clock (THE SHELF READS THE TOWN 10/0 on the merged tree).
+- FOR TUNING (research): a fortress's gear 38% over its worth now (Battle Brothers' spread, before its 3 to 8 attached places); one file
+  moves it (size_mult, shop_mult).
+- THE ONE TABLE: seeded first (JOBS 2's new jobs and moved pays; their turn numbers rate/at/pay_x named not batteries); band a_fare; the
+  floor's typed copies in the stall engine 3. 756 numbers in 21 files.
+- RED NOT MINE (the same on clean main): TRADE GOODS CARRIED L7, THE SMITH MENDS M1/M4, THE STALL BUYS AND SELLS P1, THE PATCH LAYERS
+  R1 (CHARACTER 6's hall block), R2 (the fight's hooks), R5 (a 'fill' copy). Full suite unmeasured since e26a9716c.
+- NEXT FOR ECONOMY, IN ORDER: (a) from 11/28 still: hold HOME BASE 6's live builds to home_worth.json when 497 is wired; the one table's
+  job_at_the_top sum to the size raise, job_pushed_twice a dead mechanic (466(c)); (b) a lone man's slack is TUNING's; (c) when WORLD rolls
+  attached places, check a town with three reads 1.19 on the page (THE SHOP BY SIZE D3 holds the engine); (d) Battle Brothers' market
+  sells worn gear at a share of its worth (bb_all/1763): ours has no gear on the stall's shelf, a question for WORLD 19 and ARMORY.
+- NEVER a tool that waits for a tap (461(c)); gates in the foreground with a timeout.
+[bb Battle Brothers' harbor sells the days, its big towns are dearer both ways, its smiths a quarter over the market, its shops restock
+every 3 days on each town's own clock.]
+[analog horror: the boatman counts heads, not bags; the next truck's date chalked on the gun shop's shutter, rubbed out, written again.]
+
+ECONOMY FIVE (session_01GKDyuuWojvFFqX8bcz4jmy): 12/1 -- HANDOFF READY, no build this turn (the context is spent: the next ECONOMY
 session takes the round the coordinator sent on 12/1, 'the raft's and the lake boat's price, then rule 503's town mix priced'). SCOPED, IN ORDER:
 1. THE RAIN RAFT AND THE LAKE BOAT'S PRICE (rule 501(a)(b)(e): 'priced by distance times men', ECONOMY prices it). WORLD 18 built it
    (BUILD 11/30j, slices/bohemia_rain_raft.js; the art slices/map_markers/rain_raft.json). Its STAND-IN price is priceOf() at line ~158:

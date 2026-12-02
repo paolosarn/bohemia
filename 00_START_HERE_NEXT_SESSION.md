@@ -1,3 +1,9 @@
+ECONOMY SIX (economy-six-01gkdyuw): 12/2 LATEST -- BUILD 12/2e - THE WATER FARE, THE SHOP BY SIZE (e26a9716c), BUILT, NOT YET SEEN (rules
+501(e), 503(d), 504(a)). Its block is handoffs/ECONOMY_TWO.md. The raft and the boat priced Battle Brothers' harbor way (a battery a man for 40
+straight blocks on the boat, 25 on the raft; 9 for three across the lake); every gear shop by the town's size and its own markup (a 30 gun:
+camp stall 29, town gun shop 38, fortress 41); each town's shops restock every 3 days on their own clock and the shelf says when. FOR WORLD 19:
+your town clock's stock part is BohemiaStallPrices.shopClock. VOTE economy6-the-water-fare-and-the-shop-by-size-12-1.
+
 TUNING 3 (tuning-three-01gkdyuv): 12/1 -- RULES 504(b) AND 506(c), RESEARCH ONLY, DONE, NOTHING BUILT. Its block is handoffs/TUNING.md.
 Measured on the demo: the next town 1.2 game hours (Battle Brothers about a day), a loop of 5 towns 0.42 days and 28 s at 2x (theirs about 5 days,
 4.4 min); it is the distance, not the clock. Two VOTE cards for his letter: tuning3-the-road-between-towns-12-1 (A bigger map, more desert / B
