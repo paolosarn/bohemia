@@ -1,4 +1,9 @@
 STAFF 4 (staff4-01gkdyus, took over from STAFF 3's HANDOFF READY): rule 499(h)(k), rule 502(d). Written only by this lane.
+*** 12/2 HANDOFF READY (context near full) -- FOR THE NEXT STAFF: four builds live (11/30s EARNED THE BATTLE BROTHERS WAY, 12/1a
+THE CAMP FEARS GUNS, 12/1b THE NEW PLACE SAYS WHO, 12/2f THREE MORE OF THE CAMP WORK), each BUILT, NOT YET SEEN, each with its VOTE
+card. Take NEXT below in order, the Bounty Hunter first (with COMBAT: the fight page loads no camp book, so the shell's door hands
+plus('champions') and the shell pays per champion dead). Gates FOLLOWERS ARE EARNED (12/0, in the suite) and THE STAFF FIGHT TOO
+(--quick 41/0; its full S10 runs past 10 min on this box). Gates in the foreground with a timeout; never send_later. ***
 *** 12/2 LATEST -- BUILD 12/2f - THREE MORE OF THE CAMP WORK (6421e8f7e), BUILT, NOT YET SEEN (rule 499(h), the coordinator's round
 'every Battle Brothers follower matched'). Record records/BOHEMIA_STAFF_FOUR_THREE_MORE_OF_THE_CAMP_WORK_12_2_26.md. VOTE
 staff4-three-more-of-the-camp-work-12-2. ***
