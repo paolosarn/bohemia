@@ -1,0 +1,200 @@
+{
+ "stand": {
+  "w": 516,
+  "h": 251,
+  "foot": [
+   258.3,
+   249
+  ],
+  "piece": "stand",
+  "src": "ballpark/bp_stand.webp",
+  "facing": "S"
+ },
+ "store": {
+  "w": 515,
+  "h": 243,
+  "foot": [
+   258.0,
+   217
+  ],
+  "piece": "store",
+  "src": "ballpark/bp_store.webp",
+  "facing": "S"
+ },
+ "restrooms": {
+  "w": 515,
+  "h": 402,
+  "foot": [
+   257.7,
+   342
+  ],
+  "piece": "restrooms",
+  "src": "ballpark/bp_restrooms.webp",
+  "facing": "S"
+ },
+ "tables": {
+  "w": 412,
+  "h": 233,
+  "foot": [
+   215.4,
+   203
+  ],
+  "piece": "tables",
+  "src": "ballpark/bp_tables.webp",
+  "facing": "S"
+ },
+ "bins": {
+  "w": 378,
+  "h": 178,
+  "foot": [
+   189.4,
+   145
+  ],
+  "piece": "bins",
+  "src": "ballpark/bp_bins.webp",
+  "facing": "S"
+ },
+ "beercart": {
+  "w": 327,
+  "h": 225,
+  "foot": [
+   155.4,
+   195
+  ],
+  "piece": "beercart",
+  "src": "ballpark/bp_beercart.webp",
+  "facing": "S"
+ },
+ "condiments": {
+  "w": 360,
+  "h": 172,
+  "foot": [
+   180.4,
+   142
+  ],
+  "piece": "condiments",
+  "src": "ballpark/bp_condiments.webp",
+  "facing": "S"
+ },
+ "wall_ew": {
+  "w": 516,
+  "h": 175,
+  "foot": [
+   258.2,
+   166
+  ],
+  "piece": "wall_ew",
+  "src": "ballpark/bp_wall_ew.webp",
+  "facing": "S"
+ },
+ "wall_ns": {
+  "w": 52,
+  "h": 519,
+  "foot": [
+   26.7,
+   518
+  ],
+  "piece": "wall_ns",
+  "src": "ballpark/bp_wall_ns.webp",
+  "facing": "S"
+ },
+ "lockers": {
+  "w": 516,
+  "h": 176,
+  "foot": [
+   258.3,
+   162
+  ],
+  "piece": "lockers",
+  "src": "ballpark/bp_lockers.webp",
+  "facing": "S"
+ },
+ "cages": {
+  "w": 515,
+  "h": 296,
+  "foot": [
+   258.0,
+   295
+  ],
+  "piece": "cages",
+  "src": "ballpark/bp_cages.webp",
+  "facing": "S"
+ },
+ "weights": {
+  "w": 395,
+  "h": 212,
+  "foot": [
+   197.7,
+   198
+  ],
+  "piece": "weights",
+  "src": "ballpark/bp_weights.webp",
+  "facing": "S"
+ },
+ "trunks": {
+  "w": 360,
+  "h": 188,
+  "foot": [
+   180.4,
+   158
+  ],
+  "piece": "trunks",
+  "src": "ballpark/bp_trunks.webp",
+  "facing": "S"
+ },
+ "laundry": {
+  "w": 352,
+  "h": 151,
+  "foot": [
+   180.4,
+   121
+  ],
+  "piece": "laundry",
+  "src": "ballpark/bp_laundry.webp",
+  "facing": "S"
+ },
+ "pitching": {
+  "w": 309,
+  "h": 204,
+  "foot": [
+   172.4,
+   174
+  ],
+  "piece": "pitching",
+  "src": "ballpark/bp_pitching.webp",
+  "facing": "S"
+ },
+ "benches": {
+  "w": 361,
+  "h": 130,
+  "foot": [
+   172.4,
+   127
+  ],
+  "piece": "benches",
+  "src": "ballpark/bp_benches.webp",
+  "facing": "S"
+ },
+ "tubs": {
+  "w": 317,
+  "h": 153,
+  "foot": [
+   180.3,
+   150
+  ],
+  "piece": "tubs",
+  "src": "ballpark/bp_tubs.webp",
+  "facing": "S"
+ },
+ "trainers": {
+  "w": 344,
+  "h": 158,
+  "foot": [
+   164.0,
+   157
+  ],
+  "piece": "trainers",
+  "src": "ballpark/bp_trainers.webp",
+  "facing": "S"
+ }
+}

@@ -1,0 +1,313 @@
+{
+ "version": "cook7-ballpark-art-12-01",
+ "lane": "cook 7 (COOK FIVE's list, after COOK SIX)",
+ "stage": "finished",
+ "for": "COMBAT FOUR's ballpark (slices/fight_ground/ballpark/ballpark.json): the names its handoff asked for, the garage's format. floor.floor and floor.ring are the concourse's concrete, sticky underfoot (soda dried in pools and rings, gum trodden black, the lanes the crowds walked; cups and wrappers), every mark inside its tile; laid from twenty of the sheet's cells.",
+ "floor": {
+  "floor": [
+   "ballpark/ballpark_floor_0.webp#0,0",
+   "ballpark/ballpark_floor_0.webp#1,0",
+   "ballpark/ballpark_floor_0.webp#2,0",
+   "ballpark/ballpark_floor_0.webp#3,0",
+   "ballpark/ballpark_floor_0.webp#4,0",
+   "ballpark/ballpark_floor_0.webp#0,1",
+   "ballpark/ballpark_floor_0.webp#1,1",
+   "ballpark/ballpark_floor_0.webp#2,1",
+   "ballpark/ballpark_floor_0.webp#3,1",
+   "ballpark/ballpark_floor_0.webp#4,1",
+   "ballpark/ballpark_floor_0.webp#0,2",
+   "ballpark/ballpark_floor_0.webp#1,2",
+   "ballpark/ballpark_floor_0.webp#2,2",
+   "ballpark/ballpark_floor_0.webp#3,2",
+   "ballpark/ballpark_floor_0.webp#4,2",
+   "ballpark/ballpark_floor_0.webp#0,3",
+   "ballpark/ballpark_floor_0.webp#1,3",
+   "ballpark/ballpark_floor_0.webp#2,3",
+   "ballpark/ballpark_floor_0.webp#3,3",
+   "ballpark/ballpark_floor_0.webp#4,3"
+  ],
+  "ring": [
+   "ballpark/ballpark_floor_0.webp#0,0",
+   "ballpark/ballpark_floor_0.webp#1,0",
+   "ballpark/ballpark_floor_0.webp#2,0",
+   "ballpark/ballpark_floor_0.webp#3,0",
+   "ballpark/ballpark_floor_0.webp#4,0",
+   "ballpark/ballpark_floor_0.webp#0,1",
+   "ballpark/ballpark_floor_0.webp#1,1",
+   "ballpark/ballpark_floor_0.webp#2,1",
+   "ballpark/ballpark_floor_0.webp#3,1",
+   "ballpark/ballpark_floor_0.webp#4,1",
+   "ballpark/ballpark_floor_0.webp#0,2",
+   "ballpark/ballpark_floor_0.webp#1,2",
+   "ballpark/ballpark_floor_0.webp#2,2",
+   "ballpark/ballpark_floor_0.webp#3,2",
+   "ballpark/ballpark_floor_0.webp#4,2",
+   "ballpark/ballpark_floor_0.webp#0,3",
+   "ballpark/ballpark_floor_0.webp#1,3",
+   "ballpark/ballpark_floor_0.webp#2,3",
+   "ballpark/ballpark_floor_0.webp#3,3",
+   "ballpark/ballpark_floor_0.webp#4,3"
+  ]
+ },
+ "kit": {
+  "bp_stand": {
+   "kind": "COVER",
+   "h": 3.0,
+   "name": "A CONCESSION STAND",
+   "stage": "finished",
+   "src": "ballpark/bp_stand.webp",
+   "w": 516,
+   "h_px": 251,
+   "foot": [
+    258.3,
+    249
+   ]
+  },
+  "bp_store": {
+   "kind": "COVER",
+   "h": 2.2,
+   "name": "THE TEAM STORE",
+   "stage": "finished",
+   "src": "ballpark/bp_store.webp",
+   "w": 515,
+   "h_px": 243,
+   "foot": [
+    258.0,
+    217
+   ]
+  },
+  "bp_restrooms": {
+   "kind": "WALL",
+   "h": 3.4,
+   "name": "THE RESTROOMS",
+   "stage": "finished",
+   "src": "ballpark/bp_restrooms.webp",
+   "w": 515,
+   "h_px": 402,
+   "foot": [
+    257.7,
+    342
+   ]
+  },
+  "bp_tables": {
+   "kind": "LOW_COVER",
+   "h": 2.35,
+   "name": "TABLES AND UMBRELLAS",
+   "stage": "finished",
+   "src": "ballpark/bp_tables.webp",
+   "w": 412,
+   "h_px": 233,
+   "foot": [
+    215.4,
+    203
+   ]
+  },
+  "bp_bins": {
+   "kind": "LOW_COVER",
+   "h": 1.5,
+   "name": "BINS",
+   "stage": "finished",
+   "src": "ballpark/bp_bins.webp",
+   "w": 378,
+   "h_px": 178,
+   "foot": [
+    189.4,
+    145
+   ]
+  },
+  "bp_beercart": {
+   "kind": "COVER",
+   "h": 2.5,
+   "name": "A BEER CART",
+   "stage": "finished",
+   "src": "ballpark/bp_beercart.webp",
+   "w": 327,
+   "h_px": 225,
+   "foot": [
+    155.4,
+    195
+   ]
+  },
+  "bp_condiments": {
+   "kind": "LOW_COVER",
+   "h": 1.3,
+   "name": "A CONDIMENT STATION",
+   "stage": "finished",
+   "src": "ballpark/bp_condiments.webp",
+   "w": 360,
+   "h_px": 172,
+   "foot": [
+    180.4,
+    142
+   ]
+  },
+  "bp_wall_ew": {
+   "kind": "WALL",
+   "h": 3.4499999999999997,
+   "name": "THE CLUBHOUSE'S WALL",
+   "stage": "finished",
+   "src": "ballpark/bp_wall_ew.webp",
+   "w": 516,
+   "h_px": 175,
+   "foot": [
+    258.2,
+    166
+   ]
+  },
+  "bp_wall_ns": {
+   "kind": "WALL",
+   "h": 3.4499999999999997,
+   "name": "THE CLUBHOUSE'S WALL",
+   "stage": "finished",
+   "src": "ballpark/bp_wall_ns.webp",
+   "w": 52,
+   "h_px": 519,
+   "foot": [
+    26.7,
+    518
+   ]
+  },
+  "bp_lockers": {
+   "kind": "WALL",
+   "h": 2.3,
+   "name": "LOCKERS",
+   "stage": "finished",
+   "src": "ballpark/bp_lockers.webp",
+   "w": 516,
+   "h_px": 176,
+   "foot": [
+    258.3,
+    162
+   ]
+  },
+  "bp_cages": {
+   "kind": "COVER",
+   "h": 3.6,
+   "name": "A BATTING CAGE",
+   "stage": "finished",
+   "src": "ballpark/bp_cages.webp",
+   "w": 515,
+   "h_px": 296,
+   "foot": [
+    258.0,
+    295
+   ]
+  },
+  "bp_weights": {
+   "kind": "COVER",
+   "h": 2.3,
+   "name": "WEIGHT RACKS",
+   "stage": "finished",
+   "src": "ballpark/bp_weights.webp",
+   "w": 395,
+   "h_px": 212,
+   "foot": [
+    197.7,
+    198
+   ]
+  },
+  "bp_trunks": {
+   "kind": "COVER",
+   "h": 1.6,
+   "name": "EQUIPMENT TRUNKS",
+   "stage": "finished",
+   "src": "ballpark/bp_trunks.webp",
+   "w": 360,
+   "h_px": 188,
+   "foot": [
+    180.4,
+    158
+   ]
+  },
+  "bp_laundry": {
+   "kind": "LOW_COVER",
+   "h": 1.15,
+   "name": "LAUNDRY CARTS",
+   "stage": "finished",
+   "src": "ballpark/bp_laundry.webp",
+   "w": 352,
+   "h_px": 151,
+   "foot": [
+    180.4,
+    121
+   ]
+  },
+  "bp_pitching": {
+   "kind": "LOW_COVER",
+   "h": 2.1,
+   "name": "A PITCHING MACHINE",
+   "stage": "finished",
+   "src": "ballpark/bp_pitching.webp",
+   "w": 309,
+   "h_px": 204,
+   "foot": [
+    172.4,
+    174
+   ]
+  },
+  "bp_benches": {
+   "kind": "LOW_COVER",
+   "h": 0.55,
+   "name": "BENCHES",
+   "stage": "finished",
+   "src": "ballpark/bp_benches.webp",
+   "w": 361,
+   "h_px": 130,
+   "foot": [
+    172.4,
+    127
+   ]
+  },
+  "bp_tubs": {
+   "kind": "COVER",
+   "h": 1.5,
+   "name": "STEEL TUBS",
+   "stage": "finished",
+   "src": "ballpark/bp_tubs.webp",
+   "w": 317,
+   "h_px": 153,
+   "foot": [
+    180.3,
+    150
+   ]
+  },
+  "bp_trainers": {
+   "kind": "COVER",
+   "h": 1.8,
+   "name": "TRAINERS' TABLES",
+   "stage": "finished",
+   "src": "ballpark/bp_trainers.webp",
+   "w": 344,
+   "h_px": 158,
+   "foot": [
+    164.0,
+    157
+   ]
+  }
+ },
+ "how_it_lays": {
+  "the concourse": "bp_stand is a concession stand a tile long, so CCC is one long stand; bp_store's shelving a tile long, so SSS is one store; bp_restrooms is a block building a tile wide, so RR is one.",
+  "the clubhouse": "bp_lockers is two runs of open lockers back to back a tile long, so a run of L is a wall of lockers; bp_cages is a batting cage a tile long, so NNNN is one long cage."
+ },
+ "bytes": {
+  "floor": 99892,
+  "ceiling": 21402
+ },
+ "ceiling": {
+  "sheet": "ballpark/ballpark_ceiling.webp",
+  "bays": [
+   5,
+   5
+  ],
+  "bay_px": [
+   129,
+   91
+  ],
+  "covers": [
+   10,
+   10
+  ],
+  "what": "the underside of the stands from below: the raked concrete stepping down, its beams, conduit, a dead menu board hanging in every bay",
+  "contract": "ballpark.json 'ceiling' (COMBAT FOUR's: the fight draws it over the board at that alpha, rule 451(a)); five bays by five that repeat"
+ }
+}
