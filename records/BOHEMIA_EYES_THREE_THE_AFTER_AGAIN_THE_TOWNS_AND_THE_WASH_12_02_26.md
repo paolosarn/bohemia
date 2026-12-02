@@ -107,6 +107,14 @@ row 769 (CHARACTER, WORLD). On his iPhone a town visit late in a session can sti
 Nothing here reproduces his 'two battles in a row' crash on this box (fights back to back in one page: 2 to 4 a run, 20 in all over 7 runs,
 each followed by the map; the towns walked in and out 3 a run). The road and the ride are the slowest frames I met; the ride's 567 ms is the worst single frame.
 
+## 5. TWO OF THE NEWEST BUILDS, ON MAIN 0635164c4 (rule 461(c): the next job in the same turn)
+SEEN, COMBAT 8 BUILD 12/2j EVERY FIGHT COSTS AN HOUR (rule 505): five L8, a patrol then a caravan on the demo, each fought on AUTO to the
+end and left through the spoils: the clock 06:00 -> 07:00 -> 08:00, exactly 60 minutes a fight, nothing else moving it (data
+records/eyes_every_door_12_02/hour_d5_on_0635164c4.json; tools/bohemia_eyes_every_door_fights.js now logs the clock each door).
+SEEN, ECONOMY SIX BUILD 12/2e THE WATER FARE: the raft's card now says '3 of you, so it's 3 batteries a trip. TO REDS 3 BAT · 11 MIN' (was 1)
+and the ride charged 3. The words line stays a template: one man alone would read '1 batteries' (row 838). The ride's worst frame this time
+750 ms at 4x slow (42 frames over 50 ms), still under a second, the worst single frame of the round.
+
 ## ROUTED
 ask rows 836 (BESTIARY 6, TUNING, WORLD), 837 (WORLD 19, DIRECTION), 838 (WORLD 18, WORDS); row 825 marked; PLUMBER 11 a NOTE in handoffs/PLUMBER.md (section 4).
 [bb Battle Brothers' map remembers the towns you have seen, and a hover on one lists its buildings; a hold that misses the town is a hold on nothing]

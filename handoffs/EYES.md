@@ -16,8 +16,8 @@ BUT the iPhone count peaks at 804 of 768 MB at a town (row 769's idle sheets). R
 NEXT, IN ORDER: (a) the AFTER again the round BESTIARY 6 answers 836 (the same tool, EYES_DOORS card:scavenger_shakedown,card:patrols_collide
 first, five L8, both pages); (b) 838 and 837 the round WORLD 18 / WORLD 19 answer them (tools/bohemia_eyes_three_towns_and_the_wash.js:
 EYES_PART=towns|wash|washnet, EYES_SIDE=1, EYES_CLOSEST=1; its THE THUMB line is 837's number); (c) the newest builds since 666f2d05c as a
-stranger: 12/2e THE WATER FARE (ECONOMY SIX: the raft's price), 12/2i THE HOUR AT THE GATE (WORLD 20), 12/2j EVERY FIGHT COSTS AN HOUR
-(COMBAT 8: the clock +1 h after a fight), 12/2k WHOSE TURN (FIGHT SCREEN 5), 12/2f the camp's work (STAFF 4); (d) EYES 2's 792 to 804 still open.
+stranger: 12/2e THE WATER FARE (ECONOMY SIX: SEEN, 3 men 3 batteries, record s5), 12/2i THE HOUR AT THE GATE (WORLD 20), 12/2j EVERY FIGHT COSTS AN HOUR
+(COMBAT 8: SEEN, +60 min a fight, record s5), 12/2k WHOSE TURN (FIGHT SCREEN 5), 12/2f the camp's work (STAFF 4); (d) EYES 2's 792 to 804 still open.
 HOW: every tool in the foreground under timeout 560 to 590 (rule 461(c)); two browsers at once ran one after the other here anyway; the
 two-fights gate alone (~8 min). rm -rf is refused on this box: write each run to a fresh folder.
 [bb Battle Brothers' map remembers every town you have seen and a hover lists its buildings; ours does when the finger lands true]

@@ -71,6 +71,7 @@ const ENGAGE = "setInterval(function(){ try { if (window.MEET && MEET.up && wind
     const [how, what] = door.split(':');
     /* the demo keeps a fight page warm under the map: mark the fight standing now, so only a NEW fight handed over is read */
     for (const f of page.frames()) { if (!/BOHEMIA_FIGHT\.html/.test(f.url())) continue; await f.evaluate(() => { try { if (FIGHT.S) FIGHT.S.__eyesOld = 1; } catch (e) {} }).catch(() => {}); }
+    const clock0 = await city().evaluate(() => ({ day: DAY.day, min: Math.round(DAY.min) })).catch(() => null);   /* rule 505: a fight costs an hour */
     /* off the towns: stand him where the first party of the map stands (a road), so a hunter does not wait off a town's ground */
     const fired = await city().evaluate(([how, what]) => {
       try {
@@ -108,6 +109,8 @@ const ENGAGE = "setInterval(function(){ try { if (window.MEET && MEET.up && wind
     for (let i = 0; i < 10; i++) { const sp = frame(/SPOILS_SCREEN/); if (!sp && !fightF()) break; await tapText('button', '^LEAVE$'); await wait(2500); }
     await until(async () => !fightF() && !frame(/SPOILS_SCREEN/) && await city().evaluate(() => !LOOP.fighting), 40000);
     try { if (await city().evaluate(() => !!LOOP.open)) { await tapText('button', '^LEAVE$'); await wait(2500); } } catch (e) {}
+    { const clock1 = await city().evaluate(() => ({ day: DAY.day, min: Math.round(DAY.min) })).catch(() => null);
+      if (clock0 && clock1) { const dm = (clock1.day - clock0.day) * 1440 + clock1.min - clock0.min; rows[rows.length - 1].clock = { before: clock0, after: clock1, minutes: dm }; log('  the clock', JSON.stringify(clock0), '->', JSON.stringify(clock1), '=', dm, 'min'); } }
     await city().evaluate((D) => { T.day = D; if (typeof DAY !== 'undefined' && DAY) DAY.day = D; }, DAY).catch(() => {});
     await wait(1500);
   }
