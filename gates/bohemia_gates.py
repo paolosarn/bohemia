@@ -11315,7 +11315,7 @@ def _run_all(fast, strict, only=None, dry=False, shard=None, pure=False, lenient
         if name in TIMES:
             return TIMES[name]
         if is_solo_gate(argv):
-            return float(_cap(argv))
+            return float(min(_cap(argv), 300))   # a guess; a wrong one is cut, and cut twice it is named OVER THE WINDOW
         return 240.0 if is_browser_gate(argv) else 60.0
     for i, (name, argv, what, slow) in enumerate(GATES):
         if suite_from and i < suite_from - 1:
@@ -11645,6 +11645,13 @@ def _run_all(fast, strict, only=None, dry=False, shard=None, pure=False, lenient
             if rc2 is None:
                 unconfirmed.append(nm)
                 continue
+            if DONE_FILE and STEP:   # A WALK IN STEPS: the answer alone goes in the book after the pack's (the later line is the verdict)
+                try:
+                    with open(DONE_FILE, 'a') as fh:
+                        fh.write(json.dumps({'i': ent[0], 'name': nm, 'ok': rc2 == 0, 'alone': True,
+                                             'tail': (out2 or '')[-1500:]}) + '\n')
+                except Exception:
+                    pass
             if rc2 == 0:
                 load_flakes.append(nm)
                 # DO NOT NAME A CAUSE YOU DID NOT MEASURE (8/20). This said

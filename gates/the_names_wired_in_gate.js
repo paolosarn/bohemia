@@ -128,6 +128,9 @@ function lift(src, fname) {
   return src.slice(at, i + 1);
 }
 var hireSrc = lift(SETTLE, 'hireName'), keeperSrc = lift(SETTLE, 'keeperName');
+/* keeperName names an armoury's keeper by the town's trade since ARMORY 4's 12/2b (armsWord, the same page): lifted with it, as the page
+   runs it (FIXES SEVEN 12/2: 'armsWord is not defined' here, the page itself unharmed) */
+var armsSrc = lift(SETTLE, 'armsWord') || '';
 var kpm = SETTLE.match(/var KEEPERS = (\{[\s\S]*?\n\});/);
 var KEEPERS = kpm ? new Function('return ' + kpm[1])() : {};
 ok('the screen\'s hireName and keeperName are there to run', !!hireSrc && !!keeperSrc && !!kpm);
@@ -185,7 +188,7 @@ if (keeperSrc) {
   ok('every keeper but YOU and THE ELDER (a title, no first name) is a role, not a fixed name', kn.length >= 9 && Object.keys(KEEPERS).every(function (k) {
     return KEEPERS[k].name ? (KEEPERS[k].who === 'you' || KEEPERS[k].name === 'THE ELDER') : typeof KEEPERS[k].role === 'string'; }), kn.join(','));
   var faceNow = null, S = { place: { name: '' } };
-  var keeperName = new Function('window', 'BohemiaNames', 'KEEPERS', 'S', 'lookOf', keeperSrc + '\nreturn keeperName;')(
+  var keeperName = new Function('window', 'BohemiaNames', 'KEEPERS', 'S', 'lookOf', armsSrc + '\n' + keeperSrc + '\nreturn keeperName;')(
     { BohemiaNames: N }, N, KEEPERS, S, function () { return faceNow; });
   for (var v = 0; keep.length < ROLLS; v++) {
     PLACES.forEach(function (pl) {

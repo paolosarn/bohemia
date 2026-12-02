@@ -99,8 +99,12 @@ function fight(E, seed, opt) {
   { const E = make(); E.ls.setItem('bohemia.rounds.v1', JSON.stringify({ v: 1, men: { YOU: { lever_rifle: [2] } } })); E.ctx.setSeed(79);   /* a lone first slot is YOU */
     E.F.setup({ kind: 'suburb', cell: { gx: 13, gy: 9 }, night: false, auto: true, formation: null, deploy: false, company: [COMPANY[1]], band: ['brigand_thug'] });
     const S = E.F.S; S.deploy = false; const u = S.units.filter(v => v.side === 'you')[0], c = E.F.carried(u), g = E.F.rounds(u);
-    const src = require('fs').readFileSync(path.join(ROOT, 'slices/BOHEMIA_FIGHT.html'), 'utf8'), at = src.indexOf('__THE_ROUNDS_ON_THE_CARD__ (FIGHT SCREEN THREE 11/22;'), blk = at >= 0 ? src.slice(at, at + 2400) : '';
-    const reads = /FIGHT\.carried\(show\)/.test(blk) && /put\(ap, 'carry'/.test(blk);   /* FIGHT SCREEN 3's card (11/26): the gun's load, and what he carries for it as 'carry' */
+    /* the card's writer since FIGHT SCREEN 5's fold (11/28, rule 495): the fight's cardSays(v) says what he carries as 'carry' (FIGHT.carried),
+       and the phone's card draws M.carry (FIXES SEVEN 12/2: this read FIGHT SCREEN 3's old block, folded away, and went red on a card that
+       still showed it) */
+    const src = require('fs').readFileSync(path.join(ROOT, 'slices/BOHEMIA_FIGHT.html'), 'utf8'), at = src.indexOf('function cardSays(v)'), blk = at >= 0 ? src.slice(at, at + 1600) : '';
+    const ph = require('fs').readFileSync(path.join(ROOT, 'slices/bohemia_phone.js'), 'utf8');
+    const reads = /FIGHT\.carried\(v\)/.test(blk) && /carry: /.test(blk) && /M\.carry/.test(ph);
     check(!!c && c.left === 2 && c.of === 10 && reads, 'N7', 'THE CARD SHOWS WHAT HE CARRIES: a rifle walked in with 2 reads ' + (c ? c.left + ' of ' + c.of : 'NOTHING') + ' (the gun\'s own load ' + (g ? g.left + ' of ' + g.of : '-') + '); the card\'s writer ' + (reads ? 'puts FIGHT.carried on the card' : 'DOES NOT PUT FIGHT.carried ON THE CARD')); }
   /* N8: the turn count goes home */
   const homeKeys = (src) => { const a = src.indexOf('function homeMessage(result)'), b = src.indexOf('\n}\n', a), body = a >= 0 ? src.slice(a, b) : '';

@@ -13562,6 +13562,11 @@ if(typeof module!=='undefined')module.exports=BOH_POWERGRID;
     { id: 'garden', name: 'GARDEN BED',  piece: { kit: 'school',      code: 13 }, kind: 'food',
       makes: { resources: 1 }, six: 'food', fight: 'open', century: 'lot:garden',
       says: 'food, slowly' },
+    /* BOSSES 11/29 (rule 497: a boss beaten hands over the thing he ran): THE SOIL's fairways come home as rows; earned by his SOW
+       (records/target/bb/home_base.json unlocks.field); its piece is the garden bed's until HOME BASE cuts its own */
+    { id: 'field',  name: 'FIELDS',      piece: { kit: 'school',      code: 13 }, kind: 'food',
+      makes: { resources: 1 }, six: 'food', fight: 'open', century: 'lot:field',
+      says: 'rows off his seed, food every day' },
     { id: 'solar',  name: 'SOLAR PANEL', piece: { kit: 'solar',       code: 7 },  kind: 'light',
       makes: { electricity: 'POWER' }, six: 'batteries', fight: 'building', century: 'lot:solar',
       says: 'a battery a day, off the sun' },
