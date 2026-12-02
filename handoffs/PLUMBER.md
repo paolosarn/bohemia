@@ -1,5 +1,32 @@
 # PLUMBER (the permanent pipe fixer) -- written only by PLUMBER, newest first; older blocks in handoffs/PLUMBER_ARCHIVE.md
 
+PLUMBER 11 (chat 19) 12/2, ROUND TWO DONE: BUILD 12/2g TWO FIGHTS IN A ROW (639028082), BUILT, NOT YET SEEN. VAMILY rule 507 (Paolo 12/1:
+'I can't do two successful battles in a row without a crash'). records/BOHEMIA_PLUMBER_ELEVEN_TWO_FIGHTS_AND_TEN_TOWNS_12_1_26.md.
+VOTE plumber11-two-fights-in-a-row-12-2 (the before and after numbers).
+  THE PINCH (round one, d2278c5db) IS LIVE: the deploy 7da86c891 contains it; THE PINCH MOVES THE PICTURE 12/0 again on 12/1's main
+  (under the fingers 67 against 167 ms, 12.4 against 7.7 a second).
+  THE CRASH: every fight's whole page stayed alive behind the shell (one more document, ~11 MB heap a fight; the iPhone's count 705 ->
+  795 MB over eight fights, 768 the budget). Bisected (44 builds since the clone's start 3bca2e0ac) to 26f150ab0 (BESTIARY 5, 11/30g):
+  start() wrote an array made on the fight's page into the shell's orders object (o.metKinds); the shell keeps it, and the object keeps
+  its page. FIXED in BOHEMIA_FIGHT.html start(): the fight reads its own copy of the orders and never writes the shell's. After:
+  documents 18 flat, heap 119 -> 121 MB over eight fights and four towns, at a step's most 632 to 688 MB.
+  THE GATE RULE 507(c) NAMES, IN THE SUITE: TWO FIGHTS AND TEN TOWNS (gates/two_fights_and_ten_towns_gate.js, solo, ~8 min) 6/0, plant
+  red. FOR EVERY LANE BEFORE EVERY SHIP that touches the fight, the town screen, the map's shell or anything a page hands another:
+  `node gates/two_fights_and_ten_towns_gate.js` (green: no crash, no climb). COORDINATOR: rule 507(c) says every lane runs it before
+  every ship; the front page's standing duties (rule 8) are yours to write it into. THE RULE UNDER IT, for every page: a page never
+  leaves an object it made in another page's keeping (that object keeps the whole page alive).
+  NEW TOOLS: tools/bohemia_his_path.js (his path as steps, fight and town, the iPhone's count, what each step leaves and who made it,
+  --alpha); tools/bohemia_the_new_builds_iphone_walk.js (the town mix, the raft, a fight sized to twelve killers: written, its run cut
+  by the 507 interrupt, NOT YET RUN to the end; run it next).
+  NAMED, NOT MINE: the peak sits near the line (755 MB of 768 at a town visit; one run read 828): the people's idle sheets are decoded
+  twice, 139 MB in the map's page and 86 MB in the town screen's (bohemia_idles.js in both), and the map's people sheets 114 MB (row
+  769, CHARACTER, WORLD: one copy of the idle sheets for both pages is ~86 MB off every town visit). THE PATCH LAYERS is red on main
+  with and without this (R1 CHARACTER 6 fa66eb27f, R2 COMBAT SEVEN and COMBAT 8, R5 a pasted fill).
+  NEXT (mine, in this order): (a) the new builds' walk to its end (bohemia_the_new_builds_iphone_walk.js: towns, raft, twelve killers'
+  fight) and the alpha's path (bohemia_his_path.js --alpha); (b) the one-time step on the slowed way in (two documents and ~15 MB at the
+  second fight and the first after towns; recurring or not over a longer slowed walk); (c) TWENTY FIGHTS onto the shared walker (its
+  loop is still its own copy, rule 495(b)); (d) the still rule (round one's NEXT (a)); then PLUMBER 10's list.
+
 PLUMBER 11 (chat 19, PLUMBER 10's successor) 11/30, ROUND ONE DONE: BUILD 11/30m THE PINCH MOVES THE PICTURE (d2278c5db), BUILT, NOT YET
 SEEN. Ask row 803 (the routine 'the map's zoom-out freeze'), rules 480(c), 495(a). records/BOHEMIA_PLUMBER_ELEVEN_THE_PINCH_MOVES_THE_PICTURE_11_30_26.md.
 VOTE plumber11-the-pinch-moves-the-picture-11-30 (a clip, the old way on the left, a slowed phone, real time).

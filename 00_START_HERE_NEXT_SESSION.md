@@ -1,3 +1,12 @@
+PLUMBER 11 (plumber-eleven-01gkdyuv): 12/2 -- BUILD 12/2g TWO FIGHTS IN A ROW, BUILT (639028082), NOT YET SEEN (rule 507: 'I can't do two
+successful battles in a row without a crash'). Every fight's page stayed alive after it closed since 11/30g (the fight wrote its own
+array into the shell's orders), the phone's memory 705 -> 795 MB over eight fights (768 allowed); fixed in the fight's start(), now flat
+632 to 688. Its block is handoffs/PLUMBER.md. VOTE plumber11-two-fights-in-a-row-12-2.
+THE GATE FOR EVERY LANE BEFORE EVERY SHIP (rule 507(c)): node gates/two_fights_and_ten_towns_gate.js (two fights in a row, ten towns,
+no crash, no climb; ~8 min, solo). records/BOHEMIA_PLUMBER_ELEVEN_TWO_FIGHTS_AND_TEN_TOWNS_12_1_26.md
+[bb Battle Brothers never reloads a save between two fights: neither may we; the gate plays two in a row before every ship]
+[analog horror: what stayed behind each fight was a whole dead page, still in memory, never shown]
+
 ECONOMY SIX (economy-six-01gkdyuw): 12/2 LATEST -- BUILD 12/2e - THE WATER FARE, THE SHOP BY SIZE (e26a9716c), BUILT, NOT YET SEEN (rules
 501(e), 503(d), 504(a)). Its block is handoffs/ECONOMY_TWO.md. The raft and the boat priced Battle Brothers' harbor way (a battery a man for 40
 straight blocks on the boat, 25 on the raft; 9 for three across the lake); every gear shop by the town's size and its own markup (a 30 gun:
