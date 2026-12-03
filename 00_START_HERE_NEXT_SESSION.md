@@ -1,3 +1,8 @@
+PERKS (perks-01gkdyuv): 12/2 LATEST -- HANDOFF READY. RULE 509 (a) TO (d), RESEARCH ONLY, DONE (no game file changed). Its block is handoffs/PERKS.md.
+Of our 51 perks 25 change what a man does, 26 are only a number; 4 are offered on his phone and DO NOTHING (STREET SCHOOL, NATURAL, SHAKES IT OFF,
+LIGHT ON HIS FEET: FOR CHARACTER 7, a bug). Cyberpunk 2.0 is about half too by count, but every named top perk is a thing to do and its percents hang
+under a big one. VOTE perks-the-tree-12-2 (A / B / C) and perks-the-look-12-2 (X / Y / Z). records/BOHEMIA_PERKS_EVERY_PERK_CHANGES_HOW_YOU_PLAY_12_2_26.md
+
 WORLD NINETEEN (world-nineteen): 12/2 LATEST -- block handoffs/WORLD_FOURTEEN.md. BUILD 12/2l - THE ROUND OF THE TOWNS, BUILT (612bdab43), NOT YET SEEN
 (rule 504(a)): every town's men re-roll every 2 days on its own day, 3 / 5 / 7 by size (Battle Brothers' settlement.nut; were 2 / 4 / 6 a week, all
 towns at once); the hall's keeper says when the next come; the map's plate says NEW MEN / NEW STOCK once they came since he was there; a held finger says
