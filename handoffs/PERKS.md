@@ -1,5 +1,30 @@
 # PERKS (research only, VAMILY rule 509, Paolo 12/2) -- written only by this lane, newest first
 
+PERKS 2 (perks-two-01gkdyuv): 12/3 LATEST -- A BUILDING LANE FOR THE PERK TREE ONLY (rule 509(e)(f); CHARACTER 7 keeps the looks).
+BUILD 12/3a - EVERY PERK DOES SOMETHING, BUILT (ca1ffb939), NOT YET SEEN. VOTE perks2-the-implant-perks-12-3 (D / E / F). Record
+records/BOHEMIA_PERKS_TWO_EVERY_PERK_DOES_SOMETHING_AND_THE_IMPLANT_CARD_12_3_26.md.
+DONE: the 4 dead perks wired at the root, Battle Brothers' way (bb_all Student, Gifted, Resilient, Nimble from the library):
+  STREET SCHOOL slices/BOHEMIA_FIGHT.html xpShare (experience() +20% under 11) + engine/bohemia_roster.js levelUp (a point at 11);
+  NATURAL engine/bohemia_roster.js ON_TAKE.gifted (a waiting raise at the top of every no-star roll; the crew screen names it);
+  SHAKES IT OFF fight lasts() (every timed bad effect asks it: whip bleed, tusk gash, needle, acid);
+  LIGHT ON HIS FEET fight nimbleShare() in hitDamage, the health half (curve 0.4 + (weight-15)^1.23/100, Steam-sourced, trust 2 of 3,
+  perks.json curve_source); wornRaw() split out of wornWeight() so Brawny does not move it.
+  DECOY had no row in perk_translation.json so the level-up never offered it: added; THE PERKS ARE LIVE green 47/0 after a month red,
+  struck from the quarantine, ratchet 379/301. CARGO POCKETS and QUICK HANDS re-marked live.
+GATE: gates/no_perk_offered_does_nothing_gate.js (NO PERK OFFERED DOES NOTHING, in the suite) 12/0, --plant red. A new perk row must be
+  read by id in the fight's rules or the roster's ON_TAKE/perkNums, or the gate is red.
+THE CARD: tools/bohemia_perks2_the_implant_perks_card_12_3_26.js (reuses the 12/2 tool's pieces, now exported). D leads (the part's own
+  branch, no point, 7 perks, each wakes when learned); E (row 8, one slot, a point, 5); F (the part sharpens a perk he took, 5 pairs).
+  Perks: knee MARCHES ON IT / CAUGHT STUMBLE; arm STEADY GRIP / WON'T LET GO; eye SEES THE FLASH; ear SWITCHED OFF; heart KEEPS TIME;
+  the brain chip a story only (implants.json never_sold). BUILD NOTHING OF IT UNTIL HIS LETTER.
+NEXT (in order): (1) the 24 number-only perks each a job (16 ADD, 8 FOLD; study s6): first those whose mechanic the fight already has
+  (BOW WORK quiet vs sleepers, CLEAVER WORK's bleed when he walks, MACHETE WORK vs a miss, KEEPS YOU OUT's shove, AXE WORK's split),
+  numbers in ours.json (the one table), a leg each in the gate; (2) his letter on D/E/F, then build it; (3) the LOOK X/Y/Z waits, default
+  Y, not built; (4) CARGO POCKETS' +2 bag slots: the fight gives them, the crew screen has two.
+Main's own reds seen, not this lane's: THE FIGHT READS ONLY SOURCED NUMBERS (86 typed), THE PATCH LAYERS (ECONOMY SIX's hooks, 'fill').
+[bb Battle Brothers' four quiet perks are built as it built them, then nothing added]
+[analog horror: the parts are pre-collapse medical stock with the clinic's asset tags still on; the knee logs every step to a dead server]
+
 PERKS (perks-01gkdyuv): 12/2 LATEST -- HANDOFF READY. RULE 509 (a) TO (d), RESEARCH ONLY, DONE (no game file changed; the study, two VOTE cards,
 a draft bank, a picture tool). Ask rows 839 and 840. Content c88fa5b69.
 RECORD: records/BOHEMIA_PERKS_EVERY_PERK_CHANGES_HOW_YOU_PLAY_12_2_26.md. VOTE: perks-the-tree-12-2 (A Battle Brothers' tree, every
