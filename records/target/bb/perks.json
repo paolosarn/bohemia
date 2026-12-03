@@ -27,6 +27,7 @@
    "numbers": {
     "injury_threshold_reduction_pct": 33
    },
+   "unread": {"injury_threshold_reduction_pct": "NOTE: read through rules.json injuries_and_death.temp_injury_multipliers.crippling_strikes_inflict (x0.66)"},
    "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz bb_all/0457_Crippling Strikes.txt (tier from '# PAGE Perks' in CORE_WIKITEXT.md)"
   },
   {
@@ -53,6 +54,7 @@
     "hitpoints_left_min": 11,
     "hitpoints_left_max": 15
    },
+   "unread": {"uses_per_battle": "NOTE: the fight's nineUsed, once a fight"},
    "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz bb_all/1425_Nine Lives.txt (tier from '# PAGE Perks' in CORE_WIKITEXT.md)"
   },
   {
@@ -76,6 +78,7 @@
     "fatigue_cost_multiplier": 0.5,
     "height_change_extra_ap": 0
    },
+   "unread": {"fatigue_cost_multiplier": "WAITS (COMBAT): walking costs no fatigue in the fight yet (rules.json fatigue.move_fatigue_per_terrain is read nowhere)"},
    "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz bb_all/1528_Pathfinder.txt (tier from '# PAGE Perks' in CORE_WIKITEXT.md)"
   },
   {
@@ -110,6 +113,7 @@
     "inert_at_level": 11,
     "perk_point_refund_at_level_manhunters_indebted": 7
    },
+   "unread": {"perk_point_refund_at_level_manhunters_indebted": "NOTE: we have no Manhunters origin"},
    "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz bb_all/1892_Student.txt (tier from '# PAGE Perks' in CORE_WIKITEXT.md)"
   },
   {
@@ -131,6 +135,7 @@
     "no_line_of_fire_penalty_before_pct": 75,
     "no_line_of_fire_penalty_after_pct": 50
    },
+   "unread": {"no_line_of_fire_penalty_before_pct": "NOTE: read through rules.json hit_chance.ranged.cover_line_of_fire_blocked", "no_line_of_fire_penalty_after_pct": "NOTE: read through rules.json hit_chance.ranged.cover_bullseye"},
    "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz bb_all/0324_Bullseye.txt (tier from '# PAGE Perks' in CORE_WIKITEXT.md)"
   },
   {
@@ -183,6 +188,7 @@
     "free_swaps_per_turn": 1,
     "swap_ap_cost": 0
    },
+   "unread": {"free_swaps_per_turn": "NOTE: the fight's swappedFree, one free swap a turn"},
    "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz bb_all/1613_Quick Hands.txt (tier from '# PAGE Perks' in CORE_WIKITEXT.md)"
   },
   {
@@ -204,6 +210,7 @@
     "surround_hit_bonus_per_ally_pct": 10,
     "surround_starts_at_adjacent_allies": 2
    },
+   "unread": {"surround_hit_bonus_per_ally_pct": "NOTE: read through rules.json hit_chance.surround.backstabber", "surround_starts_at_adjacent_allies": "NOTE: the fight counts the men beside him past the first"},
    "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz bb_all/0166_Backstabber.txt (tier from '# PAGE Perks' in CORE_WIKITEXT.md)"
   },
   {
@@ -229,6 +236,7 @@
     "shield_damage_min": 1,
     "knock_back_hit_bonus_pct": 15
    },
+   "unread": {"shield_damage_reduction_pct": "WAITS (COMBAT): shields take no damage in the fight yet (no Split Shield press)", "shield_damage_min": "WAITS (COMBAT): as above", "knock_back_hit_bonus_pct": "WAITS (COMBAT): no Knock Back press in the fight"},
    "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz bb_all/1777_Shield Expert.txt (tier from '# PAGE Perks' in CORE_WIKITEXT.md)"
   },
   {
@@ -250,6 +258,7 @@
     "initiative_reduced_by_fatigue_pct": 50,
     "wait_initiative_penalty_removed_pct": 25
    },
+   "unread": {"wait_initiative_penalty_removed_pct": "NOTE: read through rules.json initiative_and_turn_order.wait_penalty_next_round, skipped for him"},
    "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz bb_all/1674_Relentless.txt (tier from '# PAGE Perks' in CORE_WIKITEXT.md)"
   },
   {
@@ -262,6 +271,7 @@
     "skill_fatigue_cost": 25,
     "characters_swapped": 2
    },
+   "unread": {"characters_swapped": "NOTE: a swap is two men"},
    "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz bb_all/1711_Rotation (Perk).txt (tier from '# PAGE Perks' in CORE_WIKITEXT.md)"
   },
   {
@@ -300,6 +310,7 @@
     "stun_chance_pct": 100,
     "stun_chance_increase_pct": 25
    },
+   "unread": {"stun_chance_pct": "WAITS (COMBAT): the pipe has no Knock Out press in the fight (a weapon strikes with its first skill and its sweeps)", "stun_chance_increase_pct": "WAITS (COMBAT): as above"},
    "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz bb_all/1223_Mace Mastery.txt (tier from '# PAGE Perks' in CORE_WIKITEXT.md)"
   },
   {
@@ -312,6 +323,8 @@
     "pound_head_direct_damage_bonus_pct": 10,
     "thresh_hit_bonus_pct": 5
    },
+   "on_skills": {"thresh_hit_bonus_pct": ["Thresh"]},
+   "unread": {"pound_head_direct_damage_bonus_pct": "WAITS (COMBAT): no Pound press in the fight"},
    "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz bb_all/0784_Flail Mastery.txt (tier from '# PAGE Perks' in CORE_WIKITEXT.md)"
   },
   {
@@ -324,6 +337,8 @@
     "destroy_demolish_armor_damage_bonus_pct": 33,
     "shatter_hit_bonus_pct": 5
    },
+   "on_skills": {"shatter_hit_bonus_pct": ["Shatter"]},
+   "unread": {"destroy_demolish_armor_damage_bonus_pct": "WAITS (COMBAT): no Destroy Armor press in the fight"},
    "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz bb_all/0931_Hammer Mastery (Perk).txt (tier from '# PAGE Perks' in CORE_WIKITEXT.md)"
   },
   {
@@ -336,6 +351,8 @@
     "split_shield_damage_bonus_pct": 50,
     "round_swing_hit_bonus_pct": 5
    },
+   "on_skills": {"round_swing_hit_bonus_pct": ["Round Swing"]},
+   "unread": {"split_shield_damage_bonus_pct": "WAITS (COMBAT): no Split Shield press in the fight"},
    "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz bb_all/0161_Axe Mastery.txt (tier from '# PAGE Perks' in CORE_WIKITEXT.md)"
   },
   {
@@ -352,6 +369,7 @@
     "disarm_hit_penalty_pct": -10,
     "disarm_hit_penalty_before_pct": -20
    },
+   "unread": {"bleed_per_turn_cleaver": "WAITS (COMBAT): the cleaver's own bleeding (Battle Brothers' Cleave) is not in the fight; the whip's is, doubled", "bleed_per_turn_whip": "NOTE: the wiki total (two stacks); the fight reads bleed_per_stack_after", "bleed_per_stack_before": "NOTE: the before", "disarm_hit_penalty_pct": "NOTE: Paolo 11/2 made the whip's disarm a luck roll with no hit penalty (VOTE FIXES)", "disarm_hit_penalty_before_pct": "NOTE: the before"},
    "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz bb_all/0402_Cleaver Mastery.txt (tier from '# PAGE Perks' in CORE_WIKITEXT.md)"
   },
   {
@@ -365,6 +383,8 @@
     "gash_injury_threshold_reduction_pct": 50,
     "gash_injury_threshold_note_pct": 17
    },
+   "on_skills": {"split_swing_hit_bonus_pct": ["Split", "Swing"]},
+   "unread": {"gash_injury_threshold_reduction_pct": "WAITS (COMBAT): no Gash press in the fight", "gash_injury_threshold_note_pct": "NOTE: the wiki note"},
    "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz bb_all/1913_Sword Mastery.txt (tier from '# PAGE Perks' in CORE_WIKITEXT.md)"
   },
   {
@@ -377,6 +397,7 @@
     "stab_puncture_deathblow_ap_cost": 3,
     "stab_puncture_deathblow_ap_cost_before": 4
    },
+   "unread": {"stab_puncture_deathblow_ap_cost_before": "NOTE: the before"},
    "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz bb_all/0502_Dagger Mastery.txt (tier from '# PAGE Perks' in CORE_WIKITEXT.md)"
   },
   {
@@ -505,6 +526,7 @@
     "ap_regained_on_kill": 4,
     "ap_regained_max_per_attack": 4
    },
+   "unread": {"uses_per_turn": "NOTE: the fight's berserkUsed, once a turn", "ap_regained_max_per_attack": "NOTE: the same 4 the fight gives back (ap_regained_on_kill)"},
    "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz bb_all/0232_Berserk.txt (tier from '# PAGE Perks' in CORE_WIKITEXT.md)"
   },
   {
@@ -553,6 +575,7 @@
     "normal_trigger_damage_threshold": 15,
     "resolve_bonus_cap": 20
    },
+   "unread": {"normal_trigger_damage_threshold": "NOTE: the plain rule, read through rules.json parsed.morale_struck.threshold_hp"},
    "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz bb_all/0754_Fearsome.txt (tier from '# PAGE Perks' in CORE_WIKITEXT.md)"
   },
   {

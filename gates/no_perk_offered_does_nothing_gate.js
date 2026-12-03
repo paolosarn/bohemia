@@ -15,7 +15,13 @@
    N5 THE FOUR DO WHAT THEY SAY (the fight, on his phone's profile through the one driver): SHAKES IT OFF sets the bleeding, the
       needle and the acid to one turn; LIGHT ON HIS FEET takes 60% off a blow's health in no armour and nothing in plate;
       STREET SCHOOL's fifth more under level 11 and none at 11; DECOY is a button of his.
-   PLANT (--plant): a perk row nobody reads joins the list in memory; N3 must go red on it.
+   N6 EVERY NUMBER A PERK CARRIES IS READ (PERKS 2's second cut, 12/3: 22 rows carried Battle Brothers numbers the fight never read,
+      AXE WORK's Round Swing, BOW WORK's tile, CLEAVER WORK's whip bleed, POLE WORK's 5 AP, ALLEY CAT's initiative): each key of a
+      row's numbers is read by the fight's rules or the roster, or named in the row's on_skills, or the row's unread says why
+      (NOTE: read another way; WAITS (owner): a Battle Brothers move the fight does not have yet). The WAITS may only go down.
+   N7 THE BATTLE BROTHERS HALVES (the fight): the sweep bonus on its own skill and on no other, the bow's extra tile, the whip's
+      doubled bleed, the pole at 5 AP, ALLEY CAT's +15 initiative while he is up.
+   PLANT (--plant): a perk row nobody reads joins the list in memory, N3 red; a number nobody reads, N6 red.
    Run: node gates/no_perk_offered_does_nothing_gate.js [--plant] [--static] */
 'use strict';
 const fs = require('fs');
@@ -52,6 +58,20 @@ const unread = offered.filter(r => !readBy(r.id)).map(r => r.id);
 leg(!unread.length, 'N3 every offered perk is read by the fight or by the level-up', unread.length ? 'read nowhere: ' + unread.join(',') :
   offered.filter(r => readBy(r.id) === 'fight').length + ' by the fight, ' + offered.filter(r => readBy(r.id) === 'roster').length + ' by the level-up only');
 if (PLANT) { console.log('=== PLANTED: N3 must be red on planted_dead_perk ==='); }
+
+/* N6 */
+const WAITS_CEILING = 11;   /* 12/3: the Battle Brothers moves the fight lacks; may only go down (lower it when one is built) */
+const rows = PERKS.rows.slice();
+if (PLANT) rows.push({ id: 'planted_number', numbers: { planted_unread_pct: 10 } });
+const silent = [], waits = [];
+rows.forEach(r => Object.keys(r.numbers || {}).forEach(k => {
+  const why = (r.unread || {})[k];
+  if (rules.indexOf(k) >= 0 || ROSTER.indexOf(k) >= 0 || (r.on_skills && r.on_skills[k])) return;
+  if (!why || !/^(NOTE|WAITS)/.test(why)) silent.push(r.id + '.' + k); else if (/^WAITS/.test(why)) waits.push(r.id + '.' + k);
+}));
+leg(!silent.length, 'N6 every number a perk carries is read, or its row says why', silent.length ? 'read nowhere, no why: ' + silent.join(', ') : waits.length + ' wait on a Battle Brothers move the fight lacks');
+leg(waits.length <= WAITS_CEILING, 'N6b the numbers waiting on a move may only go down', waits.length + ' of ' + WAITS_CEILING + (waits.length < WAITS_CEILING ? '; LOWER WAITS_CEILING' : ''));
+if (PLANT) console.log('=== PLANTED: N6 must be red on planted_number ===');
 
 /* N4: the engine, read the way the crew screen reads it */
 async function engine() {
@@ -115,6 +135,31 @@ async function fight() {
     a.perks = []; const no = FIGHT.canUse(a, 'decoy'); a.perks = ['decoy']; const yes = FIGHT.canUse(a, 'decoy');
     const set = yes && FIGHT.useSkill(a, 'decoy', FIGHT.skillTargets(a, 'decoy')[0]); S.over = true;
     say('N5f DECOY is a button of his once he takes it, and not before, and the cutout stands', FIGHT.ACTIVE.indexOf('decoy') >= 0 && yes && !no && !!set && S.units.some(u => u.decoy && u.owner === a.id), 'without ' + no + ', with ' + yes + ', set ' + !!set);
+    /* N7: Battle Brothers' halves */
+    const mk = (cls, skills, perk) => Object.assign({}, a, { perks: perk ? [perk] : [], weapon: { name: 'T', class: cls, hands: 2, range: 1, skills: skills.map(n => ({ name: n, ap: 6, fatigue: 10 })) } });
+    const sk = n => ({ name: n });
+    const ax = mk('axe', ['Chop', 'Round Swing'], 'axe_mastery'), ax0 = mk('axe', ['Chop', 'Round Swing']);
+    say('N7a AXE WORK: Round Swing +' + num('axe_mastery').round_swing_hit_bonus_pct + ', the plain chop nothing, no perk nothing', T.onSkill(ax, sk('Round Swing')) === num('axe_mastery').round_swing_hit_bonus_pct && T.onSkill(ax, sk('Chop')) === 0 && T.onSkill(ax0, sk('Round Swing')) === 0, T.onSkill(ax, sk('Round Swing')) + ' / ' + T.onSkill(ax, sk('Chop')) + ' / ' + T.onSkill(ax0, sk('Round Swing')));
+    { const rs = ax.weapon.skills[1], tt = Object.assign({}, t, { x: ax.x + 1, y: ax.y, mdef: 0, shield: null, perks: [], injuries: [] });
+      ax.mskill = 50; ax0.mskill = 50; ax0.weapon = ax.weapon; const c1 = FIGHT.hitChance(ax, tt, rs).chance, c0 = FIGHT.hitChance(ax0, tt, rs).chance;
+      say('N7a2 AXE WORK in the real chance: Round Swing ' + c0 + ' -> ' + c1, c1 - c0 === num('axe_mastery').round_swing_hit_bonus_pct, c0 + ' -> ' + c1); }
+    const sw = mk('sword', ['Slash', 'Split', 'Swing'], 'sword_mastery');
+    say('N7b MACHETE WORK: Split and Swing +' + num('sword_mastery').split_swing_hit_bonus_pct, T.onSkill(sw, sk('Split')) === num('sword_mastery').split_swing_hit_bonus_pct && T.onSkill(sw, sk('Swing')) === num('sword_mastery').split_swing_hit_bonus_pct, T.onSkill(sw, sk('Split')) + ' / ' + T.onSkill(sw, sk('Swing')));
+    const hm = T.onSkill(mk('hammer', ['Smite', 'Shatter'], 'hammer_mastery'), sk('Shatter')), fl = T.onSkill(mk('flail', ['Flail', 'Thresh'], 'flail_mastery'), sk('Thresh'));
+    say('N7c SLEDGE WORK Shatter +' + num('hammer_mastery').shatter_hit_bonus_pct + ', CHAIN WORK Thresh +' + num('flail_mastery').thresh_hit_bonus_pct, hm === num('hammer_mastery').shatter_hit_bonus_pct && fl === num('flail_mastery').thresh_hit_bonus_pct, hm + ' / ' + fl);
+    const bow = Object.assign({}, a, { perks: [], weapon: { name: 'B', class: 'bow', range: 7, skills: [{ name: 'Quick Shot', ap: 4 }] } });
+    const r0 = T.rangeOf(bow); bow.perks = ['bow_mastery']; const r1 = T.rangeOf(bow), rg = T.rangeOf(Object.assign({}, bow, { weapon: { class: 'firearm', range: 7 } }));
+    say('N7d BOW WORK: a bow shoots one tile farther; a gun does not', r1 === r0 + num('bow_mastery').bow_range_bonus && rg === r0, r0 + ' -> ' + r1 + ', a gun ' + rg);
+    const pole = mk('polearm', ['Impale'], 'polearm_mastery'), pole0 = mk('polearm', ['Impale']);
+    const p1 = T.skillAP(pole.weapon, pole.weapon.skills[0], pole), p0 = T.skillAP(pole0.weapon, pole0.weapon.skills[0], pole0);
+    say('N7e POLE WORK: a pole\'s blow costs ' + num('polearm_mastery').polearm_skill_ap_cost + ' AP, not 6', p1 === num('polearm_mastery').polearm_skill_ap_cost && p0 === 6, p0 + ' -> ' + p1);
+    const al = Object.assign({}, a, { perks: ['nine_lives'], nineUp: false, fat: 0, poison: 0 }); const i0 = T.curIni(al); al.nineUp = true; const i1 = T.curIni(al);
+    say('N7f ALLEY CAT: up from the killing blow, +' + num('nine_lives').initiative_bonus + ' initiative till his turn', Math.abs(i1 - i0 - num('nine_lives').initiative_bonus) < 1e-6, Math.round(i0) + ' -> ' + Math.round(i1));
+    const W = R('ours.whip'), vic = Object.assign({}, t, { perks: [], bleed: [], immune: [], beast: false, disarmed: true }), vic0 = Object.assign({}, vic, { bleed: [] });
+    const lash = { name: 'whip', class: 'cleaver', whip: {}, skills: [{ name: 'Lash' }] };
+    T.whipLanded(Object.assign({}, a, { perks: ['cleaver_mastery'], weapon: lash }), vic, { hp: W.bleed.min_hp_lost });
+    T.whipLanded(Object.assign({}, a, { perks: [], weapon: lash }), vic0, { hp: W.bleed.min_hp_lost });
+    say('N7g CLEAVER WORK: the whip\'s bleeding ' + num('cleaver_mastery').bleed_per_stack_after + ' a stack, not ' + W.bleed.per_turn, vic.bleed.length > 0 && vic.bleed.every(b => b.per === num('cleaver_mastery').bleed_per_stack_after) && vic0.bleed.every(b => b.per === W.bleed.per_turn), vic0.bleed.map(b => b.per).join(',') + ' -> ' + vic.bleed.map(b => b.per).join(','));
     return res;
   });
   out.forEach(r => leg(r[1], r[0], r[2]));

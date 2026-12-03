@@ -10736,7 +10736,10 @@ GATES = [
      "engine: STREET SCHOOL's extra point at level 11 and not past it, NATURAL's waiting raise at the top of every no-star roll; N5 the fight on "
      "his phone's profile: SHAKES IT OFF sets bleeding, needle and acid to one turn, LIGHT ON HIS FEET takes 60% off a blow's health with nothing "
      "on and nothing in plate (Brawny does not move it), STREET SCHOOL's fifth more under 11 reaches his xpGained, DECOY is his button and the "
-     "cutout stands. PLANT (--plant): a perk row nobody reads turns N3 red. About 1 min", False),
+     "cutout stands; N6 every number a perk row carries is read by the fight or the roster, or its row's unread says why (NOTE or WAITS, the "
+     "WAITS ceiling 11 may only go down); N7 Battle Brothers' halves: the sweep bonus on its own skill (AXE Round Swing +5 in the real chance, "
+     "MACHETE Split and Swing +10, SLEDGE Shatter +5, CHAIN Thresh +5), BOW WORK a bow's extra tile, POLE WORK 5 AP, ALLEY CAT +15 initiative, "
+     "CLEAVER WORK's whip bleed 10 a stack. PLANT (--plant): a perk row nobody reads turns N3 red, a number nobody reads N6 red. About 1 min", False),
     ('FOLLOWERS ARE EARNED', ['node', 'gates/followers_are_earned_gate.js'],
      "STAFF 3 gate 11/30, STAFF 4 11/30, VAMILY rule 499 (his note 3: \"for people to join your retinue, you have to do certain things to unlock "
      "that type of retinue slot\"; 499(h): \"always think about how battle brothers did it and then we add to it\"): E1 every follower carries Battle "

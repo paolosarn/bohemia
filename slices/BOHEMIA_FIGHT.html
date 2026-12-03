@@ -691,6 +691,15 @@ const FIGHT = (function () {
     sword: 'sword_mastery', dagger: 'dagger_mastery', polearm: 'polearm_mastery', spear: 'spear_mastery', crossbow: 'crossbow_mastery',
     firearm: 'crossbow_mastery', bow: 'bow_mastery', throwing: 'throwing_mastery' };
   function mastery(u) { return PK(u, MASTERY[(u.weapon.of || u.weapon).class]); }   /* the pistol's shot keeps its own mastery, PISTOL WORK */
+  /* WHAT A WEAPON WORK DOES TO ITS WEAPON'S OWN MOVES (PERKS 2, 12/3; Battle Brothers first, rule 499(h)): a mastery row's on_skills
+     names which of its numbers land on which skill (AXE WORK: Round Swing +5; MACHETE WORK: Split and Swing +10; SLEDGE WORK:
+     Shatter +5; CHAIN WORK: Thresh +5, each the wiki's words); the points on his chance with that skill */
+  function onSkill(a, skill) {
+    const id = MASTERY[(a.weapon.of || a.weapon).class], n = id && skill ? PK(a, id) : null, on = n && perkRow(id).on_skills;
+    if (!on) return 0; let b = 0;
+    Object.keys(on).forEach(function (k) { if (on[k].indexOf(skill.name) >= 0) b += n[k]; });
+    return b;
+  }
   /* SHAKES IT OFF (Resilient, PERKS 2, rule 509(e)): every bad effect on him with a count of turns (the bleeding, the needle, the
      acid) is set for its row's one turn at most; every place that sets one asks here, so a new effect is one call, never a copy */
   function lasts(t, turns) { const rs = PK(t, 'resilient'); return rs ? Math.min(turns, rs.negative_status_duration_turns) : turns; }
@@ -1027,6 +1036,9 @@ const FIGHT = (function () {
      other). A whip is a row whose blow is Battle Brothers' Whip or ours, LASH (ours.whip.skills); it reaches ours.whip.reach */
   function isWhip(w) { w = w && (w.of || w); const s = w && w.skills && w.skills.length ? strikeSkill(w) : null; return !!(s && R('ours.whip').skills.indexOf(s.name) >= 0); }
   function reachOf(w) { return isWhip(w) ? R('ours.whip').reach : R('ours.melee_reach'); }
+  /* HOW FAR HIS ARM SHOOTS, ONE PLACE (PERKS 2, 12/3): the weapon's own range, and BOW WORK's (Bow Mastery) 'maximum firing range
+     with bows is increased by 1'; every reader of a fighter's range (the rules, the card, the brains) reads this one */
+  function rangeOf(u, w) { w = w || u.weapon; const bm = u && (w.of || w).class === 'bow' ? PK(u, 'bow_mastery') : null; return rangeMax(w.range) + (bm ? bm.bow_range_bonus : 0); }
   function whipOwn(w) { w = w && (w.of || w); return (w && w.whip) || {}; }
   /* what the whip does where it lands (Battle Brothers' Whip page: 'two stacks of 5 bleeding damage each turn for 2 turns (Caused by
      losing at least 6 Hitpoints)'; the piece's own: the barbed wire's third stack). VOTE FIXES 11/2 (Paolo: 'Disarm is a low luck
@@ -1036,7 +1048,8 @@ const FIGHT = (function () {
     const W = R('ours.whip'), own = whipOwn(a.weapon), imm = t.immune || [];
     if (r.hp >= W.bleed.min_hp_lost && imm.indexOf('Bleeding') < 0 && !t.beast) {
       const n = own.bleed_stacks || W.bleed.stacks; t.bleed = t.bleed || [];
-      for (let i = 0; i < n; i++) t.bleed.push({ per: W.bleed.per_turn, left: lasts(t, W.bleed.turns) });
+      const cm = PK(a, 'cleaver_mastery');   /* CLEAVER WORK (Cleaver Mastery): 'bleeding damage inflicted by cleavers and whips is doubled' */
+      for (let i = 0; i < n; i++) t.bleed.push({ per: cm ? cm.bleed_per_stack_after : W.bleed.per_turn, left: lasts(t, W.bleed.turns) });
       t.bleedBy = a.id; emit({ t: 'bleeding', id: t.id, by: a.id, stacks: n });
     }
     if (W.disarm_pct && t.side !== a.side && onField(t) && !t.disarmed && imm.indexOf('Disarm') < 0 && !t.beast && die() <= W.disarm_pct) { t.disarmed = true; emit({ t: 'disarmed', id: t.id, by: a.id }); }
@@ -1057,6 +1070,8 @@ const FIGHT = (function () {
     if (dm && s && (/^(Stab|Puncture|Deathblow)/.test(s.name) || (w.of && !/^Reload/.test(s.name)))) return dm.stab_puncture_deathblow_ap_cost;
     const cm = u && w.class === 'firearm' ? PK(u, 'crossbow_mastery') : null;
     if (cm && s && /^Reload/.test(s.name)) return cm.handgonne_reload_ap_cost;
+    const pm = u && (w.of || w).class === 'polearm' ? PK(u, 'polearm_mastery') : null;   /* POLE WORK (Polearm Mastery): 'polearm skills have their action point cost reduced to 5' (PERKS 2) */
+    if (pm && s && typeof s.ap === 'number') return Math.min(s.ap, pm.polearm_skill_ap_cost);
     if (s && typeof s.ap === 'number') return s.ap;
     return w.hands === 1 ? R('ap.strike_cost.one_handed') : R('ap.strike_cost.two_handed');
   }
@@ -1351,7 +1366,7 @@ const FIGHT = (function () {
     const s = strikeSkill(w); if (a.ap < skillAP(w, s, a) || a.fat + skillFat(a, s) > fatMax(a)) return false;
     if (reloadSkill(w) && !w.mag && !a.loaded) return false;
     if (!roundLeft(a)) return false;
-    return dist(a, d) <= rangeMax(w.range) + reachUp(a, null);
+    return dist(a, d) <= rangeOf(a, w) + reachUp(a, null);
   }
   function shootDrone(a, d) {
     if (S.over || !canShootDrone(a, d)) return null;
@@ -1440,8 +1455,8 @@ const FIGHT = (function () {
     return (K[job] || K.default).map(function (j) { return asW(rows[j]); }).filter(Boolean);
   }
   function curIni(u) {
-    const rl = PK(u, 'relentless');
-    return u.initiative * injMult(u, 'initiative_pct') * netCut(u) - u.fat * (rl ? rl.initiative_reduced_by_fatigue_pct / 100 : 1) + gearFat(u) - (u.poison > 0 ? NEW('poison').initiative : 0);
+    const rl = PK(u, 'relentless'), nl = u.nineUp ? PK(u, 'nine_lives') : null;   /* ALLEY CAT up from the killing blow: +15 initiative till his turn (PERKS 2) */
+    return u.initiative * injMult(u, 'initiative_pct') * netCut(u) - u.fat * (rl ? rl.initiative_reduced_by_fatigue_pct / 100 : 1) + gearFat(u) - (u.poison > 0 ? NEW('poison').initiative : 0) + (nl ? nl.initiative_bonus : 0);
   }
   function makeUnit(o) {
     const u = Object.assign({ fat: 0, ap: 0, morale: R('morale.default_state'), injuries: [], loaded: true,
@@ -3411,7 +3426,7 @@ const FIGHT = (function () {
     try {
       u.x = x; u.y = y; if (u.cart) cartTurn(u);   /* the cart faces where it will when he stops here */
       guns.forEach(function (f) {
-        const w = staffGunOf(f), d = dist(f, u), far = rangeMax(w.range) + reachUp(f, u);
+        const w = staffGunOf(f), d = dist(f, u), far = rangeOf(f, w) + reachUp(f, u);
         if (d > far + 1 || d < rangeLo(w)) return;   /* past his reach and a step: no shot */
         f.weapon = w;   /* the gun he would shoot with (his pistol drawn), for its reach, band and chance; given back below */
         const k = inRange(f, u, w) ? 1 : (d === far + 1 && sees(f, u) ? (G.shot_step || 0) : 0); if (!k) return;
@@ -3925,7 +3940,7 @@ const FIGHT = (function () {
          inaccurate'): the next tile is always in reach, whatever the storeys between; the storeys move the chance (hitChance) */
       return d <= reachOf(w) && (R('ours.height_is_accuracy').melee_any_storey || Math.abs(level(a.x, a.y) - level(t.x, t.y)) <= R('hit_chance.height.melee_max_height_gap'));
     }
-    return d >= rangeLo(w) && d <= rangeMax(w.range) + reachUp(a, t) && sees(a, t);
+    return d >= rangeLo(w) && d <= rangeOf(a, w) + reachUp(a, t) && sees(a, t);
   }
   /* THE STOREYS' REACH, ONE PLACE (WEAPONS 11/7, the agreement with COMBAT TWO for rule 428(b), handoffs/WEAPONS.md): the tiles a
      shot gains from where he stands over where the man stands (Battle Brothers' +1 a level today). inRange and the range card both
@@ -3980,7 +3995,7 @@ const FIGHT = (function () {
      reach words and the gate alike */
   function bandCard(a, w) {
     w = w || a.weapon; if (!isRanged(w)) return null;
-    const b = rangeBandOf(w) || {}, L = shotLineOf(w), lo = rangeLo(w), top = rangeMax(w.range), C = R('ours.range_bands_card');
+    const b = rangeBandOf(w) || {}, L = shotLineOf(w), lo = rangeLo(w), top = rangeOf(a, w), C = R('ours.range_bands_card');
     const hi = top + reachUp(a, null), rings = [];
     for (let n = lo; n <= hi; n++) { const q = bandAt(b, n); rings.push({ d: n, pts: L.base + L.per * Math.max(0, n - L.free) + q.hit, close: q.hit, dmg: q.dmg, roof: n > top }); }
     if (!rings.length) return null;
@@ -4055,6 +4070,7 @@ const FIGHT = (function () {
       /* the cover, the kneel and the odds are one fact (rule 170(a)): the defence of the pieces on his tile is in df; say it */
       if (hides(t.x, t.y) && parts.indexOf('cover') < 0) parts.push('cover');
     }
+    ch += onSkill(a, skill);   /* the weapon work's bonus on its own sweep (Battle Brothers' masteries) */
     const fa = PK(a, 'fast_adaptation');
     if (fa && a.missStack) { ch += fa.hit_chance_per_miss_pct * a.missStack; parts.push('reads you'); }
     const la = level(a.x, a.y), lt = level(t.x, t.y), HA = R('ours.height_is_accuracy');
@@ -5641,7 +5657,7 @@ const FIGHT = (function () {
     /* THE MARKSMAN (ai.json backline.soft): his shot goes to the soft man, not the nearest: his blows on the weakest of ours in his
        reach, over his blows on the nearest */
     shoots_the_soft: function (t) {
-      const m = weakestOf(t, rangeMax(t.weapon.range) + stepsOf(t));
+      const m = weakestOf(t, rangeOf(t) + stepsOf(t));
       return m ? Math.max(0, threatOf(t, m) - threatOf(t)) : 0;
     },
     /* THE RUNNER, THE WOLF (ai.json rider, rusher: 'go round for the weakest'): his blows on the weakest of ours a run away */
@@ -5656,7 +5672,7 @@ const FIGHT = (function () {
     let v = threatOf(t);
     lessonsOf(t).forEach(function (k) { if (LESSON[k]) v += LESSON[k](t); });
     if (onField(t) && t.morale !== 'Fleeing') {
-      const steps = Math.floor(walkCap(t) / R('ap.move_cost.flat')), far = isRanged(t.weapon) ? rangeMax(t.weapon.range) : reachOf(t.weapon);   /* his, once (__AUTO_AT_4X_NEVER_CRASHES__) */
+      const steps = Math.floor(walkCap(t) / R('ap.move_cost.flat')), far = isRanged(t.weapon) ? rangeOf(t) : reachOf(t.weapon);   /* his, once (__AUTO_AT_4X_NEVER_CRASHES__) */
       foes(t).forEach(function (m) {
       if (dist(t, m) > steps + far) return;
       const b = blowsOn(t, m, t.apTurn), w = t.weapon, hp = hitDamage(t, m, (w.damage_min + w.damage_max) / (1 + 1), false, m.armB).hp;
@@ -5716,7 +5732,7 @@ const FIGHT = (function () {
     if (canStrike(m, t)) return { x: m.x, y: m.y, cost: 0, b: blowsOn(m, t, m.ap) };
     if (zocOn(m, m.x, m.y).length || m.netted) return null;
     field = field || reach(m);
-    const ranged = isRanged(m.weapon), far = ranged ? rangeMax(m.weapon.range) + R('hit_chance.height.ranged_range_per_level') * (1 + 1) : reachOf(m.weapon);
+    const ranged = isRanged(m.weapon), far = ranged ? rangeOf(m) + R('hit_chance.height.ranged_range_per_level') * (1 + 1) : reachOf(m.weapon);
     const ox = m.x, oy = m.y, oap = m.ap;
     let best = null;
     try {
@@ -5935,7 +5951,7 @@ const FIGHT = (function () {
   /* a foe within his gun's reach from a roof tile (the reach each storey up adds, rules.json) and one step more */
   function roofReach(u, x, y) {
     const per = R('hit_chance.height.ranged_range_per_level'), w = u.weapon;
-    return foes(u).some(function (f) { return Math.max(Math.abs(f.x - x), Math.abs(f.y - y)) <= rangeMax(w.range) + Math.max(0, reachLevel(x, y) - reachLevel(f.x, f.y)) * per + 1; });
+    return foes(u).some(function (f) { return Math.max(Math.abs(f.x - x), Math.abs(f.y - y)) <= rangeOf(u, w) + Math.max(0, reachLevel(x, y) - reachLevel(f.x, f.y)) * per + 1; });
   }
   /* he has a shot left to fire this fight: a ranged weapon with rounds or throws left (an empty one-shot gun loads again) */
   function hasShot(u) { const w = u.weapon; return isRanged(w) && !(w.ammo && u.ammo !== null && u.ammo <= 0) && !(u.rounds != null && u.rounds <= 0); }
@@ -6056,7 +6072,7 @@ const FIGHT = (function () {
     if (c && c.key === key && (c.full || nowOnly)) return c.v;
     const V = R('ours.auto_finds_a_shot'), w = u.weapon, strikeAP = skillAP(w, strikeSkill(w), u), L = R('board.height_levels');
     const f = reach(u), struck = S.log.slice(u.turnLog || 0).some(function (e) { return e.id === u.id && e.t === 'attack' && !e.free; });
-    const fs = foes(u), far = rangeMax(w.range) + L[L.length - 1] * R('hit_chance.height.ranged_range_per_level');
+    const fs = foes(u), far = rangeOf(u, w) + L[L.length - 1] * R('hit_chance.height.ranged_range_per_level');
     const tiles = [], keepUp = keepsRoof(u), lvHere = level(u.x, u.y);   /* AUTO HOLDS THE ROOF: while he posts up, only tiles on his storey or above */
     Object.keys(f.best).forEach(function (k) {
       k = Number(k); const x = k % S.w, y = Math.floor(k / S.w);
@@ -6145,7 +6161,7 @@ const FIGHT = (function () {
     if (!onField(f) || f.decoy || f.morale === 'Fleeing' || f.disarmed || f.stunned || !f.weapon) return null;
     const d = dist(f, m), flat = R('ap.move_cost.flat'), s = strikeSkill(f.weapon), sAP = skillAP(f.weapon, s, f);
     if (isRanged(f.weapon)) {
-      const far = rangeMax(f.weapon.range);
+      const far = rangeOf(f);
       if (d <= far) return { walk: 0 };
       return !f.netted && d <= far + 1 && f.apTurn - flat >= sAP && flat <= walkCap(f) ? { walk: flat } : null;
     }
@@ -6320,7 +6336,7 @@ const FIGHT = (function () {
     ring.forEach(function (f) { const b = hurtOn(f, u, strikeSkill(f.weapon)); zone += b.v; pass *= 1 - b.p; });
     /* a man in a ring of theirs does not walk out of it through the free swings (Battle Brothers' own; Footwork is how he leaves) */
     if (!u.netted && !ring.length && u.btMoves < B.moves_a_turn && !climbedNow(u)) {
-      const fld = reach(u), w = u.weapon, far = isRanged(w) ? rangeMax(w.range) : reachOf(w);
+      const fld = reach(u), w = u.weapon, far = isRanged(w) ? rangeOf(u, w) : reachOf(w);
       /* AUTO NEVER LEAVES A MAN (COMBAT 7): while a man of theirs who stands is in his walk's reach, no walk after one who runs,
          unless the blow there is a kill on offer (finishing a runner this turn; measured: the walk for a non-kill was EYES' three
          lost turns, the walk for a kill won a wolf fight) */
@@ -6765,7 +6781,7 @@ const FIGHT = (function () {
       if (vg === 'stay') { u.btWhy = u.side === 'you' && level(u.x, u.y) >= 1 ? 'posts_up' : 'shot_next_turn_here'; endTurn(u); return false; }
       if (vg && moveTo(u, vg.x, vg.y)) return true;
     }
-    if (ranged && (A.stand_and_shoot && !A.advance) && foes(u).some(function (f) { return sideSees(u.side, f) && dist(u, f) <= rangeMax(w.range); })) {
+    if (ranged && (A.stand_and_shoot && !A.advance) && foes(u).some(function (f) { return sideSees(u.side, f) && dist(u, f) <= rangeOf(u, w); })) {
       /* the backline holds while something is in its range; it steps only to find a line */
     }
     /* move: to a tile where a foe is in reach (and we still have AP to strike), else toward the fight */
@@ -6958,7 +6974,7 @@ const FIGHT = (function () {
     deployMove: deployMove, startFight: startFight, inZone: inZone, /* __THE_DOG_ON_HIS_BELT__ */ fighter: fighter, dogsOut: dogsOut, dogRow: dogRow, dogMoment: dogMoment, menFirst: menFirst, /* __THE_GOOD_TILE__ */ goodTiles: goodTiles, comeAt: comeAt, retreatGuard: retreatGuard, /* __THE_STAFF_PUSH_A_CART__ */ cartFront: cartFront, cartDef: cartDef, staffArms: staffArms, cartTurn: cartTurn, /* __THE_STAFF_FIGHT_TOO__ */ staffZone: staffZone, campPull: campPull, guardsCamp: guardsCamp, staffOut: staffOut, staffTile: function (u) { const G = staffGround(u), mine = friends(u).filter(function (g) { return !g.staff && g.morale !== 'Fleeing'; }); return G ? staffTile(u, u.x, u.y, G, mine, foes(u).filter(function (f) { return f.morale !== 'Fleeing' && !f.decoy; }), staffLineX(mine)) : null; },
     setPull: function (n) { FIGHT_OPTS_PULL = n === null || n === undefined ? null : +n; }, shown: shown, freeze: freeze, thaw: thaw, pieceDef: pieceDef, pieceSrc: pieceSrc, isGraveyard: isGraveyard,
     saveFormation: saveFormation, readFormation: readFormation, forgetFormation: forgetFormation, formationNow: formationNow, FORMATION_KEY: FORMATION_KEY,
-    _t: { /* STAFF 4 (rule 502(d)): the camp's fear of guns, for its gate */ isRanged: isRanged, staffShotsAt: staffShotsAt, staffGunOf: staffGunOf, neverIdle: neverIdle, reach: reach, nearFoe: nearFoe, actedNow: actedNow, expected: expected, nerve: check /* __EACH_ORIGIN_ITS_OWN__: the morale check, for the origins' gate */, keepsRoof: keepsRoof, holdsRoof: holdsRoof, roofSeen: roofSeen, tightFight: tightFight, bestTurn: bestTurn, inRange: inRange, wornWeight: wornWeight, weightClass: weightClass, walkCap: walkCap, walkLeft: walkLeft, dangerOn: dangerOn, threatReach: threatReach, longChase: longChase, endSpend: endSpend, sparkDanger: sparkDanger, fearsSpark: fearsSpark, sparkHurt: sparkHurt, burnTick: burnTick, byWall: byWall, unitAt: unitAt, hook: hook, hookTarget: hookTarget, hasHook: hasHook, attackAfter: attackAfter, vantage: vantage, chaseRun: chaseRun, worthChase: worthChase, blowWorth: blowWorth, nameFocus: nameFocus, focusOf: focusOf, killOdds: killOdds, deathWorth: deathWorth, threatOf: threatOf, blowsOn: blowsOn, joinFrom: joinFrom, bothHands: bothHands, beginTurn: beginTurn, turnOver: turnOver, moraleCheck: check, rangeMin: rangeMin, rangeLo: rangeLo, pistolShot: pistolShot, dealKit: dealKit, rollShift: rollShift, fall: fall, deathChance: deathChance, cropToParty: cropToParty, ledBy: ledBy, softness: softness, partyFor: partyFor, tierPhase: tierPhase, bandOf: bandOf, bandFor: bandFor, zoneCols: zoneCols, rowsOf: rowsOf, litAt: litAt, darkAt: darkAt, sees: sees, sightBlock: sightBlock, vision: vision, passable: passable, bestTarget: bestTarget, lineOf: lineOf, huntField: huntField, climb: climb, level: level, arche: arche, PK: PK, lasts: lasts, nimbleShare: nimbleShare, wornRaw: wornRaw, xpShare: xpShare, experience: experience, hitDamage: hitDamage, stepCost: stepCost, curIni: curIni, gearFat: gearFat, skillAP: skillAP, skillFat: skillFat, apply: apply,
+    _t: { /* STAFF 4 (rule 502(d)): the camp's fear of guns, for its gate */ isRanged: isRanged, staffShotsAt: staffShotsAt, staffGunOf: staffGunOf, neverIdle: neverIdle, reach: reach, nearFoe: nearFoe, actedNow: actedNow, expected: expected, nerve: check /* __EACH_ORIGIN_ITS_OWN__: the morale check, for the origins' gate */, keepsRoof: keepsRoof, holdsRoof: holdsRoof, roofSeen: roofSeen, tightFight: tightFight, bestTurn: bestTurn, inRange: inRange, wornWeight: wornWeight, weightClass: weightClass, walkCap: walkCap, walkLeft: walkLeft, dangerOn: dangerOn, threatReach: threatReach, longChase: longChase, endSpend: endSpend, sparkDanger: sparkDanger, fearsSpark: fearsSpark, sparkHurt: sparkHurt, burnTick: burnTick, byWall: byWall, unitAt: unitAt, hook: hook, hookTarget: hookTarget, hasHook: hasHook, attackAfter: attackAfter, vantage: vantage, chaseRun: chaseRun, worthChase: worthChase, blowWorth: blowWorth, nameFocus: nameFocus, focusOf: focusOf, killOdds: killOdds, deathWorth: deathWorth, threatOf: threatOf, blowsOn: blowsOn, joinFrom: joinFrom, bothHands: bothHands, beginTurn: beginTurn, turnOver: turnOver, moraleCheck: check, rangeMin: rangeMin, rangeLo: rangeLo, pistolShot: pistolShot, dealKit: dealKit, rollShift: rollShift, fall: fall, deathChance: deathChance, cropToParty: cropToParty, ledBy: ledBy, softness: softness, partyFor: partyFor, tierPhase: tierPhase, bandOf: bandOf, bandFor: bandFor, zoneCols: zoneCols, rowsOf: rowsOf, litAt: litAt, darkAt: darkAt, sees: sees, sightBlock: sightBlock, vision: vision, passable: passable, bestTarget: bestTarget, lineOf: lineOf, huntField: huntField, climb: climb, level: level, arche: arche, PK: PK, rangeOf: rangeOf, onSkill: onSkill, whipLanded: whipLanded, lasts: lasts, nimbleShare: nimbleShare, wornRaw: wornRaw, xpShare: xpShare, experience: experience, hitDamage: hitDamage, stepCost: stepCost, curIni: curIni, gearFat: gearFat, skillAP: skillAP, skillFat: skillFat, apply: apply,
       makeUnit: makeUnit, pickPerks: pickPerks, perksByName: perksByName, perkRow: perkRow, squeezes: squeezes, bleedTick: bleedTick }
   };
 })();

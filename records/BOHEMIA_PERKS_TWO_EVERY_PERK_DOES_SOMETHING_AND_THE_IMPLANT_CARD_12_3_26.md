@@ -75,10 +75,44 @@ THE THREE WAYS (each says where they sit, how many, what each does):
   BLOCK: rubble, stairs and slopes cost him a flat walk; the arm + RIFLE WORK; the eye + SEES IT COMING; the ear + NOTHING SCARES
   HIM; the heart + ALLEY CAT). 5 pairs.
 
+## 3b. THE SECOND CUT, SAME ROUND (BUILD 12/3b): BATTLE BROTHERS' OWN HALF OF EVERY PERK
+
+Checking Battle Brothers first for the 26 found the bigger hole: 22 perk rows carried Battle Brothers numbers the fight never
+read (measured: every key of every row's numbers against the fight's rules script and the roster). The study had marked a
+perk 'the fight reads it' when its id was read, which for most weapon works was only the 25% fatigue. So Battle Brothers'
+half comes first (rule 499(h)), then ours.
+
+WIRED (each where its cause was, the number off its own row):
+| perk | Battle Brothers' words | where |
+|---|---|---|
+| AXE WORK | Round Swing gains +5% chance to hit | onSkill() in chanceWith; perks.json on_skills names the skill (55 -> 60 in the real chance) |
+| MACHETE WORK | Split and Swing gain +10% | the same, two skills |
+| SLEDGE WORK | Shatter gains +5% | the same |
+| CHAIN WORK | Thresh gains +5% | the same |
+| BOW WORK | maximum firing range with bows +1 | rangeOf(u, w): ONE range for a fighter's arm; the 12 places that read rangeMax(w.range) for a fighter (the rules, the card, the brains) read it now (7 -> 8; a gun 7) |
+| POLE WORK | polearm skills cost 5 AP | skillAP (6 -> 5) |
+| ALLEY CAT | +15 initiative until his next turn | curIni (89 -> 104 while he is up) |
+| CLEAVER WORK | bleeding by whips doubled (5 -> 10 a stack) | whipLanded (5,5 -> 10,10) |
+
+NOT BUILT, SAID (perks.json unread, each row: NOTE = read another way, WAITS = a Battle Brothers move our fight lacks, COMBAT's):
+11 WAITS: walking costs no fatigue in our fight at all (rules.json fatigue.move_fatigue_per_terrain is read nowhere), so KNOWS
+THE BLOCK's half fatigue waits, and so would THE KNEE's MARCHES ON IT on the board (its realistic home is the map's march);
+shields take no damage (DOOR MAN's half damage, AXE WORK's split); no Knock Out press (PIPE WORK's sure stun: 'always stun' was
+on his phone and never true); no Pound, Destroy Armor, Gash presses; the cleaver's own bleed (Cleave). A weapon in our fight
+strikes with its FIRST skill and its sweeps only, which is why Lash and Hail (CHAIN WORK's 'around the shield') never happen:
+wiring it would have been dead code, so it was taken back out. 19 NOTEs (read through rules.json, a flag, or a 'before').
+
+THE WORDS ON HIS PHONE NOW MATCH (perk_translation.json skins, draft): KNOWS THE BLOCK lost 'half the fatigue'; DOOR MAN lost
+'takes half the damage'; PIPE WORK lost 'knockout hits always stun'; CHAIN WORK, SLEDGE WORK and AXE WORK now name the sweep they
+help; CLEAVER WORK says the whip; ALLEY CAT names the nerve and speed it also gives.
+
+THE GATE grew: N6 every number a perk carries is read or its row says why (the WAITS 11, may only go down); N7 the eight halves
+above, proved in the fight. 22/0; --plant: N3 and N6 red.
+
 ## 4. NEXT (the queue, in order)
 
-1. THE 26 THAT ARE ONLY A NUMBER (509(f)): STREET SCHOOL and NATURAL (the 2 KEEP) now do what they say. 24 left: 16 ADD and 8
-   FOLD (study s6). Each: Battle Brothers' perk first from the library, the job built in the fight's owning function, its felt
+1. THE 26 THAT ARE ONLY A NUMBER (509(f)): STREET SCHOOL and NATURAL (the 2 KEEP) now do what they say, and Battle Brothers'
+   own half is in for eight more (3b). 24 left for OUR job: 16 ADD and 8 FOLD (study s6). Each: Battle Brothers' perk first from the library, the job built in the fight's owning function, its felt
    numbers in records/target/bb/ours.json (the one table, TUNING's), a leg in the gate. First: the ones whose mechanic the fight
    already has (BOW WORK quiet against the sleepers, CLEAVER WORK's bleed when he walks, MACHETE WORK against a miss, KEEPS YOU
    OUT's shove, AXE WORK's split); then the ones that need a new press (THE NAME THEY WHISPER's shout) or the dial (LEAVES A

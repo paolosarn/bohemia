@@ -1,7 +1,7 @@
 # PERKS (research only, VAMILY rule 509, Paolo 12/2) -- written only by this lane, newest first
 
 PERKS 2 (perks-two-01gkdyuv): 12/3 LATEST -- A BUILDING LANE FOR THE PERK TREE ONLY (rule 509(e)(f); CHARACTER 7 keeps the looks).
-BUILD 12/3a - EVERY PERK DOES SOMETHING, BUILT (ca1ffb939), NOT YET SEEN. VOTE perks2-the-implant-perks-12-3 (D / E / F). Record
+BUILD 12/3a - EVERY PERK DOES SOMETHING (ca1ffb939) and 12/3b - BATTLE BROTHERS HALF OF EVERY PERK, BUILT, NOT YET SEEN. VOTE perks2-the-implant-perks-12-3 (D / E / F). Record
 records/BOHEMIA_PERKS_TWO_EVERY_PERK_DOES_SOMETHING_AND_THE_IMPLANT_CARD_12_3_26.md.
 DONE: the 4 dead perks wired at the root, Battle Brothers' way (bb_all Student, Gifted, Resilient, Nimble from the library):
   STREET SCHOOL slices/BOHEMIA_FIGHT.html xpShare (experience() +20% under 11) + engine/bohemia_roster.js levelUp (a point at 11);
@@ -11,7 +11,14 @@ DONE: the 4 dead perks wired at the root, Battle Brothers' way (bb_all Student, 
   perks.json curve_source); wornRaw() split out of wornWeight() so Brawny does not move it.
   DECOY had no row in perk_translation.json so the level-up never offered it: added; THE PERKS ARE LIVE green 47/0 after a month red,
   struck from the quarantine, ratchet 379/301. CARGO POCKETS and QUICK HANDS re-marked live.
-GATE: gates/no_perk_offered_does_nothing_gate.js (NO PERK OFFERED DOES NOTHING, in the suite) 12/0, --plant red. A new perk row must be
+SECOND CUT (BUILD 12/3b): Battle Brothers' own half of 8 more perks was never read (AXE/MACHETE/SLEDGE/CHAIN WORK's sweep bonus via
+  onSkill + perks.json on_skills; BOW WORK's tile via rangeOf, the ONE range every reader of a fighter's range now uses; POLE WORK 5 AP;
+  ALLEY CAT +15 initiative; CLEAVER WORK's whip bleed 10). 11 numbers WAIT on moves the fight lacks (perks.json unread, COMBAT's): NO STEP
+  FATIGUE in the fight at all (rules.json move_fatigue_per_terrain unread; KNOWS THE BLOCK's half and THE KNEE's MARCHES ON IT on the board
+  wait on it), no Knock Out / Pound / Destroy Armor / Gash / Split Shield presses (a weapon strikes with its first skill and sweeps only), the
+  cleaver's own bleed. The skins on his phone now say only what is true.
+GATE: gates/no_perk_offered_does_nothing_gate.js (NO PERK OFFERED DOES NOTHING, in the suite) 22/0 (N6 every perk number read or its row
+  says why, WAITS ceiling 11, may only go down; N7 the halves), --plant red on N3 and N6. A new perk row must be
   read by id in the fight's rules or the roster's ON_TAKE/perkNums, or the gate is red.
 THE CARD: tools/bohemia_perks2_the_implant_perks_card_12_3_26.js (reuses the 12/2 tool's pieces, now exported). D leads (the part's own
   branch, no point, 7 perks, each wakes when learned); E (row 8, one slot, a point, 5); F (the part sharpens a perk he took, 5 pairs).

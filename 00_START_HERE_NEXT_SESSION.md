@@ -1,8 +1,9 @@
-PERKS 2 (perks-two-01gkdyuv): 12/3 LATEST -- BUILD 12/3a - EVERY PERK DOES SOMETHING, BUILT (ca1ffb939), NOT YET SEEN (rule 509(e)(f)). Its block is handoffs/PERKS.md.
+PERKS 2 (perks-two-01gkdyuv): 12/3 LATEST -- BUILD 12/3a EVERY PERK DOES SOMETHING (ca1ffb939) + 12/3b BATTLE BROTHERS HALF OF EVERY PERK, BUILT, NOT YET SEEN (rule 509(e)(f)). Its block is handoffs/PERKS.md.
 The base is Battle Brothers' tree (his 12/3). The 4 perks that did nothing now work as Battle Brothers has them (STREET SCHOOL +20% XP and a point
 at 11; NATURAL a max-roll raise; SHAKES IT OFF one-turn bleed/poison/acid; LIGHT ON HIS FEET 60% off in light kit); DECOY, never offered, is
 offered. Gate NO PERK OFFERED DOES NOTHING 12/0. VOTE perks2-the-implant-perks-12-3 (D the part's own branch, leads / E one slot / F sharpens a
-perk). NEXT: the 24 number-only perks each a job. records/BOHEMIA_PERKS_TWO_EVERY_PERK_DOES_SOMETHING_AND_THE_IMPLANT_CARD_12_3_26.md
+perk). 12/3b: Battle Brothers' own half of 8 more perks was never read, now is (sweep bonuses, a bow's tile, 5 AP pole, whip bleed); 11 numbers
+wait on moves the fight lacks (NO STEP FATIGUE in the fight at all: COMBAT). NEXT: the 24 number-only perks each a job. records/BOHEMIA_PERKS_TWO_EVERY_PERK_DOES_SOMETHING_AND_THE_IMPLANT_CARD_12_3_26.md
 
 WORLD NINETEEN (world-nineteen): 12/2 LATEST -- block handoffs/WORLD_FOURTEEN.md. BUILD 12/2l - THE ROUND OF THE TOWNS, BUILT (612bdab43), NOT YET SEEN
 (rule 504(a)): every town's men re-roll every 2 days on its own day, 3 / 5 / 7 by size (Battle Brothers' settlement.nut; were 2 / 4 / 6 a week, all
