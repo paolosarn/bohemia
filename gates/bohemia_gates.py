@@ -10729,6 +10729,14 @@ GATES = [
      "a new face and name), S8 the hall's Hire and TAKE ON shut at the company cap, S9 the data (the engine's copy, roster.json's families, the "
      "five bad traits), S10 a full company with five staff wins less, S11 the door and the hand-back; and --plant (staff outside the cap, staff "
      "rolling 20%): S1a and S4a red. About 8 min", False),
+    ('NO PERK OFFERED DOES NOTHING', ['node', 'gates/no_perk_offered_does_nothing_gate.js'],
+     "PERKS 2 gate 12/3, VAMILY rule 509(e)(f) (Paolo 12/3: 'battle brothers has good perks too dont get me wrong'; the study measured 4 of 51 "
+     "perks offered on his phone that did nothing, and DECOY never offered): N1 every perks.json row is on the list the level-up offers, one for "
+     "one; N2 nothing offered is held or waiting; N3 every offered perk is read by id in the fight's rules or the level-up's own module; N4 the "
+     "engine: STREET SCHOOL's extra point at level 11 and not past it, NATURAL's waiting raise at the top of every no-star roll; N5 the fight on "
+     "his phone's profile: SHAKES IT OFF sets bleeding, needle and acid to one turn, LIGHT ON HIS FEET takes 60% off a blow's health with nothing "
+     "on and nothing in plate (Brawny does not move it), STREET SCHOOL's fifth more under 11 reaches his xpGained, DECOY is his button and the "
+     "cutout stands. PLANT (--plant): a perk row nobody reads turns N3 red. About 1 min", False),
     ('FOLLOWERS ARE EARNED', ['node', 'gates/followers_are_earned_gate.js'],
      "STAFF 3 gate 11/30, STAFF 4 11/30, VAMILY rule 499 (his note 3: \"for people to join your retinue, you have to do certain things to unlock "
      "that type of retinue slot\"; 499(h): \"always think about how battle brothers did it and then we add to it\"): E1 every follower carries Battle "

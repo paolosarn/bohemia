@@ -946,7 +946,7 @@ function drawCard(){
     var lu = document.createElement('div'); lu.className = 'levelup' + (window.BohemiaStats ? ' bst-lv' : ''); lu.id = 'levelup';   /* __UI_THREE_STATS__: the picks one column, RAISE THEM beside them */
     if(!S.raise || S.raise.man !== m.name || S.raise.level !== rl.level) S.raise = {man:m.name, level:rl.level, keys:[]};
     var left = rl.pick - S.raise.keys.length;
-    var hh = document.createElement('b'); hh.textContent = 'LEVEL ' + rl.level + ': PICK ' + rl.pick + ' TO RAISE' + ((m.rolls.length > 1) ? '  (' + m.rolls.length + ' LEVELS WAITING)' : ''); lu.appendChild(hh);
+    var hh = document.createElement('b'); hh.textContent = (rl.perk ? C.perkName(rl.perk) + ': EVERY ROLL AT ITS BEST, PICK ' : 'LEVEL ' + rl.level + ': PICK ') + rl.pick + ' TO RAISE' + ((m.rolls.length > 1) ? '  (' + m.rolls.length + ' LEVELS WAITING)' : ''); lu.appendChild(hh);
     var lg = document.createElement('div'); lg.className = 'lugrid bst-col';
     /* ==== __UI_THREE_STATS__ (UI THREE [the stat order], [stats are bars and arrows]; rules 223(b), 247(a)(c)): the picks are
        his eight in HIS order (engine/bohemia_stats.js ORDER), one column, each the stat's icon, its stars, the bar to the most

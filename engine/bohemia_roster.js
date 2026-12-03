@@ -227,6 +227,9 @@
     var nxt = m.level + 1, vet = nxt > 11, rolls = {};
     STATS.forEach(function (k) { rolls[k] = vet ? D.xp.veteran_level_rules.value.max_per_stat : range(D.xp.stat_gains_by_stars.value[STAT_KEY[k]][m.stars[k] || 0], R); });
     m.level = nxt; if (!vet) m.points = (m.points || 0) + D.xp.per_level.value.perk_points;
+    /* STREET SCHOOL (Student, PERKS 2, rule 509(e)): at the row's level he gets one more point and the perk goes quiet (the
+       fight's xpShare stops the fifth more at the same level) */
+    var st = perkNums(m.perks, 'student'); if (st && nxt === st.inert_at_level) m.points = (m.points || 0) + D.xp.per_level.value.perk_points;
     m.rolls = (m.rolls || []).concat([{ level: nxt, gains: rolls, pick: D.xp.per_level.value.attributes_raised }]);
     return {};
   }
@@ -292,8 +295,21 @@
   function takePerk(m, id) {
     if (!(m.points > 0)) return false;
     var ok = perkChoices(m).some(function (r) { return r.id === id; }); if (!ok) return false;
-    m.perks.push(id); m.points--; return true;
+    m.perks.push(id); m.points--;
+    if (ON_TAKE[id]) ON_TAKE[id](m, perkNums(m.perks, id) || {});
+    return true;
   }
+  /* WHAT A PERK DOES THE MOMENT HE TAKES IT (PERKS 2, rule 509(e): a perk on his phone that does nothing is a bug). The fight reads
+     the rest; these two never reach a fight. NATURAL (Gifted): Battle Brothers' 'instantly gain a levelup... with maximum rolls but
+     without talents': one level-up's raise, every stat at the top of its no-star roll, waiting first on his card; he picks his
+     attributes_raised of them like any level, and his level and points do not move */
+  var ON_TAKE = {
+    gifted: function (m, n) {
+      var gains = {}, cols = D.xp.stat_gains_by_stars.value;
+      STATS.forEach(function (k) { var r = String(cols[STAT_KEY[k]][0]).split('-').map(Number); gains[k] = r[r.length - 1]; });
+      for (var i = 0; i < (n.instant_levelups || 1); i++) m.rolls = [{ level: m.level, gains: gains, pick: D.xp.per_level.value.attributes_raised, perk: 'gifted' }].concat(m.rolls || []);
+    }
+  };
   function perkName(id) { var r = (D.perkRows || []).filter(function (x) { return x.id === id; })[0]; return r ? r.name : id; }
   /* what the fight reads: opts.company = [{background, level, perks, marks}] in crew order (marks: the permanent injuries he carries; each adds to his death roll) */
   function company(crew) { return crew.map(function (m) { var g = m.gear || {}, id = function (it) { return it ? it.id : null; };

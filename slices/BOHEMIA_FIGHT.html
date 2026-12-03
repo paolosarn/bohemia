@@ -691,6 +691,20 @@ const FIGHT = (function () {
     sword: 'sword_mastery', dagger: 'dagger_mastery', polearm: 'polearm_mastery', spear: 'spear_mastery', crossbow: 'crossbow_mastery',
     firearm: 'crossbow_mastery', bow: 'bow_mastery', throwing: 'throwing_mastery' };
   function mastery(u) { return PK(u, MASTERY[(u.weapon.of || u.weapon).class]); }   /* the pistol's shot keeps its own mastery, PISTOL WORK */
+  /* SHAKES IT OFF (Resilient, PERKS 2, rule 509(e)): every bad effect on him with a count of turns (the bleeding, the needle, the
+     acid) is set for its row's one turn at most; every place that sets one asks here, so a new effect is one call, never a copy */
+  function lasts(t, turns) { const rs = PK(t, 'resilient'); return rs ? Math.min(turns, rs.negative_status_duration_turns) : turns; }
+  /* LIGHT ON HIS FEET (Nimble, PERKS 2): the share of a blow's health damage that reaches him; his armour and helmet's weight
+     (wornRaw, Brawny's share NOT off: the wiki's 'Brawny does not affect this perk') past the row's free weight raises it on the
+     curve the Battle Brothers forum measured from the game (perks.json nimble: the exponent and a percent a point) */
+  function nimbleShare(t) {
+    const nb = PK(t, 'nimble'); if (!nb) return 1;
+    const over = Math.max(0, wornRaw(t) - nb.fatigue_penalty_free_threshold);
+    return Math.min(1, 1 - nb.hitpoint_damage_reduction_max_pct / 100 + Math.pow(over, nb.penalty_curve_exponent) * nb.penalty_curve_pct_per_point / 100);
+  }
+  /* STREET SCHOOL (Student, PERKS 2): experience reaches him a fifth larger until the row's level (Battle Brothers' XP gain
+     multiplier, set while the perk is live); the fight's experience() and every screen after it read what this hands */
+  function xpShare(u, n) { const st = PK(u, 'student'); return n * (st && (u.level || 1) < st.inert_at_level ? 1 + st.experience_bonus_pct / 100 : 1); }
   /* LONE WOLF: nobody of his within its tiles */
   function loneMult(u) {
     const p = PK(u, 'lone_wolf'); if (!p) return 1;
@@ -1022,7 +1036,7 @@ const FIGHT = (function () {
     const W = R('ours.whip'), own = whipOwn(a.weapon), imm = t.immune || [];
     if (r.hp >= W.bleed.min_hp_lost && imm.indexOf('Bleeding') < 0 && !t.beast) {
       const n = own.bleed_stacks || W.bleed.stacks; t.bleed = t.bleed || [];
-      for (let i = 0; i < n; i++) t.bleed.push({ per: W.bleed.per_turn, left: W.bleed.turns });
+      for (let i = 0; i < n; i++) t.bleed.push({ per: W.bleed.per_turn, left: lasts(t, W.bleed.turns) });
       t.bleedBy = a.id; emit({ t: 'bleeding', id: t.id, by: a.id, stacks: n });
     }
     if (W.disarm_pct && t.side !== a.side && onField(t) && !t.disarmed && imm.indexOf('Disarm') < 0 && !t.beast && die() <= W.disarm_pct) { t.disarmed = true; emit({ t: 'disarmed', id: t.id, by: a.id }); }
@@ -1088,6 +1102,11 @@ const FIGHT = (function () {
      (walkCap), never off a strike, a shot or an ability: a man who has not moved has every AP for anything he owns. u.walked is the
      AP his steps spent this turn (moveTo), back to 0 at the round's start. ==== */
   function wornWeight(u) {
+    const w = wornRaw(u), br = PK(u, 'brawny');
+    return Math.max(0, br ? w * (1 - br.armor_fatigue_initiative_penalty_reduction_pct / 100) : w);
+  }
+  /* the weight of his body piece and helmet as Battle Brothers writes it (their fatigue penalty, a positive number), before Brawny */
+  function wornRaw(u) {
     let w = 0;
     if (u.bodyRow || u.headRow) [u.bodyRow, u.headRow].forEach(function (g) { if (g && typeof g.fatigue === 'number') w -= g.fatigue; });
     else if (u.gearNames) {
@@ -1101,8 +1120,7 @@ const FIGHT = (function () {
       }
       w = u._worn.w;
     }
-    const br = PK(u, 'brawny');
-    return Math.max(0, br ? w * (1 - br.armor_fatigue_initiative_penalty_reduction_pct / 100) : w);
+    return Math.max(0, w);
   }
   function weightClass(u) {
     const C = R('ours.armour_weight').classes, w = wornWeight(u);
@@ -4124,8 +4142,9 @@ const FIGHT = (function () {
     ignore = Math.min(1, ignore);
     let armourHit = Math.min(armour, base * w.armor_damage_pct / 100);
     const bf = PK(t, 'battle_forged'); if (bf) armourHit *= 1 - bf.armor_damage_reduction_pct_of_total_armor / 100 * (t.armH + t.armB) / 100;
-    let hp = Math.max(0, base * ignore - armour * R('damage.remaining_armor_reduction'));
-    if (armour - armourHit <= 0) hp += Math.max(0, base * (1 - ignore) - armourHit);
+    const hb = base * nimbleShare(t);   /* LIGHT ON HIS FEET: Battle Brothers' regular-damage share, on the health half only, before the armour's part */
+    let hp = Math.max(0, hb * ignore - armour * R('damage.remaining_armor_reduction'));
+    if (armour - armourHit <= 0) hp += Math.max(0, hb * (1 - ignore) - armourHit);
     if (head && !PK(t, 'steel_brow')) hp *= R('head_and_critical.head_damage_multiplier');
     const ind = t.indomitable ? PK(t, 'indomitable') : null;
     if (ind) { hp *= 1 - ind.damage_reduction_pct / 100; armourHit *= 1 - ind.damage_reduction_pct / 100; }
@@ -4183,7 +4202,7 @@ const FIGHT = (function () {
     }
     if (t.hp <= 0) { t.headGone = !!r.head; fall(t, a); return; }   /* THE MECHANIC: a head shot that kills takes the chip too */
     /* THE NEEDLE (FACTIONS 11/3; Goblin Poison's page): a hit that draws blood poisons him for 3 turns */
-    if (r.hp > 0 && a.side !== t.side && arche(a).poisons && (t.immune || []).indexOf('Poison') < 0) { t.poison = NEW('poison').turns; emit({ t: 'poisoned', id: t.id, by: a.id }); }
+    if (r.hp > 0 && a.side !== t.side && arche(a).poisons && (t.immune || []).indexOf('Poison') < 0) { t.poison = lasts(t, NEW('poison').turns); emit({ t: 'poisoned', id: t.id, by: a.id }); }
     injure(t, a, r);
     beastLanded(a, t, r);   /* FIVE MORE BEASTS: the tusk's gash, the lion's pin */
     if (isWhip(a.weapon) && !isRanged(a.weapon)) whipLanded(a, t, r);   /* ARMORY 2: the bleeding; VOTE FIXES: the disarm's luck roll */
@@ -4356,10 +4375,10 @@ const FIGHT = (function () {
   function experience(t, a) {
     const xs = R('experience.kill_split'), whole = t.xp * (1 + R('experience.global_modifier'));
     const party = S.units.filter(function (u) { return u.side === 'you' && fighter(u); });   /* __THE_STAFF_FIGHT_TOO__ (C3): level one forever, no share; __THE_DOG_ON_HIS_BELT__: nor the dog */
-    party.forEach(function (u) { u.xpGained = (u.xpGained || 0) + whole * xs.shared_among_party / party.length; });
+    party.forEach(function (u) { u.xpGained = (u.xpGained || 0) + xpShare(u, whole * xs.shared_among_party / party.length); });
     /* __THE_DOG_ON_HIS_BELT__: a kill by the dog is split evenly among his men (bb_all/1033_Hounds: 'When a hound kills an enemy, the Experience will be split evenly between all brothers') */
-    if (a && a.side === 'you' && a.dog) party.forEach(function (u) { u.xpGained += whole * xs.killer / party.length; });
-    else if (a && a.side === 'you') a.xpGained = (a.xpGained || 0) + whole * xs.killer;
+    if (a && a.side === 'you' && a.dog) party.forEach(function (u) { u.xpGained += xpShare(u, whole * xs.killer / party.length); });
+    else if (a && a.side === 'you') a.xpGained = (a.xpGained || 0) + xpShare(a, whole * xs.killer);
   }
   /* the level a man ends on, from the wiki's table of total experience */
   function levelFor(totalXp) {
@@ -4707,7 +4726,7 @@ const FIGHT = (function () {
     const A = arche(a), imm = t.immune || [];
     if (A.gashes && r.hp >= NEW('gash').min_hp && imm.indexOf('Bleeding') < 0) {
       const G = NEW('gash'); t.bleed = t.bleed || [];
-      for (let i = 0; i < G.stacks; i++) t.bleed.push({ per: G.per_turn, left: G.turns });
+      for (let i = 0; i < G.stacks; i++) t.bleed.push({ per: G.per_turn, left: lasts(t, G.turns) });
       t.bleedBy = a.id; emit({ t: 'bleeding', id: t.id, by: a.id, stacks: G.stacks });
     }
     if (A.pins && r.hp > 0 && !t.netted && imm.indexOf('Nets') < 0) { t.netted = { fails: 0, by: a.id }; emit({ t: 'pinned', id: t.id, by: a.id }); }
@@ -5019,7 +5038,7 @@ const FIGHT = (function () {
      his turns for three turns, refreshed, never stacked; numbers.acid). No other enemy hurts the man who hits him */
   function acidSpray(t, a, r) {
     if (!a || !t || a.side === t.side || !arche(t).acid || dist(a, t) !== 1 || !(r.hp >= NEW('acid').min_hp)) return;   /* ours: a shot from the next tile is up close too (guns shoot the man beside them, rule 185) */
-    const fresh = !a.acid; a.acid = { turns: NEW('acid').turns, by: t.id };
+    const fresh = !a.acid; a.acid = { turns: lasts(a, NEW('acid').turns), by: t.id };
     emit({ t: 'skill', id: t.id, skill: 'acid', to: a.id, fresh: fresh });
   }
   function acidTick(u) {
@@ -6939,7 +6958,7 @@ const FIGHT = (function () {
     deployMove: deployMove, startFight: startFight, inZone: inZone, /* __THE_DOG_ON_HIS_BELT__ */ fighter: fighter, dogsOut: dogsOut, dogRow: dogRow, dogMoment: dogMoment, menFirst: menFirst, /* __THE_GOOD_TILE__ */ goodTiles: goodTiles, comeAt: comeAt, retreatGuard: retreatGuard, /* __THE_STAFF_PUSH_A_CART__ */ cartFront: cartFront, cartDef: cartDef, staffArms: staffArms, cartTurn: cartTurn, /* __THE_STAFF_FIGHT_TOO__ */ staffZone: staffZone, campPull: campPull, guardsCamp: guardsCamp, staffOut: staffOut, staffTile: function (u) { const G = staffGround(u), mine = friends(u).filter(function (g) { return !g.staff && g.morale !== 'Fleeing'; }); return G ? staffTile(u, u.x, u.y, G, mine, foes(u).filter(function (f) { return f.morale !== 'Fleeing' && !f.decoy; }), staffLineX(mine)) : null; },
     setPull: function (n) { FIGHT_OPTS_PULL = n === null || n === undefined ? null : +n; }, shown: shown, freeze: freeze, thaw: thaw, pieceDef: pieceDef, pieceSrc: pieceSrc, isGraveyard: isGraveyard,
     saveFormation: saveFormation, readFormation: readFormation, forgetFormation: forgetFormation, formationNow: formationNow, FORMATION_KEY: FORMATION_KEY,
-    _t: { /* STAFF 4 (rule 502(d)): the camp's fear of guns, for its gate */ isRanged: isRanged, staffShotsAt: staffShotsAt, staffGunOf: staffGunOf, neverIdle: neverIdle, reach: reach, nearFoe: nearFoe, actedNow: actedNow, expected: expected, nerve: check /* __EACH_ORIGIN_ITS_OWN__: the morale check, for the origins' gate */, keepsRoof: keepsRoof, holdsRoof: holdsRoof, roofSeen: roofSeen, tightFight: tightFight, bestTurn: bestTurn, inRange: inRange, wornWeight: wornWeight, weightClass: weightClass, walkCap: walkCap, walkLeft: walkLeft, dangerOn: dangerOn, threatReach: threatReach, longChase: longChase, endSpend: endSpend, sparkDanger: sparkDanger, fearsSpark: fearsSpark, sparkHurt: sparkHurt, burnTick: burnTick, byWall: byWall, unitAt: unitAt, hook: hook, hookTarget: hookTarget, hasHook: hasHook, attackAfter: attackAfter, vantage: vantage, chaseRun: chaseRun, worthChase: worthChase, blowWorth: blowWorth, nameFocus: nameFocus, focusOf: focusOf, killOdds: killOdds, deathWorth: deathWorth, threatOf: threatOf, blowsOn: blowsOn, joinFrom: joinFrom, bothHands: bothHands, beginTurn: beginTurn, turnOver: turnOver, moraleCheck: check, rangeMin: rangeMin, rangeLo: rangeLo, pistolShot: pistolShot, dealKit: dealKit, rollShift: rollShift, fall: fall, deathChance: deathChance, cropToParty: cropToParty, ledBy: ledBy, softness: softness, partyFor: partyFor, tierPhase: tierPhase, bandOf: bandOf, bandFor: bandFor, zoneCols: zoneCols, rowsOf: rowsOf, litAt: litAt, darkAt: darkAt, sees: sees, sightBlock: sightBlock, vision: vision, passable: passable, bestTarget: bestTarget, lineOf: lineOf, huntField: huntField, climb: climb, level: level, arche: arche, PK: PK, stepCost: stepCost, curIni: curIni, gearFat: gearFat, skillAP: skillAP, skillFat: skillFat, apply: apply,
+    _t: { /* STAFF 4 (rule 502(d)): the camp's fear of guns, for its gate */ isRanged: isRanged, staffShotsAt: staffShotsAt, staffGunOf: staffGunOf, neverIdle: neverIdle, reach: reach, nearFoe: nearFoe, actedNow: actedNow, expected: expected, nerve: check /* __EACH_ORIGIN_ITS_OWN__: the morale check, for the origins' gate */, keepsRoof: keepsRoof, holdsRoof: holdsRoof, roofSeen: roofSeen, tightFight: tightFight, bestTurn: bestTurn, inRange: inRange, wornWeight: wornWeight, weightClass: weightClass, walkCap: walkCap, walkLeft: walkLeft, dangerOn: dangerOn, threatReach: threatReach, longChase: longChase, endSpend: endSpend, sparkDanger: sparkDanger, fearsSpark: fearsSpark, sparkHurt: sparkHurt, burnTick: burnTick, byWall: byWall, unitAt: unitAt, hook: hook, hookTarget: hookTarget, hasHook: hasHook, attackAfter: attackAfter, vantage: vantage, chaseRun: chaseRun, worthChase: worthChase, blowWorth: blowWorth, nameFocus: nameFocus, focusOf: focusOf, killOdds: killOdds, deathWorth: deathWorth, threatOf: threatOf, blowsOn: blowsOn, joinFrom: joinFrom, bothHands: bothHands, beginTurn: beginTurn, turnOver: turnOver, moraleCheck: check, rangeMin: rangeMin, rangeLo: rangeLo, pistolShot: pistolShot, dealKit: dealKit, rollShift: rollShift, fall: fall, deathChance: deathChance, cropToParty: cropToParty, ledBy: ledBy, softness: softness, partyFor: partyFor, tierPhase: tierPhase, bandOf: bandOf, bandFor: bandFor, zoneCols: zoneCols, rowsOf: rowsOf, litAt: litAt, darkAt: darkAt, sees: sees, sightBlock: sightBlock, vision: vision, passable: passable, bestTarget: bestTarget, lineOf: lineOf, huntField: huntField, climb: climb, level: level, arche: arche, PK: PK, lasts: lasts, nimbleShare: nimbleShare, wornRaw: wornRaw, xpShare: xpShare, experience: experience, hitDamage: hitDamage, stepCost: stepCost, curIni: curIni, gearFat: gearFat, skillAP: skillAP, skillFat: skillFat, apply: apply,
       makeUnit: makeUnit, pickPerks: pickPerks, perksByName: perksByName, perkRow: perkRow, squeezes: squeezes, bleedTick: bleedTick }
   };
 })();

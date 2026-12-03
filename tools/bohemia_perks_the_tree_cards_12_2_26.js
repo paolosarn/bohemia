@@ -345,7 +345,7 @@ async function shoot(html, file, w, h) {
   fs.unlinkSync(png);
 }
 
-module.exports = { treeA, BCOLS };
+module.exports = { treeA, BCOLS, page, panel, icon, frame, face, top, legend, U, NAME, HEX, ROOT };   /* PERKS 2 12/3: the implant card draws with the same pieces */
 if (require.main === module) (async () => {
   const CP = JSON.parse(fs.readFileSync(path.join(OUT, 'cyberpunk_shape.json'), 'utf8'));
   const n1 = 5, W1 = 20 * 2 + n1 * 390 + (n1 - 1) * 20;

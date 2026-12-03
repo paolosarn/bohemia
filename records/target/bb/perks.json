@@ -525,8 +525,11 @@
    "effect": "Specialize in light armor: the lighter your armor and helmet, the more you benefit! Hitpoint damage taken is reduced by up to 60%, but lowered exponentially by the total penalty to Maximum Fatigue from body and head armor above 15.\nBrawny does not affect this perk. Does not affect damage from mental attacks or status effects.",
    "numbers": {
     "hitpoint_damage_reduction_max_pct": 60,
-    "fatigue_penalty_free_threshold": 15
+    "fatigue_penalty_free_threshold": 15,
+    "penalty_curve_exponent": 1.23,
+    "penalty_curve_pct_per_point": 1
    },
+   "curve_source": "PERKS 2 12/3: the wiki says only 'lowered exponentially' (bb_all/1424_Nimble.txt); the curve is the one Battle Brothers players read out of the game's own script, quoted on Steam (steamcommunity.com/app/365360/discussions, March 2021: 'If Fat > 15 then: 0.4 + (FAT penalty above 15)^1.23 x 0.01 else: = 40%'; a reply there doubts 1.23 against 1.2, unverified). The share of health damage that reaches him = min(1, 1 - 60/100 + max(0, armour and helmet weight - 15)^1.23 x 1/100). Forum-sourced, not the wiki: trust 2 of 3.",
    "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz bb_all/1424_Nimble.txt (tier from '# PAGE Perks' in CORE_WIKITEXT.md)"
   },
   {

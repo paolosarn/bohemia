@@ -271,7 +271,6 @@ THE ONE THAT IS YOU | LIFE + CITY | 11/10 | ALIVE STALE (an old gate, before 10/
 THE PACKS ARE THE BAR | COOK TWO, COMBAT TWO | 11/10 | STALE + REAL: M1 re-aimed (COOK FOUR names CANON house skins by id); REAL MEDIUM art debt under rule 82a: 21 new ground cook tools skip the corpus, about 185 new pictures have no manifest (re-aimed: gates/pack_gate.js, not yet run alone)
 THE PC PLAYTEST, THE SOUND | SOUNDS | 11/10 | UNSURE: two town lines 5.4 s and 5.3 s against a 3.6 s cap; REAL if alone too
 THE PC PLAYTEST: THE FIGHT | COMBAT | 11/10 | UNSURE: one landscape run's line decides
-THE PERKS ARE LIVE | COMBAT TWO | 11/10 | ALIVE STALE (an old gate, before 10/1): fight perks (rule 48, 252); the wiki's fifty became 51 because THE DECOY was added (rule 367); first failing line on d97cecd3: FAIL the translation is the wiki's fifty, one for one [50 of 51]
 THE PIXEL FLOOR | PLUMBER, many lanes | 11/10 | REAL: rule 105 stands: 4,054 pictures in 201 folders since 10/19 with no kind line SMALL
 THE QUEUE ON HIM | COORDINATOR | 11/10 | REAL: the VOTE tab has 38 items waiting on him (45 at d97cecd3); rule 113(c) caps it at about 20 MEDIUM
 THE REBUILT FIGHT PLAYS | COMBAT | 11/10 | STALE: rule 103 as the fight has it (a gun holds no ring) and rule 195: his first man holds the pistol so the rifleman walks off at no cost; re-aimed so that man holds a blade; the 600 s timeout is LOAD (re-aimed: gates/the_rebuilt_fight_plays_gate.js, not yet run alone)

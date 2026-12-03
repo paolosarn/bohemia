@@ -1,13 +1,10 @@
 {
  "_about": "THE FIFTY, TRANSLATED (COMBAT [perks translated], rule 48, Paolo 9/29: 'the perks need to be translated'): every Battle Brothers perk one for one, its mechanic and its numbers kept exactly (they live in perks.json beside the wiki's words), with our draft name and a one-line skin. Names are attempts (draft:true, rule: words get an attempt, decisions wait); WORDS owns the final voice. THE GAP: the frozen fight's tree (PLATE CARRIER, SECOND SKIN, WALK IT OFF, THEY KNOW YOU, STEADY EYE, QUICK STUDY, LONG WIND, CLOSER, OPENING MOVE: 9 built of the 23 it described) maps to almost none of these; old_tree names the nearest one where there is one, and the frozen tree is not carried over.",
  "count": {
-  "all": 50,
-  "live": 44,
-  "outside_the_fight": 4,
-  "held": [
-   "resilient",
-   "nimble"
-  ]
+  "all": 51,
+  "live": 50,
+  "outside_the_fight": 1,
+  "held": []
  },
  "rows": [
   {
@@ -73,7 +70,7 @@
    "name": "CARGO POCKETS",
    "draft": true,
    "skin": "+2 bag slots. Bag items add no fatigue (except two-handers).",
-   "in_the_fight": "outside the fight (camp, levels, inventory)",
+   "in_the_fight": "live",
    "old_tree": null,
    "numbers_from": "records/target/bb/perks.json#bags_and_belts",
    "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz bb_all/0170_Bags and Belts.txt (tier from '# PAGE Perks' in CORE_WIKITEXT.md)",
@@ -129,7 +126,8 @@
    "name": "STREET SCHOOL",
    "draft": true,
    "skin": "+20% XP from fights. At level 11: one free perk point.",
-   "in_the_fight": "outside the fight (camp, levels, inventory)",
+   "in_the_fight": "live",
+   "wired": "PERKS 2 12/3 (rule 509(e)): the fight's experience() hands him the fifth more while he is under level 11 (xpShare); the roster's levelUp gives the extra point as he reaches 11 (engine/bohemia_roster.js)",
    "old_tree": null,
    "numbers_from": "records/target/bb/perks.json#student",
    "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz bb_all/1892_Student.txt (tier from '# PAGE Perks' in CORE_WIKITEXT.md)",
@@ -198,12 +196,13 @@
    "tier": 2,
    "name": "SHAKES IT OFF",
    "draft": true,
-   "skin": "Bleeding, dazed and other bad effects last only 1 turn.",
-   "in_the_fight": "live when the fight has dazed and stunned",
+   "skin": "Bleeding, poison and acid last only 1 turn on him.",
+   "in_the_fight": "live",
+   "wired": "PERKS 2 12/3 (rule 509(e)): every bad effect the fight sets with a count of turns asks lasts() (the whip's and the tusk's bleeding, the needle's poison, the acid); a stun and a disarm already last one turn",
    "old_tree": null,
    "numbers_from": "records/target/bb/perks.json#resilient",
    "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz bb_all/1684_Resilient.txt (tier from '# PAGE Perks' in CORE_WIKITEXT.md)",
-   "flavour": "dazed and stunned leave him a turn sooner",
+   "flavour": "whatever they put in him is out by his next turn",
    "words": "WORDS 11/2 (ask line 256): plain, one line, with the number"
   },
   {
@@ -227,7 +226,7 @@
    "name": "QUICK HANDS",
    "draft": true,
    "skin": "Once a turn, swap a weapon for 0 AP (not a shield).",
-   "in_the_fight": "outside the fight (camp, levels, inventory)",
+   "in_the_fight": "live",
    "old_tree": null,
    "numbers_from": "records/target/bb/perks.json#quick_hands",
    "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz bb_all/1613_Quick Hands.txt (tier from '# PAGE Perks' in CORE_WIKITEXT.md)",
@@ -240,8 +239,9 @@
    "tier": 2,
    "name": "NATURAL",
    "draft": true,
-   "skin": "Level up right now, with the best roll on every stat.",
-   "in_the_fight": "outside the fight (camp, levels, inventory)",
+   "skin": "A free level-up right now: every stat rolls its best, then pick 4 like any level.",
+   "in_the_fight": "outside the fight (the level-up)",
+   "wired": "PERKS 2 12/3 (rule 509(e)): takePerk lays one waiting level-up at the top of the no-star roll on every stat (Battle Brothers' 'maximum rolls but without talents'); he picks his three on his card like any level (engine/bohemia_roster.js)",
    "old_tree": null,
    "numbers_from": "records/target/bb/perks.json#gifted",
    "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz bb_all/0838_Gifted.txt (tier from '# PAGE Perks' in CORE_WIKITEXT.md)",
@@ -633,7 +633,8 @@
    "name": "LIGHT ON HIS FEET",
    "draft": true,
    "skin": "Light armor: take up to 60% less hitpoint damage.",
-   "in_the_fight": "waiting on the formula: the wiki says \"lowered exponentially\" and gives no curve",
+   "in_the_fight": "live",
+   "wired": "PERKS 2 12/3 (rule 509(e)): the curve the Battle Brothers players read out of the game (perks.json nimble curve_source); hitDamage takes the share off the health half of every blow (nimbleShare)",
    "old_tree": null,
    "numbers_from": "records/target/bb/perks.json#nimble",
    "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz bb_all/1424_Nimble.txt (tier from '# PAGE Perks' in CORE_WIKITEXT.md)",
@@ -709,6 +710,21 @@
    "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz bb_all/1077_Indomitable (Perk).txt (tier from '# PAGE Perks' in CORE_WIKITEXT.md)",
    "flavour": "plants his feet: half damage until his turn",
    "words": "WORDS 11/2 (ask line 256): plain, one line, with the number"
+  },
+  {
+   "id": "decoy",
+   "bb_name": null,
+   "tier": 3,
+   "name": "DECOY",
+   "draft": true,
+   "skin": "Once a fight (4 AP): set down a cardboard cutout of him. They go for it until it falls.",
+   "in_the_fight": "live",
+   "wired": "PERKS 2 12/3: the fight had it (COMBAT 7, setDecoy) but this file had no row, so the level-up never offered it to his men; the row is added and the level-up lists it",
+   "old_tree": null,
+   "numbers_from": "records/target/bb/perks.json#decoy",
+   "source": "ours, not Battle Brothers: Paolo 11/3, VAMILY rule 367, ask line 391; records/target/bb/ours.json decoy",
+   "flavour": "Did you seriously just walk around with a cardboard cutout?",
+   "words": "Paolo 11/3: his name, his line"
   }
  ]
 }
