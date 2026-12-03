@@ -28,6 +28,9 @@ NEXT (in order): (1) the 24 number-only perks each a job (16 ADD, 8 FOLD; study 
   (BOW WORK quiet vs sleepers, CLEAVER WORK's bleed when he walks, MACHETE WORK vs a miss, KEEPS YOU OUT's shove, AXE WORK's split),
   numbers in ours.json (the one table), a leg each in the gate; (2) his letter on D/E/F, then build it; (3) the LOOK X/Y/Z waits, default
   Y, not built; (4) CARGO POCKETS' +2 bag slots: the fight gives them, the crew screen has two.
+  MIND (measured 12/3): an ADD that turns a carried perk into a pressed one (THE NAME THEY WHISPER's shout) changes its icon's rim
+  (EVERY PERK A PICTURE holds the rim to the fight's ACTIVE list; the icons are COOK's, rendered by the rig): ask COOK / CHARACTER 7 for
+  the re-rim in the same round, or build the carried ADDs first (READS YOU, KEEPS YOU OUT, DOOR MAN, SEES IT COMING).
 Main's own reds seen, not this lane's: THE FIGHT READS ONLY SOURCED NUMBERS (86 typed), THE PATCH LAYERS (ECONOMY SIX's hooks, 'fill').
 [bb Battle Brothers' four quiet perks are built as it built them, then nothing added]
 [analog horror: the parts are pre-collapse medical stock with the clinic's asset tags still on; the knee logs every step to a dead server]
