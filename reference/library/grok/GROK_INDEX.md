@@ -200,3 +200,4 @@ Newest first.
 - 2026-12-03 | ASK | GROK_ASK_53_MAP_AND_TRAVEL_SWEEP_2026_12_03.md | full sweep map and travel vs Battle Brothers
 - 2026-12-03 | ASK | GROK_ASK_53_SETTLEMENT_SCREEN_SWEEP_2026_12_03.md | full sweep settlement screen vs Battle Brothers
 - 2026-12-03 | ASK | GROK_ASK_53_JOBS_SWEEP_2026_12_03.md | full sweep jobs vs Battle Brothers
+- 2026-12-03 | ASK | GROK_ASK_53_COMPANY_AND_HIRING_SWEEP_2026_12_03.md | full sweep company and hiring vs Battle Brothers
