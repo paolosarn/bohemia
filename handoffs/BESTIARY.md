@@ -1,7 +1,7 @@
 # BESTIARY (one file per lane, written only by BESTIARY; newest block on top)
 
 BESTIARY 7 (session_01GKDyuuBnFdXHyDJAmUymfz; the coordinator's VAMILY 12/4 'BESTIARY 6's NEXT, in order'; rules 500, 502(b)(c), 499(h), 495,
-117(a), 389, 510; ask rows 825, 836): 12/4 LATEST -- BUILD 12/4ze ONE DESPERATE MAN IS A MAN, BUILT, NOT YET SEEN. EYES 3: THE AFTER owed (the
+117(a), 389, 510; ask rows 825, 836): 12/4 LATEST -- BUILD 12/4zr ONE DESPERATE MAN IS A MAN, BUILT, NOT YET SEEN. EYES 3: THE AFTER owed (the
 same doors: card:scavenger_shakedown, card:patrols_collide, hunt:bounty_squad, five L8, both pages).
 Record: records/BOHEMIA_BESTIARY_SEVEN_THE_FIGHT_FITS_THE_COMPANY_12_4_26.md. VOTE bestiary7-one-desperate-man-is-a-man-12-4 (two real frames of
 the demo: the shakedown card at the same spot and draw, two bears on the old main, eight men now; and the numbers on today's main).
