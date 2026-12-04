@@ -12,10 +12,15 @@ Reused unchanged: tools/bohemia_eyes_every_door_fights.js (EYES 2), tools/bohemi
 tools/bohemia_eyes_stranger_his_place.js (EYES 2), gates/two_fights_and_ten_towns_gate.js (PLUMBER 11).
 Data: records/eyes_four_12_04/ (fights/, walks/, stills/, the gate's two runs). VOTE: eyes4-the-whole-game-12-4.
 
-## 0. ON THE NEWEST MAIN (41857823d, after WORLD 22's 12/4x and STAFF 5's 12/4y): section 11. IN ONE LINE: his place still strands him;
-WORLD 22's two fixes for EYES 3 (rows 837, 838) SEEN; nothing else broke.
+## 0. IN ONE LINE, ON THE NEWEST MAIN (2509a8498): EVERYTHING A STRANGER TOUCHES WORKS. His place stranded him on every build from 12/2l
+to 41857823d (section 1); HOME BASE 7 found the same cause on its own and fixed it at the root in BUILD 12/4zf (6d35bb416) while this
+record was written: SEEN on 2509a8498 (a lot tapped, the desk 'Food, water, a wall. Start there.', a WALL put up, 'It goes up tonight.',
+LEAVE home). WORLD 22's two fixes for EYES 3 (rows 837, 838) SEEN; JOBS 4's followers at Battle Brothers' pace SEEN. Still wrong: the
+road's cards wipe a good five-man crew (836), the road back after it (864), travel's frames (731), the hall's pictures (866).
 
-## 1. THE WORST THING: HIS PLACE STRANDS HIM (a page error every time; no way out but a reload)
+## 1. THE WORST THING: HIS PLACE STRANDED HIM (a page error every time; no way out but a reload) *** FIXED AT THE ROOT BY HOME BASE 7,
+BUILD 12/4zf (6d35bb416, records/BOHEMIA_HOME_BASE_THE_FIRST_BUILD_12_4_26.md: 'a place with no hall posts nobody there'), SEEN by EYES 4
+on 2509a8498: no page error, lot 6 opens the desk, the WALL goes up, LEAVE answers in 2.6 s. Row 863 FIXED, SEEN. ***
 Walked three times (cb6701e27 twice, 50c373398 once), the same every time. A new game, LEAVE, day 2, the face's gold buttons: LOOK FOR
 GROUND, WALK THERE, PLANT HERE, PLANT HERE (are you sure), GO IN: all answer. Inside his place:
 - the moment a face speaks there, the page throws: TypeError: Cannot read properties of undefined (reading '2'), at folkMake
@@ -190,9 +195,8 @@ the bounty squad's hunt is made but its fight does not come inside 45 s (known s
 the kit now reads only the page in #fightFrame (fightNow), patched after the walk and not yet run.
 
 ## 10. ROUTED (each a job its lane can act on; ask rows in records/BOHEMIA_EVERYTHING_HE_ASKED_10_24_26.md)
-- WORLD 19 (or the WORLD chat holding the settlement screen's towns), FIRST: his place strands him (section 1). Ask row 863. VAMILY bounce
-  [eyes: place strands]. The fix at the root: the hire line only where a hall and post men are; a check walks his place to the desk, a
-  build, LEAVE and YOUR PLACE back. HOME BASE: PLANT HERE (sure) 950 ms.
+- DONE BEFORE IT WAS SENT: his place stranded him (section 1, ask row 863, VAMILY WORLD [eyes: place strands]); HOME BASE 7's 12/4zf
+  fixed the root and EYES 4 SAW it. Left for HOME BASE: PLANT HERE (are you sure) freezes 950 ms (3 of 3).
 - BESTIARY 6 (with TUNING for the one-skull line, WORLD for the cards' words): row 836 STANDS on 12/4v: the shakedown wipes five L8 in
   36 s; the toll crew kills one. The road's cards come dressed for day 90 on day 40.
 - TUNING, COMBAT, JOBS (rule 500(c)): after one lost card a five-man crew is one man for a month and every band beats him four times in
@@ -213,7 +217,8 @@ the kit now reads only the page in #fightFrame (fightNow), patched after the wal
 [analog horror: his own place on the street light's camera, the lots lit, and no phone in his hand to leave by]
 
 ## 11. ON THE NEWEST MAIN (41857823d)
-HIS PLACE: the same page error at folkMake (:4162 now), the same empty desk and no phone (the 4th walk of 4). Row 863 stands.
+HIS PLACE: the same page error at folkMake (:4162 now), the same empty desk and no phone (the 4th walk of 4). THEN on 2509a8498 (HOME
+BASE 7's 12/4zf in it): fixed, SEEN (section 1).
 WORLD 22's BUILD 12/4x THE TOWNS READ TRUE (rows 837, 838), walked with EYES 3's tool, no page error:
 - THE WASH (838): in the first rain, at the landing's zoom, 9 street blocks flood at the landing (was 0 painted at both landings), the
   land's water 1; the raftman: 'Water's up. I go where the water goes. REDS's the nearest, the tunnels go further. 3 of you, so it's 3

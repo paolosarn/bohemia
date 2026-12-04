@@ -1,0 +1,622 @@
+{
+ "page": "slices/BOHEMIA_DEMO.html",
+ "side": false,
+ "cpu": 4,
+ "world": "K7QM9X",
+ "steps": [
+  {
+   "name": "LEAVE the first town",
+   "answered": true,
+   "secs": 2.7,
+   "frames": {
+    "fps": 27.5,
+    "worst": 400,
+    "over50": 5,
+    "longest": [
+     348,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "mem": {
+    "cv": 90,
+    "im": 225,
+    "bm": 192,
+    "all": 507,
+    "heap": 93,
+    "imOnce": 1,
+    "imEls": 35,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_play.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_heal.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "@nightshiftNight Shift start",
+    "PLAY2x",
+    "HEAL",
+    "CREW",
+    "RELATIONS",
+    "SETTINGS"
+   ],
+   "pic": "03_LEAVE_the_first_town.png"
+  },
+  {
+   "name": "LOOK FOR GROUND",
+   "answered": true,
+   "secs": 3.8,
+   "frames": {
+    "fps": 32.5,
+    "worst": 183,
+    "over50": 6,
+    "longest": [
+     193,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "mem": {
+    "cv": 90,
+    "im": 226,
+    "bm": 225,
+    "all": 541,
+    "heap": 117,
+    "imOnce": 1,
+    "imEls": 35,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_play.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_heal.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [
+    "This is the road. Go east."
+   ],
+   "buttons": [
+    "@accra_auntie_amathey say th",
+    "PLAY2x",
+    "HEAL",
+    "CREW",
+    "RELATIONS",
+    "SETTINGS",
+    "WALK THERE",
+    "CLOSE"
+   ],
+   "pic": "04_LOOK_FOR_GROUND.png",
+   "more": {
+    "said": []
+   }
+  },
+  {
+   "name": "WALK THERE",
+   "answered": true,
+   "secs": 3.8,
+   "frames": {
+    "fps": 10.6,
+    "worst": 233,
+    "over50": 8,
+    "longest": [
+     164,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "mem": {
+    "cv": 92,
+    "im": 226,
+    "bm": 225,
+    "all": 543,
+    "heap": 102,
+    "imOnce": 1,
+    "imEls": 35,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_play.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_heal.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [
+    "This is it. Plant it."
+   ],
+   "buttons": [
+    "@waterlinethe line for the b",
+    "PLAY2x",
+    "HEAL",
+    "CREW",
+    "RELATIONS",
+    "SETTINGS",
+    "PLANT HERE",
+    "CLOSE"
+   ],
+   "pic": "05_WALK_THERE.png",
+   "more": {
+    "said": [
+     "This is it. Plant it."
+    ]
+   }
+  },
+  {
+   "name": "PLANT HERE",
+   "answered": true,
+   "secs": 2.4,
+   "frames": {
+    "fps": 58.8,
+    "worst": 17,
+    "over50": 0,
+    "longest": [
+     0,
+     ""
+    ]
+   },
+   "mem": {
+    "cv": 92,
+    "im": 226,
+    "bm": 225,
+    "all": 543,
+    "heap": 123,
+    "imOnce": 1,
+    "imEls": 35,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_play.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_heal.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [
+    "Are you sure? This is permanent."
+   ],
+   "buttons": [
+    "@accra_auntie_amathey say th",
+    "PLAY2x",
+    "HEAL",
+    "CREW",
+    "RELATIONS",
+    "SETTINGS",
+    "PLANT HERE",
+    "NOT YET"
+   ],
+   "pic": "06_PLANT_HERE.png",
+   "more": {
+    "said": [
+     "Are you sure? This is permanent."
+    ]
+   }
+  },
+  {
+   "name": "PLANT HERE (sure)",
+   "answered": true,
+   "secs": 3.2,
+   "frames": {
+    "fps": 13.7,
+    "worst": 800,
+    "over50": 2,
+    "longest": [
+     810,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "mem": {
+    "cv": 92,
+    "im": 226,
+    "bm": 225,
+    "all": 543,
+    "heap": 108,
+    "imOnce": 1,
+    "imEls": 35,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_play.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_heal.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [
+    "Ours now. Go in and build."
+   ],
+   "buttons": [
+    "@accra_auntie_amathey say th",
+    "PLAY2x",
+    "HEAL",
+    "YOUR PLACE",
+    "CREW",
+    "RELATIONS",
+    "SETTINGS",
+    "GO IN"
+   ],
+   "pic": "07_PLANT_HERE_sure_.png",
+   "more": {
+    "said": [
+     "Ours now. Go in and build."
+    ]
+   }
+  },
+  {
+   "name": "GO IN",
+   "answered": true,
+   "secs": 3.2,
+   "frames": {
+    "fps": 20.7,
+    "worst": 233,
+    "over50": 5,
+    "longest": [
+     118,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "mem": {
+    "cv": 95,
+    "im": 358,
+    "bm": 225,
+    "all": 678,
+    "heap": 113,
+    "imOnce": 1,
+    "imEls": 35,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_play.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_heal.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "@nightcountanyone else hear ",
+    "PLAY2x",
+    "HEAL",
+    "LEAVE",
+    "CREW",
+    "RELATIONS",
+    "SETTINGS",
+    "×"
+   ],
+   "pic": "08_GO_IN.png",
+   "more": {
+    "said": []
+   }
+  },
+  {
+   "name": "inside his place",
+   "answered": true,
+   "secs": 2.3,
+   "frames": {
+    "fps": 52.5,
+    "worst": 133,
+    "over50": 1,
+    "longest": [
+     101,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "mem": {
+    "cv": 94,
+    "im": 214,
+    "bm": 225,
+    "all": 533,
+    "heap": 96,
+    "imOnce": 1,
+    "imEls": 35,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_play.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_heal.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [
+    "Tap an empty lot to build."
+   ],
+   "buttons": [
+    "@kingman_93guy from bohemia ",
+    "PLAY2x",
+    "HEAL",
+    "LEAVE",
+    "CREW",
+    "RELATIONS",
+    "SETTINGS",
+    "×"
+   ],
+   "pic": "09_inside_his_place.png",
+   "more": {
+    "plot": {
+     "x": 18.091666666666665,
+     "y": 428.20104166666664,
+     "box": [
+      -47.01666666666666,
+      393.6833333333333,
+      80.6,
+      474.2833333333333
+     ],
+     "empty": true,
+     "open": true,
+     "row": "front"
+    },
+    "errs": []
+   }
+  },
+  {
+   "name": "a finger on plot 6",
+   "answered": true,
+   "secs": 2.7,
+   "frames": {
+    "fps": 43.4,
+    "worst": 167,
+    "over50": 3,
+    "longest": [
+     109,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "mem": {
+    "cv": 94,
+    "im": 215,
+    "bm": 225,
+    "all": 534,
+    "heap": 106,
+    "imOnce": 1,
+    "imEls": 35,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_play.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_heal.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "×",
+    "GARDEN BED1 BATTERY 1 TAPE+1",
+    "WATER TANK1 BATTERY 2 TAPE+1",
+    "WALL1 BATTERY 2 TAPEKEEPS TH",
+    "MORE10 MORE"
+   ],
+   "pic": "10_a_finger_on_plot_6.png",
+   "more": {
+    "desk": "× YOU Food, water, a wall. Start there. GARDEN BED 1 BATTERY 1 TAPE + 1 FOOD /DAY WATER TANK 1 BATTERY 2 TAPE + 1 FOOD /DAY WALL 1 BATTERY 2 TAPE KEEPS THE HOGS OUT MORE 10 MORE",
+    "errs": []
+   }
+  },
+  {
+   "name": "build the first piece the desk lets stand (WALL1 BATTERY 2 TAPEKEEPS THE HOGS OUT)",
+   "answered": true,
+   "secs": 2.3,
+   "frames": {
+    "fps": 54.4,
+    "worst": 33,
+    "over50": 0,
+    "longest": [
+     0,
+     ""
+    ]
+   },
+   "mem": {
+    "cv": 94,
+    "im": 216,
+    "bm": 225,
+    "all": 535,
+    "heap": 108,
+    "imOnce": 1,
+    "imEls": 35,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_play.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_heal.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [
+    "It goes up tonight."
+   ],
+   "buttons": [
+    "@thecircuitanybody have a 12",
+    "PLAY2x",
+    "HEAL",
+    "LEAVE",
+    "CREW",
+    "RELATIONS",
+    "SETTINGS",
+    "×"
+   ],
+   "pic": "11_build_the_first_piece_the_desk_lets_stand_WALL1_BA.png",
+   "more": {
+    "landed": {
+     "key": "h0",
+     "id": "wall",
+     "lot": 6,
+     "at": 6
+    },
+    "errs": []
+   }
+  },
+  {
+   "name": "LEAVE his place",
+   "answered": true,
+   "secs": 2.6,
+   "frames": {
+    "fps": 32.9,
+    "worst": 167,
+    "over50": 6,
+    "longest": [
+     157,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "mem": {
+    "cv": 94,
+    "im": 230,
+    "bm": 225,
+    "all": 549,
+    "heap": 99,
+    "imOnce": 1,
+    "imEls": 35,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_play.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_heal.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [
+    "Oye. Posts on the phone are work. Touch one, it lights up."
+   ],
+   "buttons": [
+    "@osaka_konbinithe typhoon ri",
+    "PLAY2x",
+    "HEAL",
+    "YOUR PLACE",
+    "CREW",
+    "RELATIONS",
+    "SETTINGS"
+   ],
+   "pic": "12_LEAVE_his_place.png",
+   "more": {
+    "errs": []
+   }
+  }
+ ],
+ "errs": [],
+ "trouble": [],
+ "acts": []
+}
