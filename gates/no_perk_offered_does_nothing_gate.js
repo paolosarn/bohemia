@@ -21,6 +21,11 @@
       (NOTE: read another way; WAITS (owner): a Battle Brothers move the fight does not have yet). The WAITS may only go down.
    N7 THE BATTLE BROTHERS HALVES (the fight): the sweep bonus on its own skill and on no other, the bow's extra tile, the whip's
       doubled bleed, the pole at 5 AP, ALLEY CAT's +15 initiative while he is up.
+   N8 OUR HALF (PERKS 3, 12/4, rule 509(f): 'the 26 number-only perks each get a job'): each perk that was only a number does its
+      job on the real page, every number off ours.json perk_*: a READS YOU, b KEEPS YOU OUT, c DOOR MAN, d SEES IT COMING, e MACHETE
+      WORK, f CLEAVER WORK, g RIFLE WORK, h SHAKES IT OFF, i THE NAME THEY WHISPER (a button), j BOW WORK, k NOTHING SCARES HIM,
+      l SLIPPERY (on moveTo's real zone of control).
+   N9 the page says each over the man, and lights the men the shout reaches.
    PLANT (--plant): a perk row nobody reads joins the list in memory, N3 red; a number nobody reads, N6 red.
    Run: node gates/no_perk_offered_does_nothing_gate.js [--plant] [--static] */
 'use strict';
@@ -226,13 +231,30 @@ async function fight() {
       const no = FIGHT.canUse(me, 'fearsome'); me.perks = ['fearsome']; const heard = T.shoutHears(me).length, yes = FIGHT.canUse(me, 'fearsome'), n0 = S.log.length;
       const did = FIGHT.useSkill(me, 'fearsome'), spent = me.apTurn - me.ap, again = FIGHT.canUse(me, 'fearsome'), ev = S.log.slice(n0).some(e => e.t === 'skill' && e.skill === 'fearsome'); S.over = true;
       say('N8i THE NAME THEY WHISPER is a button: ' + N.skill_ap_cost + ' AP, every man of theirs within ' + N.range_tiles + ' houses checks his nerve; once a turn; not without the perk', FIGHT.ACTIVE.indexOf('fearsome') >= 0 && !no && yes && did && heard === 2 && spent === N.skill_ap_cost && !again && ev, 'without ' + no + ', with ' + yes + ', heard ' + heard + ', spent ' + spent + ', again ' + again); }
+    /* N8j BOW WORK: the arrow over his own man; a man of theirs in the line still blocks */
+    { const r = run(6); fresh(me); fresh(it); fresh(mate); fresh(foe2); put(me, r.x, r.y); put(mate, r.x + 2, r.y); put(it, r.x + 3, r.y); foe2.fled = true;
+      me.weapon = { name: 'B', class: 'bow', hands: 2, range: 7, damage_min: 30, damage_max: 30, armor_damage_pct: 100, armor_ignore_pct: 0, skills: [{ name: 'Quick Shot', ap: 4, fatigue: 10 }] }; me.rskill = 90;
+      const c0 = FIGHT.hitChance(me, it).chance; me.perks = ['bow_mastery']; const c1 = FIGHT.hitChance(me, it).chance, over = T.arcsOver(me, it);
+      mate.fled = true; fresh(foe2); put(foe2, r.x + 2, r.y); const theirs = T.arcsOver(me, it); foe2.fled = true; mate.fled = false;
+      say('N8j BOW WORK: his arrow goes over his own man in the line; a man of theirs there still blocks it', over && c1 > c0 && !theirs, c0 + ' -> ' + c1 + ', over theirs ' + theirs); me.perks = []; }
+    /* N8k NOTHING SCARES HIM: the man beside him gets a tenth of his resolve on every check */
+    { const N = O('perk_nothing_scares_him'), r = run(4); fresh(me); fresh(mate); put(me, r.x, r.y); put(mate, r.x + 1, r.y); me.resolve = 60; me.perks = [];
+      const s0 = T.steadyBy(mate); me.perks = ['fortified_mind']; const s1 = T.steadyBy(mate); put(mate, r.x + 1 + N.beside_tiles, r.y); const far = T.steadyBy(mate);
+      say('N8k NOTHING SCARES HIM: the man beside him checks his nerve with ' + N.pct_of_his + '% of his resolve added; farther off, none', s0 === 0 && s1 === me.resolve * N.pct_of_his / 100 && far === 0, s0 + ' -> ' + s1 + ', farther ' + far); me.perks = []; }
+    /* N8l SLIPPERY: the first step out of reach draws no free swing, on the real walk */
+    { const r = run(4); fresh(me); fresh(it); mate.fled = true; foe2.fled = true; put(me, r.x + 1, r.y); put(it, r.x + 2, r.y); it.weapon = one; it.mskill = 200;
+      const walk = perks => { fresh(me, { perks: perks, slipped: 0 }); put(me, r.x + 1, r.y); S.over = false; S.order = [me.id, it.id]; S.idx = 0; me.ap = me.apTurn; me.fat = 0; me.walked = 0; me.begun = true;
+        const n0 = S.log.length; FIGHT.moveTo(me, r.x, r.y); const L = S.log.slice(n0); S.over = true;
+        return { swung: L.some(e => e.t === 'attack' && e.id === it.id), slip: L.some(e => e.t === 'skill' && e.skill === 'slips'), out: me.x === r.x }; };
+      const a0 = walk([]), a1 = walk(['dodge']);
+      say('N8l SLIPPERY: his step out of a man\'s reach draws no free swing, once a turn; without it, the swing comes', a0.swung && !a1.swung && a1.slip && a1.out && T.slips(Object.assign({}, me, { perks: ['dodge'], slipped: O('perk_slippery').steps_per_turn })) === false, 'without: swung ' + a0.swung + '; with: swung ' + a1.swung + ', slipped ' + a1.slip + ', out ' + a1.out); }
     return res;
   });
   out.forEach(r => leg(r[1], r[0], r[2]));
   /* N9 the page says each one over the man it happens to (the drawing script, not the rules), and the shout's men are lit before it goes */
   const page = HTML.replace(/<script id="fight-rules">[\s\S]*?<\/script>/, '');
-  const unsaid = ['cuts_back', 'keeps_out', 'hits_the_deck', 'gets_up', 'shakes_off', 'fearsome'].filter(k => page.indexOf("e.skill === '" + k + "'") < 0);
-  leg(!unsaid.length && /function selfMarks\(u, id\)[^\n]*'fearsome'/.test(page), 'N9 the fight says each of our halves over the man, and lights the men the shout reaches', unsaid.length ? 'unsaid: ' + unsaid.join(',') : 'six said, the shout lit');
+  const unsaid = ['cuts_back', 'keeps_out', 'hits_the_deck', 'gets_up', 'shakes_off', 'fearsome', 'slips'].filter(k => page.indexOf("e.skill === '" + k + "'") < 0);
+  leg(!unsaid.length && /function selfMarks\(u, id\)[^\n]*'fearsome'/.test(page), 'N9 the fight says each of our halves over the man, and lights the men the shout reaches', unsaid.length ? 'unsaid: ' + unsaid.join(',') : 'seven said, the shout lit');
   leg(d.errs.length === 0, 'N5 no page errors', d.errs.slice(0, 2).join(' | '));
   await d.close();
 }

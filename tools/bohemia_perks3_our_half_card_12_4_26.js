@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* PERKS 3, 12/4/26, VAMILY rule 509(f): OUR HALF OF NINE PERKS, the VOTE card's sheet (a stand-in: it asks nothing about the look).
+/* PERKS 3, 12/4/26, VAMILY rule 509(f): OUR HALF OF TWELVE PERKS (nine in BUILD 12/4d, three more in 12/4e), the VOTE card's sheet (a stand-in: it asks nothing about the look).
    It changes no game file and the game never reads what it writes.
 
    PAOLO 12/3 (on the tree card): 'lets try to see what sort of combination we can make. battle brothers has good pers too dont
@@ -19,8 +19,9 @@ const ROOT = path.resolve(__dirname, '..');
 const OUT = path.join(ROOT, 'records/target/perks3_our_half_12_4');
 const TR = JSON.parse(fs.readFileSync(path.join(ROOT, 'records/target/bb/perk_translation.json'), 'utf8'));
 const ICONS = JSON.parse(fs.readFileSync(path.join(ROOT, 'slices/perk_icons/perk_icons.json'), 'utf8')).icons;
-const NINE = ['fast_adaptation', 'reach_advantage', 'shield_expert', 'anticipation', 'sword_mastery', 'cleaver_mastery', 'crossbow_mastery', 'resilient', 'fearsome'];
-const NOT_YET = ['colossus', 'crippling_strikes', 'head_hunter', 'bow_mastery', 'hammer_mastery', 'throwing_mastery', 'axe_mastery'];
+const NINE = ['fast_adaptation', 'reach_advantage', 'shield_expert', 'anticipation', 'sword_mastery', 'cleaver_mastery', 'crossbow_mastery', 'resilient', 'fearsome',
+  'bow_mastery', 'fortified_mind', 'dodge'];   /* the name is the first cut's; BUILD 12/4e added the last three */
+const NOT_YET = ['colossus', 'crippling_strikes', 'head_hunter', 'hammer_mastery', 'throwing_mastery', 'axe_mastery', 'bullseye', 'executioner', 'steel_brow', 'brawny', 'relentless', 'killing_frenzy'];
 const U = p => 'file://' + path.join(ROOT, p);
 const row = id => TR.rows.find(r => r.id === id);
 
@@ -90,14 +91,14 @@ function sheet(moved) {
       + `<div class="job"><b>NEW:</b> ${r.job}</div><div class="skin">On his phone: ${r.skin}</div></div></div>`; }).join('');
   const not = NOT_YET.map(id => `<img src="${U('slices/perk_icons/' + id + '.png')}" title="${row(id).name}">`).join('');
   return `<!doctype html><html><head><meta charset="utf-8"><style>${CSS}</style></head><body><div class="sheet">
-<h1>OUR HALF OF NINE PERKS</h1>
-<div class="lede">Battle Brothers' half of every perk stays. These nine were only a number. Now each one does a thing in the fight that a real man with that knack would do. Gold rim: always on. Blue rim: a button he presses.</div>
+<h1>OUR HALF OF TWELVE PERKS</h1>
+<div class="lede">Battle Brothers' half of every perk stays. These twelve were only a number. Now each one does a thing in the fight that a real man with that knack would do. Gold rim: always on. Blue rim: a button he presses.</div>
 <div class="wrap"><div class="list">${rows}</div>
 <div class="cam"><h2>IN THE REAL FIGHT, HIS PHONE</h2>
 <figure><img src="${U('records/target/perks3_our_half_12_4/frame_before.png')}"><figcaption>Before: his man with the ${moved.arm.toLowerCase()} next to a thug.</figcaption></figure>
 <figure><img src="${U('records/target/perks3_our_half_12_4/frame_after.png')}"><figcaption>One hit later: KEEPS YOU OUT drove the thug back a house (+${moved.fat} breath). He has to walk back in to swing.</figcaption></figure>
 <div class="key">The fight writes no words on the board (your rule), so these two frames are as you see them in the fight.</div>
-<div class="not">STILL ONLY A NUMBER, NEXT: ${not}<br>BUILT LIKE A DOOR, LEAVES A MARK, HEADHUNTER, BOW WORK, SLEDGE WORK, BOTTLE WORK, AXE WORK, and the 8 small ones.</div>
+<div class="not">STILL ONLY A NUMBER, NEXT (12): ${not}</div>
 </div></div></div></body></html>`;
 }
 

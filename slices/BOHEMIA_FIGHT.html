@@ -794,6 +794,28 @@ const FIGHT = (function () {
     heard.forEach(function (f) { if (onField(f)) check(f, 'neg', -pen); });
     return heard.length;
   }
+  /* BOW WORK (Bow Mastery; Battle Brothers' half: a quarter less fatigue, +1 vision, +1 range with a bow, rangeOf and vision). Ours: HIS
+     ARROW GOES OVER HIS OWN MEN. A man of his side standing in the line of fire no longer blocks a bow's shot (the -75 of the blocked
+     line, rule 230): an archer shoots over the front rank, as archers always have; a wall still blocks it, and so does a man of
+     theirs. (The study's 'quiet: a bow kill does not wake the next man' had nothing to stand on: on their side nothing sleeps or
+     hears a shot; ours.perk_bow_work says why.) */
+  function arcsOver(a, t) {
+    if (!isRanged(a.weapon) || (a.weapon.of || a.weapon).class !== 'bow' || !PK(a, 'bow_mastery') || !R('ours.perk_bow_work').arcs_over_his_men) return false;
+    const w = inTheWay(a, t); return !!(w && w.side === a.side);
+  }
+  /* NOTHING SCARES HIM (Fortified Mind; Battle Brothers' half: a quarter more resolve, makeUnit). Ours: HE STEADIES THE MEN BESIDE
+     HIM. A man of his side within ours.perk_nothing_scares_him.beside_tiles checks his nerve with pct_of_his of this man's resolve
+     added, never more than his whole resolve: Battle Brothers' own Battle Standard ('+10% of the bearer's Resolve', bb_all/0214) on
+     a man instead of a pole; a calm man next to you is how a line holds */
+  function steadyBy(u) {
+    const N = R('ours.perk_nothing_scares_him'); let b = 0;
+    friends(u).forEach(function (f) { if (dist(f, u) <= N.beside_tiles && PK(f, 'fortified_mind') && f.morale !== 'Fleeing') b = Math.max(b, Math.min(f.resolve || 0, (f.resolve || 0) * N.pct_of_his / 100)); });
+    return b;
+  }
+  /* SLIPPERY (Dodge; Battle Brothers' half: 15% of his initiative on his defences, defenceBonus). Ours: HE SLIPS OUT. The first step
+     of his turn out of their reach draws no free swing (ours.perk_slippery.steps_per_turn), the way SIDESTEP's button does but
+     with no button and once; the next step out pays as any man's does */
+  function slips(u) { return !!PK(u, 'dodge') && (u.slipped || 0) < R('ours.perk_slippery').steps_per_turn; }
   /* LONE WOLF: nobody of his within its tiles */
   function loneMult(u) {
     const p = PK(u, 'lone_wolf'); if (!p) return 1;
@@ -3726,7 +3748,7 @@ const FIGHT = (function () {
     u.nineUp = false; u.reachStacks = 0; u.berserkUsed = false; u.indomitable = false; u.drifted = false;   /* 'until your next turn' ends here */
     u.raised = 0;   /* THE MECHANIC: Raise Undead 'can be used 2 times a turn' */
     u.walled = false; u.hooked = false; u.rallied = false; u.swung = false;   /* THE SHIELD's wall lasts until his next turn; one hook, one rally a turn */
-    u.keptOut = 0; u.shouted = false;   /* PERKS 3: KEEPS YOU OUT's shove and THE NAME THEY WHISPER's shout, each its count a turn */
+    u.keptOut = 0; u.shouted = false; u.slipped = 0;   /* PERKS 3: KEEPS YOU OUT's shove and THE NAME THEY WHISPER's shout, each its count a turn */
     getUp(u); shakeOff(u);   /* PERKS 3: SEES IT COMING's man gets up off the ground; SHAKES IT OFF throws off the worst thing on him */
     if (u.poison > 0) u.ap = Math.max(0, u.ap - NEW('poison').ap);   /* THE NEEDLE (Goblin Poison's page): -1 AP for 3 turns */
     if (u.stunned) { u.ap = 0; emit({ t: 'stunned_turn', id: u.id }); }   /* ARMORY 2: the live wire's stun, Battle Brothers' way: he loses this turn */
@@ -3977,10 +3999,11 @@ const FIGHT = (function () {
     for (let i = 0; i < p.length; i++) {
       const s = p[i], cost = stepCost(u, u.x, u.y, s.x, s.y);
       if (cost > walkLeft(u)) break;   /* rule 377: the AP, and the walk his armour leaves him */
-      const zoc = zocOn(u, u.x, u.y);
+      const zoc = zocOn(u, u.x, u.y), slip = zoc.length && slips(u);   /* PERKS 3: SLIPPERY's step out draws no free swing */
       u.ap -= cost; u.walked = (u.walked || 0) + cost;
       let held = false;
-      zoc.forEach(function (f) {
+      if (slip) { u.slipped = (u.slipped || 0) + 1; emit({ t: 'skill', id: u.id, skill: 'slips', to: zoc[0].id }); }
+      if (!slip) zoc.forEach(function (f) {
         if (held || !onField(u) || !onField(f)) return;
         const r = resolveAttack(f, u, strikeSkill(f.weapon), { free: true, guard: retreatGuard(u) });   /* __THE_WAY_OUT__ */
         apply(f, u, r, { free: true });
@@ -4166,7 +4189,7 @@ const FIGHT = (function () {
       const fc = flatCut(a, t); if (fc) { ch -= fc; parts.push('flat'); }   /* PERKS 3: SEES IT COMING, flat on the ground */
       const bd = band(a, t); if (bd && bd.hit) { ch += bd.hit; parts.push(bd.hit < 0 ? 'point-blank' : 'in its range'); }
       if (bd && bd.dmg < 1) parts.push('spread');
-      const blocked = ignores || NOBLOCK ? null : shotLine(a, t);
+      const blocked = ignores || NOBLOCK || arcsOver(a, t) ? null : shotLine(a, t);   /* PERKS 3: BOW WORK's arrow goes over his own men */
       if (blocked) {
         ch *= PK(a, 'bullseye') ? 1 - R('hit_chance.ranged.cover_bullseye') : 1 + R('hit_chance.ranged.cover_line_of_fire_blocked');
         parts.push(blocked === 'man' ? 'in the way' : 'cover');
@@ -4539,6 +4562,7 @@ const FIGHT = (function () {
        resolve (bb_all/0214_Battle Standard) */
     const sb = u.side === 'you' && S.way && S.way.standard ? friends(u).filter(function (f) { return f !== u && f.standard && onField(f) && dist(f, u) <= f.standard.range_tiles; })[0] : null;
     if (sb) c += Math.min(sb.resolve || 0, (sb.resolve || 0) * sb.standard.pct_of_bearer / 100);
+    c += steadyBy(u);   /* PERKS 3: NOTHING SCARES HIM steadies the men beside him */
     if (kind === 'neg') {
       c += R('morale.check_modifiers.allies_adjacent') * friends(u).filter(function (f) { return dist(f, u) === 1; }).length;
       c += R('morale.check_modifiers.enemies_adjacent') * foes(u).filter(function (f) { return dist(f, u) === 1; }).length;
@@ -7114,7 +7138,7 @@ const FIGHT = (function () {
     deployMove: deployMove, startFight: startFight, inZone: inZone, /* __THE_DOG_ON_HIS_BELT__ */ fighter: fighter, dogsOut: dogsOut, dogRow: dogRow, dogMoment: dogMoment, menFirst: menFirst, /* __THE_GOOD_TILE__ */ goodTiles: goodTiles, comeAt: comeAt, retreatGuard: retreatGuard, /* __THE_STAFF_PUSH_A_CART__ */ cartFront: cartFront, cartDef: cartDef, staffArms: staffArms, cartTurn: cartTurn, /* __THE_STAFF_FIGHT_TOO__ */ staffZone: staffZone, campPull: campPull, guardsCamp: guardsCamp, staffOut: staffOut, staffTile: function (u) { const G = staffGround(u), mine = friends(u).filter(function (g) { return !g.staff && g.morale !== 'Fleeing'; }); return G ? staffTile(u, u.x, u.y, G, mine, foes(u).filter(function (f) { return f.morale !== 'Fleeing' && !f.decoy; }), staffLineX(mine)) : null; },
     setPull: function (n) { FIGHT_OPTS_PULL = n === null || n === undefined ? null : +n; }, shown: shown, freeze: freeze, thaw: thaw, pieceDef: pieceDef, pieceSrc: pieceSrc, isGraveyard: isGraveyard,
     saveFormation: saveFormation, readFormation: readFormation, forgetFormation: forgetFormation, formationNow: formationNow, FORMATION_KEY: FORMATION_KEY,
-    _t: { /* STAFF 4 (rule 502(d)): the camp's fear of guns, for its gate */ isRanged: isRanged, staffShotsAt: staffShotsAt, staffGunOf: staffGunOf, neverIdle: neverIdle, reach: reach, nearFoe: nearFoe, actedNow: actedNow, expected: expected, nerve: check /* __EACH_ORIGIN_ITS_OWN__: the morale check, for the origins' gate */, keepsRoof: keepsRoof, holdsRoof: holdsRoof, roofSeen: roofSeen, tightFight: tightFight, bestTurn: bestTurn, inRange: inRange, wornWeight: wornWeight, weightClass: weightClass, walkCap: walkCap, walkLeft: walkLeft, dangerOn: dangerOn, threatReach: threatReach, longChase: longChase, endSpend: endSpend, sparkDanger: sparkDanger, fearsSpark: fearsSpark, sparkHurt: sparkHurt, burnTick: burnTick, byWall: byWall, unitAt: unitAt, hook: hook, hookTarget: hookTarget, hasHook: hasHook, attackAfter: attackAfter, vantage: vantage, chaseRun: chaseRun, worthChase: worthChase, blowWorth: blowWorth, nameFocus: nameFocus, focusOf: focusOf, killOdds: killOdds, deathWorth: deathWorth, threatOf: threatOf, blowsOn: blowsOn, joinFrom: joinFrom, bothHands: bothHands, beginTurn: beginTurn, turnOver: turnOver, moraleCheck: check, rangeMin: rangeMin, rangeLo: rangeLo, pistolShot: pistolShot, dealKit: dealKit, rollShift: rollShift, fall: fall, deathChance: deathChance, cropToParty: cropToParty, ledBy: ledBy, softness: softness, partyFor: partyFor, tierPhase: tierPhase, bandOf: bandOf, bandFor: bandFor, zoneCols: zoneCols, rowsOf: rowsOf, litAt: litAt, darkAt: darkAt, sees: sees, sightBlock: sightBlock, vision: vision, passable: passable, bestTarget: bestTarget, lineOf: lineOf, huntField: huntField, climb: climb, level: level, arche: arche, PK: PK, rangeOf: rangeOf, onSkill: onSkill, whipLanded: whipLanded, lasts: lasts, nimbleShare: nimbleShare, wornRaw: wornRaw, xpShare: xpShare, readCut: readCut, shieldDef: shieldDef, braced: braced, hitTheDeck: hitTheDeck, flatCut: flatCut, getUp: getUp, keepOut: keepOut, doorCover: doorCover, cutBack: cutBack, riposte: riposte, shakeOff: shakeOff, shoutHears: shoutHears, bleedTick: bleedTick, walkedThisTurn: walkedThisTurn, hides: hides, pushTile: pushTile, experience: experience, hitDamage: hitDamage, stepCost: stepCost, curIni: curIni, gearFat: gearFat, skillAP: skillAP, skillFat: skillFat, apply: apply,
+    _t: { /* STAFF 4 (rule 502(d)): the camp's fear of guns, for its gate */ isRanged: isRanged, staffShotsAt: staffShotsAt, staffGunOf: staffGunOf, neverIdle: neverIdle, reach: reach, nearFoe: nearFoe, actedNow: actedNow, expected: expected, nerve: check /* __EACH_ORIGIN_ITS_OWN__: the morale check, for the origins' gate */, keepsRoof: keepsRoof, holdsRoof: holdsRoof, roofSeen: roofSeen, tightFight: tightFight, bestTurn: bestTurn, inRange: inRange, wornWeight: wornWeight, weightClass: weightClass, walkCap: walkCap, walkLeft: walkLeft, dangerOn: dangerOn, threatReach: threatReach, longChase: longChase, endSpend: endSpend, sparkDanger: sparkDanger, fearsSpark: fearsSpark, sparkHurt: sparkHurt, burnTick: burnTick, byWall: byWall, unitAt: unitAt, hook: hook, hookTarget: hookTarget, hasHook: hasHook, attackAfter: attackAfter, vantage: vantage, chaseRun: chaseRun, worthChase: worthChase, blowWorth: blowWorth, nameFocus: nameFocus, focusOf: focusOf, killOdds: killOdds, deathWorth: deathWorth, threatOf: threatOf, blowsOn: blowsOn, joinFrom: joinFrom, bothHands: bothHands, beginTurn: beginTurn, turnOver: turnOver, moraleCheck: check, rangeMin: rangeMin, rangeLo: rangeLo, pistolShot: pistolShot, dealKit: dealKit, rollShift: rollShift, fall: fall, deathChance: deathChance, cropToParty: cropToParty, ledBy: ledBy, softness: softness, partyFor: partyFor, tierPhase: tierPhase, bandOf: bandOf, bandFor: bandFor, zoneCols: zoneCols, rowsOf: rowsOf, litAt: litAt, darkAt: darkAt, sees: sees, sightBlock: sightBlock, vision: vision, passable: passable, bestTarget: bestTarget, lineOf: lineOf, huntField: huntField, climb: climb, level: level, arche: arche, PK: PK, rangeOf: rangeOf, onSkill: onSkill, whipLanded: whipLanded, lasts: lasts, nimbleShare: nimbleShare, wornRaw: wornRaw, xpShare: xpShare, readCut: readCut, arcsOver: arcsOver, steadyBy: steadyBy, slips: slips, shieldDef: shieldDef, braced: braced, hitTheDeck: hitTheDeck, flatCut: flatCut, getUp: getUp, keepOut: keepOut, doorCover: doorCover, cutBack: cutBack, riposte: riposte, shakeOff: shakeOff, shoutHears: shoutHears, bleedTick: bleedTick, walkedThisTurn: walkedThisTurn, hides: hides, pushTile: pushTile, experience: experience, hitDamage: hitDamage, stepCost: stepCost, curIni: curIni, gearFat: gearFat, skillAP: skillAP, skillFat: skillFat, apply: apply,
       makeUnit: makeUnit, pickPerks: pickPerks, perksByName: perksByName, perkRow: perkRow, squeezes: squeezes, bleedTick: bleedTick }
   };
 })();
@@ -9786,6 +9810,7 @@ function startAnimHeard(a) {
     else if (e.t === 'skill' && e.skill === 'hits_the_deck') { sfx('body_land', { side: u.side }); pop(u, 'HITS THE DECK', '#e0b062', true, u.name + ' sees the shot coming and drops flat (' + perkName('anticipation') + '). Long shots are harder till his turn.'); }
     else if (e.t === 'skill' && e.skill === 'gets_up') { pop(u, '', '#c9b48a', false, u.name + ' gets up off the ground: ' + e.ap + ' AP.'); }
     else if (e.t === 'skill' && e.skill === 'shakes_off') { sfx('cloth_on', { side: u.side }); pop(u, 'SHAKES IT OFF', '#e0b062', true, u.name + ' throws off the ' + ({ net: 'net', bleeding: 'bleeding', poison: 'poison', acid: 'acid' }[e.what] || e.what) + ' (' + perkName('resilient') + ').'); }
+    else if (e.t === 'skill' && e.skill === 'slips') { sfx('cloth_on', { side: u.side }); pop(u, 'SLIPS OUT', '#e0b062', false, u.name + ' slips out of ' + nameOf(e.to) + "'s reach: no free swing (" + perkName('dodge') + ').'); }
     else if (e.t === 'skill' && e.skill === 'fearsome') { sfx('tape_pull'); pop(u, 'SAYS HIS NAME', '#8fb8e0', true, u.name + ' says his name. Every man of theirs close enough to hear it checks his nerve.'); }
     else if (e.t === 'skill' && e.skill === 'turn') { const t = FIGHT.byId(e.to); sfx('ghost_whisper'); if (t) pop(t, e.held ? 'HOLDS' : 'TURNED', '#b49ce0', !e.held, e.held ? t.name + ' holds.' : u.name + ' turns ' + t.name + '.'); }
     else if (e.t === 'skill' && e.skill === 'turned') { const t = FIGHT.byId(e.to); pop(u, '', '#b49ce0', false, t && t !== u ? u.name + ' hits ' + t.name + '.' : u.name + ' loses his turn.'); }

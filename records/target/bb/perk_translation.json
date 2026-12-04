@@ -170,13 +170,15 @@
    "tier": 2,
    "name": "SLIPPERY",
    "draft": true,
-   "skin": "Adds 15% of initiative to melee and ranged defense.",
+   "skin": "15% of his initiative on his defense. Once a turn he steps out of reach with no free hit.",
+   "job": "Once a turn, his first step out of their reach draws no free swing.",
    "in_the_fight": "live",
    "old_tree": null,
    "numbers_from": "records/target/bb/perks.json#dodge",
    "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz bb_all/0652_Dodge.txt (tier from '# PAGE Perks' in CORE_WIKITEXT.md)",
    "flavour": "the quicker he is the harder to touch",
-   "words": "WORDS 11/2 (ask line 256): plain, one line, with the number"
+   "words": "WORDS 11/2 (ask line 256): plain, one line, with the number",
+   "job_by": "PERKS 3 12/4 (rule 509(f)): our half on Battle Brothers' own, built in the fight; its numbers ours.json perk_*; draft"
   },
   {
    "id": "fortified_mind",
@@ -184,13 +186,15 @@
    "tier": 2,
    "name": "NOTHING SCARES HIM",
    "draft": true,
-   "skin": "+25% resolve. Panics less.",
+   "skin": "+25% resolve, and the men beside him check their nerve with a tenth of his.",
+   "job": "The men beside him check their nerve with a tenth of his resolve added.",
    "in_the_fight": "live",
    "old_tree": "THEY KNOW YOU is its opposite, fear given not taken",
    "numbers_from": "records/target/bb/perks.json#fortified_mind",
    "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz bb_all/0808_Fortified Mind.txt (tier from '# PAGE Perks' in CORE_WIKITEXT.md)",
    "flavour": "a quarter more nerve",
-   "words": "WORDS 11/2 (ask line 256): plain, one line, with the number"
+   "words": "WORDS 11/2 (ask line 256): plain, one line, with the number",
+   "job_by": "PERKS 3 12/4 (rule 509(f)): our half on Battle Brothers' own, built in the fight; its numbers ours.json perk_*; draft"
   },
   {
    "id": "resilient",
@@ -520,13 +524,15 @@
    "tier": 4,
    "name": "BOW WORK",
    "draft": true,
-   "skin": "Bow: 25% less fatigue. See and shoot 1 tile farther.",
+   "skin": "Bow: 25% less fatigue. See and shoot 1 tile farther. His arrows go over his own men.",
+   "job": "His arrows go over his own men: a friend in the way does not block his shot.",
    "in_the_fight": "live",
    "old_tree": null,
    "numbers_from": "records/target/bb/perks.json#bow_mastery",
    "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz bb_all/0272_Bow Mastery.txt (tier from '# PAGE Perks' in CORE_WIKITEXT.md)",
    "flavour": "the bow tires him a quarter less",
-   "words": "WORDS 11/2 (ask line 256): plain, one line, with the number"
+   "words": "WORDS 11/2 (ask line 256): plain, one line, with the number",
+   "job_by": "PERKS 3 12/4 (rule 509(f)): our half on Battle Brothers' own, built in the fight; its numbers ours.json perk_*; draft"
   },
   {
    "id": "throwing_mastery",

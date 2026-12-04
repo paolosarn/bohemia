@@ -1,4 +1,4 @@
-# PERKS 3, ROUND 1 (12/4/26): OUR HALF OF NINE PERKS, AND THE FIRST CARRIED PERK THAT BECAME A BUTTON
+# PERKS 3, ROUND 1 (12/4/26): OUR HALF OF NINE PERKS, THEN TWELVE, AND THE FIRST CARRIED PERK THAT BECAME A BUTTON
 
 VAMILY rule 509(e)(f); PERKS 3 is the building lane for the perk tree only (CHARACTER keeps the looks). PERKS 2's NEXT, in order:
 the carried ADDs first, the icon re-rimmed where an ADD makes a carried perk pressed, then the number-only perks each a job from the
@@ -83,6 +83,23 @@ THE WHIP REACHES TWO TILES green; EVERY WEAPON HAS ITS RANGE BANDS green; THE PE
 SEE ONE TAP TO DO green. Reds the same on main without this build (measured on main's tree): AUTO PLAYS SMART (H4 raiders walled 1),
 THE HIT CHANCE LOOK (H4-H9 'covers bspeed'), THE NEW ENEMIES (old_order missing). THE FIGHT READS ONLY SOURCED NUMBERS stays at
 main's 86 typed (none added); THE PATCH LAYERS at FIGHT 28/456/0 (none added). Full suite unmeasured since the suite line.
+
+## 7. THE SAME ROUND, BUILD 12/4t: THREE MORE (twelve in all), EACH ON A MOVE THE FIGHT ALREADY HAS (rule 461(c): the next job in the same turn)
+
+| perk (ours / Battle Brothers') | Battle Brothers first | ours | where | numbers |
+|---|---|---|---|---|
+| BOW WORK / Bow Mastery | +1 range and vision with a bow, a quarter less fatigue (bb_all/0272; PERKS 2 wired the range) | HIS ARROWS GO OVER HIS OWN MEN: a man of his side in the line of fire no longer blocks a bow's shot (the blocked line's -75 and its astray shot, rule 230); a wall and a man of theirs still do. Archers loose over their own front rank. The study's 'quiet' job had nothing to stand on (on their side nothing sleeps or hears a shot), so the bow got its other real knack, said in the row | arcsOver in chanceWith (coverCut and the astray shot follow) | perk_bow_work.arcs_over_his_men true |
+| NOTHING SCARES HIM / Fortified Mind | +25% resolve (bb_all/0808); the Battle Standard: 'Allies at a range of 4 tiles or less receive 10% of the Resolve of the character holding this standard... up to a maximum of the standard bearer's Resolve' (bb_all/0214) | HE STEADIES THE MEN BESIDE HIM: every man of his within 1 house checks his nerve with a tenth of this man's resolve added (the study's FOLD under ON ME: the nerve he lends) | steadyBy in check, beside the standard's own | perk_nothing_scares_him: beside_tiles 1, pct_of_his 10 |
+| SLIPPERY / Dodge | 15% of his initiative on his defences (bb_all/0652); Footwork: '...leave it without triggering opportunity attacks' (bb_all/0804) | HE SLIPS OUT: the first step of his turn out of their reach draws no free swing, Footwork's rule with no button, once (the study's FOLD under SIDESTEP) | slips, in moveTo's zone of control | perk_slippery.steps_per_turn 1 |
+
+GATE N8j BOW WORK 22 -> 72 with his man in the line, a man of theirs there still blocks; N8k NOTHING SCARES HIM 0 -> 6 beside a
+60-resolve man, 0 two houses off; N8l SLIPPERY on moveTo's real zone of control: without it the free swing comes, with it none and he
+is out. NO PERK OFFERED DOES NOTHING 35/0; THE PERKS ARE LIVE 47/0; THE PERKS FIT 10/0; THE SHIELD COVERS THE MAN BEHIND 6/0; THE
+WHIP REACHES TWO TILES 13/0; EVERY SHIELD WALLS 9/0; DEMO BUILD 25/0; none typed (86); patch layers unchanged. The card is the same
+card, now TWELVE (one picture, 225 KB).
+
+STILL ONLY A NUMBER (12): ADDs that need a mechanic first: BUILT LIKE A DOOR, LEAVES A MARK, HEADHUNTER, SLEDGE WORK, BOTTLE WORK, AXE
+WORK (s5); FOLDs: THREADS THE NEEDLE, FINISHER, HARD HEAD, CARRIES THE WEIGHT, NO QUIT, BLOOD UP.
 
 [bb Battle Brothers' half of every perk stays first; ours is what its own moves already do (Repel's push, Riposte's cut back, Taunt's
 cost for a shout), given to the perk that was only a number]
