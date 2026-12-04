@@ -14057,7 +14057,10 @@ const THEY_ARE = { flock: 'The flock', hired: 'The hired guns', takers: 'The hea
      sloth said 'The road crew keep the field' (wipeInfo's fallback); every faction a band deals now has its words (gate EVERY TYPE
      THROUGH A FIGHT E5); draft:true */
   wolves: 'The dire wolves', hyenas: 'The cave hyenas', bears: 'A short-faced bear', sloths: 'A ground sloth', sabres: 'A sabre-tooth',
-  prides: 'The lions', bison: 'The bison', horses: 'The horses', dogs: 'The feral dogs' };
+  prides: 'The lions', bison: 'The bison', horses: 'The horses', dogs: 'The feral dogs',
+  /* FIXES EIGHT 12/4: BESTIARY 5's Old Order (11/30, records/target/bb/bohemia_enemies.json factions.old_order.name) never had its
+     words here, so a fight lost to them said 'The road crew keep the field' (gate EVERY TYPE THROUGH A FIGHT E5); draft:true */
+  old_order: 'The Old Order' };
 function wfill(t, o) { return t.replace(/\{(\w+)\}/g, function (m, k) { return o[k] !== undefined ? o[k] : m; }); }
 function isWipe(result) {
   if (result !== 'lost') return false;

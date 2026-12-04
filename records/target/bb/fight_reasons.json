@@ -82,7 +82,8 @@
     "herds": { "class": "beasts", "name": "the herds", "factions": ["camels", "horses", "stilts", "llamas", "shrub_oxen"], "kinds": ["camelops", "ice_age_horse", "stilt_legged_horse", "large_headed_llama", "shrub_ox"] },
     "chargers": { "class": "beasts", "name": "the ones that charge", "factions": ["bulls", "bison", "longhorns", "goats", "mammoths"], "kinds": ["feral_bull", "ancient_bison", "long_horned_bison", "harringtons_goat", "columbian_mammoth"] },
     "hogs": { "class": "beasts", "name": "the hogs", "factions": ["hogs"], "kinds": ["feral_hog"] },
-    "giants": { "class": "beasts", "name": "the lab's giants", "factions": ["bears", "sloths"], "kinds": ["short_faced_bear", "ground_sloth"] }
+    "giants": { "class": "beasts", "name": "the lab's giants", "factions": ["bears", "sloths"], "kinds": ["short_faced_bear", "ground_sloth"] },
+    "old_order": { "class": "men", "name": "the Old Order", "factions": ["old_order"], "kinds": ["oo_*"], "added_by": "FIXES EIGHT 12/4: BESTIARY 5's faction (11/30) dealt by the fight with no group, so its opening line had nobody (gate THE WHY LINE W7)" }
   },
 
   "rules": [
