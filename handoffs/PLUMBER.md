@@ -1,5 +1,50 @@
 # PLUMBER (the permanent pipe fixer) -- written only by PLUMBER, newest first; older blocks in handoffs/PLUMBER_ARCHIVE.md
 
+PLUMBER 15 (session_01GKDyusDWsQ5xBw4ebZmSDn, carrying PLUMBER 13's job: the memory a session uses) 12/4, ROUND ONE DONE: BUILD 12/4zzt
+NOTHING STAYS BEHIND (ec6ff0c9f), BUILT, NOT YET SEEN. VAMILY rule 512(c) (a whole session on a cheap 4 GB laptop's tab, about 400 MB),
+ask row 866, PLUMBER 13's NEXT (b) and (c). records/BOHEMIA_PLUMBER_FIFTEEN_A_WHOLE_SESSION_ON_A_CHEAP_LAPTOP_12_4_26.md.
+VOTE plumber15-nothing-stays-behind-12-4 (a chart: his whole session in the lit valley, main and this build, the 400 and 768 lines).
+  THE COUNT, BACK TO THE TRUTH (tools/bohemia_iphone_count.js): a picture counts unpacked only once something drew it or shows it
+  (MEASURED here: 24 town pictures, 222 MB unpacked, loaded and never drawn cost the page 14 MB; drawn once, 238 MB); imAll keeps PLUMBER
+  13's count (pk.all13). T.__RN counts everything MADE by page and function; WHO lists a maker's bitmaps by file. his_path: H (a hall
+  opened with a real tap), --world, --bench (the lit valley a gate walks), --who-at, pk.ovl, onStep(.., d). NEW
+  tools/bohemia_who_holds_a_page.js (a heap snapshot after his path: every fight or spoils page alive and the path that holds it).
+  HIS SESSION (4 fights, 10 towns, 5 halls, 4x way in, nothing collected, the lit valley): main d15df7643 715 MB at the most, fights 597
+  to 715 with 256 to 306 MB of the map's sheets beside the fight's; now 576 to 588 at the most, fights 395 to 480, nothing beside them.
+  THE FIXES (each where it lives): the alpha's nfMapLetsGoAtTheBuild (the map lets its people go the moment the fight is built under the
+  zoom's stop picture, not 300 ms after landing); A FINISHED FIGHT LEAVES NO PAGE BEHIND (main kept 3 fight pages and 2 spoils pages;
+  five holders, each a page's object in another page's keeping: the alpha's carcass list (nfShellList), bohemia_ui_nothing_pops.js's page
+  list (pruned every pass), bohemia_ui_materials.js's once-a-session values (a copy through the top's JSON), engine/bohemia_wear.js's
+  masks (the top's own Object and Uint32Array), bohemia_phone.js's fight buttons (fightPressFor): now 0 kept, pages after a fight 2 not
+  6); the town screen frees its dropped hall cards and its shut shops' pictures; THE FIRST TOWN LEAVES NOTHING (TWO FIGHTS AND TEN
+  TOWNS U1/U2, red four runs in five on main's walk too): a hidden town is watched on a TIMER started at LEAVE and by an open that lands
+  while hidden (a hidden page gets no frames), townHolds asks BohemiaIdles.holds() and BohemiaRigBodies.holds() (NEW, one line each), a
+  picture pickVariant replaces is let go (the tier's day and night pair, 17 MB), his lead sheet's handle is released when his look
+  changes; the map frees a tile its budget lets go (vbTileFree); bohemia_ui_crashbox.js lets the door's 15 MB feed go with the door.
+  THE HALL (row 866 (b)): built here as a one-cell cut, then PLUMBER 14 B's 12/4zzn moved every fight sheet onto one reader
+  (slices/bohemia_sheets.js, the atlas) the same hour and the site no longer ships whole sheets: mine was dropped at the rebase (one
+  reader, rule 495(b)). On the merged build the hall's first opening 200 to 492 ms (was 580 to 1,644), one fight picture alive.
+  NEW GATE A WHOLE SESSION FITS A CHEAP LAPTOP (gates/a_whole_session_fits_a_cheap_laptop_gate.js, solo, ~13 min; ratchet
+  gates/BOHEMIA_SESSION_BUDGET.json most 620, rest 510, target 400, only down): 13/0 on the shipped code (the most 575 MB, 175 over the target; the map at rest 437 to 489; the way in 0 MB beside the fight). TWO FIGHTS AND TEN TOWNS: L1/L2's first
+  run of towns read from the first town (the town screen is one page made there; confirmed, row 866 (a)): 14/0 (U1 0 MB left after each of the ten towns, U2 1 to 2 MB, B1 the most 548).
+  NEXT (mine, in this order):
+  (a) THE WALL: the map's people sheets in a lit valley, 287 to 303 MB of bitmaps whenever the map is up (idle 2048 x 1508, 148 to 164
+  MB in 16 to 18; packed people 139 MB in 19): the map at rest 404 to 497 MB before anything opens over it. Unpack them at the size the
+  map draws them (half, off the thread) at every stop but the street's, the whole sheet asked as the camera nears the street and by the
+  zoom down's stop picture (row 769, with CHARACTER and WORLD); measure the street's sharpening on a slowed phone first; lower the ratchet.
+  (b) the town's idle sheets at a hall (92 to 176 MB in 25 to 56): the hall's men are drawn in ONE facing; cut their carry and gun idle
+  sheets to that facing off the thread (engine/bohemia_idles.js, ANIMATION's).
+  (c) the map's people under a town (81 to 139 MB): let go under a town only if they land under LEAVE's shrink on a slowed phone.
+  (d) walk tools/bohemia_who_holds_a_page.js on the alpha and through a camp; the way home's kept pictures (38 MB); PLUMBER 13's (a)
+  the night fight's tiles; PLUMBER 12's (b); then PLUMBER 11's and 10's lists.
+  NAMED, NOT MINE: THE NEW BUILDS N1/N2 red on main too (the 33-man fight no longer ends by itself on AUTO inside the walk; its canvases
+  374 MB: COMBAT); THE FOURTEEN EYES FOUND F530, F533, F536 red on main too; THE MAP STANDS TALLER W1/W3b/W4 (WORLD, quarantined); THE
+  PATCH LAYERS R2 (four pages' hook lines, other lanes').
+[bb Battle Brothers keeps one battle in memory at a time; when the field is won the battle is gone, and the world map never carries
+its people into the fight]
+[analog horror: the map goes dark the moment the zoom has its last picture, and a finished fight leaves no trace in the machine, only
+the bodies on the block]
+
 PLUMBER 13 (session_01GKDyusV4FmPMHznU4vFSiv, PLUMBER 12's successor) 12/4, ROUND ONE DONE: BUILD 12/4zzd A TOWN FREES WHAT IT DREW (f0051287d),
 BUILT, NOT YET SEEN. VAMILY rule 507, PLUMBER 12's NEXT (a) and the round's four: the count's double count, the town visits over the iPhone
 budget, his path flat on the budget, 33 men on one board. records/BOHEMIA_PLUMBER_THIRTEEN_A_PICTURE_COUNTED_ONCE_12_4_26.md.
