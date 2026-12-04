@@ -2652,8 +2652,8 @@
      relationship and shit before act 1 closes'. So ACT ONE CLOSES on the first birth brought through only when somebody in the valley
      already speaks for you: the standing web's own answer (BohemiaStanding.whoVouches, PEOPLE's: a named person warm on you because
      they saw or heard what you did; nobody invented, no partner chosen, who you can marry stays his). Closing records the day, who
-     spoke for you and the births in this file's state, and sends 'bohemia:act-one-closes' for DYNASTY. WHAT ACT TWO IS WHEN ACT ONE
-     CLOSES IS UNRULED: nothing here flips an act (engine/bohemia_acts.js is DYNASTY's); the handoff says so plainly. */
+     spoke for you and the births in this file's state, and sends 'bohemia:act-one-closes' for DYNASTY. ONE ACT (Paolo 12/4, rule 510):
+     there is no act two, nothing here flips an act and no word of an act is drawn; the record stays as a milestone for the nation game. */
   function cradlesRow(n) { var r = row(n); return r && r.cradles ? r : null; }
   var VOUCH_AT = 0, VOUCH = null;
   function vouched() {   /* who speaks for you now (the standing web), read at most once a second */
@@ -2670,7 +2670,9 @@
     S.actOne = { day: day(), by: 'THE MIDWIFE', with: v.who, value: v.value, births: births(), why: why || 'a birth', draft: true }; save();
     root.__BOSS_ACT_ONE = S.actOne;
     try { root.dispatchEvent(new CustomEvent('bohemia:act-one-closes', { detail: JSON.parse(JSON.stringify(S.actOne)) })); } catch (e) {}
-    var me = here(); if (me) { RISES.push({ x: me[0], y: me[1], t0: performance.now(), txt: 'ACT ONE', col: '#f0e0b8' }); tick(); }
+    /* ONE ACT (Paolo 12/4, VAMILY rule 510; PLUMBER NINE C, ask row 867): the floating word 'ACT ONE' that rose over him here is
+       gone; Bohemia is one act and nothing closes. The milestone (the day, who spoke for you, the births) is still kept and still
+       sent: how you played Bohemia decides your nation (rule 510(d)). */
     return S.actOne;
   }
   function cradlesTick() {

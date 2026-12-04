@@ -2324,39 +2324,29 @@ async function onTheFamily() {
     await page.evaluate(() => { try { DIR_MODE = 'standing'; dirRender(); } catch (_e) {} });
     await SETTLE(page, 900);
 
-    const I = await page.evaluate(() => {
-      const out = {};
-      const btn = [...document.querySelectorAll('#dirList button')]
-        .find(x => /FOLD A GENERATION/.test(x.textContent));
-      out.found = !!btn;
-      if (!btn) return out;
-      const r = btn.getBoundingClientRect();
-      out.h = Math.round(r.height); out.w = Math.round(r.width);
-      btn.click();                       /* first tap must only ARM it */
-      out.armedText = btn.textContent;
-      out.armedNote = (document.getElementById('dirNote') || {}).innerText || '';
+    /* ONE ACT (Paolo 12/4, VAMILY rule 510; PLUMBER NINE C, ask row 867): T12 to T14 clicked the DIRECT tab's FOLD A GENERATION
+       button (it asked twice, it met the thumb). Bohemia is one act and no generation turns in it, so the button is gone and the
+       check comes back to the truth: on STANDING and on TOWN SIZES, no word of a generation and no fold button; the fold itself
+       (T4 to T10 above) stays, kept for the nation game (rule 510(a)). */
+    const I = await page.evaluate(async () => {
+      const out = { modes: {} };
+      for (const m of ['standing', 'towns']) {
+        try { DIR_MODE = m; dirRender(); } catch (_e) {}
+        await new Promise(r => setTimeout(r, 300));
+        const host = document.getElementById('dirWrap');   /* the whole DIRECT panel: the dial draws in #dirDial, the fold drew in #dirList */
+        const txt = host ? (host.innerText || host.textContent || '') : '';
+        out.modes[m] = { len: txt.length, fold: /FOLD A GENERATION|GENERATION TURNS/i.test(txt),
+          button: [...document.querySelectorAll('#dirWrap button')].some(x => /FOLD/i.test(x.textContent)) };
+      }
+      out.fn = typeof window.dirFoldRow;
       return out;
     });
 
-    ok('T12 *** HE CAN TURN IT HIMSELF, IN A TAB. *** HE MUST BE ABLE TO DIRECT '
-      + 'IT (8/12): how a reputation crosses a generation is mine and it is '
-      + 'built, but WHEN one turns is a story decision and his, and the game has '
-      + 'no such beat yet -- so without this the answer to "where does he change '
-      + 'this himself" is "he tells me and I edit a file", which is not shipped',
-      I.found === true);
-
-    ok('T13 AND IT MEETS THE THUMB. 44px, iPhone portrait, a standing law -- and '
-      + 'the UI lane measured twelve of thirteen demo controls under it on 8/30 '
-      + 'because nothing in ~453 gates had ever checked a control',
-      I.h >= 44, 'button ' + I.h + 'x' + I.w);
-
-    ok('T14 AND IT ASKS TWICE, BECAUSE A FOLD CANNOT BE UNDONE. What it destroys '
-      + 'is the only record of what the player did, and a control that quietly '
-      + 'eats a life on the first tap is one he stops trusting -- the lesson the '
-      + 'VOTE tab paid for when three weeks of verdicts turned out never to have '
-      + 'been written down',
-      /TAP AGAIN/.test(I.armedText) && /cannot be undone|mean it|kills every/i.test(I.armedNote),
-      JSON.stringify(I.armedText) + ' / ' + JSON.stringify(I.armedNote.slice(0, 70)));
+    ok('T12 ONE ACT (rule 510): THE DIRECT TAB HAS NO FOLD A GENERATION. STANDING and TOWN SIZES draw, and neither carries a '
+      + 'generation turn or its button; the page carries no dirFoldRow',
+      ['standing', 'towns'].every(m => I.modes[m] && I.modes[m].len > 0 && !I.modes[m].fold && !I.modes[m].button)
+        && I.fn === 'undefined',
+      JSON.stringify(I));
 
     ok('T11 NOTHING THREW AND NOTHING WAS SWALLOWED',
       errs.length === 0 && warns.filter(w => /could not be folded/.test(w)).length === 0,

@@ -58712,19 +58712,10 @@ function ctDialApply(w, save){
   } catch(_e){}
   try { ctGenLoad(); } catch(_e){}     /* __CITY_FAMILY__ */
   /* and the DIRECT tab pushes it across the frame the moment he turns it */
-  /* __CITY_FAMILY__ -- HE MUST BE ABLE TO DIRECT IT (8/12). WHEN a generation
-     turns is a STORY decision and it is his; nothing in this file folds on its
-     own -- no timer, no act boundary, no death. This is the door, on the same
-     postMessage seam the STANDING dial already uses, so he can turn a life into
-     a legend and watch what survives instead of being told it works. */
+  /* __CITY_FAMILY__ -- ONE ACT (Paolo 12/4, VAMILY rule 510): the DIRECT tab's FOLD A GENERATION door left this seam
+     (PLUMBER NINE C, ask row 867); no generation turns in Bohemia. ctFold stays, for the nation game (rule 510(a)). */
   window.addEventListener('message', function(ev){
     var d = ev && ev.data;
-    if (d && d.type === 'BOHEMIA_FOLD_GENERATION'){
-      var r = ctFold();
-      try { if (ev.source) ev.source.postMessage(
-        { type:'BOHEMIA_FOLDED', result:r }, '*'); } catch(_e){}
-      return;
-    }
     if (d && d.type === 'BOHEMIA_DEED_WEIGHTS' && d.weights)
       ctDialApply(d.weights, true);
     /* __THE_SAME_THING_DOES_NOT_KEEP_HAPPENING__ (9/6) -- HIS REPEAT DIAL, THE
@@ -88209,7 +88200,7 @@ function showStanding(){
            + esc(_sp.name || '[PENDING Paolo]') + '</span></div>';
       } else {
         h += '<div class="rrow"><span class="rk">NOT MARRIED</span><span class="rv">'
-           + 'BY THE END OF ACT ONE</span></div>'
+           + 'NOT YET</span></div>'   /* ONE ACT (rule 510): was 'BY THE END OF ACT ONE' */
            + '<button id="fammarry">Marry</button>';
       }
       /* __CITY_DOWN_NOT_DEAD__ -- AND WHO IS HURT, AND FOR HOW LONG. It goes

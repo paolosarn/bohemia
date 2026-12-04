@@ -196,7 +196,7 @@ C_NEW = r"""    }
            + esc(_sp.name || '[PENDING Paolo]') + '</span></div>';
       } else {
         h += '<div class="rrow"><span class="rk">NOT MARRIED</span><span class="rv">'
-           + 'BY THE END OF ACT ONE</span></div>'
+           + 'NOT YET</span></div>'   /* ONE ACT (rule 510): was 'BY THE END OF ACT ONE' */
            + '<button id="fammarry">Marry</button>';
       }
       if(_kd.length){

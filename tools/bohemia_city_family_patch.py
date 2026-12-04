@@ -208,19 +208,13 @@ def patch_board(s):
 OLD_MSG = """  window.addEventListener('message', function(ev){
     var d = ev && ev.data;
     if (d && d.type === 'BOHEMIA_DEED_WEIGHTS' && d.weights)"""
-NEW_MSG = """  /* """ + MARKER + """ -- HE MUST BE ABLE TO DIRECT IT (8/12). WHEN a generation
-     turns is a STORY decision and it is his; nothing in this file folds on its
-     own -- no timer, no act boundary, no death. This is the door, on the same
-     postMessage seam the STANDING dial already uses, so he can turn a life into
-     a legend and watch what survives instead of being told it works. */
+# ONE ACT (Paolo 12/4, VAMILY rule 510; PLUMBER NINE C, ask row 867): the DIRECT tab's FOLD A GENERATION door
+# is gone from the alpha, so this seam no longer carries BOHEMIA_FOLD_GENERATION; no generation turns in Bohemia.
+# ctFold stays (written by OLD_ORGAN/NEW_ORGAN above), kept for the nation game (rule 510(a)).
+NEW_MSG = """  /* """ + MARKER + """ -- ONE ACT (Paolo 12/4, VAMILY rule 510): the DIRECT tab's FOLD A GENERATION door left this seam
+     (PLUMBER NINE C, ask row 867); no generation turns in Bohemia. ctFold stays, for the nation game (rule 510(a)). */
   window.addEventListener('message', function(ev){
     var d = ev && ev.data;
-    if (d && d.type === 'BOHEMIA_FOLD_GENERATION'){
-      var r = ctFold();
-      try { if (ev.source) ev.source.postMessage(
-        { type:'BOHEMIA_FOLDED', result:r }, '*'); } catch(_e){}
-      return;
-    }
     if (d && d.type === 'BOHEMIA_DEED_WEIGHTS' && d.weights)"""
 
 OLD_BOOT = """  try {
