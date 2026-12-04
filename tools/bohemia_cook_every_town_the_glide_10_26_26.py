@@ -153,11 +153,27 @@ def inside(a, b):
     return ix * iy / s if s > 0 else 0.0
 
 
+def on_the_2060_frame(towns):
+    """the wide composition's taps on the 2060 frame the scenes are measured on (COOK EIGHT 12/4, rule 495(a): RUN FIVE 11/6 opened
+    the wide picture ext px on both sides (towns[name].wide.whole.ext) and moved its taps with it, but this tool kept reading the moved
+    taps against the unmoved scenes: run as it stood it pinned nothing and wrote a glide its gate calls stale)"""
+    out = json.loads(json.dumps(towns))
+    for n, t in out.items():
+        w = t.get('wide') or {}; e = int(((w.get('whole') or {}).get('ext')) or 0)
+        if not e: continue
+        mv = lambda b: [b[0] - e, b[1], b[2] - e, b[3]]
+        for r, v in (w.get('hotspots') or {}).items():
+            if isinstance(v, dict) and v.get('box'): v['box'] = mv(v['box'])
+        for r, v in list((w.get('boxes') or {}).items()):
+            if isinstance(v, list) and len(v) == 4: w['boxes'][r] = mv(v)
+    return out
+
+
 if __name__ == '__main__':
     manp = os.path.join(SHIP, 'settlement_ground.json')
-    MAN0 = json.load(open(manp)); MAN = MAN0['towns']
+    MAN0 = json.load(open(manp)); MAN = MAN0['towns']; ON = on_the_2060_frame(MAN)
     for town in sorted(MAN):
-        g = glide_of(town, MAN); MAN[town]['glide'] = g
+        g = glide_of(town, ON); MAN[town]['glide'] = g
         print('  %-11s %2d pieces paired, %d fade wide, %d fade tall' % (town, len(g['pieces']), len(g['fade']['wide']), len(g['fade']['tall'])))
     MAN0['glide'] = ('towns[name].glide: the clean flip\'s pairs (rule 289(b), COOK [every town built for tall and wide]): every piece '
                      'that stands in both compositions, one id, its box, foot (px) and foot (metres) in each; RUN TWO slides each from '
