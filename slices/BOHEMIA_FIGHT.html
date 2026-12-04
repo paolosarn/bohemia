@@ -3507,12 +3507,26 @@ const FIGHT = (function () {
     return Math.min(k, 8 - k) <= t.cart.front_arc;
   }
   function cartDef(t, k, a) { return cartFront(t, a) ? (t.cart[k] || 0) : 0; }
-  /* he stops: the cart faces the nearest of theirs on the field, else the way he last stepped */
+  /* he stops: the cart goes between him and what would hurt him first (STAFF 5 12/4, STAFF 4's 12/1 NOT DONE: 'the cart still faces the
+     nearest foe'; Paolo 11/30, rule 502(d): 'My staff are not optimized to be scared of ranged weapons'). MEASURED BEFORE: the cart faced
+     the nearest man of theirs even when that man was a club three tiles off and a rifle had him in its sights, so the cart (3 to 7
+     against a shot) guarded the side nothing came from. NOW, in this order: a man of theirs at arm's length (a blow this turn), else the
+     closest gun of theirs that sees him within its reach and a step (staffGunOf: a strapped pistol too), else the nearest of theirs,
+     else the way he last stepped. His standing body turns the same way (the board's poseOf reads cartFace for a man with a cart), so the
+     cart and his body agree. */
+  function cartThreat(u) {
+    const near = function (p, q) { return Math.abs(p.x - u.x) + Math.abs(p.y - u.y) - Math.abs(q.x - u.x) - Math.abs(q.y - u.y); };
+    const th = S.units.filter(function (f) { return f.side !== u.side && onField(f) && !f.decoy; }).sort(near);
+    if (!th.length || dist(th[0], u) <= 1) return th[0] || null;   /* a blade at arm's length first */
+    for (let i = 0; i < th.length; i++) {   /* nearest first: the first gun that sees him is the closest; sight is read for no other */
+      const f = th[i], w = !f.stunned && staffGunOf(f);
+      if (w && dist(f, u) <= rangeOf(f, w) + reachUp(f, u) + 1 && sees(f, u)) return f; }
+    return th[0];
+  }
   function cartTurn(u, fx, fy) {
     if (!u || !u.cart) return;
-    const th = S.units.filter(function (f) { return f.side !== u.side && onField(f) && !f.decoy; })
-      .sort(function (p, q) { return Math.abs(p.x - u.x) + Math.abs(p.y - u.y) - Math.abs(q.x - u.x) - Math.abs(q.y - u.y); })[0];   /* the UI's own nearest, so the cart and his body agree */
-    if (th) u.cartFace = dir8Of(th.x - u.x, th.y - u.y);
+    const to = cartThreat(u);
+    if (to) u.cartFace = dir8Of(to.x - u.x, to.y - u.y);
     else if (fx !== undefined && (fx !== u.x || fy !== u.y)) u.cartFace = dir8Of(u.x - fx, u.y - fy);
   }
   /* ==== end __THE_STAFF_PUSH_A_CART__ ==== */
@@ -3920,6 +3934,8 @@ const FIGHT = (function () {
        so the next sighting names its turn. It changes nothing a player meets. */
     if (u.side === 'you') { const e0 = S.log[u.turnLog]; if (!(e0 && e0.t === 'turn' && e0.id === u.id)) { S.staleTurns = (S.staleTurns | 0) + 1; S.staleLast = { id: u.id, name: u.name, round: S.round, marker: u.turnLog, log: S.log.length }; } }
     if (u.side === 'you' && onField(u) && !u.fled && u.morale !== 'Fleeing' && !walkOrBlow(u)) emit(S.byHand ? { t: 'idle', id: u.id, why: handWhy(u), x: u.x, y: u.y, hand: true } : { t: 'idle', id: u.id, why: quietWhy(u), x: u.x, y: u.y });
+    if (u.cart && onField(u)) cartTurn(u);   /* STAFF 5 12/4: he swings the cart round at the end of every turn of his, walked or not (measured: a turn
+       he stood still left it facing what had moved away: 133 of 721 camp stops in 30 fights faced something else) */
     turnOver(u); u.begun = false; S.idx++; emit({ t: 'end', id: u.id }); if (closedOut(u)) return true; settle(); return true;
   }
   /* EYES 11/9 (ask line 542): the QUIET TURN looked skipped too: a turn that was only a reload, a swap and a reload, or a rest has no
@@ -7231,7 +7247,7 @@ const FIGHT = (function () {
     deployMove: deployMove, startFight: startFight, inZone: inZone, /* __THE_DOG_ON_HIS_BELT__ */ fighter: fighter, dogsOut: dogsOut, dogRow: dogRow, dogMoment: dogMoment, menFirst: menFirst, /* __THE_GOOD_TILE__ */ goodTiles: goodTiles, comeAt: comeAt, retreatGuard: retreatGuard, /* __THE_STAFF_PUSH_A_CART__ */ cartFront: cartFront, cartDef: cartDef, staffArms: staffArms, cartTurn: cartTurn, /* __THE_STAFF_FIGHT_TOO__ */ staffZone: staffZone, campPull: campPull, guardsCamp: guardsCamp, staffOut: staffOut, staffTile: function (u) { const G = staffGround(u), mine = friends(u).filter(function (g) { return !g.staff && g.morale !== 'Fleeing'; }); return G ? staffTile(u, u.x, u.y, G, mine, foes(u).filter(function (f) { return f.morale !== 'Fleeing' && !f.decoy; }), staffLineX(mine)) : null; },
     setPull: function (n) { FIGHT_OPTS_PULL = n === null || n === undefined ? null : +n; }, shown: shown, freeze: freeze, thaw: thaw, pieceDef: pieceDef, pieceSrc: pieceSrc, isGraveyard: isGraveyard,
     saveFormation: saveFormation, readFormation: readFormation, forgetFormation: forgetFormation, formationNow: formationNow, FORMATION_KEY: FORMATION_KEY,
-    _t: { /* STAFF 4 (rule 502(d)): the camp's fear of guns, for its gate */ isRanged: isRanged, champNamed: champNamed /* ARMORY 5: a champion's named piece of his own gun, for THE GUNS GROW UP */, staffShotsAt: staffShotsAt, staffGunOf: staffGunOf, neverIdle: neverIdle, reach: reach, nearFoe: nearFoe, actedNow: actedNow, expected: expected, nerve: check /* __EACH_ORIGIN_ITS_OWN__: the morale check, for the origins' gate */, keepsRoof: keepsRoof, holdsRoof: holdsRoof, roofSeen: roofSeen, tightFight: tightFight, bestTurn: bestTurn, inRange: inRange, wornWeight: wornWeight, weightClass: weightClass, walkCap: walkCap, walkLeft: walkLeft, dangerOn: dangerOn, threatReach: threatReach, longChase: longChase, endSpend: endSpend, sparkDanger: sparkDanger, fearsSpark: fearsSpark, sparkHurt: sparkHurt, burnTick: burnTick, byWall: byWall, unitAt: unitAt, hook: hook, hookTarget: hookTarget, hasHook: hasHook, attackAfter: attackAfter, vantage: vantage, chaseRun: chaseRun, worthChase: worthChase, blowWorth: blowWorth, nameFocus: nameFocus, focusOf: focusOf, killOdds: killOdds, deathWorth: deathWorth, threatOf: threatOf, blowsOn: blowsOn, joinFrom: joinFrom, bothHands: bothHands, beginTurn: beginTurn, turnOver: turnOver, moraleCheck: check, rangeMin: rangeMin, rangeLo: rangeLo, pistolShot: pistolShot, dealKit: dealKit, rollShift: rollShift, fall: fall, deathChance: deathChance, cropToParty: cropToParty, ledBy: ledBy, softness: softness, partyFor: partyFor, tierPhase: tierPhase, bandOf: bandOf, bandFor: bandFor, zoneCols: zoneCols, rowsOf: rowsOf, litAt: litAt, darkAt: darkAt, sees: sees, sightBlock: sightBlock, vision: vision, passable: passable, bestTarget: bestTarget, lineOf: lineOf, huntField: huntField, climb: climb, level: level, arche: arche, PK: PK, rangeOf: rangeOf, onSkill: onSkill, whipLanded: whipLanded, lasts: lasts, nimbleShare: nimbleShare, wornRaw: wornRaw, xpShare: xpShare, readCut: readCut, arcsOver: arcsOver, steadyBy: steadyBy, slips: slips, shieldDef: shieldDef, braced: braced, hitTheDeck: hitTheDeck, flatCut: flatCut, getUp: getUp, keepOut: keepOut, doorCover: doorCover, cutBack: cutBack, riposte: riposte, shakeOff: shakeOff, shoutHears: shoutHears, bleedTick: bleedTick, walkedThisTurn: walkedThisTurn, hides: hides, pushTile: pushTile, experience: experience, hitDamage: hitDamage, stepCost: stepCost, curIni: curIni, gearFat: gearFat, skillAP: skillAP, skillFat: skillFat, apply: apply,
+    _t: { /* STAFF 4 (rule 502(d)): the camp's fear of guns, for its gate */ isRanged: isRanged, champNamed: champNamed /* ARMORY 5: a champion's named piece of his own gun, for THE GUNS GROW UP */, staffShotsAt: staffShotsAt, staffGunOf: staffGunOf, cartThreat: cartThreat, dir8Of: dir8Of, reachUp: reachUp, /* STAFF 5: the cart turned to the gun */ neverIdle: neverIdle, reach: reach, nearFoe: nearFoe, actedNow: actedNow, expected: expected, nerve: check /* __EACH_ORIGIN_ITS_OWN__: the morale check, for the origins' gate */, keepsRoof: keepsRoof, holdsRoof: holdsRoof, roofSeen: roofSeen, tightFight: tightFight, bestTurn: bestTurn, inRange: inRange, wornWeight: wornWeight, weightClass: weightClass, walkCap: walkCap, walkLeft: walkLeft, dangerOn: dangerOn, threatReach: threatReach, longChase: longChase, endSpend: endSpend, sparkDanger: sparkDanger, fearsSpark: fearsSpark, sparkHurt: sparkHurt, burnTick: burnTick, byWall: byWall, unitAt: unitAt, hook: hook, hookTarget: hookTarget, hasHook: hasHook, attackAfter: attackAfter, vantage: vantage, chaseRun: chaseRun, worthChase: worthChase, blowWorth: blowWorth, nameFocus: nameFocus, focusOf: focusOf, killOdds: killOdds, deathWorth: deathWorth, threatOf: threatOf, blowsOn: blowsOn, joinFrom: joinFrom, bothHands: bothHands, beginTurn: beginTurn, turnOver: turnOver, moraleCheck: check, rangeMin: rangeMin, rangeLo: rangeLo, pistolShot: pistolShot, dealKit: dealKit, rollShift: rollShift, fall: fall, deathChance: deathChance, cropToParty: cropToParty, ledBy: ledBy, softness: softness, partyFor: partyFor, tierPhase: tierPhase, bandOf: bandOf, bandFor: bandFor, zoneCols: zoneCols, rowsOf: rowsOf, litAt: litAt, darkAt: darkAt, sees: sees, sightBlock: sightBlock, vision: vision, passable: passable, bestTarget: bestTarget, lineOf: lineOf, huntField: huntField, climb: climb, level: level, arche: arche, PK: PK, rangeOf: rangeOf, onSkill: onSkill, whipLanded: whipLanded, lasts: lasts, nimbleShare: nimbleShare, wornRaw: wornRaw, xpShare: xpShare, readCut: readCut, arcsOver: arcsOver, steadyBy: steadyBy, slips: slips, shieldDef: shieldDef, braced: braced, hitTheDeck: hitTheDeck, flatCut: flatCut, getUp: getUp, keepOut: keepOut, doorCover: doorCover, cutBack: cutBack, riposte: riposte, shakeOff: shakeOff, shoutHears: shoutHears, bleedTick: bleedTick, walkedThisTurn: walkedThisTurn, hides: hides, pushTile: pushTile, experience: experience, hitDamage: hitDamage, stepCost: stepCost, curIni: curIni, gearFat: gearFat, skillAP: skillAP, skillFat: skillFat, apply: apply,
       makeUnit: makeUnit, pickPerks: pickPerks, perksByName: perksByName, perkRow: perkRow, squeezes: squeezes, bleedTick: bleedTick }
   };
 })();
@@ -11606,6 +11622,8 @@ function poseOf(v, now) {
      first frame, 225 ms before the blow, so his reaction came first and the landing changed nothing but a tint) */
   if (UI.hitUntil && UI.hitUntil[v.id] > now && !(UI.hitFrom && UI.hitFrom[v.id] > now)) return { col: clipCol('hit', 1, L), clip: 'hit' };
   { const bl = wBlockOf(v, now); if (bl) { const by = FIGHT.byId(bl.q.by); if (by) turnTo(v, dirOf(by.x - v.x, by.y - v.y), now); return { col: clipCol('hit', bl.k, L), clip: 'hit' }; } }   /* __THE_FIGHTS_WEIGHT__: the shield up (SBlock) */
+  /* standing: a man pushing a cart faces where the rules turned it (cartTurn: what would hurt him first), so the cart and his body agree */
+  if (v.cart && v.staff && v.cartFace != null && v.morale !== 'Fleeing' && !(UI.drag && UI.drag.u === v)) { turnTo(v, v.cartFace, now); return { col: clipCol('stand', 0, L), clip: 'stand' }; }
   /* standing: he faces the nearest man of theirs he knows of (a man fleeing faces away) */
   const foe = FIGHT.S.units.filter(function (o) { return FIGHT.onField(o) && o.side !== v.side; })
     .sort(function (p, q) { return Math.abs(p.x - v.x) + Math.abs(p.y - v.y) - Math.abs(q.x - v.x) - Math.abs(q.y - v.y); })[0];

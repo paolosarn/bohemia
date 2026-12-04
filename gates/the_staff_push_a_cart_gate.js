@@ -14,7 +14,9 @@
      C4  FROM THE FRONT: a blow from each of the three tiles the cart faces meets its melee defence and a shot its ranged defence; from the
          other five nothing; on the live chance, the front costs the attacker exactly the cart's points
      C5  IT SLOWS HIM: every tile he pushes it costs its ap_per_tile more, and his walk reaches fewer tiles than the same man's without it
-     C6  IT FACES: at the bell, and every time he stops in a played AUTO fight, the cart faces the nearest man of theirs on the field
+     C6  IT FACES: at the bell, and every time he stops in a played AUTO fight, the cart faces what would hurt him first: the nearest man
+         of theirs on the field, unless a gun of theirs has him in its sights and no man of theirs is at arm's length (STAFF 5 12/4: then
+         that gun; the full read is gates/the_cart_turns_to_the_gun_gate.js)
      C7  ITS WEIGHT: his fatigue pool is the cart's fatigue under the same man's without it
      C8  THE STOCK AND THE SPILL: each trade's cart holds its kind of the company's count up to what it holds, the first of a kind first;
          when he falls what it held leaves the count; the cart stays with his job when the field was held, and is gone when it was lost
@@ -150,16 +152,19 @@ const nearest = (S, u) => S.units.filter(f => f.side !== u.side && F.onField(f) 
 /* C6 IT FACES: at the bell, and every stop in played AUTO fights */
 {
   const st = freshCamp(['cook', 'surgeon', 'scout']);
-  let bell = 0, bellN = 0, stops = 0, right = 0;
+  let bell = 0, bellN = 0, stops = 0, right = 0, gunTurns = 0;
   for (let i = 0; i < 20; i++) {
     ctx.setSeed(700 + i);
     F.setup({ auto: true, formation: null, company: men(7), cap: 12, staff: st, party: { count: 8, faction: ['brigands', 'beasts', 'water', 'house'][i % 4], days: 5 } });
-    F.S.units.filter(u => u.staff).forEach(u => { bellN++; const n = nearest(F.S, u); if (n && u.cartFace === dirOf(n.x - u.x, n.y - u.y)) bell++; });
+    /* what would hurt him first (STAFF 5 12/4): the nearest, or, when it is not at arm's length, a gun of theirs that sees him; a face that is
+       not the nearest's must be a gun's that sees him */
+    const T = F._t, faces = (S, u) => { const n = nearest(S, u), t = T.cartThreat(u); if (!n) return true; if (t && u.cartFace === dirOf(t.x - u.x, t.y - u.y) && (t === n || u.cartFace === dirOf(n.x - u.x, n.y - u.y) || (T.staffGunOf(t) && T.sees(t, u)))) { if (t !== n && u.cartFace !== dirOf(n.x - u.x, n.y - u.y)) gunTurns++; return true; } return false; };
+    F.S.units.filter(u => u.staff).forEach(u => { bellN++; if (faces(F.S, u)) bell++; });
     const S = F.S; let g = 0;
     while (!S.over && g < 20000) { const u = F.current(); if (!u) break; const was = u.staff ? { x: u.x, y: u.y } : null; F.aiStep(u); g++;
-      if (was && (u.x !== was.x || u.y !== was.y) && F.onField(u)) { stops++; const n = nearest(S, u); if (!n || u.cartFace === dirOf(n.x - u.x, n.y - u.y)) right++; } }
+      if (was && (u.x !== was.x || u.y !== was.y) && F.onField(u)) { stops++; if (faces(S, u)) right++; } }
   }
-  ok('C6 IT FACES: at the bell and at every stop in 20 AUTO fights the cart faces the nearest man of theirs', bellN > 0 && bell === bellN && stops > 0 && right === stops, bell + ' of ' + bellN + ' at the bell, ' + right + ' of ' + stops + ' stops');
+  ok('C6 IT FACES: at the bell and at every stop in 20 AUTO fights the cart faces what would hurt him first (the nearest, or a gun that sees him: ' + gunTurns + ' times)', bellN > 0 && bell === bellN && stops > 0 && right === stops, bell + ' of ' + bellN + ' at the bell, ' + right + ' of ' + stops + ' stops');
 }
 
 /* C8 THE STOCK AND THE SPILL */
@@ -209,7 +214,7 @@ const nearest = (S, u) => S.units.filter(f => f.side !== u.side && F.onField(f) 
   const fh = fs.readFileSync(path.join(ROOT, 'slices/BOHEMIA_FIGHT.html'), 'utf8'), cl = fs.readFileSync(path.join(ROOT, 'slices/bohemia_camp_look.js'), 'utf8'), cw = fs.readFileSync(path.join(ROOT, 'slices/BOHEMIA_CITY_WORLD.html'), 'utf8'), ss = fs.readFileSync(path.join(ROOT, 'slices/BOHEMIA_SETTLEMENT_SCREEN.html'), 'utf8');
   const b = fh.indexOf("cartLayer(v, 'back', ox, oy, s, now);"), h = fh.indexOf('const held = crawlDraw(v, p, L, gs, ox, oy, s, now)'), o = fh.indexOf("laidDraw(v, 'over', p, L, gs, ox, oy, s, now);"), fr = fh.indexOf("cartLayer(v, 'front', ox, oy, s, now);");
   const ok1 = b > 0 && h > b && o > 0 && fr > o && /down \? 'tip' : which/.test(fh);
-  const ok2 = /campCart\(cx, ctx, m, x, y, s, H, 'back', now\)/.test(cl) && /campCart\(cx, ctx, m, x, y, s, H, 'front', now\)/.test(cl);
+  const ok2 = /campCart\(cx, ctx, m, x, y, s, H, 'back', now(, cf)?\)/.test(cl) && /campCart\(cx, ctx, m, x, y, s, H, 'front', now(, cf)?\)/.test(cl);   /* CAMP FIVE 12/4zc handed the cart its facing (cf); STAFF 5 re-aimed */
   const ok3 = /mapCampDraw\(__gx,__gy,__lift,__moving,__G\)/.test(cw) && /function mapCampDraw/.test(cw);
   const ok4 = /homeCartRows\(acts, k, t, guard\)/.test(ss) && /C\.upgradeCart\(id\)/.test(ss) && /supplyAdd\('tape', -n2\.tape\)/.test(ss);
   ok('C11 THE HOOKS: the fight lays the back under his body and the front over it (the tip when he fell), the camp and the map draw it, the forge welds it up',

@@ -1,0 +1,59 @@
+{
+ "tag": "alpha",
+ "day": 15,
+ "kt": {
+  "id": "s2",
+  "name": "Danny Nguyen",
+  "at": [
+   0,
+   10
+  ],
+  "face": 1,
+  "gunFace": 1,
+  "nearFace": 2,
+  "gun": {
+   "kind": "brigand_thug",
+   "at": [
+    6,
+    13
+   ],
+   "w": "dagger"
+  },
+  "near": {
+   "kind": "brigand_thug",
+   "at": [
+    7,
+    11
+   ]
+  },
+  "round": 4
+ },
+ "glass": {
+  "drawn": "SE",
+  "body": 1,
+  "face": 1,
+  "dir8": [
+   "S",
+   "SE",
+   "E",
+   "NE",
+   "N",
+   "NW",
+   "W",
+   "SW"
+  ]
+ },
+ "png": [
+  "records/target/staff_cart/alpha_upright_the_cart_turns_to_the_gun.png"
+ ],
+ "steps": {
+  "n": 15,
+  "worstMs": 5,
+  "medMs": 1.2
+ },
+ "K1": true,
+ "K2": true,
+ "K3": true,
+ "P": true,
+ "errs": []
+}

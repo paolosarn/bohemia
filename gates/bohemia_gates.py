@@ -10850,8 +10850,17 @@ GATES = [
      "town, job, won fight, a smith's mend, a clinic's treatment, a man let go marked for life, a trade good sold, a place found under the fog, a "
      "caravan beaten, a landmark seen, the company's size, the valley's towns), E4 the Recruiter's 10% and 2-4 men, E5 each Battle Brothers count "
      "short then met, E6 the fight that met one hands him to the end screen, E7 (rule 499(k)) his name's rank, a new place by the fire and a "
-     "follower earned each said once on the map by his best man's face and posted on the feed. PLANT: an unknown way and an 'every one' with no count read shut. "
-     "Under 5 s", False),
+     "follower earned each said once on the map by his best man's face and posted on the feed; E8 (STAFF 4 12/1) the Cartographer, the Trader and the "
+     "Brigand do their work; E9 (STAFF 5 12/4) THE BOUNTY HUNTER: Battle Brothers' +3 on every man's champion chance, handed by the door to the real "
+     "fight's roll (150 seeded bands: more champions, none lost, no other man moved), and 30 to 75 batteries a champion slain on the end screen. "
+     "PLANT: an unknown way and an 'every one' with no count read shut. Under 5 s", False),
+    ('THE CART TURNS TO THE GUN', ['node', 'gates/the_cart_turns_to_the_gun_gate.js'],
+     "STAFF 5 gate 12/4, VAMILY rule 502(d) (Paolo 11/30: \"My staff are not optimized to be scared of ranged weapons. You know the guys pushing the "
+     "carts and combat\"): a camp person's cart goes between him and what would hurt him first (a man of theirs at arm's length, else the closest gun "
+     "of theirs that sees him, else the nearest), turned at the end of every turn of his, and his standing body turns with it. T1 in 30 real fights "
+     "(the headless rules) the cart faces that at every camp stop, and the gun at every stop one has him in its sights; T2 the blade first; T3 the "
+     "board's body reads cartFace; T4 the shots on the camp that hit, beside the nearest-rule on the same seeds. PLANT: the nearest-rule turns T1 red "
+     "(it faces the gun at about two stops in three). About 2 min", False),
 ]
 
 # THE PER-GATE CAP, AND WHY IT CAME DOWN FROM 1800 (8/19/26).

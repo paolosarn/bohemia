@@ -1,0 +1,59 @@
+{
+ "tag": "demo",
+ "day": 15,
+ "kt": {
+  "id": "s2",
+  "name": "Danny Nguyen",
+  "at": [
+   7,
+   14
+  ],
+  "face": 3,
+  "gunFace": 3,
+  "nearFace": 2,
+  "gun": {
+   "kind": "brigand_thug",
+   "at": [
+    13,
+    11
+   ],
+   "w": "dagger"
+  },
+  "near": {
+   "kind": "brigand_thug",
+   "at": [
+    13,
+    13
+   ]
+  },
+  "round": 3
+ },
+ "glass": {
+  "drawn": "NE",
+  "body": 3,
+  "face": 3,
+  "dir8": [
+   "S",
+   "SE",
+   "E",
+   "NE",
+   "N",
+   "NW",
+   "W",
+   "SW"
+  ]
+ },
+ "png": [
+  "records/target/staff_cart/demo_upright_the_cart_turns_to_the_gun.png"
+ ],
+ "steps": {
+  "n": 15,
+  "worstMs": 8,
+  "medMs": 1
+ },
+ "K1": true,
+ "K2": true,
+ "K3": true,
+ "P": true,
+ "errs": []
+}
