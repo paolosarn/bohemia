@@ -272,9 +272,12 @@ H.ROWS.carryShare = 1;
 /* ---- 5. THE ENGINE IS THE COPY THE CITY CARRIES --------------------------- */
 {
   const city = fs.readFileSync(ROOT + '/slices/BOHEMIA_CITY_WORLD.html', 'utf8');
+  /* PLUMBER 9, 12/4 (rule 495(a)(b)): the city loads bohemia_heirs.js FROM ITS FILE, so the city's copy IS the engine file and
+     cannot drift; while it was pasted this read the pasted copy byte for byte, and it still does if it is ever pasted again. */
+  const on = require(ROOT + '/gates/bohemia_on_the_page.js').onPage(city, 'engine/bohemia_heirs.js');
   const a = city.indexOf('/* ==== engine/bohemia_heirs.js ==== */\n'), b = city.indexOf('/* ==== /engine/bohemia_heirs.js ==== */');
-  ok('the city carries bohemia_heirs.js verbatim (ENGINE SYNC LAW)', a >= 0 && b > a
-     && city.slice(a + '/* ==== engine/bohemia_heirs.js ==== */\n'.length, b) === fs.readFileSync(ROOT + '/engine/bohemia_heirs.js', 'utf8'));
+  ok('the city carries bohemia_heirs.js verbatim (ENGINE SYNC LAW): ' + on.how, on.ok && (on.how === 'its file'
+     || city.slice(a + '/* ==== engine/bohemia_heirs.js ==== */\n'.length, b) === fs.readFileSync(ROOT + '/engine/bohemia_heirs.js', 'utf8')));
   ok('and the engine reads no clock and no dice (Date, Math.random)', !/Date\.now|new Date|Math\.random/.test(fs.readFileSync(ROOT + '/engine/bohemia_heirs.js', 'utf8').replace(/\/\/.*$/gm, '').replace(/\/\*[\s\S]*?\*\//g, '')));
 }
 

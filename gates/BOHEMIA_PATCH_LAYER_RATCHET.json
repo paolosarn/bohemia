@@ -30,7 +30,7 @@
   }
  },
  "copies": {
-  "inlinedPairs": 141,
+  "inlinedPairs": 139,
   "pastedCopies": 98,
   "loadedTwice": 0
  },
@@ -1594,7 +1594,6 @@
   },
   "copies": {
    "inlined": [
-    "engine/bohemia_acts.js | slices/BOHEMIA_CITY_WORLD.html",
     "engine/bohemia_against.js | slices/BOHEMIA_CITY_WORLD.html",
     "engine/bohemia_agents.js | slices/BOHEMIA_CITY_WORLD.html",
     "engine/bohemia_airfield.js | slices/BOHEMIA_CITY_WORLD.html",
@@ -1657,7 +1656,6 @@
     "engine/bohemia_guns_heard.js | slices/BOHEMIA_ALPHA_0_9.html",
     "engine/bohemia_haggle.js | slices/BOHEMIA_CITY_WORLD.html",
     "engine/bohemia_hazard.js | slices/BOHEMIA_CITY_WORLD.html",
-    "engine/bohemia_heirs.js | slices/BOHEMIA_CITY_WORLD.html",
     "engine/bohemia_homebases.js | slices/BOHEMIA_CITY_WORLD.html",
     "engine/bohemia_hostiles.js | slices/BOHEMIA_CITY_WORLD.html",
     "engine/bohemia_housing.js | slices/BOHEMIA_CITY_WORLD.html",
