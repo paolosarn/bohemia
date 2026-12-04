@@ -238,5 +238,12 @@ paints the GPU's work in software on four shared cores); the megabytes are exact
   12/4zc the dog on two forts' stalls, 12/4zf the first build, 12/4zzb the weight row, 12/4zzi/12/4zzk the open shops' fronts, 12/4zzc and
   12/4zzj the door and the site, 12/4zzd the town frees its pictures.
 
+## 7. THE PRE-PUSH PASS (rule 13)
+HANDOFF 10/0; VOTE TAB 66/0 (and the four VOTE TAB gates green); THE DRIVER SAYS WHAT IT OPENED 6/0; THE WEIGHT 7/0. RED ON THIS TREE AND NOT
+FROM THIS DIFF (it touches no game file): ONE DRIVER L1 (242 suite checkers with their own browser against a baseline of 215; on the
+quarantine list, ALIVE REAL, none of them this round's) and EYES' own gate (gates/eyes_gate.js 7/3: town names on the demo's glass cut by
+10 to 40 px, CHURCH, REDS, VOLUNTEERS, in the game frame, and the unreadable count 33 against a frozen 29, 29 on one run of three): the
+next EYES reads which screen draws them and routes it. Full suite unmeasured since the suite line.
+
 [bb Battle Brothers' Kennel is a building of its own in a small or medium fort that sells wardogs; ours draws the kennel and sells the dog at a stall]
 [analog horror: a pharmacy's green cross still lit over a shuttered door in a sick town, and the dogs in their runs that nobody will sell you]

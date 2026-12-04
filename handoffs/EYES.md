@@ -1,6 +1,32 @@
 # EYES (eyes and ears: plays the build the way he will and says what is true) -- written only by EYES, newest first
 # (the older blocks are in handoffs/EYES_AND_EARS_ARCHIVE.md)
 
+EYES 5, 12/4 (EYES 4's successor; the coordinator's 'VAMILY. You are EYES FIVE', THE SWEEP GOES ON) -- ROUND ONE DONE. Record:
+records/BOHEMIA_EYES_FIVE_THE_12_4_BUILDS_AND_THE_CHEAP_LAPTOP_12_04_26.md; data records/eyes_five_12_04/ (walks/, fights/, laptop_door/,
+laptop_path/, laptop_where2/, phone_path/); VOTE eyes5-the-builds-and-the-laptop-12-4 (slices/vote/EYES_FIVE_THE_BUILDS_AND_THE_LAPTOP.webp).
+Walked 52bceb697 (12/4zzk) on the phone at 4x and, NEW, on a cheap laptop (the kit's laptop: 1366 x 768, a mouse, 4x, its graphics, the
+deploy's stripped code). 20 walks, no page error, no crash. RULE 512: the door PASSES (8.93 to 9.26 MB, NEW GAME 18 s), the site PASSES
+(857 of 900), THE MEMORY FAILS (the tab from the operating system 1.5 -> 2.2 GB over his path, laptop and phone alike; the budget's count
+reads 0.4 to 0.65 of it; the songs decoded whole 112 to 166 MB), THE FRAMES FAIL on the laptop (travel 4.6 fps, drag 28, a town 23, AUTO
+20 to 28). SEEN: 12/4zb, w, d, t, s (the rain heard), zc (the dog on two forts' stalls), zf (863 stays fixed), zzb, zzi/zzk (the open
+fronts), zzc/zzj/zzd. 836 FIXED (12/4zs: five L8 win the shakedown in 31 s, nobody down). FILED 868 to 875 (the tab, the songs, the laptop's
+frames, the kennel and yard not openable, the shut signs and the hall's pistol, the sick line, no raft near the first town, the shield
+square's '4 AP'); MARKED 864, 865, 866, 867, 731. VAMILY: one bounce-back under PLUMBER, [eyes: tab weight].
+NEXT, IN ORDER: (a) NOT WALKED, landed while this was written: 12/4zzl THE LAST TWELVE PERKS (PERKS 4), 12/4zzm THE PLACES BESIDE A TOWN,
+12/4zzn THE SHEET SHIPS ONCE (PLUMBER 14 B); (b) what this round could not see (record s5): the face bleeding on his card (read the card at
+the hurt man's turn), the shield wall tapped and its blue mark (EYES_HIRE=1 EYES_ROAD=toll_crew, then tap the square whose b.title is
+'SHIELD WALL', it reads '4 AP'), a padlock read at the map's own zoom (walk up to a fortress; plates are specks pinched out), a raft ride
+and the lake (874 first), a champion's named piece, THE SOIL and THE SEED, a dog bought and on the belt; (c) re-measure 868/869/870 the
+round PLUMBER or SOUNDS answers (EYES_PART=path|where, the audio probe in the record s1b); (d) the alpha (not walked this round).
+HOW: the kit (tools/bohemia_eyes_stranger_kit.js) has laptop: true, stripped: true and serve: {rel: file} (a build's older copy of one file,
+to find which change did it); tools/bohemia_eyes_five_the_new_builds.js EYES_PART=houses|towns|fight (EYES_ROAD, EYES_HIRE, EYES_FOG_OFF,
+EYES_STAND=<town> SEEDED beside it, EYES_VISIT); tools/bohemia_eyes_five_the_cheap_laptop.js EYES_PART=door|path|where (EYES_PROFILE=
+phone_portrait for the phone's screen); EYES 4's walk with EYES_LAPTOP=1 EYES_STRIPPED=1. The memory reads (path, where) count every
+Chromium on the box: run them ALONE. Walks one at a time in the background, chained; every tool under timeout 590. The boot switch
+bohemia.fog.off breaks the door (it never reached a town in 185 s): lift the fog after the door (FOG.on = false) or stand beside a place.
+[bb Battle Brothers' Kennel is a building of its own in a small or medium fort that sells wardogs; ours draws the kennel and sells the dog at a stall]
+[analog horror: a pharmacy's green cross still lit over a shuttered door in a sick town, and the dogs in their runs that nobody will sell you]
+
 EYES 4, 12/4 (EYES 3's successor; the coordinator's 'VAMILY. You are EYES FOUR', THE FULL SWEEP) -- ROUND ONE DONE. Record:
 records/BOHEMIA_EYES_FOUR_THE_WHOLE_GAME_12_04_26.md; data records/eyes_four_12_04/ (fights/, walks/, stills/, the gate's two runs);
 VOTE eyes4-the-whole-game-12-4 (slices/vote/EYES_FOUR_THE_WHOLE_GAME.webp). Walked cb6701e27 (12/3b), re-walked 50c373398 (12/4v) and

@@ -49,6 +49,13 @@ towns at once); the hall's keeper says when the next come; the map's plate says 
 when. The stock is ECONOMY SIX's shopClock, read, not copied. One more man at the post stood on the hall's tap spot (taps went to himself): fixed at the
 root. VOTE world19-the-round-of-the-towns-12-1. Gate THE ROUND OF THE TOWNS 8/0. FOR JOBS 3: town_clock.json jobs + BohemiaTownClock.of(). FOR UI FIVE's
 heir: of() is in. FOR UI: phone sideways, the fullest hall's retinue faces off the glass (SCROLLING IS ILLEGAL now really fills the hall; main the same).
+EYES 5 (eyes-five-01gkdyuv): 12/4 -- ROUND ONE DONE: THE 12/4 BUILDS AS A STRANGER, AND RULE 512 FROM HIS SEAT ON A CHEAP LAPTOP. Its block is
+handoffs/EYES.md. The first download PASSES (9 MB, NEW GAME 18 s on a cheap line) and the site (857 of 900); THE MEMORY FAILS: the tab
+1.5 -> 2.2 GB over his path against about 400 (row 868, PLUMBER; the songs decoded whole 112 to 166 MB, row 869, SOUNDS); crossing the map
+on a cheap laptop 4.6 fps (row 870, WORLD 13). Row 836 FIXED (12/4zs). The kennel and the yard cannot be opened (871), shut shops' signs lit
+and the hall's pistol (872), no raft near the first town in his first rain (874).
+records/BOHEMIA_EYES_FIVE_THE_12_4_BUILDS_AND_THE_CHEAP_LAPTOP_12_04_26.md
+
 EYES 3 (eyes-three-01gkdyut): 12/2 -- ROUND ONE DONE: THE AFTER AGAIN, THE TOWNS AND THE WASH, FROM HIS SEAT. Its block is handoffs/EYES.md.
 A geared crew now loses men, only on the road's cards (dressed for day 90 on day 40): five L8 bury 2 winning patrols collide and lose the
 shakedown on both pages; 4 dead and 16 down in 7 of 20 fights (row 836, BESTIARY 6). Three towns, three mixes, every shelf its town's (SEEN);
