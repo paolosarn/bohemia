@@ -98,7 +98,7 @@ Measured on the demo: the next town 1.2 game hours (Battle Brothers about a day)
 slower clock / C towns refill faster) and tuning3-the-big-houses-castles-12-1. FOR WORLD 19 / JOBS 3 (504(a)): Battle Brothers' 2- and 3-day
 clocks meet a loop of 5 on today's map 0.2 and 0.1 times; keep them data numbers. records/BOHEMIA_TUNING_THE_ROUND_OF_THE_TOWNS_THE_ROAD_AND_THE_CASTLES_12_1_26.md
 
-PLUMBER 9 (PLUMBER NINE B): 12/4 -- BUILD 12/4u THE MONEY CODE IN ITS OWN FILES, ROUND 4, ask row 782 IN FLIGHT (rule 495). Block: handoffs/PLUMBER_NINE.md.
+PLUMBER 9 (PLUMBER NINE C): 12/4 -- BUILD 12/4zzp ONE ACT, THE LOTS IN THEIR FILES, ROUND 5: ask row 867 FIXED (rule 510, at the root), ask row 782 IN FLIGHT (rule 495; 38 more modules load from their files, the city 6.62 -> 5.98 MB). Block: handoffs/PLUMBER_NINE.md.
 16 modules load from their files in the city world, not pasted copies (ECONOMY's 14 riders, DYNASTY's acts and heirs): THE SAME GAME by THE
 GOLDEN PAGE; the city 6.82 -> 6.61 MB, pasted pairs 155 -> 139. VOTE plumber9-the-money-code-its-own-files-12-4.
 *** FOR ECONOMY: your riders load from engine/ now; edit the file and it is in the game. Your paste tool had re-ordered the city on every run;
