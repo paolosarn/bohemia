@@ -198,3 +198,4 @@ Newest first.
 - 2026-12-03 | ASK | GROK_ASK_51_WHAT_ACTS_TWO_AND_THREE_BECOME_2026_12_03.md | acts two and three fold into nation game
 - 2026-12-03 | ASK | GROK_ASK_52_FUTURE_DLC_AND_ROBLOX_2026_12_03.md | future DLC Stellaris and Roblox
 - 2026-12-03 | ASK | GROK_ASK_53_MAP_AND_TRAVEL_SWEEP_2026_12_03.md | full sweep map and travel vs Battle Brothers
+- 2026-12-03 | ASK | GROK_ASK_53_SETTLEMENT_SCREEN_SWEEP_2026_12_03.md | full sweep settlement screen vs Battle Brothers
