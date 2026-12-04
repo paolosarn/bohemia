@@ -216,3 +216,4 @@ Newest first.
 - 2026-12-04 | ASK | GROK_ASK_48_CIV5_TECH_UNITS_POLICIES_2026_12_04.md | Civ V tech units policies
 - 2026-12-04 | ASK | GROK_ASK_49_CIV5_VICTORIES_CITYSTATES_RELIGION_2026_12_04.md | Civ V victories city-states religion
 - 2026-12-04 | ASK | GROK_ASK_50_CIV5_BUILDINGS_WONDERS_DIPLOMACY_2026_12_04.md | Civ V buildings wonders diplomacy
+- 2026-12-04 | ASK | GROK_ASK_51_CIV5_ESPIONAGE_GREAT_PEOPLE_HAPPINESS_2026_12_04.md | Civ V espionage great people happiness
