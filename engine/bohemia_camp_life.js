@@ -47,7 +47,10 @@
                    (rule 289), lifted in one beat when the phone comes on (lift below) */
                 at: { cart: [-300, 40], supplies: [-330, 360], seats: [250, 250], slain: [330, -600],
                       cook: [200, -40], blacksmith: [-120, 420], surgeon: [370, 380], lookout: [420, -385], scout: [-420, -380], paymaster: [400, 90] },
-                edges: [[-470, -90, 'SW'], [470, -60, 'SE'], [440, -480, 'NE'], [-440, -520, 'NW']],
+                /* CAMP FIVE 12/4 (CAMP FOUR's NEXT (3)): the watch's edges inside what an upright phone shows. MEASURED on the demo (390 x 781
+                   glass, the picture at 0.41): the glass shows x 71 to 1020 of the tall picture, and the watch at -470 stood at x 76, his
+                   body half off the left edge; +470 the same on the right. Now 80 px (33 on the glass) in from that edge at their widest */
+                edges: [[-390, -90, 'SW'], [390, -60, 'SE'], [370, -480, 'NE'], [-370, -520, 'NW']],
                 spots: [[-430, -200], [324, -90], [130, 470], [-440, 230], [440, 520], [-130, -620], [180, -640]] } };
   function geo(o) { return o && o.tall ? GEO.tall : GEO.wide; }
   var HURT = 0.87, BAD = 0.35;          /* rule 261(b): under 87 percent he shows; under about a third he is down on a bedroll */

@@ -198,7 +198,7 @@
   }
   function twoHanded(it) { return handsOf(it) === 2; }
   /* which slot an item goes in */
-  function slotFor(it) { return !it ? null : it.kind === 'weapon' ? 'main' : it.kind === 'shield' ? 'off' : it.kind === 'head' ? 'head' : 'body'; }
+  function slotFor(it) { return !it ? null : it.kind === 'weapon' ? 'main' : it.kind === 'shield' ? 'off' : it.kind === 'head' ? 'head' : it.kind === 'dog' ? 'belt' : 'body'; }   /* CAMP FIVE 12/4: a dog rides on the belt (records/target/bb/hounds.json slot, Battle Brothers' accessory slot) */
   /* the look: a crop of the fight's own sheet (14 frames of 112 and the 64 face, rule 69) */
   function sheetSrc(look) { var l = D.people && D.people.looks[look]; return 'fight_people/' + (l ? l.file : 'you.webp'); }
   /* ---------------- CLIMBING (RUN TWO [climbing], 10/10) ----------------
@@ -377,7 +377,7 @@
   function gearIds(g) {
     g = g || {}; var id = function (x) { return x ? (x.id || x) : null; };
     var bag = Array.isArray(g.bag) ? g.bag.map(id) : [id(g.bag1), id(g.bag2)];
-    return { main: id(g.main), off: id(g.off), body: id(g.body), head: id(g.head), bag: bag };
+    return { main: id(g.main), off: id(g.off), body: id(g.body), head: id(g.head), bag: bag, belt: id(g.belt) };   /* CAMP FIVE: the dog on his belt */
   }
   /* his numbers with what he wears: {melee_defense, ranged_defense, fatigue, initiative, armour_body, armour_head, from:{...}} */
   function worn(man) {

@@ -24,6 +24,7 @@
 <script src="../engine/bohemia_long_injury.js"></script>
 <!-- __WHAT_YOU_BUY_GOES_ON_THE_MAN__ (RUN TWO, rule 210): what a town's shop put straight on a man, for the fight's door (nfOpts) -->
 <script src="../engine/bohemia_shop_wear.js"></script>
+<script src="../engine/bohemia_dog_belt.js"></script>  <!-- CAMP FIVE 12/4 (rule 499(f)): a dog killed in a fight comes off its man's belt for good -->
 <!-- __THE_UI_MORPHS__ (MOTION 10/26, [the UI morphs], rule 229): the one motion layer over every frame; nothing cuts,
      a tap is never lost, on the beat, REDUCED MOTION fades (slices/bohemia_motion.js) -->
 <script src="bohemia_motion.js"></script>
@@ -499,7 +500,7 @@ button.opt.on{ border-color:var(--acc); color:var(--acc); }
 }
 </script>
 <script id="demo-flag-early">window.__BOHEMIA_DEMO_BUILD = true;</script>
-<script id="demo-cast-early">window.__DEMO_CAST={state:"none",key:"ec36c7779f6afe25",raw:null,wait:[],at:0,end:function(){}};</script>
+<script id="demo-cast-early">window.__DEMO_CAST={state:"none",key:"9fcf3f662a431027",raw:null,wait:[],at:0,end:function(){}};</script>
 <style id="demo-cut">
 /* THE DEMO HAS NO TAB BAR. #app is a flex column of #tabs then
    #stage{flex:1}, so hiding the bar hands the game the whole screen.
@@ -1603,7 +1604,7 @@ var BOH_FRONT_LOGO_B64 = "iVBORw0KGgoAAAANSUhEUgAAAZAAAACCCAIAAADntAm/AADrU0lEQV
        silent with every source check still green. The gate caught it.) -->
   <div id="standalonenote" style="display:none;position:absolute;left:14px;right:14px;bottom:34px;
        font:11px ui-monospace,monospace;color:#8d7c5e;letter-spacing:1px;line-height:1.5;text-align:center"></div>
-  <div id="buildstamp" style="position:absolute;bottom:10px;left:0;right:0;text-align:center;font:10px ui-monospace,monospace;color:#6a5a3e;letter-spacing:2px">DEMO - BUILD 12/4zb - YOUR NAME GROWS AT BATTLE BROTHERS PACE</div>
+  <div id="buildstamp" style="position:absolute;bottom:10px;left:0;right:0;text-align:center;font:10px ui-monospace,monospace;color:#6a5a3e;letter-spacing:2px">DEMO - BUILD 12/4zc - THE DOG FOR SALE, AT REST BY THE FIRE</div>
   <!-- THIS TAG CLOSES THE FRONT SPLASH. IT IS ON ITS OWN LINE ON PURPOSE.
        Twice on 8/2 a lane updating the build stamp above ate it, which nested
        the whole app inside the splash - so tapping the splash hid the splash
@@ -12531,7 +12532,7 @@ function nfOpts(d){
       var known = (useH && hl && Array.isArray(hl.known)) ? hl.known : [];   /* every man the crew screen knows, the dead and the benched too */
       hired.forEach(function(h){ if(!h || !h.name || have.indexOf(h.name) >= 0 || known.indexOf(h.name) >= 0 || walked.indexOf(h.name) >= 0 || gone2.indexOf(h.name) >= 0) return; var g = h.gear || {};
         kept.push({ name: h.name, background: h.background, level: h.level || 1, look: h.look, stats: h.stats, traits: Array.isArray(h.traits) ? h.traits.slice() : undefined,
-                    perks: Array.isArray(h.perks) ? h.perks.slice() : [], gear: { main: g.main || null, off: g.off || null, body: g.body || null, head: g.head || null } }); have.push(h.name); });   /* HIRES __FOURTEEN_RARE_MEN__: a rare man's trade perk */   /* RUN TWO __THE_RARE_MAN_AT_THE_POST__: his shield and helm (an ordinary hire has none) */
+                    perks: Array.isArray(h.perks) ? h.perks.slice() : [], gear: { main: g.main || null, off: g.off || null, body: g.body || null, head: g.head || null, belt: g.belt || null } }); have.push(h.name); });   /* CAMP FIVE: and the dog on his belt */   /* HIRES __FOURTEEN_RARE_MEN__: a rare man's trade perk */   /* RUN TWO __THE_RARE_MAN_AT_THE_POST__: his shield and helm (an ordinary hire has none) */
       o.company = kept;
       /* __WHAT_YOU_BUY_GOES_ON_THE_MAN__ (rule 210(d)): a piece a town's shop put on a man is in his hands in the next fight, the
          crew screen opened or not (engine/bohemia_shop_wear.js) */
@@ -12816,7 +12817,7 @@ function nfAfterKeep(d){
   var q = []; try{ q = JSON.parse(localStorage.getItem('bohemia.fight.after.v1') || '[]') || []; }catch(_e){ q = []; }
   q.push({ day: (NF && NF.day) | 0, rows: d.crew.map(function(r){ return { name: r.name, main: !!r.main, level: r.level, xpGained: r.xpGained | 0, dead: !!r.dead, down: !!r.down,
     laidUpDays: r.laidUpDays | 0, injury: r.injury || null, perks: Array.isArray(r.perks) ? r.perks.slice() : undefined,
-    kills: r.kills | 0, best: r.best || null }; }) });   /* WORDS [kills and the strongest foe] (rule 316): his kills and his best foe, for his record (engine/bohemia_kill_tally.js) */
+    kills: r.kills | 0, best: r.best || null }; }), dogs: Array.isArray(d.dogs) ? d.dogs.slice() : [] });   /* CAMP FIVE: the dogs let go and which fell, for the crew screen's belts */   /* WORDS [kills and the strongest foe] (rule 316): his kills and his best foe, for his record (engine/bohemia_kill_tally.js) */
   try{ localStorage.setItem('bohemia.fight.after.v1', JSON.stringify(q.slice(-30))); }catch(_e){}
   return q.length;
 }
@@ -13021,6 +13022,7 @@ function nfOverIn(d, src){
   try{ if(window.BohemiaCondition && d && Array.isArray(d.crew)){ d.crew.forEach(function(r){ if(r && r.down && r.laidUpDays > 0) r.laidUpDays = BohemiaCondition.laidUpDays(r.laidUpDays); });
     BohemiaCondition.afterFight(d.crew, { day: NF.day }); } }catch(_e){}
   try{ nfAfterKeep(d); }catch(_e){}   /* __WHO_YOU_HIRE_FIGHTS__ (RUN TWO): who died, who fell, who climbed, kept for the crew screen */
+  try{ if(window.BohemiaDogBelt && d) BohemiaDogBelt.fell(d.dogs, d.crew); }catch(_e){}   /* CAMP FIVE (rule 499(f)): a dog killed in the fight is off its man's belt in every saved file (engine/bohemia_dog_belt.js) */
   /* __THE_STAFF_FIGHT_TOO__ (C7, C8): a camp follower struck down is dead, one still on the board when his side lost or left is taken with
      the company's taken; each leaves the camp for good (his help with him), his face on the dead list, his kind back in the town deal */
   /* STAFF 3 11/30 (rule 499, his note 3): a fight won is a deed the camp followers are earned by (the scout's five won against beasts) */

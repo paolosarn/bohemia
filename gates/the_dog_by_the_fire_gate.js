@@ -3,14 +3,16 @@
    THE DOG BY THE FIRE (CAMP FOUR, 12/1/26; the coordinator's round on VAMILY rule 499(f): 'the dog at camp (the guard dog he carries,
    ARMORY's records/target/bb/hounds.json) lying by the fire').
    A dog is an item a man carries on his belt (hounds.json slot 'belt'). When a man of the company carries one, the camp lays it by the
-   fire (slices/bohemia_camp_look.js __THE_DOG_BY_THE_FIRE__): the Shepherd the fight draws, the middle of its fall (flat, head forward),
+   fire (slices/bohemia_camp_look.js __THE_DOG_BY_THE_FIRE__): the Shepherd the fight draws, AT REST (CAMP FIVE 12/4: its own rig sheet,
+   slices/camp_dog/, lying head up by day, asleep at night; it was the middle of its fall, which read as a dead dog),
    facing the fire, at the fight's size, on the side of the fire farthest from his men, the dusk on it at night. The company's save
    carries the belt (engine/bohemia_roster.js company(): belt), the way the fight reads it.
    On the demo, a new valley (PTBTDN), the start's three men saved as his company with the guard dog on DESI's belt, HEAL off a town:
-     D1 BY DAY, BY THE FIRE: the dog drawn, its owner DESI, the fall's middle frame, within two men's heights of the fire, facing it
+     D1 BY DAY, BY THE FIRE: the dog drawn, its owner DESI, lying with its head up, within two men's heights of the fire, facing it
      D2 OFF HIS MEN: no man's foot within half a man's height of it
-     D3 AT NIGHT: the dog drawn with the night's dusk on it
+     D3 AT NIGHT: the dog drawn with the night's dusk on it, asleep (or lifting its head a moment)
      D4 NOBODY CARRIES ONE, NO DOG: the belt empty, the camp made again: no dog drawn
+     D6 THE NIGHT WATCH ON THE GLASS: the man who keeps the watch at night stands whole on the glass, upright and on its side (CAMP FIVE)
      D5 THE SAVE CARRIES THE BELT: BohemiaRoster.company() hands a man's belt (the dog's id) with his gear
    node gates/the_dog_by_the_fire_gate.js [--profile phone_portrait|phone_landscape]   (no flag: both)
    ============================================================================ */
@@ -43,7 +45,8 @@ async function run(profile) {
     await waitFor(() => fr.evaluate(() => { const w = LOOP.frame && LOOP.frame.contentWindow, B = w && w.BohemiaCampBoard, C = w && w.BohemiaCampLook; return !!(B && C && B.state().state === 'in' && !(C.state().pitch && C.state().pitch.on)); }), 60000);
     await sleep(2500);
     const r = await fr.evaluate(() => { const w = LOOP.frame.contentWindow, C = w.BohemiaCampLook, st = C.state(), dn = C.dogNow ? C.dogNow() : null;
-      return { dog: dn, fire: st.fire, night: st.night, hour: st.hour, men: (st.drawnPos || []).filter(m => m.x != null) }; });
+      const v = w.BohemiaSettlement && w.BohemiaSettlement.camp2 ? w.BohemiaSettlement.camp2().view : null;
+      return { dog: dn, fire: st.fire, night: st.night, hour: st.hour, men: (st.drawnPos || []).filter(m => m.x != null), spots: st.spots || [], view: v, iw: w.innerWidth }; });
     r.owner = owner; return r;
   };
   try {
@@ -55,13 +58,20 @@ async function run(profile) {
     /* in the camp's own picture px (the fire's and his men's places, the dog's spot, a man's height) */
     const fx = day.fire ? day.fire.x : null, fy = day.fire ? day.fire.y : null, ph = sh ? sh.manH : 100;
     const dist = sh && fx != null ? Math.hypot(sh.sx - fx, sh.sy - fy) : null, faces = sh && fx != null ? (sh.mirror ? sh.sx < fx : sh.sx >= fx - 1) : false;
-    ok(P + 'D1 BY DAY, BY THE FIRE: the dog drawn, its owner ' + (day.owner || '?') + ', the fall\'s middle frame, within two men\'s heights of the fire, facing it',
-      !!sh && sh.owner === day.owner && sh.frame === 16 && dist != null && dist < 2 * ph && faces && !sh.night, JSON.stringify({ shown: sh, fire: [fx, fy], dist: dist && Math.round(dist), manPx: Math.round(ph), err: day.dog && day.dog.err }));
+    /* RE-AIMED 12/4 by CAMP FIVE (CAMP FOUR's NEXT (2)): the fall's middle frame read as a dog killed in a fight; the dog lies AT REST
+       from its own rig sheet (slices/camp_dog/camp_dog.json): by day head up ('lie'), at night asleep ('rest') with a lift of the head */
+    ok(P + 'D1 BY DAY, BY THE FIRE: the dog drawn, its owner ' + (day.owner || '?') + ', lying with its head up (the rest sheet\'s lie), within two men\'s heights of the fire, facing it',
+      !!sh && sh.owner === day.owner && sh.sheet === 'rest' && sh.clip === 'lie' && dist != null && dist < 2 * ph && faces && !sh.night, JSON.stringify({ shown: sh, fire: [fx, fy], dist: dist && Math.round(dist), manPx: Math.round(ph), err: day.dog && day.dog.err }));
     const near = sh ? day.men.map(m => Math.hypot(m.x - sh.sx, m.y - sh.sy)) : [];
     ok(P + 'D2 OFF HIS MEN: no man\'s foot within half a man\'s height of it', !!sh && near.every(x => x > 0.5 * ph), JSON.stringify(near.map(Math.round)));
     const night = await camp(21, 'guard_dog'), nsh = night.dog && night.dog.shown;
     if (process.env.BOHEMIA_SHOT_DIR) await p.screenshot({ path: path.join(process.env.BOHEMIA_SHOT_DIR, 'dog_night_' + profile + '.png') });
-    ok(P + 'D3 AT NIGHT: the dog drawn with the night\'s dusk on it', !!nsh && nsh.night && night.night, JSON.stringify({ shown: nsh, hour: night.hour }));
+    ok(P + 'D3 AT NIGHT: the dog drawn with the night\'s dusk on it, asleep (or lifting its head a moment)', !!nsh && nsh.night && night.night && nsh.sheet === 'rest' && (nsh.clip === 'rest' || nsh.clip === 'lie'), JSON.stringify({ shown: nsh, hour: night.hour }));
+    /* CAMP FIVE 12/4 (CAMP FOUR's NEXT (3)): the man who keeps the watch at night stands on the glass, his whole body (a man's half-width
+       on the glass, 14 px, in from either side); measured before: x 2 of 390 upright, half off the left edge */
+    const ws = (night.spots || []).filter(q => q.act === 'watch'), vw = night.view, onGlass = ws.map(q => vw ? Math.round(vw.ox + q.x * vw.s) : null);
+    ok(P + 'D6 THE NIGHT WATCH ON THE GLASS: ' + ws.map((q, i) => q.name + ' at ' + onGlass[i] + ' of ' + night.iw).join(', '),
+      ws.length >= 1 && onGlass.every(x => x != null && x >= 14 && x <= night.iw - 14), JSON.stringify({ view: vw, watch: ws }));
     const none = await camp(12, null);
     ok(P + 'D4 NOBODY CARRIES ONE, NO DOG: the belt empty, the camp made again, no dog drawn', !!none.dog && !none.dog.row && !none.dog.shown, JSON.stringify(none.dog));
     if (profile === 'phone_portrait') {

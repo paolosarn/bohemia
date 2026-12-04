@@ -99,15 +99,26 @@
       return false;
     }
     if (!place(0)) { taken = {}; list.forEach(function (L, n) { var c = L.ch.filter(function (x) { return !taken[x.key]; })[0] || L.ch[0]; taken[c.key] = 1; pick[n] = c; }); }
-    var out = {}; list.forEach(function (L, n) { var e = pick[n]; out[L.p.name] = { tier: e.tier, size: e.size, kind: e.kind, twin: e.twin, bb: e.bb, shops: e.shops, open: e.open, tries: e.tries, coastal: e.coastal }; });
+    var out = {}; list.forEach(function (L, n) { var e = pick[n]; out[L.p.name] = { tier: e.tier, size: e.size, kind: e.kind, twin: e.twin, bb: e.bb, shops: e.shops, open: e.open, tries: e.tries, coastal: e.coastal, posts: posts(F, e.twin, seed, L.p.name) }; });
     var ordered = {}; (places || []).forEach(function (p) { if (out[p.name]) ordered[p.name] = out[p.name]; });   /* in the places' own order */
     return ordered;
+  }
+  /* THE WATCH BESIDE A TOWN (CAMP FIVE 12/4, rule 499(f)(h): the dog sold, Battle Brothers first). The military places Battle
+     Brothers builds beside a settlement of its file (town_mix.json posts, written from the record's s5 by
+     tools/bohemia_camp5_town_posts.py), each on its own chance once a game, on a stream of its own so the shops' roll never moves.
+     ['stone_watchtower', ...] in the file's order; [] for a place with none (a village's farms are not posts). A stone watchtower or a
+     fortified outpost puts the war dog on the market (engine/bohemia_shelf_odds.js dogs) */
+  function posts(F, twin, seed, name) {
+    var P = F && F.posts && F.posts.files && F.posts.files[twin]; if (!P) return [];
+    var r = rng(hashStr(seed + ':posts:' + name)), out = [];
+    Object.keys(P).forEach(function (k) { if (r() * 100 < P[k]) out.push(k); });
+    return out;
   }
   /* his words for what a place has, in the town screen's order (the map's memory, his map's held finger) */
   var WORDS = { arms: 'GUNS AND ARMOUR', smith: 'GUNS', armourer: 'ARMOUR', bar: 'BAR', barber: 'BARBER', clinic: 'DOCTOR' };   /* draft:true */
   function words(open) { return (open || []).map(function (k) { return WORDS[k] || String(k).toUpperCase(); }); }
 
-  var API = { roll: roll, build: build, shopsOf: shopsOf, stations: stations, twinOf: twinOf, variety: variety, words: words, WORDS: WORDS, hashStr: hashStr };
+  var API = { roll: roll, build: build, shopsOf: shopsOf, stations: stations, twinOf: twinOf, variety: variety, words: words, WORDS: WORDS, hashStr: hashStr, posts: posts };
   if (HASREQ) module.exports = API;
   root.BohemiaTownMix = API;
 })(typeof window !== 'undefined' ? window : (typeof globalThis !== 'undefined' ? globalThis : this));

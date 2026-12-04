@@ -331,7 +331,7 @@ html.bm-camp-live.boh-phone-on[data-bm-roster]:not(#bm-x) body .who{justify-cont
 <script src="../engine/bohemia_camp.js"></script>
 <script src="bohemia_crew_camp.js"></script>  <!-- STAFF 3 (rule 471(b)): the CAMP row, his card, the stash one hand only; the camp's part of this screen lives in that file -->
 <script src="../engine/bohemia_wages.js"></script>  <!-- RUN TWO [money teaches]: a hired man's night is his food and his pay -->  <!-- RUN TWO [the camp and the retinue]: the stash grows with the cart -->
-<script src="../engine/bohemia_shop_wear.js"></script>  <!-- RUN TWO __WHAT_YOU_BUY_GOES_ON_THE_MAN__ (rule 210): what the shop put on a man -->
+<script src="../engine/bohemia_shop_wear.js"></script>  <script src="../engine/bohemia_dog_belt.js"></script>  <!-- RUN TWO __WHAT_YOU_BUY_GOES_ON_THE_MAN__ (rule 210): what the shop put on a man -->
 <script src="bohemia_ui_materials.js"></script>
 <script>
 (function(){
@@ -476,11 +476,15 @@ var AKEY = 'bohemia.fight.after.v1';
 function afterTheFights(){
   var q = []; try{ q = JSON.parse(localStorage.getItem(AKEY) || '[]') || []; }catch(e){ q = []; }
   if(!q.length) return 0;
-  q.forEach(function(f){ afterFight(f.rows || []);
+  q.forEach(function(f){ afterFight(f.rows || []); dogsFell(f.dogs);   /* CAMP FIVE: a dog the fight lost is off its man's belt */
     (f.rows || []).forEach(function(r){ var m = S.crew.filter(function(x){ return x.name === r.name; })[0]; if(m && m.hurt && r.down && r.injury && !r.main) m.hurt.day0 = f.day | 0; }); });
   try{ localStorage.removeItem(AKEY); }catch(e){}
   saveClimb(); return q.length;
 }
+/* CAMP FIVE 12/4 (rule 499(f), Battle Brothers: 'until the hound is killed or until the battle ends'): a dog killed in a fight is
+   gone for good, off its man's belt here as in the saved files (engine/bohemia_dog_belt.js offMen, the shell's door does the files);
+   one that lived is back on his belt. Returns the names */
+function dogsFell(dogs){ if(!window.BohemiaDogBelt) return 0; return BohemiaDogBelt.offMen(S.crew, dogs).length; }
 /* the days since a fresh wound was taken (by the map's day): it heals them, one healDay a day (PEOPLE's) */
 function healToToday(){
   if(!S.today) return 0; var back = [];
@@ -787,16 +791,16 @@ var CREW_CAMP = { S: S, saveBag: function(){ saveBag(); }, redraw: function(){ d
   faceCanvas: function(m){ return faceCanvas(m); }, itemPic: function(it, px){ return itemPic(it, px); }, shortName: function(it){ return shortName(it); }, face: function(it){ return face(it); }, slots: function(){ return BAG_SLOTS; } };
 /* ==== __ONE_CREW_SCREEN__ (RUN TWO, rule 147(b), Paolo 10/24: 'why is it showing me the crew twice? It should be simplified:
    one face, all the inventory'): each man once, his face on the line and nowhere else; tap him and the screen is him. ==== */
-var SLOT_NAME = {main:'MAIN HAND', off:'OFF HAND', body:'BODY', head:'HEAD', acc:'ACCESSORY', ammo:'AMMO', bag1:'BAG', bag2:'BAG'};
+var SLOT_NAME = {main:'MAIN HAND', off:'OFF HAND', body:'BODY', head:'HEAD', belt:'ACCESSORY', ammo:'AMMO', bag1:'BAG', bag2:'BAG'};   /* CAMP FIVE 12/4: Battle Brothers' accessory slot is the belt (records/target/bb/hounds.json slot), where the dog rides */
 /* __TWO_BAG_SLOTS__ (RUN TWO 10/25, rule 164 item 15; Paolo 10/24 on his PC: 'you can't switch weapon... Battle Brothers has two
    slots to bring shit into combat... it takes up stamina'): Battle Brothers' bag, two slots a man (the wiki's Bags and Belts
    perk adds two more), each holding a weapon or a shield he carries into the fight; COMBAT's fight switches them (its cost is
    COMBAT's). The fight is handed them as gear.bag = [id, id] (engine/bohemia_roster.js company()). */
 var BAG_GEAR = ['bag1', 'bag2'];
-/* ACCESSORY and AMMO keep Battle Brothers' shape around him. MEASURED 10/25: no item of either kind exists in the valley
-   (the market, the spoils and the fight deal weapons, shields, heads and bodies only), so the accessory slot takes nothing
-   yet and says so when tapped; AMMO shows what his gun holds going in (the fight loads every gun full, armOf().rounds),
-   which the main hand carried before. */
+/* ACCESSORY and AMMO keep Battle Brothers' shape around him. MEASURED 10/25: no item of either kind existed in the valley, so the
+   accessory slot took nothing. CAMP FIVE 12/4 (rule 499(f)): the ACCESSORY is his BELT (gear.belt, the key the fight's Unleash and the
+   camp's dog by the fire read): the Guard Dog a market under a watch sells goes on it and comes off it like any piece. AMMO shows what
+   his gun holds going in (the fight loads every gun full, armOf().rounds), which the main hand carried before. */
 var PACK_ICON = {dagger:'w_pistol', mace:'w_pipe', hammer:'w_sledge', crossbow:'w_rifle', firearm:'w_shotgun', throwing:'w_bottles', throwable_item:'w_bottles',
   sword:'w_machete', axe:'w_axe', spear:'w_spear', cleaver:'w_cleaver', flail:'w_chain', polearm:'w_pole'};
 var PACK_ICON1 = {hammer:'own_framing_hammer'}, PACK_ICON2 = {sword:'w_claymore', cleaver:'w_ditch_blade', flail:'w_tow_chain', mace:'w_sledge', spear:'w_pole'};   /* FIXES 11/9 (row 537): the shop's own, word for word */
@@ -805,7 +809,7 @@ function shortName(it){ return it.name.replace(/^(a|an) /,''); }
    his arm does in the fight, read the fight's way (BohemiaRoster.armOf) */
 function armLine(it, long){ return C.armLine ? C.armLine(it, long) : null; }   /* the words live in engine/bohemia_roster.js, so the hall's man reads the same line (10/24) */
 function itemPic(it, px){
-  if(it.trade && it.icon){ var gi = document.createElement('img'); gi.className = 'pk'; gi.alt = ''; gi.src = it.icon; return gi; }   /* __TRADE_GOODS_CARRIED__: a good wears its pack tile */
+  if((it.trade || it.kind === 'dog') && it.icon){ var gi = document.createElement('img'); gi.className = 'pk'; gi.alt = ''; gi.src = it.icon; return gi; }   /* __TRADE_GOODS_CARRIED__: a good wears its pack tile */
   var f = it.kind === 'weapon' && ((((it.hands | 0) || (C.twoHanded && C.twoHanded(it) ? 2 : 1)) === 2 ? PACK_ICON2[it.cls] : PACK_ICON1[it.cls]) || PACK_ICON[it.cls]);   /* FIXES 11/9 (row 537): the object the fight draws */
   if(f){ var im = document.createElement('img'); im.className = 'pk'; im.alt = ''; im.src = 'market_icons/' + f + '.png'; return im; }
   try{ if(window.BohemiaMaterials && BohemiaMaterials.itemIcon){ var ic = BohemiaMaterials.itemIcon(it, px || 26); ic.dataset.id = it.id; return ic; } }catch(e){}
@@ -853,7 +857,7 @@ function lineOf(m){
 /* one of his slots around him: its name in the corner, what he wears (icon and its one number), or the dash */
 function slotEl(m, sl){
   var it = m.gear[sl], both = m.gear.main && C.twoHanded(m.gear.main), d = document.createElement('div');
-  var flat = sl === 'ammo' || sl === 'acc';
+  var flat = sl === 'ammo';   /* CAMP FIVE: the accessory is the belt, a slot like any */
   d.className = 'gslot' + (it ? ' full' : '') + (sl === 'off' && both ? ' both' : '') + (S.pick && S.pick.man === S.sel && S.pick.slot === sl ? ' pick' : '') + (flat ? ' flat' : '');
   d.dataset.slot = sl; if(!flat){ d.dataset.drop = 'gear:' + sl; d.setAttribute('role', 'button'); }
   d.setAttribute('aria-label', m.name + ' ' + SLOT_NAME[sl] + ': ' + (it ? it.name : 'empty'));
@@ -883,7 +887,6 @@ function slotEl(m, sl){
 /* tap his slot: the stash is cut to what fits it; tap it again and what he wears there comes off */
 function tapSlot(sl){
   var m = S.crew[S.sel]; if(!m) return; S.cmp = null; S.ask = null;
-  if(sl === 'acc'){ S.pick = null; say('Nothing in the valley goes on an accessory yet.'); draw(); return; }
   if(sl === 'ammo'){ S.pick = null; var a = m.gear.main && armLine(m.gear.main, true); say(a && a.rounds ? m.name + "'s " + shortName(m.gear.main) + ': ' + a.rounds + '.' : m.name + ' carries no gun that loads.'); draw(); return; }
   if(S.pick && S.pick.man === S.sel && S.pick.slot === sl){ S.pick = null; if(m.gear[sl]){ unequip(sl); return; } draw(); return; }
   S.pick = {man:S.sel, slot:sl}; S.tab = 'all';
@@ -935,7 +938,7 @@ function drawCard(){
   var L = document.createElement('div'); L.className = 'side gear'; ['head','main','body'].forEach(function(sl){ L.appendChild(slotEl(m, sl)); });
   var M = document.createElement('div'); M.className = 'mid'; var rb = rigBody(m, S.sel); if(!rb){ rb = faceCanvas(m); rb.classList.add('big'); } M.appendChild(rb);
   var gb = document.createElement('div'); gb.className = 'bagrow gear bags'; gb.id = 'bags'; BAG_GEAR.forEach(function(sl){ gb.appendChild(slotEl(m, sl)); }); M.appendChild(gb);
-  var R = document.createElement('div'); R.className = 'side gear'; ['acc','off','ammo'].forEach(function(sl){ R.appendChild(slotEl(m, sl)); });
+  var R = document.createElement('div'); R.className = 'side gear'; ['belt','off','ammo'].forEach(function(sl){ R.appendChild(slotEl(m, sl)); });
   doll.appendChild(L); doll.appendChild(M); doll.appendChild(R); el.appendChild(doll);
   /* HIS NUMBERS, or, while a level waits on him, the numbers ARE the level-up (Battle Brothers' plus on each bar) */
   var rl = (m.rolls || [])[0];
@@ -1248,7 +1251,7 @@ function unequip(slot){
    count; he goes in the map's walked list (bohemia.walked.v1, dismissed:true), the very list the nightly bill (crewCount), the
    fight's door (__WHO_YOU_HIRE_FIGHTS__), the enemy's sizing (rosterMen) and the map's marker (mapCrewLooks) already read,
    so his wage stops and he walks off the map; the phone's feed says it. ==== */
-function gearOf(m){ var out = []; ['main','off','body','head','bag1','bag2'].forEach(function(s){ if(m.gear && m.gear[s]) out.push({slot:s, it:m.gear[s]}); }); return out; }
+function gearOf(m){ var out = []; ['main','off','body','head','bag1','bag2','belt'].forEach(function(s){ if(m.gear && m.gear[s]) out.push({slot:s, it:m.gear[s]}); }); return out; }
 function upFind(name){ try{ for(var w = window, k = 0; w && k < 6; k++){ if(w[name]) return w[name];
   var f = w.document && w.document.getElementById('cityFrame'); if(f && f.contentWindow && f.contentWindow[name]) return f.contentWindow[name];
   if(w.parent === w) break; w = w.parent; } }catch(e){} return null; }
@@ -1849,7 +1852,7 @@ function campFigureShow(){ var f = campFigure(); if(f) f.dataset.inCamp = campFi
 window.addEventListener('resize', function(){ try{ if(CAMPBG.c && CAMPBG.fight) setTimeout(function(){ try{ campFightShade(); }catch(e){} }, 60); if(CAMPBG.c && CAMPBG.base){ var dpr = Math.min(2, window.devicePixelRatio || 1); CAMPBG.c.width = Math.round(innerWidth * dpr); CAMPBG.c.height = Math.round(innerHeight * dpr); CAMPBG.dpr = dpr; campAim(true); campFloor(); campPaint(); } }catch(e){} });
 /* ==== end __THE_CREW_SEES_THE_CAMP__ ==== */
 window.BohemiaRosterScreen = {open:open, state:S, held:HELD, camp:CAMPBG, cam:CAM, campMenOnGlass:campMenOnGlass, campManAtPoint:campManAtPoint, campTapOpen:function(x, y){ return campTapOpen(document.elementFromPoint(x, y)); }, campTarget:campTarget, campSpot:campSpot, campLampAt:campLampAt, campWords:campWords, campPick:campPick, formation:formation, afterFight:afterFight, company:company, dayPassed:dayPassed, dismiss:dismiss, choose:choose, step:step, cancel:cancel, order:order};
-window.addEventListener('message', function(e){ var d = e.data||{}; if(d.type === 'BOHEMIA_ROSTER_OPEN'){ S.doorSpoke = true; open(d); } if(d.type === 'BOHEMIA_FIGHT_OVER' && Array.isArray(d.crew)) afterFight(d.crew); if(d.type === 'BOHEMIA_DAY') dayPassed(d.days || 1); });
+window.addEventListener('message', function(e){ var d = e.data||{}; if(d.type === 'BOHEMIA_ROSTER_OPEN'){ S.doorSpoke = true; open(d); } if(d.type === 'BOHEMIA_FIGHT_OVER' && Array.isArray(d.crew)){ afterFight(d.crew); if(dogsFell(d.dogs)){ saveClimb(); draw(); } } if(d.type === 'BOHEMIA_DAY') dayPassed(d.days || 1); });
 document.getElementById('done').addEventListener('click', function(){ post('done', {formation:formation(), company:company()}); say('Back to it.'); });
 Promise.all([C.load(), window.BohemiaStats ? BohemiaStats.load() : null]).then(function(){ LOADED = true; open(S.pending || {}); }).catch(function(err){ say('The company did not load.'); });
 })();

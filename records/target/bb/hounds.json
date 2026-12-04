@@ -42,6 +42,27 @@
   },
   "source": "bb_all/2174_Wardog.txt Behavior: 'Dogs rush the enemy. If they have a choice, they prioritize fleeing units, ranged units, specialists and those who is not engaged in melee'; 'When they flee or die, dogs don't cause morale checks on their allies'; Tips: 'Enemies prioritize brothers over dogs, however will still hit dogs with area attacks'. Paolo 11/30: 'they will auto aggro to hit me, not my dog'"
  },
+ "shops": {
+  "value": {
+   "kennel": {
+    "R": 0,
+    "P": 0.75,
+    "shop": "dogs"
+   },
+   "market": {
+    "R": 60,
+    "P": 1.0,
+    "posts": [
+     "stone_watchtower",
+     "fortified_outpost"
+    ]
+   }
+  },
+  "how": "a dog is on the shelf of a delivery when rand(0, 100) >= R (Battle Brothers' fillStash, 101 outcomes: R 60 is 41 deliveries in 101, R 0 every one); the market rolls once for EACH watch beside the place (each attached place pushes its own row on the market's list), so a place with a stone watchtower and a fortified outpost can have two; P times the dog's worth, then the town's own price (engine/bohemia_stall_prices.js gearBuy, the market's shop: 1)",
+  "source": "bb_all/1033_Hounds.txt: 'Wardogs can occasionally be purchased from ordinary Markets in settlements with Barracks and Stone Watchtower. However, Kennels will offer a number of both unarmored and armored Wardogs... with a regularly refreshed stock'; ARMORY 4's read of the decompiled scripts (records/BOHEMIA_ARMORY_FOUR_THE_SHELF_READS_THE_TOWN_12_1_26.md part one): 'The kennel: the war dog R 0 (always)... at 0.75 times'; 'A stone watchtower or a fortified outpost puts war dogs (R 60)... on the MARKETPLACE'",
+  "ours": "CAMP FIVE 12/4 (rule 499(f)(h), CAMP FOUR's NEXT (1)): the market is the stall every town has (THE STALL); the watch beside a town is rolled once a game from its Battle Brothers twin (records/target/bb/town_mix.json posts). Kennels are small and medium forts only in Battle Brothers and our valley has neither (its forts are large), so no town of ours rolls one yet: the watch is the dog's door. A camp sells none (no post is ever beside a camp)",
+  "draft": true
+ },
  "dogs": [
   {
    "id": "guard_dog",
@@ -75,7 +96,9 @@
    "look": {
     "fight": "slices/fight_rig/beast_feral_dog_shepherd.webp",
     "kg": 32,
-    "note": "the Shepherd already drawn for the fight in our look (the feral dog); BESTIARY dresses our own dog (collar, the company's mark) on it"
+    "note": "the Shepherd already drawn for the fight in our look (the feral dog); BESTIARY dresses our own dog (collar, the company's mark) on it",
+    "icon": "market_icons/a_guard_dog.png",
+    "icon_by": "tools/bohemia_camp5_the_dog_icon.py: the fight's own Shepherd, its standing frame side on, trimmed into a square, no pixel changed"
    },
    "price": {
     "usd": 2500,
@@ -93,10 +116,15 @@
     "never": [
      "camp"
     ],
-    "why": "Battle Brothers: 'Wardogs can occasionally be purchased from ordinary Markets in settlements with Barracks and Stone Watchtower', and kennels (bb_all/1033_Hounds.txt); ours have no barracks: the towns and the forts keep a watch, a camp does not"
+    "why": "Battle Brothers: 'Wardogs can occasionally be purchased from ordinary Markets in settlements with Barracks and Stone Watchtower', and kennels (bb_all/1033_Hounds.txt). CAMP FIVE 12/4: WHERE is the file's 'shops' block (the market of a place with a stone watchtower or a fortified outpost, R 60; a kennel, R 0); the tiers here are where such a watch can stand at all (a town or a fortress, never a camp)"
    },
    "armored": null,
-   "draft": true
+   "draft": true,
+   "worth_bb": {
+    "crowns": 200,
+    "source": "bb_all/1033_Hounds.txt: 'Base Worth value for Wardog is 200'",
+    "ours": "the price above (41) is ECONOMY's one table, the dog at a real trained guard dog's price; Battle Brothers' own 200 would be 20"
+   }
   }
  ],
  "armored_later": {

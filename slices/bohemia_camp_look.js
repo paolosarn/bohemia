@@ -103,7 +103,7 @@
        first, a man to a body, never more than half the company (the rest keep the fire, the watch and the hurt) */
     try { var BD = CB() && boardIn() ? CB().bodies(L) : []; K.bodiesNow = BD;
       if (BD.length && !night) {
-        var free = A.filter(function (e) { return (e.act === 'cook' || e.act === 'clean' || e.act === 'rest') && e.blood >= CL.HURT; }).sort(function (a, b) { return (a.main ? 1 : 0) - (b.main ? 1 : 0); });
+        var free = A.filter(function (e) { return easyAct(e.act) && e.blood >= CL.HURT; }).sort(function (a, b) { return (a.main ? 1 : 0) - (b.main ? 1 : 0); });
         var cap = Math.min(BD.length, FV ? Math.max(1, Math.floor(A.length / 2)) : Math.ceil(A.length / 2)), left = BD.slice();   /* __THE_CAMP_IS_THE_FIGHTS_BOARD__: never more than half (three men: one through the dead, one at a house, the fire kept) */
         free.slice(0, cap).forEach(function (e) { var sp = P[e.i]; if (!sp || !left.length) return;
           left.sort(function (a, b) { return Math.hypot(a.x - sp.x, a.y - sp.y) - Math.hypot(b.x - sp.x, b.y - sp.y); });
@@ -120,7 +120,7 @@
        on the fight's board one man keeps the watch, a man with an easy job and not hurt (never YOU, never a man at the dead); the lookout
        may keep it from a house's wall (below) */
     if (FV && !root.__CAMP_NO_LOOKOUT && A.length >= 2 && !A.some(function (e) { return e.act === 'watch'; })) {
-      var lk = A.filter(function (e) { return !e.main && e.blood >= CL.HURT && (e.act === 'clean' || e.act === 'cook' || e.act === 'rest'); })[0];
+      var lk = A.filter(function (e) { return !e.main && e.blood >= CL.HURT && easyAct(e.act); })[0];
       if (lk) { lk.act = 'watch'; lk.lookout = true; delete lk.body; }
     }
     try { var WL = !root.__CAMP_NO_LEAN && !(root.parent && root.parent.__CAMP_NO_LEAN) && CB() && boardIn() && CB().walls ? CB().walls(L) : [];
@@ -130,7 +130,7 @@
       K.wallsNow = WL;
       if (WL.length && !night) {
         var ok2 = function (e) { return !e.main && e.blood >= CL.HURT; };
-        var pool = A.filter(function (e) { return ok2(e) && (e.act === 'cook' || e.act === 'clean'); });
+        var pool = A.filter(function (e) { return ok2(e) && e.act !== 'rest' && easyAct(e.act); });
         if (FV) pool = pool.concat(A.filter(function (e) { return ok2(e) && e.act === 'watch'; }));   /* __THE_CAMP_IS_THE_FIGHTS_BOARD__: the lookout keeps his watch from a house's wall */
         var looters = A.filter(function (e) { return ok2(e) && e.act === 'loot'; });
         if (!pool.length && looters.length >= 2) pool = [looters[looters.length - 1]];
@@ -160,6 +160,10 @@
     day: [['talk', 'talk', 'smoke', 'cook', 'talk', 'talk'], ['smoke', 'drink', 'cook', 'clean', 'watch', 'sit'], ['drink', 'talk', 'talk', 'smoke', 'clean', 'cook'], ['clean', 'smoke', 'talk', 'talk', 'drink', 'watch']],
     evening: [['sit', 'sit', 'sit', 'talk', 'sit', 'sit'], ['drink', 'talk', 'talk', 'smoke', 'sit', 'sit'], ['talk', 'talk', 'sit', 'drink', 'talk', 'talk'], ['sit', 'smoke', 'drink', 'sit', 'talk', 'talk']] };
   var LIVE_ACTS = { talk: 1, smoke: 1, drink: 1, sit: 1 };
+  /* CAMP FIVE 12/4 (Cn5): an easy job is the pot, the gun, a cut being bound, or one of the scenes a whole man lives (talk, a smoke, a
+     drink, a seat): MEASURED, the camp's three pickers (through the dead, the lookout, the man at a wall) took only the first three, so
+     once his men were whole and living their scenes (THE CREW LIVES) nobody went through the dead or leaned on a house */
+  function easyAct(a) { return a === 'cook' || a === 'clean' || a === 'rest' || !!LIVE_ACTS[a]; }
   function livesActs(F, d, hour) {
     var n = F.length; if (!n) return;
     var band = LIVES[hour < 11 ? 'morning' : hour < 17 ? 'day' : 'evening'], step = d - 1, cur = Math.floor(step / n), k = step % n;
@@ -553,12 +557,22 @@
     var F = folk(), B = ctx.B, I = ctx.I, k = ctx.k, H = ctx.personH * s;
     try { barYou(ctx); } catch (e) {}   /* __THEIR_BARS_AT_A_GLANCE__: YOU, walking */
     var car = K.st.layout.pieces.filter(function (p) { return p.kind === 'carrier'; })[0];
+    /* CAMP FIVE 12/4 (CAMP FOUR's NEXT (4), STAFF 2's note 11/22: 'the set-up does not yet roll them in'): MEASURED, in the set-up every
+       follower walked out of the carrier (the pickup's tailgate) with his cart beside him. Now each pushes his cart in off the road the
+       carrier came in on (from the left, as the carrier rolls), one after another from the moment it rolls until the fire is lit, his
+       cart's wheels the way he goes; his men still climb out of the carrier */
+    var FIX = {}, NF = 0, PLc = K.pitch && K.pitch.on ? K.pitch.plan : null;
+    F.forEach(function (q) { if (q.campFollower && !q.from) FIX[q.follower] = NF++; });   /* each follower's place in the line that rolls in */
+    var FWALK = PLc ? Math.max(600, Math.min(1400, PLc.fire - PLc.roll[0] - 300)) : 0, FSTEP = PLc && NF > 1 ? Math.max(0, (PLc.fire - PLc.roll[0] - 300 - FWALK) / (NF - 1)) : 0;
     F.forEach(function (m, j) {
       var x = m.x, y = m.y, walking = false;
       if (K.pitch && K.pitch.on) { var pl = K.pitch.plan, t = now - K.pitch.t0, a0 = pl.roll[1] + j * 90, a1 = pl.unload[1] + j * 110;
         if (m.from) { a0 = FV_HOLD + j * 160; a1 = a0 + FV_WALK; }   /* __THE_CAMP_IS_THE_FIGHTS_BOARD__: a bar where they won, then they walk to it */
-        var u = Math.max(0, Math.min(1, (t - a0) / Math.max(1, a1 - a0))), o0 = m.from || [car.x + 40, car.y + 30];   /* __THE_CAMP_IS_THE_FIGHTS_BOARD__: from where he stood when it ended */
-        if (u < 1) { walking = true; x = o0[0] + (x - o0[0]) * u; y = o0[1] + (y - o0[1]) * u; if (m.from && t < a0) { walking = false; m.holding = true; } else m.holding = false; } else m.holding = false; }
+        var o0 = m.from || [car.x + 40, car.y + 30];   /* __THE_CAMP_IS_THE_FIGHTS_BOARD__: from where he stood when it ended */
+        if (m.campFollower && !m.from) { a0 = pl.roll[0] + 300 + (FIX[m.follower] | 0) * FSTEP; a1 = a0 + FWALK; o0 = [x - 900, y]; }   /* CAMP FIVE: off the road, behind the carrier */
+        var u = Math.max(0, Math.min(1, (t - a0) / Math.max(1, a1 - a0)));
+        if (u < 1) { walking = true; var ta0 = Math.atan2(y - o0[1], x - o0[0]) * 180 / Math.PI; m.wf = TURNS[(((Math.round((90 - ta0) / 45)) % 8) + 8) % 8];   /* CAMP FIVE: he faces the way he goes in the set-up too */
+          x = o0[0] + (x - o0[0]) * u; y = o0[1] + (y - o0[1]) * u; if (m.from && t < a0) { walking = false; m.holding = true; } else m.holding = false; } else { m.holding = false; m.wf = null; } }
       else m.holding = false;
       /* CAMP FOUR __CAMP_WAITS_FOR_HIM__ (rule 472(b), (d): no pop-in): a man whose place changes (a new job, the hour turning, the drift)
          WALKS there from where he stood, at a walking pace, facing the way he goes, never jumping */
@@ -578,9 +592,10 @@
       m.drawX = x; m.drawY = y;
       var gm = glidePos('m:' + (m.name || m.look), ctx.view.ox + x * s, ctx.view.oy + y * s, now); x = (gm[0] - ctx.view.ox) / s; y = (gm[1] - ctx.view.oy) / s;   /* he slides with the turn, still doing what he does */
       list.push({ y: y + (m.act === 'lie' || m.act === 'sleep' ? 6 : 0), man: m.slot, draw: function () {
-        if (m.campFollower) campCart(cx, ctx, m, x, y, s, H, 'back', now);   /* __THE_STAFF_PUSH_A_CART__: his cart by him */
+        var cf = walking && m.wf ? m.wf : m.face;   /* CAMP FIVE: pushed, his cart faces the way he goes */
+        if (m.campFollower) campCart(cx, ctx, m, x, y, s, H, 'back', now, cf);   /* __THE_STAFF_PUSH_A_CART__: his cart by him */
         drawMan(cx, ctx, m, x, y, walking, now, s, k, H, B, I, z);
-        if (m.campFollower) campCart(cx, ctx, m, x, y, s, H, 'front', now);
+        if (m.campFollower) campCart(cx, ctx, m, x, y, s, H, 'front', now, cf);
         else { var bo = barOf(m); if (bo) barQ(m.main ? 'YOU' : (m.name || m.look), ctx.view.ox + x * s, ctx.view.oy + y * s, (m.act === 'lie' || m.act === 'sleep') ? H * .42 : H, bo.b, bo.a); } } });   /* __THEIR_BARS_AT_A_GLANCE__, under his line, his number now (barOf) */
     });
   }
@@ -609,15 +624,16 @@
     return CARTS.state === 2 ? CARTS.j : null;
   }
   function campCartIm(file) { var im = CARTS.im[file]; if (!im) { im = CARTS.im[file] = new Image(); im.src = 'fight_rig/' + file; } return im.complete && im.naturalWidth ? im : null; }
-  function campCart(cx, ctx, m, x, y, s, H, which, now) {
+  function campCart(cx, ctx, m, x, y, s, H, which, now, face) {
+    face = face || m.face;
     var CC = up('BohemiaCamp'), c = CC && CC.cartOf ? CC.cartOf(m.follower) : null, J = campCartMeta(); if (!c || !J) return;
-    var KD = J.kinds[c.id] || J.kinds.shopping_cart, set = KD && (KD.cells[c.load] || KD.cells.gear), q = set && set[m.face] && set[m.face][which]; if (!q) return;
+    var KD = J.kinds[c.id] || J.kinds.shopping_cart, set = KD && (KD.cells[c.load] || KD.cells.gear), q = set && set[face] && set[face][which]; if (!q) return;
     var im = campCartIm(KD.file); if (!im) return;
     var src = K.st && K.st.night && ctx.duskOf ? ctx.duskOf({ im: im }) : im, z0 = H / 98, fx = ctx.view.ox + x * s, fy = ctx.view.oy + y * s;
     cx.save(); cx.imageSmoothingEnabled = false;
     cx.drawImage(src, q[0], q[1], q[2], q[3], Math.round(fx + (q[4] - J.foot[0]) * z0), Math.round(fy + (q[5] - J.foot[1]) * z0), Math.round(q[2] * z0), Math.round(q[3] * z0));
     cx.restore();
-    (root.__CAMP_CARTS || (root.__CAMP_CARTS = {}))[m.follower] = { kind: c.id, load: c.load, face: m.face, which: which, at: now };
+    (root.__CAMP_CARTS || (root.__CAMP_CARTS = {}))[m.follower] = { kind: c.id, load: c.load, face: face, which: which, at: now, x: Math.round(x), y: Math.round(y), pitch: !!(K.pitch && K.pitch.on) };
   }
   /* ==== CAMP FOUR __THE_DOG_BY_THE_FIRE__ (the coordinator's round 12/1 on VAMILY rule 499(f): 'the dog at camp (the guard dog he carries,
      ARMORY's records/target/bb/hounds.json) lying by the fire'). A dog is an item a man carries on his belt (hounds.json slot 'belt',
@@ -627,11 +643,15 @@
      fire, at the fight's own size beside his men (a man 98 px on the rig's ruler, ZK), breathing, the dusk on it at night. Its side of
      the fire is the open one: the spot farthest from every man's place. Dead in a fight, it is gone for good (the fight takes it off his
      belt): no dog here. window.__CAMP_NO_DOG = none drawn. ==== */
-  var DOG = { state: 0, h: null, rig: null, im: {}, at: 0, row: null, spot: null, spotKey: null };
+  /* CAMP FIVE 12/4 (CAMP FOUR's NEXT (2), rule 499(f)): the fall's frame read as a dog killed in a fight. The dog AT REST: the same
+     Shepherd posed lying and rendered by DIRECTION's rig (slices/camp_dog/camp_dog.json, tools/bohemia_camp5_the_dog_at_rest.py): by
+     day it lies with its HEAD UP (the head turns now and then); at night it SLEEPS, head down on its paws, and every so often lifts
+     its head for a few seconds, then lays it down again. No rest sheet: the fall's middle frame, as before. */
+  var DOG = { state: 0, h: null, rig: null, rest: null, im: {}, at: 0, row: null, spot: null, spotKey: null };
   function dogData() {
     if (!DOG.state) { DOG.state = 1;
-      try { Promise.all(['../records/target/bb/hounds.json', 'fight_rig/fight_rig.json'].map(function (u) { return fetch(u).then(function (r) { return r.ok ? r.json() : null; }, function () { return null; }); }))
-        .then(function (a) { DOG.h = a[0]; DOG.rig = a[1]; DOG.state = a[0] && a[1] && a[1].looks ? 2 : 3; }, function () { DOG.state = 3; }); } catch (e) { DOG.state = 3; } }
+      try { Promise.all(['../records/target/bb/hounds.json', 'fight_rig/fight_rig.json', 'camp_dog/camp_dog.json'].map(function (u) { return fetch(u).then(function (r) { return r.ok ? r.json() : null; }, function () { return null; }); }))
+        .then(function (a) { DOG.h = a[0]; DOG.rig = a[1]; DOG.rest = a[2] && a[2].looks ? a[2] : null; DOG.state = a[0] && a[1] && a[1].looks ? 2 : 3; }, function () { DOG.state = 3; }); } catch (e) { DOG.state = 3; } }
     return DOG.state === 2 ? DOG : null;
   }
   function campDog() {   /* the dog his company carries (read once a second), or null */
@@ -640,12 +660,23 @@
     if (now - DOG.at < 1000) return DOG.row; DOG.at = now; DOG.row = null;
     var dogs = (D.h.dogs || []).reduce(function (o, d) { if (d && d.id) o[d.id] = d; return o; }, {}), slot = (D.h.slot && D.h.slot.value) || 'belt';
     var men = []; try { men = JSON.parse(root.localStorage.getItem('bohemia.company.v1') || '[]') || []; } catch (e) { men = []; }
+    /* CAMP FIVE 12/4: a dog the town's stall put on a man (engine/bohemia_shop_wear.js, rule 210) is on him here before the crew screen
+       has ever opened: the shop's lines over the hand-over, and with no hand-over yet the town's one company list (shopCrew) */
+    try { if (!men.length && typeof root.shopCrew === 'function') men = root.shopCrew() || []; else if (root.BohemiaShopWear) root.BohemiaShopWear.apply(men, true); } catch (e) {}
     for (var i = 0; i < men.length; i++) { var m = men[i]; if (!m || m.dead || !m.gear) continue; var b = m.gear[slot], id = typeof b === 'string' ? b : b && b.id;
       if (id && dogs[id]) { var key = String((dogs[id].look && dogs[id].look.fight) || '').split('/').pop().replace(/\.webp$/, ''), R = D.rig.looks[key];
-        if (R) { DOG.row = { id: id, name: dogs[id].name, owner: m.name || '', look: key, R: R }; break; } } }
+        if (R) { DOG.row = { id: id, name: dogs[id].name, owner: m.name || '', look: key, R: R, rest: (DOG.rest && DOG.rest.looks[key]) || null }; break; } } }
     return DOG.row;
   }
-  function dogIm(file) { var im = DOG.im[file]; if (!im) { im = DOG.im[file] = new Image(); im.src = 'fight_rig/' + file; } return im.complete && im.naturalWidth ? im : null; }
+  function dogIm(file, dir) { var im = DOG.im[file]; if (!im) { im = DOG.im[file] = new Image(); im.src = (dir || 'fight_rig/') + file; } return im.complete && im.naturalWidth ? im : null; }
+  /* what the dog at rest is doing now: by day 'lie' (the head up, its two keys a turn of the head every 5 s); at night 'rest' (asleep,
+     the tail's two keys every 7 s), the head lifted ('lie') for 3 s of every 23 (a dog wakes at a sound and settles again) */
+  function dogPose(dg, now, night) {
+    var C = dg.rest.clips || {}, lie = C.lie || [0], rest = C.rest || lie;
+    if (!night) return { clip: 'lie', col: lie[Math.floor(now / 5000) % lie.length] };
+    var up = (now % 23000) < 3000;
+    return up ? { clip: 'lie', col: lie[0] } : { clip: 'rest', col: rest[Math.floor(now / 7000) % rest.length] };
+  }
   function dogSpot(fire, personH) {   /* beside the fire, on the side farthest from his men's places; kept for the layout */
     var key = K.st.key + '|' + fire.x + ',' + fire.y; if (DOG.spotKey === key && DOG.spot) return DOG.spot;
     var u = personH / 100, best = null, SP = K.st.spots || {}, taken = Object.keys(SP).map(function (k) { return SP[k]; }).filter(function (q) { return q && q.x != null; }).map(function (q) { return [q.x, q.y]; });
@@ -656,8 +687,11 @@
     DOG.spot = best; DOG.spotKey = key; return best;
   }
   function drawDog(cx, ctx, dg, sp, now) {
-    var R = dg.R, im = dogIm(R.file); if (!im || !DOG.rig) return;
-    var row = Math.max(0, (DOG.rig.dirs || []).indexOf('W')), fall = (R.clips && R.clips.fall) || [], col = fall.length ? fall[Math.floor((fall.length - 1) / 2)] : 0;
+    var night = !!(K.st && K.st.night), RS = dg.rest, rim = RS ? dogIm(RS.file, 'camp_dog/') : null, ps = null;
+    var R = rim ? RS : dg.R, im = rim || dogIm(R.file); if (!im || !DOG.rig) return;
+    var dirs = (rim && DOG.rest.dirs) || DOG.rig.dirs || [], row = Math.max(0, dirs.indexOf('W')), fall = (dg.R.clips && dg.R.clips.fall) || [], col;
+    if (rim) { ps = dogPose(dg, now, night); col = ps.col; }
+    else col = fall.length ? fall[Math.floor((fall.length - 1) / 2)] : 0;
     var s = ctx.s || ctx.view.s || 1, z0 = ctx.personH * s / ZK, fx = ctx.view.ox + sp.x * s, fy = ctx.view.oy + sp.y * s, br = 1 + 0.03 * Math.sin(now / 1600 * Math.PI);   /* a dog at rest breathes about 20 a minute */
     var src = K.st && K.st.night && ctx.duskOf ? ctx.duskOf({ im: im }) : im;
     cx.save(); cx.imageSmoothingEnabled = false;
@@ -665,7 +699,8 @@
     cx.translate(fx, fy); if (sp.mirror) cx.scale(-1, 1); cx.scale(1, br);
     cx.drawImage(src, col * R.w, row * R.h, R.w, R.h, Math.round(-R.foot[0] * z0), Math.round(-R.foot[1] * z0), Math.round(R.w * z0), Math.round(R.h * z0));
     cx.restore();
-    K.dogShown = { id: dg.id, owner: dg.owner, x: Math.round(fx), y: Math.round(fy), sx: Math.round(sp.x), sy: Math.round(sp.y), manH: Math.round(ctx.personH), frame: col, row: row, mirror: !!sp.mirror, night: !!(K.st && K.st.night), at: now };
+    K.dogShown = { id: dg.id, owner: dg.owner, x: Math.round(fx), y: Math.round(fy), sx: Math.round(sp.x), sy: Math.round(sp.y), manH: Math.round(ctx.personH), frame: col, row: row, mirror: !!sp.mirror, night: !!(K.st && K.st.night), at: now,
+                   sheet: rim ? 'rest' : 'fall', clip: ps ? ps.clip : 'fall', h: Math.round(R.h * z0) };
   }
   /* ==== end __THE_DOG_BY_THE_FIRE__ ==== */
   /* STAFF 2 (rule 482, 'the cart reads from every camera'): the same cart laid anywhere a camp person stands, at screen coordinates

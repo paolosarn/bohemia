@@ -10038,8 +10038,26 @@ GATES = [
     ('THE DOG BY THE FIRE', ['node', 'gates/the_dog_by_the_fire_gate.js'],
      "CAMP FOUR gate, 12/1, VAMILY rule 499(f) (the coordinator's round: the guard dog he carries, ARMORY's records/target/bb/hounds.json, "
      "lying by the fire). The demo upright and on its side, the start's men saved as his company with the guard dog on a man's belt, HEAL "
-     "off a town: the dog drawn by the fire (its owner, the fall's middle frame, within two men's heights, facing it), off his men, at "
-     "night with the dusk; no belt, no dog; BohemiaRoster.company() hands the belt with his gear. about 4 min", True),
+     "off a town: the dog drawn by the fire (its owner, AT REST from its own rig sheet since CAMP FIVE 12/4: head up by day, asleep at "
+     "night, within two men's heights, facing it), off his men, at night with the dusk; the night watch whole on the glass (CAMP FIVE); "
+     "no belt, no dog; BohemiaRoster.company() hands the belt with his gear. about 4 min", True),
+    ('THE DOG FOR SALE', ['node', 'gates/the_dog_for_sale_gate.js'],
+     "CAMP FIVE gate, 12/4, VAMILY rule 499(f)(h) (his note 5, the dog on his belt; Battle Brothers first: 'Wardogs can occasionally be "
+     "purchased from ordinary Markets in settlements with Barracks and Stone Watchtower'). Static: the watch beside a town is the record's "
+     "own table (town_mix.json posts), rolled on its own stream (no town's shops move), the market R 60 for each watch (41 in 101), a "
+     "kennel R 0 at 0.75; a dog goes on the belt and a dog killed in a fight comes off it in every saved file. The town screen alone: a "
+     "fortress with a stone watchtower sells the Guard Dog at THE STALL with its picture, two taps buy it, the crew screen puts it on "
+     "ACCESSORY, the next fight hands him LET GO, a fallen dog leaves the belt. The demo: a fort with a watch sells it onto YOU's belt. "
+     "about 3 min", True),
+    ('THE FOLLOWERS ROLL IN', ['node', 'gates/the_followers_roll_in_gate.js'],
+     "CAMP FIVE gate, 12/4, rule 471 (STAFF 2's 'the set-up does not yet roll them in', CAMP FOUR's NEXT). The demo upright, the cook and "
+     "the blacksmith hired, HEAL by day: in the set-up each follower pushes his cart in off the road the carrier came in on (first drawn "
+     "left of his spot, facing east while it rolls, moving toward it), one after another (the cook first), and stands at his spot facing "
+     "his work when it is done. about 2 min", True),
+    ('HEAL IS WARM OFF A FIGHT', ['node', 'gates/heal_is_warm_off_a_fight_gate.js'],
+     "CAMP FIVE gate, 12/4, rule 482 ('HEAL never slow', CAMP FOUR's NEXT 'HEAL cold'). The demo upright, two men hurt with no fight: "
+     "the map asks the shell's warm-up the first time it is quiet with a man mending (once a page load), HEAL takes the page read ahead "
+     "(the board's warm), the camp drawn; planted __HEAL_COLD reads it cold (both times printed). about 2 min", True),
     ('THE CAMP RESTS ON THE KEY', ['node', 'gates/the_camp_rests_on_the_key_gate.js'],
      "CAMP FOUR gate, 11/28, VAMILY rule 480(c) (the routine 'camp at night smooth'), rule 495. The demo upright and on its side, CPU 4x, "
      "the GPU canvas, the camp at 21:00 at rest: the screen draws the camp once a key of the beat and skips the rest (BohemiaCampLook.rests, "

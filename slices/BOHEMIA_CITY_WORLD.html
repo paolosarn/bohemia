@@ -42438,6 +42438,9 @@ window.townClockLine = townClockLine;
 function townMixOpen(name){ try { if (typeof FOG !== 'undefined' && FOG && !FOG.on) return null; } catch (_e) {} var A = townMixAll(), e = A && A[name]; return e ? e.open.slice() : null; }
 /* every shop the place rolled, the ones no town opens yet among them (dogs, training): what a shelf reads (ARMORY's dog) */
 function townMixShops(name){ if (!townMixOpen(name)) return null; var e = townMixAll()[name]; return Object.keys(e.shops).sort(); }
+/* CAMP FIVE 12/4 (rule 499(f)(h), the dog sold): the watch beside the place, its stone watchtower or fortified outpost among them (the
+   roll's posts, engine/bohemia_town_mix.js): a market under a watch sells the war dog (engine/bohemia_shelf_odds.js dogs) */
+function townMixPosts(name){ if (!townMixOpen(name)) return null; var e = townMixAll()[name]; return (e.posts || []).slice(); }
 function loopTownAt(x, y, r){
   var bs = null; try{ bs = (typeof ctBases === 'function') ? ctBases() : null; }catch(_e){}
   if(!bs) return null;
@@ -42464,7 +42467,7 @@ function loopPostOpen(){
   try{ var __mx = townMixOpen(t.name); if(__mx && window.BohemiaHisMap && BohemiaHisMap.shopsSeen) BohemiaHisMap.shopsSeen(t.name, __mx, [t.x, t.y]); }catch(_e){}   /* WORLD 19 (rule 503): his map remembers what this town had */
   try{ if(window.BohemiaHisMap && BohemiaHisMap.visitedSeen) BohemiaHisMap.visitedSeen(t.name, loopDay(), [t.x, t.y]); }catch(_e){}   /* WORLD 19 (rule 504(a)): the day he was here, for what comes in since */
   try{ LOOP.frame.contentWindow.postMessage({ type: 'BOHEMIA_SETTLEMENT_OPEN',
-    place: { name: t.name, tier: t.tier, district: dist || 'commercial', block: [t.x, t.y], mix: townMixOpen(t.name), shops: townMixShops(t.name), mixFor: t.name },   /* WORLD 19 (rule 503): its own shops (mix: the doors it opens; shops: all it rolled) */
+    place: { name: t.name, tier: t.tier, district: dist || 'commercial', block: [t.x, t.y], mix: townMixOpen(t.name), shops: townMixShops(t.name), mixFor: t.name, posts: townMixPosts(t.name) },   /* WORLD 19 (rule 503): its own shops (mix: the doors it opens; shops: all it rolled) */
     batteries: loopBats(), contracts: LOOP.held.map(function(c){ return c.id; }), hired: {},
     /* WORLD [eyes: a done job comes back] (EYES line 114, k24: 'Bring the Salcedo family home' paid, and the same board offered it again
        at once): every job he finished, so the town's board never offers a deed already done (the phone already skips them) */
@@ -42803,6 +42806,7 @@ function healPaint(b){
   var t = 'HEAL: make camp.  ' + sum.says; if(b.title !== t) b.title = t;
   b.dataset.blood = String(Math.round(sum.blood * 1000) / 1000); b.dataset.armour = String(Math.round(sum.armour * 1000) / 1000);
   window.__HEAL = { blood: sum.blood, armour: sum.armour, hp: sum.hp, hpMax: sum.hpMax, arm: sum.arm, armMax: sum.armMax, men: sum.men, tape: sum.tape, at: Date.now() };
+  healWarmFirst(sum);   /* CAMP FIVE: HEAL read ahead the first time a man is mending on the quiet map */
 }
 window.addEventListener('bohemia:condition', function(){ try{ healPaint(); }catch(_e){} });
 /* ==== /__THE_HEAL_BUTTON__ ==== */
@@ -42825,6 +42829,16 @@ function campBtnPaint(){
     document.body.appendChild(b); }
   b.style.display = campOnMap() && !CAMP.on ? 'flex' : 'none';
   if (b.style.display !== 'none') try{ healPaint(b); }catch(_e){}   /* __THE_HEAL_BUTTON__: the bar is the company now */
+}
+/* CAMP FIVE 12/4 (CAMP FOUR's NEXT (4), 'HEAL cold'): the shell reads the camp's page ahead for HEAL after a fight's LEAVE with a man
+   mending (campWarmLater, CAMP FOUR's 11/27s); a game picked up with CONTINUE, or a man hurt off a fight, met HEAL with nothing read,
+   cold. The first time this page is on the quiet map with a man mending, the map asks the same warm-up, once a page load (its own ten
+   minutes and 'every man whole' still let it go; it is never asked again here, so they hold). window.__HEAL_COLD: the way it was. */
+var HEAL_WARM_ASKED = false;
+function healWarmFirst(c){
+  if (HEAL_WARM_ASKED || CAMP.on || !campOnMap() || !c || c.done) return;
+  var P = window.parent; if (!P || P === window || typeof P.campWarmLater !== 'function') return;
+  HEAL_WARM_ASKED = true; try{ P.campWarmLater(); }catch(_e){}
 }
 setInterval(function(){ try{ campBtnPaint(); }catch(_e){} }, 400);
 /* T, Battle Brothers' make-camp key (UI's map of keys left it unbound for want of a camp) */

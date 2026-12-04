@@ -1,0 +1,37 @@
+{
+ "_about": "CAMP FIVE 12/4 (rule 499(f)): the guard dog at rest by the camp's fire, the fight's own Shepherd posed lying (head up) and asleep (head down) and rendered by DIRECTION's master rig; tools/bohemia_camp5_the_dog_at_rest.py",
+ "dirs": [
+  "S",
+  "SE",
+  "E",
+  "NE",
+  "N",
+  "NW",
+  "W",
+  "SW"
+ ],
+ "looks": {
+  "beast_feral_dog_shepherd": {
+   "file": "beast_feral_dog_shepherd_rest.webp",
+   "w": 81,
+   "h": 75,
+   "foot": [
+    42,
+    53
+   ],
+   "clips": {
+    "lie": [
+     0,
+     1
+    ],
+    "rest": [
+     2,
+     3
+    ]
+   },
+   "rig": "records/target/combat/rig/camp_dog_rest/rig.json",
+   "model": "reference/models/bohemia/own_body/feral_dog_shepherd.glb",
+   "by": "tools/bohemia_camp5_the_dog_at_rest.py"
+  }
+ }
+}

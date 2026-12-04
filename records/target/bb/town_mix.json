@@ -1210,5 +1210,162 @@
   "_why": "a size and kind Battle Brothers never wrote (its 46 northern files have no large mining village): the data names the file that stands in, the nearest in what it keeps",
   "large_mining_village": "large_snow_village",
   "_large_mining_village": "Battle Brothers' mining village stops at medium; its large neighbour that keeps a smith is the snow village (armorer or weaponsmith 50/50, a temple and a tavern always)"
+ },
+ "posts": {
+  "_why": "CAMP FIVE 12/4 (rule 499(f)(h): the dog sold, Battle Brothers first). The military places Battle Brothers builds beside a settlement, each file's chance after its cap (records/BOHEMIA_BATTLE_BROTHERS_THE_TOWN_MIX_12_1_26.md s5, written by tools/bohemia_camp5_town_posts.py). Rolled once a game, each on its own chance (the record gives each one's chance, not how they fall together), on its own stream so the shops' roll never moves (engine/bohemia_town_mix.js posts). A stone watchtower or a fortified outpost puts the war dog on the market (records/target/bb/hounds.json shops). The farms and mines beside a town are not rolled here: each adds 3% to the town's prices (Battle Brothers' Game Guide), ECONOMY's call",
+  "source": "records/BOHEMIA_BATTLE_BROTHERS_THE_TOWN_MIX_12_1_26.md section 5",
+  "words": {
+   "wooden_watchtower": "a wooden watchtower",
+   "stone_watchtower": "a stone watchtower",
+   "fortified_outpost": "a fortified outpost",
+   "militia_trainingcamp": "a militia camp",
+   "draft": true
+  },
+  "files": {
+   "large_coast_fort": {
+    "stone_watchtower": 80,
+    "fortified_outpost": 70
+   },
+   "large_farm_fort": {
+    "fortified_outpost": 80,
+    "stone_watchtower": 70
+   },
+   "large_farming_village": {
+    "wooden_watchtower": 85,
+    "militia_trainingcamp": 65
+   },
+   "large_fishing_village": {
+    "militia_trainingcamp": 75,
+    "wooden_watchtower": 75
+   },
+   "large_forest_fort": {
+    "fortified_outpost": 80,
+    "stone_watchtower": 70
+   },
+   "large_lumber_village": {
+    "militia_trainingcamp": 75,
+    "wooden_watchtower": 75
+   },
+   "large_mountains_fort": {
+    "stone_watchtower": 80
+   },
+   "large_snow_fort": {
+    "fortified_outpost": 80,
+    "stone_watchtower": 70
+   },
+   "large_snow_village": {
+    "militia_trainingcamp": 75,
+    "wooden_watchtower": 75
+   },
+   "large_steppe_fort": {
+    "fortified_outpost": 80,
+    "stone_watchtower": 70
+   },
+   "large_steppe_village": {
+    "wooden_watchtower": 80,
+    "militia_trainingcamp": 70
+   },
+   "large_swamp_village": {
+    "wooden_watchtower": 80,
+    "militia_trainingcamp": 70
+   },
+   "large_tundra_fort": {
+    "fortified_outpost": 85,
+    "stone_watchtower": 65
+   },
+   "large_tundra_village": {
+    "militia_trainingcamp": 80,
+    "wooden_watchtower": 70
+   },
+   "medium_coast_fort": {
+    "stone_watchtower": 38,
+    "fortified_outpost": 25
+   },
+   "medium_farm_fort": {
+    "fortified_outpost": 80,
+    "stone_watchtower": 70
+   },
+   "medium_farming_village": {
+    "wooden_watchtower": 16
+   },
+   "medium_fishing_village": {
+    "wooden_watchtower": 16
+   },
+   "medium_forest_fort": {
+    "stone_watchtower": 85,
+    "fortified_outpost": 65
+   },
+   "medium_lumber_village": {
+    "wooden_watchtower": 16
+   },
+   "medium_mining_village": {
+    "wooden_watchtower": 25
+   },
+   "medium_mountains_fort": {
+    "stone_watchtower": 75
+   },
+   "medium_snow_fort": {
+    "stone_watchtower": 85,
+    "fortified_outpost": 65
+   },
+   "medium_snow_village": {
+    "wooden_watchtower": 25
+   },
+   "medium_steppe_fort": {
+    "stone_watchtower": 85,
+    "fortified_outpost": 65
+   },
+   "medium_steppe_village": {
+    "wooden_watchtower": 16
+   },
+   "medium_swamp_fort": {
+    "stone_watchtower": 85,
+    "fortified_outpost": 65
+   },
+   "medium_swamp_village": {
+    "wooden_watchtower": 17
+   },
+   "medium_tundra_fort": {
+    "stone_watchtower": 85,
+    "fortified_outpost": 65
+   },
+   "medium_tundra_village": {
+    "wooden_watchtower": 9
+   },
+   "small_coast_fort": {
+    "wooden_watchtower": 50
+   },
+   "small_farm_fort": {
+    "wooden_watchtower": 25
+   },
+   "small_farming_village": {},
+   "small_fishing_village": {},
+   "small_forest_fort": {
+    "wooden_watchtower": 25
+   },
+   "small_lumber_village": {},
+   "small_mining_village": {},
+   "small_mountains_fort": {
+    "wooden_watchtower": 25
+   },
+   "small_snow_fort": {
+    "wooden_watchtower": 25
+   },
+   "small_snow_village": {
+    "wooden_watchtower": 25
+   },
+   "small_steppe_fort": {
+    "wooden_watchtower": 25
+   },
+   "small_steppe_village": {},
+   "small_swamp_fort": {
+    "wooden_watchtower": 25
+   },
+   "small_swamp_village": {},
+   "small_tundra_fort": {
+    "wooden_watchtower": 25
+   },
+   "small_tundra_village": {}
+  }
  }
 }

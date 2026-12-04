@@ -373,7 +373,7 @@ html body #sheet .hire .hstats span.up{color:#0f2a06;font-weight:bold}html body 
 <script src="../engine/bohemia_followers.js"></script>
 <script src="../engine/bohemia_place.js"></script>
 <script src="../engine/bohemia_scavenge.js"></script>
-<script src="../engine/bohemia_shelf_odds.js"></script>  <!-- ARMORY 4 (rule 503): the shelf reads the town's own shops; a piece with Battle Brothers' own rarity rolls its own -->
+<script src="../engine/bohemia_shelf_odds.js"></script>  <script src="bohemia_dog_stall.js"></script>  <!-- ARMORY 4 (rule 503): the shelf reads the town's own shops; a piece with Battle Brothers' own rarity rolls its own -->
 <script src="../engine/bohemia_goodbros.js"></script>
 <script src="../engine/bohemia_names.js"></script>  <!-- PEOPLE [the names wired in]: every recruit and keeper named from the county's mix, the name reads as the face -->
 <script src="../engine/bohemia_arrivaltraits.js"></script>
@@ -818,6 +818,8 @@ function restock(){
   try{ var OWh = OWAY(); if(OWh){ OWh.homeOr(S.place.name); S.ownShelf = armour ? OWh.shelfFor(S.place.name) : [];   /* ARMORY 4 (rule 503): a home town with no armour shop shows none of it */
     S.ownShelf.slice().reverse().forEach(function(id){ var k = null, r = null; ['body', 'head', 'shields'].forEach(function(kk){ (BB.armor[kk] || []).forEach(function(x){ if(x.id === id){ k = kk; r = x; } }); });
       if(r && !S.stock.armourer.some(function(it){ return it.id === id; })){ var it = armourItem(k, r); it.own = true; S.stock.armourer.unshift(it); } }); } }catch(e){}
+  /* CAMP FIVE (rule 499(f)(h)): the watch's dog, Battle Brothers' way (slices/bohemia_dog_stall.js), sold at THE STALL, priced below */
+  S.stock.dogs = (window.BohemiaDogStall && typeof DOG_STALL !== 'undefined') ? BohemiaDogStall.stock(DOG_STALL) : [];
   /* a trait moves every price on the shelves, never below one battery */
   var rp = relPrice();
   for(var sk in S.stock) S.stock[sk].forEach(function(it){ it.base = it.price; it.price = gearPrice(sk, it.base); });   /* the town's size and the shop's own (ECONOMY SIX, rule 503) */
@@ -881,7 +883,7 @@ function ownIcon(id){ if(!OWN_MODEL[id]) return null; var im = document.createEl
 function iconTile(it, onTap, sub, money){
   var b = document.createElement('button'); b.className = 'slot' + (it ? ' full' : '');
   if(it){
-    var pk = it.kind === 'weapon' && !it.own ? weaponPack(it) : it.kind === 'weapon' ? ownIcon(it.id) : it.trade && it.icon ? tradeIcon(it) : null;   /* __TRADE_GOODS_CARRIED__: a good wears its pack tile */   /* __THE_ARMORY__: a piece of the valley's own wears its own drawn icon, never its family's pack tile */
+    var pk = it.kind === 'weapon' && !it.own ? weaponPack(it) : it.kind === 'weapon' ? ownIcon(it.id) : (it.trade || it.kind === 'dog') && it.icon ? tradeIcon(it) : null;   /* __TRADE_GOODS_CARRIED__: a good wears its pack tile */   /* __THE_ARMORY__: a piece of the valley's own wears its own drawn icon, never its family's pack tile */
     if(pk){ if(it.id) pk.dataset.of = it.id; b.appendChild(pk); } else { var g = document.createElement('i'); g.textContent = GLYPH[it.kind] || '◆'; b.appendChild(g); }   /* __EACH_SLOT_ITS_OWN_PICTURE__ (UI FIVE 11/22, rule 474): the picture names the piece it was made for (data-of: a data-id here made the weapon card stop at the picture and lose the piece's name, rule 477) */
     /* EYES [eyes: three pistols] (rule 150): a tile says the name its card says ('good pistol', 'beat-up pistol'), two lines at most */
     var n = document.createElement('span'); n.className = 'nm2'; n.textContent = it.name.replace(/^(a|an) /,''); b.appendChild(n);
@@ -1289,9 +1291,9 @@ function wearBought(it, m, w){
   try{ var hd = ls('bohemia.hired.v1', []); if(!m.main && Array.isArray(hd) && hd.some(function(h){ return h && h.name === m.name; }) && W){ hd.forEach(function(h){ if(h && h.name === m.name && !h.gear) h.gear = {}; }); W.apply(hd, true, [line]); localStorage.setItem('bohemia.hired.v1', JSON.stringify(hd)); } }catch(e){}
   try{ var cl = ls('bohemia.climb.v1', null), key = cl && (cl[m.name] ? m.name : null); if(key && cl[key].gear && W){ var one = [{name:m.name, main:!!m.main, gear:cl[key].gear}]; W.apply(one, false, [line]); cl[key].gear = one[0].gear; localStorage.setItem('bohemia.climb.v1', JSON.stringify(cl)); } }catch(e){}
   var you = !!m.main, who = manWord(m), Who = who.charAt(0).toUpperCase() + who.slice(1), his = you ? 'Your' : 'His';
-  var verb = it.kind === 'weapon' ? (it.hands === 2 ? (you ? ' take the ' : ' takes the ') : (you ? ' carry the ' : ' carries the ')) : (you ? ' wear the ' : ' wears the ');
+  var verb = it.kind === 'weapon' ? (it.hands === 2 ? (you ? ' take the ' : ' takes the ') : (you ? ' carry the ' : ' carries the ')) : it.kind === 'dog' ? (you ? ' keep the ' : ' keeps the ') : (you ? ' wear the ' : ' wears the ');   /* CAMP FIVE: a dog is kept on the belt */
   var gone = [old, off].filter(Boolean).map(shortOf);   /* draft:true, WORDS may better them */
-  var said = Who + verb + shortOf(it) + (it.kind === 'weapon' && it.hands === 2 ? ' in both hands' : '') + '.';
+  var said = Who + verb + shortOf(it) + (it.kind === 'weapon' && it.hands === 2 ? ' in both hands' : it.kind === 'dog' ? ' on ' + (you ? 'your' : 'his') + ' belt. Let it go in a fight' : '') + '.';   /* draft:true */
   if(gone.length) said += ' ' + his + ' ' + gone.join(' and ' + his.toLowerCase() + ' ') + (gone.length > 1 ? ' are' : ' is') + ' in the stash.';
   window.__WORE = {item:it.id, man:m.name, slot:slot, old:old ? old.id : null, off:off ? off.id : null, said:said, n:(window.__WORE ? window.__WORE.n : 0) + 1};
   return said;
@@ -1863,10 +1865,21 @@ function stallSheet(k, body, acts, line){
   dearVisit('stall', rows, function(r){ return r.key; }, function(r){ return stallPrice(r).buy; }, function(r){ return r.units; }).forEach(function(r){ acts.appendChild(stallLine(r)); });   /* __DEAREST_FIRST__, kept for the visit */
   if(tapeOn()){ var sl = document.createElement('div'); sl.className = 'slots'; sl.id = 'tapeleft'; sl.textContent = tapeLeftText(); acts.appendChild(sl); }
   try{ acts.appendChild(tradeLines()); }catch(e){}   /* __TRADE_GOODS_CARRIED__ (rule 266(a)): the goods, made here and carried */
+  try{ if(window.BohemiaDogStall) acts.appendChild(BohemiaDogStall.lines(DOG_STALL)); }catch(e){}   /* CAMP FIVE: the watch's dog (slices/bohemia_dog_stall.js) */
   try{ acts.appendChild(stallGearLines()); }catch(e){}   /* FINISHER 11/2 __EVERY_STALL_BUYS__ (rule 265(b)): his gear too */
   var strip = document.createElement('div'); strip.className = 'shopstrip stallstrip'; strip.id = 'stallstrip'; acts.appendChild(strip); stallStripFill(strip);
   setTimeout(stallMark, 0);
 }
+/* CAMP FIVE 12/4 (rule 499(f)(h)): the watch's dog at THE STALL lives in slices/bohemia_dog_stall.js; what it borrows of this screen */
+var DOG_STALL = { S: function(){ return S; }, rng: function(x){ return rng(x); }, seedOf: function(x){ return seedOf(x); }, period: function(){ return restockPeriod(); },
+  priceOf: function(v){ return priceOf(v); }, crew: function(){ return shopCrew(); }, clockWords: function(){ return shopClockWords(); }, soldKey: function(){ return soldKey(); },
+  money: function(n){ return moneyWord(n); }, manWord: function(m){ return manWord(m); }, finger: function(e){ return fingerAt(e); }, bats: function(){ return bats(); },
+  icon: function(it){ return tradeIcon(it); }, mark: function(){ stallMark(); }, strip: function(){ stallStripFill(); }, gearOff: function(){ STALLGEAR.sel = -1; },
+  live: function(k, it){ return shelfLive(k, it); }, full: function(){ return S.stash.length >= BAG_SLOTS; }, stash: function(it){ S.stash.push(it); bagSave(); },
+  pay: function(n, why){ P.debit(S.purse, 'electricity', n, why, S.place.name, S.day); }, cash: function(n){ P.credit(S.purse, 'electricity', n, 'gate', S.place.name, S.day); },
+  wear: function(it, m, w){ return wearBought(it, m, w); }, post: function(t, d){ post(t, d); }, sfx: function(k){ sfx(k, view.night ? NIGHT_TRIM : null); },
+  shelf: function(){ shelf(); }, restock: function(){ restock(); }, openB: function(k){ openB(k); } };
+try{ if(window.BohemiaDogStall) BohemiaDogStall.attach(DOG_STALL); }catch(e){}
 /* ==== __EVERY_STALL_BUYS__ (FINISHER 11/2; rule 265(b), ask line 196; Paolo 10/26: 'every stall buys everything I carry, even in a
    stall-only town, it pays less'). MEASURED: the stall bought only the four supplies; a piece of gear in his stash sold only at a
    town with arms, a smith or an armourer, so in a stall-only place he carried it on. NOW under the supplies the stall lists every
