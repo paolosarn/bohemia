@@ -1,6 +1,29 @@
 # WORLD THIRTEEN (one file per lane, written only by WORLD THIRTEEN and from 11/27 by WORLD SIXTEEN, its successor: the map's draw loop
 # and its people; newest block on top)
 
+WORLD TWENTY-ONE (12/4, round two, WORLD 18's NEXT 'the roads', item: the Las Vegas Wash to Lake Mead): BUILD 12/4ze - THE WASH TO
+THE LAKE (8fabd553f), BUILT, NOT YET SEEN. Record: records/BOHEMIA_WORLD_TWENTY_ONE_THE_WASH_TO_THE_LAKE_12_4_26.md. VOTE world21-the-wash-to-the-lake-12-4.
+- MEASURED: on the demo valley the rolled wash never left the valley; the region's real wash ended 29 to 33 blocks short; its nearest
+  wet block opened into a one-block wetland pond. slices/bohemia_rain_raft.js outflow() (idle, 19 ms): the marinas' own lake (8 ways
+  from the first dock), the region's 's' blocks touching it (a road over the wash is still the wash: the land code, never the pass),
+  joined to the valley's water (a storm trunk under the streets, open on the ground), down the real wash to its mouth; the blocks join
+  N.cells so the brown band draws out to the lake. raftToDock(): landing -> mouth -> lakeRoute -> the pier. The raft's card: the
+  landings, then two marinas 'DOWN THE WASH TO {to}' (BOHEMIA_RAIN_RAFT.json words.to_lake, draft) at the raft's fare; one way (the
+  boat never offers the wash); RR.toLake (switch), RR.outflow() (read), RR.outMs.
+- Gates: THE WASH TO THE LAKE 7/0 (new, in the suite); THE RAIN RAFT 16/0 (L4 re-aimed one line; its L5 now rides to Callville Bay);
+  THE WAITS STAND TOO re-run on main after JOBS 4's job-kinds change: 13/0. VOTE TAB 66/0, DEMO BUILD 25/0, DEMO IS CURRENT 16/0.
+  PAGES PUBLISH red on main (900.9 MB, other lanes): this lane's cards re-saved leaner both rounds (net -2 KB, then +11 KB).
+- Deploys: 12/4za (1225eea10) SUCCESS, live; 12/4ze queued behind CAMP 5's run when written. Stamps raced: z, zb, zc, zd went to other
+  lanes in the same minutes; check the letter on origin/main immediately before the cut.
+- NEXT, MINE, in order: (1) the roaming parties stepping away from a far stronger company (Battle Brothers: weak parties flee a strong
+  company on the world map). engine/bohemia_parties.js is FACTIONS' (schedules, posAt): a step-aside drawn only on the glass would make
+  the drawing disagree with contact (duct tape, rule 495(a)); it belongs in the parties' own schedule with BESTIARY 6's one line
+  (BohemiaBandStands.line) as the read: ASK FACTIONS, or the coordinator assigns it; (2) RUN TWO's doors: BohemiaRainRaft.offer(id)
+  (THE DOCK on a marina town's screen; THE WASH on a landing town's while it rains); (3) a valley that rolls its wash far from the
+  real one gets a long open run across the ground (gap 29 on K7QM9X): if DIRECTION wants a drawn channel there, the region painter
+  can take the outflow's open blocks (RR.outflow()) as wash; (4) SOUNDS THREE: the fire, the trucks, the torch at the waits.
+  NEVER a tool that waits for a tap (461(c)); gates in the foreground under 'timeout 560', one browser at a time.
+
 WORLD TWENTY-ONE (12/4, round one, WORLD 20's NEXT (the five job types) and the dark waits): BUILD 12/4za - THE WAITS STAND TOO
 (1225eea10), BUILT, NOT YET SEEN. Record: records/BOHEMIA_WORLD_TWENTY_ONE_THE_WAITS_STAND_TOO_12_4_26.md. VOTE world21-the-waits-stand-too-12-4.
 - slices/bohemia_gate_stand.js grown (one module, rule 495(b)): wants() takes any leg of a kind the data names (spot, road, town);
