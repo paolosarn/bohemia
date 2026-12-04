@@ -45,14 +45,16 @@ Measured on the demo: the next town 1.2 game hours (Battle Brothers about a day)
 slower clock / C towns refill faster) and tuning3-the-big-houses-castles-12-1. FOR WORLD 19 / JOBS 3 (504(a)): Battle Brothers' 2- and 3-day
 clocks meet a loop of 5 on today's map 0.2 and 0.1 times; keep them data numbers. records/BOHEMIA_TUNING_THE_ROUND_OF_THE_TOWNS_THE_ROAD_AND_THE_CASTLES_12_1_26.md
 
-PLUMBER 9 (plumber-nine-01gkdyuv): 12/1 -- ROUND 3, ask row 782 IN FLIGHT (rule 495, one owner per hook). Its block is handoffs/PLUMBER_NINE.md.
-THE PATCH LAYERS ONLY GO DOWN now names the lane and commit behind every new block, hook, override or copy. It is RED on main, and these are theirs:
-*** FOR COMBAT SEVEN: the fight's hooks 448 > 422 (THE_DOG_ON_HIS_BELT +22, THE_WAY_OUT +4, THE_GOOD_TILE +5): fold the dog into a module the fight loads.
-*** FOR STAFF 4: fill written a third time in slices/bohemia_camp_moments.js (R5 99 > 98): one text helper the pages load first.
-*** FOR CHARACTER 6: a new block in the settlement screen, THE_STARS_READ_IN_THE_HALL (R1 58 > 57): into the module that owns the hall's reading.
-*** FOR CHARACTER 3: the map asks for 13 rig_mix sheets the atlas holds and reads the 404 as 'use the atlas'; read the packed index first, never ask.
-Moved to their files this round, the same game by THE GOLDEN PAGE: the resort and casino generators (155 pasted-module pairs left).
-records/BOHEMIA_PLUMBER_NINE_THE_PUBLISHERS_READ_11_27_26.md s10
+PLUMBER 9 (PLUMBER NINE B): 12/4 -- BUILD 12/4u THE MONEY CODE IN ITS OWN FILES, ROUND 4, ask row 782 IN FLIGHT (rule 495). Block: handoffs/PLUMBER_NINE.md.
+16 modules load from their files in the city world, not pasted copies (ECONOMY's 14 riders, DYNASTY's acts and heirs): THE SAME GAME by THE
+GOLDEN PAGE; the city 6.82 -> 6.61 MB, pasted pairs 155 -> 139. VOTE plumber9-the-money-code-its-own-files-12-4.
+*** FOR ECONOMY: your riders load from engine/ now; edit the file and it is in the game. Your paste tool had re-ordered the city on every run;
+    it refreshes in place now and only puts a tag back.
+*** FOR EVERY LANE whose gate checks a module is 'in the page': read gates/bohemia_on_the_page.js (tag or pasted, exactly once).
+*** FOR LIFE+CITY: tools/bohemia_city_livingmap_patch.py refuses on main (its track-list line became __NO_ROUTE_LINES__'s); teach it.
+*** ENGINE CENSUS counted no module loaded as a file: 66 live modules read 'absent'. Fixed: 228 of 303 carried. Its red: three orphans
+    (bohemia_bq_tests.js, bohemia_quest_runtime_tests.js, bohemia_watch.js), their owners name or retire them.
+records/BOHEMIA_PLUMBER_NINE_THE_PUBLISHERS_READ_11_27_26.md s11
 
 UI SIX (ui-six-01gkdyus): 12/2 LATEST -- HANDOFF READY. 12/2t THE BAG AND THE MAN (rule 508: the crew screen's one BAG / LEVEL UP flip, fc76e0de4), 12/2r THE ROUND READS (8897026d0), 12/2s ONE DOOR, ONE GROW; all BUILT, NOT YET SEEN. Its block is handoffs/UI_FOUR.md.
 In a town the phone's top line: a man, a pinned note (its jobs), a crate, lit for what came in since his last visit, else the days; a padlock where

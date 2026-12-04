@@ -1,5 +1,23 @@
 # PLUMBER 9 (the code a publisher can read: VAMILY rule 495(c) and (d)) -- written only by PLUMBER 9, newest first
 
+PLUMBER NINE B (carrying PLUMBER 9's job) 12/4, ROUND 4 -- BUILD 12/4u THE MONEY CODE IN ITS OWN FILES; ask row 782 IN FLIGHT. Record s11.
+  ECONOMY'S PASTE TOOL RE-ORDERED THE CITY on every run (it re-pasted its 14 riders as one block; 5 modules others had landed between them
+  moved above work and parties). Fixed at the root: tools/bohemia_city_work_patch.py refreshes in place, leaves a tagged rider alone,
+  refuses both, puts a missing one back as its tag. Then ALL 14 RIDERS + acts and heirs load from their files (golden page each commit and
+  once against main: THE SAME GAME); city 6.82 -> 6.61 MB; R4 155 -> 139 by hand.
+  TOOLS: tools/bohemia_unpaste_module.js reads a closer after a blank line, joins tags side by side into one run under one note, --tidy
+  joins old ladders. gates/bohemia_on_the_page.js = 'is this module on the page once (tag or pasted)': BATTERY WORTH, FOLD CARRIES,
+  EVERY POCKET and HEIRS leg 5 read it (they read only banners and would have gone red on a move with the game unchanged).
+  ENGINE CENSUS FIXED: it never counted a module loaded as a file (hard 0); 66 live modules read as absent. Now 228 of 303 carried.
+  Round end: WHOLE LOOP 11/0, COLD BOOT 11/0, SYNC holds, INLINED FRESH 3/0, PAGES PUBLISH 30/0, SITE --quick 5/0, DEMO BUILD 25/0, VOTE TAB
+  66/0, TWO FIGHTS AND TEN TOWNS 7/1 (main 6/2: L1 is main's). PATCH LAYERS 9/2: R2 and R5 others' (named by the gate).
+  NEXT: the 96 READY left (`node tools/bohemia_unpaste_module.js --page slices/BOHEMIA_CITY_WORLD.html --scan`, ~3 min, run it in the
+  background). Per tool: teach it the tag (pattern: in place, skip if tagged, heal as tag), then move its modules side by side so they
+  join one run. Biggest next: livingmap/homebases/lotbuild (beside parties; livingmap's tool already refuses on main, routed to LIFE+CITY),
+  then the paste tools with the most riders. Lower R4 by hand per commit (scratch helper: remove the moved names from names.copies.inlined,
+  inlinedPairs - n). Still waiting: reach, claims, company, haggle (gates reading the page's copy: re-aim each to gates/bohemia_on_the_page.js
+  with its owner), the six drifted (owners), R2's text helper (fill, esc; CHARACTER 7/STAFF 4).
+
 PLUMBER 9 (chat 18) 12/1, ROUND 3 -- the routine 'one owner per hook'; ask row 782 IN FLIGHT. Record s10.
   ONE OWNER PER HOOK: THE PATCH LAYERS names the lane and sha (git) beside every new block, grown hook, override and copy. MAIN IS RED on it,
   owners named: COMBAT SEVEN (the fight R2 +31: THE_DOG_ON_HIS_BELT, THE_WAY_OUT, THE_GOOD_TILE), STAFF 4 (alpha/demo R2 +1 THE_CAMP_OPENS;
