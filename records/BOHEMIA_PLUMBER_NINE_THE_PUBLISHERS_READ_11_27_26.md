@@ -386,3 +386,73 @@ ROUTED (round 4):
 THE GATE BEFORE EVERY SHIP (rule 507(c)), TWO FIGHTS AND TEN TOWNS, solo: this build 7/1, main (785fc5fdb's pages) 6/2. The one red is
 main's: L1, five towns after the first pair add documents (17 -> 21 on both); main is also red on L2 (heap 124 -> 135 MB) where this build
 is green (123 -> 124). PLUMBER 11/12's. Shipped as BUILD 12/4u - THE MONEY CODE IN ITS OWN FILES; VOTE plumber9-the-money-code-its-own-files-12-4.
+
+## 12. ROUND 5 (12/4, PLUMBER NINE C carrying the job): ONE ACT AT THE ROOT (ask row 867), AND 38 MORE MODULES LOAD FROM THEIR FILES
+
+THE COORDINATOR'S WAKE BROUGHT TWO JOBS: the handoff's NEXT (the READY modules, livingmap/homebases/lotbuild first) and EYES FOUR's ask
+row 867 (rule 510, the game is ONE ACT: take the dead three-act code and words out at the root; his records and laws left alone; the
+game plays the same). Two commits, each THE GOLDEN PAGE before and after.
+
+ONE ACT (commit 1). EYES FOUR read the director's FOLD A GENERATION panel as dead ('not in the DIRECT tab'). MEASURED IN THE BROWSER, IT WAS
+NOT: dirRender() drew it under both the STANDING and the TOWN SIZES chips (main: fold true, button true on both; this tree: false, false;
+the first screen EYES read was CUTSCENES). Taken out where it lived:
+- slices/BOHEMIA_ALPHA_0_9.html __DIR_FAMILY__: dirFoldRow, its BOHEMIA_FOLDED listener and its call (3,781 bytes); the demo re-cut from
+  the alpha by its tool, never by hand.
+- slices/BOHEMIA_CITY_WORLD.html __CITY_FAMILY__: the BOHEMIA_FOLD_GENERATION door on the message seam (its only sender is gone);
+  tools/bohemia_city_family_patch.py no longer writes it. KEPT, on purpose (rule 510(a), the generations fold into the nation game): ctFold,
+  ctGenLoad, engine/bohemia_standing.js inherit and legendOf; gates/faction_between_gate.js T4 to T10 still hold them.
+- slices/bohemia_bosses.js actOneCheck: the RISE 'ACT ONE' over him when THE MIDWIFE's first birth is vouched. The milestone itself
+  (S.actOne, 'bohemia:act-one-closes') kept: how he played decides his nation (510(d)).
+- The day's recap 'this generation: N buildings up': WORLD 24 (a79b174c0) changed it to 'since you came' in the same hour; the rebase kept
+  theirs and my century_record B5 re-aim with it (it draws only when MAP_DAY_RECAP is on, off since __NO_DAILY_RECAP__). The family card 'NOT MARRIED / BY THE END OF ACT
+  ONE' -> 'NOT YET' (page and tools/bohemia_city_family_events_patch.py). The settlement's ruin refusal 'Nothing stands on a ruin this
+  generation.' -> 'Nothing goes up on a ruin.' (page and tools/bohemia_settlement_build_patch.py; not reachable while BUILD_TAKE_ON is false).
+- THE EIGHT CARDS: read against the triage file, 6 never render (dynasty-act-state, dynasty-heirs-on-entry, dynasty-company-inherits,
+  dynasty-flip-at-crisis, dynasty-animal-era are gray; grok-first-crisis is green). The 2 that render were re-worded in place, the thing and
+  the id kept, a note on each: bosses-the-soil-11-29 ('THE BOSS AFTER THE MIDWIFE'), bestiary5-the-old-order-11-30 ('later in the game',
+  'the later road fights': THE OLD ORDER spawns by phase, first to late, never by act).
+- LEFT, ROUTED: the 'act one' designer notes in records/target/bb (bohemia_enemies.json 'why' x14, feed_world.json, roster.json,
+  fight_reasons.json): never drawn, owners BESTIARY and WORDS, as EYES routed them; BESTIARY 7 edited bohemia_enemies.json this sweep.
+- Checks re-aimed to the truth (rule 495(a)): faction_between T12 to T14 clicked the fold button (asked twice, met the thumb) -> T12 asserts
+  STANDING and TOWN SIZES draw with no fold and no dirFoldRow on the page. It sits behind main's own red: faction_between throws at M (a
+  tainted canvas) before T, on main and here alike (78/4, the same four), so T12 was proved by its own probe, not by the gate run.
+  century_record is 15/3 on main and here (B3/B4/B5: the build-by-thumb deed and the recap card that no longer draws).
+
+38 MODULES (commit 2). engine/bohemia_district_kit.js and its 35 lot kinds (apartment ... terminal: pasted by the 7/22 district art patch
+into the alpha's old CITY_B64, so no tool pastes them into the city world any more), then homebases and lotbuild, each by
+tools/bohemia_unpaste_module.js (F D S H), the lot kinds one run of 35 tags, homebases and lotbuild joined to the riders' run (--tidy, one
+empty element). City world 6,617,989 -> 5,982,748 bytes (on the tree it was cut from).
+A FINDING: INLINED FRESH WAS RED ON MAIN BECAUSE THE CITY HAD LOST A BUILDING. BOSSES TWO (2e6cb4fba) added the SEED STORE to
+engine/bohemia_lotbuild.js; the city's pasted copy never got it (9 lot kinds against the engine's 10). The keeper put the engine's body
+back and the copy went: the city loads the file, so the next edit is in the game the moment it lands. THE GOLDEN PAGE (HEAD vs tree): 3,412/
+3,412 names, 211/211 Bohemia APIs with every function's source, 17/17 errors; the one difference the catalogue gaining 'seedstore'.
+- tools/bohemia_city_built_patch.py (LIFE+CITY's, the one tool that pastes homebases and lotbuild) taught the tag the same way as round 4's
+  riders. It refuses on main at its own loopArrived anchor (0 hits), so it writes nothing either way; routed.
+- ECONOMY'S MONEY TABLE listed the city's pasted lotbuild COST as a typed copy (COPY GONE the moment it moved): the source
+  (tools/bohemia_economy_two_the_table_copies.py) drops the city for lotbuild and records/target/bb/battery_table.json loses that one entry
+  by hand (copies 165 -> 164); T2 green. A SECOND FINDING: re-running tools/bohemia_economy_two_write_the_table.py rewrites the table
+  WITHOUT a_hoard, a_fare, the rain raft and boss_act_one's hauls: others hand-edited the output, so the generator and its output are two
+  truths. Not run; routed to ECONOMY (fold those edits into the generator, or retire it).
+- The gates that read these modules: DISTRICT KIT 24/0, TILESPEC 310/0, GOLF 16/0, DEAD 50/0, DEAD VALLEY 10/0 (its check C counts the
+  grey-brown in the page: 18 -> 11, floor 10; it reads the page, not the files it loads, the next mover of a lot kind should teach it
+  gates/bohemia_on_the_page.js's way), MATERIALS green, LAMP 19/0, THE MISSING REAL PLACES 16/0, BUILD A LOT 62/0, THE SEED 17/0, HOME
+  BASES 166/2 (= main's two, engine only), INLINED FRESH 3/0 (main 2/1).
+- Ratchet copies lowered by hand (R2 is red with others' hooks, so --tighten refuses): inlined pairs 139 -> 107, pasted copies 98 -> 90.
+
+ROUND END (rebased on 43472b580, BUILD 12/4zzp; THE GOLDEN PAGE against it: the city the same but 'seedstore', the settlement THE SAME GAME,
+the alpha the same but dirFoldRow): THE WHOLE LOOP PLAYS 11/0, COLD BOOT 11/0, ENGINE SYNC holds, INLINED FRESH 3/0, DEMO BUILD 25/0, VOTE TAB
+66/0, PAGES PUBLISH 31/0 (786 of 900 MB), THE SITE SERVES --quick 5/0, the battery table T2 green, THE PATCH LAYERS 9/2 (R2 and R5 others',
+named: FIGHT 457 > 422 with PLUMBER 14 B's THE_SHEET_SHIPS_ONCE among EYES 4's; R5 91 > 90 is PLUMBER 14 B's new copy, a helper of
+slices/bohemia_sheets.js pasted in BOHEMIA_FIGHT.html; R4 107 = its ratchet). THE NEXT THREE CHANGE THE MAP: solo on this tree 38/2, solo
+on main 39/1, crowded on main 40/0: C1c is a race in the check (it reads what was painted 600 ms after one render, and the drum's AFTER
+picture can still be loading), not a change of mine; routed to BOSSES. TWO FIGHTS AND TEN TOWNS: 13/1 on every run, a different memory leg red each time: main (52bceb697) B1 (772 of 768 MB), this tree before the rebase L4 (towns 1 to 5 +22 MB), this tree rebased U2 (town 1's ground picture 18 MB left on the map after the first town, 2 MB after every other); the legs swing run to run (the first fight's count 216 to 486 MB between runs), routed to the memory owners (PLUMBER 14 and PLUMBER 8).
+
+ROUTED (round 5):
+- BESTIARY, WORDS: the 'act one' notes in records/target/bb (above).
+- LIFE+CITY: tools/bohemia_city_built_patch.py refuses on main (loopArrived, 0 hits); century_record B3/B4/B5 red on main (the recap card
+  is off, so B5 can only be green when it reads the phone or the card comes back); livingmap still waits on its tool.
+- ECONOMY: the table's generator is stale against its own output (above).
+- BOSSES: THE NEXT THREE C1c's race (above).
+- THE COORDINATOR: EYES FOUR's 'dead panel' was reachable; a walk that reads only a tab's first screen misses what sits behind its chips.
+Shipped as BUILD 12/4zzp - ONE ACT, THE LOTS IN THEIR FILES; VOTE plumber9-one-act-the-last-words-out-12-4 and
+plumber9-the-lots-in-their-files-12-4.

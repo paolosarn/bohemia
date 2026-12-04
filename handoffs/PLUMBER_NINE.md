@@ -1,5 +1,27 @@
 # PLUMBER 9 (the code a publisher can read: VAMILY rule 495(c) and (d)) -- written only by PLUMBER 9, newest first
 
+PLUMBER NINE C (carrying PLUMBER 9's job) 12/4, ROUND 5 -- BUILD 12/4zzp ONE ACT, THE LOTS IN THEIR FILES; ask rows 782 IN FLIGHT, 867 FIXED. Record s12.
+  ONE ACT AT THE ROOT (EYES FOUR's row 867, rule 510): the DIRECT tab's FOLD A GENERATION panel was REACHABLE (STANDING and TOWN SIZES drew it;
+  EYES read only CUTSCENES) -> gone from the alpha, the demo (re-cut) and the city's message seam; ctFold/inherit/legendOf KEPT for the nation
+  game. The floating 'ACT ONE' gone (the milestone kept). 'NOT YET', 'Nothing goes up on a ruin.' (pages and their paste tools; WORLD 24 did the
+  day card's 'since you came' the same hour, theirs kept). Of EYES's 8 cards 6 never render (triage gray/green); the 2 that do re-worded in place. Gate re-aimed: faction_between T12 (behind
+  main's own throw at M; proved by its probe).
+  38 MODULES OUT OF THE CITY: the district kit + 35 lot kinds, homebases, lotbuild (6.62 -> 5.98 MB). INLINED FRESH was red on main because
+  the city's lotbuild copy had lost THE SEED's SEED STORE: resynced, then cut, so it cannot drift again. tools/bohemia_city_built_patch.py
+  taught the tag. ECONOMY's money table listed the city's COST copy: its source drops it, battery_table.json loses the one entry by hand.
+  R4 139 -> 107, R5 98 -> 90, lowered by hand (R2 is others').
+  Round end (s12): WHOLE LOOP 11/0, COLD BOOT 11/0, INLINED FRESH 3/0 (main 2/1), DEMO BUILD 25/0, VOTE TAB 66/0, PAGES PUBLISH 31/0, SITE
+  --quick 5/0, PATCH LAYERS 9/2 (R2, R5 others', named). THE NEXT THREE C1c is a race on main too (routed to BOSSES). TWO FIGHTS 13/1 every run,
+  a different memory leg each time (main B1; here L4, then U2): routed.
+  NEXT: the READY list (`node tools/bohemia_unpaste_module.js --page slices/BOHEMIA_CITY_WORLD.html --scan`, ~3 min, background). Easiest
+  next batch: the map's terrain set (airfield, arterial, freeway, desert, mountain, water, rail, interchange, landmarks, terrain_noise; few
+  tools, few gates) and overmap/agents/population/people (many gates: check each for a page read first, as s12 did with a script).
+  Before moving any module, grep tools/*.py|js for the page name AND the module (a tool that pastes it must learn the tag) and
+  records/target/bb/battery_table.json for a copy in the city (ECONOMY's table; drop the city line at its source and the entry by hand,
+  never by re-running the stale generator). Lower R4/R5 by hand (scratch helper: min of ratchet and census, names kept only if still on the
+  tree). Still waiting: reach, claims, company, haggle (gates reading the page's copy), dead_valley check C (reads the page only; teach it
+  the tagged files before moving more lot colours), the six drifted (owners), R2's text helper (fill, esc).
+
 PLUMBER NINE B (carrying PLUMBER 9's job) 12/4, ROUND 4 -- BUILD 12/4u THE MONEY CODE IN ITS OWN FILES; ask row 782 IN FLIGHT. Record s11.
   ECONOMY'S PASTE TOOL RE-ORDERED THE CITY on every run (it re-pasted its 14 riders as one block; 5 modules others had landed between them
   moved above work and parties). Fixed at the root: tools/bohemia_city_work_patch.py refreshes in place, leaves a tagged rider alone,
