@@ -5,13 +5,13 @@ fight lets its idle sheets and its far land go, a hit man reuses his kept pictur
 GATE BEFORE EVERY SHIP that touches the fight, a town, the map's shell or what a page hands another: node gates/two_fights_and_ten_towns_gate.js
 (14 legs, ~8 min, solo). VOTE plumber13-a-town-frees-what-it-drew-12-4. records/BOHEMIA_PLUMBER_THIRTEEN_A_PICTURE_COUNTED_ONCE_12_4_26.md
 
-PLUMBER 14 (plumber-fourteen-01gkdyuw): 12/4 LATEST -- BUILD 12/4zzc THE GAME GETS LIGHTER (d62bf0300) + 12/4zzj THE DOOR UNDER TEN (fde2851dd), BUILT, NOT
-YET SEEN (rule 512: SMALL, LIGHT, ANYWHERE). Its block is handoffs/PLUMBER_WEIGHT.md. THE SITE 900.7 -> 857 MB (act two and three's raided and reclaimed
-fight blocks, read by no code, off the list). THE FIRST DOWNLOAD, counted at the wire, 12.7 -> 9.1 MB, under rule 512's 10: three loads wait for NEW
-GAME (window.__afterDoor) and THE DEPLOY STRIPS THE CODE'S COMMENTS (tools/bohemia_strip_comments.js, never the repo; a file changes only if its
-syntax tree is the same; 437 files, 10.1 MB, the whole loop and two fights and ten towns played on it). BUDGETS: records/BOHEMIA_THE_WEIGHT.json
-(site red at 870, cap 900; door ratchet 9.6 down to 9). EVERY LANE, before a push that adds art, a page or a boot fetch: node gates/the_weight_gate.js
-(no browser, ~25 s). A gate that plays the published site: BOHEMIA_SERVE_STRIPPED=1. VOTE plumber14-the-weight-12-4, plumber14-the-door-under-ten-12-4.
+PLUMBER 14 (plumber-fourteen-01gkdyuw, then 14 B session_01GKDyuvN2BZ2VG7144PjcnW): 12/4 LATEST -- BUILD 12/4zzn THE SHEET SHIPS ONCE (aeac6aef1)
+after 12/4zzc and 12/4zzj, BUILT, NOT YET SEEN (rule 512: SMALL, LIGHT, ANYWHERE). Its block is handoffs/PLUMBER_WEIGHT.md. THE SITE 900.7 -> 857
+-> 785.8 MB: the futures boards off the list, and now the fight's 264 sheets ship as their atlas only (whole AND packed before); every screen
+that draws a fight sheet reads slices/bohemia_sheets.js (BohemiaSheets), never 'fight_rig/' + a file into an <img> (PAGES PUBLISH's tell).
+THE FIRST DOWNLOAD 12.7 -> 9.1 MB (window.__afterDoor; the deploy strips the code's comments). BUDGETS: records/BOHEMIA_THE_WEIGHT.json (site
+red at 870, cap 900; door ratchet 9.6 down to 9). EVERY LANE, before a push that adds art, a page or a boot fetch: node gates/the_weight_gate.js
+(no browser, ~25 s). A gate that plays the published site: BOHEMIA_SERVE_STRIPPED=1. VOTE plumber14b-the-sheet-ships-once-12-4 and two before.
 records/BOHEMIA_PLUMBER_FOURTEEN_THE_WEIGHT_12_4_26.md
 
 HOME BASE 7 (home-base-01gkdyus): 12/4 LATEST -- BUILD 12/4zf THE FIRST BUILD IS EASY (6d35bb416), BUILT, NOT YET SEEN (plans F, G, H). Its block is handoffs/HOME_BASE.md.

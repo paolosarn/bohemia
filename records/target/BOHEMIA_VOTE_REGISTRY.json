@@ -25865,7 +25865,30 @@
   "record": "records/BOHEMIA_PERKS_FOUR_THE_LAST_TWELVE_12_4_26.md",
   "build": "BUILD 12/4zzl - THE LAST TWELVE PERKS"
  },
-  {"id": "world24-the-places-beside-a-town-12-4", "kind": "ui", "lane": "world 24", "sha": "a79b174c0", "made": "12/4", "draft": true, "title": "THE PLACES BESIDE A TOWN: FARMS, SMELTERS AND WATCHTOWERS OUTSIDE THE WALLS SEND MEN TO THE HALL; A SHUT SHOP'S NEIGHBOUR TELLS YOU WHERE TO GO", "said": "Not all cities and settlements have the same stuff... That's why you want to go explore.", "why": "Like Battle Brothers, every town now has a few small places outside its walls (a pig farm, a scrap smelter, a guard tower, some burned), and each one that works sends one more man to the hall and puts 3% on the town's prices. You see it in the RUN tab: open a town's hall, hold a finger on a town you have been to, or tap a shut shop and a neighbour tells you the nearest town that has one.", "show": {"how": "image", "src": "../records/target/WORLD24_THE_PLACES_BESIDE_A_TOWN_12_4.webp", "first": "../records/target/vote_first/world24-the-places-beside-a-town-12-4.webp", "firstAt": [402, 30, 390, 844]}, "before_after": {"before": "no town had anything beside it: the hall 3, 5 or 7 men by size, never more than 12; the price hook and the smelter's sword roll waited on nothing; a tap on a shut shop did nothing", "after": "each town rolls its Battle Brothers places once a game (up to 3 to 6 by size, 8% burned): Network's hall 12 men instead of 7, its keeper 'Men from the pig farm, the trappers and four more places want work.'; the held finger 'BESIDE IT: PIG FARM · TRAPPERS · MILITIA CAMP...'; a shut gun shop: 'Shut since the money died. Remnants has guns, a few hours north. You know the place.'", "scale": "the demo on his phone upright (390 x 844), the stranger's game (fog on), the same moment twice: Network's hall, a held finger on Network, a finger on Blues' shut gun shop"}, "stage": "stand_in", "record": "records/BOHEMIA_WORLD_24_THE_PLACES_BESIDE_A_TOWN_12_4_26.md", "build": "BUILD 12/4zzm - THE PLACES BESIDE A TOWN"}
+  {"id": "world24-the-places-beside-a-town-12-4", "kind": "ui", "lane": "world 24", "sha": "a79b174c0", "made": "12/4", "draft": true, "title": "THE PLACES BESIDE A TOWN: FARMS, SMELTERS AND WATCHTOWERS OUTSIDE THE WALLS SEND MEN TO THE HALL; A SHUT SHOP'S NEIGHBOUR TELLS YOU WHERE TO GO", "said": "Not all cities and settlements have the same stuff... That's why you want to go explore.", "why": "Like Battle Brothers, every town now has a few small places outside its walls (a pig farm, a scrap smelter, a guard tower, some burned), and each one that works sends one more man to the hall and puts 3% on the town's prices. You see it in the RUN tab: open a town's hall, hold a finger on a town you have been to, or tap a shut shop and a neighbour tells you the nearest town that has one.", "show": {"how": "image", "src": "../records/target/WORLD24_THE_PLACES_BESIDE_A_TOWN_12_4.webp", "first": "../records/target/vote_first/world24-the-places-beside-a-town-12-4.webp", "firstAt": [402, 30, 390, 844]}, "before_after": {"before": "no town had anything beside it: the hall 3, 5 or 7 men by size, never more than 12; the price hook and the smelter's sword roll waited on nothing; a tap on a shut shop did nothing", "after": "each town rolls its Battle Brothers places once a game (up to 3 to 6 by size, 8% burned): Network's hall 12 men instead of 7, its keeper 'Men from the pig farm, the trappers and four more places want work.'; the held finger 'BESIDE IT: PIG FARM · TRAPPERS · MILITIA CAMP...'; a shut gun shop: 'Shut since the money died. Remnants has guns, a few hours north. You know the place.'", "scale": "the demo on his phone upright (390 x 844), the stranger's game (fog on), the same moment twice: Network's hall, a held finger on Network, a finger on Blues' shut gun shop"}, "stage": "stand_in", "record": "records/BOHEMIA_WORLD_24_THE_PLACES_BESIDE_A_TOWN_12_4_26.md", "build": "BUILD 12/4zzm - THE PLACES BESIDE A TOWN"},
+ {
+  "id": "plumber14b-the-sheet-ships-once-12-4",
+  "kind": "ui",
+  "lane": "plumber 14 b",
+  "sha": "aeac6aef1",
+  "made": "12/4",
+  "draft": true,
+  "title": "THE FIGHT'S PICTURES GO TO THE PHONE ONCE, NOT TWICE: THE SITE 72 MB SMALLER, THE SAME MEN PIXEL FOR PIXEL",
+  "said": "doesn't need to be large bro and like that help helps people like with cheap ass like laptop, laptops or whatever like still playing stuff",
+  "why": "Every man's fight picture was on the site twice, once whole and once packed tight, and now only the packed one goes up: the site drops from 857 MB to 786 MB, so the lanes have 84 MB of room for new art before the red line. You see it in the RUN tab when you open a town's hiring hall: the hires stand exactly as they did (15 of 15 cards checked the same, pixel for pixel), and each one takes about a fifth of the phone's memory it used to.",
+  "show": {
+   "how": "image",
+   "src": "../records/target/PLUMBER14B_THE_SHEET_SHIPS_ONCE_12_4.jpg"
+  },
+  "before_after": {
+   "before": "the site 857.4 MB (12.6 MB under its 870 red line); 264 fight pictures shipped twice (72.3 MB whole + 70.7 MB packed); the town's hires, the scavenge, the pit, the camp's dog and the map's beasts each drew a whole picture (a man about 20 MB in memory on average)",
+   "after": "the site 785.8 MB (84 MB under its line); each fight picture ships once, packed; those screens draw the packed one (about a fifth of the memory); 15 of 15 hire cards and 1,200 test cells the same, 0 pixels apart; the live site asks nothing extra",
+   "scale": "the publish list the deploy copies (MB = 1,048,576 bytes); the hires on a phone upright at the town's hall"
+  },
+  "stage": "stand_in",
+  "record": "records/BOHEMIA_PLUMBER_FOURTEEN_THE_WEIGHT_12_4_26.md",
+  "build": "BUILD 12/4zzn - THE SHEET SHIPS ONCE"
+ }
  ],
  "verdicts": [
   {

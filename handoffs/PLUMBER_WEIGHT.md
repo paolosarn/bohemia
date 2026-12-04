@@ -1,5 +1,29 @@
 # PLUMBER_WEIGHT (PLUMBER FOURTEEN, the weight of what we publish) -- written only by this lane, newest first
 
+PLUMBER 14 B (session_01GKDyuvN2BZ2VG7144PjcnW) 12/4, ROUND THREE DONE: BUILD 12/4zzn THE SHEET SHIPS ONCE (aeac6aef1),
+BUILT, NOT YET SEEN. Rule 512(c). records/BOHEMIA_PLUMBER_FOURTEEN_THE_WEIGHT_12_4_26.md section 3c. VOTE plumber14b-the-sheet-ships-once-12-4.
+  THE SITE 857.4 -> 785.8 MB (84 MB under the 870 line): the fight's 264 look and gun sheets shipped whole AND as their atlas; now a
+  sheet whose atlas is fresh ships as the atlas only (tools/bohemia_publish_list.js fightFresh + a DEAD_KINDS line for slices/fight_rig,
+  its tell planted in PAGES PUBLISH, 31/0). A sheet re-rendered and not re-cut ships whole and is drawn whole (THE SHEETS ARE PACKED S1
+  names it the same day).
+  ONE READER: slices/bohemia_sheets.js (BohemiaSheets.ask/load/draw/region/release, the fight's PackedSheet shape). Nine places read it:
+  the town's leader and hires (BOHEMIA_SETTLEMENT_SCREEN.html; the dusk made over the atlas; let go with the town), the scavenge, the
+  pit's foes, the camp dog's fall frame, the map's beasts and their kills. The fight keeps its own reader; one edit there (packedLoad).
+  THE SITE ASKS NOTHING: the deploy's copy of slices/fight_rig/packed/index.json carries site.whole (siteCopy, --copy writes it); both
+  readers skip the size HEAD when it is there. From the repo they HEAD as before (a 404 = the atlas). The driver in stripped mode and THE
+  SITE SERVES WHAT THE GAME LOADS serve the stamped copy. WATCH THE NEXT DEPLOY: the site's index.json must carry "site".
+  FOUND AND FIXED (RUN TWO's file, measured): a drawn hire still re-asked its sheet every other frame (3,226 loads a minute with the
+  idles off; now 27); a body in before its gun was drawn once without the gun for good (now redrawn when the gun lands).
+  PROOF: 1,200 cells each way 0 pixels apart (1:1, scaled smoothing off, the armour reader, the night copy), repo and site; the real
+  hall 15 of 15 hire cards the same, 0 bytes; site --loop 3/0, --quick 5/0; WEIGHT 7/0; PACKED 4/0; HIRE 10/0; DOG 11/0; PACK 9/0;
+  DEMO BUILD 25/0; VOTE TAB 66/0. Red the same on untouched main (a worktree): ARENA E2 D1 F3 F4 F5; SETTLEMENT SCREEN the shelf's
+  names then a timeout; EVERY JOB KIND F5 'PAID nothing'; SCAVENGE a timing leg (B5 here, P5 there).
+  NEXT (mine): (a) the fight's own packedLoad onto bohemia_sheets.js (one reader; COMBAT's file, a picture of a fight before and after);
+  scaled-with-smoothing draws through the atlas differ from the whole sheet on the edge (the sheet borrows its neighbour cell): no screen
+  here draws that way, the fight's men do (since 10/25). (b) the alpha's own door reading (round one's (d)). (c) when RUN cuts the old
+  2-D street banks (1.9 MB of the door), --measure and lower the ratchet to 9. (d) the next site levers: rig_idles 77.8, fight_ground
+  72.3 (lossy already), rig_hold 40.4 MB: measure what of each no screen draws.
+
 PLUMBER 14 (session_01GKDyuwiQ4RYvmgC5MeKBTv) 12/4, ROUND TWO DONE: BUILD 12/4zzj THE DOOR UNDER TEN (fde2851dd),
 BUILT, NOT YET SEEN. Rule 512(c): the first download under 10 MB. records/BOHEMIA_PLUMBER_FOURTEEN_THE_WEIGHT_12_4_26.md section 3b.
 VOTE plumber14-the-door-under-ten-12-4.
