@@ -1,0 +1,61 @@
+{
+ "tag": "alpha",
+ "before": {
+  "earned": false,
+  "how": "Beat five packs of the lab's beasts and I'll drive you round the rest. (4 of 5 won against beasts)",
+  "hired": []
+ },
+ "chase": {
+  "handed": true,
+  "faction": "beasts",
+  "count": 3
+ },
+ "beasts": [
+  {
+   "kind": "direwolf",
+   "beast": true
+  },
+  {
+   "kind": "hyena",
+   "beast": true
+  },
+  {
+   "kind": "hyena",
+   "beast": true
+  }
+ ],
+ "screen": {
+  "fit": "bm-loot boh-phone-on boh-phone-right bib-on sp-live sp-d1 sp-d2 sp-d3",
+  "opened": [
+   {
+    "id": "scout",
+    "name": "Danny Nguyen",
+    "look": "person_town_42",
+    "sex": "m",
+    "word": "THE SCOUT",
+    "line": "THE SCOUT: Danny Nguyen will work for you now. Find him in a town's hall.",
+    "says": "Danny Nguyen will work for you now. Find him in a town's hall.",
+    "self": "I'll work for you now. Find me in a town's hall."
+   }
+  ],
+  "row": {
+   "id": "scout",
+   "name": "Danny Nguyen",
+   "trade": "SCOUT",
+   "line": "I'll work for you now. Find me in a town's hall.",
+   "inked": 2824
+  }
+ },
+ "png": [
+  "records/target/staff_cart/alpha_upright_the_camp_opens_on_the_end_screen.png"
+ ],
+ "after": {
+  "earned": true,
+  "log": []
+ },
+ "O1": true,
+ "O2": true,
+ "O3": true,
+ "P": true,
+ "errs": []
+}

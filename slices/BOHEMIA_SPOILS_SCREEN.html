@@ -483,7 +483,7 @@ function drawCampOpened(el){
     var a = document.createElement('span'); a.textContent = r.name; nm.appendChild(a);
     var trade = String(r.word || '').replace(/^THE /, ''); if(trade){ var tw = document.createElement('span'); tw.className = 'lv'; tw.textContent = trade; nm.appendChild(tw); }
     w.appendChild(nm);
-    var st = document.createElement('div'); st.className = 'state opens'; st.textContent = String(r.line || '').replace(/^THE [A-Z ]+: /, ''); w.appendChild(st);
+    var st = document.createElement('div'); st.className = 'state opens'; st.textContent = r.self || String(r.line || '').replace(/^THE [A-Z ]+: /, ''); w.appendChild(st);   /* STAFF 5 12/4: his face, his own words */
     d.appendChild(w); el.appendChild(d);
   });
   return op.length;

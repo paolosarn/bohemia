@@ -115,7 +115,7 @@ console.log('\nFOLLOWERS ARE EARNED\n');
 { const al = fs.readFileSync(path.join(ROOT, 'slices/BOHEMIA_ALPHA_0_9.html'), 'utf8'), de = fs.readFileSync(path.join(ROOT, 'slices/BOHEMIA_DEMO.html'), 'utf8'), sp = fs.readFileSync(path.join(ROOT, 'slices/BOHEMIA_SPOILS_SCREEN.html'), 'utf8');
   /* STAFF 5 12/4 (rule 495(b)): the line is the camp book's (openedRows), the four hand-built copies gone; the shells hand its rows */
   clear(); for (let i = 0; i < 5; i++) C.did('won', null, 'beasts'); const oR = C.openedRows(), sc = oR.filter(o => o.id === 'scout')[0], oR2 = C.openedRows();
-  const rowsOk = !!sc && sc.name === 'Danny Nguyen' && sc.word === 'THE SCOUT' && sc.line === "THE SCOUT: Danny Nguyen will work for you now. Find him in a town's hall." && sc.says === "Danny Nguyen will work for you now. Find him in a town's hall." && !oR2.length;
+  const rowsOk = !!sc && sc.name === 'Danny Nguyen' && sc.word === 'THE SCOUT' && sc.line === "THE SCOUT: Danny Nguyen will work for you now. Find him in a town's hall." && sc.says === "Danny Nguyen will work for you now. Find him in a town's hall." && sc.self === "I'll work for you now. Find me in a town's hall." && !oR2.length;
   const shell = rowsOk && [al, de].every(t => /if\(BCw\.openedRows && d\) d\.campOpened = BCw\.openedRows\(\);/.test(t) && !/W4\.opened/.test(t));
   const screen = /function drawCampOpened\(el\)\{/.test(sp) && /S\.fight\.campOpened/.test(sp) && /drawCampOpened\(el\);/.test(sp) && /faceCanvas\(r\.name\)/.test(sp.slice(sp.indexOf('function drawCampOpened')));
   ok('E6 THE END SCREEN: the fight that met a way hands the follower over (fight.campOpened) and the end screen draws his face and the hall\'s line', shell && screen, 'shell ' + shell + ', screen ' + screen); }
