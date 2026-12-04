@@ -9441,6 +9441,14 @@ GATES = [
      "ring of ours past the first (ringsPast, ours.the_shield_holds). Headless, same seeds row on and off: H1 the row is data; H2 in the open the "
      "blows on the new man from a tile beside both men at most half; H3 at the map's edge the new man down less, fewer melee blows, no fewer "
      "fights won; H4 his AUTO pays nothing, a pistol holds no ring (rule 103); H5 nothing threw. --plant (the row off): H2, H3 red. About 10 s", False),
+    ('EVERY SHIELD WALLS', ['node', 'gates/every_shield_walls_gate.js'],
+     "COMBAT 9 gate, 12/4, VAMILY rule 499(j) and (h) (Battle Brothers first: Shieldwall on every shield but the buckler). Measured before: "
+     "the new man behind the strong man at the edge down 17 of 30, 13 to a pistol shot, and his car door could never be locked. W1 the row "
+     "is data (ours.every_shield_walls, the wall's numbers the sourced row's); W2 every shield row gives the wall exactly when it lists "
+     "Shieldwall, the buckler none; W3 his square: 4 AP, 20 breath, locked until his next turn; W4 their pistol loses the door's ranged "
+     "defence again, 5 more with a locked friend; W5 the bench: the door locked each turn, shot hits under half of the door held, downs no "
+     "more, a quarter of no door; W6 AUTO's turn end locks it, his best turn weighs it; W7 theirs keep theirs, never a buckler; P1 the page "
+     "upright: the SHIELD WALL square, two taps, the car-door mark over his bars; W8 nothing threw. --plant (the row off): W3, W5, W6, P1 red. About 1.5 min", False),
     ("THE DECOY", ['node', 'gates/the_decoy_gate.js'],
      "COMBAT 7 gate, 11/3, rule 367, ask line 391 (Paolo 11/3: 'did you seriously just walk around with a cardboard cutout... you can set it "
      "down, enemy can as well'): the perk is data; headless his cutout is struck, takes no turn, never swings, holds no zone, never counts as "

@@ -51,7 +51,8 @@ async function headless() {
   WP.rows.forEach(w => { const st = w.skills.filter(s => !/^Reload/.test(s.name))[0];
     w.skills.forEach(s => add(s.name, /^Reload/.test(s.name) ? 'reload' : shaped.has(s.name) ? (s === st ? 'strike with a shape' : 'sweep') : s === st ? 'strike' : 'not in the fight')); });
   const tally = {}; Object.keys(kinds).forEach(n => { const k = [...kinds[n]].sort().join(' / '); tally[k] = (tally[k] || []).concat(n); });
-  const active = F.ACTIVE.slice();
+  /* COMBAT 9 12/4: the PERK squares; the squares his kit gives (the dog's LET GO, 11/30; the car door's SHIELD WALL, 12/4) are F.GEAR_SKILLS, no perk (stale since 11/30: 9 with the dog) */
+  const active = F.ACTIVE.filter(id => (F.GEAR_SKILLS || []).indexOf(id) < 0);
   /* PLUMBER 8 11/10: re-aimed to rule 367 (THE DECOY, 11/3): the cutout is the eighth perk skill he can press, so the census is eight, decoy named */
   leg(Object.keys(kinds).length >= 60 && active.length === 8 && active.indexOf('decoy') >= 0 && [...shaped].every(n => kinds[n]),
     '*** S1 THE AUDIT: EVERY SKILL IN THE FIGHT\'S DATA SORTED *** (rule 312)',

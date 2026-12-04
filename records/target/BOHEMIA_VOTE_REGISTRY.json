@@ -25425,7 +25425,37 @@
     "scale": "the FIGHT on a 390 x 844 phone, three times the pixels on the card"
    },
    "record": "records/BOHEMIA_BOSSES_THE_SOIL_HIS_OWN_BODY_12_4_26.md"
-  }
+  },
+    {
+     "id": "combat9-every-shield-walls-12-4",
+     "kind": "animation",
+     "lane": "combat 9",
+     "sha": "pending",
+     "made": "12/4",
+     "draft": true,
+     "title": "YOUR MAN CAN LOCK HIS CAR DOOR, AND THE NEW MAN STOPS GETTING SHOT",
+     "said": "I can just have him right behind my other guy",
+     "why": "Every car door now has a SHIELD WALL square, like every shield in Battle Brothers: 4 AP and the door counts double, and behind your strong man the new man went down 12 of 30 fights with nothing, 5 with a door, 1 with it locked. You see it on the COMBAT screen, on the new man's turn.",
+     "show": {
+      "how": "page",
+      "src": "vote/COMBAT9_EVERY_SHIELD_WALLS_12_4.html",
+      "first": "../records/target/vote_first/combat9-every-shield-walls-12-4.webp",
+      "firstAt": [
+       0,
+       0,
+       390,
+       550
+      ]
+     },
+     "before_after": {
+      "before": "a car door in his hand and no square for it; only their shield line could lock one; the new man behind the strong man shot down from a clear angle (13 of his 17 downs at the edge were a pistol)",
+      "after": "the SHIELD WALL square (4 AP, the door doubled, +5 a locked friend beside), a blue car-door mark over his bar while it is locked; AUTO weighs it in the same coin as a blow",
+      "scale": "the shipped fight page at phone size (390 x 844), the new man's turn on a suburb board; the numbers 30 headless fights an arm on the fight's own rules"
+     },
+     "stage": "stand_in",
+     "record": "records/BOHEMIA_COMBAT_NINE_EVERY_SHIELD_WALLS_12_4_26.md",
+     "build": "BUILD 12/4b - EVERY SHIELD WALLS"
+    }
  ],
  "verdicts": [
   {
