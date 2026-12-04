@@ -3,7 +3,7 @@
    Every EYES walk since 11/26 pasted the same forty lines (the page served the way Pages publishes it, the frame meter, the taps
    into an iframe, the glass read, a step with its frames and still). They live here once; a walk requires this and never forks it.
      const K = require('./bohemia_eyes_stranger_kit.js');
-     const k = await K.open({ out, page: 'demo'|'alpha', side: false, cpu: 4, world: 'K7QM9X' });
+     const k = await K.open({ out, page: 'demo'|'alpha', side: false, cpu: 4, world: 'K7QM9X' });   // laptop: true, stripped: true (EYES 5)
      await k.door();                 // title -> NEW GAME -> BEGIN -> GO ... -> the first town; times each
      await k.step(name, tapAt, answerFn, ms, extraFn)   // one stranger's move: frames, worst frame, longest task, words, still, memory
      await k.tapIn(frame, sel)       // a real touch at an element's middle inside any frame
@@ -34,13 +34,21 @@ async function open(o) {
   const LOG = path.join(out, 'run.log');
   const log = (...a) => { const s = new Date().toISOString().slice(11, 19) + ' ' + a.join(' '); fs.appendFileSync(LOG, s + '\n'); console.log(s); };
   const FILE = o.page === 'alpha' ? 'slices/BOHEMIA_ALPHA_0_9.html' : 'slices/BOHEMIA_DEMO.html', CPU = o.cpu == null ? 4 : o.cpu;
-  const browser = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required', '--enable-precise-memory-info', '--js-flags=--expose-gc'] });
-  const VP = o.side ? { width: 844, height: 390 } : { width: 390, height: 844 };
-  const ctx = await browser.newContext({ viewport: VP, deviceScaleFactor: 1, hasTouch: true, isMobile: true, serviceWorkers: 'block' });
+  /* EYES 5, 12/4 (rule 512(c), Paolo 12/4: 'cheap ass laptops'): o.laptop is the cheap laptop: 1366 x 768, a mouse (a click where a
+     phone taps), no touch, its integrated graphics (the driver's GPU_ARGS: the canvas drawn off the page's thread, as a laptop does);
+     o.stripped serves the code the way the deploy does (the driver's strippedCopy: comments stripped, the same tree) */
+  const LAPTOP = !!o.laptop, GPU = LAPTOP || !!o.gpu;
+  const GPU_ARGS = ['--ignore-gpu-blocklist', '--enable-unsafe-swiftshader', '--enable-gpu-rasterization', '--use-angle=swiftshader', '--enable-accelerated-2d-canvas'];
+  const strippedCopy = o.stripped ? require('./bohemia_drive_the_demo.js').strippedCopy : null;
+  const browser = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required', '--enable-precise-memory-info', '--js-flags=--expose-gc'].concat(GPU ? GPU_ARGS : []) });
+  const VP = LAPTOP ? { width: 1366, height: 768 } : o.side ? { width: 844, height: 390 } : { width: 390, height: 844 };
+  const ctx = await browser.newContext({ viewport: VP, deviceScaleFactor: 1, hasTouch: !LAPTOP, isMobile: !LAPTOP, serviceWorkers: 'block' });
   await ctx.route('**/*', async (route) => {
     const u = route.request().url(); if (!u.startsWith(BASE)) return route.abort();
-    const rel = decodeURIComponent(u.slice(BASE.length).split('?')[0].split('#')[0]), f = path.join(ROOT, rel);
+    const rel = decodeURIComponent(u.slice(BASE.length).split('?')[0].split('#')[0]); let f = path.join(ROOT, rel);
     if (!PUBLISHED.some(p => rel.startsWith(p)) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) return route.fulfill({ status: 404, body: '' });
+    if (strippedCopy && /\.(m?js|html?)$/i.test(f)) f = strippedCopy(f);
+    if (o.serve && o.serve[rel]) f = o.serve[rel];   /* EYES 5: one file served from elsewhere (a build's older copy), to find which change did it */
     return route.fulfill({ status: 200, body: fs.readFileSync(f), headers: { 'Content-Type': MIME[path.extname(f).toLowerCase()] || 'application/octet-stream', 'Cache-Control': 'max-age=600' } });
   });
   await ctx.addInitScript({ content: METER });
@@ -69,7 +77,7 @@ async function open(o) {
     if (!b) return null; const h = await f.$('[data-eyes-pick="' + id + '"]'); const bb = h && await h.boundingBox(); if (!bb) return null;
     return Object.assign(b, { x: bb.x + bb.width / 2, y: bb.y + bb.height / 2, w: Math.round(bb.width), h: Math.round(bb.height) }); } catch (e) { return null; } };
   const findText = async (sel, re) => { for (const f of page.frames()) { const b = await where(f, sel, re); if (b) return Object.assign(b, { frame: f.url().split('/').pop().split('?')[0] }); } return null; };
-  const tap = async (p) => { if (!p) return false; await page.touchscreen.tap(Math.round(p.x), Math.round(p.y)); return true; };
+  const tap = async (p) => { if (!p) return false; if (LAPTOP) await page.mouse.click(Math.round(p.x), Math.round(p.y)); else await page.touchscreen.tap(Math.round(p.x), Math.round(p.y)); return true; };
   const tapIn = async (f, sel, re) => tap(await where(f, sel, re));
   const glass = async () => { const out = { buttons: [], said: [] }; for (const f of page.frames()) { try {
       const g = await f.evaluate((VIS) => { const vis = eval(VIS);
@@ -99,7 +107,7 @@ async function open(o) {
       return s ? { cv: Math.round(s.cv), im: Math.round(s.im), bm: Math.round(s.bm), all: Math.round(s.cv + s.im + s.bm), heap: h ? Math.round(h.usedSize / 1048576) : null, imOnce: p && p.once, imEls: p && p.els, imTop: p && p.top } : null; } catch (e) { return null; } };
   let n = 0;
   const shot = async (name) => { const p = path.join(out, String(++n).padStart(2, '0') + '_' + name.replace(/[^a-z0-9]+/gi, '_').slice(0, 50) + '.png'); try { await page.screenshot({ path: p }); } catch (e) {} return path.basename(p); };
-  const save = () => fs.writeFileSync(path.join(out, 'walk.json'), JSON.stringify({ page: FILE, side: !!o.side, cpu: CPU, world: o.world || null, steps, errs, trouble, acts }, null, 1));
+  const save = () => fs.writeFileSync(path.join(out, 'walk.json'), JSON.stringify({ page: FILE, side: !!o.side, laptop: LAPTOP, stripped: !!o.stripped, cpu: CPU, world: o.world || null, steps, errs, trouble, acts }, null, 1));
   const note = (S) => { steps.push(S); if (S.frames && S.frames.worst > 1000) trouble.push({ kind: 'FREEZE', at: S.name, worst: S.frames.worst, longest: S.frames.longest });
     if (S.answered === false) trouble.push({ kind: 'NO ANSWER', at: S.name, secs: S.secs });
     if (S.mem) { const once = S.mem.cv + (S.mem.imOnce == null ? S.mem.im : S.mem.imOnce) + S.mem.bm;
@@ -130,7 +138,7 @@ async function open(o) {
     times.firstTown = (Date.now() - t) / 1000; log('the door: title', times.title, 's, front', times.front, 's, the first town', times.firstTown, 's', inGame ? '' : '(NEVER)');
     if (!inGame) trouble.push({ kind: 'NO ANSWER', at: 'the door: never reached the first town' }); save(); return { inGame: !!inGame, times }; };
   const finish = async () => { save(); try { await browser.close(); } catch (e) {} return { steps, errs, trouble, acts }; };
-  return { page, ctx, cdp, browser, log, wait, until, city, fight, fightNow, roster, spoils, settle, box, where, findText, tap, tapIn, glass, oneAct, span, meter, mem, shot, step, note, save, door, finish,
+  return { laptop: LAPTOP, page, ctx, cdp, browser, log, wait, until, city, fight, fightNow, roster, spoils, settle, box, where, findText, tap, tapIn, glass, oneAct, span, meter, mem, shot, step, note, save, door, finish,
     steps, errs, trouble, acts, out };
 }
 module.exports = { open, ACTS_RE, VIS, METER };

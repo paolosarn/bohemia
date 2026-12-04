@@ -1,0 +1,2026 @@
+{
+ "page": "slices/BOHEMIA_DEMO.html",
+ "side": false,
+ "laptop": true,
+ "stripped": true,
+ "cpu": 4,
+ "world": "K7QM9X",
+ "steps": [
+  {
+   "name": "the first town",
+   "answered": true,
+   "secs": 3.5,
+   "frames": {
+    "fps": 48.4,
+    "worst": 50,
+    "over50": 0,
+    "longest": [
+     0,
+     ""
+    ]
+   },
+   "mem": {
+    "cv": 104,
+    "im": 228,
+    "bm": 139,
+    "all": 471,
+    "heap": 96,
+    "imOnce": 1,
+    "imEls": 38,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.or",
+      "n": 1,
+      "mb": 0,
+      "counted": 0
+     },
+     {
+      "src": "svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.or",
+      "n": 1,
+      "mb": 0,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "2D22D",
+    "@nightshiftNight Shift start",
+    "PLAY2x",
+    "HEAL",
+    "LEAVE",
+    "CREW",
+    "RELATIONS",
+    "SETTINGS",
+    "×"
+   ],
+   "pic": "03_the_first_town.png",
+   "more": {
+    "town": "Anarchists",
+    "at": [
+     50,
+     8
+    ],
+    "day": 1,
+    "min": 360,
+    "bat": null,
+    "men": 3,
+    "held": [],
+    "renown": {
+     "score": 0,
+     "band": {
+      "word": "NOBODY",
+      "at": 0,
+      "next": {
+       "at": 250,
+       "word": "SEEN AROUND"
+      }
+     }
+    },
+    "bar": null
+   }
+  },
+  {
+   "name": "a finger on the board",
+   "answered": true,
+   "secs": 4.3,
+   "frames": {
+    "fps": 18.4,
+    "worst": 217,
+    "over50": 10,
+    "longest": [
+     130,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "mem": {
+    "cv": 104,
+    "im": 230,
+    "bm": 139,
+    "all": 473,
+    "heap": 117,
+    "imOnce": 1,
+    "imEls": 38,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.or",
+      "n": 1,
+      "mb": 0,
+      "counted": 0
+     },
+     {
+      "src": "svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.or",
+      "n": 1,
+      "mb": 0,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "2D22D",
+    "×",
+    "PAID THERERun the squatters ",
+    "COME BACKRun the coyotes off"
+   ],
+   "pic": "04_a_finger_on_the_board.png",
+   "more": {
+    "sheet": "× THE ELDER Nobody wants a job that takes them near the sick houses. I do not blame them. WHAT THEY THINK OF YOU: NEUTRAL 50 MORE WORK HERE AT 250 FOLLOWERS · YOU HAVE 0 NEW JOBS HERE IN 1 DAY 18 HRS PAID THERERun the squatters off the car lot CHUY VALDÉS, WHO WANTS HIS LOT BACK 65 batteries · 1 H COME BACKRun the coyotes off the chicken pens ABUELA NIEVES, WHO KEEPS THE HENS BEHIND THE LAUNDROMAT 98 batteries · 1 H 50 TO 3 H 10 Held: 0 of 2 contracts. They show on your map."
+   }
+  },
+  {
+   "name": "TAKE IT",
+   "answered": true,
+   "secs": 4.4,
+   "frames": {
+    "fps": 13.6,
+    "worst": 267,
+    "over50": 11,
+    "longest": [
+     192,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "mem": {
+    "cv": 104,
+    "im": 230,
+    "bm": 139,
+    "all": 473,
+    "heap": 114,
+    "imOnce": 1,
+    "imEls": 40,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.or",
+      "n": 1,
+      "mb": 0,
+      "counted": 0
+     },
+     {
+      "src": "svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.or",
+      "n": 1,
+      "mb": 0,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "2D12D",
+    "×",
+    "ON THE JOB: Run the coyotes ",
+    "PAID THERERun the squatters "
+   ],
+   "pic": "05_TAKE_IT.png",
+   "more": {
+    "held": [
+     {
+      "id": "jb-hunt-coyotes",
+      "title": "Run the coyotes off the chicken pens",
+      "kind": "hunt-kind",
+      "skulls": 1,
+      "crew": 3,
+      "pay": 98
+     }
+    ]
+   }
+  },
+  {
+   "name": "LEAVE the town",
+   "answered": true,
+   "secs": 4.1,
+   "frames": {
+    "fps": 6,
+    "worst": 417,
+    "over50": 9,
+    "longest": [
+     371,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "mem": {
+    "cv": 106,
+    "im": 75,
+    "bm": 191,
+    "all": 372,
+    "heap": 102,
+    "imOnce": 1,
+    "imEls": 37,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_x.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_play.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "@shawna_nailswelcome to Anar",
+    "PLAY2x",
+    "HEAL",
+    "CREW",
+    "RELATIONS",
+    "SETTINGS"
+   ],
+   "pic": "06_LEAVE_the_town.png",
+   "more": {
+    "town": null,
+    "at": [
+     50,
+     8
+    ],
+    "day": 1,
+    "min": 360,
+    "bat": null,
+    "men": 3,
+    "held": [
+     {
+      "id": "jb-hunt-coyotes",
+      "title": "Run the coyotes off the chicken pens",
+      "kind": "hunt-kind",
+      "skulls": 1,
+      "crew": 3,
+      "pay": 98
+     }
+    ],
+    "renown": {
+     "score": 0,
+     "band": {
+      "word": "NOBODY",
+      "at": 0,
+      "next": {
+       "at": 250,
+       "word": "SEEN AROUND"
+      }
+     }
+    },
+    "bar": null
+   }
+  },
+  {
+   "name": "the job on his phone tapped",
+   "answered": true,
+   "secs": 14.8,
+   "frames": {
+    "fps": 4.6,
+    "worst": 367,
+    "over50": 7,
+    "longest": [
+     273,
+     "blank"
+    ]
+   },
+   "mem": {
+    "cv": 126,
+    "im": 83,
+    "bm": 191,
+    "all": 400,
+    "heap": 103,
+    "imOnce": 1,
+    "imEls": 38,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_x.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_play.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "@darnell_drove109the Night S",
+    "PLAY2x",
+    "HEAL",
+    "CREW",
+    "RELATIONS",
+    "SETTINGS",
+    "FALL BACK",
+    "ENGAGE"
+   ],
+   "pic": "07_the_job_on_his_phone_tapped.png",
+   "more": {
+    "jc": "Run the coyotes off the chicken pens · A"
+   }
+  },
+  {
+   "name": "to the job: a meet card",
+   "answered": true,
+   "secs": 2.6,
+   "frames": {
+    "fps": 58.1,
+    "worst": 33,
+    "over50": 0,
+    "longest": [
+     0,
+     ""
+    ]
+   },
+   "mem": {
+    "cv": 136,
+    "im": 83,
+    "bm": 191,
+    "all": 410,
+    "heap": 130,
+    "imOnce": 1,
+    "imEls": 38,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_x.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_play.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "@nightshiftNight Shift start",
+    "PLAY2x",
+    "HEAL",
+    "CREW",
+    "RELATIONS",
+    "SETTINGS",
+    "FALL BACK",
+    "ENGAGE"
+   ],
+   "pic": "08_to_the_job_a_meet_card.png",
+   "more": {
+    "engage": "ENGAGE"
+   }
+  },
+  {
+   "name": "to the job: the fight at the bell",
+   "answered": true,
+   "secs": 6.8,
+   "frames": {
+    "fps": 10.3,
+    "worst": 433,
+    "over50": 6,
+    "longest": [
+     523,
+     "blank"
+    ]
+   },
+   "mem": {
+    "cv": 216,
+    "im": 83,
+    "bm": 283,
+    "all": 582,
+    "heap": 108,
+    "imOnce": 1,
+    "imEls": 38,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_x.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_play.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "FIGHT",
+    "1x",
+    "RELOAD",
+    "STRIKE",
+    "CREW",
+    "SETTINGS"
+   ],
+   "pic": "09_to_the_job_the_fight_at_the_bell.png",
+   "more": {
+    "them": 2,
+    "mine": 3,
+    "kinds": {
+     "coyote": 2
+    }
+   }
+  },
+  {
+   "name": "to the job: FIGHT tapped (the lineup)",
+   "answered": true,
+   "secs": 5.7,
+   "frames": {
+    "fps": 10.9,
+    "worst": 267,
+    "over50": 8,
+    "longest": [
+     79,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "mem": {
+    "cv": 201,
+    "im": 83,
+    "bm": 281,
+    "all": 565,
+    "heap": 119,
+    "imOnce": 1,
+    "imEls": 38,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_x.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_play.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "END TURN",
+    "1x",
+    "CREW",
+    "SETTINGS"
+   ],
+   "pic": "10_to_the_job_FIGHT_tapped_the_lineup_.png",
+   "more": {
+    "fightButton": "FIGHT"
+   }
+  },
+  {
+   "name": "to the job: AUTO tapped, the fight plays",
+   "answered": true,
+   "secs": 16.6,
+   "frames": {
+    "fps": 20.1,
+    "worst": 183,
+    "over50": 102,
+    "longest": [
+     152,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "mem": {
+    "cv": 236,
+    "im": 84,
+    "bm": 238,
+    "all": 558,
+    "heap": 118,
+    "imOnce": 1,
+    "imEls": 57,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_x.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_play.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [
+    "Take what was in their pockets."
+   ],
+   "buttons": [
+    "@darnell_drove109the Night S",
+    "PLAY2x",
+    "HEAL",
+    "CREW",
+    "RELATIONS",
+    "SETTINGS",
+    "+1 TAPEMENDS ARMOUR",
+    "LOOT ALL",
+    "MAKE CAMPHEAL HERE",
+    "LEAVE"
+   ],
+   "pic": "11_to_the_job_AUTO_tapped_the_fight_plays.png",
+   "more": {
+    "autoButton": "",
+    "result": {
+     "over": true,
+     "result": "won",
+     "theirsLeft": 0,
+     "mineUp": 3
+    }
+   }
+  },
+  {
+   "name": "to the job: the end screen",
+   "answered": true,
+   "secs": 2.5,
+   "frames": {
+    "fps": 43.8,
+    "worst": 67,
+    "over50": 3,
+    "longest": [
+     0,
+     ""
+    ]
+   },
+   "mem": {
+    "cv": 236,
+    "im": 84,
+    "bm": 238,
+    "all": 558,
+    "heap": 120,
+    "imOnce": 1,
+    "imEls": 57,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_x.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_play.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [
+    "Take what was in their pockets."
+   ],
+   "buttons": [
+    "@shawna_nailswelcome to Anar",
+    "PLAY2x",
+    "HEAL",
+    "CREW",
+    "RELATIONS",
+    "SETTINGS",
+    "+1 TAPEMENDS ARMOUR",
+    "LOOT ALL",
+    "MAKE CAMPHEAL HERE",
+    "LEAVE"
+   ],
+   "pic": "12_to_the_job_the_end_screen.png",
+   "more": {
+    "words": "290 21 40 30 70 FOLLOWERS 0 DAY 1 06:53 DESI No doctor bill. That's pure profit. THE COYOTES ARE DOWN YOUR CREW NO NEW LEVEL YOU LEVEL 2 +27 XP 27 of 300 to level 3 DESI LEVEL 2 +37 XP 37 of 300 to level 3 RAUL LEVEL 2 +37 XP 37 of 300 to level 3 WHAT THEY LEFT +1 TAPE MENDS ARMOUR Nothing they wore was worth carrying. Take what was in their pockets. YOUR STASH 0 / 36 DOUBLE CLICK TO PUT IT BACK LOOT ALL MAKE CAMP HEAL HERE LEAVE",
+    "perk": false,
+    "camp": true
+   }
+  },
+  {
+   "name": "to the job: back on the map after LEAVE",
+   "answered": true,
+   "secs": 12.2,
+   "frames": {
+    "fps": 4.9,
+    "worst": 283,
+    "over50": 6,
+    "longest": [
+     228,
+     "blank"
+    ]
+   },
+   "mem": {
+    "cv": 141,
+    "im": 84,
+    "bm": 191,
+    "all": 416,
+    "heap": 152,
+    "imOnce": 1,
+    "imEls": 37,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_x.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_play.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "@inez_marina_baitshooting at",
+    "PLAY2x",
+    "HEAL",
+    "CREW",
+    "RELATIONS",
+    "SETTINGS"
+   ],
+   "pic": "13_to_the_job_back_on_the_map_after_LEAVE.png",
+   "more": {
+    "town": null,
+    "at": [
+     59,
+     9
+    ],
+    "day": 1,
+    "min": 473,
+    "bat": null,
+    "men": 3,
+    "held": [
+     {
+      "id": "jb-hunt-coyotes",
+      "title": "Run the coyotes off the chicken pens",
+      "kind": "hunt-kind",
+      "skulls": 1,
+      "crew": 3,
+      "pay": 98
+     }
+    ],
+    "renown": {
+     "score": 5,
+     "band": {
+      "word": "NOBODY",
+      "at": 0,
+      "next": {
+       "at": 250,
+       "word": "SEEN AROUND"
+      }
+     }
+    },
+    "bar": null
+   }
+  },
+  {
+   "name": "his name and the clock after the job",
+   "answered": true,
+   "secs": 6.1,
+   "frames": {
+    "fps": 4.2,
+    "worst": 250,
+    "over50": 4,
+    "longest": [
+     117,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "mem": {
+    "cv": 132,
+    "im": 84,
+    "bm": 191,
+    "all": 407,
+    "heap": 120,
+    "imOnce": 1,
+    "imEls": 37,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_x.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_play.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "@shawna_nailswelcome to Anar",
+    "PLAY2x",
+    "HEAL",
+    "CREW",
+    "RELATIONS",
+    "SETTINGS"
+   ],
+   "pic": "14_his_name_and_the_clock_after_the_job.png",
+   "more": {
+    "before": {
+     "day": 1,
+     "min": 360,
+     "renown": {
+      "score": 0,
+      "band": {
+       "word": "NOBODY",
+       "at": 0,
+       "next": {
+        "at": 250,
+        "word": "SEEN AROUND"
+       }
+      }
+     },
+     "bat": null,
+     "held": 0
+    },
+    "after": {
+     "day": 1,
+     "min": 473,
+     "renown": {
+      "score": 5,
+      "band": {
+       "word": "NOBODY",
+       "at": 0,
+       "next": {
+        "at": 250,
+        "word": "SEEN AROUND"
+       }
+      }
+     },
+     "bat": null,
+     "held": 1
+    }
+   }
+  },
+  {
+   "name": "HEAL tapped (the camp)",
+   "answered": true,
+   "secs": 9.2,
+   "frames": {
+    "fps": 8.9,
+    "worst": 167,
+    "over50": 12,
+    "longest": [
+     272,
+     "BOHEMIA_SETTLEMENT_SCREEN.html"
+    ]
+   },
+   "mem": {
+    "cv": 140,
+    "im": 102,
+    "bm": 118,
+    "all": 360,
+    "heap": 145,
+    "imOnce": 1,
+    "imEls": 38,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_x.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_play.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "@shawna_nailsNight Shift in ",
+    "PLAY2x",
+    "BREAK CAMP",
+    "CREW",
+    "RELATIONS",
+    "SETTINGS",
+    "×",
+    "MAP"
+   ],
+   "pic": "15_HEAL_tapped_the_camp_.png",
+   "more": {
+    "camp": {
+     "on": true,
+     "hours": 0,
+     "why": null,
+     "at": [
+      59,
+      9
+     ],
+     "sight": {
+      "street": 4,
+      "open": 6
+     },
+     "followers": [],
+     "whole": true,
+     "setting": false
+    }
+   }
+  },
+  {
+   "name": "BREAK CAMP",
+   "answered": true,
+   "secs": 2.9,
+   "frames": {
+    "fps": 13.5,
+    "worst": 300,
+    "over50": 9,
+    "longest": [
+     197,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "mem": {
+    "cv": 134,
+    "im": 84,
+    "bm": 174,
+    "all": 392,
+    "heap": 134,
+    "imOnce": 1,
+    "imEls": 38,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_x.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_play.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "@shawna_nailsNight Shift in ",
+    "PLAY2x",
+    "HEAL",
+    "CREW",
+    "RELATIONS",
+    "SETTINGS"
+   ],
+   "pic": "16_BREAK_CAMP.png",
+   "more": {
+    "why": "left",
+    "here": {
+     "town": null,
+     "at": [
+      59,
+      9
+     ],
+     "day": 1,
+     "min": 473,
+     "bat": null,
+     "men": 3,
+     "held": [
+      {
+       "id": "jb-hunt-coyotes",
+       "title": "Run the coyotes off the chicken pens",
+       "kind": "hunt-kind",
+       "skulls": 1,
+       "crew": 3,
+       "pay": 98
+      }
+     ],
+     "renown": {
+      "score": 5,
+      "band": {
+       "word": "NOBODY",
+       "at": 0,
+       "next": {
+        "at": 250,
+        "word": "SEEN AROUND"
+       }
+      }
+     },
+     "bar": null
+    }
+   }
+  },
+  {
+   "name": "a finger on Church's plate",
+   "answered": true,
+   "secs": 16.7,
+   "frames": {
+    "fps": 4.3,
+    "worst": 467,
+    "over50": 5,
+    "longest": [
+     198,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "mem": {
+    "cv": 136,
+    "im": 84,
+    "bm": 174,
+    "all": 394,
+    "heap": 163,
+    "imOnce": 1,
+    "imEls": 39,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_x.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_play.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "@inez_marina_baitshooting at",
+    "PLAY2x",
+    "HEAL",
+    "CREW",
+    "RELATIONS",
+    "SETTINGS",
+    "FALL BACK",
+    "ENGAGE"
+   ],
+   "pic": "17_a_finger_on_Church_s_plate.png",
+   "more": {
+    "tapped": {
+     "sx": 518,
+     "sy": 473,
+     "what": "town",
+     "name": "Church",
+     "towns": 5,
+     "parties": 0,
+     "first": true
+    }
+   }
+  },
+  {
+   "name": "to Church: a meet card",
+   "answered": true,
+   "secs": 15.5,
+   "frames": {
+    "fps": 4.3,
+    "worst": 267,
+    "over50": 5,
+    "longest": [
+     0,
+     ""
+    ]
+   },
+   "mem": {
+    "cv": 136,
+    "im": 84,
+    "bm": 174,
+    "all": 394,
+    "heap": 171,
+    "imOnce": 1,
+    "imEls": 39,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_x.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_play.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "@shawna_nailsNight Shift in ",
+    "PLAY2x",
+    "HEAL",
+    "CREW",
+    "RELATIONS",
+    "SETTINGS",
+    "FALL BACK",
+    "ENGAGE"
+   ],
+   "pic": "18_to_Church_a_meet_card.png",
+   "more": {
+    "engage": "ENGAGE"
+   }
+  },
+  {
+   "name": "to Church: the fight at the bell",
+   "answered": true,
+   "secs": 9.1,
+   "frames": {
+    "fps": 4.1,
+    "worst": 433,
+    "over50": 6,
+    "longest": [
+     622,
+     "blank"
+    ]
+   },
+   "mem": {
+    "cv": 198,
+    "im": 84,
+    "bm": 263,
+    "all": 545,
+    "heap": 127,
+    "imOnce": 1,
+    "imEls": 39,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_x.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_play.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "FIGHT",
+    "1x",
+    "RELOAD",
+    "STRIKE",
+    "CREW",
+    "SETTINGS"
+   ],
+   "pic": "19_to_Church_the_fight_at_the_bell.png",
+   "more": {
+    "them": 2,
+    "mine": 3,
+    "kinds": {
+     "coyote": 2
+    }
+   }
+  },
+  {
+   "name": "to Church: FIGHT tapped (the lineup)",
+   "answered": true,
+   "secs": 4.7,
+   "frames": {
+    "fps": 18.1,
+    "worst": 133,
+    "over50": 10,
+    "longest": [
+     65,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "mem": {
+    "cv": 199,
+    "im": 84,
+    "bm": 262,
+    "all": 545,
+    "heap": 136,
+    "imOnce": 1,
+    "imEls": 39,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_x.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_play.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "END TURN",
+    "1x",
+    "CREW",
+    "SETTINGS"
+   ],
+   "pic": "20_to_Church_FIGHT_tapped_the_lineup_.png",
+   "more": {
+    "fightButton": "FIGHT"
+   }
+  },
+  {
+   "name": "to Church: AUTO tapped, the fight plays",
+   "answered": true,
+   "secs": 25.1,
+   "frames": {
+    "fps": 27.8,
+    "worst": 267,
+    "over50": 83,
+    "longest": [
+     209,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "mem": {
+    "cv": 256,
+    "im": 84,
+    "bm": 219,
+    "all": 559,
+    "heap": 135,
+    "imOnce": 1,
+    "imEls": 58,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_x.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_play.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [
+    "Take what was in their pockets."
+   ],
+   "buttons": [
+    "@shawna_nailsNight Shift in ",
+    "PLAY2x",
+    "HEAL",
+    "CREW",
+    "RELATIONS",
+    "SETTINGS",
+    "+1 TAPEMENDS ARMOUR",
+    "LOOT ALL",
+    "MAKE CAMPHEAL HERE",
+    "LEAVE"
+   ],
+   "pic": "21_to_Church_AUTO_tapped_the_fight_plays.png",
+   "more": {
+    "autoButton": "",
+    "result": {
+     "over": true,
+     "result": "won",
+     "theirsLeft": 0,
+     "mineUp": 3
+    }
+   }
+  },
+  {
+   "name": "to Church: the end screen",
+   "answered": true,
+   "secs": 3.1,
+   "frames": {
+    "fps": 51.1,
+    "worst": 50,
+    "over50": 0,
+    "longest": [
+     0,
+     ""
+    ]
+   },
+   "mem": {
+    "cv": 256,
+    "im": 84,
+    "bm": 219,
+    "all": 559,
+    "heap": 137,
+    "imOnce": 1,
+    "imEls": 58,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_x.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_play.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [
+    "Take what was in their pockets."
+   ],
+   "buttons": [
+    "@inez_marina_baitshooting at",
+    "PLAY2x",
+    "HEAL",
+    "CREW",
+    "RELATIONS",
+    "SETTINGS",
+    "+1 TAPEMENDS ARMOUR",
+    "LOOT ALL",
+    "MAKE CAMPHEAL HERE",
+    "LEAVE"
+   ],
+   "pic": "22_to_Church_the_end_screen.png",
+   "more": {
+    "words": "290 21 41 30 60 FOLLOWERS 5 DAY 1 08:04 DESI No doctor bill. That's pure profit. THE COYOTES ARE DOWN YOUR CREW NO NEW LEVEL YOU LEVEL 2 +37 XP 64 of 300 to level 3 DESI LEVEL 2 +37 XP 74 of 300 to level 3 RAUL LEVEL 2 +27 XP 64 of 300 to level 3 WHAT THEY LEFT +1 TAPE MENDS ARMOUR Nothing they wore was worth carrying. Take what was in their pockets. YOUR STASH 0 / 36 DOUBLE CLICK TO PUT IT BACK LOOT ALL MAKE CAMP HEAL HERE LEAVE",
+    "perk": false,
+    "camp": true
+   }
+  },
+  {
+   "name": "to Church: back on the map after LEAVE",
+   "answered": true,
+   "secs": 18.4,
+   "frames": {
+    "fps": 2.6,
+    "worst": 433,
+    "over50": 4,
+    "longest": [
+     100,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "mem": {
+    "cv": 145,
+    "im": 84,
+    "bm": 165,
+    "all": 394,
+    "heap": 161,
+    "imOnce": 1,
+    "imEls": 38,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_x.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_play.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "@shawna_nailsNight Shift in ",
+    "PLAY2x",
+    "HEAL",
+    "CREW",
+    "RELATIONS",
+    "SETTINGS"
+   ],
+   "pic": "23_to_Church_back_on_the_map_after_LEAVE.png",
+   "more": {
+    "town": null,
+    "at": [
+     59,
+     11
+    ],
+    "day": 1,
+    "min": 544,
+    "bat": null,
+    "men": 3,
+    "held": [
+     {
+      "id": "jb-hunt-coyotes",
+      "title": "Run the coyotes off the chicken pens",
+      "kind": "hunt-kind",
+      "skulls": 1,
+      "crew": 3,
+      "pay": 98
+     }
+    ],
+    "renown": {
+     "score": 10,
+     "band": {
+      "word": "NOBODY",
+      "at": 0,
+      "next": {
+       "at": 250,
+       "word": "SEEN AROUND"
+      }
+     }
+    },
+    "bar": null
+   }
+  },
+  {
+   "name": "the next town (not reached)",
+   "answered": true,
+   "secs": 20.4,
+   "frames": {
+    "fps": 3.5,
+    "worst": 283,
+    "over50": 4,
+    "longest": [
+     0,
+     ""
+    ]
+   },
+   "mem": {
+    "cv": 135,
+    "im": 84,
+    "bm": 165,
+    "all": 384,
+    "heap": 152,
+    "imOnce": 1,
+    "imEls": 38,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_x.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_play.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "@darnell_drove109the Night S",
+    "PLAY2x",
+    "HEAL",
+    "CREW",
+    "RELATIONS",
+    "SETTINGS"
+   ],
+   "pic": "24_the_next_town_not_reached_.png",
+   "more": {
+    "here": {
+     "town": null,
+     "at": [
+      59,
+      11
+     ],
+     "day": 1,
+     "min": 544,
+     "bat": null,
+     "men": 3,
+     "held": [
+      {
+       "id": "jb-hunt-coyotes",
+       "title": "Run the coyotes off the chicken pens",
+       "kind": "hunt-kind",
+       "skulls": 1,
+       "crew": 3,
+       "pay": 98
+      }
+     ],
+     "renown": {
+      "score": 10,
+      "band": {
+       "word": "NOBODY",
+       "at": 0,
+       "next": {
+        "at": 250,
+        "word": "SEEN AROUND"
+       }
+      }
+     },
+     "bar": null
+    },
+    "status": {
+     "marks": [],
+     "round": null
+    },
+    "mix": null
+   }
+  },
+  {
+   "name": "the crew door tapped (for the level-up)",
+   "answered": true,
+   "secs": 25.9,
+   "frames": {
+    "fps": 3.4,
+    "worst": 350,
+    "over50": 7,
+    "longest": [
+     325,
+     "blank"
+    ]
+   },
+   "mem": {
+    "cv": 147,
+    "im": 108,
+    "bm": 175,
+    "all": 430,
+    "heap": 161,
+    "imOnce": 2,
+    "imEls": 49,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_x.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_play.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [
+    "YOU+DESI+",
+    "RAUL+",
+    "Nobody climbed this time."
+   ],
+   "buttons": [
+    "BAG 0/36",
+    "DONE",
+    "HEAD45",
+    "MAIN HAND1-4 TILES",
+    "BODY90",
+    "BAG—",
+    "BAG—",
+    "ACCESSORY—",
+    "OFF HAND24",
+    "READS YOU+10% to hit per mis",
+    "LEAVES A MARKInjures enemies",
+    "BUILT LIKE A DOOR+25% hitpoi",
+    "ALLEY CATOnce a fight, live ",
+    "CARGO POCKETS+2 bag slots. B",
+    "KNOWS THE BLOCKRough ground ",
+    "FIRST OUT THE DOORNew move ("
+   ],
+   "pic": "25_the_crew_door_tapped_for_the_level_up_.png"
+  },
+  {
+   "name": "the level-up (seeded): the crew screen as it opens (level)",
+   "answered": true,
+   "secs": 20.3,
+   "frames": {
+    "fps": 3.8,
+    "worst": 333,
+    "over50": 4,
+    "longest": [
+     175,
+     "blank"
+    ]
+   },
+   "mem": {
+    "cv": 148,
+    "im": 117,
+    "bm": 183,
+    "all": 448,
+    "heap": 162,
+    "imOnce": 1,
+    "imEls": 40,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_x.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_play.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [
+    "YOU+DESI+",
+    "RAUL+"
+   ],
+   "buttons": [
+    "BAG 0/36",
+    "DONE",
+    "DISMISS",
+    "HEAD45",
+    "MAIN HAND1-4 TILES",
+    "BODY90",
+    "BAG—",
+    "BAG—",
+    "ACCESSORY—",
+    "OFF HAND32",
+    "52HITPOINTS +4",
+    "78FATIGUE +4",
+    "41RANGED SKILL +2",
+    "62MELEE SKILL +2",
+    "25RANGED DEF +3",
+    "30MELEE DEF +2"
+   ],
+   "pic": "26_the_level_up_seeded_the_crew_screen_as_it_opens_le.png",
+   "more": {
+    "view": "level",
+    "flip": [
+     "BAG 0/36>bag"
+    ],
+    "man": {
+     "name": "DESI",
+     "level": 3,
+     "perks": 0,
+     "points": 2,
+     "rolls": 1
+    },
+    "raises": 8,
+    "perkList": [],
+    "stash": 0,
+    "said": ""
+   }
+  },
+  {
+   "name": "the level-up (seeded): the flip tapped to BAG (BAG 0/36, BOHEMIA_DEMO.html)",
+   "answered": true,
+   "secs": 19,
+   "frames": {
+    "fps": 3.2,
+    "worst": 467,
+    "over50": 6,
+    "longest": [
+     232,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "mem": {
+    "cv": 148,
+    "im": 117,
+    "bm": 183,
+    "all": 448,
+    "heap": 172,
+    "imOnce": 1,
+    "imEls": 40,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_x.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_play.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [
+    "YOU+DESI+",
+    "RAUL+"
+   ],
+   "buttons": [
+    "LEVEL UP",
+    "ALL",
+    "WEAPONS",
+    "ARMOUR",
+    "DONE",
+    "DISMISS",
+    "HEAD45",
+    "MAIN HAND1-4 TILES",
+    "BODY90",
+    "BAG—",
+    "BAG—",
+    "ACCESSORY—",
+    "OFF HAND32",
+    "52HITPOINTS",
+    "78FATIGUE",
+    "41"
+   ],
+   "pic": "27_the_level_up_seeded_the_flip_tapped_to_BAG_BAG_0_3.png",
+   "more": {
+    "view": "bag",
+    "flip": [
+     "LEVEL UP>level"
+    ],
+    "man": {
+     "name": "DESI",
+     "level": 3,
+     "perks": 0,
+     "points": 2,
+     "rolls": 1
+    },
+    "raises": 0,
+    "perkList": [],
+    "stash": 0,
+    "said": ""
+   }
+  },
+  {
+   "name": "the level-up (seeded): 4 raises picked, RAISE THEM",
+   "answered": true,
+   "secs": 21.4,
+   "frames": {
+    "fps": 3.5,
+    "worst": 400,
+    "over50": 6,
+    "longest": [
+     139,
+     "blank"
+    ]
+   },
+   "mem": {
+    "cv": 150,
+    "im": 117,
+    "bm": 183,
+    "all": 450,
+    "heap": 180,
+    "imOnce": 2,
+    "imEls": 49,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_x.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_play.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [
+    "YOU+DESI+",
+    "RAUL+",
+    "DESI: HITPOINTS (health) +4, FATIGUE (stamina) +4, RANGED SKILL (attack) +2, MELEE SKILL (attack) +2. Now one perk."
+   ],
+   "buttons": [
+    "BAG 0/36",
+    "DONE",
+    "DISMISS",
+    "HEAD45",
+    "MAIN HAND1-4 TILES",
+    "BODY90",
+    "BAG—",
+    "BAG—",
+    "ACCESSORY—",
+    "OFF HAND32",
+    "READS YOU+10% to hit per mis",
+    "LEAVES A MARKInjures enemies",
+    "BUILT LIKE A DOOR+25% hitpoi",
+    "ALLEY CATOnce a fight, live ",
+    "CARGO POCKETS+2 bag slots. B",
+    "KNOWS THE BLOCKRough ground "
+   ],
+   "pic": "28_the_level_up_seeded_4_raises_picked_RAISE_THEM.png",
+   "more": {
+    "view": "level",
+    "flip": [
+     "BAG 0/36>bag"
+    ],
+    "man": {
+     "name": "DESI",
+     "level": 3,
+     "perks": 0,
+     "points": 2,
+     "rolls": 0
+    },
+    "raises": 0,
+    "perkList": [
+     "READS YOU +10% to hit per miss, and his next blow at that man costs 1 AP less. Resets on a hit.",
+     "LEAVES A MARK Injures enemies with 33% less damage.",
+     "BUILT LIKE A DOOR +25% hitpoints. Fewer bad injuries.",
+     "ALLEY CAT Once a fight, live through a killing hit with 11-15 hitpoints, +15 defense, nerve and speed.",
+     "CARGO POCKETS +2 bag slots. Bag items add no fatigue (except two-handers).",
+     "KNOWS THE BLOCK Rough ground costs 1 less AP a tile (never under 2). Climbing costs no extra AP.",
+     "FIRST OUT THE DOOR New move (1 AP, 20 fatigue): go first next round.",
+     "CATCH YOUR BREATH New move (9 AP): rest a turn and lose half your fatigue.",
+     "STREET SCHOOL +20% XP from fights. At level 11: one free perk point."
+    ],
+    "stash": 0,
+    "said": "DESI: HITPOINTS (health) +4, FATIGUE (stamina) +4, RANGED SKILL (attack) +2, MELEE SKILL (attack) +2. Now one perk."
+   }
+  },
+  {
+   "name": "the level-up (seeded): a perk tapped once (lit), then again (taken)",
+   "answered": true,
+   "secs": 23.2,
+   "frames": {
+    "fps": 3.4,
+    "worst": 367,
+    "over50": 5,
+    "longest": [
+     333,
+     "blank"
+    ]
+   },
+   "mem": {
+    "cv": 150,
+    "im": 118,
+    "bm": 183,
+    "all": 451,
+    "heap": 196,
+    "imOnce": 2,
+    "imEls": 57,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_x.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_play.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [
+    "YOU+DESI+",
+    "RAUL+",
+    "DESI took STREET SCHOOL. 1 more to take."
+   ],
+   "buttons": [
+    "BAG 0/36",
+    "DONE",
+    "DISMISS",
+    "HEAD45",
+    "MAIN HAND1-4 TILES",
+    "BODY90",
+    "BAG—",
+    "BAG—",
+    "ACCESSORY—",
+    "OFF HAND32",
+    "READS YOU+10% to hit per mis",
+    "LEAVES A MARKInjures enemies",
+    "BUILT LIKE A DOOR+25% hitpoi",
+    "ALLEY CATOnce a fight, live ",
+    "CARGO POCKETS+2 bag slots. B",
+    "KNOWS THE BLOCKRough ground "
+   ],
+   "pic": "29_the_level_up_seeded_a_perk_tapped_once_lit_then_ag.png",
+   "more": {
+    "view": "level",
+    "flip": [
+     "BAG 0/36>bag"
+    ],
+    "man": {
+     "name": "DESI",
+     "level": 3,
+     "perks": 1,
+     "points": 1,
+     "rolls": 0
+    },
+    "raises": 0,
+    "perkList": [
+     "READS YOU",
+     "LEAVES A MARK",
+     "BUILT LIKE A DOOR",
+     "ALLEY CAT",
+     "CARGO POCKETS",
+     "KNOWS THE BLOCK",
+     "FIRST OUT THE DOOR",
+     "CATCH YOUR BREATH",
+     "FINISHER",
+     "THREADS THE NEEDLE",
+     "SLIPPERY",
+     "NOTHING SCARES HIM",
+     "SHAKES IT OFF",
+     "HARD HEAD",
+     "QUICK HANDS",
+     "NATURAL"
+    ],
+    "stash": 0,
+    "said": "DESI took STREET SCHOOL. 1 more to take.",
+    "litWas": null
+   }
+  },
+  {
+   "name": "the level-up (seeded): DONE",
+   "answered": true,
+   "secs": 20.9,
+   "frames": {
+    "fps": 3.5,
+    "worst": 400,
+    "over50": 18,
+    "longest": [
+     220,
+     "blank"
+    ]
+   },
+   "mem": {
+    "cv": 150,
+    "im": 118,
+    "bm": 183,
+    "all": 451,
+    "heap": 190,
+    "imOnce": 1,
+    "imEls": 38,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_x.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_play.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "@esteban_goatsno coyotes, hu",
+    "PLAY2x",
+    "HEAL",
+    "CREW",
+    "RELATIONS",
+    "SETTINGS"
+   ],
+   "pic": "30_the_level_up_seeded_DONE.png"
+  }
+ ],
+ "errs": [],
+ "trouble": [],
+ "acts": []
+}

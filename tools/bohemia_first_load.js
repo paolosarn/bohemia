@@ -51,7 +51,8 @@ async function readOnce(open, o) {
      test server, not the game, decides how many bytes a phone pays for */
   const d = await open(Object.assign({ bare: true, file: o.file || 'BOHEMIA_DEMO.html', arm: ARM, netlog: true,
     pages: o.pages !== false, throttle: o.throttle || 4 }, o.net ? { net: o.net } : {}, o.serve ? { serve: o.serve } : {},
-    o.stripped ? { stripped: true } : {}));   /* PLUMBER 14 12/4: the code as the deploy serves it, comments stripped */
+    o.stripped ? { stripped: true } : {},     /* PLUMBER 14 12/4: the code as the deploy serves it, comments stripped */
+    o.profile ? { profile: o.profile } : {}, o.gpu ? { gpu: true } : {}));   /* EYES 5 12/4 (rule 512(c)): a cheap laptop's screen and its integrated graphics */
   try {
     const t0 = Date.now(); let T = null;
     while (Date.now() - t0 < (o.wait || 240000)) {

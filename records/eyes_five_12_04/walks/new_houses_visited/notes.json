@@ -1,0 +1,136 @@
+{
+ "door": {
+  "title": 11.361,
+  "front": 20.234,
+  "firstTown": 39.991
+ },
+ "drawn": {
+  "locks": {},
+  "towns": [
+   {
+    "name": "Anarchists",
+    "tier": "town",
+    "bosses": null,
+    "plate": {
+     "x": 169.74783627224951,
+     "y": 311.33443298969075,
+     "w": 49.55999755859375,
+     "h": 11
+    }
+   },
+   {
+    "name": "Church",
+    "tier": "town",
+    "bosses": null,
+    "plate": {
+     "x": 177.06288659793813,
+     "y": 331.53649484536083,
+     "w": 33,
+     "h": 11
+    }
+   }
+  ]
+ },
+ "allTowns": [
+  {
+   "name": "Anarchists",
+   "tier": "town",
+   "bosses": null
+  },
+  {
+   "name": "Blues",
+   "tier": "town",
+   "bosses": null
+  },
+  {
+   "name": "Caravans",
+   "tier": "fortress",
+   "bosses": {
+    "need": 1050,
+    "have": 0,
+    "word": "FOLLOWERS",
+    "shut": true,
+    "line": "THE BOSSES TALK AT {need} {word} · YOU HAVE {have}"
+   }
+  },
+  {
+   "name": "Cartel",
+   "tier": "fortress",
+   "bosses": {
+    "need": 1050,
+    "have": 0,
+    "word": "FOLLOWERS",
+    "shut": true,
+    "line": "THE BOSSES TALK AT {need} {word} · YOU HAVE {have}"
+   }
+  },
+  {
+   "name": "Church",
+   "tier": "town",
+   "bosses": null
+  },
+  {
+   "name": "Colorful",
+   "tier": "camp",
+   "bosses": null
+  },
+  {
+   "name": "Homeless",
+   "tier": "camp",
+   "bosses": null
+  },
+  {
+   "name": "Mob",
+   "tier": "fortress",
+   "bosses": {
+    "need": 1050,
+    "have": 0,
+    "word": "FOLLOWERS",
+    "shut": true,
+    "line": "THE BOSSES TALK AT {need} {word} · YOU HAVE {have}"
+   }
+  },
+  {
+   "name": "Network",
+   "tier": "fortress",
+   "bosses": {
+    "need": 1050,
+    "have": 0,
+    "word": "FOLLOWERS",
+    "shut": true,
+    "line": "THE BOSSES TALK AT {need} {word} · YOU HAVE {have}"
+   }
+  },
+  {
+   "name": "Reds",
+   "tier": "town",
+   "bosses": null
+  },
+  {
+   "name": "Remnants",
+   "tier": "fortress",
+   "bosses": {
+    "need": 1050,
+    "have": 0,
+    "word": "FOLLOWERS",
+    "shut": true,
+    "line": "THE BOSSES TALK AT {need} {word} · YOU HAVE {have}"
+   }
+  },
+  {
+   "name": "Trades",
+   "tier": "camp",
+   "bosses": null
+  },
+  {
+   "name": "Volunteers",
+   "tier": "camp",
+   "bosses": null
+  }
+ ],
+ "tap Anarchists": {
+  "phone": "ANARCHISTS 2D 2 2D @nightshift Day one for the Night Shift. We have 290 batteries and a road. 2x LEAVE",
+  "said": [],
+  "menu": "ANARCHISTS: GUNS · BAR NEW MEN DAY 3 · NEW STOCK DAY 3 2 JOBS · NEW JOBS IN 1 DAY 18 HRS PIN IT CAMP DANGER LOOT SHOP WORD"
+ }
+}

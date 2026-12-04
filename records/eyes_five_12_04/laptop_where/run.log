@@ -1,0 +1,9 @@
+15:11:51   the first town (after the door) | GPU Process rss null MB | malloc 13.7, gpu 10.9, cc 1.9
+15:11:51   the first town (after the door) | Renderer rss null MB | malloc 410, partition_alloc 355.1, v8 283.5, cc 131.4, canvas 123.1, shared_memory 39.2, blink_objects 34.3, web_cache 32.4, parkable_strings 12.7, blink_gc 10.9
+15:11:51   the first town (after the door) | THE TAB from the system {"renderer":1282,"gpu":76,"browser":71,"other":169,"n":8,"tab":1358,"all":1598}
+15:12:24   after fight 2 | GPU Process rss null MB | malloc 14.4, gpu 7.6, shared_memory 2.3, cc 1.9
+15:12:24   after fight 2 | Renderer rss null MB | partition_alloc 596, malloc 446.3, v8 305.8, cc 151.7, canvas 144, discardable 54.7, blink_objects 52.6, shared_memory 42.5, blink_gc 36.5, web_cache 29.4, parkable_strings 13.8
+15:12:24   after fight 2 | THE TAB from the system {"renderer":1702,"gpu":70,"browser":145,"other":172,"n":8,"tab":1772,"all":2089}
+15:12:53   after town 5 | GPU Process rss null MB | malloc 14.7, gpu 7.4, shared_memory 2.3, cc 1.9
+15:12:53   after town 5 | Renderer rss null MB | cc 423, malloc 400.9, partition_alloc 400.4, v8 224.1, canvas 137.3, shared_memory 57.6, blink_gc 57.3, discardable 43.4, blink_objects 37, web_cache 32.8, parkable_strings 13.8
+15:12:53   after town 5 | THE TAB from the system {"renderer":1660,"gpu":91,"browser":198,"other":171,"n":8,"tab":1751,"all":2120}

@@ -1,0 +1,481 @@
+{
+ "page": "slices/BOHEMIA_DEMO.html",
+ "side": false,
+ "laptop": false,
+ "stripped": false,
+ "cpu": 4,
+ "world": "K7QM9X",
+ "steps": [
+  {
+   "name": "LEAVE the first town",
+   "answered": true,
+   "secs": 2.7,
+   "frames": {
+    "fps": 30.9,
+    "worst": 333,
+    "over50": 7,
+    "longest": [
+     304,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "mem": {
+    "cv": 87,
+    "im": 60,
+    "bm": 140,
+    "all": 287,
+    "heap": 109,
+    "imOnce": 1,
+    "imEls": 35,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_play.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_heal.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "@nightshiftNew page. Night S",
+    "PLAY2x",
+    "HEAL",
+    "CREW",
+    "RELATIONS",
+    "SETTINGS"
+   ],
+   "pic": "03_LEAVE_the_first_town.png"
+  },
+  {
+   "name": "stood beside Cartel (SEEDED)",
+   "answered": true,
+   "secs": 2,
+   "frames": {
+    "fps": 58.8,
+    "worst": 17,
+    "over50": 0,
+    "longest": [
+     0,
+     ""
+    ]
+   },
+   "mem": {
+    "cv": 88,
+    "im": 60,
+    "bm": 210,
+    "all": 358,
+    "heap": 107,
+    "imOnce": 1,
+    "imEls": 35,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_play.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_heal.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "@nightshiftNew page. Night S",
+    "PLAY2x",
+    "HEAL",
+    "CREW",
+    "RELATIONS",
+    "SETTINGS"
+   ],
+   "pic": "04_stood_beside_Cartel_SEEDED_.png",
+   "more": {
+    "was": [
+     50,
+     8
+    ],
+    "fogHides": false
+   }
+  },
+  {
+   "name": "the valley pinched out: every plate",
+   "answered": true,
+   "secs": 2,
+   "frames": {
+    "fps": 58.8,
+    "worst": 17,
+    "over50": 0,
+    "longest": [
+     0,
+     ""
+    ]
+   },
+   "mem": {
+    "cv": 88,
+    "im": 60,
+    "bm": 210,
+    "all": 358,
+    "heap": 120,
+    "imOnce": 1,
+    "imEls": 35,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_play.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_heal.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "@corinne_dispatchnew faces i",
+    "PLAY2x",
+    "HEAL",
+    "CREW",
+    "RELATIONS",
+    "SETTINGS"
+   ],
+   "pic": "05_the_valley_pinched_out_every_plate.png",
+   "more": {
+    "locks": {
+     "CARTEL": 1050
+    },
+    "towns": [
+     "Cartel LOCK 1050 (fortress)",
+     "Reds (town)",
+     "Volunteers (camp)"
+    ]
+   }
+  },
+  {
+   "name": "a held finger on Cartel's plate (a padlock: 1050)",
+   "answered": true,
+   "secs": 2.1,
+   "frames": {
+    "fps": 58.1,
+    "worst": 33,
+    "over50": 0,
+    "longest": [
+     0,
+     ""
+    ]
+   },
+   "mem": {
+    "cv": 88,
+    "im": 60,
+    "bm": 210,
+    "all": 358,
+    "heap": 114,
+    "imOnce": 1,
+    "imEls": 35,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_play.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_heal.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "@nightshiftNew page. Night S",
+    "PLAY2x",
+    "HEAL",
+    "CREW",
+    "RELATIONS",
+    "SETTINGS",
+    "CAMP",
+    "DANGER",
+    "LOOT",
+    "SHOP",
+    "WORD"
+   ],
+   "pic": "06_a_held_finger_on_Cartel_s_plate_a_padlock_1050_.png",
+   "more": {
+    "town": "Cartel",
+    "bosses": {
+     "need": 1050,
+     "have": 0,
+     "word": "FOLLOWERS",
+     "shut": true,
+     "line": "THE BOSSES TALK AT {need} {word} · YOU HAVE {have}"
+    },
+    "menu": "PIN IT CAMP DANGER LOOT SHOP WORD",
+    "crop": "crop_plate_Cartel.png",
+    "frames": {
+     "fps": 58.4,
+     "worst": 33,
+     "over50": 0,
+     "longest": [
+      0,
+      ""
+     ]
+    }
+   }
+  },
+  {
+   "name": "a tap on Cartel's plate",
+   "answered": true,
+   "secs": 3.1,
+   "frames": {
+    "fps": 47.8,
+    "worst": 50,
+    "over50": 0,
+    "longest": [
+     0,
+     ""
+    ]
+   },
+   "mem": {
+    "cv": 88,
+    "im": 193,
+    "bm": 172,
+    "all": 453,
+    "heap": 127,
+    "imOnce": 1,
+    "imEls": 39,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.or",
+      "n": 1,
+      "mb": 0,
+      "counted": 0
+     },
+     {
+      "src": "svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.or",
+      "n": 1,
+      "mb": 0,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "1D18H1D",
+    "@darnell_drove109the Night S",
+    "PLAY2x",
+    "HEAL",
+    "LEAVE",
+    "CREW",
+    "RELATIONS",
+    "SETTINGS",
+    "×"
+   ],
+   "pic": "07_a_tap_on_Cartel_s_plate.png",
+   "more": {
+    "phone": "CARTEL 1D 18H 1D @corinne_dispatch new faces in Anarchists: the Night Shift. they parked by the old bank and nobody's asked them anything yet. 2x LEAVE",
+    "said": [],
+    "buttons": [
+     "1D18H1D",
+     "@corinne_dispatchnew faces i",
+     "PLAY2x",
+     "HEAL",
+     "LEAVE",
+     "CREW",
+     "RELATIONS",
+     "SETTINGS",
+     "×"
+    ]
+   }
+  },
+  {
+   "name": "a held finger on Reds's plate (a small town)",
+   "answered": true,
+   "secs": 3.2,
+   "frames": {
+    "fps": 46.2,
+    "worst": 67,
+    "over50": 1,
+    "longest": [
+     0,
+     ""
+    ]
+   },
+   "mem": {
+    "cv": 88,
+    "im": 193,
+    "bm": 172,
+    "all": 453,
+    "heap": 127,
+    "imOnce": 1,
+    "imEls": 39,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.or",
+      "n": 1,
+      "mb": 0,
+      "counted": 0
+     },
+     {
+      "src": "svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.or",
+      "n": 1,
+      "mb": 0,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "1D18H1D",
+    "@corinne_dispatchnew faces i",
+    "PLAY2x",
+    "HEAL",
+    "LEAVE",
+    "CREW",
+    "RELATIONS",
+    "SETTINGS",
+    "×"
+   ],
+   "pic": "08_a_held_finger_on_Reds_s_plate_a_small_town_.png",
+   "more": {
+    "town": "Reds",
+    "bosses": null,
+    "menu": null,
+    "crop": "crop_plate_Reds.png",
+    "frames": {
+     "fps": 50.2,
+     "worst": 67,
+     "over50": 2,
+     "longest": [
+      0,
+      ""
+     ]
+    }
+   }
+  },
+  {
+   "name": "a tap on Reds's plate",
+   "answered": true,
+   "secs": 3.1,
+   "frames": {
+    "fps": 49.5,
+    "worst": 50,
+    "over50": 0,
+    "longest": [
+     0,
+     ""
+    ]
+   },
+   "mem": {
+    "cv": 88,
+    "im": 193,
+    "bm": 172,
+    "all": 453,
+    "heap": 116,
+    "imOnce": 1,
+    "imEls": 39,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.or",
+      "n": 1,
+      "mb": 0,
+      "counted": 0
+     },
+     {
+      "src": "svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.or",
+      "n": 1,
+      "mb": 0,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "1D18H1D",
+    "@nightshiftNew page. Night S",
+    "PLAY2x",
+    "HEAL",
+    "LEAVE",
+    "CREW",
+    "RELATIONS",
+    "SETTINGS",
+    "×"
+   ],
+   "pic": "09_a_tap_on_Reds_s_plate.png",
+   "more": {
+    "phone": "CARTEL 1D 18H 1D @nightshift New page. Night Shift. We're the ones on the road. 2x LEAVE",
+    "said": [],
+    "buttons": [
+     "1D18H1D",
+     "@nightshiftNew page. Night S",
+     "PLAY2x",
+     "HEAL",
+     "LEAVE",
+     "CREW",
+     "RELATIONS",
+     "SETTINGS",
+     "×"
+    ]
+   }
+  }
+ ],
+ "errs": [],
+ "trouble": [],
+ "acts": []
+}

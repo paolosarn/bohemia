@@ -1,0 +1,6 @@
+15:50:27 the company {"strength":{"strength":141,"levels":120,"kit":21,"men":5,"counted":5,"armourRead":true},"men":["YOU L8","DESI L8","RAUL L8","TITO L8","BOOKIE L8"]} day 40 clout 500 page slices/BOHEMIA_DEMO.html
+15:50:30 DOOR card:scavenger_shakedown | fired {"card":"scavenger_shakedown"} | THEIRS 8 vs HIS 5 | kinds {"brigand_leader":1,"brigand_thug":2,"brigand_marauder":4,"brigand_raider":1} | blood+armour theirs 745+2076 his 481+2100 | dressed d90
+15:51:01   ended won his men {"dead":0,"down":0,"fled":0}
+15:51:06   the clock {"day":40,"min":360} -> {"day":40,"min":420} = 60 min
+15:51:53 DOOR card:toll_crew | fired {"card":"toll_crew"} | NO FIGHT CAME
+15:51:53 page errors 0

@@ -1,0 +1,117 @@
+{
+ "page": "slices/BOHEMIA_DEMO.html",
+ "day": 40,
+ "clout": 500,
+ "who": {
+  "strength": {
+   "strength": 141,
+   "levels": 120,
+   "kit": 21,
+   "men": 5,
+   "counted": 5,
+   "armourRead": true
+  },
+  "men": [
+   "YOU L8",
+   "DESI L8",
+   "RAUL L8",
+   "TITO L8",
+   "BOOKIE L8"
+  ]
+ },
+ "rows": [
+  {
+   "door": "band:patrol",
+   "fired": {
+    "party": "Custom:patrol:62,62",
+    "faction": "Custom",
+    "sized": 8
+   },
+   "fight": {
+    "them": 8,
+    "mine": 5,
+    "kinds": {
+     "brigand_leader": 1,
+     "brigand_raider": 3,
+     "brigand_thug": 3,
+     "brigand_marksman": 1
+    },
+    "champ": 0,
+    "boss": 0,
+    "theirHp": 550,
+    "theirArmour": 851,
+    "myHp": 481,
+    "myArmour": 2100,
+    "faction": "brigands",
+    "days": 40,
+    "result": "won",
+    "lost": {
+     "dead": 0,
+     "down": 0,
+     "fled": 0
+    }
+   },
+   "clock": {
+    "before": {
+     "day": 40,
+     "min": 360
+    },
+    "after": {
+     "day": 40,
+     "min": 420
+    },
+    "minutes": 60
+   }
+  },
+  {
+   "door": "band:crew",
+   "fired": {
+    "party": "Caravans:crew:82,58",
+    "faction": "Caravans",
+    "sized": 9
+   },
+   "fight": {
+    "them": 9,
+    "mine": 5,
+    "kinds": {
+     "coyote": 9
+    },
+    "champ": 0,
+    "boss": 0,
+    "theirHp": 630,
+    "theirArmour": 0,
+    "myHp": 481,
+    "myArmour": 2100,
+    "faction": "coyotes",
+    "days": 40,
+    "result": "won",
+    "lost": {
+     "dead": 0,
+     "down": 0,
+     "fled": 0
+    }
+   },
+   "clock": {
+    "before": {
+     "day": 40,
+     "min": 420
+    },
+    "after": {
+     "day": 40,
+     "min": 480
+    },
+    "minutes": 60
+   }
+  },
+  {
+   "door": "band:caravan",
+   "fired": {
+    "party": "Network:caravan:64,64",
+    "faction": "Network",
+    "sized": 7
+   },
+   "fight": null
+  }
+ ],
+ "errs": []
+}

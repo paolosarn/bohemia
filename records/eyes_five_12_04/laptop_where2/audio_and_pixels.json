@@ -1,0 +1,377 @@
+[
+ {
+  "at": "the first town",
+  "r": {
+   "audioN": 26,
+   "audioMB": 112,
+   "audioMade": 27,
+   "longest": [
+    [
+     230,
+     39,
+     1,
+     44100,
+     "BOHEMIA_DEMO.html"
+    ],
+    [
+     126,
+     21,
+     1,
+     44100,
+     "BOHEMIA_DEMO.html"
+    ],
+    [
+     104,
+     18,
+     1,
+     44100,
+     "BOHEMIA_DEMO.html"
+    ],
+    [
+     67,
+     11,
+     1,
+     44100,
+     "BOHEMIA_DEMO.html"
+    ],
+    [
+     48,
+     8,
+     1,
+     44100,
+     "BOHEMIA_DEMO.html"
+    ],
+    [
+     23,
+     4,
+     1,
+     44100,
+     "BOHEMIA_DEMO.html"
+    ],
+    [
+     10,
+     2,
+     1,
+     44100,
+     "BOHEMIA_DEMO.html"
+    ],
+    [
+     4,
+     1,
+     1,
+     44100,
+     "BOHEMIA_DEMO.html"
+    ]
+   ],
+   "byPage": {
+    "BOHEMIA_DEMO.html": 112.2193832397461
+   },
+   "imageDataN": 0,
+   "imageDataMB": 0,
+   "imageDataMade": 296,
+   "imgByPage": {}
+  }
+ },
+ {
+  "at": "fight 1",
+  "r": {
+   "audioN": 27,
+   "audioMB": 131,
+   "audioMade": 35,
+   "longest": [
+    [
+     230,
+     39,
+     1,
+     44100,
+     "BOHEMIA_DEMO.html"
+    ],
+    [
+     126,
+     21,
+     1,
+     44100,
+     "BOHEMIA_DEMO.html"
+    ],
+    [
+     114,
+     19,
+     1,
+     44100,
+     "BOHEMIA_DEMO.html"
+    ],
+    [
+     104,
+     18,
+     1,
+     44100,
+     "BOHEMIA_DEMO.html"
+    ],
+    [
+     67,
+     11,
+     1,
+     44100,
+     "BOHEMIA_DEMO.html"
+    ],
+    [
+     48,
+     8,
+     1,
+     44100,
+     "BOHEMIA_DEMO.html"
+    ],
+    [
+     23,
+     4,
+     1,
+     44100,
+     "BOHEMIA_DEMO.html"
+    ],
+    [
+     10,
+     2,
+     1,
+     44100,
+     "BOHEMIA_DEMO.html"
+    ]
+   ],
+   "byPage": {
+    "BOHEMIA_DEMO.html": 131.41589736938477
+   },
+   "imageDataN": 11,
+   "imageDataMB": 0,
+   "imageDataMade": 370,
+   "imgByPage": {
+    "BOHEMIA_CITY_WORLD.html": 0.15048980712890625
+   }
+  }
+ },
+ {
+  "at": "fight 2",
+  "r": {
+   "audioN": 31,
+   "audioMB": 166,
+   "audioMade": 39,
+   "longest": [
+    [
+     230,
+     39,
+     1,
+     44100,
+     "BOHEMIA_DEMO.html"
+    ],
+    [
+     126,
+     21,
+     1,
+     44100,
+     "BOHEMIA_DEMO.html"
+    ],
+    [
+     114,
+     19,
+     1,
+     44100,
+     "BOHEMIA_DEMO.html"
+    ],
+    [
+     104,
+     18,
+     1,
+     44100,
+     "BOHEMIA_DEMO.html"
+    ],
+    [
+     67,
+     11,
+     1,
+     44100,
+     "BOHEMIA_DEMO.html"
+    ],
+    [
+     67,
+     11,
+     1,
+     44100,
+     "BOHEMIA_DEMO.html"
+    ],
+    [
+     67,
+     11,
+     1,
+     44100,
+     "BOHEMIA_DEMO.html"
+    ],
+    [
+     67,
+     11,
+     1,
+     44100,
+     "BOHEMIA_DEMO.html"
+    ]
+   ],
+   "byPage": {
+    "BOHEMIA_DEMO.html": 165.56621170043945
+   },
+   "imageDataN": 37,
+   "imageDataMB": 10,
+   "imageDataMade": 408,
+   "imgByPage": {
+    "BOHEMIA_FIGHT.html": 9.852344512939453,
+    "BOHEMIA_DEMO.html": 0.0010986328125,
+    "BOHEMIA_CITY_WORLD.html": 0.2261199951171875
+   }
+  }
+ },
+ {
+  "at": "town 1",
+  "r": {
+   "audioN": 27,
+   "audioMB": 131,
+   "audioMade": 39,
+   "longest": [
+    [
+     230,
+     39,
+     1,
+     44100,
+     "BOHEMIA_DEMO.html"
+    ],
+    [
+     126,
+     21,
+     1,
+     44100,
+     "BOHEMIA_DEMO.html"
+    ],
+    [
+     114,
+     19,
+     1,
+     44100,
+     "BOHEMIA_DEMO.html"
+    ],
+    [
+     104,
+     18,
+     1,
+     44100,
+     "BOHEMIA_DEMO.html"
+    ],
+    [
+     67,
+     11,
+     1,
+     44100,
+     "BOHEMIA_DEMO.html"
+    ],
+    [
+     48,
+     8,
+     1,
+     44100,
+     "BOHEMIA_DEMO.html"
+    ],
+    [
+     23,
+     4,
+     1,
+     44100,
+     "BOHEMIA_DEMO.html"
+    ],
+    [
+     10,
+     2,
+     1,
+     44100,
+     "BOHEMIA_DEMO.html"
+    ]
+   ],
+   "byPage": {
+    "BOHEMIA_DEMO.html": 131.33178329467773
+   },
+   "imageDataN": 3,
+   "imageDataMB": 0,
+   "imageDataMade": 476,
+   "imgByPage": {
+    "BOHEMIA_CITY_WORLD.html": 0.0350189208984375
+   }
+  }
+ },
+ {
+  "at": "town 2",
+  "r": {
+   "audioN": 27,
+   "audioMB": 131,
+   "audioMade": 39,
+   "longest": [
+    [
+     230,
+     39,
+     1,
+     44100,
+     "BOHEMIA_DEMO.html"
+    ],
+    [
+     126,
+     21,
+     1,
+     44100,
+     "BOHEMIA_DEMO.html"
+    ],
+    [
+     114,
+     19,
+     1,
+     44100,
+     "BOHEMIA_DEMO.html"
+    ],
+    [
+     104,
+     18,
+     1,
+     44100,
+     "BOHEMIA_DEMO.html"
+    ],
+    [
+     67,
+     11,
+     1,
+     44100,
+     "BOHEMIA_DEMO.html"
+    ],
+    [
+     48,
+     8,
+     1,
+     44100,
+     "BOHEMIA_DEMO.html"
+    ],
+    [
+     23,
+     4,
+     1,
+     44100,
+     "BOHEMIA_DEMO.html"
+    ],
+    [
+     10,
+     2,
+     1,
+     44100,
+     "BOHEMIA_DEMO.html"
+    ]
+   ],
+   "byPage": {
+    "BOHEMIA_DEMO.html": 131.33178329467773
+   },
+   "imageDataN": 3,
+   "imageDataMB": 0,
+   "imageDataMade": 532,
+   "imgByPage": {
+    "BOHEMIA_CITY_WORLD.html": 0.0350189208984375
+   }
+  }
+ }
+]

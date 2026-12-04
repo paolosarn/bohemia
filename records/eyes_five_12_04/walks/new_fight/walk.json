@@ -1,0 +1,643 @@
+{
+ "page": "slices/BOHEMIA_DEMO.html",
+ "side": false,
+ "laptop": false,
+ "stripped": false,
+ "cpu": 4,
+ "world": "K7QM9X",
+ "steps": [
+  {
+   "name": "a finger on the board",
+   "answered": true,
+   "secs": 4.6,
+   "frames": {
+    "fps": 22.4,
+    "worst": 633,
+    "over50": 6,
+    "longest": [
+     554,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "mem": {
+    "cv": 86,
+    "im": 208,
+    "bm": 139,
+    "all": 433,
+    "heap": 117,
+    "imOnce": 1,
+    "imEls": 38,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.or",
+      "n": 1,
+      "mb": 0,
+      "counted": 0
+     },
+     {
+      "src": "svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.or",
+      "n": 1,
+      "mb": 0,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "×",
+    "PAID THERERun the squatters ",
+    "COME BACKRun the coyotes off"
+   ],
+   "pic": "03_a_finger_on_the_board.png",
+   "more": {
+    "sheet": "× THE ELDER Nobody wants a job that takes them near the sick houses. I do not blame them. WHAT THEY THINK OF YOU: NEUTRAL 50 MORE WORK HERE AT 250 FOLLOWERS · YOU HAVE 0 NEW JOBS HERE IN 1 DAY 18 HRS PAID THERERun the squatters off the car lot CHUY VALDÉS, WHO WANTS HIS LOT BACK 65 batteries · 1 H COME BACKRun the coyotes off the chicken pens ABUELA NIEVES, WHO KEEPS THE HENS BEHIND THE LAUNDROMAT 98 batteries · 1 H 50 TO 3 H 10 Held: 0 of 2 contracts. They show on your map."
+   }
+  },
+  {
+   "name": "TAKE IT",
+   "answered": true,
+   "secs": 3.8,
+   "frames": {
+    "fps": 20.9,
+    "worst": 300,
+    "over50": 6,
+    "longest": [
+     204,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "mem": {
+    "cv": 86,
+    "im": 209,
+    "bm": 139,
+    "all": 434,
+    "heap": 127,
+    "imOnce": 1,
+    "imEls": 40,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.or",
+      "n": 1,
+      "mb": 0,
+      "counted": 0
+     },
+     {
+      "src": "svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.or",
+      "n": 1,
+      "mb": 0,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "×",
+    "ON THE JOB: Run the coyotes ",
+    "PAID THERERun the squatters "
+   ],
+   "pic": "04_TAKE_IT.png",
+   "more": {
+    "sheet": "× THE ELDER Abuela Nieves will sleep tonight. WHAT THEY THINK OF YOU: NEUTRAL 50 MORE WORK HERE AT 250 FOLLOWERS · YOU HAVE 0 NEW JOBS HERE IN 1 DAY 18 HRS ON THE JOB: Run the coyotes off the chicken pens DROP Drop it: ANARCHISTS thinks less of you: 50 to 40 PAID THERERun the squatters off the car lot CHUY VALDÉS, WHO WANTS HIS LOT BACK 65 batteries · 1 H Held: 1 of 2 contracts. They show on your map."
+   }
+  },
+  {
+   "name": "LEAVE the town",
+   "answered": true,
+   "secs": 3.3,
+   "frames": {
+    "fps": 8.4,
+    "worst": 383,
+    "over50": 12,
+    "longest": [
+     335,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "mem": {
+    "cv": 88,
+    "im": 68,
+    "bm": 140,
+    "all": 296,
+    "heap": 112,
+    "imOnce": 1,
+    "imEls": 37,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_x.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_play.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "@darnell_drove109the Night S",
+    "PLAY2x",
+    "HEAL",
+    "CREW",
+    "RELATIONS",
+    "SETTINGS"
+   ],
+   "pic": "05_LEAVE_the_town.png"
+  },
+  {
+   "name": "the job on his phone tapped",
+   "answered": true,
+   "secs": 11,
+   "frames": {
+    "fps": 9.7,
+    "worst": 200,
+    "over50": 6,
+    "longest": [
+     328,
+     "BOHEMIA_CITY_WORLD.html"
+    ]
+   },
+   "mem": {
+    "cv": 101,
+    "im": 76,
+    "bm": 140,
+    "all": 317,
+    "heap": 129,
+    "imOnce": 1,
+    "imEls": 38,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_x.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_play.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "@nightshiftNight Shift is op",
+    "PLAY2x",
+    "HEAL",
+    "CREW",
+    "RELATIONS",
+    "SETTINGS",
+    "FALL BACK",
+    "ENGAGE"
+   ],
+   "pic": "06_the_job_on_his_phone_tapped.png"
+  },
+  {
+   "name": "the fight at the bell",
+   "answered": true,
+   "secs": 5,
+   "frames": {
+    "fps": 33.3,
+    "worst": 100,
+    "over50": 4,
+    "longest": [
+     271,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "mem": {
+    "cv": 166,
+    "im": 76,
+    "bm": 151,
+    "all": 393,
+    "heap": 136,
+    "imOnce": 1,
+    "imEls": 38,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_x.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_play.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "FIGHT",
+    "1x",
+    "RELOAD",
+    "STRIKE",
+    "CREW",
+    "SETTINGS"
+   ],
+   "pic": "07_the_fight_at_the_bell.png",
+   "more": [
+    {
+     "id": "c0",
+     "name": "YOU",
+     "side": "you",
+     "hp": 61,
+     "max": 61,
+     "lv": 0,
+     "dead": false,
+     "down": false,
+     "shield": true,
+     "kind": "companion_2hand"
+    },
+    {
+     "id": "c1",
+     "name": "DESI",
+     "side": "you",
+     "hp": 53,
+     "max": 53,
+     "lv": 0,
+     "dead": false,
+     "down": false,
+     "shield": true,
+     "kind": "companion_1hand"
+    },
+    {
+     "id": "c2",
+     "name": "RAUL",
+     "side": "you",
+     "hp": 64,
+     "max": 64,
+     "lv": 0,
+     "dead": false,
+     "down": false,
+     "shield": false,
+     "kind": "companion_ranged"
+    },
+    {
+     "id": "e0",
+     "name": "COYOTE",
+     "side": "them",
+     "hp": 50,
+     "max": 50,
+     "lv": 0,
+     "dead": false,
+     "down": false,
+     "shield": false,
+     "kind": "coyote"
+    },
+    {
+     "id": "e1",
+     "name": "COYOTE",
+     "side": "them",
+     "hp": 50,
+     "max": 50,
+     "lv": 0,
+     "dead": false,
+     "down": false,
+     "shield": false,
+     "kind": "coyote"
+    }
+   ]
+  },
+  {
+   "name": "FIGHT tapped (the lineup)",
+   "answered": true,
+   "secs": 4,
+   "frames": {
+    "fps": 24.1,
+    "worst": 167,
+    "over50": 8,
+    "longest": [
+     98,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "mem": {
+    "cv": 162,
+    "im": 76,
+    "bm": 230,
+    "all": 468,
+    "heap": 121,
+    "imOnce": 1,
+    "imEls": 38,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_x.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_play.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "END TURN",
+    "1x",
+    "CREW",
+    "SETTINGS"
+   ],
+   "pic": "08_FIGHT_tapped_the_lineup_.png"
+  },
+  {
+   "name": "his first turn: the squares on the glass",
+   "answered": true,
+   "secs": 5.1,
+   "frames": {
+    "fps": 44.1,
+    "worst": 50,
+    "over50": 0,
+    "longest": [
+     0,
+     ""
+    ]
+   },
+   "mem": {
+    "cv": 179,
+    "im": 76,
+    "bm": 283,
+    "all": 538,
+    "heap": 144,
+    "imOnce": 1,
+    "imEls": 38,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_x.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_play.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "END TURN",
+    "1x",
+    "RELOAD",
+    "STRIKE",
+    "CREW",
+    "SETTINGS"
+   ],
+   "pic": "09_his_first_turn_the_squares_on_the_glass.png",
+   "more": {
+    "who": "RAUL",
+    "squares": [],
+    "glass": {
+     "buttons": [
+      "END TURN",
+      "1x",
+      "RELOAD",
+      "STRIKE",
+      "CREW",
+      "SETTINGS"
+     ],
+     "said": []
+    },
+    "shieldWall": []
+   }
+  },
+  {
+   "name": "the fight over (won)",
+   "answered": true,
+   "secs": 3.9,
+   "frames": {
+    "fps": 53.4,
+    "worst": 50,
+    "over50": 0,
+    "longest": [
+     0,
+     ""
+    ]
+   },
+   "mem": {
+    "cv": 183,
+    "im": 76,
+    "bm": 240,
+    "all": 499,
+    "heap": 143,
+    "imOnce": 1,
+    "imEls": 57,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_x.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_play.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [
+    "Take what was in their pockets."
+   ],
+   "buttons": [
+    "@darnell_drove109the Night S",
+    "PLAY2x",
+    "HEAL",
+    "CREW",
+    "RELATIONS",
+    "SETTINGS",
+    "+1 TAPEMENDS ARMOUR",
+    "LOOT ALL",
+    "MAKE CAMPHEAL HERE",
+    "LEAVE"
+   ],
+   "pic": "12_the_fight_over_won_.png",
+   "more": [
+    {
+     "id": "c0",
+     "name": "YOU",
+     "side": "you",
+     "hp": 61,
+     "max": 61,
+     "lv": 0,
+     "dead": false,
+     "down": false,
+     "shield": true,
+     "kind": "companion_2hand"
+    },
+    {
+     "id": "c1",
+     "name": "DESI",
+     "side": "you",
+     "hp": 53,
+     "max": 53,
+     "lv": 0,
+     "dead": false,
+     "down": false,
+     "shield": true,
+     "kind": "companion_1hand"
+    },
+    {
+     "id": "c2",
+     "name": "RAUL",
+     "side": "you",
+     "hp": 64,
+     "max": 64,
+     "lv": 0,
+     "dead": false,
+     "down": false,
+     "shield": false,
+     "kind": "companion_ranged"
+    },
+    {
+     "id": "e0",
+     "name": "COYOTE",
+     "side": "them",
+     "hp": 0,
+     "max": 50,
+     "lv": 2,
+     "dead": true,
+     "down": false,
+     "shield": false,
+     "kind": "coyote"
+    },
+    {
+     "id": "e1",
+     "name": "COYOTE",
+     "side": "them",
+     "hp": 0,
+     "max": 50,
+     "lv": 2,
+     "dead": true,
+     "down": false,
+     "shield": false,
+     "kind": "coyote"
+    }
+   ]
+  },
+  {
+   "name": "the end screen",
+   "answered": true,
+   "secs": 2.3,
+   "frames": {
+    "fps": 55,
+    "worst": 50,
+    "over50": 0,
+    "longest": [
+     0,
+     ""
+    ]
+   },
+   "mem": {
+    "cv": 183,
+    "im": 76,
+    "bm": 240,
+    "all": 499,
+    "heap": 151,
+    "imOnce": 1,
+    "imEls": 57,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_x.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_play.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [
+    "Take what was in their pockets."
+   ],
+   "buttons": [
+    "@nightcountwelcome to Anarch",
+    "PLAY2x",
+    "HEAL",
+    "CREW",
+    "RELATIONS",
+    "SETTINGS",
+    "+1 TAPEMENDS ARMOUR",
+    "LOOT ALL",
+    "MAKE CAMPHEAL HERE",
+    "LEAVE"
+   ],
+   "pic": "13_the_end_screen.png",
+   "more": "290 21 40 30 76 FOLLOWERS 0 DAY 1 06:53 DESI Back in the dirt, animal. THE COYOTES ARE DOWN YOUR CREW NO NEW LEVEL YOU LEVEL 2 DESI LEVEL 2 RAUL LEVEL 2 WHAT THEY LEFT +1 Nothing they wore was worth carrying. Take what was in their pockets. YOUR STASH 0 / 36 TAP TWICE TO PUT IT BACK LOOT ALL MAKE CAMP HEAL HERE LEAVE"
+  }
+ ],
+ "errs": [],
+ "trouble": [],
+ "acts": []
+}

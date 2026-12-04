@@ -1,0 +1,102 @@
+{
+ "door": {
+  "title": 3.234,
+  "front": 19.469,
+  "firstTown": 41.297
+ },
+ "road": {
+  "id": "toll_crew",
+  "handed": true
+ },
+ "turns": [
+  {
+   "who": {
+    "name": "RAUL",
+    "id": "c2",
+    "hp": 56,
+    "kind": "companion_ranged",
+    "offhand": null
+   },
+   "buttons": [
+    "END TURN",
+    "1x",
+    "RELOAD",
+    "STRIKE",
+    "CREW",
+    "SETTINGS"
+   ],
+   "shieldWall": false
+  },
+  {
+   "who": {
+    "name": "YOU",
+    "id": "c0",
+    "hp": 64,
+    "kind": "companion_2hand",
+    "offhand": null
+   },
+   "buttons": [
+    "END TURN",
+    "1x",
+    "RELOAD",
+    "STRIKE",
+    "1",
+    "4",
+    "CREW",
+    "SETTINGS"
+   ],
+   "shieldWall": false
+  },
+  {
+   "who": {
+    "name": "DESI",
+    "id": "c1",
+    "hp": 55,
+    "kind": "companion_1hand",
+    "offhand": null
+   },
+   "buttons": [
+    "END TURN",
+    "1x",
+    "RELOAD",
+    "STRIKE",
+    "CREW",
+    "SETTINGS"
+   ],
+   "shieldWall": false
+  },
+  {
+   "who": {
+    "name": "RAUL",
+    "id": "c2",
+    "hp": 56,
+    "kind": "companion_ranged",
+    "offhand": null
+   },
+   "buttons": [
+    "END TURN",
+    "1x",
+    "RELOAD",
+    "STRIKE",
+    "CREW",
+    "SETTINGS"
+   ],
+   "shieldWall": false
+  }
+ ],
+ "hurt": [
+  {
+   "key": "you2",
+   "name": "RAUL",
+   "side": "you",
+   "lv": 2,
+   "hp": 0,
+   "max": 56,
+   "crop": "crop_hurt_you2_RAUL.png",
+   "phone": "crop_the_phone_at_hurt_you2.png",
+   "full": "07_hurt_you2_RAUL.png",
+   "atSecs": 12
+  }
+ ],
+ "result": "won"
+}

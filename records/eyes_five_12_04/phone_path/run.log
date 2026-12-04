@@ -1,0 +1,16 @@
+15:54:16 HIS PATH on the phone_portrait: ffTTTTTffTTTTT (14 steps), the way in at 4x, nothing collected; the tab read from the operating system after each
+15:55:34   after fight 1 : THE TAB 1572 MB (the page 1471 + its pictures in the GPU 101 ), the whole browser 1790 MB; the top page's heap 307 MB
+15:55:51   after fight 2 : THE TAB 1795 MB (the page 1725 + its pictures in the GPU 70 ), the whole browser 2042 MB; the top page's heap 307 MB
+15:55:57   after town 1 : THE TAB 1821 MB (the page 1751 + its pictures in the GPU 70 ), the whole browser 2074 MB; the top page's heap 307 MB
+15:56:03   after town 2 : THE TAB 1915 MB (the page 1840 + its pictures in the GPU 75 ), the whole browser 2177 MB; the top page's heap 307 MB
+15:56:09   after town 3 : THE TAB 1800 MB (the page 1725 + its pictures in the GPU 75 ), the whole browser 2072 MB; the top page's heap 307 MB
+15:56:15   after town 4 : THE TAB 1866 MB (the page 1790 + its pictures in the GPU 76 ), the whole browser 2148 MB; the top page's heap 307 MB
+15:56:21   after town 5 : THE TAB 1865 MB (the page 1794 + its pictures in the GPU 71 ), the whole browser 2153 MB; the top page's heap 307 MB
+15:56:39   after fight 3 : THE TAB 1857 MB (the page 1787 + its pictures in the GPU 70 ), the whole browser 2178 MB; the top page's heap 307 MB
+15:56:56   after fight 4 : THE TAB 2026 MB (the page 1955 + its pictures in the GPU 71 ), the whole browser 2375 MB; the top page's heap 307 MB
+15:57:02   after town 6 : THE TAB 2149 MB (the page 2073 + its pictures in the GPU 76 ), the whole browser 2506 MB; the top page's heap 307 MB
+15:57:08   after town 7 : THE TAB 2206 MB (the page 2129 + its pictures in the GPU 77 ), the whole browser 2567 MB; the top page's heap 307 MB
+15:57:14   after town 8 : THE TAB 2169 MB (the page 2091 + its pictures in the GPU 78 ), the whole browser 2540 MB; the top page's heap 307 MB
+15:57:20   after town 9 : THE TAB 2171 MB (the page 2098 + its pictures in the GPU 73 ), the whole browser 2552 MB; the top page's heap 307 MB
+15:57:25   after town 10 : THE TAB 2223 MB (the page 2145 + its pictures in the GPU 78 ), the whole browser 2612 MB; the top page's heap 307 MB
+15:57:26 DONE: steps 14 errors 0 crashed 0 reloads 0 | THE TAB at its most after a step 2223 MB, the whole browser 2612 MB (the budget: about 400 MB, rule 512(c))

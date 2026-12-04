@@ -1,0 +1,160 @@
+{
+ "door": {
+  "title": 3.45,
+  "front": 18.962,
+  "firstTown": 36.833
+ },
+ "drawn": {
+  "locks": {
+   "CARTEL": 1050
+  },
+  "towns": [
+   {
+    "name": "Cartel",
+    "tier": "fortress",
+    "bosses": {
+     "need": 1050,
+     "have": 0,
+     "word": "FOLLOWERS",
+     "shut": true,
+     "line": "THE BOSSES TALK AT {need} {word} · YOU HAVE {have}"
+    },
+    "plate": {
+     "x": 164.37876410730107,
+     "y": 350.89731958762883,
+     "w": 61.55999755859375,
+     "h": 11
+    }
+   },
+   {
+    "name": "Reds",
+    "tier": "town",
+    "bosses": null,
+    "plate": {
+     "x": 170.61443298969073,
+     "y": 362,
+     "w": 24,
+     "h": 11
+    }
+   },
+   {
+    "name": "Volunteers",
+    "tier": "camp",
+    "bosses": null,
+    "plate": {
+     "x": 151.32474226804123,
+     "y": 374,
+     "w": 51,
+     "h": 11
+    }
+   }
+  ]
+ },
+ "allTowns": [
+  {
+   "name": "Anarchists",
+   "tier": "town",
+   "bosses": null
+  },
+  {
+   "name": "Blues",
+   "tier": "town",
+   "bosses": null
+  },
+  {
+   "name": "Caravans",
+   "tier": "fortress",
+   "bosses": {
+    "need": 1050,
+    "have": 0,
+    "word": "FOLLOWERS",
+    "shut": true,
+    "line": "THE BOSSES TALK AT {need} {word} · YOU HAVE {have}"
+   }
+  },
+  {
+   "name": "Cartel",
+   "tier": "fortress",
+   "bosses": {
+    "need": 1050,
+    "have": 0,
+    "word": "FOLLOWERS",
+    "shut": true,
+    "line": "THE BOSSES TALK AT {need} {word} · YOU HAVE {have}"
+   }
+  },
+  {
+   "name": "Church",
+   "tier": "town",
+   "bosses": null
+  },
+  {
+   "name": "Colorful",
+   "tier": "camp",
+   "bosses": null
+  },
+  {
+   "name": "Homeless",
+   "tier": "camp",
+   "bosses": null
+  },
+  {
+   "name": "Mob",
+   "tier": "fortress",
+   "bosses": {
+    "need": 1050,
+    "have": 0,
+    "word": "FOLLOWERS",
+    "shut": true,
+    "line": "THE BOSSES TALK AT {need} {word} · YOU HAVE {have}"
+   }
+  },
+  {
+   "name": "Network",
+   "tier": "fortress",
+   "bosses": {
+    "need": 1050,
+    "have": 0,
+    "word": "FOLLOWERS",
+    "shut": true,
+    "line": "THE BOSSES TALK AT {need} {word} · YOU HAVE {have}"
+   }
+  },
+  {
+   "name": "Reds",
+   "tier": "town",
+   "bosses": null
+  },
+  {
+   "name": "Remnants",
+   "tier": "fortress",
+   "bosses": {
+    "need": 1050,
+    "have": 0,
+    "word": "FOLLOWERS",
+    "shut": true,
+    "line": "THE BOSSES TALK AT {need} {word} · YOU HAVE {have}"
+   }
+  },
+  {
+   "name": "Trades",
+   "tier": "camp",
+   "bosses": null
+  },
+  {
+   "name": "Volunteers",
+   "tier": "camp",
+   "bosses": null
+  }
+ ],
+ "tap Cartel": {
+  "phone": "CARTEL 1D 18H 1D @corinne_dispatch new faces in Anarchists: the Night Shift. they parked by the old bank and nobody's asked them anything yet. 2x LEAVE",
+  "said": [],
+  "menu": "PIN IT CAMP DANGER LOOT SHOP WORD"
+ },
+ "tap Reds": {
+  "phone": "CARTEL 1D 18H 1D @nightshift New page. Night Shift. We're the ones on the road. 2x LEAVE",
+  "said": [],
+  "menu": null
+ }
+}

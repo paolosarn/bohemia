@@ -24,7 +24,10 @@ const OUT = process.argv[2] || '/tmp/eyes_four';
 const PART = process.env.EYES_PART || 'town';
 
 (async () => {
-  const k = await K.open({ out: OUT, page: process.env.EYES_PAGE === 'alpha' ? 'alpha' : 'demo', side: !!process.env.EYES_SIDE, cpu: +(process.env.EYES_CPU || 4), world: process.env.EYES_WORLD || 'K7QM9X' });
+  /* EYES 5 12/4 (rule 512(c)): EYES_LAPTOP=1 walks it on the cheap laptop (1366 x 768, a mouse, integrated graphics), EYES_STRIPPED=1 on
+     the code the deploy serves */
+  const k = await K.open({ out: OUT, page: process.env.EYES_PAGE === 'alpha' ? 'alpha' : 'demo', side: !!process.env.EYES_SIDE, cpu: +(process.env.EYES_CPU || 4), world: process.env.EYES_WORLD || 'K7QM9X',
+    laptop: !!process.env.EYES_LAPTOP, stripped: !!process.env.EYES_STRIPPED });
   const { page, log, wait, until, city, settle, where, findText, tap, step } = k;
   const extraNote = {};
   try {
@@ -150,6 +153,12 @@ const PART = process.env.EYES_PART || 'town';
       await step('LEAVE the town', lv, async () => !(await C().evaluate(() => LOOP.open)), 20000, here);
       /* the map: a drag and a pinch, the frames while the finger moves */
       const vp = page.viewportSize(); const cx = vp.width / 2, cy = vp.height / 2;
+      if (k.laptop) {   /* EYES 5: the laptop's mouse: a held drag, the wheel out and in */
+        await step('a mouse drag across the map', null, null, 0, async () => { const t0 = await k.meter(); await page.mouse.move(cx, cy); await page.mouse.down();
+          for (let i = 1; i <= 30; i++) { await page.mouse.move(cx - i * 8, cy - i * 4); await wait(33); } await page.mouse.up(); await wait(600); return { during: await k.span(t0) }; });
+        for (const [nm, dy] of [['the wheel out on the map', 120], ['the wheel in on the map', -120]]) await step(nm, null, null, 0, async () => { const t0 = await k.meter(); await page.mouse.move(cx, cy);
+          for (let i = 0; i < 10; i++) { await page.mouse.wheel(0, dy); await wait(80); } await wait(800); return { during: await k.span(t0), zoom: await C().evaluate(() => ({ TW: typeof TW !== 'undefined' ? TW : null, mode: MODE })).catch(() => null) }; });
+      } else {
       await step('a drag across the map', null, null, 0, async () => { const t0 = await k.meter();
         const cdp = k.cdp; const pt = (x, y) => [{ x, y, id: 1 }];
         await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: pt(cx, cy) });
@@ -163,6 +172,7 @@ const PART = process.env.EYES_PART || 'town';
         await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: cx - 140, y: cy, id: 1 }, { x: cx + 140, y: cy, id: 2 }] });
         for (let i = 1; i <= 25; i++) { await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: cx - 140 + i * 4, y: cy, id: 1 }, { x: cx + 140 - i * 4, y: cy, id: 2 }] }); await wait(33); }
         await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }); await wait(800); return { during: await k.span(t0), zoom: await C().evaluate(() => ({ TW: typeof TW !== 'undefined' ? TW : null, mode: MODE })).catch(() => null) }; });
+      }
     }
 
     if (PART === 'fight') {
@@ -210,15 +220,24 @@ const PART = process.env.EYES_PART || 'town';
       const flow = await C().evaluate(() => { const nf = BohemiaWeather.nextFlow(BOH_ONE_SEED() >>> 0, 1, 0, 60); if (!nf) return null; DAY.day = nf.day; DAY.min = Math.round((nf.t + 0.01) * 1440); daySync(); return { day: nf.day, flow: BohemiaRainRaft.flow() }; }).catch(e => 'THREW ' + e);
       log('  the first rain', JSON.stringify(flow));
       const s4 = await settle(); await tap(await leaveBtn()); await wait(4000);
-      await step('the rain on the map', null, async () => C().evaluate(() => BohemiaRainRaft.flow() === 1), 30000, async () => ({ flow: await C().evaluate(() => BohemiaRainRaft.flow()), hits: await C().evaluate(() => (BohemiaRainRaft.hits || []).length) }));
+      /* EYES 5 12/4: a stranger looks at the wet map a while: up to 30 s for a raft to be drawn on the glass (its picture loads on the first
+         rain), and what the map drew (RR.drew: water, rafts, landings) and the nearest landing (in the fog or not) */
+      await step('the rain on the map', null, async () => C().evaluate(() => BohemiaRainRaft.flow() === 1 && (BohemiaRainRaft.hits || []).length > 0), 30000, async () => ({ flow: await C().evaluate(() => BohemiaRainRaft.flow()), hits: await C().evaluate(() => (BohemiaRainRaft.hits || []).length),
+        drew: await C().evaluate(() => JSON.parse(JSON.stringify(BohemiaRainRaft.drew || null))).catch(() => null) }));
       const rp = await C().evaluate(() => { const cv = document.getElementById('cv').getBoundingClientRect(); const h = (BohemiaRainRaft.hits || []).map(x => x.box).filter(Boolean).map(b => ({ x: cv.left + (b.x + b.w / 2) * cv.width / CVW, y: cv.top + (b.y + b.h / 2) * cv.height / CVH }))
         .filter(p => p.x > 10 && p.y > 60 && p.x < innerWidth - 10 && p.y < innerHeight - 150); return h[0] || null; }).catch(e => null);
       const fb = await k.box(C());
       await step('a finger on the raft', rp && { x: fb.x + rp.x, y: fb.y + rp.y }, async () => C().evaluate(() => { const rc = document.getElementById('roadcard'); return rc && rc.offsetParent !== null; }), 15000,
         async () => ({ card: await C().evaluate(() => document.getElementById('roadcard').innerText.replace(/\s+/g, ' ').slice(0, 400)).catch(() => null), offered: await C().evaluate(() => JSON.parse(JSON.stringify(BohemiaRainRaft.offered || null))).catch(() => null) }));
-      const b = await where(C(), '#roadcard button');
-      const r = await (async () => { if (!b) return null; await tap(b); await wait(2000); return roadOn('the raft ride', 150000); })();
-      await step('after the ride (' + JSON.stringify(r && (r.arrived || r.stopped || r.timeout)) + ')', null, null, 0, async () => ({ took: b && b.t, r, here: await here() }));
+      /* EYES 5 12/4: every choice on the raftman's card (12/4ze THE WASH TO THE LAKE adds 'DOWN THE WASH TO' a marina); EYES_LAKE=1 takes
+         that one, else the first landing; and what the water's sound module played (12/4s THE WATER HEARD: window.BOH_WATER.log) */
+      const choices = await C().evaluate(() => [...document.querySelectorAll('#roadcard button')].filter(b => b.offsetParent !== null).map(b => b.textContent.trim().replace(/\s+/g, ' '))).catch(() => []);
+      log('  the raftman offers', JSON.stringify(choices));
+      const b = process.env.EYES_LAKE ? (await where(C(), '#roadcard button', 'DOWN THE WASH|LAKE|BAY|BEACH|MARINA')) : (await where(C(), '#roadcard button', '^TO ')) || await where(C(), '#roadcard button');
+      const heard = async () => page.evaluate(() => window.BOH_WATER ? { log: (BOH_WATER.log || []).slice(-30), want: BOH_WATER.want, rideKind: BOH_WATER.rideKind } : null).catch(() => null);
+      const h0 = await heard(); log('  heard before the ride', JSON.stringify(h0).slice(0, 600));
+      const r = await (async () => { if (!b) return null; await tap(b); await wait(2000); return roadOn('the raft ride', +(process.env.EYES_RIDE_MS || 150000)); })();
+      await step('after the ride (' + JSON.stringify(r && (r.arrived || r.stopped || r.timeout)) + ')', null, null, 0, async () => ({ choices, took: b && b.t, r, here: await here(), heard: await heard() }));
     }
 
     if (PART === 'place') {

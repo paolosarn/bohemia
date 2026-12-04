@@ -1,0 +1,92 @@
+{
+ "door": {
+  "title": 3.403,
+  "front": 20.908,
+  "firstTown": 40.861
+ },
+ "road": {
+  "id": "toll_crew",
+  "handed": true
+ },
+ "turns": [
+  {
+   "who": {
+    "name": "RAUL",
+    "id": "c2",
+    "hp": 61,
+    "kind": "companion_ranged",
+    "offhand": null
+   },
+   "buttons": [
+    "END TURN",
+    "1x",
+    "RELOAD",
+    "STRIKE",
+    "CREW",
+    "SETTINGS"
+   ],
+   "shieldWall": false
+  },
+  {
+   "who": {
+    "name": "DESI",
+    "id": "c1",
+    "hp": 56,
+    "kind": "companion_1hand",
+    "offhand": null
+   },
+   "buttons": [
+    "END TURN",
+    "1x",
+    "RELOAD",
+    "STRIKE",
+    "1",
+    "4",
+    "CREW",
+    "SETTINGS"
+   ],
+   "shieldWall": false
+  },
+  {
+   "who": {
+    "name": "YOU",
+    "id": "c0",
+    "hp": 60,
+    "kind": "companion_2hand",
+    "offhand": null
+   },
+   "buttons": [
+    "END TURN",
+    "1x",
+    "RELOAD",
+    "STRIKE",
+    "1",
+    "4",
+    "CREW",
+    "SETTINGS"
+   ],
+   "shieldWall": false
+  },
+  {
+   "who": {
+    "name": "MALACHI DUONG",
+    "id": "c3",
+    "hp": 74,
+    "kind": "oathtaker",
+    "offhand": null
+   },
+   "buttons": [
+    "END TURN",
+    "1x",
+    "STRIKE",
+    "4 AP",
+    "4",
+    "CREW",
+    "SETTINGS"
+   ],
+   "shieldWall": false
+  }
+ ],
+ "hurt": [],
+ "result": "won"
+}

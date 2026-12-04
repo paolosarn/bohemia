@@ -1,0 +1,400 @@
+{
+ "door": {
+  "title": 10.39,
+  "front": 17.74,
+  "firstTown": 35.373
+ },
+ "drawn": {
+  "locks": {},
+  "towns": [
+   {
+    "name": "Anarchists",
+    "tier": "town",
+    "bosses": null,
+    "plate": {
+     "x": 169.74783627224951,
+     "y": 311.33443298969075,
+     "w": 49.55999755859375,
+     "h": 11
+    }
+   },
+   {
+    "name": "Church",
+    "tier": "town",
+    "bosses": null,
+    "plate": {
+     "x": 177.06288659793813,
+     "y": 331.53649484536083,
+     "w": 33,
+     "h": 11
+    }
+   },
+   {
+    "name": "BOULDER CITY",
+    "tier": "camp",
+    "bosses": null,
+    "plate": {
+     "x": 147,
+     "y": 348,
+     "w": 80.24609375,
+     "h": 13
+    }
+   },
+   {
+    "name": "ELDORADO SOLAR",
+    "tier": "camp",
+    "bosses": null,
+    "plate": {
+     "x": 57,
+     "y": 329,
+     "w": 92.287109375,
+     "h": 13
+    }
+   },
+   {
+    "name": "NELSON",
+    "tier": "camp",
+    "bosses": null,
+    "plate": {
+     "x": 89,
+     "y": 387,
+     "w": 44.123046875,
+     "h": 13
+    }
+   },
+   {
+    "name": "APEX",
+    "tier": "camp",
+    "bosses": null,
+    "plate": {
+     "x": 258,
+     "y": 284,
+     "w": 32.08203125,
+     "h": 13
+    }
+   },
+   {
+    "name": "SLOAN",
+    "tier": "camp",
+    "bosses": null,
+    "plate": {
+     "x": 72,
+     "y": 313,
+     "w": 38.1025390625,
+     "h": 13
+    }
+   },
+   {
+    "name": "JEAN",
+    "tier": "camp",
+    "bosses": null,
+    "plate": {
+     "x": 3,
+     "y": 322,
+     "w": 32.08203125,
+     "h": 13
+    }
+   },
+   {
+    "name": "GOODSPRINGS",
+    "tier": "camp",
+    "bosses": null,
+    "plate": {
+     "x": -27,
+     "y": 275,
+     "w": 74.2255859375,
+     "h": 13
+    }
+   },
+   {
+    "name": "SANDY VALLEY",
+    "tier": "camp",
+    "bosses": null,
+    "plate": {
+     "x": -75,
+     "y": 255,
+     "w": 80.24609375,
+     "h": 13
+    }
+   },
+   {
+    "name": "BLUE DIAMOND",
+    "tier": "camp",
+    "bosses": null,
+    "plate": {
+     "x": 38,
+     "y": 262,
+     "w": 80.24609375,
+     "h": 13
+    }
+   },
+   {
+    "name": "RED ROCK",
+    "tier": "camp",
+    "bosses": null,
+    "plate": {
+     "x": 66,
+     "y": 247,
+     "w": 56.1640625,
+     "h": 13
+    }
+   },
+   {
+    "name": "MT CHARLESTON LODGE",
+    "tier": "camp",
+    "bosses": null,
+    "plate": {
+     "x": 21,
+     "y": 219,
+     "w": 122.3896484375,
+     "h": 13
+    }
+   },
+   {
+    "name": "CORN CREEK",
+    "tier": "camp",
+    "bosses": null,
+    "plate": {
+     "x": 162,
+     "y": 198,
+     "w": 68.205078125,
+     "h": 13
+    }
+   },
+   {
+    "name": "INDIAN SPRINGS",
+    "tier": "camp",
+    "bosses": null,
+    "plate": {
+     "x": 117,
+     "y": 172,
+     "w": 92.287109375,
+     "h": 13
+    }
+   },
+   {
+    "name": "CREECH",
+    "tier": "camp",
+    "bosses": null,
+    "plate": {
+     "x": 144,
+     "y": 154,
+     "w": 44.123046875,
+     "h": 13
+    }
+   },
+   {
+    "name": "MERCURY",
+    "tier": "camp",
+    "bosses": null,
+    "plate": {
+     "x": 91,
+     "y": 123,
+     "w": 50.1435546875,
+     "h": 13
+    }
+   },
+   {
+    "name": "PAHRUMP",
+    "tier": "camp",
+    "bosses": null,
+    "plate": {
+     "x": -32,
+     "y": 187,
+     "w": 50.1435546875,
+     "h": 13
+    }
+   },
+   {
+    "name": "PRIMM",
+    "tier": "camp",
+    "bosses": null,
+    "plate": {
+     "x": -61,
+     "y": 338,
+     "w": 38.1025390625,
+     "h": 13
+    }
+   },
+   {
+    "name": "IVANPAH SOLAR",
+    "tier": "camp",
+    "bosses": null,
+    "plate": {
+     "x": -92,
+     "y": 325,
+     "w": 86.2666015625,
+     "h": 13
+    }
+   },
+   {
+    "name": "MOAPA",
+    "tier": "camp",
+    "bosses": null,
+    "plate": {
+     "x": 416,
+     "y": 278,
+     "w": 38.1025390625,
+     "h": 13
+    }
+   },
+   {
+    "name": "SEARCHLIGHT",
+    "tier": "camp",
+    "bosses": null,
+    "plate": {
+     "x": -12,
+     "y": 410,
+     "w": 74.2255859375,
+     "h": 13
+    }
+   },
+   {
+    "name": "VALLEY OF FIRE",
+    "tier": "camp",
+    "bosses": null,
+    "plate": {
+     "x": 337,
+     "y": 322,
+     "w": 92.287109375,
+     "h": 13
+    }
+   },
+   {
+    "name": "ECHO BAY",
+    "tier": "camp",
+    "bosses": null,
+    "plate": {
+     "x": 342,
+     "y": 349,
+     "w": 56.1640625,
+     "h": 13
+    }
+   },
+   {
+    "name": "OVERTON",
+    "tier": "camp",
+    "bosses": null,
+    "plate": {
+     "x": 406,
+     "y": 301,
+     "w": 50.1435546875,
+     "h": 13
+    }
+   },
+   {
+    "name": "CALLVILLE BAY",
+    "tier": "camp",
+    "bosses": null,
+    "plate": {
+     "x": 213,
+     "y": 325,
+     "w": 86.2666015625,
+     "h": 13
+    }
+   }
+  ]
+ },
+ "allTowns": [
+  {
+   "name": "Anarchists",
+   "tier": "town",
+   "bosses": null
+  },
+  {
+   "name": "Blues",
+   "tier": "town",
+   "bosses": null
+  },
+  {
+   "name": "Caravans",
+   "tier": "fortress",
+   "bosses": {
+    "need": 1050,
+    "have": 0,
+    "word": "FOLLOWERS",
+    "shut": true,
+    "line": "THE BOSSES TALK AT {need} {word} · YOU HAVE {have}"
+   }
+  },
+  {
+   "name": "Cartel",
+   "tier": "fortress",
+   "bosses": {
+    "need": 1050,
+    "have": 0,
+    "word": "FOLLOWERS",
+    "shut": true,
+    "line": "THE BOSSES TALK AT {need} {word} · YOU HAVE {have}"
+   }
+  },
+  {
+   "name": "Church",
+   "tier": "town",
+   "bosses": null
+  },
+  {
+   "name": "Colorful",
+   "tier": "camp",
+   "bosses": null
+  },
+  {
+   "name": "Homeless",
+   "tier": "camp",
+   "bosses": null
+  },
+  {
+   "name": "Mob",
+   "tier": "fortress",
+   "bosses": {
+    "need": 1050,
+    "have": 0,
+    "word": "FOLLOWERS",
+    "shut": true,
+    "line": "THE BOSSES TALK AT {need} {word} · YOU HAVE {have}"
+   }
+  },
+  {
+   "name": "Network",
+   "tier": "fortress",
+   "bosses": {
+    "need": 1050,
+    "have": 0,
+    "word": "FOLLOWERS",
+    "shut": true,
+    "line": "THE BOSSES TALK AT {need} {word} · YOU HAVE {have}"
+   }
+  },
+  {
+   "name": "Reds",
+   "tier": "town",
+   "bosses": null
+  },
+  {
+   "name": "Remnants",
+   "tier": "fortress",
+   "bosses": {
+    "need": 1050,
+    "have": 0,
+    "word": "FOLLOWERS",
+    "shut": true,
+    "line": "THE BOSSES TALK AT {need} {word} · YOU HAVE {have}"
+   }
+  },
+  {
+   "name": "Trades",
+   "tier": "camp",
+   "bosses": null
+  },
+  {
+   "name": "Volunteers",
+   "tier": "camp",
+   "bosses": null
+  }
+ ],
+ "tap Anarchists": {
+  "phone": "ANARCHISTS 2D 2 2D @tran.eth.radio Night Shift in Anarchists right now. saw them at the barber. they tip in cells. 2x LEAVE",
+  "said": [],
+  "menu": "ANARCHISTS: GUNS · BAR NEW MEN DAY 3 · NEW STOCK DAY 3 2 JOBS · NEW JOBS IN 1 DAY 18 HRS PIN IT CAMP DANGER LOOT SHOP WORD"
+ }
+}

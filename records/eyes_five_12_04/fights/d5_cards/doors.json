@@ -1,0 +1,73 @@
+{
+ "page": "slices/BOHEMIA_DEMO.html",
+ "day": 40,
+ "clout": 500,
+ "who": {
+  "strength": {
+   "strength": 141,
+   "levels": 120,
+   "kit": 21,
+   "men": 5,
+   "counted": 5,
+   "armourRead": true
+  },
+  "men": [
+   "YOU L8",
+   "DESI L8",
+   "RAUL L8",
+   "TITO L8",
+   "BOOKIE L8"
+  ]
+ },
+ "rows": [
+  {
+   "door": "card:scavenger_shakedown",
+   "fired": {
+    "card": "scavenger_shakedown"
+   },
+   "fight": {
+    "them": 8,
+    "mine": 5,
+    "kinds": {
+     "brigand_leader": 1,
+     "brigand_thug": 2,
+     "brigand_marauder": 4,
+     "brigand_raider": 1
+    },
+    "champ": 0,
+    "boss": 0,
+    "theirHp": 745,
+    "theirArmour": 2076,
+    "myHp": 481,
+    "myArmour": 2100,
+    "faction": "brigands",
+    "days": 90,
+    "result": "won",
+    "lost": {
+     "dead": 0,
+     "down": 0,
+     "fled": 0
+    }
+   },
+   "clock": {
+    "before": {
+     "day": 40,
+     "min": 360
+    },
+    "after": {
+     "day": 40,
+     "min": 420
+    },
+    "minutes": 60
+   }
+  },
+  {
+   "door": "card:toll_crew",
+   "fired": {
+    "card": "toll_crew"
+   },
+   "fight": null
+  }
+ ],
+ "errs": []
+}

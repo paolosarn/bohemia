@@ -1,0 +1,34 @@
+{
+ "door": {
+  "title": 3.252,
+  "front": 19.1,
+  "firstTown": 38.198
+ },
+ "hurt": [
+  {
+   "key": "them1",
+   "name": "COYOTE",
+   "side": "them",
+   "lv": 1,
+   "hp": 16,
+   "max": 50,
+   "crop": "crop_hurt_them1_COYOTE.png",
+   "phone": "crop_the_phone_at_hurt_them1.png",
+   "full": "10_hurt_them1_COYOTE.png",
+   "atSecs": 3
+  },
+  {
+   "key": "them2",
+   "name": "COYOTE",
+   "side": "them",
+   "lv": 2,
+   "hp": 12,
+   "max": 50,
+   "crop": "crop_hurt_them2_COYOTE.png",
+   "phone": "crop_the_phone_at_hurt_them2.png",
+   "full": "11_hurt_them2_COYOTE.png",
+   "atSecs": 5
+  }
+ ],
+ "result": "won"
+}

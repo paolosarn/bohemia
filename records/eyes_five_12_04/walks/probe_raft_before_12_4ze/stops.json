@@ -1,0 +1,137 @@
+{
+ "flow": 1,
+ "city": [
+  50,
+  8
+ ],
+ "netCells": 145,
+ "openCells": 39,
+ "stops": [
+  {
+   "id": "w52_41",
+   "at": [
+    52,
+    41
+   ],
+   "land": [
+    52,
+    41
+   ],
+   "towns": [
+    {
+     "name": "Reds",
+     "x": 48,
+     "y": 37,
+     "tier": "town"
+    }
+   ],
+   "d": 33,
+   "fog": true,
+   "near": false
+  },
+  {
+   "id": "w52_48",
+   "at": [
+    52,
+    48
+   ],
+   "land": [
+    52,
+    48
+   ],
+   "towns": [
+    {
+     "name": "Mob",
+     "x": 49,
+     "y": 49,
+     "tier": "fortress"
+    }
+   ],
+   "d": 40,
+   "fog": true,
+   "near": false
+  },
+  {
+   "id": "dBOULDER_BEACH",
+   "at": [
+    132,
+    70
+   ],
+   "land": [
+    132,
+    71
+   ],
+   "towns": [
+    {
+     "name": "BOULDER BEACH",
+     "x": 132,
+     "y": 72,
+     "tier": "camp",
+     "region": true
+    }
+   ],
+   "d": 82,
+   "fog": true,
+   "near": false
+  },
+  {
+   "id": "dCALLVILLE_BAY",
+   "at": [
+    151,
+    46
+   ],
+   "land": [
+    151,
+    45
+   ],
+   "towns": [
+    {
+     "name": "CALLVILLE BAY",
+     "x": 151,
+     "y": 45,
+     "tier": "camp",
+     "region": true
+    }
+   ],
+   "d": 101,
+   "fog": true,
+   "near": false
+  },
+  {
+   "id": "dECHO_BAY",
+   "at": [
+    223,
+    -4
+   ],
+   "land": [
+    221,
+    -4
+   ],
+   "towns": [
+    {
+     "name": "ECHO BAY",
+     "x": 220,
+     "y": -4,
+     "tier": "camp",
+     "region": true
+    }
+   ],
+   "d": 171,
+   "fog": true,
+   "near": false
+  }
+ ],
+ "outflow": null,
+ "drew": {
+  "water": 0,
+  "rafts": 0,
+  "boats": 0,
+  "piers": 0,
+  "ride": 0,
+  "landWater": 0,
+  "flood": 0,
+  "rain": 231
+ },
+ "hits": 0,
+ "zoom": 18
+}

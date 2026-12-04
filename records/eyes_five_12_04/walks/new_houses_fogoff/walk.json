@@ -1,0 +1,17 @@
+{
+ "page": "slices/BOHEMIA_DEMO.html",
+ "side": false,
+ "laptop": false,
+ "stripped": false,
+ "cpu": 4,
+ "world": "K7QM9X",
+ "steps": [],
+ "errs": [],
+ "trouble": [
+  {
+   "kind": "NO ANSWER",
+   "at": "the door: never reached the first town"
+  }
+ ],
+ "acts": []
+}

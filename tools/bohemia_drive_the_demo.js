@@ -260,7 +260,10 @@ async function open(opts) {
     phone_portrait: { viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, hasTouch: true, isMobile: true },
     phone_landscape: { viewport: { width: 844, height: 390 }, deviceScaleFactor: 3, hasTouch: true, isMobile: true },
     tablet: { viewport: { width: 820, height: 1180 }, deviceScaleFactor: 2, hasTouch: true, isMobile: true },
-    computer: { viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1, hasTouch: false, isMobile: false } };
+    computer: { viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1, hasTouch: false, isMobile: false },
+    /* EYES 5, 12/4 (rule 512(c), Paolo 12/4: 'cheap ass laptops'): the cheap laptop's screen, 1366 x 768 at 1x (the most common
+       laptop panel in the world's cheap machines), a mouse, no touch. Pair it with throttle 4 and gpu: true (integrated graphics). */
+    laptop: { viewport: { width: 1366, height: 768 }, deviceScaleFactor: 1, hasTouch: false, isMobile: false } };
   const prof = PROFILES[opts.profile || 'phone_portrait'];
   const ctx = again ? again.ctx : await browser.newContext(Object.assign({}, prof, {
     serviceWorkers: opts.noWorker ? 'block' : 'allow' }));
@@ -852,7 +855,7 @@ async function open(opts) {
   };
 }
 
-module.exports = { open, offTheTown, roadFightOffTheTown };
+module.exports = { open, offTheTown, roadFightOffTheTown, strippedCopy };
 
 /* run it directly for a look: node tools/bohemia_drive_the_demo.js /tmp/out */
 if (require.main === module) {

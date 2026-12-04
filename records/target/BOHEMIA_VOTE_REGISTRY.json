@@ -25911,7 +25911,8 @@
   "stage": "stand_in",
   "record": "records/BOHEMIA_WORLD_TWENTY_THREE_THE_BANDS_KEEP_CLEAR_12_4_26.md",
   "build": "BUILD 12/4zzo - THE BANDS KEEP CLEAR"
- }
+ },
+  {"id": "eyes5-the-builds-and-the-laptop-12-4", "kind": "verdict", "lane": "eyes 5", "sha": "pending", "made": "12/4", "draft": true, "title": "THE NEW BUILDS WORK FOR A STRANGER, AND THE GAME LOADS SMALL ON A CHEAP LAPTOP, BUT IT HOLDS 2 GB AND CROSSING THE MAP IS A SLIDESHOW THERE", "said": "doesn't need to be large bro... cheap ass laptops still playing stuff", "why": "I played every new build like a stranger on a slow phone and on a cheap laptop: the first download is 9 MB, under the 10 MB goal, and the road card that wiped a good crew is fixed, but the game's tab holds about 2 GB where the goal is 400 MB (the songs alone are 112 to 166 MB), crossing the map on the laptop runs 5 frames a second, and the kennels in town cannot be opened. You see it in the VOTE tab as one picture, and in the game on the map and in the towns.", "show": {"how": "image", "src": "vote/EYES_FIVE_THE_BUILDS_AND_THE_LAPTOP.webp"}, "record": "records/BOHEMIA_EYES_FIVE_THE_12_4_BUILDS_AND_THE_CHEAP_LAPTOP_12_04_26.md"}
  ],
  "verdicts": [
   {

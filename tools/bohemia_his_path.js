@@ -41,8 +41,11 @@ const DIVE_PICS = /\b(picOf|turnIn|diveUp)\b/;
 async function walk(opts) {
   opts = opts || {};
   const steps = opts.steps || [], throttle = opts.throttle || 1, label = opts.label || '';
-  const d = await D.open({ profile: opts.side ? 'phone_landscape' : 'phone_portrait', door: 180000, engage: true, pages: true, gpu: true, throttle, alpha: !!opts.alpha, arm: REG + IC.REG + (opts.arm || '') });
+  /* EYES 5, 12/4 (rule 512(c)): opts.profile walks his path on another screen (the driver's 'laptop': 1366 x 768, a mouse), opts.stripped
+     on the code the deploy serves; unset, the phone as before */
+  const d = await D.open(Object.assign({ profile: opts.profile || (opts.side ? 'phone_landscape' : 'phone_portrait'), door: 180000, engage: true, pages: true, gpu: true, throttle, alpha: !!opts.alpha, arm: REG + IC.REG + (opts.arm || '') }, opts.stripped ? { stripped: true } : {}));
   const p = d.page, fr = d.fr, M = (fn, a) => p.evaluate(fn, a), rows = [];
+  if (opts.onOpen) { try { await opts.onOpen(d); } catch (e) {} }   /* EYES 5 12/4: a probe that needs the browser itself (a memory dump) */
   let crashed = 0, loads = 0; p.on('crash', () => { crashed++; }); p.on('load', () => { loads++; }); rows.crash = () => crashed; rows.loads = () => loads;
   const errs = []; p.on('pageerror', e => errs.push(String(e && e.message || e).slice(0, 160))); rows.errs = errs;
   const waitFor = async (fn, ms) => { const t0 = Date.now(); while (Date.now() - t0 < ms) { try { const v = await fn(); if (v) return v; } catch (e) {} await sleep(250); } return null; };

@@ -1,0 +1,39 @@
+{
+ "door": {
+  "title": 3.416,
+  "front": 19.855,
+  "firstTown": 39.334
+ },
+ "drawn": {
+  "locks": {},
+  "towns": [
+   {
+    "name": "Anarchists",
+    "tier": "town",
+    "bosses": null,
+    "plate": {
+     "x": 169.74783627224951,
+     "y": 311.33443298969075,
+     "w": 49.55999755859375,
+     "h": 11
+    }
+   },
+   {
+    "name": "Church",
+    "tier": "town",
+    "bosses": null,
+    "plate": {
+     "x": 177.06288659793813,
+     "y": 331.53649484536083,
+     "w": 33,
+     "h": 11
+    }
+   }
+  ]
+ },
+ "tap Anarchists": {
+  "phone": "ANARCHISTS 2D 2 2D @tran.eth.radio the Night Shift came into Anarchists off Lamb. the kids followed them all the way to the board. 2x LEAVE",
+  "said": [],
+  "menu": "ANARCHISTS: GUNS · BAR NEW MEN DAY 3 · NEW STOCK DAY 3 2 JOBS · NEW JOBS IN 1 DAY 18 HRS PIN IT CAMP DANGER LOOT SHOP WORD"
+ }
+}

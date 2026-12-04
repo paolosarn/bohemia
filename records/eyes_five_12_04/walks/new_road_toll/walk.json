@@ -1,0 +1,520 @@
+{
+ "page": "slices/BOHEMIA_DEMO.html",
+ "side": false,
+ "laptop": false,
+ "stripped": false,
+ "cpu": 4,
+ "world": "K7QM9X",
+ "steps": [
+  {
+   "name": "LEAVE the town",
+   "answered": true,
+   "secs": 2.9,
+   "frames": {
+    "fps": 35.5,
+    "worst": 233,
+    "over50": 4,
+    "longest": [
+     200,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "mem": {
+    "cv": 87,
+    "im": 67,
+    "bm": 161,
+    "all": 315,
+    "heap": 92,
+    "imOnce": 1,
+    "imEls": 35,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_play.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_heal.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "@shawna_nailswelcome to Anar",
+    "PLAY2x",
+    "HEAL",
+    "CREW",
+    "RELATIONS",
+    "SETTINGS"
+   ],
+   "pic": "03_LEAVE_the_town.png"
+  },
+  {
+   "name": "the fight at the bell",
+   "answered": true,
+   "secs": 3.1,
+   "frames": {
+    "fps": 31.6,
+    "worst": 67,
+    "over50": 3,
+    "longest": [
+     0,
+     ""
+    ]
+   },
+   "mem": {
+    "cv": 152,
+    "im": 67,
+    "bm": 136,
+    "all": 355,
+    "heap": 122,
+    "imOnce": 1,
+    "imEls": 36,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_play.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_heal.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "FIGHT",
+    "1x",
+    "RELOAD",
+    "STRIKE",
+    "CREW",
+    "SETTINGS"
+   ],
+   "pic": "04_the_fight_at_the_bell.png",
+   "more": [
+    {
+     "id": "c0",
+     "name": "YOU",
+     "side": "you",
+     "hp": 64,
+     "max": 64,
+     "lv": 0,
+     "dead": false,
+     "down": false,
+     "shield": true,
+     "kind": "companion_2hand"
+    },
+    {
+     "id": "c1",
+     "name": "DESI",
+     "side": "you",
+     "hp": 55,
+     "max": 55,
+     "lv": 0,
+     "dead": false,
+     "down": false,
+     "shield": true,
+     "kind": "companion_1hand"
+    },
+    {
+     "id": "c2",
+     "name": "RAUL",
+     "side": "you",
+     "hp": 56,
+     "max": 56,
+     "lv": 0,
+     "dead": false,
+     "down": false,
+     "shield": false,
+     "kind": "companion_ranged"
+    },
+    {
+     "id": "e0",
+     "name": "THUG",
+     "side": "them",
+     "hp": 55,
+     "max": 55,
+     "lv": 0,
+     "dead": false,
+     "down": false,
+     "shield": false,
+     "kind": "brigand_thug"
+    },
+    {
+     "id": "e1",
+     "name": "THUG",
+     "side": "them",
+     "hp": 55,
+     "max": 55,
+     "lv": 0,
+     "dead": false,
+     "down": false,
+     "shield": true,
+     "kind": "brigand_thug"
+    },
+    {
+     "id": "e2",
+     "name": "THUG",
+     "side": "them",
+     "hp": 55,
+     "max": 55,
+     "lv": 0,
+     "dead": false,
+     "down": false,
+     "shield": false,
+     "kind": "brigand_thug"
+    }
+   ]
+  },
+  {
+   "name": "FIGHT tapped (the lineup)",
+   "answered": true,
+   "secs": 3.9,
+   "frames": {
+    "fps": 32.6,
+    "worst": 133,
+    "over50": 2,
+    "longest": [
+     0,
+     ""
+    ]
+   },
+   "mem": {
+    "cv": 154,
+    "im": 67,
+    "bm": 135,
+    "all": 356,
+    "heap": 130,
+    "imOnce": 1,
+    "imEls": 36,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_play.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_heal.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "END TURN",
+    "1x",
+    "RELOAD",
+    "STRIKE",
+    "CREW",
+    "SETTINGS"
+   ],
+   "pic": "05_FIGHT_tapped_the_lineup_.png"
+  },
+  {
+   "name": "his first turn: the squares on the glass",
+   "answered": true,
+   "secs": 4.2,
+   "frames": {
+    "fps": 40.4,
+    "worst": 67,
+    "over50": 1,
+    "longest": [
+     0,
+     ""
+    ]
+   },
+   "mem": {
+    "cv": 165,
+    "im": 67,
+    "bm": 135,
+    "all": 367,
+    "heap": 125,
+    "imOnce": 1,
+    "imEls": 36,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_play.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_heal.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "END TURN",
+    "1x",
+    "RELOAD",
+    "STRIKE",
+    "CREW",
+    "SETTINGS"
+   ],
+   "pic": "06_his_first_turn_the_squares_on_the_glass.png",
+   "more": {
+    "who": "RAUL",
+    "squares": [],
+    "glass": {
+     "buttons": [
+      "END TURN",
+      "1x",
+      "RELOAD",
+      "STRIKE",
+      "CREW",
+      "SETTINGS"
+     ],
+     "said": []
+    },
+    "shieldWall": []
+   }
+  },
+  {
+   "name": "the fight over (won)",
+   "answered": true,
+   "secs": 3.6,
+   "frames": {
+    "fps": 26.6,
+    "worst": 183,
+    "over50": 5,
+    "longest": [
+     159,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "mem": {
+    "cv": 209,
+    "im": 68,
+    "bm": 64,
+    "all": 341,
+    "heap": 123,
+    "imOnce": 1,
+    "imEls": 60,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_play.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_heal.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [
+    "Tap a piece to see it. Tap it twice to take it, or LOOT ALL."
+   ],
+   "buttons": [
+    "@nightshiftDay one for the N",
+    "PLAY2x",
+    "HEAL",
+    "CREW",
+    "RELATIONS",
+    "SETTINGS",
+    "+3 BATTERIESTHE MONEY",
+    "+2 ROUNDSOUT OF THEIR GUNS",
+    "+1 TAPEMENDS ARMOUR",
+    "chain",
+    "pipe",
+    "door",
+    "pistol",
+    "pistol",
+    "pistol",
+    "LOOT ALL"
+   ],
+   "pic": "08_the_fight_over_won_.png",
+   "more": [
+    {
+     "id": "c0",
+     "name": "YOU",
+     "side": "you",
+     "hp": 62,
+     "max": 64,
+     "lv": 0,
+     "dead": false,
+     "down": false,
+     "shield": true,
+     "kind": "companion_2hand"
+    },
+    {
+     "id": "c1",
+     "name": "DESI",
+     "side": "you",
+     "hp": 55,
+     "max": 55,
+     "lv": 0,
+     "dead": false,
+     "down": false,
+     "shield": true,
+     "kind": "companion_1hand"
+    },
+    {
+     "id": "c2",
+     "name": "RAUL",
+     "side": "you",
+     "hp": 0,
+     "max": 56,
+     "lv": 2,
+     "dead": false,
+     "down": true,
+     "shield": false,
+     "kind": "companion_ranged"
+    },
+    {
+     "id": "e0",
+     "name": "THUG",
+     "side": "them",
+     "hp": 0,
+     "max": 55,
+     "lv": 2,
+     "dead": true,
+     "down": false,
+     "shield": false,
+     "kind": "brigand_thug"
+    },
+    {
+     "id": "e1",
+     "name": "THUG",
+     "side": "them",
+     "hp": 0,
+     "max": 55,
+     "lv": 2,
+     "dead": true,
+     "down": false,
+     "shield": true,
+     "kind": "brigand_thug"
+    },
+    {
+     "id": "e2",
+     "name": "THUG",
+     "side": "them",
+     "hp": 0,
+     "max": 55,
+     "lv": 2,
+     "dead": true,
+     "down": false,
+     "shield": false,
+     "kind": "brigand_thug"
+    }
+   ]
+  },
+  {
+   "name": "the end screen",
+   "answered": true,
+   "secs": 3,
+   "frames": {
+    "fps": 58.8,
+    "worst": 17,
+    "over50": 0,
+    "longest": [
+     0,
+     ""
+    ]
+   },
+   "mem": {
+    "cv": 209,
+    "im": 68,
+    "bm": 66,
+    "all": 343,
+    "heap": 144,
+    "imOnce": 1,
+    "imEls": 60,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_play.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_heal.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [
+    "Tap a piece to see it. Tap it twice to take it, or LOOT ALL."
+   ],
+   "buttons": [
+    "@nightshiftDay one for the N",
+    "PLAY2x",
+    "HEAL",
+    "CREW",
+    "RELATIONS",
+    "SETTINGS",
+    "+3 BATTERIESTHE MONEY",
+    "+2 ROUNDSOUT OF THEIR GUNS",
+    "+1 TAPEMENDS ARMOUR",
+    "chain",
+    "pipe",
+    "door",
+    "pistol",
+    "pistol",
+    "pistol",
+    "LOOT ALL"
+   ],
+   "pic": "09_the_end_screen.png",
+   "more": "290 21 40 30 62 FOLLOWERS 0 DAY 1 06:10 DESI Raul's hurt. That's a doctor bill. Ugh. THE RAIDERS ARE DOWN YOUR CREW NO NEW LEVEL, 1 HURT YOU LEVEL 2 DESI LEVEL 2 RAUL LEVEL 2 STRUCK DOWN, 1 HP: MISSING EYE WHAT THEY LEFT OFF THEIR 3 DEAD +3 +2 +1 chain pipe door pistol pistol pistol Tap a piece to see it. Tap it twice to take it, or LOOT ALL. YOUR STASH 0 / 36 TAP TWICE TO PUT IT BACK LOOT ALL MAKE CAMP HEAL HERE LEAVE"
+  }
+ ],
+ "errs": [],
+ "trouble": [],
+ "acts": []
+}
