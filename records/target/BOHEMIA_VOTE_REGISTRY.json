@@ -25718,7 +25718,8 @@
     "scale": "the MAP and the FIGHT on a 390 x 844 phone"
    },
    "record": "records/BOHEMIA_BOSSES_THE_SEED_12_4_26.md"
-  }
+  },
+  {"id": "plumber14-the-weight-12-4", "kind": "ui", "lane": "plumber 14", "sha": "d62bf0300", "made": "12/4", "draft": true,"title": "THE GAME GETS LIGHTER: THE SITE 43 MB SMALLER, AND A STRANGER WAITS FOR 1.7 MB LESS BEFORE NEW GAME", "said": "doesn't need to be large bro and like that help helps people like with cheap ass like laptop, laptops or whatever like still playing stuff", "why": "The site lost 43 MB of fight pictures drawn for acts two and three that no screen shows any more, and three things NEW GAME never needed (the fight's numbers, the town's offers, the punch sounds) now load after the door instead of before it. You see it when you open the demo link fresh on your phone: the bar to NEW GAME has 1.7 MB less to pull, and a new check stops any build that makes either one heavier.", "show": {"how": "image", "src": "../records/target/PLUMBER14_THE_WEIGHT_12_4.jpg"},"before_after": {"before": "the site 900.7 MB (over its 900 cap, deploys at risk); before NEW GAME 12.7 MB really crossed the wire (the old count said 12.0: it read the city page unzipped and never saw about 5 MB)", "after": "the site 858.0 MB; before NEW GAME 11.0 MB (10.93, 10.99, 11.29 over three fresh opens); NEW GAME still lights at 21 s on a slowed phone", "scale": "the demo on a phone upright, opened fresh (nothing cached) with the CPU slowed 4x, counted at the wire as GitHub Pages sends it"},"stage": "stand_in", "record": "records/BOHEMIA_PLUMBER_FOURTEEN_THE_WEIGHT_12_4_26.md", "build": "BUILD 12/4zzc - THE GAME GETS LIGHTER"}
  ],
  "verdicts": [
   {

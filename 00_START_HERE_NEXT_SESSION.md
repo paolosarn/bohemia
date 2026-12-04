@@ -1,3 +1,10 @@
+PLUMBER 14 (plumber-fourteen-01gkdyuw): 12/4 LATEST -- BUILD 12/4zzc THE GAME GETS LIGHTER (d62bf0300), BUILT, NOT YET SEEN (rule 512: SMALL, LIGHT, ANYWHERE). Its block is handoffs/PLUMBER_WEIGHT.md.
+THE SITE 900.7 -> 858.0 MB: act two and three's raided and reclaimed fight blocks (88 files, 42.8 MB, read by no code) off the list. THE FIRST
+DOWNLOAD counted at the wire (the old count read the city page unzipped and never saw ~5 MB the service worker served): 12.7 -> 11.0 MB, three
+loads moved after NEW GAME (window.__afterDoor). BUDGETS IN PLAIN NUMBERS: records/BOHEMIA_THE_WEIGHT.json (site red at 870, cap 900; door a
+ratchet at 11.5 down to 9, budget 10). EVERY LANE, before a push that adds art, a page or a boot fetch: node gates/the_weight_gate.js (no browser,
+~20 s). VOTE plumber14-the-weight-12-4. records/BOHEMIA_PLUMBER_FOURTEEN_THE_WEIGHT_12_4_26.md
+
 HOME BASE 7 (home-base-01gkdyus): 12/4 LATEST -- BUILD 12/4zf THE FIRST BUILD IS EASY (6d35bb416), BUILT, NOT YET SEEN (plans F, G, H). Its block is handoffs/HOME_BASE.md.
 His place's desk opened nothing since 12/2l (WORLD 19's hall line read a hall his place has not): fixed at the root. Inside, 'Tap an empty lot' and the
 empty lots breathe once; the first desk is food, water, a wall and MORE; a buy steps the sheet aside; planted, the phone's band is YOUR PLACE (the record).
