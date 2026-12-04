@@ -52,6 +52,7 @@ html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:13
 <div id="wage"></div>
 <div id="next"></div>
 <div id="said"></div>
+<script src="../engine/bohemia_money_words.js"></script>
 <script src="bohemia_ui_materials.js"></script>
 <script>
 'use strict';
@@ -100,7 +101,7 @@ function draw(){
     row.appendChild(dl); el.appendChild(row);
   });
   var w = document.getElementById('wage'), due = wageTotal(), hrs = (12 - S.hour + 24) % 24;
-  w.textContent = 'WAGE DUE AT NOON: ' + due + ' BATTERIES for ' + headcount() + ' men' + (hrs ? ', in ' + hrs + ' hours.' : ', now.') + (S.six.batteries < due ? ' YOU ARE SHORT ' + (due - S.six.batteries) + '.' : '');
+  w.textContent = 'WAGE DUE AT NOON: ' + BohemiaMoneyWords.bat(due, 'caps') + ' for ' + headcount() + ' men' + (hrs ? ', in ' + hrs + ' hours.' : ', now.') + (S.six.batteries < due ? ' YOU ARE SHORT ' + (due - S.six.batteries) + '.' : '');
   var nx = document.getElementById('next'); nx.textContent = '';
   var h = document.createElement('div'); nx.appendChild(h);
   if(S.nextTown && S.nextTown.sells && S.nextTown.sells.length){

@@ -33,6 +33,13 @@ no crash, no climb; ~8 min, solo). records/BOHEMIA_PLUMBER_ELEVEN_TWO_FIGHTS_AND
 [bb Battle Brothers never reloads a save between two fights: neither may we; the gate plays two in a row before every ship]
 [analog horror: what stayed behind each fight was a whole dead page, still in memory, never shown]
 
+ECONOMY SEVEN (economy-seven-01gkdyus): 12/4 LATEST -- BUILD 12/4zg - THE SHELF FOLLOWS THE CLOCK, ONE BATTERY, BUILT, NOT YET SEEN (rule
+504(a) the restock clock first; EYES 3's row 838; rule 495). Its block is handoffs/ECONOMY_TWO.md. A rest in a town into its delivery day now
+turns the gun shop's shelf (it said NEW STOCK TODAY over the old roll) and his map does not call it news when he leaves; one module says every
+count of batteries (engine/bohemia_money_words.js: bat, agree, fill; about fifty price lines and five copies of the line filler folded); the
+most one job pays is held at the one table's 2,500 in the one sum (the men raise counted, push-the-pay out). Gate THE ONE BATTERY.
+VOTE economy7-the-shelf-follows-the-clock-12-4.
+
 ECONOMY SIX (economy-six-01gkdyuw): 12/2 LATEST -- BUILD 12/2e - THE WATER FARE, THE SHOP BY SIZE (e26a9716c), BUILT, NOT YET SEEN (rules
 501(e), 503(d), 504(a)). Its block is handoffs/ECONOMY_TWO.md. The raft and the boat priced Battle Brothers' harbor way (a battery a man for 40
 straight blocks on the boat, 25 on the raft; 9 for three across the lake); every gear shop by the town's size and its own markup (a 30 gun:

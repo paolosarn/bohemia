@@ -86,8 +86,8 @@ function data() {
   /* T6 the bands */
   const S = T.sums, st = T.rows['records/target/bb/stall_prices.json'];
   const every = ['goods.food.buy.value', 'goods.meds.buy.value', 'goods.rounds.buy.value', 'goods.tape.buy.value'].map(k => st[k]);
-  ok('T6 everyday things 1 to 10 (the stall: ' + every.join(', ') + '); a man\'s night ' + S.a_mans_night_fed.is + ' fed, ' + S.a_hired_mans_night_first.is + ' to ' + S.a_hired_mans_night_top.is + ' fed and paid; the most one job can ever pay is ' + S.job_pushed_twice.is,
-    every.every(v => v >= 1 && v <= 10) && S.a_mans_night_fed.is <= 3 && S.a_hired_mans_night_top.is <= 12 && S.job_pushed_twice.is < 2500);
+  ok('T6 everyday things 1 to 10 (the stall: ' + every.join(', ') + '); a man\'s night ' + S.a_mans_night_fed.is + ' fed, ' + S.a_hired_mans_night_first.is + ' to ' + S.a_hired_mans_night_top.is + ' fed and paid; the most one job can ever pay is ' + S.job_short_at_the_top.is + ' (ECONOMY SEVEN 12/4: push-the-pay killed, rule 466(c); the men raise counted, the ceiling holds it)',
+    every.every(v => v >= 1 && v <= 10) && S.a_mans_night_fed.is <= 3 && S.a_hired_mans_night_top.is <= 12 && S.job_short_at_the_top.is <= 2500);
 }
 
 /* ---------------- the real page ---------------- */

@@ -711,6 +711,15 @@
    "owner": "JOBS"
   },
   {
+   "file": "records/target/bb/job_pay.json",
+   "paths": [
+    "most.value"
+   ],
+   "what": "THE CEILING: the most one job ever pays after every multiplier; the one sum (engine/bohemia_job_pay.js offer) holds every offer at it, the band's own top (ECONOMY SEVEN 12/4)",
+   "band": "one_job",
+   "owner": "ECONOMY"
+  },
+  {
    "file": "records/target/BOHEMIA_JOB_KINDS.json",
    "paths": [
     "kinds.clear-camp.flat",
@@ -811,12 +820,6 @@
    "file": "slices/BOHEMIA_CITY_WORLD.html",
    "find": "var COST = \\{ currency: 'electricity', amount: (\\d+) \\}",
    "what": "a build on a lot costs one AA and a day (HOME BASE's; its tape is home_base.json)",
-   "is": 1
-  },
-  {
-   "file": "slices/BOHEMIA_CITY_WORLD.html",
-   "find": "var AMOUNT = (\\d+);",
-   "what": "a power building puts by one AA a day in its holder's pocket (GAMIFIED 9/5; who holds the working sun: whoever holds a power place, ECONOMY THREE 11/26)",
    "is": 1
   },
   {
@@ -933,11 +936,6 @@
    "file": "slices/BOHEMIA_SETTLEMENT_SCREEN.html",
    "find": "function roundPrice\\(\\)\\{ return Math\\.max\\(1, S\\.crewSize \\|\\| 3\\); \\}",
    "what": "a round at the bar is one AA a head: the crew's size (not typed as a number)"
-  },
-  {
-   "file": "slices/BOHEMIA_CITY_WORLD.html",
-   "find": "function battWord\\(n\\)\\{ return n===1\\?'1 battery'",
-   "what": "the word for one (not a price)"
   },
   {
    "file": "slices/BOHEMIA_CITY_WORLD.html",
@@ -2084,6 +2082,11 @@
     "why": "the same price in the wiki's crowns, ten to the battery (catalogs), carried for the fight's worth line; the AA is the price"
    },
    {
+    "file": "records/target/bb/hounds.json",
+    "path": "dogs[*].worth_bb.crowns",
+    "why": "Battle Brothers' own Base Worth for the wardog in its crowns (bb_all/1033_Hounds.txt), a source beside the price, never paid in the game; the dog's price is dogs[*].price.aa, ECONOMY's (CAMP FIVE 12/4zc, named by ECONOMY SEVEN 12/4)"
+   },
+   {
     "file": "records/target/bb/home_worth.json",
     "path": "**.cost.tape",
     "why": "rolls of tape an earned build at his place costs (ECONOMY FIVE 11/28, rule 497), the same unit as home_base.json's"
@@ -2768,7 +2771,8 @@
    "standing.value.allied.mult": 1.15,
    "crew_cost_per_map_hour.value": 1.375,
    "margin.value": 1,
-   "violence.value.quiet_margin": 0.5
+   "violence.value.quiet_margin": 0.5,
+   "most.value": 2500
   },
   "records/target/BOHEMIA_BOARD_SHELF.json": {
    "offers[id=qd-ae10].pay": 199,
@@ -2927,14 +2931,14 @@
    "paid": "1 CAR BATTERY, 6 TOOL PACKS, 8 AA"
   },
   "job_at_the_top": {
-   "is": 1956,
-   "how": "the same job at the top of CLOUT (x4.5 at 4000) in a town that calls you family (x1.15)",
-   "paid": "7 CAR BATTERIES, 10 TOOL PACKS, 1 PHONE BATTERY"
+   "is": 2500,
+   "how": "the dearest killing job (jb-ring-solar, 248) paid for the 13 men it deals a full company (x1.625 on its fights: 399), on FULL SHELVES (x1.5) at the top of CLOUT (x4.5 at 4000) in a town that calls you family (x1.15): 3105, held at the ceiling 2500",
+   "paid": "10 CAR BATTERIES"
   },
-  "job_pushed_twice": {
-   "is": 2236,
-   "how": "and the pay pushed 2 times (+7% each): the most one job can ever pay",
-   "paid": "8 CAR BATTERIES, 11 TOOL PACKS, 16 AA"
+  "job_short_at_the_top": {
+   "is": 2500,
+   "how": "and the valley short of what it brings (x1.5): 4657, held at the ceiling 2500: the most one job can ever pay",
+   "paid": "10 CAR BATTERIES"
   },
   "job_smallest": {
    "is": 6,
@@ -2998,9 +3002,9 @@
   }
  },
  "count": {
-  "rows": 756,
+  "rows": 757,
   "files": 21,
-  "copies": 167,
+  "copies": 165,
   "prose": 17
  }
 }

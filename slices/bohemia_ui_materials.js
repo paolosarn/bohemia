@@ -2756,7 +2756,7 @@
         try { var sc = document.createElement('script'); sc.src = '../engine/bohemia_crew_faces.js'; document.head.appendChild(sc); } catch (e) {} } }
   }
   function L(id) { var j = VOICE.lines; return j && j.lines && j.lines[id] ? j.lines[id] : null; }
-  function fill(t, o) { return String(t || '').replace(/\{(\w+)\}/g, function (m, k) { return o && o[k] != null ? o[k] : m; }); }
+  function fill(t, o) { return window.BohemiaMoneyWords.fill(t, o); }   /* ECONOMY SEVEN 12/4: the one line filler (it was pasted in three files, THE PATCH LAYERS R5) */
   /* his second: the first man of the company after him who is still with him (ours.json's names and looks, the fight's
      and the crew screen's own) */
   function tenSecond(not) {

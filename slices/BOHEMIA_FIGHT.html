@@ -20,6 +20,7 @@
     C.forEach(function(r){ var x = r.deref(); if (x && x.width) { try { x.width = 0; x.height = 0; c++; } catch (e) {} } });
     B.length = 0; C.length = 0; window.__FIGHT_LET_GO = { bitmaps: b, canvases: c }; return window.__FIGHT_LET_GO; };
 })();</script>
+<script src="../engine/bohemia_money_words.js"></script>
 <script src="bohemia_ui_materials.js"></script>
 <script src="../engine/bohemia_stats.js"></script>  <!-- UI THREE [the stat order], [stats are bars and arrows] (rules 223, 247): the card's eight in his order as bars (__UI_THREE_STATS__ below drawer) -->
 <script src="bohemia_screen_class.js"></script>
@@ -9922,7 +9923,7 @@ function startAnimHeard(a) {
       if (e.t === 'stunned') pop(u, 'STUNNED', '#9ec8ff', true, bn + "'s live wire drops " + u.name + '. He loses his next turn.');
       if (e.t === 'stunned_turn') pop(u, 'stunned', '#9ec8ff', false, u.name + ' is stunned and loses his turn.');
       if (e.t === 'disarmed') { pop(u, 'DISARMED', '#e0c06a', true, u.name + ' cannot use his weapon on his next turn.'); if (crewControlled(u)) say(u.name + ' is disarmed: no weapon skill this turn.'); }
-      if (e.t === 'cell') pop(u, '-' + e.n + ' cell', '#9ec8ff', false, u.name + "'s live wire burns " + e.n + ' battery from the purse.');
+      if (e.t === 'cell') pop(u, '-' + e.n + ' cell', '#9ec8ff', false, u.name + "'s live wire burns " + BohemiaMoneyWords.bat(e.n) + ' from the purse.');
       if (e.t === 'cut') pop(u, '-' + e.hp + ' hands', '#d07060', false, 'The barbed wire cuts ' + u.name + "'s hands: -" + e.hp + ' health. Gloves stop it.');
       if (e.t === 'crack') { const t2 = FIGHT.byId(e.to); if (t2) pop(t2, 'CRACK', '#f0e0b0', false, u.name + "'s bullwhip cracks over " + t2.name + '.'); } }
 

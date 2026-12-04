@@ -55,7 +55,9 @@ function statics() {
     /function floodPic\(/.test(rr) && /mapDepthRef\(P\.far\.x, P\.far\.y\)/.test(rr) && /FLOOD_PIC\.n >= 24/.test(rr), /mapArtBeat\(\)/.test(rr.slice(rr.indexOf('function flood('))), /RR\.drew\.landWater\+\+/.test(rr), !/if \(!st\.open\) diamond\(/.test(rr)];
   ok('S3 every landing floods its street (open or under a street), the road blocks within two or more (past the raft, a man\'s size at every zoom), painted once a size and kept (24 at most), cut by what stands in front, on the beat; the dark diamond gone (' + s3.join(',') + ')', s3.every(Boolean));
   const box = { fetch: () => Promise.resolve({ ok: false, json: () => null }), performance: { now: () => 0 }, console };
-  box.window = box; vm.createContext(box); vm.runInContext(rr, box, { filename: 'bohemia_rain_raft.js' });
+  box.window = box; vm.createContext(box);
+  vm.runInContext(rd('engine/bohemia_money_words.js'), box, { filename: 'bohemia_money_words.js' });   /* ECONOMY SEVEN 12/4: the map loads the one money-words module before the raft; the fare's count is said there */
+  vm.runInContext(rr, box, { filename: 'bohemia_rain_raft.js' });
   const RR = box.BohemiaRainRaft, J = JSON.parse(rd('records/target/BOHEMIA_RAIN_RAFT.json')); RR.data = J;
   const lines = [[1, 1], [3, 3], [1, 2], [4, 1], [2, 6]].map(([m, p]) => RR.priceLine(m, p));
   const says = J.words.raft_says.join(' | ');

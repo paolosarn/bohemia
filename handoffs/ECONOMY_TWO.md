@@ -5,6 +5,53 @@
 # ECONOMY FOUR (11/27, from ECONOMY THREE's HANDOFF READY) carries it on: same job, same table; its blocks are named ECONOMY FOUR.
 # ECONOMY FIVE (11/28, from ECONOMY FOUR's HANDOFF READY) carries it on: same job, same table; its blocks are named ECONOMY FIVE.
 # ECONOMY SIX (12/1, from ECONOMY FIVE's HANDOFF READY) carries it on: same job, same table; its blocks are named ECONOMY SIX.
+# ECONOMY SEVEN (12/4, the coordinator's VAMILY after ECONOMY SIX) carries it on: same job, same table; its blocks are named ECONOMY SEVEN.
+
+ECONOMY SEVEN (session_01GKDyusf5GN5iQMsdwVTWqo): 12/4 LATEST -- BUILD 12/4zg - THE SHELF FOLLOWS THE CLOCK, ONE BATTERY, BUILT, NOT YET
+SEEN (the coordinator's round: ECONOMY SIX's NEXT in order, the restock clock first; EYES 3's '1 batteries', ask row 838). Record
+records/BOHEMIA_ECONOMY_SEVEN_THE_SHELF_FOLLOWS_THE_CLOCK_AND_ONE_BATTERY_12_4_26.md. VOTE card economy7-the-shelf-follows-the-clock-12-4
+(ui, STAND-IN: the boatman to a man alone, a gun shop the day before its truck and after a rest into it). Gate THE ONE BATTERY (new).
+- (1) THE SHELF FOLLOWS THE CLOCK (504(a)): MEASURED a rest in a town into its delivery day left NEW STOCK TODAY over the old roll (walk out
+  and in: another shelf). Cause: slices/BOHEMIA_SETTLEMENT_SCREEN.html rolled the shelf only on open; townRest moved the day, never the
+  shelf. Now S.stockKey (soldKey: place + the shops' clock's period) and shelfOnTheClock(): shopSheet asks it before a shelf is drawn, the
+  rest clock asks it and redraws an open shop. AND his map: loopClose (BOHEMIA_CITY_WORLD.html) stamps the visit again with the day he
+  leaves, so a delivery he stood beside is not NEW STOCK on the plate (WORLD 19's walk-in stamp kept; THE ROUND OF THE TOWNS green).
+- (2) ONE BATTERY (rule 495(a)(b)): engine/bohemia_money_words.js BohemiaMoneyWords: bat(n, style) ('1 battery', 'one', 'a', 'caps',
+  'signed'), noun, agree(t, o) ('{k} batteries' agrees with o[k]), fill(t, o) (THE one line filler). About fifty hand-glued '+ n + "
+  batteries"' price lines routed (the town's shop, junk, a night, retinue, clinic, the board's {pay}; the roster's clinic and wage; arena;
+  bosses; injury card; phone board; road events; every job kind's 'Paid N'; the map's start feed, the crew ate, a won job, tolls,
+  restitution, the cartographer's {n}; the fight's live wire; spoils; stash; the alpha's start card); the local helpers moneyWord,
+  battWord, cbBatt, the world voice's bat ask it; the old filler's copies (bosses, ui materials, raft, crew camp) are the one fill (R5's
+  'fill' red: 99 -> 97, ratchet 98). Loaded before ui_materials (and before the injury card on the town and crew screens) on every page.
+  THE RAFT: WORLD 22 fixed row 838 the same hour (12/4x priceLine, 'one battery', 'Just you'); merged: its words stand (price_line,
+  price_line_alone), the count is bat(p, 'one'), its two count words gone; THE TOWNS READ TRUE S4 loads the module into its vm box.
+- (3) ECONOMY SIX's NEXT: (a) HIS PLACE, EARNED, PRICED H7 is a CHECK (1 of 8 wired, the field, equal to home_worth.json; planted red).
+  (a) THE ONE TABLE's top of one job: the men raise counted, PUSH THE PAY (killed, 466(c)) out: jb-ring-solar for 13 men at the top
+  pays 3,105, short valley 4,657, over the band's 2,500 (Battle Brothers' best is about 990 of ours: renown caps at 2.7). DECIDED:
+  job_pay.json most 2,500 (a where-row, band one_job), engine/bohemia_job_pay.js offer() never pays over it; sums job_at_the_top and
+  job_short_at_the_top say '...held at the ceiling 2500'; the tool checks most === the band. (b) TUNING's. (c) no attached places rolled
+  yet (WORLD 19's NEXT (3)). (d) Battle Brothers' market sells worn weapons and armour in every town (bb_all/1763): ROUTED to ARMORY
+  (the shelf's pick) and RUN TWO (the stall's screen); the price is ours already (gearBuy at the market's 1, the one worn share).
+- THE ONE TABLE: 757 numbers in 21 files, 165 typed copies (two copy rows gone: battWord's, and the city's AMOUNT that PLUMBER 9 moved
+  to engine/bohemia_powerbuild.js 12/4u: the table was red on main for it).
+- GATES: THE ONE BATTERY 10/0 (D3 held 7: lower it when PLUMBER loads the last copies); re-aimed H7, Z4, T6, FOLLOWERS E7, TOWNS READ TRUE
+  S4. Red the same with main's file swapped in (not mine): EVERY JOB KIND F5, THE PHONE'S BOARD 7/11, THE ARENA E2/F3-F5, JOBS FIT T2/T3,
+  THE NEW KINDS N4 (board shelf), THE NEW ENEMIES (old_order). THE RAIN RAFT 16/0 (one flake: L2 alpha sideways, no boat in the dry).
+  Not re-run: A NAME FADES, EVERY FIGHT WON COUNTS, THE HUNT FITS THE CREW. Full suite unmeasured since the suite line.
+- FOR PLUMBER 9: THE PATCH LAYERS R5 97 < 98: --tighten refuses while R2 (the fight's hooks) is red; lower it then.
+- FOR UI (the phone's round line, UI SIX's townRound): after a rest into a delivery the crate shows its days, not lit (LOOP.arrived is the
+  walk-in's); the shelf itself says NEW STOCK TODAY.
+- NEXT FOR ECONOMY, IN ORDER: (a) the camp book's C.word (engine/bohemia_camp.js) fills its own words: route it to BohemiaMoneyWords.fill
+  if it carries a money count (STAFF 5 moved camp moments onto it 12/4y); (b) the last hand singulars (feedstream, owing, ownpower,
+  powerbuild: correct prose 'a battery') ask bat(n, 'a') once their pasted copies are gone, D3 to 0; (c) hold HOME BASE's next wired
+  builds (H7 checks each as it lands); (d) when WORLD rolls attached places, a town with three reads 1.19 on the page; (e) TUNING's
+  answer on CLOUT's x4.5 against Battle Brothers' 2.7, then the ceiling may move with it (one row, job_pay.json most, and the band).
+- STANDING: seed the one table first every round (tools/bohemia_economy_two_the_battery_table.js seed, then check). Never a tool that
+  waits for a tap (461(c)); gates in the foreground with a timeout.
+[bb Battle Brothers' shops restock on each town's own 3-day clock and you can wait a town out; its market always has a few worn pieces;
+its renown stops raising a contract's pay at 2.7]
+[analog horror: the smith chalks the next truck's day on the shutter; you sleep on his floor and wake to new crates and his chalk rubbed out]
+
 
 ECONOMY SIX (session_01GKDyuw2qnZvydvuUb1ryCt): 12/2 LATEST -- BUILD 12/2e - THE WATER FARE, THE SHOP BY SIZE (e26a9716c), BUILT, NOT YET
 SEEN (the coordinator's 12/1 round, all three: rules 501(e), 503(d), 504(a)). Record

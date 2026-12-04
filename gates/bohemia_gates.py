@@ -10228,6 +10228,16 @@ GATES = [
      "prices gear only through the engine); on the town's page upright P1 every shelf at worth x size x shop, P2 what he sells by the size "
      "and never the markup, P3 the shelf's head says NEW STOCK TODAY / TOMORROW / IN N DAYS by the engine's clock, a new roll on the day; "
      "P4 the demo's real town; PLANT (the markup out of the engine, one global clock) red. About 2 min", True),
+    ('THE ONE BATTERY', ['node', 'gates/one_battery_gate.js'],
+     "ECONOMY SEVEN gate, 12/4 (EYES 3's ask row 838: the boatman told a man alone '1 of you, so it's 1 batteries a trip'; rule 495(a)(b); "
+     "VAMILY rule 504(a), the restock clock first). One place says a count of batteries (engine/bohemia_money_words.js: bat, noun, agree, fill). "
+     "D1 one is singular, the styles, the template agreement; D2 no live page or script glues a value to ' batteries' without the one case "
+     "(375 files); D3 the hand-made singulars outside the module only go down (held 7); D4 the boss, ui-materials, raft and crew-camp "
+     "fillers are the one fill (THE PATCH LAYERS R5's 'fill'); D5 every page loads it before a module asks; D6 every counted-battery template "
+     "in the live data says '1 battery' at 1; P1 the demo, THE LONE WOLF at three docks: 'Just you, so it's one battery a trip'; P2 the town "
+     "screen: rest into a town's delivery day and the gun shop is the delivery's roll (shut or open), the head NEW STOCK TODAY; P4 his map "
+     "after the rest keeps the day he left (no NEW STOCK over the shelf he stood at); P3 nothing threw; PLANT (agree a no-op, the rest "
+     "without the clock's check) red. About 3 min", True),
     ('NOT EVERY TOWN HAS THE SAME STUFF', ['node', 'gates/not_every_town_has_the_same_stuff_gate.js'],
      "WORLD 19 gate, 12/1 (VAMILY rule 503, Paolo 12/1: 'Not all of them have armory. Not all of them have weapons. There's a mix. That's why you want to go "
      "explore'). Every settlement rolls its shops once a game the Battle Brothers way by its size and kind (engine/bohemia_town_mix.js, records/target/bb/"

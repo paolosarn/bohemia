@@ -4,6 +4,7 @@
 <script src="../engine/bohemia_fight_start.js"></script>
 <!-- __SETTINGS_IN_OUR_MATERIALS__ (UI 10/4, [settings and the slider], rules 73, 66): the gear's card dressed in the
      materials, MUSIC / SOUNDS / BRIGHT rows, and BohemiaSettings.open() for RUN's start screen. -->
+<script src="../engine/bohemia_money_words.js"></script>
 <script src="bohemia_ui_materials.js"></script>
 <!-- UI round 3 (11/2, asks 280 261 262): THE FIRST MINUTE in the Crashbox hand: the machine on the loading screen, the picks on tin, the hints switch, the door switching off like an old set -->
 <script src="bohemia_ui_crashbox.js"></script>
@@ -500,7 +501,7 @@ button.opt.on{ border-color:var(--acc); color:var(--acc); }
 }
 </script>
 <script id="demo-flag-early">window.__BOHEMIA_DEMO_BUILD = true;</script>
-<script id="demo-cast-early">window.__DEMO_CAST={state:"none",key:"52a83308e63c0271",raw:null,wait:[],at:0,end:function(){}};</script>
+<script id="demo-cast-early">window.__DEMO_CAST={state:"none",key:"9d3ada0e991daf77",raw:null,wait:[],at:0,end:function(){}};</script>
 <style id="demo-cut">
 /* THE DEMO HAS NO TAB BAR. #app is a flex column of #tabs then
    #stage{flex:1}, so hiding the bar hands the game the whole screen.
@@ -1604,7 +1605,7 @@ var BOH_FRONT_LOGO_B64 = "iVBORw0KGgoAAAANSUhEUgAAAZAAAACCCAIAAADntAm/AADrU0lEQV
        silent with every source check still green. The gate caught it.) -->
   <div id="standalonenote" style="display:none;position:absolute;left:14px;right:14px;bottom:34px;
        font:11px ui-monospace,monospace;color:#8d7c5e;letter-spacing:1px;line-height:1.5;text-align:center"></div>
-  <div id="buildstamp" style="position:absolute;bottom:10px;left:0;right:0;text-align:center;font:10px ui-monospace,monospace;color:#6a5a3e;letter-spacing:2px">DEMO - BUILD 12/4zf - THE FIRST BUILD IS EASY</div>
+  <div id="buildstamp" style="position:absolute;bottom:10px;left:0;right:0;text-align:center;font:10px ui-monospace,monospace;color:#6a5a3e;letter-spacing:2px">DEMO - BUILD 12/4zg - THE SHELF FOLLOWS THE CLOCK, ONE BATTERY</div>
   <!-- THIS TAG CLOSES THE FRONT SPLASH. IT IS ON ITS OWN LINE ON PURPOSE.
        Twice on 8/2 a lane updating the build stamp above ate it, which nested
        the whole app inside the splash - so tapping the splash hid the splash
@@ -14104,7 +14105,7 @@ var BOH_START = (function(){
   function card(o){
     /* WORDS [eyes: twelve in a fight] (rule 150, EYES 10/24 item 29: 'START 290 BATTERIES · 3 MEN · 12 IN A FIGHT' read as two
        crews): what he starts with, then what the company has room for, each said as what it is. The first man is YOU. */
-    var bits = [bats(o)+' BATTERIES'];
+    var bits = [BohemiaMoneyWords.bat(bats(o), 'caps')];   /* ECONOMY SEVEN 12/4: the one way */
     if(o.men) { var mates = o.men.length - 1; bits.push(mates < 1 ? 'JUST YOU' : 'YOU AND ' + mates + (mates === 1 ? ' MAN' : ' MEN')); bits.push((o.roster_cap ? 'ROOM FOR ' + o.roster_cap + ', ' : 'ROOM FOR ') + o.field_cap + ' IN A FIGHT'); }   /* RUN TWO, EYES [eyes: one company number]: the company's room, the bar's and the crew screen's number, then the fight's */
     else if(o.crew) bits.push('CREWS '+sign(o.crew));
     if(o.pay) bits.push('PAY '+sign(o.pay));

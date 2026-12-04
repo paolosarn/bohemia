@@ -326,6 +326,7 @@ html.bm-camp-live.boh-phone-on[data-bm-roster]:not(#bm-x) body .who{justify-cont
 <script src="../engine/bohemia_long_injury.js"></script>
 <script src="../engine/bohemia_names.js"></script>  <script src="../engine/bohemia_unique_name.js"></script>  <!-- FIXES item 10 (rule 351(b)): the hire lock renames a twin with a new surname -->
 <script src="../engine/bohemia_condition.js"></script>  <script src="../engine/bohemia_hire_lock.js"></script>  <!-- A HIRE IS LOCKED IN (rule 295): every hire on this screen, one name each -->  <!-- CAMP __STRUCK_DOWN_HE_STILL_FIGHTS__ (rule 234): the one clock for a wound and the marks, by name -->
+<script src="../engine/bohemia_money_words.js"></script>
 <script src="bohemia_injury_card.js"></script>  <!-- CAMP (rules 234(d), 241(c)): the injury card, the town clinic's own drawing -->
 <script src="../engine/bohemia_bag_sort.js"></script>
 <script src="../engine/bohemia_camp.js"></script>
@@ -906,7 +907,7 @@ function drawCard(){
   /* EYES [eyes: you the companion] and [eyes: two cards disagree] (rule 150): YOU are the leader, no wage and no 'companion';
      what a man costs is what the map takes at nightfall, 'n a night' (records/target/bb/nightly_bill.json), never the wiki's daily wage */
   var sub = document.createElement('div'); sub.className = 'sub';
-  sub.textContent = (m.main ? 'THE LEADER' : C.bgName(m.bgId, m.background).toUpperCase()) + '  LEVEL ' + m.level + (m.main ? '' : '  ' + nightOf(m) + (nightOf(m) === 1 ? ' BATTERY A NIGHT' : ' BATTERIES A NIGHT'));   /* RUN TWO __THE_HIRED_ARE_PAID__: his food and his pay */   /* UI [eyes: four spellings], rule 150: the money is spelled one way */
+  sub.textContent = (m.main ? 'THE LEADER' : C.bgName(m.bgId, m.background).toUpperCase()) + '  LEVEL ' + m.level + (m.main ? '' : '  ' + BohemiaMoneyWords.bat(nightOf(m), 'caps') + ' A NIGHT');   /* RUN TWO __THE_HIRED_ARE_PAID__: his food and his pay */   /* UI [eyes: four spellings], rule 150: the money is spelled one way */
   var a0 = C.xpFor(m.level), a1 = C.xpFor(m.level + 1), xb = document.createElement('div'); xb.className = 'xpbar'; xb.title = m.xp + ' / ' + a1 + ' XP';
   var xi = document.createElement('i'); xi.style.width = Math.max(0, Math.min(100, (m.xp - a0) / Math.max(1, a1 - a0) * 100)) + '%'; xb.appendChild(xi);
   sub.appendChild(xb); id.appendChild(sub);
@@ -1023,7 +1024,7 @@ function drawCard(){
       if(inj){ var ic = BohemiaInjuryCard.build(document, inj, { clinic: fresh(m) });   /* the clinic's price is the line under it */
         ic.classList.add('fresh'); hb.appendChild(ic); } }
     if(fresh(m)){ var h3 = document.createElement('i'); h3.className = 'clinic'; var tr = inj && inj.wound && inj.wound.treated;
-      h3.textContent = tr ? 'He can fight. A clinic already cut the wound in half.' : 'He can fight. A clinic halves the days and the wound for ' + clinicPrice(m) + ' batteries.'; hb.appendChild(h3); }
+      h3.textContent = tr ? 'He can fight. A clinic already cut the wound in half.' : 'He can fight. A clinic halves the days and the wound for ' + BohemiaMoneyWords.bat(clinicPrice(m)) + '.'; hb.appendChild(h3); }
     el.appendChild(hb); }
   if(m.perks.length){ var pk = document.createElement('div'); pk.className = 'perks'; pk.appendChild(document.createTextNode('PERKS: '));
     m.perks.forEach(function(id){ var w1 = document.createElement('span'); w1.className = 'pk1'; var ic = perkIcon(id, 24); if(ic) w1.appendChild(ic); w1.appendChild(document.createTextNode(C.perkName(id))); pk.appendChild(w1); });

@@ -397,6 +397,7 @@ html body #sheet .hire .hstats span.up{color:#0f2a06;font-weight:bold}html body 
 <script src="../engine/bohemia_condition.js"></script>  <!-- CAMP __THE_CLINIC_HALVES_BOTH__: who is hurt, from the company's own condition -->
 <script src="../engine/bohemia_unique_name.js"></script>  <!-- FIXES item 10 (rule 351(b)): no two men in the company share a name; the hire lock below names a taken man with a new surname -->
 <script src="../engine/bohemia_hire_lock.js"></script>  <!-- A HIRE IS LOCKED IN (rule 295): his name is his own in the company -->
+<script src="../engine/bohemia_money_words.js"></script>
 <script src="bohemia_injury_card.js"></script>  <!-- CAMP __THE_CLINIC_HALVES_BOTH__: the one card the clinic and the crew card both draw -->
 <!-- __BUILD_ON_THE_SCREEN__ scripts (LIFE+CITY 10/9) -->
 <script src="../engine/bohemia_century.js"></script>
@@ -831,7 +832,16 @@ function restock(){
   soldToHere().forEach(function(r){ if(S.stock[r.k]) S.stock[r.k].unshift(soldToItem(r)); });   /* __WHAT_YOU_SELL_SITS_ON_THEIR_SHELF__: his, first */
   /* FIXES (rule 364): the piece his finger chose is the new roll's copy of it, so the strip buys what the shelf shows */
   try{ if(S.shopSel && S.shopSel.from === 'shelf' && S.shopSel.it){ var nl = shelfLive(S.shopSel.k, S.shopSel.it); if(nl) S.shopSel.it = nl; else S.shopSel = null; } }catch(e){}
+  S.stockKey = soldKey();   /* which delivery this roll is (shelfOnTheClock) */
 }
+/* THE SHELF FOLLOWS THE CLOCK (ECONOMY SEVEN 12/4, VAMILY rule 504(a): 'it takes a certain amount of time for... settlements to get new
+   [stock]'; rule 495(a), the fix where the cause lives). MEASURED: he rests in a town (HEAL, the map's clock passing here) into the day its
+   delivery comes; the gun shop's head said NEW STOCK TODAY over the old roll, and walking out and back in showed a different shelf: the
+   shelf was rolled only when the town opened, never when the clock moved. Battle Brothers' way of waiting a town out ('you could camp
+   there for like 3 days', Paolo 12/1) has to find the new stock. Now the roll knows its delivery (S.stockKey) and is rolled again the
+   moment the town's clock is past it: read by the sheet before it draws a shelf, and by the rest's clock while a shop is open. */
+var SHOP_KEYS = {arms:1, smith:1, armourer:1};
+function shelfOnTheClock(){ if(!S.place || !S.stock || S.stockKey === soldKey()) return false; restock(); return S.stockKey === soldKey(); }
 /* ==== __WHAT_YOU_SELL_SITS_ON_THEIR_SHELF__ (RUN TWO [what you sell sits on their shelf], rule 248, Paolo 10/26: 'when I sell my junk I
    should be able to see it on their shelf... just in case something accidentally fucked up... I can just re-buy it back at the sell
    price, not like it increased'). MEASURED: a piece he sold was gone; the shelf never showed it and nothing bought it back. NOW every
@@ -1016,7 +1026,7 @@ function shopSell(k, it){
   P.credit(S.purse, 'electricity', back, 'sell:' + it.id, S.place.name, S.day);
   S.stash.splice(slot, 1); bagSave(); soldToShelf(k, it, back, slot);   /* __WHAT_YOU_SELL_SITS_ON_THEIR_SHELF__ */
   if(it && it.trade) campDeed('sell_trade', null);   /* STAFF 4 (rule 499(h)): a trade good sold at a shop is the Trader's count too */
-  post('sellArms', {item:it, got:back}); shelf(); shopRedo(k, 'Sold. ' + back + ' batteries. It is on their shelf, back for the same.');
+  post('sellArms', {item:it, got:back}); shelf(); shopRedo(k, 'Sold. ' + moneyWord(back) + '. It is on their shelf, back for the same.');
 }
 /* the strip: always there, always one size; a selection only changes what is in it */
 /* A NAME IS NEVER CUT (FIXES 5 11/28; UI FIVE's ONE HAND OR TWO H2 red on its side, 'worn_guard_carbine the strip's name cut'). On a
@@ -1083,6 +1093,7 @@ function shopTile(k, it, from, sub, money){
 }
 function shopSheet(k, body, acts, line){
   hireLoad();   /* the roster's data: a gun's card reads its reach the crew screen's way */
+  shelfOnTheClock();   /* a delivery that came while he stood here is on the shelf (rule 504(a)) */
   var items = S.stock[k] || [];
   var hello = {arms:'Guns and plate, whatever made it through. Everything has a price, mijo.', smith:'Fixed, sharpened, loaded. Pick one.', armourer:'If it stops a pipe, I sell it.'}[k];
   body.appendChild(speak(k, line || (items.length ? hello : 'Shelves are empty today.')));
@@ -1519,7 +1530,7 @@ function sellJunk(k){
   J.items.forEach(function(it, i){ soldToShelf(k, it, paid[i], slots[i]); });   /* __WHAT_YOU_SELL_SITS_ON_THEIR_SHELF__: SELL THE JUNK too, each back for what it brought */
   bagSave(); post('sellJunk', {items:J.items.map(function(i){ return i.id; }), got:J.got}); sfx('pickup', view.night ? NIGHT_TRIM : null); shelf();
   S.soldNote = 'Sold ' + J.items.length + (J.items.length === 1 ? ' piece' : ' pieces') + ' for ' + moneyWord(J.got) + '. Kept ' + S.stash.length + '.';
-  openB(k, J.got >= 10 ? 'All of it? Bueno. ' + J.got + ' batteries, count them.' : 'Junk for junk money. ' + J.got + '.');
+  openB(k, J.got >= 10 ? 'All of it? Bueno. ' + moneyWord(J.got) + ', count them.' : 'Junk for junk money. ' + J.got + '.');
   return J.got;
 }
 
@@ -2107,7 +2118,7 @@ function bats(){ return P ? P.balance(S.purse,'electricity') : 0; }
 /* THE MONEY IS SPELLED ONE WAY (UI [eyes: four spellings], rule 150, EYES 10/24 item 26: '290 BATTERIES', '30 batt', '1 battery',
    '138b' on one screen): in words it is always 'N batteries' / '1 battery'; where a tag has no room, the number and the kit's
    battery mark (a tile's em.money, drawn by bohemia_ui_materials.js), never 'batt' or 'b' */
-function moneyWord(n){ return n + (n === 1 ? ' battery' : ' batteries'); }
+function moneyWord(n){ return BohemiaMoneyWords.bat(n); }   /* ECONOMY SEVEN 12/4: the one way a count of batteries is said (engine/bohemia_money_words.js) */
 function post(act, o){
   var m = {type:'BOHEMIA_SETTLEMENT', act:act, place:S.place.name, batteries:bats()};
   for(var k in (o||{})) m[k]=o[k];
@@ -2287,7 +2298,7 @@ window.addEventListener('message', function(e){ var d = e.data || {}; if(d.type 
 function homeDesk(body){
   try{ homeDoors(); }catch(e){}   /* a build that just went up is a door at once */
   var H = S.home, B = H.bill || {}, d = document.createElement('div'); d.className = 'hdesk';
-  var c1 = document.createElement('div'); c1.innerHTML = '<b>A NIGHT</b>-' + (B.due|0) + ' batteries';
+  var c1 = document.createElement('div'); c1.innerHTML = '<b>A NIGHT</b>-' + moneyWord(B.due|0);
   var wk = H.workers || {}, wname = {}; for(var wkk in wk) wname[wk[wkk]] = wkk;
   var c2 = document.createElement('div'); c2.innerHTML = '<b>LIVING HERE</b>' + H.residents.length + (H.residents.length ? ': ' + H.residents.slice(0, 2).map(function(r){ var at = wname[r.name], L = at ? (buildState().site || {lots:{}}).lots[at] : null;
       return String(r.called || r.name).replace(/[<>&]/g, '') + (L ? ' (' + String(L.id).toUpperCase() + ')' : ''); }).join(', ') + (H.residents.length > 2 ? '...' : '') : ' yet');   /* who works what */
@@ -4861,7 +4872,7 @@ function retinueCard(f, o){
   else if(f.hired) bt = act('Let go', '', function(){ C.letGo(f.id); post('retinue', {retinue:C.retinue()}); heard((f.name || f.word) + ' walks off.'); again(); });
   else bt = act('Take on', String(f.price), function(){
     if(retinueTake(f, o.town ? S.place.name : null)){ again(); var nw = document.querySelector('#sbody .retf[data-id="' + f.id + '"] .rface'); if(nw) retinueSay(nw, f, f.hireSays); } }, mine.length >= sl || bats() < f.price || !!companyFull());   /* __THE_STAFF_FIGHT_TOO__: shut at the company's cap */
-  bt.dataset.price = f.price; bt.setAttribute('aria-label', bt.textContent + ' batteries, ' + (f.name || f.word));
+  bt.dataset.price = f.price; bt.setAttribute('aria-label', (f.hired ? 'Let go' : (f.locked || f.soon ? 'Not yet, ' : 'Take on for ') + moneyWord(f.price)) + ', ' + (f.name || f.word));
   row.appendChild(bt); row.appendChild(more);
   return row;
 }
@@ -4879,7 +4890,7 @@ function retinueTile(f, o){
   else if(f.soon && !f.hired) bt = act('Not yet', '', function(){ heard((f.name || f.word) + ' is not with anybody yet.'); }, true);   /* draft:true */
   else if(f.hired) bt = act('Let go', '', function(){ C.letGo(f.id); post('retinue', {retinue:C.retinue()}); heard((f.name || f.word) + ' walks off.'); again(); });
   else bt = act('', String(f.price), function(){ if(retinueTake(f, null)){ again(); var nw = document.querySelector('#sbody .retf[data-id="' + f.id + '"] .rface') || document.querySelector('#sbody .rett[data-id="' + f.id + '"] .rface'); if(nw) retinueSay(nw, f, f.hireSays); } }, mine.length >= sl || bats() < f.price);
-  bt.dataset.price = f.price; bt.setAttribute('aria-label', (f.hired ? 'Let go ' : f.soon ? 'Not yet ' : 'Take on for ' + f.price + ' batteries ') + (f.name || f.word));
+  bt.dataset.price = f.price; bt.setAttribute('aria-label', (f.hired ? 'Let go ' : f.soon ? 'Not yet ' : 'Take on for ' + moneyWord(f.price) + ' ') + (f.name || f.word));
   t.appendChild(bt);
   return t;
 }
@@ -4980,6 +4991,7 @@ function townRest(d){
   window.__TOWN_REST = { hours: d.hours, day: d.day, min: d.min, town: d.town, at: Date.now() };
   if(d.valley) S.valley = d.valley;   /* ECONOMY FOUR __THE_VALLEY_AT_THE_STALL__: and in the valley */
   if(typeof d.min === 'number'){ S.mapMin = d.min; if(typeof d.day === 'number') S.mapDay = d.day; if(S.open === 'stall') try{ stallRefresh(); }catch(e){} }   /* __THE_STALLS_DAY__: the hours pass on the shelf too */
+  try{ if(shelfOnTheClock() && SHOP_KEYS[S.open]) openB(S.open); }catch(e){}   /* ECONOMY SEVEN (rule 504(a)): the delivery that came while he rested is on the shelf */
 }
 /* CAMP [camp holds until he ends it] (rule 267(a)): a crew coming is a warning, never the end. One of his men says who and how far, at
    the top of the camp, from his mouth with his face (rule 32a); it never takes a finger (whatever is under it still answers) and goes
@@ -6385,10 +6397,10 @@ function offerSpeak(o){
   S.open = 'board';
   S.offerUp = o;
   var body = document.getElementById('sbody'); body.textContent = '';
-  var w = document.createElement('div'); w.className = 'who'; w.appendChild(mouth(face(null, clientWho(o), clientLook(o)), o.says.replace(/\{pay\}/g, payShown(o.pay, o))));
+  var w = document.createElement('div'); w.className = 'who'; w.appendChild(mouth(face(null, clientWho(o), clientLook(o)), BohemiaMoneyWords.fill(o.says, {pay: payShown(o.pay, o)})));
   var sy = document.createElement('div'); sy.className = 'say';
   var nm = document.createElement('div'); nm.className = 'nm'; nm.textContent = clientName(o); sy.appendChild(nm);
-  var pp = document.createElement('p'); pp.textContent = o.says.replace(/\{pay\}/g, payShown(o.pay, o)); sy.appendChild(pp);
+  var pp = document.createElement('p'); pp.textContent = BohemiaMoneyWords.fill(o.says, {pay: payShown(o.pay, o)}); sy.appendChild(pp);
   /* WORLD [a job says how far] (rule 186(c), Paolo 10/25: 'every time a job is presented it should show how long it's going to take
      to get there'): the trip before the yes, the map's own road and clock on the job the yes would make (BohemiaJobKinds.trip) */
   try{ var JK = window.parent && window.parent.BohemiaJobKinds, TR = (JK && JK.trip) ? (JK.tripCard ? JK.tripCard(o, S.place.name) : JK.trip(o, S.place.name)) : null;   /* JOBS 2 __THE_CARD_IS_INSTANT__ */
@@ -6406,7 +6418,7 @@ function offerSpeak(o){
   var acts = document.createElement('div'); acts.className = 'acts offer';
   var take = function(){ S.held.push(o.id); (S.heldInfo = S.heldInfo || {})[o.id] = {title:o.title, place:S.place.name};
     try{ var TCt = window.BohemiaTownClock || (window.parent && window.parent !== window && window.parent.BohemiaTownClock); if(TCt) TCt.took(S.place.name, S.place.tier, null, o.id); }catch(e){}   /* JOBS 3 __THE_ROUND_OF_THE_TOWNS__ (rule 504(d)): counted on his yes, so the board drawn next is already short */
-    post('contract',{contract:Object.assign({}, o, {says:o.says.replace(/\{pay\}/g, payShown(o.pay, o)), standing:{mult:standHere().mult}, short:{mult:shortHere(o).mult, good:shortHere(o).good || null}, size:sizeHere(o)})});   /* the base pay rides on, the map adds the start's bonus once (loopJobPay) */ heard('On your map: '+o.title+', for '+o.client.name+'.'); shelf(); };
+    post('contract',{contract:Object.assign({}, o, {says:BohemiaMoneyWords.fill(o.says, {pay: payShown(o.pay, o)}), standing:{mult:standHere().mult}, short:{mult:shortHere(o).mult, good:shortHere(o).good || null}, size:sizeHere(o)})});   /* the base pay rides on, the map adds the start's bonus once (loopJobPay) */ heard('On your map: '+o.title+', for '+o.client.name+'.'); shelf(); };
   var out = S.held.length >= SLOTS ? swapOut() : null, oc = out ? heldCost(out) : null;
   if(out && jobsK()){   /* __DROP_A_JOB_RIGHT_IN_THE_TOWN__ (rule 197(b)): full, so he asks once and the yes swaps in the same tap */
     /* __TWO_JOBS_AT_ONCE__ (rule 228(b)): two is the most, said plainly, and the swap for either job he holds (this town's first) */
@@ -6650,7 +6662,7 @@ function openB(k, line){
         if(cw.treated) return;
         var af = BohemiaInjuryCard.after(cw.injury, medic);
         var bt = act('Treat ' + cw.name + ': ' + cw.days + ' days to ' + (af ? af.days : cw.days) + ', half the wound', moneyWord(price), function(){
-          if(bats() < price) return openB('clinic', 'That is ' + price + ' batteries for ' + cw.name + '. You have ' + bats() + '.');
+          if(bats() < price) return openB('clinic', 'That is ' + moneyWord(price) + ' for ' + cw.name + '. You have ' + bats() + '.');
           P.debit(S.purse, 'electricity', price, 'clinic:' + cw.name, S.place.name, S.day);
           var t = BohemiaCondition.treat(cw.name, { medic: medic });
           if(t) campDeed('treat', null);   /* STAFF 4 (rule 499(h)): the Surgeon's 'Treat 5 men with Injuries at a temple' */
@@ -6670,7 +6682,7 @@ function openB(k, line){
       row.textContent = w.name + ': ' + w.injuryName + ', ' + w.days + ' day' + (w.days===1?'':'s') + ' left' + (w.pain ? '. ' + w.pain : '');
       acts.appendChild(row);
       acts.appendChild(act('Treat ' + w.name + ': ' + w.days + ' days to ' + Math.max(1, cut), moneyWord(price), function(){
-        if(bats() < price) return openB('clinic', 'That is ' + price + ' batteries for ' + w.name + '. You have ' + bats() + '.');
+        if(bats() < price) return openB('clinic', 'That is ' + moneyWord(price) + ' for ' + w.name + '. You have ' + bats() + '.');
         P.debit(S.purse, 'electricity', price, 'clinic:' + w.name, S.place.name, S.day);
         var before = w.days; w.days = Math.max(1, cut); w.treated = true; campDeed('treat', null);   /* STAFF 4 (rule 499(h)) */
         post('clinic', {who:w.name, before:before, days:w.days, price:price}); shelf();

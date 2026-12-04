@@ -248,11 +248,12 @@
 
   /* ---------------- THE CARD: who rows, where he goes, what it costs ---------------- */
   function words() { return (RR.data && RR.data.words) || {}; }
-  function fill(t, c) { return String(t == null ? '' : t).replace(/\{([a-z_]+)\}/g, function (m, k) { return c[k] != null ? String(c[k]) : m; }); }
+  function fill(t, c) { return root.BohemiaMoneyWords.fill(t, c); }   /* ECONOMY SEVEN 12/4: the one line filler, the price agreeing */
   /* the fare said in the raftman's mouth (WORLD 22, ask row 838, EYES 3: 'a man alone still reads "1 batteries"'): one battery is 'one
-     battery', a man alone is 'just you'; the words are the file's (draft) */
+     battery', a man alone is 'just you'; the words are the file's (draft), the count is said the one way (ECONOMY SEVEN 12/4,
+     engine/bohemia_money_words.js bat(p, 'one'), rule 495(b)) */
   function priceLine(m, p) {
-    var W = words(), bats = p == null ? '' : p === 1 ? (W.battery || 'one battery') : fill(W.batteries || '{price} batteries', { price: p });
+    var W = words(), bats = p == null ? '' : root.BohemiaMoneyWords.bat(p, 'one');
     return fill(m === 1 && W.price_line_alone ? W.price_line_alone : W.price_line, { men: m, price: p, bats: bats });
   }
   RR.priceLine = priceLine;

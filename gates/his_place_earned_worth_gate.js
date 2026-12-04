@@ -9,7 +9,8 @@
    H4 no earned build loses value a press (the live forge's 2 tape for 6 rounds loses one: the earned forge makes one)
    H5 an earned build that gives goods pays for itself inside payback.earned_days_max
    H6 a boss that earns a build is a boss on the ladder (boss_act_one.json)
-   H7 WIRED (reported, HOME BASE 6's): how many earned rows the live builds already carry
+   H7 WIRED BUILDS COST WHAT THEY ARE PRICED (ECONOMY SEVEN 12/4): every earned row the live builds already carry (HOME BASE 6's wiring)
+      costs, gives and is worked for exactly this file's numbers; the count wired is said
    node gates/his_place_earned_worth_gate.js */
 'use strict';
 const fs = require('fs'), path = require('path');
@@ -37,6 +38,12 @@ const ladder = J('records/target/bb/boss_act_one.json').bosses.map(b => b.n), bo
 ok('H6 a boss that earns a build is on the ladder: ' + bossBy.map(k => k + ' by ' + E[k].from).join(', '), bossBy.length > 0 && bossBy.every(k => ladder.indexOf(E[k].from) >= 0));
 const H = J('records/target/bb/home_base.json'), live = Object.assign({}, H.builds, { yard: H.places.yard, forge: H.places.forge, lookout: H.places.lookout });
 const wired = Object.keys(E).filter(k => live[k] && (live[k].earned_by || live[k].by || live[k].locked));
-console.log('  info H7 WIRED (HOME BASE 6\'s, rule 497(c)(e)): ' + wired.length + ' of ' + Object.keys(E).length + ' earned rows carried by the live builds' + (wired.length ? ': ' + wired.join(', ') : ''));
+/* ECONOMY SEVEN 12/4 (ECONOMY FIVE's and SIX's NEXT: 'hold HOME BASE 6's live builds to home_worth.json when 497 is wired... then make H7 a
+   check'): a build the live game already earns (earned_by, by or locked on its home_base.json row) costs, gives and is worked for exactly
+   what this file prices it at, so the earned place and its price can never drift apart; the rows not wired yet are reported, not judged */
+const same = (a, b) => JSON.stringify(a || {}) === JSON.stringify(b || {});
+const drift = wired.filter(k => !(same(live[k].cost, E[k].cost) && same(live[k].gives, E[k].gives) && same(live[k].worked, E[k].worked)));
+ok('H7 WIRED BUILDS COST WHAT THEY ARE PRICED (HOME BASE 6\'s wiring, rule 497(c)(e)): ' + wired.length + ' of ' + Object.keys(E).length + ' earned rows carried by the live builds' + (wired.length ? ' (' + wired.map(k => k + ' ' + JSON.stringify(live[k].cost) + ' -> ' + JSON.stringify(live[k].gives) + ' + ' + JSON.stringify(live[k].worked) + ' worked').join('; ') + ')' : '') + ', each the same as its row here',
+   wired.length >= 1 && !drift.length, drift.map(k => k + ': live ' + JSON.stringify([live[k].cost, live[k].gives, live[k].worked]) + ' priced ' + JSON.stringify([E[k].cost, E[k].gives, E[k].worked])).join('; '));
 console.log('\nHIS PLACE, EARNED, PRICED: ' + pass + ' ok, ' + fail + ' failed');
 process.exit(fail ? 1 : 0);

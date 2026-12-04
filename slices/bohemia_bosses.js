@@ -73,7 +73,7 @@
     var bs = bases(), tn = null, td = 1e9; for (var n in bs) { var b = bs[n]; if (!b) continue; var d = cheb(b.x | 0, b.y | 0, x, y); if (d < td) { td = d; tn = n; } }
     return (tn && td <= 14) ? 'the ' + tn + ' side' : 'that block';
   }
-  function fill(t, o) { return String(t || '').replace(/\{(\w+)\}/g, function (m, k) { return o && o[k] != null ? o[k] : m; }); }
+  function fill(t, o) { return root.BohemiaMoneyWords.fill(t, o); }   /* ECONOMY SEVEN 12/4: the one line filler (it was pasted in three files, THE PATCH LAYERS R5) */
 
   /* ---------- the data, the pictures and the state (kept with WORLD TWO's game: a new company is a new state) ---------- */
   function loadData() {
@@ -608,8 +608,8 @@
     save();
     var said = V.quiet ? '' : first && (F.feed || F.feed_none) ? fill((none && F.feed_none) || F.feed, nums)
       : V.says + (id === 'cook' && got ? (got.men ? ' ' + got.healed + ' blood back across ' + got.men + (got.men === 1 ? ' man.' : ' men.') : ' Nobody was hurt; they eat anyway.')
-      : id === 'open' && got ? (got.paid ? ' +' + got.paid + ' batteries.' : '') : id === 'purify' && got ? (got.men ? ' ' + got.men + (got.men === 1 ? ' wound' : ' wounds') + ' closing sooner.' : ' Nobody is wounded right now.')
-      : id === 'survey' && got ? ' ' + got.blocks + (got.blocks === 1 ? ' block' : ' blocks') + ' out of the fog.' : (id === 'climb' || id === 'pick') && got ? (got.paid ? ' +' + got.paid + ' batteries.' : '') : id === 'blow' && got ? (got.blocks ? ' ' + got.blocks + ' blocks shorter.' : '') : id === 'weld' && got ? (got.made ? ' A pipe gun in your bag.' : ' Your bag is full.') : id === 'press' && got ? (got.made ? ' A plate in your bag.' : ' Your bag is full.') : id === 'fix' && got ? (got.name ? ' ' + got.name + ' can stand again.' : '') : id === 'look' && got ? ' ' + got.blocks + ' blocks seen down the streets.' : '');
+      : id === 'open' && got ? (got.paid ? ' ' + root.BohemiaMoneyWords.bat(got.paid, 'signed') + '.' : '') : id === 'purify' && got ? (got.men ? ' ' + got.men + (got.men === 1 ? ' wound' : ' wounds') + ' closing sooner.' : ' Nobody is wounded right now.')
+      : id === 'survey' && got ? ' ' + got.blocks + (got.blocks === 1 ? ' block' : ' blocks') + ' out of the fog.' : (id === 'climb' || id === 'pick') && got ? (got.paid ? ' ' + root.BohemiaMoneyWords.bat(got.paid, 'signed') + '.' : '') : id === 'blow' && got ? (got.blocks ? ' ' + got.blocks + ' blocks shorter.' : '') : id === 'weld' && got ? (got.made ? ' A pipe gun in your bag.' : ' Your bag is full.') : id === 'press' && got ? (got.made ? ' A plate in your bag.' : ' Your bag is full.') : id === 'fix' && got ? (got.name ? ' ' + got.name + ' can stand again.' : '') : id === 'look' && got ? ' ' + got.blocks + ' blocks seen down the streets.' : '');
     if (said) feed('@yourcompany', said, 'mine');   /* draft:true: the company's own post, on the phone (rule 454(a): a quiet verb posts nothing) */
     if (V.feed) feed(V.feed.who, fill(V.feed.txt, nums), 'world');
     var rise = fill((none && F.rise_none) || F.rise || '', nums);   /* (7) the change plays where he stands, the number rises off his men */

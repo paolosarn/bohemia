@@ -125,6 +125,7 @@ console.log('\nFOLLOWERS ARE EARNED\n');
   window.BohemiaCamp = C; require(path.join(ROOT, 'engine/bohemia_renown.js')); const RN = window.BohemiaRenown;
   window.BohemiaMaterials = { ten: { say: o => { said.push(o); return true; } } }; window.BOHEMIA_FEED = { push: p => feed.push(p) };
   window.BohemiaYourPlace = { who: () => ({ name: 'ROSA', look: 'person_town_7' }) };
+  require(path.join(ROOT, 'engine/bohemia_money_words.js'));   /* ECONOMY SEVEN 12/4: the map loads the one line filler before the watcher (rule 495(b)) */
   require(path.join(ROOT, 'slices/bohemia_camp_moments.js')); global.setInterval = si; const M = window.BohemiaCampMoments;
   M.tick(); const quiet = said.length;                       /* a new game: the first look says nothing */
   RN.add(260, 'the gate'); M.tick(); const at250 = said.map(o => o.id);

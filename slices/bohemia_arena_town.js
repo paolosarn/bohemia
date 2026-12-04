@@ -17,6 +17,7 @@
 (function(){
   'use strict';
   var A = {pit: null, places: null, ims: {}, sheets: {}}, waiting = [];
+  function bats(n){ return window.BohemiaMoneyWords.bat(n); }   /* ECONOMY SEVEN 12/4: the purse is said the one way */
   function get(u, f){ try{ fetch(u).then(function(r){ return r.json(); }).then(f).catch(function(){}); }catch(e){} }
   function done(){ if(A.pit && A.places) waiting.splice(0).forEach(function(f){ try{ f(); }catch(e){} }); }
   get('arena/pit.json', function(j){ A.pit = j; done(); });
@@ -131,7 +132,7 @@
     if(c.power && c.power.out) w.appendChild(el('div', 'ar-power', 'THE POWER IS OUT AT THE FARM: the big ones are off the card, the rest at half.'));
     if(c.fifth && c.prize){ var pg = E().V('pit_gear') || {}, g = pg[c.prize]; w.appendChild(el('div', 'ar-prize', 'THE FIFTH NIGHT: the bosses watch. Win it and you walk out with ' + (g ? g.name + ' (holds ' + g.durability + ')' : c.prize) + '. Nobody sells one.')); }
     if(c.tournament && c.tournament.round === c.tournament.rounds - 1){ var tg = (E().V('pit_gear') || {})[c.tournament.prize]; w.appendChild(el('div', 'ar-prize', 'THE LAST ROUND: win it and the tournament is yours, and ' + (tg ? tg.name : 'the prize') + ' with it.')); }
-    var pr = el('div', 'ar-purse'); pr.appendChild(el('span', null, c.tournament ? 'THIS ROUND PAYS, ONLY IF YOU WIN' : 'THE PURSE, ONLY IF YOU WIN')); pr.appendChild(el('b', null, c.purse + ' batteries')); w.appendChild(pr);
+    var pr = el('div', 'ar-purse'); pr.appendChild(el('span', null, c.tournament ? 'THIS ROUND PAYS, ONLY IF YOU WIN' : 'THE PURSE, ONLY IF YOU WIN')); pr.appendChild(el('b', null, bats(c.purse))); w.appendChild(pr);
     w.appendChild(el('div', 'ar-rules', 'House rules: no collar, so whatever he wears on his belt stays outside. Nobody runs once the gate shuts. Nothing comes off the dead.'));
     return w;
   }
@@ -158,13 +159,13 @@
     if(tr.done){ box.appendChild(el('div', 'ar-says', tr.won ? 'You won it. The Strip will be talking about it for a while.' : tr.out ? 'You are out of this one. The next one is in a few weeks.' : 'You walked away with what you won. The next one is in a few weeks.')); return box; }
     var c = E().card(S.place.name, day, {tournament: {id: tr.id, round: tr.round || 0}});
     if(!tr.entered){
-      box.appendChild(el('div', 'ar-says', 'Five of yours, three rounds, each one tougher, no rest and no swapping men between them. Quit after any round and keep what you won. Win all three: ' + tot + ' batteries and ' + (pg ? pg.name : 'the prize') + '.'));
+      box.appendChild(el('div', 'ar-says', 'Five of yours, three rounds, each one tougher, no rest and no swapping men between them. Quit after any round and keep what you won. Win all three: ' + bats(tot) + ' and ' + (pg ? pg.name : 'the prize') + '.'));
       var a = api.act('Enter the tournament', 'pick your five', function(){ pickSheet(api, c); }); box.appendChild(a);
       return box;
     }
     box.appendChild(cardEl(c));
     box.appendChild(el('div', 'ar-rules', 'The same five: ' + (tr.men || []).join(', ') + '. Nobody swaps in a tournament.'));
-    box.appendChild(api.act('Fight round ' + ((tr.round || 0) + 1), c.purse + ' batteries', function(){ startWith(api, c, tr.men || []); }));
+    box.appendChild(api.act('Fight round ' + ((tr.round || 0) + 1), bats(c.purse), function(){ startWith(api, c, tr.men || []); }));
     box.appendChild(api.act('Quit the tournament', 'keep what you won', function(){ E().quit(tr.id); api.openB('arena', 'Smart. Most people who go for round ' + ((tr.round || 0) + 1) + ' get carried out of it.'); }));
     return box;
   }
@@ -176,7 +177,7 @@
   function sub(S){ var Ar = E(); if(!Ar || !Ar.ready() || !S || !S.place) return 'the Mob\'s arena';
     var day = Math.floor(S.mapDay != null ? S.mapDay : (S.day || 0)), t = Ar.today(S.place.name, day);
     if(t.fought) return 'back tomorrow'; var c = t.card; if(!c) return 'the Mob\'s arena';
-    return c.lines.map(function(L){ return L.n + ' ' + name(L.id, L.n); }).join(', ') + ', ' + c.purse + ' batteries'; }
+    return c.lines.map(function(L){ return L.n + ' ' + name(L.id, L.n); }).join(', ') + ', ' + bats(c.purse); }
 
 
   /* ---------- THE PICK (Paolo 11/3: 'I want it to be easier to choose the three people that go into the arena'; 'your accessory thing
@@ -222,7 +223,7 @@
       .sort(function(a, b){ return (hurt(a.m.name) - hurt(b.m.name)) || (b.m.level - a.m.level) || (a.i - b.i); }).slice(0, N).map(function(x){ return x.m.name; });
     var w = el('div'); w.id = 'ar-pick'; w.dataset.card = c.id;
     var top = el('div', 'ar-top'); top.appendChild(el('b', null, 'WHO GOES IN')); top.appendChild(el('span', null, 'pick ' + N + (c.tournament ? ' for the tournament' : ''))); w.appendChild(top);
-    w.appendChild(el('div', 'ar-sum', c.lines.map(function(L){ return L.n + ' ' + name(L.id, L.n); }).join(', ') + '. The purse: ' + c.purse + ' batteries, only on a win.'));
+    w.appendChild(el('div', 'ar-sum', c.lines.map(function(L){ return L.n + ' ' + name(L.id, L.n); }).join(', ') + '. The purse: ' + bats(c.purse) + ', only on a win.'));
     var grid = el('div', 'ar-grid'); w.appendChild(grid);
     var go = el('div', 'ar-go'), back = api.act('Back', '', function(){ if(sh) sh.classList.remove('ar-picking'); api.openB('arena'); }), fight = api.act('FIGHT', '', function(){ start(); });
     fight.classList.add('ar-fight'); go.appendChild(back); go.appendChild(fight); w.appendChild(go);
@@ -267,9 +268,9 @@
     var pg = E() && E().V('pit_gear'), g = r.prize && pg && pg[r.prize];
     if(r.tournament){ var T2 = E() && E().V('tournament') || {}, rn = (r.tournament.round || 0) + 1, pg2 = r.prize && E().V('pit_gear') && E().V('pit_gear')[r.prize];
       if(r.won && rn >= (T2.rounds || 3)) return 'You took the whole tournament. ' + r.paid + ' more batteries' + (pg2 ? ', and ' + pg2.name + ' is in your stash' : '') + '. The Strip will talk about this one.' + (up.length ? ' ' + up.join('. ') + '.' : '');
-      if(r.won) return 'Round ' + rn + ' is yours. ' + r.paid + ' batteries. Round ' + (rn + 1) + ' whenever you are ready, the same five, nobody swaps. Or quit and keep it.';
+      if(r.won) return 'Round ' + rn + ' is yours. ' + bats(r.paid) + '. Round ' + (rn + 1) + ' whenever you are ready, the same five, nobody swaps. Or quit and keep it.';
       return 'Out in round ' + rn + '. You keep what you won before it.' + (dead.length ? ' ' + dead.join(' and ') + ' did not get up.' : ''); }
-    if(r.won) return 'You won. ' + r.paid + ' batteries, like I said, counted out of the cash box.' + (up.length ? ' ' + up.join('. ') + '.' : '') + (g ? ' And ' + g.name + ' is in your stash. Nobody sells those.' : '') + (dead.length ? ' We buried ' + dead.join(' and ') + ' behind the cages.' : '');
+    if(r.won) return 'You won. ' + bats(r.paid) + ', like I said, counted out of the cash box.' + (up.length ? ' ' + up.join('. ') + '.' : '') + (g ? ' And ' + g.name + ' is in your stash. Nobody sells those.' : '') + (dead.length ? ' We buried ' + dead.join(' and ') + ' behind the cages.' : '');
     return 'They lost. Crowd got its money\'s worth. No purse when you lose, that is the deal.' + (dead.length ? ' ' + dead.join(' and ') + ' did not get up. We put them behind the cages.' : ' Your men got carried out breathing.');
   }
   function tryTell(){

@@ -323,6 +323,7 @@ html.sp-d3 .man .state .short{display:inline}
 <script src="../engine/bohemia_crew_door.js"></script>
 <script src="../engine/bohemia_spanglish.js"></script>  <!-- WORDS: the one dial, for the survivor's word -->
 <script src="../engine/bohemia_survivor_word.js"></script>  <!-- WORDS [the survivor's word] (rule 315): one man still standing says how it went, in place of YOU WON -->
+<script src="../engine/bohemia_money_words.js"></script>
 <script src="bohemia_ui_materials.js"></script>
 <script src="bohemia_ui_three_items.js"></script>  <!-- UI THREE [the item box] (rule 249(d)): the loot's boxes as lit wells framed by quality -->
 <script src="../engine/bohemia_idles.js"></script>  <!-- RUN FOUR: the idles, for the scene behind it when no fight stands behind (the fight's own when it does) -->
@@ -606,7 +607,7 @@ function facts(it, where){
   ln.appendChild(document.createTextNode(where === 'ground' ? (it.from ? 'OFF ' + String(it.from).toUpperCase() + '. ' : '') + how + ' TO TAKE IT' : how + ' TO PUT IT BACK'));
   fx.appendChild(ln); el.appendChild(fx);
   if(where === 'stash' && SP.fixed(it)){ var kp = document.createElement('span'); kp.className = 'kp'; kp.textContent = 'KEEP'; kp.title = 'OPTIMIZE LOOT never moves it'; el.appendChild(kp); }
-  var sv = document.createElement('span'); sv.className = 'sell'; sv.title = 'a town pays ' + SP.sellBack(it, S.at) + ' batteries for it';
+  var sv = document.createElement('span'); sv.className = 'sell'; sv.title = 'a town pays ' + BohemiaMoneyWords.bat(SP.sellBack(it, S.at)) + ' for it';
   sv.appendChild(batImg()); sv.appendChild(document.createTextNode(String(SP.sellBack(it, S.at)))); el.appendChild(sv);
 }
 function drawCounts(){
@@ -647,7 +648,7 @@ function drawOpt(){
   var sm = document.createElement('small');
   if(r.took.length){ sm.appendChild(batImg()); var up = document.createElement('i'); up.className = 'gup'; up.textContent = '\u25b2' + r.gain; sm.appendChild(up); }
   else sm.textContent = 'THE BEST YOU CAN CARRY';
-  b.appendChild(sm); b.setAttribute('aria-label', 'Optimize loot' + (r.took.length ? ': the stash is worth ' + r.gain + ' batteries more' : ': already the best'));
+  b.appendChild(sm); b.setAttribute('aria-label', 'Optimize loot' + (r.took.length ? ': the stash is worth ' + BohemiaMoneyWords.bat(r.gain) + ' more' : ': already the best'));
 }
 function drawStash(){
   var el = document.getElementById('stash'); el.textContent = '';
@@ -715,7 +716,7 @@ function undo(){
 }
 function report(r){
   var el = document.getElementById('said'); el.textContent = ''; el.className = 'report';
-  var rep = document.createElement('div'); rep.className = 'rep'; rep.setAttribute('aria-label', 'Left ' + r.left.length + ', took ' + r.took.length + ', the stash is worth ' + r.gain + ' batteries more');
+  var rep = document.createElement('div'); rep.className = 'rep'; rep.setAttribute('aria-label', 'Left ' + r.left.length + ', took ' + r.took.length + ', the stash is worth ' + BohemiaMoneyWords.bat(r.gain) + ' more');
   var dn = document.createElement('i'); dn.className = 'gdn'; dn.textContent = '\u25bc'; rep.appendChild(dn);
   r.left.slice(0, 4).forEach(function(it){ rep.appendChild(pic(it, 24)); });
   if(r.left.length > 4){ var m1 = document.createElement('i'); m1.className = 'gdn'; m1.textContent = '+' + (r.left.length - 4); rep.appendChild(m1); }

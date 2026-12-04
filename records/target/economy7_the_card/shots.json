@@ -1,0 +1,82 @@
+{
+ "shots": [
+  {
+   "label": "THE BOATMAN, A MAN ALONE: \"ONE BATTERY\"",
+   "file": "boat.png"
+  },
+  {
+   "label": "GUN SHOP, DAY 5: NEW STOCK TOMORROW",
+   "file": "before.png"
+  },
+  {
+   "label": "RESTED A DAY: NEW STOCK TODAY, NEW SHELF",
+   "file": "after.png"
+  }
+ ],
+ "log": {
+  "boat": {
+   "dock": "CALLVILLE BAY",
+   "men": 1,
+   "o": {
+    "stop": "dCALLVILLE_BAY",
+    "kind": "boat",
+    "dests": [
+     {
+      "to": "BOULDER BEACH",
+      "price": 1,
+      "mins": 56,
+      "cells": 28
+     },
+     {
+      "to": "ECHO BAY",
+      "price": 2,
+      "mins": 214,
+      "cells": 107
+     }
+    ],
+    "men": 1,
+    "have": 400
+   },
+   "rides": 0
+  },
+  "pick": {
+   "name": "Anarchists",
+   "tier": "town",
+   "before": 5,
+   "dIn": 6
+  },
+  "before": {
+   "day": 5,
+   "head": "NEW STOCK TOMORROW",
+   "items": [
+    "greatsword 510",
+    "ancient_sword 135",
+    "longaxe 191",
+    "extension_cord 29",
+    "falchion 80",
+    "sign_post_halberd 167",
+    "warscythe 112",
+    "worn_double_shotgun 35",
+    "pipe_smg 30",
+    "berserk_chain 207"
+   ]
+  },
+  "after": {
+   "day": 6,
+   "head": "NEW STOCK TODAY",
+   "items": [
+    "greatsword 510",
+    "reinforced_wooden_flail 48",
+    "kalash 77",
+    "pipe_smg 30",
+    "dagger 29",
+    "worn_lever_rifle 46",
+    "tomahawk 89",
+    "thorned_whip 64",
+    "head_splitter 175",
+    "night_sight_ar 175"
+   ]
+  }
+ },
+ "errors": []
+}

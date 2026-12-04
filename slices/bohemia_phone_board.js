@@ -103,7 +103,7 @@
     var M = window.BohemiaMaterials, d = document.createElement('div');
     d.className = 'fp world job in' + (PICK === a.key ? ' picked' : '');
     d.setAttribute('role', 'button'); d.dataset.job = a.id; d.dataset.place = a.place; d.dataset.pay = a.pay; d.dataset.stars = a.stars;
-    d.setAttribute('aria-label', a.place + ': ' + a.title + '. ' + a.stars + ' star' + (a.stars > 1 ? 's' : '') + ', ' + a.pay + ' batteries. Tap to light the road.');
+    d.setAttribute('aria-label', a.place + ': ' + a.title + '. ' + a.stars + ' star' + (a.stars > 1 ? 's' : '') + ', ' + window.BohemiaMoneyWords.bat(a.pay) + '. Tap to light the road.');
     var x = document.createElement('div'); x.className = 'txt';
     x.textContent = PICK === a.key ? a.title : whatOf(a);   /* the short what; the job's full words once tapped */
     var m = document.createElement('div'); m.className = 'meta';

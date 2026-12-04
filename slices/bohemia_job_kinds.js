@@ -95,6 +95,7 @@
   function isBeastFoe(f) { return f === 'beasts' || !!(DATA && DATA.beast_looks && DATA.beast_looks[f]) || /^(coyotes|lions|hogs|camels|bulls)$/.test(String(f)); }
   /* WORLD [eyes: the normie hour, world] F21 (EYES round four: '4 MANS', '4/4 MANS'): English's own plurals first */
   var PLURAL = { man: 'men', woman: 'women', person: 'people', child: 'children', kid: 'kids', wolf: 'wolves', knife: 'knives', life: 'lives', foot: 'feet', tooth: 'teeth', sheep: 'sheep', fish: 'fish' };
+  function bats(n) { return root.BohemiaMoneyWords.bat(n); }   /* ECONOMY SEVEN 12/4: a pay is said the one way (engine/bohemia_money_words.js) */
   function plural(w, n) { w = String(w || 'crate'); if (n === 1) return w; var lw = w.toLowerCase(), last = lw.split(' ').pop();
     if (PLURAL[last]) return w.slice(0, w.length - last.length) + PLURAL[last];
     return /(s|sh|ch|x)$/.test(w) ? w + 'es' : /y$/.test(w) && !/[aeiou]y$/.test(w) ? w.slice(0, -1) + 'ies' : w + 's'; }
@@ -400,7 +401,7 @@
        is the same moment as a find: 'PAID · 57' comes in like a tape that catches, two rings a beat apart; quiet, the sting is its sound */
     if (n > 0) { try { flash('PAID \u00b7 ' + n, true); } catch (e) {} }
     try { window.dispatchEvent(new CustomEvent('bohemia-job-paid', { detail: { job: job, paid: n, of: job.pay } })); } catch (e) {}   /* the client says it now, with this number (UI's voice) */
-    sayLine(line || ('Paid ' + n + ' battery: ' + job.title + '.'));
+    sayLine(line || ('Paid ' + bats(n) + ': ' + job.title + '.'));
     save('contract:paid');
   }
   function lost(job, line, nameAct, act) {
@@ -625,7 +626,7 @@
     job.walked = 0; job.trail = [[city.x, city.y]]; job.raid = null;
     job.stage = 'haul';
     job.sayTake = 'Contract from ' + town.name + ': walk ' + job.cargo.what + ' to ' + String(dest.name).toUpperCase() + ', ' + way(job.target.x - town.x, job.target.y - town.y) + ', ' +
-      blocksWord(cheb(job.target.x, job.target.y, town.x, town.y)) + '. ' + n + ' ' + plural(job.cargo.unit, n) + ', ' + job.perCrate + ' batteries for every one that gets there.';   /* draft:true */
+      blocksWord(cheb(job.target.x, job.target.y, town.x, town.y)) + '. ' + n + ' ' + plural(job.cargo.unit, n) + ', ' + bats(job.perCrate) + ' for every one that gets there.';   /* draft:true */
     return true;
   };
   function cargoStep(job) {
@@ -676,7 +677,7 @@
     var c = job.cargo, line = '';
     if (job.twist === 'T13' && c.n > 1) { c.n--; line = 'One ' + c.unit + ' walked off in the night, and nobody in the crew saw a thing. '; }   /* draft:true */
     var full = c.n >= c.of, n = full ? job.pay : c.n * job.perCrate;
-    paid(job, n, line + c.n + ' of ' + c.of + ' ' + plural(c.unit, c.of) + ' into ' + job.dest.name + '. Paid ' + n + ' batteries' + (full ? ', the whole job.' : ', for what got there.'));
+    paid(job, n, line + c.n + ' of ' + c.of + ' ' + plural(c.unit, c.of) + ' into ' + job.dest.name + '. Paid ' + bats(n) + (full ? ', the whole job.' : ', for what got there.'));
   }
   END['haul-caravan'] = function (job, f, won, ran, o) {
     var c = job.cargo, k = K(job.plays) || {}, was = c.n, take;
@@ -694,7 +695,7 @@
       ' still going to ' + job.dest.name + (take && won && !ran ? ' (' + take + ' dropped when your men went down).' : '.'));   /* draft:true */
     save('contract:raid');
   };
-  function paidPartial(job, pre) { var c = job.cargo, n = c.n * job.perCrate; paid(job, n, pre + c.n + ' of ' + c.of + ' ' + plural(c.unit, c.of) + ' into ' + job.dest.name + '. Paid ' + n + ' batteries, for what got there.'); }
+  function paidPartial(job, pre) { var c = job.cargo, n = c.n * job.perCrate; paid(job, n, pre + c.n + ' of ' + c.of + ' ' + plural(c.unit, c.of) + ' into ' + job.dest.name + '. Paid ' + bats(n) + ', for what got there.'); }
 
   /* ======================= FIND: find-place and find-person ======================= */
   function makeFind(job, k, row, town, R, person) {
@@ -776,9 +777,9 @@
       return false;
     }
     if ((job.stage === 'back' || job.stage === 'home') && atClient(job, x, y)) {
-      if (job.stage === 'back') paid(job, job.pay, 'Back in ' + job.from + ' with word of ' + job.what + '. Paid ' + job.pay + ' batteries.');   /* draft:true */
+      if (job.stage === 'back') paid(job, job.pay, 'Back in ' + job.from + ' with word of ' + job.what + '. Paid ' + bats(job.pay) + '.');   /* draft:true */
       else { var c = job.cargo, full = c.n >= c.of, n = full ? job.pay : c.n * job.perCrate;
-        paid(job, n, c.n + ' of ' + c.of + ' home in ' + job.from + '. Paid ' + n + ' batteries' + (full ? '.' : ', for who came home.')); }
+        paid(job, n, c.n + ' of ' + c.of + ' home in ' + job.from + '. Paid ' + bats(n) + (full ? '.' : ', for who came home.')); }
     }
     return false;
   }
@@ -885,7 +886,7 @@
     if (job.stage === 'hunt') { var p = packNear(job, x, y, 1); if (p) return packFight(job, p) || true; return false; }
     if (job.stage === 'back' && atClient(job, x, y)) {
       var pre = job.twist === 'T23' ? 'The last of them had young in the den. Nobody says anything on the walk back. ' : '';   /* draft:true */
-      paid(job, job.pay, pre + job.got + ' of ' + job.what + ' down, ' + job.from + ' pays ' + job.pay + ' batteries.');
+      paid(job, job.pay, pre + job.got + ' of ' + job.what + ' down, ' + job.from + ' pays ' + bats(job.pay) + '.');
     }
     return false;
   };
@@ -923,7 +924,7 @@
     job.perHead = Math.max(1, Math.round(job.pay * (k.per_head_share == null ? 0.4 : k.per_head_share) / men));
     job.stage = 'camp';
     job.sayTake = 'Contract from ' + town.name + ': ' + job.what + '. A camp' + (job.placeName ? ' at ' + job.placeName : '') + ', ' + way(tg.x - town.x, tg.y - town.y) + ', ' + blocksWord(cheb(tg.x, tg.y, town.x, town.y)) +
-      ', about ' + men + ' of them. Paid there: ' + job.flat + ' batteries and ' + job.perHead + ' for every one put down.';   /* draft:true */
+      ', about ' + men + ' of them. Paid there: ' + bats(job.flat) + ' and ' + job.perHead + ' for every one put down.';   /* draft:true */
     return true;
   };
   ARRIVE['clear-camp'] = function (job, x, y) {
@@ -935,7 +936,7 @@
     if (won && !ran) {
       var heads = Math.min(job.camp.of, Math.max(0, o.dead | 0)), n = Math.min(job.pay, job.flat + heads * job.perHead);
       if (job.twist === 'T17') n = job.pay;   /* the client lied; the fee locked at the offer (QR-AF rule 7) */
-      return paid(job, n, 'Camp cleared: ' + job.what + '. Paid ' + n + ' batteries (' + heads + ' put down).', true);   /* draft:true */
+      return paid(job, n, 'Camp cleared: ' + job.what + '. Paid ' + bats(n) + ' (' + heads + ' put down).', true);   /* draft:true */
     }
     if (ran) {
       job.camp.men = Math.max(1, job.camp.men - (o.dead | 0));
@@ -954,7 +955,7 @@
     job.walked = 0; job.thiefAt = (job.twist === 'stolen') ? Math.max(3, Math.round(path.length * 0.5)) : -1;
     job.stage = 'carry';
     job.sayTake = 'Contract from ' + town.name + ': carry ' + job.item + ' to ' + String(job.dest.name).toUpperCase() + ', ' + way(job.target.x - town.x, job.target.y - town.y) + ', ' +
-      blocksWord(cheb(job.target.x, job.target.y, town.x, town.y)) + '. ' + job.pay + ' batteries when it is signed for there.';   /* draft:true */
+      blocksWord(cheb(job.target.x, job.target.y, town.x, town.y)) + '. ' + bats(job.pay) + ' when it is signed for there.';   /* draft:true */
     return true;
   };
   STEP['carry'] = function (job) {
@@ -979,7 +980,7 @@
       if (job.thief && cheb(job.thief.x, job.thief.y, x, y) <= 1) return thiefFight(job) || true;
       var t = townNear(x, y, 1);
       if ((t && t.name === job.dest.name) || cheb(x, y, job.target.x, job.target.y) <= 1) {
-        paid(job, job.pay, cap(job.item) + ', signed for in ' + job.dest.name + '. Paid ' + job.pay + ' batteries.');   /* draft:true */
+        paid(job, job.pay, cap(job.item) + ', signed for in ' + job.dest.name + '. Paid ' + bats(job.pay) + '.');   /* draft:true */
       }
       return false;
     }
@@ -1051,13 +1052,13 @@
   END['hold-defend'] = function (job, f, won, ran, o) {
     if (won && !ran) {
       job.wave++;
-      if (job.wave >= job.waves) return paid(job, job.pay, job.from + ' held, all ' + job.waves + (job.waves === 1 ? ' wave' : ' waves') + '. Paid ' + job.pay + ' batteries.');   /* draft:true */
+      if (job.wave >= job.waves) return paid(job, job.pay, job.from + ' held, all ' + job.waves + (job.waves === 1 ? ' wave' : ' waves') + '. Paid ' + bats(job.pay) + '.');   /* draft:true */
       sayLine('Wave ' + job.wave + ' of ' + job.waves + ' held. They regroup.');   /* draft:true */
       save('contract:wave'); nextWave(job, 0); return;
     }
     if (job.wave > 0) {   /* partial: what was held pays its share */
       var n = Math.max(1, Math.floor(job.pay * job.wave / job.waves));
-      return paid(job, n, 'They got in on wave ' + (job.wave + 1) + '. ' + job.wave + ' of ' + job.waves + ' held: paid ' + n + ' batteries.');   /* draft:true */
+      return paid(job, n, 'They got in on wave ' + (job.wave + 1) + '. ' + job.wave + ' of ' + job.waves + ' held: paid ' + bats(n) + '.');   /* draft:true */
     }
     lost(job, 'They got in. ' + job.from + ' was raided, and nobody pays for that.');   /* draft:true */
   };
@@ -1102,7 +1103,7 @@
       if (job.guards > 0) return fight(job, 'guards', job.guards, job.foe, 'the ones holding ' + job.item) || true;
       gotIt(job); return false;
     }
-    if (job.stage === 'back' && atClient(job, x, y)) paid(job, job.pay, cap(job.item) + ', back in ' + job.from + '. Paid ' + job.pay + ' batteries.');   /* draft:true */
+    if (job.stage === 'back' && atClient(job, x, y)) paid(job, job.pay, cap(job.item) + ', back in ' + job.from + '. Paid ' + bats(job.pay) + '.');   /* draft:true */
     return false;
   };
   END['recover-return'] = function (job, f, won, ran, o) {
@@ -1134,7 +1135,7 @@
     job.target = { x: posts[0].x, y: posts[0].y };
     job.stage = 'patrol';
     job.sayTake = 'Contract from ' + town.name + ': walk the posts' + (posts[0].name ? ' at ' + posts[0].name : '') + (posts[1].name ? ' and ' + posts[1].name : '') +
-      ' and come back. ' + job.flat + ' batteries, and ' + job.perHead + ' for every one you put down on the way, up to ' + job.cap + '.';
+      ' and come back. ' + bats(job.flat) + ', and ' + job.perHead + ' for every one you put down on the way, up to ' + job.cap + '.';
     return true;
   };
   /* WORLD 4: a post at a town is walked from any side of that town (__ANY_SIDE_OF_A_TOWN_IS_ITS_DOOR__): PLAY walks to the town's
@@ -1178,7 +1179,7 @@
     if (job.stage === 'patrol') { var p = null; job.posts.forEach(function (q) { if (!q.done && !p && postAt(q, x, y)) p = q; }); if (p) postWalked(job, p); return false; }
     if (job.stage === 'back' && atClient(job, x, y)) {
       var heads = Math.min(job.cap, job.heads | 0), n = Math.min(job.pay, job.flat + heads * job.perHead);
-      paid(job, n, 'The patrol is walked. ' + heads + ' put down on the road. Paid ' + n + ' batteries.', true);   /* draft:true */
+      paid(job, n, 'The patrol is walked. ' + heads + ' put down on the road. Paid ' + bats(n) + '.', true);   /* draft:true */
     }
     return false;
   };
@@ -1240,11 +1241,11 @@
     var outs = legs.filter(function (L) { return L.go !== 'client'; }), last = legs[legs.length - 1];
     job.sayTake = 'Contract from ' + town.name + ': ' + job.title + '. ' + outs.map(function (L) { return cap(String(L.act || job.word).toLowerCase()) + ' at ' + (L.name || 'the place') + ', ' +
       way(L.x - town.x, L.y - town.y) + ', ' + blocksWord(cheb(L.x, L.y, town.x, town.y)); }).join('; then ') + (last.go === 'client' ? '; then back to ' + town.name + ' to be paid.' : '.') +
-      ' Pays ' + job.pay + ' batteries.';   /* draft:true */
+      ' Pays ' + bats(job.pay) + '.';   /* draft:true */
     return true;
   }
   function legsFx(job, fx, name) { var RE = root.BohemiaRoadEvents; if (!fx || !RE) return null; try { return RE.apply(fx, { id: job.id, name: name || job.title, why: 'contract: ' + job.title }); } catch (e) { return null; } }
-  function legsPaid(job, line) { var n = Math.round(job.pay * (job.payMult == null ? 1 : job.payMult)); paid(job, n, (line ? line + ' ' : '') + 'Paid ' + n + ' batteries.'); }   /* draft:true */
+  function legsPaid(job, line) { var n = Math.round(job.pay * (job.payMult == null ? 1 : job.payMult)); paid(job, n, (line ? line + ' ' : '') + 'Paid ' + bats(n) + '.'); }   /* draft:true */
   function legDone(job, line) {
     var L = legNow(job); if (L) { L.done = true; var r = legsFx(job, L.fx); if (r && r.got && r.got.length) line = (line ? line + ' ' : '') + '(' + r.got.join(', ') + ')';
       if (L.clout) { var cg = cloutOf(L.clout); if (cg && root.BohemiaRenown) { try { if (!L.fight) BohemiaRenown.add(cg, String(L.clout), 'job:' + job.id + ':leg' + (job.li | 0)); line = (line ? line + ' ' : '') + '(+' + cg + ' ' + BohemiaRenown.WORD + ')'; } catch (e) {} } } }   /* JOBS 11/11: a place put down, Battle Brothers' 'Destroying a Location' (renown.json gains); JOBS 4 __RENOWN_AT_BATTLE_BROTHERS_PACE__: a leg that fought for it was paid at the fight's end (fightEnd, +10 in place of +5) */
@@ -1282,7 +1283,7 @@
      (its pay_x, through the choice's fx; or its pay share, from them), the job lost with its town, the name's betrayal. */
   function soldOut(job, o, line) {
     if (o.go === 'paid' && o.pay > 0) { var n = Math.round((job.pay | 0) * +o.pay); try { BohemiaPurse.credit(purseGet(), 'electricity', n, 'paid by the other side: ' + job.title, 'soldout:' + job.id, day()); } catch (e) {}
-      line = (line ? line + ' ' : '') + 'They pay ' + n + ' batteries.'; }   /* draft:true */
+      line = (line ? line + ' ' : '') + 'They pay ' + bats(n) + '.'; }   /* draft:true */
     lost(job, (line ? line + ' ' : '') + job.from + ' will hear who you sold them out to.', 'betray_contract', o.act || null);   /* draft:true */
   }
   function legsArrive(job, x, y) {
@@ -1348,7 +1349,7 @@
     if (!built(kind) || kind === 'clear-crew' || window.__JOB_KINDS_OFF) {
       /* today's crew job: at the real place when the words name one (a crew he can reach beside it), else where the map put it */
       if (job.real && !window.__JOB_KINDS_OFF) { var R0 = rng(seedOf(job.id + ':crew')), s0 = nearReal(job, R0); if (s0) { job.target = { x: s0[0], y: s0[1] };
-        job.sayTake = 'Contract from ' + town.name + ': ' + job.title + ', at ' + job.placeName + ', ' + way(s0[0] - town.x, s0[1] - town.y) + ', ' + blocksWord(cheb(s0[0], s0[1], town.x, town.y)) + '. Pays ' + job.pay + ' batteries.'; } }   /* draft:true */
+        job.sayTake = 'Contract from ' + town.name + ': ' + job.title + ', at ' + job.placeName + ', ' + way(s0[0] - town.x, s0[1] - town.y) + ', ' + blocksWord(cheb(s0[0], s0[1], town.x, town.y)) + '. Pays ' + bats(job.pay) + '.'; } }   /* draft:true */
       return false;
     }
     var R = rng(seedOf(job.id + ':' + town.name + ':' + day() + ':' + (LOOP.done | 0)));

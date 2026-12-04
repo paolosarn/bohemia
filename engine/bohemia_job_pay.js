@@ -25,7 +25,7 @@
 //   BohemiaJobPay.scoreOf(place, day)       -> the place's bar as the town keeps it (browser only; 50 with nothing kept)
 //   BohemiaJobPay.at(place, day)            -> standing(scoreOf(place, day))
 //   BohemiaJobPay.sized(base, id, men, sk)  -> the pay grown by the men the job deals (ECONOMY FIVE 11/28, rule 491(b))
-//   BohemiaJobPay.offer(base, parts)        -> the one sum the map and the town both show
+//   BohemiaJobPay.offer(base, parts)        -> the one sum the map and the town both show, held at job_pay.json most (ECONOMY SEVEN 12/4)
 // node: require('./bohemia_job_pay.js')   gate: gates/a_job_pays_for_the_time_and_the_risk_gate.js
 (function (root) {
   'use strict';
@@ -198,10 +198,14 @@
   }
   /* THE OFFER, ONE SUM (rule 495(b): the map's loopJobPay and the town's payShown each carried it): (the base + the start's add) x the
      start's multiplier x clout x the town's standing x what the valley is short of, never under one. The callers hand the parts */
+  /* ECONOMY SEVEN 12/4: never over job_pay.json most (the one table's ceiling for one job, ten car batteries; Battle Brothers stops the
+     same growth at renown's 2.7): only the corner where the top of CLOUT, a family town, full shelves, a full company and a short valley
+     meet is held; every pay under it is the sum as before */
   function offer(base, P) {
     P = P || {}; var m = 1;
     ['mult', 'renown', 'standing', 'short'].forEach(function (k) { var x = +P[k]; if (x > 0 && isFinite(x)) m *= x; });
-    return Math.max(1, Math.round(((base | 0) + (P.add | 0)) * m));
+    var most = v('most', 0);
+    return Math.max(1, Math.min(most > 0 ? most : Infinity, Math.round(((base | 0) + (P.add | 0)) * m)));
   }
 
   var api = { base: base, violenceWord: violenceWord, standing: standing, scoreOf: scoreOf, at: at, board: board, bend: bend, bandOf: bandOf, kindOf: kindOf,

@@ -200,8 +200,8 @@
       Object.keys(b || {}).forEach(function (k) { m2[k] = (typeof m2[k] === 'number' && typeof b[k] === 'number' && k !== 'mins') ? m2[k] + b[k] : b[k]; });
       var o2 = apply(m2, ctx); o2.got = out.got.concat(o2.got); return o2; }
     var why = (ctx.why || ('the road: ' + (ctx.name || id))).toLowerCase();
-    if (fx.bats > 0) { credit(fx.bats | 0, why); out.got.push('+' + (fx.bats | 0) + ' BATTERIES'); }
-    if (fx.bats < 0) { var d = debit(-fx.bats | 0, why); if (d) out.got.push('-' + d + ' BATTERIES'); }
+    if (fx.bats > 0) { credit(fx.bats | 0, why); out.got.push(root.BohemiaMoneyWords.bat(fx.bats | 0, 'signed caps')); }
+    if (fx.bats < 0) { var d = debit(-fx.bats | 0, why); if (d) out.got.push(root.BohemiaMoneyWords.bat(-d, 'signed caps')); }
     if (fx.food) { var f = addFood(fx.food | 0); if (f) out.got.push((f > 0 ? '+' : '') + f + ' FOOD'); }
     if (fx.gear) { if (fx.gear === -1) { var g = gearOut(); if (g) out.got.push('LOST ' + String(g.name || 'GEAR').toUpperCase()); } else { gearIn(String(fx.gear)); out.got.push('+1 GEAR'); } }
     if (fx.man) { if ((fx.man.n | 0) > 0) { if (men() < 12) { manIn(fx.man); out.got.push('+1 MAN: ' + String(fx.man.name || '').toUpperCase()); } else out.say = (out.say ? out.say + ' ' : '') + 'There is no room in the crew.'; }

@@ -176,7 +176,7 @@
       if (o.clinic) { var nt = doc.createElement('span'); nt.className = 'injnote'; nt.textContent = 'Scars cost nothing in a fight. The clinic cannot touch them.'; lf.appendChild(nt); }
       el.appendChild(lf);
     }
-    if (o.price != null) { var pr = doc.createElement('div'); pr.className = 'injprice'; pr.dataset.price = o.price; pr.textContent = o.priceWord || (o.price + ' batteries'); el.appendChild(pr); }
+    if (o.price != null) { var pr = doc.createElement('div'); pr.className = 'injprice'; pr.dataset.price = o.price; pr.textContent = o.priceWord || window.BohemiaMoneyWords.bat(o.price); el.appendChild(pr); }
     return el;
   }
   root.BohemiaInjuryCard = { build: build, after: after, chip: chip, tally: tally, ICON: ICON, WORD: WORD };

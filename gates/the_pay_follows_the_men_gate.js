@@ -45,10 +45,12 @@ if (MODE === 'data') {
   const S = T.strong(true).rows, at = d => S.filter(r => r.day === d)[0];
   ok('Z3 the strong purse: days 1 to 15 x' + [1, 5, 10, 15].map(d => at(d).raise).join('/') + ' (at the base), day 30 x' + at(30).raise + ', day 50 x' + at(50).raise + ' over the base; the old rule x' + S.map(r => r.ratio).join('/'),
     [1, 5, 10, 15].every(d => at(d).raise === 1) && at(30).raise > 1 && at(50).raise > at(30).raise && S.every(r => r.ratio < 2));
+  /* ECONOMY SEVEN 12/4: the one sum is held at job_pay.json most (the one table's ceiling for one job); under it, part for part as before */
+  const MOST = (PAY.most && PAY.most.value) || Infinity; let held = 0;
   let same = 0, n = 0, x = 11; const rnd = () => (x = (x * 1103515245 + 12345) % 2147483648) / 2147483648;
   for (let i = 0; i < 400; i++) { const b = Math.floor(rnd() * 300), add = Math.floor(rnd() * 20), mult = 1 + Math.floor(rnd() * 5) / 10, ren = 1 + rnd() * 3.5, st = 0.85 + rnd() * 0.3, sh = 1 + rnd() * 0.5;
-    const old = Math.max(1, Math.round((b + add) * mult * (ren * st * sh))); n++; if (JP.offer(b, { add, mult, renown: ren, standing: st, short: sh }) === old) same++; }
-  ok('Z4 the offer is the old sum, part for part: ' + same + ' of ' + n + ' the same', same === n);
+    const old = Math.min(MOST, Math.max(1, Math.round((b + add) * mult * (ren * st * sh)))); n++; if (JP.offer(b, { add, mult, renown: ren, standing: st, short: sh }) === old) same++; if (old === MOST) held++; }
+  ok('Z4 the offer is the old sum, part for part, held at the ceiling ' + MOST + ': ' + same + ' of ' + n + ' the same (' + held + ' at the ceiling)', same === n && MOST === 2500);
   const cw = fs.readFileSync(path.join(ROOT, 'slices/BOHEMIA_CITY_WORLD.html'), 'utf8'), ss = fs.readFileSync(path.join(ROOT, 'slices/BOHEMIA_SETTLEMENT_SCREEN.html'), 'utf8');
   const body = (src, name) => { const i = src.indexOf('function ' + name + '('); if (i < 0) return ''; const j = src.indexOf('\nfunction ', i + 10); return strip(src.slice(i, j < 0 ? i + 4000 : j)); };
   const lj = body(cw, 'loopJobPay'), ps = body(ss, 'payShown');

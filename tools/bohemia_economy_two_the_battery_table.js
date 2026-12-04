@@ -212,8 +212,6 @@ function sums(T) {
   const J = f => JSON.parse(rd(f)), R = (a, b) => rowOf(T, a + '#' + b);
   const pays = Object.values(J('records/target/bb/job_pay.json').pays).map(x => x.pay), top = Math.max.apply(null, pays), low = Math.min.apply(null, pays);
   const stand = Object.values(J('records/target/bb/job_pay.json').standing.value).map(x => x.mult), ren = J('records/target/bb/renown.json').pay_mult.value;
-  const hag = J('records/target/bb/relations.json').haggle, hv = (hag && hag.value) || hag || {};
-  const step = +hv.step || 0.07, lands = +hv.lands || 2;
   const econ = (T.ratios && T.ratios.shelves) || { full: 1.5, thin: 1, bare: 0.75 };
   const org = J('records/target/bb/origins.json').origins, opay = Math.max.apply(null, org.map(o => +o.pay || 0));
   const cpb = T.catalogs.crowns_per_battery, fl = T.catalogs.floor, conv = c => Math.max(fl, Math.round(c / cpb));
@@ -222,13 +220,20 @@ function sums(T) {
   const w = maxOf(W), b = maxOf(A.body), h = maxOf(A.head), s = maxOf(A.shields), wage = Math.max.apply(null, B.map(r => +r.daily_wage || 0));
   const night = R('records/target/bb/nightly_bill.json', 'per_man_per_night.value');
   const topWage = Math.max(1, Math.round(wage / cpb * Math.pow(1.1, 10))), firstWage = Math.max(1, Math.round(wage / cpb));
-  const haggled = Math.round(top * Math.pow(1 + step, lands));
+  /* ECONOMY SEVEN 12/4 (ECONOMY SIX's NEXT (a)): the top of one job is the engine's own sum: the dearest job grown by the men it deals a
+     full company (BohemiaJobPay.sized at the party math's most, ECONOMY FIVE's raise, rule 491(b)), then offer() with every multiplier at
+     its top, held at job_pay.json most. PUSH THE PAY was killed (rule 466(c), 'Doing way too much I don't like it') and is no part of it */
+  const JP = require(path.join(ROOT, 'engine/bohemia_job_pay.js')), JPD = J('records/target/bb/job_pay.json'); JP.set(JPD);
+  const PMJ = J('records/target/bb/party_math.json').job, menMax = ((PMJ && (PMJ.value || PMJ)) || {}).max || 13, best = Math.max.apply(null, stand);
+  let big = null; Object.keys(JPD.pays).forEach(id => { const r = JPD.pays[id], z = JP.sized(r.pay, id, menMax, r.skulls); if (!big || z.pay > big.z.pay) big = { id: id, r: r, z: z }; });
+  const shortCap = (JPD.short && JPD.short.value && JPD.short.value.cap) || 1, most = (JPD.most && JPD.most.value) || 0;
+  const raw = sh => Math.round((big.z.pay + opay) * econ.full * ren.to * best * sh);
   const purse = [].concat.apply([], org.map(o => Object.values(o.batteries || {})));
   const ret = J('records/target/bb/retinue.json').followers.value.map(f => f.price);
   const out = {
     job_day_one: { is: Math.round((top + opay) * econ.full), how: 'the dearest board job (' + top + ') + the origin\'s bonus (' + opay + '), on FULL SHELVES (x' + econ.full + '), nobody knows you yet (x' + ren.from + '), a town that does not know you (x1)' },
-    job_at_the_top: { is: Math.round((top + opay) * econ.full * ren.to * Math.max.apply(null, stand)), how: 'the same job at the top of CLOUT (x' + ren.to + ' at ' + ren.at + ') in a town that calls you family (x' + Math.max.apply(null, stand) + ')' },
-    job_pushed_twice: { is: Math.round((haggled + opay) * econ.full * ren.to * Math.max.apply(null, stand)), how: 'and the pay pushed ' + lands + ' times (+' + Math.round(step * 100) + '% each): the most one job can ever pay' },
+    job_at_the_top: { is: JP.offer(big.z.pay, { add: opay, mult: econ.full, renown: ren.to, standing: best }), how: 'the dearest killing job (' + big.id + ', ' + big.r.pay + ') paid for the ' + menMax + ' men it deals a full company (x' + big.z.size + ' on its fights: ' + big.z.pay + '), on FULL SHELVES (x' + econ.full + ') at the top of CLOUT (x' + ren.to + ' at ' + ren.at + ') in a town that calls you family (x' + best + '): ' + raw(1) + (most && raw(1) > most ? ', held at the ceiling ' + most : '') },
+    job_short_at_the_top: { is: JP.offer(big.z.pay, { add: opay, mult: econ.full, renown: ren.to, standing: best, short: shortCap }), how: 'and the valley short of what it brings (x' + shortCap + '): ' + raw(shortCap) + (most && raw(shortCap) > most ? ', held at the ceiling ' + most : '') + ': the most one job can ever pay' },
     job_smallest: { is: Math.max(1, Math.round(low * econ.bare * Math.min.apply(null, stand))), how: 'the smallest board job (' + low + ') on BARE SHELVES (x' + econ.bare + ') in a town that hates you (x' + Math.min.apply(null, stand) + ')' },
     a_mans_night_fed: { is: night, how: 'food and water for one man for one night' },
     a_hired_mans_night_first: { is: night + firstWage, how: 'fed (' + night + ') and paid, the best-paid kind of man at level 1 (' + firstWage + ')' },
@@ -313,7 +318,8 @@ function check(T, opts) {
   let S = null; try { S = sums(T); } catch (e) { bad.push('THE WORKED SUMS could not be worked: ' + e.message); }
   if (S) { Object.keys(T.sums || {}).forEach(k => { if (!S[k]) return bad.push('A WORKED SUM NOBODY WORKS: ' + k); if (!numEq(S[k].is, T.sums[k].is)) bad.push('A WORKED SUM MOVED: ' + k + ' is ' + S[k].is + ' now, the table says ' + T.sums[k].is + ' (run seed and read what changed)'); });
     Object.keys(S).forEach(k => { if (!(T.sums || {})[k]) bad.push('A WORKED SUM NOT IN THE TABLE: ' + k + ' = ' + S[k].is + ' (run seed)'); });
-    const cap = (T.bands.one_job || {}).max; if (cap && S.job_pushed_twice.is > cap) bad.push('THE BIGGEST JOB pays ' + S.job_pushed_twice.is + ', over the table\'s ' + cap); }
+    const cap = (T.bands.one_job || {}).max; if (cap && S.job_short_at_the_top.is > cap) bad.push('THE BIGGEST JOB pays ' + S.job_short_at_the_top.is + ', over the table\'s ' + cap);
+    const most = ((JSON.parse(rd('records/target/bb/job_pay.json')).most) || {}).value; if (cap && most !== cap) bad.push('THE CEILING the game holds one job at (job_pay.json most ' + most + ') is not the table\'s band for one job (' + cap + ')'); }
   return bad;
 }
 
