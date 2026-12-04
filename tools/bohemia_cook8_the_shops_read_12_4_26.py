@@ -830,12 +830,14 @@ def render_tall3(town, quick=False, nights_only=False):
     look = mathutils.Vector((30.0, 30.0, 0)); dvec = mathutils.Vector((0, math.sin(t), -math.cos(t)))
     cam.location = look - dvec * 80; cd.clip_end = 400
     sc.render.resolution_x, sc.render.resolution_y = V.PW, V.PH + EXT4; sc.render.resolution_percentage = 25 if quick else 100
-    sc.cycles.samples = 8 if quick else 16; sc.cycles.use_denoising = True; sc.cycles.use_adaptive_sampling = True; sc.cycles.adaptive_threshold = 0.02
+    nd = '--no-denoise' in sys.argv                           # RUN FIVE's two settings for a town too heavy for the box (the Cartel: 13.6 GB and killed)
+    if '--simplify' in sys.argv: sc.render.use_simplify = True; sc.render.simplify_subdivision_render = 1
+    sc.cycles.samples = 8 if quick else (32 if nd else 16); sc.cycles.use_denoising = not nd; sc.cycles.use_adaptive_sampling = True; sc.cycles.adaptive_threshold = 0.02
     sc.cycles.max_bounces = 3; sc.cycles.diffuse_bounces = 1; sc.cycles.glossy_bounces = 0; sc.cycles.transmission_bounces = 0
     for m in bpy.data.materials:
         if m.use_nodes:
-            for nd in m.node_tree.nodes:
-                if nd.type in ('AMBIENT_OCCLUSION', 'BEVEL'): nd.samples = 1
+            for nd_ in m.node_tree.nodes:
+                if nd_.type in ('AMBIENT_OCCLUSION', 'BEVEL'): nd_.samples = 1
     od = os.path.join(OUT8, 'quick' if quick else 'tall'); os.makedirs(od, exist_ok=True)
     bg = sc.world.node_tree.nodes['Background']
     day_light = (sun.data.energy, tuple(sun.data.color), tuple(bg.inputs[0].default_value), bg.inputs[1].default_value)
