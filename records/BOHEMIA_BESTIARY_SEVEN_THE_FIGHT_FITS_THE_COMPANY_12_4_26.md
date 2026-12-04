@@ -93,6 +93,20 @@ and five of level 8's 92 -> 42; their one-skull jobs barely move (100 and 92 bot
 | 12 at level 7, day 50 | 100 | 80 | 90 (19) | | 100 / 100 / 90 | |
 | 12 at level 10, day 50 | 100 | 100 | 90 (21, 3 down) | 100 | 100 / 90 / 60 (8, 10, 12) | |
 
+ON TODAY'S MAIN (re-measured after the rebase onto c137938c4: eight lanes had shipped fight changes while this round ran, COMBAT 9's
+EVERY SHIELD WALLS, PERKS 3's perks, ARMORY 5's champion's named piece and named guns; every fight got harder, so the table above is the
+older main's and this one is the truth now, 10 to 12 runs a cell):
+| company | before (today's main) | after |
+|---|---|---|
+| 8 at level 7, day 50 | 2 skulls 42, 3 skulls 8 | 1 skull 100, 2 skulls 75, 3 skulls 42 (50 at 16 runs; 3.75 down, 1.3 dead), road 83 |
+| 5 at level 8, day 50 | 2 skulls 33, 3 skulls 17 | 100 / 67 / 92, road 75 |
+| 5 at level 11, day 60 | (the older main: 3 skulls 0) | 2 skulls 92, 3 skulls 58 |
+| 5 at level 5 | | 100 / 100 |
+| 12 at level 10, day 50 | | 1 skull 100, 3 skulls 80 (3.4 down); bulls: 7 won 100, 12 won 80 (4.7 down) |
+THE EIGHT OF LEVEL 7 ARE STILL THE TIGHTEST: their three-skull job is a coin (42 to 50 won, a man dead a fight) where TUNING's NEW HERE
+'tough' band asks 60 to 96. It is no longer a wall (8 on the same tree with the old count). Left at Battle Brothers' middle on purpose: the
+next lever is the late phase's one-day step at day 60 (section 3's cliff; Battle Brothers' kit comes in small steps by day), named below.
+
 The card (the demo, five of level 8, day 40, the open desert, the shakedown at the same seq on both trees): BEFORE two short-faced bears;
 NOW eight men (a leader, five marauders, a raider, a thug), won about 9 in 10 on the bench.
 
@@ -122,6 +136,10 @@ and the ENGINE CENSUS (other lanes' builds, named in their own output).
   NEW TOUGH ceiling (97 over 96) is theirs, red on main.
 - WORLD (most jobs fit): its bench (tools/bohemia_world_most_jobs_fit.js) caps a job at the old 13 and never reads most; its day-20 two- and
   three-skull jobs (50, 35) are red on main.
+- TUNING (or the next BESTIARY): THE STEP AT DAY 60. The brigands' mix changes in one day from the middle phase to the late (thugs and
+  raiders to marauders and a leader): eight of level 7 win 14 men 100 in 100 dressed for day 59 and 8 dressed for day 60. Battle Brothers'
+  kit comes in small steps by day (the Raider's skill at day 40, the Marauder's armour after day 60); a mix that blends from one phase into
+  the next by the day would remove the cliff. Measure the middle companies first (it would make days 20 to 59 harder).
 - EYES 3: THE AFTER on BUILD 12/4ze, the same doors (card:scavenger_shakedown, card:patrols_collide, hunt:bounty_squad, five L8, both pages).
 
 [bb Battle Brothers sizes a contract on the men's levels and lets a small roster face smaller ones; the unhold comes as a few, never a herd]

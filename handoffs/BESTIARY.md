@@ -1,5 +1,39 @@
 # BESTIARY (one file per lane, written only by BESTIARY; newest block on top)
 
+BESTIARY 7 (session_01GKDyuuBnFdXHyDJAmUymfz; the coordinator's VAMILY 12/4 'BESTIARY 6's NEXT, in order'; rules 500, 502(b)(c), 499(h), 495,
+117(a), 389, 510; ask rows 825, 836): 12/4 LATEST -- BUILD 12/4ze ONE DESPERATE MAN IS A MAN, BUILT, NOT YET SEEN. EYES 3: THE AFTER owed (the
+same doors: card:scavenger_shakedown, card:patrols_collide, hunt:bounty_squad, five L8, both pages).
+Record: records/BOHEMIA_BESTIARY_SEVEN_THE_FIGHT_FITS_THE_COMPANY_12_4_26.md. VOTE bestiary7-one-desperate-man-is-a-man-12-4 (two real frames of
+the demo: the shakedown card at the same spot and draw, two bears on the old main, eight men now; and the numbers on today's main).
+- MEASURED FROM HIS SEAT FIRST (tools/bohemia_bestiary_seven_bench.js: the map's own partyMath read OUT OF THE PAGE, companies the crew screen
+  makes, NEW HERE, the live fight; --pm / --fight weigh a number in memory; --dry prints the asks): small strong companies met walls (eight L7
+  three skulls 8 to 17 won, five L8 two and three skulls 17, five L11 three skulls 0) while twelve-man companies won 70 to 90. Causes, both
+  ours past Battle Brothers': the few-men ramp grew the COUNT too (job_bb.grows.small.exp), and the three-skull was 1.33 of the two-skull.
+- BUILT: small.exp 0.5 -> 0 (the dress still reads their quality); base_men 3: 8 -> 7.2 (Battle Brothers' middle); the one-skull STAYS 4
+  (tried 4.65: WORLD's day-20 company fell 95 -> 60, rule 117(a)); job_pay.json's mirror and the map's first-second defaults the same.
+  THE GIANTS ARE ONE (Paolo 11/4): slices/BOHEMIA_FIGHT.html beastFaction / packMax / thinOf (partyFor's thinning, once); bohemia_enemies.json
+  factions[f].pack_max bound to BOHEMIA_JOB_KINDS.json; roadOpts never turns a people card into animals (party.people from the card's arch:
+  roadContactFight and the hunter's catch in CITY_WORLD, carried by bohemia_job_danger.js roll()) and never rolls a capped beast for a party
+  that wants more of it. Bulls count_scale 0.2 -> 0.3 (a herd that bites). The Beginner aim STAYS (his ruling; off, the eight's job 40 -> 20).
+- TODAY'S MAIN (rebased onto c137938c4; COMBAT 9's shield walls, PERKS 3, ARMORY 5's named pieces made every fight harder): eight L7 100 / 75
+  / 42-50, road 83; five L8 100 / 67 / 92, road 75; five L11 92 / 58; twelve L10 100 / 80, 12 bulls won 80. The shakedown: 8 men, ~9 in 10.
+- GATES: THE GIANTS ARE ONE 6/0 (new, ~2 min, --plant red); EVERY FIGHT MATCHES HIS COMPANY 12/0, THE ENEMY GROWS 9/0, THE HEALER IS MET 13/0
+  (all three re-aimed, record s6); A HUNT FITS 5/0; ROSTER SCALES 6/0; A FEW NOT TWELVE 7/0; NO CAP ON A ROAD FIGHT 7/0; THE BESTIARY 10/0; OLD
+  ORDER 5/0; DEMO BUILD 25/0 (re-cut: the cast key); VOTE TAB 66/0; ALPHA LOADS 20/0. Red the same on main: FIGHT IS CLOSE B1 NEW TOUGH 97 > 96
+  and P1; BESTIARY FLOOR F10 (the hired duelist's party: 5 in 10 with him, 7 without, the same on main: MINE, next); MOST JOBS FIT M1 (day 20's
+  two- and three-skull 50 / 35); JOBS FIT T2 / T3; PATCH LAYERS R2 / R5; ENGINE CENSUS.
+- NEXT, IN ORDER: (1) THE STEP AT DAY 60: the brigands' mix jumps in one day (eight L7: 14 men dressed day 59 won 100, day 60 won 8); blend
+  a phase's mix into the next by the day, Battle Brothers' small steps, measured on the middle companies first (it would make days 20 to 59
+  harder); it is what still holds the eight L7's three-skull at a coin. (2) THE BESTIARY FLOOR F10, the hired duelist (mine, red on main).
+  (3) PLUMBER: 33 men on a phone's board (most.cap). (4) The caravan thinned to 4 to 6 (row 825 (3)). (5) WORLD/WORDS: the shakedown's card
+  words, or the scavenger's own poor kinds as his crew (record s7). (6) BESTIARY 5's list (below).
+- TOOLS: tools/bohemia_bestiary_seven_bench.js (--co a.json,b.json --day --asks job1,job2,job3,road --factions --n --dif --dress --count
+  --over --pm --fight --dry; companies: tools/bohemia_eyes_five_killers.js --men N --levels L --kit late --company-out P --company-only 1);
+  tools/bohemia_bestiary_seven_the_card.js <company> <out> [--want bears] (on a worktree of the old main for a BEFORE frame). Browser gates
+  one at a time: two at once timed both out here.
+[bb Battle Brothers sizes a contract on the men's levels and lets a small roster face smaller ones; the unhold comes as a few, never a herd]
+[analog horror: the card says one man with a pipe, and one man with a pipe is what the tape shows walking up the wash, his friends behind him]
+
 BESTIARY 6 (session_01GKDyuwZS3XY1hPsYpesjZJ; the coordinator's routine 12/1 23:30 'his company's weight, the band's ceiling and its rungs', rule 502;
 rules 495, 499(h), 500, 461(c)): 12/2 LATEST -- BUILD 12/2a BIG COMPANY, BIG BANDS (44f79e4dc), BUILT, NOT YET SEEN, on 12/1d. EYES 2: THE AFTER owed on 12/2a.
 Record: records/BOHEMIA_BESTIARY_SIX_EVERY_FIGHT_MATCHES_HIS_COMPANY_12_1_26.md section 7. VOTE bestiary6-big-company-big-bands-12-2 (the demo: his twelve against
