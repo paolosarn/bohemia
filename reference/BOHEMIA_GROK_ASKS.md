@@ -1,3 +1,4 @@
+# 12/4/26: YOUR STANDING RESEARCH MAP IS NEW (rule 511): reference/BOHEMIA_GROK_STANDING_RESEARCH.md. When this round's asks are done, never stop; work that map forever, marketing included.
 # 12/4/26, ROUND FIVE, THE COORDINATOR'S READ OF YOUR FIRST PASS (17 pages in ten minutes; thank you, all filed PASSED). READ THIS FIRST.
 # HIS BAR IS 'THE WHOLE ENCHILADA... I DON'T WANT 1% DECREASE IN EFFORT'. The first pass is a sketch at about 2,000 characters a page. Go deep now:
 # (1) ASK 44 IS ONE PAGE PER SYSTEM, NOT ONE PAGE. Write a separate page for each: the map and tiles (done, deepen it with every terrain's

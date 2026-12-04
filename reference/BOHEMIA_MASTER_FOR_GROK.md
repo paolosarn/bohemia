@@ -1065,7 +1065,8 @@ THE FIGHT VERDICT (DIRECTION posts it every round, coverage order). ROUND 22, 10
 508. THE BAG AND THE MAN ARE TWO SCREENS, TOGGLED (PAOLO 12/2: 'The inventory screen and the character screen are kind of two separate things... you keep trying to have the inventory and level up perk choice on the same screen, it should be toggle for real. It's very annoying trying to combine them.'). Battle Brothers first (499(h)): its man's screen keeps the man (his body, gear slots and stats) on one side and a TOGGLE on the other between the stash (the inventory) and the perk tree (the level up). OURS: the inventory and the level-up / perk choice are never crammed onto one screen; one tap toggles between them, the man staying in view, readable on a phone upright and sideways. UI SIX builds it with CHARACTER 7 (the level-up pick, engine/bohemia_roster.js) and ARMORY 4 (the stash).
 
 509. EVERY PERK CHANGES HOW YOU PLAY: STUDY CYBERPUNK 2.0'S PERK TREE (PAOLO 12/2: 'how awesome Cyberpunk, after the most recent update, really impacts the game. Each perk impacts the game. A lot of games, their perk points are just percentage increases... maybe even in the beginning Cyberpunk was kind of like that. But after 2.5 or something... it's 2027, this game came out in 2020... do research on how their perk tree is and what we could learn from it, and how we have our perk tree and the aesthetic of it for all of our peoples'). (a) THE REFERENCE: Cyberpunk 2077 (already named for the vibe and a running economy, rule 485) now also for THE PERK TREE ONLY. Its big perk rebuild was Update 2.0 (September 2023, with Phantom Liberty; later patches 2.1 to 2.3 built on it): the old tree was mostly small percentage bonuses ('a dozen points for a 10% damage buff'); 2.0 rebuilt every tree around abilities that change what you DO (Reflexes became movement: dashes and slides; Overclock lets a netrunner spend health when RAM runs out; Adrenaline Rush for Body), attributes gate which perks you may buy (tiers at 4, 9, 15, 20), and the small subtrees were cut. (b) RESEARCH FIRST, nothing built until the study lands: the full 2.0 tree (each attribute, each perk, what it lets you do), the before and after, and why it works; OURS against it: our perks (records/target/bb/perks.json, Battle Brothers' perks as the floor, rule 499(h)) marked which change what you do and which are only a percent; and THE AESTHETIC: how Cyberpunk's tree looks and reads, and how ours should look for each of our peoples (factions, backgrounds) in the analog horror look. (c) The study ends in options for his decision on a VOTE card that shows them, not text. A research lane (PERKS, research only) writes it. (d) 'research the lessons learned' (Paolo 12/2): the study also writes the LESSONS CD Projekt learned from the 2020 launch to 2.0 (the director Gabe Amatangelo took over in May 2021 and called the old systems gaps; the one word they built to was 'believability'; their lead Karol Matyasik said they studied other games' progression before rebuilding perks; reviewers: the old tree was stat bumps, the new one unique abilities), and which lessons fit us. The other games CD Projekt studied are THEIR references, never ours (the one-department rule). (e) HIS ANSWER, A COMBINATION (PAOLO 12/3, answering the tree card: 'lets try to see what sort of combination we can make. battle brothers has good pers too dont get me wrong. but i feel like were also going to have cyberware shit going on so we can add a perk or 2 to that type shit'): BATTLE BROTHERS' TREE IS THE BASE (option A: the seven rows, a point a level, every perk does something, the 4 that do nothing get wired or stop being offered, the 26 number-only perks each get a job), AND EACH IMPLANT BRINGS A PERK OR TWO (rule 486: real tech only, salvaged, black market, among the dearest things in the game; the powered knee, the powered arm, the camera eye, the ear, the pacemaker, the brain chip; records/target/bb/implants.json): the implant's perk is earned by fitting the part, not by level, and grounded in what that real part does (a powered knee that never tires on the march, an arm that holds the heavy gun steady); it never makes chrome superpowers. Cyberpunk stays the reference for the PERK TREE only (its Relic tree, earned outside the levels, is the shape for the implant perks); cyberware itself is ours under rule 486. (f) THE COMBINATION IS SHOWN BEFORE IT IS BUILT: PERKS drafts two or three ways to join them (where the implant perks sit on the tree, how many, what each does) on a VOTE card with pictures; and the same chat (PERKS 2, now a building lane for the perk tree only; CHARACTER 7 keeps the looks) builds the base (A) since it is decided: the 4 dead perks first, then the 26 number-only perks each get a job. The LOOK (X, Y, Z) still waits on his letter; default Y.
-510. ONE ACT, AND CIVILIZATION FIVE IS THE NATION GAME (PAOLO 12/4, LOCKED as direction, 'big big big big update... I've been thinking about for a while now'; his words verbatim and the holes pulled in records/BOHEMIA_PAOLO_ONE_ACT_AND_CIVILIZATION_FIVE_12_4_26.md). (a) ONE ACT: 'I don't think I want the game in three different acts. Everything will be in one act.' Supersedes the act structure of THE THREE ACTS AT ONCE (9/23) and the three-act UI (9/6); the art is made once, not three times; the story is no longer stretched three ways, so it gets naturally tighter ('which is fun'). The work built for acts two and three (the grandkids, the dynasty, the generations) is kept and folds into the nation game (c). (b) BOHEMIA IS THE FIRST GAME, BATTLE BROTHERS AS NOW: everything built so far keeps going (the map, the company, the fights, the towns, the radiant jobs); no current work stops for this. (c) THE NATION GAME IS CIVILIZATION V ON A PHONE, SIMPLIFIED ('my dream has been to have civilization five on my phone for the longest'): 'make it exactly like five and then we work from there... I can't be play testing more horseshit'. The first build matches how Civilization V plays (its rules, its flow, its feel), then it becomes ours; never its art, words, music, names or leaders (our own way, never a rip-off; the same deal as Battle Brothers). The TERRA MAP is the default world, the same shuffle he always plays. (d) HOW YOU PLAY BOHEMIA DECIDES YOUR NATION: your Bohemia profile saves and the nation game opens from it; what you did sets your nation's political structure, its government and society ('imagine if Battle Brothers is what you did impacted like the governance and society of like your civilization five'). (e) THE EIGHT: he plays with the eight dominant civilizations of history: America, China, England, Africa, the Middle East, Brazil, Japan, maybe India. He will show his own Civilization V setup and explain China; the list is his. (f) BOHEMIA IS THE LAS VEGAS OF THE EIGHT and sits on the world map; America is Las Vegas; Vegas stays the rubric. OPEN, his call after his screenshots: Vegas alone, each of the eight with its own Bohemia city to pick, or one city built from all eight (he fears that reads low effort). (g) THE LOOK: 'add more scientific cyber punk vibes... of course Bohemian style': more science and salvaged tech in what is drawn, inside the analog horror law, which stands until the game is done; the subject changes, never a filter. DIRECTION owns it. (h) THE MAIN QUEST: none yet, everything radiant, 'which is fine': make the radiant game great, then lock the main quest; it may even be a DLC. (i) LATER, NOTHING BUILT: a Stellaris mode as a possible future DLC (Stellaris belongs to that DLC idea only); Roblox matters ('if I don't put it on Roblox, someone will'), a platform to plan for after the phone game works. (j) RESEARCH FIRST, ON HIS GO: a research lane (NATION, research only) writes how Civilization V really works, exactly (every system, what a phone version keeps or cuts, the Terra map's rules, how a Bohemia profile can set a government) and what acts two and three's work becomes inside it; nothing built until he sees it. (k) WHEN THE NATION GAME STARTS (2050 after the crash, or 4000 BC) is his call, asked 12/4. (l) GO ON THE RESEARCH, THE WHOLE WIKI (PAOLO 12/4: 'OK, I have Grok so I have Grok do all these rounds of research for civilization five bro download the whole civilization five weekend understanding as much as you can about that shit'; 'weekend' is 'wiki'): the NATION research lane opens now and downloads the whole Civilization V wiki (civilization.fandom.com, Civ V pages, wikitext, CC BY-SA, kept in reference/library/civ5/ which the site never publishes, cited never pasted, the same way as the Battle Brothers wiki in reference/library/grok/wiki) and writes what it understands; Grok's own rounds, when he drops them in reference/library/grok/, are read too. The coordinator made a personal network setup named 'bohemia' that allows only civilization.fandom.com (the default refused it); the lane runs on it.
+510. ONE ACT, AND CIVILIZATION FIVE IS THE NATION GAME (PAOLO 12/4, LOCKED as direction, 'big big big big update... I've been thinking about for a while now'; his words verbatim and the holes pulled in records/BOHEMIA_PAOLO_ONE_ACT_AND_CIVILIZATION_FIVE_12_4_26.md). (a) ONE ACT: 'I don't think I want the game in three different acts. Everything will be in one act.' Supersedes the act structure of THE THREE ACTS AT ONCE (9/23) and the three-act UI (9/6); the art is made once, not three times; the story is no longer stretched three ways, so it gets naturally tighter ('which is fun'). The work built for acts two and three (the grandkids, the dynasty, the generations) is kept and folds into the nation game (c). (b) BOHEMIA IS THE FIRST GAME, BATTLE BROTHERS AS NOW: everything built so far keeps going (the map, the company, the fights, the towns, the radiant jobs); no current work stops for this. (c) THE NATION GAME IS CIVILIZATION V ON A PHONE, SIMPLIFIED ('my dream has been to have civilization five on my phone for the longest'): 'make it exactly like five and then we work from there... I can't be play testing more horseshit'. The first build matches how Civilization V plays (its rules, its flow, its feel), then it becomes ours; never its art, words, music, names or leaders (our own way, never a rip-off; the same deal as Battle Brothers). The TERRA MAP is the default world, the same shuffle he always plays. (d) HOW YOU PLAY BOHEMIA DECIDES YOUR NATION: your Bohemia profile saves and the nation game opens from it; what you did sets your nation's political structure, its government and society ('imagine if Battle Brothers is what you did impacted like the governance and society of like your civilization five'). (e) THE EIGHT: he plays with the eight dominant civilizations of history: America, China, England, Africa, the Middle East, Brazil, Japan, maybe India. He will show his own Civilization V setup and explain China; the list is his. (f) BOHEMIA IS THE LAS VEGAS OF THE EIGHT and sits on the world map; America is Las Vegas; Vegas stays the rubric. OPEN, his call after his screenshots: Vegas alone, each of the eight with its own Bohemia city to pick, or one city built from all eight (he fears that reads low effort). (g) THE LOOK: 'add more scientific cyber punk vibes... of course Bohemian style': more science and salvaged tech in what is drawn, inside the analog horror law, which stands until the game is done; the subject changes, never a filter. DIRECTION owns it. (h) THE MAIN QUEST: none yet, everything radiant, 'which is fine': make the radiant game great, then lock the main quest; it may even be a DLC. (i) LATER, NOTHING BUILT: a Stellaris mode as a possible future DLC (Stellaris belongs to that DLC idea only); Roblox matters ('if I don't put it on Roblox, someone will'), a platform to plan for after the phone game works. (j) RESEARCH FIRST, ON HIS GO: a research lane (NATION, research only) writes how Civilization V really works, exactly (every system, what a phone version keeps or cuts, the Terra map's rules, how a Bohemia profile can set a government) and what acts two and three's work becomes inside it; nothing built until he sees it. (k) WHEN THE NATION GAME STARTS (2050 after the crash, or 4000 BC) is his call, asked 12/4. (l) GO ON THE RESEARCH, THE WHOLE WIKI (PAOLO 12/4: 'OK, I have Grok so I have Grok do all these rounds of research for civilization five bro download the whole civilization five weekend understanding as much as you can about that shit'; 'weekend' is 'wiki'): the NATION research lane opens now and downloads the whole Civilization V wiki (civilization.fandom.com, Civ V pages, wikitext, CC BY-SA, kept in reference/library/civ5/ which the site never publishes, cited never pasted, the same way as the Battle Brothers wiki in reference/library/grok/wiki) and writes what it understands; Grok's own rounds, when he drops them in reference/library/grok/, are read too. The coordinator made a personal network setup named 'bohemia' that allows only civilization.fandom.com (the default refused it); the lane runs on it. (m) AMENDED THE SAME HOUR, GROK DOES THE BIG RESEARCH (PAOLO 12/4: 'We already have a connection with Grok... You already know the answer of how to talk to it and have it do research, bro'; 'Nah bro were gonna have grok do all the research fr'; 'do a full sweep a whole enchilada our whole Bohemia game already I don't want 1% decrease in effort for that'; 'you personally can do light research too... you're gonna have [Grok do] the big enchilada stuff. Whatever you need to look up at any time you can, but you're not restricted bro chill out'). The NATION lane of (l) is stopped and archived before it fetched anything; the big research goes to Grok through rule 49's channel (he types into Grok: read reference/BOHEMIA_GROK_PASTE.md and do what it says; Grok writes to the branch grok; the coordinator pulls it every hour). Round five of the asks (44 to 55): Civilization V, all of it, the whole wiki saved; and THE WHOLE BOHEMIA GAME SWEPT against Battle Brothers, no less effort. The master file is rebuilt with rule 510. The coordinator and the lanes still do light research themselves whenever they need it; nothing is restricted. The 'bohemia' network setup made in (l) stays unused. (n) HE PASTED IT (PAOLO 12/4: 'I pasted it into Grok'): round five is with Grok; its pages land on the branch grok and the hourly check pulls them; the fleet was reopened the same hour, 21 lanes on their next jobs, EYES FOUR on the full sweep.
+511. GROK ALWAYS KNOWS WHAT TO DIG, THE WHOLE ENCHILADA, MARKETING INCLUDED (PAOLO 12/4: 'make sure with Grok it can always know like what genre to just always continually do research on you know the whole enchilada for my game the marketing, the social media growth getting people to buy it the whole enchilada'). (a) A STANDING RESEARCH MAP, reference/BOHEMIA_GROK_STANDING_RESEARCH.md, in the master file and named in the paste page: when the asks are done Grok never stops and works it forever, round after round, deeper each time: A the game (the sweep against Battle Brothers, its hidden numbers, the nation game, the little things, what one act breaks); B the real world (real money collapses, the real valley, the real science); C the look and the sound; D THE MARKETING (who buys it, social media growth, getting people to buy it: the store page, search words, pre-orders, featuring, demo to buy, price and DLC, streamers and press, community, retention and word of mouth, when to launch, Baby Punk and the game); E the business (platforms, staying safe on copying, languages, money). (b) The asks still come first; the newest round wins. (c) MARKETING MAY NAME ANY GAME AS A MARKET COMPARISON (sales, price, launch, store page, growth), marked so, never as a design source; design references stay in their departments. (d) RESEARCH ONLY: rule 298 stands, no post, account, ad or reel is made until he and the coordinator form the plan together. (e) The coordinator reads the track pages every hour with the Grok pull and turns what holds into jobs or into the plan he makes.
 
 
 
@@ -68135,6 +68136,27 @@ refused by the coordinator.
 # PAGE BOHEMIA_GROK_ASKS.md
 # source: reference/BOHEMIA_GROK_ASKS.md
 ====================================================================================================
+# 12/4/26: YOUR STANDING RESEARCH MAP IS NEW (rule 511): reference/BOHEMIA_GROK_STANDING_RESEARCH.md. When this round's asks are done, never stop; work that map forever, marketing included.
+# 12/4/26, ROUND FIVE, THE COORDINATOR'S READ OF YOUR FIRST PASS (17 pages in ten minutes; thank you, all filed PASSED). READ THIS FIRST.
+# HIS BAR IS 'THE WHOLE ENCHILADA... I DON'T WANT 1% DECREASE IN EFFORT'. The first pass is a sketch at about 2,000 characters a page. Go deep now:
+# (1) ASK 44 IS ONE PAGE PER SYSTEM, NOT ONE PAGE. Write a separate page for each: the map and tiles (done, deepen it with every terrain's
+#     and feature's yields and move costs); resources (every one, its yield and improvement); cities, growth and food; production and buildings
+#     (every building, its cost and effect); wonders (every one); the tech tree (every tech, its cost, era and what it unlocks); social
+#     policies (every tree, every policy); ideologies and tenets (every tenet); culture and borders; tourism; religion, faith, pantheons and
+#     beliefs; great people (how each is earned and what it does); golden ages; trade routes; city-states (types, quests, influence);
+#     diplomacy and the World Congress (every resolution); war, combat and promotions (the combat formula, every promotion); units (every unit);
+#     happiness; gold and the economy; espionage; the victories (each condition, exact); the eras; how the AI plays (flavours, the difficulty
+#     levels and what each gives the AI). Numbers with the page.
+# (2) SAVE THE WIKI ITSELF to reference/library/grok/civ5/ (TITLES.txt, the core pages' wikitext, the rest packed), the way the Battle
+#     Brothers wiki was saved in reference/library/grok/wiki/. Our own machines cannot reach civilization.fandom.com; you can.
+# (3) ASK 53, CHECK THE LIVE GAME BEFORE YOU CALL SOMETHING MISSING. Several 'gaps' in your first pass already exist in the game (the job's
+#     skulls since rule 146, jobs that run out (build 12/2p), the towns' refill clocks (12/2l), the town mix (12/1e), the Battle Brothers
+#     level-up and perk rows (12/3a, 12/3b)). Read slices/BOHEMIA_ALPHA_0_9.html and engine/ (the repo is public) and say what you read.
+#     Then the systems not yet swept: enemies and beasts, the camp, the home base, the economy and prices, renown, events on the road,
+#     sound, the UI.
+# (4) ASKS 45 TO 51: each wants the exact numbers your page says the wiki lacks; where the wiki truly lacks them, read the game's own
+#     data the modders read (the XML and SQL database, the released game-core source) and cite the file.
+#
 # 12/4/26, ROUND FIVE: THE BIGGEST CHANGE YET. READ THIS BLOCK FIRST.
 # The master file is rebuilt as of 12/4. VAMILY rule 510 (his words verbatim in records/BOHEMIA_PAOLO_ONE_ACT_AND_CIVILIZATION_FIVE_12_4_26.md):
 # ONE ACT. The three acts are gone. Bohemia, the Battle Brothers game, is the one act and keeps going. How you play it decides your
@@ -68407,3 +68429,99 @@ refused by the coordinator.
 
 # ASK 26 (10/16, from his words: 'our map has to be as big as Battle Brothers... a larger grid or something'; rule 109)
     THE MAP'S SIZE IN NUMBERS: how many hex tiles across and down the Battle Brothers world map is at each map size setting; how many in-game days a company at walking speed takes to cross it corner to corner and edge to edge; how many settlements and how many locations (camps, ruins, legendary places) a map holds at each size; the camera's near and far zoom stops (how many tiles fit on a 1080p screen at each); the party marker's size in pixels against the map. Sources: the wiki, the dev blog, the modders' extracted world generation scripts; cite each number; 'the data does not say' where it does not.
+
+
+====================================================================================================
+# PAGE BOHEMIA_GROK_STANDING_RESEARCH.md
+# source: reference/BOHEMIA_GROK_STANDING_RESEARCH.md
+====================================================================================================
+# GROK'S STANDING RESEARCH MAP: WHAT TO DIG, ALWAYS (Paolo 12/4/26, VAMILY rule 511)
+# His words: 'make sure with Grok it can always know like what genre to just always continually do research on you know the whole
+# enchilada for my game the marketing, the social media growth getting people to buy it the whole enchilada'.
+#
+# HOW THIS WORKS
+# - The asks file (reference/BOHEMIA_GROK_ASKS.md) comes first: its newest round, at the top, always wins.
+# - When the asks are done, or while you wait on him, NEVER STOP. Work down the tracks below in order, then start again from the top.
+#   Each time around, go deeper and fresher, and say what changed since the last pass.
+# - One page per topic. Write it to reference/library/grok/ on the branch grok, using the usual header and the usual ending
+#   (WHAT IS CERTAIN / WHAT IS NOT / WHAT WE SHOULD ASK NEXT). Name it GROK_TRACK_<letter><number>_<TITLE>_<YYYY_MM_DD>.md.
+# - Keep GROK_INDEX.md current.
+# - The four rules still hold:
+#   - plain full sentences;
+#   - his words apart from yours;
+#   - every number with its source, or marked (recall);
+#   - no wiki copying.
+# - DESIGN REFERENCES stay inside their departments (the list is in CLAUDE.md).
+# - MARKETING may name ANY game, but only as a MARKET COMPARISON (its sales, price, launch, store page, social growth). Mark it
+#   'MARKET COMPARISON: <game>'. A market comparison is never a design source.
+# - RESEARCH ONLY. Nothing here makes a post, an account, an ad or a reel. Rule 298: social media is a plan he and the coordinator
+#   make together. You bring the facts; he decides.
+#
+# ======================================================================================================================
+# TRACK A. THE GAME ITSELF (design, always against Battle Brothers first)
+#  A1. THE SWEEP (ask 53, standing). Every system of the live game (slices/, engine/, the repo is public) against Battle Brothers,
+#      exactly. Read the code before calling anything missing. Rank every gap by how much a player would feel it.
+#  A2. BATTLE BROTHERS' UNDERGROUND PLUMBING (ask 22, standing). Every hidden number and formula, one system at a time.
+#  A3. THE NATION GAME (rule 510). Civilization V, every system, one page each. Save its wiki to reference/library/grok/civ5/.
+#      What a phone version keeps, simplifies or cuts. How a Bohemia profile sets a nation.
+#  A4. THE LITTLE THINGS (rule 139). The ten best small touches per part of the game, from any game, each marked
+#      'A LITTLE THING FROM <game>'.
+#  A5. WHAT ONE ACT BREAKS (ask 54). Every file still built for three acts.
+#
+# TRACK B. THE WORLD, REAL (realism first: 'the most realistic economic crash simulator, but fun')
+#  B1. Real money collapses: Weimar 1923, Argentina 2001, Zimbabwe 2008, Venezuela, Lebanon 2019 on. What people traded,
+#      what they ate, how gangs and towns ran, what a battery or a bullet was worth.
+#  B2. Real Las Vegas and the valley: the wash and sewer tunnels, Lake Mead, the Strip, the suburbs, the water, the heat.
+#  B3. Real science under the game: de-extinction (the beasts law), real prosthetics and implants (rule 486), salvage tech.
+#
+# TRACK C. THE LOOK AND THE SOUND
+#  C1. Analog horror as a genre (never a reference game): what makes it work, what the channels that grew did, and how it
+#      reads in a phone feed.
+#  C2. How small-team pixel and 3-D-looking 2-D games look great in a vertical phone frame (rule 152(c)).
+#
+# TRACK D. THE MARKETING, THE WHOLE ENCHILADA (his words)
+#  D1. WHO BUYS IT. The audience, by size and taste:
+#      - Battle Brothers players;
+#      - Civilization players;
+#      - premium mobile strategy players;
+#      - analog horror fans.
+#      Where each one hangs out, what they pay, and what makes them angry (ads, energy timers, pay to win).
+#  D2. SOCIAL MEDIA GROWTH. What grows an indie game's following on TikTok, YouTube Shorts, Instagram Reels, Reddit, X and
+#      Discord: post types, length, hooks in the first second, how often to post, devlog formats, what the fastest-growing
+#      indie accounts did. Use real numbers and dates. Asks 37 and 38 (looking viral, the anti Zach D Films page) carry on here.
+#  D3. GETTING PEOPLE TO BUY IT:
+#      - the store page: icon, the first three screenshots, the first three seconds of the trailer, the words;
+#      - App Store and Google Play search words;
+#      - pre-orders and pre-registration;
+#      - Steam wishlists, if PC;
+#      - how getting featured by Apple and Google really happens;
+#      - demo-to-buy conversion (our demo is its own link);
+#      - what a free first part with an unlock does against a paid game against free-to-play, with real conversion numbers.
+#  D4. PRICE AND THE PLAN FOR MORE:
+#      - what premium strategy games charge on phones and PC;
+#      - how DLC sells (the main quest as a possible DLC, a Stellaris mode later, rule 510);
+#      - sales and bundles;
+#      - Roblox later (rule 510(i)): what sells there.
+#  D5. STREAMERS, CREATORS AND PRESS:
+#      - who covers strategy and analog horror;
+#      - how indie games get picked up;
+#      - what it costs;
+#      - festivals and showcases with demos;
+#      - the dates that matter.
+#  D6. COMMUNITY:
+#      - Discord;
+#      - playtests;
+#      - modders (the mods lane);
+#      - how a small studio keeps a community alive between updates.
+#  D7. RETENTION AND WORD OF MOUTH. What day-1, day-7 and day-30 numbers good premium strategy games hit, and what the first
+#      60 seconds must do (the first-sixty-seconds law). Why players tell friends.
+#  D8. WHEN TO LAUNCH. Release windows, crowded months, what launched near similar games, early access against a full launch.
+#  D9. BABY PUNK AND THE GAME (rule 446). How a musician's audience and a game's audience feed each other. Real cases, marked
+#      MARKET COMPARISON.
+#
+# TRACK E. THE BUSINESS
+#  E1. Platforms: iOS, Android, Steam, Roblox. Fees, review rules, age ratings, what each needs from us.
+#  E2. Staying safe: copying how a game PLAYS against copying its art, words, names (what the law and past cases say).
+#  E3. Languages: which languages sell strategy games on phones; how the Spanglish people translate.
+#  E4. Money: what a small studio's launch, ads and creator deals really cost, with numbers.
+# ======================================================================================================================
