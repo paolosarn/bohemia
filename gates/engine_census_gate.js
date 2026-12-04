@@ -166,10 +166,18 @@ function readersOf(base) {
      + 'came out empty every module would score 0% and the gate would call the whole engine dead');
 
   /* ---- THE THREE BUCKETS ----------------------------------------------- */
-  const marked = [], present = [], absent = [], grey = [], thin = [];
+  const marked = [], present = [], absent = [], grey = [], thin = [], loaded = [];
   const score = {};
+  /* LOADED AS A FILE (PLUMBER 9, 12/4, rule 495(a)(b)): this bucket was printed as a hard 0 ('the game inlines, it does
+     not fetch'), true on 9/11. The road of rule 495 moves pasted modules to plain <script src> tags in the shipped pages
+     (records/BOHEMIA_PLUMBER_NINE_THE_PUBLISHERS_READ_11_27_26.md), and other lanes load new modules that way; read as
+     'code NOWHERE in the shipped game', every moved module dropped out of the carried count while the game was the same.
+     A reachable slice that loads the file carries it, whole, by definition. */
+  const byFile = new Set();
+  for (const bl of blobs) for (const m of bl.matchAll(/<script\s+src="(?:\.\.\/)?engine\/([\w.\-]+\.js)"/g)) byFile.add(m[1]);
   for (const b of modules) {
     const src = fs.readFileSync('engine/' + b, 'utf8');
+    if (byFile.has(b)) { loaded.push(b); score[b] = 1; continue; }
     if (shipped.includes('==== engine/' + b + ' ====')) { marked.push(b); score[b] = 1; continue; }
     const L = bodyLines(src);
     const hit = L.filter(l => shippedLines.has(l)).length;
@@ -185,16 +193,16 @@ function readersOf(base) {
   console.log('      ' + String(marked.length).padStart(3) + '  INLINED into a shipped slice, marker and all   ' + kb(marked) + ' KB');
   console.log('      ' + String(present.length).padStart(3) + '  code present in a shipped slice, no marker     ' + kb(present) + ' KB');
   console.log('      ' + String(absent.length).padStart(3) + '  code NOWHERE in the shipped game               ' + kb(absent) + ' KB');
-  console.log('        0  loaded as a FILE by a reachable slice         (the game inlines, it does not fetch)');
+  console.log('      ' + String(loaded.length).padStart(3) + '  loaded as a FILE by a reachable slice         ' + kb(loaded) + ' KB');
 
-  ok(marked.length + present.length + absent.length === modules.length,
+  ok(loaded.length + marked.length + present.length + absent.length === modules.length,
      'every module lands in exactly one bucket, none falls through',
-     marked.length + ' + ' + present.length + ' + ' + absent.length + ' = ' + modules.length);
-  ok(marked.length + present.length > 100,
+     loaded.length + ' + ' + marked.length + ' + ' + present.length + ' + ' + absent.length + ' = ' + modules.length);
+  ok(loaded.length + marked.length + present.length > 100,
      'MOST OF THE ENGINE IS LIVE, and the row that started this called it dead. "Unreachable as a '
      + 'file" is not "dead": this repo inlines engine modules into the slices, so the file is never '
      + 'fetched AND is the canon copy ENGINE SYNC compares against',
-     (marked.length + present.length) + ' of ' + modules.length + ' carried by the shipped game');
+     (loaded.length + marked.length + present.length) + ' of ' + modules.length + ' carried by the shipped game');
 
   /* ---- THE GAP BETWEEN LIVE AND DEAD IS WIDE, AND STAYS WIDE ----------- */
   const greyUnknown = grey.filter(g => !KNOWN_BUNDLES[g.split(' ')[0]]);
@@ -214,7 +222,7 @@ function readersOf(base) {
   /* ---- NEVER DELETE BLIND ---------------------------------------------- */
   let prior = null;
   if (fs.existsSync(RECORD)) { try { prior = JSON.parse(fs.readFileSync(RECORD, 'utf8')); } catch (e) {} }
-  const live = marked.concat(present).sort();
+  const live = loaded.concat(marked, present).sort();
   if (prior && Array.isArray(prior.inTheShippedGame)) {
     const gone = prior.inTheShippedGame.filter(b => !fs.existsSync('engine/' + b));
     ok(gone.length === 0,
@@ -284,14 +292,14 @@ function readersOf(base) {
       why: 'The [dead modules] row called 29 modules dead including a 281 KB one that is LIVE. '
          + 'The game INLINES engine modules, so a module unreachable as a file can be running code '
          + 'whose canon copy is that file. Deleting one breaks ENGINE SYNC quietly.',
-      how: 'A module is LIVE if the shipped slices carry its inline marker, or if at least '
+      how: 'A module is LIVE if a shipped slice loads its file, or carries its inline marker, or if at least '
          + (GREY_HI * 100) + '% of its body lines over 45 characters appear verbatim in the shipped text.',
       taken: new Date().toISOString(),
-      counts: { modules: modules.length, inlinedWithMarker: marked.length,
+      counts: { modules: modules.length, loadedAsAFile: loaded.length, inlinedWithMarker: marked.length,
                 codePresentNoMarker: present.length, absentFromGame: absent.length,
                 absentButRead: byReader.length, absentButCarried: byCarrier.length,
                 orphaned: orphans.length },
-      kb: { modules: +kb(modules), inlinedWithMarker: +kb(marked),
+      kb: { modules: +kb(modules), loadedAsAFile: +kb(loaded), inlinedWithMarker: +kb(marked),
             codePresentNoMarker: +kb(present), absentFromGame: +kb(absent), orphaned: +kb(orphans) },
       inTheShippedGame: live,
       absentFromGame: absent.map(b => ({ module: b, keptAliveBy: why[b] || 'nothing' })),
