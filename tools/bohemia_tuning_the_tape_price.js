@@ -7,7 +7,7 @@
 //
 // PART ONE, THE LIVE FIGHT (slices/BOHEMIA_FIGHT.html through tools/bohemia_tuning_auto_brain.js, AUTO both sides, the watch's crew
 // shapes and seeds): at the bell, for every fight, the TAPE it broke (the living men's helmet and body points lost over
-// condition.json durability_per_tape, the camp clock's own count), the men of theirs beaten (dead and fled, renown's fight_won_per_enemy),
+// condition.json durability_per_tape, the camp clock's own count), the men of theirs beaten (dead and fled),
 // and what the LOOT sells for: the fight's bodies (spoilsOf, rebuilt here from the same rows) through engine/bohemia_spoils.js found()
 // (Battle Brothers' drop conditions, loot.json) and its sellBack (the shop's seventh of a piece's worth left, a calm town, no standing),
 // the shop's price max(1, round(value / 10)) (slices/BOHEMIA_SETTLEMENT_SCREEN.html priceOf); plus the batteries the dead carried.
@@ -102,7 +102,7 @@ function purse(E, fights, crew, home, seed, o) {
       if (x.won) {
         const sk = o.pay === 'size' ? skullsFor(E, crew, x.enemies) : 1, cm = o.clout === 'off' ? 1 : E.payMult.from + (E.payMult.to - E.payMult.from) * Math.min(1, renown / E.payMult.at);
         const p = Math.max(1, Math.round((o.paySkull || E.perSkull) * sk * cm)); pay += p; wk.pay += p;
-        renown += (E.gains.civilian_contract_done + E.gains.fight_won_per_enemy * x.beaten) * (o.renownScale || 1);
+        renown += (E.gains.civilian_contract_done + E.gains.fight_won) * (o.renownScale || 1);   /* JOBS 4 12/4 (rule 506(e)): a fight won +5, never a man */
         stock = Math.min(E.cap, stock + perWon);
         if (o.loot === 'sold') { loot += x.sale + x.cash; wk.loot += x.sale + x.cash; }
       } else renown = Math.max(0, renown + E.gains.fail_civilian_contract * (o.renownScale || 1));

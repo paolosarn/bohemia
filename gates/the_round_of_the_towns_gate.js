@@ -30,7 +30,7 @@ const TOWNS = ['Anarchists', 'Blues', 'Caravans', 'Cartel', 'Church', 'Colorful'
 function statics() {
   console.log('\n-- static --');
   ok('C1 the data: men every ' + F.recruits_days + ' days, stock every ' + C.daysOf(F, 'stock') + ' (ECONOMY SIX\'s clock, read, not kept: ' + /ECONOMY SIX/.test(F.stock || '') + '), men ' + JSON.stringify(F.men) + ', jobs for JOBS 3 ' + JSON.stringify(F.jobs.most_at_once) + ' / ' + JSON.stringify(F.jobs.days_before_a_new_one) + ', from ' + (/settlement\.nut/.test(F.source) ? 'settlement.nut' : '?'),
-     F.recruits_days === 2 && C.daysOf(F, 'stock') === 3 && F.stock_days == null && /ECONOMY SIX/.test(F.stock || '') && F.men.camp === 3 && F.men.town === 5 && F.men.fortress === 7 && F.jobs.most_at_once.fortress === 3 && F.jobs.days_before_a_new_one.camp === 5 && /settlement\.nut/.test(F.source));
+     F.recruits_days === 2 && C.daysOf(F, 'stock') === 3 && F.stock_days == null && /ECONOMY SIX/.test(F.stock || '') && F.men.camp === 3 && F.men.town === 5 && F.men.fortress === 7 && F.jobs.most_at_once.fortress === 1 && F.jobs.days_before_a_new_one.camp === 5 && /settlement\.nut/.test(F.source));
   let steady = true, within = true, sinceOk = true; const days = { men: new Set(), stock: new Set() };
   for (const n of TOWNS) for (const k of ['men', 'stock']) { const N = C.daysOf(F, k); let changes = 0;
     for (let d = 0; d < 60; d++) { const a = C.period(F, k, n, d), b = C.period(F, k, n, d + 1); if (a !== b) { changes++; if (d < 30) days[k].add((d + 1) % N); }

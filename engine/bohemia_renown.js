@@ -9,8 +9,12 @@
      BohemiaRenown.score()             the company's clout (0 for a new company)
      BohemiaRenown.add(n, why, key)    raise or lower it; a key is counted once (a job settled, a fight won), for ever
      BohemiaRenown.fromAct(act, id)    a settled job's act (civilian_contract_done, _poor, fail_civilian_contract,
-                                       cancel_contract), keyed by the job, the way the towns' bars are moved
-     BohemiaRenown.fightWon(n, key)    a fight won against n men
+                                       cancel_contract, betray_contract), keyed by the job, the way the towns' bars are moved
+     BohemiaRenown.gain(what, key)     one row of the table by its name (ambition, place_destroyed...), keyed once
+     BohemiaRenown.fightEnd(o, key, at) what a fight's end is worth, from the map's own end message (o = its outcome):
+                                       won +5, won against a place +10 instead (at.place), not won with the company
+                                       alive -15, pulled back from the lineup 0; keyed by the fight's stamp
+     BohemiaRenown.fightGain(o, at)    the same number, not added (the card and the gates read it)
      BohemiaRenown.band()              { word, at, next } the band the score is in, in our words
      BohemiaRenown.slots()             how many retinue slots the score opens (0 to 5)
      BohemiaRenown.nextSlot()          { at, n } the score the next slot opens at, or null when all five are open
@@ -19,6 +23,14 @@
    JOBS 2 11/22 __CLOUT_IS_FOLLOWERS__ (rule 470(b), Paolo on jobs-do-less-show-the-clout: 'Put followers, this was an idea at the
    very beginning where it's kind of like your reputation'): the one count is shown as the company's FOLLOWERS (his 7/21 word,
    laws/BOHEMIA_ADDENDUM_CLOUT_RECKLESS_BEATS_QUIET_7_21_26.md, which left 'one number or two' pending: one). Nothing in the math moved.
+   JOBS 4 12/4 __RENOWN_AT_BATTLE_BROTHERS_PACE__ (VAMILY rule 506(e), Paolo 12/1: 'do we have a renown, clout, follower
+   equivalent, are we scaling it the same way or is it fucked up'): the ranks and the slots were Battle Brothers' own, the gains were
+   not (a job done 100 against its 25, five a man beaten against five a fight won, no retreat, no betrayal), so he climbed about 4 to
+   10 times too fast and every door a name opens opened early. The gains are now Battle Brothers' table exactly (renown.json gains,
+   bb_all/1679_Renown), each paid WHEN Battle Brothers pays it (its own scripts, read 12/4): a fight's end here (tactical_state.nut:
+   a won fight +5, +10 in its place when the company attacked a place, a fight not won with the company alive -15), a job's end in
+   slices/bohemia_job_kinds.js (settle: done +25, done poorly -25, failed -75, dropped -100, sold out -200), a kept ambition on the
+   map (+100), and a day passing (job_kinds fadeName: -3 a day, only while above 0, asset_manager.nut).
    Kept in localStorage bohemia.renown.v1 (a new game clears it, the start screen's forget list). */
 (function (root) {
   'use strict';
@@ -29,7 +41,7 @@
     bands: [[0, 'NOBODY'], [250, 'SEEN AROUND'], [500, 'GOOD FOR IT'], [750, 'GETS IT DONE'], [1050, 'PROFESSIONALS'], [1400, 'PEOPLE ASK FOR YOU'],
       [1800, 'A NAME IN THE VALLEY'], [2250, 'THE CREW EVERYBODY KNOWS'], [2750, 'THEY TELL STORIES'], [3350, 'STREET LEGEND'], [4000, 'THE LEGEND'],
       [8000, 'NOBODY TOUCHES YOU'], [14000, 'FOREVER']],
-    gains: { civilian_contract_done: 100, civilian_contract_poor: 50, fail_civilian_contract: -75, cancel_contract: -100, fight_won_per_enemy: 5, ambition: 100, place_destroyed: 10 },
+    gains: { civilian_contract_done: 25, civilian_contract_poor: -25, fail_civilian_contract: -75, cancel_contract: -100, betray_contract: -200, fight_won: 5, place_destroyed: 10, retreat: -15, ambition: 100, day: -3 },   /* JOBS 4 __RENOWN_AT_BATTLE_BROTHERS_PACE__ */
     pay: { from: 1, to: 4.5, at: 4000 }
   };
   try {
@@ -65,7 +77,23 @@
     return Math.round(r.score);
   }
   function fromAct(act, id) { var g = D.gains[act]; return typeof g === 'number' ? add(g, act, id ? 'job:' + id + ':' + act : null) : score(); }
-  function fightWon(n, key) { return add((+n || 0) * (D.gains.fight_won_per_enemy || 0), 'a fight won', key ? 'fight:' + key : null); }
+  function gain(what, key) { var g = D.gains[what]; return typeof g === 'number' ? add(g, what, key || null) : score(); }
+  /* JOBS 4 __RENOWN_AT_BATTLE_BROTHERS_PACE__: a fight's end, the way Battle Brothers' tactical_state.nut reads it. A pull-back from the
+     lineup is no fight (rule 253: nothing of it is kept); a won fight is one where nobody of theirs still stands (a walk out by the way
+     out with their men up is not); a won fight against a place pays the place's row in place of the fight's; anything else he lives
+     through (a run for the edge, a fight lost) is the retreat's row. Returns { what, n }. */
+  function fightRow(o, at) {
+    o = o || {};
+    if (o.withdrew || o.result === 'withdrew') return null;
+    var won = !!(o.victory || o.result === 'win') && !((o.alive | 0) > 0);
+    var what = won ? (at && at.place ? 'place_destroyed' : 'fight_won') : 'retreat', g = D.gains[what];
+    return typeof g === 'number' ? { what: what, n: g } : null;
+  }
+  function fightGain(o, at) { var r = fightRow(o, at); return r ? r.n : 0; }
+  function fightEnd(o, key, at) {
+    var r = fightRow(o, at); if (!r) return score();
+    return add(r.n, r.what === 'fight_won' ? 'a fight won' : r.what === 'place_destroyed' ? 'a place put down' : 'off the field', key ? 'fight:' + key : null);
+  }
   function band() {
     var s = score(), b = D.bands[0], nx = null;
     for (var i = 0; i < D.bands.length; i++) { if (s >= D.bands[i][0]) b = D.bands[i]; else { nx = D.bands[i]; break; } }
@@ -74,6 +102,6 @@
   function slots() { var s = score(), n = 0; D.slots.forEach(function (t) { if (s >= t[0]) n = Math.max(n, t[1]); }); return n; }
   function nextSlot() { var s = score(); for (var i = 0; i < D.slots.length; i++) if (s < D.slots[i][0]) return { at: D.slots[i][0], n: D.slots[i][1] }; return null; }
   function payMult() { var s = score(), P = D.pay; return Math.round((P.from + (P.to - P.from) * Math.min(1, s / P.at)) * 100) / 100; }
-  root.BohemiaRenown = { score: score, add: add, fromAct: fromAct, fightWon: fightWon, band: band, slots: slots, nextSlot: nextSlot, payMult: payMult,
+  root.BohemiaRenown = { score: score, add: add, fromAct: fromAct, gain: gain, fightEnd: fightEnd, fightGain: fightGain, band: band, slots: slots, nextSlot: nextSlot, payMult: payMult,
     KEY: KEY, get WORD() { return D.word; }, data: function () { return D; } };
 })(typeof window !== 'undefined' ? window : this);

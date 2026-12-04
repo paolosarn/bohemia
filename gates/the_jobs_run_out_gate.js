@@ -15,7 +15,7 @@
 
    LEGS
      THE CLOCK (node, the module and its file)
-       C1 the file, the module and the shelf agree: jobs.most_at_once is the shelf's counts 1/2/3, the cooldowns 5/4/3, the board's
+       C1 the file, the module and the shelf agree: jobs.most_at_once is the shelf's counts 1/2/1 (JOBS 4 12/4, rule 506: a fortress is a big house, one job at a time), the cooldowns 5/4/3, the board's
           days (the shelf's refresh_days) the shops' restock days
        C2 the towns do not all turn on one morning: the valley's fourteen places sit on all three phases of the jobs' 3 days, and on no
           day of 60 does every board turn
@@ -87,7 +87,7 @@ function deal(ctx, held) {
   const ctx = world(), TC = ctx.BohemiaTownClock, D = TC.JOBS_DEF, J = FILE.jobs || {};
   const cd = J.days_before_a_new_one || {}, mo = J.most_at_once || {}, C = SHELF.counts, sd = STP.shop_restock && STP.shop_restock.days && STP.shop_restock.days.value;
   ok('C1 the file, the module and the shelf agree: at once ' + [mo.camp, mo.town, mo.fortress].join('/') + ' (the shelf posts ' + [C.camp, C.town, C.fortress].join('/') + '); cooldowns ' + [cd.camp, cd.town, cd.fortress].join('/') + '; the board turns every ' + SHELF.refresh_days + ' days, the shops every ' + sd,
-    mo.camp === C.camp && mo.town === C.town && mo.fortress === C.fortress && C.camp === 1 && C.town === 2 && C.fortress === 3 && cd.camp === 5 && cd.town === 4 && cd.fortress === 3 &&
+    mo.camp === C.camp && mo.town === C.town && mo.fortress === C.fortress && C.camp === 1 && C.town === 2 && C.fortress === 1 && cd.camp === 5 && cd.town === 4 && cd.fortress === 3 &&
     D.days_before_a_new_one.camp === cd.camp && D.days_before_a_new_one.town === cd.town && D.days_before_a_new_one.fortress === cd.fortress && D.most_at_once.town === mo.town && SHELF.refresh_days === sd && !!(J.words && J.words.none_left));
   let allOne = 0; const turns = {};
   for (let d = 2; d <= 60; d++) { let n = 0; PLACES.forEach(([p]) => { if (TC.jobsWin(p, d, 3) !== TC.jobsWin(p, d - 1, 3)) { n++; turns[p] = (turns[p] || 0) + 1; } }); if (n === PLACES.length) allOne++; }
@@ -106,8 +106,8 @@ function deal(ctx, held) {
 /* ---------------- THE DEAL ---------------- */
 {
   const ctx = world(); setNow(ctx, 1 * DAY + 8 * 60);
-  const b = deal(ctx), size = { camp: 1, town: 2, fortress: 3 }, wrong = PLACES.filter(([n, t]) => b[n].length !== size[t]).map(([n, t]) => n + ' ' + t + ' ' + b[n].length);
-  ok('D1 at the start every place posts its size (camp 1, town 2, fortress 3)', wrong.length === 0, wrong.join(' | '));
+  const b = deal(ctx), size = { camp: 1, town: 2, fortress: 1 }, wrong = PLACES.filter(([n, t]) => b[n].length !== size[t]).map(([n, t]) => n + ' ' + t + ' ' + b[n].length);
+  ok('D1 at the start every place posts its size (camp 1, town 2, fortress 1: a big house, one at a time)', wrong.length === 0, wrong.join(' | '));
 
   /* D2: take everything at a fortress, a town and a camp on day 2 at 10:00 */
   const t0 = 2 * DAY + 600; setNow(ctx, t0);
@@ -124,15 +124,15 @@ function deal(ctx, held) {
     look('4d', t0 + 4 * DAY, { Caravans: 1, Church: 1, Colorful: 0 }),
     look('5d', t0 + 5 * DAY, { Colorful: 1 }),
     look('6d-1m', t0 + 6 * DAY - 1, { Caravans: 1 }),
-    look('6d', t0 + 6 * DAY, { Caravans: 2 }),
+    look('6d', t0 + 6 * DAY, { Caravans: 1 }),   /* JOBS 4 12/4 (rule 506): a big house holds one at a time */
     look('8d', t0 + 8 * DAY, { Church: 2, Colorful: 1 }),
-    look('9d', t0 + 9 * DAY, { Caravans: 3 })];
-  ok('D2 THE JOBS RUN OUT and come back one at a time: ' + before.Caravans.length + ' + ' + before.Church.length + ' + ' + before.Colorful.length + ' taken at a fortress, a town and a camp', before.Caravans.length === 3 && before.Church.length === 2 && before.Colorful.length === 1 && r.every(Boolean), steps.join(' ; '));
+    look('9d', t0 + 9 * DAY, { Caravans: 1 })];
+  ok('D2 THE JOBS RUN OUT and come back one at a time: ' + before.Caravans.length + ' + ' + before.Church.length + ' + ' + before.Colorful.length + ' taken at a fortress, a town and a camp', before.Caravans.length === 1 && before.Church.length === 2 && before.Colorful.length === 1 && r.every(Boolean), steps.join(' ; '));
   setNow(ctx, t0 + 60); const b3 = deal(ctx, held), dry = PLACES.filter(([n]) => !emptied[n] && !b3[n].length).map(([n]) => n);
   ok('D3 the rest of the valley still posts work an hour after (11 places)', dry.length === 0, dry.join(', '));
   const ck = ctx.BohemiaBoardShelf.clockOf({ name: 'Caravans', tier: 'fortress' }, ctx.T.day, b3.Caravans.length);
   const line = ck && ck.ranOut ? ctx.BohemiaTownClock.say('none_left', ck.next) : '';
-  ok('D4 the emptied fortress an hour later: "' + line + '"', !!ck && ck.ranOut && ck.shut === 3 && ck.next === 3 * DAY - 60 && line === 'NO JOBS LEFT HERE. THE NEXT ONE IN 2 DAYS 23 HRS', JSON.stringify(ck));
+  ok('D4 the emptied fortress an hour later: "' + line + '"', !!ck && ck.ranOut && ck.shut === 1 && ck.next === 3 * DAY - 60 && line === 'NO JOBS LEFT HERE. THE NEXT ONE IN 2 DAYS 23 HRS', JSON.stringify(ck));
   /* D5 a place whose window did not turn keeps its people */
   const ctx5 = world(), TC5 = ctx5.BohemiaTownClock, moved = [];
   for (let d = 3; d <= 12; d++) { setNow(ctx5, (d - 1) * DAY + 600); const a = deal(ctx5); setNow(ctx5, d * DAY + 600); const c = deal(ctx5);
@@ -142,7 +142,7 @@ function deal(ctx, held) {
   const MUT = SRC.replace("want[p.name] = Math.max(0, w0 - (SHUT[p.name] | 0));", 'want[p.name] = w0;');
   const ctx6 = world(MUT); setNow(ctx6, t0); const b6 = deal(ctx6), h6 = b6.Caravans.slice(); h6.forEach(() => ctx6.BohemiaTownClock.took('Caravans', 'fortress', t0));
   setNow(ctx6, t0 + 60); const a6 = deal(ctx6, h6);
-  ok('D6 MUTATION: the takes out of the shelf\'s own file, the emptied fortress posts ' + a6.Caravans.length + ' again at once (the gate bites)', MUT !== SRC && h6.length === 3 && a6.Caravans.length > 0);
+  ok('D6 MUTATION: the takes out of the shelf\'s own file, the emptied fortress posts ' + a6.Caravans.length + ' again at once (the gate bites)', MUT !== SRC && h6.length === 1 && a6.Caravans.length > 0);
 }
 if (process.env.ROUND_FILES) done();
 

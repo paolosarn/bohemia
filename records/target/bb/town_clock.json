@@ -16,7 +16,7 @@
   "most_at_once": {
    "camp": 1,
    "town": 2,
-   "fortress": 3
+   "fortress": 1
   },
   "days_before_a_new_one": {
    "camp": 5,

@@ -26,7 +26,7 @@ async function walk(shape) {
   const waitFor = async (fn, ms) => { const t0 = Date.now(); while (Date.now() - t0 < ms) { if (await fn().catch(() => false)) return true; await page.waitForTimeout(300); } return false; };
   const shot = async (name) => { const p = path.relative(ROOT, path.join(OUTD, TAG + '_' + (shape === 'phone_portrait' ? 'upright' : 'sideways') + '_' + name + '.png')); await page.screenshot({ path: path.join(ROOT, p) }); return p; };
   try {
-    await fr.waitForFunction(() => window.BohemiaJobKinds && BohemiaJobKinds.ready() && window.BohemiaBoardShelf && BohemiaBoardShelf.ready() && BohemiaBoardShelf.shelf().clout_fade > 0 && window.BohemiaRenown && typeof advance === 'function' && window.LOOP && LOOP.start, null, { timeout: 180000 });
+    await fr.waitForFunction(() => window.BohemiaJobKinds && BohemiaJobKinds.ready() && window.BohemiaBoardShelf && BohemiaBoardShelf.ready() && window.BohemiaRenown && BohemiaRenown.data().gains.day < 0 && window.BohemiaRenown && typeof advance === 'function' && window.LOOP && LOOP.start, null, { timeout: 180000 });
     await page.waitForTimeout(2500);
     /* THE FADE */
     row.fade = await fr.evaluate(() => { const out = {};
@@ -37,8 +37,9 @@ async function walk(shape) {
       BohemiaJobKinds.step(); out.c1 = BohemiaRenown.score(); out.faded = window.__NAME_FADED | 0;
       BohemiaJobKinds.step(); out.c1again = BohemiaRenown.score();   /* a second step the same day takes nothing more */
       return out; });
-    /* Caravans' board, with a finger */
-    const tn = 'Caravans', dd = row.fade.day1;
+    /* a town's board, with a finger (JOBS 4 12/4, rule 506(b): Caravans is a big house, shut to a name under 1050; a town's three-skull
+       work is what 250 opens, so the fade is read there) */
+    const tn = 'Anarchists', dd = row.fade.day1;
     await fr.evaluate(([n, x]) => { try { loopClose(); } catch (e) {} const b = ctBases()[n]; travelStop(); city.x = b.x; city.y = b.y; townTap({ name: n, x: b.x, y: b.y }); }, [tn, dd]);
     await waitFor(() => fr.evaluate(() => !!(LOOP.frame && LOOP.frame.style.display === 'block' && LOOP.ready)), 60000);
     if (await fr.evaluate(() => !!(window.MEET && MEET.up))) await fr.evaluate(() => { const b = document.querySelector('#meetcard [data-meet="back"]'); if (b) b.click(); });

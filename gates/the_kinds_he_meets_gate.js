@@ -57,9 +57,11 @@ function firstTownCaravan(r) { let d = null; (r.per_day_ids || []).forEach(x => 
   ok('K2 a board mixes kinds: ' + now.boards_one_kind + ' of ' + now.boards_two_plus + ' board-days of two or more jobs are all one kind' + (now.one_kind_examples.length ? ' (' + now.one_kind_examples.slice(0, 2).join('; ') + ')' : ''), share <= 0.01);
 }
 { const C = SH.counts || {}, d1 = (now.per_day_mix || []).find(x => x.day === 1) || { mix: [] };
+  /* JOBS 4 12/4 (rule 506(b)): a new company meets the big houses shut (their bosses' work waits for PROFESSIONALS) and each holds one job
+     at a time once open, so day one's valley is every camp and town board at its size (12) and the street's news; was 20 at fortress 3 */
   const size = { camp: 1, town: 2 }, thin = !d1.mix.length ? [{ no: 'day 1 not measured' }] : d1.mix.filter(m => (m.tier === 'camp' || m.tier === 'town') && m.n < size[m.tier]), total = (now.per_town[0] || {}).total;   /* rule 504(d) */
   ok('K3 the choice is real: counts camp ' + C.camp + ', town ' + C.town + ', fortress ' + C.fortress + ', at most ' + C.max + '; day 1: ' + total + ' jobs in the valley, ' + thin.length + ' camp or town boards under their size',
-    C.camp === 1 && C.town === 2 && C.fortress === 3 && C.max === 4 && total >= 20 && !thin.length, JSON.stringify(thin));
+    C.camp === 1 && C.town === 2 && C.fortress === 1 && C.max === 4 && total >= 12 && !thin.length, JSON.stringify(thin));
 }
 if (process.env.KINDS_FILES) done();
 (async () => {

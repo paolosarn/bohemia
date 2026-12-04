@@ -71,9 +71,9 @@ async function run(profile, legs) {
     if (legs.indexOf('D3') >= 0) {
       /* RE-AIMED BY JOBS 3 12/1 (VAMILY rule 504(d), Paolo 12/1: 'in Battle Brothers there's 2 or 3 jobs max before you can't get any
          more jobs'): a town's jobs run out, and Church's two are both taken by now (a dropped job does not come back to its board), so
-         the swap is asked at the fortress with the most people on its board, through its own door */
+         the swap is asked at the fortress with the most people on its board, through its own door; JOBS 4 12/4: at the place with the most */
       const T2 = await fr.evaluate(() => { const bs = ctBases(), SH = BohemiaBoardShelf, day = T.day | 0, places = SH.mapPlaces(day) || [], held = LOOP.held.map(h => h.id);
-        const fs = Object.keys(bs).filter(k => !/church/i.test(k) && mapTierOf(k) === 'fortress').map(n => ({ n, k: (SH.pick({ name: n, tier: 'fortress' }, day, { places, held, done: [], traits: [] }) || []).length })).sort((a, b) => b.k - a.k);
+        const fs = Object.keys(bs).filter(k => !/church/i.test(k)).map(n => ({ n, k: (SH.pick({ name: n, tier: mapTierOf(n) }, day, { places, held, done: [], traits: [] }) || []).length })).sort((a, b) => b.k - a.k);   /* JOBS 4 12/4 (rule 506(b)): a new crew's big houses are shut, so the place with the most people on its board, any size */
         if (!fs.length) return null; const n = fs[0].n, t = { name: n, x: bs[n].x, y: bs[n].y, tier: mapTierOf(n) }; try { loopClose(); } catch (e) {} city.x = t.x; city.y = t.y; loopOpenTown(t); return n; });
       sf = null; for (let k = 0; k < 60 && !sf && T2; k++) { await P.waitForTimeout(400);
         for (const x of P.frames().filter(x => /SETTLEMENT_SCREEN/.test(x.url()))) if (await x.evaluate((n) => { try { return BohemiaSettlement.ready() && !!BohemiaSettlement.state.place && BohemiaSettlement.state.place.name === n; } catch (e) { return false; } }, T2).catch(() => false)) { sf = x; break; } }

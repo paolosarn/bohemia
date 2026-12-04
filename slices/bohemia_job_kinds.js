@@ -111,6 +111,16 @@
     return (DATA && DATA.default) || 'clear-crew';
   }
   function word(o) { var k = K(kindOf(o)); return k ? k.word : 'CLEAR'; }
+  /* JOBS 4 12/4 __THE_BIG_HOUSES_WAIT_FOR_A_NAME__ (rule 506(a)): the animals a board offer sends him after (its own row's foe, its legs',
+     else its kind's legs'), named as the fight names them (bears, sabres...), for the board's name gate (records/target/bb/job_clout.json
+     beasts: Battle Brothers' hunts wait on renown by the beast). A crowd ('beasts') is no one animal */
+  function beastsOf(o) {
+    var out = [], row = DATA && DATA.offers && o ? DATA.offers[o.id] : null, k = K(kindOf(o)) || {};
+    var put = function (f) { if (f && f !== 'beasts' && isBeastFoe(f) && out.indexOf(f) < 0) out.push(f); };
+    if (row) { put(row.foe); (row.legs || []).forEach(function (L) { put(L.fight && L.fight.foe); }); }
+    if (!row || !row.legs) (k.legs || []).forEach(function (L) { put(L.fight && L.fight.foe); });
+    return out;
+  }
   function built(kind) { return !!BUILT[kind] && !!K(kind); }
   function owns(job) { return !!(job && job.plays && job.plays !== 'clear-crew' && BUILT[job.plays]); }
   function held() { try { return LOOP.held.filter(owns); } catch (e) { return []; } }
@@ -238,8 +248,11 @@
     var who = function (f) { var n = f.band ? f.band.length : f.n, w = null; try { w = f.band && root.BohemiaJobDanger ? BohemiaJobDanger.kindWord(f.band, f.faction) : null; } catch (e) {}
       return n + ' ' + (w ? String(w).toLowerCase() : (n === 1 ? 'man' : 'men')); };
     var odds = function (p) { return p >= 0.999 ? '' : ' (maybe: about ' + (p >= 0.5 ? Math.round(p * 10) + ' in 10' : '1 in ' + Math.max(2, Math.round(1 / Math.max(0.01, p)))) + ')'; };
-    var stops = [], men = 0, places = 0, sure = 0, maybe = 0, choose = 0;   /* choose: a fight a talk can come to, his to choose */
-    var count = function (f) { if (f.p >= 0.999) { sure++; men += f.band ? f.band.length : f.n; } else { maybe++; men += (f.band ? f.band.length : f.n) * f.p; } };
+    var stops = [], fame = 0, places = 0, sure = 0, maybe = 0, choose = 0;   /* choose: a fight a talk can come to, his to choose */
+    /* JOBS 4 12/4 __RENOWN_AT_BATTLE_BROTHERS_PACE__ (rule 506(e)): the name a job pays is Battle Brothers' own: the job done and each
+       fight won (a place's fight its own row in place of a fight's, engine/bohemia_renown.js fightEnd), a maybe at its odds; never a man */
+    var worth = function (atPlace) { return cloutOf(atPlace ? 'place_destroyed' : 'fight_won'); };
+    var count = function (f, atPlace) { if (f.p >= 0.999) { sure++; fame += worth(atPlace); } else { maybe++; fame += worth(atPlace) * f.p; } };
     if (job.legs) {
       job.legs.forEach(function (L, i) { if (L.done) return;
         if (L.go === 'client') { stops.push(i === job.legs.length - 1 ? 'back to ' + job.from + ' to be paid' : 'back to ' + job.from + ': ' + String(L.act || 'go').toLowerCase()); return; }
@@ -248,18 +261,19 @@
         else if (f && f.dark && f.band) w += ', a fight with ' + who(f) + ' in the dark';   /* JOBS 11/20 __THE_CARD_READS_THE_NIGHT__: rolled at night, so it can name them */
         else if (f && (L.dark || (L.wait && i > 0 && job.legs[0].dark))) w += ', a fight with about ' + (f.band ? f.band.length : f.n) + ' of whoever comes in the dark';   /* JOBS 11/14: after nightfall the day has turned, and who comes is the night's (measured: the card said 2 men, a bull came) */
         else if (f) w += ', a fight with ' + who(f) + odds(f.p);
-        if (L.clout && cloutOf(L.clout)) { places += cloutOf(L.clout); w += ' (+' + cloutOf(L.clout) + ' ' + ((root.BohemiaRenown && BohemiaRenown.WORD) || 'FOLLOWERS') + ')'; }
-        if (f && L.talk) { choose++; men += f.band ? f.band.length : f.n; } else if (f) count(f);
+        var atPl = L.clout === 'place_destroyed';   /* __RENOWN_AT_BATTLE_BROTHERS_PACE__: its fight pays the place (fightEnd), a leg with no fight pays it itself (legDone) */
+        if (L.clout && cloutOf(L.clout)) { if (!L.fight) places += cloutOf(L.clout); w += ' (+' + cloutOf(L.clout) + ' ' + ((root.BohemiaRenown && BohemiaRenown.WORD) || 'FOLLOWERS') + ')'; }
+        if (f && L.talk) { choose++; fame += worth(atPl); } else if (f) count(f, atPl);
         stops.push(w); });
     } else {
       var lead = String(job.sayTake || '').replace(/^Contract from [^:]*: /, '').split('. ')[0];
       if (lead) stops.push(lead.charAt(0).toLowerCase() + lead.slice(1));
       var k = 0;
       fs.forEach(function (f) { var wd = ASK_WORD[f.what] || f.what; if (f.what === 'wave') wd = 'wave ' + (++k);
-        stops.push(wd + ': ' + who(f) + odds(f.p)); count(f); });
+        stops.push(wd + ': ' + who(f) + odds(f.p)); count(f, job.plays === 'clear-camp' && f.what === 'camp'); });
       if (BACK[job.plays]) stops.push('back to ' + job.from + ' to be paid');
     }
-    var cl = cloutOf('civilian_contract_done') + Math.round(men * cloutOf('fight_won_per_enemy')) + places, CW = (root.BohemiaRenown && BohemiaRenown.WORD) || 'FOLLOWERS';   /* JOBS 2 __CLOUT_IS_FOLLOWERS__ */
+    var cl = cloutOf('civilian_contract_done') + Math.round(fame) + places, CW = (root.BohemiaRenown && BohemiaRenown.WORD) || 'FOLLOWERS';   /* JOBS 2 __CLOUT_IS_FOLLOWERS__ */
     var words = 'What it asks: ' + stops.map(function (x, i) { return (i ? 'then ' : '') + x; }).join('; ') + '. ' +
       (sure ? sure + (sure === 1 ? ' fight' : ' fights') : 'No sure fight') + (choose ? ', ' + choose + ' if it comes to that' : '') + (maybe ? ', ' + maybe + ' maybe' : '') + '. Your name: about +' + cl + ' ' + CW + '.';
     /* JOBS 2 11/26 __THE_CARD_READS_CLEAN__ (rule 482, the coordinator: 'the job cards read cleaner... less clutter'; 466(c) and 470(b): the
@@ -338,7 +352,8 @@
     try { ok = cityHandOver({ type: 'BOHEMIA_CITY_ENCOUNTER', label: label, faction: null, draft: true, rollDistrict: dzSet ? dz : undefined,
       packageId: (LOOP.start && LOOP.start.pkg != null) ? LOOP.start.pkg : 1, roster: roster, party: party, street: true,
       foe: (extra && extra.foe) || foeSays(job, what, party.faction, label) || null,   /* FIXES 11/9 (row 530): a leg's own name for its enemy, for the end screen; __EVERY_JOB_NAMES_ITS_FOE__: every other fight's */
-      why: 'contract:' + job.id + ':' + what, at: { gx: w[0] | 0, gy: w[1] | 0 } }); } catch (e) { ok = false; }
+      why: 'contract:' + job.id + ':' + what, place: !!(extra && extra.place),   /* JOBS 4 __RENOWN_AT_BATTLE_BROTHERS_PACE__: a place put down pays the place's row */
+      at: { gx: w[0] | 0, gy: w[1] | 0 } }); } catch (e) { ok = false; }
     if (!ok) { LOOP.fighting = null; job.fight = null; root.__JOB_REFUSED = (root.__JOB_REFUSED | 0) + 1; return false; }   /* __EVERYONE_IN_THE_FIGHT_HOLDS__ (j): the town's arrival reads it */
     try { CITY_CONTACT_POSTED = true; } catch (e) {}
     window.__JOB_FIGHTS = (window.__JOB_FIGHTS | 0) + 1;
@@ -369,9 +384,12 @@
        list), so the cap is a save's size, never sixty (the shelf holds fewer people than that) */
     try { LOOP.doneIds = (LOOP.doneIds || []).concat([job.id]).slice(-500); } catch (e) {}
   }
-  function paid(job, n, line) {
+  /* whole: a job paid by the head (a camp cleared, a patrol walked) is done whole whatever the heads came to; part pay is for a job done in
+     part (cargo lost, a wave that got in, run with it). JOBS 4 __RENOWN_AT_BATTLE_BROTHERS_PACE__: done in part is Battle Brothers'
+     'Contract Poorly Completed', -25 to the name, so a clean job paid by its heads is never read as one */
+  function paid(job, n, line, whole) {
     n = Math.max(0, n | 0);
-    settle(job, n >= job.pay ? 'civilian_contract_done' : 'civilian_contract_poor');   /* the client's standing, Battle Brothers' +10 (+5 for part) */
+    settle(job, (whole || n >= job.pay) ? 'civilian_contract_done' : 'civilian_contract_poor');   /* the client's standing, Battle Brothers' +10 (+5 for part) */
     if (n > 0) { try { BohemiaPurse.credit(purseGet(), 'electricity', n, 'contract: ' + job.title, 'contract:' + job.id + ':' + LOOP.done, day()); } catch (e) {} }
     LOOP.done++;
     finish(job);
@@ -385,8 +403,8 @@
     sayLine(line || ('Paid ' + n + ' battery: ' + job.title + '.'));
     save('contract:paid');
   }
-  function lost(job, line) {
-    settle(job, 'fail_civilian_contract');   /* the client's standing, Battle Brothers' -20 */
+  function lost(job, line, nameAct, act) {
+    settle(job, act || 'fail_civilian_contract', nameAct);   /* the client's standing, Battle Brothers' -20 */
     finish(job);
     window.__JOB_LOST = (window.__JOB_LOST || []).concat([{ id: job.id, kind: job.plays }]).slice(-20);
     sayLine(line || ('The job is lost: ' + job.title + '. Nobody pays for that.'));
@@ -911,13 +929,13 @@
   ARRIVE['clear-camp'] = function (job, x, y) {
     if (job.stage !== 'camp' || cheb(x, y, job.camp.x, job.camp.y) > 1) return false;
     if (job.twist === 'T17' && !job.twistDone) { job.twistDone = true; now('Half of them are families with nowhere else. Fewer stand up to fight.'); }   /* draft:true */
-    return fight(job, 'camp', job.camp.men, job.foe, job.what) || true;
+    return fight(job, 'camp', job.camp.men, job.foe, job.what, { place: true }) || true;   /* JOBS 4 __RENOWN_AT_BATTLE_BROTHERS_PACE__: a camp cleared is a place put down */
   };
   END['clear-camp'] = function (job, f, won, ran, o) {
     if (won && !ran) {
       var heads = Math.min(job.camp.of, Math.max(0, o.dead | 0)), n = Math.min(job.pay, job.flat + heads * job.perHead);
       if (job.twist === 'T17') n = job.pay;   /* the client lied; the fee locked at the offer (QR-AF rule 7) */
-      return paid(job, n, 'Camp cleared: ' + job.what + '. Paid ' + n + ' batteries (' + heads + ' put down).');   /* draft:true */
+      return paid(job, n, 'Camp cleared: ' + job.what + '. Paid ' + n + ' batteries (' + heads + ' put down).', true);   /* draft:true */
     }
     if (ran) {
       job.camp.men = Math.max(1, job.camp.men - (o.dead | 0));
@@ -1160,7 +1178,7 @@
     if (job.stage === 'patrol') { var p = null; job.posts.forEach(function (q) { if (!q.done && !p && postAt(q, x, y)) p = q; }); if (p) postWalked(job, p); return false; }
     if (job.stage === 'back' && atClient(job, x, y)) {
       var heads = Math.min(job.cap, job.heads | 0), n = Math.min(job.pay, job.flat + heads * job.perHead);
-      paid(job, n, 'The patrol is walked. ' + heads + ' put down on the road. Paid ' + n + ' batteries.');   /* draft:true */
+      paid(job, n, 'The patrol is walked. ' + heads + ' put down on the road. Paid ' + n + ' batteries.', true);   /* draft:true */
     }
     return false;
   };
@@ -1229,7 +1247,7 @@
   function legsPaid(job, line) { var n = Math.round(job.pay * (job.payMult == null ? 1 : job.payMult)); paid(job, n, (line ? line + ' ' : '') + 'Paid ' + n + ' batteries.'); }   /* draft:true */
   function legDone(job, line) {
     var L = legNow(job); if (L) { L.done = true; var r = legsFx(job, L.fx); if (r && r.got && r.got.length) line = (line ? line + ' ' : '') + '(' + r.got.join(', ') + ')';
-      if (L.clout) { var cg = cloutOf(L.clout); if (cg && root.BohemiaRenown) { try { BohemiaRenown.add(cg, String(L.clout), 'job:' + job.id + ':leg' + (job.li | 0)); line = (line ? line + ' ' : '') + '(+' + cg + ' ' + BohemiaRenown.WORD + ')'; } catch (e) {} } } }   /* JOBS 11/11: a place put down, Battle Brothers' 'Destroying a Location' (renown.json gains) */
+      if (L.clout) { var cg = cloutOf(L.clout); if (cg && root.BohemiaRenown) { try { if (!L.fight) BohemiaRenown.add(cg, String(L.clout), 'job:' + job.id + ':leg' + (job.li | 0)); line = (line ? line + ' ' : '') + '(+' + cg + ' ' + BohemiaRenown.WORD + ')'; } catch (e) {} } } }   /* JOBS 11/11: a place put down, Battle Brothers' 'Destroying a Location' (renown.json gains); JOBS 4 __RENOWN_AT_BATTLE_BROTHERS_PACE__: a leg that fought for it was paid at the fight's end (fightEnd, +10 in place of +5) */
     job.li = (job.li | 0) + 1; root.__JOB_LEGS = (root.__JOB_LEGS || []).concat([{ id: job.id, leg: job.li, kind: job.plays }]).slice(-40);
     var N = legNow(job);
     if (!N) return legsPaid(job, line);
@@ -1238,7 +1256,7 @@
     save('contract:leg'); try { render(); } catch (e) {}
   }
   function legThere(L, x, y) { if (L.town) { var t = townNear(x, y, 1); return !!(t && t.name === L.townName); } return cheb(x, y, L.x, L.y) <= 1; }
-  function legFight(job, L) { return fight(job, 'leg' + (job.li | 0), L.fight.left, L.fight.foe || 'brigands', L.fight.label || 'trouble at ' + (L.name || 'the place'), { foe: L.fight.label || null }) || true; }
+  function legFight(job, L) { return fight(job, 'leg' + (job.li | 0), L.fight.left, L.fight.foe || 'brigands', L.fight.label || 'trouble at ' + (L.name || 'the place'), { foe: L.fight.label || null, place: L.clout === 'place_destroyed' }) || true; }
   function legTalk(job, L) {
     var RE = root.BohemiaRoadEvents, T = L.talk; if (!RE || !RE.card) { L.talked = true; return legsArrive(job, L.x, L.y); }
     RE.card({ look: T.look, name: T.name, from: T.from, text: T.says, head: String(job.word || 'JOB') + ' · ' + String(job.title).toUpperCase(),
@@ -1249,12 +1267,23 @@
         RE.close(false);
         var said = (r && r.say) ? T.name + ': ' + r.say : '';
         if (o.go === 'fight') { if (!(L.fight && L.fight.left > 0)) L.fight = { left: 2, foe: 'brigands', label: T.name }; if (said) sayLine(said); legFight(job, L); return; }
+        if (o.betray) { if (L.fight) L.fight.left = 0; L.done = true; soldOut(job, o, said || o.say || null); return; }   /* JOBS 4 __RENOWN_AT_BATTLE_BROTHERS_PACE__ */
         if (o.go === 'lost') { lost(job, said || null); return; }
         if (o.go === 'paid') { if (L.fight) L.fight.left = 0; L.done = true; legsPaid(job, said || o.say || null); return; }   /* JOBS 11/14 (rule 447): the job turns halfway and ends where he stands, paid by the side he chose (payMult from the choice) */
         if (L.fight) L.fight.left = 0;   /* talked past the fight */
         legDone(job, said || o.say || null);
       } }; }) });
     return true;
+  }
+  /* JOBS 4 12/4 __RENOWN_AT_BATTLE_BROTHERS_PACE__ (rule 506(e)): a job SOLD OUT. Battle Brothers pays 'Betrayal on Contract -200' to the
+     name when the company takes the other side's money against its employer (return_item_contract.nut: the stranger's offer;
+     escort_envoy_contract.nut: the shady man; escort_caravan_contract.nut: turning on the caravan), and the job is over. A choice says
+     it in the data (BOHEMIA_JOB_KINDS.json opts: betray true, and act, the town's own row, else its failed job): the other side's money
+     (its pay_x, through the choice's fx; or its pay share, from them), the job lost with its town, the name's betrayal. */
+  function soldOut(job, o, line) {
+    if (o.go === 'paid' && o.pay > 0) { var n = Math.round((job.pay | 0) * +o.pay); try { BohemiaPurse.credit(purseGet(), 'electricity', n, 'paid by the other side: ' + job.title, 'soldout:' + job.id, day()); } catch (e) {}
+      line = (line ? line + ' ' : '') + 'They pay ' + n + ' batteries.'; }   /* draft:true */
+    lost(job, (line ? line + ' ' : '') + job.from + ' will hear who you sold them out to.', 'betray_contract', o.act || null);   /* draft:true */
   }
   function legsArrive(job, x, y) {
     var L = legNow(job); if (!L || !legThere(L, x, y)) return false;
@@ -1695,11 +1724,13 @@
     return false;
   }
   /* __A_NAME_FADES__ (JOBS 11/20, rule 461): Battle Brothers' 'Daily Renown Decay -3' (bb_all/1679): every day the map's clock has
-     passed since he last moved takes job_clout.json fade CLOUT (through RUN TWO's BohemiaRenown.add, never under 0). The day he last
+     passed since he last moved takes renown.json gains.day (moved there from job_clout.json by JOBS 4 12/4, rule 495(b): every renown
+     number in one table; Battle Brothers' asset_manager.nut takes it only while above 0) through RUN TWO's BohemiaRenown.add, never
+     under 0. The day he last
      moved is kept by campaign (bohemia.clout.fade.v1); a new game or a clock behind it starts the count again */
   var FADEKEY = 'bohemia.clout.fade.v1';
   function fadeName() {
-    var RN = root.BohemiaRenown, SH = root.BohemiaBoardShelf && root.BohemiaBoardShelf.shelf ? root.BohemiaBoardShelf.shelf() : null, per = SH && SH.clout_fade;
+    var RN = root.BohemiaRenown, G = RN && RN.data ? (RN.data().gains || {}) : {}, per = -(+G.day || 0);   /* JOBS 4: renown.json gains.day, the one table (was job_clout.json fade) */
     if (!RN || !RN.add || !(per > 0)) return 0;
     var d = day(), camp = String(root.WORLD_SEED || ''), m = null; if (!(d >= 0)) return 0;
     try { m = JSON.parse(root.localStorage.getItem(FADEKEY) || 'null'); } catch (e) { m = null; }
@@ -2159,12 +2190,14 @@
   try { if (typeof fetch !== 'undefined') fetch('../records/target/bb/relations.json').then(function (r) { return r.json(); }).then(function (j) { REL = j; }).catch(function () {}); } catch (e) {}
   function relVal(act) { var a = REL && REL.acts && REL.acts[act]; return a ? +a.value : ({ cancel_contract: -10, fail_civilian_contract: -20, civilian_contract_done: 10, civilian_contract_poor: 5 })[act] || 0; }
   function settledQ() { try { var q = JSON.parse(localStorage.getItem(SETKEY) || '[]'); return Array.isArray(q) ? q : []; } catch (e) { return []; } }
-  function settle(job, act) {
+  /* nameAct: what the company's name takes when it is not the town's own act (a job sold out is the town's failed job, or its betrayal,
+     and the name's betrayal: JOBS 4 __RENOWN_AT_BATTLE_BROTHERS_PACE__) */
+  function settle(job, act, nameAct) {
     if (!job || !job.from || job.from === '?') return;
     var q = settledQ(); q.push({ place: String(job.from), act: act, id: job.id, day: day() });
     try { localStorage.setItem(SETKEY, JSON.stringify(q.slice(-40))); } catch (e) {}
-    window.__JOB_SETTLED_ACTS = (window.__JOB_SETTLED_ACTS || []).concat([{ id: job.id, place: job.from, act: act, delta: relVal(act) }]).slice(-20);
-    try { if (window.BohemiaRenown) BohemiaRenown.fromAct(act, job.id); } catch (e) {}
+    window.__JOB_SETTLED_ACTS = (window.__JOB_SETTLED_ACTS || []).concat([{ id: job.id, place: job.from, act: act, delta: relVal(act), name: nameAct || act }]).slice(-20);
+    try { if (window.BohemiaRenown) BohemiaRenown.fromAct(nameAct || act, job.id); } catch (e) {}
     try { if (root.BohemiaHomeMap && /^civilian_contract_(done|poor)$/.test(act)) root.BohemiaHomeMap.give({ id: 'deed:' + job.id, kind: 'deed', name: job.title || '', from: String(job.from), saved: job.plays === 'find-person', plays: job.plays || null, day: day() }); } catch (e) {}   /* HOME BASE's seam (rule 453(3)): a job done is a deed pinned at his place, its kind kept (rule 497: a hunt done opens the grinder, a caravan the stall) */   /* RUN TWO __CLOUT__ (rule 151(d)): the company's name moves with every job that ends, the wiki's renown */
     try { if (root.BohemiaCamp && root.BohemiaCamp.did && /^civilian_contract_(done|poor)$/.test(act)) root.BohemiaCamp.did('job', job.id, job.plays || null); } catch (e) {}   /* STAFF 3 (rule 499): a job done, for the followers' ways in (the negotiator's fifteen, the quartermaster's five caravans) */
   }
@@ -2442,7 +2475,7 @@
   }
   try { root.setInterval(function () { try { wrapRender(); if (DATA && lightTheDark() && typeof root.render === 'function') root.render(); } catch (e) {} }, 1000); } catch (e) {}
   root.BohemiaJobKinds = { load: load, set: set, ready: function () { return !!DATA; }, data: function () { return DATA; }, fightsOf: fightsOf,
-    kindOf: kindOf, word: word, built: built, owns: owns, make: make, arrived: arrived, step: step, fightEnd: fightEnd,
+    kindOf: kindOf, beastsOf: beastsOf, word: word, built: built, owns: owns, make: make, arrived: arrived, step: step, fightEnd: fightEnd,
     here: here, pace: pace, status: status, tap: tap, draw: draw, plural: plural, flash: flash, short: short, shortNow: shortNow, goodOf: goodOf, strength: companyStrength, hits: function () { return HITS.slice(); }, plates: function () { return MINE.slice(); },
     roster: rosterMen, rosterLevels: rosterLevels, names: names, nextOf: nextOf, realPlace: realPlace, trip: trip, asks: asks, asksCard: asksCard, tripCard: tripCard, tripLine: tripLine, warm: warm, plan: plan, comesBack: comesBack, payMarkHTML: payMarkHTML, payMark: markOf, walkRoute: walkRoute, walkGo: walkGo, walkOf: walkOf, timeWords: timeWords, shortTime: shortTime, rosterWhy: rosterWhy, rosterSays: rosterSays, phonePlaces: phonePlaces, placesNamed: placesNamed, lightTheDark: lightTheDark,
     drop: drop, dropCost: dropCost, standing: standing, settledTake: settledTake, settledPeek: settledQ, settleJob: settle, landTap: landTap,

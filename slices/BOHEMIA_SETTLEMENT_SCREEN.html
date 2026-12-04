@@ -6493,7 +6493,12 @@ function openB(k, line){
       var SHk = window.BohemiaBoardShelf; CK = (TCk && SHk && SHk.clockOf) ? SHk.clockOf(S.place, buildDay(), bh.length) : null;
       isNew = !!(CK && SHk.news && SHk.news(S.place.name, buildDay(), bh.map(function(o){ return o.id; }))); }catch(e){ CK = null; }
     var emptied = !!(CK && CK.ranOut && TCk);
-    body.appendChild(speak(k, line || (emptied ? 'You took all the work this town had, mijo. The next job comes up in ' + TCk.words(CK.next).toLowerCase() + '. Ride the round, come back.' : full ? 'You carry ' + (SLOTS === 1 ? 'a job' : 'two jobs') + '. Drop one here, or take a new one and I will tear up the old.' : isNew ? 'New work came up since you were here. Talk to them yourself, the pay is theirs to say.' : 'These came to the board today and they are still waiting, mijo. Talk to them yourself, the pay is theirs to say.')));
+    /* JOBS 4 12/4 __THE_BIG_HOUSES_WAIT_FOR_A_NAME__ (VAMILY rule 506(b), Paolo 12/1: 'you're not getting their quest because the
+       important people don't think you're important enough to even talk to you'): at a big house whose bosses' work all waits for a
+       name (slices/bohemia_board_shelf.js waits: shut), the keeper says so from his face first; nothing of the big house is posted (its news is its bosses' too) */
+    var WS = null; try{ WS = window.BohemiaBoardShelf && BohemiaBoardShelf.waits ? BohemiaBoardShelf.waits(S.place.name, S.place.tier, buildDay()) : null; }catch(e){ WS = null; }
+    var shutSay = (WS && WS.shut && WS.words) ? WS.words.keeper_shut : null;   /* draft:true */
+    body.appendChild(speak(k, shutSay || line || (emptied ? 'You took all the work this town had, mijo. The next job comes up in ' + TCk.words(CK.next).toLowerCase() + '. Ride the round, come back.' : full ? 'You carry ' + (SLOTS === 1 ? 'a job' : 'two jobs') + '. Drop one here, or take a new one and I will tear up the old.' : isNew ? 'New work came up since you were here. Talk to them yourself, the pay is theirs to say.' : 'These came to the board today and they are still waiting, mijo. Talk to them yourself, the pay is theirs to say.')));
     S.held.map(heldRow).forEach(function(c){ acts.appendChild(heldAct(c)); });   /* __DROP_A_JOB_RIGHT_IN_THE_TOWN__: the jobs he is on, on top; __TWO_JOBS_AT_ONCE__: both, from the tap */
     setTimeout(function(){ heldFill(0); }, 150);
     bh.forEach(function(o){ acts.appendChild(clientAct(o, full && !jobsK())); });   /* full or not, a person can be talked to: a full board asks to swap */
@@ -6516,8 +6521,9 @@ function openB(k, line){
           if(bh.length > base) bl.appendChild(document.createTextNode(' · +' + (bh.length - base) + ' JOB')); }   /* said only when the board holds it: a new crew's floor can leave a friend's extra job unposted (measured: Caravans at Friendly, 2 people of a fortress's 3) */
         var rl = document.createElement('div'); rl.className = 'rail'; rl.innerHTML = '<i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><b></b>'; rl.querySelector('b').style.left = Math.max(0, Math.min(100, TB.score)) + '%'; bl.appendChild(rl);
         body.appendChild(bl); } }catch(e){}   /* draft */
-    try{ var WN = window.BohemiaBoardShelf && BohemiaBoardShelf.waits ? BohemiaBoardShelf.waits(S.place.name, S.place.tier, buildDay()) : null;   /* JOBS 11/18 __THE_BIG_WORK_WAITS_FOR_A_NAME__: the CLOUT that opens more of this board's work, said in numbers */
-      if(WN && WN.need){ var wn = document.createElement('div'); wn.className = 'slots waits'; wn.textContent = 'MORE WORK HERE AT ' + WN.need + ' ' + ((window.BohemiaRenown && BohemiaRenown.WORD) || 'FOLLOWERS') + ' \u00b7 YOU HAVE ' + (WN.have | 0); body.appendChild(wn); } }catch(e){}   /* draft; JOBS 2 11/22 __CLOUT_IS_FOLLOWERS__: the count's own word (rule 470(b)) */
+    try{ var WN = WS;   /* JOBS 11/18 __THE_BIG_WORK_WAITS_FOR_A_NAME__: the CLOUT that opens more of this board's work, said in numbers */
+      if(WN && WN.need){ var wn = document.createElement('div'), FW = (window.BohemiaRenown && BohemiaRenown.WORD) || 'FOLLOWERS'; wn.className = 'slots waits' + (WN.shut ? ' shut' : '');
+        wn.textContent = (WN.shut && WN.words && WN.words.line_shut) ? String(WN.words.line_shut).replace('{need}', WN.need).replace('{word}', FW).replace('{have}', WN.have | 0) : 'MORE WORK HERE AT ' + WN.need + ' ' + FW + ' \u00b7 YOU HAVE ' + (WN.have | 0); body.appendChild(wn); } }catch(e){}   /* draft; JOBS 2 11/22 __CLOUT_IS_FOLLOWERS__: the count's own word (rule 470(b)) */
     try{ if(CK && TCk){ var cl = document.createElement('div'); cl.className = 'slots clock'; cl.dataset.clock = CK.ranOut ? 'none' : (CK.next != null && CK.next <= CK.turn ? 'next' : 'turn');   /* __THE_ROUND_OF_THE_TOWNS__ */
         var txt = CK.ranOut ? TCk.say('none_left', CK.next) : (CK.next != null && CK.next <= CK.turn) ? TCk.say('next_job', CK.next) : TCk.say('new_board', CK.turn);
         if(isNew && !CK.ranOut){ var nb = document.createElement('b'); nb.textContent = TCk.say('new_since'); cl.appendChild(nb); cl.appendChild(document.createTextNode(' \u00b7 ')); }

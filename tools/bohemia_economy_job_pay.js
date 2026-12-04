@@ -91,7 +91,7 @@ function purse(quiet) {
         const r = order[i++ % order.length], m = Math.min(4.5, pm.from + (pm.to - pm.from) * Math.min(1, clout / pm.at));
         t += r.hours + between; const got = Math.round(r[key] * m);
         bats += got; inc[d] = (inc[d] || 0) + got;
-        clout += gain.civilian_contract_done + gain.fight_won_per_enemy * enemiesPerFight * r.fights;
+        clout += gain.civilian_contract_done + gain.fight_won * r.fights;   /* JOBS 4 12/4 (rule 506(e)): Battle Brothers' +5 a fight won, never a man */
       }
       bats -= BILL * men + wage * hired; day[d] = { bats: Math.round(bats), clout: Math.round(clout), men, jobs: i };
     }
@@ -146,7 +146,7 @@ function strong(quiet, opt) {
         const r = order[i++ % order.length], m = Math.min(pm.to, pm.from + (pm.to - pm.from) * Math.min(1, clout / pm.at)), n = count(r.skulls, S);
         const base = rule === 'was' ? r.was : rule === 'pay' ? r.pay : P.sized(r.pay, r.id, n, r.skulls).pay;
         t += r.hours + between; bats += Math.round(base * m);
-        clout += gain.civilian_contract_done + gain.fight_won_per_enemy * n * r.fights;
+        clout += gain.civilian_contract_done + gain.fight_won * r.fights;   /* JOBS 4 12/4 (rule 506(e)) */
       }
       bats -= BILL * men.length + men.slice(3).reduce((p, f) => p + W.wage(null, level(d, f)), 0);
       day[d] = { bats: Math.round(bats), S, men: men.length, n1: count(1, S), n2: count(2, S), n3: count(3, S), lv: level(d, 1) };

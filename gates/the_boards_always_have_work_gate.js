@@ -189,6 +189,9 @@ async function everyBoard(d, label) {
        opened and the shelf dealt nobody */
     const st = opened ? null : await sf.evaluate(() => { try { const w = BohemiaSettlement.where && BohemiaSettlement.where('board'); return { open: BohemiaSettlement.state.open || null, door: w ? Math.round(w.x) + ',' + Math.round(w.y) : null, acts: !!document.querySelector('#sbody .acts'), shelf: !!(window.BohemiaBoardShelf && BohemiaBoardShelf.ready()) }; } catch (e) { return { threw: String(e).slice(0, 60) }; } }).catch(e => ({ gone: String(e).slice(0, 60) }));
     const people = await sf.evaluate(() => [...document.querySelectorAll('#sbody .act.client')].map(b => b.textContent.replace(/\s+/g, ' ').trim().slice(0, 60)));
+    /* JOBS 4 12/4 (VAMILY rule 506(b), newer than 335): a big house whose bosses' work all waits for a name posts none of it, and its
+       keeper SAYS so from his face with the line under the board; that board is said, never empty */
+    const shut = await sf.evaluate(() => { const w = document.querySelector('#sbody .slots.waits.shut'), say = document.querySelector('#sbody .say'); return w ? { line: w.textContent, say: say ? say.textContent.replace(/\s+/g, ' ').trim().slice(0, 120) : null } : null; });
     const held = await sf.evaluate(() => ({ rows: [...document.querySelectorAll('#sbody .act.held')].map(b => b.dataset.held), ids: BohemiaSettlement.state.held.slice() }));
     const spoke = [];
     for (let i = 0; i < people.length; i++) {   /* by his title: a board re-dealt as the danger reads come in may have let him go (skipped, never a fail) */
@@ -201,15 +204,16 @@ async function everyBoard(d, label) {
       await P.waitForTimeout(200);
       if (!(await sf.evaluate(() => BohemiaSettlement.state.open === 'board' && !!document.querySelector('#sbody .act.client')))) await openBoard();
     }
-    rows.push({ name, opened, people, spoke, held, st });
+    rows.push({ name, opened, people, spoke, held, st, shut });
   }
   await fr.evaluate(() => { try { loopClose(); } catch (e) {} });
-  const empty = rows.filter(r => r.err || !r.opened || !r.people.length).map(r => r.name + (r.err ? ' (' + r.err + ')' : !r.opened ? ' (THE BOARD NEVER OPENED: ' + JSON.stringify(r.st) + ')' : ' (opened, nobody on it)'));
-  const mute = rows.filter(r => !(r.spoke || []).length || (r.spoke || []).some(s => !s || !s.says || !s.yes)).map(r => r.name + ': ' + JSON.stringify((r.spoke || []).filter(s => !s || !s.says || !s.yes)[0] || 'nobody spoke'));
+  const said = r => !!(r.shut && r.shut.say && /know your name/i.test(r.shut.say) && /\d/.test(r.shut.line));   /* JOBS 4: a shut big house, said */
+  const empty = rows.filter(r => r.err || !r.opened || (!r.people.length && !said(r))).map(r => r.name + (r.err ? ' (' + r.err + ')' : !r.opened ? ' (THE BOARD NEVER OPENED: ' + JSON.stringify(r.st) + ')' : ' (opened, nobody on it)'));
+  const mute = rows.filter(r => !((r.spoke || []).length || said(r)) || (r.spoke || []).some(s => !s || !s.says || !s.yes)).map(r => r.name + ': ' + JSON.stringify((r.spoke || []).filter(s => !s || !s.says || !s.yes)[0] || 'nobody spoke'));
   const total = rows.reduce((a, r) => a + (r.people ? r.people.length : 0), 0);
   const want = await fr.evaluate(BASES_WANT);
   const missing = want.names.filter(n => names.indexOf(n) < 0);
-  ok(label + ': every one of the ' + rows.length + ' home bases (' + want.names.length + ' on the map: ' + want.why + '), its board opened by a tap through the map\'s door, offers work (' + total + ' people: ' + rows.map(r => r.name + ' ' + (r.people ? r.people.length : 0)).join(', ') + ')',
+  ok(label + ': every one of the ' + rows.length + ' home bases (' + want.names.length + ' on the map: ' + want.why + '), its board opened by a tap through the map\'s door, offers work or, a big house before his name, says why (' + total + ' people: ' + rows.map(r => r.name + ' ' + (r.people ? r.people.length : 0) + (said(r) ? ' SHUT' : '')).join(', ') + ')',
     rows.length >= 13 && rows.length === want.names.length && !missing.length && empty.length === 0, (missing.length ? 'NOT REACHED: ' + missing.join(', ') + '; ' : '') + empty.join(', '));
   ok(label + ': every person tapped says his job, with Take it or the swap', mute.length === 0 && total > 0, mute.slice(0, 2).join(' | '));
   return rows;
@@ -275,10 +279,10 @@ async function oldSave() {
     for (let i = 0; i < 480; i++) { reads = await d.fr.evaluate(() => { const s = BohemiaJobDanger.state(); return { engine: s.engine, q: s.queue, busy: s.busy }; }); if (i > 4 && reads.engine && !reads.q && !reads.busy) break; await d.page.waitForTimeout(500); }
     const r5 = await d.fr.evaluate(() => { const SH = BohemiaBoardShelf, D = BohemiaJobDanger, day = loopDay() || 1; const places = SH.mapPlaces(day).map(p => Object.assign({}, p, { traits: ['raided'] }));
       const kept = []; SH.shelf().offers.filter(o => o.when === 'raided').forEach(o => places.forEach(p => { if (D.fits(o, p.name, day, [], 1) === false) kept.push(o.id + '@' + p.name); }));
-      return { floor: D.rampFloor(day), kept: kept.length, of: 4 * places.length, boards: places.map(p => [p.name, (SH.pick({ name: p.name, tier: p.tier }, day, { traits: ['raided'], held: LOOP.held.map(h => h.id), done: LOOP.doneIds || [], places }) || []).length]) }; });
+      return { floor: D.rampFloor(day), kept: kept.length, of: 4 * places.length, boards: places.map(p => [p.name, (SH.pick({ name: p.name, tier: p.tier }, day, { traits: ['raided'], held: LOOP.held.map(h => h.id), done: LOOP.doneIds || [], places }) || []).length, !!((SH.waits(p.name, p.tier, day) || {}).shut)]) }; });   /* JOBS 4 12/4 (rule 506(b)): a big house before his name is shut, its raid's work its bosses' */
     const w5 = await d.fr.evaluate(BASES_WANT);
-    ok('B5 THE MEASURED CASE: every place raided, the danger reads in (' + r5.kept + ' of ' + r5.of + ' raid jobs kept back by the floor ' + r5.floor + '): every board offers work (' + r5.boards.map(b => b[0] + ' ' + b[1]).join(', ') + '; ' + w5.names.length + ' on the map: ' + w5.why + ')',
-      reads && reads.engine && r5.boards.length >= 13 && r5.boards.length === w5.names.length && r5.boards.every(b => b[1] >= 1));
+    ok('B5 THE MEASURED CASE: every place raided, the danger reads in (' + r5.kept + ' of ' + r5.of + ' raid jobs kept back by the floor ' + r5.floor + '): every board offers work (' + r5.boards.map(b => b[0] + ' ' + b[1] + (b[2] ? ' SHUT' : '')).join(', ') + '; ' + w5.names.length + ' on the map: ' + w5.why + ')',
+      reads && reads.engine && r5.boards.length >= 13 && r5.boards.length === w5.names.length && r5.boards.every(b => b[1] >= 1 || b[2]));
     ok('B4 AN OLD SAVE: nothing threw', errsOf(d).length === 0, errsOf(d).slice(0, 2).join(' | '));
   } catch (e) { ok('B4/B5 measured', false, e && e.message); }
   finally { await d.close().catch(() => {}); }

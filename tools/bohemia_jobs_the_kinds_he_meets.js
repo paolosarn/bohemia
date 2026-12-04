@@ -6,7 +6,7 @@
    the valley's real places for campaign K7QM9X with each day's news (sick, market day, raided: dumped from the demo,
    records/BOHEMIA_JOBS_TWO_THE_VALLEY_PLACES_K7QM9X_11_27_26.json), the real rare roll and the real day's floor (rampFloor, rampReds,
    rareUp, sliced out of slices/bohemia_job_danger.js, never a copy), and the company's name growing the way BohemiaRenown counts it
-   (records/target/bb/renown.json: a job done 100, five a man beaten).
+   (records/target/bb/renown.json: a job done 25, five a fight won, three a day gone: Battle Brothers' own, rule 506(e), JOBS 4 12/4).
    THE STAND-IN, SAID ON ITS FACE: the read of a job is the fight's own AUTO measured by tools/bohemia_world_most_jobs_fit.js for a
    company like his on that day, by the job's skulls (weak day 1, early day 20, middling day 50, his five killers at day 90; straight
    lines between). The real reader plays each job's own enemies; this tool asks only which KINDS the boards post, and the floor
@@ -24,7 +24,7 @@ const SHELF_SRC = fs.readFileSync(path.resolve(ROOT, process.env.SHELF_SRC || 's
 const DANGER = fs.readFileSync(path.join(ROOT, 'slices/bohemia_job_danger.js'), 'utf8');
 const SH = J('records/target/BOHEMIA_BOARD_SHELF.json'), K = J('records/target/BOHEMIA_JOB_KINDS.json');
 const PLACES = J(process.env.KINDS_PLACES || 'records/BOHEMIA_JOBS_TWO_THE_VALLEY_PLACES_K7QM9X_11_27_26.json');
-const RENOWN = (J('records/target/bb/renown.json').gains || {}).value || { civilian_contract_done: 100, fight_won_per_enemy: 5 };
+const RENOWN = (J('records/target/bb/renown.json').gains || {}).value || { civilian_contract_done: 25, fight_won: 5, day: -3 };
 const CLOUT = J('records/target/bb/job_clout.json');
 const BUILT9 = ['haul-caravan', 'find-place', 'find-person', 'hunt-kind', 'clear-camp', 'carry', 'hold-defend', 'recover-return', 'patrol'];
 const SAY = { 'haul-caravan': 'escort a caravan', 'find-place': 'find a place', 'find-person': 'find a person', 'hunt-kind': 'hunt a kind', 'clear-camp': 'clear a camp', carry: 'carry', 'hold-defend': 'hold and defend', 'recover-return': 'recover and return', patrol: 'patrol' };
@@ -34,6 +34,7 @@ const doc = JSON.parse(JSON.stringify(SH)), have = {};
 doc.offers.forEach(o => { have[o.id] = 1; });
 ((K.board_people && K.board_people.rows) || []).forEach(o => { if (o && o.id && !have[o.id] && /\{pay\}/.test(o.says || '')) doc.offers.push(o); });
 if (CLOUT.needs && CLOUT.needs.value) doc.clout_needs = CLOUT.needs.value;
+['kinds', 'beasts', 'big_houses'].forEach(k => { if (CLOUT[k] && CLOUT[k].value) doc[{ kinds: 'clout_kinds', beasts: 'clout_beasts', big_houses: 'clout_big' }[k]] = CLOUT[k].value; });   /* JOBS 4 12/4 (rule 506(b)): the big houses wait for a name, as the page reads it */
 if (arg('--counts', '')) arg('--counts', '').split(',').forEach(kv => { const [k, v] = kv.split(':'); doc.counts[k] = +v; });   /* --counts camp:2,town:3 measures another board size */
 const byId = {}; doc.offers.forEach(o => { byId[o.id] = o; });
 
@@ -78,12 +79,13 @@ for (let day = 1; day <= DAYS; day++) {
   const kinds = {}, mix = [], offered = [];
   places.forEach(p => { const ks = boards[p.name].map(id => kindOf(byId[id])); ks.forEach(k => { kinds[k] = (kinds[k] || 0) + 1; if (firstDay[k] == null) firstDay[k] = day; });
     mix.push({ place: p.name, tier: p.tier, n: ks.length, kinds: [...new Set(ks)].length, ks, ids: boards[p.name].slice() }); boards[p.name].forEach(id => offered.push({ id, place: p.name })); });
+  if (day > 1) renown.score = Math.max(0, renown.score + (RENOWN.day || 0));   /* JOBS 4: the name fades a day, never under 0 */
   perDay.push({ day, clout: renown.score, total: offered.length, kinds, mix, sweat: ctx.__SWEAT_JOB || null });
   ctx.__SWEAT_JOB = null;
   if (day % 2 === 0) {   /* his run: one job done every two days, the best paying he would win */
     const pick = offered.map(x => Object.assign({ o: byId[x.id] }, x)).filter(x => cleanOf(x.o, day) >= DCFG.cut_one).sort((a, b) => (+b.o.pay || 0) - (+a.o.pay || 0) || (a.id < b.id ? -1 : 1))[0]
       || offered.map(x => Object.assign({ o: byId[x.id] }, x)).sort((a, b) => cleanOf(b.o, day) - cleanOf(a.o, day))[0];
-    if (pick) { done.push(pick.id); jobsDone++; renown.score += (RENOWN.civilian_contract_done || 100) + (RENOWN.fight_won_per_enemy || 5) * 6; log.push({ day, id: pick.id, kind: kindOf(pick.o), place: pick.place }); }
+    if (pick) { done.push(pick.id); jobsDone++; renown.score += (RENOWN.civilian_contract_done || 0) + (RENOWN.fight_won || 0) * 1.5; log.push({ day, id: pick.id, kind: kindOf(pick.o), place: pick.place }); }   /* JOBS 4 12/4 (rule 506(e)): Battle Brothers' +25 a job, +5 a fight won, about one and a half fights a job */
   }
 }
 /* the measures */

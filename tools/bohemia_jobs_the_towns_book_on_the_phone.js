@@ -15,7 +15,7 @@
 // --build E: THE BIG WORK WAITS FOR A NAME: a company at 200 CLOUT; a fortress's board with no two-skull work and its label; one job
 // played to the pay (+100 CLOUT); the same board again with the two-skull work open.
 // --build F (JOBS 2 11/22, rule 470(b)): CLOUT IS FOLLOWERS: the bar and the FEED's profile (opened with a finger) read the one count as
-// FOLLOWERS, on the glass, through a fight won (+15, the bar flickers up), five days' fade (-15) and a dropped job (-100).
+// FOLLOWERS, on the glass, through a fight won (+5, the bar flickers up; was +15, five a man, before rule 506(e)), five days' fade (-15) and a dropped job (-100).
 // node tools/bohemia_jobs_the_towns_book_on_the_phone.js --build A [--alpha] [--shapes phone_portrait,phone_landscape] [--out dir] [--tag t]
 'use strict';
 const fs = require('fs'), path = require('path');
@@ -397,7 +397,7 @@ async function walk(shape) {
         /* JOBS 2 11/22 __CLOUT_IS_FOLLOWERS__ (rule 470(b)): the company's name in the valley is its FOLLOWERS, one count, where he looks: the
            map's bar (read off the glass: what a finger at it would hit is it) and the FEED's own page, opened with a finger on the phone's
            feed (the company's profile, the way a social app says it). Then the game's own moves of the count: a fight won against three
-           (BohemiaRenown.fightWon, the call the map's fight-end hook makes, keyed once), five days on the map's clock and a step (the
+           (BohemiaRenown.fightEnd, the call the map's fight-end hook makes, keyed once: Battle Brothers' +5 a fight won, JOBS 4 12/4), five days on the map's clock and a step (the
            name fades, 3 a day), and a dropped job (cancel_contract, keyed by the job). Each time the bar and the profile read the count. */
         await fr.evaluate(() => { LOOP.held = []; LOOP.fighting = null; try { loopClose(); } catch (e) {} });
         const bar = async () => { await page.waitForTimeout(900); return fr.evaluate(() => { const e = document.querySelector('#bmtb .s.clout'); if (!e) return null; const r = e.getBoundingClientRect(), i = e.querySelector('i'), b = e.querySelector('b');
@@ -416,7 +416,7 @@ async function walk(shape) {
         await look('a new company');
         await fr.evaluate(() => { BohemiaRenown.add(245, 'the one shortcut: a company that has done some work', null); });
         await look('245');
-        const t0 = await score(); await fr.evaluate(() => BohemiaRenown.fightWon(3, 'jobs2-followers-' + Date.now()));
+        const t0 = await score(); await fr.evaluate(() => BohemiaRenown.fightEnd({ result: 'win', victory: true, dead: 3, fled: 0, alive: 0 }, 'jobs2-followers-' + Date.now()));
         let flick = null; for (let k = 0; k < 25 && !flick; k++) { await page.waitForTimeout(100); flick = await fr.evaluate(() => { const e = document.querySelector('#bmtb .s.clout'); return e && /\bup\b/.test(e.className) ? e.className : null; }); }
         row.flickUp = flick; row.fightGain = (await score()) - t0;
         if (shape === 'phone_portrait' || shape === 'phone_landscape') { row.png = path.relative(ROOT, path.join(OUTD, TAG + '_' + (shape === 'phone_portrait' ? 'upright' : 'sideways') + '_F_followers.png')); }
@@ -427,7 +427,7 @@ async function walk(shape) {
         const d0 = await score(); await fr.evaluate(() => BohemiaRenown.fromAct('cancel_contract', 'jobs2-followers-drop-' + Date.now())); row.drop = d0 - (await score());
         await look('a job dropped');
         row.ok = !!(row.feedOpened && row.seen.every(o => o.bar && o.bar.word === 'FOLLOWERS' && o.bar.n === o.score && o.bar.seen && o.bar.inGlass && o.prof && o.prof.n === o.score && /^\d+ FOLLOWERS$/.test(o.prof.text) && o.prof.inside && o.prof.seen && !o.prof.over) &&
-          row.seen[0].score === 0 && row.seen[1].score === 245 && row.fightGain === 15 && !!row.flickUp && row.fade === 15 && row.drop === 100);
+          row.seen[0].score === 0 && row.seen[1].score === 245 && row.fightGain === 5 && !!row.flickUp && row.fade === 15 && row.drop === 100);
       } catch (e) { row.err = String(e && e.message || e).slice(0, 200); }
       out.push(row);
       console.log('  ' + TAG + ' ' + shape + ' F CLOUT IS FOLLOWERS: ' + (row.err ? 'ERR ' + row.err : row.seen.map(o => o.at + ': ' + o.score + ' [bar ' + (o.bar ? o.bar.word + ' ' + o.bar.n + (o.bar.seen ? '' : ' COVERED') + (o.bar.inGlass ? '' : ' OFF THE GLASS') : 'NONE') + ' | feed ' + (o.prof ? o.prof.text + (o.prof.inside ? '' : ' OUT OF ITS CARD') + (o.prof.seen ? '' : ' COVERED') + (o.prof.over ? ' UNDER TYPE' : '') : 'NONE') + ']').join('; ') + '; fight +' + row.fightGain + (row.flickUp ? ' (flickered up)' : ' (no flicker)') + ', fade -' + row.fade + ', drop -' + row.drop + (row.ok ? ' OK' : ' NOT OK')));

@@ -160,7 +160,7 @@ doc = {
                "{pay} in the second; {crew} is the party that raided the place."),
     'version': 'board-shelf-10-18',
     'draft': True,
-    'counts': {'camp': 1, 'town': 2, 'fortress': 3, 'raided': 1, 'max': 4,
+    'counts': {'camp': 1, 'town': 2, 'fortress': 1, 'raided': 1, 'max': 4,
                'why': ("JOBS 3 12/1 (VAMILY rule 504(d), Paolo 12/1: 'in Battle Brothers there's 2 or 3 jobs max before you can't get any "
                        "more jobs, or I guess you could camp there for like 3 days'): Battle Brothers' own scripts (scripts/factions/"
                        "settlement_faction.nut, the coordinator's read): a town offers at most as many contracts at once as its size, small 1, "
@@ -174,7 +174,8 @@ doc = {
                        "Blogs), a village's few and a city's more. MEASURED (tools/bohemia_jobs_the_kinds_he_meets.js): at QUESTS QR-O's "
                        "camp 1, town 2, fortress 3 a camp had no choice and CLEAR A CAMP and PATROL were first offered on day 18; at camp 2, "
                        "town 3, fortress 4 every kind the map plays is on offer by day 6, the board still four at most (it fits the phone, "
-                       "row 737), a fortress's big work still waits for a name (rule 453), a raid still leaves one")},
+                       "row 737), a fortress's big work still waits for a name (rule 453), a raid still leaves one."
+                       " JOBS 4 12/4 (VAMILY rule 506(a)(b)): a fortress is a big house, and Battle Brothers' noble house holds one contract at a time, the next 3 days after the last (scripts/factions/noble_faction.nut isReadyForContract: no contract held and three days since), so ours is 1, and its bosses' work waits for PROFESSIONALS (records/target/bb/job_clout.json big_houses); was 3, a large town's.")},
     'refresh_days': 3,
     'refresh_why': "QUESTS QR-O's draft, one board per base per 3 map days; TUNING owns it",
     'pay_per_skull': PAY_PER_SKULL,

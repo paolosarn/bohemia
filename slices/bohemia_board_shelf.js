@@ -51,7 +51,7 @@
       doc.offers.forEach(function (o) { have[o.id] = 1; });
       more.forEach(function (o) { if (o && o.id && !have[o.id] && /\{pay\}/.test(o.says || '')) doc.offers.push(o); });
       return doc; }).catch(function () { return doc; })
-      .then(function (d) { return fetch('../records/target/bb/job_clout.json').then(function (r) { return r.json(); }).then(function (c) { if (d && c && c.needs && c.needs.value) d.clout_needs = c.needs.value; if (d && c && c.fade && c.fade.value != null) d.clout_fade = +c.fade.value; return d; }).catch(function () { return d; }); });   /* __THE_BIG_WORK_WAITS_FOR_A_NAME__ */
+      .then(function (d) { return fetch('../records/target/bb/job_clout.json').then(function (r) { return r.json(); }).then(function (c) { if (d && c && c.needs && c.needs.value) d.clout_needs = c.needs.value; if (d && c && c.kinds && c.kinds.value) d.clout_kinds = c.kinds.value; if (d && c && c.beasts && c.beasts.value) d.clout_beasts = c.beasts.value; if (d && c && c.big_houses && c.big_houses.value) d.clout_big = c.big_houses.value; if (d && c && c.words) d.clout_words = c.words; return d; }).catch(function () { return d; }); });   /* __THE_BIG_WORK_WAITS_FOR_A_NAME__ */
   }
   /* WORLD __THE_BOARD_GROWS_WITH_THE_DAYS__ (rule 255, 10/26): a place posts only what its day lets it post for the crew he has
      (WORLD's slices/bohemia_job_danger.js fits(): no job under the day's floor, at most the day's share of red ones); the reader
@@ -66,7 +66,23 @@
      read against the company's CLOUT (BohemiaRenown, this frame's or the map's). No reader or no file: nothing waits. WAITS keeps, per
      place, the least CLOUT that would open more of its work, for the board's one label. */
   function clout() { try { var R = root.BohemiaRenown || (root.parent && root.parent !== root && root.parent.BohemiaRenown); return R && R.score ? R.score() : null; } catch (e) { return null; } }
-  function needOf(o, tier) { var N = SHELF && SHELF.clout_needs && SHELF.clout_needs[tier]; return N ? (+N[String((o.skulls | 0) || 1)] || 0) : 0; }
+  /* JOBS 4 12/4 __THE_BIG_HOUSES_WAIT_FOR_A_NAME__ (VAMILY rule 506(a)(b)): a job's name is the most of three, all in job_clout.json:
+     its place's tier and skulls (a big house's bosses: 1050 at every skull, Battle Brothers' noble house), its kind (Break the ring and
+     Root out: 1500, Battle Brothers' break_siege_action and root_out_undead_action) and the animal it hunts (its Battle Brothers source:
+     an unhold's 700, a serpent's 450, its hunting_*_action). Kept per offer and tier for a shelf (rule 480(c): a deal asks it often) */
+  var NEED = { shelf: null, map: {} };
+  function needOf(o, tier) {
+    if (!SHELF) return 0;
+    if (NEED.shelf !== SHELF) NEED = { shelf: SHELF, map: {} };
+    var key = o.id + '@' + tier; if (NEED.map[key] != null) return NEED.map[key];
+    var N = SHELF.clout_needs && SHELF.clout_needs[tier], n = N ? (+N[String((o.skulls | 0) || 1)] || 0) : 0, KJ = kindsJK(), firm = !!KJ;
+    if (KJ) { var KN = SHELF.clout_kinds, k = KN ? kindOfJ(KJ, o) : null; if (k && +KN[k] > n) n = +KN[k];
+      var BN = SHELF.clout_beasts; if (BN && KJ.beastsOf) { try { KJ.beastsOf(o).forEach(function (b) { if (+BN[b] > n) n = +BN[b]; }); } catch (e) { firm = false; } } }
+    if (firm) NEED.map[key] = n;   /* the job kinds not in yet: asked again, never kept */
+    return n;
+  }
+  /* a big house: its bosses' work is shut to him until his name opens the least of it (the board posts none of it, the keeper says so) */
+  function bigHouse(tier) { return !!(SHELF && SHELF.clout_big && SHELF.clout_big === tier); }
   function cloutLevel(have) { if (have == null || !SHELF || !SHELF.clout_needs) return ''; var n = 0; Object.keys(SHELF.clout_needs).forEach(function (t) { var N = SHELF.clout_needs[t]; Object.keys(N).forEach(function (k) { if (have >= +N[k]) n++; }); }); return 'c' + n; }
   var WAITS = {};
   /* the board's line, worked out each time it is asked (JOBS 11/20: a board held whole from what it posted for its window never ran
@@ -74,10 +90,10 @@
   function waits(name, tier, day) {
     if (!SHELF || tier == null) return WAITS[String(name)] || null;
     var CL = clout(); if (CL == null || !SHELF.clout_needs) return null;
-    var TR = trust(String(name), day), need = 0;
+    var TR = trust(String(name), day), need = 0, open = 0;
     SHELF.offers.forEach(function (o) { if (o.when || (o.tiers || []).indexOf(tier) < 0 || (o.towns && o.towns.indexOf(String(name)) < 0) || !trusted(o, TR)) return;
-      var nd = needOf(o, tier); if (CL < nd) need = need ? Math.min(need, nd) : nd; });
-    return need ? { need: need, have: CL } : null;
+      var nd = needOf(o, tier); if (CL < nd) need = need ? Math.min(need, nd) : nd; else open++; });
+    return need ? { need: need, have: CL, shut: !open && bigHouse(tier), words: SHELF.clout_words || null } : null;   /* JOBS 4 __THE_BIG_HOUSES_WAIT_FOR_A_NAME__: shut, the big house's bosses will not talk */
   }
   /* JOBS 2 11/26 __THE_WORK_FOLLOWS_WHAT_IS_SHORT__ (rule 485(b)): the map's read of what the valley is short of (BohemiaJobKinds.short,
      the valley's own ledger), from a board's page or the map's own */
@@ -97,8 +113,12 @@
   function kindOfJ(KJ, o) { try { return KJ.kindOf(o); } catch (e) { return null; } }
   /* how many jobs of a kind the shelf holds (counted once a shelf): the scarce kinds are dealt first */
   var KHELD = { shelf: null, n: 0, map: null };
-  function kindsHeld(KJ, k) { if (!SHELF) return 0; if (KHELD.shelf !== SHELF || KHELD.n !== SHELF.offers.length) { KHELD = { shelf: SHELF, n: SHELF.offers.length, map: {} };
-      SHELF.offers.forEach(function (o) { var x = kindOfJ(KJ, o); if (x) KHELD.map[x] = (KHELD.map[x] || 0) + 1; }); } return KHELD.map[k] || 0; }
+  /* JOBS 4 12/4 __THE_BIG_HOUSES_WAIT_FOR_A_NAME__: counted among the offers his name can be given (a kind's or an animal's floor, any
+     place's): MEASURED on the demo, a new crew's open hunts were five of nine, the pass still ranked hunting the most plentiful kind and
+     dealt it last, and no hunt was on any board by day 13 */
+  function kindsHeld(KJ, k) { if (!SHELF) return 0; var CL = clout(), lv = CL == null ? 'any' : [SHELF.clout_kinds, SHELF.clout_beasts].reduce(function (t, M) { Object.keys(M || {}).forEach(function (q) { if (CL >= +M[q]) t++; }); return t; }, 0);   /* the floors his name has passed */
+    if (KHELD.shelf !== SHELF || KHELD.n !== SHELF.offers.length || KHELD.lv !== lv) { KHELD = { shelf: SHELF, n: SHELF.offers.length, lv: lv, map: {} };
+      SHELF.offers.forEach(function (o) { var x = kindOfJ(KJ, o); if (x && (CL == null || (CL >= needOf(o, '') && (o.tiers || []).some(function (t) { return !bigHouse(t) || CL >= needOf(o, t); })))) KHELD.map[x] = (KHELD.map[x] || 0) + 1; }); } return KHELD.map[k] || 0; }   /* a big house's work counts once it would talk to him */
   function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
   /* a copy that is safe to hand around: {crew} said, the client copied */
   function said(o, crew) {
@@ -186,7 +206,10 @@
       var onOffer = {}; order.forEach(function (p) { (own[p.name] || []).slice(0, want[p.name]).forEach(function (o) { var k = kindOfJ(KJd, o); if (k) onOffer[k] = 1; }); });
       var nine = {}; SHELF.offers.forEach(function (o) { var k = kindOfJ(KJd, o); if (k && !onOffer[k] && KJd.built(k) && !legsK(k) && k !== 'clear-crew') nine[k] = 1; });
       var offerN = function (k) { var n = 0; order.forEach(function (p) { (own[p.name] || []).slice(0, want[p.name]).forEach(function (o) { if (kindOfJ(KJd, o) === k) n++; }); }); return n; };
-      Object.keys(nine).sort(function (a, b) { return kindsHeld(KJd, a) - kindsHeld(KJd, b) || (a < b ? -1 : 1); }).forEach(function (k) {
+      /* JOBS 4 12/4: the order turns with the window (MEASURED on the demo: with the big houses shut to a new crew, eight kinds fit its
+         boards and the ninth was the same one left out every window, hunting or clearing a camp; now the one left out leads the next) */
+      var nineK = Object.keys(nine).sort(function (a, b) { return kindsHeld(KJd, a) - kindsHeld(KJd, b) || (a < b ? -1 : 1); }), turnK = nineK.length ? Math.floor(day / (SHELF.refresh_days || 3)) % nineK.length : 0;
+      nineK.slice(turnK).concat(nineK.slice(0, turnK)).forEach(function (k) {
         /* three tries, the gentlest first: an empty slot or a last job that repeats a kind on its board or is played by legs (never news,
            never the town's own person); then, as a last resort, a board's last job (never its first) whose kind is on offer at another
            place too (MEASURED on the demo: in the first days every board was its market day's work and its own person, and hunting was
@@ -340,6 +363,10 @@
       CL = clout(), waiting = [], waitNeed = 0;
     if (CL != null) ordinary = ordinary.filter(function (o) { var nd = needOf(o, tier); if (CL >= nd) return true; waiting.push(o); waitNeed = waitNeed ? Math.min(waitNeed, nd) : nd; return false; });   /* __THE_BIG_WORK_WAITS_FOR_A_NAME__ */
     WAITS[String(place.name)] = waiting.length ? { need: waitNeed, have: CL } : null;
+    /* JOBS 4 12/4 __THE_BIG_HOUSES_WAIT_FOR_A_NAME__ (rule 506(b)): everything a big house posts is its bosses' (Battle Brothers' castles post
+       no village contracts): its raid's work and its news's wait for the same name as its own (MEASURED on the demo: a market day's job
+       took a big house's one slot, so the bosses' own work never showed even at PROFESSIONALS) */
+    var bossesOpen = function (o) { return !bigHouse(tier) || CL == null || CL >= needOf(o, tier); };
     if (opt.kind && KJ) {   /* __EVERY_KIND_HE_MEETS__: the valley's pass asks a place for one job of a kind, its least dangerous */
       var ofK = ordinary.filter(function (o) { return kindOfJ(KJ, o) === opt.kind && free(o); }), had = out.length;
       [1, 2, 3, 4, 5].forEach(function (sk) { if (out.length > had) return; take(ofK.filter(function (o) { return Math.min(5, (o.skulls | 0) || 1) === sk; }), had + 1); });   /* JOBS 3 __THE_ROUND_OF_THE_TOWNS__: the least dangerous it can post, one skull up when the gentlest is a giant not up this turn */
@@ -347,7 +374,7 @@
     if (opt.reserve) { take(ordinary, upto != null ? upto : out.length + 1); return out; }   /* __A_JOB_HAS_ONE_DOOR__: the place's next, past its board's count */
     var own = ordinary.filter(function (o) { return !!o.towns; });   /* JOBS 11/11 (rule 425): a job that fits its town is posted there only, and the town's own person asks first, one of them */
     if (traits.indexOf('raided') >= 0) {   /* the raid leaves one job, and it is the crew that hit it */
-      var raid = all.filter(function (o) { return o.when === 'raided'; });
+      var raid = all.filter(function (o) { return o.when === 'raided' && bossesOpen(o); });
       take(raid, C.raided || 1);
       /* PLUMBER 3 (rule 335): the crew that hit it past what the day lets his company take (all four raid jobs are fights of three
          to six men; a new crew of three reads every one under day ten's floor), the place's own ordinary work stands instead */
@@ -367,7 +394,7 @@
     var oneOwnTurn = n === 1 && own.length > 0 && win % 2 === 0;
     if (oneOwnTurn) askOwn(Math.floor(win / 2));
     ['sickness', 'market_day'].forEach(function (t) {   /* what is happening here asks first */
-      if (traits.indexOf(t) >= 0) take(all.filter(function (o) { return o.when === t && trusted(o, TR); }), Math.min(n, out.length + 1));   /* __THE_TOWN_REMEMBERS__: the news's work is trusted the same */
+      if (traits.indexOf(t) >= 0) take(all.filter(function (o) { return o.when === t && trusted(o, TR) && bossesOpen(o); }), Math.min(n, out.length + 1));   /* __THE_TOWN_REMEMBERS__: the news's work is trusted the same */
     });
     if (n > 1) askOwn(win);
     var SJ = shortJK();   /* __THE_WORK_FOLLOWS_WHAT_IS_SHORT__: what the valley is short of asks next: one job that brings it */
@@ -387,7 +414,7 @@
           var c = Q && Q.state === 'read' ? +Q.clean : 0; if (c > bc) { bc = c; best = o; } });
         if (best) { out.push(said(best, opt.crew)); return out; }
       }
-      if (waiting.length) {   /* __THE_BIG_WORK_WAITS_FOR_A_NAME__: a place whose every job waits for a name posts its least dangerous one (rule 335) */
+      if (waiting.length && !bigHouse(tier)) {   /* __THE_BIG_WORK_WAITS_FOR_A_NAME__: a place whose every job waits for a name posts its least dangerous one (rule 335); JOBS 4 (rule 506(b), newer): never a big house's, its bosses do not talk to a nobody */
         var lw = waiting.filter(function (o) { return !seen[o.id] && !taken[o.id] && held.indexOf(o.id) < 0; }).sort(function (x, y) { return ((x.skulls | 0) || 1) - ((y.skulls | 0) || 1) || (x.id < y.id ? -1 : 1); })[0];
         if (lw) { out.push(said(lw, opt.crew)); return out; }
       }

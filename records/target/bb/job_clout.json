@@ -6,7 +6,8 @@
  "needs": {
   "value": {
    "fortress": {
-    "2": 250,
+    "1": 1050,
+    "2": 1050,
     "3": 1050
    },
    "town": {
@@ -19,12 +20,27 @@
   "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz bb_all/0724_Factions and Relations.txt; bb_all/1679_Renown.txt",
   "quote": "Contracts found here are given out by the Noble House and require completing an ambition to reach Professional Renown (1050) to unlock.",
   "quote2": "The higher your Renown, the higher the reward from Contracts and the more difficult Contracts people will entrust you",
-  "why": "the wiki's 1050 for a fortress's three-skull work (its noble work); ours on the wiki's second line: a fortress's two-skull work and any town's or camp's three-skull work wait for 250, the wiki's Recognized (our SEEN AROUND), about three jobs done. A fortress's one-skull work and every job a town's news brings ask no name."
+  "why": "JOBS 4 12/4 (rule 506(b)): a fortress's work, every skull, waits for the wiki's 1050 (its noble work: big_houses below); any town's or camp's three-skull work waits for 250, the wiki's Recognized (our SEEN AROUND), about nine jobs done at Battle Brothers' pace (rule 506(e)). Every job a place's news brings asks no name. Was (JOBS 11/18): a fortress's one-skull work open to anybody and its two-skull work at 250."
  },
- "fade": {
-  "value": 3,
-  "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz bb_all/1679_Renown.txt",
-  "quote": "Daily Renown Decay -3",
-  "why": "JOBS 11/20 (rule 461, the handoff's next job): Battle Brothers' Renown fades three a day, so a company that stops working is forgotten and the big work waits again. Ours: every day that passes takes 3 CLOUT (never under 0), counted on the map's own clock (slices/bohemia_job_kinds.js __A_NAME_FADES__, through BohemiaRenown.add). A job done is +100 here (renown.json), so a day's fade is a thirty-third of a job, against Battle Brothers' eighth (+25 a contract): the same direction, gentler; TUNING's to move."
+ "big_houses": {
+  "value": "fortress",
+  "by": "JOBS 4 12/4 (VAMILY rule 506(b), Paolo 12/1: 'the biggest, most important cities, the castle cities... you can't even get their quest until your renown, your clout, is at a certain level... You can still pull up to the city, do everything else, but you're not getting their quest because the important people don't think you're important enough to even talk to you')",
+  "why": "a fortress is the wiki's fortified settlement, held by one of the powers that run Vegas: every job its bosses post waits for PROFESSIONALS (needs.fortress: 1050 at every skull), Battle Brothers' noble house, whose contracts open with the ambition 'Make Nobles Aware' ('Become known as Professional (1050 renown) to attract the attention of noble houses', scripts/ambitions/ambitions/make_nobles_aware_ambition.nut); until then the board's keeper says so from his mouth and the board posts none of the bosses' work (rule 335's last job is not posted at a big house: rule 506 is newer); everything a big house posts is its bosses' (Battle Brothers' castles post no village contracts), its raid's work and its news's too, so a nobody's big house board is empty and its keeper says why; trade and hiring are never shut; a town and a camp serve anybody. Once open, a big house offers one job at a time, the next 3 days after (noble_faction.nut isReadyForContract: no contract held and 3 days since the last; town_clock.json most_at_once.fortress 1)."
+ },
+ "kinds": {
+  "value": {"siege": 1500, "root-out": 1500},
+  "source": "Battle Brothers' own contract actions (ninkjin/battle-brothers-scripts scripts/factions/contracts/, read 12/4): break_siege_action.nut and root_out_undead_action.nut post nothing while getBusinessReputation() < 1500",
+  "why": "JOBS 4 12/4 (rule 506(a)): our Break the ring (siege, Battle Brothers' Break Siege) and Root out (root-out, its Root Out Undead) wait for 1,500 wherever they are posted; the wiki's other big war jobs have no kind of ours yet"
+ },
+ "beasts": {
+  "value": {"bears": 700, "bison": 700, "bulls": 700, "camels": 700, "goats": 700, "horses": 700, "jaguars": 450, "lions": 450, "llamas": 700, "longhorns": 700, "mammoths": 700, "sabres": 450, "shrub_oxen": 700, "sloths": 700, "stilts": 700},
+  "source": "Battle Brothers' own hunting actions (scripts/factions/contracts/, read 12/4): hunting_unholds_action.nut 700, hunting_serpents_action.nut 450 (hunting_alps 350; hexen 900, lindwurms and schrats 1,500 have no beast of ours yet); every lab beast's Battle Brothers source is BESTIARY's (records/target/bb/bohemia_enemies.json rows 'from': unhold or serpent); wolves, hyenas, dogs and coyotes (dire wolves, webknechts) wait on nothing",
+  "why": "JOBS 4 12/4 (rule 506(a)): a hunt waits for the name its animal's Battle Brothers source waits for (BohemiaJobKinds.beastsOf: the job's own foe, its legs' or its kind's legs')"
+ },
+ "words": {
+  "keeper_shut": "Los jefes here don't talk to a crew nobody knows. Come back when people know your name.",
+  "line_shut": "THE BOSSES TALK AT {need} {word} \u00b7 YOU HAVE {have}",
+  "draft": true,
+  "_about": "JOBS 4 12/4 (rule 506(b), rule 454(a) draft words): the big house's keeper, from his face on its board, when its bosses' work waits for a name; and the line under the board"
  }
 }

@@ -41551,7 +41551,10 @@ window.addEventListener('message', function(ev){
 /* AND THE MAP COMES HOME FROM A FIGHT AT THE SPEED HE HAD (TUNING's change 2c): PAUSE was dropped at the bell (44a, the
    valley does not run on while he fights); a fight he finished hands the pad back as he left it */
 window.addEventListener('message', function(ev){ var d = ev && ev.data; if(!d || d.type !== 'BOHEMIA_CITY_COMBAT_END') return;
-  /* __CLOUT__ (RUN TWO [the camp and the retinue], rule 151(d)): a fight won raises the company's name, five a man beaten (draft, TUNING) */
+  /* __CLOUT__ (RUN TWO [the camp and the retinue], rule 151(d)): a fight won raises the company's name (draft, TUNING).
+     JOBS 4 12/4 __RENOWN_AT_BATTLE_BROTHERS_PACE__ (rule 506(e)): no longer five a man beaten: Battle Brothers' own end of a fight
+     (engine/bohemia_renown.js fightEnd, renown.json gains): won +5, won against a place +10 in its place, a run for the edge or a
+     fight lost -15, a pull-back from the lineup nothing */
   /* __EVERY_FIGHT_WON_COUNTS__ (JOBS 11/20, rule 461; the card's 'Your name: about +N CLOUT' against a job played on AUTO): the key
      that keeps one fight from paying twice was the fight's map spot, and a job's fight sends it as an object ({gx, gy}), so every
      key read 'fight:[object Object]' and only the company's FIRST won fight ever paid its five a man (measured on the demo: a job's
@@ -41561,7 +41564,7 @@ window.addEventListener('message', function(ev){ var d = ev && ev.data; if(!d ||
      caravan raided, counted once by its party in the camp book (BohemiaCamp.did('raid', id)) */
   try{ var oc4 = d.outcome || {}, st4 = String(FIGHT_STAMP || ''), pid4 = /^party:/.test(st4) ? st4.slice(6).split('@')[0] : null;
     if(pid4 && (oc4.victory || oc4.result === 'win') && window.__RAIDED_CARAVAN && window.__RAIDED_CARAVAN[pid4] && window.BohemiaCamp && BohemiaCamp.did) BohemiaCamp.did('raid', pid4); }catch(_e){}
-  try{ var oc = d.outcome || {}; if(window.BohemiaRenown && (oc.victory || oc.result === 'win') && !((oc.alive | 0) > 0)) BohemiaRenown.fightWon((oc.dead | 0) + (oc.fled | 0), FIGHT_STAMP || (d.at && typeof d.at === 'object' ? JSON.stringify(d.at) : d.at) || Date.now()); }catch(_e){}
+  try{ var oc = d.outcome || {}; if(window.BohemiaRenown) BohemiaRenown.fightEnd(oc, FIGHT_STAMP || (d.at && typeof d.at === 'object' ? JSON.stringify(d.at) : d.at) || Date.now(), { place: FIGHT_AT_PLACE }); }catch(_e){}
   setTimeout(function(){ try{ if(TRAVEL_SPEED === 0) travelSpeedSet(TRAVEL_SPEED_LAST || 1); window.__RESUMED_AFTER_FIGHT = (window.__RESUMED_AFTER_FIGHT | 0) + 1; }catch(_e){} }, 0); });
 /* ==== /__THE_FIRST_TAP_GOES_SOMEWHERE__ + __LOOK_BEFORE_YOU_FIGHT__ ==== */
 
@@ -61901,6 +61904,7 @@ function ctAmbitionBark(now){
             'ambition kept: ' + CT_AMBITION, 'ambition:' + CT_AMBITION,
             (typeof DAY !== 'undefined' && DAY.day) ? DAY.day : 0);
         } catch (_e) {}
+        try { if (window.BohemiaRenown) BohemiaRenown.gain('ambition', 'ambition:' + CT_AMBITION); } catch (_e) {}   /* JOBS 4 __RENOWN_AT_BATTLE_BROTHERS_PACE__: Battle Brothers' 'Ambition Completed +100' */
         BARK.p = d.p; BARK.at = d.at; BARK.text = line;
         BARK.until = now + barkHold(line);
         try { window.__AMBITION_DONE = { id: CT_AMBITION, reward: BohemiaAmbitions.REWARD }; } catch (_e) {}
@@ -65932,6 +65936,10 @@ function vbZoneGround(m, G, FK, TR){
 /* __EVERY_FIGHT_WON_COUNTS__ (JOBS 11/20): each fight handed over gets its own stamp (its why and the moment), the key its CLOUT is
    paid under when it ends; a card first and ENGAGE after hand it over twice, and the second stamp is the fight's */
 var FIGHT_STAMP = null;
+/* JOBS 4 12/4 __RENOWN_AT_BATTLE_BROTHERS_PACE__ (rule 506(e)): a fight handed over against a place (msg.place: a job's place put
+   down, a camp cleared, a seat taken) pays the place's row when it is won, in place of a fight's (Battle Brothers' tactical_state.nut,
+   ReputationOnVictoryVSLocation); stamped with the fight, like its key */
+var FIGHT_AT_PLACE = false;
 /* WHAT THE ONE DOOR STAMPS ON THE CELL A FIGHT STARTS ON: the place standing there, else its ground, zone and street. One function,
    owned by the door (WORLD THIRTEEN's three stamps, moved here whole by CAMP FOUR 11/27 under rule 495(b) so nothing copies them):
    cityHandOver calls it for every fight, and the camp's board ask (campBoardAsk) calls it so the camp stands on the board a fight
@@ -65959,7 +65967,7 @@ function doorStampsTheCell(msg){
   return msg;
 }
 function cityHandOver(msg, skin){
-  try{ if(msg && msg.type === 'BOHEMIA_CITY_ENCOUNTER') FIGHT_STAMP = String(msg.why || 'fight') + '@' + Date.now(); }catch(_e){}
+  try{ if(msg && msg.type === 'BOHEMIA_CITY_ENCOUNTER'){ FIGHT_STAMP = String(msg.why || 'fight') + '@' + Date.now(); FIGHT_AT_PLACE = !!msg.place; } }catch(_e){}   /* __RENOWN_AT_BATTLE_BROTHERS_PACE__ */
   /* BESTIARY 6 12/1 (VAMILY rule 502(b): 'every way into a fight sizes the enemy to his company's power', engine/bohemia_band_stands.js): ONE
      DOOR, ONE MATH. An encounter handed with only a head count and no party (the street's crews, a crew that bumps him) reached the fight
      as that many brigands and never read his company; it is the map's party math here, a crew that came for him (ctx.comes), never fewer
@@ -71754,7 +71762,8 @@ function raidTake(name){
   RAID_FIGHTING = name; RAID_TAKING = name;
   var ok = false;
   try{ ok = cityHandOver({ type: 'BOHEMIA_CITY_ENCOUNTER', label: 'Taking ' + name, faction: name, draft: true,
-    roster: roster, party: party, street: true, why: 'take:' + name, at: { x: seat.x, y: seat.y, gx: seat.x, gy: seat.y } }); }catch(_e){ ok = false; }
+    roster: roster, party: party, street: true, why: 'take:' + name, place: true,   /* JOBS 4 __RENOWN_AT_BATTLE_BROTHERS_PACE__: a seat taken is a place put down */
+    at: { x: seat.x, y: seat.y, gx: seat.x, gy: seat.y } }); }catch(_e){ ok = false; }
   if(!ok){ RAID_FIGHTING = null; RAID_TAKING = null; if(!mineOpen) H.closeRaid(rec, { base: name, outcome: 'held', day: DAY.day, how: 'moot' }); return { applied: false, reason: 'NO_FIGHT' }; }
   raidSay('We are at the gate of ' + name + '. Take it.');
   return { applied: true };

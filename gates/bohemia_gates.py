@@ -2520,13 +2520,13 @@ GATES = [
      'phone, the demo and the alpha, upright and sideways, every job with a fight in the dark: the crowd rolled is the card\'s '
      '(records/BOHEMIA_JOBS_THE_CARD_READS_THE_NIGHT_11_20_26.md).', True),
     ('EVERY FIGHT WON COUNTS', ['node', 'gates/every_fight_won_counts_gate.js'],
-     'JOBS 11/20, rules 461, 441: a won fight pays five CLOUT a man beaten, keyed by the hand-over that started it; it was keyed by the '
+     'JOBS 11/20, rules 461, 441 (RE-AIMED JOBS 4 12/4, rule 506(e): a won fight pays Battle Brothers\' +5, a place +10, a retreat -15): a won fight pays its CLOUT, keyed by the hand-over that started it; it was keyed by the '
      'fight\'s map spot, sent as an object, so only the company\'s first won fight ever paid; on the phone, the demo and the alpha, '
      'upright and sideways, jobs played on AUTO by a finger pay the card\'s CLOUT, job after job '
      '(records/BOHEMIA_JOBS_EVERY_FIGHT_WON_COUNTS_11_20_26.md).', True),
     ('A NAME FADES', ['node', 'gates/a_name_fades_gate.js'],
      'JOBS 11/20, rules 461, 441: Battle Brothers\' Daily Renown Decay -3: every day the map\'s clock passes takes 3 CLOUT, never under '
-     '0 (job_clout.json fade), and the big work waits again; the board works out its own line; and a new game forgets the towns\' bars, '
+     '0 (renown.json gains.day since JOBS 4 12/4), and the big work waits again; the board works out its own line; and a new game forgets the towns\' bars, '
      'the pushed-away clients, the settled queue and the fade\'s day (a new company is a stranger); on the phone, the demo and the alpha, '
      'both ways (records/BOHEMIA_JOBS_A_NAME_FADES_11_20_26.md).', True),
     ('A HUNT FITS THE CREW', ['node', 'gates/the_hunt_fits_the_crew_gate.js'],
@@ -10235,6 +10235,16 @@ GATES = [
      "valley still works; D4 the words; D5 a posted job stays posted; D6 MUTATION (the takes out of the shelf, the board refills at once); on the demo "
      "P1 a town emptied by real taps: no one on the board, the keeper and the line say when the next comes; P2 his map's held finger; P3 the clock moved "
      "past the cooldown: one person, NEW SINCE YOU WERE HERE; P4 nothing threw (records/BOHEMIA_JOBS_THREE_THE_JOBS_RUN_OUT_12_1_26.md). About 1 min", True),
+    ('THE NAME AT BATTLE BROTHERS PACE', ['node', 'gates/the_name_at_battle_brothers_pace_gate.js'],
+     "JOBS 4 gate, 12/4 (VAMILY rule 506(e) then (b), Paolo 12/1: 'are we scaling it the same way or is it fucked up' and 'you're not getting their quest "
+     "because the important people don't think you're important enough to even talk to you'). R1 renown.json's gains are the wiki's Renown table row for row "
+     "(bb_all/1679, read out of the tarball); R2 the engine run: a fight won +5, a place +10 in its place, a retreat or a lost fight -15, a pull-back 0, a job +25, "
+     "poorly -25, failed -75, dropped -100, sold out -200, an ambition +100; R3 the hooks in the files; R4 a settled job run in the job kinds' own file; R5 the "
+     "pace: PROFESSIONALS after about Battle Brothers' count of jobs (38 against 39; was 9); H1 the data: a fortress's every skull 1050, siege and root-out 1500, "
+     "the lab beasts by their Battle Brothers source, one job at a time; H2 the deal run over 30 days at 0, 1100, 1499/1500 and 699/700; H3 PLANTED both ways; "
+     "H4 the town screen; P1 on his phone, the demo and the alpha: a new company at a big house hears 'come back when people know your name' from the keeper, "
+     "a town serves him, at PROFESSIONALS the big house is open one job at a time; P2 nothing threw "
+     "(records/BOHEMIA_JOBS_FOUR_RENOWN_AT_BATTLE_BROTHERS_PACE_12_4_26.md). About 3 min", True),
     ('THE TIME OF NIGHT', ['node', 'gates/the_time_of_night_gate.js'],
      "WORLD 19 gate, 11/30 (WORLD 17's NEXT: 'lit at dusk, most houses dark past one in the morning, the gangs' blocks and the Strip on all night, the fires last "
      "longest'; rules 485(a), 482(b), 480(c), 495). The map's one lights picture keeps the hour, edited in place a budget a frame (no repaint, no second layer). "

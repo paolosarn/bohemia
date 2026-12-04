@@ -69,7 +69,7 @@ function files(K, PM, REN, TABLE, KS, SH, SS, ENG, tag) {
   ok('N3' + tag + ' every felt number is TUNING\'s: the shares are the contract\'s split, the twist, the run\'s pay and a place\'s CLOUT in section Y', n3,
     'root out ' + JSON.stringify(shares('root-out')) + ' split 2 ' + sp['2'] + ', ring ' + JSON.stringify(shares('siege')) + ' split 3 ' + sp['3'] + ', place_destroyed ' + g + ', table ' + rowOf('renown.place_destroyed'));
   const n4 = [/A = L\.go === 'again' \?/.test(KS), /L\.round \? \{ x: town\.x, y: town\.y \} : prev/.test(KS), /if \(L\.clout\) \{ var cg = cloutOf\(L\.clout\)/.test(KS), /trip: trip, asks: asks,/.test(KS),
-    /JA\.asks\(o, S\.place\.name\)/.test(SS), /\(!o\.towns \|\| o\.towns\.indexOf\(String\(place\.name\)\) >= 0\)/.test(SH), /if \(own\.length\) \{[^\n]*__THE_TOWNS_PEOPLE_TAKE_TURNS__/.test(SH) && /take\(\[ro\[q\]\], Math\.min\(n, out\.length \+ 1\), true\)/.test(SH)];   /* JOBS 2 11/28: a town's own people take turns asking first */
+    /JA\.asks\(o, S\.place\.name\)/.test(SS), /\(!o\.towns \|\| o\.towns\.indexOf\(String\(place\.name\)\) >= 0\)/.test(SH), /__THE_TOWNS_PEOPLE_TAKE_TURNS__/.test(SH) && /var askOwn = function \(turn\) \{ if \(!own\.length\) return;/.test(SH)   /* JOBS 4 12/4: re-aimed to JOBS 3's askOwn (red on main since 12/2) */ && /take\(\[ro\[q\]\], Math\.min\(n, out\.length \+ 1\), true\)/.test(SH)];   /* JOBS 2 11/28: a town's own people take turns asking first */
   ok('N4' + tag + ' the code reads them: again and round, a place\'s CLOUT, the card\'s asks, a town\'s own jobs at that town and first', n4.every(Boolean), n4.map(b => b ? 1 : 0).join(''));
 }
 const K = J('records/target/BOHEMIA_JOB_KINDS.json'), PM = J('records/target/bb/party_math.json'), REN = J('records/target/bb/renown.json');
@@ -118,7 +118,7 @@ function redeal(src, memo) {
 }
 { const src = T('slices/bohemia_board_shelf.js'); const a = redeal(src, true), b = redeal(src, false);
   ok('N6 a posted job stays posted (EYES row 610): the day turns inside the window and the towns\' news changes, the crew changes, a job is taken elsewhere, and every posted job the floor still lets through stands; with the memory planted off they vanish',
-    a.dayLost === 0 && a.dayKept >= 20 && a.lost === 0 && a.kept >= 10 && b.dayLost > 0,
+    a.dayLost === 0 && a.dayKept >= 12 && a.lost === 0   /* JOBS 4 12/4 (rule 506): a fortress posts one at a time, fewer jobs to keep (19 measured); was 20 at three */ && a.kept >= 10 && b.dayLost > 0,
     'the day turning: kept ' + a.dayKept + ', lost ' + a.dayLost + '; the crew changing: kept ' + a.kept + ', lost ' + a.lost + ' (' + a.off + ' off by the floor, rule 255); planted: the day turning lost ' + b.dayLost); }
 let pay = false; try { cp.execFileSync('node', [path.join(ROOT, 'tools/bohemia_economy_job_pay.js'), '--check'], { stdio: 'ignore' }); pay = true; } catch (e) { pay = false; }
 ok('N5 every pay is ECONOMY\'s bake', pay);
