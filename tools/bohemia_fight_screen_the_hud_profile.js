@@ -5,6 +5,7 @@
    For SECS seconds (default 12): every call of hud() timed (count, mean, worst, over 8 ms) and a CPU profile of the page, summed by
    function under hud() (self time), and the frame loop's whole share (frame(), draw()).
    node tools/bohemia_fight_screen_the_hud_profile.js <out>        writes <out>/hud.json
+   SIDE=1 the phone on its side; SHEET=1 his man's sheet held open; NOAUTO=1 his turn held (no AUTO); SEED, KIND the board
    ========================================================================== */
 'use strict';
 const fs = require('fs'), path = require('path');
@@ -28,7 +29,9 @@ const NAMES12 = ['YOU', 'DESI', 'RAUL', 'LUPE', 'CHUY', 'MARISOL', 'TEO', 'BREND
   /* hud() timed by the page's own binding (a top-level function: every caller reaches it by name) */
   await d.page.evaluate(() => { const H = window.__HUD = { n: 0, ms: 0, max: 0, over8: 0, t: [] }; const f = hud;
     hud = function () { const t0 = performance.now(); try { return f.apply(this, arguments); } finally { const ms = performance.now() - t0; H.n++; H.ms += ms; if (ms > H.max) H.max = ms; if (ms > 8) H.over8++; } }; });
-  await d.page.evaluate(() => { const b = document.getElementById('bauto'); if (b && !UI.auto) b.click(); });
+  if (!process.env.NOAUTO) await d.page.evaluate(() => { const b = document.getElementById('bauto'); if (b && !UI.auto) b.click(); });
+  /* SHEET=1: his man's sheet opened (the card's own tap), held open through the profile */
+  if (process.env.SHEET) { await d.page.evaluate(() => { if (!UI.drawer) document.getElementById('card').click(); }); await d.page.waitForTimeout(800); }
   const cdp = await d.page.context().newCDPSession(d.page);
   await cdp.send('Emulation.setCPUThrottlingRate', { rate: CPU });
   await cdp.send('Profiler.enable'); await cdp.send('Profiler.setSamplingInterval', { interval: 500 }); await cdp.send('Profiler.start');
@@ -51,7 +54,7 @@ const NAMES12 = ['YOU', 'DESI', 'RAUL', 'LUPE', 'CHUY', 'MARISOL', 'TEO', 'BREND
     return Object.entries(m).sort((a, b) => b[1] - a[1]).slice(0, 12).map(([k, v]) => [k, Math.round(v)]); };
   const all = { total: 0 }; self.forEach(ms => { all.total += ms; }); all.total = Math.round(all.total);
   const msF = fr.reduce((a, b) => a + b, 0), F = { fps: +(fr.length / (msF / 1000)).toFixed(1), worst: Math.round(Math.max.apply(null, fr)), over50: fr.filter(x => x > 50).length, n: fr.length };
-  const R = { cpu: CPU, secs: SECS, side: !!process.env.SIDE, frames: F, hud: H, profile: { all: all.total, hud: sum('hud'), frame: sum('frame'), draw: sum('draw'), tick: sum('tick'), saveBy: callers('save'), drawImageBy: callers('drawImage') }, errs };
+  const R = { cpu: CPU, secs: SECS, side: !!process.env.SIDE, sheet: !!process.env.SHEET, auto: !process.env.NOAUTO, drawer: await d.page.evaluate(() => !!UI.drawer), frames: F, hud: H, profile: { all: all.total, hud: sum('hud'), frame: sum('frame'), draw: sum('draw'), tick: sum('tick'), saveBy: callers('save'), drawImageBy: callers('drawImage') }, errs };
   fs.writeFileSync(path.join(OUT, 'hud.json'), JSON.stringify(R, null, 1));
   log('FRAMES', JSON.stringify(F), 'HUD', JSON.stringify(H));
   log('PROFILE all ' + all.total + ' ms; under hud ' + R.profile.hud.total + ', frame ' + R.profile.frame.total + ', draw ' + R.profile.draw.total + ', tick ' + R.profile.tick.total);

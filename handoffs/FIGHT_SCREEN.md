@@ -29,9 +29,12 @@ from mkOn (the marks' layer, one save and restore per man per mark group; on thi
 FOR COMBAT (the next combat chat) AND PLUMBER: the marks' save/restore per man is the first cut. The hurt layer is drawing only, in your file,
 beside nightCell; fold it or own it as you like (hurtOf at the five draw sites). A beast is stained in a standing man's frame.
 NEXT, in order:
- (1) The sheet on its side at 4x (FIGHT SCREEN 5's (3)) with the profile tool (SIDE=1, the sheet opened): what of the glass is in its frames.
- (2) The phone card's marked blocks into one card module (slices/bohemia_phone.js; cardSays is the start).
- (3) EYES' notes and his votes on 11/28zh, 12/2k, 12/4w and 12/4zt (rule 441(b)); EYES 4 is walking the whole game on a slowed phone now.
+ (1) DONE, MEASURED: the sheet on its side at 4x costs nothing (13.9 fps shut, 14.9 open; hud 1.3 ms; the board's ground drawImage 6.7 of 12.5 s).
+ (1) A man's nerve over him: read how Battle Brothers shows Wavering/Breaking/Fleeing on the board first (the Legends copy's ui/screens/tactical
+     overlay files; fetch one blob at a time, a git grep over the blobless clone times out), then build it beside the bars' marks if it does.
+ (2) The phone card's marked blocks into one card module (slices/bohemia_phone.js; cardSays is the start): a new script file the alpha, the
+     demo cut and the city load; do it the round PLUMBER 9 is not moving files.
+ (3) EYES' notes and his votes on 11/28zh, 12/2k, 12/4w and 12/4zt (rule 441(b)); EYES 4 walked the whole game 12/4 with nothing on this glass.
 [bb Battle Brothers lays an injury sprite on the man himself at half his hitpoints and his bust carries it; ours stains him and his face at half and soaks him at a quarter]
 [analog horror: the men you sent out come back wearing it, and the face on the tape shows it before any number does]
 

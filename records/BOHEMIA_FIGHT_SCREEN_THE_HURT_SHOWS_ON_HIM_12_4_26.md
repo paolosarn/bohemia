@@ -89,7 +89,15 @@ queued before it; a phone draws on its GPU (A MAN IS DRAWN ONCE's own measure sa
 per man is the first cut (one mkOn for all the marks of a frame, or the marks drawn in device pixels without the save); the glass is not
 the cost of a big fight.
 
+## THE SHEET ON ITS SIDE AT 4X (FIGHT SCREEN 5's NEXT (3)), MEASURED, NOT THE GLASS
+The profile tool, the phone on its side (844 x 390), twelve a side, his turn held, the CPU slowed four times, 12 s: 13.9 fps with the sheet
+shut, 14.9 with his sheet held open (SHEET=1): the sheet costs nothing. hud() 1.3 ms a call (29 to 40 calls). The board's draw() 9.6 of 12.5 s,
+of it drawImage 6.7 s from the plain pictures' draw (the ground's tiles at the device's pixels, 2,532 x 1,170 on its side). Routed with the
+AUTO numbers above (COMBAT for the board, PLUMBER for the frame walk); this lane's part of a big fight's frames is under a twentieth.
+
 ## NOT DONE, NAMED
+- A man's nerve (wavering, breaking, fleeing) shows only as a word when it changes; Battle Brothers keeps a morale icon by the man (its
+  checkMorale shows one in the log; whether its board keeps one over the head was not confirmed in the source this round): NEXT, read first.
 - The bars themselves are unchanged (18 by 3 points at the far stop); the blood is the read now. If he wants the bars bigger at the far stop,
   that is a floor in drawMan's bars.
 - A dead man keeps the blood he fell with (drawBody draws through blitMan); a beast's staining is laid in a standing man's frame, so it lands
