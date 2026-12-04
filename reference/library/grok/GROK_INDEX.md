@@ -199,3 +199,4 @@ Newest first.
 - 2026-12-03 | ASK | GROK_ASK_52_FUTURE_DLC_AND_ROBLOX_2026_12_03.md | future DLC Stellaris and Roblox
 - 2026-12-03 | ASK | GROK_ASK_53_MAP_AND_TRAVEL_SWEEP_2026_12_03.md | full sweep map and travel vs Battle Brothers
 - 2026-12-03 | ASK | GROK_ASK_53_SETTLEMENT_SCREEN_SWEEP_2026_12_03.md | full sweep settlement screen vs Battle Brothers
+- 2026-12-03 | ASK | GROK_ASK_53_JOBS_SWEEP_2026_12_03.md | full sweep jobs vs Battle Brothers
