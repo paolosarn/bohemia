@@ -1,9 +1,9 @@
 {
  "look": "PERSON_TOWN_7",
- "shape": "person_town_7: a person of the Body, his own skin skin_light 1, VESTMENT GOLD SHIRT under OXBLOOD JACKET",
+ "shape": "person_town_7: a person of the Body, his own skin skin_light 1, BONE BUTTON-UP under OXBLOOD JACKET",
  "worn": {
   "hair": "TEMPLE TAPER",
-  "base": "VESTMENT GOLD SHIRT",
+  "base": "BONE BUTTON-UP",
   "legs": "RUST CARGOS",
   "feet": "RANCH BOOTS",
   "outer": "OXBLOOD JACKET",
@@ -103,9 +103,9 @@
    0.013
   ],
   "person_town_7_buttons": [
-   0.3813,
-   0.2623,
-   0.0723
+   0.2122,
+   0.1746,
+   0.1046
   ],
   "person_town_7_cargo_flaps": [
    0.0865,
@@ -123,19 +123,19 @@
    0.0176
   ],
   "person_town_7_collar": [
-   0.8469,
-   0.6795,
-   0.2918
+   0.3763,
+   0.3231,
+   0.2086
   ],
   "person_town_7_collar_points": [
-   0.8469,
-   0.6795,
-   0.2918
+   0.3763,
+   0.3231,
+   0.2086
   ],
   "person_town_7_cuffs": [
-   0.8469,
-   0.6795,
-   0.2918
+   0.3763,
+   0.3231,
+   0.2086
   ],
   "person_town_7_eyes": [
    0.0212,
@@ -193,9 +193,9 @@
    0.013
   ],
   "person_town_7_placket": [
-   0.8469,
-   0.6795,
-   0.2918
+   0.3763,
+   0.3231,
+   0.2086
   ],
   "person_town_7_rolled_hem": [
    0.3231,
@@ -203,9 +203,9 @@
    0.0513
   ],
   "person_town_7_shirt": [
-   0.8469,
-   0.6795,
-   0.2918
+   0.3763,
+   0.3231,
+   0.2086
   ],
   "person_town_7_shoe": [
    0.1413,
@@ -233,9 +233,9 @@
    0.0176
   ],
   "person_town_7_tail": [
-   0.8469,
-   0.6795,
-   0.2918
+   0.3763,
+   0.3231,
+   0.2086
   ],
   "person_town_7_trouser": [
    0.2122,

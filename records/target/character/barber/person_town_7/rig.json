@@ -138,7 +138,7 @@
   39,
   59
  ],
- "colours": 36584,
+ "colours": 33814,
  "keys_per_beat": 3,
  "bpm": 120,
  "ruler": "records/BOHEMIA_THE_BODY_IN_METERS_10_13_26.md (98 px = 1.72 m)",
@@ -575,7 +575,7 @@
      },
      {
       "barber_short_ropes_ropes": 7.123,
-      "barber_short_ropes_scalp": 6.845,
+      "barber_short_ropes_scalp": 6.821,
       "Cesium_Man": 21.632,
       "person_town_7_boot_collar": 21.697,
       "person_town_7_boot_collar_line": 21.99,
@@ -616,7 +616,7 @@
      },
      {
       "barber_short_ropes_ropes": 2.356,
-      "barber_short_ropes_scalp": 2.257,
+      "barber_short_ropes_scalp": 2.268,
       "Cesium_Man": 17.998,
       "person_town_7_boot_collar": 15.647,
       "person_town_7_boot_collar_line": 16.381,
@@ -739,7 +739,7 @@
      },
      {
       "barber_short_ropes_ropes": 4.443,
-      "barber_short_ropes_scalp": 4.272,
+      "barber_short_ropes_scalp": 4.277,
       "Cesium_Man": 17.582,
       "person_town_7_boot_collar": 17.358,
       "person_town_7_boot_collar_line": 18.015,
@@ -864,7 +864,7 @@
      },
      {
       "barber_short_ropes_ropes": 3.652,
-      "barber_short_ropes_scalp": 3.544,
+      "barber_short_ropes_scalp": 3.545,
       "Cesium_Man": 20.473,
       "person_town_7_boot_collar": 15.048,
       "person_town_7_boot_collar_line": 15.718,
@@ -987,7 +987,7 @@
      },
      {
       "barber_short_ropes_ropes": 3.318,
-      "barber_short_ropes_scalp": 3.257,
+      "barber_short_ropes_scalp": 3.26,
       "Cesium_Man": 16.891,
       "person_town_7_boot_collar": 16.676,
       "person_town_7_boot_collar_line": 17.284,
@@ -1071,7 +1071,7 @@
      },
      {
       "barber_short_ropes_ropes": 6.333,
-      "barber_short_ropes_scalp": 6.0,
+      "barber_short_ropes_scalp": 6.023,
       "Cesium_Man": 28.197,
       "person_town_7_boot_collar": 18.826,
       "person_town_7_boot_collar_line": 19.194,
@@ -1112,7 +1112,7 @@
      },
      {
       "barber_short_ropes_ropes": 4.482,
-      "barber_short_ropes_scalp": 4.353,
+      "barber_short_ropes_scalp": 4.354,
       "Cesium_Man": 26.704,
       "person_town_7_boot_collar": 12.7,
       "person_town_7_boot_collar_line": 13.255,
@@ -1194,7 +1194,7 @@
      },
      {
       "barber_short_ropes_ropes": 6.681,
-      "barber_short_ropes_scalp": 6.357,
+      "barber_short_ropes_scalp": 6.353,
       "Cesium_Man": 36.223,
       "person_town_7_boot_collar": 20.544,
       "person_town_7_boot_collar_line": 20.907,
@@ -1278,7 +1278,7 @@
     "SE": [
      {
       "barber_short_ropes_ropes": 7.043,
-      "barber_short_ropes_scalp": 6.913,
+      "barber_short_ropes_scalp": 6.907,
       "Cesium_Man": 15.528,
       "person_town_7_boot_collar": 8.575,
       "person_town_7_boot_collar_line": 8.672,
@@ -1319,7 +1319,7 @@
      },
      {
       "barber_short_ropes_ropes": 6.439,
-      "barber_short_ropes_scalp": 6.101,
+      "barber_short_ropes_scalp": 6.146,
       "Cesium_Man": 27.096,
       "person_town_7_boot_collar": 11.677,
       "person_town_7_boot_collar_line": 11.89,
@@ -1360,7 +1360,7 @@
      },
      {
       "barber_short_ropes_ropes": 4.832,
-      "barber_short_ropes_scalp": 4.644,
+      "barber_short_ropes_scalp": 4.649,
       "Cesium_Man": 31.758,
       "person_town_7_boot_collar": 8.16,
       "person_town_7_boot_collar_line": 8.756,
@@ -1401,7 +1401,7 @@
      },
      {
       "barber_short_ropes_ropes": 3.151,
-      "barber_short_ropes_scalp": 2.804,
+      "barber_short_ropes_scalp": 2.796,
       "Cesium_Man": 18.346,
       "person_town_7_boot_collar": 12.049,
       "person_town_7_boot_collar_line": 12.301,
@@ -1442,7 +1442,7 @@
      },
      {
       "barber_short_ropes_ropes": 7.502,
-      "barber_short_ropes_scalp": 7.258,
+      "barber_short_ropes_scalp": 7.27,
       "Cesium_Man": 33.379,
       "person_town_7_boot_collar": 12.993,
       "person_town_7_boot_collar_line": 13.169,
@@ -1483,7 +1483,7 @@
      },
      {
       "barber_short_ropes_ropes": 3.982,
-      "barber_short_ropes_scalp": 3.936,
+      "barber_short_ropes_scalp": 3.937,
       "Cesium_Man": 27.931,
       "person_town_7_boot_collar": 9.615,
       "person_town_7_boot_collar_line": 10.189,
@@ -1567,7 +1567,7 @@
      },
      {
       "barber_short_ropes_ropes": 6.745,
-      "barber_short_ropes_scalp": 6.549,
+      "barber_short_ropes_scalp": 6.559,
       "Cesium_Man": 26.461,
       "person_town_7_boot_collar": 10.322,
       "person_town_7_boot_collar_line": 10.795,
@@ -1608,7 +1608,7 @@
      },
      {
       "barber_short_ropes_ropes": 4.817,
-      "barber_short_ropes_scalp": 4.632,
+      "barber_short_ropes_scalp": 4.621,
       "Cesium_Man": 33.005,
       "person_town_7_boot_collar": 4.533,
       "person_town_7_boot_collar_line": 5.501,
@@ -1649,7 +1649,7 @@
      },
      {
       "barber_short_ropes_ropes": 2.984,
-      "barber_short_ropes_scalp": 2.696,
+      "barber_short_ropes_scalp": 2.691,
       "Cesium_Man": 15.302,
       "person_town_7_boot_collar": 11.74,
       "person_town_7_boot_collar_line": 11.979,
@@ -1690,7 +1690,7 @@
      },
      {
       "barber_short_ropes_ropes": 9.025,
-      "barber_short_ropes_scalp": 8.916,
+      "barber_short_ropes_scalp": 8.917,
       "Cesium_Man": 28.78,
       "person_town_7_boot_collar": 7.122,
       "person_town_7_boot_collar_line": 7.338,
@@ -1731,7 +1731,7 @@
      },
      {
       "barber_short_ropes_ropes": 5.003,
-      "barber_short_ropes_scalp": 4.948,
+      "barber_short_ropes_scalp": 4.941,
       "Cesium_Man": 29.084,
       "person_town_7_boot_collar": 6.276,
       "person_town_7_boot_collar_line": 7.071,
@@ -1815,7 +1815,7 @@
      },
      {
       "barber_short_ropes_ropes": 7.013,
-      "barber_short_ropes_scalp": 6.847,
+      "barber_short_ropes_scalp": 6.854,
       "Cesium_Man": 26.825,
       "person_town_7_boot_collar": 10.989,
       "person_town_7_boot_collar_line": 11.172,
@@ -1897,7 +1897,7 @@
      },
      {
       "barber_short_ropes_ropes": 3.77,
-      "barber_short_ropes_scalp": 3.599,
+      "barber_short_ropes_scalp": 3.582,
       "Cesium_Man": 18.01,
       "person_town_7_boot_collar": 12.214,
       "person_town_7_boot_collar_line": 12.453,
@@ -1938,7 +1938,7 @@
      },
      {
       "barber_short_ropes_ropes": 10.158,
-      "barber_short_ropes_scalp": 9.841,
+      "barber_short_ropes_scalp": 9.833,
       "Cesium_Man": 33.127,
       "person_town_7_boot_collar": 11.538,
       "person_town_7_boot_collar_line": 11.674,
@@ -1979,7 +1979,7 @@
      },
      {
       "barber_short_ropes_ropes": 5.493,
-      "barber_short_ropes_scalp": 5.415,
+      "barber_short_ropes_scalp": 5.423,
       "Cesium_Man": 28.087,
       "person_town_7_boot_collar": 9.669,
       "person_town_7_boot_collar_line": 10.3,
@@ -2063,7 +2063,7 @@
      },
      {
       "barber_short_ropes_ropes": 7.003,
-      "barber_short_ropes_scalp": 6.759,
+      "barber_short_ropes_scalp": 6.762,
       "Cesium_Man": 28.487,
       "person_town_7_boot_collar": 18.453,
       "person_town_7_boot_collar_line": 18.803,
@@ -2104,7 +2104,7 @@
      },
      {
       "barber_short_ropes_ropes": 3.588,
-      "barber_short_ropes_scalp": 3.347,
+      "barber_short_ropes_scalp": 3.353,
       "Cesium_Man": 27.388,
       "person_town_7_boot_collar": 12.879,
       "person_town_7_boot_collar_line": 13.495,
@@ -2186,7 +2186,7 @@
      },
      {
       "barber_short_ropes_ropes": 10.199,
-      "barber_short_ropes_scalp": 9.792,
+      "barber_short_ropes_scalp": 9.796,
       "Cesium_Man": 36.295,
       "person_town_7_boot_collar": 19.717,
       "person_town_7_boot_collar_line": 20.072,
@@ -2227,7 +2227,7 @@
      },
      {
       "barber_short_ropes_ropes": 5.511,
-      "barber_short_ropes_scalp": 5.439,
+      "barber_short_ropes_scalp": 5.447,
       "Cesium_Man": 23.964,
       "person_town_7_boot_collar": 14.197,
       "person_town_7_boot_collar_line": 14.777,
@@ -2393,7 +2393,7 @@
      },
      {
       "barber_short_ropes_ropes": 4.406,
-      "barber_short_ropes_scalp": 4.289,
+      "barber_short_ropes_scalp": 4.286,
       "Cesium_Man": 21.414,
       "person_town_7_boot_collar": 9.169,
       "person_town_7_boot_collar_line": 9.057,
@@ -2434,7 +2434,7 @@
      },
      {
       "barber_short_ropes_ropes": 10.226,
-      "barber_short_ropes_scalp": 9.796,
+      "barber_short_ropes_scalp": 9.805,
       "Cesium_Man": 30.452,
       "person_town_7_boot_collar": 23.455,
       "person_town_7_boot_collar_line": 23.831,
@@ -2475,7 +2475,7 @@
      },
      {
       "barber_short_ropes_ropes": 5.212,
-      "barber_short_ropes_scalp": 5.09,
+      "barber_short_ropes_scalp": 5.098,
       "Cesium_Man": 16.914,
       "person_town_7_boot_collar": 16.691,
       "person_town_7_boot_collar_line": 17.319,
@@ -2575,50 +2575,50 @@
  },
  "card": {
   "family": "prop",
-  "out": 2,
+  "out": 3,
   "rows": [
    "OK   long side >= floor 96: 124",
-   "OUT  colours >= 2330: 1597",
+   "OUT  colours >= 2330: 1598",
    "OK   top 8 carry <= 11%: 2.6",
-   "OK   value span >= 118: 157",
-   "OK   saturation <= 0.81: 0.343",
-   "OUT  light: top minus bottom >= -2.5: -21.9",
-   "OK   edge between -35 and +7: -20.0",
-   "OK   grain <= 2.22 px a run: 1.5"
+   "OUT  value span >= 118: 116",
+   "OK   saturation <= 0.81: 0.304",
+   "OUT  light: top minus bottom >= -2.5: -20.0",
+   "OK   edge between -35 and +7: -19.4",
+   "OK   grain <= 2.22 px a run: 1.54"
   ],
   "craft": [
-   "OK   stray pixels at 8 steps <= 14%: 5.0%",
+   "OK   stray pixels at 8 steps <= 14%: 4.1%",
    "OK   one pixel size (block 1): 1",
    "OK   no banding: 0.0",
-   "OUT  light from above (180 to 360 degrees, or flat): 96.2"
+   "OUT  light from above (180 to 360 degrees, or flat): 96.0"
   ],
-  "verdict": "2 of 8 out -> to DIRECTION",
+  "verdict": "3 of 8 out -> BACK before VOTE",
   "file": "records/target/character/barber/person_town_7/rig_S.png"
  },
  "cls": "person",
  "card_guide": {
   "cls": "person",
-  "out": 1,
+  "out": 2,
   "rows": [
    "OK   long side >= floor 96: 124",
-   "OK   colours >= 760 (field 5: the class floor, or 370 per 1,000 of 2054 px): 1597",
+   "OK   colours >= 760 (field 5: the class floor, or 370 per 1,000 of 2054 px): 1598",
    "OK   top 8 carry <= 11%: 2.6",
-   "OK   value span >= 118: 157",
-   "OK   saturation <= 0.81: 0.343",
-   "OUT  light: top minus bottom >= -2.5: -21.9",
-   "OK   edge between -35 and +7: -20.0",
-   "OK   grain <= 2.22 px a run: 1.5"
+   "OUT  value span >= 118: 116",
+   "OK   saturation <= 0.81: 0.304",
+   "OUT  light: top minus bottom >= -2.5: -20.0",
+   "OK   edge between -35 and +7: -19.4",
+   "OK   grain <= 2.22 px a run: 1.54"
   ],
   "reread": [
    "colours by field 5"
   ],
-  "verdict": "1 of 8 out under the style guide",
+  "verdict": "2 of 8 out under the style guide",
   "size_px": [
    30,
    108
   ],
   "opaque_px": 2054,
-  "colours": 1597
+  "colours": 1598
  },
  "rig_settings": {
   "engine": "CYCLES",

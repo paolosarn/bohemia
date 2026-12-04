@@ -206,13 +206,13 @@
    "face": null,
    "beard": null,
    "mark": "BROKEN NOSE",
-   "top": "VESTMENT GOLD SHIRT",
+   "top": "BONE BUTTON-UP",
    "coat": "OXBLOOD JACKET",
    "heritage": "black",
    "skin": "brown",
    "sex": null,
    "wears": {
-    "base": "VESTMENT GOLD SHIRT",
+    "base": "BONE BUTTON-UP",
     "legs": "RUST CARGOS",
     "feet": "RANCH BOOTS",
     "outer": "OXBLOOD JACKET",
@@ -309,5 +309,5 @@
    }
   }
  ],
- "bytes": 832201
+ "bytes": 830804
 }

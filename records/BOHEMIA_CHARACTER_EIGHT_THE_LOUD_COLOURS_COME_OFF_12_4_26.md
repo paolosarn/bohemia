@@ -129,3 +129,15 @@ ANIMATION's towns for his one act (talk) and its pack; rig_town.json put back, h
 VOTE character8-the-powered-knee-at-the-camp-12-4 (records/target/character/the_grass_coats/CHARACTER_EIGHT_THE_POWERED_KNEE_AT_THE_CAMP_TOWN_14.webp).
 WHO WEARS AN IMPLANT NOW (tools/bohemia_character_implants.py list): rare_5 and town_14 the knee; champion_heavy_1 the arm (and
 CHARACTER 3's two test men). Two of the valley's 156 people and one champion: the 5 percent of rule 486(e), a rumour, not a shelf.
+
+## 8. town_7, A TOWN-CREW MAN, THE SAME ROUND (the debt 4 -> 3)
+VESTMENT GOLD SHIRT (the Church's signature, SIGNATURE in the outfit step, on a town man of no church) -> BONE BUTTON-UP, the same cut: the
+outfit step keeps every dice of his (the OXBLOOD JACKET open, the collar out over the lapels, the hem below the jacket). He is in the
+town crew (twenty activities in four sets), the fight list, the melee and the holds, and his walk carries his own work ('battery'), so
+the canonical remake fits him whole: tools/bohemia_character_the_company_dressed_remake.sh town_7 (2,301 s: make 85 s, fight 126 s, idles,
+carry and work, four town sets, holds, melee). Then: his face main's; RUN TWO fight-pack (main's faces.webp back); the fight atlas;
+RUN TWO walk-sheets (person_blues_4's put back, CHARACTER 7's FOUND) and ANIMATION's work_sheets (his walk with the battery, matched);
+RUN TWO `words`; bake_rows on the 'town' sheet (56 cells, 0 px outside); the map atlas; ANIMATION's towns pack (all four sets 1.0;
+rig_town.json put back: the pack adds four 'march' stubs, trap 3; his joints files unchanged); the holds pack for him alone; the melee
+pack for him alone with main's rig_melee.json kept (trap 7; his own entry is a pointer, his json unchanged); ANIMATION's people_pack
+(his bare idles, his map cells, his fight carry idles: he had them, so they are re-cut, not added).
