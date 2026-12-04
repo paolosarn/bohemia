@@ -218,10 +218,16 @@ def main():
     def opened(sw, rg):   # a mouth opened on HIS word: a go planted in a copy of the registry as his verdict, and cited
         rg['verdicts'].append({'id': 'plant-his-go', 'said': 'go, rewrite the job board'})
         sw['open'] = [{'mouth': M, 'said': 'go, rewrite the job board', 'from': 'plant-his-go', 'date': '11/20'}]
+        # JOBS 5 12/4: an opened mouth is rewritten whole, so the lines it let go (a count made a {N}, ask row 865) are a rewrite's
+        # now; the switch keeps none for it (H1: a rewrite needs no let_go). The plant opens it the way a real go would.
+        sw['let_go'] = [x for x in (sw.get('let_go') or []) if x.get('mouth') != M]
+    # JOBS 5 12/4: the plant changes a line that is FROZEN (the mouth's first line in the game may be a new one, which H1 allows)
+    FZ = set(freeze.get('mouths', {}).get(M) or [])
+    i0 = next((i for i, l in enumerate(game.get(M) or []) if l in FZ), 0)
     caught = []
     g, f, s, mk, rg = fresh(); s['open'] = [{'mouth': M, 'said': 'yeah go ahead and rewrite all of it', 'from': 'records/BOHEMIA_PAOLO_SCARY_FIRST_THE_GRINDER_AND_THE_CAR_CAMPS_11_17_26.md', 'date': '11/20'}]
     caught.append(('a go he never said', bool(judge(g, f, s, mk, rg)[0]['H0'])))
-    g, f, s, mk, rg = fresh(); g[M][0] = g[M][0] + ' Please.'
+    g, f, s, mk, rg = fresh(); g[M][i0] = g[M][i0] + ' Please.'
     caught.append(('a standing line changed in a closed mouth', bool(judge(g, f, s, mk, rg)[0]['H1'])))
     g, f, s, mk, rg = fresh(); s['let_go'] = [{'mouth': M, 'line': g[M][1], 'why': 'cut to fit the card, rule 355(a)'}]
     caught.append(('a let_go for a line still in the game', bool(judge(g, f, s, mk, rg)[0]['H1'])))

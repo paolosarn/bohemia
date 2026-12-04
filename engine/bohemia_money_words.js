@@ -13,6 +13,9 @@
 //   agree(t, o)        a template whose '{k} batteries' (or '{k} battery') is made to agree with o[k], the {k} left for its filler
 //   fill(t, o)         THE ONE LINE FILLER: '{k}' -> o[k] (a key it does not have stays as it was), the money noun agreeing first.
 //                      It is the body the three pasted copies carried (bosses, camp moments, ui materials; THE PATCH LAYERS R5).
+//   count(n, caps)     a count said the way a person says it: 'eight' (or 'Eight'), a number past twenty as its digits. JOBS 5 12/4
+//                      __ONE_TRUE_COUNT__ (ask row 865): a client's line reads how many from the job ('{N} dogs come over the back
+//                      wall'), never a number typed into the words twice.
 //
 // A count of one is singular, every other count (0, 2, 1.5, -1 is 'a battery' owed) plural, as English says it. The words are the
 // game's (a price label is ECONOMY's; the line around it WORDS'). node: require('./bohemia_money_words.js')
@@ -41,8 +44,11 @@
     });
   }
   function fill(t, o) { return agree(t, o).replace(/\{(\w+)\}/g, function (m, k) { return o && o[k] != null ? o[k] : m; }); }
+  var WORDS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen',
+    'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty'];
+  function count(n, caps) { var v = Math.round(+n); var w = isFinite(v) && v >= 0 && v < WORDS.length ? WORDS[v] : String(n); return caps ? w.charAt(0).toUpperCase() + w.slice(1) : w; }
 
-  var API = { bat: bat, noun: noun, agree: agree, fill: fill };
+  var API = { bat: bat, noun: noun, agree: agree, fill: fill, count: count };
   if (HASREQ) module.exports = API;
   root.BohemiaMoneyWords = API;
 })(typeof window !== 'undefined' ? window : (typeof globalThis !== 'undefined' ? globalThis : this));

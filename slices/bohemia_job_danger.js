@@ -371,7 +371,8 @@
       party = { count: f.n, faction: f.faction || 'brigands', days: party.days, difficulty: party.difficulty, over: f.road ? 1 : +party.over || 1, skulls: f.road ? 0 : job.skulls | 0 };
       var at = f.at ? [f.at.x | 0, f.at.y | 0] : null, why = f.why || (f.road ? 'road:' + o.id : 'contract:' + o.id + ':' + f.what);   /* the hand-over's own why, so the band read is the band met */
       var gnd = f.ground ? [f.ground.x != null ? f.ground.x | 0 : f.ground[0] | 0, f.ground.y != null ? f.ground.y | 0 : f.ground[1] | 0] : at;   /* JOBS 11/21 __THE_ONES_WHO_MOVED_IT__: the crowd's own ground */
-      var r = roll(party, { key: why + ':' + f.n, district: gnd ? districtAt(gnd) : null, night: f.dark ? true : (W ? W.night : undefined), met: metAt, day: W ? W.day : undefined });
+      var r = Array.isArray(f.band) && f.band.length ? { band: f.band.slice(), faction: f.faction || party.faction, days: party.days, difficulty: party.difficulty, skulls: party.skulls }   /* JOBS 5 __ONE_TRUE_COUNT__: a hunt's pack carries the band it rolled (slices/bohemia_job_kinds.js bandPack); read as it stands */
+        : roll(party, { key: why + ':' + f.n, district: gnd ? districtAt(gnd) : null, night: f.dark ? true : (W ? W.night : undefined), met: metAt, day: W ? W.day : undefined });
       return r ? { what: f.what, why: why, n: f.n, p: f.p, band: r.band, faction: r.faction, days: r.days, difficulty: r.difficulty, skulls: r.skulls | 0, at: at, road: !!f.road, hours: f.hours, dark: !!f.dark, comes: W ? W.mins : null, waits: W ? W.waits : null } : null;
     }).filter(Boolean);
   }

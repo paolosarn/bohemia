@@ -281,7 +281,8 @@
        numbers stay in the background): the card draws each stop on its own line, without the followers a place pays and without the sum
        of fights it already lists; 'words' stays whole for the tools and the gates that read it */
     var lines = stops.map(function (x) { var t = String(x).replace(/ \(\+\d+ [A-Z]+\)/g, ''); return t.charAt(0).toUpperCase() + t.slice(1); });
-    return { words: words, stops: stops, lines: lines, sure: sure, maybe: maybe, choose: choose, clout: cl, plays: job.plays };   /* draft:true */
+    return { words: words, stops: stops, lines: lines, sure: sure, maybe: maybe, choose: choose, clout: cl, plays: job.plays,
+      need: job.plays === 'hunt-kind' ? Math.max(0, (job.need | 0) - (job.got | 0)) : null };   /* draft:true; JOBS 5 __ONE_TRUE_COUNT__: how many the client asks, the one count his words read ({n}) */
   }
   /* ==== JOBS 2 11/26 __THE_CARD_IS_INSTANT__ (ask row 730, FOUND BY EYES on a phone slowed 4x: a job's row to its card 683 ms, a task of
      608 ms; rule 480(c)). MEASURED (a CPU profile of the tap, the demo at 4x): the card plans the whole job and rolls every fight it names
@@ -294,6 +295,16 @@
       (root.BohemiaJobDanger && BohemiaJobDanger.crewKey ? BohemiaJobDanger.crewKey() : '') + '|' + (root.BohemiaRenown ? BohemiaRenown.score() : 0) + '|' + day(); } catch (e) { k = null; }
     if (k == null || k !== CARDM.key) CARDM = { key: k, asks: {}, trip: {} };
     return k;
+  }
+  /* JOBS 5 12/4 __ONE_TRUE_COUNT__ (ask row 865): a client's words, filled: {n} / {N} (at a sentence's start) the count the job the yes
+     would make asks (the card's need, so his mouth and the card say one number), the rest from vals ({pay}) by the one filler; no map to
+     plan it on, 'some' (never a number nobody counted) */
+  function says(c, place, vals) {
+    var v = {}, k; for (k in (vals || {})) v[k] = vals[k];
+    if (c && /\{[nN]\}/.test(c.says || '')) { var AK = null; try { AK = asksCard(c, place); } catch (e) { AK = null; }
+      var MW = root.BohemiaMoneyWords, n = AK && AK.need > 0 ? AK.need : null;
+      v.n = n != null && MW && MW.count ? MW.count(n) : 'some'; v.N = n != null && MW && MW.count ? MW.count(n, true) : 'Some'; }
+    return root.BohemiaMoneyWords ? BohemiaMoneyWords.fill(c ? c.says : '', v) : String(c ? c.says : '');
   }
   function asksCard(c, place) { if (!c || !c.id) return asks(c, place); cardKey(); var id = c.id + '@' + place; if (!CARDM.asks.hasOwnProperty(id)) CARDM.asks[id] = asks(c, place); else root.__CARD_HITS = (root.__CARD_HITS | 0) + 1; return CARDM.asks[id]; }
   function tripCard(c, place) { if (!c || !c.id) return trip(c, place); cardKey(); var id = c.id + '@' + place; if (!CARDM.trip.hasOwnProperty(id)) CARDM.trip[id] = trip(c, place); return CARDM.trip[id]; }
@@ -346,6 +357,7 @@
     root.__FIGHT_DISTRICT = { id: job.id, what: what, card: dz, here: (function () { try { var c1 = om.at(w[0] | 0, w[1] | 0); return c1 ? c1.district : null; } catch (e) { return null; } })() };
     party.faction = foeOf(job, faction || 'brigands', nearG || near || w);   /* the card's place first (fightsOf above asked foeOf there) */
     if (!(extra && extra.pack != null)) { party.count = costed(party.count, party.faction); try { party.word = partyWord(party.count); } catch (e) {} }   /* __THE_CONTRACT_IS_THE_BUDGET__ */
+    if (extra && Array.isArray(extra.band) && extra.band.length) { party.band = extra.band.slice(); party.count = party.band.length; party.rolled = true; }   /* JOBS 5 __ONE_TRUE_COUNT__: a pack's band, dealt as rolled (rollInto keeps it) */
     var roster = []; for (var i = 0; i < party.count; i++) roster.push({ arch: isBeastFoe(party.faction) ? 'beast' : 'human' });
     job.fight = { what: what, n: party.count, pack: extra && extra.pack != null ? extra.pack : null };
     LOOP.fighting = job.id;
@@ -818,6 +830,7 @@
        (job_contract.beast_cost) is asked for in fewer kills, the same budget spent on a dearer animal. A giant stays one */
     if (!giant(job.foe) && !row.pack_size) { var bc0 = beastCost(job.packs[0].faction);   /* a row that names its own animals ('the show's two tigers') keeps its own count */
       job.need = Math.max(1, Math.round(need0 * contractMult(sk) * (bc0 == null ? 1 : bc0 / packFlat()))); }
+    keepCount(job, k, town, true);   /* JOBS 5 __ONE_TRUE_COUNT__: the packs on the ground are the count the job asks */
     backTo(job); job.target = { x: job.packs[0].x, y: job.packs[0].y };
     job.stage = 'hunt';
     job.sayTake = 'Contract from ' + town.name + ': hunt ' + job.what + '. Kill ' + job.need + '; the count is on the job. They roam around ' + town.name + '.';
@@ -843,13 +856,55 @@
     var p = { id: ++job.packN, x: s[0], y: s[1], n: n, faction: fac, look: fac, home: [town.x, town.y] };
     job.packs.push(p); return p;
   }
+  /* ==== JOBS 5 12/4 __ONE_TRUE_COUNT__ (EYES 4, ask row 865: 'THE DOG HUNT COUNTS THREE WAYS': the client 'Eleven dogs come over the
+     back wall', the board 'A pack: 2 dogs' four times (8), and after the first pack the map 'HUNT 2/8: THE DOGS. 2 PACKS STILL OUT
+     THERE'). THE CAUSE: the count the job asks (__THE_CONTRACT_IS_THE_BUDGET__, the row's need grown with his company and the beast's
+     cost) and the packs put on the ground (the kind's three, each sized on its own) were rolled apart and never added up: 8 asked, 6
+     dogs standing, so the card padded the gap with the last pack again and the map counted the packs that were really there. Battle
+     Brothers' hunts (roaming_beasts_contract.nut) send him after the beasts that are there and the job is done when they are down. NOW
+     the packs on the ground always add up to what is left to kill: more packs come until they cover it (the newest made smaller to fit,
+     a straggler of one at the least), and when a fight leaves fewer standing than the job still asks (some ran), more come, farther out
+     only when none are left. If the ground cannot hold them, the count is what stands. One count: the client's words ({n}, filled from
+     the job), the card's packs, the map's line, the trip's legs. Its own dice (the job's id), so no other roll of the job moves. ==== */
+  /* THE PACK IS THE BAND THE FIGHT DEALS (MEASURED, the demo, a new crew of three: a pack of 2 dire wolves, 2 hyenas or the show's 2
+     lions met ONE animal in its fight, every time, while 2 dogs met 2). Two tables thinned the same beasts twice: the hunt's own
+     (party_math.json job_contract.beast_cost: the pack sized in animals) and then the fight's (bohemia_enemies.json count_scale, wolves
+     0.35, lions 0.15, which every beast band takes). NOW the pack's animals are rolled once through the fight's own band maker (the
+     danger reader's roll, the same one the hand-over runs: rule 208(e), 'the band read is the band met') and the pack carries that band:
+     the ground counts it, the card reads it, and the fight is dealt it as rolled (rollInto keeps a band it is handed). Kept per pack and
+     day (6 ms a roll on a computer); a pack made before the fight's engine is up is banded on the hunt's next step. */
+  var BANDC = {}, BANDN = 0;
+  function bandPack(job, p) {
+    if (!p || p.band || !root.BohemiaJobDanger || !BohemiaJobDanger.ready || !BohemiaJobDanger.ready()) return !!(p && p.band);
+    var ask = p.ask || p.n, pm = null; try { pm = partyMath('job', { skulls: job.skulls }); } catch (e) { pm = null; }
+    var key = 'contract:' + job.id + ':pack:' + p.id + ':' + ask + ':' + p.faction + ':' + day(), r = BANDC[key];
+    if (!r) { try { r = BohemiaJobDanger.roll({ count: ask, faction: p.faction, days: pm ? pm.days : 1, difficulty: pm ? pm.difficulty : 1, over: 1, skulls: clamp(job.skulls | 0 || 1, 1, 3) }, { key: key }); } catch (e) { r = null; }
+      if (!r || !r.band || !r.band.length) return false;
+      if (++BANDN > 600) { BANDC = {}; BANDN = 0; } BANDC[key] = r; }
+    p.ask = ask; p.band = r.band.slice(); p.n = p.band.length; return true;
+  }
+  function packsStanding(job) { var s = 0; (job.packs || []).forEach(function (p) { s += Math.max(0, p.n | 0); }); return s; }
+  function keepCount(job, k, town, made) {
+    if (!job || !Array.isArray(job.packs) || job.stage === 'back') return;   /* a hunt's (in MAKE the job still reads 'clear-crew' until make0 names it) */
+    var left = Math.max(0, (job.need | 0) - (job.got | 0)); if (!left) return;
+    town = town || (job.fromAt ? { name: job.from, x: job.fromAt.x, y: job.fromAt.y } : null); if (!town) return;
+    job.packs.forEach(function (p) { bandPack(job, p); });
+    var R = rng(seedOf(job.id + ':count:' + (job.got | 0) + ':' + (job.packN | 0))), tries = 0;
+    while (packsStanding(job) < left && tries++ < 12) { var np = spawnPack(job, k || {}, town, R); if (!np) break; bandPack(job, np); }
+    var over = packsStanding(job) - left, cut = function (q, n) { q.n = n; if (q.band) q.band = q.band.slice(0, n); };
+    while (over > 0 && job.packs.length > 1) { var q = job.packs[job.packs.length - 1]; if ((q.n | 0) <= over) { over -= q.n | 0; job.packs.pop(); } else { cut(q, (q.n | 0) - over); over = 0; } }
+    if (over > 0 && job.packs.length === 1) cut(job.packs[0], Math.max(1, (job.packs[0].n | 0) - over));
+    if (made && packsStanding(job) < left) job.need = (job.got | 0) + packsStanding(job);   /* the ground held fewer: the count is what stands */
+  }
   function packNear(job, x, y, r) { for (var i = 0; i < (job.packs || []).length; i++) { var p = job.packs[i]; if (cheb(p.x, p.y, x, y) <= (r == null ? 1 : r)) return p; } return null; }
   function packFight(job, p) {
     var fac = p.faction || job.foe, BL = DATA && DATA.beast_looks && DATA.beast_looks[fac];
-    return fight(job, 'pack', p.n, fac, (BL ? BL.label : (p.look === 'hyena' ? 'hyenas' : 'a pack')) + ', hunting ' + job.what, { pack: p.id });
+    bandPack(job, p);   /* JOBS 5 __ONE_TRUE_COUNT__: the band the ground counted is the band he meets */
+    return fight(job, 'pack', p.n, fac, (BL ? BL.label : (p.look === 'hyena' ? 'hyenas' : 'a pack')) + ', hunting ' + job.what, { pack: p.id, band: p.band || null });
   }
   STEP['hunt-kind'] = function (job, k) {
     if (job.stage !== 'hunt') return false;
+    if (!job.counted || job.packs.some(function (q) { return !q.band; })) { keepCount(job, k); job.counted = 1; }   /* JOBS 5 __ONE_TRUE_COUNT__: a hunt taken before the count was kept is made whole once; a pack made before the fight's engine was up is banded */
     var R = rng(seedOf(job.id + ':walk:' + STEPS)), smell = 4, roam = (k.pack_blocks || [6, 15])[1] + 4 + (job.ring2 | 0);
     for (var i = 0; i < job.packs.length; i++) {
       var p = job.packs[i], d = cheb(p.x, p.y, city.x, city.y), mv = null;
@@ -894,19 +949,17 @@
     var k = K(job.plays) || {}, dead = Math.max(0, o.dead | 0), i = -1;
     job.packs.forEach(function (p, j) { if (p.id === f.pack) i = j; });
     job.got = (job.got | 0) + dead;
-    if (i >= 0) { var p = job.packs[i]; p.n -= dead + (o.fled | 0); if (p.n <= 0 || (won && !ran)) job.packs.splice(i, 1); else { p.smelt = false; } }
+    if (i >= 0) { var p = job.packs[i]; p.n -= dead + (o.fled | 0); if (p.band) p.band = p.band.slice(0, Math.max(0, p.n)); if (p.n <= 0 || (won && !ran)) job.packs.splice(i, 1); else { p.smelt = false; } }
     job.chase = null;
     if (job.got >= job.need) {
       job.stage = 'hunt-done'; job.packs = []; job.stage = 'back'; backTo(job);
       sayLine('Hunt ' + Math.min(job.got, job.need) + '/' + job.need + '. Enough. Back to ' + job.from + ' to be paid.');   /* draft:true */
       save('contract:hunted'); return;
     }
-    if (!job.packs.length) {   /* roam until you find them: more, farther out */
-      job.ring2 = (job.ring2 | 0) + 4;
-      var R = rng(seedOf(job.id + ':more:' + job.got)), town = { name: job.from, x: job.fromAt.x, y: job.fromAt.y };
-      for (var a = 0; a < 2; a++) spawnPack(job, k, town, R);
-    }
-    sayLine((won && !ran ? '' : 'You pulled back. ') + 'Hunt ' + job.got + '/' + job.need + ': ' + job.what + '. ' + job.packs.length + (job.packs.length === 1 ? ' pack' : ' packs') + ' still out there.');   /* draft:true */
+    if (!job.packs.length) job.ring2 = (job.ring2 | 0) + 4;   /* roam until you find them: more, farther out */
+    keepCount(job, k);   /* JOBS 5 __ONE_TRUE_COUNT__: the ones that ran are made up, so the packs out there are what is left */
+    var left = Math.max(0, job.need - job.got), np = job.packs.length;
+    sayLine((won && !ran ? '' : 'You pulled back. ') + 'Hunt ' + job.got + '/' + job.need + ': ' + job.what + '. ' + left + ' more out there' + (np > 1 ? ', in ' + np + ' packs' : '') + '.');   /* draft:true */
     save('contract:hunt');
   };
 
@@ -1738,7 +1791,7 @@
     var put = function () { try { root.localStorage.setItem(FADEKEY, JSON.stringify({ day: d, camp: camp })); } catch (e) {} };
     if (!m || typeof m.day !== 'number' || m.camp !== camp || d < m.day) { put(); return 0; }
     if (d === m.day) return 0;
-    var n = (d - m.day) * per; put(); RN.add(-n, 'the name fades', null); root.__NAME_FADED = (root.__NAME_FADED | 0) + n; return n;
+    var n = (d - m.day) * per; put(); n = RN.fade ? RN.fade(n, 'the name fades') : (RN.add(-n, 'the name fades', null), n); root.__NAME_FADED = (root.__NAME_FADED | 0) + n; return n;   /* JOBS 5 __THE_NAME_GOES_BOTH_WAYS__: the fade stops at 0 (the engine's fade, asset_manager.nut) */
   }
   function step() {
     STEPS++;
@@ -2410,7 +2463,7 @@
         break;
       case 'hunt-kind': {
         var left = Math.max(0, (job.need | 0) - (job.got | 0)), packs = (job.packs || []).slice(), i = 0, last = packs[packs.length - 1];
-        while (left > 0 && i < 12) { var pk = packs[i] || last; if (!pk) break; add(1, 'pack', pk.n, pk.faction || job.foe || k.foe || 'beasts', pk); left -= Math.max(1, pk.n | 0); i++; }
+        while (left > 0 && i < 12) { var pk = packs[i] || last; if (!pk) break; add(1, 'pack', pk.n, pk.faction || job.foe || k.foe || 'beasts', pk); if (packs[i] && pk.band) out[out.length - 1].band = pk.band.slice(); left -= Math.max(1, pk.n | 0); i++; }   /* JOBS 5 __ONE_TRUE_COUNT__: the pack's own band, read as it is (the danger reader rolls none) */
         break; }
       case 'clear-camp':
         if (job.stage === 'camp' && job.camp) add(1, 'camp', job.camp.men, job.foe, job.camp);
@@ -2481,7 +2534,7 @@
   root.BohemiaJobKinds = { load: load, set: set, ready: function () { return !!DATA; }, data: function () { return DATA; }, fightsOf: fightsOf,
     kindOf: kindOf, beastsOf: beastsOf, word: word, built: built, owns: owns, make: make, arrived: arrived, step: step, fightEnd: fightEnd,
     here: here, pace: pace, status: status, tap: tap, draw: draw, plural: plural, flash: flash, short: short, shortNow: shortNow, goodOf: goodOf, strength: companyStrength, hits: function () { return HITS.slice(); }, plates: function () { return MINE.slice(); },
-    roster: rosterMen, rosterLevels: rosterLevels, names: names, nextOf: nextOf, realPlace: realPlace, trip: trip, asks: asks, asksCard: asksCard, tripCard: tripCard, tripLine: tripLine, warm: warm, plan: plan, comesBack: comesBack, payMarkHTML: payMarkHTML, payMark: markOf, walkRoute: walkRoute, walkGo: walkGo, walkOf: walkOf, timeWords: timeWords, shortTime: shortTime, rosterWhy: rosterWhy, rosterSays: rosterSays, phonePlaces: phonePlaces, placesNamed: placesNamed, lightTheDark: lightTheDark,
+    roster: rosterMen, rosterLevels: rosterLevels, names: names, nextOf: nextOf, realPlace: realPlace, trip: trip, asks: asks, asksCard: asksCard, says: says, tripCard: tripCard, tripLine: tripLine, warm: warm, plan: plan, comesBack: comesBack, payMarkHTML: payMarkHTML, payMark: markOf, walkRoute: walkRoute, walkGo: walkGo, walkOf: walkOf, timeWords: timeWords, shortTime: shortTime, rosterWhy: rosterWhy, rosterSays: rosterSays, phonePlaces: phonePlaces, placesNamed: placesNamed, lightTheDark: lightTheDark,
     drop: drop, dropCost: dropCost, standing: standing, settledTake: settledTake, settledPeek: settledQ, settleJob: settle, landTap: landTap,
     letGo: PACK_LETS_GO, beastPic: function (look) { return { im: beastImg(look), m: beastMeta(look) }; } };   /* WORLD 11: the pack's hold for the gate; a beast's own sheet for the kill on the map (slices/bohemia_carcass.js, WORLD 12) */
   load();

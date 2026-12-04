@@ -32,7 +32,7 @@
     "look": "cast_poncho",
     "draft": true
    },
-   "says": "Seven of them, big as ponies, and they come when the water comes. We cannot pay what you are worth, only {pay} batteries, and if you say no it is fine, everybody says no.",
+   "says": "{N} of them, big as ponies, and they come when the water comes. We cannot pay what you are worth, only {pay} batteries, and if you say no it is fine, everybody says no.",
    "draft": true
   },
   {
@@ -373,7 +373,7 @@
     "look": "cast_apron",
     "draft": true
    },
-   "says": "Eleven dogs come over the back wall after dark, always the same wall. Some of them were ours, do it anyway, and {pay} batteries are yours.",
+   "says": "{N} dogs come over the back wall after dark, always the same wall. Some of them were ours, do it anyway, and {pay} batteries are yours.",
    "draft": true
   },
   {

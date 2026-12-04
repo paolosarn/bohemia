@@ -21,7 +21,8 @@
          copy is the file
      R2  THE ENGINE, run (engine/bohemia_renown.js on its own storage): a fight won +5, a place +10 in its place, a run for the edge -15,
          a fight lost -15, a walk out with their men up -15, a pull-back 0, a repeat 0; a job done +25, poorly -25, failed -75, dropped
-         -100, sold out -200; an ambition +100; never under 0
+         -100, sold out -200; an ambition +100; a debt kept (JOBS 5 12/4, ask row 832: Battle Brothers' renown goes under zero, asset_manager.nut;
+         the leg read 'never under 0' until then, gates/the_name_goes_both_ways_gate.js holds the rest)
      R3  THE HOOKS, in the files: the map's fight end asks fightEnd with the place the hand-over stamped; a seat taken, a job's place leg
          and a camp cleared hand over a place; a place leg that fought is paid at the fight's end, never twice; a kept ambition pays
          gain('ambition'); the fade reads gains.day; a sold-out job settles the town's own act and the name's betrayal (the two choices
@@ -82,10 +83,10 @@ function engine() { const store = {}, W = { localStorage: { getItem: k => (store
     dropped: d(() => R.fromAct('cancel_contract', 'j4')), sold: d(() => R.fromAct('betray_contract', 'j5')), ambition: d(() => R.gain('ambition', 'amb:1')),
     card: R.fightGain({ result: 'win', victory: true }, { place: true }) };
   const W2 = engine(); W2.BohemiaRenown.add(50, 'x', 'x'); W2.BohemiaRenown.fromAct('betray_contract', 'z'); const floor = W2.BohemiaRenown.score();
-  ok('R2 THE ENGINE, run: ' + JSON.stringify(got) + '; a company of 50 sold out stands at ' + floor,
-    JSON.stringify(got) === JSON.stringify({ won: 5, again: 0, place: 10, retreat: -15, lost: -15, walked: -15, pulled: 0, done: 25, poor: -25, failed: -75, dropped: -100, sold: -200, ambition: 100, card: 10 }) && floor === 0); }
+  ok('R2 THE ENGINE, run: ' + JSON.stringify(got) + '; a company of 50 sold out stands at ' + floor + ' (Battle Brothers keeps the debt)',
+    JSON.stringify(got) === JSON.stringify({ won: 5, again: 0, place: 10, retreat: -15, lost: -15, walked: -15, pulled: 0, done: 25, poor: -25, failed: -75, dropped: -100, sold: -200, ambition: 100, card: 10 }) && floor === -150); }
 
-/* R3 */
+/* R3 (JOBS 5 12/4: the head-paid lines read bats(n) since ECONOMY SEVEN 12/4 made one way to say batteries; the leg read the old wording) */
 { const hook = (CW.split('\n').filter(l => /BohemiaRenown\.fightEnd\(/.test(l))[0] || '');
   const r3 = [/BohemiaRenown\.fightEnd\(oc, FIGHT_STAMP \|\|[^;]*\{ place: FIGHT_AT_PLACE \}\)/.test(hook) && !/BohemiaRenown\.fightWon\(/.test(CW),
     /FIGHT_STAMP = String\(msg\.why \|\| 'fight'\) \+ '@' \+ Date\.now\(\); FIGHT_AT_PLACE = !!msg\.place;/.test(CW) && /why: 'take:' \+ name, place: true,/.test(CW),
@@ -96,7 +97,7 @@ function engine() { const store = {}, W = { localStorage: { getItem: k => (store
     /function settle\(job, act, nameAct\)/.test(JKS) && /BohemiaRenown\.fromAct\(nameAct \|\| act, job\.id\)/.test(JKS) && /lost\(job, [^;]*'betray_contract', o\.act \|\| null\)/.test(JKS) && /if \(o\.betray\) \{/.test(JKS),
     (() => { const st = (KINDS.kinds.stolen.turns || []).find(t => t.id === 'better_offer'), so = st && st.leg.talk.opts.find(o => /Sell it/.test(o.t)), tu = KINDS.kinds.turn.legs.find(L => L.talk), go = tu && tu.talk.opts.find(o => /Give it back/.test(o.t));
       return !!so && so.betray === true && !so.act && !!go && go.betray === true && go.act === 'betray_contract' && go.go === 'paid' && go.pay > 0 && go.pay < 1; })(),
-    /'Camp cleared: ' \+ job\.what \+ '\. Paid ' \+ n \+ ' batteries \(' \+ heads \+ ' put down\)\.', true\)/.test(JKS) && /' put down on the road\. Paid ' \+ n \+ ' batteries\.', true\)/.test(JKS) && /settle\(job, \(whole \|\| n >= job\.pay\)/.test(JKS)];
+    /'Camp cleared: ' \+ job\.what \+ '\. Paid ' \+ bats\(n\) \+ ' \(' \+ heads \+ ' put down\)\.', true\)/.test(JKS) && /' put down on the road\. Paid ' \+ bats\(n\) \+ '\.', true\)/.test(JKS) && /settle\(job, \(whole \|\| n >= job\.pay\)/.test(JKS)];
   ok('R3 THE HOOKS: the fight end asks fightEnd with the stamped place; a seat taken, a place leg and a camp hand over a place; a fought place leg is paid once; an ambition pays; the fade reads gains.day; a sold-out job settles the name\'s betrayal (both choices say it in the data); a head-paid job is whole',
     r3.every(Boolean), r3.map(b => b ? 1 : 0).join('')); }
 

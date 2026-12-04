@@ -25,7 +25,7 @@ ANY = ['camp', 'town', 'fortress']
 CUTS = {
     # ---- camps ----
     'QD-AE10': ('Run off the wolves at the water', C, None, "the camp's eldest", 'cast_poncho',
-                "Seven of them, big as ponies, and they come when the water comes. We cannot pay what you are worth, only {pay} batteries, and if you say no it is fine, everybody says no."),
+                "{N} of them, big as ponies, and they come when the water comes. We cannot pay what you are worth, only {pay} batteries, and if you say no it is fine, everybody says no."),
     'QD-AP01': ('Bring back the light regulator', C, None, 'who keeps the one window lit', 'cast_shorts',
                 "The regulator for our one window is at the pump station, and six scavs sleep on it. Bring it back so the camp has a light at night again, and {pay} batteries are yours."),
     'QD-AP03': ('Fetch the paint for the hall sign', C, None, 'the sign painter', 'cast_skirt',
@@ -60,7 +60,7 @@ CUTS = {
     'QD-AR08': ('Carry the sealed letter over the pass', T, None, "the tower's clerk", 'cast_shortcoat',
                 "A sealed letter goes to the council over the pass, signed for inside six days. Do not read it, the seal is the receipt, and {pay} batteries wait for you when they sign."),
     'QD-AA01': ('Clear the dogs off the back wall', T, None, 'who counts the chickens', 'cast_apron',
-                "Eleven dogs come over the back wall after dark, always the same wall. Some of them were ours, do it anyway, and {pay} batteries are yours."),
+                "{N} dogs come over the back wall after dark, always the same wall. Some of them were ours, do it anyway, and {pay} batteries are yours."),
     # ---- fortresses ----
     'QD-S01': ('Clear the crew off the intake deck', F, None, 'the intake foreman', 'cast_pack',
                "Turbine dos is choking on half the desert, and a hungry crew is taking my steel off the intake deck. Get them off for three nights and the dam pays {pay} batteries."),

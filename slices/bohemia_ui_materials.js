@@ -1114,7 +1114,8 @@
     try { var RN = window.BohemiaRenown; if (RN && RN.score) { var fn = RN.score(), fw = RN.WORD || 'FOLLOWERS', now = Date.now();
       if (FOL.n != null && fn !== FOL.n) { FOL.dir = fn > FOL.n ? ' up' : ' down'; FOL.at = now; } FOL.n = fn;
       var fmv = FOL.dir && now - FOL.at < 1200 ? FOL.dir : '';
-      g += '<span class="s clout' + (fw.length > 6 ? ' fol' : '') + fmv + '" data-f="clout"><i>' + hudEsc(fw) + '</i><b>' + fn + '</b></span>'; } } catch (_e) {}
+      var fb = fn < 0 && RN.band ? RN.band().word : fn;   /* JOBS 5 __THE_NAME_GOES_BOTH_WAYS__: a name in debt is said by its band (FLAKES), the way the phone and the town say it, never a count under zero */
+      g += '<span class="s clout' + (fw.length > 6 ? ' fol' : '') + fmv + (fn < 0 ? ' debt' : '') + '" data-f="clout" data-n="' + fn + '"><i>' + hudEsc(fw) + '</i><b>' + hudEsc(fb) + '</b></span>'; } } catch (_e) {}
     /* ==== __THE_CLOCK_UP_TOP__ (UI FIVE 11/27, VAMILY rule 487; Paolo 11/27: 'I feel like the players aren't connected to the time in the
        day, so... take it off the phone and put it at the top of the screen cause I feel like people aren't connecting'; amends rule 368's
        'the only thing at the top is the resources'). The day and the hour, and day or night, at the bar's right end where the eye already

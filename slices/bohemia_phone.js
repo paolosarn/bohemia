@@ -337,7 +337,7 @@
     try { var t = document.querySelector('#bmtb [data-f=crew] b'); if (t) { var m = String(t.textContent).match(/(\d+)/); if (m) o.men = +m[1]; } } catch (e) {}
     /* JOBS 2 11/22 __CLOUT_IS_FOLLOWERS__ (rule 470(b)): the company's followers, the one count (BohemiaRenown.score(); this asked a .get()
        that never existed, so the FEED's own page never showed the company's name in the valley) */
-    try { if (window.BohemiaRenown && BohemiaRenown.score) { o.clout = BohemiaRenown.score(); o.word = BohemiaRenown.WORD || 'FOLLOWERS'; } } catch (e) {}
+    try { if (window.BohemiaRenown && BohemiaRenown.score) { o.clout = BohemiaRenown.score(); o.word = BohemiaRenown.WORD || 'FOLLOWERS'; o.band = BohemiaRenown.band ? BohemiaRenown.band().word : null; } } catch (e) {}   /* JOBS 5: the band, said when the name is in debt */
     return o;
   };
   /* the wallpaper: the map's own picture under the crew, twice up, or the town's or the camp's own picture */
@@ -1368,7 +1368,7 @@
       var h = '<div class="kf" role="group" aria-label="which posts">' + KD.map(function (k) { return '<button type="button" data-kind="' + k[0] + '" aria-label="' + k[2] + '" aria-pressed="' + (H.feedKind === k[0]) + '"' + (H.feedKind === k[0] ? ' class="on"' : '') + '><img alt="" src="' + IMG(k[1]) + '"></button>'; }).join('') + '</div>'
         + '<div class="co"><span class="nm" role="textbox" tabindex="0" aria-label="your company\'s name: tap to type">' + esc(nameGet()) + '<u>TYPE</u></span>'
         + '<span class="sub"><em>' + (co.men ? co.men + (co.men === 1 ? ' MAN' : ' MEN') : 'YOUR COMPANY') + '</em>'
-        + (co.clout != null ? '<span class="fol" data-n="' + esc(co.clout) + '"><b>' + esc(co.clout) + '</b> ' + esc(co.word || 'FOLLOWERS') + '</span>' : '') + '</span></div>';   /* JOBS 2 __CLOUT_IS_FOLLOWERS__: his company's followers on its own page, the way a profile says them */
+        + (co.clout != null ? '<span class="fol" data-n="' + esc(co.clout) + '">' + (co.clout < 0 && co.band ? '<b>0</b> ' + esc(co.word || 'FOLLOWERS') + ' · <b>' + esc(co.band) + '</b>' : '<b>' + esc(co.clout) + '</b> ' + esc(co.word || 'FOLLOWERS')) + '</span>' : '') + '</span></div>';   /* JOBS 5 __THE_NAME_GOES_BOTH_WAYS__: a name in debt is said by its band (0 FOLLOWERS · FLAKES), never a count under zero */   /* JOBS 2 __CLOUT_IS_FOLLOWERS__: his company's followers on its own page, the way a profile says them */
       for (var i = posts.length - 1; i >= 0; i--) { var p = posts[i], qd = questOf(p, cw);   /* rule 376: a post about a job he holds is a button */
         h += '<div class="po' + (p.kind === 'mine' ? ' mine' : '') + (p.re ? ' re' : '') + (qd ? ' qp' + (H.going && H.going.id === qd ? ' going' : '') : '') + '"'
           + (qd ? ' role="button" tabindex="0" data-quest="' + esc(qd) + '" aria-label="' + esc(p.txt) + ': tap to go there"' : '') + '><span class="w">' + esc(p.who) + (p.re ? ' <i>replying</i>' : '') + '</span><span class="t">' + esc(p.txt) + '</span></div>'; }

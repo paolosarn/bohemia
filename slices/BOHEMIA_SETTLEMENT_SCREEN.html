@@ -6481,14 +6481,16 @@ function dropAsk(c){
    graveyard/jobs_paid_into_your_place_11_17_26, their post-mortems); WHAT WALKING AWAY COSTS keeps its numbers in the background (a
    dropped or failed job still moves the town's bar and CLOUT, bohemia_job_kinds.js settle) and the card no longer explains them ('you
    don't need to explain that obviously dropping a job drop your relation'). A DEAD SHAPE DOES NOT COME BACK UNDER A NEW NAME. */
+/* a client's words as his mouth says them: the job module fills its own count and the pay (BohemiaJobKinds.says, JOBS 5 12/4) */
+function offerWords(o){ var JK = jobsK(), v = {pay: payShown(o.pay, o)}; try{ if(JK && JK.says) return JK.says(o, S.place.name, v); }catch(e){} v.n = 'some'; v.N = 'Some'; return BohemiaMoneyWords.fill(o.says, v); }
 function offerSpeak(o){
   S.open = 'board';
   S.offerUp = o;
   var body = document.getElementById('sbody'); body.textContent = '';
-  var w = document.createElement('div'); w.className = 'who'; w.appendChild(mouth(face(null, clientWho(o), clientLook(o)), BohemiaMoneyWords.fill(o.says, {pay: payShown(o.pay, o)})));
+  var w = document.createElement('div'); w.className = 'who'; w.appendChild(mouth(face(null, clientWho(o), clientLook(o)), offerWords(o)));
   var sy = document.createElement('div'); sy.className = 'say';
   var nm = document.createElement('div'); nm.className = 'nm'; nm.textContent = clientName(o); sy.appendChild(nm);
-  var pp = document.createElement('p'); pp.textContent = BohemiaMoneyWords.fill(o.says, {pay: payShown(o.pay, o)}); sy.appendChild(pp);
+  var pp = document.createElement('p'); pp.textContent = offerWords(o); sy.appendChild(pp);
   /* WORLD [a job says how far] (rule 186(c), Paolo 10/25: 'every time a job is presented it should show how long it's going to take
      to get there'): the trip before the yes, the map's own road and clock on the job the yes would make (BohemiaJobKinds.trip) */
   try{ var JK = window.parent && window.parent.BohemiaJobKinds, TR = (JK && JK.trip) ? (JK.tripCard ? JK.tripCard(o, S.place.name) : JK.trip(o, S.place.name)) : null;   /* JOBS 2 __THE_CARD_IS_INSTANT__ */
@@ -6506,7 +6508,7 @@ function offerSpeak(o){
   var acts = document.createElement('div'); acts.className = 'acts offer';
   var take = function(){ S.held.push(o.id); (S.heldInfo = S.heldInfo || {})[o.id] = {title:o.title, place:S.place.name};
     try{ var TCt = window.BohemiaTownClock || (window.parent && window.parent !== window && window.parent.BohemiaTownClock); if(TCt) TCt.took(S.place.name, S.place.tier, null, o.id); }catch(e){}   /* JOBS 3 __THE_ROUND_OF_THE_TOWNS__ (rule 504(d)): counted on his yes, so the board drawn next is already short */
-    post('contract',{contract:Object.assign({}, o, {says:BohemiaMoneyWords.fill(o.says, {pay: payShown(o.pay, o)}), standing:{mult:standHere().mult}, short:{mult:shortHere(o).mult, good:shortHere(o).good || null}, size:sizeHere(o)})});   /* the base pay rides on, the map adds the start's bonus once (loopJobPay) */ heard('On your map: '+o.title+', for '+o.client.name+'.'); shelf(); };
+    post('contract',{contract:Object.assign({}, o, {says:offerWords(o), standing:{mult:standHere().mult}, short:{mult:shortHere(o).mult, good:shortHere(o).good || null}, size:sizeHere(o)})});   /* the base pay rides on, the map adds the start's bonus once (loopJobPay) */ heard('On your map: '+o.title+', for '+o.client.name+'.'); shelf(); };
   var out = S.held.length >= SLOTS ? swapOut() : null, oc = out ? heldCost(out) : null;
   if(out && jobsK()){   /* __DROP_A_JOB_RIGHT_IN_THE_TOWN__ (rule 197(b)): full, so he asks once and the yes swaps in the same tap */
     /* __TWO_JOBS_AT_ONCE__ (rule 228(b)): two is the most, said plainly, and the swap for either job he holds (this town's first) */
@@ -6666,7 +6668,8 @@ function openB(k, line){
         body.appendChild(bl); } }catch(e){}   /* draft */
     try{ var WN = WS;   /* JOBS 11/18 __THE_BIG_WORK_WAITS_FOR_A_NAME__: the CLOUT that opens more of this board's work, said in numbers */
       if(WN && WN.need){ var wn = document.createElement('div'), FW = (window.BohemiaRenown && BohemiaRenown.WORD) || 'FOLLOWERS'; wn.className = 'slots waits' + (WN.shut ? ' shut' : '');
-        wn.textContent = (WN.shut && WN.words && WN.words.line_shut) ? String(WN.words.line_shut).replace('{need}', WN.need).replace('{word}', FW).replace('{have}', WN.have | 0) : 'MORE WORK HERE AT ' + WN.need + ' ' + FW + ' \u00b7 YOU HAVE ' + (WN.have | 0); if(S.place.tier === 'fortress' && window.BohemiaMaterials && BohemiaMaterials.lockLabel) BohemiaMaterials.lockLabel(wn); body.appendChild(wn); } }catch(e){}   /* draft; JOBS 2 11/22 __CLOUT_IS_FOLLOWERS__: the count's own word (rule 470(b)); UI SEVEN 12/4 (rule 506): at a fortress the label wears the phone's and the map's red padlock */
+        var HV = window.BohemiaRenown && BohemiaRenown.have ? BohemiaRenown.have() : (WN.have | 0);   /* what he has, as the engine says it (a debt by its band) */
+        wn.textContent = (WN.shut && WN.words && WN.words.line_shut) ? String(WN.words.line_shut).replace('{need}', WN.need).replace('{word}', FW).replace('{have}', HV) : 'MORE WORK HERE AT ' + WN.need + ' ' + FW + ' \u00b7 YOU HAVE ' + HV; if(S.place.tier === 'fortress' && window.BohemiaMaterials && BohemiaMaterials.lockLabel) BohemiaMaterials.lockLabel(wn); body.appendChild(wn); } }catch(e){}   /* draft; JOBS 2 11/22 __CLOUT_IS_FOLLOWERS__: the count's own word (rule 470(b)); UI SEVEN 12/4 (rule 506): at a fortress the label wears the phone's and the map's red padlock */
     try{ if(CK && TCk){ var cl = document.createElement('div'); cl.className = 'slots clock'; cl.dataset.clock = CK.ranOut ? 'none' : (CK.next != null && CK.next <= CK.turn ? 'next' : 'turn');   /* __THE_ROUND_OF_THE_TOWNS__ */
         var txt = CK.ranOut ? TCk.say('none_left', CK.next) : (CK.next != null && CK.next <= CK.turn) ? TCk.say('next_job', CK.next) : TCk.say('new_board', CK.turn);
         if(isNew && !CK.ranOut){ var nb = document.createElement('b'); nb.textContent = TCk.say('new_since'); cl.appendChild(nb); cl.appendChild(document.createTextNode(' \u00b7 ')); }
@@ -7232,6 +7235,8 @@ window.BohemiaSettlement = {restock:function(){ restock(); }, shut:function(){ r
     for(var j = 0; j < 25; j++){ var fx = [.5, .3, .7, .2, .8][j % 5], fy = [.45, .3, .6, .2, .75][Math.floor(j / 5)], x = view.ox + (b[0] + (b[2]-b[0])*fx)*view.s, y = view.oy + (b[1] + (b[3]-b[1])*fy)*view.s;
       if(inPad(x, y) || signAt(x, y) || peopleAt(x, y).some(function(p){ return p.keeper || onBody(p, x, y); })) continue; return {x: rc.left + x, y: rc.top + y}; }   /* a spot of its front with nobody's body and no sign on it */
     return null; },   /* WORLD 24: where a shut shop is on the glass, for the gate's real finger */
+  _offer:function(id){ var o = null; try{ o = BohemiaBoardShelf.shelf().offers.filter(function(x){ return x.id === id; })[0] || null; }catch(e){} if(!o) return null; offerSpeak(o);   /* a client's card as his tap on the board opens it, and what it says (JOBS 5's gate ONE TRUE COUNT) */
+    var p = document.querySelector('#sbody .say p'); return {said:p ? p.textContent : '', asks:[].slice.call(document.querySelectorAll('#sbody .trip.asks .st')).map(function(e){ return e.textContent; }), need:S.asks ? S.asks.need : null}; },
   _sheet:function(k){ openB(k); var b = document.getElementById('sbody'); return S.open === k ? (b ? b.innerText : '') : null; },   /* UI SIX __THE_ROUND_READS__: a building's sheet as his tap opens it, and what it says, for the gate */   /* __THE_STAFF_PUSH_A_CART__ (rule 480(b)): the town hall's sheet as a tap on the hall opens it, for the phone proof */
   _forge:function(){ S.home = S.home || {placeRows:{}, places:[]}; S.home.placeRows = S.home.placeRows || {}; homePlaceSheet('hforge', {id:'forge', name:'FORGE', done:true, key:'hforge'}); return true; },   /* __THE_STAFF_PUSH_A_CART__: the forge's sheet opened as his built forge opens it, for the phone proof's real tap */
   _bats:function(){ return bats(); },   /* FIXES (rule 364): the shelf rolled again (the town's ground arriving, a camp turning), for the gate */
