@@ -81,7 +81,7 @@ function statics() {
   const map = fs.readFileSync(path.join(ROOT, 'slices', 'BOHEMIA_CITY_WORLD.html'), 'utf8'), scr = fs.readFileSync(path.join(ROOT, 'slices', 'BOHEMIA_SETTLEMENT_SCREEN.html'), 'utf8'), hm = fs.readFileSync(path.join(ROOT, 'slices', 'bohemia_his_map.js'), 'utf8');
   const wires = [/<script src="\.\.\/engine\/bohemia_town_mix\.js"><\/script>/.test(map), /fetch\('\.\.\/records\/target\/bb\/town_mix\.json'\)/.test(map), /BohemiaTownMix\.roll\(TOWN_MIX\.data, places, om\.seed\)/.test(map),
     /mix: townMixOpen\(t\.name\), shops: townMixShops\(t\.name\), mixFor: t\.name/.test(map), /if \(typeof FOG !== 'undefined' && FOG && !FOG\.on\) return null;/.test(map), /BohemiaHisMap\.shopsSeen\(t\.name, __mx, \[t\.x, t\.y\]\)/.test(map),
-    /townMixClose\(\);   \/\* WORLD 19/.test(scr), /P\.mixFor !== P\.name/.test(scr), /var tw = shopsAt\(b\[0\], b\[1\]\)/.test(hm), !/function build\(steps, r\)/.test(map + scr + hm)];
+    /townMixClose\(\);   \/\* WORLD 19/.test(scr), /P\.mixFor !== P\.name/.test(scr), /var tw = shopsAt\(b\[0\], b\[1\], town\)/.test(hm) /* WORLD 22 12/4 (row 837): the hold hands the town the tap would call (townUnder); gate THE TOWNS READ TRUE S1 */, !/function build\(steps, r\)/.test(map + scr + hm)];
   ok('M8 the page: loaded, rolled once a game, handed with its name, the bench keeps every shop, the town closes only what it did not roll, his map remembers, no copy (' + wires.join(',') + ')', wires.every(Boolean));
 }
 

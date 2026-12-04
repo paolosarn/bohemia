@@ -581,13 +581,19 @@
     if (!S || !place) return false;
     S.visited[place] = { day: +dayN || 0, at: Array.isArray(at) ? [at[0] | 0, at[1] | 0] : null }; save(); return true;
   }
-  function visitedAt(x, y) {
-    if (!S || !S.visited) return null; var best = null, bd = 3;
+  /* a town named (the one under the finger, (9)) answers for itself, and only itself: a finger on a town he never walked into never
+     borrows a neighbour's line */
+  function visitedAt(x, y, town) {
+    if (!S || !S.visited) return null;
+    if (town) return S.visited[town] && S.visited[town].at ? String(town) : null;
+    var best = null, bd = 3;
     for (var n in S.visited) { var e = S.visited[n]; if (!e || !e.at) continue; var d = cheb(x, y, e.at[0], e.at[1]); if (d < bd) { bd = d; best = n; } }
     return best;
   }
-  function shopsAt(x, y) {
-    if (!S || !S.shops) return null; var best = null, bd = 3;
+  function shopsAt(x, y, town) {
+    if (!S || !S.shops) return null;
+    if (town) { var e0 = S.shops[town]; return e0 && e0.at ? { name: String(town), open: e0.open, day: e0.day } : null; }
+    var best = null, bd = 3;
     for (var n in S.shops) { var e = S.shops[n]; if (!e || !e.at) continue; var d = cheb(x, y, e.at[0], e.at[1]); if (d < bd) { bd = d; best = { name: n, open: e.open, day: e.day }; } }
     return best;
   }
@@ -697,7 +703,19 @@
     if (!h) return; HOLD = null;
     try { CB._tapStart = null; } catch (e) {}   /* RUN's tap never fires for a held finger: holding is not travelling */
     var b = blockAt(h.c); if (!b) return;
-    menu(b, h.x, h.y);
+    menu(b, h.x, h.y, townUnder(h.c));
+  }
+  /* (9) THE HOLD ASKS WHAT THE TAP ASKS (WORLD 22, 12/4, ask row 837, EYES 3 12/2: 'a held finger says the shops 75 in 100 on
+     Anarchists, 84 on Caravans... the tap and the hold ask two different things'). The map draws a town's building standing up over the
+     blocks in front of it, and a TAP calls the town anywhere on its plate, its building or its painted ground (the page's own two
+     answers: mapTapWhich, then townAtDoor on the block); the hold asked only 'within 3 blocks of the town's own block', so a finger on
+     the roof a tap took for the town held to PIN IT and nothing. Now the hold asks the tap's town first; the block's distance answers
+     only where no town is under the finger. One question, asked one way, for both fingers. */
+  function townUnder(c) {
+    if (!c) return null;
+    try { var r = typeof mapTapWhich === 'function' ? mapTapWhich(c.x, c.y) : null; if (r && r.what === 'town' && r.name) return String(r.name); } catch (e) {}
+    try { var b = CBcellAt(c.x, c.y), t = b && typeof townAtDoor === 'function' ? townAtDoor(b[0] | 0, b[1] | 0, true) : null; if (t && t.name) return String(t.name); } catch (e) {}
+    return null;
   }
   /* what stands over the map's corners (the phone, the bar, the heal button), in this page or the shell's, in this page's pixels */
   function obstacles() {
@@ -712,7 +730,7 @@
       if (fe && P) { var f = fe.getBoundingClientRect(); look(P, corners(f.left, f.top, f.right, f.bottom), f.left, f.top, [fe]); } } catch (e) {}
     return out;
   }
-  function menu(b, cx, cy) {
+  function menu(b, cx, cy, town) {
     if (!MENU) {
       MENU = document.createElement('div'); MENU.id = 'hismapmenu';
       MENU.style.cssText = 'position:fixed;z-index:9000;display:none;background:#16120d;border:1px solid rgba(232,220,192,0.55);box-shadow:0 2px 0 #000;padding:6px;font:700 10px monospace;color:#e8dcc0;letter-spacing:1px;touch-action:none;user-select:none';
@@ -726,10 +744,10 @@
     var pi = pinAt(b[0], b[1]), ci = crossAt(b[0], b[1]);
     var head = document.createElement('div'); head.style.cssText = 'margin:0 2px 5px;opacity:0.8';
     head.textContent = ci >= 0 ? S.crosses[ci].name : (pi >= 0 ? (S.pins[pi].w || WORDS[S.pins[pi].k]) : 'PIN IT');   /* draft:true */
-    var tw = shopsAt(b[0], b[1]);   /* (6) a town he has walked into: what it had */
+    var tw = shopsAt(b[0], b[1], town);   /* (6) a town he has walked into: what it had ((9): the town the tap would call, first) */
     if (tw) { var sl = document.createElement('div'); sl.dataset.k = 'shops'; sl.style.cssText = 'margin:0 2px 6px;color:#d8b657;max-width:260px;line-height:1.35';
       sl.textContent = shopsLine(tw); MENU.appendChild(sl); }
-    var vn = visitedAt(b[0], b[1]), cl = null; try { cl = vn && root.townClockLine ? root.townClockLine(vn) : null; } catch (e) { cl = null; }   /* (7) when it refills */
+    var vn = visitedAt(b[0], b[1], town), cl = null; try { cl = vn && root.townClockLine ? root.townClockLine(vn) : null; } catch (e) { cl = null; }   /* (7) when it refills */
     if (cl) { var cle = document.createElement('div'); cle.dataset.k = 'clock'; cle.style.cssText = 'margin:0 2px 6px;color:#e8dcc0;opacity:0.85;max-width:260px;line-height:1.35';
       cle.textContent = (tw ? '' : String(vn).toUpperCase() + ': ') + cl; MENU.appendChild(cle); }
     try { var jl = vn && root.townJobsLine ? root.townJobsLine(vn) : ''; if (jl) { var jc = document.createElement('div'); jc.dataset.k = 'jobs'; jc.style.cssText = 'margin:-3px 2px 6px;color:#e8dcc0;max-width:260px;line-height:1.35'; jc.textContent = (tw || cl ? '' : String(vn).toUpperCase() + ': ') + jl; MENU.appendChild(jc); } } catch (e) {}   /* (8) JOBS 3 __THE_ROUND_OF_THE_TOWNS__ (rule 504(d)): its board, how many and when the next (the map's townJobsLine); draft */
@@ -808,7 +826,9 @@
     /* (6) what a town he walked into had (WORLD 19, rule 503) */
     shopsSeen: shopsSeen, shopsAt: shopsAt, shopsLine: shopsLine,
     /* (7) the day he was last in each town (WORLD 19, rule 504(a)) */
-    visitedSeen: visitedSeen, visitedAt: visitedAt
+    visitedSeen: visitedSeen, visitedAt: visitedAt,
+    /* (9) the town a finger at canvas point {x, y} is on, as the tap answers it (WORLD 22, row 837) */
+    townUnder: townUnder
   };
   root.mapSellMarks = sellMarks; root.mapPriceHeard = priceHeard;
 })(typeof window !== 'undefined' ? window : this);

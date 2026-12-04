@@ -179,6 +179,13 @@
   /* ---------------- THE CARD: who rows, where he goes, what it costs ---------------- */
   function words() { return (RR.data && RR.data.words) || {}; }
   function fill(t, c) { return String(t == null ? '' : t).replace(/\{([a-z_]+)\}/g, function (m, k) { return c[k] != null ? String(c[k]) : m; }); }
+  /* the fare said in the raftman's mouth (WORLD 22, ask row 838, EYES 3: 'a man alone still reads "1 batteries"'): one battery is 'one
+     battery', a man alone is 'just you'; the words are the file's (draft) */
+  function priceLine(m, p) {
+    var W = words(), bats = p == null ? '' : p === 1 ? (W.battery || 'one battery') : fill(W.batteries || '{price} batteries', { price: p });
+    return fill(m === 1 && W.price_line_alone ? W.price_line_alone : W.price_line, { men: m, price: p, bats: bats });
+  }
+  RR.priceLine = priceLine;
   function offer(s) {
     var E = root.BohemiaRoadEvents; if (!E || !E.card || !RR.data) return false;
     var W = words(), all = s.kind === 'raft' ? ((net() || {}).stops || []) : docks(), m = men(), have = purse();
@@ -188,7 +195,7 @@
     var who = s.kind === 'raft' ? RR.data.raft.who : (s.who || {}), first = dests[0];
     var says = (s.kind === 'raft' ? W.raft_says : W.boat_says) || [''];
     var li = (((RR.rides + (s.at[0] | 0)) % says.length) + says.length) % says.length;   /* ECONOMY SIX 12/1: a dock west of the valley sits at a negative block (BOULDER BEACH -37), and -37 % 2 is -1 in JS: the boatman said nothing, his fare line with it */
-    var text = fill(says[li], { town: first.s.name, price_line: fill(W.price_line, { men: m, price: first.p }) });
+    var text = fill(says[li], { town: first.s.name, price_line: priceLine(m, first.p) });
     var opts = dests.map(function (d) {
       var short = d.p != null && have < d.p;
       return { t: fill(W.to || 'TO {to}', { to: d.s.name }), tag: (d.p != null ? d.p + ' BAT · ' : '') + hm(d.mins), off: short || d.p == null,
@@ -347,9 +354,83 @@
     return { x: x0, y: y0, w: w, h: h };
   }
   function diamond(s, k, fill) { var hw = TW / 2 * k, hh = TH / 2 * k; g.beginPath(); g.moveTo(s.sx, s.sy - hh); g.lineTo(s.sx + hw, s.sy); g.lineTo(s.sx, s.sy + hh); g.lineTo(s.sx - hw, s.sy); g.closePath(); g.fillStyle = fill; g.fill(); }
+  /* THE STREET FLOODS AT THE LANDING (WORLD 22, 12/4; ask row 838, EYES 3 12/2: 'THE WATER IS NOT SEEN: in K7QM9X 0 blocks painted
+     at both landings, the open wash all in the dark... the landings mostly sit where it dives under a street'). MEASURED, two causes:
+     the water was painted only where the channel is open to the sky (an under-street landing got a dark diamond, a stain), and what
+     water there was lay UNDER the raft and his men, who stand on the landing's own block (a raft is wider than a block). Real: Las Vegas
+     builds its streets to carry the flood, curb to curb (the Regional Flood Control District's own design: the street is the first
+     channel, the drop inlets take it to the culvert), so in the rain a landing stands in a flooded street: every road block within two of
+     the landing under brown water, deepest at the inlet, shallowing out, the grey sky's sheen on it and the rain ringing it, the inlet
+     swallowing it. Wider than the raft, so it is seen round the raft and his men. The same brown and foam as the channel (one water),
+     stepped on the beat (mapArtBeat, never a frame of its own), each row cut by whatever stands in front of it (mapDepthBlit). */
+  /* how far the flood reaches, in blocks: at least two, and always past the raft and his men, who are drawn a man's size at every zoom
+     (THE GROUND MAY ZOOM, THE PERSON MAY NOT): at the map's own zoom a raft spans four blocks and a two-block flood lay under it */
+  var FLOOD_R = 2, FLOOD_MAX = 6;
+  function floodReach() { var R = FLOOD_R; try { R = Math.ceil(manPx() * 1.6 / TW); } catch (e) {} return Math.max(FLOOD_R, Math.min(FLOOD_MAX, R)); }
+  function floodCells(st, R) {
+    var A = st.land || st.at, B = st.at, out = [], seen = {}, add = function (x, y, d) { var k = K(x, y); if (seen[k] != null) { if (d < out[seen[k]].d) out[seen[k]].d = d; return; } seen[k] = out.length; out.push({ x: x, y: y, d: d }); };
+    add(B[0], B[1], 0); add(A[0], A[1], 0);
+    for (var dy = -R; dy <= R; dy++) for (var dx = -R; dx <= R; dx++) { var x = B[0] + dx, y = B[1] + dy; if (!walk(x, y)) continue;
+      add(x, y, Math.min(Math.max(Math.abs(dx), Math.abs(dy)), Math.max(Math.abs(x - A[0]), Math.abs(y - A[1])))); }
+    return out;
+  }
+  /* THE FLOOD IS PAINTED ONCE (rule 480(c), measured: drawn shape by shape and cut row by row every frame it cost 8 to 34 ms of a frame on
+     the phone slowed 4x). Each landing's flood is one picture, made once for its size (the block's width in steps of a quarter, so a pinch
+     reuses a few and scales them), its night and the fog's hold on its blocks (24 kept at most); a frame draws it and a few live strokes (the rain ringing it) with one
+     depth cut against the farthest of its blocks (whatever stands in front of the water covers it). */
+  var FLOOD_PIC = { map: {}, n: 0, made: 0 };
+  function floodPic(st, FR, nt, a, cells, K) {
+    var TWq = 18 * Math.pow(1.25, Math.round(Math.log(TW / 18) / Math.log(1.25))), THq = TWq / 2;
+    var hk = ''; cells.forEach(function (c) { hk += c.hide ? '1' : '0'; });
+    var key = st.id + ':' + TWq.toFixed(2) + ':' + FR + ':' + (nt ? 1 : 0) + ':' + a.toFixed(2) + ':' + K + ':' + hk;
+    var P = FLOOD_PIC.map[key]; if (P) return { P: P, s: TW / TWq };
+    if (FLOOD_PIC.n >= 24) { FLOOD_PIC.map = {}; FLOOD_PIC.n = 0; }   /* at most 24 kept (the landings on the glass, a size or two each): a few MB */
+    var at = st.at, q0 = { sx: (at[0] - at[1]) * TWq / 2, sy: (at[0] + at[1]) * THq / 2 }, pts = [], X0 = 1e9, X1 = -1e9, Y0 = 1e9, Y1 = -1e9;
+    cells.forEach(function (c) { if (c.hide) return; var x = (c.x - c.y) * TWq / 2 - q0.sx, y = (c.x + c.y) * THq / 2 - q0.sy; pts.push({ x: x, y: y, c: c }); X0 = Math.min(X0, x); X1 = Math.max(X1, x); Y0 = Math.min(Y0, y); Y1 = Math.max(Y1, y); });
+    if (!pts.length) return null;
+    X0 -= TWq * 0.7; X1 += TWq * 0.7; Y0 -= THq * 0.7; Y1 += THq * 0.7;
+    var cv = document.createElement('canvas'); cv.width = Math.max(1, Math.ceil((X1 - X0) * K)); cv.height = Math.max(1, Math.ceil((Y1 - Y0) * K));
+    var x = cv.getContext('2d'); x.scale(K, K); x.translate(-X0, -Y0);
+    var edgeC = nt ? [30, 27, 22] : [70, 58, 44], fillC = nt ? [74, 70, 62] : [142, 128, 104], sheen = nt ? 'rgba(130,136,142,0.5)' : 'rgba(226,230,232,0.72)';
+    var rgba = function (c, al) { return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + al.toFixed(2) + ')'; };
+    pts.sort(function (p, q) { return (p.c.x + p.c.y) - (q.c.x + q.c.y); });   /* far rows first */
+    pts.forEach(function (p) { var w = Math.max(0.3, 1 - 0.65 * p.c.d / FR); x.fillStyle = rgba(edgeC, a * 0.5 * w); x.beginPath(); x.ellipse(p.x, p.y, TWq * 0.56, THq * 0.56, 0, 0, 7); x.fill(); });   /* the wet edge */
+    pts.forEach(function (p) { var w = Math.max(0.3, 1 - 0.65 * p.c.d / FR); x.fillStyle = rgba(fillC, a * w); x.beginPath(); x.ellipse(p.x, p.y, TWq * 0.5, THq * 0.5, 0, 0, 7); x.fill(); });
+    x.lineCap = 'round';
+    pts.forEach(function (p) { var c = p.c, h = (c.x * 31 + c.y * 17) % 7, w = Math.max(0.3, 1 - 0.65 * c.d / FR);
+      x.strokeStyle = sheen; x.globalAlpha = w; x.lineWidth = Math.max(1, TWq * 0.03); x.beginPath();   /* two streaks of the grey sky, along the street */
+      x.moveTo(p.x - TWq * (0.22 - h * 0.01), p.y - THq * 0.04); x.lineTo(p.x + TWq * (0.06 + h * 0.015), p.y - THq * 0.2);
+      x.moveTo(p.x - TWq * 0.02, p.y + THq * 0.16); x.lineTo(p.x + TWq * (0.14 + h * 0.01), p.y + THq * 0.04); x.stroke(); });
+    x.globalAlpha = 1;
+    if (!cells[0].hide) {   /* the inlet at the landing */
+      var gw = Math.max(3, TWq * 0.16), gh = Math.max(2, THq * 0.24);
+      x.fillStyle = 'rgba(12,10,8,0.92)'; x.beginPath(); x.moveTo(-gw, 0); x.lineTo(0, -gh); x.lineTo(gw, 0); x.lineTo(0, gh); x.closePath(); x.fill(); }
+    /* where the rain rings it, drawn live (a few strokes a frame): the pools nearest the landing */
+    var rings = pts.slice().sort(function (p, q) { return p.c.d - q.c.d; }).slice(0, 7).map(function (p) { var h = (p.c.x * 31 + p.c.y * 17) % 7; return { x: p.x + (h - 3) * TWq * 0.05, y: p.y + ((h * 3) % 5 - 2) * THq * 0.06, h: h, w: Math.max(0.3, 1 - 0.65 * p.c.d / FR) }; });
+    P = { cv: cv, x0: X0, y0: Y0, w: X1 - X0, h: Y1 - Y0, far: pts[0].c, pools: pts.length, rings: rings, inlet: !cells[0].hide };
+    FLOOD_PIC.map[key] = P; FLOOD_PIC.n++; FLOOD_PIC.made++;
+    return { P: P, s: TW / TWq };
+  }
+  function flood(st, ox, oy, f, nt, a, col, hi) {
+    var beat = 0; try { beat = mapArtBeat() | 0; } catch (e) {}
+    var FR = floodReach(), cells = floodCells(st, FR); if (!cells.length) return;
+    cells.forEach(function (c) { c.hide = hidden(c.x, c.y); });
+    var K = 1; try { K = Math.max(1, Math.min(2, Math.round(g.getTransform().a))); } catch (e) {}   /* up to twice the CSS pixels: sharp enough, and light on the phone's memory */
+    var R = floodPic(st, FR, nt, Math.round(a * 20) / 20, cells, K); if (!R) return;   /* the level in steps of a twentieth: a rising flow does not repaint it every frame */
+    var P = R.P, s = R.s, q = iso(st.at[0], st.at[1], ox, oy), x0 = q.sx + P.x0 * s, y0 = q.sy + TH / 2 + P.y0 * s, w = P.w * s, h = P.h * s;
+    MAP_DEPTH.ref = mapDepthRef(P.far.x, P.far.y);
+    var cx0 = q.sx, cy0 = q.sy + TH / 2;
+    mapDepthBlit(function () { g.drawImage(P.cv, x0, y0, w, h);
+      g.save(); g.strokeStyle = hi; g.lineWidth = Math.max(1, TW * 0.02);   /* the rain ringing it, one step a beat; the foam closing on the inlet */
+      P.rings.forEach(function (r) { var ph = ((beat + r.h) % 3) / 3; g.globalAlpha = r.w * (0.95 - 0.55 * ph); g.beginPath(); g.ellipse(cx0 + r.x * s, cy0 + r.y * s, TW * (0.05 + 0.12 * ph), TH * (0.05 + 0.12 * ph), 0, 0, 7); g.stroke(); });
+      if (P.inlet) { var gw = Math.max(3, TW * 0.16), gh = Math.max(2, TH * 0.24); for (var r2 = 0; r2 < 2; r2++) { var ph2 = 1 - (((beat + r2 * 2) % 4) / 4); g.globalAlpha = 0.35 + 0.5 * (1 - ph2); g.beginPath(); g.ellipse(cx0, cy0, gw * (1.3 + 3.2 * ph2), gh * (1.3 + 3.2 * ph2), 0, 0, 7); g.stroke(); } }
+      g.restore(); }, x0, y0, w, h, true);
+    MAP_DEPTH.ref = null; RR.drew.flood += P.pools;
+  }
+  RR.floodPics = function () { return { n: FLOOD_PIC.n, made: FLOOD_PIC.made }; };
   function along(path, i) { var a = path[Math.max(0, i - 1)], b = path[Math.min(path.length - 1, i + 1)]; return Math.abs(b[0] - a[0]) >= Math.abs(b[1] - a[1]) ? 'x' : 'y'; }
   function draw(ox, oy) {
-    RR.hits = []; RR.drew = { water: 0, rafts: 0, boats: 0, piers: 0, ride: 0 };
+    RR.hits = []; RR.drew = { water: 0, rafts: 0, boats: 0, piers: 0, ride: 0, landWater: 0, flood: 0 };
     if (!RR.on || root.__MAP_BARE || !RR.data) return false;
     var f = flowNow(), S = sheet(), anim = false, t0 = performance.now(), ms = RR.ms = { water: 0, rafts: 0, docks: 0, ride: 0, all: 0 };
     /* the feed hears the water come and go (rule 371's way: a post, never a card) */
@@ -384,7 +465,8 @@
       ms.water = performance.now() - tw; tw = performance.now();
       /* the landings: a flooded drain where the stop is under the street, and the raft tied at it */
       N.stops.forEach(function (st) { var s1 = iso(st.at[0], st.at[1], ox, oy); if (!onGlass(s1, 80) || hidden(st.at[0], st.at[1])) return;
-        var fy = s1.sy + TH / 2; if (!st.open) diamond({ sx: s1.sx, sy: fy }, 0.8, 'rgba(58,52,42,' + (0.5 + 0.35 * f).toFixed(2) + ')');
+        var fy = s1.sy + TH / 2; if (RR.flood !== false) flood(st, ox, oy, f, nt0, a, col, hi);   /* open or under a street, the street at a landing floods (RR.flood = false: the way it was, for the gate's planted leg) */
+        RR.drew.landWater++;   /* every landing he can see stands in water: the channel's band where it is open, the flooded street where it is not */
         if (!S || (RR.ride && RR.ride.from === st)) return;
         MAP_DEPTH.ref = mapDepthRef(st.at[0], st.at[1]);
         var bob = (mapArtBeat() & 1) ? 1 : 0, bx = null;

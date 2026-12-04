@@ -54,7 +54,7 @@
   "words": {
     "draft": true,
     "raft_says": [
-      "Water's up. I go where the water goes, {town} or the tunnels, your call. {price_line}",
+      "Water's up. I go where the water goes. {town}'s the nearest, the tunnels go further. {price_line}",
       "Get on, it's moving. It's moving fast as shit tonight, so sit down and hold the fucking drum."
     ],
     "raft_head": "THE WASH IS RUNNING",
@@ -63,7 +63,10 @@
       "Get in. Don't stand up on my boat."
     ],
     "boat_head": "THE DOCK",
-    "price_line": "{men} of you, so it's {price} batteries a trip.",
+    "price_line": "{men} of you, so it's {bats} a trip.",
+    "price_line_alone": "Just you, so it's {bats} a trip.",
+    "battery": "one battery",
+    "batteries": "{price} batteries",
     "not_today": "Not today.",
     "to": "TO {to}",
     "cant_pay": "You don't have {price}.",

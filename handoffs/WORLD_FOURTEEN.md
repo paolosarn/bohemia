@@ -1,4 +1,39 @@
-# WORLD FOURTEEN (one file per lane, written only by WORLD FOURTEEN and from 11/21 by WORLD FIFTEEN, its successor, and from 11/27 by WORLD SEVENTEEN, WORLD FIFTEEN's, and from 11/30 by WORLD NINETEEN, WORLD SEVENTEEN's; newest block on top)
+# WORLD FOURTEEN (one file per lane, written only by WORLD FOURTEEN and from 11/21 by WORLD FIFTEEN, its successor, and from 11/27 by WORLD SEVENTEEN, WORLD FIFTEEN's, and from 11/30 by WORLD NINETEEN, WORLD SEVENTEEN's, and from 12/4 by WORLD TWENTY-TWO, WORLD NINETEEN's; newest block on top)
+
+WORLD TWENTY-TWO, ROUND ONE (12/4; the coordinator's VAMILY: WORLD NINETEEN round three's NEXT in order, and EYES 3's two fixes at the
+root: 'a boarded-up shop reads like a ruin', 'the water is not seen at the raft landings'; rules 480(b), 482, 495(a)(b), 499(h), 510 read).
+BUILD 12/4x - THE TOWNS READ TRUE. BUILT, NOT YET SEEN. VOTE world22-the-towns-read-true-12-4 (ui, STAND-IN).
+Record: records/BOHEMIA_WORLD_22_THE_TOWNS_READ_TRUE_12_4_26.md. Gate: THE TOWNS READ TRUE 11/0 (gates/the_towns_read_true_gate.js, in the suite).
+- ROW 837, THE HOLD ASKS WHAT THE TAP ASKS (slices/bohemia_his_map.js townUnder): the hold asked 'a town within 3 blocks of the block',
+  the tap calls a town on its name plate (high over a tall town: most misses), its building or its ground; now the hold asks the tap's two
+  answers (mapTapWhich, townAtDoor) first, and shopsAt / visitedAt answer for that town only. 100 in 100 points (the old way 76 to 87).
+- ROW 837's NOTE, SHUT, NOT A RUIN (slices/BOHEMIA_SETTLEMENT_SCREEN.html drawShut): a shop not rolled wore the sick town's planks, the
+  ruin's own material; now its steel roll-down shutter is down and padlocked and its own sign hangs dead off one hook with a red X over
+  the picture of what it sold (rifle, armour bench, meds kit, bottle, shotgun, drawn scissors for the barber). drawPlanks stays the sick
+  clinic. API: BohemiaSettlement.shut(), .planks(r); window.__SHUT_AS_PLANKS = the way it was (the card's BEFORE). FOR DIRECTION: golden it.
+- ROW 838, THE STREET FLOODS AT THE LANDING (slices/bohemia_rain_raft.js flood/floodReach/floodCells/floodPic): the water was painted
+  only where the wash is open AND it lay under the raft and his men (a man's size at every zoom: at the map's own zoom a raft spans ~4.5
+  blocks). Now every road block within reach (2, up to 6 so always past the raft) of every landing stands in brown flood water, lighter
+  than the asphalt, the sky's sheen on it, the rain ringing it on the beat. ONE picture a landing a size (24 kept), one depth cut a frame:
+  the landing pass +2 to 4 ms at 4x slow (the first cut, row by row, was +8 to 34: thrown away). RR.flood = false is the way it was.
+- ROW 838's CARD LINE: BohemiaRainRaft.priceLine: 'one battery', 'Just you', no 'your call' over one choice (the file's words, draft).
+- WORLD 19's NEXT, measured: (2) done by JOBS 3 and UI SIX (NEW WORK on the plate); (3) attached places: no town has them (town_clock.json
+  says so), a new system, held by rule 480(b); (4) the trailer parks' walls: ART for DIRECTION / COOK (WORLD 19 11/30).
+- GATES (foreground): THE TOWNS READ TRUE 11/0 (on the merged tree 4 of 5 runs green; the one red's leg was not saved: every run rolls a
+  new valley, so watch P3's floor at the map's own zoom for a landing behind a fortress's towers, and P1's 10-point floor), NOT EVERY TOWN HAS THE SAME STUFF 13/0 (M8 re-aimed, the reason in the line), THE ROUND OF
+  THE TOWNS 8/0, THE RAIN RAFT 16/0 (one run's alpha L2 read 0 boats in the dry: main's own 16/0, the next run 16/0, a flake), THE WATER
+  FARE 7/0, VOTE TAB 66/0, DEMO BUILD 25/0, DEMO IS CURRENT 16/0, PAGES PUBLISH 30/0 (900 of 900 MB: FULL, for PLUMBER). PATCH LAYERS: mine
+  unchanged; its R2 (the fight page) and R5 ('fill', CHARACTER 7) are main's.
+- GROK: ASK 53's towns page (PASSED FILTER WITH A WARNING) ranks attached locations and situations as the town gaps a player feels most.
+NEXT, in order: (1) ATTACHED PLACES, the Battle Brothers way (records/BOHEMIA_BATTLE_BROTHERS_THE_TOWN_MIX_12_1_26.md s3 and s5: the cap
+by size, the per-file odds; +1 man each, town_clock.json men_per_attached; what each changes in goods), rolled once a game beside the town
+mix (engine/bohemia_town_mix.js), shown on the map where the town stands only once DIRECTION / COOK have a picture (ask first; until then
+the town screen's keeper names them); (2) the town screen's tap on a SHUT shop: its neighbour's mouth says where the nearest one is (his
+map's memory, rule 433, a face); (3) WORLD 18's still open: the Las Vegas Wash to Lake Mead.
+HOW: one browser gate at a time under 'timeout 560'; the water legs hold the page's clock (performance.now) so the beat cannot read as water.
+[bb Battle Brothers shows a town only the buildings it has, and its tooltip names them wherever the cursor lands on the town.]
+[analog horror: the gun shop's shutter is down and padlocked, its sign hangs off one hook with a red X over the rifle, and in the rain the
+street at the drain is a brown sheet with the grey sky in it.]
 
 WORLD NINETEEN, ROUND THREE (12/1 to 12/2; the coordinator's routine: VAMILY rule 504(a) THE ROUND OF THE TOWNS, Paolo 12/1: 'make it clear
 to the player that it takes a certain amount of time for quests to recharge and settlements to get new recruits... you plan your route').

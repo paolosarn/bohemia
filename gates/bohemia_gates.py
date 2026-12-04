@@ -10209,6 +10209,14 @@ GATES = [
      "next within its days, since() exact, the towns spread (PLANTED: one world clock); C3 the page wiring, no copy; on the demo (the stranger's game) P1 a town's "
      "men are the clock's count and its keepers say the clock's days, P2 the map's plate says NEW MEN once they came and a held finger says when, P3 nothing "
      "threw. About 1 min", True),
+    ('THE TOWNS READ TRUE', ['node', 'gates/the_towns_read_true_gate.js'],
+     "WORLD 22 gate, 12/4 (EYES 3's two fixes, ask rows 837 and 838; rules 503(c), 243, 501, 495(a)). THE HOLD ASKS WHAT THE TAP ASKS (his map's held finger "
+     "names the town a tap would call: its plate, its building over the blocks in front, its ground; slices/bohemia_his_map.js townUnder); SHUT, NOT A RUIN (a "
+     "shop the town did not roll: its steel shutter down and padlocked, its own sign dead off one hook with a red X, never the ruin's planks; drawShut); THE STREET "
+     "FLOODS AT THE LANDING (every raft landing in the rain stands in a flooded street wider than the raft; slices/bohemia_rain_raft.js flood); the fare in "
+     "words ('one battery', 'just you'). S1 to S4 static; on the demo (the stranger's game) P1 the thumb 100 in 100 (PLANTED: the old block-distance less), P2 "
+     "shut with its sign, steel not planks, a red X (PLANTED: the planks read as planks), P3 every landing's water at the map's own zoom and 2.6 (PLANTED: the "
+     "flood off), P4 nothing threw. About 3 min", True),
     ('THE JOBS RUN OUT', ['node', 'gates/the_jobs_run_out_gate.js'],
      "JOBS 3 gate, 12/1 (VAMILY rule 504 (d), with (a), Paolo 12/1: 'make it clear to the player that it takes a certain amount of time for quests to "
      "recharge' and 'in Battle Brothers there's 2 or 3 jobs max before you can't get any more jobs, or I guess you could camp there for like 3 days'). "

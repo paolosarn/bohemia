@@ -547,7 +547,7 @@ function traitLine(k){
    placed on a building already in that tier's picture (picked by eye). */
 var LOOKBOX = {burnt:{camp:[840,220,1000,420], town:[1600,0,2060,370], fortress:[1116,122,1631,486]}};
 function lookBox(){ var c = VAR && VAR.comp; return c && c.boxes && c.boxes.look ? c.boxes.look : (LOOKBOX.burnt[S.place.tier] || LOOKBOX.burnt.town); }
-/* planks across a building's front (the box's lower part): a sick town's clinic, and (WORLD 19, rule 503) a shop the town does not have */
+/* planks across a building's front (the box's lower part): a sick town's clinic (a shop the town does not have stands SHUT: drawShut) */
 function drawPlanks(c, s){
   var y0 = c.y + c.h*.62;
   cx.fillStyle = '#6b5236'; cx.strokeStyle = '#3a2a1a'; cx.lineWidth = 1;
@@ -555,10 +555,84 @@ function drawPlanks(c, s){
     for(var r=0;r<2;r++){ cx.save(); cx.translate(px2 + c.w*.07, y0 + r*c.h*.12); cx.rotate(r ? -.12 : .1);
       cx.fillRect(-c.w*.08, -2.5*s*3, c.w*.16, 5*s*3); cx.strokeRect(-c.w*.08, -2.5*s*3, c.w*.16, 5*s*3); cx.restore(); } }
 }
+/* SHUT, NOT A RUIN (WORLD 22, 12/4; EYES 3 12/2, ask row 837's note: 'a shop the town did not roll stands boarded, which reads the
+   same as the ruin's boarded windows the town's picture already has: a stranger cannot tell "no gun shop here" from the screen').
+   The cause was the look itself: a shop the town never had wore the sickness's planks (drawPlanks), the ruin's own material. A shop
+   that is not here now reads as a SHOP THAT IS SHUT: its steel roll-down shutter pulled to the ground and padlocked (a material the
+   ruin's boarding never uses: corrugated steel, not wood), and over it the shop's own sign, the same dark plate the open doors hang
+   (drawSigns), dead: its tube out, hanging off one hook where the other chain broke, a red X sprayed across the picture of what it
+   sold. No words (TUNING's change 7: a sign is a picture). Battle Brothers shows a town only the buildings it has; ours keeps the
+   building in the picture and tells you, in pictures, what used to be in it. Made once a size and kept (rule 480(c): one drawImage a
+   shop a frame). draft:true (the look is DIRECTION's to golden). */
+var SHUT_ICON = {smith:'w_rifle', armourer:'b_armourer', clinic:'s_meds', bar:'w_bottles', arms:'w_shotgun', barber:null}, SHUT_IM = {}, SHUT_PIC = {};
+Object.keys(SHUT_ICON).forEach(function(k){ if(!SHUT_ICON[k]) return; var im = new Image(); im.src = 'market_icons/' + SHUT_ICON[k] + '.png'; SHUT_IM[k] = im; });
+function shutRand(k, i){ var h = 2166136261; k = k + ':' + i; for(var j = 0; j < k.length; j++){ h ^= k.charCodeAt(j); h = Math.imul(h, 16777619); } return ((h >>> 0) % 1000) / 1000; }
+/* the barber has no picture in the pack: his scissors, drawn */
+function shutScissors(x, w, h){
+  x.save(); x.translate(w/2, h/2); x.rotate(-.5); var L = Math.min(w, h)*.36;
+  x.strokeStyle = '#3e4042'; x.lineCap = 'round'; x.lineWidth = Math.max(2, L*.13);
+  x.beginPath(); x.moveTo(-L*.15, -L*.2); x.lineTo(L, L*.12); x.moveTo(-L*.15, L*.2); x.lineTo(L, -L*.12); x.stroke();
+  x.lineWidth = Math.max(1.5, L*.09); x.strokeStyle = '#2a1c14';
+  x.beginPath(); x.arc(-L*.45, -L*.28, L*.24, 0, 7); x.stroke(); x.beginPath(); x.arc(-L*.45, L*.28, L*.24, 0, 7); x.stroke();
+  x.fillStyle = '#1e1e1e'; x.beginPath(); x.arc(0, 0, Math.max(1.5, L*.06), 0, 7); x.fill();
+  x.restore();
+}
+function shutPicture(k, W, H, pw, ph, night){
+  var K = Math.max(1, Math.min(3, Math.round(window.devicePixelRatio || 1)));   /* drawn at the glass's own pixels, so the sign's picture stays sharp */
+  var key = k + ':' + W + 'x' + H + ':' + pw + ':' + (night ? 1 : 0) + ':' + K; if(SHUT_PIC[key]) return SHUT_PIC[key];
+  var im = SHUT_IM[k]; if(im && !(im.complete && im.naturalWidth)) return null;   /* its picture is still on the way: the next frame */
+  var CW = Math.max(W, Math.ceil(pw*1.2)), o = Math.round((CW - W)/2);   /* a sign wider than a narrow door still fits its picture */
+  var cv2 = document.createElement('canvas'); cv2.width = CW*K; cv2.height = (H + ph + Math.round(ph*.35))*K; var x = cv2.getContext('2d');
+  x.scale(K, K); x.translate(o, 0);
+  var top = ph + Math.round(ph*.35), dim = night ? .55 : 1, col = function(r, g, b, a){ return 'rgba(' + Math.round(r*dim) + ',' + Math.round(g*dim) + ',' + Math.round(b*dim) + ',' + a + ')'; };
+  /* the shutter: its housing, its slats, the rust running down from the housing, its bottom bar, the padlock */
+  var hb = Math.max(3, Math.round(H*.09)); x.fillStyle = col(64, 64, 62, 1); x.fillRect(0, top, W, hb);
+  x.fillStyle = col(116, 118, 116, 1); x.fillRect(0, top + hb, W, H - hb);
+  var rib = Math.max(2, Math.round(H/16));
+  for(var y = top + hb; y < top + H; y += rib){ x.fillStyle = col(150, 152, 150, .55); x.fillRect(0, y, W, 1); x.fillStyle = col(58, 60, 58, .55); x.fillRect(0, y + rib - 1, W, 1); }
+  for(var r = 0; r < 4; r++){ var rx = Math.round(W*(.1 + .8*shutRand(k, r))), rw = Math.max(1, Math.round(W*.03*(1 + shutRand(k, r + 9)))), rl = H*(.25 + .6*shutRand(k, r + 4));
+    var gr = x.createLinearGradient(0, top + hb, 0, top + hb + rl); gr.addColorStop(0, col(112, 62, 34, .55)); gr.addColorStop(1, col(112, 62, 34, 0)); x.fillStyle = gr; x.fillRect(rx, top + hb, rw, rl); }
+  x.fillStyle = col(40, 40, 38, 1); x.fillRect(0, top + H - Math.max(2, Math.round(H*.06)), W, Math.max(2, Math.round(H*.06)));
+  x.fillStyle = 'rgba(0,0,0,.35)'; x.fillRect(0, top + hb, Math.max(1, Math.round(W*.04)), H - hb); x.fillRect(W - Math.max(1, Math.round(W*.04)), top + hb, Math.max(1, Math.round(W*.04)), H - hb);   /* the rails */
+  var pl = Math.max(4, Math.round(H*.1)), px0 = Math.round(W/2 - pl/2), py0 = top + H - Math.round(H*.06) - pl;
+  x.strokeStyle = col(70, 70, 70, 1); x.lineWidth = Math.max(1, pl*.18); x.beginPath(); x.arc(W/2, py0, pl*.32, Math.PI, 0); x.stroke();
+  x.fillStyle = col(138, 112, 48, 1); x.fillRect(px0, py0, pl, pl*.85); x.fillStyle = col(30, 24, 12, 1); x.fillRect(Math.round(W/2) - 1, py0 + Math.round(pl*.3), 2, Math.round(pl*.3));
+  /* the dead sign: off its right hook, swung down on its left chain */
+  var sx0 = Math.round(W/2 - pw/2), hookY = 2, ang = .2 + .1*shutRand(k, 20);
+  x.strokeStyle = col(30, 26, 20, 1); x.lineWidth = Math.max(1, pw*.02);
+  x.beginPath(); x.moveTo(sx0 + pw*.08, hookY); x.lineTo(sx0 + pw*.08, hookY + ph*.12); x.moveTo(sx0 + pw*.92, hookY); x.lineTo(sx0 + pw*.95, hookY + ph*.22); x.stroke();   /* the chain that holds, and the broken one hanging */
+  x.save(); x.translate(sx0 + pw*.08, hookY + ph*.12); x.rotate(ang);
+  x.fillStyle = col(150, 140, 116, 1); x.fillRect(-pw*.06, 0, pw, ph);   /* the plate the tube lit, bleached by the sun now the tube is out */
+  for(var gi = 0; gi < 5; gi++){ x.fillStyle = col(96, 84, 64, .18 + .12*shutRand(k, 40 + gi)); x.fillRect(-pw*.06 + pw*shutRand(k, 50 + gi)*.8, ph*shutRand(k, 60 + gi)*.8, pw*.2, ph*.2); }   /* the grime */
+  x.strokeStyle = col(44, 36, 26, 1); x.lineWidth = Math.max(1, pw*.04); x.strokeRect(-pw*.06 + .5, .5, pw - 1, ph - 1);
+  var ix = -pw*.06, iw = pw, ih = ph;
+  if(im){ var f = Math.min(iw*.78/im.naturalWidth, ih*.78/im.naturalHeight), dw = im.naturalWidth*f, dh = im.naturalHeight*f;
+    x.globalAlpha = night ? .6 : .9; x.imageSmoothingEnabled = true; x.drawImage(im, ix + (iw - dw)/2, (ih - dh)/2, dw, dh); x.globalAlpha = 1; }
+  else { x.save(); x.translate(ix, 0); x.globalAlpha = night ? .65 : .95; shutScissors(x, iw, ih); x.restore(); }
+  /* the red X, sprayed: a soft overspray, then the paint */
+  var j = function(i){ return (shutRand(k, 30 + i) - .5)*pw*.08; };
+  [[Math.max(3, pw*.16), .2], [Math.max(2, pw*.07), .85]].forEach(function(p){ x.strokeStyle = 'rgba(' + Math.round(158*dim) + ',' + Math.round(30*dim) + ',' + Math.round(22*dim) + ',' + p[1] + ')'; x.lineWidth = p[0]; x.lineCap = 'round';
+    x.beginPath(); x.moveTo(ix + iw*.14 + j(0), ih*.14 + j(1)); x.lineTo(ix + iw*.86 + j(2), ih*.86 + j(3)); x.moveTo(ix + iw*.86 + j(4), ih*.14 + j(5)); x.lineTo(ix + iw*.14 + j(6), ih*.86 + j(7)); x.stroke(); });
+  x.restore();
+  SHUT_PIC[key] = { cv: cv2, top: top, o: o, w: CW, h: H + top };
+  return SHUT_PIC[key];
+}
+function drawShut(c, s, k){
+  /* the door's size is a man's (a shutter a little taller than he is), never the whole building's: a tall block keeps its upper floors */
+  var ph0 = 0; try{ ph0 = personH()*s; }catch(e){ ph0 = c.h*.3; }
+  var H = Math.round(Math.max(10, Math.min(c.h*.5, ph0*1.15))), W = Math.round(Math.max(12, Math.min(c.w*.7, H*1.5)));
+  var pw = Math.round(Math.max(14, Math.min(140, Math.max(110, c.w/s*.28))*s*.8)), ph = Math.round(pw*.8);
+  var P = shutPicture(k, W, H, pw, ph, !!view.night); if(!P) return null;
+  var x = Math.round(c.x + c.w/2 - W/2), y = Math.round(c.y + c.h - c.h*.02 - H) - P.top;
+  cx.drawImage(P.cv, x - P.o, y, P.w, P.h);
+  return { k:k, icon:SHUT_ICON[k] || 'scissors', at:[x, y + P.top, W, H], sign:[x + Math.round(W/2 - pw/2), y, pw, ph] };
+}
 function drawTraitLooks(s){
   if(!VAR) return;
   function box(b){ return {x:view.ox+b[0]*s, y:view.oy+b[1]*s, w:(b[2]-b[0])*s, h:(b[3]-b[1])*s}; }
-  var CB = VAR.closedBoxes || {}; for(var ck in CB) drawPlanks(box(CB[ck]), s);   /* WORLD 19: a shop this town did not roll stands boarded up */
+  var CB = VAR.closedBoxes || {}, SH = {}; for(var ck in CB){ if(window.__SHUT_AS_PLANKS){ drawPlanks(box(CB[ck]), s); continue; }   /* the way it was, for the card's BEFORE */
+    var d = drawShut(box(CB[ck]), s, ck); if(d) SH[ck] = d; }   /* WORLD 22: a shop this town did not roll stands SHUT (its shutter down, its dead sign), never boarded like the ruin */
+  view.shut = SH;
   if(!(S.traits||[]).length) return;
   var now = performance.now(), tier = S.place.tier;
   S.traits.forEach(function(t){
@@ -3446,7 +3520,7 @@ function townMixClose(){
   if(VAR) VAR.closedBoxes = {};   /* every visit afresh: a tier's picture object is shared by the towns that use it */
   var P = S.place || {}, M = P.mix; if(S.camp || !Array.isArray(M) || P.mixFor !== P.name) return;
   var RL = ['arms','smith','armourer','bar','barber','clinic'];
-  ORDER = ORDER.filter(function(k){ if(RL.indexOf(k) >= 0 && M.indexOf(k) < 0){ VAR.closedBoxes[k] = VAR.boxes[k]; delete VAR.boxes[k]; return false; } return true; });   /* its building stands boarded up (drawTraitLooks) */
+  ORDER = ORDER.filter(function(k){ if(RL.indexOf(k) >= 0 && M.indexOf(k) < 0){ VAR.closedBoxes[k] = VAR.boxes[k]; delete VAR.boxes[k]; return false; } return true; });   /* its building stands SHUT, its shutter down and its sign dead (drawShut, WORLD 22) */
   window.__TOWN_MIX_HERE = { place: P.name, mix: M.slice(), order: ORDER.slice(), boxes: Object.keys(VAR.boxes), boarded: Object.keys(VAR.closedBoxes) };   /* what the gate reads */
 }
 function pickVariant(onlyPic){   /* __THE_TOWNS_WIRED_TALL_AND_WIDE__: onlyPic, the flip: the picture and its boxes, never the traits or the shelf */
@@ -6998,7 +7072,7 @@ function open(o){
    re-reads the bag the roster changed */
 document.getElementById('crew').addEventListener('click', function(){ if(!window.BohemiaCrewDoor) return;
   BohemiaCrewDoor.open({ onDone: function(m){ bagLoad(); if(S.open === 'person' && S.person) openPerson(S.person); else if(S.open) openB(S.open); post('crew', {company:m.company, formation:m.formation}); } }); });
-window.BohemiaSettlement = {restock:function(){ restock(); },
+window.BohemiaSettlement = {restock:function(){ restock(); }, shut:function(){ return view.shut || {}; }, planks:function(r){ drawPlanks(r, view.s); },   /* WORLD 22: what stands SHUT this frame (drawShut's own record), and the planks' look on a box, for the gate THE TOWNS READ TRUE */
   _price:function(it){ return {sell:it ? sellBack(it) : null, stall:it ? stallGearPays(it) : null, ctx:gearCtx(S.open), clock:shopClockNow(), words:shopClockWords(), file:STALLP}; },   /* ECONOMY SIX (rules 503, 504(a)): what the town charges and pays, and its clock, for the gate */
   _valley:function(good){ var r = stallRowOf(good), p = r ? stallPrice(r) : null; return {card:stallValley(good), word:p ? p.word : null, buy:p ? p.buy : null, day:p ? p.day : null}; },   /* ECONOMY FOUR __THE_VALLEY_AT_THE_STALL__: what the valley does to this stall's line, for the gate */
   _hall:function(){ openB('hall'); return S.open === 'hall'; },
