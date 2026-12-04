@@ -13,13 +13,15 @@
    "tier": 1,
    "name": "READS YOU",
    "draft": true,
-   "skin": "+10% to hit after every miss. Resets on a hit.",
+   "skin": "+10% to hit per miss, and his next blow at that man costs 1 AP less. Resets on a hit.",
+   "job": "After a miss, his next blow at that same man costs 1 AP less, until one lands.",
    "in_the_fight": "live",
    "old_tree": "STEADY EYE (a flat +1 to every gun)",
    "numbers_from": "records/target/bb/perks.json#fast_adaptation",
    "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz bb_all/0741_Fast Adaptation.txt (tier from '# PAGE Perks' in CORE_WIKITEXT.md)",
    "flavour": "every miss teaches him where you lean",
-   "words": "WORDS 11/2 (ask line 256): plain, one line, with the number"
+   "words": "WORDS 11/2 (ask line 256): plain, one line, with the number",
+   "job_by": "PERKS 3 12/4 (rule 509(f)): our half on Battle Brothers' own, built in the fight; its numbers ours.json perk_*; draft"
   },
   {
    "id": "crippling_strikes",
@@ -196,14 +198,16 @@
    "tier": 2,
    "name": "SHAKES IT OFF",
    "draft": true,
-   "skin": "Bleeding, poison and acid last only 1 turn on him.",
+   "skin": "Bleeding, poison and acid last 1 turn. Once a fight, 1 AP throws off a net or a wound.",
+   "job": "Once a fight, 1 AP at the start of his turn throws off the net, bleeding, poison or acid.",
    "in_the_fight": "live",
    "wired": "PERKS 2 12/3 (rule 509(e)): every bad effect the fight sets with a count of turns asks lasts() (the whip's and the tusk's bleeding, the needle's poison, the acid); a stun and a disarm already last one turn",
    "old_tree": null,
    "numbers_from": "records/target/bb/perks.json#resilient",
    "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz bb_all/1684_Resilient.txt (tier from '# PAGE Perks' in CORE_WIKITEXT.md)",
    "flavour": "whatever they put in him is out by his next turn",
-   "words": "WORDS 11/2 (ask line 256): plain, one line, with the number"
+   "words": "WORDS 11/2 (ask line 256): plain, one line, with the number",
+   "job_by": "PERKS 3 12/4 (rule 509(f)): our half on Battle Brothers' own, built in the fight; its numbers ours.json perk_*; draft"
   },
   {
    "id": "steel_brow",
@@ -268,13 +272,15 @@
    "tier": 3,
    "name": "SEES IT COMING",
    "draft": true,
-   "skin": "Harder to shoot from far: at least +10 ranged defense, more per tile.",
+   "skin": "Harder to shoot from far. Aimed at from 3+ houses, he drops flat: -15 to hit, 2 AP to rise.",
+   "job": "A shot aimed from 3 houses or more: he hits the deck, -15 to hit him till his turn.",
    "in_the_fight": "live",
    "old_tree": null,
    "numbers_from": "records/target/bb/perks.json#anticipation",
    "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz bb_all/0117_Anticipation.txt (tier from '# PAGE Perks' in CORE_WIKITEXT.md)",
    "flavour": "the further the shooter the harder the shot",
-   "words": "WORDS 11/2 (ask line 256): plain, one line, with the number"
+   "words": "WORDS 11/2 (ask line 256): plain, one line, with the number",
+   "job_by": "PERKS 3 12/4 (rule 509(f)): our half on Battle Brothers' own, built in the fight; its numbers ours.json perk_*; draft"
   },
   {
    "id": "shield_expert",
@@ -282,13 +288,15 @@
    "tier": 3,
    "name": "DOOR MAN",
    "draft": true,
-   "skin": "His shield gives 25% more defense.",
+   "skin": "His shield gives 25% more defense, and covers the friend at his back from shots.",
+   "job": "The friend beside him, behind his door from the shooter, gets the door's defense too.",
    "in_the_fight": "live",
    "old_tree": null,
    "numbers_from": "records/target/bb/perks.json#shield_expert",
    "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz bb_all/1777_Shield Expert.txt (tier from '# PAGE Perks' in CORE_WIKITEXT.md)",
    "flavour": "the car door covers a quarter more",
-   "words": "WORDS 11/2 (ask line 256): plain, one line, with the number"
+   "words": "WORDS 11/2 (ask line 256): plain, one line, with the number",
+   "job_by": "PERKS 3 12/4 (rule 509(f)): our half on Battle Brothers' own, built in the fight; its numbers ours.json perk_*; draft"
   },
   {
    "id": "brawny",
@@ -422,13 +430,15 @@
    "tier": 4,
    "name": "CLEAVER WORK",
    "draft": true,
-   "skin": "Cleaver and whip: 25% less fatigue. A whip's bleeding is 10 a turn, not 5.",
+   "skin": "Whip bleeding is 10 a turn, not 5, and double on a man who walks. 25% less fatigue.",
+   "job": "A man his cut is bleeding bleeds double on any turn he walks. So they hold still.",
    "in_the_fight": "live",
    "old_tree": null,
    "numbers_from": "records/target/bb/perks.json#cleaver_mastery",
    "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz bb_all/0402_Cleaver Mastery.txt (tier from '# PAGE Perks' in CORE_WIKITEXT.md)",
    "flavour": "the cleaver tires him a quarter less",
-   "words": "WORDS 11/2 (ask line 256): plain, one line, with the number"
+   "words": "WORDS 11/2 (ask line 256): plain, one line, with the number",
+   "job_by": "PERKS 3 12/4 (rule 509(f)): our half on Battle Brothers' own, built in the fight; its numbers ours.json perk_*; draft"
   },
   {
    "id": "sword_mastery",
@@ -436,13 +446,15 @@
    "tier": 4,
    "name": "MACHETE WORK",
    "draft": true,
-   "skin": "Machete: 25% less fatigue. Wide swings +10% to hit.",
+   "skin": "Machete: 25% less fatigue, wide swings +10%. A miss at him from beside: he cuts back free.",
+   "job": "When a blow at him misses from beside him, he cuts back for free, once a round.",
    "in_the_fight": "live",
    "old_tree": null,
    "numbers_from": "records/target/bb/perks.json#sword_mastery",
    "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz bb_all/1913_Sword Mastery.txt (tier from '# PAGE Perks' in CORE_WIKITEXT.md)",
    "flavour": "the blade tires him a quarter less",
-   "words": "WORDS 11/2 (ask line 256): plain, one line, with the number"
+   "words": "WORDS 11/2 (ask line 256): plain, one line, with the number",
+   "job_by": "PERKS 3 12/4 (rule 509(f)): our half on Battle Brothers' own, built in the fight; its numbers ours.json perk_*; draft"
   },
   {
    "id": "dagger_mastery",
@@ -492,13 +504,15 @@
    "tier": 4,
    "name": "RIFLE WORK",
    "draft": true,
-   "skin": "Rifle: 20% more damage through armor. Shotgun reloads in 6 AP, not 9.",
+   "skin": "Rifle: +20% through armor, shotgun reload 6 AP. Braced in cover: 1 tile more range.",
+   "job": "In cover he has not left this turn, the rifle rests on it: 1 tile more range.",
    "in_the_fight": "live",
    "old_tree": null,
    "numbers_from": "records/target/bb/perks.json#crossbow_mastery",
    "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz bb_all/0460_Crossbow and Firearms Mastery.txt (tier from '# PAGE Perks' in CORE_WIKITEXT.md)",
    "flavour": "the rifle bites through a fifth more armour; the shotgun reloads at 6",
-   "words": "WORDS 11/2 (ask line 256): plain, one line, with the number"
+   "words": "WORDS 11/2 (ask line 256): plain, one line, with the number",
+   "job_by": "PERKS 3 12/4 (rule 509(f)): our half on Battle Brothers' own, built in the fight; its numbers ours.json perk_*; draft"
   },
   {
    "id": "bow_mastery",
@@ -534,13 +548,15 @@
    "tier": 5,
    "name": "KEEPS YOU OUT",
    "draft": true,
-   "skin": "Each two-hander hit: +5 melee defense, up to +25, till next turn.",
+   "skin": "Two-hander: each hit +5 melee defense (to +25). His first hit a turn drives the man back.",
+   "job": "His first two-hander hit of the turn drives the man back a house, if there is room.",
    "in_the_fight": "live",
    "old_tree": null,
    "numbers_from": "records/target/bb/perks.json#reach_advantage",
    "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz bb_all/1645_Reach Advantage.txt (tier from '# PAGE Perks' in CORE_WIKITEXT.md)",
    "flavour": "every hit with the big one makes him harder to reach",
-   "words": "WORDS 11/2 (ask line 256): plain, one line, with the number"
+   "words": "WORDS 11/2 (ask line 256): plain, one line, with the number",
+   "job_by": "PERKS 3 12/4 (rule 509(f)): our half on Battle Brothers' own, built in the fight; its numbers ours.json perk_*; draft"
   },
   {
    "id": "overwhelm",
@@ -661,13 +677,15 @@
    "tier": 7,
    "name": "THE NAME THEY WHISPER",
    "draft": true,
-   "skin": "Any hit that draws blood can make the enemy panic.",
+   "skin": "Blood he draws can make them panic. Press it: everyone within 2 houses checks his nerve.",
+   "job": "A button: he says his name. Every man of theirs within 2 houses checks his nerve. 4 AP.",
    "in_the_fight": "live",
    "old_tree": null,
    "numbers_from": "records/target/bb/perks.json#fearsome",
    "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz bb_all/0754_Fearsome.txt (tier from '# PAGE Perks' in CORE_WIKITEXT.md)",
    "flavour": "any blood he draws shakes them",
-   "words": "WORDS 11/2 (ask line 256): plain, one line, with the number"
+   "words": "WORDS 11/2 (ask line 256): plain, one line, with the number",
+   "job_by": "PERKS 3 12/4 (rule 509(f)): our half on Battle Brothers' own, built in the fight; its numbers ours.json perk_*; draft"
   },
   {
    "id": "duelist",

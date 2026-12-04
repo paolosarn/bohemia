@@ -20,6 +20,7 @@ gold for what he carries and steel blue for what he presses (the fight's colours
   /tmp/v/bin/python tools/bohemia_cook_the_fifty_perk_icons_10_26_26.py            all fifty (models, the rig, the plates)
   /tmp/v/bin/python tools/bohemia_cook_the_fifty_perk_icons_10_26_26.py --plates   the plates only (the rig runs already done)
   ... --only colossus,taunt
+  ... --rerim [fearsome]   PERKS 3: the plate re-drawn under the same picture where the fight's ACTIVE list moved a perk
 
 SHIPS slices/perk_icons/<id>.png (96 x 96) and slices/perk_icons/perk_icons.json (each id: its picture, row, carried or pressed,
 what it shows, draft:true); UI THREE's shared module draws the picture where it has one, the pen glyph where it does not.
@@ -41,7 +42,10 @@ OUT = os.path.join(R, 'slices/perk_icons')
 WORK = os.environ.get('COOK_PERK_WORK', '/tmp/bohemia_cook_perk_rig')
 PROOF = os.path.join(R, 'records/target/cook_perk_icons')
 PERKS = json.load(open(os.path.join(R, 'records/target/bb/perks.json')))['rows']
-ACTIVE = ['adrenaline', 'recover', 'rotation', 'rally_the_troops', 'taunt', 'footwork', 'indomitable', 'decoy']   # the fight's own list (FIGHT.ACTIVE; the decoy since rule 367)
+# the fight's own list, read from the fight (PERKS 3, 12/4, rule 495(b) one thing one place: the copy kept here went stale the day a
+# carried perk became a pressed one, THE NAME THEY WHISPER's shout); the same read the picture gate makes
+import re as _re
+ACTIVE = _re.findall(r"'([a-z_]+)'", _re.search(r"const ACTIVE = \[([^\]]*)\]", open(os.path.join(R, 'slices/BOHEMIA_FIGHT.html')).read()).group(1))
 SIZE = 96
 SPAN = 1.40                                      # every model this wide or tall, metres: 80 px at the rig's 57
 
@@ -719,8 +723,49 @@ def compose(pid, sprite_rgba):
     return Image.fromarray(np.clip(P + 0.5, 0, 255).astype(np.uint8), 'RGBA')
 
 
+def rerim(pids):
+    """PERKS 3 (12/4, VAMILY rule 509(f)): a carried perk that became a pressed one (or back) gets the other plate under the SAME rig
+    picture, with no rig run (the runs live outside the repo, and the model has not changed). The shipped icon is its plate with the
+    rig's picture laid over it (compose); the plate is drawn here, seeded by the perk's id, so every pixel the picture left bare is
+    exactly the old plate (to the rounding): those pixels take the new plate, the picture's own pixels stay as they are. A pixel the
+    picture half covers (its soft edge, its contact shadow) keeps its blend with the old plate's colour shifted by the change in the
+    plate under it, by how much of the plate shows through; only on the picture's edge, a pixel touching the bare plate."""
+    mp = os.path.join(OUT, 'perk_icons.json'); man = json.load(open(mp))
+    for pid in pids:
+        if man['icons'][pid].get('pressed') == (pid in ACTIVE): print('  %-18s already %s' % (pid, 'pressed' if pid in ACTIVE else 'carried')); continue
+        row = next(p for p in PERKS if p['id'] == pid); now = pid in ACTIVE
+        f = os.path.join(OUT, pid + '.png'); im = np.asarray(Image.open(f).convert('RGBA')).astype(float)
+        old = np.floor(plate(pid, row['tier'], not now) + 0.5); new = plate(pid, row['tier'], now)
+        bare = (np.abs(im[..., :3] - old[..., :3]).max(-1) <= 1.0) & (np.abs(im[..., 3] - old[..., 3]) <= 1.0)
+        out = im.copy()
+        out[bare] = new[bare]
+        # the half-covered: how much of the old plate shows through, read off the one channel the two plates differ most in
+        d = new[..., :3] - old[..., :3]; k = np.argmax(np.abs(d).mean((0, 1)))
+        with np.errstate(divide='ignore', invalid='ignore'):
+            show = np.clip(1.0 - np.abs(im[..., k] - old[..., k]) / np.maximum(np.abs(old[..., k]), 1.0), 0, 1)
+        # only the picture's own soft rim (a pixel touching a bare one): a dark pixel inside the picture (a gas mask's rubber) is the
+        # picture, never plate showing through, however close its colour is to the old plate
+        edge = np.zeros_like(bare)
+        for dy in (-1, 0, 1):
+            for dx in (-1, 0, 1):
+                edge |= np.roll(np.roll(bare, dy, 0), dx, 1)
+        # and never on the rim or the dots, where gold and blue are far apart: a picture pixel over the rim is the picture (measured
+        # 12/4 on the gas mask: its top over the rim, shifted, came out a saturated blue the rim never is)
+        part = (~bare) & edge & (show > 0.5) & (im[..., 3] > 0) & (np.abs(d).max(-1) < 40)
+        out[part, :3] = im[part, :3] + d[part] * show[part, None]
+        Image.fromarray(np.clip(out + 0.5, 0, 255).astype(np.uint8), 'RGBA').save(f, optimize=True)
+        man['icons'][pid]['pressed'] = now
+        print('  %-18s re-rimmed %s: %d of %d plate pixels new, %d half-covered shifted' % (pid, 'pressed (steel blue)' if now else 'carried (gold)', int(bare.sum()), SIZE * SIZE, int(part.sum())))
+    json.dump(man, open(mp, 'w'), indent=1)
+    if all(os.path.exists(os.path.join(OUT, p['id'] + '.png')) for p in PERKS): sheet(man['icons'])
+
+
 def main():
     a = sys.argv[1:]
+    if '--rerim' in a:                                             # PERKS 3: the plate follows the fight's ACTIVE list, no rig run
+        man = json.load(open(os.path.join(OUT, 'perk_icons.json')))['icons']
+        todo = a[a.index('--rerim') + 1].split(',') if len(a) > a.index('--rerim') + 1 else [k for k, e in man.items() if e.get('pressed') != (k in ACTIVE)]
+        rerim(todo); return
     only = a[a.index('--only') + 1].split(',') if '--only' in a else [p['id'] for p in PERKS]
     os.makedirs(os.path.join(WORK, 'glb'), exist_ok=True); os.makedirs(os.path.join(WORK, 'rig'), exist_ok=True); os.makedirs(OUT, exist_ok=True)
     if '--plates' not in a:

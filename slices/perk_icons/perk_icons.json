@@ -145,7 +145,7 @@
   "fearsome": {
    "src": "fearsome.png",
    "tier": 7,
-   "pressed": false,
+   "pressed": true,
    "shows": "a gas mask",
    "draft": true
   },

@@ -160,9 +160,79 @@ async function fight() {
     T.whipLanded(Object.assign({}, a, { perks: ['cleaver_mastery'], weapon: lash }), vic, { hp: W.bleed.min_hp_lost });
     T.whipLanded(Object.assign({}, a, { perks: [], weapon: lash }), vic0, { hp: W.bleed.min_hp_lost });
     say('N7g CLEAVER WORK: the whip\'s bleeding ' + num('cleaver_mastery').bleed_per_stack_after + ' a stack, not ' + W.bleed.per_turn, vic.bleed.length > 0 && vic.bleed.every(b => b.per === num('cleaver_mastery').bleed_per_stack_after) && vic0.bleed.every(b => b.per === W.bleed.per_turn), vic0.bleed.map(b => b.per).join(',') + ' -> ' + vic.bleed.map(b => b.per).join(','));
+
+    /* N8 OUR HALF (PERKS 3, rule 509(f)): each perk that was only a number does its job, on the real board, every number off ours.json */
+    const O = k => R('ours.' + k), fresh = (u, o) => Object.assign(u, { fled: false, dead: false, down: false, hp: u.hpMax, perks: [], injuries: [], bleed: [], poison: 0, acid: null, netted: null, stunned: false, asleep: null, flat: false, shookOff: 0, keptOut: 0, shouted: false, missStack: 0, readOn: null, morale: 'Steady', fat: 0, fatTaken: 0, indomitable: false, immune: [], cutRound: null, cutN: 0, onGuard: false, disarmed: false }, o || {});
+    S.units.forEach(u => { u.fled = true; });
+    const me = fresh(a), it = fresh(t), mate = fresh(S.units.filter(u => u.side === 'you' && u !== a)[0]), foe2 = fresh(S.units.filter(u => u.side === 'them' && u !== t)[0]);
+    const free = (x, y) => x >= 0 && y >= 0 && x < S.w && y < S.h && T.passable(x, y) && !T.unitAt(x, y);
+    /* a straight run of n free tiles on one row, flat ground (level 0), every tile open (no cover piece) unless asked */
+    const run = (n, cover) => { for (let y = 0; y < S.h; y++) for (let x = 0; x + n <= S.w; x++) { let ok = true; for (let i = 0; i < n && ok; i++) ok = free(x + i, y) && T.level(x + i, y) === T.level(x, y) && (cover && i === 0 ? T.hides(x + i, y) : !T.hides(x + i, y)); if (ok) return { x: x, y: y }; } return null; };
+    const put = (u, x, y) => { u.x = x; u.y = y; };
+    const two = { name: 'T2', class: 'hammer', hands: 2, range: 1, damage_min: 30, damage_max: 30, armor_damage_pct: 100, armor_ignore_pct: 0, skills: [{ name: 'Smite', ap: 6, fatigue: 10 }] };
+    const one = { name: 'T1', class: 'mace', hands: 1, range: 1, damage_min: 30, damage_max: 30, armor_damage_pct: 100, armor_ignore_pct: 0, skills: [{ name: 'Bash', ap: 4, fatigue: 10 }] };
+    /* N8a READS YOU */
+    { me.weapon = one; const s0 = one.skills[0], c0 = T.skillAP(one, s0, me, it); me.perks = ['fast_adaptation']; T.apply(me, it, { hit: false, hp: 0, armour: 0, chance: 50, parts: [] }, {});
+      const c1 = T.skillAP(one, s0, me, it), cOther = T.skillAP(one, s0, me, foe2); me.perks = []; const cNo = T.skillAP(one, s0, me, it); me.perks = ['fast_adaptation'];
+      T.apply(me, it, { hit: true, hp: 1, armour: 0, head: false, chance: 50, parts: [] }, {}); const c2 = T.skillAP(one, s0, me, it); it.hp = it.hpMax;
+      say('N8a READS YOU: after a miss his next blow at that man is ' + O('perk_reads_you').ap_cut + ' AP cheaper, nobody else, until a blow lands', me.readOn === it.id && c1 === c0 - O('perk_reads_you').ap_cut && cOther === c0 && cNo === c0 && c2 === c0, c0 + ' -> ' + c1 + ' (another man ' + cOther + ', no perk ' + cNo + ', after a hit ' + c2 + ')'); }
+    /* N8b KEEPS YOU OUT */
+    { const r = run(4); fresh(me); fresh(it); put(me, r.x, r.y); put(it, r.x + 1, r.y); me.weapon = two; me.perks = ['reach_advantage'];
+      const f0 = it.fat; T.keepOut(me, it, {}); const moved = it.x === r.x + 2 && it.y === r.y, f1 = it.fat; put(it, r.x + 1, r.y); T.keepOut(me, it, {}); const again = it.x !== r.x + 1;
+      me.keptOut = 0; me.weapon = one; T.keepOut(me, it, {}); const oneH = it.x !== r.x + 1; me.weapon = two; me.perks = []; T.keepOut(me, it, {}); const noPk = it.x !== r.x + 1;
+      me.perks = ['reach_advantage']; me.keptOut = 0; it.netted = { by: 'x', fails: 0 }; T.keepOut(me, it, {}); const rooted = it.x !== r.x + 1; it.netted = null;
+      say('N8b KEEPS YOU OUT: his first two-hander hit of the turn drives the man a house back, +' + O('perk_keeps_you_out').target_fatigue + ' breath; once a turn; never a one-hander, never without the perk, never a netted man', moved && f1 - f0 > 0 && !again && !oneH && !noPk && !rooted, 'moved ' + moved + ' (+' + Math.round(f1 - f0) + ' breath), a second ' + again + ', one-hander ' + oneH + ', no perk ' + noPk + ', netted ' + rooted); }
+    /* N8c DOOR MAN: shooter, door man, friend in a row; the friend behind the door */
+    { const r = run(6); fresh(me); fresh(it); fresh(mate); put(it, r.x, r.y); put(me, r.x + 5, r.y);
+      /* the door man beside him and nearer the shooter, off the line of fire where the board allows (the line's own rule already covers a man in it) */
+      const side = [r.y + 1, r.y - 1].filter(y => free(r.x + 4, y) && T.level(r.x + 4, y) === T.level(r.x, r.y))[0]; put(mate, r.x + 4, side !== undefined ? side : r.y);
+      it.weapon = { name: 'G', class: 'crossbow', hands: 2, range: 7, damage_min: 30, damage_max: 30, armor_damage_pct: 100, armor_ignore_pct: 0, skills: [{ name: 'Shoot Bolt', ap: 4, fatigue: 10 }] }; it.rskill = 150;
+      mate.shield = { name: 'door', ranged_defense: 20, melee_defense: 20 }; mate.perks = [];
+      for (let k = 0; k < 30 && FIGHT.hitChance(it, me).chance > 70; k++) it.rskill -= 5;   /* off the cap, so a cut shows */
+      const c0 = FIGHT.hitChance(it, me).chance; mate.perks = ['shield_expert']; const c1 = FIGHT.hitChance(it, me).chance, dc = T.doorCover(it, me);
+      const offLine = mate.y !== r.y; put(mate, r.x + 4, r.y); put(me, r.x + 3, r.y); const behind = T.doorCover(it, me); mate.shield = null; mate.perks = [];
+      say('N8c DOOR MAN: the friend at his back takes the door against the shot (' + dc + ' defence' + (offLine ? ', the door off the line of fire' : '') + '), the man in front of the door does not', dc === T.shieldDef(Object.assign({}, mate, { shield: { name: 'door', ranged_defense: 20, melee_defense: 20 }, perks: ['shield_expert'] }), 'ranged_defense') * O('perk_door_man').friend_share && c1 < c0 && behind === 0, c0 + ' -> ' + c1 + ', door ' + dc + ', from behind ' + behind); }
+    /* N8d SEES IT COMING */
+    { const H = O('perk_sees_it_coming'), r = run(H.from_tiles + 2); fresh(me); fresh(it); put(it, r.x, r.y); put(me, r.x + H.from_tiles, r.y); me.perks = ['anticipation'];
+      it.weapon = { name: 'G', class: 'crossbow', hands: 2, range: 7, damage_min: 30, damage_max: 30, armor_damage_pct: 100, armor_ignore_pct: 0, skills: [{ name: 'Shoot Bolt', ap: 4, fatigue: 10 }] }; it.rskill = 90;
+      const c0 = FIGHT.hitChance(it, me).chance; T.hitTheDeck(it, me); const flat = me.flat, c1 = FIGHT.hitChance(it, me).chance;
+      me.flat = false; put(me, r.x + H.from_tiles - 1, r.y); T.hitTheDeck(it, me); const close = me.flat; me.perks = []; put(me, r.x + H.from_tiles, r.y); T.hitTheDeck(it, me); const noPk = me.flat;
+      me.flat = true; me.ap = me.apTurn; T.getUp(me); const up = !me.flat && me.ap === me.apTurn - H.rise_ap;
+      say('N8d SEES IT COMING: a shot aimed from ' + H.from_tiles + ' houses, he hits the deck (' + H.hit_cut + ' harder till his turn); from closer no; getting up costs ' + H.rise_ap + ' AP', flat && c0 - c1 === Math.min(H.hit_cut, c0 - R('hit_chance.cap').min) && !close && !noPk && up, c0 + ' -> ' + c1 + ', from ' + (H.from_tiles - 1) + ': ' + close + ', no perk ' + noPk + ', up ' + up); }
+    /* N8f MACHETE WORK */
+    { const r = run(3); fresh(me); fresh(it); put(me, r.x, r.y); put(it, r.x + 1, r.y); me.weapon = { name: 'M', class: 'sword', hands: 1, range: 1, damage_min: 1, damage_max: 1, armor_damage_pct: 100, armor_ignore_pct: 0, skills: [{ name: 'Slash', ap: 4, fatigue: 10 }] }; it.weapon = one;
+      const n0 = S.log.length, cut = () => S.log.slice(n0).filter(e => e.t === 'skill' && e.skill === 'cuts_back' && e.id === me.id).length;
+      T.riposte(me, it); const without = cut(); me.perks = ['sword_mastery']; T.riposte(me, it); const one1 = cut(); T.riposte(me, it); const two1 = cut();
+      say('N8e MACHETE WORK: a miss at him from beside him draws a free cut back, ' + O('perk_machete_work').cut_backs_per_round + ' a round, never without the perk', without === 0 && one1 === 1 && two1 === O('perk_machete_work').cut_backs_per_round, 'without ' + without + ', the first ' + one1 + ', the second ' + two1); it.hp = it.hpMax; me.hp = me.hpMax; }
+    /* N8g CLEAVER WORK: the same stack, walked and not */
+    { fresh(me); const st = () => [{ per: 10, left: 2, walk: O('perk_cleaver_work').walk_mult }];
+      me.turnLog = S.log.length; me.bleed = st(); const h0 = me.hp; T.bleedTick(me); const still = h0 - me.hp; me.hp = me.hpMax;
+      me.turnLog = S.log.length; S.log.push({ t: 'step', id: me.id, x: me.x, y: me.y }); me.bleed = st(); T.bleedTick(me); const walked = me.hpMax - me.hp; me.hp = me.hpMax;
+      me.turnLog = S.log.length; S.log.push({ t: 'step', id: me.id, x: me.x, y: me.y, shoved: true }); me.bleed = st(); T.bleedTick(me); const shoved = me.hpMax - me.hp; me.hp = me.hpMax;
+      say('N8f CLEAVER WORK: his cut bleeds ' + O('perk_cleaver_work').walk_mult + 'x on a man who walked; still or shoved, as before', walked === still * O('perk_cleaver_work').walk_mult && shoved === still && still > 0, 'still ' + still + ', walked ' + walked + ', shoved ' + shoved); }
+    /* N8h RIFLE WORK */
+    { const r = run(2, true); fresh(me); const rifle = { name: 'R', class: 'firearm', hands: 2, range: 7, skills: [{ name: 'Shoot', ap: 4 }] };
+      me.weapon = rifle; put(me, r.x, r.y); me.turnFrom = { x: r.x, y: r.y }; const r0 = T.rangeOf(me); me.perks = ['crossbow_mastery']; const r1 = T.rangeOf(me);
+      me.turnFrom = { x: r.x + 1, y: r.y }; const r2 = T.rangeOf(me); me.turnFrom = { x: r.x + 1, y: r.y }; put(me, r.x + 1, r.y); const r3 = T.rangeOf(me);
+      say('N8g RIFLE WORK: braced in the cover his turn began in, the rifle reaches ' + O('perk_rifle_work').braced_range_bonus + ' farther; walked or in the open, not', r1 === r0 + O('perk_rifle_work').braced_range_bonus && r2 === r0 && r3 === r0, r0 + ' -> ' + r1 + ', walked ' + r2 + ', open ' + r3); }
+    /* N8i SHAKES IT OFF */
+    { const K = O('perk_shakes_it_off'); fresh(me, { perks: ['resilient'], ap: me.apTurn, netted: { by: 'x', fails: 0 }, bleed: [{ per: 5, left: 1 }] });
+      T.shakeOff(me); const netGone = !me.netted && me.bleed.length === 1 && me.ap === me.apTurn - K.ap_cost; me.ap = me.apTurn; T.shakeOff(me); const twice = me.bleed.length === 0;
+      fresh(me, { perks: [], ap: me.apTurn, netted: { by: 'x', fails: 0 } }); T.shakeOff(me); const noPk = !me.netted;
+      say('N8h SHAKES IT OFF: once a fight, ' + K.ap_cost + ' AP throws off the worst thing on him (the net first)', netGone && !twice && !noPk, 'net gone ' + netGone + ', a second time ' + twice + ', no perk ' + noPk); }
+    /* N8j THE NAME THEY WHISPER: a button of his */
+    { const N = O('perk_the_name_they_whisper'), r = run(4); fresh(me); fresh(it); fresh(foe2); put(me, r.x + 1, r.y); put(it, r.x, r.y); put(foe2, r.x + 1 + N.range_tiles, r.y);
+      S.over = false; S.order = [me.id, it.id, foe2.id]; S.idx = 0; me.ap = me.apTurn; me.fat = 0; me.resolve = 60; it.resolve = 40; foe2.resolve = 40;
+      const no = FIGHT.canUse(me, 'fearsome'); me.perks = ['fearsome']; const heard = T.shoutHears(me).length, yes = FIGHT.canUse(me, 'fearsome'), n0 = S.log.length;
+      const did = FIGHT.useSkill(me, 'fearsome'), spent = me.apTurn - me.ap, again = FIGHT.canUse(me, 'fearsome'), ev = S.log.slice(n0).some(e => e.t === 'skill' && e.skill === 'fearsome'); S.over = true;
+      say('N8i THE NAME THEY WHISPER is a button: ' + N.skill_ap_cost + ' AP, every man of theirs within ' + N.range_tiles + ' houses checks his nerve; once a turn; not without the perk', FIGHT.ACTIVE.indexOf('fearsome') >= 0 && !no && yes && did && heard === 2 && spent === N.skill_ap_cost && !again && ev, 'without ' + no + ', with ' + yes + ', heard ' + heard + ', spent ' + spent + ', again ' + again); }
     return res;
   });
   out.forEach(r => leg(r[1], r[0], r[2]));
+  /* N9 the page says each one over the man it happens to (the drawing script, not the rules), and the shout's men are lit before it goes */
+  const page = HTML.replace(/<script id="fight-rules">[\s\S]*?<\/script>/, '');
+  const unsaid = ['cuts_back', 'keeps_out', 'hits_the_deck', 'gets_up', 'shakes_off', 'fearsome'].filter(k => page.indexOf("e.skill === '" + k + "'") < 0);
+  leg(!unsaid.length && /function selfMarks\(u, id\)[^\n]*'fearsome'/.test(page), 'N9 the fight says each of our halves over the man, and lights the men the shout reaches', unsaid.length ? 'unsaid: ' + unsaid.join(',') : 'six said, the shout lit');
   leg(d.errs.length === 0, 'N5 no page errors', d.errs.slice(0, 2).join(' | '));
   await d.close();
 }
