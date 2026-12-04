@@ -1,10 +1,8 @@
 {
- "about": "CHARACTER 5, 11/29 (gates/no_rainbow_on_a_person_gate.py, rule 159): every loud cloth a roll deals outside its wearer's gang colour, frozen; the number may only go down. First to go: the three grass coats on town people (town_23, town_28, woman_1; records/BOHEMIA_CHARACTER_FIVE_THE_WEAKEST_LOOK_ON_THE_MAP_MEASURED_11_28_26.md). The House champion's gold mantle is the House's own gold, which no gang look carries yet (a CH.LOOKS line for the House would own it); the rare road knight's denim is HIRES' hand-picked blue. 12/4 CHARACTER 8: the gate reads what a man WEARS (the outfit step's own return): town_10's RED SHIRT was never drawn (the step wears it as a BONE BUTTON-UP since 10/23), struck with no render; town_21, town_24, town_33 and town_35 re-dressed (15 -> 9).",
+ "about": "CHARACTER 5, 11/29 (gates/no_rainbow_on_a_person_gate.py, rule 159): every loud cloth a roll deals outside its wearer's gang colour, frozen; the number may only go down. First to go: the three grass coats on town people (town_23, town_28, woman_1; records/BOHEMIA_CHARACTER_FIVE_THE_WEAKEST_LOOK_ON_THE_MAP_MEASURED_11_28_26.md). The House champion's gold mantle is the House's own gold, which no gang look carries yet (a CH.LOOKS line for the House would own it); the rare road knight's denim is HIRES' hand-picked blue. 12/4 CHARACTER 8: the gate reads what a man WEARS (the outfit step's own return): town_10's RED SHIRT was never drawn (the step wears it as a BONE BUTTON-UP since 10/23), struck with no render; town_21, town_24, town_33 and town_35 re-dressed (15 -> 9); then the two camp followers town_26 (Marcus Bell) and town_39 (Gary Lund) (9 -> 7).",
  "lines": [
   "BOHEMIA_HIRES_THE_RARE_ROLL.json | rare_9 | coat DENIM JACKET",
   "BOHEMIA_HIRES_THE_RARE_ROLL.json | rare_9 | legs BLUE JEANS",
-  "BOHEMIA_RUN2_THE_PEOPLE_ROLL.json | town_26 | top COBALT SHIRT",
-  "BOHEMIA_RUN2_THE_PEOPLE_ROLL.json | town_39 | top GREEN FLANNEL",
   "BOHEMIA_RUN2_THE_PEOPLE_ROLL.json | town_7 | top VESTMENT GOLD SHIRT",
   "BOHEMIA_RUN2_THE_PEOPLE_ROLL.json | woman_0 | legs CUTOFF DENIM SHORTS",
   "BOHEMIA_RUN2_THE_PEOPLE_ROLL.json | woman_2 | top TEAL STRIPED TEE",

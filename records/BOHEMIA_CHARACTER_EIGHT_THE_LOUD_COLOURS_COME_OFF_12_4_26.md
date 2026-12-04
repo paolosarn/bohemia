@@ -40,8 +40,28 @@ Each man, each owner's own command: RUN TWO make (his face files and portrait.js
 RUN TWO words (new, section 4); RUN's bake_rows on his map sheet (town_2: town_21; town_3: the other three; 8 cells each, 0 px outside);
 CHARACTER 3's map atlas; ANIMATION's idles person_one and people_pack (every match passed: no NO MATCH line).
 
-## 3. THE CAMP FOLLOWERS (town_26, town_39)
-(written when they ship; see the handoff)
+## 3. THE CAMP FOLLOWERS (town_26, town_39): BUILD 12/4zq, the debt 9 -> 7
+| man | was | now |
+| town_26 Marcus Bell, the Bounty Hunter (camp act 'clean') | COBALT SHIRT under a BRICK COMMA COAT | KHAKI BUTTON-UP (the step lays its collar out over the lapels) |
+| town_39 Gary Lund, the Negotiator (camp act 'talk') | GREEN FLANNEL open over a WHITE TEE | SAGE FLANNEL (the same plaid cut) |
+No same-cut sibling of the COBALT SHIRT reads apart from brick (FADED BLACK LONGSLEEVE is 21 of 255 off it), so town_26 takes the
+button cut, whose OPTS differ only in the neck: nothing comes through the coat. MEASURED, town_39's sage on the render (not the bank):
+0 pixels that loud() would call loud, against 346 in the green; the plaid's green pixels sit at a mean saturation of 0.19 (0.32 before).
+Each owner's command, in order (the recipe of CHARACTER 6's record with this round's doors): RUN TWO make (faces and portrait.json main's);
+his stowed rig_Anim_0 frames deleted; STAFF `one <id>` (his walk 74 s / 55 s, his six fight clips 157 s / 105 s); STAFF `pack town_26
+town_39` (the new door: 508 and 320 px outside YOU's cell, as his long coat always was); main's faces_camp.webp back (his face did not
+change); the fight atlas (2 stale, re-packed; 263 sheets, 0 stale); RUN TWO `words`; bake_rows on town_3 and town_4 (8 cells each, 0 px
+outside); the map atlas; ANIMATION's idles person_one and people_pack (bare idles and map cells); ANIMATION's towns person_one for his ONE act and the towns pack for the two; rig_town.json put back (a
+follower lives in rig_staff.json) and the two new town_joints files removed (main had none: CHARACTER 6's sixth trap). Matches: clean
+0.998, talk 0.99+, idles no NO MATCH.
+THE SITE IS AT ITS 900 MB CAP (PAGES PUBLISH, the publish list tools/bohemia_publish_list.js, which counts only what a page, a code
+path or a VOTE card loads): main stood at 899.75 MB; this re-dress is 0.15 MB, but people_pack also ADDED both men's gun-held fight idles
+(fight_person_town_26/39 and their carry sheets, 0.35 MB, which main never had: 900.24, red). Not added: a man re-dressed is the same man
+in the same screens (the remake script's own rule); their carry renders kept aside. Measured and undone, said: three of 11/3's judging
+sheets were moved off records/target first, and saved nothing, because the list never carried them. FOR PLUMBER 9 (rule 512): the
+fleet has about a quarter of a megabyte of room; the next lane that adds a picture is red.
+A RENDER KILLED BY THE CLOCK: the whole chain ran in one background job and the box stops a background job at 30 minutes; it died inside
+town_39's last act. Its half-made folder (records/target/animation/towns/person_town_39.town) deleted, the act rendered again alone.
 
 ## 4. AT THE ROOT, THREE SMALL DOORS (rule 495(a)(b): a trap folded into the owning module, never a hand edit)
 - RUN TWO's tool, `words <id> ...` (tools/bohemia_run2_no_two_people_alike.py words()): writes exactly the named people's lines of the

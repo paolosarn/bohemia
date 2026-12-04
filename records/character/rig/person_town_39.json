@@ -7,10 +7,10 @@
   "legs": "KHAKI SHORTS",
   "feet": "STACKED MID BOOT",
   "outfit": [
-   "his GREEN FLANNEL worn open over a WHITE TEE",
+   "his SAGE FLANNEL worn open over a WHITE TEE",
    "its sleeves rolled"
   ],
-  "mid": "GREEN FLANNEL"
+  "mid": "SAGE FLANNEL"
  },
  "dials": {
   "height": 0.0,
@@ -99,14 +99,14 @@
    0.5583
   ],
   "person_town_39_mid_collar": [
-   0.0232,
-   0.1301,
-   0.0356
+   0.0931,
+   0.1441,
+   0.0823
   ],
   "person_town_39_mid_collar_points": [
-   0.0232,
-   0.1301,
-   0.0356
+   0.0931,
+   0.1441,
+   0.0823
   ],
   "person_town_39_mid_collar_print": [
    0.8,
@@ -114,19 +114,19 @@
    0.8
   ],
   "person_town_39_mid_front_edge": [
-   0.0232,
-   0.1301,
-   0.0356
+   0.0931,
+   0.1441,
+   0.0823
   ],
   "person_town_39_mid_roll": [
-   0.0742,
-   0.305,
-   0.0976
+   0.1878,
+   0.2623,
+   0.162
   ],
   "person_town_39_mid_shirt": [
-   0.0232,
-   0.1301,
-   0.0356
+   0.0931,
+   0.1441,
+   0.0823
   ],
   "person_town_39_mid_shirt_print": [
    0.8,
@@ -134,9 +134,9 @@
    0.8
   ],
   "person_town_39_mid_tail": [
-   0.0232,
-   0.1301,
-   0.0356
+   0.0931,
+   0.1441,
+   0.0823
   ],
   "person_town_39_mid_tail_print": [
    0.8,

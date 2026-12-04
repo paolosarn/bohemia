@@ -80,13 +80,13 @@
    "face": null,
    "beard": "GOATEE",
    "mark": null,
-   "top": "COBALT SHIRT",
+   "top": "KHAKI BUTTON-UP",
    "coat": "BRICK COMMA COAT",
    "heritage": "black",
    "skin": "brown",
    "sex": "m",
    "wears": {
-    "base": "COBALT SHIRT",
+    "base": "KHAKI BUTTON-UP",
     "legs": "BONE DROP TROUSER",
     "feet": "SLOUCH BOOT",
     "outer": "BRICK COMMA COAT",
@@ -282,5 +282,5 @@
    }
   }
  ],
- "bytes": 122054
+ "bytes": 121821
 }
