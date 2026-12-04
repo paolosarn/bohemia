@@ -63,7 +63,7 @@
    "stands": "the edge",
    "trade": "stage",
    "u": 0.19,
-   "lights": 8,
+   "lights": 7,
    "wide": {
     "src": "anarchists.webp",
     "night_src": "anarchists_night.webp",
@@ -154,6 +154,12 @@
       82,
       2149,
       391
+     ],
+     "dogs": [
+      733,
+      466,
+      974,
+      622
      ]
     },
     "doors": {
@@ -196,6 +202,10 @@
      "build": [
       1350,
       464
+     ],
+     "dogs": [
+      853,
+      622
      ]
     },
     "entrance": {
@@ -316,6 +326,12 @@
       644,
       1024,
       953
+     ],
+     "dogs": [
+      47,
+      678,
+      288,
+      835
      ]
     },
     "doors": {
@@ -358,6 +374,10 @@
      "build": [
       671,
       612
+     ],
+     "dogs": [
+      167,
+      835
      ]
     },
     "entrance": {
@@ -375,7 +395,8 @@
       614
      ]
     },
-    "zoom_max": 2.0
+    "zoom_max": 2.0,
+    "cook8": "the plain upright: the drawing for neither phone side cut at the plan's south edge (COOK EIGHT 12/4, one scene drawn three ways)"
    },
    "boxes": {
     "bar": [
@@ -413,6 +434,12 @@
      82,
      2149,
      391
+    ],
+    "dogs": [
+     733,
+     466,
+     974,
+     622
     ]
    },
    "glide": {
@@ -615,6 +642,45 @@
       }
      },
      {
+      "id": "anarchists.kennel",
+      "name": "kennel",
+      "roles": [
+       "dogs"
+      ],
+      "wide": {
+       "box": [
+        92,
+        433,
+        406,
+        627
+       ],
+       "foot": [
+        249,
+        627
+       ],
+       "foot_m": [
+        11.8,
+        27.33
+       ]
+      },
+      "tall": {
+       "box": [
+        6,
+        645,
+        320,
+        839
+       ],
+       "foot": [
+        163,
+        839
+       ],
+       "foot_m": [
+        21.87,
+        32.34
+       ]
+      }
+     },
+     {
       "id": "anarchists.posts",
       "name": "posts",
       "roles": [
@@ -737,43 +803,6 @@
       "roles": [],
       "wide": {
        "box": [
-        191,
-        495,
-        242,
-        574
-       ],
-       "foot": [
-        216,
-        574
-       ],
-       "foot_m": [
-        11.03,
-        29.08
-       ]
-      },
-      "tall": {
-       "box": [
-        191,
-        507,
-        239,
-        592
-       ],
-       "foot": [
-        215,
-        592
-       ],
-       "foot_m": [
-        23.08,
-        40.48
-       ]
-      }
-     },
-     {
-      "id": "anarchists.cart.1",
-      "name": "cart",
-      "roles": [],
-      "wide": {
-       "box": [
         1342,
         525,
         1389,
@@ -806,7 +835,7 @@
       }
      },
      {
-      "id": "anarchists.cart.2",
+      "id": "anarchists.cart.1",
       "name": "cart",
       "roles": [],
       "wide": {
@@ -843,7 +872,7 @@
       }
      },
      {
-      "id": "anarchists.cart.3",
+      "id": "anarchists.cart.2",
       "name": "cart",
       "roles": [],
       "wide": {
@@ -901,18 +930,18 @@
       },
       "tall": {
        "box": [
-        897,
-        1653,
-        1013,
-        1765
+        893,
+        1681,
+        1012,
+        1776
        ],
        "foot": [
-        955,
-        1765
+        952,
+        1776
        ],
        "foot_m": [
-        40.32,
-        1.83
+        40.25,
+        1.46
        ]
       }
      },
@@ -950,6 +979,413 @@
        "foot_m": [
         29.18,
         13.0
+       ]
+      }
+     },
+     {
+      "id": "anarchists.front_armourer_l",
+      "name": "front_armourer_l",
+      "roles": [],
+      "wide": {
+       "box": [
+        1660,
+        577,
+        1683,
+        671
+       ],
+       "foot": [
+        1671,
+        671
+       ],
+       "foot_m": [
+        44.94,
+        25.88
+       ]
+      },
+      "tall": {
+       "box": [
+        760,
+        1180,
+        783,
+        1275
+       ],
+       "foot": [
+        771,
+        1275
+       ],
+       "foot_m": [
+        36.03,
+        17.97
+       ]
+      }
+     },
+     {
+      "id": "anarchists.front_armourer_r",
+      "name": "front_armourer_r",
+      "roles": [],
+      "wide": {
+       "box": [
+        1862,
+        606,
+        1909,
+        663
+       ],
+       "foot": [
+        1885,
+        663
+       ],
+       "foot_m": [
+        49.92,
+        26.14
+       ]
+      },
+      "tall": {
+       "box": [
+        962,
+        1209,
+        1009,
+        1267
+       ],
+       "foot": [
+        985,
+        1267
+       ],
+       "foot_m": [
+        41.02,
+        18.24
+       ]
+      }
+     },
+     {
+      "id": "anarchists.front_bar_l",
+      "name": "front_bar_l",
+      "roles": [],
+      "wide": {
+       "box": [
+        49,
+        319,
+        116,
+        385
+       ],
+       "foot": [
+        82,
+        385
+       ],
+       "foot_m": [
+        7.91,
+        35.31
+       ]
+      },
+      "tall": {
+       "box": [
+        561,
+        440,
+        628,
+        507
+       ],
+       "foot": [
+        594,
+        507
+       ],
+       "foot_m": [
+        31.91,
+        43.28
+       ]
+      }
+     },
+     {
+      "id": "anarchists.front_bar_r.0",
+      "name": "front_bar_r",
+      "roles": [],
+      "wide": {
+       "box": [
+        406,
+        340,
+        422,
+        385
+       ],
+       "foot": [
+        414,
+        385
+       ],
+       "foot_m": [
+        15.65,
+        35.31
+       ]
+      },
+      "tall": {
+       "box": [
+        918,
+        461,
+        934,
+        506
+       ],
+       "foot": [
+        926,
+        506
+       ],
+       "foot_m": [
+        39.65,
+        43.31
+       ]
+      }
+     },
+     {
+      "id": "anarchists.front_bar_r.1",
+      "name": "front_bar_r",
+      "roles": [],
+      "wide": {
+       "box": [
+        432,
+        340,
+        448,
+        385
+       ],
+       "foot": [
+        440,
+        385
+       ],
+       "foot_m": [
+        16.25,
+        35.31
+       ]
+      },
+      "tall": {
+       "box": [
+        944,
+        461,
+        960,
+        506
+       ],
+       "foot": [
+        952,
+        506
+       ],
+       "foot_m": [
+        40.25,
+        43.31
+       ]
+      }
+     },
+     {
+      "id": "anarchists.front_bar_r.2",
+      "name": "front_bar_r",
+      "roles": [],
+      "wide": {
+       "box": [
+        458,
+        340,
+        473,
+        385
+       ],
+       "foot": [
+        465,
+        385
+       ],
+       "foot_m": [
+        16.83,
+        35.31
+       ]
+      },
+      "tall": {
+       "box": [
+        970,
+        461,
+        985,
+        506
+       ],
+       "foot": [
+        977,
+        506
+       ],
+       "foot_m": [
+        40.83,
+        43.31
+       ]
+      }
+     },
+     {
+      "id": "anarchists.front_barber_l",
+      "name": "front_barber_l",
+      "roles": [],
+      "wide": {
+       "box": [
+        531,
+        315,
+        563,
+        406
+       ],
+       "foot": [
+        547,
+        406
+       ],
+       "foot_m": [
+        18.75,
+        34.61
+       ]
+      },
+      "tall": {
+       "box": [
+        39,
+        436,
+        71,
+        527
+       ],
+       "foot": [
+        55,
+        527
+       ],
+       "foot_m": [
+        19.35,
+        42.62
+       ]
+      }
+     },
+     {
+      "id": "anarchists.front_barber_r",
+      "name": "front_barber_r",
+      "roles": [],
+      "wide": {
+       "box": [
+        996,
+        226,
+        1017,
+        348
+       ],
+       "foot": [
+        1006,
+        348
+       ],
+       "foot_m": [
+        29.44,
+        36.52
+       ]
+      },
+      "tall": {
+       "box": [
+        504,
+        347,
+        525,
+        469
+       ],
+       "foot": [
+        514,
+        469
+       ],
+       "foot_m": [
+        30.05,
+        44.53
+       ]
+      }
+     },
+     {
+      "id": "anarchists.front_clinic_l",
+      "name": "front_clinic_l",
+      "roles": [],
+      "wide": {
+       "box": [
+        1040,
+        346,
+        1118,
+        419
+       ],
+       "foot": [
+        1079,
+        419
+       ],
+       "foot_m": [
+        31.14,
+        34.18
+       ]
+      },
+      "tall": {
+       "box": [
+        681,
+        907,
+        759,
+        980
+       ],
+       "foot": [
+        720,
+        980
+       ],
+       "foot_m": [
+        34.85,
+        27.69
+       ]
+      }
+     },
+     {
+      "id": "anarchists.front_smith_l",
+      "name": "front_smith_l",
+      "roles": [],
+      "wide": {
+       "box": [
+        1079,
+        1012,
+        1122,
+        1038
+       ],
+       "foot": [
+        1100,
+        1038
+       ],
+       "foot_m": [
+        31.63,
+        13.79
+       ]
+      },
+      "tall": {
+       "box": [
+        7,
+        1242,
+        50,
+        1268
+       ],
+       "foot": [
+        28,
+        1268
+       ],
+       "foot_m": [
+        18.72,
+        18.2
+       ]
+      }
+     },
+     {
+      "id": "anarchists.front_smith_r",
+      "name": "front_smith_r",
+      "roles": [],
+      "wide": {
+       "box": [
+        1417,
+        961,
+        1457,
+        1032
+       ],
+       "foot": [
+        1437,
+        1032
+       ],
+       "foot_m": [
+        39.48,
+        13.99
+       ]
+      },
+      "tall": {
+       "box": [
+        247,
+        1191,
+        286,
+        1262
+       ],
+       "foot": [
+        266,
+        1262
+       ],
+       "foot_m": [
+        24.27,
+        18.4
        ]
       }
      },
@@ -996,18 +1432,18 @@
       "roles": [],
       "wide": {
        "box": [
-        272,
-        534,
-        301,
-        593
+        930,
+        609,
+        958,
+        668
        ],
        "foot": [
-        286,
-        593
+        944,
+        668
        ],
        "foot_m": [
-        12.66,
-        28.45
+        28.0,
+        25.98
        ]
       },
       "tall": {
@@ -1172,6 +1608,191 @@
        "foot_m": [
         20.4,
         1.99
+       ]
+      }
+     },
+     {
+      "id": "anarchists.sign_armourer",
+      "name": "sign_armourer",
+      "roles": [],
+      "wide": {
+       "box": [
+        1617,
+        507,
+        1713,
+        667
+       ],
+       "foot": [
+        1665,
+        667
+       ],
+       "foot_m": [
+        44.8,
+        26.01
+       ]
+      },
+      "tall": {
+       "box": [
+        717,
+        1111,
+        813,
+        1270
+       ],
+       "foot": [
+        765,
+        1270
+       ],
+       "foot_m": [
+        35.9,
+        18.14
+       ]
+      }
+     },
+     {
+      "id": "anarchists.sign_bar",
+      "name": "sign_bar",
+      "roles": [],
+      "wide": {
+       "box": [
+        10,
+        206,
+        106,
+        379
+       ],
+       "foot": [
+        58,
+        379
+       ],
+       "foot_m": [
+        7.35,
+        35.5
+       ]
+      },
+      "tall": {
+       "box": [
+        522,
+        327,
+        618,
+        500
+       ],
+       "foot": [
+        570,
+        500
+       ],
+       "foot_m": [
+        31.35,
+        43.51
+       ]
+      }
+     },
+     {
+      "id": "anarchists.sign_barber",
+      "name": "sign_barber",
+      "roles": [],
+      "wide": {
+       "box": [
+        487,
+        206,
+        582,
+        378
+       ],
+       "foot": [
+        534,
+        378
+       ],
+       "foot_m": [
+        18.44,
+        35.54
+       ]
+      },
+      "tall": {
+       "box": [
+        0,
+        327,
+        90,
+        500
+       ],
+       "foot": [
+        45,
+        500
+       ],
+       "foot_m": [
+        19.12,
+        43.51
+       ]
+      }
+     },
+     {
+      "id": "anarchists.sign_clinic",
+      "name": "sign_clinic",
+      "roles": [],
+      "wide": {
+       "box": [
+        1008,
+        233,
+        1091,
+        405
+       ],
+       "foot": [
+        1049,
+        405
+       ],
+       "foot_m": [
+        30.44,
+        34.65
+       ]
+      },
+      "tall": {
+       "box": [
+        649,
+        794,
+        731,
+        967
+       ],
+       "foot": [
+        690,
+        967
+       ],
+       "foot_m": [
+        34.15,
+        28.12
+       ]
+      }
+     },
+     {
+      "id": "anarchists.sign_smith",
+      "name": "sign_smith",
+      "roles": [],
+      "wide": {
+       "box": [
+        1040,
+        864,
+        1136,
+        1037
+       ],
+       "foot": [
+        1088,
+        1037
+       ],
+       "foot_m": [
+        31.35,
+        13.82
+       ]
+      },
+      "tall": {
+       "box": [
+        0,
+        1095,
+        64,
+        1267
+       ],
+       "foot": [
+        32,
+        1267
+       ],
+       "foot_m": [
+        18.82,
+        18.24
        ]
       }
      },
@@ -1484,7 +2105,7 @@
      "wide": [
       "crates",
       "drums",
-      "oil_drum",
+      "front_clinic_r",
       "oil_drum",
       "oil_drum",
       "oil_drum",
@@ -1493,6 +2114,7 @@
       "wreck"
      ],
      "tall": [
+      "cart",
       "cart",
       "tyres"
      ]
@@ -1589,6 +2211,12 @@
       644,
       1024,
       953
+     ],
+     "dogs": [
+      47,
+      678,
+      288,
+      835
      ]
     },
     "doors": {
@@ -1631,6 +2259,10 @@
      "build": [
       671,
       612
+     ],
+     "dogs": [
+      167,
+      835
      ]
     },
     "entrance": {
@@ -1657,7 +2289,12 @@
      "width": 410,
      "own_ground": true,
      "note": "rule 292, 356(g), ask line 376 (11/3): below top, within width of the phone side, the ground only: the town's own ground going on under the phone, no lot, no fade",
-     "organic": true
+     "organic": true,
+     "ground": "the town's own, continued south of the plan, never mirrored (rule 383, RUN FIVE 11/6)"
+    },
+    "whole": {
+     "ground_south": "continued",
+     "note": "rule 383: one scene, the corner cleared of things only, the ground under the town continued"
     }
    },
    "tall_right": {
@@ -1750,6 +2387,12 @@
       644,
       1024,
       953
+     ],
+     "dogs": [
+      47,
+      678,
+      288,
+      835
      ]
     },
     "doors": {
@@ -1792,6 +2435,10 @@
      "build": [
       671,
       612
+     ],
+     "dogs": [
+      167,
+      835
      ]
     },
     "entrance": {
@@ -1818,7 +2465,12 @@
      "width": 410,
      "own_ground": true,
      "note": "rule 292, 356(g), ask line 376 (11/3): below top, within width of the phone side, the ground only: the town's own ground going on under the phone, no lot, no fade",
-     "organic": true
+     "organic": true,
+     "ground": "the town's own, continued south of the plan, never mirrored (rule 383, RUN FIVE 11/6)"
+    },
+    "whole": {
+     "ground_south": "continued",
+     "note": "rule 383: one scene, the corner cleared of things only, the ground under the town continued"
     }
    }
   },
@@ -4273,6 +4925,12 @@
       0,
       2233,
       532
+     ],
+     "train": [
+      840,
+      739,
+      1115,
+      956
      ]
     },
     "doors": {
@@ -4315,6 +4973,10 @@
      "build": [
       2295,
       599
+     ],
+     "train": [
+      977,
+      956
      ]
     },
     "entrance": {
@@ -4435,6 +5097,12 @@
       303,
       1017,
       835
+     ],
+     "train": [
+      562,
+      72,
+      837,
+      288
      ]
     },
     "doors": {
@@ -4477,6 +5145,10 @@
      "build": [
       864,
       1228
+     ],
+     "train": [
+      699,
+      288
      ]
     },
     "entrance": {
@@ -4494,7 +5166,8 @@
       424
      ]
     },
-    "zoom_max": 2.5
+    "zoom_max": 2.5,
+    "cook8": "the plain upright: the drawing for neither phone side cut at the plan's south edge (COOK EIGHT 12/4, one scene drawn three ways)"
    },
    "boxes": {
     "smith": [
@@ -4532,6 +5205,12 @@
      0,
      2233,
      532
+    ],
+    "train": [
+     840,
+     739,
+     1115,
+     956
     ]
    },
    "glide": {
@@ -4734,6 +5413,45 @@
       }
      },
      {
+      "id": "caravans.yard_train",
+      "name": "yard_train",
+      "roles": [
+       "train"
+      ],
+      "wide": {
+       "box": [
+        238,
+        740,
+        518,
+        960
+       ],
+       "foot": [
+        378,
+        960
+       ],
+       "foot_m": [
+        14.81,
+        16.36
+       ]
+      },
+      "tall": {
+       "box": [
+        559,
+        72,
+        840,
+        293
+       ],
+       "foot": [
+        699,
+        293
+       ],
+       "foot_m": [
+        34.36,
+        50.33
+       ]
+      }
+     },
+     {
       "id": "caravans.barrier.0",
       "name": "barrier",
       "roles": [],
@@ -4878,6 +5596,228 @@
        "foot_m": [
         25.99,
         4.4
+       ]
+      }
+     },
+     {
+      "id": "caravans.front_armourer_r",
+      "name": "front_armourer_r",
+      "roles": [],
+      "wide": {
+       "box": [
+        1583,
+        485,
+        1630,
+        542
+       ],
+       "foot": [
+        1606,
+        542
+       ],
+       "foot_m": [
+        43.42,
+        30.13
+       ]
+      },
+      "tall": {
+       "box": [
+        966,
+        788,
+        1013,
+        846
+       ],
+       "foot": [
+        989,
+        846
+       ],
+       "foot_m": [
+        41.11,
+        32.11
+       ]
+      }
+     },
+     {
+      "id": "caravans.front_bar_r",
+      "name": "front_bar_r",
+      "roles": [],
+      "wide": {
+       "box": [
+        1279,
+        762,
+        1345,
+        828
+       ],
+       "foot": [
+        1312,
+        828
+       ],
+       "foot_m": [
+        36.57,
+        20.71
+       ]
+      },
+      "tall": {
+       "box": [
+        671,
+        1081,
+        737,
+        1147
+       ],
+       "foot": [
+        704,
+        1147
+       ],
+       "foot_m": [
+        34.47,
+        22.19
+       ]
+      }
+     },
+     {
+      "id": "caravans.front_barber_r",
+      "name": "front_barber_r",
+      "roles": [],
+      "wide": {
+       "box": [
+        445,
+        515,
+        465,
+        637
+       ],
+       "foot": [
+        455,
+        637
+       ],
+       "foot_m": [
+        16.6,
+        27.0
+       ]
+      },
+      "tall": {
+       "box": [
+        424,
+        697,
+        445,
+        819
+       ],
+       "foot": [
+        434,
+        819
+       ],
+       "foot_m": [
+        28.18,
+        33.0
+       ]
+      }
+     },
+     {
+      "id": "caravans.front_clinic_l",
+      "name": "front_clinic_l",
+      "roles": [],
+      "wide": {
+       "box": [
+        1120,
+        487,
+        1198,
+        560
+       ],
+       "foot": [
+        1159,
+        560
+       ],
+       "foot_m": [
+        33.01,
+        29.54
+       ]
+      },
+      "tall": {
+       "box": [
+        490,
+        790,
+        568,
+        863
+       ],
+       "foot": [
+        529,
+        863
+       ],
+       "foot_m": [
+        30.4,
+        31.55
+       ]
+      }
+     },
+     {
+      "id": "caravans.front_clinic_r",
+      "name": "front_clinic_r",
+      "roles": [],
+      "wide": {
+       "box": [
+        1523,
+        460,
+        1627,
+        569
+       ],
+       "foot": [
+        1575,
+        569
+       ],
+       "foot_m": [
+        42.7,
+        29.24
+       ]
+      },
+      "tall": {
+       "box": [
+        906,
+        763,
+        1010,
+        872
+       ],
+       "foot": [
+        958,
+        872
+       ],
+       "foot_m": [
+        40.39,
+        31.25
+       ]
+      }
+     },
+     {
+      "id": "caravans.front_smith_r",
+      "name": "front_smith_r",
+      "roles": [],
+      "wide": {
+       "box": [
+        429,
+        592,
+        468,
+        663
+       ],
+       "foot": [
+        448,
+        663
+       ],
+       "foot_m": [
+        16.44,
+        26.14
+       ]
+      },
+      "tall": {
+       "box": [
+        409,
+        774,
+        448,
+        845
+       ],
+       "foot": [
+        428,
+        845
+       ],
+       "foot_m": [
+        28.04,
+        32.14
        ]
       }
      },
@@ -5030,13 +5970,13 @@
       }
      },
      {
-      "id": "caravans.propane.0",
+      "id": "caravans.propane",
       "name": "propane",
       "roles": [],
       "wide": {
        "box": [
         1715,
-        221,
+        148,
         1976,
         395
        ],
@@ -5063,43 +6003,6 @@
        "foot_m": [
         39.74,
         43.97
-       ]
-      }
-     },
-     {
-      "id": "caravans.propane.1",
-      "name": "propane",
-      "roles": [],
-      "wide": {
-       "box": [
-        1715,
-        148,
-        1976,
-        322
-       ],
-       "foot": [
-        1845,
-        322
-       ],
-       "foot_m": [
-        48.99,
-        37.38
-       ]
-      },
-      "tall": {
-       "box": [
-        837,
-        239,
-        1024,
-        413
-       ],
-       "foot": [
-        930,
-        413
-       ],
-       "foot_m": [
-        39.74,
-        46.38
        ]
       }
      },
@@ -5215,39 +6118,39 @@
       }
      },
      {
-      "id": "caravans.semi1",
-      "name": "semi1",
+      "id": "caravans.sign_bar",
+      "name": "sign_bar",
       "roles": [],
       "wide": {
        "box": [
-        275,
-        706,
-        404,
-        1075
+        1030,
+        694,
+        1091,
+        832
        ],
        "foot": [
-        339,
-        1075
+        1060,
+        832
        ],
        "foot_m": [
-        13.9,
-        12.57
+        30.7,
+        20.58
        ]
       },
       "tall": {
        "box": [
-        813,
-        1343,
-        942,
-        1712
+        361,
+        1012,
+        422,
+        1151
        ],
        "foot": [
-        877,
-        1712
+        391,
+        1151
        ],
        "foot_m": [
-        38.5,
-        3.57
+        27.18,
+        22.06
        ]
       }
      },
@@ -5289,60 +6192,23 @@
       }
      },
      {
-      "id": "caravans.trailer.1",
-      "name": "trailer",
-      "roles": [],
-      "wide": {
-       "box": [
-        711,
-        0,
-        1238,
-        158
-       ],
-       "foot": [
-        974,
-        158
-       ],
-       "foot_m": [
-        28.7,
-        42.79
-       ]
-      },
-      "tall": {
-       "box": [
-        403,
-        5,
-        930,
-        261
-       ],
-       "foot": [
-        666,
-        261
-       ],
-       "foot_m": [
-        33.59,
-        51.39
-       ]
-      }
-     },
-     {
       "id": "caravans.tyres.0",
       "name": "tyres",
       "roles": [],
       "wide": {
        "box": [
-        434,
-        812,
-        500,
-        892
+        1544,
+        819,
+        1614,
+        899
        ],
        "foot": [
-        467,
-        892
+        1579,
+        899
        ],
        "foot_m": [
-        16.88,
-        18.6
+        42.79,
+        18.37
        ]
       },
       "tall": {
@@ -5575,12 +6441,14 @@
       "oil_drum",
       "rig2",
       "trailer",
-      "tyres",
-      "tyres",
+      "trailer",
       "tyres",
       "tyres"
      ],
-     "tall": []
+     "tall": [
+      "front_barber_l",
+      "semi1"
+     ]
     },
     "note": "THE GLIDE (rule 289(b)): on a turn every piece slides from its spot in the old composition to its spot in the new one in one beat, eased; a piece's roles are the taps it is; a tap in taps is part of the piece it rides (or the ground) and moves with it; what is in fade has no partner and fades; the ground and the junk cross-fade under them; a person rides with the piece whose foot is nearest his own and keeps doing what he was doing; the door he is at stays under his eye (220(e))."
    },
@@ -5674,6 +6542,12 @@
       303,
       1017,
       835
+     ],
+     "train": [
+      562,
+      72,
+      837,
+      288
      ]
     },
     "doors": {
@@ -5716,6 +6590,10 @@
      "build": [
       864,
       1228
+     ],
+     "train": [
+      699,
+      288
      ]
     },
     "entrance": {
@@ -5742,7 +6620,12 @@
      "width": 410,
      "own_ground": true,
      "note": "rule 292, 356(g), ask line 376 (11/3): below top, within width of the phone side, the ground only: the town's own ground going on under the phone, no lot, no fade",
-     "organic": true
+     "organic": true,
+     "ground": "the town's own, continued south of the plan, never mirrored (rule 383, RUN FIVE 11/6)"
+    },
+    "whole": {
+     "ground_south": "continued",
+     "note": "rule 383: one scene, the corner cleared of things only, the ground under the town continued"
     }
    },
    "tall_right": {
@@ -5835,6 +6718,12 @@
       303,
       1017,
       835
+     ],
+     "train": [
+      562,
+      72,
+      837,
+      288
      ]
     },
     "doors": {
@@ -5877,6 +6766,10 @@
      "build": [
       864,
       1228
+     ],
+     "train": [
+      699,
+      288
      ]
     },
     "entrance": {
@@ -5903,7 +6796,12 @@
      "width": 410,
      "own_ground": true,
      "note": "rule 292, 356(g), ask line 376 (11/3): below top, within width of the phone side, the ground only: the town's own ground going on under the phone, no lot, no fade",
-     "organic": true
+     "organic": true,
+     "ground": "the town's own, continued south of the plan, never mirrored (rule 383, RUN FIVE 11/6)"
+    },
+    "whole": {
+     "ground_south": "continued",
+     "note": "rule 383: one scene, the corner cleared of things only, the ground under the town continued"
     }
    }
   },
@@ -6277,7 +7175,8 @@
       424
      ]
     },
-    "zoom_max": 2.5
+    "zoom_max": 2.5,
+    "cook8": "the plain upright: the drawing for neither phone side cut at the plan's south edge (COOK EIGHT 12/4, one scene drawn three ways)"
    },
    "boxes": {
     "smith": [
@@ -6665,6 +7564,265 @@
       }
      },
      {
+      "id": "cartel.front_armourer_r",
+      "name": "front_armourer_r",
+      "roles": [],
+      "wide": {
+       "box": [
+        1583,
+        442,
+        1630,
+        499
+       ],
+       "foot": [
+        1606,
+        499
+       ],
+       "foot_m": [
+        43.42,
+        31.55
+       ]
+      },
+      "tall": {
+       "box": [
+        966,
+        745,
+        1013,
+        802
+       ],
+       "foot": [
+        989,
+        802
+       ],
+       "foot_m": [
+        41.11,
+        33.56
+       ]
+      }
+     },
+     {
+      "id": "cartel.front_bar_r",
+      "name": "front_bar_r",
+      "roles": [],
+      "wide": {
+       "box": [
+        1279,
+        762,
+        1345,
+        828
+       ],
+       "foot": [
+        1312,
+        828
+       ],
+       "foot_m": [
+        36.57,
+        20.71
+       ]
+      },
+      "tall": {
+       "box": [
+        671,
+        1081,
+        737,
+        1147
+       ],
+       "foot": [
+        704,
+        1147
+       ],
+       "foot_m": [
+        34.47,
+        22.19
+       ]
+      }
+     },
+     {
+      "id": "cartel.front_barber_l",
+      "name": "front_barber_l",
+      "roles": [],
+      "wide": {
+       "box": [
+        70,
+        621,
+        102,
+        713
+       ],
+       "foot": [
+        86,
+        713
+       ],
+       "foot_m": [
+        8.0,
+        24.5
+       ]
+      },
+      "tall": {
+       "box": [
+        20,
+        743,
+        52,
+        834
+       ],
+       "foot": [
+        36,
+        834
+       ],
+       "foot_m": [
+        18.91,
+        32.5
+       ]
+      }
+     },
+     {
+      "id": "cartel.front_barber_r",
+      "name": "front_barber_r",
+      "roles": [],
+      "wide": {
+       "box": [
+        513,
+        533,
+        534,
+        654
+       ],
+       "foot": [
+        523,
+        654
+       ],
+       "foot_m": [
+        18.19,
+        26.44
+       ]
+      },
+      "tall": {
+       "box": [
+        424,
+        654,
+        445,
+        775
+       ],
+       "foot": [
+        434,
+        775
+       ],
+       "foot_m": [
+        28.18,
+        34.45
+       ]
+      }
+     },
+     {
+      "id": "cartel.front_clinic_l",
+      "name": "front_clinic_l",
+      "roles": [],
+      "wide": {
+       "box": [
+        1120,
+        443,
+        1198,
+        516
+       ],
+       "foot": [
+        1159,
+        516
+       ],
+       "foot_m": [
+        33.01,
+        30.99
+       ]
+      },
+      "tall": {
+       "box": [
+        490,
+        747,
+        568,
+        820
+       ],
+       "foot": [
+        529,
+        820
+       ],
+       "foot_m": [
+        30.4,
+        32.97
+       ]
+      }
+     },
+     {
+      "id": "cartel.front_clinic_r",
+      "name": "front_clinic_r",
+      "roles": [],
+      "wide": {
+       "box": [
+        1523,
+        417,
+        1627,
+        525
+       ],
+       "foot": [
+        1575,
+        525
+       ],
+       "foot_m": [
+        42.7,
+        30.69
+       ]
+      },
+      "tall": {
+       "box": [
+        906,
+        720,
+        1010,
+        829
+       ],
+       "foot": [
+        958,
+        829
+       ],
+       "foot_m": [
+        40.39,
+        32.67
+       ]
+      }
+     },
+     {
+      "id": "cartel.front_smith_r",
+      "name": "front_smith_r",
+      "roles": [],
+      "wide": {
+       "box": [
+        497,
+        609,
+        537,
+        680
+       ],
+       "foot": [
+        517,
+        680
+       ],
+       "foot_m": [
+        18.05,
+        25.58
+       ]
+      },
+      "tall": {
+       "box": [
+        409,
+        730,
+        448,
+        801
+       ],
+       "foot": [
+        428,
+        801
+       ],
+       "foot_m": [
+        28.04,
+        33.59
+       ]
+      }
+     },
+     {
       "id": "cartel.front_wall.0",
       "name": "front_wall",
       "roles": [],
@@ -6994,6 +8152,117 @@
        "foot_m": [
         30.0,
         9.57
+       ]
+      }
+     },
+     {
+      "id": "cartel.sign_armourer",
+      "name": "sign_armourer",
+      "roles": [],
+      "wide": {
+       "box": [
+        1570,
+        330,
+        1666,
+        503
+       ],
+       "foot": [
+        1618,
+        503
+       ],
+       "foot_m": [
+        43.7,
+        31.42
+       ]
+      },
+      "tall": {
+       "box": [
+        954,
+        634,
+        1024,
+        806
+       ],
+       "foot": [
+        989,
+        806
+       ],
+       "foot_m": [
+        41.11,
+        33.43
+       ]
+      }
+     },
+     {
+      "id": "cartel.sign_bar",
+      "name": "sign_bar",
+      "roles": [],
+      "wide": {
+       "box": [
+        1030,
+        694,
+        1091,
+        832
+       ],
+       "foot": [
+        1060,
+        832
+       ],
+       "foot_m": [
+        30.7,
+        20.58
+       ]
+      },
+      "tall": {
+       "box": [
+        361,
+        1012,
+        422,
+        1151
+       ],
+       "foot": [
+        391,
+        1151
+       ],
+       "foot_m": [
+        27.18,
+        22.06
+       ]
+      }
+     },
+     {
+      "id": "cartel.sign_clinic",
+      "name": "sign_clinic",
+      "roles": [],
+      "wide": {
+       "box": [
+        1087,
+        330,
+        1170,
+        503
+       ],
+       "foot": [
+        1128,
+        503
+       ],
+       "foot_m": [
+        32.28,
+        31.42
+       ]
+      },
+      "tall": {
+       "box": [
+        458,
+        634,
+        540,
+        806
+       ],
+       "foot": [
+        499,
+        806
+       ],
+       "foot_m": [
+        29.7,
+        33.43
        ]
       }
      },
@@ -7602,7 +8871,12 @@
      "width": 410,
      "own_ground": true,
      "note": "rule 292, 356(g), ask line 376 (11/3): below top, within width of the phone side, the ground only: the town's own ground going on under the phone, no lot, no fade",
-     "organic": true
+     "organic": true,
+     "ground": "the town's own, continued south of the plan, never mirrored (rule 383, RUN FIVE 11/6)"
+    },
+    "whole": {
+     "ground_south": "continued",
+     "note": "rule 383: one scene, the corner cleared of things only, the ground under the town continued"
     }
    },
    "tall_right": {
@@ -7763,7 +9037,12 @@
      "width": 410,
      "own_ground": true,
      "note": "rule 292, 356(g), ask line 376 (11/3): below top, within width of the phone side, the ground only: the town's own ground going on under the phone, no lot, no fade",
-     "organic": true
+     "organic": true,
+     "ground": "the town's own, continued south of the plan, never mirrored (rule 383, RUN FIVE 11/6)"
+    },
+    "whole": {
+     "ground_south": "continued",
+     "note": "rule 383: one scene, the corner cleared of things only, the ground under the town continued"
     }
    }
   },
@@ -14813,6 +16092,12 @@
       0,
       1472,
       267
+     ],
+     "dogs": [
+      797,
+      451,
+      1038,
+      607
      ]
     },
     "doors": {
@@ -14851,6 +16136,10 @@
      "build": [
       2404,
       519
+     ],
+     "dogs": [
+      917,
+      607
      ]
     },
     "entrance": {
@@ -14965,6 +16254,12 @@
       241,
       354,
       510
+     ],
+     "dogs": [
+      390,
+      1027,
+      631,
+      1184
      ]
     },
     "doors": {
@@ -15003,6 +16298,10 @@
      "build": [
       902,
       743
+     ],
+     "dogs": [
+      510,
+      1184
      ]
     },
     "entrance": {
@@ -15020,7 +16319,8 @@
       803
      ]
     },
-    "zoom_max": 1.5
+    "zoom_max": 1.5,
+    "cook8": "the plain upright: the drawing for neither phone side cut at the plan's south edge (COOK EIGHT 12/4, one scene drawn three ways)"
    },
    "boxes": {
     "arms": [
@@ -15052,6 +16352,12 @@
      0,
      1472,
      267
+    ],
+    "dogs": [
+     797,
+     451,
+     1038,
+     607
     ]
    },
    "glide": {
@@ -15176,6 +16482,45 @@
       }
      },
      {
+      "id": "homeless.kennel",
+      "name": "kennel",
+      "roles": [
+       "dogs"
+      ],
+      "wide": {
+       "box": [
+        156,
+        418,
+        470,
+        611
+       ],
+       "foot": [
+        313,
+        611
+       ],
+       "foot_m": [
+        13.29,
+        27.86
+       ]
+      },
+      "tall": {
+       "box": [
+        349,
+        994,
+        664,
+        1188
+       ],
+       "foot": [
+        506,
+        1188
+       ],
+       "foot_m": [
+        29.86,
+        20.84
+       ]
+      }
+     },
+     {
       "id": "homeless.posts",
       "name": "posts",
       "roles": [
@@ -15259,18 +16604,18 @@
       "roles": [],
       "wide": {
        "box": [
-        118,
-        472,
-        165,
-        542
+        120,
+        697,
+        170,
+        775
        ],
        "foot": [
-        141,
-        542
+        145,
+        775
        ],
        "foot_m": [
-        9.29,
-        30.13
+        9.38,
+        22.45
        ]
       },
       "tall": {
@@ -15333,18 +16678,18 @@
       "roles": [],
       "wide": {
        "box": [
-        326,
-        939,
-        373,
-        1024
+        300,
+        947,
+        332,
+        1030
        ],
        "foot": [
-        349,
-        1024
+        316,
+        1030
        ],
        "foot_m": [
-        14.13,
-        14.25
+        13.36,
+        14.05
        ]
       },
       "tall": {
@@ -15366,6 +16711,43 @@
      },
      {
       "id": "homeless.cart.3",
+      "name": "cart",
+      "roles": [],
+      "wide": {
+       "box": [
+        317,
+        733,
+        367,
+        815
+       ],
+       "foot": [
+        342,
+        815
+       ],
+       "foot_m": [
+        13.97,
+        21.14
+       ]
+      },
+      "tall": {
+       "box": [
+        301,
+        1696,
+        334,
+        1780
+       ],
+       "foot": [
+        317,
+        1780
+       ],
+       "foot_m": [
+        25.46,
+        1.33
+       ]
+      }
+     },
+     {
+      "id": "homeless.cart.4",
       "name": "cart",
       "roles": [],
       "wide": {
@@ -15402,7 +16784,7 @@
       }
      },
      {
-      "id": "homeless.cart.4",
+      "id": "homeless.cart.5",
       "name": "cart",
       "roles": [],
       "wide": {
@@ -15439,7 +16821,7 @@
       }
      },
      {
-      "id": "homeless.cart.5",
+      "id": "homeless.cart.6",
       "name": "cart",
       "roles": [],
       "wide": {
@@ -15460,55 +16842,18 @@
       },
       "tall": {
        "box": [
-        455,
-        500,
-        504,
-        584
+        482,
+        662,
+        529,
+        732
        ],
        "foot": [
-        479,
-        584
+        505,
+        732
        ],
        "foot_m": [
-        29.23,
-        40.74
-       ]
-      }
-     },
-     {
-      "id": "homeless.cart.6",
-      "name": "cart",
-      "roles": [],
-      "wide": {
-       "box": [
-        1059,
-        864,
-        1110,
-        944
-       ],
-       "foot": [
-        1084,
-        944
-       ],
-       "foot_m": [
-        31.26,
-        16.88
-       ]
-      },
-      "tall": {
-       "box": [
-        301,
-        1696,
-        334,
-        1780
-       ],
-       "foot": [
-        317,
-        1780
-       ],
-       "foot_m": [
-        25.46,
-        1.33
+        29.84,
+        35.87
        ]
       }
      },
@@ -15534,43 +16879,6 @@
       },
       "tall": {
        "box": [
-        953,
-        1214,
-        997,
-        1300
-       ],
-       "foot": [
-        975,
-        1300
-       ],
-       "foot_m": [
-        40.79,
-        17.15
-       ]
-      }
-     },
-     {
-      "id": "homeless.cart.8",
-      "name": "cart",
-      "roles": [],
-      "wide": {
-       "box": [
-        1681,
-        681,
-        1731,
-        760
-       ],
-       "foot": [
-        1706,
-        760
-       ],
-       "foot_m": [
-        45.75,
-        22.95
-       ]
-      },
-      "tall": {
-       "box": [
         873,
         1131,
         923,
@@ -15587,76 +16895,39 @@
       }
      },
      {
-      "id": "homeless.crates.0",
-      "name": "crates",
+      "id": "homeless.cart.8",
+      "name": "cart",
       "roles": [],
       "wide": {
        "box": [
-        71,
-        876,
-        188,
-        984
+        1751,
+        702,
+        1793,
+        787
        ],
        "foot": [
-        129,
-        984
+        1772,
+        787
        ],
        "foot_m": [
-        9.01,
-        15.57
+        47.29,
+        22.06
        ]
       },
       "tall": {
        "box": [
-        8,
-        1696,
-        130,
-        1794
+        953,
+        1214,
+        997,
+        1300
        ],
        "foot": [
-        69,
-        1794
+        975,
+        1300
        ],
        "foot_m": [
-        19.68,
-        0.87
-       ]
-      }
-     },
-     {
-      "id": "homeless.crates.1",
-      "name": "crates",
-      "roles": [],
-      "wide": {
-       "box": [
-        134,
-        601,
-        248,
-        703
-       ],
-       "foot": [
-        191,
-        703
-       ],
-       "foot_m": [
-        10.45,
-        24.83
-       ]
-      },
-      "tall": {
-       "box": [
-        438,
-        1076,
-        554,
-        1196
-       ],
-       "foot": [
-        496,
-        1196
-       ],
-       "foot_m": [
-        29.63,
-        20.58
+        40.79,
+        17.15
        ]
       }
      },
@@ -15735,60 +17006,208 @@
       }
      },
      {
+      "id": "homeless.front_arms_r",
+      "name": "front_arms_r",
+      "roles": [],
+      "wide": {
+       "box": [
+        782,
+        352,
+        825,
+        378
+       ],
+       "foot": [
+        803,
+        378
+       ],
+       "foot_m": [
+        24.71,
+        35.54
+       ]
+      },
+      "tall": {
+       "box": [
+        267,
+        651,
+        310,
+        677
+       ],
+       "foot": [
+        288,
+        677
+       ],
+       "foot_m": [
+        24.78,
+        37.68
+       ]
+      }
+     },
+     {
+      "id": "homeless.front_bar_r",
+      "name": "front_bar_r",
+      "roles": [],
+      "wide": {
+       "box": [
+        1273,
+        148,
+        1339,
+        214
+       ],
+       "foot": [
+        1306,
+        214
+       ],
+       "foot_m": [
+        36.43,
+        40.94
+       ]
+      },
+      "tall": {
+       "box": [
+        757,
+        446,
+        823,
+        513
+       ],
+       "foot": [
+        790,
+        513
+       ],
+       "foot_m": [
+        36.48,
+        43.08
+       ]
+      }
+     },
+     {
+      "id": "homeless.front_barber_l",
+      "name": "front_barber_l",
+      "roles": [],
+      "wide": {
+       "box": [
+        1114,
+        639,
+        1146,
+        730
+       ],
+       "foot": [
+        1130,
+        730
+       ],
+       "foot_m": [
+        32.33,
+        23.94
+       ]
+      },
+      "tall": {
+       "box": [
+        597,
+        882,
+        628,
+        973
+       ],
+       "foot": [
+        612,
+        973
+       ],
+       "foot_m": [
+        32.33,
+        27.92
+       ]
+      }
+     },
+     {
+      "id": "homeless.front_barber_r",
+      "name": "front_barber_r",
+      "roles": [],
+      "wide": {
+       "box": [
+        1288,
+        550,
+        1308,
+        671
+       ],
+       "foot": [
+        1298,
+        671
+       ],
+       "foot_m": [
+        36.24,
+        25.88
+       ]
+      },
+      "tall": {
+       "box": [
+        770,
+        793,
+        791,
+        915
+       ],
+       "foot": [
+        780,
+        915
+       ],
+       "foot_m": [
+        36.24,
+        29.84
+       ]
+      }
+     },
+     {
+      "id": "homeless.front_clinic_l",
+      "name": "front_clinic_l",
+      "roles": [],
+      "wide": {
+       "box": [
+        594,
+        222,
+        672,
+        295
+       ],
+       "foot": [
+        633,
+        295
+       ],
+       "foot_m": [
+        20.75,
+        38.27
+       ]
+      },
+      "tall": {
+       "box": [
+        76,
+        464,
+        154,
+        537
+       ],
+       "foot": [
+        115,
+        537
+       ],
+       "foot_m": [
+        20.75,
+        42.29
+       ]
+      }
+     },
+     {
       "id": "homeless.oil_drum.0",
       "name": "oil_drum",
       "roles": [],
       "wide": {
        "box": [
-        311,
-        457,
-        339,
-        516
+        233,
+        344,
+        261,
+        403
        ],
        "foot": [
-        325,
-        516
+        247,
+        403
        ],
        "foot_m": [
-        13.57,
-        30.99
-       ]
-      },
-      "tall": {
-       "box": [
-        265,
-        1492,
-        293,
-        1551
-       ],
-       "foot": [
-        279,
-        1551
-       ],
-       "foot_m": [
-        24.57,
-        8.88
-       ]
-      }
-     },
-     {
-      "id": "homeless.oil_drum.1",
-      "name": "oil_drum",
-      "roles": [],
-      "wide": {
-       "box": [
-        429,
-        391,
-        457,
-        450
-       ],
-       "foot": [
-        443,
-        450
-       ],
-       "foot_m": [
-        16.32,
-        33.16
+        11.76,
+        34.71
        ]
       },
       "tall": {
@@ -15809,7 +17228,7 @@
       }
      },
      {
-      "id": "homeless.oil_drum.2",
+      "id": "homeless.oil_drum.1",
       "name": "oil_drum",
       "roles": [],
       "wide": {
@@ -15830,18 +17249,55 @@
       },
       "tall": {
        "box": [
-        413,
-        1562,
-        441,
-        1621
+        228,
+        1686,
+        256,
+        1746
        ],
        "foot": [
-        427,
-        1621
+        242,
+        1746
        ],
        "foot_m": [
-        28.02,
-        6.57
+        23.71,
+        2.45
+       ]
+      }
+     },
+     {
+      "id": "homeless.oil_drum.2",
+      "name": "oil_drum",
+      "roles": [],
+      "wide": {
+       "box": [
+        1036,
+        813,
+        1064,
+        872
+       ],
+       "foot": [
+        1050,
+        872
+       ],
+       "foot_m": [
+        30.47,
+        19.26
+       ]
+      },
+      "tall": {
+       "box": [
+        649,
+        1578,
+        677,
+        1637
+       ],
+       "foot": [
+        663,
+        1637
+       ],
+       "foot_m": [
+        33.52,
+        6.04
        ]
       }
      },
@@ -15867,18 +17323,18 @@
       },
       "tall": {
        "box": [
-        371,
-        1101,
-        399,
-        1160
+        419,
+        560,
+        447,
+        619
        ],
        "foot": [
-        385,
-        1160
+        433,
+        619
        ],
        "foot_m": [
-        27.04,
-        21.76
+        28.16,
+        39.59
        ]
       }
      },
@@ -15904,6 +17360,43 @@
       },
       "tall": {
        "box": [
+        479,
+        454,
+        507,
+        513
+       ],
+       "foot": [
+        493,
+        513
+       ],
+       "foot_m": [
+        29.56,
+        43.08
+       ]
+      }
+     },
+     {
+      "id": "homeless.oil_drum.5",
+      "name": "oil_drum",
+      "roles": [],
+      "wide": {
+       "box": [
+        1842,
+        650,
+        1870,
+        709
+       ],
+       "foot": [
+        1856,
+        709
+       ],
+       "foot_m": [
+        49.25,
+        24.63
+       ]
+      },
+      "tall": {
+       "box": [
         867,
         791,
         895,
@@ -15920,60 +17413,23 @@
       }
      },
      {
-      "id": "homeless.oil_drum.5",
-      "name": "oil_drum",
-      "roles": [],
-      "wide": {
-       "box": [
-        1398,
-        991,
-        1426,
-        1050
-       ],
-       "foot": [
-        1412,
-        1050
-       ],
-       "foot_m": [
-        38.9,
-        13.39
-       ]
-      },
-      "tall": {
-       "box": [
-        649,
-        1578,
-        677,
-        1637
-       ],
-       "foot": [
-        663,
-        1637
-       ],
-       "foot_m": [
-        33.52,
-        6.04
-       ]
-      }
-     },
-     {
       "id": "homeless.oil_drum.6",
       "name": "oil_drum",
       "roles": [],
       "wide": {
        "box": [
-        1771,
-        928,
-        1799,
-        987
+        1912,
+        761,
+        1940,
+        820
        ],
        "foot": [
-        1785,
-        987
+        1926,
+        820
        ],
        "foot_m": [
-        47.59,
-        15.47
+        50.88,
+        20.97
        ]
       },
       "tall": {
@@ -15990,6 +17446,154 @@
        "foot_m": [
         35.15,
         11.58
+       ]
+      }
+     },
+     {
+      "id": "homeless.sign_arms",
+      "name": "sign_arms",
+      "roles": [],
+      "wide": {
+       "box": [
+        578,
+        249,
+        639,
+        388
+       ],
+       "foot": [
+        608,
+        388
+       ],
+       "foot_m": [
+        20.17,
+        35.21
+       ]
+      },
+      "tall": {
+       "box": [
+        61,
+        548,
+        122,
+        687
+       ],
+       "foot": [
+        91,
+        687
+       ],
+       "foot_m": [
+        20.19,
+        37.35
+       ]
+      }
+     },
+     {
+      "id": "homeless.sign_bar",
+      "name": "sign_bar",
+      "roles": [],
+      "wide": {
+       "box": [
+        1078,
+        79,
+        1139,
+        218
+       ],
+       "foot": [
+        1108,
+        218
+       ],
+       "foot_m": [
+        31.82,
+        40.81
+       ]
+      },
+      "tall": {
+       "box": [
+        559,
+        378,
+        620,
+        517
+       ],
+       "foot": [
+        589,
+        517
+       ],
+       "foot_m": [
+        31.79,
+        42.95
+       ]
+      }
+     },
+     {
+      "id": "homeless.sign_barber",
+      "name": "sign_barber",
+      "roles": [],
+      "wide": {
+       "box": [
+        1069,
+        536,
+        1165,
+        702
+       ],
+       "foot": [
+        1117,
+        702
+       ],
+       "foot_m": [
+        32.03,
+        24.86
+       ]
+      },
+      "tall": {
+       "box": [
+        552,
+        780,
+        647,
+        945
+       ],
+       "foot": [
+        599,
+        945
+       ],
+       "foot_m": [
+        32.03,
+        28.85
+       ]
+      }
+     },
+     {
+      "id": "homeless.sign_clinic",
+      "name": "sign_clinic",
+      "roles": [],
+      "wide": {
+       "box": [
+        562,
+        108,
+        644,
+        281
+       ],
+       "foot": [
+        603,
+        281
+       ],
+       "foot_m": [
+        20.05,
+        38.73
+       ]
+      },
+      "tall": {
+       "box": [
+        43,
+        351,
+        126,
+        524
+       ],
+       "foot": [
+        84,
+        524
+       ],
+       "foot_m": [
+        20.03,
+        42.72
        ]
       }
      },
@@ -16381,17 +17985,20 @@
     "fade": {
      "wide": [
       "cart",
-      "cart",
-      "cart",
+      "oil_drum",
       "rubble",
+      "rubble",
+      "rubble",
+      "tent",
       "tent",
       "tent"
      ],
      "tall": [
       "crates",
       "crates",
-      "oil_drum",
-      "oil_drum"
+      "crates",
+      "crates",
+      "crates"
      ]
     },
     "note": "THE GLIDE (rule 289(b)): on a turn every piece slides from its spot in the old composition to its spot in the new one in one beat, eased; a piece's roles are the taps it is; a tap in taps is part of the piece it rides (or the ground) and moves with it; what is in fade has no partner and fades; the ground and the junk cross-fade under them; a person rides with the piece whose foot is nearest his own and keeps doing what he was doing; the door he is at stays under his eye (220(e))."
@@ -16480,6 +18087,12 @@
       241,
       354,
       510
+     ],
+     "dogs": [
+      390,
+      1027,
+      631,
+      1184
      ]
     },
     "doors": {
@@ -16518,6 +18131,10 @@
      "build": [
       902,
       743
+     ],
+     "dogs": [
+      510,
+      1184
      ]
     },
     "entrance": {
@@ -16544,7 +18161,12 @@
      "width": 410,
      "own_ground": true,
      "note": "rule 292, 356(g), ask line 376 (11/3): below top, within width of the phone side, the ground only: the town's own ground going on under the phone, no lot, no fade",
-     "organic": true
+     "organic": true,
+     "ground": "the town's own, continued south of the plan, never mirrored (rule 383, RUN FIVE 11/6)"
+    },
+    "whole": {
+     "ground_south": "continued",
+     "note": "rule 383: one scene, the corner cleared of things only, the ground under the town continued"
     }
    },
    "tall_right": {
@@ -16631,6 +18253,12 @@
       241,
       354,
       510
+     ],
+     "dogs": [
+      390,
+      1027,
+      631,
+      1184
      ]
     },
     "doors": {
@@ -16669,6 +18297,10 @@
      "build": [
       902,
       743
+     ],
+     "dogs": [
+      510,
+      1184
      ]
     },
     "entrance": {
@@ -16695,7 +18327,12 @@
      "width": 410,
      "own_ground": true,
      "note": "rule 292, 356(g), ask line 376 (11/3): below top, within width of the phone side, the ground only: the town's own ground going on under the phone, no lot, no fade",
-     "organic": true
+     "organic": true,
+     "ground": "the town's own, continued south of the plan, never mirrored (rule 383, RUN FIVE 11/6)"
+    },
+    "whole": {
+     "ground_south": "continued",
+     "note": "rule 383: one scene, the corner cleared of things only, the ground under the town continued"
     }
    }
   },
@@ -17069,7 +18706,8 @@
       424
      ]
     },
-    "zoom_max": 2.5
+    "zoom_max": 2.5,
+    "cook8": "the plain upright: the drawing for neither phone side cut at the plan's south edge (COOK EIGHT 12/4, one scene drawn three ways)"
    },
    "boxes": {
     "smith": [
@@ -17531,6 +19169,265 @@
       }
      },
      {
+      "id": "mob.front_armourer_r",
+      "name": "front_armourer_r",
+      "roles": [],
+      "wide": {
+       "box": [
+        1583,
+        485,
+        1630,
+        542
+       ],
+       "foot": [
+        1606,
+        542
+       ],
+       "foot_m": [
+        43.42,
+        30.13
+       ]
+      },
+      "tall": {
+       "box": [
+        966,
+        788,
+        1013,
+        846
+       ],
+       "foot": [
+        989,
+        846
+       ],
+       "foot_m": [
+        41.11,
+        32.11
+       ]
+      }
+     },
+     {
+      "id": "mob.front_bar_r",
+      "name": "front_bar_r",
+      "roles": [],
+      "wide": {
+       "box": [
+        1279,
+        762,
+        1345,
+        828
+       ],
+       "foot": [
+        1312,
+        828
+       ],
+       "foot_m": [
+        36.57,
+        20.71
+       ]
+      },
+      "tall": {
+       "box": [
+        671,
+        1081,
+        737,
+        1147
+       ],
+       "foot": [
+        704,
+        1147
+       ],
+       "foot_m": [
+        34.47,
+        22.19
+       ]
+      }
+     },
+     {
+      "id": "mob.front_barber_l",
+      "name": "front_barber_l",
+      "roles": [],
+      "wide": {
+       "box": [
+        53,
+        638,
+        85,
+        729
+       ],
+       "foot": [
+        69,
+        729
+       ],
+       "foot_m": [
+        7.61,
+        23.97
+       ]
+      },
+      "tall": {
+       "box": [
+        20,
+        790,
+        52,
+        881
+       ],
+       "foot": [
+        36,
+        881
+       ],
+       "foot_m": [
+        18.91,
+        30.96
+       ]
+      }
+     },
+     {
+      "id": "mob.front_barber_r",
+      "name": "front_barber_r",
+      "roles": [],
+      "wide": {
+       "box": [
+        530,
+        550,
+        551,
+        671
+       ],
+       "foot": [
+        540,
+        671
+       ],
+       "foot_m": [
+        18.58,
+        25.88
+       ]
+      },
+      "tall": {
+       "box": [
+        424,
+        701,
+        445,
+        823
+       ],
+       "foot": [
+        434,
+        823
+       ],
+       "foot_m": [
+        28.18,
+        32.87
+       ]
+      }
+     },
+     {
+      "id": "mob.front_clinic_l",
+      "name": "front_clinic_l",
+      "roles": [],
+      "wide": {
+       "box": [
+        1120,
+        487,
+        1198,
+        560
+       ],
+       "foot": [
+        1159,
+        560
+       ],
+       "foot_m": [
+        33.01,
+        29.54
+       ]
+      },
+      "tall": {
+       "box": [
+        490,
+        790,
+        568,
+        863
+       ],
+       "foot": [
+        529,
+        863
+       ],
+       "foot_m": [
+        30.4,
+        31.55
+       ]
+      }
+     },
+     {
+      "id": "mob.front_clinic_r",
+      "name": "front_clinic_r",
+      "roles": [],
+      "wide": {
+       "box": [
+        1523,
+        460,
+        1627,
+        569
+       ],
+       "foot": [
+        1575,
+        569
+       ],
+       "foot_m": [
+        42.7,
+        29.24
+       ]
+      },
+      "tall": {
+       "box": [
+        906,
+        763,
+        1010,
+        872
+       ],
+       "foot": [
+        958,
+        872
+       ],
+       "foot_m": [
+        40.39,
+        31.25
+       ]
+      }
+     },
+     {
+      "id": "mob.front_smith_r",
+      "name": "front_smith_r",
+      "roles": [],
+      "wide": {
+       "box": [
+        514,
+        626,
+        554,
+        697
+       ],
+       "foot": [
+        534,
+        697
+       ],
+       "foot_m": [
+        18.44,
+        25.02
+       ]
+      },
+      "tall": {
+       "box": [
+        409,
+        778,
+        448,
+        849
+       ],
+       "foot": [
+        428,
+        849
+       ],
+       "foot_m": [
+        28.04,
+        32.01
+       ]
+      }
+     },
+     {
       "id": "mob.marquee",
       "name": "marquee",
       "roles": [],
@@ -17712,6 +19609,43 @@
        "foot_m": [
         40.81,
         29.37
+       ]
+      }
+     },
+     {
+      "id": "mob.sign_bar",
+      "name": "sign_bar",
+      "roles": [],
+      "wide": {
+       "box": [
+        1030,
+        694,
+        1091,
+        832
+       ],
+       "foot": [
+        1060,
+        832
+       ],
+       "foot_m": [
+        30.7,
+        20.58
+       ]
+      },
+      "tall": {
+       "box": [
+        361,
+        1012,
+        422,
+        1151
+       ],
+       "foot": [
+        391,
+        1151
+       ],
+       "foot_m": [
+        27.18,
+        22.06
        ]
       }
      },
@@ -18239,7 +20173,12 @@
      "width": 410,
      "own_ground": true,
      "note": "rule 292, 356(g), ask line 376 (11/3): below top, within width of the phone side, the ground only: the town's own ground going on under the phone, no lot, no fade",
-     "organic": true
+     "organic": true,
+     "ground": "the town's own, continued south of the plan, never mirrored (rule 383, RUN FIVE 11/6)"
+    },
+    "whole": {
+     "ground_south": "continued",
+     "note": "rule 383: one scene, the corner cleared of things only, the ground under the town continued"
     }
    },
    "tall_right": {
@@ -18400,7 +20339,12 @@
      "width": 410,
      "own_ground": true,
      "note": "rule 292, 356(g), ask line 376 (11/3): below top, within width of the phone side, the ground only: the town's own ground going on under the phone, no lot, no fade",
-     "organic": true
+     "organic": true,
+     "ground": "the town's own, continued south of the plan, never mirrored (rule 383, RUN FIVE 11/6)"
+    },
+    "whole": {
+     "ground_south": "continued",
+     "note": "rule 383: one scene, the corner cleared of things only, the ground under the town continued"
     }
    }
   },
@@ -18774,7 +20718,8 @@
       424
      ]
     },
-    "zoom_max": 2.5
+    "zoom_max": 2.5,
+    "cook8": "the plain upright: the drawing for neither phone side cut at the plan's south edge (COOK EIGHT 12/4, one scene drawn three ways)"
    },
    "boxes": {
     "smith": [
@@ -19532,6 +21477,265 @@
       }
      },
      {
+      "id": "network.front_armourer_r",
+      "name": "front_armourer_r",
+      "roles": [],
+      "wide": {
+       "box": [
+        1583,
+        441,
+        1630,
+        499
+       ],
+       "foot": [
+        1606,
+        499
+       ],
+       "foot_m": [
+        43.42,
+        31.55
+       ]
+      },
+      "tall": {
+       "box": [
+        966,
+        745,
+        1013,
+        802
+       ],
+       "foot": [
+        989,
+        802
+       ],
+       "foot_m": [
+        41.11,
+        33.56
+       ]
+      }
+     },
+     {
+      "id": "network.front_bar_r",
+      "name": "front_bar_r",
+      "roles": [],
+      "wide": {
+       "box": [
+        1279,
+        762,
+        1345,
+        828
+       ],
+       "foot": [
+        1312,
+        828
+       ],
+       "foot_m": [
+        36.57,
+        20.71
+       ]
+      },
+      "tall": {
+       "box": [
+        671,
+        1081,
+        737,
+        1147
+       ],
+       "foot": [
+        704,
+        1147
+       ],
+       "foot_m": [
+        34.47,
+        22.19
+       ]
+      }
+     },
+     {
+      "id": "network.front_barber_l",
+      "name": "front_barber_l",
+      "roles": [],
+      "wide": {
+       "box": [
+        53,
+        621,
+        85,
+        712
+       ],
+       "foot": [
+        69,
+        712
+       ],
+       "foot_m": [
+        7.61,
+        24.53
+       ]
+      },
+      "tall": {
+       "box": [
+        20,
+        744,
+        52,
+        835
+       ],
+       "foot": [
+        36,
+        835
+       ],
+       "foot_m": [
+        18.91,
+        32.47
+       ]
+      }
+     },
+     {
+      "id": "network.front_barber_r",
+      "name": "front_barber_r",
+      "roles": [],
+      "wide": {
+       "box": [
+        530,
+        532,
+        551,
+        654
+       ],
+       "foot": [
+        540,
+        654
+       ],
+       "foot_m": [
+        18.58,
+        26.44
+       ]
+      },
+      "tall": {
+       "box": [
+        296,
+        655,
+        316,
+        777
+       ],
+       "foot": [
+        306,
+        777
+       ],
+       "foot_m": [
+        25.2,
+        34.38
+       ]
+      }
+     },
+     {
+      "id": "network.front_clinic_l",
+      "name": "front_clinic_l",
+      "roles": [],
+      "wide": {
+       "box": [
+        1120,
+        443,
+        1198,
+        516
+       ],
+       "foot": [
+        1159,
+        516
+       ],
+       "foot_m": [
+        33.01,
+        30.99
+       ]
+      },
+      "tall": {
+       "box": [
+        490,
+        746,
+        568,
+        819
+       ],
+       "foot": [
+        529,
+        819
+       ],
+       "foot_m": [
+        30.4,
+        33.0
+       ]
+      }
+     },
+     {
+      "id": "network.front_clinic_r",
+      "name": "front_clinic_r",
+      "roles": [],
+      "wide": {
+       "box": [
+        1523,
+        416,
+        1627,
+        525
+       ],
+       "foot": [
+        1575,
+        525
+       ],
+       "foot_m": [
+        42.7,
+        30.69
+       ]
+      },
+      "tall": {
+       "box": [
+        906,
+        719,
+        1010,
+        828
+       ],
+       "foot": [
+        958,
+        828
+       ],
+       "foot_m": [
+        40.39,
+        32.7
+       ]
+      }
+     },
+     {
+      "id": "network.front_smith_r",
+      "name": "front_smith_r",
+      "roles": [],
+      "wide": {
+       "box": [
+        514,
+        609,
+        554,
+        679
+       ],
+       "foot": [
+        534,
+        679
+       ],
+       "foot_m": [
+        18.44,
+        25.62
+       ]
+      },
+      "tall": {
+       "box": [
+        280,
+        732,
+        319,
+        803
+       ],
+       "foot": [
+        299,
+        803
+       ],
+       "foot_m": [
+        25.04,
+        33.53
+       ]
+      }
+     },
+     {
       "id": "network.mast",
       "name": "mast",
       "roles": [],
@@ -19750,6 +21954,43 @@
        "foot_m": [
         38.39,
         9.04
+       ]
+      }
+     },
+     {
+      "id": "network.sign_bar",
+      "name": "sign_bar",
+      "roles": [],
+      "wide": {
+       "box": [
+        1030,
+        694,
+        1091,
+        832
+       ],
+       "foot": [
+        1060,
+        832
+       ],
+       "foot_m": [
+        30.7,
+        20.58
+       ]
+      },
+      "tall": {
+       "box": [
+        361,
+        1012,
+        422,
+        1151
+       ],
+       "foot": [
+        391,
+        1151
+       ],
+       "foot_m": [
+        27.18,
+        22.06
        ]
       }
      },
@@ -20277,7 +22518,12 @@
      "width": 410,
      "own_ground": true,
      "note": "rule 292, 356(g), ask line 376 (11/3): below top, within width of the phone side, the ground only: the town's own ground going on under the phone, no lot, no fade",
-     "organic": true
+     "organic": true,
+     "ground": "the town's own, continued south of the plan, never mirrored (rule 383, RUN FIVE 11/6)"
+    },
+    "whole": {
+     "ground_south": "continued",
+     "note": "rule 383: one scene, the corner cleared of things only, the ground under the town continued"
     }
    },
    "tall_right": {
@@ -20438,7 +22684,12 @@
      "width": 410,
      "own_ground": true,
      "note": "rule 292, 356(g), ask line 376 (11/3): below top, within width of the phone side, the ground only: the town's own ground going on under the phone, no lot, no fade",
-     "organic": true
+     "organic": true,
+     "ground": "the town's own, continued south of the plan, never mirrored (rule 383, RUN FIVE 11/6)"
+    },
+    "whole": {
+     "ground_south": "continued",
+     "note": "rule 383: one scene, the corner cleared of things only, the ground under the town continued"
     }
    }
   },
@@ -22637,6 +24888,12 @@
       0,
       2233,
       489
+     ],
+     "train": [
+      2299,
+      324,
+      2497,
+      516
      ]
     },
     "doors": {
@@ -22679,6 +24936,10 @@
      "build": [
       2295,
       599
+     ],
+     "train": [
+      2398,
+      516
      ]
     },
     "entrance": {
@@ -22799,6 +25060,12 @@
       118,
       1017,
       792
+     ],
+     "train": [
+      433,
+      1349,
+      576,
+      1517
      ]
     },
     "doors": {
@@ -22841,6 +25108,10 @@
      "build": [
       864,
       1228
+     ],
+     "train": [
+      504,
+      1517
      ]
     },
     "entrance": {
@@ -22858,7 +25129,8 @@
       424
      ]
     },
-    "zoom_max": 2.5
+    "zoom_max": 2.5,
+    "cook8": "the plain upright: the drawing for neither phone side cut at the plan's south edge (COOK EIGHT 12/4, one scene drawn three ways)"
    },
    "boxes": {
     "smith": [
@@ -22896,6 +25168,12 @@
      0,
      2233,
      489
+    ],
+    "train": [
+     2299,
+     324,
+     2497,
+     516
     ]
    },
    "glide": {
@@ -23098,6 +25376,45 @@
       }
      },
      {
+      "id": "remnants.yard_train",
+      "name": "yard_train",
+      "roles": [
+       "train"
+      ],
+      "wide": {
+       "box": [
+        1697,
+        324,
+        1900,
+        520
+       ],
+       "foot": [
+        1798,
+        520
+       ],
+       "foot_m": [
+        47.9,
+        30.86
+       ]
+      },
+      "tall": {
+       "box": [
+        431,
+        1350,
+        578,
+        1524
+       ],
+       "foot": [
+        504,
+        1524
+       ],
+       "foot_m": [
+        29.81,
+        9.77
+       ]
+      }
+     },
+     {
       "id": "remnants.cage",
       "name": "cage",
       "roles": [],
@@ -23168,6 +25485,265 @@
        "foot_m": [
         30.0,
         47.89
+       ]
+      }
+     },
+     {
+      "id": "remnants.front_armourer_r",
+      "name": "front_armourer_r",
+      "roles": [],
+      "wide": {
+       "box": [
+        1583,
+        442,
+        1630,
+        499
+       ],
+       "foot": [
+        1606,
+        499
+       ],
+       "foot_m": [
+        43.42,
+        31.55
+       ]
+      },
+      "tall": {
+       "box": [
+        966,
+        745,
+        1013,
+        803
+       ],
+       "foot": [
+        989,
+        803
+       ],
+       "foot_m": [
+        41.11,
+        33.53
+       ]
+      }
+     },
+     {
+      "id": "remnants.front_bar_r",
+      "name": "front_bar_r",
+      "roles": [],
+      "wide": {
+       "box": [
+        1279,
+        762,
+        1345,
+        828
+       ],
+       "foot": [
+        1312,
+        828
+       ],
+       "foot_m": [
+        36.57,
+        20.71
+       ]
+      },
+      "tall": {
+       "box": [
+        671,
+        1081,
+        737,
+        1147
+       ],
+       "foot": [
+        704,
+        1147
+       ],
+       "foot_m": [
+        34.47,
+        22.19
+       ]
+      }
+     },
+     {
+      "id": "remnants.front_barber_l",
+      "name": "front_barber_l",
+      "roles": [],
+      "wide": {
+       "box": [
+        53,
+        623,
+        85,
+        714
+       ],
+       "foot": [
+        69,
+        714
+       ],
+       "foot_m": [
+        7.61,
+        24.46
+       ]
+      },
+      "tall": {
+       "box": [
+        20,
+        742,
+        52,
+        833
+       ],
+       "foot": [
+        36,
+        833
+       ],
+       "foot_m": [
+        18.91,
+        32.54
+       ]
+      }
+     },
+     {
+      "id": "remnants.front_barber_r",
+      "name": "front_barber_r",
+      "roles": [],
+      "wide": {
+       "box": [
+        530,
+        534,
+        551,
+        656
+       ],
+       "foot": [
+        540,
+        656
+       ],
+       "foot_m": [
+        18.58,
+        26.38
+       ]
+      },
+      "tall": {
+       "box": [
+        424,
+        653,
+        445,
+        774
+       ],
+       "foot": [
+        434,
+        774
+       ],
+       "foot_m": [
+        28.18,
+        34.48
+       ]
+      }
+     },
+     {
+      "id": "remnants.front_clinic_l",
+      "name": "front_clinic_l",
+      "roles": [],
+      "wide": {
+       "box": [
+        1120,
+        443,
+        1198,
+        517
+       ],
+       "foot": [
+        1159,
+        517
+       ],
+       "foot_m": [
+        33.01,
+        30.96
+       ]
+      },
+      "tall": {
+       "box": [
+        490,
+        747,
+        568,
+        820
+       ],
+       "foot": [
+        529,
+        820
+       ],
+       "foot_m": [
+        30.4,
+        32.97
+       ]
+      }
+     },
+     {
+      "id": "remnants.front_clinic_r",
+      "name": "front_clinic_r",
+      "roles": [],
+      "wide": {
+       "box": [
+        1523,
+        417,
+        1627,
+        525
+       ],
+       "foot": [
+        1575,
+        525
+       ],
+       "foot_m": [
+        42.7,
+        30.69
+       ]
+      },
+      "tall": {
+       "box": [
+        906,
+        720,
+        1010,
+        829
+       ],
+       "foot": [
+        958,
+        829
+       ],
+       "foot_m": [
+        40.39,
+        32.67
+       ]
+      }
+     },
+     {
+      "id": "remnants.front_smith_r",
+      "name": "front_smith_r",
+      "roles": [],
+      "wide": {
+       "box": [
+        514,
+        611,
+        554,
+        681
+       ],
+       "foot": [
+        534,
+        681
+       ],
+       "foot_m": [
+        18.44,
+        25.55
+       ]
+      },
+      "tall": {
+       "box": [
+        409,
+        730,
+        448,
+        800
+       ],
+       "foot": [
+        428,
+        800
+       ],
+       "foot_m": [
+        28.04,
+        33.62
        ]
       }
      },
@@ -23431,43 +26007,6 @@
       }
      },
      {
-      "id": "remnants.patrol",
-      "name": "patrol",
-      "roles": [],
-      "wide": {
-       "box": [
-        834,
-        767,
-        969,
-        987
-       ],
-       "foot": [
-        901,
-        987
-       ],
-       "foot_m": [
-        26.99,
-        15.47
-       ]
-      },
-      "tall": {
-       "box": [
-        573,
-        1231,
-        708,
-        1451
-       ],
-       "foot": [
-        640,
-        1451
-       ],
-       "foot_m": [
-        32.98,
-        12.17
-       ]
-      }
-     },
-     {
       "id": "remnants.pwall",
       "name": "pwall",
       "roles": [],
@@ -23505,113 +26044,76 @@
       }
      },
      {
-      "id": "remnants.sandbags.0",
+      "id": "remnants.sandbags",
       "name": "sandbags",
       "roles": [],
       "wide": {
        "box": [
-        26,
-        791,
-        140,
-        865
+        1703,
+        717,
+        1902,
+        820
        ],
        "foot": [
-        83,
-        865
+        1802,
+        820
        ],
        "foot_m": [
-        7.93,
-        19.49
+        47.99,
+        20.97
        ]
       },
       "tall": {
        "box": [
-        9,
-        1306,
-        208,
-        1408
+        653,
+        1537,
+        768,
+        1613
        ],
        "foot": [
-        108,
-        1408
+        710,
+        1613
        ],
        "foot_m": [
-        20.59,
-        13.59
+        34.61,
+        6.83
        ]
       }
      },
      {
-      "id": "remnants.sandbags.1",
-      "name": "sandbags",
+      "id": "remnants.sign_bar",
+      "name": "sign_bar",
       "roles": [],
       "wide": {
        "box": [
-        230,
-        835,
-        344,
-        902
+        1030,
+        694,
+        1091,
+        832
        ],
        "foot": [
-        287,
-        902
+        1060,
+        832
        ],
        "foot_m": [
-        12.69,
-        18.27
+        30.7,
+        20.58
        ]
       },
       "tall": {
        "box": [
-        435,
-        1458,
-        549,
-        1531
+        361,
+        1012,
+        422,
+        1151
        ],
        "foot": [
-        492,
-        1531
+        391,
+        1151
        ],
        "foot_m": [
-        29.53,
-        9.54
-       ]
-      }
-     },
-     {
-      "id": "remnants.tyres.0",
-      "name": "tyres",
-      "roles": [],
-      "wide": {
-       "box": [
-        1954,
-        650,
-        2019,
-        733
-       ],
-       "foot": [
-        1986,
-        733
-       ],
-       "foot_m": [
-        52.28,
-        23.84
-       ]
-      },
-      "tall": {
-       "box": [
-        763,
-        1397,
-        827,
-        1480
-       ],
-       "foot": [
-        795,
-        1480
-       ],
-       "foot_m": [
-        36.59,
-        11.22
+        27.18,
+        22.06
        ]
       }
      }
@@ -23820,16 +26322,22 @@
     ],
     "fade": {
      "wide": [
-      "drums",
+      "barrier",
+      "barrier",
+      "barrier",
       "oil_drum",
       "oil_drum",
-      "sandbags",
-      "sandbags",
+      "patrol",
+      "tyres",
+      "tyres",
       "tyres",
       "tyres"
      ],
      "tall": [
-      "crates"
+      "crates",
+      "crates",
+      "crates",
+      "sandbags"
      ]
     },
     "note": "THE GLIDE (rule 289(b)): on a turn every piece slides from its spot in the old composition to its spot in the new one in one beat, eased; a piece's roles are the taps it is; a tap in taps is part of the piece it rides (or the ground) and moves with it; what is in fade has no partner and fades; the ground and the junk cross-fade under them; a person rides with the piece whose foot is nearest his own and keeps doing what he was doing; the door he is at stays under his eye (220(e))."
@@ -23924,6 +26432,12 @@
       118,
       1017,
       792
+     ],
+     "train": [
+      433,
+      1349,
+      576,
+      1517
      ]
     },
     "doors": {
@@ -23966,6 +26480,10 @@
      "build": [
       864,
       1228
+     ],
+     "train": [
+      504,
+      1517
      ]
     },
     "entrance": {
@@ -23992,7 +26510,12 @@
      "width": 410,
      "own_ground": true,
      "note": "rule 292, 356(g), ask line 376 (11/3): below top, within width of the phone side, the ground only: the town's own ground going on under the phone, no lot, no fade",
-     "organic": true
+     "organic": true,
+     "ground": "the town's own, continued south of the plan, never mirrored (rule 383, RUN FIVE 11/6)"
+    },
+    "whole": {
+     "ground_south": "continued",
+     "note": "rule 383: one scene, the corner cleared of things only, the ground under the town continued"
     }
    },
    "tall_right": {
@@ -24085,6 +26608,12 @@
       118,
       1017,
       792
+     ],
+     "train": [
+      433,
+      1349,
+      576,
+      1517
      ]
     },
     "doors": {
@@ -24127,6 +26656,10 @@
      "build": [
       864,
       1228
+     ],
+     "train": [
+      504,
+      1517
      ]
     },
     "entrance": {
@@ -24153,7 +26686,12 @@
      "width": 410,
      "own_ground": true,
      "note": "rule 292, 356(g), ask line 376 (11/3): below top, within width of the phone side, the ground only: the town's own ground going on under the phone, no lot, no fade",
-     "organic": true
+     "organic": true,
+     "ground": "the town's own, continued south of the plan, never mirrored (rule 383, RUN FIVE 11/6)"
+    },
+    "whole": {
+     "ground_south": "continued",
+     "note": "rule 383: one scene, the corner cleared of things only, the ground under the town continued"
     }
    }
   },
@@ -24300,6 +26838,12 @@
       0,
       1459,
       258
+     ],
+     "dogs": [
+      797,
+      527,
+      1038,
+      683
      ]
     },
     "doors": {
@@ -24338,6 +26882,10 @@
      "build": [
       2404,
       519
+     ],
+     "dogs": [
+      917,
+      683
      ]
     },
     "entrance": {
@@ -24452,6 +27000,12 @@
       209,
       341,
       501
+     ],
+     "dogs": [
+      390,
+      1012,
+      631,
+      1168
      ]
     },
     "doors": {
@@ -24490,6 +27044,10 @@
      "build": [
       902,
       743
+     ],
+     "dogs": [
+      510,
+      1168
      ]
     },
     "entrance": {
@@ -24507,7 +27065,8 @@
       803
      ]
     },
-    "zoom_max": 1.5
+    "zoom_max": 1.5,
+    "cook8": "the plain upright: the drawing for neither phone side cut at the plan's south edge (COOK EIGHT 12/4, one scene drawn three ways)"
    },
    "boxes": {
     "arms": [
@@ -24539,6 +27098,12 @@
      0,
      1459,
      258
+    ],
+    "dogs": [
+     797,
+     527,
+     1038,
+     683
     ]
    },
    "glide": {
@@ -24663,6 +27228,45 @@
       }
      },
      {
+      "id": "trades.kennel",
+      "name": "kennel",
+      "roles": [
+       "dogs"
+      ],
+      "wide": {
+       "box": [
+        156,
+        494,
+        470,
+        687
+       ],
+       "foot": [
+        313,
+        687
+       ],
+       "foot_m": [
+        13.29,
+        25.35
+       ]
+      },
+      "tall": {
+       "box": [
+        349,
+        979,
+        664,
+        1173
+       ],
+       "foot": [
+        506,
+        1173
+       ],
+       "foot_m": [
+        29.86,
+        21.33
+       ]
+      }
+     },
+     {
       "id": "trades.posts",
       "name": "posts",
       "roles": [
@@ -24778,23 +27382,23 @@
       }
      },
      {
-      "id": "trades.crates",
+      "id": "trades.crates.0",
       "name": "crates",
       "roles": [],
       "wide": {
        "box": [
-        1437,
-        274,
-        1548,
-        369
+        328,
+        753,
+        453,
+        867
        ],
        "foot": [
-        1492,
-        369
+        390,
+        867
        ],
        "foot_m": [
-        40.77,
-        35.83
+        15.09,
+        19.42
        ]
       },
       "tall": {
@@ -24852,7 +27456,7 @@
       }
      },
      {
-      "id": "trades.drums.0",
+      "id": "trades.drums",
       "name": "drums",
       "roles": [],
       "wide": {
@@ -24885,6 +27489,154 @@
        "foot_m": [
         26.99,
         3.97
+       ]
+      }
+     },
+     {
+      "id": "trades.front_arms_r",
+      "name": "front_arms_r",
+      "roles": [],
+      "wide": {
+       "box": [
+        782,
+        352,
+        825,
+        378
+       ],
+       "foot": [
+        803,
+        378
+       ],
+       "foot_m": [
+        24.71,
+        35.54
+       ]
+      },
+      "tall": {
+       "box": [
+        267,
+        651,
+        310,
+        677
+       ],
+       "foot": [
+        288,
+        677
+       ],
+       "foot_m": [
+        24.78,
+        37.68
+       ]
+      }
+     },
+     {
+      "id": "trades.front_bar_r",
+      "name": "front_bar_r",
+      "roles": [],
+      "wide": {
+       "box": [
+        1273,
+        148,
+        1339,
+        214
+       ],
+       "foot": [
+        1306,
+        214
+       ],
+       "foot_m": [
+        36.43,
+        40.94
+       ]
+      },
+      "tall": {
+       "box": [
+        757,
+        446,
+        823,
+        513
+       ],
+       "foot": [
+        790,
+        513
+       ],
+       "foot_m": [
+        36.48,
+        43.08
+       ]
+      }
+     },
+     {
+      "id": "trades.front_barber_l",
+      "name": "front_barber_l",
+      "roles": [],
+      "wide": {
+       "box": [
+        1129,
+        630,
+        1161,
+        721
+       ],
+       "foot": [
+        1145,
+        721
+       ],
+       "foot_m": [
+        32.68,
+        24.23
+       ]
+      },
+      "tall": {
+       "box": [
+        611,
+        873,
+        643,
+        964
+       ],
+       "foot": [
+        627,
+        964
+       ],
+       "foot_m": [
+        32.68,
+        28.22
+       ]
+      }
+     },
+     {
+      "id": "trades.front_barber_r",
+      "name": "front_barber_r",
+      "roles": [],
+      "wide": {
+       "box": [
+        1273,
+        541,
+        1293,
+        662
+       ],
+       "foot": [
+        1283,
+        662
+       ],
+       "foot_m": [
+        35.9,
+        26.18
+       ]
+      },
+      "tall": {
+       "box": [
+        755,
+        784,
+        776,
+        906
+       ],
+       "foot": [
+        765,
+        906
+       ],
+       "foot_m": [
+        35.9,
+        30.13
        ]
       }
      },
@@ -25042,43 +27794,6 @@
       "roles": [],
       "wide": {
        "box": [
-        273,
-        702,
-        393,
-        811
-       ],
-       "foot": [
-        333,
-        811
-       ],
-       "foot_m": [
-        13.76,
-        21.27
-       ]
-      },
-      "tall": {
-       "box": [
-        316,
-        587,
-        426,
-        709
-       ],
-       "foot": [
-        371,
-        709
-       ],
-       "foot_m": [
-        26.71,
-        36.62
-       ]
-      }
-     },
-     {
-      "id": "trades.rubble.1",
-      "name": "rubble",
-      "roles": [],
-      "wide": {
-       "box": [
         1273,
         807,
         1431,
@@ -25144,6 +27859,154 @@
        "foot_m": [
         31.89,
         51.91
+       ]
+      }
+     },
+     {
+      "id": "trades.sign_arms",
+      "name": "sign_arms",
+      "roles": [],
+      "wide": {
+       "box": [
+        578,
+        249,
+        639,
+        388
+       ],
+       "foot": [
+        608,
+        388
+       ],
+       "foot_m": [
+        20.17,
+        35.21
+       ]
+      },
+      "tall": {
+       "box": [
+        61,
+        548,
+        122,
+        687
+       ],
+       "foot": [
+        91,
+        687
+       ],
+       "foot_m": [
+        20.19,
+        37.35
+       ]
+      }
+     },
+     {
+      "id": "trades.sign_bar",
+      "name": "sign_bar",
+      "roles": [],
+      "wide": {
+       "box": [
+        1078,
+        79,
+        1139,
+        218
+       ],
+       "foot": [
+        1108,
+        218
+       ],
+       "foot_m": [
+        31.82,
+        40.81
+       ]
+      },
+      "tall": {
+       "box": [
+        559,
+        378,
+        620,
+        517
+       ],
+       "foot": [
+        589,
+        517
+       ],
+       "foot_m": [
+        31.79,
+        42.95
+       ]
+      }
+     },
+     {
+      "id": "trades.sign_barber",
+      "name": "sign_barber",
+      "roles": [],
+      "wide": {
+       "box": [
+        1089,
+        521,
+        1175,
+        693
+       ],
+       "foot": [
+        1132,
+        693
+       ],
+       "foot_m": [
+        32.38,
+        25.16
+       ]
+      },
+      "tall": {
+       "box": [
+        571,
+        764,
+        658,
+        937
+       ],
+       "foot": [
+        614,
+        937
+       ],
+       "foot_m": [
+        32.38,
+        29.11
+       ]
+      }
+     },
+     {
+      "id": "trades.sign_clinic",
+      "name": "sign_clinic",
+      "roles": [],
+      "wide": {
+       "box": [
+        575,
+        114,
+        657,
+        272
+       ],
+       "foot": [
+        616,
+        272
+       ],
+       "foot_m": [
+        20.35,
+        39.03
+       ]
+      },
+      "tall": {
+       "box": [
+        57,
+        369,
+        139,
+        515
+       ],
+       "foot": [
+        98,
+        515
+       ],
+       "foot_m": [
+        20.35,
+        43.02
        ]
       }
      },
@@ -25280,18 +28143,18 @@
       },
       "tall": {
        "box": [
-        369,
-        1429,
-        436,
-        1509
+        240,
+        1119,
+        304,
+        1203
        ],
        "foot": [
-        402,
-        1509
+        272,
+        1203
        ],
        "foot_m": [
-        27.44,
-        10.26
+        24.41,
+        20.34
        ]
       }
      },
@@ -25317,18 +28180,18 @@
       },
       "tall": {
        "box": [
-        240,
-        1119,
-        304,
-        1203
+        171,
+        933,
+        237,
+        1013
        ],
        "foot": [
-        272,
-        1203
+        204,
+        1013
        ],
        "foot_m": [
-        24.41,
-        20.34
+        22.82,
+        26.61
        ]
       }
      },
@@ -25354,18 +28217,18 @@
       },
       "tall": {
        "box": [
-        515,
-        776,
-        578,
-        859
+        439,
+        582,
+        502,
+        666
        ],
        "foot": [
-        546,
-        859
+        470,
+        666
        ],
        "foot_m": [
-        30.79,
-        31.68
+        29.02,
+        38.04
        ]
       }
      },
@@ -25391,18 +28254,18 @@
       },
       "tall": {
        "box": [
-        595,
-        1020,
-        658,
-        1104
+        701,
+        333,
+        765,
+        417
        ],
        "foot": [
-        626,
-        1104
+        733,
+        417
        ],
        "foot_m": [
-        32.66,
-        23.61
+        35.15,
+        46.25
        ]
       }
      },
@@ -25645,11 +28508,10 @@
     ],
     "fade": {
      "wide": [
-      "drums",
+      "crates",
       "rubble"
      ],
      "tall": [
-      "tyres",
       "tyres"
      ]
     },
@@ -25739,6 +28601,12 @@
       209,
       341,
       501
+     ],
+     "dogs": [
+      390,
+      1012,
+      631,
+      1168
      ]
     },
     "doors": {
@@ -25777,6 +28645,10 @@
      "build": [
       902,
       743
+     ],
+     "dogs": [
+      510,
+      1168
      ]
     },
     "entrance": {
@@ -25803,7 +28675,12 @@
      "width": 410,
      "own_ground": true,
      "note": "rule 292, 356(g), ask line 376 (11/3): below top, within width of the phone side, the ground only: the town's own ground going on under the phone, no lot, no fade",
-     "organic": true
+     "organic": true,
+     "ground": "the town's own, continued south of the plan, never mirrored (rule 383, RUN FIVE 11/6)"
+    },
+    "whole": {
+     "ground_south": "continued",
+     "note": "rule 383: one scene, the corner cleared of things only, the ground under the town continued"
     }
    },
    "tall_right": {
@@ -25890,6 +28767,12 @@
       209,
       341,
       501
+     ],
+     "dogs": [
+      390,
+      1012,
+      631,
+      1168
      ]
     },
     "doors": {
@@ -25928,6 +28811,10 @@
      "build": [
       902,
       743
+     ],
+     "dogs": [
+      510,
+      1168
      ]
     },
     "entrance": {
@@ -25954,7 +28841,12 @@
      "width": 410,
      "own_ground": true,
      "note": "rule 292, 356(g), ask line 376 (11/3): below top, within width of the phone side, the ground only: the town's own ground going on under the phone, no lot, no fade",
-     "organic": true
+     "organic": true,
+     "ground": "the town's own, continued south of the plan, never mirrored (rule 383, RUN FIVE 11/6)"
+    },
+    "whole": {
+     "ground_south": "continued",
+     "note": "rule 383: one scene, the corner cleared of things only, the ground under the town continued"
     }
    }
   },

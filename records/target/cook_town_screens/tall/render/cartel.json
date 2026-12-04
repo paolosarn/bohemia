@@ -293,6 +293,116 @@
 "w": 7.29
 },
 {
+"name": "front_barber_l",
+"box": [
+20,
+743,
+52,
+834
+],
+"h": 1.42,
+"w": 0.72
+},
+{
+"name": "front_barber_r",
+"box": [
+424,
+654,
+445,
+775
+],
+"h": 3.2,
+"w": 0.46
+},
+{
+"name": "front_smith_r",
+"box": [
+409,
+730,
+448,
+801
+],
+"h": 1.5,
+"w": 0.9
+},
+{
+"name": "sign_clinic",
+"box": [
+458,
+634,
+540,
+806
+],
+"h": 3.8,
+"w": 1.9
+},
+{
+"name": "front_clinic_l",
+"box": [
+490,
+747,
+568,
+820
+],
+"h": 1.1,
+"w": 1.8
+},
+{
+"name": "front_clinic_r",
+"box": [
+906,
+720,
+1010,
+829
+],
+"h": 1.8,
+"w": 2.4
+},
+{
+"name": "sign_armourer",
+"box": [
+954,
+634,
+1024,
+806
+],
+"h": 3.8,
+"w": 2.2
+},
+{
+"name": "front_armourer_r",
+"box": [
+966,
+745,
+1013,
+802
+],
+"h": 1.2,
+"w": 1.06
+},
+{
+"name": "sign_bar",
+"box": [
+361,
+1012,
+422,
+1151
+],
+"h": 3.0,
+"w": 1.4
+},
+{
+"name": "front_bar_r",
+"box": [
+671,
+1081,
+737,
+1147
+],
+"h": 1.18,
+"w": 1.52
+},
+{
 "name": "tyres",
 "box": [
 340,
@@ -415,22 +525,6 @@
 }
 ],
 "filled": 11,
-"junk": {
-"bags": 0,
-"paper": 211,
-"card": 52,
-"cloth": 23,
-"weeds": 232,
-"mattresses": 3,
-"couches": 2,
-"fires": 2,
-"dead_lawn": 0,
-"paths": 0,
-"bins": 0,
-"tracks": 8,
-"tidy_house": -1,
-"burnt_house": -1
-},
 "seed": 693,
 "boxes": {
 "lot": [
@@ -459,5 +553,14 @@
 "px": [
 1024,
 1820
-]
+],
+"side": "plain",
+"cleared": [],
+"taps_in_pad": [],
+"lot_cells": 0,
+"moved": [],
+"landmark_in_pad": [],
+"ground_south": "continued (rule 383), never mirrored",
+"bands": 10,
+"cook8": {}
 }

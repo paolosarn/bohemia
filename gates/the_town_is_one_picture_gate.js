@@ -161,11 +161,17 @@ async function mirrors() {
          itself 1.00, the old tiled square laid over a third of the width 0.19. (Three looser versions were thrown away: flat ground by
          a building's foot, a roof's parapet and denoised night rooftops each read as a mirror.) */
       const K = 40, SEG = 24; let best = { r: 0, at: null, dir: null };
-      const score = (n, len, get) => { let mir = 0, tex = 0; const sl = Math.floor(len / SEG);
+      /* COOK EIGHT 12/4 (rule 495(a), the calibration had gone stale: 'every town's picture 0.00' read 0.143 on main's Homeless wide night,
+         0.154 by a second decoder): a copy is CONTINUOUS, so a seam mirrors only where three or more of its segments in a row mirror. A
+         symmetric thing standing on a seam (a cocktail glass on its sign) or a patch of flat night ground mirrors a segment or two apart, and
+         is not a copy. Re-measured: every one of the 84 drawings at 0; planted into Homeless wide day and run through this gate, a band
+         flipped under itself 0.54 and the old pad's square mirrored four ways and tiled over the bottom-left third 0.25 (both still over
+         the line; records/BOHEMIA_COOK_EIGHT_THE_SHOPS_READ_12_4_26.md). */
+      const score = (n, len, get) => { let mir = 0, tex = 0, run = 0, best = 0, last = -9; const sl = Math.floor(len / SEG);
         for (let s0 = 0; s0 < SEG; s0++) { let fl = 0, up = 0, dn = 0, m = 0;
           for (let t = s0 * sl; t < (s0 + 1) * sl; t += 3) for (let i = 1; i < K; i += 2) { const a = get(n - 1 - i, t), bq = get(n + i, t); fl += Math.abs(a - bq); up += Math.abs(a - get(n - 2 - 3 * i, t)); dn += Math.abs(bq - get(n + 1 + 3 * i, t)); m++; }
-          const ref = Math.min(up, dn); if (m && ref / m > 6) { tex++; if (fl / ref < 0.08) mir++; } }
-        return tex >= 8 ? mir / tex : 0; };
+          const ref = Math.min(up, dn); if (m && ref / m > 6) { tex++; if (fl / ref < 0.08) { mir++; run = s0 === last + 1 ? run + 1 : 1; last = s0; if (run > best) best = run; } } }
+        return tex >= 8 && best >= 3 ? mir / tex : 0; };
       for (let y = 3 * K + 4; y < h - 3 * K - 4; y += 1) { const r = score(y, w, (yy, x) => L[yy * w + x]); if (r > best.r) best = { r, at: y * k, dir: 'row' }; }
       for (let x = 3 * K + 4; x < w - 3 * K - 4; x += 1) { const r = score(x, h, (xx, y) => L[y * w + xx]); if (r > best.r) best = { r, at: x * k, dir: 'column' }; }
       out.push({ id, r: Math.round(best.r * 1000) / 1000, at: best.at, dir: best.dir });

@@ -1,5 +1,8 @@
 # COOK EIGHT: THE SHOPS READ, THE FOURTEEN TOWNS REDRAWN WITH THE KENNEL AND THE YARD (12/4/26)
 
+BUILD 12/4zzi - THE SHOPS READ (dd0fda3ba, six towns) and BUILD 12/4zzk - THE KENNEL AND THE YARD (the other eight). All fourteen towns, all
+112 pictures (8 a town), every night rendered (28 of 28 phone sides).
+
 COOK SEVEN's NEXT (handoffs/COOK_FIVE.md, its 12/2 block, '*** RULE 503, THE SHOPS', work item (1)); VAMILY rule 503 (Paolo 12/1: 'Not
 all of them have armory. Not all of them have weapons. There's a mix. That's why you want to go explore'), rule 510(g) (Paolo 12/4:
 'add more scientific cyber punk vibes... of course Bohemian style': more science and salvaged tech in what is drawn, inside the analog
@@ -78,22 +81,38 @@ SPEED: a wide town about 11 minutes on this box's four cores; an upright town bu
 
 ## WHAT IT COSTS (rule 480(c))
 Every picture keeps its pixel size (3260 x 1092 wide, 1024 x 1820 plain upright, 1024 x 2080 each phone side), so the screen decodes and
-draws the same pixels as before. THE FIRST SIX TOWNS (Blues, Church, Colorful, Custom, Reds, Volunteers), 48 files: 14.93 MB before, 14.21
-MB now. THE FRAME WALK (the town step on the slowed phone, before and now) is OWED: it runs when no town is drawing (a render and a browser
-on this box together run out of memory); it goes in the second commit's line here.
+draws the same pixels as before. ALL FOURTEEN, 112 pictures: 33.04 MB before, 31.96 MB now.
+THE FRAME WALK (tools/bohemia_frame_walk.js --no-alpha --stop 'town > shop', the demo upright, the CPU slowed four times, the same box, a
+checkout of the commit before against now, run back to back with nothing drawing):
+                                   before (6c38614f4)                    now
+  the town he wakes in             11.3 fps, 33 over 50 ms, worst 133    10.5 fps, 30 over 50 ms, worst 150
+  map > town                        6.9 fps, 45 over 50 ms, worst 533     5.9 fps, 46 over 50 ms, worst 1317
+  town > shop                      16.9 fps, 22, worst 450 (armourer)     8.3 fps, 26, worst 200 (no shop: Blues sells none)
+NOT A PAIR: the walk opens the town of each new game, Reds before and Blues now, so the steps are different towns; the box's own walk is
+choppy at every step (the map itself 2 to 9 fps, the boot 12 to 15), PLUMBER's line. A same-town paired walk is OWED (the census takes its
+town from the new game: it needs an arm to pin the town).
 
 ## PROOF
-THE FIRST SIX, on the real screen through the demo on a phone both ways (gate THE TOWN IS ONE PICTURE, every town opened in both
+ALL FOURTEEN, on the real screen through the demo on a phone both ways (gate THE TOWN IS ONE PICTURE, every town opened in both
 compositions, both phone sides, day and night): every town on the glass after its door (P0 52 of 52 upright and 52 of 52 on its side),
-under and round the phone the town's own picture (P2 52 of 52 both ways), nothing cut (P4), nothing threw (Z both ways).
+under and round the phone the town's own picture (P2 52 of 52 both ways), nothing cut (P4), nothing threw (Z both ways). The kennel's and
+the yard's taps: every door walked to from both ends of the street, clear of both phone corners, each with its glide id (EVERY TOWN TALL
+AND WIDE legs 4 to 6 and 10).
 
 ## THE GATES
-Before -> after the first six (run on main before any change, then after the ship):
+Before -> after (run on main before any change, then after the ship of all fourteen):
   EVERY TOWN TALL AND WIDE        10/1 -> 10/1 (its red is old: Blues wide's doors from the right, the same list before and after)
   EVERY TOWN SCREEN ITS OWN        8/0 -> 8/0
   NOTHING TAPPABLE UNDER THE PHONE 22/0 -> 22/0 (N7 went red on the made-from nights and green again on the rendered ones)
   THE TOWN IS ONE PICTURE          11/2 -> 11/2 (its two reds are old: P1 asks 56 views both ways and the demo opens 13 towns, 52)
-  PAGES PUBLISH                    29/1 (900.3 MB) -> 30/0 (897 MB)
+    P3 NO MIRRORED BAND went red with the last eight (Homeless wide night 0.167 against its 0.15 line, column 1812) and is green again at
+    the check's root (rule 495(a), a stale calibration comes back to the truth): the line was calibrated 'every town's picture 0.00', but
+    main's own Homeless wide night already read 0.143 (0.154 by a second decoder). What it read at 1812: two segments of the wash's flat
+    night concrete (there before) and the new cocktail glass on its sign, a symmetric thing standing on the seam. A copy is continuous, so
+    a seam now mirrors only where three or more segments IN A ROW mirror. Re-measured: all 84 drawings 0; planted into Homeless wide day
+    and run through the gate itself, a band flipped under itself 0.54 and the old pad's square mirrored four ways and tiled over the
+    bottom-left third 0.25: both still fail it. P0 52/52 and P2 52/52 both ways, P4, Z nothing threw.
+  PAGES PUBLISH                    29/1 (900.3 MB) -> 30/0 (857 MB with the studio's own cleaning since)
   THE PACKS ARE THE BAR            9/2 -> 9/2 (its reds are old debt; this tool is on K1's list with the 54 cook tools that draw in 3D)
 COOK's own tall-and-wide gate names the door props and post signs as props (front_, sign_): each goes where its end of the front has room,
 so a narrow upright shop carries fewer; the shops stay buildings, every one in both pictures.

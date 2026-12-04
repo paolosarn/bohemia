@@ -945,7 +945,7 @@ CARDS = {'cook8-the-shops-read-12-4': ('COOK8_THE_SHOPS_READ_12_04', [('church',
                                        ('reds', 'Reds: the bank is the doctor; the barber and the gun shop'), ('volunteers', 'Volunteers: the camp, its signs on posts'),
                                        ('colorful', 'Colorful: the camp, its signs on posts')], 'church'),
          'cook8-the-kennel-and-the-yard-12-4': ('COOK8_THE_KENNEL_AND_THE_YARD_12_04', [('trades', 'Trades: the kennel by the works'), ('homeless', 'Homeless: the kennel in the wash'),
-                                       ('caravans', 'Caravans: the yard'), ('remnants', 'Remnants: the training corner')], 'trades')}
+                                       ('caravans', 'Caravans: the yard'), ('remnants', 'Remnants: the yard (a training corner upright)')], 'trades')}
 
 
 def sheet(base, card):
