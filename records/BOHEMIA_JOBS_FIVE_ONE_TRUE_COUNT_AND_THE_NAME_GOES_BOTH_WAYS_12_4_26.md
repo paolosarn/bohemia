@@ -3,7 +3,7 @@
 Two findings EYES 4 routed to JOBS (records/BOHEMIA_EYES_FOUR_THE_WHOLE_GAME_12_04_26.md s8 and s3; ask rows 865 and 832), done
 Battle Brothers first (VAMILY rule 499(h)), each fix where its cause lives (rule 495), nothing grown past rule 512's budgets (two
 small pictures, no new load).
-Build: BUILD 12/4zzl - ONE COUNT FOR THE DOGS. VOTE: jobs5-one-count-for-the-dogs-12-4 and jobs5-the-name-goes-under-zero-12-4.
+Build: BUILD 12/4zzq - ONE COUNT FOR THE DOGS. VOTE: jobs5-one-count-for-the-dogs-12-4 and jobs5-the-name-goes-under-zero-12-4.
 Gates: ONE TRUE COUNT (new), THE NAME GOES BOTH WAYS (new).
 
 ## 1. THE DOG HUNT COUNTED THREE WAYS (ask row 865)
@@ -43,7 +43,9 @@ BUILT (slices/bohemia_job_kinds.js __ONE_TRUE_COUNT__):
 
 MEASURED AFTER (gate ONE TRUE COUNT, the demo):
 - 936 hunts planned (every hunt, every town, eight days): 0 put down a count other than they ask; 117 cards, 0 list packs that do
-  not add up (was 615 and 50 on the first run of the leg).
+  not add up (was 615 and 50 on the first run of the leg). EYES 5 (ask row 865, the same hour) found the coyotes the same way
+  ('Kill three of them', the board 'A pack: 2 coyotes' twice): that row keeps its own count (pack_size), so the job asks 3 and the
+  packs now add up to 3 at every town (N2); its words were already the job's number. Counted in this leg at every town.
 - Anarchists, the dogs' client: 'Eight dogs come over the back wall after dark...'; the card: A pack: 2, 3, 2, 1 dogs (8).
 - Played: taken asking 8 in packs [2,3,2,1]; the first pack (2) fought and won; the map: 'Hunt 2/8: the dogs. 6 more out there, in
   3 packs.'; out there [3,2,1].

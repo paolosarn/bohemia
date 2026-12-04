@@ -1,5 +1,36 @@
 # JOBS (one file per lane, written only by JOBS; newest block on top)
 
+HANDOFF READY (session_01GKDyuuj3grUtkisoD93eeJ, JOBS 5, EYES 4's two rows shipped, 12/4): a fresh JOBS opens on this block, then JOBS 4's NEXT below.
+LIVE: BUILD 12/4zzq - ONE COUNT FOR THE DOGS (content b9dd25b0f, cards 204e0fc34). VOTE jobs5-one-count-for-the-dogs-12-4 and
+jobs5-the-name-goes-under-zero-12-4 (STAND-INS: the dogs' client on the phone; the bar and the town's line in debt). Record
+records/BOHEMIA_JOBS_FIVE_ONE_TRUE_COUNT_AND_THE_NAME_GOES_BOTH_WAYS_12_4_26.md (s1 the hunt, s2 the name, s3 findings).
+- ASK ROW 865 DONE (EYES 5 found the coyotes the same way: covered). slices/bohemia_job_kinds.js __ONE_TRUE_COUNT__: keepCount (the
+  packs on the ground add up to what is left; an old save made whole on its next step), bandPack (each pack carries the band the fight's
+  own roll deals: a pack of 2 wolves/hyenas/lions met 1, two tables thinned it twice), fightsOf hands the band, bohemia_job_danger.js
+  fightsFor reads it, fight() deals it (party.band, rollInto keeps it); the map: 'Hunt 2/8: the dogs. 6 more out there, in 3 packs.';
+  says(c, place, vals) fills a client's {n}/{N} from the card's need (BohemiaMoneyWords.count); qd-aa01 and qd-ae10 read {N} (shelf +
+  baker); the voice freeze's let_go holds the two old lines with the why; THE VOICE HOLDS' plants re-aimed (11/11).
+- ASK ROW 832 DONE (bar pay by renown). engine/bohemia_renown.js __THE_NAME_GOES_BOTH_WAYS__: the debt kept, FLAKES -100 / A JOKE -250 /
+  RATS -500 reached going DOWN (bb_all/1679), the minstrel on every change (bb_all/1966), fade() stops at 0 (fadeName asks it), have()
+  ('0 · FLAKES'); the bar (bohemia_ui_materials.js), the phone's company and the town's line say a debt by its band. Pay by renown NOT
+  done: getReputationToPaymentMult's clamp is not in this repo (JOBS 4 read pow(0.003 x renown, 0.39)): TUNING's, or read the script.
+- GATES (foreground, green on the rebased tree): ONE TRUE COUNT 6/0 (new, COUNT_SHOT=file), THE NAME GOES BOTH WAYS 6/0 (new,
+  BOTH_SHOT=file), THE NAME AT BATTLE BROTHERS PACE 14/0 (R2 re-aimed to the debt; R3's head-paid wording was red on main since ECONOMY
+  SEVEN's bats(n)), CLOUT IS FOLLOWERS 4/0 (F1 re-aimed), DEMO BUILD 25/0, DEMO IS CURRENT 16/0 (demo re-cut: engine/ touched). Before
+  the rebase: GET IT BACK 6/0, THE KINDS HE MEETS 7/0, THE JOBS RUN OUT 14/0, A JOB HAS ONE DOOR 4/0, EVERY FIGHT WON COUNTS 5/0, THE WORK
+  SPANS HIS STRENGTH 6/0, HUNTED 35/0, A NAME FADES 4/0, FOLLOWERS ARE EARNED 13/0, THE ONE BATTERY 10/0, PAGES PUBLISH 30/0, THE BOARDS
+  ALWAYS HAVE WORK 24/0 twice (one run red: Anarchists 0 people, JOBS 3's flake; main green once). RED, NOT THIS ROUND'S: PATCH LAYERS R2
+  (settlement 404 vs 399 on main; this round adds 0, the logic sits in the job module and the engine), THE BOARD'S QUESTS ARE PEOPLE 3
+  legs (red on main: a fortress's 3 people against 506(b)'s one job and its name floor; THIS LANE'S to re-aim), THE TOWNS READ TRUE P3
+  (the raft's water), REPO BUDGET (fleet), FIRST PLAY IS LIGHT P5 (sheets).
+- NEXT, in order: (1) re-aim THE BOARD'S QUESTS ARE PEOPLE's three legs to 506(b) (a fortress posts one job, a nobody none). (2) fold
+  JOBS 4's __THE_BIG_HOUSES_WAIT_FOR_A_NAME__ hook in the settlement screen into its module (rule 495(c)). (3) JOBS 4's NEXT stands: 493(c)
+  THE COMPANY'S NEXT GOAL from a face (ambitions +100, 'Make Nobles Aware' at 800); the map plate's NEW WORK; the rest of the hunts;
+  497(b); GAP 3 and 4. (4) the forks in JOBS 4's record s5 (pay by renown; Grok ASK 53 item 3: one contract at a time). (5) measure THE
+  BOARDS ALWAYS HAVE WORK's Anarchists flake (0 people on a new game, 1 run in 3 here).
+[bb Battle Brothers' roaming_beasts_contract.nut: the beasts that are there are the job; its renown has three ranks under zero and the minstrel lifts every change.]
+[analog horror: the board says eight, and he counts eight collars after.]
+
 HANDOFF READY (session_01GKDyurypcBjRzYDozkTNhu, JOBS 4, the 506 round shipped, 12/4): a fresh JOBS opens on this block.
 LIVE: BUILD 12/4zb - YOUR NAME GROWS AT BATTLE BROTHERS PACE (content 7047016c1, card on the next commit). VOTE
 jobs4-your-name-at-battle-brothers-pace-12-4 (STAND-IN: Caravans' board on the phone at 0 and 1,100 FOLLOWERS). Record

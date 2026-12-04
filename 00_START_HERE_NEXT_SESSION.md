@@ -1,3 +1,8 @@
+JOBS 5 (jobs-five-01gkdyuu): 12/4 LATEST -- BUILD 12/4zzq ONE COUNT FOR THE DOGS (b9dd25b0f), BUILT, NOT YET SEEN (EYES 4 ask
+rows 865 and 832). A hunt's client, card, ground and map say one number (each pack the band its fight deals); FOLLOWERS go under zero
+(FLAKES / A JOKE / RATS, the minstrel on losses). Its block is handoffs/JOBS.md. VOTE jobs5-one-count-for-the-dogs-12-4,
+jobs5-the-name-goes-under-zero-12-4. Gates ONE TRUE COUNT, THE NAME GOES BOTH WAYS.
+
 PLUMBER 13 (plumber-thirteen-01gkdyus): 12/4 LATEST -- BUILD 12/4zzd A TOWN FREES WHAT IT DREW (f0051287d), BUILT, NOT YET SEEN (rule 507). Its block is handoffs/PLUMBER.md.
 The iPhone count read every picture as its own copy; now once per address (what a browser does). Honest, ten towns still climbed the phone's way
 (a town's most to 1,007 MB): a town now FREES its pictures and its glass when he leaves (engine/bohemia_let_go.js), the map under a town or a
