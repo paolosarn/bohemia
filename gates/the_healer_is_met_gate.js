@@ -70,7 +70,7 @@ ok('H3 THE FIRST TWO FIGHTS ARE NOT PUSHED: fight 0 deals no road faction (' + f
 /* H5 */
 { const jd = read('slices/bohemia_job_danger.js'), al = read('slices/BOHEMIA_ALPHA_0_9.html'), de = read('slices/BOHEMIA_DEMO.html');
   ok('H5 THE ROLL KNOWS WHAT HE MET: the map\'s roll hands bohemia.fight.met_kinds.v1 to the rules; NEW GAME forgets it (alpha and demo)',
-    /metKinds: metKindsNow\(\)/.test(jd) && /bohemia\.fight\.met_kinds\.v1/.test(jd) && /'bohemia\.origin\.home\.v1', 'bohemia\.fight\.met_kinds\.v1'\]/.test(al) && /'bohemia\.origin\.home\.v1', 'bohemia\.fight\.met_kinds\.v1'\]/.test(de)); }
+    /metKinds: metKindsNow\(\)/.test(jd) && /bohemia\.fight\.met_kinds\.v1/.test(jd) && /'bohemia\.origin\.home\.v1', 'bohemia\.fight\.met_kinds\.v1'[,\]]/.test(al) && /'bohemia\.origin\.home\.v1', 'bohemia\.fight\.met_kinds\.v1'[,\]]/.test(de)); }   /* BESTIARY 7 12/4: the forget list grew past it (the town clock), the key is still in it */
 /* P1 */
 { const planted = JSON.parse(JSON.stringify(N)); planted.road.until_met.value.mult = { bears: 1, sloths: 1 };
   const p = share([], 3, planted); DB.newEnemies = N;

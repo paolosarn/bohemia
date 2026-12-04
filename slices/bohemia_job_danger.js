@@ -149,7 +149,7 @@
   function roll(party, ctx) {
     var E = MAIN; if (!E || !party || !(party.count > 0)) return null;
     ctx = ctx || {};
-    var P = { count: party.count | 0, faction: party.faction || 'brigands', days: party.days | 0 || 1, difficulty: party.difficulty | 0, act: party.act, over: +party.over || 1, skulls: party.skulls | 0 };   /* BESTIARY 4 11/27, rules 491(a), 493(c): the men sent a rung up and the champion's stars ride the roll */
+    var P = { count: party.count | 0, faction: party.faction || 'brigands', days: party.days | 0 || 1, difficulty: party.difficulty | 0, act: party.act, over: +party.over || 1, skulls: party.skulls | 0 , people: party.people || null };   /* BESTIARY 7: a road card's people stay people (the fight's roadOpts) */   /* BESTIARY 4 11/27, rules 491(a), 493(c): the men sent a rung up and the champion's stars ride the roll */
     /* the first game day's line (RUN's __EVERY_FIGHT_SIZED_TO_THE_CREW__, the shell's door holds the same): the company plus one */
     var cn = crewNow(); if ((ctx.day != null ? ctx.day : dayNow()) <= 1 && cn > 0 && P.count > cn + 1) { P.count = cn + 1; P.dayOneCap = true; }   /* JOBS 11/21: the day the fight comes, when the card says it */
     /* the board under the roll is dealt from the seed alone (no district), so the band is the same wherever he meets it; only the

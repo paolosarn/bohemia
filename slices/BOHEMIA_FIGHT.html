@@ -1696,6 +1696,21 @@ const FIGHT = (function () {
     const d = Math.min(T.day_cap, (days || 1) + (T.difficulty_days[difficulty || 0] || 0));
     return T.phases.filter(function (ph) { return ph.from_day <= d; }).pop().name;
   }
+  /* THE GIANTS ARE ONE, AND A CARD'S PEOPLE ARE PEOPLE (BESTIARY 7 12/4, VAMILY rules 502(b), 500, 499(h); the coordinator's job 'five men
+     lose to two bears'; EYES 2 and EYES 3, ask rows 825 and 836). MEASURED: the shakedown's card (one desperate man with a pipe) dealt five
+     men of level 8 three short-faced bears on the alpha and all five went down; the bounty squad came as five bulls; twelve killers met six
+     bears. Paolo 11/4 (rule 389's default, WORLD 9 11/5; records/target/BOHEMIA_JOB_KINDS.json giants and beast_looks.pack_max): 'the amount
+     of beasts I'm slaying, I feel like that's not realistic': a slow lab giant (a clone farm makes tens a year) is ONE animal, never a pack.
+     The map's jobs held it; this band maker never did. The fact lives on the bestiary's faction (bohemia_enemies.json factions[f].pack_max,
+     bound to the map's by gates/the_giants_are_one_gate.js); a beast faction is one the bestiary marks beast. */
+  function beastFaction(f) { const F = DB.newEnemies && DB.newEnemies.factions && DB.newEnemies.factions[f]; return !!(F && F.beast); }
+  function packMax(f) { const F = DB.newEnemies && DB.newEnemies.factions && DB.newEnemies.factions[f]; return F && +F.pack_max > 0 ? +F.pack_max : 0; }
+  /* the thinning a band of faction f takes (count_scale, following the phase): what the math wanted (p.count x p.over) and how many of f that is */
+  function thinOf(p, f) {
+    const T = R('ours.enemy_tiers'), phase = tierPhase(p.days, p.difficulty), csc0 = (T.count_scale || {})[f];
+    const csc = csc0 ? csc0 * phaseWorth(f, phase) : csc0, want = p.count * Math.max(1, +p.over || 1);
+    return { phase: phase, csc: csc, want: want, of: csc ? want * csc : want };
+  }
   function partyFor(p) {
     ownEnemies();
     const T = R('ours.enemy_tiers'), phase = tierPhase(p.days, p.difficulty), raw = T.mix[p.faction || 'brigands'][phase];
@@ -1704,17 +1719,18 @@ const FIGHT = (function () {
     /* SIZED TO THE CREW (COMBAT [bestiary], rule 133; ours.enemy_tiers.count_scale): a tougher faction fields fewer for the same count */
     /* rule 491(a): the thinning reads what the math WANTED (p.count x p.over), never past the job's most (p.count);
        a beast's pack takes it as more animals (BESTIARY 6, below), never a rung */
-    const beastF = Object.keys(raw).every(function (k) { return !!R('ours.beast_looks')[k]; }), csc0 = (T.count_scale || {})[p.faction];
+    const beastF = Object.keys(raw).every(function (k) { return !!R('ours.beast_looks')[k]; }), th = thinOf(p, p.faction);
     /* the thinning follows the phase (numbers.kit_tier.thinning_follows): set in the first phase against that phase's brigands, it moves
        with the brigands' growth over the faction's own, both read off the mixes by the wiki's XP; a beast's too (BESTIARY 6, below) */
     /* BESTIARY 6 12/1 (rule 502): a beast band follows the phase too (Battle Brothers' roaming bands scale 'mostly with distance to
        civilization and time', bb_all/0828): its own worth does not grow with the days while the brigands' does, so the same count is more
        animals late (MEASURED: twelve killers of level 10 met 3 and 4 bulls for a crew of 15 and 19, day 100) */
-    const csc = csc0 ? csc0 * phaseWorth(p.faction, phase) : csc0;
+    const csc = th.csc;
     /* THE BAND THAT STANDS (BESTIARY 6 12/1, VAMILY rule 502(b)): a beast band takes what the math wanted past the most as more of
        itself, the only way it grows (it has no rung to climb): MEASURED BEFORE, twelve killers of level 10 met two bears on a crew the
        math wanted at 18 (13 x 0.15, capped), so a bear band never passed two whatever his company; never past the band's own count */
-    const want = p.count * Math.max(1, +p.over || 1), count = csc ? Math.max(1, Math.min(p.count, Math.round(want * csc))) : p.count;
+    /* BESTIARY 7: never more of a faction than stand together (packMax: a giant is one, a mountain lion two) */
+    const want = th.want, count = Math.min(packMax(p.faction) || Infinity, csc ? Math.max(1, Math.min(p.count, Math.round(want * csc))) : p.count);
     const overN = beastF ? 1 : Math.max(1, (csc ? want * csc : want) / count);
     Object.keys(raw).forEach(function (k) { mix[k] = raw[k] * (AW.by_kind[k] || AW.default)[act - 1]; });
     const out = [], ids = Object.keys(mix), lead = ids.filter(function (k) { return /leader/.test(k); })[0];
@@ -2721,8 +2737,19 @@ const FIGHT = (function () {
        fights one (opts.metKinds: the factions this game has fought, kept by the page's start; a caller that keeps none rolls as before) */
     const UM = RD && RD.until_met && RD.until_met.value;
     if (UM && Array.isArray(opts.metKinds) && (opts.met || 0) >= UM.from_met) Object.keys(UM.mult).forEach(function (f) { if (w[f] !== undefined && opts.metKinds.indexOf(f) < 0) w[f] *= UM.mult[f]; });
-    let r = rng() * ks.reduce(function (t, k) { return t + w[k]; }, 0);
-    const f = ks.filter(function (k) { r -= w[k]; return r < 0; })[0] || ks[0];
+    /* BESTIARY 7 (THE GIANTS ARE ONE, above partyFor): a card whose people are people (p.people, the road card's own arch: the shakedown's
+       desperate man, the toll crew, the bounty squad) never turns into animals; a beast that never stands more than packMax together is not
+       rolled for a party that wants more of it (a lone bear is not the fight the math asked for: it is met as itself, the board's rare hunt
+       or a small crew's road) */
+    ks.forEach(function (f) {
+      if (!beastFaction(f)) return;
+      if (p.people && p.people !== 'beast') { w[f] = 0; return; }
+      const pm = packMax(f); if (pm && Math.round(thinOf(Object.assign({}, p, { faction: f }), f).of) > pm) w[f] = 0;
+    });
+    const tot = ks.reduce(function (t, k) { return t + w[k]; }, 0);
+    let r = rng() * tot;
+    if (!(tot > 0)) return opts;
+    const f = ks.filter(function (k) { r -= w[k]; return r < 0; })[0] || ks.filter(function (k) { return w[k] > 0; })[0];
     S.roadFaction = f;
     return Object.assign({}, opts, { party: Object.assign({}, p, { faction: f }) });
   }

@@ -14,7 +14,8 @@
    E1 THE DATA AND THE ONE MODULE: party_math.json roaming.stands (from_skulls, to_skulls, never_runs; ours, why cites the library);
       engine/bohemia_band_stands.js loaded by the map before its own code; no copy of the line in a page
    E2 THE LINE: recruits (three of level 1) read under two men (the first hour is the same); five killers of level 5 at four to
-      seven; twelve of level 10 at twelve to nineteen; a band's die is its own (same key, same men) and inside the line
+      seven; twelve of level 10 at twelve to nineteen (stands 12 to 16: BESTIARY 7 12/4 set the one-skull base at Battle Brothers' 70-85%
+      middle, 4.65, so the line stands at 14.6); a band's die is its own (same key, same men) and inside the line
    On the demo, a phone, his company swapped for twelve killers of level 10 in late kit (tools/bohemia_eyes_five_killers.js
    --company-out, kept as the crew screen keeps it), day 50, forty fights fought, every door fired by its own code and the map's one
    door caught after its roll (the tool's PROBE and DOORS):
@@ -31,7 +32,9 @@
       (two) rungs
    F1 THE BEAST BAND: in the live fight a beast band handed past its most (over) comes as more animals, never past its count
    F2 A BEAST BAND FOLLOWS THE DAYS (12/1 second round): the same count is more animals on day 100 than on day 5 (the brigands' growth,
-      phaseWorth), and the first week is as it was (two bears for fifteen asked)
+      phaseWorth), and the first week is as it was (fifteen asked x the bulls' count_scale)
+      (F1 and F2 re-aimed BESTIARY 7 12/4 from bears to bulls, a herd: a bear is a slow lab giant, ONE animal since then,
+      gates/the_giants_are_one_gate.js)
    P1 PLANTED (--plant): roaming.stands at a skull with no base men (no line): S1, S2, S3 and S4 read red
    About 3 minutes (one demo boot). Run: node gates/every_fight_matches_his_company_gate.js */
 'use strict';
@@ -61,7 +64,7 @@ const PLANT = process.argv.indexOf('--plant') > 0;
   const L = (str, counted, key) => B.line({ str, jobBB: JB, roaming: RO, company: { strength: str, counted }, mult: 1, key, day: 50 });
   const rec = L(30, 3, 'k'), five = L(111, 5, 'k'), twelve = L(386.4, 12, 'k'), a = L(386.4, 12, 'hunt:x:1'), b = L(386.4, 12, 'hunt:x:1'), c = L(386.4, 12, 'hunt:y:9');
   const hi12 = JB.base_men[String(RS.to_skulls)] * twelve.weigh;
-  ok('E2 the line', rec.stands < 2 && rec.comes < 2.5 && five.stands >= 4 && five.comes <= 7 && twelve.stands >= 12 && twelve.stands <= 13 && a.comes === b.comes && a.comes >= twelve.stands && c.comes <= hi12 + 1e-9 && a.comes !== c.comes,
+  ok('E2 the line', rec.stands < 2 && rec.comes < 2.5 && five.stands >= 4 && five.comes <= 7 && twelve.stands >= 12 && twelve.stands <= 16 && a.comes === b.comes && a.comes >= twelve.stands && c.comes <= hi12 + 1e-9 && a.comes !== c.comes,
     'recruits ' + rec.stands.toFixed(1) + '/' + rec.comes.toFixed(1) + ', five L5 ' + five.stands.toFixed(1) + '..' + (JB.base_men[String(RS.to_skulls)] * five.weigh).toFixed(1) + ', twelve L10 ' + twelve.stands.toFixed(1) + '..' + hi12.toFixed(1) + '; one key ' + a.comes.toFixed(2) + ' = ' + b.comes.toFixed(2) + ', another ' + c.comes.toFixed(2));
 
   /* E3 */
@@ -124,13 +127,13 @@ const PLANT = process.argv.indexOf('--plant') > 0;
   const ctx = await G.engine(true, null), F = ctx.FIGHT;
   const band = (party, seed) => { ctx.setSeed(seed); F.setup({ auto: true, formation: null, company: G.companyOf(5, 'late'), cap: 12, party, days: party.days }); return F.S.units.filter(u => u.side === 'them'); };
   let b1 = 0, b2 = 0, top = 0;
-  for (let s = 1; s <= 12; s++) { b1 += band({ faction: 'bears', count: 13, days: 50, difficulty: 1, over: 1 }, s).length; const x = band({ faction: 'bears', count: 13, days: 50, difficulty: 1, over: 2.5 }, s).length; b2 += x; top = Math.max(top, x); }
+  for (let s = 1; s <= 12; s++) { b1 += band({ faction: 'bulls', count: 13, days: 50, difficulty: 1, over: 1 }, s).length; const x = band({ faction: 'bulls', count: 13, days: 50, difficulty: 1, over: 2.5 }, s).length; b2 += x; top = Math.max(top, x); }
   let e5 = 0, e100 = 0, h5 = 0, h100 = 0;
-  for (let s = 1; s <= 6; s++) { e5 += band({ faction: 'bears', count: 15, days: 5, difficulty: 1, over: 1 }, s).length; e100 += band({ faction: 'bears', count: 15, days: 100, difficulty: 1, over: 1 }, s).length;
+  for (let s = 1; s <= 6; s++) { e5 += band({ faction: 'bulls', count: 15, days: 5, difficulty: 1, over: 1 }, s).length; e100 += band({ faction: 'bulls', count: 15, days: 100, difficulty: 1, over: 1 }, s).length;
     h5 += band({ faction: 'house', count: 9, days: 5, difficulty: 1, over: 1 }, s).length; h100 += band({ faction: 'house', count: 9, days: 100, difficulty: 1, over: 1 }, s).length; }
-  ok('F2 a beast band follows the days as a gang does: the same count is more animals late, the first week as it was', e100 > e5 && e5 / 6 === 2 && h100 > h5,
-    'bears asked 15: ' + (e5 / 6).toFixed(1) + ' on day 5, ' + (e100 / 6).toFixed(1) + ' on day 100; the House asked 9: ' + (h5 / 6).toFixed(1) + ' -> ' + (h100 / 6).toFixed(1));
-  ok('F1 the beast band: past its most it comes as more animals, never past its count', b2 > b1 * 1.5 && top <= 13, '12 bands of bears asked 13: ' + (b1 / 12).toFixed(1) + ' a band at over 1, ' + (b2 / 12).toFixed(1) + ' at over 2.5 (most ' + top + ')');
+  ok('F2 a beast band follows the days as a gang does: the same count is more animals late, the first week as it was', e100 > e5 && e5 / 6 === Math.round(15 * JSON.parse(fs.readFileSync(path.join(ROOT, 'records/target/bb/bohemia_enemies.json'), 'utf8')).count_scale.bulls) && h100 > h5,
+    'bulls asked 15: ' + (e5 / 6).toFixed(1) + ' on day 5, ' + (e100 / 6).toFixed(1) + ' on day 100; the House asked 9: ' + (h5 / 6).toFixed(1) + ' -> ' + (h100 / 6).toFixed(1));
+  ok('F1 the beast band: past its most it comes as more animals, never past its count', b2 > b1 * 1.5 && top <= 13, '12 bands of bulls asked 13: ' + (b1 / 12).toFixed(1) + ' a band at over 1, ' + (b2 / 12).toFixed(1) + ' at over 2.5 (most ' + top + ')');
 
   console.log('\nEVERY FIGHT MATCHES HIS COMPANY: ' + pass + ' passed, ' + fail + ' failed');
   process.exit(fail ? 1 : 0);

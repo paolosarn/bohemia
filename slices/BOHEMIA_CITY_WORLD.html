@@ -39086,6 +39086,7 @@ function roadContactFight(ev){
      roster), not the event's fixed number; the event keeps its name and its words */
   var party=null; try{ party=partyMath('roaming',{x:city.x,y:city.y,comes:true,key:'road:'+(ev&&ev.id)+':'+((ev&&ev.seq)|0)}); }catch(_e){}   /* BESTIARY 6 (rule 502(b)): a crew that stops him on the road comes for him */
   var roster=roadFightRoster(P,ev); if(party){ roster=[]; for(var k=0;k<party.count;k++) roster.push({arch:P.arch}); }
+  if(party) party.people=P.arch;   /* BESTIARY 7 12/4 (ask rows 825, 836): the card's people are its own arch, so the ground never turns the shakedown's desperate man into bears (the fight's roadOpts) */
   if(!cityHandOver({type:'BOHEMIA_CITY_ENCOUNTER',
     label:String((ev&&ev.name)||'on the road'), faction:fac, draft:true,
     roster:roster, party:party, street:true, why:'road:'+(ev&&ev.id),
@@ -41455,7 +41456,7 @@ function mapContact(){
     var H = HUNT; HUNT = null; HUNT_FLEE = null; PARTY_SEL = null; PARTY_CHASE = null; try{ delete H.hold; }catch(_e){}
     var roster = []; for(var i = 0; i < H.count; i++) roster.push({ arch: H.arch });
     var w = [city.x, city.y]; try{ w = roadWhere(); }catch(_e){}
-    var party = null; try{ party = partyMath('roaming', { x: city.x, y: city.y, comes: true, key: 'hunt:' + ((H.ev && H.ev.id) || '') + ':caught' }); party.count = H.count; party.word = partyWord(H.count); }catch(_e){}   /* BESTIARY 6: the crew that came for him, dressed for the company it came for; its count the one it set out with */
+    var party = null; try{ party = partyMath('roaming', { x: city.x, y: city.y, comes: true, key: 'hunt:' + ((H.ev && H.ev.id) || '') + ':caught' }); party.count = H.count; party.word = partyWord(H.count); party.people = H.arch; }catch(_e){}   /* BESTIARY 7: the hunters are who the card says (the bounty squad came as five bulls) */   /* BESTIARY 6: the crew that came for him, dressed for the company it came for; its count the one it set out with */
     var ok = false;
     try{ ok = cityHandOver({ type: 'BOHEMIA_CITY_ENCOUNTER', label: H.name, faction: null, draft: true, roster: roster, party: party,
       street: true, why: 'road:' + (H.ev && H.ev.id) + ':caught', at: { gx: w[0] | 0, gy: w[1] | 0 }, __hunt: H }); }catch(_e){}   /* __MEET_BEFORE_YOU_FIGHT__: FALL BACK puts them back */
@@ -41960,7 +41961,7 @@ var PARTY_MATH = { roster_strength: { value: { per_man: 10, per_level: 2, strong
   day_cap: { value: 100 }, difficulty_by_pick: { value: { 'new': 0, seen: 1, out: 2 } }, difficulty_count_mult: { value: [0.85, 1, 1.15, 1.3] },
   job: { value: { strength_per_enemy: 10, skull_mult: { '1': 0.8, '2': 1.0, '3': 1.3 }, min: 2, max: 13 } },
   roaming: { value: { base: 2, per_day: 0.1, per_block_from_town: 0.1, per_strength: 0.01, min: 2, max: 13, stands: { from_skulls: 1, to_skulls: 2, never_runs: ['caravan'] } } }, most: { value: { per_man: 1.75, cap: 21 } }, loaded: false,
-  job_bb: { value: { k: 0.94, exp: 0.89, mult_min: 0.75, mult_max: 5, base_men: { '1': 4, '2': 6, '3': 8 }, dress: [[30, 1], [84, 20], [162, 50], [288, 90]] } } };   /* the file's numbers until it loads */
+  job_bb: { value: { k: 0.94, exp: 0.89, mult_min: 0.75, mult_max: 5, base_men: { '1': 4, '2': 6, '3': 7.2 }, dress: [[30, 1], [84, 20], [162, 50], [288, 90]] } } };   /* the file's numbers until it loads */
 try{ fetch('../records/target/bb/party_math.json').then(function(r){ return r.json(); }).then(function(j){ j.loaded = true; PARTY_MATH = j; }).catch(function(){}); }catch(_e){}
 function partyV(k){ return PARTY_MATH[k] && PARTY_MATH[k].value; }
 /* the roster's strength: the strongest 12 (14 for the wide origins) at 10 + 2 a level past 1; a man with no stated level

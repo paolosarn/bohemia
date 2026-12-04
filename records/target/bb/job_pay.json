@@ -28,9 +28,9 @@
     "value": {
       "1": 4,
       "2": 6,
-      "3": 8
+      "3": 7.2
     },
-    "why": "a job's party at each skull count (records/target/bb/party_math.json job_bb base_men); a camp's two extra men make its fight that much bigger"
+    "why": "a job's party at each skull count (records/target/bb/party_math.json job_bb base_men); a camp's two extra men make its fight that much bigger. BESTIARY 7 12/4: the three-skull moved with party_math's to Battle Brothers' middle (1.2 of the two-skull, bb_all/0827_Game Guide.txt L221-225), so the pay still follows the fight he is sent into"
   },
   "hold_wait_hours": {
     "value": 6,

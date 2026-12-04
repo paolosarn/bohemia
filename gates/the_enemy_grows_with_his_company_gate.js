@@ -4,7 +4,8 @@
    G1 THE DATA     party_math.json job_bb.grows (like_men, small's ramp); bohemia_enemies.json numbers.grows and numbers.champion sourced;
                    champions.by_faction names every human faction a road deals; the three wiki champion kinds out of the late mixes
    G2 THE MAP      the map's job math (BOHEMIA_CITY_WORLD.html partyMath, its anchors) and the bench's copy of it: five men of level 11 are
-                   dressed for the late men and sized nearer a company of twelve like them; three recruits are sized and dressed as before
+                   dressed for the late men (the ramp reads their quality); sized on their own strength the Battle Brothers way since BESTIARY 7
+                   12/4 (small.exp 0: thirteen men for five was a wall, won 0 in 100); three recruits are sized and dressed as before
    G3 THE BAND     the live fight's partyFor: a brigand band handed over > 1 sends men up a rung (more marauders, same count); a thinned
                    faction (the House) fills toward what the math wanted; a beast pack takes it as more animals, never past its count
                    (re-aimed 12/1 to rule 502(b), BESTIARY 6); over 1 changes nothing
@@ -39,7 +40,7 @@ async function run(plant) {
   const humans = Object.keys(NE.factions).filter(f => Object.keys(NE.mix[f] || {}).length && !Object.values(NE.mix[f]).some(m => Object.keys(m).some(beastKind))).concat(['brigands', 'kids', 'heavies']);
   const unnamed = humans.filter(f => !(CH.by_faction || {})[f]);
   const lateCh = ['brigands', 'kids', 'heavies'].filter(f => Object.keys(O.enemy_tiers.value.mix[f].late).some(k => /champion/.test(k) && O.enemy_tiers.value.mix[f].late[k] > 0));
-  out.g1 = ok('G1 the data', gr && gr.like_men === 12 && gr.small && gr.small.exp > 0 && ng && ng.source && nc && nc.source && nc.value.by_skulls_pct && nc.value.by_skulls_pct['1'] <= -90 && !unnamed.length && !lateCh.length,
+  out.g1 = ok('G1 the data', gr && gr.like_men === 12 && gr.small && gr.small.exp >= 0 && gr.small.full_per_man > gr.small.from_per_man && (gr.small.exp > 0 || /0827_Game Guide\.txt L236/.test(PM.job_bb.bestiary7 || '')) && ng && ng.source && nc && nc.source && nc.value.by_skulls_pct && nc.value.by_skulls_pct['1'] <= -90 && !unnamed.length && !lateCh.length,
     'like_men ' + (gr && gr.like_men) + ', small ' + JSON.stringify(gr && gr.small) + '; champion ' + JSON.stringify(nc && { b: nc.value.base_pct, e: nc.value.elite_pct, by_skulls: nc.value.by_skulls_pct }) + '; human factions unnamed: ' + (unnamed.join(',') || 'none') + '; champion kinds still in a late mix: ' + (lateCh.join(',') || 'none'));
   /* G2 */
   const CW = T('slices/BOHEMIA_CITY_WORLD.html');
@@ -47,7 +48,10 @@ async function run(plant) {
   const killers = K.grown(G.companyOf(5, 'late').map(m => Object.assign({}, m, { level: 11 }))), recruits = K.grown(G.companyOf(3, 'early').map(m => Object.assign({}, m, { level: 1 })));
   const kc = K.strengthOf(killers), rc = K.strengthOf(recruits);
   const k3 = K.jobParty(kc, 3, 90), r1 = K.jobParty(rc, 1, 20), r1x = (() => { const save = PM.job_bb.value.grows; K.PM.job_bb.value.grows = null; const x = K.jobParty(rc, 1, 20); K.PM.job_bb.value.grows = save; return x; })();
-  out.g2 = ok('G2 the map', !anchors.length && k3.days >= 60 && k3.raw > 13 && r1.count === r1x.count && r1.days === r1x.days,
+  /* re-aimed BESTIARY 7 12/4 (the count reads his strength as Battle Brothers does, party_math.json job_bb.bestiary7): five killers are dressed
+     for the late men (the ramp still reads their quality) and sized on their own strength, never the wall they met (13 men, 2.6 a man: won 0 in 100) */
+  const bbCount = (() => { const B = PM.job_bb.value; return B.base_men['3'] * Math.max(B.mult_min, Math.min(B.mult_max, B.k * Math.pow(kc.strength / 100, B.exp))); })();
+  out.g2 = ok('G2 the map', !anchors.length && k3.days >= 60 && (gr.small.exp > 0 ? k3.raw > 13 : Math.abs(k3.raw - bbCount) < 0.6 && k3.count <= 12) && r1.count === r1x.count && r1.days === r1x.days,
     'missing anchors: ' + (anchors.join(' | ') || 'none') + '; five killers (strength ' + kc.strength + '): three stars ' + k3.count + ' men (the math ' + k3.raw + ', over ' + k3.over + '), dressed for day ' + k3.days + '; three recruits: ' + r1.count + ' men dressed day ' + r1.days + ' (without the rule ' + r1x.count + ', day ' + r1x.days + ')');
   /* the live fight */
   const ctx = await G.engine(true, null), F = ctx.FIGHT, DB = ctx.DB;

@@ -2463,6 +2463,12 @@ GATES = [
      'a road crew, a hunting crew and the crew at his gate come at it or above; a band he runs down under it scatters, a caravan stands; '
      'a lone man under it never comes; the plain roaming read unchanged; the first hour unchanged; a beast band past its most comes as '
      'more animals (records/BOHEMIA_BESTIARY_SIX_EVERY_FIGHT_MATCHES_HIS_COMPANY_12_1_26.md).', True),
+    ('THE GIANTS ARE ONE', ['node', 'gates/the_giants_are_one_gate.js'],
+     'BESTIARY 7 12/4, rules 500, 502(b)(c), 499(h) (the coordinator: \'five men lose to two bears, the bulls are soft, the Beginner shift, '
+     'the 8-killer three-skull jobs\'; ask rows 825, 836): a slow lab giant is ONE animal in every fight (Paolo 11/4; the fight\'s pack_max '
+     'bound to the map\'s), a road card\'s people never turn into animals, a big band is never a lone giant; the job\'s count is Battle '
+     'Brothers\' contract on his strength with its skulls\' middles, so five of level 8 and eight of level 7 sweat on three skulls and win '
+     'it; the Beginner aim on at NEW HERE and SEEN IT, and off the same job falls (records/BOHEMIA_BESTIARY_SEVEN_THE_FIGHT_FITS_THE_COMPANY_12_4_26.md).', True),
     ('THE CAT DRAGS', ['node', 'gates/the_cat_drags_gate.js'],
      'BESTIARY 5 11/30, rule 499(i), the audit\'s gap 3: Battle Brothers\' serpent Drag (6 AP, 20 fatigue) as the big cat\'s: the man it '
      'holds down hauled onto its tile while it backs away, only when that takes him further from his friends; his wall and guard end '
