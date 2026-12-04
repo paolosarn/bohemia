@@ -169,8 +169,6 @@ picture slices/fight_ground/cover_trailer.webp
 picture slices/fight_ground/cover_wall.webp
 picture slices/fight_ground/cover_wall_broken.webp
 picture slices/fight_ground/cover_wall_corner.webp
-picture slices/fight_ground/kit_street/before_after.webp
-picture slices/fight_ground/kit_street/sample_board.webp
 picture slices/fight_ground/light_lamp_house_side.webp
 picture slices/fight_ground/light_lamp_your_side.webp
 picture slices/fight_ground/light_oil_drum.webp

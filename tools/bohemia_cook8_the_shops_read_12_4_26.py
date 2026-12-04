@@ -591,7 +591,9 @@ def place_extras(town, pl, K, comp, spots, finding):
             for t in evict: pl.things.append(t)
             for o in hidden: o.hide_render = False
         if placed is None:
-            if not finding: raise SystemExit('COOK8 %s %s: the %s fails where it was found' % (town['name'], comp, key))
+            if not finding:                                  # named and not drawn; the batch goes on to the next town
+                import bohemia_cook_every_town_tall_and_wide_10_26_26 as T
+                raise T.LayoutBad('COOK8 %s %s: the %s fails where it was found' % (town['name'], comp, key))
             print('  %s %s: NO SPOT for the %s (%d tried)' % (town['name'], comp, nm, len(cands)), flush=True); continue
         print('  %s %s: the %s at %s, in place of %s' % (town['name'], comp, nm, placed, got[key][4] or 'nothing'), flush=True)
     return got
@@ -758,7 +760,7 @@ class _Gone:
     def remove(s, o, do_unlink=True): s.gone.append(o)
 
 
-def render_tall3(town, quick=False):
+def render_tall3(town, quick=False, nights_only=False):
     """THE UPRIGHT TOWN BUILT ONCE, DRAWN THREE WAYS: RUN FIVE's render_tall line for line (the plan, the ground continued south,
     the layout, the fill, the light, the camera), but the corners are cleared as a dry run per side before the ground is built
     (what goes is hidden, what moves is moved, each its own render) instead of the whole scene being built again per side"""
@@ -844,7 +846,9 @@ def render_tall3(town, quick=False):
         for o in v['gone']: o.hide_render = True
         for nm, (dx, dy) in v['moves'].items(): byname[nm].location.x += dx; byname[nm].location.y += dy
         bpy.context.view_layer.update()
-        day = os.path.join(od, '%s_%s.png' % (town['slug'], key)); sc.render.filepath = day; bpy.ops.render.render(write_still=True)
+        day = os.path.join(od, '%s_%s.png' % (town['slug'], key))
+        if key == 'plain' and nights_only: continue        # every night is rendered (rule 356(g), no fade; gate N7 reads night_drawn 'rendered')
+        if not nights_only: sc.render.filepath = day; bpy.ops.render.render(write_still=True)
         sun.data.energy = day_light[0] * 0.045; sun.data.color = (0.55, 0.66, 1.0)
         c = day_light[2]; bg.inputs[0].default_value = (c[0] * 0.45, c[1] * 0.55, c[2] * 1.0, 1); bg.inputs[1].default_value = day_light[3] * 0.08
         for m in K.night_win: m.node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value = 2.4
@@ -861,14 +865,17 @@ def render_tall3(town, quick=False):
         for m in K.night_win: m.node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value = 0.0
         for o in v['gone']: o.hide_render = False
         for nm, (dx, dy) in v['moves'].items(): byname[nm].location.x -= dx; byname[nm].location.y -= dy
-        T._orig_render_dump(dict(name=town['name'], tier=town['tier'], stands=town['stands'], trade=town['trade'], lamps=v['lamps'], fires=v['fires'],
-                                 outlines=v['outlines'], filled=filled, seed=seed, boxes=pl.boxes, comp='tall', px=[V.PW, V.PH + EXT4], side=key,
-                                 cleared=v['cleared'], taps_in_pad=v['tip'], lot_cells=0, moved=v['moved'], landmark_in_pad=v['stuck'],
-                                 ground_south='continued (rule 383), never mirrored', bands=len(rec), cook8=_PLACED.get(town['name'], {})),
-                            open(os.path.join(od, '%s_%s.json' % (town['slug'], key)), 'w'), indent=0)
+        T._orig_render_dump(meta_of(town, v, key, filled, seed, pl, rec, V, EXT4), open(os.path.join(od, '%s_%s.json' % (town['slug'], key)), 'w'), indent=0)
         out[key] = (day, night)
         print('  drawn', town['name'], key, flush=True)
     return out
+
+
+def meta_of(town, v, key, filled, seed, pl, rec, V, EXT4):
+    return dict(name=town['name'], tier=town['tier'], stands=town['stands'], trade=town['trade'], lamps=v['lamps'], fires=v['fires'],
+                outlines=v['outlines'], filled=filled, seed=seed, boxes=pl.boxes, comp='tall', px=[V.PW, V.PH + EXT4], side=key,
+                cleared=v['cleared'], taps_in_pad=v['tip'], lot_cells=0, moved=v['moved'], landmark_in_pad=v['stuck'],
+                ground_south='continued (rule 383), never mirrored', bands=len(rec), cook8=_PLACED.get(town['name'], {}))
 
 
 def render_tall(TT, quick=False):
@@ -876,7 +883,7 @@ def render_tall(TT, quick=False):
     import bohemia_cook_every_town_tall_and_wide_10_26_26 as T
     load_spots(); T.patch_tall(); V.Town = T._Hook; patch('tall')
     for town in TT:
-        try: render_tall3(town, quick=quick)
+        try: render_tall3(town, quick=quick, nights_only='--side-nights' in sys.argv)
         except T.LayoutBad as ex: print('  NOT RENDERED', town['name'], str(ex), flush=True)
     T._LAST['town'] = None
 
@@ -895,7 +902,8 @@ def ship(TT):
     R5.OUT = OUT8; patch('ship')
     SHIP = V.SHIP; manp = os.path.join(SHIP, 'settlement_ground.json'); walkp = os.path.join(SHIP, 'settlement_walk.json')
     wide = [t for t in TT if os.path.exists(os.path.join(OUT8, 'wide', t['slug'] + '_night.png'))]
-    tall = [t for t in TT if all(os.path.exists(os.path.join(OUT8, 'tall', '%s_%s_night.png' % (t['slug'], k))) for k in ('plain', 'right', 'left'))]
+    tall = [t for t in TT if os.path.exists(os.path.join(OUT8, 'tall', '%s_plain_night.png' % t['slug'])) and
+            all(os.path.exists(os.path.join(OUT8, 'tall', '%s_%s.png' % (t['slug'], k))) for k in ('right', 'left'))]
     if wide:
         R5.ship_wide(wide)
         man = json.load(open(manp))
@@ -906,8 +914,7 @@ def ship(TT):
             meta = json.load(open(os.path.join(OUT8, 'wide', t['slug'] + '.json')))
             json.dump(meta, open(os.path.join(R, 'records/target/cook_town_screens/wide/render', t['slug'] + '.json'), 'w'), indent=0)   # the scene the gates and the glide read
         json.dump(man, open(manp, 'w'), indent=1)
-    if tall:
-        R5.ship_tall(tall, ['left', 'right'], T4)
+    if tall:                                                 # the plain upright first: a phone side's night is made from its night (T4.night_from)
         man = json.load(open(manp)); walk = json.load(open(walkp))
         for t in tall:
             s_ = t['slug']; meta = json.load(open(os.path.join(OUT8, 'tall', s_ + '_plain.json')))
@@ -926,22 +933,29 @@ def ship(TT):
             json.dump(m2, open(os.path.join(R, 'records/target/cook_town_screens/tall/render', s_ + '.json'), 'w'), indent=0)
             print('  shipped tall plain', s_, len(bl), 'outlines', flush=True)
         json.dump(man, open(manp, 'w'), indent=1); json.dump(walk, open(walkp, 'w'), indent=1)
+        R5.ship_tall(tall, ['left', 'right'], T4)
     import subprocess                                        # the flip's pairs follow the scenes (rule 289(b))
     subprocess.run(['python3', os.path.join(R, 'tools/bohemia_cook_every_town_the_glide_10_26_26.py')], check=True)
 
 
 
-def sheet(base):
-    """THE CARD'S SHEET: four towns side on, the shipped picture before (git at base) and now, the town's own frame; then Church upright
-    for the phone on the right, before and now. The first picture is Church upright now (what he meets on his phone)"""
+CARDS = {'cook8-the-shops-read-12-4': ('COOK8_THE_SHOPS_READ_12_04', [('church', 'Church: the bar, the barber, the doctor; the gun shop and the armour shop in front'),
+                                       ('reds', 'Reds: the bank is the doctor; the barber and the gun shop'), ('volunteers', 'Volunteers: the camp, its signs on posts'),
+                                       ('colorful', 'Colorful: the camp, its signs on posts')], 'church'),
+         'cook8-the-kennel-and-the-yard-12-4': ('COOK8_THE_KENNEL_AND_THE_YARD_12_04', [('trades', 'Trades: the kennel by the works'), ('homeless', 'Homeless: the kennel in the wash'),
+                                       ('caravans', 'Caravans: the yard'), ('remnants', 'Remnants: the training corner')], 'trades')}
+
+
+def sheet(base, card):
+    """THE CARD'S SHEET: four towns side on, the shipped picture before (git at base) and now, the town's own frame; then one town upright
+    for the phone on the right, before and now. The first picture is that town upright now (what he meets on his phone)"""
     import subprocess, io
     from PIL import Image, ImageDraw
     SHIP = os.path.join(R, 'slices/settlement_ground_towns')
     def old(f): return Image.open(io.BytesIO(subprocess.run(['git', 'show', '%s:slices/settlement_ground_towns/%s' % (base, f)], cwd=R, capture_output=True, check=True).stdout)).convert('RGB')
     def new(f): return Image.open(os.path.join(SHIP, f)).convert('RGB')
     man = json.load(open(os.path.join(SHIP, 'settlement_ground.json')))['towns']
-    rows = [('church', 'Church: the bar, the barber, the doctor; the gun shop and the armour shop in front'),
-            ('cartel', 'Cartel: the kennel and the yard'), ('trades', 'Trades: the kennel by the works'), ('mob', 'Mob: the yard')]
+    name, rows, up = CARDS[card]
     W, G, L = 1600, 40, 30; cw = (W - G) // 2
     parts = []
     for slug, say in rows:
@@ -949,17 +963,17 @@ def sheet(base):
         a_, b_ = old(slug + '.webp').crop(tuple(t)), new(slug + '.webp').crop(tuple(t))
         ch = round(cw * a_.size[1] / a_.size[0]); parts.append((say, a_.resize((cw, ch), Image.LANCZOS), b_.resize((cw, ch), Image.LANCZOS)))
     tw = 390; th = round(tw * 2080 / 1024)
-    up_old, up_new = old('church_tall_right.webp').resize((tw, th), Image.LANCZOS), new('church_tall_right.webp').resize((tw, th), Image.LANCZOS)
+    up_old, up_new = old(up + '_tall_right.webp').resize((tw, th), Image.LANCZOS), new(up + '_tall_right.webp').resize((tw, th), Image.LANCZOS)
     H = sum(L + p[1].size[1] + 16 for p in parts) + L + th + 16
     S = Image.new('RGB', (W, H), (24, 22, 21)); d = ImageDraw.Draw(S); y = 0
     for say, a_, b_ in parts:
         d.text((8, y + 8), 'BEFORE   ' + say.upper(), fill=(200, 192, 170)); d.text((cw + G + 8, y + 8), 'NOW', fill=(200, 192, 170)); y += L
         S.paste(a_, (0, y)); S.paste(b_, (cw + G, y)); y += a_.size[1] + 16
-    d.text((8, y + 8), 'BEFORE   CHURCH ON HIS PHONE, UPRIGHT', fill=(200, 192, 170)); d.text((W // 2 + 8, y + 8), 'NOW', fill=(200, 192, 170)); y += L
+    d.text((8, y + 8), 'BEFORE   %s ON HIS PHONE, UPRIGHT' % up.upper(), fill=(200, 192, 170)); d.text((W // 2 + 8, y + 8), 'NOW', fill=(200, 192, 170)); y += L
     S.paste(up_old, (W // 2 - tw - 20, y)); first_at = [W // 2 + 20, y, tw, th]; S.paste(up_new, (first_at[0], y))
-    src = os.path.join(R, 'records/target/COOK8_THE_SHOPS_READ_12_04.webp'); S.save(src, quality=84, method=6)
+    src = os.path.join(R, 'records/target/%s.webp' % name); S.save(src, quality=84, method=6)
     fd = os.path.join(R, 'records/target/vote_first'); os.makedirs(fd, exist_ok=True)
-    up_new.save(os.path.join(fd, 'cook8-the-shops-read-12-4.webp'), quality=86, method=6)
+    up_new.save(os.path.join(fd, card + '.webp'), quality=86, method=6)
     print('  sheet', S.size, 'first at', first_at, flush=True)
     return first_at
 
@@ -975,6 +989,6 @@ if __name__ == '__main__':
         import fcntl; _lock = open('/tmp/bohemia_cook_render_v2.lock', 'w'); fcntl.flock(_lock, fcntl.LOCK_EX)
         render_tall(towns_wanted(rest), quick='--quick' in rest)
     elif cmd == 'ship': ship(towns_wanted(rest))
-    elif cmd == 'sheet': sheet(rest[0])
+    elif cmd == 'sheet': sheet(rest[0], rest[1])
     else: print(__doc__)
     sys.stdout.flush(); os._exit(0)

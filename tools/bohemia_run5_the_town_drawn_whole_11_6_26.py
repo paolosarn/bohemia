@@ -433,7 +433,9 @@ def ship_tall(towns_, sides, T4):
             for suf in ('.png', '_night.png', '.json'):
                 p = os.path.join(rd, town['slug'] + '_' + sd + suf)
                 if os.path.exists(p): shutil.copy(p, os.path.join(r4, town['slug'] + '_' + sd + suf))
-    okn = [(t, sd) for t in towns_ for sd in sides if os.path.exists(os.path.join(r4, t['slug'] + '_' + sd + '_night.png'))]
+    # a side drawn by day is shipped: its night is the rendered one, or the four layouts' own night_from (the plain night with the cleared
+    # corner sunk from this day) when none was rendered (COOK EIGHT 12/4: this asked for a rendered night and shipped nothing without one)
+    okn = [(t, sd) for t in towns_ for sd in sides if os.path.exists(os.path.join(r4, t['slug'] + '_' + sd + '.png'))]
     T4.ship([t for t in towns_ if any(t is a for a, _ in okn)], sides)
     manp = os.path.join(R, 'slices/settlement_ground_towns/settlement_ground.json'); man = json.load(open(manp))
     for t, sd in okn:

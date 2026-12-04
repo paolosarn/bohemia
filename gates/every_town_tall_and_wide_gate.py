@@ -59,7 +59,9 @@ DROPPED = {'Church': {'east': 'a nine-storey office block filling the wide frame
            'Colorful': {}, 'Custom': {}, 'Homeless': {}, 'Trades': {}, 'Volunteers': {}}
 PROPS = re.compile(r'^(fill_|wreck|rubble|cart|dumpster|tyres|drums|oil_drum|sandbags|cover_jersey|cover_pump|barrier|bales|crates|tent|lamp|streetlight|'
                    r'palm|patrol|container_|heap|shed|propane|graveyard_|rolled|corral|mattress|blocks|tarp\d|semi|rig|dozer|trailer|soup|reels|jugs|'
-                   r'cots|generator|bladder|welding|doors|marquee|coop_awning|bunt|pad|mural2|squat_mural|bld_motel_sign|thing|fire|posts|stall|board)')
+                   r'cots|generator|bladder|welding|doors|marquee|coop_awning|bunt|pad|mural2|squat_mural|bld_motel_sign|thing|fire|posts|stall|board|'
+                   r'front_|sign_)')   # COOK EIGHT 12/4: a shop's door props (front_<trade>_l/_r) and a sign on its post are props: each goes where its own
+                                      # end of the front has room, so a narrow upright shop carries fewer (the shops themselves stay buildings)
 
 ok_n = bad_n = 0
 

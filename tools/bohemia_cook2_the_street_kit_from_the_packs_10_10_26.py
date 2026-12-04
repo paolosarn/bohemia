@@ -29,6 +29,7 @@ import numpy as np
 from PIL import Image
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(R, 'slices/fight_ground/kit_street')
+REVIEW = os.path.join(R, 'records/target/cook2_kit_street_review')
 TW, TH, M = 515, 364, 12.0
 PXM_X, PXM_Y = TW / M, TH / M
 SC = 2  # stamp scale
@@ -234,7 +235,7 @@ def main():
     board = Image.new('RGB', (TW * 4, TH * 3))
     for r, row in enumerate(lay):
         for c, n in enumerate(row): board.paste(Image.open(os.path.join(OUT, n + '.webp')), (c * TW, r * TH))
-    board.save(os.path.join(OUT, 'sample_board.webp'), lossless=True)
+    board.save(os.path.join(REVIEW, 'sample_board.webp'), lossless=True)   # a review sheet, never loaded by the game: kept off the site (COOK EIGHT 12/4, rule 482(c))
     print('pieces', len(PIECES), 'paint', PAINT, 'kerb', KERB)
 if __name__ == '__main__':
     main()
