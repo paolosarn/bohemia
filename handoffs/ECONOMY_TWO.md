@@ -7,7 +7,7 @@
 # ECONOMY SIX (12/1, from ECONOMY FIVE's HANDOFF READY) carries it on: same job, same table; its blocks are named ECONOMY SIX.
 # ECONOMY SEVEN (12/4, the coordinator's VAMILY after ECONOMY SIX) carries it on: same job, same table; its blocks are named ECONOMY SEVEN.
 
-ECONOMY SEVEN (session_01GKDyusf5GN5iQMsdwVTWqo): 12/4 LATEST -- BUILD 12/4zg - THE SHELF FOLLOWS THE CLOCK, ONE BATTERY, BUILT, NOT YET
+ECONOMY SEVEN (session_01GKDyusf5GN5iQMsdwVTWqo): 12/4 LATEST -- BUILD 12/4zg - THE SHELF FOLLOWS THE CLOCK, ONE BATTERY (d6f349ba8), BUILT, NOT YET
 SEEN (the coordinator's round: ECONOMY SIX's NEXT in order, the restock clock first; EYES 3's '1 batteries', ask row 838). Record
 records/BOHEMIA_ECONOMY_SEVEN_THE_SHELF_FOLLOWS_THE_CLOCK_AND_ONE_BATTERY_12_4_26.md. VOTE card economy7-the-shelf-follows-the-clock-12-4
 (ui, STAND-IN: the boatman to a man alone, a gun shop the day before its truck and after a rest into it). Gate THE ONE BATTERY (new).
