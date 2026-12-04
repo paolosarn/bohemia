@@ -153,6 +153,17 @@ const DEAD_KINDS = [
      judged, 0.53 MB. THE TELL: a published page that names a second camera (HF_CAM set past 1, or a cam2 / cam3 name written out) */
   { dir: 'records/target/home_settlement', kind: /\/(plates\/block_cam[23]_|near\/cam[23]_|pieces\/[^/]*_cam[23]_)[^/]*\.png$/, tell: /HF_CAM\s*=\s*[2-9]|block_cam[23]_|near\/cam[23]_|_cam[23]_(tall|wide)/,
     why: "his place's second and third cameras: one camera since 11/28 (HF_CAM = 1, the screen builds every name from it); the pipeline and the home settlement gate read them on the disk" },
+  /* PLUMBER 14, 12/4/26 (rule 512(c), SMALL, LIGHT, ANYWHERE; PAGES PUBLISH at 904 MB of its 900 on main 5092185be): THE FUTURES BOARDS.
+     Every fight block drawn twice more for acts two and three, the block grown back (block_<kind>_<n>_reclaimed.webp) and the block fallen
+     (_raided), 88 files under slices/fight_ground/ and 4 under kit_street/onboard/, 42.8 MB. They ship because fight_ground.json lists them
+     ('futures': { reclaimed, raided }, its key: 'swap blocks[id].src for futures[state].blocks[id]') and because the city page takes the
+     folder whole. NO PUBLISHED PAGE OR SCRIPT READS THEM (measured on the list: 0 code files name 'futures', '_raided' or '_reclaimed';
+     the fight draws G.blocks[n].src and the street board's srcs, the map's look builds 'block_' + k + '_' + v + '.webp'). Only the
+     offline cooks read the key (tools/bohemia_combat2_the_future_boards_cook_10_9_26.py and its kin). And rule 510 (Paolo 12/4): ONE ACT,
+     'the art is made once, not three times'. They stay on the disk, the cooks' source; the day a page starts swapping a block for its
+     future (the tell), the publish gate is red before a deploy can 404 it. */
+  { dir: 'slices/fight_ground', kind: /_(raided|reclaimed)\.webp$/, tell: /\bfutures\b|_raided\b|_reclaimed\b|['"`]_(raided|reclaimed)['"`]/,
+    why: "the fight blocks' act-two and act-three futures (reclaimed, raided): listed by fight_ground.json's futures key, which no published code reads; one act (rule 510)" },
   { dir: 'records/target/home_settlement', kind: (function () {   /* a still a card the VOTE tab can still draw is never one of these */
       const shown = new Set();
       try { (shownCards(fs.readFileSync(path.join(ROOT, REGISTRY), 'utf8')) || []).forEach(it => ['src', 'first'].forEach(k => { const v = it.show && it.show[k]; if (v) shown.add(path.posix.normalize(path.posix.join('slices', v))); })); } catch (e) {}

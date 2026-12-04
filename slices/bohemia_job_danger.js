@@ -54,7 +54,10 @@
     /* __ONE_DEPLOY__ (COMBAT [the fight is broken live], a marked line in WORLD's file): the fight's page asked fresh, as its loadAll now
        asks its rules fresh, so the stars never play an old fight against new rules or the other way round (GitHub Pages lets a phone
        keep any file ten minutes) */
-    SRC_P = fetch(BASE + 'BOHEMIA_FIGHT.html', { cache: 'no-cache' }).then(function (r) { return r.text(); }).then(function (h) {
+    /* __AFTER_THE_DOOR__ (PLUMBER 14, 12/4, rule 512(c)): the whole fight page (458 KB on the wire) is read for its numbers AFTER NEW GAME
+       lights, never in the first download; the top page's __afterDoor keeps at once where there is no door */
+    var door = null; try { var tp = window.top; if (tp && tp !== window && typeof tp.__afterDoor === 'function') door = tp.__afterDoor(); } catch (e) {}
+    SRC_P = (door || Promise.resolve()).then(function () { return fetch(BASE + 'BOHEMIA_FIGHT.html', { cache: 'no-cache' }); }).then(function (r) { return r.text(); }).then(function (h) {
       var grab = function (id) { var m = h.match(new RegExp('<script id="' + id + '">([\\s\\S]*?)<\\/script>')); if (!m) throw new Error('the fight has no ' + id); return m[1]; };
       var orv = h.match(/function oddsRunValue\(E\) \{[\s\S]*?\n\}/);
       if (!orv) throw new Error('the fight has no oddsRunValue');

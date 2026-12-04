@@ -501,7 +501,7 @@ button.opt.on{ border-color:var(--acc); color:var(--acc); }
 }
 </script>
 <script id="demo-flag-early">window.__BOHEMIA_DEMO_BUILD = true;</script>
-<script id="demo-cast-early">window.__DEMO_CAST={state:"none",key:"fb23e5c6e0ebee92",raw:null,wait:[],at:0,end:function(){}};</script>
+<script id="demo-cast-early">window.__DEMO_CAST={state:"none",key:"fc61c366d2d32ecf",raw:null,wait:[],at:0,end:function(){}};</script>
 <style id="demo-cut">
 /* THE DEMO HAS NO TAB BAR. #app is a flex column of #tabs then
    #stage{flex:1}, so hiding the bar hands the game the whole screen.
@@ -1605,7 +1605,7 @@ var BOH_FRONT_LOGO_B64 = "iVBORw0KGgoAAAANSUhEUgAAAZAAAACCCAIAAADntAm/AADrU0lEQV
        silent with every source check still green. The gate caught it.) -->
   <div id="standalonenote" style="display:none;position:absolute;left:14px;right:14px;bottom:34px;
        font:11px ui-monospace,monospace;color:#8d7c5e;letter-spacing:1px;line-height:1.5;text-align:center"></div>
-  <div id="buildstamp" style="position:absolute;bottom:10px;left:0;right:0;text-align:center;font:10px ui-monospace,monospace;color:#6a5a3e;letter-spacing:2px">DEMO - BUILD 12/4zzb - HIS WEIGHT IS A PICTURE</div>
+  <div id="buildstamp" style="position:absolute;bottom:10px;left:0;right:0;text-align:center;font:10px ui-monospace,monospace;color:#6a5a3e;letter-spacing:2px">DEMO - BUILD 12/4zzc - THE GAME GETS LIGHTER</div>
   <!-- THIS TAG CLOSES THE FRONT SPLASH. IT IS ON ITS OWN LINE ON PURPOSE.
        Twice on 8/2 a lane updating the build stamp above ate it, which nested
        the whole app inside the splash - so tapping the splash hid the splash
@@ -13965,6 +13965,19 @@ function __cityHas(fn){
 }
 window.__LOAD_READY = false;
 window.__LOAD_STARTED = false;
+/* __AFTER_THE_DOOR__ (PLUMBER 14, 12/4, VAMILY rule 512(c): the first download under 10 MB, 'load the rest later'). MEASURED at the wire
+   (tools/bohemia_the_weight.js --measure): the demo pulled 12.7 MB before NEW GAME lit, and some of it nothing at the door uses: the
+   whole fight page read for the job stars' numbers (458 KB), the whole town screen read for the phone board's offers (255 KB), the
+   fight's punch sounds (378 KB). Each of those now asks this first: a promise that keeps when NEW GAME lights (the stages above all
+   done), so on a slow phone the door's own bytes are not sharing the wire with them. A page with no door (a frame opened alone, a
+   gate) never waits; and nothing waits past 90 s, so a door that never lights still gets everything. One promise for everybody. */
+window.__afterDoor = function(){
+  if(window.__AFTER_DOOR_P) return window.__AFTER_DOOR_P;
+  return (window.__AFTER_DOOR_P = new Promise(function(res){
+    var t0 = Date.now();
+    (function k(){ if(window.__LOAD_READY !== false || Date.now() - t0 > 90000) return res(); setTimeout(k, 250); })();
+  }));
+};
 /* *** AND THE FIRST CUT OF THIS STARTED THE LOAD TOO EARLY AND SWALLOWED THE PROOF.
    *** I called it on the line after __DOOR_WIRED, which is the middle of this file:
    buildUI() and half of what it touches have not parsed yet, so it THREW, my own
@@ -23419,6 +23432,9 @@ drawLogoBig();requestAnimationFrame(loop);
   var since = 0, iv = setInterval(function () {
     try {
       if (P.ready() || P.loading) { clearInterval(iv); return; }
+      /* __AFTER_THE_DOOR__ (PLUMBER 14, 12/4, rule 512(c)): and never before NEW GAME lights (378 KB off the first download); a fight
+         coming up still loads it at once (the message above) */
+      if (window.__LOAD_READY === false) return;
       if (typeof MUS !== 'undefined' && MUS.AC && MUS.AC.state === 'running') { since = since || Date.now(); if (Date.now() - since > 6000) { P.load(); clearInterval(iv); } }
     } catch (_e) {}
   }, 1000);

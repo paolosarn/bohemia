@@ -309,15 +309,26 @@ async function open(opts) {
     const sent = {}; let base = null;
     cdpEarly.on('Network.requestWillBeSent', (e) => {
       if (base === null && e.type === 'Document') base = e.timestamp;
-      sent[e.requestId] = { url: e.request.url.replace(/^https?:\/\/[^/]+/, '').split('?')[0], type: e.type, at: e.timestamp };
+      /* PLUMBER 14 12/4: who asked (the initiator's file, line and function), so a byte before the door has an owner to name */
+      const ini = e.initiator || {}, cf = ini.stack && ini.stack.callFrames && ini.stack.callFrames[0];
+      const from = cf ? (cf.url || '').replace(/^https?:\/\/[^/]+/, '') + ':' + (cf.lineNumber + 1) + (cf.functionName ? ' ' + cf.functionName : '')
+        : ini.url ? ini.url.replace(/^https?:\/\/[^/]+/, '') + (ini.lineNumber != null ? ':' + (ini.lineNumber + 1) : '') : ini.type || '';
+      sent[e.requestId] = { url: e.request.url.replace(/^https?:\/\/[^/]+/, '').split('?')[0], type: e.type, at: e.timestamp, from };
     });
     /* a download cut off on purpose (a reader that stops once it has what it needs) never
        "finishes"; its bytes are the chunks that arrived, so those are counted too */
     const got = {};
     cdpEarly.on('Network.dataReceived', (e) => { got[e.requestId] = (got[e.requestId] || 0) + (e.encodedDataLength || 0); });
+    /* PLUMBER 14, 12/4 (rule 512(c), the first download): A RESPONSE THE SERVICE WORKER ANSWERED IS MARKED sw. The worker
+       (slices/sw.js, registered on the first open) fetches the file itself, zipped like any request, and hands the page the
+       UNZIPPED body; the page's own events then report the unzipped size as if it crossed the wire. Measured on the demo:
+       BOHEMIA_CITY_WORLD.html read 6,615,057 bytes, encoded and decoded the same, while the server sent it gzipped (2.4 MB).
+       A reader that wants the wire's bytes takes the file's own zipped size for these (tools/bohemia_first_load.js does). */
+    const viaSw = {};
+    cdpEarly.on('Network.responseReceived', (e) => { if (e.response && e.response.fromServiceWorker) viaSw[e.requestId] = true; });
     const done = (e, bytes, how) => {
       const r = sent[e.requestId]; if (!r) return;
-      netlog.push({ url: r.url, type: r.type, bytes, how,
+      netlog.push({ url: r.url, type: r.type, bytes, how, sw: !!viaSw[e.requestId], from: r.from,
         startMs: base === null ? null : Math.round((r.at - base) * 1000),
         endMs: base === null ? null : Math.round((e.timestamp - base) * 1000) });
     };

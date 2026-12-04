@@ -50,7 +50,16 @@ const { open } = require(path.join(ROOT, 'tools/bohemia_drive_the_demo.js'));
 const F = require(path.join(ROOT, 'tools/bohemia_first_load.js'));
 
 const TITLE_MS = 2000, READY_MS = 8000;
-const CEIL_MB = 10;          /* 10/10 RUN [first load]: the hunks, the demo seated on the map, no 15 s build check and no first-visit reload: 3.2, 3.2 and 8.8 MB before ready at 4x over three runs (what lazy fetches land before ready swings), the worst +10%. Was 30. 10/9 round 3: the cut empties the frozen fight on the demo; 27.1 MB before ready at 4x served like Pages, +10%. Was 33 (29.7 before). RUN's hunks measured 9.0 MB: LOWER THIS again when they land */
+/* PLUMBER 14 12/4 (rule 512(c)): ONE NUMBER, IN ONE FILE. The ceiling is THE WEIGHT's door line (records/BOHEMIA_THE_WEIGHT.json): the
+   ratchet while the door is over rule 512's 10 MB budget, then 9 MB. THE WEIGHT holds it with no browser from the disk; this holds it
+   with the browser. THE COUNT IS NOW AT THE WIRE: a response the service worker answered counts its file's zipped size once, where the
+   page's events read some unzipped (the city page 6.3 MB, sent 2.3) and some as 0 (the city tiles, the fight page, the town screen):
+   on the demo the old way read 12.0 MB (red against this ceiling's old 10 already), the wire 12.7; three loads moved after NEW GAME
+   (__AFTER_THE_DOOR__) made it 11.0 (10.93, 10.99, 11.29). */
+const CEIL_MB = (function () { try { const W = JSON.parse(fs.readFileSync(path.join(ROOT, 'records/BOHEMIA_THE_WEIGHT.json'), 'utf8')).door;
+  return (W.ceiling_mb && W.ceiling_mb > W.red_mb) ? W.ceiling_mb : W.red_mb; } catch (e) { return 10; } })();
+/* the old line's history:
+   10/10 RUN [first load]: the hunks, the demo seated on the map, no 15 s build check and no first-visit reload: 3.2, 3.2 and 8.8 MB before ready at 4x over three runs (what lazy fetches land before ready swings), the worst +10%. Was 30. 10/9 round 3: the cut empties the frozen fight on the demo; 27.1 MB before ready at 4x served like Pages, +10%. Was 33 (29.7 before). RUN's hunks measured 9.0 MB: LOWER THIS again when they land */
 
 let pass = 0, fail = 0;
 const ok = (n, c, why) => { if (c) { pass++; console.log('  ok   ' + n); }

@@ -39,7 +39,10 @@
       } else BohemiaBoardShelf.load();
     } catch (e) {}
     try {
-      fetch('BOHEMIA_SETTLEMENT_SCREEN.html').then(function (r) { return r.text(); }).then(function (t) {
+      /* __AFTER_THE_DOOR__ (PLUMBER 14, 12/4, rule 512(c)): the whole town screen (255 KB on the wire) is read for its offers AFTER NEW
+         GAME lights, never in the first download; the top page's __afterDoor keeps at once where there is no door */
+      var door = null; try { var tp = window.top; if (tp && tp !== window && typeof tp.__afterDoor === 'function') door = tp.__afterDoor(); } catch (e) {}
+      (door || Promise.resolve()).then(function () { return fetch('BOHEMIA_SETTLEMENT_SCREEN.html'); }).then(function (r) { return r.text(); }).then(function (t) {
         var m = t.match(/var OFFERS = (\[[\s\S]*?\n\]);/), k = t.match(/var TIER_OFFERS = (\{[^}]*\});/);
         if (!m || !k) return;
         try { OFFERS = Function('return ' + m[1])(); TIERS = Function('return ' + k[1])(); } catch (e) { OFFERS = null; }

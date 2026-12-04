@@ -2986,6 +2986,12 @@ GATES = [
      'under what the builder can finish. RE-AIMED 11/6 (PLUMBER 5): the three folders whole were 1,858 MB and 3 deploys in 8 '
      'died at the 10-minute timeout; the deploy copies tools/bohemia_publish_list.js now (831 MB), this binds the list to the '
      'workflow and _config.yml and holds it under 900 MB', False),
+    ('THE WEIGHT', ['node', 'gates/the_weight_gate.js'],
+     "PLUMBER 14 gate, 12/4 (VAMILY rule 512, SMALL, LIGHT, ANYWHERE; Paolo 12/4: 'doesn't need to be large'): rule 512's budgets "
+     "held for every lane with no browser (about 40 s). THE SITE (the publish list) under its lane line, 870 MB, 30 under the 900 "
+     "cap where deploys fail; THE DOOR (every byte the demo pulls before NEW GAME, at the wire, re-read from the disk from the last "
+     "reading's list) under its lane line, 9 MB, under rule 512's 10 (until it is, a ratchet at today's reading that only comes down); the reading fresh; the budgets only come down. RED CASE: a "
+     "planted 20 MB picture in the door, and a site one MB past the line (P1). records/BOHEMIA_THE_WEIGHT.json", False),
     ('THE SITE SERVES WHAT THE GAME LOADS', ['node', 'gates/the_site_serves_what_the_game_loads_gate.js', '--quick'],
      "PLUMBER 5 gate, 11/6 (rule 411's round: the site is too big): a server that answers ONLY the publish list, as the live "
      "site does; the alpha with its 18 tabs pressed, the VOTE tab with every card opened, every published page opened by itself; "

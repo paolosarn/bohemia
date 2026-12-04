@@ -73,7 +73,34 @@ async function readOnce(open, o) {
         frames: performance.getEntriesByType('resource').filter(e => e.initiatorType === 'iframe').map(e => [strip(e.name), e.transferSize]) };
     }).catch(() => ({ main: null, frames: [] }));
     const docSize = {}; if (sizes.main) docSize[sizes.main[0]] = sizes.main[1]; for (const [u, b] of sizes.frames) docSize[u] = b;
-    const net = d.netlog.map(n => (n.type === 'Document' && !n.bytes && docSize[n.url]) ? Object.assign({}, n, { bytes: docSize[n.url] }) : n);
+    const zlib = require('zlib'), fs = require('fs');
+    const ROOT = path.join(__dirname, '..');
+    const wire = {};
+    const wireSize = (u) => { if (u in wire) return wire[u];
+      const f = (o.serve && o.serve[u]) || path.join(ROOT, u.replace(/^\//, ''));
+      let w = 0; try { const buf = fs.readFileSync(f);
+        w = (o.pages !== false && /\.(html?|js|mjs|json|css|txt|svg|md)$/i.test(f)) ? zlib.gzipSync(buf, { level: 6 }).length : buf.length; } catch (e) {}
+      return (wire[u] = w); };
+    /* PLUMBER 14, 12/4 (rule 512(c)): WHAT THE SERVICE WORKER ANSWERED IS COUNTED AT ITS WIRE SIZE. The worker (network first, and a
+       stranger's browser has nothing cached) fetched it whole and zipped, then handed it to the page, and the page's own events get the
+       count wrong BOTH WAYS: some read the unzipped size (the city page 6.3 MB, its wire 2.3 MB) and some read 0 (the city tiles, 1.1 MB
+       on the wire, the fight page, the town screen: invisible). Such a response (the driver marks it sw) counts the file's own size on
+       the wire, read from the disk the way the server sends it; a request cancelled or failed keeps what it read. Measured 12/4 on the
+       demo, main 2e6cb4fba: the old count read 12.0 MB 'before ready' with both errors in it; the wire's own count is in
+       records/BOHEMIA_THE_WEIGHT.json (tools/bohemia_the_weight.js --measure). */
+    /* ONCE: the worker's fetch goes through the browser's own cache (Pages says max-age=600), so the second time a page asks the worker
+       for a file it already fetched, nothing crosses the wire; only the FIRST answer for an address counts its wire size */
+    const crossed = new Set();
+    const net = d.netlog.map(n => (n.type === 'Document' && !n.bytes && docSize[n.url]) ? Object.assign({}, n, { bytes: docSize[n.url] }) : n)
+      .slice().sort((a, b) => (a.startMs || 0) - (b.startMs || 0))
+      .map(n => {
+        if (n.sw && n.how === 'finished' && !/^data:/.test(n.url) && wireSize(n.url) > 0) {
+          const first = !crossed.has(n.url); crossed.add(n.url);
+          return Object.assign({}, n, { bytes: first ? wireSize(n.url) : 0, pageSaw: n.bytes });
+        }
+        if (n.bytes > 0) crossed.add(n.url);
+        return n;
+      });
     const before = (ms) => ms == null ? null : net.filter(n => n.endMs != null && n.endMs <= ms);
     const sum = (a) => a ? a.reduce((s2, n) => s2 + (n.bytes || 0), 0) : null;
     const big = (a) => a ? a.slice().sort((x, y) => y.bytes - x.bytes).slice(0, 8)
@@ -86,15 +113,7 @@ async function readOnce(open, o) {
     /* ONE YARDSTICK FOR "A FULL COPY": the file's own size on the wire, read from disk (gzipped when
        served like Pages, as text is). Comparing responses with each other mixed units: the page's
        navigation reads its decoded size (6.0 MB) while a re-read reads compressed (2.4 MB), and the
-       re-read looked like 40% of a copy. A response of at least half the file is a copy. */
-    const zlib = require('zlib'), fs = require('fs');
-    const ROOT = path.join(__dirname, '..');
-    const wire = {};
-    const wireSize = (u) => { if (u in wire) return wire[u];
-      const f = (o.serve && o.serve[u]) || path.join(ROOT, u.replace(/^\//, ''));
-      let w = 0; try { const buf = fs.readFileSync(f);
-        w = (o.pages !== false && /\.(html?|js|mjs|json|css|txt|svg|md)$/i.test(f)) ? zlib.gzipSync(buf, { level: 6 }).length : buf.length; } catch (e) {}
-      return (wire[u] = w); };
+       re-read looked like 40% of a copy. A response of at least half the file is a copy. (wireSize is above, PLUMBER 14) */
     const groups = {};
     for (const n of (before(T.ready) || net)) { if (/^data:/.test(n.url)) continue; (groups[n.url] = groups[n.url] || []).push(n.bytes || 0); }
     const twice = Object.entries(groups).map(([u, bs]) => { const w = wireSize(u);
@@ -110,6 +129,10 @@ async function readOnce(open, o) {
       biggestBeforeTitle: big(before(T.title)),
       /* PLUMBER 7 11/7 (rule 418(a)): what NEW GAME waits behind, the biggest twenty */
       biggestBeforeReady: before(T.ready) ? before(T.ready).slice().sort((x, y) => y.bytes - x.bytes).slice(0, 20).map(n => ({ url: n.url, kb: Math.round(n.bytes / 1024), endMs: n.endMs })) : [],
+      /* PLUMBER 14 12/4 (rule 512(c)): every file that crossed the wire before NEW GAME, once each, at its counted bytes (THE WEIGHT
+         gate re-reads these from the disk every run: tools/bohemia_the_weight.js --measure writes them down) */
+      allBeforeReady: before(T.ready) ? Object.values(before(T.ready).filter(n => !/^data:/.test(n.url)).reduce((m, n) => {
+        if (!m[n.url] || n.bytes > m[n.url].bytes) m[n.url] = { url: n.url, bytes: n.bytes || 0, sw: !!n.sw, from: n.from || '' }; return m; }, {})) : [],
       twice, errs: d.errs.length };
   } finally { await d.close(); }
 }
