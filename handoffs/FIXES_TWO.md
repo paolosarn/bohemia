@@ -5,6 +5,34 @@
 # FIXES FIVE (the chat answers to 'fixes 5', 11/27; FIXES 4 wrote HANDOFF READY 11/27) carries this file on: same job, blocks named FIXES FIVE.
 # FIXES SIX (the chat answers to 'fixes 6', 11/28; FIXES 5 wrote HANDOFF READY 11/28) carries this file on: same job, blocks named FIXES SIX.
 # FIXES SEVEN (the chat answers to 'fixes 7', 12/2; FIXES 6 wrote HANDOFF READY 12/1) carries this file on: same job, blocks named FIXES SEVEN.
+# FIXES EIGHT (the chat answers to 'fixes 8', 12/4; the coordinator's VAMILY on FIXES 7's NEXT) carries this file on: same job, blocks named FIXES EIGHT.
+FIXES EIGHT (session_01GKDyuwTvfaUpCqmoLUEK4Z): 12/4 (a) LATEST -- BUILD 12/4zzs - THE OLD ORDER KEEPS THE FIELD (4887de8f4),
+BUILT, NOT YET SEEN. Record: records/BOHEMIA_FIXES_EIGHT_THE_WALK_DONE_12_4_26.md. Rules 480, 482, 495, 507, 510; 461(c) amended.
+(1) THE WALK IS DONE (about 90 steps of 578 s, main cb6701e27 to 184365410): of 1,342, ANSWERED 1,298 (GREEN 872, RED 426: 327
+  quarantined, 99 new), OVER THE WINDOW 44 (named, record s5), NEVER RAN 0; 16 quarantined ran green (CAN LIFT, record s4).
+  The book: records/BOHEMIA_FIXES_SEVEN_SUITE_DONE_12_2_26.jsonl. Two gates registered after it: THE BANDS KEEP CLEAR, THE PLACES
+  BESIDE A TOWN (not run).
+(2) THE WALK'S STEP AT THE ROOT (gates/bohemia_gates.py; SUITE HONESTY 36/0, A23 new): a cut writes {name, cut: secs} and the next
+  step sorts by it (6 a step became 15-30); a cut gate needs MORE than it ran and the OVER filter reads what is LEFT; with a cut line
+  a gate is judged by its time, not by starting twice. Box: 99% CPU at three browser slots, so never four.
+(3) MAIN'S REDS AT THE ROOT: OPTIMIZE LOOT (the spoils price never took rule 503's town size: engine/bohemia_spoils.js at.town; the
+  control reads 1,388 of 2,400 equal on the old one); WHO YOU HIRE FIGHTS + GEAR NEVER VANISHES (the door cut from the demo now gets
+  the demo head's engine modules, BohemiaMoneyWords among them; and the crew frame race, 2 in 3, read the closing frame; 21/0 x4);
+  THE WHY LINE + EVERY TYPE THROUGH A FIGHT (the Old Order in fight_reasons.json who and the fight's THEY_ARE; 20/0, E5 38 of 38).
+  VOTE card fixes8-the-old-order-keeps-the-field-12-4: the fight's own wipe card, before (the road crew) and now (the Old Order).
+(4) THE 99 CONFIRMED ALONE where the box allowed: 66 of 93 walked one at a time (35 red alone, by owner in record s6; 31 green
+  alone); results records/BOHEMIA_FIXES_EIGHT_CONFIRM_ALONE_12_4_26.jsonl; THE START SCREEN and TAPE AT EVERY STALL green alone.
+NEXT, IN THIS ORDER: (a) this lane's own: THE FOURTEEN EYES FOUND THREE F554 (the post's keeper and retinue lines cut on a phone,
+  'These want work. Look them ove') and F553 (YOUR PLACE's card says 'NO PLACE YET...' where it gave the block's reason; its plant
+  reads the same, so the card's flow moved: HOME BASE's YOUR PLACE IS EASY 11/27 first suspect), FIVE's one leg; (b) the 27 slow
+  ones not yet alone (record s6 names them; the confirm pass is record s7, one command); (c) hand the 35 to their owners as lines;
+  (d) PLUMBER: TWO FIGHTS AND TEN TOWNS is red on clean main 99dcbd226 (U1 there; L1/L2, then B1 770 of 768 MB on this tree: at
+  the edge of its budget, rule 507's), the 16 CAN LIFT, the 44 OVER THE WINDOW to their owners to split (BOSSES' next-three family
+  is sixteen rows of one file walking every boss before it both ways). FIXES 7's R5 'fill' is done by ECONOMY SEVEN 12/4
+  (BohemiaMoneyWords.fill). Never send_later or anything that waits on a tap.
+[bb Battle Brothers names who beat you on the defeat screen: a loss is to somebody]
+[analog horror: the card still said the road crew while the drones that took your men stood in the static]
+
 FIXES SEVEN (session_01GKDyutnRK2T4aUciziMMCV): 12/2 (b) LATEST -- BUILD 12/2q - THE FIELDS ON THE MAP (f15632b2d), BUILT, NOT YET SEEN, on
 12/2n THE CHASE WALKS ON (8a3c26a0a, LIVE, pages SUCCESS). Record sections 5 to 7. (1) A WALK IN STEPS, in the runner (c4e3dcdba;
 SUITE HONESTY 31/0, A22 planted): BOHEMIA_SUITE_STEP=520 + BOHEMIA_SUITE_DONE + BOHEMIA_SUITE_TIMES, one command a step (record s5).
