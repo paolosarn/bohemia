@@ -11465,7 +11465,11 @@ def _run_all(fast, strict, only=None, dry=False, shard=None, pure=False, lenient
         except Exception:
             pass
         print('  BOHEMIA_SUITE_DONE: %d gates already answered in %s, not run again' % (len(DONE_NAMES), DONE_FILE), flush=True)
-    OVER = sorted(n for n, c in STARTS.items() if c >= 2 and n not in DONE_NAMES)
+    # started twice with no answer is OVER THE WINDOW only when no step wrote how long it ran (a start with no cut line: the step
+    # itself was killed). A gate with a cut line is judged by its time, below (FIXES EIGHT 12/4, measured: EVERY JOB KIND was cut at
+    # 244 s and 306 s, each time started late in a step, and the count named it over a window it may well fit; each retry starts
+    # only with more left than its last cut, so its time only climbs, and past what a step has left it is OVER by the filter)
+    OVER = sorted(n for n, c in STARTS.items() if c >= 2 and n not in DONE_NAMES and n not in CUTS)
     if os.environ.pop('BOHEMIA_SUITE_STEP_PLANT_OLD', None):
         OVER = []   # SUITE HONESTY A22's plant: the old way, a start not remembered (a cut gate is started again, for ever)
     TIMES = {}
