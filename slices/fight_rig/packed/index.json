@@ -223,6 +223,12 @@
 "fill": 0.203,
 "packedMB": 4.26
 },
+"boss_soil_0.webp": {
+"bytes": 314908,
+"decodedMB": 18.86,
+"fill": 0.278,
+"packedMB": 5.96
+},
 "boss_surveyor_0.webp": {
 "bytes": 293304,
 "decodedMB": 18.86,
@@ -1575,8 +1581,8 @@
 }
 },
 "totals": {
-"decodedMB": 5189.9,
-"packedMB": 1077.4,
-"sheets": 262
+"decodedMB": 5208.8,
+"packedMB": 1083.4,
+"sheets": 263
 }
 }

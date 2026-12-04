@@ -1,0 +1,51 @@
+[
+ {
+  "id": "soil_0",
+  "gang": "Soil",
+  "heritage": "hispanic",
+  "tone": "bronze",
+  "skin": [
+   "skin_mid",
+   2
+  ],
+  "hair_cut": "COMB OVER",
+  "hair": [
+   "tape_grey",
+   1
+  ],
+  "face": {
+   "face.len": 29,
+   "face.craniumH": 7,
+   "face.cheekW": 37,
+   "face.jawW": 34,
+   "face.chinW": 20,
+   "mouth.w": 14,
+   "nose.w": 5,
+   "face.browY": 2
+  },
+  "face_name": "BULLDOG",
+  "facial_hair": "STUBBLE",
+  "stubble": true,
+  "legs": "WIDE PLEAT TROUSER",
+  "feet": "WHITE SNEAKERS",
+  "kit": [
+   "LEATHER BELT"
+  ],
+  "type": "Soil",
+  "top": "BONE TURTLENECK",
+  "coat": "OLIVE VEST",
+  "eyewear": "FACE GREY WRAPAROUNDS",
+  "pieces": [
+   "soil_iron",
+   "soil_pin",
+   "soil_towel"
+  ],
+  "dials": {
+   "height": 0.1,
+   "belly": 0.5,
+   "shoulders": 0.2,
+   "hips": 0.3
+  },
+  "boss": "THE SOIL"
+ }
+]

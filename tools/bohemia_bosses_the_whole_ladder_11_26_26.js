@@ -180,6 +180,7 @@ const say = (s) => console.log(s);
       R.board = !!ff; let res = null;
       if (ff) {
         R.him = await ff.evaluate(() => { const u = FIGHT.S.units.filter(u => u.side === 'them' && u.boss)[0]; return u ? u.name : null; }).catch(() => null);
+        R.himLook = await ff.evaluate(() => { const u = FIGHT.S.units.filter(u => u.side === 'them' && u.boss)[0]; return u ? (u.look || null) : null; }).catch(() => null);   /* BOSSES 12/4: the body he fights in */
         R.us0 = await ff.evaluate(() => FIGHT.S.units.filter(u => u.side !== 'them').length).catch(() => null);
         R.them0 = await ff.evaluate(() => FIGHT.S.units.filter(u => u.side === 'them').length).catch(() => null);
         await snap(n, 'd_fight_open');

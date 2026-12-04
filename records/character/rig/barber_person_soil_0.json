@@ -1,0 +1,41 @@
+{
+ "cut": "PERSON soil_0",
+ "tag": "person_soil_0",
+ "bank": {
+  "kind": "person",
+  "gang": "Soil"
+ },
+ "worn_by": "Soil, rolled",
+ "model": "records/character/rig/barber_person_soil_0.glb",
+ "body": "records/character/rig/person_soil_0.glb (the mannequin in None)",
+ "zcap": 1.0,
+ "head": "PORTRAIT's starred head (tools/bohemia_portrait_the_head_from_the_model.py, imported)",
+ "bone": "Skeleton_neck_joint_2",
+ "hair_palette": [
+  "tape_grey",
+  1
+ ],
+ "hair_rgb": [
+  102,
+  99,
+  96
+ ],
+ "skin_rgb": [
+  168,
+  112,
+  76
+ ],
+ "model_top_m": 1.6045,
+ "body_top_m": 1.5283,
+ "real_height_for_rig": 1.8058,
+ "pieces": {
+  "barber_comb_over_ring": 97330,
+  "h2_comb_over_thin": 11277,
+  "barber_comb_over_strands": 8274,
+  "face_grey_wraparounds_lens": 2066,
+  "face_grey_wraparounds_rim": 248,
+  "face_grey_wraparounds_arm_l": 88,
+  "face_grey_wraparounds_arm_r": 88,
+  "person_soil_0_turtle": 6528
+ }
+}

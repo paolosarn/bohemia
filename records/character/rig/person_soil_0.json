@@ -1,0 +1,289 @@
+{
+ "look": "PERSON_SOIL_0",
+ "shape": "person_soil_0: THE SOIL: the man who keeps the greens; grey wraparounds, a comb-over, an olive golf vest over a bone mock-neck, wide pleated trousers, white golf shoes, the seven iron, the pin's flag across his back, a towel on his belt, his own skin skin_mid 2, BONE TURTLENECK under OLIVE VEST",
+ "worn": {
+  "hair": "TEMPLE TAPER",
+  "base": "BONE TURTLENECK",
+  "outer": "OLIVE VEST",
+  "legs": "WIDE PLEAT TROUSER",
+  "feet": "WHITE SNEAKERS",
+  "waist": "LEATHER BELT",
+  "outfit": [
+   "OLIVE VEST worn open to the neck",
+   "the turtleneck's hem below the vest"
+  ]
+ },
+ "dials": {
+  "height": 0.1,
+  "belly": 0.5,
+  "shoulders": 0.2,
+  "hips": 0.3
+ },
+ "layers": {
+  "base": {
+   "under": "VEST",
+   "hem_drop": 0.04
+  },
+  "mid": {},
+  "outer": {
+   "lift": 0.0039,
+   "open": true,
+   "ohw": 0.056,
+   "collar_z": 1.115,
+   "fo_add": 0.25
+  }
+ },
+ "model": "records/character/rig/person_soil_0.glb",
+ "from_body": "reference/models/khronos/CesiumMan.glb",
+ "body_top_m": 1.5283,
+ "model_top_m": 1.6045,
+ "real_height_m": 1.7286,
+ "real_height_for_rig": 1.8148,
+ "meshes": {
+  "Cesium_Man": 3273,
+  "person_soil_0_shoe": 3500,
+  "person_soil_0_shirt": 79720,
+  "person_soil_0_cuffs": 2048,
+  "person_soil_0_tail": 2016,
+  "person_soil_0_coat": 22718,
+  "person_soil_0_lapels": 396,
+  "person_soil_0_soil_grip": 20,
+  "person_soil_0_soil_shaft": 16,
+  "person_soil_0_soil_hosel": 20,
+  "person_soil_0_soil_head": 8,
+  "person_soil_0_soil_pole": 20,
+  "person_soil_0_soil_pole_foot": 20,
+  "person_soil_0_soil_flag": 8,
+  "person_soil_0_soil_pin_strap": 1792,
+  "person_soil_0_soil_towel": 8,
+  "person_soil_0_soil_grommet": 20,
+  "person_soil_0_trouser": 43706,
+  "person_soil_0_sole_1": 242,
+  "person_soil_0_midsole_1": 242,
+  "person_soil_0_sole_0": 242,
+  "person_soil_0_midsole_0": 242,
+  "person_soil_0_tongue_1": 98,
+  "person_soil_0_laces_1": 200,
+  "person_soil_0_heel_1": 90,
+  "person_soil_0_tongue_0": 98,
+  "person_soil_0_laces_0": 200,
+  "person_soil_0_heel_0": 90,
+  "person_soil_0_leather_belt": 1792,
+  "person_soil_0_leather_belt_buckle": 34,
+  "person_soil_0_hair": 17968,
+  "person_soil_0_hand_L": 392,
+  "person_soil_0_hand_R": 392
+ },
+ "materials": {
+  "Cesium_Man-effect": [
+   0.8,
+   0.8,
+   0.8
+  ],
+  "person_soil_0_coat": [
+   0.0666,
+   0.0823,
+   0.0262
+  ],
+  "person_soil_0_cuffs": [
+   0.3763,
+   0.3231,
+   0.2086
+  ],
+  "person_soil_0_eyes": [
+   0.0212,
+   0.0103,
+   0.008
+  ],
+  "person_soil_0_hair": [
+   0.0194,
+   0.0116,
+   0.008
+  ],
+  "person_soil_0_heel_0": [
+   0.4179,
+   0.3916,
+   0.3372
+  ],
+  "person_soil_0_heel_1": [
+   0.4179,
+   0.3916,
+   0.3372
+  ],
+  "person_soil_0_laces_0": [
+   0.4179,
+   0.3916,
+   0.3372
+  ],
+  "person_soil_0_laces_1": [
+   0.4179,
+   0.3916,
+   0.3372
+  ],
+  "person_soil_0_lapels": [
+   0.0262,
+   0.0331,
+   0.0116
+  ],
+  "person_soil_0_leather_belt": [
+   0.1301,
+   0.0513,
+   0.016
+  ],
+  "person_soil_0_leather_belt_buckle": [
+   0.2423,
+   0.1022,
+   0.0331
+  ],
+  "person_soil_0_midsole_0": [
+   0.9131,
+   0.8879,
+   0.8228
+  ],
+  "person_soil_0_midsole_1": [
+   0.9131,
+   0.8879,
+   0.8228
+  ],
+  "person_soil_0_shirt": [
+   0.3763,
+   0.3231,
+   0.2086
+  ],
+  "person_soil_0_shoe": [
+   0.6654,
+   0.6308,
+   0.5583
+  ],
+  "person_soil_0_shoes": [
+   0.6654,
+   0.6308,
+   0.5583
+  ],
+  "person_soil_0_skin": [
+   0.3916,
+   0.162,
+   0.0723
+  ],
+  "person_soil_0_soil_flag": [
+   0.305,
+   0.0212,
+   0.0144
+  ],
+  "person_soil_0_soil_flag_fold": [
+   0.1384,
+   0.013,
+   0.0103
+  ],
+  "person_soil_0_soil_grip": [
+   0.0116,
+   0.0116,
+   0.0116
+  ],
+  "person_soil_0_soil_grommet": [
+   0.305,
+   0.2159,
+   0.0612
+  ],
+  "person_soil_0_soil_head": [
+   0.2874,
+   0.2874,
+   0.2705
+  ],
+  "person_soil_0_soil_head_grooves": [
+   0.117,
+   0.1221,
+   0.1274
+  ],
+  "person_soil_0_soil_head_rust": [
+   0.162,
+   0.0648,
+   0.0273
+  ],
+  "person_soil_0_soil_hosel": [
+   0.117,
+   0.1221,
+   0.1274
+  ],
+  "person_soil_0_soil_pin_strap": [
+   0.0176,
+   0.0168,
+   0.0152
+  ],
+  "person_soil_0_soil_pole": [
+   0.552,
+   0.3515,
+   0.0252
+  ],
+  "person_soil_0_soil_pole_foot": [
+   0.0612,
+   0.0612,
+   0.0612
+  ],
+  "person_soil_0_soil_pole_white": [
+   0.6172,
+   0.5906,
+   0.5271
+  ],
+  "person_soil_0_soil_shaft": [
+   0.4793,
+   0.491,
+   0.5029
+  ],
+  "person_soil_0_soil_shaft_dk": [
+   0.117,
+   0.1221,
+   0.1274
+  ],
+  "person_soil_0_soil_towel": [
+   0.6724,
+   0.6445,
+   0.5776
+  ],
+  "person_soil_0_soil_towel_dirt": [
+   0.3916,
+   0.3515,
+   0.2542
+  ],
+  "person_soil_0_soil_towel_stripe": [
+   0.0482,
+   0.1384,
+   0.0423
+  ],
+  "person_soil_0_sole_0": [
+   0.0232,
+   0.0212,
+   0.0194
+  ],
+  "person_soil_0_sole_1": [
+   0.0232,
+   0.0212,
+   0.0194
+  ],
+  "person_soil_0_tail": [
+   0.3763,
+   0.3231,
+   0.2086
+  ],
+  "person_soil_0_tongue_0": [
+   0.6654,
+   0.6308,
+   0.5583
+  ],
+  "person_soil_0_tongue_1": [
+   0.6654,
+   0.6308,
+   0.5583
+  ],
+  "person_soil_0_trouser": [
+   0.0595,
+   0.0648,
+   0.0802
+  ],
+  "person_soil_0_trousers": [
+   0.0595,
+   0.0648,
+   0.0802
+  ]
+ }
+}

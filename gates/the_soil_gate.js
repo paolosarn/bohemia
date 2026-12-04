@@ -1,9 +1,10 @@
 #!/usr/bin/env node
 /* BOHEMIA -- BOSSES gate, 11/29, the routine 'BOSSES: 19 and up, each a building' (rules 482, 493, 495, 497: 'bosses 19 and up toward
    the 60, each found by a sign, each handing a verb, and each beaten boss opening his building at his place'). THE SOIL, the ladder's
-   20th and act two's first. Records: records/BOHEMIA_BOSSES_THE_SOIL_11_29_26.md.
+   20th (rule 510, 12/4: ONE ACT; the ladder is one ladder). Records: records/BOHEMIA_BOSSES_THE_SOIL_11_29_26.md,
+   records/BOHEMIA_BOSSES_THE_SOIL_HIS_OWN_BODY_12_4_26.md.
 
-     D1  his rows: WORLD TWO's map row (his sign, act two) after THE MIDWIFE's; his boss row (his place, his verb SOW, his fairways, a
+     D1  his rows: WORLD TWO's map row (his sign) after THE MIDWIFE's; his boss row (his place, his verb SOW, his fairways, a
          lair a named prize guards); YOUR FIELDS in his place's table, earned by SOW alone, its cost and give, ECONOMY's worth, the lot
          catalogue's row; his pictures on disk (his clubhouse and his fairway before and after, the seed tray, SOW's icon)
      W1  played for real on the demo upright (the nineteen before him found by their signs and felled the map's own way): found by his
@@ -11,6 +12,8 @@
      V1  his verb: at his place the phone's band is SOW, a tap on it puts FOOD in the wagon
      R1  his ground: a stop on one of his fairways picks FOOD (once a day a field)
      B1  his building: the home engine's own locks, read from the bosses beaten, open YOUR FIELDS (and it was shut before him: D1)
+     H1  HIS OWN BODY (12/4): his row's look is his own model on the fight's sheet (kind 'boss', own_kit, his pieces), his face on the
+         bosses' strip and in PORTRAIT's manifest, and in the walked fight the boss on the board wears it (never a crowd stand-in)
    Planted fails for each. One phone, under ten minutes, in the foreground. */
 'use strict';
 const path = require('path'), fs = require('fs'), os = require('os'), cp = require('child_process');
@@ -21,7 +24,7 @@ const J = f => JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8'));
 const MAP = J('records/target/bb/boss_map.json').bosses, ROWS = J('records/target/bb/boss_act_one.json').bosses;
 const HB = J('records/target/bb/home_base.json'), HW = J('records/target/bb/home_worth.json').earned.value, W = J('records/target/bb/weapons.json').rows;
 const LB = fs.readFileSync(path.join(ROOT, 'engine/bohemia_lotbuild.js'), 'utf8');
-console.log('\nTHE SOIL (the ladder\'s 20th, act two\'s first; rule 497)\n');
+console.log('\nTHE SOIL (the ladder\'s 20th; rules 497, 510)\n');
 
 const pics = ['clubhouse_before_0', 'clubhouse_after_0', 'fairway_before_0', 'fairway_after_0', 'seedtray_0'].map(k => 'slices/boss_places/' + k + '.png').concat(['slices/boss_places/hand_sow.png']);
 const D1 = (mapRows, rows, hb) => {
@@ -54,6 +57,14 @@ ok('P4 planted: a fairway that gave nothing turns R1 red', !R1(A && Object.assig
 const B1 = a => !!a && a.locks && a.locks.field && a.locks.field.open && a.locks.field.by === 'boss';
 ok('B1 his building: the home engine opens YOUR FIELDS from the bosses beaten', B1(A), A && A.locks ? JSON.stringify(A.locks.field) : 'not walked');
 ok('P5 planted: FIELDS still shut turns B1 red', !B1(A && Object.assign({}, A, { locks: { field: { open: false } } })), 'shut');
+const RIG = J('slices/fight_rig/fight_rig.json'), FACES = J('records/target/portrait/crew/BOHEMIA_CREW_FACES.json').faces;
+const H1 = (rows, walked) => { const r = rows.filter(b => b.n === 'THE SOIL')[0], lk = r && r.boss.look, L = lk && RIG.looks[lk];
+  const strip = (RIG.faces.more || []).filter(m => m.file === 'faces_bosses.webp')[0];
+  return !!L && L.kind === 'boss' && L.boss === 'THE SOIL' && L.own_kit === true && fs.existsSync(path.join(ROOT, 'slices/fight_rig', L.file))
+    && !!strip && strip.order.indexOf(lk) >= 0 && !!FACES[lk] && FACES[lk].boss === true && !!walked && walked.himLook === lk; };
+ok('H1 his own body: his row\'s look is his own model (own kit), his face on the bosses\' strip and in the portraits, and the boss on the walked board wears it', H1(ROWS, x),
+  x ? 'row ' + (ROWS.filter(b => b.n === 'THE SOIL')[0] || {}).boss.look + ', board ' + x.himLook : 'not walked');
+ok('P6 planted: a crowd stand-in on his row (person_trades_1) turns H1 red', !H1(ROWS.map(b => b.n === 'THE SOIL' ? Object.assign({}, b, { boss: Object.assign({}, b.boss, { look: 'person_trades_1' }) }) : b), x && Object.assign({}, x, { himLook: 'person_trades_1' })), 'person_trades_1');
 try { fs.rmSync(out, { recursive: true, force: true }); } catch (e) {}
 console.log('\nTHE SOIL: ' + pass + ' passed, ' + fail + ' failed');
 process.exit(fail ? 1 : 0);

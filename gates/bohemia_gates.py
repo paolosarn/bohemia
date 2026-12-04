@@ -8911,11 +8911,13 @@ GATES = [
      "boss who fights, his men rising with the company (slices/bohemia_bosses.js risesFor): none a sure win, each costs men (S1); a fresh "
      "crew meets him as he stood (S2); at strength 201 each of bosses 1 to 9 stands with more than his crew (S3). Planted fails. about 3 min", True),
     ('THE SOIL', ['node', 'gates/the_soil_gate.js'],
-     "BOSSES gate, 11/29, the routine 'BOSSES: 19 and up, each a building' (rules 482, 493, 497): THE SOIL, the ladder's 20th and act two's "
-     "first: his rows, YOUR FIELDS earned by his SOW alone (home_base.json unlocks, ECONOMY's worth, the lot catalogue), his pictures (D1); "
+     "BOSSES gate, 11/29, the routine 'BOSSES: 19 and up, each a building' (rules 482, 493, 497, 510): THE SOIL, the ladder's 20th: his "
+     "rows, YOUR FIELDS earned by his SOW alone (home_base.json unlocks, ECONOMY's worth, the lot catalogue), his pictures (D1); "
      "played for real on the demo upright, the nineteen before him found by their signs the map's own way: found, fought to LEAVE, his map "
      "changed (W1); the phone's band is SOW at his place and a real tap puts FOOD in the wagon (V1); a stop on his fairway picks FOOD (R1); "
-     "the home engine opens YOUR FIELDS from the bosses beaten (B1). Planted fails. about 7 min", True),
+     "the home engine opens YOUR FIELDS from the bosses beaten (B1); BOSSES 12/4: HIS OWN BODY, his row's look his own model (own kit), "
+     "his face on the bosses' strip and in the portraits, and the boss on the walked board wears it, never a crowd stand-in (H1). Planted "
+     "fails. about 7 min", True),
     ('THE LAIRS ARE WORTH IT', ['node', 'gates/the_lairs_are_worth_it_gate.js'],
      "BOSSES gate, 11/28, rules 493(c)(d) (the routine 'BOSSES: the lairs worth it': EYES 2 measured five killers at 0 to 100 of 100 "
      "across the lairs): EYES' five killers at their best (level 14, the late kit, EYES' own tool) against the nine lairs as the map hands "

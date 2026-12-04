@@ -1903,7 +1903,7 @@
     "hand": {
      "name": "HER BAG",
      "pic": "hand_deliver.png",
-     "line": "DELIVER: BESIDE A HOUSE WHERE A BIRTH IS COMING, ONCE A DAY. THE FIRST ONE CLOSES ACT ONE IF SOMEBODY SPEAKS FOR YOU.",
+     "line": "DELIVER: BESIDE A HOUSE WHERE A BIRTH IS COMING, ONCE A DAY.",
      "person": {
       "name": "THE MIDWIFE",
       "look": "person_woman_1"
@@ -1930,9 +1930,8 @@
   {
    "n": "THE SOIL",
    "quiet": true,
-   "act": 2,
    "words": "rule 454(a): a name and one line at most, draft; rule 455: the line is two words, scary first",
-   "note": "BOSSES 11/29 (the routine 'BOSSES: 19 and up, each a building'; records/BOHEMIA_BOSSES_THE_SOIL_11_29_26.md): the ladder's 20th and act two's first (records/BOHEMIA_THE_BOSS_LADDER_v7_8_7_26.md: THE SOIL holds the golf courses, irrigation already in the ground; THE LOCK: your population is capped by food; besting him: farm the fairways, strip-fields on the dogleg ghosts, greens as seedbeds). WHILE HE STANDS his greens are fenced and his sprinklers run on grass nobody eats while the valley goes hungry; WHEN HE FALLS each fairway is a strip-field anybody can pick, and SOW and YOUR FIELDS are yours (rule 497).",
+   "note": "BOSSES 11/29 (the routine 'BOSSES: 19 and up, each a building'; records/BOHEMIA_BOSSES_THE_SOIL_11_29_26.md): the ladder's 20th (act two's first in the ladder's own file; rule 510, 12/4: ONE ACT, so he is the twentieth boss of one ladder and his row carries no act) (records/BOHEMIA_THE_BOSS_LADDER_v7_8_7_26.md: THE SOIL holds the golf courses, irrigation already in the ground; THE LOCK: your population is capped by food; besting him: farm the fairways, strip-fields on the dogleg ghosts, greens as seedbeds). WHILE HE STANDS his greens are fenced and his sprinklers run on grass nobody eats while the valley goes hungry; WHEN HE FALLS each fairway is a strip-field anybody can pick, and SOW and YOUR FIELDS are yours (rule 497).",
    "place": {
     "name": "THE CLUBHOUSE",
     "art": "clubhouse",
@@ -1945,7 +1944,7 @@
     "hp_x": 1.8,
     "weapon": "The Seven Iron",
     "shield": null,
-    "look": "person_trades_1",
+    "look": "boss_soil_0",
     "says": "Keep off."
    },
    "crew": [
