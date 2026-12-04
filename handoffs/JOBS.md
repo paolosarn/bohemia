@@ -1,5 +1,35 @@
 # JOBS (one file per lane, written only by JOBS; newest block on top)
 
+HANDOFF READY (session_01GKDyurypcBjRzYDozkTNhu, JOBS 4, the 506 round shipped, 12/4): a fresh JOBS opens on this block.
+LIVE: BUILD 12/4zb - YOUR NAME GROWS AT BATTLE BROTHERS PACE (content 7047016c1, card on the next commit). VOTE
+jobs4-your-name-at-battle-brothers-pace-12-4 (STAND-IN: Caravans' board on the phone at 0 and 1,100 FOLLOWERS). Record
+records/BOHEMIA_JOBS_FOUR_RENOWN_AT_BATTLE_BROTHERS_PACE_12_4_26.md (sections 1 Battle Brothers' scripts read, 5 the findings).
+- 506(e) DONE: renown.json gains = the wiki's table exactly (+25 job, -25 poorly, -75 failed, -100 dropped, -200 sold out, +5 a fight,
+  +10 a place IN PLACE OF the 5, -15 any fight not won he lives through, +100 an ambition, day -3 moved here from job_clout.json).
+  engine/bohemia_renown.js fightEnd/gain (fightWon is gone); the map's hook reads FIGHT_AT_PLACE (cityHandOver stamps msg.place: a
+  seat taken, a job's place leg, a camp cleared); soldOut in job_kinds for choices marked betray in BOHEMIA_JOB_KINDS.json; head-paid
+  camp and patrol are done whole. From his seat: a real job card +30, gained +30. PROFESSIONALS after 38 jobs (BB 39), was 9.
+- 506(b) DONE: job_clout.json needs.fortress 1050 every skull, kinds (siege, root-out 1500), beasts (BESTIARY 'from': unhold 700,
+  serpent 450), big_houses 'fortress', words (draft). A big house posts only its bosses' work (news and raid too), no rule-335 last
+  job, one at a time (shelf counts 1/2/1, town_clock, baker); the keeper's refusal and THE BOSSES TALK AT 1050 on the town screen.
+  The valley's pass counts only kinds this company can be offered and turns its order each window: all nine by day 4 on the demo.
+- GATES (foreground, green at ship): THE NAME AT BATTLE BROTHERS PACE 14/0 (new: table, engine, hooks, deal, planted, phone), EVERY
+  FIGHT WON COUNTS 5/0, A NAME FADES 4/0 (its walk reads a town now: Caravans is shut), CLOUT IS FOLLOWERS 4/0, THE BOARDS ALWAYS HAVE
+  WORK 24/0 (a shut big house says why), THE JOBS RUN OUT 14/0, THE KINDS HE MEETS 7/0, THE ROUND OF THE TOWNS 8/0, THE TOWN'S BOOK
+  files 10/0, THE NEW KINDS files 6/0 (its N4 red on main since 12/2, re-aimed), DROP A JOB IN THE TOWN 9/0, A JOB HAS ONE DOOR 4/0,
+  THE WORK SPANS HIS STRENGTH 6/0, GET IT BACK 6/0, THE NIGHT THE TURN AND THE BID files 7/0, DEMO BUILD 25/0, DEMO IS CURRENT 16/0.
+  NOT RUN: THE NEW KINDS and THE TOWN'S BOOK browser legs, THE ROAD AND THE LINE, EVERY FOE AGREES. RED ON MAIN, NOT THIS LANE'S:
+  PATCH LAYERS R2 (the fight page) and R5 ('fill').
+- NEXT, in order: (1) the old NEXT stands: 493(c) THE COMPANY'S NEXT GOAL on the phone from a face (ambitions are Battle Brothers'
+  renown spine: +100 each, 'Make Nobles Aware' at 800 and two ambitions; ours pays only through ctAmbitionBark). (2) the map's town
+  plate NEW WORK beside WORLD 19's NEW MEN (ask WORLD 19). (3) the rest of Battle Brothers' hunts, one per lab beast. (4) the forks for
+  the coordinator in the record s5: renown below zero (BB -500 to 0; ours floors at 0 as FOLLOWERS), the minstrel on losses, BB's pay
+  by renown x1.35 to x2.6 against ours x1 to x4.5 (TUNING), Grok ASK 53 item 3: Battle Brothers holds ONE active contract (ours two,
+  rule 51). (5) measure: THE BOARDS ALWAYS HAVE WORK B1 read 1 person on three shut big houses; a probe of the same door read 0.
+  (6) 497(b) the line fits the lookout; GAP 3 draw him out, GAP 4 the dirty work.
+[bb Battle Brothers' tactical_state.nut pays a place's +10 in place of the fight's +5, and noble_faction.nut holds one contract, the next three days on.]
+[analog horror: the elder at the big house says it without looking up, the bosses' door shut behind him.]
+
 HANDOFF READY (session_01GKDyuvYwFm1XPbmozBV8Sr, JOBS 3, context heavy after the 504 round's merges, 12/2): a fresh JOBS opens on this
 block and the JOBS 3 block under it. LIVE: BUILD 12/2p - THE JOBS RUN OUT (build 3bf99c655, card on 78f26ed20).
 - THE ROUND ADDED (the coordinator's routine, 12/1 23:36; read VAMILY rule 506 whole): 504(d) is DONE (12/2p). OPEN, in this order:
