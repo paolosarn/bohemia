@@ -11,9 +11,10 @@
        (the same man, the same frame of his idle as near as the page gives it);
      - THE OUTLINE: one cell of each staged man's sheet drawn plain and drawn stained, alpha against alpha (the stain never leaves
        his pixels) and how many of his pixels it reddened;
+     - THE FACE: each staged man's card face (drawPortrait, 144 px) whole and hurt: how many of its pixels the blood changed;
      - the cache: cells made, held, MB; and every page error.
    node tools/bohemia_fight_screen_the_hurt_shows.js <out> [night]      HURT_PLANT=1: the fight served with the stain never laid
-   (hurtOf hands back the sheet as it was), so the gate can see itself fail. CPU=4: the frames timed at a phone's speed too.
+   (hurtOf hands back the sheet as it was, faceBlood draws nothing), so the gate can see itself fail. CPU=4: the frames timed at a phone's speed too.
    Writes <out>/hurt.json and <out>/shots/*.png.
    ========================================================================== */
 'use strict';
@@ -48,7 +49,7 @@ const BENCH = !!process.env.BENCH, CPU = +(process.env.CPU || 4);
   const d = await open({ file: 'BOHEMIA_FIGHT.html', bare: true, profile: 'phone_portrait', arm });
   const errs = []; d.page.on('pageerror', e => errs.push(String(e && e.message || e)));
   await d.page.waitForFunction(() => typeof FIGHT_UI !== 'undefined' && FIGHT_UI.board && FIGHT.S && FIGHT.S.round, null, { timeout: 90000 });
-  if (process.env.HURT_PLANT) await d.page.evaluate(() => { hurtOf = function (v, s) { return s; }; });   /* the page's own binding */
+  if (process.env.HURT_PLANT) await d.page.evaluate(() => { hurtOf = function (v, s) { return s; }; faceBlood = function () {}; });   /* the page's own bindings */
   await d.page.waitForTimeout(2500);
   const frames = (n) => d.page.evaluate((n) => new Promise(r => { let k = 0; const f = () => (++k >= n ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); }), n);
   if (BENCH) { await bench(d, frames, errs); return; }
@@ -99,6 +100,15 @@ const BENCH = !!process.env.BENCH, CPU = +(process.env.CPU || 4);
     for (let i = 0; i < a.length; i += 4) { if (a[i + 3] !== b[i + 3]) alphaOff++; if (a[i + 3] > 0) { his++; if (a[i] !== b[i] || a[i + 1] !== b[i + 1] || a[i + 2] !== b[i + 2]) reddened++; } }
     return { id, lv, alphaOff, reddened, his };
   }).filter(Boolean), ids);
+  /* THE FACE: each staged man's card face (the fight's own drawPortrait, 144 px), whole and hurt, the blood on his face only */
+  W.faces = await d.page.evaluate((list) => list.map(s => { const v = FIGHT.byId(s.id); if (!v) return null; const hp = v.hp;
+    const face = (f) => { v.hp = Math.max(1, Math.round(v.hpMax * f)); const c = document.createElement('canvas'); c.width = c.height = 144; drawPortrait(c.getContext('2d'), v, 144, true); return c; };
+    const a = face(1), b = face(s.f); v.hp = hp;
+    const A = a.getContext('2d').getImageData(0, 0, 144, 144).data, B = b.getContext('2d').getImageData(0, 0, 144, 144).data; let changed = 0, red = 0;
+    for (let i = 0; i < A.length; i += 4) { if (A[i] !== B[i] || A[i + 1] !== B[i + 1] || A[i + 2] !== B[i + 2]) { changed++; if (B[i] > B[i + 1] * 2) red++; } }
+    return { name: s.name, side: s.side, f: s.f, lv: hurtLevel(Object.assign({}, v, { hp: Math.max(1, Math.round(v.hpMax * s.f)) })), changed, red, whole: a.toDataURL('image/png'), hurt: b.toDataURL('image/png') }; }).filter(Boolean), staged);
+  W.faces.forEach(f => { for (const k of ['whole', 'hurt']) { fs.writeFileSync(path.join(OUT, 'shots', 'face_' + f.side + '_' + f.name.replace(/\W+/g, '') + '_' + Math.round(f.f * 100) + '_' + k + '.png'), Buffer.from(f[k].split(',')[1], 'base64')); delete f[k]; } });
+  log('faces', JSON.stringify(W.faces));
   /* the frame's cost at the far stop, hurt against whole (the men's drawing, the glass's own loop) */
   W.held = await d.page.evaluate(() => Object.assign(hurtHeld(), { pics: window.FIGHT_PICS ? window.FIGHT_PICS() : null }));
   W.errs = errs;

@@ -8276,6 +8276,33 @@ function hurtDraw(ctx, d0, Hs, a) {
   const c = hurtCell(Hs, sx, sy, sw, sh, Math.round((at.fx - dx) * kx), Math.round((at.fy - dy) * ky), Math.round(at.hD * Math.abs(ky)));
   d0.call(ctx, c, 0, 0, sw, sh, dx, dy, dw, dh);
 }
+/* AND ON HIS FACE (FIGHT SCREEN 6 12/4): Battle Brothers' bust in its bar is the man's own layers, the injury layer with them, so the
+   face you are looking at bleeds when the man does. The face on his card (and the phone's card, a copy of it), on the bell, the veteran
+   and the crew's call: at bloodied a split at the brow that runs down the cheek, at soaked the mouth and the other side too; whole art
+   pixels (a portrait pixel S/48), the gore's reds, one of four by his id; laid only on his face, never on the frame's ground (bg: the
+   ground's colour, a pixel within 10 of it is ground). Drawn once a change: the card's face key carries his level. */
+function faceBlood(g, S, lv, seed, bg) {
+  if (!lv || !(S > 8)) return;
+  const k = Math.max(1, Math.round(S / 48)), n = Math.ceil(S / k), side = seed & 1 ? -1 : 1, col = GORE_COL.blood;
+  const T = document.createElement('canvas'); T.width = T.height = S;
+  const t = T.getContext('2d'), r = mulberry(seedOf('face:' + seed));
+  const at = function (fx, fy) { return [Math.round((.5 + (fx - .5) * side) * n), Math.round(fy * n)]; };
+  const dot = function (x, y, cl) { t.fillStyle = cl; t.fillRect(x * k, y * k, k, k); };
+  const blot = function (fx, fy, rr) { const p = at(fx, fy);
+    for (let y = -rr - 1; y <= rr + 1; y++) for (let x = -rr - 1; x <= rr + 1; x++) { const d = Math.sqrt(x * x + y * y * 1.2);
+      if (d <= rr * (.6 + r() * .55)) dot(p[0] + x, p[1] + y, d < rr * .5 ? HURT_WET : col[Math.floor(r() * col.length)]); } };
+  const run = function (fx, fy, len) { const p = at(fx, fy); let x = p[0]; for (let i = 0; i < len; i++) { dot(x, p[1] + i, i < len - 1 ? HURT_WET : col[0]); if (r() < .2) x += r() < .5 ? -1 : 1; } };
+  blot(.64, .30, 3); run(.62, .33, 8 + Math.floor(r() * 5)); blot(.58, .52, 2);
+  if (lv >= 2) { blot(.5, .74, 3); run(.47, .76, 6); blot(.34, .36, 3); run(.35, .39, 7 + Math.floor(r() * 5)); blot(.7, .62, 2); }
+  const P = g.getImageData(0, 0, S, S), B = t.getImageData(0, 0, S, S), p = P.data, b = B.data;
+  for (let i = 0; i < p.length; i += 4) {
+    const a = b[i + 3] / 255; if (!a || p[i + 3] < 8) continue;
+    if (Math.abs(p[i] - bg[0]) + Math.abs(p[i + 1] - bg[1]) + Math.abs(p[i + 2] - bg[2]) <= 10) continue;   /* the frame's ground, not his face */
+    const w = a * .9; p[i] = Math.round(b[i] * w + p[i] * (1 - w)); p[i + 1] = Math.round(b[i + 1] * w + p[i + 1] * (1 - w)); p[i + 2] = Math.round(b[i + 2] * w + p[i + 2] * (1 - w));
+  }
+  g.putImageData(P, 0, 0);
+  T.width = T.height = 0;
+}
 function hurtHeld() { return { cells: HURT.cells.size, mb: +(HURT.bytes / 1048576).toFixed(1), peak: +(HURT.peak / 1048576).toFixed(1), made: HURT.made, dropped: HURT.dropped }; }
 /* THE PICTURES' METER (MB decoded): every sheet the fight holds, by kind: the men's look and gun sheets (body), the held, melee and
    carried sheets (pose), the night's cells, the whole night sheets kept (the machine's chip only), and the ground's pictures */
@@ -13010,6 +13037,7 @@ function drawPortrait(g, v, S, lit) {
       g.globalCompositeOperation = 'source-over'; g.drawImage(g.canvas, 0, Math.round(S * .55), S, ln * 3, ln * 2, Math.round(S * .55), S, ln * 3);
     }
   }
+  if (img && fi >= 0 && !beastOf(v) && !v.ghost && !v.machine && !unseen) faceBlood(g, S, hurtLevel(v), hurtSeed(v.id), you ? [43, 38, 32] : [44, 23, 20]);
   if (unseen) { g.globalCompositeOperation = 'source-atop'; g.fillStyle = 'rgba(20,16,12,.92)'; g.fillRect(0, 0, S, S); g.globalCompositeOperation = 'source-over'; }
   if (!FIGHT.onField(v)) { g.fillStyle = 'rgba(0,0,0,.55)'; g.fillRect(0, 0, S, S); }
   /* WHO IS MINE (rule 164 item 17): a face wears its side, a band across the foot and a frame in the bars' own rim colour, his
@@ -13290,7 +13318,7 @@ function hud() {
   const lineup = lineupMan();
   const show = (UI.pend && UI.pend.target) || lineup || u || S.units[0];
   UI.cardId = show.id;   /* the man on the card, for what the phone reads of him off the fight itself (a champion's read: engine/bohemia_champion.js) */
-  const fkey = show.id + ':' + show.morale + ':' + FIGHT.onField(show);
+  const fkey = show.id + ':' + show.morale + ':' + FIGHT.onField(show) + ':' + hurtLevel(show);   /* THE HURT SHOWS ON HIM: his face again when his blood crosses a line */
   if (UI.faceKey !== fkey) { UI.faceKey = fkey; UI.faceN = (UI.faceN | 0) + 1; drawPortrait(document.getElementById('face').getContext('2d'), show, document.getElementById('face').width); }   /* faceN: every draw counted, so the phone copies the face again exactly when it was drawn again (__NEVER_CHOPPY__) */
   /* A NAME FITS THE FIGHT BAR (UI [eyes: the cut name], rule 150, EYES 10/24 item 25: 'OCTAVIO ELLI'): the whole name when
      it fits its plate, else the first name ('EL GUERO' keeps its EL), never a word cut in half */

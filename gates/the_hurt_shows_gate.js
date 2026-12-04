@@ -13,11 +13,14 @@
          (0.27): at least 120 more device pixels bloodied, 400 soaked
      H3  THE WHOLE STAY CLEAN: a man at full blood is drawn from his own sheet (level 0, nothing stained)
      H4  AT NIGHT the same: the outline holds, the bloodied and the soaked of his crew show on the glass
+     H6  AND ON HIS FACE: the face on his card (the phone's card is a copy of it) bleeds with him: a bloodied man's face changed on at
+         least 150 of its 144 x 144 pixels, a soaked one's 400 and more, a whole man's on none
      H5  IT COSTS NO FRAMES: twelve a side at the far stop, the CPU slowed four times, eight of each side hurt against all whole,
          alternating three times: the hurt frames a second at least 85% of the whole (the box's own spread), the stained cells under
          their 16 MB ceiling
      errors  no page error in any run
-     planted: HURT_PLANT (the fight served with the stain never laid): H1 and H2 red
+     planted: HURT_PLANT (the fight served with the stain never laid, the face never bled): H1, H2 and H6 red
+   AMENDED THE SAME ROUND: H6, the face on his card bleeds with him (Battle Brothers' bust carries the injury layer too).
    Run: node gates/the_hurt_shows_gate.js      (about 4 minutes: four boots of the fight page)
    ========================================================================== */
 'use strict';
@@ -45,6 +48,10 @@ const D = run('day');
 check(!!D && h1(D), 'H1 the outline', 'the stain on his pixels only, bloodied >= ' + LV1 * 100 + '%, soaked >= ' + LV2 * 100 + '% and more: ' + h1say(D));
 check(!!D && h2(D), 'H2 on the glass', 'hurt against himself whole, at the fight\'s zoom and the far stop: ' + h2say(D));
 check(!!D && h3(D), 'H3 the whole stay clean', 'the men at full blood at level 0: ' + JSON.stringify(((D && D.at && D.at.far && D.at.far.men) || []).filter(m => m.f >= 1).map(m => m.name + ' lv' + (m.hurt && m.hurt.lv))));
+const faces = (W) => (W && W.faces) || [];
+const h6 = (W) => { const F = faces(W); return F.length >= 6 && F.every(f => f.f >= 1 ? f.changed === 0 : f.changed >= (f.f <= 0.25 ? 400 : 150)) && F.some(f => f.f <= 0.25) && F.some(f => f.f > 0.25 && f.f < 1); };
+const h6say = (W) => faces(W).map(f => f.name + ' ' + f.f + ' ' + f.changed).join(', ');
+check(!!D && h6(D), 'H6 and on his face', 'the card face, pixels the blood changed: ' + h6say(D));
 const N = run('night', ['night']);
 check(!!N && N.night && h1(N) && h2(N, 'you'), 'H4 at night', 'outline ' + h1say(N).slice(0, 160) + '; his crew on the glass ' + h2say(N).slice(0, 220));
 const B = run('bench', [], { BENCH: '1', CPU: '4' });
@@ -53,7 +60,7 @@ check(bOk, 'H5 it costs no frames', B ? ('twelve a side ' + JSON.stringify(B.men
 const errs = [D, N, B].reduce((a, W) => a.concat((W && W.errs) || []), []);
 check(!!D && !!N && !!B && !errs.length, 'errors', errs.length + ' page errors' + (errs.length ? ': ' + errs.slice(0, 2).join(' | ').slice(0, 200) : ''));
 const P = run('plant', [], { HURT_PLANT: '1' });
-check(!!P && !h1(P) && !h2(P), 'planted', 'the stain never laid: H1 reads ' + h1say(P).slice(0, 120) + '; H2 reads ' + h2say(P).slice(0, 200) + ' (both red)');
+check(!!P && !h1(P) && !h2(P) && !h6(P), 'planted', 'the stain never laid: H1 reads ' + h1say(P).slice(0, 120) + '; H2 reads ' + h2say(P).slice(0, 160) + '; H6 reads ' + h6say(P).slice(0, 120) + ' (all red)');
 try { fs.rmSync(TMP, { recursive: true, force: true }); } catch (e) {}
 console.log('\nTHE HURT SHOWS ON HIM: ' + pass + ' passed, ' + fail + ' failed');
 process.exit(fail ? 1 : 0);

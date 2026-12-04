@@ -5,7 +5,7 @@
 # the speaking cards) and the fight's opening line. NEVER EDITED BY THIS LANE: the boards, the hand-over from the map and AUTO (COMBAT
 # THREE's). UI THREE was told the fight's unit card; by rule 449 it is this lane's now.
 
-FIGHT SCREEN 6 (fight-screen-6-01gkdyuv): 12/4 LATEST -- [the hurt shows] BUILD 12/4w - THE HURT SHOWS ON HIM, BUILT, NOT YET SEEN (FIGHT SCREEN 5's NEXT (1) and (2); the routine of 12/1: 'who is who, who is hurt, whose turn'; rules 499(h), 145, 480, 495). VOTE fight-screen-the-hurt-shows-on-him-12-4 (stand_in).
+FIGHT SCREEN 6 (fight-screen-6-01gkdyuv): 12/4 LATEST -- [the hurt shows] BUILD 12/4w - THE HURT SHOWS ON HIM (f032c8e09) and BUILD 12/4zt - THE FACE BLEEDS TOO, BUILT, NOT YET SEEN (FIGHT SCREEN 5's NEXT (1) and (2); the routine of 12/1: 'who is who, who is hurt, whose turn'; rules 499(h), 145, 480, 495). VOTE fight-screen-the-hurt-shows-on-him-12-4 and fight-screen-the-face-bleeds-too-12-4 (stand_in).
 Record: records/BOHEMIA_FIGHT_SCREEN_THE_HURT_SHOWS_ON_HIM_12_4_26.md.
 (1) ANSWERED, NOT CHANGED: the far opening (0.27 at twelve a side) is Paolo's rule 288(b) ('everyone, the enemies to the crew, as zoomed in as
     possible'): nothing sent to COMBAT; the glass reads at 0.27 instead. (2) The turn strip is dead by Paolo 11/2 note 9, so no blood on a strip.
@@ -15,20 +15,25 @@ ours.the_hurt_shows (0.5 bloodied: face, chest, runs; 0.25 soaked), his and thei
 the NightSheet; sheetDraw -> hurtDraw reads his feet off the draw (hurtAt, set once in blitManNow) -> hurtCell stains the cell source-atop (his
 pixels only), ONE cache, 16 MB ceiling, bitmaps; MANC keeps a hurt man (still sheet). Laid on: body, idles, held and swung keys, crawl, armour
 (wearOver's tint). Never the gun, shield, carried. The hit's red, the punch and the tear read the plain sheet.
-GATES: THE HURT SHOWS ON HIM 7/0 (new, registered; tools/bohemia_fight_screen_the_hurt_shows.js <out> [night], BENCH=1 CPU=4, HURT_PLANT=1;
-planted H1 H2 red); AUTO AT 4X NEVER CRASHES 7/0; EVERY ENEMY READS AT NIGHT 4/0; THE FIGHT DRAWS WHAT HE WEARS 18/1 and A MAN IS DRAWN ONCE
-12/3 (the same reds on clean main: H2 headless 0 of 0; P8, M3, M7); THE PATCH LAYERS R2/R5 red on main (other lanes' hooks, the pasted 'fill').
-MEASURED, NOT THIS BUILD'S: twelve a side at 4x the board runs 15 to 17 fps bare (whole 17.4, hurt 17.2: the blood costs nothing) and 22 to 27
-on the demo's AUTO; hud() 7 to 8 ms a call at 4x (552 calls in one walk) is this lane's share.
-FOR COMBAT (the next combat chat): the hurt layer is drawing only, in your file, beside nightCell; fold it or own it as you like (hurtOf at the
-five draw sites). A beast is stained in a standing man's frame (less shows on a low beast).
+AND ON HIS FACE (12/4zt): faceBlood() in drawPortrait (Battle Brothers' bust carries the injury layer): brow split and run at bloodied, the mouth
+and other brow at soaked, on his face only (the frame's ground skipped by colour); hud's face key carries his level, so the phone's card (a copy
+of #face) redraws once when he crosses a line; the bell, the veteran and the call too.
+GATES: THE HURT SHOWS ON HIM 8/0 (new, registered; tools/bohemia_fight_screen_the_hurt_shows.js <out> [night], BENCH=1 CPU=4, HURT_PLANT=1;
+planted H1 H2 H6 red); AUTO AT 4X NEVER CRASHES 7/0; EVERY ENEMY READS AT NIGHT 4/0; THE PHONE 268/0 (four reds at the computer's first fight
+start, then five greens on the same code: a flake under load, look there first if it returns); THE MAN'S CARD ON THE PHONE (real) 15/0; MAKE
+CAMP FROM THE FIGHT 11/0; the same reds on clean main, not mine: THE FIGHT DRAWS WHAT HE WEARS H2, A MAN IS DRAWN ONCE P8 M3 M7, THE PATCH
+LAYERS R2 R5.
+WHERE A BIG FIGHT'S FRAMES GO (tools/bohemia_fight_screen_the_hud_profile.js <out>, SIDE=1, CPU, SECS): twelve a side on AUTO at 4x, 8.6 to 9.5
+fps: draw() 6.4 to 7.6 s of 12.6; hud() 0.35 to 0.4 s (the glass is not the cost). Inside draw(): drawImage 3.0 s and save() 2.1 to 2.3 s, all
+from mkOn (the marks' layer, one save and restore per man per mark group; on this CPU canvas a save takes the raster queued before it).
+FOR COMBAT (the next combat chat) AND PLUMBER: the marks' save/restore per man is the first cut. The hurt layer is drawing only, in your file,
+beside nightCell; fold it or own it as you like (hurtOf at the five draw sites). A beast is stained in a standing man's frame.
 NEXT, in order:
- (1) hud() at 4x in a big fight (7 to 8 ms a call, 181 of 552 over 8 ms): profile it on the twelve-a-side walk (FRAMES=1 TRACE) and cut what
-     it rewrites every call; then the sheet on its side at 4x (FIGHT SCREEN 5's (3)).
+ (1) The sheet on its side at 4x (FIGHT SCREEN 5's (3)) with the profile tool (SIDE=1, the sheet opened): what of the glass is in its frames.
  (2) The phone card's marked blocks into one card module (slices/bohemia_phone.js; cardSays is the start).
- (3) EYES' notes and his votes on 11/28zh, 12/2k and 12/4w (rule 441(b)).
-[bb Battle Brothers lays an injury sprite on the man himself at half his hitpoints; ours stains him at half and soaks him at a quarter, his men and theirs]
-[analog horror: the men you sent out come back wearing it, and the tape shows it before any number does]
+ (3) EYES' notes and his votes on 11/28zh, 12/2k, 12/4w and 12/4zt (rule 441(b)); EYES 4 is walking the whole game on a slowed phone now.
+[bb Battle Brothers lays an injury sprite on the man himself at half his hitpoints and his bust carries it; ours stains him and his face at half and soaks him at a quarter]
+[analog horror: the men you sent out come back wearing it, and the face on the tape shows it before any number does]
 
 FIGHT SCREEN 5 (fight-screen-5-01gkdyul): 12/1 LATEST -- [whose turn] BUILD 12/2k - WHOSE TURN, AND THE BIG BLADE AT A GLANCE, BUILT, NOT YET SEEN (the coordinator's routine 12/1: 'make a 10 to 13 man fight read clear and punchy on a phone (who is who, who is hurt, whose turn), and the new Swing and Split tiles and the dog's Unleash read at a glance'; BESTIARY 6's 12/1d). VOTE fight-screen-the-big-fight-reads-12-1 (stand_in).
 Record: records/BOHEMIA_FIGHT_SCREEN_THE_BIG_FIGHT_READS_12_1_26.md. STAGED on the real demo, twelve a side (the walk tool: COMPANY=<file>, case 'big',

@@ -64,6 +64,31 @@ before this one, 22.3 after, two different random fights), the worst frame 200 t
 the difference. The whole twelve-a-side board at 4x is 15 to 17 fps bare: the board's drawing and the glass's hud() (7 to 8 ms a call at 4x,
 552 calls in the walk) are where a big fight's frames go. hud() is this lane's: NEXT.
 
+## THE SECOND BUILD OF THE ROUND: AND ON HIS FACE (BUILD 12/4zt - THE FACE BLEEDS TOO)
+MEASURED: the face on his card (and the phone's card, which copies the fight's #face canvas when its key changes), the bell's, the
+veteran's and the crew's call never showed a wound; the man on the board bled while his face on the card stayed clean.
+HOW BATTLE BROTHERS DID IT: its bust in the bar is the man's own sprite layers, so the injury layer is on it too.
+BUILT (slices/BOHEMIA_FIGHT.html): faceBlood(g, S, level, seed, ground) after his face is drawn in drawPortrait: at bloodied a split at the
+brow running down the cheek and a mark on the cheekbone, at soaked the mouth and the other brow too; whole portrait pixels (S/48), the
+gore's reds, one of four by his id; laid only on his face and helmet, never the frame's ground (a pixel within 10 of the ground's colour is
+ground). Drawn once a change: the card's face key now carries his level (hud: fkey), so the phone's card redraws once when his blood
+crosses a line. Beasts, machines, ghosts and an unseen man never.
+GATE: THE HURT SHOWS ON HIM, H6 added: a bloodied man's 144-pixel face changed on 333 to 359 pixels, a soaked one's on 798 to 930, a whole
+man's on 0; planted (faceBlood draws nothing), H6 red with H1 and H2. 8/0.
+THE PHONE 268/0 on the final tree. SAID PLAINLY: four runs went red at the computer's first fight (the phone's combat start not seen in 12 s,
+then the walk lost the frame) and the next five on the same code went green, with no page error and no exception caught from the level read
+(stored and read back: none). Named a flake under load; if it comes back on the computer's first fight, look there first.
+THE MAN'S CARD ON THE PHONE (the real part) 15/0; MAKE CAMP FROM THE FIGHT 11/0 (the camp draws the same men).
+
+## WHERE A BIG FIGHT'S FRAMES GO (tools/bohemia_fight_screen_the_hud_profile.js, measured, routed)
+Twelve a side on AUTO, the bare fight page, the phone upright, the CPU slowed four times, 12 s, a CPU profile: 8.6 to 9.5 frames a second.
+Of 12.6 s: the frame loop 7.1 to 8.2 s, the board's draw() 6.4 to 7.6 s; the glass's hud() 0.35 to 0.4 s (19 to 21 calls, 19 to 21 ms each at
+4x). Inside draw(): the browser's drawImage 3.0 s (sheetDraw 1.6 s, blitMan 0.35 s) and save() 2.1 to 2.3 s, all of it from mkOn (the marks'
+layer: one save and restore per man per mark group). On this box the canvas draws on the CPU, so a save() takes the raster of everything
+queued before it; a phone draws on its GPU (A MAN IS DRAWN ONCE's own measure says the same). FOR COMBAT AND PLUMBER: the marks' save/restore
+per man is the first cut (one mkOn for all the marks of a frame, or the marks drawn in device pixels without the save); the glass is not
+the cost of a big fight.
+
 ## NOT DONE, NAMED
 - The bars themselves are unchanged (18 by 3 points at the far stop); the blood is the read now. If he wants the bars bigger at the far stop,
   that is a floor in drawMan's bars.
