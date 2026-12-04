@@ -30,6 +30,9 @@ CITY = os.path.join(ROOT, 'slices', 'BOHEMIA_CITY_WORLD.html')
 MOD = os.path.join(ROOT, 'engine', 'bohemia_livingmap.js')
 BEGIN, END = '/* ==== engine/bohemia_livingmap.js ==== */', '/* ==== /engine/bohemia_livingmap.js ==== */'
 AFTER = '/* ==== /engine/bohemia_parties.js ==== */\n'
+# PLUMBER 9, 12/4 (rule 495(b)): the city loads the parties module FROM ITS FILE now; its closer is gone and the place right
+# after it is the start of the script element that follows its tag. Either form is the same spot on the page.
+AFTER_TAG = '<script src="../engine/bohemia_parties.js"></script>\n<script>\n'
 
 GLUE_MARK = '/* __THE_LIVING_MAP__ glue (LIFE+CITY 10/9) */'
 GLUE_END = '/* __/THE_LIVING_MAP__ glue */'
@@ -173,7 +176,8 @@ def main():
     if '</' in body:
         sys.exit('REFUSING TO WRITE: the module would close the script tag.')
     def ins_mod(t):
-        once(t, AFTER, 'parties module end'); return t.replace(AFTER, AFTER + BEGIN + '\n' + body + '\n' + END + '\n', 1)
+        at = AFTER if AFTER in t else AFTER_TAG
+        once(t, at, 'parties module end'); return t.replace(at, at + BEGIN + '\n' + body + '\n' + END + '\n', 1)
     s = put(s, BEGIN, END, BEGIN + '\n' + body + '\n' + END + '\n', ins_mod)
     def ins_glue(t):
         once(t, GLUE_BEFORE, 'parties state'); return t.replace(GLUE_BEFORE, GLUE + GLUE_BEFORE, 1)
