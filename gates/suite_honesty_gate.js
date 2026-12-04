@@ -467,6 +467,46 @@ ok('A10 every gate line carries its position in the table, so a killed run\'s '
   const PL = (p.r && p.r.lines) || [];
   ok('A22 …PLANTED: the old way (a start not remembered, BOHEMIA_SUITE_STEP_PLANT_OLD) runs TWICE again, so the leg above can see its bug',
     !!p.r && PL.some(x => x.name === 'TWICE' && 'ok' in x), p.r ? JSON.stringify(PL.map(x => x.name + (x.started ? ':start' : ':' + x.ok))) : p.res.slice(-300));
+  /* A23 (FIXES EIGHT 12/4): A CUT REMEMBERS HOW LONG IT RAN. Measured on main cb6701e27: a gate the times file never saw is guessed
+     at a minute (60 s pure, 240 s browser), so a ten-minute gate sorted among the quick ones, took a browser slot at the step's first
+     second and was cut at its last; three at once held all three slots for two whole steps (6 answered a step, against 20 or more).
+     The step now writes {name, cut: seconds} when it cuts, and the next step never guesses under that. TESTED BY RUNNING IT: a cut
+     line of 400 s in a 300 s step (a stand-in gate is guessed a browser's 240 s) sets SLOW aside as OVER THE WINDOW without starting it (the quick one still answers); CONTROL, the
+     same step with no cut line starts SLOW and answers it, so the leg can see the difference; and A22's own step wrote CUT's line. */
+  const probe2 = path.join(dir, 'cutprobe.py');
+  fs.writeFileSync(probe2,
+    'import sys, os, json, importlib.util, io, contextlib\n'
+    + 'f=sys.argv[1]; cutv={"cut":400,"whole":300}.get(sys.argv[2])\n'
+    + 'open(f,"w").write((json.dumps({"name":"SLOW","cut":cutv})+"\\n") if cutv else "")\n'
+    + 'os.environ["BOHEMIA_SUITE_DONE"]=f; os.environ["BOHEMIA_SUITE_STEP"]="300"\n'
+    + 'spec=importlib.util.spec_from_file_location("bg", ' + JSON.stringify(RUNNER) + ')\n'
+    + 'm=importlib.util.module_from_spec(spec); sys.argv=["x"]; spec.loader.exec_module(m)\n'
+    + 'm.GATES=[("SLOW",["true","slow"],"ran 400 s before a cut",False),("QUICK",["true","quick"],"answers",False)]\n'
+    + 'm.load_quarantine=lambda: {}\n'
+    + 'm.run=lambda argv, cap=None: (0, "ok")\n'
+    + 'buf=io.StringIO()\n'
+    + 'with contextlib.redirect_stdout(buf): m._run_all(False, False, lenient=True)\n'
+    + 'L=[json.loads(x) for x in open(f) if x.strip()]\n'
+    + 'print("RESULT " + json.dumps({"lines": L, "out": buf.getvalue()[-3000:]}))\n');
+  const go2 = (mode) => {
+    const f = path.join(dir, 'cut_' + mode + '.jsonl');
+    let res = '';
+    try { res = execFileSync('python3', [probe2, f, mode], { cwd: ROOT, encoding: 'utf8', timeout: 180000 }); } catch (e) { res = String((e.stdout || '') + (e.stderr || '')); }
+    const m = res.match(/RESULT (.*)$/m); let r = null; try { r = m ? JSON.parse(m[1]) : null; } catch (e) { r = null; }
+    return { r, res };
+  };
+  const c = go2('cut'), n = go2('none'), w = go2('whole');
+  const CL = (c.r && c.r.lines) || [], NL = (n.r && n.r.lines) || [], WL = (w.r && w.r.lines) || [];
+  const show = (A) => JSON.stringify(A.map(x => x.name + (x.started ? ':start' : 'cut' in x ? ':cut' : ':' + x.ok)));
+  ok('A23 A CUT REMEMBERS HOW LONG IT RAN: a gate a step cut after 400 s is never started in a 300 s step (OVER THE WINDOW), the quick one answers',
+    !!c.r && !CL.some(x => x.name === 'SLOW' && (x.started || 'ok' in x)) && CL.some(x => x.name === 'QUICK' && x.ok === true)
+      && /OVER THE WINDOW[^\n]*SLOW/.test(c.r.out), c.r ? show(CL) : c.res.slice(-300));
+  ok('A23 …CONTROL: the same step with no cut line starts SLOW and answers it, so the leg above sees the line, not the step',
+    !!n.r && NL.some(x => x.name === 'SLOW' && x.started) && NL.some(x => x.name === 'SLOW' && x.ok === true), n.r ? show(NL) : n.res.slice(-300));
+  ok('A23 …a gate cut at the step\'s own length (300 s of a 300 s step: it had the whole step) is named OVER THE WINDOW, never left unstarted and unnamed',
+    !!w.r && !WL.some(x => x.name === 'SLOW' && (x.started || 'ok' in x)) && /OVER THE WINDOW[^\n]*SLOW/.test(w.r.out), w.r ? show(WL) + ' ' + (w.r.out.match(/OVER THE WINDOW[^\n]*/) || ['no OVER line'])[0].slice(0, 160) : w.res.slice(-300));
+  ok('A23 …the step that cut CUT wrote how long it ran ({name, cut}), and no answer',
+    L.some(x => x.name === 'CUT' && 'cut' in x && !('ok' in x)), JSON.stringify(L.filter(x => x.name === 'CUT')));
   try { fs.rmSync(dir, { recursive: true, force: true }); } catch (_e) { }
 }
 

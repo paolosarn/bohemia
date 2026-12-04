@@ -11340,6 +11340,7 @@ def _run_all(fast, strict, only=None, dry=False, shard=None, pure=False, lenient
         STEP = 0.0
     TIMES_FILE = os.environ.pop('BOHEMIA_SUITE_TIMES', None) or None
     STARTS = {}
+    CUTS = {}
     if DONE_FILE and os.path.exists(DONE_FILE):
         try:
             for ln in open(DONE_FILE):
@@ -11349,6 +11350,8 @@ def _run_all(fast, strict, only=None, dry=False, shard=None, pure=False, lenient
                     continue
                 if r.get('started') and 'ok' not in r:
                     STARTS[r['name']] = STARTS.get(r['name'], 0) + 1
+                elif 'cut' in r and 'ok' not in r:   # a step cut it after this long: no answer, the least it needs
+                    CUTS[r['name']] = max(CUTS.get(r['name'], 0.0), float(r['cut'] or 0))
                 elif 'name' in r:
                     DONE_NAMES.add(r['name'])
         except Exception:
@@ -11379,10 +11382,12 @@ def _run_all(fast, strict, only=None, dry=False, shard=None, pure=False, lenient
 
     def _expect(name, argv):
         if name in TIMES:
-            return TIMES[name]
-        if is_solo_gate(argv):
-            return float(min(_cap(argv), 300))   # a guess; a wrong one is cut, and cut twice it is named OVER THE WINDOW
-        return 240.0 if is_browser_gate(argv) else 60.0
+            base = TIMES[name]
+        elif is_solo_gate(argv):
+            base = float(min(_cap(argv), 300))   # a guess; a wrong one is cut, and cut twice it is named OVER THE WINDOW
+        else:
+            base = 240.0 if is_browser_gate(argv) else 60.0
+        return max(base, CUTS.get(name, 0.0))   # a step that cut it measured the least it needs: never guess under that
     for i, (name, argv, what, slow) in enumerate(GATES):
         if suite_from and i < suite_from - 1:
             continue
@@ -11404,8 +11409,11 @@ def _run_all(fast, strict, only=None, dry=False, shard=None, pure=False, lenient
         # type is how a tool starts lying about what it did.
         if pure and is_browser_gate(argv):
             continue
-        if STEP and _expect(name, argv) > STEP and not dry:
-            OVER.append(name)   # A WALK IN STEPS: its own measured time is longer than a whole step, so it can never fit one
+        # A WALK IN STEPS: its own measured time is longer than what any step has left by now, so it can never fit one. Against
+        # what is LEFT, not the step's length (FIXES EIGHT 12/4): a gate a step cut at its last second leaves a cut of the step
+        # itself, which no dispatch (seconds after the start) can ever give it, so it sat unstarted and unnamed step after step.
+        if STEP and _expect(name, argv) > STEP - (time.time() - t0) and not dry:
+            OVER.append(name)
             continue
         work.append((i, name, argv, what))
 
@@ -11551,6 +11559,15 @@ def _run_all(fast, strict, only=None, dry=False, shard=None, pure=False, lenient
             if rc is None:   # A WALK IN STEPS: the step's end cut it: no answer (its start stays in the done file)
                 with lock:
                     cut_by_step.append(name)
+                    # ...and how long it ran before the cut, the least it needs (FIXES EIGHT 12/4, measured: a gate the
+                    # times file never saw is guessed at a minute, sorted among the quick ones, and three of them held all
+                    # three browser slots for two whole steps, 6 answered a step; the next step sorts it by this instead)
+                    if DONE_FILE and not dry:
+                        try:
+                            with open(DONE_FILE, 'a') as fh:
+                                fh.write(json.dumps({'i': i, 'name': name, 'cut': round(time.time() - t, 1)}) + '\n')
+                        except Exception:
+                            pass
                 return
             with lock:
                 results[i] = (name, what, rc == 0, out, time.time() - t)
