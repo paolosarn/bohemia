@@ -204,3 +204,4 @@ Newest first.
 - 2026-12-03 | ASK | GROK_ASK_53_PERKS_AND_LEVELS_SWEEP_2026_12_03.md | full sweep perks and levels vs Battle Brothers
 - 2026-12-03 | ASK | GROK_ASK_53_FIGHT_SWEEP_2026_12_03.md | full sweep fight vs Battle Brothers
 - 2026-12-03 | OWN | GROK_OWN_TRANSFER_FROM_BOHEMIA_TO_NATION_GAME_2026_12_03.md | what Bohemia systems transfer to the nation game
+- 2026-12-03 | OWN | GROK_OWN_VIRAL_CAMPAIGN_SOCIAL_MEDIA_2026_12_03.md | viral campaign and social media for Bohemia
