@@ -196,3 +196,4 @@ Newest first.
 - 2026-12-03 | ASK | GROK_ASK_49_WHEN_NATION_GAME_STARTS_2026_12_03.md | when nation game starts, 2050 vs 4000 BC
 - 2026-12-03 | ASK | GROK_ASK_50_ONE_BOHEMIA_OR_EIGHT_2026_12_03.md | one Bohemia or eight, Vegas rubric
 - 2026-12-03 | ASK | GROK_ASK_51_WHAT_ACTS_TWO_AND_THREE_BECOME_2026_12_03.md | acts two and three fold into nation game
+- 2026-12-03 | ASK | GROK_ASK_52_FUTURE_DLC_AND_ROBLOX_2026_12_03.md | future DLC Stellaris and Roblox
