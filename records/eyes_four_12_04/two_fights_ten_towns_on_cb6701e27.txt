@@ -1,0 +1,44 @@
+  [driver] opening BOHEMIA_DEMO.html  (the baked demo, which only RUN re-cuts)
+  demo fight 1 (28 s): the iPhone's count at its most 638 MB (212 of canvas); left behind 494 MB (135 of canvas), canvases 438 (31.7 Mpx; the dive's 0), documents 15, JS heap 97 MB; renderer 1451 MB, gpu 136 MB
+  demo fight 2 (47 s): the iPhone's count at its most 742 MB (227 of canvas); left behind 520 MB (138 of canvas), canvases 447 (32.4 Mpx; the dive's 0), documents 17, JS heap 113 MB; renderer 1519 MB, gpu 137 MB
+  demo town 1 (54 s): the iPhone's count at its most 689 MB (158 of canvas); left behind 600 MB (147 of canvas), canvases 436 (32.1 Mpx; the dive's 0), documents 20, JS heap 117 MB; renderer 1609 MB, gpu 179 MB; Church
+  demo town 2 (61 s): the iPhone's count at its most 871 MB (157 of canvas); left behind 552 MB (147 of canvas), canvases 440 (32.1 Mpx; the dive's 0), documents 20, JS heap 119 MB; renderer 1673 MB, gpu 179 MB; Colorful
+  demo town 3 (68 s): the iPhone's count at its most 840 MB (160 of canvas); left behind 552 MB (147 of canvas), canvases 441 (32.2 Mpx; the dive's 0), documents 20, JS heap 119 MB; renderer 1650 MB, gpu 192 MB; Blues
+  demo town 4 (75 s): the iPhone's count at its most 792 MB (158 of canvas); left behind 553 MB (147 of canvas), canvases 443 (32.2 Mpx; the dive's 0), documents 21, JS heap 120 MB; renderer 1736 MB, gpu 234 MB; Mob
+  demo town 5 (82 s): the iPhone's count at its most 781 MB (158 of canvas); left behind 554 MB (147 of canvas), canvases 443 (32.2 Mpx; the dive's 0), documents 21, JS heap 119 MB; renderer 1802 MB, gpu 233 MB; Church
+  demo fight 3 (101 s): the iPhone's count at its most 767 MB (238 of canvas); left behind 542 MB (151 of canvas), canvases 432 (33.2 Mpx; the dive's 0), documents 22, JS heap 124 MB; renderer 1964 MB, gpu 178 MB
+  demo fight 4 (118 s): the iPhone's count at its most 790 MB (243 of canvas); left behind 570 MB (158 of canvas), canvases 481 (34.9 Mpx; the dive's 0), documents 23, JS heap 136 MB; renderer 2077 MB, gpu 181 MB
+  demo town 6 (125 s): the iPhone's count at its most 749 MB (174 of canvas); left behind 576 MB (164 of canvas), canvases 481 (36.5 Mpx; the dive's 0), documents 23, JS heap 136 MB; renderer 2123 MB, gpu 193 MB; Colorful
+  demo town 7 (132 s): the iPhone's count at its most 757 MB (177 of canvas); left behind 576 MB (164 of canvas), canvases 481 (36.5 Mpx; the dive's 0), documents 23, JS heap 135 MB; renderer 2177 MB, gpu 193 MB; Blues
+  demo town 8 (139 s): the iPhone's count at its most 817 MB (177 of canvas); left behind 576 MB (164 of canvas), canvases 481 (36.5 Mpx; the dive's 0), documents 23, JS heap 136 MB; renderer 2109 MB, gpu 193 MB; Mob
+  demo town 9 (146 s): the iPhone's count at its most 807 MB (178 of canvas); left behind 576 MB (164 of canvas), canvases 481 (36.5 Mpx; the dive's 0), documents 23, JS heap 136 MB; renderer 2050 MB, gpu 238 MB; Church
+  demo town 10 (153 s): the iPhone's count at its most 751 MB (176 of canvas); left behind 576 MB (164 of canvas), canvases 481 (36.5 Mpx; the dive's 0), documents 23, JS heap 136 MB; renderer 2072 MB, gpu 236 MB; Colorful
+  ok   W1 the whole path walked: 4 fights (two in a row, twice) and 10 town visits, in his order  [14 steps]
+  ok   C1 NO CRASH, NO RELOAD over the path  [crashes 0, page loads 0]
+  FAIL L1 NOTHING CLIMBS, THE DOCUMENTS: a second fight in a row and five towns in a row add none (+0)  [the second fight of the second pair 22 -> 23; five towns after the first pair 17 -> 21; five towns after the second pair 23 -> 23 (15 17 20 20 20 21 21 22 23 23 23 23 23 23)]
+  FAIL L2 NOTHING CLIMBS, THE HEAP: the same spans grow it at most 8 MB each  [124 -> 136; 113 -> 119; 136 -> 136 MB]
+  ok   L3 NOTHING CLIMBS, THE CANVASES LEFT BEHIND: at most 12 megapixels more from the second fight to the last step  [32.4 -> 36.5 Mpx (447 -> 481 canvases)]
+  B1 (printed) THE IPHONE BUDGET over the path: every live picture at its most 871 MB of 768, the canvases 243 MB of 256 (TWENTY FIGHTS C4 and C5 judge it); by step: f638 f742 t689 t871 t840 t792 t781 f767 f790 t749 t757 t817 t807 t751
+  WHO at the biggest step's most (town 2, 871 MB):
+    bitmaps:
+       164 MB in 18 (2048x857) BOHEMIA_CITY_WORLD.html |  | (bohemia_idles.js:150)
+       139 MB in 19 (1024x3496) BOHEMIA_CITY_WORLD.html |  | (BOHEMIA_CITY_WORLD.html:49379)
+        47 MB in 15 (1024x302) BOHEMIA_SETTLEMENT_SCREEN.html |  | (bohemia_idles.js:150)
+         3 MB in 1 (686x1144) BOHEMIA_CITY_WORLD.html |  | (BOHEMIA_CITY_WORLD.html:49389)
+    pictures:
+        35 MB in 2 BOHEMIA_SETTLEMENT_SCREEN.html | leadItem (BOHEMIA_SETTLEMENT_SCREEN.html:4527) < drawPeople (BOHEMIA_SETTLEME fight_rig/you.webp
+        16 MB in 2 BOHEMIA_SETTLEMENT_SCREEN.html | townIm (BOHEMIA_SETTLEMENT_SCREEN.html:3704) < (BOHEMIA_SETTLEMENT_SCREEN.htm settlement_ground_towns/church_tall_right.webp
+        16 MB in 2 BOHEMIA_SETTLEMENT_SCREEN.html | townIm (BOHEMIA_SETTLEMENT_SCREEN.html:3704) < (BOHEMIA_SETTLEMENT_SCREEN.htm settlement_ground_towns/church_tall_right_night.we
+        15 MB in 1 BOHEMIA_DEMO.html | img (bohemia_ui_crashbox.js:72) < sheet (bohemia_ui_crashbox.js:155) crashbox/feed_c_tall.webp
+    canvases:
+        44 MB in 2 (2400x2400) BOHEMIA_CITY_WORLD.html | cv (BOHEMIA_CITY_WORLD.html:52746) < vbCityLand (BOHEMIA_CITY_WORLD.html:52749)
+        17 MB in 1 (1602x2775) BOHEMIA_CITY_WORLD.html | vbViewLand (BOHEMIA_CITY_WORLD.html:53104) < w.onmessage (BOHEMIA_CITY_WORLD.html:52
+        12 MB in 130 (300x150) BOHEMIA_CITY_WORLD.html | mapDepthSlot (BOHEMIA_CITY_WORLD.html:49972) < mapDepthBlit (BOHEMIA_CITY_WORLD.html
+        12 MB in 7 (992x992) BOHEMIA_CITY_WORLD.html | cv (BOHEMIA_CITY_WORLD.html:52655) < vbLand (BOHEMIA_CITY_WORLD.html:52657)
+  ok   U1 THE TOWN SCREEN LETS GO AT ONCE: on the map after each of the ten towns, before anything is collected, the town screen's sheets alive <= 1 MB  [left on the map 0 0 0 0 0 0 0 0 0 0 MB; at a visit's most 0/0 47/15 66/20 94/28 84/25 47/15 66/20 94/28 84/25 47/15 (MB/sheets)]
+  [driver] opening BOHEMIA_DEMO.html  (the baked demo, which only RUN re-cuts)
+  ok   P1 PLANT an object made on the fight's page kept by the shell (the leak's class): L1's test reads red (a fight after a fight adds a document)  [fights 4 -> 5: 19 -> 20 documents (15 17 18 19 20 23 23)]
+  ok   P2 PLANT the old release (the town's sheets forgotten, not closed): U1's test reads red (the town screen still holds its sheets on the map)  [left on the map 84 MB/25 47 MB/15]
+
+TWO FIGHTS AND TEN TOWNS: 6 passed, 2 failed
+exit 1

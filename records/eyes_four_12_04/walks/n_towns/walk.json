@@ -1,0 +1,632 @@
+{
+ "side": false,
+ "cpu": 4,
+ "part": "towns",
+ "steps": [
+  {
+   "name": "town 1 Anarchists: the town as it opens",
+   "answered": true,
+   "secs": 1.8,
+   "frames": {
+    "fps": 54.9,
+    "worst": 67,
+    "over50": 1,
+    "longest": [
+     52,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "2D22D",
+    "@nightshiftNight Shift start",
+    "PLAY2x",
+    "HEAL",
+    "LEAVE",
+    "CREW",
+    "RELATIONS",
+    "SETTINGS",
+    "×"
+   ],
+   "pic": "01_town_1_Anarchists_the_town_as_it_opens.png",
+   "more": {
+    "mix": {
+     "place": "Anarchists",
+     "mix": [
+      "smith",
+      "bar"
+     ],
+     "order": [
+      "hall",
+      "board",
+      "stall",
+      "bar",
+      "smith",
+      "lot",
+      "build"
+     ],
+     "boxes": [
+      "stall",
+      "hall",
+      "board",
+      "bar",
+      "smith",
+      "lot",
+      "build"
+     ],
+     "boarded": [
+      "armourer",
+      "barber",
+      "clinic"
+     ]
+    },
+    "shopsRolled": {
+     "open": [
+      "smith",
+      "bar"
+     ],
+     "shops": [
+      "bar",
+      "smith"
+     ]
+    }
+   }
+  },
+  {
+   "name": "town 1 Anarchists: a finger on smith",
+   "answered": true,
+   "secs": 2.1,
+   "frames": {
+    "fps": 37.7,
+    "worst": 233,
+    "over50": 3,
+    "longest": [
+     139,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "×",
+    "good claymore510▲",
+    "beat-up fire axe191▲",
+    "⚔night-sight ar175▲",
+    "good cleaver175▲",
+    "solid sledge175▲",
+    "good pole hook120▲",
+    "good bottles80",
+    "broom bayonet75",
+    "barbed wire57",
+    "box cutter37",
+    "NO JUNK IN YOUR BAGwhat you ",
+    "Buy it"
+   ],
+   "pic": "02_town_1_Anarchists_a_finger_on_smith.png",
+   "more": {
+    "sheet": "× EFRAIN ESCOBAR, THE SMITH Keep your hands off my tools if you have been near the clinic. MEND YOUR GEAR Nothing of yours is broken. THEIR SHELF NEW STOCK IN 2 DAYS 510 191 175 175 175 120 80 75 57 37 YOUR BAG 0 / 36 NO JUNK IN YOUR BAG what you keep says KEEP Tap a piece to see it on your men. Tap it twice to buy it. Buy it",
+    "stock": {
+     "arms": [
+      "weapon:solid framing hammer",
+      "weapon:beat-up box smg",
+      "weapon:beat-up ranch ar",
+      "weapon:beat-up snub revolver",
+      "weapon:extension cord",
+      "weapon:beat-up tow chain",
+      "weapon:beat-up scoped deer rifle",
+      "weapon:pipe smg",
+      "weapon:good rebar spear"
+     ],
+     "smith": [
+      "weapon:good claymore",
+      "weapon:box cutter",
+      "weapon:broom bayonet",
+      "weapon:good bottles",
+      "weapon:good pole hook",
+      "weapon:barbed wire",
+      "weapon:solid sledge",
+      "weapon:night-sight ar",
+      "weapon:good cleaver",
+      "weapon:beat-up fire axe"
+     ],
+     "armourer": []
+    }
+   }
+  },
+  {
+   "name": "LEAVE town 1",
+   "answered": true,
+   "secs": 1.9,
+   "frames": {
+    "fps": 41.5,
+    "worst": 317,
+    "over50": 4,
+    "longest": [
+     292,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "@inez_marina_baitwelcome to ",
+    "PLAY2x",
+    "HEAL",
+    "CREW",
+    "RELATIONS",
+    "SETTINGS"
+   ],
+   "pic": "03_LEAVE_town_1.png",
+   "more": {
+    "at": [
+     50,
+     8
+    ],
+    "pan": [
+     0,
+     -143
+    ],
+    "glide": [
+     50,
+     8
+    ],
+    "nearest": "Anarchists 0 blocks",
+    "fogOn": true,
+    "seenTowns": [
+     "Anarchists",
+     "Caravans",
+     "Reds",
+     "Volunteers"
+    ]
+   }
+  },
+  {
+   "name": "the road to Church",
+   "how": "a finger on the town where the map draws it (186,392)",
+   "blocks": 9,
+   "answered": true,
+   "secs": 6.3,
+   "gameHours": 1.07,
+   "events": [],
+   "frames": {
+    "fps": 11.4,
+    "worst": 383,
+    "over50": 26,
+    "longest": [
+     130,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "pic": "04_arrived_Church.png"
+  },
+  {
+   "name": "town 2 Church: the town as it opens",
+   "answered": true,
+   "secs": 2.2,
+   "frames": {
+    "fps": 52.5,
+    "worst": 50,
+    "over50": 0,
+    "longest": [
+     0,
+     ""
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "1D21D",
+    "@inez_marina_baitwelcome to ",
+    "PLAY2x",
+    "HEAL",
+    "LEAVE",
+    "CREW",
+    "RELATIONS",
+    "SETTINGS"
+   ],
+   "pic": "05_town_2_Church_the_town_as_it_opens.png",
+   "more": {
+    "mix": {
+     "place": "Church",
+     "mix": [
+      "bar",
+      "clinic"
+     ],
+     "order": [
+      "hall",
+      "board",
+      "stall",
+      "bar",
+      "clinic",
+      "lot",
+      "build"
+     ],
+     "boxes": [
+      "clinic",
+      "stall",
+      "hall",
+      "board",
+      "bar",
+      "lot",
+      "build"
+     ],
+     "boarded": [
+      "smith",
+      "armourer",
+      "barber"
+     ]
+    },
+    "shopsRolled": {
+     "open": [
+      "bar",
+      "clinic"
+     ],
+     "shops": [
+      "bar",
+      "clinic"
+     ]
+    }
+   }
+  },
+  {
+   "name": "LEAVE town 2",
+   "answered": true,
+   "secs": 1.7,
+   "frames": {
+    "fps": 51.8,
+    "worst": 133,
+    "over50": 2,
+    "longest": [
+     101,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "@inez_marina_baitwelcome to ",
+    "PLAY2x",
+    "HEAL",
+    "CREW",
+    "RELATIONS",
+    "SETTINGS"
+   ],
+   "pic": "06_LEAVE_town_2.png",
+   "more": {
+    "at": [
+     56,
+     15
+    ],
+    "pan": [
+     0,
+     -143
+    ],
+    "glide": [
+     56,
+     15
+    ],
+    "nearest": "Church 2 blocks",
+    "fogOn": true,
+    "seenTowns": [
+     "Anarchists",
+     "Caravans",
+     "Church",
+     "Reds",
+     "Volunteers"
+    ]
+   }
+  },
+  {
+   "name": "the road to Caravans",
+   "how": "a finger on the town where the map draws it (42,275)",
+   "blocks": 13,
+   "answered": true,
+   "secs": 6.1,
+   "gameHours": 1.17,
+   "events": [],
+   "frames": {
+    "fps": 11.4,
+    "worst": 250,
+    "over50": 28,
+    "longest": [
+     132,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "pic": "07_arrived_Caravans.png"
+  },
+  {
+   "name": "town 3 Caravans: the town as it opens",
+   "answered": true,
+   "secs": 1.8,
+   "frames": {
+    "fps": 58.1,
+    "worst": 33,
+    "over50": 0,
+    "longest": [
+     0,
+     ""
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "1D21D",
+    "@nightcountthe Night Shift s",
+    "PLAY2x",
+    "HEAL",
+    "LEAVE",
+    "CREW",
+    "RELATIONS",
+    "SETTINGS"
+   ],
+   "pic": "08_town_3_Caravans_the_town_as_it_opens.png",
+   "more": {
+    "mix": {
+     "place": "Caravans",
+     "mix": [
+      "armourer",
+      "bar",
+      "barber",
+      "clinic"
+     ],
+     "order": [
+      "hall",
+      "board",
+      "stall",
+      "bar",
+      "armourer",
+      "barber",
+      "clinic",
+      "lot",
+      "build"
+     ],
+     "boxes": [
+      "clinic",
+      "barber",
+      "stall",
+      "board",
+      "hall",
+      "armourer",
+      "bar",
+      "lot",
+      "build"
+     ],
+     "boarded": [
+      "smith"
+     ]
+    },
+    "shopsRolled": {
+     "open": [
+      "armourer",
+      "bar",
+      "barber",
+      "clinic"
+     ],
+     "shops": [
+      "armourer",
+      "bar",
+      "barber",
+      "clinic"
+     ]
+    }
+   }
+  },
+  {
+   "name": "town 3 Caravans: a finger on armourer",
+   "answered": true,
+   "secs": 2.2,
+   "frames": {
+    "fps": 41,
+    "worst": 200,
+    "over50": 2,
+    "longest": [
+     101,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "×",
+    "∩chromed closed flat-top ful",
+    "⛨contract man's plate carrie",
+    "∩rotted closed flat-top full",
+    "∩rusty-chain nose-guard riot",
+    "⛨leather plate carrier86▲",
+    "⛨doubled old-army plate carr",
+    "▣cop car door43▲",
+    "⛨hide-and-bone padded vest38",
+    "∩gas-mask hard hat29▲",
+    "▣cracked riot shield26",
+    "NO JUNK IN YOUR BAGwhat you ",
+    "Buy it"
+   ],
+   "pic": "09_town_3_Caravans_a_finger_on_armourer.png",
+   "more": {
+    "sheet": "× DANTE MARSH, THE ARMOURER Ándale. Sold three pieces before noon at market prices. Market day does that. MEND YOUR GEAR Nothing of yours is broken. THEIR SHELF NEW STOCK TOMORROW 344 241 215 103 86 77 43 38 29 26 YOUR BAG 0 / 36 NO JUNK IN YOUR BAG what you keep says KEEP Tap a piece to see it on your men. Tap it twice to buy it. Buy it",
+    "stock": {
+     "arms": [
+      "body:a static listener's padded vest",
+      "body:rotted plate-coat full riot armour",
+      "body:a long chain plate carrier",
+      "head:a dog man's riot helmet",
+      "head:a chromed full riot helm",
+      "head:a plain full riot helm",
+      "shield:a police riot shield",
+      "shield:a border riot shield"
+     ],
+     "smith": [],
+     "armourer": [
+      "body:a leather plate carrier",
+      "body:a doubled old-army plate carrier",
+      "body:a hide-and-bone padded vest",
+      "body:a contract man's plate carrier",
+      "head:a chromed closed flat-top full riot helm",
+      "head:a rusty-chain nose-guard riot helmet",
+      "head:a rotted closed flat-top full riot helm",
+      "head:a gas-mask hard hat",
+      "shield:a cracked riot shield",
+      "shield:a cop car door"
+     ]
+    }
+   }
+  },
+  {
+   "name": "LEAVE the last town",
+   "answered": true,
+   "secs": 1.7,
+   "frames": {
+    "fps": 46.7,
+    "worst": 150,
+    "over50": 2,
+    "longest": [
+     103,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "said": [
+    "Oye. Posts on the phone are work. Touch one, it lights up."
+   ],
+   "buttons": [
+    "@bigken702_smokerthe Night S",
+    "PLAY2x",
+    "HEAL",
+    "CREW",
+    "RELATIONS",
+    "SETTINGS"
+   ],
+   "pic": "10_LEAVE_the_last_town.png",
+   "more": {
+    "at": [
+     45,
+     16
+    ],
+    "pan": [
+     0,
+     -143
+    ],
+    "glide": [
+     45,
+     16
+    ],
+    "nearest": "Caravans 3 blocks",
+    "fogOn": true,
+    "seenTowns": [
+     "Anarchists",
+     "Caravans",
+     "Church",
+     "Reds",
+     "Volunteers"
+    ]
+   }
+  },
+  {
+   "name": "a held finger on Anarchists",
+   "finger": [
+    312,
+    298
+   ],
+   "menu": "ANARCHISTS: GUNS · BAR NEW MEN DAY 3 · NEW STOCK DAY 3 2 JOBS · NEW JOBS IN 1 DAY 16 HRS PIN IT CAMP DANGER LOOT SHOP WORD",
+   "remembered": {
+    "name": "Anarchists",
+    "open": [
+     "smith",
+     "bar"
+    ],
+    "day": 1
+   },
+   "frames": {
+    "fps": 58.5,
+    "worst": 33,
+    "over50": 0,
+    "longest": [
+     0,
+     ""
+    ]
+   },
+   "pic": "11_held_finger_on_Anarchists.png"
+  },
+  {
+   "name": "a held finger on Church",
+   "finger": [
+    300,
+    376
+   ],
+   "menu": "CHURCH: BAR · DOCTOR NEW MEN TOMORROW · NEW STOCK TOMORROW 2 JOBS · NEW JOBS IN 16 HRS PIN IT CAMP DANGER LOOT SHOP WORD",
+   "remembered": {
+    "name": "Church",
+    "open": [
+     "bar",
+     "clinic"
+    ],
+    "day": 1
+   },
+   "frames": {
+    "fps": 57.7,
+    "worst": 50,
+    "over50": 0,
+    "longest": [
+     0,
+     ""
+    ]
+   },
+   "pic": "12_held_finger_on_Church.png"
+  },
+  {
+   "name": "a held finger on Caravans",
+   "finger": [
+    150,
+    316
+   ],
+   "menu": "CARAVANS: ARMOUR · BAR · BARBER · DOCTOR NEW MEN TOMORROW · NEW STOCK TOMORROW 2 JOBS · NEW JOBS IN 16 HRS PIN IT CAMP DANGER LOOT SHOP WORD",
+   "remembered": {
+    "name": "Caravans",
+    "open": [
+     "armourer",
+     "bar",
+     "barber",
+     "clinic"
+    ],
+    "day": 1
+   },
+   "frames": {
+    "fps": 58.8,
+    "worst": 17,
+    "over50": 0,
+    "longest": [
+     0,
+     ""
+    ]
+   },
+   "pic": "13_held_finger_on_Caravans.png"
+  },
+  {
+   "name": "the thumb: a tap and a hold on the same drawn town",
+   "thumb": {
+    "Anarchists": {
+     "tapTown": 95,
+     "holdShops": 71,
+     "holdOther": {
+      "nothing": 24
+     },
+     "pct": 75
+    },
+    "Caravans": {
+     "tapTown": 128,
+     "holdShops": 108,
+     "holdOther": {
+      "nothing": 20
+     },
+     "pct": 84
+    },
+    "Church": {
+     "tapTown": 73,
+     "holdShops": 73,
+     "holdOther": {},
+     "pct": 100
+    }
+   }
+  },
+  {
+   "name": "the valley pinched out after three towns",
+   "pic": "14_the_valley_pinched_out.png"
+  }
+ ],
+ "errs": [],
+ "trouble": []
+}

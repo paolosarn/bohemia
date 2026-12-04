@@ -1,0 +1,81 @@
+{
+ "door": {
+  "title": 11.832,
+  "front": 21.733,
+  "firstTown": 40.519
+ },
+ "start": {
+  "town": "Anarchists",
+  "at": [
+   50,
+   8
+  ],
+  "day": 1,
+  "min": 360,
+  "bat": null,
+  "men": 3,
+  "held": [],
+  "renown": {
+   "score": 0,
+   "band": {
+    "word": "NOBODY",
+    "at": 0,
+    "next": {
+     "at": 250,
+     "word": "SEEN AROUND"
+    }
+   }
+  },
+  "bar": null
+ },
+ "toTheJob": {
+  "stopped": true,
+  "seen": []
+ },
+ "afterJob": {
+  "town": null,
+  "at": [
+   38,
+   -4
+  ],
+  "day": 1,
+  "min": 494,
+  "bat": null,
+  "men": 3,
+  "held": [
+   {
+    "id": "jb-collect-tito",
+    "title": "Collect what Tito owes the bar",
+    "kind": "collect",
+    "skulls": 1,
+    "crew": 3,
+    "pay": 53
+   }
+  ],
+  "renown": {
+   "score": 0,
+   "band": {
+    "word": "NOBODY",
+    "at": 0,
+    "next": {
+     "at": 250,
+     "word": "SEEN AROUND"
+    }
+   }
+  },
+  "bar": null
+ },
+ "perksOffered": [
+  [
+   "READS YOU",
+   "LEAVES A MARK",
+   "BUILT LIKE A DOOR",
+   "ALLEY CAT",
+   "CARGO POCKETS",
+   "KNOWS THE BLOCK",
+   "FIRST OUT THE DOOR",
+   "CATCH YOUR BREATH",
+   "STREET SCHOOL"
+  ]
+ ]
+}

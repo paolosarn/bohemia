@@ -1,0 +1,124 @@
+{
+ "page": "slices/BOHEMIA_DEMO.html",
+ "day": 40,
+ "clout": 500,
+ "who": {
+  "strength": {
+   "strength": 141,
+   "levels": 120,
+   "kit": 21,
+   "men": 5,
+   "counted": 5,
+   "armourRead": true
+  },
+  "men": [
+   "YOU L8",
+   "DESI L8",
+   "RAUL L8",
+   "TITO L8",
+   "BOOKIE L8"
+  ]
+ },
+ "rows": [
+  {
+   "door": "card:scavenger_shakedown",
+   "fired": {
+    "card": "scavenger_shakedown"
+   },
+   "fight": {
+    "them": 10,
+    "mine": 5,
+    "kinds": {
+     "brigand_leader": 1,
+     "brigand_marauder": 4,
+     "brigand_marksman": 4,
+     "brigand_thug": 1
+    },
+    "champ": 1,
+    "boss": 0,
+    "theirHp": 895,
+    "theirArmour": 2468,
+    "myHp": 481,
+    "myArmour": 2100,
+    "faction": "brigands",
+    "days": 90,
+    "result": "lost",
+    "lost": {
+     "dead": 0,
+     "down": 5,
+     "fled": 0
+    }
+   },
+   "clock": {
+    "before": {
+     "day": 40,
+     "min": 360
+    },
+    "after": {
+     "day": 40,
+     "min": 660
+    },
+    "minutes": 300
+   }
+  },
+  {
+   "door": "band:caravan",
+   "fired": {
+    "party": "Caravans:caravan:50,8",
+    "faction": "Caravans",
+    "sized": 6
+   },
+   "fight": null
+  },
+  {
+   "door": "card:toll_crew",
+   "fired": {
+    "card": "toll_crew"
+   },
+   "fight": null
+  },
+  {
+   "door": "band:patrol",
+   "fired": {
+    "party": "Anarchists:patrol:46,12",
+    "faction": "Anarchists",
+    "sized": 6
+   },
+   "fight": {
+    "them": 4,
+    "mine": 1,
+    "kinds": {
+     "goblin_skirmisher": 2,
+     "goblin_wolfrider": 1,
+     "kids_horn": 1
+    },
+    "champ": 0,
+    "boss": 0,
+    "theirHp": 210,
+    "theirArmour": 440,
+    "myHp": 99,
+    "myArmour": 420,
+    "faction": "kids",
+    "days": 40,
+    "result": "lost",
+    "lost": {
+     "dead": 0,
+     "down": 1,
+     "fled": 0
+    }
+   },
+   "clock": {
+    "before": {
+     "day": 40,
+     "min": 660
+    },
+    "after": {
+     "day": 40,
+     "min": 960
+    },
+    "minutes": 300
+   }
+  }
+ ],
+ "errs": []
+}
