@@ -1,3 +1,4 @@
+# *** AMENDED 12/4 (Paolo, VAMILY rule 510): ONE ACT. Wherever this brief walks acts two and three, read the nation game: Bohemia is the one act, and how you play it decides your nation in Civilization V on a phone. The road's later stages fold into it. ***
 # THE FINISH LINE AND THE ROAD (Paolo 11/2, LOCKED as the coordinator's standing brief: 'do you even know who you are to me...
 # what is your role in a video game company... I always want you to have this masterpiece of an experience understood at all
 # times and the path to get there')

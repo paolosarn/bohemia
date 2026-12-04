@@ -1,3 +1,4 @@
+# *** SUPERSEDED IN ITS ACT STRUCTURE 12/4 (Paolo, VAMILY rule 510): ONE ACT. The game is no longer three acts. The work built for acts two and three (the grandkids, the generations, the flip) is kept and folds into the nation game, Civilization V on a phone; read rule 510 before citing anything below. ***
 # BOHEMIA LAW -- THE THREE ACTS AT ONCE (Paolo 9/23/26, LOCKED as direction; the defaults below are the coordinator's under EVERYTHING IS A THUMB and each one sits in VOTE)
 # His words: records/BOHEMIA_PAOLO_THE_THREE_ACTS_AT_ONCE_9_23_26.md. "This is a pretty big
 # fucking deal... I think this is what the game needed."

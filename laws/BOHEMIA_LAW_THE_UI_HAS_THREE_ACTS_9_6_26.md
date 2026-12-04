@@ -1,3 +1,4 @@
+# *** SUPERSEDED 12/4 (Paolo, VAMILY rule 510): ONE ACT. There are no three acts to theme; read rule 510. ***
 # BOHEMIA LAW -- THE UI HAS THREE ACTS, AND EVERY ROUND SHOWS HIM SOMETHING
 # (Paolo 9/6/26, LOCKED)
 # "Every time I say VAMILY to the UI chat I need to be seeing some sort of creation
