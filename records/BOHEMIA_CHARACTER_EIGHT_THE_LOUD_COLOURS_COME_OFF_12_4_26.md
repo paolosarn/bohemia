@@ -63,6 +63,20 @@ fleet has about a quarter of a megabyte of room; the next lane that adds a pictu
 A RENDER KILLED BY THE CLOCK: the whole chain ran in one background job and the box stops a background job at 30 minutes; it died inside
 town_39's last act. Its half-made folder (records/target/animation/towns/person_town_39.town) deleted, the act rendered again alone.
 
+## 3b. THE DUNE RIDER AND THE WATCH MAN (the debt 7 -> 4)
+| man | was | now |
+| rare_9, the dune rider (HIRES: 'a rodeo rider off the old circuit') | DENIM JACKET over his dust plaid, BLUE JEANS | WORK JACKET (the jacket's own cut in brown canvas, a ranch chore coat) and BLACK DENIM |
+| watch_neighbor_5 (the block watch, under the watch's hi-vis) | GREEN FLANNEL | SLATE PLAID FLANNEL (FOREST is his neighbour watch_neighbor_2's) |
+The steel blue jeans were the bank's same-cut drab, but their saturation (0.28) sits under the line the cool fill pushes over: black
+denim instead, darker under the brown coat. The block watch's banner IS a deep green (#006432) and the green flannel was near it, but the
+nine's gang 'Neighbor' has no CH.LOOKS line, so the gate cannot know it, and teaching gang_hue every faction's banner would move every
+enemy's 'own' test at once: re-dressed instead. Commands: the nine's make (his committed made.txt deleted first, the nine's own skip) and
+pack (only he is packed: the face strip byte for byte); HIRES make, fight, pack (main's faces.webp back: his face did not change) and walk
+(only his walk sheet moved); RUN TWO `words rare_9` (the rare men are in the people mix through the HIRES hook); the fight atlas (2).
+THE HOUSE CHAMPION'S GOLD, MEASURED, NOT RE-DRESSED: the gold of his mantle and curtain cape is the CHURCH's ink in COLOUR IS TERRITORY
+(engine/BOHEMIA_faction_colours.json, Church #f8d565); the House (factions.json noble_houses) has no colour of its own ('banner canon').
+What colour the House wears is a call for the House's look (FACTIONS, DIRECTION), not a re-dress; the line stays in the debt, said.
+
 ## 4. AT THE ROOT, THREE SMALL DOORS (rule 495(a)(b): a trap folded into the owning module, never a hand edit)
 - RUN TWO's tool, `words <id> ...` (tools/bohemia_run2_no_two_people_alike.py words()): writes exactly the named people's lines of the
   people mix (engine/bohemia_people_mix.js) and their map sheet's meta 'people' from who(), keeping every flag the line carried (fight,

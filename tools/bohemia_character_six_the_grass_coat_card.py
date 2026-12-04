@@ -35,8 +35,10 @@ def jat(rel, sha):
 
 
 def pieces(pid, sha):
-    tag = 'person_' + pid
-    stills = [at('records/target/character/barber/%s/rig_%s.png' % (tag, d), sha) for d in ('S', 'SE', 'E', 'N')]
+    # an enemy of the nine or the champions is named by his look (enemy_<id>); his stills are the nine's street pass (CHARACTER 8, 12/4)
+    tag = pid if pid.startswith('enemy_') else 'person_' + pid
+    sd = 'records/character/enemies_nine_street/%s' % tag if tag.startswith('enemy_') else 'records/target/character/barber/%s' % tag
+    stills = [at('%s/rig_%s.png' % (sd, d), sha) for d in ('S', 'SE', 'E', 'N')]
     FJ = jat('slices/fight_rig/fight_rig.json', sha); I = FJ['looks'].get(tag); fight = []
     if I:   # a person who only stands on the map (CHARACTER 8, 12/4: four of the rainbow debt) has no fight sheet: his row shows none
         sh = at('slices/fight_rig/' + I['file'], sha); w, h = I['w'], I['h']; cols = FJ['cols']
@@ -62,7 +64,7 @@ def pieces(pid, sha):
 TITLES = {'grass': ('THE GRASS COAT COMES OFF: A TOWN PERSON IN A DRAB COAT OF THE SAME CUT',
                     'No rainbow on a person (rule 159): a town person in lawn green. Now the same cut in leather, brick or ash,',
                     'every place the person is drawn: the still, the fight frames, the map cells, the work in a town or the camp.'),
-          'loud': ('THE LOUD COLOURS COME OFF: TEAL, COBALT, SIGNAL RED, GOLD',
+          'loud': (os.environ.get('BOHEMIA_CARD_HEAD') or 'THE LOUD COLOURS COME OFF: TEAL, COBALT, SIGNAL RED, GOLD',
                    'No rainbow on a person (rule 159): town people in toy colours, now the same cut in bone, ash or sage,',
                    'everywhere drawn: the still, the fight (if he fights), the map cells, his work at the camp.')}
 
@@ -80,7 +82,7 @@ def card(pids, out, first):
     y = 96
     for pid, was, now in rows:
         for label, (stills, fight, cell, work) in (('BEFORE', was), ('NOW', now)):
-            g.text((20, y + 4), '%s  person_%s' % (label, pid), font=font(15, True), fill=DIM)
+            g.text((20, y + 4), '%s  %s' % (label, pid if pid.startswith('enemy_') else 'person_' + pid), font=font(15, True), fill=DIM)
             g.rectangle((20, y + 26, W - 20, y + 290), fill=GROUND); x = 30
             for im in stills:
                 bb = im.getbbox(); im = im.crop(bb) if bb else im; big = im.resize((im.size[0] * 2, im.size[1] * 2), Image.NEAREST)

@@ -1,9 +1,9 @@
 {
  "look": "PERSON_WATCH_NEIGHBOR_5",
- "shape": "person_watch_neighbor_5: a neighbour in his weekend clothes under a faded hi-vis vest, car floor mats bent round his shins, a bike helmet, his own skin skin_mid 2, GREEN FLANNEL under HI-VIS VEST",
+ "shape": "person_watch_neighbor_5: a neighbour in his weekend clothes under a faded hi-vis vest, car floor mats bent round his shins, a bike helmet, his own skin skin_mid 2, SLATE PLAID FLANNEL under HI-VIS VEST",
  "worn": {
   "hair": "TEMPLE TAPER",
-  "base": "GREEN FLANNEL",
+  "base": "SLATE PLAID FLANNEL",
   "outer": "HI-VIS VEST",
   "legs": "BLACK DENIM",
   "feet": "FIELD BOOTS",
@@ -94,9 +94,9 @@
    0.016
   ],
   "person_watch_neighbor_5_buttons": [
-   0.0742,
-   0.305,
-   0.0976
+   0.1248,
+   0.1559,
+   0.2016
   ],
   "person_watch_neighbor_5_coat": [
    0.3864,
@@ -104,14 +104,14 @@
    0.0742
   ],
   "person_watch_neighbor_5_collar": [
-   0.0232,
-   0.1301,
-   0.0356
+   0.0612,
+   0.0762,
+   0.0999
   ],
   "person_watch_neighbor_5_collar_points": [
-   0.0232,
-   0.1301,
-   0.0356
+   0.0612,
+   0.0762,
+   0.0999
   ],
   "person_watch_neighbor_5_collar_print": [
    0.8,
@@ -119,9 +119,9 @@
    0.8
   ],
   "person_watch_neighbor_5_cuffs": [
-   0.0232,
-   0.1301,
-   0.0356
+   0.0612,
+   0.0762,
+   0.0999
   ],
   "person_watch_neighbor_5_dust_gloves": [
    0.2423,
@@ -204,9 +204,9 @@
    0.016
   ],
   "person_watch_neighbor_5_placket": [
-   0.0232,
-   0.1301,
-   0.0356
+   0.0612,
+   0.0762,
+   0.0999
   ],
   "person_watch_neighbor_5_placket_print": [
    0.8,
@@ -229,9 +229,9 @@
    0.0844
   ],
   "person_watch_neighbor_5_shirt": [
-   0.0232,
-   0.1301,
-   0.0356
+   0.0612,
+   0.0762,
+   0.0999
   ],
   "person_watch_neighbor_5_shirt_print": [
    0.8,
@@ -269,9 +269,9 @@
    0.0194
   ],
   "person_watch_neighbor_5_tail": [
-   0.0232,
-   0.1301,
-   0.0356
+   0.0612,
+   0.0762,
+   0.0999
   ],
   "person_watch_neighbor_5_tail_print": [
    0.8,
