@@ -213,3 +213,4 @@ Newest first.
 - 2026-12-03 | OWN | GROK_OWN_ANALOG_HORROR_MARKETING_CLIPS_2026_12_03.md | analog horror marketing clips
 - 2026-12-03 | OWN | GROK_OWN_PRESS_KIT_AND_EMAIL_LIST_2026_12_03.md | press kit and email list
 - 2026-12-03 | OWN | GROK_OWN_TIKTOK_CLIPPABLE_MOMENTS_2026_12_03.md | TikTok clippable moments
+- 2026-12-04 | ASK | GROK_ASK_48_CIV5_TECH_UNITS_POLICIES_2026_12_04.md | Civ V tech units policies
