@@ -110,7 +110,7 @@ button{font-family:var(--rom)}
 .state{margin-top:4px;font-size:11px}
 .state.hurt{color:var(--red)}
 .state.gone{color:var(--red);font:12px var(--casing);letter-spacing:1px}
-.man.camp.opens .lv,.man.camp .state.opens{color:var(--gold)}.man.camp .state.opens{font:12px var(--casing);letter-spacing:1px;margin-top:2px}   /* STAFF 4: the follower this fight earned */
+.man.camp.opens .lv,.man.camp .state.opens{color:var(--gold)}.man.camp .state.opens{font:12px/1.2 var(--casing);letter-spacing:1px;margin-top:2px}   /* STAFF 4: the follower this fight earned; STAFF 5 12/4: a man's lines touched on the phone (seen), so a line's own room */
 .man.camp .state.cartgone,.man.camp .state.hall{color:var(--ink2,#a8977c);font:11px var(--casing);letter-spacing:1px;margin-top:2px}   /* STAFF 2: the camp's lost, what went with him and where another waits */
 .perk{margin-top:8px;min-height:44px;padding:0 16px;background:var(--gold);color:#1a120a;border:0;border-radius:6px;font-size:12px;letter-spacing:1px}
 #counts{display:flex;flex-wrap:wrap;gap:8px;margin:0 14px 8px}
@@ -424,6 +424,7 @@ function drawCrew(){
   });
   var campGone = drawCampGone(el);   /* STAFF 2 (rule 482): the camp's people who fell or were taken, under his men */
   drawCampOpened(el);   /* STAFF 4 (rule 499(h)): the follower this fight earned, under them */
+  drawBountyPaid(el);   /* STAFF 5 (rule 499(h)): the Bounty Hunter says what the heads paid */
   var fell = S.men.filter(function(m){ return m.dead; }).length + campGone, hurt = S.men.filter(function(m){ return m.down && !m.dead && !m.main; }).length;
   /* a level is a level, never 'climbed' (EYES [eyes: the road crew ran]) */
   var lv = S.men.reduce(function(t, m){ return t + (m.up && !m.dead ? Math.max(1, (m.to | 0) - (m.from | 0)) : 0); }, 0);
@@ -487,6 +488,32 @@ function drawCampOpened(el){
   return op.length;
 }
 /* ==== /__THE_CAMP_OPENS__ ==== */
+/* ==== __THE_HEADS_ARE_PAID__ (STAFF 5 12/4, VAMILY rule 499(h); text comes from a mouth with a face, rule 9/20): the Bounty Hunter's
+   row under the men, the person who does the job now (BohemiaCamp.row: after a death, the new one), his trade, and his line from the
+   camp's words (retinue.json staff.words bounty_paid, bounty_paid_more; draft). Only when he paid (S.bounty). */
+function bountyLine(){
+  var B = S.bounty; if(!B || !(B.batteries > 0)) return '';
+  var who = B.heads.length === 1 && B.heads[0] ? titled(B.heads[0]) : '', o = { who: who, heads: B.heads.length, n: B.batteries };
+  try{ if(BohemiaCamp.word) return who ? BohemiaCamp.word('bounty_paid', o) : BohemiaCamp.word('bounty_paid_more', o); }catch(e){}   /* the camp book fills its own words */
+  return B.batteries + ' batteries for the ' + (B.heads.length === 1 ? 'head' : 'heads') + '.';
+}
+function drawBountyPaid(el){
+  var line = bountyLine(); if(!line) return 0;
+  var r = {}; try{ r = BohemiaCamp.row('bounty_hunter') || {}; }catch(e){}
+  var nm0 = String(r.name || 'THE BOUNTY HUNTER').toUpperCase();
+  if(r.look) S.looks[nm0] = S.looks[nm0] || r.look; if(r.sex) S.sexes[nm0] = S.sexes[nm0] || r.sex;
+  var d = document.createElement('div'); d.className = 'man camp opens paid'; d.dataset.man = nm0; d.dataset.camp = 'bounty_hunter'; d.dataset.paid = S.bounty.batteries;
+  var fw = document.createElement('div'); fw.className = 'face'; fw.appendChild(faceCanvas(nm0)); d.appendChild(fw);
+  var w = document.createElement('div'); w.className = 'w';
+  var nm = document.createElement('div'); nm.className = 'nm';
+  var a = document.createElement('span'); a.textContent = nm0; nm.appendChild(a);
+  var tw = document.createElement('span'); tw.className = 'lv'; tw.textContent = 'BOUNTY HUNTER'; nm.appendChild(tw);
+  w.appendChild(nm);
+  var st = document.createElement('div'); st.className = 'state opens'; st.textContent = line; w.appendChild(st);
+  d.appendChild(w); el.appendChild(d);
+  return 1;
+}
+/* ==== /__THE_HEADS_ARE_PAID__ ==== */
 /* PICK A PERK: the one crew screen, over this one; it reads this fight (kept by the shell) and opens on the man with a point */
 function openCrew(name){
   if(!window.BohemiaCrewDoor) return;
@@ -590,7 +617,7 @@ function drawCounts(){
   [['batteries', 'BATTERIES', 'THE MONEY', 'BATTERY'], ['rounds', 'ROUNDS', 'OUT OF THEIR GUNS', 'ROUND'], ['tape', 'TAPE', 'MENDS ARMOUR', 'TAPE']].forEach(function(k){
     if(!(c[k[0]] > 0)) return; if(c[k[0]] === 1) k[1] = k[3];
     var b = document.createElement('button'); b.type = 'button'; b.className = 'count' + (S.countsTaken ? ' taken' : ''); b.dataset.count = k[0];
-    var cap = (k[0] === 'tape' && S.scav && S.scav.tape > 0) ? 'MENDS ARMOUR, ' + S.scav.tape + ' FROM THE SCAVENGER' : k[2];   /* FINISHER 11/2: whose tape */
+    var cap = (k[0] === 'tape' && S.scav && S.scav.tape > 0) ? 'MENDS ARMOUR, ' + S.scav.tape + ' FROM THE SCAVENGER' : (k[0] === 'batteries' && S.bounty && S.bounty.batteries > 0) ? 'THE MONEY, ' + S.bounty.batteries + ' FROM THE BOUNTY HUNTER' : k[2];   /* FINISHER 11/2: whose tape; STAFF 5: whose batteries */
     b.innerHTML = '<b>+' + c[k[0]] + '<i class="cw"> ' + k[1] + '</i></b><span>' + (S.countsTaken ? 'TAKEN' : cap) + '</span>'; b.setAttribute('aria-label', '+' + c[k[0]] + ' ' + k[1] + ', ' + (S.countsTaken ? 'taken' : cap)); b.title = b.getAttribute('aria-label');   /* FIXES 11/9 (row 525): the word in its own piece, so a tight glass shows the number by its picture and never half a word */
     b.addEventListener('click', function(){ takeCounts(); }); el.appendChild(b); });
 }
@@ -1020,6 +1047,15 @@ function open(o){
     var amax = 0; ((f.spoils && f.spoils.bodies) || []).forEach(function(b){ if(!b || !b.dead) return; ['body', 'head'].forEach(function(pt){ var a = b[pt]; if(a && a.max > 0 && !(a.now > 0)) amax += a.max; }); });
     var sv = BohemiaCamp.scavenge(amax, 0, dice((seed ^ 0x5ca7) >>> 0)());
     if(sv && sv.tape > 0){ S.counts = Object.assign({}, S.counts, {tape: (S.counts.tape | 0) + sv.tape}); S.scav = {tape: sv.tape, armour: amax}; window.__SCAVENGED = S.scav; } } }catch(e){}
+  /* STAFF 5 12/4 (rule 499(h)): THE BOUNTY HUNTER pays for every champion slain (Battle Brothers' own, bb_all/1948: 'Pays between 300
+     and 750 crowns for every Champion slain'; 30 to 75 batteries, engine/bohemia_camp.js bounty, this screen's own die). Ours: on a field
+     he held, because the head is the proof (a loss or a pull-out says 'no pay' and pays none); the pit is the pit's (S.won is false
+     there). The batteries ride in the counts, so LEAVE always pays them; he says it with his face, under the men (drawBountyPaid). */
+  S.bounty = null;
+  try{ if(S.won && window.BohemiaCamp && BohemiaCamp.bounty && BohemiaCamp.has && BohemiaCamp.has('bounty_hunter')){
+    var heads = ((f.spoils && f.spoils.bodies) || []).filter(function(b){ return b && b.dead && b.champion; }).map(function(b){ return b.name || ''; });
+    var bt = BohemiaCamp.bounty(heads.length, dice((seed ^ 0xb0e7) >>> 0));
+    if(bt && bt.batteries > 0){ S.counts = Object.assign({}, S.counts, {batteries: (S.counts.batteries | 0) + bt.batteries}); S.bounty = {batteries: bt.batteries, heads: heads, each: bt.each}; window.__BOUNTY_PAID = S.bounty; } } }catch(e){}
   S.sel = null; S.undo = null; S.out = []; S.tap = {it:null, at:0};
   S.at = o.sell && typeof o.sell === 'object' ? { add:+o.sell.add || 0, mult:o.sell.mult != null ? +o.sell.mult : 1 } : {};   /* the nearest town's standing and trait, when the game hands them over */
   head(f);

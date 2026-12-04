@@ -4762,9 +4762,8 @@ function campCounts(){ var C = window.BohemiaCamp; if(!C || !C.most) return;
       C.allOf('valley_towns', names.length); C.most('valley_towns', names.filter(function(n){ return been.indexOf(n) >= 0; }).length); } }catch(e){} }
 function campDeed(kind, key, more, count){
   var C = window.BohemiaCamp; if(!C || !C.did) return [];
-  try{ C.did(kind, key, more, count); campCounts(); var ids = C.opened ? C.opened() : [], W = (C.staffRules && C.staffRules() && C.staffRules().words) || {};
-    ids.forEach(function(id){ var r = (C.row && C.row(id)) || {}, f = r.sex === 'f';
-      heard(String(W.opened || '{name} will work for you now.').replace('{name}', r.name || id).replace('{word}', 'THE ' + String(id).toUpperCase().replace(/_/g, ' ')).replace('{him}', f ? 'her' : 'him').replace('{his}', f ? 'her' : 'his')); });
+  try{ C.did(kind, key, more, count); campCounts(); var rows = C.openedRows ? C.openedRows() : [], ids = rows.map(function(o){ return o.id; });
+    rows.forEach(function(o){ heard(o.line); });   /* the camp book says the moment (openedRows, STAFF 5 12/4) */
     window.__CAMP_OPENED = (window.__CAMP_OPENED || []).concat(ids); return ids; }catch(e){ return []; }
 }
 function retinueTake(f, where){

@@ -1,0 +1,50 @@
+{
+ "tag": "alpha",
+ "door0": null,
+ "hired": true,
+ "door1": {
+  "champions": 0.03
+ },
+ "day": 71,
+ "batsBefore": 0,
+ "handed": {
+  "champions": 0.03
+ },
+ "head": {
+  "how": "rolled",
+  "name": "DIABLO RAY",
+  "kind": "brigand_marauder",
+  "them": 10
+ },
+ "screen": {
+  "fit": "bm-loot boh-phone-on boh-phone-right bib-on sp-live sp-d1 sp-d2 sp-d3 sp-d4",
+  "bounty": {
+   "batteries": 32,
+   "heads": [
+    "DIABLO RAY"
+   ],
+   "each": [
+    32
+   ]
+  },
+  "batteries": 45,
+  "caption": "+45 BATTERIESTHE MONEY, 32 FROM THE BOUNTY HUNTER",
+  "row": {
+   "name": "MARCUS BELL",
+   "trade": "BOUNTY HUNTER",
+   "line": "32 batteries for Diablo Ray's head.",
+   "look": "person_town_26",
+   "inked": 3018
+  }
+ },
+ "png": [
+  "records/target/staff_cart/alpha_upright_the_bounty_hunter_pays.png"
+ ],
+ "batsAfter": 45,
+ "B1": true,
+ "B2": true,
+ "B3": true,
+ "B4": true,
+ "P": true,
+ "errs": []
+}

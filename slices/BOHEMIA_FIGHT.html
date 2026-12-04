@@ -1790,7 +1790,10 @@ const FIGHT = (function () {
      champion at base_pct (elite_pct for the elite kinds), plus by_skulls_pct for the job's stars (+5 on three, -99 on one), plus before_late_pct before the late phase (bohemia_enemies.json numbers.champion); one a band, the first the band's own die
      names (seeded off the band, its stars and its day, so the card's read and the fight meet the same man, and no die of the fight
      moves). A kind with a wiki champion row becomes it (champions.swap); the rest keep their kind and take Battle Brothers' champion
-     numbers (champOn). A band already holding a champion kind (handed, or rolled on the card) rolls nothing. */
+     numbers (champOn). A band already holding a champion kind (handed, or rolled on the card) rolls nothing.
+     THE BOUNTY HUNTER (STAFF 5 12/4, rule 499(h); Battle Brothers' own modifier, bb_all/0363_Champions: '+3%', added like the skulls'):
+     the door hands what his camp adds (opts.campPlus, engine/bohemia_camp.js fightPlus: a share, 0.03 is three points on every man's
+     chance); the die is the band's own, so with him only the line it must beat moves, never a roll. */
   function champFaction(opts) { return S.roadFaction || (opts && opts.party && !Array.isArray(opts.party) && opts.party.faction) || 'brigands'; }
   function champRoll(band, opts) {
     const N = DB.newEnemies, CHN = N && N.champions; if (!CHN || !N.numbers || !N.numbers.champion || !Array.isArray(band) || !band.length) return -1;
@@ -1798,11 +1801,12 @@ const FIGHT = (function () {
     const fac = champFaction(opts); if (!(CHN.by_faction || {})[fac]) return -1;
     const C = NEW('champion'), p = (opts && opts.party && !Array.isArray(opts.party)) ? opts.party : {}, sk = (p.skulls || (p.ctx && p.ctx.skulls) || 0) | 0;
     const ph = tierPhase(S.days, S.difficulty), late = ph === 'late', bossK = opts && opts.boss && opts.boss.kind;
+    const camp = opts && opts.campPlus && +opts.campPlus.champions > 0 ? 100 * opts.campPlus.champions : 0;   /* the Bounty Hunter's points */
     if ((C.never_in_phase || []).indexOf(ph) >= 0) return -1;   /* the first week: thugs first (rule 120(a)) */
     const die = dieOf(seedOf('champ:' + band.join(',') + ':' + sk + ':' + (S.days | 0)));
     for (let i = 0; i < band.length; i++) {
       const k = band[i], r = DB.enemies.rows.filter(function (e) { return e.id === k; })[0]; if (!r) continue;
-      const pct = ((C.elite || []).indexOf(k) >= 0 ? C.elite_pct : C.base_pct) + ((C.by_skulls_pct || {})[sk] || 0) + (late ? 0 : C.before_late_pct);
+      const pct = ((C.elite || []).indexOf(k) >= 0 ? C.elite_pct : C.base_pct) + ((C.by_skulls_pct || {})[sk] || 0) + (late ? 0 : C.before_late_pct) + camp;
       const roll = die() * 100;   /* drawn for every man, so a man's chance never moves another's */
       if (k === bossK || R('ours.beast_looks')[k] || R('ours.bestiary').mechanic.machines.indexOf(k) >= 0 || (r.traits || []).indexOf('Incorporeal') >= 0) continue;
       if (roll < pct) { const sw = (CHN.swap || {})[k]; if (sw && DB.enemies.rows.some(function (e) { return e.id === sw; })) band[i] = sw; return i; }

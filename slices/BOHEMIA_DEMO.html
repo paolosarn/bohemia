@@ -499,7 +499,7 @@ button.opt.on{ border-color:var(--acc); color:var(--acc); }
 }
 </script>
 <script id="demo-flag-early">window.__BOHEMIA_DEMO_BUILD = true;</script>
-<script id="demo-cast-early">window.__DEMO_CAST={state:"none",key:"97d230f1c42397ab",raw:null,wait:[],at:0,end:function(){}};</script>
+<script id="demo-cast-early">window.__DEMO_CAST={state:"none",key:"afe686aa7de2a50a",raw:null,wait:[],at:0,end:function(){}};</script>
 <style id="demo-cut">
 /* THE DEMO HAS NO TAB BAR. #app is a flex column of #tabs then
    #stage{flex:1}, so hiding the bar hands the game the whole screen.
@@ -1603,7 +1603,7 @@ var BOH_FRONT_LOGO_B64 = "iVBORw0KGgoAAAANSUhEUgAAAZAAAACCCAIAAADntAm/AADrU0lEQV
        silent with every source check still green. The gate caught it.) -->
   <div id="standalonenote" style="display:none;position:absolute;left:14px;right:14px;bottom:34px;
        font:11px ui-monospace,monospace;color:#8d7c5e;letter-spacing:1px;line-height:1.5;text-align:center"></div>
-  <div id="buildstamp" style="position:absolute;bottom:10px;left:0;right:0;text-align:center;font:10px ui-monospace,monospace;color:#6a5a3e;letter-spacing:2px">DEMO - BUILD 12/4x - THE TOWNS READ TRUE</div>
+  <div id="buildstamp" style="position:absolute;bottom:10px;left:0;right:0;text-align:center;font:10px ui-monospace,monospace;color:#6a5a3e;letter-spacing:2px">DEMO - BUILD 12/4y - THE BOUNTY HUNTER PAYS</div>
   <!-- THIS TAG CLOSES THE FRONT SPLASH. IT IS ON ITS OWN LINE ON PURPOSE.
        Twice on 8/2 a lane updating the build stamp above ate it, which nested
        the whole app inside the splash - so tapping the splash hid the splash
@@ -12599,6 +12599,9 @@ function nfOpts(d){
   try{ if(!o.arena && !window.__STAFF_OFF){ var BCs = nfCamp(); if(BCs && BCs.staff){ var sf = BCs.staff(); if(sf && sf.length) o.staff = sf; } } }catch(_e){}
   window.__NF_STAFF = o.staff ? o.staff.map(function(p){ return p.id; }) : [];
   /* ==== end __THE_STAFF_FIGHT_TOO__ ==== */
+  /* STAFF 5 12/4 (rule 499(h)): what his camp adds to the fight, handed to a page that keeps no camp book (engine/bohemia_camp.js
+     fightPlus: the Bounty Hunter's share of champions, Battle Brothers' +3); the pit is the pit's own (no follower helps there) */
+  try{ if(!o.arena){ var BCp = nfCamp(), cp = BCp && BCp.fightPlus ? BCp.fightPlus() : null; if(cp) o.campPlus = cp; } }catch(_e){}
   return o;
 }
 /* __THE_STAFF_FIGHT_TOO__: the camp's book, the city frame's (where the hall hires) else this page's own */
@@ -13022,11 +13025,9 @@ function nfOverIn(d, src){
      the company's taken; each leaves the camp for good (his help with him), his face on the dead list, his kind back in the town deal */
   /* STAFF 3 11/30 (rule 499, his note 3): a fight won is a deed the camp followers are earned by (the scout's five won against beasts) */
   try{ var BCw = nfCamp(); if(won && BCw && BCw.did && !NF._campWon){ NF._campWon = 1; var beastW = false; try{ beastW = nfFight(NF.frame.contentWindow).S.units.some(function(u){ return u.side === 'them' && u.beast; }); }catch(_e){} BCw.did('won', null, beastW ? 'beasts' : null);
-    /* STAFF 4 11/30 (rule 499(h), STAFF 3's next (1)): the follower this win opened is told on the end screen, his face and his line (__THE_CAMP_OPENS__ there) */
-    if(BCw.opened && d){ var W4 = (BCw.staffRules && BCw.staffRules() && BCw.staffRules().words) || {};
-      d.campOpened = BCw.opened().map(function(id){ var r = (BCw.row && BCw.row(id)) || {}, f4 = r.sex === 'f', wd = (BCw.WORD && BCw.WORD[id]) || ('THE ' + String(id).toUpperCase().replace(/_/g, ' '));
-        return { id: id, name: r.name || id, look: r.look || null, sex: r.sex || null, word: wd,
-          line: String(W4.opened || '{name} will work for you now.').replace('{word}', wd).replace('{name}', r.name || id).replace('{him}', f4 ? 'her' : 'him').replace('{his}', f4 ? 'her' : 'his') }; }); } } }catch(_e){}   /* the hall's own line (retinue.json staff.words.opened), no new words */
+    /* STAFF 4 11/30 (rule 499(h)): the follower this win opened is told on the end screen, his face and the hall's own line, as the camp
+       book says it (engine/bohemia_camp.js openedRows: one place, STAFF 5 12/4) */
+    if(BCw.openedRows && d) d.campOpened = BCw.openedRows(); } }catch(_e){}
   try{ var BCl = nfCamp(); window.__NF_STAFF_LOST = [];
     if(BCl && BCl.lose && d && Array.isArray(d.staff)) d.staff.forEach(function(r){ if(!r || !r.id || !(r.dead || r.taken)) return;
       var gone = BCl.lose(r.id, r.dead ? 'dead' : 'taken', { day: NF.day | 0, board: outcome.board || null, held: !!won });   /* __THE_STAFF_PUSH_A_CART__: his cart is kept only when the field was held */ if(gone){ window.__NF_STAFF_LOST.push({ id: r.id, name: gone.name, why: gone.why, spilt: gone.spilt || null });

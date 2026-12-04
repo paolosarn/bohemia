@@ -26,7 +26,8 @@ fs.mkdirSync(OUTD, { recursive: true });
     await d.fr.evaluate(() => { ['cook', 'surgeon', 'scout'].forEach(id => { try { BohemiaCamp.hire(id); } catch (e) {} }); });
     await p.evaluate(() => { window.__PLAY_BEGAN = true; });
     /* two weeks on the map's own clock (advance: what waiting on the map does), so the crews on the road carry what day 15 carries (rule 489: the guns grow up) */
-    R.day = await d.fr.evaluate(() => { try { advance(60 * 24 * 14); } catch (e) {} try { return loopDay(); } catch (e) { return null; } });
+    /* a day a step: advance() stops at the end of a day (STAFF 5 12/4 measured one call of fourteen days moving day 1 to day 2) */
+    R.day = await d.fr.evaluate(() => { for (let i = 0; i < 14; i++) { try { advance(60 * 24); } catch (e) {} } try { return loopDay(); } catch (e) { return null; } });
     const c = await drive.roadFightOffTheTown(d, { id: (A.indexOf('--event') >= 0 ? A[A.indexOf('--event') + 1] : 'bounty_squad'), name: 'the road', seq: 2 });
     if (!c) throw new Error('no road fight stood');
     await p.waitForTimeout(1500);

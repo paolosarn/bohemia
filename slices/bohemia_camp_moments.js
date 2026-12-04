@@ -35,7 +35,6 @@
   window.__CAMP_MOMENTS = LOG;
   function camp() { return window.BohemiaCamp || null; }
   function words() { var C = camp(); try { return (C && C.staffRules && C.staffRules() && C.staffRules().words) || {}; } catch (e) { return {}; } }
-  function fill(t, o) { return String(t || '').replace(/\{(\w+)\}/g, function (m, k) { return o && o[k] != null ? o[k] : m; }); }
   /* his best man (HOME BASE's one pick), else his second (the camp's own speaker), never a man with no face or no name */
   function who() {
     try { var Y = window.BohemiaYourPlace, w = Y && Y.who ? Y.who() : null; if (w && w.look && w.name) return w; } catch (e) {}
@@ -57,21 +56,18 @@
     if (!can.length) return String(W.slot_none || '');
     var names = can.map(function (o) { return String(o.name || o.word).split(' ')[0] + ', the ' + String(o.word || '').replace(/^THE /, '').toLowerCase() + ','; });   /* 'Dot, the scavenger, would come' */
     var them = can.length > 1 ? 'them' : (C.row && C.row(can[0].id) && C.row(can[0].id).sex === 'f' ? 'her' : 'him');
-    return fill(W.slot_who, { names: names.join(' or '), them: them });
+    return C.word('slot_who', { names: names.join(' or '), them: them });   /* the camp book fills its own words (rule 495(b)) */
   }
   function tick() {
     var C = camp(), R = window.BohemiaRenown, W = words(); if (!C || !C.seen) return;
     if (R && R.band && R.slots) {
       var b = R.band(), up = C.seen('band', b.at);
-      if (up.rose) tell('rank:' + b.at, 'OUR NAME', fill(W.rank, { band: String(b.word).toLowerCase() }), 'rank');   /* a short tag: the voice's tag runs under the phone past about 19 letters (seen 11/30) */
+      if (up.rose) tell('rank:' + b.at, 'OUR NAME', C.word('rank', { band: String(b.word).toLowerCase() }), 'rank');   /* a short tag: the voice's tag runs under the phone past about 19 letters (seen 11/30) */
       var sl = R.slots(), su = C.seen('slots', sl);
       /* Battle Brothers' Retinue Slot event: only while a place stands empty */
       if (su.rose && (C.retinue ? C.retinue().length : 0) < sl) tell('slot:' + sl, 'BY THE FIRE', String(W.slot || '') + ' ' + slotWho(C, W), 'slot');
     }
-    if (C.opened) C.opened().forEach(function (id) {
-      var r = (C.row && C.row(id)) || {}, f = r.sex === 'f', wd = (C.WORD && C.WORD[id]) || ('THE ' + String(id).toUpperCase().replace(/_/g, ' '));
-      tell('opens:' + id, wd, String(W.opened || '{name} will work for you now.').replace('{word}: ', '').replace('{name}', r.name || id).replace('{him}', f ? 'her' : 'him').replace('{his}', f ? 'her' : 'his'), 'opens');
-    });
+    if (C.openedRows) C.openedRows().forEach(function (o) { tell('opens:' + o.id, o.word, o.says, 'opens'); });   /* the camp book says it (STAFF 5 12/4) */
   }
   /* every two seconds while the map is on the glass (a town's hall and a fight's end tell their own the moment they happen) */
   setInterval(function () { try { if (!document.hidden) tick(); } catch (e) {} }, 2000);

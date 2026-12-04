@@ -21,6 +21,9 @@
         landmark seen), the Trader (25 trade goods sold)
      E6 THE END SCREEN: the fight that met a way hands the follower to the end screen (fight.campOpened), which draws his face and the
         hall's own line
+     E9 THE BOUNTY HUNTER (STAFF 5 12/4): Battle Brothers' +3 on every man's champion chance, handed by the door to the real fight's roll
+        (more champions over the same seeded bands, none lost, no other man moved), and 30 to 75 batteries a champion slain on the end
+        screen; nothing without him
      E7 THE CAMP'S MOMENTS (rule 499(k)): on the map, his name's new rank, a new place by the fire (only while one stands empty, Battle
         Brothers' Retinue Slot event) and a follower earned are each said once by his best man's face and posted on the feed; a new game
         starts quiet
@@ -109,8 +112,11 @@ console.log('\nFOLLOWERS ARE EARNED\n');
   const each = Object.keys(R).filter(k => k !== 'minstrelShort').filter(id => !(R[id].a === false && R[id].b === true));
   ok("E5 BATTLE BROTHERS' OWN COUNTS: each one short then met (" + Object.keys(wants).map(id => id + ' ' + R[id].la.replace(/^.*\(/, '(')).join('; ') + '); every town before the count is known never opens the Minstrel, 9 of 10 does not',
     !dataOk.length && !each.length && minstrelUnknown === false && R.minstrelShort === false, 'data ' + dataOk.join(',') + '; not short-then-met ' + each.join(',')); }
-{ const al = fs.readFileSync(path.join(ROOT, 'slices/BOHEMIA_ALPHA_0_9.html'), 'utf8'), sp = fs.readFileSync(path.join(ROOT, 'slices/BOHEMIA_SPOILS_SCREEN.html'), 'utf8');
-  const shell = /d\.campOpened = BCw\.opened\(\)\.map\(/.test(al) && /W4\.opened/.test(al);
+{ const al = fs.readFileSync(path.join(ROOT, 'slices/BOHEMIA_ALPHA_0_9.html'), 'utf8'), de = fs.readFileSync(path.join(ROOT, 'slices/BOHEMIA_DEMO.html'), 'utf8'), sp = fs.readFileSync(path.join(ROOT, 'slices/BOHEMIA_SPOILS_SCREEN.html'), 'utf8');
+  /* STAFF 5 12/4 (rule 495(b)): the line is the camp book's (openedRows), the four hand-built copies gone; the shells hand its rows */
+  clear(); for (let i = 0; i < 5; i++) C.did('won', null, 'beasts'); const oR = C.openedRows(), sc = oR.filter(o => o.id === 'scout')[0], oR2 = C.openedRows();
+  const rowsOk = !!sc && sc.name === 'Danny Nguyen' && sc.word === 'THE SCOUT' && sc.line === "THE SCOUT: Danny Nguyen will work for you now. Find him in a town's hall." && sc.says === "Danny Nguyen will work for you now. Find him in a town's hall." && !oR2.length;
+  const shell = rowsOk && [al, de].every(t => /if\(BCw\.openedRows && d\) d\.campOpened = BCw\.openedRows\(\);/.test(t) && !/W4\.opened/.test(t));
   const screen = /function drawCampOpened\(el\)\{/.test(sp) && /S\.fight\.campOpened/.test(sp) && /drawCampOpened\(el\);/.test(sp) && /faceCanvas\(r\.name\)/.test(sp.slice(sp.indexOf('function drawCampOpened')));
   ok('E6 THE END SCREEN: the fight that met a way hands the follower over (fight.campOpened) and the end screen draws his face and the hall\'s line', shell && screen, 'shell ' + shell + ', screen ' + screen); }
 { /* E7 THE CAMP'S MOMENTS (STAFF 4, rule 499(k)): the map's watcher (slices/bohemia_camp_moments.js) on the real camp book and renown */
@@ -148,7 +154,28 @@ console.log('\nFOLLOWERS ARE EARNED\n');
     /root\.BohemiaCamp\.did\('discovered', 'boss:' \+ sgn\) && root\.cartographerPay/.test(hm) && /BohemiaCamp\.did\('legendary', m\.id\) && window\.cartographerPay\) window\.cartographerPay\(\{[^}]*\}, true\)/.test(rg) && /more:\(window\.BohemiaCamp && BohemiaCamp\.plus \? BohemiaCamp\.plus\('tradeGoods'\) : 0\)/.test(ss);
   const shut = F.filter(r => r.shut).map(r => r.id).sort();
   ok('E8 THREE MORE DO THEIR WORK: the Cartographer pays ' + pays.slice(0, 4).join(', ') + ' batteries for a place 0, 12, 24, 60 blocks from a town, ' + pays[4] + ' for a landmark, 0 before he is with you; the Trader puts ' + st0 + ' -> ' + st1 + ' of ' + gid + ' on its maker\'s shelf; the Brigand\'s caravans, the boss place found, the landmark and the shelf wired; still shut: ' + shut.join(', '),
-    pay0 === 0 && JSON.stringify(pays) === '[10,25,40,40,80]' && st1 === st0 + 1 && wired && JSON.stringify(shut) === '["agent","alchemist","bounty_hunter","quartermaster"]', 'wired ' + wired + ' ' + JSON.stringify(pays)); }
+    pay0 === 0 && JSON.stringify(pays) === '[10,25,40,40,80]' && st1 === st0 + 1 && wired && JSON.stringify(shut) === '["agent","alchemist","quartermaster"]', 'wired ' + wired + ' ' + JSON.stringify(pays)); }
+{ /* E9 THE BOUNTY HUNTER (STAFF 5 12/4, rule 499(h); Battle Brothers' own, bb_all/1948 and bb_all/0363: '+3%' on the champions' chance,
+     added like the skulls' and the day's, and 300 to 750 crowns, ours 30 to 75 batteries, for every champion slain). The real fight's rules
+     headless (tools/bohemia_fight_headless.js): the same 150 seeded bands of a two-star job on day 30 with the door's opts.campPlus and
+     without; the die is the band's own, so with him a band that had a champion still has one and no other man of it changes */
+  clear(); const fp0 = C.fightPlus(), b0 = C.bounty(2, () => 0.5).batteries; C.hire('bounty_hunter'); const fp1 = C.fightPlus();
+  const lo = C.bounty(1, () => 0).batteries, hi = C.bounty(1, () => 0.999999).batteries;
+  let x = 7; const rnd = () => { x = (x * 1103515245 + 12345) % 2147483648; return x / 2147483648; }; const b3 = C.bounty(3, rnd);
+  const { engine } = require(path.join(ROOT, 'tools/bohemia_fight_headless.js')), ctx = engine(), FF = ctx.FIGHT;
+  const men = n => Array.from({ length: n }, () => ({ background: 'daytaler', level: 3 }));
+  let without = 0, withHim = 0, kept = true, same = true;
+  for (let i = 0; i < 150; i++) { const band = [];
+    [null, fp1].forEach((cp, j) => { ctx.setSeed(9000 + i); FF.setup({ auto: true, formation: null, company: men(8), cap: 12, party: { count: 8, faction: 'brigands', days: 30, skulls: 2 }, campPlus: cp || undefined });
+      const them = FF.S.units.filter(u => u.side === 'them'); band[j] = them; if (them.some(u => u.champion)) { if (j) withHim++; else without++; } });
+    if (band[0].some(u => u.champion) && !band[1].some(u => u.champion)) kept = false;
+    if (band[0].length !== band[1].length || band[0].some((u, k) => !u.champion && !band[1][k].champion && u.kind !== band[1][k].kind)) same = false; }
+  const al = fs.readFileSync(path.join(ROOT, 'slices/BOHEMIA_ALPHA_0_9.html'), 'utf8'), de = fs.readFileSync(path.join(ROOT, 'slices/BOHEMIA_DEMO.html'), 'utf8'), sp = fs.readFileSync(path.join(ROOT, 'slices/BOHEMIA_SPOILS_SCREEN.html'), 'utf8');
+  const door = /cp = BCp && BCp\.fightPlus \? BCp\.fightPlus\(\) : null; if\(cp\) o\.campPlus = cp;/;
+  const wired = door.test(al) && door.test(de) && /BohemiaCamp\.bounty\(heads\.length, dice\(\(seed \^ 0xb0e7\) >>> 0\)\)/.test(sp) && /drawBountyPaid\(el\);/.test(sp) && !F.find(r => r.id === 'bounty_hunter').shut;
+  ok('E9 THE BOUNTY HUNTER: the door hands ' + JSON.stringify(fp1) + ' (' + JSON.stringify(fp0) + ' without him); 150 two-star bands on day 30 meet a champion ' + without + ' times without him, ' + withHim + ' with; a head pays ' + lo + ' to ' + hi + ' (' + b0 + ' without him), three heads ' + b3.each.join(' + ') + ' = ' + b3.batteries + '; the doors, the roll and the end screen wired',
+    fp0 === null && fp1 && fp1.champions === 0.03 && b0 === 0 && lo === 30 && hi === 75 && b3.heads === 3 && b3.each.every(n => n >= 30 && n <= 75) && b3.batteries === b3.each.reduce((a, n) => a + n, 0) &&
+    withHim > without && withHim >= 10 && kept && same && wired, 'kept ' + kept + ' same ' + same + ' wired ' + wired); }
 { const f = C.facts(); clear();
   ok("P1 PLANTED: a way of an unknown kind reads shut; 'all' with no count of all reads shut", H.wayMet({ kind: 'dance', n: 1 }, f) === false && H.wayMet({ kind: 'recruited', n: 1 }, { recruited: 1 }) === true &&
     H.wayMet({ kind: 'did', what: 'town', all: true }, { did: { town: 99 }, all: {} }) === false && H.wayMet({ kind: 'did', what: 'town', all: true }, { did: { town: 10 }, all: { town: 10 } }) === true); }
