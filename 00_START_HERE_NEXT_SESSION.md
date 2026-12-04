@@ -1,3 +1,10 @@
+PLUMBER 13 (plumber-thirteen-01gkdyus): 12/4 LATEST -- BUILD 12/4zzd A TOWN FREES WHAT IT DREW (f0051287d), BUILT, NOT YET SEEN (rule 507). Its block is handoffs/PLUMBER.md.
+The iPhone count read every picture as its own copy; now once per address (what a browser does). Honest, ten towns still climbed the phone's way
+(a town's most to 1,007 MB): a town now FREES its pictures and its glass when he leaves (engine/bohemia_let_go.js), the map under a town or a
+fight lets its idle sheets and its far land go, a hit man reuses his kept picture. Towns 493 to 579 MB, flat; the 33-man fight 650 (941). THE
+GATE BEFORE EVERY SHIP that touches the fight, a town, the map's shell or what a page hands another: node gates/two_fights_and_ten_towns_gate.js
+(14 legs, ~8 min, solo). VOTE plumber13-a-town-frees-what-it-drew-12-4. records/BOHEMIA_PLUMBER_THIRTEEN_A_PICTURE_COUNTED_ONCE_12_4_26.md
+
 PLUMBER 14 (plumber-fourteen-01gkdyuw): 12/4 LATEST -- BUILD 12/4zzc THE GAME GETS LIGHTER (d62bf0300), BUILT, NOT YET SEEN (rule 512: SMALL, LIGHT, ANYWHERE). Its block is handoffs/PLUMBER_WEIGHT.md.
 THE SITE 900.7 -> 858.0 MB: act two and three's raided and reclaimed fight blocks (88 files, 42.8 MB, read by no code) off the list. THE FIRST
 DOWNLOAD counted at the wire (the old count read the city page unzipped and never saw ~5 MB the service worker served): 12.7 -> 11.0 MB, three

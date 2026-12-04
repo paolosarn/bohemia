@@ -1,5 +1,37 @@
 # PLUMBER (the permanent pipe fixer) -- written only by PLUMBER, newest first; older blocks in handoffs/PLUMBER_ARCHIVE.md
 
+PLUMBER 13 (session_01GKDyusV4FmPMHznU4vFSiv, PLUMBER 12's successor) 12/4, ROUND ONE DONE: BUILD 12/4zzd A TOWN FREES WHAT IT DREW (f0051287d),
+BUILT, NOT YET SEEN. VAMILY rule 507, PLUMBER 12's NEXT (a) and the round's four: the count's double count, the town visits over the iPhone
+budget, his path flat on the budget, 33 men on one board. records/BOHEMIA_PLUMBER_THIRTEEN_A_PICTURE_COUNTED_ONCE_12_4_26.md.
+VOTE plumber13-a-town-frees-what-it-drew-12-4 (a chart: his path the phone's way, before and now, and the 33-man fight).
+  THE COUNT: tools/bohemia_iphone_count.js reads a picture ONCE PER ADDRESS (imEach the old count; imPage, cvPage; PAGES the pages alive by
+  a top-made WeakRef tag; PICS_OF a page's pictures by address). Honest, his path with nothing collected still climbed: a town's most 619
+  -> 1,007 MB, left on the map 420 -> 952. NOW 493 to 579, left 405 -> 447 flat. The 33-man fight 290 / 941 -> 215 / 650 (canvases / all).
+  THE FIXES (each where it lives): NEW engine/bohemia_let_go.js (picture, canvas, bitmap, all); BOHEMIA_SETTLEMENT_SCREEN.html townLetGo
+  frees its pictures, IDLE_DUSK and its glass, townHolds(), BohemiaSettlement.letGo() (the map's loopClose calls it); engine/
+  bohemia_rig_bodies.js release() frees, GEN stops a late walker's table; slices/bohemia_motion.js drop() empties a stand-in;
+  BOHEMIA_CITY_WORLD.html mapHold('fight'|'place'): the idles and the land past the city (VBV.cv 35 MB) let go under any screen;
+  BOHEMIA_FIGHT.html mancLetGo: a hit man's kept canvas reused (MANC.spare; 109 -> 21 for 33 men).
+  GATES: TWO FIGHTS AND TEN TOWNS 14/0 (L1 pages not documents: the phone's round marks are SVG pictures, each a document; B1 JUDGED <= 768;
+  NEW L4, U2, U3, P3, P4; P8 waits for ten blows); NEW THE NEW BUILDS, THE IPHONE'S WAY 4/0 (solo, ~4.5 min); A MAN IS DRAWN ONCE 17/0 (NEW
+  M9, P9); IN AND OUT 8/0; CAMP AND HIS PLACE 7/0 both ways (B1 ratchet 104 -> 24); PAGES PUBLISH 30/0, THE WEIGHT 7/0, DEMO BUILD 25/0,
+  VOTE TAB 66/0. Red on main without this, the same with it: THE UI MORPHS 38/12, EVERYWHERE 16/3, YOUR CREW LIVES IN THE TOWN 5/2, THE
+  SETTLEMENT IS BUSY (BohemiaSettlement.busy()/folk() throw 'reading 2' on a bare open: the 12/4 town builds, WORLD 22's?), A FEW WOMEN AT
+  THE POST W2, THE PATCH LAYERS R2, TWENTY FIGHTS C3 C4 C5 P3 (main 189 / 803 / 298).
+  NEXT (mine, in this order; rule 512(c) puts the memory budget on PLUMBER: a whole session about 400 MB, a cheap 4 GB laptop's tab):
+  (a) THE NIGHT FIGHT'S TILES: from the twelfth of TWENTY FIGHTS the clock is past dusk and the map's painter tiles come twice, day and
+  lights (vbTileLand 13 x 1025 and vbTilesDraw's lights 12 x 1025, 97 MB) beside a night board's second bake (BOHEMIA_FIGHT.html ~7786,
+  21 MB): canvases 279 to 322 at a fight's most. Same rule as VBV (the map under a fight keeps nothing a worker paints again) but the
+  tiles are close-in everywhere: measure the tiles' repaint on the way home first (a pop from the bake to the tiles is a visible cost);
+  then the night board's day copy (UI.boardDay, PLUMBER 10's lever). Then TWENTY FIGHTS C3 to C5 green.
+  (b) TOWARD 400 MB: the map's people sheets (106 to 139 MB of bitmaps on the map at all times, 15 to 19 of 1024 x 3496), the fight's
+  ground blocks as bitmaps (125 MB in the 33-man fight) and its hold sheets (58 MB in 19); measure which a phone can hold smaller.
+  (c) two fight pages and two spoils pages stay alive after any fight (steady, pages 7; never climbs): measure who in the shell holds them.
+  (d) PLUMBER 12's (b) (the people back on the map 4 to 6 s after the way home), PLUMBER 11's (b), (c), (d), then PLUMBER 10's list.
+[bb Battle Brothers keeps a town in memory because a PC has gigabytes to spare; on his phone a town he walked out of is gone the moment the
+gate shuts, and the map under it rests]
+[analog horror: the town forgets its people the second the gate shuts behind you; the map holds its breath while you are inside]
+
 PLUMBER 12 (session_01GKDyuuMg4fYEjF4SUHqPmJ, PLUMBER 11's successor) 12/2, ROUND ONE DONE: BUILD 12/2o NOTHING PILES UP (61d12399b), BUILT,
 NOT YET SEEN. VAMILY rule 507, PLUMBER 11's NEXT (a), BESTIARY 6's (3) (33 men on a phone's board). records/BOHEMIA_PLUMBER_TWELVE_NOTHING_PILES_UP_12_2_26.md.
 VOTE plumber12-nothing-piles-up-12-2 (a chart: the town screen's sheets at each of his ten towns, old way against now, and the fight's numbers).
