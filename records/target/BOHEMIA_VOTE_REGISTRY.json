@@ -25664,7 +25664,37 @@
   },
   "record": "records/BOHEMIA_CHARACTER_EIGHT_THE_LOUD_COLOURS_COME_OFF_12_4_26.md"
  },
-  {"id": "staff5-the-cart-turns-to-the-gun-12-4", "kind": "ui", "lane": "staff 5", "sha": "eef6640d1", "made": "12/4", "draft": true, "title": "THE CAMP'S PEOPLE TURN THEIR CART TOWARD THE GUN, NOT JUST THE CLOSEST MAN", "said": "My staff are not optimized to be scared of ranged weapons. You know the guys pushing the carts and combat", "why": "A camp person now puts his cart between himself and what would hurt him first (a blade next to him, else the closest gun that can see him), every turn, and his body turns with it. You see it in the RUN tab in any fight with your camp in it: watch a cart man swing his cart toward the shooter.", "show": {"how": "image", "src": "../records/target/STAFF5_THE_CART_TURNS_TO_THE_GUN_12_4.webp"}, "before_after": {"before": "the cart faced the nearest man and only after a walk: with a pistol on him it faced the pistol 81 of 119 times; their shots on the camp hit 36.1%", "after": "the cart faces the pistol 117 of 117 times and turns every turn; their shots on the camp hit 32.4% (a wire cart barely stops a bullet)", "scale": "the demo on his phone upright, a road fight on day 15, Danny the scout with his shopping cart turned toward a thug's pistol"}, "stage": "stand_in", "record": "records/BOHEMIA_STAFF_FIVE_THE_CART_TURNS_TO_THE_GUN_12_4_26.md", "build": "BUILD 12/4zx - THE CART TURNS TO THE GUN"}
+  {"id": "staff5-the-cart-turns-to-the-gun-12-4", "kind": "ui", "lane": "staff 5", "sha": "eef6640d1", "made": "12/4", "draft": true, "title": "THE CAMP'S PEOPLE TURN THEIR CART TOWARD THE GUN, NOT JUST THE CLOSEST MAN", "said": "My staff are not optimized to be scared of ranged weapons. You know the guys pushing the carts and combat", "why": "A camp person now puts his cart between himself and what would hurt him first (a blade next to him, else the closest gun that can see him), every turn, and his body turns with it. You see it in the RUN tab in any fight with your camp in it: watch a cart man swing his cart toward the shooter.", "show": {"how": "image", "src": "../records/target/STAFF5_THE_CART_TURNS_TO_THE_GUN_12_4.webp"}, "before_after": {"before": "the cart faced the nearest man and only after a walk: with a pistol on him it faced the pistol 81 of 119 times; their shots on the camp hit 36.1%", "after": "the cart faces the pistol 117 of 117 times and turns every turn; their shots on the camp hit 32.4% (a wire cart barely stops a bullet)", "scale": "the demo on his phone upright, a road fight on day 15, Danny the scout with his shopping cart turned toward a thug's pistol"}, "stage": "stand_in", "record": "records/BOHEMIA_STAFF_FIVE_THE_CART_TURNS_TO_THE_GUN_12_4_26.md", "build": "BUILD 12/4zx - THE CART TURNS TO THE GUN"},
+ {
+  "id": "character8-the-powered-knee-at-the-camp-12-4",
+  "kind": "outfit",
+  "stage": "stand_in",
+  "lane": "character",
+  "made": "12/4",
+  "sha": "ec101fdf0",
+  "draft": true,
+  "build": "BUILD 12/4zy - THE DRILL SERGEANT'S COMPUTER KNEE",
+  "title": "DARNELL THE DRILL SERGEANT WALKS ON A SALVAGED COMPUTER KNEE",
+  "said": "add more scientific cyber punk vibes... of course Bohemian style",
+  "why": "Darnell Price, the old football coach at your camp, lost his left leg above the knee and walks on a salvaged black-market computer knee: a pale socket, a dark graphite knee, a bare pole into a grey sneaker and a taped orange battery, real tech and never chrome. You see it at the camp once you hire him, in his fights and on the map, in the RUN tab.",
+  "show": {
+   "how": "image",
+   "src": "../records/target/character/the_grass_coats/CHARACTER_EIGHT_THE_POWERED_KNEE_AT_THE_CAMP_TOWN_14.webp",
+   "first": "../records/target/vote_first/character8-the-powered-knee-at-the-camp-12-4.webp",
+   "firstAt": [
+    0,
+    0,
+    480,
+    334
+   ]
+  },
+  "before_after": {
+   "before": "main 2c71c194b: person_town_14 on two legs in RANCH BOOTS",
+   "after": "his left leg a powered knee (rule 486's powered_knee) into a GREY SNEAKER; every place he is drawn",
+   "scale": "his still in four turns at twice the street's size; the fight's stand, walk and aim and his two map cells at one to one"
+  },
+  "record": "records/BOHEMIA_CHARACTER_EIGHT_THE_LOUD_COLOURS_COME_OFF_12_4_26.md"
+ }
  ],
  "verdicts": [
   {
