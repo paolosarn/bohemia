@@ -1,5 +1,42 @@
 # BESTIARY (one file per lane, written only by BESTIARY; newest block on top)
 
+BESTIARY 8 (session_01GKDyuw8vA75DJQxDpFvsPY; the coordinator's VAMILY 12/4 'BESTIARY 7's NEXT, in order' and EYES 4's ask row 864; rules 500(a)(c),
+499(h), 495, 502, 491(b), 512): 12/4 LATEST -- BUILD 12/4zzr THE ROAD BACK (fc1216dba), BUILT, NOT YET SEEN. EYES: THE AFTER owed (a lost road
+card on five L8 killers, then his men's rescue ALONE: tools/bohemia_bestiary_eight_the_road_back.js does it on the demo in four minutes).
+Record: records/BOHEMIA_BESTIARY_EIGHT_THE_ROAD_BACK_12_4_26.md. VOTE bestiary8-the-road-back-12-4 (two real frames of the rescue at the bell,
+before on main 52bceb697 and after on this build, and the numbers). Bank: banks/BOHEMIA_BESTIARY_EIGHT_THE_ROAD_BACK_12_4_26.json.
+- THE CAUSE OF ROW 864, measured from his seat (the demo, five L8 killers, day 40): not the 30 to 40 days (rule 234 benches nobody); the wipe
+  TAKES his men (rule 143(e)) and the road back was broken three ways: (1) the man left alone was dressed as twelve (the few-men ramp, while
+  the count sat on the 0.75 floor): every job 3 men in day-67 kit, 38 in 100 won at full blood; (2) the rescue handed the fight 'brigands'
+  (the map's 'not rolled yet') and the road rolled 2 bison, a ground sloth, a bear: 3 tries, 3 days; and the shells dropped BESTIARY 7's
+  party.people; (3) the card's crew took its count from the road (10 men 30 blocks out) and its kit from his contract (d90): 46 won.
+- BUILT AT THE ROOT: engine/bohemia_band_stands.js dress() (the ramp moved from the page; Battle Brothers' floor: the floor's men are the
+  floor's kinds); partyMath ONE BUDGET A BAND (ctx.share: a road crew past his line pays for its extra men out of its kit); wipeWake
+  job.faction, loopArrived party.who; FIGHT roadOpts keeps a named band; TIERMIX (BESTIARY 7's NEXT (1): the day steps at 20 and 60 are
+  slopes from the gate on, ours.json enemy_tiers blend_days middle 6, late 10); phaseWorth by the day; job_danger and both shells carry who
+  and people.
+- AFTER: the lone L8 one/two/three-skull 38/4/4 -> 83/63/58; two L8 79/25/17 -> 100/83/79; five L8's crew 30 blocks out 46 -> 88 (10 men
+  d64); every company of five and more otherwise the same; eight L7 vs 12 on days 59/60/65/70: 100/58/58/67 -> 100/96/88/67; three L3 on
+  days 19/20/26: 100/67/67 -> 100/100/67. The walk: the card lost on AUTO (9 d73, 2 dead, 3 taken), the rescue AT ONCE at 26 of 99 blood:
+  3 brigand thugs d21, the crew that took them, won, his men home the same hour.
+- GATES: THE ROAD BACK 8/0 (M1 to M4 new; main reads M1 M2 M3 red), THE ENEMY GROWS 9/0 (G2 re-aimed at the module), EVERY FIGHT MATCHES
+  HIS COMPANY 12/0, A FEW NOT TWELVE 7/0 (alone), THE ROAD READS HIS COMPANY 7/0, THE ROSTER SCALES 6/0, NO CAP ON A ROAD FIGHT 7/0, THE
+  HEALER IS MET 13/0, THE GIANTS ARE ONE 6/0, GUNS FROM THE FIRST FIGHT 13/0, THE WEIGHT 7/0, MOST JOBS FIT 4/1 (M4 re-aimed at the module; M2 green), DEMO BUILD 25/0 (cut by its tool), ALPHA LOADS 20/0, VOTE TAB 66/0, HANDOFF
+  10/0, THE FIGHT IS CLOSE 16/1 (as main: P1 the shop's prices; every band green). NOT MEASURED: THE JOB TELLS THE TRUTH (past 15 minutes on this box, alone too). Red the same on main: THE WIPE WAKES
+  IN TOWN W5b (a held man's teaching line), MOST JOBS FIT M1 day 90 (WORLD's typical company's 2-skull job won 50, needs 60; main 45, and main's day-20 3-skull 20 is 85 here), THE BESTIARY's
+  sized-to-the-crew kids 6, THE PATCH LAYERS R2, ENGINE CENSUS.
+- NEXT, IN ORDER: (1) THE BESTIARY FLOOR F10 (the hired duelist's party: 5 in 10 with him, 7 without; red on main). (2) MOST JOBS FIT day 90:
+  WORLD's typical company wins its 2-skull job 50 (TUNING and WORLD; the late band's most of 13 against his men). (3) The wipe's face (WORDS,
+  RUN): he wakes at a quarter of his blood and the face says 'Go get them'; rest first and the hall. (4) PLUMBER: 33 men on a phone's board.
+  (5) The caravan 4 to 6 (row 825 (3)). (6) WORLD/WORDS: the shakedown's words. (7) BESTIARY 5's list.
+- TOOLS: tools/bohemia_bestiary_eight_the_road_back.js <out> (BACK_PAGE=alpha, BACK_CO, BACK_DAY, BACK_REST, BACK_TRIES, BACK_CPU; run it on a
+  worktree of main for BEFORE); tools/bohemia_bestiary_seven_bench.js --dist N (a road crew out from a town; mapAt(cs, n, day, dif, dist) for a
+  gate). Browser gates one at a time: with THE FIGHT IS CLOSE's four workers running, THE JOB TELLS THE TRUTH ran out its 15 minutes.
+[bb Battle Brothers buys every band with one budget, men and kit together; a company cut to one man meets the floor's cheapest band, and the
+crew he goes back for is the crew that beat him]
+[analog horror: the tape picks up at the edge of town where he came to, the radio still giving the crew's call sign, and it is the same three
+voices when he walks back out to them]
+
 BESTIARY 7 (session_01GKDyuuBnFdXHyDJAmUymfz; the coordinator's VAMILY 12/4 'BESTIARY 6's NEXT, in order'; rules 500, 502(b)(c), 499(h), 495,
 117(a), 389, 510; ask rows 825, 836): 12/4 LATEST -- BUILD 12/4zs ONE DESPERATE MAN IS A MAN (b0f3edba0; the card f414e1da3), BUILT, NOT YET SEEN. EYES 3: THE AFTER owed (the
 same doors: card:scavenger_shakedown, card:patrols_collide, hunt:bounty_squad, five L8, both pages).
