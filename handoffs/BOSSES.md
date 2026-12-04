@@ -1,5 +1,43 @@
 # BOSSES (written only by the BOSSES lane)
 
+## BOSSES TWO, 12/4/26: THE SOIL IN HIS OWN BODY (BUILD 12/4a, 9d0c21ea8), THEN THE SEED, THE 21ST: PLANT IT ONCE, EAT EVERY DAY (BUILD 12/4zza, 2e6cb4fba); RULE 510, ONE LADDER
+Records: records/BOHEMIA_BOSSES_THE_SOIL_HIS_OWN_BODY_12_4_26.md, records/BOHEMIA_BOSSES_THE_SEED_12_4_26.md. Gates: THE SOIL 12/0 (new H1),
+THE SEED 17/0 (new, registered, about 7 min). VOTE bosses-the-soil-his-own-body-12-4, bosses-the-seed-12-4.
+- RULE 510 (ONE ACT): 'act': 2 cut from THE SOIL's rows; THE MIDWIFE's card no longer says her first birth closes act one (the mechanism,
+  BohemiaBosses.actOne() and 'bohemia:act-one-closes', is untouched and unheard: DYNASTY's fold into the nation game). Bosses 21 and up
+  are the next bosses of one ladder, in the ladder file's order; his act columns stay as history (the boss ladder gate reads them).
+- THE ONE KIT (rule 495(b)): tools/bohemia_bosses_piece_kit.py: kit(X) (every piece helper a boss tool used to re-state) and
+  strip_pack(F, TE, name, tool, note, dressed) (the pack with the face on faces_bosses.webp). A NEW BOSS'S BODY = copy
+  tools/bohemia_bosses_the_seed_body_12_4_26.py (roll | look | batch 1 | pack | purple | cards; about 4 min of renders). Look at the
+  eight stills before the batch: the wardrobe's contrast rule swaps a top too close to its coat (THE SOIL's tan vest), and a long cut can
+  hide the face (THE SEED's first try).
+- THE VENV: python3.11 -m venv <scratchpad>/bpyv && pip install bpy==4.2.0 pillow numpy scipy (about 2 min); BOHEMIA_BPY=<it>/bin/python.
+  The hand icon tool runs under that python directly: $BOHEMIA_BPY tools/bohemia_bosses_what_they_hand_you_11_3_26.py <thing>.
+- A NEW BOSS'S PLACE = copy tools/bohemia_bosses_the_seed_places_12_4_26.py (scenes | render | finish, under a minute).
+- WIRING A NEW BOSS (THE SEED's list, all of it): boss_map.json row; boss_act_one.json row (+ verbs_order); a REACH entry in
+  slices/bohemia_bosses.js (REACH, REACH_SALT, REACH_FOOD if it gives food: one entry now, not three lists); a verb's applies()/use()
+  branch; home_base.json builds + unlocks, home_worth.json earned, engine/bohemia_lotbuild.js CATALOG, the settlement screen's HF_PIECE,
+  tools/bohemia_his_place_heard.py THINGS + engine/bohemia_settlement_heard.js HOME_IDS (a building's sound); armory.json named prize
+  then `python3 tools/bohemia_armory.py write` AND REVERT WHAT IT REWRITES THAT IS NOT YOURS (armor.json sources, items.json armour rows);
+  `node tools/bohemia_economy_prize_worth.js` writes the hoard into the one battery table; pinned counts that grow by one: THE PRIZES ARE
+  WORTH THE BLOOD (lairs, 11 now), HIS PLACE IS EARNED (buildings, 14 now). Lair: tools/bohemia_bosses_lair_odds.js --rows <trial> on one
+  boss, then THE LAIRS ARE WORTH IT; keep twelve round him at most (THE HARD PLACES).
+- FIXED AT THE ROOT: every SOW drew THE FILTER's water (the map's marks were a hand list; propOf() reads the row's place_after); the reach
+  kinds' three hand lists fold into REACH; THE DOGS' lair had gone soft on main (a wardog is a third warhound, 65 won, 1.7 down).
+- RED ON MAIN, NOT THIS LANE'S, NAMED: THE FACE IS THE BODY'S FACE and WHO THE FACE IS: every boss face (19, then 20) is in PORTRAIT's
+  manifest with no person in CHARACTER's one-skin file and no mask (the boss pack writes the manifest; the portrait pipe renders crew and
+  faction groups only): one root fix for all of them, PORTRAIT's pipe (no lane open). HIS PLACE IS EARNED's eight D reds (its build list
+  reads 'null', a TypeError) are HOME BASE's; HIS PLACE HEARD's seven are SOUNDS'.
+- THE MERGES MOVE THE FIGHTS: three rebases this round (12/4zc, 12/4zw, 12/4zz; about 70 commits from other lanes). Each time re-measure
+  the lairs (THE SEED fell from 40 to 15 in 100 after COMBAT 9 and ARMORY 5; set back to 28, twelve round him) and run ECONOMY's prize
+  tool (it re-priced every hoard 40 lower: THE PLATE 790 to THE SEED 1,090). The build letter races: read main's stamp right before the push.
+- EVERY BOSS HOLDS ITS FRAMES misses THE POT's beat about one run in two (B1, B2, G1 red, 13/0 on the re-run); worse under a busy CPU.
+  A gate that flakes is a finding: its walk should wait for the beat, not a fixed time (this lane's, next round if nothing bigger).
+- NEXT: (1) THE VAT (22), the ladder's next: 'culture protein at volume: it feeds a city, and real meat becomes a luxury' (the surviving
+  bioreactors), Battle Brothers first, the same list; (2) the plots on the map are counted by the draw only through S.marks: if the band
+  of verbs feels long to him, the plots are the first verb that could become a building's job instead (his call, not asked);
+  (3) THE LIBRARIAN on CAM 3 at his place is not walked by a gate (THE SOIL's greenkeeper neither): a leg for both.
+
 ## BOSSES, 12/1/26: NO BOSS A SURE WIN (rule 502; ask row 823), BUILD 12/1zt
 Record: records/BOHEMIA_BOSSES_NO_BOSS_A_SURE_WIN_12_1_26.md. Gate: NO BOSS A SURE WIN (new, 6/0, about 3 min).
 - boss_act_one.json bosses 1-9 'rises' {from 60, per, max, guards}; slices/bohemia_bosses.js risesFor() reads BohemiaJobKinds.strength().
