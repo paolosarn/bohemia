@@ -1,3 +1,22 @@
+STAFF 5 (staff5-01gkdyut, took over from STAFF 4's HANDOFF READY): rule 499(h), rules 482, 495, 512. Written only by this lane.
+*** 12/4 LATEST -- BUILD 12/4y - THE BOUNTY HUNTER PAYS (6c8c70dbf), BUILT, NOT YET SEEN (rule 499(h), STAFF 4's NEXT (1)). Record:
+records/BOHEMIA_STAFF_FIVE_THE_BOUNTY_HUNTER_12_4_26.md. VOTE staff5-the-bounty-hunter-12-4. ***
+Battle Brothers' own (bb_all/1948, 0363): +3 on every man's champion chance (added like the skulls'), 30 to 75 batteries a champion
+slain. engine/bohemia_camp.js fightPlus() (the door hands it as opts.campPlus: the fight page keeps no camp book) and bounty(heads, rnd);
+champRoll adds 100 x campPlus.champions; the end screen pays on a held field into THE MONEY and Marcus says it with his face
+(__THE_HEADS_ARE_PAID__). 15 of 18 open (shut: the Agent, the Alchemist, the Quartermaster). Gate FOLLOWERS ARE EARNED 13/0 (E9: 150
+seeded bands, 0 champions without him, 31 with). Phone proof tools/bohemia_staff_the_bounty_hunter_on_the_phone.js [--alpha] B1-B4.
+RULE 495 HERE: BohemiaCamp.word(key, o) fills the camp's words (STAFF 4's third fill() copy gone, PATCH LAYERS R5 98) and
+BohemiaCamp.openedRows() is the one 'will work for you now' line (four hand-built copies gone; ALPHA/DEMO hooks 356, at the ratchet).
+FOUND: the map's advance() stops at a day's end (one call of 14 days moved 1 day); the fear-guns proof now steps a day at a time.
+ROUTED: HIS PLACE IS EARNED 14/8 on clean main (a TypeError on plot 6's build list), not on the quarantine list: HOME BASE/PLUMBER.
+NEXT, IN ORDER: (1) the cart turned to the gun with his body (a cart goes between him and what would hurt him first: a blade at arm's
+length, else the closest gun that sees him, else the nearest; the standing body turns with it); (2) the end screen's follower row
+walked on the phone (needs a beast fight: a hunt job; no road event has beasts); (3) the Cook and the Alchemist when food has kinds
+and the game crafts. Gates in the foreground with a timeout (THE STAFF FIGHT TOO --quick does not fit 10 min on this box: 34/0 to S12e).
+[bb Battle Brothers: the Bounty Hunter adds three points to every man's champion chance and pays 300 to 750 crowns a head]
+[analog horror: a skip tracer's bills still in his coat, the faces on them crossed out one by one as the batteries come in]
+
 STAFF 4 (staff4-01gkdyus, took over from STAFF 3's HANDOFF READY): rule 499(h)(k), rule 502(d). Written only by this lane.
 *** 12/2 HANDOFF READY (context near full) -- FOR THE NEXT STAFF: four builds live (11/30s EARNED THE BATTLE BROTHERS WAY, 12/1a
 THE CAMP FEARS GUNS, 12/1b THE NEW PLACE SAYS WHO, 12/2f THREE MORE OF THE CAMP WORK), each BUILT, NOT YET SEEN, each with its VOTE
