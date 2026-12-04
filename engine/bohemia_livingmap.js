@@ -71,7 +71,7 @@
       if (seats[i] && cheb(seats[i].x | 0, seats[i].y | 0, x, y) <= TOWN_R) return true;
     return false;
   }
-  function targetOf(p) { return p.arrived ? p.from : p.to; }
+  function targetOf(p) { return p.flee || (p.arrived ? p.from : p.to); }   /* a band keeping clear of him (BohemiaParties.shy) is going to its side step this step */
   function key(x, y) { return x + ',' + y; }
 
   /* WHO STANDS WHERE, AFTER WORLD'S STEP. `before` is where everybody stood a step ago (all distinct off

@@ -8525,6 +8525,13 @@ GATES = [
      "after the landings at the raft's own fare, one way (the boat never offers the wash); on the demo in the first rain: the outflow and "
      "its water drawn at the mouth; a real ride Anarchists to Boulder Beach under the streets, down the wash, across the lake, up the "
      "pier, the town open, the fare and the clock paid; planted (the lake run off) no marina on the card. about 2 min", True),
+    ('THE BANDS KEEP CLEAR', ['node', 'gates/the_bands_keep_clear_gate.js'],
+     "WORLD 23 gate, 12/4, WORLD 21's NEXT (1), rule 502(b), 499(h): a roaming band under his company's line that sees him (the map's own "
+     "sight, no farther than his) steps away from him instead of on (engine/bohemia_parties.js shy, honoured by advance and the living "
+     "map's settle), straight before slanted, nearest its own way, keeps clear three more steps once out of sight, then its way again; "
+     "a caravan never runs; the number in the one table, the words in data; on the demo: twelve killers of level 10 and three of the "
+     "valley's bands walking at him on open ground: each turns before it reaches him, its plate KEEPING CLEAR OF YOU, the road line, his "
+     "man's line when it is the band he chases; planted (the step count out) they walk to him; the recruits frighten nobody. about 2 min", True),
     ('THE WAITS STAND TOO', ['node', 'gates/the_waits_stand_too_gate.js'],
      "WORLD 21 gate, 12/4, WORLD 20's NEXT: the five other kinds that wait stand it on the map with their own look (the night watch's "
      "small hours the camp's own fire, the ambush's cut the convoy's trucks coming up the road, the stolen thing's tracks the prints read "

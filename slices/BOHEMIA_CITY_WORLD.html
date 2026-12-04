@@ -12016,7 +12016,7 @@ if(typeof module!=='undefined')module.exports=BOH_POWERGRID;
       if (seats[i] && cheb(seats[i].x | 0, seats[i].y | 0, x, y) <= TOWN_R) return true;
     return false;
   }
-  function targetOf(p) { return p.arrived ? p.from : p.to; }
+  function targetOf(p) { return p.flee || (p.arrived ? p.from : p.to); }   /* a band keeping clear of him (BohemiaParties.shy) is going to its side step this step */
   function key(x, y) { return x + ',' + y; }
 
   /* WHO STANDS WHERE, AFTER WORLD'S STEP. `before` is where everybody stood a step ago (all distinct off
@@ -33278,12 +33278,48 @@ function livingMapSteps(ps, n){
   var st = livingMapState(); if(!st) throw new Error('no living map');
   var seats = null; try{ seats = turfSeats(); }catch(_e){ seats = null; }
   var h = livingMapHour();
-  var arr = [];
-  for(var i = 0; i < n; i++){ var r = BohemiaLivingMap.step(ps, seats || [], st, h); if(r && r.arrived) arr = arr.concat(r.arrived); }
+  var arr = [], kc = partiesKeepClear();
+  for(var i = 0; i < n; i++){ partiesKeepClearStep(ps, kc); var r = BohemiaLivingMap.step(ps, seats || [], st, h); if(r && r.arrived) arr = arr.concat(r.arrived); }
   BohemiaLivingMap.prune(st, h);
   /* who got where: a crew at a base you hold opens a raid ([a raid on your base], LIFE+CITY 10/9) */
   if(arr.length && typeof raidArrivals === 'function'){ try{ raidArrivals(arr); }catch(_e){} }
   if(arr.length){ try{ caravansIn(ps, arr); }catch(_e){} }   /* ECONOMY FOUR __THE_VALLEY_AT_THE_STALL__: a caravan got in */
+}
+/* THE WEAKER BAND KEEPS CLEAR (WORLD 23 12/4, VAMILY rule 502(b), 499(h); records/BOHEMIA_WORLD_TWENTY_THREE_THE_BANDS_KEEP_CLEAR_12_4_26.md).
+   Battle Brothers' roaming parties avoid a stronger party on the map; ours only scattered at the touch. The step is the parties'
+   own (engine/bohemia_parties.js shy, honoured by advance and the living map's settle); the page hands it the three things only the
+   page knows: where his company stands, what a band there can see (the map's own sight, no farther than his: mapSees), and whether
+   it fears him (BESTIARY's one line, BohemiaBandStands.weaker, the same read the chase's scatter makes at the touch, so what he sees
+   on the glass and what the touch does agree). A band on a town's ground is inside its walls and does not run. In a fight, or with
+   the table not in, nobody fears anybody and every band goes back to its way. The words are data, draft. */
+var KEEP_CLEAR = { words: null, said: {}, turned: 0 };
+try{ fetch('../records/target/BOHEMIA_THE_BANDS_KEEP_CLEAR.json').then(function(r){ return r.ok ? r.json() : null; }).then(function(j){ if(j && j.words) KEEP_CLEAR.words = j.words; }).catch(function(){}); }catch(_e){}
+function partiesKeepClear(){
+  var R = partyV('roaming'), after = R && R.stands && R.stands.keeps_clear_steps;
+  if(after == null || !window.BohemiaBandStands || !BohemiaParties.shy) return null;
+  try{ if(LOOP.fighting) return null; }catch(_e){}
+  var pm = null; try{ pm = partyMath('roaming', { x: city.x, y: city.y }); }catch(_e){}
+  if(!pm || !pm.line) return null;
+  var reach = Math.max(SIGHT.ring, SIGHT.street, SIGHT.open), cx = city.x | 0, cy = city.y | 0;
+  return { him: { x: cx, y: cy }, n: (om && om.n) | 0, after: after | 0,
+    sees: function(p){ var x = p.at.x | 0, y = p.at.y | 0; return Math.max(Math.abs(x - cx), Math.abs(y - cy)) <= reach && mapSees(x, y); },
+    fears: function(p){ var x = p.at.x | 0, y = p.at.y | 0; if(townGround(x, y)) return false; return BohemiaBandStands.weaker(partySizeOf(p), pm, p.agenda, R); } };
+}
+/* one step's keeping clear, and the first band that turns says so once a day: on the road line, and from his man's mouth when it
+   is the band he is chasing (nothing pops up) */
+function partiesKeepClearStep(ps, kc){
+  var turned = []; try{ turned = BohemiaParties.shy(ps, kc ? kc.him : null, kc || {}) || []; }catch(_e){ return; }
+  if(!turned.length) return;
+  KEEP_CLEAR.turned += turned.length;
+  var W = KEEP_CLEAR.words, day = loopDay(), id = null;
+  for(var i = 0; i < turned.length && !id; i++) if(KEEP_CLEAR.said[turned[i]] !== day) id = turned[i];
+  if(!id || !W) return;
+  KEEP_CLEAR.said[id] = day;
+  var p = null; for(var j = 0; j < ps.length; j++) if(ps[j] && ps[j].id === id){ p = ps[j]; break; }
+  var who = (p && p.from && p.from.faction ? p.from.faction + ' ' : '') + ((p && p.agenda) || '');
+  try{ if(W.road) travelSay(String(W.road).replace('{who}', who)); }catch(_e){}
+  try{ var TEN = window.BohemiaMaterials && BohemiaMaterials.ten, man = campSpeaker();
+    if(PARTY_CHASE === id && W.man && TEN && TEN.say && man) TEN.say({ id: 'keepclear:' + id + ':' + day, kind: 'road', who: man, line: W.man, tag: W.tag || null, prio: 1, ttl: 14 }); }catch(_e){}
 }
 /* ==== __THE_VALLEY_AT_THE_STALL__ (ECONOMY FOUR 11/27, VAMILY rule 485(b): 'prices move with what is scarce'; records/
    BOHEMIA_ECONOMY_FOUR_THE_VALLEY_AT_THE_STALL_11_27_26.md). MEASURED on the demo (K7QM9X, 30 map days): the valley's own ledger
@@ -41289,7 +41325,8 @@ function loopJobStars(o){
 try{ window.loopJobStars = loopJobStars; }catch(_e){}
 /* ==== /__THE_JOBS_STARS__ ==== */
 function partyGoing(p){
-  try{ var leg = BohemiaParties.legOf(p); if(leg === 'back') return 'GOING HOME';
+  try{ if(p.flee && KEEP_CLEAR.words && KEEP_CLEAR.words.plate) return KEEP_CLEAR.words.plate;   /* a weaker band keeping clear of him (BohemiaParties.shy) */
+    var leg = BohemiaParties.legOf(p); if(leg === 'back') return 'GOING HOME';
     if(p.agenda === 'patrol') return 'ON THE BORDER';
     return 'TO ' + String(p.toward || (p.to && p.to.faction) || 'THE ROAD').toUpperCase(); }catch(_e){ return ''; }
 }

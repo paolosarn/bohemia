@@ -272,8 +272,11 @@
            teleporting home every lap, and the eye catches that immediately". So a
            patrol runs seat to border and back, for ever, like everybody else. */
         var tx = p.arrived ? p.from.x : p.to.x, ty = p.arrived ? p.from.y : p.to.y;
-        p.at.x += sign(tx - p.at.x);
-        p.at.y += sign(ty - p.at.y);
+        /* a band keeping clear of a stronger company takes shy()'s cell this step instead (below); where
+           it was going is still where it is going, so arriving is read against that, never the side step */
+        var fx = p.flee ? p.flee.x : tx, fy = p.flee ? p.flee.y : ty;
+        p.at.x += sign(fx - p.at.x);
+        p.at.y += sign(fy - p.at.y);
         /* *** THE FLAG IS SET IN THE STEP THAT ARRIVES, NOT THE ONE AFTER. ***
            The first cut checked at==to at the TOP of the step, so a party standing
            on its destination reported arrived:false for a whole day and anything
@@ -304,6 +307,65 @@
     out.sort(function (a, b) { return a.cells - b.cells
       || (a.party.id < b.party.id ? -1 : 1); });
     return out;
+  }
+
+  /* ------------------------------------------------------------------------
+     THE WEAKER BAND KEEPS CLEAR (WORLD 23, 12/4/26; VAMILY rules 502(b), 499(h);
+     Paolo 11/30: 'I'm just getting a bunch of killers, racking them up, getting
+     more and more, and then I'm still facing like one or two enemies').
+     BATTLE BROTHERS FIRST: its roaming parties avoid a stronger party on the
+     world map (the developers: 'make it avoid stronger parties', Developer Posts
+     L528), no enemy sees farther than you by day (records/BOHEMIA_FACTIONS_HOW_
+     FAR_A_COMPANY_SEES_ON_BATTLE_BROTHERS_MAP_10_18_26.md), and a small party is
+     the faster one. MEASURED BEFORE (records/BOHEMIA_WORLD_TWENTY_THREE_THE_
+     BANDS_KEEP_CLEAR_12_4_26.md): a band under his company's line only scattered
+     at the moment he touched it; on the glass it walked straight at him first.
+     THIS IS THE STEP, NOTHING ELSE: which band fears him is BESTIARY's one line
+     (engine/bohemia_band_stands.js weaker) and what it can see is the map's own
+     sight, both handed in as functions; this only says WHERE IT STEPS.
+       him    { x, y }: his company on the grid, or null (no company out: in a
+              fight, or nobody fears anybody) and every band goes back to its way
+       opts   { n: the valley's size, sees(p), fears(p), after: steps it keeps
+              clear once it has lost sight of him (party_math.json
+              roaming.stands.keeps_clear_steps, TUNING's) }
+     A band that sees him and fears him turns from the cell it saw him on; one
+     that lost sight of him keeps clear `after` more steps from where it last saw
+     him, then goes about its business. The step is the neighbour farthest from
+     him (Chebyshev, the grid's own measure), and of those the one nearest where
+     it was going, so a band side-steps him rather than turning for home. A band
+     with nowhere farther to go stands. Returns the ids that turned this step
+     (newly frightened), so the map can say it once.
+     ------------------------------------------------------------------------ */
+  function shy(parties, him, opts) {
+    opts = opts || {};
+    var N = opts.n | 0, after = Math.max(0, opts.after | 0), turned = [];
+    for (var i = 0; i < (parties || []).length; i++) {
+      var p = parties[i];
+      if (!p || !p.at) continue;
+      var sees = !!(him && opts.fears && opts.sees && opts.fears(p) && opts.sees(p));
+      if (sees) {
+        if (!p.wary) turned.push(p.id);
+        p.wary = { x: him.x | 0, y: him.y | 0, left: after };
+      } else if (him && p.wary && p.wary.left > 0) {
+        p.wary.left--;
+      } else { delete p.wary; delete p.flee; continue; }
+      var w = p.wary, gx = p.arrived ? p.from.x : p.to.x, gy = p.arrived ? p.from.y : p.to.y;
+      var here = Math.max(Math.abs(p.at.x - w.x), Math.abs(p.at.y - w.y)), best = null;
+      for (var dy = -1; dy <= 1; dy++) {
+        for (var dx = -1; dx <= 1; dx++) {
+          if (!dx && !dy) continue;
+          var nx = p.at.x + dx, ny = p.at.y + dy;
+          if (N && (nx < 0 || ny < 0 || nx >= N || ny >= N)) continue;
+          var far = Math.max(Math.abs(nx - w.x), Math.abs(ny - w.y));
+          if (far <= here) continue;   /* a step that does not take it farther is not keeping clear */
+          var ex = nx - gx, ey = ny - gy, c = { x: nx, y: ny, far: far, grid: Math.max(Math.abs(ex), Math.abs(ey)), eye: Math.sqrt(ex * ex + ey * ey) };
+          /* farthest from him; then nearest its goal by the grid; then by the eye (a straight step over a slanted one) */
+          if (!best || c.far > best.far || (c.far === best.far && (c.grid < best.grid || (c.grid === best.grid && c.eye < best.eye)))) best = c;
+        }
+      }
+      p.flee = best ? { x: best.x, y: best.y } : { x: p.at.x, y: p.at.y };   /* cornered: it stands */
+    }
+    return turned;
   }
 
   /* WHICH WAY IT IS FACING, SO A READER CANNOT GET THE SENTENCE WRONG.
@@ -344,7 +406,7 @@
   var API = { AGENDAS: AGENDAS, strengthOf: strengthOf, against: against,
               hostilesOf: hostilesOf, friendliesOf: friendliesOf, borderOf: borderOf,
               sendFrom: sendFrom, all: all, advance: advance, near: near,
-              legOf: legOf, say: say };
+              shy: shy, legOf: legOf, say: say };
   if (HASREQ) module.exports = API;
   root.BohemiaParties = API;
 })(typeof window !== 'undefined' ? window
