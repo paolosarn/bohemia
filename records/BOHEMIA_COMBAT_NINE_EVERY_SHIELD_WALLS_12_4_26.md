@@ -118,3 +118,11 @@ side; measure first). (3) Their planner's wall, if BESTIARY says yes. (4) The ol
 The second tap on a self skill (SHIELD WALL, RECOVER, ADRENALINE, INDOMITABLE, RALLY) used it and left "Tap it again to use it." under it
 (seen on the first still of the locked door). skillTap now says the line as done (selfSay(u, id, done), read before the use), or clears it
 when the use ended his turn. Gate leg P1 holds it for the wall.
+
+## 10. HIS AUTO AND THE RING RULE, MEASURED (the next job, nothing to build)
+
+Scratch probe (headless, both sides on their brains, 24 fights on the suburb's laid boards, his four (a longsword L4, the new man with a
+car door L2, a boar spear L3, a hand axe L2) against five thugs or two raiders and two thugs): his melee men walked 117 times; 5 ended on a
+tile in two of their rings, and all 5 had a blow from it; none walked into two rings with nothing to hit. Theirs: 0 of 183 (the shield
+holds, COMBAT 8). Won 16 of 24. READ: AUTO's best turn already prices every man who can hit the tile it ends on (dangerOn), which is
+Battle Brothers' ring penalty in its own coin; a ring rule on his side would touch at most 5 in 117 walks, each a blow it chose. Not built.

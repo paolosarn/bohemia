@@ -23,9 +23,10 @@ GROK (round five, ask 53 the fight, PASSED WITH A WARNING): its four gaps (the f
 ROUTED: BESTIARY (their men with a car door, outside their shield line, still never lock it: wallNums gives it, their planner leaves it out
     by u.side; it changes their strength, rule 502 is yours); ARMORY / RUN (the new man needs a car door in his off hand to have the square);
     TUNING (the pistol at two to four tiles: 51% at about 30 m, real handgun hit rates far lower; damage waits on him, 489(d)).
-THE NEXT COMBAT CHAT, IN THIS ORDER: (1) his AUTO and the ring rule (Battle Brothers' brain is one for every side; AUTO's best turn already
-    prices every man who can hit the tile, so MEASURE how often AUTO ends a walk in two of their rings first); (2) their planner's wall if
-    BESTIARY says yes (one condition in planTurn); (3) COMBAT SEVEN's (1) (routed: the dog's belt and shell); (4) the older lists below.
+HIS AUTO AND THE RING RULE, MEASURED, NOT BUILT (record s10): 24 fights, his melee men walked 117 times, 5 into two of their rings and all 5
+    with a blow from there; theirs 0 of 183. AUTO's best turn already prices it (dangerOn). Nothing to build.
+THE NEXT COMBAT CHAT, IN THIS ORDER: (1) their planner's wall if BESTIARY says yes (one condition in planTurn: u.side === 'you'); (2) COMBAT
+    SEVEN's (1) (routed: the dog's belt and shell); (3) the older lists below (the held art lower, MOTION, the phone, PLUMBER 8's long tasks).
 TOOLS: tools/bohemia_combat_nine_every_shield_walls_probe_12_4_26.js <seeds> (SHOTS=dir: the page, the edge, row off then on, real taps).
 [bb Battle Brothers: Shieldwall on every shield but the buckler, 4 AP, the shield doubled for a turn]
 [analog horror: the car door's window is taped over; through it the tape shows nothing but the door]
