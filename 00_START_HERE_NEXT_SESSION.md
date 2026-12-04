@@ -224,6 +224,11 @@ labels); the wardrobe's wide brim is DUST RANCHER HAT; GATE THE CONE HAT IS DEAD
 page's thread (__A_SHEET_DECODES_OFF_THE_FRAME__: 4 frames over 50 ms -> 0 on the engine at 4x, the town exit 316.7 -> 200 ms). Its block is
 handoffs/CHARACTER.md; records/BOHEMIA_CHARACTER_TWO_THE_CONE_COMES_OFF_11_26_26.md; VOTE character2-the-cone-comes-off-11-26.
 
+CAMP FIVE (camp-five-01gkdyuu): 12/4 LATEST -- BUILD 12/4zc - THE DOG FOR SALE, AT REST BY THE FIRE, BUILT, NOT YET SEEN (rules 499(f)(h), 480, 482, 495). Its block is handoffs/CAMP_THREE.md.
+A fort with a watchtower or an outpost beside it (rolled from Battle Brothers' own table) sells the Guard Dog at THE STALL (R 60 a watch); two taps put it on a belt (ACCESSORY is the belt); a dog killed in a fight leaves it; by the fire it lies head up by day and sleeps at night (its own rig render); the night watch on the glass; HEAL warm off a fight; the followers roll in; Cn5 green.
+New gates THE DOG FOR SALE 12/0, HEAL IS WARM OFF A FIGHT 4/0, THE FOLLOWERS ROLL IN 4/0. records/BOHEMIA_CAMP_FIVE_THE_DOG_FOR_SALE_12_4_26.md. VOTE camp5-the-dog-for-sale-12-4.
+[bb Battle Brothers: a war dog comes off a market only where a watch stands]
+
 CAMP FOUR (camp-four-01gkdyuu): 12/1 LATEST -- BUILD 12/1zv - THE DOG BY THE FIRE, BUILT, NOT YET SEEN (rule 499(f)). Its block is handoffs/CAMP_THREE.md.
 A man who carries the guard dog on his belt: the dog lies by the camp's fire, facing it, dimmed at night; the company's save carries the belt (the fight's Unleash reads it too). New gate THE DOG BY THE FIRE 5/0 and 4/0.
 records/BOHEMIA_CAMP_FOUR_THE_DOG_BY_THE_FIRE_12_1_26.md.

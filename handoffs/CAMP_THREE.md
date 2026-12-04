@@ -1,3 +1,44 @@
+CAMP FIVE (camp-five-01gkdyuu, the camp lane's fifth chat; written only by this lane): 12/4 LATEST -- BUILD 12/4zc - THE DOG FOR SALE,
+AT REST BY THE FIRE, BUILT, NOT YET SEEN (CAMP FOUR's NEXT (1) to (4), in order; rules 499(f)(h), 480, 482, 495). Record:
+records/BOHEMIA_CAMP_FIVE_THE_DOG_FOR_SALE_12_4_26.md. VOTE camp5-the-dog-for-sale-12-4. This lane schedules nothing and calls nothing
+that waits for a person; gates in the foreground with a timeout (461(c) amended).
+WHAT IS LIVE, each with its file:
+- THE DOG FOR SALE, Battle Brothers' way ('Wardogs can occasionally be purchased from ordinary Markets in settlements with Barracks and
+  Stone Watchtower'; kennels only in small and medium forts, none in this valley): the watch beside a town is rolled once a game from
+  the record's own table (town_mix.json posts, tools/bohemia_camp5_town_posts.py; engine/bohemia_town_mix.js posts, its own stream);
+  engine/bohemia_shelf_odds.js dogs (market R 60 a watch, kennel R 0 at 0.75; hounds.json shops); THE STALL sells it
+  (slices/bohemia_dog_stall.js, a module: the settlement screen keeps 57 patch blocks); two taps put it on a man's belt (wearBought),
+  else the stash. The Cartel, the Mob and the Remnants carry a watch in most games, a dog about half their deliveries.
+- ACCESSORY IS THE BELT (BOHEMIA_ROSTER_SCREEN.html slot 'belt'; engine/bohemia_roster.js slotFor dog -> belt). A dog killed in a fight
+  leaves the belt in every saved file (engine/bohemia_dog_belt.js fell, the shell at the fight's end; the crew screen's dogsFell).
+- THE DOG AT REST: slices/camp_dog/ (the fight's own Shepherd model, posed lying and asleep with the fight's posing tool, DIRECTION's
+  rig, the fight's length; tools/bohemia_camp5_the_dog_at_rest.py needs bpy 4.2 in a venv: uv venv -p 3.11, uv pip install bpy==4.2.0
+  pillow numpy scipy). By day head up, at night asleep, its head lifted 3 s in 23 (bohemia_camp_look.js dogPose).
+- THE NIGHT WATCH ON THE GLASS: GEO.tall.edges +-390/370 (35 of 390 upright, 46 of 844 on its side).
+- HEAL WARM OFF A FIGHT: CITY_WORLD healWarmFirst asks the shell's campWarmLater once a page load (1,562 against 2,058 ms).
+- THE FOLLOWERS ROLL IN off the road behind the carrier in the set-up, facing the way they go (campCart's face).
+- Cn5: one easy-job rule (easyAct) for the dead, the lookout and the wall: green on three boards.
+- PAGES PUBLISH: main stood at 900.8 MiB of 900; this lane's own card pictures recompressed (tools/bohemia_camp5_lighter_cards.py,
+  -1.85 MB): 899.9 MiB.
+GATES: THE DOG FOR SALE 12/0, HEAL IS WARM OFF A FIGHT 4/0, THE FOLLOWERS ROLL IN 4/0 (all new, in the suite); THE DOG BY THE FIRE 11/0
+(D6 the night watch new); THE CAMP IS THE FIGHT'S BOARD quick 10/0, Strip 10/0, freeway side 8/1 (Cn3 'not measured', main's); THE
+CAMP COMES ALIVE 7/0; THE CAMP WAITS FOR HIM 18/0; THE SHELF READS THE TOWN 10/0; NOT EVERY TOWN 13/0; DEMO BUILD 25/0; VOTE TAB 66/0;
+PAGES PUBLISH 30/0. Red on plain main, not this build's: PATCH LAYERS R2 (the fight's hooks), EQUIP FROM THE STASH (step 1, the smith's
+buy disabled), PROOF SHOTS P1.
+FOR COOK EIGHT (12/4, 'the kennel and the yard placed'): when a town opens a kennel door, its shelf is BohemiaShelfOdds.dogs's 'kennel'
+row (R 0, 0.75) and the stall's lines can move to it (slices/bohemia_dog_stall.js lines(): one call); town_mix.json stations has no
+'dogs' station yet, and no place rolls a kennel (no small or medium fort).
+FOR ARMORY 5: the armoured dogs (55, 85) and the Warhound join hounds.json dogs with 'armored'; dogs() skips an armoured row today.
+FOR ECONOMY / WORLD: only the military attached places are rolled (posts); the farms, mines and smelters would each add 3% to a town's
+prices through place.attached (the stall reads it) and give the ore smelter's second greatsword roll.
+NOT DONE, NEXT: (1) a man killed with the dog on his belt: Battle Brothers lets it loose on his body (COMBAT's fight; ours keeps it on
+his gear); (2) the dog's words on the crew screen's compare line (bite, hits, LET GO) in plain words with icons (UI); (3) the camp's
+carts in a NIGHT set-up (the same roll, under the dusk: checked by eye only); (4) the camp's S-facing rest frame reads tall from the
+front (the camp draws W only; a pose pass by DIRECTION if a camera ever shows it).
+[bb Battle Brothers: a war dog comes off a market only where a watch or a barracks stands, and rides in the accessory slot until it is
+killed.]
+[analog horror: the night camera finds the dog asleep by the fire; every so often it lifts its head toward something you cannot see.]
+
 CAMP FOUR (camp-four-01gkdyuu, the camp lane's fourth chat; written only by this lane): 12/1 LATEST -- BUILD 12/1zv - THE DOG BY THE FIRE,
 BUILT, NOT YET SEEN (the routine 12/1: rule 499(f), 495). Record: records/BOHEMIA_CAMP_FOUR_THE_DOG_BY_THE_FIRE_12_1_26.md. This lane
 schedules nothing and calls nothing that waits for a person; gates in the foreground with a timeout (461(c) amended).
