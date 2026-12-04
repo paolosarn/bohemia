@@ -203,6 +203,10 @@ def room_ir(kind):
         'hall': dict(dims=[10.0, 18.0, 7.0], src=[3.0, 4.0, 1.6], mic=[6.0, 12.0, 1.5], rt60=1.3, rt=True),
         # the bar: a long low room, a wood floor, bodies in it
         'bar': dict(dims=[8.0, 12.0, 3.0], src=[2.0, 3.0, 1.3], mic=[6.5, 10.0, 1.4], rt60=0.55, rt=True),
+        # a storm drain under a Las Vegas street (SOUNDS FOUR 12/4, rule 501): a concrete box culvert, ten feet by
+        # eight, forty metres of it either way; the water on the floor, the ear on the raft. Bare poured concrete:
+        # a long tail, measured in real drainage tunnels at two to three seconds in the mid band
+        'culvert': dict(dims=[3.0, 40.0, 2.4], src=[1.5, 18.5, 0.3], mic=[1.5, 20.0, 1.1], rt60=2.4, rt=True),
     }[kind]
     e_abs, order = pra.inverse_sabine(spec['rt60'], spec['dims'])
     order = min(order, 24) if not spec['rt'] else 3
@@ -390,6 +394,12 @@ TITLES = [
 # fetch per surface), and manifest.json with each slot's offset and length.
 # ----------------------------------------------------------------------------------------
 STEPS_OUT = os.path.join(ROOT, 'slices', 'vote', 'travel_steps')
+# THE A/B COPIES DO NOT SHIP (SOUNDS FOUR 12/4, rule 482(c)): a before_ file (the same window raw) and a kept old bed exist
+# for the card that compared them; the game never plays one. They ship whole with their folder (the engines build names in
+# it), 2.5 MB of a 900 MB site, so they are written here, in the repo but outside what the site publishes.
+AB = os.path.join(ROOT, 'reference', 'library', 'sound_bank', 'ab_archive')
+def ab(folder, name):
+    d = os.path.join(AB, folder); os.makedirs(d, exist_ok=True); return os.path.join(d, name)
 STEP_SLOT = 0.5
 STEP_LEAD = 0.02
 STEPS = [
@@ -452,7 +462,7 @@ def render_steps(src, only=None):
             place(sprite, y, at); place(before, norm_peak(raw, -3.0), at)
             slots.append(dict(i=k, offset=round(at, 3), seconds=round(len(y) / SR, 3), stem=stem, window=[a, b], prominence_db=prom))
         pk = write_mp3(os.path.join(STEPS_OUT, 'steps_' + spec['surface'] + '.mp3'), sprite, 96)
-        write_mp3(os.path.join(STEPS_OUT, 'before_steps_' + spec['surface'] + '.mp3'), before, 96)
+        write_mp3(ab('travel_steps', 'before_steps_' + spec['surface'] + '.mp3'), before, 96)
         man['surfaces'][spec['surface']] = dict(title=spec['title'], what=spec['what'], tape=spec['tape'], low_pass_hz=spec['hi'], hit_level_asked_db=spec['rms'],
                                                per_beat=spec['per_beat'], used_by=spec['used_by'], peak_db_after_mp3=round(pk, 2), slots=slots,
                                                sources=[dict(stem=s_, freesound=src[s_]['url'], author=src[s_]['author'], licence=src[s_]['licence'], category=src[s_]['category'], source=src[s_]['source']) for s_ in spec['sources']])
@@ -591,7 +601,7 @@ def render_titles(src):
     for spec in TITLES:
         raw, y = render_bed(spec)
         write_mp3(os.path.join(TITLE_OUT, spec['id'] + '.mp3'), y, 96)
-        write_mp3(os.path.join(TITLE_OUT, 'before_' + spec['id'] + '.mp3'), raw, 96)
+        write_mp3(ab('title_heard', 'before_' + spec['id'] + '.mp3'), raw, 96)
         m = measure(y)
         e = dict(id=spec['id'], title=spec['title'], what=spec['what'], room=spec.get('room'), wet=spec.get('wet', 0.0), hit_level_asked_db=spec['rms'],
                  above_2k_db=band_db(y, 2000, 20000), above_4k_db=band_db(y, 4000, 20000),
@@ -618,7 +628,7 @@ def main(only=None):
     for spec in (EVENTS if only == 'beds' else RECIPE + EVENTS):
         raw, y, wins = render_oneshot(spec)
         write_mp3(os.path.join(OUT, spec['id'] + '.mp3'), y)
-        write_mp3(os.path.join(OUT, 'before_' + spec['id'] + '.mp3'), raw)
+        write_mp3(ab('settlement_heard', 'before_' + spec['id'] + '.mp3'), raw)
         m = measure(y)
         entry = dict(id=spec['id'], building=spec.get('building'), title=spec['title'], what=spec['what'], kind=spec.get('kind', 'event'),
                      room=spec.get('room'), wet=spec.get('wet', 0.0), windows=wins,
@@ -628,8 +638,8 @@ def main(only=None):
         print('%-24s %6.2fs peak %6.2f dB rms %6.2f dB  head %6.1f tail %6.1f' % (spec['id'], m['seconds'], m['peak_db'], m['rms_db'], m['first_1ms_db'], m['last_1ms_db']))
     for spec in BEDS:
         raw, y = render_bed(spec)
-        write_mp3(os.path.join(OUT, spec['id'] + '.mp3'), y, 96)
-        write_mp3(os.path.join(OUT, 'before_' + spec['id'] + '.mp3'), raw, 96)
+        write_mp3(ab('settlement_heard', spec['id'] + '.mp3') if spec['id'].endswith('_rainforest') else os.path.join(OUT, spec['id'] + '.mp3'), y, 96)   # the kept 10/17 beds are A/B copies
+        write_mp3(ab('settlement_heard', 'before_' + spec['id'] + '.mp3'), raw, 96)
         m = measure(y)
         manifest['beds'].append(dict(id=spec['id'], title=spec['title'], what=spec['what'], room=spec.get('room'), wet=spec.get('wet', 0.0), kept=spec.get('kept'),
                                      calls_per_minute=count_calls(spec), above_2k_db=band_db(y, 2000, 20000), above_4k_db=band_db(y, 4000, 20000), cricket_band_db=band_db(y, 2000, 6000),

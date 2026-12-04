@@ -47159,7 +47159,8 @@ function mapState(){
     day: (typeof T !== 'undefined' && T) ? (T.day | 0) : 0, min: min, hour: Math.floor(min / 60) % 24, night: (function(){ try{ return isNight(); }catch(_e){ return false; } })(),
     stopped: TRAVEL_SPEED === 0, settlement: !!(LOOP.frame && LOOP.frame.style.display === 'block'),
     arriving: MAP_ARRIVAL ? { name: MAP_ARRIVAL.name, seq: MAP_ARRIVAL.seq, ago: Math.round(performance.now() - MAP_ARRIVAL.at) } : null,
-    sight: MAP_SIGHT, at: { x: city.x, y: city.y } };
+    sight: MAP_SIGHT, at: { x: city.x, y: city.y },
+    water: (function(){ try{ return window.BohemiaRainRaft && BohemiaRainRaft.heard ? BohemiaRainRaft.heard() : null; }catch(_e){ return null; } })() };   /* the rain, the washes and the ride, heard by the shell (SOUNDS FOUR 12/4, rule 501: engine/bohemia_water_heard.js) */
 }
 function mapStatePost(){ if(!(window.parent && window.parent !== window)) return; try{ window.parent.postMessage(mapState(), '*'); }catch(_e){} }
 window.mapState = mapState;

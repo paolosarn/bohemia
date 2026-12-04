@@ -61,7 +61,11 @@ const srv = http.createServer((rq, rs) => {
   const cc0 = [...man.sounds, ...man.beds, ...man.events].filter(e => ids.has(e.id)).every(e => (e.sources || []).length && e.sources.every(s => /CC0/i.test(s.licence)));
   ok('  every source CC0', cc0);
   const md5 = f => crypto.createHash('md5').update(fs.readFileSync(path.join(DIR, f))).digest('hex');
-  ok('the live bed is the thinned desert bed, not the 10/17 rainforest copy', md5('bed_day.mp3') !== md5('bed_day_rainforest.mp3') && md5('bed_night.mp3') !== md5('bed_night_rainforest.mp3'));
+  /* the kept 10/17 beds are A/B copies and live outside the site since 12/4 (SOUNDS FOUR, rule 482(c)): the check reads them there */
+  const AB = path.join(ROOT, 'reference', 'library', 'sound_bank', 'ab_archive', 'settlement_heard');
+  const md5ab = f => crypto.createHash('md5').update(fs.readFileSync(path.join(AB, f))).digest('hex');
+  ok('the live bed is the thinned desert bed, not the 10/17 rainforest copy', md5('bed_day.mp3') !== md5ab('bed_day_rainforest.mp3') && md5('bed_night.mp3') !== md5ab('bed_night_rainforest.mp3'));
+  ok('no A/B copy ships with the live beds (the before_ and rainforest files are outside the site)', !fs.readdirSync(DIR).some(f => /^before_|_rainforest\.mp3$/.test(f)));
   ok('the module never names the rainforest beds', !/rainforest'/.test(src));
 
   await new Promise(r => srv.listen(PORT, '127.0.0.1', r));

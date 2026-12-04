@@ -1,0 +1,865 @@
+{
+ "_readme": "THE RAIN, THE RAFT AND THE LAKE BOAT, HEARD (SOUNDS FOUR, 12/4/26; VAMILY rule 501, SOUNDS THREE's NEXT).",
+ "made": "12/4/26",
+ "lane": "SOUNDS FOUR",
+ "rule": [
+  501
+ ],
+ "draft": true,
+ "chain": "window > speed > high-pass > tape (shelf, saturation, wow and flutter, 2:1) > low-pass (tools/bohemia_from_a_recording.py)",
+ "bpm": 120.0,
+ "loop_seconds": 17.0,
+ "loop_step_seconds": 16.0,
+ "kbps": 48,
+ "desert_bed_rms_db": -25.11,
+ "levels_why": "the rain sits 2 dB over the map's desert bed on the same bus (it is a storm, it is heard over the wind); the washes far 8 dB under it (a thing across the city); the rides 4 dB over it (he is on the water), or under that where a knock would pass -1.5 dBFS: the loops with blows are never limited",
+ "loops": {
+  "rain": {
+   "file": "slices/vote/water_heard/rain.mp3",
+   "bytes": 102418,
+   "md5": "efb9eb879b848770f8f579831d5f527f",
+   "peak_db": -6.22,
+   "rms_db": -23.28,
+   "seconds": 17.0,
+   "title": "THE RAIN ON THE VALLEY",
+   "what": "rain on a plastic roof, a steady rain, near drops: the storm over the shanties",
+   "bus": "ambience",
+   "layers": [
+    {
+     "stem": "2-82367-A-10",
+     "db": 0.0
+    },
+    {
+     "stem": "1-26222-A-10",
+     "db": -3.0
+    },
+    {
+     "stem": "3-157487-A-10",
+     "db": -7.0,
+     "lo": 200
+    }
+   ],
+   "seam_db": 0.33
+  },
+  "wash_far": {
+   "file": "slices/vote/water_heard/wash_far.mp3",
+   "bytes": 102418,
+   "md5": "bd74e5053027a8ddc68102b9e5d34bca",
+   "peak_db": -20.61,
+   "rms_db": -33.55,
+   "seconds": 17.0,
+   "title": "THE WASHES RUN, FAR OFF",
+   "what": "a real rush slowed into a big concrete channel, across the city, the low end only: the raft is there while this plays",
+   "bus": "ambience",
+   "layers": [
+    {
+     "stem": "1-51170-A-18",
+     "speed": 0.5,
+     "hi": 1400
+    },
+    {
+     "stem": "4-182613-A-11",
+     "speed": 0.8,
+     "hi": 1100,
+     "db": -4.0
+    }
+   ],
+   "far_hi_hz": 2200,
+   "seam_db": 0.41
+  },
+  "raft_open": {
+   "file": "slices/vote/water_heard/raft_open.mp3",
+   "bytes": 102418,
+   "md5": "a5733be007fe6c24188eddf523b55691",
+   "peak_db": -2.26,
+   "rms_db": -22.56,
+   "seconds": 17.0,
+   "title": "THE RAFT IN THE OPEN WASH",
+   "what": "the flood under him, close: the barrels knock the channel wall on the beat, the timbers creak every other bar",
+   "bus": "effects",
+   "beats": {
+    "knock": [
+     9,
+     10,
+     11,
+     24,
+     25,
+     29
+    ],
+    "tick": [
+     3,
+     6,
+     12,
+     21,
+     22
+    ],
+    "creak": [
+     2,
+     18,
+     26
+    ]
+   },
+   "layers": [
+    {
+     "stem": "1-51170-A-18",
+     "speed": 0.62
+    },
+    {
+     "stem": "3-112356-A-18",
+     "speed": 0.55,
+     "db": -3.0
+    },
+    {
+     "stem": "4-182613-B-11",
+     "db": -5.0
+    },
+    {
+     "stem": "2-133889-A-30",
+     "speed": 0.75,
+     "win": [
+      0.0,
+      0.6
+     ],
+     "beats": [
+      9,
+      10,
+      11,
+      24,
+      25,
+      29
+     ],
+     "gain_db": -1.78
+    },
+    {
+     "stem": "1-103999-A-30",
+     "speed": 0.7,
+     "win": [
+      0.0,
+      0.11
+     ],
+     "beats": [
+      3,
+      6,
+      12,
+      21,
+      22
+     ],
+     "gain_db": 2.68
+    },
+    {
+     "stem": "3-103401-C-33",
+     "speed": 0.8,
+     "win": [
+      0.2,
+      1.4
+     ],
+     "beats": [
+      2,
+      18,
+      26
+     ],
+     "gain_db": -3.57
+    }
+   ],
+   "seam_db": 0.86,
+   "stands_db": {
+    "knock": [
+     7.0,
+     8.0,
+     7.2,
+     8.3,
+     7.0,
+     8.4
+    ],
+    "tick": [
+     7.0,
+     6.5,
+     6.1,
+     6.9,
+     7.1
+    ],
+    "creak": [
+     7.2,
+     6.4,
+     5.8
+    ]
+   }
+  },
+  "raft_under": {
+   "file": "slices/vote/water_heard/raft_under.mp3",
+   "bytes": 102418,
+   "md5": "e21ac2dbafc6c4bc2ef2321291cba09d",
+   "peak_db": -3.39,
+   "rms_db": -21.54,
+   "seconds": 17.0,
+   "title": "THE RAFT UNDER THE STREET",
+   "what": "the flood in a concrete box culvert: the barrels' knocks come back off the dark, water drips from the roof on the beat",
+   "bus": "effects",
+   "beats": {
+    "knock": [
+     8,
+     14,
+     16,
+     24,
+     27,
+     29
+    ],
+    "tick": [
+     2,
+     4,
+     9,
+     11,
+     23
+    ],
+    "creak": [
+     10,
+     18,
+     26
+    ],
+    "drip": [
+     5,
+     6,
+     7,
+     19,
+     21,
+     25
+    ]
+   },
+   "layers": [
+    {
+     "stem": "1-51170-A-18",
+     "speed": 0.62
+    },
+    {
+     "stem": "3-112356-A-18",
+     "speed": 0.55,
+     "db": -3.0
+    },
+    {
+     "stem": "4-182613-B-11",
+     "db": -5.0
+    },
+    {
+     "stem": "2-133889-A-30",
+     "speed": 0.75,
+     "win": [
+      0.0,
+      0.6
+     ],
+     "beats": [
+      8,
+      14,
+      16,
+      24,
+      27,
+      29
+     ],
+     "gain_db": -0.9
+    },
+    {
+     "stem": "1-103999-A-30",
+     "speed": 0.7,
+     "win": [
+      0.0,
+      0.11
+     ],
+     "beats": [
+      2,
+      4,
+      9,
+      11,
+      23
+     ],
+     "gain_db": 2.24
+    },
+    {
+     "stem": "3-103401-C-33",
+     "speed": 0.8,
+     "win": [
+      0.2,
+      1.4
+     ],
+     "beats": [
+      10,
+      18,
+      26
+     ],
+     "gain_db": -3.41
+    },
+    {
+     "stem": "3-166326-A-15",
+     "win": [
+      0.0,
+      0.45
+     ],
+     "beats": [
+      5,
+      6,
+      7,
+      19,
+      21,
+      25
+     ],
+     "gain_db": 1.53
+    },
+    {
+     "stem": "5-262641-A-15",
+     "db": -10.0,
+     "hi": 900
+    }
+   ],
+   "room": {
+    "kind": "culvert",
+    "wet": 0.5,
+    "circular": true
+   },
+   "seam_db": -2.1,
+   "stands_db": {
+    "knock": [
+     6.8,
+     7.9,
+     7.1,
+     7.3,
+     7.8,
+     7.0
+    ],
+    "tick": [
+     6.1,
+     5.9,
+     6.0,
+     6.6,
+     5.3
+    ],
+    "creak": [
+     4.9,
+     4.3,
+     4.4
+    ],
+    "drip": [
+     8.6,
+     8.4,
+     8.0,
+     8.9,
+     9.3,
+     9.5
+    ]
+   }
+  },
+  "boat": {
+   "file": "slices/vote/water_heard/boat.mp3",
+   "bytes": 102418,
+   "md5": "33c7d9b6bdfc78ab46a80020d5d976e3",
+   "peak_db": -4.21,
+   "rms_db": -22.48,
+   "seconds": 17.0,
+   "title": "THE PONTOON ON THE LAKE",
+   "what": "two oars, thirty strokes a minute on the beat, creaking in their locks; the lake lapping the drums; the wind in the sheet",
+   "bus": "effects",
+   "beats": {
+    "stroke": [
+     2,
+     6,
+     10,
+     14,
+     18,
+     22,
+     26,
+     30
+    ],
+    "release": [
+     3,
+     7,
+     11,
+     15,
+     19,
+     23,
+     27,
+     31
+    ]
+   },
+   "layers": [
+    {
+     "stem": "5-208810-A-11",
+     "speed": 0.85,
+     "hi": 2600
+    },
+    {
+     "stem": "3-117504-A-16",
+     "db": -12.0,
+     "hi": 3000
+    },
+    {
+     "stem": "3-164592-A-15",
+     "win": [
+      0.0,
+      2.45
+     ],
+     "beats": [
+      2,
+      6,
+      10,
+      14,
+      18,
+      22,
+      26,
+      30
+     ],
+     "gain_db": 2.08
+    },
+    {
+     "stem": "4-107120-A-33",
+     "win": [
+      0.0,
+      0.55
+     ],
+     "speed": 1.1,
+     "beats": [
+      3,
+      7,
+      11,
+      15,
+      19,
+      23,
+      27,
+      31
+     ],
+     "gain_db": -7.36
+    },
+    {
+     "stem": "3-164594-A-15",
+     "win": [
+      0.0,
+      2.3
+     ],
+     "speed": 0.85,
+     "beats": [
+      3,
+      7,
+      11,
+      15,
+      19,
+      23,
+      27,
+      31
+     ],
+     "gain_db": -10.36
+    }
+   ],
+   "seam_db": -0.13,
+   "stands_db": {
+    "stroke": [
+     5.9,
+     5.7,
+     6.8,
+     5.9,
+     6.5,
+     5.5,
+     5.3,
+     5.7
+    ],
+    "release": [
+     6.0,
+     5.0,
+     5.4,
+     5.4,
+     6.1,
+     6.3,
+     5.6,
+     5.8
+    ]
+   }
+  }
+ },
+ "thunder": {
+  "thunder_1": {
+   "file": "slices/vote/water_heard/thunder_1.mp3",
+   "bytes": 16684,
+   "md5": "bc9e34bb69ef04a59417d4af5679fe2f",
+   "peak_db": -9.33,
+   "rms_db": -21.55,
+   "seconds": 2.7,
+   "stem": "4-161519-A-19",
+   "win": [
+    2.6,
+    5.0
+   ],
+   "far_hi_hz": 1800,
+   "bus": "ambience"
+  },
+  "thunder_2": {
+   "file": "slices/vote/water_heard/thunder_2.mp3",
+   "bytes": 26872,
+   "md5": "d113a9f7a4e88c6084048e2064bab79a",
+   "peak_db": -7.79,
+   "rms_db": -21.55,
+   "seconds": 4.4,
+   "stem": "3-144891-A-19",
+   "win": [
+    0.9,
+    5.0
+   ],
+   "far_hi_hz": 1800,
+   "bus": "ambience"
+  },
+  "thunder_3": {
+   "file": "slices/vote/water_heard/thunder_3.mp3",
+   "bytes": 31730,
+   "md5": "08b5a9d3e314d7ce0f760b8d2793fbca",
+   "peak_db": -8.09,
+   "rms_db": -21.55,
+   "seconds": 5.2,
+   "stem": "4-156993-A-19",
+   "win": [
+    0.1,
+    5.0
+   ],
+   "far_hi_hz": 1800,
+   "bus": "ambience"
+  }
+ },
+ "moments": {
+  "raft_off": {
+   "file": "slices/vote/water_heard/raft_off.mp3",
+   "bytes": 23423,
+   "md5": "85631de901b796602e7b1fc2a817e0b7",
+   "peak_db": -2.3,
+   "rms_db": -18.07,
+   "seconds": 3.817,
+   "title": "THE RAFT PUSHES OFF",
+   "what": "a real timber creak and a real splash: the raft let go into the flood",
+   "layers": [
+    {
+     "stem": "3-103401-C-33",
+     "win": [
+      0.2,
+      1.4
+     ],
+     "speed": 0.8,
+     "db": -3.0,
+     "at": 0.0
+    },
+    {
+     "stem": "3-164593-A-15",
+     "win": [
+      0.0,
+      2.85
+     ],
+     "speed": 0.9,
+     "db": 0.0,
+     "at": 0.25
+    },
+    {
+     "stem": "1-103999-A-30",
+     "win": [
+      0.0,
+      0.11
+     ],
+     "speed": 0.72,
+     "db": -4.0,
+     "at": 0.5
+    }
+   ],
+   "bus": "effects"
+  },
+  "raft_in": {
+   "file": "slices/vote/water_heard/raft_in.mp3",
+   "bytes": 18878,
+   "md5": "935662fc7f6666844b2a43a629bf9dce",
+   "peak_db": -2.91,
+   "rms_db": -19.7,
+   "seconds": 3.076,
+   "title": "THE RAFT HITS ITS LANDING",
+   "what": "a real heavy wood knock slowed into the raft hitting the bank, and the water slapping after",
+   "layers": [
+    {
+     "stem": "2-133889-A-30",
+     "win": [
+      0.0,
+      0.55
+     ],
+     "speed": 0.78,
+     "db": 0.0,
+     "at": 0.0
+    },
+    {
+     "stem": "3-164594-A-15",
+     "win": [
+      0.0,
+      2.3
+     ],
+     "speed": 0.9,
+     "db": -5.0,
+     "at": 0.12
+    }
+   ],
+   "bus": "effects"
+  },
+  "boat_off": {
+   "file": "slices/vote/water_heard/boat_off.mp3",
+   "bytes": 21229,
+   "md5": "3088fa4cf7557665cf0b8169196312cf",
+   "peak_db": -2.06,
+   "rms_db": -21.11,
+   "seconds": 3.45,
+   "title": "THE PONTOON PUSHES OFF THE DOCK",
+   "what": "a pole against the dock (a real wood knock), the oars in their locks, the first stroke",
+   "layers": [
+    {
+     "stem": "1-103999-A-30",
+     "win": [
+      0.0,
+      0.11
+     ],
+     "speed": 0.85,
+     "db": -2.0,
+     "at": 0.0
+    },
+    {
+     "stem": "4-107120-A-33",
+     "win": [
+      0.0,
+      0.55
+     ],
+     "speed": 1.1,
+     "db": -6.0,
+     "at": 0.35
+    },
+    {
+     "stem": "3-164592-A-15",
+     "win": [
+      0.0,
+      2.45
+     ],
+     "speed": 1.0,
+     "db": 0.0,
+     "at": 0.6
+    }
+   ],
+   "bus": "effects"
+  },
+  "boat_in": {
+   "file": "slices/vote/water_heard/boat_in.mp3",
+   "bytes": 23894,
+   "md5": "0d2d203e987189c214d38d182506d5b1",
+   "peak_db": -2.16,
+   "rms_db": -18.52,
+   "seconds": 3.903,
+   "title": "THE PONTOON BUMPS THE DOCK",
+   "what": "the pontoon's drums against the pilings (a real big knock, slower), the lake slapping between them",
+   "layers": [
+    {
+     "stem": "2-133889-A-30",
+     "win": [
+      0.0,
+      0.55
+     ],
+     "speed": 0.7,
+     "db": 0.0,
+     "at": 0.0
+    },
+    {
+     "stem": "3-164593-A-15",
+     "win": [
+      0.0,
+      2.85
+     ],
+     "speed": 0.85,
+     "db": -6.0,
+     "at": 0.15
+    }
+   ],
+   "bus": "effects"
+  }
+ },
+ "sources": {
+  "1-103999-A-30": {
+   "category": "Door knock",
+   "source": "Wood_Knocks_2.aif",
+   "url": "http://www.freesound.org/people/RutgerMuller/sounds/103999/",
+   "author": "RutgerMuller",
+   "licence": "CC0",
+   "file": "1-103999-A-30.wav",
+   "freesound_id": "103999"
+  },
+  "1-26222-A-10": {
+   "category": "Rain",
+   "source": "medium heavey rain.wav",
+   "url": "http://www.freesound.org/people/Walter_Odington/sounds/26222/",
+   "author": "Walter_Odington",
+   "licence": "CC0",
+   "file": "1-26222-A-10.wav",
+   "freesound_id": "26222"
+  },
+  "1-51170-A-18": {
+   "category": "Toilet flush",
+   "source": "Toilet Flushed.wav",
+   "url": "http://www.freesound.org/people/RutgerMuller/sounds/51170/",
+   "author": "RutgerMuller",
+   "licence": "CC0",
+   "file": "1-51170-A-18.wav",
+   "freesound_id": "51170"
+  },
+  "2-133889-A-30": {
+   "category": "Door knock",
+   "source": "Large wood door Knocking",
+   "url": "http://www.freesound.org/people/aroth4/sounds/133889/",
+   "author": "aroth4",
+   "licence": "CC0",
+   "file": "2-133889-A-30.wav",
+   "freesound_id": "133889"
+  },
+  "2-82367-A-10": {
+   "category": "Rain",
+   "source": "Rain on Plastic Roof.WAV",
+   "url": "http://www.freesound.org/people/gynation/sounds/82367/",
+   "author": "gynation",
+   "licence": "CC0",
+   "file": "2-82367-A-10.wav",
+   "freesound_id": "82367"
+  },
+  "3-103401-C-33": {
+   "category": "Door - wood creaks",
+   "source": "kast_extreem_kraken.mp3",
+   "url": "http://www.freesound.org/people/stijnjobse/sounds/103401/",
+   "author": "stijnjobse",
+   "licence": "CC0",
+   "file": "3-103401-C-33.wav",
+   "freesound_id": "103401"
+  },
+  "3-112356-A-18": {
+   "category": "Toilet flush",
+   "source": "JM_HOME&OFFICE_Toilet Flush 01.wav",
+   "url": "http://www.freesound.org/people/Julien%20Matthey/sounds/112356/",
+   "author": "Julien Matthey",
+   "licence": "CC0",
+   "file": "3-112356-A-18.wav",
+   "freesound_id": "112356"
+  },
+  "3-117504-A-16": {
+   "category": "Wind",
+   "source": "winter wind 01a.aiff",
+   "url": "http://www.freesound.org/people/klangfabrik/sounds/117504/",
+   "author": "klangfabrik",
+   "licence": "CC0",
+   "file": "3-117504-A-16.wav",
+   "freesound_id": "117504"
+  },
+  "3-144891-A-19": {
+   "category": "Thunderstorm",
+   "source": "20120202 Bangkok Thunderstorm",
+   "url": "http://www.freesound.org/people/kijjaz/sounds/144891/",
+   "author": "kijjaz",
+   "licence": "CC0",
+   "file": "3-144891-A-19.wav",
+   "freesound_id": "144891"
+  },
+  "3-157487-A-10": {
+   "category": "Rain",
+   "source": "rain_near_smooth.aif",
+   "url": "http://www.freesound.org/people/loopbasedmusic/sounds/157487/",
+   "author": "loopbasedmusic",
+   "licence": "CC0",
+   "file": "3-157487-A-10.wav",
+   "freesound_id": "157487"
+  },
+  "3-164592-A-15": {
+   "category": "Water drops",
+   "source": "Water splash 3.wav",
+   "url": "http://www.freesound.org/people/Adam_N/sounds/164592/",
+   "author": "Adam_N",
+   "licence": "CC0",
+   "file": "3-164592-A-15.wav",
+   "freesound_id": "164592"
+  },
+  "3-164593-A-15": {
+   "category": "Water drops",
+   "source": "Water splash 2.wav",
+   "url": "http://www.freesound.org/people/Adam_N/sounds/164593/",
+   "author": "Adam_N",
+   "licence": "CC0",
+   "file": "3-164593-A-15.wav",
+   "freesound_id": "164593"
+  },
+  "3-164594-A-15": {
+   "category": "Water drops",
+   "source": "Water splash 1.wav",
+   "url": "http://www.freesound.org/people/Adam_N/sounds/164594/",
+   "author": "Adam_N",
+   "licence": "CC0",
+   "file": "3-164594-A-15.wav",
+   "freesound_id": "164594"
+  },
+  "3-166326-A-15": {
+   "category": "Water drops",
+   "source": "Water_dripping_echoing.wav",
+   "url": "http://www.freesound.org/people/Adam_N/sounds/166326/",
+   "author": "Adam_N",
+   "licence": "CC0",
+   "file": "3-166326-A-15.wav",
+   "freesound_id": "166326"
+  },
+  "4-107120-A-33": {
+   "category": "Door - wood creaks",
+   "source": "CrDr_005.wav",
+   "url": "http://www.freesound.org/people/tec%20studios/sounds/107120/",
+   "author": "tec studios",
+   "licence": "CC0",
+   "file": "4-107120-A-33.wav",
+   "freesound_id": "107120"
+  },
+  "4-156993-A-19": {
+   "category": "Thunderstorm",
+   "source": "Thunder.wav",
+   "url": "http://www.freesound.org/people/chrscrwfrd18/sounds/156993/",
+   "author": "chrscrwfrd18",
+   "licence": "CC0",
+   "file": "4-156993-A-19.wav",
+   "freesound_id": "156993"
+  },
+  "4-161519-A-19": {
+   "category": "Thunderstorm",
+   "source": "20120720Thunder.wav",
+   "url": "http://www.freesound.org/people/daveincamas/sounds/161519/",
+   "author": "daveincamas",
+   "licence": "CC0",
+   "file": "4-161519-A-19.wav",
+   "freesound_id": "161519"
+  },
+  "4-182613-A-11": {
+   "category": "Sea waves",
+   "source": "CFX-20130331-UK-DorsetSeaBeach02.wav",
+   "url": "http://www.freesound.org/people/Carlvus/sounds/182613/",
+   "author": "Carlvus",
+   "licence": "CC0",
+   "file": "4-182613-A-11.wav",
+   "freesound_id": "182613"
+  },
+  "4-182613-B-11": {
+   "category": "Sea waves",
+   "source": "CFX-20130331-UK-DorsetSeaBeach02.wav",
+   "url": "http://www.freesound.org/people/Carlvus/sounds/182613/",
+   "author": "Carlvus",
+   "licence": "CC0",
+   "file": "4-182613-B-11.wav",
+   "freesound_id": "182613"
+  },
+  "5-208810-A-11": {
+   "category": "Sea waves",
+   "source": "sea waves atmo.wav",
+   "url": "http://www.freesound.org/people/monotraum/sounds/208810/",
+   "author": "monotraum",
+   "licence": "CC0",
+   "file": "5-208810-A-11.wav",
+   "freesound_id": "208810"
+  },
+  "5-262641-A-15": {
+   "category": "Water drops",
+   "source": "drops in a underground parking",
+   "url": "http://www.freesound.org/people/heifara/sounds/262641/",
+   "author": "heifara",
+   "licence": "CC0",
+   "file": "5-262641-A-15.wav",
+   "freesound_id": "262641"
+  }
+ }
+}

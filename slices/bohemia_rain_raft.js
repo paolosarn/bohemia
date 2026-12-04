@@ -232,6 +232,13 @@
     try { advance(m); } catch (e) { RR.err = String(e && e.message || e); }
   }
   function cellOf(R) { return R.path[Math.min(R.i, R.path.length - 1)]; }
+  /* THE WATER, HEARD (SOUNDS FOUR 12/4, rule 501): what the shell's ear needs, read here where it is known (the rain, the washes'
+     flow, the ride and whether its cell runs under the street, as __MAP_YOU_AWAY reads it). The map's state carries it
+     (mapState().water, BOHEMIA_CITY_WORLD.html) and engine/bohemia_water_heard.js plays it. n counts rides, so two rides a
+     moment apart are heard as two. */
+  RR.heard = function () { var R = RR.ride, c = R ? cellOf(R) : null;
+    return { raining: rainNow(), flow: Math.round(flowNow() * 100) / 100,
+      ride: R ? { kind: R.kind, under: !!(R.kind === 'raft' && c && !c[2]), held: !!R.held, n: RR.rides } : null }; };
   function tick() { RR.inTick = true; try { tickBody(); } finally { RR.inTick = false; } }
   function tickBody() {
     var R = RR.ride; if (!R) return;
