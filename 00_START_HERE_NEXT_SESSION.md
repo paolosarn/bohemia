@@ -33,6 +33,11 @@ CLEAVER WORK, RIFLE WORK, SHAKES IT OFF, BOW WORK, NOTHING SCARES HIM, SLIPPERY,
 blue); numbers ours.json perk_*; gate NO PERK OFFERED DOES NOTHING 35/0. VOTE perks3-our-half-12-4. NEXT: the 12 still only a number;
 D/E/F and the LOOK wait on his letter. records/BOHEMIA_PERKS_THREE_OUR_HALF_OF_NINE_PERKS_12_4_26.md
 
+WORLD TWENTY-FOUR (world-twenty-four): 12/4 LATEST -- block handoffs/WORLD_FOURTEEN.md. BUILD 12/4zzm - THE PLACES BESIDE A TOWN, BUILT (a79b174c0),
+NOT YET SEEN (rules 503, 504(a), 499(h)): Battle Brothers' attached places rolled once a game to each town's cap (8% burned); each working one
++1 man at the hall, +3% prices, the smelter's greatsword roll; the keeper names them, his map's held finger lists them; a tap on a SHUT shop and
+a neighbour says the nearest town that has one. VOTE world24-the-places-beside-a-town-12-4. Gate THE PLACES BESIDE A TOWN 13/0. NEXT: the Wash to
+Lake Mead. FOR ARMORY / ECONOMY / PEOPLE / FACTIONS: what each place changes (the record s3). FOR UI: a full hall keeps its keeper to one line.
 WORLD NINETEEN (world-nineteen): 12/2 LATEST -- block handoffs/WORLD_FOURTEEN.md. BUILD 12/2l - THE ROUND OF THE TOWNS, BUILT (612bdab43), NOT YET SEEN
 (rule 504(a)): every town's men re-roll every 2 days on its own day, 3 / 5 / 7 by size (Battle Brothers' settlement.nut; were 2 / 4 / 6 a week, all
 towns at once); the hall's keeper says when the next come; the map's plate says NEW MEN / NEW STOCK once they came since he was there; a held finger says

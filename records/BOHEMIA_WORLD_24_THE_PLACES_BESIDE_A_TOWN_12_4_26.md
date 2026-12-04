@@ -1,6 +1,6 @@
 # WORLD 24: THE PLACES BESIDE A TOWN (12/4/26)
 
-BUILD 12/4zzl - THE PLACES BESIDE A TOWN. BUILT, NOT YET SEEN. VOTE world24-the-places-beside-a-town-12-4 (ui, STAND-IN).
+BUILD 12/4zzm - THE PLACES BESIDE A TOWN. BUILT, NOT YET SEEN. VOTE world24-the-places-beside-a-town-12-4 (ui, STAND-IN).
 Gate: THE PLACES BESIDE A TOWN 13/0 (gates/the_places_beside_a_town_gate.js, in the suite).
 The job: WORLD 22's NEXT (1) ATTACHED PLACES, the Battle Brothers way, and (2) the town screen's tap on a SHUT shop. Rules 503 (Paolo 12/1:
 'Not all cities and settlements have the same stuff... That's why you want to go explore'), 504(a) ('plus one per attached place'), 499(h)

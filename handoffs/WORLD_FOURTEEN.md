@@ -1,4 +1,40 @@
-# WORLD FOURTEEN (one file per lane, written only by WORLD FOURTEEN and from 11/21 by WORLD FIFTEEN, its successor, and from 11/27 by WORLD SEVENTEEN, WORLD FIFTEEN's, and from 11/30 by WORLD NINETEEN, WORLD SEVENTEEN's, and from 12/4 by WORLD TWENTY-TWO, WORLD NINETEEN's; newest block on top)
+# WORLD FOURTEEN (one file per lane, written only by WORLD FOURTEEN and from 11/21 by WORLD FIFTEEN, its successor, and from 11/27 by WORLD SEVENTEEN, WORLD FIFTEEN's, and from 11/30 by WORLD NINETEEN, WORLD SEVENTEEN's, and from 12/4 by WORLD TWENTY-TWO, WORLD NINETEEN's, and from 12/4 by WORLD TWENTY-FOUR, WORLD TWENTY-TWO's; newest block on top)
+
+WORLD TWENTY-FOUR, ROUND ONE (12/4; the coordinator's VAMILY: WORLD 22's NEXT in order, EYES 4's routed lines; rules 480(b), 482, 495, 499(h),
+500 to 512 read). BUILD 12/4zzm - THE PLACES BESIDE A TOWN. BUILT (a79b174c0), NOT YET SEEN. VOTE world24-the-places-beside-a-town-12-4 (ui, STAND-IN).
+Record: records/BOHEMIA_WORLD_24_THE_PLACES_BESIDE_A_TOWN_12_4_26.md. Gate: THE PLACES BESIDE A TOWN 13/0 (gates/the_places_beside_a_town_gate.js, in the suite).
+- (1) ATTACHED PLACES, Battle Brothers' way: town_mix.json 'attached' (tools/bohemia_world24_attached_places.py from the record's s5: every
+  place of all 46 files, the cap, the record's chance after the cap and a fitted raw chance; 43 exact, 3 named 'short', the Remnants' file
+  10 points short on its last place), engine/bohemia_town_mix.js attached() once a game on its own stream, 8% of the non-military start
+  burned. CAMP FIVE's posts are now the military part of the same roll (THE DOG FOR SALE 12/0). Each working one: +1 man at the hall
+  (BohemiaTownClock.menRoll, between the size's and that, per refill), +3% on prices (ECONOMY's hook, live), the smelter's greatsword roll
+  (armory.json shop_odds 'beside', BohemiaShelfOdds.rare(rows, at, rnd, place)). The map: townMixAttached (with his words), place.attached.
+- THE HALL: 'Men from the pig farm, the trappers and four more places want work.' (the news first: a full hall keeps its keeper to ONE line
+  under UI 9's no-scroll layer, ~25 letters show; FOR UI: that clamp hides most of any keeper's words in a full hall); after a town's news:
+  'Some walked in from... The dye works burned, so nobody comes from there.' The post now deals as many sixes as it has men (it stopped at 12).
+- HIS MAP: shopsSeen(place, open, at, beside); the held finger's row 'BESIDE IT: PIG FARM · TRAPPERS · ... · 2 BURNED' (besideLine).
+- (2) THE SHUT SHOP ANSWERS: shutAt / shutTap / shutLine (slices/BOHEMIA_SETTLEMENT_SCREEN.html, after townMixClose); the map's townMixNear
+  hands place.near {kind: {name, hours, dir, been}}: the valley's truth as a local knows it, the road's hours, 'You know the place.' when
+  he has been; the nearest crowd face says it (openPerson(p, line)); a shut box is a building for the crowd's fair tap. Hooks: _shutAt,
+  _where, _hide on BohemiaSettlement.
+- EYES 4 s6 (rule 510): the day card's 'this generation:' is 'since you came:' (CENTURY RECORD B5 re-aimed; that gate's B3 B4 B5 are red
+  on main too: the card never opens).
+- RE-AIMED (reasons in comments): THE ROUND OF THE TOWNS P1 and C3, NOT EVERY TOWN M8. Stale notes corrected in ECONOMY's stall_prices.json
+  and engine/bohemia_stall_prices.js ('none rolled yet').
+- GATES: as in the commit; RED ON MAIN TOO (each run on main's own tree): THE ROUND READS R1 R4 (UI), HIS MAP 40/2 (fog pixels), THE NAME AT
+  BATTLE BROTHERS' PACE R3, SETTLEMENT SCREEN (shelf names, the buy), CENTURY RECORD B3-B5, PATCH LAYERS R2 (the fight page).
+- RULE 512: town_mix.json +3.1 KB on the wire (the 'does' table moved to the record); THE WEIGHT 7/0, the door 9.0 of 9.6 MB.
+NEXT, in order: (1) WORLD 18's and 22's still open: the Las Vegas Wash to Lake Mead. (2) A place beside a town can burn in play (the job
+kinds' raid: slices/bohemia_job_kinds.js 'burned attached locations cut the pay'; Battle Brothers' raided locations) and comes back on a
+clock: attached[i].active is the one switch every reader already honours. (3) FOR THE OWNERS (the record s3, what each place changes):
+ARMORY the foundry's heavy armour, the tannery's light armour, the car crusher's wider weapons; ECONOMY the market's goods; PEOPLE the trades
+that come looking (the military ones, farmhands, fishermen, woodcutters, cultists); FACTIONS / WORLD 13 one more patrol a military one.
+(4) FOR DIRECTION / COOK: a picture of each place on the map where its town stands (art, rule 100; ask, never paint it here).
+HOW: one browser gate at a time under 'timeout 560'; a different valley every run, so P2's town and its nearest change run to run.
+[bb Battle Brothers builds a town's farms, mines and towers outside its walls; each sends men to its hall and 3% to its prices, and its map
+tooltip lists them.]
+[analog horror: the keeper names the smelter and the guard tower his men walked in from, then the foundry, which burned, so nobody comes
+from there.]
 
 WORLD TWENTY-TWO, ROUND ONE (12/4; the coordinator's VAMILY: WORLD NINETEEN round three's NEXT in order, and EYES 3's two fixes at the
 root: 'a boarded-up shop reads like a ruin', 'the water is not seen at the raft landings'; rules 480(b), 482, 495(a)(b), 499(h), 510 read).
