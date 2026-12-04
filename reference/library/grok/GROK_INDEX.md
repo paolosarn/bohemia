@@ -202,3 +202,4 @@ Newest first.
 - 2026-12-03 | ASK | GROK_ASK_53_JOBS_SWEEP_2026_12_03.md | full sweep jobs vs Battle Brothers
 - 2026-12-03 | ASK | GROK_ASK_53_COMPANY_AND_HIRING_SWEEP_2026_12_03.md | full sweep company and hiring vs Battle Brothers
 - 2026-12-03 | ASK | GROK_ASK_53_PERKS_AND_LEVELS_SWEEP_2026_12_03.md | full sweep perks and levels vs Battle Brothers
+- 2026-12-03 | ASK | GROK_ASK_53_FIGHT_SWEEP_2026_12_03.md | full sweep fight vs Battle Brothers
