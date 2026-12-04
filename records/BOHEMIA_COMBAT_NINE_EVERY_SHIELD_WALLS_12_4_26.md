@@ -112,3 +112,9 @@ side; measure first). (3) Their planner's wall, if BESTIARY says yes. (4) The ol
 
 [bb Battle Brothers: Shieldwall on every shield but the buckler, 4 AP, the shield doubled for a turn]
 [analog horror: the car door's window is taped over; through it the tape shows nothing but the door]
+
+## 9. BUILD 12/4c - THE LINE SAYS IT IS DONE
+
+The second tap on a self skill (SHIELD WALL, RECOVER, ADRENALINE, INDOMITABLE, RALLY) used it and left "Tap it again to use it." under it
+(seen on the first still of the locked door). skillTap now says the line as done (selfSay(u, id, done), read before the use), or clears it
+when the use ended his turn. Gate leg P1 holds it for the wall.

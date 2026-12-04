@@ -13781,10 +13781,10 @@ const WALL_SAYS = { button: 'SHIELD WALL' };
 /* __THE_DOG_ON_HIS_BELT__ (COMBAT SEVEN 11/30, rule 499(f)): the dog's words; the button is the file's (hounds.json unleash.button). draft:true */
 const DOG_SAYS = { button: function () { return String(((DB.hounds || {}).unleash || {}).value ? DB.hounds.unleash.value.button : 'LET GO').toUpperCase(); },
   where: 'Tap a free tile next to you. The dog goes from there, right away, on its own.', tag: 'LET GO', gone: '{name} lets the dog go.' };   /* draft:true */
-function selfSay(u, id) {
+function selfSay(u, id, done) {   /* done: the line as it stands once used (read before the use: RECOVER's breath back is counted on what he had) */
   const n = FIGHT.skillNums(u, id) || {}, back = id === 'recover' ? Math.round(u.fat) - Math.round(u.fat * (1 - (n.fatigue_reduction_pct || 0) / 100)) : id === 'rally_the_troops' ? FIGHT.rallyable(u).length : 0;
   const t = SELF_SAYS[id] ? wfill(SELF_SAYS[id], { name: u.main ? 'you' : u.name, n: back }) : perkName(id).toUpperCase() + '.';
-  return t + ' ' + SELF_SAYS.again;
+  return done ? t : t + ' ' + SELF_SAYS.again;
 }
 /* ---------------- THE CELL VEST ON HIS SCREEN (COMBAT 5 ship 2, rule 305) ----------------
    One square, two taps (rule 312): the first lights the risk (the nine tiles that burn ringed crimson, the hurt over every man
@@ -14105,7 +14105,8 @@ function skillTap(id) {
   UI.pend = null; UI.sweep = null;
   /* EVERY ABILITY SHOWS WHERE IT LANDS (rule 312): a skill with no target is one tap to see (the men it touches lit teal, the line
      says what it does) and a second tap on its square to do, the way a walk and a blow already are */
-  if (UI.skillMode === id) { UI.skillMode = null; if (!FIGHT.needsTarget(id)) { FIGHT.useSkill(u, id); take(); return; } say('Put away.'); return; }
+  /* the second tap uses it, and the line stops asking for it (COMBAT 9: 'Tap it again to use it.' stood under a locked car door) */
+  if (UI.skillMode === id) { UI.skillMode = null; if (!FIGHT.needsTarget(id)) { const done = selfSay(u, id, true); if (FIGHT.useSkill(u, id)) say(FIGHT.current() === u ? done : '', true); take(); return; } say('Put away.'); return; }
   if (!FIGHT.needsTarget(id)) { UI.skillMode = id; say(selfSay(u, id), true); hud(); return; }
   UI.skillMode = id;
   say(id === 'rotation' ? 'Tap the friend to swap places with.' : id === 'taunt' ? 'Tap the man to call over.' : id === 'decoy' ? 'Tap a tile to set the cutout down.' : id === 'unleash' ? DOG_SAYS.where : 'Tap the tile to step to. No free swing.');   /* draft:true */

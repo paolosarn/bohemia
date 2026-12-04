@@ -14,7 +14,8 @@
         their shot hits on him under half, his downs no more, and against no door at all a quarter at most
      W6 AUTO WEIGHS IT: at his turn's end with 5 AP left and three thugs on him, AUTO's end of turn locks the door; his best turn lists it
      W7 THEIRS KEEP THEIRS: a man of theirs with a car door can still lock it (their shield line's brain), one with a buckler cannot
-     P1 THE PAGE, UPRIGHT: his SHIELD WALL square shows on the new man's turn, two taps lock it, the car-door mark rides over his bars
+     P1 THE PAGE, UPRIGHT: his SHIELD WALL square shows on the new man's turn, two taps lock it, the line says it is done (no 'tap it again'),
+        the car-door mark rides over his bars
      W8 nothing threw
    node gates/every_shield_walls_gate.js [--plant]   (--plant: the row off for his men: W3, W5 and P1 must go red). About 1.5 min */
 'use strict';
@@ -185,14 +186,14 @@ function arm(N, newGear, mode) {
           await p.click('#skills button[data-skill="shieldwall"]', { timeout: 4000 });
           await p.click('#skills button[data-skill="shieldwall"]', { timeout: 4000 });
           await sleep(600);
-          Object.assign(r, await p.evaluate(() => { const B = FIGHT.S.units.filter(v => v.side === 'you')[1]; return { walled: !!B.walled, mark: !!B._wall && performance.now() - B._wall.at < 2000 }; }));
+          Object.assign(r, await p.evaluate(() => { const B = FIGHT.S.units.filter(v => v.side === 'you')[1]; return { walled: !!B.walled, mark: !!B._wall && performance.now() - B._wall.at < 2000, says: (document.getElementById('say') || {}).textContent || '' }; }));
         }
         break;
       }
       r.errs = errs.length;
     } finally { await dr.close(); }
   } catch (e) { r = { err: String(e.message).slice(0, 160) }; }
-  leg(r.square && r.title === 'SHIELD WALL' && r.walled && r.mark && !r.errs, '*** P1 THE PAGE, UPRIGHT ***: the SHIELD WALL square on the new man\'s turn, two taps lock it, the car-door mark over his bars', JSON.stringify(r));
+  leg(r.square && r.title === 'SHIELD WALL' && r.walled && r.mark && /SHIELD WALL/.test(r.says) && !/tap it again/i.test(r.says) && !r.errs, '*** P1 THE PAGE, UPRIGHT ***: the SHIELD WALL square on the new man\'s turn, two taps lock it, the line stops asking, the car-door mark over his bars', JSON.stringify(r));
   leg(!errors.length, 'W8 nothing threw', errors.slice(0, 3).join(' | '));
   console.log('=== EVERY SHIELD WALLS: ' + pass + ' passed, ' + fail + ' failed ===' + (PLANT ? ' (planted)' : ''));
   process.exit(fail ? 1 : 0);

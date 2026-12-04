@@ -1,5 +1,35 @@
 # COMBAT THREE (combat 3), FROM 11/20 COMBAT FOUR (combat 4, rule 462: the same lane on a fresh model) -- the handoff block (written only by this lane, newest first; COMBAT TWO is archived, its block is handoffs/COMBAT_TWO.md)
 
+COMBAT 9 (combat-nine-01gkdyuu; VAMILY rules 499(j)(h), 480, 482, 495, 510, 461(c) as amended): 12/4 LATEST -- BUILD 12/4b - EVERY SHIELD WALLS
+(6609b8c48) and BUILD 12/4c - THE LINE SAYS IT IS DONE (this commit), BUILT, NOT YET SEEN. Context left: plenty.
+Record: records/BOHEMIA_COMBAT_NINE_EVERY_SHIELD_WALLS_12_4_26.md. VOTE card combat9-every-shield-walls-12-4 (the real page, four stills, the numbers).
+Gate EVERY SHIELD WALLS (gates/every_shield_walls_gate.js, ~1.5 min, in the suite) 9/0; --plant (the row off) W3 W5 W6 P1 red.
+COMBAT 8's (1), THE PISTOL AT THE NEW MAN: MEASURED it is the leak (headless, the edge: the new man down 17 of 30, 13 to a shot; shot hurt
+    1,321 vs 152 from blows). Battle Brothers' answer is the shield and its wall: Shieldwall on every shield but the buckler (armor.json
+    shields[].skills), 4 AP / 20 fatigue / x2 / +5 a walled friend (bohemia_enemies numbers.shieldwall). OURS HAD IT ONLY IN THEIR SHIELD
+    LINE'S BRAIN. BUILT (slices/BOHEMIA_FIGHT.html 'EVERY SHIELD WALLS', no __MARKER__ so no patch-layer hook): wallsWith/wallNums read the
+    row; canWall/wall go through canUse/useSkill (one wall, both sides); 'shieldwall' in ACTIVE and GEAR_SKILLS (with the dog's LET GO;
+    canAct counts kit squares); the SHIELD WALL square (icon, SELF_SAYS, WALL_SAYS, two taps); WALL_MARK, a blue car door right of a walled
+    man's bars; AUTO: planTurn's 'wall' option in the same coin (not in 'hits': never the reason to stand), endSpend locks with leftover AP.
+    AFTER: edge 17 -> 6 (door held) -> 0 (locked); laid boards 12 -> 5 -> 1; open 28 -> 26 -> 12. AUTO's new man rarely picks it (his blow or
+    his bag pistol scores higher); AUTO PLAYS THE BEST TURN B6 red on clean main and here, moved right (won 17 -> 18, down 73 -> 71, abilities 6 -> 26).
+    12/4c: after the second tap a self skill's line says what was done, not 'Tap it again to use it.' (skillTap, selfSay(u, id, done)).
+GATES ON THIS TREE: EVERY SHIELD WALLS 9/0; THE SHIELD HOLDS 5/0; THE DOG, THE WAY OUT AND THE GOOD TILE 15/0; HEAVY ARMOUR COSTS A TILE 8/0;
+THE TURN ENDS ITSELF 8/0; NO PERK OFFERED DOES NOTHING 22/0; THE DECOY 6/0; VOTE TAB 66/0; DEMO BUILD 25/0; PAGES PUBLISH 30/0. SEE EVERY HIT S1
+RE-AIMED (counted 8 squares, stale since the dog made 9; now the perk squares, ACTIVE less GEAR_SKILLS); its P2 P3 red the same on clean main.
+RED THE SAME ON CLEAN MAIN: PATCH LAYERS R2 (FIGHT 456 > 422, other lanes' hooks) and R5 (CHARACTER 7's fill copy); AUTO PLAYS THE BEST TURN B6.
+GROK (round five, ask 53 the fight, PASSED WITH A WARNING): its four gaps (the free swing, initiative, the climb's AP, every weapon's AP and
+    fatigue) are all in the fight already; nothing built from it (record s6).
+ROUTED: BESTIARY (their men with a car door, outside their shield line, still never lock it: wallNums gives it, their planner leaves it out
+    by u.side; it changes their strength, rule 502 is yours); ARMORY / RUN (the new man needs a car door in his off hand to have the square);
+    TUNING (the pistol at two to four tiles: 51% at about 30 m, real handgun hit rates far lower; damage waits on him, 489(d)).
+THE NEXT COMBAT CHAT, IN THIS ORDER: (1) his AUTO and the ring rule (Battle Brothers' brain is one for every side; AUTO's best turn already
+    prices every man who can hit the tile, so MEASURE how often AUTO ends a walk in two of their rings first); (2) their planner's wall if
+    BESTIARY says yes (one condition in planTurn); (3) COMBAT SEVEN's (1) (routed: the dog's belt and shell); (4) the older lists below.
+TOOLS: tools/bohemia_combat_nine_every_shield_walls_probe_12_4_26.js <seeds> (SHOTS=dir: the page, the edge, row off then on, real taps).
+[bb Battle Brothers: Shieldwall on every shield but the buckler, 4 AP, the shield doubled for a turn]
+[analog horror: the car door's window is taped over; through it the tape shows nothing but the door]
+
 COMBAT 8 (combat-eight-01gkdyut; VAMILY rule 499(j) and (h), 502, 461(c)): 12/2 LATEST -- BUILD 12/1zu - THE SHIELD HOLDS (96ea4ef29, live) and BUILD 12/2c -
 THE SHOOTER'S COVER (22a7a1054), BUILT, NOT YET SEEN; and VAMILY rule 505 BUILD 12/2j - EVERY FIGHT COSTS AN HOUR (b6d65f66f; the coordinator's routine 12/1 23:32), BUILT, NOT YET SEEN
 (record section 8; VOTE combat8-every-fight-costs-an-hour-12-2; gate EVERY FIGHT COSTS AN HOUR 5/0, --plant 2 red; the fight's homeMessage 'hours' from
