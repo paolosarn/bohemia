@@ -11495,7 +11495,9 @@ def _run_all(fast, strict, only=None, dry=False, shard=None, pure=False, lenient
             base = float(min(_cap(argv), 300))   # a guess; a wrong one is cut, and cut twice it is named OVER THE WINDOW
         else:
             base = 240.0 if is_browser_gate(argv) else 60.0
-        return max(base, CUTS.get(name, 0.0))   # a step that cut it measured the least it needs: never guess under that
+        # a step that cut it ran it that long with no answer, so it needs MORE than that: never guess at or under it (a cut at a
+        # step's last instant, 577.9 s of 578, compared equal to what the next step had left and sat unnamed in NEVER RAN)
+        return max(base, CUTS[name] + 1.0) if name in CUTS else base
     for i, (name, argv, what, slow) in enumerate(GATES):
         if suite_from and i < suite_from - 1:
             continue

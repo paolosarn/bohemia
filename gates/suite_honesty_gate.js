@@ -476,7 +476,7 @@ ok('A10 every gate line carries its position in the table, so a killed run\'s '
   const probe2 = path.join(dir, 'cutprobe.py');
   fs.writeFileSync(probe2,
     'import sys, os, json, importlib.util, io, contextlib\n'
-    + 'f=sys.argv[1]; cutv={"cut":400,"whole":300}.get(sys.argv[2])\n'
+    + 'f=sys.argv[1]; cutv={"cut":400,"whole":299.9}.get(sys.argv[2])\n'
     + 'open(f,"w").write((json.dumps({"name":"SLOW","cut":cutv})+"\\n") if cutv else "")\n'
     + 'os.environ["BOHEMIA_SUITE_DONE"]=f; os.environ["BOHEMIA_SUITE_STEP"]="300"\n'
     + 'spec=importlib.util.spec_from_file_location("bg", ' + JSON.stringify(RUNNER) + ')\n'
@@ -503,7 +503,7 @@ ok('A10 every gate line carries its position in the table, so a killed run\'s '
       && /OVER THE WINDOW[^\n]*SLOW/.test(c.r.out), c.r ? show(CL) : c.res.slice(-300));
   ok('A23 …CONTROL: the same step with no cut line starts SLOW and answers it, so the leg above sees the line, not the step',
     !!n.r && NL.some(x => x.name === 'SLOW' && x.started) && NL.some(x => x.name === 'SLOW' && x.ok === true), n.r ? show(NL) : n.res.slice(-300));
-  ok('A23 …a gate cut at the step\'s own length (300 s of a 300 s step: it had the whole step) is named OVER THE WINDOW, never left unstarted and unnamed',
+  ok('A23 …a gate cut at the step\'s last instant (299.9 s of a 300 s step: it had the whole step and needs more) is named OVER THE WINDOW, never left unstarted and unnamed',
     !!w.r && !WL.some(x => x.name === 'SLOW' && (x.started || 'ok' in x)) && /OVER THE WINDOW[^\n]*SLOW/.test(w.r.out), w.r ? show(WL) + ' ' + (w.r.out.match(/OVER THE WINDOW[^\n]*/) || ['no OVER line'])[0].slice(0, 160) : w.res.slice(-300));
   ok('A23 …the step that cut CUT wrote how long it ran ({name, cut}), and no answer',
     L.some(x => x.name === 'CUT' && 'cut' in x && !('ok' in x)), JSON.stringify(L.filter(x => x.name === 'CUT')));
