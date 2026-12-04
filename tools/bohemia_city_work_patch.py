@@ -15,8 +15,20 @@ an unbalanced brace and a dead script, with every global in the city reading
 `undefined`. Anchoring on the BANNER of an existing module puts the new block
 outside every module body, where nothing can eat it.
 
+*** 12/4 (PLUMBER 9, VAMILY rule 495(b) and (a)): THE RIDERS LOAD FROM THEIR FILES. ***
+Each rider is now a <script src="../engine/<rider>"></script> tag in the city world, where its pasted copy
+sat, so the module file is the only copy and an edit to it is in the game with nothing to re-run. This tool
+now keeps every rider on the page ONCE: a rider loaded by its tag is left alone; a rider still pasted is
+refreshed IN PLACE between its own banners; a rider that something took out is put back as its tag before
+the economy's banner. It refuses a rider that is both loaded and pasted.
+WHY IN PLACE (the root cause, measured 12/4): the old tool cut every rider and re-pasted them all in one
+block before the economy's banner. Other lanes' tools had since landed five modules between the riders
+(livingmap, homebases and lotbuild after parties; acts and heirs after cells), so one run of the old tool
+moved those five above work and parties: a re-order of the page's modules nobody asked for, every time
+the tool was run as this header told its owner to.
+
   python3 tools/bohemia_city_work_patch.py
-Gate: gates/a_days_work_gate.js
+Gates: gates/a_days_work_gate.js; the riders' presence: gates/battery_worth_gate.js, gates/fold_carries_gate.js
 """
 import os
 import sys
@@ -79,6 +91,10 @@ def marks(fname):
 ANCHOR = '/* ==== engine/bohemia_economy.js ==== */'
 
 
+def tag(fname):
+    return '<script src="../engine/%s"></script>' % fname
+
+
 def main():
     paths = [os.path.join(ROOT, 'engine', f) for f, _ in RIDERS]
     for p in [CITY] + paths:
@@ -87,46 +103,50 @@ def main():
 
     s = open(CITY, encoding='utf8').read()
     before = s
+    loaded, refreshed, healed = [], [], []
 
-    def cut(text, begin, end, label):
-        i = text.find(begin)
-        if i < 0:
-            return text
-        j = text.find(end, i)
-        if j < 0:
-            sys.exit('REFUSING TO WRITE: %s has an opening marker and no closing one. '
-                     'Fix the page by hand rather than letting this guess.' % label)
-        k = j + len(end)
-        if text[k:k + 1] == '\n':
-            k += 1
-        return text[:i] + text[k:]
-
-    for fname, label in RIDERS:
-        begin, end = marks(fname)
-        s = cut(s, begin, end, label)
-
-    if s.count(ANCHOR) != 1:
-        sys.exit('REFUSING TO WRITE: the anchor resolves %d times, not 1.' % s.count(ANCHOR))
-
-    block = ''
     for (fname, label), path in zip(RIDERS, paths):
         begin, end = marks(fname)
+        t = tag(fname)
+        if s.count(t) > 1:
+            sys.exit('REFUSING TO WRITE: %s is loaded from its file %d times.' % (label, s.count(t)))
+        if t in s and begin in s:
+            sys.exit('REFUSING TO WRITE: %s is loaded from its file AND pasted. One copy only: '
+                     'take the paste out (tools/bohemia_unpaste_module.js) rather than letting this guess.' % label)
+        if t in s:
+            # THE PAGE LOADS IT FROM ITS FILE: the file is the only copy, so an edit to the module is already in the game.
+            loaded.append(fname)
+            continue
         body = open(path, encoding='utf8').read().rstrip('\n')
-        if '</' in body:
-            sys.exit('REFUSING TO WRITE: %s contains a sequence that would close '
-                     'the script tag.' % label)
-        block += begin + '\n' + body + '\n' + end + '\n'
-    block += '\n'
-    s = s.replace(ANCHOR, block + ANCHOR, 1)
+        if begin in s:
+            # STILL PASTED: refresh the body IN PLACE, between its own banners, wherever the page has it.
+            i = s.find(begin)
+            j = s.find(end, i)
+            if j < 0:
+                sys.exit('REFUSING TO WRITE: %s has an opening marker and no closing one. '
+                         'Fix the page by hand rather than letting this guess.' % label)
+            if '</' in body:
+                sys.exit('REFUSING TO WRITE: %s contains a sequence that would close '
+                         'the script tag.' % label)
+            block = begin + '\n' + body + '\n' + end
+            if s[i:j + len(end)] != block:
+                s = s[:i] + block + s[j + len(end):]
+                refreshed.append(fname)
+            continue
+        # MISSING (something took it out): put it back as its file's tag, before the economy's banner, in RIDERS order.
+        if s.count(ANCHOR) != 1:
+            sys.exit('REFUSING TO WRITE: the anchor resolves %d times, not 1.' % s.count(ANCHOR))
+        s = s.replace(ANCHOR, '</script>\n' + t + '\n<script>\n' + ANCHOR, 1)
+        healed.append(fname)
 
+    short = lambda fs: ', '.join(f.replace('bohemia_', '').replace('.js', '') for f in fs) or 'none'
+    print('CITY WORK: %d riders loaded from their files (%s)' % (len(loaded), short(loaded)))
+    print('  pasted and refreshed in place: %s' % short(refreshed))
+    print('  missing, put back as their tags: %s' % short(healed))
     if s == before:
         print('  -> nothing to do')
         return
     open(CITY, 'w', encoding='utf8').write(s)
-    print('CITY WORK: %d modules inlined before the economy module'
-          % len(RIDERS))
-    print('  ' + ', '.join(f.replace('bohemia_', '').replace('.js', '')
-                           for f, _ in RIDERS))
     print('  city : %.1f MB' % (len(s) / 1e6))
 
 

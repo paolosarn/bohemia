@@ -230,8 +230,10 @@ function code(src) {
      "exactly four", it was "every payment goes through the one road", so the floor
      moves up and the bare-transferOut check above is what actually guards it. */
   ok('and every payment goes through the one handoff (' + hands + ')', hands >= 4);
-  ok('the pockets module is inlined into the page he walks',
-     raw.indexOf('/* ==== engine/bohemia_pockets.js ==== */') > 0);
+  /* on the page once, by its file's tag or pasted whole (PLUMBER 9, 12/4, rule 495(a): this read only the banner; the module
+     loads from its file now, and the truth it guarded is kept) */
+  const __op = require(path.join(__dirname, 'bohemia_on_the_page.js')).onPage(raw, 'engine/bohemia_pockets.js');
+  ok('the pockets module is on the page he walks, once (' + __op.how + ')', __op.ok);
   ok('the player\'s purse is adopted rather than made a second time',
      /BohemiaPockets\.adopt\(/.test(page) && !/BohemiaPockets\.of\(\s*''\s*\)/.test(page));
   /* the tools that own two of those sites must say the same thing the page says,

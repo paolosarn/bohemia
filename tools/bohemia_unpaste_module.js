@@ -121,8 +121,14 @@ function plan(pageRel, modRel) {
   const bannerRe = new RegExp('^/\\* ={4} (?:end |/)?' + modRel.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&') + '\\b.*={4} \\*/\\s*$');
   if (!bannerRe.test(prevLine)) fails.push('F the line before the module is not its banner: ' + JSON.stringify(prevLine.slice(0, 80)));
   let cutS = prevLineS, cutE = me;
-  const nextLineE = page.indexOf('\n', me); const nextLine = page.slice(me, nextLineE < 0 ? page.length : nextLineE);
-  if (bannerRe.test(nextLine)) cutE = (nextLineE < 0 ? page.length : nextLineE + 1);
+  // the closer is the next line that is not blank (the module keeper pastes some bodies with a blank line before it)
+  let nl = me;
+  while (true) {
+    const e = page.indexOf('\n', nl), line = page.slice(nl, e < 0 ? page.length : e);
+    if (bannerRe.test(line)) { cutE = (e < 0 ? page.length : e + 1); break; }
+    if (line.trim() !== '' || e < 0) break;
+    nl = e + 1;
+  }
   const rest = page.slice(0, cutS) + page.slice(cutE);
   const left = rest.split('\n').filter(l => bannerRe.test(l));
   if (left.length) fails.push('F another banner for it is left in the page: ' + left.length);
@@ -158,12 +164,74 @@ function plan(pageRel, modRel) {
   }
   const rel = path.relative(path.dirname(pageRel), modRel).replace(/\\/g, '/');
   const tag = '<script src="' + rel + '"></script>';
-  return { ok: !fails.length, fails, notes, cutS, cutE, tag, tools, gates, page };
+  // THE TAGS STAY ONE RUN (12/4): a cut that leaves its element holding nothing but this tool's own note joins the tag run
+  // above it, and a cut that leaves nothing after it closes no empty element, so modules side by side become tags side by
+  // side, never a ladder of empty script elements (the publisher's read, rule 495(d)).
+  const preEmpty = view.slice(0, a).trim() === '' && (el.slice(0, a).trim() === '' || OUR_NOTE.test(el.slice(0, a).trim()));
+  const runAbove = /<script src="[^"]*"><\/script>\n$/.test(page.slice(Math.max(0, elOpen - 300), elOpen));
+  const postEmpty = el.slice(b).trim() === '';
+  return { ok: !fails.length, fails, notes, cutS, cutE, tag, tools, gates, page,
+    join: preEmpty && runAbove, elOpen, elClose, postEmpty };
+}
+
+// the note this tool writes above a run of tags (and the older one-module notes it wrote before 12/4, read so it can join them)
+const NOTE = '/* THE TAGS BELOW LOAD THEIR MODULES FROM THEIR FILES (PLUMBER 9, VAMILY rule 495(b): one thing, one place). Each module sat\n' +
+  '   pasted here byte for byte; this script element is cut around them, so each runs in the same place and order.\n' +
+  '   tools/bohemia_unpaste_module.js checked every cut (fresh, depth 0, no strict prologue, nothing above calls below while the\n' +
+  '   page loads); records/BOHEMIA_PLUMBER_NINE_THE_PUBLISHERS_READ_11_27_26.md. */\n';
+const OUR_NOTE = /^\/\* (?:THE TAGS BELOW LOAD THEIR MODULES FROM THEIR FILES|THE ENDING LOADS FROM ITS FILE|(?:engine|slices)\/[\w.\/]+ LOADS FROM ITS FILE) \(PLUMBER 9(?:(?!\*\/)[\s\S])*\*\/$/;
+
+// the note above the run that ends just before `at` becomes the run's note (one note for the run, never one per tag)
+function renoteRun(page, at) {
+  let s = at;
+  while (true) { const p = page.lastIndexOf('\n', s - 2) + 1; if (/^<script src="[^"]*"><\/script>\n$/.test(page.slice(p, s))) s = p; else break; }
+  if (!page.slice(0, s).endsWith('</script>\n')) return page;
+  const closeAt = s - '</script>\n'.length, cs = page.lastIndexOf('/*', closeAt);
+  if (cs < 0 || !OUR_NOTE.test(page.slice(cs, closeAt).trim()) || page.slice(cs, closeAt) === NOTE) return page;
+  return page.slice(0, cs) + NOTE + page.slice(closeAt);
+}
+
+// JOIN THE RUNS THIS TOOL LEFT BEFORE 12/4: an element holding only its note between two tags goes, the run keeps one note
+function tidy(page) {
+  const re = /(<script src="[^"]*"><\/script>\n)<script>\n((?:(?!<\/script>)[\s\S])*?)<\/script>\n(?=<script src=")/g;
+  let out = '', last = 0, m, n = 0;
+  while ((m = re.exec(page))) {
+    if (m[2].trim() !== '' && !OUR_NOTE.test(m[2].trim())) continue;
+    out += page.slice(last, m.index) + m[1]; last = m.index + m[0].length; n++;
+  }
+  out += page.slice(last);
+  let at = 0;
+  while ((at = out.indexOf('</script>\n<script src="', at)) >= 0) {
+    const nextLine = out.indexOf('\n', at + 10) + 1;
+    if (out.startsWith('<script src="', nextLine)) { const before = out; out = renoteRun(out, at + '</script>\n'.length); at += out.length - before.length; }
+    at += 10;
+  }
+  return { out, n };
+}
+
+function cut(p) {
+  // what the page becomes: the tag where the copy was, joined to the run above it when the element above held nothing else
+  let head, tail;
+  if (p.join) head = p.page.slice(0, p.elOpen);
+  else head = p.page.slice(0, p.cutS) + NOTE + '</script>\n';
+  if (p.postEmpty) tail = p.page.slice(p.elClose + '</script>'.length).replace(/^\n/, '');
+  else tail = '<script>\n' + p.page.slice(p.cutE);
+  let out = head + p.tag + '\n' + tail;
+  if (p.join) out = renoteRun(out, head.length);
+  return out;
 }
 
 function main() {
   const pageRel = opt('--page');
   if (!pageRel) { console.error('--page slices/<PAGE>.html is needed'); process.exit(2); }
+  if (argv.includes('--tidy')) {
+    const page = fs.readFileSync(path.join(ROOT, pageRel), 'utf8');
+    const t = tidy(page);
+    console.log('TIDY ' + pageRel + ': ' + t.n + ' empty element(s) between tags joined; ' + (page.length - t.out.length) + ' bytes'
+      + (argv.includes('--write') ? ' WRITTEN' : ' (dry run: --write)'));
+    if (argv.includes('--write') && t.out !== page) fs.writeFileSync(path.join(ROOT, pageRel), t.out);
+    return;
+  }
   if (argv.includes('--scan')) {
     const page = fs.readFileSync(path.join(ROOT, pageRel), 'utf8');
     const mods = [...new Set([...page.matchAll(/^\/\* ={4} ((?:engine|slices)\/[A-Za-z0-9_]+\.js)\b.*={4} \*\/\s*$/gm)].map(m => m[1]))];
@@ -186,11 +254,8 @@ function main() {
   console.log('  F D S H: all hold');
   console.log('  tools that name it (a paste tool that self-heals must learn the tag): ' + (p.tools.join(', ') || 'none'));
   console.log('  gates that name it (read them): ' + (p.gates.join(', ') || 'none'));
-  const date = new Date().toISOString().slice(5, 10).replace('-', '/').replace(/^0/, '');
-  const comment = '/* ' + modRel + ' LOADS FROM ITS FILE (PLUMBER 9, ' + date + ', VAMILY rule 495(b): one thing, one place): it sat pasted here byte\n' +
-    '   for byte. This script element is cut in two around it, so it runs in the same place and order; tools/bohemia_unpaste_module.js\n' +
-    '   checked the cut (fresh, depth 0, no strict prologue, nothing above calls below while the page loads). */\n';
-  const out = p.page.slice(0, p.cutS) + comment + '</script>\n' + p.tag + '\n<script>\n' + p.page.slice(p.cutE);
+  const out = cut(p);
+  if (p.join) console.log('  the element above held only the note: the tag joins the run of tags above it');
   if (!argv.includes('--write')) { console.log('  (dry run: --write makes the cut, ' + (p.cutE - p.cutS) + ' bytes become a tag)'); return; }
   fs.writeFileSync(path.join(ROOT, pageRel), out);
   console.log('  WRITTEN: ' + (p.cutE - p.cutS) + ' bytes became ' + p.tag + '. Now: node tools/bohemia_golden_page.js --page ' + pageRel);

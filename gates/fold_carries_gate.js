@@ -184,11 +184,12 @@ function code(src) {
     const tool = fs.readFileSync(path.join(ROOT, 'tools/bohemia_city_work_patch.py'), 'utf8');
     const riders = (tool.slice(tool.indexOf('RIDERS = ['), tool.indexOf(']', tool.indexOf('RIDERS = [')))
       .match(/bohemia_[a-z_]+\.js/g) || []);
-    const bad = riders.filter(f =>
-      raw.split('/* ==== engine/' + f + ' ==== */').length !== 2 ||
-      raw.split('/* ==== /engine/' + f + ' ==== */').length !== 2);
-    ok('every spliced module block is opened once and closed once (' + riders.length
-       + ' riders' + (bad.length ? ', broken: ' + bad.join(', ') : '') + ')',
+    /* each rider ON THE PAGE ONCE, loaded from its file by its tag or pasted between one opener and one closer (PLUMBER 9,
+       12/4, rule 495(a): this leg read only the banners and the riders now load from their files; the truth it guarded is kept) */
+    const { onPage } = require(path.join(__dirname, 'bohemia_on_the_page.js'));
+    const bad = riders.filter(f => !onPage(raw, 'engine/' + f).ok);
+    ok('every rider is on the page once, by its file\'s tag or pasted whole (' + riders.length
+       + ' riders' + (bad.length ? ', broken: ' + bad.map(f => f + ' ' + onPage(raw, 'engine/' + f).how).join(', ') : '') + ')',
        riders.length >= 14 && bad.length === 0);
   }
   done();
