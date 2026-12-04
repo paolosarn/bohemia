@@ -69,6 +69,7 @@ GOLDEN PAGE; the city 6.82 -> 6.61 MB, pasted pairs 155 -> 139. VOTE plumber9-th
     (bohemia_bq_tests.js, bohemia_quest_runtime_tests.js, bohemia_watch.js), their owners name or retire them.
 records/BOHEMIA_PLUMBER_NINE_THE_PUBLISHERS_READ_11_27_26.md s11
 
+UI SEVEN (ui-seven-01gkdyum): 12/4 LATEST -- BUILD 12/4zr THE BIG HOUSES SAY THEIR PRICE (rule 506(b) read on the map plate, the held finger, the phone and the board label, on JOBS 4's number and words; 504(a) already read, measured), BUILT, NOT YET SEEN. VOTE ui7-the-big-houses-12-4. Its block is handoffs/UI_FOUR.md.
 UI SIX (ui-six-01gkdyus): 12/2 LATEST -- HANDOFF READY. 12/2t THE BAG AND THE MAN (rule 508: the crew screen's one BAG / LEVEL UP flip, fc76e0de4), 12/2r THE ROUND READS (8897026d0), 12/2s ONE DOOR, ONE GROW; all BUILT, NOT YET SEEN. Its block is handoffs/UI_FOUR.md.
 In a town the phone's top line: a man, a pinned note (its jobs), a crate, lit for what came in since his last visit, else the days; a padlock where
 the bosses wait; a tap says it; the map's plate says NEW WORK. On WORLD 19's and JOBS 3's clock (this lane's own copy dropped, rule 495). Gate THE ROUND READS 21/0.

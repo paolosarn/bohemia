@@ -42418,16 +42418,22 @@ function townRound(name){
       out.jobs.n = list.length; out.jobs.lit = !!(list.length && SH.news && SH.news(name, d, list.map(function(x){ return x.id; })));
       if (J && J.ranOut) out.jobs.mins = J.next; else if (!list.length && J) out.jobs.mins = J.next != null ? J.next : J.turn;
       out.jobs.txt = list.length ? String(list.length) : (out.jobs.mins != null ? (out.jobs.mins >= 36 * 60 ? Math.round(out.jobs.mins / 1440) + 'D' : Math.max(1, Math.ceil(out.jobs.mins / 60)) + 'H') : '0');
-      if (tier === 'fortress' && SH.waits) { var W = SH.waits(name, tier, d); if (W && W.need) out.big = { need: W.need | 0, have: W.have | 0 }; } } } catch (_e) {}
+      out.big = townBosses(name); } } catch (_e) {}
   if (out.jobs.txt == null) out.jobs.txt = '';
   var cl = null; try { cl = townClockLine(name); } catch (_e) { cl = null; }
   out.words = [out.men.lit ? 'NEW MEN HERE' : (out.men.days != null ? 'NEW MEN ' + C.when(d + out.men.days, d) : ''),
     (function(){ try { return townJobsLine(name) || ''; } catch (_e) { return ''; } })(),
     out.stock.lit ? 'NEW STOCK HERE' : (out.stock.days != null ? 'NEW STOCK ' + C.when(d + out.stock.days, d) : '')].filter(Boolean);
-  if (out.big) out.words.push('THE BOSSES\' WORK WAITS FOR ' + out.big.need + ' ' + ((window.BohemiaRenown && BohemiaRenown.WORD) || 'FOLLOWERS'));
+  if (out.big) out.words.push(townBossesLine(name));
   return out;
 }
 window.townRound = townRound;
+/* UI SEVEN 12/4 (VAMILY rule 506(b)): a fortress whose bosses' work waits for his FOLLOWERS, read once in the UI's module
+   (slices/bohemia_ui_materials.js bigHouse, off JOBS' BohemiaBoardShelf.waits): the plate's padlock, the held finger's words, the
+   phone's tap; small towns serve anybody */
+function townBosses(name){ var M = window.BohemiaMaterials; return M && M.bigHouse ? M.bigHouse(name, (typeof mapTierOf === 'function' && mapTierOf(name)) || 'camp', loopDay()) : null; }
+function townBossesLine(name){ var M = window.BohemiaMaterials; return M && M.bigHouseLine ? M.bigHouseLine(townBosses(name)) : ''; }
+window.townBosses = townBosses; window.townBossesLine = townBossesLine;
 /* when the next refills come, for his map's held finger (draft:true): 'NEW MEN TOMORROW · NEW STOCK DAY 7' */
 function townClockLine(name){ var F = TOWN_CLOCK.data, C = window.BohemiaTownClock; if (!F || !C || townLastVisit(name) == null) return null;
   var d = loopDay(), o = C.of(F, name, d, townLastVisit(name));
@@ -43985,11 +43991,12 @@ function streetRender(ox, oy, G, night){
         g.save(); g.globalAlpha = 0.55 + 0.15 * (beat % 2); g.strokeStyle = col || '#d8c8a0'; g.lineWidth = 2;
         g.beginPath(); g.moveTo(c1.x, c1.y); g.lineTo(c2.x, c2.y); g.lineTo(c3.x, c3.y); g.lineTo(c4.x, c4.y); g.closePath(); g.stroke(); g.restore();
         var nm = townPlateText(o.name); g.font = '700 9px ' + FACE('casing'); var w = g.measureText(nm).width;   /* WORLD 19 (rule 504(a)): and what came in since he was here */
+        var lk = window.BohemiaMaterials && BohemiaMaterials.plateLock ? BohemiaMaterials.plateLock(townBosses(o.name), g) : null; if (lk) w += lk.w;   /* UI SEVEN (rule 506): the bosses' padlock rides the plate */
         var lit = (typeof PHONE_LIT !== 'undefined' && PHONE_LIT && String(PHONE_LIT.place).toUpperCase() === String(o.name).toUpperCase());
         var foot = c3.y > c4.y ? c3 : c4, fx = Math.max(w / 2 + 6, Math.min(CVW - w / 2 - 6, (c3.x + c4.x) / 2)), fy = Math.max(14, Math.min(CVH - 16, Math.max(c3.y, c4.y) - 18));
         var plate = { x: fx - w / 2 - 3, y: fy, w: w + 6, h: 11 };
         MAP_TOWN_HIT.push({ name: o.name, x: o.bx, y: o.by, plate: plate, bld: { x: bx0, y: by0, w: bx1 - bx0, h: by1 - by0 }, street: true });
-        MAP_PLATES.push({ t: nm, lx: plate.x, ly: plate.y, w: w, col: lit ? '#ffd27a' : '#f2e6c8', sx: fx, cy: fy, r: 0 });
+        MAP_PLATES.push({ t: nm, lx: plate.x, ly: plate.y, w: w, col: lit ? '#ffd27a' : '#f2e6c8', sx: fx, cy: fy, r: 0, lock: lk });
         try { MAP_DREW.places.street = (MAP_DREW.places.street | 0) + 1; } catch (_e) {} } } catch (_e) {}
     /* the roaming parties he can see, walking at their size, their feet on the ground's own pace */
     try { var pp = partiesAll() || [];
@@ -45088,7 +45095,11 @@ function mapPlatesDraw(){
     /* A PLATE UNDER THE WORD. The valley floor is a light tan by day and the label was
        unreadable on it -- checked on the real canvas, not assumed from the hex. */
     g.fillStyle = 'rgba(12,10,8,0.82)'; g.fillRect(P.lx, P.ly, P.w + 6, 11);
-    g.fillStyle = P.col; g.fillText(P.t, P.sx, P.ly + 8.5);
+    /* UI SEVEN (rule 506): a fortress whose bosses' work waits for his name carries the phone's red padlock and the FOLLOWERS after
+       its name, inside the same plate (its room counted where the plate was made; BohemiaMaterials.plateLockDraw) */
+    var __tx = P.lock ? P.sx - P.lock.w / 2 : P.sx;
+    g.fillStyle = P.col; g.fillText(P.t, __tx, P.ly + 8.5);
+    if (P.lock && BohemiaMaterials.plateLockDraw(g, P, __tx)) try { (MAP_DREW.locks = MAP_DREW.locks || {})[P.t] = P.lock.need; } catch (_e) {}
     /* __LOOK_BEFORE_YOU_FIGHT__: a party's plate carries its skulls after the words */
     if (P.sk) { var __tw = g.measureText(P.t).width, __kx = P.sx + __tw / 2 + 4; for (var __s = 0; __s < P.sk; __s++) mapSkull(Math.round(__kx + __s * 8), Math.round(P.ly + 2), P.col); }
     /* AND A LEADER BACK TO THE GROUND IT NAMES, once it has been nudged. */
@@ -50236,6 +50247,7 @@ function renderCity(){
           g.font = '700 9px ' + FACE('casing');
           g.textAlign = 'center';
           var __w = g.measureText(__t).width;
+          var __lk = window.BohemiaMaterials && BohemiaMaterials.plateLock ? BohemiaMaterials.plateLock(townBosses(__n), g) : null; if (__lk) __w += __lk.w;   /* UI SEVEN (rule 506): the bosses' padlock rides the plate */
           /* __THE_FIRST_TAP_GOES_SOMEWHERE__ (RUN 10/23, TUNING's change 2d): A TOWN'S NAME SITS ON THE GROUND, at its
              gate, under the people standing there. It floated 40 px over the building, in the air over the street the
              parties walk, so the word CHURCH sat on a moving patrol and the finger meant for the town walked the crew into
@@ -50250,7 +50262,7 @@ function renderCity(){
           try { MAP_TOWN_HIT[MAP_TOWN_HIT.length - 1].plate = { x: __lx, y: __ly, w: __w + 6, h: 11 }; } catch (_e) {}
           /* __THE_ICONS_ARE_THE_GAME'S_OWN_ART__: the plate is PAINTED LATER, after the
              parties, so a crew walking past a town can never stand on its name. */
-          MAP_PLATES.push({ t:__t, lx:__lx, ly:__ly, w:__w, col:__col, sx:__p.sx, cy:__cy, r:__r });
+          MAP_PLATES.push({ t:__t, lx:__lx, ly:__ly, w:__w, col:__col, sx:__p.sx, cy:__cy, r:__r, lock:__lk });
           g.textAlign = 'start';
         }
       }

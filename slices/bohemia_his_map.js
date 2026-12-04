@@ -751,6 +751,8 @@
     if (cl) { var cle = document.createElement('div'); cle.dataset.k = 'clock'; cle.style.cssText = 'margin:0 2px 6px;color:#e8dcc0;opacity:0.85;max-width:260px;line-height:1.35';
       cle.textContent = (tw ? '' : String(vn).toUpperCase() + ': ') + cl; MENU.appendChild(cle); }
     try { var jl = vn && root.townJobsLine ? root.townJobsLine(vn) : ''; if (jl) { var jc = document.createElement('div'); jc.dataset.k = 'jobs'; jc.style.cssText = 'margin:-3px 2px 6px;color:#e8dcc0;max-width:260px;line-height:1.35'; jc.textContent = (tw || cl ? '' : String(vn).toUpperCase() + ': ') + jl; MENU.appendChild(jc); } } catch (e) {}   /* (8) JOBS 3 __THE_ROUND_OF_THE_TOWNS__ (rule 504(d)): its board, how many and when the next (the map's townJobsLine); draft */
+    try { var bt0 = root.loopTownAt ? root.loopTownAt(b[0], b[1], 1) : null, bn = bt0 ? bt0.name : vn, bl = bn && root.townBossesLine ? root.townBossesLine(bn) : '';   /* (9) UI SEVEN __THE_BIG_HOUSES_SAY_THEIR_PRICE__ (rule 506): a big place's bosses, been or not: everybody knows who runs a fortress; draft */
+      if (bl) { var bo = document.createElement('div'); bo.dataset.k = 'bosses'; bo.style.cssText = 'margin:-3px 2px 6px;color:#d0745c;max-width:260px;line-height:1.35'; bo.textContent = (MENU.childNodes.length ? '' : String(bn).toUpperCase() + ': ') + bl;   /* the first line names the town */ MENU.appendChild(bo); } } catch (e) {}
     MENU.appendChild(head);
     var rowEl = document.createElement('div'); rowEl.style.cssText = 'display:flex;gap:4px';
     KINDS.forEach(function (k) {

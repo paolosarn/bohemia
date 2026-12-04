@@ -9820,6 +9820,16 @@ GATES = [
      "next; R4 his map's plate says WORK past a read board's turn, a town never visited its bare name; R5 a fortress whose bosses' work waits: "
      "the padlock, the FOLLOWERS in words; R6 a tap says it in words; R7 nothing threw; PLANTED: the marks never painted, the plate deaf to "
      "the board's news. About 2 min a walk", True),
+    ('THE BIG HOUSES SAY THEIR PRICE', ['node', 'gates/the_big_houses_say_their_price_gate.js'],
+     "UI SEVEN gate, 12/4, VAMILY rule 506(b) (Paolo 12/1: 'you can't even get their quest until your renown, your clout, is at a certain "
+     "level... the important people don't think you're important enough to even talk to you'): one reading of the board's own CLOUT price "
+     "(slices/bohemia_ui_materials.js bigHouse over JOBS' BohemiaBoardShelf.waits). On the demo upright and on its side and the alpha "
+     "upright: B1 every fortress says the board's own number, every town and camp none; B2 standing at a fortress its map plate carries "
+     "the red padlock and the number, at a town none; B3 a held finger on a fortress says THE BOSSES TALK AT n FOLLOWERS; B4 in a fortress "
+     "the phone's padlock and its tap say it; B5 a fortress's board: the bosses' man in its top row (his face, his name FOR THE BOSSES, the "
+     "refusal in his mouth), the label with the padlock; a town's board no man; B6 his FOLLOWERS grow to each number: the price moves on, "
+     "past the last the padlock and the man are gone; B7 nothing threw; PLANTED: bigHouse null and the man nobody (B1, B2, B5 red). "
+     "About 3 min a walk", True),
     ('ONE DOOR, ONE GROW', ['node', 'gates/one_door_one_grow_gate.js'],
      "UI SIX gate, 12/2, ask row 779 (FOUND BY FIXES 4 11/27: 'the end screen grows in twice, and the first is never seen'): the pop "
      "layer's 'end screen' row defers to MOTION's door (__ONE_DOOR_ONE_GROW__). On the demo upright and on its side and the alpha upright, "

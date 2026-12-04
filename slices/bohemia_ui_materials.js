@@ -3384,10 +3384,52 @@
   }
   /* ==== /__THE_ROUND_OF_THE_TOWNS__ ==== */
 
+  /* ==== __THE_BIG_HOUSES_SAY_THEIR_PRICE__ (UI SEVEN, 12/4/26; VAMILY rule 506(b), Paolo 12/1: 'the biggest, most important cities,
+     the castle cities... you can't even get their quest until your renown, your clout, is at a certain level... You can still pull up
+     to the city, do everything else, but you're not getting their quest because the important people don't think you're important
+     enough to even talk to you'). MEASURED on main cb6701e27: a fortress's bosses' price read only inside the town (the phone's
+     padlock, the board's orange label); on the map, where he plans his round, nothing said a big place would turn him away. JOBS 4
+     (12/4zb, the same hour) put the refusal in the board keeper's mouth at the root. NOW ONE READING, here (rule 495(b): the pages
+     only call it), of the board's own CLOUT needs and words (JOBS' module, BohemiaBoardShelf.waits over records/target/bb/
+     job_clout.json; no number and no sentence copied):
+       bigHouse(name, tier, day)   {need, have, word, shut, line} for a FORTRESS whose bosses' work waits for his FOLLOWERS, else null (small towns
+                                   serve anybody, 506(b)); asked of every plate every frame, so kept per day and per FOLLOWERS count
+       bigHouseLine(b)             the board's own words, for the held finger and the phone's tap: 'THE BOSSES TALK AT 1050 FOLLOWERS · YOU HAVE 0'
+       plateLock(b, g)             the map plate's padlock: the room it takes at the plate's font; plateLockDraw paints the phone's own
+                                   red padlock and the number after the name, inside the same plate
+       lockLabel(label)            the board's label at a fortress wears the same padlock (the refusal is the board keeper's, JOBS 4)
+     Draft words (rule 454(a)). ==== */
+  var BIG = { key: '', map: {} };
+  function upper(n) { try { return window[n] || (window.parent && window.parent !== window ? window.parent[n] : null) || null; } catch (e) { return window[n] || null; } }
+  function bigHouse(name, tier, day) {
+    try { var SH = upper('BohemiaBoardShelf'), R = upper('BohemiaRenown'); if (!name || tier !== 'fortress' || !SH || !SH.ready() || !SH.waits || !R) return null;
+      var have = R.score(), k = (day | 0) + ':' + have; if (BIG.key !== k) BIG = { key: k, map: {} };
+      if (Object.prototype.hasOwnProperty.call(BIG.map, name)) return BIG.map[name];
+      var W = SH.waits(name, tier, day | 0);
+      return (BIG.map[name] = W && W.need ? { need: W.need | 0, have: W.have | 0, word: R.WORD || 'FOLLOWERS', shut: !!W.shut, line: (W.words && W.words.line_shut) || null } : null); } catch (e) { return null; }
+  }
+  /* the board's own line (JOBS 4's words.line_shut in job_clout.json, under a big house's board), so the map, the finger, the phone and
+     the board say one sentence */
+  function bigHouseLine(b) { return b ? String(b.line || 'THE BOSSES TALK AT {need} {word} · YOU HAVE {have}').replace('{need}', b.need).replace('{word}', b.word).replace('{have}', b.have) : ''; }   /* draft:true */
+  /* 4 px, the padlock's 6 with its shade, 2 px, the number: the plate's 3 px either side stays even */
+  function plateLock(b, g) { if (!b) return null; var t = String(b.need); return { need: b.need, t: t, w: 12 + (g ? g.measureText(t).width : t.length * 6) }; }
+  /* the plate's text is drawn centred at tx (left of the plate's middle by half the padlock's room); the padlock and number after it */
+  function plateLockDraw(g, P, tx) {
+    if (!g || !P || !P.lock) return false;
+    var x = Math.round(tx + g.measureText(P.t).width / 2 + 4), ink = ROUND_INK.lock, al = g.textAlign;
+    roundMark(g, 'lock', x, Math.round(P.ly + 2), ink, 1);
+    g.textAlign = 'start'; g.fillStyle = ink; g.fillText(P.lock.t, x + 8, P.ly + 8.5); g.textAlign = al;
+    return true;
+  }
+  /* the board's own label ('MORE WORK HERE AT 250 FOLLOWERS') wears the phone's red padlock, where it stands */
+  function lockLabel(label) { if (!label || label.querySelector('img.lk')) return label; var im = document.createElement('img'); im.className = 'lk'; im.alt = ''; im.src = roundSvg('lock', ROUND_INK.lock); label.insertBefore(im, label.firstChild); return label; }
+  /* ==== /__THE_BIG_HOUSES_SAY_THEIR_PRICE__ ==== */
+
   window.BohemiaMaterials = { apply: apply, kit: kit, KIT: KIT, dressKit: dressKit, partyPlate: partyPlate, ten: TEN, cardboard: cardboard, tape: tape, receipt: receipt, glass: glass, cardedge: cardedge, mark: mark, SKIN: SKIN,
     startScreen: startScreen, dressFrontDoor: dressFrontDoor, frontJustTheFont: frontJustTheFont, groundBare: groundBare, settleTag: settleTag, dressSettlement: dressSettlement,
     itemIcon: itemIcon, itemFromRow: itemFromRow, statIcon: statIcon, STAT_ICONS: STAT_ICONS, SIX: SIX, packIcon: packIcon, supplyCounts: supplyCounts, OBJECTS: OBJECTS, supplyIcon: supplyIcon, dressMapBar: dressMapBar, topBar: topBar, topBarFacts: tbFacts, hudParts: hudParts, hudScreen: function () { return HUD.screen; }, hudNoteOpen: hudNoteOpen, fightNoTop: fightNoTop, dressPhone: dressPhone, dressRoster: dressRoster, dressPosts: dressPosts, drawStars: drawStars, stars: stars,
     roundMark: roundMark, roundSvg: roundSvg, ROUND_GLYPH: ROUND_GLYPH, ROUND_INK: ROUND_INK,
+    bigHouse: bigHouse, bigHouseLine: bigHouseLine, plateLock: plateLock, plateLockDraw: plateLockDraw, lockLabel: lockLabel,
     hitRead: hitRead, hitReadPlace: hitReadPlace, hitChanceOnButton: hitChanceOnButton, HIT: HIT, bleed: bleed, bloodStage: bloodStage, bloodStageOf: bloodStageOf, bloodHoles: bloodHoles, BLOOD: BLOOD };
   /* __ONE_PHONE__ (UI TWO, 10/26, rules 212 and 213): the phone is its own file, slices/bohemia_phone.js; every page that wears
      this HUD loads it, the topmost page of the game draws it once, and every page answers BOH_PHONE_RECT() */

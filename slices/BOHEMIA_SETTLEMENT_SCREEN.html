@@ -126,6 +126,8 @@ html body #sheet.hside.hstation .hlook,html body #sheet.hside.hstation .hpaint,h
 .act em{font-style:normal;color:var(--gold);white-space:nowrap}
 .slots{margin-top:10px;color:var(--dim);font-size:12px}
 .slots.waits{color:#c98a6a;letter-spacing:.6px;margin-top:6px}   /* JOBS 11/18 __THE_BIG_WORK_WAITS_FOR_A_NAME__ */
+/* UI SEVEN 12/4 (rule 506): a fortress's label wears the red padlock (bohemia_ui_materials.js lockLabel) */
+.slots.waits .lk{width:8px;height:12px;margin-right:5px;vertical-align:-1px;image-rendering:pixelated}
 .slots.clock{color:var(--ink);letter-spacing:.6px;margin-top:6px}   /* JOBS 3 12/1 __THE_ROUND_OF_THE_TOWNS__: when the next work comes */
 .slots.clock b{color:var(--gold);font-weight:700}
 .slots.bar{letter-spacing:.6px;margin-top:6px;max-width:340px}   /* JOBS 11/20 __THE_TOWNS_BAR_ON_ITS_BOARD__: the arrival card's own look */
@@ -6578,7 +6580,7 @@ function openB(k, line){
         body.appendChild(bl); } }catch(e){}   /* draft */
     try{ var WN = WS;   /* JOBS 11/18 __THE_BIG_WORK_WAITS_FOR_A_NAME__: the CLOUT that opens more of this board's work, said in numbers */
       if(WN && WN.need){ var wn = document.createElement('div'), FW = (window.BohemiaRenown && BohemiaRenown.WORD) || 'FOLLOWERS'; wn.className = 'slots waits' + (WN.shut ? ' shut' : '');
-        wn.textContent = (WN.shut && WN.words && WN.words.line_shut) ? String(WN.words.line_shut).replace('{need}', WN.need).replace('{word}', FW).replace('{have}', WN.have | 0) : 'MORE WORK HERE AT ' + WN.need + ' ' + FW + ' \u00b7 YOU HAVE ' + (WN.have | 0); body.appendChild(wn); } }catch(e){}   /* draft; JOBS 2 11/22 __CLOUT_IS_FOLLOWERS__: the count's own word (rule 470(b)) */
+        wn.textContent = (WN.shut && WN.words && WN.words.line_shut) ? String(WN.words.line_shut).replace('{need}', WN.need).replace('{word}', FW).replace('{have}', WN.have | 0) : 'MORE WORK HERE AT ' + WN.need + ' ' + FW + ' \u00b7 YOU HAVE ' + (WN.have | 0); if(S.place.tier === 'fortress' && window.BohemiaMaterials && BohemiaMaterials.lockLabel) BohemiaMaterials.lockLabel(wn); body.appendChild(wn); } }catch(e){}   /* draft; JOBS 2 11/22 __CLOUT_IS_FOLLOWERS__: the count's own word (rule 470(b)); UI SEVEN 12/4 (rule 506): at a fortress the label wears the phone's and the map's red padlock */
     try{ if(CK && TCk){ var cl = document.createElement('div'); cl.className = 'slots clock'; cl.dataset.clock = CK.ranOut ? 'none' : (CK.next != null && CK.next <= CK.turn ? 'next' : 'turn');   /* __THE_ROUND_OF_THE_TOWNS__ */
         var txt = CK.ranOut ? TCk.say('none_left', CK.next) : (CK.next != null && CK.next <= CK.turn) ? TCk.say('next_job', CK.next) : TCk.say('new_board', CK.turn);
         if(isNew && !CK.ranOut){ var nb = document.createElement('b'); nb.textContent = TCk.say('new_since'); cl.appendChild(nb); cl.appendChild(document.createTextNode(' \u00b7 ')); }
