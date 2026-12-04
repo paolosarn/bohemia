@@ -11,7 +11,7 @@
    THE FIGHT is slices/BOHEMIA_FIGHT.html's own rules and brain on both sides (AUTO), seeded (tools/bohemia_tuning_the_whole_grid.js).
 
    node tools/bohemia_bestiary_seven_bench.js --co a.json[,b.json] --day 50 [--asks job1,job2,job3,road] [--factions brigands,bears]
-        [--n 20] [--dif 0] [--dress 50] [--over 1] [--count 14] [--json out.json]
+        [--n 20] [--dif 0] [--dress 50] [--over 1] [--count 14] [--dist 0] [--json out.json]
    --dress/--over/--count override what the map asked (to find where a cliff is); the row says so.
    Nothing in the game reads this; every number is the game as it is.
    ========================================================================== */
@@ -42,12 +42,12 @@ const ARM = (() => { const a = J('records/target/bb/armor.json'), m = {}; ['head
 /* slices/bohemia_job_kinds.js companyStrength(), its rows (the 12 strongest, 10 + 2 a level, kit_per_armour a point of armour) */
 function companyStrength(men) {
   const R = PM.roster_strength.value;
-  const s = men.map(m => R.per_man + R.per_level * (m.level - 1) + (+R.kit_per_armour || 0) * ((ARM[m.gear.head] || 0) + (ARM[m.gear.body] || 0))).sort((a, b) => b - a).slice(0, R.strongest);
+  const s = men.map(m => R.per_man + R.per_level * (m.level - 1) + (+R.kit_per_armour || 0) * ((ARM[(m.gear || {}).head] || 0) + (ARM[(m.gear || {}).body] || 0))).sort((a, b) => b - a).slice(0, R.strongest);
   return { strength: +s.reduce((t, v) => t + v, 0).toFixed(1), counted: s.length };
 }
 function mapFor(men, day, dif) { return mapAt(companyStrength(men), men.length, day, dif); }
 /* the page's partyMath on a company read as { strength, counted } (what the map's roster read hands it), his crew of n men */
-function mapAt(cs, n, day, dif) {
+function mapAt(cs, n, day, dif, dist) {
   const ctx = { Math, JSON, Object, Array, String, Number, isNaN, parseInt, parseFloat, console };
   ctx.window = ctx; vm.createContext(ctx);
   vm.runInContext(STANDS, ctx);
@@ -56,7 +56,7 @@ function mapAt(cs, n, day, dif) {
   ctx.partyRosterStrength = () => cs.strength;
   ctx.partyDays = () => Math.max(1, Math.min(PM.day_cap.value || 100, day));
   ctx.partyDifficulty = () => dif;
-  ctx.partyTownDistance = () => 0;
+  ctx.partyTownDistance = () => dist != null ? +dist : +arg('--dist', 0);   /* BESTIARY 8: a road crew out from a town (blocks; the map's per_block_from_town) */
   ctx.crewCount = () => n;
   ctx.loopDay = () => day;
   ctx.partyWord = () => '';

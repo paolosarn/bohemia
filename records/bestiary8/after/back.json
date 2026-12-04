@@ -1,0 +1,388 @@
+{
+ "day": 40,
+ "clout": 500,
+ "company": "crew5_L8_late.json",
+ "loss": [
+  {
+   "label": "the shakedown card",
+   "fired": {
+    "card": "scavenger_shakedown"
+   },
+   "still": false,
+   "bell": {
+    "them": 10,
+    "mine": 5,
+    "kinds": {
+     "brigand_leader": 1,
+     "brigand_marauder": 3,
+     "brigand_marksman": 3,
+     "brigand_poacher": 1,
+     "brigand_raider": 1,
+     "brigand_thug": 1
+    },
+    "dress": 67,
+    "theirHp": 831,
+    "myHp": "99/99 88/88 114/114 85/85 95/95"
+   },
+   "bellPic": "03_the_shakedown_card_at_the_bell.png",
+   "result": "won",
+   "lost": {
+    "dead": 1,
+    "down": 2,
+    "fled": 0
+   }
+  },
+  {
+   "label": "the toll crew card, his men standing still",
+   "fired": {
+    "card": "toll_crew"
+   },
+   "still": true,
+   "bell": {
+    "them": 8,
+    "mine": 4,
+    "kinds": {
+     "brigand_leader": 1,
+     "brigand_thug": 3,
+     "brigand_poacher": 1,
+     "brigand_marksman": 2,
+     "brigand_raider": 1
+    },
+    "dress": 67,
+    "theirHp": 515,
+    "myHp": "99/99 114/114 4/83 4/93"
+   },
+   "bellPic": "05_the_toll_crew_card_his_men_standing_still_at_the_b.png",
+   "result": "lost",
+   "lost": {
+    "dead": 1,
+    "down": 3,
+    "fled": 0
+   }
+  }
+ ],
+ "woke": {
+  "town": "Anarchists",
+  "at": [
+   36,
+   17
+  ],
+  "taken": [
+   "RAUL",
+   "TITO"
+  ],
+  "job": "rescue-40-18934",
+  "said": "The road crew keep the field. Somebody drags you to the nearest town. The road crew have your men and your gear. RAUL, TITO are still alive. Go get them.",
+  "glass": {
+   "buttons": [
+    "@tran.eth.radiothank you Nig",
+    "PLAY2x",
+    "HEAL",
+    "CREW",
+    "RELATIONS",
+    "SETTINGS"
+   ],
+   "said": [
+    "The road crew keep the field. Somebody drags you to the nearest town. The road crew have your men and your gear. RAUL, T"
+   ]
+  }
+ },
+ "after": {
+  "men": 1,
+  "strength": {
+   "strength": 28.2,
+   "levels": 24,
+   "kit": 4.2,
+   "men": 1,
+   "counted": 1,
+   "armourRead": true
+  },
+  "asks": [
+   {
+    "skulls": 1,
+    "count": 3,
+    "dress": 21
+   },
+   {
+    "skulls": 2,
+    "count": 5,
+    "dress": 21
+   },
+   {
+    "skulls": 3,
+    "count": 5,
+    "dress": 21
+   },
+   {
+    "road": true,
+    "count": 6,
+    "dress": 40,
+    "line": {
+     "stands": 1.22,
+     "comes": 1.72
+    }
+   }
+  ],
+  "you": {
+   "hpMax": 99,
+   "hp": 26
+  },
+  "batteries": 303,
+  "day": 40,
+  "min": 720,
+  "held": [
+   {
+    "id": "rescue-40-18934",
+    "title": "Get your men back from The road crew",
+    "skulls": 1,
+    "rescue": true,
+    "at": {
+     "x": 30,
+     "y": 21
+    }
+   }
+  ],
+  "taken": [
+   "RAUL",
+   "TITO"
+  ],
+  "town": null
+ },
+ "back": [
+  {
+   "label": "the rescue, try 1 at once",
+   "fired": {
+    "job": "rescue-40-18934",
+    "at": {
+     "x": 30,
+     "y": 21
+    }
+   },
+   "still": false,
+   "bell": {
+    "them": 3,
+    "mine": 1,
+    "kinds": {
+     "brigand_poacher": 1,
+     "brigand_thug": 2
+    },
+    "dress": 21,
+    "theirHp": 165,
+    "myHp": "26/99"
+   },
+   "bellPic": "08_the_rescue_try_1_at_once_at_the_bell.png",
+   "result": "won",
+   "lost": {
+    "dead": 0,
+    "down": 0,
+    "fled": 0
+   },
+   "rest": 0,
+   "now": {
+    "men": 1,
+    "strength": {
+     "strength": 28.2,
+     "levels": 24,
+     "kit": 4.2,
+     "men": 1,
+     "counted": 1,
+     "armourRead": true
+    },
+    "asks": [
+     {
+      "skulls": 1,
+      "count": 3,
+      "dress": 21
+     },
+     {
+      "skulls": 2,
+      "count": 5,
+      "dress": 21
+     },
+     {
+      "skulls": 3,
+      "count": 5,
+      "dress": 21
+     },
+     {
+      "road": true,
+      "count": 6,
+      "dress": 40,
+      "line": {
+       "stands": 1.22,
+       "comes": 1.72
+      }
+     }
+    ],
+    "you": {
+     "hpMax": 99,
+     "hp": 26
+    },
+    "batteries": 303,
+    "day": 40,
+    "min": 720,
+    "held": [
+     {
+      "id": "rescue-40-18934",
+      "title": "Get your men back from The road crew",
+      "skulls": 1,
+      "rescue": true,
+      "at": {
+       "x": 30,
+       "y": 21
+      }
+     }
+    ],
+    "taken": [
+     "RAUL",
+     "TITO"
+    ],
+    "town": null
+   }
+  },
+  {
+   "try": 2,
+   "rest": 24,
+   "now": {
+    "men": 3,
+    "strength": {
+     "strength": 84.6,
+     "levels": 72,
+     "kit": 12.6,
+     "men": 3,
+     "counted": 3,
+     "armourRead": true
+    },
+    "asks": [
+     {
+      "skulls": 1,
+      "count": 3,
+      "dress": 82
+     },
+     {
+      "skulls": 2,
+      "count": 5,
+      "dress": 82
+     },
+     {
+      "skulls": 3,
+      "count": 6,
+      "dress": 82
+     },
+     {
+      "road": true,
+      "count": 7,
+      "dress": 51,
+      "line": {
+       "stands": 3.24,
+       "comes": 4.58
+      }
+     }
+    ],
+    "you": {
+     "hpMax": 99,
+     "hp": 99
+    },
+    "batteries": 299,
+    "day": 41,
+    "min": -120,
+    "held": [],
+    "taken": [],
+    "town": null
+   },
+   "done": "no rescue job held: his men are back"
+  }
+ ],
+ "before": {
+  "men": 5,
+  "strength": {
+   "strength": 141,
+   "levels": 120,
+   "kit": 21,
+   "men": 5,
+   "counted": 5,
+   "armourRead": true
+  },
+  "asks": [
+   {
+    "skulls": 1,
+    "count": 5,
+    "dress": 90
+   },
+   {
+    "skulls": 2,
+    "count": 8,
+    "dress": 90
+   },
+   {
+    "skulls": 3,
+    "count": 9,
+    "dress": 90
+   },
+   {
+    "road": true,
+    "count": 7,
+    "dress": 89,
+    "line": {
+     "stands": 5.1,
+     "comes": 7.22
+    }
+   }
+  ],
+  "you": null,
+  "batteries": 290,
+  "day": 40,
+  "min": 360,
+  "held": [],
+  "taken": [],
+  "town": null
+ },
+ "end": {
+  "men": 3,
+  "strength": {
+   "strength": 84.6,
+   "levels": 72,
+   "kit": 12.6,
+   "men": 3,
+   "counted": 3,
+   "armourRead": true
+  },
+  "asks": [
+   {
+    "skulls": 1,
+    "count": 3,
+    "dress": 82
+   },
+   {
+    "skulls": 2,
+    "count": 5,
+    "dress": 82
+   },
+   {
+    "skulls": 3,
+    "count": 6,
+    "dress": 82
+   },
+   {
+    "road": true,
+    "count": 7,
+    "dress": 51,
+    "line": {
+     "stands": 3.24,
+     "comes": 4.58
+    }
+   }
+  ],
+  "you": {
+   "hpMax": 99,
+   "hp": 99
+  },
+  "batteries": 299,
+  "day": 41,
+  "min": -120,
+  "held": [],
+  "taken": [],
+  "town": null
+ },
+ "errs": []
+}

@@ -8728,7 +8728,13 @@ GATES = [
      "on the bare purse lose their first fight, wake in town by the game's rules (the dead dead, the down taken, the batteries kept), "
      "hire the post's cheapest, get their men back and take a one-skull job: R1 every first fight lost; R2 every seed wins a paid job "
      "without a reload inside six tries; R3 the batteries never under zero; R4 inside ten map days. green at registration, 4/0 "
-     "(48 of 48 at 24 seeds), about 25 s", False),
+     "(48 of 48 at 24 seeds), about 25 s. BESTIARY 8 12/4 (ask row 864, EYES 4: 'after one lost road card the five-man company is ONE man "
+     "for a month and loses 4 fights in a row'): THE ROAD BACK FROM A LOST CARD, on the map's own party math read out of the page "
+     "(tools/bohemia_bestiary_seven_bench.js mapAt) and five killers of level 8 on day 40: M1 one budget a band (the road's crew out from "
+     "a town grows in men and falls in kit, never both); M2 the floor's men are the floor's kinds (the man left alone wins his one-skull "
+     "job 70 in 100 or better at his full blood); M3 the crew that took his men is who he goes back for (party.who: never rolled into "
+     "another faction or animals); M4 the road back from a lost card, alone and hiring, inside six tries and ten days. 8/0 at "
+     "registration; main 52bceb697 reads M1 M2 M3 red (10 men in day-90 kit; 31 in 100; bulls, hogs, the House); about 2 min", False),
     ('THE PAY FOLLOWS THE MEN (demo)', ['node', 'gates/the_pay_follows_the_men_gate.js', 'demo', 'phone_portrait'],
      "ECONOMY FIVE gate: THE REAL PAGE (demo | alpha [phone_portrait | phone_landscape]): P1 twelve men of level seven are paid more than "
      "three for the same killing job on the phone's board, the engine's number, a walk the same; P2 the town's board by real taps says "

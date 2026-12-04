@@ -1801,6 +1801,29 @@ const FIGHT = (function () {
     const d = Math.min(T.day_cap, (days || 1) + (T.difficulty_days[difficulty || 0] || 0));
     return T.phases.filter(function (ph) { return ph.from_day <= d; }).pop().name;
   }
+  /* THE DAYS BRING THE KINDS A FEW AT A TIME (BESTIARY 8 12/4, BESTIARY 7's NEXT (1), VAMILY rules 500, 499(h)). MEASURED (the live fight,
+     both sides on AUTO, tools/bohemia_bestiary_seven_bench.js --dress): eight men of level 7 against the same 12 brigands won 100 in 100 dressed
+     for day 59 and 58 dressed for day 60 (3.9 men down, was 0.2): the band was drawn from the middle mix on day 59 and the late mix on day 60,
+     marauders 1 in 11 to 3 in 10 and a leader, all in one day; the same step at day 20 (three men of level 3: 100 on day 19, 67 on day 20).
+     Kept at day 60 with the middle mix, the eight won 100 again: the mix was the step. Battle Brothers has no such day: 'Later, Raiders
+     become more common, ranged attackers appear... armored Marauders can spawn. In the late game you will usually see a Brigand Leader'
+     (bb_all/0299_Brigands.txt); its band is bought from the spawn list by its budget (bb_all/0827_Game Guide.txt L238), so its kinds move a
+     template at a time. NOW a phase's day stays its gate (nothing of it comes before its day: the wiki's gates, the why of ours.enemy_tiers)
+     and from that day its kinds come in over the phase's blend_days days while the earlier phase's go out (each mix as shares, so a mix of
+     ten and one of eleven weigh alike); a phase with no blend_days comes whole on its day (the first week's thugs, rule 120(a)). The mix a
+     band is drawn from, its thinning (phaseWorth) and the job reader's roll all read it here. */
+  function tierMix(f, days, difficulty) {
+    const T = R('ours.enemy_tiers'), M = T.mix[f || 'brigands'] || {};
+    const d = Math.min(T.day_cap, (days || 1) + (T.difficulty_days[difficulty || 0] || 0));
+    let i = 0; T.phases.forEach(function (ph, j) { if (ph.from_day <= d) i = j; });
+    const ph = T.phases[i], b = M[ph.name], a = i > 0 ? M[T.phases[i - 1].name] : null, W = +ph.blend_days || 0;
+    const t = W > 0 && a && b ? Math.min(1, (d - ph.from_day + 1) / (W + 1)) : 1;
+    if (t >= 1 || !a || !b) return b;
+    const sum = function (m) { let s = 0; Object.keys(m).forEach(function (k) { s += Math.max(0, m[k]); }); return s || 1; }, sa = sum(a), sb = sum(b), out = {};
+    Object.keys(b).forEach(function (k) { out[k] = t * Math.max(0, b[k]) / sb; });
+    Object.keys(a).forEach(function (k) { out[k] = (out[k] || 0) + (1 - t) * Math.max(0, a[k]) / sa; });
+    return out;
+  }
   /* THE GIANTS ARE ONE, AND A CARD'S PEOPLE ARE PEOPLE (BESTIARY 7 12/4, VAMILY rules 502(b), 500, 499(h); the coordinator's job 'five men
      lose to two bears'; EYES 2 and EYES 3, ask rows 825 and 836). MEASURED: the shakedown's card (one desperate man with a pipe) dealt five
      men of level 8 three short-faced bears on the alpha and all five went down; the bounty squad came as five bulls; twelve killers met six
@@ -1813,12 +1836,12 @@ const FIGHT = (function () {
   /* the thinning a band of faction f takes (count_scale, following the phase): what the math wanted (p.count x p.over) and how many of f that is */
   function thinOf(p, f) {
     const T = R('ours.enemy_tiers'), phase = tierPhase(p.days, p.difficulty), csc0 = (T.count_scale || {})[f];
-    const csc = csc0 ? csc0 * phaseWorth(f, phase) : csc0, want = p.count * Math.max(1, +p.over || 1);
+    const csc = csc0 ? csc0 * phaseWorth(f, p) : csc0, want = p.count * Math.max(1, +p.over || 1);
     return { phase: phase, csc: csc, want: want, of: csc ? want * csc : want };
   }
   function partyFor(p) {
     ownEnemies();
-    const T = R('ours.enemy_tiers'), phase = tierPhase(p.days, p.difficulty), raw = T.mix[p.faction || 'brigands'][phase];
+    const T = R('ours.enemy_tiers'), phase = tierPhase(p.days, p.difficulty), raw = tierMix(p.faction || 'brigands', p.days, p.difficulty);
     /* THE ACT WEIGHS EVERY KIND (rule 134(b), ours.act_weights): the mix times the kind's weight in the act the fight is told */
     const AW = R('ours.act_weights'), act = Math.max(1, Math.min(AW.acts, p.act || S.act || 1)), mix = {};
     /* SIZED TO THE CREW (COMBAT [bestiary], rule 133; ours.enemy_tiers.count_scale): a tougher faction fields fewer for the same count */
@@ -1870,11 +1893,13 @@ const FIGHT = (function () {
      House man wore armour 20-60 / 40-80 where the wiki's footman wears 80-230 / 115-150. Now each lightened stat moves toward its wiki row
      by the band's phase (numbers.kit_tier.by_phase: none early, halfway in the middle, the wiki's own soldier late): no number is typed,
      the act's and the wiki's are the two ends. A range moves end by end. No die. */
-  function mixXp(f, ph) { const M = (R('ours.enemy_tiers').mix[f] || {})[ph] || {}; let t = 0, x = 0; Object.keys(M).forEach(function (k) { if (M[k] > 0) { t += M[k]; x += M[k] * xpOf(k); } }); return t ? x / t : 0; }
-  function phaseWorth(f, phase) {
+  function mixXpOf(M) { M = M || {}; let t = 0, x = 0; Object.keys(M).forEach(function (k) { if (M[k] > 0) { t += M[k]; x += M[k] * xpOf(k); } }); return t ? x / t : 0; }
+  function mixXp(f, ph) { return mixXpOf((R('ours.enemy_tiers').mix[f] || {})[ph]); }
+  /* p: the band ({ days, difficulty }); its mixes on its day (tierMix), so the thinning moves with the kinds a day at a time */
+  function phaseWorth(f, p) {
     const N = DB.newEnemies && DB.newEnemies.numbers, ref = N && N.kit_tier ? NEW('kit_tier').thinning_follows : null; if (!ref || ref === f) return 1;
-    const PH = R('ours.enemy_tiers').phases.map(function (x) { return x.name; }), own0 = PH.map(function (ph) { return mixXp(f, ph); }).filter(Boolean)[0], own = mixXp(f, phase);
-    const r0 = mixXp(ref, PH[0]), r = mixXp(ref, phase);
+    const PH = R('ours.enemy_tiers').phases.map(function (x) { return x.name; }), own0 = PH.map(function (ph) { return mixXp(f, ph); }).filter(Boolean)[0], own = mixXpOf(tierMix(f, p.days, p.difficulty));
+    const r0 = mixXp(ref, PH[0]), r = mixXpOf(tierMix(ref, p.days, p.difficulty));
     return own0 && own && r0 && r ? (r / r0) / (own / own0) : 1;
   }
   function kitTier(r) {
@@ -2828,6 +2853,7 @@ const FIGHT = (function () {
     const p = opts.party, rf = R('ours.road_factions');
     if (!p || Array.isArray(p) || !p.count || (p.faction || rf.from) !== rf.from || (opts.met || 0) < rf.after_fights) return opts;
     if (Array.isArray(p.band) && p.band.length) return opts;   /* WORLD (rule 208(e)): the road's faction was rolled with the band; never twice */
+    if (p.who) return opts;   /* BESTIARY 8 (ask row 864): a band that is somebody (the crew that took his men, party.who) is met as itself */
     const w = Object.assign({}, rf.by_act[Math.max(1, Math.min(rf.by_act.length, S.act)) - 1]), ks = Object.keys(w);
     /* WHERE AND WHEN (FACTIONS 11/3, bohemia_enemies.json road): the faction that holds the ground he walks walks there district_mult
        times as often; the block watch goes home at night and the water people come out */
@@ -7359,7 +7385,7 @@ const FIGHT = (function () {
     deployMove: deployMove, startFight: startFight, inZone: inZone, /* __THE_DOG_ON_HIS_BELT__ */ fighter: fighter, dogsOut: dogsOut, dogRow: dogRow, dogMoment: dogMoment, menFirst: menFirst, /* __THE_GOOD_TILE__ */ goodTiles: goodTiles, comeAt: comeAt, retreatGuard: retreatGuard, /* __THE_STAFF_PUSH_A_CART__ */ cartFront: cartFront, cartDef: cartDef, staffArms: staffArms, cartTurn: cartTurn, /* __THE_STAFF_FIGHT_TOO__ */ staffZone: staffZone, campPull: campPull, guardsCamp: guardsCamp, staffOut: staffOut, staffTile: function (u) { const G = staffGround(u), mine = friends(u).filter(function (g) { return !g.staff && g.morale !== 'Fleeing'; }); return G ? staffTile(u, u.x, u.y, G, mine, foes(u).filter(function (f) { return f.morale !== 'Fleeing' && !f.decoy; }), staffLineX(mine)) : null; },
     setPull: function (n) { FIGHT_OPTS_PULL = n === null || n === undefined ? null : +n; }, shown: shown, freeze: freeze, thaw: thaw, pieceDef: pieceDef, pieceSrc: pieceSrc, isGraveyard: isGraveyard,
     saveFormation: saveFormation, readFormation: readFormation, forgetFormation: forgetFormation, formationNow: formationNow, FORMATION_KEY: FORMATION_KEY,
-    _t: { /* STAFF 4 (rule 502(d)): the camp's fear of guns, for its gate */ isRanged: isRanged, champNamed: champNamed /* ARMORY 5: a champion's named piece of his own gun, for THE GUNS GROW UP */, staffShotsAt: staffShotsAt, staffGunOf: staffGunOf, cartThreat: cartThreat, dir8Of: dir8Of, reachUp: reachUp, /* STAFF 5: the cart turned to the gun */ neverIdle: neverIdle, reach: reach, nearFoe: nearFoe, actedNow: actedNow, expected: expected, nerve: check /* __EACH_ORIGIN_ITS_OWN__: the morale check, for the origins' gate */, keepsRoof: keepsRoof, holdsRoof: holdsRoof, roofSeen: roofSeen, tightFight: tightFight, bestTurn: bestTurn, inRange: inRange, wornWeight: wornWeight, weightClass: weightClass, walkCap: walkCap, walkLeft: walkLeft, dangerOn: dangerOn, threatReach: threatReach, longChase: longChase, endSpend: endSpend, sparkDanger: sparkDanger, fearsSpark: fearsSpark, sparkHurt: sparkHurt, burnTick: burnTick, byWall: byWall, unitAt: unitAt, hook: hook, hookTarget: hookTarget, hasHook: hasHook, attackAfter: attackAfter, vantage: vantage, chaseRun: chaseRun, worthChase: worthChase, blowWorth: blowWorth, nameFocus: nameFocus, focusOf: focusOf, killOdds: killOdds, deathWorth: deathWorth, threatOf: threatOf, blowsOn: blowsOn, joinFrom: joinFrom, bothHands: bothHands, beginTurn: beginTurn, turnOver: turnOver, moraleCheck: check, rangeMin: rangeMin, rangeLo: rangeLo, pistolShot: pistolShot, dealKit: dealKit, rollShift: rollShift, fall: fall, deathChance: deathChance, cropToParty: cropToParty, ledBy: ledBy, softness: softness, partyFor: partyFor, tierPhase: tierPhase, bandOf: bandOf, bandFor: bandFor, zoneCols: zoneCols, rowsOf: rowsOf, litAt: litAt, darkAt: darkAt, sees: sees, sightBlock: sightBlock, vision: vision, passable: passable, bestTarget: bestTarget, lineOf: lineOf, huntField: huntField, climb: climb, level: level, arche: arche, PK: PK, rangeOf: rangeOf, onSkill: onSkill, whipLanded: whipLanded, lasts: lasts, nimbleShare: nimbleShare, wornRaw: wornRaw, xpShare: xpShare, readCut: readCut, arcsOver: arcsOver, steadyBy: steadyBy, slips: slips, movable: movable, pushes: pushes, daze: daze, dazedMult: dazedMult, bellRings: bellRings, pickLimb: pickLimb, finish: finish, gapShare: gapShare, pullFree: pullFree, digsDeep: digsDeep, winded: winded, spendBreath: spendBreath, attention: attention, bloodUp: bloodUp, breakGuard: breakGuard, sledgeBreaks: sledgeBreaks, lightRag: lightRag, hookDoor: hookDoor, fireAt: fireAt, injure: injure, fatMax: fatMax, coverDef: coverDef,   /* PERKS 4 */ shieldDef: shieldDef, braced: braced, hitTheDeck: hitTheDeck, flatCut: flatCut, getUp: getUp, keepOut: keepOut, doorCover: doorCover, cutBack: cutBack, riposte: riposte, shakeOff: shakeOff, shoutHears: shoutHears, bleedTick: bleedTick, walkedThisTurn: walkedThisTurn, hides: hides, pushTile: pushTile, experience: experience, hitDamage: hitDamage, stepCost: stepCost, curIni: curIni, gearFat: gearFat, skillAP: skillAP, skillFat: skillFat, apply: apply,
+    _t: { /* STAFF 4 (rule 502(d)): the camp's fear of guns, for its gate */ isRanged: isRanged, champNamed: champNamed /* ARMORY 5: a champion's named piece of his own gun, for THE GUNS GROW UP */, staffShotsAt: staffShotsAt, staffGunOf: staffGunOf, cartThreat: cartThreat, dir8Of: dir8Of, reachUp: reachUp, /* STAFF 5: the cart turned to the gun */ neverIdle: neverIdle, reach: reach, nearFoe: nearFoe, actedNow: actedNow, expected: expected, nerve: check /* __EACH_ORIGIN_ITS_OWN__: the morale check, for the origins' gate */, keepsRoof: keepsRoof, holdsRoof: holdsRoof, roofSeen: roofSeen, tightFight: tightFight, bestTurn: bestTurn, inRange: inRange, wornWeight: wornWeight, weightClass: weightClass, walkCap: walkCap, walkLeft: walkLeft, dangerOn: dangerOn, threatReach: threatReach, longChase: longChase, endSpend: endSpend, sparkDanger: sparkDanger, fearsSpark: fearsSpark, sparkHurt: sparkHurt, burnTick: burnTick, byWall: byWall, unitAt: unitAt, hook: hook, hookTarget: hookTarget, hasHook: hasHook, attackAfter: attackAfter, vantage: vantage, chaseRun: chaseRun, worthChase: worthChase, blowWorth: blowWorth, nameFocus: nameFocus, focusOf: focusOf, killOdds: killOdds, deathWorth: deathWorth, threatOf: threatOf, blowsOn: blowsOn, joinFrom: joinFrom, bothHands: bothHands, beginTurn: beginTurn, turnOver: turnOver, moraleCheck: check, rangeMin: rangeMin, rangeLo: rangeLo, pistolShot: pistolShot, dealKit: dealKit, rollShift: rollShift, fall: fall, deathChance: deathChance, cropToParty: cropToParty, ledBy: ledBy, softness: softness, partyFor: partyFor, tierPhase: tierPhase, tierMix: tierMix, bandOf: bandOf, bandFor: bandFor, zoneCols: zoneCols, rowsOf: rowsOf, litAt: litAt, darkAt: darkAt, sees: sees, sightBlock: sightBlock, vision: vision, passable: passable, bestTarget: bestTarget, lineOf: lineOf, huntField: huntField, climb: climb, level: level, arche: arche, PK: PK, rangeOf: rangeOf, onSkill: onSkill, whipLanded: whipLanded, lasts: lasts, nimbleShare: nimbleShare, wornRaw: wornRaw, xpShare: xpShare, readCut: readCut, arcsOver: arcsOver, steadyBy: steadyBy, slips: slips, movable: movable, pushes: pushes, daze: daze, dazedMult: dazedMult, bellRings: bellRings, pickLimb: pickLimb, finish: finish, gapShare: gapShare, pullFree: pullFree, digsDeep: digsDeep, winded: winded, spendBreath: spendBreath, attention: attention, bloodUp: bloodUp, breakGuard: breakGuard, sledgeBreaks: sledgeBreaks, lightRag: lightRag, hookDoor: hookDoor, fireAt: fireAt, injure: injure, fatMax: fatMax, coverDef: coverDef,   /* PERKS 4 */ shieldDef: shieldDef, braced: braced, hitTheDeck: hitTheDeck, flatCut: flatCut, getUp: getUp, keepOut: keepOut, doorCover: doorCover, cutBack: cutBack, riposte: riposte, shakeOff: shakeOff, shoutHears: shoutHears, bleedTick: bleedTick, walkedThisTurn: walkedThisTurn, hides: hides, pushTile: pushTile, experience: experience, hitDamage: hitDamage, stepCost: stepCost, curIni: curIni, gearFat: gearFat, skillAP: skillAP, skillFat: skillFat, apply: apply,
       makeUnit: makeUnit, pickPerks: pickPerks, perksByName: perksByName, perkRow: perkRow, squeezes: squeezes, bleedTick: bleedTick }
   };
 })();

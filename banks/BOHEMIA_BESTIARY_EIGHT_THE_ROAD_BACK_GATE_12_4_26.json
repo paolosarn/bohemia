@@ -1,0 +1,1169 @@
+{
+ "n": 16,
+ "one_skull_pay": 30,
+ "post": [
+  {
+   "id": "brawler",
+   "wage": 13,
+   "price": 15
+  },
+  {
+   "id": "messenger",
+   "wage": 6,
+   "price": 17
+  },
+  {
+   "id": "butcher",
+   "wage": 7,
+   "price": 24
+  }
+ ],
+ "rows": [
+  {
+   "origin": "newcrew",
+   "seed": 7300,
+   "lostFirst": true,
+   "won": true,
+   "tries": 2,
+   "days": 3,
+   "low": 146,
+   "bats": 164,
+   "log": [
+    "lost the first (5 of them), 2 taken",
+    "hired a brawler for 15",
+    "hired a brawler for 15",
+    "got his men back",
+    "won a one-skull job (NaN of them), paid 30"
+   ]
+  },
+  {
+   "origin": "newcrew",
+   "seed": 7317,
+   "lostFirst": true,
+   "won": true,
+   "tries": 2,
+   "days": 3,
+   "low": 146,
+   "bats": 164,
+   "log": [
+    "lost the first (7 of them), 2 taken",
+    "hired a brawler for 15",
+    "hired a brawler for 15",
+    "got his men back",
+    "won a one-skull job (NaN of them), paid 30"
+   ]
+  },
+  {
+   "origin": "newcrew",
+   "seed": 7334,
+   "lostFirst": true,
+   "won": true,
+   "tries": 3,
+   "days": 4,
+   "low": 108,
+   "bats": 120,
+   "log": [
+    "lost the first (7 of them), 2 taken",
+    "hired a brawler for 15",
+    "hired a brawler for 15",
+    "lost the rescue",
+    "hired a brawler for 15",
+    "hired a brawler for 15",
+    "got his men back",
+    "won a one-skull job (NaN of them), paid 30"
+   ]
+  },
+  {
+   "origin": "newcrew",
+   "seed": 7351,
+   "lostFirst": true,
+   "won": true,
+   "tries": 2,
+   "days": 3,
+   "low": 146,
+   "bats": 164,
+   "log": [
+    "lost the first (7 of them), 2 taken",
+    "hired a brawler for 15",
+    "hired a brawler for 15",
+    "got his men back",
+    "won a one-skull job (NaN of them), paid 30"
+   ]
+  },
+  {
+   "origin": "newcrew",
+   "seed": 7368,
+   "lostFirst": true,
+   "won": true,
+   "tries": 2,
+   "days": 3,
+   "low": 148,
+   "bats": 168,
+   "log": [
+    "dead",
+    "lost the first (7 of them), 1 taken",
+    "hired a brawler for 15",
+    "hired a brawler for 15",
+    "got his men back",
+    "won a one-skull job (NaN of them), paid 30"
+   ]
+  },
+  {
+   "origin": "newcrew",
+   "seed": 7385,
+   "lostFirst": true,
+   "won": true,
+   "tries": 2,
+   "days": 3,
+   "low": 146,
+   "bats": 164,
+   "log": [
+    "lost the first (7 of them), 2 taken",
+    "hired a brawler for 15",
+    "hired a brawler for 15",
+    "got his men back",
+    "won a one-skull job (NaN of them), paid 30"
+   ]
+  },
+  {
+   "origin": "newcrew",
+   "seed": 7402,
+   "lostFirst": true,
+   "won": true,
+   "tries": 2,
+   "days": 3,
+   "low": 146,
+   "bats": 164,
+   "log": [
+    "lost the first (7 of them), 2 taken",
+    "hired a brawler for 15",
+    "hired a brawler for 15",
+    "got his men back",
+    "won a one-skull job (NaN of them), paid 30"
+   ]
+  },
+  {
+   "origin": "newcrew",
+   "seed": 7419,
+   "lostFirst": true,
+   "won": true,
+   "tries": 2,
+   "days": 3,
+   "low": 148,
+   "bats": 168,
+   "log": [
+    "dead",
+    "lost the first (5 of them), 1 taken",
+    "hired a brawler for 15",
+    "hired a brawler for 15",
+    "got his men back",
+    "won a one-skull job (NaN of them), paid 30"
+   ]
+  },
+  {
+   "origin": "newcrew",
+   "seed": 7436,
+   "lostFirst": true,
+   "won": true,
+   "tries": 2,
+   "days": 3,
+   "low": 146,
+   "bats": 164,
+   "log": [
+    "lost the first (5 of them), 2 taken",
+    "hired a brawler for 15",
+    "hired a brawler for 15",
+    "got his men back",
+    "won a one-skull job (NaN of them), paid 30"
+   ]
+  },
+  {
+   "origin": "newcrew",
+   "seed": 7453,
+   "lostFirst": true,
+   "won": true,
+   "tries": 2,
+   "days": 3,
+   "low": 148,
+   "bats": 168,
+   "log": [
+    "dead",
+    "lost the first (7 of them), 1 taken",
+    "hired a brawler for 15",
+    "hired a brawler for 15",
+    "got his men back",
+    "won a one-skull job (NaN of them), paid 30"
+   ]
+  },
+  {
+   "origin": "newcrew",
+   "seed": 7470,
+   "lostFirst": true,
+   "won": true,
+   "tries": 2,
+   "days": 3,
+   "low": 146,
+   "bats": 164,
+   "log": [
+    "lost the first (5 of them), 2 taken",
+    "hired a brawler for 15",
+    "hired a brawler for 15",
+    "got his men back",
+    "won a one-skull job (NaN of them), paid 30"
+   ]
+  },
+  {
+   "origin": "newcrew",
+   "seed": 7487,
+   "lostFirst": true,
+   "won": true,
+   "tries": 2,
+   "days": 3,
+   "low": 148,
+   "bats": 168,
+   "log": [
+    "dead",
+    "lost the first (9 of them), 1 taken",
+    "hired a brawler for 15",
+    "hired a brawler for 15",
+    "got his men back",
+    "won a one-skull job (NaN of them), paid 30"
+   ]
+  },
+  {
+   "origin": "newcrew",
+   "seed": 7504,
+   "lostFirst": true,
+   "won": true,
+   "tries": 2,
+   "days": 3,
+   "low": 146,
+   "bats": 164,
+   "log": [
+    "lost the first (7 of them), 2 taken",
+    "hired a brawler for 15",
+    "hired a brawler for 15",
+    "got his men back",
+    "won a one-skull job (NaN of them), paid 30"
+   ]
+  },
+  {
+   "origin": "newcrew",
+   "seed": 7521,
+   "lostFirst": true,
+   "won": true,
+   "tries": 2,
+   "days": 3,
+   "low": 146,
+   "bats": 164,
+   "log": [
+    "lost the first (7 of them), 2 taken",
+    "hired a brawler for 15",
+    "hired a brawler for 15",
+    "got his men back",
+    "won a one-skull job (NaN of them), paid 30"
+   ]
+  },
+  {
+   "origin": "newcrew",
+   "seed": 7538,
+   "lostFirst": true,
+   "won": true,
+   "tries": 1,
+   "days": 2,
+   "low": 158,
+   "bats": 180,
+   "log": [
+    "dead",
+    "dead",
+    "lost the first (7 of them), 0 taken",
+    "hired a brawler for 15",
+    "hired a brawler for 15",
+    "won a one-skull job (NaN of them), paid 30"
+   ]
+  },
+  {
+   "origin": "newcrew",
+   "seed": 7555,
+   "lostFirst": true,
+   "won": true,
+   "tries": 2,
+   "days": 3,
+   "low": 148,
+   "bats": 168,
+   "log": [
+    "dead",
+    "lost the first (5 of them), 1 taken",
+    "hired a brawler for 15",
+    "hired a brawler for 15",
+    "got his men back",
+    "won a one-skull job (NaN of them), paid 30"
+   ]
+  },
+  {
+   "origin": "wolf",
+   "seed": 7305,
+   "lostFirst": true,
+   "won": true,
+   "tries": 2,
+   "days": 3,
+   "low": 71,
+   "bats": 99,
+   "log": [
+    "lost the first (5 of them), 0 taken",
+    "lost a one-skull job",
+    "won a one-skull job (3 of them), paid 30"
+   ]
+  },
+  {
+   "origin": "wolf",
+   "seed": 7322,
+   "lostFirst": true,
+   "won": true,
+   "tries": 1,
+   "days": 2,
+   "low": 73,
+   "bats": 101,
+   "log": [
+    "lost the first (5 of them), 0 taken",
+    "won a one-skull job (3 of them), paid 30"
+   ]
+  },
+  {
+   "origin": "wolf",
+   "seed": 7339,
+   "lostFirst": true,
+   "won": true,
+   "tries": 2,
+   "days": 3,
+   "low": 71,
+   "bats": 99,
+   "log": [
+    "lost the first (7 of them), 0 taken",
+    "lost a one-skull job",
+    "won a one-skull job (3 of them), paid 30"
+   ]
+  },
+  {
+   "origin": "wolf",
+   "seed": 7356,
+   "lostFirst": true,
+   "won": true,
+   "tries": 3,
+   "days": 4,
+   "low": 39,
+   "bats": 61,
+   "log": [
+    "lost the first (5 of them), 0 taken",
+    "lost a one-skull job",
+    "lost a one-skull job",
+    "hired a brawler for 15",
+    "hired a brawler for 15",
+    "won a one-skull job (NaN of them), paid 30"
+   ]
+  },
+  {
+   "origin": "wolf",
+   "seed": 7373,
+   "lostFirst": true,
+   "won": true,
+   "tries": 3,
+   "days": 4,
+   "low": 39,
+   "bats": 61,
+   "log": [
+    "lost the first (5 of them), 0 taken",
+    "lost a one-skull job",
+    "lost a one-skull job",
+    "hired a brawler for 15",
+    "hired a brawler for 15",
+    "won a one-skull job (NaN of them), paid 30"
+   ]
+  },
+  {
+   "origin": "wolf",
+   "seed": 7390,
+   "lostFirst": true,
+   "won": true,
+   "tries": 5,
+   "days": 6,
+   "low": 11,
+   "bats": 30,
+   "log": [
+    "lost the first (5 of them), 0 taken",
+    "lost a one-skull job",
+    "lost a one-skull job",
+    "hired a brawler for 15",
+    "hired a brawler for 15",
+    "lost a one-skull job",
+    "hired a brawler for 15",
+    "got his men back",
+    "won a one-skull job (NaN of them), paid 30"
+   ]
+  },
+  {
+   "origin": "wolf",
+   "seed": 7407,
+   "lostFirst": true,
+   "won": true,
+   "tries": 2,
+   "days": 3,
+   "low": 71,
+   "bats": 99,
+   "log": [
+    "lost the first (5 of them), 0 taken",
+    "lost a one-skull job",
+    "won a one-skull job (3 of them), paid 30"
+   ]
+  },
+  {
+   "origin": "wolf",
+   "seed": 7424,
+   "lostFirst": true,
+   "won": true,
+   "tries": 3,
+   "days": 4,
+   "low": 39,
+   "bats": 61,
+   "log": [
+    "lost the first (5 of them), 0 taken",
+    "lost a one-skull job",
+    "lost a one-skull job",
+    "hired a brawler for 15",
+    "hired a brawler for 15",
+    "won a one-skull job (NaN of them), paid 30"
+   ]
+  },
+  {
+   "origin": "wolf",
+   "seed": 7441,
+   "lostFirst": true,
+   "won": true,
+   "tries": 1,
+   "days": 2,
+   "low": 73,
+   "bats": 101,
+   "log": [
+    "lost the first (5 of them), 0 taken",
+    "won a one-skull job (3 of them), paid 30"
+   ]
+  },
+  {
+   "origin": "wolf",
+   "seed": 7458,
+   "lostFirst": true,
+   "won": true,
+   "tries": 3,
+   "days": 4,
+   "low": 39,
+   "bats": 61,
+   "log": [
+    "lost the first (5 of them), 0 taken",
+    "lost a one-skull job",
+    "lost a one-skull job",
+    "hired a brawler for 15",
+    "hired a brawler for 15",
+    "won a one-skull job (NaN of them), paid 30"
+   ]
+  },
+  {
+   "origin": "wolf",
+   "seed": 7475,
+   "lostFirst": true,
+   "won": true,
+   "tries": 3,
+   "days": 4,
+   "low": 39,
+   "bats": 61,
+   "log": [
+    "lost the first (5 of them), 0 taken",
+    "lost a one-skull job",
+    "lost a one-skull job",
+    "hired a brawler for 15",
+    "hired a brawler for 15",
+    "won a one-skull job (NaN of them), paid 30"
+   ]
+  },
+  {
+   "origin": "wolf",
+   "seed": 7492,
+   "lostFirst": true,
+   "won": true,
+   "tries": 2,
+   "days": 3,
+   "low": 71,
+   "bats": 99,
+   "log": [
+    "lost the first (5 of them), 0 taken",
+    "lost a one-skull job",
+    "won a one-skull job (3 of them), paid 30"
+   ]
+  },
+  {
+   "origin": "wolf",
+   "seed": 7509,
+   "lostFirst": true,
+   "won": true,
+   "tries": 3,
+   "days": 4,
+   "low": 39,
+   "bats": 61,
+   "log": [
+    "lost the first (5 of them), 0 taken",
+    "lost a one-skull job",
+    "lost a one-skull job",
+    "hired a brawler for 15",
+    "hired a brawler for 15",
+    "won a one-skull job (NaN of them), paid 30"
+   ]
+  },
+  {
+   "origin": "wolf",
+   "seed": 7526,
+   "lostFirst": true,
+   "won": true,
+   "tries": 2,
+   "days": 3,
+   "low": 71,
+   "bats": 99,
+   "log": [
+    "lost the first (5 of them), 0 taken",
+    "lost a one-skull job",
+    "won a one-skull job (3 of them), paid 30"
+   ]
+  },
+  {
+   "origin": "wolf",
+   "seed": 7543,
+   "lostFirst": true,
+   "won": true,
+   "tries": 1,
+   "days": 2,
+   "low": 73,
+   "bats": 101,
+   "log": [
+    "lost the first (5 of them), 0 taken",
+    "won a one-skull job (3 of them), paid 30"
+   ]
+  },
+  {
+   "origin": "wolf",
+   "seed": 7560,
+   "lostFirst": true,
+   "won": true,
+   "tries": 2,
+   "days": 3,
+   "low": 71,
+   "bats": 99,
+   "log": [
+    "lost the first (5 of them), 0 taken",
+    "lost a one-skull job",
+    "won a one-skull job (3 of them), paid 30"
+   ]
+  }
+ ],
+ "lostCard": {
+  "card": {
+   "count": 10,
+   "word": "",
+   "days": 55,
+   "difficulty": 0,
+   "faction": "brigands",
+   "strength": 141,
+   "kind": "roaming",
+   "dayOneCap": false,
+   "over": 1,
+   "skulls": 0,
+   "ctx": {
+    "x": 0,
+    "y": 0
+   },
+   "line": {
+    "stands": 5.1,
+    "comes": 6.36
+   },
+   "comes": true,
+   "weaker": false
+  },
+  "lone": {
+   "count": 3,
+   "word": "",
+   "days": 21,
+   "difficulty": 0,
+   "faction": "brigands",
+   "strength": 28.2,
+   "kind": "job",
+   "dayOneCap": false,
+   "over": 1,
+   "skulls": 1,
+   "ctx": {
+    "skulls": 1
+   }
+  },
+  "loneIn": 81,
+  "bands": [
+   {
+    "count": 7,
+    "word": "",
+    "days": 78,
+    "difficulty": 0,
+    "faction": "brigands",
+    "strength": 141,
+    "kind": "roaming",
+    "dayOneCap": false,
+    "over": 1,
+    "skulls": 0,
+    "ctx": {
+     "x": 0,
+     "y": 0
+    },
+    "line": {
+     "stands": 5.1,
+     "comes": 6.36
+    },
+    "comes": true,
+    "weaker": false
+   },
+   {
+    "count": 8,
+    "word": "",
+    "days": 69,
+    "difficulty": 0,
+    "faction": "brigands",
+    "strength": 141,
+    "kind": "roaming",
+    "dayOneCap": false,
+    "over": 1,
+    "skulls": 0,
+    "ctx": {
+     "x": 0,
+     "y": 0
+    },
+    "line": {
+     "stands": 5.1,
+     "comes": 6.36
+    },
+    "comes": true,
+    "weaker": false
+   },
+   {
+    "count": 9,
+    "word": "",
+    "days": 61,
+    "difficulty": 0,
+    "faction": "brigands",
+    "strength": 141,
+    "kind": "roaming",
+    "dayOneCap": false,
+    "over": 1,
+    "skulls": 0,
+    "ctx": {
+     "x": 0,
+     "y": 0
+    },
+    "line": {
+     "stands": 5.1,
+     "comes": 6.36
+    },
+    "comes": true,
+    "weaker": false
+   },
+   {
+    "count": 10,
+    "word": "",
+    "days": 55,
+    "difficulty": 0,
+    "faction": "brigands",
+    "strength": 141,
+    "kind": "roaming",
+    "dayOneCap": false,
+    "over": 1,
+    "skulls": 0,
+    "ctx": {
+     "x": 0,
+     "y": 0
+    },
+    "line": {
+     "stands": 5.1,
+     "comes": 6.36
+    },
+    "comes": true,
+    "weaker": false
+   }
+  ],
+  "back": [
+   {
+    "way": "alone",
+    "seed": 8900,
+    "lost": true,
+    "home": true,
+    "tries": 1,
+    "days": 2,
+    "low": 278,
+    "log": [
+     "lost the card (14 dressed d55), 4 taken",
+     "got his men back (try 1)"
+    ]
+   },
+   {
+    "way": "alone",
+    "seed": 8913,
+    "lost": true,
+    "home": true,
+    "tries": 1,
+    "days": 2,
+    "low": 280,
+    "log": [
+     "dead",
+     "lost the card (18 dressed d55), 3 taken",
+     "got his men back (try 1)"
+    ]
+   },
+   {
+    "way": "alone",
+    "seed": 8926,
+    "lost": true,
+    "home": true,
+    "tries": 1,
+    "days": 2,
+    "low": 280,
+    "log": [
+     "dead",
+     "lost the card (16 dressed d55), 3 taken",
+     "got his men back (try 1)"
+    ]
+   },
+   {
+    "way": "alone",
+    "seed": 8939,
+    "lost": true,
+    "home": true,
+    "tries": 1,
+    "days": 2,
+    "low": 278,
+    "log": [
+     "lost the card (16 dressed d55), 4 taken",
+     "got his men back (try 1)"
+    ]
+   },
+   {
+    "way": "alone",
+    "seed": 8952,
+    "lost": true,
+    "home": true,
+    "tries": 1,
+    "days": 2,
+    "low": 278,
+    "log": [
+     "lost the card (20 dressed d55), 4 taken",
+     "got his men back (try 1)"
+    ]
+   },
+   {
+    "way": "alone",
+    "seed": 8965,
+    "lost": true,
+    "home": true,
+    "tries": 1,
+    "days": 2,
+    "low": 280,
+    "log": [
+     "dead",
+     "lost the card (16 dressed d55), 3 taken",
+     "got his men back (try 1)"
+    ]
+   },
+   {
+    "way": "alone",
+    "seed": 8978,
+    "lost": true,
+    "home": true,
+    "tries": 1,
+    "days": 2,
+    "low": 282,
+    "log": [
+     "dead",
+     "dead",
+     "lost the card (12 dressed d55), 2 taken",
+     "got his men back (try 1)"
+    ]
+   },
+   {
+    "way": "alone",
+    "seed": 8991,
+    "lost": true,
+    "home": true,
+    "tries": 1,
+    "days": 2,
+    "low": 278,
+    "log": [
+     "lost the card (12 dressed d55), 4 taken",
+     "got his men back (try 1)"
+    ]
+   },
+   {
+    "way": "alone",
+    "seed": 9004,
+    "lost": true,
+    "home": true,
+    "tries": 1,
+    "days": 2,
+    "low": 282,
+    "log": [
+     "dead",
+     "dead",
+     "lost the card (20 dressed d55), 2 taken",
+     "got his men back (try 1)"
+    ]
+   },
+   {
+    "way": "alone",
+    "seed": 9017,
+    "lost": true,
+    "home": true,
+    "tries": 1,
+    "days": 2,
+    "low": 280,
+    "log": [
+     "dead",
+     "lost the card (20 dressed d55), 3 taken",
+     "got his men back (try 1)"
+    ]
+   },
+   {
+    "way": "alone",
+    "seed": 9030,
+    "lost": true,
+    "home": true,
+    "tries": 1,
+    "days": 2,
+    "low": 280,
+    "log": [
+     "dead",
+     "lost the card (10 dressed d55), 3 taken",
+     "got his men back (try 1)"
+    ]
+   },
+   {
+    "way": "alone",
+    "seed": 9043,
+    "lost": true,
+    "home": true,
+    "tries": 1,
+    "days": 2,
+    "low": 278,
+    "log": [
+     "lost the card (16 dressed d55), 4 taken",
+     "got his men back (try 1)"
+    ]
+   },
+   {
+    "way": "alone",
+    "seed": 9056,
+    "lost": true,
+    "home": true,
+    "tries": 1,
+    "days": 2,
+    "low": 280,
+    "log": [
+     "dead",
+     "lost the card (14 dressed d55), 3 taken",
+     "got his men back (try 1)"
+    ]
+   },
+   {
+    "way": "alone",
+    "seed": 9069,
+    "lost": true,
+    "home": true,
+    "tries": 1,
+    "days": 2,
+    "low": 280,
+    "log": [
+     "dead",
+     "lost the card (12 dressed d55), 3 taken",
+     "got his men back (try 1)"
+    ]
+   },
+   {
+    "way": "alone",
+    "seed": 9082,
+    "lost": true,
+    "home": true,
+    "tries": 1,
+    "days": 2,
+    "low": 278,
+    "log": [
+     "lost the card (10 dressed d55), 4 taken",
+     "got his men back (try 1)"
+    ]
+   },
+   {
+    "way": "alone",
+    "seed": 9095,
+    "lost": true,
+    "home": true,
+    "tries": 1,
+    "days": 2,
+    "low": 280,
+    "log": [
+     "dead",
+     "lost the card (12 dressed d55), 3 taken",
+     "got his men back (try 1)"
+    ]
+   },
+   {
+    "way": "hires",
+    "seed": 8900,
+    "lost": true,
+    "home": true,
+    "tries": 1,
+    "days": 2,
+    "low": 242,
+    "log": [
+     "lost the card (14 dressed d55), 4 taken",
+     "hired a brawler for 15",
+     "hired a brawler for 15",
+     "got his men back (try 1)"
+    ]
+   },
+   {
+    "way": "hires",
+    "seed": 8913,
+    "lost": true,
+    "home": true,
+    "tries": 1,
+    "days": 2,
+    "low": 244,
+    "log": [
+     "dead",
+     "lost the card (18 dressed d55), 3 taken",
+     "hired a brawler for 15",
+     "hired a brawler for 15",
+     "got his men back (try 1)"
+    ]
+   },
+   {
+    "way": "hires",
+    "seed": 8926,
+    "lost": true,
+    "home": true,
+    "tries": 1,
+    "days": 2,
+    "low": 244,
+    "log": [
+     "dead",
+     "lost the card (16 dressed d55), 3 taken",
+     "hired a brawler for 15",
+     "hired a brawler for 15",
+     "got his men back (try 1)"
+    ]
+   },
+   {
+    "way": "hires",
+    "seed": 8939,
+    "lost": true,
+    "home": true,
+    "tries": 1,
+    "days": 2,
+    "low": 242,
+    "log": [
+     "lost the card (16 dressed d55), 4 taken",
+     "hired a brawler for 15",
+     "hired a brawler for 15",
+     "got his men back (try 1)"
+    ]
+   },
+   {
+    "way": "hires",
+    "seed": 8952,
+    "lost": true,
+    "home": true,
+    "tries": 1,
+    "days": 2,
+    "low": 242,
+    "log": [
+     "lost the card (20 dressed d55), 4 taken",
+     "hired a brawler for 15",
+     "hired a brawler for 15",
+     "got his men back (try 1)"
+    ]
+   },
+   {
+    "way": "hires",
+    "seed": 8965,
+    "lost": true,
+    "home": true,
+    "tries": 1,
+    "days": 2,
+    "low": 244,
+    "log": [
+     "dead",
+     "lost the card (16 dressed d55), 3 taken",
+     "hired a brawler for 15",
+     "hired a brawler for 15",
+     "got his men back (try 1)"
+    ]
+   },
+   {
+    "way": "hires",
+    "seed": 8978,
+    "lost": true,
+    "home": true,
+    "tries": 1,
+    "days": 2,
+    "low": 246,
+    "log": [
+     "dead",
+     "dead",
+     "lost the card (12 dressed d55), 2 taken",
+     "hired a brawler for 15",
+     "hired a brawler for 15",
+     "got his men back (try 1)"
+    ]
+   },
+   {
+    "way": "hires",
+    "seed": 8991,
+    "lost": true,
+    "home": true,
+    "tries": 1,
+    "days": 2,
+    "low": 242,
+    "log": [
+     "lost the card (12 dressed d55), 4 taken",
+     "hired a brawler for 15",
+     "hired a brawler for 15",
+     "got his men back (try 1)"
+    ]
+   },
+   {
+    "way": "hires",
+    "seed": 9004,
+    "lost": true,
+    "home": true,
+    "tries": 1,
+    "days": 2,
+    "low": 246,
+    "log": [
+     "dead",
+     "dead",
+     "lost the card (20 dressed d55), 2 taken",
+     "hired a brawler for 15",
+     "hired a brawler for 15",
+     "got his men back (try 1)"
+    ]
+   },
+   {
+    "way": "hires",
+    "seed": 9017,
+    "lost": true,
+    "home": true,
+    "tries": 1,
+    "days": 2,
+    "low": 244,
+    "log": [
+     "dead",
+     "lost the card (20 dressed d55), 3 taken",
+     "hired a brawler for 15",
+     "hired a brawler for 15",
+     "got his men back (try 1)"
+    ]
+   },
+   {
+    "way": "hires",
+    "seed": 9030,
+    "lost": true,
+    "home": true,
+    "tries": 1,
+    "days": 2,
+    "low": 244,
+    "log": [
+     "dead",
+     "lost the card (10 dressed d55), 3 taken",
+     "hired a brawler for 15",
+     "hired a brawler for 15",
+     "got his men back (try 1)"
+    ]
+   },
+   {
+    "way": "hires",
+    "seed": 9043,
+    "lost": true,
+    "home": true,
+    "tries": 1,
+    "days": 2,
+    "low": 242,
+    "log": [
+     "lost the card (16 dressed d55), 4 taken",
+     "hired a brawler for 15",
+     "hired a brawler for 15",
+     "got his men back (try 1)"
+    ]
+   },
+   {
+    "way": "hires",
+    "seed": 9056,
+    "lost": true,
+    "home": true,
+    "tries": 1,
+    "days": 2,
+    "low": 244,
+    "log": [
+     "dead",
+     "lost the card (14 dressed d55), 3 taken",
+     "hired a brawler for 15",
+     "hired a brawler for 15",
+     "got his men back (try 1)"
+    ]
+   },
+   {
+    "way": "hires",
+    "seed": 9069,
+    "lost": true,
+    "home": true,
+    "tries": 1,
+    "days": 2,
+    "low": 244,
+    "log": [
+     "dead",
+     "lost the card (12 dressed d55), 3 taken",
+     "hired a brawler for 15",
+     "hired a brawler for 15",
+     "got his men back (try 1)"
+    ]
+   },
+   {
+    "way": "hires",
+    "seed": 9082,
+    "lost": true,
+    "home": true,
+    "tries": 1,
+    "days": 2,
+    "low": 242,
+    "log": [
+     "lost the card (10 dressed d55), 4 taken",
+     "hired a brawler for 15",
+     "hired a brawler for 15",
+     "got his men back (try 1)"
+    ]
+   },
+   {
+    "way": "hires",
+    "seed": 9095,
+    "lost": true,
+    "home": true,
+    "tries": 1,
+    "days": 2,
+    "low": 244,
+    "log": [
+     "dead",
+     "lost the card (12 dressed d55), 3 taken",
+     "hired a brawler for 15",
+     "hired a brawler for 15",
+     "got his men back (try 1)"
+    ]
+   }
+  ]
+ }
+}

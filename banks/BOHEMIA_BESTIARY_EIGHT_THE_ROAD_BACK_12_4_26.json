@@ -1,0 +1,2999 @@
+{
+ "_about": "BESTIARY 8 12/4 (ask row 864): the bench from his seat (tools/bohemia_bestiary_seven_bench.js, the map's own partyMath, the live fight on AUTO, 24 seeds a cell, NEW HERE), main 52bceb697 BEFORE and this build AFTER; and THE ROAD BACK walk on the demo (tools/bohemia_bestiary_eight_the_road_back.js). records/BOHEMIA_BESTIARY_EIGHT_THE_ROAD_BACK_12_4_26.md",
+ "companies": {
+  "1L4": "the Lone Wolf grown to level 4, early kit (day 20)",
+  "1L8": "the one man a wipe leaves of five killers of level 8 (day 40)",
+  "1L8_far": "the same, a road crew 30 blocks out",
+  "2L8": "two of the five (day 40)",
+  "3L3": "three of level 3 (day 20)",
+  "5L5": "five of level 5 (day 20)",
+  "5L8": "five killers of level 8, EYES' crew (day 40)",
+  "5L8_far": "the same, a road crew 30 blocks out",
+  "8L7": "eight of level 7 (day 50)",
+  "5L11": "five of level 11 (day 60)",
+  "12L10": "twelve of level 10 (day 50)"
+ },
+ "before": {
+  "12L10": [
+   {
+    "ask": "job1",
+    "asked": 13,
+    "count": 13,
+    "dress": 100,
+    "won_in_100": 100,
+    "down_a_fight": 0.21,
+    "dead_a_fight": 0.08,
+    "stood": 13,
+    "kinds": "brigand_marauder 4.1, brigand_raider 4.0, brigand_marksman 2.9, brigand_thug 1.1, brigand_leader 1.0",
+    "strength": 386.4,
+    "day": 50,
+    "men": 12,
+    "level": 10
+   },
+   {
+    "ask": "job2",
+    "asked": 19,
+    "count": 19,
+    "dress": 100,
+    "won_in_100": 96,
+    "down_a_fight": 1.13,
+    "dead_a_fight": 0.29,
+    "stood": 19,
+    "kinds": "brigand_raider 6.3, brigand_marauder 5.8, brigand_marksman 4.1, brigand_thug 1.7, brigand_leader 1.0",
+    "strength": 386.4,
+    "day": 50,
+    "men": 12,
+    "level": 10
+   },
+   {
+    "ask": "job3",
+    "asked": 21,
+    "count": 21,
+    "dress": 100,
+    "won_in_100": 88,
+    "down_a_fight": 3,
+    "dead_a_fight": 0.46,
+    "stood": 21,
+    "kinds": "brigand_raider 7.8, brigand_marauder 7.0, brigand_marksman 4.7, brigand_leader 1.0, brigand_thug 0.4",
+    "strength": 386.4,
+    "day": 50,
+    "men": 12,
+    "level": 10
+   },
+   {
+    "ask": "road",
+    "asked": 18,
+    "count": 18,
+    "dress": 100,
+    "won_in_100": 100,
+    "down_a_fight": 0.71,
+    "dead_a_fight": 0.25,
+    "stood": 18,
+    "kinds": "brigand_raider 6.1, brigand_marauder 5.4, brigand_marksman 4.0, brigand_thug 1.5, brigand_leader 1.0",
+    "strength": 386.4,
+    "day": 50,
+    "men": 12,
+    "level": 10
+   }
+  ],
+  "1L4": [
+   {
+    "ask": "job1",
+    "asked": 3,
+    "count": 3,
+    "dress": 1,
+    "won_in_100": 88,
+    "down_a_fight": 0.13,
+    "dead_a_fight": 0,
+    "stood": 3,
+    "kinds": "brigand_thug 3.0",
+    "strength": 20.2,
+    "day": 20,
+    "men": 1,
+    "level": 4
+   },
+   {
+    "ask": "job2",
+    "asked": 5,
+    "count": 5,
+    "dress": 1,
+    "won_in_100": 42,
+    "down_a_fight": 0.58,
+    "dead_a_fight": 0,
+    "stood": 5,
+    "kinds": "brigand_thug 5.0",
+    "strength": 20.2,
+    "day": 20,
+    "men": 1,
+    "level": 4
+   },
+   {
+    "ask": "road",
+    "asked": 4,
+    "count": 4,
+    "dress": 20,
+    "won_in_100": 42,
+    "down_a_fight": 0.58,
+    "dead_a_fight": 0,
+    "stood": 4,
+    "kinds": "brigand_thug 1.3, brigand_raider 1.1, brigand_marksman 0.8, brigand_poacher 0.7, brigand_marauder 0.2",
+    "strength": 20.2,
+    "day": 20,
+    "men": 1,
+    "level": 4
+   }
+  ],
+  "1L8": [
+   {
+    "ask": "job1",
+    "asked": 3,
+    "count": 3,
+    "dress": 67,
+    "won_in_100": 38,
+    "down_a_fight": 0.63,
+    "dead_a_fight": 0,
+    "stood": 3,
+    "kinds": "brigand_marauder 1.0, brigand_raider 0.8, brigand_marksman 0.6, brigand_thug 0.3, brigand_leader 0.3",
+    "strength": 28.2,
+    "day": 40,
+    "men": 1,
+    "level": 8
+   },
+   {
+    "ask": "job2",
+    "asked": 5,
+    "count": 5,
+    "dress": 67,
+    "won_in_100": 4,
+    "down_a_fight": 0.96,
+    "dead_a_fight": 0,
+    "stood": 5,
+    "kinds": "brigand_marauder 1.8, brigand_raider 1.3, brigand_marksman 1.1, brigand_thug 0.5, brigand_leader 0.4",
+    "strength": 28.2,
+    "day": 40,
+    "men": 1,
+    "level": 8
+   },
+   {
+    "ask": "job3",
+    "asked": 5,
+    "count": 5,
+    "dress": 67,
+    "won_in_100": 4,
+    "down_a_fight": 0.96,
+    "dead_a_fight": 0,
+    "stood": 5,
+    "kinds": "brigand_marauder 1.8, brigand_raider 1.3, brigand_marksman 1.1, brigand_thug 0.5, brigand_leader 0.3",
+    "strength": 28.2,
+    "day": 40,
+    "men": 1,
+    "level": 8
+   },
+   {
+    "ask": "road",
+    "asked": 6,
+    "count": 6,
+    "dress": 67,
+    "won_in_100": 4,
+    "down_a_fight": 0.96,
+    "dead_a_fight": 0,
+    "stood": 6,
+    "kinds": "brigand_marauder 2.1, brigand_raider 1.8, brigand_marksman 1.3, brigand_thug 0.5, brigand_leader 0.4",
+    "strength": 28.2,
+    "day": 40,
+    "men": 1,
+    "level": 8
+   }
+  ],
+  "1L8_far": [
+   {
+    "ask": "road",
+    "asked": 9,
+    "count": 9,
+    "dress": 67,
+    "won_in_100": 0,
+    "down_a_fight": 1,
+    "dead_a_fight": 0,
+    "stood": 9,
+    "kinds": "brigand_marauder 2.8, brigand_raider 2.7, brigand_marksman 1.6, brigand_leader 1.0, brigand_thug 0.9",
+    "strength": 28.2,
+    "day": 40,
+    "men": 1,
+    "level": 8
+   }
+  ],
+  "2L8": [
+   {
+    "ask": "job1",
+    "asked": 3,
+    "count": 3,
+    "dress": 76,
+    "won_in_100": 79,
+    "down_a_fight": 0.58,
+    "dead_a_fight": 0.04,
+    "stood": 3,
+    "kinds": "brigand_raider 1.2, brigand_marauder 0.8, brigand_thug 0.4, brigand_leader 0.3, brigand_marksman 0.3",
+    "strength": 56.4,
+    "day": 40,
+    "men": 2,
+    "level": 8
+   },
+   {
+    "ask": "job2",
+    "asked": 5,
+    "count": 5,
+    "dress": 76,
+    "won_in_100": 25,
+    "down_a_fight": 1.38,
+    "dead_a_fight": 0.21,
+    "stood": 5,
+    "kinds": "brigand_raider 1.7, brigand_marauder 1.6, brigand_marksman 0.8, brigand_thug 0.6, brigand_leader 0.4",
+    "strength": 56.4,
+    "day": 40,
+    "men": 2,
+    "level": 8
+   },
+   {
+    "ask": "job3",
+    "asked": 5,
+    "count": 5,
+    "dress": 76,
+    "won_in_100": 17,
+    "down_a_fight": 1.42,
+    "dead_a_fight": 0.29,
+    "stood": 5,
+    "kinds": "brigand_raider 1.7, brigand_marauder 1.6, brigand_marksman 0.8, brigand_thug 0.6, brigand_leader 0.3",
+    "strength": 56.4,
+    "day": 40,
+    "men": 2,
+    "level": 8
+   },
+   {
+    "ask": "road",
+    "asked": 6,
+    "count": 6,
+    "dress": 76,
+    "won_in_100": 13,
+    "down_a_fight": 1.63,
+    "dead_a_fight": 0.13,
+    "stood": 6,
+    "kinds": "brigand_raider 2.1, brigand_marauder 1.8, brigand_marksman 1.0, brigand_thug 0.7, brigand_leader 0.4",
+    "strength": 56.4,
+    "day": 40,
+    "men": 2,
+    "level": 8
+   }
+  ],
+  "3L3": [
+   {
+    "ask": "job1",
+    "asked": 3,
+    "count": 3,
+    "dress": 10,
+    "won_in_100": 100,
+    "down_a_fight": 0.04,
+    "dead_a_fight": 0,
+    "stood": 3,
+    "kinds": "brigand_thug 2.6, lower_brigand_raider 0.4",
+    "strength": 54.6,
+    "day": 20,
+    "men": 3,
+    "level": 3
+   },
+   {
+    "ask": "job2",
+    "asked": 5,
+    "count": 5,
+    "dress": 10,
+    "won_in_100": 100,
+    "down_a_fight": 0.04,
+    "dead_a_fight": 0,
+    "stood": 5,
+    "kinds": "brigand_thug 4.4, lower_brigand_raider 0.6",
+    "strength": 54.6,
+    "day": 20,
+    "men": 3,
+    "level": 3
+   },
+   {
+    "ask": "job3",
+    "asked": 5,
+    "count": 5,
+    "dress": 10,
+    "won_in_100": 96,
+    "down_a_fight": 0.08,
+    "dead_a_fight": 0.08,
+    "stood": 5,
+    "kinds": "brigand_thug 4.4, lower_brigand_raider 0.6",
+    "strength": 54.6,
+    "day": 20,
+    "men": 3,
+    "level": 3
+   },
+   {
+    "ask": "road",
+    "asked": 4,
+    "count": 4,
+    "dress": 20,
+    "won_in_100": 83,
+    "down_a_fight": 0.42,
+    "dead_a_fight": 0.21,
+    "stood": 4,
+    "kinds": "brigand_thug 1.7, brigand_raider 1.0, brigand_marksman 0.8, brigand_marauder 0.3, brigand_poacher 0.2",
+    "strength": 54.6,
+    "day": 20,
+    "men": 3,
+    "level": 3
+   }
+  ],
+  "5L11": [
+   {
+    "ask": "job1",
+    "asked": 6,
+    "count": 6,
+    "dress": 100,
+    "won_in_100": 100,
+    "down_a_fight": 0.04,
+    "dead_a_fight": 0.08,
+    "stood": 6,
+    "kinds": "brigand_marauder 2.1, brigand_raider 1.9, brigand_marksman 1.0, brigand_thug 0.6, brigand_leader 0.5",
+    "strength": 171,
+    "day": 60,
+    "men": 5,
+    "level": 11
+   },
+   {
+    "ask": "job2",
+    "asked": 9,
+    "count": 9,
+    "dress": 100,
+    "won_in_100": 96,
+    "down_a_fight": 0.46,
+    "dead_a_fight": 0.08,
+    "stood": 9,
+    "kinds": "brigand_raider 3.0, brigand_marauder 2.6, brigand_marksman 1.5, brigand_leader 1.0, brigand_thug 1.0",
+    "strength": 171,
+    "day": 60,
+    "men": 5,
+    "level": 11
+   },
+   {
+    "ask": "job3",
+    "asked": 11,
+    "count": 11,
+    "dress": 100,
+    "won_in_100": 63,
+    "down_a_fight": 1.96,
+    "dead_a_fight": 0.46,
+    "stood": 11,
+    "kinds": "brigand_raider 3.6, brigand_marauder 3.2, brigand_marksman 2.1, brigand_thug 1.1, brigand_leader 1.0",
+    "strength": 171,
+    "day": 60,
+    "men": 5,
+    "level": 11
+   },
+   {
+    "ask": "road",
+    "asked": 10,
+    "count": 10,
+    "dress": 100,
+    "won_in_100": 79,
+    "down_a_fight": 1.08,
+    "dead_a_fight": 0.29,
+    "stood": 10,
+    "kinds": "brigand_raider 3.3, brigand_marauder 2.8, brigand_marksman 1.8, brigand_leader 1.0, brigand_thug 1.0",
+    "strength": 171,
+    "day": 60,
+    "men": 5,
+    "level": 11
+   }
+  ],
+  "5L5": [
+   {
+    "ask": "job1",
+    "asked": 4,
+    "count": 4,
+    "dress": 39,
+    "won_in_100": 100,
+    "down_a_fight": 0,
+    "dead_a_fight": 0,
+    "stood": 4,
+    "kinds": "brigand_thug 1.5, brigand_raider 1.1, brigand_marksman 1.0, brigand_marauder 0.3, brigand_poacher 0.1",
+    "strength": 111,
+    "day": 20,
+    "men": 5,
+    "level": 5
+   },
+   {
+    "ask": "job2",
+    "asked": 6,
+    "count": 6,
+    "dress": 39,
+    "won_in_100": 100,
+    "down_a_fight": 0.17,
+    "dead_a_fight": 0.08,
+    "stood": 6,
+    "kinds": "brigand_thug 2.3, brigand_marksman 1.5, brigand_raider 1.4, brigand_marauder 0.5, brigand_poacher 0.4",
+    "strength": 111,
+    "day": 20,
+    "men": 5,
+    "level": 5
+   },
+   {
+    "ask": "job3",
+    "asked": 7,
+    "count": 7,
+    "dress": 39,
+    "won_in_100": 100,
+    "down_a_fight": 0.33,
+    "dead_a_fight": 0.08,
+    "stood": 7,
+    "kinds": "brigand_thug 2.8, brigand_marksman 1.7, brigand_raider 1.5, brigand_marauder 0.6, brigand_poacher 0.4",
+    "strength": 111,
+    "day": 20,
+    "men": 5,
+    "level": 5
+   },
+   {
+    "ask": "road",
+    "asked": 6,
+    "count": 6,
+    "dress": 39,
+    "won_in_100": 100,
+    "down_a_fight": 0.17,
+    "dead_a_fight": 0.08,
+    "stood": 6,
+    "kinds": "brigand_thug 2.3, brigand_marksman 1.5, brigand_raider 1.4, brigand_marauder 0.5, brigand_poacher 0.4",
+    "strength": 111,
+    "day": 20,
+    "men": 5,
+    "level": 5
+   }
+  ],
+  "5L8": [
+   {
+    "ask": "job1",
+    "asked": 5,
+    "count": 5,
+    "dress": 90,
+    "won_in_100": 100,
+    "down_a_fight": 0.08,
+    "dead_a_fight": 0,
+    "stood": 5,
+    "kinds": "brigand_marauder 1.7, brigand_raider 1.6, brigand_marksman 0.8, brigand_thug 0.5, brigand_leader 0.4",
+    "strength": 141,
+    "day": 40,
+    "men": 5,
+    "level": 8
+   },
+   {
+    "ask": "job2",
+    "asked": 8,
+    "count": 8,
+    "dress": 90,
+    "won_in_100": 79,
+    "down_a_fight": 1.29,
+    "dead_a_fight": 0.21,
+    "stood": 8,
+    "kinds": "brigand_raider 2.6, brigand_marauder 2.3, brigand_marksman 1.3, brigand_leader 1.0, brigand_thug 0.8",
+    "strength": 141,
+    "day": 40,
+    "men": 5,
+    "level": 8
+   },
+   {
+    "ask": "job3",
+    "asked": 9,
+    "count": 9,
+    "dress": 90,
+    "won_in_100": 79,
+    "down_a_fight": 1.71,
+    "dead_a_fight": 0.29,
+    "stood": 9,
+    "kinds": "brigand_raider 3.0, brigand_marauder 2.6, brigand_marksman 1.5, brigand_thug 1.0, brigand_leader 0.9",
+    "strength": 141,
+    "day": 40,
+    "men": 5,
+    "level": 8
+   },
+   {
+    "ask": "road",
+    "asked": 7,
+    "count": 7,
+    "dress": 90,
+    "won_in_100": 96,
+    "down_a_fight": 0.63,
+    "dead_a_fight": 0.04,
+    "stood": 7,
+    "kinds": "brigand_raider 2.5, brigand_marauder 2.3, brigand_marksman 1.0, brigand_thug 0.7, brigand_leader 0.5",
+    "strength": 141,
+    "day": 40,
+    "men": 5,
+    "level": 8
+   }
+  ],
+  "5L8_far": [
+   {
+    "ask": "road",
+    "asked": 10,
+    "count": 10,
+    "dress": 90,
+    "won_in_100": 46,
+    "down_a_fight": 2.58,
+    "dead_a_fight": 0.54,
+    "stood": 10,
+    "kinds": "brigand_raider 3.3, brigand_marauder 2.8, brigand_marksman 1.8, brigand_leader 1.0, brigand_thug 1.0",
+    "strength": 141,
+    "day": 40,
+    "men": 5,
+    "level": 8
+   }
+  ],
+  "8L7": [
+   {
+    "ask": "job1",
+    "asked": 7,
+    "count": 7,
+    "dress": 84,
+    "won_in_100": 100,
+    "down_a_fight": 0.46,
+    "dead_a_fight": 0.04,
+    "stood": 7,
+    "kinds": "brigand_raider 2.2, brigand_marauder 2.1, brigand_marksman 1.6, brigand_thug 0.6, brigand_leader 0.5",
+    "strength": 209.6,
+    "day": 50,
+    "men": 8,
+    "level": 7
+   },
+   {
+    "ask": "job2",
+    "asked": 11,
+    "count": 11,
+    "dress": 84,
+    "won_in_100": 71,
+    "down_a_fight": 3,
+    "dead_a_fight": 0.38,
+    "stood": 11,
+    "kinds": "brigand_marauder 3.4, brigand_raider 3.3, brigand_marksman 2.3, brigand_thug 1.0, brigand_leader 0.9",
+    "strength": 209.6,
+    "day": 50,
+    "men": 8,
+    "level": 7
+   },
+   {
+    "ask": "job3",
+    "asked": 13,
+    "count": 13,
+    "dress": 84,
+    "won_in_100": 50,
+    "down_a_fight": 3.71,
+    "dead_a_fight": 0.88,
+    "stood": 13,
+    "kinds": "brigand_raider 4.0, brigand_marauder 3.9, brigand_marksman 2.8, brigand_thug 1.3, brigand_leader 0.9",
+    "strength": 209.6,
+    "day": 50,
+    "men": 8,
+    "level": 7
+   },
+   {
+    "ask": "road",
+    "asked": 11,
+    "count": 11,
+    "dress": 84,
+    "won_in_100": 83,
+    "down_a_fight": 2.13,
+    "dead_a_fight": 0.25,
+    "stood": 11,
+    "kinds": "brigand_marauder 3.4, brigand_raider 3.3, brigand_marksman 2.3, brigand_leader 1.0, brigand_thug 1.0",
+    "strength": 209.6,
+    "day": 50,
+    "men": 8,
+    "level": 7
+   }
+  ]
+ },
+ "after": {
+  "12L10": [
+   {
+    "ask": "job1",
+    "asked": 13,
+    "count": 13,
+    "dress": 100,
+    "won_in_100": 100,
+    "down_a_fight": 0.21,
+    "dead_a_fight": 0.08,
+    "stood": 13,
+    "kinds": "brigand_marauder 4.1, brigand_raider 4.0, brigand_marksman 2.9, brigand_thug 1.1, brigand_leader 1.0",
+    "strength": 386.4,
+    "day": 50,
+    "men": 12,
+    "level": 10
+   },
+   {
+    "ask": "job2",
+    "asked": 19,
+    "count": 19,
+    "dress": 100,
+    "won_in_100": 96,
+    "down_a_fight": 1.13,
+    "dead_a_fight": 0.29,
+    "stood": 19,
+    "kinds": "brigand_raider 6.3, brigand_marauder 5.8, brigand_marksman 4.1, brigand_thug 1.7, brigand_leader 1.0",
+    "strength": 386.4,
+    "day": 50,
+    "men": 12,
+    "level": 10
+   },
+   {
+    "ask": "job3",
+    "asked": 21,
+    "count": 21,
+    "dress": 100,
+    "won_in_100": 88,
+    "down_a_fight": 3,
+    "dead_a_fight": 0.46,
+    "stood": 21,
+    "kinds": "brigand_raider 7.8, brigand_marauder 7.0, brigand_marksman 4.7, brigand_leader 1.0, brigand_thug 0.4",
+    "strength": 386.4,
+    "day": 50,
+    "men": 12,
+    "level": 10
+   },
+   {
+    "ask": "road",
+    "asked": 18,
+    "count": 18,
+    "dress": 100,
+    "won_in_100": 100,
+    "down_a_fight": 0.71,
+    "dead_a_fight": 0.25,
+    "stood": 18,
+    "kinds": "brigand_raider 6.1, brigand_marauder 5.4, brigand_marksman 4.0, brigand_thug 1.5, brigand_leader 1.0",
+    "strength": 386.4,
+    "day": 50,
+    "men": 12,
+    "level": 10
+   }
+  ],
+  "1L4": [
+   {
+    "ask": "job1",
+    "asked": 3,
+    "count": 3,
+    "dress": 1,
+    "won_in_100": 88,
+    "down_a_fight": 0.13,
+    "dead_a_fight": 0,
+    "stood": 3,
+    "kinds": "brigand_thug 3.0",
+    "strength": 20.2,
+    "day": 20,
+    "men": 1,
+    "level": 4
+   },
+   {
+    "ask": "job2",
+    "asked": 5,
+    "count": 5,
+    "dress": 1,
+    "won_in_100": 42,
+    "down_a_fight": 0.58,
+    "dead_a_fight": 0,
+    "stood": 5,
+    "kinds": "brigand_thug 5.0",
+    "strength": 20.2,
+    "day": 20,
+    "men": 1,
+    "level": 4
+   },
+   {
+    "ask": "road",
+    "asked": 4,
+    "count": 4,
+    "dress": 20,
+    "won_in_100": 58,
+    "down_a_fight": 0.42,
+    "dead_a_fight": 0,
+    "stood": 4,
+    "kinds": "brigand_thug 2.8, lower_brigand_raider 0.8, brigand_marksman 0.2, brigand_raider 0.1, brigand_poacher 0.0",
+    "strength": 20.2,
+    "day": 20,
+    "men": 1,
+    "level": 4
+   }
+  ],
+  "1L8": [
+   {
+    "ask": "job1",
+    "asked": 3,
+    "count": 3,
+    "dress": 21,
+    "won_in_100": 83,
+    "down_a_fight": 0.17,
+    "dead_a_fight": 0,
+    "stood": 3,
+    "kinds": "brigand_thug 1.8, lower_brigand_raider 0.5, brigand_raider 0.3, brigand_marksman 0.2, brigand_marauder 0.2",
+    "strength": 28.2,
+    "day": 40,
+    "men": 1,
+    "level": 8
+   },
+   {
+    "ask": "job2",
+    "asked": 5,
+    "count": 5,
+    "dress": 21,
+    "won_in_100": 63,
+    "down_a_fight": 0.38,
+    "dead_a_fight": 0,
+    "stood": 5,
+    "kinds": "brigand_thug 3.1, lower_brigand_raider 0.8, brigand_raider 0.5, brigand_marksman 0.3, brigand_marauder 0.3",
+    "strength": 28.2,
+    "day": 40,
+    "men": 1,
+    "level": 8
+   },
+   {
+    "ask": "job3",
+    "asked": 5,
+    "count": 5,
+    "dress": 21,
+    "won_in_100": 58,
+    "down_a_fight": 0.42,
+    "dead_a_fight": 0,
+    "stood": 5,
+    "kinds": "brigand_thug 3.1, lower_brigand_raider 0.8, brigand_raider 0.5, brigand_marksman 0.3, brigand_marauder 0.3",
+    "strength": 28.2,
+    "day": 40,
+    "men": 1,
+    "level": 8
+   },
+   {
+    "ask": "road",
+    "asked": 6,
+    "count": 6,
+    "dress": 40,
+    "won_in_100": 33,
+    "down_a_fight": 0.67,
+    "dead_a_fight": 0,
+    "stood": 6,
+    "kinds": "brigand_thug 2.1, brigand_raider 1.6, brigand_marksman 1.2, brigand_poacher 0.8, brigand_marauder 0.4",
+    "strength": 28.2,
+    "day": 40,
+    "men": 1,
+    "level": 8
+   }
+  ],
+  "1L8_far": [
+   {
+    "ask": "road",
+    "asked": 9,
+    "count": 9,
+    "dress": 40,
+    "won_in_100": 8,
+    "down_a_fight": 0.92,
+    "dead_a_fight": 0,
+    "stood": 9,
+    "kinds": "brigand_thug 3.0, brigand_raider 2.1, brigand_marksman 1.6, brigand_leader 1.0, brigand_poacher 0.8",
+    "strength": 28.2,
+    "day": 40,
+    "men": 1,
+    "level": 8
+   }
+  ],
+  "2L8": [
+   {
+    "ask": "job1",
+    "asked": 3,
+    "count": 3,
+    "dress": 57,
+    "won_in_100": 100,
+    "down_a_fight": 0.08,
+    "dead_a_fight": 0.04,
+    "stood": 3,
+    "kinds": "brigand_thug 1.5, brigand_raider 0.5, brigand_marksman 0.5, brigand_marauder 0.3, brigand_poacher 0.3",
+    "strength": 56.4,
+    "day": 40,
+    "men": 2,
+    "level": 8
+   },
+   {
+    "ask": "job2",
+    "asked": 5,
+    "count": 5,
+    "dress": 57,
+    "won_in_100": 83,
+    "down_a_fight": 0.58,
+    "dead_a_fight": 0.04,
+    "stood": 5,
+    "kinds": "brigand_thug 2.0, brigand_raider 1.2, brigand_marksman 1.0, brigand_marauder 0.4, brigand_poacher 0.4",
+    "strength": 56.4,
+    "day": 40,
+    "men": 2,
+    "level": 8
+   },
+   {
+    "ask": "job3",
+    "asked": 5,
+    "count": 5,
+    "dress": 57,
+    "won_in_100": 79,
+    "down_a_fight": 0.63,
+    "dead_a_fight": 0.04,
+    "stood": 5,
+    "kinds": "brigand_thug 2.0, brigand_raider 1.2, brigand_marksman 1.0, brigand_marauder 0.4, brigand_poacher 0.4",
+    "strength": 56.4,
+    "day": 40,
+    "men": 2,
+    "level": 8
+   },
+   {
+    "ask": "road",
+    "asked": 6,
+    "count": 6,
+    "dress": 40,
+    "won_in_100": 67,
+    "down_a_fight": 0.83,
+    "dead_a_fight": 0.04,
+    "stood": 6,
+    "kinds": "brigand_thug 2.4, brigand_raider 1.5, brigand_marksman 1.0, brigand_poacher 0.5, brigand_marauder 0.5",
+    "strength": 56.4,
+    "day": 40,
+    "men": 2,
+    "level": 8
+   }
+  ],
+  "3L3": [
+   {
+    "ask": "job1",
+    "asked": 3,
+    "count": 3,
+    "dress": 4,
+    "won_in_100": 100,
+    "down_a_fight": 0,
+    "dead_a_fight": 0,
+    "stood": 3,
+    "kinds": "brigand_thug 3.0",
+    "strength": 54.6,
+    "day": 20,
+    "men": 3,
+    "level": 3
+   },
+   {
+    "ask": "job2",
+    "asked": 5,
+    "count": 5,
+    "dress": 4,
+    "won_in_100": 100,
+    "down_a_fight": 0.08,
+    "dead_a_fight": 0,
+    "stood": 5,
+    "kinds": "brigand_thug 5.0",
+    "strength": 54.6,
+    "day": 20,
+    "men": 3,
+    "level": 3
+   },
+   {
+    "ask": "job3",
+    "asked": 5,
+    "count": 5,
+    "dress": 4,
+    "won_in_100": 100,
+    "down_a_fight": 0.08,
+    "dead_a_fight": 0,
+    "stood": 5,
+    "kinds": "brigand_thug 5.0",
+    "strength": 54.6,
+    "day": 20,
+    "men": 3,
+    "level": 3
+   },
+   {
+    "ask": "road",
+    "asked": 4,
+    "count": 4,
+    "dress": 20,
+    "won_in_100": 100,
+    "down_a_fight": 0.08,
+    "dead_a_fight": 0,
+    "stood": 4,
+    "kinds": "brigand_thug 3.3, lower_brigand_raider 0.4, brigand_raider 0.2, brigand_poacher 0.0, brigand_marauder 0.0",
+    "strength": 54.6,
+    "day": 20,
+    "men": 3,
+    "level": 3
+   }
+  ],
+  "5L11": [
+   {
+    "ask": "job1",
+    "asked": 6,
+    "count": 6,
+    "dress": 100,
+    "won_in_100": 100,
+    "down_a_fight": 0.04,
+    "dead_a_fight": 0.08,
+    "stood": 6,
+    "kinds": "brigand_marauder 2.1, brigand_raider 1.9, brigand_marksman 1.0, brigand_thug 0.6, brigand_leader 0.5",
+    "strength": 171,
+    "day": 60,
+    "men": 5,
+    "level": 11
+   },
+   {
+    "ask": "job2",
+    "asked": 9,
+    "count": 9,
+    "dress": 100,
+    "won_in_100": 96,
+    "down_a_fight": 0.46,
+    "dead_a_fight": 0.08,
+    "stood": 9,
+    "kinds": "brigand_raider 3.0, brigand_marauder 2.6, brigand_marksman 1.5, brigand_leader 1.0, brigand_thug 1.0",
+    "strength": 171,
+    "day": 60,
+    "men": 5,
+    "level": 11
+   },
+   {
+    "ask": "job3",
+    "asked": 11,
+    "count": 11,
+    "dress": 100,
+    "won_in_100": 63,
+    "down_a_fight": 1.96,
+    "dead_a_fight": 0.46,
+    "stood": 11,
+    "kinds": "brigand_raider 3.6, brigand_marauder 3.2, brigand_marksman 2.1, brigand_thug 1.1, brigand_leader 1.0",
+    "strength": 171,
+    "day": 60,
+    "men": 5,
+    "level": 11
+   },
+   {
+    "ask": "road",
+    "asked": 10,
+    "count": 10,
+    "dress": 93,
+    "won_in_100": 79,
+    "down_a_fight": 1.08,
+    "dead_a_fight": 0.29,
+    "stood": 10,
+    "kinds": "brigand_raider 3.3, brigand_marauder 2.8, brigand_marksman 1.8, brigand_leader 1.0, brigand_thug 1.0",
+    "strength": 171,
+    "day": 60,
+    "men": 5,
+    "level": 11
+   }
+  ],
+  "5L5": [
+   {
+    "ask": "job1",
+    "asked": 4,
+    "count": 4,
+    "dress": 39,
+    "won_in_100": 100,
+    "down_a_fight": 0,
+    "dead_a_fight": 0,
+    "stood": 4,
+    "kinds": "brigand_thug 1.5, brigand_raider 1.1, brigand_marksman 1.0, brigand_marauder 0.3, brigand_poacher 0.1",
+    "strength": 111,
+    "day": 20,
+    "men": 5,
+    "level": 5
+   },
+   {
+    "ask": "job2",
+    "asked": 6,
+    "count": 6,
+    "dress": 39,
+    "won_in_100": 100,
+    "down_a_fight": 0.17,
+    "dead_a_fight": 0.08,
+    "stood": 6,
+    "kinds": "brigand_thug 2.3, brigand_marksman 1.5, brigand_raider 1.4, brigand_marauder 0.5, brigand_poacher 0.4",
+    "strength": 111,
+    "day": 20,
+    "men": 5,
+    "level": 5
+   },
+   {
+    "ask": "job3",
+    "asked": 7,
+    "count": 7,
+    "dress": 39,
+    "won_in_100": 100,
+    "down_a_fight": 0.33,
+    "dead_a_fight": 0.08,
+    "stood": 7,
+    "kinds": "brigand_thug 2.8, brigand_marksman 1.7, brigand_raider 1.5, brigand_marauder 0.6, brigand_poacher 0.4",
+    "strength": 111,
+    "day": 20,
+    "men": 5,
+    "level": 5
+   },
+   {
+    "ask": "road",
+    "asked": 6,
+    "count": 6,
+    "dress": 39,
+    "won_in_100": 100,
+    "down_a_fight": 0.17,
+    "dead_a_fight": 0.08,
+    "stood": 6,
+    "kinds": "brigand_thug 2.3, brigand_marksman 1.5, brigand_raider 1.4, brigand_marauder 0.5, brigand_poacher 0.4",
+    "strength": 111,
+    "day": 20,
+    "men": 5,
+    "level": 5
+   }
+  ],
+  "5L8": [
+   {
+    "ask": "job1",
+    "asked": 5,
+    "count": 5,
+    "dress": 90,
+    "won_in_100": 100,
+    "down_a_fight": 0.08,
+    "dead_a_fight": 0,
+    "stood": 5,
+    "kinds": "brigand_marauder 1.7, brigand_raider 1.6, brigand_marksman 0.8, brigand_thug 0.5, brigand_leader 0.4",
+    "strength": 141,
+    "day": 40,
+    "men": 5,
+    "level": 8
+   },
+   {
+    "ask": "job2",
+    "asked": 8,
+    "count": 8,
+    "dress": 90,
+    "won_in_100": 79,
+    "down_a_fight": 1.29,
+    "dead_a_fight": 0.21,
+    "stood": 8,
+    "kinds": "brigand_raider 2.6, brigand_marauder 2.3, brigand_marksman 1.3, brigand_leader 1.0, brigand_thug 0.8",
+    "strength": 141,
+    "day": 40,
+    "men": 5,
+    "level": 8
+   },
+   {
+    "ask": "job3",
+    "asked": 9,
+    "count": 9,
+    "dress": 90,
+    "won_in_100": 79,
+    "down_a_fight": 1.71,
+    "dead_a_fight": 0.29,
+    "stood": 9,
+    "kinds": "brigand_raider 3.0, brigand_marauder 2.6, brigand_marksman 1.5, brigand_thug 1.0, brigand_leader 0.9",
+    "strength": 141,
+    "day": 40,
+    "men": 5,
+    "level": 8
+   },
+   {
+    "ask": "road",
+    "asked": 7,
+    "count": 7,
+    "dress": 90,
+    "won_in_100": 96,
+    "down_a_fight": 0.63,
+    "dead_a_fight": 0.04,
+    "stood": 7,
+    "kinds": "brigand_raider 2.5, brigand_marauder 2.3, brigand_marksman 1.0, brigand_thug 0.7, brigand_leader 0.5",
+    "strength": 141,
+    "day": 40,
+    "men": 5,
+    "level": 8
+   }
+  ],
+  "5L8_far": [
+   {
+    "ask": "road",
+    "asked": 10,
+    "count": 10,
+    "dress": 64,
+    "won_in_100": 88,
+    "down_a_fight": 1,
+    "dead_a_fight": 0.08,
+    "stood": 10,
+    "kinds": "brigand_raider 2.8, brigand_thug 2.2, brigand_marksman 2.0, brigand_marauder 1.7, brigand_leader 1.0",
+    "strength": 141,
+    "day": 40,
+    "men": 5,
+    "level": 8
+   }
+  ],
+  "8L7": [
+   {
+    "ask": "job1",
+    "asked": 7,
+    "count": 7,
+    "dress": 84,
+    "won_in_100": 100,
+    "down_a_fight": 0.46,
+    "dead_a_fight": 0.04,
+    "stood": 7,
+    "kinds": "brigand_raider 2.2, brigand_marauder 2.1, brigand_marksman 1.6, brigand_thug 0.6, brigand_leader 0.5",
+    "strength": 209.6,
+    "day": 50,
+    "men": 8,
+    "level": 7
+   },
+   {
+    "ask": "job2",
+    "asked": 11,
+    "count": 11,
+    "dress": 84,
+    "won_in_100": 71,
+    "down_a_fight": 3,
+    "dead_a_fight": 0.38,
+    "stood": 11,
+    "kinds": "brigand_marauder 3.4, brigand_raider 3.3, brigand_marksman 2.3, brigand_thug 1.0, brigand_leader 0.9",
+    "strength": 209.6,
+    "day": 50,
+    "men": 8,
+    "level": 7
+   },
+   {
+    "ask": "job3",
+    "asked": 13,
+    "count": 13,
+    "dress": 84,
+    "won_in_100": 50,
+    "down_a_fight": 3.71,
+    "dead_a_fight": 0.88,
+    "stood": 13,
+    "kinds": "brigand_raider 4.0, brigand_marauder 3.9, brigand_marksman 2.8, brigand_thug 1.3, brigand_leader 0.9",
+    "strength": 209.6,
+    "day": 50,
+    "men": 8,
+    "level": 7
+   },
+   {
+    "ask": "road",
+    "asked": 11,
+    "count": 11,
+    "dress": 84,
+    "won_in_100": 83,
+    "down_a_fight": 2.13,
+    "dead_a_fight": 0.25,
+    "stood": 11,
+    "kinds": "brigand_marauder 3.4, brigand_raider 3.3, brigand_marksman 2.3, brigand_leader 1.0, brigand_thug 1.0",
+    "strength": 209.6,
+    "day": 50,
+    "men": 8,
+    "level": 7
+   }
+  ]
+ },
+ "walk_before": {
+  "day": 40,
+  "clout": 500,
+  "company": "crew5_L8_late.json",
+  "loss": [
+   {
+    "label": "the shakedown card",
+    "fired": {
+     "card": "scavenger_shakedown"
+    },
+    "still": false,
+    "bell": {
+     "them": 8,
+     "mine": 5,
+     "kinds": {
+      "brigand_leader": 1,
+      "brigand_thug": 2,
+      "brigand_marauder": 4,
+      "brigand_raider": 1
+     },
+     "dress": 90,
+     "theirHp": 745,
+     "myHp": "99/99 88/88 114/114 85/85 95/95"
+    },
+    "bellPic": "03_the_shakedown_card_at_the_bell.png",
+    "result": "lost",
+    "lost": {
+     "dead": 1,
+     "down": 4,
+     "fled": 0
+    }
+   }
+  ],
+  "woke": {
+   "town": "Anarchists",
+   "at": [
+    28,
+    9
+   ],
+   "taken": [
+    "DESI",
+    "RAUL",
+    "BOOKIE"
+   ],
+   "job": "rescue-40-93128",
+   "said": "The road crew keep the field. Somebody drags you to the nearest town. The road crew have your men and your gear. DESI, RAUL, BOOKIE are still alive. Go get them.",
+   "glass": {
+    "buttons": [
+     "@lagos_gen_boymy brother sel",
+     "PLAY2x",
+     "HEAL",
+     "CREW",
+     "RELATIONS",
+     "SETTINGS"
+    ],
+    "said": [
+     "The road crew keep the field. Somebody drags you to the nearest town. The road crew have your men and your gear. DESI, R"
+    ]
+   }
+  },
+  "after": {
+   "men": 1,
+   "strength": {
+    "strength": 28.2,
+    "levels": 24,
+    "kit": 4.2,
+    "men": 1,
+    "counted": 1,
+    "armourRead": true
+   },
+   "asks": [
+    {
+     "skulls": 1,
+     "count": 3,
+     "dress": 67
+    },
+    {
+     "skulls": 2,
+     "count": 5,
+     "dress": 67
+    },
+    {
+     "skulls": 3,
+     "count": 5,
+     "dress": 67
+    },
+    {
+     "road": true,
+     "count": 6,
+     "dress": 67,
+     "line": {
+      "stands": 1.22,
+      "comes": 1.72
+     }
+    }
+   ],
+   "you": {
+    "hpMax": 99,
+    "hp": 26
+   },
+   "batteries": 290,
+   "day": 40,
+   "min": 660,
+   "held": [
+    {
+     "id": "rescue-40-93128",
+     "title": "Get your men back from The road crew",
+     "skulls": 1,
+     "rescue": true,
+     "at": {
+      "x": 18,
+      "y": 15
+     }
+    }
+   ],
+   "taken": [
+    "DESI",
+    "RAUL",
+    "BOOKIE"
+   ],
+   "town": null
+  },
+  "back": [
+   {
+    "label": "the rescue, try 1 at once",
+    "fired": {
+     "job": "rescue-40-93128",
+     "at": {
+      "x": 18,
+      "y": 15
+     }
+    },
+    "still": false,
+    "bell": {
+     "them": 1,
+     "mine": 1,
+     "kinds": {
+      "short_faced_bear": 1
+     },
+     "dress": 67,
+     "theirHp": 500,
+     "myHp": "26/99"
+    },
+    "bellPic": "06_the_rescue_try_1_at_once_at_the_bell.png",
+    "result": "lost",
+    "lost": {
+     "dead": 0,
+     "down": 1,
+     "fled": 0
+    },
+    "rest": 0,
+    "now": {
+     "men": 1,
+     "strength": {
+      "strength": 28.2,
+      "levels": 24,
+      "kit": 4.2,
+      "men": 1,
+      "counted": 1,
+      "armourRead": true
+     },
+     "asks": [
+      {
+       "skulls": 1,
+       "count": 3,
+       "dress": 67
+      },
+      {
+       "skulls": 2,
+       "count": 5,
+       "dress": 67
+      },
+      {
+       "skulls": 3,
+       "count": 5,
+       "dress": 67
+      },
+      {
+       "road": true,
+       "count": 6,
+       "dress": 67,
+       "line": {
+        "stands": 1.22,
+        "comes": 1.72
+       }
+      }
+     ],
+     "you": {
+      "hpMax": 99,
+      "hp": 26
+     },
+     "batteries": 290,
+     "day": 40,
+     "min": 660,
+     "held": [
+      {
+       "id": "rescue-40-93128",
+       "title": "Get your men back from The road crew",
+       "skulls": 1,
+       "rescue": true,
+       "at": {
+        "x": 18,
+        "y": 15
+       }
+      }
+     ],
+     "taken": [
+      "DESI",
+      "RAUL",
+      "BOOKIE"
+     ],
+     "town": null
+    }
+   },
+   {
+    "label": "the rescue, try 2 after 24 hours of rest",
+    "fired": {
+     "job": "rescue-40-93128",
+     "at": {
+      "x": 18,
+      "y": 15
+     }
+    },
+    "still": false,
+    "bell": {
+     "them": 1,
+     "mine": 1,
+     "kinds": {
+      "ground_sloth": 1
+     },
+     "dress": 67,
+     "theirHp": 500,
+     "myHp": "99/99"
+    },
+    "bellPic": "08_the_rescue_try_2_after_24_hours_of_rest_at_the_bel.png",
+    "result": "lost",
+    "lost": {
+     "dead": 0,
+     "down": 1,
+     "fled": 0
+    },
+    "rest": 24,
+    "now": {
+     "men": 1,
+     "strength": {
+      "strength": 28.2,
+      "levels": 24,
+      "kit": 4.2,
+      "men": 1,
+      "counted": 1,
+      "armourRead": true
+     },
+     "asks": [
+      {
+       "skulls": 1,
+       "count": 3,
+       "dress": 67
+      },
+      {
+       "skulls": 2,
+       "count": 5,
+       "dress": 67
+      },
+      {
+       "skulls": 3,
+       "count": 5,
+       "dress": 67
+      },
+      {
+       "road": true,
+       "count": 6,
+       "dress": 67,
+       "line": {
+        "stands": 1.22,
+        "comes": 1.72
+       }
+      }
+     ],
+     "you": {
+      "hpMax": 99,
+      "hp": 99
+     },
+     "batteries": 286,
+     "day": 41,
+     "min": -120,
+     "held": [
+      {
+       "id": "rescue-40-93128",
+       "title": "Get your men back from The road crew",
+       "skulls": 1,
+       "rescue": true,
+       "at": {
+        "x": 18,
+        "y": 15
+       }
+      }
+     ],
+     "taken": [
+      "DESI",
+      "RAUL",
+      "BOOKIE"
+     ],
+     "town": null
+    }
+   },
+   {
+    "label": "the rescue, try 3 after 24 hours of rest",
+    "fired": {
+     "job": "rescue-40-93128",
+     "at": {
+      "x": 18,
+      "y": 15
+     }
+    },
+    "still": false,
+    "bell": {
+     "them": 2,
+     "mine": 1,
+     "kinds": {
+      "feral_bull": 2
+     },
+     "dress": 67,
+     "theirHp": 1000,
+     "myHp": "99/99"
+    },
+    "bellPic": "10_the_rescue_try_3_after_24_hours_of_rest_at_the_bel.png",
+    "result": "won",
+    "lost": {
+     "dead": 0,
+     "down": 0,
+     "fled": 0
+    },
+    "rest": 24,
+    "now": {
+     "men": 1,
+     "strength": {
+      "strength": 28.2,
+      "levels": 24,
+      "kit": 4.2,
+      "men": 1,
+      "counted": 1,
+      "armourRead": true
+     },
+     "asks": [
+      {
+       "skulls": 1,
+       "count": 3,
+       "dress": 67
+      },
+      {
+       "skulls": 2,
+       "count": 5,
+       "dress": 67
+      },
+      {
+       "skulls": 3,
+       "count": 5,
+       "dress": 67
+      },
+      {
+       "road": true,
+       "count": 6,
+       "dress": 67,
+       "line": {
+        "stands": 1.22,
+        "comes": 1.72
+       }
+      }
+     ],
+     "you": {
+      "hpMax": 99,
+      "hp": 99
+     },
+     "batteries": 285,
+     "day": 42,
+     "min": -120,
+     "held": [
+      {
+       "id": "rescue-40-93128",
+       "title": "Get your men back from The road crew",
+       "skulls": 1,
+       "rescue": true,
+       "at": {
+        "x": 18,
+        "y": 15
+       }
+      }
+     ],
+     "taken": [
+      "DESI",
+      "RAUL",
+      "BOOKIE"
+     ],
+     "town": null
+    }
+   },
+   {
+    "try": 4,
+    "rest": 24,
+    "now": {
+     "men": 4,
+     "strength": {
+      "strength": 112.8,
+      "levels": 96,
+      "kit": 16.8,
+      "men": 4,
+      "counted": 4,
+      "armourRead": true
+     },
+     "asks": [
+      {
+       "skulls": 1,
+       "count": 4,
+       "dress": 87
+      },
+      {
+       "skulls": 2,
+       "count": 6,
+       "dress": 87
+      },
+      {
+       "skulls": 3,
+       "count": 8,
+       "dress": 87
+      },
+      {
+       "road": true,
+       "count": 8,
+       "dress": 87,
+       "line": {
+        "stands": 4.19,
+        "comes": 5.9
+       }
+      }
+     ],
+     "you": {
+      "hpMax": 99,
+      "hp": 99
+     },
+     "batteries": 284,
+     "day": 43,
+     "min": -120,
+     "held": [],
+     "taken": [],
+     "town": null
+    },
+    "done": "no rescue job held: his men are back"
+   }
+  ],
+  "before": {
+   "men": 5,
+   "strength": {
+    "strength": 141,
+    "levels": 120,
+    "kit": 21,
+    "men": 5,
+    "counted": 5,
+    "armourRead": true
+   },
+   "asks": [
+    {
+     "skulls": 1,
+     "count": 5,
+     "dress": 90
+    },
+    {
+     "skulls": 2,
+     "count": 8,
+     "dress": 90
+    },
+    {
+     "skulls": 3,
+     "count": 9,
+     "dress": 90
+    },
+    {
+     "road": true,
+     "count": 7,
+     "dress": 90,
+     "line": {
+      "stands": 5.1,
+      "comes": 7.22
+     }
+    }
+   ],
+   "you": null,
+   "batteries": 290,
+   "day": 40,
+   "min": 360,
+   "held": [],
+   "taken": [],
+   "town": null
+  },
+  "end": {
+   "men": 4,
+   "strength": {
+    "strength": 112.8,
+    "levels": 96,
+    "kit": 16.8,
+    "men": 4,
+    "counted": 4,
+    "armourRead": true
+   },
+   "asks": [
+    {
+     "skulls": 1,
+     "count": 4,
+     "dress": 87
+    },
+    {
+     "skulls": 2,
+     "count": 6,
+     "dress": 87
+    },
+    {
+     "skulls": 3,
+     "count": 8,
+     "dress": 87
+    },
+    {
+     "road": true,
+     "count": 8,
+     "dress": 87,
+     "line": {
+      "stands": 4.19,
+      "comes": 5.9
+     }
+    }
+   ],
+   "you": {
+    "hpMax": 99,
+    "hp": 99
+   },
+   "batteries": 284,
+   "day": 43,
+   "min": -120,
+   "held": [],
+   "taken": [],
+   "town": null
+  },
+  "errs": []
+ },
+ "walk_before_first": {
+  "day": 40,
+  "clout": 500,
+  "company": "crew5_L8_late.json",
+  "loss": [
+   {
+    "label": "the shakedown card",
+    "fired": {
+     "card": "scavenger_shakedown"
+    },
+    "still": false,
+    "bell": {
+     "them": 10,
+     "mine": 5,
+     "kinds": {
+      "brigand_leader": 1,
+      "brigand_marauder": 4,
+      "brigand_marksman": 4,
+      "brigand_thug": 1
+     },
+     "dress": 90,
+     "theirHp": 895,
+     "myHp": "99/99 88/88 114/114 85/85 95/95"
+    },
+    "result": "lost",
+    "lost": {
+     "dead": 1,
+     "down": 4,
+     "fled": 0
+    }
+   }
+  ],
+  "woke": {
+   "town": "Blues",
+   "at": [
+    45,
+    58
+   ],
+   "taken": [
+    "DESI",
+    "TITO",
+    "BOOKIE"
+   ],
+   "job": "rescue-40-99515",
+   "said": "The road crew keep the field. Somebody drags you to the nearest town. The road crew have your men and your gear. DESI, TITO, BOOKIE are still alive. Go get them.",
+   "glass": {
+    "buttons": [
+     "@echopark_rosaeleven years s",
+     "PLAY2x",
+     "HEAL",
+     "CREW",
+     "RELATIONS",
+     "SETTINGS"
+    ],
+    "said": [
+     "The road crew keep the field. Somebody drags you to the nearest town. The road crew have your men and your gear. DESI, T"
+    ]
+   }
+  },
+  "after": {
+   "men": 1,
+   "strength": {
+    "strength": 28.2,
+    "levels": 24,
+    "kit": 4.2,
+    "men": 1,
+    "counted": 1,
+    "armourRead": true
+   },
+   "asks": [
+    {
+     "skulls": 1,
+     "count": 3,
+     "dress": 67
+    },
+    {
+     "skulls": 2,
+     "count": 5,
+     "dress": 67
+    },
+    {
+     "skulls": 3,
+     "count": 5,
+     "dress": 67
+    },
+    {
+     "road": true,
+     "count": 6,
+     "dress": 67,
+     "line": {
+      "stands": 1.22,
+      "comes": 1.72
+     }
+    }
+   ],
+   "you": {
+    "hpMax": 99,
+    "hp": 26
+   },
+   "batteries": 290,
+   "day": 40,
+   "min": 660,
+   "held": [
+    {
+     "id": "rescue-40-99515",
+     "title": "Get your men back from The road crew",
+     "skulls": 1,
+     "rescue": true,
+     "at": {
+      "x": 26,
+      "y": 81
+     }
+    }
+   ],
+   "taken": [
+    "DESI",
+    "TITO",
+    "BOOKIE"
+   ],
+   "town": null
+  },
+  "back": [
+   {
+    "label": "the rescue, try 1 at once",
+    "fired": {
+     "job": "rescue-40-99515",
+     "at": {
+      "x": 26,
+      "y": 81
+     }
+    },
+    "still": false,
+    "bell": {
+     "them": 2,
+     "mine": 1,
+     "kinds": {
+      "ancient_bison": 2
+     },
+     "dress": 67,
+     "theirHp": 1000,
+     "myHp": "26/99"
+    },
+    "result": "lost",
+    "lost": {
+     "dead": 0,
+     "down": 1,
+     "fled": 0
+    },
+    "rest": 0,
+    "now": {
+     "men": 1,
+     "strength": {
+      "strength": 28.2,
+      "levels": 24,
+      "kit": 4.2,
+      "men": 1,
+      "counted": 1,
+      "armourRead": true
+     },
+     "asks": [
+      {
+       "skulls": 1,
+       "count": 3,
+       "dress": 67
+      },
+      {
+       "skulls": 2,
+       "count": 5,
+       "dress": 67
+      },
+      {
+       "skulls": 3,
+       "count": 5,
+       "dress": 67
+      },
+      {
+       "road": true,
+       "count": 6,
+       "dress": 67,
+       "line": {
+        "stands": 1.22,
+        "comes": 1.72
+       }
+      }
+     ],
+     "you": {
+      "hpMax": 99,
+      "hp": 26
+     },
+     "batteries": 290,
+     "day": 40,
+     "min": 660,
+     "held": [
+      {
+       "id": "rescue-40-99515",
+       "title": "Get your men back from The road crew",
+       "skulls": 1,
+       "rescue": true,
+       "at": {
+        "x": 26,
+        "y": 81
+       }
+      }
+     ],
+     "taken": [
+      "DESI",
+      "TITO",
+      "BOOKIE"
+     ],
+     "town": null
+    }
+   },
+   {
+    "label": "the rescue, try 2 after 24 hours of rest",
+    "fired": {
+     "job": "rescue-40-99515",
+     "at": {
+      "x": 26,
+      "y": 81
+     }
+    },
+    "still": false,
+    "bell": {
+     "them": 1,
+     "mine": 1,
+     "kinds": {
+      "ground_sloth": 1
+     },
+     "dress": 67,
+     "theirHp": 500,
+     "myHp": "99/99"
+    },
+    "result": "lost",
+    "lost": {
+     "dead": 0,
+     "down": 1,
+     "fled": 0
+    },
+    "rest": 24,
+    "now": {
+     "men": 1,
+     "strength": {
+      "strength": 28.2,
+      "levels": 24,
+      "kit": 4.2,
+      "men": 1,
+      "counted": 1,
+      "armourRead": true
+     },
+     "asks": [
+      {
+       "skulls": 1,
+       "count": 3,
+       "dress": 67
+      },
+      {
+       "skulls": 2,
+       "count": 5,
+       "dress": 67
+      },
+      {
+       "skulls": 3,
+       "count": 5,
+       "dress": 67
+      },
+      {
+       "road": true,
+       "count": 6,
+       "dress": 67,
+       "line": {
+        "stands": 1.22,
+        "comes": 1.72
+       }
+      }
+     ],
+     "you": {
+      "hpMax": 99,
+      "hp": 99
+     },
+     "batteries": 287,
+     "day": 41,
+     "min": -120,
+     "held": [
+      {
+       "id": "rescue-40-99515",
+       "title": "Get your men back from The road crew",
+       "skulls": 1,
+       "rescue": true,
+       "at": {
+        "x": 26,
+        "y": 81
+       }
+      }
+     ],
+     "taken": [
+      "DESI",
+      "TITO",
+      "BOOKIE"
+     ],
+     "town": null
+    }
+   },
+   {
+    "label": "the rescue, try 3 after 24 hours of rest",
+    "fired": {
+     "job": "rescue-40-99515",
+     "at": {
+      "x": 26,
+      "y": 81
+     }
+    },
+    "still": false,
+    "bell": {
+     "them": 1,
+     "mine": 1,
+     "kinds": {
+      "short_faced_bear": 1
+     },
+     "dress": 67,
+     "theirHp": 500,
+     "myHp": "99/99"
+    },
+    "result": "won",
+    "lost": {
+     "dead": 0,
+     "down": 0,
+     "fled": 0
+    },
+    "rest": 24,
+    "now": {
+     "men": 1,
+     "strength": {
+      "strength": 28.2,
+      "levels": 24,
+      "kit": 4.2,
+      "men": 1,
+      "counted": 1,
+      "armourRead": true
+     },
+     "asks": [
+      {
+       "skulls": 1,
+       "count": 3,
+       "dress": 67
+      },
+      {
+       "skulls": 2,
+       "count": 5,
+       "dress": 67
+      },
+      {
+       "skulls": 3,
+       "count": 5,
+       "dress": 67
+      },
+      {
+       "road": true,
+       "count": 6,
+       "dress": 67,
+       "line": {
+        "stands": 1.22,
+        "comes": 1.72
+       }
+      }
+     ],
+     "you": {
+      "hpMax": 99,
+      "hp": 99
+     },
+     "batteries": 285,
+     "day": 42,
+     "min": -120,
+     "held": [
+      {
+       "id": "rescue-40-99515",
+       "title": "Get your men back from The road crew",
+       "skulls": 1,
+       "rescue": true,
+       "at": {
+        "x": 26,
+        "y": 81
+       }
+      }
+     ],
+     "taken": [
+      "DESI",
+      "TITO",
+      "BOOKIE"
+     ],
+     "town": null
+    }
+   },
+   {
+    "try": 4,
+    "rest": 24,
+    "now": {
+     "men": 4,
+     "strength": {
+      "strength": 112.8,
+      "levels": 96,
+      "kit": 16.8,
+      "men": 4,
+      "counted": 4,
+      "armourRead": true
+     },
+     "asks": [
+      {
+       "skulls": 1,
+       "count": 4,
+       "dress": 87
+      },
+      {
+       "skulls": 2,
+       "count": 6,
+       "dress": 87
+      },
+      {
+       "skulls": 3,
+       "count": 8,
+       "dress": 87
+      },
+      {
+       "road": true,
+       "count": 10,
+       "dress": 87,
+       "line": {
+        "stands": 4.19,
+        "comes": 5.9
+       }
+      }
+     ],
+     "you": {
+      "hpMax": 99,
+      "hp": 99
+     },
+     "batteries": 283,
+     "day": 43,
+     "min": -120,
+     "held": [],
+     "taken": [],
+     "town": null
+    },
+    "done": "no rescue job held: his men are back"
+   }
+  ],
+  "before": {
+   "men": 5,
+   "strength": {
+    "strength": 141,
+    "levels": 120,
+    "kit": 21,
+    "men": 5,
+    "counted": 5,
+    "armourRead": true
+   },
+   "asks": [
+    {
+     "skulls": 1,
+     "count": 5,
+     "dress": 90
+    },
+    {
+     "skulls": 2,
+     "count": 8,
+     "dress": 90
+    },
+    {
+     "skulls": 3,
+     "count": 9,
+     "dress": 90
+    },
+    {
+     "road": true,
+     "count": 7,
+     "dress": 90,
+     "line": {
+      "stands": 5.1,
+      "comes": 7.22
+     }
+    }
+   ],
+   "you": null,
+   "batteries": 290,
+   "day": 40,
+   "min": 360,
+   "held": [],
+   "taken": [],
+   "town": null
+  },
+  "end": {
+   "men": 4,
+   "strength": {
+    "strength": 112.8,
+    "levels": 96,
+    "kit": 16.8,
+    "men": 4,
+    "counted": 4,
+    "armourRead": true
+   },
+   "asks": [
+    {
+     "skulls": 1,
+     "count": 4,
+     "dress": 87
+    },
+    {
+     "skulls": 2,
+     "count": 6,
+     "dress": 87
+    },
+    {
+     "skulls": 3,
+     "count": 8,
+     "dress": 87
+    },
+    {
+     "road": true,
+     "count": 10,
+     "dress": 87,
+     "line": {
+      "stands": 4.19,
+      "comes": 5.9
+     }
+    }
+   ],
+   "you": {
+    "hpMax": 99,
+    "hp": 99
+   },
+   "batteries": 283,
+   "day": 43,
+   "min": -120,
+   "held": [],
+   "taken": [],
+   "town": null
+  },
+  "errs": []
+ },
+ "walk_after": {
+  "day": 40,
+  "clout": 500,
+  "company": "crew5_L8_late.json",
+  "loss": [
+   {
+    "label": "the shakedown card",
+    "fired": {
+     "card": "scavenger_shakedown"
+    },
+    "still": false,
+    "bell": {
+     "them": 10,
+     "mine": 5,
+     "kinds": {
+      "brigand_leader": 1,
+      "brigand_marauder": 3,
+      "brigand_marksman": 3,
+      "brigand_poacher": 1,
+      "brigand_raider": 1,
+      "brigand_thug": 1
+     },
+     "dress": 67,
+     "theirHp": 831,
+     "myHp": "99/99 88/88 114/114 85/85 95/95"
+    },
+    "bellPic": "03_the_shakedown_card_at_the_bell.png",
+    "result": "won",
+    "lost": {
+     "dead": 1,
+     "down": 2,
+     "fled": 0
+    }
+   },
+   {
+    "label": "the toll crew card, his men standing still",
+    "fired": {
+     "card": "toll_crew"
+    },
+    "still": true,
+    "bell": {
+     "them": 8,
+     "mine": 4,
+     "kinds": {
+      "brigand_leader": 1,
+      "brigand_thug": 3,
+      "brigand_poacher": 1,
+      "brigand_marksman": 2,
+      "brigand_raider": 1
+     },
+     "dress": 67,
+     "theirHp": 515,
+     "myHp": "99/99 114/114 4/83 4/93"
+    },
+    "bellPic": "05_the_toll_crew_card_his_men_standing_still_at_the_b.png",
+    "result": "lost",
+    "lost": {
+     "dead": 1,
+     "down": 3,
+     "fled": 0
+    }
+   }
+  ],
+  "woke": {
+   "town": "Anarchists",
+   "at": [
+    36,
+    17
+   ],
+   "taken": [
+    "RAUL",
+    "TITO"
+   ],
+   "job": "rescue-40-18934",
+   "said": "The road crew keep the field. Somebody drags you to the nearest town. The road crew have your men and your gear. RAUL, TITO are still alive. Go get them.",
+   "glass": {
+    "buttons": [
+     "@tran.eth.radiothank you Nig",
+     "PLAY2x",
+     "HEAL",
+     "CREW",
+     "RELATIONS",
+     "SETTINGS"
+    ],
+    "said": [
+     "The road crew keep the field. Somebody drags you to the nearest town. The road crew have your men and your gear. RAUL, T"
+    ]
+   }
+  },
+  "after": {
+   "men": 1,
+   "strength": {
+    "strength": 28.2,
+    "levels": 24,
+    "kit": 4.2,
+    "men": 1,
+    "counted": 1,
+    "armourRead": true
+   },
+   "asks": [
+    {
+     "skulls": 1,
+     "count": 3,
+     "dress": 21
+    },
+    {
+     "skulls": 2,
+     "count": 5,
+     "dress": 21
+    },
+    {
+     "skulls": 3,
+     "count": 5,
+     "dress": 21
+    },
+    {
+     "road": true,
+     "count": 6,
+     "dress": 40,
+     "line": {
+      "stands": 1.22,
+      "comes": 1.72
+     }
+    }
+   ],
+   "you": {
+    "hpMax": 99,
+    "hp": 26
+   },
+   "batteries": 303,
+   "day": 40,
+   "min": 720,
+   "held": [
+    {
+     "id": "rescue-40-18934",
+     "title": "Get your men back from The road crew",
+     "skulls": 1,
+     "rescue": true,
+     "at": {
+      "x": 30,
+      "y": 21
+     }
+    }
+   ],
+   "taken": [
+    "RAUL",
+    "TITO"
+   ],
+   "town": null
+  },
+  "back": [
+   {
+    "label": "the rescue, try 1 at once",
+    "fired": {
+     "job": "rescue-40-18934",
+     "at": {
+      "x": 30,
+      "y": 21
+     }
+    },
+    "still": false,
+    "bell": {
+     "them": 3,
+     "mine": 1,
+     "kinds": {
+      "brigand_poacher": 1,
+      "brigand_thug": 2
+     },
+     "dress": 21,
+     "theirHp": 165,
+     "myHp": "26/99"
+    },
+    "bellPic": "08_the_rescue_try_1_at_once_at_the_bell.png",
+    "result": "won",
+    "lost": {
+     "dead": 0,
+     "down": 0,
+     "fled": 0
+    },
+    "rest": 0,
+    "now": {
+     "men": 1,
+     "strength": {
+      "strength": 28.2,
+      "levels": 24,
+      "kit": 4.2,
+      "men": 1,
+      "counted": 1,
+      "armourRead": true
+     },
+     "asks": [
+      {
+       "skulls": 1,
+       "count": 3,
+       "dress": 21
+      },
+      {
+       "skulls": 2,
+       "count": 5,
+       "dress": 21
+      },
+      {
+       "skulls": 3,
+       "count": 5,
+       "dress": 21
+      },
+      {
+       "road": true,
+       "count": 6,
+       "dress": 40,
+       "line": {
+        "stands": 1.22,
+        "comes": 1.72
+       }
+      }
+     ],
+     "you": {
+      "hpMax": 99,
+      "hp": 26
+     },
+     "batteries": 303,
+     "day": 40,
+     "min": 720,
+     "held": [
+      {
+       "id": "rescue-40-18934",
+       "title": "Get your men back from The road crew",
+       "skulls": 1,
+       "rescue": true,
+       "at": {
+        "x": 30,
+        "y": 21
+       }
+      }
+     ],
+     "taken": [
+      "RAUL",
+      "TITO"
+     ],
+     "town": null
+    }
+   },
+   {
+    "try": 2,
+    "rest": 24,
+    "now": {
+     "men": 3,
+     "strength": {
+      "strength": 84.6,
+      "levels": 72,
+      "kit": 12.6,
+      "men": 3,
+      "counted": 3,
+      "armourRead": true
+     },
+     "asks": [
+      {
+       "skulls": 1,
+       "count": 3,
+       "dress": 82
+      },
+      {
+       "skulls": 2,
+       "count": 5,
+       "dress": 82
+      },
+      {
+       "skulls": 3,
+       "count": 6,
+       "dress": 82
+      },
+      {
+       "road": true,
+       "count": 7,
+       "dress": 51,
+       "line": {
+        "stands": 3.24,
+        "comes": 4.58
+       }
+      }
+     ],
+     "you": {
+      "hpMax": 99,
+      "hp": 99
+     },
+     "batteries": 299,
+     "day": 41,
+     "min": -120,
+     "held": [],
+     "taken": [],
+     "town": null
+    },
+    "done": "no rescue job held: his men are back"
+   }
+  ],
+  "before": {
+   "men": 5,
+   "strength": {
+    "strength": 141,
+    "levels": 120,
+    "kit": 21,
+    "men": 5,
+    "counted": 5,
+    "armourRead": true
+   },
+   "asks": [
+    {
+     "skulls": 1,
+     "count": 5,
+     "dress": 90
+    },
+    {
+     "skulls": 2,
+     "count": 8,
+     "dress": 90
+    },
+    {
+     "skulls": 3,
+     "count": 9,
+     "dress": 90
+    },
+    {
+     "road": true,
+     "count": 7,
+     "dress": 89,
+     "line": {
+      "stands": 5.1,
+      "comes": 7.22
+     }
+    }
+   ],
+   "you": null,
+   "batteries": 290,
+   "day": 40,
+   "min": 360,
+   "held": [],
+   "taken": [],
+   "town": null
+  },
+  "end": {
+   "men": 3,
+   "strength": {
+    "strength": 84.6,
+    "levels": 72,
+    "kit": 12.6,
+    "men": 3,
+    "counted": 3,
+    "armourRead": true
+   },
+   "asks": [
+    {
+     "skulls": 1,
+     "count": 3,
+     "dress": 82
+    },
+    {
+     "skulls": 2,
+     "count": 5,
+     "dress": 82
+    },
+    {
+     "skulls": 3,
+     "count": 6,
+     "dress": 82
+    },
+    {
+     "road": true,
+     "count": 7,
+     "dress": 51,
+     "line": {
+      "stands": 3.24,
+      "comes": 4.58
+     }
+    }
+   ],
+   "you": {
+    "hpMax": 99,
+    "hp": 99
+   },
+   "batteries": 299,
+   "day": 41,
+   "min": -120,
+   "held": [],
+   "taken": [],
+   "town": null
+  },
+  "errs": []
+ },
+ "walk_after_lost_on_auto": {
+  "day": 40,
+  "clout": 500,
+  "company": "crew5_L8_late.json",
+  "loss": [
+   {
+    "label": "the shakedown card",
+    "fired": {
+     "card": "scavenger_shakedown"
+    },
+    "still": false,
+    "bell": {
+     "them": 9,
+     "mine": 5,
+     "kinds": {
+      "brigand_leader": 1,
+      "brigand_marauder": 3,
+      "brigand_raider": 4,
+      "brigand_marksman": 1
+     },
+     "dress": 73,
+     "theirHp": 805,
+     "myHp": "99/99 88/88 114/114 85/85 95/95"
+    },
+    "bellPic": "03_the_shakedown_card_at_the_bell.png",
+    "result": "lost",
+    "lost": {
+     "dead": 2,
+     "down": 3,
+     "fled": 0
+    }
+   }
+  ],
+  "woke": {
+   "town": "Mob",
+   "at": [
+    44,
+    61
+   ],
+   "taken": [
+    "DESI",
+    "RAUL"
+   ],
+   "job": "rescue-40-53831",
+   "said": "The road crew keep the field. Somebody drags you to the nearest town. The road crew have your men and your gear. DESI, RAUL are still alive. Go get them.",
+   "glass": {
+    "buttons": [
+     "@dixie_pantrythe convoy came",
+     "PLAY2x",
+     "HEAL",
+     "CREW",
+     "RELATIONS",
+     "SETTINGS"
+    ],
+    "said": [
+     "BOOKIE didn't get up, carnal. He's gone."
+    ]
+   }
+  },
+  "after": {
+   "men": 1,
+   "strength": {
+    "strength": 28.2,
+    "levels": 24,
+    "kit": 4.2,
+    "men": 1,
+    "counted": 1,
+    "armourRead": true
+   },
+   "asks": [
+    {
+     "skulls": 1,
+     "count": 3,
+     "dress": 21
+    },
+    {
+     "skulls": 2,
+     "count": 5,
+     "dress": 21
+    },
+    {
+     "skulls": 3,
+     "count": 5,
+     "dress": 21
+    },
+    {
+     "road": true,
+     "count": 6,
+     "dress": 40,
+     "line": {
+      "stands": 1.22,
+      "comes": 1.72
+     }
+    }
+   ],
+   "you": {
+    "hpMax": 99,
+    "hp": 26
+   },
+   "batteries": 290,
+   "day": 40,
+   "min": 660,
+   "held": [
+    {
+     "id": "rescue-40-53831",
+     "title": "Get your men back from The road crew",
+     "skulls": 1,
+     "rescue": true,
+     "at": {
+      "x": 27,
+      "y": 47
+     }
+    }
+   ],
+   "taken": [
+    "DESI",
+    "RAUL"
+   ],
+   "town": null
+  },
+  "back": [
+   {
+    "label": "the rescue, try 1 at once",
+    "fired": {
+     "job": "rescue-40-53831",
+     "at": {
+      "x": 27,
+      "y": 47
+     }
+    },
+    "still": false,
+    "bell": {
+     "them": 3,
+     "mine": 1,
+     "kinds": {
+      "brigand_thug": 3
+     },
+     "dress": 21,
+     "theirHp": 165,
+     "myHp": "26/99"
+    },
+    "bellPic": "06_the_rescue_try_1_at_once_at_the_bell.png",
+    "result": "won",
+    "lost": {
+     "dead": 0,
+     "down": 0,
+     "fled": 0
+    },
+    "rest": 0,
+    "now": {
+     "men": 1,
+     "strength": {
+      "strength": 28.2,
+      "levels": 24,
+      "kit": 4.2,
+      "men": 1,
+      "counted": 1,
+      "armourRead": true
+     },
+     "asks": [
+      {
+       "skulls": 1,
+       "count": 3,
+       "dress": 21
+      },
+      {
+       "skulls": 2,
+       "count": 5,
+       "dress": 21
+      },
+      {
+       "skulls": 3,
+       "count": 5,
+       "dress": 21
+      },
+      {
+       "road": true,
+       "count": 6,
+       "dress": 40,
+       "line": {
+        "stands": 1.22,
+        "comes": 1.72
+       }
+      }
+     ],
+     "you": {
+      "hpMax": 99,
+      "hp": 26
+     },
+     "batteries": 290,
+     "day": 40,
+     "min": 660,
+     "held": [
+      {
+       "id": "rescue-40-53831",
+       "title": "Get your men back from The road crew",
+       "skulls": 1,
+       "rescue": true,
+       "at": {
+        "x": 27,
+        "y": 47
+       }
+      }
+     ],
+     "taken": [
+      "DESI",
+      "RAUL"
+     ],
+     "town": null
+    }
+   },
+   {
+    "try": 2,
+    "rest": 24,
+    "now": {
+     "men": 3,
+     "strength": {
+      "strength": 84.6,
+      "levels": 72,
+      "kit": 12.6,
+      "men": 3,
+      "counted": 3,
+      "armourRead": true
+     },
+     "asks": [
+      {
+       "skulls": 1,
+       "count": 3,
+       "dress": 82
+      },
+      {
+       "skulls": 2,
+       "count": 5,
+       "dress": 82
+      },
+      {
+       "skulls": 3,
+       "count": 6,
+       "dress": 82
+      },
+      {
+       "road": true,
+       "count": 9,
+       "dress": 41,
+       "line": {
+        "stands": 3.24,
+        "comes": 4.58
+       }
+      }
+     ],
+     "you": {
+      "hpMax": 99,
+      "hp": 99
+     },
+     "batteries": 288,
+     "day": 41,
+     "min": -120,
+     "held": [],
+     "taken": [],
+     "town": null
+    },
+    "done": "no rescue job held: his men are back"
+   }
+  ],
+  "before": {
+   "men": 5,
+   "strength": {
+    "strength": 141,
+    "levels": 120,
+    "kit": 21,
+    "men": 5,
+    "counted": 5,
+    "armourRead": true
+   },
+   "asks": [
+    {
+     "skulls": 1,
+     "count": 5,
+     "dress": 90
+    },
+    {
+     "skulls": 2,
+     "count": 8,
+     "dress": 90
+    },
+    {
+     "skulls": 3,
+     "count": 9,
+     "dress": 90
+    },
+    {
+     "road": true,
+     "count": 7,
+     "dress": 89,
+     "line": {
+      "stands": 5.1,
+      "comes": 7.22
+     }
+    }
+   ],
+   "you": null,
+   "batteries": 290,
+   "day": 40,
+   "min": 360,
+   "held": [],
+   "taken": [],
+   "town": null
+  },
+  "end": {
+   "men": 3,
+   "strength": {
+    "strength": 84.6,
+    "levels": 72,
+    "kit": 12.6,
+    "men": 3,
+    "counted": 3,
+    "armourRead": true
+   },
+   "asks": [
+    {
+     "skulls": 1,
+     "count": 3,
+     "dress": 82
+    },
+    {
+     "skulls": 2,
+     "count": 5,
+     "dress": 82
+    },
+    {
+     "skulls": 3,
+     "count": 6,
+     "dress": 82
+    },
+    {
+     "road": true,
+     "count": 9,
+     "dress": 41,
+     "line": {
+      "stands": 3.24,
+      "comes": 4.58
+     }
+    }
+   ],
+   "you": {
+    "hpMax": 99,
+    "hp": 99
+   },
+   "batteries": 288,
+   "day": 41,
+   "min": -120,
+   "held": [],
+   "taken": [],
+   "town": null
+  },
+  "errs": []
+ }
+}

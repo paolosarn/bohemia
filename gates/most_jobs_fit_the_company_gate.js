@@ -60,11 +60,14 @@ const line = rows => [1, 20, 50, 90].map(d => 'day ' + d + ': ' + rows.filter(r 
       const jobs = [1, 2, 3].map(sk => { const p = partyMath('job', { skulls: sk }); return { sk, n: p.count, want: Math.max(partyV('job').min, Math.min(partyV('job').max, Math.floor(B.base_men[String(sk)] * m * ((partyV('difficulty_count_mult') || [])[partyDifficulty()] || 1) + 0.5))), days: p.days, stars: loopJobStars({ skulls: sk }) }; });
       const roam = partyMath('roaming', { x: city.x, y: city.y });
       DAY.day = was;
-      return { loaded: PARTY_MATH.loaded, str, jobs, roamDays: roam.days, dress: partyDressDay(str, B.dress) };
+      /* re-aimed BESTIARY 8 12/4 (ask row 864, rule 495(a)): the dress is read in the one module that reads his company
+         (engine/bohemia_band_stands.js dress: the few-men ramp and Battle Brothers' floor, the floor's men the floor's kinds) */
+      const ds = window.BohemiaBandStands ? BohemiaBandStands.dress(str, B, window.__COMPANY_STRENGTH || null) : str;
+      return { loaded: PARTY_MATH.loaded, str, jobs, roamDays: roam.days, dress: partyDressDay(ds, B.dress), plain: partyDressDay(str, B.dress) };
     });
     ok('M4 the game uses it: the job count is the multiplier on the skulls\' base, dressed for his strength, the stars the skulls',
       g.loaded && g.jobs.every(j => j.n === j.want && j.days === g.dress && j.stars === j.sk) && g.roamDays === 40 && g.dress < 40,
-      'strength ' + g.str + ' (a new crew): ' + g.jobs.map(j => j.sk + '★ ' + j.n + ' men dressed for day ' + j.days).join(', ') + '; on day 40 a roaming party is dressed for day ' + g.roamDays);
+      'strength ' + g.str + ' (a new crew): ' + g.jobs.map(j => j.sk + '★ ' + j.n + ' men dressed for day ' + j.days).join(', ') + ' (his strength read through the module: day ' + g.dress + '; the plain table: day ' + g.plain + '); on day 40 a roaming party is dressed for day ' + g.roamDays);
     ok('M5 nothing threw', errs.length === 0, errs.slice(0, 2).join(' | '));
   } catch (e) { ok('the game ran', false, String(e.message).slice(0, 160)); }
   if (d) await d.close();

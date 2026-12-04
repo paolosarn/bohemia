@@ -44,7 +44,11 @@ async function run(plant) {
     'like_men ' + (gr && gr.like_men) + ', small ' + JSON.stringify(gr && gr.small) + '; champion ' + JSON.stringify(nc && { b: nc.value.base_pct, e: nc.value.elite_pct, by_skulls: nc.value.by_skulls_pct }) + '; human factions unnamed: ' + (unnamed.join(',') || 'none') + '; champion kinds still in a late mix: ' + (lateCh.join(',') || 'none'));
   /* G2 */
   const CW = T('slices/BOHEMIA_CITY_WORLD.html');
-  const anchors = ['rule 491(a), job_bb.grows.small', 'B.k * Math.pow(strC / 100, B.exp)', '__dress = str * Math.pow(__G0.like_men / __c0.counted, __t)', 'over: over, skulls:'].filter(a => CW.indexOf(a) < 0);
+  /* re-aimed BESTIARY 8 12/4 (rule 495(b)): the dress's ramp moved from the page into the one module that reads his company
+     (engine/bohemia_band_stands.js dress, with the floor's share); the page calls it */
+  const BS = T('engine/bohemia_band_stands.js');
+  const anchors = ['rule 491(a), job_bb.grows.small', 'B.k * Math.pow(strC / 100, B.exp)', 'BohemiaBandStands.dress(str, B, __c0)', 'over: over, skulls:'].filter(a => CW.indexOf(a) < 0)
+    .concat(['s = str * Math.pow(G.like_men / company.counted, R.t)'].filter(a => BS.indexOf(a) < 0));
   const killers = K.grown(G.companyOf(5, 'late').map(m => Object.assign({}, m, { level: 11 }))), recruits = K.grown(G.companyOf(3, 'early').map(m => Object.assign({}, m, { level: 1 })));
   const kc = K.strengthOf(killers), rc = K.strengthOf(recruits);
   const k3 = K.jobParty(kc, 3, 90), r1 = K.jobParty(rc, 1, 20), r1x = (() => { const save = PM.job_bb.value.grows; K.PM.job_bb.value.grows = null; const x = K.jobParty(rc, 1, 20); K.PM.job_bb.value.grows = save; return x; })();

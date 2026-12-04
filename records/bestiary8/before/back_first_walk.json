@@ -1,0 +1,538 @@
+{
+ "day": 40,
+ "clout": 500,
+ "company": "crew5_L8_late.json",
+ "loss": [
+  {
+   "label": "the shakedown card",
+   "fired": {
+    "card": "scavenger_shakedown"
+   },
+   "still": false,
+   "bell": {
+    "them": 10,
+    "mine": 5,
+    "kinds": {
+     "brigand_leader": 1,
+     "brigand_marauder": 4,
+     "brigand_marksman": 4,
+     "brigand_thug": 1
+    },
+    "dress": 90,
+    "theirHp": 895,
+    "myHp": "99/99 88/88 114/114 85/85 95/95"
+   },
+   "result": "lost",
+   "lost": {
+    "dead": 1,
+    "down": 4,
+    "fled": 0
+   }
+  }
+ ],
+ "woke": {
+  "town": "Blues",
+  "at": [
+   45,
+   58
+  ],
+  "taken": [
+   "DESI",
+   "TITO",
+   "BOOKIE"
+  ],
+  "job": "rescue-40-99515",
+  "said": "The road crew keep the field. Somebody drags you to the nearest town. The road crew have your men and your gear. DESI, TITO, BOOKIE are still alive. Go get them.",
+  "glass": {
+   "buttons": [
+    "@echopark_rosaeleven years s",
+    "PLAY2x",
+    "HEAL",
+    "CREW",
+    "RELATIONS",
+    "SETTINGS"
+   ],
+   "said": [
+    "The road crew keep the field. Somebody drags you to the nearest town. The road crew have your men and your gear. DESI, T"
+   ]
+  }
+ },
+ "after": {
+  "men": 1,
+  "strength": {
+   "strength": 28.2,
+   "levels": 24,
+   "kit": 4.2,
+   "men": 1,
+   "counted": 1,
+   "armourRead": true
+  },
+  "asks": [
+   {
+    "skulls": 1,
+    "count": 3,
+    "dress": 67
+   },
+   {
+    "skulls": 2,
+    "count": 5,
+    "dress": 67
+   },
+   {
+    "skulls": 3,
+    "count": 5,
+    "dress": 67
+   },
+   {
+    "road": true,
+    "count": 6,
+    "dress": 67,
+    "line": {
+     "stands": 1.22,
+     "comes": 1.72
+    }
+   }
+  ],
+  "you": {
+   "hpMax": 99,
+   "hp": 26
+  },
+  "batteries": 290,
+  "day": 40,
+  "min": 660,
+  "held": [
+   {
+    "id": "rescue-40-99515",
+    "title": "Get your men back from The road crew",
+    "skulls": 1,
+    "rescue": true,
+    "at": {
+     "x": 26,
+     "y": 81
+    }
+   }
+  ],
+  "taken": [
+   "DESI",
+   "TITO",
+   "BOOKIE"
+  ],
+  "town": null
+ },
+ "back": [
+  {
+   "label": "the rescue, try 1 at once",
+   "fired": {
+    "job": "rescue-40-99515",
+    "at": {
+     "x": 26,
+     "y": 81
+    }
+   },
+   "still": false,
+   "bell": {
+    "them": 2,
+    "mine": 1,
+    "kinds": {
+     "ancient_bison": 2
+    },
+    "dress": 67,
+    "theirHp": 1000,
+    "myHp": "26/99"
+   },
+   "result": "lost",
+   "lost": {
+    "dead": 0,
+    "down": 1,
+    "fled": 0
+   },
+   "rest": 0,
+   "now": {
+    "men": 1,
+    "strength": {
+     "strength": 28.2,
+     "levels": 24,
+     "kit": 4.2,
+     "men": 1,
+     "counted": 1,
+     "armourRead": true
+    },
+    "asks": [
+     {
+      "skulls": 1,
+      "count": 3,
+      "dress": 67
+     },
+     {
+      "skulls": 2,
+      "count": 5,
+      "dress": 67
+     },
+     {
+      "skulls": 3,
+      "count": 5,
+      "dress": 67
+     },
+     {
+      "road": true,
+      "count": 6,
+      "dress": 67,
+      "line": {
+       "stands": 1.22,
+       "comes": 1.72
+      }
+     }
+    ],
+    "you": {
+     "hpMax": 99,
+     "hp": 26
+    },
+    "batteries": 290,
+    "day": 40,
+    "min": 660,
+    "held": [
+     {
+      "id": "rescue-40-99515",
+      "title": "Get your men back from The road crew",
+      "skulls": 1,
+      "rescue": true,
+      "at": {
+       "x": 26,
+       "y": 81
+      }
+     }
+    ],
+    "taken": [
+     "DESI",
+     "TITO",
+     "BOOKIE"
+    ],
+    "town": null
+   }
+  },
+  {
+   "label": "the rescue, try 2 after 24 hours of rest",
+   "fired": {
+    "job": "rescue-40-99515",
+    "at": {
+     "x": 26,
+     "y": 81
+    }
+   },
+   "still": false,
+   "bell": {
+    "them": 1,
+    "mine": 1,
+    "kinds": {
+     "ground_sloth": 1
+    },
+    "dress": 67,
+    "theirHp": 500,
+    "myHp": "99/99"
+   },
+   "result": "lost",
+   "lost": {
+    "dead": 0,
+    "down": 1,
+    "fled": 0
+   },
+   "rest": 24,
+   "now": {
+    "men": 1,
+    "strength": {
+     "strength": 28.2,
+     "levels": 24,
+     "kit": 4.2,
+     "men": 1,
+     "counted": 1,
+     "armourRead": true
+    },
+    "asks": [
+     {
+      "skulls": 1,
+      "count": 3,
+      "dress": 67
+     },
+     {
+      "skulls": 2,
+      "count": 5,
+      "dress": 67
+     },
+     {
+      "skulls": 3,
+      "count": 5,
+      "dress": 67
+     },
+     {
+      "road": true,
+      "count": 6,
+      "dress": 67,
+      "line": {
+       "stands": 1.22,
+       "comes": 1.72
+      }
+     }
+    ],
+    "you": {
+     "hpMax": 99,
+     "hp": 99
+    },
+    "batteries": 287,
+    "day": 41,
+    "min": -120,
+    "held": [
+     {
+      "id": "rescue-40-99515",
+      "title": "Get your men back from The road crew",
+      "skulls": 1,
+      "rescue": true,
+      "at": {
+       "x": 26,
+       "y": 81
+      }
+     }
+    ],
+    "taken": [
+     "DESI",
+     "TITO",
+     "BOOKIE"
+    ],
+    "town": null
+   }
+  },
+  {
+   "label": "the rescue, try 3 after 24 hours of rest",
+   "fired": {
+    "job": "rescue-40-99515",
+    "at": {
+     "x": 26,
+     "y": 81
+    }
+   },
+   "still": false,
+   "bell": {
+    "them": 1,
+    "mine": 1,
+    "kinds": {
+     "short_faced_bear": 1
+    },
+    "dress": 67,
+    "theirHp": 500,
+    "myHp": "99/99"
+   },
+   "result": "won",
+   "lost": {
+    "dead": 0,
+    "down": 0,
+    "fled": 0
+   },
+   "rest": 24,
+   "now": {
+    "men": 1,
+    "strength": {
+     "strength": 28.2,
+     "levels": 24,
+     "kit": 4.2,
+     "men": 1,
+     "counted": 1,
+     "armourRead": true
+    },
+    "asks": [
+     {
+      "skulls": 1,
+      "count": 3,
+      "dress": 67
+     },
+     {
+      "skulls": 2,
+      "count": 5,
+      "dress": 67
+     },
+     {
+      "skulls": 3,
+      "count": 5,
+      "dress": 67
+     },
+     {
+      "road": true,
+      "count": 6,
+      "dress": 67,
+      "line": {
+       "stands": 1.22,
+       "comes": 1.72
+      }
+     }
+    ],
+    "you": {
+     "hpMax": 99,
+     "hp": 99
+    },
+    "batteries": 285,
+    "day": 42,
+    "min": -120,
+    "held": [
+     {
+      "id": "rescue-40-99515",
+      "title": "Get your men back from The road crew",
+      "skulls": 1,
+      "rescue": true,
+      "at": {
+       "x": 26,
+       "y": 81
+      }
+     }
+    ],
+    "taken": [
+     "DESI",
+     "TITO",
+     "BOOKIE"
+    ],
+    "town": null
+   }
+  },
+  {
+   "try": 4,
+   "rest": 24,
+   "now": {
+    "men": 4,
+    "strength": {
+     "strength": 112.8,
+     "levels": 96,
+     "kit": 16.8,
+     "men": 4,
+     "counted": 4,
+     "armourRead": true
+    },
+    "asks": [
+     {
+      "skulls": 1,
+      "count": 4,
+      "dress": 87
+     },
+     {
+      "skulls": 2,
+      "count": 6,
+      "dress": 87
+     },
+     {
+      "skulls": 3,
+      "count": 8,
+      "dress": 87
+     },
+     {
+      "road": true,
+      "count": 10,
+      "dress": 87,
+      "line": {
+       "stands": 4.19,
+       "comes": 5.9
+      }
+     }
+    ],
+    "you": {
+     "hpMax": 99,
+     "hp": 99
+    },
+    "batteries": 283,
+    "day": 43,
+    "min": -120,
+    "held": [],
+    "taken": [],
+    "town": null
+   },
+   "done": "no rescue job held: his men are back"
+  }
+ ],
+ "before": {
+  "men": 5,
+  "strength": {
+   "strength": 141,
+   "levels": 120,
+   "kit": 21,
+   "men": 5,
+   "counted": 5,
+   "armourRead": true
+  },
+  "asks": [
+   {
+    "skulls": 1,
+    "count": 5,
+    "dress": 90
+   },
+   {
+    "skulls": 2,
+    "count": 8,
+    "dress": 90
+   },
+   {
+    "skulls": 3,
+    "count": 9,
+    "dress": 90
+   },
+   {
+    "road": true,
+    "count": 7,
+    "dress": 90,
+    "line": {
+     "stands": 5.1,
+     "comes": 7.22
+    }
+   }
+  ],
+  "you": null,
+  "batteries": 290,
+  "day": 40,
+  "min": 360,
+  "held": [],
+  "taken": [],
+  "town": null
+ },
+ "end": {
+  "men": 4,
+  "strength": {
+   "strength": 112.8,
+   "levels": 96,
+   "kit": 16.8,
+   "men": 4,
+   "counted": 4,
+   "armourRead": true
+  },
+  "asks": [
+   {
+    "skulls": 1,
+    "count": 4,
+    "dress": 87
+   },
+   {
+    "skulls": 2,
+    "count": 6,
+    "dress": 87
+   },
+   {
+    "skulls": 3,
+    "count": 8,
+    "dress": 87
+   },
+   {
+    "road": true,
+    "count": 10,
+    "dress": 87,
+    "line": {
+     "stands": 4.19,
+     "comes": 5.9
+    }
+   }
+  ],
+  "you": {
+   "hpMax": 99,
+   "hp": 99
+  },
+  "batteries": 283,
+  "day": 43,
+  "min": -120,
+  "held": [],
+  "taken": [],
+  "town": null
+ },
+ "errs": []
+}

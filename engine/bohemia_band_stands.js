@@ -68,5 +68,28 @@
     if (!M || !(M.per_man > 0) || !(counted > 0)) return base;
     return Math.max(base, Math.min(M.cap || base, Math.round(counted * M.per_man)));
   }
-  root.BohemiaBandStands = { read: read, line: line, weaker: weaker, most: most };
+  /* THE DRESS READS HIS MEN, AND THE FLOOR'S MEN ARE THE FLOOR'S KINDS (BESTIARY 8 12/4, ask row 864, VAMILY rules 500(c), 491(b),
+     499(h); EYES 4: 'after one lost road card the five-man company is ONE man for a month and loses 4 fights in a row'). The strength a
+     job's dress is read at (the map's partyMath hands it to partyDressDay), here once (rule 495(b): it was the page's own line beside
+     read()). TWO PARTS:
+       THE RAMP (BESTIARY 4, rule 491(a)): a few strong men are dressed for a company of like_men men like theirs (his strength a
+       counted man), on read()'s ramp t: five killers meet killers.
+       THE FLOOR (Battle Brothers first): a contract is ONE budget, base x max(0.75, 0.94 x (strength / 100)^0.89), and its band is
+       bought from the spawn list with it (bb_all/0828_Game Mechanics.txt: 'roster strength has a very significant impact on enemy troop
+       size and composition'; bb_all/0131_Arena.txt: 'a min and max scaling from 0.75 to 5'). Ours splits the budget into the count
+       (base_men x the multiplier) and the dress. Where the floor holds the count up (the multiplier his strength asks is under
+       mult_min), Battle Brothers spends the floor on its cheapest band; ours bought the floor's men at his men's quality, so a man left
+       alone met three killers dressed for day 67 on day 40 (35 in 100 won at his full blood) and every job, his own men's rescue
+       included, was that. NOW the floor's share comes off the dress the way the top's over rides as better men (rule 491(a), the
+       fight's growUp): the dress is read at the ramped strength x (asked / mult_min). A company the floor does not hold (three men of
+       level 8 and up, every company of five) is dressed as before.
+     company: { strength, counted } as read() takes it. Returns the strength partyDressDay reads. */
+  function dress(str, jobBB, company) {
+    var B = jobBB || {}, G = B.grows, R = read(str, B, company), s = str;
+    if (G && G.small && company && company.counted > 0 && company.counted < G.like_men && Math.abs(company.strength - str) < 0.5) s = str * Math.pow(G.like_men / company.counted, R.t);
+    var asked = (B.k || 0.94) * Math.pow(Math.max(0, R.strC) / 100, B.exp || 0.89), lo = +B.mult_min || 0;
+    if (lo > 0 && asked < lo) s *= asked / lo;
+    return s;
+  }
+  root.BohemiaBandStands = { read: read, line: line, weaker: weaker, most: most, dress: dress };
 })(typeof window !== 'undefined' ? window : this);
