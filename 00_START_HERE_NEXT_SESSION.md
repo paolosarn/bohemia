@@ -20,6 +20,13 @@ empty lots breathe once; the first desk is food, water, a wall and MORE; a buy s
 Gates read the whole first desk by a real tap on MORE (tools/bohemia_home_desk.js). His place's dead cameras off the site (898 of 900 MB). VOTE
 home-base-the-first-build-12-4. records/BOHEMIA_HOME_BASE_THE_FIRST_BUILD_12_4_26.md
 
+PERKS 4 (perks-four-01gkdyut): 12/4 LATEST -- BUILD 12/4zzl THE LAST TWELVE PERKS, BUILT, NOT YET SEEN (rule 509(e)(f)). Its block is handoffs/PERKS.md.
+The last twelve perks that were only a number now each do a thing in the fight (BUILT LIKE A DOOR, HEADHUNTER and Battle Brothers' Dazed,
+HARD HEAD, LEAVES A MARK, FINISHER, THREADS THE NEEDLE, CARRIES THE WEIGHT, NO QUIT, BLOOD UP with Battle Brothers' attention, SLEDGE WORK,
+BOTTLE WORK, AXE WORK): no perk on LEVEL UP is only a number now; gate NO PERK OFFERED DOES NOTHING 46/0. CARGO POCKETS' slots: the
+engine and fight count them, the crew screen's drawing ROUTED to UI. VOTE perks4-the-last-twelve-12-4. NEXT: D/E/F and the LOOK wait on
+his letter. records/BOHEMIA_PERKS_FOUR_THE_LAST_TWELVE_12_4_26.md
+
 PERKS 3 (perks-three-01gkdyut): 12/4 LATEST -- BUILD 12/4d OUR HALF OF NINE PERKS (d739599c4) + 12/4t OUR HALF OF TWELVE PERKS (3137ecb2e), BUILT, NOT YET SEEN (rule 509(e)(f)). Its block is handoffs/PERKS.md.
 Twelve perks that were only a number now each do a thing in the fight (READS YOU, KEEPS YOU OUT, DOOR MAN, SEES IT COMING, MACHETE WORK,
 CLEAVER WORK, RIFLE WORK, SHAKES IT OFF, BOW WORK, NOTHING SCARES HIM, SLIPPERY, and THE NAME THEY WHISPER, a button now, its icon steel

@@ -1,5 +1,43 @@
 # PERKS (research only, VAMILY rule 509, Paolo 12/2) -- written only by this lane, newest first
 
+PERKS 4 (perks-four-01gkdyut): 12/4 LATEST -- A BUILDING LANE FOR THE PERK TREE ONLY (rule 509(e)(f); CHARACTER keeps the looks).
+BUILD 12/4zzl - THE LAST TWELVE PERKS (fe7322336), BUILT, NOT YET SEEN. NO PERK THE LEVEL-UP OFFERS IS ONLY A NUMBER NOW. VOTE
+perks4-the-last-twelve-12-4 (a stand-in: it shows, asks nothing; the real fight, a bottle that misses and the ground burns). Record
+records/BOHEMIA_PERKS_FOUR_THE_LAST_TWELVE_12_4_26.md.
+DONE (Battle Brothers' half stays; ours on top, one block 'PERKS 4' under OUR HALF OF EVERY PERK in slices/BOHEMIA_FIGHT.html, each
+  read in its owning function; every number a row in ours.json perk_* and 'dazed'): BUILT LIKE A DOOR (no push moves him: movable(),
+  the ONE test the shove, KEEPS YOU OUT, sweep knock, charge, trample, fling and drag now all ask; pushes() says STANDS); HEADHUNTER
+  (a head hit dazes: Battle Brothers' Dazed status, dazedMult in hitDamage/curIni/rawFatMax); HARD HEAD (bellRings: never dazed);
+  LEAVES A MARK (pickLimb in injure: a shooter's arm, anyone else's leg); FINISHER (finish in fall: the dead man's side checks again,
+  ripple's hisOnly); THREADS THE NEEDLE (gapShare: the cover on his tile counts 0); CARRIES THE WEIGHT (pullFree in turnOver: the
+  netted friend beside him); NO QUIT (winded/spendBreath: one swing with no breath); BLOOD UP (Battle Brothers' own 'attracts more
+  attention', never read till now, attention() in bestTarget, Berserk's too; ours: no nerve check while the frenzy runs); SLEDGE WORK
+  (breakGuard: the wall and the guard end); BOTTLE WORK (lightRag in strike: hit or miss the tile burns 1 round, never a sling or a
+  drone); AXE WORK (hookDoor: the door gives nothing till his turn). Their pipe, sledge, rifle and bottle men carry these (perk_builds).
+ROOT FIXES ON THE WAY: two winded() functions (the second silently replaced the first): one now. The drag's own wall-and-guard reset is
+  breakGuard. The fight's bag ignored Bags and Belts: bagFor takes bagSlots(c). AN OLD AUTO HOLE THIS BUILD EXPOSED: his thrower with
+  every axe thrown stood ('unable_near'; EVERY MAN ACTS ON AUTO M1 went 1 stood): dryGun now sees an empty bundle of his (u.ammo),
+  never the pistol's shot (w.of). M1 0 stood.
+CARGO POCKETS (NEXT 4): engine/bohemia_roster.js bagKeys(perks) is the one place a man's bag slots come from; company() hands that
+  many, gearIds reads every bagN. NOT DRAWN: ROUTED to UI (the crew screen's upright camp grid is fitted four slots a side, 54 px; two
+  more need its layout): draw C.bagKeys(m.perks), add bag3/bag4 to SLOT_NAME, gearOf, rolledIn. Everything under it reads them.
+THE CARD TOOL: tools/bohemia_perks4_the_last_twelve_card_12_4_26.js requires PERKS 3's card tool's look and words (now exported under
+  require.main), never a copy.
+GATE: NO PERK OFFERED DOES NOTHING 46/0 (N8m to N8w new, N9 sixteen said). EVERY MAN ACTS ON AUTO 22/0 (see the MONITOR line in the
+  record if it changed); THE PERKS ARE LIVE 47/0; THE PERKS FIT 10/0; EVERY PERK A PICTURE 5/0; EVERY SHIELD WALLS 9/0; THE SHIELD
+  COVERS THE MAN BEHIND 6/0; THE SHIELD HOLDS 5/0; FATIGUE COMES BACK 8/0; THE BESTIARY 10/0; NO AMMO NO SHOT 12/0; EVERYBODY IS
+  STRAPPED 5/0; DEMO BUILD 25/0; VOTE TAB 66/0; THE WEIGHT 7/0 (site 857.7 of 870, door 9.0 MB).
+Main's own reds, the same on main's tree (measured on a main worktree): AUTO PLAYS SMART H4 (raiders walled 1), SOURCED NUMBERS (86
+  typed, and leg k), THE PATCH LAYERS R2 (EYES 4's hooks 456 > 422; pasted copies 98 -> 97 below its ratchet), GEAR NEVER VANISHES
+  (BohemiaMoneyWords), EQUIP FROM THE STASH (a click timeout), FIGHT MOVES YOU (a click timeout), ROSTER SCREEN (the man's card leg).
+NEXT (in order): (1) his letter on D/E/F, then build it (the implant perks); (2) the LOOK X/Y/Z waits, default Y, not built; (3) when
+  UI draws the two pockets, a gate leg that a CARGO POCKETS man carries four into the fight; (4) improve what is there (rule 482):
+  the twelve's numbers to TUNING's table review; a dazed man, a hooked door and SEES IT COMING's flat man are not DRAWN (ANIMATION /
+  CHARACTER: route when they have room); Split Shield and Destroy Armor still WAIT on presses (COMBAT).
+[bb Battle Brothers' own moves gave the jobs: Knock Back's 'immune', the Dazed status, the stun's 'removes Shieldwall, Riposte', the
+fire pot's ground, the Alp's 'woken by a friend', and Killing Frenzy's attention, which the wiki always had and we never read]
+[analog horror: the bottle's rag is a strip of a bank's old lobby carpet; it burns blue for a second before it burns orange]
+
 PERKS 3 (perks-three-01gkdyut): 12/4 LATEST -- A BUILDING LANE FOR THE PERK TREE ONLY (rule 509(e)(f); CHARACTER keeps the looks).
 BUILD 12/4d - OUR HALF OF NINE PERKS (d739599c4) and 12/4t - OUR HALF OF TWELVE PERKS (3137ecb2e), BUILT, NOT YET SEEN. VOTE
 perks3-our-half-12-4 (a stand-in: it shows, asks nothing). Record records/BOHEMIA_PERKS_THREE_OUR_HALF_OF_NINE_PERKS_12_4_26.md (s7 the
