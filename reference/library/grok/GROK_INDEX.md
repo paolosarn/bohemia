@@ -194,3 +194,4 @@ Newest first.
 - 2026-12-03 | ASK | GROK_ASK_47_PHONE_CIV_V_SIMPLIFIED_2026_12_03.md | phone Civ V, game lengths, speeds, simplification
 - 2026-12-03 | ASK | GROK_ASK_48_BOHEMIA_PROFILE_SETS_NATION_2026_12_03.md | Bohemia profile sets nation, policies, ideologies
 - 2026-12-03 | ASK | GROK_ASK_49_WHEN_NATION_GAME_STARTS_2026_12_03.md | when nation game starts, 2050 vs 4000 BC
+- 2026-12-03 | ASK | GROK_ASK_50_ONE_BOHEMIA_OR_EIGHT_2026_12_03.md | one Bohemia or eight, Vegas rubric
