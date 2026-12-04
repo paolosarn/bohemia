@@ -1,5 +1,41 @@
 # CHARACTER (05) -- the lane's own handoff block (newest first)
 
+CHARACTER EIGHT (character-eight-01gkdyuv, the coordinator's VAMILY 12/4, the successor of CHARACTER 7; rules 480, 482, 486, 495, 510(g)): 12/4 (bj) LATEST -- *** FOUR BUILDS SHIPPED, THE RAINBOW DEBT 15 -> 4, AND THE POWERED KNEE AT THE CAMP. town_7 IN FLIGHT (below). ***
+TAB: RUN (any town on the map; the camp once the Bounty Hunter, the Negotiator or the Drill Sergeant is hired; a hall that deals the dune rider;
+a fight against the block watch). VOTE character8-the-loud-colours-come-off-12-4, -camp-12-4, -rider-and-watch-12-4, character8-the-powered-knee-at-the-camp-12-4.
+Record: records/BOHEMIA_CHARACTER_EIGHT_THE_LOUD_COLOURS_COME_OFF_12_4_26.md (every loop, every trap, the same-cut siblings left).
+WHAT: BUILD 12/4v (50c373398) the four men who stand on the map (town_35 cobalt coat + the Mob's pinstripe -> ash COCOON COAT over a BONE BUTTON-UP;
+town_24 teal -> CHARCOAL STRIPED TEE; town_33 signal red -> BONE HENLEY; town_21 teal stripes -> bone STRIPED TEE) and town_10 struck at the CHECK:
+NO RAINBOW ON A PERSON now reads what a man WEARS (the outfit step's return; town_10's red shirt was never drawn, the step wears bone since 10/23;
+leg N5). BUILD 12/4zq (3de27407c) the camp's Bounty Hunter (cobalt -> KHAKI BUTTON-UP) and Negotiator (green -> SAGE FLANNEL; 0 loud pixels
+rendered, 346 before). BUILD 12/4zw (6b72f4e05) the dune rider rare_9 (denim -> WORK JACKET, BLACK DENIM) and watch_neighbor_5 (green -> SLATE
+PLAID). BUILD 12/4zy (ec101fdf0) RULE 486 + 510(g): Darnell Price, the camp's Drill Sergeant (a football coach), walks on the powered knee
+(roll "implants": ["powered_knee"]; GREY SNEAKERS because the module refuses a boot shaft over the knee). The heavies' champion's arm MEASURED
+(a planted pack in 5 of 8 turns, 'a dark socket and a warm dot'), not looped a fourth time.
+AT THE ROOT (rule 495): RUN TWO `words <id>` (a re-dressed person's people-mix line and map meta from who(), flags kept); STAFF `pack <id>`
+(no more hand edits of CAMP); the card tool draws a man with no fight sheet, an enemy by his look, kinds 'loud' and 'knee'.
+TRAPS NEW (record s2, s3): THE RUNWAY CUTS' wide shoulder comes out through a coat: the same cut means the outfit's OPTS equal; the idles' build
+keeps barber_person_<id>.glb, so a make after a roll edit reuses the old model ('build 0s' is the tell): delete it first; THE SITE IS AT ITS
+900 MB CAP (the publish list; 899.9 after my ships): people_pack ADDS fight carry idles a follower never had (0.35 MB for two): move his
+<id>_carry render aside before packing; the box kills a background job at 30 min unless given a timeout (up to 2 h); lanes take build letters
+within seconds of each other: re-check the letters right before the push.
+IN FLIGHT: town_7 (VESTMENT GOLD SHIRT -> BONE BUTTON-UP, the same cut, the outfit keeps his collar out and his hem): the roll line is edited
+on this box only, NOT ON MAIN; tools/bohemia_character_the_company_dressed_remake.sh town_7 was running (make, fight, idles+carry+work, four town
+sets, holds, melee; his work 'battery' is his own). If this block is the latest and main's roll still says VESTMENT GOLD SHIRT, town_7 was not shipped.
+NEXT: (1) town_7, then woman_0 (Graciela the cook: CUTOFF DENIM SHORTS -> CHARCOAL SHORTS, the same 'short' cut) and woman_2 (Dot the scavenger:
+TEAL STRIPED TEE -> STRIPED TEE), CHARACTER 7's woman_1 recipe (record 11/30 s12/1), each about an hour of render; (2) the House champion's gold is
+the CHURCH's ink (engine/BOHEMIA_faction_colours.json): the House has no colour of its own, a call for FACTIONS/DIRECTION, the line stays in the debt;
+(3) as (bd).
+FOR OTHERS: PLUMBER 9: the publish list has about 0.1 MB of room under 900 MB; STAFF/CAMP: THE STAFF PUSH A CART C11 (camp false) is red on clean main
+4646a81f0, not mine; THE BESTIARY 'sized to the crew' (kids 6: 9/20) red on main.
+PROOF (each on its own pushed tree): NO RAINBOW 5/0 (debt 4), THE ROLL CALL 8/0, ONE SKIN ONE PERSON 15/0, THE PACKERS MERGE 4/0, THE SHEETS ARE PACKED 4/0,
+THE MAP'S PEOPLE ARE PACKED 11/0, THE TOWN'S ACTIVITIES 22/0, THE STAFF FIGHT TOO --quick 41/0, MORE RARE HIRES 14/0, DEMO BUILD 25/0, PAGES PUBLISH 30/0,
+VOTE TAB 66/0, CHARACTER IN THE VOTE TAB 9/0; EVERYBODY IDLES 37/4 and NO TWO PEOPLE ALIKE 21/2 are main's (none names my men).
+SETUP: python3.11 -m venv /tmp/v && /tmp/v/bin/pip install bpy==4.2.0 numpy pillow (5 minutes).
+NEVER send_later or anything that waits on a tap (461(c)); gates in the foreground with a timeout (a gate over ten minutes: its --quick).
+[bb Battle Brothers' brothers wear brown, grey and rust from the road, and an old soldier keeps his wounds for good.]
+[analog horror: the coach's whistle still hangs on his neck; the knee clicks once every step, a beat behind the whistle.]
+
 CHARACTER SEVEN (character-seven-01gkdyuq): 12/2 (bi) LATEST -- *** PLUMBER 9's TWO ROUTED REDS FOR THIS LANE, BOTH DONE AT THE ROOT (rule 495; START page s10). Nothing on screen moved. ***
 (1) THE PATCH LAYERS R1, settlement screen 58 -> 57 (8d74b1572): CHARACTER 6's __THE_STARS_READ_IN_THE_HALL__ block (a second wrapper on hireCard
 and its own style element) folded into the hall's own reading: hallBars (UI THREE's) names each stat with say() and writes starWords; the
