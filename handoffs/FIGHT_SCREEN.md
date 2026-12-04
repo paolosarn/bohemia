@@ -5,6 +5,31 @@
 # the speaking cards) and the fight's opening line. NEVER EDITED BY THIS LANE: the boards, the hand-over from the map and AUTO (COMBAT
 # THREE's). UI THREE was told the fight's unit card; by rule 449 it is this lane's now.
 
+FIGHT SCREEN 6 (fight-screen-6-01gkdyuv): 12/4 LATEST -- [the hurt shows] BUILD 12/4w - THE HURT SHOWS ON HIM, BUILT, NOT YET SEEN (FIGHT SCREEN 5's NEXT (1) and (2); the routine of 12/1: 'who is who, who is hurt, whose turn'; rules 499(h), 145, 480, 495). VOTE fight-screen-the-hurt-shows-on-him-12-4 (stand_in).
+Record: records/BOHEMIA_FIGHT_SCREEN_THE_HURT_SHOWS_ON_HIM_12_4_26.md.
+(1) ANSWERED, NOT CHANGED: the far opening (0.27 at twelve a side) is Paolo's rule 288(b) ('everyone, the enemies to the crew, as zoomed in as
+    possible'): nothing sent to COMBAT; the glass reads at 0.27 instead. (2) The turn strip is dead by Paolo 11/2 note 9, so no blood on a strip.
+BUILT: THE HURT SHOWS ON HIM (slices/BOHEMIA_FIGHT.html beside the night's cells; no new marked block, hook or copy: FIGHT 28/456/0 either way):
+Battle Brothers' injury layer (onUpdateInjuryLayer: blood on the man at or under half his hitpoints, read in the Legends mod's copy). Ours at
+ours.the_hurt_shows (0.5 bloodied: face, chest, runs; 0.25 soaked), his and theirs, never machines or ghosts. A HurtSheet wraps the sheet like
+the NightSheet; sheetDraw -> hurtDraw reads his feet off the draw (hurtAt, set once in blitManNow) -> hurtCell stains the cell source-atop (his
+pixels only), ONE cache, 16 MB ceiling, bitmaps; MANC keeps a hurt man (still sheet). Laid on: body, idles, held and swung keys, crawl, armour
+(wearOver's tint). Never the gun, shield, carried. The hit's red, the punch and the tear read the plain sheet.
+GATES: THE HURT SHOWS ON HIM 7/0 (new, registered; tools/bohemia_fight_screen_the_hurt_shows.js <out> [night], BENCH=1 CPU=4, HURT_PLANT=1;
+planted H1 H2 red); AUTO AT 4X NEVER CRASHES 7/0; EVERY ENEMY READS AT NIGHT 4/0; THE FIGHT DRAWS WHAT HE WEARS 18/1 and A MAN IS DRAWN ONCE
+12/3 (the same reds on clean main: H2 headless 0 of 0; P8, M3, M7); THE PATCH LAYERS R2/R5 red on main (other lanes' hooks, the pasted 'fill').
+MEASURED, NOT THIS BUILD'S: twelve a side at 4x the board runs 15 to 17 fps bare (whole 17.4, hurt 17.2: the blood costs nothing) and 22 to 27
+on the demo's AUTO; hud() 7 to 8 ms a call at 4x (552 calls in one walk) is this lane's share.
+FOR COMBAT (the next combat chat): the hurt layer is drawing only, in your file, beside nightCell; fold it or own it as you like (hurtOf at the
+five draw sites). A beast is stained in a standing man's frame (less shows on a low beast).
+NEXT, in order:
+ (1) hud() at 4x in a big fight (7 to 8 ms a call, 181 of 552 over 8 ms): profile it on the twelve-a-side walk (FRAMES=1 TRACE) and cut what
+     it rewrites every call; then the sheet on its side at 4x (FIGHT SCREEN 5's (3)).
+ (2) The phone card's marked blocks into one card module (slices/bohemia_phone.js; cardSays is the start).
+ (3) EYES' notes and his votes on 11/28zh, 12/2k and 12/4w (rule 441(b)).
+[bb Battle Brothers lays an injury sprite on the man himself at half his hitpoints; ours stains him at half and soaks him at a quarter, his men and theirs]
+[analog horror: the men you sent out come back wearing it, and the tape shows it before any number does]
+
 FIGHT SCREEN 5 (fight-screen-5-01gkdyul): 12/1 LATEST -- [whose turn] BUILD 12/2k - WHOSE TURN, AND THE BIG BLADE AT A GLANCE, BUILT, NOT YET SEEN (the coordinator's routine 12/1: 'make a 10 to 13 man fight read clear and punchy on a phone (who is who, who is hurt, whose turn), and the new Swing and Split tiles and the dog's Unleash read at a glance'; BESTIARY 6's 12/1d). VOTE fight-screen-the-big-fight-reads-12-1 (stand_in).
 Record: records/BOHEMIA_FIGHT_SCREEN_THE_BIG_FIGHT_READS_12_1_26.md. STAGED on the real demo, twelve a side (the walk tool: COMPANY=<file>, case 'big',
 BIG=1: the board, SWING, SPLIT and LET GO armed through the fight's own buttons, the phone's big row read). BUILT:

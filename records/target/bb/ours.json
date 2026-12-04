@@ -1832,6 +1832,16 @@
   "why": "COMBAT [a hit shows, the ground remembers] 10/24: the man hit flashes red at flash_alpha fading over flash_beats; a hit throws one drop per hp_per_drop of health it took, drops_min to drops_max, each landing as a stain that stays (the last stains_kept kept, a whole long fight); a pool spreads under the fallen over pool_beats. Drafts for TUNING, tuned:false.",
   "tuned": false
  },
+ "the_hurt_shows": {
+  "value": {
+   "bloodied_at": 0.5,
+   "soaked_at": 0.25
+  },
+  "source": "VAMILY.md rule 499(h) (Paolo 11/30: 'we need to always think about how battle brothers did it and then we add to it') and rule 145 (Paolo 10/24); the coordinator's routine of 12/1 ('make a 10 to 13 man fight read clear and punchy on a phone (who is who, who is hurt, whose turn)'); Battle Brothers' actor onUpdateInjuryLayer (its 'injury' sprite shown at or under half the hitpoints), read in the Legends mod's copy; records/BOHEMIA_FIGHT_SCREEN_THE_HURT_SHOWS_ON_HIM_12_4_26.md",
+  "quote": "when an enemy gets hurt, or even your own player, I want them to turn slightly faint red opacity, and then I wanna see blood come out",
+  "why": "FIGHT SCREEN 6 12/4: at or under bloodied_at of his blood a man wears blood on his face and chest (Battle Brothers' own line, half); at or under soaked_at most of his front is soaked and it runs (Battle Brothers' vampire grades a second time, at a third). On his own pixels, his and theirs alike, so a twelve-a-side fight at the far zoom tells who is hurt by the man, not by an 18 by 3 point bar. Drafts for TUNING, tuned:false.",
+  "tuned": false
+ },
  "sight": {
   "value": {
    "per_level": 1,

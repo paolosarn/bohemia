@@ -10419,6 +10419,14 @@ GATES = [
      "his name on a tag over him, lying on no talking card (B2); SWING, SPLIT and LET GO are wells of the phone's big row with their word, lit "
      "when armed, as tall as STRIKE (B3); the glass clean (B4); upright and on its side. Planted: the tag never laid, the swings kept off the "
      "big row, B2 and B3 red. About 12 min (--part=upright, sideways, plant each under ten)", True),
+    ('THE HURT SHOWS ON HIM', ['node', 'gates/the_hurt_shows_gate.js'],
+     "FIGHT SCREEN 6 gate, 12/4, the coordinator's round of 12/1 ('make a 10 to 13 man fight read clear and punchy on a phone (who is who, "
+     "who is hurt, whose turn)'), rules 499(h) and 145 (Paolo 10/24: 'when an enemy gets hurt, or even your own player... I wanna see "
+     "blood'). Battle Brothers lays blood on the man himself at half his hitpoints; ours at ours.the_hurt_shows (half: face and chest; a "
+     "quarter: soaked). The real fight page on a phone: the stain on his pixels only, bloodied and soaked by the numbers (H1); every hurt "
+     "man redder on the glass than himself whole at the fight's zoom and the far stop (H2); the whole clean (H3); at night (H4); twelve a "
+     "side at 4x the hurt frames within the box's spread of the whole, the stained cells under 16 MB (H5). Planted: the stain never laid, "
+     "H1 and H2 red. About 4 min", True),
     ('THE PRESS IS SAID', ['node', 'gates/the_press_is_said_gate.js'],
      "FIGHT SCREEN 4 gate, 11/28, VAMILY rule 482 ('the new guns and drones on the fight screen reading clear and punchy'; ARMORY 3's guns, "
      "rule 489). The aim line says what one tap does, in the rules' own numbers and the shapes file's words: the carbine '3 rounds a tap, each a "

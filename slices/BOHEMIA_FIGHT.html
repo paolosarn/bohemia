@@ -7366,6 +7366,7 @@ function sheetNative(ctx) { if (SHEET_D0) return SHEET_D0; const d = Object.getP
 function sheetDraw(ctx, a) {
   if (MANC.on && ctx === cx) return MANC.op('drawImage', a);   /* __A_MAN_IS_DRAWN_ONCE__: while a man is taken down, his draws are kept, not drawn */
   const img = a[0], d0 = sheetNative(ctx);
+  if (img instanceof HurtSheet) return hurtDraw(ctx, d0, img, a);   /* THE HURT SHOWS ON HIM: the cell stained alone */
   if (sheetIsNight(img)) return nightDraw(ctx, d0, img, a);   /* __AUTO_AT_4X_NEVER_CRASHES__: the night cell by cell */
   if (!sheetIsPacked(img)) return d0.apply(ctx, a);
   return packedDraw(ctx, d0, img, a);
@@ -8080,6 +8081,109 @@ function nightLum(img, lift) {
 }
 /* what the night holds now, for the gates */
 function nightHeld() { return { cells: NIGHT.cells.size, mb: +(NIGHT.bytes / 1048576).toFixed(1), peak: +(NIGHT.peak / 1048576).toFixed(1), made: NIGHT.made, dropped: NIGHT.dropped }; }
+/* THE HURT SHOWS ON HIM (FIGHT SCREEN 6, 12/4/26; the coordinator's routine of 12/1: 'make a 10 to 13 man fight read clear and punchy
+   on a phone (who is who, who is hurt, whose turn)'; VAMILY rules 482, 495, 499(h); Paolo 10/24, rule 145: 'when an enemy gets hurt,
+   or even your own player... I wanna see blood'; records/BOHEMIA_FIGHT_SCREEN_THE_HURT_SHOWS_ON_HIM_12_4_26.md). MEASURED: twelve a
+   side open at the far zoom (rule 288(b), his: every fighter on the glass), each man about 40 points tall, his bars 18 by 3 points, and
+   who is hurt was told by those bars alone. HOW BATTLE BROTHERS DID IT (its actor's onUpdateInjuryLayer, read in the Legends mod's
+   copy): an 'injury' sprite, blood on the face and the body, laid on the man himself once he is at or under half his hitpoints (its
+   vampire grades a second time); it reads at any zoom because it is the man. OURS: at or under ours.the_hurt_shows.bloodied_at of his
+   blood he wears blood on his face and chest; at or under soaked_at most of his front is soaked and it runs. On his own pixels only:
+   laid source-atop on each cell he is drawn from (his body, his idles, his held and swung keys, his armour; never his gun, never past
+   his outline), in the gore's reds, whole art pixels, one of four stainings by his id, his men and theirs alike; machines and ghosts
+   never. A HurtSheet wraps a sheet the way the night's does: the cell asked for is stained once, against his feet as he is drawn this
+   frame (hurtAt, set by blitManNow before his first draw), kept in ONE cache with a ceiling (HURT_CELLS_MB, the oldest let go first,
+   made a bitmap), and the man's picture keeper keeps a man drawn from it. At night the stain is laid on the darkened cell, fainter. */
+const HURT_CELLS_MB = 16, HURT_NIGHT = 0.6, HURT_CELL_PX = 512 * 512, HURT_WET = '#9a2316';
+const HURT = { cells: new Map(), bytes: 0, made: 0, dropped: 0, peak: 0, ids: new WeakMap(), n: 0, sheets: new WeakMap(), pats: {}, at: null };
+function HurtSheet(base, lv, seed) { this.base = base; this.lv = lv; this.seed = seed; this.width = base.width; this.height = base.height; this.src = base.src; }
+HurtSheet.prototype.__still = true;   /* the man's picture keeper keeps a man drawn from it (MANC.op's still sheets) */
+/* 0 whole, 1 bloodied, 2 soaked: his blood against his most */
+function hurtLevel(v) {
+  if (!v || v.ghost || v.machine || !(v.hpMax > 0)) return 0;
+  const T = R('ours.the_hurt_shows'), f = Math.max(0, v.hp) / v.hpMax;
+  return f <= T.soaked_at ? 2 : f <= T.bloodied_at ? 1 : 0;
+}
+function hurtSeed(id) { const s = String(id); let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return (h >>> 0) % 4; }
+/* where he stands this frame, in the units his draws are laid in: his feet (device pixels) and his height (device pixels) */
+function hurtAt(v, fx, fy, hD) { HURT.at = { id: v.id, fx: fx, fy: fy, hD: hD }; }
+/* the sheet he is drawn from, stained if he is hurt (the same object a sheet, a level and a staining: the keeper sees the same draw) */
+function hurtOf(v, sheet) {
+  if (!sheet || sheet instanceof HurtSheet || !HURT.at || HURT.at.id !== v.id) return sheet;
+  const lv = hurtLevel(v); if (!lv) return sheet;
+  const seed = hurtSeed(v.id), k = lv * 8 + seed;
+  let m = HURT.sheets.get(sheet); if (!m) { m = {}; HURT.sheets.set(sheet, m); }
+  return m[k] || (m[k] = new HurtSheet(sheet, lv, seed));
+}
+/* the staining in a standing man's frame (his feet at ox, oy; his height the rig's ruler): stage one is the bloodied, stage two adds
+   the soaked to it (the same stage one under it, so going from one to two only adds) */
+function hurtPat(lv, seed) {
+  const key = lv + ':' + seed; if (HURT.pats[key]) return HURT.pats[key];
+  const H = DB.rig.ruler.px, W2 = Math.round(H * .7), H2 = Math.round(H * 1.12), ox = W2 >> 1, oy = Math.round(H * 1.06);
+  const c = document.createElement('canvas'); c.width = W2; c.height = H2;
+  const g = c.getContext('2d'), col = GORE_COL.blood, side = seed & 1 ? -1 : 1;
+  const stage = function (n) {
+    const r = mulberry(seedOf('hurt:' + seed + ':' + n));
+    const at = function (fx, fy) { return [ox + Math.round(fx * side * H), oy - Math.round(fy * H)]; };
+    const dot = function (x, y, cl) { g.fillStyle = cl; g.fillRect(x, y, 1, 1); };
+    const blot = function (fx, fy, rr) { const p = at(fx, fy);
+      for (let y = -rr - 1; y <= rr + 1; y++) for (let x = -rr - 1; x <= rr + 1; x++) { const d = Math.sqrt(x * x + y * y * 1.25);
+        if (d <= rr * (.6 + r() * .55)) dot(p[0] + x, p[1] + y, d < rr * .5 ? HURT_WET : col[Math.floor(r() * col.length)]); } };
+    const run = function (fx, fy, len) { const p = at(fx, fy); let x = p[0];
+      for (let i = 0; i < len; i++) { dot(x, p[1] + i, i < len - 2 ? HURT_WET : col[0]); if (r() < .15) x += r() < .5 ? -1 : 1; } };
+    const spat = function (k, x0, x1, y0, y1) { for (let i = 0; i < k; i++) { const p = at(x0 + r() * (x1 - x0), y0 + r() * (y1 - y0)); dot(p[0], p[1], col[Math.floor(r() * col.length)]); } };
+    if (n === 1) {   /* bloodied: the face, the chest, a run from each, a spatter (Battle Brothers' injury layer, on the face and the body) */
+      blot(.02, .905, 4); run(.01, .87, 8 + Math.floor(r() * 4)); run(.035, .87, 5 + Math.floor(r() * 3));
+      blot(.05 + r() * .02, .70, 7); blot(-.05 - r() * .02, .62, 5); run(.05, .64, 9 + Math.floor(r() * 6));
+      spat(18, -.15, .15, .46, .88);
+    } else {         /* soaked: most of the front, the belly, an arm, a thigh, and it runs to the knees */
+      blot(0, .66, 10); blot(-.03, .53, 7); blot(-.03, .95, 3);
+      blot(.15 + r() * .02, .66, 4); blot(-.15 - r() * .02, .60, 3); blot(.06, .37, 5); blot(-.07, .30, 4);
+      for (let i = 0; i < 4; i++) run(-.08 + i * .055 + r() * .02, .58, 12 + Math.floor(r() * 12));
+      spat(26, -.19, .19, .18, .92);
+    }
+  };
+  stage(1); if (lv >= 2) stage(2);
+  return (HURT.pats[key] = { c: c, ox: ox, oy: oy, h: H });
+}
+function hurtIdOf(b) { let i = HURT.ids.get(b); if (i === undefined) { i = ++HURT.n; HURT.ids.set(b, i); } return i; }
+/* the cell (sx, sy, sw, sh) of Hs's sheet stained, his feet at (fx, fy) in the cell's own pixels and hh of them tall */
+function hurtCell(Hs, sx, sy, sw, sh, fx, fy, hh) {
+  const k = hurtIdOf(Hs.base) + '|' + Hs.lv + '|' + Hs.seed + '|' + sx + ',' + sy + ',' + sw + ',' + sh + '|' + fx + ',' + fy + ',' + hh;
+  let e = HURT.cells.get(k);
+  if (e) { HURT.cells.delete(k); HURT.cells.set(k, e); return e.c; }   /* the newest at the end: the oldest is let go first */
+  const W = Math.max(1, Math.ceil(sw)), H = Math.max(1, Math.ceil(sh)), c = document.createElement('canvas'); c.width = W; c.height = H;
+  const g = c.getContext('2d'); g.imageSmoothingEnabled = false;
+  sheetDraw(g, [Hs.base, sx, sy, sw, sh, 0, 0, sw, sh]);   /* the cell as it is drawn (packed, or in the night's colour) */
+  const P = hurtPat(Hs.lv, Hs.seed), q = hh / P.h;
+  g.globalCompositeOperation = 'source-atop'; g.globalAlpha = sheetIsNight(Hs.base) ? HURT_NIGHT : 1;
+  g.drawImage(P.c, 0, 0, P.c.width, P.c.height, fx - P.ox * q, fy - P.oy * q, P.c.width * q, P.c.height * q);
+  HURT.made++;
+  e = { c: c, bytes: W * H * 4 };
+  HURT.cells.set(k, e); HURT.bytes += e.bytes;
+  if (typeof createImageBitmap === 'function') createImageBitmap(c).then(function (b) {
+    if (e.c !== c) { try { b.close(); } catch (_e) {} return; }
+    e.c = b; c.width = 0; c.height = 0; }, function () {});
+  const cap = HURT_CELLS_MB * 1048576;
+  for (const q2 of HURT.cells) { if (HURT.bytes <= cap || q2[1] === e) break; HURT.cells.delete(q2[0]); HURT.bytes -= q2[1].bytes; nightFree(q2[1]); HURT.dropped++; }
+  if (HURT.bytes > HURT.peak) HURT.peak = HURT.bytes;
+  return c;
+}
+/* the hook's part: a HurtSheet drawn by its source rectangle, his feet read off the draw itself */
+function hurtDraw(ctx, d0, Hs, a) {
+  const n = a.length;
+  let sx = 0, sy = 0, sw = Hs.width, sh = Hs.height, dx, dy, dw, dh;
+  if (n >= 9) { sx = a[1]; sy = a[2]; sw = a[3]; sh = a[4]; dx = a[5]; dy = a[6]; dw = a[7]; dh = a[8]; }
+  else if (n >= 5) { dx = a[1]; dy = a[2]; dw = a[3]; dh = a[4]; }
+  else { dx = a[1]; dy = a[2]; dw = sw; dh = sh; }
+  if (!(sw > 0) || !(sh > 0) || !dw || !dh) return;
+  const at = HURT.at;
+  if (!at || sw * sh > HURT_CELL_PX) return sheetDraw(ctx, [Hs.base, sx, sy, sw, sh, dx, dy, dw, dh]);   /* a whole sheet is never stained */
+  const ky = sh / dh, kx = sw / dw;
+  const c = hurtCell(Hs, sx, sy, sw, sh, Math.round((at.fx - dx) * kx), Math.round((at.fy - dy) * ky), Math.round(at.hD * Math.abs(ky)));
+  d0.call(ctx, c, 0, 0, sw, sh, dx, dy, dw, dh);
+}
+function hurtHeld() { return { cells: HURT.cells.size, mb: +(HURT.bytes / 1048576).toFixed(1), peak: +(HURT.peak / 1048576).toFixed(1), made: HURT.made, dropped: HURT.dropped }; }
 /* THE PICTURES' METER (MB decoded): every sheet the fight holds, by kind: the men's look and gun sheets (body), the held, melee and
    carried sheets (pose), the night's cells, the whole night sheets kept (the machine's chip only), and the ground's pictures */
 window.FIGHT_PICS = function () {
@@ -8089,8 +8193,9 @@ window.FIGHT_PICS = function () {
   Object.keys(HOLD.ims).forEach(function (k) { pose += px(HOLD.ims[k].b); });
   if (UI.darkOf) UI.darkOf.forEach(function (m) { Object.keys(m).forEach(function (k) { if (!/^lum/.test(k)) { whole += px(m[k]); wholeN++; } }); });
   const out = { body: mb(body), pose: mb(pose), poseSheets: Object.keys(HOLD.ims).length, poseLetGo: UI.poseLetGo || 0, night: +(NIGHT.bytes / 1048576).toFixed(1), nightCells: NIGHT.cells.size,
+    hurt: +(HURT.bytes / 1048576).toFixed(1), hurtCells: HURT.cells.size,
     nightWhole: mb(whole), nightWholeN: wholeN, ground: mb(ground), faces: UI.facePool ? UI.facePool.size : 0, cuts: UI.sheetCuts | 0, back: UI.sheetsBack | 0 };
-  out.held = +(out.body + out.pose + out.night + out.nightWhole).toFixed(1);   /* the decoded bitmaps a phone cannot purge */
+  out.held = +(out.body + out.pose + out.night + out.nightWhole + out.hurt).toFixed(1);   /* the decoded bitmaps a phone cannot purge */
   return out;
 };
 function nightSheet(img, lift) {
@@ -11417,7 +11522,7 @@ const IDLE_FIGHT_BARE = ['look', 'roll', 'scratch', 'strap', 'smoke'];
 function wearOver(v, c, ox, oy, s, dark, x, y) {
   const W = window.BohemiaWear; if (!W || !c || !c.img || v.machine || v.ghost || v.beast) return false;
   const wr = W.of(v); if (!wr || (!wr.head && !wr.body)) return false;
-  return W.on(WEAR_GLASS, c, ox, oy, s, v._face || 0, wr, { who: v.id, where: 'fight', tint: dark ? function (i) { return nightSheet(i, moonOf(x, y)); } : null });
+  return W.on(WEAR_GLASS, c, ox, oy, s, v._face || 0, wr, { who: v.id, where: 'fight', tint: function (i) { return hurtOf(v, dark ? nightSheet(i, moonOf(x, y)) : i); } });   /* THE HURT SHOWS ON HIM: on his armour too */
 }
 /* __THE_ARMOUR_DRAWS_THROUGH_THE_FIGHT__ (COMBAT THREE 11/11, the root of ask rows 548 and 558's 'drawImage ... not of type' every
    two seconds, CAUGHT WITH ITS STACK on the demo on its side, the parking garage, BUILD 11/11j: put <- BohemiaWear.on <- wearOver <-
@@ -11445,7 +11550,7 @@ function idleDraw(v, p, L, gs, ox, oy, s, now) {
   if (gs) { g = B.gun(look, DB.rig.guns.order[gs.row], c.pose, f); if (!g) return false; }   /* never a man without his gun: the still until it is in */
   const x = Math.round(dx(v)), y = Math.round(dy(v)), dark = FIGHT.S.night && !FIGHT._t.litAt(x, y);
   const im = function (i) { return dark ? nightSheet(i, moonOf(x, y)) : i; };
-  cxDraw(im(c.img), c.x, c.y, c.w, c.h, ox + c.dx * s, oy + c.dy * s, c.w * s, c.h * s);
+  cxDraw(hurtOf(v, im(c.img)), c.x, c.y, c.w, c.h, ox + c.dx * s, oy + c.dy * s, c.w * s, c.h * s);   /* THE HURT SHOWS ON HIM */
   wearOver(v, c, ox, oy, s, dark, x, y);   /* __THE_ARMOUR_HE_WEARS_SHOWS__ (CHARACTER): his helmet and his body armour, under his gun */
   laidDraw(v, 'under', p, L, gs, ox, oy, s, now);   /* __WHAT_HE_CARRIES_IS_DRAWN__ */
   if (!(gs && ownGunDraw(ownGun(v, L), 'idle', c.pose, 0, f, ox, oy, s, im)) && g && !g.hidden) cxDraw(im(g.img), g.x, g.y, g.w, g.h, ox + g.dx * s, oy + g.dy * s, g.w * s, g.h * s);   /* __THE_SIX_GUNS__ */
@@ -11493,7 +11598,7 @@ function crawlDraw(v, p, L, gs, ox, oy, s, now) {
       cx.beginPath(); cx.ellipse(x0 + (x1 - x0) * t, y0 + (y1 - y0) * t, w * (.7 + g * .6), 3.2 * s * (.8 + g * .3), a, 0, Math.PI * 2); cx.fill(); }
   }
   if (c.pose !== v._crawlPose) { if (CRAWL_DOWN[c.pose]) sfx('cloth_on', { side: v.side, crawl: true }); v._crawlPose = c.pose; }
-  const im = dark ? nightSheet(c.img, moonOf(x, y)) : c.img;
+  const im = hurtOf(v, dark ? nightSheet(c.img, moonOf(x, y)) : c.img);   /* THE HURT SHOWS ON HIM: he crawls in his blood */
   cxDraw(im, c.x, c.y, c.w, c.h, ox + (c.dx + c.sx) * s, oy + (c.dy + c.sy) * s, c.w * s, c.h * s);
   UI.clipSeen['crawl:' + c.clip] = (UI.clipSeen['crawl:' + c.clip] || 0) + 1;
   UI.crawlAt = UI.crawlAt || {}; UI.crawlAt[v.id] = { key: c.key, pose: c.pose, slide: c.slide, face: face, sx: c.sx, sy: c.sy };   /* for the gate */
@@ -11628,7 +11733,7 @@ function holdDraw(v, p, L, gs, ox, oy, s, now) {
   if (!img || (kind && gc !== null && !gimg)) return false;
   const c = d.sheet.cells[ci], x = Math.round(dx(v)), y = Math.round(dy(v)), dark = FIGHT.S.night && !FIGHT._t.litAt(x, y);
   const im = function (i) { return dark ? nightSheet(i, moonOf(x, y)) : i; };
-  cxDraw(im(img), c[0], c[1], c[2], c[3], ox + c[4] * s, oy + c[5] * s, c[2] * s, c[3] * s);
+  cxDraw(hurtOf(v, im(img)), c[0], c[1], c[2], c[3], ox + c[4] * s, oy + c[5] * s, c[2] * s, c[3] * s);   /* THE HURT SHOWS ON HIM */
   wearOver(v, { img: img, x: c[0], y: c[1], w: c[2], h: c[3], dx: c[4], dy: c[5] }, ox, oy, s, dark, x, y);   /* __THE_ARMOUR_HE_WEARS_SHOWS__ */
   laidDraw(v, 'under', p, L, gs, ox, oy, s, now);   /* __WHAT_HE_CARRIES_IS_DRAWN__: a shield under his gun on this facing */
   if (!(kind && ownGunDraw(ownGun(v, L), 'hold', hc[0], hc[1], f, ox, oy, s, im)) && gc !== null && gc !== undefined) { const g = d.guns.cells[gc], gfc = finishOf(v) ? finishCell(gimg, g, finishOf(v)) : null; cxDraw(im(gfc || gimg), gfc ? 0 : g[0], gfc ? 0 : g[1], g[2], g[3], ox + g[4] * s, oy + g[5] * s, g[2] * s, g[3] * s); }   /* __THE_SIX_GUNS__: his row's own gun first */
@@ -11842,7 +11947,7 @@ function meleeDraw(v, p, L, d, gs, ox, oy, s, now) {
   if (lay.length === 2 && !M.shield_over[DIR8[f]]) lay.reverse();   /* the weapon over the shield where his right side is toward the glass */
   const x = Math.round(dx(v)), y = Math.round(dy(v)), dark = FIGHT.S.night && !FIGHT._t.litAt(x, y);
   const im = function (i) { return dark ? nightSheet(i, moonOf(x, y)) : i; }, bc = b[1];
-  cxDraw(im(b[0]), bc[0], bc[1], bc[2], bc[3], ox + bc[4] * s, oy + bc[5] * s, bc[2] * s, bc[3] * s);
+  cxDraw(hurtOf(v, im(b[0])), bc[0], bc[1], bc[2], bc[3], ox + bc[4] * s, oy + bc[5] * s, bc[2] * s, bc[3] * s);   /* THE HURT SHOWS ON HIM */
   wearOver(v, { img: b[0], x: bc[0], y: bc[1], w: bc[2], h: bc[3], dx: bc[4], dy: bc[5] }, ox, oy, s, dark, x, y);   /* __THE_ARMOUR_HE_WEARS_SHOWS__: under his shield and his weapon */
   lay.forEach(function (q) { const g = q[1], fc = q[4] ? finishCell(q[0], g, q[4]) : null; cxDraw(im(fc || q[0]), fc ? 0 : g[0], fc ? 0 : g[1], g[2], g[3], ox + (g[4] + q[2]) * s, oy + (g[5] + q[3]) * s, g[2] * s, g[3] * s); });
   const fl = hitFlash(v, now); if (fl > 0) tintOver(b[0], bc[0], bc[1], bc[2], bc[3], ox + bc[4] * s, oy + bc[5] * s, s, fl, '#d42a1a');
@@ -12216,8 +12321,9 @@ function blitMan(v, X, feet, now, alpha) {
   F.restore.call(cx); after();
 }
 function blitManNow(v, X, feet, now, alpha) {
-  const img = sheetOf(v); if (!img) return;
+  const raw = sheetOf(v); if (!raw) return;
   const L = lookOf(v), s = rigScale() * bodyK(v), gs = gunSheet(v, L);   /* BESTIARY 11/17: a beast as tall as it stood */
+  hurtAt(v, Math.round(X * DPR), Math.round(feet * DPR), DB.rig.ruler.px * s); const img = hurtOf(v, raw);   /* THE HURT SHOWS ON HIM: his feet where every draw of him reads them */
   let p = poseOf(v, stopNow(v, now));   /* THE PUNCH: both men hold the impact key for the freeze */
   UI.clipSeen = UI.clipSeen || {}; UI.clipSeen[p.clip] = (UI.clipSeen[p.clip] || 0) + 1;
   /* THE GUN IS HELD, NEVER SWUNG (Paolo 10/19: 'I don't like how the weapons just swing with the hand like some dumbass
@@ -12229,15 +12335,15 @@ function blitManNow(v, X, feet, now, alpha) {
   }
   const ox = Math.round(X * DPR) - L.foot[0] * s, oy = Math.round(feet * DPR) - L.foot[1] * s;
   cx.save(); cx.setTransform(1, 0, 0, 1, 0, 0); cx.imageSmoothingEnabled = false; cx.globalAlpha = alpha;
-  if (v.ghost) { ghostBlit(v, img, p.col * L.w, (v._face || 0) * L.h, L.w, L.h, ox, oy, s, now, alpha); cx.restore(); return; }
-  if (v.machine) { chipBlit(v, img, p, L, gs, ox, oy, s, now, alpha); cx.restore(); return; }
+  if (v.ghost) { ghostBlit(v, raw, p.col * L.w, (v._face || 0) * L.h, L.w, L.h, ox, oy, s, now, alpha); cx.restore(); return; }
+  if (v.machine) { chipBlit(v, raw, p, L, gs, ox, oy, s, now, alpha); cx.restore(); return; }
   cartLayer(v, 'back', ox, oy, s, now);   /* __THE_STAFF_PUSH_A_CART__: his cart and its shadow under him (on its side once he fell) */
   const lean = fearLean(p); if (lean) { const fy = oy + L.foot[1] * s; cx.transform(1, 0, lean, 1, -lean * fy, 0); }   /* __THE_CAMP_RUNS_SCARED__: he leans into it, his feet where they were */
   const held = crawlDraw(v, p, L, gs, ox, oy, s, now) || holdDraw(v, p, L, gs, ox, oy, s, now);   /* __THE_CRAWL__ (ANIMATION): struck down, he drags himself away; __WHAT_A_MAN_HOLDS__: a pistol in one hand, a man in cover down behind it (ANIMATION) */
   const idled = held || idleDraw(v, p, L, gs, ox, oy, s, now);   /* __EVERYBODY_IDLES__: standing, he breathes and idles (ANIMATION) */
   if (!idled) cxDraw(img, p.col * L.w, (v._face || 0) * L.h, L.w, L.h, ox, oy, L.w * s, L.h * s);
   if (!idled) { const dx_ = Math.round(dx(v)), dy_ = Math.round(dy(v));   /* __THE_ARMOUR_HE_WEARS_SHOWS__: read off his day sheet, the night laid on the piece */
-    wearOver(v, { img: UI.imgs['fight_rig/' + L.file] || img, x: p.col * L.w, y: (v._face || 0) * L.h, w: L.w, h: L.h, dx: 0, dy: 0 }, ox, oy, s, FIGHT.S.night && !FIGHT._t.litAt(dx_, dy_), dx_, dy_);
+    wearOver(v, { img: UI.imgs['fight_rig/' + L.file] || raw, x: p.col * L.w, y: (v._face || 0) * L.h, w: L.w, h: L.h, dx: 0, dy: 0 }, ox, oy, s, FIGHT.S.night && !FIGHT._t.litAt(dx_, dy_), dx_, dy_);
     laidDraw(v, 'under', p, L, gs, ox, oy, s, now); }   /* __WHAT_HE_CARRIES_IS_DRAWN__ */
   /* COOK'S GUN IN HIS HANDS (rule 120(a) GUNS FIRST): his gun rendered in his own hands frame for frame with his body as a
      holdout (tools/bohemia_combat_the_guns_in_their_hands.py), laid over his body in the same cell; in both hands across
@@ -12247,9 +12353,9 @@ function blitManNow(v, X, feet, now, alpha) {
   if (gs && !idled) { const gk = DB.rig.guns.clips[p.clip], gc = gk && gk[Math.max(0, (L.clips || DB.rig.clips)[p.clip].indexOf(p.col))];
     if (gc !== undefined) { own_ = ownGunGrid(v, L, p, ox, oy, s); if (!own_) cxDraw(gs.img, gc * L.w, (gs.row * 8 + (v._face || 0)) * L.h, L.w, L.h, ox, oy, L.w * s, L.h * s); } }
   /* rule 145(a): a man hit flashes a faint red, his own picture tinted by opacity */
-  const fl = hitFlash(v, now); if (fl > 0 && !idled) tintOver(img, p.col * L.w, (v._face || 0) * L.h, L.w, L.h, ox, oy, s, fl, '#d42a1a');
+  const fl = hitFlash(v, now); if (fl > 0 && !idled) tintOver(raw, p.col * L.w, (v._face || 0) * L.h, L.w, L.h, ox, oy, s, fl, '#d42a1a');
   if (!idled) { const gk = gs && DB.rig.guns.clips[p.clip], gc = gk && gk[Math.max(0, (L.clips || DB.rig.clips)[p.clip].indexOf(p.col))];
-    punchTint(v, now, img, p.col * L.w, (v._face || 0) * L.h, L.w, L.h, ox, oy, s, gc !== undefined && gc !== null && gs && !own_ ? [gs.img, gc * L.w, (gs.row * 8 + (v._face || 0)) * L.h] : null); }   /* THE PUNCH */
+    punchTint(v, now, raw, p.col * L.w, (v._face || 0) * L.h, L.w, L.h, ox, oy, s, gc !== undefined && gc !== null && gs && !own_ ? [gs.img, gc * L.w, (gs.row * 8 + (v._face || 0)) * L.h] : null); }   /* THE PUNCH */
   laidDraw(v, 'over', p, L, gs, ox, oy, s, now);   /* __WHAT_HE_CARRIES_IS_DRAWN__: the shield, the two-hander, the bow his own keys could not hold */
   if (lean) cx.setTransform(1, 0, 0, 1, 0, 0);   /* __THE_CAMP_RUNS_SCARED__: the cart stands straight */
   cartLayer(v, 'front', ox, oy, s, now);   /* __THE_STAFF_PUSH_A_CART__: what of his cart stands nearer the glass than he does */
@@ -12258,7 +12364,7 @@ function blitManNow(v, X, feet, now, alpha) {
      map): the picture cannot hold him; ANIMATION's module laid over his blit on the fight's own beat, in its own frame (the
      112 box its band was tuned on, at his art pixel) */
   if (v === FIGHT.current() && crewControlled(v) && !FIGHT.S.deploy && !FIGHT.S.over && v._fallAt === undefined && window.BOHEMIA_AURA) {
-    const k = s / DPR, fr = { img: img, sx: p.col * L.w, sy: (v._face || 0) * L.h, sw: L.w, sh: L.h, dx: X - 56 * k, dy: feet - 108 * k, dw: 112 * k, dh: 112 * k };
+    const k = s / DPR, fr = { img: raw, sx: p.col * L.w, sy: (v._face || 0) * L.h, sw: L.w, sh: L.h, dx: X - 56 * k, dy: feet - 108 * k, dw: 112 * k, dh: 112 * k };
     UI.tearAt = now;
     window.BOHEMIA_AURA.draw('tear', 'front', cx, { k: k, X: X, feet: feet, frame: fr, face: DIR8[v._face || 0], t: now - SONG.at, beat: beatMs(), size: 'fight' });
   }
