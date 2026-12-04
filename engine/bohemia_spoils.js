@@ -170,9 +170,13 @@
   var SELL_CUT = 1 / 7;
   function cond01(it) { return it && it.condMax > 0 ? Math.max(0, Math.min(1, it.cond / it.condMax)) : 1; }
   function worth(it) { return it ? (it.base || it.price || 0) * cond01(it) : 0; }
+  /* at.town: the place's own multiplier (rule 503, Battle Brothers' settlement size: a camp 95%, a town 102%, a fortress 110%,
+     records/target/bb/stall_prices.json size_mult; BohemiaStallPrices.townMult), the factor the shop's sellBack multiplies in since
+     ECONOMY SIX 12/1 (townSellMult). FIXES EIGHT 12/4: this copy never took it, so the two prices parted at every town but a medium
+     one with no attached places; one factor, the same everywhere, so the swap's order still holds at every town */
   function sellBack(it, at) {
     at = at || {};
-    return Math.max(1, Math.floor(worth(it) * (SELL_CUT + (at.add || 0)) * (at.mult != null ? at.mult : 1)));
+    return Math.max(1, Math.floor(worth(it) * (SELL_CUT + (at.add || 0)) * (at.town != null ? at.town : 1) * (at.mult != null ? at.mult : 1)));
   }
   /* the shop's KEEP (isJunk's other side): a piece he bought or took off his own men is his until he lets it go; a looted one is
      junk until he marks it KEEP; anything worn, held, in a man's bag or a job's never moves */

@@ -1058,7 +1058,7 @@ function open(o){
     var bt = BohemiaCamp.bounty(heads.length, dice((seed ^ 0xb0e7) >>> 0));
     if(bt && bt.batteries > 0){ S.counts = Object.assign({}, S.counts, {batteries: (S.counts.batteries | 0) + bt.batteries}); S.bounty = {batteries: bt.batteries, heads: heads, each: bt.each}; window.__BOUNTY_PAID = S.bounty; } } }catch(e){}
   S.sel = null; S.undo = null; S.out = []; S.tap = {it:null, at:0};
-  S.at = o.sell && typeof o.sell === 'object' ? { add:+o.sell.add || 0, mult:o.sell.mult != null ? +o.sell.mult : 1 } : {};   /* the nearest town's standing and trait, when the game hands them over */
+  S.at = o.sell && typeof o.sell === 'object' ? { add:+o.sell.add || 0, mult:o.sell.mult != null ? +o.sell.mult : 1, town:o.sell.town != null ? +o.sell.town : 1 } : {};   /* the nearest town's standing, trait and size (rule 503), when the game hands them over */
   head(f);
   draw();
   aftermath(f);

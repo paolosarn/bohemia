@@ -12,7 +12,8 @@
      P3 NOTHING PROTECTED MOVES: KEEP, bought, worn, held, bagged, a job's piece stay in their own slot; nothing lost, nothing twice,
         never over the cap; a tie never swaps
      P4 THE PRICE IS THE SHOP'S: the settlement screen's own sellBack and isJunk, cut out of its file and run beside ours on the
-        same pieces at the same towns, give the same batteries and the same junk
+        same pieces at the same towns, give the same batteries and the same junk (the town's size too, rule 503: FIXES EIGHT 12/4,
+        the shop's sellBack took townSellMult and this cut threw 'townSellMult is not defined'; the spoils' price now takes at.town)
      S1-S6 THE SCREEN, phone (a finger) and computer (a mouse): a full stash of 36 and ten pieces on the ground;
         S1 OPTIMIZE LOOT stands beside LOOT ALL, both whole on screen, a thumb's size, and says its gain before the tap
         S2 one real tap: the stash's sell value is the most it can be (the gate's own count), 36 still, every protected piece in
@@ -50,7 +51,9 @@ function brute(stash, ground, cap, at) {
   return base + best;
 }
 const sum = (a, at) => a.reduce((s, it) => s + SP.sellBack(it, at), 0);
-const TOWNS = [{}, { add: 0.02 }, { mult: 0.6 }, { mult: 1.45, add: 0.01 }, { mult: 1.12 }, { mult: 2.3 }];
+/* the towns: the standing (add), the trait (mult) and, since rule 503 (ECONOMY SIX 12/1), the place's size (town: a camp 0.95, a town
+   1.02, a fortress 1.10 and one with two attached places 1.16; records/target/bb/stall_prices.json size_mult, attached_add) */
+const TOWNS = [{}, { add: 0.02, town: 0.95 }, { mult: 0.6, town: 1.02 }, { mult: 1.45, add: 0.01, town: 1.10 }, { mult: 1.12 }, { mult: 2.3, town: 1.16 }];
 
 /* ---------- the shop's own price, cut out of its file ---------- */
 function cutFn(src, name) {
@@ -99,7 +102,7 @@ function cutFn(src, name) {
     let same = 0, n = 0, bad = [];
     if (cut && sb && ij) {
       TOWNS.forEach(at => {
-        const shop = new Function('SELL_CUT', 'relPrice', 'traitMult', sb + '\n' + ij + '\nreturn {sellBack:sellBack, isJunk:isJunk};')(eval(cut), () => ({ sellAdd: at.add || 0 }), () => ({ sell: at.mult != null ? at.mult : 1 }));
+        const shop = new Function('SELL_CUT', 'relPrice', 'traitMult', 'townSellMult', sb + '\n' + ij + '\nreturn {sellBack:sellBack, isJunk:isJunk};')(eval(cut), () => ({ sellAdd: at.add || 0 }), () => ({ sell: at.mult != null ? at.mult : 1 }), () => (at.town != null ? at.town : 1));
         for (let c = 0; c < 400; c++) { const r = rng(77 + c), it = piece(r, c); if (r() < 0.3) it.base = 1 + Math.floor(r() * 300); n++;
           if (shop.sellBack(it) === SP.sellBack(it, at) && shop.isJunk(it) === SP.junk(it)) same++; else if (bad.length < 3) bad.push(it.id + ' ' + shop.sellBack(it) + '/' + SP.sellBack(it, at)); }
       });
