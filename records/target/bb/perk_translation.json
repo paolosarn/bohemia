@@ -29,13 +29,15 @@
    "tier": 1,
    "name": "LEAVES A MARK",
    "draft": true,
-   "skin": "Injures enemies with 33% less damage.",
+   "skin": "Injures with 33% less damage. The wound fits: a shooter's arm, a runner's leg.",
    "in_the_fight": "live",
    "old_tree": null,
    "numbers_from": "records/target/bb/perks.json#crippling_strikes",
    "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz bb_all/0457_Crippling Strikes.txt (tier from '# PAGE Perks' in CORE_WIKITEXT.md)",
    "flavour": "he hits to break things, not to win points",
-   "words": "WORDS 11/2 (ask line 256): plain, one line, with the number"
+   "words": "WORDS 11/2 (ask line 256): plain, one line, with the number",
+   "job": "The wound he leaves fits the man: a shooter loses his arm, anyone else his leg.",
+   "job_by": "PERKS 4 12/4 (rule 509(f)): our half on Battle Brothers' own, built in the fight; its numbers ours.json perk_*; draft"
   },
   {
    "id": "colossus",
@@ -43,13 +45,15 @@
    "tier": 1,
    "name": "BUILT LIKE A DOOR",
    "draft": true,
-   "skin": "+25% hitpoints. Fewer bad injuries.",
+   "skin": "+25% hitpoints. Fewer bad injuries. Nothing shoves him off his tile.",
    "in_the_fight": "live",
    "old_tree": "SECOND SKIN (more to carry, not more of him)",
    "numbers_from": "records/target/bb/perks.json#colossus",
    "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz bb_all/0421_Colossus.txt (tier from '# PAGE Perks' in CORE_WIKITEXT.md)",
    "flavour": "a quarter more of him to get through",
-   "words": "WORDS 11/2 (ask line 256): plain, one line, with the number"
+   "words": "WORDS 11/2 (ask line 256): plain, one line, with the number",
+   "job": "Nobody moves him: no shove, knock back, drag or throw takes him off his tile.",
+   "job_by": "PERKS 4 12/4 (rule 509(f)): our half on Battle Brothers' own, built in the fight; its numbers ours.json perk_*; draft"
   },
   {
    "id": "nine_lives",
@@ -142,13 +146,15 @@
    "tier": 2,
    "name": "FINISHER",
    "draft": true,
-   "skin": "+20% damage to enemies who are already injured.",
+   "skin": "+20% damage to the injured. Killing one shakes his friends' nerve again.",
    "in_the_fight": "live",
    "old_tree": null,
    "numbers_from": "records/target/bb/perks.json#executioner",
    "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz bb_all/0716_Executioner (Perk).txt (tier from '# PAGE Perks' in CORE_WIKITEXT.md)",
    "flavour": "a man already hurt takes a fifth more",
-   "words": "WORDS 11/2 (ask line 256): plain, one line, with the number"
+   "words": "WORDS 11/2 (ask line 256): plain, one line, with the number",
+   "job": "When he kills a man already hurt, every man on that side checks his nerve once more.",
+   "job_by": "PERKS 4 12/4 (rule 509(f)): our half on Battle Brothers' own, built in the fight; its numbers ours.json perk_*; draft"
   },
   {
    "id": "bullseye",
@@ -156,13 +162,15 @@
    "tier": 2,
    "name": "THREADS THE NEEDLE",
    "draft": true,
-   "skin": "Shots with something in the way: -50% to hit, not -75%.",
+   "skin": "Blocked shots: -50% not -75%. Cover on the target's own tile counts for nothing.",
    "in_the_fight": "live",
    "old_tree": null,
    "numbers_from": "records/target/bb/perks.json#bullseye",
    "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz bb_all/0324_Bullseye.txt (tier from '# PAGE Perks' in CORE_WIKITEXT.md)",
    "flavour": "a car in the way costs him half, not three quarters",
-   "words": "WORDS 11/2 (ask line 256): plain, one line, with the number"
+   "words": "WORDS 11/2 (ask line 256): plain, one line, with the number",
+   "job": "He shoots through the gap: the cars on a man's own tile give no cover from him.",
+   "job_by": "PERKS 4 12/4 (rule 509(f)): our half on Battle Brothers' own, built in the fight; its numbers ours.json perk_*; draft"
   },
   {
    "id": "dodge",
@@ -219,13 +227,15 @@
    "tier": 2,
    "name": "HARD HEAD",
    "draft": true,
-   "skin": "Head hits do no extra damage. Fewer head injuries.",
+   "skin": "Head hits do no extra damage. A head hit never dazes him.",
    "in_the_fight": "live",
    "old_tree": null,
    "numbers_from": "records/target/bb/perks.json#steel_brow",
    "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz bb_all/1879_Steel Brow.txt (tier from '# PAGE Perks' in CORE_WIKITEXT.md)",
    "flavour": "a hit to the head hits like a hit to the body",
-   "words": "WORDS 11/2 (ask line 256): plain, one line, with the number"
+   "words": "WORDS 11/2 (ask line 256): plain, one line, with the number",
+   "job": "A head hit never dazes him.",
+   "job_by": "PERKS 4 12/4 (rule 509(f)): our half on Battle Brothers' own, built in the fight; its numbers ours.json perk_*; draft"
   },
   {
    "id": "quick_hands",
@@ -308,13 +318,15 @@
    "tier": 3,
    "name": "CARRIES THE WEIGHT",
    "draft": true,
-   "skin": "Armor and helmet cost 30% less fatigue and initiative.",
+   "skin": "Armor and helmet cost 30% less fatigue. He pulls a netted friend free.",
    "in_the_fight": "live",
    "old_tree": null,
    "numbers_from": "records/target/bb/perks.json#brawny",
    "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz bb_all/0285_Brawny.txt (tier from '# PAGE Perks' in CORE_WIKITEXT.md)",
    "flavour": "heavy kit slows him a third less",
-   "words": "WORDS 11/2 (ask line 256): plain, one line, with the number"
+   "words": "WORDS 11/2 (ask line 256): plain, one line, with the number",
+   "job": "As his turn ends he hauls a friend beside him out of a net or a pin.",
+   "job_by": "PERKS 4 12/4 (rule 509(f)): our half on Battle Brothers' own, built in the fight; its numbers ours.json perk_*; draft"
   },
   {
    "id": "relentless",
@@ -322,13 +334,15 @@
    "tier": 3,
    "name": "NO QUIT",
    "draft": true,
-   "skin": "Being tired costs half the initiative. Waiting costs none.",
+   "skin": "Tired costs half the initiative; waiting none. Out of breath, he swings once anyway.",
    "in_the_fight": "live",
    "old_tree": null,
    "numbers_from": "records/target/bb/perks.json#relentless",
    "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz bb_all/1674_Relentless.txt (tier from '# PAGE Perks' in CORE_WIKITEXT.md)",
    "flavour": "tiredness only half slows him, and waiting costs nothing",
-   "words": "WORDS 11/2 (ask line 256): plain, one line, with the number"
+   "words": "WORDS 11/2 (ask line 256): plain, one line, with the number",
+   "job": "Once a turn, out of breath, he takes the swing anyway.",
+   "job_by": "PERKS 4 12/4 (rule 509(f)): our half on Battle Brothers' own, built in the fight; its numbers ours.json perk_*; draft"
   },
   {
    "id": "rotation",
@@ -406,13 +420,15 @@
    "tier": 4,
    "name": "SLEDGE WORK",
    "draft": true,
-   "skin": "Sledge: 25% less fatigue. Shatter +5% to hit.",
+   "skin": "Sledge: 25% less fatigue, Shatter +5%. A hit breaks a shield wall or a guard.",
    "in_the_fight": "live",
    "old_tree": null,
    "numbers_from": "records/target/bb/perks.json#hammer_mastery",
    "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz bb_all/0931_Hammer Mastery (Perk).txt (tier from '# PAGE Perks' in CORE_WIKITEXT.md)",
    "flavour": "the sledge tires him a quarter less",
-   "words": "WORDS 11/2 (ask line 256): plain, one line, with the number"
+   "words": "WORDS 11/2 (ask line 256): plain, one line, with the number",
+   "job": "A sledge hit ends the man's shield wall and his guard.",
+   "job_by": "PERKS 4 12/4 (rule 509(f)): our half on Battle Brothers' own, built in the fight; its numbers ours.json perk_*; draft"
   },
   {
    "id": "axe_mastery",
@@ -420,13 +436,15 @@
    "tier": 4,
    "name": "AXE WORK",
    "draft": true,
-   "skin": "Fire axe: 25% less fatigue. Round Swing +5% to hit.",
+   "skin": "Fire axe: 25% less fatigue, Round Swing +5%. A hit hooks a car door down.",
    "in_the_fight": "live",
    "old_tree": null,
    "numbers_from": "records/target/bb/perks.json#axe_mastery",
    "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz bb_all/0161_Axe Mastery.txt (tier from '# PAGE Perks' in CORE_WIKITEXT.md)",
    "flavour": "the hatchet tires him a quarter less",
-   "words": "WORDS 11/2 (ask line 256): plain, one line, with the number"
+   "words": "WORDS 11/2 (ask line 256): plain, one line, with the number",
+   "job": "An axe hit hooks the man's car door down: no door till his next turn.",
+   "job_by": "PERKS 4 12/4 (rule 509(f)): our half on Battle Brothers' own, built in the fight; its numbers ours.json perk_*; draft"
   },
   {
    "id": "cleaver_mastery",
@@ -540,13 +558,15 @@
    "tier": 4,
    "name": "BOTTLE WORK",
    "draft": true,
-   "skin": "Bottles: +30% damage at 2 tiles, +20% at 3.",
+   "skin": "Bottles: +30% damage at 2 tiles, +20% at 3. Where one breaks, the ground burns.",
    "in_the_fight": "live",
    "old_tree": null,
    "numbers_from": "records/target/bb/perks.json#throwing_mastery",
    "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz bb_all/2003_Throwing Mastery.txt (tier from '# PAGE Perks' in CORE_WIKITEXT.md)",
    "flavour": "a bottle at two houses hits a third harder",
-   "words": "WORDS 11/2 (ask line 256): plain, one line, with the number"
+   "words": "WORDS 11/2 (ask line 256): plain, one line, with the number",
+   "job": "Hit or miss, the ground where his bottle breaks burns for a round.",
+   "job_by": "PERKS 4 12/4 (rule 509(f)): our half on Battle Brothers' own, built in the fight; its numbers ours.json perk_*; draft"
   },
   {
    "id": "reach_advantage",
@@ -640,13 +660,15 @@
    "tier": 6,
    "name": "HEADHUNTER",
    "draft": true,
-   "skin": "After a head hit, the next hit lands on the head too.",
+   "skin": "After a head hit, the next lands on the head too. His head hits leave a man dazed.",
    "in_the_fight": "live",
    "old_tree": null,
    "numbers_from": "records/target/bb/perks.json#head_hunter",
    "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz bb_all/0956_Head Hunter.txt (tier from '# PAGE Perks' in CORE_WIKITEXT.md)",
    "flavour": "once he finds the head he keeps finding it",
-   "words": "WORDS 11/2 (ask line 256): plain, one line, with the number"
+   "words": "WORDS 11/2 (ask line 256): plain, one line, with the number",
+   "job": "A head hit of his leaves the man dazed: weaker, slower, shorter of breath for two turns.",
+   "job_by": "PERKS 4 12/4 (rule 509(f)): our half on Battle Brothers' own, built in the fight; its numbers ours.json perk_*; draft"
   },
   {
    "id": "nimble",
@@ -713,13 +735,15 @@
    "tier": 7,
    "name": "BLOOD UP",
    "draft": true,
-   "skin": "A kill: +25% damage for 2 turns. Enemies aim at you more.",
+   "skin": "A kill: +25% damage for 2 turns, and hits don't shake him. Enemies aim at you more.",
    "in_the_fight": "live",
    "old_tree": null,
    "numbers_from": "records/target/bb/perks.json#killing_frenzy",
    "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz bb_all/1118_Killing Frenzy.txt (tier from '# PAGE Perks' in CORE_WIKITEXT.md)",
    "flavour": "a kill makes everything hit a quarter harder for two turns",
-   "words": "WORDS 11/2 (ask line 256): plain, one line, with the number"
+   "words": "WORDS 11/2 (ask line 256): plain, one line, with the number",
+   "job": "While a kill's rush lasts, a blow that hurts him never makes him waver.",
+   "job_by": "PERKS 4 12/4 (rule 509(f)): our half on Battle Brothers' own, built in the fight; its numbers ours.json perk_*; draft"
   },
   {
    "id": "indomitable",

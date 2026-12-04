@@ -316,7 +316,7 @@
     return { name: m.name, background: m.bgId, level: m.level, look: m.look, perks: (m.perks || []).slice(), marks: m.marks || (m.mark ? [m.mark] : []),
              stats: m.stats ? Object.assign({}, m.stats) : undefined, traits: Array.isArray(m.traits) ? m.traits.slice() : undefined,   /* every man fights as his card says: the stats he chose at each level go to the fight (rule 162(e)); a hire his card's and his trait (RUN TWO 10/24) */
              gear: { main: id(g.main), off: id(g.off), body: id(g.body), head: id(g.head),
-                     bag: [id(g.bag1), id(g.bag2)], belt: id(g.belt) } }; }); }   /* __TWO_BAG_SLOTS__ (RUN TWO 10/25, rule 164 item 15): what he carries in his two bag slots, for COMBAT's switch; belt (CAMP FOUR 12/1, rule 499(f)): the dog on his belt (records/target/bb/hounds.json slot), which the fight lets go and the camp lays by the fire */
+                     bag: bagKeys(m.perks).map(function (k) { return id(g[k]); }), belt: id(g.belt) } }; }); }   /* __TWO_BAG_SLOTS__ (RUN TWO 10/25, rule 164 item 15): what he carries in his two bag slots, for COMBAT's switch; belt (CAMP FOUR 12/1, rule 499(f)): the dog on his belt (records/target/bb/hounds.json slot), which the fight lets go and the camp lays by the fire */
   /* WHAT HIS ARM DOES IN A FIGHT (RUN TWO [the guns on the crew screen], 10/22; rule 120(a): the company starts with guns; rule
      83: 'melee weapons work on one tile away, all guns 2+ minimum... the pistol is a two-tile gun, or a club at one'): read the
      way the fight reads a weapon (slices/BOHEMIA_FIGHT.html pistolShot, rangeMin, rounds; ours.gun_classes, ours.pistol_shot,
@@ -368,6 +368,14 @@
     var r = P && w['class'] === P['class'] && P.by_row && P.by_row[w.id] ? rowOf('weapon', P.by_row[w.id]) : null;
     return r ? Object.assign({}, r, { id: w.id, name: w.name, value: w.value, fatigue: w.fatigue, durability: w.durability, of: w, rides: r.id }) : w;
   }
+  /* CARGO POCKETS (PERKS 4, 12/4; Battle Brothers' Bags and Belts, bb_all/0170: 'Unlock two extra bag slots'): the bag slot keys a man
+     with these perks carries, bag1, bag2 (rules.json ap.bag_slots) and the perk's extra_bag_slots more. One place: company() hands the
+     fight that many, the fight's bagFor reads that many (bagSlots), and the crew screen draws them (C.bagKeys) */
+  function bagKeys(perks) {
+    var B = D.rules && D.rules.ap && D.rules.ap.bag_slots, bb = perkNums(perks, 'bags_and_belts'), n = (B ? B.value : 0) + (bb ? bb.extra_bag_slots : 0), out = [];
+    for (var i = 1; i <= n; i++) out.push('bag' + i);
+    return out;
+  }
   function perkNums(perks, id) {
     if (!perks || perks.indexOf(id) < 0) return null;
     var rows = (D.perks && D.perks.rows) || [];
@@ -376,7 +384,8 @@
   }
   function gearIds(g) {
     g = g || {}; var id = function (x) { return x ? (x.id || x) : null; };
-    var bag = Array.isArray(g.bag) ? g.bag.map(id) : [id(g.bag1), id(g.bag2)];
+    var keys = Object.keys(g).filter(function (k) { return /^bag\d+$/.test(k); }).sort();   /* every bag slot he has (CARGO POCKETS adds two) */
+    var bag = Array.isArray(g.bag) ? g.bag.map(id) : (keys.length ? keys : bagKeys(null)).map(function (k) { return id(g[k]); });
     return { main: id(g.main), off: id(g.off), body: id(g.body), head: id(g.head), bag: bag, belt: id(g.belt) };   /* CAMP FIVE: the dog on his belt */
   }
   /* his numbers with what he wears: {melee_defense, ranged_defense, fatigue, initiative, armour_body, armour_head, from:{...}} */
@@ -422,7 +431,7 @@
     return out;
   }
   /* ==== end __THE_SHOP_SAYS_WHAT_IT_DOES__ ==== */
-  var API = { load: load, ceiling: ceiling, worthOf: worthOf, planFor: planFor, ceilWeight: ceilWeight, rankIn: rankIn, levelUp: levelUp, armOf: armOf, nameFor: nameFor, MEN_FOR: MEN_FOR, worn: worn, wearing: wearing, weightClass: weightClass, fightWeapon: fightWeapon, rowOf: rowOf, ownName: ownName, armLine: armLine, xpFor: xpFor, levelOf: levelOf, grant: grant, raise: raise, STAT_KEY: STAT_KEY, perkChoices: perkChoices, takePerk: takePerk, perkName: perkName, company: company, data: D, STATS: STATS, STAT_NAME: STAT_NAME, manOf: manOf, startingCrew: startingCrew, itemOf: itemOf,
+  var API = { load: load, ceiling: ceiling, worthOf: worthOf, planFor: planFor, ceilWeight: ceilWeight, rankIn: rankIn, levelUp: levelUp, armOf: armOf, nameFor: nameFor, MEN_FOR: MEN_FOR, worn: worn, wearing: wearing, weightClass: weightClass, fightWeapon: fightWeapon, rowOf: rowOf, ownName: ownName, armLine: armLine, xpFor: xpFor, levelOf: levelOf, grant: grant, raise: raise, STAT_KEY: STAT_KEY, perkChoices: perkChoices, takePerk: takePerk, perkName: perkName, company: company, bagKeys: bagKeys, data: D, STATS: STATS, STAT_NAME: STAT_NAME, manOf: manOf, startingCrew: startingCrew, itemOf: itemOf,
     PAIN_POOL: PAIN_POOL, bgName: bgName, classWord: classWord, weaponName: weaponName, slotFor: slotFor, sheetSrc: sheetSrc, handsOf: handsOf, twoHanded: twoHanded, FRAME: 112, FACE: { x: 1568, y: 0, s: 64 }, SLOTS_PER_ROW: 9 };
   root.BohemiaRoster = API;
 })(typeof window !== 'undefined' ? window : this);

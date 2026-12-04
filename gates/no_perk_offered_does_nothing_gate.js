@@ -24,7 +24,12 @@
    N8 OUR HALF (PERKS 3, 12/4, rule 509(f): 'the 26 number-only perks each get a job'): each perk that was only a number does its
       job on the real page, every number off ours.json perk_*: a READS YOU, b KEEPS YOU OUT, c DOOR MAN, d SEES IT COMING, e MACHETE
       WORK, f CLEAVER WORK, g RIFLE WORK, h SHAKES IT OFF, i THE NAME THEY WHISPER (a button), j BOW WORK, k NOTHING SCARES HIM,
-      l SLIPPERY (on moveTo's real zone of control).
+      l SLIPPERY (on moveTo's real zone of control). PERKS 4 (12/4), the last twelve: m BUILT LIKE A DOOR (no push moves him),
+      n HEADHUNTER and HARD HEAD (Battle Brothers' Dazed on a head hit, never on a hard head), o LEAVES A MARK (the wound fits the
+      man), p FINISHER (the dead man's side checks again), q THREADS THE NEEDLE (the cover on his tile counts nothing), r CARRIES
+      THE WEIGHT (the netted friend pulled free), s NO QUIT (the blow with no breath), t BLOOD UP (Battle Brothers' attention, and
+      no nerve check while the blood is up), u SLEDGE WORK (the guard broken), v BOTTLE WORK (the ground burns), w AXE WORK (the
+      door hooked down).
    N9 the page says each over the man, and lights the men the shout reaches.
    PLANT (--plant): a perk row nobody reads joins the list in memory, N3 red; a number nobody reads, N6 red.
    Run: node gates/no_perk_offered_does_nothing_gate.js [--plant] [--static] */
@@ -248,13 +253,103 @@ async function fight() {
         return { swung: L.some(e => e.t === 'attack' && e.id === it.id), slip: L.some(e => e.t === 'skill' && e.skill === 'slips'), out: me.x === r.x }; };
       const a0 = walk([]), a1 = walk(['dodge']);
       say('N8l SLIPPERY: his step out of a man\'s reach draws no free swing, once a turn; without it, the swing comes', a0.swung && !a1.swung && a1.slip && a1.out && T.slips(Object.assign({}, me, { perks: ['dodge'], slipped: O('perk_slippery').steps_per_turn })) === false, 'without: swung ' + a0.swung + '; with: swung ' + a1.swung + ', slipped ' + a1.slip + ', out ' + a1.out); }
+
+    /* PERKS 4 (12/4): THE LAST TWELVE, each on the real page, every number off ours.json */
+    const fresh4 = (u, o) => fresh(u, Object.assign({ dazed: 0, dug: 0, doorDown: false, walled: false, shield: null, netted: null, frenzy: 0 }, o || {}));
+    const capRow = DB.rules.morale.check.cap, capKeep = capRow.value, sureFail = () => { capRow.value = Object.assign({}, capKeep, { min: 0, max: 0 }); }, capBack = () => { capRow.value = capKeep; };
+    const axe = { name: 'A', class: 'axe', hands: 1, range: 1, damage_min: 30, damage_max: 30, armor_damage_pct: 100, armor_ignore_pct: 0, skills: [{ name: 'Chop', ap: 4, fatigue: 10 }] };
+    const hit = (o) => Object.assign({ hit: true, hp: 1, armour: 0, head: false, chance: 50, parts: [] }, o || {});
+    /* N8m BUILT LIKE A DOOR: a two-hander's shove does not move him, and the page says so */
+    { const r = run(4); fresh4(me); fresh4(it); put(it, r.x, r.y); put(me, r.x + 1, r.y); it.weapon = two; it.perks = ['reach_advantage']; it.keptOut = 0;
+      me.perks = ['colossus']; const n0 = S.log.length; T.keepOut(it, me, {}); const held = me.x === r.x + 1, said = S.log.slice(n0).some(e => e.t === 'skill' && e.skill === 'stands' && e.id === me.id), mv = T.movable(me);
+      me.perks = []; it.keptOut = 0; T.keepOut(it, me, {}); const moved = me.x === r.x + 2;
+      say('N8m BUILT LIKE A DOOR: a shove does not move him (KEEPS YOU OUT\'s, the sweep\'s, the charge\'s, the fling\'s and the drag\'s one test), and he is seen to stand; without it he goes back a house', O('perk_built_like_a_door').immovable && held && said && !mv && moved && T.movable(me), 'held ' + held + ', said ' + said + ', movable ' + mv + ', without: moved ' + moved); }
+    /* N8n HEADHUNTER and HARD HEAD: a head hit rings the bell, Battle Brothers' Dazed on him; a hard head never */
+    { const D = O('dazed'); fresh4(me); fresh4(it); it.weapon = one; me.weapon = one; me.perks = ['head_hunter']; it.fat = 0;
+      const ini0 = T.curIni(it), fm0 = T.fatMax(it), dm0 = T.hitDamage(it, me, 40, false, 0).hp;
+      T.apply(me, it, hit({ head: true }), {}); const dz = it.dazed; it.fat = 0;   /* the blow's own breath off, so only the daze moves the numbers */
+      const ini1 = T.curIni(it), fm1 = T.fatMax(it), dm1 = T.hitDamage(it, me, 40, false, 0).hp;
+      fresh4(it); it.weapon = one; T.apply(me, it, hit(), {}); const body = it.dazed;
+      fresh4(it); it.weapon = one; it.perks = ['steel_brow']; T.apply(me, it, hit({ head: true }), {}); const hard = it.dazed;
+      fresh4(it); it.weapon = one; me.perks = []; T.apply(me, it, hit({ head: true }), {}); const noPk = it.dazed;
+      fresh4(it); it.weapon = one; it.perks = ['resilient']; me.perks = ['head_hunter']; T.apply(me, it, hit({ head: true }), {}); const short = it.dazed; me.perks = [];
+      say('N8n HEADHUNTER: his head hit leaves the man dazed ' + D.turns + ' turns (' + D.damage_pct + '% damage, ' + D.initiative_pct + '% initiative, ' + D.max_fatigue_pct + '% breath); a body hit, a HARD HEAD, no perk: none; SHAKES IT OFF holds it to one',
+        dz === D.turns && Math.abs(dm1 / dm0 - (1 + D.damage_pct / 100)) < 1e-6 && Math.abs((ini0 - ini1) - it.initiative * -D.initiative_pct / 100) < 1e-6 && fm1 < fm0 && !body && !hard && !noPk && short === 1,
+        'dazed ' + dz + ', damage ' + dm0.toFixed(1) + ' -> ' + dm1.toFixed(1) + ', initiative ' + Math.round(ini0) + ' -> ' + Math.round(ini1) + ', breath ' + fm0 + ' -> ' + fm1 + ', body ' + body + ', hard head ' + hard + ', no perk ' + noPk + ', shakes ' + short); }
+    /* N8o LEAVES A MARK: the wound fits the man: a shooter's arm, a walker's leg */
+    { const L = O('perk_leaves_a_mark'), can = DB.injuries.rows.filter(j => j.kind === 'temporary' && (j.body_part || []).indexOf('body') >= 0 && (j.damage_type || []).indexOf('blunt') >= 0);
+      const big = k => Math.max.apply(null, can.map(j => Math.abs((j.effects || {})[k] || 0)));
+      fresh4(me); fresh4(it); me.weapon = one; me.perks = ['crippling_strikes'];
+      it.weapon = { name: 'G', class: 'crossbow', hands: 2, range: 7, skills: [{ name: 'Shoot Bolt', ap: 4 }] }; const sh = T.pickLimb(me, it, can);
+      it.weapon = one; const wk = T.pickLimb(me, it, can); me.perks = []; const none = T.pickLimb(me, it, can); me.perks = ['crippling_strikes'];
+      fresh4(it); it.weapon = one; T.injure(it, me, { hp: it.hpMax, head: false }); const real = it.injuries[0] || {}; it.injuries = []; me.perks = [];
+      say('N8o LEAVES A MARK: the shooter loses the arm (the wound most off his aim, ' + L.shooter_takes + '), the man on foot the leg (' + L.walker_takes + '), on the real blow too; no perk, the roll',
+        sh && Math.abs(sh.effects[L.shooter_takes]) === big(L.shooter_takes) && wk && wk.effects[L.walker_takes] === big(L.walker_takes) && none === null && (real.effects || {})[L.walker_takes] === big(L.walker_takes),
+        'shooter: ' + (sh && sh.name) + ', on foot: ' + (wk && wk.name) + ', the real blow: ' + real.name + ', no perk ' + none); }
+    /* N8p FINISHER: his kill of a wounded man shakes the dead man's side once more, never his own */
+    { fresh4(me); fresh4(it); fresh4(foe2); fresh4(mate); const r = run(5); put(me, r.x, r.y); put(it, r.x + 1, r.y); put(foe2, r.x + 2, r.y); put(mate, r.x + 3, r.y); foe2.resolve = 40; mate.resolve = 40;
+      const go = (perk, hurt) => { foe2.morale = 'Steady'; mate.morale = 'Steady'; me.perks = perk ? ['executioner'] : []; it.injuries = hurt ? [DB.injuries.rows.filter(j => j.kind === 'temporary')[0]] : [];
+        const n0 = S.log.length; sureFail(); try { T.finish(it, me); } finally { capBack(); } return { foe: foe2.morale, mate: mate.morale, said: S.log.slice(n0).some(e => e.skill === 'finishes') }; };
+      const yes = go(true, true), unhurt = go(true, false), noPk = go(false, true);
+      say('N8p FINISHER: he kills a man already wounded, and every man of that side checks his nerve ' + O('perk_finisher').extra_checks + ' more time; his own men do not; an unwounded man or no perk, nothing',
+        yes.foe === 'Wavering' && yes.mate === 'Steady' && yes.said && unhurt.foe === 'Steady' && !unhurt.said && noPk.foe === 'Steady', 'theirs ' + yes.foe + ', his ' + yes.mate + ', unwounded ' + unhurt.foe + ', no perk ' + noPk.foe); }
+    /* N8q THREADS THE NEEDLE: the cover on his own tile counts nothing against the shot */
+    { const r = run(5, true); fresh4(me); fresh4(it); put(it, r.x, r.y); put(me, r.x + 4, r.y); foe2.fled = true; mate.fled = true;
+      me.weapon = { name: 'R', class: 'crossbow', hands: 2, range: 7, damage_min: 30, damage_max: 30, armor_damage_pct: 100, armor_ignore_pct: 0, skills: [{ name: 'Shoot Bolt', ap: 4, fatigue: 10 }] }; me.rskill = 50;
+      const c0 = FIGHT.hitChance(me, it).chance; me.perks = ['bullseye']; const h1 = FIGHT.hitChance(me, it), c1 = h1.chance, cv = T.coverDef(it, 'ranged_defense');
+      put(it, r.x + 1, r.y); const o1 = FIGHT.hitChance(me, it).chance; me.perks = []; const o0 = FIGHT.hitChance(me, it).chance;
+      say('N8q THREADS THE NEEDLE: the cars on his tile (' + cv + ' defence) count ' + O('perk_threads_the_needle').cover_share + ' against the shot; in the open, nothing changes', cv > 0 && c1 > c0 && h1.parts.indexOf('gap') >= 0 && o1 === o0, c0 + ' -> ' + c1 + ' in cover, ' + o0 + ' / ' + o1 + ' in the open'); }
+    /* N8r CARRIES THE WEIGHT: as his turn closes, the netted friend beside him is pulled free */
+    { const C = O('perk_carries_the_weight'), r = run(3); fresh4(me); fresh4(mate); put(me, r.x, r.y); put(mate, r.x + C.beside_tiles, r.y);
+      mate.netted = { by: it.id, fails: 0 }; me.perks = ['brawny']; T.pullFree(me); const freed = !mate.netted;
+      mate.netted = { by: it.id, fails: 0 }; me.perks = []; T.pullFree(me); const noPk = !mate.netted;
+      mate.netted = { by: it.id, fails: 0 }; me.perks = ['brawny']; put(mate, r.x + C.beside_tiles + 1, r.y); T.pullFree(me); const far = !mate.netted; mate.netted = null; me.perks = [];
+      say('N8r CARRIES THE WEIGHT: the friend beside him in a net or a pin is hauled out as his turn closes; farther off or no perk, not', freed && !noPk && !far && /turnOver\(u\)[^\n]*pullFree\(u\)/.test(document.getElementById('fight-rules').textContent), 'freed ' + freed + ', no perk ' + noPk + ', farther ' + far); }
+    /* N8s NO QUIT: the blow he has no breath for, once a turn */
+    { fresh4(me); fresh4(it); const r = run(3); put(me, r.x, r.y); put(it, r.x + 1, r.y); me.weapon = one; it.weapon = one;
+      S.over = false; S.order = [me.id, it.id]; S.idx = 0; me.ap = me.apTurn; me.fat = T.fatMax(me);
+      const no = FIGHT.canStrike(me, it); me.perks = ['relentless']; const yes = FIGHT.canStrike(me, it), n0 = S.log.length;
+      FIGHT.strike(me, it, { roll: 100 }); const dug = S.log.slice(n0).some(e => e.skill === 'digs_deep'), top = me.fat === T.fatMax(me);
+      me.ap = me.apTurn; const again = FIGHT.canStrike(me, it); S.over = true; me.perks = []; me.fat = 0;
+      say('N8s NO QUIT: winded, he swings anyway ' + O('perk_no_quit').blows_per_turn + ' a turn, his breath to the top and no further; not twice; not without it', !no && yes && dug && top && !again, 'without ' + no + ', with ' + yes + ', dug ' + dug + ', breath at the top ' + top + ', again ' + again); }
+    /* N8t BLOOD UP: Battle Brothers' attention read at last; ours: while the blood is up a blow makes him check no nerve */
+    { const B = O('perk_blood_up'); fresh4(me); fresh4(it); me.weapon = one; it.weapon = one; me.resolve = 40;
+      const blow = () => { me.morale = 'Steady'; me.hp = me.hpMax; sureFail(); try { T.apply(it, me, hit({ hp: R('parsed.morale_struck').threshold_hp }), {}); } finally { capBack(); } return me.morale; };
+      const plain = blow(); me.perks = ['killing_frenzy']; me.frenzy = 0; const cold = blow(); me.frenzy = 1; const hot = blow();
+      const att = [T.attention(Object.assign({}, me, { perks: [] })), T.attention(Object.assign({}, me, { perks: ['killing_frenzy'] })), T.attention(Object.assign({}, me, { perks: ['berserk'] }))]; me.perks = []; me.frenzy = 0; me.hp = me.hpMax;
+      const wired = /let s = expected\(u, t\) \* attention\(t\)/.test(document.getElementById('fight-rules').textContent);
+      say('N8t BLOOD UP: their brain weighs him x' + B.attention_mult + ' (SEES RED x' + B.berserk_attention_mult + '), Battle Brothers\' own attention; while his frenzy runs a blow makes him check no nerve', plain === 'Wavering' && cold === 'Wavering' && hot === 'Steady' && att[0] === 1 && att[1] === B.attention_mult && att[2] === B.berserk_attention_mult && wired,
+        'struck: plain ' + plain + ', perk cold ' + cold + ', blood up ' + hot + '; attention ' + att.join(' / ') + ', in bestTarget ' + wired); }
+    /* N8u SLEDGE WORK: his sledge blow ends the wall and the guard */
+    { fresh4(me); fresh4(it); it.weapon = one; me.weapon = two; me.perks = ['hammer_mastery']; it.walled = true; it.onGuard = true;
+      const n0 = S.log.length; T.apply(me, it, hit(), {}); const broke = !it.walled && !it.onGuard && S.log.slice(n0).some(e => e.skill === 'breaks_guard');
+      it.walled = true; it.onGuard = true; me.weapon = one; T.apply(me, it, hit(), {}); const mace = !it.walled; me.weapon = two; me.perks = []; it.walled = true; T.apply(me, it, hit(), {}); const noPk = !it.walled; it.walled = false; it.onGuard = false;
+      say('N8u SLEDGE WORK: a sledge blow that lands ends his wall and his guard; a pipe, or no perk, does not', broke && !mace && !noPk, 'broke ' + broke + ', a pipe ' + mace + ', no perk ' + noPk); }
+    /* N8v BOTTLE WORK: where his bottle breaks the ground burns; never a sling's stone, never under his own man */
+    { const B = O('perk_bottle_work'), r = run(4); fresh4(me); fresh4(it); fresh4(mate); put(me, r.x, r.y); put(it, r.x + 2, r.y); put(mate, r.x + 3, r.y); S.fire = [];
+      const bottle = { id: 'bundle_of_javelins', name: 'J', class: 'throwing', hands: 1, range: 3, skills: [{ name: 'Throw', ap: 4 }] };
+      me.weapon = bottle; me.perks = ['throwing_mastery']; T.lightRag(me, { x: it.x, y: it.y }); const f = T.fireAt(it.x, it.y), lit = !!f && f.until === S.round + B.burn_rounds - 1 && f.by === me.id;
+      S.fire = []; me.weapon = Object.assign({}, bottle, { id: B.not_bottles[0] }); T.lightRag(me, { x: it.x, y: it.y }); const sling = !!T.fireAt(it.x, it.y);
+      S.fire = []; me.weapon = bottle; T.lightRag(me, { x: mate.x, y: mate.y }); const own = !!T.fireAt(mate.x, mate.y);
+      S.fire = []; me.perks = []; T.lightRag(me, { x: it.x, y: it.y }); const noPk = !!T.fireAt(it.x, it.y); S.fire = [];
+      const wired = /lightRag\(a, at\)/.test(document.getElementById('fight-rules').textContent);
+      say('N8v BOTTLE WORK: hit or miss, the tile his bottle breaks on burns ' + B.burn_rounds + ' round; a sling\'s stone, his own man\'s tile, no perk: no fire', lit && !sling && !own && !noPk && wired, 'lit ' + lit + ', sling ' + sling + ', his own man ' + own + ', no perk ' + noPk + ', in strike ' + wired); }
+    /* N8w AXE WORK: the door hooked down till his turn */
+    { fresh4(me); fresh4(it); it.weapon = one; it.shield = { name: 'door', ranged_defense: 20, melee_defense: 20 }; it.walled = true; me.weapon = axe; me.perks = ['axe_mastery'];
+      const d0 = T.shieldDef(it, 'melee_defense'); T.apply(me, it, hit(), {}); const down = it.doorDown && T.shieldDef(it, 'melee_defense') === 0 && T.shieldDef(it, 'ranged_defense') === 0 && !it.walled;
+      const back = /u\.doorDown = false/.test(document.getElementById('fight-rules').textContent.split('function beginTurn(u)')[1].split('function turnOver')[0]);
+      fresh4(it); it.weapon = one; it.shield = { name: 'door', ranged_defense: 20, melee_defense: 20 }; me.weapon = one; T.apply(me, it, hit(), {}); const pipe = !!it.doorDown;
+      me.weapon = axe; me.perks = []; T.apply(me, it, hit(), {}); const noPk = !!it.doorDown; it.shield = null;
+      say('N8w AXE WORK: his axe hooks the door down (' + d0 + ' -> 0) and ends the wall till that man\'s turn; a pipe, or no perk, does not', d0 > 0 && down && back && !pipe && !noPk, 'down ' + down + ', up again at his turn ' + back + ', a pipe ' + pipe + ', no perk ' + noPk); }
     return res;
   });
   out.forEach(r => leg(r[1], r[0], r[2]));
   /* N9 the page says each one over the man it happens to (the drawing script, not the rules), and the shout's men are lit before it goes */
   const page = HTML.replace(/<script id="fight-rules">[\s\S]*?<\/script>/, '');
-  const unsaid = ['cuts_back', 'keeps_out', 'hits_the_deck', 'gets_up', 'shakes_off', 'fearsome', 'slips'].filter(k => page.indexOf("e.skill === '" + k + "'") < 0);
-  leg(!unsaid.length && /function selfMarks\(u, id\)[^\n]*'fearsome'/.test(page), 'N9 the fight says each of our halves over the man, and lights the men the shout reaches', unsaid.length ? 'unsaid: ' + unsaid.join(',') : 'seven said, the shout lit');
+  const SAID = ['cuts_back', 'keeps_out', 'hits_the_deck', 'gets_up', 'shakes_off', 'fearsome', 'slips',
+    'stands', 'rings_bell', 'picks_limb', 'finishes', 'pulls_free', 'digs_deep', 'breaks_guard', 'lights_the_rag', 'hooks_door'];   /* PERKS 4: the last twelve's */
+  const unsaid = SAID.filter(k => page.indexOf("e.skill === '" + k + "'") < 0);
+  leg(!unsaid.length && /function selfMarks\(u, id\)[^\n]*'fearsome'/.test(page), 'N9 the fight says each of our halves over the man, and lights the men the shout reaches', unsaid.length ? 'unsaid: ' + unsaid.join(',') : SAID.length + ' said, the shout lit');
   leg(d.errs.length === 0, 'N5 no page errors', d.errs.slice(0, 2).join(' | '));
   await d.close();
 }

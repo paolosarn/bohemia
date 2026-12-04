@@ -102,7 +102,9 @@ function sheet(moved) {
 </div></div></div></body></html>`;
 }
 
-(async () => {
+/* PERKS 4 reuses the sheet's look and the words' one place (rule 495(b): no second copy); run directly, this card is made */
+module.exports = { CSS, U, row, ICONS, TR };
+if (require.main === module) (async () => {
   fs.mkdirSync(OUT, { recursive: true });
   const moved = await frames();
   const html = path.join(OUT, 'our_half.html'); fs.writeFileSync(html, sheet(moved));

@@ -25839,7 +25839,32 @@
    },
    "record": "records/BOHEMIA_COOK_EIGHT_THE_SHOPS_READ_12_4_26.md",
    "build": "BUILD 12/4zzk - THE KENNEL AND THE YARD"
-  }
+  },
+ {
+  "id": "perks4-the-last-twelve-12-4",
+  "kind": "ui",
+  "lane": "perks 4",
+  "sha": "PENDING",
+  "made": "12/4",
+  "draft": true,
+  "title": "THE LAST TWELVE PERKS THAT WERE ONLY A NUMBER NOW EACH DO A THING IN THE FIGHT: NO PERK IS ONLY A NUMBER NOW",
+  "said": "lets try to see what sort of combination we can make. battle brothers has good pers too dont get me wrong",
+  "why": "Battle Brothers' half of every perk stays, and on top: BUILT LIKE A DOOR can't be shoved off his tile, HEADHUNTER's head hits leave a man dazed, HARD HEAD never gets dazed, LEAVES A MARK takes a shooter's arm and a runner's leg, FINISHER's kill on a hurt man shakes the rest of them, THREADS THE NEEDLE shoots through a man's cover, CARRIES THE WEIGHT pulls a netted friend free, NO QUIT swings once with no breath left, BLOOD UP shrugs off hits after a kill and draws their eyes, SLEDGE WORK breaks a shield wall, BOTTLE WORK sets the ground on fire even when it misses, and AXE WORK hooks a car door down. You see it in the RUN tab: in any fight, a man with one of these perks does it on his own, and the fight says it over him.",
+  "show": {
+   "how": "image",
+   "src": "../records/target/perks4_the_last_twelve_12_4/the_last_twelve.webp",
+   "first": "../records/target/vote_first/perks4-the-last-twelve-12-4.webp",
+   "firstAt": [1000, 205, 620, 1170]
+  },
+  "before_after": {
+   "before": "these twelve were only a number (a percent or a few points) and changed nothing he does",
+   "after": "each one does a thing in the fight a real man with that knack would do, its numbers in the one table; the right side of the card is the real fight on his phone, before and after one bottle that misses and still sets the ground burning",
+   "scale": "his phone upright (390 x 844), the suburb board, the real fight page; the icons as they ship"
+  },
+  "stage": "stand_in",
+  "record": "records/BOHEMIA_PERKS_FOUR_THE_LAST_TWELVE_12_4_26.md",
+  "build": "BUILD 12/4zzl - THE LAST TWELVE PERKS"
+ }
  ],
  "verdicts": [
   {
