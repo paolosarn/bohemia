@@ -1,8 +1,9 @@
 # PERKS (research only, VAMILY rule 509, Paolo 12/2) -- written only by this lane, newest first
 
 PERKS 3 (perks-three-01gkdyut): 12/4 LATEST -- A BUILDING LANE FOR THE PERK TREE ONLY (rule 509(e)(f); CHARACTER keeps the looks).
-BUILD 12/4d - OUR HALF OF NINE PERKS (d739599c4), BUILT, NOT YET SEEN. VOTE perks3-our-half-12-4 (a stand-in: it shows, asks nothing).
-Record records/BOHEMIA_PERKS_THREE_OUR_HALF_OF_NINE_PERKS_12_4_26.md.
+BUILD 12/4d - OUR HALF OF NINE PERKS (d739599c4) and 12/4t - OUR HALF OF TWELVE PERKS (3137ecb2e), BUILT, NOT YET SEEN. VOTE
+perks3-our-half-12-4 (a stand-in: it shows, asks nothing). Record records/BOHEMIA_PERKS_THREE_OUR_HALF_OF_NINE_PERKS_12_4_26.md (s7 the
+second batch).
 DONE (Battle Brothers' half stays; ours on top; one block 'OUR HALF OF EVERY PERK' under THE PERKS in slices/BOHEMIA_FIGHT.html, the
   rest in the owning function; every number a row ours.json perk_*): READS YOU (next blow at the man he missed -1 AP: skillAP(w,s,u,t)
   -> readCut); KEEPS YOU OUT (first two-hander hit a turn drives the man a house back, +10 breath: keepOut in apply); DOOR MAN (the
@@ -11,22 +12,26 @@ DONE (Battle Brothers' half stays; ours on top; one block 'OUR HALF OF EVERY PER
   cutBack in riposte); CLEAVER WORK (his cut bleeds double on a man who walked: bleedTick); RIFLE WORK (braced in the cover his turn
   began in, +1 range: braced in rangeOf); SHAKES IT OFF (once a fight, 1 AP throws off net/bleed/poison/acid: shakeOff in beginTurn);
   THE NAME THEY WHISPER (A BUTTON: 4 AP 15 breath, once a turn, all of theirs within 2 check nerve at Fearsome's penalty; ACTIVE +
-  shout; theirs use it at 2 hearing; AUTO never for him). Their men carry these too through ours.perk_builds.
-THE RE-RIM (done this round): fearsome.png is steel blue. The icon tool's own ACTIVE copy was stale: it now reads the fight's list and
-  has --rerim (new plate under the same rig picture, no rig run; edge-only blend, never on the rim). Any future carried->pressed: run
+  shout; theirs use it at 2 hearing; AUTO never for him); BOW WORK (arrows over his own men: arcsOver; the study's 'quiet' had nothing
+  to stand on, said in the row); NOTHING SCARES HIM (the men beside him get a tenth of his resolve on every check: steadyBy, Battle
+  Brothers' standard on a man); SLIPPERY (first step out of reach a turn, no free swing: slips in moveTo). Their men carry these too
+  through ours.perk_builds.
+THE RE-RIM (done): fearsome.png is steel blue. The icon tool's own ACTIVE copy was stale: it now reads the fight's list and has --rerim
+  (new plate under the same rig picture, no rig run; edge-only blend, never on the rim). Any future carried->pressed: run
   python3 tools/bohemia_cook_the_fifty_perk_icons_10_26_26.py --rerim, then EVERY PERK A PICTURE.
-GATE: NO PERK OFFERED DOES NOTHING 32/0: N8a-i our half on the real page at his phone's profile (every number off ours.json), N9 the
+GATE: NO PERK OFFERED DOES NOTHING 35/0: N8a-l our half on the real page at his phone's profile (every number off ours.json), N9 the
   page says each and lights the shout's men. EVERY PERK A PICTURE 5/0. Merged with COMBAT 9's shield wall (ACTIVE holds both).
-NEXT (in order): (1) the 15 still only a number: 7 ADDs, each needs a mechanic first (BOW WORK quiet: nothing on their side sleeps or
-  hears, find it a job the fight has; BUILT LIKE A DOOR carry: the fall rolls fate at once; LEAVES A MARK and HEADHUNTER: the dial;
-  SLEDGE WORK: cover never breaks; BOTTLE WORK: no tile throw; AXE WORK: shields take no damage, COMBAT's WAITS) and the 8 FOLDs
-  (THREADS THE NEEDLE, SLIPPERY, FINISHER, NOTHING SCARES HIM, HARD HEAD, CARRIES THE WEIGHT, NO QUIT, BLOOD UP): give each a job
-  Battle Brothers' own moves already have, the way Repel and Riposte gave two this round; (2) his letter on D/E/F, then build it;
-  (3) the LOOK X/Y/Z waits, default Y, not built; (4) CARGO POCKETS' +2 bag slots (the crew screen has two).
+NEXT (in order): (1) the 12 still only a number: 6 ADDs that each need a mechanic first (BUILT LIKE A DOOR carry: the fall rolls fate
+  at once; LEAVES A MARK and HEADHUNTER: the dial; SLEDGE WORK: cover never breaks; BOTTLE WORK: no tile throw; AXE WORK: shields
+  take no damage, COMBAT's WAITS) and 6 FOLDs (THREADS THE NEEDLE, FINISHER, HARD HEAD, CARRIES THE WEIGHT, NO QUIT, BLOOD UP): give
+  each a job one of Battle Brothers' own moves already has (Repel, Riposte, Footwork, the standard gave four this round), never a
+  new percent; (2) his letter on D/E/F, then build it; (3) the LOOK X/Y/Z waits, default Y, not built; (4) CARGO POCKETS' +2 bag
+  slots (the crew screen has two).
   ROUTED: SEES IT COMING's man is not DRAWN flat (ANIMATION / CHARACTER: a lying pose in the fight's sheets).
 Main's own reds seen, not this lane's (same on main's tree): AUTO PLAYS SMART (H4 raiders walled 1), THE HIT CHANCE LOOK ('covers
-  bspeed'), THE NEW ENEMIES (old_order), PAGES PUBLISH (943.94M bytes vs the 943.72M cap; this build adds 26 KB; PLUMBER, rule 512).
-[bb Battle Brothers' own moves gave the jobs: Repel's push, Riposte's cut back, Taunt's cost for a shout]
+  bspeed'), THE NEW ENEMIES (old_order), PAGES PUBLISH (943.94M bytes vs the 943.72M cap; this lane's builds add 26 KB of published
+  code and the one card; PLUMBER, rule 512).
+[bb Battle Brothers' own moves gave the jobs: Repel's push, Riposte's cut back, Footwork's free step, the standard's nerve, Taunt's cost]
 [analog horror: the name they whisper is the one the radio still reads out at night, from a list nobody updated after the dollar died]
 
 PERKS 2 (perks-two-01gkdyuv): 12/3 LATEST -- A BUILDING LANE FOR THE PERK TREE ONLY (rule 509(e)(f); CHARACTER 7 keeps the looks).

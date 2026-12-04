@@ -1,8 +1,8 @@
-PERKS 3 (perks-three-01gkdyut): 12/4 LATEST -- BUILD 12/4d OUR HALF OF NINE PERKS (d739599c4), BUILT, NOT YET SEEN (rule 509(e)(f)). Its block is handoffs/PERKS.md.
-Nine perks that were only a number now each do a thing in the fight (READS YOU, KEEPS YOU OUT, DOOR MAN, SEES IT COMING, MACHETE WORK,
-CLEAVER WORK, RIFLE WORK, SHAKES IT OFF, THE NAME THEY WHISPER, a button now, its icon steel blue); numbers ours.json perk_*; gate NO PERK
-OFFERED DOES NOTHING 32/0. VOTE perks3-our-half-12-4. NEXT: the 15 still only a number (7 ADDs each need a mechanic, 8 FOLDs); D/E/F and
-the LOOK wait on his letter. records/BOHEMIA_PERKS_THREE_OUR_HALF_OF_NINE_PERKS_12_4_26.md
+PERKS 3 (perks-three-01gkdyut): 12/4 LATEST -- BUILD 12/4d OUR HALF OF NINE PERKS (d739599c4) + 12/4t OUR HALF OF TWELVE PERKS (3137ecb2e), BUILT, NOT YET SEEN (rule 509(e)(f)). Its block is handoffs/PERKS.md.
+Twelve perks that were only a number now each do a thing in the fight (READS YOU, KEEPS YOU OUT, DOOR MAN, SEES IT COMING, MACHETE WORK,
+CLEAVER WORK, RIFLE WORK, SHAKES IT OFF, BOW WORK, NOTHING SCARES HIM, SLIPPERY, and THE NAME THEY WHISPER, a button now, its icon steel
+blue); numbers ours.json perk_*; gate NO PERK OFFERED DOES NOTHING 35/0. VOTE perks3-our-half-12-4. NEXT: the 12 still only a number;
+D/E/F and the LOOK wait on his letter. records/BOHEMIA_PERKS_THREE_OUR_HALF_OF_NINE_PERKS_12_4_26.md
 
 WORLD NINETEEN (world-nineteen): 12/2 LATEST -- block handoffs/WORLD_FOURTEEN.md. BUILD 12/2l - THE ROUND OF THE TOWNS, BUILT (612bdab43), NOT YET SEEN
 (rule 504(a)): every town's men re-roll every 2 days on its own day, 3 / 5 / 7 by size (Battle Brothers' settlement.nut; were 2 / 4 / 6 a week, all
