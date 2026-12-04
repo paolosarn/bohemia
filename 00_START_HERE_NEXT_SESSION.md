@@ -33,6 +33,11 @@ CLEAVER WORK, RIFLE WORK, SHAKES IT OFF, BOW WORK, NOTHING SCARES HIM, SLIPPERY,
 blue); numbers ours.json perk_*; gate NO PERK OFFERED DOES NOTHING 35/0. VOTE perks3-our-half-12-4. NEXT: the 12 still only a number;
 D/E/F and the LOOK wait on his letter. records/BOHEMIA_PERKS_THREE_OUR_HALF_OF_NINE_PERKS_12_4_26.md
 
+WORLD TWENTY-THREE (world-twenty-three): 12/4 LATEST -- block handoffs/WORLD_THIRTEEN.md. BUILD 12/4zzo - THE BANDS KEEP CLEAR, BUILT (43472b580),
+NOT YET SEEN (rules 502(b), 499(h)): a roaming band under his company's line that sees him steps away (BohemiaParties.shy, the map's own sight,
+BESTIARY's weaker), plate KEEPING CLEAR OF YOU; caravans never run, recruits scare nobody. VOTE world23-the-bands-keep-clear-12-4. Gate THE BANDS
+KEEP CLEAR 10/0. TRAVEL (row 731) measured, fix backed out (the fog gate's F4 reads a cheap repeat; the true cover is over its bar):
+records/BOHEMIA_WORLD_TWENTY_THREE_TRAVEL_FRAMES_12_4_26.md. NEXT: the cover cheap, then into the one draw. FOR HOME BASE: the spot search on every walked block.
 WORLD TWENTY-FOUR (world-twenty-four): 12/4 LATEST -- block handoffs/WORLD_FOURTEEN.md. BUILD 12/4zzm - THE PLACES BESIDE A TOWN, BUILT (a79b174c0),
 NOT YET SEEN (rules 503, 504(a), 499(h)): Battle Brothers' attached places rolled once a game to each town's cap (8% burned); each working one
 +1 man at the hall, +3% prices, the smelter's greatsword roll; the keeper names them, his map's held finger lists them; a tap on a SHUT shop and

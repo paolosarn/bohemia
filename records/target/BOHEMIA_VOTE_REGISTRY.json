@@ -25888,6 +25888,29 @@
   "stage": "stand_in",
   "record": "records/BOHEMIA_PLUMBER_FOURTEEN_THE_WEIGHT_12_4_26.md",
   "build": "BUILD 12/4zzn - THE SHEET SHIPS ONCE"
+ },
+ {
+  "id": "world23-the-bands-keep-clear-12-4",
+  "kind": "ui",
+  "lane": "world 23",
+  "sha": "43472b580",
+  "made": "12/4",
+  "draft": true,
+  "title": "A BAND TOO SMALL FOR YOUR COMPANY SEES YOU AND STEPS AWAY, LIKE BATTLE BROTHERS",
+  "said": "I'm just getting a bunch of killers, racking them up, getting more and more, and then I'm still facing like one or two enemies",
+  "why": "A small band that sees your big company now turns and keeps away, its plate saying KEEPING CLEAR OF YOU (caravans never run, recruits scare nobody). You see it in the RUN tab once your company is big: watch the bands near you on the map.",
+  "show": {
+   "how": "image",
+   "src": "../records/target/WORLD_TWENTY_THREE_THE_BANDS_KEEP_CLEAR.webp"
+  },
+  "before_after": {
+   "before": "BUILD 12/4zzn: an Anarchists patrol of 9 men walked straight up to twelve killers and past them (1 block off after 50 minutes); a small band only ran at the touch of a chase",
+   "after": "the same patrol, the same 50 minutes: it sees them, turns away and is 8 blocks off, its plate KEEPING CLEAR OF YOU; three bands of three turned 4 to 5 blocks short of him",
+   "scale": "the demo on a phone upright (390 x 844), no fog, day 20, twelve killers of level 10, the game's own camera"
+  },
+  "stage": "stand_in",
+  "record": "records/BOHEMIA_WORLD_TWENTY_THREE_THE_BANDS_KEEP_CLEAR_12_4_26.md",
+  "build": "BUILD 12/4zzo - THE BANDS KEEP CLEAR"
  }
  ],
  "verdicts": [

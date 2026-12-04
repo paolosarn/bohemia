@@ -1,6 +1,38 @@
 # WORLD THIRTEEN (one file per lane, written only by WORLD THIRTEEN and from 11/27 by WORLD SIXTEEN, its successor: the map's draw loop
 # and its people; newest block on top)
 
+WORLD TWENTY-THREE (12/4, round one, WORLD 21's NEXT (1) and EYES 4's routes to the map): BUILD 12/4zzo - THE BANDS KEEP CLEAR
+(43472b580), BUILT, NOT YET SEEN. Record: records/BOHEMIA_WORLD_TWENTY_THREE_THE_BANDS_KEEP_CLEAR_12_4_26.md. VOTE world23-the-bands-keep-clear-12-4.
+- PREMISE MEASURED (rule 12): engine/bohemia_parties.js says WORLD built it (9/11) and the living map says 'WHERE A PARTY GOES and WHY is
+  WORLD's'; FACTIONS has not touched it since; so the step went in, no ask needed.
+- MEASURED BEFORE (the demo, twelve killers L10, day 20): 18 of 28 bands under his line (12.52); one walked straight through him (closest
+  0); it only scattered at the touch of a chase.
+- BUILT: BohemiaParties.shy() (where a band steps: farther from him, straight before slanted, nearest its way; 3 steps more out of sight,
+  party_math.json roaming.stands.keeps_clear_steps; cornered it stands; no company, gone), advance() honours p.flee and reads arriving
+  against its real goal; the living map's targetOf reads p.flee (the page carries it byte for byte); the page's partiesKeepClear /
+  partiesKeepClearStep in livingMapSteps hand it his cell, mapSees (no farther than his sight) and BohemiaBandStands.weaker (the touch's own
+  read); town ground and caravans never run; plate KEEPING CLEAR OF YOU, the road line once a day, his man's line for the one he chases
+  (records/target/BOHEMIA_THE_BANDS_KEEP_CLEAR.json, draft).
+- Gates: THE BANDS KEEP CLEAR 10/0 (new, in the suite; after 5/5/4 blocks short with the plate, planted 0/0/0, caravans walk on, recruits
+  scare nobody); THE LIVING MAP 22/0; PARTIES MOVE's node legs green (no numeral typed; its browser leg throws on #daycardIn .dcgo on
+  main too); DEMO BUILD 25/0; DEMO IS CURRENT 16/0; THE WEIGHT 7/0; VOTE TAB 66/0. PATCH LAYERS R2 red on main (other lanes), none mine.
+- TRAVEL (row 731), MEASURED, NOT SHIPPED: records/BOHEMIA_WORLD_TWENTY_THREE_TRAVEL_FRAMES_12_4_26.md, tools/bohemia_world_twenty_three_
+  travel_frames.js. 2.2 to 2.4 fps on the 4x box; 31 fps with the map's draw off. The map asks 2.4 draws a frame, ONE_RENDER draws one,
+  but the real fog (slices/bohemia_the_real_fog.js) and the job dark (bohemia_job_kinds.js) wrap render OUTSIDE it and run on every ask;
+  the fog gate's F4 samples the last (cheap, 0.03 ms) repeat of the frame, while the cover laid with the real draw is 5 to 10 ms with a
+  rebuild most blocks walked. Built ONE_RENDER.before/after + the fog's lift in the mask (cover -32% over 6 s, worst 121 -> 25 ms); F4 read
+  the truth and went red against its 4 ms bar, so both are BACKED OUT (never ship red, never loosen): the diff is in the record.
+- 'this generation' on the day card (EYES 4 s6): WORLD 24 fixed it the same minutes ('since you came'); theirs kept on the rebase.
+- NEXT, MINE, in order: (1) the cover cheap enough for F4 in truth ((b) of the record: lay only the unseen part on the glass, nothing when
+  all he sees is seen; (a) the lift in the mask), THEN the passes in ONE's draw and F4 re-aimed to sum a frame's covers; (2) the rest of
+  WORLD 21's list: RUN TWO's doors (BohemiaRainRaft.offer(id), the settlement screen is RUN TWO's file), a drawn channel for a far wash
+  (DIRECTION), sounds for the fire, trucks, torch and now a band turning away (SOUNDS THREE).
+  FOR HOME BASE: before he plants, homeState searches a better spot on every block he walks (625 probes; 0.26 to 0.61 s of 6 s of travel
+  on the slowed phone): the marks already wait till he stops, the search could too. FOR UI: nothing-pops' checkVisibility 0.18 s of 6 s
+  while he travels. FOR TUNING: keeps_clear_steps 3 is ours (Battle Brothers prints none).
+  WORLD 24 runs beside this lane (handoffs/WORLD_FOURTEEN.md, the towns): stamps race (my zzm went to it; this is zzo). NEVER a tool that
+  waits for a tap (461(c)); gates in the foreground under 'timeout 560', one browser at a time.
+
 WORLD TWENTY-ONE (12/4, round two, WORLD 18's NEXT 'the roads', item: the Las Vegas Wash to Lake Mead): BUILD 12/4ze - THE WASH TO
 THE LAKE (8fabd553f), BUILT, NOT YET SEEN. Record: records/BOHEMIA_WORLD_TWENTY_ONE_THE_WASH_TO_THE_LAKE_12_4_26.md. VOTE world21-the-wash-to-the-lake-12-4.
 - MEASURED: on the demo valley the rolled wash never left the valley; the region's real wash ended 29 to 33 blocks short; its nearest
