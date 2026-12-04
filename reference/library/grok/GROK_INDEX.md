@@ -192,3 +192,4 @@ Newest first.
 - 2026-12-03 | ASK | GROK_ASK_45_CIV5_TERRA_MAP_EXACT_2026_12_03.md | Terra map, old world start, new world empty
 - 2026-12-03 | ASK | GROK_ASK_46_CIV5_THE_EIGHT_2026_12_03.md | the eight civs, uniques, Africa Middle East
 - 2026-12-03 | ASK | GROK_ASK_47_PHONE_CIV_V_SIMPLIFIED_2026_12_03.md | phone Civ V, game lengths, speeds, simplification
+- 2026-12-03 | ASK | GROK_ASK_48_BOHEMIA_PROFILE_SETS_NATION_2026_12_03.md | Bohemia profile sets nation, policies, ideologies
