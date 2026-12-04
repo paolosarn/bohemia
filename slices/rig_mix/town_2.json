@@ -89,7 +89,7 @@
    "wears": {
     "base": "LONGLINE JERSEY",
     "legs": "BONE WIDE TROUSER",
-    "feet": "RANCH BOOTS",
+    "feet": "GREY SNEAKERS",
     "neck": "CHARCOAL SCARF",
     "mid": "DUST PLAID SHIRT"
    }
@@ -281,5 +281,5 @@
    }
   }
  ],
- "bytes": 131044
+ "bytes": 131159
 }

@@ -3347,7 +3347,10 @@
   "facial_hair": "MOUSTACHE",
   "beard": "moustache",
   "top": "LONGLINE JERSEY",
-  "recut": "hair-three-11-3 (HAIR 3 11/3, the hat off)"
+  "legs": "BONE WIDE TROUSER",
+  "feet": "GREY SNEAKERS",
+  "recut": "hair-three-11-3 (HAIR 3 11/3, the hat off)",
+  "implants": ["powered_knee"]
  },
  {
   "id": "town_15",

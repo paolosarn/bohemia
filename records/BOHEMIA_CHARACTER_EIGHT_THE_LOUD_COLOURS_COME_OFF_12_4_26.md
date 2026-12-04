@@ -106,3 +106,26 @@ records/target/character/the_grass_coats/CHARACTER_EIGHT_THE_LOUD_COLOURS_COME_O
 
 [bb Battle Brothers' brothers wear brown, grey and rust from the road; colour is a banner, never a shirt.]
 [analog horror: a town where the dye ran out first; the last teal shirt went to the grinder's rag pile, and nobody missed it.]
+
+## 7. THE IMPLANT WHERE HE MEETS IT (CHARACTER 7's NEXT (2); rules 486, 510(g) 'more scientific cyber punk vibes... Bohemian style')
+MEASURED FIRST, THE ARM: the heavies' champion's powered arm (champion_heavy_1, powered_arm_right) with a planted green pack: the pack
+lands on his right forearm in five of eight turns (13, 15, 17, 4 and 8 px in S, SE, E, NE, SW; 0 in N, NW, W). It reads as CHARACTER 4
+wrote, a dark socket and a warm dot. Three lanes (2, 3, 4) looped the arm and the face; a fourth loop is STOP PRODUCING's tell, so the arm
+stands as it is. The piece that reads at fight size is the KNEE (CHARACTER 5's, on HIRES' old guard rare_5 only), and a hire at a hall is
+the one place it was ever seen.
+BUILT: the knee on a man he lives with. Darnell Price, the camp's Drill Sergeant (person_town_14, retinue.json 'drill_sergeant': 'A
+high-school football coach. He never stopped blowing the whistle'): a coach's bad knee, no hospital, the leg off above it, and a salvaged
+microprocessor knee bought back from a back room (rule 486(b), (d)). His roll carries "implants": ["powered_knee"], the one door
+(tools/bohemia_character_implants.py through the barber's build); nothing else of the module moved.
+ONE FIND, AT THE MODULE'S OWN CHECK: his RANCH BOOTS have a 0.38 shaft and the module refuses a boot over the knee's housing ('the powered
+knee is for a man in low boots'). He takes GREY SNEAKERS (a coach on the sideline), his BONE WIDE TROUSER kept; both written in his roll,
+because the roll's legs and feet go together (one alone would lose the other to the id's dealt pair).
+READ AT ONE TO ONE: one wide pale trouser leg, one thin dark shin with the orange battery, in five of eight turns of his still; in his
+fight frames and his talk at the camp the same (talk match 1.0). His face and portrait main's (the head did not change).
+Each owner's command, the follower's recipe (section 3): RUN TWO make; his stowed walk deleted; STAFF `one town_14` and `pack town_14`
+(361 px outside YOU's cell); main's faces_camp.webp; the fight atlas (1); RUN TWO `words` (the sneakers; nothing reads an implant from
+the mix); bake_rows on town_2 (0 px outside); the map atlas; ANIMATION's idles and people_pack (no new carry files: the site's cap);
+ANIMATION's towns for his one act (talk) and its pack; rig_town.json put back, his new town_joints file removed.
+VOTE character8-the-powered-knee-at-the-camp-12-4 (records/target/character/the_grass_coats/CHARACTER_EIGHT_THE_POWERED_KNEE_AT_THE_CAMP_TOWN_14.webp).
+WHO WEARS AN IMPLANT NOW (tools/bohemia_character_implants.py list): rare_5 and town_14 the knee; champion_heavy_1 the arm (and
+CHARACTER 3's two test men). Two of the valley's 156 people and one champion: the 5 percent of rule 486(e), a rumour, not a shelf.

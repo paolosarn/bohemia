@@ -66,7 +66,11 @@ TITLES = {'grass': ('THE GRASS COAT COMES OFF: A TOWN PERSON IN A DRAB COAT OF T
                     'every place the person is drawn: the still, the fight frames, the map cells, the work in a town or the camp.'),
           'loud': (os.environ.get('BOHEMIA_CARD_HEAD') or 'THE LOUD COLOURS COME OFF: TEAL, COBALT, SIGNAL RED, GOLD',
                    'No rainbow on a person (rule 159): town people in toy colours, now the same cut in bone, ash or sage,',
-                   'everywhere drawn: the still, the fight (if he fights), the map cells, his work at the camp.')}
+                   'everywhere drawn: the still, the fight (if he fights), the map cells, his work at the camp.'),
+          # CHARACTER 8, 12/4 (rule 486, 510(g)): an implant put on a man the player already meets, the same card
+          'knee': ('THE DRILL SERGEANT WALKS ON A SALVAGED COMPUTER KNEE',
+                   'Rule 486, real tech, salvaged: his left leg ends above the knee in a pale socket, a graphite knee,',
+                   'a bare pole and a taped orange battery. His still, his fights, the map, his talk at the camp.')}
 
 
 def card(pids, out, first):
@@ -103,10 +107,11 @@ if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True)
     pids = [(a[i], a[i + 1]) for i in range(0, len(a), 2)]
     name = '_'.join(p for p, _ in pids)
-    if os.environ.get('BOHEMIA_CARD_KIND') == 'loud':   # CHARACTER 8, 12/4: one card for the round's men, named by the chat and the day
+    if os.environ.get('BOHEMIA_CARD_KIND') in ('loud', 'knee'):   # CHARACTER 8, 12/4: one card for the round's men, named by the chat and the day
         by, day = os.environ.get('BOHEMIA_CARD_BY', 'character8'), os.environ.get('BOHEMIA_CARD_DAY', '12-4')
-        card(pids, os.path.join(OUT, 'CHARACTER_EIGHT_THE_LOUD_COLOURS_COME_OFF_%s.webp' % name.upper()),
-             os.path.join(ROOT, 'records/target/vote_first/%s-the-loud-colours-come-off-%s.webp' % (by, day)))
+        what = 'the-loud-colours-come-off' if os.environ['BOHEMIA_CARD_KIND'] == 'loud' else 'the-powered-knee-at-the-camp'
+        card(pids, os.path.join(OUT, 'CHARACTER_EIGHT_%s_%s.webp' % (what.upper().replace('-', '_'), name.upper())),
+             os.path.join(ROOT, 'records/target/vote_first/%s-%s-%s.webp' % (by, what, day)))
     else:
         card(pids, os.path.join(OUT, 'CHARACTER_SIX_THE_GRASS_COAT_COMES_OFF_%s.webp' % name.upper()),
              os.path.join(ROOT, 'records/target/vote_first/' + os.environ.get('BOHEMIA_CARD_BY', 'character6') + '-the-grass-coat-comes-off-%s.webp'
