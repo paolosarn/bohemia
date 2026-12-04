@@ -207,3 +207,4 @@ Newest first.
 - 2026-12-03 | OWN | GROK_OWN_VIRAL_CAMPAIGN_SOCIAL_MEDIA_2026_12_03.md | viral campaign and social media for Bohemia
 - 2026-12-03 | OWN | GROK_OWN_DISCORD_AND_NEXT_FEST_2026_12_03.md | Discord home base and Steam Next Fest
 - 2026-12-03 | OWN | GROK_OWN_PRESS_KIT_AND_ANALOG_HORROR_MARKETING_2026_12_03.md | press kit and analog horror marketing
+- 2026-12-03 | OWN | GROK_OWN_STEAM_CAPSULE_AND_WISHLIST_TARGETS_2026_12_03.md | Steam capsule and wishlist targets
