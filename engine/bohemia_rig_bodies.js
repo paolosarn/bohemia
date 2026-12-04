@@ -141,6 +141,7 @@
   root.BohemiaRigBodies = { TURNS: TURNS, GANGS: GANGS, LOOKS: LOOKS, FIG_H: FIG_H, has: has, src: src, image: image,
     gangOf: gangOf, standing: standing, people: people, person: person, cast: cast, isCompany: isCompany, canWalk: canWalk, walk: walk,
     /* __THE_TOWN_LETS_GO__ (RUN 10/24, rule 141(e)): the settlement screen, put away, lets go of the bodies and walks it drew */
+    holds: function () { for (var k in cache) return true; return false; },   /* PLUMBER 15 12/4: anything to let go (the town screen's townHolds) */
     release: function () {
       /* PLUMBER 13 12/4 (rule 507, engine/bohemia_let_go.js): freed, not only forgotten (a phone collects when it likes); the
          screen that calls this draws none of them again, every one is asked anew */

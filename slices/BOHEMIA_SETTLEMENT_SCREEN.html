@@ -3659,11 +3659,20 @@ function pickVariant(onlyPic){   /* __THE_TOWNS_WIRED_TALL_AND_WIDE__: onlyPic, 
   /* you arrive looking at what happened here: a raided place opens on its burnt house */
   if(!onlyPic && view.cx == null && (S.traits||[]).some(function(t){ return t.look === 'burnt'; })){
     var bb2 = lookBox(); view.cx = (bb2[0] + bb2[2])/2 + 260; }
+  /* PLUMBER 15 12/4 (rule 512(c), rule 495(a)): a picture this replaces is let go, never only forgotten. MEASURED (the first town after
+     two fights, the CPU slowed 4x, nothing collected): the town opened on its tier's picture before its own composition was in, then
+     took its own; the tier's pair (settlement_ground_packs/town_N, day and night, 17 MB) stayed unpacked on the map behind it
+     (TWO FIGHTS AND TEN TOWNS U2, 18 MB at the first town). A picture still held elsewhere (the town's own cache, the camp's board)
+     is left alone */
+  var PIC_WAS = { day: PIC.day, night: PIC.night };
   ['day','night'].forEach(function(w){
     if(VAR.pic){ PIC[w] = townIm(VAR.pic.dir + (w==='day' ? VAR.pic.src : VAR.pic.night)); return; }   /* __THE_TOWNS_WIRED_TALL_AND_WIDE__: one picture a file, kept while he is in the town */
     if(VAR.cv && VAR.cv[w]){ PIC[w] = VAR.cv[w]; return; }   /* PLUMBER 8 __THE_CAMP_PICTURE_IS_HANDED_NOT_WRITTEN__ (rule 472(e)): the camp's board, the drawn picture itself, never written to a file and read back */
     var im = new Image(); im.onload = function(){ layout(); }; im.src = (VAR.dir || GROUND_DIR[GROUND.tiers[S.place.tier] ? S.place.tier : 'town'] || 'settlement_ground/') + (w==='day' ? VAR.src : (VAR.night_src || VAR.src)); PIC[w] = im;   /* __CAMP_TWO__: VAR.dir, his camp's own folder */
   });
+  if(!onlyPic && !window.__TOWN_LETS_GO_UNFREED && window.BohemiaLetGo){ ['day','night'].forEach(function(w){ var o = PIC_WAS[w];   /* a turn (onlyPic) still lays the old picture under its glide: left to the turn */ if(!o || o === PIC.day || o === PIC.night || o.tagName !== 'IMG') return;
+    for(var u in TOWN_IMS) if(TOWN_IMS[u] === o) return;   /* still the town's own (a shape kept for the turn) */
+    BohemiaLetGo.picture(o); }); }
   if(!onlyPic) shelf(); layout();
 }
 function picW(){ return VAR ? VAR.px[0] : 2060; }
@@ -4678,7 +4687,7 @@ function leadTick(now){
   var dt = Math.min(100, now - (LEAD.last || now)); LEAD.last = now;
   if(!VAR || LEAD.hidden) return;
   var look = leadLook(); if(!look) return;
-  if(look !== LEAD.look){ LEAD.look = look; LEAD.im = null; LEAD.dusk = null; }
+  if(look !== LEAD.look){ LEAD.look = look; if(LEAD.im && window.BohemiaSheets && !window.__TOWN_LETS_GO_UNFREED){ BohemiaSheets.release(LEAD.im); if(BohemiaSheets.isPacked(LEAD.dusk)) BohemiaSheets.release(LEAD.dusk); } LEAD.im = null; LEAD.dusk = null; }   /* PLUMBER 15: let go, never only forgotten (a handle on its way lands and stays) */
   if(LEAD.x == null){ var h = leadHome(); if(!h) return;   /* no ground traced for this picture: nobody walks (169(c)) */
     LEAD.x = h.x; LEAD.y = h.y; LEAD.face = LEAD.want = S.camp ? 6 : 0; LEAD.since = now;
     if(LEAD.goal) leadRoute(now); }
@@ -5267,6 +5276,8 @@ function townHolds(){
   for(var u in TOWN_IMS) if(TOWN_IMS[u] && !(S.camp && (TOWN_IMS[u] === PIC.day || TOWN_IMS[u] === PIC.night))) return true;
   for(var h in HF.IM) return true;
   for(var f in HIRE_IMS) return true;
+  try{ if(window.BohemiaIdles && BohemiaIdles.holds && BohemiaIdles.holds()) return true; }catch(e){}   /* PLUMBER 15: a sheet asked after the let go (a late open) */
+  try{ if(window.BohemiaRigBodies && BohemiaRigBodies.holds && BohemiaRigBodies.holds()) return true; }catch(e){}
   return !!LEAD.im;
 }
 function townHidden(){
@@ -5286,6 +5297,8 @@ function townLetGo(){
   if(LG){ LG.all(HIRE_IMS); LG.all(TOWN_IMS, keep); LG.picture(LEAD.im); LG.canvas(LEAD.dusk); LG.all(HF.IM); LG.all(IDLE_DUSK); if(!S.camp){ LG.picture(PIC.day); LG.picture(PIC.night); } }
   if(!OLD && window.BohemiaSheets){ BohemiaSheets.releaseAll(HIRE_IMS); BohemiaSheets.release(LEAD.im); if(BohemiaSheets.isPacked(LEAD.dusk)) BohemiaSheets.release(LEAD.dusk); }   /* __THE_SHEET_SHIPS_ONCE__: the fight sheets are handles (their atlas, or the dusk's) */
   if(!OLD){ IDLE_DUSK = {}; cv.width = 0; cv.height = 0; }   /* its own glass too: 10 MB at the phone's pixels, held under every fight (laid again when it shows, loop) */
+  if(!OLD){ HIRE.figs.forEach(function(e){ e.c.width = 0; e.c.height = 0; });   /* PLUMBER 15: the men's cards, freed (a card is never laid again) */
+    for(var sk in SHUT_PIC){ if(LG) LG.canvas(SHUT_PIC[sk].cv); } SHUT_PIC = {}; }   /* PLUMBER 15: the shut shops' pictures (a cache by size and light that grew town by town: 13, 4.8 MB on the map), drawn again when a shut shop shows */
   HIRE_IMS = {}; HIRE.figs = [];
   TOWN_IMS = {};   /* __THE_TOWNS_WIRED_TALL_AND_WIDE__: the other shape's pictures (the one on screen stays in PIC) */
   LEAD.im = null; LEAD.dusk = null;   /* __THE_WALK_UP__: his sheet too */
@@ -5337,8 +5350,33 @@ function townUnderSheet(){
   return shown > 0.002 ? 1 : 2;
 }
 /* ==== end __THE_TOWN_RESTS_UNDER_ITS_SHEET__ ==== */
+/* PLUMBER 15 12/4 (rule 512(c), rule 495(a)): a hidden town is watched on a TIMER, never on frames. A hidden frame paints nothing, so a
+   frame asked of it never comes: the old watch (a timer, then a frame) stopped the moment the town hid, and a town whose open landed
+   after LEAVE (the first town after two fights on a slowed phone) kept every picture it then drew, his whole fight sheet and the
+   town's own (18 to 36 MB, TWO FIGHTS AND TEN TOWNS U2), on the map until the next town showed. Now a timer started at LEAVE keeps
+   looking while the town is hidden and lets go whatever lands; it stops the moment the town shows (its frames carry it from there; the
+   town is shown before it is told to open, loopOpenTown, so the timer never meets a town that is opening).
+   window.__TOWN_WATCHED_ON_FRAMES: the old way */
+var TOWN_WATCH = { raf: 0, t: 0, at: 0 };
+/* the timer: while the town is hidden it looks (four a second for five seconds after it hid, then one a second) and lets go whatever
+   landed; the moment the town shows it stops (the frames carry the town from there) */
+function townHiddenTimer(){
+  clearTimeout(TOWN_WATCH.t);
+  TOWN_WATCH.t = setTimeout(function(){ TOWN_WATCH.t = 0; if(!(window.frameElement && townHidden())) return;
+    if(townHolds()){ TOWN_LET_GO = true; townLetGo(); } townHiddenTimer(); }, performance.now() - TOWN_WATCH.at < 5000 ? 250 : 1000);
+}
+/* started by the town's own let go at LEAVE (BohemiaSettlement.letGo, the map's loopClose: the town's frames stop the moment its frame
+   hides, so the watch cannot wait for one) and by a frame that finds the town hidden */
+function townHiddenArm(){ if(window.__TOWN_WATCHED_ON_FRAMES) return; TOWN_WATCH.at = performance.now(); townHiddenTimer(); }
+function townHiddenWatch(){
+  var held = !TOWN_LET_GO || townHolds(); if(held){ TOWN_LET_GO = true; townLetGo(); }
+  if(window.__TOWN_WATCHED_ON_FRAMES){ setTimeout(function(){ requestAnimationFrame(loop); }, 250); return; }
+  /* the loop's own chain: one frame asked and left waiting (a hidden frame never paints; the moment the town shows it is the next frame) */
+  if(!TOWN_WATCH.raf) TOWN_WATCH.raf = requestAnimationFrame(function(){ TOWN_WATCH.raf = 0; loop(); });
+  if(!TOWN_WATCH.t) townHiddenArm();
+}
 function loop(){
-  if(window.frameElement && townHidden()){ if(!TOWN_LET_GO || townHolds()){ TOWN_LET_GO = true; townLetGo(); } setTimeout(function(){ requestAnimationFrame(loop); }, 250); return; }
+  if(window.frameElement && townHidden()){ townHiddenWatch(); return; }
   if(TOWN_LET_GO && VAR && !S.camp && !PIC.day){ try{ pickVariant(true); }catch(e){} }   /* shown again with no new open: its picture asked again */
   if(TOWN_LET_GO && !cv.width){ try{ layout(); }catch(e){} }   /* PLUMBER 13: its glass, emptied while hidden, laid again */
   TOWN_LET_GO = false;
@@ -5912,7 +5950,11 @@ function hireFigure(r, gun){
 var HIRE_FACE = 1;   /* SE: three quarters to you, the gun across him reads */
 function hireTick(){
   var R = HIRE.rig, I = window.BohemiaIdles, now = performance.now();
-  HIRE.figs = HIRE.figs.filter(function(e){ if(e.c.isConnected) e.seen = true; return e.c.isConnected || (!e.seen && now - e.made < 2000); });
+  /* PLUMBER 15 (rule 512(c), rule 495(a)): a man's card taken off the page (the hall laid again, or closed) is its own canvas, made for
+     that card and never laid again (hireCard makes a new one each time): FREED as it is dropped, never left for a collector (MEASURED:
+     his path, nothing collected: 15 to 24 of them, 288 x 360 each, 6 to 9.5 MB, alive on the map and under the next fight) */
+  HIRE.figs = HIRE.figs.filter(function(e){ if(e.c.isConnected) e.seen = true; var keep = e.c.isConnected || (!e.seen && now - e.made < 2000);
+    if(!keep && !window.__TOWN_LETS_GO_UNFREED){ e.c.width = 0; e.c.height = 0; } return keep; });
   if(!HIRE.figs.length){ HIRE.on = false; return; }
   HIRE.figs.forEach(function(e){
     var L = R && R.looks[e.r.look]; if(!L) return;
@@ -7226,7 +7268,7 @@ document.getElementById('crew').addEventListener('click', function(){ if(!window
 window.BohemiaSettlement = {restock:function(){ restock(); }, shut:function(){ return view.shut || {}; }, planks:function(r){ drawPlanks(r, view.s); },   /* WORLD 22: what stands SHUT this frame (drawShut's own record), and the planks' look on a box, for the gate THE TOWNS READ TRUE */
   /* PLUMBER 13 12/4 (rule 507): the map, hiding this screen (loopClose), lets it go that moment, not on this screen's next tick (on a slowed
      phone the tick came after the map's own redraw: one town's 46 MB of pictures still alive 1.5 s after LEAVE) */
-  letGo:function(){ if(TOWN_LET_GO || !townHidden()) return false; TOWN_LET_GO = true; townLetGo(); return true; },
+  letGo:function(){ if(TOWN_LET_GO || !townHidden()) return false; TOWN_LET_GO = true; townLetGo(); townHiddenArm(); return true; },   /* PLUMBER 15: and the hidden town is watched from here (townHiddenTimer) */
   _price:function(it){ return {sell:it ? sellBack(it) : null, stall:it ? stallGearPays(it) : null, ctx:gearCtx(S.open), clock:shopClockNow(), words:shopClockWords(), file:STALLP}; },   /* ECONOMY SIX (rules 503, 504(a)): what the town charges and pays, and its clock, for the gate */
   _valley:function(good){ var r = stallRowOf(good), p = r ? stallPrice(r) : null; return {card:stallValley(good), word:p ? p.word : null, buy:p ? p.buy : null, day:p ? p.day : null}; },   /* ECONOMY FOUR __THE_VALLEY_AT_THE_STALL__: what the valley does to this stall's line, for the gate */
   _hall:function(){ openB('hall'); return S.open === 'hall'; },
@@ -7270,7 +7312,10 @@ try{ window.BohemiaSettlement.lot = function(){ var l = left(); return {key:lotK
 
 window.addEventListener('message', function(e){
   var d = e.data || {};
-  if(d.type==='BOHEMIA_SETTLEMENT_OPEN') open(Object.assign({}, d, {arrival: d.arrival !== false && !d.camp}));
+  if(d.type==='BOHEMIA_SETTLEMENT_OPEN'){ open(Object.assign({}, d, {arrival: d.arrival !== false && !d.camp}));
+    /* PLUMBER 15 12/4: an open that lands while the town is already hidden (he left before this page was ready: the first town after
+       two fights on a slowed phone; the map's let go found no page to call) is watched like any hidden town: its pictures let go */
+    try{ if(window.frameElement && townHidden()) townHiddenArm(); }catch(_e){} }
   if(d.type==='BOHEMIA_CAMP_TIME' && S.camp) campTime(d);   /* __THE_CAMP__: the map's clock, an hour a beat while you rest */
   else if(d.type==='BOHEMIA_CAMP_TIME' && d.town) townRest(d);   /* CAMP __A_TOWN_IS_SAFE__: resting in this town */
   if(d.type==='BOHEMIA_SETTLEMENT_FACE' && d.who){ S.faces[d.who] = d.src; if(S.open === 'person' && S.person) openPerson(S.person); else if(S.open) openB(S.open); }

@@ -22,10 +22,16 @@
      window.__BM_KEEP_OFF = true (before the page) is the old way. */
   function canvas(w, h) { const c = document.createElement('canvas'); c.width = w; c.height = h; if (!window.__BM_KEEP_OFF) { try { c.getContext('2d', { willReadFrequently: true }); } catch (e) {} } return c; }
   const KEPT = (function () { try { const t = window.top; if (t && t !== window && t.document) return t.__BM_KEPT || (t.__BM_KEPT = new t.Object()); } catch (e) {} return window.__BM_KEPT || (window.__BM_KEPT = {}); })();
+  /* PLUMBER 15 12/4 (VAMILY rule 507, PLUMBER 11's rule; rule 512(c)): what is kept on the top page is made of the TOP page's own objects.
+     The value make() returns ({ vars: {...}, seed }) is an object of the page that made it, so the first page to make it (often the
+     first fight's) stayed alive the whole session in __BM_KEPT (MEASURED: a heap snapshot after four fights, __BM_KEPT -> apply -> its
+     map -> that page's context). The kept values are words and numbers: a copy is read back through the top's own JSON.
+     window.__BM_KEEP_FOREIGN: the old way */
+  const KEPT_JSON = (function () { try { const t = window.top; if (t && t !== window && t.document && t.JSON) return t.JSON; } catch (e) {} return JSON; })();
   function kept(key, make) {
     if (window.__BM_KEEP_OFF) return make();
     const k = key + '|' + KEPT_VER(); if (Object.prototype.hasOwnProperty.call(KEPT, k)) { KEPT.hits = (KEPT.hits | 0) + 1; return KEPT[k]; }
-    const v = make(); KEPT[k] = v; KEPT.made = (KEPT.made | 0) + 1; return v;
+    const v = make(); KEPT[k] = v && typeof v === 'object' && !window.__BM_KEEP_FOREIGN ? KEPT_JSON.parse(JSON.stringify(v)) : v; KEPT.made = (KEPT.made | 0) + 1; return v;
   }
   /* the version of what makes them: two pages of a session on two copies of this file never share a picture */
   let KV = null;

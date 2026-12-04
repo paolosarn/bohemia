@@ -1849,6 +1849,15 @@
     H.el.classList.remove('fighting'); H.homeSig = null; beatPaint(-1);
     paintHome(true);
   }
+  /* A PRESS ASKS THE FIGHT THAT IS UP (PLUMBER 15, 12/4/26; VAMILY rule 507, PLUMBER 11's rule: a page never stays in another page's
+     keeping; rule 512(c)). The fight's buttons on the phone held the fight page's own controller (its BohemiaPhone.P) and its actions in
+     their click's closure (and through it the paint's whole scope), so the last fight's page stayed alive after the fight until the next
+     fight painted the phone again (MEASURED: a heap snapshot after four fights, a .abig button -> its listener -> the closure's scope ->
+     an action of the fight's page -> that page's context). Now a button carries only its number, its press made here outside the paint,
+     and the press asks the fight that is up now: the same press, the same repaint 80 ms after */
+  function fightPressFor(i) {
+    return function () { var fw = fightWin(), P = fw && fw.BohemiaPhone && fw.BohemiaPhone.P; if (P) P.press(i); setTimeout(function () { fightPaint(true); }, 80); };
+  }
   function fightPaint(force) {
     var fw = fightWin(), F = fw && fw.BohemiaPhone && fw.BohemiaPhone.P; if (!F) return;
     manPaint(force);
@@ -1880,7 +1889,7 @@
       try { if (a.cv && a.cv.width) c.getContext('2d').drawImage(a.cv, 0, 0, 52, 52); } catch (e) {}
       b.appendChild(c); var w = el('b'); w.textContent = a.kind === 'reload' ? 'RELOAD' : a.kind === 'drone' ? 'DRONE' : a.word || 'STRIKE'; b.appendChild(w);   /* draft:true */
       if (a.ap) { var t = el('i'); t.textContent = a.ap; b.appendChild(t); }
-      b.addEventListener('click', function () { F.press(a.i); setTimeout(function () { fightPaint(true); }, 80); });
+      b.addEventListener('click', fightPressFor(a.i));   /* PLUMBER 15: the press carries his button's number, never the fight's objects */
       big.appendChild(b);
     });
     /* __NOTHING_TO_PRESS_ON_THEIR_TURN__ (11/27): their turn keeps the big row's room as two dark empty wells, so nothing under the card moves when
@@ -1895,7 +1904,7 @@
       var c = document.createElement('canvas'); c.width = 52; c.height = 52;
       try { if (a.cv && a.cv.width) { var g = c.getContext('2d'); g.drawImage(a.cv, 0, 0, 52, 52); } } catch (e) {}
       b.appendChild(c); if (a.ap) { var t = el('i'); t.textContent = a.ap; b.appendChild(t); }
-      b.addEventListener('click', function () { F.press(i); setTimeout(function () { fightPaint(true); }, 80); });
+      b.addEventListener('click', fightPressFor(i));   /* PLUMBER 15: see fightPressFor */
       ab.appendChild(b);
     });
     var rest = theirs ? 0 : A.list.length - mains.length, empty = Math.max(0, (rest ? 0 : 4));

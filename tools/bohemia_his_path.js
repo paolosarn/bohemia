@@ -14,10 +14,14 @@
    and the page watched for a crash or a load of its own (a reload is what his phone does after it kills the tab).
    AND (PLUMBER 13, 12/4) the count reads a picture once per address (the browser's one decoded copy); pk.each is the old count (every
    element its own copy) and pk.at the split at the step's most (canvases, bitmaps, pictures, addresses of elements).
+   AND (PLUMBER 15, 12/4) a picture counts unpacked only once drawn or shown (tools/bohemia_iphone_count.js); pk.all13 is PLUMBER 13's
+   count (every picture unpacked) at the step's most, so a reading says what that count would have printed.
    AND (PLUMBER 12, 12/2) a step's most per page (pk.pg: the live bitmaps by the page that made them) and, with --no-collect, a walk
    as a phone walks it: nothing collected for the count, so what a page let go without freeing is still counted.
-   USE: node tools/bohemia_his_path.js [--plan ffT] [--rounds 5] [--throttle 4] [--alpha] [--sideways] [--no-collect] [--night] [--json out.json]
-        --plan: one round's steps, f a fight, T a town, N night falls (default ffT: a fight, back to the map, a second fight, in and out of a town)
+   USE: node tools/bohemia_his_path.js [--plan ffT] [--rounds 5] [--throttle 4] [--alpha] [--sideways] [--no-collect] [--night] [--who-at MB] [--world K7QM9X] [--bench] [--json out.json]
+        --bench: the bench's valley with the dark lifted, the whole valley lit (what a gate walks; a late game's map), --world is then not read
+        --who-at: read WHO at a step's most once everything alive passes this many MB (default 740; PLUMBER 15: 0 reads it at every step)
+        --plan: one round's steps, f a fight, T a town, H a town whose hall he opens (PLUMBER 15), N night falls (default ffT: a fight, back to the map, a second fight, in and out of a town)
    The gates that read it: TWENTY FIGHTS HOLD MEMORY FLAT, TWO FIGHTS AND TEN TOWNS (rule 507(c)).
    ============================================================================ */
 'use strict';
@@ -43,7 +47,11 @@ async function walk(opts) {
   const steps = opts.steps || [], throttle = opts.throttle || 1, label = opts.label || '';
   /* EYES 5, 12/4 (rule 512(c)): opts.profile walks his path on another screen (the driver's 'laptop': 1366 x 768, a mouse), opts.stripped
      on the code the deploy serves; unset, the phone as before */
-  const d = await D.open(Object.assign({ profile: opts.profile || (opts.side ? 'phone_landscape' : 'phone_portrait'), door: 180000, engage: true, pages: true, gpu: true, throttle, alpha: !!opts.alpha, arm: REG + IC.REG + (opts.arm || '') }, opts.stripped ? { stripped: true } : {}));
+  /* opts.world (PLUMBER 15): the same valley every walk (EYES' way: the next new game's seed, set once before the page boots), so two
+     walks, a before and an after, visit the same towns; opts.fog (PLUMBER 15): false walks the bench's valley with the dark lifted (a
+     gate's default, the driver's FROM_GATE); --bench from the command line */
+  const WORLD = opts.world ? "try { if (window === window.top && !sessionStorage.getItem('his.path.seeded')) { localStorage.setItem('bohemia.world.next.v1', " + JSON.stringify(String(opts.world)) + "); sessionStorage.setItem('his.path.seeded', '1'); } } catch (e) {}" : '';
+  const d = await D.open(Object.assign({ profile: opts.profile || (opts.side ? 'phone_landscape' : 'phone_portrait'), door: 180000, engage: true, pages: true, gpu: true, throttle, alpha: !!opts.alpha, fog: opts.fog, arm: WORLD + REG + IC.REG + (opts.arm || '') }, opts.stripped ? { stripped: true } : {}));
   const p = d.page, fr = d.fr, M = (fn, a) => p.evaluate(fn, a), rows = [];
   if (opts.onOpen) { try { await opts.onOpen(d); } catch (e) {} }   /* EYES 5 12/4: a probe that needs the browser itself (a memory dump) */
   let crashed = 0, loads = 0; p.on('crash', () => { crashed++; }); p.on('load', () => { loads++; }); rows.crash = () => crashed; rows.loads = () => loads;
@@ -79,12 +87,17 @@ async function walk(opts) {
   /* every 400 ms, nothing collected: the most alive this step (canvases, and every live picture) */
   let PK = { cv: 0, all: 0 }, run = true, hold = false;
   const sampler = (async () => { while (run) { if (!hold) { try { const x = await M(IC.SAMPLE); if (x) { if (x.cv > PK.cv && x.cv >= 240) { try { PK.who = await M(IC.WHO); PK.who.cvMB = x.cv; } catch (e) {} }
-          if (x.cv + x.im + x.bm > PK.all && x.cv + x.im + x.bm >= 740) { try { PK.whoAll = await M(IC.WHO); PK.whoAll.sum = x.cv + x.im + x.bm; } catch (e) {} }
-          if (x.cv + x.im + x.bm > PK.all) PK.at = { cv: x.cv, im: x.im, bm: x.bm, imN: x.imN, imAddr: x.imAddr };
+          if (x.cv + x.im + x.bm > PK.all && x.cv + x.im + x.bm >= (opts.whoAt != null ? opts.whoAt : 740)) { try { PK.whoAll = await M(IC.WHO); PK.whoAll.sum = x.cv + x.im + x.bm; } catch (e) {} }
+          if (x.cv + x.im + x.bm > PK.all) PK.at = { cv: x.cv, im: x.im, bm: x.bm, imN: x.imN, imAddr: x.imAddr, imLoaded: x.imLoaded };
+          PK.all13 = Math.max(PK.all13 || 0, x.cv + (x.imAll == null ? x.im : x.imAll) + x.bm);   /* PLUMBER 15: PLUMBER 13's count (every address unpacked, drawn or not) */
           PK.cv = Math.max(PK.cv, x.cv); PK.all = Math.max(PK.all, x.cv + x.im + x.bm); PK.each = Math.max(PK.each || 0, x.cv + (x.imEach == null ? x.im : x.imEach) + x.bm);
-          PK.pg = PK.pg || {}; Object.keys(x.bmPage || {}).forEach(k => { if (!PK.pg[k] || x.bmPage[k][0] > PK.pg[k][0]) PK.pg[k] = x.bmPage[k]; }); } } catch (e) {} } await sleep(400); } })();
+          PK.pg = PK.pg || {}; Object.keys(x.bmPage || {}).forEach(k => { if (!PK.pg[k] || x.bmPage[k][0] > PK.pg[k][0]) PK.pg[k] = x.bmPage[k]; });
+          /* PLUMBER 15: the map's sheets alive WHILE the fight's are (the way in's overlap, rule 512(c)): the most of the map's bitmaps in
+             any one reading where the fight's page holds 20 MB of its own */
+          const bp = x.bmPage || {}, mapBm = (bp['BOHEMIA_CITY_WORLD.html'] || [0])[0], fightBm = (bp['BOHEMIA_FIGHT.html'] || [0])[0];
+          if (fightBm >= 20) PK.ovl = Math.max(PK.ovl || 0, mapBm); } } catch (e) {} } await sleep(400); } })();
   const done = async (kind, k, extra) => { hold = true; const c = await census(); await slow(throttle); c.pk = PK; PK = { cv: 0, all: 0 }; hold = false; c.crashed = crashed; c.loads = loads; c.kind = kind; c.k = k; Object.assign(c, extra || {}); rows.push(c);
-    if (opts.log !== false) console.log('  ' + label + ' ' + kind + ' ' + k + ' (' + T() + '): the iPhone\'s count at its most ' + Math.round(c.pk.all) + ' MB (' + Math.round(c.pk.cv) + ' of canvas' + (c.pk.at ? '; at the most ' + c.pk.at.cv + ' canvas, ' + c.pk.at.bm + ' bitmaps, ' + c.pk.at.im + ' pictures in ' + c.pk.at.imAddr + ' addresses of ' + c.pk.at.imN + ' elements' : '') + '; every element its own copy, the old count: ' + Math.round(c.pk.each || 0) + '); left behind ' + (c.after ? c.after.all + ' MB (' + c.after.cv + ' of canvas)' : '?') + ', canvases ' + c.n + ' (' + c.mp + ' Mpx; the dive\'s ' + c.dive + '), documents ' + c.docs + ', pages ' + c.pages + ', JS heap ' + c.heap + ' MB; renderer ' + c.proc.ren + ' MB, gpu ' + c.proc.gpu + ' MB' + (extra && extra.town ? '; ' + extra.town : '')); };
+    if (opts.log !== false) console.log('  ' + label + ' ' + kind + ' ' + k + ' (' + T() + '): the iPhone\'s count at its most ' + Math.round(c.pk.all) + ' MB (' + Math.round(c.pk.cv) + ' of canvas' + (c.pk.at ? '; at the most ' + c.pk.at.cv + ' canvas, ' + c.pk.at.bm + ' bitmaps, ' + c.pk.at.im + ' pictures drawn (' + (c.pk.at.imLoaded || 0) + ' more loaded, never drawn) in ' + c.pk.at.imAddr + ' addresses of ' + c.pk.at.imN + ' elements' : '') + '; PLUMBER 13\'s count (every picture unpacked): ' + Math.round(c.pk.all13 || 0) + '; every element its own copy, the old count: ' + Math.round(c.pk.each || 0) + '); left behind ' + (c.after ? c.after.all + ' MB (' + c.after.cv + ' of canvas)' : '?') + ', canvases ' + c.n + ' (' + c.mp + ' Mpx; the dive\'s ' + c.dive + '), documents ' + c.docs + ', pages ' + c.pages + ', JS heap ' + c.heap + ' MB; renderer ' + c.proc.ren + ' MB, gpu ' + c.proc.gpu + ' MB' + (extra && extra.town ? '; ' + extra.town : '')); };
   try {
     await sleep(3000); await fr.evaluate(() => { try { loopClose(); } catch (e) {} }); await sleep(3000);
     /* --night (PLUMBER 13): the map's clock set to half past ten at night, so every town opens dark and every fight is a night fight */
@@ -109,9 +122,9 @@ async function walk(opts) {
         await M(() => { try { if (window.SPOILS && SPOILS.frame && typeof spoilsLeave === 'function') spoilsLeave(); else if (typeof nfHome === 'function') nfHome(); } catch (e) {} });
         const home = await waitFor(() => M(() => !document.getElementById('fightFrame') && !document.body.classList.contains('nf-on') && (!window.BohemiaMotion || BohemiaMotion.dive.state() === 'off')), 90000); await sleep(800);
         if (!home) { rows.push({ err: 'fight ' + nf + ': the way home never landed', kind: 'fight', k: nf }); break; }
-        if (opts.onStep) { try { await opts.onStep('fight', nf, M); } catch (e) {} }   /* a probe's look before the count (PLUMBER 13) */
+        if (opts.onStep) { try { await opts.onStep('fight', nf, M, d); } catch (e) {} }   /* a probe's look before the count (PLUMBER 13) */
         await done('fight', nf);
-      } else if (st === 'town') {
+      } else if (st === 'town' || st === 'hall') {
         nt++;
         const t = towns[(nt - 1) % Math.max(1, towns.length)];
         if (!t) { rows.push({ err: 'no town to visit', kind: 'town', k: nt }); break; }
@@ -119,11 +132,27 @@ async function walk(opts) {
         const up = await waitFor(townOpen, 30000);
         if (!up) { rows.push({ err: 'town ' + nt + ' (' + t.name + ') never opened', kind: 'town', k: nt }); break; }
         await sleep(3500);
+        /* 'hall' (PLUMBER 15): the hall tapped where he taps it (BohemiaSettlement.where, a real click on the glass), its men drawn,
+           the sheet closed, then LEAVE: the town as he uses it (the hall's stills were the session's most, ask row 866) */
+        let hall = null;
+        if (st === 'hall') { hall = { opened: false };
+          const sf = await waitFor(async () => { for (const c of fr.childFrames()) { if (/SETTLEMENT/.test(c.url()) && await c.evaluate(() => typeof BohemiaSettlement !== 'undefined' && !!BohemiaSettlement.where && !!BohemiaSettlement.where('hall')).catch(() => false)) return c; } return null; }, 15000);
+          if (sf) { try {
+            /* a real tap where the hall stands, again if the sheet did not open (the town still laying itself out), at most three */
+            for (let k = 0; k < 3 && !hall.opened; k++) { const fb = await (await sf.frameElement()).boundingBox(), q = await sf.evaluate(() => BohemiaSettlement.where('hall'));
+              await p.mouse.click(fb.x + q.x, fb.y + q.y);
+              hall.opened = !!(await waitFor(() => sf.evaluate(() => { const e = document.getElementById('sheet'); return !!(e && e.classList.contains('on') && document.querySelector('#sbody .hire')); }), 8000)); hall.taps = k + 1; }
+            await sleep(4000);
+            hall.figs = await sf.evaluate(() => [...document.querySelectorAll('canvas.hfig')].map(c => c.dataset.drawn ? (c.dataset.idle || 'drawn') : 'undrawn'));
+            /* the whole fight sheets the town screen has loaded over the session (PLUMBER 14 B's reader, slices/bohemia_sheets.js: a
+               sheet whose atlas is fresh is never loaded whole) and the atlases it read */
+            hall.sheets = await sf.evaluate(() => window.BohemiaSheets ? Object.assign({}, BohemiaSheets.stats) : null); hall.wholes = hall.sheets ? hall.sheets.whole : null;
+            await sf.evaluate(() => { const c = document.getElementById('close'); if (c) c.click(); }); await sleep(1500); } catch (e) { hall.err = String(e && e.message || e).slice(0, 120); } } }
         await fr.evaluate(() => { try { loopClose(); } catch (e) {} });
         const out = await waitFor(async () => !(await townOpen()), 30000); await sleep(1500);
         if (!out) { rows.push({ err: 'town ' + nt + ' (' + t.name + ') never closed', kind: 'town', k: nt }); break; }
-        if (opts.onStep) { try { await opts.onStep('town', nt, M); } catch (e) {} }
-        await done('town', nt, { town: t.name });
+        if (opts.onStep) { try { await opts.onStep('town', nt, M, d); } catch (e) {} }
+        await done(st === 'hall' ? 'hall' : 'town', nt, { town: t.name + (hall ? (hall.opened ? ', the hall open: ' + (hall.figs || []).length + ' men drawn' : ', the hall did not open' + (hall.err ? ' (' + hall.err + ')' : '')) : ''), hall });
       }
     }
   } finally { run = false; try { await sampler; } catch (e) {} try { await d.close(); } catch (e) {} }
@@ -131,13 +160,13 @@ async function walk(opts) {
 }
 
 /* a plan string into steps: 'ffT' x rounds */
-const planSteps = (plan, rounds) => { const one = String(plan || 'ffT').split('').map(c => c === 'T' || c === 't' ? 'town' : c === 'N' || c === 'n' ? 'night' : 'fight'); let s = []; for (let i = 0; i < (rounds || 1); i++) s = s.concat(one); return s; };
+const planSteps = (plan, rounds) => { const one = String(plan || 'ffT').split('').map(c => c === 'T' || c === 't' ? 'town' : c === 'H' || c === 'h' ? 'hall' : c === 'N' || c === 'n' ? 'night' : 'fight'); let s = []; for (let i = 0; i < (rounds || 1); i++) s = s.concat(one); return s; };
 
 module.exports = { walk, planSteps, REG, DIVE_PICS };
 
 if (require.main === module) {
   const a = process.argv.slice(2), arg = (k) => { const i = a.indexOf(k); return i >= 0 ? a[i + 1] : null; };
-  walk({ steps: planSteps(arg('--plan') || 'ffT', +(arg('--rounds') || 5)), throttle: +(arg('--throttle') || 1), alpha: a.includes('--alpha'), side: a.includes('--sideways'), collect: !a.includes('--no-collect'), night: a.includes('--night'), label: a.includes('--alpha') ? 'alpha' : 'demo' }).then(R => {
+  walk({ steps: planSteps(arg('--plan') || 'ffT', +(arg('--rounds') || 5)), throttle: +(arg('--throttle') || 1), alpha: a.includes('--alpha'), side: a.includes('--sideways'), collect: !a.includes('--no-collect'), night: a.includes('--night'), whoAt: +(arg('--who-at') || 740), world: arg('--world'), fog: a.includes('--bench') ? false : undefined, label: a.includes('--alpha') ? 'alpha' : 'demo' }).then(R => {
     const j = arg('--json'); if (j) fs.writeFileSync(j, JSON.stringify({ rows: R, crashed: R.crash(), loads: R.loads(), errs: R.errs }, null, 1));
     console.log('crashed ' + R.crash() + ', page loads ' + R.loads() + (R.errs.length ? ', page errors: ' + R.errs.slice(0, 3).join(' | ') : '') + (R.filter(r => r.err).length ? ', ' + R.filter(r => r.err).map(r => r.err).join('; ') : ''));
     process.exit(0);

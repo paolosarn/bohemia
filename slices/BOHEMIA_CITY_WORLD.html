@@ -36229,7 +36229,7 @@ function streetRender(ox, oy, G, night){
   try {
     streetCam(ox, oy); streetIndex();
     S.towns = (typeof VB_TOWNS !== 'undefined' && VB_TOWNS.list) || null;
-    if (S.te >= 0.5 && typeof VBT !== 'undefined' && VBT.tiles.size) { VBT.tiles.clear(); VBT.bytes = 0; S.vbtDropped++; }   /* the painting's close tiles: the street is the ground now */
+    if (S.te >= 0.5 && typeof VBT !== 'undefined' && VBT.tiles.size) { VBT.tiles.forEach(vbTileFree); VBT.tiles.clear(); VBT.bytes = 0; S.vbtDropped++; }   /* PLUMBER 15: freed, not forgotten */   /* the painting's close tiles: the street is the ground now */
     g.fillStyle = night ? '#241f1a' : '#8c806b'; g.fillRect(0, 0, CVW, CVH);
     /* the painting, turning with the camera, under the street until the street covers it (and wherever a block is not in yet) */
     if (S.a < 1 || S.ist !== 2 || S.last == null || S.last.missing) {
@@ -41138,7 +41138,7 @@ try { fetch('../records/target/cook_map_colour/painting_dials.json').then(functi
              ground: (g.mosaic || []).map(function(m){ return [col(m[0]), +m[1]]; }).filter(function(m){ return m[0]; }), blob: g.blob_m || 12 }; });
   VB_COOK.index = {}; names.forEach(function(k, i){ VB_COOK.index[k] = i; });
   VB_COOK.of = d.district_theme || {}; VB_COOK.v = 1 + (JSON.stringify(d.themes).length % 9973);
-  VBC.key = null; VBC.checked = 0; try { VBT.tiles.clear(); } catch (_e) {}   /* the painting again, in his colour */
+  VBC.key = null; VBC.checked = 0; try { VBT.tiles.forEach(vbTileFree); VBT.tiles.clear(); VBT.bytes = 0; } catch (_e) {}   /* PLUMBER 15: freed, not forgotten */   /* the painting again, in his colour */
   try { if (typeof MODE !== 'undefined' && MODE === 'city') render(); } catch (_e) {}
 }).catch(function(e){ VB_COOK.err = String(e && e.message || e); }); } catch (_e) {}
 function vbCookThemeOf(d){ if (!VB_COOK.themes || !d) return 255; var k = VB_COOK.of[d]; var i = k != null ? VB_COOK.index[k] : undefined; return i == null ? 255 : i; }
@@ -41365,8 +41365,18 @@ function vbTileLand(r){
   /* a memory budget, never a count: the oldest let go first, never one on the glass this paint */
   for (var it = VBT.tiles.keys(), k = it.next(); VBT.bytes > VBT.budget && !k.done; k = it.next()) {
     var T0 = VBT.tiles.get(k.value); if (T0.seen === VBT.frame) continue;
-    VBT.tiles.delete(k.value); VBT.bytes -= T0.bytes; }
+    VBT.tiles.delete(k.value); VBT.bytes -= T0.bytes; vbTileFree(T0); }
   try { if (typeof MODE !== 'undefined' && MODE === 'city') { MAP_GROUND.key = ''; vbDrawSoon(); } } catch (_e) {}   /* __ONE_DRAW_FOR_WHAT_LANDS__ */
+}
+/* PLUMBER 15 (VAMILY rule 512(c), rule 495(a)): a tile the budget lets go is FREED, never only forgotten. MEASURED (his path, nothing
+   collected, the iPhone's count): the budget holds 28 MB, yet 14 to 21 painted tiles (43.6 to 45.8 MB of canvas) were alive on the map
+   and under every fight late in a session, the ones it had let go waiting on a collector a phone runs when it likes. A tile's
+   canvases are its own (made in vbTileLand, read only through VBT.tiles); one let go is never drawn again (the glass asks the painter
+   for it anew). window.__TILES_FORGOTTEN: the old way */
+function vbTileFree(T0){
+  if (!T0 || window.__TILES_FORGOTTEN) return;
+  try { if (T0.day) { T0.day.width = 0; T0.day.height = 0; } if (T0.lights) { T0.lights.width = 0; T0.lights.height = 0; } } catch (_e) {}
+  T0.day = null; T0.lights = null;
 }
 /* __THE_MAP_SHARPENS_TO_ITS_OWN_PIXELS__: does every tile the glass needs stand ready at this detail, with the glass (and the
    two blocks above it a tower may stand into) inside the valley? Then nothing of the whole painting under them can show. */

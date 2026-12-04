@@ -1,0 +1,42 @@
+{
+  "rule": "VAMILY rule 512(c) (Paolo 12/4): the memory a whole session uses about half of today's; the target is a cheap 4 GB laptop's browser tab, about 400 MB. A gate refuses any build that grows past a budget.",
+  "gate": "gates/a_whole_session_fits_a_cheap_laptop_gate.js (A WHOLE SESSION FITS A CHEAP LAPTOP)",
+  "count": "tools/bohemia_iphone_count.js: canvases + bitmaps + pictures unpacked once drawn or shown, once per address; his session walked by tools/bohemia_his_path.js --plan ffHTHTHffTHTHT --bench --throttle 4 --no-collect (the bench's valley, the whole valley lit: a late game's map, the worst case)",
+  "target_mb": 400,
+  "most_mb": 620,
+  "rest_mb": 510,
+  "only_down": "a ratchet: lower most_mb and rest_mb in the commit that makes the session lighter; never raise them. Six walks of this build read 507 to 588 at the most and 468 to 495 at rest (which people the map and the town have drawn when a step peaks moves it by about 80 MB): the lines sit over the worst",
+  "history": [
+    {
+      "at": "12/4 PLUMBER 15",
+      "main_d15df7643": {
+        "most": 715,
+        "rest": 497,
+        "fights": "597 to 715, the way in's overlap 256 to 306 MB"
+      },
+      "this_build": {
+        "most": [
+          507,
+          563,
+          576,
+          581,
+          587,
+          588
+        ],
+        "rest": [
+          468,
+          478,
+          481,
+          489,
+          493,
+          495
+        ]
+      },
+      "set": {
+        "most_mb": 620,
+        "rest_mb": 510
+      },
+      "the_wall": "the map's people sheets in a lit valley, about 290 MB of bitmaps (idle sheets 2048 x 1508, 148 to 164 MB in 16 to 18; packed people 139 MB in 19), alive whenever the map is: the floor under every step until they are unpacked at the size the map draws them (row 769); and the town's idle sheets, 92 to 176 MB in 25 to 56 at a hall"
+    }
+  ]
+}

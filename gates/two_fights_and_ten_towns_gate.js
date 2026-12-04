@@ -83,7 +83,12 @@ const judge = (R) => { const g = R.filter(r => !r.err), f2 = g.filter(r => r.kin
   ok('C1 NO CRASH, NO RELOAD over the path', R.crash() === 0 && g.every(r => r.loads === (g[0] || {}).loads), 'crashes ' + R.crash() + ', page loads ' + R.loads());
   /* the spans: the second fight of a pair against the first; five towns against the fight before them */
   const F = g.filter(r => r.kind === 'fight'), Tn = g.filter(r => r.kind === 'town'), f3 = F[2], f4 = F[3], t5 = Tn[4], t10 = Tn[9];
-  const spans = walked ? [['the second fight of the second pair', f3, f4], ['five towns after the first pair', f2, t5], ['five towns after the second pair', f4, t10]] : [];
+  /* PLUMBER 15 (12/4, ask row 866 (a), EYES 4: 'a one-time screen or a leak, confirm and fix the root or teach the check the first
+     visit'): CONFIRMED a one-time screen. The town screen is ONE page, made at the first town and kept for every town after (the map's
+     LOOP.frame); with the five holders that kept finished fights' pages fixed (records/BOHEMIA_PLUMBER_FIFTEEN_A_WHOLE_SESSION_ON_A_CHEAP_
+     LAPTOP_12_4_26.md: pages after a fight 2, not 6), its arrival is no longer hidden by a fight's page going the same step, and reads
+     +1 page and its heap. The first run of towns is read from its first town (the screen made), the second from the fight before it */
+  const spans = walked ? [['the second fight of the second pair', f3, f4], ['five towns after the first pair (from the first, the town screen made)', Tn[0], t5], ['five towns after the second pair', f4, t10]] : [];
   /* L1 counts PAGES ALIVE (PLUMBER 13, 12/4: each page's own tag, tools/bohemia_iphone_count.js PAGES), no longer the browser's document
      count: since 12/2r the phone's round marks are SVG pictures (slices/bohemia_phone.js roundPaint), and an SVG picture is a document
      of its own while the memory cache keeps it (one more for each new mark and colour, up to a dozen, then none: measured 21 22 22 22 in

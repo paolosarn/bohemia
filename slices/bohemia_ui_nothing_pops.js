@@ -350,10 +350,20 @@
     doc.addEventListener('pointerdown', function (e) { S.tap = { t: epochNow(), x: e.clientX, y: e.clientY }; if (LIVE.length) finishAll(); }, true);
     doc.addEventListener('keydown', function () { if (LIVE.length) finishAll(); }, true);
     tipArm(S);
-    DOCS = DOCS.filter(function (x) { try { return x.doc.defaultView && x.doc.defaultView.document === x.doc; } catch (e) { return false; } });
+    docsPrune();
     DOCS.push(S);
   }
-  function armAll() { eachWin(arm); }
+  /* PLUMBER 15 12/4 (VAMILY rule 507, PLUMBER 11's rule: a page never stays in another page's keeping; rule 512(c)): a page that is gone
+     (its frame removed: a finished fight, its spoils) was dropped from this list only when the NEXT page was armed, so every finished
+     fight's page and its spoils' stayed alive, watched by nobody, until the next fight (MEASURED: a heap snapshot after four fights and
+     five towns, BohemiaPops.phoneSpot's scope -> DOCS -> {w} -> the fight's window). Now every pass (armAll, four a second) lets a gone
+     page go and stops its watcher. window.__POPS_KEEP_GONE: the old way */
+  function docsPrune() {
+    DOCS = DOCS.filter(function (x) { var live = false; try { live = !!(x.doc.defaultView && x.doc.defaultView.document === x.doc); } catch (e) { live = false; }
+      if (!live) { try { if (x.mo) x.mo.disconnect(); } catch (e) {} x.mo = null; x.w = null; x.doc = null; }
+      return live; });
+  }
+  function armAll() { if (!window.__POPS_KEEP_GONE) docsPrune(); eachWin(arm); }
 
   /* ---------------------------------------------------------------- 2. EVERY VOICE CLEAR OF THE PHONE */
   var FIT = new WeakMap();

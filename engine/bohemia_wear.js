@@ -120,7 +120,15 @@
      mask (a fight sheet 0.58 MB) kept on the top page for the session (every fight is a new page), at most one new sheet a frame and
      24 sheets kept; every frame of it is then found on the mask with nothing unpacked. The same pixels, the same answer (find() reads
      the mask as it read the cell). A canvas (no file) is read as before. root.BohemiaWear.cellReads = true is the old way. */
-  var MASKS = (function () { try { var t = root.top; if (t && t.document) return t.__WEAR_SHEET_MASKS || (t.__WEAR_SHEET_MASKS = { by: new t.Object(), order: [], made: 0, used: 0, ms: 0, lastAt: -1e9 }); } catch (e) {} return { by: {}, order: [], made: 0, used: 0, ms: 0, lastAt: -1e9 }; })();
+  /* PLUMBER 15 12/4 (VAMILY rule 507, PLUMBER 11's rule: a page never leaves an object it made in another page's keeping; rule 512(c)):
+     the masks kept on the top page are the TOP page's own objects. The cache was an object literal of whichever page made it first and
+     every mask an object (and a Uint32Array) of the page that read it, so those pages, finished fights among them, stayed alive while
+     their masks were kept (MEASURED: a heap snapshot after four fights, __WEAR_SHEET_MASKS -> by -> a fight sheet's mask -> its map ->
+     that page's context). Now the cache is made by the top's JSON and each mask copied into the top's own Object and Uint32Array
+     (0.58 MB once a sheet). root.__WEAR_MASKS_FOREIGN: the old way */
+  var MASKS_T = (function () { try { var t = root.top; if (t && t.document && t !== root && !root.__WEAR_MASKS_FOREIGN) return t; } catch (e) {} return null; })();
+  var MASKS = (function () { try { var t = root.top; if (t && t.document) return t.__WEAR_SHEET_MASKS || (t.__WEAR_SHEET_MASKS = MASKS_T ? MASKS_T.JSON.parse('{"by":{},"order":[],"made":0,"used":0,"ms":0,"lastAt":-1000000000}') : { by: new t.Object(), order: [], made: 0, used: 0, ms: 0, lastAt: -1e9 }); } catch (e) {} return { by: {}, order: [], made: 0, used: 0, ms: 0, lastAt: -1e9 }; })();
+  function maskEntry(W, H, bits) { var t = MASKS_T; if (!t) return { w: W, h: H, bits: bits }; var o = new t.Object(); o.w = W; o.h = H; o.bits = new t.Uint32Array(bits); return o; }
   var MASK_MAX = 24, MASK_STRIP = 512;
   function sheetMask(img) {
     if (root.BohemiaWear.cellReads || !img || typeof img.naturalWidth !== 'number' || !img.complete) return null;
@@ -141,7 +149,7 @@
       for (var i = 0, n = W * hh, p = 3; i < n; i++, p += 4) if (d[p] >= 128) { var q = base + i; bits[q >>> 5] |= (1 << (q & 31)); }
     }
     cv.width = 0; cv.height = 0;
-    m = MASKS.by[k] = { w: W, h: H, bits: bits }; MASKS.order.push(k); MASKS.made++;
+    m = MASKS.by[k] = maskEntry(W, H, bits); MASKS.order.push(k); MASKS.made++;
     MASKS.ms += (typeof performance !== 'undefined' ? performance.now() : Date.now()) - t0;
     while (MASKS.order.length > MASK_MAX) delete MASKS.by[MASKS.order.shift()];
     return m;
@@ -171,7 +179,7 @@
       w.onmessage = function (e) {
         var q = e.data || {}, j = JOBS[q.k]; delete JOBS[q.k]; if (!j) return;
         if (q.err || !q.bits) { MASK_OLD[q.k] = q.err || 'no bits'; return; }
-        MASKS.by[q.k] = { w: j.W, h: j.H, bits: q.bits }; MASKS.order.push(q.k); MASKS.made++; MASKS.offPage = (MASKS.offPage | 0) + 1;
+        MASKS.by[q.k] = maskEntry(j.W, j.H, q.bits); MASKS.order.push(q.k); MASKS.made++; MASKS.offPage = (MASKS.offPage | 0) + 1;
         MASKS.ms += (typeof performance !== 'undefined' ? performance.now() : Date.now()) - j.t0;
         while (MASKS.order.length > MASK_MAX) delete MASKS.by[MASKS.order.shift()];
       };

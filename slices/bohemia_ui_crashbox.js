@@ -851,11 +851,26 @@
     say(scr);
   }
 
+  /* THE FEED LETS GO WHEN THE DOOR IS GONE (PLUMBER 15, 12/4/26; VAMILY rule 512(c) 'a cheap 4 GB laptop's tab, about 400 MB', rule
+     495(a)). MEASURED (his path, the demo upright, nothing collected, the iPhone's count): the door's feed (a strip of the camera's
+     frames, crashbox/feed_*_tall.webp, 432 x 9216, 15.2 MB unpacked once drawn) stayed unpacked the WHOLE session after BEGIN, under
+     every town, hall and fight, drawn by nobody (the loop paints it only while the door is up). Now the moment the door is gone its
+     pictures let go (the browser's copy loses its holder) and its glass is emptied; if the door comes back, sheet() and placeFeed()
+     ask for them anew. window.__FEED_KEPT: the old way */
+  function feedLetGo() {
+    FEED.away = true; if (window.__FEED_KEPT) return;
+    for (var u in FEED.imgs) { var im = FEED.imgs[u]; try { im.onload = null; im.removeAttribute('src'); } catch (e) {} }
+    FEED.imgs = {}; FEED.lastSig = '';
+    try { if (FEED.el) { FEED.el.width = 0; FEED.el.height = 0; } } catch (e) {}
+  }
+
   /* ---------------- THE LOOP: one, on the beat's keys, cheap ---------------- */
   function loop() {
     try {
       var f = $('front'), up = f && f.style.display !== 'none';
+      if (!up && !FEED.away) feedLetGo();
       if (up) {
+        FEED.away = false;
         if ($('newco')) watchPicks();
         var root = ensureMachine();
         feedSound();

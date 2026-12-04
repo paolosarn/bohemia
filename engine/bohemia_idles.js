@@ -332,6 +332,9 @@
        no cell of them past this call (the town's own caches are emptied by townLetGo beside it); every cell is asked again with
        frame() / cell() / activity(), which fetch the sheet anew. Gate: TWO FIGHTS AND TEN TOWNS U1 and P2; record records/BOHEMIA_PLUMBER_TWELVE_NOTHING_PILES_UP_12_2_26.md.
        window.__SHEETS_LET_GO_UNCLOSED = true: the old way (forgotten, not closed), the gate's plant. */
+    /* PLUMBER 15 12/4 (rule 512(c)): whether a let go has anything to let go (a sheet in hand or on its way): a screen put away asks
+       it while it watches itself hidden (the town screen's townHolds), so a sheet asked after its let go is let go too */
+    holds: function () { for (var u in IM) if (IM[u]) return true; return false; },
     release: function () {
       if (root.__SHEETS_LET_GO_UNCLOSED) { IM = {}; return; }
       for (var u in IM) { var e = IM[u]; if (!e) continue; e.gone = true; e.ok = false;

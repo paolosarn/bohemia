@@ -9763,6 +9763,16 @@ GATES = [
      "the demo upright, the CPU slowed 4x, the iPhone's count: six towns, the rain and a raft ride, twelve killers against a three-skull "
      "band on AUTO at 4x to its end and home; every phase's canvases at most 256 MB and every live picture at most 768 MB (12/2: 290 and "
      "941; 12/4: 253 and 643). records/BOHEMIA_PLUMBER_THIRTEEN_A_PICTURE_COUNTED_ONCE_12_4_26.md. about 6 min, solo", True),
+    ('A WHOLE SESSION FITS A CHEAP LAPTOP', ['node', 'gates/a_whole_session_fits_a_cheap_laptop_gate.js'],
+     "PLUMBER 15 gate, 12/4, VAMILY rule 512(c) (Paolo 12/4: 'helps people like with cheap ass like laptop, laptops or whatever like still "
+     "playing stuff'; the memory a whole session uses about half of 12/2's, a cheap 4 GB laptop's tab, about 400 MB; 'a gate refuses any "
+     "build that grows past a budget') and ask row 866 (EYES 4: the hall's hire figures remake their sheets, the hall freezes 0.7 s). His "
+     "session on the demo upright, one valley (K7QM9X), the way into each fight slowed 4x, nothing collected, the iPhone's count (a picture "
+     "unpacked once drawn or shown): 4 fights, 10 town visits, 5 halls opened with a real tap. W1 walked, C1 no crash; S1 every step's most "
+     "at most the ratchet (gates/BOHEMIA_SESSION_BUDGET.json, only down; the 400 MB target printed with its gap; main 748, this build 477); "
+     "S2 the map at rest; S3 the way in never holds the map's sheets beside the fight's; H1 the hall unpacks no whole sheet; a second boot: "
+     "H2 the hall's stills the same pixels as the old way, M1 the map unseen the moment it lets go; plants H3, M2, M3 red. "
+     "records/BOHEMIA_PLUMBER_FIFTEEN_A_WHOLE_SESSION_ON_A_CHEAP_LAPTOP_12_4_26.md. about 10 min, solo", True),
     ('TWENTY FIGHTS HOLD MEMORY FLAT (UPRIGHT)', ['node', 'gates/twenty_fights_hold_memory_flat_gate.js', '--upright'],
      "PLUMBER 8 gate, 11/26, ask row 744 (BESTIARY 2: 'the page grows every fight until a phone would drop it', about 340 MB a fight; the "
      "brown town on his iPhone after long play), VAMILY rule 484(a) (Paolo 11/26 'it crashes going into a fight': 'twenty fights in a row "
@@ -11082,7 +11092,7 @@ def _drives_a_browser(path, depth):
 # CPU: the thing measured, not the measuring), so one side is about 540 s and the upright half with its plant about 640 s: inside the 600 s
 # cap with 10% to spare on one side and over it on the other. Cut to fit, it would no longer be the walk the rule names. So this one gate
 # file, and only it, gets 900 s; every other gate keeps GATE_CAP, and a hang here still dies at 900 s.
-_CAP_FOR = {'gates/twenty_fights_hold_memory_flat_gate.js': 900, 'gates/two_fights_and_ten_towns_gate.js': 720, 'gates/the_new_builds_the_iphones_way_gate.js': 720}
+_CAP_FOR = {'gates/twenty_fights_hold_memory_flat_gate.js': 900, 'gates/two_fights_and_ten_towns_gate.js': 720, 'gates/the_new_builds_the_iphones_way_gate.js': 720, 'gates/a_whole_session_fits_a_cheap_laptop_gate.js': 900}
 
 
 def _cap(argv):

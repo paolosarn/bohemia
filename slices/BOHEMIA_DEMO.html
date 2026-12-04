@@ -501,7 +501,7 @@ button.opt.on{ border-color:var(--acc); color:var(--acc); }
 }
 </script>
 <script id="demo-flag-early">window.__BOHEMIA_DEMO_BUILD = true;</script>
-<script id="demo-cast-early">window.__DEMO_CAST={state:"none",key:"d393a56d13f305bd",raw:null,wait:[],at:0,end:function(){}};</script>
+<script id="demo-cast-early">window.__DEMO_CAST={state:"none",key:"828a660f2f9aed94",raw:null,wait:[],at:0,end:function(){}};</script>
 <style id="demo-cut">
 /* THE DEMO HAS NO TAB BAR. #app is a flex column of #tabs then
    #stage{flex:1}, so hiding the bar hands the game the whole screen.
@@ -1605,7 +1605,7 @@ var BOH_FRONT_LOGO_B64 = "iVBORw0KGgoAAAANSUhEUgAAAZAAAACCCAIAAADntAm/AADrU0lEQV
        silent with every source check still green. The gate caught it.) -->
   <div id="standalonenote" style="display:none;position:absolute;left:14px;right:14px;bottom:34px;
        font:11px ui-monospace,monospace;color:#8d7c5e;letter-spacing:1px;line-height:1.5;text-align:center"></div>
-  <div id="buildstamp" style="position:absolute;bottom:10px;left:0;right:0;text-align:center;font:10px ui-monospace,monospace;color:#6a5a3e;letter-spacing:2px">DEMO - BUILD 12/4zzs - THE OLD ORDER KEEPS THE FIELD</div>
+  <div id="buildstamp" style="position:absolute;bottom:10px;left:0;right:0;text-align:center;font:10px ui-monospace,monospace;color:#6a5a3e;letter-spacing:2px">DEMO - BUILD 12/4zzt - NOTHING STAYS BEHIND</div>
   <!-- THIS TAG CLOSES THE FRONT SPLASH. IT IS ON ITS OWN LINE ON PURPOSE.
        Twice on 8/2 a lane updating the build stamp above ate it, which nested
        the whole app inside the splash - so tapping the splash hid the splash
@@ -12451,6 +12451,17 @@ try{ var _bp=localStorage.getItem(BOH_POCKET_LS);
 var NEW_FIGHT_ON = true;
 /* the fight's rules live in a const of its page, not on its window; same origin, so it is asked by name */
 function nfFight(cw){ try{ return cw && cw.eval('typeof FIGHT!=="undefined"?FIGHT:null'); }catch(_e){ return null; } }
+/* A LIST READ OFF THE FIGHT'S PAGE IS MADE IN THIS ONE (PLUMBER 15, 12/4/26; VAMILY rule 507, PLUMBER 11's rule: a page never leaves an
+   object it made in another page's keeping, that object keeps the whole page alive). The fight's own array's filter, slice and map are
+   the FIGHT page's functions, so the list they make is an array of the fight's page: kept in the outcome (G.lastEncounter, NF.over) it
+   kept every finished fight's page alive until the next fight (MEASURED, TWO FIGHTS AND TEN TOWNS after a collection: 3 fight pages
+   alive after every fight, about 11 MB of heap each). nfShellList walks the fight's array and builds the list here: every object and the
+   array this page's own. keep(u) picks, make(u) builds one entry from primitives, n caps it. window.__SHELL_LIST_OFF: the old way */
+function nfShellList(arr, keep, make, n){
+  if (window.__SHELL_LIST_OFF) return arr.filter(keep).slice(0, n).map(make);
+  var out = []; for (var i = 0, L = arr ? arr.length : 0; i < L && out.length < n; i++){ var u = arr[i]; if (keep(u)) out.push(make(u)); }
+  return out;
+}
 /* the fight carries its own round line where the shell's gear sits: the gear steps out while it is up */
 (function(){ try{ var st=document.createElement('style'); st.textContent='body.nf-on #gearbtn{display:none !important}'; document.head.appendChild(st); }catch(_e){} })();
 var NF = { frame: null, opts: null, over: null, homeAt: null, opened: 0 };
@@ -12749,6 +12760,7 @@ window.campWarm = campWarm; window.campWarmDrop = campWarmDrop; window.campWarmT
 /* ==== /__HEAL_IS_WARM__ ==== */
 function nfBuild(d){
   var pc = document.getElementById('p-combat'); if (!pc) return false;
+  nfMapLetsGoAtTheBuild();   /* PLUMBER 15: the map lets go of its people the moment the fight is built under the zoom's last picture */
   var fr = document.getElementById('fightFrame');
   if (fr) fr.remove();
   var warm = nfWarmTake();   /* __THE_FIGHT_IS_READ_WHILE_HE_READS_THE_CARD__ */
@@ -13010,7 +13022,7 @@ function nfOverIn(d, src){
   var outRan = !won && !!(d && d.retreat) && d.result !== 'withdrew' && !window.__RETREAT_AWAY_OFF;
   var outcome = { result: won ? 'win' : outRan ? 'retreat' : 'loss', retreated: outRan, victory: won, reason: 'the rebuilt fight', dead: dead, fled: ran, spared: 0,
     alive: won ? 0 : Math.max(0, theirs - dead - ran), fellOfYours: fell, turns: d.rounds | 0, board: (function(){ try{ return nfFight(NF.frame.contentWindow).S.board; }catch(_e){ return NF.opts && NF.opts.kind; } })(), kind: NF.opts && NF.opts.kind, newFight: true };
-  try{ outcome.bodies = nfFight(NF.frame.contentWindow).S.units.filter(function(u){ return u.side === 'them' && u.dead; }).slice(0, 40).map(function(u){ return { kind: u.kind || null, beast: !!u.beast, hurt: (u.injuries || []).length }; }); }catch(_e){}   /* WORLD 11 __THE_CARCASS__ (rule 392): what of theirs died and how cleanly, for the map (the dead lie where they fell) */
+  try{ outcome.bodies = nfShellList(nfFight(NF.frame.contentWindow).S.units, function(u){ return u.side === 'them' && u.dead; }, function(u){ return { kind: u.kind || null, beast: !!u.beast, hurt: (u.injuries || []).length }; }, 40); }catch(_e){}   /* WORLD 11 __THE_CARCASS__ (rule 392): what of theirs died and how cleanly, for the map (the dead lie where they fell) */
   try{ if(NF.opts && NF.opts.arena && d && Array.isArray(d.crew)) outcome.arena = { id: NF.opts.arena.id, men: d.crew.map(function(r){ return { name: r.name, dead: !!r.dead, down: !!r.down }; }) }; }catch(_e){}   /* __THE_ARENA__: who stood in the pit, for the ranks */
   outcome.hours = d && typeof d.hours === 'number' ? d.hours : null;   /* __EVERY_FIGHT_COSTS_AN_HOUR__ (COMBAT 8, rule 505): the fight's hour, for the map's clock */
   NF.over = outcome; NF.overWall = Date.now(); G.lastEncounter = outcome;
@@ -13128,6 +13140,25 @@ window.NFC = NFC;
     try { if (v === 'off' && was !== 'off' && window.NF && NF.frame && !NF.over && !window.__MAP_SHEETS_KEEP) { var cf = document.getElementById('cityFrame');
       if (cf && cf.contentWindow && cf.contentWindow.__mapSheetsLetGo) setTimeout(function(){ try { if (NF.frame && !NF.over) cf.contentWindow.__mapSheetsLetGo(); } catch (_e) {} }, 300); } } catch (_e) {} } }); } catch (_e) {}
 })();
+/* THE MAP LETS GO AS THE FIGHT IS BUILT (PLUMBER 15, 12/4/26; the fight's door's own code, beside PLUMBER 8's setter, never a layer; VAMILY rule 512(c) 'the memory a whole session uses about half
+   of today's... a cheap 4 GB laptop's tab, about 400 MB', rules 507, 495(a)). MEASURED (one road fight's timeline, the demo upright, the
+   CPU slowed 4x, the iPhone's count every 250 ms): a fight's most was ON THE WAY IN, 493 to 554 MB, every time: the fight's page unpacks
+   its sheets (its bitmaps 0 -> 168 MB) while the zoom down holds its last picture and turns, and the map let its own go (129 MB of
+   people and idle sheets) only once the zoom had LANDED (the setter above, 300 ms after 'off'), so for 5 to 7 s both were alive. The
+   zoom down never reads the live map after its stop picture: from the build on it shows only its own pictures (bohemia_motion.js
+   stopPic: 'C covers the glass at the stop; the fight's page is built under it'), and the fight's page unpacks nothing before it is
+   built (a warm page only reads its files: fightGo). NOW the map lets go the moment the fight is built under a dive that covers the
+   glass; with no dive covering it (no motion layer), the landing above lets go as before. nfHome asks again, as before.
+   window.__MAP_LETS_GO_AT_LANDING: the old way (A WHOLE SESSION FITS A CHEAP LAPTOP's plant). */
+function nfMapLetsGoAtTheBuild(){
+  if (window.__MAP_LETS_GO_AT_LANDING || window.__MAP_SHEETS_KEEP) return false;
+  try { var st = window.BohemiaMotion && BohemiaMotion.dive && BohemiaMotion.dive.state ? BohemiaMotion.dive.state() : 'off';
+    if (st === 'off') return false;   /* nothing covers the map: it lets go once the fight is his (the setter above) */
+    var cf = document.getElementById('cityFrame');
+    if (cf && cf.contentWindow && cf.contentWindow.__mapSheetsLetGo) { cf.contentWindow.__mapSheetsLetGo(); return true; } } catch (_e) {}
+  return false;
+}
+/* (end of THE MAP LETS GO AS THE FIGHT IS BUILT) */
 /* the fight is ready when its own loading line is gone (it hides it when the ground is built) */
 function nfReady(fr){ try{ var l = fr.contentDocument.getElementById('load'); return !!(l && l.style.display === 'none'); }catch(_e){ return false; } }
 /* ===== /__THE_ZOOM_DOWN_INTO_THE_BOARD__ ===== */
