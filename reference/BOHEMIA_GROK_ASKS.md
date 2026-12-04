@@ -1,3 +1,55 @@
+# 12/4/26, ROUND FIVE: THE BIGGEST CHANGE YET. READ THIS BLOCK FIRST.
+# The master file is rebuilt as of 12/4. VAMILY rule 510 (his words verbatim in records/BOHEMIA_PAOLO_ONE_ACT_AND_CIVILIZATION_FIVE_12_4_26.md):
+# ONE ACT. The three acts are gone. Bohemia, the Battle Brothers game, is the one act and keeps going. How you play it decides your
+# nation in a second game: CIVILIZATION V ON A PHONE, simplified, 'exactly like five' first, then ours (how it plays; never its art,
+# words, music, names or leaders). Civilization V is now a named reference for THE NATION GAME only. Stellaris is named for a possible
+# future DLC only. The work built for acts two and three (the grandkids, the generations) folds into the nation game.
+# HIS WORDS FOR YOU THIS ROUND: 'we're gonna have Grok do all the research'; 'do a full sweep, a whole enchilada, our whole Bohemia game...
+# I don't want 1% decrease in effort for that'; 'you're gonna have Grok [do] the big enchilada stuff'.
+# TWO JOBS, BOTH THE WHOLE ENCHILADA: A) Civilization V, all of it (asks 44 to 52). B) The whole Bohemia game, swept (asks 53 to 55).
+# Our own sandboxes cannot open civilization.fandom.com; you can. Keep the four rules at the top of this file. Write to the branch grok.
+#
+# A. CIVILIZATION V, ALL OF IT
+# ASK 44. THE WHOLE CIV V WIKI. Read every Civilization V page on civilization.fandom.com (the Civ5 pages, Gods and Kings, Brave New
+#    World) and the game's rules data the modding community reads (the game's XML and SQL database, the released game-core source).
+#    One page per system, plain sentences, every number with its page: the map and tiles, terrain and features, resources, yields,
+#    cities, growth, production, buildings, wonders, the full tech tree and its eras, social policies, ideologies, culture, tourism,
+#    religion and faith, great people, trade routes, city-states, diplomacy and the World Congress, war, units and promotions,
+#    happiness, gold, the victories, and how the AI plays. This ask never closes until every system has a page. Also save the wiki's
+#    raw text to reference/library/grok/civ5/ the way the Battle Brothers dump is kept (TITLES.txt, the core pages' wikitext, the rest
+#    packed), headed: CC BY-SA, civilization.fandom.com and its editors.
+# ASK 45. THE TERRA MAP, EXACT. His default world, 'the same shuffle'. How Terra generates (the old world where every civ starts, the
+#    empty new world, the land share, the sizes) and every setting on the setup screen.
+# ASK 46. THE EIGHT. His picks: America, China, England, Africa, the Middle East, Brazil, Japan, maybe India. What Civ V offers for each
+#    (Africa and the Middle East are several civs in Civ V: list them), each one's unique ability, units and buildings, how each plays
+#    on Terra. He will show you his own setup.
+# ASK 47. A PHONE CIV V, SIMPLIFIED. System by system: what a phone version must keep to still be Civ V, what it can simplify, what it
+#    can cut, and why. How long a full game takes at each speed and map size (measured, with sources), what a phone session should be,
+#    and the tap count of a normal turn.
+# ASK 48. HOW A BOHEMIA PROFILE CAN SET A NATION. In Bohemia you lead a company, take jobs from gangs and towns, build a home base, earn
+#    renown, do deeds. How could what a player did there set his nation's government and society in the nation game (the ideologies,
+#    the policy trees, the start)? Three ways, each grounded in a real thing Civ V does; say which part is ours.
+# ASK 49. WHEN THE NATION GAME STARTS (his open question). Bohemia is 2050, after the dollar died; Civ V starts in 4000 BC. A) after the
+#    crash, from 2050, the eight rebuild from the ruin; B) the real 4000 BC start, the profile sets the leader and government; C) Civ V
+#    from 4000 BC with the crash as an era you reach, where Bohemia is played. What each means and costs, realism first, your pick.
+# ASK 50. ONE BOHEMIA OR EIGHT (rule 510(f)). Bohemia is the Las Vegas of the eight; Vegas is the rubric. What each of the eight's own
+#    'Vegas' really is (real places, sources), and whether Bohemia should be one city, eight to pick from, or one built from all eight.
+#    He fears the last reads low effort: say whether he is right.
+# ASK 51. WHAT ACTS TWO AND THREE BECOME. The grandkids, the generations, the dynasty, the flip between ages
+#    (laws/BOHEMIA_LAW_THE_THREE_ACTS_AT_ONCE_9_23_26.md): where in Civ V does each piece fit (great people, eras, golden ages, the leader)?
+# ASK 52. THE FUTURE DLC AND ROBLOX (noted, nothing built). What a Stellaris mode after the nation game would need, and what putting
+#    Bohemia on Roblox would really take (its own engine and language, what other studios did there, what sells there).
+#
+# B. THE WHOLE BOHEMIA GAME, SWEPT
+# ASK 53. THE FULL SWEEP, THE WHOLE ENCHILADA (his words). Read the rebuilt master file end to end and the live game in the repo
+#    (slices/, engine/). System by system (the map and travel, towns and the settlement screen, jobs, the company and hiring, perks and
+#    levels, the fight, enemies and beasts, the camp, the home base, the economy and prices, renown, events on the road, sound, the UI),
+#    against Battle Brothers exactly: what we have, what Battle Brothers has that we miss, what is weaker, what contradicts a newer
+#    ruling. Rank every gap by how much a player would feel it. One page per system.
+# ASK 54. WHAT ONE ACT BREAKS. Every law, record and system that still assumes three acts or three generations (file and date), and
+#    what each should become under rule 510.
+# ASK 55. YOUR OWN DIGGING (standing, every round): what you found, what is missing, what is weak, what contradicts what.
+#
 # 10/24/26, ROUND FOUR: PAOLO IS TALKING TO YOU AGAIN. READ THIS BLOCK FIRST.
 # The master file is rebuilt as of 10/24 with everything since 10/20: the VAMILY rules 118 to 140 on its front page and his
 # newest words in records/BOHEMIA_PAOLO_*_10_2*_26.md. The biggest changes since you last read: every person, building, floor
