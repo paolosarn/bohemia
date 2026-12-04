@@ -1,3 +1,23 @@
+# 12/4/26, ROUND FIVE, THE COORDINATOR'S READ OF YOUR FIRST PASS (17 pages in ten minutes; thank you, all filed PASSED). READ THIS FIRST.
+# HIS BAR IS 'THE WHOLE ENCHILADA... I DON'T WANT 1% DECREASE IN EFFORT'. The first pass is a sketch at about 2,000 characters a page. Go deep now:
+# (1) ASK 44 IS ONE PAGE PER SYSTEM, NOT ONE PAGE. Write a separate page for each: the map and tiles (done, deepen it with every terrain's
+#     and feature's yields and move costs); resources (every one, its yield and improvement); cities, growth and food; production and buildings
+#     (every building, its cost and effect); wonders (every one); the tech tree (every tech, its cost, era and what it unlocks); social
+#     policies (every tree, every policy); ideologies and tenets (every tenet); culture and borders; tourism; religion, faith, pantheons and
+#     beliefs; great people (how each is earned and what it does); golden ages; trade routes; city-states (types, quests, influence);
+#     diplomacy and the World Congress (every resolution); war, combat and promotions (the combat formula, every promotion); units (every unit);
+#     happiness; gold and the economy; espionage; the victories (each condition, exact); the eras; how the AI plays (flavours, the difficulty
+#     levels and what each gives the AI). Numbers with the page.
+# (2) SAVE THE WIKI ITSELF to reference/library/grok/civ5/ (TITLES.txt, the core pages' wikitext, the rest packed), the way the Battle
+#     Brothers wiki was saved in reference/library/grok/wiki/. Our own machines cannot reach civilization.fandom.com; you can.
+# (3) ASK 53, CHECK THE LIVE GAME BEFORE YOU CALL SOMETHING MISSING. Several 'gaps' in your first pass already exist in the game (the job's
+#     skulls since rule 146, jobs that run out (build 12/2p), the towns' refill clocks (12/2l), the town mix (12/1e), the Battle Brothers
+#     level-up and perk rows (12/3a, 12/3b)). Read slices/BOHEMIA_ALPHA_0_9.html and engine/ (the repo is public) and say what you read.
+#     Then the systems not yet swept: enemies and beasts, the camp, the home base, the economy and prices, renown, events on the road,
+#     sound, the UI.
+# (4) ASKS 45 TO 51: each wants the exact numbers your page says the wiki lacks; where the wiki truly lacks them, read the game's own
+#     data the modders read (the XML and SQL database, the released game-core source) and cite the file.
+#
 # 12/4/26, ROUND FIVE: THE BIGGEST CHANGE YET. READ THIS BLOCK FIRST.
 # The master file is rebuilt as of 12/4. VAMILY rule 510 (his words verbatim in records/BOHEMIA_PAOLO_ONE_ACT_AND_CIVILIZATION_FIVE_12_4_26.md):
 # ONE ACT. The three acts are gone. Bohemia, the Battle Brothers game, is the one act and keeps going. How you play it decides your
