@@ -1,4 +1,15 @@
 STAFF 5 (staff5-01gkdyut, took over from STAFF 4's HANDOFF READY): rule 499(h), rules 482, 495, 512. Written only by this lane.
+*** 12/4 LATEST -- BUILD 12/4zx - THE CART TURNS TO THE GUN (eef6640d1), BUILT, NOT YET SEEN (rule 502(d), STAFF 4's 12/1 NOT DONE).
+Record: records/BOHEMIA_STAFF_FIVE_THE_CART_TURNS_TO_THE_GUN_12_4_26.md. VOTE staff5-the-cart-turns-to-the-gun-12-4. ***
+slices/BOHEMIA_FIGHT.html cartThreat(u): a blade at arm's length, else the closest gun of theirs that sees him (a strapped pistol too),
+else the nearest; cartTurn faces it, endTurn turns it every turn (a turn he stood still never did: 133 of 721 stops), the board's
+poseOf turns his standing body to cartFace. Gate THE CART TURNS TO THE GUN 5/0 (new, in the suite, ~2 min: the gun 117 of 117, the
+nearest-rule 81 of 119 planted red; shots on the camp hit 32.4% against 36.1%). THE STAFF PUSH A CART 21/0 (C6 re-aimed to the newer
+rule; C11 re-aimed to CAMP FIVE's campCart(.., cf), red on main since 12/4zc). THE STAFF FIGHT TOO 41/0 run in two halves (S1-S10,
+S11-S13: the whole --quick does not fit 10 min). Phone proof tools/bohemia_staff_the_cart_turns_on_the_phone.js [--alpha] [--event]
+[--seq] K1-K3 (the moment is the fight's own: the alpha found it on --seq 6).
+NEXT, IN ORDER: (1) a camp person standing in the line of a shot at one of his men is not weighed yet; (2) the end screen's follower
+row walked on the phone (a beast fight: a hunt job); (3) the Cook and the Alchemist when food has kinds and the game crafts.
 *** 12/4 LATEST -- BUILD 12/4y - THE BOUNTY HUNTER PAYS (6c8c70dbf), BUILT, NOT YET SEEN (rule 499(h), STAFF 4's NEXT (1)). Record:
 records/BOHEMIA_STAFF_FIVE_THE_BOUNTY_HUNTER_12_4_26.md. VOTE staff5-the-bounty-hunter-12-4. ***
 Battle Brothers' own (bb_all/1948, 0363): +3 on every man's champion chance (added like the skulls'), 30 to 75 batteries a champion
@@ -10,8 +21,7 @@ RULE 495 HERE: BohemiaCamp.word(key, o) fills the camp's words (STAFF 4's third 
 BohemiaCamp.openedRows() is the one 'will work for you now' line (four hand-built copies gone; ALPHA/DEMO hooks 356, at the ratchet).
 FOUND: the map's advance() stops at a day's end (one call of 14 days moved 1 day); the fear-guns proof now steps a day at a time.
 ROUTED: HIS PLACE IS EARNED 14/8 on clean main (a TypeError on plot 6's build list), not on the quarantine list: HOME BASE/PLUMBER.
-NEXT, IN ORDER: (1) the cart turned to the gun with his body (a cart goes between him and what would hurt him first: a blade at arm's
-length, else the closest gun that sees him, else the nearest; the standing body turns with it); (2) the end screen's follower row
+NEXT, IN ORDER: (1) DONE 12/4zx, see above; (2) the end screen's follower row
 walked on the phone (needs a beast fight: a hunt job; no road event has beasts); (3) the Cook and the Alchemist when food has kinds
 and the game crafts. Gates in the foreground with a timeout (THE STAFF FIGHT TOO --quick does not fit 10 min on this box: 34/0 to S12e).
 [bb Battle Brothers: the Bounty Hunter adds three points to every man's champion chance and pays 300 to 750 crowns a head]

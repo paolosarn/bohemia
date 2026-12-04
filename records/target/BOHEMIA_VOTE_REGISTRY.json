@@ -25663,7 +25663,8 @@
    "scale": "each man's still in four turns at twice the street's size; the fight's stand, walk and aim at one to one"
   },
   "record": "records/BOHEMIA_CHARACTER_EIGHT_THE_LOUD_COLOURS_COME_OFF_12_4_26.md"
- }
+ },
+  {"id": "staff5-the-cart-turns-to-the-gun-12-4", "kind": "ui", "lane": "staff 5", "sha": "eef6640d1", "made": "12/4", "draft": true, "title": "THE CAMP'S PEOPLE TURN THEIR CART TOWARD THE GUN, NOT JUST THE CLOSEST MAN", "said": "My staff are not optimized to be scared of ranged weapons. You know the guys pushing the carts and combat", "why": "A camp person now puts his cart between himself and what would hurt him first (a blade next to him, else the closest gun that can see him), every turn, and his body turns with it. You see it in the RUN tab in any fight with your camp in it: watch a cart man swing his cart toward the shooter.", "show": {"how": "image", "src": "../records/target/STAFF5_THE_CART_TURNS_TO_THE_GUN_12_4.webp"}, "before_after": {"before": "the cart faced the nearest man and only after a walk: with a pistol on him it faced the pistol 81 of 119 times; their shots on the camp hit 36.1%", "after": "the cart faces the pistol 117 of 117 times and turns every turn; their shots on the camp hit 32.4% (a wire cart barely stops a bullet)", "scale": "the demo on his phone upright, a road fight on day 15, Danny the scout with his shopping cart turned toward a thug's pistol"}, "stage": "stand_in", "record": "records/BOHEMIA_STAFF_FIVE_THE_CART_TURNS_TO_THE_GUN_12_4_26.md", "build": "BUILD 12/4zx - THE CART TURNS TO THE GUN"}
  ],
  "verdicts": [
   {
