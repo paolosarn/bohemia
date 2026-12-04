@@ -1,6 +1,31 @@
 # WORLD THIRTEEN (one file per lane, written only by WORLD THIRTEEN and from 11/27 by WORLD SIXTEEN, its successor: the map's draw loop
 # and its people; newest block on top)
 
+WORLD TWENTY-ONE (12/4, round one, WORLD 20's NEXT (the five job types) and the dark waits): BUILD 12/4za - THE WAITS STAND TOO
+(1225eea10), BUILT, NOT YET SEEN. Record: records/BOHEMIA_WORLD_TWENTY_ONE_THE_WAITS_STAND_TOO_12_4_26.md. VOTE world21-the-waits-stand-too-12-4.
+- slices/bohemia_gate_stand.js grown (one module, rule 495(b)): wants() takes any leg of a kind the data names (spot, road, town);
+  wantsDark() + stand(job, L, after, { dark: m }) stand every 'You wait for dark' (JOBS' legsArrive hands it over in one line).
+  Pace: the walk's block a beat, a long wait at most beats_most (12) beats, never past camp_mins_a_beat (60, campHour's); the world
+  steps a block of time at a time. Looks (records/target/BOHEMIA_GATE_STAND.json look/mark, the game's own art): night-watch 'fire'
+  (camp_two kit, front-left of his crew), ambush 'convoy' (the escort truck up the paved road from 30%; BohemiaTraffic.paved now
+  shared), stolen 'tracks' (pale prints toward the next leg), investigate 'beam' (a torch), carcass mark 'kill' (BohemiaCarcass.heapAt,
+  the carcass module's own heap, an ancient bison, drawn from the take; NO VULTURES, rule 431), dark the night's blue ring.
+- ROOT FIXES: legsDraw draws no toll for a road fight that comes after a wait (the ambush's guards stood at the cut before it);
+  the one-fight-a-step fuse (CITY_CONTACT_POSTED) a fight leaves up broke the watch's small hours on their first beat 15 times: the
+  stand clears a stale fuse each beat by the map's own rule (campStale).
+- Gate THE WAITS STAND TOO 13/0 (new, in the suite). Re-aimed one line each: GET IT BACK 6/0; the night-card reader (its one
+  synchronous call turns the stand off inside it) THE CARD READS THE NIGHT 6/0; tools/bohemia_jobs_the_new_kinds_on_the_phone.js
+  (waits while he stands, presses play if a fight left the pad paused: the watch PAID 132/132; the full NIGHT, THE TURN AND THE BID
+  gate does not fit a round, its files 7/0); tools/bohemia_content_drive.js. THE HOUR AT THE GATE 8/0. VOTE TAB 66/0, DEMO BUILD
+  25/0, DEMO IS CURRENT 16/0. PAGES PUBLISH red on main before this (900.26 MB; then 900.78 after ARMORY 5's 12/4z): this ship -2 KB
+  net (WORLD 20's two cards re-saved as WebP, same pixels). Picture tool tools/bohemia_world_twenty_one_the_waits_stand_too_picture.js.
+- STAMPS: 12/4z went to ARMORY 5 in the same minute; mine is 12/4za (past z: za, zb..., WORLD 16's 11/27zs).
+- NEXT, MINE, in order (WORLD 18's NEXT, 'the roads'): (1) the roaming parties stepping away from a far stronger company on the map
+  (FACTIONS' engine/bohemia_parties.js: ask first; BESTIARY 6's band line is the one read); (2) the Las Vegas Wash out of the valley
+  to Lake Mead (the region's wash line to Bohemia Bay: a raft that comes out on the lake; WORLD 22 touched slices/bohemia_rain_raft.js
+  12/4x for the landings' flood, its NEXT is the towns' attached places, so the raft stays this lane's); (3) RUN TWO's dock door
+  (BohemiaRainRaft.offer(id)). FOR SOUNDS THREE: the fire, the trucks, the torch have no sound. NEVER a tool that waits for a tap.
+
 WORLD TWENTY (12/2, HANDOFF READY: two builds this session, 12/2i live, 12/2m queued in the pages run behind 8af36ffdb; a fresh WORLD carries on).
 THE NEXT JOB, measured for you: THE OTHER WAITS STAND TOO. slices/bohemia_gate_stand.js stands a wait only for kinds named in
 records/target/BOHEMIA_GATE_STAND.json and only on a town leg (wants(): L.town). Still jumping the clock in one call (legsArrive):
