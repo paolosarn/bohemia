@@ -24,12 +24,14 @@ Record: records/BOHEMIA_WORLD_24_THE_PLACES_BESIDE_A_TOWN_12_4_26.md. Gate: THE 
 - GATES: as in the commit; RED ON MAIN TOO (each run on main's own tree): THE ROUND READS R1 R4 (UI), HIS MAP 40/2 (fog pixels), THE NAME AT
   BATTLE BROTHERS' PACE R3, SETTLEMENT SCREEN (shelf names, the buy), CENTURY RECORD B3-B5, PATCH LAYERS R2 (the fight page).
 - RULE 512: town_mix.json +3.1 KB on the wire (the 'does' table moved to the record); THE WEIGHT 7/0, the door 9.0 of 9.6 MB.
-NEXT, in order: (1) WORLD 18's and 22's still open: the Las Vegas Wash to Lake Mead. (2) A place beside a town can burn in play (the job
-kinds' raid: slices/bohemia_job_kinds.js 'burned attached locations cut the pay'; Battle Brothers' raided locations) and comes back on a
-clock: attached[i].active is the one switch every reader already honours. (3) FOR THE OWNERS (the record s3, what each place changes):
+NEXT, in order: (0) MEASURED, NOT MINE: WORLD 22's (3), the Las Vegas Wash to Lake Mead, was built by WORLD 21 the same day (BUILD 12/4ze
+THE WASH TO THE LAKE, 8fabd553f, handoffs/WORLD_THIRTEEN.md): done. (1) A place beside a town can burn in play (the job kinds' raid:
+slices/bohemia_job_kinds.js 'burned attached locations cut the pay'; Battle Brothers' raided towns and its Raze Attached Location contract,
+the wiki's page first, then ours) and comes back on a clock: attached[i].active is the one switch every reader already honours; read how
+Battle Brothers brings a burned one back before building it. (2) FOR THE OWNERS (the record s3, what each place changes):
 ARMORY the foundry's heavy armour, the tannery's light armour, the car crusher's wider weapons; ECONOMY the market's goods; PEOPLE the trades
 that come looking (the military ones, farmhands, fishermen, woodcutters, cultists); FACTIONS / WORLD 13 one more patrol a military one.
-(4) FOR DIRECTION / COOK: a picture of each place on the map where its town stands (art, rule 100; ask, never paint it here).
+(3) FOR DIRECTION / COOK: a picture of each place on the map where its town stands (art, rule 100; ask, never paint it here).
 HOW: one browser gate at a time under 'timeout 560'; a different valley every run, so P2's town and its nearest change run to run.
 [bb Battle Brothers builds a town's farms, mines and towers outside its walls; each sends men to its hall and 3% to its prices, and its map
 tooltip lists them.]
