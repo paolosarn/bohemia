@@ -25403,7 +25403,29 @@
   {"id": "perks2-the-implant-perks-12-3", "kind": "verdict", "lane": "perks 2", "sha": "ca1ffb939", "made": "12/3", "draft": true, "title": "THE IMPLANT PERKS: EACH REAL PART BRINGS A PERK OR TWO. THEIR OWN BRANCH, ONE SLOT ON THE TREE, OR THE PART SHARPENS A PERK HE HAS?", "said": "lets try to see what sort of combination we can make. battle brothers has good pers too dont get me wrong. but i feel like were also going to have cyberware shit going on so we can add a perk or 2 to that type shit", "why": "Battle Brothers' tree stays the base, and each real part (the knee, the arm, the eye, the ear, the heart) brings perks that are what it really does, like a knee that never tires on the march. You see it on this card as phone mocks D, E and F, and in the game on the crew screen once a part is fitted; nothing is built until you pick, D if you say nothing.", "options": ["D, the part's own branch: fit it and its perks are his, no level point (7 perks)", "E, one slot on the tree the part fills, paid with a level point (5)", "F, the part sharpens a Battle Brothers perk he already took (5 pairs)"], "show": {"how": "image", "src": "../records/target/perks2_the_implant_perks_12_3/the_implant_perks.webp",
     "first": "../records/target/vote_first/perks2-the-implant-perks-12-3.webp",
     "firstAt": [860, 256, 780, 1688]
-   }, "before_after": {"before": "no implant gives a perk; the base tree is Battle Brothers' (and from this build every perk on it does something)", "after": "D: 7 perks in the parts' own branch, no point, each wakes when learned; E: a row 8 with one slot, a point; F: 5 Battle Brothers perks sharpened by a part", "scale": "his phone upright (390 x 844); mocks with our own perk icons, the fight's own sheets and our own line drawings of the real parts"}, "record": "records/BOHEMIA_PERKS_TWO_EVERY_PERK_DOES_SOMETHING_AND_THE_IMPLANT_CARD_12_3_26.md"}
+   }, "before_after": {"before": "no implant gives a perk; the base tree is Battle Brothers' (and from this build every perk on it does something)", "after": "D: 7 perks in the parts' own branch, no point, each wakes when learned; E: a row 8 with one slot, a point; F: 5 Battle Brothers perks sharpened by a part", "scale": "his phone upright (390 x 844); mocks with our own perk icons, the fight's own sheets and our own line drawings of the real parts"}, "record": "records/BOHEMIA_PERKS_TWO_EVERY_PERK_DOES_SOMETHING_AND_THE_IMPLANT_CARD_12_3_26.md"},
+  {
+   "id": "bosses-the-soil-his-own-body-12-4",
+   "kind": "animation",
+   "lane": "bosses",
+   "sha": "9d0c21ea8",
+   "made": "12/4",
+   "draft": true,
+   "title": "THE SOIL HAS HIS OWN BODY NOW: THE OLD GREENKEEPER WITH THE SEVEN IRON AND THE FLAG ON HIS BACK",
+   "said": "improve on what we already have (rule 480): the 20th boss fought in a stranger's body from the crowd",
+   "why": "THE SOIL was a random tradesman from the crowd, and now he is his own man in the fight: grey comb-over, wraparound shades, an olive golf vest, his seven iron swinging and the red flag off the seventh green on his back, with his own face talking on his card. You see it in his FIGHT, after his sign turns up on the MAP once THE MIDWIFE is met.",
+   "stage": "stand_in",
+   "show": {
+    "how": "image",
+    "src": "../records/target/bosses_the_soil/VOTE_BOSS_SOIL.webp"
+   },
+   "before_after": {
+    "before": "main 7443f49fe: THE SOIL fought as person_trades_1, a tradesman from the crowd, and his card showed that stranger's face",
+    "after": "his own man (boss_soil_0): the seven iron in his fist, the pin's red flag across his back, a golf towel on his belt; his face on his card and in his fight",
+    "scale": "the FIGHT on a 390 x 844 phone, three times the pixels on the card"
+   },
+   "record": "records/BOHEMIA_BOSSES_THE_SOIL_HIS_OWN_BODY_12_4_26.md"
+  }
  ],
  "verdicts": [
   {
