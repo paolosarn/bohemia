@@ -1,0 +1,140 @@
+{
+ "door": {
+  "title": 3.26,
+  "front": 21.49,
+  "firstTown": 39.606
+ },
+ "start": {
+  "town": "Anarchists",
+  "at": [
+   50,
+   8
+  ],
+  "day": 1,
+  "min": 360,
+  "bat": null,
+  "men": 3,
+  "held": [],
+  "renown": {
+   "score": 0,
+   "band": {
+    "word": "NOBODY",
+    "at": 0,
+    "next": {
+     "at": 250,
+     "word": "SEEN AROUND"
+    }
+   }
+  },
+  "bar": null
+ },
+ "fights": [
+  {
+   "label": "to the job",
+   "bell": {
+    "them": 4,
+    "mine": 3,
+    "kinds": {
+     "brigand_thug": 4
+    }
+   },
+   "secs": 47.1,
+   "auto": {
+    "autoButton": "",
+    "result": {
+     "over": true,
+     "result": "won",
+     "theirsLeft": 0,
+     "mineUp": 3
+    }
+   }
+  },
+  {
+   "label": "to the job",
+   "bell": {
+    "them": 9,
+    "mine": 12,
+    "kinds": {
+     "brigand_thug": 8,
+     "lower_brigand_raider": 1
+    }
+   },
+   "secs": 243.9,
+   "auto": {
+    "autoButton": null,
+    "result": {
+     "over": false,
+     "result": null,
+     "theirsLeft": 9,
+     "mineUp": 12
+    }
+   }
+  }
+ ],
+ "toTheJob": {
+  "timeout": true,
+  "seen": [
+   "meet",
+   {
+    "fight": {
+     "them": 4,
+     "mine": 3,
+     "kinds": {
+      "brigand_thug": 4
+     }
+    }
+   },
+   {
+    "fight": {
+     "them": 9,
+     "mine": 12,
+     "kinds": {
+      "brigand_thug": 8,
+      "lower_brigand_raider": 1
+     }
+    }
+   }
+  ]
+ },
+ "afterJob": {
+  "town": null,
+  "at": [
+   50,
+   18
+  ],
+  "day": 1,
+  "min": 499,
+  "bat": null,
+  "men": 3,
+  "held": [],
+  "renown": {
+   "score": 35,
+   "band": {
+    "word": "NOBODY",
+    "at": 0,
+    "next": {
+     "at": 250,
+     "word": "SEEN AROUND"
+    }
+   }
+  },
+  "bar": null
+ },
+ "toNext": {
+  "arrived": "Church",
+  "seen": []
+ },
+ "perksOffered": [
+  [
+   "READS YOU",
+   "LEAVES A MARK",
+   "BUILT LIKE A DOOR",
+   "ALLEY CAT",
+   "CARGO POCKETS",
+   "KNOWS THE BLOCK",
+   "FIRST OUT THE DOOR",
+   "CATCH YOUR BREATH",
+   "STREET SCHOOL"
+  ]
+ ]
+}

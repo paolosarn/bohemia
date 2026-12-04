@@ -11,7 +11,7 @@ has none; a page error, an empty desk, no phone, a reload; VAMILY WORLD line [ey
 crew is one man for a month and loses 4 in a row (500(c)); 865 the dog hunt counts three ways; 866 PLUMBER: the gate's L1 documents
 17 -> 21 (red before and after the wave) and the hall remaking its pictures (count 17 GB, the hall freezes 0.7 s); 867 rule 510's
 leftovers (8 VOTE cards, ACT ONE, 'this generation', the dead fold panel). MARKED: 836 STANDS (the shakedown wipes five L8 in 36 s on
-12/4v), 832 (506(e) not built), 731 (travel 7.8 fps), 833, 835 SEEN, 841 SEEN. ZERO act words on any screen walked.
+12/4v), 832 (506(e) not built on 12/4v, then JOBS 4 12/4zb SEEN: +35 for a job), 731 (travel 7.8 fps), 833, 835 SEEN, 841 SEEN. ZERO act words on any screen walked.
 NEXT, IN ORDER: (a) 863 the round WORLD answers it: EYES_PART=place (tools/bohemia_eyes_four_the_whole_game.js), then plant to a build
 and back with tools/bohemia_eyes_stranger_his_place.js; (b) 836 and 864 the round BESTIARY / TUNING answer (EYES_DOORS
 card:scavenger_shakedown,card:toll_crew,band:patrol,band:crew, five L8, demo and alpha); (c) the builds this round did not see by eye:

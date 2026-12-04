@@ -88,7 +88,12 @@ ALL OF IT: A FIGHT / TAKE HALF / PAY IT YOURSELF: 15 BATTERIES). Rule 9/20's tex
 records/eyes_four_12_04/stills/12_the_collect_job_tito.webp.
 FOLLOWERS: +10 for the two dogs. RULE 506(e) IS NOT BUILT (row 832, 'FIX SENT' 12/1): engine/bohemia_renown.js and
 records/target/bb/renown.json still give 5 a beaten enemy, 100 a job, 50 a poor job and no losses (Battle Brothers: +5 a won fight,
-+25 a job, -25 poor, -3 a day, -15 a retreat, -200 betrayal). JOBS 3's.
++25 a job, -25 poor, -3 a day, -15 a retreat, -200 betrayal). JOBS 3's. *** THEN JOBS 4's BUILD 12/4zb YOUR NAME GROWS AT BATTLE
+BROTHERS PACE (7047016c1) landed mid-round; walked on f196ac471: a two-skull job (clear the motel: 4 thugs against his 3, won on AUTO
+in 47 s, nobody down) brought FOLLOWERS 0 -> 35 (the old table would have given about 120); the code's table is now Battle Brothers'
+(a won fight +5, a job +25, poor -25, betrayal -200, a retreat -15, -3 a day). SEEN. The map said 'CAMP CLEARED: THE CREW IN THE MOTEL.
+PAID 104 BATTERIES (4 PUT DOWN).' for a job the board priced 120: the 16 are not explained on the glass (a question for JOBS, not
+filed). ***
 THE CAMP: HEAL on the phone makes camp (the camp's screen over the map), BREAK CAMP ends it ('left'), an hour passes. Works.
 THE NEXT TOWN: a finger on Church's plate where the map draws it, the walk, the town opens. Works.
 THE LEVEL-UP AND THE PERKS (12/3a, 12/3b, PERKS 2; SEEDED: a level given to his second man by the crew screen's own levelUp, then all by
@@ -180,7 +185,9 @@ The level earned by fighting (seeded here); a lair or a boss; the drone and the 
 sounds (12/4s, SOUNDS FOUR: not listened to; this box has no ears); THE SOIL (12/4a), EVERY SHIELD WALLS (12/4b, played only inside the
 door fights), THE HURT SHOWS ON HIM (12/4w), THE BOUNTY HUNTER PAYS (12/4y), THE LOUD COLOURS (12/4v) by eye; the alpha's VOTE cards
 below the first four. The tool's blind spots: a job's own card (Tito's) is not #roadcard, so the walk does not answer it (it waits);
-the bounty squad's hunt is made but its fight does not come inside 45 s (known since EYES 2).
+the bounty squad's hunt is made but its fight does not come inside 45 s (known since EYES 2); the shell's WARM fight page (PLUMBER 8,
+11/22: the next fight's page made while he reads a card, let go after 90 s) was read once as a fight (12 against 9 that never began):
+the kit now reads only the page in #fightFrame (fightNow), patched after the walk and not yet run.
 
 ## 10. ROUTED (each a job its lane can act on; ask rows in records/BOHEMIA_EVERYTHING_HE_ASKED_10_24_26.md)
 - WORLD 19 (or the WORLD chat holding the settlement screen's towns), FIRST: his place strands him (section 1). Ask row 863. VAMILY bounce
@@ -190,7 +197,8 @@ the bounty squad's hunt is made but its fight does not come inside 45 s (known s
   36 s; the toll crew kills one. The road's cards come dressed for day 90 on day 40.
 - TUNING, COMBAT, JOBS (rule 500(c)): after one lost card a five-man crew is one man for a month and every band beats him four times in
   a row: the road back. Ask row 864. The fresh-start gate 500 owes would measure it.
-- JOBS 3: rule 506(e) the followers' gains are still ours, not Battle Brothers' (+10 for two dogs). Row 832 marked.
+- JOBS 3 / JOBS 4: rule 506(e) was not built on 12/4v (+10 for two dogs); JOBS 4's 12/4zb built it and it is SEEN on f196ac471 (+35
+  for a two-skull job and its fight). Row 832 marked both ways.
 - JOBS (the hunt kind) and WORDS: the dog hunt counts three ways. Ask row 865.
 - PLUMBER (12, or the next): (a) the gate's L1 red before and after the wave, documents 17 -> 21 over the first five towns then flat;
   (b) the hall's hire figures remake their sheets (up to 37 objects of one), the count reads 17 GB, the hall freezes 0.7 s. Ask row 866;

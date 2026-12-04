@@ -47,7 +47,7 @@ const PART = process.env.EYES_PART || 'town';
       return { marks: [...r.querySelectorAll('i.rk')].map(i => ({ k: i.dataset.k, lit: i.classList.contains('lit'), t: i.textContent.trim() })), round: window.__PHONE_ROUND ? JSON.parse(JSON.stringify(window.__PHONE_ROUND)) : null }; }).catch(() => null);
     /* the road on the way somewhere: a card (the stranger takes the last choice), a meet (ENGAGE), a fight (AUTO to its end) */
     const fightThrough = async (label) => {
-      const ff = await until(async () => { const f = k.fight(); return f && await f.evaluate(() => typeof FIGHT !== 'undefined' && !!FIGHT.S && !!FIGHT.S.board && FIGHT.S.units.length > 0).catch(() => false) ? f : null; }, 60000);
+      const ff = await until(async () => { const f = await k.fightNow(); return f && await f.evaluate(() => typeof FIGHT !== 'undefined' && !!FIGHT.S && !!FIGHT.S.board && FIGHT.S.units.length > 0).catch(() => false) ? f : null; }, 60000);
       if (!ff) return { fight: 'never came' };
       const bell = await ff.evaluate(() => { const S = FIGHT.S, th = S.units.filter(u => u.side === 'them'), me = S.units.filter(u => u.side === 'you'); const kinds = {}; th.forEach(u => { const kk = u.kind || u.type || u.id || '?'; kinds[kk] = (kinds[kk] || 0) + 1; }); return { them: th.length, mine: me.length, kinds }; }).catch(e => 'THREW ' + e);
       const S0 = await step(label + ': the fight at the bell', null, null, 0, async () => bell);
@@ -74,7 +74,7 @@ const PART = process.env.EYES_PART || 'town';
         if (st.road) { const b = await where(C(), '#roadcard button'); await step(label + ': a road card', null, null, 0, async () => ({ card: st.road, takes: b && b.t })); seen.push('card: ' + st.road.slice(0, 100)); if (b) { await tap(b); await wait(2500); } continue; }
         if (st.meet) { const e = await findText('button', 'ENGAGE|FIGHT'); await step(label + ': a meet card', null, null, 0, async () => ({ engage: e && e.t })); seen.push('meet'); if (e) await tap(e); else await C().evaluate(() => { try { MEET_DONE(true); } catch (e) {} }); await wait(3000);
           const r = await fightThrough(label); seen.push({ fight: r.bell }); await leaveEnd(label); continue; }
-        if (k.fight()) { const r = await fightThrough(label); seen.push({ fight: r.bell }); await leaveEnd(label); continue; }
+        if (await k.fightNow()) { const r = await fightThrough(label); seen.push({ fight: r.bell }); await leaveEnd(label); continue; }
         if (!st.going) return { stopped: true, seen };
         await wait(1000); }
       return { timeout: true, seen }; };

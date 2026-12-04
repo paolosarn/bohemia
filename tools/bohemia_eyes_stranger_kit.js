@@ -55,6 +55,9 @@ async function open(o) {
   const until = async (fn, ms) => { const t0 = Date.now(); while (Date.now() - t0 < ms) { try { const v = await fn(); if (v) return v; } catch (e) {} await wait(300); } return null; };
   const byUrl = (re) => page.frames().find(f => re.test(f.url())) || null;
   const city = () => byUrl(/BOHEMIA_CITY_WORLD/), fight = () => byUrl(/BOHEMIA_FIGHT\.html/), roster = () => byUrl(/ROSTER_SCREEN/), spoils = () => byUrl(/SPOILS_SCREEN/);
+  /* the fight he is IN is the page in #fightFrame; the shell keeps a WARM fight page for the next fight (PLUMBER 8 11/22,
+     __THE_FIGHT_IS_READ_WHILE_HE_READS_THE_CARD__, let go after 90 s) which fight() also finds: never read that one as a fight */
+  const fightNow = async () => { try { const h = await page.$('#fightFrame'); return h ? await h.contentFrame() : null; } catch (e) { return null; } };
   const box = async (f) => { if (f === page.mainFrame()) return { x: 0, y: 0 }; const h = await f.frameElement(); return h ? h.boundingBox() : null; };
   const settle = async () => { const c = city(); if (!c) return null; const h = await c.$('#settleFrame'); if (!h) return null; const f = await h.contentFrame(); const b = await h.boundingBox(); return f && b ? { f, b } : null; };
   /* a real touch at the middle of the last visible element matching sel (and its text re) in frame f */
@@ -127,7 +130,7 @@ async function open(o) {
     times.firstTown = (Date.now() - t) / 1000; log('the door: title', times.title, 's, front', times.front, 's, the first town', times.firstTown, 's', inGame ? '' : '(NEVER)');
     if (!inGame) trouble.push({ kind: 'NO ANSWER', at: 'the door: never reached the first town' }); save(); return { inGame: !!inGame, times }; };
   const finish = async () => { save(); try { await browser.close(); } catch (e) {} return { steps, errs, trouble, acts }; };
-  return { page, ctx, cdp, browser, log, wait, until, city, fight, roster, spoils, settle, box, where, findText, tap, tapIn, glass, oneAct, span, meter, mem, shot, step, note, save, door, finish,
+  return { page, ctx, cdp, browser, log, wait, until, city, fight, fightNow, roster, spoils, settle, box, where, findText, tap, tapIn, glass, oneAct, span, meter, mem, shot, step, note, save, door, finish,
     steps, errs, trouble, acts, out };
 }
 module.exports = { open, ACTS_RE, VIS, METER };
