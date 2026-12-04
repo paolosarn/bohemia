@@ -1,5 +1,27 @@
 # COOK FIVE (one file per lane, written only by COOK FIVE, and from 11/20 by COOK SIX, which carries its list; newest block on top)
 
+COOK FIVE (cook-eight-01gkdyuw): 12/4 LATEST -- COOK EIGHT, carrying COOK FIVE's list after COOK SEVEN -- BUILD 12/4zzi - THE SHOPS READ, SIX OF FOURTEEN TOWNS BUILT (dd0fda3ba), THE OTHER EIGHT DRAWING, NOT YET SEEN (rules 503, 510(g), 480(b), 482, 495, 441; COOK SEVEN's NEXT, RULE 503 THE SHOPS (1)).
+THE SHOPS READ (tools/bohemia_cook8_the_shops_read_12_4_26.py): every shop's front by shape, never text: GUNS a rifle black on bone (its scope's red dot lit at night), ammo
+cans, a rifle rack; ARMOUR a plate carrier and helmet, a dummy in a vest, riot shields; DOCTOR a pharmacy-green cross in a lightbox, a gurney, oxygen, a salvaged scanner
+ring cabled to car batteries; BARBER crossed scissors, the striped pole, the chair on the walk; BAR a neon cocktail glass half dead, kegs, stools; 510(g) solar panels, whip
+antennas, hubcap dishes on the shop roofs. THE KENNEL (box 'dogs') and THE YARD (box 'train', the screen's own half-built YARD) placed against every walk check in BOTH
+compositions (records/target/cook_town_screens/cook8/spots.json): kennels Anarchists, Homeless, Trades; yards Caravans, Remnants (a training corner upright). NO ROOM upright
+at Cartel, Mob, Network (their open yard is all taps): no yard there yet. The upright is BUILT ONCE and drawn three ways (plain, phone right, phone left), every night rendered.
+SHIPPED (dd0fda3ba): Blues, Church, Colorful, Custom, Reds, Volunteers, all eight pictures each. VOTE cook8-the-shops-read-12-4 (66/0). Record:
+records/BOHEMIA_COOK_EIGHT_THE_SHOPS_READ_12_4_26.md. Gates before -> after: TALL AND WIDE 10/1 -> 10/1 (old Blues), SCREEN ITS OWN 8/0, UNDER THE PHONE 22/0, ONE PICTURE
+11/2 -> 11/2 (old P1), PAGES 30/0 (897 MB; 1.97 MB of COOK TWO's unloaded review sheets moved off the site). Fixed at the root on the way: the glide tool's main (2060
+frame), RUN FIVE's side ship (a side drawn by day ships).
+*** IN FLIGHT (this session's renders, /tmp/claude-0/s/613627686738/scratchpad/t/chain_c.sh): wide Homeless Mob Network Remnants Trades; tall Anarchists Caravans Homeless Mob
+Network Remnants Trades; then Cartel alone with --simplify --no-denoise (13.6 GB, killed twice). Renders land in records/target/cook_town_screens/cook8/{wide,tall}/ (png
+local). IF THIS SESSION ENDS FIRST: re-run them (/tmp/v: python3.11 -m venv /tmp/v && /tmp/v/bin/pip install bpy==4.2.0 numpy pillow scipy), then
+python3 tools/bohemia_cook8_the_shops_read_12_4_26.py ship <towns>; sheet <base> cook8-the-kennel-and-the-yard-12-4; NEVER a browser gate while a town draws (memory).
+*** NEXT ON THIS LANE (480(b)): finish the eight; the frame walk's town step before and now (owed); then the Cartel/Mob/Network upright re-lay so their yards fit; then
+COOK SEVEN's list (battery farm, campus, city hall, ... water plant; ARMORY 3's new guns).
+*** FOR RUN TWO: 'dogs' and 'train' boxes and doors are in towns[name].wide/.tall/.tall_left/.tall_right; ORDER and RL leave them out (nothing changes on screen until wired).
+*** FOR WORLD: no town rolls dogs (records/target/bb/town_mix.json: kennels are Battle Brothers' small and medium forts); kennels are drawn at Anarchists, Homeless, Trades.
+[bb Battle Brothers' town screen: every building's trade reads at a glance, the weaponsmith's racks, the armourer's mannequins, the temple's steeple, the kennel's runs]
+[analog horror: a red dot on a rifle's scope still on at night with nobody holding it; a dummy with a television for a head, snow on its screen; a camera whose red eye watches empty runs]
+
 COOK FIVE (cook-seven-01gkdyuu): 12/2 LATEST -- COOK SEVEN, carrying COOK FIVE's list after COOK SIX -- BUILD 12/2d - THE BALLPARK, BUILT (2fbf03a64), NOT YET SEEN (rules 480(b), 480(c), 482, 495, 503; rules 461, 441, 416, 451(a); ask row 723).
 THE BALLPARK (COMBAT FOUR's, its 'FOR COOK (SIX)'; the tenth of the 27 stand-in insides): all 162 pieces of the_concourse and 170 of the_clubhouse were stand-ins. Now
 slices/fight_ground/ballpark/ holds ballpark_art.json (the concourse's sticky concrete, 260 cups; 20 cells; all 18 names), 18 pieces (the stands, store, lockers and cages a

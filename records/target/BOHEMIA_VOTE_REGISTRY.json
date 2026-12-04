@@ -25750,7 +25750,51 @@
    "scale": "his still in four turns at twice the street's size; the fight's stand, walk and aim and his two map cells at one to one"
   },
   "record": "records/BOHEMIA_CHARACTER_EIGHT_THE_LOUD_COLOURS_COME_OFF_12_4_26.md"
- }
+ },
+  {
+   "id": "cook8-the-shops-read-12-4",
+   "kind": "tile",
+   "lane": "cook 8",
+   "sha": "dd0fda3ba",
+   "made": "12/4",
+   "draft": true,
+   "said": "Not all of them have armory. Not all of them have weapons. There's a mix. That's why you want to go explore.",
+   "stage": "made_from",
+   "golden": "arena2-the-pit-is-a-pit-11-7",
+   "title": "EVERY SHOP IN A TOWN READS WHAT IT IS: THE RIFLE OVER THE GUN SHOP, THE GREEN CROSS, THE SCISSORS AND THE BARBER POLE",
+   "why": "Every shop in a town used to be the same storefront; now each shows what it sells by its shape: a rifle over the gun shop, a vest and helmet over the armour shop, a green cross over the doctor, scissors and a striped pole at the barber, a neon cocktail glass at the bar, with solar panels and dishes on the roofs. You see it in any town in the RUN tab, upright and on its side, day and night (six towns now, the other eight next).",
+   "options": [
+    "A, yes, I can tell the shops apart",
+    "B, close, change something (say what)",
+    "C, no, not like this"
+   ],
+   "show": {
+    "how": "image",
+    "src": "../records/target/COOK8_THE_SHOPS_READ_12_04.webp",
+    "first": "../records/target/vote_first/cook8-the-shops-read-12-4.webp",
+    "firstAt": [
+     820,
+     1866,
+     390,
+     792
+    ]
+   },
+   "before_after": {
+    "before": "main: every shop of a town the same storefront (Church: five copies of one block); no kennel, no yard in any town",
+    "after": "every shop its own sign by shape and its props at the door, the salvage on the roofs; kennels and yards where they fit both ways",
+    "scale": "four towns side on, the town frame, before and now; Church upright for the phone on the right, before and now"
+   },
+   "twin": {
+    "src": "../records/target/vote/cook8_church_before_12_4.webp",
+    "diffs": [
+     "THE SHOPS ARE NOT ONE STOREFRONT: a rifle, a vest, a green cross, scissors and a cocktail glass hang over their doors.",
+     "EACH SHOP HAS ITS THINGS AT THE DOOR: ammo cans and a gun rack, a dummy in a vest, a gurney and a scanner ring, a barber chair and pole, kegs and stools.",
+     "THE ROOFS CARRY SALVAGED TECH: solar panels on frames, a whip antenna, a hubcap dish, a cable down the corner."
+    ]
+   },
+   "record": "records/BOHEMIA_COOK_EIGHT_THE_SHOPS_READ_12_4_26.md",
+   "build": "BUILD 12/4z - THE SHOPS READ"
+  }
  ],
  "verdicts": [
   {
