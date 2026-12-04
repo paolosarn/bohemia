@@ -1,4 +1,4 @@
-# ARMORY 5 (12/4/26): THE CHAMPION'S ONE NAMED PIECE (BUILD 12/4z)
+# ARMORY 5 (12/4/26): THE CHAMPION'S ONE NAMED PIECE (BUILD 12/4z), AND HIS NAMED GUN IS HIS OWN GUN (BUILD 12/4zd)
 
 The coordinator's round for ARMORY FIVE B: "do ARMORY 4's NEXT, in order, at full effort: the champion's named piece first, then the
 guns" (VAMILY rules 480, 482, 495, 499(h) Battle Brothers first, 503, 510). Rule 510 (one act, the nation game later) changes nothing in
@@ -108,3 +108,48 @@ PROOF:
 
 [bb Battle Brothers' champion carries ONE named piece, rolled by his own page; the rest of his kit plain]
 [analog horror: The Safe Deposit's box numbers still stamped on the plates, a few of the little doors still hanging open]
+
+## PART THREE (BUILD 12/4zd): THEN THE GUNS. A CHAMPION'S NAMED GUN IS HIS OWN GUN, AND EVERY NAMED WEAPON DRAWS AS ITSELF
+The coordinator's order, second half: "then the guns". The two gun items left on this lane's NEXT were MEASURED ALREADY BUILT (ARMORY 3
+round two: his own drone's cross is lit before he sends it, armory3_cross_lit.jpg; the burst's aim lists each round's chance, aimPress
+in slices/BOHEMIA_FIGHT.html), so the round went to what was wrong with the guns already in the game (rule 482).
+BATTLE BROTHERS: a named piece is its plain piece made better (bb_all/1403 Named Weapons; bb_all/1357 the Named Handgonne is a handgonne).
+MEASURED BEFORE (the fight in node, 600 champions over every gun-carrying kind, and every gun row through champNamed):
+- champNamed matched the FAMILY only, and in our game a pistol is a dagger row that shoots (rule 120(a), ours.pistol_shot.by_row: 16 of
+  18 dagger rows). The two left out were ARMORY 3's named daggers, The Last Tip and The Eviction Notice: so 25 of 600 gun champions had
+  their pistol swapped for a melee knife (ranged true -> false). Every SMG went the same way; the Ranch AR, the Kalash and the Belt-Fed
+  became The Notary (a bolt rifle: no burst, no belt); the Rocket Launcher became The Last Call (a shotgun); the Charge Drone became The
+  Bad Check (thrown bottles). 15 gun rows handed another kind of weapon.
+- All 29 champions' named weapons drew as a PIPE in the stash, the shop, the end screen and the champion's prize picture: their name holds
+  no object word and the picture is found by the name (slices/bohemia_ui_materials.js objOf). The icon cache was keyed by id and name, so a
+  piece once drawn without its grip stayed a pipe.
+WHERE EACH CAUSE WAS (rule 495), WHAT SHIPPED:
+- tools/bohemia_armory.py: a NAMED piece of a row that is a pistol is a pistol (its base's shot in ours.pistol_shot.by_row, the same as
+  every dagger row): The Last Tip is a dealer's derringer, The Eviction Notice a long pistol (their lines and stories reworded, draft).
+  'draws' on a named piece made from an armory piece (The Fire Sale draws as the Kalash).
+- records/target/bb/armory.json: seven named guns, each HIS OWN GUN made better (named_of; durability +40%, a third lighter, the shot 10
+  surer, the damage his gun's, rule 489(d)): The Pawn Ticket (snub revolver), The Payday Loan (box SMG, burst), The Margin Call (Ranch AR,
+  semi), The Fire Sale (Kalash, burst), The Closing Bell (belt-fed), The Bailout (rocket launcher), The Overdraft (charge drone). Priced by
+  ECONOMY's own tool (tools/bohemia_economy_prize_worth.js: 54 to 452 batteries).
+- slices/BOHEMIA_FIGHT.html champNamed: the champion's named piece of HIS weapon: the same family and grip, a gun if his is a gun, the same
+  way of firing (a burst stays a burst, a belt a belt, a launcher a launcher, a drone a drone; a single shot and a semi are one way); his
+  own plain piece's first, then the same fire, then the same way; none, and the roll falls to his armour or helmet (the throwaway tube, the
+  scout drone). A named pistol is put in his hand as a pistol (pistolShot), loaded as one. champNamed on FIGHT._t for the gate.
+- slices/bohemia_ui_materials.js: objOf: a named piece is drawn as the armory piece it was made from (draws), else the object its class
+  and grip make it (the same O1/O2/OBJ_CLASS the plain pieces use, hoisted to one place); the icon cache keyed by the object and the wear
+  drawn. The items that carry the facts: itemFromRow, the shop's weaponItem (slices/BOHEMIA_SETTLEMENT_SCREEN.html), the crew screen's
+  itemOf (engine/bohemia_roster.js), the champion's prize (engine/bohemia_champion.js prizeOf: hands, draws) and both prize pictures
+  (the fight's champPic, the phone card's, slices/bohemia_phone.js).
+MEASURED AFTER: 600 gun champions, 0 handed another kind of weapon; every one of 57 guns meets a named piece that fires as it does (none
+only for the throwaway tube); all 29 named weapons draw as their object (The Headliner a blade, The Fire Sale a Kalash, The Bailout a
+launcher, The Last Tip a pistol).
+PROOF: THE GUNS GROW UP 38/0 (NEW: A CHAMPION'S NAMED GUN IS HIS OWN KIND, every gun through the fight's own champNamed, every dagger row a
+pistol; PLANTED: the old family-only match swaps 15 guns and reads red; EACH ITS OWN LOOK IN HAND now 41 pieces); EVERY ITEM HAS AN ICON
+10/0; A CHAMPION READS 10/0; THE NEW GUNS PRICED 7/0; THE SHELF READS THE TOWN 10/0; ENGINE SYNC zero drift; prize worth --check clean.
+Main's own reds, the same with this stashed: A TWO-HANDER WEARS ITS OWN NAME T3/T4, THE PRIZES ARE WORTH THE BLOOD W4 (THE BATTERY TABLE:
+a CITY_WORLD copy, 'var AMOUNT', moved by another lane), MARKET PACK ART w_pistol.
+VOTE card armory5-the-named-guns-12-4: records/target/ARMORY5_THE_NAMED_GUNS_12_4.webp (tools/bohemia_armory5_the_named_guns_card_12_4_26.js).
+ROUTED: WORDS the seven guns' names and stories and the two reworded daggers (draft); ECONOMY the seven prices (its tool's, unchanged rule);
+COOK own icons and models for the named pieces (they draw as their plain piece now, in the named piece's glint).
+[bb a named piece is its plain piece made better: the Named Handgonne is still a handgonne]
+[analog horror: The Pawn Ticket still has the pawn shop's paper tag tied to the trigger guard, the number faded]

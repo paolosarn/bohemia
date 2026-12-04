@@ -93,7 +93,8 @@ for i, x in enumerate(a['icons']):
     d.text((X + 100, Y + 4), x['name'].upper(), fill=(232, 222, 200), font=F)
     d.text((X + 100, Y + 34), kind + '  ' + nums, fill=(224, 160, 64), font=f)
     d.text((X + 100, Y + 56), "BB: " + (x['bb'] or '').upper()[:28], fill=(140, 130, 112), font=f)
-sheet.save(a['out'], 'WEBP', quality=80, method=6)
+sheet = sheet.resize((1200, int(sheet.height * 1200 / sheet.width)), Image.LANCZOS)   # the published site is at its ceiling: 1200 wide reads on his phone
+sheet.save(a['out'], 'WEBP', quality=72, method=6)
 first = Image.open(shots[2]['file'] if n > 2 else shots[0]['file']).convert('RGB').resize((W, H))
 first.save(a['first'], 'WEBP', quality=88, method=6)
 print(json.dumps({'sheet': [sheet.width, sheet.height]}))

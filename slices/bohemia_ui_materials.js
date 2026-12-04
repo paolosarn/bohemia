@@ -491,19 +491,19 @@
     if (kind === 'shield' || kind === 'shields') return dur < 40 ? 'a car door' : 'a riot shield';
     return dur < 40 ? 'a work jacket' : dur < 100 ? 'a padded vest' : dur < 180 ? 'a plate carrier' : 'full riot armour';
   }
+  var O1 = { axe: 'hatchet', hammer: 'framing hammer' }, O2 = { sword: 'claymore', cleaver: 'ditch blade', flail: 'tow chain', mace: 'sledge', hammer: 'sledge', axe: 'fire axe', spear: 'pole hook', polearm: 'pole hook' };   /* the object a weapon's class and grip make it (itemFromRow; objOf's fallback) */
   var ARMOUR_NAMES = null;   /* RUN TWO __THE_SHOP_SAYS_WHAT_IT_DOES__ */
   try { if (typeof fetch === 'function') fetch('../records/target/bb/armour_names.json').then(function (r) { return r.json(); }).then(function (j) { ARMOUR_NAMES = j; }).catch(function () {}); } catch (e) {}
   function itemFromRow(kind, row, all) {
     if (kind === 'weapon') {
       /* RUN TWO __A_TWO_HANDER_WEARS_ITS_OWN_NAME__ (rule 194): mirrors the market's rule, a two-hander in a class that holds both is a
          'two-hand' one, ranked among its own kind (the object it draws is the same thing, so its icon is unchanged) */
-      if (row.armory) return { id: row.id, kind: 'weapon', name: row.armory.name, named: !!row.armory.named };   /* ARMORY 3: a named prize is drawn whole, never worn (qualOf) */   /* __THE_ARMORY__ (rule 302): the valley's own piece, its own name and its own drawn object */
+      if (row.armory) return { id: row.id, kind: 'weapon', name: row.armory.name, named: !!row.armory.named, cls: row['class'], hands: row.hands ? row.hands | 0 : (/^(bow|crossbow|firearm)$/.test(row['class']) ? 2 : 1), draws: row.armory.draws || null };   /* ARMORY 5: a named piece's picture is its plain piece's object (objOf) */   /* ARMORY 3: a named prize is drawn whole, never worn (qualOf) */   /* __THE_ARMORY__ (rule 302): the valley's own piece, its own name and its own drawn object */
       var hd = function (x) { return x.hands ? x.hands | 0 : (/^(bow|crossbow|firearm)$/.test(x['class']) ? 2 : 1); }, h = hd(row), rows = (all || [row]).filter(function (x) { return !x.armory; });
       var mixed = rows.some(function (x) { return x['class'] === row['class'] && hd(x) === 1; }) && rows.some(function (x) { return x['class'] === row['class'] && hd(x) === 2; });
       var c = OBJ_CLASS[row['class']] || 'pipe', same = rows.filter(function (x) { return x['class'] === row['class'] && hd(x) === h; }).sort(function (a, b) { return a.value - b.value; });
       var q = same.indexOf(row) / Math.max(1, same.length - 1);
       /* FIXES 11/9 (ask row 537, rule 424(c), EYES 11/8: a 'solid two-hand machete' on the one-hand machete's picture). A weapon is called by the OBJECT THE FIGHT DRAWS (slices/rig_melee/rig_melee.json by_class and two_by_class, WEAPONS 11/7): a two-handed sword is the claymore, a two-handed cleaver the ditch blade, a two-handed chain the tow chain, a two-handed mace or hammer the sledge, a two-handed spear the pole hook, a one-handed axe the hatchet, a one-handed hammer or pick the framing hammer. 'two-hand' is left only where no second object exists. The gate THE FOURTEEN EYES FOUND F537 holds every copy of this table to the fight's. */
-      var O1 = { axe: 'hatchet', hammer: 'framing hammer' }, O2 = { sword: 'claymore', cleaver: 'ditch blade', flail: 'tow chain', mace: 'sledge', hammer: 'sledge', axe: 'fire axe', spear: 'pole hook', polearm: 'pole hook' };
       var ow = h === 2 ? (O2[row['class']] || ((mixed ? 'two-hand ' : '') + c)) : (O1[row['class']] || c);
       return { id: row.id, kind: 'weapon', name: (q < .34 ? 'beat-up ' : q < .67 ? 'solid ' : 'good ') + ow };
     }
@@ -536,6 +536,12 @@
     for (var i = OBJECTS.length - 1; i >= 0; i--) if (n.indexOf(OBJECTS[i]) >= 0) {
       /* 'riot helmet' is inside 'full riot helm'... the longest match wins */
       var best = OBJECTS[i]; OBJECTS.forEach(function (o) { if (n.indexOf(o) >= 0 && o.length > best.length) best = o; }); return best; }
+    /* ARMORY 5 (12/4): a NAMED piece's own name holds no object (The Headliner, The Fire Sale): it is drawn as the piece it was made
+       from: the armory's own object it names (draws: a Kalash, a belt-fed), else the object its class and grip make it (a two-handed
+       mace a sledge, a crossbow a rifle). Measured before: all 29 champions' named weapons drew as a pipe in the stash, the shop and
+       the champion's prize picture */
+    if (item.kind === 'weapon' && item.draws && OBJECTS.indexOf(item.draws) >= 0) return item.draws;
+    if (item.kind === 'weapon' && item.cls) { var o = (item.hands | 0) === 2 ? O2[item.cls] : O1[item.cls]; if (!o || OBJECTS.indexOf(o) < 0) o = OBJ_CLASS[item.cls]; if (o) return o; }
     return item.kind === 'head' ? 'hard hat' : item.kind === 'body' ? 'work jacket' : item.kind === 'shield' ? 'car door' : 'pipe';
   }
   function qualOf(item) { if (item && item.named) return 2; var n = String(item.name || '').toLowerCase(); return /beat-up|rag |work jacket|car door/.test(n) ? 0 : /good|full /.test(n) ? 2 : 1; }
@@ -549,7 +555,7 @@
   function itemIcon(item, cssPx) { var c = itemIcon0(item, cssPx); try { if (item && item.id && c && c.dataset && !c.dataset.id) c.dataset.id = item.id; } catch (e) {} return c; }
   function itemIcon0(item, cssPx) {
     cssPx = cssPx || 44;
-    var key = item.id + '|' + item.name + '|' + cssPx;
+    var key = item.id + '|' + item.name + '|' + cssPx + '|' + objOf(item) + '|' + qualOf(item);   /* ARMORY 5: the object and the wear drawn are the key (a piece first drawn without its grip was kept as a pipe) */
     if (ICON_CACHE[key]) { var cc = document.createElement('canvas'); cc.width = ICON_CACHE[key].width; cc.height = ICON_CACHE[key].height; cc.getContext('2d').drawImage(ICON_CACHE[key], 0, 0);
       cc.dataset.obj = ICON_CACHE[key].dataset.obj; cc.dataset.q = ICON_CACHE[key].dataset.q; styleIcon(cc, cssPx); return cc; }
     var N = 22, G = [], i, j;

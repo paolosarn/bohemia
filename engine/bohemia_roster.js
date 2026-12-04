@@ -124,7 +124,7 @@
       /* FIXES 11/9 (ask row 529, EYES 11/8: the pistol read 'dmg 15-35' on its line and 30-45 on its card): the line is the damage the
          fight rolls (a pistol's is the shot it fires, ours.pistol_shot), never its unused dagger row's */
       var f = fightWeapon(id) || r;
-      return { id: r.id, kind: 'weapon', cls: r['class'], name: c, was: r.name, price: priceOf(r.value), hands: handsOfRow(r),
+      return { id: r.id, kind: 'weapon', cls: r['class'], name: c, was: r.name, price: priceOf(r.value), hands: handsOfRow(r), draws: (r.armory && r.armory.draws) || null, named: !!(r.armory && r.armory.named),   /* ARMORY 5: a named piece's picture */
         nums: 'dmg ' + f.damage_min + '-' + f.damage_max + (f.range_max ? '  reach ' + f.range_max : '') };
     }
     var list = kind === 'head' ? D.armor.head : kind === 'shield' ? D.armor.shields : D.armor.body, a = null;

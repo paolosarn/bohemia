@@ -192,7 +192,8 @@
     "worn_pump_shotgun",
     "double_shotgun",
     "named_machinist_pipe",
-    "champ_firearm"
+    "champ_firearm",
+    "champ_rocket"
    ],
    "sha1": "a6477d2363848dd40220d37e5fc581253a9c93f9",
    "hands": 2
@@ -224,7 +225,10 @@
     "worn_night_sight_ar",
     "worn_scoped_deer_rifle",
     "named_ground_glass",
-    "champ_crossbow"
+    "champ_crossbow",
+    "champ_ar",
+    "champ_auto",
+    "champ_belt"
    ],
    "sha1": "c49629ee2815fe28f8a0630cff6bdd865d257fc7",
    "hands": 2
@@ -360,7 +364,8 @@
     "worn_charge_drone",
     "worn_scout_drone",
     "champ_throwing_1",
-    "champ_throwing_2"
+    "champ_throwing_2",
+    "champ_drone"
    ],
    "sha1": "b38a5f5c3ebe523f2bffa266f9a4e2d043cc13a6",
    "hands": 1,
@@ -1991,7 +1996,9 @@
     "named_pearl_six",
     "champ_dagger_1",
     "champ_dagger_2",
-    "worn_snub_revolver"
+    "worn_snub_revolver",
+    "champ_pistol",
+    "champ_smg"
    ],
    "sha1": "6c879bb22832be3078f6ba1f7528002b53e05650",
    "hand_grow": "1.35 over real about the grip, WEAPONS 11/7 rule 426(c): what his fist leaves showing reads its real length (the pistol a forearm's)",

@@ -712,7 +712,7 @@ function weaponItem(r){
   var hands = handsOfRow(r), f = shotOf(r);   /* FIXES 11/9 (row 529): the numbers the fight rolls */
   /* __THE_ARMORY__ (ARMORY, rule 302, Paolo 11/2: 'more weapons'): a piece of the valley's own (records/target/bb/armory.json) wears
      its own name and line (draft:true) and is never counted in a class's beat-up/solid/good ranking, so no old name moves */
-  if(r.armory) return {id:r.id, kind:'weapon', cls:r['class'], name:r.armory.name, was:r.name, price:priceOf(r.value), own:true, hands:hands,
+  if(r.armory) return {id:r.id, kind:'weapon', cls:r['class'], name:r.armory.name, was:r.name, price:priceOf(r.value), own:true, hands:hands, draws:r.armory.draws || null, named:!!r.armory.named,   /* ARMORY 5: a named piece's picture is its plain piece's */
     line:(hands === 2 ? 'Takes both hands, no shield with it. ' : '') + r.armory.line,
     nums:'dmg '+f.damage_min+'-'+f.damage_max+(f.armor_damage_pct!=null?'  vs armour '+f.armor_damage_pct+'%':'')+(f.range_max?'  reach '+f.range_max:'')+(hands === 2 ? '  2 hands' : '')};
   var c = CLASSNAME[r['class']] || r['class'], same = BB.weapons.filter(function(x){ return !x.armory && x['class'] === r['class'] && handsOfRow(x) === hands; }).sort(function(a,b){ return a.value-b.value; });

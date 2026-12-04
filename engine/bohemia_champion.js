@@ -77,6 +77,8 @@
       /* a NAMED piece (ARMORY 3's champions' pieces, armory.json 'named') is said by its own name, never the plain word for its kind */
       var named = !!((row && row.named) || own.named || (own.armory && own.armory.named));
       P = { part: 'weapon', id: own.id, named: named, name: (named ? (row && row.name) || own.name : nm || own.name || own.id || '').toUpperCase(), cls: row ? row.class : (own.class || null), durability: row ? row.durability : (own.durability != null ? own.durability : null) };
+      /* ARMORY 5: what the picture draws (a named piece's own name holds no object): its grip and the armory piece it was made from */
+      var hr = row || own; P.hands = hr.hands ? hr.hands | 0 : (/^(bow|crossbow|firearm)$/.test(hr.class || '') ? 2 : 1); P.draws = (hr.armory && hr.armory.draws) || null;
     }
     if (bat) P.batteries = bat;
     return P.part || P.batteries ? P : null;

@@ -1,0 +1,95 @@
+{
+ "rows": [
+  {
+   "id": "knife",
+   "gun": "beat-up pistol",
+   "gunKind": "a pistol",
+   "was": "The Last Tip",
+   "wasKind": "a melee knife, no gun",
+   "now": "The Last Tip",
+   "nowKind": "a pistol"
+  },
+  {
+   "id": "snub_revolver",
+   "gun": "snub revolver",
+   "gunKind": "a pistol",
+   "was": "The Last Tip",
+   "wasKind": "a melee knife, no gun",
+   "now": "The Pawn Ticket",
+   "nowKind": "a pistol"
+  },
+  {
+   "id": "box_smg",
+   "gun": "box smg",
+   "gunKind": "a pistol",
+   "was": "The Last Tip",
+   "wasKind": "a melee knife, no gun",
+   "now": "The Payday Loan",
+   "nowKind": "a pistol"
+  },
+  {
+   "id": "ranch_ar",
+   "gun": "ranch ar",
+   "gunKind": "a rifle",
+   "was": "The Notary",
+   "wasKind": "a rifle",
+   "now": "The Margin Call",
+   "nowKind": "a rifle"
+  },
+  {
+   "id": "kalash",
+   "gun": "kalash",
+   "gunKind": "a burst gun",
+   "was": "The Notary",
+   "wasKind": "a rifle",
+   "now": "The Fire Sale",
+   "nowKind": "a burst gun"
+  },
+  {
+   "id": "belt_fed",
+   "gun": "belt-fed saw",
+   "gunKind": "a belt-fed",
+   "was": "The Notary",
+   "wasKind": "a rifle",
+   "now": "The Closing Bell",
+   "nowKind": "a belt-fed"
+  },
+  {
+   "id": "rocket_launcher",
+   "gun": "rocket launcher",
+   "gunKind": "a launcher",
+   "was": "The Last Call",
+   "wasKind": "a shotgun",
+   "now": "The Bailout",
+   "nowKind": "a launcher"
+  },
+  {
+   "id": "charge_drone",
+   "gun": "charge drone",
+   "gunKind": "a drone",
+   "was": "The Bad Check",
+   "wasKind": "thrown bottles",
+   "now": "The Overdraft",
+   "nowKind": "a drone"
+  },
+  {
+   "id": "pump_shotgun",
+   "gun": "pump shotgun",
+   "gunKind": "a shotgun",
+   "was": "The Last Call",
+   "wasKind": "a shotgun",
+   "now": "The Last Call",
+   "nowKind": "a shotgun"
+  },
+  {
+   "id": "lever_rifle",
+   "gun": "lever rifle",
+   "gunKind": "a rifle",
+   "was": "The Notary",
+   "wasKind": "a rifle",
+   "now": "The Notary",
+   "nowKind": "a rifle"
+  }
+ ],
+ "errors": []
+}

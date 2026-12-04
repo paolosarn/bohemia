@@ -292,11 +292,34 @@ leg(!!smith && smith.weapon && smith.weapon.id === 'named_last_hammer', 'THE BOS
   leg(['weapon', 'shield', 'body', 'head'].every(p => dropped[p] === true), "A NAMED PIECE ALWAYS DROPS, EVERY KIND (bb_all/0363 'Named weapons, armors and helmets always drop'): " + JSON.stringify(dropped), JSON.stringify(dropped));
   const W = JSON.parse(fs.readFileSync(path.join(ROOT, 'records/target/bb/weapons.json'), 'utf8')).rows, O = JSON.parse(fs.readFileSync(path.join(ROOT, 'records/target/bb/ours.json'), 'utf8'));
   const N = W.filter(r => r.armory && r.armory.named), fin = (O.armory_finish || {}).value || {};
-  leg(N.length >= 30 && N.every(r => typeof fin[r.armory.named.finish] === 'string') && N.filter(r => r.armory.named.champion).length === 22,
+  leg(N.length >= 30 && N.every(r => typeof fin[r.armory.named.finish] === 'string') && N.filter(r => r.armory.named.champion).length >= 29,   /* ARMORY 5: seven named guns, each its own gun made better */
       'EACH ITS OWN LOOK IN HAND: all ' + N.length + ' named pieces (8 bosses\', ' + N.filter(r => r.armory.named.champion).length + ' champions\') carry a finish the fight has (' + Object.keys(fin).filter(k => k[0] !== '_').join(', ') + ')',
       N.filter(r => typeof fin[r.armory.named.finish] !== 'string').map(r => r.id).join(','));
   const gunsSame = N.filter(r => r.class === 'firearm').every(r => { const b = W.find(q => q.id === (r.armory.named_of || (r.armory.between || [])[0])); return !b || (b.damage_min === r.damage_min && b.damage_max === r.damage_max); });
   leg(gunsSame, 'A NAMED GUN\'S DAMAGE IS ITS GUN\'S (rule 489(d)): ' + N.filter(r => r.class === 'firearm').map(r => r.name + ' ' + r.damage_min + '-' + r.damage_max).join(', '));
+}
+
+/* ---------------- A CHAMPION'S NAMED GUN IS HIS OWN KIND OF GUN (ARMORY 5 12/4) ---------------- */
+/* Battle Brothers: a named piece is its plain piece made better (bb_all/1403; the Named Handgonne a handgonne, bb_all/1357). MEASURED
+   BEFORE: champNamed matched the family only, and a pistol is a dagger row that shoots (rule 120(a)), so 25 of 600 gun champions had their
+   pistol swapped for a melee knife (The Last Tip), an assault rifle for a bolt rifle, a launcher for a shotgun, a drone for thrown bottles.
+   EVERY plain gun (a pistol, a rifle, a shotgun, a burst, a belt, a launcher, a drone) as a champion's weapon: his named piece shoots as
+   his does (a gun stays a gun, the same way of firing; a single shot and a semi are one way), and every kind but the throwaway tube and
+   the scout drone has one. PLANTED: the old family-only match turns a pistol into a knife and reads red. */
+{
+  ctx.setSeed(1); F.setup({ seed: 1, kind: 'strip', auto: false, formation: null, party: { faction: 'brigands', band: ['brigand_thug'], days: 30 } });
+  const guns = DB.weapons.rows.filter(r => (T.isRanged(r) || T.pistolShot(r)) && !(r.armory && r.armory.named) && r.class !== 'throwing' && !/sling/.test(r.id));
+  const way = r => { const f = r.fire || ''; return f === 'semi' ? '' : f; };
+  const sameKind = (w, n) => !n || (T.isRanged(T.pistolShot(n) || n) === T.isRanged(w) && way(n) === way(w.of || w) && n.class === (w.of || w).class);
+  const pick = fn => guns.map(r => { const w = T.pistolShot(r) || r; return { r, w, n: fn(w) }; });
+  const now = pick(T.champNamed), bad = now.filter(x => !sameKind(x.w, x.n)), none = now.filter(x => !x.n).map(x => x.r.id);
+  const okNone = none.every(id => /rocket|scout/.test(id) && (DB.weapons.rows.find(r => r.id === id).fire === 'tube' || DB.weapons.rows.find(r => r.id === id).fire === 'spot'));
+  const pistols = DB.weapons.rows.filter(r => r.class === 'dagger').every(r => !!T.pistolShot(r));
+  leg(now.length >= 50 && !bad.length && okNone && pistols, "A CHAMPION'S NAMED GUN IS HIS OWN KIND (Battle Brothers' Named Handgonne, bb_all/1357): " + now.length + ' guns, each to a named piece that fires as it does; every dagger row a pistol, the named too; none only for ' + none.join(', '),
+      bad.slice(0, 4).map(x => x.r.id + ' -> ' + x.n.id).join('; ') + (pistols ? '' : ' a named dagger is a knife') + (okNone ? '' : ' none: ' + none.join(',')));
+  const famOnly = w => { const b = w.of || w; return DB.weapons.rows.filter(r => r.armory && r.armory.named && r.armory.named.champion && r.class === b.class && (r.hands || 0) === (b.hands || 0) && T.isRanged(r) === T.isRanged(b))[0] || null; };
+  const was = pick(famOnly).filter(x => !sameKind(x.w, x.n));
+  leg(was.length > 0, "A CHAMPION'S NAMED GUN planted: the old family-only match swaps " + was.length + ' guns for another kind (' + was.slice(0, 3).map(x => x.r.id + ' -> ' + x.n.id).join(', ') + ') and reads red');
 }
 
 /* ---------------- THE DOG ON THE BELT AND THE LONE WOLF'S BLADE (11/30, the coordinator's round on rules 499, 500) ---------------- */

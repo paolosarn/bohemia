@@ -466,7 +466,7 @@
   function champOn() {
     try { var v = typeof UI !== 'undefined' && UI.cardId != null && typeof FIGHT !== 'undefined' ? FIGHT.byId(UI.cardId) : null, R = v && v.side === 'them' && v.champRead; if (!R) return null;
       var Z = R.prize || {}, sk = ''; try { sk = typeof CHAMP_MARK !== 'undefined' ? CHAMP_MARK.join('/') + '|' + CHAMP_GOLD : ''; } catch (e) { sk = ''; }   /* the board's own skull and gold */
-      return { title: String(R.title || ''), mark: String(R.mark || ''), why: String(R.why || ''), prize: String(R.prizeLine || ''), part: String(Z.part || ''), id: String(Z.id || ''), pname: String(Z.name || ''), skull: sk };
+      return { title: String(R.title || ''), mark: String(R.mark || ''), why: String(R.why || ''), prize: String(R.prizeLine || ''), part: String(Z.part || ''), id: String(Z.id || ''), pname: String(Z.obj || Z.name || ''), pcls: Z.cls || null, phands: Z.hands || 0, pdraws: Z.draws || null, pnamed: !!Z.named, skull: sk };   /* ARMORY 5: the prize's picture is its piece's object */
     } catch (e) { return null; }
   }
   /* his face on the phone is the fight's own card: one tap opens the man's sheet (the fight's drawer), a second closes it */
@@ -1912,7 +1912,7 @@
      once per piece and kept as a still; its canvas let go at once (rule 484: no canvas memory held for a picture this small) */
   function champPic(CH) {
     var K = H.champPics = H.champPics || {}; if (K[CH.id] !== undefined) return K[CH.id];
-    var u = ''; try { var M = window.BohemiaMaterials, c = M && M.itemIcon ? M.itemIcon({ id: CH.id, kind: CH.part, name: CH.pname }, 9) : null; if (c) { u = c.toDataURL(); c.width = c.height = 0; } } catch (e) { u = ''; }
+    var u = ''; try { var M = window.BohemiaMaterials, c = M && M.itemIcon ? M.itemIcon({ id: CH.id, kind: CH.part, name: CH.pname, cls: CH.pcls, hands: CH.phands, draws: CH.pdraws, named: CH.pnamed }, 9) : null; if (c) { u = c.toDataURL(); c.width = c.height = 0; } } catch (e) { u = ''; }
     K[CH.id] = u; return u;
   }
   /* the champion's mark on the card is the board's own skull (the fight's CHAMP_MARK and CHAMP_GOLD, BESTIARY 4's), drawn from its cells with

@@ -293,6 +293,8 @@ def main(mode, part=None):
         if s.get('worn_of'): r['armory']['worn_of'] = s['worn_of']
         if s.get('named'): r['armory']['named'] = {k: v for k, v in s['named'].items() if k != 'improve'}   # guarded_by or champion, story, finish
         if s.get('named_of'): r['armory']['named_of'] = s['named_of']
+        nb = s.get('named') and (s.get('named_of') or (s.get('between') or [None])[0])   # ARMORY 5: a named piece is drawn as the armory piece it was made from
+        if nb in base and base[nb].get('object') and not s.get('worn_of'): r['armory']['draws'] = base[nb]['object'].lower()
         if s.get('own_gun'): r['armory']['own_gun'] = s['own_gun']
         if s.get('starter'): r['armory']['starter'] = True
         if s.get('prop'): r['armory']['prop'] = s['prop']
@@ -407,10 +409,19 @@ def main(mode, part=None):
     dump(P('slices/rig_melee/rig_melee.json'), M, compact=True)
     # ours.json: the new pistols' shots, written into its by_row block as text (the file's own layout kept)
     op = os.path.join(BB, 'ours.json'); t = open(op).read()
+    mineids_w = set(s['id'] for s in spec['weapons'])
     t = re.sub(r',\n    "(%s)": "[a-z_]+"' % '|'.join(re.escape(s['id']) for s in spec['weapons']), '', t)
     m = re.search(r'("pistol_shot": \{\s*"value": \{\s*"class": "dagger",\s*"by_row": \{)([^}]*)\}', t)
     body = m.group(2).rstrip()
-    add = ''.join(',\n    "%s": "%s"' % (s['id'], s['shot']) for s in spec['weapons'] if s.get('shot'))
+    # ARMORY 5: a NAMED piece of a row that is a pistol in our hands (ours.pistol_shot.by_row: every dagger row is, rule 120(a)) is a
+    # pistol too, with its base's shot (ARMORY 3's The Last Tip and The Eviction Notice were the only dagger rows left a melee knife, so a
+    # champion's pistol was swapped for a knife in his hand)
+    base_by = json.loads(t)['pistol_shot']['value']['by_row']
+    def shot_of(s):
+        if s.get('shot'): return s['shot']
+        b = s.get('named_of') or (s.get('between') or [None])[0]
+        return base_by.get(b) if s.get('named') and b not in mineids_w else None
+    add = ''.join(',\n    "%s": "%s"' % (s['id'], shot_of(s)) for s in spec['weapons'] if shot_of(s))
     t = t[:m.start(2)] + body + add + '\n   ' + t[m.end(2):]
     # ARMORY 3 (rules 478, 489(b), 490): what each piece carries into a fight, what a refill costs the stock, what is never refilled
     # (ours.gun_rounds, COMBAT FOUR's key: only by_id, per_shot_by_id and consumable are written, each piece's own); the fire's numbers

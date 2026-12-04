@@ -11088,7 +11088,8 @@
      "story": "Every key in the valley on one steel ring, a padlock the size of a fist at the end. He opened doors with it, and heads.",
      "finish": "brass"
     },
-    "named_of": "bike_lock_chain"
+    "named_of": "bike_lock_chain",
+    "draws": "bike-lock chain"
    }
   },
   {
@@ -11170,6 +11171,7 @@
      "finish": "blued"
     },
     "named_of": "pipe_shotgun",
+    "draws": "pipe shotgun",
     "own_gun": "sawed_off"
    }
   },
@@ -11349,7 +11351,8 @@
      "story": "The only clean blade in the valley, kept in a jar of the last alcohol. It goes in between the plates and comes out red.",
      "finish": "bone"
     },
-    "named_of": "box_cutter"
+    "named_of": "box_cutter",
+    "draws": "box cutter"
    }
   },
   {
@@ -11443,6 +11446,7 @@
      "finish": "black"
     },
     "named_of": "night_sight_ar",
+    "draws": "night-sight ar",
     "own_gun": "scoped_deer_rifle"
    }
   },
@@ -11526,7 +11530,8 @@
      "story": "The four-way iron that opens every roof tank on the strip. Whoever holds it decides who drinks.",
      "finish": "brass"
     },
-    "named_of": "tire_iron"
+    "named_of": "tire_iron",
+    "draws": "tire iron"
    }
   },
   {
@@ -11682,6 +11687,7 @@
      "finish": "blood"
     },
     "named_of": "barbed_wire",
+    "draws": "barbed wire",
     "prop": "chain"
    }
   },
@@ -11765,7 +11771,8 @@
      "story": "A straight razor off his chair, the strop still on the handle. Every man on the strip sat under it once and said thank you.",
      "finish": "bone"
     },
-    "named_of": "box_cutter"
+    "named_of": "box_cutter",
+    "draws": "box cutter"
    }
   },
   {
@@ -11847,7 +11854,8 @@
      "story": "His tattoo machine's needle bar, welded to a pool cue. Every mark in the parlor came off the end of it.",
      "finish": "black"
     },
-    "named_of": "broom_bayonet"
+    "named_of": "broom_bayonet",
+    "draws": "broom bayonet"
    }
   },
   {
@@ -11928,7 +11936,8 @@
      "story": "The amputation knife off the clinic's last clean tray. He kept the steel spotless and the line outside long.",
      "finish": "chrome"
     },
-    "named_of": "bowie_knife"
+    "named_of": "bowie_knife",
+    "draws": "bowie knife"
    }
   },
   {
@@ -12011,7 +12020,8 @@
      "story": "The last club out of the pro shop, its grip rewound with irrigation tape. He kept the greens with it, and the people off them.",
      "finish": "chrome"
     },
-    "named_of": "golf_club"
+    "named_of": "golf_club",
+    "draws": "golf club"
    }
   },
   {
@@ -12606,7 +12616,7 @@
     "guarded_by": null,
     "champion": true,
     "finish": "chrome",
-    "story": "A dealer's knife from the Strip, kept in a sleeve for forty years. One tip, paid in full.",
+    "story": "A dealer's derringer from the Strip, kept in a sleeve for forty years. One tip, paid in full.",
     "improve": {
      "damage": 5,
      "lighter_pct": 30,
@@ -12618,7 +12628,7 @@
    "armory": {
     "name": "the last tip",
     "object": "the Last Tip",
-    "line": "His knife. One hand. In close it never misses.",
+    "line": "His derringer. One hand. Up close it never misses.",
     "tier": "named",
     "kind": "named",
     "role": "a champion's named piece, Battle Brothers' champion's named item (bb_all/0291, 0363): his class and grip, a tier up",
@@ -12633,7 +12643,7 @@
      "guarded_by": null,
      "champion": true,
      "finish": "chrome",
-     "story": "A dealer's knife from the Strip, kept in a sleeve for forty years. One tip, paid in full."
+     "story": "A dealer's derringer from the Strip, kept in a sleeve for forty years. One tip, paid in full."
     }
    },
    "value_by": "ECONOMY FIVE 11/28 (rule 493(c); records/target/bb/prize_worth.json; records/BOHEMIA_ECONOMY_FIVE_THE_PRIZES_WORTH_11_28_26.md): the wiki's Named Qatal Dagger is worth 3000 crowns (bb_all/1403_Named Weapons.txt), its plain Qatal Dagger 1000"
@@ -12705,7 +12715,7 @@
     "guarded_by": null,
     "champion": true,
     "finish": "black",
-    "story": "A long spike for doors that would not open. It opens men the same way.",
+    "story": "A long-barrel pistol for doors that would not open. It opens men the same way.",
     "improve": {
      "damage": 5,
      "lighter_pct": 30,
@@ -12717,7 +12727,7 @@
    "armory": {
     "name": "the eviction notice",
     "object": "the Eviction Notice",
-    "line": "His spike. Both hands. It goes through.",
+    "line": "His long pistol. Both hands. It goes through doors.",
     "tier": "named",
     "kind": "named",
     "role": "a champion's named piece, Battle Brothers' champion's named item (bb_all/0291, 0363): his class and grip, a tier up",
@@ -12732,7 +12742,7 @@
      "guarded_by": null,
      "champion": true,
      "finish": "black",
-     "story": "A long spike for doors that would not open. It opens men the same way."
+     "story": "A long-barrel pistol for doors that would not open. It opens men the same way."
     }
    },
    "value_by": "ECONOMY FIVE 11/28 (rule 493(c); records/target/bb/prize_worth.json; records/BOHEMIA_ECONOMY_FIVE_THE_PRIZES_WORTH_11_28_26.md): the wiki's Named Estoc is worth 2600 crowns (bb_all/1403_Named Weapons.txt), its plain Estoc 2600, held to 1.25 over its plain piece"
@@ -12828,6 +12838,7 @@
      "story": "The scattergun from behind the bar on Fremont. It ended every fight at closing time."
     },
     "named_of": "auto_shotgun",
+    "draws": "auto shotgun",
     "own_gun": "pump_shotgun"
    },
    "value_by": "ECONOMY FIVE 11/28 (rule 493(c); records/target/bb/prize_worth.json; records/BOHEMIA_ECONOMY_FIVE_THE_PRIZES_WORTH_11_28_26.md): no named Semi-Auto Shotgun on the wiki: its plain 2950 x the twins' median 1.81"
@@ -13981,10 +13992,670 @@
     }
    },
    "value_by": "ECONOMY FIVE 11/28 (rule 493(c); records/target/bb/prize_worth.json; records/BOHEMIA_ECONOMY_FIVE_THE_PRIZES_WORTH_11_28_26.md): no named Nomad Sling on the wiki: its plain 300 x the twins' median 1.81"
+  },
+  {
+   "id": "champ_pistol",
+   "name": "The Pawn Ticket",
+   "class": "dagger",
+   "hands": 1,
+   "damage_min": 20,
+   "damage_max": 35,
+   "armor_damage_pct": 65,
+   "armor_ignore_pct": 20,
+   "fatigue": -2,
+   "durability": 66,
+   "value": 690,
+   "range": 1,
+   "range_min": 1,
+   "range_max": 1,
+   "skills": [
+    {
+     "name": "Slash",
+     "ap": 4,
+     "fatigue": 10,
+     "hit_bonus": 20,
+     "range": null,
+     "effect": "+10% chance to hit, 20% Direct Damage",
+     "page": "Slash (10 fatigue)",
+     "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1807_Slash (10 fatigue).txt",
+     "missing": [
+      "range (skill page states no range; the weapon range applies)"
+     ]
+    },
+    {
+     "name": "Puncture",
+     "ap": 4,
+     "fatigue": 20,
+     "hit_bonus": -5,
+     "range": null,
+     "effect": "-15% chance to hit, completely ignores armor (100% Direct Damage), no critical hits (body hits only), no Double Grip damage bonus",
+     "page": "Puncture (20 fatigue)",
+     "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1610_Puncture (20 fatigue).txt",
+     "missing": [
+      "range (skill page states no range; the weapon range applies)"
+     ]
+    }
+   ],
+   "source": "records/BOHEMIA_ARMORY_TWELVE_GUNS_AND_BLADES_AND_NINE_ARMOURS_11_2_26.md | ARMORY 11/2: the mean of notched_blade and rondel_dagger, fought with notched_blade's skills | A: reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/0503_Daggers.txt | reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1461_Notched Blade.txt | B: reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/0503_Daggers.txt | reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1701_Rondel Dagger.txt | ARMORY 3 named of snub_revolver: {\"hit\": 10, \"lighter_pct\": 30, \"durability_pct\": 40, \"value_x\": 3, \"why\": \"Battle Brothers' named weapon (bb_all/1403: durability always better, two more stats; bb_all/1357 the Named Handgonne: a gun made better is still that gun): the shot 10 surer and a third lighter (rule 489(d): a gun's damage never moves); three times the worth\"}",
+   "class_page_section": "One-Handed Daggers",
+   "hands_basis": "Daggers page heading \"One-Handed Daggers\"",
+   "skills_basis": "weapon page Skills section",
+   "also_listed_in": [
+    "Swords page / One-Handed Swords"
+   ],
+   "named": {
+    "guarded_by": null,
+    "champion": true,
+    "finish": "chrome",
+    "story": "Pawned in '29, never picked up. The shop owner kept it under the counter until the shop was the last thing standing.",
+    "improve": {
+     "hit": 10,
+     "lighter_pct": 30,
+     "durability_pct": 40,
+     "value_x": 3,
+     "why": "Battle Brothers' named weapon (bb_all/1403: durability always better, two more stats; bb_all/1357 the Named Handgonne: a gun made better is still that gun): the shot 10 surer and a third lighter (rule 489(d): a gun's damage never moves); three times the worth"
+    }
+   },
+   "armory": {
+    "name": "the pawn ticket",
+    "object": "the Pawn Ticket",
+    "line": "His revolver. One hand. Paid in full.",
+    "tier": "named",
+    "kind": "named",
+    "role": "a champion's named piece, Battle Brothers' champion's named item (bb_all/0291, 0363): HIS OWN GUN made better, the same fire (ARMORY 5: a gun's named piece is its gun's, never another kind)",
+    "between": [
+     "notched_blade",
+     "rondel_dagger"
+    ],
+    "across": null,
+    "carried_by": [],
+    "draft": true,
+    "named": {
+     "guarded_by": null,
+     "champion": true,
+     "finish": "chrome",
+     "story": "Pawned in '29, never picked up. The shop owner kept it under the counter until the shop was the last thing standing."
+    },
+    "named_of": "snub_revolver",
+    "draws": "snub revolver"
+   },
+   "value_by": "ECONOMY FIVE 11/28 (rule 493(c); records/target/bb/prize_worth.json; records/BOHEMIA_ECONOMY_FIVE_THE_PRIZES_WORTH_11_28_26.md): no named Snub Revolver on the wiki: its plain 380 x the twins' median 1.81"
+  },
+  {
+   "id": "champ_smg",
+   "name": "The Payday Loan",
+   "class": "dagger",
+   "hands": 1,
+   "damage_min": 25,
+   "damage_max": 40,
+   "armor_damage_pct": 65,
+   "armor_ignore_pct": 20,
+   "fatigue": -2,
+   "durability": 73,
+   "value": 1230,
+   "range": 1,
+   "range_min": 1,
+   "range_max": 1,
+   "skills": [
+    {
+     "name": "Slash",
+     "ap": 4,
+     "fatigue": 10,
+     "hit_bonus": 20,
+     "range": null,
+     "effect": "+10% chance to hit, 20% Direct Damage",
+     "page": "Slash (10 fatigue)",
+     "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1807_Slash (10 fatigue).txt",
+     "missing": [
+      "range (skill page states no range; the weapon range applies)"
+     ]
+    },
+    {
+     "name": "Puncture",
+     "ap": 4,
+     "fatigue": 20,
+     "hit_bonus": -5,
+     "range": null,
+     "effect": "-15% chance to hit, completely ignores armor (100% Direct Damage), no critical hits (body hits only), no Double Grip damage bonus",
+     "page": "Puncture (20 fatigue)",
+     "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1610_Puncture (20 fatigue).txt",
+     "missing": [
+      "range (skill page states no range; the weapon range applies)"
+     ]
+    }
+   ],
+   "source": "records/BOHEMIA_ARMORY_TWELVE_GUNS_AND_BLADES_AND_NINE_ARMOURS_11_2_26.md | ARMORY 11/2: the mean of notched_blade and qatal_dagger, fought with notched_blade's skills | A: reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/0503_Daggers.txt | reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1461_Notched Blade.txt | B: reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/0503_Daggers.txt | reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1611_Qatal Dagger.txt | ARMORY 3 named of box_smg: {\"hit\": 10, \"lighter_pct\": 30, \"durability_pct\": 40, \"value_x\": 3, \"why\": \"Battle Brothers' named weapon (bb_all/1403: durability always better, two more stats; bb_all/1357 the Named Handgonne: a gun made better is still that gun): the shot 10 surer and a third lighter (rule 489(d): a gun's damage never moves); three times the worth\"}",
+   "class_page_section": "One-Handed Daggers",
+   "hands_basis": "Daggers page heading \"One-Handed Daggers\"",
+   "skills_basis": "weapon page Skills section",
+   "also_listed_in": [
+    "Swords page / One-Handed Swords"
+   ],
+   "fire": "burst",
+   "burst": 4,
+   "mag": 30,
+   "shot_skill": {
+    "name": "Burst",
+    "ap": 7,
+    "fatigue": 20,
+    "hit_bonus": 30,
+    "range": null,
+    "effect": "+20% chance to hit, -10% chance to hit per tile of distance past 2, 45% Direct Damage; ARMORY 3: 4 rounds a press at the man aimed at, each its own roll, each after the first -recoil (ours.armory_fire.burst); Aimed Shot's cost, one a turn",
+    "page": "Throw Javelin (15 fatigue)",
+    "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1997_Throw Javelin (15 fatigue).txt",
+    "missing": [
+     "range (skill page states no range; the weapon range applies)"
+    ],
+    "bb_name": "Throw Javelin",
+    "cost_from": "Aimed Shot (25 fatigue) (reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/0039_Aimed Shot (25 fatigue).txt)"
+   },
+   "named": {
+    "guarded_by": null,
+    "champion": true,
+    "finish": "blued",
+    "story": "Fast money. Four rounds a press and it always costs you more after.",
+    "improve": {
+     "hit": 10,
+     "lighter_pct": 30,
+     "durability_pct": 40,
+     "value_x": 3,
+     "why": "Battle Brothers' named weapon (bb_all/1403: durability always better, two more stats; bb_all/1357 the Named Handgonne: a gun made better is still that gun): the shot 10 surer and a third lighter (rule 489(d): a gun's damage never moves); three times the worth"
+    }
+   },
+   "armory": {
+    "name": "the payday loan",
+    "object": "the Payday Loan",
+    "line": "His box SMG. One hand. It comes due.",
+    "tier": "named",
+    "kind": "named",
+    "role": "a champion's named piece, Battle Brothers' champion's named item (bb_all/0291, 0363): HIS OWN GUN made better, the same fire (ARMORY 5: a gun's named piece is its gun's, never another kind)",
+    "between": [
+     "notched_blade",
+     "qatal_dagger"
+    ],
+    "across": null,
+    "carried_by": [],
+    "draft": true,
+    "fire": {
+     "mode": "burst",
+     "burst": 4,
+     "mag": 30,
+     "rounds": 30
+    },
+    "named": {
+     "guarded_by": null,
+     "champion": true,
+     "finish": "blued",
+     "story": "Fast money. Four rounds a press and it always costs you more after."
+    },
+    "named_of": "box_smg",
+    "draws": "box smg"
+   },
+   "value_by": "ECONOMY FIVE 11/28 (rule 493(c); records/target/bb/prize_worth.json; records/BOHEMIA_ECONOMY_FIVE_THE_PRIZES_WORTH_11_28_26.md): no named Box SMG on the wiki: its plain 680 x the twins' median 1.81"
+  },
+  {
+   "id": "champ_ar",
+   "name": "The Margin Call",
+   "class": "crossbow",
+   "hands": null,
+   "damage_min": 35,
+   "damage_max": 55,
+   "armor_damage_pct": 60,
+   "armor_ignore_pct": 45,
+   "fatigue": -4,
+   "durability": 84,
+   "value": 810,
+   "range": 6,
+   "range_min": 6,
+   "range_max": 6,
+   "skills": [
+    {
+     "name": "Shoot",
+     "ap": 4,
+     "fatigue": 15,
+     "hit_bonus": 25,
+     "range": null,
+     "effect": "+15% chance to hit, -3% chance to hit per tile of distance, 50% Direct Damage; ARMORY 3: from a magazine of 30, no reload between shots; Quick Shot's cost, two a turn",
+     "page": "Shoot Bolt (5 fatigue)",
+     "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1782_Shoot Bolt (5 fatigue).txt",
+     "missing": [
+      "range (skill page states no range; the weapon range applies)"
+     ],
+     "bb_name": "Shoot Bolt",
+     "cost_from": "Quick Shot (15 fatigue) (reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1614_Quick Shot (15 fatigue).txt)"
+    },
+    {
+     "name": "Reload",
+     "ap": 4,
+     "fatigue": 20,
+     "hit_bonus": null,
+     "range": null,
+     "effect": "Reloads the crossbow",
+     "page": "Reload (20 fatigue)",
+     "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1677_Reload (20 fatigue).txt",
+     "missing": [
+      "hit_bonus (no base chance-to-hit modifier stated on skill page)",
+      "range (skill page states no range; the weapon range applies)"
+     ]
+    }
+   ],
+   "source": "records/BOHEMIA_ARMORY_TWELVE_GUNS_AND_BLADES_AND_NINE_ARMOURS_11_2_26.md | ARMORY 11/2: the mean of light_crossbow and hunting_bow, fought with light_crossbow's skills | A: reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/0461_Crossbows.txt | reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1166_Light Crossbow.txt | B: reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/0273_Bows.txt | reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1043_Hunting Bow.txt | ARMORY 3 named of ranch_ar: {\"hit\": 10, \"lighter_pct\": 30, \"durability_pct\": 40, \"value_x\": 3, \"why\": \"Battle Brothers' named weapon (bb_all/1403: durability always better, two more stats; bb_all/1357 the Named Handgonne: a gun made better is still that gun): the shot 10 surer and a third lighter (rule 489(d): a gun's damage never moves); three times the worth\"}",
+   "skills_basis": "weapon page Skills section",
+   "fire": "semi",
+   "mag": 30,
+   "ammo": "For 30 uses",
+   "named": {
+    "guarded_by": null,
+    "champion": true,
+    "finish": "black",
+    "story": "A ranch rifle that sold every head of cattle on the place, one round at a time.",
+    "improve": {
+     "hit": 10,
+     "lighter_pct": 30,
+     "durability_pct": 40,
+     "value_x": 3,
+     "why": "Battle Brothers' named weapon (bb_all/1403: durability always better, two more stats; bb_all/1357 the Named Handgonne: a gun made better is still that gun): the shot 10 surer and a third lighter (rule 489(d): a gun's damage never moves); three times the worth"
+    }
+   },
+   "armory": {
+    "name": "the margin call",
+    "object": "the Margin Call",
+    "line": "His rifle. Both hands. Two shots a turn, and they are called in.",
+    "tier": "named",
+    "kind": "named",
+    "role": "a champion's named piece, Battle Brothers' champion's named item (bb_all/0291, 0363): HIS OWN GUN made better, the same fire (ARMORY 5: a gun's named piece is its gun's, never another kind)",
+    "between": [
+     "light_crossbow",
+     "hunting_bow"
+    ],
+    "across": "the semi-automatic rifle the valley owns: the light crossbow's bolt and the hunting bow's arrow",
+    "carried_by": [],
+    "draft": true,
+    "fire": {
+     "mode": "semi",
+     "mag": 30,
+     "rounds": 30
+    },
+    "named": {
+     "guarded_by": null,
+     "champion": true,
+     "finish": "black",
+     "story": "A ranch rifle that sold every head of cattle on the place, one round at a time."
+    },
+    "named_of": "ranch_ar",
+    "draws": "ranch ar"
+   },
+   "value_by": "ECONOMY FIVE 11/28 (rule 493(c); records/target/bb/prize_worth.json; records/BOHEMIA_ECONOMY_FIVE_THE_PRIZES_WORTH_11_28_26.md): no named Ranch AR on the wiki: its plain 450 x the twins' median 1.81"
+  },
+  {
+   "id": "champ_auto",
+   "name": "The Fire Sale",
+   "class": "crossbow",
+   "hands": null,
+   "damage_min": 35,
+   "damage_max": 55,
+   "armor_damage_pct": 60,
+   "armor_ignore_pct": 45,
+   "fatigue": -4,
+   "durability": 76,
+   "value": 870,
+   "range": 6,
+   "range_min": 6,
+   "range_max": 6,
+   "skills": [
+    {
+     "name": "Burst",
+     "ap": 7,
+     "fatigue": 20,
+     "hit_bonus": 25,
+     "range": null,
+     "effect": "+15% chance to hit, -3% chance to hit per tile of distance, 50% Direct Damage; ARMORY 3: 3 rounds a press at the man aimed at, each its own roll, each after the first -recoil (ours.armory_fire.burst); Aimed Shot's cost, one a turn",
+     "page": "Shoot Bolt (5 fatigue)",
+     "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1782_Shoot Bolt (5 fatigue).txt",
+     "missing": [
+      "range (skill page states no range; the weapon range applies)"
+     ],
+     "bb_name": "Shoot Bolt",
+     "cost_from": "Aimed Shot (25 fatigue) (reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/0039_Aimed Shot (25 fatigue).txt)"
+    },
+    {
+     "name": "Reload",
+     "ap": 4,
+     "fatigue": 20,
+     "hit_bonus": null,
+     "range": null,
+     "effect": "Reloads the crossbow",
+     "page": "Reload (20 fatigue)",
+     "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1677_Reload (20 fatigue).txt",
+     "missing": [
+      "hit_bonus (no base chance-to-hit modifier stated on skill page)",
+      "range (skill page states no range; the weapon range applies)"
+     ]
+    }
+   ],
+   "source": "records/BOHEMIA_ARMORY_TWELVE_GUNS_AND_BLADES_AND_NINE_ARMOURS_11_2_26.md | ARMORY 11/2: the mean of crossbow and short_bow, fought with crossbow's skills | A: reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/0461_Crossbows.txt | reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/0458_Crossbow.txt | B: reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/0273_Bows.txt | reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1785_Short Bow.txt | ARMORY 3 named of kalash: {\"hit\": 10, \"lighter_pct\": 30, \"durability_pct\": 40, \"value_x\": 3, \"why\": \"Battle Brothers' named weapon (bb_all/1403: durability always better, two more stats; bb_all/1357 the Named Handgonne: a gun made better is still that gun): the shot 10 surer and a third lighter (rule 489(d): a gun's damage never moves); three times the worth\"}",
+   "skills_basis": "weapon page Skills section",
+   "fire": "burst",
+   "burst": 3,
+   "mag": 30,
+   "ammo": "For 30 uses",
+   "named": {
+    "guarded_by": null,
+    "champion": true,
+    "finish": "blood",
+    "story": "Everything must go. Three rounds a press, and the stock goes first.",
+    "improve": {
+     "hit": 10,
+     "lighter_pct": 30,
+     "durability_pct": 40,
+     "value_x": 3,
+     "why": "Battle Brothers' named weapon (bb_all/1403: durability always better, two more stats; bb_all/1357 the Named Handgonne: a gun made better is still that gun): the shot 10 surer and a third lighter (rule 489(d): a gun's damage never moves); three times the worth"
+    }
+   },
+   "armory": {
+    "name": "the fire sale",
+    "object": "the Fire Sale",
+    "line": "His Kalash. Both hands. Everything must go.",
+    "tier": "named",
+    "kind": "named",
+    "role": "a champion's named piece, Battle Brothers' champion's named item (bb_all/0291, 0363): HIS OWN GUN made better, the same fire (ARMORY 5: a gun's named piece is its gun's, never another kind)",
+    "between": [
+     "crossbow",
+     "short_bow"
+    ],
+    "across": "the 7.62 short round: the crossbow's bolt and the short bow's arrow",
+    "carried_by": [],
+    "draft": true,
+    "fire": {
+     "mode": "burst",
+     "burst": 3,
+     "mag": 30,
+     "rounds": 30
+    },
+    "named": {
+     "guarded_by": null,
+     "champion": true,
+     "finish": "blood",
+     "story": "Everything must go. Three rounds a press, and the stock goes first."
+    },
+    "named_of": "kalash",
+    "draws": "kalash"
+   },
+   "value_by": "ECONOMY FIVE 11/28 (rule 493(c); records/target/bb/prize_worth.json; records/BOHEMIA_ECONOMY_FIVE_THE_PRIZES_WORTH_11_28_26.md): no named Kalash on the wiki: its plain 480 x the twins' median 1.81"
+  },
+  {
+   "id": "champ_belt",
+   "name": "The Closing Bell",
+   "class": "crossbow",
+   "hands": null,
+   "damage_min": 40,
+   "damage_max": 60,
+   "armor_damage_pct": 70,
+   "armor_ignore_pct": 50,
+   "fatigue": -13,
+   "durability": 73,
+   "value": 3160,
+   "range": 6,
+   "range_min": 6,
+   "range_max": 6,
+   "skills": [
+    {
+     "name": "Traverse",
+     "ap": 7,
+     "fatigue": 20,
+     "hit_bonus": 25,
+     "range": null,
+     "effect": "+15% chance to hit, -3% chance to hit per tile of distance, 50% Direct Damage; ARMORY 3: a belt: 6 rounds a press across the man aimed at and the tile each side of him (weapon_shapes.json Traverse); Aimed Shot's cost",
+     "page": "Shoot Bolt (5 fatigue)",
+     "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1782_Shoot Bolt (5 fatigue).txt",
+     "missing": [
+      "range (skill page states no range; the weapon range applies)"
+     ],
+     "bb_name": "Shoot Bolt",
+     "cost_from": "Aimed Shot (25 fatigue) (reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/0039_Aimed Shot (25 fatigue).txt)"
+    },
+    {
+     "name": "Reload Handgonne",
+     "ap": 9,
+     "fatigue": 20,
+     "hit_bonus": null,
+     "range": null,
+     "effect": "Reloads the Handgonne",
+     "page": "Reload Handgonne (20 fatigue)",
+     "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1678_Reload Handgonne (20 fatigue).txt",
+     "missing": [
+      "hit_bonus (no base chance-to-hit modifier stated on skill page)",
+      "range (skill page states no range; the weapon range applies)"
+     ]
+    }
+   ],
+   "source": "records/BOHEMIA_ARMORY_TWELVE_GUNS_AND_BLADES_AND_NINE_ARMOURS_11_2_26.md | ARMORY 11/2: the mean of heavy_crossbow and light_crossbow, fought with heavy_crossbow's skills | A: reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/0461_Crossbows.txt | reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/0962_Heavy Crossbow.txt | B: reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/0461_Crossbows.txt | reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1166_Light Crossbow.txt | ARMORY 2 tune: {\"set\": {\"fatigue\": -18}} (the M249 is about 10 kg loaded, two to three times a rifle; Battle Brothers' heaviest ranged row is the handgonne at -14) | ARMORY 3 named of belt_fed: {\"hit\": 10, \"lighter_pct\": 30, \"durability_pct\": 40, \"value_x\": 3, \"why\": \"Battle Brothers' named weapon (bb_all/1403: durability always better, two more stats; bb_all/1357 the Named Handgonne: a gun made better is still that gun): the shot 10 surer and a third lighter (rule 489(d): a gun's damage never moves); three times the worth\"}",
+   "skills_basis": "weapon page Skills section",
+   "fire": "belt",
+   "burst": 6,
+   "mag": 100,
+   "ammo": "For 100 uses",
+   "named": {
+    "guarded_by": null,
+    "champion": true,
+    "finish": "brass",
+    "story": "It rang the end of the day on the Strip for a month. The belt never ran out while he was standing.",
+    "improve": {
+     "hit": 10,
+     "lighter_pct": 30,
+     "durability_pct": 40,
+     "value_x": 3,
+     "why": "Battle Brothers' named weapon (bb_all/1403: durability always better, two more stats; bb_all/1357 the Named Handgonne: a gun made better is still that gun): the shot 10 surer and a third lighter (rule 489(d): a gun's damage never moves); three times the worth"
+    }
+   },
+   "armory": {
+    "name": "the closing bell",
+    "object": "the Closing Bell",
+    "line": "His belt-fed. Both hands. The day is over.",
+    "tier": "named",
+    "kind": "named",
+    "role": "a champion's named piece, Battle Brothers' champion's named item (bb_all/0291, 0363): HIS OWN GUN made better, the same fire (ARMORY 5: a gun's named piece is its gun's, never another kind)",
+    "between": [
+     "heavy_crossbow",
+     "light_crossbow"
+    ],
+    "across": null,
+    "carried_by": [],
+    "draft": true,
+    "fire": {
+     "mode": "belt",
+     "burst": 6,
+     "mag": 100,
+     "rounds": 100
+    },
+    "named": {
+     "guarded_by": null,
+     "champion": true,
+     "finish": "brass",
+     "story": "It rang the end of the day on the Strip for a month. The belt never ran out while he was standing."
+    },
+    "named_of": "belt_fed",
+    "draws": "belt-fed saw"
+   },
+   "value_by": "ECONOMY FIVE 11/28 (rule 493(c); records/target/bb/prize_worth.json; records/BOHEMIA_ECONOMY_FIVE_THE_PRIZES_WORTH_11_28_26.md): no named Belt-Fed SAW on the wiki: its plain 1750 x the twins' median 1.81"
+  },
+  {
+   "id": "champ_rocket",
+   "name": "The Bailout",
+   "class": "firearm",
+   "hands": null,
+   "damage_min": 45,
+   "damage_max": 75,
+   "armor_damage_pct": 85,
+   "armor_ignore_pct": 40,
+   "fatigue": -8,
+   "durability": 92,
+   "value": 4520,
+   "range": 6,
+   "range_min": 6,
+   "range_max": 6,
+   "skills": [
+    {
+     "name": "Fire Rocket",
+     "ap": 3,
+     "fatigue": 5,
+     "hit_bonus": 20,
+     "range": null,
+     "effect": "+10% chance to hit, -10% chance to hit per tile of distance, chance is unaffected by objects or characters in the line of fire, 25% Direct Damage; ARMORY 3: the blast, the tile hit and its eight (weapon_shapes.json Blast, Battle Brothers' Fire Pot area)",
+     "page": "Fire Handgonne (5 fatigue)",
+     "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/0766_Fire Handgonne (5 fatigue).txt",
+     "missing": [
+      "range (skill page states no range; the weapon range applies)"
+     ],
+     "bb_name": "Fire Handgonne"
+    },
+    {
+     "name": "Reload Handgonne",
+     "ap": 9,
+     "fatigue": 20,
+     "hit_bonus": null,
+     "range": null,
+     "effect": "Reloads the Handgonne",
+     "page": "Reload Handgonne (20 fatigue)",
+     "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1678_Reload Handgonne (20 fatigue).txt",
+     "missing": [
+      "hit_bonus (no base chance-to-hit modifier stated on skill page)",
+      "range (skill page states no range; the weapon range applies)"
+     ]
+    }
+   ],
+   "source": "records/BOHEMIA_ARMORY_TWELVE_GUNS_AND_BLADES_AND_NINE_ARMOURS_11_2_26.md | ARMORY 11/2: the mean of handgonne and spiked_impaler, fought with handgonne's skills | A: reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/0771_Firearms.txt | reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/0935_Handgonne.txt | B: reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/0461_Crossbows.txt | reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1845_Spiked Impaler.txt | ARMORY 2 tune: {\"set\": {\"range\": 6, \"range_min\": 6, \"range_max\": 6, \"band\": \"rocket\"}} (an RPG reaches 200 to 330 m, the whole board on house tiles: the rifle family's six, and no shotgun spread (its own band)) | ARMORY 3 named of rocket_launcher: {\"hit\": 10, \"lighter_pct\": 30, \"durability_pct\": 40, \"value_x\": 3, \"why\": \"Battle Brothers' named weapon (bb_all/1403: durability always better, two more stats; bb_all/1357 the Named Handgonne: a gun made better is still that gun): the shot 10 surer and a third lighter (rule 489(d): a gun's damage never moves); three times the worth\"}",
+   "range_basis": "class table Range 2; weapon page tilerange \"2 - 2\"",
+   "skills_basis": "weapon page Skills section",
+   "band": "rocket",
+   "fire": "rocket",
+   "named": {
+    "guarded_by": null,
+    "champion": true,
+    "finish": "bone",
+    "story": "The last thing the bank sent. It cleared the debt and the building with it.",
+    "improve": {
+     "hit": 10,
+     "lighter_pct": 30,
+     "durability_pct": 40,
+     "value_x": 3,
+     "why": "Battle Brothers' named weapon (bb_all/1403: durability always better, two more stats; bb_all/1357 the Named Handgonne: a gun made better is still that gun): the shot 10 surer and a third lighter (rule 489(d): a gun's damage never moves); three times the worth"
+    }
+   },
+   "armory": {
+    "name": "the bailout",
+    "object": "the Bailout",
+    "line": "His launcher. Both hands. Nobody is too big.",
+    "tier": "named",
+    "kind": "named",
+    "role": "a champion's named piece, Battle Brothers' champion's named item (bb_all/0291, 0363): HIS OWN GUN made better, the same fire (ARMORY 5: a gun's named piece is its gun's, never another kind)",
+    "between": [
+     "handgonne",
+     "spiked_impaler"
+    ],
+    "across": "Battle Brothers has one firearm, so B is the spiked impaler, the heaviest crossbow bolt",
+    "carried_by": [],
+    "draft": true,
+    "fire": {
+     "mode": "rocket",
+     "rounds": 2,
+     "per_shot": 30
+    },
+    "named": {
+     "guarded_by": null,
+     "champion": true,
+     "finish": "bone",
+     "story": "The last thing the bank sent. It cleared the debt and the building with it."
+    },
+    "named_of": "rocket_launcher",
+    "draws": "rocket launcher"
+   },
+   "value_by": "ECONOMY FIVE 11/28 (rule 493(c); records/target/bb/prize_worth.json; records/BOHEMIA_ECONOMY_FIVE_THE_PRIZES_WORTH_11_28_26.md): no named Rocket Launcher on the wiki: its plain 2500 x the twins' median 1.81"
+  },
+  {
+   "id": "champ_drone",
+   "name": "The Overdraft",
+   "class": "throwing",
+   "hands": 1,
+   "damage_min": 40,
+   "damage_max": 60,
+   "armor_damage_pct": 95,
+   "armor_ignore_pct": 45,
+   "fatigue": -5,
+   "durability": null,
+   "value": 540,
+   "range": 8,
+   "range_min": 1,
+   "range_max": 8,
+   "skills": [
+    {
+     "name": "Launch Drone",
+     "ap": 5,
+     "fatigue": 20,
+     "hit_bonus": 10,
+     "range": null,
+     "effect": "ARMORY 3 (rule 490): the drone flies to the man picked and hovers over his tile and the four beside it, lit; it blows at the start of the operator's next turn on whoever is still on them (ours.armory_fire.drone); a gun can shoot it down first; drop the operator and it falls",
+     "page": "Throw Fire Pot (20 fatigue)",
+     "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1995_Throw Fire Pot (20 fatigue).txt",
+     "cost_from": "Throw Fire Pot (bohemia_enemies.json numbers.fire_pot)"
+    }
+   ],
+   "source": "records/BOHEMIA_ARMORY_TWELVE_GUNS_AND_BLADES_AND_NINE_ARMOURS_11_2_26.md | ARMORY 11/2: the mean of bundle_of_heavy_javelins and throwing_spear, fought with bundle_of_heavy_javelins's skills | A: reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/2006_Throwing Weapons.txt | reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/0326_Bundle of Heavy Javelins.txt | B: reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/2006_Throwing Weapons.txt | reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/2005_Throwing Spear.txt | ARMORY 2 tune: {\"set\": {\"value\": 300, \"range\": 8, \"range_min\": 1, \"range_max\": 8, \"band\": \"drone\"}} (one hand, as Battle Brothers' throwing family (the hold the fight draws for a thing sent off the hand: the drone is launched from the palm, the radio a thumb pad); an FPV crosses the board (8, the farthest any row reaches); a frame is 500 to 1,000 dollars. PRICE (ECONOMY FOUR 11/27, rule 489(b) 'the cheap first-person drone'; records/BOHEMIA_ECONOMY_FOUR_THE_NEW_GUNS_PRICED_11_27_26.md): two kits with their charges at about 900 dollars each, in median US working days ($243) at four AA a day; was 900 crowns, priced like a good rifle) | ARMORY 3 named of charge_drone: {\"hit\": 10, \"lighter_pct\": 30, \"durability_pct\": 40, \"value_x\": 3, \"why\": \"Battle Brothers' named weapon (bb_all/1403: durability always better, two more stats; bb_all/1357 the Named Handgonne: a gun made better is still that gun): the shot 10 surer and a third lighter (rule 489(d): a gun's damage never moves); three times the worth\"}",
+   "hands_basis": "Throwing Weapons page: \"One-handed Throwing Weapons (i.e. all, except Slings)\"",
+   "range_basis": "max from class table; min from Throwing Weapons page: \"The minimum range is 2, except for Slings.\"",
+   "weapon_hit_chance": -5,
+   "ammo": "For 2 uses",
+   "skills_basis": "weapon page Skills section",
+   "band": "drone",
+   "fire": "drone",
+   "gun": true,
+   "drone": "drone",
+   "named": {
+    "guarded_by": null,
+    "champion": true,
+    "finish": "black",
+    "story": "You never see it coming until the account is empty.",
+    "improve": {
+     "hit": 10,
+     "lighter_pct": 30,
+     "durability_pct": 40,
+     "value_x": 3,
+     "why": "Battle Brothers' named weapon (bb_all/1403: durability always better, two more stats; bb_all/1357 the Named Handgonne: a gun made better is still that gun): the shot 10 surer and a third lighter (rule 489(d): a gun's damage never moves); three times the worth"
+    }
+   },
+   "armory": {
+    "name": "the overdraft",
+    "object": "the Overdraft",
+    "line": "His drone. One hand to fly it. It lands next turn.",
+    "tier": "named",
+    "kind": "named",
+    "role": "a champion's named piece, Battle Brothers' champion's named item (bb_all/0291, 0363): HIS OWN GUN made better, the same fire (ARMORY 5: a gun's named piece is its gun's, never another kind)",
+    "between": [
+     "bundle_of_heavy_javelins",
+     "throwing_spear"
+    ],
+    "across": null,
+    "carried_by": [],
+    "draft": true,
+    "fire": {
+     "mode": "drone",
+     "rounds": 2,
+     "consumable": true
+    },
+    "named": {
+     "guarded_by": null,
+     "champion": true,
+     "finish": "black",
+     "story": "You never see it coming until the account is empty."
+    },
+    "named_of": "charge_drone",
+    "draws": "charge drone"
+   },
+   "value_by": "ECONOMY FIVE 11/28 (rule 493(c); records/target/bb/prize_worth.json; records/BOHEMIA_ECONOMY_FIVE_THE_PRIZES_WORTH_11_28_26.md): no named Charge Drone on the wiki: its plain 300 x the twins' median 1.81"
   }
  ],
  "_armory": {
-  "count": 95,
+  "count": 102,
   "by": "tools/bohemia_armory.py from armory.json",
   "record": "records/BOHEMIA_ARMORY_TWELVE_GUNS_AND_BLADES_AND_NINE_ARMOURS_11_2_26.md"
  }
