@@ -2591,3 +2591,173 @@
 {"name": "YOUR PLACE, PLANTED", "ok": false, "secs": 430.6}
 {"name": "YOUR PLACE IS EASY", "ok": false, "secs": 258.7}
 {"name": "EVERY TYPE THROUGH A FIGHT", "ok": false, "secs": 244.7}
+{"name": "ONE CAMERA, AND IT BUILDS", "started": 1796383910}
+{"name": "THE FOURTEEN EYES FOUND", "started": 1796383910}
+{"name": "THE FOURTEEN EYES FOUND TWO", "started": 1796383910}
+{"name": "THE FOURTEEN EYES FOUND", "ok": false, "secs": 184.7}
+{"name": "THE FOURTEEN EYES FOUND THREE", "started": 1796384095}
+{"name": "ONE CAMERA, AND IT BUILDS", "ok": true, "secs": 212.9}
+{"name": "THE FOURTEEN EYES FOUND FOUR", "started": 1796384123}
+{"name": "THE FOURTEEN EYES FOUND TWO", "ok": false, "secs": 287.8}
+{"name": "THE FOURTEEN EYES FOUND FIVE", "started": 1796384198}
+{"name": "THE FOURTEEN EYES FOUND FOUR", "ok": false, "secs": 234.5}
+{"name": "THE FOURTEEN EYES FOUND THREE", "ok": false, "secs": 267.1}
+{"name": "THE FOURTEEN EYES FOUND FIVE", "ok": false, "secs": 188.0}
+{"name": "THE FOURTEEN EYES FOUND SIX", "started": 1796384388}
+{"name": "THE FOURTEEN EYES FOUND SEVEN", "started": 1796384388}
+{"name": "THE FOURTEEN EYES FOUND EIGHT", "started": 1796384388}
+{"name": "THE PACKERS MERGE", "started": 1796384388}
+{"name": "THE PACKERS MERGE", "ok": true, "secs": 169.7}
+{"name": "THE FOURTEEN EYES FOUND EIGHT", "ok": true, "secs": 305.8}
+{"name": "THE WALK BACK ASKS", "started": 1796384694}
+{"name": "THE FOURTEEN EYES FOUND SEVEN", "ok": false, "secs": 378.6}
+{"name": "THE FOURTEEN EYES FOUND SIX", "ok": false, "secs": 413.5}
+{"name": "THE WALK BACK ASKS", "ok": true, "secs": 170.6}
+{"name": "THE ALPHA OPENS ON THE MAP", "started": 1796384867}
+{"name": "THE STAFF PUSH A CART", "started": 1796384867}
+{"name": "NO PERK OFFERED DOES NOTHING", "started": 1796384867}
+{"name": "DERIVED FRESH", "started": 1796384867}
+{"name": "NO PERK OFFERED DOES NOTHING", "ok": true, "secs": 7.3}
+{"name": "FOLLOWERS ARE EARNED", "started": 1796384874}
+{"name": "FOLLOWERS ARE EARNED", "ok": true, "secs": 2.3}
+{"name": "NOTHING POPS, VOICES CLEAR, TOOLTIPS", "started": 1796384877}
+{"name": "THE ALPHA OPENS ON THE MAP", "ok": true, "secs": 208.1}
+{"name": "EVERY FIGHT WON COUNTS", "started": 1796385075}
+{"name": "NOTHING POPS, VOICES CLEAR, TOOLTIPS", "ok": true, "secs": 262.1}
+{"name": "EVERY JOB KIND", "started": 1796385139}
+{"name": "DERIVED FRESH", "ok": true, "secs": 281.1}
+{"name": "THE STAFF PUSH A CART", "ok": true, "secs": 337.4}
+{"name": "EVERY JOB KIND", "cut": 306.2}
+{"name": "EVERY FIGHT WON COUNTS", "cut": 370.0}
+{"name": "THE FEED IS ALIVE", "started": 1796385519}
+{"name": "THE DANGER RAMPS TO DAY FIFTY", "started": 1796385519}
+{"name": "THE FIGHT AS CLOSE AS IT CAN BE", "started": 1796385519}
+{"name": "THE LAIRS ARE WORTH IT", "started": 1796385519}
+{"name": "THE FIGHT AS CLOSE AS IT CAN BE", "ok": false, "secs": 345.3}
+{"name": "THE FEED IS ALIVE", "ok": true, "secs": 358.7}
+{"name": "THE LAIRS ARE WORTH IT", "ok": false, "secs": 513.1}
+{"name": "THE DANGER RAMPS TO DAY FIFTY", "cut": 578.1}
+{"name": "ONE PACE ON THE BEAT", "started": 1796386099}
+{"name": "SEARCH THE LOT ANSWERS", "started": 1796386099}
+{"name": "EVERY WEAPON HAS ITS RANGE BANDS", "started": 1796386099}
+{"name": "THE BIG INSIDES", "started": 1796386099}
+{"name": "EVERY WEAPON HAS ITS RANGE BANDS", "ok": false, "secs": 337.8}
+{"name": "ONE PACE ON THE BEAT", "ok": false, "secs": 510.7}
+{"name": "SEARCH THE LOT ANSWERS", "cut": 578.0}
+{"name": "THE BIG INSIDES", "cut": 578.1}
+{"name": "ONE HAND OR TWO", "started": 1796386688}
+{"name": "A NEW VALLEY EVERY GAME", "started": 1796386688}
+{"name": "THE UI HOLDS ITS FRAMES", "started": 1796386688}
+{"name": "AUTO NEVER WASTES A TURN", "started": 1796386688}
+{"name": "A NEW VALLEY EVERY GAME", "ok": false, "secs": 279.5}
+{"name": "SCAVENGE IS THE RHYTHM", "started": 1796386968}
+{"name": "THE UI HOLDS ITS FRAMES", "ok": false, "secs": 515.3}
+{"name": "ONE HAND OR TWO", "ok": false, "secs": 527.5}
+{"name": "AUTO NEVER WASTES A TURN", "ok": false, "secs": 548.2}
+{"name": "SCAVENGE IS THE RHYTHM", "cut": 298.5}
+{"name": "THE CAMP IS PITCHED ON THE BOARD", "started": 1796387268}
+{"name": "HIS PLACE, HIS WAY", "started": 1796387268}
+{"name": "THE CARD READS THE NIGHT", "started": 1796387268}
+{"name": "THE STAFF FIGHT TOO", "started": 1796387268}
+{"name": "HIS PLACE, HIS WAY", "ok": false, "secs": 282.9}
+{"name": "THE CAMP IS PITCHED ON THE BOARD", "ok": true, "secs": 344.6}
+{"name": "THE CARD READS THE NIGHT", "ok": true, "secs": 568.6}
+{"name": "THE STAFF FIGHT TOO", "cut": 578.1}
+{"name": "SCAVENGE IS THE RHYTHM", "started": 1796387848}
+{"name": "ONCE, EVERYWHERE", "started": 1796387848}
+{"name": "EVERY JOB KIND", "started": 1796387848}
+{"name": "NOT VIBE CODED", "started": 1796387848}
+{"name": "ONCE, EVERYWHERE", "ok": true, "secs": 294.7}
+{"name": "NOT VIBE CODED", "ok": false, "secs": 421.0}
+{"name": "EVERY JOB KIND", "cut": 578.1}
+{"name": "SCAVENGE IS THE RHYTHM", "cut": 578.1}
+{"name": "THE KILL CAMS", "started": 1796388429}
+{"name": "THE SIX CONTRACTS", "started": 1796388429}
+{"name": "EVERY FIGHT WON COUNTS", "started": 1796388429}
+{"name": "THE BIG INSIDES TWO", "started": 1796388429}
+{"name": "THE SIX CONTRACTS", "ok": false, "secs": 433.8}
+{"name": "THE KILL CAMS", "cut": 578.1}
+{"name": "THE BIG INSIDES TWO", "cut": 578.1}
+{"name": "EVERY FIGHT WON COUNTS", "cut": 578.1}
+{"name": "WHAT YOU HEARD", "started": 1796389010}
+{"name": "NO BOARD BREAKS ITS OWN PICTURE", "started": 1796389010}
+{"name": "THE LOCKSMITH CHANGES THE MAP", "started": 1796389010}
+{"name": "THE BESTIARY FLOOR", "started": 1796389010}
+{"name": "NO BOARD BREAKS ITS OWN PICTURE", "ok": true, "secs": 457.5}
+{"name": "WHAT YOU HEARD", "ok": false, "secs": 481.3}
+{"name": "THE LOCKSMITH CHANGES THE MAP", "cut": 578.1}
+{"name": "THE BESTIARY FLOOR", "cut": 578.2}
+{"name": "BEAT ON A PHONE", "started": 1796389590}
+{"name": "DEATH SOUNDS THAT TERRIFY", "started": 1796389590}
+{"name": "THE PLACES WEAR THEIR OWN PIECE", "started": 1796389590}
+{"name": "THE BIG INSIDES THREE", "started": 1796389591}
+{"name": "DEATH SOUNDS THAT TERRIFY", "ok": false, "secs": 469.8}
+{"name": "THE PLACES WEAR THEIR OWN PIECE", "ok": false, "secs": 472.5}
+{"name": "BEAT ON A PHONE", "cut": 578.1}
+{"name": "THE BIG INSIDES THREE", "cut": 578.1}
+{"name": "THE REBUILT FIGHT PLAYS", "started": 1796390171}
+{"name": "FACTION ARC", "started": 1796390171}
+{"name": "THE MAN'S CARD ON THE PHONE", "started": 1796390171}
+{"name": "THE REBUILT FIGHT PLAYS", "cut": 578.0}
+{"name": "THE MAN'S CARD ON THE PHONE", "cut": 578.1}
+{"name": "FACTION ARC", "cut": 578.1}
+{"name": "THE FIGHT HOLDS THE WHOLE GRID", "started": 1796390751}
+{"name": "THE JOB TELLS THE TRUTH, IN BLOOD", "started": 1796390751}
+{"name": "JOBS THAT FIT THE COMPANY", "started": 1796390751}
+{"name": "JOBS THAT FIT THE COMPANY", "cut": 578.0}
+{"name": "THE FIGHT HOLDS THE WHOLE GRID", "cut": 578.1}
+{"name": "THE JOB TELLS THE TRUTH, IN BLOOD", "cut": 578.1}
+{"name": "THE NEW KINDS", "started": 1796391332}
+{"name": "THE NIGHT, THE TURN AND THE BID", "started": 1796391332}
+{"name": "MOST JOBS FIT THE COMPANY", "started": 1796391332}
+{"name": "THE NEW KINDS", "ok": false, "secs": 575.9}
+{"name": "THE NIGHT, THE TURN AND THE BID", "cut": 578.0}
+{"name": "MOST JOBS FIT THE COMPANY", "cut": 578.1}
+{"name": "THE MAP PAINTS ON EVERY CORE", "started": 1796391912}
+{"name": "THE MAP PAINTS ON EVERY CORE", "cut": 578.0}
+{"name": "THE PINCH MOVES THE PICTURE", "started": 1796392494}
+{"name": "THE PINCH MOVES THE PICTURE", "ok": true, "secs": 154.1}
+{"name": "SMOOTH IS A BUDGET", "started": 1796392648}
+{"name": "SMOOTH IS A BUDGET", "ok": false, "secs": 232.0}
+{"name": "TWO FIGHTS AND TEN TOWNS", "started": 1796392887}
+{"name": "TWO FIGHTS AND TEN TOWNS", "ok": true, "secs": 298.2}
+{"name": "THE ZOOM DOWN INTO THE BOARD", "started": 1796393205}
+{"name": "THE ZOOM DOWN INTO THE BOARD", "ok": true, "secs": 388.0}
+{"name": "THE NEW BUILDS, THE IPHONE'S WAY", "started": 1796393601}
+{"name": "THE NEW BUILDS, THE IPHONE'S WAY", "ok": false, "secs": 279.1}
+{"name": "TWENTY FIGHTS HOLD MEMORY FLAT (UPRIGHT)", "started": 1796393883}
+{"name": "TWENTY FIGHTS HOLD MEMORY FLAT (UPRIGHT)", "ok": false, "secs": 560.0}
+{"name": "TWENTY FIGHTS HOLD MEMORY FLAT (SIDEWAYS)", "started": 1796394449}
+{"name": "TWENTY FIGHTS HOLD MEMORY FLAT (SIDEWAYS)", "ok": false, "secs": 429.1}
+{"name": "IN AND OUT THE IPHONE'S WAY", "started": 1796394880}
+{"name": "IN AND OUT THE IPHONE'S WAY", "ok": true, "secs": 165.2}
+{"name": "CAMP AND HIS PLACE THE IPHONE'S WAY (UPRIGHT)", "started": 1796395045}
+{"name": "CAMP AND HIS PLACE THE IPHONE'S WAY (UPRIGHT)", "ok": true, "secs": 97.8}
+{"name": "CAMP AND HIS PLACE THE IPHONE'S WAY (SIDEWAYS)", "started": 1796395143}
+{"name": "CAMP AND HIS PLACE THE IPHONE'S WAY (SIDEWAYS)", "ok": true, "secs": 95.5}
+{"name": "NEVER CHOPPY (THE FRAME WALK)", "started": 1796395240}
+{"name": "NEVER CHOPPY (THE FRAME WALK)", "cut": 578.1}
+{"name": "NO FREEZE OVER HALF A SECOND", "started": 1796395821}
+{"name": "NO FREEZE OVER HALF A SECOND", "ok": true, "secs": 472.6}
+{"name": "THE LOT IS BAKED WHILE HE READS", "started": 1796396295}
+{"name": "THE LOT IS BAKED WHILE HE READS", "ok": false, "secs": 124.8}
+{"name": "THE FLASH COSTS NO FRAMES", "started": 1796396420}
+{"name": "THE FLASH COSTS NO FRAMES", "ok": false, "secs": 243.0}
+{"name": "THE UI MORPHS EVERYWHERE", "started": 1796396665}
+{"name": "THE UI MORPHS EVERYWHERE", "ok": false, "secs": 132.3}
+{"name": "THE CAMP IS THE FIGHT'S BOARD", "started": 1796396797}
+{"name": "THE CAMP IS THE FIGHT'S BOARD", "ok": false, "secs": 354.2}
+{"name": "THE CAMP WAITS FOR HIM", "started": 1796397153}
+{"name": "THE CAMP WAITS FOR HIM", "ok": true, "secs": 240.6}
+{"name": "THE CAMP IS SET UP ON THE BOARD", "started": 1796397394}
+{"name": "THE CAMP IS SET UP ON THE BOARD", "ok": false, "secs": 320.8}
+{"name": "THE FIGHT'S WEIGHT", "started": 1796397717}
+{"name": "THE FIGHT'S WEIGHT", "ok": false, "secs": 129.1}
+{"name": "THE CAMP RESTS ON THE KEY", "started": 1796397846}
+{"name": "THE CAMP RESTS ON THE KEY", "ok": true, "secs": 292.3}
+{"name": "THE CAMP LETS GO WHEN HE LEAVES", "started": 1796398140}
+{"name": "THE CAMP LETS GO WHEN HE LEAVES", "ok": true, "secs": 105.2}
+{"name": "A MAN IS DRAWN ONCE", "started": 1796398245}
+{"name": "A MAN IS DRAWN ONCE", "ok": false, "secs": 143.9}
+{"name": "THE VOTE TAB IS NEVER CHOPPY", "started": 1796398389}
+{"name": "THE VOTE TAB IS NEVER CHOPPY", "ok": false, "secs": 14.8}
