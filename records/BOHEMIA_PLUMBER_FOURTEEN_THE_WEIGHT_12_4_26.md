@@ -184,6 +184,10 @@ PROVED, THE SAME PIXELS (the repo, whole sheets there, and the site, only the li
 MEMORY (PLUMBER FIFTEEN's, not held here): each of the nine places now decodes a sheet's atlas, not the sheet: 5,228 MB of the 264 sheets
 decoded against 1,088 MB of their atlases (the packer's own totals), about a fifth.
 
+THE DOOR RE-READ after the ship (dd2497688, tools/bohemia_the_weight.js --measure): 9.14, 9.15, 10.91 MB, median 9.15 (was 9.08), NEW
+GAME 21.4 s at 4x; THE WEIGHT 7/0 (D1 9.1 under the 9.6 ratchet). The 10.91 open lit NEW GAME at 31 s and 1.8 MB more landed before it:
+some loads run on a clock rather than on window.__afterDoor; the next door lever with RUN's street banks.
+
 NEXT FOR THE SITE: the face strips (faces*.webp, 0.5 MB) and the carts (0.7 MB) are not packed; small. The biggest whole folders now:
 rig_idles 77.8, slices/vote 73.2, fight_ground 72.3, fight_rig 75.4 (the atlases), character 41.5, rig_hold 40.4 (section 2's table).
 

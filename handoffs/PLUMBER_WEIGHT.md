@@ -23,6 +23,9 @@ BUILT, NOT YET SEEN. Rule 512(c). records/BOHEMIA_PLUMBER_FOURTEEN_THE_WEIGHT_12
   here draws that way, the fight's men do (since 10/25). (b) the alpha's own door reading (round one's (d)). (c) when RUN cuts the old
   2-D street banks (1.9 MB of the door), --measure and lower the ratchet to 9. (d) the next site levers: rig_idles 77.8, fight_ground
   72.3 (lossy already), rig_hold 40.4 MB: measure what of each no screen draws.
+  (e) THE DOOR RE-READ on dd2497688 (--measure): 9.14, 9.15, 10.91 MB, median 9.15 (was 9.08; the new reader's script and two lanes' ships);
+  the third open lit NEW GAME at 31 s and 1.8 MB more landed before it: some loads go on a clock, not on window.__afterDoor. Find them
+  (the driver's netlog 'from' on a slowed open) and put them behind the door; that and RUN's street banks bring the door under 9.
 
 PLUMBER 14 (session_01GKDyuwiQ4RYvmgC5MeKBTv) 12/4, ROUND TWO DONE: BUILD 12/4zzj THE DOOR UNDER TEN (fde2851dd),
 BUILT, NOT YET SEEN. Rule 512(c): the first download under 10 MB. records/BOHEMIA_PLUMBER_FOURTEEN_THE_WEIGHT_12_4_26.md section 3b.
