@@ -143,7 +143,7 @@ if (BEFORE) { for (const f of CHANGED) OLD[f] = execSync('git show ' + (process.
   await tapSel(page.mainFrame(), '#bohphone .fh .fme'); await wait(500); await f.evaluate(() => { UI.pend = null; hud(); });
   /* X: the prize is true: the fight's own spoils report (what rides home) carries the prize the card names, and the drop rule finds it */
   T.prizeTrue = await f.evaluate((id) => { try { const v = FIGHT.byId(id), sp = spoilsOf(), b = sp.bodies.find(x => x.name === v.name);
-      return { body: b ? { champion: !!b.champion, prize: b.prize || null, weapon: b.weapon && b.weapon.id } : null, read: v.champRead ? v.champRead.prize : null }; } catch (e) { return { err: String(e) }; } }, T.champ.id);
+      return { body: b ? { champion: !!b.champion, prize: b.prize || null, weapon: b.weapon && b.weapon.id, shield: b.shield && b.shield.id, body: b.body && b.body.id, head: b.head && b.head.id } : null, read: v.champRead ? v.champRead.prize : null }; }   /* ARMORY 5: his named piece may be his coat, his helmet or his shield */ catch (e) { return { err: String(e) }; } }, T.champ.id);
   log('PRIZE', JSON.stringify(T.prizeTrue));
   T.errors = errs;
   fs.writeFileSync(path.join(OUT, 'champion.json'), JSON.stringify(T, null, 1));

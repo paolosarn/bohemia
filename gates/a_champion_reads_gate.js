@@ -19,7 +19,7 @@
      C5  THE WORST ROW: every mark, the skull and a gun's cases in one card row: nothing off the card, no two pieces on top of each other;
          the same row on a plain man of theirs (the row is the card's)
      C6  HIS SHEET: his title, why he is dangerous, the prize with its picture; on the glass; nothing spills out of the weapon's well
-     C7  THE PRIZE RIDES HOME: the fight's own spoils report for him (a champion, his weapon, his pockets' batteries) is the prize the card names
+     C7  THE PRIZE RIDES HOME: the fight's own spoils report for him (a champion, his named piece, his pockets' batteries) is the prize the card names
      C8  ONE WEAPON, ONE NAME (FIGHT SCREEN 5, row 796): the well names his weapon; the line over it names no other (his class word);
          a named piece is said in the well by the name the prize says
      errors  no page error
@@ -97,10 +97,10 @@ const c6 = (T) => T.sheet.shown && T.sheet.onGlass && T.sheet.champ && T.sheet.c
    well names his weapon in our words and the line above it names no other (his job's word, the weapon's class, is not on the sheet
    unless it is the well's own word) */
 const c8 = (T) => !!T.sheet.well && !!T.sheet.job && (T.sheet.job === T.sheet.well || T.sheet.sub.toUpperCase().indexOf(T.sheet.job) < 0)
-  && (!(T.champ.read && T.champ.read.prize && T.champ.read.prize.named) || T.sheet.well === T.champ.read.prize.name);   /* a named piece: the well says the name the prize says */
+  && (!(T.champ.read && T.champ.read.prize && T.champ.read.prize.named && T.champ.read.prize.part === 'weapon') || T.sheet.well === T.champ.read.prize.name);   /* a named weapon: the well says the name the prize says (ARMORY 5: a named coat, helmet or shield is not in the well) */
 check(ok(c8), 'C8', 'one weapon, one name: ' + say(T => 'line "' + String(T.sheet.sub).trim() + '", well "' + T.sheet.well + '", his job ' + T.sheet.job + ', the prize names ' + (T.champ.read && T.champ.read.prize ? T.champ.read.prize.name : '-')));
 check(ok(c6), 'C6', 'his sheet: ' + say(T => (T.sheet.champ ? T.sheet.champ.text : 'NO CHAMPION BLOCK') + ', picture ' + (T.sheet.champ && T.sheet.champ.pic ? T.sheet.champ.pic.join(',') : 'none') + ', fits ' + (T.sheet.fits && T.sheet.fits.fits) + ' at step ' + (T.sheet.fits && T.sheet.fits.step) + ', spill ' + JSON.stringify(T.sheet.spill)));
-const c7 = (T) => T.prizeTrue && T.prizeTrue.body && T.prizeTrue.body.champion && T.prizeTrue.read && T.prizeTrue.body.weapon === T.prizeTrue.read.id && ((T.prizeTrue.body.prize || {}).batteries | 0) === (T.prizeTrue.read.batteries | 0);
+const c7 = (T) => T.prizeTrue && T.prizeTrue.body && T.prizeTrue.body.champion && T.prizeTrue.read && T.prizeTrue.body[T.prizeTrue.read.part || 'weapon'] === T.prizeTrue.read.id && ((T.prizeTrue.body.prize || {}).batteries | 0) === (T.prizeTrue.read.batteries | 0);   /* ARMORY 5: the piece the read names (his named weapon, coat, helmet or shield) is the one the spoils carry home */
 check(ok(c7), 'C7', 'the prize rides home: ' + say(T => JSON.stringify(T.prizeTrue)));
 check(ok(T => !(T.errors || []).length), 'errors', say(T => (T.errors || []).length + ' page errors'));
 const PL = run('upright', { PLANT: '1' });

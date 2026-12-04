@@ -21,7 +21,16 @@
   "heater_shield": "a cop car door",
   "living_tree_shield": "a mesquite riot shield",
   "ancient_tower_shield": "a stretch-limo car door",
-  "kraken_shield": "a Lake Mead riot shield"
+  "kraken_shield": "a Lake Mead riot shield",
+  "champ_shield_dragon": "The Dragon, a riot shield",
+  "champ_shield_squad_car": "The Squad Car, a riot shield",
+  "champ_shield_spinner": "The Spinner, a riot shield",
+  "champ_shield_billboard": "The Billboard, a riot shield",
+  "champ_shield_chapel": "The Chapel Door, a car door",
+  "champ_shield_neon_wing": "The Neon Wing, a riot shield",
+  "champ_shield_checkpoint": "The Checkpoint, a riot shield",
+  "champ_shield_getaway": "The Getaway, a car door",
+  "champ_shield_stop_sign": "The Stop Sign, a riot shield"
  },
  "body": {
   "tattered_sackcloth": "a shredded work jacket",
@@ -122,7 +131,18 @@
   "debt_numbered_jacket": "a numbered work jacket",
   "hunt_hide_patch_vest": "a hide-patch padded vest",
   "pit_fight_robe_carrier": "a fight-robe plate carrier",
-  "wolf_gilded_riot_armour": "a gilded full riot armour"
+  "wolf_gilded_riot_armour": "a gilded full riot armour",
+  "champ_body_bouncer": "The Bouncer, a plate carrier",
+  "champ_body_roadie": "The Roadie, a plate carrier",
+  "champ_body_floor_man": "The Floor Man, full riot armour",
+  "champ_body_high_roller": "The High Roller, full riot armour",
+  "champ_body_union": "The Union Colours, full riot armour",
+  "champ_body_showgirl": "The Showgirl, full riot armour",
+  "champ_body_contractor": "The Contractor, full riot armour",
+  "champ_body_coin_tray": "The Coin Tray, full riot armour",
+  "champ_body_big_cat": "The Big Cat, full riot armour",
+  "champ_body_vault_door": "The Vault Door, full riot armour",
+  "champ_body_safe_deposit": "The Safe Deposit, full riot armour"
  },
  "head": {
   "mouthpiece": "a dust-mask rag hood",
@@ -229,6 +249,18 @@
   "faith_bone_cowl": "a bone-cowl rag hood",
   "hunt_fur_ruff_hard_hat": "a fur-ruff hard hat",
   "pit_sparring_riot_helmet": "a sparring riot helmet",
-  "wolf_gilded_riot_helm": "a gilded full riot helm"
+  "wolf_gilded_riot_helm": "a gilded full riot helm",
+  "champ_head_lineman": "The Lineman, a riot helmet",
+  "champ_head_coyote": "The Coyote, a riot helmet",
+  "champ_head_sand_rider": "The Sand Rider, a full riot helm",
+  "champ_head_headdress": "The Headdress, a full riot helm",
+  "champ_head_bellhop": "The Bellhop, a full riot helm",
+  "champ_head_rooster": "The Rooster, a full riot helm",
+  "champ_head_lab_hide": "The Lab Hide, a full riot helm",
+  "champ_head_bomb_squad": "The Bomb Squad, a full riot helm",
+  "champ_head_racer": "The Racer, a full riot helm",
+  "champ_head_drum_major": "The Drum Major, a full riot helm",
+  "champ_head_riot_captain": "The Riot Captain, a full riot helm",
+  "champ_head_desert_inn": "The Desert Inn, a full riot helm"
  }
 }

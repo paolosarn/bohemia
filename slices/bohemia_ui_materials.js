@@ -511,7 +511,7 @@
     /* RUN TWO __THE_SHOP_SAYS_WHAT_IT_DOES__ (rule 202(d)): every shield, armour and helmet row its own name, the object word still in it
        (records/target/bb/armour_names.json, the market's own file); the bucket when the file is not read */
     var NM = ARMOUR_NAMES && ARMOUR_NAMES[k === 'shield' ? 'shields' : k];
-    return { id: row.id, kind: k, name: (NM && NM[row.id]) || armourName(k, row.durability), dur: row.durability || 0 };
+    return { id: row.id, kind: k, name: (NM && NM[row.id]) || armourName(k, row.durability), dur: row.durability || 0, named: !!(row.armory && row.armory.named) };   /* ARMORY 5: a champion's named coat, helmet or shield is drawn as a named piece (qualOf) */
   }
   var OBJECTS = ['pistol', 'shotgun', 'rifle', 'pipe', 'sledge', 'bottles', 'machete', 'fire axe', 'rebar spear', 'cleaver', 'chain', 'pole hook', 'compound bow',
     'work jacket', 'padded vest', 'plate carrier', 'full riot armour', 'rag hood', 'hard hat', 'riot helmet', 'full riot helm', 'car door', 'riot shield',

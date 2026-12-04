@@ -1,0 +1,483 @@
+{
+ "bands": {
+  "weapon": {
+   "band": [
+    "brigand_leader_champion",
+    "brigand_thug",
+    "brigand_thug"
+   ],
+   "id": "champ_sword_2"
+  },
+  "body": {
+   "band": [
+    "brigand_leader_champion",
+    "brigand_thug",
+    "brigand_raider"
+   ],
+   "id": "champ_body_roadie"
+  },
+  "head": {
+   "band": [
+    "brigand_leader_champion",
+    "brigand_thug",
+    "brigand_poacher"
+   ],
+   "id": "champ_head_coyote"
+  },
+  "shield": {
+   "band": [
+    "brigand_leader_champion",
+    "brigand_raider",
+    "brigand_raider"
+   ],
+   "id": "champ_shield_chapel"
+  }
+ },
+ "shots": [
+  {
+   "part": "weapon",
+   "band": [
+    "brigand_leader_champion",
+    "brigand_thug",
+    "brigand_thug"
+   ],
+   "champ": {
+    "name": "BIG CHUY",
+    "named": {
+     "part": "weapon",
+     "id": "champ_spear_1"
+    },
+    "weapon": "The Surveyor's Pin",
+    "shield": "Kite Shield",
+    "armB": 400,
+    "armH": 362,
+    "line": "ON HIM: THE SURVEYOR'S PIN AND 12 BATTERIES. YOURS IF HE FALLS.",
+    "finish": null,
+    "fig": {
+     "x": 142,
+     "y": 268,
+     "width": 135,
+     "height": 113
+    }
+   },
+   "sheet": {
+    "shown": true,
+    "prize": "ON HIM: THE SURVEYOR'S PIN AND 12 BATTERIES. YOURS IF HE FALLS.",
+    "pic": true
+   },
+   "file": "in the card (row 1)",
+   "errs": []
+  },
+  {
+   "part": "shield",
+   "band": [
+    "brigand_leader_champion",
+    "brigand_raider",
+    "brigand_raider"
+   ],
+   "champ": {
+    "name": "MAMA LOCA",
+    "named": {
+     "part": "shield",
+     "id": "champ_shield_chapel"
+    },
+    "weapon": "Fighting Spear",
+    "shield": "The Chapel Door",
+    "armB": 400,
+    "armH": 362,
+    "line": "ON HER: THE CHAPEL DOOR (HER SHIELD) AND 12 BATTERIES. YOURS IF SHE FALLS.",
+    "finish": "grayscale(.8) sepia(.35) brightness(1.45) contrast(.9)",
+    "fig": {
+     "x": 142,
+     "y": 268,
+     "width": 135,
+     "height": 113
+    }
+   },
+   "sheet": {
+    "shown": true,
+    "prize": "ON HER: THE CHAPEL DOOR (HER SHIELD) AND 12 BATTERIES. YOURS IF SHE FALLS.",
+    "pic": true
+   },
+   "file": "in the card (row 1)",
+   "figFile": "armory5_shield_held.jpg",
+   "errs": []
+  },
+  {
+   "part": "body",
+   "band": [
+    "brigand_leader_champion",
+    "brigand_thug",
+    "brigand_raider"
+   ],
+   "champ": {
+    "name": "MAMA LOCA",
+    "named": {
+     "part": "body",
+     "id": "champ_body_roadie"
+    },
+    "weapon": "Fighting Spear",
+    "shield": "Kite Shield",
+    "armB": 165,
+    "armH": 362,
+    "line": "ON HER: THE ROADIE (HER ARMOUR) AND 8 BATTERIES. YOURS IF SHE FALLS.",
+    "finish": null,
+    "fig": {
+     "x": 142,
+     "y": 268,
+     "width": 135,
+     "height": 113
+    }
+   },
+   "sheet": {
+    "shown": true,
+    "prize": "ON HER: THE ROADIE (HER ARMOUR) AND 8 BATTERIES. YOURS IF SHE FALLS.",
+    "pic": true
+   },
+   "file": "in the card (row 1)",
+   "errs": []
+  },
+  {
+   "part": "head",
+   "band": [
+    "brigand_leader_champion",
+    "brigand_thug",
+    "brigand_poacher"
+   ],
+   "champ": {
+    "name": "LA NAVAJA",
+    "named": {
+     "part": "head",
+     "id": "champ_head_coyote"
+    },
+    "weapon": "Fighting Spear",
+    "shield": "Kite Shield",
+    "armB": 400,
+    "armH": 165,
+    "line": "ON HER: THE COYOTE (HER HELMET) AND 8 BATTERIES. YOURS IF SHE FALLS.",
+    "finish": null,
+    "fig": {
+     "x": 142,
+     "y": 268,
+     "width": 135,
+     "height": 113
+    }
+   },
+   "sheet": {
+    "shown": true,
+    "prize": "ON HER: THE COYOTE (HER HELMET) AND 8 BATTERIES. YOURS IF SHE FALLS.",
+    "pic": true
+   },
+   "file": "in the card (row 1)",
+   "errs": []
+  }
+ ],
+ "icons": [
+  {
+   "kind": "body",
+   "id": "champ_body_bouncer",
+   "name": "The Bouncer",
+   "obj": "The Bouncer, a plate carrier",
+   "holds": 135,
+   "weighs": 9,
+   "bb": "Hardened Leather Armor"
+  },
+  {
+   "kind": "body",
+   "id": "champ_body_roadie",
+   "name": "The Roadie",
+   "obj": "The Roadie, a plate carrier",
+   "holds": 165,
+   "weighs": 11,
+   "bb": "Studded Mail Armor"
+  },
+  {
+   "kind": "body",
+   "id": "champ_body_floor_man",
+   "name": "The Floor Man",
+   "obj": "The Floor Man, full riot armour",
+   "holds": 190,
+   "weighs": 10,
+   "bb": "Named Noble Mail Armor"
+  },
+  {
+   "kind": "body",
+   "id": "champ_body_high_roller",
+   "name": "The High Roller",
+   "obj": "The High Roller, full riot armour",
+   "holds": 245,
+   "weighs": 19,
+   "bb": "Black and Gold Armor"
+  },
+  {
+   "kind": "body",
+   "id": "champ_body_union",
+   "name": "The Union Colours",
+   "obj": "The Union Colours, full riot armour",
+   "holds": 245,
+   "weighs": 20,
+   "bb": "Heraldic Mail Hauberk"
+  },
+  {
+   "kind": "body",
+   "id": "champ_body_showgirl",
+   "name": "The Showgirl",
+   "obj": "The Showgirl, full riot armour",
+   "holds": 280,
+   "weighs": 22,
+   "bb": "Golden Scale Armor"
+  },
+  {
+   "kind": "body",
+   "id": "champ_body_contractor",
+   "name": "The Contractor",
+   "obj": "The Contractor, full riot armour",
+   "holds": 305,
+   "weighs": 26,
+   "bb": "Named Sellsword's Armor"
+  },
+  {
+   "kind": "body",
+   "id": "champ_body_coin_tray",
+   "name": "The Coin Tray",
+   "obj": "The Coin Tray, full riot armour",
+   "holds": 335,
+   "weighs": 34,
+   "bb": "Golden Lamellar Armor"
+  },
+  {
+   "kind": "body",
+   "id": "champ_body_big_cat",
+   "name": "The Big Cat",
+   "obj": "The Big Cat, full riot armour",
+   "holds": 340,
+   "weighs": 29,
+   "bb": "Leopard Armor"
+  },
+  {
+   "kind": "body",
+   "id": "champ_body_vault_door",
+   "name": "The Vault Door",
+   "obj": "The Vault Door, full riot armour",
+   "holds": 355,
+   "weighs": 30,
+   "bb": "Plated Mail Hauberk"
+  },
+  {
+   "kind": "body",
+   "id": "champ_body_safe_deposit",
+   "name": "The Safe Deposit",
+   "obj": "The Safe Deposit, full riot armour",
+   "holds": 375,
+   "weighs": 36,
+   "bb": "Enhanced Coat of Plates"
+  },
+  {
+   "kind": "head",
+   "id": "champ_head_lineman",
+   "name": "The Lineman",
+   "obj": "The Lineman, a riot helmet",
+   "holds": 145,
+   "weighs": 5,
+   "bb": "Norse Helmet"
+  },
+  {
+   "kind": "head",
+   "id": "champ_head_coyote",
+   "name": "The Coyote",
+   "obj": "The Coyote, a riot helmet",
+   "holds": 165,
+   "weighs": 6,
+   "bb": "Wolf Helmet"
+  },
+  {
+   "kind": "head",
+   "id": "champ_head_sand_rider",
+   "name": "The Sand Rider",
+   "obj": "The Sand Rider, a full riot helm",
+   "holds": 235,
+   "weighs": 10,
+   "bb": "Named Steppe Helmet"
+  },
+  {
+   "kind": "head",
+   "id": "champ_head_headdress",
+   "name": "The Headdress",
+   "obj": "The Headdress, a full riot helm",
+   "holds": 280,
+   "weighs": 14,
+   "bb": "Golden Feathered Helmet"
+  },
+  {
+   "kind": "head",
+   "id": "champ_head_bellhop",
+   "name": "The Bellhop",
+   "obj": "The Bellhop, a full riot helm",
+   "holds": 300,
+   "weighs": 15,
+   "bb": "Red and Gold Band Helmet"
+  },
+  {
+   "kind": "head",
+   "id": "champ_head_rooster",
+   "name": "The Rooster",
+   "obj": "The Rooster, a full riot helm",
+   "holds": 310,
+   "weighs": 16,
+   "bb": "Feathered Nasal Helmet"
+  },
+  {
+   "kind": "head",
+   "id": "champ_head_lab_hide",
+   "name": "The Lab Hide",
+   "obj": "The Lab Hide, a full riot helm",
+   "holds": 310,
+   "weighs": 16,
+   "bb": "Lindwurm Helmet"
+  },
+  {
+   "kind": "head",
+   "id": "champ_head_bomb_squad",
+   "name": "The Bomb Squad",
+   "obj": "The Bomb Squad, a full riot helm",
+   "holds": 310,
+   "weighs": 16,
+   "bb": "Named Nordic Helmet"
+  },
+  {
+   "kind": "head",
+   "id": "champ_head_racer",
+   "name": "The Racer",
+   "obj": "The Racer, a full riot helm",
+   "holds": 310,
+   "weighs": 16,
+   "bb": "Sallet"
+  },
+  {
+   "kind": "head",
+   "id": "champ_head_drum_major",
+   "name": "The Drum Major",
+   "obj": "The Drum Major, a full riot helm",
+   "holds": 330,
+   "weighs": 17,
+   "bb": "Heraldic Bascinet"
+  },
+  {
+   "kind": "head",
+   "id": "champ_head_riot_captain",
+   "name": "The Riot Captain",
+   "obj": "The Riot Captain, a full riot helm",
+   "holds": 330,
+   "weighs": 17,
+   "bb": "Named Conic Helmet"
+  },
+  {
+   "kind": "head",
+   "id": "champ_head_desert_inn",
+   "name": "The Desert Inn",
+   "obj": "The Desert Inn, a full riot helm",
+   "holds": 340,
+   "weighs": 18,
+   "bb": "Gold and Black Turban"
+  },
+  {
+   "kind": "shields",
+   "id": "champ_shield_dragon",
+   "name": "The Dragon",
+   "obj": "The Dragon, a riot shield",
+   "holds": 67,
+   "weighs": 16,
+   "md": 15,
+   "rd": 33,
+   "bb": "Dragon Kite Shield"
+  },
+  {
+   "kind": "shields",
+   "id": "champ_shield_squad_car",
+   "name": "The Squad Car",
+   "obj": "The Squad Car, a riot shield",
+   "holds": 84,
+   "weighs": 18,
+   "md": 26,
+   "rd": 15,
+   "bb": "Metal Heater Shield"
+  },
+  {
+   "kind": "shields",
+   "id": "champ_shield_spinner",
+   "name": "The Spinner",
+   "obj": "The Spinner, a riot shield",
+   "holds": 60,
+   "weighs": 18,
+   "md": 25,
+   "rd": 22,
+   "bb": "Golden Round Shield"
+  },
+  {
+   "kind": "shields",
+   "id": "champ_shield_billboard",
+   "name": "The Billboard",
+   "obj": "The Billboard, a riot shield",
+   "holds": 67,
+   "weighs": 16,
+   "md": 15,
+   "rd": 33,
+   "bb": "Pavise Shield"
+  },
+  {
+   "kind": "shields",
+   "id": "champ_shield_chapel",
+   "name": "The Chapel Door",
+   "obj": "The Chapel Door, a car door",
+   "holds": 32,
+   "weighs": 11,
+   "md": 26,
+   "rd": 15,
+   "bb": "Relic Heater Shield"
+  },
+  {
+   "kind": "shields",
+   "id": "champ_shield_neon_wing",
+   "name": "The Neon Wing",
+   "obj": "The Neon Wing, a riot shield",
+   "holds": 45,
+   "weighs": 14,
+   "md": 26,
+   "rd": 15,
+   "bb": "Winged Shield"
+  },
+  {
+   "kind": "shields",
+   "id": "champ_shield_checkpoint",
+   "name": "The Checkpoint",
+   "obj": "The Checkpoint, a riot shield",
+   "holds": 60,
+   "weighs": 18,
+   "md": 23,
+   "rd": 23,
+   "bb": "Named Sipar Shield"
+  },
+  {
+   "kind": "shields",
+   "id": "champ_shield_getaway",
+   "name": "The Getaway",
+   "obj": "The Getaway, a car door",
+   "holds": 32,
+   "weighs": 11,
+   "md": 20,
+   "rd": 20,
+   "bb": "Bandit Heater Shield"
+  },
+  {
+   "kind": "shields",
+   "id": "champ_shield_stop_sign",
+   "name": "The Stop Sign",
+   "obj": "The Stop Sign, a riot shield",
+   "holds": 48,
+   "weighs": 13,
+   "md": 15,
+   "rd": 33,
+   "bb": "Bandit Kite Shield"
+  }
+ ]
+}

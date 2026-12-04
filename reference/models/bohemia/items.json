@@ -26,7 +26,9 @@
     "ancient_coffin_shield",
     "decayed_heater_shield",
     "heater_shield",
-    "ancient_tower_shield"
+    "ancient_tower_shield",
+    "champ_shield_chapel",
+    "champ_shield_getaway"
    ],
    "sha1": "cda4671959e8a2e6a71370be8503e49b50b62812",
    "w": 0.92,
@@ -117,7 +119,14 @@
     "lindwurm_shield",
     "sipar_shield",
     "living_tree_shield",
-    "kraken_shield"
+    "kraken_shield",
+    "champ_shield_dragon",
+    "champ_shield_squad_car",
+    "champ_shield_spinner",
+    "champ_shield_billboard",
+    "champ_shield_neon_wing",
+    "champ_shield_checkpoint",
+    "champ_shield_stop_sign"
    ],
    "sha1": "0c44186caeacc94458c5de86ed956f006ff715a6",
    "w": 0.52,
@@ -992,7 +1001,9 @@
     "light_scale_armor",
     "heavy_iron_armor",
     "decayed_reinforced_mail_hauberk",
-    "riot_gear_jacket"
+    "riot_gear_jacket",
+    "champ_body_bouncer",
+    "champ_body_roadie"
    ],
    "sha1": "f4ec319026e8cdd04cea75236fe9b9234b2e9d17",
    "measured": {
@@ -1055,7 +1066,16 @@
     "adorned_heavy_mail_hauberk",
     "coat_of_scales",
     "coat_of_plates",
-    "road_sign_cuirass"
+    "road_sign_cuirass",
+    "champ_body_floor_man",
+    "champ_body_high_roller",
+    "champ_body_union",
+    "champ_body_showgirl",
+    "champ_body_contractor",
+    "champ_body_coin_tray",
+    "champ_body_big_cat",
+    "champ_body_vault_door",
+    "champ_body_safe_deposit"
    ],
    "sha1": "7f05ae592578e22e6b7e887fd94ff378923c9aff",
    "measured": {
@@ -1244,7 +1264,9 @@
     "crude_faceguard_helmet",
     "closed_flat_top_helmet",
     "football_helmet",
-    "welding_mask"
+    "welding_mask",
+    "champ_head_lineman",
+    "champ_head_coyote"
    ],
    "sha1": "1290a258e1464734f879f053a09f09519fb1add9",
    "measured": {
@@ -1315,7 +1337,17 @@
     "adorned_full_helm",
     "full_helm",
     "decorated_full_helm",
-    "riot_gas_helmet"
+    "riot_gas_helmet",
+    "champ_head_sand_rider",
+    "champ_head_headdress",
+    "champ_head_bellhop",
+    "champ_head_rooster",
+    "champ_head_lab_hide",
+    "champ_head_bomb_squad",
+    "champ_head_racer",
+    "champ_head_drum_major",
+    "champ_head_riot_captain",
+    "champ_head_desert_inn"
    ],
    "sha1": "3fb8e51a85a22b3ef6b58727c30fe8f53f38895a",
    "measured": {

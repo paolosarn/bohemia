@@ -507,6 +507,75 @@
    "name": "a gilded full riot helm",
    "class": "riot_helmet",
    "own": "own_wolf_gilded_riot_helm"
+  },
+  "champ_head_lineman": {
+   "name": "The Lineman, a riot helmet",
+   "class": "hard_hat"
+  },
+  "champ_head_coyote": {
+   "name": "The Coyote, a riot helmet",
+   "class": "riot_helmet"
+  },
+  "champ_head_sand_rider": {
+   "name": "The Sand Rider, a full riot helm",
+   "class": "moto_helmet",
+   "feats": [
+    "chain"
+   ]
+  },
+  "champ_head_headdress": {
+   "name": "The Headdress, a full riot helm",
+   "class": "riot_helmet",
+   "feats": [
+    "spike"
+   ]
+  },
+  "champ_head_bellhop": {
+   "name": "The Bellhop, a full riot helm",
+   "class": "riot_helmet"
+  },
+  "champ_head_rooster": {
+   "name": "The Rooster, a full riot helm",
+   "class": "welder_mask"
+  },
+  "champ_head_lab_hide": {
+   "name": "The Lab Hide, a full riot helm",
+   "class": "riot_helmet",
+   "feats": [
+    "chain"
+   ]
+  },
+  "champ_head_bomb_squad": {
+   "name": "The Bomb Squad, a full riot helm",
+   "class": "moto_helmet",
+   "feats": [
+    "chain_closed"
+   ]
+  },
+  "champ_head_racer": {
+   "name": "The Racer, a full riot helm",
+   "class": "moto_helmet"
+  },
+  "champ_head_drum_major": {
+   "name": "The Drum Major, a full riot helm",
+   "class": "riot_helmet",
+   "feats": [
+    "spike"
+   ]
+  },
+  "champ_head_riot_captain": {
+   "name": "The Riot Captain, a full riot helm",
+   "class": "riot_helmet",
+   "feats": [
+    "chain"
+   ]
+  },
+  "champ_head_desert_inn": {
+   "name": "The Desert Inn, a full riot helm",
+   "class": "brim_helmet",
+   "feats": [
+    "chain_closed"
+   ]
   }
  },
  "body": {
@@ -950,6 +1019,59 @@
    "name": "a gilded full riot armour",
    "class": "riot_armour",
    "own": "own_wolf_gilded_riot_armour"
+  },
+  "champ_body_bouncer": {
+   "name": "The Bouncer, a plate carrier",
+   "class": "plated_jacket"
+  },
+  "champ_body_roadie": {
+   "name": "The Roadie, a plate carrier",
+   "class": "plated_jacket"
+  },
+  "champ_body_floor_man": {
+   "name": "The Floor Man, full riot armour",
+   "class": "police_vest",
+   "feats": [
+    "chain"
+   ]
+  },
+  "champ_body_high_roller": {
+   "name": "The High Roller, full riot armour",
+   "class": "riot_armour"
+  },
+  "champ_body_union": {
+   "name": "The Union Colours, full riot armour",
+   "class": "police_vest",
+   "feats": [
+    "chain"
+   ]
+  },
+  "champ_body_showgirl": {
+   "name": "The Showgirl, full riot armour",
+   "class": "plated_jacket"
+  },
+  "champ_body_contractor": {
+   "name": "The Contractor, full riot armour",
+   "class": "riot_armour"
+  },
+  "champ_body_coin_tray": {
+   "name": "The Coin Tray, full riot armour",
+   "class": "plated_jacket"
+  },
+  "champ_body_big_cat": {
+   "name": "The Big Cat, full riot armour",
+   "class": "riot_armour"
+  },
+  "champ_body_vault_door": {
+   "name": "The Vault Door, full riot armour",
+   "class": "riot_armour",
+   "feats": [
+    "chain"
+   ]
+  },
+  "champ_body_safe_deposit": {
+   "name": "The Safe Deposit, full riot armour",
+   "class": "riot_armour"
   }
  },
  "_counts": {

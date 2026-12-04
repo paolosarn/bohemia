@@ -16,6 +16,11 @@ Idempotent: every row it wrote before is taken out first. `check` only measures.
     python3 tools/bohemia_armory.py [write|check] [weapons]
 ARMORY 3 (11/27): 'write weapons' writes the weapons only and leaves every armour row, name, look and model as it is on disk
 (measured: a full rerun put ORIGINS' 11/7 armour rows back to ARMORY 1's source line and key order, and re-bucketed their models).
+ARMORY 5 (12/4): A FULL `write` IS SAFE AGAIN, at the root: an armour row with 'origin' is ORIGINS' (tools/bohemia_origins_their_own_gear.py
+writes it, its source line, its own model), so this tool keeps that row, its name, its look and its model exactly as they are on disk, in its
+place; and a weapon copied off its family's row no longer carries that row's own shop roll ('shop', ARMORY 4: the greatsword's R 60 was
+riding onto The Headliner, a piece no stall sells). NEW: the champion's named armour, helmet ('named' + 'bb': Battle Brothers' own named
+piece's numbers, the middle of the wiki's ranges) and shields (armory.json 'shields': a plain shield's row made better in two named stats).
 """
 import copy, json, os, re, sys
 
@@ -108,6 +113,74 @@ def fire_skills(s, r, a, wid, rec):
     return None
 
 
+def market_word(k, d):
+    """the object a piece's weight makes it, word for word RUN TWO's armourName (the shop, the crew screen and UI's icons share it)"""
+    if k == 'head': return 'a rag hood' if d < 40 else 'a hard hat' if d < 100 else 'a riot helmet' if d < 180 else 'a full riot helm'
+    if k == 'shields': return 'a car door' if d < 40 else 'a riot shield'
+    return 'a work jacket' if d < 40 else 'a padded vest' if d < 100 else 'a plate carrier' if d < 180 else 'full riot armour'
+
+
+def named_armour(k, s, rec):
+    """ARMORY 5 (12/4, rule 499(h)): a champion's named armour or helmet IS Battle Brothers' own named piece (s['bb'], its wiki page): its
+    durability and weight the middle of the wiki's ranges (bb_all/1337: x1.1 to 1.25 and 3 to 9 lighter; bb_all/1359: x1.1 to 1.25 and 1 to 4
+    lighter), its vision and its worth the wiki's own. Its name says the object its weight makes it (rule 202(d))."""
+    bb = s['bb']
+    r = {'id': s['id'], 'name': s['name'], 'durability': mean(bb['durability'][0], bb['durability'][1], r5),
+         'fatigue': mean(bb['fatigue'][0], bb['fatigue'][1], rint)}
+    if k == 'head': r['vision'] = bb.get('vision')
+    r['value'] = bb['value']
+    r['source'] = rec + " | ARMORY 5 named: Battle Brothers' " + bb['name'] + ' (durability %d to %d, fatigue %d to %d, the middle; worth %d) | %s' % (
+        bb['durability'][0], bb['durability'][1], bb['fatigue'][0], bb['fatigue'][1], bb['value'], bb['page'])
+    cls = s['class'].split('+')   # the look it is drawn as: its class and its feats (armour_looks.json 'feats', e.g. riot_helmet+spike)
+    r['armory'] = {'name': s['name'] + ', ' + market_word(k, r['durability']), 'class': cls[0], 'line': s['line'], 'tier': s['tier'], 'kind': s['kind'],
+                   'named': dict(s['named']), 'bb': bb['name'], 'draft': True}
+    if cls[1:]: r['armory']['feats'] = cls[1:]
+    return r
+
+
+def shield_object(r):
+    """the object a shield is drawn and modelled as, the one its market word names (a car door under 40, a riot shield over): the prop in
+    hand (rig_melee shield_by_row) and the model (items.json) are that word's, as every plain shield of that weight already is"""
+    return 'car_door' if market_word('shields', r['durability']) == 'a car door' else 'riot_shield'
+
+
+def named_shield(s, base, rec):
+    """ARMORY 5: a champion's named shield, Battle Brothers' named shield (bb_all/1382: two of five stats better, durability x1.2 to 1.6, each
+    defence x1.2 to 1.4, weight x0.7 to 0.9; the plain numbers are the low end of each range): its two named in 'improve', each at the middle
+    of its range (designed, never rolled, as the named weapons); the rest its plain numbers; the skills its plain shield's (named_of)"""
+    bb, im = s['bb'], s['improve']
+    X = {'durability': 1.4, 'melee_defense': 1.3, 'ranged_defense': 1.3, 'fatigue': 0.8}
+    r = copy.deepcopy(base)
+    for k in ('missing', 'conflicts', 'notes', 'dlc'): r.pop(k, None)
+    r['id'], r['name'] = s['id'], s['name']
+    for k in ('durability', 'melee_defense', 'ranged_defense', 'fatigue'):
+        lo = bb[k][0]
+        r[k] = rint(lo * X[k]) if k in im else lo
+    r['value'] = bb['value']
+    r['source'] = rec + " | ARMORY 5 named: Battle Brothers' " + bb['name'] + ', ' + ' and '.join(im) + ' better at the middle of their ranges, its skills ' + base['id'] + "'s | " + bb['page']
+    r['armory'] = {'name': s['name'] + ', ' + market_word('shields', r['durability']), 'line': s['line'], 'tier': s['tier'], 'kind': s['kind'],
+                   'named_of': s['named_of'], 'named': dict(s['named']), 'improve': list(im), 'bb': bb['name'], 'draft': True}
+    return r
+
+
+def champion_odds(cn, A):
+    """ARMORY 5: armory.json 'champion_named' as the fight reads it (ours.armory_champion): each list of Battle Brothers' named pieces as our
+    rows' ids (a row's armory.bb is the piece it is); a list none of our rows carries is dropped, so that part deals from every champion's
+    named piece of it"""
+    out = copy.deepcopy(cn)
+    rows = {'body': A['body'], 'head': A['head'], 'shield': A['shields']}
+    def ids(part, names):
+        got = [r['id'] for r in rows[part] if r.get('armory') and (r['armory'].get('named') or {}).get('champion') and r['armory'].get('bb') in names]
+        return got or None
+    for o in [out['value']['melee'], out['value']['ranged']] + list(out['value'].get('by_kind', {}).values()):
+        for part in ('body', 'head', 'shield'):
+            if part in o:
+                g = ids(part, o[part])
+                if g: o[part] = g
+                else: o.pop(part)
+    return out
+
+
 def ours_line(t, key, value):
     """ours.json keeps each top-level key in its own layout (one line, or laid out one space a level): that key's value replaced
     in the layout it had, or a new key added on one line before the closing brace"""
@@ -147,9 +220,11 @@ def main(mode, part=None):
     LATER = ('value', 'wiki_value', 'value_by')
     # a price, once written, is TUNING's (rule 21: one numbers table; TUNING 2 [price is power] moved them, and one moved with no note)
     later = {('w', r['id']): {k: r[k] for k in LATER if k in r} for r in W['rows'] if 'armory' in r}
-    for k in ('body', 'head'): later.update({(k, r['id']): {x: r[x] for x in LATER if x in r} for r in A[k] if 'armory' in r})
+    for k in ('body', 'head', 'shields'): later.update({(k, r['id']): {x: r[x] for x in LATER if x in r} for r in A[k] if 'armory' in r})
     W['rows'] = [r for r in W['rows'] if 'armory' not in r]
-    for k in ('body', 'head'): A[k] = [r for r in A[k] if 'armory' not in r]
+    # ARMORY 5: ORIGINS' rows as they are on disk (their tool's), kept whole and in their place; every other armory row is rewritten
+    theirs = {k: {r['id']: r for r in A[k] if 'armory' in r and r['armory'].get('origin')} for k in ('body', 'head')}
+    for k in ('body', 'head', 'shields'): A[k] = [r for r in A[k] if 'armory' not in r]
     wid = {r['id']: r for r in W['rows']}
     out_w, bad = [], []
     for s in spec['weapons']:
@@ -157,7 +232,7 @@ def main(mode, part=None):
         if not a or not b: bad.append(s['id'] + ': no row ' + str(s['between'])); continue
         if a['class'] != b['class'] and not s.get('across'): bad.append(s['id'] + ': A and B are two families'); continue
         r = copy.deepcopy(a)
-        for k in ('missing', 'conflicts', 'notes', 'dlc'): r.pop(k, None)
+        for k in ('missing', 'conflicts', 'notes', 'dlc', 'shop'): r.pop(k, None)   # ARMORY 5: A's own shop roll is A's (ARMORY 4's 'shop')
         r['id'], r['name'] = s['id'], s['name']
         r['damage_min'] = mean(a['damage_min'], b['damage_min'], r5); r['damage_max'] = mean(a['damage_max'], b['damage_max'], r5)
         r['armor_damage_pct'] = mean(a.get('armor_damage_pct'), b.get('armor_damage_pct'), r5)
@@ -228,8 +303,16 @@ def main(mode, part=None):
         out_w.append(r)
     aid = {k: {r['id']: r for r in A[k]} for k in ('body', 'head')}
     out_a = {'body': [], 'head': []}
+    kept = set()   # ORIGINS' rows, kept as they are on disk (their names, looks and models too)
+    rec5 = spec.get('record_5') or rec
     for k in ('body', 'head'):
         for s in spec[k]:
+            if s.get('origin'):
+                if s['id'] in theirs[k]: out_a[k].append(theirs[k][s['id']]); kept.add(s['id'])
+                else: bad.append(s['id'] + ": an origin's piece not written yet: run tools/bohemia_origins_their_own_gear.py rows")
+                continue
+            if s.get('named') and s.get('bb'):
+                out_a[k].append(named_armour(k, s, rec5)); continue
             a, b = (aid[k].get(x) for x in s['between'])
             if not a or not b: bad.append(s['id'] + ': no ' + k + ' row ' + str(s['between'])); continue
             r = {'id': s['id'], 'name': s['name'][2:].title() if s['name'].startswith('a ') else s['name'].title(),
@@ -244,14 +327,22 @@ def main(mode, part=None):
             if t: r['source'] += ' | tune: ' + json.dumps({kk: t[kk] for kk in ('add', 'set') if kk in t}) + ' (' + t['why'] + ')'
             r['armory'] = {'name': s['name'], 'class': s['class'], 'line': s['line'], 'tier': s['tier'], 'kind': s['kind'], 'between': s['between'], 'draft': True}
             r.update(later.get((k, r['id']), {}))
-            if s.get('origin'): r['armory']['origin'] = s['origin']   # ORIGINS 11/7: that origin's own (its crew wears it, only its home town sells it)
             if s.get('own'): r['armory']['own'] = s['own']           # ORIGINS 11/7: its own model on the body (slices/wear)
             out_a[k].append(r)
+    # ARMORY 5: the champion's named shields, each its plain shield of the same shape made better in its two named stats
+    sid = {r['id']: r for r in A['shields']}
+    out_s = []
+    for s in spec.get('shields') or []:
+        base = sid.get(s['named_of'])
+        if not base: bad.append(s['id'] + ': no plain shield ' + str(s['named_of'])); continue
+        out_s.append(named_shield(s, base, rec5))
+    for r in out_s: r.update(later.get(('shields', r['id']), {}))
     if bad: print('ARMORY: REFUSED\n  ' + '\n  '.join(bad)); return 1
-    print('ARMORY: %d weapons, %d body, %d head' % (len(out_w), len(out_a['body']), len(out_a['head'])))
+    print('ARMORY: %d weapons, %d body, %d head, %d shields' % (len(out_w), len(out_a['body']), len(out_a['head']), len(out_s)))
     for r in out_w: print('  %-18s %-8s %sh  dmg %s-%s  vs armour %s%%  %s batteries' % (r['id'], r['class'], r.get('hands') or 2, r['damage_min'], r['damage_max'], r['armor_damage_pct'], max(1, rint(r['value'] / 10.0))))
     for k in ('body', 'head'):
         for r in out_a[k]: print('  %-18s %-4s holds %s  weight %s  %s batteries' % (r['id'], k, r['durability'], r['fatigue'], max(1, rint(r['value'] / 10.0))))
+    for r in out_s: print('  %-22s shield holds %s  melee %s  ranged %s  weight %s  %s batteries' % (r['id'], r['durability'], r['melee_defense'], r['ranged_defense'], r['fatigue'], max(1, rint(r['value'] / 10.0))))
     # ARMORY 4 (12/1, rules 503, 499(h)): a row Battle Brothers' own shop lists deal by their own rarity (armory.json 'shop_odds':
     # weaponsmith_building.nut's {R, S}, stocked when rand(0, 100) >= R) carries it as 'shop' {at, rolls}; the town screen's shelf deals
     # it by that roll at that shop only, never by its value band. A row taken off the list loses its 'shop'.
@@ -267,13 +358,22 @@ def main(mode, part=None):
     if wonly:   # the armour as it is on disk, untouched
         A = load(os.path.join(BB, 'armor.json')); N = load(os.path.join(BB, 'armour_names.json')); L = load(os.path.join(BB, 'armour_looks.json'))
         out_a = {'body': [], 'head': []}
+    if wonly: out_s = []
     for k in ('body', 'head'): A[k] += out_a[k]
-    if not wonly: A['_armory'] = {'body': len(out_a['body']), 'head': len(out_a['head']), 'by': 'tools/bohemia_armory.py from armory.json', 'record': rec}
+    A['shields'] += out_s
+    if not wonly: A['_armory'] = {'body': len(out_a['body']) - len([x for x in out_a['body'] if x['id'] in kept]), 'head': len(out_a['head']) - len([x for x in out_a['head'] if x['id'] in kept]),
+                                  'shields': len(out_s), 'by': 'tools/bohemia_armory.py from armory.json (an origin\'s rows are ORIGINS\', kept)', 'record': rec}
+    for r in out_s: N['shields'][r['id']] = r['armory']['name']
+    M.setdefault('shield_by_row', {})
+    for r in out_s:   # a named shield is held as the object its name says (a car door, a riot shield: the market's word) until COOK draws its own
+        if M['shield_by_row'].get(r['id']) in (None, 'car_door', 'riot_shield'): M['shield_by_row'][r['id']] = shield_object(r)   # never over COOK's own
     for k in ('body', 'head'):
         for r in out_a[k]:
+            if r['id'] in kept: continue   # ORIGINS' name and look, as they are
             N[k][r['id']] = r['armory']['name']
             own = (L[k].get(r['id']) or {}).get('own')   # COOK's own look for the piece (rule 337), kept
             L[k][r['id']] = {'name': r['armory']['name'], 'class': r['armory']['class']}
+            if r['armory'].get('feats'): L[k][r['id']]['feats'] = list(r['armory']['feats'])   # ARMORY 5: a named piece's look, its feats
             own = own or r['armory'].get('own')   # ORIGINS 11/7: an origin piece names its own model
             if own and own in W_PIECES: L[k][r['id']]['own'] = own
     for r in out_w:
@@ -281,8 +381,9 @@ def main(mode, part=None):
         for key in ('by_row', 'two_by_row', 'bow_by_row'):
             if key in M and a in M[key] and r['id'] not in M[key]: M[key][r['id']] = r['armory'].get('prop') or M[key][a]   # never over a model already named (COOK's own)
     # the 3D model that draws each piece today: its family's (A's) object in COOK's manifest, until COOK models it on its own
-    IP = P('reference/models/bohemia/items.json'); I = load(IP); ids = set(r['id'] for r in out_w) | set(r['id'] for k in out_a for r in out_a[k])
+    IP = P('reference/models/bohemia/items.json'); I = load(IP); ids = set(r['id'] for r in out_w) | set(r['id'] for k in out_a for r in out_a[k]) | set(r['id'] for r in out_s)
     mine = set(x for o in I['items'].values() if o.get('was') for x in o.get('rows', []))   # rows on a model of their own (COOK's 'was'): left there
+    mine |= kept   # ARMORY 5: an origin's piece is drawn by its own model (ORIGINS'), in no bucket
     ids = ids - mine
     for o in I['items'].values(): o['rows'] = [x for x in o.get('rows', []) if x not in ids]
     def bucket(k, d):   # the market's own object for an armour piece's weight (RUN TWO's armourName, the gate's M1)
@@ -296,6 +397,8 @@ def main(mode, part=None):
     for k in ('body', 'head'):
         for r in out_a[k]:
             if r['id'] not in mine: I['items'][bucket(k, r['durability'])]['rows'].append(r['id'])
+    for r in out_s:   # a named shield is the model its name says, as every plain shield of its weight is
+        if r['id'] not in mine: I['items'][shield_object(r)]['rows'].append(r['id'])
     dump(IP, I)
     dump(os.path.join(BB, 'weapons.json'), W)
     if not wonly:
@@ -323,6 +426,7 @@ def main(mode, part=None):
     t = ours_line(t, 'gun_rounds', G)
     if spec.get('fire_numbers'): t = ours_line(t, 'armory_fire', spec['fire_numbers'])
     if spec.get('finishes'): t = ours_line(t, 'armory_finish', spec['finishes'])   # round seven: a named piece's own look in hand
+    if spec.get('champion_named'): t = ours_line(t, 'armory_champion', champion_odds(spec['champion_named'], A))   # ARMORY 5: the champion's one named piece
     if spec.get('fire_bands'):
         RB = O['range_bands']
         for k, v in spec['fire_bands'].items():

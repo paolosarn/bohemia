@@ -1252,7 +1252,7 @@ const FIGHT = (function () {
         const pick = function (rows, dur) { let b = null; if (!(dur > 0)) return null;
           u.gearNames.forEach(function (n) { const r = rows.filter(function (x) { return x.name.toLowerCase() === String(n).toLowerCase(); })[0];
             if (r && (!b || Math.abs(r.durability - dur) < Math.abs(b.durability - dur))) b = r; }); return b; };
-        const b = pick(DB.armor.body, u.armBMax), h = pick(DB.armor.head, u.armHMax);
+        const b = namedWorn(u, 'body') || pick(DB.armor.body, u.armBMax), h = namedWorn(u, 'head') || pick(DB.armor.head, u.armHMax);   /* ARMORY 5: a champion's named piece weighs its own */
         u._worn = { key: key, w: -((b && b.fatigue) || 0) - ((h && h.fatigue) || 0) };
       }
       w = u._worn.w;
@@ -1826,14 +1826,66 @@ const FIGHT = (function () {
     if (C.armour === 'top') { if (r.armor_head != null) { u.armH = rangeMax(r.armor_head); u.armHMax = u.armH; } if (r.armor_body != null) { u.armB = rangeMax(r.armor_body); u.armBMax = u.armB; } }
     const B = C.prize_batteries || [0, 0];
     u.prize = { batteries: B[0] + Math.floor(die() * (B[1] - B[0] + 1)) };
-    /* HIS NAMED PIECE (ARMORY 3 11/28, the coordinator's order 'the champions' drops'; Battle Brothers: a champion 'always has a named item',
-       bb_all/0291_Brigand Leader (Champion).txt, bb_all/0363_Champions.txt): the piece in his hand becomes the champion's named piece of its
-       class and grip (records/target/bb/armory.json 'named' champion, the best of its kind made better), the same reach and hands; it always
-       drops (engine/bohemia_spoils.js). A boss's own prize is never swapped; a gun is loaded as a boss's is. */
-    const nw = champNamed(u.weapon);
-    if (nw) { u.weapon = nw; u.prize.weapon = nw.id;
-      if (isRanged(nw)) { const am = nw.ammo ? String(nw.ammo).match(/\d+/) : null; u.ammo = nw.mag || (am ? Number(am[0]) : u.ammo); u.ammoMax = u.ammo; u.loaded = true; u.rounds = null; u.roundsMax = null; } }
+    champPiece(u, die);
     return u;
+  }
+  /* HIS ONE NAMED PIECE (ARMORY 5 12/4, rule 499(h) Battle Brothers first; ARMORY 3 11/28 gave every champion the named piece of his
+     weapon's class). Battle Brothers: a champion 'always has a named item' (bb_all/0363_Champions.txt) and it is ONE of four, rolled: 25% a
+     named weapon, 25% a named shield, 25% a named armour, 25% a named helmet (bb_all/0291_Brigand Leader (Champion).txt); a bowman 70% a
+     named bow or crossbow, 30% one of the two lightest named armours (bb_all/1249_Master Archer (Champion).txt); every other champion its
+     own page's odds and lists (by_kind: the orc warrior 50 a weapon, 50 a shield; the goblin skirmisher a weapon only); the rest plain.
+     The odds, the lists and the order are ours.armory_champion (armory.json 'champion_named'); a piece that cannot be his (no named piece
+     of his weapon's class; a named shield and no one-handed blade or club in his gear) falls to the next in the order. Rolled on his own
+     die after his batteries, so no die of the fight moves. It always drops (engine/bohemia_spoils.js); u.prize.named {part, id} says which
+     piece (his read, the spoils, his weight). A boss's own prize is never swapped; a gun is loaded as a boss's is. */
+  function champPiece(u, die) {
+    const C = R('ours.armory_champion'), rg = !!u.weapon && !u.weapon.fists && isRanged(u.weapon), O = (C.by_kind || {})[u.kind] || C[rg ? 'ranged' : 'melee'], odds = O.odds;   /* his kind's own page, else the Brigand Leader's or the Master Archer's */
+    const roll = die() * 100; let at = 0, first = null;
+    C.order.forEach(function (k) { if (first || !(odds[k] > 0)) return; at += odds[k]; if (roll < at) first = k; });
+    const tries = [first].concat(C.order.filter(function (k) { return k !== first && odds[k] > 0; }));
+    for (let i = 0; i < tries.length; i++) if (tries[i] && champPart(u, tries[i], O, die)) return u.prize.named;
+    return null;
+  }
+  function champPart(u, k, O, die) {
+    const pool = function (rows) { return rows.filter(function (r) { const n = r.armory && r.armory.named; return !!n && !!n.champion && (!O[k] || O[k].indexOf(r.id) >= 0); }); };
+    if (k === 'weapon') {
+      const nw = champNamed(u.weapon); if (!nw) return false;
+      u.weapon = nw; u.prize.weapon = nw.id; u.prize.named = { part: 'weapon', id: nw.id };
+      if (isRanged(nw)) { const am = nw.ammo ? String(nw.ammo).match(/\d+/) : null; u.ammo = nw.mag || (am ? Number(am[0]) : u.ammo); u.ammoMax = u.ammo; u.loaded = true; u.rounds = null; u.roundsMax = null; }
+      return true;
+    }
+    if (k === 'shield') {
+      const one = u.weapon && !u.weapon.fists && !bothHands(u.weapon) ? u.weapon : oneHandOf(u), L = pool(DB.armor.shields);
+      if (!one || isRanged(one) || !L.length) return false;
+      if (one !== u.weapon) { u.weapon = one; u.ammo = null; u.ammoMax = null; u.loaded = true; u.rounds = null; u.roundsMax = null; }
+      u.shield = L[Math.floor(die() * L.length)]; u.shieldBack = null; u.prize.named = { part: 'shield', id: u.shield.id };
+      return true;
+    }
+    const L = pool(DB.armor[k]); if (!L.length) return false;
+    const r = L[Math.floor(die() * L.length)];
+    if (k === 'body') { u.armB = r.durability; u.armBMax = r.durability; } else { u.armH = r.durability; u.armHMax = r.durability; }
+    u.prize.named = { part: k, id: r.id };
+    return true;
+  }
+  /* the first one-handed blade or club in his kind's own gear (the wiki's list, enemyUnit's way): the hand a named shield needs (Battle
+     Brothers: the regular items 'skipped if conflicting with the named one', bb_all/0291) */
+  function oneHandOf(u) { const r = DB.enemies.rows.filter(function (e) { return e.id === u.kind; })[0]; let w = null;
+    ((r && r.gear) || []).forEach(function (n) { const x = weaponByName(n); if (x && !w && strikeSkill(x) && !isRanged(x) && !pistolShot(x) && !bothHands(x)) w = x; });
+    return w; }
+  /* the named body piece or helmet he wears, the row (null when his named piece is elsewhere or he has none): his weight and his spoils read it */
+  function namedWorn(u, part) { const n = u && u.prize && u.prize.named; if (!n || n.part !== part) return null;
+    return (DB.armor[part] || []).filter(function (r) { return r.id === n.id; })[0] || null; }
+  /* WHICH PIECE A MAN OF THEIRS WORE, for the spoils (moved here from the page's spoilsOf, ARMORY 5 12/4, rule 495(b): one owner): an enemy's
+     armour is numbers (armB, armH) until it is looted; the piece is the one of his kind's wiki gear nearest the number he came in with, and
+     a champion's named coat or helmet is that piece, whatever his gear list says. {id, now, max, named?} or null */
+  function wornPiece(t, part, now, max) {
+    const nr = namedWorn(t, part);
+    if (nr && max > 0) return { id: nr.id, now: Math.max(0, Math.round(now || 0)), max: Math.round(max), named: true };
+    const r = (DB.enemies.rows.filter(function (e) { return e.id === t.kind; })[0] || {}).gear || [];
+    const rows = DB.armor[part].filter(function (a) { return r.indexOf(a.name) >= 0; });
+    if (!rows.length || !(max > 0)) return null;
+    const a = rows.slice().sort(function (x, y) { return Math.abs(x.durability - max) - Math.abs(y.durability - max); })[0];
+    return { id: a.id, now: Math.max(0, Math.round(now || 0)), max: Math.round(max) };
   }
   function champNamed(w) { const b = w && (w.of || w); if (!b || b.fists || (b.armory && b.armory.named)) return null; const rg = isRanged(b);
     return DB.weapons.rows.filter(function (r) { const n = r.armory && r.armory.named; return !!n && !!n.champion && r.class === b.class && (r.hands || 0) === (b.hands || 0) && isRanged(r) === rg; })[0] || null; }
@@ -3101,7 +3153,7 @@ const FIGHT = (function () {
     /* A CHAMPION READS (FIGHT SCREEN 4 11/27, rule 493(c)): each champion read once, here, against his own men on this board, by the one
        module that says it (engine/bohemia_champion.js); the card, his sheet, the bell and the spoils read u.champRead, never a second copy */
     try { if (typeof BohemiaChampion !== 'undefined') S.champions.forEach(function (c) { const u = bandUnits.filter(function (x) { return x.id === c.id; })[0];
-      if (u) u.champRead = BohemiaChampion.read(u, bandUnits, DB.newEnemies.champions, { weapons: DB.weapons.rows, ranged: isRanged, nameOf: objName }); });
+      if (u) u.champRead = BohemiaChampion.read(u, bandUnits, DB.newEnemies.champions, { weapons: DB.weapons.rows, armor: DB.armor, ranged: isRanged, nameOf: objName }); });   /* ARMORY 5: armor, his named piece may be a coat, a helmet or a shield */
     } catch (e) { S.champErr = String(e && e.message || e); }
     LOOKS_TAKEN = null;
     /* THE BOARD GROWS TO FIT (COMBAT 7, rule 378(b), ask line 407; Paolo 11/3: 'make sure there's not a cap on the amount of players
@@ -7135,6 +7187,7 @@ const FIGHT = (function () {
     wlineOf: wlineOf, emptyGun: emptyGun, rounds: rounds, carried: carried, dryGun: dryGun, settleRounds: settleRounds, roundsFull: roundsFull, dryAt: dryAt, canAct: canAct, spentWhy: spentWhy,
     wait: wait, endTurn: endTurn, aiStep: aiStep, retreat: retreat, retreatFromLine: retreatFromLine, withdraw: withdraw, endFight: endFight, allFleeing: allFleeing, band: band, bandCard: bandCard, rangeBandOf: rangeBandOf, bandAt: bandAt, shotLineOf: shotLineOf, reachUp: reachUp, wantsClose: wantsClose, worthChase: worthChase, runs: runs, freeShot: freeShot, onEdge: onEdge, sideSees: sideSees, strikeWhy: strikeWhy, strikeCost: strikeCost, onField: onField, alive: alive,
     swap: swap, canSwap: canSwap, swapCost: swapCost, swapCostOf: swapCostOf, isShield: isShield, bagSlots: bagSlots, bagFat: bagFat, jobOfWeapon: jobOfWeapon,
+    namedWorn: namedWorn, champPiece: champPiece, wornPiece: wornPiece,   /* ARMORY 5: a champion's one named piece; which piece a man of theirs wore (the spoils) */
     level: level, isRoof: isRoof, storeysAt: storeysAt, reachLevel: reachLevel, rangeUp: rangeUp, openStreet: openStreet, tileKeyAt: tileKeyAt, streetCost: streetCost, goodGround: goodGround, groundSteps: groundSteps, oddsOf: oddsOf, digsIn: digsIn, sidePower: sidePower, dangerOn: dangerOn, canSpark: canSpark, spark: spark, sparkPreview: sparkPreview, vestLive: vestLive, fireAt: fireAt, smokeAt: smokeAt, nothingLeft: nothingLeft, sparkDeath: sparkDeath, climbedNow: climbedNow, climbsOn: climbsOn, climbsUp: climbsUp, blockNameAt: blockNameAt, rowAt: rowAt, rowOf: rowOf, groundSay: groundSay, groundOf: groundOf, isRanged: isRanged, fatMax: fatMax, strikeSkill: strikeSkill, reloadSkill: reloadSkill, byId: byId,
     /* the parts a gate needs to hold one perk against its wiki number */
     shootDrone: shootDrone, canShootDrone: canShootDrone, droneChance: droneChance, burstOf: burstOf, droneOf: droneOf, sightOf: sightOf, spotted: spotted, onCross: onCross, litFor: litFor, droneTarget: droneTarget,   /* __ARMORY_THREE__ */
@@ -11942,7 +11995,7 @@ function meleeDraw(v, p, L, d, gs, ox, oy, s, now) {
     const im_ = holdImg(ps.file, 'rig_melee/'); if (!im_) { lay.push(false); return; }
     /* a thing off another man's sheet sits from that man's fight cell: moved by the difference of their feet, so it is in this fist */
     const fo = tg[0] === e ? null : DB.rig.looks[keyOf(tg[0])];
-    lay.push([im_, ps.cells[ix], fo ? L.foot[0] - fo.foot[0] : 0, fo ? L.foot[1] - fo.foot[1] : 0, q === prop ? finishOf(v) : null]);   /* a named piece's own finish (ARMORY 3 11/28) */
+    lay.push([im_, ps.cells[ix], fo ? L.foot[0] - fo.foot[0] : 0, fo ? L.foot[1] - fo.foot[1] : 0, q === prop ? finishOf(v) : finishOf(v, 'shield')]);   /* a named piece's own finish (ARMORY 3 11/28), a named shield's too (ARMORY 5) */
   });
   if (lay.indexOf(false) >= 0) return null;   /* never a man without what he holds: as before until it is in */
   /* __WHAT_HE_CARRIES_IS_DRAWN__ (COMBAT 8, rule 408): a shield his own shield keys cannot hold is laid on him off the donor's layer */
@@ -12025,8 +12078,8 @@ function laidOf(v, p, L, gs, now) {
 function laidDraw(v, which, p, L, gs, ox, oy, s, now) {
   const o = laidOf(v, p, L, gs, now), list = o && o[which]; if (!list || !list.length) return;
   const x = Math.round(dx(v)), y = Math.round(dy(v)), dark = FIGHT.S.night && !FIGHT._t.litAt(x, y);
-  const fin = finishOf(v);   /* a named piece's own finish (ARMORY 3 11/28) */
-  list.forEach(function (t) { const q = t[0], g = q[1], fc = fin && t[2] !== 'S' ? finishCell(q[0], g, fin) : null, src = fc || q[0];
+  const fin = finishOf(v), finS = finishOf(v, 'shield');   /* a named piece's own finish (ARMORY 3 11/28); a named shield's (ARMORY 5) */
+  list.forEach(function (t) { const q = t[0], g = q[1], fc = t[2] !== 'S' ? (fin ? finishCell(q[0], g, fin) : null) : (finS ? finishCell(q[0], g, finS) : null), src = fc || q[0];
     cxDraw(dark ? nightSheet(src, moonOf(x, y)) : src, fc ? 0 : g[0], fc ? 0 : g[1], g[2], g[3], ox + (g[4] + q[2]) * s, oy + (g[5] + q[3]) * s, g[2] * s, g[3] * s);
     UI.clipSeen[(t[2] === 'S' ? 'shield:' : 'prop:') + t[1]] = (UI.clipSeen[(t[2] === 'S' ? 'shield:' : 'prop:') + t[1]] || 0) + 1;
     UI.clipSeen['laid:' + t[2]] = (UI.clipSeen['laid:' + t[2]] || 0) + 1; });
@@ -12063,7 +12116,7 @@ function ownGun(v, L) {
    a named prize (a boss's or a champion's) is drawn in his hand with its own finish over its picture (records/target/bb/armory.json
    'finishes', ours.armory_finish: brass, chrome, blued, bone, blood, black), one small picture per cell and finish, made once and kept */
 const FINC = typeof WeakMap === 'function' ? new WeakMap() : null;
-function finishOf(v) { const w = v && v.weapon, b = w && (w.of || w), n = b && b.armory && b.armory.named; if (!n || !n.finish) return null;
+function finishOf(v, slot) { const w = v && (slot === 'shield' ? v.shield : v.weapon), b = w && (w.of || w), n = b && b.armory && b.armory.named; if (!n || !n.finish) return null;   /* ARMORY 5: slot 'shield', a champion's named shield */
   let F = null; try { F = R('ours.armory_finish')[n.finish]; } catch (e) { F = null; } return typeof F === 'string' ? F : null; }
 function finishCell(img, c, F) { UI.finishAsked = (UI.finishAsked | 0) + 1; if (!FINC || !img || !(('naturalWidth' in img) ? img.complete && img.naturalWidth : img.width)) return null;   /* an image, or a decoded sheet (a canvas, a bitmap) */ let m = FINC.get(img); if (!m) { m = {}; FINC.set(img, m); }   /* UI.finishAsked: read only, for the gate */
   const key = c[0] + ',' + c[1] + ',' + c[2] + ',' + c[3] + '|' + F; if (m[key]) return m[key];
@@ -13518,7 +13571,7 @@ function sheetChamp(v) {
 /* the prize's picture: the kit's own item icon (slices/bohemia_ui_materials.js itemIcon), the one the end screen's tiles fall back to */
 function champPic(R, px) {
   const P = R && R.prize; if (!P || !P.part || !window.BohemiaMaterials || !BohemiaMaterials.itemIcon) return null;
-  try { const c = BohemiaMaterials.itemIcon({ id: P.id, kind: P.part, name: P.name }, px); c.classList.add('cz'); c.setAttribute('aria-hidden', 'true'); return c; } catch (_e) { return null; }
+  try { const c = BohemiaMaterials.itemIcon({ id: P.id, kind: P.part, name: P.obj || P.name, named: !!P.named }, px); c.classList.add('cz'); c.setAttribute('aria-hidden', 'true'); return c; } catch (_e) { return null; }   /* ARMORY 5: a named coat's picture is its object's (obj), lit as a named piece */
 }
 /* his weapon's damage as a bar, never two more numbers (rule 224(c), Paolo 10/26: 'tired of it just being numbers... more icons'): the
    stretch from its least to its most is lit, against the most any weapon in the table carries (weapons.json); the numbers are its label */
@@ -13882,13 +13935,7 @@ function endMessage() {
    records/target/bb/loot.json), never here. */
 function spoilsOf() {
   const S = FIGHT.S;
-  const wear = function (t, part, now, max) {
-    const r = (DB.enemies.rows.filter(function (e) { return e.id === t.kind; })[0] || {}).gear || [];
-    const rows = DB.armor[part].filter(function (a) { return r.indexOf(a.name) >= 0; });
-    if (!rows.length || !(max > 0)) return null;
-    const a = rows.slice().sort(function (x, y) { return Math.abs(x.durability - max) - Math.abs(y.durability - max); })[0];
-    return { id: a.id, now: Math.max(0, Math.round(now || 0)), max: Math.round(max) };
-  };
+  const wear = FIGHT.wornPiece;   /* ARMORY 5: which armour piece he wore is the fight's to say (its one owner, FIGHT.wornPiece) */
   const row = function (w) { return w ? DB.weapons.rows.filter(function (r) { return r.id === w.id; })[0] || null : null; };
   /* __EVERYBODY_IS_STRAPPED__ (BESTIARY 3, rule 489(a)): a man of theirs whose pistol never left his waistband (or went back in it dry)
      still has it on him: it rides home beside his weapon, its rounds with it (engine/bohemia_spoils.js found() rolls it like his weapon) */
@@ -13906,7 +13953,7 @@ function spoilsOf() {
       return { name: t.name, kind: t.kind, boss: !!t.boss, xp: t.xp | 0, dead: !!t.dead, fled: !!t.fled, beast: !!t.beast, ghost: !!t.ghost, machine: !!t.machine,
         champion: !!t.champion, prize: t.champion && t.prize ? { batteries: t.prize.batteries | 0, title: t.champTitle || null } : null,   /* rule 493(c): his prize rides home with him */
         weapon: row(t.weapon) ? { id: t.weapon.id, cls: row(t.weapon).class, durability: row(t.weapon).durability, gun: !!t.weapon.gun || isGunW(t.weapon), ammo: t.ammo, ammoMax: t.ammoMax, named: !!(row(t.weapon).armory && row(t.weapon).armory.named) } : null,   /* ARMORY 3: a named prize always drops (engine/bohemia_spoils.js) */
-        shield: t.shield ? { id: t.shield.id, durability: t.shield.durability } : null,
+        shield: t.shield ? { id: t.shield.id, durability: t.shield.durability, named: !!(t.shield.armory && t.shield.armory.named) } : null,   /* ARMORY 5: a champion's named shield */
         sidearm: sidearmOf(t, row),   /* __EVERYBODY_IS_STRAPPED__: the pistol still in his waistband, and the rounds left in it */
         body: wear(t, 'body', t.armB, t.armBMax), head: wear(t, 'head', t.armH, t.armHMax) }; }),
     /* WHAT EACH HAND HOLDS WHEN IT ENDS (COMBAT, rule 164 item 15, RUN TWO's note 10/25): a swap in the fight is kept, so the crew

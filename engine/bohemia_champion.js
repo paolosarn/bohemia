@@ -19,9 +19,10 @@
 
      BohemiaChampion.read(u, band, C, opt)   -> { id, name, title, mark, why, edges:[{k, x}], prize, prizeLine, draft:true } or null
                                                u: the champion; band: every unit of his side as dealt; C: champions (kinds, read);
-                                               opt: { weapons: rows, ranged(w), nameOf(row) }
+                                               opt: { weapons: rows, armor: {body, head, shields}, ranged(w), nameOf(row) }
      BohemiaChampion.edges(u, band, R, opt)  -> [{ k, x }] the edges that clear their bar, biggest first
-     BohemiaChampion.prizeOf(u, c, opt)      -> { part:'weapon', id, name, cls, durability, batteries? } | { batteries } | null
+     BohemiaChampion.prizeOf(u, c, opt)      -> { part:'weapon'|'body'|'head'|'shield', id, named, name, obj?, cls, durability, batteries? } | { batteries } | null
+                                               (ARMORY 5: his ONE named piece, u.prize.named, may be his coat, his helmet or his shield)
      BohemiaChampion.why(edges, R, sex)      -> the line, or the plain word when no edge clears ({his} {he} {him} filled for the person)
      BohemiaChampion.sexOf(u, R)             -> 'm' | 'f': u.sex, else the name's first word (R.she_first), else 'm'
    node: require('./bohemia_champion.js')   Gate: gates/a_champion_reads_gate.js */
@@ -63,7 +64,14 @@
      found whole, his pockets' batteries, the fight's u.prize): the read names his weapon and the batteries, never a promise the spoils do not keep */
   function prizeOf(u, c, opt) {
     var w = wpn(u), bat = u && u.prize && n(u.prize.batteries) > 0 ? u.prize.batteries | 0 : 0, P = {};
-    if (w) {
+    /* ARMORY 5 (12/4, Battle Brothers' champion's ONE named piece, bb_all/0291): when his named piece is his armour, his helmet or his shield
+       (the fight's u.prize.named {part, id}), the read names that piece by its own name; obj is its market name, the object it is drawn as */
+    var NP = u && u.prize && u.prize.named, A = (opt && opt.armor) || null;
+    if (NP && NP.part !== 'weapon' && A) {
+      var list = NP.part === 'shield' ? A.shields : A[NP.part], ar = (list || []).filter(function (r) { return r.id === NP.id; })[0] || null;
+      if (ar) P = { part: NP.part, id: ar.id, named: true, name: String(ar.name || ar.id).toUpperCase(), obj: (ar.armory && ar.armory.name) || ar.name, cls: null, durability: n(ar.durability) };
+    }
+    if (w && !P.part) {
       var own = w.of || w, row = ((opt && opt.weapons) || []).filter(function (r) { return r.id === own.id; })[0] || null;
       var nm = ''; try { nm = opt && typeof opt.nameOf === 'function' ? String(opt.nameOf(own) || '') : ''; } catch (e) { nm = ''; }
       /* a NAMED piece (ARMORY 3's champions' pieces, armory.json 'named') is said by its own name, never the plain word for its kind */
@@ -76,7 +84,8 @@
   function prizeLine(P, R, sx) {
     var W = (R && R.prize) || {}; if (!P) return '';
     var bits = [];
-    if (P.part) bits.push(String((P.named ? W.named : W.piece) || '{his} {name}').replace('{name}', P.name || ''));
+    var NP = P.named && P.part && P.part !== 'weapon' && W.named_part ? W.named_part[P.part] : null;   /* ARMORY 5: a named coat, helmet or shield says which it is */
+    if (P.part) bits.push(String(NP || (P.named ? W.named : W.piece) || '{his} {name}').replace('{name}', P.name || ''));
     if (P.batteries) bits.push(String(W.batteries || '{n} BATTERIES').replace('{n}', P.batteries));
     return fill((W.on || '') + bits.join(W.and || ' AND ') + (W['if'] ? W['if'] : ''), sx || 'm', R);
   }

@@ -2962,19 +2962,19 @@
    "paid": "2 CAR BATTERIES, 9 TOOL PACKS, 10 AA"
   },
   "dearest_body_armour": {
-   "is": 800,
-   "how": "wolf_gilded_riot_armour, 8000 crowns of worth",
-   "paid": "3 CAR BATTERIES, 2 TOOL PACKS, 10 AA"
+   "is": 1500,
+   "how": "champ_body_big_cat, 15000 crowns of worth",
+   "paid": "6 CAR BATTERIES"
   },
   "dearest_helmet": {
-   "is": 600,
-   "how": "wolf_gilded_riot_helm, 6000 crowns of worth",
-   "paid": "2 CAR BATTERIES, 5 TOOL PACKS"
+   "is": 800,
+   "how": "champ_head_drum_major, 8000 crowns of worth",
+   "paid": "3 CAR BATTERIES, 2 TOOL PACKS, 10 AA"
   },
   "dearest_shield": {
-   "is": 120,
-   "how": "kraken_shield, 1200 crowns of worth",
-   "paid": "6 TOOL PACKS"
+   "is": 150,
+   "how": "champ_shield_spinner, 1500 crowns of worth",
+   "paid": "7 TOOL PACKS, 10 AA"
   },
   "start_purse_least": {
    "is": 45,

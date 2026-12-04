@@ -243,22 +243,53 @@ F.setup({ seed: 9, kind: 'strip', auto: true, formation: null, boss: { kind: 'kn
 const smith = F.S.units.find(u => u.boss);
 leg(!!smith && smith.weapon && smith.weapon.id === 'named_last_hammer', 'THE BOSS HOLDS HIS PRIZE in the fight: THE SMITH swings The Last Hammer', smith ? smith.name + ' with ' + (smith.weapon && smith.weapon.name) : 'no boss: ' + (F.S.bossErr || ''));
 
-/* ---------------- THE CHAMPION'S NAMED PIECE (round seven, 11/28) ---------------- */
-/* Battle Brothers: a champion 'always has a named item' (bb_all/0291, 0363). Every champion dealt across three champion kinds and twelve
-   seeds holds the champion's named piece of his own weapon's class and grip, it is his prize, and it always drops; a boss's prize is never
-   swapped (THE SMITH above). PLANTED: the same check on a champion handed a plain piece reads red. */
+/* ---------------- THE CHAMPION'S ONE NAMED PIECE (round seven 11/28; re-aimed ARMORY 5 12/4 to Battle Brothers' rule) ---------------- */
+/* Battle Brothers: a champion 'always has a named item' (bb_all/0363) and it is ONE piece of four, rolled by his own page (bb_all/0291 the
+   Brigand Leader: 25% each a named weapon, shield, armour, helmet; bb_all/1502 the Orc Warrior: 50 a weapon, 50 a shield; bb_all/0873 the
+   Goblin Skirmisher: a named weapon only; bb_all/1249 the Master Archer: 70 a named bow, 30 a light named armour). Every champion dealt
+   across three champion kinds and 48 bands holds exactly one named piece, the part his page allows, the one his prize says; a named weapon
+   is of his class and grip; a named shield sits on a one-handed melee man; a named coat or helmet is his armour's number; each always drops
+   (engine/bohemia_spoils.js through the fight's own spoilsOf). PLANTED: a champion with no named piece, and one with two, read red. */
 {
-  const champs = [], classes = {};
+  const CH = R('ours.armory_champion'), champs = [], parts = {}, perKind = {};
+  const fill = ['brigand_thug', 'brigand_raider', 'brigand_marksman', 'brigand_poacher'];
   for (const kind of ['brigand_leader_champion', 'orc_warrior_champion', 'goblin_skirmisher_champion'])
-    for (let sd = 1; sd <= 12; sd++) { ctx.setSeed(100 + sd);
-      F.setup({ seed: 100 + sd, kind: 'strip', auto: true, formation: null, party: { faction: 'brigands', band: [kind, 'brigand_thug', 'brigand_thug'], days: 30 } });
-      F.S.units.filter(u => u.champion && !u.boss).forEach(u => { champs.push(u); const w = u.weapon || {}; classes[(w.class || '?') + '/' + (w.hands || 2)] = (classes[(w.class || '?') + '/' + (w.hands || 2)] || 0) + 1; }); }
-  const named = u => { const w = u.weapon || {}, n = w.armory && w.armory.named; return !!n && !!n.champion && u.prize && u.prize.weapon === w.id; };
-  const plain = champs.filter(u => !named(u));
-  leg(champs.length >= 30 && !plain.length, 'THE CHAMPION\'S NAMED PIECE: ' + champs.length + ' champions dealt, each holds the named piece of his class and grip, his prize (' + Object.keys(classes).map(k => k + ' ' + classes[k]).join(', ') + ')',
-      plain.slice(0, 5).map(u => u.kind + ' ' + (u.weapon && u.weapon.id)).join('; '));
-  const fake = { weapon: Object.assign({}, champs[0] && champs[0].weapon, { armory: {} }), prize: { weapon: 'x' } };
-  leg(!named(fake), 'THE CHAMPION\'S NAMED PIECE planted: a champion handed a plain piece reads red');
+    for (let a = 0; a < fill.length; a++) for (let b = 0; b < fill.length; b++) {
+      const band = [kind, fill[a], fill[a], fill[b]]; ctx.setSeed(7);
+      F.setup({ seed: 7, kind: 'strip', auto: true, formation: null, party: { faction: 'brigands', band, days: 60, skulls: 3 } });
+      F.S.units.filter(u => u.champion && !u.boss).forEach(u => { champs.push(u); const k = (u.prize && u.prize.named || {}).part || 'none'; parts[k] = (parts[k] || 0) + 1;
+        perKind[u.kind] = perKind[u.kind] || {}; perKind[u.kind][k] = (perKind[u.kind][k] || 0) + 1; }); }
+  const isNamed = x => !!(x && (x.of || x).armory && (x.of || x).armory.named && (x.of || x).armory.named.champion);
+  const holds = u => { const n = u.prize && u.prize.named; if (!n) return 0;
+    const got = { weapon: isNamed(u.weapon) && u.weapon.id === n.id, shield: isNamed(u.shield) && u.shield.id === n.id,
+      body: !!F.namedWorn(u, 'body') && u.armBMax === F.namedWorn(u, 'body').durability,
+      head: !!F.namedWorn(u, 'head') && u.armHMax === F.namedWorn(u, 'head').durability };
+    const many = ['weapon', 'shield'].filter(k => k !== n.part && isNamed(k === 'weapon' ? u.weapon : u.shield)).length;
+    if (!got[n.part] || many) return 0;
+    const O = (CH.by_kind || {})[u.kind] || CH[T.isRanged(u.weapon) ? 'ranged' : 'melee'];
+    if (!(O.odds[n.part] > 0) || (O[n.part] && O[n.part].indexOf(n.id) < 0)) return 0;
+    if (n.part === 'weapon' && !(u.weapon.class && T.isRanged(u.weapon) === T.isRanged(u.weapon))) return 0;
+    if (n.part === 'shield' && (T.bothHands(u.weapon) || T.isRanged(u.weapon))) return 0;
+    return 1; };
+  const bad = champs.filter(u => !holds(u));
+  const say = Object.keys(perKind).map(k => k.replace('_champion', '') + ' ' + Object.keys(perKind[k]).map(p => p + ' ' + perKind[k][p]).join('/')).join('; ');
+  const pk = k => perKind[k] || {};
+  const pages = !pk('goblin_skirmisher_champion').body && !pk('goblin_skirmisher_champion').shield && !pk('goblin_skirmisher_champion').head
+    && !pk('orc_warrior_champion').body && !pk('orc_warrior_champion').head && pk('orc_warrior_champion').shield > 0
+    && ['weapon', 'shield', 'body', 'head'].every(p => pk('brigand_leader_champion')[p] > 0);
+  leg(champs.length >= 40 && !bad.length && pages, "THE CHAMPION'S ONE NAMED PIECE (Battle Brothers, bb_all/0291, 1502, 0873): " + champs.length + ' champions dealt, each exactly one named piece, the part his own page allows (' + say + ')',
+      bad.slice(0, 4).map(u => u.kind + ' ' + JSON.stringify(u.prize && u.prize.named)).join('; ') || (pages ? '' : 'a page broken: ' + say));
+  const c0 = champs.find(u => u.prize && u.prize.named && u.prize.named.part !== 'weapon') || champs[0];
+  const none = Object.assign({}, c0, { prize: { batteries: 1 } }), two = Object.assign({}, c0, { weapon: DB.weapons.rows.find(r => r.armory && r.armory.named && r.armory.named.champion && !T.isRanged(r) && !T.bothHands(r)), shield: DB.armor.shields.find(r => r.armory && r.armory.named) });
+  leg(!holds(none) && !holds(two), "THE CHAMPION'S ONE NAMED PIECE planted: a champion with none, and one with a second named piece, read red");
+  /* it always drops: each kind of piece found off the fight's own spoils, whatever the dice say (every die 0.99) */
+  const SPd = require(path.join(ROOT, 'engine/bohemia_spoils.js')), LOOT0 = JSON.parse(fs.readFileSync(path.join(ROOT, 'records/target/bb/loot.json'), 'utf8')), dropped = {};
+  ['weapon', 'shield', 'body', 'head'].forEach(part => { const u = champs.find(x => x.prize && x.prize.named && x.prize.named.part === part); if (!u) return;
+    /* the body the page's spoilsOf hands the spoils: his weapon, his shield, and each armour piece by the fight's own wornPiece */
+    const body = { name: u.name, kind: u.kind, dead: true, champion: true, prize: { batteries: 1 }, weapon: { id: u.weapon.id, cls: u.weapon.class, durability: u.weapon.durability },
+      shield: u.shield ? { id: u.shield.id, durability: u.shield.durability } : null, body: F.wornPiece(u, 'body', u.armB, u.armBMax), head: F.wornPiece(u, 'head', u.armH, u.armHMax) };
+    const f = SPd.found({ bodies: [body] }, LOOT0, () => 0.99); dropped[part] = f.items.some(it => it.id === u.prize.named.id && it.kind === part); });
+  leg(['weapon', 'shield', 'body', 'head'].every(p => dropped[p] === true), "A NAMED PIECE ALWAYS DROPS, EVERY KIND (bb_all/0363 'Named weapons, armors and helmets always drop'): " + JSON.stringify(dropped), JSON.stringify(dropped));
   const W = JSON.parse(fs.readFileSync(path.join(ROOT, 'records/target/bb/weapons.json'), 'utf8')).rows, O = JSON.parse(fs.readFileSync(path.join(ROOT, 'records/target/bb/ours.json'), 'utf8'));
   const N = W.filter(r => r.armory && r.armory.named), fin = (O.armory_finish || {}).value || {};
   leg(N.length >= 30 && N.every(r => typeof fin[r.armory.named.finish] === 'string') && N.filter(r => r.armory.named.champion).length === 22,

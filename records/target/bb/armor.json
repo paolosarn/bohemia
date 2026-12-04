@@ -1322,6 +1322,257 @@
     "own": "own_wolf_gilded_riot_armour",
     "draft": true
    }
+  },
+  {
+   "id": "champ_body_bouncer",
+   "name": "The Bouncer",
+   "durability": 135,
+   "fatigue": -9,
+   "value": 2000,
+   "source": "records/BOHEMIA_ARMORY_FIVE_THE_CHAMPIONS_ONE_NAMED_PIECE_12_4_26.md | ARMORY 5 named: Battle Brothers' Hardened Leather Armor (durability 126 to 143, fatigue -9 to -8, the middle; worth 2000) | reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1337_Named Armors.txt",
+   "armory": {
+    "name": "The Bouncer, a plate carrier",
+    "class": "plated_jacket",
+    "line": "A door man's hard leather. Light for what it stops.",
+    "tier": "named",
+    "kind": "named",
+    "named": {
+     "champion": true,
+     "finish": "black",
+     "story": "Twenty years on the door of a Fremont Street club. He kept the jacket and the list of who got in."
+    },
+    "bb": "Hardened Leather Armor",
+    "draft": true
+   }
+  },
+  {
+   "id": "champ_body_roadie",
+   "name": "The Roadie",
+   "durability": 165,
+   "fatigue": -11,
+   "value": 4000,
+   "source": "records/BOHEMIA_ARMORY_FIVE_THE_CHAMPIONS_ONE_NAMED_PIECE_12_4_26.md | ARMORY 5 named: Battle Brothers' Studded Mail Armor (durability 154 to 175, fatigue -13 to -8, the middle; worth 4000) | reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1337_Named Armors.txt",
+   "armory": {
+    "name": "The Roadie, a plate carrier",
+    "class": "plated_jacket",
+    "line": "Stage leather, studded with the light rig's own bolts.",
+    "tier": "named",
+    "kind": "named",
+    "named": {
+     "champion": true,
+     "finish": "chrome",
+     "story": "A touring crew's jacket. The band never came back for it; the bolts held the lights up for nine years."
+    },
+    "bb": "Studded Mail Armor",
+    "draft": true
+   }
+  },
+  {
+   "id": "champ_body_floor_man",
+   "name": "The Floor Man",
+   "durability": 190,
+   "fatigue": -10,
+   "value": 5500,
+   "source": "records/BOHEMIA_ARMORY_FIVE_THE_CHAMPIONS_ONE_NAMED_PIECE_12_4_26.md | ARMORY 5 named: Battle Brothers' Named Noble Mail Armor (durability 176 to 200, fatigue -12 to -8, the middle; worth 5500) | reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1337_Named Armors.txt",
+   "armory": {
+    "name": "The Floor Man, full riot armour",
+    "class": "police_vest",
+    "line": "Chain mail under a casino floor man's waistcoat.",
+    "tier": "named",
+    "kind": "named",
+    "named": {
+     "champion": true,
+     "finish": "brass",
+     "story": "He wore mail under the vest the year the tables got robbed every night. Nobody robbed his table."
+    },
+    "bb": "Named Noble Mail Armor",
+    "draft": true,
+    "feats": [
+     "chain"
+    ]
+   }
+  },
+  {
+   "id": "champ_body_high_roller",
+   "name": "The High Roller",
+   "durability": 245,
+   "fatigue": -19,
+   "value": 9000,
+   "source": "records/BOHEMIA_ARMORY_FIVE_THE_CHAMPIONS_ONE_NAMED_PIECE_12_4_26.md | ARMORY 5 named: Battle Brothers' Black and Gold Armor (durability 231 to 262, fatigue -22 to -16, the middle; worth 9000) | reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1337_Named Armors.txt",
+   "armory": {
+    "name": "The High Roller, full riot armour",
+    "class": "riot_armour",
+    "line": "Black plate, a gold chip riveted on for every hand he won.",
+    "tier": "named",
+    "kind": "named",
+    "named": {
+     "champion": true,
+     "finish": "black",
+     "story": "He played the last private room on the Strip until the chips were worth nothing. Then he wore them."
+    },
+    "bb": "Black and Gold Armor",
+    "draft": true
+   }
+  },
+  {
+   "id": "champ_body_union",
+   "name": "The Union Colours",
+   "durability": 245,
+   "fatigue": -20,
+   "value": 7000,
+   "source": "records/BOHEMIA_ARMORY_FIVE_THE_CHAMPIONS_ONE_NAMED_PIECE_12_4_26.md | ARMORY 5 named: Battle Brothers' Heraldic Mail Hauberk (durability 231 to 262, fatigue -23 to -17, the middle; worth 7000) | reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1337_Named Armors.txt",
+   "armory": {
+    "name": "The Union Colours, full riot armour",
+    "class": "police_vest",
+    "line": "Mail over a carrier, painted in a dead union's red.",
+    "tier": "named",
+    "kind": "named",
+    "named": {
+     "champion": true,
+     "finish": "blood",
+     "story": "The hotel workers marched in red the week the money died. One of them never stopped marching."
+    },
+    "bb": "Heraldic Mail Hauberk",
+    "draft": true,
+    "feats": [
+     "chain"
+    ]
+   }
+  },
+  {
+   "id": "champ_body_showgirl",
+   "name": "The Showgirl",
+   "durability": 280,
+   "fatigue": -22,
+   "value": 8000,
+   "source": "records/BOHEMIA_ARMORY_FIVE_THE_CHAMPIONS_ONE_NAMED_PIECE_12_4_26.md | ARMORY 5 named: Battle Brothers' Golden Scale Armor (durability 264 to 300, fatigue -25 to -19, the middle; worth 8000) | reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1337_Named Armors.txt",
+   "armory": {
+    "name": "The Showgirl, full riot armour",
+    "class": "plated_jacket",
+    "line": "A revue's sequin scales sewn over riot plate.",
+    "tier": "named",
+    "kind": "named",
+    "named": {
+     "champion": true,
+     "finish": "brass",
+     "story": "The last show on the Strip ran eleven weeks with no pay. She kept the costume and lined it with plate."
+    },
+    "bb": "Golden Scale Armor",
+    "draft": true
+   }
+  },
+  {
+   "id": "champ_body_contractor",
+   "name": "The Contractor",
+   "durability": 305,
+   "fatigue": -26,
+   "value": 10000,
+   "source": "records/BOHEMIA_ARMORY_FIVE_THE_CHAMPIONS_ONE_NAMED_PIECE_12_4_26.md | ARMORY 5 named: Battle Brothers' Named Sellsword's Armor (durability 286 to 325, fatigue -29 to -23, the middle; worth 10000) | reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1337_Named Armors.txt",
+   "armory": {
+    "name": "The Contractor, full riot armour",
+    "class": "riot_armour",
+    "line": "A private contractor's full kit, the company's name sanded off.",
+    "tier": "named",
+    "kind": "named",
+    "named": {
+     "champion": true,
+     "finish": "blued",
+     "story": "The firm guarded a bank that closed. The contract ran out. The armour did not."
+    },
+    "bb": "Named Sellsword's Armor",
+    "draft": true
+   }
+  },
+  {
+   "id": "champ_body_coin_tray",
+   "name": "The Coin Tray",
+   "durability": 335,
+   "fatigue": -34,
+   "value": 11000,
+   "source": "records/BOHEMIA_ARMORY_FIVE_THE_CHAMPIONS_ONE_NAMED_PIECE_12_4_26.md | ARMORY 5 named: Battle Brothers' Golden Lamellar Armor (durability 313 to 356, fatigue -37 to -31, the middle; worth 11000) | reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1337_Named Armors.txt",
+   "armory": {
+    "name": "The Coin Tray, full riot armour",
+    "class": "plated_jacket",
+    "line": "Slot machine coin trays wired edge to edge. Loud, and heavy.",
+    "tier": "named",
+    "kind": "named",
+    "named": {
+     "champion": true,
+     "finish": "chrome",
+     "story": "Ten thousand trays came off the floors when the machines went dark. A man with pliers made a coat."
+    },
+    "bb": "Golden Lamellar Armor",
+    "draft": true
+   }
+  },
+  {
+   "id": "champ_body_big_cat",
+   "name": "The Big Cat",
+   "durability": 340,
+   "fatigue": -29,
+   "value": 15000,
+   "source": "records/BOHEMIA_ARMORY_FIVE_THE_CHAMPIONS_ONE_NAMED_PIECE_12_4_26.md | ARMORY 5 named: Battle Brothers' Leopard Armor (durability 319 to 362, fatigue -32 to -26, the middle; worth 15000) | reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1337_Named Armors.txt",
+   "armory": {
+    "name": "The Big Cat, full riot armour",
+    "class": "riot_armour",
+    "line": "An American lion's hide, one of the lab's, over full plate.",
+    "tier": "named",
+    "kind": "named",
+    "named": {
+     "champion": true,
+     "finish": "bone",
+     "story": "The lab brought the American lion back from the Tule Springs bones. One got out. Its hide went on the man who stopped it."
+    },
+    "bb": "Leopard Armor",
+    "draft": true
+   }
+  },
+  {
+   "id": "champ_body_vault_door",
+   "name": "The Vault Door",
+   "durability": 355,
+   "fatigue": -30,
+   "value": 14000,
+   "source": "records/BOHEMIA_ARMORY_FIVE_THE_CHAMPIONS_ONE_NAMED_PIECE_12_4_26.md | ARMORY 5 named: Battle Brothers' Plated Mail Hauberk (durability 330 to 375, fatigue -33 to -27, the middle; worth 14000) | reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1337_Named Armors.txt",
+   "armory": {
+    "name": "The Vault Door, full riot armour",
+    "class": "riot_armour",
+    "line": "Plates cut from a casino vault's door, over chain.",
+    "tier": "named",
+    "kind": "named",
+    "named": {
+     "champion": true,
+     "finish": "blued",
+     "story": "The vault was empty when they cut it open. The door was the only thing in there worth taking."
+    },
+    "bb": "Plated Mail Hauberk",
+    "draft": true,
+    "feats": [
+     "chain"
+    ]
+   }
+  },
+  {
+   "id": "champ_body_safe_deposit",
+   "name": "The Safe Deposit",
+   "durability": 375,
+   "fatigue": -36,
+   "value": 15000,
+   "source": "records/BOHEMIA_ARMORY_FIVE_THE_CHAMPIONS_ONE_NAMED_PIECE_12_4_26.md | ARMORY 5 named: Battle Brothers' Enhanced Coat of Plates (durability 352 to 400, fatigue -39 to -33, the middle; worth 15000) | reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1337_Named Armors.txt",
+   "armory": {
+    "name": "The Safe Deposit, full riot armour",
+    "class": "riot_armour",
+    "line": "A coat of plates cut from safe deposit boxes, the numbers still on them.",
+    "tier": "named",
+    "kind": "named",
+    "named": {
+     "champion": true,
+     "finish": "chrome",
+     "story": "Every box was opened the week the dollar died. He wears what was left in them: the boxes."
+    },
+    "bb": "Enhanced Coat of Plates",
+    "draft": true
+   }
   }
  ],
  "head": [
@@ -2818,6 +3069,303 @@
     "own": "own_wolf_gilded_riot_helm",
     "draft": true
    }
+  },
+  {
+   "id": "champ_head_lineman",
+   "name": "The Lineman",
+   "durability": 145,
+   "fatigue": -5,
+   "vision": -1,
+   "value": 2000,
+   "source": "records/BOHEMIA_ARMORY_FIVE_THE_CHAMPIONS_ONE_NAMED_PIECE_12_4_26.md | ARMORY 5 named: Battle Brothers' Norse Helmet (durability 137 to 156, fatigue -5 to -4, the middle; worth 2000) | reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1359_Named Helmets.txt",
+   "armory": {
+    "name": "The Lineman, a riot helmet",
+    "class": "hard_hat",
+    "line": "A power lineman's helmet, his climbing lamp still on it.",
+    "tier": "named",
+    "kind": "named",
+    "named": {
+     "champion": true,
+     "finish": "brass",
+     "story": "He climbed the poles for the power company until there was no power company. Then he climbed them for whoever paid."
+    },
+    "bb": "Norse Helmet",
+    "draft": true
+   }
+  },
+  {
+   "id": "champ_head_coyote",
+   "name": "The Coyote",
+   "durability": 165,
+   "fatigue": -6,
+   "vision": 0,
+   "value": 2000,
+   "source": "records/BOHEMIA_ARMORY_FIVE_THE_CHAMPIONS_ONE_NAMED_PIECE_12_4_26.md | ARMORY 5 named: Battle Brothers' Wolf Helmet (durability 154 to 175, fatigue -7 to -4, the middle; worth 2000) | reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1359_Named Helmets.txt",
+   "armory": {
+    "name": "The Coyote, a riot helmet",
+    "class": "riot_helmet",
+    "line": "A riot helmet under a coyote's pelt, the ears still up.",
+    "tier": "named",
+    "kind": "named",
+    "named": {
+     "champion": true,
+     "finish": "bone",
+     "story": "The coyotes came into town before the people left it. He wears the first one he killed."
+    },
+    "bb": "Wolf Helmet",
+    "draft": true
+   }
+  },
+  {
+   "id": "champ_head_sand_rider",
+   "name": "The Sand Rider",
+   "durability": 235,
+   "fatigue": -10,
+   "vision": -2,
+   "value": 5000,
+   "source": "records/BOHEMIA_ARMORY_FIVE_THE_CHAMPIONS_ONE_NAMED_PIECE_12_4_26.md | ARMORY 5 named: Battle Brothers' Named Steppe Helmet (durability 220 to 250, fatigue -11 to -8, the middle; worth 5000) | reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1359_Named Helmets.txt",
+   "armory": {
+    "name": "The Sand Rider, a full riot helm",
+    "class": "moto_helmet",
+    "line": "A dirt bike helmet in a desert scarf, a mail drape at the neck.",
+    "tier": "named",
+    "kind": "named",
+    "named": {
+     "champion": true,
+     "finish": "bone",
+     "story": "The riders off the dry lake beds ran the mail for anyone who paid. Nobody ran him down."
+    },
+    "bb": "Named Steppe Helmet",
+    "draft": true,
+    "feats": [
+     "chain"
+    ]
+   }
+  },
+  {
+   "id": "champ_head_headdress",
+   "name": "The Headdress",
+   "durability": 280,
+   "fatigue": -14,
+   "vision": -3,
+   "value": 6000,
+   "source": "records/BOHEMIA_ARMORY_FIVE_THE_CHAMPIONS_ONE_NAMED_PIECE_12_4_26.md | ARMORY 5 named: Battle Brothers' Golden Feathered Helmet (durability 264 to 300, fatigue -15 to -12, the middle; worth 6000) | reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1359_Named Helmets.txt",
+   "armory": {
+    "name": "The Headdress, a full riot helm",
+    "class": "riot_helmet",
+    "line": "A revue's feather crest on a gold-sprayed riot helmet.",
+    "tier": "named",
+    "kind": "named",
+    "named": {
+     "champion": true,
+     "finish": "brass",
+     "story": "The feathers came off the last showgirl's headdress. The helmet came off a cop. Both still stand up straight."
+    },
+    "bb": "Golden Feathered Helmet",
+    "draft": true,
+    "feats": [
+     "spike"
+    ]
+   }
+  },
+  {
+   "id": "champ_head_bellhop",
+   "name": "The Bellhop",
+   "durability": 300,
+   "fatigue": -15,
+   "vision": -2,
+   "value": 6000,
+   "source": "records/BOHEMIA_ARMORY_FIVE_THE_CHAMPIONS_ONE_NAMED_PIECE_12_4_26.md | ARMORY 5 named: Battle Brothers' Red and Gold Band Helmet (durability 280 to 318, fatigue -16 to -13, the middle; worth 6000) | reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1359_Named Helmets.txt",
+   "armory": {
+    "name": "The Bellhop, a full riot helm",
+    "class": "riot_helmet",
+    "line": "A riot helmet banded in a casino's red and gold.",
+    "tier": "named",
+    "kind": "named",
+    "named": {
+     "champion": true,
+     "finish": "blood",
+     "story": "He carried bags at the same hotel for thirty years. Now he carries out of it whatever he wants."
+    },
+    "bb": "Red and Gold Band Helmet",
+    "draft": true
+   }
+  },
+  {
+   "id": "champ_head_rooster",
+   "name": "The Rooster",
+   "durability": 310,
+   "fatigue": -16,
+   "vision": -2,
+   "value": 7000,
+   "source": "records/BOHEMIA_ARMORY_FIVE_THE_CHAMPIONS_ONE_NAMED_PIECE_12_4_26.md | ARMORY 5 named: Battle Brothers' Feathered Nasal Helmet (durability 291 to 331, fatigue -17 to -14, the middle; worth 7000) | reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1359_Named Helmets.txt",
+   "armory": {
+    "name": "The Rooster, a full riot helm",
+    "class": "welder_mask",
+    "line": "A welder's mask with a red crest of zip ties.",
+    "tier": "named",
+    "kind": "named",
+    "named": {
+     "champion": true,
+     "finish": "blood",
+     "story": "He welded the garage camps shut every night. The crest is so his own men know him in the dark."
+    },
+    "bb": "Feathered Nasal Helmet",
+    "draft": true
+   }
+  },
+  {
+   "id": "champ_head_lab_hide",
+   "name": "The Lab Hide",
+   "durability": 310,
+   "fatigue": -16,
+   "vision": -2,
+   "value": 7500,
+   "source": "records/BOHEMIA_ARMORY_FIVE_THE_CHAMPIONS_ONE_NAMED_PIECE_12_4_26.md | ARMORY 5 named: Battle Brothers' Lindwurm Helmet (durability 291 to 331, fatigue -17 to -14, the middle; worth 7500) | reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1359_Named Helmets.txt",
+   "armory": {
+    "name": "The Lab Hide, a full riot helm",
+    "class": "riot_helmet",
+    "line": "A helmet skinned in a lab beast's scaled hide.",
+    "tier": "named",
+    "kind": "named",
+    "named": {
+     "champion": true,
+     "finish": "bone",
+     "story": "The lab grew things that were never meant to get out. This hide got out first; the helmet came after."
+    },
+    "bb": "Lindwurm Helmet",
+    "draft": true,
+    "feats": [
+     "chain"
+    ]
+   }
+  },
+  {
+   "id": "champ_head_bomb_squad",
+   "name": "The Bomb Squad",
+   "durability": 310,
+   "fatigue": -16,
+   "vision": -2,
+   "value": 7500,
+   "source": "records/BOHEMIA_ARMORY_FIVE_THE_CHAMPIONS_ONE_NAMED_PIECE_12_4_26.md | ARMORY 5 named: Battle Brothers' Named Nordic Helmet (durability 291 to 331, fatigue -17 to -14, the middle; worth 7500) | reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1359_Named Helmets.txt",
+   "armory": {
+    "name": "The Bomb Squad, a full riot helm",
+    "class": "moto_helmet",
+    "line": "A bomb disposal helmet, its visor scratched blind at the edges.",
+    "tier": "named",
+    "kind": "named",
+    "named": {
+     "champion": true,
+     "finish": "black",
+     "story": "The bomb squad kept working after the pay stopped. The last of them kept the helmet."
+    },
+    "bb": "Named Nordic Helmet",
+    "draft": true,
+    "feats": [
+     "chain_closed"
+    ]
+   }
+  },
+  {
+   "id": "champ_head_racer",
+   "name": "The Racer",
+   "durability": 310,
+   "fatigue": -16,
+   "vision": -1,
+   "value": 7000,
+   "source": "records/BOHEMIA_ARMORY_FIVE_THE_CHAMPIONS_ONE_NAMED_PIECE_12_4_26.md | ARMORY 5 named: Battle Brothers' Sallet (durability 291 to 331, fatigue -17 to -14, the middle; worth 7000) | reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1359_Named Helmets.txt",
+   "armory": {
+    "name": "The Racer, a full riot helm",
+    "class": "moto_helmet",
+    "line": "A full-face race helmet, its sponsor long dead.",
+    "tier": "named",
+    "kind": "named",
+    "named": {
+     "champion": true,
+     "finish": "chrome",
+     "story": "He raced the Speedway the year it closed. He still drives like the flag is about to drop."
+    },
+    "bb": "Sallet",
+    "draft": true
+   }
+  },
+  {
+   "id": "champ_head_drum_major",
+   "name": "The Drum Major",
+   "durability": 330,
+   "fatigue": -17,
+   "vision": -2,
+   "value": 8000,
+   "source": "records/BOHEMIA_ARMORY_FIVE_THE_CHAMPIONS_ONE_NAMED_PIECE_12_4_26.md | ARMORY 5 named: Battle Brothers' Heraldic Bascinet (durability 308 to 350, fatigue -18 to -15, the middle; worth 8000) | reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1359_Named Helmets.txt",
+   "armory": {
+    "name": "The Drum Major, a full riot helm",
+    "class": "riot_helmet",
+    "line": "A riot helm in a marching band's colours, the plume on top.",
+    "tier": "named",
+    "kind": "named",
+    "named": {
+     "champion": true,
+     "finish": "brass",
+     "story": "The high school band played the last game at the stadium. The drum major never took the hat off."
+    },
+    "bb": "Heraldic Bascinet",
+    "draft": true,
+    "feats": [
+     "spike"
+    ]
+   }
+  },
+  {
+   "id": "champ_head_riot_captain",
+   "name": "The Riot Captain",
+   "durability": 330,
+   "fatigue": -17,
+   "vision": -3,
+   "value": 8000,
+   "source": "records/BOHEMIA_ARMORY_FIVE_THE_CHAMPIONS_ONE_NAMED_PIECE_12_4_26.md | ARMORY 5 named: Battle Brothers' Named Conic Helmet (durability 308 to 350, fatigue -18 to -15, the middle; worth 8000) | reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1359_Named Helmets.txt",
+   "armory": {
+    "name": "The Riot Captain, a full riot helm",
+    "class": "riot_helmet",
+    "line": "A riot captain's helm, his rank on the brow.",
+    "tier": "named",
+    "kind": "named",
+    "named": {
+     "champion": true,
+     "finish": "blued",
+     "story": "He held the line on Fremont Street for three nights. On the fourth he crossed it."
+    },
+    "bb": "Named Conic Helmet",
+    "draft": true,
+    "feats": [
+     "chain"
+    ]
+   }
+  },
+  {
+   "id": "champ_head_desert_inn",
+   "name": "The Desert Inn",
+   "durability": 340,
+   "fatigue": -18,
+   "vision": -3,
+   "value": 6000,
+   "source": "records/BOHEMIA_ARMORY_FIVE_THE_CHAMPIONS_ONE_NAMED_PIECE_12_4_26.md | ARMORY 5 named: Battle Brothers' Gold and Black Turban (durability 319 to 362, fatigue -19 to -16, the middle; worth 6000) | reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1359_Named Helmets.txt",
+   "armory": {
+    "name": "The Desert Inn, a full riot helm",
+    "class": "brim_helmet",
+    "line": "A black and gold wrap over a steel pot, a hotel's glass jewel pinned on.",
+    "tier": "named",
+    "kind": "named",
+    "named": {
+     "champion": true,
+     "finish": "black",
+     "story": "The Desert Inn came down long before the crash. Its jewel did not. It went from hand to hand to his."
+    },
+    "bb": "Gold and Black Turban",
+    "draft": true,
+    "feats": [
+     "chain_closed"
+    ]
+   }
   }
  ],
  "shields": [
@@ -3565,6 +4113,519 @@
    "notes": "Crafted shield",
    "skills_basis": "shield page Skills section",
    "missing": []
+  },
+  {
+   "id": "champ_shield_dragon",
+   "name": "The Dragon",
+   "melee_defense": 15,
+   "ranged_defense": 33,
+   "durability": 67,
+   "fatigue": -16,
+   "value": 800,
+   "skills": [
+    {
+     "name": "Knock Back",
+     "ap": 4,
+     "fatigue": 20,
+     "hit_bonus": null,
+     "range": null,
+     "effect": "Knocks a hostile target one tile away (except for when it is rooted, immune, or blocked from behind and sides). The knocked back target will receive Fatigue damage and also HP damage, if it is pushed down several levels of height. Removes Shieldwall, Spearwall and Riposte. Gains +15% chance to hit if you have Shield Expert perk.",
+     "page": "Knock Back (20 fatigue)",
+     "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1130_Knock Back (20 fatigue).txt",
+     "missing": [
+      "hit_bonus (no base chance-to-hit modifier stated on skill page)"
+     ]
+    },
+    {
+     "name": "Shieldwall",
+     "ap": 4,
+     "fatigue": 20,
+     "hit_bonus": null,
+     "range": null,
+     "effect": "Doubles Melee Defense and Ranged Defense shield stats for 1 turn (including the Shield Expert perk bonus). Grants additional +5 Melee Defense and +5 Ranged Defense for each adjacent ally using the Shieldwall.",
+     "page": "Shieldwall (20 fatigue)",
+     "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1780_Shieldwall (20 fatigue).txt",
+     "missing": [
+      "hit_bonus (no base chance-to-hit modifier stated on skill page)"
+     ]
+    }
+   ],
+   "source": "records/BOHEMIA_ARMORY_FIVE_THE_CHAMPIONS_ONE_NAMED_PIECE_12_4_26.md | ARMORY 5 named: Battle Brothers' Dragon Kite Shield, durability and ranged_defense better at the middle of their ranges, its skills kite_shield's | reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1382_Named Shields.txt",
+   "skills_basis": "shield page Skills section",
+   "armory": {
+    "name": "The Dragon, a riot shield",
+    "line": "A riot shield with a Chinatown restaurant's dragon on it.",
+    "tier": "named",
+    "kind": "named",
+    "named_of": "kite_shield",
+    "named": {
+     "champion": true,
+     "finish": "blood",
+     "story": "The restaurant on Spring Mountain closed with the dragon still on the door. The door got cut down to fit an arm."
+    },
+    "improve": [
+     "durability",
+     "ranged_defense"
+    ],
+    "bb": "Dragon Kite Shield",
+    "draft": true
+   }
+  },
+  {
+   "id": "champ_shield_squad_car",
+   "name": "The Squad Car",
+   "melee_defense": 26,
+   "ranged_defense": 15,
+   "durability": 84,
+   "fatigue": -18,
+   "value": 1000,
+   "skills": [
+    {
+     "name": "Knock Back",
+     "ap": 4,
+     "fatigue": 20,
+     "hit_bonus": null,
+     "range": null,
+     "effect": "Knocks a hostile target one tile away (except for when it is rooted, immune, or blocked from behind and sides). The knocked back target will receive Fatigue damage and also HP damage, if it is pushed down several levels of height. Removes Shieldwall, Spearwall and Riposte. Gains +15% chance to hit if you have Shield Expert perk.",
+     "page": "Knock Back (20 fatigue)",
+     "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1130_Knock Back (20 fatigue).txt",
+     "missing": [
+      "hit_bonus (no base chance-to-hit modifier stated on skill page)"
+     ]
+    },
+    {
+     "name": "Shieldwall",
+     "ap": 4,
+     "fatigue": 20,
+     "hit_bonus": null,
+     "range": null,
+     "effect": "Doubles Melee Defense and Ranged Defense shield stats for 1 turn (including the Shield Expert perk bonus). Grants additional +5 Melee Defense and +5 Ranged Defense for each adjacent ally using the Shieldwall.",
+     "page": "Shieldwall (20 fatigue)",
+     "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1780_Shieldwall (20 fatigue).txt",
+     "missing": [
+      "hit_bonus (no base chance-to-hit modifier stated on skill page)"
+     ]
+    }
+   ],
+   "source": "records/BOHEMIA_ARMORY_FIVE_THE_CHAMPIONS_ONE_NAMED_PIECE_12_4_26.md | ARMORY 5 named: Battle Brothers' Metal Heater Shield, durability and melee_defense better at the middle of their ranges, its skills heater_shield's | reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1382_Named Shields.txt",
+   "skills_basis": "shield page Skills section",
+   "armory": {
+    "name": "The Squad Car, a riot shield",
+    "line": "A whole squad car's door, the light bar bolted on top.",
+    "tier": "named",
+    "kind": "named",
+    "named_of": "heater_shield",
+    "named": {
+     "champion": true,
+     "finish": "chrome",
+     "story": "The cars got parked when the fuel ran out. He took the door that still said TO PROTECT."
+    },
+    "improve": [
+     "durability",
+     "melee_defense"
+    ],
+    "bb": "Metal Heater Shield",
+    "draft": true
+   }
+  },
+  {
+   "id": "champ_shield_spinner",
+   "name": "The Spinner",
+   "melee_defense": 25,
+   "ranged_defense": 22,
+   "durability": 60,
+   "fatigue": -18,
+   "value": 1500,
+   "skills": [
+    {
+     "name": "Knock Back",
+     "ap": 4,
+     "fatigue": 20,
+     "hit_bonus": null,
+     "range": null,
+     "effect": "Knocks a hostile target one tile away (except for when it is rooted, immune, or blocked from behind and sides). The knocked back target will receive Fatigue damage and also HP damage, if it is pushed down several levels of height. Removes Shieldwall, Spearwall and Riposte. Gains +15% chance to hit if you have Shield Expert perk.",
+     "page": "Knock Back (20 fatigue)",
+     "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1130_Knock Back (20 fatigue).txt",
+     "missing": [
+      "hit_bonus (no base chance-to-hit modifier stated on skill page)"
+     ]
+    },
+    {
+     "name": "Shieldwall",
+     "ap": 4,
+     "fatigue": 20,
+     "hit_bonus": null,
+     "range": null,
+     "effect": "Doubles Melee Defense and Ranged Defense shield stats for 1 turn (including the Shield Expert perk bonus). Grants additional +5 Melee Defense and +5 Ranged Defense for each adjacent ally using the Shieldwall.",
+     "page": "Shieldwall (20 fatigue)",
+     "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1780_Shieldwall (20 fatigue).txt",
+     "missing": [
+      "hit_bonus (no base chance-to-hit modifier stated on skill page)"
+     ]
+    }
+   ],
+   "source": "records/BOHEMIA_ARMORY_FIVE_THE_CHAMPIONS_ONE_NAMED_PIECE_12_4_26.md | ARMORY 5 named: Battle Brothers' Golden Round Shield, melee_defense and ranged_defense better at the middle of their ranges, its skills wooden_shield's | reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1382_Named Shields.txt",
+   "skills_basis": "shield page Skills section",
+   "armory": {
+    "name": "The Spinner, a riot shield",
+    "line": "A gold spinner rim off a lowrider, a grip welded on.",
+    "tier": "named",
+    "kind": "named",
+    "named_of": "wooden_shield",
+    "named": {
+     "champion": true,
+     "finish": "brass",
+     "story": "It still spins when he lets it. The car it came off is still up on blocks in North Las Vegas."
+    },
+    "improve": [
+     "melee_defense",
+     "ranged_defense"
+    ],
+    "bb": "Golden Round Shield",
+    "draft": true
+   }
+  },
+  {
+   "id": "champ_shield_billboard",
+   "name": "The Billboard",
+   "melee_defense": 15,
+   "ranged_defense": 33,
+   "durability": 67,
+   "fatigue": -16,
+   "value": 800,
+   "skills": [
+    {
+     "name": "Knock Back",
+     "ap": 4,
+     "fatigue": 20,
+     "hit_bonus": null,
+     "range": null,
+     "effect": "Knocks a hostile target one tile away (except for when it is rooted, immune, or blocked from behind and sides). The knocked back target will receive Fatigue damage and also HP damage, if it is pushed down several levels of height. Removes Shieldwall, Spearwall and Riposte. Gains +15% chance to hit if you have Shield Expert perk.",
+     "page": "Knock Back (20 fatigue)",
+     "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1130_Knock Back (20 fatigue).txt",
+     "missing": [
+      "hit_bonus (no base chance-to-hit modifier stated on skill page)"
+     ]
+    },
+    {
+     "name": "Shieldwall",
+     "ap": 4,
+     "fatigue": 20,
+     "hit_bonus": null,
+     "range": null,
+     "effect": "Doubles Melee Defense and Ranged Defense shield stats for 1 turn (including the Shield Expert perk bonus). Grants additional +5 Melee Defense and +5 Ranged Defense for each adjacent ally using the Shieldwall.",
+     "page": "Shieldwall (20 fatigue)",
+     "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1780_Shieldwall (20 fatigue).txt",
+     "missing": [
+      "hit_bonus (no base chance-to-hit modifier stated on skill page)"
+     ]
+    }
+   ],
+   "source": "records/BOHEMIA_ARMORY_FIVE_THE_CHAMPIONS_ONE_NAMED_PIECE_12_4_26.md | ARMORY 5 named: Battle Brothers' Pavise Shield, durability and ranged_defense better at the middle of their ranges, its skills kite_shield's | reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1382_Named Shields.txt",
+   "skills_basis": "shield page Skills section",
+   "armory": {
+    "name": "The Billboard, a riot shield",
+    "line": "A cut-down billboard panel, a lawyer's smile still on it.",
+    "tier": "named",
+    "kind": "named",
+    "named_of": "kite_shield",
+    "named": {
+     "champion": true,
+     "finish": "bone",
+     "story": "The lawyer on the billboard promised money for every injury. Now the billboard takes the injuries."
+    },
+    "improve": [
+     "durability",
+     "ranged_defense"
+    ],
+    "bb": "Pavise Shield",
+    "draft": true
+   }
+  },
+  {
+   "id": "champ_shield_chapel",
+   "name": "The Chapel Door",
+   "melee_defense": 26,
+   "ranged_defense": 15,
+   "durability": 32,
+   "fatigue": -11,
+   "value": 1000,
+   "skills": [
+    {
+     "name": "Knock Back",
+     "ap": 4,
+     "fatigue": 20,
+     "hit_bonus": null,
+     "range": null,
+     "effect": "Knocks a hostile target one tile away (except for when it is rooted, immune, or blocked from behind and sides). The knocked back target will receive Fatigue damage and also HP damage, if it is pushed down several levels of height. Removes Shieldwall, Spearwall and Riposte. Gains +15% chance to hit if you have Shield Expert perk.",
+     "page": "Knock Back (20 fatigue)",
+     "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1130_Knock Back (20 fatigue).txt",
+     "missing": [
+      "hit_bonus (no base chance-to-hit modifier stated on skill page)"
+     ]
+    },
+    {
+     "name": "Shieldwall",
+     "ap": 4,
+     "fatigue": 20,
+     "hit_bonus": null,
+     "range": null,
+     "effect": "Doubles Melee Defense and Ranged Defense shield stats for 1 turn (including the Shield Expert perk bonus). Grants additional +5 Melee Defense and +5 Ranged Defense for each adjacent ally using the Shieldwall.",
+     "page": "Shieldwall (20 fatigue)",
+     "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1780_Shieldwall (20 fatigue).txt",
+     "missing": [
+      "hit_bonus (no base chance-to-hit modifier stated on skill page)"
+     ]
+    }
+   ],
+   "source": "records/BOHEMIA_ARMORY_FIVE_THE_CHAMPIONS_ONE_NAMED_PIECE_12_4_26.md | ARMORY 5 named: Battle Brothers' Relic Heater Shield, melee_defense and fatigue better at the middle of their ranges, its skills heater_shield's | reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1382_Named Shields.txt",
+   "skills_basis": "shield page Skills section",
+   "armory": {
+    "name": "The Chapel Door, a car door",
+    "line": "A wedding chapel's door, a heart cut in its window.",
+    "tier": "named",
+    "kind": "named",
+    "named_of": "heater_shield",
+    "named": {
+     "champion": true,
+     "finish": "bone",
+     "story": "Forty thousand weddings went through that door. One man still comes through it swinging."
+    },
+    "improve": [
+     "melee_defense",
+     "fatigue"
+    ],
+    "bb": "Relic Heater Shield",
+    "draft": true
+   }
+  },
+  {
+   "id": "champ_shield_neon_wing",
+   "name": "The Neon Wing",
+   "melee_defense": 26,
+   "ranged_defense": 15,
+   "durability": 45,
+   "fatigue": -14,
+   "value": 1000,
+   "skills": [
+    {
+     "name": "Knock Back",
+     "ap": 4,
+     "fatigue": 20,
+     "hit_bonus": null,
+     "range": null,
+     "effect": "Knocks a hostile target one tile away (except for when it is rooted, immune, or blocked from behind and sides). The knocked back target will receive Fatigue damage and also HP damage, if it is pushed down several levels of height. Removes Shieldwall, Spearwall and Riposte. Gains +15% chance to hit if you have Shield Expert perk.",
+     "page": "Knock Back (20 fatigue)",
+     "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1130_Knock Back (20 fatigue).txt",
+     "missing": [
+      "hit_bonus (no base chance-to-hit modifier stated on skill page)"
+     ]
+    },
+    {
+     "name": "Shieldwall",
+     "ap": 4,
+     "fatigue": 20,
+     "hit_bonus": null,
+     "range": null,
+     "effect": "Doubles Melee Defense and Ranged Defense shield stats for 1 turn (including the Shield Expert perk bonus). Grants additional +5 Melee Defense and +5 Ranged Defense for each adjacent ally using the Shieldwall.",
+     "page": "Shieldwall (20 fatigue)",
+     "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1780_Shieldwall (20 fatigue).txt",
+     "missing": [
+      "hit_bonus (no base chance-to-hit modifier stated on skill page)"
+     ]
+    }
+   ],
+   "source": "records/BOHEMIA_ARMORY_FIVE_THE_CHAMPIONS_ONE_NAMED_PIECE_12_4_26.md | ARMORY 5 named: Battle Brothers' Winged Shield, melee_defense and durability better at the middle of their ranges, its skills heater_shield's | reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1382_Named Shields.txt",
+   "skills_basis": "shield page Skills section",
+   "armory": {
+    "name": "The Neon Wing, a riot shield",
+    "line": "A neon sign's wing, the tubes dead and black.",
+    "tier": "named",
+    "kind": "named",
+    "named_of": "heater_shield",
+    "named": {
+     "champion": true,
+     "finish": "brass",
+     "story": "It hung over a motel on the Boulevard for fifty years. It still lights up once a year. Nobody knows how."
+    },
+    "improve": [
+     "melee_defense",
+     "durability"
+    ],
+    "bb": "Winged Shield",
+    "draft": true
+   }
+  },
+  {
+   "id": "champ_shield_checkpoint",
+   "name": "The Checkpoint",
+   "melee_defense": 23,
+   "ranged_defense": 23,
+   "durability": 60,
+   "fatigue": -18,
+   "value": 1500,
+   "skills": [
+    {
+     "name": "Knock Back",
+     "ap": 4,
+     "fatigue": 20,
+     "hit_bonus": null,
+     "range": null,
+     "effect": "Knocks a hostile target one tile away (except for when it is rooted, immune, or blocked from behind and sides). The knocked back target will receive Fatigue damage and also HP damage, if it is pushed down several levels of height. Removes Shieldwall, Spearwall and Riposte. Gains +15% chance to hit if you have Shield Expert perk.",
+     "page": "Knock Back (20 fatigue)",
+     "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1130_Knock Back (20 fatigue).txt",
+     "missing": [
+      "hit_bonus (no base chance-to-hit modifier stated on skill page)"
+     ]
+    },
+    {
+     "name": "Shieldwall",
+     "ap": 4,
+     "fatigue": 20,
+     "hit_bonus": null,
+     "range": null,
+     "effect": "Doubles Melee Defense and Ranged Defense shield stats for 1 turn (including the Shield Expert perk bonus). Grants additional +5 Melee Defense and +5 Ranged Defense for each adjacent ally using the Shieldwall.",
+     "page": "Shieldwall (20 fatigue)",
+     "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1780_Shieldwall (20 fatigue).txt",
+     "missing": [
+      "hit_bonus (no base chance-to-hit modifier stated on skill page)"
+     ]
+    }
+   ],
+   "source": "records/BOHEMIA_ARMORY_FIVE_THE_CHAMPIONS_ONE_NAMED_PIECE_12_4_26.md | ARMORY 5 named: Battle Brothers' Named Sipar Shield, melee_defense and ranged_defense better at the middle of their ranges, its skills sipar_shield's | reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1382_Named Shields.txt",
+   "skills_basis": "shield page Skills section",
+   "armory": {
+    "name": "The Checkpoint, a riot shield",
+    "line": "A border riot shield, the checkpoint's number stencilled on.",
+    "tier": "named",
+    "kind": "named",
+    "named_of": "sipar_shield",
+    "named": {
+     "champion": true,
+     "finish": "blued",
+     "story": "The checkpoint on the 15 let nobody through for a year. Its last shield lets nobody through either."
+    },
+    "improve": [
+     "melee_defense",
+     "ranged_defense"
+    ],
+    "bb": "Named Sipar Shield",
+    "draft": true
+   }
+  },
+  {
+   "id": "champ_shield_getaway",
+   "name": "The Getaway",
+   "melee_defense": 20,
+   "ranged_defense": 20,
+   "durability": 32,
+   "fatigue": -11,
+   "value": 600,
+   "skills": [
+    {
+     "name": "Knock Back",
+     "ap": 4,
+     "fatigue": 20,
+     "hit_bonus": null,
+     "range": null,
+     "effect": "Knocks a hostile target one tile away (except for when it is rooted, immune, or blocked from behind and sides). The knocked back target will receive Fatigue damage and also HP damage, if it is pushed down several levels of height. Removes Shieldwall, Spearwall and Riposte. Gains +15% chance to hit if you have Shield Expert perk.",
+     "page": "Knock Back (20 fatigue)",
+     "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1130_Knock Back (20 fatigue).txt",
+     "missing": [
+      "hit_bonus (no base chance-to-hit modifier stated on skill page)"
+     ]
+    },
+    {
+     "name": "Shieldwall",
+     "ap": 4,
+     "fatigue": 20,
+     "hit_bonus": null,
+     "range": null,
+     "effect": "Doubles Melee Defense and Ranged Defense shield stats for 1 turn (including the Shield Expert perk bonus). Grants additional +5 Melee Defense and +5 Ranged Defense for each adjacent ally using the Shieldwall.",
+     "page": "Shieldwall (20 fatigue)",
+     "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1780_Shieldwall (20 fatigue).txt",
+     "missing": [
+      "hit_bonus (no base chance-to-hit modifier stated on skill page)"
+     ]
+    }
+   ],
+   "source": "records/BOHEMIA_ARMORY_FIVE_THE_CHAMPIONS_ONE_NAMED_PIECE_12_4_26.md | ARMORY 5 named: Battle Brothers' Bandit Heater Shield, ranged_defense and fatigue better at the middle of their ranges, its skills heater_shield's | reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1382_Named Shields.txt",
+   "skills_basis": "shield page Skills section",
+   "armory": {
+    "name": "The Getaway, a car door",
+    "line": "A getaway car's door, the bullet holes taped over.",
+    "tier": "named",
+    "kind": "named",
+    "named_of": "heater_shield",
+    "named": {
+     "champion": true,
+     "finish": "black",
+     "story": "The car made it out of the casino lot. The driver did not. The door did."
+    },
+    "improve": [
+     "ranged_defense",
+     "fatigue"
+    ],
+    "bb": "Bandit Heater Shield",
+    "draft": true
+   }
+  },
+  {
+   "id": "champ_shield_stop_sign",
+   "name": "The Stop Sign",
+   "melee_defense": 15,
+   "ranged_defense": 33,
+   "durability": 48,
+   "fatigue": -13,
+   "value": 700,
+   "skills": [
+    {
+     "name": "Knock Back",
+     "ap": 4,
+     "fatigue": 20,
+     "hit_bonus": null,
+     "range": null,
+     "effect": "Knocks a hostile target one tile away (except for when it is rooted, immune, or blocked from behind and sides). The knocked back target will receive Fatigue damage and also HP damage, if it is pushed down several levels of height. Removes Shieldwall, Spearwall and Riposte. Gains +15% chance to hit if you have Shield Expert perk.",
+     "page": "Knock Back (20 fatigue)",
+     "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1130_Knock Back (20 fatigue).txt",
+     "missing": [
+      "hit_bonus (no base chance-to-hit modifier stated on skill page)"
+     ]
+    },
+    {
+     "name": "Shieldwall",
+     "ap": 4,
+     "fatigue": 20,
+     "hit_bonus": null,
+     "range": null,
+     "effect": "Doubles Melee Defense and Ranged Defense shield stats for 1 turn (including the Shield Expert perk bonus). Grants additional +5 Melee Defense and +5 Ranged Defense for each adjacent ally using the Shieldwall.",
+     "page": "Shieldwall (20 fatigue)",
+     "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1780_Shieldwall (20 fatigue).txt",
+     "missing": [
+      "hit_bonus (no base chance-to-hit modifier stated on skill page)"
+     ]
+    }
+   ],
+   "source": "records/BOHEMIA_ARMORY_FIVE_THE_CHAMPIONS_ONE_NAMED_PIECE_12_4_26.md | ARMORY 5 named: Battle Brothers' Bandit Kite Shield, ranged_defense and fatigue better at the middle of their ranges, its skills kite_shield's | reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1382_Named Shields.txt",
+   "skills_basis": "shield page Skills section",
+   "armory": {
+    "name": "The Stop Sign, a riot shield",
+    "line": "A stop sign on a riot shield's frame.",
+    "tier": "named",
+    "kind": "named",
+    "named_of": "kite_shield",
+    "named": {
+     "champion": true,
+     "finish": "blood",
+     "story": "Nobody stops at it any more. Everybody stops when it comes at them."
+    },
+    "improve": [
+     "ranged_defense",
+     "fatigue"
+    ],
+    "bb": "Bandit Kite Shield",
+    "draft": true
+   }
   }
  ],
  "_counts": {
@@ -3573,9 +4634,10 @@
   "shields": 19
  },
  "_armory": {
-  "body": 5,
-  "head": 4,
-  "by": "tools/bohemia_armory.py from armory.json",
+  "body": 16,
+  "head": 16,
+  "shields": 9,
+  "by": "tools/bohemia_armory.py from armory.json (an origin's rows are ORIGINS', kept)",
   "record": "records/BOHEMIA_ARMORY_TWELVE_GUNS_AND_BLADES_AND_NINE_ARMOURS_11_2_26.md"
  },
  "_origins": {
