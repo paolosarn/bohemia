@@ -1,0 +1,110 @@
+[
+ {
+  "tab": "VOTE",
+  "words": 105,
+  "acts": [],
+  "errs": 0
+ },
+ {
+  "tab": "UI",
+  "words": 105,
+  "acts": [],
+  "errs": 0
+ },
+ {
+  "tab": "3D",
+  "words": 105,
+  "acts": [],
+  "errs": 0
+ },
+ {
+  "tab": "LOOK",
+  "words": 105,
+  "acts": [],
+  "errs": 0
+ },
+ {
+  "tab": "WORDS",
+  "words": 105,
+  "acts": [],
+  "errs": 0
+ },
+ {
+  "tab": "CUTSCENE",
+  "words": 344,
+  "acts": [],
+  "errs": 0
+ },
+ {
+  "tab": "DIRECT",
+  "words": 2189,
+  "acts": [],
+  "errs": 0
+ },
+ {
+  "tab": "RUN",
+  "words": 251,
+  "acts": [],
+  "errs": 0
+ },
+ {
+  "tab": "CHARACTER",
+  "words": 4597,
+  "acts": [],
+  "errs": 0
+ },
+ {
+  "tab": "CLOTHES",
+  "words": 4025,
+  "acts": [],
+  "errs": 0
+ },
+ {
+  "tab": "ANIMATION",
+  "words": 1139,
+  "acts": [],
+  "errs": 0
+ },
+ {
+  "tab": "RIG",
+  "words": 105,
+  "acts": [],
+  "errs": 0
+ },
+ {
+  "tab": "COMBAT",
+  "words": 105,
+  "acts": [],
+  "errs": 0
+ },
+ {
+  "tab": "MUSIC",
+  "words": 24207,
+  "acts": [],
+  "errs": 0
+ },
+ {
+  "tab": "MAP",
+  "words": 105,
+  "acts": [],
+  "errs": 0
+ },
+ {
+  "tab": "SLICE",
+  "words": 105,
+  "acts": [],
+  "errs": 0
+ },
+ {
+  "tab": "LIFE",
+  "words": 105,
+  "acts": [],
+  "errs": 0
+ },
+ {
+  "tab": "ART",
+  "words": 105,
+  "acts": [],
+  "errs": 0
+ }
+]

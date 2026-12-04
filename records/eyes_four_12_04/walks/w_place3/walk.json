@@ -1,0 +1,652 @@
+{
+ "page": "slices/BOHEMIA_DEMO.html",
+ "side": false,
+ "cpu": 4,
+ "world": "K7QM9X",
+ "steps": [
+  {
+   "name": "LEAVE the first town",
+   "answered": true,
+   "secs": 2.3,
+   "frames": {
+    "fps": 48.5,
+    "worst": 217,
+    "over50": 1,
+    "longest": [
+     195,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "mem": {
+    "cv": 90,
+    "im": 236,
+    "bm": 178,
+    "all": 504,
+    "heap": 96,
+    "imOnce": 1,
+    "imEls": 35,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_play.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_heal.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "@nightshiftNight Shift is op",
+    "PLAY2x",
+    "HEAL",
+    "CREW",
+    "RELATIONS",
+    "SETTINGS"
+   ],
+   "pic": "03_LEAVE_the_first_town.png"
+  },
+  {
+   "name": "LOOK FOR GROUND",
+   "answered": true,
+   "secs": 3.1,
+   "frames": {
+    "fps": 44.2,
+    "worst": 83,
+    "over50": 4,
+    "longest": [
+     108,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "mem": {
+    "cv": 88,
+    "im": 92,
+    "bm": 194,
+    "all": 374,
+    "heap": 122,
+    "imOnce": 1,
+    "imEls": 35,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_play.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_heal.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [
+    "This is the road. Go east."
+   ],
+   "buttons": [
+    "@nightcountanyone else hear ",
+    "PLAY2x",
+    "HEAL",
+    "CREW",
+    "RELATIONS",
+    "SETTINGS",
+    "WALK THERE",
+    "CLOSE"
+   ],
+   "pic": "04_LOOK_FOR_GROUND.png",
+   "more": {
+    "said": [
+     "This is the road. Go east."
+    ]
+   }
+  },
+  {
+   "name": "WALK THERE",
+   "answered": true,
+   "secs": 3,
+   "frames": {
+    "fps": 14.8,
+    "worst": 150,
+    "over50": 10,
+    "longest": [
+     136,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "mem": {
+    "cv": 90,
+    "im": 92,
+    "bm": 194,
+    "all": 376,
+    "heap": 98,
+    "imOnce": 1,
+    "imEls": 35,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_play.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_heal.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [
+    "This is it. Plant it."
+   ],
+   "buttons": [
+    "@ValleyPowerAlertScheduled m",
+    "PLAY2x",
+    "HEAL",
+    "CREW",
+    "RELATIONS",
+    "SETTINGS",
+    "PLANT HERE",
+    "CLOSE"
+   ],
+   "pic": "05_WALK_THERE.png",
+   "more": {
+    "said": [
+     "This is it. Plant it."
+    ]
+   }
+  },
+  {
+   "name": "PLANT HERE",
+   "answered": true,
+   "secs": 2,
+   "frames": {
+    "fps": 58.8,
+    "worst": 17,
+    "over50": 0,
+    "longest": [
+     0,
+     ""
+    ]
+   },
+   "mem": {
+    "cv": 90,
+    "im": 92,
+    "bm": 194,
+    "all": 376,
+    "heap": 96,
+    "imOnce": 1,
+    "imEls": 35,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_play.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_heal.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [
+    "Are you sure? This is permanent."
+   ],
+   "buttons": [
+    "@reno_pawnkinga cell says th",
+    "PLAY2x",
+    "HEAL",
+    "CREW",
+    "RELATIONS",
+    "SETTINGS",
+    "PLANT HERE",
+    "NOT YET"
+   ],
+   "pic": "06_PLANT_HERE.png",
+   "more": {
+    "said": [
+     "Are you sure? This is permanent."
+    ]
+   }
+  },
+  {
+   "name": "PLANT HERE (sure)",
+   "answered": true,
+   "secs": 2.8,
+   "frames": {
+    "fps": 18,
+    "worst": 717,
+    "over50": 3,
+    "longest": [
+     719,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "mem": {
+    "cv": 90,
+    "im": 92,
+    "bm": 226,
+    "all": 408,
+    "heap": 93,
+    "imOnce": 1,
+    "imEls": 35,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_play.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_heal.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [
+    "Ours now. Go in and build."
+   ],
+   "buttons": [
+    "@reno_pawnkinga cell says th",
+    "PLAY2x",
+    "HEAL",
+    "CREW",
+    "RELATIONS",
+    "SETTINGS",
+    "GO IN"
+   ],
+   "pic": "07_PLANT_HERE_sure_.png",
+   "more": {
+    "said": [
+     "Ours now. Go in and build."
+    ]
+   }
+  },
+  {
+   "name": "GO IN",
+   "answered": true,
+   "secs": 2.1,
+   "frames": {
+    "fps": 21.3,
+    "worst": 467,
+    "over50": 4,
+    "longest": [
+     345,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "mem": {
+    "cv": 94,
+    "im": 224,
+    "bm": 226,
+    "all": 544,
+    "heap": 112,
+    "imOnce": 1,
+    "imEls": 35,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_play.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_heal.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "@yesi_cuts_31i look forward ",
+    "PLAY2x",
+    "HEAL",
+    "LEAVE",
+    "CREW",
+    "RELATIONS",
+    "SETTINGS",
+    "×"
+   ],
+   "pic": "08_GO_IN.png",
+   "more": {
+    "said": []
+   }
+  },
+  {
+   "name": "inside his place",
+   "answered": true,
+   "secs": 1.8,
+   "frames": {
+    "fps": 58.8,
+    "worst": 17,
+    "over50": 0,
+    "longest": [
+     0,
+     ""
+    ]
+   },
+   "mem": {
+    "cv": 94,
+    "im": 224,
+    "bm": 226,
+    "all": 544,
+    "heap": 101,
+    "imOnce": 1,
+    "imEls": 35,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_play.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_heal.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [
+    "Tap an empty lot to build."
+   ],
+   "buttons": [
+    "@accra_auntie_amai still pay",
+    "PLAY2x",
+    "HEAL",
+    "LEAVE",
+    "CREW",
+    "RELATIONS",
+    "SETTINGS",
+    "×"
+   ],
+   "pic": "09_inside_his_place.png",
+   "more": {
+    "plot": {
+     "x": 18.091666666666665,
+     "y": 428.20104166666664,
+     "box": [
+      -47.01666666666666,
+      393.6833333333333,
+      80.6,
+      474.2833333333333
+     ],
+     "empty": true,
+     "open": true,
+     "row": "front"
+    },
+    "errs": []
+   }
+  },
+  {
+   "name": "a finger on plot 6",
+   "answered": false,
+   "secs": 12.1,
+   "frames": {
+    "fps": 58.7,
+    "worst": 33,
+    "over50": 0,
+    "longest": [
+     0,
+     ""
+    ]
+   },
+   "mem": {
+    "cv": 94,
+    "im": 224,
+    "bm": 226,
+    "all": 544,
+    "heap": 98,
+    "imOnce": 1,
+    "imEls": 35,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_play.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_heal.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "×"
+   ],
+   "pic": "10_a_finger_on_plot_6.png",
+   "more": {
+    "desk": "×",
+    "errs": [
+     {
+      "at": "inside his place",
+      "e": "TypeError: Cannot read properties of undefined (reading '2')",
+      "stack": "TypeError: Cannot read properties of undefined (reading '2') | at folkMake (slices/BOHEMIA_SETTLEMENT_SCREEN.html:4088:34) | at folkList (slices/BOHEMIA_SETTLEMENT_SCREEN.html:4066:31) | at lookOf (slices/BOHEMIA_SETTLEMENT_SCREEN.html:6099:29) | at face (slices/BOHEMIA_SETTLEMENT_SCREEN.html:6129:18) | at speak (slices/BOHEMIA_SETTLEMENT_SCREEN.html:6147:23)"
+     }
+    ]
+   }
+  },
+  {
+   "name": "a finger on plot 3",
+   "answered": false,
+   "secs": 12.5,
+   "frames": {
+    "fps": 57.5,
+    "worst": 150,
+    "over50": 2,
+    "longest": [
+     63,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "mem": {
+    "cv": 94,
+    "im": 224,
+    "bm": 226,
+    "all": 544,
+    "heap": 94,
+    "imOnce": 1,
+    "imEls": 35,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_play.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_heal.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "×"
+   ],
+   "pic": "11_a_finger_on_plot_3.png",
+   "more": {
+    "desk": "×",
+    "errs": [
+     {
+      "at": "inside his place",
+      "e": "TypeError: Cannot read properties of undefined (reading '2')",
+      "stack": "TypeError: Cannot read properties of undefined (reading '2') | at folkMake (slices/BOHEMIA_SETTLEMENT_SCREEN.html:4088:34) | at folkList (slices/BOHEMIA_SETTLEMENT_SCREEN.html:4066:31) | at lookOf (slices/BOHEMIA_SETTLEMENT_SCREEN.html:6099:29) | at face (slices/BOHEMIA_SETTLEMENT_SCREEN.html:6129:18) | at speak (slices/BOHEMIA_SETTLEMENT_SCREEN.html:6147:23)"
+     },
+     {
+      "at": "a finger on plot 6",
+      "e": "TypeError: Cannot read properties of undefined (reading '2')",
+      "stack": "TypeError: Cannot read properties of undefined (reading '2') | at folkMake (slices/BOHEMIA_SETTLEMENT_SCREEN.html:4088:34) | at folkList (slices/BOHEMIA_SETTLEMENT_SCREEN.html:4066:31) | at lookOf (slices/BOHEMIA_SETTLEMENT_SCREEN.html:6099:29) | at face (slices/BOHEMIA_SETTLEMENT_SCREEN.html:6129:18) | at speak (slices/BOHEMIA_SETTLEMENT_SCREEN.html:6147:23)"
+     }
+    ]
+   }
+  },
+  {
+   "name": "LEAVE his place",
+   "answered": false,
+   "secs": 22.5,
+   "frames": {
+    "fps": 58.5,
+    "worst": 100,
+    "over50": 1,
+    "longest": [
+     0,
+     ""
+    ]
+   },
+   "mem": {
+    "cv": 94,
+    "im": 224,
+    "bm": 226,
+    "all": 544,
+    "heap": 95,
+    "imOnce": 1,
+    "imEls": 35,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_play.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_heal.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "×"
+   ],
+   "pic": "12_LEAVE_his_place.png",
+   "more": {
+    "errs": [
+     {
+      "at": "inside his place",
+      "e": "TypeError: Cannot read properties of undefined (reading '2')",
+      "stack": "TypeError: Cannot read properties of undefined (reading '2') | at folkMake (slices/BOHEMIA_SETTLEMENT_SCREEN.html:4088:34) | at folkList (slices/BOHEMIA_SETTLEMENT_SCREEN.html:4066:31) | at lookOf (slices/BOHEMIA_SETTLEMENT_SCREEN.html:6099:29) | at face (slices/BOHEMIA_SETTLEMENT_SCREEN.html:6129:18) | at speak (slices/BOHEMIA_SETTLEMENT_SCREEN.html:6147:23)"
+     },
+     {
+      "at": "a finger on plot 6",
+      "e": "TypeError: Cannot read properties of undefined (reading '2')",
+      "stack": "TypeError: Cannot read properties of undefined (reading '2') | at folkMake (slices/BOHEMIA_SETTLEMENT_SCREEN.html:4088:34) | at folkList (slices/BOHEMIA_SETTLEMENT_SCREEN.html:4066:31) | at lookOf (slices/BOHEMIA_SETTLEMENT_SCREEN.html:6099:29) | at face (slices/BOHEMIA_SETTLEMENT_SCREEN.html:6129:18) | at speak (slices/BOHEMIA_SETTLEMENT_SCREEN.html:6147:23)"
+     }
+    ]
+   }
+  }
+ ],
+ "errs": [
+  {
+   "at": "inside his place",
+   "e": "TypeError: Cannot read properties of undefined (reading '2')",
+   "stack": "TypeError: Cannot read properties of undefined (reading '2') | at folkMake (slices/BOHEMIA_SETTLEMENT_SCREEN.html:4088:34) | at folkList (slices/BOHEMIA_SETTLEMENT_SCREEN.html:4066:31) | at lookOf (slices/BOHEMIA_SETTLEMENT_SCREEN.html:6099:29) | at face (slices/BOHEMIA_SETTLEMENT_SCREEN.html:6129:18) | at speak (slices/BOHEMIA_SETTLEMENT_SCREEN.html:6147:23)"
+  },
+  {
+   "at": "a finger on plot 6",
+   "e": "TypeError: Cannot read properties of undefined (reading '2')",
+   "stack": "TypeError: Cannot read properties of undefined (reading '2') | at folkMake (slices/BOHEMIA_SETTLEMENT_SCREEN.html:4088:34) | at folkList (slices/BOHEMIA_SETTLEMENT_SCREEN.html:4066:31) | at lookOf (slices/BOHEMIA_SETTLEMENT_SCREEN.html:6099:29) | at face (slices/BOHEMIA_SETTLEMENT_SCREEN.html:6129:18) | at speak (slices/BOHEMIA_SETTLEMENT_SCREEN.html:6147:23)"
+  }
+ ],
+ "trouble": [
+  {
+   "kind": "NO ANSWER",
+   "at": "a finger on plot 6",
+   "secs": 12.1
+  },
+  {
+   "kind": "NO ANSWER",
+   "at": "a finger on plot 3",
+   "secs": 12.5
+  },
+  {
+   "kind": "NO ANSWER",
+   "at": "LEAVE his place",
+   "secs": 22.5
+  }
+ ],
+ "acts": []
+}

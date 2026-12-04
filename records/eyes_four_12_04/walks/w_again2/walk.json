@@ -1,0 +1,229 @@
+{
+ "page": "slices/BOHEMIA_DEMO.html",
+ "side": false,
+ "cpu": 4,
+ "world": "K7QM9X",
+ "steps": [
+  {
+   "name": "LEAVE the first town",
+   "answered": true,
+   "secs": 3,
+   "frames": {
+    "fps": 25.2,
+    "worst": 183,
+    "over50": 5,
+    "longest": [
+     150,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "mem": {
+    "cv": 89,
+    "im": 92,
+    "bm": 212,
+    "all": 393,
+    "heap": 115,
+    "imOnce": 1,
+    "imEls": 37,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_x.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_play.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "@eastwardEveif you're in Ana",
+    "PLAY2x",
+    "HEAL",
+    "CREW",
+    "RELATIONS",
+    "SETTINGS"
+   ],
+   "pic": "03_LEAVE_the_first_town.png",
+   "more": {
+    "town": null,
+    "at": [
+     50,
+     8
+    ],
+    "day": 1,
+    "min": 360,
+    "bat": null,
+    "men": 4,
+    "held": [
+     {
+      "id": "jb-bid-tv-anarchists",
+      "title": "Clear the old TV station for the pirate radio",
+      "kind": "bid",
+      "skulls": 2,
+      "crew": 5,
+      "pay": 90
+     }
+    ],
+    "renown": {
+     "score": 0,
+     "band": {
+      "word": "NOBODY",
+      "at": 0,
+      "next": {
+       "at": 250,
+       "word": "SEEN AROUND"
+      }
+     }
+    },
+    "bar": null
+   }
+  },
+  {
+   "name": "the title again: CONTINUE",
+   "answered": true,
+   "secs": 3.5,
+   "frames": {
+    "fps": 29,
+    "worst": 150,
+    "over50": 6,
+    "longest": [
+     398,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "mem": {
+    "cv": 36,
+    "im": 52,
+    "bm": 229,
+    "all": 317,
+    "heap": 80,
+    "imOnce": 0,
+    "imEls": 21,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "batteries.png",
+      "n": 4,
+      "mb": 0,
+      "counted": 0
+     },
+     {
+      "src": "food.png",
+      "n": 1,
+      "mb": 0,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "ANOTHER",
+    "ANOTHER",
+    "EASYTHE CREW THAT IS LEFTThr",
+    "EASYA NEW CREWThree of you a",
+    "EASYUP FROM HENDERSONYou cam",
+    "EASYTHE WATER TRUCKTwo drive",
+    "EASYTHE BLOCK WATCHTwelve ne",
+    "NORMALTHE SCAVENGERSYou know",
+    "NORMALTHE PROMISE KEEPERSTwo",
+    "NORMALTHE DESERTERSYou walke",
+    "NORMALTHE RAIDERSYou take, a",
+    "NORMALTHE LAB RATSYou worked",
+    "NORMALTHE FAITHFULFour of yo",
+    "HARDTHE DEBT COLLECTORSFour ",
+    "HARDTHE HUNTERSYou track wha",
+    "HARDTHE FIGHT PITThree of yo"
+   ],
+   "pic": "04_the_title_again_CONTINUE.png",
+   "more": {
+    "before": {
+     "town": "Anarchists",
+     "at": [
+      50,
+      8
+     ],
+     "day": 1,
+     "min": 360,
+     "bat": null,
+     "men": 4,
+     "held": [
+      {
+       "id": "jb-bid-tv-anarchists",
+       "title": "Clear the old TV station for the pirate radio",
+       "kind": "bid",
+       "skulls": 2,
+       "crew": 5,
+       "pay": 90
+      }
+     ],
+     "renown": {
+      "score": 0,
+      "band": {
+       "word": "NOBODY",
+       "at": 0,
+       "next": {
+        "at": 250,
+        "word": "SEEN AROUND"
+       }
+      }
+     },
+     "bar": null
+    },
+    "after": {
+     "town": null,
+     "at": [
+      50,
+      8
+     ],
+     "day": 1,
+     "min": 360,
+     "bat": null,
+     "men": 4,
+     "held": [
+      {
+       "id": "jb-bid-tv-anarchists",
+       "title": "Clear the old TV station for the pirate radio",
+       "kind": "bid",
+       "skulls": 2,
+       "crew": 5,
+       "pay": 90
+      }
+     ],
+     "renown": {
+      "score": 0,
+      "band": {
+       "word": "NOBODY",
+       "at": 0,
+       "next": {
+        "at": 250,
+        "word": "SEEN AROUND"
+       }
+      }
+     },
+     "bar": null
+    },
+    "saved": 1
+   }
+  }
+ ],
+ "errs": [],
+ "trouble": [],
+ "acts": []
+}

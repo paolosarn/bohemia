@@ -1,0 +1,8 @@
+02:22:10 the company {"strength":{"strength":338.4,"levels":288,"kit":50.4,"men":12,"counted":12,"armourRead":true},"men":["YOU L8","DESI L8","RAUL L8","TITO L8","BOOKIE L8","OSO L8","MARCOS L8","CHEWY L8","LALO L8","GRIZ L8","DEUCE L8","NENO L8"]} day 40 clout 500 page slices/BOHEMIA_DEMO.html
+02:22:56 DOOR band:patrol | fired {"party":"Custom:patrol:62,62","faction":"Custom","sized":10} | NO FIGHT CAME
+02:23:41 DOOR band:crew | fired {"party":"Caravans:crew:82,58","faction":"Caravans","sized":10} | NO FIGHT CAME
+02:24:26 DOOR hunt:crazed_wanderer | fired "no hunter made (true)" | NO FIGHT CAME
+02:24:30 DOOR card:toll_crew | fired {"card":"toll_crew"} | THEIRS 15 vs HIS 12 | kinds {"brigand_leader":1,"brigand_marauder":4,"brigand_raider":5,"brigand_thug":2,"brigand_marksman":3} | blood+armour theirs 1225+2650 his 1191+5040 | dressed d90
+02:25:55   ended won his men {"dead":0,"down":1,"fled":0}
+02:26:01   the clock {"day":40,"min":360} -> {"day":40,"min":420} = 60 min
+02:26:02 page errors 0

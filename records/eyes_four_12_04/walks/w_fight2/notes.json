@@ -1,0 +1,114 @@
+{
+ "door": {
+  "title": 10.157,
+  "front": 18.805,
+  "firstTown": 37.029
+ },
+ "start": {
+  "town": "Anarchists",
+  "at": [
+   50,
+   8
+  ],
+  "day": 1,
+  "min": 360,
+  "bat": null,
+  "men": 3,
+  "held": [],
+  "renown": {
+   "score": 0,
+   "band": {
+    "word": "NOBODY",
+    "at": 0,
+    "next": {
+     "at": 250,
+     "word": "SEEN AROUND"
+    }
+   }
+  },
+  "bar": null
+ },
+ "fights": [
+  {
+   "label": "to the job",
+   "bell": {
+    "them": 2,
+    "mine": 3,
+    "kinds": {
+     "wardog": 2
+    }
+   },
+   "secs": 17.4,
+   "auto": {
+    "autoButton": "",
+    "result": {
+     "over": true,
+     "result": "won",
+     "theirsLeft": 0,
+     "mineUp": 3
+    }
+   }
+  }
+ ],
+ "toTheJob": {
+  "stopped": true,
+  "seen": [
+   "meet",
+   {
+    "fight": {
+     "them": 2,
+     "mine": 3,
+     "kinds": {
+      "wardog": 2
+     }
+    }
+   }
+  ]
+ },
+ "afterJob": {
+  "town": null,
+  "at": [
+   45,
+   9
+  ],
+  "day": 1,
+  "min": 446,
+  "bat": null,
+  "men": 3,
+  "held": [
+   {
+    "id": "qd-aa01",
+    "title": "Clear the dogs off the back wall",
+    "kind": "hunt-kind",
+    "skulls": 1,
+    "crew": 3,
+    "pay": 174
+   }
+  ],
+  "renown": {
+   "score": 10,
+   "band": {
+    "word": "NOBODY",
+    "at": 0,
+    "next": {
+     "at": 250,
+     "word": "SEEN AROUND"
+    }
+   }
+  },
+  "bar": null
+ },
+ "perksOffered": [
+  [
+   "READS YOU",
+   "LEAVES A MARK",
+   "BUILT LIKE A DOOR",
+   "ALLEY CAT",
+   "CARGO POCKETS",
+   "KNOWS THE BLOCK",
+   "FIRST OUT THE DOOR",
+   "CATCH YOUR BREATH",
+   "STREET SCHOOL"
+  ]
+ ]
+}

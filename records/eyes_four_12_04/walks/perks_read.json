@@ -1,0 +1,53 @@
+{
+ "rows": {
+  "man": "YOU",
+  "level": 2
+ },
+ "out": [
+  {
+   "perk": "READS YOU",
+   "said": "READS YOU +10% to hit after every miss. Resets on a hit. TAP IT AGAIN TO TAKE IT",
+   "card": null
+  },
+  {
+   "perk": "LEAVES A MARK",
+   "said": "LEAVES A MARK Injures enemies with 33% less damage. TAP IT AGAIN TO TAKE IT",
+   "card": null
+  },
+  {
+   "perk": "BUILT LIKE A DOOR",
+   "said": "BUILT LIKE A DOOR +25% hitpoints. Fewer bad injuries. TAP IT AGAIN TO TAKE IT",
+   "card": null
+  },
+  {
+   "perk": "ALLEY CAT",
+   "said": "ALLEY CAT Once a fight, live through a killing hit with 11-15 hitpoints, +15 defense, nerve and speed. TAP IT AGAIN TO TAKE IT",
+   "card": null
+  },
+  {
+   "perk": "CARGO POCKETS",
+   "said": "CARGO POCKETS +2 bag slots. Bag items add no fatigue (except two-handers). TAP IT AGAIN TO TAKE IT",
+   "card": null
+  },
+  {
+   "perk": "KNOWS THE BLOCK",
+   "said": "KNOWS THE BLOCK Rough ground costs 1 less AP a tile (never under 2). Climbing costs no extra AP. TAP IT AGAIN TO TAKE IT",
+   "card": null
+  },
+  {
+   "perk": "FIRST OUT THE DOOR",
+   "said": "FIRST OUT THE DOOR New move (1 AP, 20 fatigue): go first next round. TAP IT AGAIN TO TAKE IT",
+   "card": null
+  },
+  {
+   "perk": "CATCH YOUR BREATH",
+   "said": "CATCH YOUR BREATH New move (9 AP): rest a turn and lose half your fatigue. TAP IT AGAIN TO TAKE IT",
+   "card": null
+  },
+  {
+   "perk": "STREET SCHOOL",
+   "said": "STREET SCHOOL +20% XP from fights. At level 11: one free perk point. TAP IT AGAIN TO TAKE IT",
+   "card": null
+  }
+ ]
+}

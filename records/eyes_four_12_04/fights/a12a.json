@@ -1,0 +1,133 @@
+{
+ "page": "slices/BOHEMIA_ALPHA_0_9.html",
+ "day": 40,
+ "clout": 500,
+ "who": {
+  "strength": {
+   "strength": 338.4,
+   "levels": 288,
+   "kit": 50.4,
+   "men": 12,
+   "counted": 12,
+   "armourRead": true
+  },
+  "men": [
+   "YOU L8",
+   "DESI L8",
+   "RAUL L8",
+   "TITO L8",
+   "BOOKIE L8",
+   "OSO L8",
+   "MARCOS L8",
+   "CHEWY L8",
+   "LALO L8",
+   "GRIZ L8",
+   "DEUCE L8",
+   "NENO L8"
+  ]
+ },
+ "rows": [
+  {
+   "door": "card:scavenger_shakedown",
+   "fired": {
+    "card": "scavenger_shakedown"
+   },
+   "fight": {
+    "them": 16,
+    "mine": 12,
+    "kinds": {
+     "brigand_leader": 1,
+     "brigand_raider": 3,
+     "brigand_marksman": 4,
+     "brigand_thug": 1,
+     "brigand_marauder": 7
+    },
+    "champ": 0,
+    "boss": 0,
+    "theirHp": 1425,
+    "theirArmour": 3309,
+    "myHp": 1191,
+    "myArmour": 5040,
+    "faction": "brigands",
+    "days": 90,
+    "result": "NOT OVER IN 100 s",
+    "lost": {
+     "dead": 0,
+     "down": 4,
+     "fled": 0
+    }
+   },
+   "clock": {
+    "before": {
+     "day": 40,
+     "min": 360
+    },
+    "after": {
+     "day": 40,
+     "min": 420
+    },
+    "minutes": 60
+   }
+  },
+  {
+   "door": "card:patrols_collide",
+   "fired": {
+    "card": "patrols_collide"
+   },
+   "fight": null
+  },
+  {
+   "door": "band:patrol",
+   "fired": {
+    "party": "Anarchists:patrol:46,12",
+    "faction": "Anarchists",
+    "sized": 9
+   },
+   "fight": null
+  },
+  {
+   "door": "band:caravan",
+   "fired": {
+    "party": "Blues:caravan:70,26",
+    "faction": "Blues",
+    "sized": 8
+   },
+   "fight": {
+    "them": 8,
+    "mine": 10,
+    "kinds": {
+     "watch_captain": 1,
+     "watch_spearman": 1,
+     "watch_bowman": 3,
+     "watch_neighbor": 3
+    },
+    "champ": 0,
+    "boss": 0,
+    "theirHp": 420,
+    "theirArmour": 554,
+    "myHp": 983,
+    "myArmour": 4200,
+    "faction": "watch",
+    "days": 40,
+    "result": "won",
+    "lost": {
+     "dead": 0,
+     "down": 1,
+     "fled": 0
+    }
+   },
+   "clock": {
+    "before": {
+     "day": 40,
+     "min": 420
+    },
+    "after": {
+     "day": 40,
+     "min": 480
+    },
+    "minutes": 60
+   }
+  }
+ ],
+ "errs": []
+}

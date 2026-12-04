@@ -1,0 +1,10 @@
+02:10:00 the company {"strength":{"strength":141,"levels":120,"kit":21,"men":5,"counted":5,"armourRead":true},"men":["YOU L8","DESI L8","RAUL L8","TITO L8","BOOKIE L8"]} day 40 clout 500 page slices/BOHEMIA_DEMO.html
+02:10:03 DOOR card:scavenger_shakedown | fired {"card":"scavenger_shakedown"} | THEIRS 10 vs HIS 5 | kinds {"brigand_leader":1,"brigand_marauder":4,"brigand_marksman":4,"brigand_thug":1} | blood+armour theirs 895+1858 his 481+2100 | dressed d90
+02:11:43   ended NOT OVER IN 100 s his men {"dead":0,"down":4,"fled":0}
+02:11:51   the clock {"day":40,"min":360} -> {"day":40,"min":660} = 300 min
+02:12:38 DOOR card:patrols_collide | fired {"card":"patrols_collide"} | NO FIGHT CAME
+02:12:40 DOOR band:patrol | fired {"party":"Anarchists:patrol:46,12","faction":"Anarchists","sized":6} | THEIRS 4 vs HIS 1 | kinds {"goblin_skirmisher":2,"goblin_wolfrider":1,"kids_horn":1} | blood+armour theirs 210+460 his 99+420 | dressed d40
+02:12:54   ended lost his men {"dead":0,"down":1,"fled":0}
+02:12:59   the clock {"day":40,"min":660} -> {"day":40,"min":960} = 300 min
+02:13:45 DOOR band:crew | fired {"party":"Caravans:crew:82,58","faction":"Caravans","sized":8} | NO FIGHT CAME
+02:13:45 page errors 0

@@ -1,0 +1,85 @@
+{
+ "page": "slices/BOHEMIA_DEMO.html",
+ "day": 40,
+ "clout": 500,
+ "who": {
+  "strength": {
+   "strength": 141,
+   "levels": 120,
+   "kit": 21,
+   "men": 5,
+   "counted": 5,
+   "armourRead": true
+  },
+  "men": [
+   "YOU L8",
+   "DESI L8",
+   "RAUL L8",
+   "TITO L8",
+   "BOOKIE L8"
+  ]
+ },
+ "rows": [
+  {
+   "door": "band:caravan",
+   "fired": {
+    "party": "Anarchists:caravan:58,17",
+    "faction": "Anarchists",
+    "sized": 6
+   },
+   "fight": {
+    "them": 6,
+    "mine": 5,
+    "kinds": {
+     "brigand_raider": 3,
+     "brigand_marauder": 1,
+     "brigand_thug": 2
+    },
+    "champ": 0,
+    "boss": 0,
+    "theirHp": 450,
+    "theirArmour": 1050,
+    "myHp": 481,
+    "myArmour": 2100,
+    "faction": "brigands",
+    "days": 40,
+    "result": "won",
+    "lost": {
+     "dead": 0,
+     "down": 0,
+     "fled": 0
+    }
+   },
+   "clock": {
+    "before": {
+     "day": 40,
+     "min": 360
+    },
+    "after": {
+     "day": 40,
+     "min": 420
+    },
+    "minutes": 60
+   }
+  },
+  {
+   "door": "hunt:crazed_wanderer",
+   "fired": "no hunter made (true)",
+   "fight": null
+  },
+  {
+   "door": "hunt:casino_security_bot",
+   "fired": "no hunter made (true)",
+   "fight": null
+  },
+  {
+   "door": "hunt:bounty_squad",
+   "fired": {
+    "hunter": "hunt:1",
+    "sized": 10
+   },
+   "fight": null
+  }
+ ],
+ "errs": []
+}

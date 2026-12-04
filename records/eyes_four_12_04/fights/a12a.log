@@ -1,0 +1,10 @@
+02:30:28 the company {"strength":{"strength":338.4,"levels":288,"kit":50.4,"men":12,"counted":12,"armourRead":true},"men":["YOU L8","DESI L8","RAUL L8","TITO L8","BOOKIE L8","OSO L8","MARCOS L8","CHEWY L8","LALO L8","GRIZ L8","DEUCE L8","NENO L8"]} day 40 clout 500 page slices/BOHEMIA_ALPHA_0_9.html
+02:30:33 DOOR card:scavenger_shakedown | fired {"card":"scavenger_shakedown"} | THEIRS 16 vs HIS 12 | kinds {"brigand_leader":1,"brigand_raider":3,"brigand_marksman":4,"brigand_thug":1,"brigand_marauder":7} | blood+armour theirs 1425+3309 his 1191+5040 | dressed d90
+02:32:13   ended NOT OVER IN 100 s his men {"dead":0,"down":4,"fled":0}
+02:32:34   the clock {"day":40,"min":360} -> {"day":40,"min":420} = 60 min
+02:33:20 DOOR card:patrols_collide | fired {"card":"patrols_collide"} | NO FIGHT CAME
+02:34:06 DOOR band:patrol | fired {"party":"Anarchists:patrol:46,12","faction":"Anarchists","sized":9} | NO FIGHT CAME
+02:34:09 DOOR band:caravan | fired {"party":"Blues:caravan:70,26","faction":"Blues","sized":8} | THEIRS 8 vs HIS 10 | kinds {"watch_captain":1,"watch_spearman":1,"watch_bowman":3,"watch_neighbor":3} | blood+armour theirs 420+554 his 983+4200 | dressed d40
+02:34:42   ended won his men {"dead":0,"down":1,"fled":0}
+02:34:47   the clock {"day":40,"min":420} -> {"day":40,"min":480} = 60 min
+02:34:49 page errors 0
