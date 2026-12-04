@@ -125,3 +125,25 @@ ONE-SHOT CUT).
 Grok writes Imagine prompts this way, and can run them in Imagine itself. When a prompt needs a new picture from the game's own
 art, the coordinator makes the picture from the game files (rule 446(c)). Social media posts and accounts are HIS (rule 511(f)).
 A campaign is a plan he and the coordinator make together (rule 298).
+
+## 12. WHAT YOU CAN SEE, AND WHAT YOU CAN USE (Paolo 12/4: 'Can it see all the assets or nah can it use them')
+
+EVERYTHING IS PUBLIC. Every picture in the game has a link of the form
+https://raw.githubusercontent.com/paolosarn/bohemia/main/<path>. Open any of them to look at it.
+
+READY TO ATTACH TO IMAGINE: whole scenes, one picture each.
+- The four Baby Punk scenes, in section 1.
+- THE TOWNS. 115 pictures, one gang's town each, by day and by night, wide and tall, left and right:
+  slices/settlement_ground_towns/<gang>[_tall][_left|_right][_night].webp
+  - The gangs are: anarchists, blues, caravans, cartel, church, colorful, custom, homeless, mob, network, reds, remnants and the rest in that folder.
+  - Example: https://raw.githubusercontent.com/paolosarn/bohemia/main/slices/settlement_ground_towns/anarchists_tall_night.webp
+  - The _tall pictures are already tall, which fits a 9:16 phone frame.
+
+NOT READY ALONE: sheets.
+- The people (slices/rig_town/), the fighters and beasts (slices/fight_beasts/) and the fight boards (slices/fight_ground/) are
+  SHEETS: many small poses or tiles in one grid.
+- Imagine cannot animate a sheet into a scene. Ask the coordinator to build a scene from them first, the way the Baby Punk
+  pictures were built (records/marketing/*_make.py).
+
+HOW A PICTURE GETS INTO IMAGINE: Paolo downloads it and attaches it, the way the first videos were made. If you can attach a
+picture from a link yourself, do it, and say so on your page.
