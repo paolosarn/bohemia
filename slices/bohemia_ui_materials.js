@@ -3360,7 +3360,10 @@
     men:   ['..XXX..', '..XXX..', '...X...', '.XXXXX.', 'X.XXX.X', '..XXX..', '..X.X..', '..X.X..'],
     jobs:  ['...X...', '.XXXXX.', '.X...X.', '.XXXXX.', '.X...X.', '.XXXXX.', '.X...X.', '.XXXXX.'],
     stock: ['XXXXXXX', 'XX...XX', 'X.X.X.X', 'X..X..X', 'X.X.X.X', 'XX...XX', 'XXXXXXX', '.......'],
-    lock:  ['.XXX.', 'X...X', 'X...X', 'XXXXX', 'XX.XX', 'XX.XX', 'XXXXX', '.....']
+    lock:  ['.XXX.', 'X...X', 'X...X', 'XXXXX', 'XX.XX', 'XX.XX', 'XXXXX', '.....'],
+    /* UI SEVEN 12/4 __HIS_WEIGHT_IS_A_PICTURE__: what his armour weighs (a kettlebell) and what it does to his walk (a boot) */
+    weight: ['..XXX..', '.X...X.', '.XXXXX.', 'XXXXXXX', 'XXXXXXX', 'XXXXXXX', '.XXXXX.', '.......'],
+    boot:  ['.XXX...', '.XXX...', '.XXX...', '.XXX...', '.XXXXX.', 'XXXXXXX', 'XXXXXXX', '.......']
   };
   var ROUND_INK = { lit: '#f2c56a', dim: '#8d8068', lock: '#d0745c', shade: 'rgba(8,6,4,0.9)' };
   /* on a canvas: px the size of one pixel of the picture; a one-pixel shade under it so it reads on the light valley floor */
@@ -3425,11 +3428,50 @@
   function lockLabel(label) { if (!label || label.querySelector('img.lk')) return label; var im = document.createElement('img'); im.className = 'lk'; im.alt = ''; im.src = roundSvg('lock', ROUND_INK.lock); label.insertBefore(im, label.firstChild); return label; }
   /* ==== /__THE_BIG_HOUSES_SAY_THEIR_PRICE__ ==== */
 
+  /* ==== __HIS_WEIGHT_IS_A_PICTURE__ (UI SEVEN, 12/4/26; UI SIX's NEXT (2), UI THREE's sweep 'every box a bar' (records/
+     BOHEMIA_UI_THREE_EVERY_BOX_A_BAR_AND_THE_SWEEP_11_11_26.md: 'the crew screen's ARMOUR: LIGHT, WALKS FREE is still words, RUN TWO's
+     weight line, ask 406'); rules 377(5), 433, 482). His armour's weight on the crew screen as the stat bars above it are drawn (engine/
+     bohemia_stats.js's own parts: an icon, a bar with its number, the word on it): a kettlebell, a bar cut in Battle Brothers' four
+     classes at their own edges (records/target/bb/ours.json armour_weight: 15, 30, 45; the last class drawn to 60), filled to what the
+     body and helmet weigh together in his class's colour, the class's word on it, and at its end a boot with -1 in red for each tile
+     the weight takes off his walk (engine/bohemia_roster.js weightClass, the fight's own row), a dim boot where it only slows him on
+     rough ground, nothing where he walks free. The sentence stays in the row for a reader and a checker; a tap says it (the screen's). */
+  var WROW_TINT = { light: '118,132,42', medium: '176,138,46', heavy: '176,86,38', heaviest: '163,48,30' }, WROW_TOP = 60, WROW_EDGES = [15, 30, 45];
+  function weightRow(W, o) {
+    o = o || {}; if (!W) return null;
+    try { var BS = window.BohemiaStats; if (BS && BS.css) BS.css(); } catch (e) {}
+    if (!document.getElementById('bm-wrow-css')) { var st = document.createElement('style'); st.id = 'bm-wrow-css';
+      st.textContent = '.bm-wrow{position:relative}.bm-wrow .bst-ic{background:center/16px 18px no-repeat;image-rendering:pixelated}'
+        + '.bm-wrow .bst-bar{overflow:hidden}.bm-wrow .bm-wz{position:absolute;top:0;bottom:0;z-index:0}'
+        + '.bm-wrow .bst-fill{position:absolute;left:0;top:0;bottom:0}.bm-wrow .bst-tick{position:absolute}'
+        + '.bm-wrow .bst-nm{display:flex!important}.bm-wrow .bm-walk{display:flex;align-items:center;justify-content:flex-end;gap:2px;font:400 13px "BohemiaCasing",ui-sans-serif,sans-serif;color:#f08a6c;text-shadow:0 1px 0 #000,0 0 2px #000;white-space:nowrap}'
+        + '.bm-wrow .bm-walk img{width:14px;height:16px;image-rendering:pixelated;filter:drop-shadow(0 1px 0 #000)}.bm-wrow .bm-walk.rough img{opacity:.55}';
+      (document.head || document.documentElement).appendChild(st); }
+    var el = function (t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+    var r = el(o.tag || 'div', 'bst-row bm-wrow' + (o.glass ? ' bst-glass' : '')); r.dataset.cls = W.id; r.dataset.weight = W.weight; r.dataset.less = W.less;
+    r.appendChild(el('i', 'bst-sr', (o.say || 'ARMOUR: ') + W.say + ' '));   /* the words, for a reader and a checker; the picture is for the eye */
+    var ic = el('i', 'bst-ic'); ic.style.backgroundImage = 'url("' + roundSvg('weight', '#d8c8a0') + '")'; ic.setAttribute('aria-hidden', 'true'); r.appendChild(ic);
+    r.appendChild(el('i', 'bst-st'));
+    var b = el('i', 'bst-bar'), pc = function (v) { return (Math.max(0, Math.min(1, v / WROW_TOP)) * 100).toFixed(2) + '%'; };
+    var edges = [0].concat(WROW_EDGES, [WROW_TOP]), ids = ['light', 'medium', 'heavy', 'heaviest'];
+    for (var i = 0; i < 4; i++) { var z = el('i', 'bm-wz'); z.style.left = pc(edges[i]); z.style.width = (parseFloat(pc(edges[i + 1])) - parseFloat(pc(edges[i]))).toFixed(2) + '%'; z.style.background = 'rgba(' + WROW_TINT[ids[i]] + ',' + (ids[i] === W.id ? '.16' : '.07') + ')'; b.appendChild(z); }
+    var t = WROW_TINT[W.id] || '120,100,70', fi = el('i', 'bst-fill'); fi.style.width = pc(W.weight); fi.style.background = 'rgba(' + t + ',.6)'; fi.style.boxShadow = 'inset -1px 0 0 rgb(' + t + ')'; b.appendChild(fi);
+    WROW_EDGES.forEach(function (e) { var tk = el('i', 'bst-tick'); tk.style.left = pc(e); b.appendChild(tk); });
+    b.appendChild(el('i', 'bst-n', String(W.weight)));
+    b.appendChild(el('i', 'bst-nm', W.name));
+    r.appendChild(b);
+    var wk = el('i', 'bm-walk' + (!(W.less > 0) && W.walk_ap > 0 ? ' rough' : ''));
+    if (W.less > 0 || W.walk_ap > 0) { var bt = el('img'); bt.alt = ''; bt.src = roundSvg('boot', W.less > 0 ? '#e07a5f' : '#d8c8a0'); wk.appendChild(bt); if (W.less > 0) wk.appendChild(document.createTextNode('-' + W.less)); }
+    r.appendChild(wk);
+    return r;
+  }
+  /* ==== /__HIS_WEIGHT_IS_A_PICTURE__ ==== */
+
   window.BohemiaMaterials = { apply: apply, kit: kit, KIT: KIT, dressKit: dressKit, partyPlate: partyPlate, ten: TEN, cardboard: cardboard, tape: tape, receipt: receipt, glass: glass, cardedge: cardedge, mark: mark, SKIN: SKIN,
     startScreen: startScreen, dressFrontDoor: dressFrontDoor, frontJustTheFont: frontJustTheFont, groundBare: groundBare, settleTag: settleTag, dressSettlement: dressSettlement,
     itemIcon: itemIcon, itemFromRow: itemFromRow, statIcon: statIcon, STAT_ICONS: STAT_ICONS, SIX: SIX, packIcon: packIcon, supplyCounts: supplyCounts, OBJECTS: OBJECTS, supplyIcon: supplyIcon, dressMapBar: dressMapBar, topBar: topBar, topBarFacts: tbFacts, hudParts: hudParts, hudScreen: function () { return HUD.screen; }, hudNoteOpen: hudNoteOpen, fightNoTop: fightNoTop, dressPhone: dressPhone, dressRoster: dressRoster, dressPosts: dressPosts, drawStars: drawStars, stars: stars,
     roundMark: roundMark, roundSvg: roundSvg, ROUND_GLYPH: ROUND_GLYPH, ROUND_INK: ROUND_INK,
-    bigHouse: bigHouse, bigHouseLine: bigHouseLine, plateLock: plateLock, plateLockDraw: plateLockDraw, lockLabel: lockLabel,
+    bigHouse: bigHouse, bigHouseLine: bigHouseLine, plateLock: plateLock, plateLockDraw: plateLockDraw, lockLabel: lockLabel, weightRow: weightRow,
     hitRead: hitRead, hitReadPlace: hitReadPlace, hitChanceOnButton: hitChanceOnButton, HIT: HIT, bleed: bleed, bloodStage: bloodStage, bloodStageOf: bloodStageOf, bloodHoles: bloodHoles, BLOOD: BLOOD };
   /* __ONE_PHONE__ (UI TWO, 10/26, rules 212 and 213): the phone is its own file, slices/bohemia_phone.js; every page that wears
      this HUD loads it, the topmost page of the game draws it once, and every page answers BOH_PHONE_RECT() */

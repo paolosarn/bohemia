@@ -9843,6 +9843,14 @@ GATES = [
      "refusal in his mouth), the label with the padlock; a town's board no man; B6 his FOLLOWERS grow to each number: the price moves on, "
      "past the last the padlock and the man are gone; B7 nothing threw; PLANTED: bigHouse null and the man nobody (B1, B2, B5 red). "
      "About 3 min a walk", True),
+    ('HIS WEIGHT IS A PICTURE', ['node', 'gates/his_weight_is_a_picture_gate.js'],
+     "UI SEVEN gate, 12/4, UI SIX's NEXT (2), UI THREE's sweep 'every box a bar' (ask 406: the crew screen's ARMOUR: LIGHT, WALKS FREE was "
+     "still words): his armour weight a row of his numbers (slices/bohemia_ui_materials.js weightRow): a kettlebell, a bar in the four "
+     "classes at Battle Brothers' edges, filled to the weight in his class's colour, the number and the word on it, a red boot and -1 per "
+     "tile lost. On the demo upright and on its side and the alpha upright, the crew screen's BAG side: W1 a man in a coat of plates on a "
+     "full helm (HEAVIEST, the fill full, a boot and -1, whole on the glass, the words kept for a reader); W2 a man in light (the word, the "
+     "number, his share of 60, no boot); W3 a tap says it in words; W4 nothing threw; PLANTED: weightRow answers nothing, the old words "
+     "come back (W1 W2 red). About 1 min a walk", True),
     ('ONE DOOR, ONE GROW', ['node', 'gates/one_door_one_grow_gate.js'],
      "UI SIX gate, 12/2, ask row 779 (FOUND BY FIXES 4 11/27: 'the end screen grows in twice, and the first is never seen'): the pop "
      "layer's 'end screen' row defers to MOTION's door (__ONE_DOOR_ONE_GROW__). On the demo upright and on its side and the alpha upright, "
