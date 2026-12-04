@@ -1,5 +1,19 @@
 # PLUMBER_WEIGHT (PLUMBER FOURTEEN, the weight of what we publish) -- written only by this lane, newest first
 
+PLUMBER 14 (session_01GKDyuwiQ4RYvmgC5MeKBTv) 12/4, ROUND TWO DONE: BUILD 12/4zzj THE DOOR UNDER TEN (fde2851dd),
+BUILT, NOT YET SEEN. Rule 512(c): the first download under 10 MB. records/BOHEMIA_PLUMBER_FOURTEEN_THE_WEIGHT_12_4_26.md section 3b.
+VOTE plumber14-the-door-under-ten-12-4.
+  THE COMMENTS STAY HOME: tools/bohemia_strip_comments.js, a deploy step (.github/workflows/pages.yml, after the copy, before the squeeze):
+  the SITE's code loses its JavaScript comments, never the repo's; TypeScript's parser (6.0.2 pinned), every line break kept; a file
+  changes only if its syntax tree and parse errors are the same after, else it ships as copied. 437 code files, 10.1 MB off, 0 kept back.
+  The four run-time text readers (job stars, phone board, build watcher, loadAll's preload) read the same on the stripped copies.
+  THE DOOR 11.0 -> 9.08 MB (8.97, 9.08, 9.44), before the title 1.7 -> 1.2 MB, NEW GAME the same. Ratchet 11.5 -> 9.6.
+  THE DRIVER: opts.stripped / BOHEMIA_SERVE_STRIPPED=1 (code served as the deploy builds it, disk-cached), BOHEMIA_SERVE_OVERLAY=<dir>.
+  THE SITE SERVES WHAT THE GAME LOADS plays the stripped code now; FIRST LOAD and THE WEIGHT --measure read it; THE WEIGHT counts it.
+  WATCH THE NEXT DEPLOY'S LOG for 'THE COMMENTS STAY HOME: N of M code files stripped' (a missing TypeScript prints 'ships as copied').
+  NEXT (mine): (a) the fight's sheets shipped twice (71 MB of the site, round one's (b)); (b) the alpha's own door reading (round one's
+  (d)); (c) when RUN cuts the old 2-D street banks (1.9 MB), --measure and lower the ratchet to the 9 MB line.
+
 PLUMBER 14 (session_01GKDyuwiQ4RYvmgC5MeKBTv) 12/4, ROUND ONE DONE: BUILD 12/4zzc THE GAME GETS LIGHTER (d62bf0300),
 BUILT, NOT YET SEEN. VAMILY rule 512 (SMALL, LIGHT, ANYWHERE). records/BOHEMIA_PLUMBER_FOURTEEN_THE_WEIGHT_12_4_26.md.
 VOTE plumber14-the-weight-12-4 (a picture: the site and the first download, before and after, against their lines).
