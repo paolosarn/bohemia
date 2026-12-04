@@ -11,7 +11,8 @@
  *                  the bigger number on purpose). GitHub refuses a site past 1 GB.
  *   THE DOOR       the first download: every byte a stranger's phone pulls before NEW GAME lights, on the demo, opened fresh,
  *                  counted AT THE WIRE (text gzipped as GitHub Pages sends it; a file the service worker handed the page is
- *                  counted at its wire size too, never at its unzipped size, tools/bohemia_first_load.js).
+ *                  counted at its wire size too, never at its unzipped size, tools/bohemia_first_load.js), and code AS THE DEPLOY
+ *                  BUILDS IT: its comments stripped (tools/bohemia_strip_comments.js, the deploy's step since 12/4).
  *
  * The browser reading is slow (two minutes) and its count swings with what lazy fetches land before NEW GAME, so the gate does
  * not open a browser: --measure takes the reading and WRITES DOWN THE FILES the door needed; the gate re-reads those files from
@@ -45,6 +46,8 @@ function write(W) {
 function wire(url, root) {
   const f = path.join(root || ROOT, String(url).replace(/^\//, '').split('?')[0]);
   let buf; try { buf = fs.readFileSync(f); } catch (e) { return null; }
+  /* a code file as the deploy publishes it: comments stripped (tools/bohemia_strip_comments.js, the same tree or as copied), then zipped */
+  if (/\.(m?js|html?)$/i.test(f)) { try { const r = require(path.join(ROOT, 'tools/bohemia_strip_comments.js')).stripFile(f); if (r.saved > 0) buf = Buffer.from(r.out); } catch (e) {} }
   return TEXT.test(f) ? zlib.gzipSync(buf, { level: 6 }).length : buf.length;
 }
 
@@ -78,7 +81,7 @@ if (require.main === module) {
     (async () => {
       const got = [];
       for (let i = 0; i < runs; i++) {
-        const r = await F.readOnce(open, { throttle: 4, file: W.door.page });
+        const r = await F.readOnce(open, { throttle: 4, file: W.door.page, stripped: true });   /* the site as the deploy builds it */
         console.log('  reading ' + (i + 1) + ': ' + F.line(r));
         if (r.ready != null) got.push(r);
       }

@@ -51,7 +51,7 @@ if (!W || !W.site || !W.door) { console.log('\n=== THE WEIGHT: ' + pass + ' pass
 
 /* the judgement, one function, so the planted cases go through exactly what the real ones do */
 function siteOk(mb) { return mb > 0 && mb <= W.site.red_mb; }
-/* THE DOOR'S ACTIVE LINE: rule 512's line (9 MB, under the 10 MB budget) once the door is under it; until then a RATCHET, today's reading
+/* THE DOOR'S ACTIVE LINE: rule 512's line (9 MB, under the 10 MB budget) once the door is under it; until then a RATCHET, the worst reading
    plus a little room (ceiling_mb), which may only come down. Measured 12/4 at the wire: the door was over the budget, so the ratchet
    holds it from growing while the cuts land (records/BOHEMIA_PLUMBER_FOURTEEN_THE_WEIGHT_12_4_26.md names them and their owners). */
 const DOOR_LINE = (W.door.ceiling_mb && W.door.ceiling_mb > W.door.red_mb) ? W.door.ceiling_mb : W.door.red_mb;
@@ -86,7 +86,7 @@ ok('D0 THE DOOR has a reading and it is fresh (' + (M ? M.on + ', ' + M.runs + '
    'node tools/bohemia_the_weight.js --measure (the demo opened fresh three times at 4x CPU, about 3 minutes) writes it');
 const D = T.door(W.door.files);
 ok('D1 THE DOOR is ' + f1(D.mb) + ' MB on the wire in ' + D.rows.length + ' files before NEW GAME, under its line of ' + f1(DOOR_LINE)
-   + ' MB (' + (DOOR_LINE > W.door.red_mb ? 'the ratchet while the door is over budget; ' : '') + 'rule 512: line ' + W.door.red_mb + ', budget ' + W.door.budget_mb + ')', doorOk(D),
+   + ' MB (' + (DOOR_LINE > W.door.red_mb ? 'the ratchet while the door is over its line; ' : '') + 'rule 512: line ' + W.door.red_mb + ', budget ' + W.door.budget_mb + ')', doorOk(D),
    'The biggest: ' + D.rows.slice(0, 5).map(r => Math.round(r.bytes / 1024) + ' KB ' + r.url).join(', ')
    + '. Load it after NEW GAME, or make it smaller; the first download is how fast a stranger plays (rule 512(a)).');
 ok('D2 the reading still describes the demo (' + D.gone.length + ' of its files gone from the disk, ' + f1(D.goneMb) + ' MB; at most 1 MB)',

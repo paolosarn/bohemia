@@ -92,7 +92,7 @@ const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css
    nothing changes. */
 const GPU_ARGS = ['--ignore-gpu-blocklist', '--enable-unsafe-swiftshader', '--enable-gpu-rasterization', '--use-angle=swiftshader', '--enable-accelerated-2d-canvas'];
 const KNOWN_OPTS = ['profile', 'alpha', 'again', 'arm', 'bare', 'base', 'beforeGoto', 'beforeTap', 'boot', 'door', 'engage', 'file', 'fog', 'gpu', 'keepCards', 'maker',
-                    'net', 'netlog', 'noWorker', 'pages', 'runtab', 'serve', 'settle', 'throttle', 'walk', 'warmup', 'world'];
+                    'net', 'netlog', 'noWorker', 'pages', 'runtab', 'serve', 'settle', 'stripped', 'throttle', 'walk', 'warmup', 'world'];
 /* 'walk' ADDED 11/21 BY FIXES 3 (__THE_ALPHA_OPENS_ON_THE_MAP__, rule 38(b)): the alpha's city now opens on the map, as the demo's
    does, and the walked street lives only on the bench. walk: true keeps the alpha's city on the bench's walk (window
    __BOH_THE_BENCH_WALKS in every document before its scripts), for the checkers that hold what lives there (the walk director's
@@ -145,6 +145,21 @@ async function roadFightOffTheTown(d, ev, waitMs) {
   return null;
 }
 
+/* PLUMBER 14, 12/4 (rule 512(c)): a code file as the deploy publishes it (comments stripped, the same tree), cached on the disk by its
+   path, size and time; the original's path when nothing could be stripped */
+function strippedCopy(f) {
+  try {
+    const st = fs.statSync(f), key = require('crypto').createHash('sha1').update(f + '|' + st.size + '|' + st.mtimeMs).digest('hex');
+    const dir = path.join(require('os').tmpdir(), 'bohemia_stripped'), out = path.join(dir, key + path.extname(f));
+    if (fs.existsSync(out)) return out;
+    const r = require(path.join(__dirname, 'bohemia_strip_comments.js')).stripFile(f);
+    if (!(r.saved > 0)) return f;
+    fs.mkdirSync(dir, { recursive: true });
+    const tmp = out + '.' + process.pid; fs.writeFileSync(tmp, r.out); fs.renameSync(tmp, out);
+    return out;
+  } catch (e) { return f; }
+}
+
 async function open(opts) {
   opts = opts || {};
   const strange = Object.keys(opts).filter(k => KNOWN_OPTS.indexOf(k) < 0);
@@ -187,8 +202,15 @@ async function open(opts) {
   const again = opts.again || null;
   const server = again ? again.server : http.createServer((req, res) => {
     const u = decodeURIComponent(req.url.split('?')[0]);
-    const f = serve[u] || path.join(ROOT, u.replace(/^\//, ''));
+    /* PLUMBER 14, 12/4 (rule 512(c)): BOHEMIA_SERVE_OVERLAY=<folder> serves a file from that folder when it has one, else from the repo,
+       so any gate can play what the DEPLOY builds (the site folder after tools/bohemia_strip_comments.js) instead of the repo's copy */
+    const OV = process.env.BOHEMIA_SERVE_OVERLAY, ov = OV ? path.join(OV, u.replace(/^\//, '')) : null;
+    let f = serve[u] || (ov && fs.existsSync(ov) && !fs.statSync(ov).isDirectory() ? ov : path.join(ROOT, u.replace(/^\//, '')));
     if (!fs.existsSync(f) || fs.statSync(f).isDirectory()) { res.writeHead(404); return res.end(); }
+    /* PLUMBER 14, 12/4 (rule 512(c)): opts.stripped (or BOHEMIA_SERVE_STRIPPED=1) serves a code file the way the DEPLOY does, its
+       comments stripped (tools/bohemia_strip_comments.js, the same tree or as copied), from a disk cache keyed by the file's size and
+       time; so a reading of the first download, or a gate that plays the game, meets what the live site sends. Off unless asked. */
+    if ((opts.stripped || process.env.BOHEMIA_SERVE_STRIPPED === '1') && !serve[u] && /\.(m?js|html?)$/i.test(f)) f = strippedCopy(f);
     const head = { 'Content-Type': MIME[path.extname(f)] || 'application/octet-stream' };
     if (opts.pages) {
       const st = fs.statSync(f), tag = '"' + st.size.toString(16) + '-' + Math.floor(st.mtimeMs).toString(16) + '"';

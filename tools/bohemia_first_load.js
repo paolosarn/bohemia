@@ -50,7 +50,8 @@ async function readOnce(open, o) {
   /* SERVED LIKE GITHUB PAGES (cache rules and gzip) unless a caller says otherwise: without them the
      test server, not the game, decides how many bytes a phone pays for */
   const d = await open(Object.assign({ bare: true, file: o.file || 'BOHEMIA_DEMO.html', arm: ARM, netlog: true,
-    pages: o.pages !== false, throttle: o.throttle || 4 }, o.net ? { net: o.net } : {}, o.serve ? { serve: o.serve } : {}));
+    pages: o.pages !== false, throttle: o.throttle || 4 }, o.net ? { net: o.net } : {}, o.serve ? { serve: o.serve } : {},
+    o.stripped ? { stripped: true } : {}));   /* PLUMBER 14 12/4: the code as the deploy serves it, comments stripped */
   try {
     const t0 = Date.now(); let T = null;
     while (Date.now() - t0 < (o.wait || 240000)) {
@@ -77,9 +78,12 @@ async function readOnce(open, o) {
     const ROOT = path.join(__dirname, '..');
     const wire = {};
     const wireSize = (u) => { if (u in wire) return wire[u];
-      const f = (o.serve && o.serve[u]) || path.join(ROOT, u.replace(/^\//, ''));
-      let w = 0; try { const buf = fs.readFileSync(f);
-        w = (o.pages !== false && /\.(html?|js|mjs|json|css|txt|svg|md)$/i.test(f)) ? zlib.gzipSync(buf, { level: 6 }).length : buf.length; } catch (e) {}
+      const OV = process.env.BOHEMIA_SERVE_OVERLAY, ov = OV ? path.join(OV, u.replace(/^\//, '')) : null;   /* the file the driver served */
+      const f = (o.serve && o.serve[u]) || (ov && fs.existsSync(ov) ? ov : path.join(ROOT, u.replace(/^\//, '')));
+      let buf; try { buf = fs.readFileSync(f); } catch (e) { return (wire[u] = 0); }
+      if ((o.stripped || process.env.BOHEMIA_SERVE_STRIPPED === '1') && !(o.serve && o.serve[u]) && /\.(m?js|html?)$/i.test(f)) {
+        try { const r = require(path.join(__dirname, 'bohemia_strip_comments.js')).stripFile(f); if (r.saved > 0) buf = Buffer.from(r.out); } catch (e) {} }
+      const w = (o.pages !== false && /\.(html?|js|mjs|json|css|txt|svg|md)$/i.test(f)) ? zlib.gzipSync(buf, { level: 6 }).length : buf.length;
       return (wire[u] = w); };
     /* PLUMBER 14, 12/4 (rule 512(c)): WHAT THE SERVICE WORKER ANSWERED IS COUNTED AT ITS WIRE SIZE. The worker (network first, and a
        stranger's browser has nothing cached) fetched it whole and zipped, then handed it to the page, and the page's own events get the

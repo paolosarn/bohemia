@@ -107,7 +107,7 @@ const PLANT = (twice) => `<!doctype html><html><head><meta charset="utf-8"></hea
   } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
 
   /* ---- the demo, a stranger's first open, 4x CPU ----------------------------- */
-  const r = await F.readOnce(open, { throttle: 4 });
+  const r = await F.readOnce(open, { throttle: 4, stripped: true });   /* PLUMBER 14 12/4: the code as the deploy serves it, comments stripped */
   console.log('  ' + F.line(r) + ' | all: ' + (r.bytesAll / 1048576).toFixed(1) + ' MB');
   ok('T1 the title is on screen within ' + sec(TITLE_MS) + ' of the tap (' + sec(r.title) + ')',
      r.title != null && r.title <= TITLE_MS, 'rule 66a: the title paints within two seconds, the world loads behind it (RUN [first load] owns the order)');

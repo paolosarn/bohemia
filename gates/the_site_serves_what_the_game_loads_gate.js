@@ -41,6 +41,9 @@ if (process.env.BOHEMIA_SERVE_ONLY_LIST) {
   const realOpen = D.open;
   D.open = async function (opts) {
     opts = Object.assign({}, opts || {});
+    /* PLUMBER 14, 12/4 (rule 512(c)): the deploy strips the code's comments (tools/bohemia_strip_comments.js, .github/workflows/pages.yml),
+       so the site this gate plays serves the code stripped too */
+    if (opts.stripped === undefined) opts.stripped = true;
     if (!opts.again) {
       const own = opts.serve || {};
       opts.serve = new Proxy({}, { get(_, u) {

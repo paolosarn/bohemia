@@ -165,6 +165,16 @@ jobs:
           echo "$GITHUB_SHA" > _site/BOHEMIA_SITE_SHA.txt
           echo "copied $(du -sh _site | cut -f1) in $(find _site -type f | wc -l) files, out of a $(du -sh --exclude=.git . | cut -f1) tree"
 
+      # 12/4 (PLUMBER 14, VAMILY rule 512(c): the first download under 10 MB): THE COMMENTS STAY HOME. The site's code files lose their
+      # JavaScript comments (found by TypeScript's parser; every line break kept), never the repo's. A file changes only if, parsed again,
+      # its syntax tree is the same node for node and its parse errors the same; otherwise it ships as copied. Measured on 12/4: 437 code
+      # files, 10.1 MB off the site, 0 kept back; the city page 2.3 -> about 1.1 MB on the wire. tools/bohemia_strip_comments.js never
+      # fails a deploy: no TypeScript and the code ships as copied.
+      - name: strip the comments from the site's code (never the repo)
+        run: |
+          npm i -g --silent typescript@6.0.2 || echo "no typescript: the code ships as copied"
+          node tools/bohemia_strip_comments.js _site || true
+
       # 11/14 (PLUMBER 8, the coordinator's rule 447 round): the PNGs in the site squeezed LOSSLESSLY (the same pixels, measured on
       # every one of 400; 11 to 15% smaller), never in the repo. A cache by content means only what changed is squeezed again.
       # tools/bohemia_squeeze_site.py never fails a deploy: no oxipng, a bad file or its time budget spent, and that file ships as copied.

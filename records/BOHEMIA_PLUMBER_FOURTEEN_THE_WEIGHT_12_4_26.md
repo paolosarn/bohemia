@@ -13,12 +13,12 @@ suite, no browser, about 20 s). MB means 1,048,576 bytes everywhere below.
 | what | what it counts | warning | RED LINE (the gate refuses) | breaks at | today |
 |---|---|---|---|---|---|
 | THE SITE | every file GitHub Pages must hold (the publish list, before the deploy's PNG squeeze) | 840 MB | **870 MB** | 900 MB (PAGES PUBLISH; GitHub refuses past 1 GB) | **858.0 MB** |
-| THE DOOR | every byte a stranger's phone pulls before NEW GAME lights, on the demo, at the wire | | **11.5 MB today (a ratchet), then 9 MB** | 10 MB is rule 512's budget | **11.0 MB** |
+| THE DOOR | every byte a stranger's phone pulls before NEW GAME lights, on the demo, at the wire, the code as the deploy builds it | | **9.6 MB today (a ratchet), then 9 MB** | 10 MB is rule 512's budget | **9.1 MB** |
 | THE MEMORY | a whole session (PLUMBER THIRTEEN's, not held here) | | | about 400 MB, a cheap 4 GB laptop's tab | 763 of 768 on an iPhone, 12/2 |
 
 How to read the lines:
 - The SITE's red line sits 30 MB under the place deploys start failing, so a lane sees red with room still left.
-- The DOOR is over rule 512's 10 MB today, so its red line is a RATCHET: the worst of today's three readings plus 0.2 (11.5 MB), because the browser check swings about 0.4 MB with what lands before NEW GAME.
+- The DOOR is under rule 512's 10 MB now (9.1) but over its 9 MB line, so its red line is a RATCHET: the worst of the three readings plus 0.2 (9.6 MB), because the browser check swings about 0.4 MB with what lands before NEW GAME.
   It only comes DOWN. When the door is under 9 MB, the line is 9 MB, a megabyte under the budget.
 - A budget is lowered when weight comes off, never raised to fit a build (the gate's B1 refuses a line set past
   rule 512's numbers, or a ratchet more than 0.3 MB over its worst reading).
@@ -96,8 +96,8 @@ for the offers, the punches (a fight coming up still loads them at once). Demo r
 (three readings 10.93, 10.99, 11.29; NEW GAME 21 s at 4x, the title 1.5 s, as before). The game plays the same: the
 stars and the offers land a moment after NEW GAME instead of before it.
 
-THE NEXT CUTS FOR THE DOOR (measured, named):
-- COMMENTS RIDE TO THE PHONE: the city page's zipped 2.25 MB is about 1.14 MB without its comments, the demo's 1.26
+THE NEXT CUTS FOR THE DOOR (measured, named; the first is DONE in round two, section 3b):
+- COMMENTS RIDE TO THE PHONE (DONE, 3b): the city page's zipped 2.25 MB is about 1.14 MB without its comments, the demo's 1.26
   about 0.76: **about 1.6 MB of the door is comments** (and the alpha the same). A deploy-time strip is the lever, but
   two scripts read other pages' text at run time (bohemia_job_danger.js reads the fight page's `<script id="fight-data">`
   and `function oddsRunValue`; bohemia_phone_board.js reads the town screen's `var OFFERS = [...\n];`), so a strip must
@@ -108,6 +108,34 @@ THE NEXT CUTS FOR THE DOOR (measured, named):
   TF_POOL_B64...). RUN's FINAL_ONLY (10/25) says the demo draws nothing old; whether the map's closest zoom still draws
   any of them is RUN's to say. RUN's file, named for RUN.
 - His company's armour (760 KB) stays in the door on purpose: the map draws it the moment NEW GAME opens.
+
+## 3b. ROUND TWO: THE COMMENTS STAY HOME (the door 11.0 -> 9.1 MB, under rule 512's 10)
+
+MEASURED: the code's comments are the studio's memory, and every one of them rode to the phone. The city page 2.25 MB zipped is about
+1.14 without them, the demo 1.26 about 0.76; site-wide, 437 code files carry 10.1 MB of comments.
+
+BUILT: tools/bohemia_strip_comments.js, a new step in .github/workflows/pages.yml after the copy and before the PNG squeeze: the SITE
+folder's code loses its JavaScript comments (.js files and the <script> blocks of .html pages), never the repo's. Found by TypeScript's
+own parser (TypeScript 6.0.2, pinned; never a regex). EVERY LINE BREAK STAYS. THE SAFETY: a file, or a page's script block, changes only
+if, parsed again, its syntax tree is the same node for node (every name, literal and operator) and its parse errors the same; otherwise
+it ships as copied. Kept: '/*!' (licences), '//#' and '//@' (source maps). HTML comments, CSS and JSON untouched. It never fails a deploy.
+Measured on all 437 published code files: 10.1 MB off, 0 kept back, 11 s.
+
+THE FOUR PLACES THAT READ ANOTHER PAGE'S TEXT AT RUN TIME, tested on the stripped copies (all ten checks green): the job stars find the
+fight page's fight-data and fight-rules blocks and oddsRunValue, and each is the same code; the phone board reads the same OFFERS and
+TIER_OFFERS; the build watcher reads the same stamp in the alpha and the demo; the fight's preload finds the same files in loadAll.
+
+THE DRIVER PLAYS WHAT THE DEPLOY BUILDS: opts.stripped (or BOHEMIA_SERVE_STRIPPED=1) serves a code file stripped, from a disk cache;
+BOHEMIA_SERVE_OVERLAY=<folder> serves a built folder over the repo. THE SITE SERVES WHAT THE GAME LOADS (the gate that plays the
+published site) now serves the code stripped; FIRST LOAD and THE WEIGHT --measure read the stripped site; THE WEIGHT counts a code file
+at its stripped, zipped size.
+
+AFTER: the door **9.08 MB** (8.97, 9.08, 9.44), before the title 1.7 -> 1.2 MB, NEW GAME 19 to 20 s at 4x (the first reading 30 s:
+the test server stripping the big pages on first ask; the live site serves files already stripped). The city page on the wire 2.3 ->
+1.3 MB, the demo 1.3 -> 0.85. The site as deployed is about 30 MB under the list (the PNG squeeze 20, the comments 10); the gate holds
+the list, the bigger number, on purpose.
+
+THE NEXT CUT FOR THE DOOR: RUN's old 2-D street banks (1.9 MB, section 3), which would put it near 7.2 MB; then the ratchet comes to 9.
 
 ## 4. THE GATE
 
@@ -127,6 +155,15 @@ its 11.5 ceiling, D1 nothing twice, T1 the title 1.7 s; T2 (NEW GAME in 8 s, rea
 Red on main and not this lane's, the same with and without this diff: A JOB PAYS FOR THE TIME AND THE RISK (the pay table byte for byte,
 ECONOMY's); THE PATCH LAYERS R2 (BOHEMIA_FIGHT.html hook lines 456 > 422, PLUMBER 9's 185fc979b). Tools: tools/bohemia_the_weight.js
 (budgets, `--measure`), tools/bohemia_the_weight_card.py (the VOTE picture). Records: records/BOHEMIA_THE_WEIGHT.json.
+
+ROUND TWO (BUILD 12/4zzj THE DOOR UNDER TEN), PLAYED ON THE STRIPPED CODE (the driver serving code as the deploy builds it):
+THE SITE SERVES WHAT THE GAME LOADS --loop 3/0 (THE WHOLE LOOP PLAYS 11/0: start, map, town, travel, an event, a fight, its end, a
+save, a reload, and step 11 'nothing threw on any page'), --quick 5/0 (the alpha's 18 tabs, every VOTE card, every one of the 100
+published pages opened alone); THE BOARDS ALWAYS HAVE WORK 24/0; FIRST LOAD R1 9.4 MB under 9.6, D1 nothing twice, T1 the title
+1.3 s (T2 red on purpose, RUN's); the ten run-time reader checks green; THE WEIGHT 7/0. TWO FIGHTS AND TEN TOWNS: no crash; its L1
+(documents climb over five towns, 17 -> 21) was red the SAME on main before this lane's first commit (6c38614f4, a worktree) and
+without the strip: PLUMBER THIRTEEN's, whose 12/4zzd landed during this round. On the rebased tree (with 12/4zzd), on the
+stripped code: TWO FIGHTS AND TEN TOWNS 14/0. PAGES PUBLISH 30/0, DEMO BUILD 25/0, DEMO CURRENT 16/0, THE WEIGHT 7/0 (the site 856.8 MB).
 
 [bb Battle Brothers is a 1.5 GB install that nobody downloads twice; ours is a link, so every megabyte before NEW
 GAME is a stranger on a cheap phone waiting, and a site past 1 GB is a link that stops updating]
