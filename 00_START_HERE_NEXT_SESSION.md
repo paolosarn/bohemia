@@ -306,6 +306,26 @@ moment's clock stands above the map's left buttons (EYES e03, e06). New gate HIT
 records/BOHEMIA_CAMP_FOUR_THE_CAMP_COMES_UP_AT_ONCE_11_26_26.md. FOR PLUMBER 8 / COMBAT: HEAL's hidden fight page load. FOR UI FIVE: the HIT THE ROAD band 26 pt tall.
 [bb Battle Brothers: making camp is instant; ours shows it built on the fight's own ground]
 [analog horror: the tape pauses on the street you won, and the fire is already burning when it plays again]
+COOK FIVE (cook-eight-01gkdyuw): 12/4 LATEST -- COOK EIGHT, carrying COOK FIVE's list after COOK SEVEN -- BUILD 12/4zzk - THE KENNEL AND THE YARD, ALL FOURTEEN TOWNS BUILT (dd0fda3ba six, a336df3a6 eight), NOT YET SEEN (rules 503, 510(g), 480(b)(c), 482, 495, 441; COOK SEVEN's NEXT, RULE 503 THE SHOPS (1): DONE).
+ALL FOURTEEN TOWNS, ALL 112 PICTURES (wide day/night, plain upright, both phone sides, every night rendered, 28 of 28), by tools/bohemia_cook8_the_shops_read_12_4_26.py
+(the towns' own scenes + one dress step, RUN FIVE's render, the upright built once and drawn three ways). EVERY SHOP BY SHAPE: GUNS a rifle (its scope's red dot at night),
+ammo cans, a rifle rack; ARMOUR plate carrier and helmet, a vested dummy, riot shields; DOCTOR a pharmacy-green cross lit at night, gurney, oxygen, a salvaged scanner ring
+cabled to car batteries; BARBER scissors, the striped pole, the chair; BAR a neon cocktail glass half dead, kegs, stools; 510(g) panels, antennas, hubcap dishes on the roofs.
+KENNELS (box 'dogs') Anarchists, Homeless, Trades; YARDS (box 'train') Caravans, Remnants (a training corner upright). NO ROOM UPRIGHT: Cartel, Mob, Network (their yard is
+all taps). VOTE cook8-the-shops-read-12-4 and cook8-the-kennel-and-the-yard-12-4 (66/0). Record: records/BOHEMIA_COOK_EIGHT_THE_SHOPS_READ_12_4_26.md.
+GATES before -> after: TALL AND WIDE 10/1 -> 10/1 (old Blues), SCREEN ITS OWN 8/0, UNDER THE PHONE 22/0, ONE PICTURE 11/2 -> 11/2 (old P1; its P3 sharpened at the root:
+a copy is continuous, three mirrored segments in a row; all 84 drawings 0, planted mirrors 0.54 and 0.25 still fail), PAGES 30/0 (857 MB). 112 pictures 33.04 -> 31.96 MB.
+ROOT FIXES ON THE WAY: the glide tool's main on the 2060 frame (byte-identical to the stored glide); RUN FIVE's side ship ships a side drawn by day; COOK TWO's two review
+sheets (1.97 MB) off the site. THE CARTEL takes RUN FIVE's heavy settings (--simplify --no-denoise) or it is killed for memory; never a browser gate while a town draws.
+*** NEXT ON THIS LANE (480(b)): (1) the Cartel, Mob and Network uprights re-laid so a yard fits (they always roll training), then their yards; (2) a same-town paired frame
+walk (the census takes the new game's town: an arm to pin it); (3) COOK SEVEN's list: battery farm, campus, city hall, fuel depot, granary, hangar, jobs office, justice
+center, mini grand prix, the museum, radio, rail shops, the animal shelter, speedway, storage, TV station, water plant; then ARMORY 3's new guns.
+*** FOR RUN TWO: 'dogs' and 'train' boxes and doors are in towns[name].wide/.tall/.tall_left/.tall_right; ORDER and RL leave them out (nothing changes on screen until wired;
+KEEPERS.train exists, a kennel sheet does not). *** FOR WORLD: no town rolls dogs (records/target/bb/town_mix.json: kennels are Battle Brothers' small and medium forts);
+kennels are drawn at Anarchists, Homeless, Trades. *** FOR PLUMBER 9: the frame walk is choppy at every step on this box (the map 2 to 9 fps, the boot 12 to 15).
+[bb Battle Brothers' town screen: every building's trade reads at a glance, the weaponsmith's racks, the armourer's mannequins, the temple's steeple, the kennel's runs]
+[analog horror: a red dot on a rifle's scope still on at night with nobody holding it; a dummy with a television for a head, snow on its screen; a camera whose red eye watches empty runs]
+Its block is handoffs/COOK_FIVE.md (COOK EIGHT writes there).
 COOK FIVE (cook-eight-01gkdyuw): 12/4 LATEST -- COOK EIGHT, carrying COOK FIVE's list after COOK SEVEN -- BUILD 12/4zzi - THE SHOPS READ, SIX OF FOURTEEN TOWNS BUILT (dd0fda3ba), THE OTHER EIGHT DRAWING, NOT YET SEEN (rules 503, 510(g), 480(b), 482, 495, 441; COOK SEVEN's NEXT, RULE 503 THE SHOPS (1)).
 THE SHOPS READ (tools/bohemia_cook8_the_shops_read_12_4_26.py): every shop's front by shape, never text: GUNS a rifle black on bone (its scope's red dot lit at night), ammo
 cans, a rifle rack; ARMOUR a plate carrier and helmet, a dummy in a vest, riot shields; DOCTOR a pharmacy-green cross in a lightbox, a gurney, oxygen, a salvaged scanner

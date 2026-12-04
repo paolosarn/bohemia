@@ -25795,7 +25795,51 @@
    "record": "records/BOHEMIA_COOK_EIGHT_THE_SHOPS_READ_12_4_26.md",
    "build": "BUILD 12/4z - THE SHOPS READ"
   },
-  {"id": "plumber14-the-door-under-ten-12-4", "kind": "ui", "lane": "plumber 14", "sha": "fde2851dd", "made": "12/4", "draft": true,"title": "THE FIRST DOWNLOAD IS UNDER 10 MB: THE CODE'S NOTES STAY HOME, ONLY THE GAME GOES TO THE PHONE", "said": "doesn't need to be large bro and like that help helps people like with cheap ass like laptop, laptops or whatever like still playing stuff", "why": "The game's code is full of the studio's notes, and every one of them was riding to the phone; now the site sends the code without them (checked: the code itself comes out the same, or that file ships as it was), and a stranger's phone pulls 9.1 MB before NEW GAME lights instead of 11.0. You see it when you open the demo link fresh on a slow phone: the bar to NEW GAME has less to pull, and the title has 1.2 MB in front of it instead of 1.7.", "show": {"how": "image", "src": "../records/target/PLUMBER14_THE_DOOR_UNDER_TEN_12_4.jpg"},"before_after": {"before": "before NEW GAME 11.0 MB on the wire (10.93, 10.99, 11.29), 1.7 MB before the title; the city page 2.3 MB on the wire, the demo page 1.3", "after": "before NEW GAME 9.1 MB (8.97, 9.08, 9.44), 1.2 MB before the title; the city page 1.3 MB, the demo page 0.85; NEW GAME still lights at about 20 s on a slowed phone; 437 code files, 10.1 MB off the site, none kept back", "scale": "the demo on a phone upright, opened fresh (nothing cached) with the CPU slowed 4x, counted at the wire as GitHub Pages sends it"},"stage": "stand_in", "record": "records/BOHEMIA_PLUMBER_FOURTEEN_THE_WEIGHT_12_4_26.md", "build": "BUILD 12/4zzj - THE DOOR UNDER TEN"}
+  {"id": "plumber14-the-door-under-ten-12-4", "kind": "ui", "lane": "plumber 14", "sha": "fde2851dd", "made": "12/4", "draft": true,"title": "THE FIRST DOWNLOAD IS UNDER 10 MB: THE CODE'S NOTES STAY HOME, ONLY THE GAME GOES TO THE PHONE", "said": "doesn't need to be large bro and like that help helps people like with cheap ass like laptop, laptops or whatever like still playing stuff", "why": "The game's code is full of the studio's notes, and every one of them was riding to the phone; now the site sends the code without them (checked: the code itself comes out the same, or that file ships as it was), and a stranger's phone pulls 9.1 MB before NEW GAME lights instead of 11.0. You see it when you open the demo link fresh on a slow phone: the bar to NEW GAME has less to pull, and the title has 1.2 MB in front of it instead of 1.7.", "show": {"how": "image", "src": "../records/target/PLUMBER14_THE_DOOR_UNDER_TEN_12_4.jpg"},"before_after": {"before": "before NEW GAME 11.0 MB on the wire (10.93, 10.99, 11.29), 1.7 MB before the title; the city page 2.3 MB on the wire, the demo page 1.3", "after": "before NEW GAME 9.1 MB (8.97, 9.08, 9.44), 1.2 MB before the title; the city page 1.3 MB, the demo page 0.85; NEW GAME still lights at about 20 s on a slowed phone; 437 code files, 10.1 MB off the site, none kept back", "scale": "the demo on a phone upright, opened fresh (nothing cached) with the CPU slowed 4x, counted at the wire as GitHub Pages sends it"},"stage": "stand_in", "record": "records/BOHEMIA_PLUMBER_FOURTEEN_THE_WEIGHT_12_4_26.md", "build": "BUILD 12/4zzj - THE DOOR UNDER TEN"},
+  {
+   "id": "cook8-the-kennel-and-the-yard-12-4",
+   "kind": "tile",
+   "lane": "cook 8",
+   "sha": "a336df3a6",
+   "made": "12/4",
+   "draft": true,
+   "said": "Not all of them have armory. Not all of them have weapons. There's a mix. That's why you want to go explore.",
+   "stage": "made_from",
+   "golden": "arena2-the-pit-is-a-pit-11-7",
+   "title": "THE KENNELS AND THE YARDS: DOG RUNS AT THE TRADES, THE HOMELESS AND THE ANARCHISTS, TRAINING YARDS AT THE TRUCK STOP AND THE PRISON",
+   "why": "Three towns have a dog kennel now (chain-link runs, doghouses, dogs, a camera watching) and two have a training yard (tyre dummies, a target, a pull-up frame, a dummy with a television for a head), and all fourteen towns now show their shops by shape. You see it in the RUN tab when you walk into the Trades, the Homeless, the Anarchists, the Caravans or the Remnants, upright and on its side, day and night.",
+   "options": [
+    "A, yes, keep them",
+    "B, close, change something (say what)",
+    "C, no, not like this"
+   ],
+   "show": {
+    "how": "image",
+    "src": "../records/target/COOK8_THE_KENNEL_AND_THE_YARD_12_04.webp",
+    "first": "../records/target/vote_first/cook8-the-kennel-and-the-yard-12-4.webp",
+    "firstAt": [
+     820,
+     1866,
+     390,
+     792
+    ]
+   },
+   "before_after": {
+    "before": "main: no town had a kennel or a yard; the other eight towns every shop one storefront",
+    "after": "kennels at the Trades, the Homeless and the Anarchists, yards at the Caravans and the Remnants, in both pictures; every shop of all fourteen towns its own sign",
+    "scale": "four towns side on, the town frame, before and now; the Trades upright for the phone on the right, before and now"
+   },
+   "twin": {
+    "src": "../records/target/vote/cook8_trades_before_12_4.webp",
+    "diffs": [
+     "A KENNEL STANDS BY THE WORKS: chain-link runs on a slab, a doghouse in each, two dogs, the dog on the gate post.",
+     "THE DOCTOR'S TENT CARRIES A GREEN CROSS ON A POST, the barber's shed the scissors.",
+     "AT NIGHT THE KENNEL'S CAMERA HAS A RED EYE, the cross glows green."
+    ]
+   },
+   "record": "records/BOHEMIA_COOK_EIGHT_THE_SHOPS_READ_12_4_26.md",
+   "build": "BUILD 12/4zzk - THE KENNEL AND THE YARD"
+  }
  ],
  "verdicts": [
   {
