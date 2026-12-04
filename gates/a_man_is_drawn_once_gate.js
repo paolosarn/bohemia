@@ -32,6 +32,10 @@
         with a tinted copy). MEASURED before (twelve killers against a three-skull band on the demo): a new canvas a tinted draw a man a
         frame, 305 alive at once between collections, 162 MB, the canvases 432 MB of the iPhone's 256. P8 planted: the old way
         (window.__MANC_COPY_EACH) makes one a copy (caught)
+     M9 A MAN'S KEPT PICTURE IS USED AGAIN (PLUMBER 13, 12/4/26, VAMILY rule 507, BESTIARY 6's 33 men): a man drawn straight for a frame (a
+        hit's red, a punch, a flare) let his kept picture go by forgetting it, and his next kept frame made a new canvas: 109 alive for 33
+        men, 45 MB, the fight's canvases 264 MB of the iPhone's 256. Now one let go waits in MANC.spare for the next man: over 6 s of AUTO
+        at most 2 made new (measured 0; the old way 5). P9 planted: the old way (window.__MANC_KEPT_EACH) makes one each time (caught)
      E1 nothing threw
    node gates/a_man_is_drawn_once_gate.js
    ============================================================================ */
@@ -86,9 +90,17 @@ const fineBoth = (m) => fine({ made: m.made }) && fine({ made: m.kept });
       leg(m1.remade >= 10 && m1.cv <= 8, 'M8 THE RECORDER MAKES NO CANVAS A FRAME', 'over the same 6 s: ' + m1.cv + ' canvases made while a man was taken down (the pool), for ' + m1.remade + ' men\'s draws taken down with a tinted copy');
       /* P8: the old way, a new canvas a copy */
       await p.evaluate((R) => { window.__MANC_COPY_EACH = true; window.__S8 = { cv: window.__MANC_CV, remade: (window.__MANCACHE_STATS.why || {})[R] | 0 }; }, REMADE);
-      await p.waitForTimeout(6000);
+      /* PLUMBER 13 12/4: the plant waits for blows (at least 10 tinted draws, at most 20 s): a 6 s window with 6 blows made 6 copies, the
+         old way caught in kind but under M8's line of 8, and P8 read red with no fault anywhere */
+      for (let t = 0; t < 20000; t += 2000) { await p.waitForTimeout(2000); if (t >= 4000 && await p.evaluate((R) => (((window.__MANCACHE_STATS.why || {})[R] | 0) - window.__S8.remade) >= 10, REMADE)) break; }
       const p8 = await p.evaluate((R) => { window.__MANC_COPY_EACH = false; return { cv: window.__MANC_CV - window.__S8.cv, remade: ((window.__MANCACHE_STATS.why || {})[R] | 0) - window.__S8.remade }; }, REMADE);
-      leg(p8.remade > 0 && p8.cv >= p8.remade && p8.cv > 8, 'P8 planted: the old way (a new canvas a copy) is caught by M8\'s test', p8.cv + ' canvases made while a man was taken down, for ' + p8.remade + ' tinted men\'s draws in 6 s');
+      leg(p8.remade > 0 && p8.cv >= p8.remade && p8.cv > 8, 'P8 planted: the old way (a new canvas a copy) is caught by M8\'s test', p8.cv + ' canvases made while a man was taken down, for ' + p8.remade + ' tinted men\'s draws');
+      /* M9 (PLUMBER 13, 12/4): a man's kept picture let go is used again; P9 the old way (window.__MANC_KEPT_EACH: a new one each) */
+      const k9 = async (each, ms) => { await p.evaluate((e) => { window.__MANC_KEPT_EACH = e; window.__S9 = { k: MANC.kMade, made: window.__MANCACHE_STATS.made }; }, each); await p.waitForTimeout(ms);
+        return p.evaluate(() => { const r = { k: MANC.kMade - window.__S9.k, made: window.__MANCACHE_STATS.made - window.__S9.made, men: FIGHT.S.units.filter(v => FIGHT.onField(v) && !v.ghost && !v.machine).length, spare: MANC.spare.length }; window.__MANC_KEPT_EACH = false; return r; }); };
+      const m9 = await k9(false, 6000), p9 = await k9(true, 10000), K9 = 2;   /* measured 0 made new in 6 s (20 men, the pool warm); the old way 5 in 6 s, so the plant is given 10 */
+      leg(m9.made >= 10 && m9.k <= K9, 'M9 A MAN\'S KEPT PICTURE IS USED AGAIN', 'over 6 s of AUTO: ' + m9.k + ' kept canvases made new for ' + m9.made + ' kept pictures drawn again (' + m9.men + ' men on the field, ' + m9.spare + ' waiting to be used again); measured before: 109 alive for 33 men');
+      leg(p9.made >= 10 && p9.k > K9, 'P9 planted: the old way (a new kept canvas each time) is caught by M9\'s test', p9.k + ' kept canvases made new for ' + p9.made + ' kept pictures drawn again in 10 s');
       /* M4 over the AUTO above and a little more */
       await p.waitForTimeout(2000);
       const m4 = await p.evaluate(() => { let bm = 0, all = 0; Object.keys(HOLD.ims).forEach(k => { all++; if (typeof ImageBitmap !== 'undefined' && HOLD.ims[k].b instanceof ImageBitmap) bm++; }); return { img: window.__CIB_IMG, bm, all }; });

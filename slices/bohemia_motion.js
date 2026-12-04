@@ -269,7 +269,12 @@
     s.__holder = h;
     return s;
   }
-  function drop(s) { try { var h = s && s.__holder; if (h && h.parentNode) h.parentNode.removeChild(h); else if (s && s.parentNode) s.parentNode.removeChild(s); } catch (e) {} }
+  /* a stand-in is a copy made for one morph (plateOf's picture, copyOf's and twinOf's canvases, a caller's copy): dropped, its canvases
+     are EMPTIED, not only taken off the glass. PLUMBER 13 12/4 (VAMILY rule 507): MEASURED on his path with nothing collected, the
+     town door's whole-glass pictures (pictureOf, 1170 x 2283, 10 MB each) piled up on the shell, 2 alive after five towns and 4 after
+     ten, waiting for a collection a phone makes when it likes */
+  function drop(s) { try { var h = s && s.__holder, r = h || s; if (h && h.parentNode) h.parentNode.removeChild(h); else if (s && s.parentNode) s.parentNode.removeChild(s);
+    if (r) { var cs = r.tagName === 'CANVAS' ? [r] : r.querySelectorAll('canvas'); for (var i = 0; i < cs.length; i++) { cs[i].width = 0; cs[i].height = 0; } } } catch (e) {} }
 
   /* ---------------------------------------------------------------- the morphs in flight */
   var LIVE = [], LOG = [], TAPS = [], RAF = 0, SEQ = 0;

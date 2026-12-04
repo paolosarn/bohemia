@@ -12385,7 +12385,14 @@ function mancSame(a, b) { if (!a || a.length !== b.length) return false; for (le
    the next trial waits twice as long (MANC_HOLD up to eight times); dropped twice, it is not tried again in that fight (each trial is eight
    frames of the kept way). window.__MANC_UNWATCHED: the old way */
 const MANC_TRY = 6, MANC_WARM = 2, MANC_HOLD = 240, MANC_WATCH = 12, MANC_WORSE = 1.25, MANC_WORSE_MS = 0.25;
-Object.assign(MANC, { mode: 'try-straight', n: 0, tS: 0, nS: 0, tK: 0, nK: 0, picked: [], base: 0, hold: MANC_HOLD, wT: 0, wN: 0, wF: 0, dropped: 0 });
+Object.assign(MANC, { mode: 'try-straight', n: 0, tS: 0, nS: 0, tK: 0, nK: 0, picked: [], base: 0, hold: MANC_HOLD, wT: 0, wN: 0, wF: 0, dropped: 0, spare: [], kMade: 0 });
+/* A MAN'S KEPT PICTURE IS USED AGAIN (PLUMBER 13, 12/4/26, VAMILY rule 507, BESTIARY 6's 33 men; rule 495(a)). MEASURED (the demo upright,
+   twelve killers against a three-skull band on AUTO at 4x, the iPhone's count): a man drawn straight for a frame (a hit's red, a punch, a
+   flare: 'a canvas remade between frames') let his kept picture go by forgetting it, and the next kept frame made a new one: 109 kept
+   canvases alive for 33 men, 45 MB, the fight's canvases 264 MB of the iPhone's 256. NOW a kept picture let go waits in MANC.spare and the
+   next man to keep one takes it (cleared and drawn whole, as a man's own is when he changes); never more alive than men keeping at once.
+   window.__MANC_KEPT_EACH: the old way (a new canvas each), the gate's plant */
+function mancLetGo(v) { const c = v._mc; if (!c) return; v._mc = null; if (!window.__MANC_KEPT_EACH) MANC.spare.push(c); }
 function mancKeeping() { if (window.__MAN_DRAWN_EVERY_FRAME) return false; if (window.__MAN_KEPT_ALWAYS) return true; return MANC.mode === 'keep' || MANC.mode === 'try-keep'; }
 function mancTune(ms, men) {
   if (!men || window.__MAN_KEPT_ALWAYS || window.__MAN_DRAWN_EVERY_FRAME) return;
@@ -12402,7 +12409,7 @@ function mancTune(ms, men) {
   if (M.n >= (window.__MANC_UNWATCHED ? MANC_HOLD : M.hold) && (window.__MANC_UNWATCHED || M.dropped < 2)) { M.mode = 'try-straight'; M.n = 0; }   /* dropped twice: this device has answered for this fight */
 }
 function blitMan(v, X, feet, now, alpha) {
-  if (!mancKeeping() || v.ghost || v.machine || MANC.on) { if (v._mc) v._mc = null; return blitManNow(v, X, feet, now, alpha); }
+  if (!mancKeeping() || v.ghost || v.machine || MANC.on) { if (v._mc) mancLetGo(v); return blitManNow(v, X, feet, now, alpha); }
   const D = MANC.desc, F = MANC.fn, init = MANC.init, np = MANC_PROPS.length;
   for (let i = 0; i < np; i++) { const d = D[MANC_PROPS[i]]; init[i] = d ? d.get.call(cx) : undefined; }
   const T0 = F.getTransform.call(cx), m0 = [T0.a, T0.b, T0.c, T0.d, T0.e, T0.f];
@@ -12428,7 +12435,7 @@ function blitMan(v, X, feet, now, alpha) {
       F.setTransform.call(cx, fin.m[0], fin.m[1], fin.m[2], fin.m[3], fin.m[4] + ax, fin.m[5] + ay);
   };
   if (!MANC.ok) {   /* straight onto the glass, the same draws in the same order, at his own spot */
-    st.plain++; st.why[MANC.why] = (st.why[MANC.why] || 0) + 1; v._mc = null;
+    st.plain++; st.why[MANC.why] = (st.why[MANC.why] || 0) + 1; mancLetGo(v);
     F.save.call(cx); F.setTransform.call(cx, m0[0], m0[1], m0[2], m0[3], m0[4] + ax, m0[5] + ay);
     mancPlay(cx, buf, -ax, -ay);
     F.restore.call(cx); after(); return;
@@ -12440,7 +12447,7 @@ function blitMan(v, X, feet, now, alpha) {
   if (window.__MANC_DEBUG && c && !same) { const W = window.__MANC_DIFF || (window.__MANC_DIFF = {}); const why = c.bx !== bx || c.by !== by ? 'box' : c.used !== MANC.used ? 'used' : !mancSame(c.buf, buf) ? 'draws' : 'state'; W[why] = (W[why] || 0) + 1; }
   if (same) st.kept++;
   else {
-    if (!c) c = v._mc = { c: document.createElement('canvas'), buf: null, init: null, m0: null };
+    if (!c) { c = v._mc = MANC.spare.pop() || { c: document.createElement('canvas'), buf: null, init: null, m0: null }; if (!c.buf) MANC.kMade++; }
     if (c.c.width < bw || c.c.height < bh) { c.c.width = Math.max(c.c.width, bw); c.c.height = Math.max(c.c.height, bh); }
     const g = c.g || (c.g = c.c.getContext('2d'));
     g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, c.c.width, c.c.height);

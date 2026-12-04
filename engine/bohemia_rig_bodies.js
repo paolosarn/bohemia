@@ -112,6 +112,7 @@
         var c = document.createElement('canvas'); c.width = im.naturalWidth; c.height = im.naturalHeight;
         var x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(im, 0, 0); var d = x.getImageData(0, 0, c.width, c.height).data;   /* PLUMBER 8 (rule 441(c)): a canvas made to be read is made on the CPU, never a read-back from the GPU (53 of a town's 61 opening) */
         for (foot = c.height - 1; foot > 0; foot--) { var any = false; for (var i = 0; i < c.width; i++) if (d[(foot * c.width + i) * 4 + 3] > 24) { any = true; break; } if (any) break; }
+        c.width = 0; c.height = 0;   /* PLUMBER 13 12/4 (rule 507): read once, emptied (177 of them alive after ten towns, nothing collected) */
       } catch (er) {}
       e.foot = foot + 1; e.mid = im.naturalWidth / 2; e.im = im;
     });
@@ -119,7 +120,7 @@
   }
   /* THE SETTLEMENT IS BUSY (RUN TWO, 10/23, rule 131): a walker's own sheet (slices/rig_walk/<look>.png, his still and the six
      keys of his walk in eight turns, his own 256 colours); walk(look) is {im, meta} once in, else null and it starts loading */
-  var WBASE = 'rig_walk/', WALK = {};
+  var WBASE = 'rig_walk/', WALK = {}, GEN = 0;
   function canWalk(look) { var p = person(look); return !!(p && !p.stands); }
   function walk(look) {
     if (!canWalk(look)) return null;
@@ -128,7 +129,11 @@
     WALK[look] = e = {};
     var b = root.BOHEMIA_RIG_WALK_BASE || WBASE;
     if (typeof fetch === 'undefined') return null;
+    var gen = GEN;   /* PLUMBER 13 12/4 (rule 507): his sheet's table that lands after a release asks for no picture (MEASURED on TWO FIGHTS
+       AND TEN TOWNS: the first town after two fights, slowed 4x, was left before its walkers' tables were in; their eight sheets, 46 MB,
+       were fetched behind the closed town and held on the map) */
     fetch(b + look + '.json').then(function (r) { return r.json(); }).then(function (m) {
+      if (gen !== GEN) return;
       load(b + look + '.png', function (im) { if (im) { e.meta = m; e.im = im; } });
     }).catch(function () {});
     return null;
@@ -136,5 +141,9 @@
   root.BohemiaRigBodies = { TURNS: TURNS, GANGS: GANGS, LOOKS: LOOKS, FIG_H: FIG_H, has: has, src: src, image: image,
     gangOf: gangOf, standing: standing, people: people, person: person, cast: cast, isCompany: isCompany, canWalk: canWalk, walk: walk,
     /* __THE_TOWN_LETS_GO__ (RUN 10/24, rule 141(e)): the settlement screen, put away, lets go of the bodies and walks it drew */
-    release: function () { cache = {}; STAND = {}; WALK = {}; } };
+    release: function () {
+      /* PLUMBER 13 12/4 (rule 507, engine/bohemia_let_go.js): freed, not only forgotten (a phone collects when it likes); the
+         screen that calls this draws none of them again, every one is asked anew */
+      if (root.BohemiaLetGo) root.BohemiaLetGo.all(cache);   /* the stills, the walks and the 3D bodies all come in through load() */
+      cache = {}; STAND = {}; WALK = {}; GEN++; } };
 })(typeof window !== 'undefined' ? window : this);

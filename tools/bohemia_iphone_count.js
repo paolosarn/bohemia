@@ -15,7 +15,9 @@
               code (document.createElement, new Image) and every ImageBitmap (createImageBitmap) is kept as a WeakRef by the top page
               with the page and the function that made it
      SAMPLE   run in the top page: every canvas and <img> written in any page (walked through every frame) plus every one the
-              registry still holds; canvases width x height x 4, pictures their decoded size, bitmaps theirs; by page and maker
+              registry still holds; canvases width x height x 4, pictures their decoded size ONCE PER ADDRESS (PLUMBER 13, 12/4: the
+              browser shares one decoded copy among every element of an address; imEach is the old count, every element its own),
+              bitmaps theirs; by page and maker
      WHO      run in the top page: the bitmaps and the pictures alive, grouped by who made them, biggest first (where the memory is)
      ren()    the box's renderer processes' resident memory (printed, never judged: this box's Chromium is not an iPhone)
    ============================================================================ */
@@ -24,7 +26,14 @@ const { execSync } = require('child_process');
 
 const BUDGET_CANVAS_MB = 256, BUDGET_ALL_MB = 768;
 
-const REG = "(function(){ var T = window.top; if (window === T) { T.__R = { cv: [], im: [], bm: [] }; T.__radd = function (k, e, w) { T.__R[k].push({ r: new WeakRef(e), w: w }); }; }"
+const REG = "(function(){ var T = window.top; if (window === T) { T.__R = { cv: [], im: [], bm: [] }; T.__radd = function (k, e, w) { T.__R[k].push({ r: new WeakRef(e), w: w }); };"
+  /* PAGES (PLUMBER 13, 12/4): every page's own tag, an object on its global, kept as a WeakRef by the top page: a tag alive after a
+     collection is a page alive (its global object is still reachable). A document count also counts every SVG picture's own document.
+     The WeakRef is made by the TOP page's function: one made in the page's own realm would keep that page alive from the top's list
+     (the leak's own class; measured: every fight's page kept, 3 after 3 fights, before this was moved) */
+  + " T.__PG = []; T.__pgadd = function (o) { T.__PG.push(new WeakRef(o)); }; }"
+  /* every document is tagged (a frame's first document can be about:blank or a srcdoc renamed later); PAGES names it when it counts */
+  + " try { if (T.__pgadd) { window.__PAGE_TAG = { w: window, p: String(location.href) }; T.__pgadd(window.__PAGE_TAG); } } catch (x) {}"
   + " var who = function () { var st = ''; try { st = String(new Error().stack || '').split('\\n').slice(3, 5).map(function (l) { return l.trim().replace(/^at /, '').replace(/\\(?(https?|file):[^ )]*\\//, '(').replace(/:\\d+\\)?$/, ')'); }).join(' < ').slice(0, 100); } catch (x) {} return String(location.pathname).split('/').pop() + ' | ' + st; };"
   + " var ce = Document.prototype.createElement; Document.prototype.createElement = function (n) { var e = ce.apply(this, arguments); try { var t = String(n).toLowerCase(); if (t === 'canvas') T.__radd('cv', e, who()); else if (t === 'img') T.__radd('im', e, who()); } catch (x) {} return e; };"
   + " try { var I0 = window.Image; var I1 = function (a, b) { var e = new I0(a, b); try { T.__radd('im', e, who()); } catch (x) {} return e; }; I1.prototype = I0.prototype; window.Image = I1; } catch (x) {}"
@@ -42,7 +51,16 @@ const SAMPLE = () => {
   R.bm = R.bm.filter(x => !!x.r.deref());
   let cv = 0, im = 0, bm = 0;
   cs.forEach(c => { const px = (c.width | 0) * (c.height | 0); cv += px; const k = (c.__w || ((c.ownerDocument && String(c.ownerDocument.location.pathname).split('/').pop()) + ' | in the page' + (c.id ? ' #' + c.id : '')) || '?'); by[k] = (by[k] || 0) + px; });
-  is.forEach(i => { if (i.complete && i.naturalWidth) im += i.naturalWidth * i.naturalHeight; });
+  /* a picture is decoded ONCE PER ADDRESS (PLUMBER 13, 12/4): every <img> and Image() of one address shares one decoded copy in the
+     browser's memory cache (WebKit's CachedImage, Blink's ImageResource: one per address per process, the frames of one origin
+     included), so five Image()s of fight_rig/you.webp are one 17.6 MB picture, not 88 MB. imEach keeps the old count (every element
+     its own copy) so a reading can say what the old count would have printed */
+  const addr = new Set(); let imEach = 0;
+  const ipg = {}, pgOf = (e) => { try { return String(e.ownerDocument.location.pathname).split('/').pop(); } catch (x) { return '?'; } };
+  is.forEach(i => { if (!(i.complete && i.naturalWidth)) return; const px = i.naturalWidth * i.naturalHeight, u = i.currentSrc || i.src || ''; imEach += px; if (u && addr.has(u)) return; if (u) addr.add(u); im += px;
+    const pg = pgOf(i); ipg[pg] = ipg[pg] || [0, 0]; ipg[pg][0] += px; ipg[pg][1]++; });
+  /* cvPage: the canvases alive by the page that holds them (PLUMBER 13: what a screen put away still holds) */
+  const cpg = {}; cs.forEach(c => { const px = (c.width | 0) * (c.height | 0); if (!px) return; const pg = pgOf(c); cpg[pg] = cpg[pg] || [0, 0]; cpg[pg][0] += px; cpg[pg][1]++; });
   const bby = {}, bpg = {}; R.bm.forEach(x => { const b = x.r.deref(); if (b && b.width) { bm += b.width * b.height; bby[x.w] = bby[x.w] || [0, 0, '']; bby[x.w][0] += b.width * b.height; bby[x.w][1]++; if (!bby[x.w][2]) bby[x.w][2] = b.width + 'x' + b.height;
     const pg = String(x.w || '?').split(' | ')[0]; bpg[pg] = bpg[pg] || [0, 0]; bpg[pg][0] += b.width * b.height; bpg[pg][1]++; } });
   T.__BBY = bby;
@@ -50,7 +68,10 @@ const SAMPLE = () => {
   const byMB = {}; Object.keys(by).forEach(k => { const m = MB(by[k]); if (m) byMB[k] = m; });
   /* bmPage: the live bitmaps by the page that made them, [MB, count] (PLUMBER 12: what a page holds that it no longer draws) */
   const bmPage = {}; Object.keys(bpg).forEach(k => { bmPage[k] = [MB(bpg[k][0]), bpg[k][1]]; });
-  return { cv: MB(cv), im: MB(im), bm: MB(bm), by: byMB, bmPage };
+  /* imPage: the pictures alive by the page that holds them, once per address (the first page found), [MB, addresses] */
+  const imPage = {}; Object.keys(ipg).forEach(k => { imPage[k] = [MB(ipg[k][0]), ipg[k][1]]; });
+  const cvPage = {}; Object.keys(cpg).forEach(k => { cvPage[k] = [MB(cpg[k][0]), cpg[k][1]]; });
+  return { cv: MB(cv), im: MB(im), bm: MB(bm), by: byMB, bmPage, imPage, cvPage, imEach: MB(imEach), imN: is.size, imAddr: addr.size };
 };
 
 /* run in the top page (page.evaluate(WHO)): where the bitmaps and pictures are, by maker (and the picture's file), biggest first */
@@ -62,9 +83,30 @@ const WHO = () => {
   walk(window);
   R.im.forEach(x => { const i = x.r.deref(); if (i) { i.__w = i.__w || x.w; is.add(i); } });
   R.cv.forEach(x => { const c = x.r.deref(); if (c) { c.__w = c.__w || x.w; cs.add(c); } });
-  is.forEach(i => { if (i.complete && i.naturalWidth) { const k = String(i.__w || ((i.ownerDocument && String(i.ownerDocument.location.pathname).split('/').pop()) + ' | in the page')).slice(0, 110) + ' ' + String(i.currentSrc || i.src).split('/').slice(-2).join('/').slice(0, 50); out.im[k] = out.im[k] || [0, 0]; out.im[k][0] += i.naturalWidth * i.naturalHeight * 4 / 1048576; out.im[k][1]++; } });
+  /* one decoded copy per address (SAMPLE's rule): a picture's MB once, under the first maker found, the count of elements beside it */
+  const at = {};
+  is.forEach(i => { if (i.complete && i.naturalWidth) { const u = String(i.currentSrc || i.src || ''); if (u && at[u]) { out.im[at[u]][1]++; return; } const k = String(i.__w || ((i.ownerDocument && String(i.ownerDocument.location.pathname).split('/').pop()) + ' | in the page')).slice(0, 110) + ' ' + u.split('/').slice(-2).join('/').slice(0, 50); if (u) at[u] = k; out.im[k] = out.im[k] || [0, 0]; out.im[k][0] += i.naturalWidth * i.naturalHeight * 4 / 1048576; out.im[k][1]++; } });
   cs.forEach(c => { const px = (c.width | 0) * (c.height | 0); if (!px) return; const k = String(c.__w || ((c.ownerDocument && String(c.ownerDocument.location.pathname).split('/').pop()) + ' | in the page' + (c.id ? ' #' + c.id : ''))).slice(0, 110); out.cv[k] = out.cv[k] || [0, 0, c.width + 'x' + c.height]; out.cv[k][0] += px * 4 / 1048576; out.cv[k][1]++; });
   return out;
+};
+/* run in the top page (page.evaluate(PAGES)) after a collection: the pages alive (their tag still reachable), by name, about:blank
+   frames left out; { n, by } */
+const PAGES = () => {
+  const G = window.__PG || [], by = {}; let n = 0;
+  window.__PG = G.filter(r => { const t = r.deref(); if (!t) return false; let u = t.p; try { u = String(t.w.location.href) || u; } catch (e) {}
+    if (/^about:/.test(u)) return true; const k = u.split('?')[0].split('/').pop(); n++; by[k] = (by[k] || 0) + 1; return true; });
+  return { n, by };
+};
+/* run in the top page (page.evaluate(PICS_OF, [page, n])): the n biggest pictures one page holds, once per address, [MB, file, maker,
+   on the page or not]: what a page put away still holds (PLUMBER 13) */
+const PICS_OF = ([pg, n]) => {
+  const R = window.__R, seen = new Set(), out = [], at = new Set();
+  const walk = (w) => { try { if (String(w.location.pathname).split('/').pop() === pg) { w.document.querySelectorAll('img').forEach(i => seen.add(i)); (R ? R.im : []).forEach(x => { const e = x.r.deref(); if (e && e.ownerDocument === w.document) { e.__w = e.__w || x.w; seen.add(e); } }); }
+    for (let k = 0; k < w.frames.length; k++) walk(w.frames[k]); } catch (e) {} };
+  walk(window);
+  seen.forEach(i => { if (!(i.complete && i.naturalWidth)) return; const u = String(i.currentSrc || i.src || ''); if (at.has(u)) return; at.add(u);
+    out.push([Math.round(i.naturalWidth * i.naturalHeight * 4 / 1048576 * 10) / 10, u.split('/').slice(-2).join('/'), String(i.__w || 'in the page').slice(0, 120), i.isConnected]); });
+  return out.sort((a, b) => b[0] - a[0]).slice(0, n || 8);
 };
 /* WHO's answer as printable lines, the n biggest of each kind */
 function whoLines(w, n) {
@@ -94,4 +136,4 @@ function sampler(page, ms, opts) {
   return S;
 }
 
-module.exports = { BUDGET_CANVAS_MB, BUDGET_ALL_MB, REG, SAMPLE, WHO, whoLines, ren, procMem, sampler };
+module.exports = { BUDGET_CANVAS_MB, BUDGET_ALL_MB, REG, SAMPLE, WHO, PAGES, PICS_OF, whoLines, ren, procMem, sampler };

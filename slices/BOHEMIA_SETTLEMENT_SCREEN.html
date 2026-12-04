@@ -390,6 +390,7 @@ html body #sheet .hire .hstats span.up{color:#0f2a06;font-weight:bold}html body 
 <script src="../engine/bohemia_people_mix.js"></script>  <!-- RUN TWO [no two people alike]: the valley's 116 rolled people, every piece CHARACTER made -->
 <script src="../engine/bohemia_rig_bodies.js"></script>  <!-- RUN TWO [the 3D models on your screens]: every person in the place is a 3D model (rule 121e) -->
 <script src="../engine/bohemia_wear.js"></script>  <!-- __THE_ARMOUR_HE_WEARS_SHOWS__ (CHARACTER, rule 272): your men wear their helmets and body armour here -->
+<script src="../engine/bohemia_let_go.js"></script>  <!-- PLUMBER 13 12/4 (rule 507): a screen put away frees what it drew (townLetGo) -->
 <script src="../engine/bohemia_idles.js"></script>  <!-- __EVERYBODY_IDLES__ (ANIMATION, rule 130(a)): every keeper and every man in the crowd breathes and idles at his spot -->
 <script src="../engine/bohemia_camp_life.js"></script>  <script src="bohemia_camp_look.js"></script>  <!-- __CAMP_TWO__ (rules 259, 260, 269): his own camp, his men at their acts, the compass, the pitch -->
 <script src="../engine/bohemia_roster.js"></script>  <!-- RUN TWO [the hire shows the whole man]: what a man's gun does in the fight, the crew screen's own line -->
@@ -5203,12 +5204,32 @@ function busyHeard(now){ if(!window.BohemiaBusyHeard || !VAR || !S.place) return
    screen draws nothing and lets go of every sheet it fetched (the men at the post, the idles, the 3D bodies); the next visit
    fetches what that place needs again from the browser's cache. */
 var TOWN_LET_GO = false;
+/* PLUMBER 13 12/4 (rule 507): hidden, this screen holds no picture. MEASURED on TWO FIGHTS AND TEN TOWNS: a town opened slowly (the first
+   after two fights, the CPU slowed four times) was let go at LEAVE and its open came in after (its pictures asked while hidden):
+   67 MB of them alive on the map. Hidden and holding one again, it is let go again on its next look */
+function townHolds(){
+  if(!S.camp && (PIC.day || PIC.night)) return true;
+  for(var u in TOWN_IMS) if(TOWN_IMS[u] && !(S.camp && (TOWN_IMS[u] === PIC.day || TOWN_IMS[u] === PIC.night))) return true;
+  for(var h in HF.IM) return true;
+  for(var f in HIRE_IMS) return true;
+  return !!LEAD.im;
+}
 function townHidden(){
   if(document.hidden) return true;
   try{ var fe = window.frameElement; if(fe && (fe.style.display === 'none' || getComputedStyle(fe).display === 'none')) return true; }catch(e){}
   return false;
 }
 function townLetGo(){
+  /* PLUMBER 13 12/4 (rule 507, rule 495(a); engine/bohemia_let_go.js): everything below was let go by FORGETTING it, so every
+     picture stayed decoded until the browser's next collection, and a phone collects when it likes. MEASURED (his path with nothing
+     collected, the count once per address): the pictures alive climbed 181 -> 510 MB over ten towns, each town's day and night
+     pictures (14 MB each) and tall pieces (8 MB each) still alive on the map behind the next town; and IDLE_DUSK (the night copy of
+     every idle sheet drawn, a sheet's size each) was never emptied at all, in any town. NOW each is FREED as it is forgotten: a picture
+     lets go of its address, a canvas is emptied (a camp's own pictures, handed in by its board, are the camp's to let go).
+     window.__TOWN_LETS_GO_UNFREED = true: the old way (forgotten, IDLE_DUSK kept), TWO FIGHTS AND TEN TOWNS' plant P3 */
+  var OLD = !!window.__TOWN_LETS_GO_UNFREED, LG = OLD ? null : window.BohemiaLetGo, keep = S.camp ? [PIC.day, PIC.night] : [];
+  if(LG){ LG.all(HIRE_IMS); LG.all(TOWN_IMS, keep); LG.picture(LEAD.im); LG.canvas(LEAD.dusk); LG.all(HF.IM); LG.all(IDLE_DUSK); if(!S.camp){ LG.picture(PIC.day); LG.picture(PIC.night); } }
+  if(!OLD){ IDLE_DUSK = {}; cv.width = 0; cv.height = 0; }   /* its own glass too: 10 MB at the phone's pixels, held under every fight (laid again when it shows, loop) */
   HIRE_IMS = {}; HIRE.figs = [];
   TOWN_IMS = {};   /* __THE_TOWNS_WIRED_TALL_AND_WIDE__: the other shape's pictures (the one on screen stays in PIC) */
   LEAD.im = null; LEAD.dusk = null;   /* __THE_WALK_UP__: his sheet too */
@@ -5261,8 +5282,9 @@ function townUnderSheet(){
 }
 /* ==== end __THE_TOWN_RESTS_UNDER_ITS_SHEET__ ==== */
 function loop(){
-  if(window.frameElement && townHidden()){ if(!TOWN_LET_GO){ TOWN_LET_GO = true; townLetGo(); } setTimeout(function(){ requestAnimationFrame(loop); }, 250); return; }
+  if(window.frameElement && townHidden()){ if(!TOWN_LET_GO || townHolds()){ TOWN_LET_GO = true; townLetGo(); } setTimeout(function(){ requestAnimationFrame(loop); }, 250); return; }
   if(TOWN_LET_GO && VAR && !S.camp && !PIC.day){ try{ pickVariant(true); }catch(e){} }   /* shown again with no new open: its picture asked again */
+  if(TOWN_LET_GO && !cv.width){ try{ layout(); }catch(e){} }   /* PLUMBER 13: its glass, emptied while hidden, laid again */
   TOWN_LET_GO = false;
   /* __THE_TOWN_RESTS_UNDER_THE_GAME__ (SCAVENGE 2 11/10, rules 400 and 444(c)): while the scavenge game is on the glass this screen is
      under its cover (opaque, the whole glass), so nothing it draws is seen, and it was drawing every frame all the same. MEASURED on the
@@ -7135,6 +7157,9 @@ function open(o){
 document.getElementById('crew').addEventListener('click', function(){ if(!window.BohemiaCrewDoor) return;
   BohemiaCrewDoor.open({ onDone: function(m){ bagLoad(); if(S.open === 'person' && S.person) openPerson(S.person); else if(S.open) openB(S.open); post('crew', {company:m.company, formation:m.formation}); } }); });
 window.BohemiaSettlement = {restock:function(){ restock(); }, shut:function(){ return view.shut || {}; }, planks:function(r){ drawPlanks(r, view.s); },   /* WORLD 22: what stands SHUT this frame (drawShut's own record), and the planks' look on a box, for the gate THE TOWNS READ TRUE */
+  /* PLUMBER 13 12/4 (rule 507): the map, hiding this screen (loopClose), lets it go that moment, not on this screen's next tick (on a slowed
+     phone the tick came after the map's own redraw: one town's 46 MB of pictures still alive 1.5 s after LEAVE) */
+  letGo:function(){ if(TOWN_LET_GO || !townHidden()) return false; TOWN_LET_GO = true; townLetGo(); return true; },
   _price:function(it){ return {sell:it ? sellBack(it) : null, stall:it ? stallGearPays(it) : null, ctx:gearCtx(S.open), clock:shopClockNow(), words:shopClockWords(), file:STALLP}; },   /* ECONOMY SIX (rules 503, 504(a)): what the town charges and pays, and its clock, for the gate */
   _valley:function(good){ var r = stallRowOf(good), p = r ? stallPrice(r) : null; return {card:stallValley(good), word:p ? p.word : null, buy:p ? p.buy : null, day:p ? p.day : null}; },   /* ECONOMY FOUR __THE_VALLEY_AT_THE_STALL__: what the valley does to this stall's line, for the gate */
   _hall:function(){ openB('hall'); return S.open === 'hall'; },

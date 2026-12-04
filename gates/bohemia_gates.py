@@ -9741,7 +9741,15 @@ GATES = [
      "towns, two fights, five towns, the way in slowed 4x; no crash, no reload; a second fight in a row and five towns in a row add no "
      "document and at most 8 MB of heap; the canvases left behind grow at most 12 Mpx; the iPhone budget printed. Planted (an object "
      "made on the fight's page kept by the shell, the 11/30g leak's class) red. records/BOHEMIA_PLUMBER_ELEVEN_TWO_FIGHTS_AND_TEN_TOWNS_12_1_26.md. "
-     "about 8 min, solo", True),
+     "PLUMBER 12 12/2: the town screen lets go of its sheets at once (U1, plant red). PLUMBER 13 12/4: a picture counted once per address; "
+     "the pages alive, not the documents (an SVG picture is a document); the town frees its pictures (U2, plant P3 red); five towns grow "
+     "what a phone carries at most 16 MB (L4); the iPhone budget JUDGED, every step at most 768 MB and the canvases 270 (B1). "
+     "records/BOHEMIA_PLUMBER_THIRTEEN_A_PICTURE_COUNTED_ONCE_12_4_26.md. about 8 min, solo", True),
+    ('THE NEW BUILDS, THE IPHONE\'S WAY', ['node', 'gates/the_new_builds_the_iphones_way_gate.js'],
+     "PLUMBER 13 gate, 12/4, VAMILY rule 507 and BESTIARY 6's 33 men on a phone's board (PLUMBER 11's walk, its judging half): one boot of "
+     "the demo upright, the CPU slowed 4x, the iPhone's count: six towns, the rain and a raft ride, twelve killers against a three-skull "
+     "band on AUTO at 4x to its end and home; every phase's canvases at most 256 MB and every live picture at most 768 MB (12/2: 290 and "
+     "941; 12/4: 253 and 643). records/BOHEMIA_PLUMBER_THIRTEEN_A_PICTURE_COUNTED_ONCE_12_4_26.md. about 6 min, solo", True),
     ('TWENTY FIGHTS HOLD MEMORY FLAT (UPRIGHT)', ['node', 'gates/twenty_fights_hold_memory_flat_gate.js', '--upright'],
      "PLUMBER 8 gate, 11/26, ask row 744 (BESTIARY 2: 'the page grows every fight until a phone would drop it', about 340 MB a fight; the "
      "brown town on his iPhone after long play), VAMILY rule 484(a) (Paolo 11/26 'it crashes going into a fight': 'twenty fights in a row "
@@ -11052,7 +11060,7 @@ def _drives_a_browser(path, depth):
 # CPU: the thing measured, not the measuring), so one side is about 540 s and the upright half with its plant about 640 s: inside the 600 s
 # cap with 10% to spare on one side and over it on the other. Cut to fit, it would no longer be the walk the rule names. So this one gate
 # file, and only it, gets 900 s; every other gate keeps GATE_CAP, and a hang here still dies at 900 s.
-_CAP_FOR = {'gates/twenty_fights_hold_memory_flat_gate.js': 900, 'gates/two_fights_and_ten_towns_gate.js': 720}
+_CAP_FOR = {'gates/twenty_fights_hold_memory_flat_gate.js': 900, 'gates/two_fights_and_ten_towns_gate.js': 720, 'gates/the_new_builds_the_iphones_way_gate.js': 720}
 
 
 def _cap(argv):

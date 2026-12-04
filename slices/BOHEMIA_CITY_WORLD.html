@@ -42500,7 +42500,7 @@ function loopOpenTown(t){
   try{ LOOP.arrived = { name: t.name, day: loopDay(), news: townNewSince(t.name) }; }catch(_e){ LOOP.arrived = null; }   /* UI SIX __THE_ROUND_READS__: what his map's plate said as he walked in, before the visit is written down */
   LOOP.open = t; try{ TOWN_EXIT = null; }catch(_e){}   /* CAMP __A_TOWN_IS_SAFE__: in the town, not at its door */
   try{ if(PHONE_LIT && mapNorm(PHONE_LIT.place) === mapNorm(t.name)){ PHONE_LIT = null; PHONE_LIT_PATH = null; } }catch(_e){}   /* he is there: the light did its job */
-  var f = loopFrame(); f.style.display = 'block';
+  var f = loopFrame(); f.style.display = 'block'; mapHold('place', true);   /* PLUMBER 13: the map under a place holds no idle sheet */
   try{ travelStop(); }catch(_e){}
   if(LOOP.ready) loopPostOpen();
   try{ saveNow('town:' + t.name); }catch(_e){}   /* __THE_SAVE_REMEMBERS__: a town reached */
@@ -42510,7 +42510,9 @@ function loopClose(){ if(LOOP.frame) LOOP.frame.style.display = 'none';
      not news on his map's plate (MEASURED: rest across a town's delivery day, leave, and its plate said NEW STOCK over the shelf he just
      stood at); the walk-in stamp (WORLD 19, loopOpenTown) is written again with the day he goes */
   try{ var __t = LOOP.open; if(__t && !__t.camp && __t.name && window.BohemiaHisMap && BohemiaHisMap.visitedSeen) BohemiaHisMap.visitedSeen(__t.name, loopDay(), [__t.x, __t.y]); }catch(_e){}
-  LOOP.open = null; try{ render(); }catch(_e){} }
+  LOOP.open = null;
+  try{ var lw = LOOP.frame && LOOP.frame.contentWindow; if(lw && lw.BohemiaSettlement && lw.BohemiaSettlement.letGo) lw.BohemiaSettlement.letGo(); }catch(_e){}   /* PLUMBER 13: the place lets go as it hides, before the map's redraw */
+  mapHold('place', false); try{ render(); }catch(_e){} }
 /* ==== __THE_CAMP__ (RUN TWO [the camp and the retinue], rule 151(d), Paolo 10/24: 'if you want time to speed along, there should
    be a camp button: wherever you're posted up you make a camp and upgrade your camp; depending on what tile you're on it shows up on
    that street tile, kind of like the settlement menu, with the cabin and all your members; and you can hire people to join you,
@@ -42593,7 +42595,7 @@ function campMake(){
   if (edge) { try{ loopOpenTown(edge); }catch(_e){} }   /* __A_TOWN_IS_SAFE__: on its edge, the town's own screen, never the street camp */
   else if (!inTown) {
     LOOP.open = { camp: true, name: 'YOUR CAMP', x: city.x | 0, y: city.y | 0 };
-    var f = loopFrame(); f.style.display = 'block';
+    var f = loopFrame(); f.style.display = 'block'; mapHold('place', true);
     if (LOOP.ready) campPost();
   }
   clearInterval(CAMP.timer); CAMP.timer = setInterval(campHour, 500);
@@ -42714,7 +42716,7 @@ function campHour(){
   }
   if (LOOP.fighting || MEET.up) { campBreak('contact'); return; }   /* an enemy reached the camp: the meet card */
   if (!CAMP.town && (!LOOP.frame || LOOP.frame.style.display !== 'block')) {   /* hidden by anything else: the camp stands, shown again */
-    try{ if (LOOP.frame) { LOOP.frame.style.display = 'block'; campPost(); } }catch(_e){}
+    try{ if (LOOP.frame) { LOOP.frame.style.display = 'block'; mapHold('place', true); campPost(); } }catch(_e){}
     window.__CAMP_SHOWN_AGAIN = (window.__CAMP_SHOWN_AGAIN | 0) + 1; return;
   }
   if (campSettingUp()) return;   /* MOTION 3 __THE_CAMP_IS_SET_UP_WHILE_HE_WATCHES__ (rule 444(a)): the clock stopped while his men set it up */
@@ -45445,13 +45447,39 @@ window.__mapSheetsLetGo = function(){
      module's release CLOSES every sheet (engine/bohemia_idles.js, a sheet let go is closed: its pixels go that moment, whoever still holds it), the
      frames cut from them are forgotten with them, and none is fetched while held; as the fight ends (__mapSheetsAgain) the next
      draw asks again, and a standing man shows his still until his idle sheet is in (under the way up). */
-  try { if (window.BohemiaIdles && BohemiaIdles.release) { MAP_IDLE_CV = {}; window.__IDLES_HELD = true; BohemiaIdles.release(); MAP_SHEETS_HELD.idles++; } } catch (_e) {}
+  if (mapHold('fight', true)) MAP_SHEETS_HELD.idles++;
   MAP_SHEETS_HELD.rel += n; return n;
 };
+/* THE MAP UNDER A SCREEN HOLDS NOTHING IT CAN MAKE AGAIN OFF THE THREAD (PLUMBER 13, 12/4/26, VAMILY rule 507, Paolo 12/1: '...and that
+   includes leaving in and out of cities too'). MEASURED (TWO FIGHTS AND TEN TOWNS and a fight's phases, the iPhone's count read once per
+   address): a town's screen covers the whole map, and under it the map still held its idle sheets, 99 to 164 MB of bitmaps nobody sees
+   (18 sheets of 2048 x 1510 on the worst start); the worst town visit read 817 MB of the 768 budget, right after a fight. And under a
+   fight the map held the land past the city at the glass's pixels with its margin (VBV.cv, 2490 x 3663, 35 MB), a worker's picture
+   asked again whenever it is missing: the fight's canvases read 246 to 282 MB of the iPhone's 256. NOW the map is held for two
+   reasons, a fight over it (__mapSheetsLetGo) and a place over it (a town, a camp: its screen shown, loopOpenTown and the camp's
+   door); the first reason lets go of the idle sheets (the idle module's release closes every one, the frames cut from them
+   forgotten, none fetched while held) and of the land past the city (emptied; vbViewDraw asks the worker again on the next draw that
+   needs it); the last reason gone (loopClose, __mapSheetsAgain), the next draw asks again: a standing man shows his still until his
+   sheet is in, the far land its bake until the sharp one lands, under LEAVE's shrink or the way home. The people sheets stay (the
+   crowd is there the moment he leaves), the ground and the land's bake too (the way home draws the live map once, at once).
+   window.__MAP_IDLES_KEEP_UNDER_A_PLACE: the old way under a place, TWO FIGHTS AND TEN TOWNS' plant P4. Returns true when this call
+   let the idles go. */
+var MAP_HOLD = { fight: false, place: false, letGo: 0, again: 0, viewGone: 0 };
+function mapHold(why, on){
+  if (why === 'place' && window.__MAP_IDLES_KEEP_UNDER_A_PLACE) return false;
+  var was = MAP_HOLD.fight || MAP_HOLD.place; MAP_HOLD[why] = !!on;
+  var now = MAP_HOLD.fight || MAP_HOLD.place; window.__IDLES_HELD = now;
+  if (was && !now) MAP_HOLD.again++;
+  if (!now || was) return false;
+  try { if (typeof VBV !== 'undefined' && VBV.cv) { VBV.cv.width = 0; VBV.cv.height = 0; VBV.cv = null; VBV.x = null; VBV.W = 0; VBV.H = 0; VBV.key = ''; MAP_HOLD.viewGone++; } } catch (_e) {}
+  try { if (window.BohemiaIdles && BohemiaIdles.release) { MAP_IDLE_CV = {}; BohemiaIdles.release(); MAP_HOLD.letGo++; return true; } } catch (_e) {}
+  return false;
+}
+window.MAP_HOLD = MAP_HOLD;
 window.__mapSheetsAgain = function(){
   if (!MAP_SHEETS_HELD.on) return 0;
   MAP_SHEETS_HELD.on = false; MAP_SHEETS_HELD.quiet = true;
-  window.__IDLES_HELD = false;   /* the map's idles, let go under the fight: the next draw asks for them again */
+  mapHold('fight', false);   /* the map's idles, let go under the fight: the next draw asks for them again (unless a place still covers the map) */
   var L = MAP_SHEETS_HELD.released; MAP_SHEETS_HELD.released = []; MAP_SHEETS_HELD.last = L;
   L.forEach(function(S){ try { S.__again = true; rigSheetLoad(S, S.__name); } catch (_e) {} });
   MAP_SHEETS_HELD.again += L.length;
@@ -49237,9 +49265,10 @@ function vbViewWant(ox, oy, M){
   if (!w || w.key !== k || w.ox !== ox || w.oy !== oy) VBV.want = { key: k, ox: ox, oy: oy, M: M, at: performance.now() };
   if (!VBV.timer) VBV.timer = setTimeout(vbViewTick, VB_VIEW_SETTLE_MS);
 }
+function vbViewHeld(){ return typeof MAP_HOLD !== 'undefined' && (MAP_HOLD.fight || MAP_HOLD.place); }   /* PLUMBER 13: a screen over the map; nothing painted for it */
 function vbViewTick(){
   VBV.timer = 0;
-  var w = VBV.want; if (!w) return;
+  var w = VBV.want; if (!w || vbViewHeld()) return;   /* held: asked again by the first draw after (vbViewDraw) */
   if (VBV.busy || performance.now() - w.at < VB_VIEW_SETTLE_MS) { VBV.timer = setTimeout(vbViewTick, VB_VIEW_SETTLE_MS); return; }
   if (w.key !== vbViewKey() || !VB.worker || VB.where !== 'worker' || VB.seed !== om.seed) return;   /* no worker, no sharp land: never on the main thread */
   VBV.want = null; VBV.busy = true; VBV.asks++; VBV.id++;
@@ -49249,6 +49278,7 @@ function vbViewTick(){
 function vbViewLand(r){
   VBV.busy = false;
   if (!r || r.miss) { VBV.misses++; return; }
+  if (vbViewHeld()) return;   /* PLUMBER 13: landed under a screen (painted before the hold): never kept there */
   if (r.key !== vbViewKey()) { if (VBV.want) vbViewTick(); return; }   /* the camera moved while it was painted */
   if (!VBV.cv) VBV.cv = document.createElement('canvas');
   var lay = VBV.cv;   /* the sharp layer's own canvas, not #cv: sized here once per size, and the size kept, never read back */

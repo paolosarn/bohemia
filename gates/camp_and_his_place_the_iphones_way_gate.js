@@ -37,8 +37,10 @@ const ok = (n, c, w) => { if (c) pass++; else fail++; console.log((c ? '  ok   '
 const REST_PLUS_MB = 24;
 /* B1 THE RATCHET (11/28, the first readings): after both screens and a collection the map holds 78 to 99 MB more than at the start (six
    runs, both ways), all of it the hidden settlement screen's (its glass, a draw canvas, his place's picture held by something past the
-   let-go, his walkers' sheets, idles; ask row 799); the holders are printed every run. It may only come down */
-const BACK_PLUS_MB = 104;
+   let-go, his walkers' sheets, idles; ask row 799); the holders are printed every run. It may only come down.
+   PULLED DOWN 12/4 (PLUMBER 13, rule 507): the hidden settlement screen now frees its pictures and empties its glass when put away
+   (engine/bohemia_let_go.js, townLetGo), and the map under a place holds no idle sheet: +3 MB upright, +14 sideways (one run each) */
+const BACK_PLUS_MB = 24;
 
 async function walk(side) {
   const tag = side ? 'sideways' : 'upright';
@@ -112,7 +114,7 @@ async function walk(side) {
     const hAll = most(HK, 'sum'), hCv = most(HK, 'cv');
     ok(t + ': H2 THE IPHONE BUDGET AT HIS PLACE: every live picture into, at and out of his place at most ' + IC.BUDGET_ALL_MB + ' MB, the canvases at most ' + IC.BUDGET_CANVAS_MB + ' MB', hAll > 0 && hAll <= IC.BUDGET_ALL_MB && hCv <= IC.BUDGET_CANVAS_MB, hAll + ' MB, canvases ' + hCv + ' MB');
     ok(t + ': H3 his place left: back on the map the canvases at most the map\'s own before it + ' + REST_PLUS_MB + ' MB', !!(R.map1 && R.map2 && R.map2.cv <= R.map1.cv + REST_PLUS_MB), (R.map1 && R.map1.cv) + ' -> ' + (R.map2 && R.map2.cv) + ' MB');
-    ok(t + ': B1 THE RATCHET: back on the map after both, after a collection, every live picture at most the map\'s own at the start + ' + BACK_PLUS_MB + ' MB (78 to 99 measured, the settlement screen\'s, ask row 799; only down)', !!(R.map0 && R.map3 && R.map3.all <= R.map0.all + BACK_PLUS_MB) && R.crashed === 0, (R.map0 && R.map0.all) + ' -> ' + (R.map3 && R.map3.all) + ' MB; crashes ' + R.crashed);
+    ok(t + ': B1 THE RATCHET: back on the map after both, after a collection, every live picture at most the map\'s own at the start + ' + BACK_PLUS_MB + ' MB (78 to 99 measured 11/28, 3 and 14 on 12/4 after the town frees what it drew; the settlement screen\'s, ask row 799; only down)', !!(R.map0 && R.map3 && R.map3.all <= R.map0.all + BACK_PLUS_MB) && R.crashed === 0, (R.map0 && R.map0.all) + ' -> ' + (R.map3 && R.map3.all) + ' MB; crashes ' + R.crashed);
   }
   console.log('\nCAMP AND HIS PLACE THE IPHONE\'S WAY: ' + pass + ' passed, ' + fail + ' failed');
   process.exit(fail ? 1 : 0);
