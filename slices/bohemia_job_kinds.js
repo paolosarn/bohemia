@@ -1830,7 +1830,9 @@
   function beastMeta(look) { var D = jdb(), key = beastSheet(look), m = D && D.rig && D.rig.looks && D.rig.looks[key]; return m ? { file: 'fight_rig/' + m.file, w: m.w, h: m.h, foot: m.foot, k: beastK(D, key) } : null; }
   var SHEET_DIRS = ['S', 'SE', 'E', 'NE', 'N', 'NW', 'W', 'SW'];
   function beastImg(look) {
-    var m = beastMeta(look); if (!m) return null; var im = BEAST[m.file];
+    var m = beastMeta(look); if (!m) return null; var im = BEAST[m.file], SH = root.BohemiaSheets;
+    /* __THE_SHEET_SHIPS_ONCE__ (PLUMBER 14 12/4, rule 512): the beast's sheet is read as its atlas (slices/bohemia_sheets.js, a handle) */
+    if (SH) { if (!im) im = BEAST[m.file] = SH.ask(m.file, function () { try { render(); } catch (e) {} }); return im.img || null; }
     if (!im) { im = BEAST[m.file] = new Image(); im.onload = function () { try { render(); } catch (e) {} }; im.src = m.file; }
     return im.complete && im.naturalWidth ? im : null;
   }
@@ -1841,7 +1843,8 @@
     var w = m.w * s, h = m.h * s;
     g.fillStyle = 'rgba(10,8,6,0.4)'; g.beginPath(); g.ellipse(sx, footY, w * 0.26, w * 0.07, 0, 0, 7); g.fill();
     var sm = g.imageSmoothingEnabled; g.imageSmoothingEnabled = false;
-    g.drawImage(im, frame * m.w, row * m.h, m.w, m.h, Math.round(sx - m.foot[0] * s), Math.round(footY - m.foot[1] * s), w, h);
+    if (root.BohemiaSheets) root.BohemiaSheets.draw(g, im, frame * m.w, row * m.h, m.w, m.h, Math.round(sx - m.foot[0] * s), Math.round(footY - m.foot[1] * s), w, h);
+    else g.drawImage(im, frame * m.w, row * m.h, m.w, m.h, Math.round(sx - m.foot[0] * s), Math.round(footY - m.foot[1] * s), w, h);
     g.imageSmoothingEnabled = sm;
     try { MAP_DREW.beasts = (MAP_DREW.beasts | 0) + 1; } catch (e) {}
     return true;

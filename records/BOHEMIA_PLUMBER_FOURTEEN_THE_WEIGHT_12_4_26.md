@@ -12,7 +12,7 @@ suite, no browser, about 20 s). MB means 1,048,576 bytes everywhere below.
 
 | what | what it counts | warning | RED LINE (the gate refuses) | breaks at | today |
 |---|---|---|---|---|---|
-| THE SITE | every file GitHub Pages must hold (the publish list, before the deploy's PNG squeeze) | 840 MB | **870 MB** | 900 MB (PAGES PUBLISH; GitHub refuses past 1 GB) | **858.0 MB** |
+| THE SITE | every file GitHub Pages must hold (the publish list, before the deploy's PNG squeeze) | 840 MB | **870 MB** | 900 MB (PAGES PUBLISH; GitHub refuses past 1 GB) | **785.8 MB** (858.0 before round three, 3c) |
 | THE DOOR | every byte a stranger's phone pulls before NEW GAME lights, on the demo, at the wire, the code as the deploy builds it | | **9.6 MB today (a ratchet), then 9 MB** | 10 MB is rule 512's budget | **9.1 MB** |
 | THE MEMORY | a whole session (PLUMBER THIRTEEN's, not held here) | | | about 400 MB, a cheap 4 GB laptop's tab | 763 of 768 on an iPhone, 12/2 |
 
@@ -137,6 +137,56 @@ the list, the bigger number, on purpose.
 
 THE NEXT CUT FOR THE DOOR: RUN's old 2-D street banks (1.9 MB, section 3), which would put it near 7.2 MB; then the ratchet comes to 9.
 
+## 3c. ROUND THREE (PLUMBER 14 B): THE SHEET SHIPS ONCE (the site 857.4 -> 785.8 MB)
+
+MEASURED FIRST (main 52bceb697): THE WEIGHT 7/0 with THE SITE at 857.4 MB, 12.6 MB under its 870 line and past its 840 warning, with
+COOK EIGHT's 112 town pictures just in and the lanes still drawing. The biggest lever on the list (section 2): every look and gun sheet
+of the fight shipped TWICE, whole (slices/fight_rig/<name>.webp, 72.3 MB) and as its atlas (slices/fight_rig/packed/, 70.7 MB: the same
+pixels cut to the box they fill, RUN 10/25, two clear pixels between cells). 264 sheets, all 264 atlases fresh.
+
+WHO READ A WHOLE SHEET (every published code file that names fight_rig, comments read): the fight (its own PackedSheet reader since
+10/25; the whole sheet only for its size, one HEAD) and NINE places that drew a whole sheet: the town's leader and its hires
+(BOHEMIA_SETTLEMENT_SCREEN.html), the scavenge's men (BOHEMIA_SCAVENGE.html), the pit's foes (bohemia_arena_town.js), the camp's dog
+(bohemia_camp_look.js, the fall frame when the dog at rest is missing), the map's beasts and their kills (bohemia_job_kinds.js,
+bohemia_carcass.js). Already on atlases: the map's robot (CITY_WORLD), the aftermath (its own reader). Not packed, still whole: the
+face strips, the staff carts, the map's caravans (no atlas is cut for them).
+
+BUILT:
+- ONE READER: slices/bohemia_sheets.js (BohemiaSheets: ask/load/draw/region/release). Its PackedSheet has the fight's shape (either side
+  draws the other's). draw() reads cells through the table; ONE CELL SCALED is drawn from that cell's own box (kept, 12 a sheet), the same
+  source rectangle the whole sheet was drawn with, so the browser's own sums are the sheet's (piece by piece from the atlas left 1,129
+  edge pixels different scaled with smoothing off; from the box, 0). region() hands a pixel reader (the armour's anchor) the cell's box.
+- THE NINE PLACES read it: the leader and the hires (handles; the night copy is made over the atlas, a sixth of the pixels, the same sums
+  a pixel; let go when the town is put away, PLUMBER 13's rule), the scavenge's cut, the pit's cut, the dog, the map's beasts, the kills.
+- THE PUBLISH LIST (tools/bohemia_publish_list.js): fightFresh() (the index's bytes = the sheet's, the table says the same, the atlas is
+  there) and a DEAD_KINDS line for slices/fight_rig: a fresh sheet does not ship whole; a sheet re-rendered and not re-cut ships whole and
+  is drawn whole. Its TELL: a picture's address set to a built fight_rig/ name outside the reader (the atlas, the carts' and caravans'
+  loaders excepted); PAGES PUBLISH plants it (caught) and plants three right ones (passed): 31/0.
+- THE SITE ASKS NOTHING: the deploy's copy of the atlas index carries site.whole, the sheets that ship whole (siteCopy, written by
+  --copy; today none). On the site both readers use it and ask no size (the fight asked one HEAD a sheet, about 30 a fight; with the
+  whole sheets gone those would have been 404s on every phone, the thing CHARACTER 7 took off the map 12/2). From the repo the size is
+  asked as before, and a server with no whole sheet (a 404) means the atlas. The driver (opts.stripped / BOHEMIA_SERVE_STRIPPED=1) and
+  THE SITE SERVES WHAT THE GAME LOADS serve the stamped index as the deploy writes it.
+- A HIRE'S STILL IS NOT ASKED AGAIN (found by the probe below): a drawn card re-asked its sheet every other frame once the hall let the
+  sheet go, 3,226 loads in a minute with the idles held off (each a decode); now 27. And a body in before its gun was drawn once without
+  the gun and never again (one card of fifteen, the order on the line): the still's key now says whether the gun is on it.
+
+PROVED, THE SAME PIXELS (the repo, whole sheets there, and the site, only the list, its stamped index):
+- 150 sheets (every third look and its gun), 1,200 cells each way, 230 million pixels: a cell 1:1 0 different; scaled with smoothing off
+  0; the armour reader's box 0; the night copy 0. Scaled WITH smoothing (no screen here draws a fight sheet that way) 21,013 edge pixels:
+  the whole sheet borrowing its neighbour cell's edge, which the atlas has not got. On the site: 0 size asks, 0 whole sheets asked.
+- THE REAL TOWN SCREEN (three halls, the idles held off so every card takes the fight sheet): the old way (window.__SHEETS_WHOLE_ONLY)
+  against the site: 15 of 15 hire cards the same, 0 bytes apart; 27 loads each way; on the site 20 atlases asked, 0 whole sheets, 0
+  size asks, nothing off the list.
+- THE SITE SERVES WHAT THE GAME LOADS --loop 3/0 (THE WHOLE LOOP PLAYS 11/0: a fight, its end, a town, a save, a reload; 1,202 files,
+  none off the list) and --quick 5/0 (the 18 tabs, 229 VOTE cards, all 100 pages alone: none off the list).
+
+MEMORY (PLUMBER FIFTEEN's, not held here): each of the nine places now decodes a sheet's atlas, not the sheet: 5,228 MB of the 264 sheets
+decoded against 1,088 MB of their atlases (the packer's own totals), about a fifth.
+
+NEXT FOR THE SITE: the face strips (faces*.webp, 0.5 MB) and the carts (0.7 MB) are not packed; small. The biggest whole folders now:
+rig_idles 77.8, slices/vote 73.2, fight_ground 72.3, fight_rig 75.4 (the atlases), character 41.5, rig_hold 40.4 (section 2's table).
+
 ## 4. THE GATE
 
 `gates/the_weight_gate.js` (THE WEIGHT, in the suite beside PAGES PUBLISH; no browser):
@@ -169,3 +219,10 @@ stripped code: TWO FIGHTS AND TEN TOWNS 14/0. PAGES PUBLISH 30/0, DEMO BUILD 25/
 GAME is a stranger on a cheap phone waiting, and a site past 1 GB is a link that stops updating]
 [analog horror: the valley comes up first and the rest arrives while you are already in it, the way a dead station
 fills in one channel at a time]
+
+ROUND THREE (PLUMBER 14 B, BUILD 12/4zzn THE SHEET SHIPS ONCE): PAGES PUBLISH 31/0 (the new tell planted: caught, and three right ones
+passed); THE WEIGHT 7/0 (the site 785.8 MB, 84 MB under its line); THE SHEETS ARE PACKED 4/0 (264 fresh); THE SITE SERVES WHAT THE GAME
+LOADS --loop 3/0 and --quick 5/0; THE HIRE SHOWS THE WHOLE MAN 10/0; THE DOG BY THE FIRE 11/0; EVERY JOB KIND 36/1 (H2 the packs drawn as
+the fight's own beasts: ok; F5 'PAID nothing' named in the handoff with main's own reading); THE ARENA 32/5 and SCAVENGE IS THE RHYTHM 41/1
+the same on untouched main (the arena's E2 D1 F3 F4 F5; scavenge a timing leg that moves between runs: B5 here, P5 on main); DEMO BUILD
+re-cut. Probes: /tmp scratchpad probe_same_pixels.js, probe_town_same.js (their numbers above). Card: tools/bohemia_the_sheet_ships_once_card.py.

@@ -67,6 +67,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#2a2219;touch-action:n
 </div>
 <script src="../engine/bohemia_dial.js"></script>
 <script src="bohemia_scavenge_game.js"></script>
+<script src="bohemia_sheets.js"></script>  <!-- PLUMBER 14 12/4 __THE_SHEET_SHIPS_ONCE__ (rule 512): his men from their fight sheets' atlases -->
 <script>
 (function () {
   'use strict';
@@ -242,9 +243,10 @@ html,body{margin:0;height:100%;overflow:hidden;background:#2a2219;touch-action:n
     }).catch(function (e) { S.err = String(e && e.message || e); S.phase = 'failed'; finish('the board did not come'); return S.state(); });
   };
   /* a man's sheet, and his standing poses cut out the moment it is in (one sheet a task: never a slow frame in the play) */
-  function sheet(file) { if (S.sheets[file]) return S.sheets[file]; var im = new Image();
-    im.onload = function () { try { S.men.forEach(function (m) { if (m.file === file) precut(m, [m.dir], [0, CLIP.walk[0], CLIP.walk[3]]); }); } catch (e) {} };
-    im.src = 'fight_rig/' + file; S.sheets[file] = im; return im; }
+  /* __THE_SHEET_SHIPS_ONCE__ (PLUMBER 14 12/4, rule 512): the sheet is read as its atlas (slices/bohemia_sheets.js), a handle: .img once in */
+  function sheet(file) { if (S.sheets[file]) return S.sheets[file];
+    var h = S.sheets[file] = BohemiaSheets.ask('fight_rig/' + file, function () { try { S.men.forEach(function (m) { if (m.file === file) precut(m, [m.dir], [0, CLIP.walk[0], CLIP.walk[3]]); }); } catch (e) {} });
+    return h; }
   function precut(m, dirs, cols) { dirs.forEach(function (d) { cols.forEach(function (c) { cel(m, c, d); }); }); }
 
   /* ------------------------------------------------------------------ the plate (the phone's frame says SCAVENGE) */
@@ -596,9 +598,9 @@ html,body{margin:0;height:100%;overflow:hidden;background:#2a2219;touch-action:n
      his own pixels, at the glass's own pixel size, and a frame copies that one for one. */
   function cel(m, col, dir) {
     var key = m.file + '|' + col + '|' + dir, c = S.cels[key]; if (c !== undefined) return c;
-    var im = S.sheets[m.file]; if (!im || !im.complete || !im.naturalWidth) return null;
+    var hs = S.sheets[m.file], im = hs && hs.img; if (!im) return null;
     var w = m.w || 144, h = m.h || 161, t = S.celT || (S.celT = document.createElement('canvas')); t.width = w; t.height = h;
-    var x = t.getContext('2d', { willReadFrequently: true }); x.clearRect(0, 0, w, h); x.drawImage(im, col * w, dir * h, w, h, 0, 0, w, h);
+    var x = t.getContext('2d', { willReadFrequently: true }); x.clearRect(0, 0, w, h); BohemiaSheets.draw(x, im, col * w, dir * h, w, h, 0, 0, w, h);
     var d = x.getImageData(0, 0, w, h).data, x0 = w, y0 = h, x1 = -1, y1 = -1;
     for (var yy = 0; yy < h; yy++) for (var xx = 0; xx < w; xx++) if (d[(yy * w + xx) * 4 + 3] > 8) { if (xx < x0) x0 = xx; if (xx > x1) x1 = xx; if (yy < y0) y0 = yy; if (yy > y1) y1 = yy; }
     if (x1 < x0) return (S.cels[key] = null);

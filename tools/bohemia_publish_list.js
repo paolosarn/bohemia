@@ -75,6 +75,34 @@ const NOT_LOADED = new Set(['slices/BOHEMIA_RUN_CURRENT.html', 'slices/BOHEMIA_V
    every loader that builds names in its folder, and a TELL: the text that would appear in a published code file the day one starts
    building that kind. gates/pages_publish_gate.js reads every published code file for each tell, and a hit is red (so a loader
    that starts asking for one of these files cannot ship a 404). A file a published text names EXACTLY is still published (rule 2). */
+/* THE SHEET SHIPS ONCE (PLUMBER 14 B, 12/4/26, rule 512(c)): which of the fight's look and gun sheets have a FRESH atlas: the packer's
+   index (slices/fight_rig/packed/index.json, tools/bohemia_run_the_sheets_packed.py) says the bytes it was cut from, the sheet on the
+   disk has those bytes, its table says the same and its atlas is there. One answer for the list (PACKED_WHOLE, below: a fresh sheet does
+   not ship whole) and for the site's own copy of the index (siteCopy: the published index says which sheets ship whole, so the game on
+   the site asks nothing; run from the repo, it asks each sheet's size as it always has) */
+const FIGHT_IX = 'slices/fight_rig/packed/index.json';
+function fightFresh() {
+  const fresh = [], stale = [];
+  let ix = {}; try { ix = JSON.parse(fs.readFileSync(path.join(ROOT, FIGHT_IX), 'utf8')).sheets || {}; } catch (e) {}
+  for (const n in ix) {
+    let ok = false;
+    try { const m = JSON.parse(fs.readFileSync(path.join(ROOT, 'slices/fight_rig/packed', n.replace(/\.[a-z]+$/i, '') + '.json'), 'utf8'));
+      ok = fs.statSync(path.join(ROOT, 'slices/fight_rig', n)).size === ix[n].bytes && m.bytes === ix[n].bytes && !!m.atlas && fs.existsSync(path.join(ROOT, 'slices/fight_rig/packed', m.atlas)); } catch (e) {}
+    (ok ? fresh : stale).push(n);
+  }
+  return { fresh: fresh.sort(), stale: stale.sort() };
+}
+/* a file the deploy publishes CHANGED (the copy and every server that plays the site as the deploy builds it read this): the fight's
+   atlas index carries 'site', the sheets that ship whole on the site (their atlas is stale) and so are drawn whole; every other sheet
+   in the index is drawn from its atlas with nothing asked. null: the file is copied as it is */
+function siteCopy(rel) {
+  if (rel !== FIGHT_IX) return null;
+  let j; try { j = JSON.parse(fs.readFileSync(path.join(ROOT, rel), 'utf8')); } catch (e) { return null; }
+  const F = fightFresh();
+  j.site = { _what: "THE SHEET SHIPS ONCE (tools/bohemia_publish_list.js siteCopy, written by the deploy, never in the repo): on the published site a sheet listed in 'whole' ships whole (its atlas is stale) and is drawn whole; every other sheet in this index ships as its atlas only, and is drawn from it with no size asked",
+    whole: F.stale };
+  return JSON.stringify(j);
+}
 const DEAD_KINDS = [
   { dir: 'records/target/character/barber', kind: /\/(rig|portrait)\.json$/, tell: /(^|[^\w.])(rig|portrait)\.json/,
     why: "the build's sidecars: its four loaders build only <look>/face/<key>_<64|128>.png (engine/bohemia_crew_faces.js), <look>/rig_<turn>.png (engine/bohemia_rig_bodies.js) and <look>/rig_portrait_S.png (engine/bohemia_main_man.js); engine/bohemia_people_mix.js names the folder in a src note" },
@@ -164,6 +192,24 @@ const DEAD_KINDS = [
      future (the tell), the publish gate is red before a deploy can 404 it. */
   { dir: 'slices/fight_ground', kind: /_(raided|reclaimed)\.webp$/, tell: /\bfutures\b|_raided\b|_reclaimed\b|['"`]_(raided|reclaimed)['"`]/,
     why: "the fight blocks' act-two and act-three futures (reclaimed, raided): listed by fight_ground.json's futures key, which no published code reads; one act (rule 510)" },
+  /* PLUMBER 14 B, 12/4/26 (rule 512(c), SMALL, LIGHT, ANYWHERE; THE WEIGHT: the site 857 MB of its 870 line, lanes still adding art):
+     THE SHEET SHIPS ONCE (PACKED_WHOLE). Every look and gun sheet of the fight ships twice: whole (slices/fight_rig/<name>.webp, 72.3 MB)
+     and as its atlas (slices/fight_rig/packed/, 70.7 MB: the same pixels cut to the box they fill, RUN 10/25). The fight draws the atlas;
+     every other screen that drew a whole sheet now reads it through one reader (slices/bohemia_sheets.js: the town's leader and hires,
+     the scavenge, the pit's foes, the camp's dog, the map's beasts and their kills). Both readers use an atlas only when it was cut from
+     the sheet on the server now (its byte size, one HEAD) or the server has no whole sheet (a 404). So a sheet whose atlas is FRESH (the
+     index's bytes equal the sheet's, its table says the same, its atlas is there) does not ship whole; one re-rendered and not re-cut
+     ships whole and is drawn whole, as before. A page that names one exactly still publishes it (rule 2). THE TELL: a published page
+     that sets a picture's address to a built fight_rig/ name outside the reader (not an atlas; not the staff carts' and the map's
+     caravans' loaders, for which no atlas is cut) */
+  { dir: 'slices/fight_rig', kind: (function () {
+      const fresh = new Set(fightFresh().fresh.map(n => 'slices/fight_rig/' + n));
+      return { test: (f) => fresh.has(f), toString: () => 'a fight sheet with a fresh atlas (' + fresh.size + ')', size: fresh.size };
+    })(), tell: { test: (t) => {
+      const RE = /^.*\.src\s*=\s*[^;\n]*['"`]fight_rig\/['"`]\s*\)?\s*\+.*$/gm; let m;
+      while ((m = RE.exec(String(t)))) if (!/fight_rig\/packed\/|fight_rig\/(map_caravan_|staff_cart)|function (campCartIm|mapCampIm)\b/.test(m[0])) return true;
+      return false; }, toString: () => "a picture's address set to a built 'fight_rig/' name outside slices/bohemia_sheets.js" },
+    why: "the fight's look and gun sheets whose atlas is fresh: every screen draws them from slices/fight_rig/packed (the fight's own reader, slices/bohemia_sheets.js for the rest) and reads a missing whole sheet as the atlas being fresh" },
   { dir: 'records/target/home_settlement', kind: (function () {   /* a still a card the VOTE tab can still draw is never one of these */
       const shown = new Set();
       try { (shownCards(fs.readFileSync(path.join(ROOT, REGISTRY), 'utf8')) || []).forEach(it => ['src', 'first'].forEach(k => { const v = it.show && it.show[k]; if (v) shown.add(path.posix.normalize(path.posix.join('slices', v))); })); } catch (e) {}
@@ -299,7 +345,7 @@ function compute() {
   return { files, size, why, whole: [...whole.keys()].sort(), weak, folders, total: all.length };
 }
 
-module.exports = { ROOTS, ENTRIES, REGISTRY, NOT_LOADED, DEAD_KINDS, NOT_WHOLE, compute, shownCards };
+module.exports = { ROOTS, ENTRIES, REGISTRY, NOT_LOADED, DEAD_KINDS, NOT_WHOLE, compute, shownCards, fightFresh, siteCopy, FIGHT_IX };
 
 if (require.main === module) {
   const a = process.argv.slice(2);
@@ -319,7 +365,8 @@ if (require.main === module) {
     for (const f of r.files) {
       const to = path.join(out, f);
       fs.mkdirSync(path.dirname(to), { recursive: true });
-      fs.copyFileSync(path.join(ROOT, f), to);
+      const changed = siteCopy(f);   /* THE SHEET SHIPS ONCE: the site's copy of the fight's atlas index says which sheets ship whole */
+      if (changed !== null) fs.writeFileSync(to, changed); else fs.copyFileSync(path.join(ROOT, f), to);
       n++;
     }
     console.log('THE PUBLISH LIST: copied ' + n + ' files, ' + MB(r.size) + ' MB, of ' + r.total + ' under ' + ROOTS.join(' ') + ' into ' + out);

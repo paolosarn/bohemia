@@ -668,7 +668,12 @@
         if (R) { DOG.row = { id: id, name: dogs[id].name, owner: m.name || '', look: key, R: R, rest: (DOG.rest && DOG.rest.looks[key]) || null }; break; } } }
     return DOG.row;
   }
-  function dogIm(file, dir) { var im = DOG.im[file]; if (!im) { im = DOG.im[file] = new Image(); im.src = (dir || 'fight_rig/') + file; } return im.complete && im.naturalWidth ? im : null; }
+  /* __THE_SHEET_SHIPS_ONCE__ (PLUMBER 14 12/4, rule 512): the fight's own sheet is read as its atlas (slices/bohemia_sheets.js, a handle);
+     the dog at rest (camp_dog/) is its own picture */
+  function dogIm(file, dir) {
+    var SH = root.BohemiaSheets, fight = !dir || dir === 'fight_rig/', im = DOG.im[file];
+    if (fight) { if (!SH) return null; if (!im) im = DOG.im[file] = SH.ask('fight_rig/' + file); return im.img || null; }
+    if (!im) { im = DOG.im[file] = new Image(); im.src = dir + file; } return im.complete && im.naturalWidth ? im : null; }
   /* what the dog at rest is doing now: by day 'lie' (the head up, its two keys a turn of the head every 5 s); at night 'rest' (asleep,
      the tail's two keys every 7 s), the head lifted ('lie') for 3 s of every 23 (a dog wakes at a sound and settles again) */
   function dogPose(dg, now, night) {
@@ -697,7 +702,8 @@
     cx.save(); cx.imageSmoothingEnabled = false;
     cx.fillStyle = 'rgba(0,0,0,.22)'; cx.beginPath(); cx.ellipse(fx, fy - 1, 24 * z0, 6 * z0, 0, 0, 7); cx.fill();
     cx.translate(fx, fy); if (sp.mirror) cx.scale(-1, 1); cx.scale(1, br);
-    cx.drawImage(src, col * R.w, row * R.h, R.w, R.h, Math.round(-R.foot[0] * z0), Math.round(-R.foot[1] * z0), Math.round(R.w * z0), Math.round(R.h * z0));
+    if (root.BohemiaSheets) root.BohemiaSheets.draw(cx, src, col * R.w, row * R.h, R.w, R.h, Math.round(-R.foot[0] * z0), Math.round(-R.foot[1] * z0), Math.round(R.w * z0), Math.round(R.h * z0));
+    else cx.drawImage(src, col * R.w, row * R.h, R.w, R.h, Math.round(-R.foot[0] * z0), Math.round(-R.foot[1] * z0), Math.round(R.w * z0), Math.round(R.h * z0));
     cx.restore();
     K.dogShown = { id: dg.id, owner: dg.owner, x: Math.round(fx), y: Math.round(fy), sx: Math.round(sp.x), sy: Math.round(sp.y), manH: Math.round(ctx.personH), frame: col, row: row, mirror: !!sp.mirror, night: !!(K.st && K.st.night), at: now,
                    sheet: rim ? 'rest' : 'fall', clip: ps ? ps.clip : 'fall', h: Math.round(R.h * z0) };

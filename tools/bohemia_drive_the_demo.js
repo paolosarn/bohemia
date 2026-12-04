@@ -160,6 +160,20 @@ function strippedCopy(f) {
   } catch (e) { return f; }
 }
 
+/* PLUMBER 14 B, 12/4 (rule 512(c)): a file the deploy publishes changed (tools/bohemia_publish_list.js siteCopy), written once a run to
+   a file named by its content; the source's own path when the deploy copies it as it is */
+const SITE_COPIED = {};
+function siteCopied(rel, f) {
+  try {
+    if (rel !== 'slices/fight_rig/packed/index.json') return f;
+    if (SITE_COPIED[rel]) return SITE_COPIED[rel];
+    const c = require(path.join(__dirname, 'bohemia_publish_list.js')).siteCopy(rel); if (c === null) return f;
+    const dir = path.join(require('os').tmpdir(), 'bohemia_site_copies'), out = path.join(dir, require('crypto').createHash('sha1').update(c).digest('hex') + path.extname(f));
+    if (!fs.existsSync(out)) { fs.mkdirSync(dir, { recursive: true }); const tmp = out + '.' + process.pid; fs.writeFileSync(tmp, c); fs.renameSync(tmp, out); }
+    return (SITE_COPIED[rel] = out);
+  } catch (e) { return f; }
+}
+
 async function open(opts) {
   opts = opts || {};
   const strange = Object.keys(opts).filter(k => KNOWN_OPTS.indexOf(k) < 0);
@@ -211,6 +225,9 @@ async function open(opts) {
        comments stripped (tools/bohemia_strip_comments.js, the same tree or as copied), from a disk cache keyed by the file's size and
        time; so a reading of the first download, or a gate that plays the game, meets what the live site sends. Off unless asked. */
     if ((opts.stripped || process.env.BOHEMIA_SERVE_STRIPPED === '1') && !serve[u] && /\.(m?js|html?)$/i.test(f)) f = strippedCopy(f);
+    /* PLUMBER 14 B, 12/4 (rule 512(c), THE SHEET SHIPS ONCE): the deploy publishes the fight's atlas index CHANGED (it says which sheets
+       ship whole; tools/bohemia_publish_list.js siteCopy), so a server playing the site as the deploy builds it serves that copy too */
+    if ((opts.stripped || process.env.BOHEMIA_SERVE_STRIPPED === '1') && !serve[u]) f = siteCopied(u.replace(/^\//, ''), f);
     const head = { 'Content-Type': MIME[path.extname(f)] || 'application/octet-stream' };
     if (opts.pages) {
       const st = fs.statSync(f), tag = '"' + st.size.toString(16) + '-' + Math.floor(st.mtimeMs).toString(16) + '"';

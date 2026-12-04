@@ -183,9 +183,13 @@ ok('the VOTE tab\'s registry and sort are published', shipped('records/target/BO
   for (const d of nw) for (const f of hitsOf(wholeTell(d), CODE_FILES)) bad.push(d + ' (whole) <- ' + f);
   ok('rule 6: no published code builds a kind of file the list leaves out (' + dk.length + ' kinds, ' + nw.length + ' folders not whole, ' + CODE_FILES.length + ' code files read)' + (bad.length ? ' — ' + bad.slice(0, 3).join(' | ') : ''), dk.length > 0 && bad.length === 0);
   const PLANT = [['p.js', "img.src = BARBER + look + '/rig_portrait_' + turn + '.png';"], ['q.js', "fetch(dir + '/rig.json')"], ['r.js', "u = BASE + look + '/raw_portrait_S.png'"],
-    ['s.js', "im.src = '../records/target/animation/' + k + '.webp'"], ['t.html', "f.src = 'settlement_people/' + id + '.webp'"]];
+    ['s.js', "im.src = '../records/target/animation/' + k + '.webp'"], ['t.html', "f.src = 'settlement_people/' + id + '.webp'"],
+    ['u.js', "var im = new Image(); im.src = 'fight_rig/' + L.file;"]];   /* PLUMBER 14 B 12/4: a whole fight sheet asked outside the atlas reader */
   const caught = PLANT.filter(([, t]) => dk.some(k => k.tell.test(t)) || nw.some(d => wholeTell(d).test(t))).length;
-  ok('rule 6 PLANTED: five pages that build those names (a side portrait, a sidecar, a raw portrait, an animation shot, a flat sheet) are each caught (' + caught + ' of 5)', caught === 5);
+  ok('rule 6 PLANTED: six pages that build those names (a side portrait, a sidecar, a raw portrait, an animation shot, a flat sheet, a whole fight sheet outside the atlas reader) are each caught (' + caught + ' of 6)', caught === 6);
+  { const pass = ["im.src = pk ? 'fight_rig/packed/' + pk.atlas : 'fight_rig/' + m.file;", "h = BohemiaSheets.ask('fight_rig/' + L.file);", "im.src = 'fight_rig/' + j.kinds.wagon.file; /* fight_rig/map_caravan_wagon.json */"];
+    const fight = dk.find(k => k.dir === 'slices/fight_rig'), wrong = fight ? pass.filter(t => fight.tell.test(t)) : pass;
+    ok('rule 6 PLANTED: the fight sheets\' tell passes the atlas, the reader and a caravan (' + (pass.length - wrong.length) + ' of ' + pass.length + ' pass)', wrong.length === 0); }
 }
 
 // ---- 4: the ONE-LINK LAW's own page is in the published set ------------------------

@@ -60,16 +60,19 @@
     var c = document.createElement('canvas'), dpr = window.devicePixelRatio || 1; c.width = Math.round(px * dpr); c.height = Math.round(px * dpr);
     c.style.width = px + 'px'; c.style.height = px + 'px'; c.className = 'ar-body';
     var lk = look(id); if(!lk) return c;
-    var im = img('fight_rig/' + lk[0] + '.webp'), cols = lk[1];
-    /* the cell is cut to the body inside it (the rig leaves room round a man for his swing), then fit to the box */
-    function paint(){ var x = c.getContext('2d'), cw = Math.floor(im.naturalWidth / cols), ch = Math.floor(im.naturalHeight / 8);
-      var t = document.createElement('canvas'); t.width = cw; t.height = ch; var tx = t.getContext('2d'); tx.drawImage(im, 0, ch, cw, ch, 0, 0, cw, ch);
+    var SH = window.BohemiaSheets, cols = lk[1];
+    /* the cell is cut to the body inside it (the rig leaves room round a man for his swing), then fit to the box. __THE_SHEET_SHIPS_ONCE__
+       (PLUMBER 14 12/4, rule 512): the foe's sheet is read as its atlas (slices/bohemia_sheets.js), the same cell */
+    function paint(im){ var x = c.getContext('2d'), cw = Math.floor((im.naturalWidth || im.width) / cols), ch = Math.floor((im.naturalHeight || im.height) / 8);
+      var t = document.createElement('canvas'); t.width = cw; t.height = ch; var tx = t.getContext('2d'); if(SH) SH.draw(tx, im, 0, ch, cw, ch, 0, 0, cw, ch); else tx.drawImage(im, 0, ch, cw, ch, 0, 0, cw, ch);
       var d = tx.getImageData(0, 0, cw, ch).data, x0 = cw, y0 = ch, x1 = -1, y1 = -1;
       for(var yy = 0; yy < ch; yy++) for(var xx = 0; xx < cw; xx++) if(d[(yy * cw + xx) * 4 + 3] > 40){ if(xx < x0) x0 = xx; if(xx > x1) x1 = xx; if(yy < y0) y0 = yy; if(yy > y1) y1 = yy; }
       if(x1 < 0) return; var bw = x1 - x0 + 1, bh = y1 - y0 + 1, k = Math.min((c.width * 0.9) / bw, (c.height * 0.9) / bh);
       x.imageSmoothingEnabled = true; x.clearRect(0, 0, c.width, c.height);
       x.drawImage(t, x0, y0, bw, bh, (c.width - bw * k) / 2, c.height * 0.96 - bh * k, bw * k, bh * k); }
-    if(im.complete && im.naturalWidth) paint(); else im.addEventListener('load', paint);
+    var src = 'fight_rig/' + lk[0] + '.webp';
+    if(SH) (A.sheets[src] || (A.sheets[src] = SH.load(src))).then(function(im){ if(im) paint(im); });   /* one load a foe's look, kept as the pictures were */
+    else { var im0 = img(src); if(im0.complete && im0.naturalWidth) paint(im0); else im0.addEventListener('load', function(){ paint(im0); }); }
     return c;
   }
   function el(t, cls, txt){ var e = document.createElement(t); if(cls) e.className = cls; if(txt != null) e.textContent = txt; return e; }

@@ -165,7 +165,8 @@
       if (B && B.im && B.m) { var m = B.m, sc = 0.5 * MAP_PERSON_K * MAP_PEOPLE_K * (m.k || 1) * (kp / Math.max(0.01, k())), w = m.w * sc, h = m.h * sc;   /* BESTIARY 11/17: as tall as it stood; WORLD 15 11/22: at the map's scale (kp carries it) */
         g.save(); g.translate(Math.round(sx), Math.round(fy)); g.scale(1.1, 0.55); g.rotate(0.05);
         var sm = g.imageSmoothingEnabled; g.imageSmoothingEnabled = false; g.filter = 'brightness(0.6) saturate(0.7)';
-        g.drawImage(B.im, 0, 2 * m.h, m.w, m.h, -m.foot[0] * sc, -m.foot[1] * sc, w, h);
+        if (root.BohemiaSheets) root.BohemiaSheets.draw(g, B.im, 0, 2 * m.h, m.w, m.h, -m.foot[0] * sc, -m.foot[1] * sc, w, h);   /* the beast's atlas (PLUMBER 14, rule 512) */
+        else g.drawImage(B.im, 0, 2 * m.h, m.w, m.h, -m.foot[0] * sc, -m.foot[1] * sc, w, h);
         g.filter = 'none'; g.imageSmoothingEnabled = sm; g.restore(); drew = true; box.w = Math.max(box.w, w * 1.1); box.h = Math.max(box.h, h * 0.55); } } catch (e) { try { g.filter = 'none'; } catch (e2) {} }
     if (!drew) {   /* the sheet not in yet: ribs in the sand */
       g.strokeStyle = 'rgba(214,204,182,0.8)'; g.lineWidth = Math.max(1, kp);

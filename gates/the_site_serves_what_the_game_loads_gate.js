@@ -90,6 +90,9 @@ function serveOnly(LIST, log) {
     log.asked.add(rel);
     const f = path.join(ROOT, rel);
     const head = { 'Content-Type': MIME[path.extname(f).toLowerCase()] || 'application/octet-stream', 'Cache-Control': 'max-age=600' };
+    /* PLUMBER 14 B, 12/4 (THE SHEET SHIPS ONCE): a file the deploy publishes changed is served as the deploy writes it (siteCopy) */
+    const changed = L.siteCopy ? L.siteCopy(rel) : null;
+    if (changed !== null) { head['Content-Length'] = Buffer.byteLength(changed); res.writeHead(200, head); return res.end(req.method === 'HEAD' ? undefined : changed); }
     try { head['Content-Length'] = fs.statSync(f).size; } catch (_) {}
     res.writeHead(200, head);
     if (req.method === 'HEAD') return res.end();

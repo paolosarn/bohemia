@@ -391,6 +391,7 @@ html body #sheet .hire .hstats span.up{color:#0f2a06;font-weight:bold}html body 
 <script src="../engine/bohemia_rig_bodies.js"></script>  <!-- RUN TWO [the 3D models on your screens]: every person in the place is a 3D model (rule 121e) -->
 <script src="../engine/bohemia_wear.js"></script>  <!-- __THE_ARMOUR_HE_WEARS_SHOWS__ (CHARACTER, rule 272): your men wear their helmets and body armour here -->
 <script src="../engine/bohemia_let_go.js"></script>  <!-- PLUMBER 13 12/4 (rule 507): a screen put away frees what it drew (townLetGo) -->
+<script src="bohemia_sheets.js"></script>  <!-- PLUMBER 14 12/4 __THE_SHEET_SHIPS_ONCE__ (rule 512): a man's fight sheet is read as its atlas (the leader, the hires, the dog, the pit's foes) -->
 <script src="../engine/bohemia_idles.js"></script>  <!-- __EVERYBODY_IDLES__ (ANIMATION, rule 130(a)): every keeper and every man in the crowd breathes and idles at his spot -->
 <script src="../engine/bohemia_camp_life.js"></script>  <script src="bohemia_camp_look.js"></script>  <!-- __CAMP_TWO__ (rules 259, 260, 269): his own camp, his men at their acts, the compass, the pitch -->
 <script src="../engine/bohemia_roster.js"></script>  <!-- RUN TWO [the hire shows the whole man]: what a man's gun does in the fight, the crew screen's own line -->
@@ -4416,6 +4417,10 @@ function drawBenches(s){
 var DUSK_BY_PIC = typeof WeakMap === 'function' ? new WeakMap() : null;
 function duskOf(r){
   if(r.dusk) return r.dusk;
+  /* __THE_SHEET_SHIPS_ONCE__ (PLUMBER 14, rule 512): an atlas is dimmed as itself (a sixth of the sheet's pixels; the same sums a pixel)
+     and the dusk is the same table over the dimmed atlas */
+  if(window.BohemiaSheets && BohemiaSheets.isPacked(r.im)){ var P = r.im, kp = DUSK_BY_PIC && DUSK_BY_PIC.get(P); if(kp) return (r.dusk = kp);
+    var dp = BohemiaSheets.over(P, duskMake({im: P.atlas})); if(DUSK_BY_PIC) DUSK_BY_PIC.set(P, dp); return (r.dusk = dp); }
   if(DUSK_BY_PIC && r.im && (r.im.naturalWidth || r.im.width) > 0 && !window.__DUSK_EACH_FRAME){ var kept = DUSK_BY_PIC.get(r.im); if(kept) return (r.dusk = kept); r.dusk = duskMake(r); DUSK_BY_PIC.set(r.im, r.dusk); return r.dusk; }
   return duskMake(r);
 }
@@ -4424,7 +4429,7 @@ function duskMake(r){
   /* PLUMBER 8 __THE_DUSK_IS_WORKED_OUT_ON_THE_CPU__ (rule 472(e), measured: making camp at night read every man's sheet back off a canvas
      that lives on the phone's GPU, 770 ms of one second of the camp's load): the same sums on a canvas kept on the CPU, then the dusk
      picture copied once onto an ordinary canvas to draw from. The same pixels. window.__DUSK_ON_THE_GPU = the way it was. */
-  var W = r.im.naturalWidth, H = r.im.naturalHeight, cpu = !window.__DUSK_ON_THE_GPU;
+  var W = r.im.naturalWidth || r.im.width, H = r.im.naturalHeight || r.im.height, cpu = !window.__DUSK_ON_THE_GPU;   /* an atlas bitmap has no natural size */
   var t = document.createElement('canvas'); t.width = W; t.height = H;
   var x = t.getContext('2d', cpu ? { willReadFrequently: true } : undefined); x.drawImage(r.im, 0, 0);
   try{ var d = x.getImageData(0, 0, W, H), a = d.data;
@@ -4705,7 +4710,7 @@ function leadTick(now){
 function leadItem(items, s, now){
   if(!VAR || LEAD.hidden || LEAD.x == null || !LEAD.look) return;
   var R = leadRig(), L = R && R.looks[LEAD.look]; if(!L) return;
-  if(!LEAD.im || LEAD.file !== L.file){ LEAD.file = L.file; LEAD.im = new Image(); LEAD.im.src = 'fight_rig/' + L.file; LEAD.dusk = null; }
+  if(!LEAD.im || LEAD.file !== L.file){ if(LEAD.im) BohemiaSheets.release(LEAD.im); LEAD.file = L.file; LEAD.im = BohemiaSheets.ask('fight_rig/' + L.file); LEAD.dusk = null; }   /* __THE_SHEET_SHIPS_ONCE__ (PLUMBER 14, rule 512): his sheet's atlas, a handle */
   var z = leadZ() * s, fx = view.ox + LEAD.x*s, fy = view.oy + LEAD.y*s, H = personH()*s, f = LEAD.face, I = window.BohemiaIdles;
   var q = (!LEAD.walking && !view.still && I && I.has && I.has(LEAD.look)) ? I.frame(LEAD.look, 'lead:' + S.place.name, now, f, {set:'bare', since:LEAD.since}) : null;
   if(q){ items.push({y:LEAD.y, lead:true, draw:function(){ var img = q.img;
@@ -4714,13 +4719,13 @@ function leadItem(items, s, now){
       cx.drawImage(img, q.x, q.y, q.w, q.h, Math.round(fx - (q.foot[0] - q.dx)*z), Math.round(fy - (q.foot[1] - q.dy)*z), Math.round(q.w*z), Math.round(q.h*z));
       wearOn(LEAD.look, q, fx - q.foot[0]*z, fy - q.foot[1]*z, z, f); }});   /* __THE_ARMOUR_HE_WEARS_SHOWS__ */
     LEAD.drawn = 'idle'; return; }
-  var im = LEAD.im; if(!im.complete || !im.naturalWidth) return;   /* never a stand-in look: not drawn until his own body is in */
+  var im = LEAD.im.img; if(!im) return;   /* never a stand-in look: not drawn until his own body is in */
   var col = R.cols.indexOf(LEAD.walking ? 'walk@' + (Math.floor(LEAD.walkT / (STRIDE_MS/6)) % 6) : 'stand'); if(col < 0) col = 0;
   items.push({y:LEAD.y, lead:true, draw:function(){
     var img = view.night ? (LEAD.dusk || (LEAD.dusk = duskOf({im:im}))) : im;
     cx.fillStyle = 'rgba(0,0,0,.3)'; cx.beginPath(); cx.ellipse(fx, fy, H*.17, H*.05, 0, 0, 7); cx.fill();
-    cx.drawImage(img, col*L.w, f*L.h, L.w, L.h, Math.round(fx - L.foot[0]*z), Math.round(fy - L.foot[1]*z), Math.round(L.w*z), Math.round(L.h*z));
-    wearOn(LEAD.look, { img: im, x: col*L.w, y: f*L.h, w: L.w, h: L.h, dx: 0, dy: 0 }, fx - L.foot[0]*z, fy - L.foot[1]*z, z, f); }});   /* __THE_ARMOUR_HE_WEARS_SHOWS__ */
+    BohemiaSheets.draw(cx, img, col*L.w, f*L.h, L.w, L.h, Math.round(fx - L.foot[0]*z), Math.round(fy - L.foot[1]*z), Math.round(L.w*z), Math.round(L.h*z));
+    wearOn(LEAD.look, BohemiaSheets.region(im, col*L.w, f*L.h, L.w, L.h), fx - L.foot[0]*z, fy - L.foot[1]*z, z, f); }});   /* __THE_ARMOUR_HE_WEARS_SHOWS__ (his cell, read off the atlas) */
   LEAD.drawn = LEAD.walking ? 'walk' : 'stand';
 }
 /* ==== end __THE_WALK_UP__ ==== */
@@ -5279,6 +5284,7 @@ function townLetGo(){
      window.__TOWN_LETS_GO_UNFREED = true: the old way (forgotten, IDLE_DUSK kept), TWO FIGHTS AND TEN TOWNS' plant P3 */
   var OLD = !!window.__TOWN_LETS_GO_UNFREED, LG = OLD ? null : window.BohemiaLetGo, keep = S.camp ? [PIC.day, PIC.night] : [];
   if(LG){ LG.all(HIRE_IMS); LG.all(TOWN_IMS, keep); LG.picture(LEAD.im); LG.canvas(LEAD.dusk); LG.all(HF.IM); LG.all(IDLE_DUSK); if(!S.camp){ LG.picture(PIC.day); LG.picture(PIC.night); } }
+  if(!OLD && window.BohemiaSheets){ BohemiaSheets.releaseAll(HIRE_IMS); BohemiaSheets.release(LEAD.im); if(BohemiaSheets.isPacked(LEAD.dusk)) BohemiaSheets.release(LEAD.dusk); }   /* __THE_SHEET_SHIPS_ONCE__: the fight sheets are handles (their atlas, or the dusk's) */
   if(!OLD){ IDLE_DUSK = {}; cv.width = 0; cv.height = 0; }   /* its own glass too: 10 MB at the phone's pixels, held under every fight (laid again when it shows, loop) */
   HIRE_IMS = {}; HIRE.figs = [];
   TOWN_IMS = {};   /* __THE_TOWNS_WIRED_TALL_AND_WIDE__: the other shape's pictures (the one on screen stays in PIC) */
@@ -5919,30 +5925,36 @@ function hireTick(){
     var ic = I && I.has && I.has('fight_' + e.r.look) ? I.frame('fight_' + e.r.look, 'hire:' + S.place.name + ':' + e.r.id, now, f, {set:'carry'}) : null;
     var ig = ic && gr >= 0 ? I.gun('fight_' + e.r.look, kind, ic.pose, f) : null;
     if(ic && !ic.person && (gr < 0 || ig)){
-      key = 'i' + ic.pose; draws.push([ic.img, ic.x, ic.y, ic.w, ic.h, ic.dx, ic.dy]);
+      key = 'i' + ic.pose; e.gunOwed = false; draws.push([ic.img, ic.x, ic.y, ic.w, ic.h, ic.dx, ic.dy]);
       if(ig && !ig.hidden) draws.push([ig.img, ig.x, ig.y, ig.w, ig.h, ig.dx, ig.dy]);
       e.c.dataset.idle = ic.kind || 'idle';
+    } else if(e.shown && e.shown.charAt(0) === 's' && !e.gunOwed){
+      return;   /* PLUMBER 14 B 12/4: his still is on his card (the canvas keeps it) and nothing about it changes, so his sheets are not asked
+                   again. MEASURED (three halls, the idles held off): a drawn card asked its sheet every other frame once the sheet was let go
+                   below, 3,226 loads in a minute (each one a decode); now 27 */
     } else if((body = UI_IM(L.file), guns = L.guns ? UI_IM(L.guns) : null, body)){   /* his fight sheet's carry still (the stand when he holds no gun), his gun's own cell over it */
       var col = R.cols.indexOf(gr >= 0 ? 'carry@0' : 'stand'); if(col < 0) col = 0;
-      key = 's' + col; draws.push([body, col * L.w, f * L.h, L.w, L.h, 0, 0]);
+      /* PLUMBER 14 B 12/4: the still's key says whether his gun is on it, so a body sheet in before the gun's is drawn again with the gun
+         when it lands (it was drawn once without it and never again: one card of fifteen, measured, its sheets' order on the line) */
+      e.gunOwed = gr >= 0 && !guns; key = 's' + col + (e.gunOwed ? '' : 'g'); draws.push([body, col * L.w, f * L.h, L.w, L.h, 0, 0]);
       if(gr >= 0 && guns) draws.push([guns, 0, (gr * 8 + f) * L.h, L.w, L.h, 0, 0]);
       e.c.dataset.idle = 'still';
     }
     if(!key || key === e.shown) return; e.shown = key;
     x.setTransform(1, 0, 0, 1, 0, 0); x.imageSmoothingEnabled = false; x.clearRect(0, 0, e.c.width, e.c.height);
     x.fillStyle = 'rgba(0,0,0,.35)'; x.beginPath(); x.ellipse(e.W/2*z, (e.H - 6)*z, 20*z, 5*z, 0, 0, 7); x.fill();
-    draws.forEach(function(d){ x.drawImage(d[0], d[1], d[2], d[3], d[4], (ox + d[5])*z, (oy + d[6])*z, d[3]*z, d[4]*z); });
+    draws.forEach(function(d){ BohemiaSheets.draw(x, d[0], d[1], d[2], d[3], d[4], (ox + d[5])*z, (oy + d[6])*z, d[3]*z, d[4]*z); });   /* __THE_SHEET_SHIPS_ONCE__: a fight sheet is its atlas */
     e.c.dataset.drawn = '1'; e.c.dataset.held = draws.length > 1 ? '1' : (gr >= 0 ? 'hidden' : '0');   /* his gun's own cell over him (hidden: his body covers it this pose) */
   });
   /* __THE_TOWN_LETS_GO__: a still stays on his card once drawn (the canvas keeps it), so a sheet no man still waiting to be
      drawn needs is let go; a card that needs it again fetches it again (the browser's cache, one decode) */
   var need = {};
-  HIRE.figs.forEach(function(e){ if(e.shown) return; var L = R && R.looks[e.r.look]; if(L){ need[L.file] = 1; if(L.guns) need[L.guns] = 1; } });
-  Object.keys(HIRE_IMS).forEach(function(k){ if(!need[k] && HIRE_IMS[k].complete) delete HIRE_IMS[k]; });
+  HIRE.figs.forEach(function(e){ if(e.shown && !e.gunOwed) return; var L = R && R.looks[e.r.look]; if(L){ need[L.file] = 1; if(L.guns) need[L.guns] = 1; } });
+  Object.keys(HIRE_IMS).forEach(function(k){ if(!need[k] && HIRE_IMS[k].done){ BohemiaSheets.release(HIRE_IMS[k]); delete HIRE_IMS[k]; } });   /* let go, not only forgotten (PLUMBER 14) */
   requestAnimationFrame(hireTick);
 }
 var HIRE_IMS = {};
-function UI_IM(file){ var im = HIRE_IMS[file]; if(!im){ im = HIRE_IMS[file] = new Image(); im.src = 'fight_rig/' + file; } return im.complete && im.naturalWidth ? im : null; }
+function UI_IM(file){ var h = HIRE_IMS[file]; if(!h) h = HIRE_IMS[file] = BohemiaSheets.ask('fight_rig/' + file); return h.img; }   /* __THE_SHEET_SHIPS_ONCE__ (PLUMBER 14, rule 512): the atlas, a handle */
 /* THE TRAIT BEFORE YOU HIRE (RUN TWO [the trait before you hire], 10/24/26, rule 133, TUNING's change 9: 'a recruit's card shows his
    face, his 3 best things as stars, his one trait in plain words, his price and his nightly cost... HARDCORE KEPT: a bad trait is
    still a bad trait'; Battle Brothers hides them behind a try-out fee, the friendlier games show quirks up front). Battle Brothers'

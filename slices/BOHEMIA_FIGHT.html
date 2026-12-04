@@ -7539,11 +7539,11 @@ function PackedSheet(meta, atlas, src) {
 }
 /* the same table over another picture of the atlas (the night's copy, the machine's chip) */
 PackedSheet.prototype.over = function (atlas) { return new PackedSheet(this.meta, atlas, this.src); };
-const PACKED = { index: null, asked: null, used: 0, whole: 0 };
+const PACKED = { index: null, site: null, asked: null, used: 0, whole: 0 };
 window.__PACKED = PACKED;
 function packedIndex() {
   if (!PACKED.asked) PACKED.asked = fetch('fight_rig/packed/index.json').then(function (r) { return r.ok ? r.json() : null; })
-    .then(function (j) { PACKED.index = j && j.sheets ? j.sheets : {}; return PACKED.index; }, function () { PACKED.index = {}; return PACKED.index; });
+    .then(function (j) { PACKED.index = j && j.sheets ? j.sheets : {}; PACKED.site = j && j.site && Array.isArray(j.site.whole) ? j.site : null; return PACKED.index; }, function () { PACKED.index = {}; return PACKED.index; });
   return PACKED.asked;
 }
 /* the sheet's atlas when it is cut from the sheet on the server now; null sends the caller to the whole sheet */
@@ -7551,7 +7551,12 @@ function packedLoad(s) {
   const name = s.slice('fight_rig/'.length), stem = name.replace(/\.[a-z]+$/, '');
   return packedIndex().then(function (ix) {
     const e = ix && ix[name]; if (!e) return null;
-    return fetch('fight_rig/' + name, { method: 'HEAD' }).then(function (r) { return +(r.headers.get('content-length') || 0); }, function () { return 0; })
+    /* __THE_SHEET_SHIPS_ONCE__ (PLUMBER 14 12/4, rule 512): the published site ships a whole sheet only when its atlas is stale
+       (tools/bohemia_publish_list.js PACKED_WHOLE), and its copy of the index says which (site.whole), so there nothing is asked; from
+       the repo the size is asked, and no whole sheet on a server (a 404) is an atlas cut from the sheet: it is the sheet */
+    const size = PACKED.site ? Promise.resolve(PACKED.site.whole.indexOf(name) < 0 ? e.bytes : 0)
+      : fetch('fight_rig/' + name, { method: 'HEAD' }).then(function (r) { return r.status === 404 ? e.bytes : +(r.headers.get('content-length') || 0); }, function () { return 0; });
+    return size
       .then(function (bytes) {
         if (!bytes || bytes !== e.bytes) return null;
         return fetch('fight_rig/packed/' + stem + '.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (m) {
