@@ -20,7 +20,7 @@
      E2  THE ENGINE: nothing done opens the four and nothing else; each way in the table opens its building on its own; P1 PLANTED: the
          old table (every building open) reads red on the first half
    ON THE DEMO, a phone upright and sideways, a NEW GAME (nothing beaten, nobody hired, nobody living there), his place planted:
-     D1  THE BUILD LIST: a real tap on a middle plot opens BUILD; the eight not earned are greyed, each saying how in its own short
+     D1  THE BUILD LIST: a real tap on a middle plot opens BUILD (and on MORE: HOME BASE 7's plan G, the first desk is three until one is bought); the eight not earned are greyed, each saying how in its own short
          words, the four basics are not; the progress reads 4 OF 13 BUILDINGS OPEN (13 from BOSSES 11/29: THE SOIL's FIELDS, rule 497); P2 PLANTED: the old desk (nothing locked) reads red
      D2  A TAP SAYS HOW: a real tap on the greyed FORGE has the desk's face say the forge's line (THE SMITH), and nothing goes up
          (no forge at his place, no battery, no tape); P3 PLANTED: a forge put up reads red
@@ -30,6 +30,7 @@
    Run: node gates/his_place_is_earned_gate.js [--data] [--only phone_portrait|phone_landscape]
    ========================================================================== */
 'use strict';
+const DESK = require(require('path').join(__dirname, '../tools/bohemia_home_desk.js'));
 const path = require('path');
 const fs = require('fs');
 const ROOT = path.dirname(__dirname);
@@ -116,7 +117,8 @@ const deskOk = (desk, locked) => { const L = desk.filter(r => r.locked).map(r =>
     let fr = await openHis();
     if (!fr) { ok('his place opened on the demo', false); await d.close(); continue; }
     let fb = await (await fr.frameElement()).boundingBox();
-    const tapPlot = async n => { const p = await fr.evaluate(n => window.__HOME_PLOT_AT(n), n); if (!p) return null; await P.touchscreen.tap(fb.x + p.x, fb.y + p.y); await P.waitForTimeout(1400); return p; };
+    /* AMENDED HOME BASE 7 12/4 (plan G: until his first build the desk is three and MORE): a player who wants the whole list taps MORE */
+    const tapPlot = async n => { const p = await fr.evaluate(n => window.__HOME_PLOT_AT(n), n); if (!p) return null; await P.touchscreen.tap(fb.x + p.x, fb.y + p.y); await P.waitForTimeout(1400); await DESK.more(P, fr); return p; };
     const plotFor = async () => { for (const n of [6, 7, 5, 8]) { const p = await fr.evaluate(n => window.__HOME_PLOT_AT(n), n); if (!p) continue; const vis = await fr.evaluate(p => { const e = document.elementFromPoint(p.x, p.y); return !!e && e.id === 'hfeed'; }, p); if (vis) return n; } return 6; };
     const desk = () => fr.evaluate(() => [...document.querySelectorAll('#sbody .act[data-build], #sbody .act[data-place]')].map(e => ({ id: e.dataset.build || e.dataset.place, locked: !!e.dataset.locked, grey: e.classList.contains('hlock') && /inset/.test(getComputedStyle(e).boxShadow) && (() => { const c = getComputedStyle((e.querySelector('em.hcost span') || e)).color.match(/\d+/g).map(Number); return c[0] + c[1] + c[2] > 400; })(), dis: !!e.disabled, em: ((e.querySelector('em') || {}).textContent || '').trim() })));
     const earned = () => fr.evaluate(() => { const e = document.querySelector('#sbody .hearned'); return e ? e.textContent.trim() : null; });

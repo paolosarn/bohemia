@@ -386,6 +386,20 @@
     return out;
   }
   function isOpen(L, id) { return !L || !L[id] || !!L[id].open; }
+  /* ---------------- PLAN G, THE FIRST DESK SHORT (HOME BASE 7 12/4; the stranger's walk, moment 10: the first desk was twelve builds
+     and four of his own buildings, a cost row and a gives row each, the chips, the bill, who lives there, NAME IT: 'a lot to read for a
+     first build; nothing says which one first or why') ----------------
+     firstDesk(L, booked): until his first build is booked (booked: the map's own count, homeFlowFacts), the desk shows THREE, the ones
+     flow.first_desk names (food, water, a wall: what a crew puts up first on bare ground) that are open (locks L), filled from the
+     cheapest open builds if a modder's table shuts one; then MORE. null once anything is booked: the whole desk from then on. Pure. */
+  function firstDesk(L, booked) {
+    if (!D || !D.builds || (booked | 0) > 0) return null;
+    var want = (D.flow && D.flow.first_desk && D.flow.first_desk.show) || [], out = [], cost = function (id) { var c = D.builds[id].cost || {}, n = 0; for (var k in c) n += c[k] | 0; return n; };
+    var ok = function (id) { var b = D.builds[id]; return id && id.charAt(0) !== '_' && b && typeof b === 'object' && !Array.isArray(b) && 'cost' in b && isOpen(L, id) && out.indexOf(id) < 0; };   /* a build row has a cost (the table also keeps the families' names) */
+    want.forEach(function (id) { if (out.length < 3 && ok(id)) out.push(id); });
+    Object.keys(D.builds).filter(ok).sort(function (a, b) { return cost(a) - cost(b); }).forEach(function (id) { if (out.length < 3) out.push(id); });
+    return out;
+  }
   function save(rec) { try { return JSON.stringify(rec); } catch (e) { return null; } }
   function load(txt, seed) {
     var r = null; try { r = JSON.parse(txt || 'null'); } catch (e) { r = null; }
@@ -397,7 +411,8 @@
   var API = { setData: setData, data: data, grade: grade, best: best, make: make, planted: planted, plant: plant, nameOf: nameOf, rename: rename,
               addResident: addResident, prizesFrom: prizesFrom, note: note, tell: tell, whoFor: whoFor, give: give, placeWaiting: placeWaiting, buildPlace: buildPlace, placesOf: placesOf, trainCost: trainCost, train: train, trained: trained, bill: bill, plan: plan, roadCheck: roadCheck, lotsOpen: lotsOpen, save: save, load: load,
               lookOf: lookOf, setLook: setLook, signText: signText, step: step, bestMan: bestMan, spots: spots, gives: gives, locks: locks, isOpen: isOpen,
-              /* STAFF 3 (rule 499): one way judged, and how far along it is, for the camp book's earned followers */ wayMet: lockMet, wayHave: wayHave };
+              /* STAFF 3 (rule 499): one way judged, and how far along it is, for the camp book's earned followers */ wayMet: lockMet, wayHave: wayHave,
+              /* HOME BASE 7 (plan G) */ firstDesk: firstDesk };
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
   root.BohemiaHome = API;
 })(typeof window !== 'undefined' ? window : this);

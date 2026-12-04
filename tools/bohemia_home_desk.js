@@ -1,0 +1,18 @@
+/* HOME BASE 7, 12/4/26: HIS PLACE'S DESK, THE WHOLE OF IT (plan G of records/BOHEMIA_HOME_BASE_YOUR_PLACE_WALKED_AS_A_STRANGER_11_27_26.md).
+   Until his first build is booked the desk opened on a lot shows three (food, water, a wall) and MORE; a gate or a card that reads the
+   whole desk does what a player does: a real tap on MORE, once the sheet has stopped sliding up. One place for every gate that needs it.
+   const { more } = require('./bohemia_home_desk.js'); await tapPlot(n); await more(P, fr);   (fr: his place's settlement frame) */
+'use strict';
+/* a real tap on MORE where it stands still; true when tapped, false when the desk was already whole (or no desk) */
+async function more(P, fr, settle) {
+  const fb = await (await fr.frameElement()).boundingBox();
+  let a = null;
+  for (let i = 0; i < 20; i++) {
+    const b = await fr.evaluate(() => { const e = document.querySelector('#sbody .act.hmore'); if (!e) return null; const r = e.getBoundingClientRect(); return r.width > 2 ? [Math.round(r.left + r.width / 2), Math.round(r.top + r.height / 2)] : null; }).catch(() => null);
+    if (!b) return false;
+    if (a && a[0] === b[0] && a[1] === b[1]) { await P.touchscreen.tap(fb.x + b[0], fb.y + b[1]); await P.waitForTimeout(settle == null ? 900 : settle); return true; }
+    a = b; await P.waitForTimeout(150);
+  }
+  return false;
+}
+module.exports = { more };

@@ -30,6 +30,7 @@
    Run: node gates/one_camera_it_builds_gate.js [--data] [--only phone_portrait]
    ========================================================================== */
 'use strict';
+const DESK = require(require('path').join(__dirname, '../tools/bohemia_home_desk.js'));
 const path = require('path');
 const fs = require('fs');
 const ROOT = path.dirname(__dirname);
@@ -114,7 +115,7 @@ const PROFS = ['phone_portrait', 'phone_landscape'].filter(p => !arg('--only') |
     const plot = n => fr.evaluate(n => window.__HOME_PLOT_AT(n), n);
     const view = () => fr.evaluate(() => { const v = window.__HOME_FEED_VIEW() || { z: 1, X: 0, Y: 0 }; return { cam: window.__HOME_FEED.cam, z: +(+v.z).toFixed(2), X: Math.round(v.X), Y: Math.round(v.Y) }; });
     const closeS = async () => { const c = await fr.evaluate(() => { const x = document.getElementById('close'); if (!x || !document.getElementById('sheet').classList.contains('on')) return null; const r = x.getBoundingClientRect(); return r.width > 1 ? [r.left + r.width / 2, r.top + r.height / 2] : null; }); if (c) { await P.touchscreen.tap(fb.x + c[0], fb.y + c[1]); await P.waitForTimeout(800); } };
-    const tapPlot = async n => { const p = await plot(n); if (!p) return null; await P.touchscreen.tap(fb.x + p.x, fb.y + p.y); await P.waitForTimeout(1400); return p; };
+    const tapPlot = async n => { const p = await plot(n); if (!p) return null; await P.touchscreen.tap(fb.x + p.x, fb.y + p.y); await P.waitForTimeout(1400); await DESK.more(P, fr); return p; };   /* AMENDED HOME BASE 7 12/4 (plan G): the whole desk is a tap on MORE until his first build */
     const row = q => fr.evaluate(q => { const e = document.querySelector(q); if (!e) return null; const r = e.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, dis: !!e.disabled, em: ((e.querySelector('em') || {}).textContent || '').trim() }; }, q);
 
     /* O1 one camera */

@@ -91456,7 +91456,8 @@ function homeState(){
            standing: standing, lotsOpen: BohemiaHome.lotsOpen(r, standing), words: D.words, grade: r.planted ? r.planted.grade : null,
            opens: D.opens || null, places: BohemiaHome.placesOf(r, homeDay()), placeRows: D.places || null, deeds: (r.deeds || []).slice(-40), trained: homeTrainedAll(),
            look: HOME.lookOff ? null : JSON.parse(JSON.stringify(BohemiaHome.lookOf(r))), lookRows: D.look || null,
-           locks: homeLocks(), lockWords: (D.unlocks && D.unlocks.progress) || null };   /* rule 497: what he has earned and how the rest is earned */   /* __HIS_PLACE_HIS_WAY__: what he changed, and the paints and words */   /* WHAT YOU BUILD OPENS A DOOR (rule 445(b)): which build opens which of his place's doors */
+           locks: homeLocks(), lockWords: (D.unlocks && D.unlocks.progress) || null,
+           firstDesk: r.planted ? BohemiaHome.firstDesk(homeLocks(), homeFlowFacts().booked) : null, firstWords: (D.flow && D.flow.first_desk) || null };   /* plan G (HOME BASE 7): until his first build is booked the desk shows three and MORE */   /* rule 497: what he has earned and how the rest is earned */   /* __HIS_PLACE_HIS_WAY__: what he changed, and the paints and words */   /* WHAT YOU BUILD OPENS A DOOR (rule 445(b)): which build opens which of his place's doors */
 }
 /* (b) plant where he stands; the engine refuses a second time and a block the grade says no to */
 function homePlant(){
@@ -91849,7 +91850,10 @@ function homeFlowFacts(){
   try { onMap = MODE === 'city' && !LOOP.fighting && !(LOOP.frame && LOOP.frame.style.display === 'block') && !(MEET && MEET.up) && !(CAMP && CAMP.on); } catch (_e) {}
   try { inside = !!(r && r.planted && LOOP.open && !LOOP.open.camp && mapNorm(LOOP.open.name) === mapNorm(m) && LOOP.frame && LOOP.frame.style.display === 'block'); } catch (_e) {}
   if (inside) { try { var sw = LOOP.frame.contentWindow, B = sw.BohemiaSettlement, ar = sw.document.getElementById('arrive');
-    sheet = !!(B && B.state && B.state.open) || !!(ar && ar.classList.contains('on')); } catch (_e) {} }   /* a sheet, or the place's arrival card, over the footage: a tap there is theirs */
+    sheet = !LOOP.ready || !(B && B.ready && B.ready()) || !!(B.state && B.state.open) || !!(ar && ar.classList.contains('on')); } catch (_e) { sheet = true; } }   /* a sheet, or the place's arrival card, over the footage: a tap there is theirs */
+  /* HOME BASE 7 12/4: and a screen still coming up is not his to tap yet (MEASURED in the gate's walk: the place's screen is made the
+     first time he goes in, 'inside' was true 131 ms after its page began, before its scripts ran, so 'Tap an empty lot' was said over
+     a blank screen and the lots' breath was sent to a page that was not listening yet) */
   try { travelling = !!TRAVEL; } catch (_e) {}
   try { var bk = LOT_BOOK[m]; if (bk) for (var k in bk.lots) if (bk.lots[k] && !bk.lots[k].gift) booked++; } catch (_e) {}
   try { booked += ((r && r.places) || []).length; } catch (_e) {}
@@ -91869,8 +91873,12 @@ function homeScreenOf(x, y){   /* the map's own answer (btwAt: its iso and the o
 }
 /* one tap in: the map's own door to his place (travelTo hands his block to townTap: beside it, it opens; further, the walk there) */
 function homeGoIn(){ var r = homeRec(); if (!r || !r.planted) return false; try { return !!travelTo(null, null, [r.planted.x, r.planted.y]); } catch (_e) { return false; } }
+/* PLAN F (HOME BASE 7 12/4): the glass's face says 'Tap an empty lot' and his place's screen shows which ones, once: the map hands the
+   cue to the screen that draws the plots (it owns them); nothing is drawn here */
+function homeCue(what, still){ var o = { what: String(what || ''), t: Math.round(performance.now()), sent: false }; HOME.cues = (HOME.cues || []).concat([o]).slice(-6);   /* read hook: BohemiaHomeMap.cues() */
+  try { if (!homeFlowFacts().inside) { o.why = 'not inside'; return false; } LOOP.frame.contentWindow.postMessage({ type: 'BOHEMIA_HOME_CUE', what: o.what, still: !!still }, '*'); o.sent = true; return true; } catch (_e) { o.why = String(_e && _e.message || _e).slice(0, 80); return false; } }
 window.BohemiaHomeMap = { placeBuild: homePlaceBuild, press: homePress, watch: homeWatch, train: homeTrain, trainedAll: homeTrainedAll, give: homeGive, bossGifts: homeBossGifts, state: homeState, plant: homePlant, rawSeat: homeRawSeat, plantAt: homePlantAt, payGoods: homePayGoods, morning: homeMorning, workers: homeWorkers, choose: homeChoose, rename: homeRename, go: homeGo, probe: homeProbe, offer: homeOffer, billNight: homeBillNight, rec: homeRec, label: homeLabel, grind: homeGrind, grinder: homeGrinderNow, grinderState: function(){ return grindReady() ? grindSt() : null; }, grinderShows: grindShows, grinderFight: grindFightHome,
-  setLook: homeSetLook, lookOff: function(v){ HOME.lookOff = !!v; return HOME.lookOff; }, flowFacts: homeFlowFacts, goIn: homeGoIn, spots: homeSpots, screenOf: homeScreenOf, locks: homeLocks, lockFacts: homeLockFacts };   /* __THE_GRINDER__ (HOME BASE 3): grind, grinder (what the pile makes now), grinderState for gates; __HIS_PLACE_HIS_WAY__ (HOME BASE 5): setLook, and lookOff for the gate's planted legs only */
+  setLook: homeSetLook, lookOff: function(v){ HOME.lookOff = !!v; return HOME.lookOff; }, flowFacts: homeFlowFacts, goIn: homeGoIn, cue: homeCue, cues: function(){ return (HOME.cues || []).slice(); }, spots: homeSpots, screenOf: homeScreenOf, locks: homeLocks, lockFacts: homeLockFacts };   /* __THE_GRINDER__ (HOME BASE 3): grind, grinder (what the pile makes now), grinderState for gates; __HIS_PLACE_HIS_WAY__ (HOME BASE 5): setLook, and lookOff for the gate's planted legs only */
 /* ==== /__HOME_BASE__ ==== */
 </script>
 <script src="bohemia_your_place.js"></script>  <!-- HOME BASE 6 (rule 492(a)): YOUR PLACE on the glass, the next step said by a face -->

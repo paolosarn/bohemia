@@ -226,6 +226,9 @@
     if (pill) return;
     var F = window.BohemiaCrewFaces, c = d.querySelector('canvas');
     try { F.draw(c.getContext('2d'), man.look, c.width); } catch (e) {}
+    /* PLAN F (HOME BASE 7 12/4): as he says 'Tap an empty lot', the empty lots breathe once on his place's camera, so the words point at
+       the ground they mean; once each time the line is said (the screen that draws the plots does the breath) */
+    if (st.id === 'inside' && !S.cued) { try { S.cued = !!window.BohemiaHomeMap.cue('plots', stillMotion()); } catch (e) {} }
     var fresh = S.faceSig !== st.id + '|' + st.line, is = d.querySelectorAll('.line i');
     if (!fresh || stillMotion()) { [].forEach.call(is, function (x) { x.classList.add('on'); }); return; }
     S.faceSig = st.id + '|' + st.line;
@@ -256,6 +259,7 @@
     var c = facts(); S.c = c;
     if (!c) { hide('not ready'); return out(null); }
     var st = window.BohemiaHome.step(c); S.step = st;
+    if (st.id !== 'inside' && st.id !== 'quiet') S.cued = false;   /* plan F: a sheet over it is not a new line; out of his place, the next 'Tap an empty lot' breathes the lots again */
     marksShow(['good', 'bad', 'spot', 'pick'].indexOf(st.id) >= 0 && !someoneElse());
     if (st.id === 'quiet') { hide('quiet'); return out(st); }
     var other = someoneElse(); if (other) { hide(other); return out(st); }

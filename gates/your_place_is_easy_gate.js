@@ -41,6 +41,21 @@
      H1  engine: planted, the first build booked, on the map away from his place: one YOUR PLACE button; at his door, nothing
      H2  on the demo after Y7: at his door the glass is quiet; walked away by the map's own travel, one YOUR PLACE button (44 px and
          up, under the finger, no face, no words); a tap walks him home and opens his place
+   HOME BASE 7 (12/4), PLANS F, G AND H (the stranger's walk, moments 9, 10, 11 and the record's door):
+     G1  engine firstDesk(): a new game's first desk is three, food, water, a wall (flow.first_desk), all open; once a build is booked
+         null (the whole desk); a modder shutting one fills from the cheapest open build, never a row that is not a build; P5 PLANTED:
+         the old desk (every build) reads red
+     F1  on the demo, as the glass says 'Tap an empty lot to build.', the empty lots breathe ONCE on his camera (the screen's own paint
+         log): lit past .9, rising from under it, gone by the bar's end (two seconds), one cue; P planted: a flat glow reads red
+     G2  the desk on the lot: the three and MORE, said plainly, nothing else on it (no bill, no chips); MORE is the whole desk; the sheet
+         closed and the lot tapped again, the three again
+     G3  a build bought: the sheet steps aside at once, the lot taped off on his camera, the glass says 'It goes up tonight.'; the lots did
+         not breathe again for a sheet closing
+     H3  before planting the phone's band has no YOUR PLACE; planted, on the map, the band says his place's name, under the finger; a
+         tap opens the phone's YOUR PLACE page with its record (PLANTED DAY, A NIGHT); its back puts it away; P planted: the band shown
+         before planting reads red
+   ALSO FIXED ON THE WAY (12/4): every sheet at his place threw (WORLD 19 12/2l read a hall's box his place does not have), so the desk
+   never opened: Y7 was red on main.
    About 3 minutes a way; --engine a second.
    ========================================================================== */
 'use strict';
@@ -116,6 +131,13 @@ let p3b = false; try { p3b = spotsOk(P3b); } catch (e) { p3b = false; }
 ok('P3 planted: the same spots backwards, and with the road block put in, each read red on A1\'s test', !spotsOk(P3a) && !p3b);
 const gv = [H.gives(SP[0].g), H.gives(SP[SP.length - 1].g)];
 ok('A2 what a spot gives, in a few words: "' + gv.join('" / "') + '"', /^Water and a road\. Quiet\.$/.test(gv[0]) && /Raiders near\.$/.test(gv[1]) && gv.every(t => t.length <= 40), JSON.stringify(gv));
+/* PLAN G (HOME BASE 7 12/4): the first desk short */
+const L0 = H.locks({}), fd0 = H.firstDesk(L0, 0), fd1 = H.firstDesk(L0, 1), Lg = Object.assign({}, L0, { garden: { open: false } }), fdg = H.firstDesk(Lg, 0);
+const fdOk = (f, L) => Array.isArray(f) && f.length === 3 && new Set(f).size === 3 && f.every(id => DATA.builds[id] && !Array.isArray(DATA.builds[id]) && 'cost' in DATA.builds[id] && H.isOpen(L, id));
+ok('G1 the first desk: ' + fd0 + ' (a new game: food, water, a wall, all open); a build booked: ' + fd1 + '; the garden shut by a modder: ' + fdg + ' (the cheapest open fills it, never the families\' names)',
+   fdOk(fd0, L0) && fd0.join() === DATA.flow.first_desk.show.join() && fd1 === null && fdOk(fdg, Lg) && fdg.indexOf('garden') < 0 && fdg.indexOf('families') < 0, JSON.stringify([fd0, fd1, fdg]));
+const every = Object.keys(DATA.builds).filter(k => k.charAt(0) !== '_' && !Array.isArray(DATA.builds[k]));
+ok('P5 planted: the old desk (every build, ' + every.length + ') reads red on G1\'s test', !fdOk(every, L0));
 if (process.argv.includes('--engine')) done();
 
 /* ---------------- ON THE DEMO ---------------- */
@@ -133,6 +155,13 @@ async function laid(P, F) {
       inGlass: q.left >= 0 && q.top >= 0 && q.right <= innerWidth && q.bottom <= innerHeight }; });
   return Object.assign(p, { bs, geo, thumbs: bs.length > 0 && bs.every(b => b.h >= 44 && b.w >= 44 && b.hit && b.in) });
 }
+/* PLAN H: the phone's band (in the top page): YOUR PLACE's button, shown or not, its middle and whether the finger lands on it */
+const band = P => P.evaluate(() => { const c = document.querySelector('#bohphone .home .bpctx'), b = c && c.querySelector('.hm'); if (!b) return null; const r = b.getBoundingClientRect(), on = r.width > 2 && getComputedStyle(b).display !== 'none';
+  const h = on ? document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2) : null; return { on, txt: (b.innerText || '').replace(/\s+/g, ' ').trim(), x: r.left + r.width / 2, y: r.top + r.height / 2, w: Math.round(r.width), h: Math.round(r.height), hit: !!h && b.contains(h) }; }).catch(() => null);
+const phonePage = P => P.evaluate(() => { const pg = document.querySelector('#bohphone .page'); return pg ? { page: pg.dataset.page || '', txt: (pg.innerText || '').replace(/\s+/g, ' ').trim() } : null; }).catch(() => null);
+const bandOk = (b0, b1, pg, gone) => !!b0 && !b0.on && !!b1 && b1.on && b1.hit && b1.txt.length > 0 && !!pg && pg.page === 'home' && /PLANTED DAY/.test(pg.txt) && /A NIGHT/.test(pg.txt) && !!gone && gone.page === '';
+/* PLAN F: the breath as his place's screen painted it, frame by frame: [t ms, how lit] */
+const breathOk = (log, cues) => Array.isArray(log) && log.length >= 5 && Math.max.apply(null, log.map(x => x[1])) >= 0.9 && log[0][1] < 0.9 && log[log.length - 1][0] >= 1500 && log[log.length - 1][0] <= 2100 && cues === 1;
 (async () => {
   for (const prof of PROFS) {
     console.log('ON THE DEMO, ' + prof);
@@ -159,6 +188,7 @@ async function laid(P, F) {
        !!y2 && !y2.timedOut && !!l2 && !!men2 && l2.who === men2 && l2.face > 200 && l2.font >= 20 && l2.line === y2.line, JSON.stringify([y2, l2 && { who: l2.who, face: l2.face, font: l2.font, line: l2.line }, men2]));
     ok('Y2 LOOK FOR GROUND (gold) and LATER: ' + (l2 ? l2.bs.map(b => b.id + ' ' + b.w + 'x' + b.h + (b.hit ? '' : ' MISSED')).join(', ') : '-') + '; the panel in the glass and clear of the phone (' + (l2 && l2.geo.box) + ' / ' + (l2 && l2.geo.phone) + ')',
        !!l2 && l2.thumbs && l2.bs.map(b => b.id).join() === 'look,later' && l2.bs[0].gold && l2.geo.inGlass && !l2.geo.overPhone, JSON.stringify(l2 && [l2.bs, l2.geo]));
+    const hb0 = await band(P);   /* plan H: before planting, the band has no YOUR PLACE */
     /* PLANTED: the same tests on a button shrunk to 30 px, and the panel put over the phone */
     const pl = await F.evaluate(() => { const b = document.querySelector('#yourplace button[data-yp="later"]'), d = document.getElementById('yourplace'); const keep = [b.style.cssText, d.style.cssText];
       b.style.minHeight = '30px'; b.style.height = '30px'; b.style.padding = '0'; const r = window.BOH_PHONE_RECT(); d.style.left = Math.round(r.left) + 'px'; d.style.right = ''; window.__YP_KEEP = keep; return true; });
@@ -271,6 +301,15 @@ async function laid(P, F) {
     await GL.tap(P, F, 'plant', 1800);
     const pl5 = await F.evaluate(() => BohemiaHomeMap.state().planted), y5p = await GL.until(F, 'planted', 20000), l5p = await laid(P, F);
     ok('Y5 planted (' + pl5 + '): "' + (y5p && y5p.line) + '" and GO IN, gold, under the finger', pl5 && !!y5p && y5p.step === 'planted' && !!l5p && l5p.thumbs && l5p.bs.map(b => b.id).join() === 'in' && l5p.bs[0].gold, JSON.stringify([y5p, l5p && l5p.bs]));
+    /* H3 PLAN H (HOME BASE 7 12/4): planted, on the map, the phone's band is YOUR PLACE, the record's door */
+    let hb1 = null; for (let i = 0; i < 12; i++) { hb1 = await band(P); if (hb1 && hb1.on) break; await P.waitForTimeout(250); }
+    let pg3 = null, pg3b = null;
+    if (hb1 && hb1.on) { await P.touchscreen.tap(hb1.x, hb1.y); await P.waitForTimeout(900); pg3 = await phonePage(P);
+      const back = await P.evaluate(() => { const b = document.querySelector('#bohphone .page .ph'); if (!b) return null; const r = b.getBoundingClientRect(); return r.width > 2 ? [r.left + r.width / 2, r.top + r.height / 2] : null; });
+      if (back) { await P.touchscreen.tap(back[0], back[1]); await P.waitForTimeout(700); } pg3b = await phonePage(P); }
+    ok('H3 (plan H) before planting the band had no YOUR PLACE (' + (hb0 && hb0.on) + '); planted, on the map, it says "' + (hb1 && hb1.txt) + '" (' + (hb1 && hb1.w + 'x' + hb1.h + (hb1.hit ? '' : ' MISSED')) + '); a tap opens its record ("' + (pg3 && pg3.txt.slice(0, 90)) + '"), its back puts it away (' + (pg3b && JSON.stringify(pg3b.page)) + ')',
+       bandOk(hb0, hb1, pg3, pg3b), JSON.stringify([hb0, hb1, pg3, pg3b]));
+    ok('P planted: the band shown before planting reads red on H3', !bandOk(Object.assign({}, hb0, { on: true }), hb1, pg3, pg3b));
     /* Y6 GO IN by the map's own door */
     await GL.tap(P, F, 'in', 1200);
     let fr = null; for (let i = 0; i < 80 && !fr; i++) { await P.waitForTimeout(400); for (const x of P.frames()) if (/SETTLEMENT/.test(x.url()) && await x.evaluate(() => { try { return BohemiaSettlement.ready() && !!(window.__HOME_FEED && window.__HOME_FEED.on); } catch (e) { return false; } }).catch(() => false)) { fr = x; break; } }
@@ -281,6 +320,13 @@ async function laid(P, F) {
     const lotOnGlass = lot && sfb ? [sfb.x + lot[0] - mfb.x, sfb.y + lot[1] - mfb.y] : null, gb = l6 && l6.geo.box;
     const overLot = !!(lotOnGlass && gb && lotOnGlass[0] >= gb[0] && lotOnGlass[0] <= gb[0] + gb[2] && lotOnGlass[1] >= gb[1] && lotOnGlass[1] <= gb[1] + gb[3]);
     ok('Y6 GO IN opened his place (' + !!fr + '); once its arrival card is gone (' + !arrive6 + ') the glass says "' + (y6 && y6.line) + '", not over the empty lot it means (' + (lotOnGlass && lotOnGlass.map(Math.round)) + ' against ' + gb + ')', !!fr && !!y6 && y6.step === 'inside' && arrive6 === false && !!lot && !overLot, JSON.stringify([y6, lot, gb, arrive6]));
+    /* F1 PLAN F (HOME BASE 7 12/4): the empty lots breathe once as the glass says it (the screen's own paint log, read after the bar) */
+    let f1 = null; for (let i = 0; i < 30 && fr; i++) { await P.waitForTimeout(250); f1 = await fr.evaluate(() => { const d = __HOME_PLOTS_DRAWN(); return d ? { log: d.cueLog, cues: d.cues, cue: d.cue, plots: d.plots.length } : null; }); if (f1 && f1.cues && f1.cue === null && f1.log.length) break; }   /* the bar is two seconds; read it when it is over */
+    ok('F1 (plan F) the empty lots breathed once as "' + (y6 && y6.line) + '" was said: ' + (f1 && f1.log ? f1.log.map(x => x[0] + 'ms ' + x[1]).join(', ') : 'no breath') + ' (' + (f1 && f1.cues) + ' cue, ' + (f1 && f1.plots) + ' lots drawn)',
+       !!f1 && breathOk(f1.log, f1.cues) && f1.cue === null, JSON.stringify([f1, await F.evaluate(() => BohemiaHomeMap.cues ? BohemiaHomeMap.cues().map(c => Object.assign({ abs: Math.round(performance.timeOrigin + c.t) }, c)) : null),
+         await Promise.all(P.frames().filter(x => /SETTLEMENT/.test(x.url())).map(x => x.evaluate(() => ({ id: window.frameElement && window.frameElement.id, got: window.__HOME_CUE_GOT || null, on: !!(window.__HOME_FEED && __HOME_FEED.on), born: Math.round(performance.timeOrigin), now: Math.round(performance.timeOrigin + performance.now()) })).catch(e => String(e).slice(0, 60)))),
+         await F.evaluate(() => (window.__YOUR_PLACE && window.__YOUR_PLACE.said || []).slice(-3))]));
+    ok('P planted: a flat glow (no rise and fall) reads red on F1', !breathOk((f1 && f1.log || []).map(x => [x[0], 0.5]), 1));
     /* Y7 the lot, the desk, a build, the sheet closed: said once, then quiet */
     let y7 = null, y7b = null, y7q = null, bought = null;
     if (fr && lot) {
@@ -288,11 +334,27 @@ async function laid(P, F) {
       for (let i = 0; i < 3; i++) { const w = await fr.evaluate(() => { const w = BohemiaSettlement.where('build'); return w ? [w.x, w.y] : null; }); if (!w) break;
         await P.touchscreen.tap(sfb.x + w[0], sfb.y + w[1]); await P.waitForTimeout(1500); if (await fr.evaluate(() => !!BohemiaSettlement.state.open)) break; }
       y7 = await GL.state(F);
-      bought = await fr.evaluate(() => { const b = [...document.querySelectorAll('#sbody .act[data-build]')].filter(e => !e.disabled)[0]; if (!b) return null; const r = b.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, t: b.innerText.replace(/\s+/g, ' ').slice(0, 40) }; });
+      /* G2 PLAN G (HOME BASE 7 12/4): the first desk is three and MORE; MORE the whole desk; the lot again, three again */
+      const desk = () => fr.evaluate(() => ({ open: BohemiaSettlement.state.open, line: ((document.querySelector('#sbody .say') || {}).innerText || '').replace(/\s+/g, ' ').trim(),
+        rows: [...document.querySelectorAll('#sbody .act')].map(b => b.dataset.build || b.dataset.place || (b.dataset.more != null ? 'MORE' : '?')), bill: !!document.querySelector('#sbody .hdesk'), chips: !!document.querySelector('#sbody .hcan') }));
+      const settled = async sel => { let a = null; for (let i = 0; i < 20; i++) { const b = await fr.evaluate(q => { const e = document.querySelector(q); if (!e) return null; const r = e.getBoundingClientRect(); return r.width > 2 ? [Math.round(r.left + r.width / 2), Math.round(r.top + r.height / 2)] : null; }, sel);
+        if (b && a && b[0] === a[0] && b[1] === a[1]) return b; a = b; await P.waitForTimeout(150); } return a; };   /* the sheet slides up: a thumb waits for it to stop */
+      const g2a = await desk(); const mo = await settled('#sbody .act.hmore'); if (mo) { await P.touchscreen.tap(sfb.x + mo[0], sfb.y + mo[1]); await P.waitForTimeout(900); }
+      const g2b = await desk(); const cl2 = await settled('#close'); if (cl2) { await P.touchscreen.tap(sfb.x + cl2[0], sfb.y + cl2[1]); await P.waitForTimeout(900); }
+      const w2 = await fr.evaluate(() => { const w = BohemiaSettlement.where('build'); return w ? [w.x, w.y] : null; }); if (w2) { await P.touchscreen.tap(sfb.x + w2[0], sfb.y + w2[1]); await P.waitForTimeout(1500); }
+      const g2c = await desk(), FL = DATA.flow.first_desk, three = q => !!q && q.open === 'build' && q.rows.join() === FL.show.join() + ',MORE' && q.line.indexOf(FL.line) >= 0 && !q.bill && !q.chips;
+      ok('G2 (plan G) the first desk on the lot: ' + (g2a && g2a.rows.join(' ')) + ', "' + (g2a && g2a.line) + '", no bill or chips; MORE: ' + (g2b && g2b.rows.length) + ' rows and the bill; the lot again: ' + (g2c && g2c.rows.join(' ')),
+         three(g2a) && !!g2b && g2b.rows.length >= 12 && g2b.bill && g2b.rows.indexOf('MORE') < 0 && three(g2c), JSON.stringify([g2a, g2b, g2c]));
+      bought = await fr.evaluate(() => { const b = [...document.querySelectorAll('#sbody .act[data-build]')].filter(e => !e.disabled)[0]; if (!b) return null; const r = b.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, t: b.innerText.replace(/\s+/g, ' ').slice(0, 40), id: b.dataset.build }; });
       if (bought) { await P.touchscreen.tap(sfb.x + bought.x, sfb.y + bought.y); await P.waitForTimeout(1500); }
+      /* G3 PLAN G: the sheet steps aside so he sees it go up */
+      const g3 = await fr.evaluate(() => { const d = __HOME_PLOTS_DRAWN(); return { open: BohemiaSettlement.state.open, going: (d && d.slots || []).filter(x => /~$/.test(x)), taped: (window.__HOME_FEED_DRAWN && __HOME_FEED_DRAWN().going) || null, cues: d && d.cues }; });
+      const g3s = await GL.until(F, 'built', 8000);
+      ok('G3 (plan G) ' + (bought && bought.id) + ' bought: the sheet stepped aside (' + (g3 && g3.open) + '), the lot going up on his camera (' + (g3 && g3.going.join()) + '), the glass "' + (g3s && g3s.line) + '"; the lots did not breathe again (' + (g3 && g3.cues) + ' cue)',
+         !!bought && !!g3 && g3.open === null && g3.going.length === 1 && g3.going[0].indexOf('=' + bought.id + '~') > 0 && !!g3s && g3s.step === 'built' && g3.cues === 1, JSON.stringify([bought, g3, g3s]));
       const cx = await fr.evaluate(() => { const x = document.getElementById('close'); if (!x) return null; const r = x.getBoundingClientRect(); return r.width > 1 ? [r.left + r.width / 2, r.top + r.height / 2] : null; });
       if (cx) await P.touchscreen.tap(sfb.x + cx[0], sfb.y + cx[1]); await P.waitForTimeout(1200);   /* the sheet's own close, by a tap */
-      y7b = await GL.until(F, 'built', 15000);
+      y7b = (g3s && g3s.step === 'built' && !g3s.timedOut) ? g3s : await GL.until(F, 'built', 15000);   /* G3 already heard it (it is said for seven seconds) */
       for (let i = 0; i < 40; i++) { await P.waitForTimeout(500); const s = await GL.state(F); if (s && s.step === 'quiet') { y7q = s; break; } }
     }
     const y7ok = !!y7 && !y7.shown && !!bought && !!y7b && !y7b.timedOut && y7b.step === 'built' && !!y7q && !y7q.shown;

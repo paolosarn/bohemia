@@ -20,6 +20,7 @@
    Run: node gates/his_place_like_the_towns_gate.js [--only phone_landscape|phone_portrait]
    ========================================================================== */
 'use strict';
+const DESK = require(require('path').join(__dirname, '../tools/bohemia_home_desk.js'));
 const path = require('path');
 const ROOT = path.dirname(__dirname);
 let pass = 0, fail = 0;
@@ -70,7 +71,7 @@ const above = (v, s, g) => v.W >= g.W - 1 && v.Y <= 0.5 && Math.abs(v.Y + v.H - 
          covers(v1, glass) && free.length === 12, JSON.stringify({ v1, plots }));
       ok('P1 planted: the old fit (551 px wide, black on the phone\'s side) reads red on L1', !covers({ X: 0, Y: 0, W: 551, H: 310 }, glass));
       const p6 = await fr.evaluate(() => { for (const n of [6, 7, 5, 8, 10]) { const p = window.__HOME_PLOT_AT(n); if (p) { const e = document.elementFromPoint(p.x, p.y); if (e && e.id === 'hfeed') return Object.assign({ n }, p); } } return null; });
-      await P.touchscreen.tap(fb.x + p6.x, fb.y + p6.y); await P.waitForTimeout(1800);
+      await P.touchscreen.tap(fb.x + p6.x, fb.y + p6.y); await P.waitForTimeout(1800); await DESK.more(P, fr);   /* AMENDED HOME BASE 7 12/4 (plan G): the whole desk is a tap on MORE */
       const s2 = await sheetOf(fr), v2 = await fr.evaluate(() => window.__HOME_FEED_VIEW()), pl = await fr.evaluate(n => window.__HOME_PLOT_AT(n), p6.n);
       const rows = await fr.evaluate(() => [...document.querySelectorAll('#sbody .act[data-build], #sbody .act[data-place]')].map(e => { const r = e.getBoundingClientRect(); return [e.dataset.build || e.dataset.place, Math.round(r.height), Math.round(r.top), Math.round(r.bottom)]; }));
       const capH = glass.H * .7, noScroll = s2.scroll[0] <= s2.scroll[1] + 1 && s2.scroll[2] <= s2.scroll[3] + 1;
@@ -81,7 +82,7 @@ const above = (v, s, g) => v.W >= g.W - 1 && v.Y <= 0.5 && Math.abs(v.Y + v.H - 
     } else {
       const fit = v1.W / v1.H, whole = Math.abs(fit - 180 / 320) < .02 && v1.X >= -0.5 && v1.Y >= -0.5 && v1.X + v1.W <= glass.W + .5;
       const p6 = await fr.evaluate(() => { const p = window.__HOME_PLOT_AT(6); return p; });
-      await P.touchscreen.tap(fb.x + p6.x, fb.y + p6.y); await P.waitForTimeout(1800);
+      await P.touchscreen.tap(fb.x + p6.x, fb.y + p6.y); await P.waitForTimeout(1800); await DESK.more(P, fr);   /* AMENDED HOME BASE 7 12/4 (plan G): the whole desk is a tap on MORE */
       const s3 = await sheetOf(fr), v3 = await fr.evaluate(() => window.__HOME_FEED_VIEW());
       const kids = await fr.evaluate(() => { const b = document.getElementById('sbody'); const t = q => { const e = b.querySelector(':scope>' + q); return e ? Math.round(e.getBoundingClientRect().top) : null; }; return { who: t('.who'), can: t('.hplanrow'), desk: t('.hdesk'), earned: t('.hearned'), acts: t('.acts') }; });
       const stacked = k => k.who != null && k.who < k.can && k.can < k.desk && k.desk < k.earned && k.earned < k.acts;

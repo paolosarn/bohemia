@@ -32,7 +32,7 @@ for fp in a['films']:
         if side and first is None and t > fr[0]['t'] + (a['poster_at'] if a.get('poster_at') else min(20000, (end - fr[0]['t']) / 2)): first = C.copy()   # the poster: 20 s into the sideways film, or its middle when it is shorter
         t += 1000 * SPEED / FPS
 cmd = ['ffmpeg', '-y', '-loglevel', 'error', '-framerate', str(FPS), '-i', os.path.join(seq, '%05d.jpg'), '-vf', 'scale=720:720', '-c:v', 'libx264', '-pix_fmt', 'yuv420p',
-       '-crf', '31', '-preset', 'slow', '-movflags', '+faststart', a['out']]
+       '-crf', str(a.get('crf', 31)), '-preset', 'slow', '-movflags', '+faststart', a['out']]   # HOME BASE 7 12/4: a card can ask for a lighter clip (crf; the site's 900 MB cap)
 subprocess.run(cmd, check=True)
 if first is not None: first.resize((720, 720), Image.LANCZOS).save(a['first'], 'WEBP', quality=80, method=6)
 print(json.dumps({'frames': k, 'seconds': round(k / FPS, 1), 'mb': round(os.path.getsize(a['out']) / 1e6, 2)}))

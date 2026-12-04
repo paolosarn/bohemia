@@ -94,6 +94,7 @@
    Run: node gates/home_base_gate.js [--engine] [--only phone_portrait]
    ========================================================================== */
 'use strict';
+const DESK = require(require('path').join(__dirname, '../tools/bohemia_home_desk.js'));
 const path = require('path');
 const fs = require('fs');
 const ROOT = path.dirname(__dirname);
@@ -420,7 +421,8 @@ async function phoneText(P) { return P.evaluate(() => { const e = document.query
       const deskUp = () => { if (/^h\d+$/.test(BohemiaSettlement.state.open || '')) { const m = document.querySelector('#sbody .act[data-home="more"]'); if (m) m.click(); } return !!document.querySelector('#sbody .hcan'); };
       let d15 = false;
       for (let t = 0; t < 3 && !d15; t++) { const lp = await fr.evaluate(() => { const f = window.__HOME_FEED; if (!f || !f.on) return null; const n = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].filter(x => !f.slots[x])[0]; return n ? window.__HOME_FEED_AT(n) : null; });   /* an empty lot of the footage */
-        if (!lp) break; await P.touchscreen.tap(fb.x + lp.x, fb.y + lp.y); for (let i = 0; i < 12 && !d15; i++) { await P.waitForTimeout(250); d15 = await fr.evaluate(deskUp).catch(() => false); } }
+        if (!lp) break; await P.touchscreen.tap(fb.x + lp.x, fb.y + lp.y); await P.waitForTimeout(600); await DESK.more(P, fr);   /* AMENDED HOME BASE 7 12/4 (plan G): the whole desk is a tap on MORE until his first build */
+        for (let i = 0; i < 12 && !d15; i++) { await P.waitForTimeout(250); d15 = await fr.evaluate(deskUp).catch(() => false); } }
       if (!d15) d15 = await tap15('build', deskUp);
       const can15 = await fr.evaluate(() => window.__HOME_CAN || []);
       ok('D15 the desk says what his place can do: ' + can15.join(', '), d15 && can15.indexOf('TRADE') >= 0 && can15.indexOf('MEND (shut)') >= 0 && can15.indexOf('HEAL (shut)') >= 0, JSON.stringify(can15));
@@ -468,7 +470,8 @@ async function phoneText(P) { return P.evaluate(() => { const e = document.query
       const settle17 = async () => { for (let i = 0; i < 25; i++) { const still = await fr.evaluate(() => { const t = getComputedStyle(document.getElementById('sheet')).transform; return t === 'none' || t === 'matrix(1, 0, 0, 1, 0, 0)'; }).catch(() => true); if (still) return; await P.waitForTimeout(100); } };   /* a thumb taps the row it sees: the sheet's opening has finished (measured 11/17: a row read mid-opening, at a tenth of its size) */
       const tapQ17 = async (q, done) => { for (let t = 0; t < 3; t++) { await settle17(); const w = await sel17(q); if (!w) return false; await P.touchscreen.tap(fb.x + w[0], fb.y + w[1]); for (let i = 0; i < 12; i++) { await P.waitForTimeout(250); if (await fr.evaluate(done).catch(() => false)) return true; } } return false; };
       await F.evaluate(() => { const w = wagonGet() || {}; w.tape = 30; wagonPut(w); window.__HOME_PLACE_BUILT = null; });
-      await tap15('build', () => { if (/^h\d+$/.test(BohemiaSettlement.state.open || '')) { const m = document.querySelector('#sbody .act[data-home="more"]'); if (m) m.click(); } return !!document.querySelector('#sbody .act[data-place="yard"]'); });
+      await tap15('build', () => { if (/^h\d+$/.test(BohemiaSettlement.state.open || '')) { const m = document.querySelector('#sbody .act[data-home="more"]'); if (m) m.click(); } return !!document.querySelector('#sbody .act[data-place="yard"], #sbody .act.hmore'); });
+      await DESK.more(P, fr);   /* AMENDED HOME BASE 7 12/4 (plan G): the first desk is three and MORE; his own three are behind MORE */
       const rows17 = await fr.evaluate(() => [...document.querySelectorAll('#sbody .act[data-place]')].map(b => b.dataset.place + ':' + b.textContent));
       ok('D17 the desk offers his own three: ' + rows17.map(x => x.split(':')[0]).join(', '), ['yard', 'forge', 'lookout'].every(k => rows17.some(x => x.indexOf(k + ':') === 0)) && rows17.every(x => /1 BATTERY/.test(x)), JSON.stringify(rows17));
       const b17 = await F.evaluate(() => loopBats());
@@ -690,7 +693,7 @@ async function phoneText(P) { return P.evaluate(() => { const e = document.query
           await fr.evaluate(() => { if (/^h\d+$/.test(BohemiaSettlement.state.open || '')) { const m = document.querySelector('#sbody .act[data-home="more"]'); if (m) m.click(); } }).catch(() => {});   /* one of his things under the thumb: its BUILD MORE */
           up = await fr.evaluate(() => BohemiaSettlement.state.open === 'build' && !!document.querySelector('#sbody .hdesk')).catch(() => false); }
         if (up || await fr.evaluate(() => !!BohemiaSettlement.state.open).catch(() => false)) break; }   /* a sheet that opened late is never pressed through */
-      await P.waitForTimeout(600);
+      await P.waitForTimeout(600); await DESK.more(P, fr);   /* AMENDED HOME BASE 7 12/4 (plan G): the first desk is three and MORE; the bill and NAME IT are behind MORE until his first build */
       const dk = await fr.evaluate(() => { const b = document.getElementById('sbody'), t = b ? b.innerText : '', c = b && b.querySelector('canvas.hplan'), sh = b && b.closest('[id]');
         const press = [].slice.call(b ? b.querySelectorAll('button') : []).filter(x => x.offsetWidth).map(x => { const r = x.getBoundingClientRect(); return [Math.round(r.width), Math.round(r.height), r.bottom <= innerHeight + 0.5 && r.top >= -0.5 && r.right <= innerWidth + 0.5 && r.left >= -0.5, x.textContent.slice(0, 14)]; });   /* 11/11: its sides too (a long line pushed the fourth column of builds off the glass sideways) */
         return { t, plan: window.__HOME_PLAN || null, canvas: !!c, press, open: BohemiaSettlement.state.open, lens: window.__HOME_LENS || null, feed: !!(window.__HOME_FEED && window.__HOME_FEED.on) }; });

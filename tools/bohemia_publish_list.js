@@ -144,6 +144,21 @@ const DEAD_KINDS = [
      gates/home_settlement_gate.py, on the disk */
   { dir: 'records/target/home_settlement', kind: /\/gate\/gate_cam\d+_(wide|tall)_(lot\d+|all)\.png$/, tell: /gate_cam|home_settlement\/gate\//,
     why: "his place's proof renders (every lot from every camera): the loaders build manifest.json, plates, near and pieces only; the home settlement gate reads these from the disk" },
+  /* HOME BASE 7, 12/4/26 (rule 482(c); PAGES PUBLISH at 900.9 MB of 900 on main before BUILD 12/4zc's card): (1) his place's two dead
+     cameras. Paolo 11/28 (ask row 788): 'one camera angle from that angle from now on'; the screen builds every plate, near and piece name
+     from HF.cam, which is HF_CAM (1) every frame (BOHEMIA_SETTLEMENT_SCREEN.html homeFeedLoop, homeFeedWarm's cams = [HF_CAM]); the 11/3
+     camera page that cut between three (BOHEMIA_YOUR_SETTLEMENT.html) is judged and not published. CAM 2 and CAM 3's plates, near frames
+     and pieces, 1,512 files, 1.11 MB, stay on the disk for the pipeline and home_settlement_gate.py. (2) the old VOTE stills in the folder
+     (vote_*.webp): a card that still shows one names it exactly and it still ships (rule 2: vote_intimate.webp); vote_all_twelve's card is
+     judged, 0.53 MB. THE TELL: a published page that names a second camera (HF_CAM set past 1, or a cam2 / cam3 name written out) */
+  { dir: 'records/target/home_settlement', kind: /\/(plates\/block_cam[23]_|near\/cam[23]_|pieces\/[^/]*_cam[23]_)[^/]*\.png$/, tell: /HF_CAM\s*=\s*[2-9]|block_cam[23]_|near\/cam[23]_|_cam[23]_(tall|wide)/,
+    why: "his place's second and third cameras: one camera since 11/28 (HF_CAM = 1, the screen builds every name from it); the pipeline and the home settlement gate read them on the disk" },
+  { dir: 'records/target/home_settlement', kind: (function () {   /* a still a card the VOTE tab can still draw is never one of these */
+      const shown = new Set();
+      try { (shownCards(fs.readFileSync(path.join(ROOT, REGISTRY), 'utf8')) || []).forEach(it => ['src', 'first'].forEach(k => { const v = it.show && it.show[k]; if (v) shown.add(path.posix.normalize(path.posix.join('slices', v))); })); } catch (e) {}
+      return { test: (f) => /\/vote_[^/]*\.webp$/.test(f) && !shown.has(f), toString: () => 'an old VOTE still no card shows', size: shown.size };
+    })(), tell: /home_settlement\/vote_|['"`]vote_['"`]\s*\+/,
+    why: "his place's old VOTE stills whose cards are judged: no code builds the name; a card still shown keeps its still" },
 ];
 /* and rule 3 does not take a folder whole that the code names only in prose (a path in a comment broken at the line's end) */
 const NOT_WHOLE = new Map([

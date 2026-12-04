@@ -496,6 +496,7 @@
     "why": { "far": "Nothing good near.", "on_road": "This is the road.", "on_water": "This is the water.", "on_wash": "A wash. It floods.", "on_rock": "Bare rock.", "walled": "Somebody's walls.", "dump": "The dump.", "town": "Somebody lives here.", "boss": "Somebody's place.", "water": "No water near.", "road": "No road in.", "ground": "Nothing here.", "nothing": "Nothing here." },
     "buttons": { "look": "LOOK FOR GROUND", "later": "LATER", "pill": "YOUR PLACE", "plant": "PLANT HERE", "walk": "WALK THERE", "close": "CLOSE", "no": "NOT YET", "in": "GO IN", "home": "YOUR PLACE" },
     "marks": { "water": "WATER", "power": "POWER", "road": "ROAD", "safe": "SAFE" },
+    "first_desk": { "_about": "plan G (HOME BASE 7 12/4): until his first build is booked, the desk opened on a lot shows THREE, these, the ones open (engine firstDesk fills from the cheapest open if a modder shuts one), and MORE for the whole desk; after a build is bought the sheet steps aside so he sees the lot taped off; words draft", "show": ["garden", "tank", "wall"], "line": "Food, water, a wall. Start there.", "more": "MORE", "more_sub": "{n} MORE" },
     "facts": { "town": "{town} {d} BLOCKS", "next": "{town} NEXT DOOR", "no_town": "NO TOWN NEAR", "crew": "HELD BY {crew}", "nobody": "NOBODY HOLDS IT", "_about": "plan A2 (HOME BASE 6 12/1): under the four marks, the nearest town and how far (its board and its market) and whose streets, in their colour; words draft" }
   },
   "unlocks": {
