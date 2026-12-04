@@ -40,7 +40,8 @@ for p in ['records/BOHEMIA_THE_WHOLE_GAME.md',
           'records/BOHEMIA_THE_COMBAT_BOARD_ASSETS_WHAT_WE_HAVE_AND_WHAT_WE_NEED_9_29_26.md',
           'records/BOHEMIA_THE_REVAMP_LIST_9_24_26.md',
           'reference/BOHEMIA_GROK_ASKS.md',
-          'reference/BOHEMIA_GROK_STANDING_RESEARCH.md']:
+          'reference/BOHEMIA_GROK_STANDING_RESEARCH.md',
+          'reference/BOHEMIA_GROK_IMAGINE_GUIDE.md']:
     if os.path.exists(p): add('PAGE ' + os.path.basename(p), p)
 s=''.join(out); open('reference/BOHEMIA_MASTER_FOR_GROK.md','w',encoding='utf-8').write(s)
 print('master bytes', len(s), 'laws', len(laws))
