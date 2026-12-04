@@ -131,6 +131,11 @@
     { id: 'field',  name: 'FIELDS',      piece: { kit: 'school',      code: 13 }, kind: 'food',
       makes: { resources: 1 }, six: 'food', fight: 'open', century: 'lot:field',
       says: 'rows off his seed, food every day' },
+    /* BOSSES TWO 12/4 (rule 497): THE SEED's drawers come home: last year's seed kept dry, so the crop comes up again without buying
+       seed; earned by his SEED (records/target/bb/home_base.json unlocks.seedstore); its piece is the shed's until HOME BASE cuts its own */
+    { id: 'seedstore', name: 'SEED STORE', piece: { kit: 'trailer',     code: 7 },  kind: 'food',
+      makes: { resources: 1 }, six: 'food', fight: 'building', century: 'lot:seedstore',
+      says: 'last year\'s seed, kept dry' },
     { id: 'solar',  name: 'SOLAR PANEL', piece: { kit: 'solar',       code: 7 },  kind: 'light',
       makes: { electricity: 'POWER' }, six: 'batteries', fight: 'building', century: 'lot:solar',
       says: 'a battery a day, off the sun' },

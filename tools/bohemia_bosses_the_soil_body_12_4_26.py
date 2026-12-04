@@ -146,33 +146,9 @@ NOTE = 'BOSSES 12/4 adds THE SOIL (tools/bohemia_bosses_the_soil_body_12_4_26.py
 
 
 def pack():
-    """BOSSES 4's pack with his face on the bosses' strip after THE SMITH (the sixteen-to-eighteen tool's way: the fight's first face
-    strip is full at the WebP limit, measured 11/17)"""
-    from PIL import Image
-    ip = os.path.join(ROOT, 'slices/fight_rig/fight_rig.json'); I0 = json.load(open(ip))
-    faces0, bosses0 = I0['faces'], I0['bosses']
-    mine = [m for m in (faces0.get('more') or []) if m.get('file') == STRIP]
-    assert mine, 'the bosses face strip is gone: read fight_rig.json faces.more before packing'
-    I0['faces'] = dict(file=STRIP, size=faces0['size'], order=list(mine[0]['order']))
-    with open(ip, 'w') as f: f.write(json.dumps(I0, indent=1))
-    try:
-        F.pack()
-    finally:
-        I = json.load(open(ip)); tmp = I['faces']
-        fz = dict(faces0); more = []
-        for m in (fz.get('more') or []):
-            if m.get('file') == STRIP:
-                m = dict(m, order=tmp['order'] if tmp.get('file') == STRIP else m['order'])
-                if NOTE not in m.get('by', ''): m['by'] = m.get('by', '') + '; ' + NOTE
-            more.append(m)
-        fz['more'] = more; I['faces'] = fz
-        I['bosses'] = bosses0 if 'THE SOIL' in bosses0 else bosses0.replace(', kind', ', THE SOIL (tools/bohemia_bosses_the_soil_body_12_4_26.py), kind', 1)
-        for p in json.load(open(F.ROLL)):
-            lk = TE.look_of(p['id'])
-            if lk in I['looks']: I['looks'][lk]['dressed'] = "BOSSES [the soil's own body] 12/4: his own pieces on his model (tools/bohemia_bosses_the_soil_body_12_4_26.py)"
-        with open(ip, 'w') as f: f.write(json.dumps(I, indent=1))
-        print('faces on', STRIP, [m for m in fz['more'] if m.get('file') == STRIP][0]['order'])
-
+    """the one boss pack (tools/bohemia_bosses_piece_kit.py strip_pack): his face on the bosses' strip after THE SMITH"""
+    KIT.strip_pack(F, TE, 'THE SOIL', 'tools/bohemia_bosses_the_soil_body_12_4_26.py', NOTE,
+                   "BOSSES [the soil's own body] 12/4: his own pieces on his model (tools/bohemia_bosses_the_soil_body_12_4_26.py)")
 
 if __name__ == '__main__':
     F.patch()

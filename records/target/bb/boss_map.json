@@ -368,6 +368,25 @@
    },
    "feed": "The fairways on {district} are turned over. Rows of something green.",
    "note": "BOSSES 11/29: the ladder's 20th (records/BOHEMIA_THE_BOSS_LADDER_v7_8_7_26.md row 20); his sign follows THE MIDWIFE's like every boss follows the one before, on the same valley (records/BOHEMIA_BOSSES_THE_SOIL_11_29_26.md). BOSSES 12/4: rule 510 ONE ACT, so his row carries no act: the ladder is one ladder"
+  },
+  {
+   "i": 21,
+   "n": "THE SEED",
+   "district": [
+    "library",
+    "campus",
+    "park"
+   ],
+   "sign": {
+    "kind": "flyer",
+    "says": "A seed envelope stapled to a library's book drop: SAVED 2031. ASK FOR THE SEED."
+   },
+   "falls": {
+    "lights": 2,
+    "place": "THE SEED LIBRARY"
+   },
+   "feed": "Beans on {district}, from last year's beans. Nobody bought the seed.",
+   "note": "BOSSES TWO 12/4: the ladder's 21st (records/BOHEMIA_THE_BOSS_LADDER_v7_8_7_26.md row 21), his sign after THE SOIL's like every boss after the one before, on the same valley (records/BOHEMIA_BOSSES_THE_SEED_12_4_26.md); rule 510, one act: his row carries no act"
   }
  ],
  "how_known": {

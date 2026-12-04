@@ -1,0 +1,39 @@
+[
+ {
+  "id": "seed_0",
+  "gang": "Seed",
+  "heritage": "hispanic",
+  "tone": "brown",
+  "skin": [
+   "skin_light",
+   1
+  ],
+  "hair_cut": "HORSESHOE",
+  "hair": [
+   "tape_grey",
+   1
+  ],
+  "face": null,
+  "face_name": "THE STARRED FACE",
+  "legs": "CHARCOAL CROP TROUSER",
+  "feet": "ASH SLOUCH BOOT",
+  "kit": [
+   "SALVAGE SATCHEL"
+  ],
+  "type": "Seed",
+  "top": "CHARCOAL TURTLENECK",
+  "coat": "SAND COCOON COAT",
+  "pieces": [
+   "seed_hook",
+   "seed_drawer",
+   "seed_tags"
+  ],
+  "dials": {
+   "height": 0.55,
+   "belly": -0.45,
+   "shoulders": -0.25,
+   "hips": -0.15
+  },
+  "boss": "THE SEED"
+ }
+]

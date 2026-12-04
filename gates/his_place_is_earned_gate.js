@@ -21,12 +21,12 @@
          old table (every building open) reads red on the first half
    ON THE DEMO, a phone upright and sideways, a NEW GAME (nothing beaten, nobody hired, nobody living there), his place planted:
      D1  THE BUILD LIST: a real tap on a middle plot opens BUILD (and on MORE: HOME BASE 7's plan G, the first desk is three until one is bought); the eight not earned are greyed, each saying how in its own short
-         words, the four basics are not; the progress reads 4 OF 13 BUILDINGS OPEN (13 from BOSSES 11/29: THE SOIL's FIELDS, rule 497); P2 PLANTED: the old desk (nothing locked) reads red
+         words, the four basics are not; the progress reads 4 OF 14 BUILDINGS OPEN (13 from BOSSES 11/29: THE SOIL's FIELDS, 14 from BOSSES TWO 12/4: THE SEED's STORE, rule 497; the words read off the table); P2 PLANTED: the old desk (nothing locked) reads red
      D2  A TAP SAYS HOW: a real tap on the greyed FORGE has the desk's face say the forge's line (THE SMITH), and nothing goes up
          (no forge at his place, no battery, no tape); P3 PLANTED: a forge put up reads red
      D3  THE MAP REFUSES IT TOO: the map's own build and pay calls say LOCKED for the forge and the pump
      D4  EARNED: THE SMITH beaten out in the world (his verb, the way a boss hands it), he comes home: the forge is open on the list
-         (1 BATTERY), the progress reads 5 OF 13, and a real tap on it puts it up; P4 PLANTED: the forge still greyed reads red
+         (1 BATTERY), the progress reads 5 OF 14, and a real tap on it puts it up; P4 PLANTED: the forge still greyed reads red
    Run: node gates/his_place_is_earned_gate.js [--data] [--only phone_portrait|phone_landscape]
    ========================================================================== */
 'use strict';
@@ -70,7 +70,7 @@ function tableBad(U) {
 }
 const tb = tableBad(U);
 const ways = mine.filter(id => U[id] && !U[id].start).map(id => id + ' (' + U[id].by.map(w => w.kind === 'boss' ? verbs[w.verb] : w.kind === 'hired' ? fol[w.who] : w.kind === 'job' ? w.plays : w.kind === 'clout' ? w.at + ' clout' : w.kind === 'found' ? (w.n || 1) + ' ' + w.what + ' found' : w.why || 'somebody').join(' / ') + ')');
-ok('E1 THE TABLE: ' + mine.length + ' buildings, the start ' + START.join(', ') + '; earned: ' + ways.join('; '), mine.length === 13 && tb.length === 0, JSON.stringify(tb));
+ok('E1 THE TABLE: ' + mine.length + ' buildings, the start ' + START.join(', ') + '; earned: ' + ways.join('; '), mine.length === 14 && tb.length === 0, JSON.stringify(tb));   /* 13 to 14: BOSSES TWO 12/4, THE SEED's store joins the table (BOSSES 11/29 brought it 12 to 13 for THE SOIL's fields) */
 const Ubad = JSON.parse(JSON.stringify(U)); Ubad.forge.by = Ubad.forge.by.concat([{ kind: 'boss', verb: 'nobody_hands_this' }]);
 ok('P0 planted: a way naming a verb no boss hands reads red on E1', tableBad(Ubad).length > 0);
 H.setData(HB);
@@ -129,7 +129,7 @@ const deskOk = (desk, locked) => { const L = desk.filter(r => r.locked).map(r =>
     await tapPlot(mid);
     const d1 = await desk(), e1 = await earned(), o1 = await fr.evaluate(() => BohemiaSettlement.state.open);
     ok('D1 THE BUILD LIST (a real tap on plot ' + mid + ', ' + o1 + '): greyed ' + d1.filter(r => r.locked).map(r => r.id + ' "' + r.em.split(/(?=[A-Z0-9]+\/DAY|\+)/)[0].slice(0, 22) + '"').join(', ') + '; open ' + d1.filter(r => !r.locked).map(r => r.id).join(', ') + '; it reads "' + e1 + '"',
-       o1 === 'build' && deskOk(d1, LOCKED) && e1 === '4 OF 13 BUILDINGS OPEN', JSON.stringify({ d1, e1 }));
+       o1 === 'build' && deskOk(d1, LOCKED) && e1 === START.length + ' OF ' + mine.length + ' BUILDINGS OPEN', JSON.stringify({ d1, e1 }));
     ok('P2 planted: the old desk (nothing locked) reads red on D1', !deskOk(d1.map(r => Object.assign({}, r, { locked: false })), LOCKED));
     const before = await F.evaluate(() => ({ places: (BohemiaHomeMap.rec().places || []).map(p => p.id), tape: (wagonGet() || {}).tape | 0, bats: BohemiaPurse.balance(purseGet(), 'electricity') }));
     await tapRow('#sbody .act[data-place="forge"]');
@@ -148,7 +148,7 @@ const deskOk = (desk, locked) => { const L = desk.filter(r => r.locked).map(r =>
     fb = await (await fr.frameElement()).boundingBox();
     await tapPlot(await plotFor());
     const d4 = await desk(), e4 = await earned(), fg = d4.filter(r => r.id === 'forge')[0] || {};
-    const d4ok = (fg, e) => !fg.locked && !fg.dis && /^1 BATTERY/.test(fg.em) && e === '5 OF 13 BUILDINGS OPEN';
+    const d4ok = (fg, e) => !fg.locked && !fg.dis && /^1 BATTERY/.test(fg.em) && e === (START.length + 1) + ' OF ' + mine.length + ' BUILDINGS OPEN';
     await tapRow('#sbody .act[data-place="forge"]');
     const up = await F.evaluate(() => (BohemiaHomeMap.rec().places || []).map(p => p.id));
     ok('D4 EARNED: THE SMITH beaten, the forge reads "' + fg.em + '", the list "' + e4 + '"; a real tap puts it up (' + up.join(', ') + ')', d4ok(fg, e4) && up.indexOf('forge') >= 0 && deskOk(d4, LOCKED.filter(k => k !== 'forge')), JSON.stringify({ fg, e4, up, d4 }));

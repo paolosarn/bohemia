@@ -217,6 +217,12 @@
 "fill": 0.233,
 "packedMB": 4.98
 },
+"boss_seed_0.webp": {
+"bytes": 286270,
+"decodedMB": 18.86,
+"fill": 0.235,
+"packedMB": 5.12
+},
 "boss_smith_0.webp": {
 "bytes": 279006,
 "decodedMB": 18.86,
@@ -1581,8 +1587,8 @@
 }
 },
 "totals": {
-"decodedMB": 5208.8,
-"packedMB": 1083.4,
-"sheets": 263
+"decodedMB": 5227.6,
+"packedMB": 1088.5,
+"sheets": 264
 }
 }

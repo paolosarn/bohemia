@@ -12025,6 +12025,84 @@
    }
   },
   {
+   "id": "named_pruning_hook",
+   "name": "The Pruning Hook",
+   "class": "polearm",
+   "hands": 2,
+   "damage_min": 60,
+   "damage_max": 90,
+   "armor_damage_pct": 140,
+   "armor_ignore_pct": 30,
+   "fatigue": -10,
+   "durability": 101,
+   "value": 4200,
+   "range": "1 - 2",
+   "range_min": 1,
+   "range_max": 2,
+   "skills": [
+    {
+     "name": "Strike",
+     "ap": 6,
+     "fatigue": 15,
+     "hit_bonus": 5,
+     "range": null,
+     "effect": "+5% chance to hit; -15% chance to hit targets directly adjacent, 30% Direct Damage",
+     "page": "Strike (15 fatigue)",
+     "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1888_Strike (15 fatigue).txt",
+     "missing": [
+      "range (skill page states no range; the weapon range applies)"
+     ]
+    },
+    {
+     "name": "Hook",
+     "ap": 6,
+     "fatigue": 25,
+     "hit_bonus": 10,
+     "range": 2,
+     "effect": "+10% chance to hit, target is pulled closer to user, 100% chance to stagger, target accumulates 10Fatigue; required range of 2 tiles Removes Shieldwall, Spearwall, Riposte (doesn't work if target wasn't moved by the skill)",
+     "page": "Hook (25 fatigue)",
+     "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1021_Hook (25 fatigue).txt",
+     "missing": []
+    }
+   ],
+   "source": "records/BOHEMIA_ARMORY_TWELVE_GUNS_AND_BLADES_AND_NINE_ARMOURS_11_2_26.md | ARMORY 11/2: the mean of billhook and billhook, fought with billhook's skills | A: reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1581_Polearms.txt | reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/0237_Billhook.txt | B: reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1581_Polearms.txt | reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/0237_Billhook.txt | ARMORY 3 named: {\"damage\": 5, \"lighter_pct\": 30, \"durability_pct\": 40, \"value_x\": 3, \"why\": \"Battle Brothers' named weapon, durability always better and two more stats: the blow 5 harder at both ends (its 'Damage Regular') and a third lighter; three times the worth\"}",
+   "hands_basis": "Polearms page: \"Polearms are two-handed weapons\"",
+   "head_hit_chance": 5,
+   "skills_basis": "weapon page Skills section",
+   "named": {
+    "guarded_by": "THE SEED",
+    "story": "An orchard's long-handled pruning hook from the extension farm, its blade honed back from rust. He cut every tree in the demonstration orchard with it, then the men who came for the drawers.",
+    "finish": "blued",
+    "improve": {
+     "damage": 5,
+     "lighter_pct": 30,
+     "durability_pct": 40,
+     "value_x": 3,
+     "why": "Battle Brothers' named weapon, durability always better and two more stats: the blow 5 harder at both ends (its 'Damage Regular') and a third lighter; three times the worth"
+    }
+   },
+   "armory": {
+    "name": "the pruning hook",
+    "object": "the pruning hook",
+    "line": "His hook. Two hands, long. It pulls a man off his feet.",
+    "tier": "named",
+    "kind": "named",
+    "role": "Battle Brothers' named billhook (BOSSES TWO 12/4, rule 493(c): THE SEED's lair's prize; the billhook was the farm's pruning hook before it was a soldier's)",
+    "between": [
+     "billhook",
+     "billhook"
+    ],
+    "across": null,
+    "carried_by": [],
+    "draft": true,
+    "named": {
+     "guarded_by": "THE SEED",
+     "story": "An orchard's long-handled pruning hook from the extension farm, its blade honed back from rust. He cut every tree in the demonstration orchard with it, then the men who came for the drawers.",
+     "finish": "blued"
+    }
+   }
+  },
+  {
    "id": "champ_axe_1",
    "name": "The Tax Collector",
    "class": "axe",
@@ -14655,7 +14733,7 @@
   }
  ],
  "_armory": {
-  "count": 102,
+  "count": 103,
   "by": "tools/bohemia_armory.py from armory.json",
   "record": "records/BOHEMIA_ARMORY_TWELVE_GUNS_AND_BLADES_AND_NINE_ARMOURS_11_2_26.md"
  }

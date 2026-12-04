@@ -35,7 +35,8 @@ THINGS = {'pot': 'cook', 'wrench': 'open', 'filter': 'purify',
           'razor': 'fade', 'needles': 'mark', 'dog': 'track',   # BOSSES 11/17: THE BARBER's, THE INK's, THE DOGS'
           'medbag': 'treat', 'tarp': 'catch', 'crucible': 'smelt',   # BOSSES 11/18: THE WARD's, THE CISTERN's, THE SMITH's
           'midbag': 'deliver',   # BOSSES 11/21: THE MIDWIFE's
-          'seedbag': 'sow'}   # BOSSES 11/29: THE SOIL's (act two's first)
+          'seedbag': 'sow',   # BOSSES 11/29: THE SOIL's
+          'drawer': 'seed'}   # BOSSES TWO 12/4: THE SEED's
 
 
 def ship_of(n):
@@ -242,6 +243,20 @@ def build(n, bpy, P, IC):
         P.cyl(bpy, 'tie', dark, 0.118, 0.012, (0, 0, 0.195), verts=20)
         P.box(bpy, 'blade', steel, (0.05, 0.11, 0.008), (0.18, -0.06, 0.004), bevel=0.003)
         P.rod(bpy, 'grip', wood, (0.18, 0.0, 0.008), (0.19, 0.09, 0.03), 0.012, verts=8)
+    elif n == 'drawer':                # BOSSES TWO 12/4: THE SEED's, a card-catalogue drawer out of the library, packed with seed envelopes
+        oak, oak_dk, brass, paper, ink = M('oak', 'clay_rust', 3), M('oak_dk', 'clay_rust', 2), M('brass', 'clay_rust', 4), M('paper', 'clay_bone', 4), M('ink', 'rubber', 2)
+        L_, W_, H_ = 0.34, 0.13, 0.10
+        P.box(bpy, 'floor', oak_dk, (L_, W_, 0.012), (0, 0, 0.006), bevel=0.002)
+        for y in (-W_ / 2 + 0.006, W_ / 2 - 0.006): P.box(bpy, 'side', oak, (L_, 0.012, H_), (0, y, H_ / 2), bevel=0.002)
+        P.box(bpy, 'back', oak, (0.012, W_, H_ * 0.8), (-L_ / 2 + 0.006, 0, H_ * 0.4), bevel=0.002)
+        P.box(bpy, 'front', oak, (0.016, W_ + 0.012, H_ + 0.012), (L_ / 2, 0, H_ / 2 + 0.004), bevel=0.003)
+        P.box(bpy, 'label', brass, (0.004, 0.05, 0.026), (L_ / 2 + 0.01, 0, H_ * 0.72), bevel=0.001)
+        P.box(bpy, 'card', paper, (0.002, 0.04, 0.018), (L_ / 2 + 0.012, 0, H_ * 0.72), bevel=0.0)
+        P.cyl(bpy, 'pull', brass, 0.012, 0.012, (L_ / 2 + 0.014, 0, H_ * 0.38), verts=14)
+        for i in range(9):             # the seed envelopes on end, their tops ragged, one pulled up
+            x = -L_ / 2 + 0.03 + i * 0.033; up = 0.05 if i == 5 else 0.012 * (i % 3)
+            P.box(bpy, 'env', paper, (0.006, W_ - 0.03, 0.10 + up), (x, 0, 0.012 + (0.10 + up) / 2), bevel=0.001)
+        P.box(bpy, 'writing', ink, (0.007, 0.05, 0.008), (-L_ / 2 + 0.03 + 5 * 0.033, 0, 0.012 + 0.135), bevel=0.0)
     else:
         raise KeyError(n)
 

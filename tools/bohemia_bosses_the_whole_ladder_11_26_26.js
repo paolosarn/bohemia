@@ -263,12 +263,21 @@ const say = (s) => console.log(s);
       }
       const w1 = await wagon(); A.verbFood = w0 && w1 ? (w1.food | 0) - (w0.food | 0) : null; A.verbTape = w0 && w1 ? (w1.tape | 0) - (w0.tape | 0) : null;
       A.used = await fr.evaluate(() => { try { return (BohemiaBosses.last().used || []).slice(-1)[0] || null; } catch (e) { return null; } }).catch(() => null);
-      const held = await fr.evaluate((n) => { try { const B = BohemiaBosses; const q = (B.fairways && B.fairways(n)) || (B.anvils && B.anvils(n)) || null; return q ? JSON.parse(JSON.stringify(q)) : null; } catch (e) { return null; } }, n).catch(() => null);
+      const held = await fr.evaluate((n) => { try { const B = BohemiaBosses; const q = (B.fairways && B.fairways(n)) || (B.beds && B.beds(n)) || (B.anvils && B.anvils(n)) || null; return q ? JSON.parse(JSON.stringify(q)) : null; } catch (e) { return null; } }, n).catch(() => null);
       A.held = held ? { marks: (held.marks || []).length, fell: held.fell, said: held.said } : null;
       if (held && held.marks && held.marks.length) {
         const m = held.marks[0].at, f0 = await wagon(); await go(m); await settle(); await page.waitForTimeout(1500);
         const f1 = await wagon(); A.stop = { at: m, food: f0 && f1 ? (f1.food | 0) - (f0.food | 0) : null,
           used: await fr.evaluate(() => { try { return BohemiaBosses.last().reachUsed || window.__BOSS_REACH_USED || null; } catch (e) { return null; } }).catch(() => null) };
+      }
+      /* BOSSES TWO 12/4: a verb that plants (THE SEED's): the plot it left, then a day on the map's own clock and what the plots paid */
+      A.plots = await fr.evaluate(() => { try { return BohemiaBosses.plots ? BohemiaBosses.plots() : null; } catch (e) { return null; } }).catch(() => null);
+      if (A.plots && A.plots.n > 0) {
+        const d0 = await wagon();
+        await fr.evaluate(() => { try { advance(24 * 60); render(); } catch (e) {} });
+        await page.waitForTimeout(1500); await fr.evaluate(() => { try { BohemiaBosses.plotsTick(); } catch (e) {} }); await page.waitForTimeout(600);
+        const d1 = await wagon();
+        A.daily = { food: d0 && d1 ? (d1.food | 0) - (d0.food | 0) : null, paid: await fr.evaluate(() => window.__BOSS_PLOTS_PAID || null).catch(() => null) };
       }
       R.after = A;
     }

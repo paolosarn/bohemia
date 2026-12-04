@@ -691,6 +691,50 @@
     }
    ]
   },
+  "seedstore": {
+   "file": "slices/vote/his_place_heard/seedstore.mp3",
+   "bytes": 25931,
+   "md5": "e71d30bfff796b41822c11f8ace7fdf1",
+   "peak_db": -8.63,
+   "rms_db": -27.4,
+   "seconds": 4.244,
+   "title": "THE SEED STORE: A DRAWER OF SEED",
+   "what": "a real wood creak slowed into a long drawer pulled out, real ticks run fast into seed poured into a jar, and the drawer knocked shut (THE SEED's store, BOSSES TWO 12/4)",
+   "room": null,
+   "wet": 0.0,
+   "layers": [
+    {
+     "stem": "3-94355-A-33",
+     "win": [
+      0.23,
+      3.2
+     ],
+     "speed": 0.8,
+     "db": -3,
+     "at": 0.0
+    },
+    {
+     "stem": "1-62849-A-38",
+     "win": [
+      0.03,
+      5.0
+     ],
+     "speed": 1.8,
+     "db": -8,
+     "at": 0.9
+    },
+    {
+     "stem": "1-103995-A-30",
+     "win": [
+      0.0,
+      1.75
+     ],
+     "speed": 0.9,
+     "db": -4,
+     "at": 2.0
+    }
+   ]
+  },
   "building": {
    "file": "slices/vote/his_place_heard/building.mp3",
    "bytes": 21386,

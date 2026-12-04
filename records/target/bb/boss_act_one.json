@@ -8,6 +8,7 @@
   "mark",
   "smelt",
   "sow",
+  "seed",
   "open",
   "purify",
   "pick",
@@ -56,6 +57,7 @@
    "lesson": "His cooks hold while he holds. He rallies them every turn he stands; drop the man with the lid and the line breaks.",
    "verb": {
     "id": "cook",
+    "place_after": "fire",
     "word": "COOK",
     "button": "COOK: HEAL YOUR MEN",
     "rule": "anywhere on the open map, never inside a town; once a day (the pot needs the day to cool)",
@@ -161,6 +163,7 @@
    "lesson": "His shooters hold the pipes. Stand off and they pick you apart; close the distance and they are only two men with bows.",
    "verb": {
     "id": "open",
+    "place_after": "main_after",
     "word": "OPEN",
     "button": "TURN THE WATER ON",
     "rule": "on a water main: a street block beside the valley's water works (a pump station, a treatment plant, an intake, a reservoir) or a town's own gate; once per main",
@@ -270,6 +273,7 @@
    "lesson": "He keeps the plant's robots walking. Kill the keeper and every machine of his drops where it stands.",
    "verb": {
     "id": "purify",
+    "place_after": "clean",
     "word": "PURIFY",
     "button": "CLEAN THE WATER",
     "rule": "beside open water (a wash, a basin, a lake, a reservoir, the springs) or on a main you opened; once per block",
@@ -1204,7 +1208,7 @@
     "card_none": "HIS WAGON IS STRIPPED.",
     "note": "BOSSES 11/14 (the coordinator's round 'BOSSES turn up', rules 441, 447): THE PLATE changes the map with A WALL THAT MOVES. While he stands his plated wagon rolls back and forth along a road of 'min_len' to 'max_len' blocks between two street blocks 'near'..'far' round his press, one block every 'step_mins' of the game's own clock; the block it stands on is shut (slices/bohemia_bosses.js (18) HIS WAGON, cityWalkable's bosses wrapper), never the crew's. When he falls it is stripped and parked at the end of its road. Pictures: slices/boss_places/wagon_before, wagon_after (tools/bohemia_bosses_ten_to_twelve_places_11_14_26.py)."
    },
-   "lair": {"guards": [{"kind": "brigand_raider", "count": 3}, {"kind": "brigand_marauder", "count": 1}, {"kind": "brigand_marksman", "count": 2}, {"kind": "brigand_leader_champion", "count": 1}], "haul": 830, "word": "HIS WAGON’S STRONGBOX", "card": "{WORD}: +{haul} BATTERIES", "card_none": "HIS HOARD WAS ALREADY GONE", "draft": true, "days": 60, "guards_card": "HE GUARDS {PRIZE} AND {haul} BATTERIES"}
+   "lair": {"guards": [{"kind": "brigand_raider", "count": 3}, {"kind": "brigand_marauder", "count": 1}, {"kind": "brigand_marksman", "count": 2}, {"kind": "brigand_leader_champion", "count": 1}], "haul": 790, "word": "HIS WAGON’S STRONGBOX", "card": "{WORD}: +{haul} BATTERIES", "card_none": "HIS HOARD WAS ALREADY GONE", "draft": true, "days": 60, "guards_card": "HE GUARDS {PRIZE} AND {haul} BATTERIES"}
   },
   {
    "n": "THE TOOTH",
@@ -1312,7 +1316,7 @@
     "card_none": "HIS COLLECTORS ARE GONE.",
     "note": "BOSSES 11/14 (the coordinator's round 'BOSSES turn up', rules 441, 447): THE TOOTH changes the map's TOWNS. While he stands his collectors sit at the gates of the 'towns' nearest his chair within 'radius' and take 'tax' batteries the first time each day the crew comes out of one (a beat after the town's screen closes: a debit while it is up is undone by the town handing the map back its purse, measured 11/14) (the purse's own debit, never more than it holds). When he falls they are gone and what they took off you is paid back once (slices/bohemia_bosses.js (19) HIS COLLECTORS). Pictures: slices/boss_places/collector_before, collector_after."
    },
-   "lair": {"guards": [{"kind": "caravan_guard", "count": 3}, {"kind": "mercenary", "count": 1}, {"kind": "mercenary_marksman", "count": 2}, {"kind": "gladiator_champion", "count": 1}], "haul": 860, "word": "WHAT HIS COLLECTORS TOOK", "card": "{WORD}: +{haul} BATTERIES", "card_none": "HIS HOARD WAS ALREADY GONE", "draft": true, "days": 60, "guards_card": "HE GUARDS {PRIZE} AND {haul} BATTERIES"}
+   "lair": {"guards": [{"kind": "caravan_guard", "count": 3}, {"kind": "mercenary", "count": 1}, {"kind": "mercenary_marksman", "count": 2}, {"kind": "gladiator_champion", "count": 1}], "haul": 820, "word": "WHAT HIS COLLECTORS TOOK", "card": "{WORD}: +{haul} BATTERIES", "card_none": "HIS HOARD WAS ALREADY GONE", "draft": true, "days": 60, "guards_card": "HE GUARDS {PRIZE} AND {haul} BATTERIES"}
   },
   {
    "n": "THE LENS",
@@ -1419,7 +1423,7 @@
     "card_none": "HIS HAZE IS GONE.",
     "note": "BOSSES 11/14 (the coordinator's round 'BOSSES turn up', rules 441, 447): THE LENS changes the map's DAY. While he stands, by day, within 'radius' of his shop the crew sees 'sight' blocks (the map's own fog asks BohemiaBosses.dark(), THE BURN's door at night) and his side is painted with his haze; his sprayed eye charts stand near his door. When he falls the haze lifts for good (slices/bohemia_bosses.js (20) HIS BLUR). Pictures: slices/boss_places/haze_before, haze_after."
    },
-   "lair": {"guards": [{"kind": "master_archer", "count": 2}, {"kind": "mercenary", "count": 3}, {"kind": "bounty_hunter", "count": 1}, {"kind": "master_archer_champion", "count": 1}], "haul": 890, "word": "HIS LOOKOUT’S CACHE", "card": "{WORD}: +{haul} BATTERIES", "card_none": "HIS HOARD WAS ALREADY GONE", "draft": true, "days": 60, "guards_card": "HE GUARDS {PRIZE} AND {haul} BATTERIES"}
+   "lair": {"guards": [{"kind": "master_archer", "count": 2}, {"kind": "mercenary", "count": 3}, {"kind": "bounty_hunter", "count": 1}, {"kind": "master_archer_champion", "count": 1}], "haul": 850, "word": "HIS LOOKOUT’S CACHE", "card": "{WORD}: +{haul} BATTERIES", "card_none": "HIS HOARD WAS ALREADY GONE", "draft": true, "days": 60, "guards_card": "HE GUARDS {PRIZE} AND {haul} BATTERIES"}
   },
   {
    "n": "THE BARBER",
@@ -1488,7 +1492,7 @@
     "rise": "-{hp}",
     "card": "HIS LINE IS GONE", "card_none": "HIS LINE IS GONE"
    },
-   "lair": {"guards": [{"kind": "nomad_cutthroat", "count": 2}, {"kind": "nomad_outlaw", "count": 3}, {"kind": "nomad_executioner", "count": 1}, {"kind": "nomad_leader_champion", "count": 1}], "haul": 920, "word": "HIS CHAIR’S TAKE", "card": "{WORD}: +{haul} BATTERIES", "card_none": "HIS HOARD WAS ALREADY GONE", "draft": true, "days": 60, "guards_card": "HE GUARDS {PRIZE} AND {haul} BATTERIES"}
+   "lair": {"guards": [{"kind": "nomad_cutthroat", "count": 2}, {"kind": "nomad_outlaw", "count": 3}, {"kind": "nomad_executioner", "count": 1}, {"kind": "nomad_leader_champion", "count": 1}], "haul": 880, "word": "HIS CHAIR’S TAKE", "card": "{WORD}: +{haul} BATTERIES", "card_none": "HIS HOARD WAS ALREADY GONE", "draft": true, "days": 60, "guards_card": "HE GUARDS {PRIZE} AND {haul} BATTERIES"}
   },
   {
    "n": "THE INK",
@@ -1558,7 +1562,7 @@
     "towns": 2,
     "shut": "SHUT"
    },
-   "lair": {"guards": [{"kind": "barbarian_thrall", "count": 4}, {"kind": "barbarian_drummer", "count": 1}, {"kind": "barbarian_chosen_champion", "count": 1}], "haul": 950, "word": "HIS PARLOR’S TAKE", "card": "{WORD}: +{haul} BATTERIES", "card_none": "HIS HOARD WAS ALREADY GONE", "draft": true, "days": 60, "guards_card": "HE GUARDS {PRIZE} AND {haul} BATTERIES"}
+   "lair": {"guards": [{"kind": "barbarian_thrall", "count": 4}, {"kind": "barbarian_drummer", "count": 1}, {"kind": "barbarian_chosen_champion", "count": 1}], "haul": 910, "word": "HIS PARLOR’S TAKE", "card": "{WORD}: +{haul} BATTERIES", "card_none": "HIS HOARD WAS ALREADY GONE", "draft": true, "days": 60, "guards_card": "HE GUARDS {PRIZE} AND {haul} BATTERIES"}
   },
   {
    "n": "THE DOGS",
@@ -1630,7 +1634,7 @@
     "told": "HIS DOGS",
     "card": "HIS PACKS ARE GONE", "card_none": "HIS PACKS ARE GONE"
    },
-   "lair": {"guards": [{"kind": "warhound", "count": 2}, {"kind": "wardog", "count": 1}, {"kind": "barbarian_reaver", "count": 3}, {"kind": "barbarian_chosen_champion", "count": 1}], "haul": 980, "word": "HIS KENNEL’S TAKE", "card": "{WORD}: +{haul} BATTERIES", "card_none": "HIS HOARD WAS ALREADY GONE", "draft": true, "days": 60, "guards_card": "HE GUARDS {PRIZE} AND {haul} BATTERIES"}
+   "lair": {"guards": [{"kind": "warhound", "count": 3}, {"kind": "barbarian_reaver", "count": 3}, {"kind": "barbarian_chosen_champion", "count": 1}], "haul": 940, "word": "HIS KENNEL’S TAKE", "card": "{WORD}: +{haul} BATTERIES", "card_none": "HIS HOARD WAS ALREADY GONE", "draft": true, "days": 60, "guards_card": "HE GUARDS {PRIZE} AND {haul} BATTERIES"}
   },
   {
    "n": "THE WARD",
@@ -1702,7 +1706,7 @@
     "told": "NO HEALING",
     "card": "HIS CLINIC IS OPEN", "card_none": "HIS CLINIC IS OPEN"
    },
-   "lair": {"guards": [{"kind": "man_at_arms", "count": 3}, {"kind": "footman", "count": 3}, {"kind": "officer_champion", "count": 1}], "haul": 1010, "word": "HIS CLINIC’S SAFE", "card": "{WORD}: +{haul} BATTERIES", "card_none": "HIS HOARD WAS ALREADY GONE", "draft": true, "days": 60, "guards_card": "HE GUARDS {PRIZE} AND {haul} BATTERIES"}
+   "lair": {"guards": [{"kind": "man_at_arms", "count": 3}, {"kind": "footman", "count": 3}, {"kind": "officer_champion", "count": 1}], "haul": 970, "word": "HIS CLINIC’S SAFE", "card": "{WORD}: +{haul} BATTERIES", "card_none": "HIS HOARD WAS ALREADY GONE", "draft": true, "days": 60, "guards_card": "HE GUARDS {PRIZE} AND {haul} BATTERIES"}
   },
   {
    "n": "THE CISTERN",
@@ -1787,7 +1791,7 @@
     "rise_after": "+{n} FOOD",
     "card": "{marks} TANKS OPEN", "card_none": "HIS TANKS ARE OPEN"
    },
-   "lair": {"guards": [{"kind": "nomad_archer", "count": 2}, {"kind": "nomad_outlaw", "count": 3}, {"kind": "nomad_executioner", "count": 1}, {"kind": "nomad_leader_champion", "count": 1}], "haul": 1040, "word": "WHAT HIS WATER BOUGHT", "card": "{WORD}: +{haul} BATTERIES", "card_none": "HIS HOARD WAS ALREADY GONE", "draft": true, "days": 60, "guards_card": "HE GUARDS {PRIZE} AND {haul} BATTERIES"}
+   "lair": {"guards": [{"kind": "nomad_archer", "count": 2}, {"kind": "nomad_outlaw", "count": 3}, {"kind": "nomad_executioner", "count": 1}, {"kind": "nomad_leader_champion", "count": 1}], "haul": 1000, "word": "WHAT HIS WATER BOUGHT", "card": "{WORD}: +{haul} BATTERIES", "card_none": "HIS HOARD WAS ALREADY GONE", "draft": true, "days": 60, "guards_card": "HE GUARDS {PRIZE} AND {haul} BATTERIES"}
   },
   {
    "n": "THE SMITH",
@@ -1859,7 +1863,7 @@
     "rise_after": "+{n} ARMOUR",
     "card": "{marks} ANVILS ARE YOURS", "card_none": "HIS ANVILS ARE YOURS"
    },
-   "lair": {"guards": [{"kind": "billman", "count": 2}, {"kind": "footman", "count": 1}, {"kind": "officer_champion", "count": 1}], "haul": 1070, "word": "HIS FORGE’S TAKE", "card": "{WORD}: +{haul} BATTERIES", "card_none": "HIS HOARD WAS ALREADY GONE", "draft": true, "days": 60, "guards_card": "HE GUARDS {PRIZE} AND {haul} BATTERIES"}
+   "lair": {"guards": [{"kind": "billman", "count": 2}, {"kind": "footman", "count": 1}, {"kind": "officer_champion", "count": 1}], "haul": 1030, "word": "HIS FORGE’S TAKE", "card": "{WORD}: +{haul} BATTERIES", "card_none": "HIS HOARD WAS ALREADY GONE", "draft": true, "days": 60, "guards_card": "HE GUARDS {PRIZE} AND {haul} BATTERIES"}
   },
   {
    "n": "THE MIDWIFE",
@@ -2007,7 +2011,105 @@
     "short": "BEAT THE SOIL",
     "how": "Food is what stops us growing. Beat the man at the clubhouse and we plow our own rows."
    },
-   "lair": {"guards": [{"kind": "brigand_marauder", "count": 3}, {"kind": "mercenary", "count": 2}, {"kind": "bounty_hunter", "count": 1}, {"kind": "brigand_leader_champion", "count": 1}], "haul": 1100, "word": "HIS PRO SHOP'S TILL", "card": "{WORD}: +{haul} BATTERIES", "card_none": "HIS HOARD WAS ALREADY GONE", "draft": true, "days": 60, "guards_card": "HE GUARDS {PRIZE} AND {haul} BATTERIES"}
+   "lair": {"guards": [{"kind": "brigand_marauder", "count": 3}, {"kind": "mercenary", "count": 2}, {"kind": "bounty_hunter", "count": 1}, {"kind": "brigand_leader_champion", "count": 1}], "haul": 1060, "word": "HIS PRO SHOP'S TILL", "card": "{WORD}: +{haul} BATTERIES", "card_none": "HIS HOARD WAS ALREADY GONE", "draft": true, "days": 60, "guards_card": "HE GUARDS {PRIZE} AND {haul} BATTERIES"}
+  },
+  {
+   "n": "THE SEED",
+   "quiet": true,
+   "words": "rule 454(a): a name and one line at most, draft; rule 455: the line is two words, scary first",
+   "note": "BOSSES TWO 12/4 (the 11/29 record's NEXT 2; records/BOHEMIA_BOSSES_THE_SEED_12_4_26.md): the ladder's 21st (records/BOHEMIA_THE_BOSS_LADDER_v7_8_7_26.md row 21: THE SEED holds what was saved from before; THE LOCK: this year's crop cannot become next year's; besting him: save seed, so a harvest repeats without you finding one). The last seed library, in the drawers of a branch library's card catalogue: WHILE HE STANDS his seed beds round the library are fenced and his; WHEN HE FALLS each bed is anybody's (a stop picks FOOD, once a day a bed), SEED is yours (a plot you plant comes up again on its own every day, for good) and THE SEED STORE at your place (rule 497). Battle Brothers first (rule 499(h)): a fixed place a master guards with a named piece no shop sells (THE HARD PLACES), its people the militia and billmen of the farms round it.",
+   "place": {
+    "name": "THE SEED LIBRARY",
+    "art": "seedlibrary",
+    "paint": "seedlibrary"
+   },
+   "boss": {
+    "kind": "billman",
+    "name": "THE SEED",
+    "title": "THE MAN WHO KEEPS THE DRAWERS",
+    "hp_x": 2.4,
+    "weapon": "The Pruning Hook",
+    "shield": null,
+    "look": "boss_seed_0",
+    "says": "Not yours."
+   },
+   "crew": [
+    "billman",
+    "man_at_arms",
+    "arbalester",
+    "militia_veteran"
+   ],
+   "board": "place_suburb",
+   "tip": "",
+   "verb": {
+    "id": "seed",
+    "place_after": "sprouts",
+    "word": "SEED",
+    "button": "SEED",
+    "quiet": true,
+    "rule": "off a town, on open ground (a park, a golf course, a lawn, a campus), once a day: saved seed into the ground: a plot that comes up again on its own and puts 'give' FOOD in the wagon every day wherever the company is, for good; up to 'max' plots, never two on one block",
+    "give": 1,
+    "max": 6,
+    "cooldown_days": 1,
+    "ground_districts": [
+     "park",
+     "golf",
+     "suburb",
+     "campus",
+     "estate",
+     "ranch",
+     "residential"
+    ],
+    "first": {
+     "plate": "+1 PLOT",
+     "rise": "A PLOT: +{give} FOOD A DAY",
+     "rise_none": "NO GROUND HERE"
+    },
+    "daily": {
+     "rise": "+{n} FOOD, YOUR PLOTS",
+     "catch_up_days": 3
+    },
+    "cooling": "SEED TOMORROW",
+    "full": "SIX PLOTS IN",
+    "tip": "A PLOT THAT FEEDS YOU EVERY DAY",
+    "tip_cooling": "TOMORROW",
+    "hand": {
+     "name": "HIS LIBRARIAN",
+     "pic": "hand_seed.png",
+     "line": "SEED: ON OPEN GROUND, ONCE A DAY: A PLOT THAT GIVES +1 FOOD EVERY DAY, FOR GOOD.",
+     "person": {
+      "name": "THE LIBRARIAN",
+      "look": "person_woman_3"
+     }
+    }
+   },
+   "fallen_art": "seedlibrary_after",
+   "lead": {
+    "thing": {
+     "head": "THE ENVELOPE",
+     "says": ""
+    }
+   },
+   "after": {
+    "quiet": true
+   },
+   "beds": {
+    "radius": 6,
+    "marks": 3,
+    "give": 2,
+    "pic": "seedbed",
+    "told": "HIS SEED",
+    "rise_after": "+{n} FOOD",
+    "card": "{marks} SEED BEDS ARE YOURS",
+    "card_none": "HIS SEED BEDS ARE YOURS"
+   },
+   "building": {
+    "id": "seedstore",
+    "name": "THE SEED STORE",
+    "short": "BEAT THE SEED",
+    "how": "Everything we eat is something we never plant again. Beat the man with the drawers and we keep our own seed."
+   },
+   "lair": {"guards": [{"kind": "man_at_arms", "count": 2}, {"kind": "billman", "count": 2}, {"kind": "arbalester", "count": 2}, {"kind": "officer_champion", "count": 1}], "haul": 1090, "word": "HIS LATE FEES", "card": "{WORD}: +{haul} BATTERIES", "card_none": "HIS HOARD WAS ALREADY GONE", "draft": true, "days": 60, "guards_card": "HE GUARDS {PRIZE} AND {haul} BATTERIES"}
   }
  ]
 }

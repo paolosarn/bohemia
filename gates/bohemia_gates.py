@@ -8940,6 +8940,13 @@ GATES = [
      "the home engine opens YOUR FIELDS from the bosses beaten (B1); BOSSES 12/4: HIS OWN BODY, his row's look his own model (own kit), "
      "his face on the bosses' strip and in the portraits, and the boss on the walked board wears it, never a crowd stand-in (H1). Planted "
      "fails. about 7 min", True),
+    ('THE SEED', ['node', 'gates/the_seed_gate.js'],
+     "BOSSES TWO gate, 12/4 (rules 482, 493(c), 495, 497, 499(h), 510): THE SEED, the ladder's 21st: his rows, THE SEED STORE earned by his "
+     "SEED alone, his prize The Pruning Hook, his pictures (D1); every verb's mark has its own picture from its row, never a list typed in the "
+     "page (M1, M2: SOW had drawn THE FILTER's water); played for real on the demo upright, the twenty before him found by their signs: "
+     "found, fought to LEAVE, his map changed (W1); the phone's band is SEED at his place and a real tap plants a plot (V1); a day on the "
+     "map's clock and the plots put FOOD in the wagon (Y1); a stop on his seed bed picks FOOD (R1); the home engine opens THE SEED STORE (B1); "
+     "his own body on the walked board (H1). Planted fails. about 7 min", True),
     ('THE LAIRS ARE WORTH IT', ['node', 'gates/the_lairs_are_worth_it_gate.js'],
      "BOSSES gate, 11/28, rules 493(c)(d) (the routine 'BOSSES: the lairs worth it': EYES 2 measured five killers at 0 to 100 of 100 "
      "across the lairs): EYES' five killers at their best (level 14, the late kit, EYES' own tool) against the nine lairs as the map hands "

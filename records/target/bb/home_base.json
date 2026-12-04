@@ -245,6 +245,19 @@
       "line": "food by the row",
       "earned_by": "THE SOIL's SOW (BOSSES 11/29, rule 497: his fairways come home; the garden's kind, three times its rows)"
     },
+    "seedstore": {
+      "cost": {
+        "tape": 2
+      },
+      "gives": {
+        "food": 2
+      },
+      "worked": {
+        "food": 1
+      },
+      "line": "last year's seed, kept dry",
+      "earned_by": "THE SEED's SEED (BOSSES TWO 12/4, rule 497: his drawers come home; the garden's kind, a crop that comes up again without buying seed)"
+    },
     "solar": {
       "cost": {
         "tape": 4
@@ -515,6 +528,7 @@
     "lookout": { "by": [{ "kind": "boss", "verb": "look" }, { "kind": "boss", "verb": "survey" }, { "kind": "job", "plays": "patrol" }, { "kind": "hired", "who": "lookout" }], "short": "BEAT THE LENS", "how": "Take the glass off THE LENS or the map off THE SURVEYOR, walk the posts on a patrol, or take on Earl the lookout." },
     "grinder": { "by": [{ "kind": "boss", "verb": "cook" }, { "kind": "job", "plays": "hunt-kind" }, { "kind": "hired", "who": "cook" }], "short": "BEAT THE POT", "how": "THE POT knows what to do with the dead. Beat him, bring home a hunt, or take on Graciela the cook." },
     "field": { "by": [{ "kind": "boss", "verb": "sow" }], "short": "BEAT THE SOIL", "how": "Food is what stops us growing. Beat the man at the clubhouse and we plow our own rows." },
+    "seedstore": { "by": [{ "kind": "boss", "verb": "seed" }], "short": "BEAT THE SEED", "how": "Everything we eat is something we never plant again. Beat the man with the drawers and we keep our own seed." },
     "progress": "{n} OF {of} BUILDINGS OPEN"
   }
 }

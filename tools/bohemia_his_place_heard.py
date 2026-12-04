@@ -113,6 +113,8 @@ THINGS = [
   dict(id='field', title='THE FIELD: A HOE IN THE ROWS', what='a real boot on gravel slowed into a hoe chopping dry ground, twice, and the wind in the stalks (THE SOIL\'s rows, BOSSES 11/29)',
        layers=[L('4-117627-A-25', (0.2, 0.6), spd=0.7, lo=120), L('4-117627-A-25', (1.0, 1.4), spd=0.68, db=-1, at=0.9, lo=120),
                L('3-117504-A-16', (2.0, 4.6), db=-12, hi=3500)]),
+  dict(id='seedstore', title='THE SEED STORE: A DRAWER OF SEED', what='a real wood creak slowed into a long drawer pulled out, real ticks run fast into seed poured into a jar, and the drawer knocked shut (THE SEED\'s store, BOSSES TWO 12/4)',
+       layers=[L('3-94355-A-33', 'auto', spd=0.8, db=-3, lo=150), L('1-62849-A-38', 'auto', spd=1.8, db=-8, at=0.9, lo=1500), L('1-103995-A-30', 'auto', spd=0.9, db=-4, at=2.0)]),
   dict(id='building', title='A PLOT BEING BUILT: A SAW AND A HAMMER', what='a real saw and real wood knocks: what he paid for going up',
        layers=[L('3-96606-A-49', (0.0, 2.4), db=-5), L('1-103999-A-30', 'auto', at=0.4), L('1-103999-A-30', 'auto', db=-2, at=1.5)]),
 ]

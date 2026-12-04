@@ -1286,6 +1286,66 @@
     "fairway_after_1.png"
    ],
    "through_the_rig": true
+  },
+  "seedlibrary_before": {
+   "w": 166,
+   "h": 164,
+   "bx": 83,
+   "by": 115,
+   "plate": 150,
+   "frames": [
+    "seedlibrary_before_0.png",
+    "seedlibrary_before_1.png"
+   ],
+   "through_the_rig": true
+  },
+  "seedlibrary_after": {
+   "w": 166,
+   "h": 163,
+   "bx": 83,
+   "by": 114,
+   "plate": 150,
+   "frames": [
+    "seedlibrary_after_0.png",
+    "seedlibrary_after_1.png"
+   ],
+   "through_the_rig": true
+  },
+  "sprouts": {
+   "w": 62,
+   "h": 58,
+   "bx": 33,
+   "by": 40,
+   "plate": 46,
+   "frames": [
+    "sprouts_0.png",
+    "sprouts_1.png"
+   ],
+   "through_the_rig": true
+  },
+  "seedbed_before": {
+   "w": 128,
+   "h": 116,
+   "bx": 64,
+   "by": 78,
+   "plate": 116,
+   "frames": [
+    "seedbed_before_0.png",
+    "seedbed_before_1.png"
+   ],
+   "through_the_rig": true
+  },
+  "seedbed_after": {
+   "w": 128,
+   "h": 116,
+   "bx": 64,
+   "by": 78,
+   "plate": 116,
+   "frames": [
+    "seedbed_after_0.png",
+    "seedbed_after_1.png"
+   ],
+   "through_the_rig": true
   }
  }
 }

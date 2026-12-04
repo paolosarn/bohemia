@@ -53,6 +53,22 @@
     "say": "Beat the man at the clubhouse and we plow our own rows.",
     "why": "BOSSES 11/29 (rule 497(b), the ladder's 20th: 'farm the fairways: strip-fields on the dogleg ghosts, greens as seedbeds'): rows off his seed give three times the garden bed a day, worked twice its food; the price the pump's, a build of the same weight"
    },
+   "seedstore": {
+    "by": "boss",
+    "from": "THE SEED",
+    "kin": "garden",
+    "gives": {
+     "food": 2
+    },
+    "worked": {
+     "food": 1
+    },
+    "cost": {
+     "tape": 2
+    },
+    "say": "Beat the man with the drawers and we keep our own seed.",
+    "why": "BOSSES TWO 12/4 (rule 497(b), the ladder's 21st: 'save seed, so a harvest repeats without you finding one'): the garden bed's kind with its own seed kept, so twice the bed a day, worked once more; the price the tank's and the wall's, a small dry room of jars and drawers"
+   },
    "solar": {
     "by": "material",
     "needs": {

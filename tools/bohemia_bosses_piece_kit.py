@@ -93,3 +93,34 @@ def kit(X):
     return SimpleNamespace(V=V, M=M, bmesh=bmesh, band=band, ring_pts=ring_pts, front=front, section=section, over=over,
                            solid=solid, weighted=weighted, torso_w=torso_w, paint=paint, box=box, cyl=cyl, ball=ball, pipe=pipe,
                            hand=hand, torso_ring=torso_ring, noise=noise, hip=hip, back=back)
+
+
+def strip_pack(F, TE, name, tool, note, dressed, strip='faces_bosses.webp'):
+    """BOSSES 4's pack (F.pack) with the man's face on the bosses' own strip (the sixteen-to-eighteen tool's way: the fight's first face
+    strip is full at the WebP limit, measured 11/17); his look marked dressed, his name and tool in the sheet's 'bosses' line. One pack
+    for every boss tool from THE SOIL on (rule 495(b)); F is BOSSES 4's module with the tool's man already put in its globals."""
+    import json, os
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    ip = os.path.join(root, 'slices/fight_rig/fight_rig.json'); I0 = json.load(open(ip))
+    faces0, bosses0 = I0['faces'], I0['bosses']
+    mine = [m for m in (faces0.get('more') or []) if m.get('file') == strip]
+    assert mine, 'the bosses face strip is gone: read fight_rig.json faces.more before packing'
+    I0['faces'] = dict(file=strip, size=faces0['size'], order=list(mine[0]['order']))
+    with open(ip, 'w') as f: f.write(json.dumps(I0, indent=1))
+    try:
+        F.pack()
+    finally:
+        I = json.load(open(ip)); tmp = I['faces']
+        fz = dict(faces0); more = []
+        for m in (fz.get('more') or []):
+            if m.get('file') == strip:
+                m = dict(m, order=tmp['order'] if tmp.get('file') == strip else m['order'])
+                if note not in m.get('by', ''): m['by'] = m.get('by', '') + '; ' + note
+            more.append(m)
+        fz['more'] = more; I['faces'] = fz
+        I['bosses'] = bosses0 if name in bosses0 else bosses0.replace(', kind', ', %s (%s), kind' % (name, tool), 1)
+        for p in json.load(open(F.ROLL)):
+            lk = TE.look_of(p['id'])
+            if lk in I['looks']: I['looks'][lk]['dressed'] = dressed
+        with open(ip, 'w') as f: f.write(json.dumps(I, indent=1))
+        print('faces on', strip, [m for m in fz['more'] if m.get('file') == strip][0]['order'])

@@ -110,7 +110,7 @@
     if (!S.line) S.line = {};
     if (!S.ink) { S.ink = {}; INK_DIRTY = true; }
     if (!S.packs) S.packs = {};
-    if (!S.ward) S.ward = {}; if (!S.tanks) S.tanks = {}; if (!S.anvils) S.anvils = {}; if (!S.cradles) S.cradles = {}; if (!S.fairways) S.fairways = {};
+    REACH.forEach(function (k) { if (!S[k]) S[k] = {}; }); if (!S.cradles) S.cradles = {};   /* (24)-(26), (29), (30): one list, REACH (BOSSES TWO 12/4) */
     if (DATA) DATA.bosses.forEach(function (r) { if (r.verb && h.boss.fallen[r.n] && !S.verbs[r.verb.id]) grant(r, h.boss.fallen[r.n]); });   /* a save from before this file */
     groundCatchUp();   /* (8) his ground follows WORLD TWO's fallen flag */
     pipeCatchUp();     /* (9) his pipe too */
@@ -263,7 +263,7 @@
   /* (8) under it, what his ground did, in one plain line with its numbers (the streets open, his till) */
   function groundOnCard(r) {
     try {
-      var g = S && S.ground && S.ground[r.n]; if (!g || !g.said) g = S && S.pipe && S.pipe[r.n]; if (!g || !g.said) g = S && S.machines && S.machines[r.n]; if (!g || !g.said) g = S && S.dark && S.dark[r.n]; if (!g || !g.said) g = S && S.hole && S.hole[r.n]; if (!g || !g.said) g = S && S.riggers && S.riggers[r.n]; if (!g || !g.said) g = S && S.curfew && S.curfew[r.n]; if (!g || !g.said) g = S && S.mines && S.mines[r.n]; if (!g || !g.said) g = S && S.nails && S.nails[r.n]; if (!g || !g.said) g = S && S.wagon && S.wagon[r.n]; if (!g || !g.said) g = S && S.tooth && S.tooth[r.n]; if (!g || !g.said) g = S && S.lens && S.lens[r.n]; if (!g || !g.said) g = S && S.line && S.line[r.n]; if (!g || !g.said) g = S && S.ink && S.ink[r.n]; if (!g || !g.said) g = S && S.packs && S.packs[r.n]; if (!g || !g.said) g = S && S.ward && S.ward[r.n]; if (!g || !g.said) g = S && S.tanks && S.tanks[r.n]; if (!g || !g.said) g = S && S.anvils && S.anvils[r.n]; if (!g || !g.said) g = S && S.cradles && S.cradles[r.n]; if (!g || !g.said) g = S && S.fairways && S.fairways[r.n]; if (!g || !g.said) return;   /* (8) his ground, (9) his pipe, (10) his machines or (11) his dark */
+      var g = S && S.ground && S.ground[r.n]; if (!g || !g.said) g = S && S.pipe && S.pipe[r.n]; if (!g || !g.said) g = S && S.machines && S.machines[r.n]; if (!g || !g.said) g = S && S.dark && S.dark[r.n]; if (!g || !g.said) g = S && S.hole && S.hole[r.n]; if (!g || !g.said) g = S && S.riggers && S.riggers[r.n]; if (!g || !g.said) g = S && S.curfew && S.curfew[r.n]; if (!g || !g.said) g = S && S.mines && S.mines[r.n]; if (!g || !g.said) g = S && S.nails && S.nails[r.n]; if (!g || !g.said) g = S && S.wagon && S.wagon[r.n]; if (!g || !g.said) g = S && S.tooth && S.tooth[r.n]; if (!g || !g.said) g = S && S.lens && S.lens[r.n]; if (!g || !g.said) g = S && S.line && S.line[r.n]; if (!g || !g.said) g = S && S.ink && S.ink[r.n]; if (!g || !g.said) g = S && S.packs && S.packs[r.n]; if (!g || !g.said) g = S && S.cradles && S.cradles[r.n]; for (var rk = 0; (!g || !g.said) && rk < REACH.length; rk++) g = S && S[REACH[rk]] && S[REACH[rk]][r.n]; if (!g || !g.said) return;   /* (8) his ground, (9) his pipe, (10) his machines or (11) his dark */
       var el = document.getElementById('roadcard'), at = el && (el.querySelector('.rchand') || el.querySelector('.rctext')); if (!at) return;
       var d = document.createElement('div'); d.className = 'rcground'; d.setAttribute('data-draft', 'true');
       d.style.cssText = 'margin-top:6px;padding:5px 8px;background:rgba(10,8,6,.45);box-shadow:inset 0 0 0 1px #3a2e20;font:400 11px BohemiaCasing,ui-monospace,monospace;letter-spacing:.8px;line-height:1.35;color:#e2b45a';
@@ -518,6 +518,13 @@
       var lw = S.verbs.sow.last; if (lw != null && day() - lw < (V.cooldown_days || 1)) return { id: id, off: true, why: 'cooling' };
       return { id: id };
     }
+    if (id === 'seed') {   /* BOSSES TWO 12/4: THE SEED's envelopes, off a town on open ground, once a day, never two plots on one block */
+      if (!hisPlace('seed', x, y) && (nearTown(x, y, 1) || !nearKind(x, y, V.ground_districts || []))) return null;
+      if (marked('seed', x, y)) return null;
+      if (plotsN() >= (V.max | 0 || 6)) return { id: id, off: true, why: 'full' };
+      var le = S.verbs.seed.last; if (le != null && day() - le < (V.cooldown_days || 1)) return { id: id, off: true, why: 'cooling' };
+      return { id: id };
+    }
     if (id === 'weld') {
       if (!hisPlace('weld', x, y) && !nearKind(x, y, V.scrap_districts || [])) return null;
       var ld = S.verbs.weld.last; if (ld != null && day() - ld < (V.cooldown_days || 1)) return { id: id, off: true, why: 'cooling' };
@@ -538,7 +545,7 @@
     for (var i = 0; i < order.length; i++) {
       var a = applies(order[i], h[0], h[1]); if (!a) continue;
       var V = verbRow(order[i]).verb;
-      var out = { id: a.id, word: V.word, button: a.off ? (V.cooling || 'THE POT IS COOLING') : V.button, tip: a.off ? (V.tip_cooling || V.tip) : V.tip, off: !!a.off, from: verbRow(order[i]).n, draft: true };
+      var out = { id: a.id, word: V.word, button: a.off ? ((a.why === 'full' && V.full) || V.cooling || 'THE POT IS COOLING') : V.button, tip: a.off ? (V.tip_cooling || V.tip) : V.tip, off: !!a.off, from: verbRow(order[i]).n, draft: true };
       if (!a.off) return out; if (!off) off = out;
     }
     return null;   /* (7) the button lights only where it works: a cooling pot is not a grey button on every block (the feed said it cools) */
@@ -594,9 +601,10 @@
     if (id === 'catch') { got = { food: supply('food', V.food | 0 || 2) }; S.verbs['catch'].last = day(); }
     if (id === 'smelt') { got = { tape: supply('tape', V.tape | 0 || 3) }; S.verbs.smelt.last = day(); }
     if (id === 'sow') { got = { food: supply('food', V.food | 0 || 3) }; S.verbs.sow.last = day(); }
+    if (id === 'seed') { got = { plots: plotsN() + 1, give: V.give | 0 || 1 }; S.verbs.seed.last = day(); if (!S.plots) S.plots = { paid: day(), got: 0 }; }   /* (31) the plot is the mark below; it pays from tomorrow */
     if (id === 'deliver') { got = deliverAt(V, h[0], h[1]); S.verbs.deliver.last = day(); }
     if (id === 'pick') { got = { paid: V.pay_batteries | 0 }; try { if (got.paid > 0) BohemiaPurse.credit(purseGet(), 'electricity', got.paid, 'a locked door on ' + w, 'boss-verb:pick:' + h[0] + ',' + h[1], day()); } catch (e) { got.paid = 0; } }
-    var nums = { where: w, name: (got && got.name) || '', NAME: String((got && got.name) || '').toUpperCase(), healed: (got && got.healed) | 0, men: (got && got.men) | 0, paid: (got && got.paid) | 0, blocks: (got && got.blocks) | 0, clout: (got && got.clout) | 0, food: (got && got.food) | 0, tape: (got && got.tape) | 0 };
+    var nums = { where: w, name: (got && got.name) || '', NAME: String((got && got.name) || '').toUpperCase(), healed: (got && got.healed) | 0, men: (got && got.men) | 0, paid: (got && got.paid) | 0, blocks: (got && got.blocks) | 0, clout: (got && got.clout) | 0, food: (got && got.food) | 0, tape: (got && got.tape) | 0, plots: (got && got.plots) | 0, give: (got && got.give) | 0 };
     nums.wounds = nums.men + (nums.men === 1 ? ' wound' : ' wounds'); nums.WOUNDS = nums.wounds.toUpperCase();   /* '1 wound', never '1 wounds' */
     var none = (id === 'cook' && !nums.healed) || (id === 'purify' && !nums.men) || (id === 'survey' && !nums.blocks) || ((id === 'climb' || id === 'pick') && !nums.paid) || (id === 'blow' && !nums.blocks) || ((id === 'weld' || id === 'press') && !(got && got.made)) || (id === 'fix' && !(got && got.name)) || (id === 'look' && !nums.blocks) || ((id === 'fade' || id === 'mark') && !nums.clout) || (id === 'track' && !nums.blocks) || (id === 'treat' && !nums.men) || ((id === 'catch' || id === 'sow') && !nums.food) || (id === 'smelt' && !nums.tape) || (id === 'deliver' && !(got && got.births)), F = V.first || {};   /* nothing to heal: say so plainly, never '0 blood back' */
     var mk = { k: id, x: h[0], y: h[1], day: day(), first: first ? fill((none && F.plate_none) || F.plate, nums) : null, t: Date.now() };
@@ -2450,7 +2458,12 @@
      WHILE HE STANDS his greens are fenced, his flag up and his sprinklers running on grass nobody eats; the first time a day the crew is
      in his reach the number says whose ground. WHEN HE FALLS each fairway is a strip-field: a stop on its block picks 'give' FOOD, once
      a day a field (the tanks' own way). His SOW and YOUR FIELDS at your place are his verb's (home_base.json unlocks, rule 497). */
-  var REACH = ['ward', 'tanks', 'anvils', 'fairways'], REACH_SALT = { ward: 0x3c6ef372, tanks: 0x5be0cd19, anvils: 0x1f83d9ab, fairways: 0x9b05688c };
+  /* BOSSES TWO 12/4: (30) HIS SEED BEDS. THE SEED, the ladder's 21st (what was saved from before). WHILE HE STANDS his beds round the
+     library are fenced, his envelopes staked at the row ends; the first time a day in his reach the number says HIS SEED. WHEN HE FALLS
+     each bed is anybody's: a stop on its block picks 'give' FOOD, once a day a bed (the fairways' own way). His SEED (the plots you
+     plant, (31) below) and THE SEED STORE at your place are his verb's (home_base.json unlocks, rule 497). */
+  var REACH = ['ward', 'tanks', 'anvils', 'fairways', 'beds'], REACH_SALT = { ward: 0x3c6ef372, tanks: 0x5be0cd19, anvils: 0x1f83d9ab, fairways: 0x9b05688c, beds: 0x510e527f };
+  var REACH_FOOD = { tanks: '#7fb2e0', fairways: '#9fc46a', beds: '#b8c46a' };   /* the kinds whose held marks give FOOD after his fall, and the colour it rises in */
   function reachRow(n, k) { var r = row(n); return r && r[k] ? r : null; }
   function reachDown(n, Q) { var h = hs(); return Q.fell != null || !!(h && h.boss.fallen[n]); }
   function reachR(G) { return Math.max(3, G.radius | 0 || 6); }
@@ -2481,6 +2494,7 @@
       });
     });
     wrapElapse();
+    plotsTick();   /* (31) your plots pay once a day */
     var me = here(); if (!me || inTown() || fightUp()) return;
     try { if (MEET && MEET.up) return; } catch (e) {}
     var dirty = false, now = clockMins(), d = day();
@@ -2504,12 +2518,12 @@
           }
           continue;
         }
-        if (down && (k === 'tanks' || k === 'anvils' || k === 'fairways')) {   /* what he held is anybody's: a stop on its block, once a day each */
+        if (down && (REACH_FOOD[k] || k === 'anvils')) {   /* what he held is anybody's: a stop on its block, once a day each */
           Q.marks.forEach(function (m) {
             if (m.used === d || cheb(m.at[0], m.at[1], me[0], me[1]) > 0) return;
-            var got = (k === 'tanks' || k === 'fairways') ? supply('food', G.give | 0 || 1) : mendAll();
+            var got = REACH_FOOD[k] ? supply('food', G.give | 0 || 1) : mendAll();
             m.used = d; dirty = true; if (!got) return;
-            RISES.push({ x: me[0], y: me[1], t0: performance.now(), txt: fill(G.rise_after || '+{n}', { n: got }), col: k === 'tanks' ? '#7fb2e0' : k === 'fairways' ? '#9fc46a' : '#cfc6b0' }); tick();
+            RISES.push({ x: me[0], y: me[1], t0: performance.now(), txt: fill(G.rise_after || '+{n}', { n: got }), col: REACH_FOOD[k] || '#cfc6b0' }); tick();
             LAST.reachUsed = { k: k, n: n, at: me.slice(), got: got, t: Date.now() }; root.__BOSS_REACH_USED = LAST.reachUsed;
           });
         }
@@ -2595,6 +2609,26 @@
       (Q.marks || []).forEach(function (m) { var bb = rectOf(reachKey(r[k], k, true), m.at[0], m.at[1], ox, oy, 0.95, 0); if (!bb) return; wipe(x, reachKey(r[k], k, false), reachKey(r[k], k, true), bb, beat, u, alpha); c++; });
     });
     return c;
+  }
+  /* ---------- (31) YOUR PLOTS (BOSSES TWO 12/4). THE SEED's verb, the ladder's best: 'save seed, so a harvest repeats without you finding
+     one'. Each SEED is a plot on its own block (the verb's mark, drawn as its row's place_after: sprouts), kept for good. Every day the
+     map's clock turns, every plot puts its 'give' FOOD in the wagon wherever the company stands, with no stop and no tap; a company that
+     was in a town or a fight is paid when it is back on the map, up to 'catch_up_days' days. Battle Brothers keeps food in the wagon and
+     sells grain from the farms round a town (its provisions); here the farm is yours, and it is never bought. */
+  function plotsN() { return S && S.marks ? S.marks.filter(function (m) { return m.k === 'seed'; }).length : 0; }
+  function plotsTick() {
+    if (!S || !S.verbs || !S.verbs.seed || !S.plots) return null;
+    var n = plotsN(), d = day(); if (!n) return null;
+    if (S.plots.paid == null || S.plots.paid > d) { S.plots.paid = d; save(); return null; }
+    if (d <= S.plots.paid) return null;
+    var me = here(); if (!me || inTown() || fightUp()) return null;
+    try { if (MEET && MEET.up) return null; } catch (e) { return null; }
+    var V = verbRow('seed').verb, D = V.daily || {}, days = Math.min(d - S.plots.paid, Math.max(1, D.catch_up_days | 0 || 3));
+    var got = supply('food', n * (V.give | 0 || 1) * days);
+    S.plots.paid = d; S.plots.got = (S.plots.got | 0) + got; save();
+    if (got) { RISES.push({ x: me[0], y: me[1], t0: performance.now(), txt: fill(D.rise || '+{n} FOOD', { n: got, plots: n }), col: '#b8c46a' }); tick(); }
+    LAST.plotsPaid = { day: d, plots: n, days: days, got: got, at: me.slice(), t: Date.now() }; root.__BOSS_PLOTS_PAID = LAST.plotsPaid;
+    return LAST.plotsPaid;
   }
   /* (TREAT) his bag: off a town, once a day, when a man is hurt: every man's blood back and every fresh wound treated the clinic's way
      (the condition's own treat: half its days and half its debuff, once a wound) */
@@ -2821,7 +2855,11 @@
        building beside him, and his place was painted under his own men; it stands on the block behind him (up the screen) instead */
     return [at.x - 1, at.y - 1];
   }
-  var PROP = { cook: 'fire', open: 'main_after', purify: 'clean', burn: 'barrel', survey: 'stake', climb: 'rope', pick: 'cutlock', blow: 'rubble', weld: 'weldbench', press: 'pressplate', fix: 'pulled', look: 'spyglass', fade: 'fadepole', mark: 'inkmark', track: 'pawprints', treat: 'bandage', 'catch': 'raintarp', smelt: 'ingot', deliver: 'cradle' }, MARK_OFF = [0.34, 0.16];
+  /* what a verb leaves on the block it was used on: its row's own place_after (records/target/bb/boss_act_one.json). BOSSES 12/4: this
+     was a list typed here by hand, and THE SOIL's SOW was never added to it, so every SOW drew THE FILTER's water ('clean') and not his
+     seed tray; the data is the one place now (rule 495(b)) */
+  function propOf(id) { var r = verbRow(id); return (r && r.verb && r.verb.place_after) || 'clean'; }
+  var MARK_OFF = [0.34, 0.16];
 
   /* ---------- (5) THE MOMENT HE FALLS: the camera, the change over his men, then her line ---------- */
   var BEAT = null, UB = null, OV = null, RAF = 0, LEADCAM = null;
@@ -2995,7 +3033,7 @@
   /* (7) a verb used: the change plays where he stands and the number rises off his men */
   var UB_MS = 2200;
   function useBeat(id, at, rise) {
-    UB = { id: id, x: at[0], y: at[1], t0: performance.now(), rise: rise, from: id === 'open' ? 'main_before' : null, to: PROP[id] || 'clean' };
+    UB = { id: id, x: at[0], y: at[1], t0: performance.now(), rise: rise, from: id === 'open' ? 'main_before' : null, to: propOf(id) };
     LAST.useBeat = { id: id, at: at.slice(), rise: rise, started: Date.now(), done: null, draft: true };
     root.__BOSS_USE_BEAT = LAST.useBeat;
     tick();
@@ -3020,8 +3058,8 @@
           .forEach(function (m) { if (paint(gx, 'main_before', m[0], m[1], ox, oy, 0, 0.32, 18, false, MARK_OFF[0], MARK_OFF[1])) LAST.drew.mains++; }); gx.globalAlpha = 1; }
       /* the blocks a verb was used on: the thing it left, off his men's feet (the old 9-second plate is gone: the number rises off them instead) */
       S.marks.forEach(function (m) {
-        if (UB && UB.x === m.x && UB.y === m.y && UB.to === (PROP[m.k] || 'clean')) return;   /* still playing on his glass */
-        var b = paint(gx, PROP[m.k] || 'clean', m.x, m.y, ox, oy, beat, 0.36, 22, false, MARK_OFF[0], MARK_OFF[1]); if (!b) return; LAST.drew.marks++; LAST.drew.painted++;
+        if (UB && UB.x === m.x && UB.y === m.y && UB.to === propOf(m.k)) return;   /* still playing on his glass */
+        var b = paint(gx, propOf(m.k), m.x, m.y, ox, oy, beat, 0.36, 22, false, MARK_OFF[0], MARK_OFF[1]); if (!b) return; LAST.drew.marks++; LAST.drew.painted++;
       });
       try { groundTick(); groundDraw(gx, ox, oy, beat); } catch (e) { LAST.err = String(e && e.message || e); }   /* (8) his checkpoints, under his place */
       try { pipeTick(); pipeDraw(gx, ox, oy, beat); } catch (e) { LAST.err = String(e && e.message || e); }   /* (9) his pipe */
@@ -3060,7 +3098,7 @@
   function paints(n) { var r = row(n); return !!(r && r.place && r.place.paint && PICS && PICS[r.place.paint + '_after']); }
   /* the phone's icon for a verb: the thing he handed you (his pot, his wrench, his filter); the small thing it leaves until it loads */
   function icon(id) { var r = verbRow(id), Hd = r && r.verb && r.verb.hand; if (Hd && Hd.pic) return 'boss_places/' + String(Hd.pic).replace(/[^\w.]/g, '');
-    var q = pic(PROP[id] || 'clean', 0); if (!q) return ''; try { var c = document.createElement('canvas'), P = q.P; c.width = 28; c.height = 28; var x = c.getContext('2d'), s = Math.min(28 / P.w, 28 / P.h);
+    var q = pic(propOf(id), 0); if (!q) return ''; try { var c = document.createElement('canvas'), P = q.P; c.width = 28; c.height = 28; var x = c.getContext('2d'), s = Math.min(28 / P.w, 28 / P.h);
     x.drawImage(q.im, Math.round((28 - P.w * s) / 2), Math.round((28 - P.h * s) / 2), Math.round(P.w * s), Math.round(P.h * s)); return c.toDataURL(); } catch (e) { return ''; } }
 
   if (typeof document === 'undefined' || !root.addEventListener) { root.BohemiaBosses = { node: true }; return; }
@@ -3171,7 +3209,10 @@
     packs: function (n) { sync(); return S && S.packs ? (n ? (S.packs[n] || null) : S.packs) : null; }, packsTick: function () { sync(); return packsTick(); },   /* (23) */
     ward: function (n) { sync(); return S && S.ward ? (n ? (S.ward[n] || null) : S.ward) : null; }, tanks: function (n) { sync(); return S && S.tanks ? (n ? (S.tanks[n] || null) : S.tanks) : null; },
     anvils: function (n) { sync(); return S && S.anvils ? (n ? (S.anvils[n] || null) : S.anvils) : null; },
-    fairways: function (n) { sync(); return S && S.fairways ? (n ? (S.fairways[n] || null) : S.fairways) : null; },   /* (29) THE SOIL's */ reachTick: function () { sync(); return reachTick(); }, reachHolds: function () { sync(); return reachHolds(); },
+    fairways: function (n) { sync(); return S && S.fairways ? (n ? (S.fairways[n] || null) : S.fairways) : null; },   /* (29) THE SOIL's */
+    beds: function (n) { sync(); return S && S.beds ? (n ? (S.beds[n] || null) : S.beds) : null; },   /* (30) THE SEED's */
+    plots: function () { sync(); return S ? { n: plotsN(), paid: S.plots ? S.plots.paid : null, got: S.plots ? (S.plots.got | 0) : 0, at: (S.marks || []).filter(function (m) { return m.k === 'seed'; }).map(function (m) { return [m.x, m.y]; }) } : null; },
+    plotsTick: function () { sync(); return plotsTick(); },   /* (31) */ reachTick: function () { sync(); return reachTick(); }, reachHolds: function () { sync(); return reachHolds(); },
     wrapElapse: function () { wrapElapse(); return !!(root.BohemiaCondition && root.BohemiaCondition.__bossReach); },   /* (24) (25) (26) */
     cradles: function (n) { sync(); return S && S.cradles ? (n ? (S.cradles[n] || null) : S.cradles) : null; }, actOne: function () { sync(); return S ? (S.actOne || null) : null; },
     lair: function (n) { sync(); return S && S.lair ? (n ? (S.lair[n] || null) : S.lair) : null; },

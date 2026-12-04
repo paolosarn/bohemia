@@ -1,0 +1,274 @@
+{
+ "look": "PERSON_SEED_0",
+ "shape": "person_seed_0: THE SEED: the man who keeps the drawers; a grey horseshoe of hair, a sand cocoon coat over a charcoal turtleneck, charcoal crop trousers, ash slouch boots, the pruning hook, a card-catalogue drawer of seed envelopes, a ring of seed tags, his own skin skin_light 1, CHARCOAL TURTLENECK under SAND COCOON COAT",
+ "worn": {
+  "hair": "TEMPLE TAPER",
+  "base": "CHARCOAL TURTLENECK",
+  "outer": "SAND COCOON COAT",
+  "legs": "CHARCOAL CROP TROUSER",
+  "feet": "ASH SLOUCH BOOT",
+  "back": "SALVAGE SATCHEL",
+  "outfit": [
+   "SAND COCOON COAT worn open to the neck",
+   "the sleeve ends short of the cuff under it"
+  ]
+ },
+ "dials": {
+  "height": 0.55,
+  "belly": -0.45,
+  "shoulders": -0.25,
+  "hips": -0.15
+ },
+ "layers": {
+  "base": {
+   "under": "COCOON COAT",
+   "arms_covered": true,
+   "cuff_to": 1.89
+  },
+  "mid": {},
+  "outer": {
+   "lift": 0.0039,
+   "open": true,
+   "ohw": 0.044,
+   "collar_z": 1.1,
+   "fo_add": 0.25,
+   "sleeve_to": 1.7
+  }
+ },
+ "model": "records/character/rig/person_seed_0.glb",
+ "from_body": "reference/models/khronos/CesiumMan.glb",
+ "body_top_m": 1.5283,
+ "model_top_m": 1.5337,
+ "real_height_m": 1.7673,
+ "real_height_for_rig": 1.7735,
+ "meshes": {
+  "Cesium_Man": 3273,
+  "person_seed_0_shoe": 4316,
+  "person_seed_0_shirt": 79720,
+  "person_seed_0_cuffs": 2048,
+  "person_seed_0_hem": 1792,
+  "person_seed_0_coat": 65552,
+  "person_seed_0_coat_skirt": 5670,
+  "person_seed_0_collar": 1098,
+  "person_seed_0_lapels": 396,
+  "person_seed_0_seed_pole": 20,
+  "person_seed_0_seed_ferrule": 20,
+  "person_seed_0_seed_blade": 32,
+  "person_seed_0_seed_drawer": 8,
+  "person_seed_0_seed_drawer_brass": 28,
+  "person_seed_0_seed_tag_ring": 42,
+  "person_seed_0_seed_tags": 40,
+  "person_seed_0_seed_tag_eyelets": 80,
+  "person_seed_0_trouser": 35674,
+  "person_seed_0_turn_up": 2048,
+  "person_seed_0_turn_up_edge": 2048,
+  "person_seed_0_sole_1": 242,
+  "person_seed_0_midsole_1": 242,
+  "person_seed_0_sole_0": 242,
+  "person_seed_0_midsole_0": 242,
+  "person_seed_0_slouch": 16884,
+  "person_seed_0_salvage_satchel_bag": 98,
+  "person_seed_0_salvage_satchel_flap": 26,
+  "person_seed_0_salvage_satchel_strap": 1792,
+  "person_seed_0_hair": 17968,
+  "person_seed_0_hand_L": 392,
+  "person_seed_0_hand_R": 392
+ },
+ "materials": {
+  "Cesium_Man-effect": [
+   0.8,
+   0.8,
+   0.8
+  ],
+  "person_seed_0_coat": [
+   0.2423,
+   0.1529,
+   0.0561
+  ],
+  "person_seed_0_coat_skirt": [
+   0.2423,
+   0.1529,
+   0.0561
+  ],
+  "person_seed_0_collar": [
+   0.2423,
+   0.1529,
+   0.0561
+  ],
+  "person_seed_0_cuffs": [
+   0.0382,
+   0.0343,
+   0.0382
+  ],
+  "person_seed_0_eyes": [
+   0.0212,
+   0.0103,
+   0.008
+  ],
+  "person_seed_0_hair": [
+   0.0194,
+   0.0116,
+   0.008
+  ],
+  "person_seed_0_hem": [
+   0.0382,
+   0.0343,
+   0.0382
+  ],
+  "person_seed_0_lapels": [
+   0.1046,
+   0.063,
+   0.0222
+  ],
+  "person_seed_0_midsole_0": [
+   0.0232,
+   0.0232,
+   0.0262
+  ],
+  "person_seed_0_midsole_1": [
+   0.0232,
+   0.0232,
+   0.0262
+  ],
+  "person_seed_0_salvage_satchel_bag": [
+   0.1301,
+   0.0513,
+   0.016
+  ],
+  "person_seed_0_salvage_satchel_flap": [
+   0.2423,
+   0.1022,
+   0.0331
+  ],
+  "person_seed_0_salvage_satchel_strap": [
+   0.0545,
+   0.0222,
+   0.0075
+  ],
+  "person_seed_0_seed_blade": [
+   0.0887,
+   0.1119,
+   0.15
+  ],
+  "person_seed_0_seed_blade_edge": [
+   0.491,
+   0.5271,
+   0.5647
+  ],
+  "person_seed_0_seed_drawer": [
+   0.2542,
+   0.1274,
+   0.0482
+  ],
+  "person_seed_0_seed_drawer_brass": [
+   0.3712,
+   0.2307,
+   0.0545
+  ],
+  "person_seed_0_seed_drawer_dk": [
+   0.1274,
+   0.0648,
+   0.0252
+  ],
+  "person_seed_0_seed_drawer_env": [
+   0.7605,
+   0.7157,
+   0.6038
+  ],
+  "person_seed_0_seed_drawer_env_gap": [
+   0.5149,
+   0.4793,
+   0.3916
+  ],
+  "person_seed_0_seed_ferrule": [
+   0.0612,
+   0.0578,
+   0.0513
+  ],
+  "person_seed_0_seed_pole": [
+   0.305,
+   0.2159,
+   0.117
+  ],
+  "person_seed_0_seed_pole_grain": [
+   0.15,
+   0.1022,
+   0.0513
+  ],
+  "person_seed_0_seed_tag_eyelets": [
+   0.3712,
+   0.2307,
+   0.0545
+  ],
+  "person_seed_0_seed_tag_ring": [
+   0.4342,
+   0.3515,
+   0.2159
+  ],
+  "person_seed_0_seed_tags": [
+   0.7605,
+   0.7157,
+   0.6038
+  ],
+  "person_seed_0_seed_tags_ink": [
+   0.0452,
+   0.0395,
+   0.0319
+  ],
+  "person_seed_0_shirt": [
+   0.0382,
+   0.0343,
+   0.0382
+  ],
+  "person_seed_0_shoe": [
+   0.0612,
+   0.0612,
+   0.0704
+  ],
+  "person_seed_0_shoes": [
+   0.0612,
+   0.0612,
+   0.0704
+  ],
+  "person_seed_0_skin": [
+   0.2051,
+   0.0976,
+   0.0685
+  ],
+  "person_seed_0_slouch": [
+   0.0612,
+   0.0612,
+   0.0704
+  ],
+  "person_seed_0_sole_0": [
+   0.0232,
+   0.0232,
+   0.0252
+  ],
+  "person_seed_0_sole_1": [
+   0.0232,
+   0.0232,
+   0.0252
+  ],
+  "person_seed_0_trouser": [
+   0.0382,
+   0.0343,
+   0.0382
+  ],
+  "person_seed_0_trousers": [
+   0.0382,
+   0.0343,
+   0.0382
+  ],
+  "person_seed_0_turn_up": [
+   0.0823,
+   0.0762,
+   0.0823
+  ],
+  "person_seed_0_turn_up_edge": [
+   0.0152,
+   0.013,
+   0.0152
+  ]
+ }
+}
