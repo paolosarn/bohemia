@@ -1,12 +1,12 @@
 {
  "look": "PERSON_TOWN_35",
- "shape": "person_town_35: a person of the Body, his own skin skin_light 1, MOB PINSTRIPE SHIRT under COBALT COCOON COAT",
+ "shape": "person_town_35: a person of the Body, his own skin skin_light 1, BONE BUTTON-UP under COCOON COAT",
  "worn": {
   "hair": "TEMPLE TAPER",
-  "base": "MOB PINSTRIPE SHIRT",
+  "base": "BONE BUTTON-UP",
   "legs": "LEATHER STACK PANT",
   "feet": "WRAPPED BOOTS",
-  "outer": "COBALT COCOON COAT",
+  "outer": "COCOON COAT",
   "outfit": []
  },
  "dials": {
@@ -42,7 +42,7 @@
   "person_town_35_cuffs": 2048,
   "person_town_35_tail": 2016,
   "person_town_35_coat": 73272,
-  "person_town_35_coat_skirt": 4142,
+  "person_town_35_coat_skirt": 5886,
   "person_town_35_collar.001": 1536,
   "person_town_35_lapels": 396,
   "person_town_35_trouser": 43706,
@@ -75,39 +75,34 @@
    0.0152
   ],
   "person_town_35_buttons": [
-   0.1845,
-   0.107,
-   0.0123
+   0.2122,
+   0.1746,
+   0.1046
   ],
   "person_town_35_coat": [
-   0.0685,
-   0.15,
-   0.3712
+   0.0595,
+   0.0648,
+   0.0802
   ],
   "person_town_35_coat_skirt": [
-   0.0685,
-   0.15,
-   0.3712
+   0.0595,
+   0.0648,
+   0.0802
   ],
   "person_town_35_collar": [
-   0.3712,
-   0.2542,
-   0.0685
+   0.3763,
+   0.3231,
+   0.2086
   ],
   "person_town_35_collar_points": [
-   0.3712,
-   0.2542,
-   0.0685
-  ],
-  "person_town_35_collar_print": [
-   0.8,
-   0.8,
-   0.8
+   0.3763,
+   0.3231,
+   0.2086
   ],
   "person_town_35_cuffs": [
-   0.3712,
-   0.2542,
-   0.0685
+   0.3763,
+   0.3231,
+   0.2086
   ],
   "person_town_35_eyelets_0": [
    0.0152,
@@ -130,9 +125,9 @@
    0.008
   ],
   "person_town_35_lapels": [
-   0.0176,
-   0.0595,
-   0.2086
+   0.0242,
+   0.0273,
+   0.0343
   ],
   "person_town_35_midsole_0": [
    0.0152,
@@ -145,29 +140,14 @@
    0.0152
   ],
   "person_town_35_placket": [
-   0.3712,
-   0.2542,
-   0.0685
-  ],
-  "person_town_35_placket_print": [
-   0.8,
-   0.8,
-   0.8
+   0.3763,
+   0.3231,
+   0.2086
   ],
   "person_town_35_shirt": [
-   0.3712,
-   0.2542,
-   0.0685
-  ],
-  "person_town_35_shirt_print": [
-   0.8,
-   0.8,
-   0.8
-  ],
-  "person_town_35_shirt_print.001": [
-   0.8,
-   0.8,
-   0.8
+   0.3763,
+   0.3231,
+   0.2086
   ],
   "person_town_35_shoe": [
    0.0382,
@@ -195,14 +175,9 @@
    0.007
   ],
   "person_town_35_tail": [
-   0.3712,
-   0.2542,
-   0.0685
-  ],
-  "person_town_35_tail_print": [
-   0.8,
-   0.8,
-   0.8
+   0.3763,
+   0.3231,
+   0.2086
   ],
   "person_town_35_trouser": [
    0.1301,

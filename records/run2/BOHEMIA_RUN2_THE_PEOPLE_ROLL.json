@@ -3537,7 +3537,7 @@
    "face.cheekW": 28
   },
   "face_name": "HAWK",
-  "top": "TEAL STRIPED TEE",
+  "top": "STRIPED TEE",
   "recut": "hair-three-11-3 (HAIR 3 11/3, was HORSESHOE)"
  },
  {
@@ -3624,7 +3624,7 @@
   "face_name": "LONG AND NARROW",
   "facial_hair": "HORSESHOE MOUSTACHE",
   "new_beard": "horseshoe",
-  "top": "TEAL WORK SHIRT",
+  "top": "CHARCOAL STRIPED TEE",
   "coat": "KHAKI DUSTER"
  },
  {
@@ -3878,7 +3878,7 @@
   "face_name": "SKULL",
   "facial_hair": "STUBBLE",
   "stubble": true,
-  "top": "SIGNAL RED SHIRT",
+  "top": "BONE HENLEY",
   "coat": "BRICK LONGCOAT",
   "recut": "hair-three-11-3 (HAIR 3 11/3, was RAZOR SKULL), the SKULL head"
  },
@@ -3934,8 +3934,8 @@
   "face_name": "HAWK",
   "facial_hair": "MOUSTACHE",
   "beard": "moustache",
-  "top": "MOB PINSTRIPE SHIRT",
-  "coat": "COBALT COCOON COAT"
+  "top": "BONE BUTTON-UP",
+  "coat": "COCOON COAT"
  },
  {
   "id": "town_36",

@@ -12,7 +12,7 @@
  "still": "the passing pose of Stand, frame 1.02",
  "ground_screen": [
   106.0,
-  155.3392
+  155.3335
  ],
  "z_stretch": 1.4142,
  "base_turn_deg": 180,
@@ -140,7 +140,7 @@
   17,
   52
  ],
- "colours": 9430,
+ "colours": 9353,
  "keys_per_beat": 3,
  "bpm": 120,
  "ruler": "records/BOHEMIA_THE_BODY_IN_METERS_10_13_26.md (98 px = 1.72 m)",
@@ -483,19 +483,19 @@
   "out": 2,
   "rows": [
    "OK   long side >= floor 96: 114",
-   "OUT  colours >= 2330: 1595",
-   "OK   top 8 carry <= 11%: 2.8",
+   "OUT  colours >= 2330: 1589",
+   "OK   top 8 carry <= 11%: 3.0",
    "OK   value span >= 118: 142",
-   "OK   saturation <= 0.81: 0.333",
-   "OUT  light: top minus bottom >= -2.5: -17.0",
-   "OK   edge between -35 and +7: -16.3",
-   "OK   grain <= 2.22 px a run: 1.49"
+   "OK   saturation <= 0.81: 0.301",
+   "OUT  light: top minus bottom >= -2.5: -16.9",
+   "OK   edge between -35 and +7: -16.4",
+   "OK   grain <= 2.22 px a run: 1.48"
   ],
   "craft": [
-   "OK   stray pixels at 8 steps <= 14%: 5.8%",
+   "OK   stray pixels at 8 steps <= 14%: 6.0%",
    "OK   one pixel size (block 1): 1",
    "OK   no banding: 0.0",
-   "OUT  light from above (180 to 360 degrees, or flat): 98.9"
+   "OUT  light from above (180 to 360 degrees, or flat): 99.0"
   ],
   "verdict": "2 of 8 out -> to DIRECTION",
   "file": "records/target/character/barber/person_town_21/rig_S.png"
@@ -506,13 +506,13 @@
   "out": 1,
   "rows": [
    "OK   long side >= floor 96: 114",
-   "OK   colours >= 736 (field 5: the class floor, or 370 per 1,000 of 1989 px): 1595",
-   "OK   top 8 carry <= 11%: 2.8",
+   "OK   colours >= 736 (field 5: the class floor, or 370 per 1,000 of 1989 px): 1589",
+   "OK   top 8 carry <= 11%: 3.0",
    "OK   value span >= 118: 142",
-   "OK   saturation <= 0.81: 0.333",
-   "OUT  light: top minus bottom >= -2.5: -17.0",
-   "OK   edge between -35 and +7: -16.3",
-   "OK   grain <= 2.22 px a run: 1.49"
+   "OK   saturation <= 0.81: 0.301",
+   "OUT  light: top minus bottom >= -2.5: -16.9",
+   "OK   edge between -35 and +7: -16.4",
+   "OK   grain <= 2.22 px a run: 1.48"
   ],
   "reread": [
    "colours by field 5"
@@ -523,7 +523,7 @@
    109
   ],
   "opaque_px": 1989,
-  "colours": 1595
+  "colours": 1589
  },
  "rig_settings": {
   "engine": "CYCLES",

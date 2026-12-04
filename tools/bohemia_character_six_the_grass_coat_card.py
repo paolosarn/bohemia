@@ -37,9 +37,10 @@ def jat(rel, sha):
 def pieces(pid, sha):
     tag = 'person_' + pid
     stills = [at('records/target/character/barber/%s/rig_%s.png' % (tag, d), sha) for d in ('S', 'SE', 'E', 'N')]
-    I = jat('slices/fight_rig/fight_rig.json', sha)['looks'][tag]; sh = at('slices/fight_rig/' + I['file'], sha); w, h = I['w'], I['h']
-    cols = jat('slices/fight_rig/fight_rig.json', sha)['cols']
-    fight = [sh.crop((cols.index(c) * w, r * h, cols.index(c) * w + w, r * h + h)) for c, r in (('stand', 0), ('walk@2', 1), ('aim@1', 3))]
+    FJ = jat('slices/fight_rig/fight_rig.json', sha); I = FJ['looks'].get(tag); fight = []
+    if I:   # a person who only stands on the map (CHARACTER 8, 12/4: four of the rainbow debt) has no fight sheet: his row shows none
+        sh = at('slices/fight_rig/' + I['file'], sha); w, h = I['w'], I['h']; cols = FJ['cols']
+        fight = [sh.crop((cols.index(c) * w, r * h, cols.index(c) * w + w, r * h + h)) for c, r in (('stand', 0), ('walk@2', 1), ('aim@1', 3))]
     cell = None
     for s in [x for x in os.listdir(os.path.join(ROOT, 'slices/rig_mix')) if x.endswith('.json') and x != 'index.json']:
         m = jat('slices/rig_mix/' + s, sha)
@@ -57,15 +58,25 @@ def pieces(pid, sha):
     return stills, fight, cell, work
 
 
+# the card's three lines, one per kind of re-dress (BOHEMIA_CARD_KIND); 'loud' is CHARACTER 8's (12/4), the rest of the rainbow debt
+TITLES = {'grass': ('THE GRASS COAT COMES OFF: A TOWN PERSON IN A DRAB COAT OF THE SAME CUT',
+                    'No rainbow on a person (rule 159): a town person in lawn green. Now the same cut in leather, brick or ash,',
+                    'every place the person is drawn: the still, the fight frames, the map cells, the work in a town or the camp.'),
+          'loud': ('THE LOUD COLOURS COME OFF: TEAL, COBALT, SIGNAL RED, GOLD',
+                   'No rainbow on a person (rule 159): town people in toy colours, now the same cut in bone, ash or sage,',
+                   'everywhere drawn: the still, the fight (if he fights), the map cells, his work at the camp.')}
+
+
 def card(pids, out, first):
     rows = []
     for pid, sha in pids:
         rows.append((pid, pieces(pid, sha), pieces(pid, None)))
     W = 1000; H = 96 + len(rows) * 2 * 300
     c = Image.new('RGB', (W, H), BG); g = ImageDraw.Draw(c)
-    g.text((20, 16), 'THE GRASS COAT COMES OFF: A TOWN PERSON IN A DRAB COAT OF THE SAME CUT', font=font(22, True), fill=INK)
-    g.text((20, 50), 'No rainbow on a person (rule 159): a town person in lawn green. Now the same cut in leather, brick or ash,', font=font(15), fill=DIM)
-    g.text((20, 70), 'every place the person is drawn: the still, the fight frames, the map cells, the work in a town or the camp.', font=font(15), fill=DIM)
+    T = TITLES.get(os.environ.get('BOHEMIA_CARD_KIND', 'grass'))
+    g.text((20, 16), T[0], font=font(22, True), fill=INK)
+    g.text((20, 50), T[1], font=font(15), fill=DIM)
+    g.text((20, 70), T[2], font=font(15), fill=DIM)
     y = 96
     for pid, was, now in rows:
         for label, (stills, fight, cell, work) in (('BEFORE', was), ('NOW', now)):
@@ -90,6 +101,11 @@ if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True)
     pids = [(a[i], a[i + 1]) for i in range(0, len(a), 2)]
     name = '_'.join(p for p, _ in pids)
-    card(pids, os.path.join(OUT, 'CHARACTER_SIX_THE_GRASS_COAT_COMES_OFF_%s.webp' % name.upper()),
-         os.path.join(ROOT, 'records/target/vote_first/' + os.environ.get('BOHEMIA_CARD_BY', 'character6') + '-the-grass-coat-comes-off-%s.webp'
-                      % ('11-30' if name == 'town_23' else name.replace('_', '-') + '-' + os.environ.get('BOHEMIA_CARD_DAY', '12-1'))))   # one preview a card
+    if os.environ.get('BOHEMIA_CARD_KIND') == 'loud':   # CHARACTER 8, 12/4: one card for the round's men, named by the chat and the day
+        by, day = os.environ.get('BOHEMIA_CARD_BY', 'character8'), os.environ.get('BOHEMIA_CARD_DAY', '12-4')
+        card(pids, os.path.join(OUT, 'CHARACTER_EIGHT_THE_LOUD_COLOURS_COME_OFF_%s.webp' % name.upper()),
+             os.path.join(ROOT, 'records/target/vote_first/%s-the-loud-colours-come-off-%s.webp' % (by, day)))
+    else:
+        card(pids, os.path.join(OUT, 'CHARACTER_SIX_THE_GRASS_COAT_COMES_OFF_%s.webp' % name.upper()),
+             os.path.join(ROOT, 'records/target/vote_first/' + os.environ.get('BOHEMIA_CARD_BY', 'character6') + '-the-grass-coat-comes-off-%s.webp'
+                          % ('11-30' if name == 'town_23' else name.replace('_', '-') + '-' + os.environ.get('BOHEMIA_CARD_DAY', '12-1'))))   # one preview a card

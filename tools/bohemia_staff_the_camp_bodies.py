@@ -17,6 +17,9 @@ Run (bpy 4.2 on python3.11, tools/bohemia_direction_master_rig.py's venv):
     BOHEMIA_BPY=<venv>/bin/python python3 tools/bohemia_staff_the_camp_bodies.py all [workers 2]
     python3 tools/bohemia_staff_the_camp_bodies.py pack
     python3 tools/bohemia_staff_the_camp_bodies.py list
+  a follower re-dressed (his sheet already on the board): delete his stowed rig_Anim_0_* frames, then
+    BOHEMIA_BPY=<venv>/bin/python python3 tools/bohemia_staff_the_camp_bodies.py one town_26
+    python3 tools/bohemia_staff_the_camp_bodies.py pack town_26
 """
 import json, os, shutil, subprocess, sys, time
 
@@ -137,6 +140,11 @@ CAMP = []
 if __name__ == '__main__':
     cmd = sys.argv[1] if len(sys.argv) > 1 else ''
     CAMP[:] = camp_people()
+    # A FOLLOWER RE-DRESSED AT THE SOURCE (CHARACTER 8, 12/4; rule 495(a)): his sheet is already on the board, so camp_people() leaves
+    # him out and his new clothes never reached it; three re-dresses (town_23, town_28, and the brigand) set CAMP by hand in this file
+    # to get past it. Name him instead: 'one <id>' and 'pack <id> ...' re-make and re-pack exactly the followers named (his stowed
+    # walk frames deleted first, or walk() keeps the old ones)
+    if cmd == 'pack' and len(sys.argv) > 2: CAMP[:] = [a.replace('person_', '', 1) for a in sys.argv[2:]]
     if cmd == 'list': print(CAMP)
     elif cmd == 'one': one(sys.argv[2])
     elif cmd == 'worker': worker(int(sys.argv[2]), int(sys.argv[3]))

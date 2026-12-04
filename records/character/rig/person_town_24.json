@@ -1,9 +1,9 @@
 {
  "look": "PERSON_TOWN_24",
- "shape": "person_town_24: a person of the Body, his own skin skin_deep 4, TEAL WORK SHIRT under KHAKI DUSTER",
+ "shape": "person_town_24: a person of the Body, his own skin skin_deep 4, CHARCOAL STRIPED TEE under KHAKI DUSTER",
  "worn": {
   "hair": "TEMPLE TAPER",
-  "base": "TEAL WORK SHIRT",
+  "base": "CHARCOAL STRIPED TEE",
   "legs": "STACKED JERSEY PANT",
   "feet": "TALL MOTO BOOTS",
   "outer": "KHAKI DUSTER",
@@ -43,8 +43,6 @@
   "person_town_24_shirt": 40296,
   "person_town_24_collar": 1536,
   "person_town_24_hem": 1792,
-  "person_town_24_pocket": 180,
-  "person_town_24_flap": 108,
   "person_town_24_coat": 70634,
   "person_town_24_coat_skirt": 7254,
   "person_town_24_collar.001": 1170,
@@ -99,19 +97,19 @@
    0.0578
   ],
   "person_town_24_collar": [
-   0.0865,
-   0.4179,
-   0.3278
+   0.0382,
+   0.0343,
+   0.0382
+  ],
+  "person_town_24_collar_print": [
+   0.8,
+   0.8,
+   0.8
   ],
   "person_town_24_eyes": [
    0.0212,
    0.0103,
    0.008
-  ],
-  "person_town_24_flap": [
-   0.0865,
-   0.4179,
-   0.3278
   ],
   "person_town_24_hair": [
    0.0194,
@@ -119,9 +117,9 @@
    0.008
   ],
   "person_town_24_hem": [
-   0.0865,
-   0.4179,
-   0.3278
+   0.0382,
+   0.0343,
+   0.0382
   ],
   "person_town_24_lapels": [
    0.1022,
@@ -138,15 +136,20 @@
    0.0116,
    0.0137
   ],
-  "person_town_24_pocket": [
-   0.0865,
-   0.4179,
-   0.3278
-  ],
   "person_town_24_shirt": [
-   0.0865,
-   0.4179,
-   0.3278
+   0.0382,
+   0.0343,
+   0.0382
+  ],
+  "person_town_24_shirt_print": [
+   0.8,
+   0.8,
+   0.8
+  ],
+  "person_town_24_shirt_print.001": [
+   0.8,
+   0.8,
+   0.8
   ],
   "person_town_24_shoe": [
    0.0296,

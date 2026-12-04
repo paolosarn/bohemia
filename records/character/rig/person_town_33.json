@@ -1,15 +1,14 @@
 {
  "look": "PERSON_TOWN_33",
- "shape": "person_town_33: a person of the Body, his own skin skin_mid 1, SIGNAL RED SHIRT under BRICK LONGCOAT",
+ "shape": "person_town_33: a person of the Body, his own skin skin_mid 1, BONE HENLEY under BRICK LONGCOAT",
  "worn": {
   "hair": "TEMPLE TAPER",
-  "base": "SIGNAL RED SHIRT",
+  "base": "BONE HENLEY",
   "legs": "BLACK DENIM",
   "feet": "WRAPPED BOOTS",
   "outer": "BRICK LONGCOAT",
   "waist": "LEAD WAIST WRAP",
   "outfit": [
-   "SIGNAL RED SHIRT and BRICK LONGCOAT read as one, and no colour of either cut reads apart",
    "BRICK LONGCOAT worn open to the neck",
    "the sleeves pushed up the forearm"
   ]
@@ -47,6 +46,8 @@
   "person_town_33_shoe": 3716,
   "person_town_33_shirt": 67584,
   "person_town_33_collar": 1536,
+  "person_town_33_placket": 126,
+  "person_town_33_buttons": 102,
   "person_town_33_cuffs": 2048,
   "person_town_33_hem": 1792,
   "person_town_33_coat": 62374,
@@ -92,6 +93,11 @@
    0.013,
    0.0152
   ],
+  "person_town_33_buttons": [
+   0.5776,
+   0.5271,
+   0.3712
+  ],
   "person_town_33_coat": [
    0.2195,
    0.0369,
@@ -103,14 +109,14 @@
    0.0212
   ],
   "person_town_33_collar": [
-   0.3005,
-   0.0497,
-   0.0437
+   0.3763,
+   0.3231,
+   0.2086
   ],
   "person_town_33_cuffs": [
-   0.3005,
-   0.0497,
-   0.0437
+   0.3763,
+   0.3231,
+   0.2086
   ],
   "person_town_33_eyelets_0": [
    0.0152,
@@ -143,9 +149,9 @@
    0.008
   ],
   "person_town_33_hem": [
-   0.3005,
-   0.0497,
-   0.0437
+   0.3763,
+   0.3231,
+   0.2086
   ],
   "person_town_33_lapels": [
    0.0931,
@@ -171,6 +177,11 @@
    0.0152,
    0.013,
    0.0152
+  ],
+  "person_town_33_placket": [
+   0.3763,
+   0.3231,
+   0.2086
   ],
   "person_town_33_pocket_flaps": [
    0.0931,
@@ -203,9 +214,9 @@
    0.0844
   ],
   "person_town_33_shirt": [
-   0.3005,
-   0.0497,
-   0.0437
+   0.3763,
+   0.3231,
+   0.2086
   ],
   "person_town_33_shoe": [
    0.0382,

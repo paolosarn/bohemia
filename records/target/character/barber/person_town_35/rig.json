@@ -4,15 +4,15 @@
  "ortho_scale": 3.754385964912281,
  "real_dims_m": [
   0.546,
-  0.408,
-  1.736
+  0.416,
+  1.737
  ],
- "scale_from_model": 1.1168,
+ "scale_from_model": 1.1167,
  "still_frame": 1.021,
  "still": "the passing pose of Stand, frame 1.02",
  "ground_screen": [
   107.0,
-  156.48739999999998
+  156.49595
  ],
  "z_stretch": 1.4142,
  "base_turn_deg": 180,
@@ -27,22 +27,20 @@
    "person_town_35_coat_skirt",
    "person_town_35_collar",
    "person_town_35_collar_points",
-   "person_town_35_collar_print",
    "person_town_35_cuffs",
    "person_town_35_eyelets_0",
    "person_town_35_eyelets_1",
    "person_town_35_lapels",
    "person_town_35_midsole_0",
    "person_town_35_midsole_1",
-   "person_town_35_placket_print",
-   "person_town_35_shirt_print",
-   "person_town_35_shirt_print.001",
+   "person_town_35_placket",
+   "person_town_35_shirt",
    "person_town_35_shoe",
    "person_town_35_shoes",
    "person_town_35_skin",
    "person_town_35_sole_0",
    "person_town_35_sole_1",
-   "person_town_35_tail_print",
+   "person_town_35_tail",
    "person_town_35_trouser",
    "person_town_35_trouser_folds",
    "person_town_35_trousers",
@@ -72,7 +70,7 @@
    "value grain at 28 a metre, about two pixels at 57 ppm, its middle band stretched to the full step, its strength driven by the wear masks (0.60 in a patch, 0.24 on clean panel); even grain is a leopard print, measured cycle 4"
   ],
   "seed": 0,
-  "masks_in": "metres, stuck to the surface (each mesh's own coordinates x its object scale x 1.1168)"
+  "masks_in": "metres, stuck to the surface (each mesh's own coordinates x its object scale x 1.1167)"
  },
  "proportions": null,
  "calibration": null,
@@ -136,7 +134,7 @@
   17,
   52
  ],
- "colours": 11305,
+ "colours": 9494,
  "keys_per_beat": 3,
  "bpm": 120,
  "ruler": "records/BOHEMIA_THE_BODY_IN_METERS_10_13_26.md (98 px = 1.72 m)",
@@ -455,19 +453,19 @@
   "out": 2,
   "rows": [
    "OK   long side >= floor 96: 114",
-   "OUT  colours >= 2330: 1769",
-   "OK   top 8 carry <= 11%: 3.9",
-   "OUT  value span >= 118: 91",
-   "OK   saturation <= 0.81: 0.329",
-   "OK   light: top minus bottom >= -2.5: 13.9",
-   "OK   edge between -35 and +7: -17.9",
-   "OK   grain <= 2.22 px a run: 1.6"
+   "OUT  colours >= 2330: 1788",
+   "OK   top 8 carry <= 11%: 2.6",
+   "OUT  value span >= 118: 88",
+   "OK   saturation <= 0.81: 0.125",
+   "OK   light: top minus bottom >= -2.5: 14.2",
+   "OK   edge between -35 and +7: -17.1",
+   "OK   grain <= 2.22 px a run: 1.67"
   ],
   "craft": [
-   "OK   stray pixels at 8 steps <= 14%: 3.2%",
+   "OK   stray pixels at 8 steps <= 14%: 2.8%",
    "OK   one pixel size (block 1): 1",
    "OK   no banding: 0.0",
-   "OK   light from above (180 to 360 degrees, or flat): 256.0"
+   "OK   light from above (180 to 360 degrees, or flat): 258.3"
   ],
   "verdict": "2 of 8 out -> to DIRECTION",
   "file": "records/target/character/barber/person_town_35/rig_S.png"
@@ -478,13 +476,13 @@
   "out": 1,
   "rows": [
    "OK   long side >= floor 96: 114",
-   "OK   colours >= 797 (field 5: the class floor, or 370 per 1,000 of 2155 px): 1769",
-   "OK   top 8 carry <= 11%: 3.9",
-   "OUT  value span >= 118: 91",
-   "OK   saturation <= 0.81: 0.329",
-   "OK   light: top minus bottom >= -2.5: 13.9",
-   "OK   edge between -35 and +7: -17.9",
-   "OK   grain <= 2.22 px a run: 1.6"
+   "OK   colours >= 800 (field 5: the class floor, or 370 per 1,000 of 2220 px): 1788",
+   "OK   top 8 carry <= 11%: 2.6",
+   "OUT  value span >= 118: 88",
+   "OK   saturation <= 0.81: 0.125",
+   "OK   light: top minus bottom >= -2.5: 14.2",
+   "OK   edge between -35 and +7: -17.1",
+   "OK   grain <= 2.22 px a run: 1.67"
   ],
   "reread": [
    "colours by field 5"
@@ -494,8 +492,8 @@
    31,
    109
   ],
-  "opaque_px": 2155,
-  "colours": 1769
+  "opaque_px": 2220,
+  "colours": 1788
  },
  "rig_settings": {
   "engine": "CYCLES",

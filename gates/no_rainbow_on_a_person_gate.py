@@ -12,6 +12,8 @@ WHAT IT HOLDS, with the outfit step's own two tests (one place: loud() and gang_
   N3 THE DEBT ONLY SHRINKS: a debt line no longer loud on its man (re-dressed, or his gang now owns the colour) must be struck from the
      file the same commit, so the number can only go down
   N4 PLANTED: a town man in a GRASS WRAP COAT turns N2 red; a Remnants man in it does not (it is the Remnants' own green)
+  N5 WHAT IS WORN IS WHAT IS READ (CHARACTER 8, 12/4): the top, mid and coat are the outfit step's own return (what the build
+     dresses and the map draws), the trousers, shoes and kit the roll's; a loud top the step swaps away is never drawn
     python3 gates/no_rainbow_on_a_person_gate.py
 """
 import json, os, sys
@@ -34,10 +36,23 @@ import bohemia_character_the_outfit as O, bohemia_character_garments_base as BA,
 import bohemia_character_garments_legs as LE, bohemia_character_garments_gear as GE   # noqa: E402
 
 
+def worn(p):
+    """WHAT HE WEARS, not what the roll first dealt (CHARACTER 8, 12/4): the outfit step (O.outfit, the one place) may wear his
+    top or coat as the same cut in another colour when two layers read as one, and the build dresses what it returns
+    (records/character/rig/person_<id>.json 'worn'). town_10's roll says RED SHIRT; he is built, drawn and named in the
+    BONE BUTTON-UP the step swapped it to (rule 159's own swap, 10/23). A cloth on a man is the cloth that is drawn. A roll
+    the outfit step leaves alone (no top, the barber's crowd) is read as rolled. The names keep the roll's keys, so a
+    debt line reads the same either way."""
+    o = O.outfit(p)
+    if not o: return {k: p.get(k) for k in ('top', 'coat')}
+    return dict(top=o['base'], mid=o['mid'], coat=o['outer'])
+
+
 def loud_cloths(p):
     own = O.gang_hue(p.get('gang') or 'Body'); out = []
-    for key, bank in (('top', BA.BY), ('coat', OU.BY), ('legs', LE.BY), ('feet', LE.BY)):
-        nm = p.get(key)
+    w = worn(p)
+    for key, bank, nm in (('top', BA.BY, w.get('top')), ('top', BA.BY, w.get('mid')), ('coat', OU.BY, w.get('coat')),
+                          ('legs', LE.BY, p.get('legs')), ('feet', LE.BY, p.get('feet'))):
         if nm and nm in bank and O.loud(bank[nm]) and not own(bank[nm]): out.append('%s %s' % (key, nm))
     for k in p.get('kit') or []:
         if k in GE.BY and O.loud(GE.BY[k]) and not own(GE.BY[k]): out.append('kit %s' % k)
@@ -58,5 +73,12 @@ gone = sorted(debt - now)
 ok('N3 the debt only shrinks: every debt line is still loud on its man (strike the ones fixed)', not gone, '; '.join(gone))
 town = dict(id='planted', gang='Body', coat='GRASS WRAP COAT'); rem = dict(id='planted', gang='Remnants', coat='GRASS WRAP COAT')
 ok('N4 planted: a town man in a grass coat is red, a Remnants man in it is not (their own green)', bool(loud_cloths(town)) and not loud_cloths(rem))
+# N5 WHAT IS WORN IS WHAT IS READ (12/4): a loud top the outfit step keeps under a coat is red; the same loud top the step swaps
+# away (it reads as one with the coat) is not, because it is never drawn; a loud mid layer the step adds would be red too
+kept = dict(id='planted', gang='Body', top='SIGNAL RED SHIRT', coat='BONE COCOON COAT')
+swapped = dict(id='town_10', gang='Body', top='RED SHIRT', coat='OLIVE ASYM COAT')
+ok('N5 what he wears is read: a loud top kept under a coat is red, one the outfit swaps away is not',
+   bool(loud_cloths(kept)) and not loud_cloths(swapped) and O.outfit(swapped)['base'] != 'RED SHIRT',
+   'kept %s, swapped %s -> %s' % (loud_cloths(kept), loud_cloths(swapped), (O.outfit(swapped) or {}).get('base')))
 print('NO RAINBOW ON A PERSON: %d passed, %d failed (the debt: %d lines)' % (passed, len(failed), len(debt)))
 sys.exit(1 if failed else 0)

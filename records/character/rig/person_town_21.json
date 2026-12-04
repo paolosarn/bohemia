@@ -1,15 +1,15 @@
 {
  "look": "PERSON_TOWN_21",
- "shape": "person_town_21: a person of the Body, his own skin skin_mid 3, TEAL STRIPED TEE",
+ "shape": "person_town_21: a person of the Body, his own skin skin_mid 3, STRIPED TEE",
  "worn": {
   "hair": "TEMPLE TAPER",
-  "base": "TEAL STRIPED TEE",
+  "base": "STRIPED TEE",
   "legs": "CHARCOAL SHORTS",
   "feet": "BONE SNEAKERS",
   "waist": "LEATHER BELT",
   "back": "SHOULDER MANTLE",
   "outfit": [
-   "an open OXBLOOD PLAID FLANNEL over the TEAL STRIPED TEE",
+   "an open OXBLOOD PLAID FLANNEL over the STRIPED TEE",
    "its sleeves rolled"
   ],
   "mid": "OXBLOOD PLAID FLANNEL"
@@ -78,9 +78,9 @@
    0.8
   ],
   "person_town_21_collar": [
-   0.0865,
-   0.4179,
-   0.3278
+   0.3763,
+   0.3231,
+   0.2086
   ],
   "person_town_21_collar_print": [
    0.8,
@@ -108,9 +108,9 @@
    0.1046
   ],
   "person_town_21_hem": [
-   0.0865,
-   0.4179,
-   0.3278
+   0.3763,
+   0.3231,
+   0.2086
   ],
   "person_town_21_laces_0": [
    0.2122,
@@ -193,9 +193,9 @@
    0.3712
   ],
   "person_town_21_shirt": [
-   0.0865,
-   0.4179,
-   0.3278
+   0.3763,
+   0.3231,
+   0.2086
   ],
   "person_town_21_shirt_print": [
    0.8,

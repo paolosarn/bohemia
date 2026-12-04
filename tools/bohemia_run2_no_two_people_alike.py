@@ -582,6 +582,44 @@ def index():
     print('index', len(people), {k: len(v) for k, v in by.items()})
 
 
+def words(pids):
+    """ONE PERSON'S WORDS WRITTEN AGAIN, NOTHING ELSE (CHARACTER 8, 12/4; rule 495(a)): a person re-dressed at the source wears
+    new cloths, and every screen reads them from two places this tool writes, the people mix (engine/bohemia_people_mix.js) and
+    his map sheet's meta (slices/rig_mix/<sheet>.json 'people'). index() and bake() write EVERYONE again from the tree, and a box
+    holds only the renders it made (a bake re-lays sheets of men it never rendered; an index re-run marks every camp follower on
+    the fight's board fight:true, CHARACTER 7's trap 8), so four re-dresses wrote these lines by hand. This writes exactly the
+    named people's lines from who(), the one place a person's words are made, and keeps every flag the line carried
+    (fight, company, stands, rare)"""
+    R = {p['id']: p for p in json.load(open(ROLL))}
+    hr = os.path.join(ROOT, 'records/hires/BOHEMIA_HIRES_THE_RARE_ROLL.json')
+    rare = {p['id']: p for p in json.load(open(hr))} if os.path.exists(hr) else {}
+    J = lambda v: json.dumps(v, ensure_ascii=False, separators=(',', ':'))
+    mix = os.path.join(ROOT, 'engine/bohemia_people_mix.js'); lines = open(mix).read().split('\n'); n = m = 0
+    for pid in pids:
+        pid = pid.replace('person_', '', 1); look = 'person_' + pid.lower()
+        p = R.get(pid) or rare.get(pid)
+        if not p: print('NOT IN A ROLL', pid); continue
+        q = who(p)
+        for i, ln in enumerate(lines):
+            if ln.startswith('  {"look":%s,' % J(look)):
+                old = json.loads(ln.strip().rstrip(','))
+                if pid in rare: q.update(gang='rare', rare=True, sex='m')
+                for k in ('fight', 'company', 'stands', 'rare'):
+                    if old.get(k): q[k] = old[k]
+                lines[i] = '  ' + J(q) + (',' if ln.rstrip().endswith(',') else ''); n += 1
+        od = os.path.join(ROOT, 'slices/rig_mix')
+        for f in sorted(os.listdir(od)):
+            if not f.endswith('.json') or f == 'index.json': continue
+            meta = json.load(open(os.path.join(od, f)))
+            if look not in (meta.get('gangs') or []) or not meta.get('people'): continue
+            meta['people'] = [dict(who(p)) if x.get('look') == look else x for x in meta['people']]
+            with open(os.path.join(od, f), 'w') as fh:
+                json.dump(meta, fh, indent=1); fh.write('\n')
+            m += 1
+    with open(mix, 'w') as f: f.write('\n'.join(lines))
+    print('words: %d lines of the people mix, %d map sheet metas' % (n, m))
+
+
 def bake():
     """RUN's bake (tools/bohemia_bake_the_rig_cast.py bake(), unedited) over the person folders, ONE SHEET A GANG
     (slices/rig_mix/<gang>.png / .json, 'town' for the place's people): the same index as the gangs' sheet, so the map's
@@ -628,6 +666,7 @@ if __name__ == '__main__':
     elif cmd == 'worker': worker(int(sys.argv[2]), int(sys.argv[3]))
     elif cmd == 'bake': bake()
     elif cmd == 'index': index()
+    elif cmd == 'words': words(sys.argv[2:])
     elif cmd == 'walk-sheets': walk_sheets()
     elif cmd == 'stow':
         for q in json.load(open(ROLL)): stow('person_' + q['id'].lower())

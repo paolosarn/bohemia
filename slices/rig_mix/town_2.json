@@ -223,13 +223,13 @@
    "face": null,
    "beard": null,
    "mark": null,
-   "top": "TEAL STRIPED TEE",
+   "top": "STRIPED TEE",
    "coat": null,
    "heritage": "asian",
    "skin": "intermediate",
    "sex": null,
    "wears": {
-    "base": "TEAL STRIPED TEE",
+    "base": "STRIPED TEE",
     "legs": "CHARCOAL SHORTS",
     "feet": "BONE SNEAKERS",
     "waist": "LEATHER BELT",
@@ -281,5 +281,5 @@
    }
   }
  ],
- "bytes": 131273
+ "bytes": 131044
 }

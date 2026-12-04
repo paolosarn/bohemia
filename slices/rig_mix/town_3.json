@@ -39,13 +39,13 @@
    "face": null,
    "beard": "HORSESHOE MOUSTACHE",
    "mark": null,
-   "top": "TEAL WORK SHIRT",
+   "top": "CHARCOAL STRIPED TEE",
    "coat": "KHAKI DUSTER",
    "heritage": "white",
    "skin": "light",
    "sex": "m",
    "wears": {
-    "base": "TEAL WORK SHIRT",
+    "base": "CHARCOAL STRIPED TEE",
     "legs": "STACKED JERSEY PANT",
     "feet": "TALL MOTO BOOTS",
     "outer": "KHAKI DUSTER"
@@ -225,13 +225,13 @@
    "face": null,
    "beard": "STUBBLE",
    "mark": null,
-   "top": "SIGNAL RED SHIRT",
+   "top": "BONE HENLEY",
    "coat": "BRICK LONGCOAT",
    "heritage": "black",
    "skin": "dark",
    "sex": "m",
    "wears": {
-    "base": "SIGNAL RED SHIRT",
+    "base": "BONE HENLEY",
     "legs": "BLACK DENIM",
     "feet": "WRAPPED BOOTS",
     "outer": "BRICK LONGCOAT",
@@ -269,18 +269,18 @@
    "face": null,
    "beard": "MOUSTACHE",
    "mark": null,
-   "top": "MOB PINSTRIPE SHIRT",
-   "coat": "COBALT COCOON COAT",
+   "top": "BONE BUTTON-UP",
+   "coat": "COCOON COAT",
    "heritage": "hispanic",
    "skin": "brown",
    "sex": "m",
    "wears": {
-    "base": "MOB PINSTRIPE SHIRT",
+    "base": "BONE BUTTON-UP",
     "legs": "LEATHER STACK PANT",
     "feet": "WRAPPED BOOTS",
-    "outer": "COBALT COCOON COAT"
+    "outer": "COCOON COAT"
    }
   }
  ],
- "bytes": 123677
+ "bytes": 122054
 }
