@@ -1,6 +1,6 @@
 # BESTIARY 7: ONE DESPERATE MAN IS A MAN, AND THE HARD JOB IS NEVER A WALL (12/4/26)
 
-BUILD 12/4zr - ONE DESPERATE MAN IS A MAN. The coordinator's VAMILY to BESTIARY 7, BESTIARY 6's NEXT in order: the bulls are soft; five men
+BUILD 12/4zs - ONE DESPERATE MAN IS A MAN. The coordinator's VAMILY to BESTIARY 7, BESTIARY 6's NEXT in order: the bulls are soft; five men
 lose to two bears; the Beginner shift; the 8-killer three-skull jobs. Rules 500 (hard, never impossible), 502(b)(c) (every fight matches his
 company, measured from his seat), 499(h) (Battle Brothers first), 495 (at the root), 480/482 (improve what we have), 117(a) (easier than
 Battle Brothers), 389 (the giants, Paolo 11/4), 510 (one act: nothing in this lane's work changes). Ask rows 825, 836 (EYES 2, EYES 3).
@@ -140,7 +140,7 @@ and the ENGINE CENSUS (other lanes' builds, named in their own output).
   raiders to marauders and a leader): eight of level 7 win 14 men 100 in 100 dressed for day 59 and 8 dressed for day 60. Battle Brothers'
   kit comes in small steps by day (the Raider's skill at day 40, the Marauder's armour after day 60); a mix that blends from one phase into
   the next by the day would remove the cliff. Measure the middle companies first (it would make days 20 to 59 harder).
-- EYES 3: THE AFTER on BUILD 12/4zr, the same doors (card:scavenger_shakedown, card:patrols_collide, hunt:bounty_squad, five L8, both pages).
+- EYES 3: THE AFTER on BUILD 12/4zs, the same doors (card:scavenger_shakedown, card:patrols_collide, hunt:bounty_squad, five L8, both pages).
 
 [bb Battle Brothers sizes a contract on the men's levels and lets a small roster face smaller ones; the unhold comes as a few, never a herd]
 [analog horror: the card says one man with a pipe, and one man with a pipe is what the tape shows walking up the wash, his friends behind him]
