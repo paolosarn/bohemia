@@ -28,7 +28,12 @@ let pass = 0, fail = 0;
 const ok = (m, g, x) => { g ? pass++ : fail++; console.log((g ? '  ok   ' : '  FAIL ') + m + (x !== undefined ? '  [' + x + ']' : '')); };
 const DEMO = fs.readFileSync(path.join(ROOT, 'slices/BOHEMIA_DEMO.html'), 'utf8');
 const cut = (re, what) => { const m = DEMO.match(re); if (!m) { console.log('  FAIL the demo has no ' + what); process.exit(1); } return m[0]; };
-const DOOR = [cut(/var BOH_START = \(function\(\)\{[\s\S]*?\nwindow\.BOH_START = BOH_START;/, 'BOH_START'),
+/* THE SHELL'S HEAD FIRST (FIXES EIGHT 12/4): the door's code runs in the shell after the engine modules its head loads by src
+   (ECONOMY SEVEN 12/4 made BOH_START say a pay through engine/bohemia_money_words.js, loaded at the demo's line 7), so the bare page
+   gets every one of them, read off the demo's own head, before the door: a module the shell adds there later comes with it */
+const HEAD = [...DEMO.slice(0, DEMO.indexOf('var BOH_START = (function(){')).matchAll(/<script src="\.\.\/engine\/([^"]+)"><\/script>/g)]
+  .map(m => fs.readFileSync(path.join(ROOT, 'engine', m[1]), 'utf8'));
+const DOOR = [...HEAD, cut(/var BOH_START = \(function\(\)\{[\s\S]*?\nwindow\.BOH_START = BOH_START;/, 'BOH_START'),
   cut(/function nfKind\(district\)\{[\s\S]*?\n\}/, 'nfKind'), cut(/function nfOpts\(d\)\{[\s\S]*?\n\}/, 'nfOpts'), 'window.nfOpts = nfOpts;'].join('\n');
 /* NEW GAME's own wipe, read out of the demo too (the title's forget()) */
 const FORGET = cut(/function forget\(\)\{[\s\S]*?\n  \}/, 'forget');
@@ -171,10 +176,14 @@ const B = 'http://127.0.0.1:' + PORT;
   ok('  THE FIGHT after it: four men, the fallen one among them, never the dead', us8.length === 4 && us8.some(u => u.name === moved) && !us8.some(u => u.name === armed), us8.map(u => u.name).join(', '));
   /* the crew screen opens on the map's day 2 */
   await p.evaluate(() => { window.mapState = () => ({ day: 2 }); const c = document.getElementById('crewdoor'); if (c) BohemiaCrewDoor.close(); });
+  /* the screen this click opens, never the one before it (FIXES EIGHT 12/4, measured 2 runs in 3: the crew door's close keeps the old
+     frame on the page while it shrinks away, up to 2.5 s (engine/bohemia_crew_door.js), and F() read that frame's old company, ready) */
+  const oldFrames = new Set(p.frames().filter(f => /ROSTER_SCREEN/.test(f.url())));
+  const Fn = () => p.frames().find(f => /ROSTER_SCREEN/.test(f.url()) && !oldFrames.has(f));
   await p.click('#crew'); await p.waitForTimeout(300);
-  for (let i = 0; i < 80 && !(F() && await F().evaluate(() => window.BohemiaRosterScreen && BohemiaRosterScreen.state.ready).catch(() => false)); i++) await p.waitForTimeout(250);
+  for (let i = 0; i < 80 && !(Fn() && await Fn().evaluate(() => window.BohemiaRosterScreen && BohemiaRosterScreen.state.ready).catch(() => false)); i++) await p.waitForTimeout(250);
   await p.waitForTimeout(400);
-  const cs = await F().evaluate(a => { const S = BohemiaRosterScreen.state, f = n => S.crew.find(m => m.name === n), you = S.crew.find(m => m.main);
+  const cs = await Fn().evaluate(a => { const S = BohemiaRosterScreen.state, f = n => S.crew.find(m => m.name === n), you = S.crew.find(m => m.main);
     return { dead: !!(f(a.armed) && f(a.armed).dead), laid: f(a.moved) && f(a.moved).hurt ? f(a.moved).hurt.days : 0, strip: [...document.querySelectorAll('#hurt .cell')].length,
       onLine: S.front.concat(S.back).filter(i => i != null).map(i => S.crew[i].name), youLevel: you.level, queue: localStorage.getItem('bohemia.fight.after.v1') }; }, { armed, moved });
   ok('  the crew screen read it: the dead hire is gone from the line, the fallen one IN the line with his wound\'s 3 days, no strip, YOU climbed, the queue empty',

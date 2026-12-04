@@ -32,7 +32,12 @@ const leg = (ok, what, why) => { if (ok) pass++; else fail++; console.log((ok ? 
 const argv = process.argv, NF = Number(argv[argv.indexOf('--fights') + 1]) || 10;
 const DEMO = fs.readFileSync(path.join(ROOT, 'slices/BOHEMIA_DEMO.html'), 'utf8');
 const cut = (re, what) => { const m = DEMO.match(re); if (!m) { console.log('  FAIL the demo has no ' + what); process.exit(1); } return m[0]; };
-const DOOR = [cut(/var BOH_START = \(function\(\)\{[\s\S]*?\nwindow\.BOH_START = BOH_START;/, 'BOH_START'),
+/* THE SHELL'S HEAD FIRST (FIXES EIGHT 12/4): the door's code runs in the shell after the engine modules its head loads by src
+   (ECONOMY SEVEN 12/4 made BOH_START say a pay through engine/bohemia_money_words.js, loaded at the demo's line 7), so the bare page
+   gets every one of them, read off the demo's own head, before the door: a module the shell adds there later comes with it */
+const HEAD = [...DEMO.slice(0, DEMO.indexOf('var BOH_START = (function(){')).matchAll(/<script src="\.\.\/engine\/([^"]+)"><\/script>/g)]
+  .map(m => fs.readFileSync(path.join(ROOT, 'engine', m[1]), 'utf8'));
+const DOOR = [...HEAD, cut(/var BOH_START = \(function\(\)\{[\s\S]*?\nwindow\.BOH_START = BOH_START;/, 'BOH_START'),
   cut(/function nfKind\(district\)\{[\s\S]*?\n\}/, 'nfKind'), cut(/function nfOpts\(d\)\{[\s\S]*?\n\}/, 'nfOpts'), 'window.nfOpts = nfOpts;'].join('\n');
 const AFTER = cut(/function nfAfterKeep\(d\)\{[\s\S]*?\n\}/, 'nfAfterKeep');
 const WHO = 'RAUL', SPEAR = 'militia_spear', CAR_DOOR = 'wooden_shield', TWO = 'warfork';
