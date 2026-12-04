@@ -1,3 +1,36 @@
+HOME BASE 7 (12/4 UTC): LATEST -- BUILD 12/4zf - THE FIRST BUILD IS EASY, BUILT (6d35bb416), NOT YET SEEN (plans F, G, H of the stranger's walk; rule
+492(a), 480/482, 495). VOTE card home-base-the-first-build-12-4 (a clip: tools/bohemia_home_base_your_place_is_easy_card_11_27_26.js
+--card first-build --only <profile>, once each way). Record records/BOHEMIA_HOME_BASE_THE_FIRST_BUILD_12_4_26.md.
+- FIXED FIRST, AT THE ROOT: his place's desk never opened since WORLD 19's 12/2l (folkMake read the hall's box his place has not: every
+  sheet there threw). folkMake posts nobody where there is no hall; towns unchanged. YOUR PLACE IS EASY Y7 was red on main for it.
+- F: as the glass says 'Tap an empty lot to build.', the empty lots breathe once (front row first, a beat a row, one bar). Glass paint ->
+  BohemiaHomeMap.cue -> BOHEMIA_HOME_CUE -> the screen's hfCueAt in homeFeedPlots. Read hooks __HOME_PLOTS_DRAWN().cue/.cues/.cueLog,
+  BohemiaHomeMap.cues(). FOUND ON THE WAY: homeFlowFacts called him 'inside' 131 ms after the place's screen was first made, before its
+  scripts ran; a screen not ready (BohemiaSettlement.ready()) now counts like a sheet over it.
+- G: until his first build, the desk on a lot is three (flow.first_desk.show: garden, tank, wall) and MORE ('Food, water, a wall. Start
+  there.'), nothing else; MORE is the whole desk until the sheet closes. engine firstDesk(L, booked) (pure); homeState hands firstDesk and
+  firstWords; buildSheet draws it. A build bought at his place: the sheet steps aside (hide), the lot taped, the glass 'It goes up
+  tonight.'. Sideways: 13 builds sit seven across in two rows (L2 green again, the camera 120 px not 49). A front lot shows the garden and
+  tank greyed 'GOES FURTHER BACK' (only the wall is low enough): kept, it is the true reason.
+- H: planted, on the map, the phone's band is YOUR PLACE (his place's name, the glass's pennant): a tap opens the phone's YOUR PLACE page
+  (the record); a boss's verb still wins the band. The way home stays the glass's 48 px pill (11/28d).
+- GATES NEED A REAL TAP ON MORE NOW to read the whole first desk: tools/bohemia_home_desk.js more(P, fr) (one place). Amended: HIS PLACE
+  IS EARNED, ONE CAMERA, LIKE THE TOWNS, YOUR PLACE PLANTED (D8, D15, D17).
+- ROOM ON THE SITE (482(c)): his place's dead cameras 2 and 3 (1.11 MB) and vote_all_twelve.webp (a judged card's, 0.53 MB) are off the
+  publish list (tools/bohemia_publish_list.js DEAD_KINDS, with tells), still on the disk; the card's clip at crf 35. PAGES PUBLISH 898 of 900.
+- GATES: YOUR PLACE IS EASY 39/0 upright, 40/0 sideways (G1 P5 F1 G2 G3 H3); HIS PLACE IS EARNED 22/0; ONE CAMERA 23/0; LIKE THE TOWNS
+  7/0; YOUR PLACE PLANTED 250/2 (D22 both ways, ask row 787); THE PHONE 268/0; HIS WAY 46/0; SHARP AND WALKING 13/0; HEARD 16/0; EVERY
+  COUNT A PICTURE 15/0; ONCE EVERYWHERE 12/0; HIT THE ROAD 13/0; CLOCK UP TOP 22/0; NOTHING TAPPABLE UNDER THE PHONE 22/0; A RAID 18/0;
+  CAMP AND HIS PLACE 14/0. Quarantined, not mine: THE UI MORPHS (ask row 681), HOME + PHONE (stale).
+- SEEN IN THE CARD, NOT MINE, NOT FIXED: the shell's one-time town hint ('Tap a building to go in. LEAVE...', bohemia_ui_crashbox.js
+  hints.lines.town) is said at his place when his place is the first settlement screen of a game; harmless in real play (he wakes in a town).
+- NEXT: (1) A2's scrap/food/jobs when the map has a per-block count; (2) rows 794 (frame walk), 799, 804 (497(c): a tap on a locked row
+  points the map at where it is earned); (3) the dead cameras' pictures (cams 2 and 3: pieces 6 MB, gate 2.4 MB, plates and near) off the
+  site: the pipeline's CAMS, the manifest and home_settlement_gate.py's S-legs together, when the site needs room; (4) rule 498's next
+  (his own things' sheets along the bottom sideways); (5) row 787 (D22).
+[bb Battle Brothers' town screen asks for one tap on a building and shows what it holds; his place's first desk asks for one of three]
+[analog horror: the survey paint on the night camera swells once, front to back, like something under the lot took a breath]
+
 HOME BASE 6 (12/1 23:59 UTC): LATEST -- BUILD 12/1g - WHAT A SPOT GIVES, BUILT (plan A2). homeProbe records the nearest town (not his)
 and the holder (turfAt); BohemiaHome.grade carries g.town {name, d} and g.crew; the panel's spotFacts row under the four marks ('⌂ CHURCH 3
 BLOCKS', 'HELD BY MOB' in BOHEMIA_FACTION_COLOURS' hex); words home_base.json flow.facts. YOUR PLACE IS EASY Y4d. Card

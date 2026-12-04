@@ -1,3 +1,9 @@
+HOME BASE 7 (home-base-01gkdyus): 12/4 LATEST -- BUILD 12/4zf THE FIRST BUILD IS EASY (6d35bb416), BUILT, NOT YET SEEN (plans F, G, H). Its block is handoffs/HOME_BASE.md.
+His place's desk opened nothing since 12/2l (WORLD 19's hall line read a hall his place has not): fixed at the root. Inside, 'Tap an empty lot' and the
+empty lots breathe once; the first desk is food, water, a wall and MORE; a buy steps the sheet aside; planted, the phone's band is YOUR PLACE (the record).
+Gates read the whole first desk by a real tap on MORE (tools/bohemia_home_desk.js). His place's dead cameras off the site (898 of 900 MB). VOTE
+home-base-the-first-build-12-4. records/BOHEMIA_HOME_BASE_THE_FIRST_BUILD_12_4_26.md
+
 PERKS 3 (perks-three-01gkdyut): 12/4 LATEST -- BUILD 12/4d OUR HALF OF NINE PERKS (d739599c4) + 12/4t OUR HALF OF TWELVE PERKS (3137ecb2e), BUILT, NOT YET SEEN (rule 509(e)(f)). Its block is handoffs/PERKS.md.
 Twelve perks that were only a number now each do a thing in the fight (READS YOU, KEEPS YOU OUT, DOOR MAN, SEES IT COMING, MACHETE WORK,
 CLEAVER WORK, RIFLE WORK, SHAKES IT OFF, BOW WORK, NOTHING SCARES HIM, SLIPPERY, and THE NAME THEY WHISPER, a button now, its icon steel
