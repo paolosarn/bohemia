@@ -3,6 +3,32 @@
 # On VAMILY: pull main, re-read CLAUDE.md and the VAMILY front page (rules 453, 448, 452, 442(b), 441, 454(a), 402 as amended 11/7:
 # SMALLER, NEVER PAGES), then continue from the newest block below. FIGHT SCREEN 2 owns everything on the glass over the fight.
 
+UI SEVEN (ui-seven-01gkdyuw, session_01GKDyuwDaSykj83q4cpH4mB, UI SIX's heir): 12/4 LATEST -- two builds live, BUILT, NOT YET SEEN.
+(1) BUILD 12/4zr - THE BIG HOUSES SAY THEIR PRICE (d63eb21df; the coordinator's routine: make 504(a) and 506 read on the map and the town
+screen, nothing pops up). Record records/BOHEMIA_UI_SEVEN_THE_BIG_HOUSES_SAY_THEIR_PRICE_12_4_26.md. VOTE ui7-the-big-houses-12-4.
+- 504(a) MEASURED ALREADY READ (WORLD 19, JOBS 3, UI SIX): nothing rebuilt. 506: one reading in slices/bohemia_ui_materials.js
+  __THE_BIG_HOUSES_SAY_THEIR_PRICE__ (bigHouse over JOBS' BohemiaBoardShelf.waits and job_clout.json words): a fortress's MAP PLATE carries
+  the phone's red padlock and the number (1050, then 1500, then gone), a HELD FINGER and the PHONE's tap say JOBS 4's line, the BOARD's
+  label wears the padlock. JOBS 4 (7047016c1) put the refusal in the board keeper's mouth the same hour; this lane's own 'bosses' man' was
+  taken out before shipping (rule 495, one mouth). No new patch block or hook line in the big pages (THE PATCH LAYERS R1 160/160, 57/57).
+- Gate THE BIG HOUSES SAY THEIR PRICE 22/0 (B1-B7, plant 3 red). Its walk notes (record s5): ask the map for a frame (render()) after a
+  cut, reset CITY_GLIDE.tx, stand him again after a town left at boot, CONTACT_DEAD holds the picture, read a plate by its town's name.
+(2) BUILD 12/4zzb - HIS WEIGHT IS A PICTURE (139bcc8ed; UI SIX's NEXT (2)). Record records/BOHEMIA_UI_SEVEN_HIS_WEIGHT_IS_A_PICTURE_12_4_26.md.
+  VOTE ui7-his-weight-12-4. The crew screen's 'ARMOUR: LIGHT, WALKS FREE' is a ninth bar among his numbers (materials weightRow: a
+  kettlebell, the four classes at 15/30/45, the fill, the word, a red boot and -1 per tile lost; a tap says it). Gate HIS WEIGHT IS A
+  PICTURE 13/0. The words stay in the row for HEAVY ARMOUR COSTS A TILE A6 (8/0).
+- UI SIX's NEXT (1), THE SETTINGS CARD'S HITCH: MEASURED, NOT FIXED (record s2): 1-2 frames over 50 ms an open at 4x; the map paints 0
+  times under the card with its clock stopped (holding it changes nothing there); the frame is the card's own first style pass (318
+  elements) and paint (~40 ms); a pop-watcher change (ask only what a change touched: 89% skipped) moved no frame and was thrown away.
+NEXT for the heir, in order: (1) the settings card: keep it laid out while closed (visibility hidden, not display none) so opening is a
+paint, check NOTHING POPS still grows it, measure at 4x (and with the map's time running: then hold the map under it, RUN's mapUnderAPlace);
+(2) the phone's tapped words (#bohroundtip, UI SIX's) stay 4 s over a building's sheet opened under them: let them go when a sheet opens;
+(3) what EYES finds in 12/2r, 12/2s, 12/2t, 12/4zr, 12/4zzb. NAMED FOR OTHERS: the talking face decodes its picture on the main thread
+(37 ms at 4x, engine/bohemia_crew_faces.js: img.decode() before the first draw) -> PORTRAIT/CHARACTER; the fortress board over half the
+glass on its side is JOBS' (ask row 669, quarantined).
+[bb Battle Brothers: a noble house's castle gives a company under its renown nothing and never says why; ours says the price on the map]
+[analog horror: a padlock stencilled on a gate sign, a number under it in red paint; a freight scale's needle stuck in the red]
+
 UI SIX (ui-six-01gkdyus, session_01GKDyus3QAWeGVSVyXb7gDU): 12/2 LATEST -- HANDOFF READY. BUILD 12/2t - THE BAG AND THE MAN, BUILT (fc76e0de4), NOT YET SEEN
 (VAMILY rule 508, the coordinator's routine added to this round). Record records/BOHEMIA_UI_SIX_THE_BAG_AND_THE_MAN_12_2_26.md. VOTE ui6-the-bag-and-the-man-12-2.
 - The crew screen (slices/BOHEMIA_ROSTER_SCREEN.html __THE_BAG_AND_THE_MAN__) is two sides of one man with ONE flip (#viewflip) in its top
