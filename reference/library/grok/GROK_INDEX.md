@@ -215,3 +215,4 @@ Newest first.
 - 2026-12-03 | OWN | GROK_OWN_TIKTOK_CLIPPABLE_MOMENTS_2026_12_03.md | TikTok clippable moments
 - 2026-12-04 | ASK | GROK_ASK_48_CIV5_TECH_UNITS_POLICIES_2026_12_04.md | Civ V tech units policies
 - 2026-12-04 | ASK | GROK_ASK_49_CIV5_VICTORIES_CITYSTATES_RELIGION_2026_12_04.md | Civ V victories city-states religion
+- 2026-12-04 | ASK | GROK_ASK_50_CIV5_BUILDINGS_WONDERS_DIPLOMACY_2026_12_04.md | Civ V buildings wonders diplomacy
