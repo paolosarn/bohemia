@@ -316,3 +316,73 @@ slices/rig_mix_packed/index.json first and never ask for a sheet the atlas holds
 NEXT (R1): the 108 READY modules that a paste tool names; teach each tool the tag first. The biggest single step is
 tools/bohemia_city_work_patch.py, ECONOMY's refresh tool: it cuts and re-pastes ten riders (work, parties, powerbuild, stayed, ownpower,
 hunger, owing, lend, barter...) on every run; taught to skip a rider the page loads by tag, all ten can move.
+
+## 11. ROUND 4 (12/4, PLUMBER NINE B carrying the job): ECONOMY'S RIDERS LOAD FROM THEIR FILES, AND TWO STALE READERS OF THE CODE
+
+THE NEXT OF ROUND 3 WAS ECONOMY'S PASTE TOOL. tools/bohemia_city_work_patch.py keeps 14 riders (work, parties, powerbuild, stayed, ownpower,
+hunger, owing, lend, backhouse, pumps, pockets, barter, cells, heir) on the city world. Teaching it to skip a rider loaded by tag found the
+cause it had been hiding:
+
+THE TOOL RE-ORDERED THE CITY EVERY TIME IT RAN (measured on main cb6701e27, where this round began). It cut every rider and re-pasted all 14 as one
+block before the economy's banner. Other lanes' tools have since landed five modules between the riders (livingmap, homebases and lotbuild
+after parties; acts and heirs after cells), so one run, as its own header told its owner to run it after editing a module, moved those five
+above work and parties: 4,260 lines moved, a different load order nobody asked for (proved by running it on a clean tree and diffing;
+reverted). Fixed where it lived: a pasted rider is refreshed IN PLACE between its own banners; a rider loaded by its tag is left alone; a
+rider both tagged and pasted is refused; a missing one is put back as its tag before the economy's banner, in RIDERS order. Run on main the
+new tool changed one blank line.
+
+THE MOVES (each its own commit; THE GOLDEN PAGE on the city world after each, then once for the whole round against origin/main 785fc5fdb:
+3,401/3,401 window names, 210/210 Bohemia APIs with every function's source, 17/17 errors, 16 new script requests, nothing gone; probes of
+each moved global's keys the same):
+- work, parties (35,661 bytes); powerbuild through cells, eleven (119,826 bytes); heir (8,400 bytes): all 14 riders. The tool, run after:
+  "14 riders loaded from their files, nothing to do".
+- acts and heirs (45,750 bytes, DYNASTY's; no paste tool, the module keeper refreshed them): they sat between cells and heir, so the riders
+  are now ONE RUN of 17 tags under one note (powerbuild ... heir), and work + parties a run of two.
+- The city world: 6,816,800 -> 6,608,469 bytes, 4,173 lines out; R4 (pasted-module pairs) 155 -> 139, lowered by hand in each commit
+  (--tighten waits while R2 and R5 are red with other lanes' names: COMBAT 8, CHARACTER 7, JOBS 3, UI SIX's hooks; CHARACTER 7's fill).
+
+THE UNPASTE TOOL, TWO FIXES OF MY OWN. (1) bohemia_work.js was refused as 'another banner left': the keeper had pasted it with a blank line
+before its closer, so the closer was not 'the next line'; it is now the next non-blank line. (2) Modules side by side became a ladder of
+empty script elements holding only this tool's note (resort/casino, ending/blackbox from earlier rounds): a cut that leaves its element
+holding only the note now joins the run of tags above it, a cut that leaves nothing after it opens no element, one note heads a run, and
+--tidy joined the two old ladders (743 bytes, THE SAME GAME).
+
+THE GATES THAT READ ONLY BANNERS (rule 495(a): a stale check comes back to the truth, never loosened). BATTERY WORTH and FOLD CARRIES ("every
+spliced module block is opened once and closed once", the riders read out of the tool), EVERY POCKET ("the pockets module is inlined") and
+HEIRS leg 5 (the city's copy byte for byte) would go red the moment a module loads from its file, with the game the same. One helper now
+answers the question they all ask, gates/bohemia_on_the_page.js: is this module on the page EXACTLY ONCE, by its file's tag or by one opener
+and one closer, never both. The four read it; HEIRS keeps its byte check for a pasted copy. Before and after the moves, the 26 gates that
+name a rider (exit code, pass and fail counts) and the four that name acts/heirs: identical, line for line. Their reds are main's (the dead
+day card in eight of them, the act flip in HEIRS and ONE THEN HEIRS, and the rest named in their own output), none from this round.
+
+A FINDING THAT PROVES A READ OF THE CODE WRONG: THE ENGINE CENSUS DID NOT KNOW A PAGE CAN LOAD A FILE. gates/engine_census_gate.js printed
+'0 loaded as a FILE by a reachable slice (the game inlines, it does not fetch)', a hard-coded line true on 9/11, and sorted modules by banner
+or by their lines in the pages; a module loaded by <script src> has neither and read as 'code NOWHERE in the shipped game'. Measured on this
+tree: 80 engine modules are loaded as files by reachable slices: the 16 of this round and 64 that other lanes have loaded that way (the
+city's band_stands, job_pay, place_book, town_clock; the camp's renown, arena, wages, long_injury...). The census was calling 66 live
+modules absent; the road's R7 (the publisher's packet: dead files out of engine/) would have archived running code from that list. Now 80 by
+file, 94 inlined with the marker, 54 present without it, 75 absent: 228 of 303 carried, not 162. Its one red was four NEW ORPHANs on main;
+bohemia_fight_start.js is loaded as a file, so three are left (bohemia_bq_tests.js, bohemia_quest_runtime_tests.js, bohemia_watch.js).
+
+ROUND END (this tree): THE WHOLE LOOP PLAYS 11/0, COLD BOOT 11/0, ENGINE SYNC holds (19 modules, zero drift), INLINED FRESH 3/0 (122/125 fresh;
+it was green on main too), BANNER 12/2 (its old reds: five modules behind a banner the scanner cannot read, not these), PAGES PUBLISH 30/0
+(899 of 900 MB: the city page is 208 KB lighter and every moved module was already published, rule 512(c) budget), THE SITE SERVES WHAT THE
+GAME LOADS --quick 5/0, DEMO BUILD 25/0, VOTE TAB 66/0, THE PATCH LAYERS 9/2 (R2 and R5 others', named; R4 139 = its ratchet).
+
+RULE 512 (12/4, small, light, anywhere): moving a module to its file costs one request on a page's first load and saves its bytes every time
+another page pastes the same module (none of these 16 is pasted elsewhere today); the bytes before NEW GAME are unchanged. R5 (the build)
+is where the two meet: dist/ bundles and minifies what the pages load, so a phone gets one small file, and a reader gets one module per file.
+
+ROUTED (round 4):
+- LIFE+CITY (owner of tools/bohemia_city_livingmap_patch.py): it refuses on main, 'the track list anchor resolves 0 times': the line it
+  rewrites became __NO_ROUTE_LINES__'s; it writes nothing (safe), but it cannot refresh the living map. Teach it the line as it is now, or the
+  tag: livingmap is READY to load from its file. I taught it the parties module's new spot (its insert anchor) so a missing living map has
+  somewhere to go.
+- ECONOMY: your 14 riders load from their files now; edit engine/ and it is in the game. tools/bohemia_city_work_patch.py only puts a tag
+  back if something took it out; a new rider goes into RIDERS and the tool adds its tag.
+- DYNASTY: acts and heirs load from their files (rule 510 made one act; what becomes of the act flip is yours, and the five HEIRS reds with it).
+- Owners of bohemia_bq_tests.js, bohemia_quest_runtime_tests.js, bohemia_watch.js: name or retire (ENGINE CENSUS's red).
+
+THE GATE BEFORE EVERY SHIP (rule 507(c)), TWO FIGHTS AND TEN TOWNS, solo: this build 7/1, main (785fc5fdb's pages) 6/2. The one red is
+main's: L1, five towns after the first pair add documents (17 -> 21 on both); main is also red on L2 (heap 124 -> 135 MB) where this build
+is green (123 -> 124). PLUMBER 11/12's. Shipped as BUILD 12/4u - THE MONEY CODE IN ITS OWN FILES; VOTE plumber9-the-money-code-its-own-files-12-4.
