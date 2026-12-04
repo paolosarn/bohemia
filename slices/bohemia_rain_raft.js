@@ -28,7 +28,7 @@
    ==== */
 (function (root) {
   'use strict';
-  var RR = root.BohemiaRainRaft = { on: true, data: null, ride: null, pending: null, hits: [], drew: { water: 0, rafts: 0, boats: 0, rain: 0 },
+  var RR = root.BohemiaRainRaft = { on: true, toLake: true, data: null, ride: null, pending: null, hits: [], drew: { water: 0, rafts: 0, boats: 0, rain: 0 },
     netKey: null, net: null, docksKey: null, docks: null, wasFlow: null, err: null, rides: 0, events: 0 };
   var SHEET = { state: 0, im: null, j: null };
   function get(u, cb) { try { fetch(u).then(function (r) { return r.ok ? r.json() : null; }).then(cb).catch(function () { cb(null); }); } catch (e) { cb(null); } }
@@ -98,7 +98,11 @@
     stops.forEach(function (s) { s.name = s.towns.map(function (t) { return String(t.name).toUpperCase(); }).join(' · '); });
     return { key: om.seed, cells: C, stops: stops, n: Object.keys(C).length };
   }
-  function net() { var k = null; try { k = om.seed; } catch (e) {} if (!RR.data) return null; if (RR.netKey !== k || !RR.net) { RR.net = buildNet(); RR.netKey = k; } return RR.net; }
+  function net() { var k = null; try { k = om.seed; } catch (e) {} if (!RR.data) return null; if (RR.netKey !== k || !RR.net) { RR.net = buildNet(); RR.netKey = k; }
+    if (RR.net && RR.net.out === undefined && !RR.net.outAsked && region()) { var N0 = RR.net; N0.outAsked = true;   /* WORLD 21: the wash to the lake, once the real land is in, in idle time (a one-time 30 ms read off the frame) */
+      var job = function () { if (RR.net !== N0) return; var t0 = performance.now(); try { N0.out = outflow(N0) || null; } catch (e) { N0.out = null; RR.err = 'outflow: ' + String(e && e.message || e); } RR.outMs = Math.round(performance.now() - t0); try { render(); } catch (e) {} };
+      try { if (root.requestIdleCallback) requestIdleCallback(job, { timeout: 3000 }); else setTimeout(job, 0); } catch (e) { setTimeout(job, 0); } }
+    return RR.net; }
   function netRoute(a, b) {
     var N = net(); if (!N) return null; var C = N.cells, s = K(a[0], a[1]), e = K(b[0], b[1]); if (!C[s] || !C[e]) return null;
     var from = {}, q = [s], h = 0; from[s] = '';
@@ -141,8 +145,74 @@
     var path = [], cur = e; while (cur) { var p = cur.split(','); path.push([+p[0], +p[1], 1]); cur = from[cur]; }
     return path.reverse();
   }
+  /* ---------------- THE WASH TO THE LAKE (WORLD 21, 12/4/26; WORLD 18's NEXT: 'the Las Vegas Wash out of the valley to Lake Mead') ----------------
+     Real: the Las Vegas Wash carries the whole valley's storm water east through the wetlands into Lake Mead's Las Vegas Bay; in a
+     flash flood it runs bank to bank. MEASURED (the demo valley K7QM9X): the rolled valley's open wash turned south and never left the
+     valley; the region's real wash (tools/bohemia_world_region.py WASHES 'Las Vegas Wash to the Bay', code 's') ran from the bay's
+     shore to 33 blocks short of it; no raft went past the valley, so the rain raft and the lake boat were two networks that never met.
+     NOW, once the real land is in: the wet wash (every block of the region's wash and shore that touches the lake, found from the
+     water's side, never a scan of the whole region) is joined to the valley's own water at their nearest blocks: under the valley's
+     streets the run is a storm trunk (the real valley's drains empty into the wash: the raft's one bulb under the grates), out on the
+     open ground the flood runs on top; then down the real wash to its mouth on the bay. Those blocks join the network's water, so the
+     map's own band of brown water (draw) runs out to the lake while the washes run, and a raft at any landing offers the lake's
+     marinas too: down the wash, out across the bay to the marina's pier. ONE WAY, downstream: a flood does not carry a raft back up
+     (the boat never offers the wash). Gate: gates/the_wash_to_the_lake_gate.js. */
+  function outflow(N) {
+    var R = region(); if (!R || !R.land || !R.compass || !R.pass || !N) return null;
+    var n = om.n | 0, C = R.compass, inV = function (x, y) { return x >= 0 && y >= 0 && x < n && y < n; };
+    var code = function (x, y) { if (inV(x, y)) return null; var a = null; try { a = R.land.at(x, y, C); } catch (e) { a = null; } return a ? a.code : null; };
+    /* the lake: the water the marinas float on (8 ways from the first dock's own water), never a pond in the wetlands beside it */
+    var dk = docks(); if (!dk.length) return null;
+    var lake = {}, ql = [dk[0].at], nl = 0; lake[K(dk[0].at[0], dk[0].at[1])] = 1;
+    while (ql.length && nl < 200000) { var cl = ql.pop(); nl++; for (var ly = -1; ly <= 1; ly++) for (var lx = -1; lx <= 1; lx++) { var x9 = cl[0] + lx, y9 = cl[1] + ly, k9 = K(x9, y9); if (lake[k9] || !isWater(R, x9, y9)) continue; lake[k9] = 1; ql.push([x9, y9]); } }
+    var wet = function (x, y) { return !!lake[K(x, y)]; };
+    var D4 = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+    /* the wet wash: the region's wash blocks that touch the lake, and every wash block joined to them */
+    var comp = {}, seeds = [], cid = 0, sizes = [];
+    for (var kl in lake) { var pl = kl.split(','), wx = +pl[0], wy = +pl[1];
+      D4.forEach(function (d) { var x = wx + d[0], y = wy + d[1]; if (code(x, y) === 's') seeds.push([x, y]); }); }
+    seeds.forEach(function (sd) { var kk = K(sd[0], sd[1]); if (comp[kk] != null) return; var q = [sd], m = 0; comp[kk] = cid;
+      while (q.length && m < 20000) { var c = q.pop(); m++; D4.forEach(function (d) { var x = c[0] + d[0], y = c[1] + d[1], k2 = K(x, y); if (comp[k2] == null && code(x, y) === 's') { comp[k2] = cid; q.push([x, y]); }   /* a road over the wash is still the wash (the code, never the pass) */ }); }
+      sizes.push(m); cid++; });
+    if (!cid) return null;
+    /* the nearest pair: a block of the valley's water and a block of the wet wash (a real channel, not a lone shore block: the bigger one wins a tie) */
+    var cells = []; for (var kc in N.cells) cells.push(N.cells[kc]);
+    var best = null; for (var kw in comp) { var p = kw.split(','), bx = +p[0], by = +p[1], sz = sizes[comp[kw]];
+      if (sz < 8) continue;
+      for (var i = 0; i < cells.length; i++) { var c0 = cells[i], dd = Math.max(Math.abs(c0.x - bx), Math.abs(c0.y - by)) - Math.min(sz, 400) / 4000;
+        if (!best || dd < best.d) best = { d: dd, a: [c0.x, c0.y], b: [bx, by], id: comp[kw] }; } }
+    if (!best) return null;
+    /* the run between them, 4 ways, over anything but the lake and the peaks (a short BFS, bounded) */
+    var A = best.a, B = best.b, from = {}, q2 = [A], h = 0; from[K(A[0], A[1])] = '';
+    while (h < q2.length && h < 12000) { var c1 = q2[h++], k1 = K(c1[0], c1[1]); if (c1[0] === B[0] && c1[1] === B[1]) break;
+      D4.slice().sort(function (u, v) { return (Math.abs(c1[0] + u[0] - B[0]) + Math.abs(c1[1] + u[1] - B[1])) - (Math.abs(c1[0] + v[0] - B[0]) + Math.abs(c1[1] + v[1] - B[1])); }).forEach(function (d) {
+        var x = c1[0] + d[0], y = c1[1] + d[1], k3 = K(x, y); if (from[k3] != null) return; var ps = R.passAt(x, y); if (ps === 3 || ps === 4) return; from[k3] = k1; q2.push([x, y]); }); }
+    if (from[K(B[0], B[1])] == null) return null;
+    var run = [], cur = K(B[0], B[1]); while (cur) { var pp = cur.split(','); run.push([+pp[0], +pp[1]]); cur = from[cur]; } run.reverse();
+    /* down the wet wash to its mouth: the nearest block of it beside the lake, and the lake block it opens into */
+    var from2 = {}, q3 = [B], h2 = 0, M = null, Wm = null; from2[K(B[0], B[1])] = '';
+    while (h2 < q3.length && h2 < 20000) { var c2 = q3[h2++];
+      for (var j = 0; j < 4 && !Wm; j++) { var wx2 = c2[0] + D4[j][0], wy2 = c2[1] + D4[j][1]; if (wet(wx2, wy2)) { M = c2; Wm = [wx2, wy2]; } }
+      if (Wm) break;
+      D4.forEach(function (d) { var x = c2[0] + d[0], y = c2[1] + d[1], k4 = K(x, y); if (from2[k4] == null && comp[k4] === best.id) { from2[k4] = K(c2[0], c2[1]); q3.push([x, y]); } }); }
+    if (!M) return null;
+    var down = [], cur2 = K(M[0], M[1]); while (cur2) { var p2 = cur2.split(','); down.push([+p2[0], +p2[1]]); cur2 = from2[cur2]; } down.reverse();
+    /* into the network's water: under the valley's streets a storm trunk (closed), out on the open ground the flood on top */
+    var added = 0, under = 0, open = 0;
+    run.concat(down.slice(1)).forEach(function (c) { var kk2 = K(c[0], c[1]); if (N.cells[kk2]) return; var op = !inV(c[0], c[1]); N.cells[kk2] = { x: c[0], y: c[1], open: op, out: true }; added++; if (op) open++; else under++; });
+    return { a: A, b: B, m: M, w: Wm, run: run.length, down: down.length, added: added, under: under, open: open, gap: Math.round(best.d) };
+  }
+  RR.outflow = function () { var N = net(); return N && N.out ? { a: N.out.a, m: N.out.m, w: N.out.w, run: N.out.run, down: N.out.down, added: N.out.added, under: N.out.under, open: N.out.open, gap: N.out.gap } : null; };
+  /* a raft from a landing down the wash, out across the bay, to a marina's pier */
+  function raftToDock(from, to) {
+    var N = net(); if (!RR.toLake || !N || !N.out || to.kind !== 'boat' || !to.pier) return null;
+    var r1 = netRoute(from.at, N.out.m); if (!r1) return null;
+    var w = lakeRoute(N.out.w, to.at); if (!w) return null;
+    var b = to.pier.slice().reverse().map(function (c) { return [c[0], c[1], 1]; });
+    return r1.concat(w).concat(b.slice(1));
+  }
   function route(from, to) {
-    if (from.kind === 'raft') return netRoute(from.at, to.at);
+    if (from.kind === 'raft') return to.kind === 'boat' ? raftToDock(from, to) : netRoute(from.at, to.at);
     var w = lakeRoute(from.at, to.at); if (!w) return null;
     var a = from.pier.map(function (c) { return [c[0], c[1], 1]; }), b = to.pier.slice().reverse().map(function (c) { return [c[0], c[1], 1]; });
     return a.slice(0, -1).concat(w).concat(b.slice(1));
@@ -188,9 +258,12 @@
   RR.priceLine = priceLine;
   function offer(s) {
     var E = root.BohemiaRoadEvents; if (!E || !E.card || !RR.data) return false;
-    var W = words(), all = s.kind === 'raft' ? ((net() || {}).stops || []) : docks(), m = men(), have = purse();
+    var W = words(), all = s.kind === 'raft' ? ((net() || {}).stops || []).concat(RR.toLake && (net() || {}).out ? docks() : []) : docks(), m = men(), have = purse();   /* WORLD 21: down the wash to the lake's marinas too (one way) */
     var dests = all.filter(function (o) { return o !== s && o.id !== s.id; }).map(function (o) { var r = route(s, o); return r ? { s: o, r: r, p: priceOf(s, o, m), mins: rideMins(s.kind, r.length - 1) } : null; })
-      .filter(Boolean).sort(function (a, b) { return a.mins - b.mins; }).slice(0, 5);
+      .filter(Boolean).sort(function (a, b) { return a.mins - b.mins; });
+    if (s.kind === 'raft') { var lake = dests.filter(function (d) { return d.s.kind === 'boat'; }).slice(0, 2);   /* WORLD 21: the two nearest marinas always on the card, after the landings */
+      dests = dests.filter(function (d) { return d.s.kind !== 'boat'; }).slice(0, 5 - lake.length).concat(lake); }
+    else dests = dests.slice(0, 5);
     if (!dests.length) return false;
     var who = s.kind === 'raft' ? RR.data.raft.who : (s.who || {}), first = dests[0];
     var says = (s.kind === 'raft' ? W.raft_says : W.boat_says) || [''];
@@ -198,12 +271,12 @@
     var text = fill(says[li], { town: first.s.name, price_line: priceLine(m, first.p) });
     var opts = dests.map(function (d) {
       var short = d.p != null && have < d.p;
-      return { t: fill(W.to || 'TO {to}', { to: d.s.name }), tag: (d.p != null ? d.p + ' BAT · ' : '') + hm(d.mins), off: short || d.p == null,
+      return { t: fill((s.kind === 'raft' && d.s.kind === 'boat' && W.to_lake) || W.to || 'TO {to}', { to: d.s.name }),   /* WORLD 21: down the wash to a marina */ tag: (d.p != null ? d.p + ' BAT · ' : '') + hm(d.mins), off: short || d.p == null,
         fn: function () { try { E.close(false); } catch (e) {} go(s, d); } };
     });
     opts.push({ t: W.not_today || 'Not today.', fn: function () { try { E.close(); } catch (e) {} } });
     E.card({ look: who.look, name: who.name, from: who.from, head: s.kind === 'raft' ? (W.raft_head || 'THE WASH') : (W.boat_head || 'THE DOCK') + ' · ' + s.name, text: text, opts: opts });
-    RR.offered = { stop: s.id, kind: s.kind, dests: dests.map(function (d) { return { to: d.s.name, price: d.p, mins: Math.round(d.mins), cells: d.r.length - 1 }; }), men: m, have: have };
+    RR.offered = { stop: s.id, kind: s.kind, dests: dests.map(function (d) { return { to: d.s.name, id: d.s.id, kind: d.s.kind, price: d.p, mins: Math.round(d.mins), cells: d.r.length - 1 }; }), men: m, have: have };
     return true;
   }
   RR.offer = function (id) { var s = stopsNow().filter(function (x) { return x.id === id; })[0]; return s ? offer(s) : false; };

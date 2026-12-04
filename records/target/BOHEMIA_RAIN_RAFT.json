@@ -11,23 +11,54 @@
     "mins_per_block": 1.6,
     "mins_why": "a flash flood in a concrete channel runs 3 to 6 m/s (Clark County Regional Flood Control District; USGS); a raft riding it near 4 m/s crosses a 384 m block (the region law's block) in about 96 s",
     "ms_per_block": 110,
-    "ride_ms": [2500, 7000],
+    "ride_ms": [
+      2500,
+      7000
+    ],
     "event_chance": 0.35,
     "event_why": "real flash floods are deadly (31 flood deaths in the valley's channels since 1960, rule 416's record); a ride in the water is more dangerous than a block of road, so an event is more likely than the road's",
-    "who": { "name": "LALO", "look": "faction_homeless", "from": "the tunnel people's raft" }
+    "who": {
+      "name": "LALO",
+      "look": "faction_homeless",
+      "from": "the tunnel people's raft"
+    }
   },
   "lake": {
     "docks": [
-      { "place": "BOULDER BEACH", "who": { "name": "RENATA", "look": "faction_anarchists", "from": "the marina at Hemenway Harbor" } },
-      { "place": "CALLVILLE BAY", "who": { "name": "OLD DUKE", "look": "cast_widebrim", "from": "the RV park's dock" } },
-      { "place": "ECHO BAY", "who": { "name": "MARISOL", "look": "cast_poncho", "from": "the hotel the water left" } }
+      {
+        "place": "BOULDER BEACH",
+        "who": {
+          "name": "RENATA",
+          "look": "faction_anarchists",
+          "from": "the marina at Hemenway Harbor"
+        }
+      },
+      {
+        "place": "CALLVILLE BAY",
+        "who": {
+          "name": "OLD DUKE",
+          "look": "cast_widebrim",
+          "from": "the RV park's dock"
+        }
+      },
+      {
+        "place": "ECHO BAY",
+        "who": {
+          "name": "MARISOL",
+          "look": "cast_poncho",
+          "from": "the hotel the water left"
+        }
+      }
     ],
     "docks_why": "Lake Mead's three real marinas on the region's land (engine/BOHEMIA_REGION_LAND.json): Boulder Beach (Lake Mead Marina floated there, then Hemenway Harbor), Callville Bay, Echo Bay on the Overton Arm. Battle Brothers has 3 or 4 harbors on a map; his 'maybe 2 or 3'. Joined into one water by the region's Narrows and Overton Arm channels (tools/bohemia_world_region.py, 11/30: the lake a little bigger).",
     "pier_max": 8,
     "mins_per_block": 2.0,
     "mins_why": "a pontoon under a bedsheet sail or two oars makes 10 to 12 km/h on flat water: a 384 m block in about 2 minutes",
     "ms_per_block": 45,
-    "ride_ms": [3000, 8000],
+    "ride_ms": [
+      3000,
+      8000
+    ],
     "event_chance": 0.2
   },
   "price": {
@@ -73,54 +104,290 @@
     "landed_raft": "The raft spits you out by {to}. {mins} on the water.",
     "landed_boat": "{to}. {mins} on the lake.",
     "ashore": "You get off where you are. The raft goes on without you.",
-    "feed_rain": { "who": "@thewash", "txt": "washes running. tunnel people got the rafts in. dont stand in the channel idiots" },
-    "feed_dry": { "who": "@thewash", "txt": "water's gone. rafts are up on the bank again. walk" }
+    "feed_rain": {
+      "who": "@thewash",
+      "txt": "washes running. tunnel people got the rafts in. dont stand in the channel idiots"
+    },
+    "feed_dry": {
+      "who": "@thewash",
+      "txt": "water's gone. rafts are up on the bank again. walk"
+    },
+    "to_lake": "DOWN THE WASH TO {to}",
+    "to_lake_why": "WORLD 21 12/4: a raft's choice that rides the Las Vegas Wash out of the valley to a Lake Mead marina (one way, downstream); draft"
   },
   "events": {
     "raft": [
-      { "id": "rr_the_grate", "head": "IN THE WASH", "who": { "name": "LALO", "look": "faction_homeless", "from": "pushing off the wall" },
+      {
+        "id": "rr_the_grate",
+        "head": "IN THE WASH",
+        "who": {
+          "name": "LALO",
+          "look": "faction_homeless",
+          "from": "pushing off the wall"
+        },
         "says": "Shit, the grate. We're jammed on the grate and the water's climbing. I can cut us loose and we duck under, or you climb out right here.",
         "opts": [
-          { "t": "Cut it loose. Duck.", "fx": { "chance": { "p": 0.7, "yes": { "say": "The raft drops under the bar and comes up on the other side. Everybody's still on it." }, "no": { "wound": { "name": "{man}", "hp": 12 }, "say": "The bar takes {man} across the chest on the way under." } } } },
-          { "t": "Climb out here.", "fx": { "ashore": true, "mins": 20, "say": "You go up the bank on the rebar steps. Lalo keeps the raft." } }
-        ], "draft": true },
-      { "id": "rr_the_body", "head": "IN THE WASH", "who": { "name": "LALO", "look": "faction_homeless", "from": "on the pole" },
+          {
+            "t": "Cut it loose. Duck.",
+            "fx": {
+              "chance": {
+                "p": 0.7,
+                "yes": {
+                  "say": "The raft drops under the bar and comes up on the other side. Everybody's still on it."
+                },
+                "no": {
+                  "wound": {
+                    "name": "{man}",
+                    "hp": 12
+                  },
+                  "say": "The bar takes {man} across the chest on the way under."
+                }
+              }
+            }
+          },
+          {
+            "t": "Climb out here.",
+            "fx": {
+              "ashore": true,
+              "mins": 20,
+              "say": "You go up the bank on the rebar steps. Lalo keeps the raft."
+            }
+          }
+        ],
+        "draft": true
+      },
+      {
+        "id": "rr_the_body",
+        "head": "IN THE WASH",
+        "who": {
+          "name": "LALO",
+          "look": "faction_homeless",
+          "from": "on the pole"
+        },
         "says": "There's a guy in the trash rack. He's got a pack on. Don't look at his face, man, just tell me what you want.",
         "opts": [
-          { "t": "Get the pack.", "fx": { "chance": { "p": 0.6, "yes": { "gear": "knife", "say": "Wet pack. A knife and a picture of somebody's kid." }, "no": { "wound": { "name": "{man}", "hp": 8 }, "say": "The current takes {man}'s legs out and slams him into the rack. No pack." } } } },
-          { "t": "Haul him on. Nothing goes to waste.", "fx": { "food": 3, "mins": 20, "say": "It takes all of you. The grinder gets him tomorrow." } },
-          { "t": "Leave him.", "fx": { "say": "Lalo pushes him off with the pole and doesn't say anything." } }
-        ], "draft": true },
-      { "id": "rr_the_tunnel", "head": "UNDER THE STREET", "who": { "name": "A WOMAN IN THE DARK", "look": "faction_homeless", "from": "a ledge in the tunnel" },
+          {
+            "t": "Get the pack.",
+            "fx": {
+              "chance": {
+                "p": 0.6,
+                "yes": {
+                  "gear": "knife",
+                  "say": "Wet pack. A knife and a picture of somebody's kid."
+                },
+                "no": {
+                  "wound": {
+                    "name": "{man}",
+                    "hp": 8
+                  },
+                  "say": "The current takes {man}'s legs out and slams him into the rack. No pack."
+                }
+              }
+            }
+          },
+          {
+            "t": "Haul him on. Nothing goes to waste.",
+            "fx": {
+              "food": 3,
+              "mins": 20,
+              "say": "It takes all of you. The grinder gets him tomorrow."
+            }
+          },
+          {
+            "t": "Leave him.",
+            "fx": {
+              "say": "Lalo pushes him off with the pole and doesn't say anything."
+            }
+          }
+        ],
+        "draft": true
+      },
+      {
+        "id": "rr_the_tunnel",
+        "head": "UNDER THE STREET",
+        "who": {
+          "name": "A WOMAN IN THE DARK",
+          "look": "faction_homeless",
+          "from": "a ledge in the tunnel"
+        },
         "says": "Hey. Hey! Throw me something. My kids are up here on the ledge and the fucking water won't stop.",
         "opts": [
-          { "t": "Throw her two nights of food.", "need": { "food": 2 }, "fx": { "food": -2, "mood": { "act": "favor", "place": "faction:homeless" }, "say": "She catches one. The other goes in the water. She says thank you anyway." } },
-          { "t": "Keep going.", "fx": { "say": "Her voice follows you a long way down the tunnel." } }
-        ], "draft": true },
-      { "id": "rr_the_wall", "head": "IN THE WASH", "who": { "name": "LALO", "look": "faction_homeless", "from": "looking back up the channel" },
+          {
+            "t": "Throw her two nights of food.",
+            "need": {
+              "food": 2
+            },
+            "fx": {
+              "food": -2,
+              "mood": {
+                "act": "favor",
+                "place": "faction:homeless"
+              },
+              "say": "She catches one. The other goes in the water. She says thank you anyway."
+            }
+          },
+          {
+            "t": "Keep going.",
+            "fx": {
+              "say": "Her voice follows you a long way down the tunnel."
+            }
+          }
+        ],
+        "draft": true
+      },
+      {
+        "id": "rr_the_wall",
+        "head": "IN THE WASH",
+        "who": {
+          "name": "LALO",
+          "look": "faction_homeless",
+          "from": "looking back up the channel"
+        },
         "says": "Oh fuck. Hear that? That's the wall coming. Hold on or get up the bank, right now, choose.",
         "opts": [
-          { "t": "Hold on to the drums.", "fx": { "chance": { "p": 0.65, "yes": { "say": "It lifts the whole raft a metre and drops it. Shopping carts go by. You hold." }, "no": { "wound": { "name": "{man}", "hp": 16 }, "gear": -1, "say": "It flips the back of the raft. {man} comes up coughing. Something of yours doesn't come up." } } } },
-          { "t": "Up the bank!", "fx": { "ashore": true, "mins": 30, "say": "You make the bank with the water at your knees. The raft's gone." } }
-        ], "draft": true },
-      { "id": "rr_the_hand", "quiet": true, "head": "UNDER THE STREET", "who": { "name": "LALO", "look": "faction_homeless", "from": "in the dark" },
-        "says": "Something grabbed the back of the raft in the dark. Then it let go. Lalo didn't turn around.", "opts": [ { "t": "...", "fx": {} } ], "draft": true }
+          {
+            "t": "Hold on to the drums.",
+            "fx": {
+              "chance": {
+                "p": 0.65,
+                "yes": {
+                  "say": "It lifts the whole raft a metre and drops it. Shopping carts go by. You hold."
+                },
+                "no": {
+                  "wound": {
+                    "name": "{man}",
+                    "hp": 16
+                  },
+                  "gear": -1,
+                  "say": "It flips the back of the raft. {man} comes up coughing. Something of yours doesn't come up."
+                }
+              }
+            }
+          },
+          {
+            "t": "Up the bank!",
+            "fx": {
+              "ashore": true,
+              "mins": 30,
+              "say": "You make the bank with the water at your knees. The raft's gone."
+            }
+          }
+        ],
+        "draft": true
+      },
+      {
+        "id": "rr_the_hand",
+        "quiet": true,
+        "head": "UNDER THE STREET",
+        "who": {
+          "name": "LALO",
+          "look": "faction_homeless",
+          "from": "in the dark"
+        },
+        "says": "Something grabbed the back of the raft in the dark. Then it let go. Lalo didn't turn around.",
+        "opts": [
+          {
+            "t": "...",
+            "fx": {}
+          }
+        ],
+        "draft": true
+      }
     ],
     "boat": [
-      { "id": "rb_the_houseboat", "head": "ON THE LAKE", "who": { "name": "{dockman}", "look": "{docklook}", "from": "at the tiller" },
+      {
+        "id": "rb_the_houseboat",
+        "head": "ON THE LAKE",
+        "who": {
+          "name": "{dockman}",
+          "look": "{docklook}",
+          "from": "at the tiller"
+        },
         "says": "There's a houseboat drifting. Nobody on deck. Could be shit on it, could be somebody waiting on it. Your call.",
         "opts": [
-          { "t": "Board it.", "fx": { "chance": { "p": 0.5, "yes": { "food": 4, "say": "Canned peaches in the galley. Four nights of food. Nobody home." }, "no": { "fight": { "foe": "brigands", "n": 3, "label": "the people on the houseboat", "win": { "food": 4, "say": "There was somebody home. Now there isn't. Four nights of food in the galley." }, "lose": { "say": "You get back on the boat and push off fast." } } } } } },
-          { "t": "Leave it.", "fx": { "say": "It turns slow in the wind behind you." } }
-        ], "draft": true },
-      { "id": "rb_the_ring", "quiet": true, "head": "ON THE LAKE", "who": { "name": "{dockman}", "look": "{docklook}", "from": "at the tiller" },
-        "says": "The old ramp at the bathtub ring ends in the air, a hundred feet over the water. Somebody's car is still parked on it.", "opts": [ { "t": "...", "fx": {} } ], "draft": true },
-      { "id": "rb_the_intake", "head": "ON THE LAKE", "who": { "name": "A MAN WITH A RIFLE", "look": "faction_network", "from": "on the intake tower" },
+          {
+            "t": "Board it.",
+            "fx": {
+              "chance": {
+                "p": 0.5,
+                "yes": {
+                  "food": 4,
+                  "say": "Canned peaches in the galley. Four nights of food. Nobody home."
+                },
+                "no": {
+                  "fight": {
+                    "foe": "brigands",
+                    "n": 3,
+                    "label": "the people on the houseboat",
+                    "win": {
+                      "food": 4,
+                      "say": "There was somebody home. Now there isn't. Four nights of food in the galley."
+                    },
+                    "lose": {
+                      "say": "You get back on the boat and push off fast."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "t": "Leave it.",
+            "fx": {
+              "say": "It turns slow in the wind behind you."
+            }
+          }
+        ],
+        "draft": true
+      },
+      {
+        "id": "rb_the_ring",
+        "quiet": true,
+        "head": "ON THE LAKE",
+        "who": {
+          "name": "{dockman}",
+          "look": "{docklook}",
+          "from": "at the tiller"
+        },
+        "says": "The old ramp at the bathtub ring ends in the air, a hundred feet over the water. Somebody's car is still parked on it.",
+        "opts": [
+          {
+            "t": "...",
+            "fx": {}
+          }
+        ],
+        "draft": true
+      },
+      {
+        "id": "rb_the_intake",
+        "head": "ON THE LAKE",
+        "who": {
+          "name": "A MAN WITH A RIFLE",
+          "look": "faction_network",
+          "from": "on the intake tower"
+        },
         "says": "That's close enough. This water's ours. You want to pass, you leave something on the float.",
         "opts": [
-          { "t": "Leave two nights of food.", "need": { "food": 2 }, "fx": { "food": -2, "say": "He waves you through with the rifle." } },
-          { "t": "Go wide around him.", "fx": { "mins": 45, "say": "Forty-five minutes the long way round. He watches you the whole time." } }
-        ], "draft": true }
+          {
+            "t": "Leave two nights of food.",
+            "need": {
+              "food": 2
+            },
+            "fx": {
+              "food": -2,
+              "say": "He waves you through with the rifle."
+            }
+          },
+          {
+            "t": "Go wide around him.",
+            "fx": {
+              "mins": 45,
+              "say": "Forty-five minutes the long way round. He watches you the whole time."
+            }
+          }
+        ],
+        "draft": true
+      }
     ]
   }
 }

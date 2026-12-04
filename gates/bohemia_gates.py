@@ -8506,6 +8506,13 @@ GATES = [
      "demo: planted (the stand off) is the old one-read jump; he stops at the gate, the town shut; the hour in steps on the beat, never "
      "more than a block's minutes, the client's colour on the pole, the town looking, the hour on the ground; a walk away breaks it and "
      "keeps the minutes; a tap on the town stands only the rest, the pause holds it, done opens the town. about 3 min", True),
+    ('THE WASH TO THE LAKE', ['node', 'gates/the_wash_to_the_lake_gate.js'],
+     "WORLD 21 gate, 12/4, WORLD 18's NEXT ('the Las Vegas Wash out of the valley to Lake Mead'): the raft module finds the outflow from "
+     "the marinas' own lake in idle time and joins it to the network's water (a storm trunk under the valley's streets, open water on the "
+     "ground, down the region's real wash to its mouth on the lake, never a wetland pond), a landing's card lists one or two marinas "
+     "after the landings at the raft's own fare, one way (the boat never offers the wash); on the demo in the first rain: the outflow and "
+     "its water drawn at the mouth; a real ride Anarchists to Boulder Beach under the streets, down the wash, across the lake, up the "
+     "pier, the town open, the fare and the clock paid; planted (the lake run off) no marina on the card. about 2 min", True),
     ('THE WAITS STAND TOO', ['node', 'gates/the_waits_stand_too_gate.js'],
      "WORLD 21 gate, 12/4, WORLD 20's NEXT: the five other kinds that wait stand it on the map with their own look (the night watch's "
      "small hours the camp's own fire, the ambush's cut the convoy's trucks coming up the road, the stolen thing's tracks the prints read "

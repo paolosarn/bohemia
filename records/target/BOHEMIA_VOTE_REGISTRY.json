@@ -25596,7 +25596,8 @@
      "stage": "stand_in",
      "record": "records/BOHEMIA_ARMORY_FIVE_THE_CHAMPIONS_ONE_NAMED_PIECE_12_4_26.md",
      "build": "BUILD 12/4zd - HIS NAMED GUN IS HIS OWN GUN"
-    }
+    },
+  {"id": "world21-the-wash-to-the-lake-12-4", "kind": "ui", "lane": "world 21", "sha": "pending", "made": "12/4", "draft": true, "title": "IN THE RAIN THE RAFT RIDES OUT OF THE VALLEY, DOWN THE LAS VEGAS WASH, AND ACROSS LAKE MEAD TO A MARINA", "said": "if it's raining in the city... hop on some makeshift ass economic apocalypse raft... we could play with Lake Mead a little bit", "why": "When it rains, every raft landing in the valley now also offers two Lake Mead marinas: the flood carries you under the streets, down the real Las Vegas Wash and across the lake, one way, never back up. You see it in the RUN tab: wait for rain, walk to a raft landing, tap the raft.", "show": {"how": "image", "src": "../records/target/WORLD_TWENTY_ONE_THE_WASH_TO_THE_LAKE.webp"}, "before_after": {"before": "BUILD 12/4zd: the rain raft rode only the valley's own washes and drains and the lake boat only the lake; the two never met (the valley's wash ended 29 blocks short of the real one)", "after": "in the rain a landing's card lists 'DOWN THE WASH TO' two marinas; the ride goes under the streets, down the wash, across the lake and up the pier, at the raft's own fare (Anarchists to Boulder Beach 7 batteries, about 3 hours)", "scale": "the demo on a phone upright (390 x 844), no fog, the first rain, the game's own camera"}, "stage": "stand_in", "record": "records/BOHEMIA_WORLD_TWENTY_ONE_THE_WASH_TO_THE_LAKE_12_4_26.md", "build": "BUILD 12/4ze - THE WASH TO THE LAKE"}
  ],
  "verdicts": [
   {

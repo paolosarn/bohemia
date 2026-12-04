@@ -105,10 +105,10 @@ async function live(file, profile, full) {
     const bs = Array.from(el.querySelectorAll('button')).map(b => { const r = b.getBoundingClientRect(); return { t: b.textContent, x: r.left + r.width / 2, y: r.top + r.height / 2, off: b.disabled }; });
     const st = BohemiaRainRaft.stops().filter(s => s.kind === 'raft'), me = st.find(s => s.id === o.stop);
     const P = BohemiaRainRaft.data.price, R = P.raft;   /* ECONOMY SIX 12/1: the file's fare, worked here from the file (a man: batteries for every `blocks` straight blocks, at least min_per_man; times the men; a whole battery) */
-    const want = o.dests.map(dd => { const t = st.find(s => s.name === dd.to); const b = Math.hypot(t.at[0] - me.at[0], t.at[1] - me.at[1]); return Math.max(1, Math.round(o.men * Math.max(P.min_per_man.value, R.batteries * b / R.blocks))); });
+    const all = BohemiaRainRaft.stops(), want = o.dests.map(dd => { const t = all.find(s => s.id === dd.id) || st.find(s => s.name === dd.to); const b = Math.hypot(t.at[0] - me.at[0], t.at[1] - me.at[1]); return Math.max(1, Math.round(o.men * Math.max(P.min_per_man.value, R.batteries * b / R.blocks))); });   /* WORLD 21 12/4: a raft's card lists the lake's marinas too (down the wash, gates/the_wash_to_the_lake_gate.js), priced by the raft's own fare */
     return { o, bs, want, n: st.length }; });
   ok('L4 ' + tag + ': A REAL TAP on the raft opens the raftman\'s card: ' + (l4.o ? l4.o.dests.map(x => x.to + ' ' + x.price + ' BAT ' + x.mins + ' MIN').join(', ') : 'nothing') + '; the prices the file\'s formula (' + (l4.want || []).join(', ') + ')',
-     !l4.none && l4.o.dests.length === l4.n - 1 && l4.o.dests.every((x, i) => x.price === l4.want[i]) && l4.bs.length === l4.o.dests.length + 1, JSON.stringify(l4).slice(0, 300));
+     !l4.none && l4.o.dests.filter(x => x.kind !== 'boat').length === Math.min(l4.n - 1, 5 - l4.o.dests.filter(x => x.kind === 'boat').length) && l4.o.dests.every((x, i) => x.price === l4.want[i]) && l4.bs.length === l4.o.dests.length + 1, JSON.stringify(l4).slice(0, 300));
   /* L5 a real tap on the farthest destination */
   let l5 = { none: true };
   if (!l4.none) {
