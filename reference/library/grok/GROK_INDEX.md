@@ -188,3 +188,4 @@ Newest first.
 - 2026-10-25 | ASK | GROK_ASK_134_QUEST_IS_PEOPLE_PLACES_THINGS_2026_10_25.md | quest is people places things, no card, portrait
 - 2026-10-25 | ASK | GROK_ASK_135_FIRST_PERSON_AT_THE_DOOR_2026_10_25.md | first person at door, portrait, first ask, first minute
 - 2026-12-03 | ASK | GROK_ASK_136_TWO_SCALES_ONE_GAME_2026_12_03.md | two scales, walk dead, map pixel floor, house tiles
+- 2026-12-03 | ASK | GROK_ASK_44_CIV5_MAP_AND_TILES_2026_12_03.md | Civ V map tiles, terrains, yields, one act
