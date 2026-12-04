@@ -32,6 +32,7 @@ async function walk(shape) {
       localStorage.setItem('bohemia.fight.met.v1', String(MET));
       const noon = () => { let g = 0; while ((T.min < 11 * 60 || T.min > 13 * 60) && g++ < 48) advance(30); };
       const bs = ctBases(), out = [], seen = {}, real = cityHandOver;
+      const standOn = window.BohemiaGateStand ? BohemiaGateStand.on : null; if (window.BohemiaGateStand) BohemiaGateStand.on = false;   /* WORLD 21 12/4: this reader walks each job's clock in one call (the card against the fights it gives), so a wait is the old jump here; on his phone it stands a beat at a time (slices/bohemia_gate_stand.js, gates/the_waits_stand_too_gate.js) */
       BohemiaBoardShelf.shelf().offers.forEach(o => { if (seen[o.id]) return; Object.keys(bs).forEach(n => { if (seen[o.id]) return;
         if (HOUR != null && out.length >= NJOBS) return;
         if (HOUR != null) { travelStop(); city.x = bs[n].x; city.y = bs[n].y; let g = 0; while (Math.abs(T.min - HOUR) > 20 && g++ < 200) advance(15); } else noon();
@@ -67,6 +68,7 @@ async function walk(shape) {
         } catch (e) { J.walkErr = String(e.message).slice(0, 120); }
         window.cityHandOver = real; try { loopClose(); } catch (e) {} LOOP.held = []; LOOP.fighting = null; localStorage.setItem('bohemia.fight.met.v1', String(MET));
         out.push(J); }); });
+      if (window.BohemiaGateStand && standOn != null) BohemiaGateStand.on = standOn;
       return out; }, [MET, HOUR, NJOBS]);
     row.jobs.forEach(J => { J.pairs = J.card.map((c, i) => ({ what: c.what, dark: c.dark, card: c.band, met: (J.met[i] || {}).band || null, night: (J.met[i] || {}).night }));
       J.same = J.pairs.length > 0 && J.pairs.every(p => p.met && JSON.stringify(p.card) === JSON.stringify(p.met));

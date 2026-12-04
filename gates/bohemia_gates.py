@@ -8506,6 +8506,15 @@ GATES = [
      "demo: planted (the stand off) is the old one-read jump; he stops at the gate, the town shut; the hour in steps on the beat, never "
      "more than a block's minutes, the client's colour on the pole, the town looking, the hour on the ground; a walk away breaks it and "
      "keeps the minutes; a tap on the town stands only the rest, the pause holds it, done opens the town. about 3 min", True),
+    ('THE WAITS STAND TOO', ['node', 'gates/the_waits_stand_too_gate.js'],
+     "WORLD 21 gate, 12/4, WORLD 20's NEXT: the five other kinds that wait stand it on the map with their own look (the night watch's "
+     "small hours the camp's own fire, the ambush's cut the convoy's trucks coming up the road, the stolen thing's tracks the prints read "
+     "toward where they went, the find-out's look a torch, the meat's kill the carcass module's own beast on its side, there from the "
+     "take; no vultures, rule 431), and every wait for dark (the night's blue ring, never more than twelve beats, the camp's hour a beat "
+     "at most); the data and one thing one place (the dark handed over, no toll before the ambush's wait, the kill is BohemiaCarcass.heapAt); "
+     "on the demo: planted (the stand off) the old jump; each kind stood in steps, its look drawn, its wait stood whole, the leg on (a "
+     "fight, a card); the watch's small hours with the fight's fuse left up; the bounty by day to 18:00; the tracks broken and taken up. "
+     "about 4 min", True),
     ('THE ROAD READS HIS COMPANY', ['node', 'gates/the_road_reads_his_company_gate.js'],
      "WORLD 20 gate, 12/2, rule 502's road side (WORLD 16 and 18's NEXT): four road rows ask needs.company.stands, his company by the one "
      "line (partyMath roaming, engine/bohemia_band_stands.js), whole, a way to say no, no Spanish, no battery typed; one seam (n.company, "

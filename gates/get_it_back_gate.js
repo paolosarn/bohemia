@@ -82,6 +82,7 @@ const drive = require(path.join(ROOT, 'tools/bohemia_drive_the_demo.js'));
     for (let k = 0; k < 8; k++) { const j = await job(id); if (!j) break; const L = j.legs[j.li | 0]; if (!L) break; const m0 = await fr.evaluate(() => (T.day | 0) * 1440 + (T.min | 0));
       await goCell(L.x, L.y); await waitFor(async () => (await shell()).fight || await fr.evaluate(() => !TRAVEL) || !(await job(id)), 120000);
       if (!(await shell()).fight && (await job(id)) && ((await job(id)).li | 0) === (j.li | 0)) { await fr.evaluate(([x, y]) => { try { BohemiaJobKinds.arrived(x, y); } catch (e) {} }, [L.x, L.y]); await d.page.waitForTimeout(700); }
+      await waitFor(() => fr.evaluate(() => !(window.BohemiaGateStand && BohemiaGateStand.standing())), 60000);   /* WORLD 21 12/4: READ THE TRACKS is stood on the map a beat at a time now (slices/bohemia_gate_stand.js), never one jump */
       if ((await shell()).fight) { out.fights++; await forceWin(); }
       if (choose && await waitFor(() => fr.evaluate(() => !!document.getElementById('roadcard')).catch(() => false), 6000)) {
         await d.page.waitForTimeout(1200);   /* the card's choices answer only after its guard (half a second) */

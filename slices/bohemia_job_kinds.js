@@ -1259,7 +1259,12 @@
   function legsArrive(job, x, y) {
     var L = legNow(job); if (!L || !legThere(L, x, y)) return false;
     if (L.go === 'client') { legDone(job, L.say || null); return false; }
-    if (L.dark && !L.darked) { L.darked = true; var m = 0; try { if (!isNight()) m = Math.max(0, NIGHT_FROM - T.min); } catch (e) {} if (m > 0) { try { advance(m); } catch (e) {} now('You wait for dark: ' + timeWords(m) + '.'); } }   /* draft:true */
+    if (L.dark && !L.darked) { var m = 0; try { if (!isNight()) m = Math.max(0, NIGHT_FROM - T.min); } catch (e) {}
+      /* WORLD 21 (12/4, slices/bohemia_gate_stand.js): the wait for dark stands on the map too (the day going down round him, the clock
+         on the beat, breakable); the minutes are the clock's own each time he arrives; it hands back here when it is dark */
+      var GSd = root.BohemiaGateStand;
+      if (m > 0 && GSd && GSd.wantsDark(job, L)) return GSd.stand(job, L, function (stood) { L.darked = true; now('You wait for dark: ' + timeWords(stood || m) + '.'); return legsArrive(job, city.x, city.y); }, { dark: m });   /* draft:true */
+      L.darked = true; if (m > 0) { try { advance(m); } catch (e) {} now('You wait for dark: ' + timeWords(m) + '.'); } }   /* draft:true */
     if (L.wait && !L.waited) {
       /* WORLD 20 (12/2, slices/bohemia_gate_stand.js): a kind its data names stands the wait on the map (stopped at the gate, the clock
          on the beat, the world stepping, breakable; the rest kept on L.waitLeft); it hands back here when the time is stood */
@@ -2119,6 +2124,7 @@
     var nx = legNow(j);
     j.legs.forEach(function (L, i) {
       if (L.done || L.go !== 'road' || !L.fight || L.x == null) return;
+      if (L.wait && !L.waited) return;   /* WORLD 21 12/4: a road fight that comes after a wait (the ambush's convoy) is not on the road yet: it comes up it while he waits (slices/bohemia_gate_stand.js) */
       var r = BohemiaTraffic.tollDraw(L, ox, oy, bt, kp, i); if (!r || r.off) return;
       if (L !== nx) hit(j, plate(String(L.name || 'THE TOLL').toUpperCase(), r.sx, r.fy, '#ff8f7a', r.hh + 14, true), [L.x, L.y]);
       HITS.push({ job: j.id, x: r.sx - 22 * kp, y: r.fy - r.hh - 4, w: 44 * kp, h: r.hh + 10, cell: [L.x, L.y], pack: null });

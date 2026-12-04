@@ -248,6 +248,9 @@
 
   root.BohemiaCarcass = {
     draw: draw, tap: tap, tick: tick, arrived: arrived, fightHome: fightHome, take: take,
+    /* WORLD 21 12/4: the kill a job sends him to (the meat's THE KILL, slices/bohemia_gate_stand.js) is this same picture, at the same
+       scale and fade, never a second drawing of a beast on its side (rule 495(b)); null far out, where the dead are not drawn */
+    heapAt: function (faction, sx, fy) { var ms = mapScale(); if (ms.a <= 0) return null; var ga = g.globalAlpha; g.globalAlpha = ga * ms.a; try { return heap({ faction: faction }, sx, fy, k() * ms.z); } finally { g.globalAlpha = ga; } },
     /* reading, for the gate */
     data: function () { return DATA; }, ready: function () { return !!DATA && !!STALLP; }, state: function () { return st(); }, goodsOf: goodsOf, hideItem: hideItem, foodOf: foodOf, last: function () { return LAST; },
     hits: function () { return HITS.slice(); }, sky: function () { return { px: SKY.cv ? [SKY.cv.width, SKY.cv.height] : null, birds: 0, frames: SKY.frames, ms: SKY.ms, flying: FLY.length }; },

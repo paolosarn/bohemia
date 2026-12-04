@@ -1,12 +1,143 @@
 {
-  "_": "THE HOUR AT THE GATE (WORLD 20, 12/2/26; WORLD 18's NEXT (1)). Which job kinds stand their wait on the map instead of jumping the clock, what is drawn while they stand, and the words. Read by slices/bohemia_gate_stand.js only. The pace is the map's own walk (one block's minutes a beat where he stands, the map's own cityStepMins, times the speed pad), so nothing here is a felt number (TUNING's table is untouched). The wait itself (how long, what is said when it is done) stays JOBS' (records/target/BOHEMIA_JOB_KINDS.json kinds.*.legs[].wait / waitSay).",
+  "_": "THE HOUR AT THE GATE (WORLD 20, 12/2/26; WORLD 18's NEXT (1)) AND THE OTHER WAITS STAND TOO (WORLD 21, 12/4/26; WORLD 20's NEXT). Which job kinds stand their wait on the map instead of jumping the clock, what is drawn while they stand, and the words. Read by slices/bohemia_gate_stand.js only. The pace is the map's own walk (one block's minutes a beat where he stands, the map's own cityStepMins, times the speed pad), so nothing here is a felt number (TUNING's table is untouched). The wait itself (how long, what is said when it is done) stays JOBS' (records/target/BOHEMIA_JOB_KINDS.json kinds.*.legs[].wait / waitSay / dark). A modder adds a kind that stands by adding a row here: its look is one or more of the module's looks (fire, tracks, beam, convoy), its mark 'kill' draws the kill where it lies, its ring the colour of the time stood.",
   "draft": true,
-  "by": "WORLD 20 12/2",
+  "by": "WORLD 20 12/2; WORLD 21 12/4",
+  "beats_most": 12,
+  "beats_most_why": "WORLD 21 12/4: a long wait never takes more than twelve beats on the glass (six seconds at 1x): the night watch's two and a half hours and a wait for dark of up to twelve hours run faster than the walk, never faster than the camp's own hour a beat (camp_mins_a_beat). The hour at a gate (six beats) and the short waits are untouched: they run at the walk's pace.",
+  "camp_mins_a_beat": 60,
+  "camp_mins_a_beat_why": "the camp's own pace on the map: campHour advances the clock 60 minutes a beat and the world six steps (BOHEMIA_CITY_WORLD.html __THE_CAMP__); the fastest the clock ever runs while he stands",
   "kinds": {
     "the-line": {
       "why": "JOBS 2 11/28: 'at each gate the crew stands an hour so the town sees whose crew it is'; Battle Brothers' Patrol has you visit each settlement, ours makes the visit the clock",
       "colours": true,
-      "townsfolk": { "first": 1, "most": 4, "every_min": 15 }
+      "townsfolk": {
+        "first": 1,
+        "most": 4,
+        "every_min": 15
+      }
+    },
+    "night-watch": {
+      "why": "JOBS 11/14: 'he waits out the small hours where he stands (the clock runs), they come again'; the watch till dawn (150, an 'again' leg on the place he held at dark): the camp's own fire beside his men, its light at night",
+      "look": [
+        "fire"
+      ],
+      "ring": "#e08a3c",
+      "words": {
+        "up": [
+          "A small fire, rifles out. {left} till the sky goes grey.",
+          "Back to back round a low fire. {left} of dark left. Nobody sleeps."
+        ],
+        "back": [
+          "The fire going again. {left} till grey.",
+          "Back on the watch. {left} to go."
+        ],
+        "broke": [
+          "You left the watch with {left} still to dawn. Come back and hold it.",
+          "The fire is out, {left} short of the grey. The job waits."
+        ]
+      }
+    },
+    "ambush": {
+      "why": "the ambush's 'THE CUT' (90, a road leg): 'he lies in wait there (the clock runs), the convoy's guards are the fight'. The convoy's trucks (the escort job's voted truck) come up the road from convoy_from of the wait on and are a block and a half off when it is done; its guards are no longer drawn as a toll standing at the cut before the wait (slices/bohemia_job_kinds.js legsDraw)",
+      "look": [
+        "convoy"
+      ],
+      "convoy_from": 0.3,
+      "ring": "#c9b48a",
+      "words": {
+        "up": [
+          "Everybody down in the cut. Flat in the dirt, rifles on the road. Nobody talks.",
+          "Down in the cut. You wait for the trucks. {left} if they keep their time."
+        ],
+        "back": [
+          "Back down in the cut. {left} more of lying in the dirt.",
+          "Flat in the cut again. {left} till the trucks."
+        ],
+        "broke": [
+          "You climbed out of the cut with {left} still to wait. Get back down there.",
+          "Up and out of the cut, {left} short. The job waits."
+        ]
+      }
+    },
+    "stolen": {
+      "why": "JOBS 2 11/30, Battle Brothers' Return Item ('Follow the tracks near the settlement'): read them where they start (30). The boot prints and the drag mark are read out of the dirt toward where they went (the next leg), further as the minutes run",
+      "look": [
+        "tracks"
+      ],
+      "ring": "#b99a6b",
+      "words": {
+        "up": [
+          "Down on one knee where the tracks start. Boot prints, a drag mark. You read where they went.",
+          "The dirt tells it if you look long enough. {left}."
+        ],
+        "back": [
+          "Back on the tracks. {left} more to read them.",
+          "The prints again. {left} to go."
+        ],
+        "broke": [
+          "You left the tracks half read. {left} more to finish.",
+          "Up off the tracks, {left} short. The wind has not got them yet."
+        ]
+      }
+    },
+    "investigate": {
+      "why": "the find-out's 'LOOK' (20) at the back of the place: a torch beam sweeping the ground, slow, on the beat",
+      "look": [
+        "beam"
+      ],
+      "ring": "#e7dcb8",
+      "words": {
+        "up": [
+          "The torch on. Every door, every bin, every lock.",
+          "Round the back with the torch on. Look at all of it."
+        ],
+        "back": [
+          "Back round the back with the torch. {left} more to look.",
+          "The torch on again. {left} to go."
+        ],
+        "broke": [
+          "You walked off with {left} still to look.",
+          "The torch off, {left} short. The job waits."
+        ]
+      }
+    },
+    "carcass": {
+      "why": "the meat's 'THE KILL' (15): the kill itself on its side where it lies (the carcass module's own picture, BohemiaCarcass.heapAt), from the moment the job is his until the leg is done; a big kill feeds a camp for a week, so an ancient bison (the beast he fights, beast_ancient_bison; rule 'the beasts are lab-made'). NO VULTURES: rule 431(a)(f), nothing circles a kill",
+      "mark": "kill",
+      "beast": "bison",
+      "ring": "#9a3a2a",
+      "words": {
+        "up": [
+          "The kill is right there. You walk round it and count the meat.",
+          "Big kill out here. You check what is left and who else has been eating."
+        ],
+        "back": [
+          "Back at the kill. {left} more to size it up.",
+          "The kill again. {left} to go."
+        ],
+        "broke": [
+          "You left the kill with {left} still to look it over.",
+          "Off the kill, {left} short. It is not going anywhere. Something else might."
+        ]
+      }
+    }
+  },
+  "dark": {
+    "why": "every 'You wait for dark' (L.dark: the bounty, the two masts, the courier, the grow house, the night watch's first night): he gets there by day and the day goes down round him on the map (18:00, the night is played) instead of twelve hours in one call",
+    "ring": "#7f93c8",
+    "words": {
+      "up": [
+        "You wait for the dark. {left} of daylight left.",
+        "Nothing to do till the light goes. {left}."
+      ],
+      "back": [
+        "Back where you were. {left} till dark.",
+        "Waiting on the dark again. {left} of light left."
+      ],
+      "broke": [
+        "You walked off before dark. Come back and wait it out.",
+        "Off with the light still up. The job waits for the dark."
+      ]
     }
   },
   "words": {

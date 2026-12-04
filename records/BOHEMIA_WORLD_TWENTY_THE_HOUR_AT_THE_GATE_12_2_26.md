@@ -40,7 +40,7 @@ the colours (the twist's road leg) was already drawn by WORLD 16's tollDraw; the
 - **gates/the_hour_at_the_gate_gate.js** (new, in the suite): THE HOUR AT THE GATE 8/0.
 - **gates/the_road_and_the_line_gate.js** (JOBS 2's, re-aimed one line): its walk waits for the stand to end (a few beats, not
   one jump). 7/0.
-- **tools/bohemia_world_twenty_the_hour_at_the_gate_picture.js**: the VOTE picture (records/target/WORLD_TWENTY_THE_HOUR_AT_THE_GATE.jpg).
+- **tools/bohemia_world_twenty_the_hour_at_the_gate_picture.js**: the VOTE picture (records/target/WORLD_TWENTY_THE_HOUR_AT_THE_GATE.webp).
 
 ## 3. Measured after (the gate, the demo upright, 1x)
 

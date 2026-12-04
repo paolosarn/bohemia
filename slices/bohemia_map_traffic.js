@@ -227,4 +227,5 @@
     return { sx: s.sx, fy: fy, hh: H };
   }
   TR.draw = draw; TR.truckAt = truckAt; TR.clockNow = clockNow; TR.planNow = plan; TR.tollDraw = tollDraw; TR.leave = leave;
+  TR.paved = paved;   /* WORLD 21 12/4: the one read of a paved block, for the ambush's convoy (slices/bohemia_gate_stand.js), never a second copy */
 })(typeof window !== 'undefined' ? window : this);

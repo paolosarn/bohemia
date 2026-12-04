@@ -108,6 +108,7 @@ const OUT = arg('--out', null), DAYS = +arg('--days', 3), JOBS = ['jk-scout-well
       if (ok !== true) { R.errors.push('route ' + JSON.stringify(tgt) + ' ' + ok); wander++; await page.waitForTimeout(300); if (wander > 40) break; continue; }
       await travelTill(60000);
       await fr.evaluate(() => { try { if (window.BohemiaJobKinds) BohemiaJobKinds.arrived(city.x, city.y); } catch (e) {} });   /* a touch where he stands is the arrival */
+      for (let w = 0; w < 240 && await fr.evaluate(() => { const on = !!(window.BohemiaGateStand && BohemiaGateStand.standing()); if (on && typeof TRAVEL_SPEED === 'number' && TRAVEL_SPEED === 0) travelSpeedSet(TRAVEL_SPEED_LAST || 1); return on; }); w++) await page.waitForTimeout(250);   /* WORLD 21 12/4: a job's wait is stood on the map now (slices/bohemia_gate_stand.js); the next walk would break it */
       await page.waitForTimeout(600);
     }
     R.end = R.end || await st();

@@ -146,6 +146,7 @@ async function walk(shape) {
           if (st.gone) break;
           if (st.stuck) throw new Error(st.stuck);
           row.steps.push(st.what);
+          await waitFor(() => fr.evaluate(() => { if (!(window.BohemiaGateStand && BohemiaGateStand.standing())) return true; if (typeof TRAVEL_SPEED === 'number' && TRAVEL_SPEED === 0) travelSpeedSet(TRAVEL_SPEED_LAST || 1); return false; }), 60000);   /* WORLD 21 12/4: the watch's wait for dark and its small hours are stood on the map a beat at a time now (slices/bohemia_gate_stand.js); the pad a fight leaves paused holds it, so he presses play, as on his phone */
           await page.waitForTimeout(1200);
           /* a talk card: a finger on its first choice */
           const tb = await fr.evaluate(() => { const b = [...document.querySelectorAll('button')].filter(x => /Stand and fight|Take all of it|Finish the job/i.test(x.textContent || '') && x.getBoundingClientRect().width > 0)[0]; if (!b) return null; const r = b.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2, (b.textContent || '').trim()]; });
