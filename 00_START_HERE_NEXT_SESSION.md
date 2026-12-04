@@ -1210,10 +1210,10 @@ Gate THE BATTERY IS REAL 43/0 (the table with eight planted faults; nine legs a 
 FOR UI FOUR, JOBS, HOME BASE, WORDS TWO, TUNING, DIRECTION: each has lines in the handoff. NOT DECIDED AND NOT BUILT ON: who holds the working sun (459(e)).
 [bb Battle Brothers counts one coin and lets the number run to tens of thousands; ours is the coin and the things a coin is]
 [analog horror: a man counting out twelve drill batteries on a hood, slowly, because a wrong count gets somebody killed]
-FIGHT SCREEN (fight-screen-three-01gkdyuu): 11/26 LATEST -- BUILD 11/27z - THE DRONE ON THE BIG ROW, BUILT (45b8ca53a), NOT YET SEEN (rule 482; ARMORY THREE's 490). Before it: 11/27j THE HIT LANDS ON THE CARD (cf3d05b4b), 11/26zd EVERY WEAPON DROPS (e20903107). Its block is handoffs/FIGHT_SCREEN.md.
-THIS CHAT IS FIGHT SCREEN THREE. SHOOT THE DRONE stands first in the phone's big row (DRONE, its chance), red on the beat while the drone's cross is on
-his man (it was a tiny skill square). A hit on his man slips his photo on the card. Gate THE MAN'S CARD ON THE PHONE 22/0, THE PHONE 268/0.
-VOTE fight-screen-the-drone-on-the-big-row-11-27 and fight-screen-the-hit-lands-on-the-card-11-27 (STAND-IN). NEXT: the new guns' words on the aim line; FRAMES=1 with drones and rockets.
+FIGHT SCREEN (fight-screen-6-01gkdyuv): 12/4 LATEST -- BUILD 12/4zt - THE FACE BLEEDS TOO (1ebba605a) and 12/4w - THE HURT SHOWS ON HIM (f032c8e09), BUILT, NOT YET SEEN
+(the routine of 12/1: 'who is hurt'; rules 499(h), 145). A man at half his blood wears it on his body and armour (Battle Brothers' injury layer), soaked at a quarter;
+the face on his card and the phone's card bleeds with him. Gate THE HURT SHOWS ON HIM 8/0. VOTE fight-screen-the-hurt-shows-on-him-12-4, fight-screen-the-face-bleeds-too-12-4.
+Before: 12/2k WHOSE TURN (FIGHT SCREEN 5), 11/28 rounds of FIGHT SCREEN 4. Its block is handoffs/FIGHT_SCREEN.md. NEXT: the sheet on its side at 4x; the phone card's fold.
 [bb Battle Brothers puts a skill you must use now in the bar's first slot; ours puts the drone first and paints it red on the beat]
 [analog horror: the button turns red in time with the song while the dot is on your man]
 COOK FIVE (cook-five-01gkdyus): 11/18 LATEST -- BUILD 11/18p - THE TERMINAL IS AN AIRPORT, BUILT (4c0cf87e7), NOT YET SEEN (rule 453, round after round, this round's fifth build; rules 416, 451(a), 455; ask row 627).
