@@ -692,6 +692,24 @@ function priceOf(v){ return Math.max(1, Math.round((v||0)/10)); }
    engine/bohemia_stall_prices.js (townMult, shopMult, gearBuy), the numbers records/target/bb/stall_prices.json; this page hands it the
    town. The shelves wait for the price file, so a price never changes in front of him. */
 function attachedNow(){ var a = S.place && S.place.attached; return Array.isArray(a) ? a.filter(function(x){ return x && x.active !== false; }).length : 0; }
+/* ==== THE PLACES BESIDE A TOWN (WORLD 24 12/4, WORLD 22's NEXT (1); rules 503, 504(a), 499(h)): the map rolls the small places Battle
+   Brothers builds outside a town (engine/bohemia_town_mix.js attached) and hands them in (place.attached: {id, active, name}); each one
+   working puts one more man in the hall (BohemiaTownClock.menRoll) and 3% on the prices (attachedNow above). No picture of them on the
+   map yet (DIRECTION and COOK's to draw), so the hall's keeper names them: where his men walked in from, and the one that burned.
+   Draft:true, his words from the one file (town_mix.json attached.words). ==== */
+var NUMW = ['no', 'one', 'two', 'three', 'four', 'five', 'six'];
+function besideList(names){ if(names.length <= 3) return names.length === 1 ? names[0] : names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1];
+  return names.slice(0, 2).join(', ') + ' and ' + NUMW[names.length - 2] + ' more places'; }
+function besideOf(){ var a = S.place && S.place.attached; if(!Array.isArray(a)) return {up:[], down:[]};
+  return {up:a.filter(function(x){ return x && x.active !== false && x.name; }).map(function(x){ return x.name; }), down:a.filter(function(x){ return x && x.active === false && x.name; }).map(function(x){ return x.name; })}; }
+function besideBurned(down){ return down.length ? ' ' + down[0].charAt(0).toUpperCase() + down[0].slice(1) + ' burned' + (down.length > 1 ? ', ' + besideList(down.slice(1)) + ' too' : '') + ', so nobody comes from there.' : ''; }
+/* after a town's news: ' Some walked in from the pig farm and the trappers out past the wall. The foundry burned, so nobody comes from there.' */
+function besideSay(){ var B = besideOf(); return (B.up.length ? ' Some walked in from ' + besideList(B.up) + ' out past the wall.' : '') + besideBurned(B.down); }
+/* the hall's own first words when men stand there: the news first, since a full hall's sheet keeps its keeper to one line (UI 9's
+   no-scroll layer, ns-d3; measured: a hall of twelve showed 'These want work. Some walked in...'): 'Men from the pig farm, the
+   trappers and four more places want work.' */
+function besideLead(){ var B = besideOf(); return (B.up.length ? 'Men from ' + besideList(B.up) + ' want work.' : 'These want work.') + besideBurned(B.down); }
+window.__BESIDE_HERE = function(){ return { place: S.place && S.place.name, attached: (S.place && S.place.attached) || null, working: attachedNow(), say: besideSay(), lead: besideLead() }; };   /* what the gate reads */
 function gearCtx(shop){ var rp = relPrice(), tm = traitMult(); return {tier:S.place.tier, attached:attachedNow(), shop:shop, relBuySub:rp.buySub, relSellAdd:rp.sellAdd, buyMult:tm.buy, sellMult:tm.sell}; }
 function gearPrice(shop, base){ var c = gearCtx(shop);
   if(!window.BohemiaStallPrices) return Math.max(1, Math.round(base * (1 - c.relBuySub) * c.buyMult));
@@ -758,7 +776,7 @@ function clockSay(kind){ if(!S.place) return ''; var d = buildDay(), n = kind ==
 /* the same, after a keeper's first news of a visit (a sick town's hall still says when the next men come; a shop's shelf head says its own) */
 function clockTail(k){ var s = k === 'hall' && clockOn() ? clockSay('men') : ''; return s ? ' New faces come ' + s + '.' : ''; }
 window.__TOWN_CLOCK_HERE = function(){ var m = []; try{ m = recruitsHere(); }catch(e){}   /* what the gate reads */
-  return { on: clockOn(), place: S.place && S.place.name, tier: S.place && S.place.tier, day: buildDay(), men: m.length, menMult: (function(){ try{ return traitMult(); }catch(e){ return null; } })(),
+  return { on: clockOn(), place: S.place && S.place.name, tier: S.place && S.place.tier, day: buildDay(), men: m.length, attached: attachedNow(), menMult: (function(){ try{ return traitMult(); }catch(e){ return null; } })(),
            stockPeriod: restockPeriod(), say: { men: clockSay('men'), stock: clockSay('stock') } }; };
 /* RUN TWO [the sell price by the bar] 10/18: a town that likes you charges less and pays more (the wiki's Market prices
    page, numbers in settlement_traits.json relation_prices): from Neutral 50 to Allied 100 the buy side drops up to 15% of
@@ -802,7 +820,7 @@ function restock(){
      rand(0, 100) >= 60): a gun shop deals each its own roll per delivery, on the place's own stream, first on the shelf and its name
      kept; the band's pieces come after it, never twice under one name */
   var RARE_W = function(key){ if(!SO) return []; var per = restockPeriod(), R1 = rng(seedOf(S.place.name + ':stock:rare:' + key + (per ? ':' + per : '')));
-    return SO.rare(BB.weapons.filter(function(r){ return CLASSNAME[r['class']]; }), 'smith', R1).map(function(r){ var it = weaponItem(r); it.rare = true; return it; }); };
+    return SO.rare(BB.weapons.filter(function(r){ return CLASSNAME[r['class']]; }), 'smith', R1, S.place).map(function(r){ var it = weaponItem(r); it.rare = true; return it; }); };
   var W = function(n, key, first){ var out = (first || []).slice(), nm = {}; out.forEach(function(it){ nm[it.name] = 1; }); n += out.length;
     pick(BB.weapons.filter(function(r){ return CLASSNAME[r['class']]; }), n * 3, key).forEach(function(r){ if(out.length >= n) return; var it = weaponItem(r); if(nm[it.name]) return; nm[it.name] = 1; out.push(it); });
     return out; };
@@ -3578,6 +3596,38 @@ function townMixClose(){
   ORDER = ORDER.filter(function(k){ if(RL.indexOf(k) >= 0 && M.indexOf(k) < 0){ VAR.closedBoxes[k] = VAR.boxes[k]; delete VAR.boxes[k]; return false; } return true; });   /* its building stands SHUT, its shutter down and its sign dead (drawShut, WORLD 22) */
   window.__TOWN_MIX_HERE = { place: P.name, mix: M.slice(), order: ORDER.slice(), boxes: Object.keys(VAR.boxes), boarded: Object.keys(VAR.closedBoxes) };   /* what the gate reads */
 }
+/* ==== THE SHUT SHOP ANSWERS (WORLD 24 12/4, WORLD 22's NEXT (2); rules 503(c) 'each worth the trip', 433 a detail when he taps it,
+   9/20 'text comes from a mouth with a portrait'). MEASURED BEFORE: a finger on a shut shop (drawShut) did nothing; it was not a door.
+   NOW the nearest one in the street steps up and says, in his own mouth, where the nearest open one is (the map's townMixNear: the
+   valley's own roll, as a local knows it, the road's hours and the way it lies, and 'you know the place' when his map has been there).
+   No neighbour in the street: the line still comes, from the nearest keeper. Draft:true. ==== */
+var SHUT_SAY = {   /* draft:true: what the neighbour says about the shut one, then what is sold where */
+  smith: ['The gun shop? Shut since the money died.', 'guns'], armourer: ['Nobody sells armour here, not for years.', 'armour'],
+  arms: ['That stall went empty after the raids.', 'guns and armour'], bar: ['The bar closed when the owner did.', 'a bar'],
+  barber: ['No barber here. People cut their own.', 'a barber'], clinic: ['No doctor here. You get sick, you pray.', 'a doctor'] };
+function shutAt(x, y){
+  if(!VAR || !VAR.closedBoxes || inPad(x, y)) return null;
+  var px = (x - view.ox)/view.s, py = (y - view.oy)/view.s, m = 22/view.s, best = null, area = Infinity;
+  for(var k in VAR.closedBoxes){ var b = VAR.closedBoxes[k]; if(!b) continue;
+    if(px >= b[0] - m && px <= b[2] + m && py >= b[1] - m && py <= b[3] + m){ var a = (b[2]-b[0])*(b[3]-b[1]); if(a < area){ area = a; best = k; } } }
+  return best;
+}
+function shutHours(h){ return h < 2 ? 'a short walk' : h < 5 ? 'a few hours' : h < 10 ? 'half a day' : h < 20 ? 'a day' : 'more than a day'; }
+function shutLine(k){
+  var w = SHUT_SAY[k] || ['That place is shut.', 'one'], n = S.place && S.place.near && S.place.near[k];
+  if(n === undefined) return w[0];
+  if(!n) return w[0] + ' Nobody close has ' + w[1] + (k === 'smith' || k === 'armourer' || k === 'arms' ? ' that I know of. Try the forts.' : ', not that I know.');
+  var tn = String(n.name).charAt(0).toUpperCase() + String(n.name).slice(1);
+  return w[0] + ' ' + tn + ' has ' + w[1] + ', ' + shutHours(+n.hours || 0) + ' ' + n.dir + '.' + (n.been ? ' You know the place.' : '');
+}
+function shutTap(k){
+  var b = VAR.closedBoxes[k], cx = (b[0] + b[2]) / 2, cy = b[3], line = shutLine(k), who = null, bd = Infinity;
+  folkList().forEach(function(p){ if(!p.crowd) return; var d = Math.abs(p.x - cx) + Math.abs(p.y - cy) * .6; if(d < bd){ bd = d; who = p; } });
+  window.__SHUT_TAPPED = { k: k, line: line, who: who ? 'crowd' + who.slot : null, near: (S.place && S.place.near && S.place.near[k]) || null };   /* what the gate reads */
+  if(who){ openPerson(who, line); return; }
+  var kk = ORDER.filter(function(o){ return VAR.boxes[o] && o !== 'lot' && o !== 'build'; })[0]; if(kk) openB(kk, line);
+}
+/* ==== end THE SHUT SHOP ANSWERS ==== */
 function pickVariant(onlyPic){   /* __THE_TOWNS_WIRED_TALL_AND_WIDE__: onlyPic, the flip: the picture and its boxes, never the traits or the shelf */
   if(!GROUND) return;
   var t = GROUND.tiers[S.place.tier] || GROUND.tiers.town, vs = t.variants || [t], own = townComp();
@@ -5605,11 +5655,12 @@ var HOLDK = { t: null };   /* WORDS rule 316: the hold on one of his men */
     if(S.camp && window.BohemiaCampLook && BohemiaCampLook.tap()) return;   /* __CAMP_TWO__ (rule 269(c)): a tap skips the pitch */
     var r = cv.getBoundingClientRect(), sk = signAt(e.clientX - r.left, e.clientY - r.top);
     if(sk){ openB(sk); return; }   /* the sign hangs in front of everybody: its door, one tap (TUNING's change 7) */
-    var k = hitAt(e.clientX - r.left, e.clientY - r.top);
-    var pe = tapPerson(e.clientX - r.left, e.clientY - r.top, !!k);   /* EYES [eyes: crowd taps]: the nearest body, then the next one under the finger */
+    var k = hitAt(e.clientX - r.left, e.clientY - r.top), sh = k ? null : shutAt(e.clientX - r.left, e.clientY - r.top);   /* WORLD 24: a shut shop is a building under the finger too */
+    var pe = tapPerson(e.clientX - r.left, e.clientY - r.top, !!(k || sh));   /* EYES [eyes: crowd taps]: the nearest body, then the next one under the finger */
     /* a building's own tap spot beats the crowd standing in front of it, except on the man's own body (EYES [eyes: crowd taps]:
        the man under the finger is the man who answers); a keeper opens his building anyway */
     if(pe){ openPerson(pe); return; }
+    if(sh){ shutTap(sh); return; }   /* WORLD 24: the shut shop answers, from a neighbour's mouth */
     if(k) openB(k); else if(S.open) hide();
   });
 })();
@@ -5779,7 +5830,7 @@ function postWeek(day){ return clockOn() ? 'r' + BohemiaTownClock.period(TOWN_CL
 function recruitsHere(){
   var tm = traitMult();
   if(!window.BohemiaGoodBros || tm.none) return [];
-  var n = Math.max(0, Math.round((clockOn() ? BohemiaTownClock.men(TOWN_CLOCK, S.place.tier, 0) : (POST_COUNT[S.place.tier] || 4)) * tm.men));   /* the cards move the men by a share: a fair +25%, a raid -50%, a cough -25% */   /* WORLD 19 (rule 504(a)): Battle Brothers' 3, 5 or 7 by size */
+  var n = Math.max(0, Math.round((clockOn() ? BohemiaTownClock.menRoll(TOWN_CLOCK, S.place.tier, attachedNow(), S.place.name, buildDay()) : (POST_COUNT[S.place.tier] || 4)) * tm.men));   /* WORLD 24 (rule 504(a)): and one more at most for each place working beside the town, rolled each refill between the two (Battle Brothers' minimum and maximum) */   /* the cards move the men by a share: a fair +25%, a raid -50%, a cough -25% */   /* WORLD 19 (rule 504(a)): Battle Brothers' 3, 5 or 7 by size */
   var menWk = postWeek(buildDay());   /* WORLD 19: new men every 2 days, on the town's own day (was a week) */
   n += recruiterMore(S.place.name + ':' + menWk);   /* FINISHER 11/2: the recruiter's two to four more */
   /* the week is the map's day (open({day}) keeps it as S.mapDay, buildDay() reads it; the post read S.day, which stays 0,
@@ -5793,6 +5844,7 @@ function recruitsHere(){
        stood at a town's post, a camp only ever had a farmhand and a runner) */
     var deal = function(L, salt){ return L.map(function(r){ return {r:r, k:seedOf(key + salt + ':deal:' + r.backgroundId)}; }).sort(function(a, b){ return a.k - b.k; }).map(function(x){ return x.r; }); };
     var six = deal(BohemiaGoodBros.sixAtThePost(key), ''), more = n > 6 ? deal(BohemiaGoodBros.sixAtThePost(key + ':more'), ':more') : [];
+    for(var mb = 2; six.length + more.length < n && mb < 6; mb++) more = more.concat(deal(BohemiaGoodBros.sixAtThePost(key + ':more' + mb), ':more' + mb));   /* WORLD 24: a big town with places working beside it can hold more than twelve (measured: Caravans' fair asked 14, the two sixes stood 12) */
     var looks = recruitLooks(key, n);
     var postTaken = {}; try{ if(window.BohemiaHireLock && BohemiaHireLock.names) postTaken = BohemiaHireLock.names(); else if(window.BohemiaUniqueName) postTaken = BohemiaUniqueName.taken(); }catch(e){}
     var rareSeen = {};   /* __FOURTEEN_RARE_MEN__: never two of one rare man at one post */
@@ -6529,7 +6581,7 @@ function openB(k, line){
   if(free) line = free.says;
   /* a trait is said once per building, first thing, by the one who lives with it */
   if(!line && k !== 'arena' && !(S.traitSaid||{})[k]){ var tl = traitLine(k);   /* __THE_ARENA__: the bookie talks about the card, never the market */
-  if(tl){ line = tl + clockTail(k); S.traitSaid[k] = true; } }   /* WORLD 19 (rule 504(a)): and when the next comes, said after the news */
+  if(tl){ line = tl + (k === 'hall' && !traitMult().none ? besideSay() : '') + clockTail(k); S.traitSaid[k] = true; } }   /* WORLD 19 (rule 504(a)): and when the next comes, said after the news */   /* WORLD 24: and where his men walked in from, after the news (measured: a town's first hall said its news only) */
   var body = document.getElementById('sbody'); body.textContent = '';
   var acts = document.createElement('div'); acts.className = 'acts';
   if(k==='hall'){
@@ -6543,7 +6595,7 @@ function openB(k, line){
     hireLoad();   /* __THE_BEST_RECRUIT_AT_THE_TOP__: the calculator's files, before the first card */
     var calc = ceilReady() || HIRE.rosterFailed;
     var cs = clockSay('men');   /* WORLD 19 (rule 504(a)): when the next men come */
-    body.appendChild(speak(k, line || (men.length ? 'These want work. Look them over, it costs nothing to look.' + (cs ? ' More come looking ' + cs + '.' : '') : RT.length ? 'Nobody wants the posts today. A few by the door would travel with a crew, though. Talk to them.' + (cs ? ' New faces ' + cs + '.' : '') : (cs ? 'Nobody here wants work right now. New faces come ' + cs + ', ya sabes.' : 'Nobody here wants work right now. Come back after the next job, ya sabes.'))));
+    body.appendChild(speak(k, line || (men.length ? besideLead() + ' Look them over, it costs nothing to look.' + (cs ? ' More come looking ' + cs + '.' : '') : RT.length ? 'Nobody wants the posts today. A few by the door would travel with a crew, though. Talk to them.' + (cs ? ' New faces ' + cs + '.' : '') : (cs ? 'Nobody here wants work right now. New faces come ' + cs + ', ya sabes.' : 'Nobody here wants work right now. Come back after the next job, ya sabes.'))));
     /* THE POSTS (Battle Brothers' recruits, Grok's 'see the hire'): every man's card before you pay */
     /* __THE_BEST_RECRUIT_AT_THE_TOP__: the best at the absolute top, every visit; the header's one tap switches the order */
     if(men.length && calc){ S.hallMed = hallMedians(men); if(S.hallMed) acts.appendChild(hallSortBar()); hallSorted(men).forEach(function(r){ acts.appendChild(hireCard(r)); }); }
@@ -7163,6 +7215,11 @@ window.BohemiaSettlement = {restock:function(){ restock(); }, shut:function(){ r
   _price:function(it){ return {sell:it ? sellBack(it) : null, stall:it ? stallGearPays(it) : null, ctx:gearCtx(S.open), clock:shopClockNow(), words:shopClockWords(), file:STALLP}; },   /* ECONOMY SIX (rules 503, 504(a)): what the town charges and pays, and its clock, for the gate */
   _valley:function(good){ var r = stallRowOf(good), p = r ? stallPrice(r) : null; return {card:stallValley(good), word:p ? p.word : null, buy:p ? p.buy : null, day:p ? p.day : null}; },   /* ECONOMY FOUR __THE_VALLEY_AT_THE_STALL__: what the valley does to this stall's line, for the gate */
   _hall:function(){ openB('hall'); return S.open === 'hall'; },
+  _where:function(k){ return where(k); }, _hide:function(){ hide(); },   /* WORLD 24: a door on the glass and the sheet put away, for the gate's real finger */
+  _shutAt:function(k){ var b = VAR && VAR.closedBoxes && VAR.closedBoxes[k]; if(!b) return null; var rc = document.getElementById('cv').getBoundingClientRect(); pan((b[0]+b[2])/2); panY((b[1]+b[3])/2);
+    for(var j = 0; j < 25; j++){ var fx = [.5, .3, .7, .2, .8][j % 5], fy = [.45, .3, .6, .2, .75][Math.floor(j / 5)], x = view.ox + (b[0] + (b[2]-b[0])*fx)*view.s, y = view.oy + (b[1] + (b[3]-b[1])*fy)*view.s;
+      if(inPad(x, y) || signAt(x, y) || peopleAt(x, y).some(function(p){ return p.keeper || onBody(p, x, y); })) continue; return {x: rc.left + x, y: rc.top + y}; }   /* a spot of its front with nobody's body and no sign on it */
+    return null; },   /* WORLD 24: where a shut shop is on the glass, for the gate's real finger */
   _sheet:function(k){ openB(k); var b = document.getElementById('sbody'); return S.open === k ? (b ? b.innerText : '') : null; },   /* UI SIX __THE_ROUND_READS__: a building's sheet as his tap opens it, and what it says, for the gate */   /* __THE_STAFF_PUSH_A_CART__ (rule 480(b)): the town hall's sheet as a tap on the hall opens it, for the phone proof */
   _forge:function(){ S.home = S.home || {placeRows:{}, places:[]}; S.home.placeRows = S.home.placeRows || {}; homePlaceSheet('hforge', {id:'forge', name:'FORGE', done:true, key:'hforge'}); return true; },   /* __THE_STAFF_PUSH_A_CART__: the forge's sheet opened as his built forge opens it, for the phone proof's real tap */
   _bats:function(){ return bats(); },   /* FIXES (rule 364): the shelf rolled again (the town's ground arriving, a camp turning), for the gate */

@@ -1367,5 +1367,1720 @@
    },
    "small_tundra_village": {}
   }
+ },
+ "attached": {
+  "_why": "WORLD 24 12/4 (WORLD 22's NEXT (1); rules 503, 504(a), 499(h), 495(b)): the small places Battle Brothers builds OUTSIDE a settlement (its attached locations), every one of each northern file, with the file's cap (records/BOHEMIA_BATTLE_BROTHERS_THE_TOWN_MIX_12_1_26.md s2, s3, s5; written by tools/bohemia_world24_attached_places.py). Rolled once a game per place (engine/bohemia_town_mix.js attached), on its own stream so the shops' roll never moves. While one works: +1 man at the hall (town_clock.json men_per_attached; the count each refill between the size's men and that, engine/bohemia_town_clock.js menRoll), +3% on the town's prices both ways (ECONOMY SIX's stall_prices.json attached_add, read off place.attached), and its own change to the shops and the market ('does', each lane's to build). CAMP FIVE's watch (the dog's door, 'posts') is the military part of this one roll",
+  "source": "records/BOHEMIA_BATTLE_BROTHERS_THE_TOWN_MIX_12_1_26.md section 5 (chance after the cap); the cap: s2; what each does: reference/library/grok/wiki/PAGES_ALL.tar.gz bb_all/1765_Settlements and attached locations.txt",
+  "how": "roll: [id, the record's chance after the cap, the raw chance rolled]. The places are rolled in the record's order (highest first: the record keeps the chance after the cap, not the order the file calls them in), each on its raw chance while there is room under the cap, so what comes out matches the record's chance (the tool's fit: raw = chance / the chance there is still room). A place's raw chance at 100 where even that cannot reach the record is listed in 'short'",
+  "military": [
+   "wooden_watchtower",
+   "stone_watchtower",
+   "fortified_outpost",
+   "militia_trainingcamp"
+  ],
+  "start_ruined": {
+   "value": 8,
+   "why": "Battle Brothers: a usable, non-military place has an 8% chance to be built inactive (the record s3, 'Ruins at start'); ours: it stands burned out, it sends no man and adds no price, and the keeper says so"
+  },
+  "skip": {
+   "value": [
+    "harbor"
+   ],
+   "why": "the dock on Lake Mead's shore is the lake boat's own (rule 501(a)), never rolled here; none of our places' files keeps one"
+  },
+  "count_each_refill": "Battle Brothers keeps a minimum (the size's 3, 5 or 7) and a maximum (that plus one per working place, the record s2); the men at the hall each refill are rolled between the two, evenly (ours: the record names both ends, not how the script picks between them)",
+  "words": {
+   "wooden_watchtower": "the lookout tower",
+   "stone_watchtower": "the concrete guard tower",
+   "fortified_outpost": "the walled checkpoint",
+   "militia_trainingcamp": "the militia camp",
+   "ore_smelters": "the scrap smelter",
+   "blast_furnace": "the foundry",
+   "workshop": "the machine shop",
+   "leather_tanner": "the tannery",
+   "surface_iron_vein": "the car crusher",
+   "surface_copper_vein": "the wire strippers",
+   "fletchers_hut": "the reloading bench",
+   "herbalists_grove": "the herb garden",
+   "wheat_fields": "the wheat field",
+   "orchard": "the orchard",
+   "pig_farm": "the pig farm",
+   "goat_herd": "the goat pens",
+   "beekeeper": "the beehives",
+   "fishing_huts": "the fish ponds",
+   "gatherers_hut": "the foragers",
+   "hunters_cabin": "the hunters' camp",
+   "mushroom_grove": "the mushroom cellar",
+   "trapper": "the trappers",
+   "lumber_camp": "the house wreckers",
+   "peat_pit": "the charcoal pit",
+   "brewery": "the brewery",
+   "winery": "the still",
+   "dye_maker": "the dye works",
+   "wool_spinner": "the sewing room",
+   "amber_collector": "the glass pickers",
+   "salt_mine": "the salt dig",
+   "gem_mine": "the turquoise dig",
+   "harbor": "the dock",
+   "draft": true
+  },
+  "does": "what each one changes, for the lane that owns it (the shops' stock ARMORY's, the market's goods ECONOMY's, the recruits' trades PEOPLE's): records/BOHEMIA_WORLD_24_THE_PLACES_BESIDE_A_TOWN_12_4_26.md s3 (kept out of the game's file: rule 512, the door's weight)",
+  "short": {
+   "large_mountains_fort": 10.1,
+   "large_snow_fort": 3.6,
+   "large_tundra_fort": 3.4
+  },
+  "files": {
+   "large_coast_fort": {
+    "cap": 7,
+    "roll": [
+     [
+      "fishing_huts",
+      100,
+      100.0
+     ],
+     [
+      "harbor",
+      100,
+      100.0
+     ],
+     [
+      "stone_watchtower",
+      80,
+      80.0
+     ],
+     [
+      "blast_furnace",
+      75,
+      75.0
+     ],
+     [
+      "ore_smelters",
+      75,
+      75.0
+     ],
+     [
+      "fortified_outpost",
+      70,
+      70.0
+     ],
+     [
+      "workshop",
+      25,
+      25.0
+     ],
+     [
+      "amber_collector",
+      16,
+      17.4
+     ]
+    ]
+   },
+   "large_farm_fort": {
+    "cap": 5,
+    "roll": [
+     [
+      "fortified_outpost",
+      80,
+      80.0
+     ],
+     [
+      "wheat_fields",
+      80,
+      80.0
+     ],
+     [
+      "blast_furnace",
+      75,
+      75.0
+     ],
+     [
+      "ore_smelters",
+      75,
+      75.0
+     ],
+     [
+      "stone_watchtower",
+      70,
+      70.0
+     ],
+     [
+      "orchard",
+      57,
+      76.2
+     ],
+     [
+      "workshop",
+      25,
+      56.6
+     ],
+     [
+      "herbalists_grove",
+      16,
+      57.5
+     ],
+     [
+      "fletchers_hut",
+      9,
+      54.0
+     ]
+    ]
+   },
+   "large_farming_village": {
+    "cap": 6,
+    "roll": [
+     [
+      "wheat_fields",
+      100,
+      100.0
+     ],
+     [
+      "wooden_watchtower",
+      85,
+      85.0
+     ],
+     [
+      "wool_spinner",
+      85,
+      85.0
+     ],
+     [
+      "brewery",
+      65,
+      65.0
+     ],
+     [
+      "militia_trainingcamp",
+      65,
+      65.0
+     ],
+     [
+      "orchard",
+      58,
+      58.0
+     ],
+     [
+      "herbalists_grove",
+      25,
+      30.4
+     ]
+    ]
+   },
+   "large_fishing_village": {
+    "cap": 8,
+    "roll": [
+     [
+      "fishing_huts",
+      100,
+      100.0
+     ],
+     [
+      "harbor",
+      100,
+      100.0
+     ],
+     [
+      "amber_collector",
+      85,
+      85.0
+     ],
+     [
+      "militia_trainingcamp",
+      75,
+      75.0
+     ],
+     [
+      "wooden_watchtower",
+      75,
+      75.0
+     ],
+     [
+      "workshop",
+      65,
+      65.0
+     ],
+     [
+      "herbalists_grove",
+      44,
+      44.0
+     ]
+    ]
+   },
+   "large_forest_fort": {
+    "cap": 5,
+    "roll": [
+     [
+      "fletchers_hut",
+      85,
+      85.0
+     ],
+     [
+      "fortified_outpost",
+      80,
+      80.0
+     ],
+     [
+      "ore_smelters",
+      75,
+      75.0
+     ],
+     [
+      "stone_watchtower",
+      70,
+      70.0
+     ],
+     [
+      "herbalists_grove",
+      65,
+      65.0
+     ],
+     [
+      "blast_furnace",
+      62,
+      80.7
+     ],
+     [
+      "hunters_cabin",
+      25,
+      56.3
+     ],
+     [
+      "lumber_camp",
+      16,
+      57.2
+     ],
+     [
+      "wheat_fields",
+      9,
+      53.8
+     ]
+    ]
+   },
+   "large_lumber_village": {
+    "cap": 6,
+    "roll": [
+     [
+      "hunters_cabin",
+      75,
+      75.0
+     ],
+     [
+      "lumber_camp",
+      75,
+      75.0
+     ],
+     [
+      "militia_trainingcamp",
+      75,
+      75.0
+     ],
+     [
+      "wooden_watchtower",
+      75,
+      75.0
+     ],
+     [
+      "fletchers_hut",
+      50,
+      50.0
+     ],
+     [
+      "leather_tanner",
+      47,
+      47.0
+     ],
+     [
+      "herbalists_grove",
+      41,
+      44.3
+     ],
+     [
+      "wheat_fields",
+      33,
+      40.7
+     ]
+    ]
+   },
+   "large_mountains_fort": {
+    "cap": 5,
+    "roll": [
+     [
+      "ore_smelters",
+      100,
+      100.0
+     ],
+     [
+      "stone_watchtower",
+      80,
+      80.0
+     ],
+     [
+      "workshop",
+      78,
+      78.0
+     ],
+     [
+      "blast_furnace",
+      75,
+      75.0
+     ],
+     [
+      "goat_herd",
+      75,
+      75.0
+     ],
+     [
+      "wheat_fields",
+      75,
+      100.0
+     ]
+    ]
+   },
+   "large_snow_fort": {
+    "cap": 5,
+    "roll": [
+     [
+      "ore_smelters",
+      100,
+      100.0
+     ],
+     [
+      "fortified_outpost",
+      80,
+      80.0
+     ],
+     [
+      "workshop",
+      80,
+      80.0
+     ],
+     [
+      "blast_furnace",
+      75,
+      75.0
+     ],
+     [
+      "stone_watchtower",
+      70,
+      70.0
+     ],
+     [
+      "trapper",
+      70,
+      100.0
+     ],
+     [
+      "hunters_cabin",
+      12,
+      50.0
+     ],
+     [
+      "fletchers_hut",
+      6,
+      42.4
+     ]
+    ]
+   },
+   "large_snow_village": {
+    "cap": 6,
+    "roll": [
+     [
+      "trapper",
+      100,
+      100.0
+     ],
+     [
+      "blast_furnace",
+      75,
+      75.0
+     ],
+     [
+      "militia_trainingcamp",
+      75,
+      75.0
+     ],
+     [
+      "ore_smelters",
+      75,
+      75.0
+     ],
+     [
+      "wooden_watchtower",
+      75,
+      75.0
+     ],
+     [
+      "hunters_cabin",
+      44,
+      44.0
+     ],
+     [
+      "surface_copper_vein",
+      34,
+      39.5
+     ]
+    ]
+   },
+   "large_steppe_fort": {
+    "cap": 5,
+    "roll": [
+     [
+      "blast_furnace",
+      100,
+      100.0
+     ],
+     [
+      "ore_smelters",
+      100,
+      100.0
+     ],
+     [
+      "fortified_outpost",
+      80,
+      80.0
+     ],
+     [
+      "stone_watchtower",
+      70,
+      70.0
+     ],
+     [
+      "fletchers_hut",
+      50,
+      50.0
+     ],
+     [
+      "workshop",
+      38,
+      52.8
+     ],
+     [
+      "goat_herd",
+      25,
+      53.0
+     ]
+    ]
+   },
+   "large_steppe_village": {
+    "cap": 6,
+    "roll": [
+     [
+      "dye_maker",
+      100,
+      100.0
+     ],
+     [
+      "winery",
+      100,
+      100.0
+     ],
+     [
+      "wooden_watchtower",
+      80,
+      80.0
+     ],
+     [
+      "militia_trainingcamp",
+      70,
+      70.0
+     ],
+     [
+      "hunters_cabin",
+      44,
+      44.0
+     ],
+     [
+      "leather_tanner",
+      34,
+      34.0
+     ],
+     [
+      "fletchers_hut",
+      25,
+      27.3
+     ]
+    ]
+   },
+   "large_swamp_village": {
+    "cap": 6,
+    "roll": [
+     [
+      "peat_pit",
+      100,
+      100.0
+     ],
+     [
+      "mushroom_grove",
+      88,
+      88.0
+     ],
+     [
+      "herbalists_grove",
+      80,
+      80.0
+     ],
+     [
+      "wooden_watchtower",
+      80,
+      80.0
+     ],
+     [
+      "militia_trainingcamp",
+      70,
+      70.0
+     ],
+     [
+      "pig_farm",
+      70,
+      70.0
+     ],
+     [
+      "workshop",
+      16,
+      22.1
+     ]
+    ]
+   },
+   "large_tundra_fort": {
+    "cap": 5,
+    "roll": [
+     [
+      "ore_smelters",
+      100,
+      100.0
+     ],
+     [
+      "fortified_outpost",
+      85,
+      85.0
+     ],
+     [
+      "pig_farm",
+      85,
+      85.0
+     ],
+     [
+      "blast_furnace",
+      75,
+      75.0
+     ],
+     [
+      "brewery",
+      65,
+      65.0
+     ],
+     [
+      "stone_watchtower",
+      65,
+      100.0
+     ],
+     [
+      "workshop",
+      25,
+      100.0
+     ]
+    ]
+   },
+   "large_tundra_village": {
+    "cap": 6,
+    "roll": [
+     [
+      "pig_farm",
+      85,
+      85.0
+     ],
+     [
+      "trapper",
+      85,
+      85.0
+     ],
+     [
+      "militia_trainingcamp",
+      80,
+      80.0
+     ],
+     [
+      "wooden_watchtower",
+      70,
+      70.0
+     ],
+     [
+      "gatherers_hut",
+      65,
+      65.0
+     ],
+     [
+      "peat_pit",
+      65,
+      65.0
+     ],
+     [
+      "blast_furnace",
+      44,
+      53.1
+     ],
+     [
+      "ore_smelters",
+      34,
+      53.3
+     ],
+     [
+      "workshop",
+      25,
+      54.2
+     ]
+    ]
+   },
+   "medium_coast_fort": {
+    "cap": 5,
+    "roll": [
+     [
+      "harbor",
+      100,
+      100.0
+     ],
+     [
+      "fishing_huts",
+      85,
+      85.0
+     ],
+     [
+      "leather_tanner",
+      80,
+      80.0
+     ],
+     [
+      "surface_iron_vein",
+      70,
+      70.0
+     ],
+     [
+      "workshop",
+      65,
+      65.0
+     ],
+     [
+      "stone_watchtower",
+      38,
+      55.0
+     ],
+     [
+      "fortified_outpost",
+      25,
+      55.1
+     ]
+    ]
+   },
+   "medium_farm_fort": {
+    "cap": 4,
+    "roll": [
+     [
+      "fortified_outpost",
+      80,
+      80.0
+     ],
+     [
+      "wheat_fields",
+      80,
+      80.0
+     ],
+     [
+      "orchard",
+      70,
+      70.0
+     ],
+     [
+      "stone_watchtower",
+      70,
+      70.0
+     ],
+     [
+      "ore_smelters",
+      38,
+      55.4
+     ],
+     [
+      "blast_furnace",
+      25,
+      55.5
+     ],
+     [
+      "herbalists_grove",
+      16,
+      57.1
+     ]
+    ]
+   },
+   "medium_farming_village": {
+    "cap": 4,
+    "roll": [
+     [
+      "wheat_fields",
+      100,
+      100.0
+     ],
+     [
+      "wool_spinner",
+      91,
+      91.0
+     ],
+     [
+      "brewery",
+      65,
+      65.0
+     ],
+     [
+      "orchard",
+      38,
+      38.0
+     ],
+     [
+      "wooden_watchtower",
+      16,
+      20.6
+     ]
+    ]
+   },
+   "medium_fishing_village": {
+    "cap": 5,
+    "roll": [
+     [
+      "amber_collector",
+      100,
+      100.0
+     ],
+     [
+      "fishing_huts",
+      100,
+      100.0
+     ],
+     [
+      "harbor",
+      100,
+      100.0
+     ],
+     [
+      "workshop",
+      38,
+      38.0
+     ],
+     [
+      "herbalists_grove",
+      25,
+      25.0
+     ],
+     [
+      "wooden_watchtower",
+      16,
+      17.7
+     ]
+    ]
+   },
+   "medium_forest_fort": {
+    "cap": 4,
+    "roll": [
+     [
+      "stone_watchtower",
+      85,
+      85.0
+     ],
+     [
+      "fletchers_hut",
+      75,
+      75.0
+     ],
+     [
+      "leather_tanner",
+      75,
+      75.0
+     ],
+     [
+      "fortified_outpost",
+      65,
+      65.0
+     ],
+     [
+      "hunters_cabin",
+      38,
+      55.1
+     ],
+     [
+      "wheat_fields",
+      25,
+      55.3
+     ]
+    ]
+   },
+   "medium_lumber_village": {
+    "cap": 4,
+    "roll": [
+     [
+      "fletchers_hut",
+      75,
+      75.0
+     ],
+     [
+      "hunters_cabin",
+      75,
+      75.0
+     ],
+     [
+      "leather_tanner",
+      75,
+      75.0
+     ],
+     [
+      "lumber_camp",
+      69,
+      69.0
+     ],
+     [
+      "herbalists_grove",
+      25,
+      35.3
+     ],
+     [
+      "wooden_watchtower",
+      16,
+      28.6
+     ],
+     [
+      "wheat_fields",
+      9,
+      19.6
+     ]
+    ]
+   },
+   "medium_mining_village": {
+    "cap": 4,
+    "roll": [
+     [
+      "salt_mine",
+      80,
+      80.0
+     ],
+     [
+      "goat_herd",
+      75,
+      75.0
+     ],
+     [
+      "wheat_fields",
+      75,
+      75.0
+     ],
+     [
+      "gem_mine",
+      70,
+      70.0
+     ],
+     [
+      "workshop",
+      38,
+      55.5
+     ],
+     [
+      "wooden_watchtower",
+      25,
+      55.6
+     ]
+    ]
+   },
+   "medium_mountains_fort": {
+    "cap": 4,
+    "roll": [
+     [
+      "goat_herd",
+      75,
+      75.0
+     ],
+     [
+      "stone_watchtower",
+      75,
+      75.0
+     ],
+     [
+      "wheat_fields",
+      75,
+      75.0
+     ],
+     [
+      "workshop",
+      75,
+      75.0
+     ],
+     [
+      "ore_smelters",
+      38,
+      55.6
+     ],
+     [
+      "blast_furnace",
+      25,
+      55.7
+     ],
+     [
+      "salt_mine",
+      16,
+      57.2
+     ]
+    ]
+   },
+   "medium_snow_fort": {
+    "cap": 4,
+    "roll": [
+     [
+      "stone_watchtower",
+      85,
+      85.0
+     ],
+     [
+      "blast_furnace",
+      75,
+      75.0
+     ],
+     [
+      "ore_smelters",
+      75,
+      75.0
+     ],
+     [
+      "fortified_outpost",
+      65,
+      65.0
+     ],
+     [
+      "hunters_cabin",
+      38,
+      55.1
+     ],
+     [
+      "trapper",
+      25,
+      55.3
+     ],
+     [
+      "workshop",
+      16,
+      56.9
+     ]
+    ]
+   },
+   "medium_snow_village": {
+    "cap": 4,
+    "roll": [
+     [
+      "trapper",
+      100,
+      100.0
+     ],
+     [
+      "leather_tanner",
+      75,
+      75.0
+     ],
+     [
+      "surface_iron_vein",
+      75,
+      75.0
+     ],
+     [
+      "surface_copper_vein",
+      38,
+      38.0
+     ],
+     [
+      "wooden_watchtower",
+      25,
+      31.8
+     ]
+    ]
+   },
+   "medium_steppe_fort": {
+    "cap": 4,
+    "roll": [
+     [
+      "stone_watchtower",
+      85,
+      85.0
+     ],
+     [
+      "blast_furnace",
+      75,
+      75.0
+     ],
+     [
+      "ore_smelters",
+      75,
+      75.0
+     ],
+     [
+      "fortified_outpost",
+      65,
+      65.0
+     ],
+     [
+      "fletchers_hut",
+      38,
+      55.1
+     ],
+     [
+      "workshop",
+      25,
+      55.3
+     ],
+     [
+      "goat_herd",
+      16,
+      56.9
+     ]
+    ]
+   },
+   "medium_steppe_village": {
+    "cap": 4,
+    "roll": [
+     [
+      "dye_maker",
+      100,
+      100.0
+     ],
+     [
+      "winery",
+      85,
+      85.0
+     ],
+     [
+      "hunters_cabin",
+      65,
+      65.0
+     ],
+     [
+      "gatherers_hut",
+      38,
+      38.0
+     ],
+     [
+      "fletchers_hut",
+      25,
+      31.6
+     ],
+     [
+      "wooden_watchtower",
+      16,
+      25.2
+     ]
+    ]
+   },
+   "medium_swamp_fort": {
+    "cap": 4,
+    "roll": [
+     [
+      "stone_watchtower",
+      85,
+      85.0
+     ],
+     [
+      "pig_farm",
+      80,
+      80.0
+     ],
+     [
+      "mushroom_grove",
+      70,
+      70.0
+     ],
+     [
+      "fortified_outpost",
+      65,
+      65.0
+     ],
+     [
+      "leather_tanner",
+      38,
+      55.0
+     ],
+     [
+      "herbalists_grove",
+      25,
+      55.1
+     ],
+     [
+      "workshop",
+      16,
+      56.8
+     ]
+    ]
+   },
+   "medium_swamp_village": {
+    "cap": 4,
+    "roll": [
+     [
+      "peat_pit",
+      100,
+      100.0
+     ],
+     [
+      "herbalists_grove",
+      85,
+      85.0
+     ],
+     [
+      "pig_farm",
+      65,
+      65.0
+     ],
+     [
+      "mushroom_grove",
+      50,
+      50.0
+     ],
+     [
+      "wooden_watchtower",
+      17,
+      23.5
+     ]
+    ]
+   },
+   "medium_tundra_fort": {
+    "cap": 4,
+    "roll": [
+     [
+      "stone_watchtower",
+      85,
+      85.0
+     ],
+     [
+      "blast_furnace",
+      75,
+      75.0
+     ],
+     [
+      "ore_smelters",
+      75,
+      75.0
+     ],
+     [
+      "fortified_outpost",
+      65,
+      65.0
+     ],
+     [
+      "pig_farm",
+      38,
+      55.1
+     ],
+     [
+      "brewery",
+      25,
+      55.3
+     ],
+     [
+      "workshop",
+      16,
+      56.9
+     ],
+     [
+      "herbalists_grove",
+      9,
+      54.5
+     ]
+    ]
+   },
+   "medium_tundra_village": {
+    "cap": 4,
+    "roll": [
+     [
+      "pig_farm",
+      85,
+      85.0
+     ],
+     [
+      "trapper",
+      85,
+      85.0
+     ],
+     [
+      "gatherers_hut",
+      65,
+      65.0
+     ],
+     [
+      "peat_pit",
+      65,
+      65.0
+     ],
+     [
+      "surface_iron_vein",
+      38,
+      54.7
+     ],
+     [
+      "leather_tanner",
+      25,
+      54.8
+     ],
+     [
+      "herbalists_grove",
+      16,
+      56.5
+     ],
+     [
+      "wooden_watchtower",
+      9,
+      54.2
+     ]
+    ]
+   },
+   "small_coast_fort": {
+    "cap": 4,
+    "roll": [
+     [
+      "fishing_huts",
+      100,
+      100.0
+     ],
+     [
+      "harbor",
+      100,
+      100.0
+     ],
+     [
+      "leather_tanner",
+      50,
+      50.0
+     ],
+     [
+      "wooden_watchtower",
+      50,
+      50.0
+     ]
+    ]
+   },
+   "small_farm_fort": {
+    "cap": 3,
+    "roll": [
+     [
+      "orchard",
+      75,
+      75.0
+     ],
+     [
+      "wheat_fields",
+      75,
+      75.0
+     ],
+     [
+      "surface_iron_vein",
+      50,
+      50.0
+     ],
+     [
+      "leather_tanner",
+      38,
+      52.9
+     ],
+     [
+      "wooden_watchtower",
+      25,
+      53.1
+     ]
+    ]
+   },
+   "small_farming_village": {
+    "cap": 3,
+    "roll": [
+     [
+      "wheat_fields",
+      100,
+      100.0
+     ],
+     [
+      "orchard",
+      50,
+      50.0
+     ],
+     [
+      "wool_spinner",
+      38,
+      38.0
+     ],
+     [
+      "herbalists_grove",
+      25,
+      30.9
+     ]
+    ]
+   },
+   "small_fishing_village": {
+    "cap": 4,
+    "roll": [
+     [
+      "fishing_huts",
+      100,
+      100.0
+     ],
+     [
+      "harbor",
+      100,
+      100.0
+     ],
+     [
+      "amber_collector",
+      50,
+      50.0
+     ],
+     [
+      "herbalists_grove",
+      50,
+      50.0
+     ]
+    ]
+   },
+   "small_forest_fort": {
+    "cap": 3,
+    "roll": [
+     [
+      "gatherers_hut",
+      75,
+      75.0
+     ],
+     [
+      "hunters_cabin",
+      75,
+      75.0
+     ],
+     [
+      "fletchers_hut",
+      50,
+      50.0
+     ],
+     [
+      "leather_tanner",
+      38,
+      52.9
+     ],
+     [
+      "wooden_watchtower",
+      25,
+      53.1
+     ]
+    ]
+   },
+   "small_lumber_village": {
+    "cap": 3,
+    "roll": [
+     [
+      "lumber_camp",
+      100,
+      100.0
+     ],
+     [
+      "gatherers_hut",
+      75,
+      75.0
+     ],
+     [
+      "hunters_cabin",
+      75,
+      75.0
+     ],
+     [
+      "herbalists_grove",
+      25,
+      57.1
+     ]
+    ]
+   },
+   "small_mining_village": {
+    "cap": 3,
+    "roll": [
+     [
+      "goat_herd",
+      75,
+      75.0
+     ],
+     [
+      "wheat_fields",
+      75,
+      75.0
+     ],
+     [
+      "surface_copper_vein",
+      50,
+      50.0
+     ],
+     [
+      "surface_iron_vein",
+      38,
+      52.9
+     ],
+     [
+      "salt_mine",
+      25,
+      53.1
+     ]
+    ]
+   },
+   "small_mountains_fort": {
+    "cap": 3,
+    "roll": [
+     [
+      "goat_herd",
+      75,
+      75.0
+     ],
+     [
+      "wheat_fields",
+      75,
+      75.0
+     ],
+     [
+      "ore_smelters",
+      50,
+      50.0
+     ],
+     [
+      "blast_furnace",
+      38,
+      52.9
+     ],
+     [
+      "wooden_watchtower",
+      25,
+      53.1
+     ]
+    ]
+   },
+   "small_snow_fort": {
+    "cap": 3,
+    "roll": [
+     [
+      "gatherers_hut",
+      75,
+      75.0
+     ],
+     [
+      "hunters_cabin",
+      75,
+      75.0
+     ],
+     [
+      "surface_iron_vein",
+      50,
+      50.0
+     ],
+     [
+      "leather_tanner",
+      38,
+      52.9
+     ],
+     [
+      "wooden_watchtower",
+      25,
+      53.1
+     ]
+    ]
+   },
+   "small_snow_village": {
+    "cap": 3,
+    "roll": [
+     [
+      "gatherers_hut",
+      75,
+      75.0
+     ],
+     [
+      "hunters_cabin",
+      75,
+      75.0
+     ],
+     [
+      "trapper",
+      50,
+      50.0
+     ],
+     [
+      "leather_tanner",
+      38,
+      52.9
+     ],
+     [
+      "wooden_watchtower",
+      25,
+      53.1
+     ]
+    ]
+   },
+   "small_steppe_fort": {
+    "cap": 3,
+    "roll": [
+     [
+      "beekeeper",
+      75,
+      75.0
+     ],
+     [
+      "gatherers_hut",
+      75,
+      75.0
+     ],
+     [
+      "fletchers_hut",
+      50,
+      50.0
+     ],
+     [
+      "leather_tanner",
+      38,
+      52.9
+     ],
+     [
+      "wooden_watchtower",
+      25,
+      53.1
+     ]
+    ]
+   },
+   "small_steppe_village": {
+    "cap": 3,
+    "roll": [
+     [
+      "beekeeper",
+      75,
+      75.0
+     ],
+     [
+      "winery",
+      75,
+      75.0
+     ],
+     [
+      "dye_maker",
+      50,
+      50.0
+     ],
+     [
+      "fletchers_hut",
+      38,
+      52.9
+     ],
+     [
+      "goat_herd",
+      25,
+      53.1
+     ]
+    ]
+   },
+   "small_swamp_fort": {
+    "cap": 3,
+    "roll": [
+     [
+      "gatherers_hut",
+      75,
+      75.0
+     ],
+     [
+      "mushroom_grove",
+      75,
+      75.0
+     ],
+     [
+      "leather_tanner",
+      50,
+      50.0
+     ],
+     [
+      "herbalists_grove",
+      38,
+      52.9
+     ],
+     [
+      "wooden_watchtower",
+      25,
+      53.1
+     ]
+    ]
+   },
+   "small_swamp_village": {
+    "cap": 3,
+    "roll": [
+     [
+      "peat_pit",
+      100,
+      100.0
+     ],
+     [
+      "mushroom_grove",
+      75,
+      75.0
+     ],
+     [
+      "pig_farm",
+      75,
+      75.0
+     ],
+     [
+      "herbalists_grove",
+      12,
+      27.4
+     ]
+    ]
+   },
+   "small_tundra_fort": {
+    "cap": 3,
+    "roll": [
+     [
+      "gatherers_hut",
+      75,
+      75.0
+     ],
+     [
+      "pig_farm",
+      75,
+      75.0
+     ],
+     [
+      "surface_iron_vein",
+      50,
+      50.0
+     ],
+     [
+      "leather_tanner",
+      38,
+      52.9
+     ],
+     [
+      "wooden_watchtower",
+      25,
+      53.1
+     ]
+    ]
+   },
+   "small_tundra_village": {
+    "cap": 3,
+    "roll": [
+     [
+      "pig_farm",
+      75,
+      75.0
+     ],
+     [
+      "trapper",
+      75,
+      75.0
+     ],
+     [
+      "surface_iron_vein",
+      50,
+      50.0
+     ],
+     [
+      "herbalists_grove",
+      38,
+      52.9
+     ]
+    ]
+   }
+  }
  }
 }

@@ -92,14 +92,14 @@
   },
   "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz bb_all/0827_Game Guide.txt",
   "quote": "Level 1 (small): 95%",
-  "why": "rule 265(b), his: 'a small place pays less'. Battle Brothers' base multiplier by settlement level, the same page: small 95%, medium 102%, large 110%; ours camp, town, fortress (engine/bohemia_towns.js). It moves everything the stall charges and pays, so 'they pay half' is half of what THIS stall charges. Battle Brothers adds 3% an attached location on top; our places have none yet, so none"
+  "why": "rule 265(b), his: 'a small place pays less'. Battle Brothers' base multiplier by settlement level, the same page: small 95%, medium 102%, large 110%; ours camp, town, fortress (engine/bohemia_towns.js). It moves everything the stall charges and pays, so 'they pay half' is half of what THIS stall charges. Battle Brothers adds 3% an attached location on top; ours from 12/4 (attached_add, WORLD 24's roll)"
  },
  "attached_add": {
   "value": 0.03,
   "unit": "added to the town's size multiplier for each attached place it keeps working (a watchtower, a workshop, a farm outside the walls)",
   "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz bb_all/0827_Game Guide.txt",
   "quote": "To that value is added the number of attached locations \u00d7 3%. This number ranges from 3 to 8 (9-24%). It is therefore best to buy in small villages with few attached locations and sell in large developed cities.",
-  "why": "ECONOMY SIX 12/1, rule 503(d) (WORLD builds each town's mix with ECONOMY's prices): a town that keeps more working around it is busier and dearer, both ways, on everything it sells and buys (engine/bohemia_stall_prices.js townMult). NO TOWN OF OURS HAS AN ATTACHED PLACE YET (WORLD 19's record: 'not rolled yet'), so this adds nothing today; the town screen counts S.place.attached (each {id, active}) the day WORLD rolls them",
+  "why": "ECONOMY SIX 12/1, rule 503(d) (WORLD builds each town's mix with ECONOMY's prices): a town that keeps more working around it is busier and dearer, both ways, on everything it sells and buys (engine/bohemia_stall_prices.js townMult). ROLLED FROM 12/4 (WORLD 24: town_mix.json attached, engine/bohemia_town_mix.js attached, handed in as place.attached, each {id, active, name}); the town screen counts the working ones (a burned one adds nothing)",
   "draft": true
  },
  "shop_restock": {

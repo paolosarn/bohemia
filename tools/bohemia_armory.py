@@ -352,6 +352,7 @@ def main(mode, part=None):
     for r in W['rows']:
         if 'armory' in r: continue
         if r['id'] in odds: r['shop'] = {'at': odds[r['id']]['at'], 'rolls': list(odds[r['id']]['rolls']), 'source': 'armory.json shop_odds (ARMORY 4): ' + odds[r['id']]['why']}
+        if r['id'] in odds and odds[r['id']].get('beside'): r['shop']['beside'] = dict(odds[r['id']]['beside'])   # WORLD 24 12/4: a roll more for each place working beside the town (the ore smelter's R 45)
         else: r.pop('shop', None)
     miss = [k for k in odds if k not in wid]
     if miss: print('ARMORY: REFUSED\n  shop_odds names no row: ' + ', '.join(miss)); return 1

@@ -43,6 +43,14 @@
   function since(F, kind, name, lastDay, day) { if (lastDay == null || !(lastDay >= 0)) return false;   /* null >= 0 is true in JS: never been is never fresh */ return period(F, kind, name, day) > period(F, kind, name, lastDay); }
   /* the men for hire by the town's size, plus one per attached place */
   function men(F, tier, attached) { var m = (F.men || {})[tier]; return (m != null ? m : (F.men || {}).town || 5) + ((attached | 0) * (F.men_per_attached | 0)); }
+  /* THE PLACES BESIDE A TOWN (WORLD 24 12/4, rule 504(a)): Battle Brothers keeps a minimum (the size's men) and a maximum (that plus one
+     per working attached place, engine/bohemia_town_mix.js attached); the men at the hall each refill are rolled between the two, evenly,
+     on the town's own refill (the same roll all of a refill's days). No working place: the size's men, as before */
+  function menRoll(F, tier, attached, name, day) {
+    var lo = men(F, tier, 0), hi = men(F, tier, attached); if (hi <= lo) return lo;
+    var u = seed().rng(seed().hash('menroll:' + String(name || '') + ':' + period(F, 'men', name, day)))();   /* the seed's own stream: a bare hash's top bits barely move between neighbouring refills (measured 7 to 11 men: 2, 86, 22, 28, 62 in 200) */
+    return lo + Math.min(hi - lo, Math.floor(u * (hi - lo + 1)));
+  }
   /* his words for when (draft:true): 'TODAY' never happens (a refill is always after the day it is read), 'TOMORROW', 'DAY 7' */
   function when(nextDay, day) { return nextDay - day <= 1 ? 'TOMORROW' : 'DAY ' + nextDay; }
 
@@ -135,7 +143,7 @@
   }
   function say(key, m) { var W = jobsCfg().words || JOBS_DEF.words, s = W[key] || JOBS_DEF.words[key] || ''; return s.replace('{t}', words(m)); }
 
-  var API = { daysOf: daysOf, phase: phase, period: period, next: next, since: since, men: men, when: when, of: of,
+  var API = { daysOf: daysOf, phase: phase, period: period, next: next, since: since, men: men, menRoll: menRoll, when: when, of: of,
     JOBS_DEF: JOBS_DEF, KEY: KEY, jobsWin: jobsWin, jobsTurnsIn: jobsTurnsIn, now: now, took: took, untake: untake, shut: shut, reset: reset,
     cooldown: cooldown, words: words, say: say, campaign: campaign };
   if (HASREQ) module.exports = API;

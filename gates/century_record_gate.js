@@ -235,9 +235,11 @@ ok('A9 changing what a building holds does NOT rewrite what the family already b
   const card = await page.evaluate(() => {
     const el = document.getElementById('daycardIn');
     return el ? (el.textContent || '') : ''; });
-  ok('B5 the reckoning names the generation\'s tally ("'
-     + (card.match(/this generation:[^<]*?(up|down)[^<]*/) || ['NOT ON THE CARD'])[0].trim()
-     + '")', /this generation: /.test(card));
+  /* RE-AIMED by WORLD 24 12/4 (VAMILY rule 510, ONE ACT, Paolo 12/4: 'Everything will be in one act'; EYES 4's record s6): there is
+     no next generation, so the card counts the whole game's tally in his words, 'since you came' */
+  ok('B5 the reckoning names the game\'s tally ("'
+     + (card.match(/since you came:[^<]*?(up|down)[^<]*/) || ['NOT ON THE CARD'])[0].trim()
+     + '")', /since you came: /.test(card) && !/this generation: /.test(card));
 
   ok('B6 nothing threw on the walked surface' + (errs.length ? ' -> ' + errs[0] : ''),
      errs.length === 0);

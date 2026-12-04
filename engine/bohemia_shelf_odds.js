@@ -35,13 +35,22 @@
   function stocked(R, u) { return Math.floor(u * 101) >= R; }
 
   /* the rows a shop ('smith' or 'armourer') deals by their own rolls this delivery; rnd the shelf's seeded stream (per place and
-     delivery), so a visit reads the same shelf until the next delivery. A row with two rolls (a smelter's) is on it if either comes. */
-  function rare(rows, at, rnd) {
+     delivery), so a visit reads the same shelf until the next delivery. A row with two rolls (a smelter's) is on it if either comes.
+     WORLD 24 12/4 (Battle Brothers' attached_location/ore_smelters_location.nut: the smelter beside a town adds the greatsword a second
+     roll at R 45): a row's 'beside' rolls once more for each such place working beside the town (place.attached, WORLD's roll,
+     engine/bohemia_town_mix.js attached); a place the map did not roll (no place, his own place, the bench) has none */
+  function beside(r, place) {
+    var B = r.shop.beside, A = place && Array.isArray(place.attached) && place.mixFor === place.name ? place.attached : null, out = [];
+    if (!B || !A) return out;
+    A.forEach(function (a) { if (a && a.active !== false && B[a.id] != null) out.push(B[a.id]); });
+    return out;
+  }
+  function rare(rows, at, rnd, place) {
     var out = [];
     (rows || []).forEach(function (r) {
       if (!own(r) || r.shop.at !== at) return;
-      var hit = false;
-      for (var i = 0; i < r.shop.rolls.length; i++) if (stocked(r.shop.rolls[i], rnd())) hit = true;
+      var hit = false, rolls = r.shop.rolls.concat(beside(r, place));
+      for (var i = 0; i < rolls.length; i++) if (stocked(rolls[i], rnd())) hit = true;
       if (hit) out.push(r);
     });
     return out;
@@ -71,7 +80,7 @@
     return out;
   }
 
-  var API = { trades: trades, own: own, stocked: stocked, rare: rare, chance: chance, dogs: dogs };
+  var API = { trades: trades, own: own, stocked: stocked, rare: rare, beside: beside, chance: chance, dogs: dogs };
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
   root.BohemiaShelfOdds = API;
 })(typeof window !== 'undefined' ? window : (typeof globalThis !== 'undefined' ? globalThis : this));

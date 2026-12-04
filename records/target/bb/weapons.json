@@ -1193,7 +1193,10 @@
     "rolls": [
      60
     ],
-    "source": "armory.json shop_odds (ARMORY 4): Battle Brothers' weaponsmith: {R = 60, P = 1.0, S = \"weapons/greatsword\"} (weaponsmith_building.nut onUpdateShopList), stocked when rand(0, 100) >= 60 (building.nut fillStash): about 4 deliveries in 10 at a shop that sells weapons, never at the market or the armourer; bb_all/0908_Greatsword.txt 'Can be bought from a Weaponsmith. Ore Smelters increase availability. Can be looted from Brigand Leader, Hedge Knight, Zweihander.'"
+    "source": "armory.json shop_odds (ARMORY 4): Battle Brothers' weaponsmith: {R = 60, P = 1.0, S = \"weapons/greatsword\"} (weaponsmith_building.nut onUpdateShopList), stocked when rand(0, 100) >= 60 (building.nut fillStash): about 4 deliveries in 10 at a shop that sells weapons, never at the market or the armourer; bb_all/0908_Greatsword.txt 'Can be bought from a Weaponsmith. Ore Smelters increase availability. Can be looted from Brigand Leader, Hedge Knight, Zweihander.'",
+    "beside": {
+     "ore_smelters": 45
+    }
    }
   },
   {

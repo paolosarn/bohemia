@@ -10306,6 +10306,15 @@ GATES = [
      "words ('one battery', 'just you'). S1 to S4 static; on the demo (the stranger's game) P1 the thumb 100 in 100 (PLANTED: the old block-distance less), P2 "
      "shut with its sign, steel not planks, a red X (PLANTED: the planks read as planks), P3 every landing's water at the map's own zoom and 2.6 (PLANTED: the "
      "flood off), P4 nothing threw. About 3 min", True),
+    ('THE PLACES BESIDE A TOWN', ['node', 'gates/the_places_beside_a_town_gate.js'],
+     "WORLD 24 gate, 12/4 (WORLD 22's NEXT (1) and (2); VAMILY rules 503, 504(a), 499(h), 495(b), 433, 510). Battle Brothers' attached locations: the "
+     "small places outside a town (a watchtower, a smelter, a pig farm), rolled once a game to each file's cap from the record's s5 (town_mix.json "
+     "attached, engine/bohemia_town_mix.js attached); each working one is one more man at the hall (rolled between the size's and that, "
+     "engine/bohemia_town_clock.js menRoll), +3% on the prices (ECONOMY's attached_add), the smelter's greatsword roll (engine/bohemia_shelf_odds.js); the "
+     "keeper names them, his map's held finger lists them; a finger on a SHUT shop: a neighbour says where the nearest open one is (the map's "
+     "townMixNear). S1 the data; S2 the roll within 1.5 points, never past the cap, 8% start burned, the dog's watch the same roll; S3 the men; S4 the "
+     "price and the shelf; S5 the wiring; S6 one act's day card; on the demo (the stranger's game) P1 three towns' halls and keepers and the held finger, "
+     "P2 a real finger on a shut shop (PLANTED: an open door opens), P3 the bench hands none, P4 nothing threw. About 3 min", True),
     ('THE JOBS RUN OUT', ['node', 'gates/the_jobs_run_out_gate.js'],
      "JOBS 3 gate, 12/1 (VAMILY rule 504 (d), with (a), Paolo 12/1: 'make it clear to the player that it takes a certain amount of time for quests to "
      "recharge' and 'in Battle Brothers there's 2 or 3 jobs max before you can't get any more jobs, or I guess you could camp there for like 3 days'). "

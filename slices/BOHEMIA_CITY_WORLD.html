@@ -42449,6 +42449,30 @@ function townMixShops(name){ if (!townMixOpen(name)) return null; var e = townMi
 /* CAMP FIVE 12/4 (rule 499(f)(h), the dog sold): the watch beside the place, its stone watchtower or fortified outpost among them (the
    roll's posts, engine/bohemia_town_mix.js): a market under a watch sells the war dog (engine/bohemia_shelf_odds.js dogs) */
 function townMixPosts(name){ if (!townMixOpen(name)) return null; var e = townMixAll()[name]; return (e.posts || []).slice(); }
+/* WORLD 24 12/4 (WORLD 22's NEXT (1), rules 503, 504(a), 499(h)): the small places Battle Brothers builds outside a town (a watchtower, a
+   smelter, a pig farm), rolled with the mix once a game (engine/bohemia_town_mix.js attached): [{id, active}]. The town screen counts the
+   working ones for its hall (one more man each) and its prices (ECONOMY SIX's +3% each), and its keeper names them; the bench (fog off)
+   hands none, as it hands no mix */
+/* WORLD 24 12/4 (WORLD 22's NEXT (2); rules 503(c) 'worth the trip', 433 a detail when he taps): for each shop a town did not roll, the
+   nearest town that has it, as a local would know it (the valley's own roll, never his luck), with the road's hours on rough going (the
+   map's MIN_PER_CELL x FN a block), the way it lies, and whether he has been there (his map's memory). The town screen's neighbour says
+   it when he taps the shut shop. { smith: { name, hours, dir, been }, ... }; null on the bench and for a place the map did not roll */
+var NEAR_SHOP = { smith: ['smith', 'arms'], armourer: ['armourer', 'arms'], arms: ['arms', 'smith', 'armourer'], bar: ['bar'], barber: ['barber'], clinic: ['clinic'] };
+function townMixNear(name){
+  var here = townMixOpen(name); if (!here) return null;
+  var A = townMixAll(), bs = null; try { bs = ctBases(); } catch (_e) { bs = null; } var me = bs && bs[name]; if (!A || !me) return null;
+  var per = 10; try { per = (typeof MIN_PER_CELL === 'number' ? MIN_PER_CELL : 0.084) * (typeof FN === 'number' ? FN : 128); } catch (_e) {}
+  var V = {}; try { V = (window.BohemiaHisMap && BohemiaHisMap.state() && BohemiaHisMap.state().visited) || {}; } catch (_e) {}
+  var DIRS = ['east', 'south-east', 'south', 'south-west', 'west', 'north-west', 'north', 'north-east'], out = {};
+  Object.keys(NEAR_SHOP).forEach(function (k) {
+    if (here.indexOf(k) >= 0) return; var best = null, bd = Infinity;
+    for (var n in A) { if (n === name || !bs[n] || !A[n].open.some(function (o) { return NEAR_SHOP[k].indexOf(o) >= 0; })) continue;
+      var dx = (bs[n].x | 0) - (me.x | 0), dy = (bs[n].y | 0) - (me.y | 0), d = Math.sqrt(dx * dx + dy * dy); if (d < bd) { bd = d; best = { n: n, dx: dx, dy: dy }; } }
+    out[k] = best ? { name: best.n, hours: Math.round(bd * per / 6) / 10, dir: DIRS[((Math.round(Math.atan2(best.dy, best.dx) / (Math.PI / 4)) % 8) + 8) % 8], been: !!V[best.n] } : null; });
+  return out;
+}
+function townMixAttached(name){ if (!townMixOpen(name)) return null; var e = townMixAll()[name], W = BohemiaTownMix.attachedWords(TOWN_MIX.data, e.attached || []);   /* his words from the one file (town_mix.json attached.words) */
+  return (e.attached || []).map(function (a, i) { return { id: a.id, active: a.active !== false, name: W[i] }; }); }
 function loopTownAt(x, y, r){
   var bs = null; try{ bs = (typeof ctBases === 'function') ? ctBases() : null; }catch(_e){}
   if(!bs) return null;
@@ -42472,10 +42496,10 @@ function loopPostOpen(){
   var t = LOOP.open; if(!t || !LOOP.frame || !LOOP.ready) return;
   if(t.camp){ campPost(); return; }   /* __THE_CAMP__ (RUN TWO): the same screen, your own camp */
   var dist = null; try{ var c = om.at(t.x, t.y); dist = c && c.district; }catch(_e){}
-  try{ var __mx = townMixOpen(t.name); if(__mx && window.BohemiaHisMap && BohemiaHisMap.shopsSeen) BohemiaHisMap.shopsSeen(t.name, __mx, [t.x, t.y]); }catch(_e){}   /* WORLD 19 (rule 503): his map remembers what this town had */
+  try{ var __mx = townMixOpen(t.name); if(__mx && window.BohemiaHisMap && BohemiaHisMap.shopsSeen) BohemiaHisMap.shopsSeen(t.name, __mx, [t.x, t.y], townMixAttached(t.name)); }catch(_e){}   /* WORLD 19 (rule 503): his map remembers what this town had; WORLD 24: and the places beside it */
   try{ if(window.BohemiaHisMap && BohemiaHisMap.visitedSeen) BohemiaHisMap.visitedSeen(t.name, loopDay(), [t.x, t.y]); }catch(_e){}   /* WORLD 19 (rule 504(a)): the day he was here, for what comes in since */
   try{ LOOP.frame.contentWindow.postMessage({ type: 'BOHEMIA_SETTLEMENT_OPEN',
-    place: { name: t.name, tier: t.tier, district: dist || 'commercial', block: [t.x, t.y], mix: townMixOpen(t.name), shops: townMixShops(t.name), mixFor: t.name, posts: townMixPosts(t.name) },   /* WORLD 19 (rule 503): its own shops (mix: the doors it opens; shops: all it rolled) */
+    place: { name: t.name, tier: t.tier, district: dist || 'commercial', block: [t.x, t.y], mix: townMixOpen(t.name), shops: townMixShops(t.name), mixFor: t.name, posts: townMixPosts(t.name), attached: townMixAttached(t.name), near: townMixNear(t.name) },   /* WORLD 19 (rule 503): its own shops (mix: the doors it opens; shops: all it rolled) */
     batteries: loopBats(), contracts: LOOP.held.map(function(c){ return c.id; }), hired: {},
     /* WORLD [eyes: a done job comes back] (EYES line 114, k24: 'Bring the Salcedo family home' paid, and the same board offered it again
        at once): every job he finished, so the town's board never offers a deed already done (the phone already skips them) */
@@ -69554,7 +69578,7 @@ function showReckoning(){
     if(_ct&&(_ct.built||_ct.demolished)){
       var _up=_ct.built===1?'one building up':(_ct.built+' buildings up');
       var _dn=_ct.demolished?(', '+(_ct.demolished===1?'one down':(_ct.demolished+' down'))):'';
-      h+='<li>this generation: '+esc(_up+_dn)+'</li>'; } }        /* draft:true */
+      h+='<li>since you came: '+esc(_up+_dn)+'</li>'; } }        /* draft:true */   /* WORLD 24 12/4 (rule 510, ONE ACT; EYES 4's record s6, ask row 867): there is no next generation to count against, so the tally is the whole game's, said as his */
   /* __CENTURY_STAYED__ -- AND SOME PEOPLE, DEPENDING ON HOW MANY YEARS PASSED.
      Paolo 9/7, ruling the century rule: "buildings, and some people depending on
      how many years passed." The line above has counted buildings since it was

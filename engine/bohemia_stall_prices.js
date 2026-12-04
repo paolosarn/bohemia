@@ -48,7 +48,7 @@
      THE TOWN'S OWN MULTIPLIER, on everything it sells and buys: Battle Brothers' Game Guide (bb_all/0827): 'The base price multiplier
      is defined by the settlement level: small 95%, medium 102%, large 110%. To that value is added the number of attached locations x
      3%' (the standing is added to or taken from that same base; the situations multiply the result). ctx.attached is how many attached
-     places the town keeps working (none are rolled yet: WORLD's; 0 adds nothing). Every price in this file reads it. */
+     places the town keeps working (WORLD 24 12/4 rolls them, engine/bohemia_town_mix.js attached, the town screen counts the working ones; 0 adds nothing). Every price in this file reads it. */
   function townMult(file, ctx) {
     ctx = ctx || {};
     return sizeOf(file, ctx.tier) + num(file && file.attached_add, 0) * Math.max(0, ctx.attached | 0);

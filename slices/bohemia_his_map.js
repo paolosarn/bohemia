@@ -571,9 +571,12 @@
      Battle Brothers shows a known town's buildings over it, Valheim's map fills in where you have been): the map tells this file what a
      town opened when he walked in (open: the town screen's stations, engine/bohemia_town_mix.js), and a held finger on that town says it
      (rule 433: a detail when he asks for it, never at rest) */
-  function shopsSeen(place, open, at) {
+  function shopsSeen(place, open, at, beside) {
     if (!S || !place || !Array.isArray(open)) return false;
     S.shops[place] = { open: open.slice(), at: Array.isArray(at) ? [at[0] | 0, at[1] | 0] : null, day: day() };
+    /* WORLD 24 12/4 (rules 503, 433; Battle Brothers' settlement tooltip lists its attached locations): the places beside the town he
+       saw, [{ name, active }] (the map's townMixAttached), kept with what it had */
+    if (Array.isArray(beside)) S.shops[place].beside = beside.map(function (a) { return { name: String(a.name || a.id || ''), active: a.active !== false }; });
     save(); return true;
   }
   /* (7) THE ROUND OF THE TOWNS (WORLD 19, 12/1, rule 504(a)): the day he was last in a town, so the map can say what came in since */
@@ -592,10 +595,16 @@
   }
   function shopsAt(x, y, town) {
     if (!S || !S.shops) return null;
-    if (town) { var e0 = S.shops[town]; return e0 && e0.at ? { name: String(town), open: e0.open, day: e0.day } : null; }
+    if (town) { var e0 = S.shops[town]; return e0 && e0.at ? { name: String(town), open: e0.open, day: e0.day, beside: e0.beside || null } : null; }
     var best = null, bd = 3;
-    for (var n in S.shops) { var e = S.shops[n]; if (!e || !e.at) continue; var d = cheb(x, y, e.at[0], e.at[1]); if (d < bd) { bd = d; best = { name: n, open: e.open, day: e.day }; } }
+    for (var n in S.shops) { var e = S.shops[n]; if (!e || !e.at) continue; var d = cheb(x, y, e.at[0], e.at[1]); if (d < bd) { bd = d; best = { name: n, open: e.open, day: e.day, beside: e.beside || null }; } }
     return best;
+  }
+  /* WORLD 24: 'BESIDE IT: PIG FARM · TRAPPERS · 2 BURNED' (draft:true); '' for a town with none or seen before the places were rolled */
+  function besideLine(t) {
+    var B = t && t.beside; if (!B || !B.length) return '';
+    var up = B.filter(function (a) { return a.active; }).map(function (a) { return a.name.replace(/^the /i, '').toUpperCase(); }), down = B.length - up.length;
+    return 'BESIDE IT: ' + up.concat(down ? [down + ' BURNED'] : []).join(' \u00b7 ');
   }
   function shopsLine(t) {
     var W = (root.BohemiaTownMix && root.BohemiaTownMix.words) ? root.BohemiaTownMix.words(t.open) : t.open.map(function (k) { return String(k).toUpperCase(); });
@@ -746,7 +755,8 @@
     head.textContent = ci >= 0 ? S.crosses[ci].name : (pi >= 0 ? (S.pins[pi].w || WORDS[S.pins[pi].k]) : 'PIN IT');   /* draft:true */
     var tw = shopsAt(b[0], b[1], town);   /* (6) a town he has walked into: what it had ((9): the town the tap would call, first) */
     if (tw) { var sl = document.createElement('div'); sl.dataset.k = 'shops'; sl.style.cssText = 'margin:0 2px 6px;color:#d8b657;max-width:260px;line-height:1.35';
-      sl.textContent = shopsLine(tw); MENU.appendChild(sl); }
+      sl.textContent = shopsLine(tw); MENU.appendChild(sl);
+      var bl0 = besideLine(tw); if (bl0) { var be = document.createElement('div'); be.dataset.k = 'beside'; be.style.cssText = 'margin:-3px 2px 6px;color:#b9a77a;max-width:260px;line-height:1.35'; be.textContent = bl0; MENU.appendChild(be); } }   /* WORLD 24: the places beside it (Battle Brothers' tooltip) */
     var vn = visitedAt(b[0], b[1], town), cl = null; try { cl = vn && root.townClockLine ? root.townClockLine(vn) : null; } catch (e) { cl = null; }   /* (7) when it refills */
     if (cl) { var cle = document.createElement('div'); cle.dataset.k = 'clock'; cle.style.cssText = 'margin:0 2px 6px;color:#e8dcc0;opacity:0.85;max-width:260px;line-height:1.35';
       cle.textContent = (tw ? '' : String(vn).toUpperCase() + ': ') + cl; MENU.appendChild(cle); }
@@ -826,7 +836,7 @@
     /* (5) where it sells best: the stash calls sellMarks(id) and sellMarks(null); the feed calls priceHeard */
     sellMarks: sellMarks, sellRank: sellRank, priceHeard: priceHeard, pricesSeen: pricesSeen, knownPrice: function (p, g) { return S ? knownPrice(p, g) : null; },
     /* (6) what a town he walked into had (WORLD 19, rule 503) */
-    shopsSeen: shopsSeen, shopsAt: shopsAt, shopsLine: shopsLine,
+    shopsSeen: shopsSeen, shopsAt: shopsAt, shopsLine: shopsLine, besideLine: besideLine,
     /* (7) the day he was last in each town (WORLD 19, rule 504(a)) */
     visitedSeen: visitedSeen, visitedAt: visitedAt,
     /* (9) the town a finger at canvas point {x, y} is on, as the tap answers it (WORLD 22, row 837) */

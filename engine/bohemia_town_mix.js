@@ -99,26 +99,53 @@
       return false;
     }
     if (!place(0)) { taken = {}; list.forEach(function (L, n) { var c = L.ch.filter(function (x) { return !taken[x.key]; })[0] || L.ch[0]; taken[c.key] = 1; pick[n] = c; }); }
-    var out = {}; list.forEach(function (L, n) { var e = pick[n]; out[L.p.name] = { tier: e.tier, size: e.size, kind: e.kind, twin: e.twin, bb: e.bb, shops: e.shops, open: e.open, tries: e.tries, coastal: e.coastal, posts: posts(F, e.twin, seed, L.p.name) }; });
+    var out = {}; list.forEach(function (L, n) { var e = pick[n]; out[L.p.name] = { tier: e.tier, size: e.size, kind: e.kind, twin: e.twin, bb: e.bb, shops: e.shops, open: e.open, tries: e.tries, coastal: e.coastal, posts: posts(F, e.twin, seed, L.p.name), attached: attached(F, e.twin, seed, L.p.name) }; });
     var ordered = {}; (places || []).forEach(function (p) { if (out[p.name]) ordered[p.name] = out[p.name]; });   /* in the places' own order */
     return ordered;
   }
-  /* THE WATCH BESIDE A TOWN (CAMP FIVE 12/4, rule 499(f)(h): the dog sold, Battle Brothers first). The military places Battle
-     Brothers builds beside a settlement of its file (town_mix.json posts, written from the record's s5 by
-     tools/bohemia_camp5_town_posts.py), each on its own chance once a game, on a stream of its own so the shops' roll never moves.
-     ['stone_watchtower', ...] in the file's order; [] for a place with none (a village's farms are not posts). A stone watchtower or a
-     fortified outpost puts the war dog on the market (engine/bohemia_shelf_odds.js dogs) */
+  /* THE PLACES BESIDE A TOWN (WORLD 24 12/4, WORLD 22's NEXT (1); rules 503, 504(a), 499(h), 495(b)). Battle Brothers builds small
+     places outside a settlement (its attached locations: a watchtower, a smelter, a pig farm), up to its file's cap, and every one that
+     works lets one more man stand in the hall, adds 3% to the town's prices and changes its shops and its market. town_mix.json
+     'attached' (tools/bohemia_world24_attached_places.py, from the record's s5): each file's cap and its places in the record's order
+     with the raw chance that, stopped at the cap, gives back the record's chance. Rolled once a game, on a stream of its own so the
+     shops' roll never moves; a usable place that is not military starts burned out 8% of the time (Battle Brothers' 'Ruins at start').
+     Returns [{ id, active }] in the roll's order; [] for a place with no file (his own place). */
+  function attached(F, twin, seed, name) {
+    var A = F && F.attached, T = A && A.files && A.files[twin]; if (!T) return [];
+    var r = rng(hashStr(seed + ':attached:' + name)), out = [], n = 0, mil = A.military || [], skip = (A.skip && A.skip.value) || [],
+      ruin = ((A.start_ruined && A.start_ruined.value) || 0) / 100;
+    for (var i = 0; i < T.roll.length; i++) {
+      var id = T.roll[i][0], u = r(), w = r();   /* two draws a place, always, so one place's roll never moves another's */
+      if (n >= T.cap || !(u * 100 < T.roll[i][2])) continue;
+      n++; if (skip.indexOf(id) < 0) out.push({ id: id, active: mil.indexOf(id) >= 0 || w >= ruin });   /* a skipped one (the dock) still takes its room, as it does in the file */
+    }
+    return out;
+  }
+  /* THE WATCH BESIDE A TOWN (CAMP FIVE 12/4, rule 499(f)(h): the dog sold, Battle Brothers first): the military places among the
+     town's own places (one roll, rule 495(b): attached() above), the ones standing. ['stone_watchtower', ...]; [] for a place with none
+     (a village's farms are not posts). A stone watchtower or a fortified outpost puts the war dog on the market
+     (engine/bohemia_shelf_odds.js dogs). Without the 'attached' block, CAMP FIVE's own chances (town_mix.json posts), each alone */
   function posts(F, twin, seed, name) {
+    if (F && F.attached && F.attached.files) {
+      var mil = F.attached.military || [];
+      return attached(F, twin, seed, name).filter(function (a) { return a.active && mil.indexOf(a.id) >= 0; }).map(function (a) { return a.id; });
+    }
     var P = F && F.posts && F.posts.files && F.posts.files[twin]; if (!P) return [];
     var r = rng(hashStr(seed + ':posts:' + name)), out = [];
     Object.keys(P).forEach(function (k) { if (r() * 100 < P[k]) out.push(k); });
     return out;
   }
+  /* his words for the places beside a town (draft:true): 'the scrap smelter', the keeper's 'the foundry, the tannery and two more' */
+  function attachedWords(F, list) {
+    var W = (F && F.attached && F.attached.words) || {};
+    return (list || []).map(function (a) { var id = a && a.id != null ? a.id : a; return W[id] || String(id).replace(/_/g, ' '); });
+  }
   /* his words for what a place has, in the town screen's order (the map's memory, his map's held finger) */
   var WORDS = { arms: 'GUNS AND ARMOUR', smith: 'GUNS', armourer: 'ARMOUR', bar: 'BAR', barber: 'BARBER', clinic: 'DOCTOR' };   /* draft:true */
   function words(open) { return (open || []).map(function (k) { return WORDS[k] || String(k).toUpperCase(); }); }
 
-  var API = { roll: roll, build: build, shopsOf: shopsOf, stations: stations, twinOf: twinOf, variety: variety, words: words, WORDS: WORDS, hashStr: hashStr, posts: posts };
+  var API = { roll: roll, build: build, shopsOf: shopsOf, stations: stations, twinOf: twinOf, variety: variety, words: words, WORDS: WORDS, hashStr: hashStr, posts: posts,
+    attached: attached, attachedWords: attachedWords };
   if (HASREQ) module.exports = API;
   root.BohemiaTownMix = API;
 })(typeof window !== 'undefined' ? window : (typeof globalThis !== 'undefined' ? globalThis : this));

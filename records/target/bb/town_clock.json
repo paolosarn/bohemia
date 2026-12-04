@@ -10,7 +10,7 @@
   "fortress": 7
  },
  "men_per_attached": 1,
- "_men": "our camp is Battle Brothers' small place, our town its medium, our fortress its large (records/target/bb/town_mix.json size_of_tier); no town of ours has attached places yet, so plus none",
+ "_men": "our camp is Battle Brothers' small place, our town its medium, our fortress its large (records/target/bb/town_mix.json size_of_tier); the places beside a town (WORLD 24 12/4: town_mix.json attached, rolled once a game) add one each while they work, so these are the least a town has and the most is these plus its working places; each refill the hall rolls between the two (engine/bohemia_town_clock.js menRoll; Battle Brothers keeps both ends, the record s2)",
  "jobs": {
   "_for": "JOBS 3 builds 504(d) on this clock (the board is theirs); the numbers stand here so the board and the town screen read one place BUILT BY JOBS 3 12/1 (engine/bohemia_town_clock.js, its jobs section; slices/bohemia_board_shelf.js; gate THE JOBS RUN OUT): most_at_once equals the board shelf's counts (records/target/BOHEMIA_BOARD_SHELF.json, the gate holds them equal); every job he takes leaves its place empty for days_before_a_new_one, one place coming back at a time; a town's board turns the morning its stock does (ECONOMY SIX's shopClock at the shelf's refresh_days).",
   "most_at_once": {
