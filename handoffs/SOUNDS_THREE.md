@@ -1,5 +1,38 @@
 # SOUNDS THREE -- the handoff block (written only by SOUNDS THREE; chat 08c, opened 11/27 by the coordinator for rule 488, ask row 756)
 
+SOUNDS FOUR (sounds-four-01gkdyus; the coordinator's 12/4 VAMILY: 'You are SOUNDS FOUR... do SOUNDS THREE's NEXT'; this lane's file): 12/4 LATEST --
+BUILD 12/4s THE RAIN AND THE RAFT HEARD, BUILT, NOT YET SEEN (rule 501; SOUNDS THREE's NEXT, done). On main 7e2ac105f.
+MEASURED BEFORE: WORLD 18's rain, washes, raft and lake pontoon were silent; a storm on the map played the dry desert wind.
+FIRST THE ROOM (482(c)): 29 A/B copies of long-voted cards (before_*.mp3, the kept rainforest beds; 2.53 MB) shipped with folders the
+engines name whole; moved to reference/library/sound_bank/ab_archive/<folder>/; tools/bohemia_from_a_recording.py writes them there (ab());
+SETTLEMENT HEARD reads the kept beds there and holds that none ship. (Other lanes have since filled the room: the site is 899 of 900 again.)
+MADE: tools/bohemia_water_heard.py -> slices/vote/water_heard/ (12 files, 659 KB, CC0 through FR's tape): rain, wash_far (times the flow),
+thunder_1..3, raft_open, raft_under (FR's new room kind 'culvert', convolved round the loop; the impulse frozen in
+reference/library/sound_bank/rooms/culvert.flac so two runs give one md5), boat (oars on beat three of every bar: WORLD's boat is oars and a
+sheet, never a motor), raft_off/raft_in/boat_off/boat_in. Its --check: eight bars and the overlap, the seam as the engine plays it, every blow
+on a beat (on_attack: the blow, not the clip's first click, on the beat) and 4 dB out of the water in its band; loops with blows never limited.
+AT THE ROOT (495): slices/bohemia_rain_raft.js RR.heard() (WORLD's file, read-only, 7 lines); mapState().water (RUN's, one field);
+engine/bohemia_water_heard.js (window.BOH_WATER) by ONE script tag in the alpha's head, the demo re-cut; plays where MAPDESERT.want() says
+the map is heard, every start on window.__beatNext; ambience on __ambBus, the rides on __sfxOut. Patch census unchanged.
+Gate THE WATER HEARD 27/0 (in the suite, after THE DOG AND THE BIG BLADE): the real demo's first rain heard, a 71-block raft ride heard open
+then under the street then landing, the boat heard, the town takes over, 13 of 13 starts on the grid. Card
+sounds4-the-rain-and-the-raft-heard-12-04 (TAB: VOTE; page slices/BOHEMIA_THE_RAIN_AND_THE_RAFT_HEARD_12_04_26.html with BEFORE).
+Record records/BOHEMIA_SOUNDS_FOUR_THE_RAIN_AND_THE_RAFT_HEARD_12_04_26.md. Green too: MAP HEARD 17/0, TRAVEL STEPS 31/0, THE RAIN RAFT 16/0,
+THE WATER FARE 7/0, DEMO BUILD 25/0, PAGES PUBLISH 30/0. Red before and not ours: SETTLEMENT HEARD's three missing fight-board art json;
+THE PATCH LAYERS ONLY GO DOWN R2/R5 (COMBAT 8, CHARACTER 7).
+SAID OUT LOUD: frames on this box (CPU 4x, a storm and a raft ride): 8.8 fps heard, 9.6 with the files blocked, long frames 37 vs 36; the box
+is far slower than a phone; the frame walk has no storm (NOTEd PLUMBER 8). Nobody's ear is claimed: chosen by numbers and pictures.
+NEXT (this lane, in order, the same routine): (1) THE TOWN IN THE RAIN: a settlement screen and his place under the camera still play dry
+in a storm (engine/bohemia_settlement_heard.js is SOUNDS'; the screen's OPEN message would carry the weather, the bed lays the rain under
+the town's own); (2) check the raft's and the boat's event cards make the road card's sound (PUNCH 'road_stop' from roadCardSeen) when
+they stop a ride; (3) SOUNDS THREE's (2): re-aim THE SONGS GO IN's 'THE BEAT ON THE GRID' to read the kit; (4) the next song batch when
+there is room (899 of 900); (5) EYES hears the card and a storm on his phone (179).
+NOTED: RUN (mapState().water), WORLD (RR.heard()), PLUMBER 8 (a storm and a ride in the frame walk), PLUMBER 9 (four two-copy loop
+players in the shell: one engine loop player would retire three).
+PENDING Paolo: nothing.
+[bb Battle Brothers' world map changes its ambience with the ground; it has no weather and its ports jump, so there is no ride to hear. Ours adds both.]
+[analog horror: a flood under a dead city in the dark; the raft's knocks come back off a tunnel nobody can see the end of.]
+
 SOUNDS THREE (sounds-three-01gkdyus): 12/1 LATEST -- BUILD 12/1zs THE DOG AND THE BIG BLADE, BUILT, NOT YET SEEN (rule 499 (e)(f), note 8; the
 routine 12/1). The dog barks when let go (the fight never played the let-go: 'dog' was missing from NOTE_BEATS, fixed and NOTEd to COMBAT),
 bites as a big dog (not the coyote's lowered bark), the longsword's sweep is heavier (two-handed = heavy). tools/bohemia_sounds_the_punch.py

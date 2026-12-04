@@ -25459,7 +25459,28 @@
   {"id": "perks3-our-half-12-4", "kind": "ui", "lane": "perks 3", "sha": "d739599c4", "made": "12/4", "draft": true, "title": "NINE PERKS THAT WERE ONLY A NUMBER NOW EACH DO A THING IN THE FIGHT, AND THE NAME THEY WHISPER IS A BUTTON", "said": "lets try to see what sort of combination we can make. battle brothers has good pers too dont get me wrong", "why": "Battle Brothers' half of every perk stays, and on top: READS YOU makes the next swing at the man you missed cheaper, KEEPS YOU OUT knocks a man back a house, DOOR MAN covers the guy behind him from shots, SEES IT COMING hits the deck, MACHETE WORK cuts back, CLEAVER WORK makes a cut man bleed more when he walks, RIFLE WORK reaches farther braced in cover, SHAKES IT OFF throws off a net once a fight, and THE NAME THEY WHISPER is a button that shakes every man near him. You see it in the RUN tab: in any fight, a man with one of these perks does it on his own; the shout is a blue square on his bar.", "show": {"how": "image", "src": "../records/target/perks3_our_half_12_4/our_half.webp",
     "first": "../records/target/vote_first/perks3-our-half-12-4.webp",
     "firstAt": [1000, 176, 620, 1140]
-   }, "before_after": {"before": "these nine were only a number (a percent or a few points) and changed nothing he does; THE NAME THEY WHISPER had no button and a gold rim", "after": "each one does a thing in the fight a real man with that knack would do, its numbers in the one table; the shout is a button with a steel blue rim; the right side of the card is the real fight on his phone, before and one KEEPS YOU OUT hit after", "scale": "his phone upright (390 x 844), the suburb board, the real fight page; the icons as they ship"}, "stage": "stand_in", "record": "records/BOHEMIA_PERKS_THREE_OUR_HALF_OF_NINE_PERKS_12_4_26.md", "build": "BUILD 12/4d - OUR HALF OF NINE PERKS"}
+   }, "before_after": {"before": "these nine were only a number (a percent or a few points) and changed nothing he does; THE NAME THEY WHISPER had no button and a gold rim", "after": "each one does a thing in the fight a real man with that knack would do, its numbers in the one table; the shout is a button with a steel blue rim; the right side of the card is the real fight on his phone, before and one KEEPS YOU OUT hit after", "scale": "his phone upright (390 x 844), the suburb board, the real fight page; the icons as they ship"}, "stage": "stand_in", "record": "records/BOHEMIA_PERKS_THREE_OUR_HALF_OF_NINE_PERKS_12_4_26.md", "build": "BUILD 12/4d - OUR HALF OF NINE PERKS"},
+    {
+     "id": "sounds4-the-rain-and-the-raft-heard-12-04",
+     "kind": "sound",
+     "lane": "sounds",
+     "sha": "7e2ac105f",
+     "made": "12/4",
+     "draft": true,
+     "title": "THE RAIN, THE RAFT AND THE BOAT: THE STORM, THE WASHES RUNNING, THE RAFT IN THE FLOOD AND UNDER THE STREET, THE OARS ON THE LAKE",
+     "said": "this creepy sewage boat thing, hop on some makeshift ass economic apocalypse raft",
+     "why": "When it rained on the map you heard the same dry desert wind, and the raft and the boat made no sound at all, so now the storm, the washes running (that sound means the raft is there), far thunder, the raft in the flood with its barrels knocking on the beat, the tunnel under the street answering back, and the boat's two oars on the lake all have their own sound, from real recordings. Tap the buttons and you hear it here in the VOTE tab, and on the map the next time it rains.",
+     "options": [
+      "A, keep it",
+      "B, not like this"
+     ],
+     "show": {
+      "how": "page",
+      "src": "BOHEMIA_THE_RAIN_AND_THE_RAFT_HEARD_12_04_26.html"
+     },
+     "record": "records/BOHEMIA_SOUNDS_FOUR_THE_RAIN_AND_THE_RAFT_HEARD_12_04_26.md",
+     "build": "BUILD 12/4s - THE RAIN AND THE RAFT HEARD"
+    }
  ],
  "verdicts": [
   {
