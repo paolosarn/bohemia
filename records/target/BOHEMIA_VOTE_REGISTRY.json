@@ -25694,7 +25694,8 @@
    "scale": "his still in four turns at twice the street's size; the fight's stand, walk and aim and his two map cells at one to one"
   },
   "record": "records/BOHEMIA_CHARACTER_EIGHT_THE_LOUD_COLOURS_COME_OFF_12_4_26.md"
- }
+ },
+  {"id": "staff5-the-scout-says-it-himself-12-4", "kind": "ui", "lane": "staff 5", "sha": "52852b251", "made": "12/4", "draft": true, "title": "A FOLLOWER YOU JUST EARNED SAYS IT HIMSELF ON THE FIGHT'S END SCREEN", "said": "always think about how battle brothers did it and then we add to it", "why": "Win your fifth fight against beasts and the Scout opens, like Battle Brothers' Scout: on that fight's end screen Danny Nguyen shows up under your men with his face and says 'I'll work for you now. Find me in a town's hall.' You see it in the RUN tab, on the end screen of the fight that earned him.", "show": {"how": "image", "src": "../records/target/STAFF5_THE_CAMP_OPENS_ON_THE_END_SCREEN_12_4.webp"}, "before_after": {"before": "the row had never been seen on a phone, and under his own face it talked about him by name ('Danny Nguyen will work for you now')", "after": "walked on the demo and the alpha: a pack of a dire wolf and two hyenas beaten, the scout's row under the men in his own words; the map does not repeat it", "scale": "the demo on his phone upright, the end screen of a won fight against beasts"}, "stage": "stand_in", "record": "records/BOHEMIA_STAFF_FIVE_THE_CAMP_OPENS_ON_THE_END_SCREEN_12_4_26.md", "build": "BUILD 12/4zz - THE SCOUT SAYS IT HIMSELF"}
  ],
  "verdicts": [
   {

@@ -1,4 +1,13 @@
 STAFF 5 (staff5-01gkdyut, took over from STAFF 4's HANDOFF READY): rule 499(h), rules 482, 495, 512. Written only by this lane.
+*** 12/4 LATEST -- BUILD 12/4zz - THE SCOUT SAYS IT HIMSELF (52852b251), BUILT, NOT YET SEEN (STAFF 4's NEXT (2), rule 499(h)).
+Record: records/BOHEMIA_STAFF_FIVE_THE_CAMP_OPENS_ON_THE_END_SCREEN_12_4_26.md. VOTE staff5-the-scout-says-it-himself-12-4. ***
+The end screen's row for a follower the fight earned, walked on the phone for the first time (tools/bohemia_staff_the_camp_opens_on_
+the_end_screen.js [--alpha] O1-O3: a hunt's beast party through the map's one hand-over, cityHandOver; no pack roams the map at the start,
+measured), and under his own face he speaks for himself: retinue.json staff.words opened_self, openedRows().self. MEASURED, NOT BUILT
+(rule 12): a camp person in the line of a shot at one of his men: 0 of 916 camp stops in 40 real fights, 0 astray shots on the camp,
+so the weight I built was taken out (it only cost frame time). NEXT, IN ORDER: (1) the Cook and the Alchemist when food has kinds and
+the game crafts (Battle Brothers' Cook, the Alchemist's crafts at the Taxidermist); (2) the Agent and the Quartermaster with their owners
+(RUN TWO/UI's town card from anywhere, ECONOMY's carry caps); (3) the camp-ambush board (C2): is the camp ever in front of his line there.
 *** 12/4 LATEST -- BUILD 12/4zx - THE CART TURNS TO THE GUN (eef6640d1), BUILT, NOT YET SEEN (rule 502(d), STAFF 4's 12/1 NOT DONE).
 Record: records/BOHEMIA_STAFF_FIVE_THE_CART_TURNS_TO_THE_GUN_12_4_26.md. VOTE staff5-the-cart-turns-to-the-gun-12-4. ***
 slices/BOHEMIA_FIGHT.html cartThreat(u): a blade at arm's length, else the closest gun of theirs that sees him (a strapped pistol too),
@@ -8,8 +17,7 @@ nearest-rule 81 of 119 planted red; shots on the camp hit 32.4% against 36.1%). 
 rule; C11 re-aimed to CAMP FIVE's campCart(.., cf), red on main since 12/4zc). THE STAFF FIGHT TOO 41/0 run in two halves (S1-S10,
 S11-S13: the whole --quick does not fit 10 min). Phone proof tools/bohemia_staff_the_cart_turns_on_the_phone.js [--alpha] [--event]
 [--seq] K1-K3 (the moment is the fight's own: the alpha found it on --seq 6).
-NEXT, IN ORDER: (1) a camp person standing in the line of a shot at one of his men is not weighed yet; (2) the end screen's follower
-row walked on the phone (a beast fight: a hunt job); (3) the Cook and the Alchemist when food has kinds and the game crafts.
+NEXT, IN ORDER: (1) MEASURED 12/4zz, not needed; (2) DONE 12/4zz; (3) the Cook and the Alchemist when food has kinds and the game crafts.
 *** 12/4 LATEST -- BUILD 12/4y - THE BOUNTY HUNTER PAYS (6c8c70dbf), BUILT, NOT YET SEEN (rule 499(h), STAFF 4's NEXT (1)). Record:
 records/BOHEMIA_STAFF_FIVE_THE_BOUNTY_HUNTER_12_4_26.md. VOTE staff5-the-bounty-hunter-12-4. ***
 Battle Brothers' own (bb_all/1948, 0363): +3 on every man's champion chance (added like the skulls'), 30 to 75 batteries a champion
