@@ -281,15 +281,28 @@ ARRIVE_NEW = ARRIVE_OLD + "  try{ if(typeof raidDefend === 'function' && raidDef
 def main():
     s = open(CITY, encoding='utf8').read()
     before = s
+    # THE MODULES LOAD FROM THEIR FILES (PLUMBER NINE C 12/4, VAMILY rule 495(b): one thing, one place). homebases and
+    # lotbuild are <script src> tags in the city world now (tools/bohemia_unpaste_module.js made the cut). So: a module
+    # loaded by its tag is left alone (the file is the only copy, so an edit to it is already in the game; the pasted copy
+    # drifting from its file was how the city lost THE SEED's SEED STORE, 12/4); loaded AND pasted is refused; still pasted
+    # is refreshed IN PLACE between its banners; missing is put back AS ITS TAG after the living map, never pasted again.
     for m in MODS:
         b, e = '/* ==== engine/%s.js ==== */' % m, '/* ==== /engine/%s.js ==== */' % m
+        tag = '<script src="../engine/%s.js"></script>' % m
+        if s.count(tag) > 1:
+            sys.exit('REFUSING TO WRITE: %s is loaded from its file %d times.' % (m, s.count(tag)))
+        if tag in s and b in s:
+            sys.exit('REFUSING TO WRITE: %s is loaded from its file AND pasted. One copy only: take the paste out '
+                     '(tools/bohemia_unpaste_module.js) rather than letting this guess.' % m)
+        if tag in s:
+            continue
         body = open(os.path.join(ROOT, 'engine', m + '.js'), encoding='utf8').read().rstrip('\n')
         if '</' in body:
             sys.exit('REFUSING TO WRITE: %s would close the script tag.' % m)
         blk = '%s\n%s\n%s\n' % (b, body, e)
-        def ins_mod(t, blk=blk):
-            once(t, AFTER, 'living map module end'); return t.replace(AFTER, AFTER + blk, 1)
-        s = put(s, b, e, blk, ins_mod)
+        def ins_tag(t, tag=tag):
+            once(t, AFTER, 'living map module end'); return t.replace(AFTER, AFTER + '</script>\n' + tag + '\n<script>\n', 1)
+        s = put(s, b, e, blk, ins_tag)
     def ins_glue(t):
         once(t, GLUE_BEFORE, 'the wake beat'); return t.replace(GLUE_BEFORE, GLUE + GLUE_BEFORE, 1)
     s = put(s, GLUE_MARK, GLUE_END, GLUE, ins_glue)

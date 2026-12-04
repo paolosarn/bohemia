@@ -7,7 +7,9 @@ NB, SP, JP, OR, RET, INJ = BB + 'nightly_bill.json', BB + 'stall_prices.json', B
 CPB, FLOOR = 'catalogs.crowns_per_battery', 'catalogs.floor'
 
 # ---- one AA: the things the game charges or pays one for (EVERYTHING COSTS ONE, 8/15, where nobody has tuned it since)
-for f in (E + 'bohemia_lotbuild.js', CW):
+# PLUMBER NINE C 12/4 (rule 495(b)): the city world loads engine/bohemia_lotbuild.js from its file now, so the module's one
+# typed copy is the engine's; the city's pasted second copy (and this line's CW) went with the paste.
+for f in (E + 'bohemia_lotbuild.js',):
     copy(f, r"var COST = \{ currency: 'electricity', amount: (\d+) \}", 'a build on a lot costs one AA and a day (HOME BASE\'s; its tape is home_base.json)', is_=1)
 copy(CW, r"var AMOUNT = (\d+);", 'a power building puts by one AA a day in its holder\'s pocket (GAMIFIED 9/5; who holds the working sun: whoever holds a power place, ECONOMY THREE 11/26)', is_=1)
 copy(E + 'bohemia_powerbuild.js', r"var AMOUNT = (\d+);", 'a power building puts by one AA a day', is_=1)

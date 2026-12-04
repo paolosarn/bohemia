@@ -817,12 +817,6 @@
    "is": 1
   },
   {
-   "file": "slices/BOHEMIA_CITY_WORLD.html",
-   "find": "var COST = \\{ currency: 'electricity', amount: (\\d+) \\}",
-   "what": "a build on a lot costs one AA and a day (HOME BASE's; its tape is home_base.json)",
-   "is": 1
-  },
-  {
    "file": "engine/bohemia_powerbuild.js",
    "find": "var AMOUNT = (\\d+);",
    "what": "a power building puts by one AA a day",
@@ -3005,7 +2999,7 @@
  "count": {
   "rows": 757,
   "files": 21,
-  "copies": 165,
+  "copies": 164,
   "prose": 17
  }
 }
