@@ -1,5 +1,21 @@
 # CHARACTER (05) -- the lane's own handoff block (newest first)
 
+CHARACTER EIGHT (character-eight-01gkdyuv): 12/4 (bk) LATEST -- *** SHIPPED BUILD 12/4zzh THE CHURCH'S GOLD COMES OFF A TOWN MAN (b107e17e3): town_7 (the block below's IN FLIGHT), the rainbow debt 4 -> 3. ***
+TAB: RUN (any town on the map: he is town crew). VOTE character8-the-loud-colours-come-off-town-7-12-4. Record section 8.
+WHAT: VESTMENT GOLD SHIRT (the Church's signature) -> BONE BUTTON-UP, the same cut, every dice of the outfit kept. The canonical remake whole
+(tools/bohemia_character_the_company_dressed_remake.sh town_7, 2,301 s on 4 cores, given a 2-hour background timeout): stills, fight, idles,
+carry and his own battery work, twenty town acts in four sets (1.0 each), holds, melee; then each pack with the known traps (record s8).
+PROOF on b107e17e3's tree: NO RAINBOW 5/0 (debt 3), THE TOWN'S ACTIVITIES 22/0, WHAT A MAN HOLDS 19/0, THE THING IN HIS HAND 29/0, THE PACKERS MERGE
+4/0, ONE SKIN 15/0, THE SHEETS ARE PACKED 4/0, THE MAP'S PEOPLE ARE PACKED 11/0, DEMO BUILD 25/0, PAGES PUBLISH 30/0 (857 MB: PLUMBER freed room),
+VOTE TAB 66/0; EVERYBODY IDLES 37/4 main's (its W4 samples a different four men run to run: once person_town_8, whose entry is main's byte for byte).
+NEXT: (1) woman_0 (Graciela the cook: CUTOFF DENIM SHORTS -> CHARCOAL SHORTS) and woman_2 (Dot the scavenger: TEAL STRIPED TEE -> STRIPED TEE),
+both town crew AND camp followers: the same remake (check first whether their walk sheet carries a work of their own: if not, idles by
+person_idles + carry_one, CHARACTER 7's woman_1 way, never person_one); (2) the House champion's gold (the Church's ink): a call for the House's
+look; (3) as (bd).
+NEVER send_later or anything that waits on a tap (461(c)); gates in the foreground with a timeout (a gate over ten minutes: its --quick).
+[bb Battle Brothers' brothers wear what the road gives them; a church's gold is a church's banner.]
+[analog horror: the gold was a church's, the bone is everybody's; the collar still sits up the way a vestment's did.]
+
 CHARACTER EIGHT (character-eight-01gkdyuv, the coordinator's VAMILY 12/4, the successor of CHARACTER 7; rules 480, 482, 486, 495, 510(g)): 12/4 (bj) LATEST -- *** FOUR BUILDS SHIPPED, THE RAINBOW DEBT 15 -> 4, AND THE POWERED KNEE AT THE CAMP. town_7 IN FLIGHT (below). ***
 TAB: RUN (any town on the map; the camp once the Bounty Hunter, the Negotiator or the Drill Sergeant is hired; a hall that deals the dune rider;
 a fight against the block watch). VOTE character8-the-loud-colours-come-off-12-4, -camp-12-4, -rider-and-watch-12-4, character8-the-powered-knee-at-the-camp-12-4.
