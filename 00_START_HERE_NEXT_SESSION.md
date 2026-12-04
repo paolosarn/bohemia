@@ -92,10 +92,11 @@ VOTE ui5-a-shield-on-its-side-11-28. NEXT: row 779 (the end screen's two grows),
 UI FIVE (ui-five-01gkdyuu): 11/27 LATEST -- BUILD 11/27zza - THE SHOP ON ITS SIDE READS WHOLE, BUILT, NOT YET SEEN (rules 482, 495). Its block is handoffs/UI_FOUR.md.
 On its side the shop's buy words were 9 px (SCROLLING IS ILLEGAL red, this lane's own rule): now 11 px, whole, 37/0. Every armour's class line and numbers were cut: now whole.
 Gate THE NARROW STRIP READS WHOLE (new) 4/0, plants red. VOTE ui5-the-shop-on-its-side-11-27. NEXT: a shield on its side, row 779 (the end screen's two grows).
-ARMORY 4 (armory-four-01gkdyuw): 12/1 LATEST -- BUILD 12/2b - THE SHELF READS THE TOWN, BUILT, NOT YET SEEN (rule 503, 499(h)). Its block is
-handoffs/ARMORY.md. A town's shelves sell only what the town rolled (WORLD 19's mix; a camp's one stall its half, GUNS or PLATE); the greatsword
-only at a gun shop by Battle Brothers' own roll (R 60, 40 in 100) and in the House Two-Hander's hands; seven beat-up guns. Gate THE SHELF READS
-THE TOWN 10/0. VOTE armory4-the-shelf-reads-the-town-12-1. records/BOHEMIA_ARMORY_FOUR_THE_SHELF_READS_THE_TOWN_12_1_26.md. NEXT: the dog for sale.
+ARMORY 5 (ARMORY FIVE B): 12/4 LATEST -- BUILD 12/4z THE CHAMPION'S ONE NAMED PIECE and BUILD 12/4zd HIS NAMED GUN IS HIS OWN GUN, BUILT,
+NOT YET SEEN (rule 499(h)). Its block is handoffs/ARMORY.md. A champion carries one named piece the Battle Brothers way (weapon, shield,
+armour or helmet; 32 new named armours, helmets, shields); a gun champion's named piece is his own gun made better (7 new named guns; a
+pistol no longer becomes a knife); every named weapon draws as itself, not a pipe; the armory tool's full write is safe again. THE GUNS GROW
+UP 38/0. VOTE armory5-the-champions-named-piece-12-4, armory5-the-named-guns-12-4. NEXT: the named coat seen on him (with CHARACTER).
 [bb Battle Brothers' shops each keep their own list, every piece rolled by its rarity]
 [analog horror: the drone feed's scan lines crawl down the lit tiles]
 PLUMBER 9 (plumber-nine-01gkdyuv): 11/27 -- ROUND 1, ask row 782 IN FLIGHT (rule 495(c)(d), the code a publisher can read). Its block is handoffs/PLUMBER_NINE.md.

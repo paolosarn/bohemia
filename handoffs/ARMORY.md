@@ -1,5 +1,31 @@
 # ARMORY (the lane's own block; newest on top, written only by ARMORY)
 
+## ARMORY 5 (ARMORY FIVE B), 12/4: THE CHAMPION'S ONE NAMED PIECE (BUILD 12/4z) AND HIS NAMED GUN IS HIS OWN GUN (BUILD 12/4zd), BUILT, NOT YET SEEN
+The coordinator's round done in its order: the champion's named piece first, then the guns. Record: records/BOHEMIA_ARMORY_FIVE_THE_
+CHAMPIONS_ONE_NAMED_PIECE_12_4_26.md (PART ONE Battle Brothers read whole, PART TWO 12/4z, PART THREE 12/4zd). VOTE cards
+armory5-the-champions-named-piece-12-4 (95138ee7c) and armory5-the-named-guns-12-4 (c137938c4). THE GUNS GROW UP 38/0.
+- 12/4z: a champion carries ONE named piece, Battle Brothers' way (bb_all/0291: a quarter each weapon, shield, armour, helmet; every one
+  of the 21 champion pages' own odds in armory.json 'champion_named' by_kind -> ours.armory_champion). 32 new pieces: 11 armours, 12
+  helmets (Battle Brothers' own named numbers, the middle of the wiki's ranges, its worth), 9 shields (two stats better, named_of a plain
+  shield). The fight: champPiece / champPart / oneHandOf / namedWorn; wornPiece MOVED into the fight from the page's spoilsOf (one owner);
+  a named shield's finish in hand (finishOf(v, 'shield')); the card says 'ON HER: THE CHAPEL DOOR (HER SHIELD)'.
+- 12/4z, AT THE ROOT: `python3 tools/bohemia_armory.py write` (the FULL write) is safe again: ORIGINS' armour rows are kept whole (their
+  tool's), and a weapon copied off its family no longer takes the family's 'shop' roll. Idempotent.
+- 12/4zd: champNamed matched the family only, so a pistol champion was handed a melee knife (the two named daggers were the only dagger
+  rows that did not shoot) and an AR a bolt rifle, a launcher a shotgun, a drone bottles: now his own gun made better (same fire), seven
+  new named guns (The Pawn Ticket, Payday Loan, Margin Call, Fire Sale, Closing Bell, Bailout, Overdraft), priced by ECONOMY's tool.
+  All 29 named weapons drew as a PIPE: objOf now draws a named piece as its plain piece (bohemia_ui_materials.js; 'draws'); the icon cache
+  keyed by object.
+MEASURED, NOT MINE (the same on clean main): ORIGINS O6a (a home town with no armour shop: flaky), A TWO-HANDER T3/T4, THE BATTERY TABLE's
+CITY_WORLD copy (W4), MARKET PACK ART w_pistol, OPTIMIZE LOOT (townSellMult), THE FIGHT IS CLOSE P1/B1, SHOP SAYS W1.
+NEXT HERE (rule 482, improve what is there): (1) a champion's named coat or helmet SHOWS on him in the fight (engine/bohemia_wear.js is
+CHARACTER's: enemies draw no worn pieces today; the card and the spoils show it); (2) own icons for the named pieces (they draw as their
+plain piece with the named glint now; COOK for models); (3) Battle Brothers' barbarian, orc and undead named armours, helmets and shields
+in our skin (by_kind falls back to the leader's lists for those kinds); (4) the market's cheap and damaged gear where a town has no smith
+(with ECONOMY). THE DOG FOR SALE IS DONE: CAMP FIVE shipped it (BUILD 12/4zc), off this list.
+[bb a champion carries ONE named piece, rolled by his own page; a named piece is its plain piece made better]
+[analog horror: The Pawn Ticket still has the pawn shop's paper tag tied to the trigger guard, the number faded]
+
 ## ARMORY 4, 12/1: THE SHELF READS THE TOWN, THE RARE GREATSWORD, SEVEN BEAT-UP GUNS (BUILD 12/2b), BUILT, NOT YET SEEN
 The coordinator's round (rule 503, 499(h)) done whole. Record: records/BOHEMIA_ARMORY_FOUR_THE_SHELF_READS_THE_TOWN_12_1_26.md. VOTE card
 armory4-the-shelf-reads-the-town-12-1. Gate THE SHELF READS THE TOWN 10/0 (new, in the suite; S1/S2 PLANTED; P1-P3 on the demo, fog on).
