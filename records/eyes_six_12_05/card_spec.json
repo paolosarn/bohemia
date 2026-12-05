@@ -99,19 +99,23 @@
    "green"
   ],
   [
-   "  the screen shake is still tiny: 3 px laptop, 8 px phone",
-   "red"
+   "  the shake: laptop 3 -> 13 px, but the phone still 8 px",
+   "amber"
   ],
   [
-   "THE CAMP: stands at the far left; each band has a reason",
-   "amber"
+   "THE CAMP: off the screen now; each band has a reason",
+   "green"
   ],
   [
    "  to go for it or not; one cart man still walks",
    "amber"
   ],
   [
-   "THE KEYS: Space, F, R+R work; Tab and phone END ROUND not yet",
+   "THE KEYS: the phone has END ROUND now; Space, F, R work;",
+   "green"
+  ],
+  [
+   "  Tab (next man) does nothing yet",
    "amber"
   ],
   [
@@ -119,8 +123,8 @@
    "red"
   ],
   [
-   "THE CAMERA: phone leaves 25 px of 390 behind the enemy",
-   "red"
+   "THE CAMERA: room behind the enemy now (25 px -> 97 px)",
+   "green"
   ],
   [
    "",
@@ -131,11 +135,11 @@
    "green"
   ],
   [
-   "  the yard teaches, shut shops go dark, the raft has a plate",
+   "  the yard teaches, shut shops go dark, the raft rides",
    "green"
   ],
   [
-   "FIRST DOWNLOAD 9.1 MB of 10: PASSES. No crash in ~45 walks.",
+   "FIRST DOWNLOAD 6.1 MB of 10. No crash in ~55 walks.",
    "green"
   ]
  ],
@@ -146,18 +150,39 @@
     0,
     150,
     390,
-    360
+    420
    ],
-   "w": 470,
+   "w": 228,
    "next": "right",
    "caption": [
     [
-     "THE CAMERA ON THE PHONE: the camp at the",
+     "BEFORE: the camp in,",
      "ink"
     ],
     [
-     "left edge, the enemy cut by the right edge",
+     "the enemy cut",
      "red"
+    ]
+   ]
+  },
+  {
+   "img": "records/eyes_six_12_05/f515_phone_12_5s/08_his_first_turn_the_camera_and_the_squares.webp",
+   "crop": [
+    0,
+    150,
+    390,
+    420
+   ],
+   "w": 228,
+   "next": "right",
+   "caption": [
+    [
+     "NOW (12/5s): the camp out,",
+     "ink"
+    ],
+    [
+     "room behind the enemy",
+     "green"
     ]
    ]
   },
@@ -234,5 +259,5 @@
    ]
   }
  ],
- "foot": "draft:true  EYES 6, main through 12/5q"
+ "foot": "draft:true  EYES 6, main through 12/5s"
 }

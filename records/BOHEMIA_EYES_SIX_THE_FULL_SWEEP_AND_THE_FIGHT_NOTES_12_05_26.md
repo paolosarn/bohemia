@@ -42,7 +42,9 @@ not (12/5p: the toll crew's paid men never touched them); the still caravan (COM
 R + R already work from his seat; Tab does nothing; the phone has no END ROUND. (d) THE LONG CLICK: a far tile walks him on the second tap,
 and his turn goes on when AP is left. (e) THE CAMERA, ON THE PHONE: the camp on the left edge, their line cut by the right edge, 25 to 32 px of
 390 behind them; sideways the room behind them is under the phone (53 px clear). (c), (d), (e) and the shake wait on COMBAT TEN and FIGHT
-SCREEN SEVEN, not landed when this was written (section 8 if they land after).
+SCREEN SEVEN, not landed when the summary was first written: FIGHT SCREEN 7's 12/5s landed at 23:06 and was walked (section 9): the
+camera now keeps the camp off the glass and gives their line room (the phone 25 -> 97 px), the phone has END ROUND, the laptop's shake 3 ->
+13 px but the phone's still 7.6; Tab and the long click's end of turn are still missing; COMBAT TEN not landed at 23:15.
 
 ## 1. RULE 512 FROM HIS SEAT
 ### 1a. THE FIRST DOWNLOAD (PASSES)
@@ -349,3 +351,18 @@ the diff touches).
   instead of a tile puts it away ('Put away.'), as built for every skill with a target (dog_let_go). In the fight it barked (dog_bark), bit
   once, killed nobody and DIED to the two coyotes; the fight won. 43 batteries gone in his first fight with it: Battle Brothers' way (a wardog
   dead is gone), said for TUNING and CAMP to weigh, not a defect. A fourth bell freeze, 1,100 ms: four in 23 bells (row 870).
+- 12/5s THE KEYS, THE CAMERA, THE SHAKE (FIGHT SCREEN 7, ea7e80aa9), rule 515 (c), (e), (a): WALKED the hour it landed, the laptop, the
+  upright phone and the sideways phone, each with the cook and the scout SEEDED in his camp (f515_laptop_12_5s, f515_phone_12_5s,
+  f515_side_12_5s):
+    THE CAMERA (e), at his first turn:      before (12/4zzt to 12/5r)                      now (12/5s)
+      the upright phone (390)               camp on the left edge, 25 to 32 px behind      camp OFF the glass, 97 px behind them (25%);
+                                            their line                                     his own line now at the left edge (25 px, RAUL cut)
+      the sideways phone (844)              camp at 53, 53 px clear before the phone       camp off, 207 px clear before the phone panel
+      the laptop (1366)                     295 px behind them (no camp)                   529 px behind them (39%), the camp off the glass
+    THE KEYS (c): THE PHONE HAS END ROUND (its row: END TURN, WAIT, END ROUND, RETREAT, AUTO); on the laptop Space, F, R + R work as before;
+      TAB STILL DOES NOTHING (Battle Brothers' next man; 515(c) names it).
+    THE SHAKE (a): the laptop's at the most 3.2 -> 13.4 px (18 jolts, 48 to 257 ms); THE PHONE'S UNCHANGED: 7.6 px upright and 7.0 sideways
+      at the most (12/5r: 7.6 to 8.2): the shake scales with the glass (ours.the_hit_shakes glass_scale 0.8 to 1.6), so the phone he plays on
+      shakes about as it did. The settings' switch not walked.
+    Row 875 STANDS: the shield wall square still reads '4' (YOU, DESI, Malachi). THE LONG CLICK (d) and the still caravan (b): COMBAT TEN,
+    not landed.
