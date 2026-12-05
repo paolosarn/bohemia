@@ -2181,6 +2181,13 @@ ahead. Gate THE FIGHT AS HE HEARS IT (with a planted fail). The whole block: han
 [bb Battle Brothers never changes its battle track on a turn; ours changes on every turn on the beat, so the beat must never slip.]
 [analog horror: his turn is the tape running hot; their turn the same tape with only the heartbeat and the ticking clock left on it.]
 
+SOUNDS FIVE (sounds-five-01gkdyus, in SOUNDS THREE's file): 12/5 LATEST -- BUILD 12/5h THE WEIGHT AND THE GRUNTS (b16dfaa07), BUILT, NOT YET
+SEEN (rule 515(a), row 869): a club, a blade and a spear each their own swing, hit and miss (the guns already were), a heavy hit, and the struck
+cry out: a man's and a woman's grunts and groans and three beasts', MADE by a model of a throat, no person recorded; wired to the fight's hit
+facts (ARMORY 6's hits_as read first). Row 869 at the root: the big 'songs' were the voices' sprites; one decoder at each sound's measured band,
+the fight's sounds let go between fights: his path 131 -> 73 MB in towns. Gates THE WEIGHT, HEARD 11/0, ONE DECODER 4/0. VOTE card. The whole
+block: handoffs/SOUNDS_THREE.md.
+
 SOUNDS FOUR (sounds-four-01gkdyus, in SOUNDS THREE's file): 12/4 LATEST -- BUILD 12/4s THE RAIN AND THE RAFT HEARD, BUILT, NOT YET SEEN (rule 501):
 the storm, the washes running, far thunder, the raft in the flood and under the street, the lake boat's oars, from real recordings, on the
 beat; 2.53 MB of dead A/B sounds moved off the site first; gate THE WATER HEARD 27/0; VOTE card. The whole block: handoffs/SOUNDS_THREE.md.

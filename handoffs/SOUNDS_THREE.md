@@ -1,5 +1,48 @@
 # SOUNDS THREE -- the handoff block (written only by SOUNDS THREE; chat 08c, opened 11/27 by the coordinator for rule 488, ask row 756)
 
+SOUNDS FIVE (sounds-five-01gkdyus; the coordinator's 12/5 VAMILY: rule 515(a) the weapon sounds and the grunts, and row 869; this lane's
+file): 12/5 LATEST -- BUILD 12/5h THE WEIGHT AND THE GRUNTS, BUILT, NOT YET SEEN. On main b16dfaa07. VOTE card
+sounds5-the-weight-and-the-grunts-12-05 (TAB: VOTE; page slices/BOHEMIA_THE_WEIGHT_AND_THE_GRUNTS_12_05_26.html with BEFORE). Record
+records/BOHEMIA_SOUNDS_FIVE_THE_WEIGHT_AND_THE_GRUNTS_12_05_26.md. ARMORY 6's note below was read and used (hits_as is the fight's first read).
+MEASURED BEFORE: a club, a sword and a spear swung one swing and missed one scuff; a sword and a spear landed one blade; a blow on one of his
+was always the pipe (hurt_body, a real person's breath in it); nobody cried out when hit. The guns already had their own shot and landing.
+BUILT (1) THE WEIGHT: tools/bohemia_sounds_the_punch.py appends 9 voices from frozen CC0 recordings: swing/hit/miss for a club (550 Hz), a
+blade (a whistle, 2.6 kHz), a point (a thrust); and heavy_hit under any blow at ours.punch.heavy_sev 0.6 (punchSev) or of a hits_as 'heavy'
+weapon. (2) THE CRIES, MADE: tools/bohemia_the_made_voice.py (LF glottal pulses by Rd, jitter, shimmer, subharmonics, fry; Klatt resonators;
+the breath a sea wash's turbulence): grunt_man x6, grunt_woman x6, groan_man x3, groan_woman x3, hurt_canine/cat/big x3. No person, no
+animal recorded (manifest 'made'). Men 162 to 210 Hz, women 281 to 360 Hz, F1/F2 on Peterson and Barney. (3) THE HIT EVENT: the fight's SND
+(slices/BOHEMIA_FIGHT.html) says kindOf (ARMORY's hits_as, a blade on a spear a thrust, a heavy weapon its class's family, fists a fist),
+heavyArm, and SND.struck(t, e): who, voice (man, woman by t.sex, beast), sev, heavy, down; engine/bohemia_punch_heard.js plays them, the cry
+35 ms after the blow, his close, theirs far, once in 450 ms a man, never from a man put down; a round's cry rides the bullets' landing.
+(4) ROW 869 AT THE ROOT: measured by file (tools/bohemia_sounds_five_audio_alive.js), the big 'songs' were the voices' sprites (59.9 MB);
+engine/bohemia_decode.js ONE DECODER decodes by measured band (voices, deaths, radio 22.05 kHz; 22 of 31 songs 24 kHz on a laptop, b24 in the
+book; a phone unchanged), lets the deaths and guns go between fights and the radio when idle. His path, laptop: 131.3 -> 73.0 MB in towns.
+FOUND AND FIXED: re-running the old patch tools undid three guards others added by hand in the alpha (PLUMBER 14 __AFTER_THE_DOOR__, PLUMBER 8
+__FIRST_PLAY_IS_LIGHT__ twice): the guards live in the tools now. FIRST LOAD R1 9.5 MB (ceiling 9.6).
+GATES: THE WEIGHT, HEARD 11/0 (new), ONE DECODER 4/0 (new), THE DOG AND THE BIG BLADE 9/0 and A BEAST BITES LIKE A BEAST 8/0 (re-aimed),
+EVERY WEAPON SAYS WHAT HIT 12/0, DEATH SOUNDS 20/0, BULLET LANDS 17/0, EVERY SONG IN TURN 24/0, RADIO LIVES IN THE FEED 6/0, DEMO BUILD 25/0,
+PAGES PUBLISH 31/0, THE WEIGHT 7/0, THE SONGS GO IN 175/1 (BEAT ON THE GRID, quarantined). Red the same on clean main: GUNS HEARD (4),
+SQUIGGLE CREEPIER (2, no Praat), PATCH LAYERS R2 R5, FIRST LOAD T1 T2 (this box).
+SAID OUT LOUD: nobody's ear is claimed; the cries were checked by numbers and pictures, never heard here. heavy_sev 0.6 is a draft: in the gate's
+lopsided fight nearly every blow that did not drop a man was heavy. Older sounds still hold real people's voices (the deaths' 17 breathing,
+coughing, laughing, snoring clips; the punch's breaths; the squiggle from LJ Speech and AudioMNIST): rule 515(a) names the grunts, the rest is
+the coordinator's call (NOTEd).
+NEXT (this lane, in order): (1) THE SONGS IN PIECES (row 869's literal ask, the rest of the songs: 6.5 MB a level, ~20 MB in a fight): all 124
+level files are mono CBR MPEG-1 with the same encoder delay (576): decode a piece's frames with 8 frames of warm-up, schedule pieces back to back
+on the audio clock with a 4 ms overlap, hold the piece playing and the next. (2) THE VOICES BY FAMILY (29.9 MB): the same piece decoder over the
+sprite's byte ranges, the families on screen only. (3) THE LANDINGS (17.6 MB) only in a fight: the count-up's tick and tally to their own small
+sprite first. (4) THE SONGS GO IN's BEAT ON THE GRID re-aimed content-free: the old fold and a kit-onset fold both miss by more than 15 ms on
+levels with no kit (35 and 23 of 186): check each level's encoder delay against the probe's instead. (5) SOUNDS FOUR's NEXT (1) THE TOWN IN
+THE RAIN, (2) the raft's road card sound. (6) EYES hears the card and a fight on his phone (179).
+NOTED: COMBAT TEN (SND.struck(t, e) is the hit's facts as they are), FIGHT SCREEN SEVEN (the big shake can read ours.punch.heavy_sev / punchSev,
+the same line as the heavy hit; ARMORY's 'heavy' the other), TUNING (heavy_sev), PLUMBER SIXTEEN (the decoder and the alive tool for the
+budgets), the coordinator (the real voices; patch tools whose glue had drifted).
+PENDING Paolo: nothing.
+[bb Battle Brothers gives every attack skill its own use and hit sound and every actor type its own hurt and death sounds; ours gives every
+weapon family its swing, hit and miss and every struck body its own made cry.]
+[analog horror: the cries come off the same worn tape as the blows, a throat that is not a person's, close when it is yours and down the
+street when it is theirs.]
+
 FROM ARMORY 6, 12/5 (a hand-off note for SOUNDS FIVE, not this lane's block; rule 515(a), the coordinator: 'give that list to both lanes'):
 EVERY WEAPON NOW SAYS WHAT HIT (BUILD 12/5d, 2235af095). Every weapons.json row carries 'hits_as', one of six: club, blade, pistol, rifle,
 shotgun, heavy (229 rows: 57, 45, 18, 32, 12, 65). THE ONE READ in the fight: (w.of && w.of.hits_as) || w.hits_as (u.weapon; a pistol's shot
