@@ -28,7 +28,9 @@ NEXT, in order: (1) WORLD 24's NEXT (1), NOT BUILT this round, measured: a raid 
 'raided')) and FACTIONS' ledger; town_mix attached[i].active is the one switch every reader honours. Battle Brothers' rule for a burned
 attached location coming back is not in our library (the wiki pages and Grok's two attached-location pages say only 'destroying it removes
 its benefits'): FOR THE COORDINATOR, a Grok ask (the attached_location scripts: how one is burned in a raid or a failed defend, and whether
-and when it is rebuilt), then build it. (2) The fortress barber's plate (above): project COOK EIGHT's sign_barber from its scene, or find
+and when it is rebuilt), then build it. LIGHT RESEARCH 12/5: Battle Brothers' Dev Blog #56 (battlebrothersgame.com/?p=7038, pre-release):
+a place beside a town is raided or burned on its own, the town loses its benefit while it is down, it is NOT lost for ever: it can be
+rebuilt, and contracts put the player in that; no vanilla timer found (a Nexus stronghold mod rebuilds in 7 days, a mod, not Battle Brothers). (2) The fortress barber's plate (above): project COOK EIGHT's sign_barber from its scene, or find
 the plate by its bone in the barber's box. (3) FOR COOK EIGHT: the Cartel's, the Mob's and the Network's yards; when drawn, add the town to
 stations.pictured.train and re-run the dead-signs tool after any town redraw. (4) FOR DIRECTION: golden the hall's men and the dark fronts;
 a sick town's own picture (cots by an open clinic) is art to ask for.
