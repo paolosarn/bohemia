@@ -1,0 +1,38 @@
+POST-MORTEM: THE WALKED STREET'S LEGS IN FOUR GATES RETIRED (FIXES NINE, 12/5/26; VAMILY rules 495(a), 13, 480(b); the coordinator's
+VAMILY: 'the 99 new reds, at the root'). Each gate was red ALONE on main 6c83cf271 (and on 184365410 in FIXES EIGHT's confirm book,
+records/BOHEMIA_FIXES_EIGHT_CONFIRM_ALONE_12_4_26.jsonl) ONLY in the one section that drove the walked street on the alpha. Every other
+section of each gate is the engine or the record and stays, green. The gates as they were: graveyard/walk_legs_retired_12_5_26/.
+The precedents: FIXES 6's POSTMORTEM_PEOPLE_WALK_GATES_RETIRED_11_28_26.txt and POSTMORTEM_WALK_GATES_RETIRED_11_29_26.txt (whole gates;
+here only the dead leg goes, because the rest of each gate holds live rules).
+
+WHY RED: each opened the alpha and read the walked street (the pad, stepOnce, the crowd's BARK_DREW, barkTick, ctFall on a drawn man).
+The exploration walk and tile-to-tile city movement are dead (Paolo 9/28, rule 38(b): 'TILE-TO-TILE THROUGH THE CITY IS DEAD,
+immediately'), and since FIXES 3's __THE_ALPHA_OPENS_ON_THE_MAP__ (11/21) the alpha opens on the map as the demo does, so the street's
+crowd is never drawn: 'nobody drawn', 0 lines, 0 minds on his block, the player never moved. The walk is not a surface he can reach.
+
+One entry each: the gate (its file), the leg retired, the ruling that killed it, and where what still lives is held now.
+
+WHO YOU WERE (gates/who_you_were_gate.js), section E ON THE ALPHA (the origins on the walked surface, a drawn man made to fall, the hurt
+  man's bark heard on the street, the first minute quiet, nothing in the demo): the walk is dead (9/28, 38(b)). HELD NOW: the origins on
+  the surface he plays by THE ORIGIN SETS THE COMPANY, EVERY ORIGIN STARTS LIKE ITSELF and EACH ORIGIN ITS OWN; the injured as the person
+  (rule 36b) by the gate's own section D (BohemiaDown, the company keeps them while they are down) and by LONG INJURY, ROSTER HURT, THE
+  HURT SHOWS ON HIM and STRUCK DOWN, HE STILL FIGHTS; text from a mouth with a portrait (rule 20, 9/20) by EVERY SPEAKER HAS A FACE.
+CREDITOR STANDS (gates/creditor_stands_gate.js), section C ON THE ALPHA (a deed published on the walked street, the generation turned,
+  the man who watched still standing and saying so to the heir's face): the walk is dead (9/28, 38(b)) AND the generations turning is dead
+  (Paolo 12/4, rule 510(a): ONE ACT; the work of acts two and three folds into the nation game, which is not built). HELD NOW: the organ
+  that asks who is still there (sections A and B, engine/bohemia_standing.js and the city's census answer) stays green; deeds and the
+  standing they earn by CITY DEEDS, STANDING and DEED BRIDGE. When the nation game opens from a Bohemia profile (rule 510(d)), what a
+  watcher remembers is that game's to hold.
+CREDITOR WAITS (gates/creditor_waits_gate.js), section D ON THE ALPHA (the street's barks: none in his first minute, loud after, within
+  their declared reach, none in the demo, the pad never halted mid-sentence): the walk and its pad are dead (9/28, 38(b)); the street had no
+  voices (0 and 0). HELD NOW: the one clock, the one gate at the top of every mouth and the declared reach (sections A to C) stay green;
+  nothing forced in the first minute (second votes 9/23) by the road director's firstMinuteLeft (TWELVE MORE ON THE ROAD) and the map's own
+  first-minute legs; text from a mouth with a portrait by EVERY SPEAKER HAS A FACE and ASK HAS A MOUTH.
+BLOCK STRIKES (gates/block_strikes_gate.js), section D THE DOOR HOLDS ON THE DEMO HE PLAYS (re-aimed to the alpha 9/28 'until [no city
+  walk] moves it'; the pad pressed, the block he stood on read, a good and a bad deed witnessed there): the walk is dead (9/28, 38(b)); the
+  player never moved and no mind lived on his block. HELD NOW: the block's door and the owner's cut (engine/bohemia_strike.js) by the gate's
+  own sections A and B on the engine's minds (silence is never a verdict; with you holds, against breaks; the price follows his one), 17/0.
+
+THE COUNT: four gates red alone -> green (WHO YOU WERE 38/0, CREDITOR STANDS 27/0, CREDITOR WAITS 30/0, BLOCK STRIKES 17/0). No gate left the
+suite; no leg that reads a live surface was loosened. A leg that someday needs a street again is a new leg on the map or in a town, not this
+one brought back (the graveyard is final).

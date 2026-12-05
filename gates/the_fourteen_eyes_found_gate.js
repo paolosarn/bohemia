@@ -762,7 +762,13 @@ async function f554(shape) {
   }
   /* PLANT: the old step (the keeper in one line, a name and trade in one, the retinue a man a row at the whole width, the man opened in
      place; upright, a man's effect held to two lines, one at the next step) */
-  await p.evaluate(() => { const s = document.createElement('style'); s.textContent = 'html body #sheet.ns-d1.ns-d3 #sbody>.who .say p{-webkit-line-clamp:1!important}html body #sheet.ns-d1.ns-d3 .hire .nm{white-space:nowrap!important;display:block!important}html body #sheet.ns-d1.ns-d3 .acts:has(>.hire)>.retf,html body #sheet.ns-d1.ns-d3 .acts:has(>.hire)>.retf.open{grid-column:1 / -1!important}html body #sheet.ns-d1.ns-d3 .acts:has(>.hire)>.retf.open .rmore{display:grid!important}html body #sheet.ns-d1.ns-d3 .acts:has(>.hire)>.retf.open .rfig{width:80px!important;height:124px!important}html body #sheet.ns-d1 .retf:not(.open) .rdoes{display:-webkit-box!important;-webkit-line-clamp:2!important}html body #sheet.ns-d1.ns-d2 .retf:not(.open) .rdoes{-webkit-line-clamp:1!important}'; document.head.appendChild(s); });
+  await p.evaluate(() => { const s = document.createElement('style'); s.textContent = 'html body #sheet.ns-d1.ns-d3 #sbody>.who .say p{-webkit-line-clamp:1!important}html body #sheet.ns-d1.ns-d3 .hire .nm{white-space:nowrap!important;display:block!important}html body #sheet.ns-d1.ns-d3 .acts:has(>.hire)>.retf,html body #sheet.ns-d1.ns-d3 .acts:has(>.hire)>.retf.open{grid-column:1 / -1!important}html body #sheet.ns-d1.ns-d3 .acts:has(>.hire)>.retf.open .rmore{display:grid!important}html body #sheet.ns-d1.ns-d3 .acts:has(>.hire)>.retf.open .rfig{width:80px!important;height:124px!important}html body #sheet.ns-d1 .retf:not(.open) .rdoes{display:-webkit-box!important;-webkit-line-clamp:2!important}html body #sheet.ns-d1.ns-d2 .retf:not(.open) .rdoes{-webkit-line-clamp:1!important}'
+    /* FIXES NINE 12/5: and upright the old step stood the man opened at his whole size (80 x 124) with every other follower's effect
+       under him, before this lane's accordion (bohemia_ui_no_scroll.js); UI THREE's whole-lines pass is asked again on the old step,
+       so what it had un-cut on the new one is measured afresh */
+    + 'html body #sheet.ns-d1.ns-d2 .acts:has(>.hire)>.retf.open .rmore{grid-template-columns:80px minmax(0,1fr)!important}html body #sheet.ns-d1.ns-d2 .acts:has(>.hire)>.retf.open .rfig{width:80px!important;height:124px!important}'
+    + 'html body #sheet.ns-d1.ns-d2 .acts:has(>.hire):has(>.retf.open)>.retf:not(.open) .rdoes{display:-webkit-box!important}html body #sheet.ns-d1.ns-d2 .acts:has(>.hire):has(>.retf.open)>.retf:not(.open){grid-template-areas:"face nm act" "face does act"!important;align-items:start!important}';
+    document.head.appendChild(s); try { BohemiaWholeLines.strip(); BohemiaWholeLines.run(); } catch (e) {} });
   await p.waitForTimeout(300);
   const pl = await p.evaluate(HALLWHOLE);
   ok('F554 ' + shape + ' PLANTED (the old step): the leg sees words cut or a row under the glass', pl.bad.length > 0, pl.bad.slice(0, 3).join(' | ') || 'BLIND');
@@ -834,30 +840,33 @@ async function f55x(shape) {
     ok('F552 ' + shape + ' PLANTED (the old speaker, the start\'s men unnamed on the map): the leg sees the blank name', !String(old.name || '').trim(), JSON.stringify(old));
   }
   if (want('F553')) {
-    /* YOUR PLACE on a road: the reason is the road */
+    /* YOUR PLACE on a road: the reason is the road.
+       RE-AIMED 12/5 FIXES NINE (this lane's own leg; rule 492, HOME BASE 6 11/27 'YOUR PLACE IS EASY'): the flow left the phone's page for
+       the map's glass, said by his crew's best man (slices/bohemia_your_place.js; engine/bohemia_home.js step()); the phone's YOUR PLACE
+       page is the record only and says 'NO PLACE YET Your crew shows you good ground on the map.' until he plants, so this leg read the
+       record and went red. THE LAW KEPT, where it is said now: on ground that is no good the face says THAT ground's own reason (the
+       road's, 'This is the road.', or the block beside it that the map grades), never 'Nothing here.' for ground that is not open
+       ground; on good ground it says plant it. The words are the data's (home_base.json flow.why), never typed here. */
     const at = await fr.evaluate(() => { try { loopClose(); } catch (e) {} const x0 = city.x | 0, y0 = city.y | 0;
       for (let r = 0; r < 40; r++) for (let dy = -r; dy <= r; dy++) for (let dx = -r; dx <= r; dx++) { const c = om.at(x0 + dx, y0 + dy); if (c && c.district === 'arterial') { city.x = x0 + dx; city.y = y0 + dy; DAY.day = Math.max(2, DAY.day | 0); try { render(); } catch (e) {} return [city.x, city.y, BohemiaHome.grade(BohemiaHomeMap.probe(city.x, city.y))]; } }
       return null; });
-    const read = async () => { await p.evaluate(() => window.BohemiaPhone && BohemiaPhone.open('home')); await p.waitForTimeout(1200); return p.evaluate(() => { const e = document.querySelector('#bohphone .hb'); return e ? e.innerText.replace(/\s+/g, ' ') : ''; }); };
-    const t = await read(); await shot(p, 'f553_' + shape);
-    /* RE-AIMED FIXES 3 11/26 (HOME BASE's row 549, 'he plants the block beside the street he stands on', homeChoose): on a road the card
-       grades the block he stands on OR THE ONE BESIDE IT and names that block (THE BLOCK NORTH-WEST); measured 11/26 on an arterial, the
-       card read the prison beside it, 'Somebody else's walls', its own true reason. THE LAW KEPT: the card's reason is the reason of the
-       ground it grades (the road's when it grades the road), never 'Nothing stands here' for ground that is not open ground. */
+    const WHY = await fr.evaluate(() => { try { return (BohemiaHome.data().flow || {}).why || {}; } catch (e) { return {}; } });
+    const glass = async () => { await fr.evaluate(() => { try { HOME.here = null; } catch (e) {} try { BohemiaYourPlace.open(); } catch (e) {} });   /* the map grades a block once: asked again */
+      let s = null; for (let i = 0; i < 40; i++) { await p.waitForTimeout(250);
+        s = await fr.evaluate(() => { const y = window.__YOUR_PLACE; if (!y) return null; const l = document.querySelector('#yourplace .line'); return { step: y.step, line: y.line, shown: y.shown, hidden: y.hidden, who: y.who, glass: l ? l.textContent.replace(/\s+/g, ' ').trim() : '' }; }).catch(() => null);
+        if (s && ['bad', 'good', 'none'].indexOf(s.step) >= 0 && s.line && s.shown) break; }
+      return s; };
     const HERE = () => fr.evaluate(() => { try { const h = HOME.here && HOME.here.here; return h && h.g ? { why: h.g.why, ok: !!h.g.ok, district: h.g.district, side: h.side || null } : null; } catch (e) { return null; } });
-    const SAID = { ground: /Nothing stands here/, on_road: /This is the road/, on_water: /This is the water/, on_wash: /A dry wash/, on_rock: /Bare rock/, walled: /Somebody else's walls/, dump: /The dump/, town: /Somebody already lives here/, boss: /This is somebody's place/, water: /No water in reach/, road: /No road comes in/, nothing: /Nothing to stand on/ };
-    const sayTrue = (h, s) => !!h && (h.ok ? !/NOT HERE/.test(s) : (/NOT HERE/.test(s) && !!SAID[h.why] && SAID[h.why].test(s) && (h.why === 'ground' || !/Nothing stands here/.test(s))));
+    const sayTrue = (h, s) => !!h && !!s && (h.ok ? s.step === 'good' : (s.step === 'bad' && !!WHY[h.why] && s.line.indexOf(WHY[h.why]) === 0 && (h.why === 'ground' || h.why === 'nothing' || s.line.indexOf(WHY.ground) < 0)));
+    const s = await glass(); await shot(p, 'f553_' + shape);
     const hr = await HERE();
-    ok('F553 ' + shape + ': YOUR PLACE on a road (' + (at && at[2] && at[2].district) + ' at ' + (at && at[0]) + ',' + (at && at[1]) + ', the cell\'s own reason ' + (at && at[2] && at[2].why) + '): the card grades ' + (hr && hr.side ? 'THE BLOCK ' + hr.side + ' (' + hr.district + ')' : 'the road itself') + ' and says its own reason (' + (hr && hr.why) + '), never that nothing stands here ("' + t.slice(0, 140) + '")',
-      !!at && at[2] && at[2].why === 'on_road' && sayTrue(hr, t) && (hr.side || /This is the road/.test(t)), JSON.stringify({ cell: at && at[2], card: hr }));
-    /* PLANT: the old reason ('ground') for every block the card grades: the leg sees the card's words go false */
-    await fr.evaluate(() => { const g0 = BohemiaHome.grade; window.__G553 = g0; BohemiaHome.grade = function () { const g = g0.apply(this, arguments); if (g && !g.ok) g.why = 'ground'; return g; }; try { HOME.here = null; } catch (e) {} });   /* the map grades a block once: asked again */
-    await p.evaluate(() => { try { BohemiaPhone.open('home'); } catch (e) {} }); await fr.evaluate(() => { city.x += 0; try { render(); } catch (e) {} });
-    await p.evaluate(() => window.BohemiaPhone && BohemiaPhone.open('relations')); await p.waitForTimeout(500);
-    const tp = await read();
-    ok('F553 ' + shape + ' PLANTED (the old reason, \'ground\', for every closed block): the leg sees \'Nothing stands here\' where the truth is ' + (hr && hr.why), /Nothing stands here/.test(tp) && !!hr && !hr.ok && hr.why !== 'ground' && !sayTrue(hr, tp), tp.slice(0, 140));
-    await fr.evaluate(() => { if (window.__G553) BohemiaHome.grade = window.__G553; try { HOME.here = null; } catch (e) {} });
-    await p.evaluate(() => { try { const c = document.querySelector('#bohphone .hb'); const x = document.querySelector('#bohphone .bpclose, #bohphone [data-a="back"]'); if (x) x.click(); } catch (e) {} });
+    ok('F553 ' + shape + ': YOUR PLACE on a road (' + (at && at[2] && at[2].district) + ' at ' + (at && at[0]) + ',' + (at && at[1]) + ', the cell\'s own reason ' + (at && at[2] && at[2].why) + '): on the glass ' + (s && s.who) + ' grades ' + (hr && hr.side ? 'THE BLOCK ' + hr.side + ' (' + hr.district + ')' : 'the road itself') + ' and says its own reason (' + (hr && hr.why) + '), never that nothing is here ("' + (s && s.line) + '", ' + (s && s.shown ? 'on the glass' : 'NOT ON THE GLASS: ' + (s && s.hidden)) + ')',
+      !!at && at[2] && at[2].why === 'on_road' && !!s && s.shown && s.glass.replace(/\s/g, '') === s.line.replace(/\s/g, '') && sayTrue(hr, s) && (!!hr.side || s.line.indexOf(WHY.on_road) === 0), JSON.stringify({ cell: at && at[2] && { why: at[2].why, district: at[2].district }, graded: hr, glass: s }));
+    /* PLANT: the old reason ('ground') for every block the map grades: the leg sees the face's words go false */
+    await fr.evaluate(() => { const g0 = BohemiaHome.grade; window.__G553 = g0; BohemiaHome.grade = function () { const g = g0.apply(this, arguments); if (g && !g.ok) g.why = 'ground'; return g; }; });
+    const sp = await glass();
+    ok('F553 ' + shape + ' PLANTED (the old reason, \'ground\', for every closed block): the leg sees \'' + WHY.ground + '\' where the truth is ' + (hr && hr.why), !!sp && !!hr && !hr.ok && hr.why !== 'ground' && sp.line.indexOf(WHY.ground) >= 0 && !sayTrue(hr, sp), JSON.stringify(sp));
+    await fr.evaluate(() => { if (window.__G553) BohemiaHome.grade = window.__G553; try { HOME.here = null; } catch (e) {} try { BohemiaYourPlace.press('close'); } catch (e) {} });
   }
   if (want('F551')) {
     /* the Mob Museum's debt, fought and won: the end screen names who they were, and its speaker wears his name */
@@ -1156,6 +1165,8 @@ async function f612(shape, plant) {
     const cards = [...sb.querySelectorAll('.acts>.retf')], cut = [], bad = [];
     cards.forEach(k => { const d = k.querySelector('.rdoes'), nm = k.querySelector('.rname'), bt = k.querySelector('.act'), kq = k.getBoundingClientRect();
       if (d && d.scrollHeight > d.clientHeight + 1) cut.push(d.textContent.slice(0, 34));
+      /* FIXES NINE 12/5: an effect not drawn (UI FOUR's tight step, the fullest hall) is whole on a held finger or it is a line lost */
+      if (d && d.textContent.trim() && !d.getClientRects().length && String(k.dataset.tip || '').indexOf(d.textContent.trim()) < 0) cut.push('NOT ON A HELD FINGER: ' + d.textContent.slice(0, 22));
       if (nm && (nm.scrollWidth > nm.clientWidth + 1 || nm.scrollHeight > nm.clientHeight + 1)) bad.push('name ' + nm.textContent.slice(0, 20));
       if (bt) { const b = bt.getBoundingClientRect(); if (b.height < 43.5 || b.right > kq.right + 1 || b.bottom > innerHeight + 0.5) bad.push('button ' + Math.round(b.height) + ' to ' + Math.round(b.bottom)); }
       if (kq.bottom > innerHeight + 0.5 || kq.right > innerWidth + 0.5) bad.push('card to ' + Math.round(kq.bottom)); });

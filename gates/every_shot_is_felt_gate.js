@@ -54,7 +54,10 @@ const D = JSON.parse(rd('records/target/bb/fight_shot.json')), PAGE = rd('slices
 /* ---- S2 ---- */
 { const blk = (PAGE.split('/* ---------------- __EVERY_SHOT_IS_FELT__')[1] || '').split('/* ---------------- /__EVERY_SHOT_IS_FELT__')[0] || '', css = (/#shotflash\{[^}]*\}/.exec(PAGE) || [''])[0], bad = [];
   if (!/if \(ranged && !sling && FIGHT\.isGun\(u\.weapon\)\) shotFelt\(u, t, a\.at \+ B \* 0\.35, B\);/.test(PAGE)) bad.push('the gun\'s line does not ask for it (or asks only for one side)');
-  if (!/placePick\(\); tickShot\(now\);/.test(PAGE)) bad.push('not ticked in the frame');
+  /* RE-AIMED 12/5 FIXES NINE: the frame's one line now places more between the pick and the shot (placeTag, placeBreath, placeWinds, ...),
+     and this read 'placePick(); tickShot(now);' side by side, so it went red with the flash still ticked every frame. It holds the same
+     thing: tickShot(now) is called on the frame's own line, the one that places the pick (one statement, no newline between). */
+  if (!/placePick\(\);[^\n]*?\btickShot\(now\);/.test(PAGE)) bad.push('not ticked in the frame');
   if (!/shotBarrel\(v, X, Y, h, now\);/.test(PAGE)) bad.push('no barrel flash on the man');
   if (!/<div id="shotflash"><\/div>/.test(PAGE) || !/pointer-events:none/.test(css) || /animation|transition/.test(css)) bad.push('the white takes taps or is driven by css');
   if (!/fetch\('\.\.\/records\/target\/bb\/fight_shot\.json', FRESH\)/.test(PAGE)) bad.push('the numbers are not read');

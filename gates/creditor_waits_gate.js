@@ -37,7 +37,6 @@ const ALPHA = path.join(ROOT, 'slices/BOHEMIA_ALPHA_0_9.html');
 const PAGE = path.join(ROOT, 'slices/BOHEMIA_NOBODY_STOPS_YOU_YET_9_24_26.html');
 const REG = path.join(ROOT, 'records/target/BOHEMIA_VOTE_REGISTRY.json');
 const REC = path.join(ROOT, 'records/BOHEMIA_CREDITOR_WAITS_9_24_26.txt');
-const DRIVE = path.join(ROOT, 'tools/bohemia_drive_the_demo.js');
 
 let pass = 0; const fail = [];
 function ok(claim, cond, note) {
@@ -116,75 +115,11 @@ ok('the ambient street keeps the number it has always had, so the street he '
    + 'already has does not change under him', /ambient:\s*7/.test(voice));
 
 /* ======================================================================== */
-head('D. ON THE ALPHA: QUIET FIRST, LOUD AFTER, IN REACH, SILENT IN THE DEMO');
-/* ======================================================================== */
-let drove = false, r = null;
-try {
-  const { open } = require(DRIVE);
-  const d = await open({ file: 'BOHEMIA_ALPHA_0_9.html' });
-  await d.clearCards();
-  drove = true;
-  r = await d.fr.evaluate(async () => {
-    try { ctPeopleWipe(); } catch (e) {}
-    try { render(); } catch (e) {}
-    const out = {};
-    const t0 = CT_PLAY_MS || ctPlayBegan();
-    const walk = (fromS, toS) => {
-      const said = [];
-      for (let t = fromS; t <= toS; t += 1.5) {
-        BARK.p = null; BARK.until = 0; BARK.next = 0;
-        try { render(); barkTick(t0 + t * 1000); } catch (e) {}
-        if (BARK.p && BARK.text)
-          said.push(Math.abs(BARK.at[0] - hx) + Math.abs(BARK.at[1] - hy));
-      }
-      return said;
-    };
-    const early = walk(0, 59);
-    out.early = early.length;
-    const later = walk(61, 200);
-    out.later = later.length;
-    out.furthest = later.length ? Math.max.apply(null, later) : null;
-    const wasDemo = CT_IS_DEMO; CT_IS_DEMO = true;
-    out.inDemo = walk(120, 200).length;
-    CT_IS_DEMO = wasDemo;
-    out.reach = { toYou: CT_VOICE.toYou, overheard: CT_VOICE.overheard,
-                  ambient: CT_VOICE.ambient };
-    /* NOTHING HALTS THE PAD: a bubble is up and he can still walk. */
-    BARK.p = null; BARK.until = 0; BARK.next = 0;
-    try { barkTick(t0 + 90 * 1000); } catch (e) {}
-    out.bubbleUp = !!BARK.p;
-    const x0 = hx, y0 = hy;
-    try { for (let i = 0; i < 4; i++) { stepOnce(i % DIRS.length); render(); } } catch (e) {}
-    out.movedWithBubbleUp = (hx !== x0) || (hy !== y0);
-    return out;
-  });
-  note('lines in the first minute', r.early);
-  note('lines after it', r.later);
-  note('furthest speaker', r.furthest + ' cells, against a reach of '
-    + Math.max(r.reach.toYou, r.reach.ambient));
-  note('lines in the demo', r.inDemo);
-
-  probe('the street really has voices in it, so a zero below is not an empty set',
-        r.later > 10);
-  ok('*** NOBODY SPEAKS IN HIS FIRST MINUTE. *** It used to be the first word at '
-     + '0 ms', r.early === 0, r.early + ' lines');
-  ok('*** AND THE STREET IS NOT MUTED TO BUY IT, which is the control that '
-     + 'matters: shutting everybody up would pass the claim above and give him a '
-     + 'dead town ***', r.later > 10, r.later + ' lines after the minute');
-  ok('nothing speaks from outside its reach',
-     r.furthest !== null && r.furthest <= Math.max(r.reach.toYou, r.reach.ambient),
-     r.furthest + ' cells');
-  ok('*** AND NOTHING FIRES IN THE DEMO ***', r.inDemo === 0, r.inDemo + ' lines');
-  probe('a bubble really was up for the pad test', r.bubbleUp === true);
-  ok('*** AND NOTHING HALTS THE PAD: he walks with somebody mid-sentence ***',
-     r.movedWithBubbleUp === true);
-  ok('and nothing threw while any of it happened', d.errs.length === 0,
-     'page errors ' + d.errs.length + (d.errs.length ? ': ' + d.errs[0] : ''));
-  await d.close();
-} catch (e) {
-  ok('the alpha drive finished', false, e.message);
-}
-probe('the drive really ran, so a green above is not an empty pass', drove);
+/* D. ON THE ALPHA: RETIRED 12/5 BY FIXES NINE (rule 495(a)). It walked the street on the alpha with the pad and counted the street's
+   barks (first minute quiet, loud after, in reach, the pad never halted): the walk and its pad are dead (9/28, rule 38(b)) and the alpha
+   opens on the map since 11/21, so the street had no voices (0 and 0). Where its rulings live now: graveyard/POSTMORTEM_WALK_LEGS_RETIRED_12_5_26.txt; the old file:
+   graveyard/walk_legs_retired_12_5_26/creditor_waits_gate.js. A to C above (one clock, one gate on every mouth, the declared reach) and
+   E and F stay. */
 
 /* ======================================================================== */
 head('E. THE COOK IS A FRAME FROM THE GAME\'S OWN CAMERA (rule 32f)');

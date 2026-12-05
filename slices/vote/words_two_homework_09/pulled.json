@@ -142,10 +142,10 @@
    ],
    "in_the_file": "Chuy Lento took two of our girls' carts and only comes out after dark. Bring me his red ring and it pays {pay} batteries.",
    "filled_with": {
-    "pay": "78"
+    "pay": "84"
    },
-   "line": "Chuy Lento took two of our girls' carts and only comes out after dark. Bring me his red ring and it pays 78 batteries.",
-   "try": "Chuy Lento stole two of our girls' carts, and the bastard only comes out after dark. Bring me the red ring off his finger and I'll pay you 78 batteries out of the camp's money.",
+   "line": "Chuy Lento took two of our girls' carts and only comes out after dark. Bring me his red ring and it pays 84 batteries.",
+   "try": "Chuy Lento stole two of our girls' carts, and the bastard only comes out after dark. Bring me the red ring off his finger and I'll pay you 84 batteries out of the camp's money.",
    "picture_pt": [
     390,
     562
@@ -196,10 +196,10 @@
    ],
    "in_the_file": "The tire yard sells to whoever pays, and whoever pays is shooting at us. Burn it to the ground and it pays {pay} batteries.",
    "filled_with": {
-    "pay": "60"
+    "pay": "65"
    },
-   "line": "The tire yard sells to whoever pays, and whoever pays is shooting at us. Burn it to the ground and it pays 60 batteries.",
-   "try": "The tire yard sells to anybody with batteries, and the ones buying are shooting at my kids. Burn that shit to the ground. I'll give you 60 batteries, everything the parents put in the jar.",
+   "line": "The tire yard sells to whoever pays, and whoever pays is shooting at us. Burn it to the ground and it pays 65 batteries.",
+   "try": "The tire yard sells to anybody with batteries, and the ones buying are shooting at my kids. Burn that shit to the ground. I'll give you 65 batteries, everything the parents put in the jar.",
    "picture_pt": [
     390,
     562
@@ -223,10 +223,10 @@
    ],
    "in_the_file": "The lab lion sleeps on my old eighteenth hole and eats my goats. One beast, very big. Kill it and it pays {pay} batteries.",
    "filled_with": {
-    "pay": "90"
+    "pay": "98"
    },
-   "line": "The lab lion sleeps on my old eighteenth hole and eats my goats. One beast, very big. Kill it and it pays 90 batteries.",
-   "try": "That lab lion sleeps on my old eighteenth hole and eats my goats. One cat, big as a horse. Kill the damn thing and I'll pay you 90 batteries myself.",
+   "line": "The lab lion sleeps on my old eighteenth hole and eats my goats. One beast, very big. Kill it and it pays 98 batteries.",
+   "try": "That lab lion sleeps on my old eighteenth hole and eats my goats. One cat, big as a horse. Kill the damn thing and I'll pay you 98 batteries myself.",
    "picture_pt": [
     390,
     582
@@ -250,10 +250,10 @@
    ],
    "in_the_file": "They keep our people in a dog pen and sell them to the mines. Open that pen and bring one of them home to me, and it pays {pay} batteries.",
    "filled_with": {
-    "pay": "65"
+    "pay": "66"
    },
-   "line": "They keep our people in a dog pen and sell them to the mines. Open that pen and bring one of them home to me, and it pays 65 batteries.",
-   "try": "They keep our people in a dog pen and sell them to the mines. Open that pen and bring even one of them home. The church will give you 65 batteries, everything in the box.",
+   "line": "They keep our people in a dog pen and sell them to the mines. Open that pen and bring one of them home to me, and it pays 66 batteries.",
+   "try": "They keep our people in a dog pen and sell them to the mines. Open that pen and bring even one of them home. The church will give you 66 batteries, everything in the box.",
    "picture_pt": [
     390,
     540
@@ -304,10 +304,10 @@
    ],
    "in_the_file": "Every Thursday a man walks the drug down Boulder Highway and the clinic fills up. Follow him and tell me who he answers to, and it pays {pay} batteries.",
    "filled_with": {
-    "pay": "78"
+    "pay": "83"
    },
-   "line": "Every Thursday a man walks the drug down Boulder Highway and the clinic fills up. Follow him and tell me who he answers to, and it pays 78 batteries.",
-   "try": "Every Thursday a man walks the drugs down Boulder Highway, and by Friday my clinic is full. Follow him and tell me who he answers to. The clinic will give you 78 batteries.",
+   "line": "Every Thursday a man walks the drug down Boulder Highway and the clinic fills up. Follow him and tell me who he answers to, and it pays 83 batteries.",
+   "try": "Every Thursday a man walks the drugs down Boulder Highway, and by Friday my clinic is full. Follow him and tell me who he answers to. The clinic will give you 83 batteries.",
    "picture_pt": [
     390,
     567

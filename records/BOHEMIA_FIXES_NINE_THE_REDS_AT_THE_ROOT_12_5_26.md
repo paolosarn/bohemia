@@ -1,0 +1,65 @@
+# FIXES NINE 12/5 -- THE REDS AT THE ROOT, THE HALL READS WHOLE
+
+The coordinator's ask (VAMILY, FIXES NINE; rules 480, 482, 495, 507, 510 to 515; 461(c) amended: nothing that waits for a tap, gates in
+the foreground with a timeout): (1) the 99 new reds of FIXES EIGHT's walk, at the root; (2) the 27 slow ones it named; (3) the crash check
+red on main. Where a red is another lane's system, it goes to that lane as a job. Session: session_01GKDyut6WU2FUyEkAX2ZAmb.
+Base: main 6c83cf271, rebased onto b9ec49047 and again onto bd96be20a (BUILD 12/5k) before the ship. THE COUNT OF THE 35: 4 green already, 18 fixed here, 1 fixed the same hour by its own lane (SOUNDS FIVE), 12 written to their lanes; and one new red fixed (NO LINE CUT L4). BUILD 12/5o - THE HALL READS WHOLE.
+
+## 1. WHAT FIXES EIGHT LEFT, AND HOW IT WAS WALKED
+FIXES EIGHT's book (records/BOHEMIA_FIXES_EIGHT_CONFIRM_ALONE_12_4_26.jsonl): of the 99, 3 fixed, 33 green alone, 35 RED ALONE by owner, 27
+not yet alone. This round ran each of the 35 ALONE on main, one at a time (no pack), and read its first failing line. Four were green alone
+already (fixed by their owners since): ROSTER HURT 29 s, THE WATER HEARD, THE WHY LINE, THE NAME AT BATTLE BROTHERS PACE.
+
+## 2. FIXED AT THE ROOT (every one green alone after; the cause named where it lived)
+
+THE GAME (a bug he could see):
+| red | the cause | the fix | proof |
+|---|---|---|---|
+| THE FOURTEEN EYES FOUND THREE, F554 (this lane's own, ask row 554) | upright, a follower opened at the hall stood his figure 80 x 124 above his words (card 185 px); at the fitting's last step the sheet filled the glass to its last pixel, so the keeper's sentence ('These want work. Look them ove') and the next follower's line stayed cut: UI THREE's whole-lines pass measured and found no glass to un-cut them | slices/bohemia_ui_no_scroll.js, upright at the dense steps: the opened man stands 40 x 62 beside who he was and his words (as he already does sideways, FIXES 11/10), and the others fold like an accordion to face, name and TAKE ON, their line one tap away | F554 12/0 both shapes, both plants caught (the upright plant now plants the old upright step and asks the whole-lines pass again). VOTE card fixes9-the-hall-reads-whole-12-5 |
+| THE FOURTEEN EYES FOUND FIVE, F612 (this lane's own, row 612) | a fortress's hall holds SEVEN at the posts since the town mix (rule 503); seven kept the old two-a-row followers, which now fit at the last step with all three effects cut mid-word ('Every town in the valley. Then I'v') | seven stand the three in one row like six; the sheet then takes UI FOUR's tightest step and each effect is whole on a held finger and on a tap, never cut; eight or more keep the old way | F612 3/0 both shapes, plant caught; F612's read now proves a hidden effect is on the held finger (data-tip) or it counts as cut |
+
+THE CHECKERS (stale against a newer ruling; each comes back to the truth, none loosened):
+| red | what moved under it | the re-aim |
+|---|---|---|
+| THE FOURTEEN EYES FOUND THREE, F553 (own) | rule 492 (HOME BASE 6, 11/27): YOUR PLACE left the phone's page for the map's glass, said by his crew's best man; the phone's page reads 'NO PLACE YET' | reads the face on the glass (window.__YOUR_PLACE, #yourplace .line) with the data's own words (home_base.json flow.why): on a road 'This is the road. Go north.', never 'Nothing here.'; plant (every closed block 'ground') caught. 6/0 |
+| A FEW WOMEN AT THE POST (RUN TWO) | the names engine lets a woman wear a name worn by both ('Kai Quintero': fits() takes 'x') | W2 holds W3's own test: never a man's name on her body, never an unknown name. 4/0 |
+| THE VOICE IS HIS WORDS V6 (WORDS TWO) | the board jobs' pay moved (ECONOMY: 78 to 84, 60 to 65, 90 to 98, 65 to 66, 78 to 83) and five unjudged homework cards still showed the old numbers | the tool's own --register refreshed the five cards from the game's data (judged cards untouched; the seven unchanged cards kept their pictures and sha). 17/0 |
+| THE COMPANY SCREEN, BATTLE BROTHERS SIMPLE (UI) | CAMP FIVE 12/4 (rule 499(f)): the ACCESSORY slot is the belt ('belt', not 'acc') and a slot like any, so empty it shows the BAG slots' dash | the slot key 'belt'; the open budget 110 to 111, exactly the one dash, measured (60 words, 39 pictures, 12 empty boxes). 48/0 |
+| THE DOG AND THE BIG BLADE, HEARD (SOUNDS THREE) | S1 named the sprite before by '558c5cbae', a local commit never pushed (GitHub: no such commit) | FIXED THE SAME HOUR BY ITS OWN LANE: SOUNDS FIVE (12/5h) froze the sprite before in the repo; this lane's version (the real parent 2e38ae7b2 through tools/bohemia_old_file.js) was dropped at the rebase, one fix, its owner's |
+| EQUIP FROM THE STASH (RUN TWO) | the smith's shelf stands dearest first and the town mix put a good claymore at 408 over his 300 (Buy it shut, 'dear') | he buys the first weapon he can pay for. 7/0 |
+| ONE FILE LOOP (RUN TWO) | rule 506: the fortress's bosses do not talk to a nobody ('THE BOSSES TALK AT 1050 FOLLOWERS'); the hall stands its best man first at 485 | the first contract at a camp (COPPER SHEDS), the first hire he can pay for. 13/0 |
+| THE MAN'S SHEET M3 (FIGHT SCREEN) | ONE WEAPON, ONE NAME (FIGHT SCREEN 5 11/28, row 796): the trade is said once, by the weapon's well | the trade after the level where there is no well, else the well's own name. 7/0 |
+| WHO YOU WERE, CREDITOR STANDS, CREDITOR WAITS, BLOCK STRIKES (PEOPLE, archived; WORLD 16's heir) | each section that drove the walked street on the alpha (the walk is dead, 9/28 rule 38(b); the alpha opens on the map since 11/21; the fold is dead too, rule 510(a)) | that section retired, every engine and record section kept: graveyard/POSTMORTEM_WALK_LEGS_RETIRED_12_5_26.txt, the files as they were in graveyard/walk_legs_retired_12_5_26/. 38/0, 27/0, 30/0, 17/0 |
+| A TWO-HANDER WEARS ITS OWN NAME T3, T4 (RUN TWO) and THE STAT ICONS I3 (UI) | rule 508 (UI SIX 12/2): a man with a level waiting opens on LEVEL UP and the bag and his eight rows are behind BAG n/36, a button on his phone | a real tap on the phone's BAG first, as a player does. 8/0 and 5/0 (three runs) |
+| THE FACE IS HIS OWN FACE F3 (CHARACTER) | rule 506: a fortress's board holds no client for a new crew; the six places gave 6 clients against the floor of 8 | two more places whose boards talk: 9 clients, the floor kept. 18/0 |
+| EVERY SHOT IS FELT S2 (FIGHT SCREEN) | the frame's one line now places more between the pick and the shot | tickShot(now) on the frame's own line, wherever it stands on it. 11/0 |
+| STATS ARE BARS IN HIS ORDER, its fight-card plant (UI THREE) | FIGHT SCREEN folded the bars' hook into drawer itself (rule 495(b)): the plant's text was gone, it planted nothing | the plant takes the call out where it lives; and a plant whose text is not in the file now says BLIND (it read only 'nothing went red'). 47/0 with every plant |
+| THE FIGHT DRAWS WHAT HE WEARS H2 (COMBAT 8) | rule 489: every man of theirs carries a holstered pistol, and a strapped man is never put in a body whose model holds a weapon: no thug or poacher wore one, the leg's floor read 0 | both ways: as shipped no strapped man wears such a body (0 of 300); with the strap switched off (the modder's one switch) the old deal, only to a man who holds that kind (0 wrong of 13) |
+| NO LINE CUT WHILE THERE IS GLASS L4 (UI FOUR; new red, found in this ship's pre-push pass, red on main without this ship) | the fullest hall was a fixed day 9 at NELLIS GATE, which dealt 10 men until the town mix and the round of the towns (rules 503, 504) moved the deal to 9 ('only 9 men and 3 followers stand in it') | the fortnight's fullest day at the same place, traits and recruiter, read off the game (10 now). 12/0, every plant 16/0 |
+
+PRE-PUSH PASS (the gates that read this ship's files; rule 13(a)), all ALONE on the rebased tree b9ec49047 + this ship: every re-aimed gate
+above green; the readers of slices/bohemia_ui_no_scroll.js: THE RETINUE 29/0, THE PERKS FIT 10/0, A WEAPON TELLS YOU WHAT IT CAN DO 7/0, EVERY
+COUNT A PICTURE 15/0, HIS STARS PLAINLY 9/0, THE ITEM CARD AND THE ITEM BOX 42/0, NO LINE CUT 16/0 with plants, STATS ARE BARS 47/0 with
+plants; SCROLLING IS ILLEGAL ran past its 280 s foreground clock (FILED row 669, its own red). CARRY 519/0, PAGES PUBLISH 31/0 (787 of 900
+MB), VOTE TAB 66/0, ASKING 22/0, THE RED DEBT ONLY SHRINKS 4/0. Red before this ship and the same after: GRAVEYARD (quarantined, 14 old
+tokens, none of this ship's files), THE ONE STOPWATCH W2 (the stopwatch's demo hash is 10/25's; RUN re-measures at a cut).
+
+## 3. NOT MINE: WRITTEN TO THEIR LANES AS JOBS (ask rows 885 to 891, red ALONE on main, the game's own behaviour)
+885 COMBAT (THE FORMATION IS KEPT; THE OLD LAYOUT, THE NEW HOUSES E3/E2p; A MAN IS DRAWN ONCE M7: AUTO's moves). 886 UI (the phone's job
+board cuts its words, EYES; the LEVEL UP line at 3.16 to 1, THE CREW SCREEN SEES THE FIGHT F8; HIS FINGER ON THE DOOR D1 at 4x). 887 MOTION
+(THE UI MORPHS EVERYWHERE: the sheet and the loot screen jump, the frames). 888 SOUNDS (ONE SONG ONLY O8: REPO MAN's machine party silent).
+889 WORLD (THE MAP NEVER WAITS ON THE GLASS W6: 128 strokes against 116). 890 COOK (THE STRIP READS AS THE STRIP: 0.03% marquee paint).
+891 PLUMBER (THE PATCH LAYERS ONLY GO DOWN R2/R5 with the hooks' real authors; THE LOT IS BAKED WHILE HE READS W1 1,306 ms).
+
+## 4. THE CRASH CHECK (TWO FIGHTS AND TEN TOWNS, rule 507)
+Run ALONE on main 6c83cf271 (the box to itself, 4 min 33 s): 14 passed, 0 failed. No crash, no reload; pages 3 -> 3 over each span; the heap
+95 -> 96 MB; the iPhone's count at its most 517 MB of 768 (canvases 237 of 270); after each of the ten towns the town screen's sheets 0 MB
+and its pictures 1 to 2 MB; all four plants caught. FIXES EIGHT's red (U1, L1/L2 four runs in five on 99dcbd226) was closed by PLUMBER 15's
+BUILD 12/4zzt NOTHING STAYS BEHIND (ec6ff0c9f). Again alone on this ship's tree (14/0, the most 543 MB) and after the rebase onto
+12/5k (14/0, the most 555 MB, 4 min 37 s): three runs, three green.
+
+## 5. THE 27 SLOW ONES (record section 6 of FIXES EIGHT), ALONE
+In flight after this ship: the next commit of this lane carries the table.
+
+[bb Battle Brothers' hiring screen shows one recruit's sheet at a time beside the list; open one, read him, the rest stay names]
+[analog horror: the drill sergeant's sentence used to stop at '(0 of 1...', like a tape cut mid-word]

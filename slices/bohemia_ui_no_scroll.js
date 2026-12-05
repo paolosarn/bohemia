@@ -162,6 +162,20 @@
        short glass's last step to two in a half-row's wider column */
     + S + ' .retf:not(.open) .rdoes{display:block;-webkit-line-clamp:unset}'
     + 'html body #sheet.ns-d1.ns-d2 .retf:not(.open) .rdoes{display:-webkit-box;-webkit-line-clamp:3}'
+    /* FIXES NINE 12/5 (ask row 554 upright, this lane's own leg F554, red on main since the hall grew its third follower): upright, at the
+       dense steps, the man opened stood his figure at its whole size (80 x 124) above who he was and his words, so his card took 185 px,
+       the sheet filled the glass to its last pixel at the last step and the keeper's words ('These want work. Look them ove') and the
+       next follower's effect stayed cut with no glass left to un-cut them (UI THREE's __NO_LINE_CUT_WHILE_THERE_IS_GLASS__ measures and
+       finds none). Sideways he already stands at half size beside his words (this file, FIXES 11/10); upright he stands the same way
+       (40 x 62 beside who he was and his own words): about 60 px back, the keeper whole and every follower's line whole. No word
+       changes; the figure is the same picture at half its pixels (it is drawn pixelated, so it stays crisp). */
+    /* and, like an accordion, the man he opened is the one he reads: the others fold to their face, name and trade beside their own
+       TAKE ON (UI FOUR's fullest-hall row, __THE_FULLEST_HALL_FITS__), their effect one tap away (a tap on a name opens that man and
+       shows it whole). Measured upright, three by the door: the card 185 -> 161 px, each folded man 57 to 71 -> 44 px */
+    + '@media (orientation:portrait){' + S + '.ns-d2 .acts:has(>.hire)>.retf.open .rmore{grid-template-columns:40px minmax(0,1fr);align-items:start}'
+    +   S + '.ns-d2 .acts:has(>.hire)>.retf.open .rfig{width:40px!important;height:62px!important;align-self:start}'
+    +   S + '.ns-d2 .acts:has(>.hire):has(>.retf.open)>.retf:not(.open) .rdoes{display:none!important}'
+    +   S + '.ns-d2 .acts:has(>.hire):has(>.retf.open)>.retf:not(.open){grid-template-areas:"face nm act";align-items:center;min-height:44px}}'
     /* ---- THE SHOPS: the shelf and the bag are thumb-sized cells ---- */
     + S + ' .grid{grid-template-columns:repeat(auto-fill,minmax(44px,1fr))!important;gap:2px!important}'
     + S + ' .slot{aspect-ratio:auto!important;height:44px;min-height:44px!important;padding:1px!important;gap:0}'
@@ -236,12 +250,17 @@
        (__NO_LINE_CUT_WHILE_THERE_IS_GLASS__) lets the fourth come when the sheet has it. One or two by the door stand half a row
        each as before (a whole row is spare then), and a man opened puts them back as they stood (row 554's own fit). Seven or more
        at the posts (the fair, the recruiter) keep the old two a row: that hall runs past the glass either way (SCROLLING IS ILLEGAL
-       N8, red before this) and the old way lays one of the three beside a last man, which this would lose. */
-    +   S + '.ns-d3 .acts:has(>.hire):has(>.retf+.retf+.retf):not(:has(>.retf.open)):not(:has(>.hire:nth-child(7 of .hire)))>.retf{grid-column:span 2;grid-template-columns:40px minmax(0,1fr) 80px;grid-template-areas:"face nm act" "does does does";align-items:center;align-self:start}'
-    +   S + '.ns-d3 .acts:has(>.hire):has(>.retf+.retf+.retf):not(:has(>.retf.open)):not(:has(>.hire:nth-child(7 of .hire)))>:not(.retf)+.retf{grid-column:1/span 2}'   /* the three start their own row (a last hire alone above them never splits them two and one) */
-    +   S + '.ns-d3 .acts:has(>.hire):has(>.retf+.retf+.retf):not(:has(>.retf.open)):not(:has(>.hire:nth-child(7 of .hire)))>.retf .rname{white-space:normal;overflow:visible;text-overflow:clip;line-height:14px}'
-    +   S + '.ns-d3 .acts:has(>.hire):has(>.retf+.retf+.retf):not(:has(>.retf.open)):not(:has(>.hire:nth-child(7 of .hire)))>.retf .rname span{display:block;margin-left:0}'
-    +   S + '.ns-d3 .acts:has(>.hire):has(>.retf+.retf+.retf):not(:has(>.retf.open)):not(:has(>.hire:nth-child(7 of .hire)))>.retf .rdoes{-webkit-line-clamp:3;line-height:13px!important}'
+       N8, red before this) and the old way lays one of the three beside a last man, which this would lose.
+       FIXES NINE 12/5 (row 612 again, F612 red on main): a fortress's hall holds SEVEN at the posts since the town mix (rule 503, ECONOMY
+       SIX 12/1), and seven kept the old two a row, which now FITS at the last step with the three effects cut mid-word ('Every town in
+       the valley. Then I'v'), so nothing took the hall to UI FOUR's tight step. Seven stand the three in one row like six: at seven the
+       sheet then runs past its box, UI FOUR's __THE_FULLEST_HALL_FITS__ takes it one step smaller, and each effect is whole on a held
+       finger (data-tip) and whole on a tap that opens him, never cut. Eight or more (the fair, the recruiter) keep the old way. */
+    +   S + '.ns-d3 .acts:has(>.hire):has(>.retf+.retf+.retf):not(:has(>.retf.open)):not(:has(>.hire:nth-child(8 of .hire)))>.retf{grid-column:span 2;grid-template-columns:40px minmax(0,1fr) 80px;grid-template-areas:"face nm act" "does does does";align-items:center;align-self:start}'
+    +   S + '.ns-d3 .acts:has(>.hire):has(>.retf+.retf+.retf):not(:has(>.retf.open)):not(:has(>.hire:nth-child(8 of .hire)))>:not(.retf)+.retf{grid-column:1/span 2}'   /* the three start their own row (a last hire alone above them never splits them two and one) */
+    +   S + '.ns-d3 .acts:has(>.hire):has(>.retf+.retf+.retf):not(:has(>.retf.open)):not(:has(>.hire:nth-child(8 of .hire)))>.retf .rname{white-space:normal;overflow:visible;text-overflow:clip;line-height:14px}'
+    +   S + '.ns-d3 .acts:has(>.hire):has(>.retf+.retf+.retf):not(:has(>.retf.open)):not(:has(>.hire:nth-child(8 of .hire)))>.retf .rname span{display:block;margin-left:0}'
+    +   S + '.ns-d3 .acts:has(>.hire):has(>.retf+.retf+.retf):not(:has(>.retf.open)):not(:has(>.hire:nth-child(8 of .hire)))>.retf .rdoes{-webkit-line-clamp:3;line-height:13px!important}'
     +   S + '.ns-d3 .acts:has(>.hire)>.retf{order:1}' + S + '.ns-d3 .acts:has(>.hire)>.retf~:not(.retf){order:2}' + S + '.ns-d3 .acts:has(>.hire)>.retf.open{order:0}'   /* the man opened stands first of them, right after the hires */
     +   S + '.ns-d3 .acts:has(>.hire)>.retf.open{grid-column:span 4;grid-template-columns:40px 46px minmax(0,1fr) 80px;grid-template-areas:"face fig nm act" "face fig does act" "face fig more act"}'
     +   S + '.ns-d3 .acts:has(>.hire)>.retf.open .rmore{display:contents}'

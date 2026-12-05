@@ -121,7 +121,11 @@ const READ = () => new Promise(res => {
   const close = async () => { if (await p.evaluate(() => document.getElementById('sheet').classList.contains('on'))) { await p.click('#close'); await p.waitForTimeout(200); } };
   const company = new Set(MIX.people.filter(q => q.company).map(q => q.look));
   let keepers = 0, posts = 0, clients = 0, crowd = 0; const kBad = [], pBad = [], cBad = [], crBad = [], allFaces = [];
-  for (const [tier, name] of [['camp', 'FACE CAMP'], ['camp', 'DRY WELL'], ['town', 'FACE TOWN'], ['town', 'BLUE DIAMOND'], ['fortress', 'FACE FORT'], ['fortress', 'NELLIS GATE']]) {
+  /* RE-AIMED 12/5 FIXES NINE: since JOBS 4's __THE_BIG_HOUSES_WAIT_FOR_A_NAME__ (rule 506(b), Paolo 12/1: 'the important people don't
+     think you're important enough to even talk to you') a fortress's board holds no client for a new crew (its keeper says so from his
+     own face, read by the keepers' leg), so the six places gave 6 clients against this leg's floor of 8. Two more places whose boards
+     talk (a camp and a town) keep the floor where it was; every place before is still read the same way. */
+  for (const [tier, name] of [['camp', 'FACE CAMP'], ['camp', 'DRY WELL'], ['town', 'FACE TOWN'], ['town', 'BLUE DIAMOND'], ['fortress', 'FACE FORT'], ['fortress', 'NELLIS GATE'], ['camp', 'PUMP CAMP'], ['town', 'FACE MARKET']]) {
     await close();
     await p.evaluate(o => BohemiaSettlement.open({ place: { name: o.name, tier: o.tier }, traits: [], day: 9 }), { name, tier });
     await p.waitForTimeout(450);

@@ -6,6 +6,34 @@
 # FIXES SIX (the chat answers to 'fixes 6', 11/28; FIXES 5 wrote HANDOFF READY 11/28) carries this file on: same job, blocks named FIXES SIX.
 # FIXES SEVEN (the chat answers to 'fixes 7', 12/2; FIXES 6 wrote HANDOFF READY 12/1) carries this file on: same job, blocks named FIXES SEVEN.
 # FIXES EIGHT (the chat answers to 'fixes 8', 12/4; the coordinator's VAMILY on FIXES 7's NEXT) carries this file on: same job, blocks named FIXES EIGHT.
+# FIXES NINE (the chat answers to 'fixes 9', 12/5; the coordinator's VAMILY on FIXES EIGHT's NEXT, rule 514(b)) carries this file on: same job, blocks named FIXES NINE.
+FIXES NINE (session_01GKDyut6WU2FUyEkAX2ZAmb): 12/5 (a) LATEST -- BUILD 12/5o - THE HALL READS WHOLE, BUILT, NOT YET SEEN.
+Record: records/BOHEMIA_FIXES_NINE_THE_REDS_AT_THE_ROOT_12_5_26.md. Rules 480, 482, 495, 507, 510 to 515; 461(c) amended.
+(1) THE 35 RED ALONE (FIXES EIGHT's book), each run ALONE on main 6c83cf271: 4 green already (ROSTER HURT, THE WATER HEARD, THE WHY LINE,
+  THE NAME AT BATTLE BROTHERS PACE); 18 fixed at the root here, 1 by its own lane the same hour (THE DOG AND THE BIG BLADE,
+  SOUNDS FIVE 12/5h), and NO LINE CUT L4, a new red (record s2); 12 the game's own behaviour in another lane's system, written to
+  their lanes as ask rows 885 to 891 (COMBAT, UI, MOTION, SOUNDS, WORLD, COOK, PLUMBER).
+(2) THE GAME, THIS LANE'S OWN: F554 the hall upright (slices/bohemia_ui_no_scroll.js: the man opened 40 x 62 beside his words, the others
+  fold like an accordion, their line one tap away; the keeper and every line whole, 12/0, both plants); F612 a fortress's seven at the
+  posts take the one-row followers and UI FOUR's tight step (each effect whole on a held finger; the leg now proves the tip). F553 reads
+  YOUR PLACE on the map's glass (rule 492): 'This is the road. Go north.', never 'Nothing here.'.
+(3) THE CHECKERS, re-aimed to the newer rulings, none loosened (record s2): WOMEN W2, VOICE V6 (five homework cards refreshed to the
+  game's pay), COMPANY SCREEN (the belt slot, +1 dash), STASH and ONE FILE LOOP (what he can
+  pay for; rule 506's big houses), MAN'S SHEET M3 (one weapon, one name), TWO-HANDER and STAT ICONS (rule 508: tap BAG on his phone
+  first), FACE F3 (two more talking boards), SHOT S2, STATS' plant (now says BLIND when its text is gone), FIGHT DRAWS H2 (rule 489:
+  both ways), NO LINE CUT L4 (the fortnight's fullest day). The walked street's legs of WHO YOU WERE, CREDITOR STANDS, CREDITOR WAITS and
+  BLOCK STRIKES retired (graveyard/POSTMORTEM_WALK_LEGS_RETIRED_12_5_26.txt), every engine leg kept.
+(4) THE CRASH CHECK: TWO FIGHTS AND TEN TOWNS 14/0 ALONE on main 6c83cf271 (4 min 33 s; the most 517 MB of 768, towns 0 MB left):
+  PLUMBER 15's 12/4zzt closed FIXES EIGHT's red.
+VOTE card fixes9-the-hall-reads-whole-12-5 (the hall upright, a follower opened, BEFORE and NOW).
+NEXT, IN THIS ORDER: (a) the 27 slow ones ALONE (record s5; the map of names to commands in this lane's record; YOUR PLACE, PLANTED and
+  HIS PLACE, HIS WAY are their names with commas), TWO FIGHTS AND TEN TOWNS twice more alone (flakiness); (b) SCROLLING IS ILLEGAL ran past
+  280 s here (FILED row 669): its own clock; (c) THE ONE STOPWATCH W2 is red on main before this (RUN's cut re-measures it); (d) the 16 CAN
+  LIFT of FIXES EIGHT's record s4 (strike each from gates/BOHEMIA_QUARANTINE.txt once green alone, lower the ratchet). Never send_later or
+  anything that waits on a tap.
+[bb Battle Brothers' hiring screen shows one recruit's sheet at a time beside the list; open one, read him, the rest stay names]
+[analog horror: the drill sergeant's sentence used to stop at '(0 of 1...', like a tape cut mid-word]
+
 FIXES EIGHT (session_01GKDyuwTvfaUpCqmoLUEK4Z): 12/4 (a) LATEST -- BUILD 12/4zzs - THE OLD ORDER KEEPS THE FIELD (4887de8f4),
 BUILT, NOT YET SEEN. Record: records/BOHEMIA_FIXES_EIGHT_THE_WALK_DONE_12_4_26.md. Rules 480, 482, 495, 507, 510; 461(c) amended.
 (1) THE WALK IS DONE (about 90 steps of 578 s, main cb6701e27 to 184365410): of 1,342, ANSWERED 1,298 (GREEN 872, RED 426: 327

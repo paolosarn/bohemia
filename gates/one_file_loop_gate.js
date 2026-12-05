@@ -34,8 +34,11 @@ const srv = http.createServer((rq, rs) => {
 
   await p.screenshot({ path: shot('MAP') });
   ok('it opens on the map with you on it', await G(() => LOOP.G.mode === 'map'));
-  /* 1. travel to the fortress at 5x */
-  await tapAt(await G(() => LOOP.placeAt('fort')));
+  /* 1. travel at 5x to a place whose board talks to a new crew. RE-AIMED 12/5 FIXES NINE: this went to THE FORT, a fortress, and since
+     rule 506 (Paolo 12/1: 'the biggest, most important cities... won't talk to a nobody') its elder says 'Los jefes here don't talk to
+     a crew nobody knows... THE BOSSES TALK AT 1050 FOLLOWERS' and holds no button, so the leg timed out on the game being right. A new
+     company takes its first contract where Battle Brothers' does, at a small place: COPPER SHEDS, a camp (its elder hands the work). */
+  await tapAt(await G(() => LOOP.placeAt('shed')));
   await p.click('#pad button[data-s="5"]');
   ok('tap a place and the party travels at 5x', await G(() => LOOP.G.party.path.length > 0 && LOOP.G.speed === 5));
   const arrived = await waitFor(() => LOOP.G.mode === 'settle' && document.getElementById('settle').style.display === 'block', 60000);
@@ -87,7 +90,9 @@ const srv = http.createServer((rq, rs) => {
      click below landed on the board's leftover client button); wait for it to go */
   await fr().waitForFunction(() => !document.getElementById('arrive'), null, { timeout: 6000 }).catch(() => {});
   await p.mouse.click(...Object.values(await fr().evaluate(() => { const w = BohemiaSettlement.where('hall'); return {x:w.x, y:w.y}; }))); await p.waitForTimeout(300);
-  await fr().click('#sbody .act'); await p.waitForTimeout(300);
+  /* RE-AIMED 12/5 FIXES NINE: the hall stands its best man first (BEST, a rare pit fighter at 485 batteries with his kit) and a man he
+     cannot pay for has his Hire shut, so the leg's first-button click timed out; he hires the first man he can pay for, as he would */
+  await fr().click('#sbody .hire>.act:not([disabled])'); await p.waitForTimeout(300);
   ok('hire one at the hall', await G(() => LOOP.G.crew.length === 4), await G(() => LOOP.G.crew.map(c => c.name + ':' + c.role).join()));
   await fr().click('#leave'); await p.waitForTimeout(300);
   /* 6. a night passes and the wage comes out */

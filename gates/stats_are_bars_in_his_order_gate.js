@@ -61,7 +61,10 @@ const HOST = '<!doctype html><html><head><meta charset="utf-8"><meta name="viewp
   + '<script>window.BOH_START={picks:function(){return window.__PICKS;}};window.__PICKS=null;</script>'
   + '<script src="engine/bohemia_crew_door.js"></script></body></html>';
 const TYPE = { '.html': 'text/html', '.js': 'text/javascript', '.png': 'image/png', '.json': 'application/json', '.webp': 'image/webp', '.woff2': 'font/woff2', '.ttf': 'font/ttf', '.mp3': 'audio/mpeg', '.ogg': 'audio/ogg', '.wav': 'audio/wav' };
-/* a server that can plant a defect: {'/engine/bohemia_stats.js': [[from, to]], ...} */
+/* a server that can plant a defect: {'/engine/bohemia_stats.js': [[from, to]], ...}. FIXES NINE 12/5: a plant whose text is no longer in
+   the file plants nothing, and its leg used to read only 'nothing went red' (the fight card's plant, after its hook was folded into
+   drawer); now the plant names itself BLIND, so a moved line is found the run it moves. */
+const BLIND = new Set();
 function serve(plant) {
   const srv = http.createServer((rq, rs) => {
     const u = decodeURIComponent(rq.url.split('?')[0]);
@@ -69,7 +72,7 @@ function serve(plant) {
     const f = path.join(ROOT, u.replace(/^\/+/, ''));
     if (!f.startsWith(ROOT) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { rs.statusCode = 404; return rs.end(); }
     rs.setHeader('content-type', TYPE[path.extname(f)] || 'application/octet-stream');
-    if (plant && plant[u]) { let t = fs.readFileSync(f, 'utf8'); plant[u].forEach(([a, b]) => { t = t.split(a).join(b); }); return rs.end(t); }
+    if (plant && plant[u]) { let t = fs.readFileSync(f, 'utf8'); plant[u].forEach(([a, b]) => { if (t.indexOf(a) < 0) BLIND.add(u + ': ' + a.trim().slice(0, 50)); t = t.split(a).join(b); }); return rs.end(t); }
     fs.createReadStream(f).pipe(rs);
   });
   return new Promise(r => srv.listen(0, '127.0.0.1', () => r(srv)));
@@ -376,7 +379,10 @@ const PLANTS = [
   { name: 'the fill off the maximum', want: ['C3', 'H2'], plant: { '/engine/bohemia_stats.js': [["return Math.max(0, Math.min(1, (+n || 0) / maxOf(k)));", "return Math.max(0, Math.min(1, (+n || 0) / (maxOf(k) * 0.8)));"]] } },
   { name: 'the tick at the top roll, not the middle', want: ['C4', 'H2'], plant: { '/engine/bohemia_stats.js': [["DATA.mid_roll[k][Math.max(0, Math.min(3, st))]", "DATA.best_roll[k][Math.max(0, Math.min(3, st))]"]] } },
   { name: 'the change column grows when a change shows', want: ['C7'], plant: { '/engine/bohemia_stats.js': [['minmax(0,1fr) 40px;align-items', 'minmax(0,1fr) auto;align-items']] } },
-  { name: 'the fight card left in Battle Brothers\' words', want: ['F1'], only: 'fight', plant: { '/slices/BOHEMIA_FIGHT.html': [['drawer = function (v) { base(v); try { if (window.BohemiaStats) fightBars(v); } catch (e) {} };', 'drawer = function (v) { base(v); };']] } },
+  /* RE-AIMED 12/5 FIXES NINE: the fight's card no longer wraps drawer in a hook (base(v) then fightBars(v)); FIGHT SCREEN folded the call
+     into drawer itself, its owning function (rule 495(b)), so the old text was not in the page, this plant changed nothing and the
+     leg read 'nothing went red'. The plant takes the call out where it lives now: the card left in Battle Brothers' words, F1 red. */
+  { name: 'the fight card left in Battle Brothers\' words', want: ['F1'], only: 'fight', plant: { '/slices/BOHEMIA_FIGHT.html': [['  try { if (window.BohemiaStats) fightBars(v); } catch (_e) {}   /* UI THREE\'s eight bars (fightBars, below) */', '']] } },
   { name: 'the damage icon taken off the shop and the fight\'s weapon card', want: ['P2', 'F2'], plant: { '/slices/BOHEMIA_SETTLEMENT_SCREEN.html': [["c.dataset.stat = 'damage'; c.insertBefore(statImg('damage'), c.firstChild);", "c.dataset.stat = 'damage';"]],
     '/slices/bohemia_ui_materials.js': [["[/^damage/i, ['damage']]];", "];"]] } },
   { name: 'X to Y put back in the shop', want: ['P1'], plant: { '/slices/BOHEMIA_SETTLEMENT_SCREEN.html': [["try{ if(box && window.BohemiaStats) shopArrows(box); }catch(e){}", ""]] } },
@@ -421,7 +427,8 @@ const PLANTS = [
       try { if (!pl.only || pl.only === 'crew') await crew(b, PROFILES[0], pl.plant, legs); if (!pl.only || pl.only === 'town') await town(b, PROFILES[0], pl.plant, legs); if (!pl.only || pl.only === 'fight') await fight(b, PROFILES[0], pl.plant, legs); if (pl.only === 'dense') await dense(b, PROFILES[0], pl.plant, legs); } finally { console.log = log; }
       pass = saved.p; fail = saved.f;
       const red = pl.want.filter(k => legs[k] === false);
-      ok('PLANT ' + pl.name + ': caught (' + (red.join(', ') || 'nothing went red') + ')', red.length > 0);
+      const blind = Object.keys(pl.plant).map(u => [...BLIND].filter(x => x.indexOf(u + ': ') === 0)).flat();
+      ok('PLANT ' + pl.name + ': caught (' + (red.join(', ') || 'nothing went red') + ')' + (blind.length ? ' BLIND, the planted text is not in the file: ' + blind.join(' | ') : ''), red.length > 0 && !blind.length);
     }
   }
   await b.close();

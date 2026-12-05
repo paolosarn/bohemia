@@ -78,12 +78,24 @@ const FLOOR = { door_pistol: 114, door_pipe: 110, sledge: 113 };   /* COMBAT 8 1
        poacher's hatchet) is dealt only to a man whose weapon is a one-hander of that class; measured 11/5 before: the thug's body went
        to men with a woodcutter's axe, a pitchfork, a shortsword, and the poacher's to men with a bow (a hatchet drawn, a bow shot) */
     const MC = D.ours.model_carries.value.looks;
+    /* RE-AIMED 12/5 FIXES NINE: since __EVERYBODY_IS_STRAPPED__ (rule 489, Paolo 11/27: 'most enemies should be having pistols') every man
+       of theirs with a blade, a club or a bow carries a holstered pistol, and freeLook never puts a strapped man in a body whose own model
+       holds a weapon (the gun would be drawn beside the pipe): over 60 deals no thug or poacher wore such a body, so this leg's floor
+       (one man at least) read 0 and went red with the rule kept. It now holds both ways: (a) AS SHIPPED, no strapped man wears a body
+       that carries its own weapon; (b) with the strap switched off (DB.newEnemies.numbers.strapped, the modder's one switch), the deal
+       that used to happen happens, and only to a man who holds that kind (the old leg, its floor kept). */
+    const deal = (k) => { ctx.setSeed(500 + k); F.setup({ company: crew.slice(2), cap: 12, deploy: false, formation: null, flat: true, band: ['brigand_thug', 'brigand_thug', 'brigand_poacher', 'brigand_poacher', 'brigand_thug'] }); return F.S.units.filter(u => u.side === 'them'); };
+    let strapped = 0, strappedIn = 0; const exS = [];
+    for (let k = 0; k < 60; k++) { try { deal(k).forEach(u => { if (!u.strapped) return; strapped++; if (MC[u.look]) { strappedIn++; if (exS.length < 3) exS.push(u.look); } }); } catch (e) { /* a band the board cannot field */ } }
+    leg(strapped > 0 && strappedIn === 0, '  H2a AS SHIPPED: no man strapped with a pistol wears a body that carries its own weapon (a gun and a pipe in one figure)', strappedIn + ' of ' + strapped + ' strapped men over 60 deals' + (exS.length ? ' (' + exS.join('; ') + ')' : ''));
+    const SN = D.newEnemies && D.newEnemies.numbers && D.newEnemies.numbers.strapped, was = SN && SN.value;
     let inModel = 0, wrong = 0; const ex = [];
-    for (let k = 0; k < 60; k++) { try { ctx.setSeed(500 + k); F.setup({ company: crew.slice(2), cap: 12, deploy: false, formation: null, flat: true, band: ['brigand_thug', 'brigand_thug', 'brigand_poacher', 'brigand_poacher', 'brigand_thug'] });
-      F.S.units.filter(u => u.side === 'them' && MC[u.look]).forEach(u => { inModel++; const w = u.weapon;
+    try { if (SN) SN.value = false;
+      for (let k = 0; k < 60; k++) { try { deal(k).filter(u => MC[u.look]).forEach(u => { inModel++; const w = u.weapon;
         const fits = w && !F.isRanged(w) && (w.hands || 1) === 1 && MC[u.look].classes.indexOf(w.class) >= 0;
         if (!fits) { wrong++; if (ex.length < 3) ex.push(u.look + ' with ' + (w && w.id)); } }); } catch (e) { /* a band the board cannot field */ } }
-    leg(wrong === 0 && inModel > 0, '  H2 a body that carries its own weapon goes only to a man who holds that kind (no bow, gun, two-hander or blade out of the thug\'s pipe)',
+    } finally { if (SN) SN.value = was; }
+    leg(wrong === 0 && inModel > 0, '  H2 a body that carries its own weapon goes only to a man who holds that kind (no bow, gun, two-hander or blade out of the thug\'s pipe; the strap off)',
       wrong + ' wrong of ' + inModel + ' men dealt such a body over 60 deals' + (ex.length ? ' (' + ex.join('; ') + ')' : ''));
   }
   if (process.argv.indexOf('--quick') >= 0) return done();

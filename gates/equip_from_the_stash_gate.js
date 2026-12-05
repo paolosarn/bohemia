@@ -30,7 +30,11 @@ const srv = http.createServer((rq, rs) => {
   /* 1. buy a weapon at the smith */
   await p.evaluate(() => BohemiaSettlement.where('smith')); await p.waitForTimeout(200);
   const ps = await p.evaluate(() => BohemiaSettlement.where('smith')); await p.mouse.click(ps.x, ps.y + 30); await p.waitForTimeout(700);
-  await p.click('#shelfgrid .slot.full'); await p.waitForTimeout(400);
+  /* RE-AIMED 12/5 FIXES NINE: the shelf stands dearest first (Battle Brothers' order) and the town's mix (rule 503, ECONOMY SIX) now
+     puts a good claymore at 408 on top, over the 300 he holds: it wears the red price (__THE_PRICE_AT_A_GLANCE__, class 'dear') and
+     its Buy it is shut, so the leg timed out on a button a player cannot press. He buys the first weapon he can pay for, as he would;
+     the four things the gate holds are the same. */
+  await p.click('#shelfgrid .slot.full:not(.dear)'); await p.waitForTimeout(400);
   await p.click('#sbody .act:has-text("Buy it")'); await p.waitForTimeout(400);
   const bought = await p.evaluate(() => { const b = JSON.parse(localStorage.getItem('bohemia.bag.v1') || '[]'); return b.filter(i => i.kind === 'weapon').map(i => ({ id: i.id, name: i.name })); });
   ok('a weapon bought at the smith lands in the stash', bought.length === 1, bought.map(i => i.name).join());

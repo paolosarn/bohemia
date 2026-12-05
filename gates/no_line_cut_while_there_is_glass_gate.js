@@ -84,7 +84,11 @@ async function fullest(b, prof, plant) {
     await p.addScriptTag({ url: 'bohemia_ui_materials.js' }); await p.addScriptTag({ url: 'bohemia_ui_no_scroll.js' });
     await p.evaluate(() => { const c = JSON.parse(localStorage.getItem('bohemia.camp.v1') || '{}'); c.retinue = ['recruiter']; c.cart = c.cart || 0; localStorage.setItem('bohemia.camp.v1', JSON.stringify(c)); });
     const traits = JSON.parse(fs.readFileSync(path.join(ROOT, 'records/target/settlement_traits.json'), 'utf8')).traits.filter(t => t && t.recruits_mult > 1);
-    await p.evaluate(tr => BohemiaSettlement.open({ place: { name: 'NELLIS GATE', tier: 'fortress' }, traits: tr, day: 9, batteries: 400 }), traits);
+    /* RE-AIMED 12/5 FIXES NINE: the fullest hall is whichever day deals the most men, read off the game; a fixed day 9 dealt 10 until the
+       town mix and the round of the towns (rules 503, 504) moved the deal, and then 9, and this leg read 'only 9 men' with the hall fine.
+       The fortnight's fullest day at the same place, the same market-day traits and the recruiter in camp (10 or 11 men now) */
+    const day = await p.evaluate(tr => { let best = 1, most = -1; for (let d = 1; d <= 14; d++) { BohemiaSettlement.open({ place: { name: 'NELLIS GATE', tier: 'fortress' }, traits: tr, day: d, batteries: 400 }); const n = BohemiaSettlement.recruits().length; if (n > most) { most = n; best = d; } } return best; }, traits);
+    await p.evaluate(({ tr, day }) => BohemiaSettlement.open({ place: { name: 'NELLIS GATE', tier: 'fortress' }, traits: tr, day: day, batteries: 400 }), { tr: traits, day });
     await p.waitForTimeout(1500);
     const xy = await p.evaluate(() => BohemiaSettlement.where('hall')); await p.touchscreen.tap(xy.x, xy.y); await p.waitForTimeout(2800);
     o.rest = await p.evaluate(FULL);

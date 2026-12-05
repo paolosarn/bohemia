@@ -58,7 +58,11 @@ const ROW = (TABLE.match(/^\| post\.women_share \| ([0-9.]+) \|/m) || [])[1];
       ['camp', 'town', 'fortress'].forEach(tier => { for (let k = 0; k < 8; k++) {
         S.open({ place: { tier, name: tier.toUpperCase() + ' ' + k }, day: k * 7 });
         S.recruits().forEach(r => { seen.post++; if (body(r.look) === 'm' && sex(r.name) === 'f') bad.push('post ' + r.look + ' ' + r.name);
-          if (r.woman) { seen.women = (seen.women || 0) + 1; if (body(r.look) !== 'f' || sex(r.name) !== 'f') bad.push('post woman ' + r.look + ' ' + r.name); } });
+          /* RE-AIMED FIXES NINE 12/5: a woman's name is one the names engine says fits her (BohemiaNames.roll's fits(): 'f', or
+             'x', a name worn by both, Kai, Sunny); the leg read 'not f' and went red on 'Kai Quintero' at a post. W3 below already
+             held the engine's own test (no man's name on her, nmM === 0); W2 now holds the same one, never looser: a man's name on
+             her body is still red. */
+          if (r.woman) { seen.women = (seen.women || 0) + 1; if (body(r.look) !== 'f' || sex(r.name) === 'm' || !sex(r.name)) bad.push('post woman ' + r.look + ' ' + r.name); } });
       } });
       return { women, notHer, share: S.womenShare(), looks: S.womenLooks().length, sexes: M.people.reduce((o, x) => { o[x.sex || 'unset'] = (o[x.sex || 'unset'] || 0) + 1; return o; }, {}), bad, seen };
     });

@@ -52,8 +52,7 @@ const section = (name, fn) => {
 };
 const done = () => {
   console.log('BLOCK STRIKES GATE: ' + pass + ' passed, ' + fail + ' failed'
-    + '  (silence is never a verdict, no weight is typed, and the door is proved'
-    + ' holding on the demo he plays)');
+    + '  (silence is never a verdict, no weight is typed, and the door holds on the block\'s own minds)');
   process.exit(fail ? 1 : 0);
 };
 
@@ -148,101 +147,9 @@ section('B no weight is typed', () => {
    asfff"), which became rule 29. The asks are rebuilt as contracts and events
    from people in places, so a check on the notice's wording holds nothing.
    EVERY OTHER SECTION IN THIS GATE IS REAL MECHANICS AND STAYS. -------------- */
-/* ---- D. THE DOOR HOLDS, ON THE DEMO HE PLAYS ----------------------------- */
-(async () => {
-  let D;
-  try { D = require(path.join(ROOT, 'tools/bohemia_drive_the_demo.js')); }
-  catch (e) { ok('the one driver is available', false, e.message); return done(); }
-
-  let d = null;
-  /* RE-AIMED 9/28 BY RUN (rule 38b/c, [no city walk]): THE DEMO NO LONGER WALKS THE CITY -- it
-     opens on the map and the walk pad is stripped from it. This section walks a block and
-     reads who is standing on it, which is the walked street, and the walked street lives in
-     the ALPHA until [no city walk] moves it to archive/ (rule 18g). Same legs, same numbers,
-     measured where the street still is; not loosened. */
-  try { d = await D.open({ alpha: true }); } catch (e) { ok('the alpha opens', false, e.message); return done(); }
-
-  try {
-    await d.fr.evaluate(fs.readFileSync(path.join(ROOT, 'engine/bohemia_strike.js'), 'utf8'));
-    const pad = await d.fr.evaluate(() => {
-      const e = document.getElementById('pad'); if (!e) return null;
-      const r = e.getBoundingClientRect();
-      return { cx: Math.round(r.x + r.width / 2), cy: Math.round(r.y + r.height / 2),
-               rad: Math.round(r.width / 2) };
-    });
-    if (!pad) { ok('the walk pad is on the glass', false); await d.close(); return done(); }
-
-    const start = await d.fr.evaluate(() => ({ hx: hx, hy: hy }));
-    /* PRESS OFF CENTRE. The pad is a ring: tapping its middle is not a direction,
-       and the first cut of this walked nowhere and reported a still player's
-       numbers as a walk. Same shape as PLUMBER's player-against-a-wall. */
-    const dirs = [[0, -1], [1, 0], [0, 1], [-1, 0]];
-    for (let r0 = 0; r0 < 4; r0++) {
-      const off = Math.round(pad.rad * 0.7);
-      for (let k = 0; k < 12; k++) await d.tapAt(pad.cx + dirs[r0][0] * off, pad.cy + dirs[r0][1] * off);
-      await d.page.waitForTimeout(450);
-    }
-
-    const r = await d.fr.evaluate((start) => {
-      const O = { moved: (hx !== start.hx || hy !== start.hy) };
-      const KK = window.BohemiaStrike, S = window.BohemiaStanding, M = window.CT_MINDS || {};
-      const now = ctMinuteNow();
-      const NB = BohemiaPopulation.NB, nx = (((hx / FN) | 0) / NB) | 0, ny = (((hy / FN) | 0) / NB) | 0;
-      const blk = KK.onBlock(M, nx, ny);
-      O.playerCV = typeof PLAYER_CV !== 'undefined' ? !!PLAYER_CV : false;
-      O.drew = (typeof BARK_DREW !== 'undefined' && BARK_DREW) ? BARK_DREW.length : -1;
-      O.minds = Object.keys(M).length;
-      O.onBlock = blk.length;
-      O.weights = Object.keys(S.DEED_WEIGHT || {}).length;
-      O.before = KK.held(M, '@', now, { nx: nx, ny: ny });
-      O.cutBefore = KK.cutSticks(M, '@', now, { nx: nx, ny: ny }).sticks;
-
-      /* A DEED THE BLOCK IS STANDING RIGHT THERE FOR, through the game's own
-         witness(), with the game's own filled table and the block's own minds. */
-      const good = Object.keys(S.DEED_WEIGHT).filter(k => S.DEED_WEIGHT[k] > 0)[0];
-      const bad = Object.keys(S.DEED_WEIGHT).filter(k => S.DEED_WEIGHT[k] < 0)[0];
-      O.haveKinds = !!(good && bad);
-      const pos = {}; blk.forEach(m => { pos[m.owner] = { x: hx, y: hy }; });
-      O.seenGood = S.witness(blk.slice(0, 4), now, '@', good, hx, hy, o => pos[o] || null);
-      O.afterGood = KK.held(M, '@', now + 1, { nx: nx, ny: ny });
-      O.cutAfterGood = KK.cutSticks(M, '@', now + 1, { nx: nx, ny: ny }).sticks;
-      O.seenBad = S.witness(blk.slice(4), now + 1, '@', bad, hx, hy, o => pos[o] || null);
-      O.afterBoth = KK.held(M, '@', now + 2, { nx: nx, ny: ny });
-      return O;
-    }, start);
-
-    section('D the door holds on the demo', () => {
-      /* THE VALIDITY FLOOR FIRST: a sample from a player who never moved is not a
-         slow sample, it is a broken one. */
-      ok('*** THE PLAYER ACTUALLY MOVED, so this sample is a walk ***', r.moved === true);
-      ok('the demo sends the body in, so people are drawn (' + r.drew + ' on screen)',
-         r.playerCV === true && r.drew > 0, JSON.stringify({ cv: r.playerCV, drew: r.drew }));
-      ok('*** MINDS EXIST IN THE GAME (' + r.minds + '), WHICH THE 9/15 MEASUREMENT SAID THEY NEVER DO ***',
-         r.minds > 0);
-      ok('and some of them live on the block the player is standing on (' + r.onBlock + ')',
-         r.onBlock > 0);
-      ok('his quest corpus fills the weight table (' + r.weights + ' kinds)', r.weights > 0);
-      ok('there is both a good deed kind and a bad one in it', r.haveKinds === true);
-
-      ok('before anyone has seen anything the block is NOT_KNOWN',
-         r.before.held === 'NOT_KNOWN', JSON.stringify(r.before.held));
-      ok('and the cut sticks while nobody knows you', r.cutBefore === true);
-
-      ok('a good deed is witnessed by the block (' + r.seenGood + ')', r.seenGood > 0);
-      ok('*** AND THE BLOCK HOLDS THE DOOR ***',
-         r.afterGood.held === 'HELD' && r.afterGood.vouch > r.afterGood.wont,
-         JSON.stringify(r.afterGood));
-      ok('*** SO THE OWNER\'S CUT STOPS STICKING ***', r.cutAfterGood === false);
-
-      ok('a bad deed is witnessed too (' + r.seenBad + ')', r.seenBad > 0);
-      ok('and it is counted against you without breaking a majority',
-         r.afterBoth.wont > 0 && r.afterBoth.asked === r.afterBoth.vouch + r.afterBoth.wont,
-         JSON.stringify(r.afterBoth));
-    });
-    ok('nothing threw on the demo', d.errs.length === 0, d.errs.slice(0, 2).join(' | '));
-  } catch (e) {
-    fail++; console.log('  > FAIL D the door holds on the demo could not be measured  [' + e.message + ']');
-  }
-  try { await d.close(); } catch (e) {}
-  done();
-})();
+/* ---- D. THE DOOR HOLDS, ON THE DEMO HE PLAYS: RETIRED 12/5 BY FIXES NINE (rule 495(a)) ----------------------------
+   It walked a block on the alpha with the pad (re-aimed there 9/28 'until [no city walk] moves it') and read who lived on the block he
+   stood on: the walk is dead (9/28, rule 38(b)) and the alpha opens on the map since 11/21, so the player never moved, nobody was drawn
+   and no mind lived on his block (0, 0, 0). The block's door (engine/bohemia_strike.js) is held by A and B above, on the engine's own
+   minds. Where its ruling lives now: graveyard/POSTMORTEM_WALK_LEGS_RETIRED_12_5_26.txt; the old file: graveyard/walk_legs_retired_12_5_26/block_strikes_gate.js. */
+done();

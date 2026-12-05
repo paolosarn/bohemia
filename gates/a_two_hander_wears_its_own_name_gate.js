@@ -115,6 +115,18 @@ const srv = http.createServer((rq, rs) => { const f = path.join(ROOT, decodeURIC
     let rf = null; for (let k = 0; k < 50 && !rf; k++) { await P.waitForTimeout(300); rf = P.frames().find(x => /ROSTER_SCREEN/.test(x.url())); }
     await rf.waitForFunction(() => window.BohemiaRosterScreen && BohemiaRosterScreen.state.ready && BohemiaRosterScreen.state.bag.length >= 3, null, { timeout: 20000 }).catch(() => {});
     await P.waitForTimeout(800);
+    /* RE-AIMED 12/5 FIXES NINE: UI SIX's toggle (rule 508, 12/2: 'the inventory and level up perk choice on the same screen, it should be
+       toggle for real') opens a man with a level waiting on LEVEL UP, and the demo's YOU has one: the bag was behind BAG n/36 and every
+       tap of this leg found no stash (his pistol stayed, the fight read the dagger). He presses BAG first, a real tap, as a player does. */
+    /* the flip is on his phone while the screen is up (bohemia_phone.js crewPaint: the screen's own #viewflip steps off the glass and the
+       phone's .ctabs carry it, pressed through the screen's own button) */
+    let flip = null;
+    for (let k = 0; k < 60 && !flip; k++) {   /* up to 15 s: the phone paints its crew panel after the screen is up */
+      if (!(await rf.evaluate(() => BohemiaRosterScreen.state.view === 'level').catch(() => false))) break;
+      flip = await P.evaluate(() => { const b = [...document.querySelectorAll('#bohphone .crewp .ctabs button')].find(x => /^BAG\b/.test(x.textContent.trim())); if (!b) return null; const r = b.getBoundingClientRect(); return r.width > 0 ? { x: r.x + r.width / 2, y: r.y + r.height / 2 } : null; }).catch(() => null);
+      if (!flip) await P.waitForTimeout(250);
+    }
+    if (flip) { await P.touchscreen.tap(flip.x, flip.y); await P.waitForTimeout(500); }
     const tapBag = async (id) => { for (let t = 0; t < 2; t++) { const r = await rf.evaluate((id) => { const S = BohemiaRosterScreen.state, i = S.bag.findIndex(x => x && x.id === id); if (i < 0) return null; const e = document.querySelector('#bag [data-bag="' + i + '"]'); if (!e) return null; e.scrollIntoView({ block: 'center' }); const q = e.getBoundingClientRect(); return { x: q.x + q.width / 2, y: q.y + q.height / 2 }; }, id);
       if (!r) return false; const fb = await (await rf.frameElement()).boundingBox(); await P.touchscreen.tap(fb.x + r.x, fb.y + r.y); await P.waitForTimeout(350); } return true; };
     /* T4 first: the warfork in his hands, then the car door: the line blames the warfork */

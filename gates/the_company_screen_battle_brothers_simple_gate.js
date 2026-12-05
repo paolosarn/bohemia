@@ -41,7 +41,11 @@ const BEFORE = { phone: { open: 132, third: 169, four: 10, scrolls: 2 }, compute
    screen counted 104 open and 124 with the third man, one and six under the old 105 and 130; the stat's name on a starred row's bar
    is +3 open (a man has at most three starred stats) and the eight picks named on the level-up are +8 (132). The budget is that plus
    one, still far under the 10/25 screen's 132 and 169; the rest of the rule stands. records/BOHEMIA_CHARACTER_SIX_HIS_STARS_PLAINLY_11_30_26.md */
-const BUDGET = { open: 110, third: 133 };   /* open RAISED 12/2 BY UI SIX by the toggle's two buttons, BAG and LEVEL UP (VAMILY rule 508), and no more */
+const BUDGET = { open: 111, third: 133 };   /* open RAISED 12/2 BY UI SIX by the toggle's two buttons, BAG and LEVEL UP (VAMILY rule 508), and no more */
+/* RAISED 12/5 BY FIXES NINE by exactly one, measured (the screen opened read 111: words 60, pictures 39, empty boxes 12): CAMP FIVE 12/4
+   (VAMILY rule 499(f), the dog rides on Battle Brothers' accessory slot, the belt) made the ACCESSORY a slot like any, a drop he can
+   fill, so when empty it says so with the dash the BAG slots wear (slotEl: it was 'flat' like AMMO, its name alone). That dash is the
+   one more word (110 -> 111); nothing else moved. */
 let pass = 0, fail = 0;
 const ok = (m, g, x) => { g ? pass++ : fail++; console.log((g ? '  ok   ' : '  FAIL ') + m + (x !== undefined ? '  [' + x + ']' : '')); };
 
@@ -116,7 +120,7 @@ async function run(b, name, prof, screen, quiet) {
     const me = await fr.evaluate(n => { const S = BohemiaRosterScreen.state, m = S.crew[S.sel]; return { name: m.name, body: m.gear.body && m.gear.body.id, had: S.bag.filter(x => m.gear.body && x.id === m.gear.body.id).length, slots: [].map.call(document.querySelectorAll('#card .gslot'), g => g.dataset.slot).join(','),
       body3d: !!document.querySelector('#card canvas.rbody'), bags: document.querySelectorAll('#bags .gslot').length, stats: document.querySelectorAll('#card [data-raise], #card .stats [data-stat]').length,
       icons: [].filter.call(document.querySelectorAll('#card [data-raise]>span:first-child, #card .stats [data-stat]>span:first-child'), s => /url\(/.test(getComputedStyle(s, '::before').backgroundImage)).length }; });
-    leg('him', me.name === T.THIRD && me.body3d && me.slots === 'head,main,body,bag1,bag2,acc,off,ammo' && me.bags === 2 && me.stats === 8 && me.icons === 8,
+    leg('him', me.name === T.THIRD && me.body3d && me.slots === 'head,main,body,bag1,bag2,belt,off,ammo'   /* RE-AIMED 12/5 FIXES NINE: the accessory's key is 'belt' since CAMP FIVE 12/4 (rule 499(f), SLOT_NAME belt: 'ACCESSORY'); the same slot, the same place */ && me.bags === 2 && me.stats === 8 && me.icons === 8,
       '  the screen is him: his 3D body, the slots around it (head, both hands, body, accessory, ammo), his two bag slots, eight numbers with their icons', me.name + ' ' + me.slots + ', icons ' + me.icons);
     /* RE-AIMED 12/2 BY UI SIX (VAMILY rule 508, Paolo 12/2: 'the inventory and level up perk choice on the same screen, it should be
        toggle for real'): the bag and the level-up are two sides of one switch, BAG and LEVEL UP, the man in view on both; picked with
