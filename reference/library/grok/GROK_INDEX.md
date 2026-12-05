@@ -218,3 +218,4 @@ Newest first.
 - 2026-12-04 | ASK | GROK_ASK_50_CIV5_BUILDINGS_WONDERS_DIPLOMACY_2026_12_04.md | Civ V buildings wonders diplomacy
 - 2026-12-04 | ASK | GROK_ASK_51_CIV5_ESPIONAGE_GREAT_PEOPLE_HAPPINESS_2026_12_04.md | Civ V espionage great people happiness
 - 2026-12-05 | ASK | GROK_ASK_54_CHEAP_LAPTOP_BROWSER_MEMORY_2026_12_05.md | cheap laptop browser memory
+- 2026-12-05 | ASK | GROK_ASK_55_CIV5_TRADE_ROUTES_RESOURCES_2026_12_05.md | Civ V trade routes resources
