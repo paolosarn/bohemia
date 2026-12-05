@@ -136,6 +136,11 @@
     { id: 'seedstore', name: 'SEED STORE', piece: { kit: 'trailer',     code: 7 },  kind: 'food',
       makes: { resources: 1 }, six: 'food', fight: 'building', century: 'lot:seedstore',
       says: 'last year\'s seed, kept dry' },
+    /* BOSSES THREE 12/5 (rule 497): THE VAT's fermenters come home: a steel tank of culture that grows meat on power, every day; earned
+       by his CULTURE (records/target/bb/home_base.json unlocks.vat); its piece is the water tank's until HOME BASE cuts its own */
+    { id: 'vat',    name: 'THE VAT',     piece: { kit: 'town',        code: 11 }, kind: 'food',
+      makes: { resources: 1 }, six: 'food', fight: 'building', century: 'lot:vat',
+      says: 'meat grown in a tank, every day' },
     { id: 'solar',  name: 'SOLAR PANEL', piece: { kit: 'solar',       code: 7 },  kind: 'light',
       makes: { electricity: 'POWER' }, six: 'batteries', fight: 'building', century: 'lot:solar',
       says: 'a battery a day, off the sun' },

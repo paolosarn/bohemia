@@ -254,6 +254,10 @@ const say = (s) => console.log(s);
       const A = {};
       A.locks = await fr.evaluate(() => { try { const v = BohemiaBosses.state().verbs || {}; return BohemiaHome.locks({ verbs: v }); } catch (e) { return String(e); } }).catch(() => null);
       A.verbHere = await fr.evaluate(() => { try { return BohemiaBosses.verbHere(); } catch (e) { return String(e); } }).catch(() => null);
+      /* BOSSES THREE 12/5: where the band was read: the company, his place, your place (a home verb on the band at his door, SOW at THE
+         SEED's and SMELT at THE VAT's, 12/5, is read here, not guessed) */
+      A.where = await fr.evaluate((n) => { const f = BohemiaHisMap.state().boss.found[n]; let r = null; try { r = BohemiaHomeMap.rec(); } catch (e) {}
+        return { at: [city.x, city.y], his: f ? [f.x, f.y] : null, home: r && r.planted ? [r.planted.x | 0, r.planted.y | 0] : null, travel: !!(window.TRAVEL && TRAVEL.path && TRAVEL.i < TRAVEL.path.length) }; }, n).catch(e => String(e));
       const w0 = await wagon();
       if (A.verbHere && A.verbHere.id && !A.verbHere.off) {
         await page.waitForTimeout(1200);   /* the phone's band repaints on its own beat (bohemia_phone.js __THE_BOSS_VERB_ON_THE_PHONE__) */
@@ -262,9 +266,22 @@ const say = (s) => console.log(s);
         await page.waitForTimeout(1500);
       }
       const w1 = await wagon(); A.verbFood = w0 && w1 ? (w1.food | 0) - (w0.food | 0) : null; A.verbTape = w0 && w1 ? (w1.tape | 0) - (w0.tape | 0) : null;
+      A.batch = await fr.evaluate(() => { try { return BohemiaBosses.culture ? BohemiaBosses.culture() : null; } catch (e) { return null; } }).catch(() => null);   /* BOSSES THREE 12/5: THE VAT's CULTURE, what it paid and made */
       A.used = await fr.evaluate(() => { try { return (BohemiaBosses.last().used || []).slice(-1)[0] || null; } catch (e) { return null; } }).catch(() => null);
-      const held = await fr.evaluate((n) => { try { const B = BohemiaBosses; const q = (B.fairways && B.fairways(n)) || (B.beds && B.beds(n)) || (B.anvils && B.anvils(n)) || null; return q ? JSON.parse(JSON.stringify(q)) : null; } catch (e) { return null; } }, n).catch(() => null);
-      A.held = held ? { marks: (held.marks || []).length, fell: held.fell, said: held.said } : null;
+      /* BOSSES THREE 12/5: a verb whose row names its own words for why it is off (THE VAT's NO POWER): a day on the map's own clock (so
+         it is not cooling), the purse emptied, the band read where he stands, the purse put back and the band read again */
+      if (row.verb && row.verb.why && A.used && A.used.id === row.verb.id) {
+        await fr.evaluate(() => { try { advance(24 * 60); render(); } catch (e) {} }); await page.waitForTimeout(900);
+        A.why = await fr.evaluate(() => { try { const P = BohemiaPurse, bal = P.balance(purseGet(), 'electricity') | 0;
+          if (bal > 0) P.debit(purseGet(), 'electricity', bal, 'the gate empties the purse', 'gate:why:out', null);
+          const id = BohemiaBosses.last().used.slice(-1)[0].id, empty = P.balance(purseGet(), 'electricity') | 0, off = BohemiaBosses.verbBand(id), band = BohemiaBosses.verbHere();
+          if (bal > 0) P.credit(purseGet(), 'electricity', bal, 'the gate puts the purse back', 'gate:why:back', null);
+          const on = BohemiaBosses.verbBand(id);   /* his verb's own button (the band itself shows another verb that works, if one does) */
+          return { had: bal, empty: empty, off: off && { id: off.id, button: off.button, why: off.why, off: off.off }, band: band && band.button, back: on && { id: on.id, button: on.button, off: on.off } }; } catch (e) { return String(e); } }).catch(() => null);
+      }
+      /* BOSSES THREE 12/5: what he held, whatever its kind, read off the page's own REACH (BohemiaBosses.reach), not a hand list here */
+      const held = await fr.evaluate((n) => { try { const q = BohemiaBosses.reach(n); return q ? JSON.parse(JSON.stringify(q)) : null; } catch (e) { return null; } }, n).catch(() => null);
+      A.held = held ? { kind: held.kind, marks: (held.marks || []).length, fell: held.fell, said: held.said } : null;
       if (held && held.marks && held.marks.length) {
         const m = held.marks[0].at, f0 = await wagon(); await go(m); await settle(); await page.waitForTimeout(1500);
         const f1 = await wagon(); A.stop = { at: m, food: f0 && f1 ? (f1.food | 0) - (f0.food | 0) : null,
@@ -279,6 +296,10 @@ const say = (s) => console.log(s);
         const d1 = await wagon();
         A.daily = { food: d0 && d1 ? (d1.food | 0) - (d0.food | 0) : null, paid: await fr.evaluate(() => window.__BOSS_PLOTS_PAID || null).catch(() => null) };
       }
+      /* BOSSES THREE 12/5 (BOSSES TWO's NEXT 3), LADDER_CAM=1: the person his hand names moves in at your place and his place's ONE
+         CAMERA has her on the glass, walked the next-three gate's own way (tools/bohemia_bosses_his_camera.js, one walk for both) */
+      if (process.env.LADDER_CAM === '1' && row.verb && row.verb.hand && row.verb.hand.person)
+        A.cam = await require(path.join(ROOT, 'tools/bohemia_bosses_his_camera.js')).seesPerson({ page, fr, leaveTown, clear: () => clearCards(), shot: async (nm) => { try { await page.screenshot({ path: path.join(OUT, nm + '.png') }); } catch (e) {} } }, row.verb.hand.person).catch(e => ({ why: String(e && e.message || e) }));
       R.after = A;
     }
     R.errs = errs.slice(R.errs0); delete R.errs0;

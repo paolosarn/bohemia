@@ -31,10 +31,10 @@ const armory = J('records/target/bb/armory.json').weapons, plainOf = s => s.name
 const bossP = armory.filter(s => s && s.named && s.named.guarded_by && by[s.id]), pairs = [];
 bossP.forEach(b => armory.filter(c => c && c.named && c.named.champion && plainOf(c) === plainOf(b) && by[c.id]).forEach(c => pairs.push([b.id, by[b.id].value, c.id, by[c.id].value])));
 ok('W2 a boss\'s own piece over a champion\'s of the same plain piece: ' + pairs.map(p => p[0] + ' ' + p[1] / 10 + ' > ' + p[2] + ' ' + p[3] / 10).join('; '), pairs.length > 0 && pairs.every(p => p[1] > p[3]));
-const B = J('records/target/bb/boss_act_one.json').bosses.filter(b => b.lair), band = TB.bands.a_hoard;   /* ten lairs from BOSSES 11/29 (THE SOIL, the ladder's 20th); eleven from BOSSES TWO 12/4 (THE SEED, the 21st) */
+const B = J('records/target/bb/boss_act_one.json').bosses.filter(b => b.lair), band = TB.bands.a_hoard;   /* ten lairs from BOSSES 11/29 (THE SOIL, the ladder's 20th); eleven from BOSSES TWO 12/4 (THE SEED, the 21st); twelve from BOSSES THREE 12/5 (THE VAT, the 22nd) */
 const rises = B.every((b, i) => i === 0 || b.lair.haul > B[i - 1].lair.haul);
 ok('W3 every hoard at least the hard job (' + L.yard + ': the median of ' + L.jobs.length + ' three-skull killing jobs for ' + L.men + ' men at x' + L.top + '), rising, inside ' + band.min + ' to ' + band.max + ': ' + B.map(b => b.lair.haul).join(', '),
-  B.length === 11 && B.every(b => b.lair.haul >= L.yard && b.lair.haul >= band.min && b.lair.haul <= band.max) && rises);
+  B.length === 12 && B.every(b => b.lair.haul >= L.yard && b.lair.haul >= band.min && b.lair.haul <= band.max) && rises);
 const where = TB.where.map(w => w.file + ' ' + w.paths.join(' ')).join('\n');
 const tc = cp.spawnSync('node', [path.join(ROOT, 'tools/bohemia_economy_two_the_battery_table.js'), 'check'], { cwd: ROOT, encoding: 'utf8', timeout: 120000 });
 ok('W4 the one table holds the champion\'s pockets and every hoard, and it is whole (' + String(tc.stdout || '').trim().split('\n').slice(-1)[0] + ')',

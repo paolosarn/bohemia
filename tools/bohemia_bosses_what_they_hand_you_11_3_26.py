@@ -36,7 +36,8 @@ THINGS = {'pot': 'cook', 'wrench': 'open', 'filter': 'purify',
           'medbag': 'treat', 'tarp': 'catch', 'crucible': 'smelt',   # BOSSES 11/18: THE WARD's, THE CISTERN's, THE SMITH's
           'midbag': 'deliver',   # BOSSES 11/21: THE MIDWIFE's
           'seedbag': 'sow',   # BOSSES 11/29: THE SOIL's
-          'drawer': 'seed'}   # BOSSES TWO 12/4: THE SEED's
+          'drawer': 'seed',   # BOSSES TWO 12/4: THE SEED's
+          'starter': 'culture'}   # BOSSES THREE 12/5: THE VAT's
 
 
 def ship_of(n):
@@ -257,6 +258,15 @@ def build(n, bpy, P, IC):
             x = -L_ / 2 + 0.03 + i * 0.033; up = 0.05 if i == 5 else 0.012 * (i % 3)
             P.box(bpy, 'env', paper, (0.006, W_ - 0.03, 0.10 + up), (x, 0, 0.012 + (0.10 + up) / 2), bevel=0.001)
         P.box(bpy, 'writing', ink, (0.007, 0.05, 0.008), (-L_ / 2 + 0.03 + 5 * 0.033, 0, 0.012 + 0.135), bevel=0.0)
+    elif n == 'starter':               # BOSSES THREE 12/5: THE VAT's starter, a 1 L glass media bottle two-thirds full of pale flesh culture,
+                                       # a steel screw cap, a strip of masking tape round it with the batch written on it
+        culture, glass, cap, tape, ink = M('culture', 'skin_light', 2), M('glass', 'tape_grey', 4), M('cap', 'chrome', 1), M('tape', 'tape_masking', 3), M('ink', 'rubber', 2)
+        r, h = 0.085, 0.24
+        IC.lathe(bpy, 'culture', culture, [(0, 0.0), (r * 0.95, 0.0), (r, 0.01), (r, h * 0.62), (0, h * 0.62)], n=28)
+        IC.lathe(bpy, 'glass', glass, [(0, h * 0.62), (r, h * 0.62), (r, h * 0.80), (r * 0.62, h * 0.93), (r * 0.42, h * 0.97), (r * 0.42, h), (0, h)], n=28)
+        IC.lathe(bpy, 'cap', cap, [(0, h), (r * 0.47, h), (r * 0.47, h + 0.05), (r * 0.44, h + 0.056), (0, h + 0.056)], n=24)
+        IC.lathe(bpy, 'tape', tape, [(r * 1.004, h * 0.30), (r * 1.012, h * 0.30), (r * 1.012, h * 0.44), (r * 1.004, h * 0.44)], n=28)
+        P.box(bpy, 'writing', ink, (0.002, 0.07, 0.012), (r * 1.014, 0, h * 0.37), bevel=0.0)
     else:
         raise KeyError(n)
 

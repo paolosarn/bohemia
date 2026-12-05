@@ -8969,15 +8969,25 @@ GATES = [
      "played for real on the demo upright, the nineteen before him found by their signs the map's own way: found, fought to LEAVE, his map "
      "changed (W1); the phone's band is SOW at his place and a real tap puts FOOD in the wagon (V1); a stop on his fairway picks FOOD (R1); "
      "the home engine opens YOUR FIELDS from the bosses beaten (B1); BOSSES 12/4: HIS OWN BODY, his row's look his own model (own kit), "
-     "his face on the bosses' strip and in the portraits, and the boss on the walked board wears it, never a crowd stand-in (H1). Planted "
-     "fails. about 7 min", True),
+     "his face on the bosses' strip and in the portraits, and the boss on the walked board wears it, never a crowd stand-in (H1); "
+     "THE GREENKEEPER, his hand, on his place's one camera by name (K1, BOSSES THREE 12/5). Planted fails. about 8 min", True),
     ('THE SEED', ['node', 'gates/the_seed_gate.js'],
      "BOSSES TWO gate, 12/4 (rules 482, 493(c), 495, 497, 499(h), 510): THE SEED, the ladder's 21st: his rows, THE SEED STORE earned by his "
      "SEED alone, his prize The Pruning Hook, his pictures (D1); every verb's mark has its own picture from its row, never a list typed in the "
      "page (M1, M2: SOW had drawn THE FILTER's water); played for real on the demo upright, the twenty before him found by their signs: "
      "found, fought to LEAVE, his map changed (W1); the phone's band is SEED at his place and a real tap plants a plot (V1); a day on the "
      "map's clock and the plots put FOOD in the wagon (Y1); a stop on his seed bed picks FOOD (R1); the home engine opens THE SEED STORE (B1); "
-     "his own body on the walked board (H1). Planted fails. about 7 min", True),
+     "his own body on the walked board (H1); THE LIBRARIAN, his hand, on his place's one camera by name (K1, BOSSES THREE 12/5). Planted fails. "
+     "about 8 min", True),
+    ('THE VAT', ['node', 'gates/the_vat_gate.js'],
+     "BOSSES THREE gate, 12/5 (rules 482, 493(c), 495, 497, 499(h), 510, 512): THE VAT, the ladder's 22nd: his rows, THE VAT earned by his "
+     "CULTURE alone, his prize The Last Cleaver, his building's sound, his pictures (D1); CULTURE's price and food live in its row alone, no "
+     "typed copy in the page for the battery table to take for the fade's (C1); played for real on the demo upright, the twenty-one before "
+     "him found by their signs: found, fought to LEAVE, his map changed (W1); the phone's band is CULTURE at his place and a real tap takes "
+     "the row's batteries and puts the row's FOOD in the wagon (V1); with the purse empty CULTURE's button says NO POWER and lights again "
+     "with it back (N1); a stop on his feed tank picks FOOD (R1); the home engine opens THE VAT (B1); his own body on the walked board (H1); "
+     "THE TECH, his hand, lives at your place and his place's one camera has her on the glass by name (K1, tools/bohemia_bosses_his_camera.js). "
+     "Planted fails. about 8 min", True),
     ('THE LAIRS ARE WORTH IT', ['node', 'gates/the_lairs_are_worth_it_gate.js'],
      "BOSSES gate, 11/28, rules 493(c)(d) (the routine 'BOSSES: the lairs worth it': EYES 2 measured five killers at 0 to 100 of 100 "
      "across the lairs): EYES' five killers at their best (level 14, the late kit, EYES' own tool) against the nine lairs as the map hands "

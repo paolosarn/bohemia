@@ -1,0 +1,249 @@
+{
+ "look": "PERSON_VAT_0",
+ "shape": "person_vat_0: THE VAT: the man who feeds the vats; a black french crop, a bone cocoon coat over a storm turtleneck, coal column trousers, coal mid boots, soot gloves, a black beard, the last cleaver, a starter jar of pale culture, a rack of sample vials, his own skin skin_deep 4, STORM TURTLENECK under BONE COCOON COAT",
+ "worn": {
+  "hair": "TEMPLE TAPER",
+  "base": "STORM TURTLENECK",
+  "outer": "BONE COCOON COAT",
+  "legs": "COAL COLUMN",
+  "feet": "COAL MID BOOT",
+  "hands": "SOOT GLOVES",
+  "outfit": []
+ },
+ "dials": {
+  "height": 0.25,
+  "belly": 0.55,
+  "shoulders": 0.35,
+  "hips": 0.15
+ },
+ "layers": {
+  "base": {
+   "under": "COCOON COAT",
+   "arms_covered": true
+  },
+  "mid": {},
+  "outer": {
+   "lift": 0.0039
+  }
+ },
+ "model": "records/character/rig/person_vat_0.glb",
+ "from_body": "reference/models/khronos/CesiumMan.glb",
+ "body_top_m": 1.5283,
+ "model_top_m": 1.5337,
+ "real_height_m": 1.7415,
+ "real_height_for_rig": 1.7476,
+ "meshes": {
+  "Cesium_Man": 3273,
+  "person_vat_0_shoe": 3916,
+  "person_vat_0_shirt": 79720,
+  "person_vat_0_cuffs": 2048,
+  "person_vat_0_hem": 1792,
+  "person_vat_0_coat": 73348,
+  "person_vat_0_coat_skirt": 5886,
+  "person_vat_0_collar": 1536,
+  "person_vat_0_lapels": 396,
+  "person_vat_0_vat_handle": 20,
+  "person_vat_0_vat_rivets": 32,
+  "person_vat_0_vat_blade": 8,
+  "person_vat_0_vat_jar": 28,
+  "person_vat_0_vat_jar_lid": 28,
+  "person_vat_0_vat_rack": 16,
+  "person_vat_0_vat_vials": 80,
+  "person_vat_0_vat_vial_caps": 80,
+  "person_vat_0_trouser": 43706,
+  "person_vat_0_sole_1": 242,
+  "person_vat_0_midsole_1": 242,
+  "person_vat_0_sole_0": 242,
+  "person_vat_0_midsole_0": 242,
+  "person_vat_0_boot_collar": 2048,
+  "person_vat_0_boot_collar_line": 2048,
+  "person_vat_0_soot_gloves_L": 392,
+  "person_vat_0_soot_gloves_R": 392,
+  "person_vat_0_soot_gloves_cuff": 2048,
+  "person_vat_0_hair": 17968,
+  "person_vat_0_hand_L": 392,
+  "person_vat_0_hand_R": 392
+ },
+ "materials": {
+  "Cesium_Man-effect": [
+   0.8,
+   0.8,
+   0.8
+  ],
+  "person_vat_0_boot_collar": [
+   0.0823,
+   0.0762,
+   0.0823
+  ],
+  "person_vat_0_boot_collar_line": [
+   0.0152,
+   0.013,
+   0.0152
+  ],
+  "person_vat_0_coat": [
+   0.3763,
+   0.3231,
+   0.2086
+  ],
+  "person_vat_0_coat_skirt": [
+   0.3763,
+   0.3231,
+   0.2086
+  ],
+  "person_vat_0_collar": [
+   0.3763,
+   0.3231,
+   0.2086
+  ],
+  "person_vat_0_cuffs": [
+   0.0595,
+   0.0648,
+   0.0802
+  ],
+  "person_vat_0_eyes": [
+   0.0212,
+   0.0103,
+   0.008
+  ],
+  "person_vat_0_hair": [
+   0.0194,
+   0.0116,
+   0.008
+  ],
+  "person_vat_0_hem": [
+   0.0595,
+   0.0648,
+   0.0802
+  ],
+  "person_vat_0_lapels": [
+   0.2122,
+   0.1746,
+   0.1046
+  ],
+  "person_vat_0_midsole_0": [
+   0.0152,
+   0.013,
+   0.0152
+  ],
+  "person_vat_0_midsole_1": [
+   0.0152,
+   0.013,
+   0.0152
+  ],
+  "person_vat_0_shirt": [
+   0.0595,
+   0.0648,
+   0.0802
+  ],
+  "person_vat_0_shoe": [
+   0.0382,
+   0.0343,
+   0.0382
+  ],
+  "person_vat_0_shoes": [
+   0.0382,
+   0.0343,
+   0.0382
+  ],
+  "person_vat_0_skin": [
+   0.5972,
+   0.4072,
+   0.2542
+  ],
+  "person_vat_0_sole_0": [
+   0.007,
+   0.006,
+   0.007
+  ],
+  "person_vat_0_sole_1": [
+   0.007,
+   0.006,
+   0.007
+  ],
+  "person_vat_0_soot_gloves": [
+   0.0382,
+   0.0343,
+   0.0382
+  ],
+  "person_vat_0_soot_gloves_cuff": [
+   0.0152,
+   0.013,
+   0.0152
+  ],
+  "person_vat_0_trouser": [
+   0.0296,
+   0.0296,
+   0.0356
+  ],
+  "person_vat_0_trousers": [
+   0.0296,
+   0.0296,
+   0.0356
+  ],
+  "person_vat_0_vat_blade": [
+   0.2307,
+   0.2462,
+   0.2623
+  ],
+  "person_vat_0_vat_blade_edge": [
+   0.552,
+   0.5776,
+   0.6038
+  ],
+  "person_vat_0_vat_blade_patina": [
+   0.0976,
+   0.107,
+   0.117
+  ],
+  "person_vat_0_vat_handle": [
+   0.016,
+   0.013,
+   0.0116
+  ],
+  "person_vat_0_vat_jar": [
+   0.5647,
+   0.162,
+   0.1812
+  ],
+  "person_vat_0_vat_jar_culture_dk": [
+   0.305,
+   0.0802,
+   0.0931
+  ],
+  "person_vat_0_vat_jar_glass": [
+   0.5776,
+   0.6584,
+   0.6867
+  ],
+  "person_vat_0_vat_jar_lid": [
+   0.305,
+   0.314,
+   0.3231
+  ],
+  "person_vat_0_vat_rack": [
+   0.0976,
+   0.107,
+   0.117
+  ],
+  "person_vat_0_vat_rivets": [
+   0.3712,
+   0.2307,
+   0.0545
+  ],
+  "person_vat_0_vat_vial_caps": [
+   0.016,
+   0.013,
+   0.0116
+  ],
+  "person_vat_0_vat_vials": [
+   0.5647,
+   0.162,
+   0.1812
+  ],
+  "person_vat_0_vat_vials_glass": [
+   0.5776,
+   0.6584,
+   0.6867
+  ]
+ }
+}

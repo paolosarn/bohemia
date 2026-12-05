@@ -1346,6 +1346,66 @@
     "seedbed_after_1.png"
    ],
    "through_the_rig": true
+  },
+  "vathall_before": {
+   "w": 167,
+   "h": 167,
+   "bx": 83,
+   "by": 119,
+   "plate": 150,
+   "frames": [
+    "vathall_before_0.png",
+    "vathall_before_1.png"
+   ],
+   "through_the_rig": true
+  },
+  "vathall_after": {
+   "w": 166,
+   "h": 169,
+   "bx": 83,
+   "by": 120,
+   "plate": 150,
+   "frames": [
+    "vathall_after_0.png",
+    "vathall_after_1.png"
+   ],
+   "through_the_rig": true
+  },
+  "starter": {
+   "w": 63,
+   "h": 56,
+   "bx": 28,
+   "by": 44,
+   "plate": 46,
+   "frames": [
+    "starter_0.png",
+    "starter_1.png"
+   ],
+   "through_the_rig": true
+  },
+  "feedtank_before": {
+   "w": 128,
+   "h": 116,
+   "bx": 64,
+   "by": 78,
+   "plate": 116,
+   "frames": [
+    "feedtank_before_0.png",
+    "feedtank_before_1.png"
+   ],
+   "through_the_rig": true
+  },
+  "feedtank_after": {
+   "w": 128,
+   "h": 116,
+   "bx": 64,
+   "by": 78,
+   "plate": 116,
+   "frames": [
+    "feedtank_after_0.png",
+    "feedtank_after_1.png"
+   ],
+   "through_the_rig": true
   }
  }
 }

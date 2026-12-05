@@ -735,6 +735,50 @@
     }
    ]
   },
+  "vat": {
+   "file": "slices/vote/his_place_heard/vat.mp3",
+   "bytes": 37059,
+   "md5": "e996f0d116eb257a8da09f3e0743a64b",
+   "peak_db": -11.99,
+   "rms_db": -27.43,
+   "seconds": 6.1,
+   "title": "THE VAT: A TANK THAT HUMS AND BUBBLES",
+   "what": "a real spin cycle slowed to half into the fermenter's stirrer, real drops quickened into air bubbling up through the culture, and a real can opened: a tin off the line (THE VAT's tank, BOSSES THREE 12/5)",
+   "room": null,
+   "wet": 0.0,
+   "layers": [
+    {
+     "stem": "5-207811-A-35",
+     "win": [
+      0.5,
+      3.4
+     ],
+     "speed": 0.5,
+     "db": 0.0,
+     "at": 0.0
+    },
+    {
+     "stem": "3-164594-A-15",
+     "win": [
+      0.0,
+      2.3
+     ],
+     "speed": 1.4,
+     "db": -7,
+     "at": 0.6
+    },
+    {
+     "stem": "5-252248-A-34",
+     "win": [
+      0.0,
+      1.4
+     ],
+     "speed": 0.9,
+     "db": -5,
+     "at": 2.2
+    }
+   ]
+  },
   "building": {
    "file": "slices/vote/his_place_heard/building.mp3",
    "bytes": 21386,

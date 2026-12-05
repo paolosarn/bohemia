@@ -1,0 +1,51 @@
+[
+ {
+  "id": "vat_0",
+  "gang": "Vat",
+  "heritage": "asian",
+  "tone": "fair",
+  "skin": [
+   "skin_deep",
+   4
+  ],
+  "hair_cut": "FRENCH CROP",
+  "hair": [
+   "cloth_black",
+   0
+  ],
+  "face": {
+   "face.craniumH": 7,
+   "face.browY": 2,
+   "face.len": 34,
+   "nose.w": 5,
+   "face.noseY": 1,
+   "mouth.w": 13,
+   "face.foreheadW": 26
+  },
+  "face_name": "FLAT AND LOW",
+  "facial_hair": "FULL BEARD",
+  "beard": "full",
+  "mark_name": "CHEEK BURN",
+  "mark": "cheek_burn",
+  "legs": "COAL COLUMN",
+  "feet": "COAL MID BOOT",
+  "kit": [
+   "SOOT GLOVES"
+  ],
+  "type": "Vat",
+  "top": "STORM TURTLENECK",
+  "coat": "BONE COCOON COAT",
+  "pieces": [
+   "vat_cleaver",
+   "vat_jar",
+   "vat_vials"
+  ],
+  "dials": {
+   "height": 0.25,
+   "belly": 0.55,
+   "shoulders": 0.35,
+   "hips": 0.15
+  },
+  "boss": "THE VAT"
+ }
+]

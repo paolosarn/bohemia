@@ -8,6 +8,7 @@
   "mark",
   "smelt",
   "sow",
+  "culture",
   "seed",
   "open",
   "purify",
@@ -2110,6 +2111,93 @@
     "how": "Everything we eat is something we never plant again. Beat the man with the drawers and we keep our own seed."
    },
    "lair": {"guards": [{"kind": "man_at_arms", "count": 2}, {"kind": "billman", "count": 2}, {"kind": "arbalester", "count": 2}, {"kind": "officer_champion", "count": 1}], "haul": 1090, "word": "HIS LATE FEES", "card": "{WORD}: +{haul} BATTERIES", "card_none": "HIS HOARD WAS ALREADY GONE", "draft": true, "days": 60, "guards_card": "HE GUARDS {PRIZE} AND {haul} BATTERIES"}
+  },
+  {
+   "n": "THE VAT",
+   "quiet": true,
+   "words": "rule 454(a): a name and one line at most, draft; rule 455: the line is two words, scary first",
+   "note": "BOSSES THREE 12/5 (BOSSES TWO's NEXT 1; records/BOHEMIA_BOSSES_THE_VAT_12_5_26.md): the ladder's 22nd (records/BOHEMIA_THE_BOSS_LADDER_v7_8_7_26.md row 22: THE VAT holds the surviving bioreactors; THE LOCK: protein cannot be produced at all, only hunted or traded for; besting him: culture protein at volume, it feeds a city, and real meat becomes a luxury). A food plant's fermenters that never stopped, fed on power (the real floor: protein grown from electricity, water and air, gas fermentation at plant scale; mycoprotein in airlift fermenters): WHILE HE STANDS his feed tanks round the hall are chained and his; WHEN HE FALLS each tank's tap is anybody's (a stop picks FOOD, once a day a tank), CULTURE is yours (at your place or his hall, once a day: batteries of power in, food out at volume) and THE VAT at your place (rule 497). Battle Brothers first (rule 499(h)): a fixed place a master guards with a named piece no shop sells (THE HARD PLACES), its people the city states' men (BB's southern cities: conscripts, gunners and the indebted who work for the city's bread); BB's meat is the dearest food on the stall and comes only off a town's pig farms and hunting lodges, so ours on top: the meat is grown, and real meat is the rich man's plate.",
+   "place": {
+    "name": "THE VAT HALL",
+    "art": "vathall",
+    "paint": "vathall"
+   },
+   "boss": {
+    "kind": "gladiator",
+    "name": "THE VAT",
+    "title": "THE MAN WHO FEEDS THE VATS",
+    "hp_x": 2.4,
+    "weapon": "The Last Cleaver",
+    "shield": null,
+    "look": "boss_vat_0",
+    "says": "Eat up."
+   },
+   "crew": [
+    "conscript_with_polearm",
+    "gunner",
+    "indebted",
+    "conscript"
+   ],
+   "board": "place_works",
+   "tip": "",
+   "verb": {
+    "id": "culture",
+    "place_after": "starter",
+    "word": "CULTURE",
+    "button": "CULTURE",
+    "quiet": true,
+    "rule": "at your place (or his vat hall), once a day: 'cost' batteries of power into the vat and 'food' FOOD out of it (at volume: four food a battery, the stall sells one for two); with fewer than 'cost' batteries the button says NO POWER (a batch dies with the power)",
+    "cost": 3,
+    "food": 12,
+    "cooldown_days": 1,
+    "first": {
+     "plate": "+{food} FOOD",
+     "rise": "+{food} FOOD FOR {paid} BATTERIES",
+     "rise_none": "NO POWER"
+    },
+    "cooling": "CULTURE TOMORROW",
+    "why": {
+     "no batteries": "NO POWER"
+    },
+    "tip": "3 BATTERIES IN, A DOZEN FOOD OUT",
+    "tip_cooling": "TOMORROW",
+    "hand": {
+     "name": "HIS STARTER",
+     "pic": "hand_culture.png",
+     "line": "CULTURE: AT YOUR PLACE, ONCE A DAY: 3 BATTERIES OF POWER IN, A DOZEN FOOD OUT.",
+     "person": {
+      "name": "THE TECH",
+      "look": "person_woman_2"
+     }
+    }
+   },
+   "fallen_art": "vathall_after",
+   "lead": {
+    "thing": {
+     "head": "THE TIN",
+     "says": ""
+    }
+   },
+   "after": {
+    "quiet": true
+   },
+   "vats": {
+    "radius": 6,
+    "marks": 3,
+    "give": 3,
+    "pic": "feedtank",
+    "told": "HIS PROTEIN",
+    "rise_after": "+{n} FOOD",
+    "card": "{marks} FEED TANKS ARE YOURS",
+    "card_none": "HIS FEED TANKS ARE YOURS"
+   },
+   "building": {
+    "id": "vat",
+    "name": "THE VAT",
+    "short": "BEAT THE VAT",
+    "how": "Meat walks off or it goes bad. Beat the man at the vat hall and we grow our own."
+   },
+   "lair": {"guards": [{"kind": "conscript", "count": 2}, {"kind": "gunner", "count": 1}, {"kind": "indebted", "count": 2}, {"kind": "conscript_with_polearm", "count": 1}, {"kind": "officer_champion", "count": 1}], "haul": 1120, "word": "HIS RATION CARDS", "card": "{WORD}: +{haul} BATTERIES", "card_none": "HIS HOARD WAS ALREADY GONE", "draft": true, "days": 60, "guards_card": "HE GUARDS {PRIZE} AND {haul} BATTERIES"}
   }
  ]
 }

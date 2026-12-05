@@ -69,6 +69,22 @@
     "say": "Beat the man with the drawers and we keep our own seed.",
     "why": "BOSSES TWO 12/4 (rule 497(b), the ladder's 21st: 'save seed, so a harvest repeats without you finding one'): the garden bed's kind with its own seed kept, so twice the bed a day, worked once more; the price the tank's and the wall's, a small dry room of jars and drawers"
    },
+   "vat": {
+    "by": "boss",
+    "from": "THE VAT",
+    "kin": "garden",
+    "gives": {
+     "food": 4
+    },
+    "worked": {
+     "food": 3
+    },
+    "cost": {
+     "tape": 4
+    },
+    "say": "Beat the man at the vat hall and we grow our own.",
+    "why": "BOSSES THREE 12/5 (rule 497(b), the ladder's 22nd: 'culture protein at volume: it feeds a city, and real meat becomes a luxury'): a steel tank of culture at your place gives four times the garden bed a day, worked three times its food, the most food of any build; the price a roll of tape over the fields', a tank and its plumbing"
+   },
    "solar": {
     "by": "material",
     "needs": {

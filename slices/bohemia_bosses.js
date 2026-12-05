@@ -525,6 +525,12 @@
       var le = S.verbs.seed.last; if (le != null && day() - le < (V.cooldown_days || 1)) return { id: id, off: true, why: 'cooling' };
       return { id: id };
     }
+    if (id === 'culture') {   /* BOSSES THREE 12/5: THE VAT's starter, at your place or his hall, once a day, while the company has the power for it */
+      if (!hisPlace('culture', x, y) && !homeNear(x, y)) return null;
+      var lc = S.verbs.culture.last; if (lc != null && day() - lc < (V.cooldown_days || 1)) return { id: id, off: true, why: 'cooling' };
+      var bc = 0, need = V.cost | 0; try { bc = BohemiaPurse.balance(purseGet(), 'electricity') | 0; } catch (e) {} if (need < 1 || bc < need) return { id: id, off: true, why: 'no batteries' };
+      return { id: id };
+    }
     if (id === 'weld') {
       if (!hisPlace('weld', x, y) && !nearKind(x, y, V.scrap_districts || [])) return null;
       var ld = S.verbs.weld.last; if (ld != null && day() - ld < (V.cooldown_days || 1)) return { id: id, off: true, why: 'cooling' };
@@ -544,11 +550,17 @@
     for (var j = 0; j < order.length; j++) if (hisPlace(order[j], h[0], h[1])) { order.unshift(order.splice(j, 1)[0]); break; }
     for (var i = 0; i < order.length; i++) {
       var a = applies(order[i], h[0], h[1]); if (!a) continue;
-      var V = verbRow(order[i]).verb;
-      var out = { id: a.id, word: V.word, button: a.off ? ((a.why === 'full' && V.full) || V.cooling || 'THE POT IS COOLING') : V.button, tip: a.off ? (V.tip_cooling || V.tip) : V.tip, off: !!a.off, from: verbRow(order[i]).n, draft: true };
+      var out = bandOf(order[i], a);
       if (!a.off) return out; if (!off) off = out;
     }
     return null;   /* (7) the button lights only where it works: a cooling pot is not a grey button on every block (the feed said it cools) */
+  }
+  /* one verb's button where it applies: its word, or the row's own word for why it is off (BOSSES THREE 12/5: THE VAT's NO POWER; 'full'
+     kept for THE SEED), the cooling word last. The band above and BohemiaBosses.verbBand read it from here, so they never disagree */
+  function bandOf(id, a) {
+    var V = verbRow(id).verb;
+    var offWord = a.off ? ((V.why && V.why[a.why]) || (a.why === 'full' && V.full) || V.cooling || 'THE POT IS COOLING') : null;
+    return { id: a.id, word: V.word, button: a.off ? offWord : V.button, tip: a.off ? (V.tip_cooling || V.tip) : V.tip, off: !!a.off, why: a.off ? a.why : null, from: verbRow(id).n, draft: true };
   }
   function condHeal(hours) {   /* COOK: blood only (the hours' healing at the map's own rate), never the armour, never the clock */
     var C = root.BohemiaCondition; if (!C || !C.get || !C.KEY) return null;
@@ -602,11 +614,12 @@
     if (id === 'smelt') { got = { tape: supply('tape', V.tape | 0 || 3) }; S.verbs.smelt.last = day(); }
     if (id === 'sow') { got = { food: supply('food', V.food | 0 || 3) }; S.verbs.sow.last = day(); }
     if (id === 'seed') { got = { plots: plotsN() + 1, give: V.give | 0 || 1 }; S.verbs.seed.last = day(); if (!S.plots) S.plots = { paid: day(), got: 0 }; }   /* (31) the plot is the mark below; it pays from tomorrow */
+    if (id === 'culture') { got = cultureBatch(V); S.verbs.culture.last = day(); }   /* (33) power in, food out */
     if (id === 'deliver') { got = deliverAt(V, h[0], h[1]); S.verbs.deliver.last = day(); }
     if (id === 'pick') { got = { paid: V.pay_batteries | 0 }; try { if (got.paid > 0) BohemiaPurse.credit(purseGet(), 'electricity', got.paid, 'a locked door on ' + w, 'boss-verb:pick:' + h[0] + ',' + h[1], day()); } catch (e) { got.paid = 0; } }
     var nums = { where: w, name: (got && got.name) || '', NAME: String((got && got.name) || '').toUpperCase(), healed: (got && got.healed) | 0, men: (got && got.men) | 0, paid: (got && got.paid) | 0, blocks: (got && got.blocks) | 0, clout: (got && got.clout) | 0, food: (got && got.food) | 0, tape: (got && got.tape) | 0, plots: (got && got.plots) | 0, give: (got && got.give) | 0 };
     nums.wounds = nums.men + (nums.men === 1 ? ' wound' : ' wounds'); nums.WOUNDS = nums.wounds.toUpperCase();   /* '1 wound', never '1 wounds' */
-    var none = (id === 'cook' && !nums.healed) || (id === 'purify' && !nums.men) || (id === 'survey' && !nums.blocks) || ((id === 'climb' || id === 'pick') && !nums.paid) || (id === 'blow' && !nums.blocks) || ((id === 'weld' || id === 'press') && !(got && got.made)) || (id === 'fix' && !(got && got.name)) || (id === 'look' && !nums.blocks) || ((id === 'fade' || id === 'mark') && !nums.clout) || (id === 'track' && !nums.blocks) || (id === 'treat' && !nums.men) || ((id === 'catch' || id === 'sow') && !nums.food) || (id === 'smelt' && !nums.tape) || (id === 'deliver' && !(got && got.births)), F = V.first || {};   /* nothing to heal: say so plainly, never '0 blood back' */
+    var none = (id === 'cook' && !nums.healed) || (id === 'purify' && !nums.men) || (id === 'survey' && !nums.blocks) || ((id === 'climb' || id === 'pick') && !nums.paid) || (id === 'blow' && !nums.blocks) || ((id === 'weld' || id === 'press') && !(got && got.made)) || (id === 'fix' && !(got && got.name)) || (id === 'look' && !nums.blocks) || ((id === 'fade' || id === 'mark') && !nums.clout) || (id === 'track' && !nums.blocks) || (id === 'treat' && !nums.men) || ((id === 'catch' || id === 'sow' || id === 'culture') && !nums.food) || (id === 'smelt' && !nums.tape) || (id === 'deliver' && !(got && got.births)), F = V.first || {};   /* nothing to heal: say so plainly, never '0 blood back' */
     var mk = { k: id, x: h[0], y: h[1], day: day(), first: first ? fill((none && F.plate_none) || F.plate, nums) : null, t: Date.now() };
     if (id === 'climb') { var tw = towerOf(h[0], h[1]); if (tw) { mk.tx = tw[0]; mk.ty = tw[1]; } }
     if (id === 'pick') { var dr = doorOf(h[0], h[1]); if (dr) { mk.tx = dr[0]; mk.ty = dr[1]; } }
@@ -2462,8 +2475,12 @@
      library are fenced, his envelopes staked at the row ends; the first time a day in his reach the number says HIS SEED. WHEN HE FALLS
      each bed is anybody's: a stop on its block picks 'give' FOOD, once a day a bed (the fairways' own way). His SEED (the plots you
      plant, (31) below) and THE SEED STORE at your place are his verb's (home_base.json unlocks, rule 497). */
-  var REACH = ['ward', 'tanks', 'anvils', 'fairways', 'beds'], REACH_SALT = { ward: 0x3c6ef372, tanks: 0x5be0cd19, anvils: 0x1f83d9ab, fairways: 0x9b05688c, beds: 0x510e527f };
-  var REACH_FOOD = { tanks: '#7fb2e0', fairways: '#9fc46a', beds: '#b8c46a' };   /* the kinds whose held marks give FOOD after his fall, and the colour it rises in */
+  /* BOSSES THREE 12/5: (32) HIS FEED TANKS. THE VAT, the ladder's 22nd (the surviving bioreactors). WHILE HE STANDS his stainless tank
+     trailers round the hall are chained, his stencil on each, the culture lit in their sight glasses; the first time a day in his reach the
+     number says HIS PROTEIN. WHEN HE FALLS each tank's tap is anybody's: a stop on its block picks 'give' FOOD, once a day a tank (the
+     fairways' own way, at volume: three to a bed's two). His CULTURE ((33) below) and THE VAT at your place are his verb's (rule 497). */
+  var REACH = ['ward', 'tanks', 'anvils', 'fairways', 'beds', 'vats'], REACH_SALT = { ward: 0x3c6ef372, tanks: 0x5be0cd19, anvils: 0x1f83d9ab, fairways: 0x9b05688c, beds: 0x510e527f, vats: 0x6a09e667 };
+  var REACH_FOOD = { tanks: '#7fb2e0', fairways: '#9fc46a', beds: '#b8c46a', vats: '#d8a49c' };   /* the kinds whose held marks give FOOD after his fall, and the colour it rises in */
   function reachRow(n, k) { var r = row(n); return r && r[k] ? r : null; }
   function reachDown(n, Q) { var h = hs(); return Q.fell != null || !!(h && h.boss.fallen[n]); }
   function reachR(G) { return Math.max(3, G.radius | 0 || 6); }
@@ -2629,6 +2646,20 @@
     if (got) { RISES.push({ x: me[0], y: me[1], t0: performance.now(), txt: fill(D.rise || '+{n} FOOD', { n: got, plots: n }), col: '#b8c46a' }); tick(); }
     LAST.plotsPaid = { day: d, plots: n, days: days, got: got, at: me.slice(), t: Date.now() }; root.__BOSS_PLOTS_PAID = LAST.plotsPaid;
     return LAST.plotsPaid;
+  }
+  /* ---------- (33) CULTURE (BOSSES THREE 12/5). THE VAT's verb, the ladder's best: 'culture protein at volume: it feeds a city, and real
+     meat becomes a luxury'. At your place (or his hall), once a day: 'cost' batteries of power go into the vat (the purse's own debit, the
+     way THE BARBER's bleach is paid) and 'food' FOOD comes out into the wagon. At volume: four food a battery, where the stall sells one
+     for two (stall_prices.json). With fewer than 'cost' batteries the band says NO POWER and nothing is taken (a batch dies with the
+     power, rule 388's floor). Battle Brothers buys its food on a town's stall, meat the dearest of it, and only where a pig farm or a
+     hunting lodge is round the town; here the meat is grown, on power, at your own place. */
+  function cultureBatch(V) {
+    var cost = V.cost | 0, paid = 0; if (cost < 1) return { food: 0, paid: 0 };   /* the price lives in the row alone (no typed copy for the battery table to chase) */
+    try { var p0 = BohemiaPurse.debit(purseGet(), 'electricity', cost, 'a batch in the vat', 'boss-verb:culture:' + day(), day()); paid = (p0 && p0.applied === false) ? 0 : cost; } catch (e) { paid = 0; }
+    if (!paid) return { food: 0, paid: 0 };
+    var food = supply('food', V.food | 0);
+    LAST.culture = { day: day(), paid: paid, food: food, t: Date.now() }; root.__BOSS_CULTURE = LAST.culture;
+    return { food: food, paid: paid };
   }
   /* (TREAT) his bag: off a town, once a day, when a man is hurt: every man's blood back and every fresh wound treated the clinic's way
      (the condition's own treat: half its days and half its debuff, once a wound) */
@@ -3213,6 +3244,11 @@
     anvils: function (n) { sync(); return S && S.anvils ? (n ? (S.anvils[n] || null) : S.anvils) : null; },
     fairways: function (n) { sync(); return S && S.fairways ? (n ? (S.fairways[n] || null) : S.fairways) : null; },   /* (29) THE SOIL's */
     beds: function (n) { sync(); return S && S.beds ? (n ? (S.beds[n] || null) : S.beds) : null; },   /* (30) THE SEED's */
+    vats: function (n) { sync(); return S && S.vats ? (n ? (S.vats[n] || null) : S.vats) : null; },   /* (32) THE VAT's */
+    /* BOSSES THREE 12/5: what boss n holds on the map, whatever its kind, read off REACH (the gates' walk read a hand list of three) */
+    reach: function (n) { sync(); if (!S) return null; for (var i = 0; i < REACH.length; i++) { var Q = S[REACH[i]] && S[REACH[i]][n]; if (Q) return Object.assign({ kind: REACH[i] }, Q); } return null; },
+    culture: function () { return LAST.culture || null; },   /* (33) the last batch */
+    verbBand: function (id) { if (!sync() || !DATA) return null; var h = here(); if (!h) return null; var a = applies(id, h[0], h[1]); return a ? bandOf(id, a) : null; },   /* one verb's own button where he stands */
     plots: function () { sync(); return S ? { n: plotsN(), paid: S.plots ? S.plots.paid : null, got: S.plots ? (S.plots.got | 0) : 0, at: (S.marks || []).filter(function (m) { return m.k === 'seed'; }).map(function (m) { return [m.x, m.y]; }) } : null; },
     plotsTick: function () { sync(); return plotsTick(); },   /* (31) */ reachTick: function () { sync(); return reachTick(); }, reachHolds: function () { sync(); return reachHolds(); },
     wrapElapse: function () { wrapElapse(); return !!(root.BohemiaCondition && root.BohemiaCondition.__bossReach); },   /* (24) (25) (26) */

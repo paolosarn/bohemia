@@ -387,6 +387,25 @@
    },
    "feed": "Beans on {district}, from last year's beans. Nobody bought the seed.",
    "note": "BOSSES TWO 12/4: the ladder's 21st (records/BOHEMIA_THE_BOSS_LADDER_v7_8_7_26.md row 21), his sign after THE SOIL's like every boss after the one before, on the same valley (records/BOHEMIA_BOSSES_THE_SEED_12_4_26.md); rule 510, one act: his row carries no act"
+  },
+  {
+   "i": 22,
+   "n": "THE VAT",
+   "district": [
+    "industrial",
+    "warehouse",
+    "storage"
+   ],
+   "sign": {
+    "kind": "flyer",
+    "says": "A tin with no label on a fence post, a stamp pressed in its lid: GROWN, NOT KILLED. THE VAT."
+   },
+   "falls": {
+    "lights": 2,
+    "place": "THE VAT HALL"
+   },
+   "feed": "The vat hall on {district} runs for anybody with a battery. A real steak is a high roller's plate now.",
+   "note": "BOSSES THREE 12/5: the ladder's 22nd (records/BOHEMIA_THE_BOSS_LADDER_v7_8_7_26.md row 22), his sign after THE SEED's like every boss after the one before, on the same valley (records/BOHEMIA_BOSSES_THE_VAT_12_5_26.md); rule 510, one act: his row carries no act; his hall a food plant in the industrial blocks, the nearest the sign finds"
   }
  ],
  "how_known": {

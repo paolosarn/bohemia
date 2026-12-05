@@ -115,6 +115,8 @@ THINGS = [
                L('3-117504-A-16', (2.0, 4.6), db=-12, hi=3500)]),
   dict(id='seedstore', title='THE SEED STORE: A DRAWER OF SEED', what='a real wood creak slowed into a long drawer pulled out, real ticks run fast into seed poured into a jar, and the drawer knocked shut (THE SEED\'s store, BOSSES TWO 12/4)',
        layers=[L('3-94355-A-33', 'auto', spd=0.8, db=-3, lo=150), L('1-62849-A-38', 'auto', spd=1.8, db=-8, at=0.9, lo=1500), L('1-103995-A-30', 'auto', spd=0.9, db=-4, at=2.0)]),
+  dict(id='vat', title='THE VAT: A TANK THAT HUMS AND BUBBLES', what='a real spin cycle slowed to half into the fermenter\'s stirrer, real drops quickened into air bubbling up through the culture, and a real can opened: a tin off the line (THE VAT\'s tank, BOSSES THREE 12/5)',
+       layers=[L('5-207811-A-35', (0.5, 3.4), spd=0.5, lo=80, hi=1800), L('3-164594-A-15', 'auto', spd=1.4, db=-7, at=0.6, lo=400), L('5-252248-A-34', 'auto', spd=0.9, db=-5, at=2.2)]),
   dict(id='building', title='A PLOT BEING BUILT: A SAW AND A HAMMER', what='a real saw and real wood knocks: what he paid for going up',
        layers=[L('3-96606-A-49', (0.0, 2.4), db=-5), L('1-103999-A-30', 'auto', at=0.4), L('1-103999-A-30', 'auto', db=-2, at=1.5)]),
 ]

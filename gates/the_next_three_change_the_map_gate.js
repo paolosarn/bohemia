@@ -1503,57 +1503,16 @@ async function run(prof, alpha) {
     return { meet, mc, ff: !!ff, him, by };
   };
   const c = { fr, page, d, shot, tapEl, go, goTo, settle, night, day, posts, st, pressCard, bossCard, inTown, leaveTown };
-  /* H1 (rule 445, ask line 571; HOME BASE's cameras, rule 451(c)): his thing stands on a lot at your place and CAM 2 THE LOTS shows it.
+  /* H1 (rule 445, ask line 571; HOME BASE's cameras, rule 451(c)): his thing stands on a lot at your place and (until 11/28) CAM 2 THE LOTS showed it.
      His place is planted through HOME BASE's own door (plantAt on its raw seat, the way its gates plant), opened through the map's own
      door to a town (loopOpenTown), CAM 2 pressed by a real tap */
-  /* H1 for a person (BOSSES 11/18: his nurse, his keeper, his apprentice): she moves in through the same seam and lives there, so CAM 3
-     THE PEOPLE, pressed by a real tap, has her on the glass (HOME BASE's own D16 reading: BohemiaSettlement.folk(), toScreen, fit) */
-  const camSeesPerson = async (c, row, P) => {
-    const pl = await fr.evaluate(() => { let r = BohemiaHomeMap.rec(); if (!(r && r.planted)) { const rs = BohemiaHomeMap.rawSeat && BohemiaHomeMap.rawSeat(); if (rs) BohemiaHomeMap.plantAt(rs.x, rs.y); else BohemiaHomeMap.plantAt(city.x, city.y); }
-      r = BohemiaHomeMap.rec(); return { planted: !!(r && r.planted) }; }).catch(e => ({ err: String(e) }));
-    let lives = null; for (let i = 0; i < 20 && !(lives && lives.at >= 0); i++) { await page.waitForTimeout(500);
-      lives = await fr.evaluate((nm) => { const r = BohemiaHomeMap.rec(); const L = (r && r.residents) || []; return { at: L.map(x => x.name).indexOf(nm), of: L.length }; }, P.name).catch(() => null); }
-    if (!lives || lives.at < 0) return { planted: pl.planted, person: P.name, lives, why: 'she does not live there' };
-    await leaveTown();
-    await fr.evaluate(() => { const bs = ctBases(), n = BohemiaBetween.mine(), t = { name: n, x: bs[n].x, y: bs[n].y, tier: mapTierOf(n) }; loopOpenTown(t); });
-    let sf = null; for (let i = 0; i < 40 && !sf; i++) { await page.waitForTimeout(500); const f = page.frames().find(x => /SETTLEMENT_SCREEN/.test(x.url()));
-      if (f && await f.evaluate(() => !!window.BohemiaSettlement && !!document.getElementById('hcamb') && !document.getElementById('arrive')).catch(() => false)) sf = f; }
-    if (!sf) return { planted: pl.planted, person: P.name, lives, why: 'his place did not open on its cameras' };
-    await sf.evaluate(() => { const cl = document.getElementById('close'); if (cl && BohemiaSettlement.state.open) cl.click(); }).catch(() => {}); await page.waitForTimeout(500);
-    const btn = await sf.$('#hcamb button[data-cam="2"]'); if (btn) await btn.tap(); await page.waitForTimeout(1600);
-    const q = await sf.evaluate((nm) => { const v = BohemiaSettlement.fit(), L = BohemiaSettlement.folk().filter(p => p.resident).map(p => { const s = BohemiaSettlement.toScreen(p.x, p.y); return { name: p.name, on: s.x >= 0 && s.x <= v.W && s.y >= 0 && s.y <= v.H, at: [Math.round(s.x), Math.round(s.y)] }; });
-      const her = L.filter(x => x.name === nm)[0] || null; return { cam: window.__HOME_CAM && window.__HOME_CAM.n, camName: window.__HOME_CAM && window.__HOME_CAM.name, drawn: L.length, her, ghost: L.filter(x => x.name === 'NOBODY OF HIS')[0] || null }; }, P.name).catch(e => ({ err: String(e) }));
-    q.planted = pl.planted; q.person = P.name; q.lives = lives; q.tapped = !!btn; q.on = !!(q.her && q.her.on); q.ghostOn = !!(q.ghost && q.ghost.on);
-    await shot('7_on_his_camera');
-    await leaveTown();
-    return q;
-  };
-  const camSees = async (c, row) => {
-    if (row.verb.hand.person) return camSeesPerson(c, row, row.verb.hand.person);
-    const pl = await fr.evaluate(() => { let r = BohemiaHomeMap.rec(); if (!(r && r.planted)) { const rs = BohemiaHomeMap.rawSeat && BohemiaHomeMap.rawSeat(); if (rs) BohemiaHomeMap.plantAt(rs.x, rs.y); else BohemiaHomeMap.plantAt(city.x, city.y); }
-      r = BohemiaHomeMap.rec(); return { planted: !!(r && r.planted) }; }).catch(e => ({ err: String(e) }));
-    let th = null; for (let i = 0; i < 20 && !(th && th.lot != null && th.lot >= 0); i++) { await page.waitForTimeout(500);
-      th = await fr.evaluate((id) => { const r = BohemiaHomeMap.rec(), k = 'prize:' + id; const t = ((r && r.things) || []).filter(x => x.id === k)[0]; return t ? { lot: t.lot, name: t.name } : null; }, row.verb.id).catch(() => null); }
-    if (!th || th.lot == null || th.lot < 0) {   /* HOME BASE's own rule: no lot left, it is his, kept in the hall (named on the desk) */
-      const full = await fr.evaluate(() => { const r = BohemiaHomeMap.rec(), P = BohemiaHome.plan(), used = {}; ((r && r.things) || []).forEach(t => { if (t.lot != null && t.lot >= 0) used[t.lot] = 1; }); return { lots: P.lots.length, used: Object.keys(used).length }; }).catch(() => ({}));
-      return { planted: pl.planted, thing: th, hall: !!th && th.lot === -1, lots: full.lots, used: full.used, why: 'not on a lot' };
-    }
-    await leaveTown();
-    await fr.evaluate(() => { const bs = ctBases(), n = BohemiaBetween.mine(), t = { name: n, x: bs[n].x, y: bs[n].y, tier: mapTierOf(n) }; loopOpenTown(t); });
-    let sf = null; for (let i = 0; i < 40 && !sf; i++) { await page.waitForTimeout(500); const f = page.frames().find(x => /SETTLEMENT_SCREEN/.test(x.url()));
-      if (f && await f.evaluate(() => !!window.BohemiaSettlement && !!document.getElementById('hcamb') && !document.getElementById('arrive')).catch(() => false)) sf = f; }
-    if (!sf) return { planted: pl.planted, thing: th, why: 'his place did not open on its cameras' };
-    await sf.evaluate(() => { const cl = document.getElementById('close'); if (cl && BohemiaSettlement.state.open) cl.click(); }).catch(() => {}); await page.waitForTimeout(500);
-    const btn = await sf.$('#hcamb button[data-cam="1"]'); if (btn) await btn.tap(); await page.waitForTimeout(1400);
-    const look = (k) => sf.evaluate((k) => { const w = BohemiaSettlement.where(k); return { cam: window.__HOME_CAM && window.__HOME_CAM.n, name: window.__HOME_CAM && window.__HOME_CAM.name, zoom: window.__HOME_CAM && window.__HOME_CAM.zoom,
-      at: w ? [Math.round(w.x), Math.round(w.y)] : null, W: innerWidth, H: innerHeight, door: (window.__HOME_DOORS || []).indexOf(k) >= 0 }; }, k).catch(e => ({ err: String(e) }));
-    const q = await look('h' + th.lot), off = await look('h' + (th.lot + 40));
-    const on = (v) => !!v && !!v.at && v.door && v.at[0] >= 0 && v.at[0] <= v.W && v.at[1] >= 0 && v.at[1] <= v.H;
-    q.on = on(q); q.offOn = on(off); q.off = off; q.thing = th.name; q.lot = th.lot; q.tapped = !!btn;
-    await shot('7_on_his_camera');
-    await leaveTown();
-    return q;
-  };
+  /* H1 for a person (BOSSES 11/18: his nurse, his keeper, his apprentice): she moves in through the same seam and lives there, so (until 11/28) CAM 3
+     THE PEOPLE, pressed by a real tap, had her on the glass (HOME BASE's own D16 reading: BohemiaSettlement.folk(), toScreen, fit) */
+  /* BOSSES THREE 12/5 (rules 495(a)(b)): the walk lives once, in tools/bohemia_bosses_his_camera.js (lifted from here), and reads HIS
+     PLACE's ONE CAMERA (HOME BASE 11/28, ask row 788: CAM 1 only; the camera bar this gate tapped, #hcamb, is gone, so both walks here
+     waited for it and read 'his place did not open on its cameras', a stale red); the whole-ladder walk reads the same camera */
+  const CAMW = require(path.join(ROOT, 'tools/bohemia_bosses_his_camera.js'));
+  const camSees = (c, row) => row.verb.hand.person ? CAMW.seesPerson({ page, fr, leaveTown, shot }, row.verb.hand.person) : CAMW.seesThing({ page, fr, leaveTown, shot }, row.verb.id);
   /* the reopened phone walks the same way */
   c.goOn = async (e, to) => {
     /* the reopened game can come up inside a town (MEASURED 11/18 on the alpha: in BLUES, LEAVE on the phone): the walk starts on the map */
@@ -1654,13 +1613,13 @@ async function run(prof, alpha) {
   if (L.cam && b4) {
     const h1 = await camSees(c, row);
     if (row.verb.hand.person) {
-      const H1p = (q) => !!q && q.planted !== false && q.cam === 2 && q.on;
-      ok('H1 ' + row.verb.hand.person.name + ' lives at your place (HOME BASE\'s seam, a person) and CAM 3 THE PEOPLE has her on the glass (rule 451(c))', H1p(h1), JSON.stringify(h1));
-      ok('P6 planted: somebody who does not live there is not on CAM 3 (H1 reads her by name, not anybody)', !!h1 && !h1.ghostOn && !H1p(Object.assign({}, h1, { on: h1.ghostOn })), JSON.stringify(h1 && h1.ghost));
+      const H1p = (q) => CAMW.personOnCam(q);
+      ok('H1 ' + row.verb.hand.person.name + ' lives at your place (HOME BASE\'s seam, a person) and his place\'s one camera has her on the glass (rule 451(c); ONE CAMERA, 11/28)', H1p(h1), JSON.stringify(h1));
+      ok('P6 planted: somebody who does not live there is not on the camera (H1 reads her by name, not anybody)', !!h1 && !h1.ghostOn && !H1p(Object.assign({}, h1, { on: h1.ghostOn })), JSON.stringify(h1 && h1.ghost));
     } else {
-    const H1 = (q) => !!q && q.planted !== false && ((q.cam === 1 && q.on) || (q.hall && q.lots > 0 && q.used >= q.lots));
-    ok('H1 ' + row.verb.hand.name + ' is at your place through HOME BASE\'s seam: ' + (h1 && h1.hall ? 'NOT ON CAMERA: all ' + h1.lots + ' of the plan\'s lots hold earlier things, so HOME BASE\'s own rule keeps it in the hall (named on the desk)' : 'on a lot, CAM 2 THE LOTS sees it on the glass (rule 451(c))'), H1(h1), JSON.stringify(h1));
-    ok('P6 planted: ' + (h1 && h1.hall ? 'kept in the hall while a lot was free turns H1 red' : 'a lot nothing stands on is not on CAM 2 (H1 reads the door his thing has, not any door)'),
+    const H1 = (q) => CAMW.thingOnCam(q);
+    ok('H1 ' + row.verb.hand.name + ' is at your place through HOME BASE\'s seam: ' + (h1 && h1.hall ? 'NOT ON CAMERA: all ' + h1.lots + ' of the plan\'s lots hold earlier things, so HOME BASE\'s own rule keeps it in the hall (named on the desk)' : 'on a lot, his place\'s one camera sees it on the glass (rule 451(c))'), H1(h1), JSON.stringify(h1));
+    ok('P6 planted: ' + (h1 && h1.hall ? 'kept in the hall while a lot was free turns H1 red' : 'a lot nothing stands on is not on the camera (H1 reads the door his thing has, not any door)'),
        !!h1 && (h1.hall ? !H1(Object.assign({}, h1, { used: 0 })) : !h1.offOn), JSON.stringify(h1 && (h1.hall ? { lots: h1.lots, used: h1.used } : h1.off)));
     }
   }

@@ -560,7 +560,7 @@
     "bosses[*].tooth.tax",
     "bosses[*].verb.cost"
    ],
-   "what": "the bosses: what a verb pays a time, THE POT's till, THE TOOTH's tax a town a day, a fade",
+   "what": "the bosses: what a verb pays a time, THE POT's till, THE TOOTH's tax a town a day, a fade, a batch in THE VAT's vat (CULTURE, BOSSES THREE 12/5)",
    "band": "the_road",
    "owner": "BOSSES"
   },
@@ -1927,6 +1927,20 @@
    "nums": [
     "records/target/BOHEMIA_JOB_KINDS.json#offers.jb-collect-chips.legs[0].talk.opts[2].fx.bats"
    ]
+  },
+  {
+   "file": "records/target/bb/boss_act_one.json",
+   "path": "bosses[21].verb.tip",
+   "nums": [
+    "records/target/bb/boss_act_one.json#bosses[21].verb.cost"
+   ]
+  },
+  {
+   "file": "records/target/bb/boss_act_one.json",
+   "path": "bosses[21].verb.hand.line",
+   "nums": [
+    "records/target/bb/boss_act_one.json#bosses[21].verb.cost"
+   ]
   }
  ],
  "prose_not_shown": [
@@ -2819,6 +2833,7 @@
    "bosses[6].verb.pay_batteries": 8,
    "bosses[10].tooth.tax": 3,
    "bosses[12].verb.cost": 1,
+   "bosses[21].verb.cost": 3,
    "bosses[8].verb.item.price": 120,
    "bosses[9].verb.item.price": 13,
    "bosses[9].lair.haul": 790,
@@ -2831,7 +2846,8 @@
    "bosses[16].lair.haul": 1000,
    "bosses[17].lair.haul": 1030,
    "bosses[19].lair.haul": 1060,
-   "bosses[20].lair.haul": 1090
+   "bosses[20].lair.haul": 1090,
+   "bosses[21].lair.haul": 1120
   },
   "records/target/bb/bohemia_enemies.json": {
    "numbers.champion.value.prize_batteries[0]": 6,
@@ -3003,9 +3019,9 @@
   }
  },
  "count": {
-  "rows": 760,
+  "rows": 762,
   "files": 22,
   "copies": 162,
-  "prose": 17
+  "prose": 19
  }
 }

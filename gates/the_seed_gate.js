@@ -16,6 +16,8 @@
      B1  his building: the home engine's own locks, read from the bosses beaten, open THE SEED STORE (and it was shut before him: D1)
      H1  his own body: his row's look is his own model on the fight's sheet (kind boss, own kit), his face on the bosses' strip and in
          PORTRAIT's manifest, and the boss on the walked board wears it
+     K1  his hand's person: THE LIBRARIAN moves in at your place and his place's ONE CAMERA (HOME BASE 11/28) has her on the glass by
+         name (BOSSES THREE 12/5, BOSSES TWO's NEXT 3; tools/bohemia_bosses_his_camera.js, the next-three gate's own walk, one place)
    Planted fails for each. One phone, under ten minutes, in the foreground. */
 'use strict';
 const path = require('path'), fs = require('fs'), os = require('os'), cp = require('child_process');
@@ -53,7 +55,7 @@ ok('M2 the map draws a mark from its row, never from a list typed in the page', 
 
 const out = fs.mkdtempSync(path.join(os.tmpdir(), 'theseed-'));
 cp.spawnSync('node', [path.join(ROOT, 'tools/bohemia_bosses_the_whole_ladder_11_26_26.js'), 'phone_portrait', out],
-  { env: Object.assign({}, process.env, { LADDER_ONLY: 'THE SEED', LADDER_QUICK: 'read', LADDER_AFTER: '1', LADDER_THROTTLE: '1', LADDER_SPEED: '4' }), encoding: 'utf8', timeout: 540000 });
+  { env: Object.assign({}, process.env, { LADDER_ONLY: 'THE SEED', LADDER_QUICK: 'read', LADDER_AFTER: '1', LADDER_CAM: '1', LADDER_THROTTLE: '1', LADDER_SPEED: '4' }), encoding: 'utf8', timeout: 540000 });
 let x = null; try { x = fs.readFileSync(path.join(out, 'ladder.jsonl'), 'utf8').trim().split('\n').map(l => JSON.parse(l)).filter(r => r.n === 'THE SEED' && r.ok)[0]; } catch (e) {}
 const W1 = q => !!q && q.ok.S && q.ok.F && q.ok.M && q.ok.E && (Array.isArray(q.errs) ? q.errs.length === 0 : (q.errs | 0) === 0) && /SEED BEDS ARE YOURS/.test(String(q.cardText || '') + ' ' + JSON.stringify(q.cardLines || []));
 ok('W1 played for real: found by his sign, fought to LEAVE, his map changed, his card says the seed beds are yours', W1(x),
@@ -80,6 +82,11 @@ const H1 = (rows, walked) => { const r = rows.filter(b => b.n === 'THE SEED')[0]
 ok('H1 his own body: his row\'s look is his own model (own kit), his face on the bosses\' strip and in the portraits, and the boss on the walked board wears it', H1(ROWS, x),
   x ? 'row ' + (ROWS.filter(b => b.n === 'THE SEED')[0] || {}).boss.look + ', board ' + x.himLook : 'not walked');
 ok('P8 planted: a crowd stand-in on his row turns H1 red', !H1(ROWS.map(b => b.n === 'THE SEED' ? Object.assign({}, b, { boss: Object.assign({}, b.boss, { look: 'person_trades_2' }) }) : b), x && Object.assign({}, x, { himLook: 'person_trades_2' })), 'person_trades_2');
+/* BOSSES THREE 12/5 (BOSSES TWO's NEXT 3: 'not walked by a gate'): the person his hand names moves in at your place and his place's
+   ONE CAMERA (HOME BASE 11/28: its camera bar is gone) has her on the glass (tools/bohemia_bosses_his_camera.js, the next-three gate's own walk, one place) */
+const CAM = require(path.join(ROOT, 'tools/bohemia_bosses_his_camera.js')), KC = A && A.cam;
+ok('K1 THE LIBRARIAN, his hand, lives at your place and his place\'s one camera has her on the glass', CAM.personOnCam(KC), KC ? JSON.stringify(KC) : 'not walked');
+ok('P9 planted: somebody who does not live there is not on the camera (K1 reads her by name, not anybody)', !!KC && !KC.ghostOn && !CAM.personOnCam(Object.assign({}, KC, { on: KC.ghostOn })), JSON.stringify(KC && KC.ghost));
 try { fs.rmSync(out, { recursive: true, force: true }); } catch (e) {}
 console.log('\nTHE SEED: ' + pass + ' passed, ' + fail + ' failed');
 process.exit(fail ? 1 : 0);

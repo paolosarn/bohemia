@@ -1,0 +1,36 @@
+{
+ "cut": "PERSON vat_0",
+ "tag": "person_vat_0",
+ "bank": {
+  "kind": "person",
+  "gang": "Vat"
+ },
+ "worn_by": "Vat, rolled",
+ "model": "records/character/rig/barber_person_vat_0.glb",
+ "body": "records/character/rig/person_vat_0.glb (the mannequin in None)",
+ "zcap": 0.3,
+ "head": "PORTRAIT's starred head (tools/bohemia_portrait_the_head_from_the_model.py, imported)",
+ "bone": "Skeleton_neck_joint_2",
+ "hair_palette": [
+  "cloth_black",
+  0
+ ],
+ "hair_rgb": [
+  20,
+  19,
+  19
+ ],
+ "skin_rgb": [
+  203,
+  171,
+  138
+ ],
+ "model_top_m": 1.5235,
+ "body_top_m": 1.5283,
+ "real_height_for_rig": 1.7146,
+ "pieces": {
+  "barber_french_crop": 212114,
+  "f1_person_vat_0": 1511,
+  "person_vat_0_turtle": 6528
+ }
+}

@@ -12306,6 +12306,88 @@
    }
   },
   {
+   "id": "named_last_cleaver",
+   "name": "The Last Cleaver",
+   "class": "cleaver",
+   "hands": 1,
+   "damage_min": 35,
+   "damage_max": 55,
+   "armor_damage_pct": 85,
+   "armor_ignore_pct": 25,
+   "fatigue": -6,
+   "durability": 84,
+   "value": 3030,
+   "range": 1,
+   "range_min": 1,
+   "range_max": 1,
+   "skills": [
+    {
+     "name": "Cleave",
+     "ap": 4,
+     "fatigue": 12,
+     "hit_bonus": null,
+     "range": null,
+     "effect": "Inflicts 5 bleeding damage each turn for 2 turns (Caused by losing at least 6 Hitpoints), 25% Direct Damage (35% Direct Damage for Barbarian cleavers)",
+     "page": "Cleave (12 fatigue)",
+     "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/0400_Cleave (12 fatigue).txt",
+     "missing": [
+      "hit_bonus (no base chance-to-hit modifier stated on skill page)",
+      "range (skill page states no range; the weapon range applies)"
+     ]
+    },
+    {
+     "name": "Decapitate",
+     "ap": 4,
+     "fatigue": 20,
+     "hit_bonus": null,
+     "range": null,
+     "effect": "Target gets decapitated when killed with this skill (if possible), has a damage bonus that scales with lost health, 25% Direct Damage (35% Direct Damage for Barbarian cleavers)",
+     "page": "Decapitate (20 fatigue)",
+     "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/0524_Decapitate (20 fatigue).txt",
+     "missing": [
+      "hit_bonus (no base chance-to-hit modifier stated on skill page)",
+      "range (skill page states no range; the weapon range applies)"
+     ]
+    }
+   ],
+   "source": "records/BOHEMIA_ARMORY_TWELVE_GUNS_AND_BLADES_AND_NINE_ARMOURS_11_2_26.md | ARMORY 11/2: the mean of butcher_s_cleaver and military_cleaver, fought with butcher_s_cleaver's skills | A: reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/0403_Cleavers.txt | reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/0336_Butcher's Cleaver.txt | B: reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/0403_Cleavers.txt | reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1282_Military Cleaver.txt | ARMORY 3 named: {\"damage\": 5, \"lighter_pct\": 30, \"durability_pct\": 40, \"value_x\": 3, \"why\": \"Battle Brothers' named weapon, durability always better and two more stats: the blow 5 harder at both ends (its 'Damage Regular') and a third lighter; three times the worth\"}",
+   "class_page_section": "One-Handed Cleavers",
+   "hands_basis": "Cleavers page heading \"One-Handed Cleavers\"",
+   "skills_basis": "weapon page Skills section",
+   "named": {
+    "guarded_by": "THE VAT",
+    "story": "The cleaver off the last real meat counter on the Strip. When the vats came up he hung it over the sight glass; he only takes it down for men now.",
+    "finish": "blued",
+    "improve": {
+     "damage": 5,
+     "lighter_pct": 30,
+     "durability_pct": 40,
+     "value_x": 3,
+     "why": "Battle Brothers' named weapon, durability always better and two more stats: the blow 5 harder at both ends (its 'Damage Regular') and a third lighter; three times the worth"
+    }
+   },
+   "armory": {
+    "name": "the last cleaver",
+    "object": "the last cleaver",
+    "line": "His cleaver. One hand, heavy. Off the last meat counter.",
+    "tier": "named",
+    "kind": "named",
+    "role": "Battle Brothers' named cleaver (BOSSES THREE 12/5, rule 493(c): THE VAT's lair's prize; the butcher's cleaver made a soldier's, between the Butcher's Cleaver and the Military Cleaver)",
+    "between": [
+     "butcher_s_cleaver",
+     "military_cleaver"
+    ],
+    "across": null,
+    "carried_by": [],
+    "draft": true,
+    "named": {
+     "guarded_by": "THE VAT",
+     "story": "The cleaver off the last real meat counter on the Strip. When the vats came up he hung it over the sight glass; he only takes it down for men now.",
+     "finish": "blued"
+    }
+   }
+  },
+  {
    "id": "champ_axe_1",
    "name": "The Tax Collector",
    "class": "axe",
@@ -14965,7 +15047,7 @@
   }
  ],
  "_armory": {
-  "count": 103,
+  "count": 104,
   "by": "tools/bohemia_armory.py from armory.json",
   "record": "records/BOHEMIA_ARMORY_TWELVE_GUNS_AND_BLADES_AND_NINE_ARMOURS_11_2_26.md"
  }

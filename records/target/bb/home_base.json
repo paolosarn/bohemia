@@ -307,6 +307,19 @@
       "line": "last year's seed, kept dry",
       "earned_by": "THE SEED's SEED (BOSSES TWO 12/4, rule 497: his drawers come home; the garden's kind, a crop that comes up again without buying seed)"
     },
+    "vat": {
+      "cost": {
+        "tape": 4
+      },
+      "gives": {
+        "food": 4
+      },
+      "worked": {
+        "food": 3
+      },
+      "line": "meat grown in a tank, every day",
+      "earned_by": "THE VAT's CULTURE (BOSSES THREE 12/5, rule 497: his fermenters come home; the garden's kind at volume, a steel tank of culture that feeds the place more than any bed)"
+    },
     "solar": {
       "cost": {
         "tape": 4
@@ -579,6 +592,7 @@
     "grinder": { "by": [{ "kind": "boss", "verb": "cook" }, { "kind": "job", "plays": "hunt-kind" }, { "kind": "hired", "who": "cook" }], "short": "BEAT THE POT", "how": "THE POT knows what to do with the dead. Beat him, bring home a hunt, or take on Graciela the cook." },
     "field": { "by": [{ "kind": "boss", "verb": "sow" }], "short": "BEAT THE SOIL", "how": "Food is what stops us growing. Beat the man at the clubhouse and we plow our own rows." },
     "seedstore": { "by": [{ "kind": "boss", "verb": "seed" }], "short": "BEAT THE SEED", "how": "Everything we eat is something we never plant again. Beat the man with the drawers and we keep our own seed." },
+    "vat": { "by": [{ "kind": "boss", "verb": "culture" }], "short": "BEAT THE VAT", "how": "Meat walks off or it goes bad. Beat the man at the vat hall and we grow our own." },
     "progress": "{n} OF {of} BUILDINGS OPEN"
   }
 }
