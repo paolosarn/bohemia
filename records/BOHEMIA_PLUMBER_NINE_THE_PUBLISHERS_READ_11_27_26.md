@@ -476,7 +476,7 @@ THE MOVES, four commits, each THE SAME GAME (3,420/3,420 window names, 212/212 B
    (the district art and new-district patches write the alpha's old CITY_B64). 16 gates before/after: identical but one.
 2. e1785b161: housing, century, feedstream, combatfloor (the module keeper's only). 11 gates: identical but two re-aimed.
 3. 6e88562a2: towns, coalition, production; with 2 one run of 7 tags after his faction graph (--tidy joined 3 empty elements). 32 gates.
-4. e9d9e9e6d: reach, haggle (a run of 2), claims, company (a run of 2): the four NINE B and C left 'waiting on gates reading the page's
+4. 69caf9f12: reach, haggle (a run of 2), claims, company (a run of 2): the four NINE B and C left 'waiting on gates reading the page's
    copy'. 12 gates.
 The city world 5,992,453 -> 5,250,145 bytes (-742 KB, -12.4%); R4 (pasted-module pairs) 107 -> 80, lowered by hand each commit (R2 FIGHT
 457 > 422 and R5 91 > 90 are others', named by the gate: PLUMBER 13's hooks and PLUMBER 14 B's sheets helper, so --tighten refuses).
@@ -520,7 +520,7 @@ small download and one module per file meet.
 
 NEW tools/bohemia_plumber9_card.js: this lane's VOTE card, one way every round (a spec JSON in, a WebP out).
 
-ROUND END (e9d9e9e6d on main fe3f8484c): THE WHOLE LOOP PLAYS 11/0, COLD BOOT 11/0, INLINED FRESH 3/0, THE SITE SERVES --quick 5/0, PAGES
+ROUND END (69caf9f12, BUILD 12/5m c5cdec345, on main 8e505e719): THE WHOLE LOOP PLAYS 11/0, COLD BOOT 11/0, INLINED FRESH 3/0, THE SITE SERVES --quick 5/0, PAGES
 PUBLISH 31/0 (804 of 900 MB: main grew 18 MB this round from others' pictures), DEMO BUILD 25/0, VOTE TAB 66/0, THE PATCH LAYERS 9/2 (R2, R5
 others', named), BANNER 12/2 and ENGINE CENSUS 9/1 (the same as a clean main worktree: five hidden banners, three orphans).
 
