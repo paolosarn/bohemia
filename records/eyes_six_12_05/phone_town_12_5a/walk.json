@@ -1,0 +1,1360 @@
+{
+ "page": "slices/BOHEMIA_DEMO.html",
+ "side": false,
+ "laptop": false,
+ "stripped": false,
+ "cpu": 4,
+ "world": "K7QM9X",
+ "steps": [
+  {
+   "name": "the first town as it opens",
+   "answered": true,
+   "secs": 2.4,
+   "frames": {
+    "fps": 58.8,
+    "worst": 17,
+    "over50": 0,
+    "longest": [
+     0,
+     ""
+    ]
+   },
+   "mem": {
+    "cv": 85,
+    "im": 69,
+    "bm": 143,
+    "all": 297,
+    "heap": 103,
+    "imOnce": 1,
+    "imEls": 38,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.or",
+      "n": 1,
+      "mb": 0,
+      "counted": 0
+     },
+     {
+      "src": "svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.or",
+      "n": 1,
+      "mb": 0,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "2D22D",
+    "@tran.eth.radiothe Night Shi",
+    "PLAY2x",
+    "HEAL",
+    "LEAVE",
+    "CREW",
+    "RELATIONS",
+    "SETTINGS",
+    "×"
+   ],
+   "pic": "03_the_first_town_as_it_opens.png",
+   "more": {
+    "here": {
+     "town": "Anarchists",
+     "at": [
+      50,
+      8
+     ],
+     "day": 1,
+     "min": 360,
+     "bat": null,
+     "men": 3,
+     "held": [],
+     "renown": {
+      "score": 0,
+      "band": {
+       "word": "NOBODY",
+       "at": 0,
+       "next": {
+        "at": 250,
+        "word": "SEEN AROUND"
+       }
+      }
+     },
+     "bar": null
+    },
+    "mix": {
+     "place": "Anarchists",
+     "boxes": [
+      "stall",
+      "hall",
+      "board",
+      "bar",
+      "smith",
+      "lot",
+      "build",
+      "dogs"
+     ],
+     "boarded": [
+      "armourer",
+      "barber",
+      "clinic"
+     ]
+    },
+    "status": {
+     "marks": [
+      {
+       "k": "men",
+       "lit": false,
+       "t": "2D"
+      },
+      {
+       "k": "jobs",
+       "lit": false,
+       "t": "2"
+      },
+      {
+       "k": "stock",
+       "lit": false,
+       "t": "2D"
+      }
+     ],
+     "round": {
+      "name": "Anarchists",
+      "men": "2D",
+      "jobs": "2",
+      "jobsLit": false,
+      "stock": "2D",
+      "lock": null,
+      "words": [
+       "NEW MEN DAY 3",
+       "2 JOBS · NEW JOBS IN 1 DAY 18 HRS",
+       "NEW STOCK DAY 3"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "name": "a finger on the town status line",
+   "answered": true,
+   "secs": 2.4,
+   "frames": {
+    "fps": 58.8,
+    "worst": 17,
+    "over50": 0,
+    "longest": [
+     0,
+     ""
+    ]
+   },
+   "mem": {
+    "cv": 85,
+    "im": 69,
+    "bm": 143,
+    "all": 297,
+    "heap": 112,
+    "imOnce": 1,
+    "imEls": 38,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.or",
+      "n": 1,
+      "mb": 0,
+      "counted": 0
+     },
+     {
+      "src": "svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.or",
+      "n": 1,
+      "mb": 0,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "2D22D",
+    "@nightshiftNight Shift start",
+    "PLAY2x",
+    "HEAL",
+    "LEAVE",
+    "CREW",
+    "RELATIONS",
+    "SETTINGS",
+    "×"
+   ],
+   "pic": "04_a_finger_on_the_town_status_line.png",
+   "more": {
+    "status": {
+     "marks": [
+      {
+       "k": "men",
+       "lit": false,
+       "t": "2D"
+      },
+      {
+       "k": "jobs",
+       "lit": false,
+       "t": "2"
+      },
+      {
+       "k": "stock",
+       "lit": false,
+       "t": "2D"
+      }
+     ],
+     "round": {
+      "name": "Anarchists",
+      "men": "2D",
+      "jobs": "2",
+      "jobsLit": false,
+      "stock": "2D",
+      "lock": null,
+      "words": [
+       "NEW MEN DAY 3",
+       "2 JOBS · NEW JOBS IN 1 DAY 18 HRS",
+       "NEW STOCK DAY 3"
+      ]
+     }
+    },
+    "glass": {
+     "buttons": [
+      "2D22D",
+      "@nightshiftNight Shift start",
+      "PLAY2x",
+      "HEAL",
+      "LEAVE",
+      "CREW",
+      "RELATIONS",
+      "SETTINGS",
+      "×"
+     ],
+     "said": []
+    }
+   }
+  },
+  {
+   "name": "a finger on the hall",
+   "answered": true,
+   "secs": 3.1,
+   "frames": {
+    "fps": 38.8,
+    "worst": 400,
+    "over50": 4,
+    "longest": [
+     289,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "mem": {
+    "cv": 87,
+    "im": 70,
+    "bm": 154,
+    "all": 311,
+    "heap": 99,
+    "imOnce": 1,
+    "imEls": 44,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.or",
+      "n": 1,
+      "mb": 0,
+      "counted": 0
+     },
+     {
+      "src": "svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.or",
+      "n": 1,
+      "mb": 0,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "×",
+    "BEST",
+    "BEST FOR THE PRICE",
+    "Hire253 batteries · 5 batter",
+    "Hire26 batteries · 3 batteri",
+    "Hire35 batteries · 3 batteri",
+    "Hire50 batteries · 3 batteri",
+    "Hire38 batteries · 3 batteri",
+    "Hire29 batteries · 3 batteri",
+    "Not yet290",
+    "Not yet200",
+    "Not yet290"
+   ],
+   "pic": "05_a_finger_on_the_hall.png",
+   "more": {
+    "sheet": "× RAUL RENNER, AT THE HALL Fewer signing on with the cough going around. The ones here are not coughing, I checked. Some walked in from the dye works, the still and the reloading bench out past the wall. New faces come on day 3. BEST BEST FOR THE PRICE Malachi Duong · OATH KEEPER RARE LEVEL 3 · FRAMING HAMMER, CRACKED RIOT SHIELD, LICENCE-PLATE PADDED VEST, FOOTBALL RIOT HELMET CEILING 99 MELEE DEXTEROUS HP 74 FAT 94 RSK 35 MSK 77 RDF -1 MDF 14 RES 60 INI 121 HIRE 253 5 a night Silas Webb · RUNNER CEILING 76 MELEE SWIFT HP 55 FAT 109 RSK 35 MSK 57 RDF 8 MDF 6 RES 37 INI 106 HIRE 26 3 a night Garrett Mayfield · BRAWLER CEILING 60 GUN BRAVE HP 58 FAT 103 RSK 37 MSK 54 RDF 1 MDF 4 RES 46 INI 107 HIRE 35 3 a night Esteban Salcedo · DRY-FARM HAND CEILING 46 GUN FAINTHEARTED HP 68 FAT 113 RSK 36 MSK 54 RDF 3 MDF 4 RES 26 INI 110 HIRE 50 3 a night Jarvis Coyle · BLOCK WATCH CEILING 23 MELEE COC"
+   }
+  },
+  {
+   "name": "HIRE tapped",
+   "answered": true,
+   "secs": 2.5,
+   "frames": {
+    "fps": 23.2,
+    "worst": 200,
+    "over50": 6,
+    "longest": [
+     200,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "mem": {
+    "cv": 87,
+    "im": 73,
+    "bm": 154,
+    "all": 314,
+    "heap": 107,
+    "imOnce": 1,
+    "imEls": 43,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.or",
+      "n": 1,
+      "mb": 0,
+      "counted": 0
+     },
+     {
+      "src": "svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.or",
+      "n": 1,
+      "mb": 0,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "×",
+    "BEST",
+    "BEST FOR THE PRICE",
+    "Hire253 batteries · 5 batter",
+    "Hire26 batteries · 3 batteri",
+    "Hire35 batteries · 3 batteri",
+    "Hire50 batteries · 3 batteri",
+    "Hire38 batteries · 3 batteri",
+    "Not yet290",
+    "Not yet200",
+    "Not yet290"
+   ],
+   "pic": "06_HIRE_tapped.png",
+   "more": {
+    "hireButton": {
+     "t": "Hire29 batteries · 3 batteries a night",
+     "dis": false,
+     "x": 334,
+     "y": 600,
+     "w": 80,
+     "h": 44
+    },
+    "before": 3,
+    "after": 4,
+    "hired": {
+     "name": "ROGELIO LUND",
+     "hid": "hmxawdsuheuyk",
+     "n": 1
+    },
+    "sheet": "× RAUL RENNER, AT THE HALL Rogelio Lund is yours. He walks in with the cleaver in his hands, the rest is in your bag. BEST BEST FOR THE PRICE Malachi Duong · OATH KEEPER RARE LEVEL 3 · FRAMING HAMMER, CRACKED RIOT SHIELD, LICENCE-PLATE PADDED VEST, FOOTBALL RIOT HELMET CEILING 99 MELEE DEXTEROUS HP 74 FAT 94 RSK 35 MSK 77 RDF -1 MDF 14 RES 60 INI 121 HIRE 253 5 a night Silas Webb · RUNNER CEILING 76 MELEE SWIFT HP 55 FAT 109 RSK 35 MSK 57 RDF 8 MDF 6 RES 37 INI 106 HIRE 26 3 a night Garrett Mayfield · BRAWLER CEILING 60 GUN BRAVE HP 58 FAT 103 RSK 37 MSK 54 RDF 1 MDF 4 RES 46 INI 107 HIRE 35 3 a night Esteban Salcedo · DRY-FARM HAND CEILING 46 GUN FAINTHEARTED HP 68 FAT 113 RSK 36 MSK 54 RDF 3 MDF 4 RES 26 INI 110 HIRE 50 3 a night Jarvis Coyle · BLOCK WATCH CEILING 23 MELEE COCKY HP 56 FAT 95 RSK 43 MSK 60 RDF 0 MDF 0 RES 43 INI 106 HIRE 38 3 a night THEY WOULD TRAVEL WITH YOU 0 OF 0 PL"
+   }
+  },
+  {
+   "name": "a finger on the board",
+   "answered": true,
+   "secs": 3.8,
+   "frames": {
+    "fps": 32.4,
+    "worst": 233,
+    "over50": 7,
+    "longest": [
+     224,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "mem": {
+    "cv": 87,
+    "im": 75,
+    "bm": 154,
+    "all": 316,
+    "heap": 105,
+    "imOnce": 1,
+    "imEls": 38,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.or",
+      "n": 1,
+      "mb": 0,
+      "counted": 0
+     },
+     {
+      "src": "svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.or",
+      "n": 1,
+      "mb": 0,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "×",
+    "PAID THERERun the squatters ",
+    "COME BACKRun the coyotes off"
+   ],
+   "pic": "07_a_finger_on_the_board.png",
+   "more": {
+    "sheet": "× THE ELDER Nobody wants a job that takes them near the sick houses. I do not blame them. WHAT THEY THINK OF YOU: NEUTRAL 50 MORE WORK HERE AT 250 FOLLOWERS · YOU HAVE 0 NEW JOBS HERE IN 1 DAY 18 HRS PAID THERERun the squatters off the car lot CHUY VALDÉS, WHO WANTS HIS LOT BACK 65 batteries · 1 H COME BACKRun the coyotes off the chicken pens ABUELA NIEVES, WHO KEEPS THE HENS BEHIND THE LAUNDROMAT 98 batteries · 1 H 50 TO 3 H 10 Held: 0 of 2 contracts. They show on your map."
+   }
+  },
+  {
+   "name": "the first job on the board",
+   "answered": true,
+   "secs": 2.6,
+   "frames": {
+    "fps": 34.8,
+    "worst": 167,
+    "over50": 4,
+    "longest": [
+     171,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "mem": {
+    "cv": 87,
+    "im": 75,
+    "bm": 154,
+    "all": 316,
+    "heap": 114,
+    "imOnce": 1,
+    "imEls": 38,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.or",
+      "n": 1,
+      "mb": 0,
+      "counted": 0
+     },
+     {
+      "src": "svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.or",
+      "n": 1,
+      "mb": 0,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "×",
+    "Take it",
+    "Not now"
+   ],
+   "pic": "08_the_first_job_on_the_board.png",
+   "more": {
+    "sheet": "× ABUELA NIEVES, WHO KEEPS THE HENS BEHIND THE LAUNDROMAT Coyotes get into the pens every night, two at a time, and we are down to nine hens. Kill three of them and the rest stay away, 98 batteries. COME BACKwhere they roam · about 1 hour 50 minutes to 3 hours 10 minutes Hunt the coyotes A pack: 2 coyotes A pack: 1 coyote Back to Anarchists to be paid KILLING WORK: THE BLOOD PRICE IS IN IT Take it Not now"
+   }
+  },
+  {
+   "name": "TAKE IT",
+   "answered": true,
+   "secs": 2.8,
+   "frames": {
+    "fps": 44.1,
+    "worst": 150,
+    "over50": 5,
+    "longest": [
+     127,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "mem": {
+    "cv": 87,
+    "im": 75,
+    "bm": 154,
+    "all": 316,
+    "heap": 112,
+    "imOnce": 1,
+    "imEls": 40,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.or",
+      "n": 1,
+      "mb": 0,
+      "counted": 0
+     },
+     {
+      "src": "svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.or",
+      "n": 1,
+      "mb": 0,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "×",
+    "ON THE JOB: Run the coyotes ",
+    "PAID THERERun the squatters "
+   ],
+   "pic": "09_TAKE_IT.png",
+   "more": {
+    "held": [
+     {
+      "id": "jb-hunt-coyotes",
+      "title": "Run the coyotes off the chicken pens",
+      "kind": "hunt-kind",
+      "skulls": 1,
+      "crew": 3,
+      "pay": 98
+     }
+    ],
+    "sheet": "× THE ELDER Abuela Nieves will sleep tonight. WHAT THEY THINK OF YOU: NEUTRAL 50 MORE WORK HERE AT 250 FOLLOWERS · YOU HAVE 0 NEW JOBS HERE IN 1 DAY 18 HRS ON THE JOB: Run the coyotes off the chicken pens DROP Drop it: ANARCHISTS thinks less of you: 50 to 40 PAID THERERun the squatters off the car lot CHUY VALDÉS, WHO WANTS HIS LOT BACK 65 batteries · 1 H Held: 1 of 2 contracts. They show on your map."
+   }
+  },
+  {
+   "name": "the board again",
+   "answered": true,
+   "secs": 2.9,
+   "frames": {
+    "fps": 42.1,
+    "worst": 183,
+    "over50": 5,
+    "longest": [
+     171,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "mem": {
+    "cv": 87,
+    "im": 76,
+    "bm": 154,
+    "all": 317,
+    "heap": 126,
+    "imOnce": 1,
+    "imEls": 40,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.or",
+      "n": 1,
+      "mb": 0,
+      "counted": 0
+     },
+     {
+      "src": "svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.or",
+      "n": 1,
+      "mb": 0,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "×",
+    "ON THE JOB: Run the coyotes ",
+    "PAID THERERun the squatters "
+   ],
+   "pic": "10_the_board_again.png",
+   "more": {
+    "sheet": "× THE ELDER These came to the board today and they are still waiting. Talk to them yourself, the pay is theirs to say. WHAT THEY THINK OF YOU: NEUTRAL 50 MORE WORK HERE AT 250 FOLLOWERS · YOU HAVE 0 NEW JOBS HERE IN 1 DAY 18 HRS ON THE JOB: Run the coyotes off the chicken pens DROP Drop it: ANARCHISTS thinks less of you: 50 to 40 PAID THERERun the squatters off the car lot CHUY VALDÉS, WHO WANTS HIS LOT BACK 65 batteries · 1 H Held: 1 of 2 contracts. They show on your map.",
+    "status": {
+     "marks": [
+      {
+       "k": "men",
+       "lit": false,
+       "t": "2D"
+      },
+      {
+       "k": "jobs",
+       "lit": false,
+       "t": "1"
+      },
+      {
+       "k": "stock",
+       "lit": false,
+       "t": "2D"
+      }
+     ],
+     "round": {
+      "name": "Anarchists",
+      "men": "2D",
+      "jobs": "1",
+      "jobsLit": false,
+      "stock": "2D",
+      "lock": null,
+      "words": [
+       "NEW MEN DAY 3",
+       "1 JOB · NEW JOBS IN 1 DAY 18 HRS",
+       "NEW STOCK DAY 3"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "name": "a finger on the smith",
+   "answered": true,
+   "secs": 2.3,
+   "frames": {
+    "fps": 49.9,
+    "worst": 167,
+    "over50": 2,
+    "longest": [
+     168,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "mem": {
+    "cv": 88,
+    "im": 77,
+    "bm": 154,
+    "all": 319,
+    "heap": 107,
+    "imOnce": 1,
+    "imEls": 50,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.or",
+      "n": 1,
+      "mb": 0,
+      "counted": 0
+     },
+     {
+      "src": "svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.or",
+      "n": 1,
+      "mb": 0,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "×",
+    "good claymore555▲",
+    "beat-up fire axe208▲",
+    "⚔night-sight ar191▲",
+    "good cleaver191▲",
+    "solid sledge191▲",
+    "good pole hook130▲",
+    "good bottles87",
+    "broom bayonet82▲",
+    "barbed wire62",
+    "box cutter40▲",
+    "NO JUNK IN YOUR BAGwhat you ",
+    "beat-up pistol+1KEEP",
+    "Buy it"
+   ],
+   "pic": "11_a_finger_on_the_smith.png",
+   "more": {
+    "sheet": "× EFRAIN ESCOBAR, THE SMITH Keep your hands off my tools if you have been near the clinic. MEND YOUR GEAR Nothing of yours is broken. THEIR SHELF NEW STOCK IN 2 DAYS 555 208 191 191 191 130 87 82 62 40 YOUR BAG 1 / 36 NO JUNK IN YOUR BAG what you keep says KEEP +1 KEEP Tap a piece to see it on your men. Tap it twice to buy it. Buy it"
+   }
+  },
+  {
+   "name": "a finger on a piece on the shelf",
+   "answered": true,
+   "secs": 2.1,
+   "frames": {
+    "fps": 53.8,
+    "worst": 117,
+    "over50": 1,
+    "longest": [
+     91,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "mem": {
+    "cv": 88,
+    "im": 77,
+    "bm": 154,
+    "all": 319,
+    "heap": 118,
+    "imOnce": 1,
+    "imEls": 52,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.or",
+      "n": 1,
+      "mb": 0,
+      "counted": 0
+     },
+     {
+      "src": "svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.or",
+      "n": 1,
+      "mb": 0,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "×",
+    "good claymore555▲",
+    "beat-up fire axe208▲",
+    "⚔night-sight ar191▲",
+    "good cleaver191▲",
+    "solid sledge191▲",
+    "good pole hook130▲",
+    "good bottles87",
+    "broom bayonet82▲",
+    "barbed wire62",
+    "box cutter40▲",
+    "NO JUNK IN YOUR BAGwhat you ",
+    "beat-up pistol+1KEEP",
+    "YOU▼7",
+    "DESI▼7",
+    "RAUL▼10"
+   ],
+   "pic": "12_a_finger_on_a_piece_on_the_shelf.png",
+   "more": {
+    "strip": "Box cutter ONE-HANDED DAMAGE 25-35 REACH 1 TILE ON ROGELIO LUND YOU ▼7 DESI ▼7 RAUL ▼10 ROGELIO LUND ▲3 Buy it, Rogelio lund wears it 40 batteries to the stash 40 batteries"
+   }
+  },
+  {
+   "name": "the crew door tapped",
+   "answered": true,
+   "secs": 3.4,
+   "frames": {
+    "fps": 9.9,
+    "worst": 267,
+    "over50": 10,
+    "longest": [
+     144,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "mem": {
+    "cv": 94,
+    "im": 91,
+    "bm": 160,
+    "all": 345,
+    "heap": 134,
+    "imOnce": 2,
+    "imEls": 63,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.or",
+      "n": 1,
+      "mb": 0,
+      "counted": 0
+     },
+     {
+      "src": "svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.or",
+      "n": 1,
+      "mb": 0,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [
+    "YOU+DESI+ROGELIO",
+    "RAUL+"
+   ],
+   "buttons": [
+    "2D12D",
+    "BAG 1/36",
+    "DONE",
+    "HEAD45",
+    "MAIN HAND1-4 TILES",
+    "BODY90",
+    "BAG—",
+    "BAG—",
+    "ACCESSORY—",
+    "OFF HAND24",
+    "READS YOU+10% to hit per mis",
+    "LEAVES A MARKInjures with 33",
+    "BUILT LIKE A DOOR+25% hitpoi",
+    "ALLEY CATOnce a fight, live ",
+    "CARGO POCKETS+2 bag slots. B",
+    "KNOWS THE BLOCKRough ground "
+   ],
+   "pic": "13_the_crew_door_tapped.png"
+  },
+  {
+   "name": "the crew: the crew screen as it opens (level)",
+   "answered": true,
+   "secs": 2.4,
+   "frames": {
+    "fps": 43.6,
+    "worst": 100,
+    "over50": 3,
+    "longest": [
+     112,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "mem": {
+    "cv": 94,
+    "im": 92,
+    "bm": 160,
+    "all": 346,
+    "heap": 131,
+    "imOnce": 2,
+    "imEls": 63,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.or",
+      "n": 1,
+      "mb": 0,
+      "counted": 0
+     },
+     {
+      "src": "svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.or",
+      "n": 1,
+      "mb": 0,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [
+    "YOU+DESI+ROGELIO",
+    "RAUL+"
+   ],
+   "buttons": [
+    "2D12D",
+    "BAG 1/36",
+    "DONE",
+    "HEAD45",
+    "MAIN HAND1-4 TILES",
+    "BODY90",
+    "BAG—",
+    "BAG—",
+    "ACCESSORY—",
+    "OFF HAND24",
+    "READS YOU+10% to hit per mis",
+    "LEAVES A MARKInjures with 33",
+    "BUILT LIKE A DOOR+25% hitpoi",
+    "ALLEY CATOnce a fight, live ",
+    "CARGO POCKETS+2 bag slots. B",
+    "KNOWS THE BLOCKRough ground "
+   ],
+   "pic": "14_the_crew_the_crew_screen_as_it_opens_level_.png",
+   "more": {
+    "view": "level",
+    "flip": [
+     "BAG 1/36>bag"
+    ],
+    "man": {
+     "name": "YOU",
+     "level": 2,
+     "perks": 0,
+     "points": 1,
+     "rolls": 0
+    },
+    "raises": 0,
+    "perkList": [
+     "READS YOU",
+     "LEAVES A MARK",
+     "BUILT LIKE A DOOR",
+     "ALLEY CAT",
+     "CARGO POCKETS",
+     "KNOWS THE BLOCK",
+     "FIRST OUT THE DOOR",
+     "CATCH YOUR BREATH",
+     "STREET SCHOOL"
+    ],
+    "stash": 0,
+    "said": ""
+   }
+  },
+  {
+   "name": "the crew: the flip tapped to BAG (BAG 1/36, BOHEMIA_DEMO.html)",
+   "answered": true,
+   "secs": 2.2,
+   "frames": {
+    "fps": 55.4,
+    "worst": 67,
+    "over50": 1,
+    "longest": [
+     0,
+     ""
+    ]
+   },
+   "mem": {
+    "cv": 94,
+    "im": 91,
+    "bm": 160,
+    "all": 345,
+    "heap": 117,
+    "imOnce": 1,
+    "imEls": 55,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.or",
+      "n": 1,
+      "mb": 0,
+      "counted": 0
+     },
+     {
+      "src": "svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.or",
+      "n": 1,
+      "mb": 0,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [
+    "YOU+DESI+ROGELIO",
+    "RAUL+"
+   ],
+   "buttons": [
+    "2D12D",
+    "LEVEL UP",
+    "ALL",
+    "WEAPONS",
+    "ARMOUR",
+    "DONE",
+    "HEAD45",
+    "MAIN HAND1-4 TILES",
+    "BODY90",
+    "BAG—",
+    "BAG—",
+    "ACCESSORY—",
+    "OFF HAND24",
+    "64HITPOINTS",
+    "77",
+    "33"
+   ],
+   "pic": "15_the_crew_the_flip_tapped_to_BAG_BAG_1_36_BOHEMIA_D.png",
+   "more": {
+    "view": "bag",
+    "flip": [
+     "LEVEL UP>level"
+    ],
+    "man": {
+     "name": "YOU",
+     "level": 2,
+     "perks": 0,
+     "points": 1,
+     "rolls": 0
+    },
+    "raises": 0,
+    "perkList": [],
+    "stash": 1,
+    "said": ""
+   }
+  },
+  {
+   "name": "the crew: DONE",
+   "answered": true,
+   "secs": 2.5,
+   "frames": {
+    "fps": 46.9,
+    "worst": 83,
+    "over50": 1,
+    "longest": [
+     0,
+     ""
+    ]
+   },
+   "mem": {
+    "cv": 94,
+    "im": 91,
+    "bm": 160,
+    "all": 345,
+    "heap": 121,
+    "imOnce": 1,
+    "imEls": 52,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.or",
+      "n": 1,
+      "mb": 0,
+      "counted": 0
+     },
+     {
+      "src": "svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.or",
+      "n": 1,
+      "mb": 0,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "2D12D",
+    "@coachdre_ntown27bueno. saw ",
+    "PLAY2x",
+    "HEAL",
+    "LEAVE",
+    "CREW",
+    "RELATIONS",
+    "SETTINGS"
+   ],
+   "pic": "16_the_crew_DONE.png"
+  },
+  {
+   "name": "LEAVE the town",
+   "answered": true,
+   "secs": 2.3,
+   "frames": {
+    "fps": 28,
+    "worst": 183,
+    "over50": 5,
+    "longest": [
+     170,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "mem": {
+    "cv": 95,
+    "im": 33,
+    "bm": 148,
+    "all": 276,
+    "heap": 128,
+    "imOnce": 1,
+    "imEls": 49,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_x.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_play.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [
+    "Oye. Posts on the phone are work. Touch one, it lights up."
+   ],
+   "buttons": [
+    "@coachdre_ntown27bueno. saw ",
+    "PLAY2x",
+    "HEAL",
+    "CREW",
+    "RELATIONS",
+    "SETTINGS"
+   ],
+   "pic": "17_LEAVE_the_town.png",
+   "more": {
+    "town": null,
+    "at": [
+     50,
+     8
+    ],
+    "day": 1,
+    "min": 360,
+    "bat": null,
+    "men": 4,
+    "held": [
+     {
+      "id": "jb-hunt-coyotes",
+      "title": "Run the coyotes off the chicken pens",
+      "kind": "hunt-kind",
+      "skulls": 1,
+      "crew": 3,
+      "pay": 98
+     }
+    ],
+    "renown": {
+     "score": 0,
+     "band": {
+      "word": "NOBODY",
+      "at": 0,
+      "next": {
+       "at": 250,
+       "word": "SEEN AROUND"
+      }
+     }
+    },
+    "bar": null
+   }
+  },
+  {
+   "name": "a drag across the map",
+   "answered": true,
+   "secs": 5.4,
+   "frames": {
+    "fps": 58.1,
+    "worst": 33,
+    "over50": 0,
+    "longest": [
+     0,
+     ""
+    ]
+   },
+   "mem": {
+    "cv": 95,
+    "im": 33,
+    "bm": 148,
+    "all": 276,
+    "heap": 122,
+    "imOnce": 1,
+    "imEls": 49,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_x.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_play.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [
+    "Oye. Posts on the phone are work. Touch one, it lights up."
+   ],
+   "buttons": [
+    "@tran.eth.radiothe Night Shi",
+    "PLAY2x",
+    "HEAL",
+    "CREW",
+    "RELATIONS",
+    "SETTINGS"
+   ],
+   "pic": "18_a_drag_across_the_map.png",
+   "more": {
+    "during": {
+     "fps": 42.2,
+     "worst": 67,
+     "over50": 2,
+     "longest": [
+      69,
+      "BOHEMIA_DEMO.html"
+     ]
+    }
+   }
+  },
+  {
+   "name": "a pinch out on the map",
+   "answered": true,
+   "secs": 4.5,
+   "frames": {
+    "fps": 58.8,
+    "worst": 17,
+    "over50": 0,
+    "longest": [
+     0,
+     ""
+    ]
+   },
+   "mem": {
+    "cv": 95,
+    "im": 33,
+    "bm": 148,
+    "all": 276,
+    "heap": 128,
+    "imOnce": 1,
+    "imEls": 49,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_x.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_play.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [
+    "New blood eats too. 2 batteries a night, every man."
+   ],
+   "buttons": [
+    "@tran.eth.radiothe Night Shi",
+    "PLAY2x",
+    "HEAL",
+    "CREW",
+    "RELATIONS",
+    "SETTINGS"
+   ],
+   "pic": "19_a_pinch_out_on_the_map.png",
+   "more": {
+    "during": {
+     "fps": 53.8,
+     "worst": 83,
+     "over50": 2,
+     "longest": [
+      91,
+      "BOHEMIA_DEMO.html"
+     ]
+    },
+    "zoom": {
+     "TW": 62.99999999999999,
+     "mode": "city"
+    }
+   }
+  },
+  {
+   "name": "a pinch in on the map",
+   "answered": true,
+   "secs": 4.5,
+   "frames": {
+    "fps": 51.9,
+    "worst": 83,
+    "over50": 1,
+    "longest": [
+     0,
+     ""
+    ]
+   },
+   "mem": {
+    "cv": 105,
+    "im": 33,
+    "bm": 148,
+    "all": 286,
+    "heap": 139,
+    "imOnce": 1,
+    "imEls": 49,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_x.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_play.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "@nightshiftNight Shift start",
+    "PLAY2x",
+    "HEAL",
+    "CREW",
+    "RELATIONS",
+    "SETTINGS"
+   ],
+   "pic": "20_a_pinch_in_on_the_map.png",
+   "more": {
+    "during": {
+     "fps": 48.1,
+     "worst": 83,
+     "over50": 2,
+     "longest": [
+      57,
+      "BOHEMIA_DEMO.html"
+     ]
+    },
+    "zoom": {
+     "TW": 17.999999999999993,
+     "mode": "city"
+    }
+   }
+  }
+ ],
+ "errs": [],
+ "trouble": [],
+ "acts": []
+}

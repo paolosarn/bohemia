@@ -1,0 +1,193 @@
+{
+ "part": "stars",
+ "laptop": false,
+ "door": {
+  "title": 8.716,
+  "front": 15.915,
+  "firstTown": 33.182
+ },
+ "ears": [
+  {
+   "at": "the first town",
+   "alive": 42,
+   "aliveMB": 69.6,
+   "pages": [
+    {
+     "page": "BOHEMIA_DEMO.html",
+     "decodedEver": 165,
+     "alive": 42,
+     "aliveMB": 69.6,
+     "made": 139,
+     "top": [
+      [
+       "squiggle.mp3",
+       1,
+       21.1,
+       126
+      ],
+      [
+       "lands.mp3",
+       1,
+       17.6,
+       104
+      ],
+      [
+       "made",
+       28,
+       9,
+       67
+      ],
+      [
+       "punch.mp3",
+       1,
+       8.1,
+       48
+      ],
+      [
+       "bed_day.mp3",
+       1,
+       3.9,
+       23
+      ],
+      [
+       "feed_f.mp3",
+       1,
+       1.7,
+       10
+      ],
+      [
+       "guns_shotgun_yours_a.mp3",
+       1,
+       1.1,
+       6
+      ],
+      [
+       "guns_rifle_yours_a.mp3",
+       1,
+       1.1,
+       6
+      ],
+      [
+       "guns_pistol_yours_a.mp3",
+       1,
+       1.1,
+       6
+      ],
+      [
+       "guns_shotgun_theirs_a.mp3",
+       1,
+       1.1,
+       6
+      ],
+      [
+       "guns_pistol_theirs_a.mp3",
+       1,
+       1.1,
+       6
+      ],
+      [
+       "guns_rifle_theirs_a.mp3",
+       1,
+       1.1,
+       6
+      ]
+     ],
+     "mediaEls": [],
+     "mediaPlayed": []
+    }
+   ]
+  }
+ ],
+ "stars": {
+  "rows": {
+   "stats": [
+    {
+     "i": 0,
+     "stat": "hp",
+     "text": "HP 74"
+    },
+    {
+     "i": 1,
+     "stat": "fatigue",
+     "text": "FAT 94"
+    },
+    {
+     "i": 2,
+     "stat": "ranged_skill",
+     "text": "RSK 35"
+    },
+    {
+     "i": 3,
+     "stat": "melee_skill",
+     "text": "MSK 77"
+    },
+    {
+     "i": 4,
+     "stat": "ranged_defense",
+     "text": "RDF -1"
+    },
+    {
+     "i": 5,
+     "stat": "melee_defense",
+     "text": "MDF 14"
+    },
+    {
+     "i": 6,
+     "stat": "resolve",
+     "text": "RES 60"
+    },
+    {
+     "i": 7,
+     "stat": "initiative",
+     "text": "INI 121"
+    }
+   ],
+   "name": "RARE"
+  },
+  "held": [
+   {
+    "stat": "hp",
+    "row": "HP 74",
+    "tip": "HITPOINTS (HEALTH) How much damage you can take before you go down."
+   },
+   {
+    "stat": "fatigue",
+    "row": "FAT 94",
+    "tip": "FATIGUE (STAMINA) How much you can do before you are worn out. Every step and swing uses some."
+   },
+   {
+    "stat": "ranged_skill",
+    "row": "RSK 35",
+    "tip": "RANGED SKILL (ATTACK) Your chance to hit from far away: guns, bows, bottles."
+   },
+   {
+    "stat": "melee_skill",
+    "row": "MSK 77",
+    "tip": "MELEE SKILL (ATTACK) Your chance to hit up close."
+   },
+   {
+    "stat": "ranged_defense",
+    "row": "RDF -1",
+    "tip": "RANGED DEFENCE How hard you are to hit from far away."
+   },
+   {
+    "stat": "melee_defense",
+    "row": "MDF 14",
+    "tip": "MELEE DEFENCE How hard you are to hit up close."
+   },
+   {
+    "stat": "resolve",
+    "row": "RES 60",
+    "tip": "RESOLVE (CONFIDENCE) Your nerve. Low resolve and you panic or run."
+   },
+   {
+    "stat": "initiative",
+    "row": "INI 121",
+    "tip": "INITIATIVE (SPEED) How early you move each round. Heavy gear and being tired lower it."
+   }
+  ],
+  "name": {
+   "tip": "DEXTEROUS: COSTS MORE: THE KIT HE BRINGS (+133) NINE LIVES once a fight, the blow that should kill him does not. Riot shield and a hammer. “I swore I would bring people back. I still do. Mostly.” Hits more up close. Stars in HITPOINTS (health) 2 stars, MELEE SKILL (attack) 2 stars, RESOLVE (confiden"
+  }
+ }
+}

@@ -1,0 +1,1012 @@
+{
+ "part": "fight",
+ "laptop": false,
+ "door": {
+  "title": 9.202,
+  "front": 15.552,
+  "firstTown": 32.823
+ },
+ "staffSeeded": [
+  "cook",
+  "scout",
+  "surgeon"
+ ],
+ "ears": [
+  {
+   "at": "the first town",
+   "alive": 42,
+   "aliveMB": 48.4,
+   "pages": [
+    {
+     "page": "BOHEMIA_DEMO.html",
+     "decodedEver": 164,
+     "alive": 42,
+     "aliveMB": 48.4,
+     "made": 139,
+     "top": [
+      [
+       "lands.mp3",
+       1,
+       17.6,
+       104
+      ],
+      [
+       "made",
+       29,
+       9,
+       67
+      ],
+      [
+       "punch.mp3",
+       1,
+       8.1,
+       48
+      ],
+      [
+       "bed_day.mp3",
+       1,
+       3.9,
+       23
+      ],
+      [
+       "feed_f.mp3",
+       1,
+       1.7,
+       10
+      ],
+      [
+       "guns_rifle_yours_a.mp3",
+       1,
+       1.1,
+       6
+      ],
+      [
+       "guns_pistol_yours_a.mp3",
+       1,
+       1.1,
+       6
+      ],
+      [
+       "guns_shotgun_yours_a.mp3",
+       1,
+       1.1,
+       6
+      ],
+      [
+       "guns_pistol_theirs_a.mp3",
+       1,
+       1.1,
+       6
+      ],
+      [
+       "guns_shotgun_theirs_a.mp3",
+       1,
+       1.1,
+       6
+      ],
+      [
+       "guns_rifle_theirs_a.mp3",
+       1,
+       1.1,
+       6
+      ],
+      [
+       "reload_pistol_a.mp3",
+       1,
+       0.6,
+       4
+      ]
+     ],
+     "mediaEls": [],
+     "mediaPlayed": []
+    }
+   ]
+  },
+  {
+   "at": "after the fight",
+   "alive": 48,
+   "aliveMB": 151.7,
+   "pages": [
+    {
+     "page": "BOHEMIA_DEMO.html",
+     "decodedEver": 263,
+     "alive": 35,
+     "aliveMB": 146.6,
+     "made": 227,
+     "top": [
+      [
+       "squiggle_more.mp3",
+       1,
+       38.7,
+       230
+      ],
+      [
+       "made",
+       18,
+       27.5,
+       67
+      ],
+      [
+       "squiggle.mp3",
+       1,
+       21.1,
+       126
+      ],
+      [
+       "death.mp3",
+       1,
+       19.1,
+       114
+      ],
+      [
+       "lands.mp3",
+       1,
+       17.6,
+       104
+      ],
+      [
+       "punch.mp3",
+       1,
+       8.1,
+       48
+      ],
+      [
+       "bed_day.mp3",
+       1,
+       3.9,
+       23
+      ],
+      [
+       "feed_f.mp3",
+       1,
+       1.7,
+       10
+      ],
+      [
+       "guns_rifle_yours_a.mp3",
+       1,
+       1.1,
+       6
+      ],
+      [
+       "guns_pistol_yours_a.mp3",
+       1,
+       1.1,
+       6
+      ],
+      [
+       "guns_shotgun_yours_a.mp3",
+       1,
+       1.1,
+       6
+      ],
+      [
+       "guns_pistol_theirs_a.mp3",
+       1,
+       1.1,
+       6
+      ]
+     ],
+     "mediaEls": [],
+     "mediaPlayed": []
+    },
+    {
+     "page": "BOHEMIA_SETTLEMENT_SCREEN.html",
+     "decodedEver": 13,
+     "alive": 13,
+     "aliveMB": 5.1,
+     "made": 0,
+     "top": [
+      [
+       "bed_day.mp3",
+       1,
+       3.9,
+       23
+      ],
+      [
+       "fire.mp3",
+       1,
+       0.4,
+       2
+      ],
+      [
+       "board_nail.mp3",
+       1,
+       0.2,
+       1
+      ],
+      [
+       "crate_a.mp3",
+       1,
+       0.2,
+       1
+      ],
+      [
+       "pot_a.mp3",
+       1,
+       0.1,
+       1
+      ],
+      [
+       "broom_b.mp3",
+       1,
+       0.1,
+       0
+      ],
+      [
+       "crate_b.mp3",
+       1,
+       0.1,
+       0
+      ],
+      [
+       "broom_a.mp3",
+       1,
+       0.1,
+       0
+      ],
+      [
+       "pot_b.mp3",
+       1,
+       0.1,
+       0
+      ],
+      [
+       "boot_a.mp3",
+       1,
+       0,
+       0
+      ],
+      [
+       "boot_b.mp3",
+       1,
+       0,
+       0
+      ],
+      [
+       "hammer_a.mp3",
+       1,
+       0,
+       0
+      ]
+     ],
+     "mediaEls": [],
+     "mediaPlayed": []
+    }
+   ]
+  }
+ ],
+ "camAtBell": {
+  "glass": [
+   390,
+   844
+  ],
+  "phone": null,
+  "you": 3,
+  "them": 2,
+  "staff": 3,
+  "youOn": 0,
+  "themOn": 0,
+  "staffOn": 0,
+  "theirSide": "right",
+  "roomBehindThem": -2325,
+  "roomBehindYou": 875,
+  "staffX": [
+   635,
+   555,
+   555
+  ],
+  "youX": [
+   875,
+   955
+  ],
+  "themX": [
+   2635,
+   2715
+  ]
+ },
+ "staffAtBell": [
+  {
+   "id": "s0",
+   "name": "Graciela Ochoa",
+   "side": "you",
+   "staff": true,
+   "tx": 2,
+   "ty": 7,
+   "x": 635,
+   "y": 1172,
+   "gx": 635,
+   "gy": 1172,
+   "onGlass": false,
+   "underPhone": false
+  },
+  {
+   "id": "s1",
+   "name": "Danny Nguyen",
+   "side": "you",
+   "staff": true,
+   "tx": 2,
+   "ty": 6,
+   "x": 555,
+   "y": 1059,
+   "gx": 555,
+   "gy": 1059,
+   "onGlass": false,
+   "underPhone": false
+  },
+  {
+   "id": "s2",
+   "name": "Alan Cho",
+   "side": "you",
+   "staff": true,
+   "tx": 2,
+   "ty": 8,
+   "x": 555,
+   "y": 1285,
+   "gx": 555,
+   "gy": 1285,
+   "onGlass": false,
+   "underPhone": false
+  }
+ ],
+ "firstTurn": {
+  "id": "c2",
+  "name": "RAUL",
+  "ap": 9,
+  "x": 4,
+  "y": 8,
+  "round": 1
+ },
+ "camAtFirstTurn": {
+  "glass": [
+   390,
+   844
+  ],
+  "phone": null,
+  "you": 3,
+  "them": 2,
+  "staff": 3,
+  "youOn": 3,
+  "themOn": 2,
+  "staffOn": 3,
+  "theirSide": "right",
+  "roomBehindThem": 25,
+  "roomBehindYou": 168,
+  "staffX": [
+   25,
+   43,
+   97
+  ],
+  "youX": [
+   168,
+   186
+  ],
+  "themX": [
+   347,
+   365
+  ]
+ },
+ "squaresFirstTurn": {
+  "fight": [],
+  "phone": []
+ },
+ "keysOnGlass": {
+  "wait": false,
+  "endTurn": false,
+  "endRound": false,
+  "phone": [],
+  "fight": []
+ },
+ "longClick": {
+  "far": {
+   "tile": {
+    "x": 8,
+    "y": 6
+   },
+   "me": [
+    4,
+    8
+   ],
+   "foe": [
+    9,
+    6
+   ],
+   "ap": 9,
+   "px": 320.10000000002424,
+   "py": 376.6361165047638,
+   "farWalk": {
+    "n": 3,
+    "len": 4,
+    "stop": {
+     "x": 7,
+     "y": 7
+    },
+    "cost": 6
+   },
+   "onGlass": true
+  },
+  "before": {
+   "id": "c2",
+   "name": "RAUL",
+   "side": "you",
+   "ap": 9,
+   "x": 4,
+   "y": 8,
+   "round": 1,
+   "say": ""
+  },
+  "afterOneTap": {
+   "id": "c2",
+   "name": "RAUL",
+   "side": "you",
+   "ap": 9,
+   "x": 4,
+   "y": 8,
+   "round": 1,
+   "say": "Orange stripes: their reach. Too far for one turn: RAUL walks 3 of the 4 tiles and stops at the mark."
+  },
+  "afterTwoTaps": {
+   "id": "c2",
+   "name": "RAUL",
+   "side": "you",
+   "ap": 3,
+   "x": 7,
+   "y": 7,
+   "round": 1,
+   "say": "Orange stripes: their reach. Too far for one turn: RAUL walks 3 of the 4 tiles and stops at the mark."
+  },
+  "after": {
+   "id": "c2",
+   "name": "RAUL",
+   "side": "you",
+   "ap": 3,
+   "x": 7,
+   "y": 7,
+   "round": 1,
+   "say": "Orange stripes: their reach. Too far for one turn: RAUL walks 3 of the 4 tiles and stops at the mark."
+  },
+  "him": {
+   "x": 7,
+   "y": 7,
+   "ap": 3
+  },
+  "read": "he walked, his turn goes on",
+  "turnEnded": false,
+  "walked": true
+ },
+ "turns": [
+  {
+   "who": "RAUL",
+   "fight": [],
+   "phone": [],
+   "shieldWall": []
+  },
+  {
+   "who": "DESI",
+   "fight": [],
+   "phone": [],
+   "shieldWall": []
+  },
+  {
+   "who": "YOU",
+   "fight": [],
+   "phone": [],
+   "shieldWall": []
+  }
+ ],
+ "staffTrack": [
+  {
+   "s": 0,
+   "round": 2,
+   "staff": [
+    "Graciela Ochoa@0,6 40/40",
+    "Danny Nguyen@0,5 46/46",
+    "Alan Cho@0,7 49/49"
+   ]
+  },
+  {
+   "s": 1,
+   "round": 2,
+   "staff": [
+    "Graciela Ochoa@0,6 40/40",
+    "Danny Nguyen@0,5 46/46",
+    "Alan Cho@0,7 49/49"
+   ]
+  },
+  {
+   "s": 2,
+   "round": 2,
+   "staff": [
+    "Graciela Ochoa@0,6 40/40",
+    "Danny Nguyen@0,5 46/46",
+    "Alan Cho@0,7 49/49"
+   ]
+  },
+  {
+   "s": 4,
+   "round": 2,
+   "staff": [
+    "Graciela Ochoa@0,6 40/40",
+    "Danny Nguyen@0,5 46/46",
+    "Alan Cho@0,7 49/49"
+   ]
+  },
+  {
+   "s": 5,
+   "round": 2,
+   "staff": [
+    "Graciela Ochoa@0,6 40/40",
+    "Danny Nguyen@0,5 46/46",
+    "Alan Cho@0,7 49/49"
+   ]
+  },
+  {
+   "s": 6,
+   "round": 2,
+   "staff": [
+    "Graciela Ochoa@0,6 40/40",
+    "Danny Nguyen@0,5 46/46",
+    "Alan Cho@0,7 49/49"
+   ]
+  },
+  {
+   "s": 7,
+   "round": 2,
+   "staff": [
+    "Graciela Ochoa@0,6 40/40",
+    "Danny Nguyen@0,5 46/46",
+    "Alan Cho@0,7 49/49"
+   ]
+  },
+  {
+   "s": 9,
+   "round": 2,
+   "staff": [
+    "Graciela Ochoa@0,6 40/40",
+    "Danny Nguyen@0,5 46/46",
+    "Alan Cho@0,7 49/49"
+   ]
+  },
+  {
+   "s": 10,
+   "round": 2,
+   "staff": [
+    "Graciela Ochoa@0,6 40/40",
+    "Danny Nguyen@0,5 46/46",
+    "Alan Cho@0,7 49/49"
+   ]
+  },
+  {
+   "s": 11,
+   "round": 2,
+   "staff": [
+    "Graciela Ochoa@0,6 40/40",
+    "Danny Nguyen@0,5 46/46",
+    "Alan Cho@0,7 49/49"
+   ]
+  },
+  {
+   "s": 12,
+   "round": 3,
+   "staff": [
+    "Graciela Ochoa@0,6 40/40",
+    "Danny Nguyen@0,5 46/46",
+    "Alan Cho@0,7 49/49"
+   ]
+  },
+  {
+   "s": 13,
+   "round": 3,
+   "staff": [
+    "Graciela Ochoa@0,6 40/40",
+    "Danny Nguyen@0,5 46/46",
+    "Alan Cho@0,7 49/49"
+   ]
+  },
+  {
+   "s": 15,
+   "round": 3,
+   "staff": [
+    "Graciela Ochoa@0,6 40/40",
+    "Danny Nguyen@0,5 46/46",
+    "Alan Cho@0,7 49/49"
+   ]
+  },
+  {
+   "s": 16,
+   "round": 3,
+   "staff": [
+    "Graciela Ochoa@0,6 40/40",
+    "Danny Nguyen@0,5 46/46",
+    "Alan Cho@0,7 49/49"
+   ]
+  },
+  {
+   "s": 17,
+   "round": 3,
+   "staff": [
+    "Graciela Ochoa@0,6 40/40",
+    "Danny Nguyen@0,5 46/46",
+    "Alan Cho@0,7 49/49"
+   ]
+  },
+  {
+   "s": 18,
+   "round": 3,
+   "staff": [
+    "Graciela Ochoa@0,6 40/40",
+    "Danny Nguyen@0,5 46/46",
+    "Alan Cho@0,7 49/49"
+   ]
+  },
+  {
+   "s": 19,
+   "round": 3,
+   "staff": [
+    "Graciela Ochoa@0,6 40/40",
+    "Danny Nguyen@0,5 46/46",
+    "Alan Cho@0,7 49/49"
+   ]
+  },
+  {
+   "s": 21,
+   "round": 3,
+   "staff": [
+    "Graciela Ochoa@0,6 40/40",
+    "Danny Nguyen@0,5 46/46",
+    "Alan Cho@0,7 49/49"
+   ]
+  },
+  {
+   "s": 22,
+   "round": 4,
+   "staff": [
+    "Graciela Ochoa@0,6 40/40",
+    "Danny Nguyen@0,5 46/46",
+    "Alan Cho@0,7 49/49"
+   ]
+  },
+  {
+   "s": 23,
+   "round": 4,
+   "staff": [
+    "Graciela Ochoa@0,6 40/40",
+    "Danny Nguyen@0,5 46/46",
+    "Alan Cho@0,7 49/49"
+   ]
+  },
+  {
+   "s": 24,
+   "round": 4,
+   "staff": [
+    "Graciela Ochoa@0,6 40/40",
+    "Danny Nguyen@0,5 46/46",
+    "Alan Cho@0,7 49/49"
+   ]
+  },
+  {
+   "s": 25,
+   "round": 4,
+   "staff": [
+    "Graciela Ochoa@0,6 40/40",
+    "Danny Nguyen@0,5 46/46",
+    "Alan Cho@0,7 49/49"
+   ]
+  },
+  {
+   "s": 27,
+   "round": 4,
+   "staff": [
+    "Graciela Ochoa@0,6 40/40",
+    "Danny Nguyen@0,5 46/46",
+    "Alan Cho@0,7 49/49"
+   ]
+  }
+ ],
+ "result": "won",
+ "books": {
+  "frames": 2916,
+  "kicks": 13,
+  "kickFrames": 48,
+  "kickMaxPx": 7.6,
+  "kickRunsMs": [
+   111,
+   175,
+   74,
+   69,
+   92,
+   106,
+   104,
+   104,
+   74,
+   73,
+   196,
+   81,
+   76
+  ],
+  "staffMoves": {
+   "s0": 1,
+   "s1": 1,
+   "s2": 1
+  },
+  "staffAtEnd": {
+   "s0": "0,6",
+   "s1": "0,5",
+   "s2": "0,7"
+  },
+  "heardAll": 37,
+  "sentCount": {
+   "high_ground": 2,
+   "swing_air": 6,
+   "miss": 8,
+   "hurt": 4,
+   "kill": 2,
+   "shot": 9,
+   "vital": 2,
+   "body_land": 1,
+   "mag_home": 2,
+   "hit": 1
+  },
+  "deaths": [
+   {
+    "side": "them",
+    "beast": "coyote",
+    "weapon": "crossbow",
+    "gun": true,
+    "blow": "piercing",
+    "head": true
+   },
+   {
+    "side": "them",
+    "beast": "coyote",
+    "weapon": "crossbow",
+    "gun": true,
+    "blow": "piercing",
+    "head": true
+   }
+  ],
+  "logKinds": {
+   "round": 4,
+   "turn": 24,
+   "formation": 1,
+   "fight": 1,
+   "step": 30,
+   "end": 23,
+   "idle": 8,
+   "attack": 15,
+   "fat": 8,
+   "dead": 2,
+   "morale": 3,
+   "reload": 2,
+   "injury": 1,
+   "over": 1
+  },
+  "onStaff": [],
+  "weapons": [
+   "you YOU: Dagger (dagger)",
+   "you DESI: Dagger (dagger)",
+   "you RAUL: Light Crossbow (crossbow)",
+   "you STAFF Graciela Ochoa: Box Cutter (cleaver)",
+   "you STAFF Danny Nguyen: Snub Revolver (dagger)",
+   "you STAFF Alan Cho: Box Cutter (cleaver)",
+   "them COYOTE: Bite (natural)",
+   "them COYOTE: Bite (natural)"
+  ]
+ },
+ "weight": {
+  "sfxEvents": 40,
+  "blowsAsked": 32,
+  "byKind": {
+   "swing_air": {
+    "n": 6,
+    "files": {
+     "punch.mp3@3.35": 3,
+     "punch.mp3@4.55": 1,
+     "squiggle.mp3@119.2": 1,
+     "squiggle.mp3@110.46": 1,
+     "squiggle.mp3@105.19": 1,
+     "squiggle.mp3@118.72": 1,
+     "squiggle.mp3@106.85": 1,
+     "squiggle.mp3@113.35": 1,
+     "squiggle.mp3@110.71": 1,
+     "squiggle.mp3@107.1": 1,
+     "squiggle.mp3@112.37": 1,
+     "punch.mp3@3.99": 3,
+     "punch.mp3@38.31": 1,
+     "made 3s": 9,
+     "punch.mp3@4.8": 1,
+     "punch.mp3@37.31": 2,
+     "punch.mp3@37.8": 1
+    }
+   },
+   "miss blunt coyote": {
+    "n": 2,
+    "files": {
+     "punch.mp3@4.55": 1,
+     "squiggle.mp3@119.2": 1,
+     "squiggle.mp3@110.46": 1,
+     "squiggle.mp3@105.19": 1,
+     "squiggle.mp3@118.72": 1,
+     "squiggle.mp3@106.85": 1,
+     "squiggle.mp3@113.35": 1,
+     "squiggle.mp3@110.71": 1,
+     "squiggle.mp3@107.1": 1,
+     "squiggle.mp3@112.37": 1,
+     "punch.mp3@4.8": 1
+    }
+   },
+   "hurt blunt coyote": {
+    "n": 4,
+    "files": {
+     "punch.mp3@38.31": 1,
+     "made 3s": 9,
+     "punch.mp3@37.31": 2,
+     "punch.mp3@37.8": 1
+    }
+   },
+   "kill piercing crossbow": {
+    "n": 2,
+    "files": {
+     "death.mp3@97.06": 1,
+     "death.mp3@94.18": 1,
+     "guns_rifle_yours_a.mp3@1.29": 2,
+     "lands.mp3@9.85": 2,
+     "lands.mp3@34.45": 1,
+     "death.mp3@95": 1,
+     "death.mp3@92.54": 1,
+     "lands.mp3@33.63": 1
+    }
+   },
+   "shot": {
+    "n": 9,
+    "files": {
+     "guns_rifle_yours_a.mp3@1.29": 2,
+     "lands.mp3@9.85": 2,
+     "lands.mp3@34.45": 1,
+     "guns_pistol_yours_a.mp3@1.29": 3,
+     "lands.mp3@47.57": 2,
+     "squiggle_more.mp3@13.29": 1,
+     "squiggle_more.mp3@12.7": 4,
+     "squiggle_more.mp3@18.92": 1,
+     "squiggle_more.mp3@13.58": 1,
+     "squiggle_more.mp3@12.4": 3,
+     "squiggle_more.mp3@20.4": 1,
+     "squiggle_more.mp3@16.55": 1,
+     "squiggle_more.mp3@124.83": 1,
+     "guns_pistol_yours_a.mp3@3.79": 1,
+     "lands.mp3@46.75": 2,
+     "squiggle.mp3@110.22": 1,
+     "squiggle.mp3@108.07": 1,
+     "squiggle.mp3@118.47": 2,
+     "squiggle.mp3@106.85": 1,
+     "squiggle.mp3@115.29": 1,
+     "squiggle.mp3@117.97": 1,
+     "squiggle.mp3@118.72": 1,
+     "squiggle.mp3@111.16": 1,
+     "squiggle.mp3@114.82": 1,
+     "squiggle.mp3@109.49": 1,
+     "squiggle.mp3@119.45": 1,
+     "squiggle.mp3@118.21": 1,
+     "lands.mp3@45.11": 1,
+     "guns_pistol_yours_a.mp3@2.54": 2,
+     "squiggle_more.mp3@18.62": 1,
+     "squiggle_more.mp3@14.47": 1,
+     "squiggle_more.mp3@10.35": 2,
+     "squiggle_more.mp3@18.32": 1,
+     "squiggle_more.mp3@17.44": 1,
+     "squiggle_more.mp3@123.8": 1,
+     "squiggle_more.mp3@16.84": 1,
+     "squiggle_more.mp3@10.08": 1,
+     "squiggle_more.mp3@11.81": 1,
+     "guns_rifle_yours_a.mp3@2.54": 1,
+     "lands.mp3@8.21": 1,
+     "lands.mp3@48.39": 1,
+     "lands.mp3@33.63": 1
+    }
+   },
+   "vital": {
+    "n": 2,
+    "files": {
+     "lands.mp3@9.85": 2,
+     "lands.mp3@34.45": 1,
+     "lands.mp3@33.63": 1
+    }
+   },
+   "miss": {
+    "n": 6,
+    "files": {
+     "lands.mp3@47.57": 2,
+     "squiggle_more.mp3@13.29": 1,
+     "squiggle_more.mp3@12.7": 4,
+     "squiggle_more.mp3@18.92": 1,
+     "squiggle_more.mp3@13.58": 1,
+     "squiggle_more.mp3@12.4": 3,
+     "squiggle_more.mp3@20.4": 1,
+     "squiggle_more.mp3@16.55": 1,
+     "squiggle_more.mp3@124.83": 1,
+     "lands.mp3@46.75": 2,
+     "squiggle.mp3@110.22": 1,
+     "squiggle.mp3@108.07": 1,
+     "squiggle.mp3@118.47": 2,
+     "squiggle.mp3@106.85": 1,
+     "squiggle.mp3@115.29": 1,
+     "squiggle.mp3@117.97": 1,
+     "squiggle.mp3@118.72": 1,
+     "squiggle.mp3@111.16": 1,
+     "squiggle.mp3@114.82": 1,
+     "squiggle.mp3@109.49": 1,
+     "squiggle.mp3@119.45": 1,
+     "squiggle.mp3@118.21": 1,
+     "lands.mp3@45.11": 1,
+     "squiggle_more.mp3@18.62": 1,
+     "squiggle_more.mp3@14.47": 1,
+     "squiggle_more.mp3@10.35": 2,
+     "squiggle_more.mp3@18.32": 1,
+     "squiggle_more.mp3@17.44": 1,
+     "squiggle_more.mp3@123.8": 1,
+     "squiggle_more.mp3@16.84": 1,
+     "squiggle_more.mp3@10.08": 1,
+     "squiggle_more.mp3@11.81": 1,
+     "lands.mp3@48.39": 1
+    }
+   },
+   "hit": {
+    "n": 1,
+    "files": {
+     "lands.mp3@8.21": 1
+    }
+   }
+  },
+  "grunts": 0,
+  "filesPlayed": [
+   [
+    "made",
+    268
+   ],
+   [
+    "squiggle.mp3",
+    148
+   ],
+   [
+    "squiggle_more.mp3",
+    51
+   ],
+   [
+    "punch.mp3",
+    17
+   ],
+   [
+    "lands.mp3",
+    11
+   ],
+   [
+    "steps_asphalt.mp3",
+    8
+   ],
+   [
+    "guns_pistol_yours_a.mp3",
+    6
+   ],
+   [
+    "death.mp3",
+    4
+   ],
+   [
+    "guns_rifle_yours_a.mp3",
+    3
+   ],
+   [
+    "bed_day.mp3",
+    2
+   ],
+   [
+    "reload_rifle_a.mp3",
+    2
+   ],
+   [
+    "feed_f.mp3",
+    1
+   ]
+  ]
+ }
+}

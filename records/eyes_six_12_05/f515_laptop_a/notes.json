@@ -1,0 +1,764 @@
+{
+ "part": "fight",
+ "laptop": true,
+ "door": {
+  "title": 9.987,
+  "front": 15.999,
+  "firstTown": 33.022
+ },
+ "ears": [
+  {
+   "at": "the first town",
+   "alive": 41,
+   "aliveMB": 53.7,
+   "pages": [
+    {
+     "page": "BOHEMIA_DEMO.html",
+     "decodedEver": 166,
+     "alive": 41,
+     "aliveMB": 53.7,
+     "made": 141,
+     "top": [
+      [
+       "lands.mp3",
+       1,
+       17.6,
+       104
+      ],
+      [
+       "made",
+       28,
+       14.3,
+       67
+      ],
+      [
+       "punch.mp3",
+       1,
+       8.1,
+       48
+      ],
+      [
+       "bed_day.mp3",
+       1,
+       3.9,
+       23
+      ],
+      [
+       "feed_g.mp3",
+       1,
+       1.7,
+       10
+      ],
+      [
+       "guns_shotgun_yours_a.mp3",
+       1,
+       1.1,
+       6
+      ],
+      [
+       "guns_rifle_yours_a.mp3",
+       1,
+       1.1,
+       6
+      ],
+      [
+       "guns_pistol_yours_a.mp3",
+       1,
+       1.1,
+       6
+      ],
+      [
+       "guns_pistol_theirs_a.mp3",
+       1,
+       1.1,
+       6
+      ],
+      [
+       "guns_rifle_theirs_a.mp3",
+       1,
+       1.1,
+       6
+      ],
+      [
+       "guns_shotgun_theirs_a.mp3",
+       1,
+       1.1,
+       6
+      ],
+      [
+       "reload_pistol_a.mp3",
+       1,
+       0.6,
+       4
+      ]
+     ],
+     "mediaEls": [],
+     "mediaPlayed": []
+    }
+   ]
+  },
+  {
+   "at": "after the fight",
+   "alive": 47,
+   "aliveMB": 161.2,
+   "pages": [
+    {
+     "page": "BOHEMIA_DEMO.html",
+     "decodedEver": 305,
+     "alive": 34,
+     "aliveMB": 156.1,
+     "made": 272,
+     "top": [
+      [
+       "squiggle_more.mp3",
+       1,
+       38.7,
+       230
+      ],
+      [
+       "made",
+       17,
+       37,
+       67
+      ],
+      [
+       "squiggle.mp3",
+       1,
+       21.1,
+       126
+      ],
+      [
+       "death.mp3",
+       1,
+       19.1,
+       114
+      ],
+      [
+       "lands.mp3",
+       1,
+       17.6,
+       104
+      ],
+      [
+       "punch.mp3",
+       1,
+       8.1,
+       48
+      ],
+      [
+       "bed_day.mp3",
+       1,
+       3.9,
+       23
+      ],
+      [
+       "feed_g.mp3",
+       1,
+       1.7,
+       10
+      ],
+      [
+       "guns_shotgun_yours_a.mp3",
+       1,
+       1.1,
+       6
+      ],
+      [
+       "guns_rifle_yours_a.mp3",
+       1,
+       1.1,
+       6
+      ],
+      [
+       "guns_pistol_yours_a.mp3",
+       1,
+       1.1,
+       6
+      ],
+      [
+       "guns_pistol_theirs_a.mp3",
+       1,
+       1.1,
+       6
+      ]
+     ],
+     "mediaEls": [],
+     "mediaPlayed": []
+    },
+    {
+     "page": "BOHEMIA_SETTLEMENT_SCREEN.html",
+     "decodedEver": 13,
+     "alive": 13,
+     "aliveMB": 5.1,
+     "made": 0,
+     "top": [
+      [
+       "bed_day.mp3",
+       1,
+       3.9,
+       23
+      ],
+      [
+       "fire.mp3",
+       1,
+       0.4,
+       2
+      ],
+      [
+       "board_nail.mp3",
+       1,
+       0.2,
+       1
+      ],
+      [
+       "crate_a.mp3",
+       1,
+       0.2,
+       1
+      ],
+      [
+       "pot_a.mp3",
+       1,
+       0.1,
+       1
+      ],
+      [
+       "broom_b.mp3",
+       1,
+       0.1,
+       0
+      ],
+      [
+       "crate_b.mp3",
+       1,
+       0.1,
+       0
+      ],
+      [
+       "broom_a.mp3",
+       1,
+       0.1,
+       0
+      ],
+      [
+       "pot_b.mp3",
+       1,
+       0.1,
+       0
+      ],
+      [
+       "boot_a.mp3",
+       1,
+       0,
+       0
+      ],
+      [
+       "boot_b.mp3",
+       1,
+       0,
+       0
+      ],
+      [
+       "hammer_a.mp3",
+       1,
+       0,
+       0
+      ]
+     ],
+     "mediaEls": [],
+     "mediaPlayed": []
+    }
+   ]
+  }
+ ],
+ "camAtBell": {
+  "glass": [
+   1366,
+   768
+  ],
+  "phone": null,
+  "you": 3,
+  "them": 2,
+  "staff": 0,
+  "youOn": 3,
+  "themOn": 2,
+  "staffOn": 0,
+  "theirSide": "right",
+  "roomBehindThem": 229,
+  "roomBehindYou": 64,
+  "staffX": [],
+  "youX": [
+   64,
+   111
+  ],
+  "themX": [
+   1090,
+   1137
+  ]
+ },
+ "staffAtBell": [],
+ "firstTurn": {
+  "id": "c2",
+  "name": "RAUL",
+  "ap": 9,
+  "x": 4,
+  "y": 8,
+  "round": 1
+ },
+ "camAtFirstTurn": {
+  "glass": [
+   1366,
+   768
+  ],
+  "phone": null,
+  "you": 3,
+  "them": 2,
+  "staff": 0,
+  "youOn": 3,
+  "themOn": 2,
+  "staffOn": 0,
+  "theirSide": "right",
+  "roomBehindThem": 295,
+  "roomBehindYou": 130,
+  "staffX": [],
+  "youX": [
+   130,
+   215
+  ],
+  "themX": [
+   986,
+   1071
+  ]
+ },
+ "squaresFirstTurn": {
+  "fight": [],
+  "phone": []
+ },
+ "keysOnGlass": {
+  "wait": false,
+  "endTurn": false,
+  "endRound": false,
+  "phone": [],
+  "fight": []
+ },
+ "longClick": {
+  "far": {
+   "err": "Error: frame.evaluate: TypeError: FIGHT.unitAt is not a function\n    at eval (eval at evaluate (:311:30), <anonymous>:7:42)\n    at UtilityScript.evaluate (<anonymous>:313:16)\n    at UtilityScript.<ano"
+  }
+ },
+ "keys": [
+  {
+   "key": "Space",
+   "label": "Space, nothing clicked in the fight since FIGHT",
+   "focusBefore": "BODY",
+   "before": {
+    "who": "RAUL",
+    "side": "you",
+    "round": 1,
+    "ap": 9
+   },
+   "after": {
+    "who": "DESI",
+    "side": "you",
+    "round": 1,
+    "ap": 9,
+    "say": ""
+   },
+   "moved": true
+  },
+  {
+   "key": "Space",
+   "label": "Space, after a click on his own man",
+   "focusBefore": "IFRAME#fightFrame",
+   "before": {
+    "who": "DESI",
+    "side": "you",
+    "round": 1,
+    "ap": 9
+   },
+   "after": {
+    "who": "YOU",
+    "side": "you",
+    "round": 1,
+    "ap": 9,
+    "say": ""
+   },
+   "moved": true
+  },
+  {
+   "key": "Tab",
+   "label": "Tab (Battle Brothers: the next man)",
+   "focusBefore": "IFRAME#fightFrame",
+   "before": {
+    "who": "YOU",
+    "side": "you",
+    "round": 1,
+    "ap": 9
+   },
+   "after": {
+    "who": "YOU",
+    "side": "you",
+    "round": 1,
+    "ap": 9,
+    "say": ""
+   },
+   "moved": false
+  },
+  {
+   "key": "KeyR",
+   "label": "R once (end the round: asks)",
+   "focusBefore": "BUTTON",
+   "before": {
+    "who": "YOU",
+    "side": "you",
+    "round": 1,
+    "ap": 9
+   },
+   "after": {
+    "who": "YOU",
+    "side": "you",
+    "round": 1,
+    "ap": 9,
+    "say": "End the round? Your men skip their turns until the next. Press R again."
+   },
+   "moved": false
+  },
+  {
+   "key": "KeyR",
+   "label": "R again",
+   "focusBefore": "BUTTON",
+   "before": {
+    "who": "YOU",
+    "side": "you",
+    "round": 1,
+    "ap": 9
+   },
+   "after": {
+    "who": "COYOTE",
+    "side": "them",
+    "round": 2,
+    "ap": 4,
+    "say": "Their move."
+   },
+   "moved": true
+  },
+  {
+   "key": "KeyF",
+   "label": "F (end the turn)",
+   "focusBefore": "BUTTON",
+   "before": {
+    "who": "YOU",
+    "side": "you",
+    "round": 2,
+    "ap": 9
+   },
+   "after": {
+    "who": "RAUL",
+    "side": "you",
+    "round": 2,
+    "ap": 9,
+    "say": ""
+   },
+   "moved": true
+  }
+ ],
+ "turns": [
+  {
+   "who": "RAUL",
+   "fight": [],
+   "phone": [],
+   "shieldWall": []
+  },
+  {
+   "who": "DESI",
+   "fight": [],
+   "phone": [],
+   "shieldWall": []
+  },
+  {
+   "who": "DESI",
+   "fight": [],
+   "phone": [],
+   "shieldWall": []
+  }
+ ],
+ "staffTrack": [
+  {
+   "s": 0,
+   "round": 3,
+   "staff": []
+  },
+  {
+   "s": 1,
+   "round": 3,
+   "staff": []
+  },
+  {
+   "s": 3,
+   "round": 3,
+   "staff": []
+  },
+  {
+   "s": 4,
+   "round": 3,
+   "staff": []
+  },
+  {
+   "s": 5,
+   "round": 3,
+   "staff": []
+  },
+  {
+   "s": 6,
+   "round": 4,
+   "staff": []
+  },
+  {
+   "s": 8,
+   "round": 4,
+   "staff": []
+  },
+  {
+   "s": 9,
+   "round": 4,
+   "staff": []
+  },
+  {
+   "s": 10,
+   "round": 4,
+   "staff": []
+  },
+  {
+   "s": 11,
+   "round": 4,
+   "staff": []
+  },
+  {
+   "s": 13,
+   "round": 4,
+   "staff": []
+  },
+  {
+   "s": 14,
+   "round": 5,
+   "staff": []
+  },
+  {
+   "s": 15,
+   "round": 5,
+   "staff": []
+  },
+  {
+   "s": 16,
+   "round": 5,
+   "staff": []
+  }
+ ],
+ "result": "won",
+ "books": {
+  "frames": 1624,
+  "kicks": 22,
+  "kickFrames": 45,
+  "kickMaxPx": 3.2,
+  "kickRunsMs": [
+   278,
+   298,
+   253,
+   241,
+   240,
+   194,
+   190,
+   166,
+   305,
+   220,
+   238,
+   184,
+   190,
+   113,
+   261,
+   197,
+   184,
+   310,
+   171,
+   208,
+   95,
+   171
+  ],
+  "staffMoves": {},
+  "staffAtEnd": {},
+  "heardAll": 50,
+  "sentCount": {
+   "swing_air": 11,
+   "block": 6,
+   "hurt": 4,
+   "miss": 9,
+   "shot": 11,
+   "mag_home": 3,
+   "vital": 2,
+   "high_ground": 1,
+   "kill": 1,
+   "body_land": 1,
+   "hit": 1
+  },
+  "deaths": [
+   {
+    "side": "them",
+    "beast": "coyote",
+    "weapon": "dagger",
+    "gun": true,
+    "blow": "piercing",
+    "head": true
+   }
+  ],
+  "logKinds": {
+   "round": 5,
+   "turn": 25,
+   "formation": 1,
+   "fight": 1,
+   "step": 39,
+   "end": 21,
+   "wait": 2,
+   "idle": 5,
+   "attack": 23,
+   "fat": 15,
+   "reload": 3,
+   "injury": 2,
+   "morale": 5,
+   "dead": 2,
+   "over": 1
+  },
+  "onStaff": [],
+  "weapons": [
+   "you YOU: Dagger (dagger)",
+   "you DESI: Dagger (dagger)",
+   "you RAUL: Light Crossbow (crossbow)",
+   "them COYOTE: Bite (natural)",
+   "them COYOTE: Bite (natural)"
+  ]
+ },
+ "weight": {
+  "sfxEvents": 53,
+  "blowsAsked": 39,
+  "byKind": {
+   "swing_air": {
+    "n": 11,
+    "files": {
+     "punch.mp3": 16,
+     "made": 27,
+     "squiggle.mp3": 9,
+     "reload_rifle_a.mp3": 1
+    }
+   },
+   "hurt blunt coyote": {
+    "n": 4,
+    "files": {
+     "punch.mp3": 6,
+     "made": 11,
+     "reload_rifle_a.mp3": 1
+    }
+   },
+   "miss blunt coyote": {
+    "n": 1,
+    "files": {
+     "punch.mp3": 2
+    }
+   },
+   "shot": {
+    "n": 11,
+    "files": {
+     "guns_rifle_yours_a.mp3": 4,
+     "lands.mp3": 13,
+     "squiggle.mp3": 34,
+     "reload_rifle_a.mp3": 1,
+     "guns_pistol_yours_a.mp3": 7,
+     "squiggle_more.mp3": 24
+    }
+   },
+   "miss": {
+    "n": 8,
+    "files": {
+     "guns_rifle_yours_a.mp3": 1,
+     "lands.mp3": 8,
+     "squiggle.mp3": 34,
+     "reload_rifle_a.mp3": 1,
+     "guns_pistol_yours_a.mp3": 3,
+     "squiggle_more.mp3": 11
+    }
+   },
+   "vital": {
+    "n": 2,
+    "files": {
+     "lands.mp3": 4,
+     "guns_pistol_yours_a.mp3": 1,
+     "squiggle_more.mp3": 13
+    }
+   },
+   "kill piercing dagger": {
+    "n": 1,
+    "files": {
+     "death.mp3": 2,
+     "guns_pistol_yours_a.mp3": 1,
+     "lands.mp3": 2
+    }
+   },
+   "hit": {
+    "n": 1,
+    "files": {
+     "guns_pistol_yours_a.mp3": 1,
+     "lands.mp3": 1
+    }
+   }
+  },
+  "grunts": 0,
+  "filesPlayed": [
+   [
+    "made",
+    332
+   ],
+   [
+    "squiggle.mp3",
+    156
+   ],
+   [
+    "squiggle_more.mp3",
+    44
+   ],
+   [
+    "punch.mp3",
+    20
+   ],
+   [
+    "lands.mp3",
+    13
+   ],
+   [
+    "steps_asphalt.mp3",
+    7
+   ],
+   [
+    "guns_pistol_yours_a.mp3",
+    7
+   ],
+   [
+    "guns_rifle_yours_a.mp3",
+    4
+   ],
+   [
+    "reload_rifle_a.mp3",
+    3
+   ],
+   [
+    "bed_day.mp3",
+    2
+   ],
+   [
+    "death.mp3",
+    2
+   ],
+   [
+    "feed_g.mp3",
+    1
+   ]
+  ]
+ }
+}

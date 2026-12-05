@@ -1,0 +1,977 @@
+{
+ "door": {
+  "title": 8.468,
+  "front": 15.438,
+  "firstTown": 32.719
+ },
+ "towns": [
+  {
+   "name": "Anarchists",
+   "tier": "town",
+   "up": true,
+   "pic": "04_the_town_of_Anarchists_town_.png",
+   "frameAt": [
+    0,
+    63,
+    390,
+    781
+   ],
+   "mix": {
+    "place": "Anarchists",
+    "mix": [
+     "smith",
+     "bar"
+    ],
+    "order": [
+     "hall",
+     "board",
+     "stall",
+     "bar",
+     "smith",
+     "lot",
+     "build"
+    ],
+    "boxes": [
+     "stall",
+     "hall",
+     "board",
+     "bar",
+     "smith",
+     "lot",
+     "build",
+     "dogs"
+    ],
+    "boarded": [
+     "armourer",
+     "barber",
+     "clinic"
+    ]
+   },
+   "at": {
+    "stall": [
+     162,
+     312
+    ],
+    "hall": [
+     61,
+     336
+    ],
+    "board": [
+     228,
+     323
+    ],
+    "bar": [
+     296,
+     94
+    ],
+    "smith": [
+     56,
+     398
+    ],
+    "lot": [
+     195,
+     402
+    ],
+    "build": [
+     256,
+     233
+    ]
+   },
+   "stall": "× SUNNY BARAJAS, AT THE STALL Half the block is coughing. They boarded up the clinic windows to keep it in. A stack of tape, 20 rolls YOU HAVE 40 BUY 20 SELL +13 Food and water, a night for one man YOU HAVE 21 THEY NEED IT BUY 5 SELL +4 A dose of meds YOU HAVE 30 THEY NEED IT BUY 4 SELL +3 Six rounds YOU HAVE 80 BUY 1 SELL 12 +1 A roll of tape YOU HAVE 40 BUY 1 SELL 2 +1 50 rolls on the shelf. More in the back, dearer. TRADE GOODS: BUY WHERE IT IS MADE, SELL WHERE IT IS NOT A bundle of mountain ",
+   "dog": false
+  },
+  {
+   "name": "Blues",
+   "tier": "town",
+   "up": true,
+   "pic": "05_the_town_of_Blues_town_.png",
+   "frameAt": [
+    0,
+    63,
+    390,
+    781
+   ],
+   "mix": {
+    "place": "Blues",
+    "mix": [
+     "bar",
+     "barber"
+    ],
+    "order": [
+     "hall",
+     "board",
+     "stall",
+     "bar",
+     "barber",
+     "lot",
+     "build"
+    ],
+    "boxes": [
+     "barber",
+     "stall",
+     "hall",
+     "board",
+     "bar",
+     "lot",
+     "build"
+    ],
+    "boarded": [
+     "smith",
+     "armourer",
+     "clinic"
+    ]
+   },
+   "at": {
+    "barber": [
+     98,
+     93
+    ],
+    "stall": [
+     162,
+     312
+    ],
+    "hall": [
+     61,
+     336
+    ],
+    "board": [
+     228,
+     323
+    ],
+    "bar": [
+     323,
+     284
+    ],
+    "lot": [
+     195,
+     390
+    ],
+    "build": [
+     256,
+     233
+    ]
+   },
+   "stall": "× RASHAD ELLISON, AT THE STALL Half the block is coughing. They boarded up the clinic windows to keep it in. A stack of tape, 20 rolls YOU HAVE 40 BUY 20 SELL +10 Food and water, a night for one man YOU HAVE 21 THEY NEED IT BUY 6 SELL +4 A dose of meds YOU HAVE 30 THEY NEED IT BUY 3 SELL +2 Six rounds YOU HAVE 80 BUY 1 SELL 12 +1 A roll of tape YOU HAVE 40 BUY 1 SELL 2 +1 40 rolls on the shelf. More in the back, dearer. TRADE GOODS: BUY WHERE IT IS MADE, SELL WHERE IT IS NOT A sack of salt MADE ",
+   "dog": false
+  },
+  {
+   "name": "Caravans",
+   "tier": "fortress",
+   "up": true,
+   "pic": "06_the_town_of_Caravans_fortress_.png",
+   "frameAt": [
+    0,
+    63,
+    390,
+    781
+   ],
+   "mix": {
+    "place": "Caravans",
+    "mix": [
+     "armourer",
+     "bar",
+     "barber",
+     "clinic"
+    ],
+    "order": [
+     "hall",
+     "board",
+     "stall",
+     "bar",
+     "armourer",
+     "barber",
+     "clinic",
+     "lot",
+     "build"
+    ],
+    "boxes": [
+     "clinic",
+     "barber",
+     "stall",
+     "board",
+     "hall",
+     "armourer",
+     "bar",
+     "lot",
+     "build",
+     "train"
+    ],
+    "boarded": [
+     "smith"
+    ]
+   },
+   "at": {
+    "clinic": [
+     286,
+     217
+    ],
+    "barber": [
+     88,
+     214
+    ],
+    "stall": [
+     77,
+     377
+    ],
+    "board": [
+     172,
+     380
+    ],
+    "hall": [
+     74,
+     426
+    ],
+    "armourer": [
+     336,
+     286
+    ],
+    "bar": [
+     198,
+     424
+    ],
+    "lot": [
+     305,
+     380
+    ],
+    "build": [
+     329,
+     437
+    ]
+   },
+   "stall": "× DUSTIN BEAUMONT, AT THE STALL Market day. Everybody is out, everything is moving. Good day to sell, bad day to buy. A stack of tape, 20 rolls YOU HAVE 40 BUY 40 SELL +15 Food and water, a night for one man YOU HAVE 21 THEY NEED IT BUY 4 SELL +2 A dose of meds YOU HAVE 30 BUY 2 SELL 2 +1 Six rounds YOU HAVE 80 BUY 2 SELL 12 +1 A roll of tape YOU HAVE 40 BUY 2 SELL 2 +1 75 rolls on the shelf. More in the back, dearer. TRADE GOODS: BUY WHERE IT IS MADE, SELL WHERE IT IS NOT A sack of coffee and c",
+   "dog": false
+  },
+  {
+   "name": "Cartel",
+   "tier": "fortress",
+   "up": true,
+   "pic": "07_the_town_of_Cartel_fortress_.png",
+   "frameAt": [
+    0,
+    63,
+    390,
+    781
+   ],
+   "mix": {
+    "place": "Cartel",
+    "mix": [
+     "smith",
+     "armourer",
+     "clinic"
+    ],
+    "order": [
+     "hall",
+     "board",
+     "stall",
+     "smith",
+     "armourer",
+     "clinic",
+     "lot",
+     "build"
+    ],
+    "boxes": [
+     "clinic",
+     "stall",
+     "board",
+     "hall",
+     "smith",
+     "armourer",
+     "lot",
+     "build"
+    ],
+    "boarded": [
+     "bar",
+     "barber"
+    ]
+   },
+   "at": {
+    "clinic": [
+     286,
+     241
+    ],
+    "stall": [
+     77,
+     377
+    ],
+    "board": [
+     172,
+     380
+    ],
+    "hall": [
+     74,
+     426
+    ],
+    "smith": [
+     88,
+     264
+    ],
+    "armourer": [
+     336,
+     282
+    ],
+    "lot": [
+     305,
+     380
+    ],
+    "build": [
+     329,
+     437
+    ]
+   },
+   "stall": "× DANA STOVALL, AT THE STALL Half the block is coughing. They boarded up the clinic windows to keep it in, primo. A stack of tape, 20 rolls YOU HAVE 40 BUY 20 SELL +14 Food and water, a night for one man YOU HAVE 21 THEY NEED IT BUY 8 SELL +6 A dose of meds YOU HAVE 30 THEY NEED IT BUY 4 SELL +3 Six rounds YOU HAVE 80 BUY 1 SELL 12 +1 A roll of tape YOU HAVE 40 BUY 1 SELL 2 +1 75 rolls on the shelf. More in the back, dearer. TRADE GOODS: BUY WHERE IT IS MADE, SELL WHERE IT IS NOT A bottle of pha",
+   "dog": true
+  },
+  {
+   "name": "Church",
+   "tier": "town",
+   "up": true,
+   "pic": "08_the_town_of_Church_town_.png",
+   "frameAt": [
+    0,
+    63,
+    390,
+    781
+   ],
+   "mix": {
+    "place": "Church",
+    "mix": [
+     "bar",
+     "clinic"
+    ],
+    "order": [
+     "hall",
+     "board",
+     "stall",
+     "bar",
+     "clinic",
+     "lot",
+     "build"
+    ],
+    "boxes": [
+     "clinic",
+     "stall",
+     "hall",
+     "board",
+     "bar",
+     "lot",
+     "build"
+    ],
+    "boarded": [
+     "smith",
+     "armourer",
+     "barber"
+    ]
+   },
+   "at": {
+    "clinic": [
+     324,
+     102
+    ],
+    "stall": [
+     162,
+     312
+    ],
+    "hall": [
+     61,
+     336
+    ],
+    "board": [
+     228,
+     323
+    ],
+    "bar": [
+     64,
+     102
+    ],
+    "lot": [
+     64,
+     233
+    ],
+    "build": [
+     256,
+     233
+    ]
+   },
+   "stall": "× JARVIS BAUTISTA, AT THE STALL Market day. Everybody is out, everything is moving. Good day to sell, bad day to buy. A stack of tape, 20 rolls YOU HAVE 40 BUY 20 SELL +13 Food and water, a night for one man YOU HAVE 21 FULL UP BUY 3 SELL +1 A dose of meds YOU HAVE 30 FULL UP BUY 1 SELL 2 +1 Six rounds YOU HAVE 80 BUY 1 SELL 12 +1 A roll of tape YOU HAVE 40 BUY 1 SELL 2 +1 50 rolls on the shelf. More in the back, dearer. TRADE GOODS: BUY WHERE IT IS MADE, SELL WHERE IT IS NOT A box of candles an",
+   "dog": false
+  },
+  {
+   "name": "Colorful",
+   "tier": "camp",
+   "up": true,
+   "pic": "09_the_town_of_Colorful_camp_.png",
+   "frameAt": [
+    0,
+    63,
+    390,
+    781
+   ],
+   "mix": {
+    "place": "Colorful",
+    "mix": [
+     "bar"
+    ],
+    "order": [
+     "hall",
+     "board",
+     "stall",
+     "bar",
+     "lot",
+     "build"
+    ],
+    "boxes": [
+     "stall",
+     "hall",
+     "board",
+     "bar",
+     "lot",
+     "build"
+    ],
+    "boarded": [
+     "arms",
+     "barber",
+     "clinic"
+    ]
+   },
+   "at": {
+    "stall": [
+     146,
+     319
+    ],
+    "hall": [
+     162,
+     437
+    ],
+    "board": [
+     40,
+     381
+    ],
+    "bar": [
+     252,
+     210
+    ],
+    "lot": [
+     332,
+     381
+    ],
+    "build": [
+     344,
+     283
+    ]
+   },
+   "stall": "× MARCUS GAINES, AT THE STALL Half the block is coughing. They boarded up the clinic windows to keep it in. A stack of tape, 20 rolls YOU HAVE 40 BUY 20 SELL +13 Food and water, a night for one man YOU HAVE 21 THEY NEED IT BUY 5 SELL +3 A dose of meds YOU HAVE 30 THEY NEED IT BUY 4 SELL +2 Six rounds YOU HAVE 80 BUY 1 SELL 12 +1 A roll of tape YOU HAVE 40 BUY 1 SELL 2 +1 25 rolls on the shelf. More in the back, dearer. TRADE GOODS: BUY WHERE IT IS MADE, SELL WHERE IT IS NOT A sack of turquoise M",
+   "dog": false
+  },
+  {
+   "name": "Homeless",
+   "tier": "camp",
+   "up": true,
+   "pic": "10_the_town_of_Homeless_camp_.png",
+   "frameAt": [
+    0,
+    63,
+    390,
+    781
+   ],
+   "mix": {
+    "place": "Homeless",
+    "mix": [],
+    "order": [
+     "hall",
+     "board",
+     "stall",
+     "lot",
+     "build"
+    ],
+    "boxes": [
+     "stall",
+     "hall",
+     "board",
+     "lot",
+     "build",
+     "dogs"
+    ],
+    "boarded": [
+     "bar",
+     "arms",
+     "barber",
+     "clinic"
+    ]
+   },
+   "at": {
+    "stall": [
+     146,
+     319
+    ],
+    "hall": [
+     162,
+     437
+    ],
+    "board": [
+     40,
+     381
+    ],
+    "lot": [
+     332,
+     381
+    ],
+    "build": [
+     344,
+     283
+    ]
+   },
+   "stall": "× SUNNY BOONE, AT THE STALL Market day. Everybody is out, everything is moving. Good day to sell, bad day to buy. A stack of tape, 20 rolls YOU HAVE 40 BUY 20 SELL +13 Food and water, a night for one man YOU HAVE 21 FULL UP BUY 3 SELL +1 A dose of meds YOU HAVE 30 FULL UP BUY 1 SELL 2 +1 Six rounds YOU HAVE 80 BUY 1 SELL 12 +1 A roll of tape YOU HAVE 40 BUY 1 SELL 2 +1 25 rolls on the shelf. More in the back, dearer. TRADE GOODS: BUY WHERE IT IS MADE, SELL WHERE IT IS NOT A sack of charcoal MADE",
+   "dog": false
+  },
+  {
+   "name": "Mob",
+   "tier": "fortress",
+   "up": true,
+   "pic": "11_the_town_of_Mob_fortress_.png",
+   "frameAt": [
+    0,
+    63,
+    390,
+    781
+   ],
+   "mix": {
+    "place": "Mob",
+    "mix": [
+     "smith",
+     "armourer"
+    ],
+    "order": [
+     "hall",
+     "board",
+     "stall",
+     "smith",
+     "armourer",
+     "lot",
+     "build"
+    ],
+    "boxes": [
+     "stall",
+     "board",
+     "hall",
+     "smith",
+     "armourer",
+     "lot",
+     "build"
+    ],
+    "boarded": [
+     "bar",
+     "barber",
+     "clinic"
+    ]
+   },
+   "at": {
+    "stall": [
+     77,
+     377
+    ],
+    "board": [
+     172,
+     380
+    ],
+    "hall": [
+     74,
+     426
+    ],
+    "smith": [
+     88,
+     279
+    ],
+    "armourer": [
+     336,
+     278
+    ],
+    "lot": [
+     305,
+     380
+    ],
+    "build": [
+     329,
+     437
+    ]
+   },
+   "stall": "× MALACHI WHITFIELD, AT THE STALL Market day. Everybody is out, everything is moving. Good day to sell, bad day to buy. A stack of tape, 20 rolls YOU HAVE 40 BUY 20 SELL +14 Food and water, a night for one man YOU HAVE 21 FULL UP BUY 3 SELL +1 A dose of meds YOU HAVE 30 FULL UP BUY 1 SELL 2 +1 Six rounds YOU HAVE 80 BUY 1 SELL 12 +1 A roll of tape YOU HAVE 40 BUY 1 SELL 2 +1 75 rolls on the shelf. More in the back, dearer. TRADE GOODS: BUY WHERE IT IS MADE, SELL WHERE IT IS NOT A crate of casino",
+   "dog": true
+  },
+  {
+   "name": "Network",
+   "tier": "fortress",
+   "up": true,
+   "pic": "12_the_town_of_Network_fortress_.png",
+   "frameAt": [
+    0,
+    63,
+    390,
+    781
+   ],
+   "mix": {
+    "place": "Network",
+    "mix": [
+     "smith",
+     "bar",
+     "barber",
+     "clinic"
+    ],
+    "order": [
+     "hall",
+     "board",
+     "stall",
+     "bar",
+     "smith",
+     "barber",
+     "clinic",
+     "lot",
+     "build"
+    ],
+    "boxes": [
+     "clinic",
+     "barber",
+     "stall",
+     "board",
+     "hall",
+     "smith",
+     "bar",
+     "lot",
+     "build"
+    ],
+    "boarded": [
+     "armourer"
+    ]
+   },
+   "at": {
+    "clinic": [
+     286,
+     179
+    ],
+    "barber": [
+     63,
+     179
+    ],
+    "stall": [
+     77,
+     377
+    ],
+    "board": [
+     172,
+     380
+    ],
+    "hall": [
+     74,
+     426
+    ],
+    "smith": [
+     63,
+     263
+    ],
+    "bar": [
+     198,
+     424
+    ],
+    "lot": [
+     305,
+     380
+    ],
+    "build": [
+     329,
+     437
+    ]
+   },
+   "stall": "× BISHOP BOONE, AT THE STALL People are hungry. Bring me food and I pay good, 6 more. A stack of tape, 20 rolls YOU HAVE 40 BUY 20 SELL +12 Food and water, a night for one man YOU HAVE 21 THEY NEED IT BUY 3 SELL +2 A dose of meds YOU HAVE 30 BUY 1 SELL 2 +1 Six rounds YOU HAVE 80 BUY 1 SELL 12 +1 A roll of tape YOU HAVE 40 BUY 1 SELL 2 +1 60 rolls on the shelf. More in the back, dearer. TRADE GOODS: BUY WHERE IT IS MADE, SELL WHERE IT IS NOT A bale of runway cloth MADE HERE, 2 LEFT YOU HAVE 0 BU",
+   "dog": false
+  },
+  {
+   "name": "Reds",
+   "tier": "town",
+   "up": true,
+   "pic": "13_the_town_of_Reds_town_.png",
+   "frameAt": [
+    0,
+    63,
+    390,
+    781
+   ],
+   "mix": {
+    "place": "Reds",
+    "mix": [
+     "armourer",
+     "bar"
+    ],
+    "order": [
+     "hall",
+     "board",
+     "stall",
+     "bar",
+     "armourer",
+     "lot",
+     "build"
+    ],
+    "boxes": [
+     "stall",
+     "hall",
+     "board",
+     "bar",
+     "armourer",
+     "lot",
+     "build"
+    ],
+    "boarded": [
+     "smith",
+     "barber",
+     "clinic"
+    ]
+   },
+   "at": {
+    "stall": [
+     162,
+     312
+    ],
+    "hall": [
+     61,
+     336
+    ],
+    "board": [
+     228,
+     323
+    ],
+    "bar": [
+     64,
+     93
+    ],
+    "armourer": [
+     335,
+     387
+    ],
+    "lot": [
+     195,
+     402
+    ],
+    "build": [
+     256,
+     233
+    ]
+   },
+   "stall": "× MINH NGUYEN, AT THE STALL Half the block is coughing. They boarded up the clinic windows to keep it in. A stack of tape, 20 rolls YOU HAVE 40 BUY 20 SELL +14 Food and water, a night for one man YOU HAVE 21 THEY NEED IT BUY 6 SELL +4 A dose of meds YOU HAVE 30 THEY NEED IT BUY 4 SELL +3 Six rounds YOU HAVE 80 BUY 1 SELL 12 +1 A roll of tape YOU HAVE 40 BUY 1 SELL 2 +1 50 rolls on the shelf. More in the back, dearer. TRADE GOODS: BUY WHERE IT IS MADE, SELL WHERE IT IS NOT A bar of pawnshop gold ",
+   "dog": false
+  },
+  {
+   "name": "Remnants",
+   "tier": "fortress",
+   "up": true,
+   "pic": "14_the_town_of_Remnants_fortress_.png",
+   "frameAt": [
+    0,
+    63,
+    390,
+    781
+   ],
+   "mix": {
+    "place": "Remnants",
+    "mix": [
+     "smith",
+     "armourer",
+     "bar"
+    ],
+    "order": [
+     "hall",
+     "board",
+     "stall",
+     "bar",
+     "smith",
+     "armourer",
+     "lot",
+     "build"
+    ],
+    "boxes": [
+     "stall",
+     "board",
+     "hall",
+     "smith",
+     "armourer",
+     "bar",
+     "lot",
+     "build",
+     "train"
+    ],
+    "boarded": [
+     "barber",
+     "clinic"
+    ]
+   },
+   "at": {
+    "stall": [
+     77,
+     377
+    ],
+    "board": [
+     172,
+     380
+    ],
+    "hall": [
+     74,
+     426
+    ],
+    "smith": [
+     88,
+     271
+    ],
+    "armourer": [
+     336,
+     261
+    ],
+    "bar": [
+     198,
+     424
+    ],
+    "lot": [
+     305,
+     380
+    ],
+    "build": [
+     329,
+     437
+    ]
+   },
+   "stall": "× RUBEN QUINN, AT THE STALL Market day. Everybody is out, everything is moving. Good day to sell, bad day to buy. A stack of tape, 20 rolls YOU HAVE 40 BUY 40 SELL +15 Food and water, a night for one man YOU HAVE 21 THEY NEED IT BUY 4 SELL +2 A dose of meds YOU HAVE 30 BUY 2 SELL 2 +1 Six rounds YOU HAVE 80 BUY 2 SELL 12 +1 A roll of tape YOU HAVE 40 BUY 2 SELL 2 +1 75 rolls on the shelf. More in the back, dearer. TRADE GOODS: BUY WHERE IT IS MADE, SELL WHERE IT IS NOT A roll of hides MADE HERE,",
+   "dog": true
+  },
+  {
+   "name": "Trades",
+   "tier": "camp",
+   "up": true,
+   "pic": "15_the_town_of_Trades_camp_.png",
+   "frameAt": [
+    0,
+    63,
+    390,
+    781
+   ],
+   "mix": {
+    "place": "Trades",
+    "mix": [
+     "arms"
+    ],
+    "order": [
+     "hall",
+     "board",
+     "stall",
+     "arms",
+     "lot",
+     "build"
+    ],
+    "boxes": [
+     "stall",
+     "hall",
+     "board",
+     "arms",
+     "lot",
+     "build",
+     "dogs"
+    ],
+    "boarded": [
+     "bar",
+     "barber",
+     "clinic"
+    ]
+   },
+   "at": {
+    "stall": [
+     146,
+     319
+    ],
+    "hall": [
+     162,
+     437
+    ],
+    "board": [
+     40,
+     381
+    ],
+    "arms": [
+     64,
+     274
+    ],
+    "lot": [
+     332,
+     381
+    ],
+    "build": [
+     344,
+     283
+    ]
+   },
+   "stall": "× KAI STANTON, AT THE STALL Bueno. Half the block is coughing. They boarded up the clinic windows to keep it in. A stack of tape, 20 rolls YOU HAVE 40 BUY 20 SELL +12 Food and water, a night for one man YOU HAVE 21 THEY NEED IT BUY 7 SELL +5 A dose of meds YOU HAVE 30 THEY NEED IT BUY 4 SELL +3 Six rounds YOU HAVE 80 BUY 1 SELL 12 +1 A roll of tape YOU HAVE 40 BUY 1 SELL 2 +1 50 rolls on the shelf. More in the back, dearer. TRADE GOODS: BUY WHERE IT IS MADE, SELL WHERE IT IS NOT A spool of strip",
+   "dog": false
+  },
+  {
+   "name": "Volunteers",
+   "tier": "camp",
+   "up": true,
+   "pic": "16_the_town_of_Volunteers_camp_.png",
+   "frameAt": [
+    0,
+    63,
+    390,
+    781
+   ],
+   "mix": {
+    "place": "Volunteers",
+    "mix": [
+     "clinic"
+    ],
+    "order": [
+     "hall",
+     "board",
+     "stall",
+     "clinic",
+     "lot",
+     "build"
+    ],
+    "boxes": [
+     "clinic",
+     "stall",
+     "hall",
+     "board",
+     "lot",
+     "build"
+    ],
+    "boarded": [
+     "bar",
+     "arms",
+     "barber"
+    ]
+   },
+   "at": {
+    "clinic": [
+     81,
+     136
+    ],
+    "stall": [
+     146,
+     319
+    ],
+    "hall": [
+     162,
+     425
+    ],
+    "board": [
+     40,
+     375
+    ],
+    "lot": [
+     332,
+     375
+    ],
+    "build": [
+     344,
+     283
+    ]
+   },
+   "stall": "× AMAURY CHAVARRIA, AT THE STALL I buy and I sell. Half what I charge, more for what this town is short of. No haggling, mijo. A stack of tape, 20 rolls YOU HAVE 40 BUY 20 SELL +9 Food and water, a night for one man YOU HAVE 21 FULL UP BUY 2 SELL 2 +1 A dose of meds YOU HAVE 30 FULL UP BUY 1 SELL 3 +1 Six rounds YOU HAVE 80 BUY 1 SELL 18 +1 A roll of tape YOU HAVE 40 BUY 1 SELL 3 +1 20 rolls on the shelf. More in the back, dearer. YOUR GEAR: NOTHING IN THE STASH Tap a price to see it. Tap it twi",
+   "dog": false
+  }
+ ]
+}

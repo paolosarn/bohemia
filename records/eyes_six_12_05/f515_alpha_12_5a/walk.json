@@ -1,0 +1,735 @@
+{
+ "page": "slices/BOHEMIA_ALPHA_0_9.html",
+ "side": false,
+ "laptop": false,
+ "stripped": false,
+ "cpu": 4,
+ "world": "K7QM9X",
+ "steps": [
+  {
+   "name": "a finger on the board",
+   "answered": true,
+   "secs": 3.3,
+   "frames": {
+    "fps": 39.2,
+    "worst": 200,
+    "over50": 5,
+    "longest": [
+     134,
+     "BOHEMIA_ALPHA_0_9.html"
+    ]
+   },
+   "mem": {
+    "cv": 118,
+    "im": 67,
+    "bm": 143,
+    "all": 328,
+    "heap": 131,
+    "imOnce": 1,
+    "imEls": 37,
+    "imTop": [
+     {
+      "src": "svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.or",
+      "n": 1,
+      "mb": 0,
+      "counted": 0
+     },
+     {
+      "src": "svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.or",
+      "n": 1,
+      "mb": 0,
+      "counted": 0
+     },
+     {
+      "src": "svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.or",
+      "n": 1,
+      "mb": 0,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "×",
+    "COME BACKClear the dogs off ",
+    "PAID THEREClear the crew out"
+   ],
+   "pic": "03_a_finger_on_the_board.png",
+   "more": {
+    "sheet": "× THE ELDER Ándale. Nobody wants a job that takes them near the sick houses. I do not blame them. WHAT THEY THINK OF YOU: NEUTRAL 50 MORE WORK HERE AT 250 FOLLOWERS · YOU HAVE 0 NEW JOBS HERE IN 1 DAY 18 HRS COME BACKClear the dogs off the back wall DOLORES PIKE, WHO COUNTS THE CHICKENS 174 batteries · 6 H 30 TO 11 H PAID THEREClear the crew out of the motel MADRE INÉS, WHO RUNS THE SOUP LINE 120 batteries · 1 H Held: 0 of 2 contracts. They show on your map."
+   }
+  },
+  {
+   "name": "TAKE IT",
+   "answered": true,
+   "secs": 2.8,
+   "frames": {
+    "fps": 46.4,
+    "worst": 133,
+    "over50": 2,
+    "longest": [
+     120,
+     "BOHEMIA_ALPHA_0_9.html"
+    ]
+   },
+   "mem": {
+    "cv": 118,
+    "im": 69,
+    "bm": 143,
+    "all": 330,
+    "heap": 141,
+    "imOnce": 1,
+    "imEls": 39,
+    "imTop": [
+     {
+      "src": "svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.or",
+      "n": 1,
+      "mb": 0,
+      "counted": 0
+     },
+     {
+      "src": "svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.or",
+      "n": 1,
+      "mb": 0,
+      "counted": 0
+     },
+     {
+      "src": "svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.or",
+      "n": 1,
+      "mb": 0,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "×",
+    "ON THE JOB: Clear the crew o",
+    "COME BACKClear the dogs off "
+   ],
+   "pic": "04_TAKE_IT.png",
+   "more": {
+    "sheet": "× THE ELDER Madre Inés will sleep tonight. WHAT THEY THINK OF YOU: NEUTRAL 50 MORE WORK HERE AT 250 FOLLOWERS · YOU HAVE 0 NEW JOBS HERE IN 1 DAY 18 HRS ON THE JOB: Clear the crew out of the motel DROP Drop it: ANARCHISTS thinks less of you: 50 to 40 COME BACKClear the dogs off the back wall DOLORES PIKE, WHO COUNTS THE CHICKENS 174 batteries · 6 H 30 TO 11 H Held: 1 of 2 contracts. They show on your map."
+   }
+  },
+  {
+   "name": "LEAVE the town",
+   "answered": true,
+   "secs": 2.7,
+   "frames": {
+    "fps": 22.6,
+    "worst": 233,
+    "over50": 9,
+    "longest": [
+     212,
+     "BOHEMIA_ALPHA_0_9.html"
+    ]
+   },
+   "mem": {
+    "cv": 119,
+    "im": 20,
+    "bm": 161,
+    "all": 300,
+    "heap": 130,
+    "imOnce": 1,
+    "imEls": 36,
+    "imTop": [
+     {
+      "src": "app_x.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_play.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_heal.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "@duststopthe Night Shift jus",
+    "PLAY2x",
+    "HEAL",
+    "CREW",
+    "RELATIONS",
+    "SETTINGS"
+   ],
+   "pic": "05_LEAVE_the_town.png"
+  },
+  {
+   "name": "the job on his phone tapped",
+   "answered": true,
+   "secs": 8,
+   "frames": {
+    "fps": 9.6,
+    "worst": 217,
+    "over50": 7,
+    "longest": [
+     270,
+     "BOHEMIA_CITY_WORLD.html"
+    ]
+   },
+   "mem": {
+    "cv": 139,
+    "im": 33,
+    "bm": 170,
+    "all": 342,
+    "heap": 138,
+    "imOnce": 1,
+    "imEls": 37,
+    "imTop": [
+     {
+      "src": "app_x.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_play.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_heal.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "@nightshiftNew page. Night S",
+    "PLAY2x",
+    "HEAL",
+    "CREW",
+    "RELATIONS",
+    "SETTINGS",
+    "FALL BACK",
+    "MAKE CAMP NEARBY",
+    "ENGAGE"
+   ],
+   "pic": "06_the_job_on_his_phone_tapped.png"
+  },
+  {
+   "name": "the fight at the bell (the camera)",
+   "answered": true,
+   "secs": 3.3,
+   "frames": {
+    "fps": 24.8,
+    "worst": 133,
+    "over50": 6,
+    "longest": [
+     75,
+     "BOHEMIA_ALPHA_0_9.html"
+    ]
+   },
+   "mem": {
+    "cv": 184,
+    "im": 33,
+    "bm": 166,
+    "all": 383,
+    "heap": 155,
+    "imOnce": 1,
+    "imEls": 37,
+    "imTop": [
+     {
+      "src": "app_x.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_play.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_heal.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "FIGHT",
+    "1x",
+    "RELOAD",
+    "STRIKE",
+    "CREW",
+    "SETTINGS"
+   ],
+   "pic": "07_the_fight_at_the_bell_the_camera_.png",
+   "more": {
+    "glass": [
+     390,
+     844
+    ],
+    "phone": [
+     256,
+     558,
+     124,
+     276
+    ],
+    "you": 3,
+    "them": 4,
+    "staff": 2,
+    "youOn": 3,
+    "themOn": 4,
+    "staffOn": 2,
+    "theirSide": "right",
+    "roomBehindThem": 26,
+    "roomBehindYou": 101,
+    "staffX": [
+     26,
+     26
+    ],
+    "youX": [
+     101,
+     120
+    ],
+    "themX": [
+     345,
+     364
+    ]
+   }
+  },
+  {
+   "name": "FIGHT tapped (the lineup)",
+   "answered": true,
+   "secs": 3.6,
+   "frames": {
+    "fps": 18.7,
+    "worst": 267,
+    "over50": 5,
+    "longest": [
+     278,
+     "BOHEMIA_ALPHA_0_9.html"
+    ]
+   },
+   "mem": {
+    "cv": 195,
+    "im": 33,
+    "bm": 165,
+    "all": 393,
+    "heap": 149,
+    "imOnce": 1,
+    "imEls": 37,
+    "imTop": [
+     {
+      "src": "app_x.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_play.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_heal.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "END TURN",
+    "1x",
+    "RELOAD",
+    "STRIKE",
+    "CREW",
+    "SETTINGS"
+   ],
+   "pic": "08_FIGHT_tapped_the_lineup_.png"
+  },
+  {
+   "name": "his first turn: the camera and the squares",
+   "answered": true,
+   "secs": 3.3,
+   "frames": {
+    "fps": 44.1,
+    "worst": 50,
+    "over50": 0,
+    "longest": [
+     0,
+     ""
+    ]
+   },
+   "mem": {
+    "cv": 193,
+    "im": 33,
+    "bm": 165,
+    "all": 391,
+    "heap": 163,
+    "imOnce": 1,
+    "imEls": 37,
+    "imTop": [
+     {
+      "src": "app_x.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_play.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_heal.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "END TURN",
+    "1x",
+    "RELOAD",
+    "STRIKE",
+    "CREW",
+    "SETTINGS"
+   ],
+   "pic": "09_his_first_turn_the_camera_and_the_squares.png",
+   "more": {
+    "who": {
+     "id": "c2",
+     "name": "RAUL",
+     "ap": 9,
+     "x": 5,
+     "y": 8,
+     "round": 1
+    },
+    "cam": {
+     "glass": [
+      390,
+      844
+     ],
+     "phone": [
+      256,
+      558,
+      124,
+      276
+     ],
+     "you": 3,
+     "them": 4,
+     "staff": 2,
+     "youOn": 3,
+     "themOn": 4,
+     "staffOn": 2,
+     "theirSide": "right",
+     "roomBehindThem": 26,
+     "roomBehindYou": 101,
+     "staffX": [
+      26,
+      26
+     ],
+     "youX": [
+      101,
+      120
+     ],
+     "themX": [
+      345,
+      364
+     ]
+    },
+    "fightButtons": [],
+    "phoneButtons": [
+     " (raul sheet)",
+     "END TURN (end turn)",
+     " (wait)",
+     " (retreat)",
+     " (auto)",
+     "1x (the fight's speed)",
+     "RELOAD (reload)",
+     "STRIKE (strike)",
+     "CREW (crew)",
+     "SETTINGS (settings)"
+    ]
+   }
+  },
+  {
+   "name": "THE LONG CLICK: a tile past his AP, tapped (twice)",
+   "answered": true,
+   "secs": 3,
+   "frames": {
+    "fps": 54.1,
+    "worst": 67,
+    "over50": 1,
+    "longest": [
+     0,
+     ""
+    ]
+   },
+   "mem": {
+    "cv": 198,
+    "im": 33,
+    "bm": 139,
+    "all": 370,
+    "heap": 162,
+    "imOnce": 1,
+    "imEls": 37,
+    "imTop": [
+     {
+      "src": "app_x.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_play.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_heal.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "END TURN",
+    "1x",
+    "RELOAD",
+    "STRIKE",
+    "1",
+    "4",
+    "CREW",
+    "SETTINGS"
+   ],
+   "pic": "10_THE_LONG_CLICK_a_tile_past_his_AP_tapped_twice_.png",
+   "more": {
+    "far": {
+     "tile": {
+      "x": 10,
+      "y": 7
+     },
+     "me": [
+      5,
+      8
+     ],
+     "foe": [
+      11,
+      7
+     ],
+     "ap": 9,
+     "px": 316.97250000002555,
+     "py": 337.7939805824271,
+     "farWalk": {
+      "n": 4,
+      "len": 5,
+      "stop": {
+       "x": 9,
+       "y": 8
+      },
+      "cost": 8
+     },
+     "onGlass": true
+    },
+    "before": {
+     "id": "c2",
+     "name": "RAUL",
+     "side": "you",
+     "ap": 9,
+     "x": 5,
+     "y": 8,
+     "round": 1,
+     "say": ""
+    },
+    "afterOneTap": {
+     "id": "c2",
+     "name": "RAUL",
+     "side": "you",
+     "ap": 9,
+     "x": 5,
+     "y": 8,
+     "round": 1,
+     "say": "Orange stripes: their reach. Too far for one turn: RAUL walks 4 of the 5 tiles and stops at the mark. Leaves 1 AP: a shot costs 3."
+    },
+    "afterTwoTaps": {
+     "id": "s0",
+     "name": "Graciela Ochoa",
+     "side": "you",
+     "ap": 9,
+     "x": 2,
+     "y": 7,
+     "round": 1,
+     "say": ""
+    },
+    "after": {
+     "id": "e1",
+     "name": "THUG",
+     "side": "them",
+     "ap": 3,
+     "x": 10,
+     "y": 7,
+     "round": 1,
+     "say": "Their move."
+    },
+    "him": {
+     "x": 9,
+     "y": 8,
+     "ap": 1
+    },
+    "read": "the turn passed",
+    "turnEnded": true,
+    "walked": true
+   }
+  },
+  {
+   "name": "the fight over (lost): the weight and the camp",
+   "answered": true,
+   "secs": 2.5,
+   "frames": {
+    "fps": 58.8,
+    "worst": 17,
+    "over50": 0,
+    "longest": [
+     0,
+     ""
+    ]
+   },
+   "mem": {
+    "cv": 224,
+    "im": 33,
+    "bm": 124,
+    "all": 381,
+    "heap": 175,
+    "imOnce": 1,
+    "imEls": 46,
+    "imTop": [
+     {
+      "src": "app_x.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_play.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_heal.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "@eastwardEveNight Shift in A",
+    "PLAY2x",
+    "HEAL",
+    "CREW",
+    "RELATIONS",
+    "SETTINGS"
+   ],
+   "pic": "11_the_fight_over_lost_the_weight_and_the_camp.png",
+   "more": {
+    "kicks": 53,
+    "kickMaxPx": 7,
+    "staffMoves": {
+     "s0": 3,
+     "s1": 1
+    },
+    "onStaff": [
+     "attack THUG -> Danny Nguyen",
+     "attack THUG -> Danny Nguyen",
+     "attack THUG -> Graciela Ochoa",
+     "attack THUG -> Graciela Ochoa"
+    ],
+    "weight": {
+     "blows": 107,
+     "kinds": 12,
+     "grunts": 0
+    }
+   }
+  },
+  {
+   "name": "the end screen",
+   "answered": true,
+   "secs": 2.4,
+   "frames": {
+    "fps": 55,
+    "worst": 50,
+    "over50": 0,
+    "longest": [
+     0,
+     ""
+    ]
+   },
+   "mem": {
+    "cv": 196,
+    "im": 34,
+    "bm": 53,
+    "all": 283,
+    "heap": 156,
+    "imOnce": 1,
+    "imEls": 56,
+    "imTop": [
+     {
+      "src": "app_x.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_play.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_heal.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "@nightshiftNew page. Night S",
+    "PLAY2x",
+    "HEAL",
+    "CREW",
+    "RELATIONS",
+    "SETTINGS",
+    "LEAVE"
+   ],
+   "pic": "12_the_end_screen.png",
+   "more": "290 1 40 30 60 FOLLOWERS 0 DAY 1 07:19 DESI They took the gear. That's our money walking around. WIPED OUT Somebody drags you to the nearest town. The road crew have your men and your gear. YOUR CREW NO NEW LEVEL, 2 HURT, 2 DEAD YOU LEVEL 2 WENT DOWN. UP AGAIN AFTER. DESI LEVEL 2 STRUCK DOWN, 1 HP: BROKEN ELBOW JOINT RAUL LEVEL 2 STRUCK DOWN, 1 HP: MISSING EYE Graciela Ochoa COOK FELL. SHE IS DEAD. HER CART WENT OVER: 20 FOOD GONE. A TOWN'S HALL HAS ANOTHER COOK. Danny Nguyen SCOUT FELL. HE IS DEAD. A TOWN'S HALL HAS ANOTHER SCOUT. Nobody was left standing to take anything. LEAVE"
+  }
+ ],
+ "errs": [],
+ "trouble": [],
+ "acts": []
+}

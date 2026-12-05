@@ -1,0 +1,226 @@
+{
+ "page": "slices/BOHEMIA_DEMO.html",
+ "side": false,
+ "laptop": false,
+ "stripped": false,
+ "cpu": 4,
+ "world": "K7QM9X",
+ "steps": [
+  {
+   "name": "a finger on the hall",
+   "answered": true,
+   "secs": 3,
+   "frames": {
+    "fps": 37.5,
+    "worst": 383,
+    "over50": 5,
+    "longest": [
+     385,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "mem": {
+    "cv": 86,
+    "im": 71,
+    "bm": 154,
+    "all": 311,
+    "heap": 96,
+    "imOnce": 1,
+    "imEls": 44,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.or",
+      "n": 1,
+      "mb": 0,
+      "counted": 0
+     },
+     {
+      "src": "svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.or",
+      "n": 1,
+      "mb": 0,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "×",
+    "BEST",
+    "BEST FOR THE PRICE",
+    "Hire253 batteries · 5 batter",
+    "Hire26 batteries · 3 batteri",
+    "Hire35 batteries · 3 batteri",
+    "Hire50 batteries · 3 batteri",
+    "Hire38 batteries · 3 batteri",
+    "Hire29 batteries · 3 batteri",
+    "Not yet290",
+    "Not yet200",
+    "Not yet290"
+   ],
+   "pic": "03_a_finger_on_the_hall.png",
+   "more": {
+    "sheet": "× RAUL RENNER, AT THE HALL Fewer signing on with the cough going around. The ones here are not coughing, I checked. Some walked in from the dye works, the still and the reloading bench out past the wall. New faces come on day 3. BEST BEST FOR THE PRICE Malachi Duong · OATH KEEPER RARE LEVEL 3 · FRAMING HAMMER, CRACKED RIOT SHIELD, LICENCE-PLATE PADDED VEST, FOOTBALL RIOT HELMET CEILING 99 MELEE DEXTEROUS HP 74 FAT 94 RSK 35 MSK 77 RDF -1 MDF 14 RES 60 INI 121 HIRE 253 5 a night Silas Webb · RUNNER CEILING 76 MELEE SWIFT HP 55 FAT 109 RSK 35 MSK 57 RDF 8 MDF 6 RES 37 INI 106 HIRE 26 3 a night Garrett Mayfield · BRAWLER CEILING 60 GUN BRAVE HP 58 FAT 103 RSK 37 MSK 54 RDF 1 MDF 4 RES 46 INI 107 HIRE 35 3 a night Esteban Salcedo · DRY-FARM HAND CEILING 46 GUN FAINTHEARTED HP 68 FAT 113 RSK 36 MSK 54 RDF 3 MDF 4 RES 26 INI 110 HIRE 50 3 a night Jarvis Coyle · BLOCK WATCH CEILING 23 MELEE COC"
+   }
+  },
+  {
+   "name": "held fingers on the first man's stats",
+   "answered": true,
+   "secs": 2,
+   "frames": {
+    "fps": 58.8,
+    "worst": 17,
+    "over50": 0,
+    "longest": [
+     0,
+     ""
+    ]
+   },
+   "mem": {
+    "cv": 86,
+    "im": 77,
+    "bm": 154,
+    "all": 317,
+    "heap": 97,
+    "imOnce": 1,
+    "imEls": 44,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.or",
+      "n": 1,
+      "mb": 0,
+      "counted": 0
+     },
+     {
+      "src": "svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.or",
+      "n": 1,
+      "mb": 0,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "×",
+    "BEST",
+    "BEST FOR THE PRICE",
+    "Hire253 batteries · 5 batter",
+    "Hire26 batteries · 3 batteri",
+    "Hire35 batteries · 3 batteri",
+    "Hire50 batteries · 3 batteri",
+    "Hire38 batteries · 3 batteri",
+    "Hire29 batteries · 3 batteri",
+    "Not yet290",
+    "Not yet200",
+    "Not yet290"
+   ],
+   "pic": "04_held_fingers_on_the_first_man_s_stats.png",
+   "more": {
+    "rows": {
+     "stats": [
+      {
+       "i": 0,
+       "stat": "hp",
+       "text": "HP 74"
+      },
+      {
+       "i": 1,
+       "stat": "fatigue",
+       "text": "FAT 94"
+      },
+      {
+       "i": 2,
+       "stat": "ranged_skill",
+       "text": "RSK 35"
+      },
+      {
+       "i": 3,
+       "stat": "melee_skill",
+       "text": "MSK 77"
+      },
+      {
+       "i": 4,
+       "stat": "ranged_defense",
+       "text": "RDF -1"
+      },
+      {
+       "i": 5,
+       "stat": "melee_defense",
+       "text": "MDF 14"
+      },
+      {
+       "i": 6,
+       "stat": "resolve",
+       "text": "RES 60"
+      },
+      {
+       "i": 7,
+       "stat": "initiative",
+       "text": "INI 121"
+      }
+     ],
+     "name": "RARE"
+    },
+    "held": [
+     {
+      "stat": "hp",
+      "row": "HP 74",
+      "tip": "HITPOINTS (HEALTH) How much damage you can take before you go down."
+     },
+     {
+      "stat": "fatigue",
+      "row": "FAT 94",
+      "tip": "FATIGUE (STAMINA) How much you can do before you are worn out. Every step and swing uses some."
+     },
+     {
+      "stat": "ranged_skill",
+      "row": "RSK 35",
+      "tip": "RANGED SKILL (ATTACK) Your chance to hit from far away: guns, bows, bottles."
+     },
+     {
+      "stat": "melee_skill",
+      "row": "MSK 77",
+      "tip": "MELEE SKILL (ATTACK) Your chance to hit up close."
+     },
+     {
+      "stat": "ranged_defense",
+      "row": "RDF -1",
+      "tip": "RANGED DEFENCE How hard you are to hit from far away."
+     },
+     {
+      "stat": "melee_defense",
+      "row": "MDF 14",
+      "tip": "MELEE DEFENCE How hard you are to hit up close."
+     },
+     {
+      "stat": "resolve",
+      "row": "RES 60",
+      "tip": "RESOLVE (CONFIDENCE) Your nerve. Low resolve and you panic or run."
+     },
+     {
+      "stat": "initiative",
+      "row": "INI 121",
+      "tip": "INITIATIVE (SPEED) How early you move each round. Heavy gear and being tired lower it."
+     }
+    ],
+    "name": {
+     "tip": "DEXTEROUS: COSTS MORE: THE KIT HE BRINGS (+133) NINE LIVES once a fight, the blow that should kill him does not. Riot shield and a hammer. “I swore I would bring people back. I still do. Mostly.” Hits more up close. Stars in HITPOINTS (health) 2 stars, MELEE SKILL (attack) 2 stars, RESOLVE (confiden"
+    }
+   }
+  }
+ ],
+ "errs": [],
+ "trouble": [],
+ "acts": []
+}

@@ -1,0 +1,711 @@
+{
+ "page": "slices/BOHEMIA_DEMO.html",
+ "side": false,
+ "laptop": false,
+ "stripped": false,
+ "cpu": 4,
+ "world": "K7QM9X",
+ "steps": [
+  {
+   "name": "a finger on the hall",
+   "answered": true,
+   "secs": 4.2,
+   "frames": {
+    "fps": 46.6,
+    "worst": 417,
+    "over50": 3,
+    "longest": [
+     282,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "mem": {
+    "cv": 86,
+    "im": 71,
+    "bm": 154,
+    "all": 311,
+    "heap": 104,
+    "imOnce": 1,
+    "imEls": 44,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.or",
+      "n": 1,
+      "mb": 0,
+      "counted": 0
+     },
+     {
+      "src": "svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.or",
+      "n": 1,
+      "mb": 0,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "×",
+    "BEST",
+    "BEST FOR THE PRICE",
+    "Hire253 batteries · 5 batter",
+    "Hire26 batteries · 3 batteri",
+    "Hire35 batteries · 3 batteri",
+    "Hire50 batteries · 3 batteri",
+    "Hire38 batteries · 3 batteri",
+    "Hire29 batteries · 3 batteri",
+    "Not yet290",
+    "Not yet290"
+   ],
+   "pic": "03_a_finger_on_the_hall.png",
+   "more": {
+    "sheet": "× RAUL RENNER, AT THE HALL Fewer signing on with the cough going around. The ones here are not coughing, I checked. Some walked in from the dye works, the still and the reloading bench out past the wall. New faces come on day 3. BEST BEST FOR THE PRICE Malachi Duong · OATH KEEPER RARE LEVEL 3 · FRAMING HAMMER, CRACKED RIOT SHIELD, LICENCE-PLATE PADDED VEST, FOOTBALL RIOT HELMET CEILING 99 MELEE DEXTEROUS HP 74 FAT 94 RSK 35 MSK 77 RDF -1 MDF 14 RES 60 INI 121 HIRE 253 5 a night Silas Webb · RUNNER CEILING 76 MELEE SWIFT HP 55 FAT 109 RSK 35 MSK 57 RDF 8 MDF 6 RES 37 INI 106 HIRE 26 3 a night Garrett Mayfield · BRAWLER CEILING 60 GUN BRAVE HP 58 FAT 103 RSK 37 MSK 54 RDF 1 MDF 4 RES 46 INI 107 HIRE 35 3 a night Esteban Salcedo · DRY-FARM HAND CEILING 46 GUN FAINTHEARTED HP 68 FAT 113 RSK 36 MSK 54 RDF 3 MDF 4 RES 26 INI 110 HIRE 50 3 a night Jarvis Coyle · BLOCK WATCH CEILING 23 MELEE COC"
+   }
+  },
+  {
+   "name": "HIRE the first (Hire253 batteries  ·  5 batteries a night)",
+   "answered": true,
+   "secs": 2.9,
+   "frames": {
+    "fps": 29,
+    "worst": 167,
+    "over50": 6,
+    "longest": [
+     170,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "mem": {
+    "cv": 86,
+    "im": 77,
+    "bm": 154,
+    "all": 317,
+    "heap": 120,
+    "imOnce": 1,
+    "imEls": 43,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.or",
+      "n": 1,
+      "mb": 0,
+      "counted": 0
+     },
+     {
+      "src": "svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.or",
+      "n": 1,
+      "mb": 0,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "×",
+    "BEST",
+    "BEST FOR THE PRICE",
+    "Hire26 batteries · 3 batteri",
+    "Hire35 batteries · 3 batteri",
+    "Hire50 batteries · 3 batteri",
+    "Hire38 batteries · 3 batteri",
+    "Hire29 batteries · 3 batteri",
+    "Not yet290",
+    "Not yet290"
+   ],
+   "pic": "04_HIRE_the_first_Hire253_batteries_5_batteries_a_nig.png",
+   "more": {
+    "sheet": "× RAUL RENNER, AT THE HALL Malachi Duong is yours. He walks in wearing his own kit, the rest is in your bag. BEST BEST FOR THE PRICE Silas Webb · RUNNER CEILING 76 MELEE SWIFT HP 55 FAT 109 RSK 35 MSK 57 RDF 8 MDF 6 RES 37 INI 106 HIRE 26 3 a night Garrett Mayfield · BRAWLER CEILING 60 GUN BRAVE HP 58 FAT 103 RSK 37 MSK 54 RDF 1 MDF 4 RES 46 INI 107 HIRE 35 3 a night Esteban Salcedo · DRY-FARM HAND CEILING 46 GUN FAINTHEARTED HP 68 FAT 113 RSK 36 MSK 54 RDF 3 MDF 4 RES 26 INI 110 HIRE 50 3 a night Jarvis Coyle · BLOCK WATCH CEILING 23 MELEE COCKY HP 56 FAT 95 RSK 43 MSK 60 RDF 0 MDF 0 RES 43 INI 106 HIRE 38 3 a night Rogelio Lund · BUTCHER CEILING 16 MELEE SURE FOOTING HP 53 FAT 103 RSK 31 MSK 58 RDF 1 MDF 7 RES 45 INI 104 HIRE 29 3 a night THEY WOULD TRAVEL WITH YOU 2 OF 0 PLACES THE NEXT AT 250 FOLLOWERS WALT HENSLEYBLACKSMITH Pay a town's smith to mend five of your pieces. Then you'll"
+   }
+  },
+  {
+   "name": "LEAVE the town",
+   "answered": true,
+   "secs": 2.6,
+   "frames": {
+    "fps": 29.1,
+    "worst": 250,
+    "over50": 8,
+    "longest": [
+     243,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "mem": {
+    "cv": 87,
+    "im": 26,
+    "bm": 144,
+    "all": 257,
+    "heap": 105,
+    "imOnce": 1,
+    "imEls": 40,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_play.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_heal.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "@doloresy_eggs4there's an oa",
+    "PLAY2x",
+    "HEAL",
+    "CREW",
+    "RELATIONS",
+    "SETTINGS"
+   ],
+   "pic": "05_LEAVE_the_town.png"
+  },
+  {
+   "name": "the fight at the bell (the camera)",
+   "answered": true,
+   "secs": 2.3,
+   "frames": {
+    "fps": 55.7,
+    "worst": 33,
+    "over50": 0,
+    "longest": [
+     0,
+     ""
+    ]
+   },
+   "mem": {
+    "cv": 144,
+    "im": 28,
+    "bm": 170,
+    "all": 342,
+    "heap": 123,
+    "imOnce": 1,
+    "imEls": 41,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_play.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_heal.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "FIGHT",
+    "1x",
+    "RELOAD",
+    "STRIKE",
+    "CREW",
+    "SETTINGS"
+   ],
+   "pic": "06_the_fight_at_the_bell_the_camera_.png",
+   "more": {
+    "glass": [
+     390,
+     844
+    ],
+    "phone": [
+     256,
+     558,
+     124,
+     276
+    ],
+    "you": 4,
+    "them": 3,
+    "staff": 2,
+    "youOn": 4,
+    "themOn": 3,
+    "staffOn": 2,
+    "theirSide": "right",
+    "roomBehindThem": 25,
+    "roomBehindYou": 97,
+    "staffX": [
+     43,
+     25
+    ],
+    "youX": [
+     97,
+     150
+    ],
+    "themX": [
+     365,
+     365
+    ]
+   }
+  },
+  {
+   "name": "FIGHT tapped (the lineup)",
+   "answered": true,
+   "secs": 3.4,
+   "frames": {
+    "fps": 49.1,
+    "worst": 67,
+    "over50": 2,
+    "longest": [
+     0,
+     ""
+    ]
+   },
+   "mem": {
+    "cv": 160,
+    "im": 28,
+    "bm": 168,
+    "all": 356,
+    "heap": 128,
+    "imOnce": 1,
+    "imEls": 41,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_play.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_heal.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "END TURN",
+    "1x",
+    "RELOAD",
+    "STRIKE",
+    "CREW",
+    "SETTINGS"
+   ],
+   "pic": "07_FIGHT_tapped_the_lineup_.png"
+  },
+  {
+   "name": "his first turn: the camera and the squares",
+   "answered": true,
+   "secs": 3,
+   "frames": {
+    "fps": 56.5,
+    "worst": 33,
+    "over50": 0,
+    "longest": [
+     0,
+     ""
+    ]
+   },
+   "mem": {
+    "cv": 160,
+    "im": 28,
+    "bm": 168,
+    "all": 356,
+    "heap": 140,
+    "imOnce": 1,
+    "imEls": 41,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_play.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_heal.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "END TURN",
+    "1x",
+    "RELOAD",
+    "STRIKE",
+    "CREW",
+    "SETTINGS"
+   ],
+   "pic": "08_his_first_turn_the_camera_and_the_squares.png",
+   "more": {
+    "who": {
+     "id": "c2",
+     "name": "RAUL",
+     "ap": 9,
+     "x": 4,
+     "y": 8,
+     "round": 1
+    },
+    "cam": {
+     "glass": [
+      390,
+      844
+     ],
+     "phone": [
+      256,
+      558,
+      124,
+      276
+     ],
+     "you": 4,
+     "them": 3,
+     "staff": 2,
+     "youOn": 4,
+     "themOn": 3,
+     "staffOn": 2,
+     "theirSide": "right",
+     "roomBehindThem": 26,
+     "roomBehindYou": 82,
+     "staffX": [
+      26,
+      45
+     ],
+     "youX": [
+      82,
+      139
+     ],
+     "themX": [
+      364,
+      364
+     ]
+    },
+    "fightButtons": [],
+    "phoneButtons": [
+     " (raul sheet)",
+     "END TURN (end turn)",
+     " (wait)",
+     " (retreat)",
+     " (auto)",
+     "1x (the fight's speed)",
+     "RELOAD (reload)",
+     "STRIKE (strike)",
+     "CREW (crew)",
+     "SETTINGS (settings)"
+    ]
+   }
+  },
+  {
+   "name": "THE LONG CLICK: a tile past his AP, tapped (twice)",
+   "answered": true,
+   "secs": 2.9,
+   "frames": {
+    "fps": 52.7,
+    "worst": 50,
+    "over50": 0,
+    "longest": [
+     0,
+     ""
+    ]
+   },
+   "mem": {
+    "cv": 159,
+    "im": 28,
+    "bm": 163,
+    "all": 350,
+    "heap": 131,
+    "imOnce": 1,
+    "imEls": 41,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_play.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_heal.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "END TURN",
+    "1x",
+    "STRIKE",
+    "4 AP",
+    "4",
+    "CREW",
+    "SETTINGS"
+   ],
+   "pic": "09_THE_LONG_CLICK_a_tile_past_his_AP_tapped_twice_.png",
+   "more": {
+    "far": {
+     "tile": {
+      "x": 9,
+      "y": 7
+     },
+     "me": [
+      4,
+      8
+     ],
+     "foe": [
+      11,
+      7
+     ],
+     "ap": 9,
+     "px": 279.44249147799167,
+     "py": 379.79402743058733,
+     "farWalk": {
+      "n": 4,
+      "len": 5,
+      "stop": {
+       "x": 8,
+       "y": 8
+      },
+      "cost": 8
+     },
+     "onGlass": true
+    },
+    "before": {
+     "id": "c2",
+     "name": "RAUL",
+     "side": "you",
+     "ap": 9,
+     "x": 4,
+     "y": 8,
+     "round": 1,
+     "say": ""
+    },
+    "afterOneTap": {
+     "id": "c2",
+     "name": "RAUL",
+     "side": "you",
+     "ap": 9,
+     "x": 4,
+     "y": 8,
+     "round": 1,
+     "say": "Too far for one turn: RAUL walks 4 of the 5 tiles and stops at the mark. Leaves 1 AP: a shot costs 3."
+    },
+    "afterTwoTaps": {
+     "id": "e0",
+     "name": "THUG",
+     "side": "them",
+     "ap": 9,
+     "x": 11,
+     "y": 7,
+     "round": 1,
+     "say": "Their move."
+    },
+    "after": {
+     "id": "c3",
+     "name": "MALACHI DUONG",
+     "side": "you",
+     "ap": 9,
+     "x": 5,
+     "y": 7,
+     "round": 1,
+     "say": "Their move."
+    },
+    "him": {
+     "x": 8,
+     "y": 8,
+     "ap": 1
+    },
+    "read": "the turn passed",
+    "turnEnded": true,
+    "walked": true
+   }
+  },
+  {
+   "name": "the fight over (won): the weight and the camp",
+   "answered": true,
+   "secs": 2.4,
+   "frames": {
+    "fps": 36.3,
+    "worst": 167,
+    "over50": 4,
+    "longest": [
+     87,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "mem": {
+    "cv": 174,
+    "im": 29,
+    "bm": 78,
+    "all": 281,
+    "heap": 122,
+    "imOnce": 1,
+    "imEls": 66,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_play.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_heal.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [
+    "Tap a piece to see it. Tap it twice to take it, or LOOT ALL."
+   ],
+   "buttons": [
+    "@tran.eth.radiothe Night Shi",
+    "PLAY2x",
+    "HEAL",
+    "CREW",
+    "RELATIONS",
+    "SETTINGS",
+    "+1 BATTERYTHE MONEY",
+    "+1 TAPEMENDS ARMOUR",
+    "spear",
+    "tomahawk",
+    "door",
+    "hook",
+    "pistol",
+    "pistol",
+    "gun",
+    "LOOT ALL"
+   ],
+   "pic": "10_the_fight_over_won_the_weight_and_the_camp.png",
+   "more": {
+    "kicks": 20,
+    "kickMaxPx": 7.1,
+    "staffMoves": {
+     "s0": 1,
+     "s1": 3
+    },
+    "onStaff": [],
+    "weight": {
+     "blows": 43,
+     "kinds": 10,
+     "grunts": 0
+    }
+   }
+  },
+  {
+   "name": "the end screen",
+   "answered": true,
+   "secs": 2,
+   "frames": {
+    "fps": 58.8,
+    "worst": 17,
+    "over50": 0,
+    "longest": [
+     0,
+     ""
+    ]
+   },
+   "mem": {
+    "cv": 157,
+    "im": 29,
+    "bm": 80,
+    "all": 266,
+    "heap": 117,
+    "imOnce": 1,
+    "imEls": 66,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_play.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_heal.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [
+    "Tap a piece to see it. Tap it twice to take it, or LOOT ALL."
+   ],
+   "buttons": [
+    "@nightshiftNight Shift. A ne",
+    "PLAY2x",
+    "HEAL",
+    "CREW",
+    "RELATIONS",
+    "SETTINGS",
+    "+1 BATTERYTHE MONEY",
+    "+1 TAPEMENDS ARMOUR",
+    "spear",
+    "tomahawk",
+    "door",
+    "hook",
+    "pistol",
+    "pistol",
+    "gun",
+    "LOOT ALL"
+   ],
+   "pic": "11_the_end_screen.png",
+   "more": "37 21 40 30 70 FOLLOWERS 0 DAY 1 06:10 RAUL Tell their mothers. Actually don't. Let them wonder. THE RAIDERS ARE DOWN YOUR CREW NO NEW LEVEL YOU LEVEL 2 DESI LEVEL 2 RAUL LEVEL 2 MALACHI DUONG LEVEL 3 WHAT THEY LEFT OFF THEIR 3 DEAD +1 +1 spear tomahawk door hook pistol pistol Tap a piece to see it. Tap it twice to take it, or LOOT ALL. YOUR STASH 1 / 36 TAP TWICE TO PUT IT BACK gun LOOT ALL MAKE CAMP HEAL HERE LEAVE"
+  }
+ ],
+ "errs": [],
+ "trouble": [],
+ "acts": []
+}
