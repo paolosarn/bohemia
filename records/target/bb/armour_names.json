@@ -30,7 +30,10 @@
   "champ_shield_neon_wing": "The Neon Wing, a riot shield",
   "champ_shield_checkpoint": "The Checkpoint, a riot shield",
   "champ_shield_getaway": "The Getaway, a car door",
-  "champ_shield_stop_sign": "The Stop Sign, a riot shield"
+  "champ_shield_stop_sign": "The Stop Sign, a riot shield",
+  "champ_shield_push_bar": "The Push Bar, a riot shield",
+  "champ_shield_server_door": "The Server Door, a riot shield",
+  "champ_shield_hatchback": "The Hatchback, a riot shield"
  },
  "body": {
   "tattered_sackcloth": "a shredded work jacket",
@@ -142,7 +145,10 @@
   "champ_body_coin_tray": "The Coin Tray, full riot armour",
   "champ_body_big_cat": "The Big Cat, full riot armour",
   "champ_body_vault_door": "The Vault Door, full riot armour",
-  "champ_body_safe_deposit": "The Safe Deposit, full riot armour"
+  "champ_body_safe_deposit": "The Safe Deposit, full riot armour",
+  "champ_body_short_face": "The Short-Face, a plate carrier",
+  "champ_body_dire_chain": "The Dire Chain, full riot armour",
+  "champ_body_containment": "The Containment, full riot armour"
  },
  "head": {
   "mouthpiece": "a dust-mask rag hood",
@@ -261,6 +267,9 @@
   "champ_head_racer": "The Racer, a full riot helm",
   "champ_head_drum_major": "The Drum Major, a full riot helm",
   "champ_head_riot_captain": "The Riot Captain, a full riot helm",
-  "champ_head_desert_inn": "The Desert Inn, a full riot helm"
+  "champ_head_desert_inn": "The Desert Inn, a full riot helm",
+  "champ_head_dire_skull": "The Dire Skull, a full riot helm",
+  "champ_head_sloth_claw": "The Sloth Claw, a full riot helm",
+  "champ_head_latifrons": "The Latifrons, a full riot helm"
  }
 }

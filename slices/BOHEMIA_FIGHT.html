@@ -1284,7 +1284,8 @@ const FIGHT = (function () {
     /* __ARMORY_THREE__: a pistol of the armory's that fires its own way (the switched pistol, the SMGs: 'fire', 'shot_skill') keeps its
        real magazine and its burst; its shot is the javelin row's still, fired at the skill's own cost */
     const own = w.shot_skill ? [Object.assign({}, w.shot_skill)] : null, m3 = w.mag || mag;
-    return Object.assign({}, r, { id: w.id, name: w.name, value: w.value, fatigue: w.fatigue, durability: w.durability, gun: true, of: w, rides: r.name, mag: m3,
+    /* ARMORY 6 (rule 515(a)): the shot rides the javelin row, but what hit him is a pistol (its row's hits_as), never a thrown bottle */
+    return Object.assign({}, r, { id: w.id, name: w.name, value: w.value, fatigue: w.fatigue, durability: w.durability, gun: true, of: w, rides: r.name, mag: m3, hits_as: w.hits_as,
       ammo: w.mag ? 'For ' + m3 + ' uses' : r.ammo, burst: w.burst || undefined, fire: w.fire || undefined, sight: w.sight || undefined,
       skills: (own || r.skills).concat([rl]) });
   }
@@ -1480,7 +1481,7 @@ const FIGHT = (function () {
   function roundsIn(u, w) { const full = roundsFull(w); if (full == null) return null; const id = (w.of || w).id, k = u.roundsKept && u.roundsKept[id];
     if (Array.isArray(k) && k.length) { u.roundsKept[id] = k.slice(1); return Math.max(0, Math.min(full, k[0] | 0)); } return full; }
   function fistsRow() { const G = gunRows(), id = G && G.fists, row = id && DB.beastAttacks && (DB.beastAttacks.rows || []).filter(function (r) { return r.id === id; })[0];
-    return row ? Object.assign({}, row, { id: 'fists', name: 'Fists', fists: true, value: 0 }) : null; }
+    return row ? Object.assign({}, row, { id: 'fists', name: 'Fists', fists: true, value: 0, hits_as: R('ours.weapon_kinds').bare_hands }) : null; }   /* ARMORY 6 (rule 515(a)): bare fists strike as their kind */
   /* the gun goes on its sling and his fists come up (free: he lets it hang); his job stays (his perks, his card) */
   function toFists(u, gun, why) {
     const F = fistsRow(); if (!F) return false;
@@ -2046,7 +2047,7 @@ const FIGHT = (function () {
      die after his batteries, so no die of the fight moves. It always drops (engine/bohemia_spoils.js); u.prize.named {part, id} says which
      piece (his read, the spoils, his weight). A boss's own prize is never swapped; a gun is loaded as a boss's is. */
   function champPiece(u, die) {
-    const C = R('ours.armory_champion'), rg = !!u.weapon && !u.weapon.fists && isRanged(u.weapon), O = (C.by_kind || {})[u.kind] || C[rg ? 'ranged' : 'melee'], odds = O.odds;   /* his kind's own page, else the Brigand Leader's or the Master Archer's */
+    const C = R('ours.armory_champion'), rg = !!u.weapon && !u.weapon.fists && isRanged(u.weapon), K = C.by_kind || {}, O = K[u.kind] || K[u.kind + '_champion'] || K[(C.by_faction || {})[u.champFac]] || C[rg ? 'ranged' : 'melee'], odds = O.odds;   /* his kind's own page; ARMORY 6: else his kind's champion page, else his family's Battle Brothers champion page (a Keeper the Barbarian Chosen's, bb_all/0180; a Heavy the Orc Warrior's, bb_all/1502); else the Brigand Leader's or the Master Archer's */
     const roll = die() * 100; let at = 0, first = null;
     C.order.forEach(function (k) { if (first || !(odds[k] > 0)) return; at += odds[k]; if (roll < at) first = k; });
     const tries = [first].concat(C.order.filter(function (k) { return k !== first && odds[k] > 0; }));
@@ -2073,6 +2074,7 @@ const FIGHT = (function () {
     const r = L[Math.floor(die() * L.length)];
     if (k === 'body') { u.armB = r.durability; u.armBMax = r.durability; } else { u.armH = r.durability; u.armHMax = r.durability; }
     u.prize.named = { part: k, id: r.id };
+    u.seenWearing = {}; u.seenWearing[k] = r.id;   /* ARMORY 6: his named coat or helmet is drawn on him (BohemiaWear.of reads it); his armour stays his numbers */
     return true;
   }
   /* the first one-handed blade or club in his kind's own gear (the wiki's list, enemyUnit's way): the hand a named shield needs (Battle
@@ -3370,7 +3372,7 @@ const FIGHT = (function () {
       if (CH) bandUnits.forEach(function (u, i) { const c = CH[u.kind] || (i === champAt ? (CHN.by_faction || {})[champFaction(opts)] : null); if (!c || u.boss || !c.names || !c.names.length) return;
         const used = S.champions.map(function (x) { return x.name; }), left = c.names.map(function (n) { return String(n).toUpperCase(); }).filter(function (n) { return used.indexOf(n) < 0; }), pick = left.length ? left : c.names.map(function (n) { return String(n).toUpperCase(); });   /* two in one band never share a name */
         const die = dieOf(seedOf('champion:' + band.join(',') + ':' + i));   /* rule 493(c): his name off the band, so no die of the fight moves */
-        u.champion = true; u.name = pick[Math.floor(die() * pick.length)]; u.champTitle = c.title || null;
+        u.champion = true; u.name = pick[Math.floor(die() * pick.length)]; u.champTitle = c.title || null; u.champFac = champFaction(opts);   /* ARMORY 6: whose champion he is (his family's page, champPiece) */
         champOn(u, !CH[u.kind], die);
         /* HIS OWN CLOTHES (CHARACTER 4 11/28, rule 493(c) 'a look'): a rolled man of any kind wears his faction's champion men (champions.by_faction[f].look_pool,
            a pool in ours.people_looks.band), as a boss wears his look; a swapped kind already wears them (look_pools) */

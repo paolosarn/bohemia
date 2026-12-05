@@ -80,7 +80,12 @@
   }
   function of(m) {
     if (!m) return null;
-    if (m.headRow !== undefined || m.bodyRow !== undefined) return { head: idOf(m.headRow), body: idOf(m.bodyRow) };   /* a fight unit */
+    if (m.headRow !== undefined || m.bodyRow !== undefined) {   /* a fight unit */
+      /* ARMORY 6 (12/5, rule 499(h)): a man of theirs wears numbers (armB, armH), no rows; what he is SEEN wearing is m.seenWearing
+         {head, body} (the fight sets it: a champion's named coat or helmet), drawn only, never weighed */
+      var sw = m.seenWearing || {};
+      return { head: idOf(m.headRow) || idOf(sw.head), body: idOf(m.bodyRow) || idOf(sw.body) };
+    }
     var g = m.gear || m;
     return { head: idOf(g.head), body: idOf(g.body) };
   }

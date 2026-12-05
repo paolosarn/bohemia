@@ -21,6 +21,9 @@ writes it, its source line, its own model), so this tool keeps that row, its nam
 place; and a weapon copied off its family's row no longer carries that row's own shop roll ('shop', ARMORY 4: the greatsword's R 60 was
 riding onto The Headliner, a piece no stall sells). NEW: the champion's named armour, helmet ('named' + 'bb': Battle Brothers' own named
 piece's numbers, the middle of the wiki's ranges) and shields (armory.json 'shields': a plain shield's row made better in two named stats).
+ARMORY 6 (12/5, rule 515(a)): every weapons.json row, Battle Brothers' and ours, gets 'hits_as' (club, blade, pistol, rifle, shotgun, heavy:
+armory.json 'hits_as', hits_as() below) and ours.json 'weapon_kinds' (each kind's shake, bare fists' kind); check refuses a stale kind. A
+named piece one kind's page keeps ('only_for') is dealt only by that page; every other part with no list is written as an explicit list.
 """
 import copy, json, os, re, sys
 
@@ -169,8 +172,10 @@ def champion_odds(cn, A):
     named piece of it"""
     out = copy.deepcopy(cn)
     rows = {'body': A['body'], 'head': A['head'], 'shield': A['shields']}
+    champ = lambda r: r.get('armory') and (r['armory'].get('named') or {}).get('champion')
+    kept = lambda r: (r['armory'].get('named') or {}).get('only_for') or []   # ARMORY 6: a piece one kind's own page keeps (the Keepers' skulls)
     def ids(part, names):
-        got = [r['id'] for r in rows[part] if r.get('armory') and (r['armory'].get('named') or {}).get('champion') and r['armory'].get('bb') in names]
+        got = [r['id'] for r in rows[part] if champ(r) and r['armory'].get('bb') in names]
         return got or None
     for o in [out['value']['melee'], out['value']['ranged']] + list(out['value'].get('by_kind', {}).values()):
         for part in ('body', 'head', 'shield'):
@@ -178,7 +183,28 @@ def champion_odds(cn, A):
                 g = ids(part, o[part])
                 if g: o[part] = g
                 else: o.pop(part)
+            # ARMORY 6: a part he may roll with no list of its own deals every champion's named piece of it that no other kind's page
+            # keeps for itself (Battle Brothers' barbarian, orc and undead pieces are theirs: bb_all/0180, 1499, 1502, 0733)
+            if part not in o and (o.get('odds') or {}).get(part, 0) > 0:
+                o[part] = [r['id'] for r in rows[part] if champ(r) and not kept(r)]
     return out
+
+
+KINDS = ('club', 'blade', 'pistol', 'rifle', 'shotgun', 'heavy')
+
+
+def hits_as(r, H, pistols):
+    """ARMORY 6 (Paolo 12/5, VAMILY rule 515(a): 'not enough weight between the weapon types... their own sound effects... the screen
+    doesn't shake'): the one of six kinds a weapon row strikes as (armory.json 'hits_as'), read in its order: the row's own ('by_row'), how
+    it fires ('by_fire': the belt, the rockets, the drones are heavy whatever family they ride), a pistol (ours.pistol_shot: every row of its
+    class is a pistol in our hands, rule 120(a)), a whip (a row that fights with Whip or Lash), a two-handed melee row heavy, then its class"""
+    v = H['value']
+    if r['id'] in v['by_row']: return v['by_row'][r['id']]['as']
+    if r.get('fire') in v['by_fire']: return v['by_fire'][r['fire']]
+    if r['id'] in pistols['by_row'] or r['class'] == pistols['class']: return 'pistol'
+    if r.get('whip') or any(k['name'] in ('Whip', 'Lash') for k in r.get('skills') or []): return v['whip']
+    if r['class'] in v['two_hands_heavy'] and (r.get('hands') or 1) == 2: return 'heavy'
+    return v['by_class'].get(r['class'])
 
 
 def ours_line(t, key, value):
@@ -356,7 +382,25 @@ def main(mode, part=None):
         else: r.pop('shop', None)
     miss = [k for k in odds if k not in wid]
     if miss: print('ARMORY: REFUSED\n  shop_odds names no row: ' + ', '.join(miss)); return 1
-    if mode != 'write': return 0
+    # ARMORY 6 (12/5, rule 515(a)): every weapon row, Battle Brothers' and ours, says which of six kinds struck (SOUNDS' swing, hit and
+    # miss; FIGHT SCREEN's shake). A row with no kind, or a kind not of the six, is refused by name; check reads the rows on disk too
+    H = spec['hits_as']; pistols = load(os.path.join(BB, 'ours.json'))['pistol_shot']['value']
+    if set(H['value']['kinds']) != set(KINDS) or H['value']['kinds']['heavy']['shake'] != 'big':
+        print('ARMORY: REFUSED\n  hits_as must name the six kinds ' + ', '.join(KINDS) + ', heavy the big shake'); return 1
+    kind_bad = []
+    for r in W['rows'] + out_w:
+        r['hits_as'] = hits_as(r, H, pistols)
+        if r['hits_as'] not in KINDS: kind_bad.append(r['id'] + ' (' + r['class'] + ') is ' + str(r['hits_as']))
+    if kind_bad: print('ARMORY: REFUSED\n  hits_as: ' + '\n  '.join(kind_bad)); return 1
+    by = {}
+    for r in W['rows'] + out_w: by.setdefault(r['hits_as'], []).append(r['id'])
+    print('ARMORY: hits_as ' + ', '.join('%s %d' % (k, len(by.get(k, []))) for k in KINDS))
+    if mode != 'write':
+        disk = {r['id']: r.get('hits_as') for r in load(os.path.join(BB, 'weapons.json'))['rows']}
+        want = {r['id']: r['hits_as'] for r in W['rows'] + out_w}
+        drift = sorted(k for k in want if disk.get(k) != want[k])
+        if drift: print('ARMORY: STALE: %d rows on disk say another kind or none (run write): %s' % (len(drift), ', '.join(drift[:12]))); return 1
+        return 0
     W['rows'] += out_w; W['_armory'] = {'count': len(out_w), 'by': 'tools/bohemia_armory.py from armory.json', 'record': rec}
     if wonly:   # the armour as it is on disk, untouched
         A = load(os.path.join(BB, 'armor.json')); N = load(os.path.join(BB, 'armour_names.json')); L = load(os.path.join(BB, 'armour_looks.json'))
@@ -439,6 +483,11 @@ def main(mode, part=None):
     if spec.get('fire_numbers'): t = ours_line(t, 'armory_fire', spec['fire_numbers'])
     if spec.get('finishes'): t = ours_line(t, 'armory_finish', spec['finishes'])   # round seven: a named piece's own look in hand
     if spec.get('champion_named'): t = ours_line(t, 'armory_champion', champion_odds(spec['champion_named'], A))   # ARMORY 5: the champion's one named piece
+    # ARMORY 6 (rule 515(a)): the six kinds as the fight reads them (it never loads armory.json): each kind's shake for FIGHT SCREEN, and
+    # the kind of a man's bare fists (the fight's fistsRow is a beast row, no weapon row)
+    t = ours_line(t, 'weapon_kinds', {'value': {'kinds': dict((k, {'shake': H['value']['kinds'][k]['shake']}) for k in KINDS), 'bare_hands': H['value']['bare_hands']},
+                                      'source': "records/target/bb/armory.json 'hits_as' (ARMORY 6, VAMILY rule 515(a), Paolo 12/5: 'the screen doesn't shake a little bit'), written by tools/bohemia_armory.py; every weapons.json row carries its own 'hits_as'",
+                                      'why': "small on every hit, big on a heavy one (his words); how many pixels and how long is FIGHT SCREEN's and TUNING's", 'draft': True})
     if spec.get('fire_bands'):
         RB = O['range_bands']
         for k, v in spec['fire_bands'].items():

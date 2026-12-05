@@ -1,0 +1,151 @@
+{
+ "shots": [
+  {
+   "seed": 135,
+   "count": 5,
+   "days": 20,
+   "part": "body",
+   "id": "champ_body_short_face",
+   "champion": {
+    "name": "SAINT ALKALI",
+    "kind": "keeper_reaver",
+    "named": {
+     "part": "body",
+     "id": "champ_body_short_face"
+    },
+    "seen": {
+     "body": "champ_body_short_face"
+    },
+    "wear": {
+     "head": null,
+     "body": "champ_body_short_face"
+    },
+    "night": false
+   },
+   "drawn": [
+    "body:plated_jacket",
+    "body:plated_jacket@W",
+    "body:riot_armour",
+    "body:riot_armour@E",
+    "head:moto_helmet",
+    "head:moto_helmet@E",
+    "body:plated_jacket@S",
+    "body:plated_jacket@SW",
+    "body:riot_armour@SE",
+    "head:moto_helmet@SE"
+   ],
+   "errs": []
+  },
+  {
+   "seed": 498,
+   "count": 4,
+   "days": 76,
+   "part": "head",
+   "id": "champ_head_sloth_claw",
+   "champion": {
+    "name": "DRY TOM",
+    "kind": "keeper_feral",
+    "named": {
+     "part": "head",
+     "id": "champ_head_sloth_claw"
+    },
+    "seen": {
+     "head": "champ_head_sloth_claw"
+    },
+    "wear": {
+     "head": "champ_head_sloth_claw",
+     "body": null
+    },
+    "night": false
+   },
+   "drawn": [
+    "body:riot_armour",
+    "body:riot_armour@E",
+    "head:moto_helmet",
+    "head:moto_helmet@E",
+    "head:riot_helmet",
+    "head:riot_helmet@W",
+    "head:riot_helmet@S",
+    "head:riot_helmet@SW",
+    "body:riot_armour@SE",
+    "head:moto_helmet@SE",
+    "head:riot_helmet@NW"
+   ],
+   "errs": []
+  }
+ ],
+ "kinds": {
+  "club": {
+   "rows": 57,
+   "shown": [
+    "crowbar",
+    "bike_lock_chain",
+    "framing_hammer",
+    "extension_cord",
+    "live_wire",
+    "barbed_wire",
+    "rodeo_bullwhip",
+    "tire_iron",
+    "golf_club"
+   ]
+  },
+  "blade": {
+   "rows": 45,
+   "shown": [
+    "box_cutter",
+    "broom_bayonet",
+    "pawn_katana",
+    "pool_pole_spear",
+    "bowie_knife",
+    "tomahawk"
+   ]
+  },
+  "pistol": {
+   "rows": 18,
+   "shown": [
+    "zip_gun",
+    "snub_revolver",
+    "switched_pistol",
+    "box_smg",
+    "pipe_smg"
+   ]
+  },
+  "rifle": {
+   "rows": 32,
+   "shown": [
+    "lever_rifle",
+    "scoped_deer_rifle",
+    "printed_carbine",
+    "ranch_ar",
+    "guard_carbine",
+    "kalash",
+    "night_sight_ar",
+    "thermal_rifle"
+   ]
+  },
+  "shotgun": {
+   "rows": 12,
+   "shown": [
+    "sawed_off",
+    "pump_shotgun",
+    "pipe_shotgun",
+    "auto_shotgun",
+    "double_shotgun"
+   ]
+  },
+  "heavy": {
+   "rows": 65,
+   "shown": [
+    "splitting_maul",
+    "sign_post_halberd",
+    "belt_fed",
+    "rocket_launcher",
+    "throwaway_rocket",
+    "charge_drone",
+    "scout_drone",
+    "champ_sword_2",
+    "champ_hammer_2"
+   ]
+  }
+ }
+}

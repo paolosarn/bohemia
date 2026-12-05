@@ -10303,6 +10303,14 @@ GATES = [
      "greatsword rolls its own, Battle Brothers' weaponsmith R 60, 41 deliveries in 101 on the screen's own stream (PLANTED); S3 the town screen's wiring; "
      "S4 the Two-Hander (Battle Brothers' Zweihander) holds the Greatsword and drops it; S5 every pre-collapse gun has a beat-up one; on the demo (fog on) "
      "P1 thirteen towns, each shelf only what the town rolled, P2 the greatsword only on a shelf that sells weapons, P3 nothing threw. About 2 min", True),
+    ('EVERY WEAPON SAYS WHAT HIT', ['node', 'gates/every_weapon_says_what_hit_gate.js'],
+     "ARMORY 6 gate, 12/5 (VAMILY rule 515(a), Paolo 12/5: 'not enough weight between the weapon types... their own sound effects... the "
+     "screen doesn't shake a little bit'). K1 armory.json hits_as names the six kinds (club, blade, pistol, rifle, shotgun, heavy), 'big' shake the "
+     "heavy one's alone; K2 every weapons.json row carries one (PLANTED); K3 tools/bohemia_armory.py check finds none stale; K4 the pistols pistols, "
+     "belt/rockets/drones heavy, two-handed melee heavy, whips clubs, no gun a club or a blade (PLANTED x3); K5 the fight's pistolShot rides a javelin "
+     "row and still says pistol (PLANTED: the carry cut); K6 twelve real AUTO fights, every weapon in hand (fists too) reads one of the six; "
+     "K7 a champion is seen wearing his named coat or helmet (engine/bohemia_wear.js of() reads seenWearing, PLANTED); K8 the Keepers' and the Heavies' "
+     "champions roll their own Battle Brothers named pieces, a road crew never. About 20 s", False),
     ('THE SHOP BY SIZE', ['node', 'gates/the_shop_by_size_gate.js'],
      "ECONOMY SIX gate, 12/1, rules 503(d) (each town's mix priced the Battle Brothers way) and 504(a) (the shops restock on a clock and say "
      "it). D1 the file (size 0.95 / 1.02 / 1.10, 0.03 an attached place, the gun and armour shops 1.25 over the market, a delivery every 3 "

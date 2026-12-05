@@ -576,6 +576,27 @@
    "feats": [
     "chain_closed"
    ]
+  },
+  "champ_head_dire_skull": {
+   "name": "The Dire Skull, a full riot helm",
+   "class": "moto_helmet",
+   "feats": [
+    "chain_closed"
+   ]
+  },
+  "champ_head_sloth_claw": {
+   "name": "The Sloth Claw, a full riot helm",
+   "class": "riot_helmet",
+   "feats": [
+    "spike"
+   ]
+  },
+  "champ_head_latifrons": {
+   "name": "The Latifrons, a full riot helm",
+   "class": "moto_helmet",
+   "feats": [
+    "horns"
+   ]
   }
  },
  "body": {
@@ -1071,6 +1092,21 @@
   },
   "champ_body_safe_deposit": {
    "name": "The Safe Deposit, full riot armour",
+   "class": "riot_armour"
+  },
+  "champ_body_short_face": {
+   "name": "The Short-Face, a plate carrier",
+   "class": "plated_jacket"
+  },
+  "champ_body_dire_chain": {
+   "name": "The Dire Chain, full riot armour",
+   "class": "riot_armour",
+   "feats": [
+    "chain"
+   ]
+  },
+  "champ_body_containment": {
+   "name": "The Containment, full riot armour",
    "class": "riot_armour"
   }
  },

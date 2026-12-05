@@ -1573,6 +1573,84 @@
     "bb": "Enhanced Coat of Plates",
     "draft": true
    }
+  },
+  {
+   "id": "champ_body_short_face",
+   "name": "The Short-Face",
+   "durability": 155,
+   "fatigue": -10,
+   "value": 4000,
+   "source": "records/BOHEMIA_ARMORY_FIVE_THE_CHAMPIONS_ONE_NAMED_PIECE_12_4_26.md | ARMORY 5 named: Battle Brothers' Plated Fur Armor (durability 143 to 162, fatigue -11 to -8, the middle; worth 4000) | reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1337_Named Armors.txt",
+   "armory": {
+    "name": "The Short-Face, a plate carrier",
+    "class": "plated_jacket",
+    "line": "A short-faced bear's hide over steel plates, the claws left on.",
+    "tier": "named",
+    "kind": "named",
+    "named": {
+     "champion": true,
+     "finish": "bone",
+     "only_for": [
+      "barbarian_chosen_champion"
+     ],
+     "story": "The lab grew the bear back from one bone in a Tule Springs drawer. When it died, its keeper put it on."
+    },
+    "bb": "Plated Fur Armor",
+    "draft": true
+   }
+  },
+  {
+   "id": "champ_body_dire_chain",
+   "name": "The Dire Chain",
+   "durability": 225,
+   "fatigue": -18,
+   "value": 5500,
+   "source": "records/BOHEMIA_ARMORY_FIVE_THE_CHAMPIONS_ONE_NAMED_PIECE_12_4_26.md | ARMORY 5 named: Battle Brothers' Skull and Chain Armor (durability 209 to 237, fatigue -21 to -15, the middle; worth 5500) | reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1337_Named Armors.txt",
+   "armory": {
+    "name": "The Dire Chain, full riot armour",
+    "class": "riot_armour",
+    "line": "A chain coat hung with dire wolf skulls, one for every pup the keeper raised.",
+    "tier": "named",
+    "kind": "named",
+    "named": {
+     "champion": true,
+     "finish": "blood",
+     "only_for": [
+      "barbarian_chosen_champion"
+     ],
+     "story": "The keepers name their wolves. When one dies they keep the skull and wear it into the next fight."
+    },
+    "bb": "Skull and Chain Armor",
+    "draft": true,
+    "feats": [
+     "chain"
+    ]
+   }
+  },
+  {
+   "id": "champ_body_containment",
+   "name": "The Containment",
+   "durability": 330,
+   "fatigue": -29,
+   "value": 9000,
+   "source": "records/BOHEMIA_ARMORY_FIVE_THE_CHAMPIONS_ONE_NAMED_PIECE_12_4_26.md | ARMORY 5 named: Battle Brothers' Alloy Plate Armor (durability 308 to 350, fatigue -32 to -26, the middle; worth 9000) | reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1337_Named Armors.txt",
+   "armory": {
+    "name": "The Containment, full riot armour",
+    "class": "riot_armour",
+    "line": "Plate cut from the lab's own cage door, the hazard stripes still on it.",
+    "tier": "named",
+    "kind": "named",
+    "named": {
+     "champion": true,
+     "finish": "chrome",
+     "only_for": [
+      "barbarian_chosen_champion"
+     ],
+     "story": "The cage door was rated to hold a mammoth. The night the power died it held nothing in. Now it holds a man."
+    },
+    "bb": "Alloy Plate Armor",
+    "draft": true
+   }
   }
  ],
  "head": [
@@ -3366,6 +3444,93 @@
      "chain_closed"
     ]
    }
+  },
+  {
+   "id": "champ_head_dire_skull",
+   "name": "The Dire Skull",
+   "durability": 245,
+   "fatigue": -11,
+   "vision": -2,
+   "value": 5000,
+   "source": "records/BOHEMIA_ARMORY_FIVE_THE_CHAMPIONS_ONE_NAMED_PIECE_12_4_26.md | ARMORY 5 named: Battle Brothers' Skull Helmet (durability 231 to 262, fatigue -12 to -9, the middle; worth 5000) | reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1359_Named Helmets.txt",
+   "armory": {
+    "name": "The Dire Skull, a full riot helm",
+    "class": "moto_helmet",
+    "line": "A dire wolf's skull over a motorcycle helmet, mail hiding his face.",
+    "tier": "named",
+    "kind": "named",
+    "named": {
+     "champion": true,
+     "finish": "bone",
+     "only_for": [
+      "barbarian_chosen_champion"
+     ],
+     "story": "The pack leader gets the skull. He has worn three."
+    },
+    "bb": "Skull Helmet",
+    "draft": true,
+    "feats": [
+     "chain_closed"
+    ]
+   }
+  },
+  {
+   "id": "champ_head_sloth_claw",
+   "name": "The Sloth Claw",
+   "durability": 270,
+   "fatigue": -13,
+   "vision": -2,
+   "value": 5000,
+   "source": "records/BOHEMIA_ARMORY_FIVE_THE_CHAMPIONS_ONE_NAMED_PIECE_12_4_26.md | ARMORY 5 named: Battle Brothers' Nose Horned Helmet (durability 253 to 287, fatigue -14 to -11, the middle; worth 5000) | reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1359_Named Helmets.txt",
+   "armory": {
+    "name": "The Sloth Claw, a full riot helm",
+    "class": "riot_helmet",
+    "line": "A steel pot with a ground sloth's claw bolted down the nose.",
+    "tier": "named",
+    "kind": "named",
+    "named": {
+     "champion": true,
+     "finish": "blood",
+     "only_for": [
+      "barbarian_chosen_champion"
+     ],
+     "story": "The claw is as long as his forearm. The sloth it came off stood taller than the lab's ceiling."
+    },
+    "bb": "Nose Horned Helmet",
+    "draft": true,
+    "feats": [
+     "spike"
+    ]
+   }
+  },
+  {
+   "id": "champ_head_latifrons",
+   "name": "The Latifrons",
+   "durability": 355,
+   "fatigue": -20,
+   "vision": -3,
+   "value": 8000,
+   "source": "records/BOHEMIA_ARMORY_FIVE_THE_CHAMPIONS_ONE_NAMED_PIECE_12_4_26.md | ARMORY 5 named: Battle Brothers' Bull Helmet (durability 330 to 375, fatigue -21 to -18, the middle; worth 8000) | reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1359_Named Helmets.txt",
+   "armory": {
+    "name": "The Latifrons, a full riot helm",
+    "class": "moto_helmet",
+    "line": "A giant bison's horns bolted to a helmet, two metres tip to tip.",
+    "tier": "named",
+    "kind": "named",
+    "named": {
+     "champion": true,
+     "finish": "bone",
+     "only_for": [
+      "barbarian_chosen_champion"
+     ],
+     "story": "The giant bison died out ten thousand years ago. The lab brought back one herd. He wears what is left of the bull."
+    },
+    "bb": "Bull Helmet",
+    "draft": true,
+    "feats": [
+     "horns"
+    ]
+   }
   }
  ],
  "shields": [
@@ -4626,6 +4791,187 @@
     "bb": "Bandit Kite Shield",
     "draft": true
    }
+  },
+  {
+   "id": "champ_shield_push_bar",
+   "name": "The Push Bar",
+   "melee_defense": 20,
+   "ranged_defense": 15,
+   "durability": 101,
+   "fatigue": -22,
+   "value": 500,
+   "skills": [
+    {
+     "name": "Knock Back",
+     "ap": 4,
+     "fatigue": 20,
+     "hit_bonus": null,
+     "range": null,
+     "effect": "Knocks a hostile target one tile away (except for when it is rooted, immune, or blocked from behind and sides). The knocked back target will receive Fatigue damage and also HP damage, if it is pushed down several levels of height. Removes Shieldwall, Spearwall and Riposte. Gains +15% chance to hit if you have Shield Expert perk.",
+     "page": "Knock Back (20 fatigue)",
+     "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1130_Knock Back (20 fatigue).txt",
+     "missing": [
+      "hit_bonus (no base chance-to-hit modifier stated on skill page)"
+     ]
+    },
+    {
+     "name": "Shieldwall",
+     "ap": 4,
+     "fatigue": 20,
+     "hit_bonus": null,
+     "range": null,
+     "effect": "Doubles Melee Defense and Ranged Defense shield stats for 1 turn (including the Shield Expert perk bonus). Grants additional +5 Melee Defense and +5 Ranged Defense for each adjacent ally using the Shieldwall.",
+     "page": "Shieldwall (20 fatigue)",
+     "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1780_Shieldwall (20 fatigue).txt",
+     "missing": [
+      "hit_bonus (no base chance-to-hit modifier stated on skill page)"
+     ]
+    }
+   ],
+   "source": "records/BOHEMIA_ARMORY_FIVE_THE_CHAMPIONS_ONE_NAMED_PIECE_12_4_26.md | ARMORY 5 named: Battle Brothers' Named Orc Heavy Shield, durability and melee_defense better at the middle of their ranges, its skills heavy_metal_shield's | reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1382_Named Shields.txt",
+   "skills_basis": "shield page Skills section",
+   "armory": {
+    "name": "The Push Bar, a riot shield",
+    "line": "A police cruiser's push bumper, a grip welded on the back.",
+    "tier": "named",
+    "kind": "named",
+    "named_of": "heavy_metal_shield",
+    "named": {
+     "champion": true,
+     "finish": "black",
+     "only_for": [
+      "orc_warrior_champion",
+      "orc_warlord_champion"
+     ],
+     "story": "The cruiser pushed dead cars off the Strip for twenty years. Its bumper still pushes."
+    },
+    "improve": [
+     "durability",
+     "melee_defense"
+    ],
+    "bb": "Named Orc Heavy Shield",
+    "draft": true
+   }
+  },
+  {
+   "id": "champ_shield_server_door",
+   "name": "The Server Door",
+   "melee_defense": 26,
+   "ranged_defense": 15,
+   "durability": 45,
+   "fatigue": -14,
+   "value": 600,
+   "skills": [
+    {
+     "name": "Knock Back",
+     "ap": 4,
+     "fatigue": 20,
+     "hit_bonus": null,
+     "range": null,
+     "effect": "Knocks a hostile target one tile away (except for when it is rooted, immune, or blocked from behind and sides). The knocked back target will receive Fatigue damage and also HP damage, if it is pushed down several levels of height. Removes Shieldwall, Spearwall and Riposte. Gains +15% chance to hit if you have Shield Expert perk.",
+     "page": "Knock Back (20 fatigue)",
+     "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1130_Knock Back (20 fatigue).txt",
+     "missing": [
+      "hit_bonus (no base chance-to-hit modifier stated on skill page)"
+     ]
+    },
+    {
+     "name": "Shieldwall",
+     "ap": 4,
+     "fatigue": 20,
+     "hit_bonus": null,
+     "range": null,
+     "effect": "Doubles Melee Defense and Ranged Defense shield stats for 1 turn (including the Shield Expert perk bonus). Grants additional +5 Melee Defense and +5 Ranged Defense for each adjacent ally using the Shieldwall.",
+     "page": "Shieldwall (20 fatigue)",
+     "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1780_Shieldwall (20 fatigue).txt",
+     "missing": [
+      "hit_bonus (no base chance-to-hit modifier stated on skill page)"
+     ]
+    }
+   ],
+   "source": "records/BOHEMIA_ARMORY_FIVE_THE_CHAMPIONS_ONE_NAMED_PIECE_12_4_26.md | ARMORY 5 named: Battle Brothers' Named Undead Heater Shield, melee_defense and durability better at the middle of their ranges, its skills decayed_heater_shield's | reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1382_Named Shields.txt",
+   "skills_basis": "shield page Skills section",
+   "armory": {
+    "name": "The Server Door, a riot shield",
+    "line": "A server cabinet's door, the cooling holes punched through.",
+    "tier": "named",
+    "kind": "named",
+    "named_of": "decayed_heater_shield",
+    "named": {
+     "champion": true,
+     "finish": "chrome",
+     "only_for": [
+      "fallen_hero_champion"
+     ],
+     "story": "The casino's money lived on its servers. When the money died, the mechanic took the doors for his machines."
+    },
+    "improve": [
+     "melee_defense",
+     "durability"
+    ],
+    "bb": "Named Undead Heater Shield",
+    "draft": true
+   }
+  },
+  {
+   "id": "champ_shield_hatchback",
+   "name": "The Hatchback",
+   "melee_defense": 15,
+   "ranged_defense": 33,
+   "durability": 67,
+   "fatigue": -16,
+   "value": 700,
+   "skills": [
+    {
+     "name": "Knock Back",
+     "ap": 4,
+     "fatigue": 20,
+     "hit_bonus": null,
+     "range": null,
+     "effect": "Knocks a hostile target one tile away (except for when it is rooted, immune, or blocked from behind and sides). The knocked back target will receive Fatigue damage and also HP damage, if it is pushed down several levels of height. Removes Shieldwall, Spearwall and Riposte. Gains +15% chance to hit if you have Shield Expert perk.",
+     "page": "Knock Back (20 fatigue)",
+     "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1130_Knock Back (20 fatigue).txt",
+     "missing": [
+      "hit_bonus (no base chance-to-hit modifier stated on skill page)"
+     ]
+    },
+    {
+     "name": "Shieldwall",
+     "ap": 4,
+     "fatigue": 20,
+     "hit_bonus": null,
+     "range": null,
+     "effect": "Doubles Melee Defense and Ranged Defense shield stats for 1 turn (including the Shield Expert perk bonus). Grants additional +5 Melee Defense and +5 Ranged Defense for each adjacent ally using the Shieldwall.",
+     "page": "Shieldwall (20 fatigue)",
+     "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1780_Shieldwall (20 fatigue).txt",
+     "missing": [
+      "hit_bonus (no base chance-to-hit modifier stated on skill page)"
+     ]
+    }
+   ],
+   "source": "records/BOHEMIA_ARMORY_FIVE_THE_CHAMPIONS_ONE_NAMED_PIECE_12_4_26.md | ARMORY 5 named: Battle Brothers' Named Undead Kite Shield, ranged_defense and durability better at the middle of their ranges, its skills worn_kite_shield's | reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1382_Named Shields.txt",
+   "skills_basis": "shield page Skills section",
+   "armory": {
+    "name": "The Hatchback, a riot shield",
+    "line": "A car's rear hatch, the wiper still on it.",
+    "tier": "named",
+    "kind": "named",
+    "named_of": "worn_kite_shield",
+    "named": {
+     "champion": true,
+     "finish": "blued",
+     "only_for": [
+      "fallen_hero_champion"
+     ],
+     "story": "His machines came out of a dead car plant. The hatch was the last part on the line."
+    },
+    "improve": [
+     "ranged_defense",
+     "durability"
+    ],
+    "bb": "Named Undead Kite Shield",
+    "draft": true
+   }
   }
  ],
  "_counts": {
@@ -4634,9 +4980,9 @@
   "shields": 19
  },
  "_armory": {
-  "body": 16,
-  "head": 16,
-  "shields": 9,
+  "body": 19,
+  "head": 19,
+  "shields": 12,
   "by": "tools/bohemia_armory.py from armory.json (an origin's rows are ORIGINS', kept)",
   "record": "records/BOHEMIA_ARMORY_TWELVE_GUNS_AND_BLADES_AND_NINE_ARMOURS_11_2_26.md"
  },

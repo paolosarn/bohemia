@@ -504,7 +504,7 @@
     if (kind === 'weapon') {
       /* RUN TWO __A_TWO_HANDER_WEARS_ITS_OWN_NAME__ (rule 194): mirrors the market's rule, a two-hander in a class that holds both is a
          'two-hand' one, ranked among its own kind (the object it draws is the same thing, so its icon is unchanged) */
-      if (row.armory) return { id: row.id, kind: 'weapon', name: row.armory.name, named: !!row.armory.named, cls: row['class'], hands: row.hands ? row.hands | 0 : (/^(bow|crossbow|firearm)$/.test(row['class']) ? 2 : 1), draws: row.armory.draws || null };   /* ARMORY 5: a named piece's picture is its plain piece's object (objOf) */   /* ARMORY 3: a named prize is drawn whole, never worn (qualOf) */   /* __THE_ARMORY__ (rule 302): the valley's own piece, its own name and its own drawn object */
+      if (row.armory) return { id: row.id, kind: 'weapon', name: row.armory.name, named: !!row.armory.named, cls: row['class'], hands: row.hands ? row.hands | 0 : (/^(bow|crossbow|firearm)$/.test(row['class']) ? 2 : 1), draws: row.armory.draws || null, finish: (row.armory.named && row.armory.named.finish) || null };   /* ARMORY 5: a named piece's picture is its plain piece's object (objOf) */   /* ARMORY 3: a named prize is drawn whole, never worn (qualOf) */   /* __THE_ARMORY__ (rule 302): the valley's own piece, its own name and its own drawn object */
       var hd = function (x) { return x.hands ? x.hands | 0 : (/^(bow|crossbow|firearm)$/.test(x['class']) ? 2 : 1); }, h = hd(row), rows = (all || [row]).filter(function (x) { return !x.armory; });
       var mixed = rows.some(function (x) { return x['class'] === row['class'] && hd(x) === 1; }) && rows.some(function (x) { return x['class'] === row['class'] && hd(x) === 2; });
       var c = OBJ_CLASS[row['class']] || 'pipe', same = rows.filter(function (x) { return x['class'] === row['class'] && hd(x) === h; }).sort(function (a, b) { return a.value - b.value; });
@@ -517,7 +517,8 @@
     /* RUN TWO __THE_SHOP_SAYS_WHAT_IT_DOES__ (rule 202(d)): every shield, armour and helmet row its own name, the object word still in it
        (records/target/bb/armour_names.json, the market's own file); the bucket when the file is not read */
     var NM = ARMOUR_NAMES && ARMOUR_NAMES[k === 'shield' ? 'shields' : k];
-    return { id: row.id, kind: k, name: (NM && NM[row.id]) || armourName(k, row.durability), dur: row.durability || 0, named: !!(row.armory && row.armory.named) };   /* ARMORY 5: a champion's named coat, helmet or shield is drawn as a named piece (qualOf) */
+    return { id: row.id, kind: k, name: (NM && NM[row.id]) || armourName(k, row.durability), dur: row.durability || 0, named: !!(row.armory && row.armory.named),
+      finish: (row.armory && row.armory.named && row.armory.named.finish) || null, feats: (row.armory && row.armory.feats) || null };   /* ARMORY 6: its own finish and feats (finishIcon) */   /* ARMORY 5: a champion's named coat, helmet or shield is drawn as a named piece (qualOf) */
   }
   var OBJECTS = ['pistol', 'shotgun', 'rifle', 'pipe', 'sledge', 'bottles', 'machete', 'fire axe', 'rebar spear', 'cleaver', 'chain', 'pole hook', 'compound bow',
     'work jacket', 'padded vest', 'plate carrier', 'full riot armour', 'rag hood', 'hard hat', 'riot helmet', 'full riot helm', 'car door', 'riot shield',
@@ -555,13 +556,38 @@
   var MAT = { steel: [154, 163, 168], dsteel: [92, 98, 104], rust: [150, 78, 38], wood: [134, 92, 52], red: [176, 46, 32], yellow: [214, 168, 40],
     black: [44, 42, 40], olive: [96, 104, 60], khaki: [150, 130, 88], glass: [128, 170, 186], tape: [206, 188, 140], rag: [214, 206, 186],
     leather: [96, 60, 36], green: [70, 120, 70], flame: [240, 140, 40], white: [236, 232, 222], brass: [190, 150, 70] };
+  /* ARMORY 6 (12/5; ARMORY 5's NEXT (2), rule 499(h): Battle Brothers draws every named piece its own icon): A NAMED PIECE'S OWN ICON. It
+     is its plain piece (objOf) in its OWN FINISH, the one it wears in his hand (armory.json named.finish, the fight's ours.armory_finish:
+     brass, chrome, blued, bone, blood, black): a weapon's metal takes the finish; an armour, a helmet or a shield its shell (the most-used
+     colour of its plain cut, never its glass) and its metal. A named helmet or coat carries its feats as the wear sheet draws them on the man
+     (armour_looks.json: a spike on top, a mail curtain under the brim, closed mail over the face). The bosses' prizes are cut by hand
+     ('the ...' objects) and keep their own brass. */
+  var FINISH_MAT = { brass: ['brass', 'dbrass'], chrome: ['chrome', 'steel'], blued: ['blued', 'dblued'], bone: ['bone', 'dbone'], blood: ['blood', 'dblood'], black: ['matte', 'black'] };
+  MAT.dbrass = [128, 96, 40]; MAT.chrome = [214, 220, 226]; MAT.blued = [72, 96, 138]; MAT.dblued = [40, 54, 82]; MAT.bone = [218, 206, 176];
+  MAT.dbone = [160, 146, 114]; MAT.blood = [128, 42, 30]; MAT.dblood = [78, 24, 20]; MAT.matte = [62, 60, 58];
+  function finishIcon(G, N, obj, item, put, rect, get) {
+    var F = FINISH_MAT[item.finish]; if (!F || /^the /.test(obj)) return;
+    var i, shell = null;
+    if (item.kind !== 'weapon') { var n = {}; G.forEach(function (m) { if (m && !(item.kind === 'shield' ? /white|rag|tape|flame/ : /glass|white|rag|tape|flame/).test(m)) n[m] = (n[m] || 0) + 1; });   /* a named shield is its own metal through, never a riot shield's clear glass */
+      shell = Object.keys(n).sort(function (a, b) { return n[b] - n[a]; })[0] || null; }
+    for (i = 0; i < G.length; i++) { var m = G[i]; if (!m) continue;
+      if (m === 'steel' || m === shell) G[i] = F[0]; else if (m === 'dsteel' || m === 'brass') G[i] = F[1]; }
+    var ft = item.feats || [], top = -1, bot = -1, l = N, r = -1;
+    for (i = 0; i < G.length; i++) if (G[i]) { var x = i % N, y = (i / N) | 0; if (top < 0) top = y; bot = y; l = Math.min(l, x); r = Math.max(r, x); }
+    if (top < 0) return;
+    var mid = Math.round((l + r) / 2);
+    if (ft.indexOf('spike') >= 0 && item.kind === 'head') { for (i = 1; i <= 3; i++) put(mid, top - i, F[i === 3 ? 0 : 1]); put(mid - 1, top - 1, F[1]); put(mid + 1, top - 1, F[1]); }
+    if (ft.indexOf('chain') >= 0) { for (x = l + 1; x < r; x++) for (y = bot + 1; y <= Math.min(N - 2, bot + 2); y++) if ((x + y) % 2 === 0) put(x, y, 'steel'); else put(x, y, 'dsteel'); }
+    if (ft.indexOf('horns') >= 0 && item.kind === 'head') { var hy = top + 3; for (i = 0; i < 4; i++) { put(l - 1 - (i >> 1), hy - i, F[i === 3 ? 0 : 1]); put(r + 1 + (i >> 1), hy - i, F[i === 3 ? 0 : 1]); } }   /* a bull's horns, out and up */
+    if (ft.indexOf('chain_closed') >= 0 && item.kind === 'head') { for (i = 0; i < G.length; i++) if (G[i] === 'glass') G[i] = ((i % N) + ((i / N) | 0)) % 2 ? 'steel' : 'dsteel'; }
+  }
   var ICON_CACHE = {};
   /* RULE 397 (UI 8, 11/6): every icon carries the piece's own id (data-id), so a tap on it anywhere can open its card
      (slices/bohemia_ui_weapon_card.js reads it); the screens that set it themselves keep doing so */
   function itemIcon(item, cssPx) { var c = itemIcon0(item, cssPx); try { if (item && item.id && c && c.dataset && !c.dataset.id) c.dataset.id = item.id; } catch (e) {} return c; }
   function itemIcon0(item, cssPx) {
     cssPx = cssPx || 44;
-    var key = item.id + '|' + item.name + '|' + cssPx + '|' + objOf(item) + '|' + qualOf(item);   /* ARMORY 5: the object and the wear drawn are the key (a piece first drawn without its grip was kept as a pipe) */
+    var key = item.id + '|' + item.name + '|' + cssPx + '|' + objOf(item) + '|' + qualOf(item) + '|' + (item.finish || '') + '|' + (item.feats || []).join('+');   /* ARMORY 6: a named piece's finish and feats are its own icon */   /* ARMORY 5: the object and the wear drawn are the key (a piece first drawn without its grip was kept as a pipe) */
     if (ICON_CACHE[key]) { var cc = document.createElement('canvas'); cc.width = ICON_CACHE[key].width; cc.height = ICON_CACHE[key].height; cc.getContext('2d').drawImage(ICON_CACHE[key], 0, 0);
       cc.dataset.obj = ICON_CACHE[key].dataset.obj; cc.dataset.q = ICON_CACHE[key].dataset.q; styleIcon(cc, cssPx); return cc; }
     var N = 22, G = [], i, j;
@@ -669,6 +695,7 @@
       case 'halberd': line(2, 20, 12, 10, 'dsteel', 2); for (i = 0; i < 3; i++) put(4 + i * 3, 18 - i * 3, 'black'); ell(15, 6, 4.6, 4.6, 'red'); rect(11, 6, 9, 1, 'white'); rect(11, 6, 1, 1, 'red'); put(15, 6, 'white'); break;
       case 'riot shield': rect(5, 2, 12, 18, 'glass'); rect(5, 8, 12, 2, 'white'); rect(5, 2, 12, 1, 'black'); rect(5, 19, 12, 1, 'black'); rect(10, 12, 2, 4, 'black'); break;
     }
+    if (item.named && item.finish) finishIcon(G, N, obj, item, put, rect, get);   /* ARMORY 6: a named piece is its plain piece in its own finish */
     /* THIS ITEM: tape where it wraps, rust where it took, a chip, a scratch; the quality decides how much */
     var filled = []; for (i = 0; i < N * N; i++) if (G[i]) filled.push(i);
     var metal = filled.filter(function (k) { return /steel|red|yellow/.test(G[k]); });
