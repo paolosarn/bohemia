@@ -923,3 +923,7 @@ Status: SHIPPED (on main and live), RUNNING (a lane is on it now), QUEUED (on a 
 | 896 | A melee-only team kills one person at a time together, as much as they can, depending on how quickly they can get there | 516(a) | COMBAT next round | SENT 12/5 |
 | 897 | Kill the strongest leader before he does lots of damage over time | 516(b) | COMBAT next round | SENT 12/5 |
 | 898 | What research have you done for the auto combat? It's far from perfect | 516(c)(d): answered (rule 201's brain of 10/25, Lanchester's square law, the lessons of 182); measure in his fights, Battle Brothers' AI first | the coordinator; COMBAT | SENT 12/5 |
+| 899 | In Battle Brothers you don't see -12: a good weapon and good armour drop even the strongest enemies in 4 or 5 hits; why is our damage like this against the health and armour? I see -6, -12 | 517(a)(d) | COMBAT next round, FIGHT SCREEN, BESTIARY, ARMORY | SENT 12/5 |
+| 900 | Getting hit feels like a truck, which rewards levelling melee and ranged defence | 517(b) | COMBAT next round, TUNING's table | SENT 12/5 |
+| 901 | That makes fights longer than they need to be and I hate that | 517(c) | COMBAT next round | SENT 12/5 |
+| 902 | Do you need help with the research on how Battle Brothers' combat really works? Numbers online don't give the feel; it's not feeling right | 517(f): answered: the formula and the weapons are already BB's, so the lane measures where ours drifts; his feel is the target | the coordinator; COMBAT | SENT 12/5 |
