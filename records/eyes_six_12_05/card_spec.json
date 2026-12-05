@@ -19,20 +19,20 @@
    "T10"
   ],
   "laptop": [
-   1527,
-   1558,
-   1679,
-   1796,
-   1808,
-   1833,
-   1824,
-   1795,
-   1826,
-   1889,
-   1806,
-   1829,
-   1822,
-   1825
+   1226,
+   1358,
+   1352,
+   1336,
+   1306,
+   1312,
+   1275,
+   1381,
+   1445,
+   1484,
+   1440,
+   1442,
+   1399,
+   1418
   ],
   "phone": [
    1423,
@@ -73,15 +73,15 @@
    "green"
   ],
   [
-   "RED: the whole tab, cheap laptop 1.5-1.9 GB, phone 1.4-1.8",
+   "RED: the tab, cheap laptop 1.2-1.5 GB (12/5t), phone 1.4-1.8",
    "red"
   ],
   [
-   "AMBER: what the fleet's check counts",
+   "AMBER: what the fleet's check used to count",
    "amber"
   ],
   [
-   "5 to 18% lighter this round; still about 4x over",
+   "21% lighter on 12/5t and flat; still about 3.7x over",
    "dim"
   ]
  ],
@@ -259,5 +259,5 @@
    ]
   }
  ],
- "foot": "draft:true  EYES 6, main through 12/5s"
+ "foot": "draft:true  EYES 6, main through 12/5t"
 }

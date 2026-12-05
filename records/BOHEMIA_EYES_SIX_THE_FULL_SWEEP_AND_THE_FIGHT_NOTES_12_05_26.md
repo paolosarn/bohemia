@@ -366,3 +366,13 @@ the diff touches).
       shakes about as it did. The settings' switch not walked.
     Row 875 STANDS: the shield wall square still reads '4' (YOU, DESI, Malachi). THE LONG CLICK (d) and the still caravan (b): COMBAT TEN,
     not landed.
+- 12/5t THE CHEAP LAPTOP BREATHES (PLUMBER 16, b3edb1c6f), rows 868 and 870: WALKED the hour it landed on the cheap laptop:
+    THE TAB (his path, EYES_PART=path):   f1    f2    t1    t2    t3    t4    t5    f3    f4    t6    t7    t8    t9    t10   most
+      12/5p (before)                     1527  1558  1679  1796  1808  1833  1824  1795  1826  1889  1806  1829  1822  1825  1889
+      12/5t (now)                        1226  1358  1352  1336  1306  1312  1275  1381  1445  1484  1440  1442  1399  1418  1484
+  SEEN: 21% lighter at its most, FLAT over the towns (the first five 1352 -> 1275); the tab is now read the operating system's way by the
+  fleet's own count (tools/bohemia_iphone_count.js tabMem). Row 868: the count is FIXED; THE BUDGET STILL FAILS, about 3.7 times the 400.
+    THE FRAMES (EYES 4's laptop fight walk): the job tapped (crossing the map) 6.3 -> 6.7 fps; back on the map after a fight 7.8 -> 4.6; a
+  finger on the next town's plate 5.2 -> 8.4; the camp's HEAL 4.1 -> 9.6; AUTO 29 -> 42.3. From this seat crossing the map is still 6 to 8
+  frames a second (this box paints the GPU's work in software: a floor, not his laptop's number): ROW 870 STANDS here; PLUMBER 16's own
+  read of the repaint loop is the other half.

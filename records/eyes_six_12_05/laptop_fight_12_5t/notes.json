@@ -1,0 +1,149 @@
+{
+ "door": {
+  "title": 10.112,
+  "front": 17.295,
+  "firstTown": 34.879
+ },
+ "start": {
+  "town": "Anarchists",
+  "at": [
+   50,
+   8
+  ],
+  "day": 1,
+  "min": 360,
+  "bat": null,
+  "men": 3,
+  "held": [],
+  "renown": {
+   "score": 0,
+   "band": {
+    "word": "NOBODY",
+    "at": 0,
+    "next": {
+     "at": 250,
+     "word": "SEEN AROUND"
+    }
+   }
+  },
+  "bar": null
+ },
+ "fights": [
+  {
+   "label": "to the job",
+   "bell": {
+    "them": 2,
+    "mine": 3,
+    "kinds": {
+     "coyote": 2
+    }
+   },
+   "secs": 16.9,
+   "auto": {
+    "autoButton": "",
+    "result": {
+     "over": true,
+     "result": "won",
+     "theirsLeft": 1,
+     "mineUp": 3
+    }
+   }
+  },
+  {
+   "label": "to Church",
+   "bell": {
+    "them": 1,
+    "mine": 3,
+    "kinds": {
+     "coyote": 1
+    }
+   },
+   "secs": 5.6,
+   "auto": {
+    "autoButton": "",
+    "result": {
+     "over": true,
+     "result": "won",
+     "theirsLeft": 0,
+     "mineUp": 3
+    }
+   }
+  }
+ ],
+ "toTheJob": {
+  "stopped": true,
+  "seen": [
+   "meet",
+   {
+    "fight": {
+     "them": 2,
+     "mine": 3,
+     "kinds": {
+      "coyote": 2
+     }
+    }
+   }
+  ]
+ },
+ "afterJob": {
+  "town": null,
+  "at": [
+   59,
+   9
+  ],
+  "day": 1,
+  "min": 473,
+  "bat": null,
+  "men": 3,
+  "held": [
+   {
+    "id": "jb-hunt-coyotes",
+    "title": "Run the coyotes off the chicken pens",
+    "kind": "hunt-kind",
+    "skulls": 1,
+    "crew": 3,
+    "pay": 98
+   }
+  ],
+  "renown": {
+   "score": 5,
+   "band": {
+    "word": "NOBODY",
+    "at": 0,
+    "next": {
+     "at": 250,
+     "word": "SEEN AROUND"
+    }
+   }
+  },
+  "bar": null
+ },
+ "toNext": {
+  "stopped": true,
+  "seen": [
+   "meet",
+   {
+    "fight": {
+     "them": 1,
+     "mine": 3,
+     "kinds": {
+      "coyote": 1
+     }
+    }
+   }
+  ]
+ },
+ "perksOffered": [
+  [
+   "READS YOU +10% to hit per miss, and his next blow at that man costs 1 AP less. Resets on a hit.",
+   "LEAVES A MARK Injures with 33% less damage. The wound fits: a shooter's arm, a runner's leg.",
+   "BUILT LIKE A DOOR +25% hitpoints. Fewer bad injuries. Nothing shoves him off his tile.",
+   "ALLEY CAT Once a fight, live through a killing hit with 11-15 hitpoints, +15 defense, nerve and speed.",
+   "CARGO POCKETS +2 bag slots. Bag items add no fatigue (except two-handers).",
+   "KNOWS THE BLOCK Rough ground costs 1 less AP a tile (never under 2). Climbing costs no extra AP.",
+   "FIRST OUT THE DOOR New move (1 AP, 20 fatigue): go first next round.",
+   "CATCH YOUR BREATH New move (9 AP): rest a turn and lose half your fatigue.",
+   "STREET SCHOOL +20% XP from fights. At level 11: one free perk point."
+  ]
+ ]
+}

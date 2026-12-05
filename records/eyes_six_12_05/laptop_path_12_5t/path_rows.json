@@ -1,0 +1,454 @@
+{
+ "plan": "ffTTTTTffTTTTT",
+ "rows": [
+  {
+   "kind": "fight",
+   "k": 1,
+   "crashed": 0,
+   "loads": 0,
+   "heap": 129,
+   "docs": 20,
+   "pages": 5,
+   "iphoneMost": 405,
+   "canvasMost": 201,
+   "proc": {
+    "ren": 1239,
+    "gpu": 133
+   },
+   "rawAll": 169
+  },
+  {
+   "kind": "fight",
+   "k": 2,
+   "crashed": 0,
+   "loads": 0,
+   "heap": 134,
+   "docs": 23,
+   "pages": 7,
+   "iphoneMost": 416,
+   "canvasMost": 211,
+   "proc": {
+    "ren": 1372,
+    "gpu": 139
+   },
+   "rawAll": 178
+  },
+  {
+   "kind": "town",
+   "k": 1,
+   "town": "Caravans",
+   "crashed": 0,
+   "loads": 0,
+   "heap": 125,
+   "docs": 22,
+   "pages": 7,
+   "iphoneMost": 344,
+   "canvasMost": 133,
+   "proc": {
+    "ren": 1365,
+    "gpu": 162
+   },
+   "rawAll": 185
+  },
+  {
+   "kind": "town",
+   "k": 2,
+   "town": "Volunteers",
+   "crashed": 0,
+   "loads": 0,
+   "heap": 113,
+   "docs": 20,
+   "pages": 5,
+   "iphoneMost": 287,
+   "canvasMost": 129,
+   "proc": {
+    "ren": 1348,
+    "gpu": 162
+   },
+   "rawAll": 181
+  },
+  {
+   "kind": "town",
+   "k": 3,
+   "town": "Reds",
+   "crashed": 0,
+   "loads": 0,
+   "heap": 113,
+   "docs": 20,
+   "pages": 5,
+   "iphoneMost": 292,
+   "canvasMost": 129,
+   "proc": {
+    "ren": 1319,
+    "gpu": 169
+   },
+   "rawAll": 182
+  },
+  {
+   "kind": "town",
+   "k": 4,
+   "town": "Cartel",
+   "crashed": 0,
+   "loads": 0,
+   "heap": 116,
+   "docs": 18,
+   "pages": 3,
+   "iphoneMost": 319,
+   "canvasMost": 125,
+   "proc": {
+    "ren": 1324,
+    "gpu": 176
+   },
+   "rawAll": 176
+  },
+  {
+   "kind": "town",
+   "k": 5,
+   "town": "Caravans",
+   "crashed": 0,
+   "loads": 0,
+   "heap": 99,
+   "docs": 18,
+   "pages": 3,
+   "iphoneMost": 374,
+   "canvasMost": 125,
+   "proc": {
+    "ren": 1289,
+    "gpu": 170
+   },
+   "rawAll": 177
+  },
+  {
+   "kind": "fight",
+   "k": 3,
+   "crashed": 0,
+   "loads": 0,
+   "heap": 128,
+   "docs": 20,
+   "pages": 5,
+   "iphoneMost": 427,
+   "canvasMost": 221,
+   "proc": {
+    "ren": 1392,
+    "gpu": 144
+   },
+   "rawAll": 193
+  },
+  {
+   "kind": "fight",
+   "k": 4,
+   "crashed": 0,
+   "loads": 0,
+   "heap": 114,
+   "docs": 21,
+   "pages": 5,
+   "iphoneMost": 431,
+   "canvasMost": 226,
+   "proc": {
+    "ren": 1458,
+    "gpu": 141
+   },
+   "rawAll": 195
+  },
+  {
+   "kind": "town",
+   "k": 6,
+   "town": "Volunteers",
+   "crashed": 0,
+   "loads": 0,
+   "heap": 132,
+   "docs": 21,
+   "pages": 5,
+   "iphoneMost": 298,
+   "canvasMost": 139,
+   "proc": {
+    "ren": 1497,
+    "gpu": 163
+   },
+   "rawAll": 192
+  },
+  {
+   "kind": "town",
+   "k": 7,
+   "town": "Reds",
+   "crashed": 0,
+   "loads": 0,
+   "heap": 119,
+   "docs": 21,
+   "pages": 5,
+   "iphoneMost": 316,
+   "canvasMost": 139,
+   "proc": {
+    "ren": 1453,
+    "gpu": 169
+   },
+   "rawAll": 193
+  },
+  {
+   "kind": "town",
+   "k": 8,
+   "town": "Cartel",
+   "crashed": 0,
+   "loads": 0,
+   "heap": 134,
+   "docs": 21,
+   "pages": 5,
+   "iphoneMost": 336,
+   "canvasMost": 140,
+   "proc": {
+    "ren": 1455,
+    "gpu": 173
+   },
+   "rawAll": 193
+  },
+  {
+   "kind": "town",
+   "k": 9,
+   "town": "Caravans",
+   "crashed": 0,
+   "loads": 0,
+   "heap": 135,
+   "docs": 21,
+   "pages": 5,
+   "iphoneMost": 391,
+   "canvasMost": 140,
+   "proc": {
+    "ren": 1412,
+    "gpu": 166
+   },
+   "rawAll": 194
+  },
+  {
+   "kind": "town",
+   "k": 10,
+   "town": "Volunteers",
+   "crashed": 0,
+   "loads": 0,
+   "heap": 120,
+   "docs": 21,
+   "pages": 5,
+   "iphoneMost": 300,
+   "canvasMost": 137,
+   "proc": {
+    "ren": 1430,
+    "gpu": 171
+   },
+   "rawAll": 194
+  }
+ ],
+ "tab": [
+  {
+   "kind": "fight",
+   "k": 1,
+   "secs": 67,
+   "tab": {
+    "renderer": 1161,
+    "gpu": 65,
+    "browser": 102,
+    "other": 99,
+    "n": 5,
+    "tab": 1226,
+    "all": 1427
+   },
+   "heapTop": 242
+  },
+  {
+   "kind": "fight",
+   "k": 2,
+   "secs": 80,
+   "tab": {
+    "renderer": 1291,
+    "gpu": 67,
+    "browser": 127,
+    "other": 99,
+    "n": 5,
+    "tab": 1358,
+    "all": 1584
+   },
+   "heapTop": 242
+  },
+  {
+   "kind": "town",
+   "k": 1,
+   "secs": 86,
+   "tab": {
+    "renderer": 1272,
+    "gpu": 80,
+    "browser": 143,
+    "other": 99,
+    "n": 5,
+    "tab": 1352,
+    "all": 1594
+   },
+   "heapTop": 242
+  },
+  {
+   "kind": "town",
+   "k": 2,
+   "secs": 91,
+   "tab": {
+    "renderer": 1256,
+    "gpu": 80,
+    "browser": 155,
+    "other": 100,
+    "n": 5,
+    "tab": 1336,
+    "all": 1591
+   },
+   "heapTop": 242
+  },
+  {
+   "kind": "town",
+   "k": 3,
+   "secs": 97,
+   "tab": {
+    "renderer": 1223,
+    "gpu": 83,
+    "browser": 166,
+    "other": 98,
+    "n": 5,
+    "tab": 1306,
+    "all": 1570
+   },
+   "heapTop": 242
+  },
+  {
+   "kind": "town",
+   "k": 4,
+   "secs": 103,
+   "tab": {
+    "renderer": 1225,
+    "gpu": 87,
+    "browser": 181,
+    "other": 94,
+    "n": 5,
+    "tab": 1312,
+    "all": 1587
+   },
+   "heapTop": 242
+  },
+  {
+   "kind": "town",
+   "k": 5,
+   "secs": 108,
+   "tab": {
+    "renderer": 1192,
+    "gpu": 83,
+    "browser": 197,
+    "other": 94,
+    "n": 5,
+    "tab": 1275,
+    "all": 1566
+   },
+   "heapTop": 242
+  },
+  {
+   "kind": "fight",
+   "k": 3,
+   "secs": 122,
+   "tab": {
+    "renderer": 1309,
+    "gpu": 72,
+    "browser": 221,
+    "other": 95,
+    "n": 5,
+    "tab": 1381,
+    "all": 1697
+   },
+   "heapTop": 242
+  },
+  {
+   "kind": "fight",
+   "k": 4,
+   "secs": 135,
+   "tab": {
+    "renderer": 1376,
+    "gpu": 69,
+    "browser": 245,
+    "other": 98,
+    "n": 5,
+    "tab": 1445,
+    "all": 1788
+   },
+   "heapTop": 242
+  },
+  {
+   "kind": "town",
+   "k": 6,
+   "secs": 140,
+   "tab": {
+    "renderer": 1404,
+    "gpu": 80,
+    "browser": 257,
+    "other": 98,
+    "n": 5,
+    "tab": 1484,
+    "all": 1839
+   },
+   "heapTop": 242
+  },
+  {
+   "kind": "town",
+   "k": 7,
+   "secs": 146,
+   "tab": {
+    "renderer": 1356,
+    "gpu": 84,
+    "browser": 270,
+    "other": 98,
+    "n": 5,
+    "tab": 1440,
+    "all": 1808
+   },
+   "heapTop": 242
+  },
+  {
+   "kind": "town",
+   "k": 8,
+   "secs": 151,
+   "tab": {
+    "renderer": 1357,
+    "gpu": 85,
+    "browser": 284,
+    "other": 95,
+    "n": 5,
+    "tab": 1442,
+    "all": 1821
+   },
+   "heapTop": 242
+  },
+  {
+   "kind": "town",
+   "k": 9,
+   "secs": 157,
+   "tab": {
+    "renderer": 1317,
+    "gpu": 82,
+    "browser": 300,
+    "other": 99,
+    "n": 5,
+    "tab": 1399,
+    "all": 1798
+   },
+   "heapTop": 242
+  },
+  {
+   "kind": "town",
+   "k": 10,
+   "secs": 162,
+   "tab": {
+    "renderer": 1333,
+    "gpu": 85,
+    "browser": 312,
+    "other": 99,
+    "n": 5,
+    "tab": 1418,
+    "all": 1829
+   },
+   "heapTop": 242
+  }
+ ],
+ "errs": [],
+ "crashed": 0,
+ "loads": 0
+}

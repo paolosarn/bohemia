@@ -18,12 +18,12 @@ revolver man walks 2 to 3 tiles; at camp each by his piece (12/5b); bands have r
 phone no END ROUND. (d) the far tap walks him, the turn goes on. (e) the phone camera leaves 25 to 32 px of 390 behind their line.
 FIGHT SCREEN 7's 12/5s WALKED (23:10): the phone has END ROUND; the camp off the glass and 97 px behind their line upright (was 25), 207
 sideways, 529 laptop; the laptop's shake 3.2 -> 13.4 px but THE PHONE'S STILL 7.6; TAB still nothing; 875 still '4'.
-NEXT, IN ORDER: (a) COMBAT TEN had NOT landed at 23:15 (rule 515 (b) the still caravan, (d) the long click ends the turn, row 875): walk
+PLUMBER 16's 12/5t WALKED (23:30): the laptop tab 1484 MB at its most (was 1889), flat over towns; crossing the map 6.7 fps from this seat.
+NEXT, IN ORDER: (a) COMBAT TEN had NOT landed at 23:31 (rule 515 (b) the still caravan, (d) the long click ends the turn, row 875): walk
 it the hour it lands: EYES_PART=fight with EYES_STAFF=cook,scout (the camp), EYES_HIRE=1 EYES_ROAD=toll_crew (row 875, the
 wall), EYES_LAPTOP=1 EYES_STRIPPED=1 (the keys: Tab, END ROUND), EYES_SIDE=1 (the sideways camera); read note.camAtFirstTurn, longClick,
 keys, books.kickMaxPx, staffTrack against section 3 of the record; (b) a thrust (a point's swing) heard; the dog breaking loose (12/5b: its man
-struck down; the dog LET GO by hand is SEEN: EYES_BUY=1 EYES_LETGO=1, it died to two coyotes in its first fight); (c) PLUMBER SIXTEEN's answer to 868 and 870: EYES_PART=path (laptop and
-EYES_PROFILE=phone_portrait), where, the laptop fight walk; (d) the company's goal
+struck down; the dog LET GO by hand is SEEN: EYES_BUY=1 EYES_LETGO=1, it died to two coyotes in its first fight); (c) the phone's tab on 12/5t (EYES_PART=path EYES_PROFILE=phone_portrait) and the 400 budget's next step; (d) the company's goal
 picked by a tap (day 2); the road after a wipe (EYES_AFTER=wipe, a loss is luck: run it two or three
 times with EYES_STAFF on the alpha).
 HOW: tools/bohemia_eyes_six_the_sweep.js EYES_PART=fight|stars|audio|kennel|raft (chain with commas: kennel,fight), EYES_STAFF, EYES_HIRE,
