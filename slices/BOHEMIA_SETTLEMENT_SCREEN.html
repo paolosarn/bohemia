@@ -6210,7 +6210,11 @@ function hallBars(c, r){
     B.row(k, {into:e, icon:'none', label:STAT_SHORT[k], n:n, from:mv ? n - mv : null, arrow:false, stars:stars[k] | 0, ceil:B.ceilingOf(who, k, n)});
     e.title = B.say ? B.say(k) : B.NAME[k]; st.appendChild(e); });   /* a held finger names the stat in Battle Brothers' word with his beside it,
      'FATIGUE (STAMINA)' (CHARACTER 6 11/30, rule 499(j); the one table, engine/bohemia_stats.js say) */
-  if(B.starWords) st.dataset.starWords = B.starWords(stars);   /* the sentence the crew screen says, for whoever reads the card whole */
+  if(B.starWords){ st.dataset.starWords = B.starWords(stars);   /* the sentence the crew screen says, for whoever reads the card whole */
+    /* A HELD FINGER ON HIM SAYS HIS STARS WHOLE (CHARACTER 9 12/5; CHARACTER 6's NEXT, rule 499(d)(j), Battle Brothers' hire: you read
+       a recruit's talents before you pay): the sentence rides on the card, never drawn, and UI 9's row joins it to the card's own
+       words (bohemia_ui_no_scroll.js hallRows '.hstarsay'): joined, never replacing them */
+    var ss = c.querySelector('.hstarsay') || c.appendChild(document.createElement('i')); ss.className = 'hstarsay'; ss.hidden = true; ss.textContent = B.starWords(stars); }
   /* his trait's numbers (rule 224(a): 'more icons, more green up arrow, down red arrow, and the only number that matters is by how
      much'): '-5 RES' becomes the resolve icon, the red arrow and 5; the amount lives here once, its part lit on the bar below.
      The words are kept for a screen reader (the line's text is the same as before) */

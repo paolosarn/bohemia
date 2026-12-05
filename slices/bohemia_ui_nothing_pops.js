@@ -490,8 +490,13 @@
   function resolve(S, target, x, y) {
     var w = S.w, pg = S.page, el = target && target.nodeType === 1 ? target : (target && target.parentElement);
     if (!el || (el.closest && el.closest('#bptip,[data-pops-ghost],[data-app="play"],[data-no-tip]'))) return null;   /* PLAY's own hold is its speed slider */
-    var c;
-    if ((c = el.closest('[data-tip]'))) return { head: c.getAttribute('data-tip-head') || '', line: c.getAttribute('data-tip'), how: 'data-tip' };
+    var c, st = el.closest('[data-stat]');
+    /* THE NEAREST ANSWERS (CHARACTER 9 12/5, rule 495(a); CHARACTER 6's 11/30 'a held finger names each stat in both words'): a stat
+       row inside a card that carries its own words (the hall's man, UI 9's data-tip) says ITSELF, its name in both words and what it
+       does; the card's words answer everywhere else on him. MEASURED before on the hall upright: a held finger on any of his eight
+       stats showed his trait's words, never the stat's name */
+    if ((c = el.closest('[data-tip]')) && !(st && st !== c && c.contains(st) && DATA.stats && DATA.stats[st.getAttribute('data-stat')]))
+      return { head: c.getAttribute('data-tip-head') || '', line: c.getAttribute('data-tip'), how: 'data-tip' };
     if ((c = el.closest('[data-stat]'))) { var k = c.getAttribute('data-stat'), line = DATA.stats && DATA.stats[k]; if (line) return { head: up(c.title || k.replace(/_/g, ' ')), line: line, how: 'stat' }; }
     if ((c = el.closest('[data-perk]'))) { var p = DATA.perks && DATA.perks[c.getAttribute('data-perk')]; if (p) return { head: up(p.name), line: p.skin, how: 'perk' }; }
     if ((c = el.closest('[data-trait]'))) { var tr = DATA.traits && DATA.traits[c.getAttribute('data-trait')]; if (tr && (tr.says || tr.line)) return { head: up(tr.name), line: tr.says || tr.line, how: 'trait' }; }

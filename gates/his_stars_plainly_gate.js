@@ -18,12 +18,17 @@
    The hall as the game lays it (the settlement screen, a tap on the hall, UI 9's fit), upright:
    H1 every man's stars are the kit's 7 px star, side by side (one top, x rising), above their stat's number (their bottom at or over
       the number's top), inside their own column, and as many as his talents hold.
-   H2 a held finger names each stat in both words (its title is say()).
+   H2 a held finger names each stat in both words: what the game's own hold shows (slices/bohemia_ui_nothing_pops.js, loaded as the
+      demo loads it) on each of his eight rows is say() and what the stat does, never the card's words (CHARACTER 9 12/5: MEASURED,
+      it showed his trait's words on every stat; the title alone was never what a finger reads).
+   H3 a held finger on the man says his stars whole: the card's own words, then starWords() of his talents (Battle Brothers' hire:
+      a recruit's talents read before you pay).
    Q  THE SQUAD UP CLOSE (a new game's first look at his men; it said 'FAT ** RES * INI *'): a line a starred stat, most stars first,
       the stars and say()'s words (HITPOINTS (health), MELEE DEFENCE, MELEE SKILL (attack)), 11 px or more, no three-letter codes.
    E  nothing thrown.
    --plant: the card's name on every row; the names at 10 px; UI 9's stacked marks put back; the hall's title Battle Brothers' word
-   alone; the close-up's words not from the table: each must turn its leg red.
+   alone; the card's words over the stat's (the nearest not answering); his stars not joined to the card's words; the close-up's
+   words not from the table: each must turn its leg red.
    Run: node gates/his_stars_plainly_gate.js [--plant] */
 'use strict';
 const fs = require('fs'), path = require('path'), http = require('http');
@@ -130,6 +135,8 @@ async function hall(b, plant, L) {
     await p.goto('http://127.0.0.1:' + port + '/slices/BOHEMIA_SETTLEMENT_SCREEN.html', { waitUntil: 'load' });
     await p.waitForFunction(() => window.BohemiaSettlement && BohemiaSettlement.ready() && window.BohemiaRoster, null, { timeout: 30000 });
     await p.addScriptTag({ url: 'bohemia_ui_no_scroll.js' });   /* the game lays the hall with UI 9's fit, as the demo and the alpha load it */
+    await p.addScriptTag({ url: 'bohemia_ui_nothing_pops.js' });   /* the game's held finger, as the demo loads it */
+    await p.waitForFunction(() => window.BohemiaPops && BohemiaPops.data.stats, null, { timeout: 10000 }).catch(() => {});
     await p.evaluate(() => BohemiaSettlement.open({ place: { name: 'BLUE DIAMOND', tier: 'town' }, traits: [], day: 1, batteries: 3000 })); await p.waitForTimeout(500);
     const hx = await p.evaluate(() => BohemiaSettlement.where('hall')); if (hx) await p.touchscreen.tap(hx.x, hx.y);
     await p.waitForFunction(() => document.querySelectorAll('#sheet.on .hire .hstats .bst-row').length >= 8 && /\bns-d1\b/.test(document.getElementById('sheet').className), null, { timeout: 20000 }).catch(() => {});
@@ -140,8 +147,10 @@ async function hall(b, plant, L) {
         const r = R.find(x => x.id === h.dataset.id) || {}, tal = S.talentsOf(r) || [], want = {}; tal.forEach(x => { if (x && x.k) want[x.k] = x.n; });
         const cells = [...h.querySelectorAll('.hstats span.bst-row')].map(c => { const q = c.getBoundingClientRect(), n = c.querySelector('.bst-n'), nq = n ? n.getBoundingClientRect() : null;
           const st = [...c.querySelectorAll('.bst-st .bmstar')].map(s => { const z = s.getBoundingClientRect(); return [z.left, z.top, z.width, z.height, z.right, z.bottom]; });
-          return { k: c.dataset.stat, title: c.title, L: q.left, R: q.right, numTop: nq ? nq.top : null, st: st }; });
-        out.men.push({ name: r.name, want: want, cells: cells });
+          const tip = window.BohemiaPops ? BohemiaPops.tip(document, c, q.left + 4, q.top + 4) : null;
+          return { k: c.dataset.stat, title: c.title, L: q.left, R: q.right, numTop: nq ? nq.top : null, st: st, tip: tip && { how: tip.how, head: tip.head, line: tip.line } }; });
+        const hd = h.querySelector('.hhead') || h, hq = hd.getBoundingClientRect(), ht = window.BohemiaPops ? BohemiaPops.tip(document, hd, hq.left + 4, hq.top + 4) : null;
+        out.men.push({ name: r.name, want: want, cells: cells, onHim: ht && ht.line, words: window.BohemiaStats ? BohemiaStats.starWords(want) : null });
       });
       out.say = {}; BohemiaStats.ORDER.forEach(k => { out.say[k] = BohemiaStats.say(k); });
       return out; });
@@ -157,10 +166,14 @@ async function hall(b, plant, L) {
         if (c.st.some(s => s[0] < c.L - 0.5 || s[4] > c.R + 0.5)) h1.push(m.name + ' ' + c.k + ' stars out of their column');
       }
       if (c.title !== H.say[c.k]) h2.push(m.name + ' ' + c.k + ' title ' + JSON.stringify(c.title));
+      if (!c.tip || c.tip.how !== 'stat' || c.tip.head !== H.say[c.k].toUpperCase() || !c.tip.line) h2.push(m.name + ' ' + c.k + ' a held finger shows ' + JSON.stringify(c.tip));
     }));
+    const h3 = [];
+    H.men.forEach(m => { if (!m.words || !m.onHim || m.onHim.indexOf(m.words) < 0 || m.onHim.indexOf(m.words) !== m.onHim.length - m.words.length) h3.push(m.name + ': ' + JSON.stringify(m.onHim)); });
     const nStars = H.men.reduce((a, m) => a + m.cells.reduce((b2, c) => b2 + c.st.length, 0), 0);
     L.H1 = ok('H1 THE HALL (upright, UI 9\'s fit: ' + H.cls + '): every man\'s stars the kit\'s 7 px star, side by side, above their number, in their column, as many as his talents', H.men.length > 0 && nStars > 0 && !h1.length, H.men.length + ' men, ' + nStars + ' stars; ' + h1.slice(0, 4).join('; '));
-    L.H2 = ok('H2 a held finger names each stat in both words (its title is say())', H.men.length > 0 && !h2.length, h2.slice(0, 3).join('; ') || H.say.fatigue + ', ' + H.say.resolve + ', ' + H.say.initiative);
+    L.H2 = ok('H2 a held finger names each stat in both words (the game\'s own hold on each row: say() and what it does)', H.men.length > 0 && !h2.length, h2.slice(0, 3).join('; ') || H.men[0].cells.slice(0, 2).map(c => c.tip.head + ': ' + c.tip.line).join(' | '));
+    L.H3 = ok('H3 a held finger on the man says his stars whole, after the card\'s own words', H.men.length > 0 && !h3.length, h3.slice(0, 2).join('; ') || H.men[0].onHim);
   } catch (e) { ok('the hall ran', false, e && e.message); }
   await ctx.close();
   L.errs = (L.errs || []).concat(errs.filter(e => !/ResizeObserver/.test(e)));
@@ -207,6 +220,8 @@ const PLANTS = [
   { name: 'the names at 10 px', want: ['L1'], plant: { '/engine/bohemia_stats.js': [['font-size:11px;line-height:11px;font-weight:400;letter-spacing:.4px', 'font-size:10px;line-height:10px;font-weight:400;letter-spacing:.4px']] } },
   { name: 'UI 9\'s stacked marks put back in the hall', want: ['H1'], plant: { '/slices/BOHEMIA_SETTLEMENT_SCREEN.html': [[":not(.ns-d3) .hire .hstats';", ":not(.ns-d3) .hire .hstats-planted-away';"]] } },
   { name: 'the hall\'s title Battle Brothers\' word alone', want: ['H2'], plant: { '/slices/BOHEMIA_SETTLEMENT_SCREEN.html': [['e.title = B.say ? B.say(k) : B.NAME[k];', 'e.title = B.NAME[k];']] } },
+  { name: 'the card\'s words over the stat\'s (the nearest does not answer)', want: ['H2'], plant: { '/slices/bohemia_ui_nothing_pops.js': [['!(st && st !== c && c.contains(st) && DATA.stats', '!(false && DATA.stats']] } },
+  { name: 'his stars not joined to the card\'s words', want: ['H3'], plant: { '/slices/bohemia_ui_no_scroll.js': [["'.htrait > span', '.hstarsay']", "'.htrait > span', '.hstarsay-planted-away']"]] } },
   { name: 'the close-up writes the stat\'s name without the one table', want: ['Q'], plant: { '/slices/bohemia_the_squad_up_close.js': [['B && B.say ? B.say(k) :', 'false ? 0 :']] } },
   { name: 'his words gone from the one table', want: ['S', 'L1'], plant: { '/engine/bohemia_stats.js': [["resolve: 'confidence', initiative: 'speed' };", "resolve: '', initiative: '' };"]] } }
 ];

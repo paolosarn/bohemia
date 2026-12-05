@@ -315,7 +315,7 @@
       var hl = doc.createElement('div'); hl.className = 'ns-hl';
       ['.hrare', '.hceil', '.htrait', '.hgun'].forEach(function (s) { var e = t.querySelector(':scope > ' + s); if (e) hl.appendChild(e); });
       t.insertBefore(hl, hd ? hd.nextSibling : t.firstChild);
-      var tip = []; ['.hwhy', '.hedge', '.hsays', '.htrait > span'].forEach(function (s) { var e = h.querySelector(s); if (e && e.textContent.trim()) tip.push(e.textContent.trim()); });
+      var tip = []; ['.hwhy', '.hedge', '.hsays', '.htrait > span', '.hstarsay'].forEach(   /* .hstarsay: his stars whole (CHARACTER 9 12/5) */function (s) { var e = h.querySelector(s); if (e && e.textContent.trim()) tip.push(e.textContent.trim()); });
       var tl = h.querySelector('.htrait b'); if (tl) tip.unshift(tl.textContent + ':');
       if (tip.length && !h.dataset.tip) h.dataset.tip = tip.join(' ');   /* draft:true: the card's own words, joined */
       var em = h.querySelector(':scope > .act > em'); if (em && !em.__ns) moneyMarks(doc, em);
