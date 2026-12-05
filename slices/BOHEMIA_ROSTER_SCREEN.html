@@ -435,7 +435,7 @@ function dayPassed(n){
 /* what the clinic would charge to halve his days (the settlement's [the clinic] rule, no town's trait here) */
 function clinicPrice(m){ return Math.max(1, Math.round(20 * m.hurt.days * (1 + (m.level - 1) * 0.2) / 10));
 }
-function company(){ return C.company(S.crew.filter(function(m){ return !m.dead && !laid(m); })); }
+function company(){ return C.company(S.crew.filter(function(m){ return !m.dead && !laid(m); }), S.today); }
 function formation(){ return {front:S.front.slice(), back:S.back.slice()}; }
 function saveForm(){ try{ localStorage.setItem(FKEY, JSON.stringify(formation())); }catch(e){} post('formation', {formation:formation()}); handOver(); }
 /* ==== __WHO_YOU_HIRE_FIGHTS__ (RUN TWO [who you hire fights, one crew screen], rule 147(a), Paolo 10/24: 'I hired new people
@@ -461,11 +461,11 @@ function handOver(){
   if(main >= 0 && order.indexOf(main) > 0){ order.splice(order.indexOf(main), 1); order.unshift(main); }   /* YOU are the fight's first man */
   var num = {}; order.forEach(function(ci, k){ num[ci] = k; });
   var at = function(row){ return S[row].map(function(ci){ return ci != null && num[ci] != null ? num[ci] : null; }); };
-  var co = C.company(order.map(function(i){ return S.crew[i]; })), line = {front:at('front'), back:at('back'), origin:S.origin || null, men:co.map(function(m){ return m.name; }),
+  var co = C.company(order.map(function(i){ return S.crew[i]; }), S.today), line = {front:at('front'), back:at('back'), origin:S.origin || null, men:co.map(function(m){ return m.name; }),
     known: S.crew.map(function(m){ return m.name; }),   /* every man this screen knows, the dead and the benched too: the door never adds one back */
     /* a man laid up waits on the bench with the day he can stand again, so the door brings him back that day even if this
        screen is not opened (the map's day, from the door) */
-    bench: S.crew.filter(function(m){ return laid(m) && !m.dead; }).map(function(m){ return {man: C.company([m])[0], until: S.today && m.hurt.day0 != null ? (m.hurt.day0 | 0) + (m.hurt.days | 0) : null}; }),
+    bench: S.crew.filter(function(m){ return laid(m) && !m.dead; }).map(function(m){ return {man: C.company([m], S.today)[0], until: S.today && m.hurt.day0 != null ? (m.hurt.day0 | 0) + (m.hurt.days | 0) : null}; }),
     today: S.today || null};
   try{ localStorage.setItem(HKEY, JSON.stringify(co)); localStorage.setItem(LKEY, JSON.stringify(line)); }catch(e){}
   window.__HANDOVER = {company:co, line:line, n:(window.__HANDOVER ? window.__HANDOVER.n : 0) + 1};
@@ -1036,6 +1036,10 @@ function drawCard(){
   if(m.perks.length){ var pk = document.createElement('div'); pk.className = 'perks'; pk.appendChild(document.createTextNode('PERKS: '));
     m.perks.forEach(function(id){ var w1 = document.createElement('span'); w1.className = 'pk1'; var ic = perkIcon(id, 24); if(ic) w1.appendChild(ic); w1.appendChild(document.createTextNode(C.perkName(id))); pk.appendChild(w1); });
     el.appendChild(pk); }
+  /* PERKS 5 (rule 509(e)(f), the card's D): the parts he carries and the perks each brings, no level point; a part still healing in says its days (the words: engine/bohemia_roster.js implantLines) */
+  if(C.implantLines){ C.implantLines(m, S.today).forEach(function(L){ var ip = document.createElement('div'); ip.className = 'perks implant'; ip.dataset.part = L.part;
+    ip.textContent = L.perks.map(function(k){ return k.name; }).join(', ') + (L.awake ? ': ' + L.perks.map(function(k){ return k.does; }).join(' ') : ' (WAKES IN ' + (L.days_left == null ? '?' : L.days_left) + ' DAYS)');
+    el.appendChild(ip); }); }
 }
 /* what each number does, said when its icon is tapped (draft:true, WORDS owns the voice) */
 var STAT_SAYS = { hp: 'How much he takes before he drops.', fatigue: 'How long he swings and runs before he is spent.', resolve: 'How long he holds when it goes bad.',

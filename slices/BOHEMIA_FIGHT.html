@@ -507,7 +507,9 @@ const DATA_FILES = [
   /* THE NEW ACT-ONE ENEMIES, one file a modder edits (FACTIONS 11/3, rule 302): folded into the tables above by ownEnemies() */
   '../records/target/bb/bohemia_enemies.json',
   /* THE DOG ON HIS BELT (ARMORY 3 11/30, VAMILY rule 499(f)): the hound a man carries and lets go, Battle Brothers' own (bb_all/1033, 2174) */
-  '../records/target/bb/hounds.json'];
+  '../records/target/bb/hounds.json',
+  /* THE PART BRINGS ITS PERK (PERKS 5 12/5, VAMILY rule 509(e)(f)): the implant perks, each part's days, who already wears a part */
+  '../records/target/bb/implant_perks.json'];
 const DB = { read: {} };
 /* THE PAGE AND ITS RULES ARE ONE DEPLOY (COMBAT [the fight is broken live], Paolo 10/26: 'the auto combat started tweaking out on
    me and not working during combat... then I was trying to fight manually and it was tweaking on that too'). MEASURED: the service
@@ -550,6 +552,7 @@ function loadAll() {
       DB.traits = a[20];
       DB.newEnemies = a[21];
       DB.hounds = a[22];
+      DB.implantPerks = a[23];
     })
     /* __THE_ARENA__ (ARENA 2, rule 426(f), ask line 497; Paolo 11/6: 'The arena map is so fucking ugly bro'): the pit's own board,
        a laid board per pool size (tools/bohemia_arena_the_pit_board.py); a pit fight without it stands on the Strip's cut as before */
@@ -681,7 +684,7 @@ const FIGHT = (function () {
   function foes(u) { return S.units.filter(function (v) { return v.side !== u.side && onField(v); }); }
   function friends(u) { return S.units.filter(function (v) { return v.side === u.side && v !== u && onField(v) && !v.decoy; }); }
   function unitAt(x, y) { return S.units.filter(function (u) { return onField(u) && u.x === x && u.y === y; })[0] || null; }
-  function emit(e) { e.round = S.round; S.events.push(e); S.log.push(e); if (e.t === 'over') S.units.forEach(function (v) { if (v.decoy) { v.side = 'prop'; v.fled = true; } }); }   /* the fight over, a cutout is a prop: never his man on any count */
+  function emit(e) { if (e.t === 'over') heartsSettle(e.result); e.round = S.round; S.events.push(e); S.log.push(e); if (e.t === 'over') S.units.forEach(function (v) { if (v.decoy) { v.side = 'prop'; v.fled = true; } }); }   /* the fight over, a cutout is a prop: never his man on any count */
 
   /* ---------------- THE PERKS (rule 48: their fifty, mechanic kept, records/target/bb/perks.json) ----------------
      PK(u, id) is the perk's numbers when the man has it, else null. Every number a perk
@@ -787,12 +790,13 @@ const FIGHT = (function () {
      caps it). A shout instead of a swing; the men he names are the men who know what he did */
   function shoutHears(u) {
     const N = R('ours.perk_the_name_they_whisper');
-    return foes(u).filter(function (f) { return !f.decoy && dist(f, u) <= N.range_tiles && f.resolve !== null && f.resolve !== undefined && f.morale !== 'Fleeing' && !(f.immune && f.immune.indexOf('Morale') >= 0); });
+    return foes(u).filter(function (f) { return !f.decoy && dist(f, u) <= N.range_tiles && f.resolve !== null && f.resolve !== undefined && f.morale !== 'Fleeing' && !(f.immune && f.immune.indexOf('Morale') >= 0) && !deafTo(f, 'shout'); });   /* PERKS 5: SWITCHED OFF */
   }
   function shout(u) {
     const fs = PK(u, 'fearsome'), pen = Math.min(fs.resolve_bonus_cap, (u.resolve || 0) * fs.morale_penalty_pct_of_resolve / 100), heard = shoutHears(u);
     u.shouted = true;
     heard.forEach(function (f) { if (onField(f)) check(f, 'neg', -pen); });
+    foes(u).forEach(function (f) { if (dist(f, u) <= R('ours.perk_the_name_they_whisper').range_tiles && deafTo(f, 'shout')) emit({ t: 'skill', id: f.id, skill: 'switched_off', to: u.id }); });   /* PERKS 5: he never heard it */
     return heard.length;
   }
   /* BOW WORK (Bow Mastery; Battle Brothers' half: a quarter less fatigue, +1 vision, +1 range with a bow, rangeOf and vision). Ours: HIS
@@ -919,6 +923,58 @@ const FIGHT = (function () {
   function hookDoor(a, t) {
     if (!t.shield || t.doorDown || isRanged(a.weapon) || (a.weapon.of || a.weapon).class !== 'axe' || !PK(a, 'axe_mastery') || !R('ours.perk_axe_work').hooks_door) return;
     t.doorDown = true; t.walled = false; emit({ t: 'skill', id: a.id, skill: 'hooks_door', to: t.id });
+  }
+  /* ---- THE PART BRINGS ITS PERK (PERKS 5, 12/5; VAMILY rule 509(e)(f), Paolo 12/3: 'battle brothers has good pers too... were also going
+     to have cyberware shit going on so we can add a perk or 2'; the card perks2-the-implant-perks-12-3's default D). A man of his comes in
+     with the perks of his parts that are awake (engine/bohemia_roster.js implantPerks: no level point, each part's days healed in; the
+     company's 'implants'); a man of theirs whose body wears a part (records/target/bb/implant_perks.json worn_by, CHARACTER's rolls: the
+     heavies' champion's arm) has had it for years. IMP is the one test; each perk is read in the function that owns its move, each felt
+     number its row in ours.json (perk_marches_on_it ... perk_keeps_time). Real tech only (rule 486): what the part does, never chrome ---- */
+  function IMP(u, id) {
+    if (!u) return false;
+    if (Array.isArray(u.implants)) return u.implants.indexOf(id) >= 0;
+    const I = DB.implantPerks, ps = I && u.look ? (I.worn_by.value[u.look] || []) : [];
+    for (let i = 0; i < ps.length; i++) if ((I.parts.value[ps[i]].perks || []).indexOf(id) >= 0) return true;
+    return false;
+  }
+  /* MARCHES ON IT (the powered knee): the knee carries the load, so his armour's class takes no AP off his walk (walkCap); its breath and
+     its initiative stay his. Plate on the man with the knee, and he still walks a light man's tiles */
+  function kneeCarries(u) { return IMP(u, 'marches_on_it') && R('ours.perk_marches_on_it').armour_walk_free; }
+  /* CAUGHT STUMBLE (the powered knee): the knee locks when it feels the stumble, so the charge's and the trample's stagger never takes
+     his turn (the blow lands, the push is BUILT LIKE A DOOR's). ONE TEST for every stagger, the wiki's 'Stun' immunity with it */
+  function staggers(o, by) {
+    if ((o.immune || []).indexOf('Stun') >= 0) return false;
+    if (IMP(o, 'caught_stumble') && R('ours.perk_caught_stumble').never_staggered) { emit({ t: 'skill', id: o.id, skill: 'catches_stumble', to: by ? by.id : o.id }); return false; }
+    return true;
+  }
+  /* STEADY GRIP (the powered arm): the motors hold the gun down, so of a burst's recoil a round (ours.armory_fire) he keeps the row's
+     share; the one recoil every press reads (burstOn, the drone shot, the aim line). The hand opens slowly: a swap costs him more */
+  function recoilOf(a) { const r = AF().burst.recoil_per_round; return IMP(a, 'steady_grip') ? r * R('ours.perk_steady_grip').recoil_kept_pct / 100 : r; }
+  function armSlow(u) { return IMP(u, 'steady_grip') ? R('ours.perk_steady_grip').swap_extra_ap : 0; }
+  /* WON'T LET GO (the powered arm): the whip's disarm rolls as it always did, and when it takes, his hand holds */
+  function holdsOn(t) { return IMP(t, 'wont_let_go') && R('ours.perk_wont_let_go').never_disarmed; }
+  /* SEES THE FLASH (the camera eye: flashes and edges, never faces): at night a gun that fires marks its man (spendRound); while the
+     mark is fresh his side sees him through the eye man who has a line to him, any distance (sideSees) */
+  function flashMark(a) {
+    const F = R('ours.perk_sees_the_flash'); if (!S.night || !isRanged(a.weapon) || (F.guns_only && !isGun(a.weapon))) return;
+    a.flashAt = S.round;
+    const eye = S.units.filter(function (u) { return u.side !== a.side && onField(u) && IMP(u, 'sees_the_flash') && sees(u, a); })[0];
+    if (eye && a.flashSaid !== S.round) { a.flashSaid = S.round; emit({ t: 'skill', id: eye.id, skill: 'sees_flash', to: a.id }); }
+  }
+  function flashSeen(side, t) {
+    if (!S.night || t.side === side || t.flashAt == null || S.round - t.flashAt > R('ours.perk_sees_the_flash').shown_rounds) return false;
+    return S.units.some(function (u) { return u.side === side && onField(u) && IMP(u, 'sees_the_flash') && sees(u, t); });
+  }
+  /* SWITCHED OFF (the cochlear implant): the processor off, he hears nothing: THE NAME THEY WHISPER's shout, COME AT ME and ON ME never
+     reach him, theirs or yours (shoutHears, the taunt's targets, rallyable) */
+  function deafTo(f, what) { return IMP(f, 'switched_off') && !!R('ours.perk_switched_off')['hears_no_' + what]; }
+  /* KEEPS TIME (the pacemaker): struck down, the box keeps his heart, so the fall rolls no death where he falls (fall); the fight ends
+     anything but won and the fall's own roll comes then (heartsSettle, before the end is said) */
+  function heartHeld(t) { return IMP(t, 'keeps_time') && R('ours.perk_keeps_time').no_roll_where_he_falls; }
+  function heartsSettle(result) {
+    if (result === 'won' || !DB.implantPerks || !R('ours.perk_keeps_time').roll_if_the_field_is_lost) return;
+    S.units.forEach(function (v) { if (!v.heartHeld || !v.down || v.dead) return; v.heartHeld = false;
+      if (rng() < deathChance(v) + (v.vestLit ? vestShare(v) : 0)) { v.down = false; v.dead = true; v.longInjury = null; emit({ t: 'dead', id: v.id, by: null, heart: true }); } });
   }
   /* LONE WOLF: nobody of his within its tiles */
   function loneMult(u) {
@@ -1202,6 +1258,7 @@ const FIGHT = (function () {
     if (t.lurking && t.side !== side) {
       if (S.units.some(function (u) { return u.side === side && onField(u) && dist(u, t) <= NEW('lurk').seen_within; })) t.lurking = false; else return false;
     }
+    if (flashSeen(side, t)) return true;   /* PERKS 5: SEES THE FLASH */
     return S.units.some(function (u) { return u.side === side && onField(u) && dist(u, t) <= vision(u, t) && sees(u, t); });
   }
 
@@ -1268,7 +1325,9 @@ const FIGHT = (function () {
       for (let i = 0; i < n; i++) t.bleed.push({ per: cm ? cm.bleed_per_stack_after : W.bleed.per_turn, left: lasts(t, W.bleed.turns), walk: wk });
       t.bleedBy = a.id; emit({ t: 'bleeding', id: t.id, by: a.id, stacks: n });
     }
-    if (W.disarm_pct && t.side !== a.side && onField(t) && !t.disarmed && imm.indexOf('Disarm') < 0 && !t.beast && die() <= W.disarm_pct) { t.disarmed = true; emit({ t: 'disarmed', id: t.id, by: a.id }); }
+    if (W.disarm_pct && t.side !== a.side && onField(t) && !t.disarmed && imm.indexOf('Disarm') < 0 && !t.beast && die() <= W.disarm_pct) {
+      if (holdsOn(t)) emit({ t: 'skill', id: t.id, skill: 'holds_on', to: a.id });   /* PERKS 5: WON'T LET GO, the roll taken, the hand holds */
+      else { t.disarmed = true; emit({ t: 'disarmed', id: t.id, by: a.id }); } }
   }
   /* the bleeding ticks when his own turn closes (Battle Brothers' bleeding): every stack its 5, each stack two turns; a man it
      drops is the whip man's kill. CLEAVER WORK (PERKS 3, rule 509(f), the study's ADD): a stack a CLEAVER WORK man opened bleeds its
@@ -1368,7 +1427,7 @@ const FIGHT = (function () {
     for (let i = 0; i < C.length; i++) if (typeof C[i].below !== 'number' || w < C[i].below) return C[i];
     return C[C.length - 1];
   }
-  function walkCap(u) { return Math.max(0, (u.apTurn || 0) - (u.decoy ? 0 : (weightClass(u).walk_ap || 0))); }
+  function walkCap(u) { return Math.max(0, (u.apTurn || 0) - (u.decoy || kneeCarries(u) ? 0 : (weightClass(u).walk_ap || 0))); }   /* PERKS 5: MARCHES ON IT */
   function walkLeft(u) { return Math.max(0, Math.min(u.ap, walkCap(u) - (u.walked || 0))); }
   /* ==== end __HEAVY_ARMOUR_COSTS_A_TILE__ ==== */
   /* THE BAG (COMBAT [the PC playtest: the fight's part] (4), rule 164 item 15, Paolo 10/24: 'you can't switch weapon... Battle
@@ -1383,7 +1442,7 @@ const FIGHT = (function () {
   function bothHands(w) { const b = w.of || w; return b.hands === 1 + 1 || (b.hands === null || b.hands === undefined) && ['bow', 'crossbow', 'firearm'].indexOf(b.class) >= 0; }
   function bagSlots(u) { const bb = PK(u, 'bags_and_belts'); return R('ap.bag_slots') + (bb ? bb.extra_bag_slots : 0); }
   /* the swap: the library's 4 AP; Quick Hands makes the first one a turn free */
-  function swapCost(u) { const qh = PK(u, 'quick_hands'); return qh && !u.swappedFree ? qh.swap_ap_cost : R('ap.swap_item'); }
+  function swapCost(u) { const qh = PK(u, 'quick_hands'); return (qh && !u.swappedFree ? qh.swap_ap_cost : R('ap.swap_item')) + armSlow(u); }   /* PERKS 5: the arm's hand opens slowly */
   function jobOfWeapon(w) { const b = w.of || w; return ((DB.wlines.rows[b.class] || {}).job) || b.class; }
   /* __EVERY_BEAST_ITS_OWN_WORD__ (COMBAT FOUR 11/26, ask row 743, FOUND BY BESTIARY 2): a racial attack's card word follows what it is
      (weapon_lines.json natural.by_attack: a bite TEETH, a gore HORNS, a headbutt HEAD, a sweep BULK, an uproot CLAWS, the ghost's TOUCH,
@@ -1398,7 +1457,7 @@ const FIGHT = (function () {
     return Object.assign({}, L, { name: m.name, line: m.line === true ? L.line : (typeof m.line === 'string' ? m.line : null), hands: m.hands || 'none' });
   }
   function isShield(r) { return !!r && DB.armor.shields.indexOf(r) >= 0; }
-  function swapCostOf(u, i) { return isShield(u.bag && u.bag[i]) ? R('ap.swap_item') : swapCost(u); }   /* Quick Hands: 'except for shields' */
+  function swapCostOf(u, i) { return isShield(u.bag && u.bag[i]) ? R('ap.swap_item') + armSlow(u) : swapCost(u); }   /* Quick Hands: 'except for shields' */
   /* ==== __NO_AMMO_NO_SHOT__ (COMBAT FOUR 11/22, VAMILY rule 478, Paolo 11/22: 'sometimes in auto combat one of my guys has a pistol in his
      pocket inventory and he's still shooting even though there's no ammo... did you not make sure that when the ammo says zero you
      can't even shoot anymore?'). MEASURED BEFORE: a man of his walked into every fight with every gun full; a pistol reloaded a whole
@@ -1457,7 +1516,7 @@ const FIGHT = (function () {
     else if (reloadSkill(w)) u.loaded = u.loaded && u.rounds > 0;
   }
   /* a shot spends one of what he carries; at none the gun is slung (after the shot is resolved: afterAction) */
-  function spendRound(a) { if (a.rounds != null && isRanged(a.weapon)) { a.rounds = Math.max(0, a.rounds - 1); a.shotsSpent = (a.shotsSpent | 0) + 1; } }
+  function spendRound(a) { if (a.rounds != null && isRanged(a.weapon)) { a.rounds = Math.max(0, a.rounds - 1); a.shotsSpent = (a.shotsSpent | 0) + 1; } flashMark(a); }   /* PERKS 5: SEES THE FLASH */
   /* what he carries for the gun in his hands, for his card (FIGHT SCREEN 3): left of a full load */
   function carried(a) { return a && a.rounds != null ? { left: Math.max(0, a.rounds), of: a.roundsMax } : null; }
   /* WHEN THE FIGHT ENDS (rule 478(c)): what each gun of his has left is kept by his name, then filled from the company's rounds, one a
@@ -1537,10 +1596,11 @@ const FIGHT = (function () {
         if (!roundLeft(a) || !onField(a)) return fired;
         spendOne(a); fired++;
         const o = unitAt(tiles[i].x, tiles[i].y); if (!o || o.side === a.side || o === a) continue;
-        apply(a, o, resolveAttack(a, o, s, Object.assign({}, forced && forced.all, { recoil: A.burst.recoil_per_round * p })), { sweep: o !== t, skill: s.name, burst: p });
+        apply(a, o, resolveAttack(a, o, s, Object.assign({}, forced && forced.all, { recoil: recoilOf(a) * p })), { sweep: o !== t, skill: s.name, burst: p });   /* PERKS 5: STEADY GRIP */
       }
     }
     if (fired) emit({ t: 'skill', id: a.id, skill: 'burst', to: t.id, n: fired + 1 });
+    if (fired && IMP(a, 'steady_grip')) emit({ t: 'skill', id: a.id, skill: 'steady_grip', to: t.id });   /* PERKS 5: the burst kept its aim */
     return fired;
   }
   /* THE DRONES IN THE AIR: an operator gone (dead, down, fled) takes his down with him */
@@ -1601,7 +1661,7 @@ const FIGHT = (function () {
     const w = a.weapon, s = strikeSkill(w), n = Math.max(1, burstOf(w)), ch = droneChance(a, d);
     a.ap -= skillAP(w, s, a); a.fat += skillFat(a, s); if (reloadSkill(w) && !w.mag) a.loaded = false;
     let hit = false, fired = 0;
-    for (let i = 0; i < n && !hit && roundLeft(a); i++) { spendOne(a); fired++; if (die() <= ch - (i ? AF().burst.recoil_per_round * i : 0)) hit = true; }
+    for (let i = 0; i < n && !hit && roundLeft(a); i++) { spendOne(a); fired++; if (die() <= ch - (i ? recoilOf(a) * i : 0)) hit = true; }   /* PERKS 5: STEADY GRIP */
     if (hit) S.drones = S.drones.filter(function (x) { return x !== d; });
     emit({ t: 'skill', id: a.id, skill: hit ? 'drone_down' : 'drone_miss', to: d.to, x: d.x, y: d.y, chance: ch, n: fired, drone: d.id, shot: true });
     afterAction(a); return { hit: hit, chance: ch };
@@ -1739,7 +1799,7 @@ const FIGHT = (function () {
     /* ONE MAN, ONE LOOK (RUN TWO [eyes: one man, one look], 10/19, rule 120(d)): a man the company hands with his look
        (engine/bohemia_roster.js company()) fights in it, so a death or a new order never moves him into another body;
        else the place in this list, as before */
-    return armRounds(dressSpark(c, condApply(c, makeUnit({ injuries: carried, traits: Array.isArray(c.traits) ? c.traits.slice() : [], look: c.look || lk[i % lk.length], id: 'c' + i, side: 'you', name: c.name, sex: (c.sex === 'f' || c.sex === 'm') ? c.sex : null /* __THE_SCREEN_READS_THE_PERSON__ (FIXES 2, ask row 619): who she is, when her row says; never a guess */, main: !!c.main, kind: c.background, job: job, level: lv, perks: perks,
+    return armRounds(dressSpark(c, condApply(c, makeUnit({ injuries: carried, traits: Array.isArray(c.traits) ? c.traits.slice() : [], look: c.look || lk[i % lk.length], implants: Array.isArray(c.implants) ? c.implants.slice() : undefined /* PERKS 5: his awake implant perks (the roster's) */, id: 'c' + i, side: 'you', name: c.name, sex: (c.sex === 'f' || c.sex === 'm') ? c.sex : null /* __THE_SCREEN_READS_THE_PERSON__ (FIXES 2, ask row 619): who she is, when her row says; never a guess */, main: !!c.main, kind: c.background, job: job, level: lv, perks: perks,
       hp: roll('hp'), fatigue: roll('fatigue'), resolve: roll('resolve') + ((c.arenaRank && c.arenaRank.resolve) | 0), arenaSurvive: (c.arenaRank && c.arenaRank.struck_down_survive) || 0 /* __THE_ARENA__: his pit rank, the shell's from records/target/bb/arena.json (bb_all/0132, 0134) */, initiative: roll('initiative'),
       mskill: roll('melee_skill'), rskill: roll('ranged_skill'), mdef: roll('melee_defense'), rdef: roll('ranged_defense'),
       apTurn: R('ap.per_turn'), weapon: w, shield: sh, bodyRow: body, headRow: head, bag: bagFor(c, job), bagKit: !bagHanded(c), bagState: [],
@@ -4645,7 +4705,7 @@ const FIGHT = (function () {
     else if (t.staff) { t.dead = true; emit({ t: 'dead', id: t.id, by: a ? a.id : null, staff: true }); }   /* __THE_STAFF_FIGHT_TOO__ (C7): down means dead, every time */
     else if (t.dog) { t.dead = true; emit({ t: 'dead', id: t.id, by: a ? a.id : null, dog: true }); }   /* __THE_DOG_ON_HIS_BELT__: immune to injuries (bb_all/2174_Wardog), so down is dead, gone for good */
     else if (t.main && !R('ours.main_character_dies')) { t.down = true; emit({ t: 'down', id: t.id }); }
-    else if (rng() < deathChance(t) + (t.vestLit ? vestShare(t) : 0)) { t.dead = true; emit({ t: 'dead', id: t.id, by: a ? a.id : null }); }
+    else if (!heartHeld(t) && rng() < deathChance(t) + (t.vestLit ? vestShare(t) : 0)) { t.dead = true; emit({ t: 'dead', id: t.id, by: a ? a.id : null }); }   /* PERKS 5: KEEPS TIME, no roll where he falls */
     else {
       /* STRUCK DOWN, ALIVE (ours.struck_down_injury): one of the wiki's permanent injuries, each as likely, the part hit not
          mattering, for life; its fresh wound lasts these days as a debuff, never a bench (rule 234, CAMP) */
@@ -4657,6 +4717,7 @@ const FIGHT = (function () {
       t.down = true; t.laidUp = rint(d[0], d[1]);
       t.longInjury = j ? { id: j.id, name: j.name, line: '', scar: true, days: t.laidUp }   /* rule 304(b): the mark is a scar, so it has no penalty line */ : null;
       emit({ t: 'down', id: t.id, days: t.laidUp, injury: j ? j.id : null });
+      if (heartHeld(t)) { t.heartHeld = true; emit({ t: 'skill', id: t.id, skill: 'keeps_time', to: t.id }); }   /* PERKS 5: the field decides (heartsSettle) */
     }
     if (a) { a.kills = (a.kills || 0) + 1; bestFoe(a, t); }
     if (t.side === 'them') experience(t, a);
@@ -5232,7 +5293,7 @@ const FIGHT = (function () {
       if (!onField(o)) return;
       const q = resolveAttack(u, o, s, { bonus: T.hit_bonus }); apply(u, o, q, { skill: 'trample' });
       if (q.hit && onField(o)) {
-        if ((o.immune || []).indexOf('Stun') < 0) { o.stunned = true; emit({ t: 'staggered', id: o.id, by: u.id }); }
+        if (staggers(o, u)) { o.stunned = true; emit({ t: 'staggered', id: o.id, by: u.id }); }   /* PERKS 5: CAUGHT STUMBLE */
         const side = [[L.d[1], -L.d[0]], [-L.d[1], L.d[0]]].map(function (v) { return { x: o.x + v[0], y: o.y + v[1] }; })
           .filter(function (p) { return inBoard(p.x, p.y) && passable(p.x, p.y) && !unitAt(p.x, p.y) && !noRoof(o, p.x, p.y); })[0];
         if (side && pushes(o)) { emit({ t: 'step', id: o.id, fx: o.x, fy: o.y, x: side.x, y: side.y, shoved: true }); o.x = side.x; o.y = side.y; }
@@ -5471,7 +5532,7 @@ const FIGHT = (function () {
     emit({ t: 'step', id: u.id, fx: u.x, fy: u.y, x: end.x, y: end.y }); u.x = end.x; u.y = end.y;
     const q = resolveAttack(u, f, s, { bonus: C.hit_bonus }); apply(u, f, q, { skill: 'charge' });
     if (q.hit && onField(f)) {
-      if ((f.immune || []).indexOf('Stun') < 0) { f.stunned = true; emit({ t: 'staggered', id: f.id, by: u.id }); }
+      if (staggers(f, u)) { f.stunned = true; emit({ t: 'staggered', id: f.id, by: u.id }); }   /* PERKS 5: CAUGHT STUMBLE */
       const p = pushes(f) && pushTile(u, f); if (p) { emit({ t: 'step', id: f.id, fx: f.x, fy: f.y, x: p.x, y: p.y, shoved: true }); f.x = p.x; f.y = p.y; }
     }
     afterAction(u); return true;
@@ -5599,7 +5660,7 @@ const FIGHT = (function () {
       const c = stepCost(a, a.x, a.y, x, y); if (step === null || c < step) step = c;
     });
     const wc = weightClass(a);   /* rule 377: the walk his armour leaves him */
-    return { ap: a.ap, apTurn: a.apTurn, fat: Math.round(a.fat), fatMax: fatMax(a), step: step, walk: walkLeft(a), cls: wc.walk_ap ? wc.name : null };
+    return { ap: a.ap, apTurn: a.apTurn, fat: Math.round(a.fat), fatMax: fatMax(a), step: step, walk: walkLeft(a), cls: wc.walk_ap && !kneeCarries(a) ? wc.name : null };   /* PERKS 5: the knee carries it */
   }
   /* ---------------- THE SEVEN SKILLS A PERK UNLOCKS (rule 48) ----------------
      Each costs what its wiki row says in AP and fatigue, and does what its row says. */
@@ -5616,7 +5677,7 @@ const FIGHT = (function () {
   function skillTargets(u, id) {
     if (id === 'rotation') return friends(u).filter(function (f) { return dist(f, u) === 1 && !f.stunned && f.morale !== 'Fleeing'; })
       .map(function (f) { return { x: f.x, y: f.y, id: f.id }; });
-    if (id === 'taunt') { const n = PK(u, id); return foes(u).filter(function (f) { return dist(f, u) <= n.max_range_tiles && sideSees(u.side, f); })
+    if (id === 'taunt') { const n = PK(u, id); return foes(u).filter(function (f) { return dist(f, u) <= n.max_range_tiles && sideSees(u.side, f) && !deafTo(f, 'taunt'); })   /* PERKS 5: SWITCHED OFF */
       .map(function (f) { return { x: f.x, y: f.y, id: f.id }; }); }
     if (id === 'footwork') return DIRS.map(function (d) { return { x: u.x + d[0], y: u.y + d[1] }; })
       .filter(function (q) { return passable(q.x, q.y) && !unitAt(q.x, q.y) && !squeezes(u.x, u.y, q.x, q.y, u); });
@@ -5644,7 +5705,7 @@ const FIGHT = (function () {
   function rallyable(u) {
     const n = PK(u, 'rally_the_troops'); if (!n) return [];
     const st = STATES();
-    return friends(u).filter(function (f) { return dist(f, u) <= n.range_tiles && st.indexOf(f.morale) >= st.indexOf('Wavering') && !f.atEdge; });
+    return friends(u).filter(function (f) { return dist(f, u) <= n.range_tiles && st.indexOf(f.morale) >= st.indexOf('Wavering') && !f.atEdge && !deafTo(f, 'rally'); });   /* PERKS 5: SWITCHED OFF, your ON ME too */
   }
   function useSkill(u, id, target) {
     if (!canUse(u, id)) return false;
@@ -6850,7 +6911,7 @@ const FIGHT = (function () {
     const kitMan = kitW.length > 1, qhK = PK(u, 'quick_hands');
     const bagShI = u.shield || !u.bag ? -1 : u.bag.findIndex(function (b) { return isShield(b); });
     const bagSh = u.shield ? null : u.shieldBack || (bagShI >= 0 ? u.bag[bagShI] : null);
-    const swapNext = function () { return qhK ? qhK.swap_ap_cost : R('ap.swap_item'); };
+    const swapNext = function () { return (qhK ? qhK.swap_ap_cost : R('ap.swap_item')) + armSlow(u); };   /* PERKS 5: the arm's slow hand */
     const loadedOf = function (x) { if (x === u.weapon) return u.loaded; const i = u.bag ? u.bag.indexOf(x) : -1, st = i >= 0 && u.bagState && u.bagState[i]; return st ? st.loaded !== false : true; };
     const kitFor = function (x, loaded, fat) {
       if (x === u.weapon) return { w: x, ammo: u.ammo, ammoMax: u.ammoMax, loaded: loaded, fat: fat, rounds: u.rounds };
@@ -7408,12 +7469,12 @@ const FIGHT = (function () {
     namedWorn: namedWorn, champPiece: champPiece, wornPiece: wornPiece,   /* ARMORY 5: a champion's one named piece; which piece a man of theirs wore (the spoils) */
     level: level, isRoof: isRoof, storeysAt: storeysAt, reachLevel: reachLevel, rangeUp: rangeUp, openStreet: openStreet, tileKeyAt: tileKeyAt, streetCost: streetCost, goodGround: goodGround, groundSteps: groundSteps, oddsOf: oddsOf, digsIn: digsIn, sidePower: sidePower, dangerOn: dangerOn, canSpark: canSpark, spark: spark, sparkPreview: sparkPreview, vestLive: vestLive, fireAt: fireAt, smokeAt: smokeAt, nothingLeft: nothingLeft, sparkDeath: sparkDeath, climbedNow: climbedNow, climbsOn: climbsOn, climbsUp: climbsUp, blockNameAt: blockNameAt, rowAt: rowAt, rowOf: rowOf, groundSay: groundSay, groundOf: groundOf, isRanged: isRanged, fatMax: fatMax, strikeSkill: strikeSkill, reloadSkill: reloadSkill, byId: byId,
     /* the parts a gate needs to hold one perk against its wiki number */
-    shootDrone: shootDrone, canShootDrone: canShootDrone, droneChance: droneChance, burstOf: burstOf, droneOf: droneOf, sightOf: sightOf, spotted: spotted, onCross: onCross, litFor: litFor, droneTarget: droneTarget,   /* __ARMORY_THREE__ */
+    shootDrone: shootDrone, canShootDrone: canShootDrone, droneChance: droneChance, burstOf: burstOf, recoilOf: recoilOf /* PERKS 5: his own recoil, the aim line's */, droneOf: droneOf, sightOf: sightOf, spotted: spotted, onCross: onCross, litFor: litFor, droneTarget: droneTarget,   /* __ARMORY_THREE__ */
     canUse: canUse, useSkill: useSkill, GEAR_SKILLS: GEAR_SKILLS, wallNums: wallNums, endSpend: endSpend, winded: winded, tooHeavy: tooHeavy, kitFloored: kitFloored, breathFloor: breathFloor, rawFatMax: rawFatMax, skillNums: skillNums, levelFor: levelFor, xpAt: xpAt, zocOn: zocOn, holdsRing: holdsRing, isGun: isGun, isWhip: isWhip, reachOf: reachOf, rangeMax: rangeMax, skillTargets: skillTargets, needsTarget: needsTarget, ACTIVE: ACTIVE, rallyable: rallyable,
     deployMove: deployMove, startFight: startFight, inZone: inZone, /* __THE_DOG_ON_HIS_BELT__ */ fighter: fighter, dogsOut: dogsOut, dogRow: dogRow, dogMoment: dogMoment, menFirst: menFirst, /* __THE_GOOD_TILE__ */ goodTiles: goodTiles, comeAt: comeAt, retreatGuard: retreatGuard, /* __THE_STAFF_PUSH_A_CART__ */ cartFront: cartFront, cartDef: cartDef, staffArms: staffArms, cartTurn: cartTurn, /* __THE_STAFF_FIGHT_TOO__ */ staffZone: staffZone, campPull: campPull, guardsCamp: guardsCamp, staffOut: staffOut, staffTile: function (u) { const G = staffGround(u), mine = friends(u).filter(function (g) { return !g.staff && g.morale !== 'Fleeing'; }); return G ? staffTile(u, u.x, u.y, G, mine, foes(u).filter(function (f) { return f.morale !== 'Fleeing' && !f.decoy; }), staffLineX(mine)) : null; },
     setPull: function (n) { FIGHT_OPTS_PULL = n === null || n === undefined ? null : +n; }, shown: shown, freeze: freeze, thaw: thaw, pieceDef: pieceDef, pieceSrc: pieceSrc, isGraveyard: isGraveyard,
     saveFormation: saveFormation, readFormation: readFormation, forgetFormation: forgetFormation, formationNow: formationNow, FORMATION_KEY: FORMATION_KEY,
-    _t: { /* STAFF 4 (rule 502(d)): the camp's fear of guns, for its gate */ isRanged: isRanged, champNamed: champNamed /* ARMORY 5: a champion's named piece of his own gun, for THE GUNS GROW UP */, staffShotsAt: staffShotsAt, staffGunOf: staffGunOf, cartThreat: cartThreat, dir8Of: dir8Of, reachUp: reachUp, /* STAFF 5: the cart turned to the gun */ neverIdle: neverIdle, reach: reach, nearFoe: nearFoe, actedNow: actedNow, expected: expected, nerve: check /* __EACH_ORIGIN_ITS_OWN__: the morale check, for the origins' gate */, keepsRoof: keepsRoof, holdsRoof: holdsRoof, roofSeen: roofSeen, tightFight: tightFight, bestTurn: bestTurn, inRange: inRange, wornWeight: wornWeight, weightClass: weightClass, walkCap: walkCap, walkLeft: walkLeft, dangerOn: dangerOn, threatReach: threatReach, longChase: longChase, endSpend: endSpend, sparkDanger: sparkDanger, fearsSpark: fearsSpark, sparkHurt: sparkHurt, burnTick: burnTick, byWall: byWall, unitAt: unitAt, hook: hook, hookTarget: hookTarget, hasHook: hasHook, attackAfter: attackAfter, vantage: vantage, chaseRun: chaseRun, worthChase: worthChase, blowWorth: blowWorth, nameFocus: nameFocus, focusOf: focusOf, killOdds: killOdds, deathWorth: deathWorth, threatOf: threatOf, blowsOn: blowsOn, joinFrom: joinFrom, bothHands: bothHands, beginTurn: beginTurn, turnOver: turnOver, moraleCheck: check, rangeMin: rangeMin, rangeLo: rangeLo, pistolShot: pistolShot, dealKit: dealKit, rollShift: rollShift, fall: fall, deathChance: deathChance, cropToParty: cropToParty, ledBy: ledBy, softness: softness, partyFor: partyFor, tierPhase: tierPhase, tierMix: tierMix, bandOf: bandOf, bandFor: bandFor, zoneCols: zoneCols, rowsOf: rowsOf, litAt: litAt, darkAt: darkAt, sees: sees, sightBlock: sightBlock, vision: vision, passable: passable, bestTarget: bestTarget, lineOf: lineOf, huntField: huntField, climb: climb, level: level, arche: arche, PK: PK, rangeOf: rangeOf, onSkill: onSkill, whipLanded: whipLanded, lasts: lasts, nimbleShare: nimbleShare, wornRaw: wornRaw, xpShare: xpShare, readCut: readCut, arcsOver: arcsOver, steadyBy: steadyBy, slips: slips, movable: movable, pushes: pushes, daze: daze, dazedMult: dazedMult, bellRings: bellRings, pickLimb: pickLimb, finish: finish, gapShare: gapShare, pullFree: pullFree, digsDeep: digsDeep, winded: winded, spendBreath: spendBreath, attention: attention, bloodUp: bloodUp, breakGuard: breakGuard, sledgeBreaks: sledgeBreaks, lightRag: lightRag, hookDoor: hookDoor, fireAt: fireAt, injure: injure, fatMax: fatMax, coverDef: coverDef,   /* PERKS 4 */ shieldDef: shieldDef, braced: braced, hitTheDeck: hitTheDeck, flatCut: flatCut, getUp: getUp, keepOut: keepOut, doorCover: doorCover, cutBack: cutBack, riposte: riposte, shakeOff: shakeOff, shoutHears: shoutHears, bleedTick: bleedTick, walkedThisTurn: walkedThisTurn, hides: hides, pushTile: pushTile, experience: experience, hitDamage: hitDamage, stepCost: stepCost, curIni: curIni, gearFat: gearFat, skillAP: skillAP, skillFat: skillFat, apply: apply,
+    _t: { /* STAFF 4 (rule 502(d)): the camp's fear of guns, for its gate */ isRanged: isRanged, /* PERKS 5: THE PART BRINGS ITS PERK, for its gate */ IMP: IMP, kneeCarries: kneeCarries, staggers: staggers, armSlow: armSlow, holdsOn: holdsOn, flashMark: flashMark, flashSeen: flashSeen, deafTo: deafTo, heartHeld: heartHeld, heartsSettle: heartsSettle, shout: shout, sideSees: sideSees, swapCost: swapCost, spendRound: spendRound, rallyable: rallyable, skillTargets: skillTargets, burstOn: burstOn, champNamed: champNamed /* ARMORY 5: a champion's named piece of his own gun, for THE GUNS GROW UP */, staffShotsAt: staffShotsAt, staffGunOf: staffGunOf, cartThreat: cartThreat, dir8Of: dir8Of, reachUp: reachUp, /* STAFF 5: the cart turned to the gun */ neverIdle: neverIdle, reach: reach, nearFoe: nearFoe, actedNow: actedNow, expected: expected, nerve: check /* __EACH_ORIGIN_ITS_OWN__: the morale check, for the origins' gate */, keepsRoof: keepsRoof, holdsRoof: holdsRoof, roofSeen: roofSeen, tightFight: tightFight, bestTurn: bestTurn, inRange: inRange, wornWeight: wornWeight, weightClass: weightClass, walkCap: walkCap, walkLeft: walkLeft, dangerOn: dangerOn, threatReach: threatReach, longChase: longChase, endSpend: endSpend, sparkDanger: sparkDanger, fearsSpark: fearsSpark, sparkHurt: sparkHurt, burnTick: burnTick, byWall: byWall, unitAt: unitAt, hook: hook, hookTarget: hookTarget, hasHook: hasHook, attackAfter: attackAfter, vantage: vantage, chaseRun: chaseRun, worthChase: worthChase, blowWorth: blowWorth, nameFocus: nameFocus, focusOf: focusOf, killOdds: killOdds, deathWorth: deathWorth, threatOf: threatOf, blowsOn: blowsOn, joinFrom: joinFrom, bothHands: bothHands, beginTurn: beginTurn, turnOver: turnOver, moraleCheck: check, rangeMin: rangeMin, rangeLo: rangeLo, pistolShot: pistolShot, dealKit: dealKit, rollShift: rollShift, fall: fall, deathChance: deathChance, cropToParty: cropToParty, ledBy: ledBy, softness: softness, partyFor: partyFor, tierPhase: tierPhase, tierMix: tierMix, bandOf: bandOf, bandFor: bandFor, zoneCols: zoneCols, rowsOf: rowsOf, litAt: litAt, darkAt: darkAt, sees: sees, sightBlock: sightBlock, vision: vision, passable: passable, bestTarget: bestTarget, lineOf: lineOf, huntField: huntField, climb: climb, level: level, arche: arche, PK: PK, rangeOf: rangeOf, onSkill: onSkill, whipLanded: whipLanded, lasts: lasts, nimbleShare: nimbleShare, wornRaw: wornRaw, xpShare: xpShare, readCut: readCut, arcsOver: arcsOver, steadyBy: steadyBy, slips: slips, movable: movable, pushes: pushes, daze: daze, dazedMult: dazedMult, bellRings: bellRings, pickLimb: pickLimb, finish: finish, gapShare: gapShare, pullFree: pullFree, digsDeep: digsDeep, winded: winded, spendBreath: spendBreath, attention: attention, bloodUp: bloodUp, breakGuard: breakGuard, sledgeBreaks: sledgeBreaks, lightRag: lightRag, hookDoor: hookDoor, fireAt: fireAt, injure: injure, fatMax: fatMax, coverDef: coverDef,   /* PERKS 4 */ shieldDef: shieldDef, braced: braced, hitTheDeck: hitTheDeck, flatCut: flatCut, getUp: getUp, keepOut: keepOut, doorCover: doorCover, cutBack: cutBack, riposte: riposte, shakeOff: shakeOff, shoutHears: shoutHears, bleedTick: bleedTick, walkedThisTurn: walkedThisTurn, hides: hides, pushTile: pushTile, experience: experience, hitDamage: hitDamage, stepCost: stepCost, curIni: curIni, gearFat: gearFat, skillAP: skillAP, skillFat: skillFat, apply: apply,
       makeUnit: makeUnit, pickPerks: pickPerks, perksByName: perksByName, perkRow: perkRow, squeezes: squeezes, bleedTick: bleedTick }
   };
 })();
@@ -9469,7 +9530,7 @@ function aimPress(u, t) {
   const bk = FIGHT.blowSkill(u, t), row = FIGHT.shapeOf(bk), n = FIGHT.burstOf(u.weapon), W = (DB.shapes && DB.shapes.aim) || {};
   if (!row && !n) return null;
   const c = FIGHT.preview(u, t).chance, houses = row ? row.count : 1, passes = n ? Math.max(1, Math.round(n / houses)) : 1, tries = [];
-  let rec = 0, lo = 0; try { rec = R('ours.armory_fire').burst.recoil_per_round; lo = R('hit_chance.cap').min; } catch (_e) {}
+  let rec = 0, lo = 0; try { rec = FIGHT.recoilOf(u); lo = R('hit_chance.cap').min; } catch (_e) {}   /* PERKS 5: his own recoil (STEADY GRIP) */
   for (let i = 0; i < passes; i++) tries.push(Math.max(lo, c - rec * i));
   return { W: W, row: row, rounds: n || 1, houses: houses, ring: Math.max(0, houses - 1), passes: passes, foes: row ? FIGHT.shapeFoes(u, t, bk).length : 1,
     tries: tries.map(function (x) { return '<b>' + x + '%</b>'; }).join(', ') };
@@ -10233,6 +10294,13 @@ function startAnimHeard(a) {
     else if (e.t === 'skill' && e.skill === 'digs_deep') { pop(u, 'DIGS DEEP', '#e0b062', false, u.name + ' has no breath left and swings anyway (' + perkName('relentless') + ').'); }
     else if (e.t === 'skill' && e.skill === 'breaks_guard') { const t = FIGHT.byId(e.to); sfx('block', { side: t ? t.side : null }); if (t) pop(t, 'GUARD BROKEN', '#e0b062', false, u.name + ' breaks ' + t.name + "'s guard (" + perkName('hammer_mastery') + ').'); }
     else if (e.t === 'skill' && e.skill === 'lights_the_rag') { sfx('cell_vest'); pop(u, 'LIT', '#f08a3a', false, u.name + "'s bottle breaks and the ground burns (" + perkName('throwing_mastery') + ').'); }
+    /* PERKS 5 (rule 509(e)(f), the card's D): what a part does, said over the man it happens to; the tag is the perk's own name (implant_perks.json). draft:true */
+    else if (e.t === 'skill' && e.skill === 'catches_stumble') { sfx('block', { side: u.side }); pop(u, implantName('caught_stumble'), '#7fd6c4', false, u.name + "'s knee locks: he stays on his feet and keeps his turn."); }
+    else if (e.t === 'skill' && e.skill === 'steady_grip') { pop(u, implantName('steady_grip'), '#7fd6c4', false, u.name + "'s arm holds the gun down: every round where the first went."); }
+    else if (e.t === 'skill' && e.skill === 'holds_on') { sfx('block', { side: u.side }); pop(u, implantName('wont_let_go'), '#7fd6c4', true, nameOf(e.to) + ' pulls. ' + u.name + "'s hand does not open."); }
+    else if (e.t === 'skill' && e.skill === 'sees_flash') { const t = FIGHT.byId(e.to); sfx('power_on', { side: u.side }); if (t) pop(t, implantName('sees_the_flash'), '#7fd6c4', true, u.name + "'s eye catches the flash: " + t.name + ' is out there.'); }
+    else if (e.t === 'skill' && e.skill === 'switched_off') { pop(u, implantName('switched_off'), '#7fd6c4', false, u.name + ' hears none of it. The processor is off.'); }
+    else if (e.t === 'skill' && e.skill === 'keeps_time') { sfx('power_on', { side: u.side }); pop(u, implantName('keeps_time'), '#7fd6c4', true, u.name + " is down. The box keeps his heart. Hold the field."); }
     else if (e.t === 'skill' && e.skill === 'hooks_door') { const t = FIGHT.byId(e.to); sfx('door_drag'); if (t) pop(t, 'DOOR DOWN', '#e0b062', false, u.name + ' hooks ' + t.name + "'s door down till his turn (" + perkName('axe_mastery') + ').'); }
     else if (e.t === 'skill' && e.skill === 'turn') { const t = FIGHT.byId(e.to); sfx('ghost_whisper'); if (t) pop(t, e.held ? 'HOLDS' : 'TURNED', '#b49ce0', !e.held, e.held ? t.name + ' holds.' : u.name + ' turns ' + t.name + '.'); }
     else if (e.t === 'skill' && e.skill === 'turned') { const t = FIGHT.byId(e.to); pop(u, '', '#b49ce0', false, t && t !== u ? u.name + ' hits ' + t.name + '.' : u.name + ' loses his turn.'); }
@@ -14045,6 +14113,8 @@ document.getElementById('drawer').onclick = function () { if (performance.now() 
   UI.drawer = false; UI.wcard = null; UI.sheetSig = null; UI.sheetPerk = null; this.style.display = 'none'; };
 /* our draft name for a Battle Brothers perk (records/target/bb/perk_translation.json) */
 function perkName(id) { const r = DB.perkNames.rows.filter(function (x) { return x.id === id; })[0]; return r ? r.name : id; }
+/* PERKS 5: an implant perk's own name (records/target/bb/implant_perks.json, the one list) */
+function implantName(id) { const r = DB.implantPerks && DB.implantPerks.perks.value.filter(function (x) { return x.id === id; })[0]; return r ? r.name : id; }
 /* ---------------- THE WIPE IS AN EVENT (COMBAT [the loss is understood], rule 143(e), Paolo 10/24: 'when I die it was very hard
    to tell what happened next... if everyone in the party dies or gets down... you're still where you were before you entered
    the battle and it just feels clunky... spawn in the nearest town... a mini side quest, because literally your whole squad

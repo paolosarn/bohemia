@@ -10918,6 +10918,17 @@ GATES = [
      "WAITS ceiling 11 may only go down); N7 Battle Brothers' halves: the sweep bonus on its own skill (AXE Round Swing +5 in the real chance, "
      "MACHETE Split and Swing +10, SLEDGE Shatter +5, CHAIN Thresh +5), BOW WORK a bow's extra tile, POLE WORK 5 AP, ALLEY CAT +15 initiative, "
      "CLEAVER WORK's whip bleed 10 a stack. PLANT (--plant): a perk row nobody reads turns N3 red, a number nobody reads N6 red. About 1 min", False),
+    ('THE PART BRINGS ITS PERK', ['node', 'gates/the_part_brings_its_perk_gate.js'],
+     "PERKS 5 gate 12/5, VAMILY rule 509(e)(f) (Paolo 12/3: 'we can add a perk or 2 to that type shit'; the implant card's default D, built so he "
+     "meets it in play; rule 486 real tech only): P1 records/target/bb/implant_perks.json is the card's D, every part implants.json sells has one "
+     "or two perks, each perk one part; P1b who wears a part is the rolls' own (tools/bohemia_perks5_the_part_brings_its_perk.py check); P2 every "
+     "implant perk is read by IMP in the fight's rules with its ours.json row; P3 the engine: a fitted part wakes after its days, never spends a "
+     "point, a body that wears one has it awake, company() hands the awake ones, the crew screen says the knee carries plate; P4 the fight on his "
+     "phone's profile: MARCHES ON IT (plate costs no walk), CAUGHT STUMBLE (no stagger, both staggers ask), STEADY GRIP (no recoil, a slower "
+     "swap, the aim line reads it), WON'T LET GO (the whip only pulls), SEES THE FLASH (a gun in the dark shows through the eye; a bow, the "
+     "day, no eye: not), SWITCHED OFF (no shout, taunt or ON ME), KEEPS TIME (no roll where he falls; won he lives, lost the roll), theirs "
+     "(the heavies' champion's arm), the company's implants into the man; P5 each said over the man, no page errors. PLANT (--plant): a perk "
+     "nobody's IMP reads, P2 red. About 1 min", False),
     ('FOLLOWERS ARE EARNED', ['node', 'gates/followers_are_earned_gate.js'],
      "STAFF 3 gate 11/30, STAFF 4 11/30, VAMILY rule 499 (his note 3: \"for people to join your retinue, you have to do certain things to unlock "
      "that type of retinue slot\"; 499(h): \"always think about how battle brothers did it and then we add to it\"): E1 every follower carries Battle "

@@ -1,0 +1,130 @@
+{
+ "_about": "PERKS 5 12/5 (rule 509(e)(f)): THE PART BRINGS ITS PERK, the card's D. A part's perks are his once it is fitted and its days have passed since (wakes_after_days), no level point; a part he came with (worn_by: his body already wears it, CHARACTER's rolls) is awake. The engine's BohemiaRoster.implantPerks reads this file; the fight reads 'implants' off the company and worn_by for theirs. Prices and risks: implants.json (ECONOMY THREE). Written by tools/bohemia_perks5_the_part_brings_its_perk.py; do not edit by hand.",
+ "draft": true,
+ "way": {
+  "value": "D",
+  "source": "VAMILY.md rule 509(e)(f) (Paolo 12/3: 'battle brothers has good pers too dont get me wrong. but i feel like were also going to have cyberware shit going on so we can add a perk or 2 to that type shit'); the card perks2-the-implant-perks-12-3's default D (his letter not in; EVERYTHING IS A THUMB: built as the default so he meets it in play, the coordinator's VAMILY 12/5); rule 486 (real tech only, never chrome); records/BOHEMIA_PERKS_FIVE_THE_PART_BRINGS_ITS_PERK_12_5_26.md",
+  "why": "the part's own branch, no point; E (one slot on a row 8) and F (the part sharpens a perk he took) stay on the card until he votes"
+ },
+ "parts": {
+  "value": {
+   "powered_knee": {
+    "perks": [
+     "marches_on_it",
+     "caught_stumble"
+    ],
+    "wakes_after_days": 14,
+    "why": "a socket limb is learned before it is trusted: weeks of walking on it (the card's 'about 2 weeks for a limb')"
+   },
+   "powered_arm": {
+    "perks": [
+     "steady_grip",
+     "wont_let_go"
+    ],
+    "wakes_after_days": 14,
+    "why": "a hand read off the muscles of the stump is trained, weeks of it (the card's 'about 2 weeks for a limb')"
+   },
+   "cochlear": {
+    "perks": [
+     "switched_off"
+    ],
+    "wakes_after_days": 30,
+    "why": "the processor is switched on weeks after the wire goes in, then the sound is learned (the card's 'a month for the ear'; implants.json: 'months to learn it')"
+   },
+   "camera_eye": {
+    "perks": [
+     "sees_the_flash"
+    ],
+    "wakes_after_days": 60,
+    "why": "the camera is switched on after the eye heals and the flashes are learned over months (the card's 'two for the eye')"
+   },
+   "pacemaker": {
+    "perks": [
+     "keeps_time"
+    ],
+    "wakes_after_days": 0,
+    "why": "a pacemaker paces from the day it is in (the card's 'a pacemaker at once')"
+   }
+  },
+  "source": "VAMILY.md rule 509(e)(f) (Paolo 12/3: 'battle brothers has good pers too dont get me wrong. but i feel like were also going to have cyberware shit going on so we can add a perk or 2 to that type shit'); the card perks2-the-implant-perks-12-3's default D (his letter not in; EVERYTHING IS A THUMB: built as the default so he meets it in play, the coordinator's VAMILY 12/5); rule 486 (real tech only, never chrome); records/BOHEMIA_PERKS_FIVE_THE_PART_BRINGS_ITS_PERK_12_5_26.md"
+ },
+ "perks": {
+  "value": [
+   {
+    "id": "marches_on_it",
+    "part": "powered_knee",
+    "name": "MARCHES ON IT",
+    "does": "The knee carries the load: heavy armour costs him no tile of walking.",
+    "real": "a powered knee drives the leg on the step and the stair: the weight on him is the motor's, not his",
+    "source": "implants.json powered_knee: 'he walks and runs on it' (the Power Knee's own job, its charge row)",
+    "changed": "the card said 'walking costs him no breath'; the fight has no breath on a step (rules.json move_fatigue unread, PERKS 2), so that perk would do nothing, the 12/2 bug; the part's own job, the load, is the perk"
+   },
+   {
+    "id": "caught_stumble",
+    "part": "powered_knee",
+    "name": "CAUGHT STUMBLE",
+    "does": "A charge or a trample that lands never knocks him off his feet: he keeps his turn.",
+    "real": "a microprocessor knee locks the moment it senses a stumble",
+    "source": "implants.json powered_knee: 'falls less'",
+    "changed": "the card said 'nothing shoves him or knocks him down'; the shove is BUILT LIKE A DOOR's since PERKS 4, so the knee keeps the knock-down: Battle Brothers' stagger, the charge's and the trample's, which no perk answered"
+   },
+   {
+    "id": "steady_grip",
+    "part": "powered_arm",
+    "name": "STEADY GRIP",
+    "does": "A burst keeps its aim: every round after the first hits as the first. The hand opens slowly: a swap costs 1 AP more.",
+    "real": "motors hold a grip with no tired muscle",
+    "source": "rule 509(e)'s own example: 'an arm that holds the heavy gun steady'"
+   },
+   {
+    "id": "wont_let_go",
+    "part": "powered_arm",
+    "name": "WON'T LET GO",
+    "does": "Nobody takes his weapon: the whip that would rip it out of his hand only pulls.",
+    "real": "a powered hand holds until it is told to open"
+   },
+   {
+    "id": "sees_the_flash",
+    "part": "camera_eye",
+    "name": "SEES THE FLASH",
+    "does": "At night a gun of theirs that fires shows to his whole crew through the next round, if his eye has a line to it.",
+    "real": "the camera eye gives flashes and edges, never faces: a muzzle flash in the dark is the one thing it sees best"
+   },
+   {
+    "id": "switched_off",
+    "part": "cochlear",
+    "name": "SWITCHED OFF",
+    "does": "He fights with the processor off: no shout, no taunt reaches him. Nor your ON ME.",
+    "real": "take the processor off and a cochlear man hears nothing"
+   },
+   {
+    "id": "keeps_time",
+    "part": "pacemaker",
+    "name": "KEEPS TIME",
+    "does": "Struck down, he does not die where he falls: the box keeps his heart. Hold the field and he lives. Lose it and the fall's roll comes then.",
+    "real": "keeps a failing heart in time; the one part that is no upgrade: it saves a man who would die",
+    "source": "implants.json pacemaker: 'the one implant that is no upgrade: it saves a man who would die'",
+    "changed": "the card said 'his death roll is halved': only a number; now where the fight ends decides it"
+   }
+  ],
+  "source": "VAMILY.md rule 509(e)(f) (Paolo 12/3: 'battle brothers has good pers too dont get me wrong. but i feel like were also going to have cyberware shit going on so we can add a perk or 2 to that type shit'); the card perks2-the-implant-perks-12-3's default D (his letter not in; EVERYTHING IS A THUMB: built as the default so he meets it in play, the coordinator's VAMILY 12/5); rule 486 (real tech only, never chrome); records/BOHEMIA_PERKS_FIVE_THE_PART_BRINGS_ITS_PERK_12_5_26.md"
+ },
+ "worn_by": {
+  "value": {
+   "enemy_champion_heavy_1": [
+    "powered_arm"
+   ],
+   "person_rare_5": [
+    "powered_knee"
+   ],
+   "person_town_14": [
+    "powered_knee"
+   ]
+  },
+  "source": "the rolls a person is built from (tools/bohemia_character_implants.py worn(), CHARACTER's one module): a roll id is the look 'person_<id>' (the people roll, the rare roll) or 'enemy_<id>' (the champions' roll)",
+  "not_in_the_game": [
+   "records/character/BOHEMIA_THE_POWERED_ARM_ROLL.json powered_arm_0",
+   "records/character/BOHEMIA_THE_POWERED_ARM_ROLL.json powered_arm_1"
+  ]
+ }
+}

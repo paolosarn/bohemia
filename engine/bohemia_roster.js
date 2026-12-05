@@ -97,9 +97,10 @@
       opts && opts.people === false ? Promise.resolve(null) : j('fight_people/fight_people.json').catch(function () { return null; }),
       j(base + 'rules.json'), j(base + 'perk_translation.json'),
       j(base + 'perks.json').catch(function () { return null; }), j(base + 'armour_names.json').catch(function () { return null; }),   /* __THE_SHOP_SAYS_WHAT_IT_DOES__ */
-      j(base + 'recruit_ceiling.json').catch(function () { return null; })])   /* __THE_BEST_RECRUIT_AT_THE_TOP__ */
+      j(base + 'recruit_ceiling.json').catch(function () { return null; }),   /* __THE_BEST_RECRUIT_AT_THE_TOP__ */
+      j(base + 'implant_perks.json').catch(function () { return null; })])   /* PERKS 5: THE PART BRINGS ITS PERK */
       .then(function (a) { D.ours = a[0]; D.backgrounds = a[1]; D.armor = a[2]; D.weapons = a[3]; D.people = a[4];
-        D.xp = a[5].experience; D.perkRows = a[6].rows; D.rules = a[5]; D.perks = a[7]; D.names = a[8]; D.ceiling = a[9]; return D; });
+        D.xp = a[5].experience; D.perkRows = a[6].rows; D.rules = a[5]; D.perks = a[7]; D.names = a[8]; D.ceiling = a[9]; D.implantPerks = a[10]; return D; });
   }
   function bgRow(id) { var rs = (D.backgrounds && D.backgrounds.rows) || []; for (var i = 0; i < rs.length; i++) if (rs[i].id === id) return rs[i]; return null; }
   function armourName(kind, dur) {
@@ -311,9 +312,41 @@
     }
   };
   function perkName(id) { var r = (D.perkRows || []).filter(function (x) { return x.id === id; })[0]; return r ? r.name : id; }
-  /* what the fight reads: opts.company = [{background, level, perks, marks}] in crew order (marks: the permanent injuries he carries; each adds to his death roll) */
-  function company(crew) { return crew.map(function (m) { var g = m.gear || {}, id = function (it) { return it ? it.id : null; };
-    return { name: m.name, background: m.bgId, level: m.level, look: m.look, perks: (m.perks || []).slice(), marks: m.marks || (m.mark ? [m.mark] : []),
+  /* ==== THE PART BRINGS ITS PERK (PERKS 5, 12/5; VAMILY rule 509(e)(f), Paolo 12/3: 'we can add a perk or 2 to that type shit'; the
+     card perks2-the-implant-perks-12-3's default D, built so he meets it in play). A part fitted is a perk or two, NO LEVEL POINT, each
+     awake once the part's days have passed since it went in (records/target/bb/implant_perks.json parts: wakes_after_days); a part his
+     body already wears when he comes to you (worn_by: CHARACTER's rolls, the old guard's knee) is awake. m.implants = [{id, day}] is
+     what a back room fitted (fitImplant; the map's day). The fight reads the awake perks off company()'s 'implants'. ==== */
+  function IPD() { return D.implantPerks && D.implantPerks.parts ? D.implantPerks : null; }
+  function partsOf(m) {
+    var I = IPD(); if (!I || !m) return [];
+    var out = (Array.isArray(m.implants) ? m.implants : []).filter(function (p) { return p && I.parts.value[p.id]; })
+      .map(function (p) { return { id: p.id, day: p.day == null ? null : p.day | 0 }; });
+    ((I.worn_by.value || {})[m.look] || []).forEach(function (id) { if (!out.some(function (p) { return p.id === id; })) out.push({ id: id, day: null, born: true }); });
+    return out;
+  }
+  /* awake: fitted before he came (no day), or the part's days have passed by the map's day; a fitted part with no day to count by sleeps */
+  function partAwake(p, today) { var P = IPD().parts.value[p.id]; return p.day == null || (today != null && today - p.day >= P.wakes_after_days); }
+  function implantPerks(m, today) {
+    var out = []; partsOf(m).forEach(function (p) { if (partAwake(p, today)) IPD().parts.value[p.id].perks.forEach(function (k) { out.push(k); }); });
+    return out;
+  }
+  function fitImplant(m, id, day) {
+    var I = IPD(); if (!I || !m || !I.parts.value[id] || partsOf(m).some(function (p) { return p.id === id; })) return false;
+    m.implants = (Array.isArray(m.implants) ? m.implants : []).concat([{ id: id, day: day == null ? null : day | 0 }]); return true;
+  }
+  function implantRow(id) { var I = IPD(); return I ? I.perks.value.filter(function (r) { return r.id === id; })[0] || null : null; }
+  /* his card's words, one place: each part he carries, its perks' names and what they do, and the days left on one still healing in */
+  function implantLines(m, today) {
+    return partsOf(m).map(function (p) { var P = IPD().parts.value[p.id], aw = partAwake(p, today);
+      return { part: p.id, awake: aw, days_left: aw || today == null || p.day == null ? null : Math.max(0, P.wakes_after_days - (today - p.day)),
+        perks: P.perks.map(function (k) { var r = implantRow(k) || { name: k, does: '' }; return { id: k, name: r.name, does: r.does }; }) }; });
+  }
+  /* ==== end THE PART BRINGS ITS PERK ==== */
+  /* what the fight reads: opts.company = [{background, level, perks, marks}] in crew order (marks: the permanent injuries he carries; each adds to his death roll);
+     implants: the perks of his parts awake by the map's day (PERKS 5) */
+  function company(crew, today) { return crew.map(function (m) { var g = m.gear || {}, id = function (it) { return it ? it.id : null; };
+    return { name: m.name, background: m.bgId, level: m.level, look: m.look, perks: (m.perks || []).slice(), implants: implantPerks(m, today), marks: m.marks || (m.mark ? [m.mark] : []),
              stats: m.stats ? Object.assign({}, m.stats) : undefined, traits: Array.isArray(m.traits) ? m.traits.slice() : undefined,   /* every man fights as his card says: the stats he chose at each level go to the fight (rule 162(e)); a hire his card's and his trait (RUN TWO 10/24) */
              gear: { main: id(g.main), off: id(g.off), body: id(g.body), head: id(g.head),
                      bag: bagKeys(m.perks).map(function (k) { return id(g[k]); }), belt: id(g.belt) } }; }); }   /* __TWO_BAG_SLOTS__ (RUN TWO 10/25, rule 164 item 15): what he carries in his two bag slots, for COMBAT's switch; belt (CAMP FOUR 12/1, rule 499(f)): the dog on his belt (records/target/bb/hounds.json slot), which the fight lets go and the camp lays by the fire */
@@ -389,7 +422,9 @@
     return { main: id(g.main), off: id(g.off), body: id(g.body), head: id(g.head), bag: bag, belt: id(g.belt) };   /* CAMP FIVE: the dog on his belt */
   }
   /* his numbers with what he wears: {melee_defense, ranged_defense, fatigue, initiative, armour_body, armour_head, from:{...}} */
-  function worn(man) {
+  /* MARCHES ON IT (PERKS 5): the knee carries the load, his class costs him no tile (the fight's walkCap reads the same row) */
+  function kneeCarries(man, today) { var O = D.ours && D.ours.perk_marches_on_it; return !!(O && O.value.armour_walk_free && implantPerks(man, today).indexOf('marches_on_it') >= 0); }
+  function worn(man, today) {
     var st = (man && man.stats) || {}, perks = (man && man.perks) || [], g = gearIds(man && man.gear);
     var w = fightWeapon(g.main), sh = rowOf('shield', g.off), body = rowOf('body', g.body), head = rowOf('head', g.head);
     if (sh && w && handsOfRow(w.of || w) === 2) sh = null;   /* the fight: a two-hander puts the shield on his back */
@@ -403,7 +438,7 @@
     g.bag.forEach(function (id) { var x = fightWeapon(id) || rowOf('shield', id); if (!x || typeof x.fatigue !== 'number') return;
       bagFat += x.fatigue * (bb && handsOfRow(x.of || x) !== 2 ? 0 : hv); });   /* half its weight; Bags and Belts: only a two-hander weighs */
     var md = (st.melee_defense || 0) + (sh ? sh.melee_defense * sx : 0), rd = (st.ranged_defense || 0) + (sh ? sh.ranged_defense * sx : 0);
-    var wc = weightClass(-(br ? worn0 * (1 - br.armor_fatigue_initiative_penalty_reduction_pct / 100) : worn0));   /* rule 377 */
+    var wc = weightClass(-(br ? worn0 * (1 - br.armor_fatigue_initiative_penalty_reduction_pct / 100) : worn0), kneeCarries(man, today));   /* rule 377; PERKS 5: MARCHES ON IT */
     return { weight: wc, melee_defense: Math.round(md), ranged_defense: Math.round(rd), fatigue: Math.max(0, Math.round((st.fatigue || 0) + gearFat + bagFat)),
       initiative: Math.round((st.initiative || 0) + gearFat), armour_body: body ? body.durability : 0, armour_head: head ? head.durability : 0,
       from: { shield: sh ? { melee_defense: Math.round(sh.melee_defense * sx), ranged_defense: Math.round(sh.ranged_defense * sx) } : null, gearFat: Math.round(gearFat), bagFat: Math.round(bagFat) } };
@@ -412,13 +447,14 @@
      categories'): his armour's class from its weight (the body piece and the helmet, added, Brawny's share off: the fight's
      wornWeight), ours.armour_weight (TUNING's); what it costs is AP of WALKING only, so the tiles he walks on flat this turn
      (rules.json ap.per_turn less walk_ap, over ap.move_cost.flat) and how many fewer than walking free. The fight reads the same row. */
-  function weightClass(w) {
+  function weightClass(w, knee) {
     var A = D.ours && D.ours.armour_weight, C = (A && (A.value || A).classes) || [{ id: 'light', name: 'LIGHT', walk_ap: 0 }], c = C[C.length - 1];
     for (var i = 0; i < C.length; i++) if (typeof C[i].below !== 'number' || w < C[i].below) { c = C[i]; break; }
+    if (knee && c.walk_ap) { var kr = implantRow('marches_on_it'); c = Object.assign({}, c, { walk_ap: 0, knee: true, kneeSay: (kr ? kr.name : 'THE KNEE') + ': NO TILE LESS' }); }   /* PERKS 5 */
     var ap = D.rules && D.rules.ap ? D.rules.ap.per_turn.value : 9, flat = D.rules && D.rules.ap ? D.rules.ap.move_cost.flat.value : 2;
     var tiles = Math.floor(Math.max(0, ap - (c.walk_ap || 0)) / flat), free = Math.floor(ap / flat);
     return { id: c.id, name: c.name, walk_ap: c.walk_ap || 0, weight: Math.round(w), tiles: tiles, less: free - tiles,
-      say: c.name + (free - tiles > 0 ? ', ' + (free - tiles === 1 ? 'ONE LESS TILE' : (free - tiles) + ' LESS TILES') : (c.walk_ap ? ', SLOWER ON ROUGH GROUND' : ', WALKS FREE')) };
+      say: c.name + (c.knee ? ', ' + c.kneeSay : free - tiles > 0 ? ', ' + (free - tiles === 1 ? 'ONE LESS TILE' : (free - tiles) + ' LESS TILES') : (c.walk_ap ? ', SLOWER ON ROUGH GROUND' : ', WALKS FREE')) };
   }
   /* the item in its slot on him: what his numbers become, and the one thing that stops it (a two-hander and a shield) */
   function wearing(man, it) {
@@ -431,7 +467,7 @@
     return out;
   }
   /* ==== end __THE_SHOP_SAYS_WHAT_IT_DOES__ ==== */
-  var API = { load: load, ceiling: ceiling, worthOf: worthOf, planFor: planFor, ceilWeight: ceilWeight, rankIn: rankIn, levelUp: levelUp, armOf: armOf, nameFor: nameFor, MEN_FOR: MEN_FOR, worn: worn, wearing: wearing, weightClass: weightClass, fightWeapon: fightWeapon, rowOf: rowOf, ownName: ownName, armLine: armLine, xpFor: xpFor, levelOf: levelOf, grant: grant, raise: raise, STAT_KEY: STAT_KEY, perkChoices: perkChoices, takePerk: takePerk, perkName: perkName, company: company, bagKeys: bagKeys, data: D, STATS: STATS, STAT_NAME: STAT_NAME, manOf: manOf, startingCrew: startingCrew, itemOf: itemOf,
+  var API = { load: load, ceiling: ceiling, worthOf: worthOf, planFor: planFor, ceilWeight: ceilWeight, rankIn: rankIn, levelUp: levelUp, armOf: armOf, nameFor: nameFor, MEN_FOR: MEN_FOR, worn: worn, wearing: wearing, weightClass: weightClass, fightWeapon: fightWeapon, rowOf: rowOf, ownName: ownName, armLine: armLine, xpFor: xpFor, levelOf: levelOf, grant: grant, raise: raise, STAT_KEY: STAT_KEY, perkChoices: perkChoices, takePerk: takePerk, perkName: perkName, company: company, bagKeys: bagKeys, implantPerks: implantPerks, implantLines: implantLines, fitImplant: fitImplant, partsOf: partsOf, data: D, STATS: STATS, STAT_NAME: STAT_NAME, manOf: manOf, startingCrew: startingCrew, itemOf: itemOf,
     PAIN_POOL: PAIN_POOL, bgName: bgName, classWord: classWord, weaponName: weaponName, slotFor: slotFor, sheetSrc: sheetSrc, handsOf: handsOf, twoHanded: twoHanded, FRAME: 112, FACE: { x: 1568, y: 0, s: 64 }, SLOTS_PER_ROW: 9 };
   root.BohemiaRoster = API;
 })(typeof window !== 'undefined' ? window : this);
