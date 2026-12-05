@@ -1,3 +1,34 @@
+HOME BASE 8 (12/5 UTC): LATEST -- BUILD 12/5j - WHAT A SPOT GIVES, BUILT (f7a071519), NOT YET SEEN (HOME BASE 7's NEXT (1), (2), (5);
+rules 492(a), 497(c), 480(c), 495, 512). VOTE card home-base-what-it-gives-12-5 (a clip: tools/bohemia_home_base_what_it_gives_card_12_5_26.js
+--only <profile>, once each way). Record records/BOHEMIA_HOME_BASE_WHAT_IT_GIVES_AND_WHERE_12_5_26.md.
+- (1) A2's REST, SCRAP / FOOD / JOBS: the map had a per-block count all along (om.at kinds + WORLD 7's world state per block). home_base.json
+  grade.scrap / grade.food (kinds, adds 'unfinished', gone 'looted' / 'burned', within 4, count steps); homeProbe counts them
+  (homeCounters: the lookups once per data and valley; the distance marks read kind SETS, the counts only inside their reach: a search is
+  no slower than main's); engine grade() tally(), food and scrap +1 each in the score, gives() three at most; the panel SIX marks (girder,
+  can), wrapping on a narrow panel; the town chip '· 2 JOBS' once he has been in it (homeTownJobs -> townJobsCount, the board's own deal:
+  townJobsPick split out of townJobsLine). YOUR PLACE IS EASY A2b, Y4e (new); Y4, A4 read six; H2 walks away to a block no town opens from.
+- (2) ROW 804 BUILT: homeEarnWhere(id, pin) (the map): the nearest way in he can MEET (a boss he FOUND, the sign about him, a follower in a
+  hall this week or where he met him, a visited board with that kind of work; never a hidden boss), said tavern-style, a 'word' pin on his
+  map with the building's name. The screen's locked rows: homeLockSay (one place); homeHM folded into homeMap. Words flow.where. HIS PLACE
+  IS EARNED D2b (new).
+- ROW 794 NAMED, HALF FIXED: the press 857 to 897 ms at 4x, all the map's render in homePlant: turf() 447 ms -> 71 (the frontier draft in
+  engine/bohemia_towns.js, which the map loads as a file since PLUMBER NINE D's 12/5i; 48/48 valleys the same; gate THE TURF DRAFT IS THE SAME, new, in the suite); the press 730
+  ms. LEFT, ROUTED TO WORLD: vbCityInput re-lays the valley's lanes, tracks and templates (229 ms) when one base joins the towns' key.
+  WORLD 23's 'spot search on every walked block' DONE: it waits until he stops (main 6,875 probes on a walk, now 0, one search where he stops).
+- ROW 799 MEASURED CLOSED (PLUMBER 13's let-go): B1 +11 MB both ways. ROW 787 FIXED (the leg): D22 sells into the hungry town until it is
+  fed (nobody asks), then to the fed town (they find out). (3) NOT NEEDED: PAGES PUBLISH 787 of 900.
+- GATES (pre-push, on the merged tree): YOUR PLACE IS EASY 74/0, HIS PLACE IS EARNED 26/0, YOUR PLACE PLANTED 254/0 (D22 green, first time
+  since 11/27), HIS PLACE HIS WAY 46/0 (H7 is a frame-timing leg: run it alone), ONE CAMERA 23/0, LIKE THE TOWNS 7/0, CAMP AND HIS PLACE
+  THE IPHONE'S WAY 14/0, THE TURF DRAFT IS THE SAME 3/0 (new), INLINED FRESH 3/0, DEMO BUILD green, PAGES PUBLISH 31/0 (788 of 900).
+  THE PATCH LAYERS R2 (the fight page) and R5 (a helper of bohemia_sheets.js) red the same on main, not mine.
+- NEXT: (1) rule 498's next (his own things' sheets sideways along the bottom, the towns' way; the column was rule 481(b)'s answer and H6
+  of HIS PLACE, HIS WAY holds it: amend H6 with it, screenshots both ways first); (2) the dead cameras off the site when it needs room;
+  (3) the pick line 'That one. Water, a road and power. Quiet.' is 41 letters (one over rule 492's cap; the same before this round);
+  (4) WORLD's lanes on the painters' pool (theirs) then re-measure 794.
+[bb Battle Brothers' town tooltip shows what a place makes by what stands round it; his best man counts the yards and the farms round a
+spot, and a locked building says where its man is, the tavern's way]
+[analog horror: SCRAP, three pips and a bent girder; a gold pin on the night map with one word on it, FORGE]
+
 HOME BASE 7 (12/4 UTC): LATEST -- BUILD 12/4zf - THE FIRST BUILD IS EASY, BUILT (6d35bb416), NOT YET SEEN (plans F, G, H of the stranger's walk; rule
 492(a), 480/482, 495). VOTE card home-base-the-first-build-12-4 (a clip: tools/bohemia_home_base_your_place_is_easy_card_11_27_26.js
 --card first-build --only <profile>, once each way). Record records/BOHEMIA_HOME_BASE_THE_FIRST_BUILD_12_4_26.md.

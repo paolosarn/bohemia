@@ -30,7 +30,8 @@ red at 870, cap 900; door ratchet 9.6 down to 9). EVERY LANE, before a push that
 (no browser, ~25 s). A gate that plays the published site: BOHEMIA_SERVE_STRIPPED=1. VOTE plumber14b-the-sheet-ships-once-12-4 and two before.
 records/BOHEMIA_PLUMBER_FOURTEEN_THE_WEIGHT_12_4_26.md
 
-HOME BASE 7 (home-base-01gkdyus): 12/4 LATEST -- BUILD 12/4zf THE FIRST BUILD IS EASY (6d35bb416), BUILT, NOT YET SEEN (plans F, G, H). Its block is handoffs/HOME_BASE.md.
+HOME BASE 8 (home-base-01gkdyus): 12/5 LATEST -- BUILD 12/5j WHAT A SPOT GIVES (f7a071519), BUILT, NOT YET SEEN: SCRAP and FOOD marks counted round a spot, a town's jobs once he has been in it, a locked building says where (row 804), the territory draft 6x faster (row 794's biggest cost), the spot search waits until he stops (WORLD 23's note), D22 green (row 787). FOR WORLD: the painter re-lays the valley's lanes when one base joins the towns (229 ms of row 794 at 4x). Its block is handoffs/HOME_BASE.md.
+HOME BASE 7 (home-base-01gkdyus): 12/4 -- BUILD 12/4zf THE FIRST BUILD IS EASY (6d35bb416), BUILT, NOT YET SEEN (plans F, G, H). Its block is handoffs/HOME_BASE.md.
 His place's desk opened nothing since 12/2l (WORLD 19's hall line read a hall his place has not): fixed at the root. Inside, 'Tap an empty lot' and the
 empty lots breathe once; the first desk is food, water, a wall and MORE; a buy steps the sheet aside; planted, the phone's band is YOUR PLACE (the record).
 Gates read the whole first desk by a real tap on MORE (tools/bohemia_home_desk.js). His place's dead cameras off the site (898 of 900 MB). VOTE
