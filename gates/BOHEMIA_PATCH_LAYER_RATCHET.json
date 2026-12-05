@@ -30,7 +30,7 @@
   }
  },
  "copies": {
-  "inlinedPairs": 84,
+  "inlinedPairs": 80,
   "pastedCopies": 90,
   "loadedTwice": 0
  },
@@ -1607,10 +1607,8 @@
     "engine/bohemia_bullet_lands.js | slices/BOHEMIA_ALPHA_0_9.html",
     "engine/bohemia_cityedit.js | slices/BOHEMIA_CITY_WORLD.html",
     "engine/bohemia_claim.js | slices/BOHEMIA_CITY_WORLD.html",
-    "engine/bohemia_claims.js | slices/BOHEMIA_CITY_WORLD.html",
     "engine/bohemia_clout.js | slices/BOHEMIA_CITY_WORLD.html",
     "engine/bohemia_commitment.js | slices/BOHEMIA_CITY_WORLD.html",
-    "engine/bohemia_company.js | slices/BOHEMIA_CITY_WORLD.html",
     "engine/bohemia_conversation.js | slices/BOHEMIA_CITY_WORLD.html",
     "engine/bohemia_dayloop.js | slices/BOHEMIA_CITY_WORLD.html",
     "engine/bohemia_dead.js | slices/BOHEMIA_CITY_WORLD.html",
@@ -1633,7 +1631,6 @@
     "engine/bohemia_fuse.js | slices/BOHEMIA_CITY_WORLD.html",
     "engine/bohemia_ground.js | slices/BOHEMIA_CITY_WORLD.html",
     "engine/bohemia_guns_heard.js | slices/BOHEMIA_ALPHA_0_9.html",
-    "engine/bohemia_haggle.js | slices/BOHEMIA_CITY_WORLD.html",
     "engine/bohemia_hazard.js | slices/BOHEMIA_CITY_WORLD.html",
     "engine/bohemia_hostiles.js | slices/BOHEMIA_CITY_WORLD.html",
     "engine/bohemia_interior_ground.js | slices/BOHEMIA_CITY_WORLD.html",
@@ -1659,7 +1656,6 @@
     "engine/bohemia_quest_runtime.js | slices/BOHEMIA_CITY_WORLD.html",
     "engine/bohemia_quirk.js | slices/BOHEMIA_CITY_WORLD.html",
     "engine/bohemia_radio_heard.js | slices/BOHEMIA_ALPHA_0_9.html",
-    "engine/bohemia_reach.js | slices/BOHEMIA_CITY_WORLD.html",
     "engine/bohemia_resolve.js | slices/BOHEMIA_CITY_WORLD.html",
     "engine/bohemia_retreat.js | slices/BOHEMIA_CITY_WORLD.html",
     "engine/bohemia_save.js | slices/BOHEMIA_ALPHA_0_9.html",

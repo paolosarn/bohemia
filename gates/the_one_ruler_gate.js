@@ -284,7 +284,9 @@ const CARRIERS = [
   ['engine/bohemia_overmap.js', ['TILE_FINE', 'CELL_M'], 'the overmap (the source)'],
   ['engine/bohemia_lattice.js', ['CELL_M'], 'LIFE+CITY'],
   ['engine/bohemia_reach.js', ['METRES_PER_BLOCK', 'METRES_PER_MINUTE'], 'QUESTS (9/7 module)'],
-  ['slices/BOHEMIA_CITY_WORLD.html', ['TILE_FINE', 'CELL_M', 'MIN_PER_CELL', 'METRES_PER_BLOCK', 'METRES_PER_MINUTE'], 'RUN (the CITY frame the demo opens)'],
+  /* PLUMBER NINE D 12/5: METRES_PER_BLOCK and METRES_PER_MINUTE were the city's pasted copy of engine/bohemia_reach.js; the city
+     loads that file now (rule 495(b)), so the module above is their one carrier and the page declares the other three itself */
+  ['slices/BOHEMIA_CITY_WORLD.html', ['TILE_FINE', 'CELL_M', 'MIN_PER_CELL'], 'RUN (the CITY frame the demo opens)'],
   ['slices/BOHEMIA_CITY_WORLD.html', ['LANE_W'], 'RUN', 2, 'the parametric road kept as a fallback: no road on the seed reaches it (F3)'],
   ['slices/bohemia_region.js', ['metresPerBlock'], 'RUN'],
   ['slices/BOHEMIA_CITY_CURRENT.html', ['TILE_FINE', 'CELL_M'], 'RUN (the alpha\'s CITY tab)'],

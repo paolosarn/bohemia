@@ -214,8 +214,11 @@ ok('5e the module owns no standing of its own',
 
 /* ---- 6 and 7 and 8. THE REAL SURFACE ------------------------------------- */
 const city = fs.readFileSync(path.join(ROOT, 'slices/BOHEMIA_CITY_WORLD.html'), 'utf8');
-ok('6a the module ships in the city, verbatim',
-   city.indexOf('BOHEMIA HAGGLE -- ASKING FOR MORE') >= 0);
+/* ON THE PAGE BY ITS FILE OR VERBATIM (PLUMBER NINE D 12/5, rule 495(a)): the city loads engine/bohemia_haggle.js by its tag since
+   this round; a header found only in a pasted copy went false with the game the same. gates/bohemia_on_the_page.js asks it once. */
+const haggleOn = require('./bohemia_on_the_page.js').onPage(city, 'engine/bohemia_haggle.js');
+ok('6a the module ships in the city, verbatim (' + haggleOn.how + ')',
+   haggleOn.ok && (haggleOn.how === 'its file' || city.indexOf('BOHEMIA HAGGLE -- ASKING FOR MORE') >= 0));
 ok('6b accepting a withdrawn offer is refused in code, not just on a card',
    /OFFER\.terms&&OFFER\.terms\.withdrawn\) return false/.test(city));
 ok('8a the terms survive the redraw (keyed on the day and the job)',

@@ -266,8 +266,11 @@ ok('4d every fence names what going there actually means',
 
 /* ---- THE REAL SURFACE ---------------------------------------------------- */
 const city = fs.readFileSync(path.join(ROOT, 'slices/BOHEMIA_CITY_WORLD.html'), 'utf8');
-ok('S1 the module ships in the walked city, verbatim',
-   city.indexOf('BOHEMIA CLAIMS -- YOU CATCH A LIAR BY WALKING TO THE FENCE') >= 0);
+/* ON THE PAGE BY ITS FILE OR VERBATIM (PLUMBER NINE D 12/5, rule 495(a)): the city loads engine/bohemia_claims.js by its tag since
+   this round; a header found only in a pasted copy went false with the game the same. gates/bohemia_on_the_page.js asks it once. */
+const claimsOn = require('./bohemia_on_the_page.js').onPage(city, 'engine/bohemia_claims.js');
+ok('S1 the module ships in the walked city, verbatim (' + claimsOn.how + ')',
+   claimsOn.ok && (claimsOn.how === 'its file' || city.indexOf('BOHEMIA CLAIMS -- YOU CATCH A LIAR BY WALKING TO THE FENCE') >= 0));
 ok('S2 and the claim is read off the SAME snapshot the ask is, not a second one',
    /BohemiaClaims\.offer\(ctAskSnapshot\(\)\)/.test(city));
 ok('S3 the check reads a NAMED PLACE, which is the whole row',

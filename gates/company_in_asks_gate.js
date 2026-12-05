@@ -210,8 +210,11 @@ function snapOf() {
 
 /* ---- THE REAL SURFACE ---------------------------------------------------- */
 const city = fs.readFileSync(path.join(ROOT, 'slices/BOHEMIA_CITY_WORLD.html'), 'utf8');
-ok('S1 the module ships in the walked city, verbatim',
-   city.indexOf('BOHEMIA COMPANY -- YOUR PEOPLE SHOW UP IN THE ASKING') >= 0);
+/* ON THE PAGE BY ITS FILE OR VERBATIM (PLUMBER NINE D 12/5, rule 495(a)): the city loads engine/bohemia_company.js by its tag since
+   this round; a header found only in a pasted copy went false with the game the same. gates/bohemia_on_the_page.js asks it once. */
+const companyOn = require('./bohemia_on_the_page.js').onPage(city, 'engine/bohemia_company.js');
+ok('S1 the module ships in the walked city, verbatim (' + companyOn.how + ')',
+   companyOn.ok && (companyOn.how === 'its file' || city.indexOf('BOHEMIA COMPANY -- YOUR PEOPLE SHOW UP IN THE ASKING') >= 0));
 ok('S2 and the seam reads the same snapshot the ask does',
    /ctCompanySnapshot/.test(city) && /ctAskSnapshot/.test(city));
 
