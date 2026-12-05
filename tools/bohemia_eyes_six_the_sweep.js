@@ -171,6 +171,17 @@ const EARS_READ = () => { try { if (window.gc) window.gc(); } catch (e) {} const
         const what = await C().evaluate(() => { const rc = document.getElementById('roadcard'); return { card: rc && rc.offsetParent !== null ? rc.innerText.replace(/\s+/g, ' ').slice(0, 300) : null, town: LOOP.open ? LOOP.open.name : null, tap: window.__MAP_TAP ? JSON.parse(JSON.stringify(window.__MAP_TAP)) : null }; }).catch(e => 'THREW ' + e);
         note.raft.taps.push({ i, at: [Math.round(P.x), Math.round(P.y)], box: [h.w, h.h], what }); saveNote();
         await step('a finger on raft target ' + i + ' (' + h.w + ' x ' + h.h + ' px)', null, null, 0, async () => what);
+        /* EYES_RIDE=1: the raftman's first trip taken by a finger, the ride watched to its landing (his town, the clock, his batteries) */
+        const trip = process.env.EYES_RIDE ? await findText('button,div', '^TO [A-Z]') : null;
+        if (trip) { const before = await C().evaluate(() => ({ day: DAY.day, min: DAY.min, at: [city.x, city.y] })).catch(() => null);
+          const bar0 = await page.evaluate(() => { const b = document.querySelector('#bmtb, #topbar, .topbar'); return b ? b.innerText.replace(/\s+/g, ' ').trim().slice(0, 100) : null; }).catch(() => null);
+          await step('the raftman: ' + trip.t + ' tapped', trip, null, 0);
+          const T0 = Date.now(); let landed = null;
+          while (Date.now() - T0 < 150000) { await wait(3000); landed = await C().evaluate(() => ({ town: LOOP.open ? LOOP.open.name : null, riding: !!(window.BohemiaRainRaft && BohemiaRainRaft.riding && BohemiaRainRaft.riding()), going: !!(typeof TRAVEL !== 'undefined' && TRAVEL && TRAVEL.i < TRAVEL.path.length), day: DAY.day, min: DAY.min, at: [city.x, city.y], card: (function () { const rc = document.getElementById('roadcard'); return rc && rc.offsetParent !== null ? rc.innerText.replace(/\s+/g, ' ').slice(0, 200) : null; })() })).catch(() => null);
+            if (landed && landed.card) { const b = await where(C(), '#roadcard button'); if (b) { log('  a card on the ride:', landed.card); await tap(b); } }
+            if (landed && !landed.riding && !landed.going && Date.now() - T0 > 9000) break; }
+          note.raft.ride = { trip: trip.t, before, after: landed, secs: Math.round((Date.now() - T0) / 1000), barBefore: bar0, barAfter: await page.evaluate(() => { const b = document.querySelector('#bmtb, #topbar, .topbar'); return b ? b.innerText.replace(/\s+/g, ' ').trim().slice(0, 100) : null; }).catch(() => null) }; saveNote();
+          await step('the ride over', null, null, 0, async () => note.raft.ride); break; }
         if (what && what.town) { const lb = await leaveBtn(); if (lb) { await tap(lb); await wait(3500); } }
         else if (what && what.card) { const nb = await findText('button', 'NOT NOW|LATER|NO|CLOSE|WALK ON'); if (nb) { await tap(nb); await wait(2000); } }
       }

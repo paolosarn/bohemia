@@ -25,8 +25,8 @@ DATA: records/eyes_six_12_05/ (every walk's walk.json, notes.json and run.log; t
 
 ## 0. IN ONE BREATH
 THE GAME PLAYS CLEAN FOR A STRANGER: about 45 walks across the phone (upright and sideways), the cheap laptop and, new, the alpha, on 17
-builds from 12/4zzt to 12/5q: no page error, no crash, no reload. The first download PASSES (9.0 to 9.4 MB, NEW GAME in 15 to 24 s on a
-cheap line); the site 804 MB of 900. THE MEMORY STILL FAILS: the game's tab, as the operating system counts it, holds 1.4 to 1.5 GB after
+builds from 12/4zzt to 12/5r: no page error, no crash, no reload. The first download PASSES (9.0 to 9.4 MB, and 6.1 MB on 12/5r, NEW GAME
+in 15 to 24 s on a cheap line); the site 804 MB of 900. THE MEMORY STILL FAILS: the game's tab, as the operating system counts it, holds 1.4 to 1.5 GB after
 the first fight and 1.8 to 1.9 GB after ten towns (the goal about 400 MB); the round took 5 to 18% off, and the fleet's gate still counts only
 the pictures (329 to 564 MB of it): ROW 868 STANDS. A CORRECTION TO EYES 5, and SOUNDS FIVE found the same: the 'songs decoded whole' were
 sound sheets; 12/5h decodes them at half the rate: the decoded sound after a fight 152 to 161 -> 110 to 116 MB: ROW 869 ANSWERED.
@@ -205,7 +205,7 @@ camp among them. The laptop, with no camp, already leaves 22% behind them.
   towns, canvases 113 to 132, Blink's objects 30 -> 100.
 - PLUMBER SIXTEEN with WORLD 13 - row 870 STANDS: the laptop's travel 6.3 fps, back on the map 7.8 to 9.5, LEAVE 6.3, the camp's HEAL 4.1
   for 12 s (new); the phone at 4x: the fight's bell froze over a second twice in 20 bells (1,083 and 1,167 ms, both with the camp along), the
-  camp's set-up 7 to 14 fps for 8 s (12/5b).
+  camp's set-up 7 to 14 fps for 8 s (12/5b). After the push: a third, 1,033 ms on 12/5r with no camp: three in 21 bells.
 - SOUNDS - row 869 ANSWERED (12/5h). Left for SOUNDS' own NEXT: the page's made buffers (the sheets decoded at the lower rate land there)
   17 -> 39 to 45 MB after a fight; a thrust (a point's swing and hit) not yet heard in a fight (his dagger men drew pistols).
 - FIGHT SCREEN SEVEN - rule 515(a) the shake: THE KICK measured: 3.2 px on the laptop, 7.0 to 8.2 px on the phone, 48 to 310 ms; Paolo
@@ -217,8 +217,8 @@ camp among them. The laptop, with no camp, already leaves 22% behind them.
   the phone (its name only in the hover title and aria label); beside it the dog's square reads 'LET GO 3', so the words fit.
 - WORLD 25 - row 874's tail: the RAFT plate is 24 x 11 px on the upright phone (a finger is 44); a finger on the raft itself opens
   Anarchists (the town's tap first). Its own NEXT measured the same (e869429ad).
-- HOME BASE - row 873's tail: the WATER TANK reads '+ 1 FOOD /DAY' on his desk (12/5j still). RUN TWO / WORDS: the Cartel's open-clinic
-  sick line not read this round.
+- HOME BASE - row 873's tail: the WATER TANK reads '+ 1 FOOD /DAY' on his desk (12/5j still). The Cartel's open-clinic sick line reads
+  true ('The doc has them on cots').
 - UI (with FIXES) - NEW, small, filed as ask rows 892 and 893: (1) the hall's row cuts a man's fighting kind when his trait is long: 'CEILING 46 GU FAINTHEARTED', 'CEILING
   16 ME SURE FOOTING' (12/5o, goal_hall_12_5o/03); (2) the kennel's and stall's buy wants two taps inside 450 ms; a second tap at 600 ms only
   repeats 'Tap it twice to buy' and nothing says why (a slow thumb or a slowed phone).
@@ -296,7 +296,8 @@ company's goal picked by a tap; the settings' shake switch. The laptop's frames 
   872: Anarchists by eye (still kennel_12_5k/03): the shut clinic and the shut barber show their boarded shutters and red X only (EYES 5's
   lit green cross and scissors gone); the hall's sign is its men (white figures), not a pistol; the open bar's glass still lit.
   873: a sick town with its clinic shut says 'Half the block is coughing, and no doctor in town. They board up the sick houses' (Anarchists,
-  Trades). The Cartel (clinic open) line not read this round. The water tank's '+ 1 FOOD /DAY' stands (HOME BASE's).
+  Trades); the Cartel, sick with its clinic OPEN, now says 'Half the block is coughing. The doc has them on cots, and the rest stay shut in
+  at home.' (read after the push, a probe on the stall). The water tank's '+ 1 FOOD /DAY' stands (HOME BASE's).
 - 12/5l THE COOK AND THE SCAVENGER IN PLAIN CLOTH (CHARACTER 9, 86d2a757f): SEEN in a fight on the sideways phone at 4x (the cook and the
   scavenger SEEDED in his camp), each cropped at his first turn (f515_side_cook_12_5l/crop_camp_*): the cook Graciela Ochoa in a dull
   maroon top by her cart, the scavenger Dot Kowalski in a dark coat; nothing loud on either. Both wear the yellow Wavering mark at the bell.
@@ -331,3 +332,14 @@ measurement (taken 11/10, 25 days old) and its ceiling leg ('8 days at 66.2 MB/d
 PLUMBER, a real risk if the projection holds; this round adds 2.2 MB of data (WebP stills and JSON) and a 163 KB card. The diff touches no
 game file (tools, records, the registry, the VOTE picture). Full suite unmeasured (rule 13: the pre-push pass is the lanes' gates for what
 the diff touches).
+
+## 9. AFTER THE PUSH (c728eea1a): THE LAST BUILDS OF THE ROUND
+- THE RAFT RIDE (12/5g's plate, never ridden by an EYES since the raft changed): his first rain at Anarchists, a finger on the RAFT plate,
+  the raftman's card, the first trip on it tapped ('TO REDS 4 BAT · 1 H'): 9 s on the glass, landed IN REDS, the clock 15:58 -> 17:16 (+1 h
+  18 m), no card on the way, no page error (raft_ride/notes.json). ROW 874 SEEN END TO END.
+- 12/5r THE DOOR IS LIGHTER (PLUMBER 14 C, 8a101f002): SEEN FROM HIS SEAT on the cheap laptop: 6.09 to 6.13 MB before NEW GAME in 343
+  files (12/5q: 9.04 to 9.35 MB, 382 to 414), the whole first open 7.7 to 8.4 MB, NEW GAME lit 15.2 to 16.8 s on a cheap line and 16.7 to
+  16.8 on a slow one; nothing fetched twice. The game behind it the same: the phone at 4x through the town, the hall, the board, the smith,
+  the crew screen, LEAVE, the map's drag and pinch (52 to 59 fps), and a fight won: no page error. THE FIGHT'S BELL FROZE 1,033 ms (no camp
+  along): three in 21 bells this round (row 870, PLUMBER SIXTEEN).
+- THE CARTEL'S SICK LINE read (row 873): 'Half the block is coughing. The doc has them on cots, and the rest stay shut in at home.'

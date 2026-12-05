@@ -4,12 +4,12 @@
 EYES 6, 12/5 (EYES 5's successor; the coordinator's 'VAMILY. You are EYES SIX', THE FULL SWEEP, rules 514 and 515) -- ROUND ONE DONE.
 Record: records/BOHEMIA_EYES_SIX_THE_FULL_SWEEP_AND_THE_FIGHT_NOTES_12_05_26.md; data records/eyes_six_12_05/ (one folder a walk; card_spec.json);
 VOTE eyes6-the-sweep-and-the-fight-notes-12-5 (slices/vote/EYES_SIX_THE_SWEEP_AND_THE_FIGHT_NOTES.webp). About 45 walks on 17 builds
-(12/4zzt to 12/5q), phone upright and sideways at 4x, the cheap laptop, AND THE ALPHA: no page error, no crash, no reload.
-RULE 512: the door PASSES (9.0 to 9.4 MB); the site 804 of 900; THE TAB FAILS (row 868 STANDS: laptop 1527 -> 1889 MB on 12/5p, phone 1423
+(12/4zzt to 12/5r), phone upright and sideways at 4x, the cheap laptop, AND THE ALPHA: no page error, no crash, no reload.
+RULE 512: the door PASSES (9.0 to 9.4 MB; 6.1 MB on 12/5r THE DOOR IS LIGHTER, SEEN); the site 804 of 900; THE TAB FAILS (row 868 STANDS: laptop 1527 -> 1889 MB on 12/5p, phone 1423
 -> 1826; the gate still counts the pictures, 329 to 564); row 869 ANSWERED by SOUNDS FIVE 12/5h (sound after a fight 152-161 -> 110-116 MB;
-EYES 5's 'songs' were sound sheets, corrected); row 870 STANDS (laptop travel 6.3 fps, HEAL 4.1; the phone's fight bell froze >1 s 2 in 20).
+EYES 5's 'songs' were sound sheets, corrected); row 870 STANDS (laptop travel 6.3 fps, HEAL 4.1; the phone's fight bell froze >1 s 3 in 21).
 SEEN FIXED: 871 (the kennel opens; a dog bought with a DOUBLE TAP, on his belt, LET GO 3 on his phone in the fight; the yard teaches), 872,
-873 (bar the tank's '+1 FOOD'), 874 (the RAFT plate opens Lalo; the plate 24 x 11 px, the raft itself opens the town), 865, 866(a), 825(3),
+873 (bar the tank's '+1 FOOD'), 874 (the RAFT plate opens Lalo, RIDDEN to Reds, +1 h 18 m; the plate 24 x 11 px, the raft itself opens the town), 865, 866(a), 825(3),
 794 better (200 ms). STANDS: 875 ('4'), 866(b) (the hall 333 to 417 ms). FILED 892 (the hall row's 'GU'/'ME' cut) and 893 (a slow second
 buy tap says nothing).
 RULE 515 FROM HIS SEAT (BEFORE on 12/4zzt, AFTER as landed): (a) HEARD on 12/5h: club, big blade and blade sound apart, heavy_hit, grunts and
@@ -21,8 +21,8 @@ NEXT, IN ORDER: (a) COMBAT TEN and FIGHT SCREEN SEVEN had NOT landed at 22:44 (r
 wall), EYES_LAPTOP=1 EYES_STRIPPED=1 (the keys: Tab, END ROUND), EYES_SIDE=1 (the sideways camera); read note.camAtFirstTurn, longClick,
 keys, books.kickMaxPx, staffTrack against section 3 of the record; (b) a thrust (a point's swing) heard; the dog LET GO by his hand and
 the dog breaking loose (12/5b: its man struck down); (c) PLUMBER SIXTEEN's answer to 868 and 870: EYES_PART=path (laptop and
-EYES_PROFILE=phone_portrait), where, the laptop fight walk; (d) the raft ride taken (tap the plate: the card's TO CHURCH); the company's goal
-picked by a tap (day 2); the Cartel's open-clinic sick line; the road after a wipe (EYES_AFTER=wipe, a loss is luck: run it two or three
+EYES_PROFILE=phone_portrait), where, the laptop fight walk; (d) the company's goal
+picked by a tap (day 2); the road after a wipe (EYES_AFTER=wipe, a loss is luck: run it two or three
 times with EYES_STAFF on the alpha).
 HOW: tools/bohemia_eyes_six_the_sweep.js EYES_PART=fight|stars|audio|kennel|raft (chain with commas: kennel,fight), EYES_STAFF, EYES_HIRE,
 EYES_ROAD, EYES_BUY=1 (a double tap), EYES_AFTER=camp|wipe, EYES_PAGE=alpha, EYES_SIDE=1, EYES_LAPTOP=1 EYES_STRIPPED=1; THE EARS ride

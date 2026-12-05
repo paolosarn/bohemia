@@ -1,0 +1,134 @@
+{
+ "part": "raft",
+ "laptop": false,
+ "door": {
+  "title": 8.554,
+  "front": 15.502,
+  "firstTown": 32.369
+ },
+ "ears": [
+  {
+   "at": "the first town",
+   "alive": 47,
+   "aliveMB": 82.4,
+   "pages": [
+    {
+     "page": "BOHEMIA_DEMO.html",
+     "decodedEver": 179,
+     "alive": 47,
+     "aliveMB": 82.4,
+     "made": 152,
+     "top": [
+      [
+       "squiggle_more.mp3",
+       1,
+       19.4,
+       230
+      ],
+      [
+       "lands.mp3",
+       1,
+       17.6,
+       104
+      ],
+      [
+       "made",
+       41,
+       17.2,
+       67
+      ],
+      [
+       "punch.mp3",
+       1,
+       12.1,
+       72
+      ],
+      [
+       "squiggle.mp3",
+       1,
+       10.6,
+       126
+      ],
+      [
+       "bed_day.mp3",
+       1,
+       3.9,
+       23
+      ],
+      [
+       "feed_g.mp3",
+       1,
+       1.7,
+       10
+      ]
+     ],
+     "mediaEls": [],
+     "mediaPlayed": []
+    }
+   ]
+  }
+ ],
+ "raft": {
+  "flow": {
+   "day": 2
+  },
+  "hits": [
+   {
+    "x": 211.57142857142853,
+    "y": 310.2142857142857,
+    "w": 81,
+    "h": 67
+   },
+   {
+    "x": 260.04761904761904,
+    "y": 322,
+    "w": 24,
+    "h": 11
+   }
+  ],
+  "taps": [
+   {
+    "i": 0,
+    "at": [
+     260,
+     322
+    ],
+    "box": [
+     24,
+     11
+    ],
+    "what": {
+     "card": null,
+     "town": null,
+     "tap": null
+    }
+   }
+  ],
+  "ride": {
+   "trip": "TO REDS4 BAT · 1 H",
+   "before": {
+    "day": 2,
+    "min": 958,
+    "at": [
+     50,
+     8
+    ]
+   },
+   "after": {
+    "town": "Reds",
+    "riding": false,
+    "going": false,
+    "day": 2,
+    "min": 1036,
+    "at": [
+     50,
+     39
+    ],
+    "card": null
+   },
+   "secs": 9,
+   "barBefore": null,
+   "barAfter": null
+  }
+ }
+}
