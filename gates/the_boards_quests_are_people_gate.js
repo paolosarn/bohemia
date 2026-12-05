@@ -133,9 +133,10 @@ const srv = http.createServer((rq, rs) => {
      at load the way a modder adds a row (slices/bohemia_board_shelf.js withMore, WORLD [every job kind] 10/24): the shelf's own too */
   try { (JSON.parse(fs.readFileSync(path.join(ROOT, 'records/target/BOHEMIA_JOB_KINDS.json'), 'utf8')).board_people.rows || []).forEach(r => { if (r && r.id && /\{pay\}/.test(r.says || '')) ids.add(r.id); }); } catch (_e) {}
   const CLOUT = JSON.parse(fs.readFileSync(path.join(ROOT, 'records/target/bb/job_clout.json'), 'utf8'));
+  /* the keeper's shut words in his mouth (a lead-in like 'Ándale.' may come first: the voice's own, 12/5) */
   const SHUT_SAY = String((CLOUT.words || {}).keeper_shut || '').slice(0, 30), BIG_NEED = +(((CLOUT.needs || {}).value || {}).fortress || {})['1'] || 1050;
   ok('a camp, a town and a fortress on the same day, as a nobody: 1 and 2 people at the camp and the town; the fortress\'s bosses do not talk to him (rule 506(b)): nobody at its board, its keeper says it, the line says the name they talk at',
-    boards.map(x => x.length).join() === '1,2,0' && !!SHUT_SAY && said[2].keeper.indexOf(SHUT_SAY) === 0 && said[2].waits.indexOf(String(BIG_NEED)) >= 0,
+    boards.map(x => x.length).join() === '1,2,0' && !!SHUT_SAY && said[2].keeper.indexOf(SHUT_SAY) >= 0 && said[2].waits.indexOf(String(BIG_NEED)) >= 0,
     boards.map(x => x.map(c => c.name).join(' + ')).join(' | ') + ' | the fortress: "' + said[2].keeper.slice(0, 60) + '" / ' + said[2].waits);
   const sig = boards.map(x => x.map(c => c.id).sort().join());
   ok('  the camp\'s and the town\'s boards differ', sig[0] !== sig[1] && !!sig[0] && !!sig[1]);
