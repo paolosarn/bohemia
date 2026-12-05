@@ -78,8 +78,9 @@
       if (m > bestN) { bestN = m; best = cid; } cid++; });
     var C = {}; list.forEach(function (c) { if (comp[K(c.x, c.y)] === best) C[K(c.x, c.y)] = c; });
     /* the open wash flows to its far end: each open cell's distance from the end, so the water's streaks run downhill */
-    var reach = RR.data.raft.reach_blocks | 0 || 4, merge = RR.data.raft.merge_blocks | 0 || 3, stops = [];
-    townsNow().forEach(function (t) {
+    var reach = RR.data.raft.reach_blocks | 0 || 4, merge = RR.data.raft.merge_blocks | 0 || 3, stops = [], towns = townsNow();
+    var drains = townDrains(C, towns, reach, RR.data.raft.drain_blocks | 0, n);
+    towns.forEach(function (t) {
       var bc = null, bd = 1e9;
       for (var k in C) { var c = C[k], d = footDist(t, c.x, c.y); if (d > reach) continue;
         var score = d * 10 + (c.open ? 0 : 3) + Math.max(Math.abs(c.x - t.x), Math.abs(c.y - t.y)) * 0.01;
@@ -96,11 +97,52 @@
       stops.push({ id: 'w' + bc.x + '_' + bc.y, kind: 'raft', at: [bc.x, bc.y], open: bc.open, land: land, towns: [t] });
     });
     stops.forEach(function (s) { s.name = s.towns.map(function (t) { return String(t.name).toUpperCase(); }).join(' · '); });
-    return { key: om.seed, cells: C, stops: stops, n: Object.keys(C).length };
+    return openWater({ key: om.seed, cells: C, stops: stops, n: Object.keys(C).length, drains: drains, towns: towns.length });
   }
-  function net() { var k = null; try { k = om.seed; } catch (e) {} if (!RR.data) return null; if (RR.netKey !== k || !RR.net) { RR.net = buildNet(); RR.netKey = k; }
+  /* THE TOWN'S OWN DRAIN (WORLD 25, 12/5/26; ask row 874, EYES FIVE: 'A STRANGER'S FIRST RAIN HAS NO RAFT NEAR HIM; 2 OF 13 TOWNS
+     HAVE A LANDING'). Rule 501(b), his words: 'all settlements next to a wash and sewer system, which is most of them'.
+     MEASURED (40 new games' valleys, the seeded bases on the real map): the network served 3.5 of 14 towns on average, 1 at the
+     least, 6 at the most. The reach was measured 11/30 on the old fixed valley (7 of 13); since A NEW VALLEY EVERY GAME (11/2) seats
+     the towns by the campaign code, most of them stand away from the valley's five storm trunks, so a stranger's first town had none.
+     REAL: the valley's flood system is not five pipes; every street drains (curb to curb, the drop inlet, the storm drain under
+     the arterial) into a channel, and the channels into the Las Vegas Wash; the big washes (Flamingo, Tropicana, Duck Creek) run 3
+     to 5 km apart. A town is a drain's end, never its own water: its drain runs under the streets (90 degrees, the valley's own way
+     underground, lPath) to the nearest water there already is, and a drain is water the next town's drain may join (drains feed
+     drains: the shape of every real drainage tree), the nearest town first, up to the file's drain_blocks. The valley's trunks are
+     built before anybody is seated (the bases are read off the built valley), so the town's own drain lives here, where both are
+     read. A drain is under the street (closed): the raft's one bulb under the grates; its landing is the flooded street at the
+     town's door (WORLD 22's flood). */
+  function townDrains(C, towns, reach, most, n) {
+    var out = [], laid = 0;
+    if (!(most > 0) || !towns.length) return { n: 0, cells: 0, list: out };
+    var feet = towns.map(function (t) { try { return townFoot(t); } catch (e) { return null; } });
+    var dOf = function (i, x, y) { var f = feet[i]; if (f) { try { return townFootDist(f, x, y); } catch (e) {} } return Math.max(Math.abs(towns[i].x - x), Math.abs(towns[i].y - y)); };
+    /* each town's nearest water, kept as the water grows (only the new blocks are read again) */
+    var best = towns.map(function () { return { d: 1e9, c: null }; });
+    var see = function (cells) { towns.forEach(function (t, i) { if (best[i].d <= reach) return; cells.forEach(function (c) { var d = dOf(i, c.x, c.y); if (d < best[i].d) best[i] = { d: d, c: c }; }); }); };
+    var all = []; for (var k0 in C) all.push(C[k0]); see(all);
+    for (var guard = 0; guard < towns.length; guard++) {
+      var bi = -1; towns.forEach(function (t, i) { if (best[i].d > reach && best[i].c && (bi < 0 || best[i].d < best[bi].d)) bi = i; });
+      if (bi < 0 || best[bi].d > most) break;
+      /* from the water to the town's door: vertical first, then across (lPath's order), stopping on the street beside its ground */
+      var a = best[bi].c, t = towns[bi], x = a.x, y = a.y, sy = Math.sign(t.y - y), sx = Math.sign(t.x - x), added = [], steps = 0;
+      while (dOf(bi, x, y) > 1 && steps++ < 4 * n) {
+        if (y !== t.y) y += sy; else x += sx;
+        if (x < 0 || y < 0 || x >= n || y >= n) break;
+        var kk = K(x, y); if (C[kk]) continue; C[kk] = { x: x, y: y, open: false, drain: t.name }; added.push(C[kk]); }
+      out.push({ town: t.name, from: [a.x, a.y], to: [x, y], blocks: added.length });
+      laid += added.length; best[bi].d = dOf(bi, x, y); best[bi].c = C[K(x, y)] || best[bi].c;
+      see(added);
+    }
+    return { n: out.length, cells: laid, list: out };
+  }
+  /* the water the frame draws: the open blocks once, never a walk through every drain under the streets each frame */
+  function openWater(N) { var L = []; for (var k in N.cells) if (N.cells[k].open) L.push(N.cells[k]); N.open = L; return N; }
+  function basesNow() { try { return ctBases(); } catch (e) { return null; } }
+  function net() { var k = null; try { k = om.seed; } catch (e) {} if (!RR.data) return null;
+    var bs = basesNow(); if (RR.netKey !== k || !RR.net || RR.netBases !== bs) { RR.net = buildNet(); RR.netKey = k; RR.netBases = bs; }   /* WORLD 25: the seated towns are part of the key (a net built before the bases were worked out had no landing for good) */
     if (RR.net && RR.net.out === undefined && !RR.net.outAsked && region()) { var N0 = RR.net; N0.outAsked = true;   /* WORLD 21: the wash to the lake, once the real land is in, in idle time (a one-time 30 ms read off the frame) */
-      var job = function () { if (RR.net !== N0) return; var t0 = performance.now(); try { N0.out = outflow(N0) || null; } catch (e) { N0.out = null; RR.err = 'outflow: ' + String(e && e.message || e); } RR.outMs = Math.round(performance.now() - t0); try { render(); } catch (e) {} };
+      var job = function () { if (RR.net !== N0) return; var t0 = performance.now(); try { N0.out = outflow(N0) || null; } catch (e) { N0.out = null; RR.err = 'outflow: ' + String(e && e.message || e); } openWater(N0); RR.outMs = Math.round(performance.now() - t0); try { render(); } catch (e) {} };
       try { if (root.requestIdleCallback) requestIdleCallback(job, { timeout: 3000 }); else setTimeout(job, 0); } catch (e) { setTimeout(job, 0); } }
     return RR.net; }
   function netRoute(a, b) {
@@ -412,19 +454,30 @@
   function manPx() { try { return 56 * MAP_PERSON_K * MAP_PEOPLE_K * 100 / 112; } catch (e) { return 50; } }
   function nightNow() { try { return !!isNight(); } catch (e) { return false; } }
   /* a vessel: its picture along '\' (block x) or mirrored for '/' (block y), the waterline on (sx, fy) */
-  function vessel(S, cell, sx, fy, along, bob) {
+  /* where a vessel's pixels fall (the picture, its waterline, its bulb's glow), worked once: the drawing reads it, and so does the
+     depth cut round a landing's raft (WORLD 25 12/5: measured on the phone slowed 4x, the cut, not the drawing, is the cost, about
+     0.7 microseconds a CSS pixel of its box; the raft's box was a fixed 120 x 100 round a raft of 81 x 67 at the map's own zoom) */
+  function vesselGeo(S, cell, sx, fy, along, bob) {
     var q = S.j.cells[cell]; if (!q) return null;
     var z = manPx() / (1.75 * S.j.px_per_m), w = q.rect[2] * z, h = q.rect[3] * z, ax = q.anchor[0] * z, ay = q.anchor[1] * z, flip = along === 'y';
-    var x0 = flip ? sx - (w - ax) : sx - ax, y0 = fy - ay + (bob || 0);
+    var x0 = flip ? sx - (w - ax) : sx - ax, y0 = fy - ay + (bob || 0), eh = Math.max(3, h * 0.12), nt = nightNow();
+    var X0 = Math.min(x0, sx - w * 0.42), Y0 = y0, X1 = Math.max(x0 + w, sx + w * 0.42), Y1 = Math.max(y0 + h, fy + 1 + eh), bulb = null, bm = q.marks && q.marks.bulb;
+    if (bm) { bulb = { x: flip ? x0 + (w - bm[0] * z) : x0 + bm[0] * z, y: y0 + bm[1] * z, r: (nt ? 22 : 10) * z * 0.8 + 4 };
+      X0 = Math.min(X0, bulb.x - bulb.r); Y0 = Math.min(Y0, bulb.y - bulb.r); X1 = Math.max(X1, bulb.x + bulb.r); Y1 = Math.max(Y1, bulb.y + bulb.r); }
+    return { q: q, z: z, w: w, h: h, x0: x0, y0: y0, flip: flip, sx: sx, fy: fy, eh: eh, nt: nt, bulb: bulb, box: { x: Math.floor(X0) - 1, y: Math.floor(Y0) - 1, w: Math.ceil(X1 - X0) + 2, h: Math.ceil(Y1 - Y0) + 2 } };
+  }
+  function vessel(S, cell, sx, fy, along, bob, V) {
+    V = V || vesselGeo(S, cell, sx, fy, along, bob); if (!V) return null;
+    var q = V.q, w = V.w, h = V.h, x0 = V.x0, y0 = V.y0;
     g.save(); g.imageSmoothingEnabled = false;
     /* the hull sits IN the water: a dark band at the waterline */
-    g.fillStyle = 'rgba(16,14,12,0.35)'; g.beginPath(); g.ellipse(sx, fy + 1, w * 0.42, Math.max(3, h * 0.12), 0, 0, 7); g.fill();
-    if (flip) { g.translate(x0 + w, y0); g.scale(-1, 1); g.drawImage(S.im, q.rect[0], q.rect[1], q.rect[2], q.rect[3], 0, 0, w, h); }
+    g.fillStyle = 'rgba(16,14,12,0.35)'; g.beginPath(); g.ellipse(V.sx, V.fy + 1, w * 0.42, V.eh, 0, 0, 7); g.fill();
+    if (V.flip) { g.translate(x0 + w, y0); g.scale(-1, 1); g.drawImage(S.im, q.rect[0], q.rect[1], q.rect[2], q.rect[3], 0, 0, w, h); }
     else g.drawImage(S.im, q.rect[0], q.rect[1], q.rect[2], q.rect[3], x0, y0, w, h);
     g.restore();
-    var bm = q.marks && q.marks.bulb; if (bm) { var bx = flip ? x0 + (w - bm[0] * z) : x0 + bm[0] * z, by = y0 + bm[1] * z, rr = (nightNow() ? 22 : 10) * z * 0.8 + 4;
+    var B = V.bulb; if (B) { var bx = B.x, by = B.y, rr = B.r;
       g.save(); g.globalCompositeOperation = 'lighter'; var gr = g.createRadialGradient(bx, by, 0, bx, by, rr);
-      gr.addColorStop(0, 'rgba(255,214,140,' + (nightNow() ? 0.55 : 0.25) + ')'); gr.addColorStop(1, 'rgba(255,214,140,0)'); g.fillStyle = gr; g.fillRect(bx - rr, by - rr, rr * 2, rr * 2); g.restore(); }
+      gr.addColorStop(0, 'rgba(255,214,140,' + (V.nt ? 0.55 : 0.25) + ')'); gr.addColorStop(1, 'rgba(255,214,140,0)'); g.fillStyle = gr; g.fillRect(bx - rr, by - rr, rr * 2, rr * 2); g.restore(); }
     return { x: x0, y: y0, w: w, h: h };
   }
   function diamond(s, k, fill) { var hw = TW / 2 * k, hh = TH / 2 * k; g.beginPath(); g.moveTo(s.sx, s.sy - hh); g.lineTo(s.sx + hw, s.sy); g.lineTo(s.sx, s.sy + hh); g.lineTo(s.sx - hw, s.sy); g.closePath(); g.fillStyle = fill; g.fill(); }
@@ -502,14 +555,36 @@
     MAP_DEPTH.ref = null; RR.drew.flood += P.pools;
   }
   RR.floodPics = function () { return { n: FLOOD_PIC.n, made: FLOOD_PIC.made }; };
+  /* THE PHONE SAYS WHERE (WORLD 25, 12/5/26, ask row 874: 'let a stranger find the nearest raft'). When the washes start, @thewash
+     names the landing nearest him (his feet to its landing, blocks, the longer side), and the dark opens over it the way a job's
+     place opens once the phone has named it (slices/bohemia_job_kinds.js lightTheDark: the fog's own reveal, SHOW THE TOWNS' circle,
+     kept with the game: once the phone told him where it is, he knows where it is). The land between stays dark (the real fog,
+     Paolo 11/22). RR.told: what was told, for a checker. */
+  function tellNearest() {
+    var N = net(); if (!N || !N.stops.length) return null;
+    var cx = 0, cy = 0; try { cx = city.x | 0; cy = city.y | 0; } catch (e) { return null; }
+    var b = null, bd = 1e9; N.stops.forEach(function (s) { var d = Math.max(Math.abs(s.land[0] - cx), Math.abs(s.land[1] - cy)); if (d < bd) { bd = d; b = s; } });
+    if (!b) return null;
+    /* the hole is the landing's and the raft's: SHOW THE TOWNS' circle on the landing, and up the glass over the blocks the raft's picture
+       stands over (a raft is a man's size at every zoom, THE GROUND MAY ZOOM, THE PERSON MAY NOT: at the map's own zoom it rises about
+       seven blocks up the glass, and the real fog's cover laid over those blocks cut it off at the waterline), at most four */
+    var up = 3; try { var S0 = sheet(), V0 = S0 && vesselGeo(S0, 'raft', 0, 0, 'x', 0); if (V0) up = Math.max(1, Math.min(4, Math.ceil(V0.h / TH))); } catch (e) {}
+    var lit = 0, cells = [b.at, b.land]; for (var k = 1; k <= up; k++) cells.push([b.at[0] - k, b.at[1] - k]);
+    cells.forEach(function (c, i) { try { if (hidden(c[0], c[1]) && typeof root.fogReveal === 'function') { root.fogReveal(c[0], c[1], 1.6); if (i < 2 && !hidden(c[0], c[1])) lit++; } } catch (e) {} });
+    RR.told = { id: b.id, town: b.towns[0].name, blocks: bd, lit: lit, day: dayT().day };
+    return RR.told;
+  }
+  RR.tellNearest = tellNearest;
   function along(path, i) { var a = path[Math.max(0, i - 1)], b = path[Math.min(path.length - 1, i + 1)]; return Math.abs(b[0] - a[0]) >= Math.abs(b[1] - a[1]) ? 'x' : 'y'; }
   function draw(ox, oy) {
     RR.hits = []; RR.drew = { water: 0, rafts: 0, boats: 0, piers: 0, ride: 0, landWater: 0, flood: 0 };
     if (!RR.on || root.__MAP_BARE || !RR.data) return false;
     var f = flowNow(), S = sheet(), anim = false, t0 = performance.now(), ms = RR.ms = { water: 0, rafts: 0, docks: 0, ride: 0, all: 0 };
     /* the feed hears the water come and go (rule 371's way: a post, never a card) */
-    var fl = f > 0; if (RR.wasFlow !== null && fl !== RR.wasFlow) { var W = words(), p = fl ? W.feed_rain : W.feed_dry;
-      try { if (p && root.BohemiaFeed && root.BohemiaFeed.mouth) root.BohemiaFeed.mouth({ who: p.who, txt: p.txt, kind: 'world', draft: true }); } catch (e) {} RR.feedSaid = (RR.feedSaid | 0) + 1; }
+    var fl = f > 0; if (RR.wasFlow !== null && fl !== RR.wasFlow) { var W = words(), p = fl ? W.feed_rain : W.feed_dry, txt = p && p.txt;
+      if (fl && p && p.txt_near) { var nr = tellNearest(), nm = nr && nr.town; try { if (nm && root.BohemiaFeed && root.BohemiaFeed.shownTown) nm = root.BohemiaFeed.shownTown(nm); } catch (e) {}   /* the feed's own name for a place (his place is never its canon key) */
+        if (nm) txt = fill(p.txt_near, { near: String(nm).toLowerCase() }); }   /* WORLD 25: the post names the landing nearest him */
+      try { if (txt && root.BohemiaFeed && root.BohemiaFeed.mouth) root.BohemiaFeed.mouth({ who: p.who, txt: txt, kind: 'world', draft: true }); } catch (e) {} RR.feedSaid = (RR.feedSaid | 0) + 1; }
     RR.wasFlow = fl;
     /* (b) THE WATER IN THE WASH: brown, the banks left showing, its level the flow's */
     if (fl) { var N = net(); if (N) { var tw = performance.now();
@@ -521,7 +596,7 @@
          to each block of the wash beside it, so the run is one water; foam runs with it; where the next block is under a street the band
          stops at a dark culvert mouth (the box culvert the water dives into). */
       var bw = Math.max(3, TW * 0.36), segs = [], mouths = [], gp = function (x, y) { var q = iso(x, y, ox, oy); return { x: q.sx, y: q.sy + TH / 2 }; };
-      for (var k in N.cells) { var c = N.cells[k]; if (!c.open) continue; var s0 = iso(c.x, c.y, ox, oy); if (!onGlass(s0, TW)) continue; if (hidden(c.x, c.y)) continue;
+      for (var oi = 0, OL = N.open || []; oi < OL.length; oi++) { var c = OL[oi]; var s0 = iso(c.x, c.y, ox, oy); if (!onGlass(s0, TW)) continue; if (hidden(c.x, c.y)) continue;
         var cc = gp(c.x, c.y), any = false;
         [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(function (d) { var nb = N.cells[K(c.x + d[0], c.y + d[1])]; if (!nb) return; any = true;
           var e = gp(c.x + d[0] * 0.5, c.y + d[1] * 0.5); segs.push([cc, e, (c.x * 7 + c.y * 13 + d[0] * 3 + d[1] * 5) % 5]); if (!nb.open) mouths.push(e); });
@@ -545,7 +620,8 @@
         MAP_DEPTH.ref = mapDepthRef(st.at[0], st.at[1]);
         var bob = (mapArtBeat() & 1) ? 1 : 0, bx = null;
         var alx = !!(N.cells[K(st.at[0] + 1, st.at[1])] || N.cells[K(st.at[0] - 1, st.at[1])]);   /* it lies along its channel */
-        mapDepthBlit(function () { bx = vessel(S, 'raft', s1.sx, fy, alx ? 'x' : 'y', bob); }, s1.sx - 60, fy - 80, 120, 100, true);
+        var V = vesselGeo(S, 'raft', s1.sx, fy, alx ? 'x' : 'y', bob), vb = V && V.box;   /* WORLD 25: the cut on the raft's own box, not a fixed 120 x 100 */
+        if (V) mapDepthBlit(function () { bx = vessel(S, 'raft', s1.sx, fy, alx ? 'x' : 'y', bob, V); }, vb.x, vb.y, vb.w, vb.h, true);
         MAP_DEPTH.ref = null;
         if (bx) { RR.hits.push({ box: { x: bx.x, y: bx.y, w: bx.w, h: bx.h }, s: st }); RR.drew.rafts++; } });
       ms.rafts = performance.now() - tw;

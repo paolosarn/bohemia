@@ -8525,6 +8525,14 @@ GATES = [
      "after the landings at the raft's own fare, one way (the boat never offers the wash); on the demo in the first rain: the outflow and "
      "its water drawn at the mouth; a real ride Anarchists to Boulder Beach under the streets, down the wash, across the lake, up the "
      "pier, the town open, the fare and the clock paid; planted (the lake run off) no marina on the card. about 2 min", True),
+    ('A STRANGER MEETS THE RAFT', ['node', 'gates/a_stranger_meets_the_raft_gate.js'],
+     "WORLD 25 gate, 12/5, ask row 874 (EYES FIVE: a stranger's first rain had no raft near him, 2 of 13 towns had a landing), rule "
+     "501(b) 'which is most of them': every town's own drain runs under the streets to the nearest water within the file's drain_blocks "
+     "(drains feeding drains), the net keyed by the seated towns, the frame reads the open water only, the raft's depth cut on its own "
+     "box; on the demo, a stranger's new game in the dark (K7QM9X, the valley EYES walked): his first rain at his first town, @thewash "
+     "names the landing at his door, the raft and the flooded street on his glass, a real tap opens the raftman's card; out on the map "
+     "the dark opens over the landing it names, one nobody named stays dark; 40 new games' valleys: most towns have a landing (never "
+     "under 6 of 14), every drain under the streets; planted (no drains, the way it was) the empty first rain EYES found. about 2 min", True),
     ('THE BANDS KEEP CLEAR', ['node', 'gates/the_bands_keep_clear_gate.js'],
      "WORLD 23 gate, 12/4, WORLD 21's NEXT (1), rule 502(b), 499(h): a roaming band under his company's line that sees him (the map's own "
      "sight, no farther than his) steps away from him instead of on (engine/bohemia_parties.js shy, honoured by advance and the living "

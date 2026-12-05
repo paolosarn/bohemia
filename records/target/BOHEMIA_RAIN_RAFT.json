@@ -8,6 +8,8 @@
     "reach_why": "MEASURED on the demo valley: with the open wash and the storm trunks under the city (om.under.storm), 7 of 13 towns sit within 4 blocks (Anarchists, Church, Homeless, Mob, Network, Reds, Volunteers): 'most of them', his words; at 5 it is still 7, at 3 it is 5.",
     "merge_blocks": 3,
     "merge_why": "two towns whose landings are this close share one (the north cluster's four towns sit on one trunk), so the card never offers a ride of two blocks",
+    "drain_blocks": 12,
+    "drain_why": "WORLD 25 12/5 (ask row 874, EYES FIVE: a stranger's first rain had no raft near him; rule 501(b), his words 'all settlements next to a wash and sewer system, which is most of them'): a town past reach_blocks of the valley's water gets its own drain under the streets to the nearest water within this many blocks (its ground to the water, the longer side), and a drain is water the next town's drain may join, the nearest town first. REAL: the valley's flood system is about 600 miles of channels and storm drains (the Clark County Regional Flood Control District's); every street drains into a channel, and the big washes (Flamingo, Tropicana, Duck Creek) run 3 to 5 km apart; 12 blocks is 4.6 km at the region law's 384 m. MEASURED on 40 new games' valleys (the seeded bases on the real map): towns with a landing, mean (least): 0 blocks 3.5 (1) as before, 8 blocks 6.8 (4), 10 blocks 8.0 (4), 12 blocks 9.3 of 14 (6), 16 blocks 12.0 (8, nearly all: past 'most'). 12 is most of them in 34 games of 40; the drains add 62 blocks under the streets on the mean (the frame draws only the open water, so none of them is drawn).",
     "mins_per_block": 1.6,
     "mins_why": "a flash flood in a concrete channel runs 3 to 6 m/s (Clark County Regional Flood Control District; USGS); a raft riding it near 4 m/s crosses a 384 m block (the region law's block) in about 96 s",
     "ms_per_block": 110,
@@ -104,7 +106,9 @@
     "ashore": "You get off where you are. The raft goes on without you.",
     "feed_rain": {
       "who": "@thewash",
-      "txt": "washes running. tunnel people got the rafts in. dont stand in the channel idiots"
+      "txt": "washes running. tunnel people got the rafts in. dont stand in the channel idiots",
+      "txt_near": "washes running. tunnel people got the rafts in, nearest one ties up by {near}. dont stand in the channel idiots",
+      "txt_near_why": "WORLD 25 12/5 (row 874): the post names the landing nearest him, and the dark opens over it (the job places' way); draft"
     },
     "feed_dry": {
       "who": "@thewash",
