@@ -1,7 +1,7 @@
 # BESTIARY (one file per lane, written only by BESTIARY; newest block on top)
 
 BESTIARY 9 (session_01GKDyutdFQh3TBA9hyCkMf1; the coordinator's VAMILY 12/5 'BESTIARY EIGHT's NEXT, in order... Rule 515(b)... give each beast
-and band a reason to, or not to... Agree it with COMBAT TEN'; rules 480, 482, 495, 499(h), 510 to 515): 12/5 LATEST -- BUILD 12/5p EVERY BAND
+and band a reason to, or not to... Agree it with COMBAT TEN'; rules 480, 482, 495, 499(h), 510 to 515): 12/5 LATEST -- BUILD 12/5q A CARAVAN IS PEOPLE on BUILD 12/5p EVERY BAND
 HAS A REASON, BUILT, NOT YET SEEN. Record: records/BOHEMIA_BESTIARY_NINE_EVERY_BAND_A_REASON_FOR_THE_CAMP_12_5_26.md. VOTE
 bestiary9-every-band-a-reason-for-the-camp-12-5 (two real frames of the fight page: the brigands' first shot on his surgeon, a bison herd
 leaving his cook alone). Bank: banks/BOHEMIA_BESTIARY_NINE_EVERY_BAND_A_REASON_12_5_26.json.
@@ -26,8 +26,11 @@ leaving his cook alone). Bank: banks/BOHEMIA_BESTIARY_NINE_EVERY_BAND_A_REASON_1
   6/0; THE HEALER IS MET 13/0; THE CAMP IS THE CARAVAN 6/0; A FEW, NOT TWELVE 7/0; THE WEIGHT 7/0; PAGES PUBLISH 31/0; DEMO BUILD 25/0;
   ALPHA LOADS 20/0; VOTE TAB 66/0. Red the same on main 15275d3e7: THE PATCH LAYERS R2 (FIGHT 457 > 422) and R5 (91 > 90). NOT RUN:
   MOST JOBS FIT whole (past 10 minutes here; its tool alone 5 min), THE FIGHT IS CLOSE.
-- NEXT, IN ORDER: (1) the wipe's face (WORDS, RUN): he wakes at a quarter of his blood and the face says 'Go get them'. (2) Row 825 (3):
-  the caravan the map sizes 8 comes to the fight as 5 or 6 (count_scale): deal it as rolled or name it on the card. (3) When COMBAT TEN
+- ROW 825 (3) HALF BUILT, BUILD 12/5q (record s5): the map's chase door handed every party he ran down as 'brigands' with no people, and
+  the fight's road roll made 37 in 200 of them animals; now pm.people = 'human' (0 in 200), held by THE GIANTS ARE ONE A4 (6/0, red
+  without it).
+- NEXT, IN ORDER: (1) the wipe's face (WORDS, RUN): he wakes at a quarter of his blood and the face says 'Go get them'. (2) Row 825 (3)'s
+  other half, with WORLD: a map faction's caravan as our faction, rolled on the map through the fight's math, its plate the count. (3) When COMBAT TEN
   stills the camp, re-run tools/bohemia_bestiary_nine_the_camp_bench.js on the real still camp and check s3's table. (4) The reasons'
   'says' into a mouth (WORDS, FIGHT SCREEN; rule 19(c)). (5) PLUMBER: 33 men on a phone's board. (6) The shakedown's words. (7) BESTIARY
   5's list. (8) The House's sergeant (FACTIONS') carries Nimble in act-one armour: the same cause if it ever reads red.

@@ -74,7 +74,7 @@ function ok(name, cond, said) { if (cond) pass++; else fail++; console.log((cond
 
   /* A4 */
   const CW = T('slices/BOHEMIA_CITY_WORLD.html'), JD = T('slices/bohemia_job_danger.js'), FH = T('slices/BOHEMIA_FIGHT.html');
-  const anchors = [[CW, 'if(party) party.people=P.arch;'], [CW, 'party.people = H.arch;'], [JD, 'people: party.people || null'], [FH, "if (p.people && p.people !== 'beast') { w[f] = 0; return; }"],
+  const anchors = [[CW, 'if(party) party.people=P.arch;'], [CW, 'party.people = H.arch;'], [CW, "pm.faction = 'brigands'; pm.people = 'human';"] /* BESTIARY 9 12/5: the chase door (a caravan or patrol he ran down: 37 beast bands in 200 before) */, [JD, 'people: party.people || null'], [FH, "if (p.people && p.people !== 'beast') { w[f] = 0; return; }"],
     [FH, 'const want = th.want, count = Math.min(packMax(p.faction) || Infinity']].filter(a => a[0].indexOf(a[1]) < 0).map(a => a[1]);
   ok('A4 the doors', !anchors.length, 'missing: ' + (anchors.join(' | ') || 'none'));
 

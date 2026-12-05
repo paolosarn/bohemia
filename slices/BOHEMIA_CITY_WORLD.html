@@ -23212,7 +23212,10 @@ function mapContact(){
     var id = PARTY_CHASE; PARTY_CHASE = null; PARTY_SEL = null; PARTY_FOUGHT[id] = loopDay();
     try{ if(p.agenda === 'caravan') (window.__RAIDED_CARAVAN = window.__RAIDED_CARAVAN || {})[id] = 1; }catch(_e){}   /* STAFF 4 (rule 499(h)): a caravan he chose to hit, for the Brigand's count below */
     var n = partySizeOf(p), r = []; for(var k = 0; k < n; k++) r.push({ arch: 'human' });
-    var pm = null; try{ pm = partyMath('roaming', { x: city.x, y: city.y }); pm.count = n; pm.word = partyWord(n); pm.faction = 'brigands'; }catch(_e){}
+    var pm = null; try{ pm = partyMath('roaming', { x: city.x, y: city.y }); pm.count = n; pm.word = partyWord(n); pm.faction = 'brigands'; pm.people = 'human'; }catch(_e){}
+    /* BESTIARY 9 12/5 (ask row 825 (3), rule 502(b)): the party he ran down is people (its roster above is arch 'human'), so the fight's road
+       roll never turns a caravan or a patrol into animals (BOHEMIA_FIGHT.html roadOpts, BESTIARY 7's party.people). MEASURED BEFORE, the
+       fight's own roll of this door's party, 200 seeds: 37 beast bands (coyotes, bulls, hogs, llamas, horses, bison, shrub-oxen, a lion) */
     /* BESTIARY 6 (rule 502(b), engine/bohemia_band_stands.js): a band under his company's line is Battle Brothers' 'weaker' party: it
        does not stand when he comes, it scatters (the small party is the faster one), and he is never fed one or two men */
     if(pm && window.BohemiaBandStands && BohemiaBandStands.weaker(n, pm, p.agenda, partyV('roaming'))){

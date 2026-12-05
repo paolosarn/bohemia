@@ -101,13 +101,21 @@ and harder still. The coin flip is twelve men of level 8 in the city shelf's kit
 after day 60, the leader, a champion): TUNING's felt numbers and WORLD's tool, as BESTIARY 8 routed. Two asks, named: WORLD, the tool
 reads the game's most(); TUNING, the city shelf's day-90 kit against the late marauder.
 
-## 5. THE REST OF THE LIST (BESTIARY 8's (3) to (7)), NOT REACHED THIS ROUND
-(3) the wipe's face (WORDS, RUN); (4) PLUMBER: 33 men on a phone's board; (5) row 825 (3) the caravan the map sizes 8 that the fight
-thins to 5 or 6 (count_scale), to be named on the card or dealt as rolled; (6) the shakedown's words; (7) BESTIARY 5's list.
+## 5. BESTIARY 8's NEXT (5), ROW 825 (3): THE CARAVAN HE RUNS DOWN, HALF BUILT (BUILD 12/5q)
+TRACED: the map's chase door (BOHEMIA_CITY_WORLD.html mapContact, PARTY_CHASE) hands the fight every party he runs down as 'brigands' (the
+map's 'not rolled yet') with a roster of people, and no party.people; the fight's road roll (roadOpts) then rolls the road's faction for it.
+MEASURED BEFORE (the fight's own roll of that party, count 8, day 40, 200 seeds): 37 beast bands (coyotes 13, hogs 7, bulls 6, llamas 5,
+horses 2, shrub-oxen 2, a bison, a lion), and the people bands thinned by their faction (the House 6, the water people 6, the hired 4).
+BUILT: the door names its party people (pm.people = 'human', BESTIARY 7's rule for a road card): 0 beast bands in 200. THE GIANTS ARE ONE A4
+holds the door (red without it). LEFT, WORLD's: which of our factions a map faction's caravan is (the Mob's, the Caravans'), so the band is
+its own and its count the plate's; then the map rolls it through the fight's math (rule 208(e)) and the card says what stands.
+
+## 6. THE REST OF THE LIST (BESTIARY 8's (3), (4), (6), (7)), NOT REACHED THIS ROUND
+(3) the wipe's face (WORDS, RUN); (4) PLUMBER: 33 men on a phone's board; (6) the shakedown's words; (7) BESTIARY 5's list.
 
 ## ROUTED
 COMBAT TEN: s3 (the still camp's numbers; the table needs no change). STAFF SIX: s3 (which fights). WORDS, FIGHT SCREEN: the reasons'
-'says' in a mouth. TUNING: s4 (the day-90 kit), every pull in the table (draft). WORLD: s4 (the job tool's cap). FACTIONS: the House's
+'says' in a mouth. TUNING: s4 (the day-90 kit), every pull in the table (draft). WORLD: s4 (the job tool's cap), s5 (a map faction's caravan as our faction). FACTIONS: the House's
 sergeant keeps Nimble in its act-one armour (measured nothing red; the same cause if it ever is).
 [bb Battle Brothers' raiders go for the wagons because the donkeys are the easy kill and the prize; a herd never does]
 [analog horror: the radio in the cart keeps playing the cook's station while something circles it]
