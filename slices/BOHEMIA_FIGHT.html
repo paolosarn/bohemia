@@ -3672,8 +3672,8 @@ const FIGHT = (function () {
     /* AT CAMP (C2, a crew found him camped: CAMP THREE's opts.camp): by the fire, on the tiles nearest it behind his front column, within
        three of it; the third column for whoever the fire has no room for */
     const fire = camp && Array.isArray(camp.pieces) ? camp.pieces.filter(function (p) { return p && p.sprite === 'fire' && isFinite(p.u) && isFinite(p.v); })[0] : null;
-    if (fire) { const fx = Math.floor(fire.u), fy = Math.floor(fire.v), near = [];
-      for (let y = 0; y < S.h; y++) for (let x = 0; x <= col + back && x < S.w; x++) { const d = Math.max(Math.abs(x - fx), Math.abs(y - fy)); if (d >= 1 && d <= 3 && free(x, y)) near.push({ x: x, y: y, d: d }); }
+    if (fire) { const fx = Math.floor(fire.u), fy = Math.floor(fire.v), near = [], own = campOwnSpots(left, camp, col + back, free);   /* CAMP SIX: each by his own piece first */
+      for (let y = 0; y < S.h; y++) for (let x = 0; x <= col + back && x < S.w; x++) { const d = Math.max(Math.abs(x - fx), Math.abs(y - fy)); if (d >= 1 && d <= 3 && free(x, y) && !own[x + ',' + y]) near.push({ x: x, y: y, d: d }); }
       near.sort(function (a, b) { return a.d - b.d || a.x - b.x; });
       while (left.length && near.length) { const u = left.shift(), t = near.shift(); u.x = t.x; u.y = t.y; u.slot = 'camp:fire'; }
       S.campFire = { x: fx, y: fy }; }
@@ -3686,6 +3686,22 @@ const FIGHT = (function () {
       while (left.length && ys.length) { const u = left.shift(); u.x = x; u.y = ys.shift(); u.slot = 'camp'; }
     }
     left.forEach(function (u) { u.x = -1; u.y = -1; const at = anyOpen(col + back + back, Math.round(mid)); if (at) { u.x = at.x; u.y = at.y; u.slot = 'camp'; } });
+  }
+  /* CAMP SIX 12/5 (VAMILY rule 515(b): the camp is the caravan; 'your camp is where they come from'): a crew that finds him camped finds
+     each of the camp's people where the camp drew him, by his own piece (the hand-over names whose piece: bohemia_camp_board.js handOver
+     'follower'), on the free tile nearest it within two, never in front of his front column; whoever has no piece, or no tile by it,
+     goes to the fire's ring as before. Returns the tiles taken. window.__CAMP_FIGHT_BY_THE_FIRE (the page's): the way it was */
+  function campOwnSpots(left, camp, xMax, free) {
+    const took = {}; if (!camp || !Array.isArray(camp.pieces) || (typeof window !== 'undefined' && window.__CAMP_FIGHT_BY_THE_FIRE)) return took;
+    for (let i = 0; i < left.length; i++) {
+      const u = left[i], p = camp.pieces.filter(function (q) { return q && q.follower && q.follower === u.staffId && isFinite(q.u) && isFinite(q.v); })[0]; if (!p) continue;
+      const px = Math.floor(p.u), py = Math.floor(p.v); let best = null;
+      for (let y = Math.max(0, py - 2); y <= Math.min(S.h - 1, py + 2); y++) for (let x = Math.max(0, px - 2); x <= Math.min(xMax, px + 2, S.w - 1); x++) {
+        if (took[x + ',' + y] || !free(x, y)) continue; const d = Math.max(Math.abs(x - px), Math.abs(y - py)); if (!best || d < best.d) best = { x: x, y: y, d: d }; }
+      if (!best) continue;
+      u.x = best.x; u.y = best.y; u.slot = 'camp:own'; took[best.x + ',' + best.y] = 1; left.splice(i--, 1);
+    }
+    return took;
   }
   /* where he may stand one in the lineup (C2): his back column and behind it, never the front column */
   function staffZone(x, y) { const col = (S.cols || R('ours.start_cols'))[0]; return inBoard(x, y) && x <= col - 1; }
@@ -4653,6 +4669,7 @@ const FIGHT = (function () {
     finish(t, a);   /* PERKS 4: FINISHER, the line sees it */
     if (t.side === 'them') unplug(t, a);
     if (sw) sparkOff(t, t.vest.cells, 'switch');
+    dogLoose(t);   /* THE DOG BREAKS LOOSE (CAMP SIX): a man down with the dog on his belt lets it loose where he fell */
   }
   /* ---------------- THE CELL VEST (COMBAT 5 ship 2, rule 305, ask line 297, Paolo 11/2: 'a character build... the main point of
      this guy is to die on the battlefield, or at least fuck something up so bad he faints... I want it to be realistic too'; the
@@ -5716,7 +5733,7 @@ const FIGHT = (function () {
     return DIRS.map(function (d) { return { x: u.x + d[0], y: u.y + d[1] }; })
       .filter(function (q) { return passable(q.x, q.y) && !unitAt(q.x, q.y) && !squeezes(u.x, u.y, q.x, q.y, u) && level(q.x, q.y) === level(u.x, u.y); });
   }
-  function letGo(u, q) {
+  function letGo(u, q, loose) {
     const D = u.belt, n = D.numbers, kind = D.enemy_row, r = DB.enemies.rows.filter(function (e) { return e.id === kind; })[0] || {};
     const bite = DB.beastAttacks.rows.filter(function (x) { return x.id === D.bite; })[0] || naturalOf(kind);
     const lp = R('ours.bestiary').look_pools[kind], pl = R('ours.people_looks').band, pool = (lp && pl[lp]) || pl[kind] || pl['default'];
@@ -5728,8 +5745,19 @@ const FIGHT = (function () {
     d.ap = d.apTurn; d.turnIni = curIni(d);
     u.dogOut = d.id;
     S.order.splice(S.idx + 1, 0, d.id);   /* it acts at once: the next turn of this round is the dog's */
-    emit({ t: 'dog', id: d.id, by: u.id, x: q.x, y: q.y });
+    emit(loose ? { t: 'dog', id: d.id, by: u.id, x: q.x, y: q.y, loose: true } : { t: 'dog', id: d.id, by: u.id, x: q.x, y: q.y });
     return d;
+  }
+  /* THE DOG BREAKS LOOSE (CAMP SIX 12/5, CAMP FIVE's NEXT (1); rule 499(f)(h)): Battle Brothers, bb_all/1033_Hounds: 'If a brother is
+     killed with the hound still equipped, the hound will be automatically unleashed on top of the dead brother.' A man of his who falls
+     (dead, or struck down: both leave the board) with the dog still on his belt lets it loose on his own tile, free of cost, and it takes
+     the next turn as LET GO's does. The rule is a sourced row of the file (hounds.json loose); a modder's null keeps the old way, the dog
+     going down with him. */
+  function dogLoose(t) {
+    const L = DB.hounds && DB.hounds.loose; if (!L || !L.value || !t || t.side !== 'you' || !t.belt || t.dogOut || t.staff || t.dog || t.decoy || S.over) return null;
+    if (!inBoard(t.x, t.y) || unitAt(t.x, t.y)) return null;
+    DB.read['hounds.loose'] = L.source;
+    return letGo(t, { x: t.x, y: t.y }, true);
   }
   /* AUTO lets it go the way he does (note 5): held until he is ringed (two or more of theirs beside him), then onto the free tile
      beside the most of them, so it bites at once */
@@ -10110,7 +10138,7 @@ function startAnimHeard(a) {
     /* THE DECOY (rule 367): set down and knocked over, said on the board (draft:true) */
     /* THE DOG LET GO IS PLAYED (SOUNDS THREE 12/1): 'dog' was missing from NOTE_BEATS, so take() never made it a note and this line never ran:
        no LET GO said over the dog, no sound (measured on the bare fight, the Lone Wolf letting it go: 0 let_go asked) */
-    if (e.t === 'dog' && u) { const by = FIGHT.byId(e.by); pop(u, DOG_SAYS.tag, '#e0b062', true, wfill(DOG_SAYS.gone, { name: by ? (by.main ? 'You' : by.name) : 'Someone' })); sfx('let_go', { side: u.side }); }   /* __THE_DOG_ON_HIS_BELT__ */
+    if (e.t === 'dog' && u) { const by = FIGHT.byId(e.by); pop(u, e.loose ? DOG_SAYS.looseTag : DOG_SAYS.tag, '#e0b062', true, e.loose ? (by && by.main ? DOG_SAYS.looseYou : wfill(DOG_SAYS.loose, { name: by ? by.name : 'Someone' })) : wfill(DOG_SAYS.gone, { name: by ? (by.main ? 'You' : by.name) : 'Someone' })); sfx('let_go', { side: u.side }); }   /* __THE_DOG_ON_HIS_BELT__ */
     if (e.t === 'decoy' && u) { const by = FIGHT.byId(e.by); pop(u, 'cutout', '#d8c8a0', true, (by ? by.name : 'Someone') + ' sets down a cardboard cutout.'); sfx('set_down', { side: u.side }); }
     if (e.t === 'knocked' && u) { pop(u, 'cardboard', '#c8b890', true, 'The cutout goes over. It was cardboard.'); sfx('body_land', { side: u.side }); }
     if ((e.t === 'dead' || e.t === 'down' || e.t === 'fled') && u) UI.fallN = (UI.fallN || 0) + 1;   /* the class read and the last stand look again */
@@ -14328,7 +14356,8 @@ function selfMarks(u, id) { return id === 'rally_the_troops' ? FIGHT.rallyable(u
 const WALL_SAYS = { button: 'SHIELD WALL' };
 /* __THE_DOG_ON_HIS_BELT__ (COMBAT SEVEN 11/30, rule 499(f)): the dog's words; the button is the file's (hounds.json unleash.button). draft:true */
 const DOG_SAYS = { button: function () { return String(((DB.hounds || {}).unleash || {}).value ? DB.hounds.unleash.value.button : 'LET GO').toUpperCase(); },
-  where: 'Tap a free tile next to you. The dog goes from there, right away, on its own.', tag: 'LET GO', gone: '{name} lets the dog go.' };   /* draft:true */
+  where: 'Tap a free tile next to you. The dog goes from there, right away, on its own.', tag: 'LET GO', gone: '{name} lets the dog go.',
+  looseTag: 'LOOSE', loose: '{name} is down. The dog breaks loose.', looseYou: 'You are down. Your dog breaks loose.' };   /* draft:true; CAMP SIX: THE DOG BREAKS LOOSE */
 function selfSay(u, id, done) {   /* done: the line as it stands once used (read before the use: RECOVER's breath back is counted on what he had) */
   const n = FIGHT.skillNums(u, id) || {}, back = id === 'recover' ? Math.round(u.fat) - Math.round(u.fat * (1 - (n.fatigue_reduction_pct || 0) / 100)) : id === 'rally_the_troops' || id === 'fearsome' ? selfMarks(u, id).length : 0;
   const t = SELF_SAYS[id] ? wfill(SELF_SAYS[id], { name: u.main ? 'you' : u.name, n: back }) : perkName(id).toUpperCase() + '.';

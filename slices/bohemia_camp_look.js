@@ -420,7 +420,13 @@
     var key = K.st.key + '|' + K.st.hour;
     if (K.folkKey === key) return K.folk;
     var out = [], hide = false, FM = K.st.fv && CB() ? CB().fromFight() : [];
-    var stood = function (e) { var n = String(e.name || '').toUpperCase(); for (var i = 0; i < FM.length; i++) if ((e.main && FM[i].main) || (!e.main && n && FM[i].name === n)) return [FM[i].x, FM[i].y]; return null; };
+    var stood = function (e) { var n = String(e.name || '').toUpperCase(); for (var i = 0; i < FM.length; i++) if (!FM[i].staff && ((e.main && FM[i].main) || (!e.main && n && FM[i].name === n))) return [FM[i].x, FM[i].y]; return null; };
+    /* CAMP SIX 12/5 (VAMILY rule 515(b), Paolo 12/5: 'our camp retinue people... they don't move... that's how Battle Brothers does
+       caravans'): the camp's people stood at the back of the fight with their carts, Battle Brothers' wagons; a camp made off that
+       fight is pitched by the same people from where they stood, never rolled in off the road as if they had been somewhere else
+       (MEASURED BEFORE: every follower came in from 900 px off the road's left, the fight's caravan gone from the board in one cut).
+       window.__CAMP_CARAVAN_OFF_ROAD: the way it was */
+    var stoodStaff = function (id) { if (root.__CAMP_CARAVAN_OFF_ROAD) return null; for (var i = 0; i < FM.length; i++) if (FM[i].staff && FM[i].staff === id) return [FM[i].x, FM[i].y]; return null; };
     K.st.acts.forEach(function (e) {
       var sp = K.st.spots[e.i]; if (!sp) return;
       if (e.main) { if (e.act === 'lie' || e.act === 'rest' || e.act === 'mend' || e.act === 'sleep') hide = true; else return; }   /* the main character walks to your taps unless he is hurt */
@@ -440,7 +446,7 @@
         if (act === 'tend') { var hurt = out.filter(function (e) { return e.campMan && !e.main && !tended[e.slot] && (e.act === 'lie' || e.act === 'rest'); })
             .sort(function (a, b) { return ((a.act === 'lie' ? 0 : 1) - (b.act === 'lie' ? 0 : 1)) || ((a.blood || 0) - (b.blood || 0)); })[0];
           if (hurt) { tended[hurt.slot] = 1; x = Math.round(hurt.x + FOLLOWER_TEND.dx * (hurt.act === 'lie' ? 1 : 0.5)); y = Math.round(hurt.y + FOLLOWER_TEND.dy); f = faceTo(x, y, hurt.x + (hurt.act === 'lie' ? FOLLOWER_TEND.dx : 0), hurt.y - 4); } }
-        out.push({ campFollower: true, follower: p.follower, look: r.look, name: r.name || '', act: act, face: f, loop: [f], beat: i % 4, x: x, y: y, ph: 0, slot: 100 + i, clip: 'wait' });
+        out.push({ campFollower: true, follower: p.follower, look: r.look, name: r.name || '', act: act, face: f, loop: [f], beat: i % 4, x: x, y: y, ph: 0, slot: 100 + i, clip: 'wait', from: stoodStaff(p.follower) });
       }); } catch (e) {}
     out.sort(function (a, b) { return a.y - b.y; });
     K.folk = out; K.folkKey = key; K.hide = hide;
@@ -1230,7 +1236,8 @@
       nightIn: K.nightIn | 0, tape: K.tapeShown || null, bars: { shown: K.barsShown | 0, alpha: K.barsAlpha == null ? null : Math.round(K.barsAlpha * 100) / 100, at: K.barsAt || {} }, sun: { min: K.sunT == null ? null : Math.round(K.sunT), shadowDx: K.shadowDx == null ? null : K.shadowDx },   /* CAMP FOUR rule 482 */
       dog: K.dogShown || null,
       walking: Object.keys(K.walk || {}).filter(function (k) { var w = K.walk[k], n = root.performance ? performance.now() : Date.now(); return w.ms && n - w.t0 < w.ms; }),
-      drawnPos: (K.folk || []).map(function (m) { return { name: m.name || (m.main ? 'YOU' : m.look), x: m.drawX != null ? Math.round(m.drawX) : null, y: m.drawY != null ? Math.round(m.drawY) : null, act: m.act }; }) };
+      drawnPos: (K.folk || []).map(function (m) { return { name: m.name || (m.main ? 'YOU' : m.look), x: m.drawX != null ? Math.round(m.drawX) : null, y: m.drawY != null ? Math.round(m.drawY) : null, act: m.act }; }),
+      caravan: (K.folk || []).filter(function (m) { return m.campFollower; }).map(function (m) { return { follower: m.follower, name: m.name, look: m.look, from: m.from ? [Math.round(m.from[0]), Math.round(m.from[1])] : null, x: Math.round(m.x), y: Math.round(m.y) }; }) };   /* CAMP SIX (rule 515(b)): the camp's people, and where each came from */
   }
   /* ==== CAMP FOUR __THE_CAMP_DRAWS_ON_THE_KEY__ (rule 480(c), the routine 'camp at night smooth'; rule 495(a)): MEASURED, the demo upright
      on a phone slowed four times, the camp at night at rest (the clock stopped, his men whole): 9.7 to 11 frames a second, every frame

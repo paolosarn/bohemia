@@ -27,6 +27,16 @@
   },
   "source": "bb_all/1033_Hounds.txt: 'the Unleash skill which allows you to release the hound in any adjacent and unoccupied hex for a cost of 3 AP and 15 fatigue'; bb_all/2174_Wardog.txt: 'When you unleash them, they will act immediately. You can not control Wardogs you release, they act on their own.'"
  },
+ "loose": {
+  "value": {
+   "where": "on his own tile, where he fell",
+   "when": "he falls (dead or struck down) with the dog still on his belt",
+   "acts_at_once": true,
+   "cost": "none"
+  },
+  "source": "bb_all/1033_Hounds.txt: 'If a brother is killed with the hound still equipped, the hound will be automatically unleashed on top of the dead brother.'",
+  "by": "CAMP SIX 12/5 (CAMP FIVE's NEXT (1), VAMILY rule 499(f)(h)): slices/BOHEMIA_FIGHT.html dogLoose; null keeps the old way (the dog goes down with him); a dog that lives with its man dead comes home to the stash (engine/bohemia_dog_belt.js home)"
+ },
  "behaviour": {
   "value": {
    "rushes": [

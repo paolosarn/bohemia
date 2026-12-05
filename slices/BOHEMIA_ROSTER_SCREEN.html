@@ -218,6 +218,7 @@ html body .lugrid.bst-col button.bst-row.on b.bst-chg{color:#1d5a12}
    his slot is the arrow and the amount (rule 223(b)) */
 #bag .slot b[data-dmg]::before{content:"";display:inline-block;width:14px;height:14px;margin:0 1px -3px 0;background:url(stat_icons/damage.png) center/14px 14px no-repeat;image-rendering:pixelated}
 #said i.bst-dmgi{display:inline-block;width:14px;height:14px;margin:0 2px -3px 0;background:url(stat_icons/damage.png) center/14px 14px no-repeat;image-rendering:pixelated}
+#said i.bst-hpi{display:inline-block;width:14px;height:14px;margin:0 2px -3px 0;background:url(stat_icons/hp.png) center/14px 14px no-repeat;image-rendering:pixelated}   /* CAMP SIX: the dog's hitpoints on its line */
 #card .gslot em.d.up::before,#card .gslot em.d.dn::before{content:"";display:inline-block;width:9px;height:9px;margin:0 2px 0 0;background:0 0/9px 9px no-repeat;image-rendering:pixelated}
 #card .gslot em.d.up::before{background-image:var(--bst-arrow-up)} #card .gslot em.d.dn::before{background-image:var(--bst-arrow-dn)}
 /* ==== end __UI_THREE_STATS__ ==== */
@@ -881,7 +882,8 @@ function slotEl(m, sl){
   else { var e = document.createElement('b'); e.className = 'v'; e.textContent = '—'; d.appendChild(e); }
   /* the comparison lands on the slot it would go in, before the second tap */
   var c = S.cmp != null ? S.bag[S.cmp] : (S.hover != null ? S.bag[S.hover] : null);
-  if(c && slotOf(c) === sl){ d.classList.add('cmp'); var dv = delta(c, m), em = document.createElement('em'); em.className = 'd ' + (dv > 0 ? 'up' : dv < 0 ? 'dn' : ''); em.textContent = (dv > 0 ? '+' : '') + dv; d.appendChild(em); }
+  if(c && slotOf(c) === sl){ d.classList.add('cmp'); }   /* CAMP SIX: lit; a dog has no number to beat, so only a piece wears the number */
+  if(c && slotOf(c) === sl && c.kind !== 'dog'){ var dv = delta(c, m), em = document.createElement('em'); em.className = 'd ' + (dv > 0 ? 'up' : dv < 0 ? 'dn' : ''); em.textContent = (dv > 0 ? '+' : '') + dv; d.appendChild(em); }
   d.addEventListener('click', function(){ if(S.dragged) return; tapSlot(sl); });
   d.addEventListener('contextmenu', function(e){ e.preventDefault(); if(m.gear[sl] && !flat){ S.pick = null; unequip(sl); } });   /* a computer: right-click takes it off, Battle Brothers' own */
   return d;
@@ -1096,21 +1098,36 @@ function drawBag(){
   });
   if(!shown){ var no = document.createElement('div'); no.className = 'none'; no.textContent = S.bag.length ? 'Nothing here fits.' : 'The stash is empty. The market and the fights fill it.'; el.appendChild(no); }
 }
+/* whose slot, in his words: 'YOUR' for the man he made (MEASURED: 'YOU'S MAIN HAND'), else the man's first name's */
+function whose(m){ return m && m.main ? 'YOUR' : esc(String(m && m.name || '').split(' ')[0]) + "'S"; }
 /* the comparison, in the one line: what it is, what he wears there now, the difference; and how to put it on */
 function compareLine(it){
   var m = S.crew[S.sel]; if(!m || !it) return;
   if(it.trade) return goodLine(it);   /* __TRADE_GOODS_CARRIED__: nobody wears a good */
+  if(it.kind === 'dog') return dogLine(it, m);   /* CAMP SIX: a dog says what it does, not a number it does not have */
   var s = slotOf(it), cur = m.gear[s], dv = delta(it, m);
   var tw = s === 'main' && C.twoHanded(it) && m.gear.off ? ' The ' + shortName(it) + ' takes both hands: the ' + shortName(m.gear.off) + ' goes to the stash.' : s === 'off' && m.gear.main && C.twoHanded(m.gear.main) ? ' The ' + shortName(m.gear.main) + ' takes both hands, so it goes to the stash.' : '';   /* RUN TWO rule 194(c): the weapon takes both hands, the shield is one */
   say('<b>' + esc(shortName(it).toUpperCase()) + '</b> ' + esc(numsText(it)) +
-      '<br>' + esc(m.name.split(' ')[0]) + "'S " + esc(SLOT_NAME[s]) + ': ' + (cur ? esc(shortName(cur)) + ' ' + esc(numsText(cur)) : 'nothing') +
+      '<br>' + whose(m) + ' ' + esc(SLOT_NAME[s]) + ': ' + (cur ? esc(shortName(cur)) + ' ' + esc(numsText(cur)) : 'nothing') +
       ' <b class="' + (dv > 0 ? 'up' : dv < 0 ? 'dn' : '') + '">' + (dv > 0 ? '+' : '') + dv + '</b>' +
       (S.cmp != null ? '  TAP IT AGAIN TO PUT IT ON.' : '') + esc(tw), true);
+}
+/* CAMP SIX 12/5 (CAMP FIVE's NEXT (2); rule 499(f), Paolo 11/30 note 5: 'a dog that can be my accessory that I can release at any
+   time'): MEASURED, a dog in the stash compared as a number it does not have ('GUARD DOG bite 20-35  hits 50 ... +0'): no plus or minus
+   means anything for a dog. Now its own three short lines, the game's own icons (damage, hitpoints): what it bites for and what it
+   takes, whose belt it goes on and what is there now, and LET GO in his words. The phone stands over the right of the line's foot,
+   so the second and third stay short. Words draft:true */
+function dogLine(it, m){
+  var n = String(it.nums || ''), b = n.match(/bite\s+(\d+)\s*-\s*(\d+)/i), h = n.match(/hits\s+(\d+)/i), cur = m.gear.belt;
+  say('<b>' + esc(shortName(it).toUpperCase()) + '</b>' + (b ? ' <i class="bst-dmgi" aria-hidden="true"></i>BITES ' + b[1] + '-' + b[2] : '') +
+      (h ? ' <i class="bst-hpi" aria-hidden="true"></i>' + h[1] + '<i class="bst-sr"> hitpoints</i>' : '') +
+      '<br>' + whose(m) + ' ' + esc(SLOT_NAME.belt) + ': ' + (cur ? esc(shortName(cur).toUpperCase()) : 'nothing') +
+      '<br>LET GO: IT FIGHTS ON ITS OWN.' + (S.cmp != null ? ' TAP AGAIN TO WEAR IT.' : ''), true);   /* draft:true; 51 letters at most: the line's width on an upright phone */
 }
 /* the slot the comparison lands on, without redrawing him (a mouse passing over the stash) */
 function paintCmp(){ var m = S.crew[S.sel]; if(!m) return; var c = S.cmp != null ? S.bag[S.cmp] : (S.hover != null ? S.bag[S.hover] : null), to = c ? slotOf(c) : null;
   [].forEach.call(document.querySelectorAll('#card .gslot'), function(g){ var on = g.dataset.slot === to; g.classList.toggle('cmp', on); var em = g.querySelector('em.d'); if(em) em.remove();
-    if(on){ var dv = delta(c, m); em = document.createElement('em'); em.className = 'd ' + (dv > 0 ? 'up' : dv < 0 ? 'dn' : ''); em.textContent = (dv > 0 ? '+' : '') + dv; g.appendChild(em); } });
+    if(on && c.kind !== 'dog'){ var dv = delta(c, m); em = document.createElement('em');   /* CAMP SIX: a dog has no number to beat, so no 0 on the slot */ em.className = 'd ' + (dv > 0 ? 'up' : dv < 0 ? 'dn' : ''); em.textContent = (dv > 0 ? '+' : '') + dv; g.appendChild(em); } });
   paintStats(); }   /* __UI_THREE_STATS__: the piece under the mouse shows on his bars too */
 /* ==== __UI_THREE_STATS__ (UI THREE [stats are bars and arrows], rule 223(b): 'an up green icon or a down red icon plus the
    number... I don't even want to see it would go from 63 to 68'). THE PIECE COMPARED, ON HIS BARS: what his numbers become in

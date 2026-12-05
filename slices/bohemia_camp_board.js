@@ -366,8 +366,10 @@
     var f = fit(L, B.kit, B.sq); if (!f) return null;
     var cx = B.pitch.x + B.pitch.w / 2, cy = B.pitch.y + B.pitch.h / 2, th = f.T * AR;
     return { x: B.pitch.x, y: B.pitch.y, w: B.pitch.w, h: B.pitch.h, n: B.pitch.n, k: Math.round((PERSON / ZK) / f.T * 1e6) / 1e6, tall: f.tall,
-      pieces: L.pieces.filter(function (p) { return p.kind !== 'slain'; }).map(function (p) { return { sprite: p.sprite, key: p.key, kind: p.kind,
-        u: Math.round((cx + (p.x - f.c[0]) / f.T) * 1000) / 1000, v: Math.round((cy + (p.y - f.c[1]) / th) * 1000) / 1000 }; })
+      pieces: L.pieces.filter(function (p) { return p.kind !== 'slain'; }).map(function (p) { var o = { sprite: p.sprite, key: p.key, kind: p.kind,
+        u: Math.round((cx + (p.x - f.c[0]) / f.T) * 1000) / 1000, v: Math.round((cy + (p.y - f.c[1]) / th) * 1000) / 1000 };
+        if (p.follower) o.follower = p.follower;   /* CAMP SIX (rule 515(b)): whose piece, so a fight at camp stands him by it */
+        return o; })
         .sort(function (a, b) { return a.v - b.v; }),
       board: B.out.dealt ? B.out.dealt.name : null, sig: B.out.dealt ? B.out.dealt.sig : null, die: B.ask ? B.ask.__deal : null };
   }
@@ -691,7 +693,9 @@
   function fromFight() {
     if (!B.fv || !B.fv.men) return [];
     var Z = B.fv.rise;
-    return B.fv.men.map(function (m) { var up = Z && Z[m.y] ? +Z[m.y][m.x] || 0 : 0, p = fvPic(m.x + 0.5, m.y + 0.9 - up); return { name: m.name, main: !!m.main, x: Math.round(p[0]), y: Math.round(p[1]), tile: [m.x, m.y], up: up }; });
+    return B.fv.men.map(function (m) { var up = Z && Z[m.y] ? +Z[m.y][m.x] || 0 : 0, p = fvPic(m.x + 0.5, m.y + 0.9 - up), o = { name: m.name, main: !!m.main, x: Math.round(p[0]), y: Math.round(p[1]), tile: [m.x, m.y], up: up };
+      if (m.staff) o.staff = String(m.staff);   /* CAMP SIX (rule 515(b)): one of the caravan, by the follower he is */
+      return o; });
   }
   function fvOn() { return !!(B.fv && B.state === 'in' && B.out && B.out.fv); }
   function fvState() {

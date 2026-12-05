@@ -49,7 +49,44 @@
     root.__DOG_FELL = { dogs: F.map(function (d) { return { id: d.id, owner: d.owner }; }), done: done, n: ((root.__DOG_FELL || {}).n | 0) + 1 };
     return done;
   }
-  var API = { SLOT: SLOT, fallen: fallen, offMen: offMen, fell: fell };
+  /* ==== THE DOG BREAKS LOOSE, AND COMES HOME (CAMP SIX 12/5, CAMP FIVE's NEXT (1); rule 499(f)(h)). Battle Brothers: 'If a brother is
+     killed with the hound still equipped, the hound will be automatically unleashed on top of the dead brother' (bb_all/1033_Hounds);
+     the fight lets it loose where he fell (slices/BOHEMIA_FIGHT.html dogLoose). A dog that lived while its man died has nobody's belt
+     to go back to: it comes off the dead man in every saved file and waits in the company's stash (bohemia.bag.v1), Battle Brothers'
+     way with a fallen brother's kit; a full stash leaves it behind like any piece that does not fit. ==== */
+  function orphans(dogs, crew) {
+    var dead = {}; (Array.isArray(crew) ? crew : []).forEach(function (r) { if (r && r.name && r.dead) dead[r.name] = 1; });
+    return (Array.isArray(dogs) ? dogs : []).filter(function (d) { return d && !d.dead && d.owner && dead[d.owner]; });
+  }
+  /* the item he wore it as: the shop's line (the bought item, its icon and words), else the climb's belt when it holds an item, else
+     the bare dog by its id */
+  function itemOf(d, W, cl) {
+    var w = (Array.isArray(W) ? W : []).filter(function (l) { return l && l.slot === SLOT && l.name === d.owner && l.item && (!d.id || l.item.id === d.id); })[0];
+    if (w) return w.item;
+    var g = cl && cl[d.owner] && cl[d.owner].gear && cl[d.owner].gear[SLOT];
+    if (g && typeof g === 'object' && g.id) return g;
+    return { id: d.id, kind: 'dog', name: String(d.id || 'dog').replace(/_/g, ' ').replace(/\b\w/g, function (c) { return c.toUpperCase(); }), keep: true };
+  }
+  function home(dogs, crew, cap) {
+    var O = orphans(dogs, crew), done = { home: [], left: [] };
+    if (!O.length) return done;
+    var W = read('bohemia.wear.v1', null), cl = read('bohemia.climb.v1', null), bag = read('bohemia.bag.v1', []);
+    if (!Array.isArray(bag)) bag = [];
+    var C = root.BohemiaCamp, n = cap > 0 ? cap : (C && C.stashSlots ? C.stashSlots() : 36);
+    var items = O.map(function (d) { return itemOf(d, W, cl); });
+    var off = O.map(function (d) { return { id: d.id, owner: d.owner, dead: true }; });   /* off the dead man's belt, the way a fallen dog is */
+    fell(off, crew);
+    items.forEach(function (it, i) {
+      var k = Object.assign({}, it, { kind: 'dog', keep: true });
+      if (bag.length < n) { bag.push(k); done.home.push({ id: k.id, from: O[i].owner }); } else done.left.push({ id: k.id, from: O[i].owner });
+    });
+    if (done.home.length) write('bohemia.bag.v1', bag);
+    root.__DOG_HOME = { home: done.home, left: done.left, n: ((root.__DOG_HOME || {}).n | 0) + 1 };
+    return done;
+  }
+  /* the door the shell calls after a fight: the dogs that fell come off their men, the dogs whose men fell come home */
+  function after(dogs, crew, cap) { var f = fell(dogs, crew); f.home = home(dogs, crew, cap); return f; }
+  var API = { SLOT: SLOT, fallen: fallen, offMen: offMen, fell: fell, orphans: orphans, home: home, after: after };
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
   root.BohemiaDogBelt = API;
 })(typeof window !== 'undefined' ? window : (typeof globalThis !== 'undefined' ? globalThis : this));

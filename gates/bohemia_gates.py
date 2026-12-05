@@ -10129,6 +10129,21 @@ GATES = [
      "the blacksmith hired, HEAL by day: in the set-up each follower pushes his cart in off the road the carrier came in on (first drawn "
      "left of his spot, facing east while it rolls, moving toward it), one after another (the cook first), and stands at his spot facing "
      "his work when it is done. about 2 min", True),
+    ('THE DOG BREAKS LOOSE', ['node', 'gates/the_dog_breaks_loose_gate.js'],
+     "CAMP SIX gate, 12/5, VAMILY rule 499(f)(h) (CAMP FIVE's NEXT (1) and (2); Battle Brothers, bb_all/1033_Hounds: 'If a brother is "
+     "killed with the hound still equipped, the hound will be automatically unleashed on top of the dead brother'). Headless: the rule is "
+     "hounds.json loose; a man of his struck down or dead with the dog on his belt lets it loose on his own tile, the file's dog, the next "
+     "turn, the fight says LOOSE, and it bites; once only, never for theirs, a modder's null keeps the old way; node: a dog that lived "
+     "with its man dead leaves his belt and waits in the stash (engine/bohemia_dog_belt.js after), a full stash leaves it; the alpha and "
+     "the demo call it. The real pages: one tap on a dog in the stash on the crew screen says BITES n-m and its hitpoints with the game's "
+     "icons and LET GO in plain words, never a +0. about 1 min", True),
+    ('THE CAMP IS THE CARAVAN', ['node', 'gates/the_camp_is_the_caravan_gate.js'],
+     "CAMP SIX gate, 12/5, VAMILY rule 515(b) (Paolo 12/5: 'our camp retinue people... that's how Battle Brothers does caravans... you kind "
+     "of want to protect your caravan'). The seams STAFF SIX (who), COMBAT TEN (where) and the camp share: the fight's camp people are the "
+     "camp's by the fire (name and face, after a death too); a crew that finds him camped finds all of them, each by his own piece of the "
+     "camp (the hand-over names whose piece), behind his front column; in road fights the caravan stands behind his line; the demo, a "
+     "fight won with the cook and the blacksmith along, MAKE CAMP: each starts the camp where he stood in the fight, never off the road "
+     "(--plant: C3 and C5 red). about 3 min", True),
     ('HEAL IS WARM OFF A FIGHT', ['node', 'gates/heal_is_warm_off_a_fight_gate.js'],
      "CAMP FIVE gate, 12/4, rule 482 ('HEAL never slow', CAMP FOUR's NEXT 'HEAL cold'). The demo upright, two men hurt with no fight: "
      "the map asks the shell's warm-up the first time it is quiet with a man mending (once a page load), HEAL takes the page read ahead "
