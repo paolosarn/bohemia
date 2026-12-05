@@ -456,3 +456,78 @@ ROUTED (round 5):
 - THE COORDINATOR: EYES FOUR's 'dead panel' was reachable; a walk that reads only a tab's first screen misses what sits behind its chips.
 Shipped as BUILD 12/4zzp - ONE ACT, THE LOTS IN THEIR FILES; VOTE plumber9-one-act-the-last-words-out-12-4 and
 plumber9-the-lots-in-their-files-12-4.
+
+## 13. ROUND 6 (12/5, PLUMBER NINE D carrying the job): 27 MORE MODULES LOAD FROM THEIR FILES, AND NINE READERS OF THE PAGE (EIGHT GATES AND THE MONEY TABLE) BROUGHT BACK TO THE TRUTH
+
+THE WAKE: VAMILY on rule 514(b)'s full sweep, rules 480, 482, 495, 510, 512, 514, 515 read; NINE C's NEXT in order (the READY scan, the
+map's terrain set, then the modules with tools and gates, check every page read first). 21 other lanes shipped meanwhile (main went 12/5a to
+12/5h around this lane); none touched the city world, so every cut was its own. The method each time: dry-run the module(s), list every
+gate that names them, run those gates on a clean worktree of HEAD, cut, THE GOLDEN PAGE HEAD vs tree with a --probe of each moved global's
+keys, the same gates on the tree, diff every ok/FAIL line, re-aim only what flipped and only to the truth.
+
+THE SCAN (main 6c83cf271, 2 m 23 s): 58 READY, 29 NOT. NOT: hazard, economy, daycycle, weather, succession, fuse, mandate (the line before is a
+paste tool's own note, not the banner: teach the scan or the tool), lattice and quirk (not byte for byte: their owners' call), vista (H: T
+below), encounters (a comment closes before it), memory/deeds/asking/known/exchanges and the rest of that element (H: 155 names below, the big
+element at the end of the page; it needs splitting where it is called, not here).
+
+THE MOVES, four commits, each THE SAME GAME (3,420/3,420 window names, 212/212 Bohemia APIs with every function's source, 17/17 errors):
+1. b4fd76790 (BUILD 12/5a): the terrain set, 16 side by side (strip, utility, campus, speedway, town, ballpark, airfield, arterial, freeway,
+   terrain_noise, desert, mountain, water, rail, landmarks, interchange), joined to the resort/casino run. No tool pastes them into the city
+   (the district art and new-district patches write the alpha's old CITY_B64). 16 gates before/after: identical but one.
+2. e1785b161: housing, century, feedstream, combatfloor (the module keeper's only). 11 gates: identical but two re-aimed.
+3. 6e88562a2: towns, coalition, production; with 2 one run of 7 tags after his faction graph (--tidy joined 3 empty elements). 32 gates.
+4. e9d9e9e6d: reach, haggle (a run of 2), claims, company (a run of 2): the four NINE B and C left 'waiting on gates reading the page's
+   copy'. 12 gates.
+The city world 5,992,453 -> 5,250,145 bytes (-742 KB, -12.4%); R4 (pasted-module pairs) 107 -> 80, lowered by hand each commit (R2 FIGHT
+457 > 422 and R5 91 > 90 are others', named by the gate: PLUMBER 13's hooks and PLUMBER 14 B's sheets helper, so --tighten refuses).
+
+THE FIRST PROOF IT PAYS, MEASURED: HOME BASE 8 (f7a071519, BUILD 12/5j) edited engine/bohemia_towns.js an hour after commit 3 moved it.
+The city world loads that file, so their change was in the map with no paste tool run and no keeper pass (onPage: towns 'its file',
+tagged 1, no banner); before this round the same edit sat outside the city until somebody re-ran tools/bohemia_city_module_resync.py.
+
+A FINDING THAT PROVES A READ WRONG: EIGHT GATES AND THE MONEY TABLE ASKED 'IS IT IN THE PAGE'S BYTES' WHEN THEY MEANT 'DOES THE GAME RUN IT'. Each went (or would
+have gone) red on a move with the game the same. Re-aimed, never loosened (a missing module, a second copy or a stale paste still reads red):
+- dead_valley check C counted the dead grey-brown #4d4a38 in the page: 18 -> 11 with NINE C's lots, 0 with the terrain moved. NEW
+  codeThePageRuns() in gates/bohemia_on_the_page.js (the page and every local file it loads, in load order): 18, floor 10.
+- THE FEED TALKS W8 and THE RADIO F5 ('the map carries the feed engine byte for byte', page.indexOf(engine)); ONE MAN IS CHEAP C5 (towns'
+  rentOn line for line); ASK FOR MORE 6a, CHECK THE CLAIM S1, COMPANY IN ASKS S1 ('the module ships in the city, verbatim', a header in the
+  page): all now onPage() (once, by its file, or pasted and still matching).
+- THE ONE RULER's carrier list named METRES_PER_BLOCK and METRES_PER_MINUTE on the city: the pasted copy of engine/bohemia_reach.js, its own
+  listed carrier; the city's line keeps the three it declares (GREEN 33/0, no 'no longer declared' note).
+- ECONOMY's money table listed the builder's price (COST_AMOUNT) only as the city's pasted copy of production: the source
+  (tools/bohemia_economy_two_the_table_copies.py) names engine/bohemia_production.js, the table's one entry re-pointed by hand (its generator
+  is stale against its output, routed by NINE C): THE BATTERY IS REAL T2 green, 164 typed copies.
+
+A TOOL THAT WAS BROKEN AND WOULD HAVE BROKEN MORE: tools/bohemia_city_towns_patch.py refused on main ('the towns module has an opening marker
+and no closing one'), and had it run it would have cut his faction graph block whole and re-written it without
+window.BOHEMIA_FACTION_COLOURS (tools/bohemia_faction_colour.js keeps it in the same markers). Now it refreshes the graph line in place and
+nothing else, leaves a tagged module alone, refreshes one pasted between both markers in place, refuses a second copy or a missing one; proved
+on scratch copies (as is, tag + paste, missing, a stale graph healed to the page byte for byte). Its dead ANCHOR went with the block it placed.
+
+WHAT FLIPPED ON ITS OWN, re-run on both trees before naming it: FACTION BETWEEN (main once threw at 'rec' null, then 78/4 at M's tainted
+canvas, as this tree), THE PLACES GET THEIR USE (the lab's pens U flips demo/alpha: main 29/1, this tree 30/0), TWO FIGHTS AND TEN TOWNS
+(this tree 13/1 once on L4, a 304 MB reading after the second fight, then 14/0 beside main's 14/0: the most 543 vs 557 MB), THE BATTERY IS
+REAL's C1 (which screen reads it). Numbers inside a line that moved with the valley (a new valley every boot): COMBAT FLOOR's colours,
+HOUSING's valley, the feed's sampled posts.
+
+RULE 510 (one act), THE CODE'S SIDE: a scan of the big pages, slices/*.js and engine/*.js for a drawn label naming act two or three or three
+generations: 0 (three comments, never drawn: the fight's 'AUTO's next act', BOSSES' 'act two's first' twice). NINE C took the reachable
+FOLD panel and the act words out at the root; the act-one notes in records/target/bb stay routed to BESTIARY and WORDS.
+
+RULE 512 (small, light): the page a phone opens is 742 KB smaller; the same bytes now come as 27 files the service worker and the browser
+cache keep, and the bytes before NEW GAME are unchanged in total. R5 of the road (the build: dist/ bundles what the pages load) is where one
+small download and one module per file meet.
+
+NEW tools/bohemia_plumber9_card.js: this lane's VOTE card, one way every round (a spec JSON in, a WebP out).
+
+ROUND END (e9d9e9e6d on main fe3f8484c): THE WHOLE LOOP PLAYS 11/0, COLD BOOT 11/0, INLINED FRESH 3/0, THE SITE SERVES --quick 5/0, PAGES
+PUBLISH 31/0 (804 of 900 MB: main grew 18 MB this round from others' pictures), DEMO BUILD 25/0, VOTE TAB 66/0, THE PATCH LAYERS 9/2 (R2, R5
+others', named), BANNER 12/2 and ENGINE CENSUS 9/1 (the same as a clean main worktree: five hidden banners, three orphans).
+
+ROUTED (round 6):
+- LIFE+CITY / WORLD: the scan's seven NOTs behind a paste tool's note (hazard, economy and the payday tool's five: daycycle, weather,
+  succession, fuse, mandate): teach tools/bohemia_city_hazard_patch.py and tools/bohemia_city_payday_patch.py the tag (round 4's pattern) and
+  they move.
+- ECONOMY: the money table's builder price now points at engine/bohemia_production.js; fold it into the generator with the rest.
+- The owners of the reds named above (ASK FOR MORE, HAGGLE LIKE BB, INSIDE A DAY, WHO YOU WERE, FACTION TOWNS, HOUSING, CENTURY RECORD/
+  STAYED, FEED STREAM, COMBAT FLOOR, FUTURE LEDGERS): each the same on main; most read the day card, which is off.

@@ -1,5 +1,30 @@
 # PLUMBER 9 (the code a publisher can read: VAMILY rule 495(c) and (d)) -- written only by PLUMBER 9, newest first
 
+PLUMBER NINE D (carrying PLUMBER 9's job) 12/5, ROUND 6 -- BUILDS 12/5a, 12/5i, 12/5m; ask row 782 IN FLIGHT. Record s13.
+  27 MODULES OUT OF THE CITY, 4 commits, each THE GOLDEN PAGE the same game: the terrain set (16: strip ... interchange), housing,
+  century, feedstream, combatfloor, towns, coalition, production, and the four NINE B/C left waiting (reach, haggle, claims, company).
+  City world 5.99 -> 5.25 MB; R4 107 -> 80 by hand. HOME BASE 8 edited engine/bohemia_towns.js an hour after it moved: in the map with
+  no paste run (the first measured payoff).
+  NINE READERS RE-AIMED (never loosened): dead_valley C (NEW codeThePageRuns() in gates/bohemia_on_the_page.js: the page + the files it
+  loads), THE FEED TALKS W8, THE RADIO F5, ONE MAN IS CHEAP C5, ASK FOR MORE 6a, CHECK THE CLAIM S1, COMPANY IN ASKS S1 (onPage()),
+  THE ONE RULER's carrier list (reach's two constants), the money table's builder price (engine/bohemia_production.js, source + one
+  entry by hand). tools/bohemia_city_towns_patch.py refused on main and would have dropped BOHEMIA_FACTION_COLOURS: now refreshes
+  the graph line only, leaves tags, refuses a second copy. NEW tools/bohemia_plumber9_card.js (the VOTE card, spec in, WebP out).
+  Round end: WHOLE LOOP 11/0, COLD BOOT 11/0, INLINED FRESH 3/0, SITE --quick 5/0, PAGES PUBLISH 31/0 (804/900 MB), DEMO BUILD 25/0,
+  VOTE TAB 66/0, PATCH LAYERS 9/2 (R2, R5 others'), BANNER 12/2 + ENGINE CENSUS 9/1 = a clean main worktree's. Flips on its own,
+  checked on both trees: FACTION BETWEEN, THE PLACES GET THEIR USE, TWO FIGHTS L4 (14/0 beside main's 14/0 on the re-run).
+  THE METHOD THAT WORKED (use it): `git worktree add -f <scratch>/wt HEAD --detach`, run every gate the dry run names there in the
+  background (xargs -P 3), cut in the main tree, golden page with a --probe of each global's keys, the same gates on the tree, diff
+  only the ok/FAIL/exit lines with digits stripped; re-run anything that differs on BOTH trees before calling it yours.
+  NEXT: (1) the scan's 7 NOTs behind a paste tool's own note: teach tools/bohemia_city_hazard_patch.py and
+  tools/bohemia_city_payday_patch.py the tag (round 4's pattern: refresh in place, skip tagged, refuse both), then move hazard, economy,
+  daycycle, weather, succession, fuse, mandate. (2) READY with paste tools: wildlife (city_wildlife_patch), conversation
+  (city_conversation_patch), dayloop (city_dayloop_patch, the_day_is_spent, the_fight_comes_home), cityedit (8 tools, 28 gates; the towns
+  tool's cityedit check is gone). (3) READY, many gates: overmap, agents, population, names, people, powergrid, suburb, purse, payday,
+  bq, quest_runtime, demoquests, resolve ... followers (`--scan` lists them; ~2.5 min). (4) The NOTs with H at the page's end (memory,
+  deeds, asking, known, exchanges: 155 names below the cut, 'held' at load): find who calls them at load before any cut. Still waiting:
+  lattice and quirk (not byte for byte: owners), R2's text helper (fill, esc), the six drifted (owners).
+
 PLUMBER NINE C (carrying PLUMBER 9's job) 12/4, ROUND 5 -- BUILD 12/4zzp ONE ACT, THE LOTS IN THEIR FILES; ask rows 782 IN FLIGHT, 867 FIXED. Record s12.
   ONE ACT AT THE ROOT (EYES FOUR's row 867, rule 510): the DIRECT tab's FOLD A GENERATION panel was REACHABLE (STANDING and TOWN SIZES drew it;
   EYES read only CUTSCENES) -> gone from the alpha, the demo (re-cut) and the city's message seam; ctFold/inherit/legendOf KEPT for the nation
