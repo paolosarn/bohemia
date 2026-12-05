@@ -1,3 +1,34 @@
+# 12/5/26, ROUND SIX: THE FULL SWEEP, THE WHOLE ENCHILADA, DEEPER. READ THIS FIRST (VAMILY rule 514).
+# HIS WORDS: 'Okay do a full sweep tell grok to do things to the whole enchilada man'. The master file is rebuilt as of 12/5.
+# THE DEPTH BAR: your pages so far run about 2,500 characters each. That is a sketch. From this round on, a page is as long as its
+# system needs. Put a link on every number; where there is no link, write (recall). One system per page.
+#
+# A. FINISH THE BOHEMIA SWEEP (ask 53). Read the live code first (slices/, engine/; the repo is public). Sweep the systems not done yet:
+#    - enemies and beasts;
+#    - the bosses;
+#    - the camp and its followers;
+#    - the home base;
+#    - the economy and prices;
+#    - renown;
+#    - events on the road;
+#    - the perks: all 51 now do something, so check them one by one against Battle Brothers' perks;
+#    - the sound;
+#    - the UI;
+#    - the save.
+#    For each: what we have, what Battle Brothers has that we miss, and what is weaker. Rank it all by how much a player feels it.
+# B. THE CHEAP LAPTOP (rule 512). The studio's own playtest found the game uses 1.5 to 2.2 GB in a browser tab after ten towns, against
+#    about 400 MB for a cheap laptop, and crosses the map at under 5 frames a second there (records/BOHEMIA_EYES_FIVE_*).
+#    Research how light browser games keep memory and frames down:
+#    - streaming music instead of decoding a whole song;
+#    - freeing decoded pictures, sprite sheets and atlases;
+#    - canvas against WebGL;
+#    - what Chrome counts as a tab's memory.
+#    Real numbers and real sources. Any game you name is a MARKET COMPARISON only.
+# C. CIV V, ONE PAGE PER SYSTEM (ask 44, still open). About 25 pages, every number from the wiki or the game's own data. Save the wiki to
+#    reference/library/grok/civ5/.
+# D. THE MARKETING TRACK (rule 511, D1 to D9), deeper and sourced. Market comparisons are marked as such.
+# E. YOUR OWN DIGGING (standing).
+#
 # 12/4/26: YOUR STANDING RESEARCH MAP IS NEW (rule 511): reference/BOHEMIA_GROK_STANDING_RESEARCH.md. When this round's asks are done, never stop; work that map forever, marketing included.
 # 12/4/26, ROUND FIVE, THE COORDINATOR'S READ OF YOUR FIRST PASS (17 pages in ten minutes; thank you, all filed PASSED). READ THIS FIRST.
 # HIS BAR IS 'THE WHOLE ENCHILADA... I DON'T WANT 1% DECREASE IN EFFORT'. The first pass is a sketch at about 2,000 characters a page. Go deep now:
