@@ -1,0 +1,1342 @@
+{
+ "part": "fight",
+ "laptop": false,
+ "door": {
+  "title": 8.461,
+  "front": 15.324,
+  "firstTown": 32.143
+ },
+ "staffSeeded": [
+  "cook",
+  "scout"
+ ],
+ "ears": [
+  {
+   "at": "the first town",
+   "alive": 45,
+   "aliveMB": 82.4,
+   "pages": [
+    {
+     "page": "BOHEMIA_DEMO.html",
+     "decodedEver": 175,
+     "alive": 45,
+     "aliveMB": 82.4,
+     "made": 148,
+     "top": [
+      [
+       "squiggle_more.mp3",
+       1,
+       19.4,
+       230
+      ],
+      [
+       "lands.mp3",
+       1,
+       17.6,
+       104
+      ],
+      [
+       "made",
+       39,
+       17.2,
+       67
+      ],
+      [
+       "punch.mp3",
+       1,
+       12.1,
+       72
+      ],
+      [
+       "squiggle.mp3",
+       1,
+       10.6,
+       126
+      ],
+      [
+       "bed_day.mp3",
+       1,
+       3.9,
+       23
+      ],
+      [
+       "feed_e.mp3",
+       1,
+       1.7,
+       10
+      ]
+     ],
+     "mediaEls": [],
+     "mediaPlayed": []
+    }
+   ]
+  },
+  {
+   "at": "after the fight",
+   "alive": 33,
+   "aliveMB": 104.3,
+   "pages": [
+    {
+     "page": "BOHEMIA_DEMO.html",
+     "decodedEver": 199,
+     "alive": 33,
+     "aliveMB": 104.3,
+     "made": 167,
+     "top": [
+      [
+       "made",
+       27,
+       39.1,
+       114
+      ],
+      [
+       "squiggle_more.mp3",
+       1,
+       19.4,
+       230
+      ],
+      [
+       "lands.mp3",
+       1,
+       17.6,
+       104
+      ],
+      [
+       "punch.mp3",
+       1,
+       12.1,
+       72
+      ],
+      [
+       "squiggle.mp3",
+       1,
+       10.6,
+       126
+      ],
+      [
+       "bed_day.mp3",
+       1,
+       3.9,
+       23
+      ],
+      [
+       "feed_e.mp3",
+       1,
+       1.7,
+       10
+      ]
+     ],
+     "mediaEls": [],
+     "mediaPlayed": []
+    }
+   ]
+  }
+ ],
+ "road": {
+  "id": "toll_crew",
+  "handed": true
+ },
+ "camAtBell": {
+  "glass": [
+   390,
+   844
+  ],
+  "phone": [
+   256,
+   558,
+   124,
+   276
+  ],
+  "you": 3,
+  "them": 3,
+  "staff": 2,
+  "youOn": 3,
+  "themOn": 3,
+  "staffOn": 2,
+  "theirSide": "right",
+  "roomBehindThem": 25,
+  "roomBehindYou": 97,
+  "staffX": [
+   43,
+   25
+  ],
+  "youX": [
+   97,
+   115
+  ],
+  "themX": [
+   365,
+   365
+  ]
+ },
+ "staffAtBell": [
+  {
+   "id": "s0",
+   "name": "Graciela Ochoa",
+   "side": "you",
+   "staff": true,
+   "tx": 2,
+   "ty": 7,
+   "x": 43,
+   "y": 412,
+   "gx": 43,
+   "gy": 412,
+   "onGlass": true,
+   "underPhone": false
+  },
+  {
+   "id": "s1",
+   "name": "Danny Nguyen",
+   "side": "you",
+   "staff": true,
+   "tx": 2,
+   "ty": 6,
+   "x": 25,
+   "y": 387,
+   "gx": 25,
+   "gy": 387,
+   "onGlass": true,
+   "underPhone": false
+  }
+ ],
+ "firstTurn": {
+  "id": "c2",
+  "name": "RAUL",
+  "ap": 9,
+  "x": 4,
+  "y": 8,
+  "round": 1
+ },
+ "camAtFirstTurn": {
+  "glass": [
+   390,
+   844
+  ],
+  "phone": [
+   256,
+   558,
+   124,
+   276
+  ],
+  "you": 3,
+  "them": 3,
+  "staff": 2,
+  "youOn": 3,
+  "themOn": 0,
+  "staffOn": 1,
+  "theirSide": "right",
+  "roomBehindThem": -1,
+  "roomBehindYou": 135,
+  "staffX": [
+   -1,
+   101
+  ],
+  "youX": [
+   135,
+   152
+  ],
+  "themX": [
+   391,
+   391
+  ]
+ },
+ "squaresFirstTurn": {
+  "fight": [],
+  "phone": [
+   {
+    "t": "",
+    "title": null,
+    "aria": "raul sheet",
+    "c": null
+   },
+   {
+    "t": "END TURN",
+    "title": null,
+    "aria": "end turn",
+    "c": "go"
+   },
+   {
+    "t": "",
+    "title": null,
+    "aria": "wait",
+    "c": "wait"
+   },
+   {
+    "t": "",
+    "title": null,
+    "aria": "retreat",
+    "c": "flee"
+   },
+   {
+    "t": "",
+    "title": null,
+    "aria": "auto",
+    "c": "auto"
+   },
+   {
+    "t": "1x",
+    "title": null,
+    "aria": "the fight's speed",
+    "c": "speed"
+   },
+   {
+    "t": "RELOAD",
+    "title": "RELOAD",
+    "aria": "reload",
+    "c": null
+   },
+   {
+    "t": "STRIKE",
+    "title": "STRIKE",
+    "aria": "strike",
+    "c": null
+   },
+   {
+    "t": "CREW",
+    "title": null,
+    "aria": "crew",
+    "c": null
+   },
+   {
+    "t": "SETTINGS",
+    "title": null,
+    "aria": "settings",
+    "c": null
+   }
+  ]
+ },
+ "campCrops": [
+  {
+   "name": "Danny Nguyen",
+   "crop": "crop_camp_Danny_Nguyen.png"
+  }
+ ],
+ "keysOnGlass": {
+  "wait": true,
+  "endTurn": true,
+  "endRound": false,
+  "phone": [
+   " raul sheet  ",
+   "END TURN end turn  go",
+   " wait  wait",
+   " retreat  flee",
+   " auto  auto",
+   "1x the fight's speed  speed",
+   "RELOAD reload RELOAD ",
+   "STRIKE strike STRIKE ",
+   "CREW crew  ",
+   "SETTINGS settings  "
+  ],
+  "fight": []
+ },
+ "longClick": {
+  "far": {
+   "tile": {
+    "x": 9,
+    "y": 7
+   },
+   "me": [
+    4,
+    8
+   ],
+   "foe": [
+    11,
+    7
+   ],
+   "ap": 9,
+   "px": 314.4120879120879,
+   "py": 422,
+   "farWalk": {
+    "n": 4,
+    "len": 5,
+    "stop": {
+     "x": 8,
+     "y": 8
+    },
+    "cost": 8
+   },
+   "onGlass": true
+  },
+  "before": {
+   "id": "c2",
+   "name": "RAUL",
+   "side": "you",
+   "ap": 9,
+   "x": 4,
+   "y": 8,
+   "round": 1,
+   "say": ""
+  },
+  "afterOneTap": {
+   "id": "c2",
+   "name": "RAUL",
+   "side": "you",
+   "ap": 9,
+   "x": 4,
+   "y": 8,
+   "round": 1,
+   "say": "Too far for one turn: RAUL walks 4 of the 5 tiles and stops at the mark. Leaves 1 AP: a shot costs 3."
+  },
+  "afterTwoTaps": {
+   "id": "e0",
+   "name": "THUG",
+   "side": "them",
+   "ap": 1,
+   "x": 11,
+   "y": 7,
+   "round": 1,
+   "say": "Their move."
+  },
+  "after": {
+   "id": "c1",
+   "name": "DESI",
+   "side": "you",
+   "ap": 9,
+   "x": 4,
+   "y": 7,
+   "round": 1,
+   "say": ""
+  },
+  "him": {
+   "x": 8,
+   "y": 8,
+   "ap": 1
+  },
+  "read": "the turn passed",
+  "turnEnded": true,
+  "walked": true
+ },
+ "turns": [
+  {
+   "who": "DESI",
+   "fight": [],
+   "phone": [
+    " (desi sheet)",
+    "END TURN (end turn)",
+    " (wait)",
+    " (retreat)",
+    " (auto)",
+    "1x (the fight's speed)",
+    "RELOAD (reload) [RELOAD]",
+    "STRIKE (strike) [STRIKE]",
+    "1 (first out the door) [FIRST OUT THE DOOR]",
+    "4 (shield wall) [SHIELD WALL]",
+    "CREW (crew)",
+    "SETTINGS (settings)"
+   ],
+   "shieldWall": [
+    {
+     "t": "4",
+     "title": "SHIELD WALL",
+     "aria": "shield wall",
+     "c": null
+    }
+   ]
+  },
+  {
+   "who": "YOU",
+   "fight": [],
+   "phone": [
+    " (you sheet)",
+    "END TURN (end turn)",
+    " (wait)",
+    " (retreat)",
+    " (auto)",
+    "1x (the fight's speed)",
+    "RELOAD (reload) [RELOAD]",
+    "STRIKE (strike) [STRIKE]",
+    "1 (first out the door) [FIRST OUT THE DOOR]",
+    "4 (shield wall) [SHIELD WALL]",
+    "CREW (crew)",
+    "SETTINGS (settings)"
+   ],
+   "shieldWall": [
+    {
+     "t": "4",
+     "title": "SHIELD WALL",
+     "aria": "shield wall",
+     "c": null
+    }
+   ]
+  },
+  {
+   "who": "RAUL",
+   "fight": [],
+   "phone": [
+    " (raul sheet)",
+    "END TURN (end turn)",
+    " (wait)",
+    " (retreat)",
+    " (auto)",
+    "1x (the fight's speed)",
+    "RELOAD (reload) [RELOAD]",
+    "STRIKE (strike) [STRIKE]",
+    "CREW (crew)",
+    "SETTINGS (settings)"
+   ],
+   "shieldWall": []
+  }
+ ],
+ "staffTrack": [
+  {
+   "s": 0,
+   "round": 2,
+   "staff": [
+    "Graciela Ochoa@0,8 40/40",
+    "Danny Nguyen@3,8 46/46"
+   ]
+  },
+  {
+   "s": 1,
+   "round": 2,
+   "staff": [
+    "Graciela Ochoa@0,8 40/40",
+    "Danny Nguyen@3,8 46/46"
+   ]
+  },
+  {
+   "s": 2,
+   "round": 2,
+   "staff": [
+    "Graciela Ochoa@0,8 40/40",
+    "Danny Nguyen@3,8 46/46"
+   ]
+  },
+  {
+   "s": 4,
+   "round": 2,
+   "staff": [
+    "Graciela Ochoa@0,8 40/40",
+    "Danny Nguyen@3,8 46/46"
+   ]
+  },
+  {
+   "s": 5,
+   "round": 2,
+   "staff": [
+    "Graciela Ochoa@0,8 40/40",
+    "Danny Nguyen@3,8 46/46"
+   ]
+  },
+  {
+   "s": 6,
+   "round": 2,
+   "staff": [
+    "Graciela Ochoa@0,8 40/40",
+    "Danny Nguyen@3,8 46/46"
+   ]
+  },
+  {
+   "s": 7,
+   "round": 2,
+   "staff": [
+    "Graciela Ochoa@0,8 40/40",
+    "Danny Nguyen@3,8 46/46"
+   ]
+  },
+  {
+   "s": 9,
+   "round": 2,
+   "staff": [
+    "Graciela Ochoa@0,8 40/40",
+    "Danny Nguyen@3,8 46/46"
+   ]
+  },
+  {
+   "s": 10,
+   "round": 2,
+   "staff": [
+    "Graciela Ochoa@0,8 40/40",
+    "Danny Nguyen@3,8 46/46"
+   ]
+  },
+  {
+   "s": 11,
+   "round": 3,
+   "staff": [
+    "Graciela Ochoa@0,8 40/40",
+    "Danny Nguyen@0,7 46/46"
+   ]
+  },
+  {
+   "s": 12,
+   "round": 3,
+   "staff": [
+    "Graciela Ochoa@0,8 40/40",
+    "Danny Nguyen@0,7 46/46"
+   ]
+  },
+  {
+   "s": 13,
+   "round": 3,
+   "staff": [
+    "Graciela Ochoa@0,8 40/40",
+    "Danny Nguyen@0,7 46/46"
+   ]
+  },
+  {
+   "s": 15,
+   "round": 3,
+   "staff": [
+    "Graciela Ochoa@0,8 40/40",
+    "Danny Nguyen@0,7 46/46"
+   ]
+  },
+  {
+   "s": 16,
+   "round": 3,
+   "staff": [
+    "Graciela Ochoa@0,8 40/40",
+    "Danny Nguyen@0,7 46/46"
+   ]
+  },
+  {
+   "s": 17,
+   "round": 3,
+   "staff": [
+    "Graciela Ochoa@0,8 40/40",
+    "Danny Nguyen@0,7 46/46"
+   ]
+  },
+  {
+   "s": 18,
+   "round": 3,
+   "staff": [
+    "Graciela Ochoa@0,8 40/40",
+    "Danny Nguyen@0,7 46/46"
+   ]
+  },
+  {
+   "s": 19,
+   "round": 3,
+   "staff": [
+    "Graciela Ochoa@0,8 40/40",
+    "Danny Nguyen@0,7 46/46"
+   ]
+  },
+  {
+   "s": 21,
+   "round": 4,
+   "staff": [
+    "Graciela Ochoa@0,8 40/40",
+    "Danny Nguyen@0,7 46/46"
+   ]
+  },
+  {
+   "s": 22,
+   "round": 4,
+   "staff": [
+    "Graciela Ochoa@0,8 40/40",
+    "Danny Nguyen@0,7 46/46"
+   ]
+  },
+  {
+   "s": 23,
+   "round": 4,
+   "staff": [
+    "Graciela Ochoa@0,8 40/40",
+    "Danny Nguyen@0,7 46/46"
+   ]
+  },
+  {
+   "s": 24,
+   "round": 4,
+   "staff": [
+    "Graciela Ochoa@0,8 40/40",
+    "Danny Nguyen@0,7 46/46"
+   ]
+  },
+  {
+   "s": 25,
+   "round": 4,
+   "staff": [
+    "Graciela Ochoa@0,8 40/40",
+    "Danny Nguyen@0,7 46/46"
+   ]
+  },
+  {
+   "s": 27,
+   "round": 4,
+   "staff": [
+    "Graciela Ochoa@0,8 40/40",
+    "Danny Nguyen@0,7 46/46"
+   ]
+  },
+  {
+   "s": 28,
+   "round": 4,
+   "staff": [
+    "Graciela Ochoa@0,8 40/40",
+    "Danny Nguyen@0,7 46/46"
+   ]
+  },
+  {
+   "s": 29,
+   "round": 4,
+   "staff": [
+    "Graciela Ochoa@0,8 40/40",
+    "Danny Nguyen@0,7 46/46"
+   ]
+  },
+  {
+   "s": 30,
+   "round": 5,
+   "staff": [
+    "Graciela Ochoa@0,8 40/40",
+    "Danny Nguyen@0,7 46/46"
+   ]
+  },
+  {
+   "s": 31,
+   "round": 5,
+   "staff": [
+    "Graciela Ochoa@0,8 40/40",
+    "Danny Nguyen@0,7 46/46"
+   ]
+  },
+  {
+   "s": 33,
+   "round": 5,
+   "staff": [
+    "Graciela Ochoa@0,8 40/40",
+    "Danny Nguyen@0,7 46/46"
+   ]
+  },
+  {
+   "s": 34,
+   "round": 5,
+   "staff": [
+    "Graciela Ochoa@0,8 40/40",
+    "Danny Nguyen@0,7 46/46"
+   ]
+  },
+  {
+   "s": 35,
+   "round": 5,
+   "staff": [
+    "Graciela Ochoa@0,8 40/40",
+    "Danny Nguyen@0,7 46/46"
+   ]
+  },
+  {
+   "s": 36,
+   "round": 5,
+   "staff": [
+    "Graciela Ochoa@0,8 40/40",
+    "Danny Nguyen@0,7 46/46"
+   ]
+  },
+  {
+   "s": 38,
+   "round": 5,
+   "staff": [
+    "Graciela Ochoa@0,8 40/40",
+    "Danny Nguyen@0,7 46/46"
+   ]
+  },
+  {
+   "s": 39,
+   "round": 5,
+   "staff": [
+    "Graciela Ochoa@0,8 40/40",
+    "Danny Nguyen@0,7 46/46"
+   ]
+  },
+  {
+   "s": 40,
+   "round": 5,
+   "staff": [
+    "Graciela Ochoa@0,8 40/40",
+    "Danny Nguyen@0,7 46/46"
+   ]
+  },
+  {
+   "s": 41,
+   "round": 6,
+   "staff": [
+    "Graciela Ochoa@0,8 40/40",
+    "Danny Nguyen@0,7 46/46"
+   ]
+  },
+  {
+   "s": 42,
+   "round": 6,
+   "staff": [
+    "Graciela Ochoa@0,8 40/40",
+    "Danny Nguyen@0,7 46/46"
+   ]
+  },
+  {
+   "s": 44,
+   "round": 6,
+   "staff": [
+    "Graciela Ochoa@0,8 40/40",
+    "Danny Nguyen@0,7 46/46"
+   ]
+  },
+  {
+   "s": 45,
+   "round": 6,
+   "staff": [
+    "Graciela Ochoa@0,8 40/40",
+    "Danny Nguyen@0,7 46/46"
+   ]
+  },
+  {
+   "s": 46,
+   "round": 6,
+   "staff": [
+    "Graciela Ochoa@0,8 40/40",
+    "Danny Nguyen@0,7 46/46"
+   ]
+  },
+  {
+   "s": 47,
+   "round": 6,
+   "staff": [
+    "Graciela Ochoa@0,8 40/40",
+    "Danny Nguyen@0,7 46/46"
+   ]
+  },
+  {
+   "s": 48,
+   "round": 6,
+   "staff": [
+    "Graciela Ochoa@0,8 40/40",
+    "Danny Nguyen@0,7 46/46"
+   ]
+  },
+  {
+   "s": 50,
+   "round": 6,
+   "staff": [
+    "Graciela Ochoa@0,8 40/40",
+    "Danny Nguyen@0,7 46/46"
+   ]
+  },
+  {
+   "s": 51,
+   "round": 6,
+   "staff": [
+    "Graciela Ochoa@0,8 40/40",
+    "Danny Nguyen@0,7 46/46"
+   ]
+  },
+  {
+   "s": 52,
+   "round": 6,
+   "staff": [
+    "Graciela Ochoa@0,8 40/40",
+    "Danny Nguyen@0,7 46/46"
+   ]
+  },
+  {
+   "s": 53,
+   "round": 6,
+   "staff": [
+    "Graciela Ochoa@0,8 40/40",
+    "Danny Nguyen@0,7 46/46"
+   ]
+  },
+  {
+   "s": 54,
+   "round": 7,
+   "staff": [
+    "Graciela Ochoa@0,8 40/40",
+    "Danny Nguyen@0,7 46/46"
+   ]
+  },
+  {
+   "s": 56,
+   "round": 7,
+   "staff": [
+    "Graciela Ochoa@0,8 40/40",
+    "Danny Nguyen@0,7 46/46"
+   ]
+  },
+  {
+   "s": 57,
+   "round": 7,
+   "staff": [
+    "Graciela Ochoa@0,8 40/40",
+    "Danny Nguyen@0,7 46/46"
+   ]
+  },
+  {
+   "s": 58,
+   "round": 7,
+   "staff": [
+    "Graciela Ochoa@0,8 40/40",
+    "Danny Nguyen@0,7 46/46"
+   ]
+  },
+  {
+   "s": 59,
+   "round": 7,
+   "staff": [
+    "Graciela Ochoa@0,8 40/40",
+    "Danny Nguyen@0,7 46/46"
+   ]
+  },
+  {
+   "s": 61,
+   "round": 7,
+   "staff": [
+    "Graciela Ochoa@0,8 40/40",
+    "Danny Nguyen@0,7 46/46"
+   ]
+  }
+ ],
+ "result": "won",
+ "books": {
+  "frames": 4831,
+  "kicks": 25,
+  "kickFrames": 115,
+  "kickMaxPx": 8,
+  "kickRunsMs": [
+   74,
+   149,
+   62,
+   87,
+   177,
+   131,
+   84,
+   170,
+   64,
+   69,
+   49,
+   157,
+   82,
+   71,
+   69,
+   150,
+   86,
+   88,
+   89,
+   159,
+   138,
+   169,
+   180,
+   84,
+   66
+  ],
+  "staffMoves": {
+   "s0": 1,
+   "s1": 2
+  },
+  "staffAtEnd": {
+   "s0": "0,8",
+   "s1": "0,7"
+  },
+  "heardAll": 64,
+  "sentCount": {
+   "swap": 3,
+   "shot": 20,
+   "miss": 9,
+   "hurt": 3,
+   "high_ground": 2,
+   "vital": 3,
+   "hit": 6,
+   "mag_home": 4,
+   "kill": 2,
+   "body_land": 2,
+   "swing_air": 5,
+   "block": 5
+  },
+  "deaths": [
+   {
+    "side": "them",
+    "weapon": "dagger",
+    "gun": true,
+    "blow": "piercing"
+   },
+   {
+    "side": "them",
+    "weapon": "dagger",
+    "gun": true,
+    "blow": "piercing",
+    "head": true
+   }
+  ],
+  "logKinds": {
+   "round": 7,
+   "turn": 48,
+   "formation": 1,
+   "fight": 1,
+   "step": 41,
+   "end": 47,
+   "swap": 6,
+   "attack": 26,
+   "fat": 15,
+   "idle": 15,
+   "dry": 3,
+   "injury": 5,
+   "morale": 8,
+   "reload": 4,
+   "dead": 3,
+   "skill": 1,
+   "over": 1
+  },
+  "onStaff": [],
+  "weapons": [
+   "you YOU: Dagger (dagger)",
+   "you DESI: Dagger (dagger)",
+   "you RAUL: Light Crossbow (crossbow)",
+   "you STAFF Graciela Ochoa: Box Cutter (cleaver)",
+   "you STAFF Danny Nguyen: Snub Revolver (dagger)",
+   "them THUG: Woodcutter's Axe (axe)",
+   "them THUG: Pitchfork (polearm)",
+   "them THUG: Pickaxe (hammer)"
+  ]
+ },
+ "weight": {
+  "sfxEvents": 65,
+  "blowsAsked": 48,
+  "byKind": {
+   "shot": {
+    "n": 20,
+    "files": {
+     "made@0.04 6.25s": 5,
+     "lands.mp3@39.38": 2,
+     "lands.mp3@64.8": 1,
+     "made@1.29 6.25s": 3,
+     "punch:grunt_man": 6,
+     "lands.mp3@4.12": 2,
+     "lands.mp3@2.48": 2,
+     "made 3s": 18,
+     "made@2.54 6.25s": 4,
+     "lands.mp3@37.73": 1,
+     "lands.mp3@55.77": 1,
+     "made 0.02s": 1,
+     "lands.mp3@11.49": 2,
+     "made 0.34s": 4,
+     "made 0.01s": 1,
+     "lands.mp3@57.41": 1,
+     "made@3.79 6.25s": 4,
+     "punch:heavy_hit": 5,
+     "punch:groan_man": 3,
+     "lands.mp3@6.58": 1,
+     "lands.mp3@1.66": 2,
+     "lands.mp3@34.45": 1,
+     "lands.mp3@14.77": 1,
+     "lands.mp3@10.67": 1,
+     "squiggle.mp3@103.6": 1,
+     "squiggle.mp3@88.45": 1,
+     "squiggle.mp3@85.33": 1,
+     "squiggle.mp3@90.53": 1,
+     "squiggle.mp3@89.21": 1,
+     "squiggle.mp3@88.7": 1,
+     "squiggle.mp3@88.21": 1,
+     "squiggle.mp3@93.92": 1,
+     "squiggle.mp3@100.22": 1,
+     "squiggle.mp3@90.8": 1,
+     "squiggle.mp3@85.09": 1,
+     "squiggle.mp3@99.69": 1,
+     "squiggle.mp3@124.83": 1,
+     "lands.mp3@46.75": 1,
+     "made@42.13 113.61s": 1,
+     "lands.mp3@0.83": 2,
+     "squiggle.mp3@105.42": 1,
+     "squiggle.mp3@122.33": 3,
+     "squiggle.mp3@119.2": 2,
+     "squiggle.mp3@110.46": 3,
+     "squiggle.mp3@108.3": 4,
+     "squiggle.mp3@117.23": 3,
+     "squiggle.mp3@108.53": 1,
+     "squiggle.mp3@109.73": 1,
+     "squiggle.mp3@115.29": 1,
+     "squiggle.mp3@118.47": 1,
+     "lands.mp3@7.4": 3,
+     "lands.mp3@33.63": 1,
+     "squiggle_more.mp3@18.32": 2,
+     "squiggle_more.mp3@14.47": 1,
+     "squiggle_more.mp3@10.35": 3,
+     "squiggle_more.mp3@18.62": 2,
+     "squiggle_more.mp3@16.25": 3,
+     "squiggle_more.mp3@15.95": 2,
+     "squiggle_more.mp3@12.4": 1,
+     "squiggle_more.mp3@10.08": 1,
+     "squiggle_more.mp3@20.1": 1,
+     "squiggle_more.mp3@12.7": 3,
+     "lands.mp3@45.11": 2,
+     "lands.mp3@48.39": 1,
+     "lands.mp3@4.94": 1,
+     "lands.mp3@3.29": 1,
+     "squiggle.mp3@121.35": 2,
+     "squiggle.mp3@115.06": 2,
+     "squiggle.mp3@117.48": 2,
+     "squiggle.mp3@118.96": 2,
+     "squiggle.mp3@108.07": 2,
+     "squiggle.mp3@120.38": 2,
+     "made@5.04 6.25s": 1,
+     "lands.mp3@12.31": 1,
+     "squiggle_more.mp3@19.51": 1,
+     "squiggle_more.mp3@14.18": 1,
+     "squiggle_more.mp3@12.1": 1,
+     "made 0.3s": 1,
+     "made@44.2 113.61s": 1,
+     "made@94.18 113.61s": 1,
+     "lands.mp3@0.01": 1,
+     "lands.mp3@32.81": 1
+    }
+   },
+   "miss": {
+    "n": 9,
+    "files": {
+     "lands.mp3@39.38": 2,
+     "lands.mp3@64.8": 1,
+     "lands.mp3@37.73": 1,
+     "lands.mp3@55.77": 1,
+     "lands.mp3@57.41": 1,
+     "lands.mp3@46.75": 1,
+     "squiggle.mp3@105.42": 1,
+     "squiggle.mp3@122.33": 1,
+     "squiggle.mp3@119.2": 2,
+     "squiggle.mp3@110.46": 1,
+     "squiggle.mp3@108.3": 2,
+     "squiggle.mp3@117.23": 1,
+     "squiggle.mp3@108.53": 1,
+     "squiggle.mp3@109.73": 1,
+     "squiggle.mp3@115.29": 1,
+     "squiggle.mp3@118.47": 1,
+     "lands.mp3@45.11": 2,
+     "lands.mp3@48.39": 1
+    }
+   },
+   "hurt": {
+    "n": 2,
+    "files": {
+     "made@1.29 6.25s": 1,
+     "punch:grunt_man": 2,
+     "lands.mp3@4.12": 1,
+     "lands.mp3@2.48": 1,
+     "made 3s": 5,
+     "lands.mp3@11.49": 1,
+     "made 0.34s": 1
+    }
+   },
+   "vital heavy": {
+    "n": 3,
+    "files": {
+     "punch:heavy_hit": 3,
+     "punch:groan_man": 2,
+     "lands.mp3@6.58": 1,
+     "lands.mp3@1.66": 2,
+     "lands.mp3@34.45": 1,
+     "made 0.34s": 1,
+     "lands.mp3@7.4": 2,
+     "lands.mp3@33.63": 1,
+     "squiggle_more.mp3@18.32": 1,
+     "squiggle_more.mp3@14.47": 1,
+     "squiggle_more.mp3@10.35": 2,
+     "squiggle_more.mp3@18.62": 1,
+     "squiggle_more.mp3@16.25": 2,
+     "squiggle_more.mp3@15.95": 1,
+     "squiggle_more.mp3@12.4": 1,
+     "squiggle_more.mp3@10.08": 1,
+     "squiggle_more.mp3@20.1": 1,
+     "squiggle_more.mp3@12.7": 1,
+     "lands.mp3@0.01": 1,
+     "lands.mp3@32.81": 1,
+     "squiggle.mp3@121.35": 1,
+     "squiggle.mp3@115.06": 1,
+     "squiggle.mp3@117.48": 1,
+     "squiggle.mp3@118.96": 1,
+     "squiggle.mp3@110.46": 1,
+     "squiggle.mp3@108.07": 1,
+     "squiggle.mp3@120.38": 1,
+     "squiggle.mp3@108.3": 1,
+     "squiggle.mp3@117.23": 1,
+     "squiggle.mp3@122.33": 1
+    }
+   },
+   "hit": {
+    "n": 4,
+    "files": {
+     "punch:grunt_man": 4,
+     "lands.mp3@14.77": 1,
+     "lands.mp3@10.67": 1,
+     "squiggle.mp3@103.6": 1,
+     "squiggle.mp3@88.45": 1,
+     "squiggle.mp3@85.33": 1,
+     "squiggle.mp3@90.53": 1,
+     "squiggle.mp3@89.21": 1,
+     "squiggle.mp3@88.7": 1,
+     "squiggle.mp3@88.21": 1,
+     "squiggle.mp3@93.92": 1,
+     "squiggle.mp3@100.22": 1,
+     "squiggle.mp3@90.8": 1,
+     "squiggle.mp3@85.09": 1,
+     "squiggle.mp3@99.69": 1,
+     "squiggle.mp3@124.83": 1,
+     "lands.mp3@4.94": 1,
+     "lands.mp3@3.29": 1,
+     "squiggle.mp3@121.35": 1,
+     "squiggle.mp3@115.06": 1,
+     "squiggle.mp3@117.48": 1,
+     "squiggle.mp3@118.96": 1,
+     "squiggle.mp3@110.46": 1,
+     "squiggle.mp3@108.07": 1,
+     "squiggle.mp3@120.38": 1,
+     "squiggle.mp3@108.3": 1,
+     "squiggle.mp3@117.23": 1,
+     "squiggle.mp3@122.33": 1,
+     "lands.mp3@12.31": 1,
+     "lands.mp3@11.49": 1,
+     "squiggle_more.mp3@19.51": 1,
+     "squiggle_more.mp3@12.7": 2,
+     "squiggle_more.mp3@18.62": 1,
+     "squiggle_more.mp3@14.18": 1,
+     "squiggle_more.mp3@10.35": 1,
+     "squiggle_more.mp3@18.32": 1,
+     "squiggle_more.mp3@15.95": 1,
+     "squiggle_more.mp3@16.25": 1,
+     "squiggle_more.mp3@12.1": 1,
+     "lands.mp3@7.4": 1,
+     "lands.mp3@2.48": 1,
+     "made 0.34s": 1
+    }
+   },
+   "kill piercing dagger": {
+    "n": 2,
+    "files": {
+     "made@42.13 113.61s": 1,
+     "made@1.29 6.25s": 1,
+     "punch:heavy_hit": 2,
+     "lands.mp3@0.83": 1,
+     "made@44.2 113.61s": 1,
+     "made@94.18 113.61s": 1,
+     "made@2.54 6.25s": 1,
+     "lands.mp3@7.4": 1,
+     "lands.mp3@0.01": 1,
+     "lands.mp3@32.81": 1,
+     "squiggle.mp3@121.35": 1,
+     "squiggle.mp3@115.06": 1,
+     "squiggle.mp3@117.48": 1,
+     "squiggle.mp3@118.96": 1,
+     "squiggle.mp3@110.46": 1,
+     "squiggle.mp3@108.07": 1,
+     "squiggle.mp3@120.38": 1,
+     "squiggle.mp3@108.3": 1,
+     "squiggle.mp3@117.23": 1,
+     "squiggle.mp3@122.33": 1
+    }
+   },
+   "hit heavy": {
+    "n": 2,
+    "files": {
+     "made@1.29 6.25s": 1,
+     "punch:heavy_hit": 2,
+     "lands.mp3@0.83": 2,
+     "punch:groan_man": 1,
+     "lands.mp3@4.12": 1,
+     "made 0.34s": 1,
+     "made 0.3s": 1
+    }
+   },
+   "swing_air": {
+    "n": 3,
+    "files": {
+     "punch:swing_club": 3,
+     "made 3s": 6,
+     "made 0.01s": 1,
+     "punch:club_hit": 1,
+     "punch:grunt_man": 1,
+     "made 0.25s": 1
+    }
+   },
+   "swing_air heavy": {
+    "n": 2,
+    "files": {
+     "punch:swing_big": 2,
+     "made 3s": 6,
+     "made 0.34s": 1
+    }
+   },
+   "hurt blunt": {
+    "n": 1,
+    "files": {
+     "punch:club_hit": 1,
+     "punch:grunt_man": 1,
+     "made 3s": 2,
+     "made 0.25s": 1
+    }
+   }
+  },
+  "grunts": 0,
+  "criesPlayed": 10,
+  "punchVoices": {
+   "punch:phone_tap": 1,
+   "punch:grunt_man": 7,
+   "punch:high": 2,
+   "punch:heavy_hit": 5,
+   "punch:groan_man": 3,
+   "punch:thud": 2,
+   "punch:swing_club": 3,
+   "punch:swing_big": 2,
+   "punch:club_hit": 1
+  },
+  "filesPlayed": [
+   [
+    "made",
+    312
+   ],
+   [
+    "squiggle.mp3",
+    108
+   ],
+   [
+    "squiggle_more.mp3",
+    41
+   ],
+   [
+    "lands.mp3",
+    33
+   ],
+   [
+    "punch:grunt_man",
+    7
+   ],
+   [
+    "punch:heavy_hit",
+    5
+   ],
+   [
+    "punch:groan_man",
+    3
+   ],
+   [
+    "punch:swing_club",
+    3
+   ],
+   [
+    "bed_day.mp3",
+    2
+   ],
+   [
+    "punch:high",
+    2
+   ],
+   [
+    "punch:thud",
+    2
+   ],
+   [
+    "punch:swing_big",
+    2
+   ],
+   [
+    "feed_e.mp3",
+    1
+   ],
+   [
+    "punch:phone_tap",
+    1
+   ],
+   [
+    "punch:club_hit",
+    1
+   ]
+  ]
+ }
+}

@@ -1,0 +1,300 @@
+{
+ "page": "slices/BOHEMIA_DEMO.html",
+ "side": false,
+ "laptop": false,
+ "stripped": false,
+ "cpu": 4,
+ "world": "K7QM9X",
+ "steps": [
+  {
+   "name": "a finger on the hall",
+   "answered": true,
+   "secs": 2.5,
+   "frames": {
+    "fps": 20.6,
+    "worst": 417,
+    "over50": 6,
+    "longest": [
+     283,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "mem": {
+    "cv": 86,
+    "im": 71,
+    "bm": 158,
+    "all": 315,
+    "heap": 117,
+    "imOnce": 1,
+    "imEls": 44,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.or",
+      "n": 1,
+      "mb": 0,
+      "counted": 0
+     },
+     {
+      "src": "svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.or",
+      "n": 1,
+      "mb": 0,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "×",
+    "BEST",
+    "BEST FOR THE PRICE",
+    "Hire253 batteries · 5 batter",
+    "Hire26 batteries · 3 batteri",
+    "Hire35 batteries · 3 batteri",
+    "Hire50 batteries · 3 batteri",
+    "Hire38 batteries · 3 batteri",
+    "Hire29 batteries · 3 batteri",
+    "Not yet290",
+    "Not yet200",
+    "Not yet290"
+   ],
+   "pic": "03_a_finger_on_the_hall.png",
+   "more": "× RAUL RENNER, AT THE HALL Fewer signing on with the cough going around. The ones here are not coughing, I checked. Some walked in from the dye works, the still and the reloading bench out past the wall. New faces come on day 3. BEST BEST FOR THE PRICE Malachi Duong · OATH KEEPER RARE LEVEL 3 · FRAMING HAMMER, CRACKED RIOT SHIELD, LICENCE-PLATE PADDED VEST, FOOTBALL RIOT HELMET CEILING 99 MELEE DEXTEROUS HP 74 FAT 94 RSK 35 MSK 77 RDF -1 MDF 14 RES 60 INI 121 HIRE 253 5 a night Silas Webb · RUNNER CEILING 76 MELEE SWIFT HP 55 FAT 109 RSK 35 MSK 57 RDF 8 MDF 6 RES 37 INI 106 HIRE 26 3 a night Garrett Mayfield · BRAWLER CEILING 60 GUN BRAVE HP 58 FAT 103 RSK 37 MSK 54 RDF 1 MDF 4 RES 46 INI 107 HIRE 35 3 a night Esteban Salcedo · DRY-FARM HAND CEILING 46 GUN FAINTHEARTED HP 68 FAT 113 RSK 36 MSK 54 RDF 3 MDF 4 RES 26 INI 110 HIRE 50 3 a night Jarvis Coyle · BLOCK WATCH CEILING 23 MELEE COC"
+  },
+  {
+   "name": "LEAVE the first town",
+   "answered": true,
+   "secs": 2,
+   "frames": {
+    "fps": 36.7,
+    "worst": 250,
+    "over50": 3,
+    "longest": [
+     238,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "mem": {
+    "cv": 87,
+    "im": 20,
+    "bm": 140,
+    "all": 247,
+    "heap": 100,
+    "imOnce": 1,
+    "imEls": 41,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_play.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_heal.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "@nobodysgasthe Night Shift s",
+    "PLAY2x",
+    "HEAL",
+    "CREW",
+    "RELATIONS",
+    "SETTINGS"
+   ],
+   "pic": "04_LEAVE_the_first_town.png"
+  },
+  {
+   "name": "on the map, 6 s: the phone",
+   "answered": true,
+   "secs": 2,
+   "frames": {
+    "fps": 58.8,
+    "worst": 17,
+    "over50": 0,
+    "longest": [
+     0,
+     ""
+    ]
+   },
+   "mem": {
+    "cv": 87,
+    "im": 21,
+    "bm": 140,
+    "all": 248,
+    "heap": 115,
+    "imOnce": 1,
+    "imEls": 41,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_play.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_heal.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "@nobodysgasthe Night Shift s",
+    "PLAY2x",
+    "HEAL",
+    "CREW",
+    "RELATIONS",
+    "SETTINGS"
+   ],
+   "pic": "05_on_the_map_6_s_the_phone.png",
+   "more": {
+    "phone": "@nobodysgas the Night Shift stopped in Anarchists. they're buying water at a fair price so far. so far. 2x STOPPED",
+    "said": [],
+    "goal": null
+   }
+  },
+  {
+   "name": "on the map, 12 s: the phone",
+   "answered": true,
+   "secs": 1.9,
+   "frames": {
+    "fps": 58.8,
+    "worst": 17,
+    "over50": 0,
+    "longest": [
+     0,
+     ""
+    ]
+   },
+   "mem": {
+    "cv": 87,
+    "im": 21,
+    "bm": 140,
+    "all": 248,
+    "heap": 119,
+    "imOnce": 1,
+    "imEls": 41,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_play.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_heal.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "@nightshiftNight Shift is op",
+    "PLAY2x",
+    "HEAL",
+    "CREW",
+    "RELATIONS",
+    "SETTINGS"
+   ],
+   "pic": "06_on_the_map_12_s_the_phone.png",
+   "more": {
+    "phone": "@nightshift Night Shift is open for work. Ask at any board. 2x STOPPED",
+    "said": [],
+    "goal": null
+   }
+  },
+  {
+   "name": "on the map, 18 s: the phone",
+   "answered": true,
+   "secs": 2,
+   "frames": {
+    "fps": 58.8,
+    "worst": 17,
+    "over50": 0,
+    "longest": [
+     0,
+     ""
+    ]
+   },
+   "mem": {
+    "cv": 87,
+    "im": 21,
+    "bm": 140,
+    "all": 248,
+    "heap": 118,
+    "imOnce": 1,
+    "imEls": 41,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_play.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_heal.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "@bud_searchlightthere's an o",
+    "PLAY2x",
+    "HEAL",
+    "CREW",
+    "RELATIONS",
+    "SETTINGS"
+   ],
+   "pic": "07_on_the_map_18_s_the_phone.png",
+   "more": {
+    "phone": "@bud_searchlight there's an oath keeper sitting at the Anarchists post. doesn't talk. people are lining up to look at his gear, güey. 2x STOPPED",
+    "said": [],
+    "goal": null
+   }
+  }
+ ],
+ "errs": [],
+ "trouble": [],
+ "acts": []
+}

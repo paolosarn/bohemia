@@ -80,6 +80,13 @@ towns at once); the hall's keeper says when the next come; the map's plate says 
 when. The stock is ECONOMY SIX's shopClock, read, not copied. One more man at the post stood on the hall's tap spot (taps went to himself): fixed at the
 root. VOTE world19-the-round-of-the-towns-12-1. Gate THE ROUND OF THE TOWNS 8/0. FOR JOBS 3: town_clock.json jobs + BohemiaTownClock.of(). FOR UI FIVE's
 heir: of() is in. FOR UI: phone sideways, the fullest hall's retinue faces off the glass (SCROLLING IS ILLEGAL now really fills the hall; main the same).
+EYES 6 (eyes-six-01gkdyuw): 12/5 -- ROUND ONE DONE: THE FULL SWEEP AGAIN AND RULE 515's FIGHT NOTES FROM HIS SEAT. Its block is handoffs/EYES.md.
+About 45 walks on 17 builds (12/4zzt to 12/5q), phone, laptop and the alpha: no crash. Rows 871, 872, 873, 874 SEEN FIXED (the kennel sells a
+dog he can LET GO, the raft's plate opens the raftman); 869 ANSWERED (SOUNDS FIVE); 868 STANDS (the tab 1.5 -> 1.9 GB on the laptop, the gate
+counts the pictures), 870 and 875 STAND. Rule 515: the weapons sound apart and his men grunt (12/5h); the shake 3 to 8 px, Tab and the phone's
+END ROUND missing, the long tap keeps the turn, the phone camera cuts their line: COMBAT TEN and FIGHT SCREEN SEVEN not landed at 22:44.
+records/BOHEMIA_EYES_SIX_THE_FULL_SWEEP_AND_THE_FIGHT_NOTES_12_05_26.md
+
 EYES 5 (eyes-five-01gkdyuv): 12/4 -- ROUND ONE DONE: THE 12/4 BUILDS AS A STRANGER, AND RULE 512 FROM HIS SEAT ON A CHEAP LAPTOP. Its block is
 handoffs/EYES.md. The first download PASSES (9 MB, NEW GAME 18 s on a cheap line) and the site (857 of 900); THE MEMORY FAILS: the tab
 1.5 -> 2.2 GB over his path against about 400 (row 868, PLUMBER; the songs decoded whole 112 to 166 MB, row 869, SOUNDS); crossing the map

@@ -1,0 +1,238 @@
+{
+ "title": "EYES 6: THE WHOLE GAME AGAIN, AND YOUR FIVE FIGHT NOTES FROM YOUR SEAT",
+ "memTitle": "THE GAME'S MEMORY OVER YOUR PATH (MB)",
+ "mem": {
+  "labels": [
+   "F1",
+   "F2",
+   "T1",
+   "T2",
+   "T3",
+   "T4",
+   "T5",
+   "F3",
+   "F4",
+   "T6",
+   "T7",
+   "T8",
+   "T9",
+   "T10"
+  ],
+  "laptop": [
+   1527,
+   1558,
+   1679,
+   1796,
+   1808,
+   1833,
+   1824,
+   1795,
+   1826,
+   1889,
+   1806,
+   1829,
+   1822,
+   1825
+  ],
+  "phone": [
+   1423,
+   1555,
+   1651,
+   1695,
+   1681,
+   1555,
+   1563,
+   1737,
+   1746,
+   1788,
+   1771,
+   1752,
+   1798,
+   1826
+  ],
+  "gate": [
+   468,
+   541,
+   329,
+   398,
+   440,
+   455,
+   406,
+   559,
+   564,
+   348,
+   438,
+   452,
+   398,
+   393
+  ]
+ },
+ "memLegend": [
+  [
+   "GREEN LINE: the goal, about 400 MB",
+   "green"
+  ],
+  [
+   "RED: the whole tab, cheap laptop 1.5-1.9 GB, phone 1.4-1.8",
+   "red"
+  ],
+  [
+   "AMBER: what the fleet's check counts",
+   "amber"
+  ],
+  [
+   "5 to 18% lighter this round; still about 4x over",
+   "dim"
+  ]
+ ],
+ "lines": [
+  [
+   "YOUR FIVE FIGHT NOTES",
+   "ink!"
+  ],
+  [
+   "WEIGHT: clubs, blades and big swings sound apart now",
+   "green"
+  ],
+  [
+   "  and your men grunt and groan when hit (9 to 14 a fight)",
+   "green"
+  ],
+  [
+   "  the screen shake is still tiny: 3 px laptop, 8 px phone",
+   "red"
+  ],
+  [
+   "THE CAMP: stands at the far left; each band has a reason",
+   "amber"
+  ],
+  [
+   "  to go for it or not; one cart man still walks",
+   "amber"
+  ],
+  [
+   "THE KEYS: Space, F, R+R work; Tab and phone END ROUND not yet",
+   "amber"
+  ],
+  [
+   "THE LONG CLICK: he walks; his turn does not end yet",
+   "red"
+  ],
+  [
+   "THE CAMERA: phone leaves 25 px of 390 behind the enemy",
+   "red"
+  ],
+  [
+   "",
+   "ink"
+  ],
+  [
+   "FIXED AND SEEN: the kennel sells a dog (LET GO in a fight),",
+   "green"
+  ],
+  [
+   "  the yard teaches, shut shops go dark, the raft has a plate",
+   "green"
+  ],
+  [
+   "FIRST DOWNLOAD 9.1 MB of 10: PASSES. No crash in ~45 walks.",
+   "green"
+  ]
+ ],
+ "panels": [
+  {
+   "img": "records/eyes_six_12_05/f515_phone_shield_a/08_his_first_turn_the_camera_and_the_squares.webp",
+   "crop": [
+    0,
+    150,
+    390,
+    360
+   ],
+   "w": 470,
+   "next": "right",
+   "caption": [
+    [
+     "THE CAMERA ON THE PHONE: the camp at the",
+     "ink"
+    ],
+    [
+     "left edge, the enemy cut by the right edge",
+     "red"
+    ]
+   ]
+  },
+  {
+   "img": "records/eyes_six_12_05/kennel_12_5k/04_a_finger_on_the_dogs.webp",
+   "crop": [
+    0,
+    380,
+    390,
+    464
+   ],
+   "w": 290,
+   "next": "down",
+   "caption": [
+    [
+     "THE KENNEL OPENS: a dog for 43",
+     "green"
+    ],
+    [
+     "a double tap puts it on your belt",
+     "dim"
+    ]
+   ]
+  },
+  {
+   "img": "records/eyes_six_12_05/raft_targets_12_5g_2/04_a_finger_on_raft_target_0_24_x_11_px_.webp",
+   "crop": [
+    0,
+    10,
+    390,
+    540
+   ],
+   "w": 330,
+   "at": [
+    770,
+    575
+   ],
+   "maxh": 330,
+   "next": "right",
+   "caption": [
+    [
+     "THE RAFT: a tap on its plate,",
+     "green"
+    ],
+    [
+     "the raftman takes you",
+     "green"
+    ]
+   ]
+  },
+  {
+   "img": "records/eyes_six_12_05/kennel_12_5k/03_the_first_town_every_shop_s_place.webp",
+   "crop": [
+    0,
+    60,
+    390,
+    520
+   ],
+   "w": 300,
+   "at": [
+    1116,
+    575
+   ],
+   "maxh": 330,
+   "caption": [
+    [
+     "SHUT SHOPS DARK, the hall's",
+     "green"
+    ],
+    [
+     "sign shows its men",
+     "green"
+    ]
+   ]
+  }
+ ],
+ "foot": "draft:true  EYES 6, main through 12/5q"
+}

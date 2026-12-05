@@ -1,0 +1,950 @@
+{
+ "part": "kennel,fight",
+ "laptop": false,
+ "door": {
+  "title": 8.976,
+  "front": 16.315,
+  "firstTown": 33.689
+ },
+ "ears": [
+  {
+   "at": "the first town",
+   "alive": 48,
+   "aliveMB": 82.4,
+   "pages": [
+    {
+     "page": "BOHEMIA_DEMO.html",
+     "decodedEver": 165,
+     "alive": 48,
+     "aliveMB": 82.4,
+     "made": 138,
+     "top": [
+      [
+       "squiggle_more.mp3",
+       1,
+       19.4,
+       230
+      ],
+      [
+       "lands.mp3",
+       1,
+       17.6,
+       104
+      ],
+      [
+       "made",
+       42,
+       17.3,
+       67
+      ],
+      [
+       "punch.mp3",
+       1,
+       12.1,
+       72
+      ],
+      [
+       "squiggle.mp3",
+       1,
+       10.6,
+       126
+      ],
+      [
+       "bed_day.mp3",
+       1,
+       3.9,
+       23
+      ],
+      [
+       "feed_j.mp3",
+       1,
+       1.7,
+       10
+      ]
+     ],
+     "mediaEls": [],
+     "mediaPlayed": []
+    }
+   ]
+  },
+  {
+   "at": "after the fight",
+   "alive": 48,
+   "aliveMB": 110.8,
+   "pages": [
+    {
+     "page": "BOHEMIA_DEMO.html",
+     "decodedEver": 506,
+     "alive": 34,
+     "aliveMB": 104.9,
+     "made": 473,
+     "top": [
+      [
+       "made",
+       27,
+       39.1,
+       114
+      ],
+      [
+       "squiggle_more.mp3",
+       1,
+       19.4,
+       230
+      ],
+      [
+       "lands.mp3",
+       1,
+       17.6,
+       104
+      ],
+      [
+       "punch.mp3",
+       1,
+       12.1,
+       72
+      ],
+      [
+       "squiggle.mp3",
+       1,
+       10.6,
+       126
+      ],
+      [
+       "bed_day.mp3",
+       1,
+       3.9,
+       23
+      ],
+      [
+       "feed_j.mp3",
+       1,
+       1.7,
+       10
+      ],
+      [
+       "steps_asphalt.mp3",
+       1,
+       0.7,
+       4
+      ]
+     ],
+     "mediaEls": [],
+     "mediaPlayed": []
+    },
+    {
+     "page": "BOHEMIA_SETTLEMENT_SCREEN.html",
+     "decodedEver": 14,
+     "alive": 14,
+     "aliveMB": 5.9,
+     "made": 0,
+     "top": [
+      [
+       "bed_day.mp3",
+       1,
+       3.9,
+       23
+      ],
+      [
+       "hall_who_wants_work.mp3",
+       1,
+       0.8,
+       5
+      ],
+      [
+       "fire.mp3",
+       1,
+       0.4,
+       2
+      ],
+      [
+       "board_nail.mp3",
+       1,
+       0.2,
+       1
+      ],
+      [
+       "crate_a.mp3",
+       1,
+       0.2,
+       1
+      ],
+      [
+       "pot_a.mp3",
+       1,
+       0.1,
+       1
+      ],
+      [
+       "broom_b.mp3",
+       1,
+       0.1,
+       0
+      ],
+      [
+       "crate_b.mp3",
+       1,
+       0.1,
+       0
+      ],
+      [
+       "broom_a.mp3",
+       1,
+       0.1,
+       0
+      ],
+      [
+       "pot_b.mp3",
+       1,
+       0.1,
+       0
+      ],
+      [
+       "boot_a.mp3",
+       1,
+       0,
+       0
+      ],
+      [
+       "boot_b.mp3",
+       1,
+       0,
+       0
+      ]
+     ],
+     "mediaEls": [],
+     "mediaPlayed": []
+    }
+   ]
+  }
+ ],
+ "kennel": {
+  "first": {
+   "place": "Anarchists",
+   "boxes": [
+    "stall",
+    "hall",
+    "board",
+    "bar",
+    "smith",
+    "lot",
+    "build",
+    "dogs"
+   ],
+   "boarded": [
+    "armourer",
+    "barber",
+    "clinic"
+   ],
+   "at": {
+    "stall": [
+     162,
+     312
+    ],
+    "hall": [
+     61,
+     336
+    ],
+    "board": [
+     228,
+     323
+    ],
+    "bar": [
+     296,
+     94
+    ],
+    "smith": [
+     56,
+     398
+    ],
+    "lot": [
+     195,
+     402
+    ],
+    "build": [
+     256,
+     233
+    ],
+    "dogs": [
+     64,
+     288
+    ],
+    "armourer": null,
+    "barber": null,
+    "clinic": null
+   }
+  },
+  "dogs": "× CORINNE SALCEDO, AT THE KENNEL Half the block is coughing, and no doctor in town. They board up the sick houses to keep it in. WAR DOGS, BRED HERE Guard Dog ON A BELT. LET GO, IT FIGHTS. BITE 20-35 HITS 50 BUY 43",
+  "bought": {
+   "sheet": "× CORINNE SALCEDO, AT THE KENNEL The Guard Dog: 43 batteries. It goes on your belt. Tap it twice to buy. WAR DOGS, BRED HERE Guard Dog ON A BELT. LET GO, IT FIGHTS. BITE 20-35 HITS 50 BUY 43",
+   "barBefore": null,
+   "barAfter": null,
+   "bag": []
+  },
+  "hall": "× RAUL RENNER, AT THE HALL Ya. Fewer signing on with the cough going around. The ones here are not coughing, I checked. Some walked in from the dye works, the still and the reloading bench out past the wall. New faces come on day 3. BEST BEST FOR THE PRICE Malachi Duong · OATH KEEPER RARE LEVEL 3 · FRAMING HAMMER, CRACKED RIOT SHIELD, LICENCE-PLATE PADDED VEST, FOOTBALL RIOT HELMET CEILING 99 MELEE DEXTEROUS HP 74 FAT 94 RSK 35 MSK 77 RDF -1 MDF 14 RES 60 INI 121 HIRE 253 5 a night Silas Webb · RUNNER CEILING 76 MELEE SWIFT HP 55 FAT 109 RSK 35 MSK 57 RDF 8 MDF 6 RES 37 INI 106 HIRE 26 3 a night Garrett Mayfield · BRAWLER CEILING 60 GUN BRAVE HP 58 FAT 103 RSK 37 MSK 54 RDF 1 MDF 4 RES 46 INI 107 HIRE 35 3 a night Esteban Salcedo · DRY-FARM HAND CEILING 46 GUN FAINTHEARTED HP 68 FAT 113 RSK 36 MSK 54 RDF 3 MDF 4 RES 26 INI 110 HIRE 50 3 a night Jarvis Coyle · BLOCK WATCH CEILING 23 MELEE",
+  "worn": {
+   "said": "",
+   "man": {
+    "name": "YOU",
+    "gear": {
+     "main": {
+      "id": "dagger",
+      "kind": "weapon",
+      "cls": "dagger",
+      "name": "pistol",
+      "was": "Dagger",
+      "price": 18,
+      "hands": 1,
+      "draws": null,
+      "named": false,
+      "nums": "dmg 30-45  reach 4"
+     },
+     "off": {
+      "id": "wooden_shield",
+      "kind": "shield",
+      "name": "a sedan car door",
+      "was": "Wooden Shield",
+      "price": 10,
+      "nums": "holds 24  weight 10"
+     },
+     "body": {
+      "id": "newcrew_surplus_vest",
+      "kind": "body",
+      "name": "a surplus padded vest",
+      "was": "Surplus Padded Vest",
+      "price": 25,
+      "nums": "holds 90  weight 9"
+     },
+     "head": {
+      "id": "newcrew_surplus_hard_hat",
+      "kind": "head",
+      "name": "a surplus hard hat",
+      "was": "Surplus Hard Hat",
+      "price": 8,
+      "nums": "holds 45  weight 2"
+     },
+     "bag1": null,
+     "bag2": null
+    }
+   }
+  }
+ },
+ "camAtBell": {
+  "glass": [
+   390,
+   844
+  ],
+  "phone": [
+   256,
+   558,
+   124,
+   276
+  ],
+  "you": 3,
+  "them": 2,
+  "staff": 0,
+  "youOn": 0,
+  "themOn": 0,
+  "staffOn": 0,
+  "theirSide": "right",
+  "roomBehindThem": -2325,
+  "roomBehindYou": 875,
+  "staffX": [],
+  "youX": [
+   875,
+   1115
+  ],
+  "themX": [
+   2635,
+   2715
+  ]
+ },
+ "staffAtBell": [],
+ "firstTurn": {
+  "id": "c2",
+  "name": "RAUL",
+  "ap": 9,
+  "x": 4,
+  "y": 4,
+  "round": 1
+ },
+ "camAtFirstTurn": {
+  "glass": [
+   390,
+   844
+  ],
+  "phone": [
+   256,
+   558,
+   124,
+   276
+  ],
+  "you": 3,
+  "them": 2,
+  "staff": 0,
+  "youOn": 3,
+  "themOn": 2,
+  "staffOn": 0,
+  "theirSide": "right",
+  "roomBehindThem": 39,
+  "roomBehindYou": 39,
+  "staffX": [],
+  "youX": [
+   39,
+   124
+  ],
+  "themX": [
+   323,
+   351
+  ]
+ },
+ "squaresFirstTurn": {
+  "fight": [],
+  "phone": [
+   {
+    "t": "",
+    "title": null,
+    "aria": "raul sheet",
+    "c": null
+   },
+   {
+    "t": "END TURN",
+    "title": null,
+    "aria": "end turn",
+    "c": "go"
+   },
+   {
+    "t": "",
+    "title": null,
+    "aria": "wait",
+    "c": "wait"
+   },
+   {
+    "t": "",
+    "title": null,
+    "aria": "retreat",
+    "c": "flee"
+   },
+   {
+    "t": "",
+    "title": null,
+    "aria": "auto",
+    "c": "auto"
+   },
+   {
+    "t": "1x",
+    "title": null,
+    "aria": "the fight's speed",
+    "c": "speed"
+   },
+   {
+    "t": "RELOAD",
+    "title": "RELOAD",
+    "aria": "reload",
+    "c": null
+   },
+   {
+    "t": "STRIKE",
+    "title": "STRIKE",
+    "aria": "strike",
+    "c": null
+   },
+   {
+    "t": "CREW",
+    "title": null,
+    "aria": "crew",
+    "c": null
+   },
+   {
+    "t": "SETTINGS",
+    "title": null,
+    "aria": "settings",
+    "c": null
+   }
+  ]
+ },
+ "keysOnGlass": {
+  "wait": true,
+  "endTurn": true,
+  "endRound": false,
+  "phone": [
+   " raul sheet  ",
+   "END TURN end turn  go",
+   " wait  wait",
+   " retreat  flee",
+   " auto  auto",
+   "1x the fight's speed  speed",
+   "RELOAD reload RELOAD ",
+   "STRIKE strike STRIKE ",
+   "CREW crew  ",
+   "SETTINGS settings  "
+  ],
+  "fight": []
+ },
+ "longClick": {
+  "far": {
+   "none": true,
+   "foe": [
+    9,
+    5
+   ],
+   "me": [
+    4,
+    4
+   ]
+  }
+ },
+ "turns": [
+  {
+   "who": "RAUL",
+   "fight": [],
+   "phone": [
+    " (raul sheet)",
+    "END TURN (end turn)",
+    " (wait)",
+    " (retreat)",
+    " (auto)",
+    "1x (the fight's speed)",
+    "RELOAD (reload) [RELOAD]",
+    "STRIKE (strike) [STRIKE]",
+    "CREW (crew)",
+    "SETTINGS (settings)"
+   ],
+   "shieldWall": []
+  },
+  {
+   "who": "DESI",
+   "fight": [],
+   "phone": [
+    " (desi sheet)",
+    "END TURN (end turn)",
+    " (wait)",
+    " (retreat)",
+    " (auto)",
+    "1x (the fight's speed)",
+    "RELOAD (reload) [RELOAD]",
+    "STRIKE (strike) [STRIKE]",
+    "4 (shield wall) [SHIELD WALL]",
+    "CREW (crew)",
+    "SETTINGS (settings)"
+   ],
+   "shieldWall": [
+    {
+     "t": "4",
+     "title": "SHIELD WALL",
+     "aria": "shield wall",
+     "c": null
+    }
+   ]
+  },
+  {
+   "who": "YOU",
+   "fight": [],
+   "phone": [
+    " (you sheet)",
+    "END TURN (end turn)",
+    " (wait)",
+    " (retreat)",
+    " (auto)",
+    "1x (the fight's speed)",
+    "RELOAD (reload) [RELOAD]",
+    "STRIKE (strike) [STRIKE]",
+    "4 (shield wall) [SHIELD WALL]",
+    "CREW (crew)",
+    "SETTINGS (settings)"
+   ],
+   "shieldWall": [
+    {
+     "t": "4",
+     "title": "SHIELD WALL",
+     "aria": "shield wall",
+     "c": null
+    }
+   ]
+  }
+ ],
+ "staffTrack": [
+  {
+   "s": 0,
+   "round": 2,
+   "staff": []
+  },
+  {
+   "s": 1,
+   "round": 2,
+   "staff": []
+  },
+  {
+   "s": 2,
+   "round": 2,
+   "staff": []
+  },
+  {
+   "s": 4,
+   "round": 2,
+   "staff": []
+  },
+  {
+   "s": 5,
+   "round": 3,
+   "staff": []
+  },
+  {
+   "s": 6,
+   "round": 3,
+   "staff": []
+  },
+  {
+   "s": 7,
+   "round": 3,
+   "staff": []
+  },
+  {
+   "s": 9,
+   "round": 3,
+   "staff": []
+  },
+  {
+   "s": 10,
+   "round": 3,
+   "staff": []
+  },
+  {
+   "s": 11,
+   "round": 3,
+   "staff": []
+  },
+  {
+   "s": 12,
+   "round": 3,
+   "staff": []
+  },
+  {
+   "s": 13,
+   "round": 4,
+   "staff": []
+  },
+  {
+   "s": 15,
+   "round": 4,
+   "staff": []
+  }
+ ],
+ "result": "won",
+ "books": {
+  "frames": 1326,
+  "kicks": 13,
+  "kickFrames": 46,
+  "kickMaxPx": 7.6,
+  "kickRunsMs": [
+   114,
+   75,
+   80,
+   56,
+   220,
+   268,
+   93,
+   84,
+   80,
+   181,
+   155,
+   75,
+   75
+  ],
+  "staffMoves": {},
+  "staffAtEnd": {},
+  "heardAll": 33,
+  "sentCount": {
+   "swing_air": 4,
+   "hurt": 1,
+   "block": 3,
+   "shot": 9,
+   "miss": 5,
+   "mag_home": 2,
+   "high_ground": 2,
+   "vital": 3,
+   "kill": 2,
+   "body_land": 1,
+   "hit": 1
+  },
+  "deaths": [
+   {
+    "side": "them",
+    "beast": "coyote",
+    "weapon": "dagger",
+    "gun": true,
+    "blow": "piercing",
+    "head": true
+   },
+   {
+    "side": "them",
+    "beast": "coyote",
+    "weapon": "crossbow",
+    "gun": true,
+    "blow": "piercing"
+   }
+  ],
+  "logKinds": {
+   "round": 4,
+   "turn": 16,
+   "formation": 1,
+   "fight": 1,
+   "step": 32,
+   "end": 15,
+   "idle": 3,
+   "attack": 13,
+   "fat": 8,
+   "reload": 2,
+   "injury": 2,
+   "morale": 5,
+   "dead": 2,
+   "allflee": 1,
+   "over": 1
+  },
+  "onStaff": [],
+  "weapons": [
+   "you YOU: Dagger (dagger)",
+   "you DESI: Dagger (dagger)",
+   "you RAUL: Light Crossbow (crossbow)",
+   "them COYOTE: Bite (natural)",
+   "them COYOTE: Bite (natural)"
+  ]
+ },
+ "weight": {
+  "sfxEvents": 37,
+  "blowsAsked": 25,
+  "byKind": {
+   "swing_air": {
+    "n": 4,
+    "files": {
+     "punch:swing": 4,
+     "punch:beast_canine": 1,
+     "punch:grunt_man": 1,
+     "made 3s": 9,
+     "squiggle.mp3@119.2": 1,
+     "squiggle.mp3@110.46": 2,
+     "squiggle.mp3@105.19": 1,
+     "squiggle.mp3@118.72": 1,
+     "squiggle.mp3@106.85": 1,
+     "squiggle.mp3@113.35": 1,
+     "squiggle.mp3@110.71": 1,
+     "squiggle.mp3@107.1": 1,
+     "squiggle.mp3@112.37": 1,
+     "squiggle.mp3@122.82": 1,
+     "squiggle.mp3@115.52": 1,
+     "squiggle.mp3@119.9": 1,
+     "squiggle.mp3@117.48": 1,
+     "squiggle.mp3@124.83": 1,
+     "made 0.01s": 1
+    }
+   },
+   "hurt blunt coyote": {
+    "n": 1,
+    "files": {
+     "punch:beast_canine": 1,
+     "punch:grunt_man": 1,
+     "made 3s": 2,
+     "squiggle.mp3@119.2": 1,
+     "squiggle.mp3@110.46": 1,
+     "squiggle.mp3@105.19": 1,
+     "squiggle.mp3@118.72": 1,
+     "squiggle.mp3@106.85": 1,
+     "squiggle.mp3@113.35": 1,
+     "squiggle.mp3@110.71": 1,
+     "squiggle.mp3@107.1": 1,
+     "squiggle.mp3@112.37": 1
+    }
+   },
+   "shot": {
+    "n": 9,
+    "files": {
+     "made@3.79 6.25s": 2,
+     "lands.mp3@37.73": 2,
+     "lands.mp3@63.97": 1,
+     "made 3.75s": 1,
+     "made@5.04 6.25s": 3,
+     "lands.mp3@39.38": 1,
+     "lands.mp3@64.8": 1,
+     "made@2.54 6.25s": 1,
+     "punch:heavy_hit": 4,
+     "punch:hurt_canine": 2,
+     "lands.mp3@1.66": 1,
+     "lands.mp3@34.45": 2,
+     "lands.mp3@45.93": 1,
+     "made@1.29 6.25s": 2,
+     "lands.mp3@8.21": 1,
+     "lands.mp3@32.81": 1,
+     "made@0.04 6.25s": 1,
+     "lands.mp3@0.01": 1,
+     "squiggle.mp3@118.96": 1,
+     "squiggle.mp3@110.22": 1,
+     "squiggle.mp3@105.65": 1,
+     "squiggle.mp3@119.2": 1,
+     "squiggle.mp3@117.97": 1,
+     "squiggle.mp3@114.08": 1,
+     "squiggle.mp3@115.29": 1,
+     "squiggle.mp3@114.82": 1,
+     "squiggle.mp3@108.53": 1,
+     "squiggle.mp3@122.58": 1,
+     "squiggle.mp3@124.83": 1,
+     "lands.mp3@47.57": 1,
+     "lands.mp3@11.49": 1
+    }
+   },
+   "miss": {
+    "n": 5,
+    "files": {
+     "made@3.79 6.25s": 1,
+     "lands.mp3@37.73": 2,
+     "lands.mp3@63.97": 1,
+     "made 3.75s": 2,
+     "lands.mp3@39.38": 1,
+     "lands.mp3@64.8": 1,
+     "made@2.54 6.25s": 1,
+     "lands.mp3@45.93": 1,
+     "lands.mp3@47.57": 1
+    }
+   },
+   "vital heavy": {
+    "n": 3,
+    "files": {
+     "made@3.79 6.25s": 1,
+     "punch:heavy_hit": 3,
+     "punch:hurt_canine": 2,
+     "lands.mp3@1.66": 1,
+     "lands.mp3@34.45": 2,
+     "lands.mp3@8.21": 1,
+     "lands.mp3@32.81": 1,
+     "lands.mp3@0.01": 1,
+     "squiggle.mp3@118.96": 1,
+     "squiggle.mp3@110.22": 1,
+     "squiggle.mp3@105.65": 1,
+     "squiggle.mp3@119.2": 1,
+     "squiggle.mp3@117.97": 1,
+     "squiggle.mp3@114.08": 1,
+     "squiggle.mp3@115.29": 1,
+     "squiggle.mp3@114.82": 1,
+     "squiggle.mp3@108.53": 1,
+     "squiggle.mp3@122.58": 1,
+     "squiggle.mp3@124.83": 1
+    }
+   },
+   "kill piercing dagger": {
+    "n": 1,
+    "files": {
+     "made@95 113.61s": 1,
+     "made@92.54 113.61s": 1,
+     "made@0.04 6.25s": 1,
+     "punch:heavy_hit": 1,
+     "lands.mp3@0.01": 1,
+     "lands.mp3@34.45": 1,
+     "squiggle.mp3@118.96": 1,
+     "squiggle.mp3@110.22": 1,
+     "squiggle.mp3@105.65": 1,
+     "squiggle.mp3@119.2": 1,
+     "squiggle.mp3@117.97": 1,
+     "squiggle.mp3@114.08": 1,
+     "squiggle.mp3@115.29": 1,
+     "squiggle.mp3@114.82": 1,
+     "squiggle.mp3@108.53": 1,
+     "squiggle.mp3@122.58": 1,
+     "squiggle.mp3@124.83": 1
+    }
+   },
+   "kill piercing crossbow": {
+    "n": 1,
+    "files": {
+     "made@99.14 113.61s": 1,
+     "made@5.04 6.25s": 1,
+     "punch:heavy_hit": 1,
+     "lands.mp3@11.49": 1
+    }
+   },
+   "hit heavy": {
+    "n": 1,
+    "files": {
+     "punch:heavy_hit": 1,
+     "lands.mp3@11.49": 1
+    }
+   }
+  },
+  "grunts": 0,
+  "criesPlayed": 2,
+  "punchVoices": {
+   "punch:phone_tap": 2,
+   "punch:they_come": 1,
+   "punch:swing": 4,
+   "punch:beast_canine": 1,
+   "punch:grunt_man": 1,
+   "punch:high": 2,
+   "punch:heavy_hit": 4,
+   "punch:hurt_canine": 2,
+   "punch:thud": 1
+  },
+  "filesPlayed": [
+   [
+    "made",
+    535
+   ],
+   [
+    "squiggle.mp3",
+    148
+   ],
+   [
+    "squiggle_more.mp3",
+    37
+   ],
+   [
+    "lands.mp3",
+    14
+   ],
+   [
+    "steps_asphalt.mp3",
+    8
+   ],
+   [
+    "punch:swing",
+    4
+   ],
+   [
+    "punch:heavy_hit",
+    4
+   ],
+   [
+    "bed_day.mp3",
+    2
+   ],
+   [
+    "punch:phone_tap",
+    2
+   ],
+   [
+    "punch:high",
+    2
+   ],
+   [
+    "punch:hurt_canine",
+    2
+   ],
+   [
+    "feed_j.mp3",
+    1
+   ],
+   [
+    "punch:they_come",
+    1
+   ],
+   [
+    "punch:beast_canine",
+    1
+   ],
+   [
+    "punch:grunt_man",
+    1
+   ],
+   [
+    "punch:thud",
+    1
+   ]
+  ]
+ }
+}

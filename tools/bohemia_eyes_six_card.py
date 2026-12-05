@@ -15,7 +15,7 @@ im = Image.new('RGB', (W, H), BG); d = ImageDraw.Draw(im)
 d.text((24, 16), spec['title'], font=F(26, True), fill=INK)
 
 # left: the tab's memory as bars (laptop red, phone amber outline), the gate's count, the 400 line
-x0, y0, bw, bh = 24, 70, 720, 420
+x0, y0, bw, bh = 24, 70, 720, 440
 d.rectangle([x0, y0, x0 + bw, y0 + bh], outline=(70, 64, 56))
 d.text((x0 + 12, y0 + 10), spec['memTitle'], font=F(19, True), fill=INK)
 mem = spec['mem']; n = len(mem['laptop']); top = 2200.0
@@ -61,6 +61,6 @@ for p in spec['panels']:
         d.text((px, cy), t, font=F(15), fill=COL[c]); cy += 20
     if p.get('next') == 'right': px = px + tw + 16
     else: py = cy + 14
-d.text((770, H - 34), spec['foot'], font=F(14), fill=DIM)
+d.text((W - 24 - d.textlength(spec['foot'], font=F(14)), H - 22), spec['foot'], font=F(14), fill=DIM)
 im.save(OUT, 'WEBP', quality=82, method=6)
 print(OUT, im.size)

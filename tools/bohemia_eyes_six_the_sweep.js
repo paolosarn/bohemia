@@ -35,6 +35,7 @@ const K = require('./bohemia_eyes_stranger_kit.js');
 const fs = require('fs'), path = require('path');
 const OUT = process.argv[2] || '/tmp/eyes_six';
 const PART = process.env.EYES_PART || 'fight';
+const HAS = (p) => PART.split(',').indexOf(p) >= 0;
 
 /* THE EARS: in every frame, before the page's own code */
 const EARS = `(function () { if (window.__EYES6) return; const E = window.__EYES6 = { bufs: [], played: [], media: [], sfx: [], made: 0 };
@@ -88,7 +89,7 @@ const EARS_READ = () => { try { if (window.gc) window.gc(); } catch (e) {} const
       note.staffSeeded = done; log('  SEEDED his camp:', JSON.stringify(done)); }
     await wait(4000);
     await ears('the first town');
-    if (PART === 'stars') {
+    if (HAS('stars')) {
       /* 12/5e HIS STARS ON A HELD FINGER (CHARACTER 9, rule 499(j)): the hall's sheet, a held finger (700 ms) on each stat row of the first
          man and on his name; what the game's own tip (#bptip, any frame) says */
       await step('a finger on the hall', await building('hall'), async () => !!(await sheet()), 15000, async () => ({ sheet: await sheet() }));
@@ -108,17 +109,43 @@ const EARS_READ = () => { try { if (window.gc) window.gc(); } catch (e) {} const
       const on = await hold('[data-eyes-name="1"]'); note.stars.name = on; log('  HELD his name', rows.name, '->', on.tip); saveNote();
       await step('held fingers on the first man\'s stats', null, null, 0, async () => note.stars);
     }
-    if (PART === 'kennel') {
+    if (HAS('kennel')) {
       /* 12/5k THE KENNEL AND THE YARD OPEN (WORLD 26, rows 871 to 873): a finger on the first town's kennel (Anarchists has one), its sheet;
          then SEEDED (the map's own door, loopOpenTown) Caravans, a finger on its yard, its sheet; every shop's place and the town's still */
       const shopAt = async () => { const s = await settle(); return s ? s.f.evaluate(() => { const M = window.__TOWN_MIX_HERE ? JSON.parse(JSON.stringify(window.__TOWN_MIX_HERE)) : null; const at = {};
         ((M && (M.boxes || []).concat(M.boarded || [])) || []).forEach(kk => { try { const q = BohemiaSettlement.where(kk); at[kk] = q ? [Math.round(q.x), Math.round(q.y)] : null; } catch (e) { at[kk] = 'THREW'; } }); return { place: M && M.place, boxes: M && M.boxes, boarded: M && M.boarded, at }; }).catch(e => 'THREW ' + e) : null; };
       note.kennel = { first: await shopAt() };
       await step('the first town: every shop\'s place', null, null, 0, async () => note.kennel.first);
-      for (const key of ['dogs', 'hall']) { const b = await building(key); await step('a finger on the ' + key, b, async () => !!(await sheet()), 12000, async () => ({ sheet: await sheet() })); note.kennel[key] = await sheet(); await closeSheet(); }
+      for (const key of ['dogs', 'hall']) { const b = await building(key); await step('a finger on the ' + key, b, async () => !!(await sheet()), 12000, async () => ({ sheet: await sheet() })); note.kennel[key] = await sheet();
+        if (key === 'dogs' && process.env.EYES_BUY) {
+          /* EYES_BUY=1: BUY at the kennel, then the crew screen: the dog in the stash tapped once (its words) and again (worn) */
+          const bar0 = await page.evaluate(() => { const b = document.querySelector('#bmtb'); return b ? b.innerText.replace(/\s+/g, ' ').trim().slice(0, 80) : null; }).catch(() => null);
+          const s0 = await settle(); const buy = s0 && await where(s0.f, '#sbody button, #sbody .act', 'BUY');
+          /* a thumb's double tap (the stall's way, rule 249: two taps inside 450 ms) */
+          if (buy) { await tap(buy); await wait(220); }
+          await step('BUY, a double tap (' + (buy && buy.t) + ')', buy, null, 0, async () => ({ sheet: await sheet(), barBefore: bar0, barAfter: await page.evaluate(() => { const b = document.querySelector('#bmtb'); return b ? b.innerText.replace(/\s+/g, ' ').trim().slice(0, 80) : null; }).catch(() => null),
+            bag: await page.evaluate(() => { try { return (JSON.parse(localStorage.getItem('bohemia.bag.v1') || '[]') || []).filter(Boolean).map(x => (x.name || x.id) + (x.slot ? ' [' + x.slot + ']' : '')).slice(0, 12); } catch (e) { return 'THREW'; } }) }));
+          note.kennel.bought = (k.steps[k.steps.length - 1] || {}).more;
+        }
+        await closeSheet(); }
       saveNote();
-      await step('LEAVE the first town', await leaveBtn(), async () => !(await C().evaluate(() => LOOP.open)), 20000); await wait(2500);
-      for (const nm of (process.env.EYES_VISIT || 'Caravans').split(',')) {
+      if (process.env.EYES_BUY) {
+        const crewApp = await where(page.mainFrame(), '#bohphone .app[data-app=crew]') || (await settle() && await where((await settle()).f, '#crew'));
+        await step('the crew door tapped', crewApp, async () => !!k.roster(), 20000);
+        const rf = await until(async () => { const f = k.roster(); return f && await f.evaluate(() => !!window.BohemiaRosterScreen && BohemiaRosterScreen.state.ready).catch(() => false) ? f : null; }, 30000);
+        if (rf) { await wait(1500);
+          if ((await rf.evaluate(() => BohemiaRosterScreen.state.view)) !== 'bag') { const fl = (await findText('button', '^(BAG \\d+ ?/ ?\\d+|BAG)$')) || await where(rf, '#viewflip'); await tap(fl); await wait(1500); }
+          const dogSlot = await rf.evaluate(() => { const els = [...document.querySelectorAll('[data-item], .slot, .cell')].filter(e => /dog/i.test((e.getAttribute('title') || '') + ' ' + (e.dataset.item || '') + ' ' + (e.getAttribute('aria-label') || '') + ' ' + (e.textContent || '') + ' ' + ((e.querySelector('img') || {}).src || ''))); const e = els.find(x => { const r = x.getBoundingClientRect(); return r.width > 4 && r.height > 4; }); if (!e) return null; e.setAttribute('data-eyes-dog', '1'); return (e.getAttribute('title') || e.dataset.item || e.textContent || '').trim().slice(0, 60); }).catch(() => null);
+          const said = async () => rf.evaluate(() => { const e = document.getElementById('said') || document.querySelector('.said, #cmp, .cmp'); return e ? e.innerText.replace(/\s+/g, ' ').trim().slice(0, 300) : null; }).catch(() => null);
+          const dh = dogSlot && await rf.$('[data-eyes-dog="1"]'); const db = dh && await dh.boundingBox();
+          await step('the dog in the stash tapped once (' + dogSlot + ')', db && { x: db.x + db.width / 2, y: db.y + db.height / 2 }, null, 0, async () => ({ said: await said() }));
+          const dh2 = await rf.$('[data-eyes-dog="1"]'); const db2 = dh2 && await dh2.boundingBox();
+          await step('the dog tapped again (worn)', db2 && { x: db2.x + db2.width / 2, y: db2.y + db2.height / 2 }, null, 0, async () => ({ said: await said(), man: await rf.evaluate(() => { const m = BohemiaRosterScreen.state.crew[BohemiaRosterScreen.state.sel]; return m ? { name: m.name, gear: m.gear ? JSON.parse(JSON.stringify(m.gear)) : null } : null; }).catch(() => null) }));
+          note.kennel.worn = (k.steps[k.steps.length - 1] || {}).more; saveNote();
+          const done = (await findText('button,div', '^DONE$')) || await where(rf, '#done'); await step('the crew screen: DONE', done, null, 0); await wait(1500); }
+      }
+      if (!process.env.EYES_BUY) await step('LEAVE the first town', await leaveBtn(), async () => !(await C().evaluate(() => LOOP.open)), 20000); await wait(2500);
+      for (const nm of (process.env.EYES_BUY ? [] : (process.env.EYES_VISIT || 'Caravans').split(','))) {
         await C().evaluate((nm) => { const b = ctBases()[nm]; if (!b) return; try { loopOpenTown({ name: nm, x: b.x | 0, y: b.y | 0, tier: mapTierOf(nm) }); } catch (e) {} }, nm);
         await until(async () => C().evaluate(() => !!(LOOP.frame && LOOP.frame.style.display === 'block' && LOOP.open)).catch(() => false), 30000); await wait(4500);
         const at = await shopAt(); note.kennel[nm] = { at };
@@ -128,7 +155,7 @@ const EARS_READ = () => { try { if (window.gc) window.gc(); } catch (e) {} const
         await C().evaluate(() => { try { loopClose(); } catch (e) {} }); await until(async () => !(await C().evaluate(() => !!(LOOP.frame && LOOP.frame.style.display === 'block')).catch(() => true)), 20000); await wait(1500);
       }
     }
-    if (PART === 'raft') {
+    if (HAS('raft')) {
       /* 12/5f, 12/5g (WORLD 25, row 874): his first rain (EYES 4's way: BohemiaWeather.nextFlow, the day set), LEAVE, and a finger on
          EVERY raft target the map draws (the raft's own box and its RAFT plate), each: what opened (the raftman's card, or the town) */
       const flow = await C().evaluate(() => { const nf = BohemiaWeather.nextFlow(BOH_ONE_SEED() >>> 0, 1, 0, 60); if (!nf) return null; DAY.day = nf.day; DAY.min = Math.round((nf.t + 0.01) * 1440); daySync(); return { day: nf.day }; }).catch(e => 'THREW ' + e);
@@ -148,9 +175,9 @@ const EARS_READ = () => { try { if (window.gc) window.gc(); } catch (e) {} const
         else if (what && what.card) { const nb = await findText('button', 'NOT NOW|LATER|NO|CLOSE|WALK ON'); if (nb) { await tap(nb); await wait(2000); } }
       }
     }
-    if (PART === 'audio') { await step('the first town, standing 20 s', null, null, 0, async () => ({ ears: await ears('the first town after 20 s') })); }
+    if (HAS('audio')) { await step('the first town, standing 20 s', null, null, 0, async () => ({ ears: await ears('the first town after 20 s') })); }
 
-    if (PART === 'fight' && process.env.EYES_HIRE) {
+    if (HAS('fight') && process.env.EYES_HIRE) {
       /* EYES_HIRE=1: the stranger hires the hall's first man on the sheet (EYES 5's way: on K7QM9X a riot shield, row 875) */
       await step('a finger on the hall', await building('hall'), async () => !!(await sheet()), 15000, async () => ({ sheet: await sheet() }));
       const s = await settle(); const hb = s && await s.f.evaluate(() => { const b = [...document.querySelectorAll('#sbody button.act')].filter(x => /Hire/i.test(x.textContent) && x.offsetParent !== null)[0]; if (!b) return null; b.setAttribute('data-eyes-first', '1'); return b.textContent.trim().slice(0, 60); }).catch(() => null);
@@ -158,7 +185,7 @@ const EARS_READ = () => { try { if (window.gc) window.gc(); } catch (e) {} const
       await step('HIRE the first (' + hb + ')', bb ? { x: bb.x + bb.width / 2, y: bb.y + bb.height / 2 } : null, null, 0, async () => ({ sheet: await sheet() }));
       await closeSheet();
     }
-    if (PART === 'fight') {
+    if (HAS('fight')) {
       /* EYES_ROAD=<card id>, SEEDED and said so: a road card's fight handed over off the town's ground (EYES 5's way) */
       if (process.env.EYES_ROAD) {
         await step('LEAVE the town', await leaveBtn(), async () => !(await C().evaluate(() => LOOP.open)), 20000);

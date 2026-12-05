@@ -1,0 +1,188 @@
+{
+ "part": "kennel",
+ "laptop": false,
+ "door": {
+  "front": 31.172,
+  "voteTab": "RUN",
+  "firstTown": 66.017
+ },
+ "ears": [
+  {
+   "at": "the first town",
+   "alive": 28,
+   "aliveMB": 78.4,
+   "pages": [
+    {
+     "page": "BOHEMIA_ALPHA_0_9.html",
+     "decodedEver": 122,
+     "alive": 28,
+     "aliveMB": 78.4,
+     "made": 96,
+     "top": [
+      [
+       "squiggle_more.mp3",
+       1,
+       19.4,
+       230
+      ],
+      [
+       "lands.mp3",
+       1,
+       17.6,
+       104
+      ],
+      [
+       "made",
+       23,
+       17.1,
+       67
+      ],
+      [
+       "punch.mp3",
+       1,
+       12.1,
+       72
+      ],
+      [
+       "squiggle.mp3",
+       1,
+       10.6,
+       126
+      ],
+      [
+       "feed_c.mp3",
+       1,
+       1.7,
+       10
+      ]
+     ],
+     "mediaEls": [],
+     "mediaPlayed": []
+    }
+   ]
+  }
+ ],
+ "kennel": {
+  "first": {
+   "place": "Anarchists",
+   "boxes": [
+    "stall",
+    "hall",
+    "board",
+    "bar",
+    "smith",
+    "lot",
+    "build",
+    "dogs"
+   ],
+   "boarded": [
+    "armourer",
+    "barber",
+    "clinic"
+   ],
+   "at": {
+    "stall": [
+     162,
+     312
+    ],
+    "hall": [
+     61,
+     336
+    ],
+    "board": [
+     228,
+     323
+    ],
+    "bar": [
+     296,
+     94
+    ],
+    "smith": [
+     56,
+     359
+    ],
+    "lot": [
+     195,
+     360
+    ],
+    "build": [
+     256,
+     233
+    ],
+    "dogs": [
+     64,
+     288
+    ],
+    "armourer": null,
+    "barber": null,
+    "clinic": null
+   }
+  },
+  "dogs": "× CORINNE SALCEDO, AT THE KENNEL Half the block is coughing, and no doctor in town. They board up the sick houses to keep it in. WAR DOGS, BRED HERE Guard Dog ON A BELT. LET GO, IT FIGHTS. BITE 20-35 HITS 50 BUY 43",
+  "hall": "× RAUL RENNER, AT THE HALL Fewer signing on with the cough going around. The ones here are not coughing, I checked. Some walked in from the dye works, the still and the reloading bench out past the wall. New faces come on day 3. BEST BEST FOR THE PRICE Malachi Duong · OATH KEEPER RARE LEVEL 3 · FRAMING HAMMER, CRACKED RIOT SHIELD, LICENCE-PLATE PADDED VEST, FOOTBALL RIOT HELMET CEILING 99 MELEE DEXTEROUS HP 74 FAT 94 RSK 35 MSK 77 RDF -1 MDF 14 RES 60 INI 121 HIRE 253 5 a night Silas Webb · RUNNER CEILING 76 MELEE SWIFT HP 55 FAT 109 RSK 35 MSK 57 RDF 8 MDF 6 RES 37 INI 106 HIRE 26 3 a night Garrett Mayfield · BRAWLER CEILING 60 GUN BRAVE HP 58 FAT 103 RSK 37 MSK 54 RDF 1 MDF 4 RES 46 INI 107 HIRE 35 3 a night Esteban Salcedo · DRY-FARM HAND CEILING 46 GUN FAINTHEARTED HP 68 FAT 113 RSK 36 MSK 54 RDF 3 MDF 4 RES 26 INI 110 HIRE 50 3 a night Jarvis Coyle · BLOCK WATCH CEILING 23 MELEE COC",
+  "Caravans": {
+   "at": {
+    "place": "Caravans",
+    "boxes": [
+     "clinic",
+     "barber",
+     "stall",
+     "board",
+     "hall",
+     "armourer",
+     "bar",
+     "lot",
+     "build",
+     "train"
+    ],
+    "boarded": [
+     "smith"
+    ],
+    "at": {
+     "clinic": [
+      286,
+      217
+     ],
+     "barber": [
+      88,
+      214
+     ],
+     "stall": [
+      77,
+      354
+     ],
+     "board": [
+      172,
+      353
+     ],
+     "hall": [
+      74,
+      372
+     ],
+     "armourer": [
+      336,
+      286
+     ],
+     "bar": [
+      198,
+      370
+     ],
+     "lot": [
+      305,
+      353
+     ],
+     "build": [
+      329,
+      383
+     ],
+     "train": [
+      266,
+      69
+     ],
+     "smith": null
+    }
+   },
+   "train": "× ARMANDO VOGEL, AT THE YARD Market day. Everybody is out, everything is moving. Good day to sell, bad day to buy. ONE BOUT +50% · NEXT FIGHT THE COURSE +35% · NEXT 3 FIGHTS THE LONG DRILL +20% · NEXT 5 FIGHTS YOU LEVEL 1 · 31 batteries DESI LEVEL 1 · 31 batteries RAUL LEVEL 1 · 31 batteries"
+  }
+ }
+}
