@@ -80,6 +80,19 @@ the people roll's town_18 (OXBLOOD), anarchists_1 (OXBLOOD), reds_6 (OXBLOOD), t
 (HOODED DUST), taker_smoker_0 (OXBLOOD), taker_smoker_1 (HOODED DUST); the three enemies' runner_5 (HOODED DUST); the bosses'
 cistern_0 (STORM). About a round of renders.
 
+THE SAME ROUND, ONE LOOK, NOT SHIPPED (CHARACTER 9, after 12/5l): cycle 4 written and previewed on town_18 (his eight standing turns,
+built from the roll and rendered by RUN TWO's own render_code at the street's settings, checked against his committed stills to a
+pixel first): the hem at 0.70 m on the sides and 0.50 m at the point, straight A-line sides (+4 cm at the hip), a rounder section
+(superellipse 0.85), drape() folds from the chest down (9, 1.1 cm), the trim parallel to the hem. WHAT IT SHOWED (the picture:
+records/character/the_poncho/CHARACTER_NINE_THE_PONCHO_CYCLE_FOUR_LOOKED_AT_12_5.webp, before above, cycle 4 below, at three times):
+in the side and back turns the point now hangs and the hem curves; FROM THE FRONT, the turn he sees most, it still reads as a round
+blob: the game's camera looks down, so a point hanging toward it is foreshortened to nothing, and the lit dome of the shoulders is
+what reads. 48 px wide against 50. NOT A CLEAR WIN, so not shipped and not looped (the cut's fourth cycle, STOP PRODUCING); the code
+is main's, the attempt kept as a diff (records/character/the_poncho/CHARACTER_NINE_THE_PONCHO_CYCLE_FOUR_12_5.diff).
+WHAT THE NEXT LOOK NEEDS FIRST, not more geometry: the reference twin (rule 82: DIRECTION's runway poncho photograph at the game's
+camera) to say what a poncho reads by from above at 112 px; the measured guess is the head-hole's dark V and a fringe or a bold
+stripe running front to back over the shoulder (both read from above), not the hem's point (which does not).
+
 [bb Battle Brothers' brothers wear what the road gives them, and a cook's apron is a cook's.]
 [analog horror: the cook's denim went to patch a wagon's tarp; the scavenger's teal stripes were bleached in a barrel of rain and
 grey water until only the stripes' ghosts were left.]

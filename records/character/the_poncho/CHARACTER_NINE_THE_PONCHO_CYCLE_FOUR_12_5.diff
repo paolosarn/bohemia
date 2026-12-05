@@ -1,0 +1,55 @@
+diff --git a/tools/bohemia_character_garments_outer.py b/tools/bohemia_character_garments_outer.py
+index df3407664..0442f2065 100644
+--- a/tools/bohemia_character_garments_outer.py
++++ b/tools/bohemia_character_garments_outer.py
+@@ -291,7 +291,11 @@ def pieces(G, X, layer=None):
+         cyc = section(1.00, ('torso',))['cy']
+         # cycle 3 (looking): a level hem and a 10 cm shoulder read as a box; the game's poncho hangs to a point in front, so
+         # the hem falls to a point front and back (a diamond of cloth), and the shoulder slopes from the neck to past the arm
+-        hem_p = lambda a: 0.640 + 0.010 * math.sin(17 * a) - 0.120 * abs(math.sin(a)) ** 2.5
++        # cycle 4 (CHARACTER 9 12/5, measured: CHARACTER 5's 'a tyre', 50 px wide; looked at in four turns, a barrel with a flat round
++        # bottom and two bands round it like treads): the arms lift the sides to the hip, the point hangs 20 cm lower front and back
++        # (the 12 cm one read level at 112 px), the sides fall straight and out (an A, not a smooth bulge), the section rounder, the
++        # blanket hung in folds, its woven trim following its own edge (a V on the chest, never a ring round the body)
++        hem_p = lambda a: 0.700 + 0.008 * math.sin(17 * a) - 0.200 * abs(math.sin(a)) ** 1.2
+         zs = [1.125 - 0.012 * i for i in range(70)]
+         rows = []
+         for z in zs:
+@@ -300,11 +304,12 @@ def pieces(G, X, layer=None):
+                 a = 2 * math.pi * i / segs; hz = hem_p(a); zz = max(z, hz)
+                 sec = section(max(zz, 0.70), ('torso',)) or s_sh
+                 t = sstep(1.115, 0.930, zz) ** 0.7               # 0 at the neck hole, 1 once over the shoulders: a slope, not a ledge
+-                X_ = 0.078 + (sh - 0.078) * t + 0.035 * sstep(1.0, 0.62, zz)
+-                F_ = 0.078 + (max(sec['front'], 0.11) + 0.040 - 0.078) * t
+-                B_ = 0.078 + (max(sec['back'], 0.10) + 0.040 - 0.078) * t
++                fl = min(1.0, max(0.0, (1.0 - zz) / 0.45))          # straight sides flaring out below the shoulder (an A)
++                X_ = 0.078 + (sh - 0.078) * t + 0.040 * fl
++                F_ = 0.078 + (max(sec['front'], 0.11) + 0.040 - 0.078) * t + 0.015 * fl
++                B_ = 0.078 + (max(sec['back'], 0.10) + 0.040 - 0.078) * t + 0.015 * fl
+                 ca, sa = math.cos(a), math.sin(a)
+-                ex = 2.0 / 3.0                                     # a superellipse: a square of cloth, fuller at the corners
++                ex = 0.85                                          # rounder than the old square of cloth (2/3 read as a drum)
+                 xx = X_ * math.copysign(abs(ca) ** ex, ca); yy = (B_ if sa > 0 else F_) * math.copysign(abs(sa) ** ex, sa)
+                 row.append(bm.verts.new(V((xx, cyc + yy, zz))))
+             rows.append(row)
+@@ -318,6 +323,7 @@ def pieces(G, X, layer=None):
+         me = X['bpy'].data.meshes.new('%s_poncho' % tag); bm.to_mesh(me); bm.free()
+         g = X['bpy'].data.objects.new('%s_poncho' % tag, me); sc.collection.objects.link(g)
+         g.parent = body.parent; g.matrix_world = M
++        drape(g, cyc, 0.96, 0.52, 0.011, V, M, Mi, n=9, seed=len(G['name']))   # cycle 4: the blanket hangs in folds from the chest down
+         arm_ = X['arm']; full = lambda bn: next(b.name for b in arm_.data.bones if b.name.endswith(bn) or b.name == bn)
+         vg_up = g.vertex_groups.new(name=full('torso_joint_3')); vg_lo = g.vertex_groups.new(name=full('Skeleton_torso_joint_2'))
+         for v in me.vertices:
+@@ -325,9 +331,9 @@ def pieces(G, X, layer=None):
+         g = X['finish'](g, mid, 'poncho', 1, 0.012)
+         # the woven bands: two stripes of the ramp's light, painted on the blanket's own faces above the hem
+         g.data.materials.append(mat('poncho_band', lt)); bi = len(g.data.materials) - 1
+-        for f in g.data.polygons:
+-            z = (M @ f.center).z
+-            if 0.665 < z < 0.690 or 0.710 < z < 0.722: f.material_index = bi
++        for f in g.data.polygons:   # cycle 4: the trim follows the hem (its height over the hem at its own angle round the body)
++            c = M @ f.center; up = c.z - hem_p(math.atan2(c.y - cyc, c.x))
++            if 0.025 < up < 0.050 or 0.070 < up < 0.082: f.material_index = bi
+         made.append(g)
+         made.append(band('poncho_neck', [neck_ring(lambda c: 1.118, 0.016)], 0.024, 0.012, dk))
+ 

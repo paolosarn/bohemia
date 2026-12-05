@@ -15,9 +15,11 @@ TRAPS NEW: a lane takes a build letter every few minutes: assemble the ship in a
 stamp, VOTE line, the demo re-cut, commit) and push right after the quick gates (VOTE TAB, DEMO BUILD); two of my pushes lost the letter twice.
 The demo re-cut (tools/bohemia_cut_the_demo.js) changes the demo's cast key whenever a slice it hashes changes: DEMO BUILD is red without it.
 The VOTE gate wants the why's LAST sentence to say 'you see it'. The card tool wrote CHARACTER_EIGHT on every card: it names BOHEMIA_CARD_BY now.
-NEXT: (1) THE PONCHO THAT READS AS A TYRE (record s4, CHARACTER 5's queue (3); rule 482): the cut in tools/bohemia_character_garments_outer.py
-s6 (a slope to the elbow, the barrel gone, a rounder section, a deeper point, drape() folds, bands along the hem), ONE look measured against the
-four before anything ships (the cut went three cycles), then the nine wearers through each owner's command: town_18, anarchists_1, reds_6,
+NEXT: (1) THE PONCHO THAT READS AS A TYRE (record s4, CHARACTER 5's queue (3); rule 482): CYCLE 4 LOOKED AT THIS ROUND AND NOT SHIPPED (record
+s4, the diff and the picture in records/character/the_poncho/): the deeper point, A-line sides, folds and the trim along the hem read in the side
+and back turns, but FROM THE FRONT (the camera looks down) it is still a round blob. Get DIRECTION's reference twin first (rule 82: what a poncho
+reads by from above at 112 px; the guess: the head-hole's dark V and a stripe or fringe running over the shoulder), one look, then the nine
+wearers through each owner's command: town_18, anarchists_1, reds_6,
 trades_0 (people roll), flock_faithful_0, taker_smoker_0, taker_smoker_1 (the nine), runner_5 (the three), cistern_0 (the bosses); (2) the
 House's ink when FACTIONS names it (one make and pack, s3); (3) the keepers' bison skull when the fight cell has headroom (CHARACTER 5 (ay)).
 PROOF (each on its own pushed tree): HIS STARS, PLAINLY 18/0 with plants, NOTHING POPS UP 23/0, STATS ARE BARS 38/0, THE RETINUE 29/0, NO RAINBOW 5/0
