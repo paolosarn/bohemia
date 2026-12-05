@@ -57,6 +57,12 @@ NOT YET SEEN (rules 502(b), 499(h)): a roaming band under his company's line tha
 BESTIARY's weaker), plate KEEPING CLEAR OF YOU; caravans never run, recruits scare nobody. VOTE world23-the-bands-keep-clear-12-4. Gate THE BANDS
 KEEP CLEAR 10/0. TRAVEL (row 731) measured, fix backed out (the fog gate's F4 reads a cheap repeat; the true cover is over its bar):
 records/BOHEMIA_WORLD_TWENTY_THREE_TRAVEL_FRAMES_12_4_26.md. NEXT: the cover cheap, then into the one draw. FOR HOME BASE: the spot search on every walked block.
+WORLD TWENTY-SIX (world-twenty-six): 12/5 LATEST -- block handoffs/WORLD_FOURTEEN.md. BUILD 12/5k - THE KENNEL AND THE YARD OPEN, BUILT (bb738c4a9),
+NOT YET SEEN (ask rows 871, 872, 873; rules 499(h), 503(c), 495, 512): the kennel (Anarchists, the Homeless, the Trades) sells Battle Brothers' war dog
+at 0.75, the yard (Caravans, the Remnants) teaches Battle Brothers' three lessons by level; a shut shop's front comes off or goes dark (104 pictures'
+patches); the hall's sign is its men; the sick town says 'no doctor' only where there is none. VOTE world26-the-kennel-and-the-yard-12-5. Gate THE
+KENNEL AND THE YARD OPEN 12/0. NEXT: a place beside a town burns and comes back (Battle Brothers' rule: a Grok ask, FOR THE COORDINATOR); a fortress
+barber's unlit scissors plate; FOR COOK EIGHT the Cartel's, Mob's and Network's yards.
 WORLD TWENTY-FOUR (world-twenty-four): 12/4 LATEST -- block handoffs/WORLD_FOURTEEN.md. BUILD 12/4zzm - THE PLACES BESIDE A TOWN, BUILT (a79b174c0),
 NOT YET SEEN (rules 503, 504(a), 499(h)): Battle Brothers' attached places rolled once a game to each town's cap (8% burned); each working one
 +1 man at the hall, +3% prices, the smelter's greatsword roll; the keeper names them, his map's held finger lists them; a tap on a SHUT shop and

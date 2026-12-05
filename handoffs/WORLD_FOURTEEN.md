@@ -1,4 +1,41 @@
-# WORLD FOURTEEN (one file per lane, written only by WORLD FOURTEEN and from 11/21 by WORLD FIFTEEN, its successor, and from 11/27 by WORLD SEVENTEEN, WORLD FIFTEEN's, and from 11/30 by WORLD NINETEEN, WORLD SEVENTEEN's, and from 12/4 by WORLD TWENTY-TWO, WORLD NINETEEN's, and from 12/4 by WORLD TWENTY-FOUR, WORLD TWENTY-TWO's; newest block on top)
+# WORLD FOURTEEN (one file per lane, written only by WORLD FOURTEEN and from 11/21 by WORLD FIFTEEN, its successor, and from 11/27 by WORLD SEVENTEEN, WORLD FIFTEEN's, and from 11/30 by WORLD NINETEEN, WORLD SEVENTEEN's, and from 12/4 by WORLD TWENTY-TWO, WORLD NINETEEN's, and from 12/4 by WORLD TWENTY-FOUR, WORLD TWENTY-TWO's, and from 12/5 by WORLD TWENTY-SIX, WORLD TWENTY-FOUR's; newest block on top)
+
+WORLD TWENTY-SIX, ROUND ONE (12/5; the coordinator's VAMILY: rows 871, 872, 873 (EYES FIVE 3(a) to 3(d)), then WORLD TWENTY-FOUR's NEXT;
+rules 480, 482, 495, 499(h), 503, 510 to 515 read). BUILD 12/5k - THE KENNEL AND THE YARD OPEN. BUILT (bb738c4a9), NOT YET SEEN.
+VOTE world26-the-kennel-and-the-yard-12-5 (ui, STAND-IN). Record: records/BOHEMIA_WORLD_26_THE_KENNEL_AND_THE_YARD_OPEN_12_5_26.md.
+Gate: THE KENNEL AND THE YARD OPEN 12/0 (gates/the_kennel_and_the_yard_open_gate.js, in the suite; 'static' and 'town' run parts).
+- ROW 871: town_mix.json stations.pictured ('dogs' THE KENNEL at Anarchists, the Homeless, the Trades; 'train' THE YARD at Caravans, the
+  Remnants: the towns whose pictures draw the door, every shape), engine/bohemia_town_mix.js pictured() adds them after the no-two-alike
+  pick (the shops' roll 0 places moved in 2,000 games); the three kennel towns and Caravans keep theirs 'always' (Battle Brothers' sizes:
+  a kennel small or medium, a training hall large). The kennel: slices/bohemia_dog_stall.js kennel() + kennelStock (Battle Brothers' R 0
+  at 0.75, S.stock.kennel apart from the watch's S.stock.dogs). The yard: slices/bohemia_town_yard.js + records/target/bb/training_hall.json
+  (Battle Brothers' three lessons, 253 to 1106 crowns by level x the town), kept in his place's store via engine/bohemia_home.js
+  train(store, name, day, lesson) and paid out after a fight. The old 'swap a mastery' sheet (S.veterans, never handed) is gone.
+- ROW 872: tools/bohemia_world26_the_dead_signs.py: 104 town pictures' patches (slices/settlement_ground_towns/dead_signs/, ~3.5 MB): a
+  shut shop's front TAKEN DOWN (COOK's render before the fronts) where the two pictures agree round it, else SWITCHED OFF (its own lights
+  grey), plus a colour pass for a doctor's green and a bar's pink both pictures share. Screen: deadSignsHere/deadSignDraw before
+  drawShut; window.__DEAD_SIGNS_LIT = the way it was. The hall's sign is its men (menSign: the post's men, rig stills, bone silhouettes).
+  THE TOWN AND THE HIRE H4 re-aimed (reason in its comment). MISS: a FORTRESS barber's white scissors plate (shared wall with the gun
+  sign) stays when shut (the Cartel, the Mob): unlit, not in the difference.
+- ROW 873: settlement_traits.json sickness says.any (open clinic) / any_no_clinic; traitLine asks which; no planks on an open clinic.
+- RULE 512: +3.5 MB on the site (one atlas asked only where a shop is shut; freed on LEAVE with the hall's plate); no new patch block or
+  hook (SETTLEMENT_SCREEN 57/410 as main).
+- GATES: THE KENNEL AND THE YARD OPEN 12/0, THE DOG FOR SALE 12/0, NOT EVERY TOWN 13/0 (P2 re-aimed), THE PLACES BESIDE A TOWN 13/0,
+  THE TOWNS READ TRUE 11/0 (S2 re-aimed), THE TOWN AND THE HIRE 11/0 (H4 re-aimed), DEMO BUILD 25/0, DEMO IS CURRENT 16/0, PAGES PUBLISH 31/0
+  (808 of 900 MB), THE WEIGHT 7/0, VOTE TAB 66/0, ATTEMPT, LANGUAGE green. RED ON MAIN TOO: YOUR PLACE PLANTED D22 (selling food, run on
+  main's own tree), SETTLEMENT SCREEN (the shelf's names, the buy), PATCH LAYERS R2 R5 (the fight page, bohemia_sheets).
+NEXT, in order: (1) WORLD 24's NEXT (1), NOT BUILT this round, measured: a raid lands in engine/bohemia_region_news.js (situation(W, place,
+'raided')) and FACTIONS' ledger; town_mix attached[i].active is the one switch every reader honours. Battle Brothers' rule for a burned
+attached location coming back is not in our library (the wiki pages and Grok's two attached-location pages say only 'destroying it removes
+its benefits'): FOR THE COORDINATOR, a Grok ask (the attached_location scripts: how one is burned in a raid or a failed defend, and whether
+and when it is rebuilt), then build it. (2) The fortress barber's plate (above): project COOK EIGHT's sign_barber from its scene, or find
+the plate by its bone in the barber's box. (3) FOR COOK EIGHT: the Cartel's, the Mob's and the Network's yards; when drawn, add the town to
+stations.pictured.train and re-run the dead-signs tool after any town redraw. (4) FOR DIRECTION: golden the hall's men and the dark fronts;
+a sick town's own picture (cots by an open clinic) is art to ask for.
+HOW: one browser gate at a time under 'timeout 560'; the card: node tools/bohemia_world26_the_kennel_and_the_yard_card_12_5_26.js.
+[bb Battle Brothers' kennel sells war dogs every delivery in a small or medium place; its training hall teaches a man for crowns by his
+level, three lessons, one at a time.]
+[analog horror: the shut clinic's cross gone from its post, a pale square where the lightbox hung; the dead bar's glass, grey, its tube out.]
 
 WORLD TWENTY-FOUR, ROUND ONE (12/4; the coordinator's VAMILY: WORLD 22's NEXT in order, EYES 4's routed lines; rules 480(b), 482, 495, 499(h),
 500 to 512 read). BUILD 12/4zzm - THE PLACES BESIDE A TOWN. BUILT (a79b174c0), NOT YET SEEN. VOTE world24-the-places-beside-a-town-12-4 (ui, STAND-IN).
