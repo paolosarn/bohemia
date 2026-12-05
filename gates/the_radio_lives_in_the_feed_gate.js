@@ -132,7 +132,9 @@ async function sandbox(up) {
     const alpha = fs.readFileSync(R('slices/BOHEMIA_ALPHA_0_9.html'), 'utf8'), demo = fs.readFileSync(R('slices/BOHEMIA_DEMO.html'), 'utf8');
     const shell = s => s.indexOf(eng) >= 0 && /d\.ev === 'under'\) \{ try \{ R\.under\(d\.id/.test(s);
     const fe = fs.readFileSync(R('engine/bohemia_feedstream.js'), 'utf8'), city = fs.readFileSync(R('slices/BOHEMIA_CITY_WORLD.html'), 'utf8');
-    const marks = /if \(item\.big\) post\.big = true;/.test(fe) && city.indexOf(fe) >= 0;
+    /* the map carries the feed engine by its file (one tag, PLUMBER NINE D 12/5) or a pasted copy byte for byte (rule 495(a)) */
+    const feOn = require('./bohemia_on_the_page.js').onPage(city, 'engine/bohemia_feedstream.js');
+    const marks = /if \(item\.big\) post\.big = true;/.test(fe) && feOn.ok && (feOn.how === 'its file' || city.indexOf(fe) >= 0);
     leg(files.length === 3 && big.length >= 6 && !unmapped.length && !stray.length && segOk && /under: function \(id, seg\)/.test(eng) && shell(alpha) && shell(demo) && marks,
       'F5  EVERY RADIO ASSET KEPT AND USED MORE: EVERY BIG KIND HAS ITS SLICE OF THE RECORDING, EACH SLICE WHERE IT SAYS, THE SHELL PLAYS IT, THE FEED MARKS A BIG POST',
       files.length + '/3 files; big kinds ' + big.length + ', unmapped ' + (unmapped.join(',') || 'none') + ', stray ' + (stray.join(',') || 'none') + '; slices ' + segOk

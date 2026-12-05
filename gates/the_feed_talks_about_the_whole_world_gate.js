@@ -171,11 +171,15 @@ function play(file, seed, realMinutes, every) {
   const page = fs.readFileSync(path.join(ROOT, 'slices/BOHEMIA_CITY_WORLD.html'), 'utf8');
   const wired = page.indexOf("'../records/target/bb/feed_world.json'") >= 0 && /BohemiaFeedStream\.merge\(file, world\)/.test(page);
   const eng = fs.readFileSync(path.join(ROOT, 'engine/bohemia_feedstream.js'), 'utf8');
-  const inl = page.indexOf(eng) >= 0;
+  /* THE MAP CARRIES THIS ENGINE: by its file (one tag, PLUMBER NINE D 12/5, rule 495(b)) or by a pasted copy byte for byte.
+     It read only the pasted copy, which went false the hour the engine loaded from its file with the game the same
+     (rule 495(a): a stale check comes back to the truth; gates/bohemia_on_the_page.js asks it once). */
+  const on = require('./bohemia_on_the_page.js').onPage(page, 'engine/bohemia_feedstream.js');
+  const inl = on.ok && (on.how === 'its file' || page.indexOf(eng) >= 0);
   const cfg = fs.readFileSync(path.join(ROOT, '_config.yml'), 'utf8');
   leg(wired && inl && /records\/target/.test(cfg),
     'W8  THE MAP READS IT: THE LOADER FETCHES THE WORLD FILE AND MERGES IT; THE MAP CARRIES THIS ENGINE BYTE FOR BYTE; THE SITE PUBLISHES records/target',
-    'loader ' + wired + '; inlined engine current ' + inl);
+    'loader ' + wired + '; the map carries the current engine ' + inl + ' (' + on.how + ')');
 }
 console.log('\nTHE FEED TALKS ABOUT THE WHOLE WORLD: ' + pass + ' passed, ' + fail + ' failed');
 process.exit(fail ? 1 : 0);
