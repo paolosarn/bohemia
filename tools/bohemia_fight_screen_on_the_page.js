@@ -107,7 +107,7 @@ const CASES = [
       const st = await page.evaluate(() => ({ text: (document.getElementById('setflash') || {}).textContent, key: localStorage.getItem('boh.flash') })); await shot('settings_flash_' + st.text);
       /* the card is put away the way the shell does it (its 'on' class); only the switch is under test here */
       if (!(await anyFrameTap('#setcard .setbtn', '^(RESUME|BACK|DONE|CLOSE)$'))) await page.evaluate(() => { const w = document.getElementById('setwrap'); if (w) { w.classList.remove('on'); w.setAttribute('aria-hidden', 'true'); } }); await wait(500);
-      const shut = await page.evaluate(() => { const w = document.getElementById('setwrap'); return !w || getComputedStyle(w).display === 'none'; });
+      const shut = await page.evaluate(() => { const w = document.getElementById('setwrap'); if (!w) return true; const cs = getComputedStyle(w); return cs.display === 'none' || cs.visibility === 'hidden'; });   /* UI EIGHT 12/5: the closed card is laid out and unseen */
       return Object.assign({ found: true, onGlass: b.vis, box: [Math.round(b.w), Math.round(b.h)], shut }, st); };
     for (let n = 0; n < 3; n++) {
       const R = { n: n + 1 }; out.push(R);

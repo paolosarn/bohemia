@@ -78,7 +78,7 @@
     { id: 'weapon card', page: /FIGHT/, sel: '#drawer', how: 'card', from: 'top' },
     { id: 'fight over', page: /FIGHT/, sel: '#over', inner: ':scope > *', how: 'card', from: 'top' },
     { id: 'injury card', page: /FIGHT|SPOILS|ROSTER/, sel: '.injc', how: 'piece', from: 'piece' },
-    { id: 'settings', page: /DEMO|ALPHA/, sel: '#setwrap', inner: ':scope > *', how: 'card', from: 'phone' },
+    { id: 'settings', page: /DEMO|ALPHA/, sel: '#setwrap', inner: ':scope > *', how: 'card', from: 'phone', door: 'settings' },   /* UI EIGHT 12/5: MOTION's door grows it; this row only when MOTION is off */
     { id: 'end screen', page: /DEMO|ALPHA/, sel: '#spoilsdoor', how: 'card', plate: true, from: 'phone', door: 'spoils' },   /* UI SIX (row 779): MOTION's door grows it; this row only when MOTION is off */
     { id: 'kills card', page: /./, sel: '#bkt-card', how: 'card', voice: '#bkt-card', from: 'phone' },
     { id: 'tooltip', page: /./, sel: '#bptip', how: 'card', voice: '#bptip', from: 'finger' }
@@ -148,9 +148,17 @@
      again from the phone; moving() cannot see a door that has not started moving yet. A row that names a MOTION door is MOTION's while
      MOTION has armed that door on the page and is not switched off (__MOTION_THREE_OFF): this layer neither grows it in nor shrinks it
      out (MOTION's spoilsClose fold does). MOTION off: this row as before. One owner, one grow. */
+  /* UI EIGHT 12/5 (rule 480(c), the same double grow on the settings card, MEASURED: every open logged this layer's 'in' and MOTION's
+     'in', two grows of one card, the layer's copy-and-read forcing the card's whole style again while MOTION's poses played): MOTION's
+     settings door (bohemia_motion.js watchSettings, armed on #setwrap) is the settings row's one owner too. One table of the doors
+     MOTION arms, read by the page that holds them. */
+  var MOTION_DOORS = {
+    spoils: function (doc) { return !!doc.__bmM3spoils; },
+    settings: function (doc) { var w = doc.getElementById('setwrap'); return !!(w && w.__bmM3); }
+  };
   function motionDoor(doc, row) {
-    if (!row.door) return false;
-    try { var w = doc.defaultView; if (w.__MOTION_THREE_OFF) return false; return row.door === 'spoils' ? !!doc.__bmM3spoils : false; } catch (e) { return false; }
+    if (!row.door || !MOTION_DOORS[row.door]) return false;
+    try { var w = doc.defaultView; if (w.__MOTION_THREE_OFF) return false; return MOTION_DOORS[row.door](doc); } catch (e) { return false; }
   }
   function innerOf(el, row) { if (!row.inner) return el; try { return el.querySelector(row.inner) || el; } catch (e) { return el; } }
 

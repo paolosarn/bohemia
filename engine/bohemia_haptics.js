@@ -276,7 +276,7 @@
     for (var i = 0; i < s.length; i++) if (s[i][0] === id) return s[i][1];
     return id.toUpperCase();
   }
-  function paint() { var b = el('sethap'); if (b) b.textContent = stepWord(prefs()); }
+  function paint() { var b = el('sethap'), w = stepWord(prefs()); if (b && b.textContent !== w) b.textContent = w; }   /* written only when it changed (UI EIGHT 12/5, rule 480(c)): the card repaints it on every open */
   function row() {
     if (!doc || !T.setting || el('sethap')) return;
     var card = el('setcard'); if (!card) return;

@@ -579,9 +579,12 @@
   var H = { el: null, scr: null, state: { on: false, side: 'right', screen: null, rect: null }, cfg: cfg(), page: null, wallAt: 0, face: 'home',
     stripSig: null, stripTop: null, feedKind: null, fightKey: null, fightShown: false, anim: 0, holdT: 0, presses: 0, lastScreen: null };
 
-  function frames(w, out) {   /* every same-origin page under w, w first */
+  /* every same-origin page under w, w first. UI EIGHT 12/5 (rule 480(c)): read off the window's own list of its frames (w.frames, kept by
+     the browser), not by searching the page for iframes: the tick asks this several times every 200 ms and the search was over half its
+     cost (MEASURED, the demo on the map at 4x: 120 of the tick's 218 ms in 5 s, querySelectorAll over the shell's 11,560 elements) */
+  function frames(w, out) {
     out = out || []; out.push(w);
-    try { var fs = w.document.querySelectorAll('iframe'); for (var i = 0; i < fs.length; i++) { try { var cw = fs[i].contentWindow; if (cw && cw.document) frames(cw, out); } catch (e) {} } } catch (e) {}
+    try { for (var i = 0; i < w.frames.length; i++) { try { var cw = w.frames[i]; if (cw && cw.document) frames(cw, out); } catch (e) {} } } catch (e) {}
     return out;
   }
   function cityWin() {
@@ -1121,6 +1124,9 @@
     home.addEventListener('pointerdown', function (e) { if (e.target.closest && e.target.closest('.app, .bpfd, .lv, .vb, .jc')) return;   /* .vb: a held finger on the boss's verb says what it does (BOSSES 11/2), never the settings */ clearTimeout(ht); ht = setTimeout(settingsOpen, 600); });
     ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (k) { home.addEventListener(k, function () { clearTimeout(ht); }); });
     homeBuild();
+    /* the settings card's PHONE rows are laid with the phone (UI EIGHT 12/5): the card is laid out while it is closed, so its first open
+       is a paint like every other, not the rows built under his finger (the first open measured the worst) */
+    try { settingsRows(); } catch (e) {}
     /* in a fight the same small icons ride under his abilities: the fight's own bar answers them (238(a)) */
     ['crew', 'settings'].forEach(function (a) { ph.querySelector('.frow').appendChild(appButton(a, 'sm')); });
     /* his face is his sheet; a face in the turn strip is that man's sheet (the fight's own drawer) */
@@ -1308,9 +1314,10 @@
     if (!el.__wired) { el.__wired = true; var go = function (e) { if (e) { e.preventDefault(); e.stopPropagation(); } roundTip(el); };
       el.addEventListener('click', go); el.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') go(e); }); }
   }
+  function roundTipGo() { var t = document.getElementById('bohroundtip'); if (t) t.remove(); }
   function roundTip(el) {   /* the marks in words, under the status line, for a few seconds (the boss verb's own paper; rule 433: a detail when he asks) */
     var r = H.round; if (!r) return;
-    var old = document.getElementById('bohroundtip'); if (old) old.remove();
+    roundTipGo();
     var b = el.getBoundingClientRect(), d = document.createElement('div'); d.id = 'bohroundtip'; d.setAttribute('role', 'status'); d.setAttribute('data-draft', 'true');
     var w = Math.min(220, Math.max(150, (window.innerWidth || 360) - 24));
     d.style.cssText = 'position:fixed;z-index:90;left:' + Math.round(Math.max(8, Math.min((window.innerWidth || 360) - w - 8, b.right - w))) + 'px;top:' + Math.round(b.bottom + 4)
@@ -2191,7 +2198,11 @@
         + (KEEP.indexOf(a) >= 0 ? '<button type="button" class="hide" disabled title="always on the phone">ALWAYS</button></div>'   /* draft:true */
           : '<button type="button" class="hide" data-do="hide">' + (hid ? 'SHOW' : 'HIDE') + '</button></div>');
     });
-    box.innerHTML = h;
+    /* UI EIGHT 12/5 (rule 480(c)): every open asked for these rows three times (the gear's tap, the card's 'on', settingsOpen) and each
+       time threw them away and built them again (33 nodes, their pictures, every listener): a card that changed nothing laid out
+       again. Built only when what they say changed. */
+    if (box.__h === h) return true;
+    box.__h = h; box.innerHTML = h;
     [].forEach.call(box.querySelectorAll('[data-side]'), function (b) { b.addEventListener('click', function () { setSide(b.dataset.side); settingsRows(); }); });
     [].forEach.call(box.querySelectorAll('.pa button'), function (b) { b.addEventListener('click', function () {
       var a = b.closest('.pa').dataset.a, o = H.cfg.order.slice(), i = o.indexOf(a), hd = H.cfg.hidden.slice();
@@ -2203,7 +2214,8 @@
     return true;
   }
   function settingsOpen() {
-    try { if (window.BohemiaSettings && BohemiaSettings.open) { BohemiaSettings.open(); settingsRows(); var b = document.getElementById('setphone'); if (b && b.scrollIntoView) b.scrollIntoView({ block: 'start' }); return true; } } catch (e) {}
+    /* the card never scrolls (SCROLLING IS ILLEGAL: the fit lays every row on the glass), so it is not scrolled to its phone rows */
+    try { if (window.BohemiaSettings && BohemiaSettings.open) { BohemiaSettings.open(); settingsRows(); return true; } } catch (e) {}
     return false;
   }
   function setSide(side) {
@@ -2243,6 +2255,9 @@
     var away = false;
     if (scr === 'town' || scr === 'camp') frames(window).forEach(function (w) { try { var B = w.BohemiaSettlement; if (B && B.state && B.state.open) away = true; } catch (e) {} });
     if (ph.classList.contains('away') !== away) ph.classList.toggle('away', away);
+    /* the status line's tapped words go with it (UI EIGHT 12/5, UI SEVEN's NEXT (2)): a building's sheet opened under them (the phone
+       steps aside) or another screen; they stood their four seconds over the sheet's keeper and his line */
+    if (away || scr !== H.state.screen) roundTipGo();
     /* the game's settings card over everything: the phone shows where it now stands (the flip, at once) but takes no press */
     var sw = document.getElementById('setwrap'), setOn = !!sw && sw.classList.contains('on');
     ph.classList.toggle('behind', setOn);

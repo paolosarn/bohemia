@@ -46802,6 +46802,9 @@ function screenFilter(mode){
 function mapUnderAPlace(){
   try{
     if(window.__MAP_DRAW_UNDER) return false;
+    /* UI EIGHT 12/5 (rule 480(c)): under the shell's settings card (the game's pause, over the whole glass) the map keeps its last picture,
+       dimmed, and draws nothing until the card starts to go; its canvas stays on the glass (it leaves only under a place's opaque frame) */
+    try{ var BS = window.parent && window.parent !== window ? window.parent.BohemiaSettings : null; if(BS && BS.covers && BS.covers()){ window.__MAP_UNDER_THE_CARD = (window.__MAP_UNDER_THE_CARD|0) + 1; return true; } }catch(_e){}
     /* CAMP FOUR __THE_CAMP_COMES_UP_AT_ONCE__ (rule 472(e)): MAKE CAMP after a fight, the fight's last frame held over the whole glass
        while the camp is made under it (MOTION 3's hold): the map under it is never seen, so it is not drawn (MEASURED, a CPU profile of
        the demo from the tap to the camp's first frame: the map's fog and tiles 0.9 s of the main thread under that picture) */

@@ -44,7 +44,7 @@
     var host = el('setdiff'); if (!host) return;
     var g = get();
     Array.prototype.forEach.call(host.children, function (b) { b.classList.toggle('on', b.getAttribute('data-d') === g.id); });
-    var s = el('setdiffsay'); if (s) s.textContent = g.say + ' FROM THE NEXT FIGHT.';
+    var s = el('setdiffsay'), w = g.say + ' FROM THE NEXT FIGHT.'; if (s && s.textContent !== w) s.textContent = w;   /* written only when it changed (UI EIGHT 12/5): the card repaints this row on every open, and the same words written again made the page restyle whole */
   }
   function row() {
     var card = el('setcard'); if (!card || el('setdiff')) return !!card;

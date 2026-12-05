@@ -188,7 +188,8 @@ const MIN = 44;
     const f = document.getElementById('front'), g = document.getElementById('gearbtn');
     return { front: f ? getComputedStyle(f).display !== 'none' : null,
              gear: g ? getComputedStyle(g).display === 'none' : null,
-             closed: getComputedStyle(document.getElementById('setwrap')).display === 'none' }; });
+             /* RE-AIMED 12/5 by UI EIGHT: the closed card is laid out and unseen (visibility hidden, rule 480(c)); closed is not on the glass */
+             closed: (function(w){ var cs = getComputedStyle(w); return cs.display === 'none' || cs.visibility === 'hidden'; })(document.getElementById('setwrap')) }; });
   ok('QUIT puts you back at the front door with the screen closed and the gear gone',
      quit.front === true && quit.gear === true && quit.closed === true);
   /* RE-AIMED 11/21 by UI FIVE: the front door now opens on the title (NEW GAME, CONTINUE, SETTINGS; RUN [the start screen]) and its

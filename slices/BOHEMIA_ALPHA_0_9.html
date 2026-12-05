@@ -1508,9 +1508,13 @@ var BOH_FRONT_LOGO_B64 = "iVBORw0KGgoAAAANSUhEUgAAAZAAAACCCAIAAADntAm/AADrU0lEQV
   box-shadow:inset 0 1px 0 rgba(226,210,160,.18),0 3px 8px rgba(0,0,0,.6);
   cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none}
 #gearbtn.on{display:flex}
-#setwrap{position:fixed;inset:0;z-index:61;display:none;align-items:center;
+/* UI EIGHT 12/5 (rule 480(c), UI SEVEN's plan): the card stays laid out while it is closed, unseen (visibility, not display), so
+   opening it is not a first style pass and layout of every row on the slowed phone; hidden, nothing in it takes a finger, a key or a
+   reader. And its rows are skipped while it is closed (content-visibility: their layout kept, their style not redone each time the
+   page restyles), so a closed card costs the page nothing. A browser without content-visibility hides it the same way. */
+#setwrap{position:fixed;inset:0;z-index:61;display:flex;visibility:hidden;content-visibility:hidden;align-items:center;
   justify-content:center;background:rgba(6,5,4,.86)}
-#setwrap.on{display:flex}
+#setwrap.on{visibility:visible;content-visibility:visible}
 #setcard{width:min(92%,340px);background:linear-gradient(158deg,#221e18,#12100b);
   border:1px solid #3a3226;border-radius:8px;padding:14px;
   box-shadow:0 12px 34px rgba(0,0,0,.8),inset 0 1px 0 rgba(226,210,160,.16);
@@ -1592,7 +1596,7 @@ var BOH_FRONT_LOGO_B64 = "iVBORw0KGgoAAAANSUhEUgAAAZAAAACCCAIAAADntAm/AADrU0lEQV
        silent with every source check still green. The gate caught it.) -->
   <div id="standalonenote" style="display:none;position:absolute;left:14px;right:14px;bottom:34px;
        font:11px ui-monospace,monospace;color:#8d7c5e;letter-spacing:1px;line-height:1.5;text-align:center"></div>
-  <div id="buildstamp" style="position:absolute;bottom:10px;left:0;right:0;text-align:center;font:10px ui-monospace,monospace;color:#6a5a3e;letter-spacing:2px">BUILD 12/5v - THE MOB AND THE NETWORK GET THEIR YARDS</div>
+  <div id="buildstamp" style="position:absolute;bottom:10px;left:0;right:0;text-align:center;font:10px ui-monospace,monospace;color:#6a5a3e;letter-spacing:2px">BUILD 12/5w - THE SETTINGS CARD OPENS IN ONE PAINT</div>
   <!-- THIS TAG CLOSES THE FRONT SPLASH. IT IS ON ITS OWN LINE ON PURPOSE.
        Twice on 8/2 a lane updating the build stamp above ate it, which nested
        the whole app inside the splash - so tapping the splash hid the splash
@@ -28867,15 +28871,21 @@ try { if (window.BOH_EVERY_SONG_IN_TURN) BOH_EVERY_SONG_IN_TURN.install(window);
     try{ if(typeof MUS!=='undefined'&&MUS.AC){ st=MUS.AC.state; on=(st==='running'); } }catch(e){}
     var claim='n/a on this browser';
     try{ if(navigator.audioSession) claim=navigator.audioSession.type||'unset'; }catch(e){}
-    el.style.borderColor = on ? '#4d6b45' : '#7a3a30';
-    el.style.background  = on ? 'rgba(60,90,55,0.16)' : 'rgba(120,50,40,0.16)';
-    el.style.color       = on ? '#a8c69c' : '#e8a08f';
-    el.innerHTML =
+    /* UI EIGHT 12/5 (rule 480(c)): written only when what it says changed. MEASURED (the demo upright at 4x, the browser's own
+       invalidation trace): this line, written whole every 700 ms with the same words, was the page's only whole-body restyle at rest
+       on the map (body's :has rules, every element on the glass styled again each time) */
+    var html =
       '<b>SOUND: '+(on?'ON':'NOT PLAYING')+'</b><br>'+
       'audio engine: '+st+'<br>'+
       'silent-switch opt-out: '+claim+'<br>'+
       'sounds fired: '+SFX_COUNT+
       (on?'':'<br>if this stays red after you tap the screen, it is the phone, not the game');
+    if(el.__said === html) return;
+    el.__said = html;
+    el.style.borderColor = on ? '#4d6b45' : '#7a3a30';
+    el.style.background  = on ? 'rgba(60,90,55,0.16)' : 'rgba(120,50,40,0.16)';
+    el.style.color       = on ? '#a8c69c' : '#e8a08f';
+    el.innerHTML = html;
   }
   setInterval(statusLine, 700);
   if(document.readyState!=='loading') statusLine();
@@ -42786,7 +42796,7 @@ var st=t.querySelector(".tab[data-p=slice]");if(st)st.addEventListener("click",f
   }
   function paintMute(){
     var m=el('setmute'); if(!m) return;
-    m.textContent = muted ? 'ON' : 'OFF';
+    var mw = muted ? 'ON' : 'OFF'; if(m.textContent !== mw) m.textContent = mw;
     m.setAttribute('aria-pressed', muted?'true':'false');
   }
   /* THE TWO DOCUMENTS. This screen lives in the shell, but the game a player reads is
@@ -42901,11 +42911,11 @@ var st=t.querySelector(".tab[data-p=slice]");if(st)st.addEventListener("click",f
   }
   function paintMotion(){
     var m=el('setmotion'); if(!m) return;
-    m.textContent = lessmo ? 'LESS' : 'FULL';
+    var lw = lessmo ? 'LESS' : 'FULL'; if(m.textContent !== lw) m.textContent = lw;
     m.setAttribute('aria-pressed', lessmo?'true':'false');
     /* SHAKE (rule 515(a)): what the fight does with it is the fight's (BOHEMIA_FIGHT.html shakeOk); LESS motion says OFF here too */
     var k=el('setshake'); if(!k) return;
-    k.textContent = shake && !lessmo ? 'ON' : 'OFF';
+    var kw = shake && !lessmo ? 'ON' : 'OFF'; if(k.textContent !== kw) k.textContent = kw;   /* UI EIGHT 12/5: written only when it changed (the same word written again restyled the whole page on every open) */
     k.setAttribute('aria-pressed', shake && !lessmo ? 'true' : 'false');
   }
   /* [repeat interval]. THE BUTTON SAYS THE ANSWER, NOT THE SETTING'S NAME. Same
@@ -42913,7 +42923,7 @@ var st=t.querySelector(".tab[data-p=slice]");if(st)st.addEventListener("click",f
      values do not earn a row of bars and a bar row cannot say "same day". */
   function paintEnc(){
     var m=el('setenc'); if(!m) return;
-    m.textContent = encWord(encd);
+    var ew = encWord(encd); if(m.textContent !== ew) m.textContent = ew;
     m.setAttribute('aria-label','the same event can happen again '+encWord(encd).toLowerCase());
   }
   function nextEnc(){
@@ -43024,7 +43034,9 @@ var st=t.querySelector(".tab[data-p=slice]");if(st)st.addEventListener("click",f
      one thing to do and a second button on it is a fork in the only moment that has
      to be simple. Polled rather than hooked into the shell's own entry, so this adds
      no line to a path another lane owns. */
-  load(); wire();
+  /* UI EIGHT 12/5 (rule 480(c)): the card's bars are built with the page, not on its first open (the card is laid out while it is closed:
+     a row built under his finger made the fit measure the whole card again, three steps, the first open measured the worst) */
+  load(); wire(); paintVol(); paintMute(); paintText(); paintMotion(); paintEnc();
   setInterval(function(){
     wire();
     var fr=el('front');

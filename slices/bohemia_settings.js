@@ -75,7 +75,7 @@
     var i = document.createElement('input'); i.type = 'range'; i.min = '0'; i.max = '100'; i.step = '1';
     i.setAttribute('aria-label', id.replace('set', '') + ' volume');
     var n = document.createElement('span'); n.className = 'setnum';
-    var show = function () { i.style.setProperty('--p', i.value + '%'); n.textContent = i.value; };
+    var show = function () { i.style.setProperty('--p', i.value + '%'); if (n.textContent !== i.value) n.textContent = i.value; };
     i.addEventListener('input', function () { show(); var f = window[setter]; if (f) f((+i.value) / 100); });
     host.appendChild(i); host.appendChild(n);
     host.__key = key; host.__show = show;
@@ -90,7 +90,7 @@
     });
     set('setbright', step());
     var cv = document.querySelector('#setcalib canvas'); if (cv) calib(cv, step());
-    var fb = el('setflash'); if (fb) { var soft = flashSoft(); fb.textContent = soft ? 'SOFT' : 'FULL'; fb.setAttribute('aria-pressed', soft ? 'true' : 'false'); }
+    var fb = el('setflash'); if (fb) { var soft = flashSoft(), fw = soft ? 'SOFT' : 'FULL'; if (fb.textContent !== fw) fb.textContent = fw; fb.setAttribute('aria-pressed', soft ? 'true' : 'false'); }
   }
   /* ==== __EVERY_SHOT_IS_FELT__, THE SWITCH (FIGHT SCREEN 11/14/26, VAMILY rule 450(c); a marked row in UI's card) ====
      Every shot in a fight throws a white hit across the screen (slices/BOHEMIA_FIGHT.html). FLASH: SOFT makes it under a third as
@@ -178,8 +178,7 @@
   /* ---- THE DOOR FOR THE START SCREEN (RUN wires its SETTINGS button here) ---- */
   function open(opts) {
     var w = el('setwrap'); if (!w) return false;
-    rows();
-    if (w.parentNode !== document.body) document.body.appendChild(w);   /* out of #app, hidden until BEGIN */
+    rows(); home();
     var atStart = !!(opts && opts.atStart);
     document.body.classList.toggle('setatstart', atStart);
     var cb = el('setclose');
@@ -189,13 +188,29 @@
     paint(); return true;
   }
 
+  /* THE CARD'S HOME (UI EIGHT 12/5, rule 480(c)): the page's top level, from the start. It was born inside #app (hidden until BEGIN, so
+     never laid out) and moved out on its first open, which threw away its layout under his finger and made the fit measure it again
+     three steps deep: the first open measured the worst. Its rules are by id, so it looks the same anywhere; laid out here while it is
+     closed (unseen, its rows skipped), the first open is a paint like every other. */
+  function home() { var w = el('setwrap'); if (w && w.parentNode !== document.body && document.body) document.body.appendChild(w); }
   function boot() {
-    look(); rows(); publish();
+    home(); look(); rows(); publish();
     /* the gear's own open repaints its rows; ours repaint on the same tap */
     var g = el('gearbtn'); if (g && !g.__setLook) { g.__setLook = 1; g.addEventListener('click', function () { setTimeout(function () { rows(); paint(); }, 0); }); }
     /* a frame that loads later (the city, the fight, the settlement) is told the brightness too */
     document.addEventListener('load', function (e) { if (e.target && e.target.tagName === 'IFRAME') publish(); }, true);
   }
-  window.BohemiaSettings = { open: open, publish: publish, brightness: step, lift: lift, calib: calib, flashSoft: flashSoft };
+  /* ---- THE CARD COVERS THE GAME (UI EIGHT 12/5, rule 480(c)) ----
+     MEASURED (the demo upright, the CPU slowed four times): with the card open over a town, the town drew every frame under it (about
+     13 frames a second, the town's people and their shadows most of the thread) though the card covers the whole glass and darkens the
+     town to a fifth. The card is the game's pause: the place under it keeps its last picture, dimmed, and draws nothing until the card
+     starts to go. The town's loop and the map's render ask this (one question, here, where the card lives); the VOTE surface he opens
+     from the card covers the glass the same way. window.__SET_PLACE_DRAWS_UNDER = true: the old way. */
+  function covers() {
+    if (window.__SET_PLACE_DRAWS_UNDER) return false;
+    var w = el('setwrap'), v = el('votewrap');
+    return !!((w && w.classList.contains('on')) || (v && v.classList.contains('on')));
+  }
+  window.BohemiaSettings = { open: open, publish: publish, brightness: step, lift: lift, calib: calib, flashSoft: flashSoft, covers: covers };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();

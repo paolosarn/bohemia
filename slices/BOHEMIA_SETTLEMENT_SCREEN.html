@@ -5433,8 +5433,12 @@ function townUnderCrew(){
       if(w === w.parent) break; } }catch(e){}
   return false;
 }
+/* UI EIGHT 12/5 (rule 480(c)): the shell's settings card (or the VOTE surface he opens from it) over the whole glass is the game's pause:
+   the town keeps its last picture, dimmed under it, and draws nothing until the card starts to go (MEASURED, the demo upright at 4x: the
+   town drew every frame under the open card, 13 frames a second). The one question is the card's own (BohemiaSettings.covers) */
+function townUnderTheCard(){ try{ var T = window.top, BS = T && T !== window ? T.BohemiaSettings : null; return !!(BS && BS.covers && BS.covers()); }catch(e){ return false; } }
 function townUnderSheet(){
-  if(townUnderCrew()) return 2;
+  if(townUnderCrew() || townUnderTheCard()) return 2;
   var sh = document.getElementById('sheet'), cv = document.getElementById('cv'); if(!sh || !cv || !sh.classList.contains('on')) return 0;
   try{ if(document.getAnimations && document.getAnimations().some(function(a){ return a.playState === 'running'; })) return 0; }catch(e){ return 0; }
   var a = sh.getBoundingClientRect(), c = cv.getBoundingClientRect();

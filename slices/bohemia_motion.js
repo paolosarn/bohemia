@@ -1917,7 +1917,7 @@
      settings (#setwrap's 'on'), the loot screen's door (#spoilsdoor in, the shell's spoilsClose wrapped out).
      ====================================================================================================================== */
   function m3off() { try { return !!W.__MOTION_THREE_OFF; } catch (e) { return false; } }
-  var REAL_KEYS = ['transform', 'transform-origin', 'transition', 'filter', 'opacity', 'pointer-events', 'will-change', 'display'];
+  var REAL_KEYS = ['transform', 'transform-origin', 'transition', 'filter', 'opacity', 'pointer-events', 'will-change', 'display', 'visibility', 'content-visibility'];
   function realPut(el, k, v) { try { el.style.setProperty(k, v, 'important'); } catch (e) {} }
   function realSave(el) {
     var s = {}; REAL_KEYS.forEach(function (k) { s[k] = [el.style.getPropertyValue(k), el.style.getPropertyPriority(k)]; });
@@ -2171,7 +2171,9 @@
       var now = w.classList.contains('on'); if (now === on) return; on = now;
       if (m3off()) return;
       if (now) { var tp = recentTap(1500); from = gearBox() || (tp ? tp.box : null); realMorph({ id: 'settings', kind: 'piece', el: w, dir: 'in', from: from }); }
-      else realMorph({ id: 'settings', kind: 'piece', el: w, dir: 'out', to: gearBox() || from, rivets: false, keep: function (el) { realMine(el, 'display', 'flex'); } });
+      /* UI EIGHT 12/5: closed, the card is laid out and unseen (visibility and content-visibility hidden, the shell's #setwrap rule), so
+         it is kept seen, rows and all, while it folds */
+      else realMorph({ id: 'settings', kind: 'piece', el: w, dir: 'out', to: gearBox() || from, rivets: false, keep: function (el) { realMine(el, 'visibility', 'visible'); realMine(el, 'content-visibility', 'visible'); } });
     }).observe(w, { attributes: true, attributeFilter: ['class'] });
   }
   /* ---- THE LOOT SCREEN (RUN TWO's __THE_SPOILS__ in the shell): its door was a black box over the whole glass while its page loaded

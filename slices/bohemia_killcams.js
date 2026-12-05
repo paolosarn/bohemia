@@ -24,7 +24,9 @@
     var host = el('setcams'); if (!host) return;
     var v = on() ? 'on' : 'off';
     Array.prototype.forEach.call(host.children, function (b) { b.classList.toggle('on', b.getAttribute('data-k') === v); });
-    var s = el('setcamssay'); if (s) s.textContent = v === 'on' ? 'THE LAST ONE, A CHAMPION OR A BIG HIT, ON YOUR CREW\'S TAPE. TAP TO SKIP.' : 'NO KILL CAM. THE FIGHT NEVER STOPS FOR ONE.';
+    /* written only when it changed (UI EIGHT 12/5, rule 480(c)): the card repaints this row every time it opens, and the same words
+       written again replace the text, which the page took as a change to restyle whole */
+    var s = el('setcamssay'), w = v === 'on' ? 'THE LAST ONE, A CHAMPION OR A BIG HIT, ON YOUR CREW\'S TAPE. TAP TO SKIP.' : 'NO KILL CAM. THE FIGHT NEVER STOPS FOR ONE.'; if (s && s.textContent !== w) s.textContent = w;
   }
   function row() {
     var card = el('setcard'); if (!card || el('setcams')) return !!card;

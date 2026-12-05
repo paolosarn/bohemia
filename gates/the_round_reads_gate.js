@@ -91,6 +91,11 @@ async function walk(page, profile, plant) {
       JSON.stringify({ marks: ph && ph.marks, clock: c, people }));
     if (!plant) {
       /* ---- R6 a tap says it ---- */
+      /* RE-AIMED 12/5 by UI EIGHT (UI SEVEN's NEXT (2)): the board's sheet BOARD_PEOPLE opened is shut first, as he would: while a sheet is
+         open the phone steps aside off the glass and its tapped words go with it (they stood four seconds over the keeper's line) */
+      await fr.evaluate(() => { try { const W = LOOP.frame.contentWindow, c = W.document.getElementById('close'); if (W.BohemiaSettlement.state.open && c) c.click(); } catch (e) {} });
+      await P.waitForFunction(() => { const p = document.getElementById('bohphone'); return !!p && !p.classList.contains('away'); }, null, { timeout: 4000 }).catch(() => {});
+      await P.waitForTimeout(600);
       const tip = await P.evaluate(async () => { const rd = document.querySelector('#bohphone .stat .rd3'); if (!rd) return null; rd.click(); await new Promise(r => setTimeout(r, 250)); const t = document.getElementById('bohroundtip'); return t ? t.innerText : null; });
       ok(tag + ' R6 A TAP SAYS IT: NEW MEN, its jobs, NEW STOCK, in words', !!tip && /NEW MEN/.test(tip) && /JOB/.test(tip) && /NEW STOCK/.test(tip), tip);
       /* ---- R2 new since his last visit ---- */

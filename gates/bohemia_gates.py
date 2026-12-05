@@ -9933,6 +9933,15 @@ GATES = [
      "full helm (HEAVIEST, the fill full, a boot and -1, whole on the glass, the words kept for a reader); W2 a man in light (the word, the "
      "number, his share of 60, no boot); W3 a tap says it in words; W4 nothing threw; PLANTED: weightRow answers nothing, the old words "
      "come back (W1 W2 red). About 1 min a walk", True),
+    ('THE SETTINGS CARD OPENS IN ONE PAINT', ['node', 'gates/the_settings_card_opens_in_one_paint_gate.js'],
+     "UI EIGHT gate, 12/5, UI SEVEN's NEXT (1) and (2), VAMILY rule 480(c) (Paolo 11/26: 'make sure fps is never choppy for nothing'): the "
+     "settings card laid out and unseen while closed (visibility and content-visibility hidden, the page's top level from boot, its rows "
+     "built with the page), one grow (MOTION's door), nothing written again with the same words, the town and the map paused under it "
+     "(BohemiaSettings.covers). On the demo upright (Caravans) and on its side and the alpha upright (the map), opened by a finger on the "
+     "phone's SETTINGS: S1 closed, laid out and unseen; S2 the first open builds nothing; S3 one grow; S4 it works; S5 it folds seen; S6 the "
+     "place rests under it and draws again after; S7 the phone's tapped words leave when a building's sheet opens; S8 at rest the sound "
+     "line is not written again; S9 nothing threw; F1 at 4x over Caravans the pause draws 1.6 times the old way's frames in one boot "
+     "(54 to 58 against 9); PLANTED: the place drawing under it, the rows rebuilt, the second grow: S2 S3 S6 red. About 8 min", True),
     ('ONE DOOR, ONE GROW', ['node', 'gates/one_door_one_grow_gate.js'],
      "UI SIX gate, 12/2, ask row 779 (FOUND BY FIXES 4 11/27: 'the end screen grows in twice, and the first is never seen'): the pop "
      "layer's 'end screen' row defers to MOTION's door (__ONE_DOOR_ONE_GROW__). On the demo upright and on its side and the alpha upright, "

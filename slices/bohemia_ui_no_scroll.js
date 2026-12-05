@@ -443,12 +443,18 @@
         var ctl = r.lastElementChild; r.classList.toggle('ns-span', !!ctl && ctl !== r.firstElementChild && (ctl.children.length >= 3 || ctl.classList.contains('setslide'))); }   /* a slider needs a thumb's travel: two places */
     };
     sizeRow(card);
-    fit(w, { box: card, levels: 3, before: mark, sized: function (z) {   /* __THE_SETTINGS_FIT_UPRIGHT__: a third step */
+    /* UI EIGHT 12/5 (rule 480(c)): the card is laid out while it is closed (the shell's #setwrap rule: visibility, not display), so its fit
+       is measured and kept while it is closed, and opening it changes nothing of its shape (still: its 'on' is not in its shape); what
+       does is opened from the start screen (a row hidden there) or a font come in late, so those are its key */
+    var fontsIn = 0;   /* a font that finishes loading after the card was fitted changes its words' widths: fitted again, closed */
+    try { document.fonts.addEventListener('loadingdone', function () { fontsIn++; lookAgain(w); }); } catch (e) {}
+    fit(w, { box: card, levels: 3, before: mark, still: true, key: function () { return (document.body.classList.contains('setatstart') ? 'start' : '') + '|' + fontsIn; }, sized: function (z) {   /* __THE_SETTINGS_FIT_UPRIGHT__: a third step */
       if (z === 1) { card.style.removeProperty('width'); card.style.removeProperty('max-height'); return; }
       card.style.setProperty('width', (Math.min(innerWidth - 16, 920) / z).toFixed(1) + 'px', 'important');
       card.style.setProperty('max-height', ((innerHeight - 16) / z).toFixed(1) + 'px', 'important'); } });
-    /* fitted again when the card OPENS (only then: the fit's own classes on #setwrap must never wake this, or it loops) */
-    var was = false; try { new MutationObserver(function () { var on = w.classList.contains('on'); if (on && !was) refreshBox(w); was = on; }).observe(w, { attributes: true, attributeFilter: ['class'] }); } catch (e) {}
+    /* looked at again when the card OPENS (only then: the fit's own classes on #setwrap must never wake this, or it loops): fitted again
+       only if its shape changed while it was closed and nothing told the fit (the start screen's rows); else the fit it has stands */
+    var was = false; try { new MutationObserver(function () { var on = w.classList.contains('on'); if (on && !was) lookAgain(w); was = on; }).observe(w, { attributes: true, attributeFilter: ['class'] }); } catch (e) {}
     return true;
   }
 
@@ -655,7 +661,7 @@
     /* nothing about the screen's shape changed (the same size, the same glass, the same pieces; a number that ticks inside a row
        is not a new shape): the last fit stands. Measured: a card whose words redraw every frame was fitted 40 times a second,
        and at the larger sizes the trials kept its opening animation from ever starting */
-    var sig = [uiSize(), innerWidth, innerHeight, OFF, B.box.isConnected, B.box.querySelectorAll('*').length, B.host.classList.contains('on'), B.box.getBoundingClientRect().width > 1, B.opts.key ? B.opts.key() : ''].join('|');
+    var sig = sigOf(B);
     if (sig === B.sig && !B.force) return; B.force = false;
     B.busy = true; B.cuts = (B.cuts || 0) + 1;
     try {
@@ -672,16 +678,18 @@
       }
       if (zi >= zs.length) zi = zs.length - 1;
       B.level = lv; B.zoom = zs[zi]; B.size = n; B.over = overOf(box); B.fits = B.over <= 0;
-      B.sig = [uiSize(), innerWidth, innerHeight, OFF, B.box.isConnected, B.box.querySelectorAll('*').length, B.host.classList.contains('on'), B.box.getBoundingClientRect().width > 1, B.opts.key ? B.opts.key() : ''].join('|');
+      B.sig = sigOf(B);
       if (!B.fits) (window.__NS_LOG = window.__NS_LOG || []).push('does not fit: ' + (box.id || box.className) + ' over by ' + B.over + ' at level ' + lv);
     } catch (e) { (window.__NS_LOG = window.__NS_LOG || []).push(String(e)); }
     finally { B.busy = false; }
   }
+  /* the shape of a box, as the fit sees it: a box laid out while it is closed (opts.still) keeps its shape through its 'on' */
+  function sigOf(B) { return [uiSize(), innerWidth, innerHeight, OFF, B.box.isConnected, B.box.querySelectorAll('*').length, B.opts.still ? '' : B.host.classList.contains('on'), B.box.getBoundingClientRect().width > 1, B.opts.key ? B.opts.key() : ''].join('|'); }
   /* what grows: the box's own contents (its insets and width stay the glass's; a zoomed box's own width would be in its own
      larger units and stand past the edge), or the box itself with its geometry set again in its own units (sized) */
   function zoomElOf(B) { var z = B.opts.zoomEl; return typeof z === 'function' ? z() : (z || B.box); }
   function soon(B) { if (B.t) return; B.t = (window.requestAnimationFrame || setTimeout)(function () { B.t = 0; cut(B); }); }
-  function refreshBox(el) { for (var i = 0; i < BOXES.length; i++) if (BOXES[i].host === el || BOXES[i].box === el) { BOXES[i].force = true; cut(BOXES[i]); } }
+  function lookAgain(el) { for (var i = 0; i < BOXES.length; i++) if (BOXES[i].host === el || BOXES[i].box === el) cut(BOXES[i]); }   /* fitted again only if its shape changed */
   function cutAll() { BOXES.forEach(function (B) { B.force = true; cut(B); }); }
   function fit(host, opts) {
     opts = opts || {}; var box = opts.box || host;

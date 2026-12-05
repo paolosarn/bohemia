@@ -94,7 +94,8 @@ const SELS = ROWS.map(r => r.sel).concat(Object.keys(DOORS));
            with no move of the layer's at all (its own old way), so 'a row was logged' never came true and the second and third tries
            pressed whatever row of the OPEN card lay under the thumb. Now: one press at a time, 'it opened' is the card on the glass, and
            the card is put away by the page's own close before anything else is pressed */
-        const setOn = () => P.evaluate(() => { const w = document.getElementById('setwrap'); return !!w && getComputedStyle(w).display !== 'none' && w.getBoundingClientRect().width > 2; });
+        /* RE-AIMED 12/5 by UI EIGHT: the closed card is laid out and unseen (visibility hidden, rule 480(c)): on the glass is seen */
+        const setOn = () => P.evaluate(() => { const w = document.getElementById('setwrap'); if (!w) return false; const cs = getComputedStyle(w); return cs.display !== 'none' && cs.visibility !== 'hidden' && w.getBoundingClientRect().width > 2; });
         const setShut = async () => { await P.evaluate(() => { try { if (window.BohemiaSettings && BohemiaSettings.close) BohemiaSettings.close(); else BOHEMIA_SETTINGS.close(); } catch (e) { try { BOHEMIA_SETTINGS.close(); } catch (e2) {} } }); await P.waitForTimeout(900); };
         let opened = false;
         for (let t = 0; t < 3 && !opened; t++) { if (await setOn()) await setShut(); if (sb) await P.touchscreen.tap(sb.x, sb.y); await P.waitForTimeout(1000); opened = await setOn(); J = judgeSet(await rows(pn), await mrows(pm), 'in'); }
