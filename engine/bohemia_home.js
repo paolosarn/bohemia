@@ -256,7 +256,9 @@
   /* THE YARD (Battle Brothers' Veteran's Lessons): a man trained gains his share more experience from his next fights; the price is his
      level's. trained() is what the crew screen's after-fight count asks (BOHEMIA_ROSTER_SCREEN __HOME_BASE_TRAINED__) */
   function trainCost(level) { var Y = placeRow('yard') || {}; return Math.max(Y.min | 0 || 2, (Y.per_level || 1) * (level | 0 || 1)); }
-  function train(store, name, day) { var Y = placeRow('yard'); if (!Y || !name) return null; store = store || {};
+  /* lesson: a town's yard hands its own ({ mult, fights }: WORLD 26 12/5, ask row 871, Battle Brothers' three lessons,
+     slices/bohemia_town_yard.js); none, his place's yard. One lesson at a time, as Battle Brothers' (one training bonus) */
+  function train(store, name, day, lesson) { var Y = lesson && lesson.mult > 0 && lesson.fights > 0 ? lesson : placeRow('yard'); if (!Y || !name) return null; store = store || {};
     if (store[name] && store[name].left > 0) return null; store[name] = { mult: +Y.mult || 1, left: Y.fights | 0, day: day | 0 }; return store; }
   function trained(store, name, xp) { store = store || {}; var t = store[name], x = Math.max(0, Math.round(+xp || 0));
     if (!t || !(t.left > 0)) return { xp: x, store: store, bonus: 0 };

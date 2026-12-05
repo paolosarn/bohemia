@@ -24206,7 +24206,7 @@ window.townClockLine = townClockLine;
    (localStorage bohemia.fog.off, rule 155(b): what the checkers in gates/ measure, every town's shops on the one valley with nothing
    hidden) keeps every shop open, as it keeps the fog and his map's signs off; the mix is the stranger's game, the one he plays */
 function townMixOpen(name){ try { if (typeof FOG !== 'undefined' && FOG && !FOG.on) return null; } catch (_e) {} var A = townMixAll(), e = A && A[name]; return e ? e.open.slice() : null; }
-/* every shop the place rolled, the ones no town opens yet among them (dogs, training): what a shelf reads (ARMORY's dog) */
+/* every shop the place rolled, the ones with no door drawn among them (a fort's training hall): what a shelf reads (ARMORY's dog) */
 function townMixShops(name){ if (!townMixOpen(name)) return null; var e = townMixAll()[name]; return Object.keys(e.shops).sort(); }
 /* CAMP FIVE 12/4 (rule 499(f)(h), the dog sold): the watch beside the place, its stone watchtower or fortified outpost among them (the
    roll's posts, engine/bohemia_town_mix.js): a market under a watch sells the war dog (engine/bohemia_shelf_odds.js dogs) */
@@ -24219,7 +24219,7 @@ function townMixPosts(name){ if (!townMixOpen(name)) return null; var e = townMi
    nearest town that has it, as a local would know it (the valley's own roll, never his luck), with the road's hours on rough going (the
    map's MIN_PER_CELL x FN a block), the way it lies, and whether he has been there (his map's memory). The town screen's neighbour says
    it when he taps the shut shop. { smith: { name, hours, dir, been }, ... }; null on the bench and for a place the map did not roll */
-var NEAR_SHOP = { smith: ['smith', 'arms'], armourer: ['armourer', 'arms'], arms: ['arms', 'smith', 'armourer'], bar: ['bar'], barber: ['barber'], clinic: ['clinic'] };
+var NEAR_SHOP = { smith: ['smith', 'arms'], armourer: ['armourer', 'arms'], arms: ['arms', 'smith', 'armourer'], bar: ['bar'], barber: ['barber'], clinic: ['clinic'], dogs: ['dogs'], train: ['train'] };   /* WORLD 26: the kennel and the yard (town_mix.json stations.pictured) */
 function townMixNear(name){
   var here = townMixOpen(name); if (!here) return null;
   var A = townMixAll(), bs = null; try { bs = ctBases(); } catch (_e) { bs = null; } var me = bs && bs[name]; if (!A || !me) return null;

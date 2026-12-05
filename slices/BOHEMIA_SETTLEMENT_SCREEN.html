@@ -377,7 +377,7 @@ html body #sheet .hire .hstats span.up{color:#0f2a06;font-weight:bold}html body 
 <script src="../engine/bohemia_followers.js"></script>
 <script src="../engine/bohemia_place.js"></script>
 <script src="../engine/bohemia_scavenge.js"></script>
-<script src="../engine/bohemia_shelf_odds.js"></script>  <script src="bohemia_dog_stall.js"></script>  <!-- ARMORY 4 (rule 503): the shelf reads the town's own shops; a piece with Battle Brothers' own rarity rolls its own -->
+<script src="../engine/bohemia_shelf_odds.js"></script>  <script src="bohemia_dog_stall.js"></script>  <script src="bohemia_town_yard.js"></script>  <!-- ARMORY 4 (rule 503): the shelf reads the town's own shops; a piece with Battle Brothers' own rarity rolls its own -->
 <script src="../engine/bohemia_goodbros.js"></script>
 <script src="../engine/bohemia_names.js"></script>  <!-- PEOPLE [the names wired in]: every recruit and keeper named from the county's mix, the name reads as the face -->
 <script src="../engine/bohemia_arrivaltraits.js"></script>
@@ -438,7 +438,8 @@ var B = {
   clinic: {spr:'medical',     gx:2, gy:0, name:'THE CLINIC', short:'heals faster'},
   stall:  {spr:'swapmeet',    gx:0, gy:1, name:'THE STALL',  short:'buy, sell'},
   barber: {spr:'commercial',  gx:2, gy:1, name:'THE BARBER', short:'1 battery'},
-  train:  {spr:'firestation', gx:0, gy:2, name:'THE YARD',   short:'swap a mastery'},
+  train:  {spr:'firestation', gx:0, gy:2, name:'THE YARD',   short:'lessons for your men'},   /* WORLD 26 (ask row 871): Battle Brothers' training hall (slices/bohemia_town_yard.js) */
+  dogs:   {name:'THE KENNEL',   short:'war dogs'},   /* WORLD 26 (ask row 871): Battle Brothers' kennel, its dogs sold here (slices/bohemia_dog_stall.js kennel) */
   bar:    {spr:'truckstop',   gx:1, gy:2, name:'THE BAR',    short:'a round, a rumour'},
   arms:   {name:'GUNS AND PLATE', short:'buy, sell'},
   smith:  {name:'THE SMITH',     short:'weapons'},
@@ -546,7 +547,8 @@ function fillTrait(t, line){
    you is said, else none */
 function traitLine(k){
   var mine = KEEPERS[k] && KEEPERS[k].who === 'you';
-  for(var i=0;i<(S.traits||[]).length;i++){ var t = S.traits[i], says = t.says && (t.says[k] || (mine ? null : t.says.any)); if(says) return fillTrait(t, says); }
+  var noDoc = !(VAR && VAR.boxes && VAR.boxes.clinic && ORDER.indexOf('clinic') >= 0);   /* WORLD 26 (ask row 873): the town's own line says what the town is: a sick town with no open clinic says so */
+  for(var i=0;i<(S.traits||[]).length;i++){ var t = S.traits[i], says = t.says && (t.says[k] || (mine ? null : (noDoc && t.says.any_no_clinic) || t.says.any)); if(says) return fillTrait(t, says); }
   return null;
 }
 /* THE LOOK, drawn over the painted place until COMBAT TWO's trait pictures exist: a burnt house
@@ -571,7 +573,7 @@ function drawPlanks(c, s){
    sold. No words (TUNING's change 7: a sign is a picture). Battle Brothers shows a town only the buildings it has; ours keeps the
    building in the picture and tells you, in pictures, what used to be in it. Made once a size and kept (rule 480(c): one drawImage a
    shop a frame). draft:true (the look is DIRECTION's to golden). */
-var SHUT_ICON = {smith:'w_rifle', armourer:'b_armourer', clinic:'s_meds', bar:'w_bottles', arms:'w_shotgun', barber:null}, SHUT_IM = {}, SHUT_PIC = {};
+var SHUT_ICON = {smith:'w_rifle', armourer:'b_armourer', clinic:'s_meds', bar:'w_bottles', arms:'w_shotgun', barber:null, dogs:'a_guard_dog', train:'w_pipe'}, SHUT_IM = {}, SHUT_PIC = {};   /* WORLD 26: the kennel's dog, the yard's practice pipe */
 Object.keys(SHUT_ICON).forEach(function(k){ if(!SHUT_ICON[k]) return; var im = new Image(); im.src = 'market_icons/' + SHUT_ICON[k] + '.png'; SHUT_IM[k] = im; });
 function shutRand(k, i){ var h = 2166136261; k = k + ':' + i; for(var j = 0; j < k.length; j++){ h ^= k.charCodeAt(j); h = Math.imul(h, 16777619); } return ((h >>> 0) % 1000) / 1000; }
 /* the barber has no picture in the pack: his scissors, drawn */
@@ -634,10 +636,30 @@ function drawShut(c, s, k){
   cx.drawImage(P.cv, x - P.o, y, P.w, P.h);
   return { k:k, icon:SHUT_ICON[k] || 'scissors', at:[x, y + P.top, W, H], sign:[x + Math.round(W/2 - pw/2), y, pw, ph] };
 }
+/* THE SHUT SHOP GOES DARK (WORLD 26 12/5, ask row 872, EYES FIVE 3(b): 'a shut shop still wears its sign lit: a boarded clinic shows its
+   green cross lit beside the red X; a boarded barber its scissors and its pole; a shut bar its cocktail glass'). COOK EIGHT's fronts are
+   painted into the one picture every game shares, and which shops a town has is rolled per game. Now a shut shop's front is taken off at
+   the source: tools/bohemia_world26_the_dead_signs.py kept, for every town picture, the pixels each shop's front covered, from COOK's own
+   render of that picture before the fronts (slices/settlement_ground_towns/dead_signs/, one small atlas a picture); a shut shop's patches
+   are laid over the picture before its shutter and its dead sign. An open shop keeps its front. window.__DEAD_SIGNS_LIT = the way it was. */
+var DEAD = {list:null, asked:false, ims:{}};
+function deadSignsHere(){
+  if(!VAR || !VAR.pic || window.__DEAD_SIGNS_LIT) return null;
+  if(!DEAD.list){ if(!DEAD.asked){ DEAD.asked = true; fetch('settlement_ground_towns/dead_signs/dead_signs.json').then(function(r){ return r.json(); }).then(function(j){ DEAD.list = (j && j.pictures) || {}; }).catch(function(){ DEAD.asked = false; }); } return null; }
+  var src = view.night ? VAR.pic.night : VAR.pic.src, e = DEAD.list[src]; if(!e || !e.atlas) return null;
+  var im = DEAD.ims[e.atlas]; if(!im){ im = DEAD.ims[e.atlas] = new Image(); im.src = 'settlement_ground_towns/' + e.atlas; }
+  return im.complete && im.naturalWidth ? {im:im, e:e, src:src} : null;
+}
+function deadSignDraw(D, k, s){
+  var L = D.e.shops[k]; if(!L) return;
+  for(var i = 0; i < L.length; i++){ var r = L[i]; cx.drawImage(D.im, r[0], r[1], r[2], r[3], view.ox + r[4]*s, view.oy + r[5]*s, r[2]*s, r[3]*s); }
+  (window.__DEAD_SIGNS_DRAWN = window.__DEAD_SIGNS_DRAWN || {})[k] = {src:D.src, n:L.length, at:Date.now()};   /* what the gate reads */
+}
 function drawTraitLooks(s){
   if(!VAR) return;
   function box(b){ return {x:view.ox+b[0]*s, y:view.oy+b[1]*s, w:(b[2]-b[0])*s, h:(b[3]-b[1])*s}; }
-  var CB = VAR.closedBoxes || {}, SH = {}; for(var ck in CB){ if(window.__SHUT_AS_PLANKS){ drawPlanks(box(CB[ck]), s); continue; }   /* the way it was, for the card's BEFORE */
+  var CB = VAR.closedBoxes || {}, SH = {}, DS = Object.keys(CB).length ? deadSignsHere() : null; for(var ck in CB){ if(window.__SHUT_AS_PLANKS){ drawPlanks(box(CB[ck]), s); continue; }   /* the way it was, for the card's BEFORE */
+    if(DS) deadSignDraw(DS, ck, s);   /* WORLD 26: its front comes off first (its sign down, its props gone), then its shutter */
     var d = drawShut(box(CB[ck]), s, ck); if(d) SH[ck] = d; }   /* WORLD 22: a shop this town did not roll stands SHUT (its shutter down, its dead sign), never boarded like the ruin */
   view.shut = SH;
   if(!(S.traits||[]).length) return;
@@ -651,7 +673,9 @@ function drawTraitLooks(s){
       for(var j=0;j<6;j++){ var ph = ((now/1000*.25) + j/6) % 1; cx.fillStyle = 'rgba(60,56,52,' + (0.35*(1-ph)).toFixed(3) + ')';
         cx.beginPath(); cx.arc(b.x + b.w*.55 + Math.sin(j*2+now/1400)*b.w*.06, b.y - ph*b.h*.9, (6 + ph*22)*s*3, 0, 7); cx.fill(); }
     }
-    if(t.look === 'boarded' && VAR.boxes.clinic) drawPlanks(box(VAR.boxes.clinic), s);   /* a town with no doctor has it boarded already (above) */
+    /* the sickness's 'boarded' look drew planks across an OPEN clinic, the one door a sick town keeps open (EYES FIVE 3(d), ask row 873:
+       it read shut beside its keeper's 'yours still come first'); WORLD 26 took it off: an open clinic is never boarded, a shut one wears
+       its shutter (drawShut), and the town's line says which (traitLine, settlement_traits.json says.any / any_no_clinic) */
   });
 }
 
@@ -845,6 +869,7 @@ function restock(){
       if(r && !S.stock.armourer.some(function(it){ return it.id === id; })){ var it = armourItem(k, r); it.own = true; S.stock.armourer.unshift(it); } }); } }catch(e){}
   /* CAMP FIVE (rule 499(f)(h)): the watch's dog, Battle Brothers' way (slices/bohemia_dog_stall.js), sold at THE STALL, priced below */
   S.stock.dogs = (window.BohemiaDogStall && typeof DOG_STALL !== 'undefined') ? BohemiaDogStall.stock(DOG_STALL) : [];
+  S.stock.kennel = (window.BohemiaDogStall && BohemiaDogStall.kennelStock && typeof DOG_STALL !== 'undefined') ? BohemiaDogStall.kennelStock(DOG_STALL) : [];   /* WORLD 26 (ask row 871): THE KENNEL's own dogs, Battle Brothers' kennel row */
   /* a trait moves every price on the shelves, never below one battery */
   var rp = relPrice();
   for(var sk in S.stock) S.stock[sk].forEach(function(it){ it.base = it.price; it.price = gearPrice(sk, it.base); });   /* the town's size and the shop's own (ECONOMY SIX, rule 503) */
@@ -1571,6 +1596,7 @@ var KEEPERS = {
   bar:    {who:'settle-bar',    role:'BEHIND THE BAR',  draft:true},
   clinic: {who:'settle-clinic', role:'THE DOC',         draft:true},
   train:  {who:'settle-yard',   role:'AT THE YARD',     draft:true},
+  dogs:   {who:'settle-kennel', role:'AT THE KENNEL',   draft:true},
   arms:   {who:'settle-arms',   role:'GUNS AND PLATE',  draft:true},
   smith:  {who:'settle-smith',  role:'THE SMITH',       draft:true},
   armourer:{who:'settle-armour',role:'THE ARMOURER',    draft:true},
@@ -1913,8 +1939,15 @@ var DOG_STALL = { S: function(){ return S; }, rng: function(x){ return rng(x); }
   live: function(k, it){ return shelfLive(k, it); }, full: function(){ return S.stash.length >= BAG_SLOTS; }, stash: function(it){ S.stash.push(it); bagSave(); },
   pay: function(n, why){ P.debit(S.purse, 'electricity', n, why, S.place.name, S.day); }, cash: function(n){ P.credit(S.purse, 'electricity', n, 'gate', S.place.name, S.day); },
   wear: function(it, m, w){ return wearBought(it, m, w); }, post: function(t, d){ post(t, d); }, sfx: function(k){ sfx(k, view.night ? NIGHT_TRIM : null); },
-  shelf: function(){ shelf(); }, restock: function(){ restock(); }, openB: function(k){ openB(k); } };
+  shelf: function(){ shelf(); }, restock: function(){ restock(); }, openB: function(k, l){ openB(k, l); }, speak: function(k, l){ return speak(k, l); } };   /* WORLD 26: the kennel's keeper speaks (BohemiaDogStall.kennel) */
 try{ if(window.BohemiaDogStall) BohemiaDogStall.attach(DOG_STALL); }catch(e){}
+/* WORLD 26 12/5 (ask row 871): THE YARD, Battle Brothers' training hall, lives in slices/bohemia_town_yard.js; what it borrows of this screen */
+var TOWN_YARD = { S: function(){ return S; }, speak: function(k, l){ return speak(k, l); }, act: function(a, b, f, o){ return act(a, b, f, o); }, crew: function(){ return shopCrew(); },
+  level: function(n){ return homeClimb(n); }, bats: function(){ return bats(); }, money: function(n){ return moneyWord(n); }, day: function(){ return buildDay(); },
+  townMult: function(){ return townSellMult(); }, pay: function(n, why){ P.debit(S.purse, 'electricity', n, why, S.place.name, S.day); }, post: function(t, d){ post(t, d); },
+  sfx: function(k){ sfx(k, view.night ? NIGHT_TRIM : null); }, shelf: function(){ shelf(); }, openB: function(k, l){ openB(k, l); },
+  load: function(){ if(HIRE.roster || HIRE.rosterFailed) return true; S.cardAgain = {k:'train', id:null, fn:function(){ openB('train'); }}; hireLoad(); return false; } };   /* the company is read with the hall's own loader; the yard opens again when it is in */
+try{ if(window.BohemiaTownYard) BohemiaTownYard.attach(TOWN_YARD); }catch(e){}
 /* ==== __EVERY_STALL_BUYS__ (FINISHER 11/2; rule 265(b), ask line 196; Paolo 10/26: 'every stall buys everything I carry, even in a
    stall-only town, it pays less'). MEASURED: the stall bought only the four supplies; a piece of gear in his stash sold only at a
    town with arms, a smith or an armourer, so in a stall-only place he carried it on. NOW under the supplies the stall lists every
@@ -3597,7 +3630,7 @@ function offThePhone(out){
 function townMixClose(){
   if(VAR) VAR.closedBoxes = {};   /* every visit afresh: a tier's picture object is shared by the towns that use it */
   var P = S.place || {}, M = P.mix; if(S.camp || !Array.isArray(M) || P.mixFor !== P.name) return;
-  var RL = ['arms','smith','armourer','bar','barber','clinic'];
+  var RL = ['arms','smith','armourer','bar','barber','clinic','dogs','train'];   /* WORLD 26: the kennel and the yard are the town's own too (town_mix.json stations.pictured) */
   ORDER = ORDER.filter(function(k){ if(RL.indexOf(k) >= 0 && M.indexOf(k) < 0){ VAR.closedBoxes[k] = VAR.boxes[k]; delete VAR.boxes[k]; return false; } return true; });   /* its building stands SHUT, its shutter down and its sign dead (drawShut, WORLD 22) */
   window.__TOWN_MIX_HERE = { place: P.name, mix: M.slice(), order: ORDER.slice(), boxes: Object.keys(VAR.boxes), boarded: Object.keys(VAR.closedBoxes) };   /* what the gate reads */
 }
@@ -3609,7 +3642,8 @@ function townMixClose(){
 var SHUT_SAY = {   /* draft:true: what the neighbour says about the shut one, then what is sold where */
   smith: ['The gun shop? Shut since the money died.', 'guns'], armourer: ['Nobody sells armour here, not for years.', 'armour'],
   arms: ['That stall went empty after the raids.', 'guns and armour'], bar: ['The bar closed when the owner did.', 'a bar'],
-  barber: ['No barber here. People cut their own.', 'a barber'], clinic: ['No doctor here. You get sick, you pray.', 'a doctor'] };
+  barber: ['No barber here. People cut their own.', 'a barber'], clinic: ['No doctor here. You get sick, you pray.', 'a doctor'],
+  dogs: ['The kennel? The dogs ate the last of the feed, then they ate the dogs.', 'dogs'], train: ['Nobody drills in that yard any more.', 'a yard'] };
 function shutAt(x, y){
   if(!VAR || !VAR.closedBoxes || inPad(x, y)) return null;
   var px = (x - view.ox)/view.s, py = (y - view.oy)/view.s, m = 22/view.s, best = null, area = Infinity;
@@ -3650,7 +3684,7 @@ function pickVariant(onlyPic){   /* __THE_TOWNS_WIRED_TALL_AND_WIDE__: onlyPic, 
   var ab = ARMSBOX[S.place.tier] || {}; for(var ak in ab) VAR.boxes[ak] = ab[ak];
   var vb = BOXBYPIC[VAR.src] || {}; for(var vk in vb) VAR.boxes[vk] = vb[vk];   /* the second picture of a tier lays out differently */
   }
-  ORDER = ['hall','board','stall','bar','arms','smith','armourer','barber','clinic','lot','build'].filter(function(k){ return VAR.boxes[k]; });
+  ORDER = ['hall','board','stall','bar','arms','smith','armourer','barber','clinic','dogs','train','lot','build'].filter(function(k){ return VAR.boxes[k]; });   /* WORLD 26 (ask row 871): the kennel and the yard where the picture draws them */
   townMixClose();   /* WORLD 19 (rule 503): only the shops this town rolled */
   try{ var asp = window.BohemiaArenaTown && BohemiaArenaTown.spot(VAR); if(asp){ VAR.boxes.arena = asp.box; ORDER.push('arena'); if(VAR.pic && VAR.pic.blocks) VAR.pic.blocks = VAR.pic.blocks.concat([asp.block]); } }catch(e){}   /* __THE_ARENA__ (ARENA, rule 375): the Mob's pit, last in the order so every other door keeps its man; nobody walks into the pool */
   }
@@ -4369,8 +4403,30 @@ function busyAt(w, now){
    render of the thing (slices/market_icons, swapped in through the rig), on a dark plate, lit, flickering on the beat with a
    dropout now and then (analog horror, never a clean neon); it stays after he has been in (a sign is a name; only the glow goes).
    The board needs none: every stranger found the Elder's desk. A tap on a sign is a tap on its building (tapBox holds it). */
-var DOOR_SIGNS = {hall:'w_pistol', bar:'w_bottles'}, SIGN_IM = {}, SIGN_AT = .58;
-Object.keys(DOOR_SIGNS).forEach(function(k){ var im = new Image(); im.src = 'market_icons/' + DOOR_SIGNS[k] + '.png'; SIGN_IM[k] = im; });
+var DOOR_SIGNS = {hall:'men', bar:'w_bottles'}, SIGN_IM = {}, SIGN_AT = .58;
+Object.keys(DOOR_SIGNS).forEach(function(k){ if(DOOR_SIGNS[k] === 'men') return; var im = new Image(); im.src = 'market_icons/' + DOOR_SIGNS[k] + '.png'; SIGN_IM[k] = im; });
+/* THE HALL'S SIGN IS ITS MEN (WORLD 26 12/5, ask row 872, EYES FIVE 3(c): 'the hall's pistol now reads as a gun shop': the pistol hung
+   in all thirteen towns, six with no gun shop, beside COOK EIGHT's rifle over the real one). Now the hall's plate shows three men
+   standing in a row, cut from the men at its post (their own rig stills, the town's crowd when the post is thin), in the plate's bone
+   as one silhouette each: men waiting for work, never a gun. Built once a town and a hand of men; the plate, its flicker and its tap are
+   drawSigns' as before. draft:true (DIRECTION's to golden) */
+var MEN_SIGN = {key:null, cv:null};
+function menSignLooks(){ var L = postMen().map(function(r){ return r.look; }); if(L.length < 3) folkList().forEach(function(p){ if(L.length < 3 && p.crowd && p.look && L.indexOf(p.look) < 0) L.push(p.look); }); return L.slice(0, 3); }
+function menSign(){
+  var B = window.BohemiaRigBodies; if(!B || !B.standing || !VAR) return null;
+  var L = menSignLooks(), E = L.map(function(l){ return B.standing(l, 'S'); }), got = E.filter(function(e){ return e && e.im; }).length; if(!got) return null;
+  var key = (S.place && S.place.name) + ':' + L.join(',') + ':' + got; if(MEN_SIGN.key === key && MEN_SIGN.cv) return MEN_SIGN.cv;
+  if(MEN_SIGN.cv){ MEN_SIGN.cv.width = 0; MEN_SIGN.cv.height = 0; }   /* the last town's plate, let go */
+  var W = 150, H = 120, cv = document.createElement('canvas'); cv.width = W; cv.height = H; var x = cv.getContext('2d'), t = document.createElement('canvas'), tx = t.getContext('2d');
+  [0, 2, 1].forEach(function(i){ var e = E[i]; if(!e || !e.im) return;   /* the two at the sides first, the middle man in front */
+    var fh = (i === 1 ? .96 : .82) * H, k = fh / (B.FIG_H || 108), w = e.im.naturalWidth * k, h = e.im.naturalHeight * k, cx0 = W * [.27, .5, .73][i], foot = (e.foot || e.im.naturalHeight) * k;
+    t.width = Math.ceil(w); t.height = Math.ceil(h); tx.imageSmoothingEnabled = true; tx.drawImage(e.im, 0, 0, w, h);
+    tx.globalCompositeOperation = 'source-in'; tx.fillStyle = i === 1 ? 'rgb(236,220,178)' : 'rgb(196,180,140)'; tx.fillRect(0, 0, t.width, t.height); tx.globalCompositeOperation = 'source-over';
+    x.drawImage(t, Math.round(cx0 - (e.mid || e.im.naturalWidth / 2) * k), Math.round(H - 2 - foot)); });
+  t.width = 0; t.height = 0;
+  MEN_SIGN.key = key; MEN_SIGN.cv = cv; return cv;
+}
+function signIm(k){ if(DOOR_SIGNS[k] === 'men') return menSign(); var im = SIGN_IM[k]; return im && im.complete && im.naturalWidth ? im : null; }
 function signRect(k){   /* in picture pixels: a plate over the door, the upper part of the front */
   var b = VAR && VAR.boxes[k]; if(!b || ORDER.indexOf(k) < 0) return null;
   var ck = k + ':' + Math.round(personH()) + (VAR.comp ? ':' + (folkList(), VAR.folkKey || '') : ''); if(VAR.signs && VAR.signs[ck]) return VAR.signs[ck];
@@ -4396,7 +4452,7 @@ function drawSigns(s, poles){
   if(!VAR || view.noSigns) return;
   var bt = (performance.now() - t0) / 500, six = Math.floor(bt * 4);
   Object.keys(DOOR_SIGNS).forEach(function(k, i){
-    var r = signRect(k), im = SIGN_IM[k]; if(!r || !im.complete || !im.naturalWidth) return;
+    var r = signRect(k), im = signIm(k); if(!r || !im) return;
     var x = view.ox + r[0]*s, y = view.oy + r[1]*s, w = (r[2]-r[0])*s, h = (r[3]-r[1])*s;
     var drop = ((Math.imul(six + 1, 2654435761) ^ (i * 97)) >>> 0) % 23 === 0;   /* one sixteenth in about 23 the tube drops out */
     var lit = drop ? .3 : .82 + .18*Math.max(0, Math.sin(bt*Math.PI));
@@ -4404,7 +4460,7 @@ function drawSigns(s, poles){
     cx.save();
     cx.fillStyle = 'rgba(10,8,6,.86)'; cx.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h));
     cx.strokeStyle = 'rgba(200,170,110,' + (.35 + .3*lit) + ')'; cx.lineWidth = Math.max(1, s*3); cx.strokeRect(Math.round(x)+.5, Math.round(y)+.5, Math.round(w)-1, Math.round(h)-1);
-    var f = Math.min(w*.8/im.naturalWidth, h*.8/im.naturalHeight), iw = im.naturalWidth*f, ih = im.naturalHeight*f;
+    var nw = im.naturalWidth || im.width, nh = im.naturalHeight || im.height, f = Math.min(w*.8/nw, h*.8/nh), iw = nw*f, ih = nh*f;
     cx.globalAlpha = lit; cx.imageSmoothingEnabled = true;
     cx.drawImage(im, Math.round(x + (w-iw)/2), Math.round(y + (h-ih)/2), Math.round(iw), Math.round(ih));
     cx.globalCompositeOperation = 'lighter'; cx.globalAlpha = lit*.25; cx.drawImage(im, Math.round(x + (w-iw)/2), Math.round(y + (h-ih)/2), Math.round(iw), Math.round(ih));   /* the tube's own light */
@@ -5302,7 +5358,9 @@ function townLetGo(){
   if(!OLD && window.BohemiaSheets){ BohemiaSheets.releaseAll(HIRE_IMS); BohemiaSheets.release(LEAD.im); if(BohemiaSheets.isPacked(LEAD.dusk)) BohemiaSheets.release(LEAD.dusk); }   /* __THE_SHEET_SHIPS_ONCE__: the fight sheets are handles (their atlas, or the dusk's) */
   if(!OLD){ IDLE_DUSK = {}; cv.width = 0; cv.height = 0; }   /* its own glass too: 10 MB at the phone's pixels, held under every fight (laid again when it shows, loop) */
   if(!OLD){ HIRE.figs.forEach(function(e){ e.c.width = 0; e.c.height = 0; });   /* PLUMBER 15: the men's cards, freed (a card is never laid again) */
-    for(var sk in SHUT_PIC){ if(LG) LG.canvas(SHUT_PIC[sk].cv); } SHUT_PIC = {}; }   /* PLUMBER 15: the shut shops' pictures (a cache by size and light that grew town by town: 13, 4.8 MB on the map), drawn again when a shut shop shows */
+    for(var sk in SHUT_PIC){ if(LG) LG.canvas(SHUT_PIC[sk].cv); } SHUT_PIC = {};
+    if(MEN_SIGN.cv && LG) LG.canvas(MEN_SIGN.cv); MEN_SIGN = {key:null, cv:null};   /* WORLD 26: the hall's plate of men, made again in the next town */
+    for(var da in DEAD.ims){ if(LG) LG.picture(DEAD.ims[da]); } DEAD.ims = {}; }   /* WORLD 26: the shut shops' undressed fronts, asked again in the next town */   /* PLUMBER 15: the shut shops' pictures (a cache by size and light that grew town by town: 13, 4.8 MB on the map), drawn again when a shut shop shows */
   HIRE_IMS = {}; HIRE.figs = [];
   TOWN_IMS = {};   /* __THE_TOWNS_WIRED_TALL_AND_WIDE__: the other shape's pictures (the one on screen stays in PIC) */
   LEAD.im = null; LEAD.dusk = null;   /* __THE_WALK_UP__: his sheet too */
@@ -6832,15 +6890,8 @@ function openB(k, line){
     });
     }   /* __THE_CLINIC_HALVES_BOTH__: the old list's end */
   }
-  else if(k==='train'){
-    var vets = (S.veterans||[]).length;
-    body.appendChild(speak(k, line || (vets ? 'Past level eleven you can trade one mastery for another. Batteries and a few days.'
-      : 'Nobody in your crew is past level eleven yet. Then we talk.')));
-    acts.appendChild(act('Swap a veteran\'s mastery', '1 battery', function(){
-      P.debit(S.purse,'electricity',1,'yard:swap',S.place.name,S.day);
-      post('train',{who:S.veterans[0]}); shelf(); openB('train','Done. Three days on the yard and it sticks.');
-    }, !vets || bats()<1));
-  }
+  else if(k==='train' && window.BohemiaTownYard){ BohemiaTownYard.sheet(TOWN_YARD, body, acts, line); }   /* WORLD 26 (ask row 871): Battle Brothers' training hall, three lessons (slices/bohemia_town_yard.js); the old 'swap a mastery' read a list the map never handed */
+  else if(k==='dogs' && window.BohemiaDogStall){ BohemiaDogStall.kennel(DOG_STALL, body, acts, line); }   /* WORLD 26 (ask row 871): THE KENNEL sells its war dogs (slices/bohemia_dog_stall.js kennel) */
   else if(k==='build'){ return buildSheet(body, acts, line); }   /* __BUILD_ON_THE_SCREEN__ */
   else if(k==='lot'){
     var l = left();

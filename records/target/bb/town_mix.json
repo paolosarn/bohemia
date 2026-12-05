@@ -23,7 +23,7 @@
   "_fletcher": "Battle Brothers' fletcher sells the bows and the arrows; ours has no bow shop, the gun shop sells the ranged weapons and their rounds, so a fletcher is the gun shop",
   "_temple": "Battle Brothers' temple heals a man's injuries for money; ours is the doctor (the clinic)",
   "_taxidermist": "Battle Brothers' taxidermist makes gear from beast parts; ours has no such shop yet (null), so the slot it takes is lost, as a slot is",
-  "_dogs_training": "rolled and kept, NOT YET OPENED: no town picture has a kennel or a training yard to walk into, and a dog cannot be carried until the stash and the crew screen have the belt (ARMORY 3's hounds.json, slot 'belt'); the day one exists the town opens it with no change here"
+  "_dogs_training": "OPENED (WORLD 26 12/5, ask row 871, rule 503(c)): a town opens its kennel ('dogs') or its yard ('training') where it has the shop AND its picture draws the door (stations.pictured below); a place that rolled one with no door drawn yet keeps it on its shelf's reading (the kennel's dogs) and opens it the day COOK draws it (add the town to stations.pictured; gates/the_kennel_and_the_yard_open_gate.js binds that list to the pictures)"
  },
  "stations": {
   "_why": "what a town's screen opens for each shop: a camp has one stall for weapons and armour both (Battle Brothers' shape, the screen's ARMSBOX), a town and a fortress a gun shop and an armour shop",
@@ -64,7 +64,25 @@
    "build",
    "arena"
   ],
-  "_never": "the recruits (the hall), the market (the stall), the job board, the scavenge lot, building and the Mob's pit are in every place, as Battle Brothers' recruits and marketplace are (100%)"
+  "_never": "the recruits (the hall), the market (the stall), the job board, the scavenge lot, building and the Mob's pit are in every place, as Battle Brothers' recruits and marketplace are (100%)",
+  "pictured": {
+   "_why": "WORLD 26 12/5 (ask row 871, EYES FIVE 3(a): 'the kennel and the yard are drawn and cannot be opened'): the stations a town opens only where its picture draws the door: the town screen's door for 'dogs' (THE KENNEL) and 'train' (THE YARD), the shop each needs, and the towns whose pictures have it (COOK EIGHT 12/4zzk, slices/settlement_ground_towns/settlement_ground.json boxes 'dogs' and 'train', every shape). Added to a town's open stations after the no-two-alike pick, so the shops' roll is byte for byte what it was (the key stays the six rolled stations). A town that rolled the shop with no door drawn (the Cartel's, the Mob's and the Network's training halls: no room upright, COOK EIGHT's NEXT (1)) keeps no door and his map names none",
+   "dogs": {
+    "shop": "dogs",
+    "towns": [
+     "Anarchists",
+     "Homeless",
+     "Trades"
+    ]
+   },
+   "train": {
+    "shop": "training",
+    "towns": [
+     "Caravans",
+     "Remnants"
+    ]
+   }
+  }
  },
  "size_of_tier": {
   "camp": "small",
@@ -91,7 +109,11 @@
   },
   "Caravans": {
    "kind": "steppe_village",
-   "why": "neutral trade on the desert roads: a trading post has the comforts (Battle Brothers' steppe village: the bar, the doctor, the barber)"
+   "why": "neutral trade on the desert roads: a trading post has the comforts (Battle Brothers' steppe village: the bar, the doctor, the barber)",
+   "always": [
+    "training"
+   ],
+   "always_why": "the caravan guards drill in the yard COOK EIGHT drew (12/4zzk). Battle Brothers' training hall stands only in large places (97% of large forts, 10% of a large steppe village), and Caravans is large; the drawn yard makes it the place's own, as the Church keeps its doctor. WORLD 26 12/5, ask row 871"
   },
   "Reds": {
    "kind": "mining_village",
@@ -103,7 +125,11 @@
   },
   "Anarchists": {
    "kind": "steppe_village",
-   "why": "culture, no territory to hold: a village of the dry ground"
+   "why": "culture, no territory to hold: a village of the dry ground",
+   "always": [
+    "dogs"
+   ],
+   "always_why": "the dog man of the free town (a medium place, Battle Brothers' size for a kennel). Battle Brothers keeps a kennel only in a small or a medium place (its small and medium forts, a third of the time, and every world has at least one: 'Kennels == 0 forces kennel', records/BOHEMIA_BATTLE_BROTHERS_THE_TOWN_MIX_12_1_26.md s4 and caveat 1); this valley has no small or medium fort, so no kennel ever rolled (CAMP FIVE 12/4: 0 of 2,000 games). COOK EIGHT drew one here, dogs in their runs (12/4zzk): a place with dogs in its runs keeps a kennel, as the Church keeps its doctor. WORLD 26 12/5, ask row 871"
   },
   "Church": {
    "kind": "farming_village",
@@ -127,11 +153,19 @@
   },
   "Homeless": {
    "kind": "swamp_village",
-   "why": "the flood tunnels under the wash (the real Las Vegas storm drains): Battle Brothers' swamp is the wet low ground"
+   "why": "the flood tunnels under the wash (the real Las Vegas storm drains): Battle Brothers' swamp is the wet low ground",
+   "always": [
+    "dogs"
+   ],
+   "always_why": "the tunnel dogs that guard the drains (a small place, Battle Brothers' size for a kennel). Battle Brothers keeps a kennel only in a small or a medium place (its small and medium forts, a third of the time, and every world has at least one: 'Kennels == 0 forces kennel', records/BOHEMIA_BATTLE_BROTHERS_THE_TOWN_MIX_12_1_26.md s4 and caveat 1); this valley has no small or medium fort, so no kennel ever rolled (CAMP FIVE 12/4: 0 of 2,000 games). COOK EIGHT drew one here, dogs in their runs (12/4zzk): a place with dogs in its runs keeps a kennel, as the Church keeps its doctor. WORLD 26 12/5, ask row 871"
   },
   "Trades": {
    "kind": "snow_village",
-   "why": "the skilled-worker guild: the snow village is the small one that makes gear (an armourer or a gun maker)"
+   "why": "the skilled-worker guild: the snow village is the small one that makes gear (an armourer or a gun maker)",
+   "always": [
+    "dogs"
+   ],
+   "always_why": "the guild breeds and trains working dogs (a small place, Battle Brothers' size for a kennel). Battle Brothers keeps a kennel only in a small or a medium place (its small and medium forts, a third of the time, and every world has at least one: 'Kennels == 0 forces kennel', records/BOHEMIA_BATTLE_BROTHERS_THE_TOWN_MIX_12_1_26.md s4 and caveat 1); this valley has no small or medium fort, so no kennel ever rolled (CAMP FIVE 12/4: 0 of 2,000 games). COOK EIGHT drew one here, dogs in their runs (12/4zzk): a place with dogs in its runs keeps a kennel, as the Church keeps its doctor. WORLD 26 12/5, ask row 871"
   }
  },
  "files": {

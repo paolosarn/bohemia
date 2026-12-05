@@ -65,7 +65,7 @@ function statics() {
   const sh = M.shopsOf(F, ['armorer', 'weaponsmith', 'tavern', 'training', 'temple'], false), shc = M.shopsOf(F, ['armorer', 'weaponsmith', 'tavern', 'training'], true);
   ok('M3 the slots: four buildings inland (the fifth, a temple, dropped: ' + !sh.clinic + '), three on the coast (the fourth, training, dropped: ' + !shc.training + ')', !sh.clinic && sh.training && !shc.training && shc.bar);
   const t1 = M.shopsOf(F, ['fletcher', 'temple', 'taxidermist', 'kennel'], false), st = M.stations(F, 'camp', { smith: 1, armourer: 1, bar: 1, dogs: 1, training: 1 });
-  ok('M4 the translation: a fletcher is the gun shop (' + !!t1.smith + '), a temple the doctor (' + !!t1.clinic + '), a taxidermist nothing (' + Object.keys(t1).join(',') + '); a camp opens ' + st.join(',') + ' (one stall for guns and armour; dogs and training opened by no town yet)',
+  ok('M4 the translation: a fletcher is the gun shop (' + !!t1.smith + '), a temple the doctor (' + !!t1.clinic + '), a taxidermist nothing (' + Object.keys(t1).join(',') + '); a camp opens ' + st.join(',') + ' (one stall for guns and armour; the kennel and the yard open only where a picture draws them, stations.pictured, WORLD 26)',
      t1.smith && t1.clinic && Object.keys(t1).length === 3 && t1.dogs && st.join(',') === 'arms,bar');
   let dups = 0, games = 400, retried = 0, rolled = 0; const gear = { f: 0, fn: 0 }, camp = { s: 0, n: 0 }, doc = { ok: 0, n: 0 };
   for (let g = 0; g < games; g++) { const R = M.roll(F, PLACES, 1000 + g * 37), seen = {};
@@ -104,7 +104,7 @@ async function pageRun() {
         const before = BohemiaHisMap.shopsAt(b.x | 0, b.y | 0);
         loopOpenTown({ name: nm, x: b.x | 0, y: b.y | 0, tier: mapTierOf(nm) }); const W = LOOP.frame.contentWindow;
         for (let i = 0; i < 80; i++) { await new Promise(r => setTimeout(r, 250)); if (W.__TOWN_MIX_HERE && W.__TOWN_MIX_HERE.place === nm) break; }
-        const h = W.__TOWN_MIX_HERE || {}, rolled = townMixOpen(nm) || [], RL = ['arms', 'smith', 'armourer', 'bar', 'barber', 'clinic'];
+        const h = W.__TOWN_MIX_HERE || {}, rolled = townMixOpen(nm) || [], RL = ['arms', 'smith', 'armourer', 'bar', 'barber', 'clinic', 'dogs', 'train'];   /* RE-AIMED 12/5 (WORLD 26, ask row 871): the kennel and the yard are rolled doors too, where a picture draws them (town_mix.json stations.pictured) */
         const order = (h.order || []), shops = order.filter(k => RL.indexOf(k) >= 0), notRolled = RL.filter(k => rolled.indexOf(k) < 0), boxesGone = notRolled.every(k => (h.boxes || []).indexOf(k) < 0), boarded = (h.boarded || []).slice().sort().join();
         const after = BohemiaHisMap.shopsAt(b.x | 0, b.y | 0);
         BohemiaHisMap.menu([b.x | 0, b.y | 0], 200, 300); const el = document.querySelector('#hismapmenu [data-k="shops"]'), line = el ? el.textContent : null; BohemiaHisMap.close();

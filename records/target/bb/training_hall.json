@@ -1,0 +1,56 @@
+{
+ "_about": "A TOWN'S YARD IS BATTLE BROTHERS' TRAINING HALL (WORLD 26, 12/5/26; ask row 871, EYES FIVE 3(a): 'the kennel and the yard are drawn and cannot be opened'; VAMILY rules 499(h) Battle Brothers first, 503(c) each shop worth the trip, 495(b) content in data files). The yard's keeper teaches a man for batteries; what he learns in his next fights counts for more. Read by slices/bohemia_town_yard.js; the lesson is kept where his place's own TRAINING YARD keeps it (engine/bohemia_home.js train, the store 'bohemia.home.trained.v1'), and the crew screen's after-fight count pays it out (BOHEMIA_ROSTER_SCREEN, BohemiaHome.trained). One lesson at a time, as Battle Brothers (one training bonus at a time).",
+ "draft": true,
+ "source": "reference/library/grok/wiki/CORE_WIKITEXT.md 'Training Hall': 'Veterans here help train your mercenaries in exchange for money, giving them a boost in experience gain over a few battles. Training price is mainly influenced by level of the trainee, increasing proportionally with added levels (e.g. Veteran's Lessons costs 253G for a L1 recruit and 1106G for a L10 fighter)'; the table: Sparring Fight +50% next battle, Veteran's Lessons +35% next 3 battles, Rigorous Schooling +20% next 5 battles. Also GROK_21_WIKI_ROUND_01_2026_09_30.md.",
+ "crowns_per_battery": 10,
+ "course_crowns": {
+  "l1": 253,
+  "l10": 1106,
+  "_why": "Battle Brothers' own two prices for Veteran's Lessons; 'increasing proportionally with added levels': a straight line through them, 94.8 crowns a level"
+ },
+ "lessons": [
+  {
+   "id": "bout",
+   "name": "ONE BOUT",
+   "bb": "Sparring Fight",
+   "mult": 1.5,
+   "fights": 1,
+   "of_course": 0.476,
+   "line": "One bout with my best. His next fight teaches him half again.",
+   "draft": true
+  },
+  {
+   "id": "course",
+   "name": "THE COURSE",
+   "bb": "Veteran's Lessons",
+   "mult": 1.35,
+   "fights": 3,
+   "of_course": 1,
+   "line": "A week with my veterans. His next three fights teach him a third more.",
+   "draft": true
+  },
+  {
+   "id": "drill",
+   "name": "THE LONG DRILL",
+   "bb": "Rigorous Schooling",
+   "mult": 1.2,
+   "fights": 5,
+   "of_course": 0.952,
+   "line": "The long drill. His next five fights each teach him a fifth more.",
+   "draft": true
+  }
+ ],
+ "_of_course": "the wiki gives Veteran's Lessons' price only: the other two are priced by the experience they add against it (+50% for 1 fight = 0.5 of a fight's learning, +35% for 3 = 1.05, +20% for 5 = 1.0), ours until Battle Brothers' own two prices are read (a Grok ask); TUNING's to change",
+ "town_price": "times the town's own price multiplier (engine/bohemia_stall_prices.js townMult: its size, its working places beside it, the standing), as Battle Brothers prices every building by its settlement; never under one battery",
+ "words": {
+  "keeper": "My veterans teach yours. You pay by the man, by how far along he is.",
+  "keeper_none": "Bring me your men and my veterans teach them.",
+  "pick": "{lesson} for {man}: {price}. {line} Tap again to pay.",
+  "done": "Paid. {whose} next {fights} {counts} for more.",
+  "busy": "{whose} lessons run {left} more.",
+  "short": "That is {price}. You have {have}.",
+  "trained_row": "TRAINING, {left} TO GO",
+  "level_row": "LEVEL {level}",
+  "draft": true
+ }
+}

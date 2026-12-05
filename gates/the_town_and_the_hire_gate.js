@@ -103,7 +103,7 @@ const srv = http.createServer((rq, rs) => {
         return { k, icon: g.icon, x: r.left + v.ox + cxp * v.s, y: r.top + v.oy + cyp * v.s, w: (g.r[2] - g.r[0]) * v.s, under }; }, k);
       if (!sg) { unseen.push(t + ':' + k + ' no sign'); continue; }
       signs.push(t + ':' + k + '=' + sg.icon);
-      if (!swapped[sg.icon]) unseen.push(t + ':' + k + ' ' + sg.icon + ' not a rig render');
+      if (!swapped[sg.icon] && sg.icon !== 'men') unseen.push(t + ':' + k + ' ' + sg.icon + ' not a rig render');   /* RE-AIMED 12/5 (WORLD 26, ask row 872, EYES FIVE 3(c): the post's pistol read as a gun shop in six towns with none): the post's sign is its own men's rig stills ('men'), the bar's still COOK's bottle */
       if (sg.under.length) covered.push(t + ':' + k + ' ' + sg.under.join(','));
       const px = await p.evaluate(sg => { const c = document.getElementById('cv'), x = c.getContext('2d'), cr = c.getBoundingClientRect(), dpr = c.width / c.clientWidth, h = Math.max(4, Math.round(sg.w * .3 * dpr));
         const d = x.getImageData(Math.round((sg.x - cr.left) * dpr) - h, Math.round((sg.y - cr.top) * dpr) - h, h * 2, h * 2).data, seen = new Set(); for (let i = 0; i < d.length; i += 4) seen.add((d[i] >> 3) + ',' + (d[i + 1] >> 3) + ',' + (d[i + 2] >> 3)); return seen.size; }, sg);
@@ -115,7 +115,7 @@ const srv = http.createServer((rq, rs) => {
       await p.waitForFunction(() => Math.abs(BohemiaSettlement.lead().lift || 0) < 0.5, null, { timeout: 2000 }).catch(() => {});   /* RE-AIMED 10/26: the fitted town eases back down from over the sheet first */
     }
   }
-  ok('H4 THE DOORS NAME THEMSELVES IN PICTURES: the post a pistol, the bar a bottle, COOK\'s 3D renders, drawn at a camp, a town and a fortress', signs.length === 6 && unseen.length === 0 && signs.every(x => /hall=w_pistol|bar=w_bottles/.test(x)), signs.join(' ') + (unseen.length ? ', red ' + unseen.join(' | ') : ''));
+  ok('H4 THE DOORS NAME THEMSELVES IN PICTURES: the post its men standing in a row, the bar a bottle, 3D renders, drawn at a camp, a town and a fortress', signs.length === 6 && unseen.length === 0 && signs.every(x => /hall=men|bar=w_bottles/.test(x)), signs.join(' ') + (unseen.length ? ', red ' + unseen.join(' | ') : ''));
   const SETTLE = fs.readFileSync(path.join(ROOT, 'slices/BOHEMIA_SETTLEMENT_SCREEN.html'), 'utf8'), dp = SETTLE.indexOf('try{ drawPeople(s); }catch(e){}'), ds = SETTLE.indexOf('try{ drawSigns(s); }catch(e){}');
   ok('  nobody stands in front of a sign: it is drawn after every person (a man behind it is behind it)', dp > 0 && ds > dp, 'people at ' + dp + ', signs at ' + ds + (covered.length ? '; behind a sign: ' + covered.join(' | ') : ''));
   ok('  one tap on the sign opens the door: the hiring and a drink, one tap each (the stranger\'s 12 taps never found them)', taps.length === 6 && taps.every(x => !/opened/.test(x)), taps.join(' '));

@@ -99,9 +99,19 @@
       return false;
     }
     if (!place(0)) { taken = {}; list.forEach(function (L, n) { var c = L.ch.filter(function (x) { return !taken[x.key]; })[0] || L.ch[0]; taken[c.key] = 1; pick[n] = c; }); }
-    var out = {}; list.forEach(function (L, n) { var e = pick[n]; out[L.p.name] = { tier: e.tier, size: e.size, kind: e.kind, twin: e.twin, bb: e.bb, shops: e.shops, open: e.open, tries: e.tries, coastal: e.coastal, posts: posts(F, e.twin, seed, L.p.name), attached: attached(F, e.twin, seed, L.p.name) }; });
+    var out = {}; list.forEach(function (L, n) { var e = pick[n]; out[L.p.name] = { tier: e.tier, size: e.size, kind: e.kind, twin: e.twin, bb: e.bb, shops: e.shops, open: pictured(F, L.p.name, e.shops, e.open), tries: e.tries, coastal: e.coastal, posts: posts(F, e.twin, seed, L.p.name), attached: attached(F, e.twin, seed, L.p.name) }; });
     var ordered = {}; (places || []).forEach(function (p) { if (out[p.name]) ordered[p.name] = out[p.name]; });   /* in the places' own order */
     return ordered;
+  }
+  /* THE KENNEL AND THE YARD OPEN (WORLD 26 12/5, ask row 871, rules 503(c), 499(h)): the stations a town opens only where its picture
+     draws the door (town_mix.json stations.pictured: 'dogs' THE KENNEL, 'train' THE YARD), added after the no-two-alike pick so the
+     shops' roll never moves (its key is the six rolled stations). A town with the shop and no door drawn keeps the shop (the shelf's
+     reading) and opens no door; the town screen and his map read the same list. */
+  function pictured(F, name, shops, open) {
+    var P = (F && F.stations && F.stations.pictured) || {}, out = (open || []).slice();
+    Object.keys(P).forEach(function (k) { var e = P[k]; if (k.charAt(0) === '_' || !e || !e.shop) return;
+      if (shops && shops[e.shop] && (e.towns || []).indexOf(name) >= 0 && out.indexOf(k) < 0) out.push(k); });
+    return out;
   }
   /* THE PLACES BESIDE A TOWN (WORLD 24 12/4, WORLD 22's NEXT (1); rules 503, 504(a), 499(h), 495(b)). Battle Brothers builds small
      places outside a settlement (its attached locations: a watchtower, a smelter, a pig farm), up to its file's cap, and every one that
@@ -141,11 +151,11 @@
     return (list || []).map(function (a) { var id = a && a.id != null ? a.id : a; return W[id] || String(id).replace(/_/g, ' '); });
   }
   /* his words for what a place has, in the town screen's order (the map's memory, his map's held finger) */
-  var WORDS = { arms: 'GUNS AND ARMOUR', smith: 'GUNS', armourer: 'ARMOUR', bar: 'BAR', barber: 'BARBER', clinic: 'DOCTOR' };   /* draft:true */
+  var WORDS = { arms: 'GUNS AND ARMOUR', smith: 'GUNS', armourer: 'ARMOUR', bar: 'BAR', barber: 'BARBER', clinic: 'DOCTOR', dogs: 'KENNEL', train: 'YARD' };   /* draft:true */
   function words(open) { return (open || []).map(function (k) { return WORDS[k] || String(k).toUpperCase(); }); }
 
   var API = { roll: roll, build: build, shopsOf: shopsOf, stations: stations, twinOf: twinOf, variety: variety, words: words, WORDS: WORDS, hashStr: hashStr, posts: posts,
-    attached: attached, attachedWords: attachedWords };
+    attached: attached, attachedWords: attachedWords, pictured: pictured };
   if (HASREQ) module.exports = API;
   root.BohemiaTownMix = API;
 })(typeof window !== 'undefined' ? window : (typeof globalThis !== 'undefined' ? globalThis : this));
