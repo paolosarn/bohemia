@@ -27,6 +27,12 @@
          plus a little, which only comes down).
      D2  the reading still describes the demo: under 1 MB of it names files that are
          gone from the disk (a renamed door means --measure again).
+         (PLUMBER 14 C 12/5) D1 also follows every <script src> the door's pages name
+         (the demo, the city page): a NEW script before NEW GAME is counted with no browser.
+     D3  THE ALPHA'S DOOR (the one link he plays; its door is the picks and BEGIN with no
+         save): a fresh reading, re-read from the disk the same way, under the same line.
+     S2  THE SITE'S FOLDERS have a dated snapshot (site.folders): the gate prints every folder
+         that grew past a megabyte since it, so the lane that grew it is named the day it ships.
      P1  PLANTED: a door with a 20 MB picture in it is red on D1; the real door with
          the same planted reader is green. A site over its line is red on S1.
    ========================================================================== */
@@ -85,12 +91,29 @@ ok('D0 THE DOOR has a reading and it is fresh (' + (M ? M.on + ', ' + M.runs + '
    !!(M && W.door.files && W.door.files.length && age !== null && age <= W.door.stale_days),
    'node tools/bohemia_the_weight.js --measure (the demo opened fresh three times at 4x CPU, about 3 minutes) writes it');
 const D = T.door(W.door.files);
-ok('D1 THE DOOR is ' + f1(D.mb) + ' MB on the wire in ' + D.rows.length + ' files before NEW GAME, under its line of ' + f1(DOOR_LINE)
+ok('D1 THE DOOR is ' + f1(D.mb) + ' MB on the wire in ' + D.rows.length + ' files before NEW GAME' + (D.added.length ? ' (' + D.added.length + ' scripts its pages name that the reading did not)' : '') + ', under its line of ' + f1(DOOR_LINE)
    + ' MB (' + (DOOR_LINE > W.door.red_mb ? 'the ratchet while the door is over its line; ' : '') + 'rule 512: line ' + W.door.red_mb + ', budget ' + W.door.budget_mb + ')', doorOk(D),
    'The biggest: ' + D.rows.slice(0, 5).map(r => Math.round(r.bytes / 1024) + ' KB ' + r.url).join(', ')
    + '. Load it after NEW GAME, or make it smaller; the first download is how fast a stranger plays (rule 512(a)).');
 ok('D2 the reading still describes the demo (' + D.gone.length + ' of its files gone from the disk, ' + f1(D.goneMb) + ' MB; at most 1 MB)',
    D.goneMb <= 1, 'gone: ' + D.gone.slice(0, 4).join(', ') + '. The demo changed under the reading: node tools/bohemia_the_weight.js --measure');
+
+/* ---- D3: THE ALPHA'S DOOR (PLUMBER 14 C 12/5) ------------------------------ */
+const AL = W.door.alpha, AM = AL && AL.measured;
+const aAge = AM && AM.on ? Math.round((Date.parse(head) - Date.parse(AM.on)) / 86400000) : null;
+const DA = AL && AL.files ? T.door(AL.files, null, ['slices/' + (AL.page || 'BOHEMIA_ALPHA_0_9.html'), 'slices/BOHEMIA_CITY_WORLD.html']) : null;
+ok('D3 THE ALPHA\'S DOOR (the link he plays, ' + (AM ? AM.door || '?' : '?') + ') is ' + (DA ? f1(DA.mb) : '?') + ' MB on the wire before BEGIN lights, under the same line of '
+   + f1(DOOR_LINE) + ' MB (' + (AM ? 'read ' + AM.on + ', median ' + AM.mb + ' MB of ' + AM.runs + ', ' + aAge + ' days old' : 'never read') + ')',
+   !!(DA && AM && aAge !== null && aAge <= W.door.stale_days && doorOk(DA) && DA.goneMb <= 1),
+   'node tools/bohemia_the_weight.js --measure reads the alpha after the demo (--alpha-only for just it)');
+
+/* ---- S2: what grew ----------------------------------------------------- */
+const SF = W.site.folders;
+if (SF && SF.mb) {
+  const grew = Object.entries(S.folders).map(([k, v]) => [k, v / 1048576 - (SF.mb[k] || 0)]).filter(e => e[1] >= 1).sort((x, y) => y[1] - x[1]);
+  ok('S2 THE SITE\'S FOLDERS against their snapshot (' + SF.on + ', ' + SF.sha + ', ' + f1(SF.total) + ' MB): ' + (grew.length ? grew.length + ' grew past 1 MB: '
+     + grew.slice(0, 6).map(e => '+' + f1(e[1]) + ' ' + e[0]).join(', ') : 'nothing grew past 1 MB') + '; the site ' + (S.mb >= SF.total ? '+' : '') + f1(S.mb - SF.total) + ' MB', true);
+} else ok('S2 THE SITE\'S FOLDERS have a snapshot (node tools/bohemia_the_weight.js --snapshot)', false);
 
 /* ---- P1: planted --------------------------------------------------------- */
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'weight-'));
@@ -107,7 +130,7 @@ try {
 
 if (D.mb > W.door.budget_mb) console.log('  OVER THE DOOR is ' + f1(D.mb - W.door.budget_mb) + ' MB over rule 512\'s ' + W.door.budget_mb + ' MB budget (held by the ratchet; PLUMBER\'s to cut, the record names how)');
 console.log('\n  THE WEIGHT: the site ' + f1(S.mb) + ' / line ' + W.site.red_mb + ' / cap ' + W.site.cap_mb + ' MB | the door '
-  + f1(D.mb) + ' / line ' + f1(DOOR_LINE) + ' / budget ' + W.door.budget_mb + ' MB | memory: PLUMBER THIRTEEN, target '
+  + f1(D.mb) + ' (the alpha\'s ' + (DA ? f1(DA.mb) : '?') + ') / line ' + f1(DOOR_LINE) + ' / budget ' + W.door.budget_mb + ' MB | memory: PLUMBER THIRTEEN, target '
   + ((W.memory && W.memory.target_mb) || '?') + ' MB');
 console.log('\n=== THE WEIGHT: ' + pass + ' passed, ' + fail + ' failed ===');
 process.exit(fail ? 1 : 0);

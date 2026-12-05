@@ -23,12 +23,20 @@
   'use strict';
   if (typeof om === 'undefined' || typeof iso !== 'function') return;
   var PP = window.BohemiaPlacePieces = { man: null, pics: null, img: {}, on: true, drew: 0, last: {}, err: null };
-  try {
+  /* __THE_PLACES_COME_AFTER_THE_DOOR__ (PLUMBER 14 C 12/5, VAMILY rule 512(c): the first download under 10 MB). MEASURED: the 40 pictures
+     (two frames of each of the 20 places) and their table, 448 KB, crossed the wire before NEW GAME lit, under a title that covers the map;
+     they are drawn only on the map at a near zoom, once he plays. NOW they are asked when NEW GAME lights (the top page's __afterDoor, as
+     the job stars and the phone board are), and at once where there is no door (the map opened on its own, a test) */
+  var go = function () {
     fetch('place_pieces/place_pieces.json').then(function (r) { return r.json(); }).then(function (j) {
       PP.man = j; PP.pics = (j && j.pictures) || {};
       Object.keys(PP.pics).forEach(function (k) { (PP.pics[k].frames || []).forEach(function (f) { var im = new Image(); im.src = 'place_pieces/' + String(f).replace(/[^\w.]/g, ''); PP.img[f] = im; }); });
       try { if (typeof render === 'function') render(); } catch (_e) {}
     }).catch(function (e) { PP.err = String(e && e.message || e); });
+  };
+  try {
+    var door = null; try { var tp = window.top; if (tp && tp !== window && typeof tp.__afterDoor === 'function') door = tp.__afterDoor(); } catch (_e) {}
+    if (door) door.then(go, go); else go();
   } catch (_e) {}
   PP.draw = function (ox, oy) {
     PP.drew = 0; PP.last = {}; PP.n = {}; PP.ms = 0; if (PP.region) { PP.region.drew = 0; PP.region.last = {}; }   /* (the region's are counted after the frame, in its own draw) */

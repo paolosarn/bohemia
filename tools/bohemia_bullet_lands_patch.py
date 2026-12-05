@@ -58,7 +58,13 @@ GLUE = r"""/* ---- __THE_BULLET_LANDS__: the glue (tools/bohemia_bullet_lands_pa
   var since = 0, iv = setInterval(function () {
     try {
       if (B.ready() || B.loading) { clearInterval(iv); return; }
-      if (typeof MUS !== 'undefined' && MUS.AC && MUS.AC.state === 'running') { since = since || Date.now(); if (Date.now() - since > 25000) { B.load(); clearInterval(iv); } }
+      if (typeof MUS !== 'undefined' && MUS.AC && MUS.AC.state === 'running') since = since || Date.now();
+      /* __AFTER_THE_DOOR__ (PLUMBER 14 C, 12/5, rule 512(c)): and never before NEW GAME lights. MEASURED: on a slow open (NEW GAME at
+         35 s, 4x CPU) the music's 25 s came first and these 1.4 MB (lands.mp3 816 KB, nine gun takes) crossed the wire before the
+         door. The 25 s still count from the music (a door that lights late loads them the moment it lights, as before it), so they
+         are in before a fight begins and never decoded at its start; a fight coming up still loads them at once */
+      if (window.__LOAD_READY === false) return;
+      if (since && Date.now() - since > 25000) { B.load(); clearInterval(iv); }
     } catch (_e) {}
   }, 1000);
 })();

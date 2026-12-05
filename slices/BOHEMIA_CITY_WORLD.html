@@ -27324,10 +27324,41 @@ function rigSheetCellCanvas(S, row, col){
 }
 try { window.rigSheetCellCanvas = rigSheetCellCanvas; } catch (_e) {}
 /* ==== /__THE_MAPS_PEOPLE_ARE_PACKED__ ==== */
+/* ==== __A_STRANGERS_DOOR_HOLDS_THE_PEOPLE__ (PLUMBER 14 C 12/5/26, VAMILY rule 512(c): the first download before NEW GAME lights under
+   10 MB; Paolo 12/4: 'doesn't need to be large bro... help helps people with cheap ass laptops'). MEASURED (the demo, fresh, 4x CPU, the
+   code as the deploy builds it, three readings): 9.0 to 9.2 MB crossed the wire before NEW GAME lit, and 1.67 MB of it was the map's three
+   people sheets (the cast's atlas 961 KB, the people's 472, his own 234), asked at boot under the title, where nobody sees the map, while
+   the map's final look already does not wait for people on a first play (__FIRST_PLAY_IS_LIGHT__, PLUMBER 6). NOW, on a phone with NO
+   SAVE (a stranger: there is nothing to CONTINUE onto the map) and while the first play is held, the three are asked the moment NEW GAME
+   lights (the top page's __afterDoor, PLUMBER 14's), so they come in while he reads the title and picks his crew, long before BEGIN. A
+   saved game keeps them at boot (CONTINUE may open on the map, rule 174(b)); a first play reached any other way (CONTINUE, the 120 s,
+   the gate's __FIRST_PLAY_OFF) asks them at once, so BEGIN never waits on a door that waits on BEGIN. The map's caravan truck (149 KB,
+   slices/bohemia_map_work.js mapCaravanSheet) waits on the same door. ==== */
+var MAP_DOOR = { open: false, asked: false, stranger: null, held: 0 };
+window.MAP_DOOR = MAP_DOOR;
+function mapStranger(){
+  if (MAP_DOOR.stranger !== null) return MAP_DOOR.stranger;
+  var any = false, DEAD = '{"bohemia":"DEAD"}';
+  try { ['bohemia_city_save.a', 'bohemia_city_save.b', 'bohemia_city_save'].forEach(function(k){ var v = localStorage.getItem(k); if (v != null && v !== DEAD) any = true; }); }
+  catch (_e) { any = true; }   /* a store that cannot be read: as before */
+  return (MAP_DOOR.stranger = !any);
+}
+function mapBehindTheDoor(){
+  if (MAP_DOOR.open) return false;
+  if (!MAP_DOOR.asked) {
+    MAP_DOOR.asked = true;
+    var door = null; try { var tp = window.top; if (tp && tp !== window && typeof tp.__afterDoor === 'function') door = tp.__afterDoor(); } catch (_e) {}
+    if (!door || !mapStranger()) { MAP_DOOR.open = true; return false; }
+    door.then(function(){ MAP_DOOR.open = true; MAP_DOOR.at = Math.round(performance.now()); try { rigAllReady(); } catch (_e) {} try { if (typeof mapCaravanSheet === 'function') mapCaravanSheet(); } catch (_e) {} });
+  }
+  return !MAP_DOOR.open;
+}
+/* ==== /__A_STRANGERS_DOOR_HOLDS_THE_PEOPLE__ ==== */
 function rigSheetLoad(S, name){
   S.__name = name;
   if (S.state) return;
   if (MAP_SHEETS_HELD.on) return;   /* __THE_MAP_LETS_ITS_SHEETS_GO_UNDER_THE_FIGHT__: none while a fight is over the map */
+  if (/^BOHEMIA_RIG_(CAST|PEOPLE|YOU)$/.test(name) && mapHeldForFirstPlay() && mapBehindTheDoor()) { MAP_DOOR.held++; return; }   /* __A_STRANGERS_DOOR_HOLDS_THE_PEOPLE__ */
   if (/^rig_mix\//.test(name) && mapHeldForFirstPlay() && !S.__again) return;   /* a sheet asked again after a fight was drawn before: never held back */   /* __FIRST_PLAY_IS_LIGHT__: asked again on the first draw after it */
   S.state = 1;
   try {

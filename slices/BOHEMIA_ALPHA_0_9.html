@@ -1592,7 +1592,7 @@ var BOH_FRONT_LOGO_B64 = "iVBORw0KGgoAAAANSUhEUgAAAZAAAACCCAIAAADntAm/AADrU0lEQV
        silent with every source check still green. The gate caught it.) -->
   <div id="standalonenote" style="display:none;position:absolute;left:14px;right:14px;bottom:34px;
        font:11px ui-monospace,monospace;color:#8d7c5e;letter-spacing:1px;line-height:1.5;text-align:center"></div>
-  <div id="buildstamp" style="position:absolute;bottom:10px;left:0;right:0;text-align:center;font:10px ui-monospace,monospace;color:#6a5a3e;letter-spacing:2px">BUILD 12/5q - A CARAVAN IS PEOPLE</div>
+  <div id="buildstamp" style="position:absolute;bottom:10px;left:0;right:0;text-align:center;font:10px ui-monospace,monospace;color:#6a5a3e;letter-spacing:2px">BUILD 12/5r - THE DOOR IS LIGHTER</div>
   <!-- THIS TAG CLOSES THE FRONT SPLASH. IT IS ON ITS OWN LINE ON PURPOSE.
        Twice on 8/2 a lane updating the build stamp above ate it, which nested
        the whole app inside the splash - so tapping the splash hid the splash
@@ -23140,7 +23140,13 @@ drawLogoBig();requestAnimationFrame(loop);
   var since = 0, iv = setInterval(function () {
     try {
       if (B.ready() || B.loading) { clearInterval(iv); return; }
-      if (typeof MUS !== 'undefined' && MUS.AC && MUS.AC.state === 'running') { since = since || Date.now(); if (Date.now() - since > 25000) { B.load(); clearInterval(iv); } }
+      if (typeof MUS !== 'undefined' && MUS.AC && MUS.AC.state === 'running') since = since || Date.now();
+      /* __AFTER_THE_DOOR__ (PLUMBER 14 C, 12/5, rule 512(c)): and never before NEW GAME lights. MEASURED: on a slow open (NEW GAME at
+         35 s, 4x CPU) the music's 25 s came first and these 1.4 MB (lands.mp3 816 KB, nine gun takes) crossed the wire before the
+         door. The 25 s still count from the music (a door that lights late loads them the moment it lights, as before it), so they
+         are in before a fight begins and never decoded at its start; a fight coming up still loads them at once */
+      if (window.__LOAD_READY === false) return;
+      if (since && Date.now() - since > 25000) { B.load(); clearInterval(iv); }
     } catch (_e) {}
   }, 1000);
 })();

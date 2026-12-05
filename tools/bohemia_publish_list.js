@@ -221,6 +221,12 @@ const DEAD_KINDS = [
 const NOT_WHOLE = new Map([
   ['records/target/animation', "named only in comments that say where a sheet's numbers came from (slices/BOHEMIA_ROSTER_SCREEN.html 'MEASURED FIRST ... records/target/animation/', engine/bohemia_idles.js 'the source records/target/animation/'): ANIMATION's measurement shots and sources"],
   ['slices/settlement_people', "named only in slices/BOHEMIA_SETTLEMENT_SCREEN.html's comment 'ANIMATION's flat sheets (slices/settlement_people) are not drawn here any more'"],
+  /* PLUMBER 14 C 12/5 (rule 512(c)), CAUGHT BY THE WEIGHT S2 THE ROUND IT LANDED: SOUNDS FIVE's engine/bohemia_decode.js (BUILD 12/5h) says
+     'vote/songs/' in a comment, and the whole folder went up: 69 recordings, 16.7 MB (the site 792 -> 809 MB with the round's other
+     ships). The songs the game plays are named one by one (the list published none of these before 12/5h, and the code with its comments
+     stripped names the folder nowhere: measured with the folder rule reading code only, the only other losses were three town pictures
+     the alpha builds as 'map_towns/BOHEMIA_TOWN_IN_GROUND_' + kind, which is why the rule cannot simply skip comments yet) */
+  ['slices/vote/songs', "named only in engine/bohemia_decode.js's comment 'vote/songs/ a phone has decoded them at 24 kHz since 10/25'; the songs the game plays are named one by one"],
 ]);
 const deadKind = (f) => DEAD_KINDS.some(k => f.startsWith(k.dir + '/') && k.kind.test(f));
 const TOKEN = /[A-Za-z0-9_\-.\/%~]{3,}/g;

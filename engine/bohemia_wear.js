@@ -364,5 +364,13 @@
   }
   root.BohemiaWear = { DIRS: DIRS, HW: HW, load: load, ready: ready, piece: piece, of: of, know: know, fallback: fallback, wearOf: wearOf, on: on, face: face,
     off: !!root.BOHEMIA_WEAR_OFF, BUDGET: 24, anchor: anchor, readsOffThread: function () { return { on: ASYNC.on, slow: ASYNC.slow, asked: ASYNC.asked, landed: ASYNC.landed }; }, seen: seen, at: at, meta: function () { return META; }, looks: function () { return LOOKS; }, sheet: sheet };
-  if (typeof fetch !== 'undefined') load();
+  /* __THE_ARMOUR_COMES_AFTER_THE_DOOR__ (PLUMBER 14 C 12/5, VAMILY rule 512(c): the first download under 10 MB). MEASURED: the two sheets
+     (wear.webp 536 KB, wear_face.webp 224 KB) crossed the wire before NEW GAME lit, asked by this line in the map's frame under the title.
+     Inside the game (a frame whose top page has __afterDoor) the first load waits for NEW GAME to light; a fight, a town or a camp opened
+     later finds the door open and loads at once, as before; a page on its own (a test, a tool) loads at once; anything that needs a piece
+     sooner asks for it (ready() loads) */
+  if (typeof fetch !== 'undefined') {
+    var door = null; try { var tp = root.top; if (tp && tp !== root && typeof tp.__afterDoor === 'function') door = tp.__afterDoor(); } catch (e) {}
+    if (door) door.then(function () { load(); }, function () { load(); }); else load();
+  }
 })(typeof window !== 'undefined' ? window : this);

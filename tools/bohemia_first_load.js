@@ -28,11 +28,16 @@ const ARM = `(() => {
     .observe({ type: 'paint', buffered: true }); } catch (e) {}
   const shown = (el) => { if (!el) return false; const s = getComputedStyle(el);
     if (s.display === 'none' || s.visibility === 'hidden') return false; const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0; };
+  /* PLUMBER 14 C 12/5 (rule 512(c)): THE ALPHA'S OWN DOOR. The workshop with no save never builds the title (its start screen skips
+     itself: T.skipped 'workshop'); its door is the picks, #front, and its button is BEGIN, #fronttap (lit by __LOAD_READY like NEW GAME).
+     The demo's flag is set in its head, before #front is parsed, so the demo is always read by its title */
   const tick = (now) => {
-    const t = document.getElementById('title');
+    let t = document.getElementById('title'), btn = null;
+    if (!t && !window.__BOHEMIA_DEMO_BUILD) { const f = document.getElementById('front'); if (f) { t = f; btn = document.getElementById('fronttap'); T.door = 'front'; } }
+    else if (t) T.door = 'title';
     if (T.title === null && t && !t.classList.contains('gone') && shown(t)) T.title = now;
     if (T.buttons === null && t && !t.classList.contains('gone')) {
-      const m = t.querySelector('.m') || t.querySelector('.menu');
+      const m = btn || t.querySelector('.m') || t.querySelector('.menu');
       if (m && shown(m)) T.buttons = now; }
     if (T.ready === null && window.__LOAD_READY) T.ready = now;
     if (T.title === null || T.buttons === null || T.ready === null) requestAnimationFrame(tick);
@@ -75,6 +80,14 @@ async function readOnce(open, o) {
         frames: performance.getEntriesByType('resource').filter(e => e.initiatorType === 'iframe').map(e => [strip(e.name), e.transferSize]) };
     }).catch(() => ({ main: null, frames: [] }));
     const docSize = {}; if (sizes.main) docSize[sizes.main[0]] = sizes.main[1]; for (const [u, b] of sizes.frames) docSize[u] = b;
+    /* PLUMBER 14 C 12/5: A FRAME STILL LOADING IS NOT FREE. The page's iframe entry is filed only when the frame's own load event fires;
+       the alpha's city frame (1.15 MB) fires it after BEGIN lights about half the time, so two readings of the same door read 5.2 and 6.4
+       MB. Every frame is asked for its own navigation entry, which it has as soon as its document arrived */
+    for (const fr of d.page.frames()) {
+      if (fr === d.page.mainFrame()) continue;
+      const e = await fr.evaluate(() => { const n = performance.getEntriesByType('navigation')[0]; return n ? [location.pathname, n.transferSize] : null; }).catch(() => null);
+      if (e && e[1] > 0 && !(e[0] in docSize)) docSize[e[0]] = e[1];
+    }
     const zlib = require('zlib'), fs = require('fs');
     const ROOT = path.join(__dirname, '..');
     const wire = {};
@@ -106,7 +119,12 @@ async function readOnce(open, o) {
         if (n.bytes > 0) crossed.add(n.url);
         return n;
       });
-    const before = (ms) => ms == null ? null : net.filter(n => n.endMs != null && n.endMs <= ms);
+    /* PLUMBER 14 C 12/5: A FRAME'S DOCUMENT ASKED FOR BEFORE THE DOOR IS BEFORE THE DOOR. Its 'finished' can come long after its bytes
+       (the alpha's city page, answered by the service worker: asked at 2.4 s, its own scripts fetched from it by 3 s, 'finished' at 20.3 s,
+       BEGIN lit at 17.9 s), and nothing in a frame runs until its document arrived, so counting it by its finish dropped 1.15 MB from
+       half the alpha's readings. A document is counted when it was asked for; every other file when it finished */
+    const before = (ms) => ms == null ? null : net.filter(n => (n.endMs != null && n.endMs <= ms)
+      || (n.type === 'Document' && n.how === 'finished' && n.startMs != null && n.startMs <= ms));
     const sum = (a) => a ? a.reduce((s2, n) => s2 + (n.bytes || 0), 0) : null;
     const big = (a) => a ? a.slice().sort((x, y) => y.bytes - x.bytes).slice(0, 8)
       .map(n => ({ url: n.url, kb: Math.round(n.bytes / 1024), endMs: n.endMs })) : [];
@@ -125,7 +143,7 @@ async function readOnce(open, o) {
       const full = bs.filter(b => w > 4096 && b >= 0.5 * w).length; return { url: u, times: full, mb: +(bs.reduce((a, b) => a + b, 0) / 1048576).toFixed(2) }; })
       .filter(t => t.times > 1);
     return { says: d.says(), throttle: o.throttle || 4, net: o.net || null,
-      fcp: T.fcp, title: T.title, buttons: T.buttons, ready: T.ready,
+      fcp: T.fcp, title: T.title, buttons: T.buttons, ready: T.ready, door: T.door || null,
       bytesBeforeTitle: sum(before(T.title)), bytesBeforeReady: sum(before(T.ready)), bytesAll: sum(net),
       /* [the one stopwatch] 10/17: how many files cross the wire before and after the door (data: URLs are inline, not files) */
       filesBeforeReady: before(T.ready) ? before(T.ready).filter(n => !/^data:/.test(n.url)).length : null,

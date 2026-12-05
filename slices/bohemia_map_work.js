@@ -183,6 +183,7 @@ var MAP_CARAVAN = { on: true, state: 0, j: null, im: null, face: {}, drew: 0 };
 try { window.MAP_CARAVAN = MAP_CARAVAN; } catch (_e) {}
 function mapCaravanSheet(){
   var C = MAP_CARAVAN;
+  if (!C.state && typeof mapBehindTheDoor === 'function' && mapBehindTheDoor()) return null;   /* __A_STRANGERS_DOOR_HOLDS_THE_PEOPLE__ (PLUMBER 14 C 12/5, rule 512(c)): the truck (149 KB) is asked when NEW GAME lights, not under the title */
   if (!C.state) { C.state = 1; try { fetch('fight_rig/map_caravan_truck.json').then(function(r){ return r.ok ? r.json() : null; }).then(function(j){ if (!j || !j.cells) { C.state = 3; return; } var im = new Image(); im.decoding = 'async'; im.onload = function(){ C.j = j; C.im = im; C.state = 2; try { mapBarsRepaint(); } catch (_e) {} }; im.onerror = function(){ C.state = 3; }; im.src = 'fight_rig/map_caravan_truck.webp'; }, function(){ C.state = 3; }); } catch (_e) { C.state = 3; } }
   return C.state === 2 ? C : null;
 }

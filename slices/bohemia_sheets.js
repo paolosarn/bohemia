@@ -8,6 +8,7 @@
    from the whole sheet (decoded, a man's look is 30 MB on a phone; his atlas a sixth of it).
    NOW the whole sheet stays on the disk, where the cooks draw it, and only the atlas goes to the phone (tools/bohemia_publish_list.js
    PACKED_WHOLE). Every screen that draws a fight sheet reads it here:
+     atlas(src)         the atlas alone (a PackedSheet) when it is fresh, else null (PLUMBER 14 C 12/5; the fight's packedLoad's shape)
      ask(src, onload)   a handle {img, done, failed, src}: img is the atlas (a PackedSheet) when it is cut from the sheet that is
                         there now, else the whole sheet (an <img>); null until it is in. onload(img) once it is.
      load(src)          the same as a promise
@@ -23,7 +24,10 @@
    stale), so nothing is asked; FROM THE REPO the sheet's byte size (one HEAD, nothing downloaded) must equal the size it was cut from,
    and a server with NO whole sheet (a 404) has only the atlas. A sheet re-rendered and not re-cut keeps shipping whole and is drawn
    whole, as before. window.__SHEETS_WHOLE_ONLY: never the atlas (a gate's before).
-   The fight keeps its own reader (BOHEMIA_FIGHT.html PackedSheet, the same shape: either side draws the other's).
+   The fight keeps its own reader (BOHEMIA_FIGHT.html PackedSheet, the same shape: either side draws the other's). TRIED AND TAKEN BACK
+   (PLUMBER 14 C 12/5): the fight's PackedSheet and packedLoad moved onto this file (atlas() below) drew the same 61 sheets to the hash, but
+   THE FIGHT AS HE HEARS IT went red with it (the music silent for quarter seconds at the fight's first second and on its end screen, 6 to 14
+   windows; 0 on main and 0 with the fight's own reader served back), so the fight keeps its own until that is understood.
    ============================================================================ */
 (function (root) {
   'use strict';
@@ -100,6 +104,8 @@
       return whole(u).then(function (im) { if (im) stats.whole++; else stats.failed++; return im; });
     });
   }
+  /* the atlas alone: a PackedSheet when it is fresh, else null (the caller has its own way to the whole sheet: the fight's, off the glass) */
+  function atlas(src) { return atlasOf(abs(src)).then(function (P) { if (P) stats.atlas++; return P; }); }
   function ask(src, onload) {
     var h = { src: src, img: null, done: false, failed: false, gone: false };
     load(src).then(function (img) {
@@ -196,7 +202,7 @@
   }
   function releaseAll(o, keep) { var n = 0; if (!o || typeof o !== 'object') return 0; Object.keys(o).forEach(function (k) { var v = o[k]; if (keep && keep.indexOf(v) >= 0) return; if (release(v)) n++; }); return n; }
 
-  root.BohemiaSheets = { ask: ask, load: load, draw: draw, region: region, release: release, releaseAll: releaseAll, isPacked: isPacked,
+  root.BohemiaSheets = { ask: ask, load: load, atlas: atlas, draw: draw, region: region, release: release, releaseAll: releaseAll, isPacked: isPacked,
     over: over, PackedSheet: PackedSheet, stats: stats, DIR: DIR };
   if (typeof module !== 'undefined' && module.exports) module.exports = root.BohemiaSheets;
 })(typeof window !== 'undefined' ? window : this);

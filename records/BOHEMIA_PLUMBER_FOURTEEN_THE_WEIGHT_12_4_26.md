@@ -191,6 +191,95 @@ some loads run on a clock rather than on window.__afterDoor; the next door lever
 NEXT FOR THE SITE: the face strips (faces*.webp, 0.5 MB) and the carts (0.7 MB) are not packed; small. The biggest whole folders now:
 rig_idles 77.8, slices/vote 73.2, fight_ground 72.3, fight_rig 75.4 (the atlases), character 41.5, rig_hold 40.4 (section 2's table).
 
+## 3d. ROUND FOUR (PLUMBER 14 C): THE DOOR IS LIGHTER (the demo's door 9.2 -> 6.2 MB; the alpha's, read for the first time, 6.4 MB)
+
+PLUMBER 14 B's NEXT, in order (records the round; the plain numbers are on the VOTE card plumber14c-the-door-is-lighter-12-5).
+
+(a) THE FIGHT READS THE ONE READER: TRIED, MEASURED, TAKEN BACK. Built: the fight's PackedSheet and packedLoad onto
+slices/bohemia_sheets.js (a new atlas(src): the atlas when fresh, else null; the fight kept its own draw). On a real fight (the fight's own
+page, the suburb, seed 41, 4 of his against 5) every one of the 61 sheets it holds hashed the same before and after, the same 51 requests,
+0 HEADs on the site. BUT THE FIGHT AS HE HEARS IT went red with it, alone and in the pack (the music silent for quarter seconds: 6 to 14
+windows on the computer by hand, 7 on the quarter-speed phone, at the fight's first second and on its end screen; 'every action on the
+beat' short too), and green on untouched main (24/0). Bisected by serving files back (BOHEMIA_SERVE_OVERLAY, the by-hand fight alone):
+everything of this round with the fight's own reader served back, 0 silent; with mine, 6. A variant with the fight's own reader and only
+the new script tag read 3 (noise or not, unexplained: nothing in the fight reads BohemiaSheets but the swap). It saves no weight, so it is
+taken back whole: BOHEMIA_FIGHT.html and THE SHEETS ARE PACKED S4 are main's again; atlas() stays in the reader, unused. NEXT, if anyone
+wants one reader: find what makes the page's thread late at the fight's start and end with the swap in (a CPU profile of the end screen).
+THE EDGE, MEASURED, NOT FIXED: drawn scaled with smoothing at 'high' (the fight's men at every zoom but the 1:1 snap), 1,200 cells from
+the atlas against the whole sheet differ in 2.1 M of 23 M pixels, 121,051 by more than 16 levels. The two-pixel margin round each cell
+(the reader's fix for smoothing off) changes nothing here (2,133,465): at 'high' the browser shrinks through mipmaps, aligned to the
+picture's own origin, and the atlas puts a cell at another origin. Neither is the 'true' picture; nothing he has said points at it.
+Smoothing off: 327 pixels; 1:1: 0.
+
+(b) THE ALPHA'S OWN DOOR (tools/bohemia_first_load.js): the workshop with no save never builds the title (T.skipped 'workshop'), so
+the reader read 'title never' and waited out its clock. Its door is the picks (#front) and BEGIN (#fronttap), lit by the same
+__LOAD_READY; the demo's flag is set in its head, before #front is parsed, so the demo is still read by its title. TWO COUNTING FIXES
+FOUND ON THE WAY, both the reader's: (1) a frame's iframe entry is filed only at its load event; the alpha's city frame fires it after
+BEGIN about half the time, so every frame is now asked for its own navigation entry; (2) the city page's request is answered by the
+service worker, asked at 2.4 s, its own scripts fetched from it by 3 s, and 'finished' at 20.3 s, after BEGIN (17.9 s): a Document is
+now counted when it was asked for (nothing in a frame runs until its document arrived). Two alpha readings had read 5.2 and 6.4 MB of
+the same door; now 6.3 and 6.4. --measure reads the alpha after the demo (door.alpha), THE WEIGHT D3 holds it to the same line.
+
+(c) RUN'S OLD STREET BANKS: not cut. Measured: BOHEMIA_CITY_TILES_01.js (1,143 KB at the wire), TILEFORMS (443), PROPS (264), FLOORS
+(49) are blocking tags in the city page's head defining page-wide consts the page reads directly (TP_TILES, SA_TILES, SIG_TILES,
+DOOR_ANIM, JAMB_E/W, TF_POOL_B64, PROP_B64, PROP_FP, FLOOR_POOL_B64): taking them out of the door is a rewrite of RUN's map code (every
+reader guarded), not a load-order change. 1.9 MB, now about a third of the demo's door. Named to RUN in the handoff.
+
+(d) THE SITE'S THREE BIG FOLDERS: nothing dead. rig_idles (77.8 MB, 613 files): every file named by its index; every look worn (the
+fight asks 'fight_' + a rolled man's look). rig_hold (40.4 MB): all 100 looks have a fight sheet. fight_ground (72.3 MB published,
+lossy already): every laid board still draws its template's block pictures (6 to 9 block_ files a fight, 8 kinds opened). Re-encoded
+at WebP's maximum lossless effort (method 6, exact), a dozen idle sheets came out byte for byte the same size, pixels the same: the
+lossless rig folders (rig_idles, rig_hold, rig_melee, rig_town: 163 MB) are as small as lossless goes. The only lever left is lossy
+people sheets, an art call (DIRECTION's, analog horror at the source), named in the handoff, not taken.
+
+(e) THE DOOR: WHAT WAITED FOR NOTHING. Three demo readings on main with the comments stripped: 9.0 to 9.2 MB. What crossed the wire
+before NEW GAME that nothing behind the title draws, each now asked when NEW GAME lights (the top page's __afterDoor, round one's door):
+- THE MAP'S PEOPLE (__A_STRANGERS_DOOR_HOLDS_THE_PEOPLE__, BOHEMIA_CITY_WORLD.html rigSheetLoad): the cast's atlas 961 KB, the people's
+  472, his own 234 (1.67 MB). The map's final look already does not wait for people while a first play is held (__FIRST_PLAY_IS_LIGHT__,
+  PLUMBER 6). Held ONLY on a phone with no save (a stranger: nothing to CONTINUE onto the map; a saved game keeps them at boot, rule
+  174(b)) and ONLY while the first play is held (CONTINUE, the 120 s, __FIRST_PLAY_OFF release them at once), so BEGIN can never wait on
+  a door that waits on BEGIN. The door's own .then asks the three.
+- THE TOWN PIECES (__THE_PLACES_COME_AFTER_THE_DOOR__, slices/bohemia_place_pieces.js): 40 pictures and their table, 448 KB, drawn only
+  on the map at a near zoom.
+- THE ARMOUR (__THE_ARMOUR_COMES_AFTER_THE_DOOR__, engine/bohemia_wear.js): wear.webp 536 KB and wear_face.webp 224 KB, fetched by the
+  engine's own last line in every frame; inside the game the first load waits for the door (a fight or a town opened later finds it
+  open; a page on its own loads at once; anything that needs a piece sooner asks, ready() loads).
+- THE CARAVAN TRUCK (slices/bohemia_map_work.js mapCaravanSheet, 149 KB), on the same stranger's door.
+- THE BULLET SOUNDS (the alpha's __THE_BULLET_LANDS__ glue, and its patch tool, so a re-run keeps it): 'the two sprites load 25 s after
+  the music first runs (the door and its 20 s are long past)' was not true on a slow open: NEW GAME at 34.7 s, and lands.mp3 (816 KB)
+  and nine gun takes (0.7 MB) crossed before it, the 8.0 MB reading. The punch sound has waited for the door since round one; these now do.
+The engine change needs no derived re-cut (DERIVED FRESHNESS 11/0, INLINED FRESH 3/0: bohemia_wear.js is not inlined anywhere).
+
+MEASURED BACK TO BACK ON THE SAME BOX (the old four files served from an overlay, BOHEMIA_SERVE_OVERLAY, alternating):
+  before 9.5, 9.2, 9.2 MB, NEW GAME at 33.5, 21.8, 19.2 s;  after 6.2, 6.2, 6.2 MB, NEW GAME at 17.3, 18.4, 18.1 s.
+The lighter door lights no later (the slow readings were the box: both sides had them).
+THE READING THAT WRITES THE BUDGET FILE (tools/bohemia_the_weight.js --measure 3, the rebased tree with BUILD 12/5a): the demo 6.20, 6.24, 6.25
+MB (median 6.24, NEW GAME at 19.2, 16.9, 15.9 s); the alpha 6.36, 6.37, 6.40 MB (median 6.37, BEGIN at 18.6, 17.3, 16.5 s). The
+alpha's door was already about this light before this round (6.3 and 6.4 the first time it was read): its BEGIN never waited on the
+map's painting (DEVELOPING THE PICTURE is the demo's alone), so the people and the armour were not yet asked when it lit. Read from the
+disk THE WEIGHT D3 says 6.7 MB for it: the disk counts every script its pages name, and on the alpha some of the city's land after BEGIN
+(an upper bound, on purpose).
+
+CATCHING WHAT GROWS (21 lanes shipping this round):
+- THE DOOR COUNTS NEW SCRIPTS WITH NO BROWSER: D1 re-read only the files of the last reading, so a NEW file before the door was the
+  browser's to see. The same hour PLUMBER NINE D (BUILD 12/5a) moved 16 terrain modules out of the city page into their own files and
+  the disk read 8.9 MB. door() now follows every <script src> the door's pages name (the demo or the alpha, and the city page; markup
+  comments skipped) and counts the ones the reading did not.
+- THE SITE'S FOLDERS HAVE A SNAPSHOT (site.folders, --snapshot): THE WEIGHT S2 prints every folder that grew past 1 MB since it.
+- S2'S FIRST CATCH, THE SAME ROUND (main moved 12/5r to 12/5p while this round ran): the site 786.7 -> 809.2 MB, +22.5 MB; S2 named
+  slices/vote +16.8 and slices/settlement_ground_towns +3.3. The vote growth was 69 song recordings (16.7 MB) that went up because SOUNDS
+  FIVE's new engine/bohemia_decode.js (BUILD 12/5h) says 'vote/songs/' in a comment, and the publish list ships any folder the code names
+  whole (rule 3: the code may build names in it). CUT: NOT_WHOLE 'slices/vote/songs' (the songs the game plays are named one by one; the
+  list published none of these before 12/5h). TRIED FIRST, THE ROOT, AND TAKEN BACK: rule 3 reading the code with its comments stripped
+  (tools/bohemia_strip_comments.js, 10 s for all 446 published code files) drops the songs AND three town pictures the alpha really
+  loads, because it builds them as 'map_towns/BOHEMIA_TOWN_IN_GROUND_' + kind and only a comment kept slices/map_towns whole: the rule
+  must first learn a name built from a prefix ('dir/partial' in code means dir is built in) before it can skip comments. The other
+  grower is real art: WORLD 26's yard and kennel dead signs (BUILD 12/5k, 105 pictures, 3.3 MB). Site after the cut: 792.4 MB.
+- THE LINES COME DOWN to lock in what came off: the door's line 7.5 MB (was the 9.6 ratchet), the site's red 840 and its
+  warning 815 (were 870 and 840; the site is 792.4 MB after the cut, 47.6 MB of room, the cap still 900).
+
+PROOF (12/5r): THE WEIGHT 9/0 (new: D3 the alpha's door, S2 what grew); PAGES PUBLISH 31/0 (792 MB); DEMO BUILD 25/0; INLINED FRESH 3/0; THE BULLET LANDS 17/0; THE SITE SERVES WHAT THE GAME LOADS --quick 5/0; VOTE TAB 66/0. In the pass (three at a time) or alone: A FRESH PHONE SEES THE DOOR 9/0, THE ARMOUR HE WEARS SHOWS 18/0, YOUR MAIN GUY LEADS THE WALK 18/0, A SHEET IS READ ONCE 4/0, THEY MEND ON THE MARCH 14/0, THE CARAVAN DRIVES 6/0, THE MAP'S PEOPLE ARE PACKED 11/0, THE SHEETS ARE PACKED 4/0, THE ROADS' OWN LIFE 7/0 alone, THE PLACES SIT IN THE GROUND green alone, FIRST LOAD 7/1 alone (T2, red on purpose since 10/9; main 6/2). RED THE SAME OR WORSE ON UNTOUCHED MAIN (b9ec49047 in a worktree, alone): FIRST PLAY IS LIGHT (main 4/3: 745 files, the computer 20.6 MB over its 20; here 5/2: 733 files, 18.4 MB), GUNS HEARD (the fight in the card past 45 s on 1.6 Mbps, both), DERIVED FRESHNESS (the surface audit's body_sort row: PLUMBER NINE D's 12/5a move), THE FIGHT AS HE HEARS IT's quarter-speed phone legs (main --rest twice: 10/2 and 10/2; here 22/2 and 10/2; the fight's reader swap, which made the music gaps worse, is taken back).
+
 ## 4. THE GATE
 
 `gates/the_weight_gate.js` (THE WEIGHT, in the suite beside PAGES PUBLISH; no browser):
