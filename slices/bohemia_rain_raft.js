@@ -575,9 +575,29 @@
     return RR.told;
   }
   RR.tellNearest = tellNearest;
+  /* THE LANDING THE PHONE NAMED WEARS A PLATE (WORLD 25, 12/5/26, row 874), in the map's own pen (MAP_PLATES: a town's name, a job's, a
+     band's): at the map's own zoom a landing at his town's door stands behind his crew (nothing is drawn over the crew), so its name is
+     what his eye finds. The map steps it clear of his crew and of every other name (__NO_NAME_COVERS_ANOTHER__, it yields like a town's);
+     a tap on it is a tap on the raft. One plate, the landing he was told of, while the washes run; the word is the file's (draft). */
+  var PLATE_COL = '#bfd2cf';   /* wet concrete under a grey sky: not a town's, not a job's, not a foe's */
+  function namePlate(st, sx, fy, bx) {
+    var t = words().plate; if (!t || typeof MAP_PLATES === 'undefined' || !MAP_PLATES.push) return;
+    try { g.font = '700 9px ' + FACE('casing'); } catch (e) { return; }
+    var w = g.measureText(t).width, ly = bx.y - 13, box = { x: sx - w / 2 - 3, y: ly, w: w + 6, h: 11 }, px = sx;
+    /* over the raft, unless his crew stands in front of it there (the map would step the name under their feet, onto ground the fog
+       may still hold: measured at the map's own zoom at his town's door): then at the waterline, on the raft's side away from them */
+    var Y = null; try { var gp = cityGlidePos(performance.now()), q = iso(gp.x, gp.y, OX, OY), yf = q.sy + TH / 2; try { yf -= mapStandLift(gp.x, gp.y); } catch (e) {}
+      Y = { x: q.sx, y: yf, h: 72 * Math.max(0.6, +MAP_PEOPLE_K || 1) }; } catch (e) { Y = null; }   /* where he stands this frame, from his own cell (the map writes MAP_DREW.you after this layer draws) */
+    if (Y && isFinite(Y.x) && box.x < Y.x + 44 && box.x + box.w > Y.x - 44 && box.y < Y.y + 12 && box.y + box.h > Y.y - (Y.h || 72) - 8) {
+      var right = bx.x + bx.w / 2 >= Y.x; box.x = right ? Math.max(bx.x + bx.w - 4, Y.x + 46) : Math.min(bx.x + 4, Y.x - 46) - box.w; box.y = ly = fy - 8; px = box.x + box.w / 2; }
+    MAP_PLATES.push({ t: t, lx: box.x, ly: ly, w: w, col: PLATE_COL, sx: px, cy: fy, r: fy - bx.y, box: box });
+    RR.hits.push({ box: box, s: st }); RR.drew.plate++;
+  }
   function along(path, i) { var a = path[Math.max(0, i - 1)], b = path[Math.min(path.length - 1, i + 1)]; return Math.abs(b[0] - a[0]) >= Math.abs(b[1] - a[1]) ? 'x' : 'y'; }
+  var OX = 0, OY = 0;   /* this frame's camera, for the plate's read of where he stands */
   function draw(ox, oy) {
-    RR.hits = []; RR.drew = { water: 0, rafts: 0, boats: 0, piers: 0, ride: 0, landWater: 0, flood: 0 };
+    OX = ox; OY = oy;
+    RR.hits = []; RR.drew = { water: 0, rafts: 0, boats: 0, piers: 0, ride: 0, landWater: 0, flood: 0, plate: 0 };
     if (!RR.on || root.__MAP_BARE || !RR.data) return false;
     var f = flowNow(), S = sheet(), anim = false, t0 = performance.now(), ms = RR.ms = { water: 0, rafts: 0, docks: 0, ride: 0, all: 0 };
     /* the feed hears the water come and go (rule 371's way: a post, never a card) */
@@ -623,7 +643,7 @@
         var V = vesselGeo(S, 'raft', s1.sx, fy, alx ? 'x' : 'y', bob), vb = V && V.box;   /* WORLD 25: the cut on the raft's own box, not a fixed 120 x 100 */
         if (V) mapDepthBlit(function () { bx = vessel(S, 'raft', s1.sx, fy, alx ? 'x' : 'y', bob, V); }, vb.x, vb.y, vb.w, vb.h, true);
         MAP_DEPTH.ref = null;
-        if (bx) { RR.hits.push({ box: { x: bx.x, y: bx.y, w: bx.w, h: bx.h }, s: st }); RR.drew.rafts++; } });
+        if (bx) { RR.hits.push({ box: { x: bx.x, y: bx.y, w: bx.w, h: bx.h }, s: st }); RR.drew.rafts++; if (RR.told && RR.told.id === st.id) namePlate(st, s1.sx, fy, bx); } });   /* WORLD 25: the landing the phone named wears its name */
       ms.rafts = performance.now() - tw;
     } }
     var td = performance.now();

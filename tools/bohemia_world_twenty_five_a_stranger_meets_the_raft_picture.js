@@ -49,7 +49,7 @@ const sleep = (ms) => new Promise(r => setTimeout(r, ms));
   const db = await fr.evaluate(() => Object.assign({}, BohemiaRainRaft.drew)); const fb = await frameOf(1, 170);
   const pb = await said();
   f = path.join(DIR, 'now.png'); await page.screenshot({ path: f });
-  shots.push({ f, fo: fb, cap: 'NOW: the same rain. Every town\'s drain runs under the streets to the wash: ' + b.landings + ' landings, one at his door (' + b.nearest + ' block). The street floods, the raft is tied there. His phone: "' + pb + '"' });
+  shots.push({ f, fo: fb, cap: 'NOW: the same rain. Every town\'s drain runs under the streets to the wash: ' + b.landings + ' landings, one at his door (' + b.nearest + ' block). The street floods, the raft is tied there with its name on it. His phone: "' + pb + '"' });
   /* the dark opens: stood seven blocks from a landing under the fog */
   const c = await fr.evaluate((zoom) => { const RR = BohemiaRainRaft, st = RR.stops().filter(s => s.kind === 'raft'), hid = (q) => fogHides(q[0], q[1]); let pick = null;
     for (const L of st) { if (!hid(L.at) || pick) continue;

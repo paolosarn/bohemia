@@ -16,7 +16,8 @@
         words the file's (draft); the map page names none of it
    THE STRANGER (the demo upright, his new game in the dark: fog on, the demo's code K7QM9X, the valley EYES FIVE walked)
      S1 HIS FIRST RAIN AT HIS FIRST TOWN, by the weather's own clock: @thewash names the landing nearest him, a few blocks off; on his
-        glass at the map's own zoom the raft is drawn, the landing stands in water, the street floods round it
+        glass at the map's own zoom the raft is drawn, the landing stands in water, the street floods round it, and the landing wears
+        its name (the file's plate word) among the map's names
      S2 A REAL TAP on that raft opens the raftman's card at that landing
      S3 THE DARK OPENS: stood where the nearest landing is under the fog, the washes start: the post names it and the dark opens over
         it, the raft drawn there; a landing nobody named stays dark
@@ -33,15 +34,16 @@ let pass = 0, fail = 0;
 const ok = (n, c, w) => { if (c) pass++; else fail++; console.log((c ? '  ok   ' : '  FAIL ') + n + (w != null && w !== '' ? '  [' + String(w).slice(0, 500) + ']' : '')); };
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const rd = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
+const J = JSON.parse(fs.readFileSync(path.join(ROOT, 'records/target/BOHEMIA_RAIN_RAFT.json'), 'utf8'));
 const done = () => { console.log('\nA STRANGER MEETS THE RAFT: ' + pass + ' passed, ' + fail + ' failed'); process.exit(fail ? 1 : 0); };
 
 {
-  const RR = rd('slices/bohemia_rain_raft.js'), J = JSON.parse(rd('records/target/BOHEMIA_RAIN_RAFT.json')), MAP = rd('slices/BOHEMIA_CITY_WORLD.html');
+  const RR = rd('slices/bohemia_rain_raft.js'), MAP = rd('slices/BOHEMIA_CITY_WORLD.html');
   const has = [/var drains = townDrains\(C, towns, reach, RR\.data\.raft\.drain_blocks \| 0, n\);/, /function townDrains\(C, towns, reach, most, n\)/,
     /C\[kk\] = \{ x: x, y: y, open: false, drain: t\.name \}/, /RR\.netBases !== bs/, /for \(var oi = 0, OL = N\.open \|\| \[\]; oi < OL\.length; oi\+\+\)/,
     /mapDepthBlit\(function \(\) \{ bx = vessel\(S, 'raft', s1\.sx, fy, alx \? 'x' : 'y', bob, V\); \}, vb\.x, vb\.y, vb\.w, vb\.h, true\)/,
-    /function tellNearest\(\)/, /root\.fogReveal\(c\[0\], c\[1\], 1\.6\)/].map(r => r.test(RR));
-  const fr = J.words && J.words.feed_rain, data = J.raft.drain_blocks > 0 && /MEASURED/.test(J.raft.drain_why || '') && /\{near\}/.test((fr && fr.txt_near) || '') && J.words.draft === true;
+    /function tellNearest\(\)/, /root\.fogReveal\(c\[0\], c\[1\], 1\.6\)/, /if \(RR\.told && RR\.told\.id === st\.id\) namePlate\(st, s1\.sx, fy, bx\);/, /MAP_PLATES\.push\(\{ t: t,/].map(r => r.test(RR));
+  const fr = J.words && J.words.feed_rain, data = J.raft.drain_blocks > 0 && /MEASURED/.test(J.raft.drain_why || '') && /\{near\}/.test((fr && fr.txt_near) || '') && !!J.words.plate && J.words.draft === true;
   ok('F1 one thing, one place: the drains in the raft module\'s net, the net keyed by the seated towns, the frame reads the open water only, the raft cut on its own box, the post names the landing and opens the dark (' + has.map(b => b ? 1 : 0).join('') + '); drain_blocks ' + J.raft.drain_blocks + ' with its measured why, the words the file\'s and draft (' + data + '); the map page names none of it',
      has.every(Boolean) && data && !/townDrains|tellNearest|drain_blocks/.test(MAP));
 }
@@ -65,12 +67,12 @@ if (process.argv[2] === 'files') done();
     const start = await fr.evaluate(() => ({ world: window.WORLD_SEED, town: (function () { try { const t = startTownPick(); return t && t.name; } catch (e) { return null; } })(), at: [city.x, city.y], fog: !!(FOG.on && FOG.ready && !FOG.all) }));
     const nf = await rainNow(); await sleep(1200); await fr.evaluate(() => render());
     const s1 = await fr.evaluate(() => { const RR = BohemiaRainRaft, t = RR.told || {}, st = (RR.stops() || []).find(s => s.id === t.id);
-      return { told: t, flow: RR.flow(), drew: Object.assign({}, RR.drew), hits: RR.hits.map(h => ({ id: h.s.id, box: h.box })), land: st ? st.land : null, me: [city.x, city.y], TW: TW,
+      return { told: t, names: MAP_NAMES.drawn.map(e => e.t), flow: RR.flow(), drew: Object.assign({}, RR.drew), hits: RR.hits.map(h => ({ id: h.s.id, box: h.box })), land: st ? st.land : null, me: [city.x, city.y], TW: TW,
         landings: RR.stops().filter(s => s.kind === 'raft').length }; });
     const post = await said();
     const near = (s1.told.town || '').toLowerCase();
     ok('S1 ' + start.world + ', his first town ' + (start.town || '?') + ' in the dark (' + start.fog + '), the first rain on day ' + nf.day + ': @thewash says "' + post + '"; the landing ' + s1.told.id + ' ' + s1.told.blocks + ' blocks off; on his glass at the map\'s zoom (TW ' + Math.round(s1.TW) + ') ' + JSON.stringify(s1.drew),
-       start.fog && s1.flow > 0 && post && near && post.indexOf('by ' + near) >= 0 && s1.told.blocks <= 4 && s1.drew.rafts >= 1 && s1.drew.landWater >= 1 && s1.drew.flood >= 3 && s1.hits.some(h => h.id === s1.told.id), JSON.stringify(s1).slice(0, 300));
+       start.fog && s1.flow > 0 && post && near && post.indexOf('by ' + near) >= 0 && s1.told.blocks <= 4 && s1.drew.rafts >= 1 && s1.drew.landWater >= 1 && s1.drew.flood >= 3 && s1.hits.some(h => h.id === s1.told.id) && s1.drew.plate === 1 && s1.names.indexOf(J.words.plate) >= 0, JSON.stringify(s1).slice(0, 300));
     /* S2 a real tap on that raft (its lower right, off his men's feet) */
     const hb = (s1.hits.find(h => h.id === s1.told.id) || {}).box; let s2 = { none: true };
     if (hb) { const cr = await cvRect(); await fr.evaluate(() => { BohemiaRainRaft.offered = null; });

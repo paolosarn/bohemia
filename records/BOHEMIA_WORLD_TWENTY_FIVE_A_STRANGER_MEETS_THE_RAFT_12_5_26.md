@@ -1,4 +1,4 @@
-# A STRANGER MEETS THE RAFT (WORLD TWENTY-FIVE, 12/5/26, BUILD 12/5f)
+# A STRANGER MEETS THE RAFT (WORLD TWENTY-FIVE, 12/5/26, BUILD 12/5f, and 12/5g THE RAFT WEARS ITS NAME)
 
 Ask row 874 (EYES FIVE, records/BOHEMIA_EYES_FIVE_THE_12_4_BUILDS_AND_THE_CHEAP_LAPTOP_12_04_26.md s2, 12/4ze): A STRANGER'S
 FIRST RAIN HAS NO RAFT NEAR HIM. At the first town (Anarchists, valley K7QM9X) nothing of the water was drawn on his glass in
@@ -45,6 +45,13 @@ wash into Lake Mead. Drainage is a tree: small drains feed bigger ones. People l
    open blocks once (N.open), never a walk through every drain under the streets; the landing's raft is cut on its own box
    (vesselGeo: the picture, its waterline, its bulb's glow), not a fixed 120 x 100.
 
+5. **THE RAFT WEARS ITS NAME** (BUILD 12/5g, the same round, rule 482): at the map's own zoom the landing at his town's door stood
+   behind his crew (nothing is drawn over the crew) and the town took the tap round it. The landing the phone named now wears one
+   plate, RAFT (words.plate, draft), in the map's own pen (MAP_PLATES: it yields to other names like a town's, the map keeps it off
+   his crew); over the raft, or, when his crew stands in front of it there, at the waterline on the raft's side away from them (the
+   map had stepped it under their feet onto ground the fog still held, where the fog's cover hid it: measured). A tap on it is a tap
+   on the raft (the card when he is there, the walk there when he is not). One plate while the washes run; the dry map has none.
+
 ## THE NUMBERS
 | | before | after |
 |---|---|---|
@@ -72,7 +79,8 @@ on main, and a stranger now meets one more often: in the rain, at a town. FOR PL
 
 ## GATES
 - A STRANGER MEETS THE RAFT 7/0 (new, gates/a_stranger_meets_the_raft_gate.js, in the suite): F1 the files; S1 his first rain at
-  his first town (the post names Anarchists, 1 block, the raft, the water and the flood on his glass); S2 a real tap on that raft
+  his first town (the post names Anarchists, 1 block, the raft, the water and the flood on his glass, and 12/5g: RAFT among the map's
+  names); S2 a real tap on that raft
   opens the raftman's card there (CHURCH 3, CARAVANS 3, REDS 4, two marinas); S3 out on the map 7 blocks from Blues under the fog,
   the dark opens over it and the raft is drawn, a landing nobody named stays dark; P1 PLANTED (no drains, the way it was): 2
   landings, the nearest 33 blocks, 0 rafts on his glass (EYES FIVE's finding); V1 40 valleys; N1.
@@ -103,5 +111,5 @@ and the phone names the nearest one.
 - FOR ECONOMY: the price block is untouched; longer rides now exist (a drain's blocks count in the clock, the fare is the straight
   distance as before).
 
-Picture: records/target/WORLD_TWENTY_FIVE_A_STRANGER_MEETS_THE_RAFT.webp (tools/bohemia_world_twenty_five_a_stranger_meets_the_raft_picture.js).
+Picture (re-made 12/5g with the plate): records/target/WORLD_TWENTY_FIVE_A_STRANGER_MEETS_THE_RAFT.webp (tools/bohemia_world_twenty_five_a_stranger_meets_the_raft_picture.js).
 VOTE world25-a-stranger-meets-the-raft-12-5.
