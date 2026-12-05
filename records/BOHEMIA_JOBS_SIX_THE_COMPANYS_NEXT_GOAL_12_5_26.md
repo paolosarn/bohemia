@@ -3,7 +3,7 @@
 JOBS FIVE's NEXT in order (handoffs/JOBS.md, 12/4), at full effort, Battle Brothers first (VAMILY rule 499(h)), every fix where its
 cause lives (rule 495), nothing past rule 512's budgets (THE WEIGHT 7/0 at ship). The coordinator's asks this round: 'do JOBS FIVE's
 NEXT, in order... also check the dog count and the bad names that JOBS FIVE flagged'.
-Build: BUILD 12/5g - THE COMPANY'S NEXT GOAL. VOTE: jobs6-the-companys-next-goal-12-5. Gates: THE COMPANY'S NEXT GOAL (new),
+Build: BUILD 12/5n - THE COMPANY'S NEXT GOAL. VOTE: jobs6-the-companys-next-goal-12-5. Gates: THE COMPANY'S NEXT GOAL (new),
 THE BOARD'S QUESTS ARE PEOPLE (re-aimed, struck from the quarantine).
 
 ## 1. THE DOG COUNT AND THE BAD NAMES, CHECKED ON MAIN (6c83cf271, before any change)
@@ -34,7 +34,8 @@ LEFT); the ratchet and the front page's line lowered.
   board (the FOLLOWERS that open more, a debt by its band) and the clock line were worked out in BOHEMIA_SETTLEMENT_SCREEN.html beside
   three of this lane's marked hooks; the map's townJobsLine (JOBS 3) the same deal again in BOHEMIA_CITY_WORLD.html. They live in
   slices/bohemia_board_shelf.js now: talk(place, day, ids, {full, slots}), took(place, id), line(name, day, {held, done}); the pages
-  draw what they hand. The keeper's five lines moved to records/target/bb/town_clock.json jobs.words (keeper_*, the same words, draft).
+  draw what they hand (HOME BASE 8's 12/5j townJobsPick and townJobsCount, written beside the map's line the same hour, are callers of
+  jobsAt(name, day, {held, done}) now: one deal; YOUR PLACE IS EASY 74/0 after the merge). The keeper's five lines moved to records/target/bb/town_clock.json jobs.words (keeper_*, the same words, draft).
   The page's hook lines: settlement screen 410 -> 404, city world 1773 -> 1771 (with s4), blocks 160 -> 159, pasted modules 107 -> 106.
   The ratchet was not lowered: --tighten refuses while other lanes' R2 (PLUMBER 13's and 14's fight-page lines) and R5 (bohemia_sheets'
   helper in the fight page) stand red.

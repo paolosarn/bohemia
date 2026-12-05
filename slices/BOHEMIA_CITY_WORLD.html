@@ -24091,8 +24091,10 @@ function loopDay(){ return (typeof DAY !== 'undefined' && DAY.day) ? DAY.day : 0
    spot's work (12/5j): the board's own module deals and says it (slices/bohemia_board_shelf.js jobsAt() and line(), JOBS 6 12/5, rule
    495(b)); the map hands it the jobs he holds and has done. Draft. */
 function townJobsHeld(){ return { held: (LOOP.held || []).map(function(h){ return h.id; }), done: (LOOP.doneIds || []).slice() }; }
+/* the board's deal for a town, once: { list, C, day } (HOME BASE 8 reads it), or null before the board is read */
+function townJobsPick(name){ try{ var SH = window.BohemiaBoardShelf; return SH && SH.ready() && SH.jobsAt && name ? SH.jobsAt(name, T.day | 0, townJobsHeld()) : null; }catch(_e){ return null; } }
 /* how many jobs a town's board holds now (0 when it ran out), null when the board is not read yet */
-function townJobsCount(name){ try{ var SH = window.BohemiaBoardShelf; if(!SH || !SH.ready() || !SH.jobsAt) return null; var J = SH.jobsAt(name, T.day | 0, townJobsHeld()); return J ? (J.C.ranOut ? 0 : J.list.length) : null; }catch(_e){ return null; } }
+function townJobsCount(name){ var J = townJobsPick(name); return J ? (J.C.ranOut ? 0 : J.list.length) : null; }
 window.townJobsCount = townJobsCount;
 function townJobsLine(name){
   try{ var SH = window.BohemiaBoardShelf; if(!SH || !SH.ready() || !SH.line) return '';
