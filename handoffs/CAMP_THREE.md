@@ -1,3 +1,37 @@
+CAMP SIX (camp-six-01gkdyuu, the camp lane's sixth chat; written only by this lane): 12/5 LATEST -- BUILD 12/5b - THE DOG BREAKS LOOSE,
+THE CARAVAN PITCHES THE CAMP (377a1a10c), BUILT, NOT YET SEEN (CAMP FIVE's NEXT (1) to (4), in order; VAMILY rule 515(b) the three kept
+agreeing; rules 499(f)(h), 495, 512). Record: records/BOHEMIA_CAMP_SIX_THE_DOG_BREAKS_LOOSE_AND_THE_CARAVAN_12_5_26.md. VOTE
+camp6-the-dog-breaks-loose-12-5. This lane schedules nothing and calls nothing that waits for a person; gates in the foreground with a
+timeout (461(c) amended).
+WHAT IS LIVE, each with its file:
+- THE DOG BREAKS LOOSE (Battle Brothers, bb_all/1033_Hounds: 'If a brother is killed with the hound still equipped, the hound will be
+  automatically unleashed on top of the dead brother'): slices/BOHEMIA_FIGHT.html dogLoose (from fall: dead or struck down, his own tile,
+  free, the next turn, 'TOMAS is down. The dog breaks loose.'); records/target/bb/hounds.json loose (null: the old way);
+  engine/bohemia_dog_belt.js after/home (the shell's door): a dog that lived with its man dead leaves his belt and waits in the stash.
+- THE DOG'S LINE (slices/BOHEMIA_ROSTER_SCREEN.html dogLine, whose): BITES 20-35 and its hitpoints with the game's icons, LET GO in plain
+  words, no 0 on the slot; 'YOUR' for the man he made on every compare line (was 'YOU'S').
+- THE CARAVAN PITCHES THE CAMP (rule 515(b)): the shell's kept men carry each camp person's follower id (staff); bohemia_camp_board.js
+  fromFight passes it; bohemia_camp_look.js folk's stoodStaff starts each follower and his cart where he stood (0 px; it was 900 px off
+  the road); state().caravan reads it. window.__CAMP_CARAVAN_OFF_ROAD: the way it was.
+- A FIGHT AT CAMP, EACH BY HIS OWN PIECE: bohemia_camp_board.js handOver names whose piece ('follower'); BOHEMIA_FIGHT.html campOwnSpots in
+  deployStaff's camp branch (within two of his piece, never in front of his front column; else the fire's ring). 9 of 9.
+- NEXT (3) by eye at 22:00 (tools/bohemia_camp6_the_night_setup_probe.js): the carts roll in under the dark, read, nothing threw.
+  NEXT (4) measured: the camp draws the dog's W row only (mirrored); no camera shows S: nothing to build.
+GATES: THE DOG BREAKS LOOSE 8/0, THE CAMP IS THE CARAVAN 6/0 (both new, in the suite; --plant reds L2 L3 and C3 C5); THE DOG FOR SALE 12/0;
+THE FOLLOWERS ROLL IN 4/0; THE CAMP IS THE FIGHT'S BOARD --quick 10/0; THE STAFF PUSH A CART 21/0; DEMO BUILD 25/0; VOTE TAB 66/0; PAGES
+PUBLISH 31/0 (787 MB of 900). Red the same on clean main, not this build's: PATCH LAYERS R2 R5, BUILD SIZE 13/8, REPO BUDGET 5/2, THE DOG,
+THE WAY OUT AND THE GOOD TILE G7. Rule 512: the alpha and the demo +151 bytes each; the card 103 KB and 26 KB.
+FOR STAFF SIX (515(b) 'not every fight'): a fight AT CAMP (FIGHT_OPTS.camp) always has every one of the camp's people: the camp is the
+caravan (THE CAMP IS THE CARAVAN C2). FOR COMBAT TEN (515(b) 'they stand still at the back'): keep campOwnSpots in the camp branch and
+the road caravan behind his front column (C3, C4); the kept men's staff ids feed the camp after (C5). Run the gate when you move them.
+NOT DONE, NEXT: (1) when COMBAT TEN makes the caravan stand still, walk a fight at camp at night on the phone (the carts where the camp
+drew them, the fire between) and add it to THE CAMP IS THE CARAVAN; (2) the dog that came home to the stash after its man died: a
+line from the best man's mouth on the end screen (rule 9/20, no popup; WORDS); (3) the blurred dead tree baked into the camp's ground
+left of the fire (the ground's picture, by day too: COOK or COMBAT TWO's kit); (4) the camp's tents stand on houses on some boards after a
+fight (seen on the suburb: THE CAMP IS THE FIGHT'S BOARD's settle, measure first).
+[bb Battle Brothers: a hound still on a dead brother's belt is let loose on his body; the wagons stand still where the company fights.]
+[analog horror: the handler is down and the leash goes slack; something low moves out from under him into the frame.]
+
 CAMP FIVE (camp-five-01gkdyuu, the camp lane's fifth chat; written only by this lane): 12/4 LATEST -- BUILD 12/4zc - THE DOG FOR SALE,
 AT REST BY THE FIRE, BUILT, NOT YET SEEN (CAMP FOUR's NEXT (1) to (4), in order; rules 499(f)(h), 480, 482, 495). Record:
 records/BOHEMIA_CAMP_FIVE_THE_DOG_FOR_SALE_12_4_26.md. VOTE camp5-the-dog-for-sale-12-4. This lane schedules nothing and calls nothing
