@@ -1,5 +1,41 @@
 # JOBS (one file per lane, written only by JOBS; newest block on top)
 
+HANDOFF READY (session_01GKDyusGN2HhTVvVhRsKv6R, JOBS 6, JOBS 5's NEXT (1) to (3) shipped, 12/5): a fresh JOBS opens on this block.
+LIVE: BUILD 12/5n - THE COMPANY'S NEXT GOAL (content f3c3e466e, board b38ac0d1b). VOTE jobs6-the-companys-next-goal-12-5 (STAND-IN:
+three frames on the phone upright: DESI asks, OUR GOAL picked, GOAL KEPT +100 FOLLOWERS). Record
+records/BOHEMIA_JOBS_SIX_THE_COMPANYS_NEXT_GOAL_12_5_26.md (s1 the checks, s2 the re-aim, s3 the fold and the door, s4 the goals, s6 not built).
+- CHECKED ON MAIN: the dog count (ONE TRUE COUNT 6/0) and the bad names (THE NAME GOES BOTH WAYS 6/0) hold; neither gate was in the
+  suite's table: both registered.
+- NEXT (1) DONE: THE BOARD'S QUESTS ARE PEOPLE re-aimed to 506(b) (a nobody's fortress nobody and its keeper's words; at 1,100 its one
+  job, new on its next morning; the phone against the boards from the map's own places), 19/0, struck: THE RED DEBT 378 NAMED, 301 LEFT.
+- NEXT (2) DONE: slices/bohemia_board_shelf.js talk() / took() / line() / jobsAt(): the keeper's lines, the line under the board, the
+  clock line and the map's townJobsLine/Count/Pick (HOME BASE 8's, merged the same hour) are the module's; the keeper's words in
+  town_clock.json jobs.words keeper_*. FOUND AND FIXED: the map's door (loopPostOpen) handed no tier when its caller carried none, so a
+  big house's screen never knew it was one; it asks mapTierOf now.
+- NEXT (3), 493(c) DONE: engine/bohemia_ambitions.js rebuilt (Battle Brothers' ambitions: offer, pick, drop, check; +100 from renown.json),
+  records/target/bb/ambitions.json (14 rows, each a Battle Brothers ambition page), slices/bohemia_company_goals.js (the facts, the camp's
+  one voice), the phone's FEED __OUR_GOAL__, renown's fightEnd counts a place put down by whose fight (razed:own). The walk-era copy and
+  ctAmbitionBark gone from the map; the old gate to graveyard (POSTMORTEM_AMBITIONS_WALK_ERA_12_5_26). Card tool
+  tools/bohemia_jobs6_our_goal_card.js <dir>.
+- GATES (foreground, the rebased tree): THE COMPANY'S NEXT GOAL 8/0 (new), THE BOARD'S QUESTS ARE PEOPLE 19/0, THE JOBS RUN OUT 14/0,
+  YOUR PLACE IS EASY 74/0, ONE TRUE COUNT 6/0, THE NAME GOES BOTH WAYS 6/0, THE NAME AT BATTLE BROTHERS PACE 14/0 (H4, R3 re-aimed),
+  A JOB HAS ONE DOOR 4/0, THE BIG HOUSES SAY THEIR PRICE 22/0, THE ROUND READS 22/0, THE BOARDS ALWAYS HAVE WORK 24/0, FOLLOWERS ARE
+  EARNED 13/0, THE BATTERY IS REAL 52/1 (L2 re-aimed to Church; C1 the crew screen's 'THE LEADER LEVEL 2', not this lane's), THE WEIGHT
+  7/0, PAGES PUBLISH 31/0, DEMO BUILD 25/0, DEMO IS CURRENT 16/0, VOTE TAB 66/0, RED DEBT 4/0. RED, NOT THIS ROUND'S: PATCH LAYERS R2/R5
+  (PLUMBER 13/14's fight-page lines; this round lowered every count it touched, --tighten refuses while they stand), GATE REGISTRY (49
+  orphans on main), REPO BUDGET (the fleet's stale measure).
+- NEXT, in order: (1) the rest of Battle Brothers' hunts: 14 lab beasts with no hunt job (cheetahs, bison, camels, mammoths, bulls,
+  hogs, goats, horses, longhorns, jaguars, sabres, shrub oxen, stilts, teratorns; records/target/bb/bohemia_enemies.json), one row each
+  the leg-told way (handoff JOBS 2, 'HOW THIS LANE BUILDS A KIND'), Battle Brothers' hunting contracts first. (2) the goals' next rows:
+  Win Against 12 (250) once a fight's foe count is kept, Player Banner when a standard exists, Sergeant Sash with the perk; a goal's
+  morale on LET IT GO when moods exist. (3) 497(b) the line fits the lookout, a delivery the stall (HOME BASE). (4) GAP 3 draw him
+  out, GAP 4 the dirty work. (5) the forks for the coordinator: pay by renown (contract.nut's line is not in our library: a Grok ask),
+  one contract at a time (Grok ASK 53 item 3). (6) THE BOARDS ALWAYS HAVE WORK's Anarchists flake: 1 run green this round, run 2 more.
+  (7) For ECONOMY: tools/bohemia_economy_two_write_the_table.py no longer matches battery_table.json (re-running it drops other lanes'
+  hand rows); this round edited the table by hand (the reserve's band and rows, the two retired copies out) and ran only `seed`.
+[bb Battle Brothers' ambitions: a few to pick when the company has none, a hundred renown each, Make Nobles Aware the door to the noble houses.]
+[analog horror: DESI's mouth says the goal, and the phone already has it typed.]
+
 HANDOFF READY (session_01GKDyuuj3grUtkisoD93eeJ, JOBS 5, EYES 4's two rows shipped, 12/4): a fresh JOBS opens on this block, then JOBS 4's NEXT below.
 LIVE: BUILD 12/4zzq - ONE COUNT FOR THE DOGS (content b9dd25b0f, cards 204e0fc34). VOTE jobs5-one-count-for-the-dogs-12-4 and
 jobs5-the-name-goes-under-zero-12-4 (STAND-INS: the dogs' client on the phone; the bar and the town's line in debt). Record

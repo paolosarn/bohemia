@@ -9,6 +9,10 @@ NEW GATE A WHOLE SESSION FITS A CHEAP LAPTOP (~13 min, solo; ratchet gates/BOHEM
 wall to 400: the map's own people sheets, about 290 MB in a lit valley. VOTE plumber15-nothing-stays-behind-12-4.
 records/BOHEMIA_PLUMBER_FIFTEEN_A_WHOLE_SESSION_ON_A_CHEAP_LAPTOP_12_4_26.md
 
+JOBS 6 (jobs-six-01gkdyus): 12/5 LATEST -- BUILD 12/5n THE COMPANY'S NEXT GOAL (f3c3e466e), BUILT, NOT YET SEEN (rule 493(c)): Battle
+Brothers' ambitions, his best man asks on day 2, the phone's FEED lists the few to pick, +100 FOLLOWERS when kept; the board's words
+folded into its module; a big house's door now knows its size; THE BOARD'S QUESTS ARE PEOPLE re-aimed and struck. Its block is
+handoffs/JOBS.md. VOTE jobs6-the-companys-next-goal-12-5. Gate THE COMPANY'S NEXT GOAL.
 JOBS 5 (jobs-five-01gkdyuu): 12/4 LATEST -- BUILD 12/4zzq ONE COUNT FOR THE DOGS (b9dd25b0f), BUILT, NOT YET SEEN (EYES 4 ask
 rows 865 and 832). A hunt's client, card, ground and map say one number (each pack the band its fight deals); FOLLOWERS go under zero
 (FLAKES / A JOKE / RATS, the minstrel on losses). Its block is handoffs/JOBS.md. VOTE jobs5-one-count-for-the-dogs-12-4,
