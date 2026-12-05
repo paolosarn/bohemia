@@ -903,3 +903,8 @@ Status: SHIPPED (on main and live), RUNNING (a lane is on it now), QUEUED (on a 
 | 876 | Yo my chat i use everyda has no idea about you send the link where it can read all your files | 513: the repo link and reference/BOHEMIA_READ_ME_ANY_CHAT.md, the door for any chat | COORDINATOR | ANSWERED 12/4 |
 | 877 | Im gonna connect it to github im tired of the compression shit thats for 99%%%% of ppl but not me | 513: everything is in the repo in full; the master rebuilt the same turn | COORDINATOR | ANSWERED 12/4 |
 | 878 | Okay do a full sweep tell grok to do things to the whole enchilada man | 514: Grok round six (the sweep finished, the cheap laptop, Civ V a page a system, marketing, depth bar); every lane's next round | COORDINATOR, Grok, every lane | SENT 12/5 |
+| 879 | the weapons need weight: their own sounds, grunts when hit, a little screen shake | rule 515(a) | SOUNDS, COMBAT, FIGHT SCREEN | SENT 12/5 |
+| 880 | the camp retinue stands still at the back like Battle Brothers' caravan; protect it; most outdoor fights | rule 515(b) | COMBAT, STAFF | SENT 12/5 |
+| 881 | space and R like Battle Brothers on the laptop, and a way to do it on the phone | rule 515(c) | FIGHT SCREEN | SENT 12/5 |
+| 882 | a click past my action points still walks and ends my turn unless something stops me | rule 515(d) | COMBAT | SENT 12/5 |
+| 883 | the camera on the main fight, not the backline, room behind the enemy on the right | rule 515(e) | FIGHT SCREEN | SENT 12/5 |

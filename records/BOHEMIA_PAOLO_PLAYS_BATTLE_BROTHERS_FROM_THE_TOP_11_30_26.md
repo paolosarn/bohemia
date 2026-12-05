@@ -216,3 +216,30 @@ through search results only, NOT opened):
 NOT CONFIRMED WHICH MOD HE HAS: asked him its name (one question). When he names it, read its page and copy its renown
 layers the way rule 499(h) says (the mod's way first, then ours), into records/target/bb/renown.json's slots and STAFF 4's moment.
 Sources: nexusmods.com/battlebrothers/mods/1107, /332, /76, /445; steamcommunity.com/app/365360/discussions/3/3959288052804960391.
+
+
+## NOTE 14 (12/5): THE FIGHT NEEDS WEIGHT, THE CAMP IS THE CARAVAN, THE KEYS, THE LONG CLICK, THE CAMERA
+HIS WORDS: 'feel like as I'm playing the combat of Battle Brothers, like I'm realizing that it doesn't feel like there's enough weight between the weapon types. Like they don't get their own sound effects that I hear. I don't hear the people like moan and grunt as they get hit. The screen doesn't shake a little bit. Also, I want our backline of like, you know, our camp retinue people. Bro, they don't move. Like that's how Battle Brothers does caravans, bro. So it's just going to be like kind of the same vibes, bro. You kind of want to protect your caravan type shit. You know, not every battle has to have the caravan, but probably like in the outdoors, you're roaming around, bro. Like most of them will. Yeah, cycling through the combat is really annoying in my game because when I play on the laptop on my shit, I can press spacebar, I can press R to end the round once everyone I wanted to do anything. So that's the first thing, and we gotta find a way to do that on phone. And the next thing is like, bro, if I play the combat and I try to click a tile that's past my action points, then unless something interrupts me or an enemy is now in my way, it will still complete that action and end my turn. And also, I don't care about the camera being on the backline, people. The camera can just focus on the main battle part, because if the camera always has to focus on the main backline people always being included too, then it's just going to be looking ugly as fuck, and you don't give a lot of back room to behind the enemy's lines to the right side. So it's like really annoying. Yeah.'
+CHECKED (bb_all/1111_Keyboard Shortcuts, the combat table):
+- SPACEBAR or END = WAIT TURN: this man's turn goes to the end of the line (if he cannot wait, his turn ends). That is the
+  'cycling' he does.
+- ENTER or F = END TURN: this man is done, the next one acts.
+- R = END ROUND: every man who has not acted skips until the next round. (A dev blog says the button asks to confirm.)
+- TAB or D = the next man in line, A = the one before, SHIFT = the camera on the man acting, 1 to 9 = his skills,
+  ALT = the health bars, T = hide the trees, B = show the blocked tiles.
+- The long click is his report from play (BB draws the path past your points; the man walks what he can afford and his
+  turn is spent). Not on a wiki page; his play is the source.
+- Caravans: in Battle Brothers' escort and caravan fights the wagons stand on the field and do not move; you lose if they die.
+WHAT IT MEANS:
+(a) WEIGHT: every weapon kind sounds like itself (a club is not a knife is not a rifle), people grunt and groan when hit,
+    the screen gives a small shake on a hit (bigger on a heavy one, never a long one). Made sounds, never a real person's voice.
+(b) THE CAMP IS THE CARAVAN: the retinue (cook, barber, the camp people) stands still at the back, like Battle Brothers'
+    wagons, and you protect them. Most fights out on the roads and the wild have them; not every fight (a town job, a
+    tunnel, a boss den may not).
+(c) THE KEYS: on a laptop, Battle Brothers' own keys (space = wait, enter/F = end turn, R = end round). On a phone, the same
+    three as buttons on the fight screen, end round asking once to be sure.
+(d) THE LONG CLICK: tap a tile past what he can afford and the man walks as far as his points go along that path and his
+    turn ends, unless something stops him (a hit on the way, an enemy now in the path).
+(e) THE CAMERA frames the real fight, not the camp at the back, and leaves room behind the enemy's line on the right.
+OURS: VAMILY rule 515. Owners: SOUNDS (a), COMBAT (a shake trigger, b, d), FIGHT SCREEN (a shake, c, e), STAFF (b, who stands
+in the camp).
