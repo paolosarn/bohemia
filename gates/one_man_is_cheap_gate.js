@@ -50,7 +50,13 @@ if (MODE === 'data') {
   const twelve = night(12, 9, 4, U);
   ok('C4 the pressure grows with the crew: twelve men (nine hired at level 4) ' + twelve + ' a night, ' + (twelve / lone).toFixed(1) + ' times a lone man\'s', twelve >= 10 * lone);
   const body = s => s.slice(s.indexOf('THE GROUND IS BILLED BY HEADS'), s.indexOf('function rentAhead', s.indexOf('THE GROUND IS BILLED BY HEADS')));
-  ok('C5 the city page carries the engine\'s rentOn line for line', body(src).length > 500 && body(src) === body(fs.readFileSync(path.join(ROOT, 'engine/bohemia_towns.js'), 'utf8')));
+  /* THE CITY CARRIES IT BY ITS FILE OR BY A COPY LINE FOR LINE (PLUMBER NINE D 12/5, rule 495(a)): the city world loads
+     engine/bohemia_towns.js by its tag since this round; a check that compared only a pasted copy went red with the game the
+     same. Asked once, by gates/bohemia_on_the_page.js: on the page exactly once, and a paste must match the engine. */
+  const townsEng = fs.readFileSync(path.join(ROOT, 'engine/bohemia_towns.js'), 'utf8');
+  const townsOn = require('./bohemia_on_the_page.js').onPage(src, 'engine/bohemia_towns.js');
+  ok('C5 the city page carries the engine\'s rentOn line for line (' + townsOn.how + ')', body(townsEng).length > 500 && townsOn.ok
+    && (townsOn.how === 'its file' || body(src) === body(townsEng)));
   done();
 }
 

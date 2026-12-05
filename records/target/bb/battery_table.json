@@ -853,7 +853,7 @@
    "is": 1
   },
   {
-   "file": "slices/BOHEMIA_CITY_WORLD.html",
+   "file": "engine/bohemia_production.js",
    "find": "var COST_AMOUNT = (\\d+)",
    "what": "a builder plot costs one AA (the builder, hidden in the demo)",
    "is": 1
