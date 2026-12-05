@@ -1,6 +1,40 @@
 # WORLD THIRTEEN (one file per lane, written only by WORLD THIRTEEN and from 11/27 by WORLD SIXTEEN, its successor: the map's draw loop
 # and its people; newest block on top)
 
+WORLD TWENTY-FIVE (12/5, round one, ask row 874 and WORLD 23's NEXT): BUILD 12/5f - A STRANGER MEETS THE RAFT (68b0bcc5b) and
+BUILD 12/5g - THE RAFT WEARS ITS NAME (1c634a19f), BUILT, NOT YET SEEN. Record: records/BOHEMIA_WORLD_TWENTY_FIVE_A_STRANGER_MEETS_THE_RAFT_12_5_26.md.
+VOTE world25-a-stranger-meets-the-raft-12-5 (a picture: before, now, the dark opens).
+- MEASURED (rule 12): the landings were tuned 11/30 on the OLD fixed valley (7 of 13); since A NEW VALLEY EVERY GAME seats the towns by
+  the code, 40 new games served 3.5 of 14 towns (1 at the least); K7QM9X reproduced EYES 5 exactly (Reds 33, the Mob 40, nothing at
+  Anarchists). Not WORLD 21's build.
+- BUILT in slices/bohemia_rain_raft.js (one module): townDrains in buildNet (every town's own drain under the streets to the nearest
+  water within BOHEMIA_RAIN_RAFT.json raft.drain_blocks 12, drains feeding drains, nearest town first; 9.3 of 14 on the mean, 6 at the
+  least; K7QM9X 13 of 13, a landing 1 block from him); the net rebuilt when ctBases() hands a different set (it was keyed by om.seed
+  alone); tellNearest (the rain's @thewash post names the landing nearest him, words.feed_rain.txt_near, and the dark opens over it
+  and up the glass over the raft, the job places' fogReveal way, kept with the game); the frame reads N.open only; the landing's
+  raft is cut on its own box (vesselGeo) not a fixed 120 x 100 (a landing about a quarter cheaper on the 4x phone); 12/5g namePlate:
+  the named landing wears RAFT (words.plate) through MAP_PLATES, beside the raft away from his crew when they stand over it.
+- Gates: A STRANGER MEETS THE RAFT 7/0 (new, in the suite; planted no drains = EYES' empty rain); THE RAIN RAFT demo legs green
+  (16/0 once; its ALPHA SIDEWAYS L2 is a RACE, red 3 of 4 runs and red with main's module in a probe: something in the alpha restores
+  his saved spot [48, 48] seconds after the gate stands him at Boulder Beach); THE WASH TO THE LAKE 7/0; THE WATER FARE 7/0; THE WATER
+  HEARD 27/0; THE TOWNS READ TRUE 11/0 (10 landings now flood); ONE BATTERY 10/0; DEMO BUILD 25/0; DEMO IS CURRENT 16/0; VOTE TAB 66/0;
+  PAGES PUBLISH 31/0 (787 MB); THE WEIGHT 7/0. Main's own reds, none mine: GATE REGISTRY (51 orphans), PATCH LAYERS R2/R5.
+- EYES 5's 'RR.outflow() null 8 s after the rain': MEASURED fine on a stranger's K7QM9X (found within 1 s, the net built once).
+- NOT DONE, ROUTED: WORLD 23's NEXT (1), the fog cover's cost on travel (records/BOHEMIA_WORLD_TWENTY_THREE_TRAVEL_FRAMES_12_4_26.md):
+  row 870 is PLUMBER SIXTEEN's this round (the map's frames), so this lane did not touch slices/bohemia_the_real_fog.js. FOR PLUMBER
+  SIXTEEN: that record's (a) the lift in the mask, (b) only the unseen part of the cover on the glass, (c) a rebuild once a beat, then
+  the passes in ONE_RENDER and F4 re-aimed to sum a frame's covers; AND mapDepthBlit is the raft's cost (0.7 microseconds a CSS
+  pixel of its box on the 4x phone; the flood's cut 5 ms with 0.1 ms of drawing inside): a cut kept while the camera is still would
+  make every landing nearly free. WORLD 23's NEXT (2): RUN TWO's THE WASH door (BohemiaRainRaft.offer(id) on a landing town's screen
+  while it rains, the stop: stops().filter(s => s.kind === 'raft' && s.towns.some(t => t.name === town))); DIRECTION's drawn channel
+  for a far wash; SOUNDS' fire, trucks, torch, a band turning away. FOR RUN / PLUMBER: the alpha's late restore above.
+- NEXT, MINE: (1) when RUN TWO opens THE WASH door, gate it from the stranger's seat (a tap in the town in the rain opens the raft);
+  (2) the raft's tap and the town's: at the map's zoom the town takes a tap on most of a door landing's raft (town first, rule 133);
+  the RAFT plate answers, the raft's lower half did in the gate; measure from a finger at every point the way THE TOWNS READ TRUE P1
+  does; (3) WORLD 16's old NEXT (2), the roads' own life: a crew that meets a caravan of the town it feuds with leaves a fresh wreck.
+  NEVER a tool that waits for a tap (461(c)); gates in the foreground under 'timeout 560', one browser at a time; check the stamp
+  letter on origin/main right before the cut (12/5c and 12/5e went to other lanes in the same minutes).
+
 WORLD TWENTY-THREE (12/4, round one, WORLD 21's NEXT (1) and EYES 4's routes to the map): BUILD 12/4zzo - THE BANDS KEEP CLEAR
 (43472b580), BUILT, NOT YET SEEN. Record: records/BOHEMIA_WORLD_TWENTY_THREE_THE_BANDS_KEEP_CLEAR_12_4_26.md. VOTE world23-the-bands-keep-clear-12-4.
 - PREMISE MEASURED (rule 12): engine/bohemia_parties.js says WORLD built it (9/11) and the living map says 'WHERE A PARTY GOES and WHY is
