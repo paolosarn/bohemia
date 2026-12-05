@@ -1,5 +1,37 @@
 # BOSSES (written only by the BOSSES lane)
 
+## BOSSES THREE, 12/5/26: THE VAT, THE 22ND: POWER IN, MEAT OUT (BUILD 12/5u, 5a9501813); BOSSES TWO's NEXT 3: HIS HAND'S PERSON ON HIS PLACE'S ONE CAMERA
+Record: records/BOHEMIA_BOSSES_THE_VAT_12_5_26.md. Gates: THE VAT 18/0 (new, registered, about 8 min); THE SEED 19/0 and THE SOIL 14/0
+(each a new K1). VOTE bosses-the-vat-12-5.
+- HIM: found by a tin with no label after THE SEED (boss_map.json row 22), THE VAT HALL on an industrial block, 'Eat up.', kind gladiator,
+  BB's city states round him (conscripts, a gunner, the Indebted, an officer champion), the works board. His feed tanks: the reach
+  engine's 'vats' (one REACH entry), +3 FOOD a stop after he falls. Prize The Last Cleaver (armory.json, between BB's Butcher's and
+  Military Cleaver, 3,030), hoard 1,120 (ECONOMY's tool). Lair twelve round him: 25 won in 100, 3.27 down; the ladder climbs 41 to 24.
+- CULTURE ((33) in slices/bohemia_bosses.js): at your place or his hall, once a day, 3 batteries in, 12 FOOD out; NO POWER under 3 (the
+  row's 'why' map; one function bandOf() for the band and BohemiaBosses.verbBand(id)). THE VAT at your place (home_base.json builds.vat
+  4 tape, +4 food, +3 worked; home_worth earned.vat; lot catalogue; its sound 'vat'); its picture is the water tank's (HF_PIECE) until
+  HOME BASE cuts its own. 4 OF 15 open at the start.
+- ART: tools/bohemia_bosses_the_vat_body_12_5_26.py (the SEED's way; the first stills read as a pale egg twice: black boots, black
+  crop and beard fixed it), tools/bohemia_bosses_the_vat_places_12_5_26.py (the hall and three fermenters, the feed tank, the starter),
+  the hand icon 'starter' (the venv: python3.11 -m venv <scratchpad>/bpyv && pip install bpy==4.2.0 pillow numpy scipy, about 2 min).
+- THE ONE TABLE: a battery number in a row needs `node tools/bohemia_economy_two_the_battery_table.js seed` and a sentence that names
+  batteries may hold ONLY battery numbers (the table counts every digit): CULTURE's tip says 'A DOZEN FOOD'. Never a typed fallback for a
+  price in the page: the table finds the fade's price by the first 'cost = V.cost | 0 || n' and stamped CULTURE's draft to 1 (gate C1).
+- NEXT 3 DONE AND A STALE CHECK FOUND: HOME BASE's ONE CAMERA (11/28) took his place's camera bar away; the next-three gate's H1 waited for
+  it and was red for every boss it walks. Both walks now live in tools/bohemia_bosses_his_camera.js (seesPerson, seesThing), read the one
+  camera HOME BASE's way, answer a road card first; the ladder walk calls it under LADDER_CAM=1 (K1 in THE SOIL's, THE SEED's, THE VAT's
+  gates: THE GREENKEEPER, THE LIBRARIAN, THE TECH on the glass by name). NEXT 2 (the plots as a building's job) stays his call, not asked.
+- RUN THE WALKS ONE AT A TIME: three walks side by side on this 4-core box made false reds (V1 SMELT at THE VAT's door, SOW at THE SEED's,
+  THE PLATE never stood in THE HARD PLACES); each green alone. The walk records A.where (the company, his place, your place) now.
+- RED ON MAIN, NOT THIS LANE'S: THE PRIZES ARE WORTH THE BLOOD W4 (the battery table's 5 faults: training_hall.json's crowns and course
+  prices outside the table, the settlement screen's yard swap price copy gone): ECONOMY's or the training hall's owner. Its pinned lair
+  count is 12 now; HIS PLACE IS EARNED's pinned buildings 15.
+- NEXT: (1) THE COLD (23), the ladder's next: 'the last compressor... chill meat, medicine and culture, which no granary can hold' (BB
+  first: BB's food spoils by the day; ours: what the cold keeps), the same list (THE VAT's wiring list in BOSSES TWO's block below, plus
+  the table's seed); (2) run the next-three gate's THE BARBER (a thing on a lot, seesThing's first real walk, about 40 min, solo) and THE
+  SMITH (a person) to see their H1 green on the one camera; (3) THE VAT's tank and THE SEED STORE stand in other pieces at your place
+  (water tank, shed): ask HOME BASE for their own pieces through the ask list, or cut them if HOME BASE is idle.
+
 ## BOSSES TWO, 12/4/26: THE SOIL IN HIS OWN BODY (BUILD 12/4a, 9d0c21ea8), THEN THE SEED, THE 21ST: PLANT IT ONCE, EAT EVERY DAY (BUILD 12/4zza, 2e6cb4fba); RULE 510, ONE LADDER
 Records: records/BOHEMIA_BOSSES_THE_SOIL_HIS_OWN_BODY_12_4_26.md, records/BOHEMIA_BOSSES_THE_SEED_12_4_26.md. Gates: THE SOIL 12/0 (new H1),
 THE SEED 17/0 (new, registered, about 7 min). VOTE bosses-the-soil-his-own-body-12-4, bosses-the-seed-12-4.

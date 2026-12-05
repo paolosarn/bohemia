@@ -1,3 +1,9 @@
+BOSSES THREE (bosses-three-01gkdyusp): 12/5 LATEST -- BUILD 12/5u THE VAT: POWER IN, MEAT OUT (5a9501813), BUILT, NOT YET SEEN (the ladder's 22nd,
+rules 497, 510). Its block is handoffs/BOSSES.md. Found by a tin after THE SEED; his feed tanks +3 FOOD a stop after he falls; CULTURE: 3 batteries
+in, 12 FOOD out at your place, NO POWER when broke; THE VAT at your place (4 OF 15 open). The camera walk for a boss's person or thing moved to
+tools/bohemia_bosses_his_camera.js and reads HOME BASE's ONE CAMERA (the next-three gate's H1 had been stale red since 11/28). VOTE bosses-the-vat-12-5.
+Gate THE VAT 18/0. records/BOHEMIA_BOSSES_THE_VAT_12_5_26.md
+
 PLUMBER 16 (plumber-sixteen-01gkdyuyd): 12/5 LATEST -- BUILD 12/5t THE CHEAP LAPTOP BREATHES (b3edb1c6f), BUILT, NOT YET SEEN (rule 512(c),
 ask rows 868 and 870). Its block is handoffs/PLUMBER.md. The tab measured the operating system's way (one reader: tools/bohemia_iphone_count.js
 tabMem and memDump). His path on a cheap laptop 2,087 -> 1,537 MB at the most, flat over the towns; the phone 2,223 -> 1,713: the map's people
