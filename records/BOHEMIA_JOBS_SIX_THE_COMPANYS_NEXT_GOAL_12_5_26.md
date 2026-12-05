@@ -114,8 +114,8 @@ MEASURED AFTER (gate THE COMPANY'S NEXT GOAL 8/0, the demo upright, a new crew, 
 3. Pay by renown (fork, JOBS 4 s5): Battle Brothers' contract.nut getReputationToPaymentMult is not in this repo's library (grep of
    reference/ finds nothing): ours stays TUNING's x1 to x4.5; Grok's next round can fetch the script line.
 4. One contract at a time (Grok ASK 53 item 3; ours two, rule 51): a fork for the coordinator, unchanged.
-5. THE BOARDS ALWAYS HAVE WORK's Anarchists flake: one run this round, 24/0, Anarchists 2 people on both the seeded and the new game.
-   The 1-in-3 empty board was not seen; a second and third run were not made (5.5 minutes each).
+5. THE BOARDS ALWAYS HAVE WORK's Anarchists flake: three runs this round (after the push too), 24/0 each, Anarchists 2 people on every
+   board read (the seeded valley and a new game). JOBS 5's 1-in-3 empty board was not seen in 3.
 6. 497(b) (the line fits the lookout, a delivery the stall) and GAP 3/4: not started.
 7. For ECONOMY: tools/bohemia_economy_two_write_the_table.py no longer describes records/target/bb/battery_table.json (re-running it
    dropped 47 lines of other lanes' hand-made rows: the raft's fares, the bosses' hoards, band a_hoard); hand edits should go through the

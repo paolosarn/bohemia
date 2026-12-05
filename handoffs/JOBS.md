@@ -30,7 +30,8 @@ records/BOHEMIA_JOBS_SIX_THE_COMPANYS_NEXT_GOAL_12_5_26.md (s1 the checks, s2 th
   Win Against 12 (250) once a fight's foe count is kept, Player Banner when a standard exists, Sergeant Sash with the perk; a goal's
   morale on LET IT GO when moods exist. (3) 497(b) the line fits the lookout, a delivery the stall (HOME BASE). (4) GAP 3 draw him
   out, GAP 4 the dirty work. (5) the forks for the coordinator: pay by renown (contract.nut's line is not in our library: a Grok ask),
-  one contract at a time (Grok ASK 53 item 3). (6) THE BOARDS ALWAYS HAVE WORK's Anarchists flake: 1 run green this round, run 2 more.
+  one contract at a time (Grok ASK 53 item 3). (6) THE BOARDS ALWAYS HAVE WORK's Anarchists flake: NOT SEEN in 3 runs this round (24/0 each, Anarchists 2 people on every
+  board read); watch it, close it if a 4th lane's runs stay green.
   (7) For ECONOMY: tools/bohemia_economy_two_write_the_table.py no longer matches battery_table.json (re-running it drops other lanes'
   hand rows); this round edited the table by hand (the reserve's band and rows, the two retired copies out) and ran only `seed`.
 [bb Battle Brothers' ambitions: a few to pick when the company has none, a hundred renown each, Make Nobles Aware the door to the noble houses.]
