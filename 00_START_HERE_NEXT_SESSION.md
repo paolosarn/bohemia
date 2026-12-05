@@ -36,6 +36,8 @@ empty lots breathe once; the first desk is food, water, a wall and MORE; a buy s
 Gates read the whole first desk by a real tap on MORE (tools/bohemia_home_desk.js). His place's dead cameras off the site (898 of 900 MB). VOTE
 home-base-the-first-build-12-4. records/BOHEMIA_HOME_BASE_THE_FIRST_BUILD_12_4_26.md
 
+PERKS 5 (perks-five-01gkdyur): 12/5 LATEST -- BUILD 12/5c THE PART BRINGS ITS PERK, BUILT, NOT YET SEEN (rule 509(e)(f): the implant card's default D, seven perks on five real parts, no level point, each awake after its days). Its block is handoffs/PERKS.md. NEXT: the back room that fits a part (routed), his letter on D/E/F, the LOOK X/Y/Z. records/BOHEMIA_PERKS_FIVE_THE_PART_BRINGS_ITS_PERK_12_5_26.md
+
 PERKS 4 (perks-four-01gkdyut): 12/4 LATEST -- BUILD 12/4zzl THE LAST TWELVE PERKS, BUILT, NOT YET SEEN (rule 509(e)(f)). Its block is handoffs/PERKS.md.
 The last twelve perks that were only a number now each do a thing in the fight (BUILT LIKE A DOOR, HEADHUNTER and Battle Brothers' Dazed,
 HARD HEAD, LEAVES A MARK, FINISHER, THREADS THE NEEDLE, CARRIES THE WEIGHT, NO QUIT, BLOOD UP with Battle Brothers' attention, SLEDGE WORK,

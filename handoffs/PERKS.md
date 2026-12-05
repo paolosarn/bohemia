@@ -1,5 +1,41 @@
 # PERKS (research only, VAMILY rule 509, Paolo 12/2) -- written only by this lane, newest first
 
+PERKS 5 (perks-five-01gkdyur): 12/5 LATEST -- A BUILDING LANE FOR THE PERK TREE ONLY (rule 509(e)(f); CHARACTER keeps the looks).
+BUILD 12/5c - THE PART BRINGS ITS PERK (0cda2b092), BUILT, NOT YET SEEN. THE IMPLANT CARD'S DEFAULT D IS IN THE GAME. VOTE
+perks5-the-part-brings-its-perk-12-5 (a stand-in: the real fight at night, their rifleman unseen, he fires, the camera eye finds
+him by the flash); the letter stays on perks2-the-implant-perks-12-3. Record records/BOHEMIA_PERKS_FIVE_THE_PART_BRINGS_ITS_PERK_12_5_26.md.
+DONE (D: fit the part, its perks are his, NO level point, each awake after the part's days: knee/arm 14, ear 30, eye 60, heart 0):
+  MARCHES ON IT (knee: plate costs no walk; walkCap, the AI's steps, roster weightClass' words); CAUGHT STUMBLE (knee: the charge's
+  and trample's stagger never takes his turn; staggers(), the ONE test both now ask); STEADY GRIP (arm: a burst keeps 0% of its
+  recoil, a swap +1 AP; recoilOf(), the ONE recoil burstOn, the drone shot and the aim line read; armSlow in swapCost, swapCostOf and
+  the AI's swapNext); WON'T LET GO (arm: the whip's disarm rolls, the hand holds; whipLanded); SEES THE FLASH (eye: at night a gun
+  of theirs that fires shows to his crew through the next round, a line from his eye, any distance; spendRound marks, sideSees asks
+  flashSeen); SWITCHED OFF (ear: no shout, COME AT ME or ON ME reaches him; shoutHears, the taunt's targets, rallyable); KEEPS TIME
+  (pacemaker: no death roll where he falls; won he lives, anything else the fall's own roll at the end; fall + heartsSettle in emit
+  before 'over'). Each felt number ours.json perk_<id>; the fight's one test IMP(u, id); 'implants' on the company.
+WHERE: records/target/bb/implant_perks.json (new, ONLY by tools/bohemia_perks5_the_part_brings_its_perk.py write; 'check' holds
+  worn_by to the rolls through CHARACTER's tools/bohemia_character_implants.py worn()); engine/bohemia_roster.js partsOf,
+  implantPerks(m, today), fitImplant(m, id, day), implantLines, company(crew, today); the crew screen passes S.today and draws one
+  line a part (WAKES IN N DAYS while healing).
+WHO HAS ONE NOW: the old guard (person_rare_5, a rare hire, his drawn knee); the heavies' champion (enemy_champion_heavy_1, arm);
+  person_town_14 (the Drill Sergeant follower, a knee, fights as staff).
+THREE CHANGED FROM THE CARD'S DRAFT (said in the record s2): MARCHES ON IT (no breath on a step exists in the fight), CAUGHT STUMBLE
+  (the shove is BUILT LIKE A DOOR's), KEEPS TIME (halved was only a number).
+GATE: THE PART BRINGS ITS PERK 17/0 (new, in the suite; --plant red on P2). NO PERK OFFERED DOES NOTHING 46/0; THE PERKS ARE LIVE
+  47/0; THE PERKS FIT 10/0; EVERY PERK A PICTURE 5/0; HEAVY ARMOUR COSTS A TILE 8/0; EVERY MAN ACTS ON AUTO 22/0; DEMO BUILD 25/0;
+  VOTE TAB 66/0; PAGES PUBLISH 31/0; THE WEIGHT 7/0 (site 787 of 870, door 9.0 MB; rule 512 held).
+Main's own reds, the same on a clean main checkout: SOURCED NUMBERS (86 typed, leg k), THE PATCH LAYERS R2 (FIGHT 457 > 422) and R5
+  (91 > 90), ONE NUMBER (the fight readout), ROSTER SCREEN (the man's card leg). This round added no hook marker, no typed number.
+NEXT (in order): (1) THE BACK ROOM: a surgeon in a town fits a part (fitImplant is its one door; the price and the risk rolls off
+  implants.json are ECONOMY's, the screen RUN TWO's): ROUTED, build the perk side the moment it lands; (2) his letter on D/E/F: E or F
+  changes implant_perks.json 'way' and implantPerks only; (3) the LOOK X/Y/Z waits, default Y; (4) CARGO POCKETS' gate leg when UI
+  draws the two pockets; (5) improve what is there (rule 482): the seven's numbers to TUNING's table review; a staggered man kept on
+  his feet and a lit flash are only words over the man (ANIMATION / FIGHT SCREEN when they have room).
+[bb Battle Brothers has no implants; the parts answer its own moves, built as it has them: the charge's and trample's stagger, the
+whip's disarm, the night's sight]
+[analog horror: the camera eye's chip shows the clinic's test pattern for one frame when it wakes; the knee logs every step to a
+server that went dark with the dollar]
+
 PERKS 4 (perks-four-01gkdyut): 12/4 LATEST -- A BUILDING LANE FOR THE PERK TREE ONLY (rule 509(e)(f); CHARACTER keeps the looks).
 BUILD 12/4zzl - THE LAST TWELVE PERKS (fe7322336), BUILT, NOT YET SEEN. NO PERK THE LEVEL-UP OFFERS IS ONLY A NUMBER NOW. VOTE
 perks4-the-last-twelve-12-4 (a stand-in: it shows, asks nothing; the real fight, a bottle that misses and the ground burns). Record
