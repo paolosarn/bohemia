@@ -135,6 +135,16 @@
   var MASKS = (function () { try { var t = root.top; if (t && t.document) return t.__WEAR_SHEET_MASKS || (t.__WEAR_SHEET_MASKS = MASKS_T ? MASKS_T.JSON.parse('{"by":{},"order":[],"made":0,"used":0,"ms":0,"lastAt":-1000000000}') : { by: new t.Object(), order: [], made: 0, used: 0, ms: 0, lastAt: -1e9 }); } catch (e) {} return { by: {}, order: [], made: 0, used: 0, ms: 0, lastAt: -1e9 }; })();
   function maskEntry(W, H, bits) { var t = MASKS_T; if (!t) return { w: W, h: H, bits: bits }; var o = new t.Object(); o.w = W; o.h = H; o.bits = new t.Uint32Array(bits); return o; }
   var MASK_MAX = 24, MASK_STRIP = 512;
+  /* PLUMBER 16 12/5 (rule 512(c), engine/bohemia_idles.js __A_SHEET_AT_THE_SIZE_IT_IS_DRAWN__): a sheet the map unpacked smaller than its
+     file (img.__kx, img.__ky) still answers in the file's pixels (naturalWidth, src); a read of it on this page (the old ways below: no
+     worker, a page from disk, a checker's switch) reads the file's rectangle from the shrunk picture, nearest, never a wrong rectangle.
+     The worker's mask reads the file itself and is the same as before. */
+  function readRect(g, img, x, y, w, h) {
+    var kx = img && img.__kx, ky = img && img.__ky;
+    if (!kx && !ky) { g.drawImage(img, x, y, w, h, 0, 0, w, h); return; }
+    var sm = g.imageSmoothingEnabled; g.imageSmoothingEnabled = false;
+    g.drawImage(img, x * (kx || 1), y * (ky || 1), w * (kx || 1), h * (ky || 1), 0, 0, w, h); g.imageSmoothingEnabled = sm;
+  }
   function sheetMask(img) {
     if (root.BohemiaWear.cellReads || !img || typeof img.naturalWidth !== 'number' || !img.complete) return null;
     var u = img.currentSrc || img.src, W = img.naturalWidth, H = img.naturalHeight;
@@ -149,7 +159,7 @@
     cv.width = W; cv.height = sh;
     var g = cv.getContext('2d', { willReadFrequently: true });
     for (var y0 = 0; y0 < H; y0 += sh) {
-      var hh = Math.min(sh, H - y0); g.clearRect(0, 0, W, sh); g.drawImage(img, 0, y0, W, hh, 0, 0, W, hh);
+      var hh = Math.min(sh, H - y0); g.clearRect(0, 0, W, sh); readRect(g, img, 0, y0, W, hh);
       var d = g.getImageData(0, 0, W, hh).data, base = y0 * W;
       for (var i = 0, n = W * hh, p = 3; i < n; i++, p += 4) if (d[p] >= 128) { var q = base + i; bits[q >>> 5] |= (1 << (q & 31)); }
     }
@@ -262,7 +272,8 @@
       if (ASYNC.wait.has(per) && ASYNC.wait.get(per)[key]) return undefined;
       var wk = ASYNC.wait.get(per) || {}; wk[key] = 1; ASYNC.wait.set(per, wk); ASYNC.asked++;
       try {
-        createImageBitmap(img, x, y, w, h).then(function (bm) {
+        (img.__kx || img.__ky ? createImageBitmap(img, Math.round(x * (img.__kx || 1)), Math.round(y * (img.__ky || 1)), Math.max(1, Math.round(w * (img.__kx || 1))), Math.max(1, Math.round(h * (img.__ky || 1))), { resizeWidth: w, resizeHeight: h, resizeQuality: 'pixelated' })
+          : createImageBitmap(img, x, y, w, h)).then(function (bm) {
           var r2 = null;
           try { if (!SCR) SCR = document.createElement('canvas');
             if (SCR.width < w || SCR.height < h) { SCR.width = Math.max(SCR.width, w); SCR.height = Math.max(SCR.height, h); }
@@ -279,7 +290,7 @@
       if (!SCR) SCR = document.createElement('canvas');
       if (SCR.width < w || SCR.height < h) { SCR.width = Math.max(SCR.width, w); SCR.height = Math.max(SCR.height, h); }
       var g = SCR.getContext('2d', { willReadFrequently: true });
-      g.clearRect(0, 0, w, h); g.drawImage(img, x, y, w, h, 0, 0, w, h);
+      g.clearRect(0, 0, w, h); readRect(g, img, x, y, w, h);
       res = find(g.getImageData(0, 0, w, h).data, w, h, hw || HW);
     } catch (e) { res = null; }
     try { if (typeof performance !== 'undefined' && performance.now() - t0 > ASYNC.slowMs && ++ASYNC.slow >= 2 && !root.BohemiaWear.syncAnchor) ASYNC.on = true; } catch (e) {}

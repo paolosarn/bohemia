@@ -27115,11 +27115,57 @@ function rigCanvas(fr){
   c = document.createElement('canvas'); c.width = fr.width; c.height = fr.height;
   if (!rigSheetLive(fr)) return c;   /* its sheet let go under a fight: blank, and not kept */
   var x = mapSpriteCtx(c); x.imageSmoothingEnabled = false;   /* __A_SPRITE_IS_MADE_IN_MEMORY__: its pixels are read (the outline), never off the GPU */
-  if (fr.sw > 0 && fr.sh > 0) x.drawImage(fr.__sheet, fr.sx, fr.sy, fr.sw, fr.sh, fr.ox, fr.oy, fr.sw, fr.sh);   /* a packed cell with no pixels has no rectangle */
+  if (fr.sw > 0 && fr.sh > 0) rigSheetDraw(x, fr.__sheet, fr.sx, fr.sy, fr.sw, fr.sh, fr.ox, fr.oy, 1, 1);   /* a packed cell with no pixels has no rectangle */
   RIG_LRU.set(fr.__id, c);
   while (RIG_LRU.size > RIG_LRU_MAX) RIG_LRU.delete(RIG_LRU.keys().next().value);
   return c;
 }
+/* __THE_MAPS_PEOPLE_AT_THE_SIZE_THEY_ARE_DRAWN__ (PLUMBER 16, 12/5/26, VAMILY rule 512(c), ask row 868; PLUMBER 15's road to 400,
+   item 0; engine/bohemia_idles.js __A_SHEET_AT_THE_SIZE_IT_IS_DRAWN__ is the reader). MEASURED (a cheap laptop, 1366 x 768 at 1x, his
+   path, Chromium's memory dump): the map's people pictures, the gangs' and the towns' packed sheets and the idle sheets, 39 files and
+   322 MB unpacked, are unpacked at the size they were rendered, a man in a 112-wide box, and the map never draws a man bigger than that
+   box at 56 CSS px times his own men's 0.92 (a crowd's 2/3; mapPersonDraw; the street stop is off, STREET.on): 52 CSS px, which is
+   0.46 of the file's pixels on a 1x screen and 0.92 on a 2x one. NOW each is unpacked at mapSheetK() of its size (the screen's own
+   pixel ratio times that most; 1 on a 3x phone, so his iPhone draws exactly as before), off the thread, nearest-sampled the way the
+   map draws (imageSmoothing off), and a frame's rectangle stays in the FILE'S pixels: the one draw (rigSheetDraw) scales it, and takes
+   only the shrunk picture's pixels whose sample came from inside that rectangle (an idle sheet's cells touch with no gap, so a pixel
+   that straddles the edge may hold the neighbour's pose: it is left out, never drawn). A screen whose pixel ratio grows past the one a
+   sheet was cut for sharpens at the next town or fight (every sheet is asked again then). window.__MAP_SHEETS_FULL: the old way. */
+var MAP_SHEET_K = { on: true, most: 0, dpr: 0 };
+function mapSheetK(){
+  if (!MAP_SHEET_K.on || window.__MAP_SHEETS_FULL || window.__SHEETS_AT_FILE_SIZE) return 1;
+  try { if (typeof STREET !== 'undefined' && STREET.on) return 1; } catch (_e) {}   /* the street stop draws a man bigger: the old way while it is on */
+  var d = Math.max(1, Math.min(3, +(window.devicePixelRatio || 1) || 1));
+  var most = 0.5 * Math.max(MAP_PERSON_K, (typeof MAP_CREW_K !== 'undefined' && MAP_CREW_K.body) || 1);   /* the 112 box drawn at 56 CSS px, times the biggest a man is drawn */
+  MAP_SHEET_K.dpr = d; MAP_SHEET_K.most = most;
+  return Math.min(1, Math.ceil(most * d * 100) / 100);
+}
+/* the idle module on this page unpacks the map's own idle sheets (rig_idles/map*.webp) at the same size; any other sheet whole */
+window.BOHEMIA_IDLES_K = function(u){ return /rig_idles\/map[^\/]*\.webp/.test(String(u || '')) ? mapSheetK() : 1; };
+function mapSheetBitmap(blob, name, url){   /* a people sheet's bitmap: at the size the map draws it (his own sheet whole) */
+  var B = window.BohemiaIdles;
+  if (B && typeof B.bitmapAt === 'function') return B.bitmapAt(blob, name === 'BOHEMIA_RIG_YOU' ? 1 : mapSheetK(), url);
+  return createImageBitmap(blob);
+}
+/* a span [A, B) of the file's pixels on a sheet shrunk by k: only the shrunk pixels whose nearest sample lies inside it */
+function rigSpan(A, B, k){
+  var a = A * k, b = B * k, i = Math.floor(a), j = Math.floor(b);
+  if (a > i && Math.floor((i + 0.5) / k) < A) a = i + 1;
+  if (b > j && Math.floor((j + 0.5) / k) >= B) b = j;
+  return [a, b];
+}
+/* draw the rectangle (sx, sy, sw, sh) of a sheet, in the file's pixels, at (dx, dy) with each file pixel kx by ky on the target */
+function rigSheetDraw(t, im, sx, sy, sw, sh, dx, dy, kx, ky){
+  var px = im && im.__kx, py = im && im.__ky;
+  if (!px && !py) { t.drawImage(im, sx, sy, sw, sh, dx, dy, sw * kx, sh * ky); return; }
+  px = px || 1; py = py || 1;
+  var X = rigSpan(sx, sx + sw, px), Y = rigSpan(sy, sy + sh, py);
+  if (X[1] <= X[0] || Y[1] <= Y[0]) return;
+  var ax = X[0] / px - sx, ay = Y[0] / py - sy;
+  t.drawImage(im, X[0], Y[0], X[1] - X[0], Y[1] - Y[0], dx + ax * kx, dy + ay * ky, (X[1] - X[0]) / px * kx, (Y[1] - Y[0]) / py * ky);
+  MAP_SHEET_K.draws = (MAP_SHEET_K.draws | 0) + 1;
+}
+try { window.MAP_SHEET_K = MAP_SHEET_K; window.rigSheetDraw = rigSheetDraw; } catch (_e) {}
 /* the frame into its box on the glass (dx, dy, w, h), clipped to the box the canvas was */
 function rigBlit(fr, dx, dy, w, h){
   if (fr instanceof RigFrame && !rigSheetLive(fr)) return;   /* __THE_MAP_LETS_ITS_SHEETS_GO_UNDER_THE_FIGHT__ */
@@ -27133,7 +27179,7 @@ function rigBlit(fr, dx, dy, w, h){
   var x0 = Math.max(0, fr.ox), y0 = Math.max(0, fr.oy), x1 = Math.min(fr.width, fr.ox + fr.sw), y1 = Math.min(fr.height, fr.oy + fr.sh);
   if (x1 <= x0 || y1 <= y0) return;
   if (window.MAP_DEPTH_CORE && fr.cw == null) window.MAP_DEPTH_CORE.push([dx + x0 * kx, dy + y0 * ky, (x1 - x0) * kx, (y1 - y0) * ky]);   /* __THE_MAN_BEHIND_IS_CUT_ON_THE_GPU__: where the frame's own box is */
-  g.drawImage(fr.__sheet, fr.sx + (x0 - fr.ox), fr.sy + (y0 - fr.oy), x1 - x0, y1 - y0, dx + x0 * kx, dy + y0 * ky, (x1 - x0) * kx, (y1 - y0) * ky);
+  rigSheetDraw(g, fr.__sheet, fr.sx + (x0 - fr.ox), fr.sy + (y0 - fr.oy), x1 - x0, y1 - y0, dx + x0 * kx, dy + y0 * ky, kx, ky);   /* __THE_MAPS_PEOPLE_AT_THE_SIZE_THEY_ARE_DRAWN__ */
 }
 /* ==== /__THE_MAP_DRAWS_FROM_THE_SHEET__ ==== */
 /* ==== __FIRST_PLAY_IS_LIGHT__ (PLUMBER 6, 11/6/26; rule 418(a), ask line 475): THE TITLE COVERS THE MAP. Measured: behind the
@@ -27318,8 +27364,8 @@ function rigSheetCellCanvas(S, row, col){
   var m = S && S.meta; if (!m || !S.img) return null;
   var c = document.createElement('canvas'); c.width = m.w; c.height = m.h;
   var x = c.getContext('2d', { willReadFrequently: true }); x.imageSmoothingEnabled = false;
-  if (S.pk) { var i = (row * S.pk.cols + col) * 6, t = S.pk.t; if (t[i + 4] && t[i + 5]) x.drawImage(S.img, t[i], t[i + 1], t[i + 4], t[i + 5], t[i + 2], t[i + 3], t[i + 4], t[i + 5]); }
-  else x.drawImage(S.img, col * m.w, row * m.h, m.w, m.h, 0, 0, m.w, m.h);
+  if (S.pk) { var i = (row * S.pk.cols + col) * 6, t = S.pk.t; if (t[i + 4] && t[i + 5]) rigSheetDraw(x, S.img, t[i], t[i + 1], t[i + 4], t[i + 5], t[i + 2], t[i + 3], 1, 1); }
+  else rigSheetDraw(x, S.img, col * m.w, row * m.h, m.w, m.h, 0, 0, 1, 1);   /* __THE_MAPS_PEOPLE_AT_THE_SIZE_THEY_ARE_DRAWN__: a shrunk sheet read back at the file's size */
   return c;
 }
 try { window.rigSheetCellCanvas = rigSheetCellCanvas; } catch (_e) {}
@@ -27369,7 +27415,7 @@ function rigSheetLoad(S, name){
         var picP = function(){ var im = new Image(); im.onload = function(){ landP(im); }; im.onerror = function(){ S.pk = null; S.__wholeOnly = true; S.state = 0; rigSheetLoad(S, name); }; im.src = pk.url; };
         if (window.__SHEETS_NO_BITMAP || typeof window.createImageBitmap !== 'function') { picP(); return; }
         fetch(pk.url).then(function(r){ if (!r.ok) throw new Error('' + r.status); return r.blob(); })
-          .then(function(b){ return createImageBitmap(b); }).then(function(bm){ try { bm.naturalWidth = bm.width; bm.naturalHeight = bm.height; bm.complete = true; bm.src = bm.currentSrc = new URL(pk.url, document.baseURI).href; } catch (_x) {} landP(bm); }, picP);   /* its own address: BohemiaWear's mask worker fetches the atlas itself */
+          .then(function(b){ return mapSheetBitmap(b, name, pk.url); }).then(function(bm){ try { if (!bm.naturalWidth) { bm.naturalWidth = bm.width; bm.naturalHeight = bm.height; } bm.complete = true; bm.src = bm.currentSrc = new URL(pk.url, document.baseURI).href; } catch (_x) {} landP(bm); }, picP);   /* its own address: BohemiaWear's mask worker fetches the atlas itself */
       });
       var land = function(im){ S.meta = m; S.img = im; S.state = 2; if (name !== 'BOHEMIA_RIG_YOU') MAP_PACKED.whole++; MAP_PACKED.wholeMB += (im.width || 0) * (im.height || 0) * 4 / 1048576; MAP_PACKED.by[name] = 'whole ' + im.width + 'x' + im.height; mapSheetLanded(); };   /* PLUMBER 8 __A_SHEET_LANDING_DRAWS_ONCE__ */
       var asPicture = function(){ var im = new Image(); im.onload = function(){ land(im); }; im.onerror = function(){ S.state = 3; }; im.src = name + '.png'; };
@@ -27379,7 +27425,7 @@ function rigSheetLoad(S, name){
          frame while it lands 16.8 ms) and draws the same pixels (records/BOHEMIA_CHARACTER_TWO_THE_CONE_COMES_OFF_11_26_26.md) */
       if (window.__SHEETS_NO_BITMAP || typeof window.createImageBitmap !== 'function') { asPicture(); return; }
       fetch(name + '.png').then(function(r){ if (!r.ok) throw new Error('' + r.status); return r.blob(); })
-        .then(function(b){ return createImageBitmap(b); }).then(function(bm){ try { bm.naturalWidth = bm.width; bm.naturalHeight = bm.height; bm.complete = true; bm.src = bm.currentSrc = new URL(name + '.png', document.baseURI).href; } catch (_x) {} land(bm); }, asPicture);   /* it answers like the picture (BohemiaWear's once-a-sheet mask is keyed by src) */
+        .then(function(b){ return mapSheetBitmap(b, name, name + '.png'); }).then(function(bm){ try { if (!bm.naturalWidth) { bm.naturalWidth = bm.width; bm.naturalHeight = bm.height; } bm.complete = true; bm.src = bm.currentSrc = new URL(name + '.png', document.baseURI).href; } catch (_x) {} land(bm); }, asPicture);   /* it answers like the picture (BohemiaWear's once-a-sheet mask is keyed by src) */
     }).catch(function(){ S.state = 3; });
   } catch (_e) { S.state = 3; }
 }
@@ -28854,7 +28900,19 @@ function mapGroundBegin(ox,oy,night,G){
      glass shows, twice over. Such a picture is now the glass's own size; the pixels on the glass are the same pixels. */
   if(MG.lastTW!==undefined && MG.lastTW!==TW) MG.twAt=now;
   MG.lastTW=TW;
+  /* __THE_MARGIN_FITS_THE_WALK__ (PLUMBER 16, 12/5/26, ask row 870, rule 480(c), 512(c): EYES 5's cheap laptop crosses the map at 4.6
+     frames a second). MEASURED (the laptop, 1366 x 768 at 1x, 4x CPU, a long travelTo, mapGroundBlit and mapGroundEnd timed): the
+     slide itself is a whole-pixel copy (0.3 ms); the cost was the ground PAINTED AGAIN: a route walks about 100 CSS px a second at the
+     opening zoom and the margin was four blocks (72 px), so he ran off it every 0.7 s: 11 whole paints in 8 s ('margin'), 1.1 s of the
+     8, each one a frame of up to 132 ms. NOW while a route walks (TRAVEL) the margin is ten blocks, never past travelDev device pixels
+     (a laptop 180 CSS px, his 3x phone 120): a paint lasts 2 to 4 s of walking (the 4 s freshness still holds), about 7 MB of picture
+     on the laptop and 25 on the phone while he walks (19 before), none standing (a still map's picture has no margin, as before).
+     MAP_GROUND.travelK = 0 is the old way. */
+  if(MG.travelK!==0 && typeof TRAVEL!=='undefined' && TRAVEL && TRAVEL.path && TRAVEL.i<TRAVEL.path.length){
+    var __mt=Math.min(Math.ceil(TW*(MG.travelK||10)), Math.floor((MG.travelDev||360)/((typeof CV_DPR==='number'&&CV_DPR)||1)));
+    if(__mt>M){ M=__mt; MG.wide=(MG.wide|0)+1; } }
   if(!mapGroundMoving(G) || (MG.twAt && now-MG.twAt<400)){ M=0; MG.lean=(MG.lean|0)+1; }
+  MG.paintM=M;   /* PLUMBER 16 __THE_LAND_IS_ASKED_WHERE_HE_IS_GOING__: the margin of the paint under way (the land past the valley is asked at it) */
   if(__gest){ M=0; MG.lastTW=TW; }   /* THE PINCH MOVES THE PICTURE: a pinch's picture is laid at new sizes, never slid; the glass's own size */
   var W=Math.round((CVW+2*M)*CV_DPR), H=Math.round((CVH+2*M)*CV_DPR);
   if(!MG.cv) MG.cv=document.createElement('canvas');
@@ -31112,7 +31170,36 @@ function vbViewLand(r){
   if (!VBV.x) VBV.x = VBV.cv.getContext('2d');
   VBV.x.putImageData(new ImageData(r.px, r.W, r.H), 0, 0);
   VBV.key = r.key; VBV.ox = r.ox; VBV.oy = r.oy; VBV.M = r.M; VBV.ms = r.ms; VBV.samples = r.samples; VBV.lands++;
+  /* __THE_LAND_WAITS_FOR_THE_NEXT_PAINT__ (PLUMBER 16, below at vbViewAhead): while a route walks, a land that arrives was asked for
+     the ground's NEXT paint (where the walk will be); it is laid by that paint, never a whole paint of its own */
+  if (vbViewWalking()) { VBV.waited = (VBV.waited | 0) + 1; return; }
   try { if (typeof MODE !== 'undefined' && MODE === 'city') { MAP_GROUND.key = ''; vbDrawSoon(); } } catch (_e) {}   /* __ONE_DRAW_FOR_WHAT_LANDS__ */
+}
+/* __THE_LAND_IS_ASKED_WHERE_HE_IS_GOING__ (PLUMBER 16, 12/5/26, ask row 870, VAMILY rules 480(c), 512(c): EYES 5's cheap laptop
+   crosses the map at 4.6 frames a second). MEASURED (the laptop, 1366 x 768 at 1x, 4x CPU, a long travelTo, the ground's paints
+   counted with MAP_GROUND.why and the landings wrapped): the ground picture was painted WHOLE 11 times in 8 s of walking, 1.1 to 1.3
+   s of the 8, frames of up to 132 ms, and every one was 'key': the land past the valley (the worker's sharp picture of it for one
+   camera, VBV) landed, blanked the ground, the ground was painted again at the camera he had moved on to, which no longer matched the
+   land's camera, so the land was asked again, landed, blanked the ground... a loop of a whole paint every 0.7 s for as long as he
+   walks. A laptop's glass is 76 blocks of a 96-block valley wide at the opening zoom, so the land past the edge is nearly always on it
+   (a phone upright, 21 blocks, seldom). NOW, while a route walks: the land is asked for the camera where the ground's NEXT paint will
+   be (vbViewAhead: the first block of his route that moves the camera past the ground's margin, the route's end at most) at the
+   ground's own margin, and a land that lands waits for that paint (vbViewLand); standing, a land still repaints the map at once, as
+   before. window.__VIEW_LAND_EACH: the old way. */
+function vbViewWalking(){
+  if (window.__VIEW_LAND_EACH) return false;
+  try { return !!(typeof TRAVEL !== 'undefined' && TRAVEL && TRAVEL.path && TRAVEL.i < TRAVEL.path.length && typeof MODE !== 'undefined' && MODE === 'city'); } catch (_e) { return false; }
+}
+function vbViewAhead(ox, oy, M){
+  if (!vbViewWalking() || !M) return null;
+  try {
+    var p = TRAVEL.path, cx = city.x, cy = city.y, a = null;
+    for (var i = TRAVEL.i; i < p.length; i++) { var q = p[i]; if (!q) continue;
+      var dox = -((q[0] - q[1]) - (cx - cy)) * TW / 2, doy = -((q[0] + q[1]) - (cx + cy)) * TH / 2;
+      a = { ox: Math.round(ox + dox), oy: Math.round(oy + doy) };
+      if (Math.abs(dox) >= M || Math.abs(doy) >= M) break; }
+    return a;
+  } catch (_e) { return null; }
 }
 /* drawn into the ground picture right after the bake's land, in the glass's own pixels (1:1, unsmoothed) */
 function vbViewDraw(ox, oy){
@@ -31123,12 +31210,15 @@ function vbViewDraw(ox, oy){
   if (!VB_SHARP && !(TW > VB_SHARP_FROM)) return false;   /* __THE_FAR_END_BACK__: off at the far stop */
   if (typeof MAP_GROUND === 'undefined' || g !== MAP_GROUND.x) return false;
   var M = Math.min(220, Math.max(64, Math.ceil(TW * 4)));   /* the ground picture's own margin (mapGroundBegin) */
+  if (vbViewWalking() && (MAP_GROUND.paintM | 0) > M) M = MAP_GROUND.paintM | 0;   /* __THE_LAND_IS_ASKED_WHERE_HE_IS_GOING__: a walk's wider margin */
   var ok = !!VBV.cv && VBV.key === vbViewKey();
   /* only when the land is on the glass: a corner of the glass (with the picture's margin) past the map's edge */
   var N = om.n, land = [[-M, -M], [CVW + M, -M], [-M, CVH + M], [CVW + M, CVH + M]].some(function (c) {
     var a = (c[0] - ox) / (TW / 2), b = (c[1] - oy) / (TH / 2), gu = (a + b) / 2, gv = (b - a) / 2; return gu < 0 || gv < 0 || gu > N || gv > N; });
   if (!land) return false;
-  if (!ok || ox !== VBV.ox || oy !== VBV.oy) vbViewWant(ox, oy, M);
+  var __ah = vbViewAhead(ox, oy, M);   /* __THE_LAND_IS_ASKED_WHERE_HE_IS_GOING__: walking, the next paint's camera, asked once while the land there is not in */
+  if (__ah) { var __w = VBV.want; if (!(ok && Math.abs(__ah.ox - VBV.ox) <= M / 4 && Math.abs(__ah.oy - VBV.oy) <= M / 4) && !(__w && Math.abs(__ah.ox - __w.ox) <= M / 4 && Math.abs(__ah.oy - __w.oy) <= M / 4)) { vbViewWant(__ah.ox, __ah.oy, M); VBV.ahead = (VBV.ahead | 0) + 1; } }
+  else if (!ok || ox !== VBV.ox || oy !== VBV.oy) vbViewWant(ox, oy, M);
   if (!ok) return false;
   var sm = g.imageSmoothingEnabled; g.imageSmoothingEnabled = false;
   g.drawImage(VBV.cv, ox - VBV.ox - VBV.M, oy - VBV.oy - VBV.M, VBV.W / CV_DPR, VBV.H / CV_DPR);

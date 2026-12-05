@@ -32,19 +32,11 @@ const log = (...a) => { const s = new Date().toISOString().slice(11, 19) + ' ' +
 const LINES = { home: { down: 10000, up: 2000, rtt: 60 }, slow: { down: 4000, up: 1000, rtt: 120 } };
 const MB = (b) => b == null ? null : +(b / 1048576).toFixed(2);
 
-/* the whole browser's memory as the operating system has it: PSS of every Chromium process, by kind (kB -> MB) */
-function tabMem() {
-  const o = { renderer: 0, gpu: 0, browser: 0, other: 0, n: 0 };
-  try {
-    execSync('ps -eo pid,args --no-headers', { encoding: 'utf8', maxBuffer: 64e6 }).split('\n').forEach(l => {
-      const m = l.trim().match(/^(\d+)\s+(.*)$/); if (!m || !/chrom(e|ium)/i.test(m[2]) || /node /.test(m[2])) return;
-      let pss = 0; try { const r = fs.readFileSync('/proc/' + m[1] + '/smaps_rollup', 'utf8').match(/^Pss:\s+(\d+)/m); pss = r ? +r[1] : 0; } catch (e) { return; }
-      const kind = /--type=renderer/.test(m[2]) ? 'renderer' : /--type=gpu-process/.test(m[2]) ? 'gpu' : /--type=/.test(m[2]) ? 'other' : 'browser';
-      o[kind] += pss; o.n++; });
-  } catch (e) { return null; }
-  Object.keys(o).forEach(k => { if (k !== 'n') o[k] = Math.round(o[k] / 1024); });
-  o.tab = o.renderer + o.gpu; o.all = o.renderer + o.gpu + o.browser + o.other; return o;
-}
+/* the whole browser's memory as the operating system has it: PSS of THIS browser's processes, by kind (MB). PLUMBER 16 12/5: one reader,
+   tools/bohemia_iphone_count.js tabMem (it reads this browser's own processes, so a second browser on the box is never summed in) */
+const IC = require('./bohemia_iphone_count.js');
+let BROWSER = null;
+const tabMem = async () => BROWSER ? IC.tabMem(BROWSER) : null;
 
 (async () => {
   if (PART === 'door') {
@@ -66,7 +58,7 @@ function tabMem() {
     const per = [];
     log('HIS PATH on the ' + (process.env.EYES_PROFILE || 'laptop') + ':', plan, '(' + steps.length + ' steps), the way in at 4x, nothing collected; the tab read from the operating system after each');
     const rows = await HP.walk({ steps, profile: process.env.EYES_PROFILE || 'laptop', stripped: true, throttle: +(process.env.EYES_CPU || 4), collect: false, label: 'laptop', log: true,
-      onStep: async (kind, k, M) => { const tm = tabMem(); let heap = null; try { heap = await M(() => performance.memory ? Math.round(performance.memory.usedJSHeapSize / 1048576) : null); } catch (e) {}
+      onStep: async (kind, k, M, d) => { BROWSER = d.browser; const tm = await tabMem(); let heap = null; try { heap = await M(() => performance.memory ? Math.round(performance.memory.usedJSHeapSize / 1048576) : null); } catch (e) {}
         per.push({ kind, k, secs: Math.round((Date.now() - t0) / 1000), tab: tm, heapTop: heap }); log('  after', kind, k, ': THE TAB', tm && tm.tab, 'MB (the page', tm && tm.renderer, '+ its pictures in the GPU', tm && tm.gpu, '), the whole browser', tm && tm.all, 'MB; the top page\'s heap', heap, 'MB');
         fs.writeFileSync(path.join(OUT, 'path_tab.json'), JSON.stringify(per, null, 1)); } });
     const slim = rows.map(r => ({ kind: r.kind, k: r.k, err: r.err, town: r.town, crashed: r.crashed, loads: r.loads, heap: r.heap, docs: r.docs, pages: r.pages, iphoneMost: r.pk && Math.round(r.pk.all), canvasMost: r.pk && Math.round(r.pk.cv), proc: r.proc, rawAll: r.rawAll }));
@@ -92,12 +84,12 @@ function tabMem() {
         const tot = e.args.dumps.process_totals; if (tot && tot.resident_set_bytes) o.rss = Math.round(parseInt(tot.resident_set_bytes, 16) / 1048576);
         Object.keys(A).forEach(k => { if (k.split('/').length > 4) return; const at = A[k].attrs || {}; const v = at.effective_size || at.size; if (!v) return; const mb = parseInt(v.value, 16) / 1048576; if (mb < (k.split('/').length > 2 ? 4 : 1)) return; o.top[k] = Math.round(mb * 10) / 10; }); });
       const out = { label, ok, procs: Object.keys(per).map(pid => ({ pid, name: per[pid].name, rss: per[pid].rss, top: Object.entries(per[pid].top).sort((a, b) => b[1] - a[1]).slice(0, 60) })) };
-      dumps.push(out); fs.writeFileSync(path.join(OUT, 'where.json'), JSON.stringify({ tab: tabMem(), dumps }, null, 1));
+      dumps.push(out); fs.writeFileSync(path.join(OUT, 'where.json'), JSON.stringify({ tab: await tabMem(), dumps }, null, 1));
       out.procs.filter(x => /Renderer|GPU/i.test(x.name)).forEach(x => log('  ' + label + ' | ' + x.name + ' rss ' + x.rss + ' MB | ' + x.top.filter(t => t[0].split('/').length === 1).slice(0, 14).map(t => t[0] + ' ' + t[1]).join(', ')));
-      log('  ' + label + ' | THE TAB from the system', JSON.stringify(tabMem())); };
+      log('  ' + label + ' | THE TAB from the system', JSON.stringify(await tabMem())); };
     const plan = HP.planSteps(process.env.EYES_PLAN || 'ffTTTTT', 1);
     await HP.walk({ steps: plan, profile: 'laptop', stripped: true, throttle: 1, collect: false, label: 'where', log: false,
-      onOpen: async (d) => { D = d; await new Promise(r => setTimeout(r, 4000)); await dump('the first town (after the door)'); },
+      onOpen: async (d) => { D = d; BROWSER = d.browser; await new Promise(r => setTimeout(r, 4000)); await dump('the first town (after the door)'); },
       onStep: async (kind, kk) => { if ((kind === 'fight' && kk === 2) || (kind === 'town' && kk === 5)) await dump('after ' + kind + ' ' + kk); } });
     process.exit(0);
   }

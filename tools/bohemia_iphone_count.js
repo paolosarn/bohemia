@@ -25,6 +25,7 @@
      ren()    the box's renderer processes' resident memory (printed, never judged: this box's Chromium is not an iPhone)
    ============================================================================ */
 'use strict';
+const fs = require('fs');
 const { execSync } = require('child_process');
 
 const BUDGET_CANVAS_MB = 256, BUDGET_ALL_MB = 768;
@@ -145,6 +146,42 @@ function procMem() {
     return { ren: Math.round(r / 1024), gpu: Math.round(gpu / 1024) }; } catch (e) { return { ren: null, gpu: null }; }
 }
 
+/* THE TAB AS THE OPERATING SYSTEM COUNTS IT (PLUMBER 16, 12/5/26; VAMILY rule 512(c), ask row 868, EYES 5: 'the tab is 2 GB, the
+   budget counts a quarter of it'). The count above reads the pictures; a cheap laptop's operating system counts the whole tab: the
+   page's process (every page of the game, their JavaScript, their sounds, their buffers, the browser's own caches of decoded pictures)
+   and the GPU process that holds its pictures. tabMem(browser) reads THIS browser's own processes (the browser target's
+   SystemInfo.getProcessInfo, so a second browser on the box is never counted) and each one's proportional share of its memory
+   (PSS, /proc/<pid>/smaps_rollup: a page shared with another process is split, nothing counted twice), in MB: { renderer, gpu, tab
+   (the two together: EYES 5's 'THE TAB'), browser, other, all }. One reader: tools/bohemia_eyes_five_the_cheap_laptop.js and
+   gates/the_tab_fits_a_cheap_laptop_gate.js both read it.
+   memDump(browser) is Chromium's own memory dump (memory-infra, what chrome://tracing shows) for the page's process: every allocator
+   to depth 4, in MB, so a number names who holds it (cc/image_memory: the decoded-picture cache; partition_alloc/partitions/array_buffer:
+   the sounds decoded whole and every typed array; v8: the pages' and the workers' JavaScript; canvas: the canvases' pixels). */
+async function tabMem(browser) {
+  const o = { renderer: 0, gpu: 0, browser: 0, other: 0, n: 0 };
+  let procs = null;
+  try { const bc = await browser.newBrowserCDPSession(); procs = (await bc.send('SystemInfo.getProcessInfo')).processInfo; await bc.detach().catch(() => {}); } catch (e) { return null; }
+  (procs || []).forEach(p => { let pss = 0; try { const r = fs.readFileSync('/proc/' + p.id + '/smaps_rollup', 'utf8').match(/^Pss:\s+(\d+)/m); pss = r ? +r[1] : 0; } catch (e) { return; }
+    const kind = p.type === 'renderer' ? 'renderer' : p.type === 'GPU' ? 'gpu' : p.type === 'browser' ? 'browser' : 'other'; o[kind] += pss; o.n++; });
+  Object.keys(o).forEach(k => { if (k !== 'n') o[k] = Math.round(o[k] / 1024); });
+  o.tab = o.renderer + o.gpu; o.all = o.renderer + o.gpu + o.browser + o.other; return o;
+}
+async function memDump(browser) {
+  const bc = await browser.newBrowserCDPSession(), chunks = [];
+  bc.on('Tracing.dataCollected', e => { chunks.push(...e.value); });
+  const done = new Promise(r => bc.once('Tracing.tracingComplete', r));
+  await bc.send('Tracing.start', { traceConfig: { includedCategories: ['disabled-by-default-memory-infra'], memoryDumpConfig: { triggers: [] } }, transferMode: 'ReportEvents' });
+  await new Promise(r => setTimeout(r, 400));
+  await bc.send('Tracing.requestMemoryDump', { deterministic: false, levelOfDetail: 'detailed' }).catch(() => {});
+  await bc.send('Tracing.end'); await done; await bc.detach().catch(() => {});
+  const names = {}; chunks.filter(e => e.ph === 'M' && e.name === 'process_name').forEach(e => { names[e.pid] = e.args.name; });
+  const out = {};
+  chunks.filter(e => e.ph === 'v' && e.args && e.args.dumps).forEach(e => { if (!/Renderer/i.test(names[e.pid] || '')) return; const A = e.args.dumps.allocators || {};
+    Object.keys(A).forEach(k => { if (k.split('/').length > 4) return; const at = A[k].attrs || {}, v = at.effective_size || at.size; if (!v) return;
+      out[k] = Math.round((out[k] || 0) + parseInt(v.value, 16) / 1048576 * 10) / 10; }); });
+  return out;
+}
+
 /* a sampler on a page: every `ms`, nothing collected, the most of each phase (canvases, bitmaps, pictures, all together); with
    opts.who, WHO is read the moment a phase reaches a new most, so S.who[phase] says who held the memory at that phase's peak */
 function sampler(page, ms, opts) {
@@ -158,4 +195,4 @@ function sampler(page, ms, opts) {
   return S;
 }
 
-module.exports = { BUDGET_CANVAS_MB, BUDGET_ALL_MB, REG, SAMPLE, WHO, PAGES, PICS_OF, whoLines, ren, procMem, sampler };
+module.exports = { BUDGET_CANVAS_MB, BUDGET_ALL_MB, REG, SAMPLE, WHO, PAGES, PICS_OF, whoLines, ren, procMem, sampler, tabMem, memDump };

@@ -25,6 +25,9 @@
   function picture(im) {
     if (!isImg(im)) return false;
     try { im.onload = null; im.onerror = null; im.removeAttribute('srcset'); im.removeAttribute('src'); } catch (e) { return false; }
+    /* PLUMBER 16 12/5 (rule 512(c)): the bitmap a page drew this picture from (im._bm, the town's __THE_TOWN_IS_DRAWN_FROM_A_BITMAP__)
+       goes with it, closed: its pixels that moment */
+    if (im._bm) { bitmap(im._bm); im._bm = null; }
     return true;
   }
   function canvas(c) {

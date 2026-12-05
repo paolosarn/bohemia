@@ -10,11 +10,14 @@ const path = require('path'), fs = require('fs');
 const ROOT = path.join(__dirname, '..');
 const drive = require(path.join(ROOT, 'tools/bohemia_drive_the_demo.js'));
 const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
-const THR = +arg('--throttle', 4), SECS = +arg('--secs', 6), OUT = arg('--json', null), TOP = +arg('--top', 30), GPU = process.argv.includes('--gpu');
+const THR = +arg('--throttle', 4), SECS = +arg('--secs', 6), OUT = arg('--json', null), TOP = +arg('--top', 30), GPU = process.argv.includes('--gpu-vk') ? 'vk' : process.argv.includes('--gpu');   /* --gpu-vk: the driver's real GPU canvas (PLUMBER 16) */
+/* PLUMBER 16 12/5 (ask row 870, rule 512(c)): --profile laptop walks it on EYES 5's cheap laptop (1366 x 768 at 1x, a mouse; with --gpu
+   its integrated graphics) and --stripped on the code the deploy serves; unset, the phone upright as before */
+const PROFILE = arg('--profile', 'phone_portrait'), STRIPPED = process.argv.includes('--stripped');
 const sleep = (ms) => new Promise(r => setTimeout(r, ms));
 async function measure(o) {
   o = o || {};
-  const d = await drive.open(Object.assign({ profile: 'phone_portrait', keepCards: true, engage: true }, GPU ? { gpu: true } : {}));
+  const d = await drive.open(Object.assign({ profile: o.profile || PROFILE, keepCards: true, engage: true }, GPU ? { gpu: GPU } : {}, STRIPPED ? { stripped: true } : {}));
   const fr = d.fr, page = d.page, errs = [];
   page.on('pageerror', e => errs.push(String(e).slice(0, 160)));
   await fr.waitForFunction(() => typeof travelTo === 'function' && typeof om !== 'undefined' && om && om.n && typeof partiesAll === 'function' && partiesAll(), null, { timeout: 300000 });
@@ -66,7 +69,7 @@ async function measure(o) {
 }
 if (require.main === module) {
   measure().then(r => {
-    console.log('TRAVEL on the phone, ' + r.throttle + 'x CPU, ' + r.secs + ' s: ' + r.frames + ' frames, ' + r.fps + ' fps, median ' + r.median + ' ms, worst ' + r.worst + ' ms, ' + r.over50 + ' over 50 ms; profile ' + r.profMs + ' ms (idle ' + r.idleMs + '); walking ' + JSON.stringify(r.go) + ' still going ' + r.stillGoing);
+    console.log('TRAVEL on the ' + PROFILE + ', ' + r.throttle + 'x CPU, ' + r.secs + ' s: ' + r.frames + ' frames, ' + r.fps + ' fps, median ' + r.median + ' ms, worst ' + r.worst + ' ms, ' + r.over50 + ' over 50 ms; profile ' + r.profMs + ' ms (idle ' + r.idleMs + '); walking ' + JSON.stringify(r.go) + ' still going ' + r.stillGoing);
     console.log('SELF:'); r.self.forEach(([k, v]) => console.log('  ' + String(v).padStart(8) + '  ' + k));
     console.log('TOTAL:'); r.total.forEach(([k, v]) => console.log('  ' + String(v).padStart(8) + '  ' + k));
     console.log('THE CANVAS CALLS, BY WHO MADE THEM:'); r.natives.forEach(([k, v]) => console.log('  ' + String(v).padStart(8) + '  ' + k));

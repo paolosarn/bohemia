@@ -91,6 +91,15 @@ const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css
    thread records the drawing and the GPU process paints it, the shape of a cheap laptop's integrated graphics or a phone. Unset,
    nothing changes. */
 const GPU_ARGS = ['--ignore-gpu-blocklist', '--enable-unsafe-swiftshader', '--enable-gpu-rasterization', '--use-angle=swiftshader', '--enable-accelerated-2d-canvas'];
+/* PLUMBER 16, 12/5/26 (ask row 870, VAMILY rule 512(c), 'every checker honest'): MEASURED on this box's Chromium (158), the args above
+   no longer do what the comment above says: the browser target's SystemInfo reads 2d_canvas 'unavailable_software', rasterization
+   'disabled_software', gpu_compositing 'disabled_software' with them and without them (SwiftShader through GL is refused for the 2D
+   canvas now), so gpu: true still draws every canvas in software ON THE PAGE'S THREAD and a 4x throttle multiplies every pixel. That is
+   left as it is (every gate that passes gpu: true keeps the numbers it was written against). gpu: 'vk' is the shape the comment means:
+   SwiftShader as a Vulkan GPU, which this Chromium accepts (2d_canvas 'enabled', rasterization 'enabled_force', gpu_compositing
+   'enabled'): the page's thread records, the GPU process paints on its own cores, untouched by the throttle. SwiftShader paints far
+   slower per pixel than a laptop's GPU, so a frame there is still a floor; what it shows truly is what the PAGE'S THREAD costs. */
+const GPU_ARGS_VK = ['--ignore-gpu-blocklist', '--enable-unsafe-swiftshader', '--use-vulkan=swiftshader', '--enable-features=Vulkan,DefaultANGLEVulkan,VulkanFromANGLE', '--use-angle=vulkan', '--enable-gpu-rasterization', '--enable-accelerated-2d-canvas'];
 const KNOWN_OPTS = ['profile', 'alpha', 'again', 'arm', 'bare', 'base', 'beforeGoto', 'beforeTap', 'boot', 'door', 'engage', 'file', 'fog', 'gpu', 'keepCards', 'maker',
                     'net', 'netlog', 'noWorker', 'pages', 'runtab', 'serve', 'settle', 'stripped', 'throttle', 'walk', 'warmup', 'world'];
 /* 'walk' ADDED 11/21 BY FIXES 3 (__THE_ALPHA_OPENS_ON_THE_MAP__, rule 38(b)): the alpha's city now opens on the map, as the demo's
@@ -248,7 +257,7 @@ async function open(opts) {
   if (!again) await new Promise(r => server.listen(0, '127.0.0.1', r));
   const port = server.address().port;
 
-  const browser = again ? again.browser : await chromium.launch(opts.gpu ? { args: GPU_ARGS } : undefined);
+  const browser = again ? again.browser : await chromium.launch(opts.gpu ? { args: opts.gpu === 'vk' ? GPU_ARGS_VK : GPU_ARGS } : undefined);
   /* A PHONE, because that is the only surface rule 14 talks about. */
   /* opts.noWorker (PLUMBER 9/29, [one driver], UI's ask 9/24): the alpha registers an
      always-fresh service worker (slices/sw.js), and a worker answers requests itself, so a

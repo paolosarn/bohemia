@@ -3930,10 +3930,44 @@ var TOWN_IMS = {}, FLIP = {on:false, t0:0, dur:500, from:null, n:0, frames:0, wo
    tap answers while nothing is drawn: the finger hits only what he can see. */
 function townIm(url){ var im = TOWN_IMS[url]; if(!im){ im = TOWN_IMS[url] = new Image(); im._tries = 0; im.onload = function(){ try{ layout(); }catch(e){} };
   im.onerror = function(){ im._tries++; if(im._tries <= 2) setTimeout(function(){ im.removeAttribute('src'); im.src = url; }, 1000 * im._tries); else townImDead(url); }; im.src = url; } return im; }
+/* __THE_TOWN_IS_DRAWN_FROM_A_BITMAP__ (PLUMBER 16, 12/5/26, VAMILY rule 512(c), ask row 868: the tab is 2 GB on a cheap laptop).
+   MEASURED (EYES 5's cheap laptop, his path, Chromium's own memory dump): the browser's decoded-picture cache (cc image_memory) grew
+   98 -> 371 MB over five towns and was never given back: every town's picture (3260 x 1092, 13.6 MB unpacked) drawn into this screen's
+   canvas from an <img> is unpacked into that cache, and letting the <img> go (BohemiaLetGo.picture) does not empty the cache; on a
+   canvas drawn in software (this box; a laptop whose graphics the browser will not use) nothing bounds it. A probe of six town
+   pictures: drawn from <img> and let go, 163 MB left in the cache; drawn from a bitmap and closed, 0. NOW the picture on the glass is
+   drawn from a BITMAP made from the same file (fetched again from the browser's cache once the <img> has loaded, unpacked off the
+   page's thread), asked only for the picture he is looking at (never for a shape kept for a turn), and closed with its picture
+   (BohemiaLetGo.picture closes im._bm). The <img> stays the handle (its load, its size, its retries); a browser with no bitmaps, a
+   bitmap that failed, or a camp's own canvas draws as before. While the bitmap is on its way (one unpack, off the thread) the other
+   light's bitmap stands in if it is in, else the glass holds as it does for a picture still loading. window.__TOWN_PICTURE_AS_IMG:
+   the old way. */
+var TOWN_BM = { on: true, made: 0, failed: 0, waits: 0 };
+function townBmOk(){ return TOWN_BM.on && !window.__TOWN_PICTURE_AS_IMG && typeof createImageBitmap === 'function' && typeof fetch === 'function'; }
+function townBm(im){
+  if(!im || im.tagName !== 'IMG') return null;
+  var b = im._bm; if(b) return b.width ? b : null;   /* closed: let go with its picture */
+  if(im._bmAsk || im._bmFail || !im.complete || !im.naturalWidth || !townBmOk()) return null;
+  im._bmAsk = true; var u = im.currentSrc || im.src;
+  try{ fetch(u).then(function(r){ if(!r.ok) throw new Error('' + r.status); return r.blob(); }).then(function(bl){ return createImageBitmap(bl); }).then(function(bm){
+      if(!im.getAttribute('src') || (im.currentSrc || im.src) !== u){ try{ bm.close(); }catch(e){} return; }   /* let go while it was on its way */
+      im._bm = bm; TOWN_BM.made++; try{ layout(); }catch(e){} },
+    function(){ im._bmFail = true; TOWN_BM.failed++; try{ layout(); }catch(e){} }); }catch(e){ im._bmFail = true; }
+  return null;
+}
+/* what is laid for a town picture: its bitmap once in; the picture itself where no bitmap is to be had; null while one is on its way */
+function townPix(im){
+  if(!im) return null;
+  if(im.tagName !== 'IMG') return im;   /* a camp's own canvas */
+  if(!im.complete || !im.naturalWidth) return null;
+  if(!townBmOk() || im._bmFail) return im;
+  return townBm(im);
+}
+function townPixIn(im){ var p = townPix(im); if(p) return p; var o = im === PIC.day ? PIC.night : PIC.day; return o && o._bm && o._bm.width ? o._bm : null; }   /* the other light's bitmap while this one unpacks */
 function townImDead(url){ var T = TOWNS && S.place && !S.camp ? TOWNS[S.place.name] : null; if(!T) return;
   ['wide','tall','tall_left','tall_right'].forEach(function(sh){ var c = T[sh]; if(c && c.src && (url.slice(-c.src.length) === c.src || (c.night_src && url.slice(-c.night_src.length) === c.night_src))) c._ok = false; });
   try{ pickVariant(true); layout(); }catch(e){} }
-function picIn(){ var im = view.night ? PIC.night : PIC.day; return !!(VAR && im && im.complete && im.naturalWidth); }
+function picIn(){ var im = view.night ? PIC.night : PIC.day; return !!(VAR && im && im.complete && im.naturalWidth && townPixIn(im)); }   /* __THE_TOWN_IS_DRAWN_FROM_A_BITMAP__: drawn, not only loaded */
 function townPreload(){ var T = TOWNS && S.place && !S.camp ? TOWNS[S.place.name] : null; if(!T || townHidden()) return;   /* a turn's pictures for a town he has left (its idle call can land after he goes) are only weight */
   ['tall','wide','tall_left','tall_right'].forEach(function(sh){ var c = T[sh]; if(!c || !c.src || !townOk(c)) return; townIm('settlement_ground_towns/' + c.src); townIm('settlement_ground_towns/' + (c.night_src || c.src)); }); }
 function flipEase(x){ var x1 = .2, y1 = 0, x2 = 0, y2 = 1, lo = 0, hi = 1, t = x;   /* Material's standard curve, cubic-bezier(0.2, 0, 0, 1), Material's ease for things that begin and end on screen; MOTION's emphasized-decelerate (its research's container transform) is for a piece that arrives, and from a standing start it threw a building two thirds of its way in one slow frame (measured 10/26) */
@@ -4013,10 +4047,10 @@ function flipNearestIn(G, m, x, y){ if(!m) return null; var W = G.gw, best = nul
   for(var c = 0; c < m.length; c++){ if(!m[c] || G.g[c] !== 1) continue; var px = (c % W + .5)*G.C, py = (((c / W) | 0) + .5)*G.C, d = (px - x)*(px - x) + (py - y)*(py - y); if(d < bd){ bd = d; best = {x:px, y:py}; } }
   return best; }
 function softOf(im){ if(im._soft) return im._soft; var c = document.createElement('canvas'); c.width = Math.max(8, Math.round(im.naturalWidth / 14)); c.height = Math.max(8, Math.round(im.naturalHeight / 14));
-  var x = c.getContext('2d'); x.imageSmoothingEnabled = true; x.drawImage(im, 0, 0, c.width, c.height); return (im._soft = c); }
+  var x = c.getContext('2d'); x.imageSmoothingEnabled = true; x.drawImage(townPixIn(im) || im, 0, 0, c.width, c.height); return (im._soft = c); }   /* __THE_TOWN_IS_DRAWN_FROM_A_BITMAP__ */
 /* the ground with its buildings cut out (what stays still under the ones that slide), made once a flip */
 function cutOf(im, boxes, F, key){ if(F[key] && F[key].im === im) return F[key].c;
-  var c = document.createElement('canvas'); c.width = im.naturalWidth; c.height = im.naturalHeight; var x = c.getContext('2d'); x.drawImage(im, 0, 0);
+  var c = document.createElement('canvas'); c.width = im.naturalWidth; c.height = im.naturalHeight; var x = c.getContext('2d'); x.drawImage(townPixIn(im) || im, 0, 0);   /* __THE_TOWN_IS_DRAWN_FROM_A_BITMAP__ */
   var fx = im.naturalWidth / (F[key + 'W'] || im.naturalWidth), fy = im.naturalHeight / (F[key + 'H'] || im.naturalHeight);
   for(var k in boxes){ var b = boxes[k]; x.clearRect(b[0]*fx, b[1]*fy, (b[2]-b[0])*fx, (b[3]-b[1])*fy); }
   F[key] = {im:im, c:c}; return c; }
@@ -4052,8 +4086,8 @@ function flipDraw(im, s, W, H){
     var ob = F.boxes[k], nb = nbOf(k);
     var OR = ob ? [F.ox + ob[0]*F.s, F.oy + ob[1]*F.s, (ob[2]-ob[0])*F.s, (ob[3]-ob[1])*F.s] : null, NR = nb ? [view.ox + nb[0]*s, view.oy + nb[1]*s, (nb[2]-nb[0])*s, (nb[3]-nb[1])*s] : null;
     var glide = OR && NR && !FLIP.reduced, R = glide ? OR.map(function(v, i){ return v + (NR[i] - v) * mv; }) : null;   /* LESS, or a building only one side has: each fades where it stands */
-    if(ob){ var Ro = glide ? R : OR; cx.save(); cx.globalAlpha = glide ? 1 : 1 - e; cx.drawImage(oim, ob[0], ob[1], ob[2]-ob[0], ob[3]-ob[1], Ro[0], Ro[1], Ro[2], Ro[3]); cx.restore(); }
-    if(nb){ var Rn = glide ? R : NR; cx.save(); cx.globalAlpha = e; cx.drawImage(im, nb[0], nb[1], nb[2]-nb[0], nb[3]-nb[1], Rn[0], Rn[1], Rn[2], Rn[3]); cx.restore(); }
+    if(ob){ var Ro = glide ? R : OR; cx.save(); cx.globalAlpha = glide ? 1 : 1 - e; cx.drawImage(townPixIn(oim) || oim, ob[0], ob[1], ob[2]-ob[0], ob[3]-ob[1], Ro[0], Ro[1], Ro[2], Ro[3]); cx.restore(); }   /* __THE_TOWN_IS_DRAWN_FROM_A_BITMAP__ */
+    if(nb){ var Rn = glide ? R : NR; cx.save(); cx.globalAlpha = e; cx.drawImage(townPixIn(im) || im, nb[0], nb[1], nb[2]-nb[0], nb[3]-nb[1], Rn[0], Rn[1], Rn[2], Rn[3]); cx.restore(); }
     if(FLIP.trace && FLIP.trace.length < 90) (FLIP.tb || (FLIP.tb = {}))[k] = glide ? R.map(Math.round) : (NR || OR).map(Math.round);
   });
   if(FLIP.trace && FLIP.trace.length < 90){ FLIP.trace.push({u:+u.toFixed(3), b:FLIP.tb || {}}); FLIP.tb = null; }
@@ -5227,7 +5261,9 @@ function draw(){
   var going = view.outK < 0.999;   /* __PINCH_OUT_TO_THE_MAP__: while he pinches out, only the town itself, the map behind it */
   if(going) cx.clearRect(0,0,W,H); else { cx.fillStyle = '#1a140f'; cx.fillRect(0,0,W,H); }
   var im = view.night ? PIC.night : PIC.day;
-  if(!VAR || !im || !im.complete || !im.naturalWidth){ if(VAR && VAR.camp2 && window.BohemiaCampLook) try{ BohemiaCampLook.holdFrame(cx, W, H); }catch(e){} return; }   /* __CAMP_TWO__ (rule 289(b)): a turn never shows a black frame: the last one holds while the new ground comes in */
+  var imP = (VAR && im && im.complete && im.naturalWidth) ? townPixIn(im) : null;   /* __THE_TOWN_IS_DRAWN_FROM_A_BITMAP__ */
+  if(VAR && im && im.complete && im.naturalWidth && !imP) TOWN_BM.waits++;
+  if(!VAR || !im || !im.complete || !im.naturalWidth || !imP){ if(VAR && VAR.camp2 && window.BohemiaCampLook) try{ BohemiaCampLook.holdFrame(cx, W, H); }catch(e){} return; }   /* __CAMP_TWO__ (rule 289(b)): a turn never shows a black frame: the last one holds while the new ground comes in */
   try{ leadTick(performance.now()); }catch(e){}   /* __THE_WALK_UP__: his step, and the town above an open sheet */
   var s = view.s;
   var sG = 0; try{ sG = flipDraw(im, s, W, H); }catch(e){ FLIP.on = false; sG = 0; }   /* __THE_FLIP_GLIDES__: the beat of a turn */
@@ -5252,12 +5288,12 @@ function draw(){
     var mq = Math.round(mixN * 20) / 20, pw0 = Math.max(1, Math.round(picW())), ph0 = Math.max(1, Math.round(picH()));
     if(!DUSK.cv || DUSK.k !== mq || DUSK.d !== PIC.day || DUSK.n !== PIC.night || DUSK.cv.width !== pw0 || DUSK.cv.height !== ph0){
       var dc = DUSK.cv || (DUSK.cv = document.createElement('canvas')); dc.width = pw0; dc.height = ph0; var dg = dc.getContext('2d'); dg.imageSmoothingEnabled = false;
-      dg.drawImage(PIC.day, 0, 0, pw0, ph0); dg.globalAlpha = mq; dg.drawImage(PIC.night, 0, 0, pw0, ph0); dg.globalAlpha = 1;
+      dg.drawImage(townPix(PIC.day) || PIC.day, 0, 0, pw0, ph0); dg.globalAlpha = mq; dg.drawImage(townPix(PIC.night) || PIC.night, 0, 0, pw0, ph0); dg.globalAlpha = 1;   /* __THE_TOWN_IS_DRAWN_FROM_A_BITMAP__ */
       DUSK.k = mq; DUSK.d = PIC.day; DUSK.n = PIC.night; DUSK.made = (DUSK.made | 0) + 1; }
     cx.drawImage(DUSK.cv, view.ox, view.oy, picW()*s, picH()*s); window.__CAMP_DUSK = { mix: Math.round(mixN * 100) / 100, step: mq, made: DUSK.made, at: Date.now() };
   } else {
   if(DUSK.cv && DUSK.cv.width > 1){ DUSK.cv.width = 1; DUSK.cv.height = 1; DUSK.k = null; }   /* out of the dusk: its picture let go */
-  cx.drawImage(im, view.ox, view.oy, picW()*s, picH()*s); }
+  cx.drawImage(imP, view.ox, view.oy, picW()*s, picH()*s); }   /* __THE_TOWN_IS_DRAWN_FROM_A_BITMAP__ */
   if(softG) cx.imageSmoothingEnabled = false;   /* __THE_DIGITAL_ZOOM__: the ground only */
   try{ if(window.BohemiaArenaTown) BohemiaArenaTown.draw(cx, view, s, view.night, VAR); }catch(e){}   /* __THE_ARENA__: the pit over the Mob's drained plaza */
   if(VAR.camp2 && window.BohemiaCampLook) try{ BohemiaCampLook.under(cx, {s:s, view:view, now:performance.now(), personH:personH(), k:rigScale(), B:window.BohemiaRigBodies}); }catch(e){}   /* __CAMP_TWO__: the fire's light on the ground, the hours' ghosts */
@@ -5277,7 +5313,7 @@ function draw(){
   if(!view.noGlow) try{ var seen = litSeen(), bt = (performance.now()-t0)/500; LIT_DOORS.forEach(function(k){ var b2 = VAR.boxes[k]; if(!b2 || seen[k] || k === (view.lit || S.open)) return;
     if(k === 'arena' && window.BohemiaArenaTown){ BohemiaArenaTown.lit(cx, view, s, .09 + .07*Math.max(0, Math.sin(bt*Math.PI)), VAR, view.night); return; }   /* __THE_ARENA__ */
     cx.save(); cx.globalCompositeOperation = 'lighter'; cx.globalAlpha = .09 + .07*Math.max(0, Math.sin(bt*Math.PI));
-    cx.drawImage(im, b2[0], b2[1], b2[2]-b2[0], b2[3]-b2[1], view.ox + b2[0]*s, view.oy + b2[1]*s, (b2[2]-b2[0])*s, (b2[3]-b2[1])*s); cx.restore(); }); }catch(e){}
+    cx.drawImage(imP, b2[0], b2[1], b2[2]-b2[0], b2[3]-b2[1], view.ox + b2[0]*s, view.oy + b2[1]*s, (b2[2]-b2[0])*s, (b2[3]-b2[1])*s); cx.restore(); }); }catch(e){}   /* __THE_TOWN_IS_DRAWN_FROM_A_BITMAP__ */
   /* THE LIT ONE: the building under the finger (or open) catches light, from its own pixels */
   var k = view.lit || S.open, b = k && VAR.boxes[k];
   if(b){
@@ -5286,7 +5322,7 @@ function draw(){
     cx.save(); cx.globalCompositeOperation = 'lighter'; cx.globalAlpha = a;
     if(!(VAR.camp2 && window.BohemiaCampLook && BohemiaCampLook.lit(cx, k, {s:s, view:view, now:performance.now(), personH:personH()}, a)))   /* __CAMP_TWO__: the piece itself catches the light */
     if(!(k === 'arena' && window.BohemiaArenaTown && BohemiaArenaTown.lit(cx, view, s, a, VAR, view.night)))   /* __THE_ARENA__: the pit catches the light from its own pixels */
-    cx.drawImage(im, b[0], b[1], b[2]-b[0], b[3]-b[1], x, y, w, h); cx.restore();
+    cx.drawImage(imP, b[0], b[1], b[2]-b[0], b[3]-b[1], x, y, w, h); cx.restore();   /* __THE_TOWN_IS_DRAWN_FROM_A_BITMAP__ */
     /* it names itself only under the finger (UI [the settlement's labels], rule 71a: gone when the finger
        lifts): UI's torn tag from bohemia_ui_materials.js; the plate below is the fallback if that file is missing */
     var t = armsWord(k, B[k].name), t2 = sub(k) || '';

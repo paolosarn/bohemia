@@ -134,9 +134,25 @@
        were fetched behind the closed town and held on the map) */
     fetch(b + look + '.json').then(function (r) { return r.json(); }).then(function (m) {
       if (gen !== GEN) return;
-      load(b + look + '.png', function (im) { if (im) { e.meta = m; e.im = im; } });
+      walkSheet(b + look + '.png', gen, function (im) { if (im) { e.meta = m; e.im = im; } });
     }).catch(function () {});
     return null;
+  }
+  /* PLUMBER 16 12/5/26 (VAMILY rule 512(c), ask row 868: the tab is 2 GB on a cheap laptop). MEASURED (EYES 5's cheap laptop, his path,
+     Chromium's own memory dump and every <img> over 0.6 million pixels drawn, by page and file): after the town's own picture was drawn
+     from a bitmap, the browser's decoded-picture cache still grew by 125 MB over five towns, and what it held was the town's walkers'
+     sheets (slices/rig_walk/person_*.png, 1088 to 1830 x 1000 to 1200, 4 to 8.4 MB each, eight to ten a town): a sheet drawn into a
+     canvas from an <img> is unpacked into that cache and stays there when the <img> is let go. NOW a walker's sheet comes in as a
+     BITMAP from its file's bytes (unpacked off the page's thread), answering like the picture (naturalWidth, complete, src), kept in
+     the same cache release() frees, so the town's let go closes it: its pixels go that moment. One that lands after a release is
+     closed as it lands. A browser with no bitmaps loads the picture as before. window.__WALKS_AS_IMG: the old way. */
+  function walkSheet(u, gen, cb) {
+    if (root.__WALKS_AS_IMG || typeof root.createImageBitmap !== 'function' || typeof fetch === 'undefined') { load(u, cb); return; }
+    fetch(u).then(function (r) { if (!r.ok) throw new Error('' + r.status); return r.blob(); }).then(function (bl) { return root.createImageBitmap(bl); })
+      .then(function (bm) {
+        if (gen !== GEN) { try { bm.close(); } catch (x) {} return; }
+        try { bm.naturalWidth = bm.width; bm.naturalHeight = bm.height; bm.complete = true; bm.src = bm.currentSrc = new URL(u, document.baseURI).href; } catch (x) {}
+        cache[u] = bm; cb(bm); }, function () { if (gen === GEN) load(u, cb); });
   }
   root.BohemiaRigBodies = { TURNS: TURNS, GANGS: GANGS, LOOKS: LOOKS, FIG_H: FIG_H, has: has, src: src, image: image,
     gangOf: gangOf, standing: standing, people: people, person: person, cast: cast, isCompany: isCompany, canWalk: canWalk, walk: walk,

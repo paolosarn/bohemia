@@ -1,0 +1,84 @@
+{
+  "rule": "VAMILY rule 512(c) (Paolo 12/4): a whole session in a cheap 4 GB laptop's browser tab, about 400 MB; ask row 868 (EYES 5): measured the way the operating system counts it (the page's process and its GPU process, PSS), not by the pictures alone; ask row 870: the laptop's frames crossing the map.",
+  "gates": "gates/the_tab_fits_a_cheap_laptop_gate.js (THE TAB FITS A CHEAP LAPTOP), gates/the_map_crosses_without_painting_itself_again_gate.js (THE MAP CROSSES WITHOUT PAINTING ITSELF AGAIN)",
+  "count": "tools/bohemia_iphone_count.js tabMem (this browser's renderer + GPU process, PSS from /proc/<pid>/smaps_rollup) after every step of his path, tools/bohemia_his_path.js plan ffTTTTTffTTTTT, the way in at 4x, nothing collected, the bench's valley; memDump (Chromium's memory-infra) after the tenth town",
+  "target_mb": 400,
+  "laptop_most_mb": 1850,
+  "phone_most_mb": 2050,
+  "towns_grow_mb": 150,
+  "cc_after_towns_mb": 120,
+  "travel_median_ms": 170,
+  "only_down": "a ratchet: lower a line in the commit that makes the game lighter or quicker; never raise one. The lines sit over the worst of this build's walks (GC timing moves a step by about 100 MB, which valley the walk crosses moves a frame).",
+  "history": [
+    {
+      "at": "12/5 PLUMBER 16",
+      "main_6c83cf271": {
+        "laptop_most": 2087,
+        "laptop_after_town_1": 1667,
+        "laptop_after_town_10": 1989,
+        "cc_after_5_towns": 371,
+        "travel_median_ms": 183,
+        "travel_fps": [
+          4.6,
+          4.8
+        ],
+        "ground_paints_in_8s": [
+          11,
+          12
+        ]
+      },
+      "this_build": {
+        "laptop_most": 1537,
+        "laptop_after_town_1": 1440,
+        "laptop_after_town_10": 1373,
+        "cc_after_5_towns": 51,
+        "travel_median_ms": [
+          117,
+          133
+        ],
+        "travel_fps": [
+          5.7,
+          7.5
+        ],
+        "ground_paints_in_8s": 2
+      },
+      "named_for_the_next_round": "the songs decoded whole (196 MB of the tab's array buffers after five towns; SOUNDS, row 869); the land painter worker's heap (64 MB of young space it never gives back, plus 15 to 20 old); the pages' JavaScript (v8 main 170 to 200 MB); Blink's buffers (125 to 185 MB); the painted city's night lights canvas kept by day (22 MB)",
+      "the_gates_own_walk": {
+        "why": "the gate walks the bench's valley with the dark lifted (the driver's way from gates/: the whole valley lit), heavier than EYES 5's fogged walk",
+        "main_c992f14cf": {
+          "laptop_most": 2160,
+          "towns_grow": 360,
+          "cc_after_10": 466,
+          "phone_most": 1954
+        },
+        "this_build": {
+          "laptop_most": 1663,
+          "towns_grow": 7,
+          "cc_after_10": 56,
+          "phone_most": 1964,
+          "laptop_most_runs": [
+            1663,
+            1737
+          ],
+          "phone_most_runs": [
+            1964,
+            1774
+          ]
+        },
+        "phone_dump_after_10_towns": {
+          "main": 1846,
+          "this_build": 1480,
+          "note": "the phone's tab swings 240 to 480 MB of array buffers with the browser's own collection: its peak is timing, the line holds against growth"
+        },
+        "line_why": "the laptop line sits 113 MB over the worst of two walks (1,737; GC timing moves a step by about 100 MB) and 310 under main (2,160)"
+      },
+      "set": {
+        "laptop_most_mb": 1850,
+        "phone_most_mb": 2050,
+        "towns_grow_mb": 150,
+        "cc_after_towns_mb": 120,
+        "travel_median_ms": 170
+      }
+    }
+  ]
+}

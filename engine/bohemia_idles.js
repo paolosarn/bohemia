@@ -142,14 +142,56 @@
      worst frame while it lands 16.8 ms, its first draw 1 to 4 ms (records/BOHEMIA_CHARACTER_TWO_THE_CONE_COMES_OFF_11_26_26.md).
      So a sheet comes in that way when the browser can (the bitmap answers naturalWidth, complete and src like the picture it
      replaces); the picture and its warm stay for a browser that cannot, and window.__SHEETS_NO_BITMAP = true turns it off. */
+  /* ==== __A_SHEET_AT_THE_SIZE_IT_IS_DRAWN__ (PLUMBER 16, 12/5/26, VAMILY rule 512(c), ask row 868; PLUMBER 15's road to 400, item 0)
+     MEASURED (a cheap laptop, 1366 x 768 at 1x, his path, Chromium's own memory dump): the map unpacks its people's pictures at the
+     size they were rendered (a man in a 112-wide box) and draws a crowd's man 37 CSS pixels wide (the box at 56, times MAP_PERSON_K
+     2/3, never more: the street stop is off), his own men 52: on a 1x screen a third of every unpacked pixel is ever shown, on a 2x
+     screen two thirds, on a 3x phone all of it. The map's 39 people pictures are 322 MB unpacked. NOW a page that draws a sheet
+     smaller than its file says so (root.BOHEMIA_IDLES_K(url) -> k, 0 < k <= 1) and the sheet is unpacked at that size from the
+     file's own bytes, off the thread, sampled the way the map draws it (nearest, imageSmoothing off), and it ANSWERS LIKE THE WHOLE
+     PICTURE: naturalWidth/naturalHeight and src are the file's, so BohemiaWear's mask (its worker reads the file itself) and every
+     table of cells stay in the file's pixels; __kx/__ky say how much smaller it is, and the one place that draws from it scales the
+     cell's rectangle (the map's rigBlit). A page that sets no k (the town, the fight) unpacks every sheet whole, as before.
+     bitmapAt(blob, k, url) is the ONE reader for a sheet at a size (the map's people sheets use it too, rule 495(b)); a browser that
+     cannot resize (the options ignored) hands the whole sheet, and __kx is then 1. window.__SHEETS_AT_FILE_SIZE: the old way. */
+  function sheetDims(b) {   /* a PNG's or a WebP's width and height from its first bytes; null when it is neither */
+    if (!b || b.length < 30) return null;
+    if (b[0] === 0x89 && b[1] === 0x50 && b[12] === 0x49 && b[13] === 0x48) return [((b[16] << 24) | (b[17] << 16) | (b[18] << 8) | b[19]) >>> 0, ((b[20] << 24) | (b[21] << 16) | (b[22] << 8) | b[23]) >>> 0];
+    if (b[0] !== 0x52 || b[1] !== 0x49 || b[8] !== 0x57 || b[9] !== 0x45) return null;   /* RIFF....WEBP */
+    var c = String.fromCharCode(b[12], b[13], b[14], b[15]);
+    if (c === 'VP8X') return [1 + (b[24] | (b[25] << 8) | (b[26] << 16)), 1 + (b[27] | (b[28] << 8) | (b[29] << 16))];
+    if (c === 'VP8 ') return [(b[26] | (b[27] << 8)) & 0x3fff, (b[28] | (b[29] << 8)) & 0x3fff];
+    if (c === 'VP8L') return [1 + (b[21] | ((b[22] & 0x3f) << 8)), 1 + (((b[22] >> 6) & 3) | (b[23] << 2) | ((b[24] & 0x0f) << 10))];
+    return null;
+  }
+  var ATK = { cut: 0, whole: 0, fileMB: 0, heldMB: 0 };   /* what came at a size: sheets cut, sheets whole, MB they would be whole, MB held */
+  function bitmapAt(blob, k, u) {
+    var href = u; try { href = new URL(u, document.baseURI).href; } catch (x) {}
+    var mark = function (bm, W, H) {
+      try { bm.naturalWidth = W; bm.naturalHeight = H; bm.complete = true; bm.src = bm.currentSrc = href;
+        if (bm.width !== W || bm.height !== H) { bm.__kx = bm.width / W; bm.__ky = bm.height / H; ATK.cut++; } else ATK.whole++;
+        ATK.fileMB += W * H * 4 / 1048576; ATK.heldMB += bm.width * bm.height * 4 / 1048576; } catch (x) {}
+      return bm; };
+    if (!(k > 0 && k < 0.999) || root.__SHEETS_AT_FILE_SIZE || typeof blob.slice !== 'function') return root.createImageBitmap(blob).then(function (bm) { return mark(bm, bm.width, bm.height); });
+    var head = blob.slice(0, 64);
+    var bytes = typeof head.arrayBuffer === 'function' ? head.arrayBuffer() : new Promise(function (ok, no) { var fr = new FileReader(); fr.onload = function () { ok(fr.result); }; fr.onerror = no; fr.readAsArrayBuffer(head); });
+    return bytes.then(function (ab) {
+      var d = sheetDims(new Uint8Array(ab));
+      if (!d || !d[0] || !d[1]) return root.createImageBitmap(blob).then(function (bm) { return mark(bm, bm.width, bm.height); });
+      var w = Math.max(1, Math.round(d[0] * k)), h = Math.max(1, Math.round(d[1] * k));
+      return root.createImageBitmap(blob, { resizeWidth: w, resizeHeight: h, resizeQuality: 'pixelated' }).then(function (bm) { return mark(bm, d[0], d[1]); });
+    });
+  }
+  /* ==== /__A_SHEET_AT_THE_SIZE_IT_IS_DRAWN__ ==== */
   function offFrame(u, e) {
     if (root.__SHEETS_NO_BITMAP || root.__IDLES_NO_WARM || typeof root.createImageBitmap !== 'function' || typeof root.fetch !== 'function') return false;   /* the planted old way (__IDLES_NO_WARM) is the old way */
     var asPicture = function () { e.im = new Image(); e.im.onload = function () { loaded(e); }; e.im.src = u; };
+    var k = 1; try { if (typeof root.BOHEMIA_IDLES_K === 'function') k = +root.BOHEMIA_IDLES_K(u) || 1; } catch (x) { k = 1; }   /* __A_SHEET_AT_THE_SIZE_IT_IS_DRAWN__ */
     try {
       fetch(u).then(function (r) { if (!r.ok) throw new Error('' + r.status); return r.blob(); })
-        .then(function (b) { return root.createImageBitmap(b); })
+        .then(function (b) { return bitmapAt(b, k, u); })
         .then(function (bm) { if (e.gone) { try { bm.close(); } catch (x) {} return; }   /* __A_SHEET_LET_GO_IS_CLOSED__: let go while it was on its way */
-          try { bm.naturalWidth = bm.width; bm.naturalHeight = bm.height; bm.complete = true; bm.src = bm.currentSrc = new URL(u, document.baseURI).href; } catch (x) {} e.im = bm; e.ok = true; WARMST.n++; WARMST.off++; }, function () { if (!e.gone) asPicture(); });   /* its address too: BohemiaWear's once-a-sheet mask is keyed by it (__A_SHEET_IS_READ_ONCE__) */
+          e.im = bm; e.ok = true; WARMST.n++; WARMST.off++; }, function () { if (!e.gone) asPicture(); });   /* its address too: BohemiaWear's once-a-sheet mask is keyed by it (__A_SHEET_IS_READ_ONCE__) */
     } catch (x) { asPicture(); }
     return true;
   }
@@ -318,6 +360,7 @@
     image: sheet, map: map, mapPeople: mapPeople, activities: activities, townAt: townAt, activity: activity,
     town: function () { townLoad(); return TOWN; }, staffLooks: function () { townLoad(); return STAFFIX; },
     meta: function () { return META; },
+    bitmapAt: bitmapAt, sheetDims: sheetDims, atSize: function () { return { cut: ATK.cut, whole: ATK.whole, fileMB: Math.round(ATK.fileMB * 10) / 10, heldMB: Math.round(ATK.heldMB * 10) / 10 }; },   /* __A_SHEET_AT_THE_SIZE_IT_IS_DRAWN__ */
     /* __THE_TOWN_LETS_GO__ (RUN 10/24, rule 141(e)): a screen that is put away lets go of every sheet it drew from (the town's
        idles were 188 MB decoded across three places and none was ever let go); the next frame() fetches what it needs again.
        __A_SHEET_LET_GO_IS_CLOSED__ (PLUMBER 12, 12/2/26, VAMILY rule 507, rule 495(a)). MEASURED (the demo upright, a town opened

@@ -9791,6 +9791,23 @@ GATES = [
      "S2 the map at rest; S3 the way in never holds the map's sheets beside the fight's; H1 the hall unpacks no whole sheet; a second boot: "
      "H2 the hall's stills the same pixels as the old way, M1 the map unseen the moment it lets go; plants H3, M2, M3 red. "
      "records/BOHEMIA_PLUMBER_FIFTEEN_A_WHOLE_SESSION_ON_A_CHEAP_LAPTOP_12_4_26.md. about 10 min, solo", True),
+    ('THE TAB FITS A CHEAP LAPTOP', ['node', 'gates/the_tab_fits_a_cheap_laptop_gate.js'],
+     "PLUMBER 16 gate, 12/5, VAMILY rule 512(c) and ask row 868 (EYES 5: 'THE TAB IS 2 GB, THE BUDGET COUNTS A QUARTER OF IT... a gate "
+     "that refuses a build whose tab passes the line, on the laptop and on the phone'). The tab AS THE OPERATING SYSTEM COUNTS IT "
+     "(tools/bohemia_iphone_count.js tabMem: this browser's page and GPU processes, PSS) after every step of his path (two fights, five "
+     "towns, twice; the way in at 4x, nothing collected), and Chromium's own memory dump after the tenth town. T1 the laptop's most at "
+     "most the ratchet (gates/BOHEMIA_TAB_BUDGET.json, only down; main 2,087, this build 1,537; the 400 target printed); T2 towns leave "
+     "nothing (the tenth town at most the first + 150; main +322); T3 the decoded-picture cache after ten towns at most 120 MB (main 371 "
+     "after five); T4 the map's people at the size they are drawn; T5 the phone's most (main 2,223, this build 1,713); C1 no crash; P1 the "
+     "old ways planted read red. records/BOHEMIA_PLUMBER_SIXTEEN_THE_TAB_AND_THE_FRAMES_12_5_26.md. about 10 min, solo", True),
+    ('THE MAP CROSSES WITHOUT PAINTING ITSELF AGAIN', ['node', 'gates/the_map_crosses_without_painting_itself_again_gate.js'],
+     "PLUMBER 16 gate, 12/5, VAMILY rules 480(c), 512(c) and ask row 870 (EYES 5: 'on a cheap laptop crossing the map is 4 to 5 frames a "
+     "second'). The cheap laptop (1366 x 768 at 1x, the code as the deploy serves it), 8 s of a long walk at 4x: R1 the ground painted at "
+     "most 4 times (main 11 to 12: the land past the valley landed, blanked the ground, was asked again for the camera he had walked on to); "
+     "R2 his place's best-spot search waits while he walks (HOME BASE 8's 12/5j; it was 1.1 s of 8 on the laptop); R3 the "
+     "median frame at most the ratchet (gates/BOHEMIA_TAB_BUDGET.json travel_median_ms; main 183, this build 83 to 133; this box draws in "
+     "software, a floor); plant P1 __VIEW_LAND_EACH reads red. "
+     "records/BOHEMIA_PLUMBER_SIXTEEN_THE_TAB_AND_THE_FRAMES_12_5_26.md. about 3 min, solo", True),
     ('TWENTY FIGHTS HOLD MEMORY FLAT (UPRIGHT)', ['node', 'gates/twenty_fights_hold_memory_flat_gate.js', '--upright'],
      "PLUMBER 8 gate, 11/26, ask row 744 (BESTIARY 2: 'the page grows every fight until a phone would drop it', about 340 MB a fight; the "
      "brown town on his iPhone after long play), VAMILY rule 484(a) (Paolo 11/26 'it crashes going into a fight': 'twenty fights in a row "
@@ -11191,7 +11208,7 @@ def _drives_a_browser(path, depth):
 # CPU: the thing measured, not the measuring), so one side is about 540 s and the upright half with its plant about 640 s: inside the 600 s
 # cap with 10% to spare on one side and over it on the other. Cut to fit, it would no longer be the walk the rule names. So this one gate
 # file, and only it, gets 900 s; every other gate keeps GATE_CAP, and a hang here still dies at 900 s.
-_CAP_FOR = {'gates/twenty_fights_hold_memory_flat_gate.js': 900, 'gates/two_fights_and_ten_towns_gate.js': 720, 'gates/the_new_builds_the_iphones_way_gate.js': 720, 'gates/a_whole_session_fits_a_cheap_laptop_gate.js': 900}
+_CAP_FOR = {'gates/twenty_fights_hold_memory_flat_gate.js': 900, 'gates/two_fights_and_ten_towns_gate.js': 720, 'gates/the_new_builds_the_iphones_way_gate.js': 720, 'gates/a_whole_session_fits_a_cheap_laptop_gate.js': 900, 'gates/the_tab_fits_a_cheap_laptop_gate.js': 900}
 
 
 def _cap(argv):
