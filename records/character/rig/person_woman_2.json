@@ -1,9 +1,9 @@
 {
  "look": "PERSON_WOMAN_2",
- "shape": "person_woman_2: a person of the Body, his own skin skin_mid 3, TEAL STRIPED TEE under LEATHER HALF APRON",
+ "shape": "person_woman_2: a person of the Body, his own skin skin_mid 3, STRIPED TEE under LEATHER HALF APRON",
  "worn": {
   "hair": "TEMPLE TAPER",
-  "base": "TEAL STRIPED TEE",
+  "base": "STRIPED TEE",
   "legs": "KHAKI CARGOS",
   "feet": "STACKED MID BOOT",
   "outer": "LEATHER HALF APRON",
@@ -97,9 +97,9 @@
    0.0578
   ],
   "person_woman_2_collar": [
-   0.0865,
-   0.4179,
-   0.3278
+   0.3763,
+   0.3231,
+   0.2086
   ],
   "person_woman_2_collar_print": [
    0.8,
@@ -117,9 +117,9 @@
    0.008
   ],
   "person_woman_2_hem": [
-   0.0865,
-   0.4179,
-   0.3278
+   0.3763,
+   0.3231,
+   0.2086
   ],
   "person_woman_2_mantle": [
    0.0382,
@@ -142,9 +142,9 @@
    0.1119
   ],
   "person_woman_2_shirt": [
-   0.0865,
-   0.4179,
-   0.3278
+   0.3763,
+   0.3231,
+   0.2086
   ],
   "person_woman_2_shirt_print": [
    0.8,
@@ -172,9 +172,9 @@
    0.1714
   ],
   "person_woman_2_sleeve_hem": [
-   0.0865,
-   0.4179,
-   0.3278
+   0.3763,
+   0.3231,
+   0.2086
   ],
   "person_woman_2_sleeve_hem_print": [
    0.8,

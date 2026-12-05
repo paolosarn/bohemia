@@ -133,7 +133,7 @@
   37,
   55
  ],
- "colours": 33689,
+ "colours": 28674,
  "keys_per_beat": 3,
  "bpm": 120,
  "ruler": "records/BOHEMIA_THE_BODY_IN_METERS_10_13_26.md (98 px = 1.72 m)",
@@ -465,7 +465,7 @@
     "N": [
      {
       "barber_box_braids_braids": 4.343,
-      "barber_box_braids_scalp": 4.385,
+      "barber_box_braids_scalp": 4.384,
       "Cesium_Man": 17.097,
       "person_woman_2_apron": 2.532,
       "person_woman_2_apron_ties": 3.204,
@@ -498,7 +498,7 @@
      },
      {
       "barber_box_braids_braids": 6.014,
-      "barber_box_braids_scalp": 5.813,
+      "barber_box_braids_scalp": 5.815,
       "Cesium_Man": 20.007,
       "person_woman_2_apron": 7.792,
       "person_woman_2_apron_ties": 2.803,
@@ -564,7 +564,7 @@
      },
      {
       "barber_box_braids_braids": 4.891,
-      "barber_box_braids_scalp": 4.084,
+      "barber_box_braids_scalp": 4.086,
       "Cesium_Man": 19.704,
       "person_woman_2_apron": 2.752,
       "person_woman_2_apron_ties": 3.311,
@@ -597,7 +597,7 @@
      },
      {
       "barber_box_braids_braids": 8.722,
-      "barber_box_braids_scalp": 8.559,
+      "barber_box_braids_scalp": 8.572,
       "Cesium_Man": 22.499,
       "person_woman_2_apron": 11.573,
       "person_woman_2_apron_ties": 2.734,
@@ -630,7 +630,7 @@
      },
      {
       "barber_box_braids_braids": 5.808,
-      "barber_box_braids_scalp": 4.776,
+      "barber_box_braids_scalp": 4.795,
       "Cesium_Man": 15.939,
       "person_woman_2_apron": 11.892,
       "person_woman_2_apron_ties": 4.462,
@@ -665,7 +665,7 @@
     "NE": [
      {
       "barber_box_braids_braids": 6.247,
-      "barber_box_braids_scalp": 6.235,
+      "barber_box_braids_scalp": 6.238,
       "Cesium_Man": 17.478,
       "person_woman_2_apron": 2.415,
       "person_woman_2_apron_ties": 3.343,
@@ -698,7 +698,7 @@
      },
      {
       "barber_box_braids_braids": 5.653,
-      "barber_box_braids_scalp": 5.583,
+      "barber_box_braids_scalp": 5.588,
       "Cesium_Man": 21.475,
       "person_woman_2_apron": 7.448,
       "person_woman_2_apron_ties": 2.671,
@@ -898,7 +898,7 @@
      },
      {
       "barber_box_braids_braids": 5.17,
-      "barber_box_braids_scalp": 5.013,
+      "barber_box_braids_scalp": 4.994,
       "Cesium_Man": 26.323,
       "person_woman_2_apron": 6.358,
       "person_woman_2_apron_ties": 2.403,
@@ -997,7 +997,7 @@
      },
      {
       "barber_box_braids_braids": 5.683,
-      "barber_box_braids_scalp": 5.52,
+      "barber_box_braids_scalp": 5.532,
       "Cesium_Man": 33.679,
       "person_woman_2_apron": 10.227,
       "person_woman_2_apron_ties": 2.574,
@@ -1098,7 +1098,7 @@
      },
      {
       "barber_box_braids_braids": 5.266,
-      "barber_box_braids_scalp": 5.11,
+      "barber_box_braids_scalp": 5.076,
       "Cesium_Man": 25.524,
       "person_woman_2_apron": 5.721,
       "person_woman_2_apron_ties": 2.424,
@@ -1164,7 +1164,7 @@
      },
      {
       "barber_box_braids_braids": 3.77,
-      "barber_box_braids_scalp": 2.351,
+      "barber_box_braids_scalp": 2.352,
       "Cesium_Man": 17.118,
       "person_woman_2_apron": 2.624,
       "person_woman_2_apron_ties": 2.426,
@@ -1197,7 +1197,7 @@
      },
      {
       "barber_box_braids_braids": 6.481,
-      "barber_box_braids_scalp": 6.375,
+      "barber_box_braids_scalp": 6.368,
       "Cesium_Man": 30.814,
       "person_woman_2_apron": 8.354,
       "person_woman_2_apron_ties": 2.773,
@@ -1298,7 +1298,7 @@
      },
      {
       "barber_box_braids_braids": 5.687,
-      "barber_box_braids_scalp": 5.569,
+      "barber_box_braids_scalp": 5.559,
       "Cesium_Man": 24.403,
       "person_woman_2_apron": 5.764,
       "person_woman_2_apron_ties": 2.404,
@@ -1465,7 +1465,7 @@
     "SW": [
      {
       "barber_box_braids_braids": 5.613,
-      "barber_box_braids_scalp": 5.628,
+      "barber_box_braids_scalp": 5.63,
       "Cesium_Man": 15.296,
       "person_woman_2_apron": 2.384,
       "person_woman_2_apron_ties": 2.822,
@@ -1498,7 +1498,7 @@
      },
      {
       "barber_box_braids_braids": 5.919,
-      "barber_box_braids_scalp": 5.858,
+      "barber_box_braids_scalp": 5.864,
       "Cesium_Man": 25.023,
       "person_woman_2_apron": 6.25,
       "person_woman_2_apron_ties": 2.411,
@@ -1531,7 +1531,7 @@
      },
      {
       "barber_box_braids_braids": 4.031,
-      "barber_box_braids_scalp": 3.935,
+      "barber_box_braids_scalp": 3.936,
       "Cesium_Man": 29.759,
       "person_woman_2_apron": 5.36,
       "person_woman_2_apron_ties": 2.688,
@@ -1597,7 +1597,7 @@
      },
      {
       "barber_box_braids_braids": 8.818,
-      "barber_box_braids_scalp": 8.662,
+      "barber_box_braids_scalp": 8.675,
       "Cesium_Man": 30.597,
       "person_woman_2_apron": 7.374,
       "person_woman_2_apron_ties": 2.589,
@@ -1630,7 +1630,7 @@
      },
      {
       "barber_box_braids_braids": 5.898,
-      "barber_box_braids_scalp": 5.737,
+      "barber_box_braids_scalp": 5.742,
       "Cesium_Man": 26.124,
       "person_woman_2_apron": 7.336,
       "person_woman_2_apron_ties": 4.658,
@@ -1931,7 +1931,7 @@
      },
      {
       "barber_box_braids_braids": 2.426,
-      "barber_box_braids_scalp": 2.14,
+      "barber_box_braids_scalp": 2.144,
       "Cesium_Man": 19.286,
       "person_woman_2_apron": 8.8,
       "person_woman_2_apron_ties": 2.477,
@@ -2030,7 +2030,7 @@
      },
      {
       "barber_box_braids_braids": 6.345,
-      "barber_box_braids_scalp": 5.654,
+      "barber_box_braids_scalp": 5.646,
       "Cesium_Man": 15.234,
       "person_woman_2_apron": 11.421,
       "person_woman_2_apron_ties": 4.63,
@@ -2125,19 +2125,19 @@
   "out": 2,
   "rows": [
    "OK   long side >= floor 96: 117",
-   "OUT  colours >= 2330: 1586",
+   "OUT  colours >= 2330: 1571",
    "OK   top 8 carry <= 11%: 2.2",
-   "OK   value span >= 118: 132",
-   "OK   saturation <= 0.81: 0.305",
-   "OUT  light: top minus bottom >= -2.5: -11.8",
-   "OK   edge between -35 and +7: -13.8",
+   "OK   value span >= 118: 133",
+   "OK   saturation <= 0.81: 0.228",
+   "OUT  light: top minus bottom >= -2.5: -11.1",
+   "OK   edge between -35 and +7: -13.9",
    "OK   grain <= 2.22 px a run: 1.66"
   ],
   "craft": [
-   "OK   stray pixels at 8 steps <= 14%: 6.1%",
+   "OK   stray pixels at 8 steps <= 14%: 5.7%",
    "OK   one pixel size (block 1): 1",
    "OK   no banding: 0.0",
-   "OUT  light from above (180 to 360 degrees, or flat): 109.4"
+   "OUT  light from above (180 to 360 degrees, or flat): 110.4"
   ],
   "verdict": "2 of 8 out -> to DIRECTION",
   "file": "records/target/character/barber/person_woman_2/rig_S.png"
@@ -2148,12 +2148,12 @@
   "out": 1,
   "rows": [
    "OK   long side >= floor 96: 117",
-   "OK   colours >= 723 (field 5: the class floor, or 370 per 1,000 of 1955 px): 1586",
+   "OK   colours >= 723 (field 5: the class floor, or 370 per 1,000 of 1955 px): 1571",
    "OK   top 8 carry <= 11%: 2.2",
-   "OK   value span >= 118: 132",
-   "OK   saturation <= 0.81: 0.305",
-   "OUT  light: top minus bottom >= -2.5: -11.8",
-   "OK   edge between -35 and +7: -13.8",
+   "OK   value span >= 118: 133",
+   "OK   saturation <= 0.81: 0.228",
+   "OUT  light: top minus bottom >= -2.5: -11.1",
+   "OK   edge between -35 and +7: -13.9",
    "OK   grain <= 2.22 px a run: 1.66"
   ],
   "reread": [
@@ -2165,7 +2165,7 @@
    101
   ],
   "opaque_px": 1955,
-  "colours": 1586
+  "colours": 1571
  },
  "rig_settings": {
   "engine": "CYCLES",

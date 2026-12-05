@@ -4294,7 +4294,7 @@
   "face_name": "GAUNT",
   "mark_name": "CHEEK BURN",
   "mark": "cheek_burn",
-  "legs": "CUTOFF DENIM SHORTS",
+  "legs": "CHARCOAL SHORTS",
   "feet": "WHITE SNEAKERS",
   "kit": [
    "WORK SUSPENDERS"
@@ -4365,7 +4365,7 @@
    "SOOT TOOL BELT",
    "CHARCOAL SHOULDER MANTLE"
   ],
-  "top": "TEAL STRIPED TEE",
+  "top": "STRIPED TEE",
   "coat": "LEATHER HALF APRON",
   "sex": "f",
   "her": "ANIMATION [a few women at the post] (rule 203(a)): her body, her walk and her face (records/target/animation/BOHEMIA_HER_BODY.json)"

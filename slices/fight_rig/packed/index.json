@@ -1520,10 +1520,10 @@
 "packedMB": 4.02
 },
 "person_woman_0.webp": {
-"bytes": 232442,
+"bytes": 236944,
 "decodedMB": 17.69,
 "fill": 0.164,
-"packedMB": 3.4
+"packedMB": 3.41
 },
 "person_woman_1.webp": {
 "bytes": 277790,
@@ -1532,7 +1532,7 @@
 "packedMB": 3.59
 },
 "person_woman_2.webp": {
-"bytes": 251306,
+"bytes": 263620,
 "decodedMB": 17.69,
 "fill": 0.165,
 "packedMB": 3.44

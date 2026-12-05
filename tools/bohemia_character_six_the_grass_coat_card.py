@@ -8,6 +8,7 @@ and his work at the camp (the towns' activity sheet) when he has one. The ground
 
     python3 tools/bohemia_character_six_the_grass_coat_card.py <pid> <before-sha> [<pid> <before-sha> ...]
     BOHEMIA_CARD_BY=character7 BOHEMIA_CARD_DAY=12-2 ... names the preview by the chat that made it and the day (the VOTE id)
+    BOHEMIA_CARD_KIND=loud BOHEMIA_CARD_HEAD='...' BOHEMIA_CARD_SUB='...' ... the card's title and its first line for the round's own pieces
 """
 import io, json, os, subprocess, sys
 from PIL import Image, ImageDraw, ImageFont
@@ -65,7 +66,7 @@ TITLES = {'grass': ('THE GRASS COAT COMES OFF: A TOWN PERSON IN A DRAB COAT OF T
                     'No rainbow on a person (rule 159): a town person in lawn green. Now the same cut in leather, brick or ash,',
                     'every place the person is drawn: the still, the fight frames, the map cells, the work in a town or the camp.'),
           'loud': (os.environ.get('BOHEMIA_CARD_HEAD') or 'THE LOUD COLOURS COME OFF: TEAL, COBALT, SIGNAL RED, GOLD',
-                   'No rainbow on a person (rule 159): town people in toy colours, now the same cut in bone, ash or sage,',
+                   os.environ.get('BOHEMIA_CARD_SUB') or 'No rainbow on a person (rule 159): town people in toy colours, now the same cut in bone, ash or sage,',
                    'everywhere drawn: the still, the fight (if he fights), the map cells, his work at the camp.'),
           # CHARACTER 8, 12/4 (rule 486, 510(g)): an implant put on a man the player already meets, the same card
           'knee': ('THE DRILL SERGEANT WALKS ON A SALVAGED COMPUTER KNEE',
@@ -110,7 +111,8 @@ if __name__ == '__main__':
     if os.environ.get('BOHEMIA_CARD_KIND') in ('loud', 'knee'):   # CHARACTER 8, 12/4: one card for the round's men, named by the chat and the day
         by, day = os.environ.get('BOHEMIA_CARD_BY', 'character8'), os.environ.get('BOHEMIA_CARD_DAY', '12-4')
         what = 'the-loud-colours-come-off' if os.environ['BOHEMIA_CARD_KIND'] == 'loud' else 'the-powered-knee-at-the-camp'
-        card(pids, os.path.join(OUT, 'CHARACTER_EIGHT_%s_%s.webp' % (what.upper().replace('-', '_'), name.upper())),
+        chat = {'character8': 'CHARACTER_EIGHT', 'character9': 'CHARACTER_NINE', 'character10': 'CHARACTER_TEN'}.get(by, by.upper())   # the card names the chat that made it (CHARACTER 9, 12/5)
+        card(pids, os.path.join(OUT, '%s_%s_%s.webp' % (chat, what.upper().replace('-', '_'), name.upper())),
              os.path.join(ROOT, 'records/target/vote_first/%s-%s-%s.webp' % (by, what, day)))
     else:
         card(pids, os.path.join(OUT, 'CHARACTER_SIX_THE_GRASS_COAT_COMES_OFF_%s.webp' % name.upper()),

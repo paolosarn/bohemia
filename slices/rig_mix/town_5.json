@@ -43,7 +43,7 @@
    "sex": "f",
    "wears": {
     "base": "WHITE TEE",
-    "legs": "CUTOFF DENIM SHORTS",
+    "legs": "CHARCOAL SHORTS",
     "feet": "WHITE SNEAKERS",
     "gear": "WORK SUSPENDERS",
     "mid": "ROLLED FLANNEL"
@@ -79,13 +79,13 @@
    "face": null,
    "beard": null,
    "mark": null,
-   "top": "TEAL STRIPED TEE",
+   "top": "STRIPED TEE",
    "coat": "LEATHER HALF APRON",
    "heritage": "white",
    "skin": "intermediate",
    "sex": "f",
    "wears": {
-    "base": "TEAL STRIPED TEE",
+    "base": "STRIPED TEE",
     "legs": "KHAKI CARGOS",
     "feet": "STACKED MID BOOT",
     "outer": "LEATHER HALF APRON",
@@ -115,5 +115,5 @@
    }
   }
  ],
- "bytes": 254547
+ "bytes": 251006
 }

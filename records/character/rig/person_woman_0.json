@@ -4,7 +4,7 @@
  "worn": {
   "hair": "TEMPLE TAPER",
   "base": "WHITE TEE",
-  "legs": "CUTOFF DENIM SHORTS",
+  "legs": "CHARCOAL SHORTS",
   "feet": "WHITE SNEAKERS",
   "gear": "WORK SUSPENDERS",
   "outfit": [
@@ -44,10 +44,7 @@
   "person_woman_0_collar": 1536,
   "person_woman_0_hem": 1792,
   "person_woman_0_trouser": 21202,
-  "person_woman_0_fly": 70,
-  "person_woman_0_front_pockets": 100,
-  "person_woman_0_seat_pockets": 252,
-  "person_woman_0_seat_seams": 252,
+  "person_woman_0_shorts_hem": 2048,
   "person_woman_0_sole_1": 242,
   "person_woman_0_midsole_1": 242,
   "person_woman_0_sole_0": 242,
@@ -86,16 +83,6 @@
    0.0212,
    0.0103,
    0.008
-  ],
-  "person_woman_0_fly": [
-   0.0176,
-   0.0319,
-   0.0823
-  ],
-  "person_woman_0_front_pockets": [
-   0.0176,
-   0.0319,
-   0.0823
   ],
   "person_woman_0_hair": [
    0.0194,
@@ -182,16 +169,6 @@
    0.8879,
    0.8228
   ],
-  "person_woman_0_seat_pockets": [
-   0.0423,
-   0.0802,
-   0.1946
-  ],
-  "person_woman_0_seat_seams": [
-   0.1248,
-   0.2122,
-   0.4233
-  ],
   "person_woman_0_shirt": [
    0.6654,
    0.6308,
@@ -206,6 +183,11 @@
    0.6654,
    0.6308,
    0.5583
+  ],
+  "person_woman_0_shorts_hem": [
+   0.0152,
+   0.013,
+   0.0152
   ],
   "person_woman_0_skin": [
    0.3419,
@@ -233,14 +215,14 @@
    0.5583
   ],
   "person_woman_0_trouser": [
-   0.0423,
-   0.0802,
-   0.1946
+   0.0382,
+   0.0343,
+   0.0382
   ],
   "person_woman_0_trousers": [
-   0.0423,
-   0.0802,
-   0.1946
+   0.0382,
+   0.0343,
+   0.0382
   ],
   "person_woman_0_work_suspenders": [
    0.0382,

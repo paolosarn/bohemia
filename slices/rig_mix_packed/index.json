@@ -242,15 +242,15 @@
 "rig_mix/town_5": {
 "ah": 1822,
 "aw": 509,
-"bytes": 254547,
+"bytes": 251006,
 "ch": 121,
 "cols": 7,
 "cw": 64,
 "decodedMB": 6.62,
-"fileKB": 253.8,
+"fileKB": 248.6,
 "packedMB": 3.54,
 "rows": 32,
-"sheetKB": 248.6,
+"sheetKB": 245.1,
 "stem": "town_5"
 },
 "rig_mix/trades": {

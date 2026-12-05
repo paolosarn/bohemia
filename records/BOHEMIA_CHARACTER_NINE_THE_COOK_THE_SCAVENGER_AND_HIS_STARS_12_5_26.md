@@ -31,3 +31,55 @@ CARD: tools/bohemia_character_nine_the_stars_card.py <shots> <shots>/before <vot
 
 [bb Battle Brothers shows a recruit's stars on his attributes before you sign him; a man you cannot read is a man you pay to find out.]
 [analog horror: the hall's foreman reads you the man's file off a cracked phone, the same flat voice for every name.]
+
+## 2. THE COOK AND THE SCAVENGER IN PLAIN CLOTH (BUILD 12/5l; CHARACTER 8's two deferred lines; rule 159, Paolo 10/24 'there shouldn't be so much colour')
+The last two town-crew lines of the rainbow debt (gates/BOHEMIA_NO_RAINBOW_ON_A_PERSON_DEBT.json, 3 -> 1), each the same cut in a plain
+cloth (the outfit step's OPTS equal, CHARACTER 8's rule; the step's dice unchanged for both, checked with outfit() before and after):
+| who | was | now |
+| woman_0 Graciela Ochoa, the Cook (records/target/bb/retinue.json 'cook') | CUTOFF DENIM SHORTS under a WHITE TEE and an open ROLLED FLANNEL | CHARCOAL SHORTS (the jeans' fly and pockets go, a plain hem comes) |
+| woman_2 Dot Kowalski, the Scavenger ('scavenger') | TEAL STRIPED TEE under a LEATHER HALF APRON and a CHARCOAL SHOULDER MANTLE | STRIPED TEE (bone stripes; apart from the apron, 154 against 70 of 255) |
+Both are town crew (twenty activities in four sets) and hireable followers (retinue.json), not STAFF's camp bodies (neither is in
+slices/rig_town/rig_staff.json), and neither walk sheet carries a work of her own: CHARACTER 7's woman_1 recipe, never person_one.
+RENDERS, each owner's own command, the two women side by side (2 threads each, 4 cores; tools in this record's order):
+RUN TWO make (about 135 s) and fight-make (about 210 s); ANIMATION's person_idles + carry_one (about 11 min); holds (about 8 min);
+melee (about 8 min); the towns, her four sets whole (about 11 min a set). Then: main's face files and portrait.json back (the heads did
+not change); woman_0's seven bust portraits back too (2 to 6 pixels moved: her bust shows no shorts); woman_2's kept (the stripes show).
+PACKS: RUN TWO fight-pack (main's faces.webp back), the fight atlas (2 stale, re-packed), walk-sheets (person_blues_4 put back,
+CHARACTER 7's FOUND), RUN TWO words (2 lines of the people mix, town_5's meta), bake_rows on town_5 (56 cells each, 0 px outside),
+CHARACTER 3's map atlas (1), ANIMATION's people_pack (match 0.999, no NO MATCH), holds and melee packed for the two (main's
+rig_melee.json kept, trap 7), the towns pack for the two (rig_town.json put back, trap 3).
+THE WEIGHT (rule 512), measured on the commit: the slices grew 207 KB (0.2 MB), all of it the scavenger's sheets: bone stripes on a dark
+tee hold more contrast than teal ones and a lossless sheet grows about 5 percent with them (her hold sheet +20 KB of 348); the cook's
+map and walk sheets shrank. Inside every gated budget: the site 805 of 900 MB (PAGES PUBLISH 31/0), a session's pictures 464 of 768 MB
+and canvases 231 of 256 MB on the iPhone's way in and out of towns (IN AND OUT THE IPHONE'S WAY 8/0); her sheets load only with her.
+THE CARD TOOL names the chat that made it now (BOHEMIA_CARD_BY; it wrote CHARACTER_EIGHT on every loud card), with a title and line of
+the round's own (BOHEMIA_CARD_HEAD, BOHEMIA_CARD_SUB).
+
+## 3. THE HOUSE CHAMPION'S GOLD, MEASURED: FACTIONS' CALL, NOT A RE-DRESS (CHARACTER 8's NEXT (2))
+The debt's last line is the bank's GOLD SHOULDER MANTLE (255, 215, 92) on champion_house_0. What is drawn: 0 loud pixels (the gate's
+own loud()) in 19,610 pixels of his eight stills and 0 in 563,859 of his fight sheet; the rig washes the mantle to a pale cream
+(237, 215, 147: hue 0.13, saturation 0.38) and the curtain cape to a dusty tan. The hue is the Church's (#f8d565, hue 0.13, saturation
+0.59), weaker. The House (records/target/bb/factions.json noble_houses: 'banner: canon', 'the house has no banner ink') has no colour
+of its own, so whether its champion keeps the Church's hue, washed, is the House's look: FACTIONS (its ink, CIEDE2000 from every
+shipped colour, the banner rule) with DIRECTION. Not re-dressed here: a re-dress would only move a bank number while the pixels he sees
+are already not loud. The line stays in the debt, said; when the House gets its ink, the champion's mantle and cape take it
+(tools/bohemia_character_four_the_champions.py FACTION_TYPES 'House Champion' and register_garments, one make and pack).
+
+## 4. MEASURED FOR THE NEXT ROUND: THE PONCHO READS AS A TYRE (CHARACTER 5's queue (3); rule 482 'improve what we have')
+CHARACTER 5 measured it (11/28: 50 px wide against a median 28) and it is still so: looked at in four turns, the poncho is a stiff
+barrel from the shoulders to the hip, a flat round bottom and two light bands round it like treads. THE CAUSE in the cut
+(tools/bohemia_character_garments_outer.py section 6): the shoulder reaches full width 19 cm under the neck (t = sstep(1.115, 0.930)),
+so the top is a dome, not a slope; a further 3.5 cm bulge toward the hem (the barrel); a superellipse section (ex 2/3, 'fuller at the
+corners') that reads as a drum in the three-quarter turns; the point front and back only 12 cm (it reads level); no folds; bands level
+round the body. A real blanket poncho falls from the neck in a long slope over the shoulders to the elbows, its sides hang straight from
+the arms, the hem drops to a point in front and behind, it hangs in folds, and its trim follows its edge.
+THE NEXT ROUND: the slope to the elbow, the bulge gone, a rounder section, a deeper point (sides about 0.69 m, the point about 0.52 m),
+drape() folds from the chest down, the bands parallel to the hem; looked at against the four before anything ships (STOP PRODUCING: the
+cut already went three cycles, so one look, measured, then the men). NINE WEAR IT, every one re-made through his own owner's command:
+the people roll's town_18 (OXBLOOD), anarchists_1 (OXBLOOD), reds_6 (OXBLOOD), trades_0 (DUST); the nine enemies' flock_faithful_0
+(HOODED DUST), taker_smoker_0 (OXBLOOD), taker_smoker_1 (HOODED DUST); the three enemies' runner_5 (HOODED DUST); the bosses'
+cistern_0 (STORM). About a round of renders.
+
+[bb Battle Brothers' brothers wear what the road gives them, and a cook's apron is a cook's.]
+[analog horror: the cook's denim went to patch a wagon's tarp; the scavenger's teal stripes were bleached in a barrel of rain and
+grey water until only the stripes' ghosts were left.]
