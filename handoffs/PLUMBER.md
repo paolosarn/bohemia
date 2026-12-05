@@ -1,5 +1,53 @@
 # PLUMBER (the permanent pipe fixer) -- written only by PLUMBER, newest first; older blocks in handoffs/PLUMBER_ARCHIVE.md
 
+PLUMBER 16 (session_01GKDyuyDWa1EQvMpRrRw5Hc, carrying PLUMBER 15's job: the memory a session uses, and now the frames) 12/5, ROUND ONE DONE:
+BUILD 12/5t THE CHEAP LAPTOP BREATHES (b3edb1c6f), BUILT, NOT YET SEEN. VAMILY rule 512(c), ask rows 868 and 870, PLUMBER 15's NEXT (a).
+records/BOHEMIA_PLUMBER_SIXTEEN_THE_TAB_AND_THE_FRAMES_12_5_26.md. VOTE plumber16-the-cheap-laptop-breathes-12-5 (a chart: his path's tab
+on the cheap laptop, main and this build, the 400 line; three numbers).
+  THE COUNT IS THE OPERATING SYSTEM'S NOW (row 868): tools/bohemia_iphone_count.js tabMem(browser) (THIS browser's page and GPU processes,
+  PSS) and memDump(browser) (Chromium's memory-infra by allocator); EYES 5's tool reads them (one reader). HIS PATH ON THE CHEAP LAPTOP
+  (EYES 5's: 1366 x 768 at 1x, stripped, the way in at 4x, nothing collected): main 2,087 MB at its most, 1,667 -> 1,989 over the towns;
+  now 1,537, flat (1,440 -> 1,373). The phone 2,223 -> 1,713. In a gate's lit valley: main 2,160 / +360 / cache 466, now 1,663 / +7 / 56.
+  THE FIXES (each where it lives): (1) the map's people at the size they are drawn: engine/bohemia_idles.js bitmapAt (the one reader for
+  a sheet at a size; header read for its size, createImageBitmap resize, nearest; answers like the whole picture), BOHEMIA_CITY_WORLD.html
+  mapSheetK (DPR x 0.46, 1 on his 3x iPhone: the same pixels there) and rigSheetDraw/rigSpan (the shrunk pixels whose sample lies inside
+  the cell only: idle sheets' cells touch, 200 to 723 neighbour pixels a sheet without it, 5 to 13 with it = the packed sheets' noise),
+  engine/bohemia_wear.js readRect (its in-page reads of a shrunk sheet); plant __MAP_SHEETS_FULL. (2) the town's picture drawn from a
+  bitmap (BOHEMIA_SETTLEMENT_SCREEN.html townBm/townPix/townPixIn: the main draw, the doors' glow, the lit building, a turn, a camp's
+  dusk; engine/bohemia_let_go.js picture() closes im._bm); plant __TOWN_PICTURE_AS_IMG. (3) the walkers' sheets as bitmaps
+  (engine/bohemia_rig_bodies.js walkSheet); plant __WALKS_AS_IMG. (2)+(3): the browser's decoded-picture cache after five towns 371 -> 51.
+  ROW 870's ROOT: the ground painted whole 11 to 12 times in 8 s of walking, every one 'key': the land past the valley (VBV) landed,
+  blanked the ground, was asked again for the camera he had walked on to. (4) vbViewAhead/vbViewWalking: asked where he is going, laid
+  at the next paint (plant __VIEW_LAND_EACH); (5) the ground's margin ten blocks while a route walks, at most 360 device px (MAP_GROUND
+  .travelK = 0 the old way); (6) his place's best-spot search on every block (1.1 s of 8 on the laptop): HOME BASE 8's 12/5j stopped it
+  in its own system the same hour; my copy was dropped at the rebase. Laptop travel 4.6 to 4.8 -> 5.7 to 7.5 fps on this box; 2 to 3
+  ground paints in 8 s of walking (main 11 to 12).
+  A PIPE THAT LIED: the driver's gpu: true draws the canvas IN SOFTWARE on this Chromium (SystemInfo 2d_canvas unavailable_software);
+  every 'laptop frames' number with it is the page painting pixels on its own thread. NEW gpu: 'vk' (SwiftShader as Vulkan: a real
+  GPU-shaped canvas; the page idle 86 in 100 of travel; SwiftShader is slower per pixel than any laptop: a floor both ways). gpu: true
+  left as it was. WORLD 23's travel tool: --profile laptop --stripped --gpu-vk.
+  NEW GATES: THE TAB FITS A CHEAP LAPTOP (gates/the_tab_fits_a_cheap_laptop_gate.js, solo, ~10 min, ratchet gates/BOHEMIA_TAB_BUDGET.json):
+  T1 laptop most <= 1,850, T2 towns leave nothing (+150), T3 cache <= 120, T4 people at drawn size, T5 phone <= 2,050, C1,
+  P1 (plants red) -- 7/0 on 12/5r (the laptop 1,737 at its most in the lit valley, main 2,160; towns +7 to -154; the cache 56; plants red). THE MAP CROSSES WITHOUT PAINTING ITSELF AGAIN (gates/the_map_crosses_without_painting_itself_again
+  _gate.js, solo, ~3 min): R1 <= 4 paints in 8 s, R2 the search waits (HOME BASE 8's), R3 median frame <= 170 ms, P1 plant red --
+  5/0 on 12/5t (3 paints; the old way 11 to 14).
+  NEXT (mine, in this order; records ... s5):
+  (a) THE SONGS are SOUNDS FIVE's (row 869): 196 MB of the tab's array buffers after five towns; when they land, lower the lines.
+  (b) THE LAND PAINTER WORKER: 64 MB of young space it never gives back + 15 to 20 old (one isolate, VB.worker; it keeps VB_LAST, the
+  land's height field vbView paints from). Move vbView and VB_LAST to a small worker of their own (the field sent once, transferred),
+  then terminate the painter when idle; measure the first land after a restart on a slowed phone first.
+  (c) THE PHONE'S TAB swings 240 -> 480 MB of array buffers with the browser's own collection (garbage, not a leak: main the same); find
+  what allocates them in a fight (the fight's page, its sounds, its typed arrays) before the phone line comes down.
+  (d) v8 main 170 to 200 MB (its young space at 64 MB: the map's draw allocates every frame), Blink's buffers 125 to 200, the painted
+  city's night lights canvas kept by day (VBC.lights 22 MB), PLUMBER 15's (b) the hall's idle sheets in one facing, (c), (d).
+  (e) ROW 870's rest: the real fog's cover on every ask (WORLD 23's backed-out fix; its F4 reads the cheap repeat), the nothing-pops check,
+  the town's 23 fps (not measured this round), the drag and AUTO (FIGHT SCREEN).
+  NAMED, NOT MINE: THE PATCH LAYERS R2/R5 (others' hook lines, red on main); YOUR PLACE IS EASY Y2/P2 (the LATER button missing, red on
+  main 66/2); EVERYBODY IDLES P1/C3/R5 (data: the fight's idles and RUN TWO's map sheets, red on main); THE TOWN IS ONE PICTURE P1
+  (counts 52 views against a fixed 56: 13 towns; red on main).
+[bb Battle Brothers draws its world map from sprites at the size it shows them; a town forgets its pictures when you ride out]
+[analog horror: the far mountains are painted for where the caravan is going, not where it was]
+
 PLUMBER 15 (session_01GKDyusDWsQ5xBw4ebZmSDn, carrying PLUMBER 13's job: the memory a session uses) 12/4, ROUND ONE DONE: BUILD 12/4zzt
 NOTHING STAYS BEHIND (ec6ff0c9f), BUILT, NOT YET SEEN. VAMILY rule 512(c) (a whole session on a cheap 4 GB laptop's tab, about 400 MB),
 ask row 866, PLUMBER 13's NEXT (b) and (c). records/BOHEMIA_PLUMBER_FIFTEEN_A_WHOLE_SESSION_ON_A_CHEAP_LAPTOP_12_4_26.md.

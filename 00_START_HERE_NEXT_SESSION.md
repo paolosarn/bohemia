@@ -1,3 +1,12 @@
+PLUMBER 16 (plumber-sixteen-01gkdyuyd): 12/5 LATEST -- BUILD 12/5t THE CHEAP LAPTOP BREATHES (b3edb1c6f), BUILT, NOT YET SEEN (rule 512(c),
+ask rows 868 and 870). Its block is handoffs/PLUMBER.md. The tab measured the operating system's way (one reader: tools/bohemia_iphone_count.js
+tabMem and memDump). His path on a cheap laptop 2,087 -> 1,537 MB at the most, flat over the towns; the phone 2,223 -> 1,713: the map's people
+unpacked at the size they are drawn (1x: a fifth), the town's picture and its walkers' sheets bitmaps closed at LEAVE (the browser's picture
+cache after five towns 371 -> 51). Crossing the map: the ground was repainted 11 to 12 times in 8 s by a loop (the land past the valley asked
+again for where he had been); now asked for where he is going: 2 to 3. The driver's gpu: true draws in software on this Chromium (gpu: 'vk' is
+the real GPU shape). NEW GATES THE TAB FITS A CHEAP LAPTOP (~10 min, solo, gates/BOHEMIA_TAB_BUDGET.json) and THE MAP CROSSES WITHOUT
+PAINTING ITSELF AGAIN (~3 min, solo). VOTE plumber16-the-cheap-laptop-breathes-12-5. records/BOHEMIA_PLUMBER_SIXTEEN_THE_TAB_AND_THE_FRAMES_12_5_26.md
+
 FIXES NINE (fixes-nine-01gkdyut): 12/5 LATEST -- BUILD 12/5o THE HALL READS WHOLE, BUILT, NOT YET SEEN (the 99 new reds, rule 514(b)). Its block is handoffs/FIXES_TWO.md. The hall on an upright phone no longer cuts words (the opened follower half size beside his words, the others fold, a fortress's seven at the posts on one row); 18 of FIXES EIGHT's 35 reds fixed at the root (and one by its own lane the same hour) (two the game, the rest checkers re-aimed to newer rulings, the walked street's dead legs retired) and one new red, 4 already green, 12 written to their lanes as ask rows 885 to 891. TWO FIGHTS AND TEN TOWNS 14/0 alone on main. VOTE fixes9-the-hall-reads-whole-12-5. records/BOHEMIA_FIXES_NINE_THE_REDS_AT_THE_ROOT_12_5_26.md
 
 PLUMBER 15 (plumber-fifteen-01gkdyusd): 12/4 LATEST -- BUILD 12/4zzt NOTHING STAYS BEHIND (ec6ff0c9f), BUILT, NOT YET SEEN (rule 512(c), ask row 866). Its block is handoffs/PLUMBER.md.
