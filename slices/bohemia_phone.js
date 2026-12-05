@@ -410,10 +410,10 @@
   /* THE FIGHT'S COMMANDS (rule 238(a)): the big button (FIGHT at the line, then what the first tap picked: WALK, SHOOT, HIT,
      THROW with its chance, else END TURN), WAIT, RETREAT (two presses; END THE FIGHT when all of theirs run), AUTO (FINISHING, the
      odds tint, the glow that teaches it) and the speed, read off the fight's own buttons and pressed through them */
-  var CMD = { go: 'bend', wait: 'bwait', flee: 'bflee', auto: 'bauto', speed: 'bspeed' };
+  var CMD = { go: 'bend', wait: 'bwait', round: 'bround', flee: 'bflee', auto: 'bauto', speed: 'bspeed' };   /* round: END ROUND (FIGHT SCREEN 7, rule 515(c)) */
   P.cmds = function () {
     var g = function (id) { return document.getElementById(id); }, be = g('bend'); if (!be) return null;
-    var bw = g('bwait'), bf = g('bflee'), ba = g('bauto'), bs = g('bspeed');
+    var bw = g('bwait'), br = g('bround'), bf = g('bflee'), ba = g('bauto'), bs = g('bspeed');
     var tn = [].filter.call(be.childNodes, function (n) { return n.nodeType === 3; })[0];
     var kind = ['walk', 'shoot', 'hit', 'throw'].filter(function (k) { return be.classList.contains(k); })[0] || '';
     var tint = ba && ba.querySelector('.tint');
@@ -421,6 +421,7 @@
       go: { label: String(tn ? tn.textContent : be.textContent || '').trim(), sub: String((be.querySelector('.sub') || {}).textContent || ''), off: !!be.disabled,
             hot: be.classList.contains('go'), kind: kind, mark: kind ? String(be.style.getPropertyValue('--mark-' + kind) || '') : '' },
       wait: { off: !bw || !!bw.disabled, run: !!(bw && bw.classList.contains('run')), label: bw ? String(bw.textContent || '').trim() : '' },   /* RUN THEM DOWN when they break (COMBAT, rule 198(h)) */
+      round: { off: !br || !!br.disabled, arm: !!(br && br.classList.contains('arm')) },   /* END ROUND, lit while it asks once (rule 515(c)) */
       flee: { off: !bf || !!bf.disabled, arm: !!(bf && bf.classList.contains('arm')), end: !!(bf && bf.classList.contains('end')), label: bf ? String(bf.textContent || '').trim() : '' },
       auto: { on: !!(ba && ba.classList.contains('on')), glow: !!(ba && ba.classList.contains('glow')), odds: String(((ba && ba.querySelector('.odds')) || {}).textContent || ''),
               tint: tint ? String(tint.style.backgroundColor || '') : '' },
@@ -476,7 +477,7 @@
   P.peek = function (id) {
     try {
       var v = FIGHT.byId(id), d = document.getElementById('drawer'); if (!v || !d || typeof drawer !== 'function') return false;
-      if (d.style.display === 'block' && d.dataset.peek === String(id)) { d.style.display = 'none'; d.dataset.peek = ''; UI.drawer = false; UI.wcard = null; }
+      if (d.style.display && d.style.display !== 'none' && d.dataset.peek === String(id)) {   /* the sheet lies as a grid (FIGHT SCREEN 7: 'block' never matched it) */ d.style.display = 'none'; d.dataset.peek = ''; UI.drawer = false; UI.wcard = null; }
       else { UI.drawer = false; UI.wcard = null; drawer(v); d.dataset.peek = String(id); }
       window.__PHONE_PEEK = (window.__PHONE_PEEK | 0) + 1; return true;
     } catch (e) { return false; }
@@ -898,7 +899,7 @@
       + '#bohbeat.on{display:block}#bohbeat[data-b="3"]{opacity:1}#bohbeat[data-b="2"]{opacity:.5}#bohbeat[data-b="1"]{opacity:.2}'
       + '@media (prefers-reduced-motion:reduce){#bohbeat{display:none!important}}'
       /* rule 238(a): the fight's own commands over his abilities, the phone one size (238(b)): the big button the width of the glass,
-         then WAIT, RETREAT, AUTO and the speed, then his abilities four a row, then the apps */
+         then WAIT, END ROUND (FIGHT SCREEN 7), RETREAT, AUTO and the speed, then his abilities four a row, then the apps */
       + '#bohphone .fgo{flex:0 0 28px;margin:3px 3px 0;padding:0 5px;border:0;cursor:pointer;display:flex;align-items:center;gap:4px;color:#1f1710;' + kit('tin', 0.5) + '}'
       + '#bohphone .fgo.hot{' + kit('tin_amber', 0.5) + '}'
       + '#bohphone .fight.nocmd .fgo,#bohphone .fight.nocmd .fcm{display:none}'
@@ -908,16 +909,22 @@
       + '#bohphone .fgo b{font-weight:400;font-family:"BohemiaCasing",ui-sans-serif,sans-serif;font-size:10px;letter-spacing:1.2px;white-space:nowrap}'
       + '#bohphone .fgo i{margin-left:auto;font-style:normal;font-size:7px;white-space:nowrap}'
       + '#bohphone .fcm{flex:0 0 28px;margin:2px 3px 0;display:flex;justify-content:space-between;align-items:center;flex-wrap:nowrap;gap:0;padding:0}'
-      + '#bohphone .fc{position:relative;width:25px;height:26.7px;padding:0;margin:0;border:0;background:none;cursor:pointer}'
-      + '#bohphone .fc img{width:25px;height:26.7px;display:block;pointer-events:none}'
+      /* FIGHT SCREEN 7 (rule 515(c)): five in the row now, END ROUND beside WAIT (the turn's three together under END TURN): the icons 25 -> 21
+         points, the speed's tin 25 -> 15.4 (the phone never grows, 238(b); 'tiny is fine'; 4 x 21 + 15.4 leaves four gaps of 0.65, the reach's
+         0.33 a side meeting in each, as 4 x 25 did). The speed tried the apps' row first: there it was
+         the only press near the sixth ability's foot and the browser's own touch snapping took a finger meant for the well (F527) */
+      + '#bohphone .fc{position:relative;width:21px;height:22.4px;padding:0;margin:0;border:0;background:none;cursor:pointer}'
+      + '#bohphone .fc img{width:21px;height:22.4px;display:block;pointer-events:none}'
       + '#bohphone .fc[disabled]{opacity:.4;cursor:default}'
       + '#bohphone .fc.on{outline:2px solid #f6cf74;outline-offset:-1px}'
       + '#bohphone .fc.end{outline:2px solid #d0503a;outline-offset:-1px}'
-      + '#bohphone .fc.glow{animation:bohBeat ' + BEAT + 'ms steps(2,end) infinite}'
+      /* FIGHT SCREEN 7: the glow pulses the picture, never the press: a scaled button is its own layer, and every neighbour's reach (z-index 1)
+         then lay over it, so AUTO lost a point and more of its own glass exactly while it asked to be pressed (F527, five in the row) */
+      + '#bohphone .fc.glow img,#bohphone .fc.glow .tint{animation:bohBeat ' + BEAT + 'ms steps(2,end) infinite}'
       + '#bohphone .fc .tint{position:absolute;left:3px;top:3px;right:3px;bottom:5px;pointer-events:none;mix-blend-mode:multiply}'
       + '#bohphone .fc i{position:absolute;left:-2px;right:-2px;bottom:-3px;font-style:normal;font-size:5.5px;line-height:6.5px;text-align:center;color:#f6cf74;background:rgba(10,6,3,.8);pointer-events:none;white-space:nowrap;overflow:hidden}'
       + '#bohphone .fc i:empty{display:none}'
-      + '#bohphone .fc.sp{width:25px;height:22px;font:8px "BohemiaCasing",ui-sans-serif,sans-serif;letter-spacing:.5px;color:#1f1710;' + kit('tin', 0.5) + '}'
+      + '#bohphone .fc.sp{width:15.4px;height:22px;font:7px "BohemiaCasing",ui-sans-serif,sans-serif;letter-spacing:0;color:#1f1710;' + kit('tin', 0.5) + '}'
       + '#bohphone .fc.sp.now{' + kit('tin_amber', 0.5) + '}'
       + '#bohphone .abig{flex:0 0 50px;display:flex;gap:3px;margin:3px 3px 0}#bohphone .abig.none{display:none}'
       + '#bohphone .abig .bg{flex:1 1 0;min-width:0;position:relative;padding:0;margin:0;border:0;cursor:pointer;color:#1f1710;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;' + kit('tin', 0.5) + '}'
@@ -958,9 +965,10 @@
       /* his face: the whole header is his sheet (the name and the bars beside it are no press of their own) */
       + '#bohphone.reach .fight .fme::after{left:-3px;top:-2.5px;bottom:-2.5px;width:108px}'
       + '#bohphone.reach .fight .fgo::after{left:-3px;right:-3px;top:-3px;bottom:-1px}'
-      + '#bohphone.reach .fight .fc::after{left:-.33px;right:-.33px;top:-1.65px;bottom:-2.15px}'
+      + '#bohphone.reach .fight .fc::after{left:-.33px;right:-.33px;top:-3.9px;bottom:-4.5px}'   /* FIGHT SCREEN 7: the icons 22.4 tall in the row's 28, the reach to the row's edges and the gaps (was -1.65, -2.15 at 26.7) */
       + '#bohphone.reach .fight .fc:first-child::after{left:-3px}#bohphone.reach .fight .fc:last-child::after{right:-3px}'
       + '#bohphone.reach .fight .fc.sp::after{top:-4px;bottom:-4.5px}'
+
       + '#bohphone.reach .fight .abig .bg::after{left:-1.5px;right:-1.5px;top:-1.5px;bottom:-1px}'
       + '#bohphone.reach .fight .abig .bg:first-child::after{left:-3px}#bohphone.reach .fight .abig .bg:last-child::after{right:-3px}'
       /* the abilities were cut at the box's foot (EYES: 'the skill slots 22 to 24'): the box is 50 tall and two rows of 25 with a 2
@@ -1087,6 +1095,7 @@
       +   '<button type="button" class="fgo" data-c="go"><span class="mk"></span><b>END TURN</b><i></i></button>'
       +   '<div class="fcm" role="toolbar" aria-label="the fight">'
       +     '<button type="button" class="fc" data-c="wait" aria-label="wait"><img alt="" src="' + IMG('app_wait') + '"><i></i></button>'
+      +     '<button type="button" class="fc" data-c="round" aria-label="end round"><img alt="" src="' + IMG('app_round') + '"><i></i></button>'   /* FIGHT SCREEN 7, rule 515(c) */
       +     '<button type="button" class="fc" data-c="flee" aria-label="retreat"><img alt="" src="' + IMG('app_retreat') + '"><i></i></button>'
       +     '<button type="button" class="fc" data-c="auto" aria-label="auto"><img alt="" src="' + IMG('app_auto') + '"><span class="tint"></span><i></i></button>'
       +     '<button type="button" class="fc sp" data-c="speed" aria-label="the fight\'s speed">1x</button></div>'
@@ -2155,6 +2164,7 @@
     var q = function (c) { return f.querySelector('.fc[data-c=' + c + ']'); };
     var wt = q('wait'); wt.disabled = C.wait.off; wt.classList.toggle('on', C.wait.run);
     wt.querySelector('i').textContent = C.wait.run ? 'RUN DOWN' : ''; wt.setAttribute('aria-label', (C.wait.label || 'wait').toLowerCase());   /* draft:true */
+    var rr = q('round'); if (rr && C.round) { rr.disabled = C.round.off; rr.classList.toggle('on', C.round.arm); rr.querySelector('i').textContent = C.round.arm ? 'AGAIN?' : ''; }   /* draft:true; FIGHT SCREEN 7 */
     var fl = q('flee'); fl.disabled = C.flee.off; fl.classList.toggle('on', C.flee.arm); fl.classList.toggle('end', C.flee.end);
     fl.querySelector('i').textContent = C.flee.end ? 'SPARE' : ''; fl.setAttribute('aria-label', (C.flee.label || 'retreat').toLowerCase());   /* draft:true */
     var au = q('auto'); au.classList.toggle('on', C.auto.on); au.classList.toggle('glow', C.auto.glow);

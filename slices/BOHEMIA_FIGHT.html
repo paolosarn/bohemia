@@ -263,6 +263,11 @@ html.boh-phone-on #outap{display:none!important}   /* __HIS_TURN_IS_SPENT_ON_THE
 #bwait{flex:0 0 auto;width:56px;height:46px;font:inherit;font-weight:700;font-size:11px;color:var(--paper-ink);border:0;
   background:var(--mat-receipt,#e2dac6) center/cover;box-shadow:0 2px 3px rgba(0,0,0,.55);transform:rotate(1deg)}
 #bend:disabled,#bwait:disabled{opacity:.45}
+/* END ROUND (FIGHT SCREEN 7, rule 515(c)): WAIT's receipt paper, tipped the other way; lit amber while it asks once (RETREAT's arm) */
+#bround{flex:0 0 auto;width:56px;height:46px;font:inherit;font-weight:700;font-size:10px;line-height:1.05;color:var(--paper-ink);border:0;white-space:normal;
+  background:var(--mat-receipt,#e2dac6) center/cover;box-shadow:0 2px 3px rgba(0,0,0,.55);transform:rotate(-1deg)}
+#bround.arm{color:#2a221a;background:#d9a85a;outline:2px solid #ff5a40}
+#bround:disabled{opacity:.45}
 #bwait.run{font-size:9px;line-height:1.05;white-space:normal;word-spacing:normal;color:#2a221a;background:#e0b96a;outline:1px solid #ffe0a0}   /* RUN THEM DOWN (rule 198(h)) */
 html[data-materials] #bwait.run{font-size:9px;word-spacing:normal} html[data-materials] #bwait.run::before{background-image:var(--mark-walk)}
 #say{position:fixed;left:50%;transform:translateX(-50%) rotate(-.6deg);z-index:4;display:none;pointer-events:none;max-width:92vw;padding:4px 10px;
@@ -394,7 +399,8 @@ html[data-screen=phone_landscape] #row2,html[data-screen=tablet] #row2,html[data
 html[data-screen=phone_landscape] #card,html[data-screen=tablet] #card,html[data-screen=computer] #card{order:1}
 html[data-screen=phone_landscape] #stats,html[data-screen=tablet] #stats,html[data-screen=computer] #stats{order:2;flex:0 0 200px}
 html[data-screen=phone_landscape] #skills,html[data-screen=tablet] #skills,html[data-screen=computer] #skills{order:3;flex:1;margin-left:6px}
-html[data-screen=phone_landscape] #bwait,html[data-screen=tablet] #bwait,html[data-screen=computer] #bwait{order:4}
+html[data-screen=phone_landscape] #bwait,html[data-screen=tablet] #bwait,html[data-screen=computer] #bwait,
+html[data-screen=phone_landscape] #bround,html[data-screen=tablet] #bround,html[data-screen=computer] #bround{order:4}
 html[data-screen=phone_landscape] #bflee,html[data-screen=tablet] #bflee,html[data-screen=computer] #bflee{order:5}
 html[data-screen=phone_landscape] #bend,html[data-screen=tablet] #bend,html[data-screen=computer] #bend{order:5;height:56px}
 html[data-screen=phone_landscape] #top{padding:max(4px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) 4px max(8px,env(safe-area-inset-left))}
@@ -457,6 +463,7 @@ html[data-screen=tablet] #top,html[data-screen=computer] #top{left:50%;right:aut
   <div id="row2">
     <div id="skills"><button class="sq" id="bstrike" disabled></button><button class="sq" id="breload" disabled></button><button class="sq" id="bback" title="BACK" style="display:none"></button></div>
     <button id="bwait">WAIT</button>
+    <button id="bround" title="END ROUND (R)">END ROUND</button>
     <button id="bflee">RETREAT</button>
   </div>
 </div>
@@ -8618,7 +8625,7 @@ function nightWhole(img, lift) {
 function drawGround() {
   /* the ground does not move between camera moves: drawn once to a glass-sized sheet and blitted until the camera, the night
      or a lamp changes (a phone at three device pixels a point holds 60 by night too) */
-  const S0 = FIGHT.S, key = [UI.cx, UI.cy, UI.zoom, KICK.x, KICK.y, W, H, DPR, !!S0.night, !!S0.power, (S0.boardDef.lights || []).map(function (l) { return l.live ? 1 : 0; }).join(''), UI.board].join('|');
+  const S0 = FIGHT.S, key = [UI.cx, UI.cy, UI.zoom, kickKey(), W, H, DPR, !!S0.night, !!S0.power, (S0.boardDef.lights || []).map(function (l) { return l.live ? 1 : 0; }).join(''), UI.board].join('|');
   /* while the camera moves the ground is drawn straight on the glass (one pass, not a sheet and a blit); the sheet is for a
      camera that holds still */
   if (key !== UI.gprev) { UI.gprev = key; groundOn(cx); UI.gdraws = (UI.gdraws || 0) + 1; return; }
@@ -8940,11 +8947,16 @@ function openOf() {
 }
 window.addEventListener('bohemia-phone', function () { if (openOf() && UI.board) fitStops(); });   /* the flip, the turn: the auto-frame glides to the new open area */
 /* world <-> screen */
-/* THE PUNCH's kick rides the glass for a sixteenth after a blow lands (KICK, css px; zero otherwise): everything drawn and every
-   tap read through these four moves with it, the camera itself (UI.cx, UI.cy, UI.zoom) never does */
+/* THE PUNCH's kick rides the glass for a sixteenth after a blow lands (KICK, css px; zero otherwise), and the shake with it (rule 515(a)):
+   the camera itself (UI.cx, UI.cy, UI.zoom) never moves. FIGHT SCREEN 7 (12/5): THE GLASS MOVES, THE PICTURE IS NOT DRAWN AGAIN. The
+   jolt was laid into every drawn position, so every cached layer (the ground's sheet, the fog, the laid glass) keyed on it and a
+   jolting frame was drawn from scratch (MEASURED, twelve a side at the far stop at 4x: 145 ms a frame shaking, 48 still, a pan 163).
+   Now the canvas itself is slid by the jolt on the compositor (glassJolt, in draw), nothing is drawn again for it; the tags over the
+   men stay put (the HUD holds still); a tap is read through the slid canvas (wx, wy). window.__KICK_REDRAWS: the old way */
 let KICK = { x: 0, y: 0 };
-function sx(wx) { return (wx - UI.cx) * UI.zoom + OX + KICK.x; }
-function sy(wy) { return (wy - UI.cy) * UI.zoom + OY + KICK.y; }
+function kickKey() { return window.__KICK_REDRAWS ? KICK.x + ',' + KICK.y : ''; }   /* the old way's caches keyed on the jolt again */
+function sx(wx) { return (wx - UI.cx) * UI.zoom + OX + (window.__KICK_REDRAWS ? KICK.x : 0); }
+function sy(wy) { return (wy - UI.cy) * UI.zoom + OY + (window.__KICK_REDRAWS ? KICK.y : 0); }
 function wx(px) { return (px - OX - KICK.x) / UI.zoom + UI.cx; }
 function wy(py) { return (py - OY - KICK.y) / UI.zoom + UI.cy; }
 function clampCam() {
@@ -9329,17 +9341,54 @@ function punchLand(u, t, e, land, B, ranged) {
   let ddx = t.x - u.x, ddy = (t.y - u.y) * UI.th / UI.tw; const L = Math.hypot(ddx, ddy) || 1; ddx /= L; ddy /= L;
   (UI.punch = UI.punch || {})[t.id] = { at: land, stop: stop, white: white, sev: sev, dx: ddx, dy: ddy, B: B, by: u.id, hp: e.hp | 0, armour: e.armour | 0, head: !!e.head };
   if (!ranged && !u.beast) (UI.lunge = UI.lunge || {})[u.id] = { at: land, stop: stop, dx: ddx, dy: ddy, B: B };
-  if (t.side === 'you' || FIGHT.shown(t)) (UI.kicks = UI.kicks || []).push({ at: land, amp: lerp2(P.kick_px, sev), dx: ddx, dy: ddy, B: B, steps: P.kick_steps });
+  if (t.side === 'you' || FIGHT.shown(t)) { (UI.kicks = UI.kicks || []).push({ at: land, amp: lerp2(P.kick_px, sev), dx: ddx, dy: ddy, B: B, steps: P.kick_steps }); shakeAt(land, sev, B, hitKind(u.weapon)); }
   UI.punches = (UI.punches || 0) + 1;
+}
+/* THE SHAKE (FIGHT SCREEN 7, VAMILY rule 515(a), Paolo 12/5: 'The screen doesn't shake a little bit'). MEASURED: the kick above moved the
+   glass 1 to 3 points for 50 ms on most blows, along the blow only. Every landed blow he sees now also shakes the glass every way, a bit
+   more on a heavy one (the punch's own severity), short, dying away, stepped like a tape losing its lock (ours.the_hit_shakes); it rides
+   kickAt, the one place the glass moves for a blow. A hit event of COMBAT's (rule 515(a)) shakes through this door: shakeAt(land, sev, B, kind).
+   kind: what hit him (ARMORY 6's hits_as on every weapon row); a kind ours.weapon_kinds says shakes 'big' (the heavy ones) shakes at least
+   as a blow of big_floor, the weapon's weight felt even when the blow lands light */
+function hitKind(w) { return w ? ((w.of && w.of.hits_as) || w.hits_as || null) : null; }   /* ARMORY 6's note: the piece that struck, then its row */
+function shakeAt(land, sev, B, kind) {
+  const Q = R('ours.the_hit_shakes'), g = Math.max(Q.glass_scale[0], Math.min(Q.glass_scale[1], Math.min(W, H) / Q.glass_pt));
+  const K = kind ? (R('ours.weapon_kinds').kinds || {})[kind] : null, big = !!K && K.shake === 'big', s = big ? Math.max(sev, Q.big_floor) : sev;
+  (UI.kicks = UI.kicks || []).push({ at: land, shake: true, amp: (Q.light_px + (Q.heavy_px - Q.light_px) * s) * g, dur: B * (Q.light_beats + (Q.heavy_beats - Q.light_beats) * s), B: B, sev: s, kind: kind || null, big: big });
+  UI.shakes = (UI.shakes || 0) + 1;
+}
+/* THE SHAKE'S SWITCH (rule 515(a)): the settings' SHAKE (and LESS motion), from the shell (BOHEMIA_SETTINGS.shake); on the bench the same
+   saved settings; read once a second. Off, the glass never moves for a blow: the shake, the kick, the fall's thud */
+function shakeOk() {
+  const now = performance.now(); if (UI.shakeReadAt && now - UI.shakeReadAt < 1000) return UI.shakeOk; UI.shakeReadAt = now;
+  let ok = true;
+  try { const T = window.top && window.top !== window ? window.top.BOHEMIA_SETTINGS : null;
+    if (T && typeof T.shake === 'function') ok = !!T.shake();
+    else { const j = JSON.parse(localStorage.getItem('BOH_SETTINGS') || '{}'); ok = j.shake !== false && j.lessmo !== true; } } catch (e) {}
+  return (UI.shakeOk = ok);
 }
 function thudAt(fallAt, B) {
   const P = R('ours.punch'), k = DB.rig.keys_per_beat;
   (UI.kicks = UI.kicks || []).push({ at: fallAt + B * (k - 1) / k, amp: P.thud_px, dx: 0, dy: 1, B: B, steps: P.kick_steps.slice(0, 3), step: P.thud_beats / 3 });
 }
+/* the jolt laid on the canvas by the compositor, in whole device pixels (FIGHT SCREEN 7: never a redraw) */
+function glassJolt() {
+  const t = window.__KICK_REDRAWS || !(KICK.x || KICK.y) ? '' : KICK.x + 'px ' + KICK.y + 'px';
+  if (cv.style.translate !== t) cv.style.translate = t;
+}
 /* the glass's kick now, in whole device pixels */
 function kickAt(now) {
   const P = R('ours.punch'); let x = 0, y = 0;
+  if (UI.kicks && UI.kicks.length && !shakeOk()) { UI.kicks = []; UI.shakeNow = null; return { x: 0, y: 0 }; }   /* rule 515(a): SHAKE off */
+  const SQ = R('ours.the_hit_shakes'); let sh = null;
   UI.kicks = (UI.kicks || []).filter(function (q) {
+    if (q.shake) {   /* THE SHAKE: a step every step_beats through the steps, dying away; held for two drawn frames at least on a slow phone */
+      const t = now - q.at; if (t < 0) return true;
+      if (t >= q.dur && (q.wN | 0) >= 2) return false;
+      q.wN = (q.wN | 0) + 1;
+      const i = Math.floor(Math.min(t, q.dur) / (q.B * SQ.step_beats)), v = SQ.steps[i % SQ.steps.length], k = Math.max(.35, 1 - t / q.dur);
+      x += v[0] * q.amp * k; y += v[1] * q.amp * k; sh = { amp: q.amp, sev: q.sev }; return true;
+    }
     if (!q._w) wKick(q, P);   /* __THE_FIGHTS_WEIGHT__: a step a drawn frame at least */
     let nq = now;   /* __THE_FIGHTS_WEIGHT__: the kick drawn twice at least, its last step held (this kick's own clock) */
     if (wOn() && now >= q.at) { q.wN = (q.wN | 0) + 1; const st0 = q.B * (q.step || P.kick_step_beats); if (now - q.at >= q.steps.length * st0 && q.wN <= 2 && now - q.at < q.B * 2 + wFrame() * 3) nq = q.at + (q.steps.length - 1) * st0; }
@@ -9347,6 +9396,8 @@ function kickAt(now) {
     if (t < 0) return true; if (i >= q.steps.length) return false;
     x += q.dx * q.amp * q.steps[i]; y += q.dy * q.amp * q.steps[i] * .6; return true;
   });
+  UI.shakeNow = sh;   /* what shakes the glass this frame, for the gate */
+  if (sh) { const cap = SQ.cap_px * Math.max(SQ.glass_scale[0], Math.min(SQ.glass_scale[1], Math.min(W, H) / SQ.glass_pt)), m = Math.hypot(x, y); if (m > cap) { x *= cap / m; y *= cap / m; } }   /* the kick and the shake together stay small */
   return { x: Math.round(x * DPR) / DPR, y: Math.round(y * DPR) / DPR };
 }
 /* the pose clock for a man in a freeze: the impact key, held */
@@ -11421,7 +11472,8 @@ function draw(now) {
   autoFrame(now);   /* THE FIGHT'S CAMERA (rule 288): the tightest frame of every fighter, his touch until his next man's turn */
   if (UI.cut) cutStep(now); else stepGlide(now);   /* a kill cam holds the camera still: its zoom is the compositor's */
   camLeft();
-  KICK = kickAt(now);   /* THE PUNCH: the glass kicks along a blow for a sixteenth */
+  KICK = kickAt(now);   /* THE PUNCH: the glass kicks along a blow for a sixteenth (and shakes, rule 515(a)) */
+  glassJolt();
   cx.setTransform(DPR, 0, 0, DPR, 0, 0);
   cx.fillStyle = '#0d0b09'; cx.fillRect(0, 0, W, H);
   if (!UI.board) return;
@@ -11438,7 +11490,7 @@ function draw(now) {
        held the night fight on the phone at 4x CPU to 33 ms a frame, AUTO AT 4X A3): as drawGround keeps the close-in ground, the
        two blits are drawn once to a glass-sized sheet and that sheet is blitted until the camera, the board or the ring changes;
        while the camera moves they are drawn straight on the glass, as before */
-    const bkey = ['b', UI.cx, UI.cy, UI.zoom, KICK.x, KICK.y, W, H, DPR].join('|');
+    const bkey = ['b', UI.cx, UI.cy, UI.zoom, kickKey(), W, H, DPR].join('|');
     if (bkey !== UI.bprev || UI.bboard !== UI.board || UI.bring !== rk) { UI.bprev = bkey; UI.bboard = UI.board; UI.bring = rk; UI.bkey = null; two(cx); }
     else {
       if (UI.bkey !== bkey || !UI.gsheet) {
@@ -13126,7 +13178,7 @@ function layAt(v, body) {
    9 ms a frame in the bench; the overlaps alone are a few hundredths of it) */
 function layKey() {
   const S = FIGHT.S, u = FIGHT.current(), pe = UI.pend || {};
-  return [UI.cx, UI.cy, UI.zoom, KICK.x, KICK.y, cx.canvas.width, cx.canvas.height, !!S.night, S.round, u ? u.id + '@' + u.x + ',' + u.y : '', UI.anim.length > 0, !!S.over, !!S.deploy,
+  return [UI.cx, UI.cy, UI.zoom, kickKey(), cx.canvas.width, cx.canvas.height, !!S.night, S.round, u ? u.id + '@' + u.x + ',' + u.y : '', UI.anim.length > 0, !!S.over, !!S.deploy,
     pe.target ? pe.target.id : '', pe.path ? pe.path.length : 0, pe.sweep || '', UI.skillMode || '', UI.dsel ? UI.dsel.x + ',' + UI.dsel.y : '', !!UI.drag, UI.fogKey || '', UI.gkey || '',
     S.units.map(function (v) { return v.x + ',' + v.y + (v.dead ? 'd' : v.down ? 'w' : ''); }).join(';')].join('|');
 }
@@ -13313,14 +13365,21 @@ function roundsMark(v, X, top, now) {
 }
 /* A FACE for the bar and the turn strip: PORTRAIT's fresh portrait of the same model (rule 115(h): the head modelled on the
    body's own model, rendered with its own camera; never a crop of the body), one sheet, 128 px a face */
+/* a man's face on the strips: the strip's picture (null until it has arrived) and his cell on it. __THE_SECOND_FACE_STRIP__: a face not
+   on the first strip is looked for on the next ones. FIGHT SCREEN 7 (12/5): ONE place, read by drawPortrait and by the card's key (hud),
+   so a card painted before his strip arrived is painted again when it does (MEASURED on the demo: RAUL's card an empty frame all
+   fight, drawn once at the first frame) */
+function faceCell(v) {
+  const F = DB.rig.faces, fk = lookOf(v) === DB.rig.looks[v.look] ? v.look : F.order[0];
+  let fi = F.order.indexOf(fk), img = UI.imgs['fight_rig/' + F.file];
+  if (fi < 0) (F.more || []).some(function (M) { const j = M.order.indexOf(fk); if (j < 0) return false; fi = j; img = UI.imgs['fight_rig/' + M.file]; return true; });
+  return { fi: fi, img: img && (img.width || img.naturalWidth) ? img : null };
+}
 function drawPortrait(g, v, S, lit) {
   const you = v.side === 'you', unseen = !lit && !FIGHT.shown(v);   /* __THE_WHY_LINE__: lit = the man is talking to him, his face is drawn */
   g.clearRect(0, 0, S, S);
   g.fillStyle = you ? '#2b2620' : '#2c1714'; g.fillRect(0, 0, S, S);
-  const F = DB.rig.faces, fk = lookOf(v) === DB.rig.looks[v.look] ? v.look : F.order[0];
-  let fi = F.order.indexOf(fk), img = UI.imgs['fight_rig/' + F.file];
-  /* __THE_SECOND_FACE_STRIP__: a face not on the first strip is looked for on the next ones */
-  if (fi < 0) (F.more || []).some(function (M) { const j = M.order.indexOf(fk); if (j < 0) return false; fi = j; img = UI.imgs['fight_rig/' + M.file]; return true; });
+  const F = DB.rig.faces, fc = faceCell(v), fi = fc.fi, img = fc.img;
   if (beastOf(v)) {
     /* a beast has no face in the bank and a crop of its body is never a portrait (rule 115(h)): the turn strip shows the pen's
        wolf head (the Lone Wolf glyph's own shape) in their red */
@@ -13627,7 +13686,7 @@ function hud() {
   const lineup = lineupMan();
   const show = (UI.pend && UI.pend.target) || lineup || u || S.units[0];
   UI.cardId = show.id;   /* the man on the card, for what the phone reads of him off the fight itself (a champion's read: engine/bohemia_champion.js) */
-  const fkey = show.id + ':' + show.morale + ':' + FIGHT.onField(show) + ':' + hurtLevel(show);   /* THE HURT SHOWS ON HIM: his face again when his blood crosses a line */
+  const fkey = show.id + ':' + show.morale + ':' + FIGHT.onField(show) + ':' + hurtLevel(show) + ':' + (faceCell(show).img ? 1 : 0);   /* THE HURT SHOWS ON HIM: his face again when his blood crosses a line; FIGHT SCREEN 7: and when his face's strip arrives */
   if (UI.faceKey !== fkey) { UI.faceKey = fkey; UI.faceN = (UI.faceN | 0) + 1; drawPortrait(document.getElementById('face').getContext('2d'), show, document.getElementById('face').width); }   /* faceN: every draw counted, so the phone copies the face again exactly when it was drawn again (__NEVER_CHOPPY__) */
   /* A NAME FITS THE FIGHT BAR (UI [eyes: the cut name], rule 150, EYES 10/24 item 25: 'OCTAVIO ELLI'): the whole name when
      it fits its plate, else the first name ('EL GUERO' keeps its EL), never a word cut in half */
@@ -13790,6 +13849,10 @@ function hud() {
   const bw = document.getElementById('bwait'), choose = routChoosing(), bwT = choose ? RETREAT_SAYS.runLabel : 'WAIT';
   if (bw.textContent !== bwT) bw.textContent = bwT; bw.classList.toggle('run', choose);
   bw.disabled = choose ? false : dep || !mine || u.waited;
+  /* END ROUND (rule 515(c)): his while one of his acts by his hand; lit while its one question stands */
+  const br = document.getElementById('bround'), brArm = roundArmed();
+  if (UI.roundArm && !brArm) { UI.roundArm = 0; UI.roundAsk = null; UI.roundTurn = null; if (askUp(KEY_SAYS.round, 1) || askUp(KEY_SAYS.roundTap, 1)) unsay(); }   /* its time is up: the question leaves the line too */
+  br.disabled = dep || !mine; br.classList.toggle('arm', brArm);
   /* RETREAT IN EVERY FIGHT (rule 198(a), Paolo 10/25: 'I still cannot retreat'): measured, the button was dark whenever his man was
      not the one up by his hand, so on AUTO (his favourite) and through every turn of theirs it could never be pressed; now it
      takes the order at any moment of the fight once the line is set, and when every man of theirs left is running it is END THE
@@ -14847,8 +14910,18 @@ function framedMen(now) {
     return (v.side === 'you' || v.seenFall) && t - v._fallAt < hold;
   });
 }
+/* THE CAMERA ON THE MAIN FIGHT (FIGHT SCREEN 7, VAMILY rule 515(e), Paolo 12/5: 'I don't care about the camera being on the backline
+   people. The camera can just focus on the main battle part... and you don't give a lot of back room to behind the enemy's lines to the
+   right side'). Battle Brothers' wagons stand at the back and its camera stays on the fighting: his camp (the staff behind his line) is
+   framed only while it is in the fight, a man of theirs within ours.the_camera_on_the_fight.camp_in_fight_tiles of one of them; and the
+   frame keeps room_behind_them_tiles of ground behind their rearmost man, on their side (fitBoth). window.__CAM_FRAMES_THE_CAMP: the old way. */
+function campInFight(v) {
+  if (!v.staff || window.__CAM_FRAMES_THE_CAMP) return true;
+  const k = R('ours.the_camera_on_the_fight').camp_in_fight_tiles;
+  return FIGHT.S.units.some(function (f) { return f.side !== v.side && FIGHT.onField(f) && FIGHT.fighter(f) && FIGHT.shown(f) && Math.max(Math.abs(f.x - v.x), Math.abs(f.y - v.y)) <= k; });
+}
 function framePoints(more, side) {
-  const men = framedMen().filter(function (v) { return !side || v.side === side; }), ids = {}, P = [];
+  const men = framedMen().filter(function (v) { return (!side || v.side === side) && campInFight(v); }), ids = {}, P = [];
   men.forEach(function (v) { ids[v.id] = true; P.push({ x: v.x, y: v.y }); if (v._at) P.push({ x: v._at.x, y: v._at.y }); });
   UI.anim.forEach(function (a) { if (a.k === 'step' && a.path && a.e && ids[a.e.id]) a.path.forEach(function (q) { P.push({ x: q.x, y: q.y }); }); });
   return P.concat(more || []);
@@ -14858,6 +14931,8 @@ function fitBoth(more) {
   if (!P.length) return { z: UI.zoom || UI.near, cx: UI.cx, cy: UI.cy };
   let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
   P.forEach(function (v) { const c = v.x + .5 + stagger(v.y), f = v.y + .9; x0 = Math.min(x0, c); x1 = Math.max(x1, c); y0 = Math.min(y0, f); y1 = Math.max(y1, f); });
+  /* rule 515(e): room behind their line, on their side of his (their rearmost man and that much ground past him) */
+  const back = roomBehindThem(); if (back) { if (back.east) x1 = Math.max(x1, back.x + back.room); else x0 = Math.min(x0, back.x - back.room); }
   const lo = UI.coverFar || UI.far, hi = UI.near;
   let z = Math.max(lo, Math.min(hi, UI.zoom || hi)), m = 0;
   /* his height in the world moves a hair with the zoom (his floor, his whole sizes), so the fit is weighed again at the zoom found */
@@ -14870,6 +14945,16 @@ function fitBoth(more) {
   if (z < UI.far) UI.far = z;   /* the pinch's far stop never closer than every fighter */
   const f = { z: z, cx: (x0 + x1) / (1 + 1) * UI.tw, cy: ((y0 + y1) * UI.th - m) / (1 + 1) };
   return FIGHT.S.deploy ? hisLineWhole(f, x1 - x0, y1 - y0, m) : f;
+}
+/* their rearmost man's column (in the frame's own units, stagger and all) and which way their back is from his line; null when either
+   side has nobody framed (rule 515(e)) */
+function roomBehindThem() {
+  if (window.__CAM_FRAMES_THE_CAMP) return null;
+  const men = framedMen().filter(function (v) { return FIGHT.fighter(v); }), his = men.filter(function (v) { return v.side === 'you'; }), them = men.filter(function (v) { return v.side !== 'you'; });
+  if (!his.length || !them.length) return null;
+  const mx = function (L) { return L.reduce(function (a, v) { return a + v.x; }, 0) / L.length; }, east = mx(them) >= mx(his), col = function (v) { return v.x + .5 + stagger(v.y); };
+  const x = them.reduce(function (a, v) { return east ? Math.max(a, col(v)) : Math.min(a, col(v)); }, east ? -Infinity : Infinity);
+  return { east: east, x: x, room: R('ours.the_camera_on_the_fight').room_behind_them_tiles };
 }
 /* HIS LINE WHOLE (COMBAT FOUR 11/21, FIGHT SCREEN 3's find, records/BOHEMIA_COMBAT_FOUR_HIS_LINE_WHOLE_11_21_26.md): where even the
    far stop cannot hold every man while he sets his line (upright, the two lines eleven tiles apart and the glass twelve wide at
@@ -15147,9 +15232,46 @@ document.getElementById('oagain').onclick = function () { document.getElementByI
    Space or End waits the turn; Enter or F ends it (on the formation, starts the fight); R ends the round (his men skip to the
    next; twice, like RETREAT, since there is no dialog); 1 to 9 the squares of the skill row in order; Alt shows or hides the
    bars over the men; Shift centres on the man acting; Page Up and Page Down (and the wheel) zoom; C or I opens his card.
-   Esc lets go of what the first tap picked. */
+   Esc lets go of what the first tap picked, else shuts his sheet. FIGHT SCREEN 7 (12/5, rule 515(c)): Tab the next man (his sheet
+   and the camera; Shift+Tab the one before, the character screen's Tab and A); R's door is endRound(), the same one the fight's
+   bar and the phone's END ROUND press. */
 const KEY_PAN = 48, KEY_ZOOM = 1.15;
-const KEY_SAYS = { round: 'End the round? Your men skip their turns until the next. Press R again.', rounded: 'Round ended: your men wait for the next.' };   /* draft:true */
+const KEY_SAYS = { round: 'End the round? Your men skip their turns until the next. Press R again.', roundTap: 'End the round? Your men skip their turns until the next. Tap again.',
+  rounded: 'Round ended: your men wait for the next.' };   /* draft:true */
+/* END ROUND (FIGHT SCREEN 7, VAMILY rule 515(c), Paolo 12/5: 'I can press spacebar, I can press R to end the round once everyone I
+   wanted to do anything... we gotta find a way to do that on phone'). Battle Brothers' R (and its button, which asks to be sure): ONE
+   door for the key, the fight's own bar and the phone's button. The first press asks once; a second press of any of them while that
+   question stands ends the round: every man of his who has not acted skips to the next round (roundSkip, each frame). */
+/* the question stands on the button, not only on the line: the same man's turn, for ours.retreat_ask_beats (RETREAT's own wait), whatever
+   line the fight says over it meanwhile (MEASURED: a line said between the two presses wiped the question and the second press asked again) */
+function roundArmed() { const u = FIGHT.current(); return !!UI.roundArm && !!u && UI.roundTurn === turnKeyOf(u) && performance.now() - UI.roundArm < beatMs() * R('ours.retreat_ask_beats'); }
+function endRound(via) {
+  const S = FIGHT.S, u = FIGHT.current();
+  if (S.deploy || S.over || !crewControlled(u) || UI.anim.length) return false;
+  if (!roundArmed()) { UI.roundArm = performance.now(); UI.roundTurn = turnKeyOf(u); UI.roundAsk = via === 'key' ? KEY_SAYS.round : KEY_SAYS.roundTap; say(UI.roundAsk, true); sfx('ui_tap'); hud(); return false; }
+  UI.roundArm = 0; UI.roundAsk = null; UI.roundTurn = null; UI.endRound = S.round; UI.pend = null; UI.skillMode = null; UI.sweep = null; say(KEY_SAYS.rounded); FIGHT.endTurn(u); take(); hud(); return true;
+}
+document.getElementById('bround').onclick = function () { audio(); endRound('tap'); };
+/* his sheet is on the glass (drawer() lays it as a grid, the weapon's card as a block; shut is 'none') */
+function sheetUp() { const d = document.getElementById('drawer'); return !!d.style.display && d.style.display !== 'none'; }
+/* the camera on one man (Shift: the man acting; Tab: the man Tab picked) */
+function camOn(v) { if (!v || !FIGHT.onField(v)) return; camMine(); UI.cx = (dx(v) + .5) * UI.tw; UI.cy = (dy(v) + .5) * UI.th; clampCam(); }
+/* TAB: THE NEXT MAN (FIGHT SCREEN 7, rule 515(c): 'tab = next man'). Battle Brothers' Tab is its character screen's: the next brother,
+   Shift+Tab (its A) the one before. On the lineup it picks the next man to place; in the fight his sheet opens on the next of his men
+   (fighters, never the camp) in the round's order, and the camera goes to him. It only looks: the turn stays the fight's. */
+function tabMan(by) {
+  const S = FIGHT.S; if (!S || S.over) return null;
+  const pos = {}; (S.order || []).forEach(function (id, i) { pos[id] = i; });
+  const at = function (v) { return pos[v.id] === undefined ? 1e9 + S.units.indexOf(v) : pos[v.id]; };
+  const his = S.units.filter(function (v) { return v.side === 'you' && FIGHT.onField(v) && FIGHT.fighter(v); }).sort(function (a, b) { return at(a) - at(b); });
+  if (!his.length) return null;
+  const d = document.getElementById('drawer'), open = sheetUp();
+  const from = S.deploy ? lineupMan() : open ? FIGHT.byId(d.dataset.peek ? (isNaN(+d.dataset.peek) ? d.dataset.peek : +d.dataset.peek) : UI.cardId) : (UI.tabId != null ? FIGHT.byId(UI.tabId) : FIGHT.current());
+  const i = his.indexOf(from), next = his[((i < 0 ? (by > 0 ? -1 : 0) : i) + by + his.length) % his.length];
+  UI.tabId = next.id; UI.tabs = (UI.tabs | 0) + 1;
+  if (S.deploy) { UI.dsel = next; say(next.name + ': tap a chalk dot, or drag him.'); hud(); camOn(next); return next; }   /* draft:true, the lineup's own words */
+  UI.drawer = false; UI.wcard = null; UI.sheetSig = null; drawer(next); d.dataset.peek = String(next.id); camOn(next); return next;
+}
 function keyPress(e) {
   const S = FIGHT.S, u = FIGHT.current(), k = e.key, mine = crewControlled(u) && !UI.anim.length && !S.over;
   if (e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
@@ -15158,17 +15280,16 @@ function keyPress(e) {
   if (pan) { camMine(); UI.cx += pan[0] * KEY_PAN / UI.zoom; UI.cy += pan[1] * KEY_PAN / UI.zoom; clampCam(); e.preventDefault(); return; }
   if (k === 'PageUp' || k === 'PageDown' || k === '+' || k === '=' || k === '-') {
     camMine(); UI.zoom = Math.max(UI.far, Math.min(UI.max, UI.zoom * (k === 'PageUp' || k === '+' || k === '=' ? KEY_ZOOM : 1 / KEY_ZOOM))); clampCam(); e.preventDefault(); return; }
-  if (k === 'Shift') { if (u && FIGHT.onField(u)) { camMine(); UI.cx = (dx(u) + .5) * UI.tw; UI.cy = (dy(u) + .5) * UI.th; clampCam(); } return; }
+  if (k === 'Shift') { camOn(u); return; }
+  if (k === 'Tab') { e.preventDefault(); tabMan(e.shiftKey ? -1 : 1); return; }   /* never the browser's focus walk */
   if (k === 'Alt') { UI.barsOff = !UI.barsOff; e.preventDefault(); return; }
-  if (k === 'Escape') { if (UI.pend) { UI.pend = null; UI.sweep = null; UI.skillMode = null; say(''); hud(); } return; }
+  if (k === 'Escape') { if (UI.pend) { UI.pend = null; UI.sweep = null; UI.skillMode = null; say(''); hud(); return; }
+    if (sheetUp()) { const dr = document.getElementById('drawer'); dr.onclick.call(dr); } return; }   /* Battle Brothers' Esc shuts the character screen */
   if (k === ' ' || k === 'End') { e.preventDefault(); document.getElementById('bwait').click(); return; }
   if (k === 'Enter' || k === 'f' || k === 'F') { e.preventDefault(); audio();
     if (S.deploy) { fightNow(); return; }
     if (mine) { UI.pend = null; UI.skillMode = null; UI.sweep = null; FIGHT.endTurn(u); take(); hud(); } return; }
-  if (k === 'r' || k === 'R') {
-    if (!mine || S.deploy) return;
-    if (!UI.roundArm || !askUp(KEY_SAYS.round, UI.roundArm)) { UI.roundArm = performance.now(); say(KEY_SAYS.round, true); return; }
-    UI.roundArm = 0; UI.endRound = S.round; UI.pend = null; say(KEY_SAYS.rounded); FIGHT.endTurn(u); take(); hud(); return; }
+  if (k === 'r' || k === 'R') { e.preventDefault(); endRound('key'); return; }
   if (/^[1-9]$/.test(k)) { const sq = Array.from(document.querySelectorAll('#skills .sq')).filter(function (b) { return b.style.display !== 'none'; })[Number(k) - 1];
     if (sq && !sq.disabled) sq.click(); return; }
   if (k === 'c' || k === 'C' || k === 'i' || k === 'I') { document.getElementById('card').click(); return; }

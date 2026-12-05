@@ -5,6 +5,43 @@
 # the speaking cards) and the fight's opening line. NEVER EDITED BY THIS LANE: the boards, the hand-over from the map and AUTO (COMBAT
 # THREE's). UI THREE was told the fight's unit card; by rule 449 it is this lane's now.
 
+FIGHT SCREEN 7 (fight-screen-seven-01gkdyuv): 12/5 LATEST -- [the keys] [the camera] [the shake] BUILD 12/5s - THE KEYS, THE CAMERA, THE SHAKE, BUILT, NOT YET SEEN (VAMILY rule 515 (c), (e), (a), Paolo 12/5 NOTE 14; rules 480, 482, 495, 499(h), 512). VOTE fight-screen-the-keys-and-end-round-12-5, fight-screen-the-camera-on-the-fight-12-5, fight-screen-the-hit-shakes-12-5 (a clip) (stand_in).
+Record: records/BOHEMIA_FIGHT_SCREEN_THE_KEYS_THE_CAMERA_THE_SHAKE_12_5_26.md.
+(1) THE KEYS (515(c)). MEASURED FIRST: space, Enter/F and R already reached the fight from the shell (COMBAT 10/24 keyPress, UI's __BATTLE_BROTHERS_KEYS__
+    hands keys in). BUILT: endRound(via) is ONE door for R, the fight bar's new END ROUND (#bround) and the phone's (asks once, again ends it; lit
+    while asking, the phone says AGAIN?); Tab/Shift+Tab tabMan(): his sheet on the next of his fighters in the round's order + the camera (camOn,
+    Shift uses it); lineup: the next man to place; Esc shuts the sheet; sheetUp() (the sheet lies as a grid; P.peek's 'block' test fixed). THE PHONE:
+    one row of five under END TURN: WAIT, END ROUND (new icon app_round, rendered through the rig: tools/bohemia_ui2_phone_apps.py, bpy 4.2 in a
+    py3.11 venv), RETREAT, AUTO, the speed; icons 25 -> 21, the speed's tin 15.4 (the 0.65 gaps the reach meets; F527 16/0). FOUND: RAUL's card face an empty frame all fight on the demo (painted before
+    his face strip arrived, never again): faceCell(v) is the one place a face is found, the card's key carries the strip's arrival.
+(2) THE CAMERA (515(e)): campInFight (the camp framed only with a man of theirs within camp_in_fight_tiles) and roomBehindThem (room_behind_them_tiles
+    past their rearmost man, their side), ours.the_camera_on_the_fight, inside fitBoth. Phone: 0.69 -> 2.71 tiles behind them, the camp off the glass.
+(3) THE SHAKE (515(a)): shakeAt(land, sev, B, kind) from punchLand, ours.the_hit_shakes (light 2.5 to heavy 5 pt at a 500-pt glass, 0.2 to 0.4 beat, a
+    tape's steps, cap 9); a 'big' kind (ARMORY 6's hits_as via ours.weapon_kinds, hitKind(w)) at least big_floor 0.7. THE GLASS MOVES, THE PICTURE IS
+    NOT DRAWN AGAIN: the jolt (kick and shake) slides the canvas on the compositor (glassJolt), sx/sy dropped it, three cache keys dropped it: a jolting
+    frame 145 -> 59 ms at 4x twelve a side (still 58). THE SWITCH: the settings card's SHAKE row (the alpha's __SETTINGS_AND_PAUSE__, BOHEMIA_SETTINGS.shake,
+    setShake), LESS motion says OFF; off, the glass never moves for a blow (kick, thud too).
+(4) BLOOD ON HIS PHONE (FIGHT SCREEN 6's NEXT): the demo upright opens at 0.223 (men 49 pt): bloodied 1.7 to 3.5% of a man's box red, soaked 5.7 to 8.9%;
+    the ground 0.22% of the glass after a whole 3v3 (specks): routed to COMBAT TEN (ours.gore is COMBAT's), not changed here.
+GATES (the final tree): THE FIGHT'S KEYS AND THE PHONE'S THREE 12/0 (new); THE CAMERA ON THE MAIN FIGHT 6/0 (new); THE HIT SHAKES THE GLASS 9/0 (new);
+THE FOURTEEN EYES F527 16/0; THE HURT SHOWS ON HIM 8/0; AUTO AT 4X 7/0; EVERY ENEMY READS AT NIGHT green; THE WEIGHT 9/0; DEMO BUILD 25/0; PAGES PUBLISH
+31/0; HANDOFF 10/0. THE PHONE 221/3: the same three on clean main (the computer's third leg: its first fight never opens in the whole run; the
+computer leg alone 90/0 on main and on mine). The same reds on clean main, not mine: PATCH LAYERS R2 R5; FIRST PLAY IS LIGHT P2 P5.
+THE PHONE's command row is now go,wait,round,flee,auto,speed.
+LESSONS: (a) a scaled button is its own layer and its neighbours' reach (z-index 1) lies over it: pulse the picture, never the press. (b) Chrome
+snaps a near miss onto the nearest press: a press alone in a row takes fingers meant for the row above. (c) taking a file's whole 'ours' in a rebase
+drops your own hunks in it: resolve the conflict hunk only (the alpha's settings came back that way). The same reds on clean main, not mine: THE PATCH
+LAYERS R2 (FIGHT hooks 457 > 422, PLUMBER 13/14's) and R5 (91 > 90, a bohemia_sheets.js helper).
+FOR COMBAT TEN: your hit event shakes through shakeAt(land, sev, B, kind); the glass's jolt is glassJolt's, never sx/sy. FOR SOUNDS FIVE: the shake rides
+the punch's land time. FOR UI: SHAKE sits under MOTION on the settings card.
+NEXT, in order:
+ (1) A man's nerve over him (FIGHT SCREEN 6's (1)): how Battle Brothers shows Wavering/Breaking/Fleeing on the board, then beside the bars' marks.
+ (2) The phone card's marked blocks into one card module (slices/bohemia_phone.js; cardSays is the start), the round PLUMBER 9 is not moving files.
+ (3) His votes on 12/5s's three cards and EYES' notes (rule 441(b)); if he wants the shake bigger or smaller it is ours.the_hit_shakes alone.
+ (4) Tab on a phone has no key: if he asks, a swipe on the card for the next man.
+[bb Battle Brothers' fight keys are space or End to wait, Enter or F to end the turn, R to end the round; its character screen's Tab the next brother; ours the same on a laptop and three buttons on the phone]
+[analog horror: a blow knocks the tape off its lock for a moment and the picture jumps; the camera keeps its eye on the fighting, not the wagons]
+
 FROM ARMORY 6, 12/5 (a hand-off note for FIGHT SCREEN SEVEN, not this lane's block; rule 515(a), the coordinator: 'give that list to both lanes'):
 EVERY WEAPON NOW SAYS WHAT HIT (BUILD 12/5d, 2235af095). Every weapons.json row carries 'hits_as', one of six: club, blade, pistol, rifle,
 shotgun, heavy. THE SHAKE, for the fight (it never loads armory.json): R('ours.weapon_kinds').kinds[k].shake is 'small' for five and 'big'

@@ -10629,6 +10629,25 @@ GATES = [
      "man redder on the glass than himself whole at the fight's zoom and the far stop (H2); the whole clean (H3); at night (H4); twelve a "
      "side at 4x the hurt frames within the box's spread of the whole, the stained cells under 16 MB (H5). Planted: the stain never laid, "
      "H1 and H2 red. About 4 min", True),
+    ('THE FIGHT\'S KEYS AND THE PHONE\'S THREE', ['node', 'gates/the_fight_keys_gate.js'],
+     "FIGHT SCREEN 7 gate, 12/5, VAMILY rule 515(c) (Paolo 12/5, NOTE 14: 'I can press spacebar, I can press R to end the round... we gotta "
+     "find a way to do that on phone'). The demo, a road fight, his turn, the focus on the game's page: space waits (K1); Tab opens the sheet "
+     "on the next of his men and the camera goes to him, Shift+Tab the one before, the browser's focus never walks (K2); Esc shuts it (K3); "
+     "R asks once, R again ends the round (K4); Enter ends the turn (K5). On a phone upright: END TURN, WAIT and END ROUND on the phone, "
+     "each on top where drawn (P1); a finger on END ROUND asks once, again ends the round (P2); WAIT (P3) and END TURN (P4) by a finger. "
+     "Planted: Tab unbound, the round never asked, the phone without END ROUND: K2, K4, P1, P2 red. About 5 min", True),
+    ('THE CAMERA ON THE MAIN FIGHT', ['node', 'gates/the_camera_on_the_fight_gate.js'],
+     "FIGHT SCREEN 7 gate, 12/5, VAMILY rule 515(e) (Paolo 12/5, NOTE 14: 'I don't care about the camera being on the backline people... "
+     "you don't give a lot of back room to behind the enemy's lines to the right side'). The fight page, six of his and three of his camp "
+     "(the camp's own book) against a road crew, the fight's own frame: every fighter whole, phone and laptop (C1); on the phone upright "
+     "the frame leaves the camp out (C2); room behind their rearmost man, ours.the_camera_on_the_fight (C3); a man of theirs beside the "
+     "camp and that camp man is framed (C4). Planted: the old frame, C2 and C3 red. About 2 min", True),
+    ('THE HIT SHAKES THE GLASS', ['node', 'gates/the_hit_shakes_gate.js'],
+     "FIGHT SCREEN 7 gate, 12/5, VAMILY rule 515(a) (Paolo 12/5, NOTE 14: 'The screen doesn't shake a little bit'). On AUTO, laptop and "
+     "phone: every blow he sees lays a shake (S1), a heavy one bigger and longer (S2), every jolt under 0.6 s and within "
+     "ours.the_hit_shakes.cap_px (S3); the settings saved SHAKE off and the glass never moves (S4); the demo's settings card has SHAKE, "
+     "OFF saved, LESS motion says OFF (S5); twelve a side at 4x, a shaking frame drawn within 15% of a still one, the page's frames too "
+     "(S6: the jolt slides the canvas on the compositor, never a redraw). Planted: shakeAt lays nothing, S1 and S2 red. About 4 min", True),
     ('THE PRESS IS SAID', ['node', 'gates/the_press_is_said_gate.js'],
      "FIGHT SCREEN 4 gate, 11/28, VAMILY rule 482 ('the new guns and drones on the fight screen reading clear and punchy'; ARMORY 3's guns, "
      "rule 489). The aim line says what one tap does, in the rules' own numbers and the shapes file's words: the carbine '3 rounds a tap, each a "

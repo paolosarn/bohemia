@@ -22,6 +22,7 @@ camera tipped 25 degrees so a bottom edge shows its thickness):
   app_notes      a notepad with a pencil: the bar's NOTES, on the phone (rule 238(a))
   app_leave      a door left open with the way out: the town's LEAVE, on the phone (rule 238(a))
   app_wait       a clock face, two hands: the fight's WAIT (his man goes later this round), on the phone (rule 238(a))
+  app_round      two runs forward into a red stop (skip to the end): the fight's END ROUND, on the phone (rule 515(c))
   app_retreat    two chevrons running back: the fight's RETREAT, on the phone (rule 238(a))
   app_auto       an arrow turning round on itself: the fight's AUTO (the crew fights itself), on the phone (rule 238(a))
   case           the handset: a dead-olive tin frame with a rivet at each corner round a hole the screen shows through,
@@ -179,6 +180,15 @@ def G_wait():
             (circle(22.0, 22.0, 2.0, 16), RED, 1.9)]
 
 
+def G_round():
+    """rule 515(c) (FIGHT SCREEN 7, Paolo 12/5: 'I can press R to end the round... we gotta find a way to do that on phone'): the
+    fight's END ROUND on the phone: the skip-to-the-end mark people already know from every player (two runs forward into a stop),
+    the stop struck in the clock's red pin (the round is over for his men)"""
+    return [(ccw([(7.5, 12.5), (18.5, 22.0), (7.5, 31.5)]), INK, 1.6),
+            (ccw([(18.5, 12.5), (29.5, 22.0), (18.5, 31.5)]), INK, 1.4),
+            (KIT.rr_outline(31.0, 12.5, 36.0, 31.5, 0.8, 2), RED, 1.9)]
+
+
 def G_retreat():
     """rule 238(a): the fight's RETREAT on the phone: two chevrons running back toward the edge (the way out of the board)"""
     def chev(x):
@@ -223,6 +233,7 @@ ICONS = {
     'app_notes':     dict(paint=BONE, glyph=G_notes),
     'app_leave':     dict(paint=BONE, glyph=G_leave),
     'app_wait':      dict(paint=BONE, glyph=G_wait),
+    'app_round':     dict(paint=BONE, glyph=G_round),
     'app_retreat':   dict(paint=BONE, glyph=G_retreat),
     'app_auto':      dict(paint=BONE, glyph=G_auto),
 }
