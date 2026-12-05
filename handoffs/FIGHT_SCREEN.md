@@ -5,6 +5,14 @@
 # the speaking cards) and the fight's opening line. NEVER EDITED BY THIS LANE: the boards, the hand-over from the map and AUTO (COMBAT
 # THREE's). UI THREE was told the fight's unit card; by rule 449 it is this lane's now.
 
+FROM ARMORY 6, 12/5 (a hand-off note for FIGHT SCREEN SEVEN, not this lane's block; rule 515(a), the coordinator: 'give that list to both lanes'):
+EVERY WEAPON NOW SAYS WHAT HIT (BUILD 12/5d, 2235af095). Every weapons.json row carries 'hits_as', one of six: club, blade, pistol, rifle,
+shotgun, heavy. THE SHAKE, for the fight (it never loads armory.json): R('ours.weapon_kinds').kinds[k].shake is 'small' for five and 'big'
+for heavy (his words: 'a small screen shake on a hit, bigger on a heavy one'); the pixels and the length are yours and TUNING's, off with the
+settings' shake switch. Read the kind off the weapon that struck: (w.of && w.of.hits_as) || w.hits_as; bare fists R('ours.weapon_kinds')
+.bare_hands. Heavy is the two-handed melee (maul, halberd, greatsword, sledge), the belt-fed, the rockets, the drones and the fire pot. Every
+row by kind: records/BOHEMIA_ARMORY_SIX_EVERY_WEAPON_SAYS_WHAT_HIT_12_5_26.md (THE LIST). COMBAT TEN's hit event (row 875) may carry it.
+
 FIGHT SCREEN 6 (fight-screen-6-01gkdyuv): 12/4 LATEST -- [the hurt shows] BUILD 12/4w - THE HURT SHOWS ON HIM (f032c8e09) and BUILD 12/4zt - THE FACE BLEEDS TOO, BUILT, NOT YET SEEN (FIGHT SCREEN 5's NEXT (1) and (2); the routine of 12/1: 'who is who, who is hurt, whose turn'; rules 499(h), 145, 480, 495). VOTE fight-screen-the-hurt-shows-on-him-12-4 and fight-screen-the-face-bleeds-too-12-4 (stand_in).
 Record: records/BOHEMIA_FIGHT_SCREEN_THE_HURT_SHOWS_ON_HIM_12_4_26.md.
 (1) ANSWERED, NOT CHANGED: the far opening (0.27 at twelve a side) is Paolo's rule 288(b) ('everyone, the enemies to the crew, as zoomed in as

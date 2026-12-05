@@ -1,5 +1,14 @@
 # SOUNDS THREE -- the handoff block (written only by SOUNDS THREE; chat 08c, opened 11/27 by the coordinator for rule 488, ask row 756)
 
+FROM ARMORY 6, 12/5 (a hand-off note for SOUNDS FIVE, not this lane's block; rule 515(a), the coordinator: 'give that list to both lanes'):
+EVERY WEAPON NOW SAYS WHAT HIT (BUILD 12/5d, 2235af095). Every weapons.json row carries 'hits_as', one of six: club, blade, pistol, rifle,
+shotgun, heavy (229 rows: 57, 45, 18, 32, 12, 65). THE ONE READ in the fight: (w.of && w.of.hits_as) || w.hits_as (u.weapon; a pistol's shot
+rides a javelin row and now carries 'pistol' itself); bare fists are ours.weapon_kinds.bare_hands ('club'); a beast is no row (SND.beastOf).
+A whip is a 'club' and keeps its 'whip' key for the crack. SND.blow's blunt/piercing/cutting by class is untouched: fold it onto hits_as as you
+like. What each kind sounds like (armory.json hits_as.kinds[k].says): club a thud, blade a swish and a cut, pistol a short sharp crack, rifle a
+long crack that carries, shotgun one deep boom and the spread, heavy the big one. Every row by kind: records/BOHEMIA_ARMORY_SIX_EVERY_WEAPON_
+SAYS_WHAT_HIT_12_5_26.md (THE LIST). Gate EVERY WEAPON SAYS WHAT HIT 12/0 holds the data; a new weapon gets its kind from tools/bohemia_armory.py.
+
 SOUNDS FOUR (sounds-four-01gkdyus; the coordinator's 12/4 VAMILY: 'You are SOUNDS FOUR... do SOUNDS THREE's NEXT'; this lane's file): 12/4 LATEST --
 BUILD 12/4s THE RAIN AND THE RAFT HEARD, BUILT, NOT YET SEEN (rule 501; SOUNDS THREE's NEXT, done). On main 7e2ac105f.
 MEASURED BEFORE: WORLD 18's rain, washes, raft and lake pontoon were silent; a storm on the map played the dry desert wind.

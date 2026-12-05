@@ -1,5 +1,32 @@
 # ARMORY (the lane's own block; newest on top, written only by ARMORY)
 
+## ARMORY 6 (ARMORY SIX), 12/5: EVERY WEAPON SAYS WHAT HIT, THE CHAMPION WEARS HIS PRIZE, EACH NAMED PIECE ITS OWN ICON, NINE IN OUR SKIN (BUILD 12/5d), BUILT, NOT YET SEEN
+The coordinator's round: rule 515(a) (weight between the weapon kinds) and ARMORY FIVE B's NEXT (1) to (3), in order. One commit, 2235af095.
+Record: records/BOHEMIA_ARMORY_SIX_EVERY_WEAPON_SAYS_WHAT_HIT_12_5_26.md (PART ONE Battle Brothers read first; PART TWO what shipped; THE LIST).
+VOTE cards armory6-every-weapon-says-what-hit-12-5 and armory6-the-champion-wears-his-prize-12-5. Gate EVERY WEAPON SAYS WHAT HIT 12/0 (new).
+- 515(a): armory.json 'hits_as' (six kinds, each what it sounds like and its shake: small, big the heavy one's alone); the tool writes 'hits_as' on
+  EVERY weapons.json row (229: club 57, blade 45, pistol 18, rifle 32, shotgun 12, heavy 65) and ours.weapon_kinds; check refuses a stale one.
+  At the root in the fight: pistolShot carries the pistol's kind (it said the javelin's 'club'); fistsRow carries bare_hands. THE LIST is on
+  top of handoffs/SOUNDS_THREE.md (SOUNDS FIVE) and handoffs/FIGHT_SCREEN.md (FIGHT SCREEN SEVEN). A new weapon gets its kind from the tool.
+- NEXT (1) THE CHAMPION WEARS HIS PRIZE: engine/bohemia_wear.js of() reads a fight unit's seenWearing when its own rows are empty (drawn only,
+  never weighed); champPart sets it. CHARACTER's file, one branch; their placeholders (a named helmet is a big dark dome) are theirs to improve.
+- NEXT (2) OWN ICONS: slices/bohemia_ui_materials.js finishIcon: a named piece in its own finish (the look in his hand) with its feats (spike,
+  horns, mail, closed mail); a shield its finish through; the bosses' hand-cut prizes keep theirs. EVERY ITEM HAS AN ICON 10/0, 484 distinct.
+- NEXT (3) NINE IN OUR SKIN: the Keepers' (Barbarian Chosen, bb_all/0180) Short-Face, Dire Chain, Containment, Dire Skull, Sloth Claw, Latifrons;
+  the Heavies' (Orc Warrior/Warlord) Push Bar; the Mechanic's (Fallen Hero) Server Door, Hatchback. 'only_for' their pages; champion_named
+  'by_faction' sends a rolled champion to his family's page (the cause: our Keepers are our own kinds, the Barbarian Chosen's page never read).
+  Keepers 50 of 75 champions in their own six; Heavies 18 of 59 the Push Bar; road crews and the Old Order none.
+MEASURED, NOT MINE (the same on clean main): PATCH LAYERS R2 R5 (457 hook lines, 91 copies: this build added none), SOURCED NUMBERS (2), THE
+SPOILS (the walk's tap), DRAWS WHAT HE WEARS H2, EACH ORIGIN O6a, REPO BUDGET (stale measurement).
+NEXT HERE (rule 482): (1) the machines roll no champion (BESTIARY: bohemia_enemies.json champions.by_faction has no 'machines'), so the Server
+Door and the Hatchback wait; the Old Order on Battle Brothers' Honor Guard page (a named weapon only, bb_all/0090) if BESTIARY agrees; (2) the
+Barbarian King's and the Orc Warlord's own named weapons (Named Rusty Warblade, Skull Hammer, Orc Cleaver, Orc Axe) in our skin, by_kind lists
+(today they deal the class's champion weapon); (3) the market's cheap and damaged gear where a town has no smith (with ECONOMY, ARMORY 5's (4));
+(4) own wear models for the 41 named pieces (COOK, CHARACTER); (5) when SOUNDS FIVE and FIGHT SCREEN SEVEN wire the kinds, re-run the gate's K6
+on their hit event and add a leg that a heavy hit shakes big.
+[bb Battle Brothers gives every weapon family its own swing and impact and a grunt on the man hit; a champion's named piece is his kind's own]
+[analog horror: the Containment's hazard stripes still read DO NOT OPEN, upside down on his chest]
+
 ## ARMORY 5 (ARMORY FIVE B), 12/4: THE CHAMPION'S ONE NAMED PIECE (BUILD 12/4z) AND HIS NAMED GUN IS HIS OWN GUN (BUILD 12/4zd), BUILT, NOT YET SEEN
 The coordinator's round done in its order: the champion's named piece first, then the guns. Record: records/BOHEMIA_ARMORY_FIVE_THE_
 CHAMPIONS_ONE_NAMED_PIECE_12_4_26.md (PART ONE Battle Brothers read whole, PART TWO 12/4z, PART THREE 12/4zd). VOTE cards
