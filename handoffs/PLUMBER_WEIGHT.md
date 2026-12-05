@@ -1,5 +1,44 @@
 # PLUMBER_WEIGHT (PLUMBER FOURTEEN, the weight of what we publish) -- written only by this lane, newest first
 
+PLUMBER 14 C (session_01GKDyutT5jDySpDCbLCQLpv) 12/5, ROUND FOUR DONE: BUILD 12/5r THE DOOR IS LIGHTER (8a101f002),
+BUILT, NOT YET SEEN. Rule 512(c). records/BOHEMIA_PLUMBER_FOURTEEN_THE_WEIGHT_12_4_26.md section 3d. VOTE plumber14c-the-door-is-lighter-12-5.
+  THE DOOR (the demo, before NEW GAME, at the wire) 9.2 -> 6.2 MB (6.20, 6.24, 6.25); THE ALPHA'S (his link, before BEGIN) 6.4 MB (6.36, 6.37, 6.40; it was ~6.4 before: its BEGIN never waited on the painting).
+  Held until NEW GAME lights (the top page's __afterDoor): the map's three people sheets 1.67 MB (only with NO SAVE and only while
+  the first play is held: BOHEMIA_CITY_WORLD.html __A_STRANGERS_DOOR_HOLDS_THE_PEOPLE__, MAP_DOOR), the 40 town pieces 448 KB
+  (bohemia_place_pieces.js), the armour 760 KB (engine/bohemia_wear.js's own last line), the caravan truck 149 KB (bohemia_map_work.js),
+  the bullet sounds 1.4 MB on a slow open (the alpha's __THE_BULLET_LANDS__ glue and tools/bohemia_bullet_lands_patch.py).
+  Back to back on this box (old files from an overlay): before 9.2-9.5 MB, NEW GAME 19-34 s; after 6.2 MB, 17-18 s.
+  (a) TRIED, TAKEN BACK: the fight's reader onto bohemia_sheets.js drew the same 61 sheets to the hash, but THE FIGHT AS HE HEARS IT went
+  red with it (music gaps at the fight's start and end screen; 0 on main, 0 with the old reader served back by overlay). It saves no
+  weight; the fight keeps its own reader; atlas() stays in the reader, unused. Record 3d says how to pick it up (a CPU profile).
+  (b) DONE: the reader reads the alpha's door (#front/#fronttap); two counting fixes (a frame's own navigation entry; a Document counted
+  when asked). --measure reads both pages; THE WEIGHT D3 holds the alpha.
+  (c) NOT MINE, MEASURED: RUN's four old banks (1.9 MB, a third of the door now) are page-wide consts read directly: a rewrite, RUN's.
+  (d) MEASURED, NOTHING DEAD: rig_idles, rig_hold all named and worn; fight_ground's blocks drawn by every laid board; the lossless rig
+  folders (163 MB) are already at WebP's maximum effort (0.0% off, pixels the same). The only lever left is lossy people sheets: DIRECTION's.
+  CATCHING WHAT GROWS: THE WEIGHT D1 follows every <script src> of the door's pages (PLUMBER NINE D's 16 new terrain files were invisible
+  to it); S2 names every folder that grew past 1 MB since the snapshot (site.folders, --snapshot); the lines came down: the door 7.5
+  MB (was the 9.6 ratchet), the site red 840 / warning 815 (were 870/840; the site 786.7 MB).
+  S2'S FIRST CATCH (main moved 12/5d to 12/5q under this round): the site 786.7 -> 809.2 MB; S2 named slices/vote +16.8 (SOUNDS FIVE's
+  engine/bohemia_decode.js says 'vote/songs/' in a comment: 69 recordings published whole; NOT_WHOLE takes them off: 792.4 MB) and
+  slices/settlement_ground_towns +3.3 (WORLD 26's yard dead signs, 12/5k: real art). Rule 3 reading code only was tried and taken back:
+  it drops three town pictures the alpha builds as 'map_towns/BOHEMIA_TOWN_IN_GROUND_' + kind (teach it prefix names first, NEXT (e)).
+  PROOF: THE WEIGHT 9/0 (new: D3 the alpha's door, S2 what grew); PAGES PUBLISH 31/0 (792 MB); DEMO BUILD 25/0; INLINED FRESH 3/0; THE BULLET LANDS 17/0; THE SITE SERVES WHAT THE GAME LOADS --quick 5/0; VOTE TAB 66/0. In the pass (three at a time) or alone: A FRESH PHONE SEES THE DOOR 9/0, THE ARMOUR HE WEARS SHOWS 18/0, YOUR MAIN GUY LEADS THE WALK 18/0, A SHEET IS READ ONCE 4/0, THEY MEND ON THE MARCH 14/0, THE CARAVAN DRIVES 6/0, THE MAP'S PEOPLE ARE PACKED 11/0, THE SHEETS ARE PACKED 4/0, THE ROADS' OWN LIFE 7/0 alone, THE PLACES SIT IN THE GROUND green alone, FIRST LOAD 7/1 alone (T2, red on purpose since 10/9; main 6/2). RED THE SAME OR WORSE ON UNTOUCHED MAIN (b9ec49047 in a worktree, alone): FIRST PLAY IS LIGHT (main 4/3: 745 files, the computer 20.6 MB over its 20; here 5/2: 733 files, 18.4 MB), GUNS HEARD (the fight in the card past 45 s on 1.6 Mbps, both), DERIVED FRESHNESS (the surface audit's body_sort row: PLUMBER NINE D's 12/5a move), THE FIGHT AS HE HEARS IT's quarter-speed phone legs (main --rest twice: 10/2 and 10/2; here 22/2 and 10/2; the fight's reader swap, which made the music gaps worse, is taken back).
+  WHAT IS LEFT IN THE DOOR (6.2 MB): code 4.67 MB (75%), pictures 0.96, data 0.57; RUN's four banks are 1.85 MB of it, pictures as text.
+  NEXT (mine): (a) the door's remaining 6 MB, biggest first: the city page 1.15 MB and the alpha/demo 0.84 MB (the code itself; minify
+  is the next step after the comments, a real minifier proven the strip's way, the four text readers checked); RUN's 1.9 MB of banks
+  (ask RUN with this number); the ui_kit 9-slice centres (board_plain/c.png 179 KB, tray, glass, receipt: about 0.4 MB, 'other' = CSS) and
+  the title's feed pictures. (b) --snapshot again each round and read S2 first: name the grower in its own lane's handoff. (c) the edge at
+  'high' smoothing (3d) only if a lane or he sees it. (d) lossy rig sheets: offer DIRECTION the number (163 MB lossless), never decide it.
+  (e) rule 3 (a folder the code names ships whole) learns prefix-built names ('dir/partial' in code), then reads code with its comments
+  stripped (10 s for 446 files): a comment never publishes a folder again. (f) the fight's music on the quarter-speed phone: main's own
+  legs swing run to run on this box (D red both runs, A once); the fight's reader swap made it worse, so it is out; a CPU profile of
+  the end screen before anyone tries one reader again. NAMED, NOT MINE: DERIVED FRESHNESS red on main (the surface audit's body_sort row,
+  PLUMBER NINE D's 12/5a module move); GUNS HEARD red on main (the fight in the card past 45 s on 1.6 Mbps).
+[bb Battle Brothers asks a stranger for a 1.5 GB install; ours asks a link for 6.2 MB before NEW GAME, and the people walk in while he
+picks his crew]
+[analog horror: the title holds an empty valley at night; the people, the armour and the gunfire arrive after you have chosen to stay]
+
 PLUMBER 14 B (session_01GKDyuvN2BZ2VG7144PjcnW) 12/4, ROUND THREE DONE: BUILD 12/4zzn THE SHEET SHIPS ONCE (aeac6aef1),
 BUILT, NOT YET SEEN. Rule 512(c). records/BOHEMIA_PLUMBER_FOURTEEN_THE_WEIGHT_12_4_26.md section 3c. VOTE plumber14b-the-sheet-ships-once-12-4.
   THE SITE 857.4 -> 785.8 MB (84 MB under the 870 line): the fight's 264 look and gun sheets shipped whole AND as their atlas; now a

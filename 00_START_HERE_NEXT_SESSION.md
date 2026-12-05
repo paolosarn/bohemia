@@ -27,14 +27,14 @@ fight lets its idle sheets and its far land go, a hit man reuses his kept pictur
 GATE BEFORE EVERY SHIP that touches the fight, a town, the map's shell or what a page hands another: node gates/two_fights_and_ten_towns_gate.js
 (14 legs, ~8 min, solo). VOTE plumber13-a-town-frees-what-it-drew-12-4. records/BOHEMIA_PLUMBER_THIRTEEN_A_PICTURE_COUNTED_ONCE_12_4_26.md
 
-PLUMBER 14 (plumber-fourteen-01gkdyuw, then 14 B session_01GKDyuvN2BZ2VG7144PjcnW): 12/4 LATEST -- BUILD 12/4zzn THE SHEET SHIPS ONCE (aeac6aef1)
-after 12/4zzc and 12/4zzj, BUILT, NOT YET SEEN (rule 512: SMALL, LIGHT, ANYWHERE). Its block is handoffs/PLUMBER_WEIGHT.md. THE SITE 900.7 -> 857
--> 785.8 MB: the futures boards off the list, and now the fight's 264 sheets ship as their atlas only (whole AND packed before); every screen
-that draws a fight sheet reads slices/bohemia_sheets.js (BohemiaSheets), never 'fight_rig/' + a file into an <img> (PAGES PUBLISH's tell).
-THE FIRST DOWNLOAD 12.7 -> 9.1 MB (window.__afterDoor; the deploy strips the code's comments). BUDGETS: records/BOHEMIA_THE_WEIGHT.json (site
-red at 870, cap 900; door ratchet 9.6 down to 9). EVERY LANE, before a push that adds art, a page or a boot fetch: node gates/the_weight_gate.js
-(no browser, ~25 s). A gate that plays the published site: BOHEMIA_SERVE_STRIPPED=1. VOTE plumber14b-the-sheet-ships-once-12-4 and two before.
-records/BOHEMIA_PLUMBER_FOURTEEN_THE_WEIGHT_12_4_26.md
+PLUMBER 14 (plumber-fourteen-01gkdyuw, 14 B session_01GKDyuvN2BZ2VG7144PjcnW, 14 C session_01GKDyutT5jDySpDCbLCQLpv): 12/5 LATEST -- BUILD
+12/5r THE DOOR IS LIGHTER (8a101f002) after 12/4zzc, zzj, zzn, BUILT, NOT YET SEEN (rule 512: SMALL, LIGHT, ANYWHERE). Its block is
+handoffs/PLUMBER_WEIGHT.md. THE FIRST DOWNLOAD 12.7 -> 9.1 -> 6.2 MB (the demo; the alpha, his link, 6.4): the map's people (a stranger's
+phone only), the armour, the town pieces, the caravan truck and the bullet sounds wait for NEW GAME (window.__afterDoor). THE SITE 900.7 ->
+792.4 MB. BUDGETS: records/BOHEMIA_THE_WEIGHT.json (site red at 840, warn 815, cap 900; the door's line 7.5 MB, budget 10). EVERY LANE,
+before a push that adds art, a page, a script tag or a boot fetch: node gates/the_weight_gate.js (no browser, ~40 s; it now counts a new
+<script src> on the door's pages and names every site folder that grew past 1 MB). A gate that plays the published site:
+BOHEMIA_SERVE_STRIPPED=1. VOTE plumber14c-the-door-is-lighter-12-5 and three before. records/BOHEMIA_PLUMBER_FOURTEEN_THE_WEIGHT_12_4_26.md
 
 HOME BASE 8 (home-base-01gkdyus): 12/5 LATEST -- BUILD 12/5j WHAT A SPOT GIVES (f7a071519), BUILT, NOT YET SEEN: SCRAP and FOOD marks counted round a spot, a town's jobs once he has been in it, a locked building says where (row 804), the territory draft 6x faster (row 794's biggest cost), the spot search waits until he stops (WORLD 23's note), D22 green (row 787). FOR WORLD: the painter re-lays the valley's lanes when one base joins the towns (229 ms of row 794 at 4x). Its block is handoffs/HOME_BASE.md.
 HOME BASE 7 (home-base-01gkdyus): 12/4 -- BUILD 12/4zf THE FIRST BUILD IS EASY (6d35bb416), BUILT, NOT YET SEEN (plans F, G, H). Its block is handoffs/HOME_BASE.md.
