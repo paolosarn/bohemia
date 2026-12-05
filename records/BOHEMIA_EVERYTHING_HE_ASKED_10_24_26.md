@@ -908,3 +908,4 @@ Status: SHIPPED (on main and live), RUNNING (a lane is on it now), QUEUED (on a 
 | 881 | space and R like Battle Brothers on the laptop, and a way to do it on the phone | rule 515(c) | FIGHT SCREEN | SENT 12/5 |
 | 882 | a click past my action points still walks and ends my turn unless something stops me | rule 515(d) | COMBAT | SENT 12/5 |
 | 883 | the camera on the main fight, not the backline, room behind the enemy on the right | rule 515(e) | FIGHT SCREEN | SENT 12/5 |
+| 884 | Go | 515(f): the full sweep's 22 chats opened, his fight notes inside them; 30 old chats archived; the hourly check's list updated | COORDINATOR, every lane | ANSWERED 12/5 |
