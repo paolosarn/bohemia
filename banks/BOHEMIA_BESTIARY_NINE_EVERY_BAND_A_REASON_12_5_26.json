@@ -1,0 +1,467 @@
+{
+ "_about": "BESTIARY 9 12/5 (VAMILY rule 515(b); THE BESTIARY FLOOR F10). Measurements only, draft: nothing in the game reads this file. Made by tools/bohemia_bestiary_nine_the_camp_bench.js (the live fight headless, 8 men of level 3 and 3 of his camp against each band, count 9, day 20, both sides on AUTO, 8 seeds a band) and tools/bohemia_bestiary_nine_the_camp_frames.js; F10 by gates/the_bestiary_floor_men.js's own measure (6 new hands against the band at its first phase, 10 seeds).",
+ "draft": true,
+ "camp_moving_today": {
+  "stand": false,
+  "n": 8,
+  "pull": null,
+  "out": {
+   "brigands": {
+    "reasons": {
+     "loot": 72
+    },
+    "share": 0.068,
+    "campDead": 2.25,
+    "won": 0
+   },
+   "water": {
+    "reasons": {
+     "loot": 48
+    },
+    "share": 0.08,
+    "campDead": 0.75,
+    "won": 88
+   },
+   "kids": {
+    "reasons": {
+     "prey": 33,
+     "loot": 15
+    },
+    "share": 0.066,
+    "campDead": 1,
+    "won": 88
+   },
+   "keepers": {
+    "reasons": {
+     "loot": 40
+    },
+    "share": 0.106,
+    "campDead": 1,
+    "won": 63
+   },
+   "house": {
+    "reasons": {
+     "paid": 48
+    },
+    "share": 0.069,
+    "campDead": 1.13,
+    "won": 0
+   },
+   "hired": {
+    "reasons": {
+     "paid": 24
+    },
+    "share": 0.09,
+    "campDead": 1.5,
+    "won": 38
+   },
+   "takers": {
+    "reasons": {
+     "one_man": 32
+    },
+    "share": 0.021,
+    "campDead": 0.5,
+    "won": 38
+   },
+   "casino": {
+    "reasons": {
+     "paid": 32
+    },
+    "share": 0.058,
+    "campDead": 0.63,
+    "won": 88
+   },
+   "machines": {
+    "reasons": {
+     "orders": 72
+    },
+    "share": 0.031,
+    "campDead": 0,
+    "won": 88
+   },
+   "watch": {
+    "reasons": {
+     "home": 72
+    },
+    "share": 0,
+    "campDead": 0,
+    "won": 100
+   },
+   "flock": {
+    "reasons": {
+     "food": 64
+    },
+    "share": 0.12,
+    "campDead": 2.25,
+    "won": 0
+   },
+   "wolves": {
+    "reasons": {
+     "prey": 32
+    },
+    "share": 0.111,
+    "campDead": 0.38,
+    "won": 100
+   },
+   "hyenas": {
+    "reasons": {
+     "prey": 32
+    },
+    "share": 0.081,
+    "campDead": 0.38,
+    "won": 100
+   },
+   "lions": {
+    "reasons": {
+     "prey": 16
+    },
+    "share": 0,
+    "campDead": 0,
+    "won": 100
+   },
+   "bears": {
+    "reasons": {
+     "food": 8
+    },
+    "share": 0,
+    "campDead": 0,
+    "won": 88
+   },
+   "hogs": {
+    "reasons": {
+     "food": 40
+    },
+    "share": 0.046,
+    "campDead": 0.63,
+    "won": 63
+   },
+   "coyotes": {
+    "reasons": {
+     "food": 72
+    },
+    "share": 0.109,
+    "campDead": 0.5,
+    "won": 100
+   },
+   "bison": {
+    "reasons": {
+     "threat": 32
+    },
+    "share": 0.036,
+    "campDead": 0.63,
+    "won": 0
+   },
+   "mammoths": {
+    "reasons": {
+     "threat": 8
+    },
+    "share": 0,
+    "campDead": 0,
+    "won": 88
+   },
+   "camels": {
+    "reasons": {
+     "threat": 8
+    },
+    "share": 0,
+    "campDead": 0,
+    "won": 100
+   }
+  }
+ },
+ "camp_standing_still_combat_ten": {
+  "stand": true,
+  "n": 8,
+  "pull": null,
+  "out": {
+   "brigands": {
+    "reasons": {
+     "loot": 72
+    },
+    "share": 0.142,
+    "campDead": 3,
+    "won": 0
+   },
+   "water": {
+    "reasons": {
+     "loot": 48
+    },
+    "share": 0.077,
+    "campDead": 0.88,
+    "won": 88
+   },
+   "kids": {
+    "reasons": {
+     "prey": 33,
+     "loot": 15
+    },
+    "share": 0.085,
+    "campDead": 0.88,
+    "won": 75
+   },
+   "keepers": {
+    "reasons": {
+     "loot": 40
+    },
+    "share": 0.206,
+    "campDead": 1.25,
+    "won": 100
+   },
+   "house": {
+    "reasons": {
+     "paid": 48
+    },
+    "share": 0.097,
+    "campDead": 1.75,
+    "won": 13
+   },
+   "hired": {
+    "reasons": {
+     "paid": 24
+    },
+    "share": 0.11,
+    "campDead": 1.75,
+    "won": 25
+   },
+   "takers": {
+    "reasons": {
+     "one_man": 32
+    },
+    "share": 0.048,
+    "campDead": 0.88,
+    "won": 63
+   },
+   "casino": {
+    "reasons": {
+     "paid": 32
+    },
+    "share": 0.087,
+    "campDead": 1,
+    "won": 63
+   },
+   "machines": {
+    "reasons": {
+     "orders": 72
+    },
+    "share": 0.076,
+    "campDead": 0.5,
+    "won": 88
+   },
+   "watch": {
+    "reasons": {
+     "home": 72
+    },
+    "share": 0.006,
+    "campDead": 0,
+    "won": 100
+   },
+   "flock": {
+    "reasons": {
+     "food": 64
+    },
+    "share": 0.164,
+    "campDead": 2.5,
+    "won": 38
+   },
+   "wolves": {
+    "reasons": {
+     "prey": 32
+    },
+    "share": 0.074,
+    "campDead": 0.63,
+    "won": 88
+   },
+   "hyenas": {
+    "reasons": {
+     "prey": 32
+    },
+    "share": 0,
+    "campDead": 0,
+    "won": 100
+   },
+   "lions": {
+    "reasons": {
+     "prey": 16
+    },
+    "share": 0,
+    "campDead": 0,
+    "won": 100
+   },
+   "bears": {
+    "reasons": {
+     "food": 8
+    },
+    "share": 0,
+    "campDead": 0,
+    "won": 88
+   },
+   "hogs": {
+    "reasons": {
+     "food": 40
+    },
+    "share": 0.116,
+    "campDead": 1.38,
+    "won": 75
+   },
+   "coyotes": {
+    "reasons": {
+     "food": 72
+    },
+    "share": 0.258,
+    "campDead": 0.88,
+    "won": 100
+   },
+   "bison": {
+    "reasons": {
+     "threat": 32
+    },
+    "share": 0.061,
+    "campDead": 1.5,
+    "won": 0
+   },
+   "mammoths": {
+    "reasons": {
+     "threat": 8
+    },
+    "share": 0.096,
+    "campDead": 0.38,
+    "won": 75
+   },
+   "camels": {
+    "reasons": {
+     "threat": 8
+    },
+    "share": 0,
+    "campDead": 0,
+    "won": 100
+   }
+  }
+ },
+ "f10_before_main_6c83cf271": {
+  "hired_duelist": {
+   "won_by_6": 4,
+   "without_him": 6,
+   "sixty_seeds": [
+    18,
+    31
+   ]
+  },
+  "casino_doorman": {
+   "won_by_6": 3,
+   "without_him": 9
+  },
+  "oo_riot": {
+   "won_by_6": 5,
+   "without_him": 10
+  },
+  "oo_command": {
+   "won_by_6": 5,
+   "without_him": null
+  },
+  "house_greatsword": {
+   "dealt_in_20": 0,
+   "day": 21
+  },
+  "flock_faithful_day_2_twenty_seeds": 0
+ },
+ "f10_after": {
+  "hired_duelist": {
+   "won_by_6": 6,
+   "without_him": 6,
+   "sixty_seeds": [
+    33,
+    31
+   ]
+  },
+  "casino_doorman": {
+   "won_by_6": 9,
+   "without_him": 9
+  },
+  "oo_riot": {
+   "won_by_6": 9,
+   "without_him": 9,
+   "phase": "early"
+  },
+  "oo_command": {
+   "won_by_6": 10
+  },
+  "house_greatsword": {
+   "dealt_in_20": 5,
+   "day": 27
+  },
+  "flock_faithful_day_2_twenty_seeds": 12,
+  "taker_smoker": {
+   "won_by_6": 7,
+   "without_him": 10
+  },
+  "flock_preacher": {
+   "won_by_6": 6,
+   "without_him": 7
+  }
+ },
+ "duelist_pair_forty_seeds_day_9": {
+  "duelist_and_gun_before": 5,
+  "two_guns": 13,
+  "duelist_and_gun_after": 17,
+  "no_nimble_no_dodge": 32
+ },
+ "camp_pull_share_gate_c3_16_fights": {
+  "loot brigands": [
+   6.8,
+   11.0
+  ],
+  "food coyotes": [
+   2.0,
+   5.9
+  ],
+  "prey wolves": [
+   12.2,
+   12.2
+  ],
+  "threat bison": [
+   6.1,
+   5.5
+  ],
+  "paid hired": [
+   8.7,
+   8.2
+  ],
+  "one_man takers": [
+   6.1,
+   4.5
+  ]
+ },
+ "frames_seed_3": {
+  "loot": "round 1: the brigands' POACHER's first shot lands on THE SURGEON at the back",
+  "threat": "round 3: the bison herd has struck his line 9 times, his camp none"
+ },
+ "most_jobs_day_90": {
+  "tool": "tools/bohemia_world_most_jobs_fit.js --n 20",
+  "day_1": [
+   95,
+   80,
+   80
+  ],
+  "day_20": [
+   100,
+   90,
+   85
+  ],
+  "day_50": [
+   95,
+   60,
+   55
+  ],
+  "day_90": [
+   90,
+   50,
+   50
+  ],
+  "day_90_men": [
+   10,
+   13,
+   13
+  ],
+  "note": "the tool caps a job at party_math job.max 13; the game's own most() (engine/bohemia_band_stands.js, party_math most per_man 1.75, cap 21) does not: at day 90 the two- and three-skull jobs sit on the tool's cap and are the same band"
+ }
+}

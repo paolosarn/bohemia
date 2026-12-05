@@ -350,82 +350,122 @@
  },
  "camp_pull": {
   "value": {
-   "families": {
-    "roaming_crews": 1.5,
-    "desert_road_crews": 1.5,
-    "lab_breakout_keepers": 1.5,
-    "kids_and_runners": 1.5,
-    "beasts": 0.6
+   "reasons": {
+    "loot": {
+     "pull": 1.5,
+     "says": "They came for what you carry.",
+     "why": "Raiders: the baggage is the prize. Battle Brothers: 'Enemies prefer attacking donkeys over your brothers' (bb_all/0657_Donkey.txt), and its brigands and nomads are the bands that hit caravans on the road; the real world: at Agincourt a band of peasants under local lords plundered Henry's baggage behind the lines (Britannica). STAFF's measured x1.5 for the four raider families (11/21) stands."
+    },
+    "food": {
+     "pull": 1.25,
+     "says": "The cart smells like food.",
+     "why": "Camp raiders among the animals, and people who are hungry: the cook's pot and the cart's stores. Real: bears raid camps for food and are put down for it (the U.S. Park Service's food-storage rules exist because of it), feral hogs root through camps and feed stores, coyotes and feral dogs scavenge camps, teratorns were carrion birds. A hungry crowd goes for the food (bread riots). Under the raiders, over a hunter: one step nearer on their walk (hunt_steps)."
+    },
+    "prey": {
+     "pull": 1.0,
+     "says": "They take the weakest.",
+     "why": "Hunting predators take the weakest of a herd (real: wolves, lions and cheetahs select the young, old and sick, the textbook prey-selection finding); his camp's people are the softest thing on the board, so the hunt's own pick (the blow's expected harm, which already favours a soft target) finds them without a thumb on the scale. Battle Brothers' wolves and hyenas have no donkey rule beyond that target value. No extra pull."
+    },
+    "threat": {
+     "pull": 0.3,
+     "says": "It fights what is in front of it.",
+     "why": "Grazers and browsers fight only what threatens them (real: bison, horses, camels and oxen charge and kick a threat, they never hunt people; ranchers keep llamas to run coyotes off a herd). A cook at the back threatens nothing, so a herd animal takes a camp man only when he is the one in its way."
+    },
+    "paid": {
+     "pull": 0.5,
+     "says": "They were paid to break your company.",
+     "why": "Soldiers and companies on a contract or an order against his company: the job is his fighters, so a camp man is taken only when he is the best blow in reach. Battle Brothers' mercenaries 'attack and hope their Overwhelm will work' (bb_all/1257_Mercenaries.txt); STAFF's measured soldiers' x0.5 (11/21) stands."
+    },
+    "orders": {
+     "pull": 0.5,
+     "says": "They run the last order they were given.",
+     "why": "Machines and the dead that walk: no hunger and no greed, only the order (the Old Order's line, the mechanic's robots, the haunting's broadcast). Battle Brothers' undead walk to the nearest living man; a line that holds does not go round itself for a cart."
+    },
+    "home": {
+     "pull": 0.5,
+     "says": "They want you off their street.",
+     "why": "Neighbours defending their own block: the armed strangers are the threat, not a cook. Battle Brothers' militia defend their town."
+    },
+    "one_man": {
+     "pull": 0.3,
+     "says": "They came for one man.",
+     "why": "Head takers are paid by the head they bring back (Battle Brothers' bounty hunters, bb_all/1415 rows; ours hunt the main man, brain hunts_main): the camp is only ever in the way."
+    }
    },
-   "default": 0.5,
-   "factions": {
-    "roaming_crews": [
-     "brigands"
-    ],
-    "desert_road_crews": [
-     "nomads",
-     "water"
-    ],
-    "lab_breakout_keepers": [
-     "barbarians",
-     "dogs",
-     "keepers"
-    ],
-    "kids_and_runners": [
-     "goblins",
-     "greenskins",
-     "kids",
-     "water"
-    ],
-    "beasts": [
-     "animals",
-     "bears",
-     "beasts",
-     "bison",
-     "bulls",
-     "camels",
-     "cheetahs",
-     "coyotes",
-     "dogs",
-     "goats",
-     "hogs",
-     "horses",
-     "hyenas",
-     "jaguars",
-     "lions",
-     "llamas",
-     "longhorns",
-     "mammoths",
-     "prides",
-     "sabres",
-     "shrub_oxen",
-     "sloths",
-     "stilts",
-     "teratorns",
-     "wolves"
-    ]
+   "by_faction": {
+    "brigands": "loot",
+    "water": "loot",
+    "nomads": "loot",
+    "keepers": "loot",
+    "barbarians": "loot",
+    "kids": "loot",
+    "goblins": "loot",
+    "bears": "food",
+    "hogs": "food",
+    "coyotes": "food",
+    "animals": "food",
+    "teratorns": "food",
+    "flock": "food",
+    "beasts": "prey",
+    "lions": "prey",
+    "prides": "prey",
+    "sabres": "prey",
+    "jaguars": "prey",
+    "cheetahs": "prey",
+    "bison": "threat",
+    "longhorns": "threat",
+    "bulls": "threat",
+    "mammoths": "threat",
+    "camels": "threat",
+    "horses": "threat",
+    "llamas": "threat",
+    "goats": "threat",
+    "shrub_oxen": "threat",
+    "stilts": "threat",
+    "sloths": "threat",
+    "house": "paid",
+    "noble_houses": "paid",
+    "hired": "paid",
+    "casino": "paid",
+    "heavies": "paid",
+    "orcs": "paid",
+    "old_order": "orders",
+    "machines": "orders",
+    "zombies": "orders",
+    "watch": "home",
+    "takers": "one_man"
+   },
+   "notes": {
+    "animals": "the feral dogs' band deals Battle Brothers' wardog row, faction 'animals': a dog that was a pet and now eats what it finds",
+    "barbarians": "the keepers' warhound (Battle Brothers' barbarians): it runs with its raiders",
+    "noble_houses": "the House's armoured wardog: it goes where it is sent",
+    "beasts": "Battle Brothers' direwolf and hyena rows (the wolves', hyenas' and beasts' bands); two of its lower goblin and orc rows carry this faction too (records/target/bb/enemies.json) and hunt with it",
+    "zombies": "the mechanic's raised robots and the haunting's geists ride Battle Brothers' undead rows",
+    "orcs": "the heavies' band deals Battle Brothers' young orc and orc warrior rows: hired muscle in exo-suits",
+    "flock": "the people nobody counts are hungry: the cart is food",
+    "cheetahs": "its lesson already runs it round the line to the man at the back: its brain does that, the pull does not need to",
+    "sloths": "a ground sloth ate leaves (Gypsum Cave's dung is plant matter): it throws whoever is beside it"
    },
    "walk_weight": 2,
    "hunt_steps": 4
   },
-  "source": "records/BOHEMIA_RESEARCH_THE_STAFF_FIGHT_TOO_11_21_26.md C5 (VAMILY rule 468); bb_all/0657 Donkey: 'Enemies prefer attacking donkeys over your brothers'",
+  "source": "records/BOHEMIA_RESEARCH_THE_STAFF_FIGHT_TOO_11_21_26.md C5 (VAMILY rule 468); bb_all/0657 Donkey: 'Enemies prefer attacking donkeys over your brothers'; BESTIARY 9 12/5 (VAMILY rule 515(b)): every band its reason, records/BOHEMIA_BESTIARY_NINE_EVERY_BAND_A_REASON_FOR_THE_CAMP_12_5_26.md",
   "quote": "As the English were collecting prisoners, a band of French peasants led by local noblemen began plundering Henry's baggage behind the lines (Britannica, Agincourt)",
-  "why": "a staff member's worth as a target, times his attacker's family's pull, ON TOP of what the fight already does (a blow already goes where it hurts most, and the marksman already prefers the soft: an unarmoured cook at level one is the softest thing on the board). Raiders and looters go for the baggage (x1.5: roaming crews, desert road crews, the lab's keepers, the kids). MEASURED (STAFF 11/21, the live fight headless, 8 of his with 3 staff against 6 to 9): at the research's draft (beasts x1.25, everyone else x1) a third to a half of the camp died every fight, most of it to the house's crossbows and to beasts; so soldiers (every other family) fight the company first (x0.5: they still take a staff member when he is the best hit in reach), and beasts x0.6 (at x1 54% of the camp died a beast fight, at x0.6 30%: still the family that kills the most of it). A man's family is the one whose factions (records/target/bb/roster.json families: in_the_fight and bb_factions, copied here and held equal by gates/the_staff_fight_too_gate.js) hold his own; two families, the bigger pull. walk_weight: a tile of theirs that reaches one of his staff is worth (pull - 1) x walk_weight x the hit cap more on their walk (only a pull over 1); hunt_steps: to their hunt his camp stands (pull - 1) x hunt_steps steps nearer than it is (x1.5: two steps), so raiders walk round his line for it. Draft, TUNING",
+  "why": "BESTIARY 9 12/5 (rule 515(b): 'the camp is the caravan... enemies may go for them'; the coordinator: 'give each beast and band a reason to, or not to, the way Battle Brothers' raiders go for the wagons'). A blow of theirs on one of his camp is worth its striker's REASON's pull more (reasons, by the striker's own row faction: by_faction), ON TOP of what the fight already does (a blow goes where it hurts most, and the softest thing on the board is an unarmoured cook). Every faction a man of theirs can carry is named (gates/every_band_a_reason_for_the_camp_gate.js); a faction the table does not name pulls 1. The four raider families' x1.5 and the soldiers' x0.5 are STAFF's measured numbers (11/21); the old beasts' x0.6 is split by what each animal is (food 1.25, prey 1, threat 0.3). walk_weight: a tile of theirs that reaches one of his staff is worth (pull - 1) x walk_weight x the hit cap more on their walk (only a pull over 1); hunt_steps: to their hunt his camp stands (pull - 1) x hunt_steps steps nearer than it is (x1.5: two steps, x1.25: one), so raiders walk round his line for it. Draft, TUNING",
   "draft": true
  },
  "raid": {
   "value": {
    "one_in": 5,
    "men": 2,
-   "families": [
-    "roaming_crews",
-    "desert_road_crews"
+   "reasons": [
+    "loot"
    ],
    "turns_away": 1,
    "not_before_day": 2
   },
   "source": "records/BOHEMIA_RESEARCH_THE_STAFF_FIGHT_TOO_11_21_26.md C5 step two (VAMILY rule 468); the Agincourt raid came from behind the line, Arsuf's enemy struck the separated baggage",
-  "why": "in a fight against raiders with staff on the board, one fight in five up to two of their men (never the leader, a boss, a champion, a beast or a machine) start on his back edge (the west side, and the north and south sides behind his line), more than turns_away turns' run from the nearest staff member, so no blow lands on the camp in their first turn; never on the game's first day (not_before_day); no tile that far, no raid. MEASURED (STAFF 11/21): the research's two turns' run (8 tiles) is never there: on the 20 by 15 board his camp stands 3 tiles from the west edge and 5 to 9 from the others. Draft, TUNING",
+  "why": "in a fight against raiders (a band whose men's reason for the camp is loot, camp_pull.reasons; BESTIARY 9 12/5: was the roaming crews and the desert road crews, now every band that came for what he carries, the keepers and the kids too), one fight in five up to two of their men (never the leader, a boss, a champion, a beast or a machine) start on his back edge (the west side, and the north and south sides behind his line), more than turns_away turns' run from the nearest staff member, so no blow lands on the camp in their first turn; never on the game's first day (not_before_day); no tile that far, no raid. MEASURED (STAFF 11/21): the research's two turns' run (8 tiles) is never there: on the 20 by 15 board his camp stands 3 tiles from the west edge and 5 to 9 from the others. Draft, TUNING",
   "draft": true
  },
  "guards_the_camp": {

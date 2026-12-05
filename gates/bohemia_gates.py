@@ -2469,6 +2469,12 @@ GATES = [
      'bound to the map\'s), a road card\'s people never turn into animals, a big band is never a lone giant; the job\'s count is Battle '
      'Brothers\' contract on his strength with its skulls\' middles, so five of level 8 and eight of level 7 sweat on three skulls and win '
      'it; the Beginner aim on at NEW HERE and SEEN IT, and off the same job falls (records/BOHEMIA_BESTIARY_SEVEN_THE_FIGHT_FITS_THE_COMPANY_12_4_26.md).', True),
+    ('EVERY BAND A REASON FOR THE CAMP', ['node', 'gates/every_band_a_reason_for_the_camp_gate.js'],
+     'BESTIARY 9 12/5, rule 515(b) (Paolo 12/5: \'our camp retinue people... that\'s how Battle Brothers does caravans... you kind of want '
+     'to protect your caravan\'; Battle Brothers: \'Enemies prefer attacking donkeys over your brothers\'): every faction a band deals has '
+     'its reason for his camp in one table (ai.json camp_pull: loot, food, prey, threat, paid, orders, home, one_man), the blow weighs it, '
+     'each reason moves their blows on his camp the way it says on the live fight, and only the loot bands raid from behind; --plant red '
+     '(records/BOHEMIA_BESTIARY_NINE_EVERY_BAND_A_REASON_FOR_THE_CAMP_12_5_26.md).', True),
     ('THE CAT DRAGS', ['node', 'gates/the_cat_drags_gate.js'],
      'BESTIARY 5 11/30, rule 499(i), the audit\'s gap 3: Battle Brothers\' serpent Drag (6 AP, 20 fatigue) as the big cat\'s: the man it '
      'holds down hauled onto its tile while it backs away, only when that takes him further from his friends; his wall and guard end '

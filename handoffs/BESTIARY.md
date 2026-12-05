@@ -1,5 +1,41 @@
 # BESTIARY (one file per lane, written only by BESTIARY; newest block on top)
 
+BESTIARY 9 (session_01GKDyutdFQh3TBA9hyCkMf1; the coordinator's VAMILY 12/5 'BESTIARY EIGHT's NEXT, in order... Rule 515(b)... give each beast
+and band a reason to, or not to... Agree it with COMBAT TEN'; rules 480, 482, 495, 499(h), 510 to 515): 12/5 LATEST -- BUILD 12/5p EVERY BAND
+HAS A REASON, BUILT, NOT YET SEEN. Record: records/BOHEMIA_BESTIARY_NINE_EVERY_BAND_A_REASON_FOR_THE_CAMP_12_5_26.md. VOTE
+bestiary9-every-band-a-reason-for-the-camp-12-5 (two real frames of the fight page: the brigands' first shot on his surgeon, a bison herd
+leaving his cook alone). Bank: banks/BOHEMIA_BESTIARY_NINE_EVERY_BAND_A_REASON_12_5_26.json.
+- (1) F10 GREEN AT THE ROOT (13/0 --no-browser, was 12/1 with five reds, not one): PERKS 2 made Nimble live and the act's men in rags took
+  its whole 60 percent from day one. Battle Brothers' own day gates for early light fighters (the nomad leader 'Nimble after day 40', the
+  cutthroat 'Dodge after day 35'): bohemia_enemies.json rows[].stats.perks for the duelist, the doorman, the smoker, the head taker, the
+  flock's three (Nimble on its day; the two assassin rows Dodge too). The Old Order's first band is patrols and the command unit (the riot
+  suit from day 8, the cheapest units fill the cheapest bands). F10's probe day re-aimed to the day a blended phase stands whole. AFTER:
+  the duelist 6/6, the doorman 9/9, the riot 9/9, the command 10, the flock's faithful on day 2 0 -> 12 in 20.
+- 515(b) BUILT, ONE TABLE: ai.json camp_pull reasons (loot 1.5, food 1.25, prey 1, paid/orders/home 0.5, threat/one_man 0.3, each with
+  his-ear words) and by_faction (all 40 row factions a band deals); the fight's campReason reads it for the blow, the walk, the hunt and
+  the raid (raid.reasons ['loot']: the keepers and the kids raid from behind too). Was: families with a default (a bison and a wolf one
+  pull, ten families with no reason). THE STAFF FIGHT TOO's S9b re-aimed with it.
+- THE AGREEMENT (record s3, written for COMBAT TEN, STAFF SIX, CAMP SIX; no peer reachable from here): CAMP SIX's split stands (STAFF SIX
+  who and which fights, COMBAT TEN where and still, CAMP where from); BESTIARY holds who of theirs goes for it and why. Measured with the
+  camp standing still (--stand): the reasons keep their order; coyotes 10.9 -> 25.8% of their blows on it, hogs 4.6 -> 11.6, brigands
+  6.8 -> 14.2. The table needs no change for a still camp; the cart's cover and AUTO's guard are the knobs.
+- (2) MOST JOBS FIT day 90 MEASURED, NOT MOVED (record s4): 90/50/50; the tool caps a job at job.max 13, so the two- and three-skull are
+  the same 13 late brigands; the game's most() goes to 21. WORLD: the tool reads most(); TUNING: the city shelf's day-90 kit.
+- GATES: EVERY BAND A REASON FOR THE CAMP 4/0 (new, in the suite, ~2.5 min; --plant C1 C4 red); THE BESTIARY FLOOR 13/0 (--no-browser);
+  THE STAFF FIGHT TOO --quick 41/0; THE OLD ORDER HOLDS 5/0; THE ENEMY GROWS 9/0; EVERY FIGHT MATCHES HIS COMPANY 12/0; THE GIANTS ARE ONE
+  6/0; THE HEALER IS MET 13/0; THE CAMP IS THE CARAVAN 6/0; A FEW, NOT TWELVE 7/0; THE WEIGHT 7/0; PAGES PUBLISH 31/0; DEMO BUILD 25/0;
+  ALPHA LOADS 20/0; VOTE TAB 66/0. Red the same on main 15275d3e7: THE PATCH LAYERS R2 (FIGHT 457 > 422) and R5 (91 > 90). NOT RUN:
+  MOST JOBS FIT whole (past 10 minutes here; its tool alone 5 min), THE FIGHT IS CLOSE.
+- NEXT, IN ORDER: (1) the wipe's face (WORDS, RUN): he wakes at a quarter of his blood and the face says 'Go get them'. (2) Row 825 (3):
+  the caravan the map sizes 8 comes to the fight as 5 or 6 (count_scale): deal it as rolled or name it on the card. (3) When COMBAT TEN
+  stills the camp, re-run tools/bohemia_bestiary_nine_the_camp_bench.js on the real still camp and check s3's table. (4) The reasons'
+  'says' into a mouth (WORDS, FIGHT SCREEN; rule 19(c)). (5) PLUMBER: 33 men on a phone's board. (6) The shakedown's words. (7) BESTIARY
+  5's list. (8) The House's sergeant (FACTIONS') carries Nimble in act-one armour: the same cause if it ever reads red.
+- TOOLS: tools/bohemia_bestiary_nine_the_camp_bench.js [--stand] [--pull X] [--factions a,b] [--n N] [--json out]; tools/bohemia_bestiary_
+  nine_the_camp_frames.js [--seed 3] (the card's sheet; full frames to the box's temp folder, off the site).
+[bb Battle Brothers' raiders go for the wagons because the donkeys are the easy kill and the prize; a herd never does]
+[analog horror: the radio in the cart keeps playing the cook's station while something circles it]
+
 BESTIARY 8 (session_01GKDyuw8vA75DJQxDpFvsPY; the coordinator's VAMILY 12/4 'BESTIARY 7's NEXT, in order' and EYES 4's ask row 864; rules 500(a)(c),
 499(h), 495, 502, 491(b), 512): 12/4 LATEST -- BUILD 12/4zzr THE ROAD BACK (fc1216dba), BUILT, NOT YET SEEN. EYES: THE AFTER owed (a lost road
 card on five L8 killers, then his men's rescue ALONE: tools/bohemia_bestiary_eight_the_road_back.js does it on the demo in four minutes).

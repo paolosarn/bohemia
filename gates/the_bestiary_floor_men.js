@@ -23,8 +23,11 @@ for (const r of MINE) {
   const mix = T.mix[r.faction] || {};
   const ph = phases.filter(p => mix[p.name] && mix[p.name][r.id]).map(p => p)[0] || (T.heads[r.faction] === r.id ? phases[0] : null);
   o.phase = ph ? ph.name : null;
+  /* BESTIARY 9 12/5 (re-aimed with BESTIARY 8's TIERMIX, ours.json enemy_tiers blend_days): a phase with blend_days comes in over those days, so
+     its kinds are measured on the first day it stands whole (the day after its last blend day), never on its first day (2 of 7 of it) */
+  const day = ph ? ph.from_day + (+ph.blend_days || 0) + 1 : null; o.day = day;
   if (ph) {
-    let dealt = 0; for (let s = 1; s <= 20; s++) { const S = setup({ party: { faction: r.faction, count: 6, days: ph.from_day + 1, difficulty: 0 } }, s); if (S.units.some(u => u.side === 'them' && u.kind === r.id)) dealt++; }
+    let dealt = 0; for (let s = 1; s <= 20; s++) { const S = setup({ party: { faction: r.faction, count: 6, days: day, difficulty: 0 } }, s); if (S.units.some(u => u.side === 'them' && u.kind === r.id)) dealt++; }
     o.dealt = dealt;
   }
   const u = setup({ party: [{ kind: r.id, count: 1 }] }).units.filter(v => v.side === 'them')[0];
@@ -32,7 +35,7 @@ for (const r of MINE) {
   o.fromGear = (r.gear || null) ? (r.gear.indexOf(o.weapon) >= 0) : true;
   const acts = { melee: 0, ranged: 0, kick: 0, charge: 0, flings: 0, horrific_scream: 0, martyr: 0, trample: 0, on_guard: 0, riposte: 0, turn: 0, turned: 0, call: 0, call_lands: 0, smoke_pot: 0, fire_pot: 0, burned: 0, dart: 0, asleep: 0, bond: 0, bond_hurt: 0, back_door: 0, siren: 0, acid: 0, acid_tick: 0, toward_main: 0, toward_nearest: 0 }; let won = 0;
   if (ph) for (let s = 1; s <= 10; s++) {
-    ctx.setSeed(s); F.setup({ auto: true, formation: null, kind: ['ruin', 'suburb', 'strip'][s % 3], deploy: false, company: crew(6), party: { faction: r.faction, count: 6, days: ph.from_day + 1, difficulty: 0 } });
+    ctx.setSeed(s); F.setup({ auto: true, formation: null, kind: ['ruin', 'suburb', 'strip'][s % 3], deploy: false, company: crew(6), party: { faction: r.faction, count: 6, days: day, difficulty: 0 } });
     let g = 0; while (!F.S.over && g < 200000) { const c = F.current(); if (!c) break; F.aiStep(c);
       (F.S.events || []).forEach(e => { if (e.t === 'step') { const a = F.byId(e.id), m = F.S.units.filter(x => x.main && !x.dead && !x.down && !x.fled)[0]; if (!a || a.kind !== r.id || !m || e.shoved) return;
           /* a step taken while another man of his stood nearer: toward the main man, or toward that nearer man */
@@ -52,7 +55,7 @@ for (const r of MINE) {
   o.acts = acts; o.won_by_crew_of_6 = won;
   /* WHAT HE ADDS: the same 10 fights with his weight out of his band (his band as it was): a new man may not make it harder by more than one in ten */
   if (ph && mix[ph.name] && mix[ph.name][r.id]) { const w0 = mix[ph.name][r.id]; mix[ph.name][r.id] = 0; let base = 0;
-    for (let s = 1; s <= 10; s++) { ctx.setSeed(s); F.setup({ auto: true, formation: null, kind: ['ruin', 'suburb', 'strip'][s % 3], deploy: false, company: crew(6), party: { faction: r.faction, count: 6, days: ph.from_day + 1, difficulty: 0 } });
+    for (let s = 1; s <= 10; s++) { ctx.setSeed(s); F.setup({ auto: true, formation: null, kind: ['ruin', 'suburb', 'strip'][s % 3], deploy: false, company: crew(6), party: { faction: r.faction, count: 6, days: day, difficulty: 0 } });
       let g = 0; while (!F.S.over && g < 200000) { const c = F.current(); if (!c) break; F.aiStep(c); F.S.events = []; g++; } if (F.S.result === 'won') base++; }
     mix[ph.name][r.id] = w0; o.won_without_him = base; }
   out.men[r.id] = o;

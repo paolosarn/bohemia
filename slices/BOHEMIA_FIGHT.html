@@ -3774,15 +3774,23 @@ const FIGHT = (function () {
     const r = DB.enemies && DB.enemies.rows ? DB.enemies.rows.filter(function (e) { return e.id === u.kind; })[0] : null;
     return (FACTION_OF[u.kind] = r && r.faction ? String(r.faction) : null);
   }
-  /* the pull (C5): a blow of theirs on one of his staff is worth his family's pull more (raiders x1.5, beasts x1.25, the rest x1) */
+  /* EVERY BAND ITS REASON FOR THE CAMP (BESTIARY 9 12/5, VAMILY rule 515(b): 'the camp is the caravan... enemies may go for them';
+     Battle Brothers: 'Enemies prefer attacking donkeys over your brothers', bb_all/0657_Donkey.txt). Why a man of theirs wants his
+     camp, by his own row faction: ai.json camp_pull.by_faction names it (loot, food, prey, threat, paid, orders, home, one_man) and
+     camp_pull.reasons gives its pull and its words. One table for the blow, the walk, the hunt and the raid; a faction it does not
+     name pulls 1 (the blow's own worth). Was the roster's families with a default (STAFF 11/21), which put a bison and a wolf at
+     one pull and the House's dogs and a raider's in two families at once */
+  function campReason(u) {
+    const P = DB.ai.camp_pull && DB.ai.camp_pull.value, k = P && P.by_faction ? P.by_faction[factionOf(u)] : null, r = k ? P.reasons[k] : null;
+    if (!r) return null;
+    DB.read['ai.camp_pull'] = DB.ai.camp_pull.source;
+    return { id: k, pull: r.pull, says: r.says };
+  }
+  /* the pull (C5): a blow of theirs on one of his staff is worth his reason's pull more (loot x1.5, food x1.25, prey x1, the rest less) */
   function campPull(u, t) {
     if (!t || !t.staff || !u || u.side === t.side) return 1;
-    const P = DB.ai.camp_pull && DB.ai.camp_pull.value; if (!P) return 1;
-    DB.read['ai.camp_pull'] = DB.ai.camp_pull.source;
-    const f = factionOf(u); let m = P.default || 1;
-    Object.keys(P.factions || {}).forEach(function (fam) { if (f && P.factions[fam].indexOf(f) >= 0) m = Math.max(m, P.families[fam] || 1); });
-    if (u.beast && P.families.beasts) m = Math.max(m, P.families.beasts);
-    return FIGHT_OPTS_PULL !== null ? FIGHT_OPTS_PULL : m;
+    if (FIGHT_OPTS_PULL !== null) return FIGHT_OPTS_PULL;
+    const r = campReason(u); return r ? r.pull : 1;
   }
   let FIGHT_OPTS_PULL = null;   /* a gate's control: the pull set to one number (null = the file's) */
   /* AUTO GUARDS THE CAMP (C9): a blow on a man of theirs who stands next to one of his staff is worth ai.json guards_the_camp more */
@@ -3910,11 +3918,12 @@ const FIGHT = (function () {
      edge, at least raid.turns_away turns' run from the nearest of his staff; never on the game's first days; no tile that far, no raid */
   function raidFromBehind(band, staffU, opts) {
     S.raid = null;
-    const RD = DB.ai.raid && DB.ai.raid.value, P = DB.ai.camp_pull && DB.ai.camp_pull.value;
-    if (!RD || !P || !staffU.length || S.arena || S.handed || opts.raid === false) return;
+    const RD = DB.ai.raid && DB.ai.raid.value;
+    if (!RD || !staffU.length || S.arena || S.handed || opts.raid === false) return;
     if ((S.days || 1) < (RD.not_before_day || 1)) return;
-    const fams = RD.families || [], fit = band.filter(function (u) { const f = factionOf(u);
-      return onField(u) && !u.boss && !u.champion && !u.beast && !u.machine && !isRanged(u.weapon) && !/leader/.test(u.kind || '') && fams.some(function (fm) { return (P.factions[fm] || []).indexOf(f) >= 0; }); });
+    /* BESTIARY 9 12/5: the men whose reason for his camp is one the raid names (loot: they came for what he carries) */
+    const why = RD.reasons || [], fit = band.filter(function (u) { const r = campReason(u);
+      return onField(u) && !u.boss && !u.champion && !u.beast && !u.machine && !isRanged(u.weapon) && !/leader/.test(u.kind || '') && !!r && why.indexOf(r.id) >= 0; });
     if (!fit.length) return;
     if (opts.raid !== true && rng() * RD.one_in >= 1) return;
     const run = Math.floor(R('ap.per_turn') / R('ap.move_cost.flat')), need = Math.ceil(run * RD.turns_away) + 1;   /* more than his run: no blow on the camp in their first turn */
@@ -6358,7 +6367,7 @@ const FIGHT = (function () {
       if (A.spread_attacks) { const n = (S.aimed || {})[u.side + t.id] || 0; if (u.side === 'you') s *= Math.pow(R('ours.auto_brain').focus_per_strike, n); else s /= 1 + n; }  /* 70b: not every swing on the weakest */
       if (A.prefers_soft && isRanged(u.weapon)) s *= 1 + softness(t);       /* the marksman: the shieldless, the rookie, the bare head */
       if (fearsSpark(u, t)) s *= isRanged(u.weapon) ? 1 + CV().fear.shoot_bonus : CV().fear.melee_share;   /* rule 305: shoot the Spark, never club him */
-      s *= campPull(u, t);   /* __THE_STAFF_FIGHT_TOO__ (C5): raiders and beasts go for the camp */
+      s *= campPull(u, t);   /* __THE_STAFF_FIGHT_TOO__ (C5): each band by its reason for the camp (BESTIARY 9, camp_pull.by_faction) */
       if (u.dog) s += dogWants(u, t);   /* __THE_DOG_ON_HIS_BELT__: the runner, the shooter, the specialist, the man nobody is on, first */
       if (s > bs) { bs = s; best = t; }
     });
@@ -7473,7 +7482,7 @@ const FIGHT = (function () {
     /* the parts a gate needs to hold one perk against its wiki number */
     shootDrone: shootDrone, canShootDrone: canShootDrone, droneChance: droneChance, burstOf: burstOf, recoilOf: recoilOf /* PERKS 5: his own recoil, the aim line's */, droneOf: droneOf, sightOf: sightOf, spotted: spotted, onCross: onCross, litFor: litFor, droneTarget: droneTarget,   /* __ARMORY_THREE__ */
     canUse: canUse, useSkill: useSkill, GEAR_SKILLS: GEAR_SKILLS, wallNums: wallNums, endSpend: endSpend, winded: winded, tooHeavy: tooHeavy, kitFloored: kitFloored, breathFloor: breathFloor, rawFatMax: rawFatMax, skillNums: skillNums, levelFor: levelFor, xpAt: xpAt, zocOn: zocOn, holdsRing: holdsRing, isGun: isGun, isWhip: isWhip, reachOf: reachOf, rangeMax: rangeMax, skillTargets: skillTargets, needsTarget: needsTarget, ACTIVE: ACTIVE, rallyable: rallyable,
-    deployMove: deployMove, startFight: startFight, inZone: inZone, /* __THE_DOG_ON_HIS_BELT__ */ fighter: fighter, dogsOut: dogsOut, dogRow: dogRow, dogMoment: dogMoment, menFirst: menFirst, /* __THE_GOOD_TILE__ */ goodTiles: goodTiles, comeAt: comeAt, retreatGuard: retreatGuard, /* __THE_STAFF_PUSH_A_CART__ */ cartFront: cartFront, cartDef: cartDef, staffArms: staffArms, cartTurn: cartTurn, /* __THE_STAFF_FIGHT_TOO__ */ staffZone: staffZone, campPull: campPull, guardsCamp: guardsCamp, staffOut: staffOut, staffTile: function (u) { const G = staffGround(u), mine = friends(u).filter(function (g) { return !g.staff && g.morale !== 'Fleeing'; }); return G ? staffTile(u, u.x, u.y, G, mine, foes(u).filter(function (f) { return f.morale !== 'Fleeing' && !f.decoy; }), staffLineX(mine)) : null; },
+    deployMove: deployMove, startFight: startFight, inZone: inZone, /* __THE_DOG_ON_HIS_BELT__ */ fighter: fighter, dogsOut: dogsOut, dogRow: dogRow, dogMoment: dogMoment, menFirst: menFirst, /* __THE_GOOD_TILE__ */ goodTiles: goodTiles, comeAt: comeAt, retreatGuard: retreatGuard, /* __THE_STAFF_PUSH_A_CART__ */ cartFront: cartFront, cartDef: cartDef, staffArms: staffArms, cartTurn: cartTurn, /* __THE_STAFF_FIGHT_TOO__ */ staffZone: staffZone, campPull: campPull, campReason: campReason, guardsCamp: guardsCamp, staffOut: staffOut, staffTile: function (u) { const G = staffGround(u), mine = friends(u).filter(function (g) { return !g.staff && g.morale !== 'Fleeing'; }); return G ? staffTile(u, u.x, u.y, G, mine, foes(u).filter(function (f) { return f.morale !== 'Fleeing' && !f.decoy; }), staffLineX(mine)) : null; },
     setPull: function (n) { FIGHT_OPTS_PULL = n === null || n === undefined ? null : +n; }, shown: shown, freeze: freeze, thaw: thaw, pieceDef: pieceDef, pieceSrc: pieceSrc, isGraveyard: isGraveyard,
     saveFormation: saveFormation, readFormation: readFormation, forgetFormation: forgetFormation, formationNow: formationNow, FORMATION_KEY: FORMATION_KEY,
     _t: { /* STAFF 4 (rule 502(d)): the camp's fear of guns, for its gate */ isRanged: isRanged, /* PERKS 5: THE PART BRINGS ITS PERK, for its gate */ IMP: IMP, kneeCarries: kneeCarries, staggers: staggers, armSlow: armSlow, holdsOn: holdsOn, flashMark: flashMark, flashSeen: flashSeen, deafTo: deafTo, heartHeld: heartHeld, heartsSettle: heartsSettle, shout: shout, sideSees: sideSees, swapCost: swapCost, spendRound: spendRound, rallyable: rallyable, skillTargets: skillTargets, burstOn: burstOn, champNamed: champNamed /* ARMORY 5: a champion's named piece of his own gun, for THE GUNS GROW UP */, staffShotsAt: staffShotsAt, staffGunOf: staffGunOf, cartThreat: cartThreat, dir8Of: dir8Of, reachUp: reachUp, /* STAFF 5: the cart turned to the gun */ neverIdle: neverIdle, reach: reach, nearFoe: nearFoe, actedNow: actedNow, expected: expected, nerve: check /* __EACH_ORIGIN_ITS_OWN__: the morale check, for the origins' gate */, keepsRoof: keepsRoof, holdsRoof: holdsRoof, roofSeen: roofSeen, tightFight: tightFight, bestTurn: bestTurn, inRange: inRange, wornWeight: wornWeight, weightClass: weightClass, walkCap: walkCap, walkLeft: walkLeft, dangerOn: dangerOn, threatReach: threatReach, longChase: longChase, endSpend: endSpend, sparkDanger: sparkDanger, fearsSpark: fearsSpark, sparkHurt: sparkHurt, burnTick: burnTick, byWall: byWall, unitAt: unitAt, hook: hook, hookTarget: hookTarget, hasHook: hasHook, attackAfter: attackAfter, vantage: vantage, chaseRun: chaseRun, worthChase: worthChase, blowWorth: blowWorth, nameFocus: nameFocus, focusOf: focusOf, killOdds: killOdds, deathWorth: deathWorth, threatOf: threatOf, blowsOn: blowsOn, joinFrom: joinFrom, bothHands: bothHands, beginTurn: beginTurn, turnOver: turnOver, moraleCheck: check, rangeMin: rangeMin, rangeLo: rangeLo, pistolShot: pistolShot, dealKit: dealKit, rollShift: rollShift, fall: fall, deathChance: deathChance, cropToParty: cropToParty, ledBy: ledBy, softness: softness, partyFor: partyFor, tierPhase: tierPhase, tierMix: tierMix, bandOf: bandOf, bandFor: bandFor, zoneCols: zoneCols, rowsOf: rowsOf, litAt: litAt, darkAt: darkAt, sees: sees, sightBlock: sightBlock, vision: vision, passable: passable, bestTarget: bestTarget, lineOf: lineOf, huntField: huntField, climb: climb, level: level, arche: arche, PK: PK, rangeOf: rangeOf, onSkill: onSkill, whipLanded: whipLanded, lasts: lasts, nimbleShare: nimbleShare, wornRaw: wornRaw, xpShare: xpShare, readCut: readCut, arcsOver: arcsOver, steadyBy: steadyBy, slips: slips, movable: movable, pushes: pushes, daze: daze, dazedMult: dazedMult, bellRings: bellRings, pickLimb: pickLimb, finish: finish, gapShare: gapShare, pullFree: pullFree, digsDeep: digsDeep, winded: winded, spendBreath: spendBreath, attention: attention, bloodUp: bloodUp, breakGuard: breakGuard, sledgeBreaks: sledgeBreaks, lightRag: lightRag, hookDoor: hookDoor, fireAt: fireAt, injure: injure, fatMax: fatMax, coverDef: coverDef,   /* PERKS 4 */ shieldDef: shieldDef, braced: braced, hitTheDeck: hitTheDeck, flatCut: flatCut, getUp: getUp, keepOut: keepOut, doorCover: doorCover, cutBack: cutBack, riposte: riposte, shakeOff: shakeOff, shoutHears: shoutHears, bleedTick: bleedTick, walkedThisTurn: walkedThisTurn, hides: hides, pushTile: pushTile, experience: experience, hitDamage: hitDamage, stepCost: stepCost, curIni: curIni, gearFat: gearFat, skillAP: skillAP, skillFat: skillFat, apply: apply,

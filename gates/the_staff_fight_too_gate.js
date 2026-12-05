@@ -15,7 +15,7 @@
      S7  RE-HIRE: after the cook dies a town's hall deals a cook again within the measured town-weeks; a new face and name, never the dead one's;
          the dead face is in the camp's dead list and the post never deals it
      S8  THE COMPANY CAP: the hall's Hire and TAKE ON read the company with its camp against the origin's roster cap (the page's own code)
-     S9  THE DATA: the engine's staff copy is the file's; ai.json's camp_pull factions are roster.json's families'; the five traits are the file's bad ones
+     S9  THE DATA: the engine's staff copy is the file's; ai.json's camp_pull names every faction a band deals, each its reason (BESTIARY 9 12/5); the five traits are the file's bad ones
      S10 IT GOT HARDER: a full company (12 fighters) against the same company with 5 staff (7 fighters): the win rate drops, staff die, the fight
          stays short (rounds); printed with the numbers
      S11 THE DOOR: the alpha's fight door hands opts.staff beside the company (never in it), none in the pit; the hand-back carries staff, never in crew
@@ -153,7 +153,7 @@ const mineOf = S => S.units.filter(u => u.side === 'you');
   };
   const one = share(1), file = share(null);
   ok('S5 against roaming crews the share of their blows on his camp is higher with the file\'s pull than at 1', file.share > one.share,
-    'pull 1: ' + (100 * one.share).toFixed(1) + '% of ' + one.all + ', the file\'s x' + AI.camp_pull.value.families.roaming_crews + ': ' + (100 * file.share).toFixed(1) + '% of ' + file.all);
+    'pull 1: ' + (100 * one.share).toFixed(1) + '% of ' + one.all + ', the file\'s x' + AI.camp_pull.value.reasons[AI.camp_pull.value.by_faction.brigands].pull + ': ' + (100 * file.share).toFixed(1) + '% of ' + file.all);
 }
 
 /* S6 THE ENEMY DOES NOT GROW */
@@ -196,10 +196,14 @@ const mineOf = S => S.units.filter(u => u.side === 'you');
 {
   const src = fs.readFileSync(path.join(ROOT, 'engine/bohemia_camp.js'), 'utf8'), m = src.match(/\/\* __STAFF_RULES__ \*\/ ([\s\S]*?) \/\* \/__STAFF_RULES__ \*\//);
   ok('S9a the engine\'s staff copy is the file\'s', !!m && JSON.stringify(JSON.parse(m[1])) === JSON.stringify(RET.staff.value), m ? '' : 'no copy');
-  const R = JSON.parse(fs.readFileSync(path.join(ROOT, 'records/target/bb/roster.json'), 'utf8'));
-  const fam = {}; R.families.forEach(f => { fam[f.family] = Array.from(new Set((f.in_the_fight || []).concat(f.bb_factions || []))).sort(); });
-  const P = AI.camp_pull.value, same = Object.keys(P.families).every(k => JSON.stringify(P.factions[k]) === JSON.stringify(fam[k]));
-  ok('S9b ai.json camp_pull\'s factions are roster.json\'s families\'', same, Object.keys(P.families).join(', '));
+  /* S9b RE-AIMED (BESTIARY 9 12/5, VAMILY rule 515(b)): the pull is by each band's own reason now (camp_pull.by_faction, one row a faction),
+     not the roster's families with a default (a faction in two families took the bigger, a bison and a wolf one pull): every row faction
+     a band of theirs deals has its reason, and every reason it names has its pull */
+  ctx.setSeed(1); F.setup({ kind: 'ruin', deploy: false, formation: null, flat: true, party: [{ kind: 'watch_neighbor', count: 1 }] });
+  const TT = ctx.DB.ours.enemy_tiers.value, rowF = k => { const r = ctx.DB.enemies.rows.filter(e => e.id === k)[0]; return r ? r.faction : null; }, dealtF = new Set();
+  Object.keys(TT.mix).forEach(f => { Object.values(TT.mix[f]).forEach(m => Object.keys(m).forEach(k => { if (m[k] > 0) dealtF.add(rowF(k)); })); if ((TT.heads || {})[f]) dealtF.add(rowF(TT.heads[f])); });
+  const P = AI.camp_pull.value, unnamed = [...dealtF].filter(f => !P.by_faction[f]), noPull = Object.keys(P.by_faction).filter(f => !(P.reasons[P.by_faction[f]] || {}).pull);
+  ok('S9b ai.json camp_pull names every faction a band of theirs deals (' + dealtF.size + '), each reason with its pull', !unnamed.length && !noPull.length, 'unnamed: ' + unnamed.join(', ') + '; no pull: ' + noPull.join(', '));
   const T = JSON.parse(fs.readFileSync(path.join(ROOT, 'records/target/bb/traits.json'), 'utf8')).traits;
   const bad = RET.staff.value.traits.every(id => { const r = T.filter(t => t.id === id)[0]; return r && r.at_the_post && r.effects.every(e => e.n < 0); });
   ok('S9c the staff\'s five traits are Battle Brothers\' bad ones a recruit can carry', bad && RET.staff.value.traits.length === 5, RET.staff.value.traits.join(', '));
