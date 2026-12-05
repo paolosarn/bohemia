@@ -343,3 +343,9 @@ the diff touches).
   the crew screen, LEAVE, the map's drag and pinch (52 to 59 fps), and a fight won: no page error. THE FIGHT'S BELL FROZE 1,033 ms (no camp
   along): three in 21 bells this round (row 870, PLUMBER SIXTEEN).
 - THE CARTEL'S SICK LINE read (row 873): 'Half the block is coughing. The doc has them on cots, and the rest stay shut in at home.'
+- THE DOG LET GO BY HIS HAND (Paolo's note 5, rule 499(f); never walked by an EYES): bought at the first town's kennel (a double tap, 43),
+  on YOU's belt; at YOU's turn in the coyote fight his phone's 'LET GO 3' tapped: 'Tap a free tile next to you. The dog goes from there, right
+  away, on its own.' (four tiles lit); a finger on one: the GUARD DOG on the board at 6,5 with 50 hit points. A SECOND TAP ON THE SQUARE
+  instead of a tile puts it away ('Put away.'), as built for every skill with a target (dog_let_go). In the fight it barked (dog_bark), bit
+  once, killed nobody and DIED to the two coyotes; the fight won. 43 batteries gone in his first fight with it: Battle Brothers' way (a wardog
+  dead is gone), said for TUNING and CAMP to weigh, not a defect. A fourth bell freeze, 1,100 ms: four in 23 bells (row 870).

@@ -7,7 +7,7 @@ VOTE eyes6-the-sweep-and-the-fight-notes-12-5 (slices/vote/EYES_SIX_THE_SWEEP_AN
 (12/4zzt to 12/5r), phone upright and sideways at 4x, the cheap laptop, AND THE ALPHA: no page error, no crash, no reload.
 RULE 512: the door PASSES (9.0 to 9.4 MB; 6.1 MB on 12/5r THE DOOR IS LIGHTER, SEEN); the site 804 of 900; THE TAB FAILS (row 868 STANDS: laptop 1527 -> 1889 MB on 12/5p, phone 1423
 -> 1826; the gate still counts the pictures, 329 to 564); row 869 ANSWERED by SOUNDS FIVE 12/5h (sound after a fight 152-161 -> 110-116 MB;
-EYES 5's 'songs' were sound sheets, corrected); row 870 STANDS (laptop travel 6.3 fps, HEAL 4.1; the phone's fight bell froze >1 s 3 in 21).
+EYES 5's 'songs' were sound sheets, corrected); row 870 STANDS (laptop travel 6.3 fps, HEAL 4.1; the phone's fight bell froze >1 s 4 in 23).
 SEEN FIXED: 871 (the kennel opens; a dog bought with a DOUBLE TAP, on his belt, LET GO 3 on his phone in the fight; the yard teaches), 872,
 873 (bar the tank's '+1 FOOD'), 874 (the RAFT plate opens Lalo, RIDDEN to Reds, +1 h 18 m; the plate 24 x 11 px, the raft itself opens the town), 865, 866(a), 825(3),
 794 better (200 ms). STANDS: 875 ('4'), 866(b) (the hall 333 to 417 ms). FILED 892 (the hall row's 'GU'/'ME' cut) and 893 (a slow second
@@ -19,8 +19,8 @@ phone no END ROUND. (d) the far tap walks him, the turn goes on. (e) the phone c
 NEXT, IN ORDER: (a) COMBAT TEN and FIGHT SCREEN SEVEN had NOT landed at 22:44 (rule 515 (b) still caravan, (c), (d), (e), the shake, row
 875): walk them the hour they land: EYES_PART=fight with EYES_STAFF=cook,scout (the camp), EYES_HIRE=1 EYES_ROAD=toll_crew (row 875, the
 wall), EYES_LAPTOP=1 EYES_STRIPPED=1 (the keys: Tab, END ROUND), EYES_SIDE=1 (the sideways camera); read note.camAtFirstTurn, longClick,
-keys, books.kickMaxPx, staffTrack against section 3 of the record; (b) a thrust (a point's swing) heard; the dog LET GO by his hand and
-the dog breaking loose (12/5b: its man struck down); (c) PLUMBER SIXTEEN's answer to 868 and 870: EYES_PART=path (laptop and
+keys, books.kickMaxPx, staffTrack against section 3 of the record; (b) a thrust (a point's swing) heard; the dog breaking loose (12/5b: its man
+struck down; the dog LET GO by hand is SEEN: EYES_BUY=1 EYES_LETGO=1, it died to two coyotes in its first fight); (c) PLUMBER SIXTEEN's answer to 868 and 870: EYES_PART=path (laptop and
 EYES_PROFILE=phone_portrait), where, the laptop fight walk; (d) the company's goal
 picked by a tap (day 2); the road after a wipe (EYES_AFTER=wipe, a loss is luck: run it two or three
 times with EYES_STAFF on the alpha).

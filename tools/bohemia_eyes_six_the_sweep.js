@@ -321,7 +321,20 @@ const EARS_READ = () => { try { if (window.gc) window.gc(); } catch (e) {} const
       for (let i = 0; i < 3; i++) { const who = await myTurn(20000); if (!who) break; const sq = await squares();
         const wall = [...sq.fight, ...sq.phone].filter(b => /shield|wall/i.test(b.t + ' ' + (b.title || '') + ' ' + (b.aria || '')));
         note.turns.push({ who: who.name, fight: sq.fight.map(b => b.t + (b.title ? ' [' + b.title + ']' : '')), phone: sq.phone.map(b => (b.t || '') + (b.aria ? ' (' + b.aria + ')' : '') + (b.title ? ' [' + b.title + ']' : '')), shieldWall: wall }); saveNote();
+        /* EYES_LETGO=1 (Paolo's note 5, rule 499(f)): his LET GO square tapped (and again if it asks), the dog on the board or not */
+        if (process.env.EYES_LETGO && !note.letGo) { const lg = await findText('button', '^LET GO'); if (lg) {
+          const before = await ff.evaluate(() => FIGHT.S.units.filter(v => v.dog).map(v => v.name + '@' + v.x + ',' + v.y)).catch(() => null);
+          await tap(lg); await wait(900);
+          /* the second tap goes on a lit tile beside him (Battle Brothers: 'any adjacent and unoccupied hex'), never on the square again (that puts it away) */
+          const t = await ff.evaluate((id) => { const u = FIGHT.byId(id); let L = []; try { L = FIGHT.skillTargets(u, 'unleash') || []; } catch (e) {} const q = L[0]; if (!q) return null; const cv = document.getElementById('cv'), R = cv.getBoundingClientRect();
+            const x = q.x != null ? q.x : q[0], y = q.y != null ? q.y : q[1]; return { tile: [x, y], n: L.length, px: R.left + sx((x + .5) * UI.tw), py: R.top + sy((y + .5) * UI.th), say: (document.getElementById('say') || {}).textContent || '' }; }, who.id).catch(e => ({ err: String(e).slice(0, 120) }));
+          if (t && t.px != null) { const fb3 = await k.box(ff); await tap({ x: fb3.x + t.px, y: fb3.y + t.py }); await wait(1800); }
+          note.letGoTile = t;
+          const after = await ff.evaluate(() => ({ dogs: FIGHT.S.units.filter(v => v.dog).map(v => ({ name: v.name, at: v.x + ',' + v.y, hp: v.hp, side: v.side })), say: (document.getElementById('say') || {}).textContent || '' })).catch(e => 'THREW ' + e);
+          note.letGo = { who: who.name, before, after }; saveNote(); await step('LET GO tapped (' + who.name + ')', null, null, 0, async () => note.letGo); } }
+        if (note.letGo && note.letGo.who === who.name && !note.letGoEnded) { note.letGoEnded = true; }
         const et = await findText('button,div', '^END TURN$'); if (et) { await tap(et); await wait(2500); } else break; }
+      /* the dog let go: what it did over the fight (its blows in the fight's log) */
       /* AUTO to the end */
       const au = await where(page.mainFrame(), '[aria-label=auto]'); const auOn = await page.evaluate(() => { const b = document.querySelector('[aria-label=auto]'); return b ? b.classList.contains('on') : null; }).catch(() => null);
       if (!auOn && au) await tap(au); else if (!au) { const a2 = await ff.$('#bauto'); if (a2) { const bb = await a2.boundingBox(); if (bb) await tap({ x: bb.x + bb.width / 2, y: bb.y + bb.height / 2 }); } }
@@ -340,6 +353,9 @@ const EARS_READ = () => { try { if (window.gc) window.gc(); } catch (e) {} const
           deaths: (UI.deaths || []).slice(0, 12), logKinds: (function () { const c = {}; (S.log || []).forEach(e => { if (e && e.t) c[e.t] = (c[e.t] || 0) + 1; }); return c; })(), onStaff: onStaff.slice(0, 30),
           weapons: S.units.map(v => (v.side + ' ' + (v.staff ? 'STAFF ' : '') + v.name + ': ' + ((v.weapon && (v.weapon.name || v.weapon.id)) || '-') + ' (' + ((v.weapon && ((v.weapon.of && v.weapon.of.class) || v.weapon.class)) || '-') + ')')) }; }).catch(e => ({ err: String(e).slice(0, 200) }));
       note.books = books;
+      if (note.letGo) note.letGo.fight = await ff.evaluate(() => { const S = FIGHT.S, dogs = S.units.filter(v => v.dog); const ids = dogs.map(v => v.id);
+        return { dogs: dogs.map(v => ({ name: v.name, hp: v.hp, max: v.hpMax, dead: !!v.dead })), blows: (S.log || []).filter(e => e && ids.indexOf(e.id) >= 0 && (e.t === 'attack' || e.t === 'hit')).length,
+          kills: (S.log || []).filter(e => e && e.t === 'dead' && ids.indexOf(e.by) >= 0).length }; }).catch(e => 'THREW ' + e);
       const sfx = await page.evaluate(() => (window.__EYES6 && window.__EYES6.sfx || []).slice(-600)).catch(() => []);
       const played = await page.evaluate(() => (window.__EYES6 && window.__EYES6.played || []).slice(-1200)).catch(() => []);
       /* every blow asked to be heard, by its kind, and the files the shell started within 400 ms of it */
