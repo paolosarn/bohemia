@@ -38,11 +38,18 @@
     if (dist == null || !isFinite(dist)) return 0;
     if (dist <= near[0]) return 3; if (dist <= near[1]) return 2; if (dist <= near[2]) return 1; return 0;
   }
+  /* PLAN A2 (HOME BASE 8 12/5): scrap and food are COUNTED (how many blocks of it within reach, the map's probe counts them), not a
+     distance: one warehouse is not a yard of them. count: [one pip, two, three]; a grade without the data (an old mod) has none */
+  function tally(n, count) {
+    if (!count || n == null || !isFinite(n)) return null;
+    if (n >= count[2]) return 3; if (n >= count[1]) return 2; if (n >= count[0]) return 1; return 0;
+  }
   function grade(p) {
     if (!D) return null;
     var G = D.grade, n = (p && p.near) || {};
     var g = { water: mark(n.water, G.water.near), power: mark(n.power, G.power.near), road: mark(n.road, G.road.near),
               danger: mark(n.danger, G.danger.near), district: p && p.district || null, ok: true, why: null,
+              scrap: G.scrap ? tally(n.scrap | 0, G.scrap.count) : null, food: G.food ? tally(n.food | 0, G.food.count) : null,   /* plan A2: what there is to pick and to eat near */
               town: p && p.nearest ? { name: String(p.nearest.name), d: p.nearest.d | 0 } : null, crew: p ? (p.crew || null) : null };   /* plan A2: the nearest town and whose streets, as measured by the map */
     if (!p || !p.district) { g.ok = false; g.why = 'nothing'; }
     else if (G.never_on.indexOf(p.district) >= 0) { g.ok = false; g.why = NEVER_WHY[p.district] || 'ground'; }   /* FIXES 11/10 (ask row 553): the true reason, the road a road */
@@ -51,7 +58,7 @@
     else if (g.water < G.needs.water) { g.ok = false; g.why = 'water'; }
     else if (g.road < G.needs.road) { g.ok = false; g.why = 'road'; }
     /* one number to rank spots by (the smart system's 'better ground near'): water and road weigh most, danger counts against */
-    g.score = g.water * 3 + g.road * 2 + g.power - g.danger * 2;
+    g.score = g.water * 3 + g.road * 2 + g.power + (g.food | 0) + (g.scrap | 0) - g.danger * 2;   /* plan A2: food and scrap count once each */
     return g;
   }
   /* THE SPOTS (HOME BASE 6 11/27, rule 492(b): 'the map shows where a place can go... the better spots read at a glance'): every
@@ -72,6 +79,8 @@
   function gives(g) {
     if (!g) return ''; var W = (flowWords().gives) || {}, w = [];
     if (g.water >= 2) w.push(W.water || 'water'); if (g.road >= 2) w.push(W.road || 'a road'); if (g.power >= 2) w.push(W.power || 'power');
+    if (g.food >= 2) w.push(W.food || 'food'); if (g.scrap >= 2) w.push(W.scrap || 'scrap');   /* plan A2 */
+    w = w.slice(0, 3);   /* three at most: the line stays short (rule 492's cap); the marks say the rest */
     var t = w.length ? (w.length > 1 ? w.slice(0, -1).join(', ') + ' and ' + w[w.length - 1] : w[0]) : (W.little || 'not much');
     t = t.charAt(0).toUpperCase() + t.slice(1) + '.';
     if ((g.danger | 0) >= 2) t += ' ' + (W.raiders || 'Raiders near.'); else if ((g.danger | 0) === 0) t += ' ' + (W.quiet || 'Quiet.');
@@ -87,7 +96,7 @@
     if (rec.planted) return { ok: false, why: 'PERMANENT', at: [rec.planted.x, rec.planted.y] };
     if (!at || at.x == null || at.y == null) return { ok: false, why: 'NO_SPOT' };
     if (g && !g.ok) return { ok: false, why: 'NOT_HERE', because: g.why };
-    rec.planted = { x: at.x | 0, y: at.y | 0, day: day | 0, act: (g && g.act) || 1, grade: g ? { water: g.water, power: g.power, road: g.road, danger: g.danger, district: g.district } : null };
+    rec.planted = { x: at.x | 0, y: at.y | 0, day: day | 0, act: (g && g.act) || 1, grade: g ? { water: g.water, power: g.power, road: g.road, danger: g.danger, scrap: g.scrap, food: g.food, district: g.district } : null };
     note(rec, { kind: 'planted', day: day | 0, act: rec.planted.act, what: g && g.district || null });
     return { ok: true, at: [rec.planted.x, rec.planted.y] };
   }

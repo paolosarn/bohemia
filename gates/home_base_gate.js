@@ -287,7 +287,7 @@ async function phoneText(P) { return P.evaluate(() => { const e = document.query
     if (b2) await GL.tap(P, F, 'look', 1100);
     const y3 = await GL.until(F, ['bad', 'none']), p3 = await GL.panel(F), why3 = await F.evaluate(() => { const s = BohemiaHomeMap.state(), g = s.here && s.here.g; return g ? (BohemiaHome.data().flow.why || {})[g.why] || '' : ''; });
     ok('D3 on ground he can stand on with nothing to plant on it or beside it: the glass shows what it gives (' + (p3 && p3.marks.map(m => m.k + ' ' + m.n).join(', ')) + '), says why (' + (p3 && p3.line) + ') and offers no PLANT HERE',
-       !!p3 && p3.marks.map(m => m.k).join() === 'water,power,road,safe' && p3.buttons.indexOf('plant') < 0 && !!why3 && p3.line.indexOf(why3) === 0, JSON.stringify([y3 && y3.step, p3, why3]));
+       !!p3 && p3.marks.map(m => m.k).join() === 'water,power,road,safe,scrap,food' && p3.buttons.indexOf('plant') < 0 && !!why3 && p3.line.indexOf(why3) === 0, JSON.stringify([y3 && y3.step, p3, why3]));
     const b12 = await F.evaluate(() => { const st = BohemiaHomeMap.state(), b = st.better; if (!b) return { none: true };
       const ch = BohemiaHomeMap.choose(b.x, b.y); return { b, walk: cityWalkable(b.x, b.y), ok: !!(ch && ch.g && ch.g.ok), planted: ch ? [ch.x, ch.y] : null }; });
     ok('D12 (row 549) from where nothing can be planted, BETTER points ' + (b12.b ? b12.b.d + ' ' + b12.b.dir : 'nowhere') + ' at a street he can stand on, and from there PLANT HERE works', !b12.none && b12.walk && b12.ok, JSON.stringify(b12));
@@ -405,12 +405,26 @@ async function phoneText(P) { return P.evaluate(() => { const e = document.query
       await F.evaluate(() => { BohemiaGrinder.data().found_out_pct.value = 100; const w = wagonGet() || {}; w.food = Math.max(w.food | 0, 40); wagonPut(w);
         const st = BohemiaHomeMap.grinderState(); st.stores.seen = w.food; st.stores.sausage = w.food; st.stores.man = w.food; });
       await fr.evaluate(() => { window.__GRINDER_FOUND = null; window.__GRINDER_SOLD = undefined; });
+      /* ROW 787 (HOME BASE 8 12/5): MEASURED, the valley's card (ECONOMY FOUR, rule 485(b)) had his place's stall short of food ('They
+         need it here: 1 more at this price'), and a hungry town never asks where the sausage came from (rule 469(c), the engine's G6), so
+         the leg sold into a famine and nobody found out: the leg's setup, not the game. Now the leg plays it the way he would: he sells
+         into the hungry town until its need is met (each of those sales: nobody asks, checked on the screen itself), then sells again to
+         a fed town, and they find out */
+      const SELL22 = '#sbody .stline[data-key="food"] .sb[data-side="sell"]';
+      const need22 = () => fr.evaluate(() => { const r = ((window.BohemiaSettlement && BohemiaSettlement.stall && BohemiaSettlement.stall()) || []).filter(x => x.key === 'food')[0]; return r ? r.needLeft | 0 : null; });
+      const fed22 = { was: await need22(), sales: 0, askedHungry: 0 };
+      for (let i = 0; i < 6 && (await need22()) > 0; i++) { await fr.evaluate(() => { window.__GRINDER_FOUND = null; });
+        await fr.click(SELL22, { button: 'right', timeout: 6000 }).catch(() => {}); await P.waitForTimeout(900); fed22.sales++;
+        if (await fr.evaluate(() => !!window.__GRINDER_FOUND)) fed22.askedHungry++; }
+      fed22.now = await need22();
+      await fr.evaluate(() => { window.__GRINDER_FOUND = null; window.__GRINDER_SOLD = undefined; });
       const sb22 = await fr.evaluate(() => { const b = document.querySelector('#sbody .stline[data-key="food"] .sb[data-side="sell"]'); if (!b) return null; b.scrollIntoView({ block: 'center' }); const r = b.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2, b.className]; });
       if (sb22) await fr.click('#sbody .stline[data-key="food"] .sb[data-side="sell"]', { button: 'right', timeout: 6000 }).catch(() => {});   /* the stall's own SELL NOW (its right click, the double tap's same path: stallTap(key, side, true)), as a real click; two taps on a phone are one answer under the swallow */
       let fo22 = null; for (let i = 0; i < 16 && !(fo22 && fo22.found); i++) { await P.waitForTimeout(250); fo22 = await fr.evaluate(() => ({ found: window.__GRINDER_FOUND, sold: window.__GRINDER_SOLD === undefined ? 'no sale' : window.__GRINDER_SOLD, strip: (document.getElementById('stallstrip') || {}).textContent || '' })); }
       await F.evaluate(() => { BohemiaGrinder.data().found_out_pct.value = 15; });
+      ok('D22 (row 787) the hungry town first: its need ' + fed22.was + ', ' + fed22.sales + ' sales into it, nobody asked (' + fed22.askedHungry + '), need now ' + fed22.now, fed22.now === 0 && fed22.askedHungry === 0, JSON.stringify(fed22));
       ok('D22 SELLING IT: a real SELL NOW sells food with his people\'s sausage in it (' + (fo22 && fo22.sold && fo22.sold.n) + ' units); they find out: this town\'s bar ' + (fo22 && fo22.found && fo22.found.before) + ' -> ' + (fo22 && fo22.found && fo22.found.after) + ' (' + (fo22 && fo22.found && fo22.found.act) + '), the strip: "' + String(fo22 && fo22.strip || '').slice(-34) + '"',
-        !!sb22 && !!fo22 && !!fo22.found && fo22.found.act === 'minor_offensive_action' && fo22.found.before - fo22.found.after === 10 && /people/.test(fo22.strip || ''), JSON.stringify({ sb22, fo22 }));
+        !!sb22 && fed22.now === 0 && fed22.askedHungry === 0 && !!fo22 && !!fo22.found && fo22.found.act === 'minor_offensive_action' && fo22.found.before - fo22.found.after === 10 && /people/.test(fo22.strip || ''), JSON.stringify({ sb22, fed22, fo22 }));
       await close15();
       await fr.evaluate(() => { const h = JSON.parse(JSON.stringify(window.__HOME_DESK.home)); h.opens = null; window.postMessage({ type: 'BOHEMIA_HOME', home: h, plan: null }, '*'); }); await P.waitForTimeout(800);
       const m15 = await fr.evaluate(l => { const b = __HOME_BARE_AT(); return { shut: null, real: true, doors: b.doors, keepers: b.keepers, hdoor: (window.__HOME_DOORS || []).indexOf('h' + l) >= 0 }; }, sl15);

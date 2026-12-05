@@ -24,6 +24,8 @@
          words, the four basics are not; the progress reads 4 OF 14 BUILDINGS OPEN (13 from BOSSES 11/29: THE SOIL's FIELDS, 14 from BOSSES TWO 12/4: THE SEED's STORE, rule 497; the words read off the table); P2 PLANTED: the old desk (nothing locked) reads red
      D2  A TAP SAYS HOW: a real tap on the greyed FORGE has the desk's face say the forge's line (THE SMITH), and nothing goes up
          (no forge at his place, no battery, no tape); P3 PLANTED: a forge put up reads red
+     D2b ROW 804 (HOME BASE 8 12/5): THE SMITH found beside his place, the tap on FORGE says where too ('THE SMITH is right next door. On
+         your map.') and his map has a FORGE pin there; THE SMITH hidden: no pin, no where; P planted: a pin for the hidden one reads red
      D3  THE MAP REFUSES IT TOO: the map's own build and pay calls say LOCKED for the forge and the pump
      D4  EARNED: THE SMITH beaten out in the world (his verb, the way a boss hands it), he comes home: the forge is open on the list
          (1 BATTERY), the progress reads 5 OF 14, and a real tap on it puts it up; P4 PLANTED: the forge still greyed reads red
@@ -138,6 +140,22 @@ const deskOk = (desk, locked) => { const L = desk.filter(r => r.locked).map(r =>
     const d2ok = (s, a) => /SMITH/.test(s.line || '') && s.face && a.places.indexOf('forge') < 0 && a.tape === before.tape && a.bats === before.bats;
     ok('D2 A TAP SAYS HOW: a real tap on the greyed FORGE: ' + said.nm + ' says "' + said.line + '"; nothing goes up (' + after.places.length + ' built, tape ' + before.tape + ' -> ' + after.tape + ', batteries ' + before.bats + ' -> ' + after.bats + ')', d2ok(said, after), JSON.stringify({ said, before, after }));
     ok('P3 planted: a forge put up reads red on D2', !d2ok(said, Object.assign({}, after, { places: after.places.concat(['forge']) })));
+    /* D2b ROW 804 (HOME BASE 8 12/5, rule 497(c) 'the map can point to where'): THE SMITH found on his map (the sign read, the state the
+       sign writes) right beside his place; a real tap on the greyed FORGE: the face says how, then where (THE SMITH, next door) and
+       'On your map.', and his map carries a FORGE pin on THE SMITH's block. P planted: THE SMITH still hidden: no pin there, and the
+       line never names where he is (a hidden boss is found by a sign, never by the desk) */
+    const where = async (found) => { const sp = await F.evaluate(found => { const r = BohemiaHomeMap.rec(), S = BohemiaHisMap.state(), at = [r.planted.x + 1, r.planted.y];
+        if (found) S.boss.found['THE SMITH'] = { x: at[0], y: at[1] }; else delete S.boss.found['THE SMITH']; try { BohemiaHisMap.lift(at[0], at[1]); } catch (e) {} return at; }, found);
+      await tapRow('#sbody .act[data-place="forge"]');   /* the desk D2 left open: the same row, tapped again */
+      const s2 = await fr.evaluate(() => { const w = document.querySelector('#sbody .who'); const p = w && w.querySelector('.say p'); return { line: p ? p.textContent : null }; });
+      const pin = await F.evaluate(at => BohemiaHisMap.pins().filter(p => p.x === at[0] && p.y === at[1])[0] || null, sp);
+      await F.evaluate(at => { delete BohemiaHisMap.state().boss.found['THE SMITH']; try { BohemiaHisMap.lift(at[0], at[1]); } catch (e) {} }, sp);
+      return { at: sp, line: s2.line, pin }; };
+    const w1 = await where(true), w0 = await where(false);
+    const d2bOk = (a, b) => /SMITH/.test(a.line || '') && /THE SMITH is right next door\. On your map\./.test(a.line || '') && !!a.pin && a.pin.k === 'word' && a.pin.w === 'FORGE'
+      && !b.pin && !/THE SMITH is /.test(b.line || '');
+    ok('D2b (row 804) THE SMITH found beside his place, a tap on FORGE: "' + w1.line + '"; his map\'s pin there: ' + JSON.stringify(w1.pin) + '; THE SMITH hidden: "' + w0.line + '", pin ' + JSON.stringify(w0.pin), d2bOk(w1, w0), JSON.stringify({ w1, w0 }));
+    ok('P planted: the pin dropped for a hidden SMITH, and a line with no where, each read red on D2b', !d2bOk(w1, Object.assign({}, w0, { pin: { k: 'word', w: 'FORGE' } })) && !d2bOk(Object.assign({}, w1, { line: 'No forge without somebody who knows metal.' }), w0));
     const d3 = await F.evaluate(() => ({ build: BohemiaHomeMap.placeBuild('forge'), pay: BohemiaHomeMap.payGoods('pump') }));
     ok('D3 THE MAP REFUSES IT TOO: the forge ' + JSON.stringify(d3.build.why || d3.build) + ', the pump ' + (d3.pay.locked ? 'locked: "' + d3.pay.how + '"' : JSON.stringify(d3.pay)), d3.build && d3.build.why === 'LOCKED' && d3.pay && d3.pay.locked === true && !!d3.pay.how, JSON.stringify(d3));
     await closeS();

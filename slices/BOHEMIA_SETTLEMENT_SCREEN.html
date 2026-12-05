@@ -2279,7 +2279,7 @@ function buildSheet(body, acts, line){
     var hrow = (S.home && S.home.planted && S.home.builds) ? S.home.builds[e.id] : null;   /* __WHAT_HE_BUILDS__: his place's own costs and gives */
     var short = hrow ? homeShort(hrow) : null, lk = homeLock(e.id);   /* rule 497: not earned yet, shown greyed; a tap says how */
     var row = act(e.name, hrow ? homeCostLine(hrow) : '1 battery  ' + buildDoes(e), function(){
-      if(lk) return openB('build', lk.how);
+      if(lk) return openB('build', homeLockSay(e.id, lk));
       var lot = buildFreeLot(); if(!lot) return openB('build', homeNoRoom());
       if(hrow){ var HM = homeMap(), pg = HM ? HM.payGoods(e.id) : { ok: false };   /* the goods first, out of the company's supplies */
         if(!pg.ok) return openB('build', pg.locked ? pg.how : 'Not enough ' + Object.keys(pg.need || {}).join(' or ') + ' for that. ' + homeNeedLine(pg.need) + '.');   /* rule 497: the map refuses what is not earned */
@@ -2564,7 +2564,7 @@ function homeDrawKit(s, t){ var im = homeKitIm(), P = HKIT.j && HKIT.j.pieces &&
   var b = homeKitBox(t.lot, t.piece), r = P.rect;
   cx.save(); cx.imageSmoothingEnabled = false; cx.globalAlpha = t.done ? 1 : 0.35;
   cx.drawImage(im, r[0], r[1], r[2], r[3], Math.round(view.ox + b[0]*s), Math.round(view.oy + b[1]*s), Math.round((b[2]-b[0])*s), Math.round((b[3]-b[1])*s)); cx.restore(); }
-function homeHM(){ try{ return window.parent && window.parent.BohemiaHomeMap ? window.parent.BohemiaHomeMap : null; }catch(e){ return null; } }
+function homeHM(){ return homeMap(); }   /* one accessor (rule 495(b)): homeMap is the map's own, this name kept for its callers */
 function homeRefresh(){ var HM = homeHM(); if(HM && HM.state){ var st = HM.state(); if(st){ S.home = st; window.__HOME_DESK = { home: S.home, at: Date.now() }; } } try{ homeDoors(); }catch(e){} }
 function homeWords(){ return (S.home && S.home.placeRows && S.home.placeRows.words) || {}; }
 function homeFill(t, o){ return String(t || '').replace(/\{(\w+)\}/g, function(m, k){ var v = o[k] != null ? o[k] : o[k.toLowerCase()]; if(v == null) return m; return k === k.toUpperCase() ? String(v).toUpperCase() : String(v).toLowerCase(); }); }
@@ -2632,7 +2632,7 @@ function homePlaceRows(acts){ var H = S.home, R = H && H.placeRows; if(!R) retur
   Object.keys(R).forEach(function(id){ if(id.charAt(0) === '_' || id === 'words' || R[id].auto) return; var row = R[id], have = (H.places || []).some(function(p){ return p.id === id; });   /* the cork board goes up by itself */
     var sp = homeSupplies(), short = Object.keys(row.cost || {}).some(function(g){ return (sp[g] | 0) < (row.cost[g] | 0); });
     var lk = have ? null : homeLock(id);   /* rule 497 */
-    var b = act(row.name, '', function(){ if(have) return; if(lk) return openB('build', lk.how); var HM = homeHM(); if(!HM) return;
+    var b = act(row.name, '', function(){ if(have) return; if(lk) return openB('build', homeLockSay(id, lk)); var HM = homeHM(); if(!HM) return;
       if(bats() < 1) return openB('build', BUILD_NO.CANNOT_AFFORD || 'Not enough batteries.');
       var r = HM.placeBuild(id); if(!r || !r.ok) return openB('build', r && r.why === 'SHORT' ? homeNeedLine(r.need) + '.' : homeNoRoom());
       P.debit(S.purse, 'electricity', 1, 'build:' + id, S.place.name, buildDay()); shelf(); homeRefresh();
@@ -2645,6 +2645,10 @@ function homePlaceRows(acts){ var H = S.home, R = H && H.placeRows; if(!R) retur
    a building he has not earned is null-open here, its row greyed with how to earn it, a tap has the desk's speaker say the whole line;
    homeEarned is the count of what is open, the progress he sees */
 function homeLock(id){ var L = S.home && S.home.planted && S.home.locks; var k = L && L[id]; return k && !k.open ? k : null; }
+/* ROW 804 (HOME BASE 8 12/5, rule 497(c)): a tap on a locked row says how, then WHERE (the map's own answer, homeEarnWhere: the nearest
+   way in he can meet, who, how far, which way) and pins it on his map with the building's name */
+function homeLockSay(id, lk){ var HM = homeMap(), w = null; try{ w = HM && HM.earnWhere ? HM.earnWhere(id, true) : null; }catch(e){ w = null; }
+  return lk.how + (w && w.line ? ' ' + w.line : ''); }
 function homeEarned(){ var L = S.home && S.home.locks; if(!L) return null; var ids = Object.keys(L), n = ids.filter(function(k){ return L[k].open; }).length;
   var d = document.createElement('div'); d.className = 'hearned'; d.textContent = String(S.home.lockWords || '{n} OF {of} BUILDINGS OPEN').replace('{n}', n).replace('{of}', ids.length);
   d.dataset.n = n; d.dataset.of = ids.length; return d; }

@@ -24091,12 +24091,22 @@ function loopDay(){ return (typeof DAY !== 'undefined' && DAY.day) ? DAY.day : 0
    held finger on a town he has been in (slices/bohemia_his_map.js, under WORLD 19's refill line, townClockLine; rule 433: a detail when he asks):
    '2 JOBS · NEW JOBS IN 1 DAY 4 HRS', '2 JOBS · NEW WORK' (work he has not read since he was there), 'NO JOBS · NEXT IN 2 DAYS'.
    The same deal the phone and the town's board make (BohemiaBoardShelf.pick with the map's places), the towns' one clock. Draft. */
-function townJobsLine(name){
-  try{ var SH = window.BohemiaBoardShelf, TC = window.BohemiaTownClock; if(!SH || !SH.ready() || !SH.clockOf || !TC || !TC.say || !name) return '';
+/* the board's deal for a town, once: the jobs on it now and its clock (townJobsLine says it; HOME BASE 8's townJobsCount counts it) */
+function townJobsPick(name){
+  try{ var SH = window.BohemiaBoardShelf; if(!SH || !SH.ready() || !SH.clockOf || !name) return null;
     var day = T.day | 0, tier = (typeof mapTierOf === 'function' && mapTierOf(name)) || 'camp', tr = [];
     try{ tr = BohemiaLivingMap.traitsFor(LIVING_MAP.traits, name, day).map(function(x){ return x.id; }); }catch(_e){}
     var list = SH.pick({ name: name, tier: tier }, day, { traits: tr, held: (LOOP.held || []).map(function(h){ return h.id; }), done: (LOOP.doneIds || []).slice(), places: SH.mapPlaces ? SH.mapPlaces(day) : null }) || [];
-    var C = SH.clockOf({ name: name, tier: tier }, day, list.length); if(!C) return '';
+    var C = SH.clockOf({ name: name, tier: tier }, day, list.length); if(!C) return null;
+    return { list: list, C: C, day: day };
+  }catch(_e){ return null; }
+}
+/* how many jobs a town's board holds now (0 when it ran out), null when the board is not read yet */
+function townJobsCount(name){ var J = townJobsPick(name); return J ? (J.C.ranOut ? 0 : J.list.length) : null; }
+window.townJobsCount = townJobsCount;
+function townJobsLine(name){
+  try{ var SH = window.BohemiaBoardShelf, TC = window.BohemiaTownClock; if(!TC || !TC.say) return '';
+    var J = townJobsPick(name); if(!J) return ''; var list = J.list, C = J.C, day = J.day;
     if(C.ranOut) return TC.say('map_none', C.next);
     var head = list.length + (list.length === 1 ? ' JOB' : ' JOBS');
     if(SH.news && SH.news(name, day, list.map(function(o){ return o.id; }))) return head + ' \u00b7 ' + TC.say('map_new');
@@ -73215,13 +73225,33 @@ function homeMoveSeats(s){
   var lim = lotIsMine; lotIsMine = function(name){ return homeIsHis(name) && lim.apply(this, arguments); };
 })();
 /* (a) the smart system: what the block he stands on has near it, measured on the map */
+/* the counted marks' lookups, made once per data and per dealt valley (a probe runs for hundreds of blocks when the spots are sought) */
+function homeCounters(){
+  var G = HOME.data && HOME.data.grade, WS = null; try { WS = window.BohemiaWorldStateMap && BohemiaWorldStateMap.state ? BohemiaWorldStateMap.state() : null; } catch (_e) {}
+  if (HOME.cn && HOME.cn.G === G && HOME.cn.ws === WS) return HOME.cn;
+  var set = function(a){ var o = {}; (a || []).forEach(function(k){ o[k] = 1; }); return o; };
+  var one = function(m){ return m && m.count ? { within: m.within | 0, kinds: set(m.kinds), adds: set(m.adds), gone: set(m.gone) } : null; };
+  var NM = []; try { var N0 = window.BohemiaWorldState && BohemiaWorldState.NAMES; if (N0) for (var i in N0) NM[i] = N0[i]; } catch (_e) {}
+  HOME.cn = { G: G, ws: WS, names: NM, scrap: one(G && G.scrap), food: one(G && G.food), kw: set(G && G.water && G.water.kinds), kp: set(G && G.power && G.power.kinds), kr: set(G && G.road && G.road.kinds) };
+  HOME.cn.on = !!(HOME.cn.scrap || HOME.cn.food); HOME.cn.reach = Math.max(HOME.cn.scrap ? HOME.cn.scrap.within : 0, HOME.cn.food ? HOME.cn.food.within : 0);
+  return HOME.cn;
+}
 function homeProbe(x, y){
   var D = HOME.data; if (!D || !om) return null;
-  var G = D.grade, R = Math.max(G.water.near[2], G.power.near[2], G.road.near[2]) + 1, near = { water: null, power: null, road: null, danger: null };
+  var G = D.grade, R = Math.max(G.water.near[2], G.power.near[2], G.road.near[2]) + 1, near = { water: null, power: null, road: null, danger: null, scrap: 0, food: 0 };
   var t = om.at(x, y); if (!t) return null;
+  /* PLAN A2 (HOME BASE 8 12/5): scrap and food COUNTED within their reach, on the valley as this game dealt it (WORLD 7's scars:
+     a looted block is picked clean, a burned field gives nothing, a tower the money walked away from is steel) */
+  var CN = homeCounters(), WS = CN.ws, wsN = WS ? WS.n : 0, ce = WS ? WS.cell : null, NM = CN.names, KW = CN.kw, KP = CN.kp, KR = CN.kr;
   for (var dy = -R; dy <= R; dy++) for (var dx = -R; dx <= R; dx++) {
     var c = om.at(x + dx, y + dy); if (!c) continue; var d = Math.max(Math.abs(dx), Math.abs(dy)), k = c.district;
-    ['water', 'power', 'road'].forEach(function(w){ if (G[w].kinds.indexOf(k) >= 0 && (near[w] == null || d < near[w])) near[w] = d; }); }
+    if (KW[k] && (near.water == null || d < near.water)) near.water = d;
+    if (KP[k] && (near.power == null || d < near.power)) near.power = d;
+    if (KR[k] && (near.road == null || d < near.road)) near.road = d;
+    if (!CN.on || d > CN.reach) continue;
+    var bx = x + dx, by = y + dy, st = (ce && bx >= 0 && by >= 0 && bx < wsN && by < wsN) ? NM[ce[by * wsN + bx]] : null;
+    if (CN.scrap && d <= CN.scrap.within && ((CN.scrap.kinds[k] || (st && CN.scrap.adds[st])) && !(st && CN.scrap.gone[st]))) near.scrap++;
+    if (CN.food && d <= CN.food.within && CN.food.kinds[k] && !(st && CN.food.gone[st])) near.food++; }
   var m = homeMine(), town = false, nt = null;
   try { var bs = ctBases() || {}; for (var n in bs) { var b = bs[n]; if (!b || n === m) continue;
     var dd = Math.max(Math.abs((b.x | 0) - x), Math.abs((b.y | 0) - y)); if (near.danger == null || dd < near.danger) near.danger = dd; if (!nt || dd < nt.d) nt = { name: n, d: dd };
@@ -73233,6 +73263,52 @@ function homeProbe(x, y){
     for (var q in f) { var a = f[q]; if (a && isFinite(a.x) && Math.max(Math.abs(a.x - x), Math.abs(a.y - y)) <= 1) boss = true; } } catch (_e) {}
   var crew = null; try { var tf = turfAt(x, y); crew = tf && tf.faction ? String(tf.faction) : null; } catch (_e) {}
   return { district: t.district, near: near, town: town, boss: boss, nearest: nt, crew: crew };   /* plan A2 (HOME BASE 6 12/1): the nearest town and how far, whose streets */
+}
+/* PLAN A2 (HOME BASE 8 12/5): the jobs on a town's board, the board's own deal (townJobsCount), told only once he has been in that town
+   (his map's visited book, WORLD 19): Battle Brothers reads a town's contracts on its board, never from across the map. null: not known */
+function homeTownJobs(name){
+  if (!name) return null;
+  try { var HM = window.BohemiaHisMap; if (!HM || !HM.visitedAt || !HM.visitedAt(0, 0, String(name))) return null; } catch (_e) { return null; }
+  try { return typeof townJobsCount === 'function' ? townJobsCount(String(name)) : null; } catch (_e) { return null; }
+}
+/* ROW 804 (EYES 2 11/29; rule 497(c) 'the map can point to where'): a locked building names a man and no place. homeEarnWhere(id, pin)
+   says WHERE the nearest of its ways in can be met, from what he and the map already know, said the way Battle Brothers' tavern
+   tells it (who, how far, which way), and with pin his map gets a pin with the building's name there (his own map's 'word' pin, the
+   Valheim map: he can lift it). The ways, nearest first: a boss he has FOUND (his map's sign read; never one still hidden: the place is
+   found by a sign, rule 243), the sign about him if it is up, a follower in a town's hall this week (or where he met him), a visited
+   town whose board has that kind of work now. Nothing known: the line says so. Words home_base.json flow.where, draft. */
+function homeEarnWhere(id, pin){
+  var D = HOME.data, U = D && D.unlocks && D.unlocks[id], r = homeRec(); if (!U || !U.by || !r || !r.planted) return null;
+  var W = (D.flow && D.flow.where) || {}, px = r.planted.x, py = r.planted.y, best = null;
+  var take = function(at, kind, vars){ if (!at || !isFinite(at[0]) || !isFinite(at[1])) return; var d = Math.max(Math.abs(at[0] - px), Math.abs(at[1] - py));
+    if (!best || d < best.d) best = { at: [at[0] | 0, at[1] | 0], d: d, kind: kind, vars: vars }; };
+  var HS = null; try { HS = window.BohemiaHisMap && BohemiaHisMap.state ? BohemiaHisMap.state() : null; } catch (_e) {}
+  var bs = {}; try { bs = ctBases() || {}; } catch (_e) {}
+  var week = 0; try { week = Math.floor((DAY.day | 0) / 7); } catch (_e) {}
+  (U.by || []).forEach(function(w){ try {
+    if (w.kind === 'boss') { var BD = window.BohemiaBosses && BohemiaBosses.data ? BohemiaBosses.data() : null, row = null;
+      (BD && BD.bosses || []).forEach(function(b){ if (b && b.verb && b.verb.id === w.verb) row = b; }); if (!row || !HS || !HS.boss) return;
+      if (HS.boss.fallen && HS.boss.fallen[row.n]) return;
+      var f = HS.boss.found && HS.boss.found[row.n]; if (f) return take([f.x, f.y], 'boss', { who: row.n });
+      var sg = HS.boss.sign; if (sg && sg.n === row.n) take([sg.x, sg.y], 'sign', { who: row.n }); }
+    else if (w.kind === 'hired') { var C = window.BohemiaCamp; if (!C || !C.row || (C.has && C.has(w.who))) return; var fr = C.row(w.who), nm = fr && fr.name ? String(fr.name).split(' ')[0] : w.who;
+      var met = null; try { met = C.state().met && C.state().met[w.who]; } catch (_e) {}
+      if (met && bs[met]) return take([bs[met].x, bs[met].y], 'met', { who: nm, town: String(met).toUpperCase() });
+      for (var n in bs) { if (n === homeMine() || !bs[n]) continue; try { if (C.inTown(n, week).indexOf(w.who) >= 0) take([bs[n].x, bs[n].y], 'hired', { who: nm, town: String(n).toUpperCase() }); } catch (_e) {} } }
+    else if (w.kind === 'job') { var JK = window.BohemiaJobKinds;
+      for (var t in bs) { if (t === homeMine() || !bs[t] || !(HS && HS.visited && HS.visited[t])) continue; var J = townJobsPick(t); if (!J || J.C.ranOut) continue;
+        if (J.list.some(function(o){ try { return JK.kindOf(o) === w.plays; } catch (_e) { return false; } })) take([bs[t].x, bs[t].y], 'job', { town: String(t).toUpperCase() }); } }
+  } catch (_e) {} });
+  if (!best) return { line: W.none || "Nobody's said where yet. Ask on the road.", at: null, kind: null };
+  var a = Math.atan2(best.at[1] - py, best.at[0] - px), i = ((Math.round(a / (Math.PI / 4)) % 8) + 8) % 8;
+  var v = Object.assign({ d: best.d, dir: String(HOME_DIRS[i]).toLowerCase() }, best.vars);
+  var line = String(best.d <= 1 ? (W[best.kind + '_near'] || W[best.kind] || '') : (W[best.kind] || '')).replace(/\{(\w+)\}/g, function(m, k){ return v[k] != null ? String(v[k]) : ''; });
+  var word = null; try { word = ((window.BohemiaLotBuild && BohemiaLotBuild.markerOf(id)) || {}).name || ((D.places || {})[id] || {}).name || id; } catch (_e) { word = id; }
+  word = String(word).toUpperCase().replace(/[^A-Z0-9 '!?.-]/g, '').slice(0, 14);
+  var pinned = false; if (pin) { try { pinned = !!(window.BohemiaHisMap && BohemiaHisMap.drop(best.at[0], best.at[1], 'word', word)); } catch (_e) {} }
+  if (pinned) line += ' ' + (W.pinned || 'On your map.');
+  window.__HOME_EARN_WHERE = { id: id, at: best.at, kind: best.kind, d: best.d, line: line, pinned: pinned, word: word };
+  return { line: line, at: best.at, kind: best.kind, d: best.d, pinned: pinned, word: word };
 }
 var HOME_DIRS = ['EAST', 'SOUTH-EAST', 'SOUTH', 'SOUTH-WEST', 'WEST', 'NORTH-WEST', 'NORTH', 'NORTH-EAST'];
 /* the phone's band: PLANT is offered on the map, unplanted, from the data's first day, never in a town, a fight or camp */
@@ -73273,11 +73349,15 @@ function homeState(){
   var r = homeRec(), D = HOME.data; if (!r || !D) return null;
   try { homeUnclash(r); } catch (_e) {}
   var here = null, better = null, x = 0, y = 0; try { x = city.x | 0; y = city.y | 0; } catch (_e) {}
-  if (!r.planted) { var hk = x + ',' + y;   /* measured once per block he stands on, not per frame */
-    if (!HOME.here || HOME.here.k !== hk || HOME.here.seek) { var ch = homeChoose(x, y), hg = ch ? ch.g : null;   /* row 549: the block he stands on or the one beside it */
+  if (!r.planted) { var hk = x + ',' + y, walking = false;   /* measured once per block he stands on, not per frame */
+    /* HOME BASE 8 (12/5, WORLD TWENTY-THREE's measure, records/BOHEMIA_WORLD_TWENTY_THREE_TRAVEL_FRAMES_12_4_26.md): the search for
+       better ground ran on EVERY block he walked through (625 probes a step, 0.26 to 0.61 s of every 6 s of travel on the slowed
+       phone); like the marks ('while he looks, not while he walks') it waits until he stops: the block he stops on is measured once */
+    try { walking = !!TRAVEL; } catch (_e) {}
+    if (!walking && (!HOME.here || HOME.here.k !== hk || HOME.here.seek)) { var ch = homeChoose(x, y), hg = ch ? ch.g : null;   /* row 549: the block he stands on or the one beside it */
       HOME.here = { k: hk, here: ch ? { x: ch.x, y: ch.y, g: hg, side: ch.side } : { x: x, y: y, g: null }, better: (hg && (!hg.ok || hg.score < 9)) ? homeBetter(x, y) : null };
       HOME.here.seek = !HOME.here.better && !!HOME.far && HOME.far.k === hk && !HOME.far.done; }   /* row 793: the search further out goes on a slice a look */
-    here = HOME.here.here; better = HOME.here.better; }
+    if (HOME.here) { here = HOME.here.here; better = HOME.here.better; } }   /* walking: what the last block he stood on gave, until he stops */
   try { homeSeeBuilt(); } catch (_e) {}
   r.lastAct = homeAct(); r.lastDay = homeDay();
   var B = homeBillNow(), standing = homeStanding(), actNow = homeAct(), dayNow = homeDay();
@@ -73710,7 +73790,7 @@ function homeGoIn(){ var r = homeRec(); if (!r || !r.planted) return false; try 
    cue to the screen that draws the plots (it owns them); nothing is drawn here */
 function homeCue(what, still){ var o = { what: String(what || ''), t: Math.round(performance.now()), sent: false }; HOME.cues = (HOME.cues || []).concat([o]).slice(-6);   /* read hook: BohemiaHomeMap.cues() */
   try { if (!homeFlowFacts().inside) { o.why = 'not inside'; return false; } LOOP.frame.contentWindow.postMessage({ type: 'BOHEMIA_HOME_CUE', what: o.what, still: !!still }, '*'); o.sent = true; return true; } catch (_e) { o.why = String(_e && _e.message || _e).slice(0, 80); return false; } }
-window.BohemiaHomeMap = { placeBuild: homePlaceBuild, press: homePress, watch: homeWatch, train: homeTrain, trainedAll: homeTrainedAll, give: homeGive, bossGifts: homeBossGifts, state: homeState, plant: homePlant, rawSeat: homeRawSeat, plantAt: homePlantAt, payGoods: homePayGoods, morning: homeMorning, workers: homeWorkers, choose: homeChoose, rename: homeRename, go: homeGo, probe: homeProbe, offer: homeOffer, billNight: homeBillNight, rec: homeRec, label: homeLabel, grind: homeGrind, grinder: homeGrinderNow, grinderState: function(){ return grindReady() ? grindSt() : null; }, grinderShows: grindShows, grinderFight: grindFightHome,
+window.BohemiaHomeMap = { townJobs: homeTownJobs, earnWhere: homeEarnWhere, placeBuild: homePlaceBuild, press: homePress, watch: homeWatch, train: homeTrain, trainedAll: homeTrainedAll, give: homeGive, bossGifts: homeBossGifts, state: homeState, plant: homePlant, rawSeat: homeRawSeat, plantAt: homePlantAt, payGoods: homePayGoods, morning: homeMorning, workers: homeWorkers, choose: homeChoose, rename: homeRename, go: homeGo, probe: homeProbe, offer: homeOffer, billNight: homeBillNight, rec: homeRec, label: homeLabel, grind: homeGrind, grinder: homeGrinderNow, grinderState: function(){ return grindReady() ? grindSt() : null; }, grinderShows: grindShows, grinderFight: grindFightHome,
   setLook: homeSetLook, lookOff: function(v){ HOME.lookOff = !!v; return HOME.lookOff; }, flowFacts: homeFlowFacts, goIn: homeGoIn, cue: homeCue, cues: function(){ return (HOME.cues || []).slice(); }, spots: homeSpots, screenOf: homeScreenOf, locks: homeLocks, lockFacts: homeLockFacts };   /* __THE_GRINDER__ (HOME BASE 3): grind, grinder (what the pile makes now), grinderState for gates; __HIS_PLACE_HIS_WAY__ (HOME BASE 5): setLook, and lookOff for the gate's planted legs only */
 /* ==== /__HOME_BASE__ ==== */
 </script>

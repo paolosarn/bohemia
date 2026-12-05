@@ -2,7 +2,7 @@
   "_about": "HOME BASE (rule 437(b), rule 347, rule 343; ask lines 356 and 522): YOUR settlement, the one you plant. Read by engine/bohemia_home.js, which the map (slices/BOHEMIA_CITY_WORLD.html __HOME_BASE__) and the town screen read. A modder's file: every word is draft:true (WORDS overwrites), every number is a default HOME BASE set and TUNING owns (rule 38g: no felt number outside the table; this file is the table's row until TUNING folds it in). Realism first: a real settlement lives or dies by WATER, a ROAD, POWER and how near the raiders roam (the coordinator's 11/3 defaults, records/BOHEMIA_PAOLO_THE_SETTLEMENT_YOU_PLANT_11_3_26.md).",
   "draft": true,
   "grade": {
-    "_about": "THE SMART SYSTEM (his 'maybe it'll be a smart system'): every block he stands on is graded on four marks, 0 to 3, by how near the nearest block of each kind is (within near[0] blocks a 3, within near[1] a 2, within near[2] a 1, else 0). DANGER reads the other way: 3 is a rival's home or a crew right on top of you. A block is a map cell (om.at), about a quarter mile.",
+    "_about": "THE SMART SYSTEM (his 'maybe it'll be a smart system'): every block he stands on is graded on six marks (four from 11/3, SCRAP and FOOD from 12/5, plan A2), 0 to 3, by how near the nearest block of each kind is (within near[0] blocks a 3, within near[1] a 2, within near[2] a 1, else 0). DANGER reads the other way: 3 is a rival's home or a crew right on top of you. A block is a map cell (om.at), about a quarter mile.",
     "water": {
       "kinds": [
         "water",
@@ -54,6 +54,55 @@
       ],
       "word": "DANGER",
       "_about": "the nearest other faction's home base or roaming crew"
+    },
+    "scrap": {
+      "kinds": [
+        "industrial",
+        "warehouse",
+        "storage",
+        "railyard",
+        "boneyard",
+        "landfill",
+        "truckstop",
+        "hardware",
+        "fueldepot",
+        "robofactory",
+        "speedway",
+        "airport"
+      ],
+      "adds": [
+        "unfinished"
+      ],
+      "gone": [
+        "looted"
+      ],
+      "within": 4,
+      "count": [
+        1,
+        3,
+        6
+      ],
+      "word": "SCRAP",
+      "_about": "plan A2 (HOME BASE 8 12/5): how much there is to pick near a spot, counted, not guessed: the blocks within 'within' (the map's own cells, a quarter mile each) whose kind holds metal, parts and wire, plus any tower the money walked away from (the valley's 'unfinished' scar: the frame and the rebar stand), minus every block the valley's 'looted' scar has already stripped; 'count' is how many such blocks make one, two or three pips. Real salvage follows industry and freight (yards, depots, the boneyard), and a looted strip gives the next man little"
+    },
+    "food": {
+      "kinds": [
+        "farm",
+        "granary",
+        "reclaim",
+        "springs"
+      ],
+      "gone": [
+        "burned"
+      ],
+      "within": 4,
+      "count": [
+        1,
+        2,
+        4
+      ],
+      "word": "FOOD",
+      "_about": "plan A2 (HOME BASE 8 12/5): how much food grows or is kept near a spot, counted the same way: farm blocks, the granary, the reclaimed wash and the springs within 'within', minus any the valley's 'burned' scar took (a burned field gives nothing this year). Food is scarcer than scrap in the desert, so fewer blocks make the pips"
     },
     "never_on": [
       "mountain",
@@ -505,12 +554,13 @@
       "pick": "That one. {gives}",
       "spot": "{gives}"
     },
-    "gives": { "water": "water", "road": "a road", "power": "power", "little": "not much", "raiders": "Raiders near.", "quiet": "Quiet." },
+    "gives": { "water": "water", "road": "a road", "power": "power", "food": "food", "scrap": "scrap", "little": "not much", "raiders": "Raiders near.", "quiet": "Quiet." },
     "why": { "far": "Nothing good near.", "on_road": "This is the road.", "on_water": "This is the water.", "on_wash": "A wash. It floods.", "on_rock": "Bare rock.", "walled": "Somebody's walls.", "dump": "The dump.", "town": "Somebody lives here.", "boss": "Somebody's place.", "water": "No water near.", "road": "No road in.", "ground": "Nothing here.", "nothing": "Nothing here." },
     "buttons": { "look": "LOOK FOR GROUND", "later": "LATER", "pill": "YOUR PLACE", "plant": "PLANT HERE", "walk": "WALK THERE", "close": "CLOSE", "no": "NOT YET", "in": "GO IN", "home": "YOUR PLACE" },
-    "marks": { "water": "WATER", "power": "POWER", "road": "ROAD", "safe": "SAFE" },
+    "marks": { "water": "WATER", "power": "POWER", "road": "ROAD", "safe": "SAFE", "scrap": "SCRAP", "food": "FOOD" },
     "first_desk": { "_about": "plan G (HOME BASE 7 12/4): until his first build is booked, the desk opened on a lot shows THREE, these, the ones open (engine firstDesk fills from the cheapest open if a modder shuts one), and MORE for the whole desk; after a build is bought the sheet steps aside so he sees the lot taped off; words draft", "show": ["garden", "tank", "wall"], "line": "Food, water, a wall. Start there.", "more": "MORE", "more_sub": "{n} MORE" },
-    "facts": { "town": "{town} {d} BLOCKS", "next": "{town} NEXT DOOR", "no_town": "NO TOWN NEAR", "crew": "HELD BY {crew}", "nobody": "NOBODY HOLDS IT", "_about": "plan A2 (HOME BASE 6 12/1): under the four marks, the nearest town and how far (its board and its market) and whose streets, in their colour; words draft" }
+    "where": { "_about": "row 804 (HOME BASE 8 12/5, rule 497(c) 'the map can point to where'): said after a locked building's how line, the nearest way in he can meet, the way Battle Brothers' tavern tells it (who, how far, which way), from what he and the map already know (a boss only once found, never a hidden one); 'pinned' is said when his map got a pin there with the building's name; words draft", "boss": "{who} is {d} blocks {dir}.", "boss_near": "{who} is right next door.", "sign": "A sign about {who}, {d} blocks {dir}.", "hired": "{who} is in {town}'s hall this week, {d} blocks {dir}.", "met": "{who} is at {town}, {d} blocks {dir}.", "job": "{town}'s board has that work, {d} blocks {dir}.", "pinned": "On your map.", "none": "Nobody's said where yet. Ask on the road." },
+    "facts": { "town": "{town} {d} BLOCKS", "next": "{town} NEXT DOOR", "no_town": "NO TOWN NEAR", "crew": "HELD BY {crew}", "nobody": "NOBODY HOLDS IT", "jobs": "{n} JOBS", "job": "1 JOB", "no_jobs": "NO JOBS", "_about": "plan A2 (HOME BASE 6 12/1): under the marks, the nearest town and how far (its board and its market) and whose streets, in their colour; HOME BASE 8 12/5: and how many jobs that town's board holds, once he has been in it (Battle Brothers: a town's contracts are read on its board, never from far off); words draft" }
   },
   "unlocks": {
     "_about": "HIS PLACE GROWS BY WHAT HE DOES (HOME BASE 6 11/28, VAMILY rule 497; research records/BOHEMIA_HOME_BASE_EARNED_BUILDINGS_11_28_26.md). A FEW BASICS AT THE START: what a crew can put up on bare ground with what it carries ('start': true). EVERYTHING ELSE IS EARNED by what he does in the world, any one of its 'by' ways: 'boss' (that boss beaten: BohemiaBosses' own verbs, the thing the man ran), 'lives_there' (people living at his place; 'why': 'let go' a man of his company he let go), 'clout' (his name known: BohemiaRenown, Battle Brothers' renown), 'job' (a job of that kind done: the deed's 'plays', fed by JOBS 2), 'hired' (that follower joined the camp: retinue.json's id, the person who would run it, Battle Brothers' retinue), 'found' (a material brought home, 'what' and 'n': the engine reads it, nothing hands one yet: SCAVENGE's finds are the six counts; the solar's panels and the roof's sheet metal are ECONOMY FIVE's, records/target/bb/home_worth.json, which prices these buildings and whose ways are folded in here: THE CISTERN's pump, the patrol's lookout). This is the one table of the ways in; home_worth.json keeps the cost and the give. 'how' is the one line his best man says on the BUILD list; 'short' is what the greyed row says. A modder's table; words draft:true.",

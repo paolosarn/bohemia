@@ -10835,6 +10835,11 @@ GATES = [
      "like a town's picture, 12 of 12 plot middles on the glass under nothing, P1 planted (the old 551 px fit); L2 a real tap on a plot: BUILD along the "
      "bottom at most 70 percent of the glass, the footage above it the glass's width with the plot in it, nothing scrolls, every row 44 px, P2 planted "
      "(the old 12 px beside a 237 px sheet); upright L3 as it was (the footage whole, the desk stacked), P3 planted. About 40 s sideways, 30 s upright", True),
+    ('THE TURF DRAFT IS THE SAME', ['node', 'gates/turf_draft_is_the_same_gate.js'],
+     "HOME BASE 8 gate, 12/5, ask row 794, VAMILY rules 480(c), 495(a), 512: the second PLANT HERE froze the phone 857 to 897 ms at 4x and 432 ms of it was "
+     "engine/bohemia_towns.js turf()'s draft scanning every block for every faction for every pick; the draft now keeps each faction's frontier. T1 on 8 "
+     "valleys and seat sets every block's owner is the plain rule's (the old scan, written out in the gate as the ruler); T2 under a third of its time; P1 planted: "
+     "one owner swapped reads red. About 2 s", True),
     ('HIS PLACE IS EARNED', ['node', 'gates/his_place_is_earned_gate.js'],
      "HOME BASE 6 gate, 11/28, VAMILY rule 497 (PAOLO 11/28: 'How are buildings in my settlement unlocked... I definitely don't want it [where] you just have all "
      "buildings unlocked at the very start of the game'): DATA E1 the unlock table (records/target/bb/home_base.json unlocks): the start exactly garden, wall, tank, "
@@ -10842,7 +10847,8 @@ GATES = [
      "a job kind the board plays; P0 planted; E2 the engine (engine/bohemia_home.js locks): nothing done opens the four, each way opens its building; P1 planted: "
      "the old all-open table. ON THE DEMO upright and sideways, a new game: D0 the map opens the four; D1 a real tap on a middle plot: the eight not earned greyed "
      "(darkened, the way in bright gold), 4 OF 12 BUILDINGS OPEN, P2 planted; D2 a real tap on the greyed FORGE: the desk's face says how, nothing goes up, P3 "
-     "planted; D3 the map's build and pay say LOCKED; D4 THE SMITH beaten: the forge open, 5 OF 12, a real tap puts it up, P4 planted; D5 no page error. "
+     "planted; D3 the map's build and pay say LOCKED; D4 THE SMITH beaten: the forge open, 5 OF 12, a real tap puts it up, P4 planted; D5 no page error. HOME BASE 8 12/5 (row 804, rule 497(c)): D2b THE SMITH "
+     "found beside his place, the tap on FORGE says where too ('right next door. On your map.') and his map gets a FORGE pin there; hidden, no pin, no where. "
      "About 35 s a way; --data a second", True),
     ('YOUR PLACE IS EASY', ['node', 'gates/your_place_is_easy_gate.js'],
      "HOME BASE 6 gate, 11/27, VAMILY rule 492(a)(c), plan C and B (PAOLO 11/27: 'the settlement stuff on my phone was so freaking confusing... I thought it'd be "
@@ -10856,7 +10862,7 @@ GATES = [
      "A1 engine spots (plantable only, best first, never two within two blocks, six at most), P3 planted; A2 what a spot gives in words; A3 the marks on the map, "
      "each on its own block (CBcellAt's flat answer), a thumb each, apart, his pick with his face and BETTER's block, P4 planted; A4 a tap on a mark says what it "
      "gives, on his pick 'That one.', WALK THERE. PLAN H (11/28d): H1 engine the way back; H2 at his door nothing, walked away one YOUR PLACE "
-     "button (44 px, no face, no words), a tap walks him home and opens it, nothing said again inside. About 3 minutes a way; --engine a second", True),
+     "button (44 px, no face, no words), a tap walks him home and opens it, nothing said again inside. About 3 minutes a way; --engine a second HOME BASE 8 12/5 (plan A2's rest): A2b scrap and food counted in the engine, Y4e on the demo the panel's SCRAP and FOOD are the map's own count and the nearest town's jobs show once he has been in it, P planted.", True),
     ('ONE CAMERA, AND IT BUILDS', ['node', 'gates/one_camera_it_builds_gate.js'],
      "ARMORY 3 in HOME BASE's code, 11/28, ask row 788 (PAOLO 11/28: 'one camera angle from that angle from now on... I clicked, but I couldn't build anything... "
      "the plots aren't even on the correct part of the land'): DATA G1 every plot's ground in every camera and shape is the plot through that camera's lens "

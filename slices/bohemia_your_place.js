@@ -50,14 +50,14 @@
       + '#yourplace .who{align-self:flex-start;font-family:"BohemiaCasing",ui-sans-serif,sans-serif;font-size:10px;letter-spacing:2px;line-height:1;padding:4px 6px 5px;color:#120c06;background:#c8ab63;' + kit('tin_amber', .5) + '}'
       + '#yourplace .line{font-size:20px;line-height:22px;padding:6px 8px 7px;min-height:22px;background:#e8dcc0;' + kit('receipt', 1) + ink + '}'
       + '#yourplace .line i{font-style:normal;visibility:hidden}#yourplace .line i.on{visibility:visible}'
-      + '#yourplace .marks{display:flex;gap:6px;justify-content:space-between}'
-      + '#yourplace .mk{flex:1 1 0;display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 2px 5px;background:#26281f;color:#e7dcc6;' + kit('tin_dark', .5) + '}'
+      + '#yourplace .marks{display:flex;flex-wrap:wrap;gap:6px;justify-content:space-between}'
+      + '#yourplace .mk{flex:1 1 40px;min-width:40px;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 2px 5px;background:#26281f;color:#e7dcc6;' + kit('tin_dark', .5) + '}'
       + '#yourplace .mk svg{width:20px;height:20px;display:block}'
       + '#yourplace .mk b{font-family:"BohemiaCasing",ui-sans-serif,sans-serif;font-weight:400;font-size:10px;letter-spacing:1px;line-height:1}'
       + '#yourplace .mk s{display:flex;gap:2px;text-decoration:none}#yourplace .mk s u{display:block;width:8px;height:8px;background:#3d3a2e;box-shadow:inset 0 0 0 1px #0e0a05}'
       + '#yourplace .mk s u.f{background:#e6c475}#yourplace .mk.low s u.f{background:#c0533a}'
       + '#yourplace .facts{display:flex;gap:6px}#yourplace .facts span{flex:1 1 0;min-width:0;display:flex;align-items:center;gap:5px;padding:4px 6px 5px;background:#26281f;color:#e7dcc6;font-family:"BohemiaCasing",ui-sans-serif,sans-serif;font-size:11px;letter-spacing:1px;line-height:1.15;' + kit('tin_dark', .5) + '}'
-      + '#yourplace .facts b{font-weight:400;color:#e6c475;font-size:13px;line-height:1}#yourplace .facts i{flex:0 0 auto;width:10px;height:10px;box-shadow:inset 0 0 0 1px #0e0a05}'   /* plan A2 */
+      + '#yourplace .facts .tx{min-width:0;flex:1 1 auto}#yourplace .facts em{display:block;font-style:normal;color:#e6c475;white-space:nowrap}#yourplace .facts b{font-weight:400;color:#e6c475;font-size:13px;line-height:1}#yourplace .facts i{flex:0 0 auto;width:10px;height:10px;box-shadow:inset 0 0 0 1px #0e0a05}'   /* plan A2 */
       + '#yourplace .btns{display:flex;gap:8px}'
       + '#yourplace button{flex:0 0 auto;min-height:48px;min-width:48px;box-sizing:border-box;border:0;margin:0;padding:6px 12px;cursor:pointer;white-space:nowrap;'
       + 'font-family:"BohemiaCasing",ui-sans-serif,sans-serif;font-size:20px;letter-spacing:1px;line-height:1;color:#1f1710;background:#b9b39c;' + kit('tin', 1) + 'text-shadow:none}'
@@ -81,11 +81,15 @@
     water: '<svg viewBox="0 0 20 20"><path d="M10 2 5 10a5 5 0 0 0 10 0z" fill="#7fb6c9" stroke="#0e0a05"/></svg>',
     power: '<svg viewBox="0 0 20 20"><path d="M11 1 4 11h5l-1 8 8-11h-5z" fill="#e6c475" stroke="#0e0a05"/></svg>',
     road: '<svg viewBox="0 0 20 20"><path d="M6 1 2 19M14 1l4 18" stroke="#b9b39c" stroke-width="2"/><path d="M10 2v3m0 4v3m0 4v3" stroke="#e6c475" stroke-width="2"/></svg>',
-    safe: '<svg viewBox="0 0 20 20"><path d="M10 1 3 4v6c0 5 7 9 7 9s7-4 7-9V4z" fill="#9fb0c4" stroke="#0e0a05"/></svg>'
+    safe: '<svg viewBox="0 0 20 20"><path d="M10 1 3 4v6c0 5 7 9 7 9s7-4 7-9V4z" fill="#9fb0c4" stroke="#0e0a05"/></svg>',
+    /* plan A2 (HOME BASE 8 12/5): a bent girder and a bolt; a can of beans */
+    scrap: '<svg viewBox="0 0 20 20"><path d="M2 15 9 4h3l-6 11zM9 13l8-3v3l-8 3z" fill="#9a8f7a" stroke="#0e0a05"/><circle cx="15" cy="5" r="2.5" fill="#c0533a" stroke="#0e0a05"/></svg>',
+    food: '<svg viewBox="0 0 20 20"><path d="M5 5h10v12H5z" fill="#b9b39c" stroke="#0e0a05"/><path d="M5 8h10v5H5z" fill="#c0533a" stroke="#0e0a05"/><ellipse cx="10" cy="5" rx="5" ry="1.6" fill="#d8d2bf" stroke="#0e0a05"/></svg>'
   };
   function marks(g, words) {
-    var v = { water: g.water | 0, power: g.power | 0, road: g.road | 0, safe: Math.max(0, 3 - (g.danger | 0)) }, row = el('div', 'marks');
-    ['water', 'power', 'road', 'safe'].forEach(function (k) {
+    var v = { water: g.water | 0, power: g.power | 0, road: g.road | 0, safe: Math.max(0, 3 - (g.danger | 0)), scrap: g.scrap | 0, food: g.food | 0 }, row = el('div', 'marks');
+    ['water', 'power', 'road', 'safe', 'scrap', 'food'].forEach(function (k) {
+      if ((k === 'scrap' || k === 'food') && g[k] == null) return;   /* a grade without the counted marks (an old mod's data): four */
       var m = el('div', 'mk' + (v[k] <= 1 ? ' low' : '')), pips = el('s'); m.dataset.mk = k; m.dataset.n = v[k];
       m.innerHTML = ICON[k]; m.appendChild(el('b', null, (words && words[k]) || k.toUpperCase()));
       for (var i = 0; i < 3; i++) pips.appendChild(el('u', i < v[k] ? 'f' : null)); m.appendChild(pips); row.appendChild(m); });
@@ -244,7 +248,12 @@
   function spotFacts(g, W) {
     var f = el('div', 'facts'), t = el('span', 'ft'), c = el('span', 'fc'), sq = el('i');
     var near = g.town && g.town.d <= 1;
-    t.appendChild(el('b', null, '\u2302')); t.appendChild(document.createTextNode(g.town ? String(near ? (W.next || '{town} NEXT DOOR') : (W.town || '{town} {d} BLOCKS')).replace('{town}', String(g.town.name).toUpperCase()).replace('{d}', g.town.d) : (W.no_town || 'NO TOWN NEAR')));
+    var tx = el('div', 'tx', g.town ? String(near ? (W.next || '{town} NEXT DOOR') : (W.town || '{town} {d} BLOCKS')).replace('{town}', String(g.town.name).toUpperCase()).replace('{d}', g.town.d) : (W.no_town || 'NO TOWN NEAR'));
+    t.appendChild(el('b', null, '\u2302')); t.appendChild(tx);
+    /* HOME BASE 8 (12/5): and its board's jobs on the line under it, once he has been in that town (the map's own deal; never read from far off) */
+    var jobs = null; try { jobs = g.town && window.BohemiaHomeMap && BohemiaHomeMap.townJobs ? BohemiaHomeMap.townJobs(g.town.name) : null; } catch (e) {}
+    if (jobs != null) tx.appendChild(el('em', null, jobs === 0 ? (W.no_jobs || 'NO JOBS') : jobs === 1 ? (W.job || '1 JOB') : String(W.jobs || '{n} JOBS').replace('{n}', jobs)));
+    t.dataset.jobs = jobs == null ? '' : jobs;
     var hex = null; try { var FC = window.BOHEMIA_FACTION_COLOURS && BOHEMIA_FACTION_COLOURS.factions; hex = g.crew && FC && FC[g.crew] ? FC[g.crew].hex : null; } catch (e) {}
     sq.style.background = hex || '#3d3a2e'; c.appendChild(sq);
     c.appendChild(document.createTextNode(g.crew ? String(W.crew || 'HELD BY {crew}').replace('{crew}', String(g.crew).toUpperCase()) : (W.nobody || 'NOBODY HOLDS IT')));
@@ -265,7 +274,7 @@
     var other = someoneElse(); if (other) { hide(other); return out(st); }
     var man = who(); if (!man && !isPill(st)) { hide('no face'); return out(st); }
     S.who = man; S.hidden = '';
-    var g = (S.picked && S.picked.g) || (c.here && c.here.g), sig = JSON.stringify([st.id, st.line, st.buttons.map(function (b) { return b.id; }), man && man.look, g && [g.water, g.power, g.road, g.danger, g.town && g.town.name, g.town && g.town.d, g.crew], innerWidth, innerHeight]);
+    var g = (S.picked && S.picked.g) || (c.here && c.here.g), sig = JSON.stringify([st.id, st.line, st.buttons.map(function (b) { return b.id; }), man && man.look, g && [g.water, g.power, g.road, g.danger, g.scrap, g.food, g.town && g.town.name, g.town && g.town.d, g.crew], innerWidth, innerHeight]);
     if (sig !== S.sig || !S.el.classList.contains('on')) { S.sig = sig; paint(st, man); }
     else { place(S.el, isPill(st)); clear(S.el); if (!isPill(st)) avoidPick(S.el); }   /* the phone can move (turned, flipped to the other side); the map's line can come and go */
     out(st);

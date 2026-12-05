@@ -693,20 +693,23 @@
         if (u !== v) touch[ks[u] | 0][ks[v] | 0] = 1;
     }
 
-    /* 3. the draft */
+    /* 3. the draft. HOME BASE 8 (12/5, row 794: planting his place froze the phone 0.6 s, and 432 ms of it was this loop at 4x): the
+       same picks, made from each faction's FRONTIER (the free blocks touching ground it holds, kept as it grows) instead of a scan of
+       every block of the valley and every block it touches, for every faction, for every pick. Held equal to the old body, owner for
+       owner on every cell, by gates/turf_draft_is_the_same_gate.js */
     var left = 0;
     for (var z = 0; z < owner.length; z++) if (!owner[z]) left++;
+    var nbr = touch.map(function (t) { return Object.keys(t).map(Number); }), front = {};
+    var grow = function (fid, b) { var F = front[fid] || (front[fid] = {}), L = nbr[b]; for (var c = 0; c < L.length; c++) if (!owner[L[c]]) F[L[c]] = 1; };
+    for (var z0 = 0; z0 < owner.length; z0++) if (owner[z0]) grow(owner[z0], z0);
     var guard = 0;
     while (left > 0 && guard++ < 4000) {
       var moved = false;
       for (var f = 0; f < order.length; f++) {
         if (!left) break;
-        var fid = order[f].faction, pick = -1, best = -1;
-        for (var bj = 0; bj < owner.length; bj++) {
-          if (owner[bj]) continue;
-          var adj = false, tk = touch[bj];
-          for (var nb in tk) if (owner[nb | 0] === fid) { adj = true; break; }
-          if (!adj) continue;
+        var fid = order[f].faction, pick = -1, best = -1, FR = front[fid];
+        if (FR) for (var key in FR) {
+          var bj = key | 0; if (owner[bj]) { delete FR[key]; continue; }   /* taken by somebody since: off the frontier */
           var w = B.blocks[bj].worth;
           if (w > best || (w === best && pick >= 0 && bj < pick)) { best = w; pick = bj; }
         }
@@ -718,7 +721,7 @@
             if (d < nd || (d === nd && pick >= 0 && bk < pick)) { nd = d; pick = bk; }
           }
         }
-        if (pick >= 0) { owner[pick] = fid; left--; moved = true; }
+        if (pick >= 0) { owner[pick] = fid; left--; moved = true; grow(fid, pick); }
       }
       if (!moved) break;
     }

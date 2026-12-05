@@ -54,6 +54,13 @@
      H3  before planting the phone's band has no YOUR PLACE; planted, on the map, the band says his place's name, under the finger; a
          tap opens the phone's YOUR PLACE page with its record (PLANTED DAY, A NIGHT); its back puts it away; P planted: the band shown
          before planting reads red
+   HOME BASE 8 (12/5), PLAN A2'S REST (what a spot gives: scrap, food, jobs):
+     A2b engine: SCRAP and FOOD are counted blocks stepped by the data (grade.scrap / grade.food count), each counts once in the score,
+         the words name them after water, a road and power, three at most; a grade from data without them has none; P planted
+     Y4e on the demo: the panel's SCRAP and FOOD are the map's own count round the block (its kinds, the valley's looted, burned and
+         unfinished scars), re-counted by the gate; the nearest town's chip says its board's jobs only once he has been in it, and then the
+         board's own count; P planted: a count a step off, jobs said for a town never walked into
+     Y4 and A4 read the six marks; H2 walks away to a block no town opens from (a town beside a block is its door: HOME CENTER)
    ALSO FIXED ON THE WAY (12/4): every sheet at his place threw (WORLD 19 12/2l read a hall's box his place does not have), so the desk
    never opened: Y7 was red on main.
    About 3 minutes a way; --engine a second.
@@ -131,6 +138,14 @@ let p3b = false; try { p3b = spotsOk(P3b); } catch (e) { p3b = false; }
 ok('P3 planted: the same spots backwards, and with the road block put in, each read red on A1\'s test', !spotsOk(P3a) && !p3b);
 const gv = [H.gives(SP[0].g), H.gives(SP[SP.length - 1].g)];
 ok('A2 what a spot gives, in a few words: "' + gv.join('" / "') + '"', /^Water and a road\. Quiet\.$/.test(gv[0]) && /Raiders near\.$/.test(gv[1]) && gv.every(t => t.length <= 40), JSON.stringify(gv));
+/* PLAN A2, THE REST (HOME BASE 8 12/5): scrap and food are counted blocks, stepped by the data; they count once each in the score; the
+   words name them after water, a road and power, three at most; a grade from data without them (an old mod) has none */
+const gA = H.grade({ district: 'suburb', near: { water: 1, road: 1, power: 9, danger: 20, scrap: 7, food: 2 } }), gB = H.grade({ district: 'suburb', near: { water: 1, road: 1, power: 9, danger: 20, scrap: 0, food: 0 } });
+const DN = JSON.parse(JSON.stringify(DATA)); delete DN.grade.scrap; delete DN.grade.food; H.setData(DN); const gOld = H.grade({ district: 'suburb', near: { water: 1, road: 1, scrap: 9, food: 9 } }); H.setData(DATA);
+const gv2 = H.gives(gA), cnt = DATA.grade.scrap.count;
+const a2bOk = (a, b, o, t) => a.scrap === 3 && a.food === 2 && b.scrap === 0 && b.food === 0 && a.score === b.score + 5 && o.scrap == null && o.food == null && /^Water, a road and food\. Quiet\.$/.test(t) && t.length <= 40;
+ok('A2b scrap and food: 7 scrap blocks and 2 food blocks read ' + gA.scrap + ' and ' + gA.food + ' pips (steps ' + cnt + '), the score ' + gB.score + ' -> ' + gA.score + '; "' + gv2 + '"; old data, no marks (' + gOld.scrap + ')', a2bOk(gA, gB, gOld, gv2), JSON.stringify([gA, gB, gOld, gv2]));
+ok('P planted: the score without them, and a line that names all five, each read red on A2b', !a2bOk(gA, Object.assign({}, gB, { score: gA.score }), gOld, gv2) && !a2bOk(gA, gB, gOld, 'Water, a road, power, food and scrap. Quiet.'));
 /* PLAN G (HOME BASE 7 12/4): the first desk short */
 const L0 = H.locks({}), fd0 = H.firstDesk(L0, 0), fd1 = H.firstDesk(L0, 1), Lg = Object.assign({}, L0, { garden: { open: false } }), fdg = H.firstDesk(Lg, 0);
 const fdOk = (f, L) => Array.isArray(f) && f.length === 3 && new Set(f).size === 3 && f.every(id => DATA.builds[id] && !Array.isArray(DATA.builds[id]) && 'cost' in DATA.builds[id] && H.isOpen(L, id));
@@ -216,8 +231,8 @@ const breathOk = (log, cues) => Array.isArray(log) && log.length >= 5 && Math.ma
     await GL.tap(P, F, 'pill', 1100);
     /* Y4 bad ground: why, which way, WALK THERE; walking; there */
     const y4 = await GL.until(F, ['bad', 'none', 'good'], 20000), l4 = await laid(P, F);
-    ok('Y4 on ground that cannot be planted (' + (spot && spot.at) + '): "' + (l4 && l4.line) + '", the four marks (' + (l4 && l4.marks.map(m => m.k + ' ' + m.n).join(', ')) + '), WALK THERE gold under the finger',
-       !!spot && !!y4 && y4.step === 'bad' && !!l4 && l4.thumbs && l4.marks.length === 4 && l4.bs[0].id === 'walk' && l4.bs[0].gold && / Go (north|south|east|west)/.test(l4.line), JSON.stringify([spot, y4, l4 && [l4.line, l4.bs]]));
+    ok('Y4 on ground that cannot be planted (' + (spot && spot.at) + '): "' + (l4 && l4.line) + '", the six marks (' + (l4 && l4.marks.map(m => m.k + ' ' + m.n).join(', ')) + '), WALK THERE gold under the finger',
+       !!spot && !!y4 && y4.step === 'bad' && !!l4 && l4.thumbs && l4.marks.map(m => m.k).join() === 'water,power,road,safe,scrap,food' && l4.bs[0].id === 'walk' && l4.bs[0].gold && / Go (north|south|east|west)/.test(l4.line), JSON.stringify([spot, y4, l4 && [l4.line, l4.bs]]));
     /* Y4d PLAN A2 (12/1): what else the spot gives, under the four marks: the nearest town and how far, whose streets in their colour,
        the same answers the map itself gives for that block (ctBases, turfAt); P planted: the row missing reads red */
     const a2 = await F.evaluate(() => { const c = BohemiaHomeMap.state(), h = c && c.here; if (!h) return null; const bs = ctBases(), m = BohemiaBetween.mine(); let nt = null;
@@ -229,6 +244,30 @@ const breathOk = (log, cues) => Array.isArray(log) && log.length >= 5 && Math.ma
     ok('Y4d (plan A2) under the marks: "' + (a2 && a2.shown ? a2.shown.text + '" and "' + a2.shown.ctext + '" (' + a2.shown.colour + ')' : 'no row"') + '; the map says ' + (a2 && a2.want.town ? a2.want.town.name + ' ' + a2.want.town.d + ' blocks, ' + (a2.want.crew || 'nobody') : '?'),
        a2ok(a2), JSON.stringify(a2));
     ok('P planted: the row missing reads red on Y4d', !a2ok(Object.assign({}, a2, { shown: null })));
+    /* Y4e PLAN A2, THE REST (HOME BASE 8 12/5): SCRAP and FOOD on the panel are the map's own count round that block, re-counted here from
+       the valley as dealt (its kinds, the world state's looted, burned and unfinished blocks, the data's reach and steps), every mark on
+       the glass whole; the nearest town's jobs are on its chip only once he has been in it, and then they are its board's own count.
+       P planted: a count off by one step, and the jobs said for a town he never walked into, read red */
+    const a3 = await F.evaluate(async () => { const c = BohemiaHomeMap.state(), h = c && c.here; if (!h) return null; const G = BohemiaHome.data().grade, WS = BohemiaWorldStateMap.state();
+      const count = (m) => { let n = 0; for (let dy = -m.within; dy <= m.within; dy++) for (let dx = -m.within; dx <= m.within; dx++) { const t = om.at(h.x + dx, h.y + dy); if (!t) continue;
+        const st = WS ? BohemiaWorldState.stateAt(WS, h.x + dx, h.y + dy) : 'none'; if ((m.kinds.indexOf(t.district) >= 0 || (m.adds || []).indexOf(st) >= 0) && (m.gone || []).indexOf(st) < 0) n++; } return n; };
+      const step = (n, k) => n >= k[2] ? 3 : n >= k[1] ? 2 : n >= k[0] ? 1 : 0;
+      const ns = count(G.scrap), nf = count(G.food), mk = k => { const e = document.querySelector('#yourplace .mk[data-mk="' + k + '"]'); if (!e) return null; const r = e.getBoundingClientRect(); return { n: +e.dataset.n, l: Math.round(r.left), r: Math.round(r.right), t: Math.round(r.top), b: Math.round(r.bottom), word: (e.querySelector('b') || {}).textContent }; };
+      const ft = () => document.querySelector('#yourplace .facts .ft'), town = ft() && ft().dataset.town;
+      const before = ft() ? ft().dataset.jobs : null;
+      const been = town && BohemiaHisMap.visitedAt(0, 0, town);
+      if (town && !been) BohemiaHisMap.visitedSeen(town, DAY.day, [ctBases()[town].x | 0, ctBases()[town].y | 0]);
+      document.querySelector('#yourplace').classList.remove('on'); await new Promise(r => setTimeout(r, 900));
+      const after = ft() ? { jobs: ft().dataset.jobs, text: ft().textContent } : null, board = town ? townJobsCount(town) : null;
+      return { here: [h.x, h.y], scrap: { n: ns, want: step(ns, G.scrap.count), shown: mk('scrap') }, food: { n: nf, want: step(nf, G.food.count), shown: mk('food') }, W: innerWidth, H: innerHeight,
+        town, been: !!been, before, after, board, looted: WS ? WS.count.looted : null }; });
+    const a3ok = q => !!q && !!q.scrap.shown && !!q.food.shown && q.scrap.shown.n === q.scrap.want && q.food.shown.n === q.food.want && q.scrap.shown.word === 'SCRAP' && q.food.shown.word === 'FOOD'
+      && [q.scrap.shown, q.food.shown].every(m => m.l >= 0 && m.r <= q.W && m.t >= 0 && m.b <= q.H)
+      && (q.been || q.before === '') && !!q.after && q.board != null && q.after.jobs === String(q.board) && /JOB/.test(q.after.text);
+    ok('Y4e (plan A2) at ' + (a3 && a3.here) + ': SCRAP ' + (a3 && a3.scrap.shown && a3.scrap.shown.n) + ' (the map counts ' + (a3 && a3.scrap.n) + ' blocks: ' + (a3 && a3.scrap.want) + '), FOOD ' + (a3 && a3.food.shown && a3.food.shown.n) + ' (' + (a3 && a3.food.n) + ' blocks: ' + (a3 && a3.food.want) + '); '
+       + (a3 && a3.town) + "'s jobs before he went in '" + (a3 && a3.before) + "', after '" + (a3 && a3.after && a3.after.text) + "' (its board: " + (a3 && a3.board) + ')', a3ok(a3), JSON.stringify(a3));
+    ok('P planted: a SCRAP count a step off, and jobs said for a town he never walked into, each read red on Y4e',
+       !!a3 && !a3ok(Object.assign({}, a3, { scrap: Object.assign({}, a3.scrap, { want: (a3.scrap.want + 1) % 4 }) })) && !a3ok(Object.assign({}, a3, { been: false, before: '2' })));
     /* Y4b ROW 792 (EYES 2): the map's own line at its foot (streetSay, a patrol came through) while the panel shows the four marks: the
        whole panel stays on the glass (its face and words were above the top sideways) and off the line. P planted: the old rule (always
        above the line) reads red where it would leave the glass */
@@ -278,7 +317,7 @@ const breathOk = (log, cues) => Array.isArray(log) && log.length >= 5 && Math.ma
     const other4 = m3.filter(m => !m.best)[0], pick4 = m3.filter(m => m.best)[0];
     let s4o = null, p4o = null;
     if (other4) { await GL.until(F, [], 20000); await P.touchscreen.tap(other4.tx, other4.ty); await P.waitForTimeout(900); s4o = await GL.until(F, 'spot', 15000); p4o = await GL.panel(F); }
-    const g4o = other4 ? await F.evaluate(o => { const s = BohemiaHomeMap.spots().filter(q => q.x === o.x && q.y === o.y)[0]; return s ? { gives: BohemiaHome.gives(s.g), g: [s.g.water, s.g.power, s.g.road, Math.max(0, 3 - s.g.danger)] } : null; }, other4) : null;
+    const g4o = other4 ? await F.evaluate(o => { const s = BohemiaHomeMap.spots().filter(q => q.x === o.x && q.y === o.y)[0]; return s ? { gives: BohemiaHome.gives(s.g), g: [s.g.water, s.g.power, s.g.road, Math.max(0, 3 - s.g.danger), s.g.scrap | 0, s.g.food | 0] } : null; }, other4) : null;
     if (pick4) { await GL.until(F, [], 20000); const m = (await mk()).filter(q => q.best)[0] || pick4; await P.touchscreen.tap(m.tx, m.ty); await P.waitForTimeout(900); }
     const s4p = await GL.until(F, 'pick', 15000), p4p = await GL.panel(F);
     ok('A4 a tap on another mark: "' + (s4o ? s4o.line : 'no other mark on the glass') + '" (its own: "' + (g4o && g4o.gives) + '", marks ' + (p4o && p4o.marks.map(m => m.n).join('')) + '); on his pick: "' + (s4p && s4p.line) + '", WALK THERE',
@@ -365,11 +404,11 @@ const breathOk = (log, cues) => Array.isArray(log) && log.length >= 5 && Math.ma
     const h0 = await GL.state(F);
     const to2 = await F.evaluate(() => { const r = BohemiaHomeMap.rec(), px = r.planted.x, py = r.planted.y;
       for (let d = 5; d < 12; d++) for (let dy = -d; dy <= d; dy++) for (let dx = -d; dx <= d; dx++) { if (Math.max(Math.abs(dx), Math.abs(dy)) !== d) continue; const x = px + dx, y = py + dy;
-        if (cityWalkable(x, y) && !loopTownAt(x, y, 0)) { travelTo(null, null, [x, y]); return [x, y]; } } return null; });
+        if (cityWalkable(x, y) && !loopTownAt(x, y, 1) && !loopJobAt(x, y)) { travelTo(null, null, [x, y]); return [x, y]; } } return null; });   /* HOME BASE 8: a block a town is beside is its door (arriving opens it, measured: HOME CENTER), never 'away' */
     for (let i = 0; i < 80; i++) { await P.waitForTimeout(400); await F.evaluate(() => { try { if (window.BohemiaRoadEvents && BohemiaRoadEvents.up()) BohemiaRoadEvents.close(); } catch (e) {} }); if (await F.evaluate(() => !TRAVEL)) break; }
-    const h1 = await GL.until(F, 'home', 20000), lh = await laid(P, F), at2 = await F.evaluate(() => [city.x, city.y]);
+    const h1 = await GL.until(F, 'home', 20000), lh = await laid(P, F), at2 = await F.evaluate(() => [city.x, city.y]), ff2 = await F.evaluate(() => { const f = BohemiaHomeMap.flowFacts(); f.mode = MODE; f.frame = !!(LOOP.frame && LOOP.frame.style.display === 'block'); f.open = LOOP.open && LOOP.open.name; f.meet = !!(MEET && MEET.up); f.camp = !!(CAMP && CAMP.on); f.fight = !!LOOP.fighting; return f; }).catch(e => String(e));
     ok('H2 at his door the glass is quiet (' + (h0 && h0.step) + '); walked away to ' + at2 + ': one YOUR PLACE button (' + (lh && lh.bs.map(b => b.label + ' ' + b.w + 'x' + b.h).join()) + '), no face, no words, under the finger',
-       y7ok && !!h0 && !h0.shown && !!to2 && !!h1 && !h1.timedOut && h1.step === 'home' && !!lh && lh.pill && lh.thumbs && lh.bs.length === 1 && lh.bs[0].id === 'home' && !lh.line, JSON.stringify([h0, to2, h1, lh && lh.bs]));
+       y7ok && !!h0 && !h0.shown && !!to2 && !!h1 && !h1.timedOut && h1.step === 'home' && !!lh && lh.pill && lh.thumbs && lh.bs.length === 1 && lh.bs[0].id === 'home' && !lh.line, JSON.stringify([ff2, h0, to2, lh && lh.bs]));
     await GL.tap(P, F, 'home', 1200);
     let home2 = null; for (let i = 0; i < 100 && !home2; i++) { await P.waitForTimeout(400); await F.evaluate(() => { try { if (window.BohemiaRoadEvents && BohemiaRoadEvents.up()) BohemiaRoadEvents.close(); } catch (e) {} });
       home2 = await F.evaluate(() => BohemiaHomeMap.flowFacts().inside ? { at: [city.x, city.y], place: LOOP.open && LOOP.open.name } : null); }
