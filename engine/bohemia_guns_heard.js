@@ -38,15 +38,18 @@
     opts = opts || {};
     var rnd = opts.random || Math.random;
     var S = {
-      NUM: NUM, dir: opts.dir || 'vote/guns_heard/', buf: {}, loading: {}, last: {}, log: [], count: 0,
+      NUM: NUM, dir: opts.dir || 'vote/guns_heard/', buf: {}, bytes: {}, loading: {}, last: {}, log: [], count: 0,
+      /* THE FIGHT'S OWN SOUND ONLY IN A FIGHT (12/5, row 869): every decoded gun let go (8 MB on a laptop); the bytes stay */
+      release: function () { var n = Object.keys(this.buf).length; this.buf = {}; this.loading = {}; return n > 0; },
       gunOf: function (cls) { return GUN_OF[cls] || null; },
       file: function (kind, gun, side, version) { return kind === 'reload' ? 'reload_' + gun + '_' + version + '.mp3' : 'guns_' + gun + '_' + side + '_' + version + '.mp3'; },
       load: function (AC, name) {
         var self = this; if (this.buf[name]) return Promise.resolve(this.buf[name]);
         if (this.loading[name]) return this.loading[name];
-        return (this.loading[name] = fetch(this.dir + name)
-          .then(function (r) { if (!r.ok) throw new Error(name + ' ' + r.status); return r.arrayBuffer(); })
-          .then(function (ab) { return new Promise(function (res, rej) { AC.decodeAudioData(ab, res, rej); }); })
+        /* the bytes are kept (a gun's file is 0.1 MB), so guns let go after a fight decode again with no second download (SOUNDS FIVE 12/5) */
+        return (this.loading[name] = (this.bytes[name] ? Promise.resolve(this.bytes[name]) : fetch(this.dir + name)
+          .then(function (r) { if (!r.ok) throw new Error(name + ' ' + r.status); return r.arrayBuffer(); }))
+          .then(function (ab) { self.bytes[name] = ab; ab = ab.slice(0); return new Promise(function (res, rej) { AC.decodeAudioData(ab, res, rej); }); })
           .then(function (b) { self.buf[name] = b; return b; })
           .catch(function (e) { delete self.loading[name]; self.log.push({ name: name, err: String(e) }); throw e; }));
       },

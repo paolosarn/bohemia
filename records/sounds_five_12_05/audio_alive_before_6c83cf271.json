@@ -1,0 +1,1169 @@
+{
+ "plan": "ffTTTTT",
+ "profile": "laptop",
+ "rows": [
+  {
+   "label": "the first town",
+   "secs": 41,
+   "a": {
+    "n": 26,
+    "mb": 112.2,
+    "made": 27,
+    "byFile": {
+     "voice_heard/squiggle_more.mp3": 38.72,
+     "voice_heard/squiggle.mp3": 21.15,
+     "fight_heard/lands.mp3": 17.56,
+     "vote/songs/three_levels/the_pit_boss_is_gone/level_1.mp3": 11.19,
+     "fight_punch/punch.mp3": 8.12,
+     "vote/settlement_heard/bed_day.mp3": 3.87,
+     "crashbox/feed_d.mp3": 1.68,
+     "vote/guns_heard/guns_pistol_yours_a.mp3": 1.05,
+     "vote/guns_heard/guns_shotgun_yours_a.mp3": 1.05,
+     "vote/guns_heard/guns_rifle_yours_a.mp3": 1.05,
+     "vote/guns_heard/guns_pistol_theirs_a.mp3": 1.05,
+     "vote/guns_heard/guns_rifle_theirs_a.mp3": 1.05,
+     "vote/guns_heard/guns_shotgun_theirs_a.mp3": 1.05,
+     "vote/songs/machine_party_kit/bed.wav": 0.7,
+     "vote/guns_heard/reload_shotgun_a.mp3": 0.63,
+     "vote/guns_heard/reload_pistol_a.mp3": 0.63,
+     "vote/guns_heard/reload_rifle_a.mp3": 0.63,
+     "vote/songs/three_levels/the_pit_boss_is_gone/hit.mp3": 0.42,
+     "vote/songs/machine_party_kit/hall.wav": 0.34,
+     "vote/songs/machine_party_kit/press_2.wav": 0.06,
+     "vote/songs/machine_party_kit/press_1.wav": 0.06,
+     "vote/songs/machine_party_kit/clank_1.wav": 0.05,
+     "vote/songs/machine_party_kit/clank_2.wav": 0.05,
+     "vote/songs/machine_party_kit/relay_1.wav": 0.02,
+     "vote/songs/machine_party_kit/relay_2.wav": 0.02,
+     "vote/songs/machine_party_kit/relay_3.wav": 0.02
+    },
+    "byDir": {
+     "voice_heard": 59.86,
+     "fight_heard": 17.56,
+     "vote/songs/three_levels/the_pit_boss_is_gone": 11.61,
+     "vote/guns_heard": 8.2,
+     "fight_punch": 8.12,
+     "vote/settlement_heard": 3.87,
+     "crashbox": 1.68,
+     "vote/songs/machine_party_kit": 1.31
+    },
+    "biggest": [
+     [
+      "voice_heard/squiggle_more.mp3",
+      230.1,
+      38.72,
+      44100
+     ],
+     [
+      "voice_heard/squiggle.mp3",
+      125.7,
+      21.15,
+      44100
+     ],
+     [
+      "fight_heard/lands.mp3",
+      104.4,
+      17.56,
+      44100
+     ],
+     [
+      "vote/songs/three_levels/the_pit_boss_is_gone/level_1.mp3",
+      66.5,
+      11.19,
+      44100
+     ],
+     [
+      "fight_punch/punch.mp3",
+      48.3,
+      8.12,
+      44100
+     ],
+     [
+      "vote/settlement_heard/bed_day.mp3",
+      23,
+      3.87,
+      44100
+     ],
+     [
+      "crashbox/feed_d.mp3",
+      10,
+      1.68,
+      44100
+     ],
+     [
+      "vote/guns_heard/guns_pistol_yours_a.mp3",
+      6.3,
+      1.05,
+      44100
+     ],
+     [
+      "vote/guns_heard/guns_shotgun_yours_a.mp3",
+      6.3,
+      1.05,
+      44100
+     ],
+     [
+      "vote/guns_heard/guns_rifle_yours_a.mp3",
+      6.3,
+      1.05,
+      44100
+     ],
+     [
+      "vote/guns_heard/guns_pistol_theirs_a.mp3",
+      6.3,
+      1.05,
+      44100
+     ],
+     [
+      "vote/guns_heard/guns_rifle_theirs_a.mp3",
+      6.3,
+      1.05,
+      44100
+     ]
+    ],
+    "songs": {
+     "song": null,
+     "level": 0,
+     "want": 1,
+     "playing": false,
+     "fighting": false,
+     "side": null,
+     "delay": 0,
+     "rate": 44100,
+     "decoded": 2,
+     "held": [
+      "THE VAULT:",
+      "THE PIT BOSS IS GONE:hit,level_1"
+     ],
+     "queued": null,
+     "hits": 0,
+     "fallback": 22,
+     "resync": 0,
+     "errs": []
+    },
+    "pieces": null
+   }
+  },
+  {
+   "label": "after fight 1",
+   "secs": 61,
+   "a": {
+    "n": 27,
+    "mb": 131.4,
+    "made": 32,
+    "byFile": {
+     "voice_heard/squiggle_more.mp3": 38.72,
+     "voice_heard/squiggle.mp3": 21.15,
+     "fight_death/death.mp3": 19.11,
+     "fight_heard/lands.mp3": 17.56,
+     "vote/songs/more_songs/lake_mead_gives_back_what_it_took/level_1.mp3": 11.27,
+     "fight_punch/punch.mp3": 8.12,
+     "vote/settlement_heard/bed_day.mp3": 3.87,
+     "crashbox/feed_d.mp3": 1.68,
+     "vote/guns_heard/guns_pistol_yours_a.mp3": 1.05,
+     "vote/guns_heard/guns_shotgun_yours_a.mp3": 1.05,
+     "vote/guns_heard/guns_rifle_yours_a.mp3": 1.05,
+     "vote/guns_heard/guns_pistol_theirs_a.mp3": 1.05,
+     "vote/guns_heard/guns_rifle_theirs_a.mp3": 1.05,
+     "vote/guns_heard/guns_shotgun_theirs_a.mp3": 1.05,
+     "vote/songs/machine_party_kit/bed.wav": 0.7,
+     "vote/guns_heard/reload_shotgun_a.mp3": 0.63,
+     "vote/guns_heard/reload_pistol_a.mp3": 0.63,
+     "vote/guns_heard/reload_rifle_a.mp3": 0.63,
+     "vote/songs/more_songs/lake_mead_gives_back_what_it_took/hit.mp3": 0.42,
+     "vote/songs/machine_party_kit/hall.wav": 0.34,
+     "vote/songs/machine_party_kit/press_2.wav": 0.06,
+     "vote/songs/machine_party_kit/press_1.wav": 0.06,
+     "vote/songs/machine_party_kit/clank_1.wav": 0.05,
+     "vote/songs/machine_party_kit/clank_2.wav": 0.05,
+     "vote/songs/machine_party_kit/relay_1.wav": 0.02,
+     "vote/songs/machine_party_kit/relay_2.wav": 0.02,
+     "vote/songs/machine_party_kit/relay_3.wav": 0.02
+    },
+    "byDir": {
+     "voice_heard": 59.86,
+     "fight_death": 19.11,
+     "fight_heard": 17.56,
+     "vote/songs/more_songs/lake_mead_gives_back_what_it_took": 11.69,
+     "vote/guns_heard": 8.2,
+     "fight_punch": 8.12,
+     "vote/settlement_heard": 3.87,
+     "crashbox": 1.68,
+     "vote/songs/machine_party_kit": 1.31
+    },
+    "biggest": [
+     [
+      "voice_heard/squiggle_more.mp3",
+      230.1,
+      38.72,
+      44100
+     ],
+     [
+      "voice_heard/squiggle.mp3",
+      125.7,
+      21.15,
+      44100
+     ],
+     [
+      "fight_death/death.mp3",
+      113.6,
+      19.11,
+      44100
+     ],
+     [
+      "fight_heard/lands.mp3",
+      104.4,
+      17.56,
+      44100
+     ],
+     [
+      "vote/songs/more_songs/lake_mead_gives_back_what_it_took/level_1.mp3",
+      67,
+      11.27,
+      44100
+     ],
+     [
+      "fight_punch/punch.mp3",
+      48.3,
+      8.12,
+      44100
+     ],
+     [
+      "vote/settlement_heard/bed_day.mp3",
+      23,
+      3.87,
+      44100
+     ],
+     [
+      "crashbox/feed_d.mp3",
+      10,
+      1.68,
+      44100
+     ],
+     [
+      "vote/guns_heard/guns_pistol_yours_a.mp3",
+      6.3,
+      1.05,
+      44100
+     ],
+     [
+      "vote/guns_heard/guns_shotgun_yours_a.mp3",
+      6.3,
+      1.05,
+      44100
+     ],
+     [
+      "vote/guns_heard/guns_rifle_yours_a.mp3",
+      6.3,
+      1.05,
+      44100
+     ],
+     [
+      "vote/guns_heard/guns_pistol_theirs_a.mp3",
+      6.3,
+      1.05,
+      44100
+     ]
+    ],
+    "songs": {
+     "song": "LAKE MEAD GIVES BACK WHAT IT TOOK",
+     "level": 1,
+     "want": 1,
+     "playing": true,
+     "fighting": false,
+     "side": null,
+     "delay": 0,
+     "rate": 44100,
+     "decoded": 6,
+     "held": [
+      "THE VAULT:",
+      "THE PIT BOSS IS GONE:",
+      "LAKE MEAD GIVES BACK WHAT IT TOOK:hit,level_1"
+     ],
+     "queued": null,
+     "hits": 0,
+     "fallback": 25,
+     "resync": 0,
+     "errs": []
+    },
+    "pieces": null
+   }
+  },
+  {
+   "label": "after fight 2",
+   "secs": 74,
+   "a": {
+    "n": 27,
+    "mb": 131.3,
+    "made": 37,
+    "byFile": {
+     "voice_heard/squiggle_more.mp3": 38.72,
+     "voice_heard/squiggle.mp3": 21.15,
+     "fight_death/death.mp3": 19.11,
+     "fight_heard/lands.mp3": 17.56,
+     "vote/songs/three_levels/slow_bleed/level_1.mp3": 11.19,
+     "fight_punch/punch.mp3": 8.12,
+     "vote/settlement_heard/bed_day.mp3": 3.87,
+     "crashbox/feed_d.mp3": 1.68,
+     "vote/guns_heard/guns_pistol_yours_a.mp3": 1.05,
+     "vote/guns_heard/guns_shotgun_yours_a.mp3": 1.05,
+     "vote/guns_heard/guns_rifle_yours_a.mp3": 1.05,
+     "vote/guns_heard/guns_pistol_theirs_a.mp3": 1.05,
+     "vote/guns_heard/guns_rifle_theirs_a.mp3": 1.05,
+     "vote/guns_heard/guns_shotgun_theirs_a.mp3": 1.05,
+     "vote/songs/machine_party_kit/bed.wav": 0.7,
+     "vote/guns_heard/reload_shotgun_a.mp3": 0.63,
+     "vote/guns_heard/reload_pistol_a.mp3": 0.63,
+     "vote/guns_heard/reload_rifle_a.mp3": 0.63,
+     "vote/songs/three_levels/slow_bleed/hit.mp3": 0.42,
+     "vote/songs/machine_party_kit/hall.wav": 0.34,
+     "vote/songs/machine_party_kit/press_2.wav": 0.06,
+     "vote/songs/machine_party_kit/press_1.wav": 0.06,
+     "vote/songs/machine_party_kit/clank_1.wav": 0.05,
+     "vote/songs/machine_party_kit/clank_2.wav": 0.05,
+     "vote/songs/machine_party_kit/relay_1.wav": 0.02,
+     "vote/songs/machine_party_kit/relay_2.wav": 0.02,
+     "vote/songs/machine_party_kit/relay_3.wav": 0.02
+    },
+    "byDir": {
+     "voice_heard": 59.86,
+     "fight_death": 19.11,
+     "fight_heard": 17.56,
+     "vote/songs/three_levels/slow_bleed": 11.61,
+     "vote/guns_heard": 8.2,
+     "fight_punch": 8.12,
+     "vote/settlement_heard": 3.87,
+     "crashbox": 1.68,
+     "vote/songs/machine_party_kit": 1.31
+    },
+    "biggest": [
+     [
+      "voice_heard/squiggle_more.mp3",
+      230.1,
+      38.72,
+      44100
+     ],
+     [
+      "voice_heard/squiggle.mp3",
+      125.7,
+      21.15,
+      44100
+     ],
+     [
+      "fight_death/death.mp3",
+      113.6,
+      19.11,
+      44100
+     ],
+     [
+      "fight_heard/lands.mp3",
+      104.4,
+      17.56,
+      44100
+     ],
+     [
+      "vote/songs/three_levels/slow_bleed/level_1.mp3",
+      66.5,
+      11.19,
+      44100
+     ],
+     [
+      "fight_punch/punch.mp3",
+      48.3,
+      8.12,
+      44100
+     ],
+     [
+      "vote/settlement_heard/bed_day.mp3",
+      23,
+      3.87,
+      44100
+     ],
+     [
+      "crashbox/feed_d.mp3",
+      10,
+      1.68,
+      44100
+     ],
+     [
+      "vote/guns_heard/guns_pistol_yours_a.mp3",
+      6.3,
+      1.05,
+      44100
+     ],
+     [
+      "vote/guns_heard/guns_shotgun_yours_a.mp3",
+      6.3,
+      1.05,
+      44100
+     ],
+     [
+      "vote/guns_heard/guns_rifle_yours_a.mp3",
+      6.3,
+      1.05,
+      44100
+     ],
+     [
+      "vote/guns_heard/guns_pistol_theirs_a.mp3",
+      6.3,
+      1.05,
+      44100
+     ]
+    ],
+    "songs": {
+     "song": "SLOW BLEED",
+     "level": 1,
+     "want": 1,
+     "playing": true,
+     "fighting": false,
+     "side": null,
+     "delay": 0,
+     "rate": 44100,
+     "decoded": 11,
+     "held": [
+      "THE VAULT:",
+      "THE PIT BOSS IS GONE:",
+      "LAKE MEAD GIVES BACK WHAT IT TOOK:",
+      "SLOW BLEED:level_1,hit"
+     ],
+     "queued": null,
+     "hits": 0,
+     "fallback": 25,
+     "resync": 0,
+     "errs": []
+    },
+    "pieces": null
+   }
+  },
+  {
+   "label": "after town 1",
+   "secs": 80,
+   "a": {
+    "n": 27,
+    "mb": 131.3,
+    "made": 37,
+    "byFile": {
+     "voice_heard/squiggle_more.mp3": 38.72,
+     "voice_heard/squiggle.mp3": 21.15,
+     "fight_death/death.mp3": 19.11,
+     "fight_heard/lands.mp3": 17.56,
+     "vote/songs/three_levels/slow_bleed/level_1.mp3": 11.19,
+     "fight_punch/punch.mp3": 8.12,
+     "vote/settlement_heard/bed_day.mp3": 3.87,
+     "crashbox/feed_d.mp3": 1.68,
+     "vote/guns_heard/guns_pistol_yours_a.mp3": 1.05,
+     "vote/guns_heard/guns_shotgun_yours_a.mp3": 1.05,
+     "vote/guns_heard/guns_rifle_yours_a.mp3": 1.05,
+     "vote/guns_heard/guns_pistol_theirs_a.mp3": 1.05,
+     "vote/guns_heard/guns_rifle_theirs_a.mp3": 1.05,
+     "vote/guns_heard/guns_shotgun_theirs_a.mp3": 1.05,
+     "vote/songs/machine_party_kit/bed.wav": 0.7,
+     "vote/guns_heard/reload_shotgun_a.mp3": 0.63,
+     "vote/guns_heard/reload_pistol_a.mp3": 0.63,
+     "vote/guns_heard/reload_rifle_a.mp3": 0.63,
+     "vote/songs/three_levels/slow_bleed/hit.mp3": 0.42,
+     "vote/songs/machine_party_kit/hall.wav": 0.34,
+     "vote/songs/machine_party_kit/press_2.wav": 0.06,
+     "vote/songs/machine_party_kit/press_1.wav": 0.06,
+     "vote/songs/machine_party_kit/clank_1.wav": 0.05,
+     "vote/songs/machine_party_kit/clank_2.wav": 0.05,
+     "vote/songs/machine_party_kit/relay_1.wav": 0.02,
+     "vote/songs/machine_party_kit/relay_2.wav": 0.02,
+     "vote/songs/machine_party_kit/relay_3.wav": 0.02
+    },
+    "byDir": {
+     "voice_heard": 59.86,
+     "fight_death": 19.11,
+     "fight_heard": 17.56,
+     "vote/songs/three_levels/slow_bleed": 11.61,
+     "vote/guns_heard": 8.2,
+     "fight_punch": 8.12,
+     "vote/settlement_heard": 3.87,
+     "crashbox": 1.68,
+     "vote/songs/machine_party_kit": 1.31
+    },
+    "biggest": [
+     [
+      "voice_heard/squiggle_more.mp3",
+      230.1,
+      38.72,
+      44100
+     ],
+     [
+      "voice_heard/squiggle.mp3",
+      125.7,
+      21.15,
+      44100
+     ],
+     [
+      "fight_death/death.mp3",
+      113.6,
+      19.11,
+      44100
+     ],
+     [
+      "fight_heard/lands.mp3",
+      104.4,
+      17.56,
+      44100
+     ],
+     [
+      "vote/songs/three_levels/slow_bleed/level_1.mp3",
+      66.5,
+      11.19,
+      44100
+     ],
+     [
+      "fight_punch/punch.mp3",
+      48.3,
+      8.12,
+      44100
+     ],
+     [
+      "vote/settlement_heard/bed_day.mp3",
+      23,
+      3.87,
+      44100
+     ],
+     [
+      "crashbox/feed_d.mp3",
+      10,
+      1.68,
+      44100
+     ],
+     [
+      "vote/guns_heard/guns_pistol_yours_a.mp3",
+      6.3,
+      1.05,
+      44100
+     ],
+     [
+      "vote/guns_heard/guns_shotgun_yours_a.mp3",
+      6.3,
+      1.05,
+      44100
+     ],
+     [
+      "vote/guns_heard/guns_rifle_yours_a.mp3",
+      6.3,
+      1.05,
+      44100
+     ],
+     [
+      "vote/guns_heard/guns_pistol_theirs_a.mp3",
+      6.3,
+      1.05,
+      44100
+     ]
+    ],
+    "songs": {
+     "song": "SLOW BLEED",
+     "level": 1,
+     "want": 1,
+     "playing": true,
+     "fighting": false,
+     "side": null,
+     "delay": 0,
+     "rate": 44100,
+     "decoded": 11,
+     "held": [
+      "THE VAULT:",
+      "THE PIT BOSS IS GONE:",
+      "LAKE MEAD GIVES BACK WHAT IT TOOK:",
+      "SLOW BLEED:level_1,hit"
+     ],
+     "queued": null,
+     "hits": 0,
+     "fallback": 25,
+     "resync": 0,
+     "errs": []
+    },
+    "pieces": null
+   }
+  },
+  {
+   "label": "after town 2",
+   "secs": 86,
+   "a": {
+    "n": 27,
+    "mb": 131.3,
+    "made": 37,
+    "byFile": {
+     "voice_heard/squiggle_more.mp3": 38.72,
+     "voice_heard/squiggle.mp3": 21.15,
+     "fight_death/death.mp3": 19.11,
+     "fight_heard/lands.mp3": 17.56,
+     "vote/songs/three_levels/slow_bleed/level_1.mp3": 11.19,
+     "fight_punch/punch.mp3": 8.12,
+     "vote/settlement_heard/bed_day.mp3": 3.87,
+     "crashbox/feed_d.mp3": 1.68,
+     "vote/guns_heard/guns_pistol_yours_a.mp3": 1.05,
+     "vote/guns_heard/guns_shotgun_yours_a.mp3": 1.05,
+     "vote/guns_heard/guns_rifle_yours_a.mp3": 1.05,
+     "vote/guns_heard/guns_pistol_theirs_a.mp3": 1.05,
+     "vote/guns_heard/guns_rifle_theirs_a.mp3": 1.05,
+     "vote/guns_heard/guns_shotgun_theirs_a.mp3": 1.05,
+     "vote/songs/machine_party_kit/bed.wav": 0.7,
+     "vote/guns_heard/reload_shotgun_a.mp3": 0.63,
+     "vote/guns_heard/reload_pistol_a.mp3": 0.63,
+     "vote/guns_heard/reload_rifle_a.mp3": 0.63,
+     "vote/songs/three_levels/slow_bleed/hit.mp3": 0.42,
+     "vote/songs/machine_party_kit/hall.wav": 0.34,
+     "vote/songs/machine_party_kit/press_2.wav": 0.06,
+     "vote/songs/machine_party_kit/press_1.wav": 0.06,
+     "vote/songs/machine_party_kit/clank_1.wav": 0.05,
+     "vote/songs/machine_party_kit/clank_2.wav": 0.05,
+     "vote/songs/machine_party_kit/relay_1.wav": 0.02,
+     "vote/songs/machine_party_kit/relay_2.wav": 0.02,
+     "vote/songs/machine_party_kit/relay_3.wav": 0.02
+    },
+    "byDir": {
+     "voice_heard": 59.86,
+     "fight_death": 19.11,
+     "fight_heard": 17.56,
+     "vote/songs/three_levels/slow_bleed": 11.61,
+     "vote/guns_heard": 8.2,
+     "fight_punch": 8.12,
+     "vote/settlement_heard": 3.87,
+     "crashbox": 1.68,
+     "vote/songs/machine_party_kit": 1.31
+    },
+    "biggest": [
+     [
+      "voice_heard/squiggle_more.mp3",
+      230.1,
+      38.72,
+      44100
+     ],
+     [
+      "voice_heard/squiggle.mp3",
+      125.7,
+      21.15,
+      44100
+     ],
+     [
+      "fight_death/death.mp3",
+      113.6,
+      19.11,
+      44100
+     ],
+     [
+      "fight_heard/lands.mp3",
+      104.4,
+      17.56,
+      44100
+     ],
+     [
+      "vote/songs/three_levels/slow_bleed/level_1.mp3",
+      66.5,
+      11.19,
+      44100
+     ],
+     [
+      "fight_punch/punch.mp3",
+      48.3,
+      8.12,
+      44100
+     ],
+     [
+      "vote/settlement_heard/bed_day.mp3",
+      23,
+      3.87,
+      44100
+     ],
+     [
+      "crashbox/feed_d.mp3",
+      10,
+      1.68,
+      44100
+     ],
+     [
+      "vote/guns_heard/guns_pistol_yours_a.mp3",
+      6.3,
+      1.05,
+      44100
+     ],
+     [
+      "vote/guns_heard/guns_shotgun_yours_a.mp3",
+      6.3,
+      1.05,
+      44100
+     ],
+     [
+      "vote/guns_heard/guns_rifle_yours_a.mp3",
+      6.3,
+      1.05,
+      44100
+     ],
+     [
+      "vote/guns_heard/guns_pistol_theirs_a.mp3",
+      6.3,
+      1.05,
+      44100
+     ]
+    ],
+    "songs": {
+     "song": "SLOW BLEED",
+     "level": 1,
+     "want": 1,
+     "playing": true,
+     "fighting": false,
+     "side": null,
+     "delay": 0,
+     "rate": 44100,
+     "decoded": 11,
+     "held": [
+      "THE VAULT:",
+      "THE PIT BOSS IS GONE:",
+      "LAKE MEAD GIVES BACK WHAT IT TOOK:",
+      "SLOW BLEED:level_1,hit"
+     ],
+     "queued": null,
+     "hits": 0,
+     "fallback": 25,
+     "resync": 0,
+     "errs": []
+    },
+    "pieces": null
+   }
+  },
+  {
+   "label": "after town 3",
+   "secs": 92,
+   "a": {
+    "n": 27,
+    "mb": 131.3,
+    "made": 37,
+    "byFile": {
+     "voice_heard/squiggle_more.mp3": 38.72,
+     "voice_heard/squiggle.mp3": 21.15,
+     "fight_death/death.mp3": 19.11,
+     "fight_heard/lands.mp3": 17.56,
+     "vote/songs/three_levels/slow_bleed/level_1.mp3": 11.19,
+     "fight_punch/punch.mp3": 8.12,
+     "vote/settlement_heard/bed_day.mp3": 3.87,
+     "crashbox/feed_d.mp3": 1.68,
+     "vote/guns_heard/guns_pistol_yours_a.mp3": 1.05,
+     "vote/guns_heard/guns_shotgun_yours_a.mp3": 1.05,
+     "vote/guns_heard/guns_rifle_yours_a.mp3": 1.05,
+     "vote/guns_heard/guns_pistol_theirs_a.mp3": 1.05,
+     "vote/guns_heard/guns_rifle_theirs_a.mp3": 1.05,
+     "vote/guns_heard/guns_shotgun_theirs_a.mp3": 1.05,
+     "vote/songs/machine_party_kit/bed.wav": 0.7,
+     "vote/guns_heard/reload_shotgun_a.mp3": 0.63,
+     "vote/guns_heard/reload_pistol_a.mp3": 0.63,
+     "vote/guns_heard/reload_rifle_a.mp3": 0.63,
+     "vote/songs/three_levels/slow_bleed/hit.mp3": 0.42,
+     "vote/songs/machine_party_kit/hall.wav": 0.34,
+     "vote/songs/machine_party_kit/press_2.wav": 0.06,
+     "vote/songs/machine_party_kit/press_1.wav": 0.06,
+     "vote/songs/machine_party_kit/clank_1.wav": 0.05,
+     "vote/songs/machine_party_kit/clank_2.wav": 0.05,
+     "vote/songs/machine_party_kit/relay_1.wav": 0.02,
+     "vote/songs/machine_party_kit/relay_2.wav": 0.02,
+     "vote/songs/machine_party_kit/relay_3.wav": 0.02
+    },
+    "byDir": {
+     "voice_heard": 59.86,
+     "fight_death": 19.11,
+     "fight_heard": 17.56,
+     "vote/songs/three_levels/slow_bleed": 11.61,
+     "vote/guns_heard": 8.2,
+     "fight_punch": 8.12,
+     "vote/settlement_heard": 3.87,
+     "crashbox": 1.68,
+     "vote/songs/machine_party_kit": 1.31
+    },
+    "biggest": [
+     [
+      "voice_heard/squiggle_more.mp3",
+      230.1,
+      38.72,
+      44100
+     ],
+     [
+      "voice_heard/squiggle.mp3",
+      125.7,
+      21.15,
+      44100
+     ],
+     [
+      "fight_death/death.mp3",
+      113.6,
+      19.11,
+      44100
+     ],
+     [
+      "fight_heard/lands.mp3",
+      104.4,
+      17.56,
+      44100
+     ],
+     [
+      "vote/songs/three_levels/slow_bleed/level_1.mp3",
+      66.5,
+      11.19,
+      44100
+     ],
+     [
+      "fight_punch/punch.mp3",
+      48.3,
+      8.12,
+      44100
+     ],
+     [
+      "vote/settlement_heard/bed_day.mp3",
+      23,
+      3.87,
+      44100
+     ],
+     [
+      "crashbox/feed_d.mp3",
+      10,
+      1.68,
+      44100
+     ],
+     [
+      "vote/guns_heard/guns_pistol_yours_a.mp3",
+      6.3,
+      1.05,
+      44100
+     ],
+     [
+      "vote/guns_heard/guns_shotgun_yours_a.mp3",
+      6.3,
+      1.05,
+      44100
+     ],
+     [
+      "vote/guns_heard/guns_rifle_yours_a.mp3",
+      6.3,
+      1.05,
+      44100
+     ],
+     [
+      "vote/guns_heard/guns_pistol_theirs_a.mp3",
+      6.3,
+      1.05,
+      44100
+     ]
+    ],
+    "songs": {
+     "song": "SLOW BLEED",
+     "level": 1,
+     "want": 1,
+     "playing": true,
+     "fighting": false,
+     "side": null,
+     "delay": 0,
+     "rate": 44100,
+     "decoded": 11,
+     "held": [
+      "THE VAULT:",
+      "THE PIT BOSS IS GONE:",
+      "LAKE MEAD GIVES BACK WHAT IT TOOK:",
+      "SLOW BLEED:level_1,hit"
+     ],
+     "queued": null,
+     "hits": 0,
+     "fallback": 25,
+     "resync": 0,
+     "errs": []
+    },
+    "pieces": null
+   }
+  },
+  {
+   "label": "after town 4",
+   "secs": 97,
+   "a": {
+    "n": 27,
+    "mb": 131.3,
+    "made": 37,
+    "byFile": {
+     "voice_heard/squiggle_more.mp3": 38.72,
+     "voice_heard/squiggle.mp3": 21.15,
+     "fight_death/death.mp3": 19.11,
+     "fight_heard/lands.mp3": 17.56,
+     "vote/songs/three_levels/slow_bleed/level_1.mp3": 11.19,
+     "fight_punch/punch.mp3": 8.12,
+     "vote/settlement_heard/bed_day.mp3": 3.87,
+     "crashbox/feed_d.mp3": 1.68,
+     "vote/guns_heard/guns_pistol_yours_a.mp3": 1.05,
+     "vote/guns_heard/guns_shotgun_yours_a.mp3": 1.05,
+     "vote/guns_heard/guns_rifle_yours_a.mp3": 1.05,
+     "vote/guns_heard/guns_pistol_theirs_a.mp3": 1.05,
+     "vote/guns_heard/guns_rifle_theirs_a.mp3": 1.05,
+     "vote/guns_heard/guns_shotgun_theirs_a.mp3": 1.05,
+     "vote/songs/machine_party_kit/bed.wav": 0.7,
+     "vote/guns_heard/reload_shotgun_a.mp3": 0.63,
+     "vote/guns_heard/reload_pistol_a.mp3": 0.63,
+     "vote/guns_heard/reload_rifle_a.mp3": 0.63,
+     "vote/songs/three_levels/slow_bleed/hit.mp3": 0.42,
+     "vote/songs/machine_party_kit/hall.wav": 0.34,
+     "vote/songs/machine_party_kit/press_2.wav": 0.06,
+     "vote/songs/machine_party_kit/press_1.wav": 0.06,
+     "vote/songs/machine_party_kit/clank_1.wav": 0.05,
+     "vote/songs/machine_party_kit/clank_2.wav": 0.05,
+     "vote/songs/machine_party_kit/relay_1.wav": 0.02,
+     "vote/songs/machine_party_kit/relay_2.wav": 0.02,
+     "vote/songs/machine_party_kit/relay_3.wav": 0.02
+    },
+    "byDir": {
+     "voice_heard": 59.86,
+     "fight_death": 19.11,
+     "fight_heard": 17.56,
+     "vote/songs/three_levels/slow_bleed": 11.61,
+     "vote/guns_heard": 8.2,
+     "fight_punch": 8.12,
+     "vote/settlement_heard": 3.87,
+     "crashbox": 1.68,
+     "vote/songs/machine_party_kit": 1.31
+    },
+    "biggest": [
+     [
+      "voice_heard/squiggle_more.mp3",
+      230.1,
+      38.72,
+      44100
+     ],
+     [
+      "voice_heard/squiggle.mp3",
+      125.7,
+      21.15,
+      44100
+     ],
+     [
+      "fight_death/death.mp3",
+      113.6,
+      19.11,
+      44100
+     ],
+     [
+      "fight_heard/lands.mp3",
+      104.4,
+      17.56,
+      44100
+     ],
+     [
+      "vote/songs/three_levels/slow_bleed/level_1.mp3",
+      66.5,
+      11.19,
+      44100
+     ],
+     [
+      "fight_punch/punch.mp3",
+      48.3,
+      8.12,
+      44100
+     ],
+     [
+      "vote/settlement_heard/bed_day.mp3",
+      23,
+      3.87,
+      44100
+     ],
+     [
+      "crashbox/feed_d.mp3",
+      10,
+      1.68,
+      44100
+     ],
+     [
+      "vote/guns_heard/guns_pistol_yours_a.mp3",
+      6.3,
+      1.05,
+      44100
+     ],
+     [
+      "vote/guns_heard/guns_shotgun_yours_a.mp3",
+      6.3,
+      1.05,
+      44100
+     ],
+     [
+      "vote/guns_heard/guns_rifle_yours_a.mp3",
+      6.3,
+      1.05,
+      44100
+     ],
+     [
+      "vote/guns_heard/guns_pistol_theirs_a.mp3",
+      6.3,
+      1.05,
+      44100
+     ]
+    ],
+    "songs": {
+     "song": "SLOW BLEED",
+     "level": 1,
+     "want": 1,
+     "playing": true,
+     "fighting": false,
+     "side": null,
+     "delay": 0,
+     "rate": 44100,
+     "decoded": 11,
+     "held": [
+      "THE VAULT:",
+      "THE PIT BOSS IS GONE:",
+      "LAKE MEAD GIVES BACK WHAT IT TOOK:",
+      "SLOW BLEED:level_1,hit"
+     ],
+     "queued": null,
+     "hits": 0,
+     "fallback": 25,
+     "resync": 0,
+     "errs": []
+    },
+    "pieces": null
+   }
+  },
+  {
+   "label": "after town 5",
+   "secs": 103,
+   "a": {
+    "n": 27,
+    "mb": 131.3,
+    "made": 37,
+    "byFile": {
+     "voice_heard/squiggle_more.mp3": 38.72,
+     "voice_heard/squiggle.mp3": 21.15,
+     "fight_death/death.mp3": 19.11,
+     "fight_heard/lands.mp3": 17.56,
+     "vote/songs/three_levels/slow_bleed/level_1.mp3": 11.19,
+     "fight_punch/punch.mp3": 8.12,
+     "vote/settlement_heard/bed_day.mp3": 3.87,
+     "crashbox/feed_d.mp3": 1.68,
+     "vote/guns_heard/guns_pistol_yours_a.mp3": 1.05,
+     "vote/guns_heard/guns_shotgun_yours_a.mp3": 1.05,
+     "vote/guns_heard/guns_rifle_yours_a.mp3": 1.05,
+     "vote/guns_heard/guns_pistol_theirs_a.mp3": 1.05,
+     "vote/guns_heard/guns_rifle_theirs_a.mp3": 1.05,
+     "vote/guns_heard/guns_shotgun_theirs_a.mp3": 1.05,
+     "vote/songs/machine_party_kit/bed.wav": 0.7,
+     "vote/guns_heard/reload_shotgun_a.mp3": 0.63,
+     "vote/guns_heard/reload_pistol_a.mp3": 0.63,
+     "vote/guns_heard/reload_rifle_a.mp3": 0.63,
+     "vote/songs/three_levels/slow_bleed/hit.mp3": 0.42,
+     "vote/songs/machine_party_kit/hall.wav": 0.34,
+     "vote/songs/machine_party_kit/press_2.wav": 0.06,
+     "vote/songs/machine_party_kit/press_1.wav": 0.06,
+     "vote/songs/machine_party_kit/clank_1.wav": 0.05,
+     "vote/songs/machine_party_kit/clank_2.wav": 0.05,
+     "vote/songs/machine_party_kit/relay_1.wav": 0.02,
+     "vote/songs/machine_party_kit/relay_2.wav": 0.02,
+     "vote/songs/machine_party_kit/relay_3.wav": 0.02
+    },
+    "byDir": {
+     "voice_heard": 59.86,
+     "fight_death": 19.11,
+     "fight_heard": 17.56,
+     "vote/songs/three_levels/slow_bleed": 11.61,
+     "vote/guns_heard": 8.2,
+     "fight_punch": 8.12,
+     "vote/settlement_heard": 3.87,
+     "crashbox": 1.68,
+     "vote/songs/machine_party_kit": 1.31
+    },
+    "biggest": [
+     [
+      "voice_heard/squiggle_more.mp3",
+      230.1,
+      38.72,
+      44100
+     ],
+     [
+      "voice_heard/squiggle.mp3",
+      125.7,
+      21.15,
+      44100
+     ],
+     [
+      "fight_death/death.mp3",
+      113.6,
+      19.11,
+      44100
+     ],
+     [
+      "fight_heard/lands.mp3",
+      104.4,
+      17.56,
+      44100
+     ],
+     [
+      "vote/songs/three_levels/slow_bleed/level_1.mp3",
+      66.5,
+      11.19,
+      44100
+     ],
+     [
+      "fight_punch/punch.mp3",
+      48.3,
+      8.12,
+      44100
+     ],
+     [
+      "vote/settlement_heard/bed_day.mp3",
+      23,
+      3.87,
+      44100
+     ],
+     [
+      "crashbox/feed_d.mp3",
+      10,
+      1.68,
+      44100
+     ],
+     [
+      "vote/guns_heard/guns_pistol_yours_a.mp3",
+      6.3,
+      1.05,
+      44100
+     ],
+     [
+      "vote/guns_heard/guns_shotgun_yours_a.mp3",
+      6.3,
+      1.05,
+      44100
+     ],
+     [
+      "vote/guns_heard/guns_rifle_yours_a.mp3",
+      6.3,
+      1.05,
+      44100
+     ],
+     [
+      "vote/guns_heard/guns_pistol_theirs_a.mp3",
+      6.3,
+      1.05,
+      44100
+     ]
+    ],
+    "songs": {
+     "song": "SLOW BLEED",
+     "level": 1,
+     "want": 1,
+     "playing": true,
+     "fighting": false,
+     "side": null,
+     "delay": 0,
+     "rate": 44100,
+     "decoded": 11,
+     "held": [
+      "THE VAULT:",
+      "THE PIT BOSS IS GONE:",
+      "LAKE MEAD GIVES BACK WHAT IT TOOK:",
+      "SLOW BLEED:level_1,hit"
+     ],
+     "queued": null,
+     "hits": 0,
+     "fallback": 25,
+     "resync": 0,
+     "errs": []
+    },
+    "pieces": null
+   }
+  }
+ ]
+}

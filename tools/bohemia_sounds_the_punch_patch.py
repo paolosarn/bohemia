@@ -48,6 +48,9 @@ GLUE = r"""/* ---- __THE_PUNCH_HEARD__: the glue (tools/bohemia_sounds_the_punch
   var since = 0, iv = setInterval(function () {
     try {
       if (P.ready() || P.loading) { clearInterval(iv); return; }
+      /* __AFTER_THE_DOOR__ (PLUMBER 14, 12/4, rule 512(c)): and never before NEW GAME lights (378 KB off the first download); a fight
+         coming up still loads it at once (the message above) */
+      if (window.__LOAD_READY === false) return;
       if (typeof MUS !== 'undefined' && MUS.AC && MUS.AC.state === 'running') { since = since || Date.now(); if (Date.now() - since > 6000) { P.load(); clearInterval(iv); } }
     } catch (_e) {}
   }, 1000);
@@ -73,13 +76,13 @@ FIGHT_EDITS = [
      "  thud: function (u, at, B) {"),
     ("  resolve: function (ranged, head, hurtsYou, f) {\n    if (hurtsYou) { sfx('hurt', f); return; }\n",
      "  resolve: function (ranged, head, hurtsYou, f, u, t) {\n    if (!ranged && u) f = Object.assign(SND.blow(u, t), f || {});   /* THE PUNCH HEARD: a blow says so */\n    if (hurtsYou) { sfx('hurt', f); return; }\n",
-     "resolve: function (ranged, head, hurtsYou, f, u, t) {"),
+     "resolve: function (ranged, head, hurtsYou, f, u, t"),   # the mark holds through the struck facts' e (SOUNDS FIVE 12/5)
     ("  miss: function (f) { sfx('miss', f); },\n",
      "  miss: function (f, u) { sfx('miss', f || (u ? SND.blow(u, null) : undefined)); },\n", "miss: function (f, u) {"),
     ("  if (a.k === 'step') { SND.step();", "  if (a.k === 'step') { SND.step(); SND.metal(FIGHT.byId(e.id));", "SND.metal(FIGHT.byId(e.id));"),
     ("SND.swing(); }, sd(B * 0.35));", "SND.swing(u); }, sd(B * 0.35));", "SND.swing(u"),   # the swing is told who swung (the line has moved on since: SND.swing(u, e), 12/1)
-    ("SND.resolve(ranged, !!e.head, t.side === 'you', bf) : SND.miss(bf);", "SND.resolve(ranged, !!e.head, t.side === 'you', bf, u, t) : SND.miss(bf, ranged ? null : u);", "SND.resolve(ranged, !!e.head, t.side === 'you', bf, u, t)"),   # the blow told who struck whom (the line grew a blocked branch since, 12/1)
-    ("SND.resolve(ranged, !!o.head, ot.side === 'you', bf) : SND.miss(bf);", "SND.resolve(ranged, !!o.head, ot.side === 'you', bf, u, ot) : SND.miss(bf, ranged ? null : u);", "SND.resolve(ranged, !!o.head, ot.side === 'you', bf, u, ot)"),
+    ("SND.resolve(ranged, !!e.head, t.side === 'you', bf) : SND.miss(bf);", "SND.resolve(ranged, !!e.head, t.side === 'you', bf, u, t) : SND.miss(bf, ranged ? null : u);", "SND.resolve(ranged, !!e.head, t.side === 'you', bf, u, t"),   # the blow told who struck whom (the line grew a blocked branch since, 12/1)
+    ("SND.resolve(ranged, !!o.head, ot.side === 'you', bf) : SND.miss(bf);", "SND.resolve(ranged, !!o.head, ot.side === 'you', bf, u, ot) : SND.miss(bf, ranged ? null : u);", "SND.resolve(ranged, !!o.head, ot.side === 'you', bf, u, ot"),
     ("      if (u.side === 'you' || u._seen) thudAt(a.at, B);", "      if (u.side === 'you' || u._seen) { thudAt(a.at, B); SND.thud(u, a.at, B); }", "{ thudAt(a.at, B); SND.thud(u, a.at, B); }"),
     ("SND.fall(true, { side: u.side }); say('The mechanic", "SND.fall(true, { side: u.side, victim: 'machine' }); say('The mechanic", "victim: 'machine' }); say('The mechanic"),
     ("if (e.t === 'down') { SND.fall(false, { side: u.side });", "if (e.t === 'down') { SND.fall(false, { side: u.side, victim: u.machine ? 'machine' : undefined });", "SND.fall(false, { side: u.side, victim: u.machine ? 'machine' : undefined });"),

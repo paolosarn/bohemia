@@ -17,21 +17,28 @@
   function make(opts) {
     opts = opts || {};
     var R = {
-      dir: opts.dir || 'radio/', idx: null, buf: null, loading: null, err: null, playing: null, log: [],
+      dir: opts.dir || 'radio/', idx: null, buf: null, bytes: null, loading: null, err: null, playing: null, log: [], live: 0, sleepT: null, IDLE_MS: 30000,
       out: opts.out || null,
       ctx: function () { var o = this.out && this.out(); return o && o.AC ? o : null; },
       ready: function () { return !!(this.idx && this.buf); },
       load: function () {
         var self = this, o = this.ctx(); if (this.loading || !o) return this.loading;
-        this.loading = fetch(this.dir + 'index.json').then(function (r) { if (!r.ok) throw new Error('index ' + r.status); return r.json(); })
+        /* ONE DECODER (SOUNDS FIVE 12/5, row 869): a handheld's band ends under 10 kHz, so 22.05 kHz holds it whole at half the
+           memory (16.8 -> 8.4 MB on a laptop); its bytes are kept (0.5 MB) so a recording let go when idle decodes again unfetched */
+        this.loading = (this.idx && this.bytes ? Promise.resolve(this.idx) : fetch(this.dir + 'index.json').then(function (r) { if (!r.ok) throw new Error('index ' + r.status); return r.json(); }))
           .then(function (idx) {
-            return fetch(self.dir + idx.file).then(function (r) { if (!r.ok) throw new Error(idx.file + ' ' + r.status); return r.arrayBuffer(); })
-              .then(function (ab) { return new Promise(function (res, rej) { o.AC.decodeAudioData(ab, res, rej); }); })
-              .then(function (b) { self.buf = b; self.idx = idx; return self; });
+            self.idx = idx;
+            return (self.bytes ? Promise.resolve(self.bytes) : fetch(self.dir + idx.file).then(function (r) { if (!r.ok) throw new Error(idx.file + ' ' + r.status); return r.arrayBuffer(); }))
+              .then(function (ab) { self.bytes = ab; ab = ab.slice(0); return root.BOH_DECODE ? root.BOH_DECODE.decode(o.AC, ab, self.dir + idx.file) : new Promise(function (res, rej) { o.AC.decodeAudioData(ab, res, rej); }); })
+              .then(function (b) { self.buf = b; self.loading = null; return self; });
           })
           .catch(function (e) { self.err = String(e); self.loading = null; return null; });
         return this.loading;
       },
+      /* A FALL IS RARE: the decoded recording is let go IDLE_MS after the last thing it played ends (its bytes stay) (12/5) */
+      began: function () { this.live++; if (this.sleepT) { clearTimeout(this.sleepT); this.sleepT = null; } },
+      ended: function () { var self = this; this.live = Math.max(0, this.live - 1); if (this.live || this.sleepT || typeof setTimeout !== 'function') return;
+        this.sleepT = setTimeout(function () { self.sleepT = null; if (!self.live && !self.playing && self.buf) { self.buf = null; self.log.push({ released: true, t: Date.now() }); } }, this.IDLE_MS); },
       stop: function () {
         var p = this.playing; this.playing = null; if (!p) return;
         try { var AC = p.s.context; p.g.gain.setTargetAtTime(0, AC.currentTime, 0.05); p.s.stop(AC.currentTime + 0.3); } catch (_e) {}
@@ -46,8 +53,8 @@
           var s = AC.createBufferSource(), g = AC.createGain();
           s.buffer = self.buf; g.gain.value = Math.pow(10, (self.idx.db || -10) / 20);
           s.connect(g); g.connect(o.bus); s.start(at);
-          var rec = { s: s, g: g, id: id }; self.playing = rec;
-          s.onended = function () { if (self.playing === rec) self.playing = null; try { s.disconnect(); g.disconnect(); } catch (_e) {} };
+          var rec = { s: s, g: g, id: id }; self.playing = rec; self.began();
+          s.onended = function () { if (self.playing === rec) self.playing = null; try { s.disconnect(); g.disconnect(); } catch (_e) {} self.ended(); };
           var in_ms = Math.round((at - AC.currentTime) * 1000);
           self.log.push({ id: id, at: at, in_ms: in_ms, t: Date.now() }); if (self.log.length > 20) self.log.shift();
           return { in_ms: in_ms, at: at };
@@ -66,8 +73,8 @@
           s.buffer = self.buf; s.connect(g); g.connect(o.bus);
           g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(v, at + 0.04);
           g.gain.setValueAtTime(v, at + dur - 0.12); g.gain.linearRampToValueAtTime(0, at + dur);
-          s.start(at, from, dur);
-          s.onended = function () { try { s.disconnect(); g.disconnect(); } catch (_e) {} };
+          s.start(at, from, dur); self.began();
+          s.onended = function () { try { s.disconnect(); g.disconnect(); } catch (_e) {} self.ended(); };
           var in_ms = Math.round((at - AC.currentTime) * 1000);
           self.log.push({ id: id, under: true, from: from, dur: dur, at: at, in_ms: in_ms, t: Date.now() }); if (self.log.length > 20) self.log.shift();
           return { in_ms: in_ms, at: at };

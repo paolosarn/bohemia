@@ -8982,15 +8982,38 @@ const SND = {
   /* THE PUNCH HEARD (SOUNDS 11/3, ask 266): a machine's step is steel and servo; who swung */
   step: function () { tone(70, 0.05, 0.05, 'triangle'); },
   metal: function (u) { if (u && u.machine) sfx('fight_step', { side: u.side, machine: true }); },   /* a man's step stays this one (his DOWN on REAL SHOES IN THE FIGHT, 10/18) */
-  swing: function (u, e) { sfx('swing_air', u ? { side: u.side, machine: !!u.machine, heavy: !!(e && e.hands === 2) } : undefined); },   /* a two-handed weapon's sweep is heavier (SOUNDS THREE 12/1, rule 499 note 8) */
+  swing: function (u, e) { const w = u && u.weapon; sfx('swing_air', u ? { side: u.side, machine: !!u.machine, heavy: !!(e && e.hands === 2) || SND.heavyArm(w), kind: SND.kindOf(w, w && ((w.of && w.of.class) || w.class)) } : undefined); },   /* and its kind: a club roars, a blade whistles (SOUNDS FIVE 12/5) */   /* a two-handed weapon's sweep is heavier (SOUNDS THREE 12/1, rule 499 note 8) */
   /* a blow is a blow (melee), its kind (blunt or blade, SND.death's rule) and whether it landed on steel; a beast's blow names the
      beast (striker: its kind), so the shell plays the animal, never the pipe (FIXES 4 11/27, ask row 749) */
   blow: function (u, t) { const w = u && u.weapon, c = w && ((w.of && w.of.class) || w.class), bk = SND.beastOf(u);
     const f = { melee: true, side: u ? u.side : null, target_machine: !!(t && t.machine),
-      blow: ['mace', 'hammer', 'flail', 'natural', 'throwing'].indexOf(c) >= 0 || !c ? 'blunt' : ['dagger', 'spear', 'polearm'].indexOf(c) >= 0 ? 'piercing' : 'cutting' };
+      blow: ['mace', 'hammer', 'flail', 'natural', 'throwing'].indexOf(c) >= 0 || !c ? 'blunt' : ['dagger', 'spear', 'polearm'].indexOf(c) >= 0 ? 'piercing' : 'cutting',
+      kind: SND.kindOf(w, c), heavy_arm: SND.heavyArm(w) };   /* THE WEIGHT (SOUNDS FIVE 12/5, rule 515(a)): which weapon it is, so it sounds like itself */
     if (bk) f.striker = bk;
     if (u && u.dog) f.dog = true;   /* his dog on the belt bites as a dog (SOUNDS THREE 12/1, rule 499(f)) */
     return f; },
+  /* THE WEIGHT (SOUNDS FIVE 12/5, rule 515(a), Paolo 12/5 NOTE 14: 'not enough weight between the weapon types... their own sound
+     effects... moan and grunt as they get hit'): a weapon's family for its swing, its hit and its miss. ARMORY 6's one read first
+     ((w.of && w.of.hits_as) || w.hits_as: club, blade, pistol, rifle, shotgun, heavy, every weapons.json row), folded for the ear:
+     a blade on a spear or a pole is a thrust ('point': Battle Brothers' thrust is not its slash); a heavy one is its own family by
+     its class (a hammer a club, a greatsword a blade), the weight laid on by heavyArm; bare fists are a fist (a punch, not a pipe);
+     a gun's kind is its shot (the guns heard) */
+  kindOf: function (w, c) { if (!w || w.fists) return 'fist';
+    const h = (w.of && w.of.hits_as) || w.hits_as;
+    const fam = ['mace', 'hammer', 'flail'].indexOf(c) >= 0 ? 'club' : ['spear', 'polearm'].indexOf(c) >= 0 ? 'point' : ['sword', 'axe', 'cleaver'].indexOf(c) >= 0 ? 'blade' : null;
+    if (h === 'heavy') return fam || 'club';
+    if (h === 'blade') return fam === 'point' ? 'point' : 'blade';
+    return h || fam || 'fist'; },
+  heavyArm: function (w) { return !!w && ((w.of && w.of.hits_as) || w.hits_as) === 'heavy'; },   /* ARMORY 6's 'heavy': every blow it lands carries the weight */
+  /* who was struck and how hard: his voice (a man, a woman, a beast; nothing for a machine, a ghost or a cutout), the blow's severity
+     (punchSev: the same number the freeze and the kick read), heavy at ours.punch.heavy_sev, and whether it put him down (then the
+     fall's sounds speak for him, no grunt). e is the attack's own note (its hp and armour); without it, the blow kept on him. */
+  struck: function (t, e) { if (!t) return {};
+    const o = { who: t.id }, bk = t.dog ? 'dog' : SND.beastOf(t), b = e || t._blow;
+    if (!(t.machine || t.ghost || t.decoy)) { o.voice = bk ? 'beast' : t.sex === 'f' ? 'woman' : 'man'; if (bk) o.beast = bk; }
+    if (b) { o.sev = Math.round(punchSev(t, b) * 100) / 100; o.heavy = o.sev >= R('ours.punch').heavy_sev; }
+    if (!FIGHT.onField(t)) o.down = true;
+    return o; },
   /* the beast a unit is (its kind), or null for a man: one reading for its blow and its death */
   beastOf: function (u) { return u && (u.beast || /wolf|hyena|dog|hound|unhold|lindwurm|schrat|kraken|ghoul|nachzehrer|serpent|spider|webknecht/.test(u.kind || '')) ? (u.kind || String(u.beast)) : null; },
   /* the body lands on the fall's last key: COMBAT's thud (thudAt), heard where it is seen */
@@ -8999,8 +9022,9 @@ const SND = {
   /* ranged vs melee picks the material (a bullet landing is not a pipe landing); head is
      'vital' ("worse than a hit, not yet a kill"); hurtsYou is 'hurt', the one sound in the
      whole catalogue built to mean "that was you" rather than "you did that". */
-  resolve: function (ranged, head, hurtsYou, f, u, t) {
+  resolve: function (ranged, head, hurtsYou, f, u, t, e) {
     if (!ranged && u) f = Object.assign(SND.blow(u, t), f || {});   /* THE PUNCH HEARD: a blow says so */
+    f = Object.assign(f || {}, SND.struck(t, e));   /* THE WEIGHT: who was struck, how hard (SOUNDS FIVE 12/5) */
     if (hurtsYou) { sfx('hurt', f); return; }
     sfx(head ? 'vital' : (ranged ? 'hit' : 'melee_hit'), f);
   },
@@ -10157,7 +10181,7 @@ function startAnimHeard(a) {
     if (ranged && !sling && FIGHT.isGun(u.weapon)) wShot(u, t, a.at + B * 0.35, B);   /* __THE_FIGHTS_WEIGHT__: the shot flares */
     if (ranged && !sling && FIGHT.isGun(u.weapon)) shotFelt(u, t, a.at + B * 0.35, B);   /* __EVERY_SHOT_IS_FELT__ (rule 450(b)): the barrel's flash and the white hit, anyone's gun */
     if (sling && e.hit) later(function () { sfx('stone_bite', { side: u.side }); }, B * 0.45);
-    later(function () { const bf = ranged ? bullet('lands', u, t, e) : undefined; e.hit ? SND.resolve(ranged, !!e.head, t.side === 'you', bf, u, t) : wBlocked(u, t, e, ranged) ? wBlockSound(u, t) : SND.miss(bf, ranged ? null : u); }, B * 0.45);   /* __THE_FIGHTS_WEIGHT__: a block is BLOCKED */
+    later(function () { const bf = ranged ? bullet('lands', u, t, e) : undefined; e.hit ? SND.resolve(ranged, !!e.head, t.side === 'you', bf, u, t, e) : wBlocked(u, t, e, ranged) ? wBlockSound(u, t) : SND.miss(bf, ranged ? null : u); }, B * 0.45);   /* __THE_FIGHTS_WEIGHT__: a block is BLOCKED */
     onTime(function () { if (e.hit && t.side === 'you') MUSIC.hit(t, e); if (u.side === 'you' && crewControlled(u) && !e.free) resultSay(e, a.also);
       /* THE CREW CALLS IT (rule 143(c)): his men's shots, a hit or a miss, the man of theirs who slips it */
       if (u.side === 'you') callSoon(e.hit ? 'hit' : into ? 'miss' : (t._dodged || 0) >= 1 + 1 ? 'dodged' : 'miss', t); }, B * 0.45);
@@ -10171,7 +10195,7 @@ function startAnimHeard(a) {
     /* WEAPON SHAPES: every other man the sweep caught, a sixteenth apart after the first, his own sound and his own mark */
     (a.also || []).forEach(function (o, i) {
       const ot = FIGHT.byId(o.to); if (!ot) return;
-      later(function () { const bf = ranged ? bullet('lands', u, ot, o) : undefined; o.hit ? SND.resolve(ranged, !!o.head, ot.side === 'you', bf, u, ot) : wBlocked(u, ot, o, ranged) ? wBlockSound(u, ot) : SND.miss(bf, ranged ? null : u); if (o.hit && ot.side === 'you') MUSIC.hit(ot, o); }, B * (0.45 + 0.25 * (i + 1)));
+      later(function () { const bf = ranged ? bullet('lands', u, ot, o) : undefined; o.hit ? SND.resolve(ranged, !!o.head, ot.side === 'you', bf, u, ot, o) : wBlocked(u, ot, o, ranged) ? wBlockSound(u, ot) : SND.miss(bf, ranged ? null : u); if (o.hit && ot.side === 'you') MUSIC.hit(ot, o); }, B * (0.45 + 0.25 * (i + 1)));
       if (o.hit) { UI.hitUntil = UI.hitUntil || {}; UI.hitUntil[ot.id] = a.at + B * 1.5; (UI.hitFrom = UI.hitFrom || {})[ot.id] = a.at + B * (0.45 + 0.25 * (i + 1)); goreHit(ot, u, o.hp, a.at + B * (0.45 + 0.25 * (i + 1))); punchLand(u, ot, o, a.at + B * (0.45 + 0.25 * (i + 1)), B, ranged); }
       else if (wBlocked(u, ot, o, ranged)) wBlockLand(u, ot, a.at + B * (0.45 + 0.25 * (i + 1)), B);   /* __THE_FIGHTS_WEIGHT__ */
       pop(ot, '', o.hit ? (o.head ? '#ff8a6a' : '#f0b3a5') : '#8f8678', o.hit && o.head,

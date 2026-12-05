@@ -38,6 +38,7 @@
      every sound the table names is felt with no edit in the sound code; the table is records/target/bb/haptics.json; BUZZ on the gear's card -->
 <script src="../engine/bohemia_haptics.js"></script>
 <script src="../engine/bohemia_water_heard.js"></script>  <!-- SOUNDS FOUR 12/4 (rule 501): the rain, the washes running, far thunder, the raft and the lake boat, heard on the map -->
+<script src="../engine/bohemia_decode.js"></script>  <!-- SOUNDS FIVE 12/5 (row 869, rule 512(c)): ONE DECODER, at the rate each sound's band needs (the voices, the deaths and the songs at half the memory, the same sound), and the fight's own sounds let go after the fight -->
 <!-- __IT_GOES_ON_HIS_HOME_SCREEN__ -- IT GOES ON HIS HOME SCREEN (demo board row 6).
      iOS DOES NOT read the manifest's icons for the springboard: it reads
      apple-touch-icon, and that element OVERRIDES the manifest list where both
@@ -1591,7 +1592,7 @@ var BOH_FRONT_LOGO_B64 = "iVBORw0KGgoAAAANSUhEUgAAAZAAAACCCAIAAADntAm/AADrU0lEQV
        silent with every source check still green. The gate caught it.) -->
   <div id="standalonenote" style="display:none;position:absolute;left:14px;right:14px;bottom:34px;
        font:11px ui-monospace,monospace;color:#8d7c5e;letter-spacing:1px;line-height:1.5;text-align:center"></div>
-  <div id="buildstamp" style="position:absolute;bottom:10px;left:0;right:0;text-align:center;font:10px ui-monospace,monospace;color:#6a5a3e;letter-spacing:2px">BUILD 12/5g - THE RAFT WEARS ITS NAME</div>
+  <div id="buildstamp" style="position:absolute;bottom:10px;left:0;right:0;text-align:center;font:10px ui-monospace,monospace;color:#6a5a3e;letter-spacing:2px">BUILD 12/5h - THE WEIGHT AND THE GRUNTS</div>
   <!-- THIS TAG CLOSES THE FRONT SPLASH. IT IS ON ITS OWN LINE ON PURPOSE.
        Twice on 8/2 a lane updating the build stamp above ate it, which nested
        the whole app inside the splash - so tapping the splash hid the splash
@@ -22829,15 +22830,18 @@ drawLogoBig();requestAnimationFrame(loop);
     opts = opts || {};
     var rnd = opts.random || Math.random;
     var S = {
-      NUM: NUM, dir: opts.dir || 'vote/guns_heard/', buf: {}, loading: {}, last: {}, log: [], count: 0,
+      NUM: NUM, dir: opts.dir || 'vote/guns_heard/', buf: {}, bytes: {}, loading: {}, last: {}, log: [], count: 0,
+      /* THE FIGHT'S OWN SOUND ONLY IN A FIGHT (12/5, row 869): every decoded gun let go (8 MB on a laptop); the bytes stay */
+      release: function () { var n = Object.keys(this.buf).length; this.buf = {}; this.loading = {}; return n > 0; },
       gunOf: function (cls) { return GUN_OF[cls] || null; },
       file: function (kind, gun, side, version) { return kind === 'reload' ? 'reload_' + gun + '_' + version + '.mp3' : 'guns_' + gun + '_' + side + '_' + version + '.mp3'; },
       load: function (AC, name) {
         var self = this; if (this.buf[name]) return Promise.resolve(this.buf[name]);
         if (this.loading[name]) return this.loading[name];
-        return (this.loading[name] = fetch(this.dir + name)
-          .then(function (r) { if (!r.ok) throw new Error(name + ' ' + r.status); return r.arrayBuffer(); })
-          .then(function (ab) { return new Promise(function (res, rej) { AC.decodeAudioData(ab, res, rej); }); })
+        /* the bytes are kept (a gun's file is 0.1 MB), so guns let go after a fight decode again with no second download (SOUNDS FIVE 12/5) */
+        return (this.loading[name] = (this.bytes[name] ? Promise.resolve(this.bytes[name]) : fetch(this.dir + name)
+          .then(function (r) { if (!r.ok) throw new Error(name + ' ' + r.status); return r.arrayBuffer(); }))
+          .then(function (ab) { self.bytes[name] = ab; ab = ab.slice(0); return new Promise(function (res, rej) { AC.decodeAudioData(ab, res, rej); }); })
           .then(function (b) { self.buf[name] = b; return b; })
           .catch(function (e) { delete self.loading[name]; self.log.push({ name: name, err: String(e) }); throw e; }));
       },
@@ -23113,6 +23117,10 @@ drawLogoBig();requestAnimationFrame(loop);
     out: function () { return window.__sfxOut ? window.__sfxOut() : null; },
     clock: function () { try { return { playing: MUS.playing, nextT: MUS.nextT, step: MUS.step }; } catch (_e) { return null; } }
   });
+  /* the guns only fire in a fight: let their decoded takes go after it, decode them again (from the kept bytes) when the next one
+     comes up; the landings stay (the count-up's ticks are heard on the map too) (SOUNDS FIVE 12/5, row 869) */
+  if (window.BOH_DECODE) BOH_DECODE.fightOnly('guns', { release: function () { return !!(B.guns && B.guns.release()); },
+    wake: function () { var o = B.ctx(); if (o && B.guns && B.ready() && !Object.keys(B.guns.buf).length && !Object.keys(B.guns.loading).length) B.guns.preload(o.AC, 'a').catch(function () {}); } });
   function roster(src) {
     try { var F = window.nfFight ? nfFight(src) : null; if (F && F.S && F.S.units) B.readRoster(F.S.units); } catch (_e) {}
   }
@@ -23207,7 +23215,7 @@ drawLogoBig();requestAnimationFrame(loop);
     var rnd = opts.random || Math.random;
     var nowMs = opts.now || function () { return (root.performance && performance.now()) || Date.now(); };
     var S = {
-      NUM: NUM, dir: opts.dir || 'fight_death/', idx: null, buf: null, loading: null, err: null,
+      NUM: NUM, dir: opts.dir || 'fight_death/', idx: null, buf: null, bytes: null, loading: null, err: null,
       lastTake: {}, lastAny: null, live: 0, playing: [], log: [], count: 0, lastShot: -1e9,
       out: opts.out || null,
       ready: function () { return !!(this.idx && this.buf); },
@@ -23215,15 +23223,22 @@ drawLogoBig();requestAnimationFrame(loop);
       load: function () {
         var self = this, o = this.ctx(); if (this.loading || !o) return this.loading;
         var AC = o.AC;
-        this.loading = fetch(this.dir + 'index.json').then(function (r) { if (!r.ok) throw new Error('index ' + r.status); return r.json(); })
+        /* ONE DECODER (SOUNDS FIVE 12/5, row 869): the deaths' band ends under 11 kHz, so 22.05 kHz holds them whole at half the
+           memory; the file's bytes are kept (0.8 MB) so a sprite let go after a fight decodes again without a second download */
+        var dec = function (ab) { var u = self.dir + self.idx.file; return root.BOH_DECODE ? root.BOH_DECODE.decode(AC, ab, u) : new Promise(function (res, rej) { AC.decodeAudioData(ab, res, rej); }); };
+        this.loading = (this.bytes && this.idx ? Promise.resolve(this.idx) : fetch(this.dir + 'index.json').then(function (r) { if (!r.ok) throw new Error('index ' + r.status); return r.json(); }))
           .then(function (idx) {
-            return fetch(self.dir + idx.file).then(function (r) { if (!r.ok) throw new Error(idx.file + ' ' + r.status); return r.arrayBuffer(); })
-              .then(function (ab) { return new Promise(function (res, rej) { AC.decodeAudioData(ab, res, rej); }); })
-              .then(function (b) { self.buf = b; self.idx = idx; });
+            self.idx = idx;
+            return (self.bytes ? Promise.resolve(self.bytes) : fetch(self.dir + idx.file).then(function (r) { if (!r.ok) throw new Error(idx.file + ' ' + r.status); return r.arrayBuffer(); }))
+              .then(function (ab) { self.bytes = ab; return dec(ab.slice(0)); })
+              .then(function (b) { self.buf = b; self.loading = null; });
           })
           .catch(function (e) { self.err = String(e); self.loading = null; });
         return this.loading;
       },
+      /* THE FIGHT'S OWN SOUND ONLY IN A FIGHT (12/5): let go of the decoded sprite (a death only happens in a fight); its bytes stay */
+      release: function () { if (!this.buf || this.playing.length) return false; this.buf = null; this.loading = null; return true; },
+      wake: function () { if (!this.ready() && !this.loading) this.load(); },
       /* never the take that just played (per voice), nor the very take the last death played */
       pick: function (name, n) {
         var last = this.lastTake[name] === undefined ? -1 : this.lastTake[name], k;
@@ -23285,6 +23300,9 @@ drawLogoBig();requestAnimationFrame(loop);
     dir: 'fight_death/',
     out: function () { return window.__sfxOut ? window.__sfxOut() : null; }
   });
+  /* a death only happens in a fight: let go of the decoded sprite after it, decode it again when the next one comes up (SOUNDS FIVE
+     12/5, row 869: engine/bohemia_decode.js) */
+  if (window.BOH_DECODE) BOH_DECODE.fightOnly('death', D);
   addEventListener('message', function (ev) {
     var d = ev && ev.data; if (!d || !d.type) return;
     try { if (d.type === 'BOHEMIA_COMBAT_STARTED' && !D.ready()) D.load(); } catch (_e) {}
@@ -23324,6 +23342,13 @@ drawLogoBig();requestAnimationFrame(loop);
      kill / went_down {victim:'machine'}  a machine going down
      let_go                         the dog on his belt let go: a big dog's bark (12/1)
      swing_air {heavy}              a two-handed weapon's sweep, heavier (12/1); a blow {dog} the dog's own bite (12/1)
+     THE WEIGHT (SOUNDS FIVE 12/5, VAMILY rule 515(a), Paolo 12/5 NOTE 14: 'not enough weight between the weapon types... their
+     own sound effects... moan and grunt as they get hit'): {kind: club | blade | point | fist, heavy_arm} picks the weapon's own swing, hit
+     and miss (a gun's are the bullets'); {heavy} on a hit (its severity at ours.punch.heavy_sev) lays the heavy hit under the
+     blow; {voice: man | woman | beast, beast, who, down} makes the struck one cry out a beat's sixteenth after the blow (a grunt,
+     a groan on a heavy hit, a beast's own cry: MADE by a model of a throat, never a recording of a person), his men close, theirs
+     over there, never twice inside NUM.AGAIN for one man, never when the blow put him down (the fall speaks for him). On a shot
+     the cry plays and the bullets still land: the voice never claims a shot.
      body_land, high_ground, fight_step {machine: a machine's only; a man's step stays the fight's own, his DOWN 10/18}, road_stop, boss_found, they_come, camp_make, camp_break,
      phone_tap, phone_open, phone_close
    Until its sprite is in (300 KB, late), it claims nothing and the game plays what it played before.
@@ -23334,10 +23359,22 @@ drawLogoBig();requestAnimationFrame(loop);
   'use strict';
   var NUM = {
     RATE: 0.03, DB: 1.0,          /* each play a hair faster or slower, louder or softer: no two blows the same */
-    VOICES: 10,                   /* punch voices ringing at once, at most; an eleventh lets the oldest one's tail go */
+    VOICES: 12,                   /* punch voices ringing at once, at most; a thirteenth lets the oldest one's tail go (12 since the cries, 12/5) */
     PRE: 0.004,                   /* start 4 ms early: an mp3's encoder delay never eats the attack */
-    WITHIN: 1400                  /* ms: a fall with no facts belongs to a shot heard this long before it (the bullets') */
+    WITHIN: 1400,                 /* ms: a fall with no facts belongs to a shot heard this long before it (the bullets') */
+    CRY: 0.035,                   /* s: the cry after the blow (the air knocked out of him comes after the blow, never with it) */
+    HEAVY_AT: 0.006,              /* s: the heavy hit under the blow, a hair behind its attack so the blow's own edge leads */
+    SHOT_HEAVY_DB: -3,            /* the heavy hit under a round is the body taking it, a little under a blow's */
+    FAR_DB: -4.0, FAR_LP: 5200,   /* theirs: over there, the bullets' own numbers */
+    AGAIN: 450,                   /* ms: one man cries once for a burst or a sweep, not three times */
+    BIG_RATE: 0.86                /* a two-handed club's swing: the club's own, slower (the tape way: slower is heavier) */
   };
+  var KIND_SWING = { club: 'swing_club', blade: 'swing_blade', point: 'swing_point' };
+  var KIND_HIT = { club: 'club_hit', blade: 'blade', point: 'point_hit', fist: 'blunt' };
+  var KIND_MISS = { club: 'miss_club', blade: 'miss_blade', point: 'miss_point', fist: 'scuff' };
+  /* a sprite from before the weight (no such voice): the voice it had */
+  var BEFORE = { swing_club: 'swing', swing_blade: 'swing', swing_point: 'swing', club_hit: 'blunt', point_hit: 'blade',
+    miss_club: 'scuff', miss_blade: 'scuff', miss_point: 'scuff' };
   var ONLY = { high_ground: ['high'], road_stop: ['road_stop'], boss_found: ['boss_found'], they_come: ['they_come'],
     camp_make: ['camp_make'], camp_break: ['camp_break'], phone_tap: ['phone_tap'], phone_open: ['phone_open'], phone_close: ['phone_close'],
     let_go: ['dog_bark'] };   /* the dog on his belt let go: a real big dog barking, running (SOUNDS THREE 12/1, rule 499(f)) */
@@ -23350,20 +23387,54 @@ drawLogoBig();requestAnimationFrame(loop);
     var D = root.BOH_DEATH, a = D && D.animalOf ? D.animalOf(m.striker) : 'canine';
     return 'beast_' + (a === 'big' || a === 'cat' ? a : 'canine');
   }
-  /* the facts -> [voices] to play, or null when it is not this player's */
+  /* the weapon's own hit: steel on a machine, the dog's bite, a beast's own blow, else the weapon's family (12/5), else blunt or blade */
+  function hitOf(m) {
+    if (m.target_machine) return 'machine_hit';
+    if (m.dog) return 'dog_bite';   /* his dog bites as a dog, never a coyote (12/1) */
+    return beastOf(m) || (m.kind && KIND_HIT[m.kind]) || blowOf(m);
+  }
+  /* the struck one's cry (12/5): a man's or a woman's grunt, a groan on a heavy hit, a beast's own (BOH_DEATH's animal); none for a
+     machine, a ghost, a cutout, or a man the blow put down */
+  function cryOf(m) {
+    if (!m.voice || m.down || m.target_machine) return null;
+    if (m.voice === 'beast') {
+      var D = root.BOH_DEATH, a = m.beast === 'dog' ? 'canine' : (D && D.animalOf ? D.animalOf(m.beast) : 'canine');
+      return 'hurt_' + (a === 'big' || a === 'cat' ? a : 'canine');
+    }
+    return (m.heavy ? 'groan_' : 'grunt_') + (m.voice === 'woman' ? 'woman' : 'man');
+  }
+  /* the facts -> [voices] to play (a name, or { n, delay, rate, far, db }), or null when it is not this player's */
   function voicesOf(m, recentShot) {
     var ev = m.ev, mach = !!m.machine;
     if (ONLY[ev]) return ONLY[ev];
-    if (ev === 'swing_air') { var sw = m.heavy ? 'swing_big' : 'swing'; return mach ? ['servo', sw] : [sw]; }   /* a two-handed weapon's sweep is heavier (12/1, rule 499 note 8) */
+    if (ev === 'swing_air') {
+      var sw = m.kind && KIND_SWING[m.kind] ? (m.heavy ? (m.kind === 'club' ? { n: 'swing_club', rate: NUM.BIG_RATE } : 'swing_big') : KIND_SWING[m.kind])
+        : (m.heavy ? 'swing_big' : 'swing');   /* a two-handed weapon's sweep is heavier (12/1, rule 499 note 8); each kind its own (12/5) */
+      return mach ? ['servo', sw] : [sw];
+    }
     if (ev === 'fight_step') return mach ? ['metal_step', 'servo'] : null;   /* a man's step stays the fight's own (his DOWN, 10/18) */
     if (ev === 'body_land') return mach ? ['thud', 'metal_step'] : ['thud'];
     if ((ev === 'kill' || ev === 'went_down') && m.victim === 'machine') return ['machine_fall'];
-    if (!m.melee) { if (ev === 'went_down' && !m.gun && !recentShot) return ['down']; return null; }
-    if (ev === 'melee_hit' || ev === 'vital') return [m.target_machine ? 'machine_hit' : m.dog ? 'dog_bite' : beastOf(m) || blowOf(m)];   /* his dog bites as a dog, never a coyote (12/1) */
-    if (ev === 'miss') return ['scuff'];
-    if (ev === 'hurt') return [(m.dog && 'dog_bite') || beastOf(m) || 'hurt_body'];
+    var hitEv = ev === 'melee_hit' || ev === 'vital' || ev === 'hit' || ev === 'hurt', far = ev !== 'hurt';   /* 'hurt' is one of his: close */
+    var cry = hitEv ? cryOf(m) : null, out;
+    if (!m.melee) {
+      if (ev === 'went_down' && !m.gun && !recentShot) return ['down'];
+      if (!hitEv || !(m.voice || m.heavy)) return null;
+      /* a round in a man: the bullets land it; this adds only the body taking a heavy one and his cry */
+      out = [];
+      if (m.heavy && !m.target_machine && m.voice) out.push({ n: 'heavy_hit', delay: NUM.HEAVY_AT, db: NUM.SHOT_HEAVY_DB, far: far });
+      if (cry) out.push({ n: cry, delay: NUM.CRY, far: far, cry: true });
+      return out.length ? out : null;
+    }
+    if (ev === 'miss') return [(m.kind && KIND_MISS[m.kind]) || 'scuff'];
     if (ev === 'went_down') return ['down'];
-    return null;
+    if (!hitEv || ev === 'hit') return null;
+    /* a blow: the weapon's own hit, the weight under a heavy one, his cry after it (12/5); a blow on one of his with no facts (a
+       page from before) keeps the old close blow */
+    out = [ev === 'hurt' && !m.kind && !m.dog && !beastOf(m) ? 'hurt_body' : hitOf(m)];
+    if ((m.heavy || m.heavy_arm) && !m.target_machine) out.push({ n: 'heavy_hit', delay: NUM.HEAVY_AT });   /* a heavy blow, or any blow of a heavy weapon (ARMORY 6's 'heavy') */
+    if (cry) out.push({ n: cry, delay: NUM.CRY, far: far, cry: true });
+    return out;
   }
 
   function make(opts) {
@@ -23394,7 +23465,8 @@ drawLogoBig();requestAnimationFrame(loop);
         if (n < 2) k = 0; else if (last < 0) k = (rnd() * n) | 0; else { k = (rnd() * (n - 1)) | 0; if (k >= last) k++; }
         this.lastTake[name] = k; return k;
       },
-      voice: function (name, o) {
+      voice: function (name, o, x) {
+        x = x || {};
         var v = this.idx && this.idx.voices[name]; if (!v || !this.buf) return null;
         var AC = o.AC;
         while (this.playing.length >= NUM.VOICES) {
@@ -23402,18 +23474,21 @@ drawLogoBig();requestAnimationFrame(loop);
           try { old.g.gain.setTargetAtTime(0, AC.currentTime, 0.01); old.s.stop(AC.currentTime + 0.05); } catch (_e) {}
         }
         var k = this.pick(name, v.takes.length), tk = v.takes[k];
-        var s = AC.createBufferSource(), g = AC.createGain(), self = this;
-        s.buffer = this.buf; s.playbackRate.value = 1 + (rnd() * 2 - 1) * NUM.RATE;
-        var db = (v.db || 0) + (rnd() * 2 - 1) * NUM.DB;
+        var s = AC.createBufferSource(), g = AC.createGain(), self = this, lp = null;
+        var rate = (x.rate || 1) * (1 + (rnd() * 2 - 1) * NUM.RATE);
+        s.buffer = this.buf; s.playbackRate.value = rate;
+        var db = (v.db || 0) + (x.db || 0) + (x.far ? NUM.FAR_DB : 0) + (rnd() * 2 - 1) * NUM.DB;
         g.gain.value = Math.pow(10, db / 20);
-        s.connect(g); g.connect(o.bus);
-        var at = AC.currentTime;
-        s.start(at, Math.max(0, tk[0] - NUM.PRE), tk[1] + NUM.PRE);
+        s.connect(g);
+        if (x.far) { lp = AC.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = NUM.FAR_LP; g.connect(lp); lp.connect(o.bus); }   /* over there: the bullets' far */
+        else g.connect(o.bus);
+        var at = AC.currentTime + (x.delay || 0);
+        s.start(at, Math.max(0, tk[0] - NUM.PRE), tk[1] + NUM.PRE);   /* the take's length in the sprite's own time, at any rate */
         var rec = { s: s, g: g, name: name }; this.playing.push(rec);
         /* let go of every node when it ends (WebKit frees a node only when its collector reaches it) */
-        s.onended = function () { var i = self.playing.indexOf(rec); if (i >= 0) self.playing.splice(i, 1); try { s.disconnect(); g.disconnect(); } catch (_e) {} };
+        s.onended = function () { var i = self.playing.indexOf(rec); if (i >= 0) self.playing.splice(i, 1); try { s.disconnect(); g.disconnect(); if (lp) lp.disconnect(); } catch (_e) {} };
         this.count++;
-        this.log.push({ voice: name, take: k, db: +db.toFixed(1), t: nowMs() }); if (this.log.length > 300) this.log.shift();
+        this.log.push({ voice: name, take: k, db: +db.toFixed(1), t: nowMs(), far: !!x.far, delay: x.delay || 0, rate: +rate.toFixed(3) }); if (this.log.length > 300) this.log.shift();
         return s;
       },
       heard: function (m) {
@@ -23422,17 +23497,28 @@ drawLogoBig();requestAnimationFrame(loop);
         var names = voicesOf(m, nowMs() - this.lastShot < NUM.WITHIN); if (!names) return null;
         var o = this.ctx(); if (!o) return null;
         if (!this.ready()) { if (!this.loading) this.load(); return null; }   /* never silent where it was not: the old sound until this is in */
-        if (/^beast_/.test(names[0]) && !this.idx.voices[names[0]]) names = [m.ev === 'hurt' ? 'hurt_body' : blowOf(m)];   /* a sprite from before the beasts: the blow it had */
-        var any = false;
-        for (var i = 0; i < names.length; i++) if (this.voice(names[i], o)) any = true;
+        if (typeof names[0] === 'string' && /^beast_/.test(names[0]) && !this.idx.voices[names[0]]) names = [m.ev === 'hurt' ? 'hurt_body' : blowOf(m)];   /* a sprite from before the beasts: the blow it had */
+        var any = false, claim = false, t = nowMs(), self = this;
+        this.cried = this.cried || {};
+        for (var i = 0; i < names.length; i++) {
+          var x = typeof names[i] === 'string' ? { n: names[i] } : names[i], n = x.n;
+          if (!this.idx.voices[n] && BEFORE[n]) n = BEFORE[n];   /* a sprite from before the weight: the voice it had */
+          if (x.cry) {   /* one man cries once for a burst or a sweep */
+            if (m.who != null && t - (this.cried[m.who] || -1e9) < NUM.AGAIN) continue;
+            if (m.who != null) this.cried[m.who] = t;
+          }
+          if (this.voice(n, o, x)) { any = true; if (!x.cry && n !== 'heavy_hit') claim = true; }
+        }
         if (!any) return null;
+        if (!m.melee && (m.ev === 'hit' || m.ev === 'vital' || m.ev === 'hurt')) return null;   /* a round: the bullets still land it */
+        if (!claim && m.ev !== 'swing_air') return null;
         return m.ev === 'hurt' ? null : 'done';   /* 'hurt' is his ruled 'that was you': it always plays on top */
       }
     };
     return S;
   }
 
-  root.BOH_PUNCH = { NUM: NUM, voicesOf: voicesOf, beastOf: beastOf, make: make };
+  root.BOH_PUNCH = { NUM: NUM, voicesOf: voicesOf, beastOf: beastOf, hitOf: hitOf, cryOf: cryOf, KIND_SWING: KIND_SWING, KIND_HIT: KIND_HIT, KIND_MISS: KIND_MISS, make: make };
 })(typeof window !== 'undefined' ? window : globalThis);
 /* ---- __THE_PUNCH_HEARD__: the glue (tools/bohemia_sounds_the_punch_patch.py) ---- */
 (function () {
@@ -23481,21 +23567,28 @@ drawLogoBig();requestAnimationFrame(loop);
   function make(opts) {
     opts = opts || {};
     var R = {
-      dir: opts.dir || 'radio/', idx: null, buf: null, loading: null, err: null, playing: null, log: [],
+      dir: opts.dir || 'radio/', idx: null, buf: null, bytes: null, loading: null, err: null, playing: null, log: [], live: 0, sleepT: null, IDLE_MS: 30000,
       out: opts.out || null,
       ctx: function () { var o = this.out && this.out(); return o && o.AC ? o : null; },
       ready: function () { return !!(this.idx && this.buf); },
       load: function () {
         var self = this, o = this.ctx(); if (this.loading || !o) return this.loading;
-        this.loading = fetch(this.dir + 'index.json').then(function (r) { if (!r.ok) throw new Error('index ' + r.status); return r.json(); })
+        /* ONE DECODER (SOUNDS FIVE 12/5, row 869): a handheld's band ends under 10 kHz, so 22.05 kHz holds it whole at half the
+           memory (16.8 -> 8.4 MB on a laptop); its bytes are kept (0.5 MB) so a recording let go when idle decodes again unfetched */
+        this.loading = (this.idx && this.bytes ? Promise.resolve(this.idx) : fetch(this.dir + 'index.json').then(function (r) { if (!r.ok) throw new Error('index ' + r.status); return r.json(); }))
           .then(function (idx) {
-            return fetch(self.dir + idx.file).then(function (r) { if (!r.ok) throw new Error(idx.file + ' ' + r.status); return r.arrayBuffer(); })
-              .then(function (ab) { return new Promise(function (res, rej) { o.AC.decodeAudioData(ab, res, rej); }); })
-              .then(function (b) { self.buf = b; self.idx = idx; return self; });
+            self.idx = idx;
+            return (self.bytes ? Promise.resolve(self.bytes) : fetch(self.dir + idx.file).then(function (r) { if (!r.ok) throw new Error(idx.file + ' ' + r.status); return r.arrayBuffer(); }))
+              .then(function (ab) { self.bytes = ab; ab = ab.slice(0); return root.BOH_DECODE ? root.BOH_DECODE.decode(o.AC, ab, self.dir + idx.file) : new Promise(function (res, rej) { o.AC.decodeAudioData(ab, res, rej); }); })
+              .then(function (b) { self.buf = b; self.loading = null; return self; });
           })
           .catch(function (e) { self.err = String(e); self.loading = null; return null; });
         return this.loading;
       },
+      /* A FALL IS RARE: the decoded recording is let go IDLE_MS after the last thing it played ends (its bytes stay) (12/5) */
+      began: function () { this.live++; if (this.sleepT) { clearTimeout(this.sleepT); this.sleepT = null; } },
+      ended: function () { var self = this; this.live = Math.max(0, this.live - 1); if (this.live || this.sleepT || typeof setTimeout !== 'function') return;
+        this.sleepT = setTimeout(function () { self.sleepT = null; if (!self.live && !self.playing && self.buf) { self.buf = null; self.log.push({ released: true, t: Date.now() }); } }, this.IDLE_MS); },
       stop: function () {
         var p = this.playing; this.playing = null; if (!p) return;
         try { var AC = p.s.context; p.g.gain.setTargetAtTime(0, AC.currentTime, 0.05); p.s.stop(AC.currentTime + 0.3); } catch (_e) {}
@@ -23510,8 +23603,8 @@ drawLogoBig();requestAnimationFrame(loop);
           var s = AC.createBufferSource(), g = AC.createGain();
           s.buffer = self.buf; g.gain.value = Math.pow(10, (self.idx.db || -10) / 20);
           s.connect(g); g.connect(o.bus); s.start(at);
-          var rec = { s: s, g: g, id: id }; self.playing = rec;
-          s.onended = function () { if (self.playing === rec) self.playing = null; try { s.disconnect(); g.disconnect(); } catch (_e) {} };
+          var rec = { s: s, g: g, id: id }; self.playing = rec; self.began();
+          s.onended = function () { if (self.playing === rec) self.playing = null; try { s.disconnect(); g.disconnect(); } catch (_e) {} self.ended(); };
           var in_ms = Math.round((at - AC.currentTime) * 1000);
           self.log.push({ id: id, at: at, in_ms: in_ms, t: Date.now() }); if (self.log.length > 20) self.log.shift();
           return { in_ms: in_ms, at: at };
@@ -23530,8 +23623,8 @@ drawLogoBig();requestAnimationFrame(loop);
           s.buffer = self.buf; s.connect(g); g.connect(o.bus);
           g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(v, at + 0.04);
           g.gain.setValueAtTime(v, at + dur - 0.12); g.gain.linearRampToValueAtTime(0, at + dur);
-          s.start(at, from, dur);
-          s.onended = function () { try { s.disconnect(); g.disconnect(); } catch (_e) {} };
+          s.start(at, from, dur); self.began();
+          s.onended = function () { try { s.disconnect(); g.disconnect(); } catch (_e) {} self.ended(); };
           var in_ms = Math.round((at - AC.currentTime) * 1000);
           self.log.push({ id: id, under: true, from: from, dur: dur, at: at, in_ms: in_ms, t: Date.now() }); if (self.log.length > 20) self.log.shift();
           return { in_ms: in_ms, at: at };
@@ -23750,7 +23843,7 @@ drawLogoBig();requestAnimationFrame(loop);
  'use strict';
  if(window.SONGBOOK) return;
  if(typeof MUS==='undefined' || typeof KILLMUS==='undefined') return;
- var BOOK=/*BOOK*/{"made":"10/26","more":"11/27","rule":[207,221,488],"probe":"vote/songs/probe.mp3?v=17c599b6","songs":{"THE VAULT":{"dir":"vote/songs/three_levels/the_vault/","steps":512,"gain_db":0.0,"hit":true,"v":"ee17e16c"},"GHOST IN THE GRID":{"dir":"vote/songs/three_levels/ghost_in_the_grid/","steps":512,"gain_db":0.0,"hit":true,"v":"dfb6deca"},"SLOW BLEED":{"dir":"vote/songs/three_levels/slow_bleed/","steps":512,"gain_db":6.02,"hit":true,"v":"d2f7ae5a"},"SATELLITE PRAYER":{"dir":"vote/songs/three_levels/satellite_prayer/","steps":512,"gain_db":0.0,"hit":true,"v":"e0cb8025"},"SLOW CREEP":{"dir":"vote/songs/three_levels/slow_creep/","steps":512,"gain_db":6.02,"hit":true,"v":"3ddb84f3"},"THE PIT BOSS IS GONE":{"dir":"vote/songs/three_levels/the_pit_boss_is_gone/","steps":512,"gain_db":0.0,"hit":true,"v":"71f360d8"},"THE ORGAN IN THE DROWNED CHAPEL":{"dir":"vote/songs/three_levels/the_organ_in_the_drowned_chapel/","steps":512,"gain_db":0.0,"hit":true,"v":"67757028"},"CAMPFIRE CONFESSION":{"dir":"vote/songs/three_levels/campfire_confession/","steps":512,"gain_db":0.0,"hit":true,"v":"aa065698"},"REPO MAN":{"dir":"vote/songs/three_levels/repo_man/","steps":512,"gain_db":0.0,"hit":true,"v":"5fa24203"},"THE CHURCH CLOCK STRIKES TWELVE":{"dir":"vote/songs/new_four/the_church_clock_strikes_twelve/","steps":512,"gain_db":0.0,"hit":true,"v":"8b55974a","row":{"root":36,"scale":[0,2,3,5,7,8,10],"wave":"sine","kick":[],"bass":[],"hat":[],"inst":{"b":"osc","l":"pad"},"mel":"longs","swing":0,"klay":"drive","rendered":true}},"THE SODA MACHINE STILL TAKES COINS":{"dir":"vote/songs/new_four/the_soda_machine_still_takes_coins/","steps":512,"gain_db":0.0,"hit":true,"v":"0b6fdb32","row":{"root":38,"scale":[0,1,3,5,7,8,10],"wave":"sine","kick":[],"bass":[],"hat":[],"inst":{"b":"osc","l":"pad"},"mel":"longs","swing":0,"klay":"drive","rendered":true}},"THE HELICOPTER THAT NEVER LANDS":{"dir":"vote/songs/new_four/the_helicopter_that_never_lands/","steps":512,"gain_db":0.0,"hit":true,"v":"07355c25","row":{"root":43,"scale":[0,2,3,5,7,9,10],"wave":"sine","kick":[],"bass":[],"hat":[],"inst":{"b":"osc","l":"pad"},"mel":"longs","swing":0,"klay":"drive","rendered":true}},"THE PAWN COUNTER AT FOUR IN THE MORNING":{"dir":"vote/songs/new_four/the_pawn_counter_at_four_in_the_morning/","steps":512,"gain_db":0.0,"hit":true,"v":"65806639","row":{"root":34,"scale":[0,2,3,5,7,8,11],"wave":"sine","kick":[],"bass":[],"hat":[],"inst":{"b":"osc","l":"pad"},"mel":"longs","swing":0,"klay":"drive","rendered":true}},"THE ICE CREAM TRUCK STILL PLAYS ITS SONG":{"dir":"vote/songs/more_songs/the_ice_cream_truck_still_plays_its_song/","steps":512,"gain_db":0.0,"hit":true,"v":"4f2481f3","row":{"root":41,"scale":[0,2,4,6,7,9,11],"wave":"sine","kick":[],"bass":[],"hat":[],"inst":{"b":"osc","l":"pad"},"mel":"longs","swing":0,"klay":"drive","rendered":true}},"THE WEDDING CHAPEL TAKES ONE MORE BOOKING":{"dir":"vote/songs/more_songs/the_wedding_chapel_takes_one_more_booking/","steps":512,"gain_db":0.0,"hit":true,"v":"fa99ee72","row":{"root":41,"scale":[0,2,3,5,7,8,11],"wave":"sine","kick":[],"bass":[],"hat":[],"inst":{"b":"osc","l":"pad"},"mel":"longs","swing":0,"klay":"drive","rendered":true}},"THE LOUNGE SINGER STILL TAKES REQUESTS":{"dir":"vote/songs/more_songs/the_lounge_singer_still_takes_requests/","steps":512,"gain_db":0.0,"hit":true,"v":"acfd368c","row":{"root":44,"scale":[0,2,3,5,7,9,10],"wave":"sine","kick":[],"bass":[],"hat":[],"inst":{"b":"osc","l":"pad"},"mel":"longs","swing":0,"klay":"drive","rendered":true}},"ONE SIGN IN THE BONEYARD STILL BUZZES":{"dir":"vote/songs/more_songs/one_sign_in_the_boneyard_still_buzzes/","steps":512,"gain_db":0.0,"hit":true,"v":"4fc01cac","row":{"root":38,"scale":[0,3,5,7,10],"wave":"sine","kick":[],"bass":[],"hat":[],"inst":{"b":"osc","l":"pad"},"mel":"longs","swing":0,"klay":"drive","rendered":true}},"LAKE MEAD GIVES BACK WHAT IT TOOK":{"dir":"vote/songs/more_songs/lake_mead_gives_back_what_it_took/","steps":512,"gain_db":0.0,"hit":true,"v":"559ba4ef","row":{"root":43,"scale":[0,2,3,7,8],"wave":"sine","kick":[],"bass":[],"hat":[],"inst":{"b":"osc","l":"pad"},"mel":"longs","swing":0,"klay":"drive","rendered":true}},"THE MONORAIL RUNS WITH NOBODY ON IT":{"dir":"vote/songs/more_songs/the_monorail_runs_with_nobody_on_it/","steps":512,"gain_db":0.0,"hit":true,"v":"c10e5fc0","row":{"root":40,"scale":[0,1,4,5,7,8,10],"wave":"sine","kick":[],"bass":[],"hat":[],"inst":{"b":"osc","l":"pad"},"mel":"longs","swing":0,"klay":"drive","rendered":true}},"THE DRIVE-IN SHOWS THE SAME REEL":{"dir":"vote/songs/more_songs/the_drive_in_shows_the_same_reel/","steps":512,"gain_db":0.0,"hit":true,"v":"bbe5ddf1","row":{"root":42,"scale":[0,2,4,5,7,9,11],"wave":"sine","kick":[],"bass":[],"hat":[],"inst":{"b":"osc","l":"pad"},"mel":"longs","swing":0,"klay":"drive","rendered":true}},"THE MOTEL SIGN SAYS VACANCY":{"dir":"vote/songs/more_songs/the_motel_sign_says_vacancy/","steps":512,"gain_db":0.0,"hit":true,"v":"bccda997","row":{"root":36,"scale":[0,2,3,5,7,9,10],"wave":"sine","kick":[],"bass":[],"hat":[],"inst":{"b":"osc","l":"pad"},"mel":"longs","swing":0,"klay":"drive","rendered":true}},"THE WATER TOWER READS OUT NUMBERS":{"dir":"vote/songs/more_songs/the_water_tower_reads_out_numbers/","steps":512,"gain_db":0.0,"hit":true,"v":"77f5951a","row":{"root":45,"scale":[0,1,5,7,8],"wave":"sine","kick":[],"bass":[],"hat":[],"inst":{"b":"osc","l":"pad"},"mel":"longs","swing":0,"klay":"drive","rendered":true}},"THE BUFFET STILL LAYS OUT THE TRAYS":{"dir":"vote/songs/more_songs/the_buffet_still_lays_out_the_trays/","steps":512,"gain_db":0.0,"hit":true,"v":"a4e4ded6","row":{"root":35,"scale":[0,2,3,5,7,8,11],"wave":"sine","kick":[],"bass":[],"hat":[],"inst":{"b":"osc","l":"pad"},"mel":"longs","swing":0,"klay":"drive","rendered":true}},"THE IMPERSONATOR DOES TWO SHOWS A NIGHT":{"dir":"vote/songs/more_songs/the_impersonator_does_two_shows_a_night/","steps":512,"gain_db":0.0,"hit":true,"v":"64358c0f","row":{"root":37,"scale":[0,2,4,5,7,9,10],"wave":"sine","kick":[],"bass":[],"hat":[],"inst":{"b":"osc","l":"pad"},"mel":"longs","swing":0,"klay":"drive","rendered":true}},"THE HOSPITAL KEEPS ONE LIGHT ON":{"dir":"vote/songs/more_songs/the_hospital_keeps_one_light_on/","steps":512,"gain_db":0.0,"hit":true,"v":"f0896302","row":{"root":34,"scale":[0,2,3,5,7,8,10],"wave":"sine","kick":[],"bass":[],"hat":[],"inst":{"b":"osc","l":"pad"},"mel":"longs","swing":0,"klay":"drive","rendered":true}},"THE SLOT MACHINES STILL SING TO NOBODY":{"dir":"vote/songs/more_songs/the_slot_machines_still_sing_to_nobody/","steps":512,"gain_db":0.0,"hit":true,"v":"4a213575","row":{"root":33,"scale":[0,2,4,5,7,9,11],"wave":"sine","kick":[],"bass":[],"hat":[],"inst":{"b":"osc","l":"pad"},"mel":"longs","swing":0,"klay":"drive","rendered":true}},"THE BUS TO BARSTOW NEVER COMES":{"dir":"vote/songs/more_songs/the_bus_to_barstow_never_comes/","steps":512,"gain_db":0.0,"hit":true,"v":"31320ae6","row":{"root":36,"scale":[0,2,4,5,7,9,10],"wave":"sine","kick":[],"bass":[],"hat":[],"inst":{"b":"osc","l":"pad"},"mel":"longs","swing":0,"klay":"drive","rendered":true}},"THE POOL ON THE STRIP HAS GONE GREEN":{"dir":"vote/songs/more_songs/the_pool_on_the_strip_has_gone_green/","steps":512,"gain_db":0.0,"hit":true,"v":"f5cb360e","row":{"root":39,"scale":[0,2,3,5,7,8,10],"wave":"sine","kick":[],"bass":[],"hat":[],"inst":{"b":"osc","l":"pad"},"mel":"longs","swing":0,"klay":"drive","rendered":true}},"THE NIGHT SHIFT AT THE DAM":{"dir":"vote/songs/more_songs/the_night_shift_at_the_dam/","steps":512,"gain_db":0.0,"hit":true,"v":"3aeef63c","row":{"root":31,"scale":[0,2,3,5,7,9,10],"wave":"sine","kick":[],"bass":[],"hat":[],"inst":{"b":"osc","l":"pad"},"mel":"longs","swing":0,"klay":"drive","rendered":true}},"THE BINGO HALL CALLS ONE MORE NUMBER":{"dir":"vote/songs/more_songs/the_bingo_hall_calls_one_more_number/","steps":512,"gain_db":0.0,"hit":true,"v":"65601fc9","row":{"root":32,"scale":[0,2,3,5,7,8,10],"wave":"sine","kick":[],"bass":[],"hat":[],"inst":{"b":"osc","l":"pad"},"mel":"longs","swing":0,"klay":"drive","rendered":true}},"THE LAST CAB ON THE STRIP":{"dir":"vote/songs/more_songs/the_last_cab_on_the_strip/","steps":512,"gain_db":0.0,"hit":true,"v":"8fc86f55","row":{"root":37,"scale":[0,1,3,5,7,8,10],"wave":"sine","kick":[],"bass":[],"hat":[],"inst":{"b":"osc","l":"pad"},"mel":"longs","swing":0,"klay":"drive","rendered":true}}}}/*/BOOK*/;
+ var BOOK=/*BOOK*/{"made":"10/26","more":"11/27","rule":[207,221,488],"probe":"vote/songs/probe.mp3?v=17c599b6","songs":{"THE VAULT":{"dir":"vote/songs/three_levels/the_vault/","steps":512,"gain_db":0.0,"hit":true,"v":"ee17e16c","b24":true},"GHOST IN THE GRID":{"dir":"vote/songs/three_levels/ghost_in_the_grid/","steps":512,"gain_db":0.0,"hit":true,"v":"dfb6deca"},"SLOW BLEED":{"dir":"vote/songs/three_levels/slow_bleed/","steps":512,"gain_db":6.02,"hit":true,"v":"d2f7ae5a","b24":true},"SATELLITE PRAYER":{"dir":"vote/songs/three_levels/satellite_prayer/","steps":512,"gain_db":0.0,"hit":true,"v":"e0cb8025","b24":true},"SLOW CREEP":{"dir":"vote/songs/three_levels/slow_creep/","steps":512,"gain_db":6.02,"hit":true,"v":"3ddb84f3","b24":true},"THE PIT BOSS IS GONE":{"dir":"vote/songs/three_levels/the_pit_boss_is_gone/","steps":512,"gain_db":0.0,"hit":true,"v":"71f360d8","b24":true},"THE ORGAN IN THE DROWNED CHAPEL":{"dir":"vote/songs/three_levels/the_organ_in_the_drowned_chapel/","steps":512,"gain_db":0.0,"hit":true,"v":"67757028","b24":true},"CAMPFIRE CONFESSION":{"dir":"vote/songs/three_levels/campfire_confession/","steps":512,"gain_db":0.0,"hit":true,"v":"aa065698","b24":true},"REPO MAN":{"dir":"vote/songs/three_levels/repo_man/","steps":512,"gain_db":0.0,"hit":true,"v":"5fa24203","b24":true},"THE CHURCH CLOCK STRIKES TWELVE":{"dir":"vote/songs/new_four/the_church_clock_strikes_twelve/","steps":512,"gain_db":0.0,"hit":true,"v":"8b55974a","row":{"root":36,"scale":[0,2,3,5,7,8,10],"wave":"sine","kick":[],"bass":[],"hat":[],"inst":{"b":"osc","l":"pad"},"mel":"longs","swing":0,"klay":"drive","rendered":true}},"THE SODA MACHINE STILL TAKES COINS":{"dir":"vote/songs/new_four/the_soda_machine_still_takes_coins/","steps":512,"gain_db":0.0,"hit":true,"v":"0b6fdb32","row":{"root":38,"scale":[0,1,3,5,7,8,10],"wave":"sine","kick":[],"bass":[],"hat":[],"inst":{"b":"osc","l":"pad"},"mel":"longs","swing":0,"klay":"drive","rendered":true}},"THE HELICOPTER THAT NEVER LANDS":{"dir":"vote/songs/new_four/the_helicopter_that_never_lands/","steps":512,"gain_db":0.0,"hit":true,"v":"07355c25","b24":true,"row":{"root":43,"scale":[0,2,3,5,7,9,10],"wave":"sine","kick":[],"bass":[],"hat":[],"inst":{"b":"osc","l":"pad"},"mel":"longs","swing":0,"klay":"drive","rendered":true}},"THE PAWN COUNTER AT FOUR IN THE MORNING":{"dir":"vote/songs/new_four/the_pawn_counter_at_four_in_the_morning/","steps":512,"gain_db":0.0,"hit":true,"v":"65806639","b24":true,"row":{"root":34,"scale":[0,2,3,5,7,8,11],"wave":"sine","kick":[],"bass":[],"hat":[],"inst":{"b":"osc","l":"pad"},"mel":"longs","swing":0,"klay":"drive","rendered":true}},"THE ICE CREAM TRUCK STILL PLAYS ITS SONG":{"dir":"vote/songs/more_songs/the_ice_cream_truck_still_plays_its_song/","steps":512,"gain_db":0.0,"hit":true,"v":"4f2481f3","row":{"root":41,"scale":[0,2,4,6,7,9,11],"wave":"sine","kick":[],"bass":[],"hat":[],"inst":{"b":"osc","l":"pad"},"mel":"longs","swing":0,"klay":"drive","rendered":true}},"THE WEDDING CHAPEL TAKES ONE MORE BOOKING":{"dir":"vote/songs/more_songs/the_wedding_chapel_takes_one_more_booking/","steps":512,"gain_db":0.0,"hit":true,"v":"fa99ee72","b24":true,"row":{"root":41,"scale":[0,2,3,5,7,8,11],"wave":"sine","kick":[],"bass":[],"hat":[],"inst":{"b":"osc","l":"pad"},"mel":"longs","swing":0,"klay":"drive","rendered":true}},"THE LOUNGE SINGER STILL TAKES REQUESTS":{"dir":"vote/songs/more_songs/the_lounge_singer_still_takes_requests/","steps":512,"gain_db":0.0,"hit":true,"v":"acfd368c","row":{"root":44,"scale":[0,2,3,5,7,9,10],"wave":"sine","kick":[],"bass":[],"hat":[],"inst":{"b":"osc","l":"pad"},"mel":"longs","swing":0,"klay":"drive","rendered":true}},"ONE SIGN IN THE BONEYARD STILL BUZZES":{"dir":"vote/songs/more_songs/one_sign_in_the_boneyard_still_buzzes/","steps":512,"gain_db":0.0,"hit":true,"v":"4fc01cac","row":{"root":38,"scale":[0,3,5,7,10],"wave":"sine","kick":[],"bass":[],"hat":[],"inst":{"b":"osc","l":"pad"},"mel":"longs","swing":0,"klay":"drive","rendered":true}},"LAKE MEAD GIVES BACK WHAT IT TOOK":{"dir":"vote/songs/more_songs/lake_mead_gives_back_what_it_took/","steps":512,"gain_db":0.0,"hit":true,"v":"559ba4ef","row":{"root":43,"scale":[0,2,3,7,8],"wave":"sine","kick":[],"bass":[],"hat":[],"inst":{"b":"osc","l":"pad"},"mel":"longs","swing":0,"klay":"drive","rendered":true}},"THE MONORAIL RUNS WITH NOBODY ON IT":{"dir":"vote/songs/more_songs/the_monorail_runs_with_nobody_on_it/","steps":512,"gain_db":0.0,"hit":true,"v":"c10e5fc0","b24":true,"row":{"root":40,"scale":[0,1,4,5,7,8,10],"wave":"sine","kick":[],"bass":[],"hat":[],"inst":{"b":"osc","l":"pad"},"mel":"longs","swing":0,"klay":"drive","rendered":true}},"THE DRIVE-IN SHOWS THE SAME REEL":{"dir":"vote/songs/more_songs/the_drive_in_shows_the_same_reel/","steps":512,"gain_db":0.0,"hit":true,"v":"bbe5ddf1","b24":true,"row":{"root":42,"scale":[0,2,4,5,7,9,11],"wave":"sine","kick":[],"bass":[],"hat":[],"inst":{"b":"osc","l":"pad"},"mel":"longs","swing":0,"klay":"drive","rendered":true}},"THE MOTEL SIGN SAYS VACANCY":{"dir":"vote/songs/more_songs/the_motel_sign_says_vacancy/","steps":512,"gain_db":0.0,"hit":true,"v":"bccda997","b24":true,"row":{"root":36,"scale":[0,2,3,5,7,9,10],"wave":"sine","kick":[],"bass":[],"hat":[],"inst":{"b":"osc","l":"pad"},"mel":"longs","swing":0,"klay":"drive","rendered":true}},"THE WATER TOWER READS OUT NUMBERS":{"dir":"vote/songs/more_songs/the_water_tower_reads_out_numbers/","steps":512,"gain_db":0.0,"hit":true,"v":"77f5951a","b24":true,"row":{"root":45,"scale":[0,1,5,7,8],"wave":"sine","kick":[],"bass":[],"hat":[],"inst":{"b":"osc","l":"pad"},"mel":"longs","swing":0,"klay":"drive","rendered":true}},"THE BUFFET STILL LAYS OUT THE TRAYS":{"dir":"vote/songs/more_songs/the_buffet_still_lays_out_the_trays/","steps":512,"gain_db":0.0,"hit":true,"v":"a4e4ded6","row":{"root":35,"scale":[0,2,3,5,7,8,11],"wave":"sine","kick":[],"bass":[],"hat":[],"inst":{"b":"osc","l":"pad"},"mel":"longs","swing":0,"klay":"drive","rendered":true}},"THE IMPERSONATOR DOES TWO SHOWS A NIGHT":{"dir":"vote/songs/more_songs/the_impersonator_does_two_shows_a_night/","steps":512,"gain_db":0.0,"hit":true,"v":"64358c0f","b24":true,"row":{"root":37,"scale":[0,2,4,5,7,9,10],"wave":"sine","kick":[],"bass":[],"hat":[],"inst":{"b":"osc","l":"pad"},"mel":"longs","swing":0,"klay":"drive","rendered":true}},"THE HOSPITAL KEEPS ONE LIGHT ON":{"dir":"vote/songs/more_songs/the_hospital_keeps_one_light_on/","steps":512,"gain_db":0.0,"hit":true,"v":"f0896302","b24":true,"row":{"root":34,"scale":[0,2,3,5,7,8,10],"wave":"sine","kick":[],"bass":[],"hat":[],"inst":{"b":"osc","l":"pad"},"mel":"longs","swing":0,"klay":"drive","rendered":true}},"THE SLOT MACHINES STILL SING TO NOBODY":{"dir":"vote/songs/more_songs/the_slot_machines_still_sing_to_nobody/","steps":512,"gain_db":0.0,"hit":true,"v":"4a213575","b24":true,"row":{"root":33,"scale":[0,2,4,5,7,9,11],"wave":"sine","kick":[],"bass":[],"hat":[],"inst":{"b":"osc","l":"pad"},"mel":"longs","swing":0,"klay":"drive","rendered":true}},"THE BUS TO BARSTOW NEVER COMES":{"dir":"vote/songs/more_songs/the_bus_to_barstow_never_comes/","steps":512,"gain_db":0.0,"hit":true,"v":"31320ae6","b24":true,"row":{"root":36,"scale":[0,2,4,5,7,9,10],"wave":"sine","kick":[],"bass":[],"hat":[],"inst":{"b":"osc","l":"pad"},"mel":"longs","swing":0,"klay":"drive","rendered":true}},"THE POOL ON THE STRIP HAS GONE GREEN":{"dir":"vote/songs/more_songs/the_pool_on_the_strip_has_gone_green/","steps":512,"gain_db":0.0,"hit":true,"v":"f5cb360e","b24":true,"row":{"root":39,"scale":[0,2,3,5,7,8,10],"wave":"sine","kick":[],"bass":[],"hat":[],"inst":{"b":"osc","l":"pad"},"mel":"longs","swing":0,"klay":"drive","rendered":true}},"THE NIGHT SHIFT AT THE DAM":{"dir":"vote/songs/more_songs/the_night_shift_at_the_dam/","steps":512,"gain_db":0.0,"hit":true,"v":"3aeef63c","b24":true,"row":{"root":31,"scale":[0,2,3,5,7,9,10],"wave":"sine","kick":[],"bass":[],"hat":[],"inst":{"b":"osc","l":"pad"},"mel":"longs","swing":0,"klay":"drive","rendered":true}},"THE BINGO HALL CALLS ONE MORE NUMBER":{"dir":"vote/songs/more_songs/the_bingo_hall_calls_one_more_number/","steps":512,"gain_db":0.0,"hit":true,"v":"65601fc9","b24":true,"row":{"root":32,"scale":[0,2,3,5,7,8,10],"wave":"sine","kick":[],"bass":[],"hat":[],"inst":{"b":"osc","l":"pad"},"mel":"longs","swing":0,"klay":"drive","rendered":true}},"THE LAST CAB ON THE STRIP":{"dir":"vote/songs/more_songs/the_last_cab_on_the_strip/","steps":512,"gain_db":0.0,"hit":true,"v":"8fc86f55","row":{"root":37,"scale":[0,1,3,5,7,8,10],"wave":"sine","kick":[],"bass":[],"hat":[],"inst":{"b":"osc","l":"pad"},"mel":"longs","swing":0,"klay":"drive","rendered":true}}}}/*/BOOK*/;
  var SD=0.125, OFF=0.05, TOL=0.004;
  var R=window.SONGBOOK={ book:BOOK, sets:{}, src:null, ring:[], buses:{}, delay:null, queued:null, warm:[], switches:[], hits:0,
    fallback:0, steps:0, resync:0, errs:[], decoded:0, dropped:0, rate:null };
@@ -23808,13 +23901,17 @@ drawLogoBig();requestAnimationFrame(loop);
    w.__fight=true; window.duckMusic=w; })();
  })();
 
- /* ---- DECODING: on a phone at 24 kHz; the encoder's delay read once, off the hit (one onset, 0.05 s into its file) ---- */
+ /* ---- DECODING: on a phone at 24 kHz (since 10/25); on a laptop too for every song whose three levels hold nothing over 12 kHz (b24,
+    measured by this patch: SOUNDS FIVE 12/5, row 869, the same song at half the memory), the rest at the laptop's own rate; through
+    the one decoder (engine/bohemia_decode.js) when the page has it; the encoder's delay read once, off the hit (one onset, 0.05 s in) */
  function coarse(){ try{ return !!(window.matchMedia && matchMedia('(pointer: coarse)').matches); }catch(e){ return false; } }
- function decode(ab){
+ function decode(ab, url, band){
+  var A=live();
+  if(window.BOH_DECODE && A) return BOH_DECODE.decode(A, ab, url, band||0).then(function(b){ R.rate=b.sampleRate; return b; });
   return new Promise(function(res, rej){
    var C=window.OfflineAudioContext||window.webkitOfflineAudioContext, d=null;
    if(coarse() && C){ try{ d=new C(1, 1, 24000); }catch(e){ d=null; } }
-   if(!d) d=live();
+   if(!d) d=A;
    if(!d) return rej(new Error('no audio'));
    R.rate=d.sampleRate;
    try{ var p=d.decodeAudioData(ab, res, rej); if(p && p.then) p.then(res, rej); }catch(e){ rej(e); }
@@ -23835,7 +23932,7 @@ drawLogoBig();requestAnimationFrame(loop);
   if(R.delay!=null) return Promise.resolve();
   if(PR) return PR;
   PR=fetch(BOOK.probe).then(function(r){ if(!r.ok) throw new Error('probe '+r.status); return r.arrayBuffer(); })
-   .then(function(ab){ return decode(ab); }).then(function(b){ R.delay=onset(b); },
+   .then(function(ab){ return decode(ab, BOOK.probe, coarse() ? 12000 : 0); }).then(function(b){ R.delay=onset(b); },
     function(e){ R.delay=0; R.errs.push('probe: '+(e&&e.message||e)); });
   return PR;
  }
@@ -23848,7 +23945,7 @@ drawLogoBig();requestAnimationFrame(loop);
  function load(s, f){
   if(s.buf[f]) return Promise.resolve(s.buf[f]);
   if(s.ld[f]) return s.ld[f];
-  s.ld[f]=probe().then(function(){ return bytes(s, f); }).then(function(ab){ return decode(ab.slice(0)); }).then(function(b){
+  s.ld[f]=probe().then(function(){ return bytes(s, f); }).then(function(ab){ return decode(ab.slice(0), s.b.dir+f+'.mp3', (coarse() || (s.b.b24 && f!=='hit')) ? 12000 : 0); }).then(function(b){
     delete s.ld[f]; s.buf[f]=b; R.decoded++;
     /* a level the fight asked for, decoded after the turn was told: it comes in on its next beat, not the transport's */
     if(f!=='hit') setTimeout(function(){ try{ turnNow(true); }catch(e){} }, 0);
@@ -25884,7 +25981,7 @@ try { if (window.BOH_EVERY_SONG_IN_TURN) BOH_EVERY_SONG_IN_TURN.install(window);
         this.loading = fetch(this.dir + 'index.json').then(function (r) { if (!r.ok) throw new Error('index ' + r.status); return r.json(); })
           .then(function (idx) {
             return fetch(self.dir + idx.file).then(function (r) { if (!r.ok) throw new Error(idx.file + ' ' + r.status); return r.arrayBuffer(); })
-              .then(function (ab) { return new Promise(function (res, rej) { AC.decodeAudioData(ab, res, rej); }); })
+              .then(function (ab) { return (root.BOH_DECODE ? root.BOH_DECODE.decode(AC, ab, self.dir + idx.file) : new Promise(function (res, rej) { AC.decodeAudioData(ab, res, rej); })); })   /* the one decoder: the voices' band ends under 11 kHz, so 22.05 kHz holds them whole at half the memory (SOUNDS FIVE 12/5, row 869) */
               .then(function (b) {
                 /* WHERE THE DECODER PUT THE FIRST TAKE. An mp3 carries an encoder delay that some decoders keep and some
                    trim; the tool wrote where the first take's first sample over -40 dBFS sits, so look for it here and
@@ -25906,7 +26003,7 @@ try { if (window.BOH_EVERY_SONG_IN_TURN) BOH_EVERY_SONG_IN_TURN.install(window);
       loadMore: function (AC) {
         var self = this, M = this.idx && this.idx.more; if (!M || this.more || this.moreLoading || !AC) return this.moreLoading;
         this.moreLoading = fetch(this.dir + M.file).then(function (r) { if (!r.ok) throw new Error(M.file + ' ' + r.status); return r.arrayBuffer(); })
-          .then(function (ab) { return new Promise(function (res, rej) { AC.decodeAudioData(ab, res, rej); }); })
+          .then(function (ab) { return (root.BOH_DECODE ? root.BOH_DECODE.decode(AC, ab, self.dir + M.file) : new Promise(function (res, rej) { AC.decodeAudioData(ab, res, rej); })); })   /* the one decoder (12/5) */
           .then(function (b) {
             var d = b.getChannelData(0), n = Math.min(d.length, Math.floor(b.sampleRate * (M.onset + 0.25))), k;
             for (k = 0; k < n; k++) if (Math.abs(d[k]) > 0.01) break;

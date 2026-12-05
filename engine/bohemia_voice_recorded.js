@@ -259,7 +259,7 @@
         this.loading = fetch(this.dir + 'index.json').then(function (r) { if (!r.ok) throw new Error('index ' + r.status); return r.json(); })
           .then(function (idx) {
             return fetch(self.dir + idx.file).then(function (r) { if (!r.ok) throw new Error(idx.file + ' ' + r.status); return r.arrayBuffer(); })
-              .then(function (ab) { return new Promise(function (res, rej) { AC.decodeAudioData(ab, res, rej); }); })
+              .then(function (ab) { return (root.BOH_DECODE ? root.BOH_DECODE.decode(AC, ab, self.dir + idx.file) : new Promise(function (res, rej) { AC.decodeAudioData(ab, res, rej); })); })   /* the one decoder: the voices' band ends under 11 kHz, so 22.05 kHz holds them whole at half the memory (SOUNDS FIVE 12/5, row 869) */
               .then(function (b) {
                 /* WHERE THE DECODER PUT THE FIRST TAKE. An mp3 carries an encoder delay that some decoders keep and some
                    trim; the tool wrote where the first take's first sample over -40 dBFS sits, so look for it here and
@@ -281,7 +281,7 @@
       loadMore: function (AC) {
         var self = this, M = this.idx && this.idx.more; if (!M || this.more || this.moreLoading || !AC) return this.moreLoading;
         this.moreLoading = fetch(this.dir + M.file).then(function (r) { if (!r.ok) throw new Error(M.file + ' ' + r.status); return r.arrayBuffer(); })
-          .then(function (ab) { return new Promise(function (res, rej) { AC.decodeAudioData(ab, res, rej); }); })
+          .then(function (ab) { return (root.BOH_DECODE ? root.BOH_DECODE.decode(AC, ab, self.dir + M.file) : new Promise(function (res, rej) { AC.decodeAudioData(ab, res, rej); })); })   /* the one decoder (12/5) */
           .then(function (b) {
             var d = b.getChannelData(0), n = Math.min(d.length, Math.floor(b.sampleRate * (M.onset + 0.25))), k;
             for (k = 0; k < n; k++) if (Math.abs(d[k]) > 0.01) break;

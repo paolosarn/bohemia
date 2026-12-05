@@ -15,7 +15,7 @@
    S4 THE REAL FIGHT (slices/BOHEMIA_FIGHT.html, bare, a phone upright): the Lone Wolf with his longsword and the guard dog on his belt
       against three thugs, on AUTO, every sound the fight asks for recorded and routed through the player: the dog let go is one bark;
       every bite of the dog's is the dog's bite; every swing of his longsword is the big sweep, ONE for each blow he throws (a Swing's
-      other men take their blows, never another swing); a thug's club is still the plain swing; nothing threw
+      other men take their blows, never another swing); a thug's club is the club's own swing (since 12/5), never the big sweep; nothing threw
    --plant: the router's old swing (no heavy) is served: S2 and S4 must go red.
    Run: node gates/the_dog_and_the_big_blade_heard_gate.js
    ========================================================================== */
@@ -33,15 +33,16 @@ const read = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
 const man = JSON.parse(read('slices/fight_punch/manifest.json')), idx = JSON.parse(read('slices/fight_punch/index.json'));
 const SRC = JSON.parse(read('tools/bohemia_from_a_recording_sources.json'));
 const NEW = { swing_big: 3, dog_bark: 2, dog_bite: 3 };
-const names = Object.keys(man.voices), old = names.slice(0, names.length - 3);
+const names = Object.keys(man.voices), at3 = names.indexOf('swing_big'), old = names.slice(0, at3);   /* the three sit after the 23 before them; the weight's 16 came after them (SOUNDS FIVE 12/5) */
 const swingMax = Math.max(...man.voices.swing.takes.map(t => t.dur_s));
 const bad1 = Object.keys(NEW).filter(v => { const m = man.voices[v], i = idx.voices[v];
   return !m || !i || m.takes.length !== NEW[v] || i.takes.length !== NEW[v] || typeof i.db !== 'number' || m.sources.some(s => !SRC[s] || SRC[s].licence !== 'CC0'); });
 const longer = man.voices.swing_big && man.voices.swing_big.takes.every(t => t.dur_s > swingMax);
-leg(!bad1.length && longer && names.slice(-3).join() === 'swing_big,dog_bark,dog_bite',
+leg(!bad1.length && longer && at3 === 23 && names.slice(at3, at3 + 3).join() === 'swing_big,dog_bark,dog_bite',
   '*** S1 THE SPRITE ***: the big sweep (3 takes, ' + (man.voices.swing_big ? man.voices.swing_big.takes.map(t => t.dur_s).join('/') : '?') + ' s, the swing ' + swingMax + ' s), the bark (2), the bite (3), each its gain, every source CC0',
-  JSON.stringify({ bad1, longer, last: names.slice(-3) }));
-const before = (() => { try { return JSON.parse(require('child_process').execFileSync('git', ['show', '558c5cbae:slices/fight_punch/manifest.json'], { cwd: ROOT, encoding: 'utf8' })); } catch (e) { return null; } })();
+  JSON.stringify({ bad1, longer, at3, three: names.slice(at3, at3 + 3) }));
+/* the sprite before the weight, frozen in the repo (a shallow clone has no 558c5cbae; SOUNDS FIVE 12/5): its first 23 are the 23 before the dog */
+const before = (() => { try { const b = JSON.parse(read('records/sounds_five_12_05/punch_manifest_before_6c83cf271.json')); const v = {}; Object.keys(b.voices).slice(0, 23).forEach(k => { v[k] = b.voices[k]; }); return { voices: v }; } catch (e) { return null; } })();
 const moved = before ? Object.keys(before.voices).filter(v => JSON.stringify(before.voices[v].takes) !== JSON.stringify(man.voices[v] && man.voices[v].takes)) : ['no earlier sprite'];
 leg(before && Object.keys(before.voices).length === old.length && !moved.length, 'S1 the ' + old.length + ' voices before them still there, take for take, at the same place', moved.join(', '));
 
@@ -99,14 +100,14 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     const barks = rt.filter(x => x.m.ev === 'let_go'), barkOk = barks.length === 1 && barks[0].v && barks[0].v[0] === 'dog_bark';
     const dogHits = rt.filter(x => (x.m.ev === 'melee_hit' || x.m.ev === 'vital' || x.m.ev === 'hurt') && x.m.dog);
     const bigs = rt.filter(x => x.m.ev === 'swing_air' && x.m.side === 'you' && x.v && x.v.indexOf('swing_big') >= 0);
-    const plain = rt.filter(x => x.m.ev === 'swing_air' && x.m.side === 'them' && x.v && x.v[0] === 'swing');
+    const plain = rt.filter(x => x.m.ev === 'swing_air' && x.m.side === 'them' && x.v && x.v[0] === (x.m.kind === 'club' ? 'swing_club' : 'swing'));   /* a club is its own swing since the weight (SOUNDS FIVE 12/5, rule 515(a)); the dog's own legs unchanged */
     console.log('  the fight: his arms ' + R.arms.join(', ') + ' (' + R.myOneHand + ' one-handed blows), ' + R.myBlows + ' two-handed blows thrown and ' + R.mySweepMen + ' more men in his sweeps, the dog bit ' + R.dogBites + ', theirs swung ' + R.theirBlows + ', over ' + R.over + '; ' + A.length + ' sounds asked');
     leg(let1.ok && barkOk, '*** S4 THE DOG LET GO IS ONE BARK *** (' + barks.length + ' asked, routed ' + (barks[0] && barks[0].v ? barks[0].v.join('+') : '-') + ')', JSON.stringify({ let1, barks: barks.map(x => x.v) }));
     leg(R.dogBites >= 1 && dogHits.length >= R.dogBites && dogHits.every(x => x.v && x.v[0] === 'dog_bite'), '*** S4 EVERY BITE OF THE DOG\'S IS THE DOG\'S BITE *** (' + R.dogBites + ' bites landed, ' + dogHits.length + ' heard: ' + [...new Set(dogHits.map(x => x.v && x.v.join('+')))].join(', ') + ')',
       JSON.stringify(dogHits.slice(0, 4).map(x => [x.m, x.v])));
     leg(R.myBlows >= 1 && bigs.length === R.myBlows, '*** S4 HIS LONGSWORD IS THE BIG SWEEP, ONE A BLOW *** (' + R.myBlows + ' blows, ' + bigs.length + ' big sweeps asked; ' + R.mySweepMen + ' more men struck in sweeps, no swing of their own)',
       JSON.stringify({ blows: R.myBlows, bigs: bigs.length, sweepMen: R.mySweepMen }));
-    leg(R.theirBlows === 0 || plain.length >= 1, 'S4 a thug\'s club is still the plain swing (' + plain.length + ' of their swings heard plain)', JSON.stringify(rt.filter(x => x.m.ev === 'swing_air' && x.m.side === 'them').slice(0, 3)));
+    leg(R.theirBlows === 0 || plain.length >= 1, 'S4 a thug\'s club is the club\'s own swing, never the big sweep (' + plain.length + ' of their swings heard plain)', JSON.stringify(rt.filter(x => x.m.ev === 'swing_air' && x.m.side === 'them').slice(0, 3)));
     leg(!errs.length, 'S4 nothing threw (' + errs.length + ')', errs.slice(0, 2).join(' | '));
   } catch (e) { leg(false, 'the real fight ran', e && e.stack); }
   finally { if (d) await d.close(); done(); }

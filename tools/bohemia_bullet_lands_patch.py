@@ -35,6 +35,10 @@ GLUE = r"""/* ---- __THE_BULLET_LANDS__: the glue (tools/bohemia_bullet_lands_pa
     out: function () { return window.__sfxOut ? window.__sfxOut() : null; },
     clock: function () { try { return { playing: MUS.playing, nextT: MUS.nextT, step: MUS.step }; } catch (_e) { return null; } }
   });
+  /* the guns only fire in a fight: let their decoded takes go after it, decode them again (from the kept bytes) when the next one
+     comes up; the landings stay (the count-up's ticks are heard on the map too) (SOUNDS FIVE 12/5, row 869) */
+  if (window.BOH_DECODE) BOH_DECODE.fightOnly('guns', { release: function () { return !!(B.guns && B.guns.release()); },
+    wake: function () { var o = B.ctx(); if (o && B.guns && B.ready() && !Object.keys(B.guns.buf).length && !Object.keys(B.guns.loading).length) B.guns.preload(o.AC, 'a').catch(function () {}); } });
   function roster(src) {
     try { var F = window.nfFight ? nfFight(src) : null; if (F && F.S && F.S.units) B.readRoster(F.S.units); } catch (_e) {}
   }

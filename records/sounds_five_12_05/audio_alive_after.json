@@ -1,0 +1,1111 @@
+{
+ "plan": "ffTTTTT",
+ "profile": "laptop",
+ "rows": [
+  {
+   "label": "the first town",
+   "secs": 42,
+   "a": {
+    "n": 27,
+    "mb": 90.8,
+    "made": 28,
+    "byFile": {
+     "voice_heard/squiggle_more.mp3": 19.36,
+     "fight_heard/lands.mp3": 17.56,
+     "fight_punch/punch.mp3": 12.13,
+     "voice_heard/squiggle.mp3": 10.57,
+     "fight_death/death.mp3": 9.56,
+     "vote/songs/three_levels/slow_bleed/level_1.mp3": 6.09,
+     "vote/settlement_heard/bed_day.mp3": 3.87,
+     "crashbox/feed_j.mp3": 1.68,
+     "vote/guns_heard/guns_pistol_yours_a.mp3": 1.05,
+     "vote/guns_heard/guns_shotgun_yours_a.mp3": 1.05,
+     "vote/guns_heard/guns_rifle_yours_a.mp3": 1.05,
+     "vote/guns_heard/guns_pistol_theirs_a.mp3": 1.05,
+     "vote/guns_heard/guns_shotgun_theirs_a.mp3": 1.05,
+     "vote/guns_heard/guns_rifle_theirs_a.mp3": 1.05,
+     "vote/songs/machine_party_kit/bed.wav": 0.7,
+     "vote/guns_heard/reload_pistol_a.mp3": 0.63,
+     "vote/guns_heard/reload_shotgun_a.mp3": 0.63,
+     "vote/guns_heard/reload_rifle_a.mp3": 0.63,
+     "vote/songs/three_levels/slow_bleed/hit.mp3": 0.42,
+     "vote/songs/machine_party_kit/hall.wav": 0.34,
+     "vote/songs/machine_party_kit/press_1.wav": 0.06,
+     "vote/songs/machine_party_kit/press_2.wav": 0.06,
+     "vote/songs/machine_party_kit/clank_1.wav": 0.05,
+     "vote/songs/machine_party_kit/clank_2.wav": 0.05,
+     "vote/songs/machine_party_kit/relay_1.wav": 0.02,
+     "vote/songs/machine_party_kit/relay_2.wav": 0.02,
+     "vote/songs/machine_party_kit/relay_3.wav": 0.02
+    },
+    "byDir": {
+     "voice_heard": 29.93,
+     "fight_heard": 17.56,
+     "fight_punch": 12.13,
+     "fight_death": 9.56,
+     "vote/guns_heard": 8.2,
+     "vote/songs/three_levels/slow_bleed": 6.51,
+     "vote/settlement_heard": 3.87,
+     "crashbox": 1.68,
+     "vote/songs/machine_party_kit": 1.31
+    },
+    "biggest": [
+     [
+      "voice_heard/squiggle_more.mp3",
+      230.1,
+      19.36,
+      22050
+     ],
+     [
+      "fight_heard/lands.mp3",
+      104.4,
+      17.56,
+      44100
+     ],
+     [
+      "fight_punch/punch.mp3",
+      72.1,
+      12.13,
+      44100
+     ],
+     [
+      "voice_heard/squiggle.mp3",
+      125.7,
+      10.57,
+      22050
+     ],
+     [
+      "fight_death/death.mp3",
+      113.6,
+      9.56,
+      22050
+     ],
+     [
+      "vote/songs/three_levels/slow_bleed/level_1.mp3",
+      66.5,
+      6.09,
+      24000
+     ],
+     [
+      "vote/settlement_heard/bed_day.mp3",
+      23,
+      3.87,
+      44100
+     ],
+     [
+      "crashbox/feed_j.mp3",
+      10,
+      1.68,
+      44100
+     ],
+     [
+      "vote/guns_heard/guns_pistol_yours_a.mp3",
+      6.3,
+      1.05,
+      44100
+     ],
+     [
+      "vote/guns_heard/guns_shotgun_yours_a.mp3",
+      6.3,
+      1.05,
+      44100
+     ],
+     [
+      "vote/guns_heard/guns_rifle_yours_a.mp3",
+      6.3,
+      1.05,
+      44100
+     ],
+     [
+      "vote/guns_heard/guns_pistol_theirs_a.mp3",
+      6.3,
+      1.05,
+      44100
+     ]
+    ],
+    "songs": {
+     "song": null,
+     "level": 0,
+     "want": 1,
+     "playing": false,
+     "fighting": false,
+     "side": null,
+     "delay": 0,
+     "rate": 24000,
+     "decoded": 2,
+     "held": [
+      "CAMPFIRE CONFESSION:",
+      "SLOW BLEED:hit,level_1"
+     ],
+     "queued": null,
+     "hits": 0,
+     "fallback": 17,
+     "resync": 0,
+     "errs": []
+    },
+    "pieces": null
+   }
+  },
+  {
+   "label": "after fight 1",
+   "secs": 61,
+   "a": {
+    "n": 27,
+    "mb": 95.9,
+    "made": 33,
+    "byFile": {
+     "voice_heard/squiggle_more.mp3": 19.36,
+     "fight_heard/lands.mp3": 17.56,
+     "fight_punch/punch.mp3": 12.13,
+     "vote/songs/more_songs/lake_mead_gives_back_what_it_took/level_1.mp3": 11.27,
+     "voice_heard/squiggle.mp3": 10.57,
+     "fight_death/death.mp3": 9.56,
+     "vote/settlement_heard/bed_day.mp3": 3.87,
+     "crashbox/feed_j.mp3": 1.68,
+     "vote/guns_heard/guns_pistol_yours_a.mp3": 1.05,
+     "vote/guns_heard/guns_shotgun_yours_a.mp3": 1.05,
+     "vote/guns_heard/guns_rifle_yours_a.mp3": 1.05,
+     "vote/guns_heard/guns_pistol_theirs_a.mp3": 1.05,
+     "vote/guns_heard/guns_shotgun_theirs_a.mp3": 1.05,
+     "vote/guns_heard/guns_rifle_theirs_a.mp3": 1.05,
+     "vote/songs/machine_party_kit/bed.wav": 0.7,
+     "vote/guns_heard/reload_pistol_a.mp3": 0.63,
+     "vote/guns_heard/reload_shotgun_a.mp3": 0.63,
+     "vote/guns_heard/reload_rifle_a.mp3": 0.63,
+     "vote/songs/more_songs/lake_mead_gives_back_what_it_took/hit.mp3": 0.42,
+     "vote/songs/machine_party_kit/hall.wav": 0.34,
+     "vote/songs/machine_party_kit/press_1.wav": 0.06,
+     "vote/songs/machine_party_kit/press_2.wav": 0.06,
+     "vote/songs/machine_party_kit/clank_1.wav": 0.05,
+     "vote/songs/machine_party_kit/clank_2.wav": 0.05,
+     "vote/songs/machine_party_kit/relay_1.wav": 0.02,
+     "vote/songs/machine_party_kit/relay_2.wav": 0.02,
+     "vote/songs/machine_party_kit/relay_3.wav": 0.02
+    },
+    "byDir": {
+     "voice_heard": 29.93,
+     "fight_heard": 17.56,
+     "fight_punch": 12.13,
+     "vote/songs/more_songs/lake_mead_gives_back_what_it_took": 11.69,
+     "fight_death": 9.56,
+     "vote/guns_heard": 8.2,
+     "vote/settlement_heard": 3.87,
+     "crashbox": 1.68,
+     "vote/songs/machine_party_kit": 1.31
+    },
+    "biggest": [
+     [
+      "voice_heard/squiggle_more.mp3",
+      230.1,
+      19.36,
+      22050
+     ],
+     [
+      "fight_heard/lands.mp3",
+      104.4,
+      17.56,
+      44100
+     ],
+     [
+      "fight_punch/punch.mp3",
+      72.1,
+      12.13,
+      44100
+     ],
+     [
+      "vote/songs/more_songs/lake_mead_gives_back_what_it_took/level_1.mp3",
+      67,
+      11.27,
+      44100
+     ],
+     [
+      "voice_heard/squiggle.mp3",
+      125.7,
+      10.57,
+      22050
+     ],
+     [
+      "fight_death/death.mp3",
+      113.6,
+      9.56,
+      22050
+     ],
+     [
+      "vote/settlement_heard/bed_day.mp3",
+      23,
+      3.87,
+      44100
+     ],
+     [
+      "crashbox/feed_j.mp3",
+      10,
+      1.68,
+      44100
+     ],
+     [
+      "vote/guns_heard/guns_pistol_yours_a.mp3",
+      6.3,
+      1.05,
+      44100
+     ],
+     [
+      "vote/guns_heard/guns_shotgun_yours_a.mp3",
+      6.3,
+      1.05,
+      44100
+     ],
+     [
+      "vote/guns_heard/guns_rifle_yours_a.mp3",
+      6.3,
+      1.05,
+      44100
+     ],
+     [
+      "vote/guns_heard/guns_pistol_theirs_a.mp3",
+      6.3,
+      1.05,
+      44100
+     ]
+    ],
+    "songs": {
+     "song": "LAKE MEAD GIVES BACK WHAT IT TOOK",
+     "level": 1,
+     "want": 1,
+     "playing": true,
+     "fighting": false,
+     "side": null,
+     "delay": 0,
+     "rate": 24000,
+     "decoded": 7,
+     "held": [
+      "CAMPFIRE CONFESSION:",
+      "SLOW BLEED:",
+      "LAKE MEAD GIVES BACK WHAT IT TOOK:level_1,hit"
+     ],
+     "queued": null,
+     "hits": 0,
+     "fallback": 17,
+     "resync": 0,
+     "errs": []
+    },
+    "pieces": null
+   }
+  },
+  {
+   "label": "after fight 2",
+   "secs": 73,
+   "a": {
+    "n": 27,
+    "mb": 90.8,
+    "made": 38,
+    "byFile": {
+     "voice_heard/squiggle_more.mp3": 19.36,
+     "fight_heard/lands.mp3": 17.56,
+     "fight_punch/punch.mp3": 12.13,
+     "voice_heard/squiggle.mp3": 10.57,
+     "fight_death/death.mp3": 9.56,
+     "vote/songs/more_songs/the_impersonator_does_two_shows_a_night/level_1.mp3": 6.13,
+     "vote/settlement_heard/bed_day.mp3": 3.87,
+     "crashbox/feed_j.mp3": 1.68,
+     "vote/guns_heard/guns_pistol_yours_a.mp3": 1.05,
+     "vote/guns_heard/guns_shotgun_yours_a.mp3": 1.05,
+     "vote/guns_heard/guns_rifle_yours_a.mp3": 1.05,
+     "vote/guns_heard/guns_pistol_theirs_a.mp3": 1.05,
+     "vote/guns_heard/guns_shotgun_theirs_a.mp3": 1.05,
+     "vote/guns_heard/guns_rifle_theirs_a.mp3": 1.05,
+     "vote/songs/machine_party_kit/bed.wav": 0.7,
+     "vote/guns_heard/reload_pistol_a.mp3": 0.63,
+     "vote/guns_heard/reload_shotgun_a.mp3": 0.63,
+     "vote/guns_heard/reload_rifle_a.mp3": 0.63,
+     "vote/songs/more_songs/the_impersonator_does_two_shows_a_night/hit.mp3": 0.42,
+     "vote/songs/machine_party_kit/hall.wav": 0.34,
+     "vote/songs/machine_party_kit/press_1.wav": 0.06,
+     "vote/songs/machine_party_kit/press_2.wav": 0.06,
+     "vote/songs/machine_party_kit/clank_1.wav": 0.05,
+     "vote/songs/machine_party_kit/clank_2.wav": 0.05,
+     "vote/songs/machine_party_kit/relay_1.wav": 0.02,
+     "vote/songs/machine_party_kit/relay_2.wav": 0.02,
+     "vote/songs/machine_party_kit/relay_3.wav": 0.02
+    },
+    "byDir": {
+     "voice_heard": 29.93,
+     "fight_heard": 17.56,
+     "fight_punch": 12.13,
+     "fight_death": 9.56,
+     "vote/guns_heard": 8.2,
+     "vote/songs/more_songs/the_impersonator_does_two_shows_a_night": 6.55,
+     "vote/settlement_heard": 3.87,
+     "crashbox": 1.68,
+     "vote/songs/machine_party_kit": 1.31
+    },
+    "biggest": [
+     [
+      "voice_heard/squiggle_more.mp3",
+      230.1,
+      19.36,
+      22050
+     ],
+     [
+      "fight_heard/lands.mp3",
+      104.4,
+      17.56,
+      44100
+     ],
+     [
+      "fight_punch/punch.mp3",
+      72.1,
+      12.13,
+      44100
+     ],
+     [
+      "voice_heard/squiggle.mp3",
+      125.7,
+      10.57,
+      22050
+     ],
+     [
+      "fight_death/death.mp3",
+      113.6,
+      9.56,
+      22050
+     ],
+     [
+      "vote/songs/more_songs/the_impersonator_does_two_shows_a_night/level_1.mp3",
+      67,
+      6.13,
+      24000
+     ],
+     [
+      "vote/settlement_heard/bed_day.mp3",
+      23,
+      3.87,
+      44100
+     ],
+     [
+      "crashbox/feed_j.mp3",
+      10,
+      1.68,
+      44100
+     ],
+     [
+      "vote/guns_heard/guns_pistol_yours_a.mp3",
+      6.3,
+      1.05,
+      44100
+     ],
+     [
+      "vote/guns_heard/guns_shotgun_yours_a.mp3",
+      6.3,
+      1.05,
+      44100
+     ],
+     [
+      "vote/guns_heard/guns_rifle_yours_a.mp3",
+      6.3,
+      1.05,
+      44100
+     ],
+     [
+      "vote/guns_heard/guns_pistol_theirs_a.mp3",
+      6.3,
+      1.05,
+      44100
+     ]
+    ],
+    "songs": {
+     "song": "THE IMPERSONATOR DOES TWO SHOWS A NIGHT",
+     "level": 1,
+     "want": 1,
+     "playing": true,
+     "fighting": false,
+     "side": null,
+     "delay": 0,
+     "rate": 44100,
+     "decoded": 12,
+     "held": [
+      "CAMPFIRE CONFESSION:",
+      "SLOW BLEED:",
+      "LAKE MEAD GIVES BACK WHAT IT TOOK:",
+      "THE IMPERSONATOR DOES TWO SHOWS A NIGHT:hit,level_1"
+     ],
+     "queued": null,
+     "hits": 0,
+     "fallback": 17,
+     "resync": 0,
+     "errs": []
+    },
+    "pieces": null
+   }
+  },
+  {
+   "label": "after town 1",
+   "secs": 78,
+   "a": {
+    "n": 17,
+    "mb": 73,
+    "made": 38,
+    "byFile": {
+     "voice_heard/squiggle_more.mp3": 19.36,
+     "fight_heard/lands.mp3": 17.56,
+     "fight_punch/punch.mp3": 12.13,
+     "voice_heard/squiggle.mp3": 10.57,
+     "vote/songs/more_songs/the_impersonator_does_two_shows_a_night/level_1.mp3": 6.13,
+     "vote/settlement_heard/bed_day.mp3": 3.87,
+     "crashbox/feed_j.mp3": 1.68,
+     "vote/songs/machine_party_kit/bed.wav": 0.7,
+     "vote/songs/more_songs/the_impersonator_does_two_shows_a_night/hit.mp3": 0.42,
+     "vote/songs/machine_party_kit/hall.wav": 0.34,
+     "vote/songs/machine_party_kit/press_1.wav": 0.06,
+     "vote/songs/machine_party_kit/press_2.wav": 0.06,
+     "vote/songs/machine_party_kit/clank_1.wav": 0.05,
+     "vote/songs/machine_party_kit/clank_2.wav": 0.05,
+     "vote/songs/machine_party_kit/relay_1.wav": 0.02,
+     "vote/songs/machine_party_kit/relay_2.wav": 0.02,
+     "vote/songs/machine_party_kit/relay_3.wav": 0.02
+    },
+    "byDir": {
+     "voice_heard": 29.93,
+     "fight_heard": 17.56,
+     "fight_punch": 12.13,
+     "vote/songs/more_songs/the_impersonator_does_two_shows_a_night": 6.55,
+     "vote/settlement_heard": 3.87,
+     "crashbox": 1.68,
+     "vote/songs/machine_party_kit": 1.31
+    },
+    "biggest": [
+     [
+      "voice_heard/squiggle_more.mp3",
+      230.1,
+      19.36,
+      22050
+     ],
+     [
+      "fight_heard/lands.mp3",
+      104.4,
+      17.56,
+      44100
+     ],
+     [
+      "fight_punch/punch.mp3",
+      72.1,
+      12.13,
+      44100
+     ],
+     [
+      "voice_heard/squiggle.mp3",
+      125.7,
+      10.57,
+      22050
+     ],
+     [
+      "vote/songs/more_songs/the_impersonator_does_two_shows_a_night/level_1.mp3",
+      67,
+      6.13,
+      24000
+     ],
+     [
+      "vote/settlement_heard/bed_day.mp3",
+      23,
+      3.87,
+      44100
+     ],
+     [
+      "crashbox/feed_j.mp3",
+      10,
+      1.68,
+      44100
+     ],
+     [
+      "vote/songs/machine_party_kit/bed.wav",
+      4.2,
+      0.7,
+      44100
+     ],
+     [
+      "vote/songs/more_songs/the_impersonator_does_two_shows_a_night/hit.mp3",
+      2.5,
+      0.42,
+      44100
+     ],
+     [
+      "vote/songs/machine_party_kit/hall.wav",
+      2,
+      0.34,
+      44100
+     ],
+     [
+      "vote/songs/machine_party_kit/press_1.wav",
+      0.3,
+      0.06,
+      44100
+     ],
+     [
+      "vote/songs/machine_party_kit/press_2.wav",
+      0.3,
+      0.06,
+      44100
+     ]
+    ],
+    "songs": {
+     "song": "THE IMPERSONATOR DOES TWO SHOWS A NIGHT",
+     "level": 1,
+     "want": 1,
+     "playing": true,
+     "fighting": false,
+     "side": null,
+     "delay": 0,
+     "rate": 44100,
+     "decoded": 12,
+     "held": [
+      "CAMPFIRE CONFESSION:",
+      "SLOW BLEED:",
+      "LAKE MEAD GIVES BACK WHAT IT TOOK:",
+      "THE IMPERSONATOR DOES TWO SHOWS A NIGHT:hit,level_1"
+     ],
+     "queued": null,
+     "hits": 0,
+     "fallback": 17,
+     "resync": 0,
+     "errs": []
+    },
+    "pieces": null
+   }
+  },
+  {
+   "label": "after town 2",
+   "secs": 84,
+   "a": {
+    "n": 17,
+    "mb": 73,
+    "made": 38,
+    "byFile": {
+     "voice_heard/squiggle_more.mp3": 19.36,
+     "fight_heard/lands.mp3": 17.56,
+     "fight_punch/punch.mp3": 12.13,
+     "voice_heard/squiggle.mp3": 10.57,
+     "vote/songs/more_songs/the_impersonator_does_two_shows_a_night/level_1.mp3": 6.13,
+     "vote/settlement_heard/bed_day.mp3": 3.87,
+     "crashbox/feed_j.mp3": 1.68,
+     "vote/songs/machine_party_kit/bed.wav": 0.7,
+     "vote/songs/more_songs/the_impersonator_does_two_shows_a_night/hit.mp3": 0.42,
+     "vote/songs/machine_party_kit/hall.wav": 0.34,
+     "vote/songs/machine_party_kit/press_1.wav": 0.06,
+     "vote/songs/machine_party_kit/press_2.wav": 0.06,
+     "vote/songs/machine_party_kit/clank_1.wav": 0.05,
+     "vote/songs/machine_party_kit/clank_2.wav": 0.05,
+     "vote/songs/machine_party_kit/relay_1.wav": 0.02,
+     "vote/songs/machine_party_kit/relay_2.wav": 0.02,
+     "vote/songs/machine_party_kit/relay_3.wav": 0.02
+    },
+    "byDir": {
+     "voice_heard": 29.93,
+     "fight_heard": 17.56,
+     "fight_punch": 12.13,
+     "vote/songs/more_songs/the_impersonator_does_two_shows_a_night": 6.55,
+     "vote/settlement_heard": 3.87,
+     "crashbox": 1.68,
+     "vote/songs/machine_party_kit": 1.31
+    },
+    "biggest": [
+     [
+      "voice_heard/squiggle_more.mp3",
+      230.1,
+      19.36,
+      22050
+     ],
+     [
+      "fight_heard/lands.mp3",
+      104.4,
+      17.56,
+      44100
+     ],
+     [
+      "fight_punch/punch.mp3",
+      72.1,
+      12.13,
+      44100
+     ],
+     [
+      "voice_heard/squiggle.mp3",
+      125.7,
+      10.57,
+      22050
+     ],
+     [
+      "vote/songs/more_songs/the_impersonator_does_two_shows_a_night/level_1.mp3",
+      67,
+      6.13,
+      24000
+     ],
+     [
+      "vote/settlement_heard/bed_day.mp3",
+      23,
+      3.87,
+      44100
+     ],
+     [
+      "crashbox/feed_j.mp3",
+      10,
+      1.68,
+      44100
+     ],
+     [
+      "vote/songs/machine_party_kit/bed.wav",
+      4.2,
+      0.7,
+      44100
+     ],
+     [
+      "vote/songs/more_songs/the_impersonator_does_two_shows_a_night/hit.mp3",
+      2.5,
+      0.42,
+      44100
+     ],
+     [
+      "vote/songs/machine_party_kit/hall.wav",
+      2,
+      0.34,
+      44100
+     ],
+     [
+      "vote/songs/machine_party_kit/press_1.wav",
+      0.3,
+      0.06,
+      44100
+     ],
+     [
+      "vote/songs/machine_party_kit/press_2.wav",
+      0.3,
+      0.06,
+      44100
+     ]
+    ],
+    "songs": {
+     "song": "THE IMPERSONATOR DOES TWO SHOWS A NIGHT",
+     "level": 1,
+     "want": 1,
+     "playing": true,
+     "fighting": false,
+     "side": null,
+     "delay": 0,
+     "rate": 44100,
+     "decoded": 12,
+     "held": [
+      "CAMPFIRE CONFESSION:",
+      "SLOW BLEED:",
+      "LAKE MEAD GIVES BACK WHAT IT TOOK:",
+      "THE IMPERSONATOR DOES TWO SHOWS A NIGHT:hit,level_1"
+     ],
+     "queued": null,
+     "hits": 0,
+     "fallback": 17,
+     "resync": 0,
+     "errs": []
+    },
+    "pieces": null
+   }
+  },
+  {
+   "label": "after town 3",
+   "secs": 90,
+   "a": {
+    "n": 17,
+    "mb": 73,
+    "made": 38,
+    "byFile": {
+     "voice_heard/squiggle_more.mp3": 19.36,
+     "fight_heard/lands.mp3": 17.56,
+     "fight_punch/punch.mp3": 12.13,
+     "voice_heard/squiggle.mp3": 10.57,
+     "vote/songs/more_songs/the_impersonator_does_two_shows_a_night/level_1.mp3": 6.13,
+     "vote/settlement_heard/bed_day.mp3": 3.87,
+     "crashbox/feed_j.mp3": 1.68,
+     "vote/songs/machine_party_kit/bed.wav": 0.7,
+     "vote/songs/more_songs/the_impersonator_does_two_shows_a_night/hit.mp3": 0.42,
+     "vote/songs/machine_party_kit/hall.wav": 0.34,
+     "vote/songs/machine_party_kit/press_1.wav": 0.06,
+     "vote/songs/machine_party_kit/press_2.wav": 0.06,
+     "vote/songs/machine_party_kit/clank_1.wav": 0.05,
+     "vote/songs/machine_party_kit/clank_2.wav": 0.05,
+     "vote/songs/machine_party_kit/relay_1.wav": 0.02,
+     "vote/songs/machine_party_kit/relay_2.wav": 0.02,
+     "vote/songs/machine_party_kit/relay_3.wav": 0.02
+    },
+    "byDir": {
+     "voice_heard": 29.93,
+     "fight_heard": 17.56,
+     "fight_punch": 12.13,
+     "vote/songs/more_songs/the_impersonator_does_two_shows_a_night": 6.55,
+     "vote/settlement_heard": 3.87,
+     "crashbox": 1.68,
+     "vote/songs/machine_party_kit": 1.31
+    },
+    "biggest": [
+     [
+      "voice_heard/squiggle_more.mp3",
+      230.1,
+      19.36,
+      22050
+     ],
+     [
+      "fight_heard/lands.mp3",
+      104.4,
+      17.56,
+      44100
+     ],
+     [
+      "fight_punch/punch.mp3",
+      72.1,
+      12.13,
+      44100
+     ],
+     [
+      "voice_heard/squiggle.mp3",
+      125.7,
+      10.57,
+      22050
+     ],
+     [
+      "vote/songs/more_songs/the_impersonator_does_two_shows_a_night/level_1.mp3",
+      67,
+      6.13,
+      24000
+     ],
+     [
+      "vote/settlement_heard/bed_day.mp3",
+      23,
+      3.87,
+      44100
+     ],
+     [
+      "crashbox/feed_j.mp3",
+      10,
+      1.68,
+      44100
+     ],
+     [
+      "vote/songs/machine_party_kit/bed.wav",
+      4.2,
+      0.7,
+      44100
+     ],
+     [
+      "vote/songs/more_songs/the_impersonator_does_two_shows_a_night/hit.mp3",
+      2.5,
+      0.42,
+      44100
+     ],
+     [
+      "vote/songs/machine_party_kit/hall.wav",
+      2,
+      0.34,
+      44100
+     ],
+     [
+      "vote/songs/machine_party_kit/press_1.wav",
+      0.3,
+      0.06,
+      44100
+     ],
+     [
+      "vote/songs/machine_party_kit/press_2.wav",
+      0.3,
+      0.06,
+      44100
+     ]
+    ],
+    "songs": {
+     "song": "THE IMPERSONATOR DOES TWO SHOWS A NIGHT",
+     "level": 1,
+     "want": 1,
+     "playing": true,
+     "fighting": false,
+     "side": null,
+     "delay": 0,
+     "rate": 44100,
+     "decoded": 12,
+     "held": [
+      "CAMPFIRE CONFESSION:",
+      "SLOW BLEED:",
+      "LAKE MEAD GIVES BACK WHAT IT TOOK:",
+      "THE IMPERSONATOR DOES TWO SHOWS A NIGHT:hit,level_1"
+     ],
+     "queued": null,
+     "hits": 0,
+     "fallback": 17,
+     "resync": 0,
+     "errs": []
+    },
+    "pieces": null
+   }
+  },
+  {
+   "label": "after town 4",
+   "secs": 96,
+   "a": {
+    "n": 17,
+    "mb": 73,
+    "made": 38,
+    "byFile": {
+     "voice_heard/squiggle_more.mp3": 19.36,
+     "fight_heard/lands.mp3": 17.56,
+     "fight_punch/punch.mp3": 12.13,
+     "voice_heard/squiggle.mp3": 10.57,
+     "vote/songs/more_songs/the_impersonator_does_two_shows_a_night/level_1.mp3": 6.13,
+     "vote/settlement_heard/bed_day.mp3": 3.87,
+     "crashbox/feed_j.mp3": 1.68,
+     "vote/songs/machine_party_kit/bed.wav": 0.7,
+     "vote/songs/more_songs/the_impersonator_does_two_shows_a_night/hit.mp3": 0.42,
+     "vote/songs/machine_party_kit/hall.wav": 0.34,
+     "vote/songs/machine_party_kit/press_1.wav": 0.06,
+     "vote/songs/machine_party_kit/press_2.wav": 0.06,
+     "vote/songs/machine_party_kit/clank_1.wav": 0.05,
+     "vote/songs/machine_party_kit/clank_2.wav": 0.05,
+     "vote/songs/machine_party_kit/relay_1.wav": 0.02,
+     "vote/songs/machine_party_kit/relay_2.wav": 0.02,
+     "vote/songs/machine_party_kit/relay_3.wav": 0.02
+    },
+    "byDir": {
+     "voice_heard": 29.93,
+     "fight_heard": 17.56,
+     "fight_punch": 12.13,
+     "vote/songs/more_songs/the_impersonator_does_two_shows_a_night": 6.55,
+     "vote/settlement_heard": 3.87,
+     "crashbox": 1.68,
+     "vote/songs/machine_party_kit": 1.31
+    },
+    "biggest": [
+     [
+      "voice_heard/squiggle_more.mp3",
+      230.1,
+      19.36,
+      22050
+     ],
+     [
+      "fight_heard/lands.mp3",
+      104.4,
+      17.56,
+      44100
+     ],
+     [
+      "fight_punch/punch.mp3",
+      72.1,
+      12.13,
+      44100
+     ],
+     [
+      "voice_heard/squiggle.mp3",
+      125.7,
+      10.57,
+      22050
+     ],
+     [
+      "vote/songs/more_songs/the_impersonator_does_two_shows_a_night/level_1.mp3",
+      67,
+      6.13,
+      24000
+     ],
+     [
+      "vote/settlement_heard/bed_day.mp3",
+      23,
+      3.87,
+      44100
+     ],
+     [
+      "crashbox/feed_j.mp3",
+      10,
+      1.68,
+      44100
+     ],
+     [
+      "vote/songs/machine_party_kit/bed.wav",
+      4.2,
+      0.7,
+      44100
+     ],
+     [
+      "vote/songs/more_songs/the_impersonator_does_two_shows_a_night/hit.mp3",
+      2.5,
+      0.42,
+      44100
+     ],
+     [
+      "vote/songs/machine_party_kit/hall.wav",
+      2,
+      0.34,
+      44100
+     ],
+     [
+      "vote/songs/machine_party_kit/press_1.wav",
+      0.3,
+      0.06,
+      44100
+     ],
+     [
+      "vote/songs/machine_party_kit/press_2.wav",
+      0.3,
+      0.06,
+      44100
+     ]
+    ],
+    "songs": {
+     "song": "THE IMPERSONATOR DOES TWO SHOWS A NIGHT",
+     "level": 1,
+     "want": 1,
+     "playing": true,
+     "fighting": false,
+     "side": null,
+     "delay": 0,
+     "rate": 44100,
+     "decoded": 12,
+     "held": [
+      "CAMPFIRE CONFESSION:",
+      "SLOW BLEED:",
+      "LAKE MEAD GIVES BACK WHAT IT TOOK:",
+      "THE IMPERSONATOR DOES TWO SHOWS A NIGHT:hit,level_1"
+     ],
+     "queued": null,
+     "hits": 0,
+     "fallback": 17,
+     "resync": 0,
+     "errs": []
+    },
+    "pieces": null
+   }
+  },
+  {
+   "label": "after town 5",
+   "secs": 101,
+   "a": {
+    "n": 17,
+    "mb": 73,
+    "made": 38,
+    "byFile": {
+     "voice_heard/squiggle_more.mp3": 19.36,
+     "fight_heard/lands.mp3": 17.56,
+     "fight_punch/punch.mp3": 12.13,
+     "voice_heard/squiggle.mp3": 10.57,
+     "vote/songs/more_songs/the_impersonator_does_two_shows_a_night/level_1.mp3": 6.13,
+     "vote/settlement_heard/bed_day.mp3": 3.87,
+     "crashbox/feed_j.mp3": 1.68,
+     "vote/songs/machine_party_kit/bed.wav": 0.7,
+     "vote/songs/more_songs/the_impersonator_does_two_shows_a_night/hit.mp3": 0.42,
+     "vote/songs/machine_party_kit/hall.wav": 0.34,
+     "vote/songs/machine_party_kit/press_1.wav": 0.06,
+     "vote/songs/machine_party_kit/press_2.wav": 0.06,
+     "vote/songs/machine_party_kit/clank_1.wav": 0.05,
+     "vote/songs/machine_party_kit/clank_2.wav": 0.05,
+     "vote/songs/machine_party_kit/relay_1.wav": 0.02,
+     "vote/songs/machine_party_kit/relay_2.wav": 0.02,
+     "vote/songs/machine_party_kit/relay_3.wav": 0.02
+    },
+    "byDir": {
+     "voice_heard": 29.93,
+     "fight_heard": 17.56,
+     "fight_punch": 12.13,
+     "vote/songs/more_songs/the_impersonator_does_two_shows_a_night": 6.55,
+     "vote/settlement_heard": 3.87,
+     "crashbox": 1.68,
+     "vote/songs/machine_party_kit": 1.31
+    },
+    "biggest": [
+     [
+      "voice_heard/squiggle_more.mp3",
+      230.1,
+      19.36,
+      22050
+     ],
+     [
+      "fight_heard/lands.mp3",
+      104.4,
+      17.56,
+      44100
+     ],
+     [
+      "fight_punch/punch.mp3",
+      72.1,
+      12.13,
+      44100
+     ],
+     [
+      "voice_heard/squiggle.mp3",
+      125.7,
+      10.57,
+      22050
+     ],
+     [
+      "vote/songs/more_songs/the_impersonator_does_two_shows_a_night/level_1.mp3",
+      67,
+      6.13,
+      24000
+     ],
+     [
+      "vote/settlement_heard/bed_day.mp3",
+      23,
+      3.87,
+      44100
+     ],
+     [
+      "crashbox/feed_j.mp3",
+      10,
+      1.68,
+      44100
+     ],
+     [
+      "vote/songs/machine_party_kit/bed.wav",
+      4.2,
+      0.7,
+      44100
+     ],
+     [
+      "vote/songs/more_songs/the_impersonator_does_two_shows_a_night/hit.mp3",
+      2.5,
+      0.42,
+      44100
+     ],
+     [
+      "vote/songs/machine_party_kit/hall.wav",
+      2,
+      0.34,
+      44100
+     ],
+     [
+      "vote/songs/machine_party_kit/press_1.wav",
+      0.3,
+      0.06,
+      44100
+     ],
+     [
+      "vote/songs/machine_party_kit/press_2.wav",
+      0.3,
+      0.06,
+      44100
+     ]
+    ],
+    "songs": {
+     "song": "THE IMPERSONATOR DOES TWO SHOWS A NIGHT",
+     "level": 1,
+     "want": 1,
+     "playing": true,
+     "fighting": false,
+     "side": null,
+     "delay": 0,
+     "rate": 44100,
+     "decoded": 12,
+     "held": [
+      "CAMPFIRE CONFESSION:",
+      "SLOW BLEED:",
+      "LAKE MEAD GIVES BACK WHAT IT TOOK:",
+      "THE IMPERSONATOR DOES TWO SHOWS A NIGHT:hit,level_1"
+     ],
+     "queued": "HIGHWAY 15 SOUTH",
+     "hits": 0,
+     "fallback": 17,
+     "resync": 0,
+     "errs": []
+    },
+    "pieces": null
+   }
+  }
+ ]
+}

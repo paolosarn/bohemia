@@ -22,7 +22,16 @@ const MARK = {
   phone_tap: -30, phone_open: -29, phone_close: -30,
   beast_canine: -15, beast_cat: -15, beast_big: -14,   /* a beast's blow lands where the eye is, like a man's (FIXES 4 11/27, row 749); the big one's mass a dB over */
   swing_big: -19,               /* the big blade's sweep 3 dB over a swing: more air, still under the blows it lands (SOUNDS THREE 12/1, rule 499 note 8) */
-  dog_bark: -14, dog_bite: -15  /* the dog let go, as loud as a man going down; its bite where a beast's bite is (rule 499(f)) */
+  dog_bark: -14, dog_bite: -15, /* the dog let go, as loud as a man going down; its bite where a beast's bite is (rule 499(f)) */
+  /* THE WEIGHT (SOUNDS FIVE 12/5, rule 515(a)): a club lands a dB over a fist (it is heavier), a blade and a point where a blade
+     was; the heavy hit sits under the blow it rides on (the blow is still the thing heard, the weight under it); the swings where
+     the swing was, the club's 2 dB over (more air moved), a thrust 1 dB under; a miss is what the swing hit instead, under it */
+  swing_club: -20, swing_blade: -22, swing_point: -23,
+  club_hit: -14, point_hit: -16, heavy_hit: -17,
+  miss_club: -21, miss_blade: -23, miss_point: -23,
+  /* THE STRUCK MAN'S VOICE (made, never recorded): under the blow that drew it (a grunt is the blow's echo in him), a groan on a
+     heavy hit nearer the blow, a beast's cry where its own blow sits */
+  grunt_man: -19, grunt_woman: -19, groan_man: -17, groan_woman: -17, hurt_canine: -18, hurt_cat: -18, hurt_big: -17
 };
 
 const srv = http.createServer((rq, rs) => {

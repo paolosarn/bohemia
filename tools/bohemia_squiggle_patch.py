@@ -42,7 +42,7 @@ GLUE = r"""/* ---- __THE_SQUIGGLE_RECORDED__: the glue (tools/bohemia_squiggle_p
   window.squiggleSay = function (text, v, AC, dest, when, mood, src) {
     var F = BOH_VOICE_RECORDED.floor;
     try { if (src && F.frameGone(src)) return null; } catch (_e) {}
-    try { if (S.ready()) { var h = S.say(text, v, AC, dest, when, mood, { src: src || window }); if (h) return h; } else if (!S.loading && AC) S.load(AC); } catch (_e) {}
+    try { if (S.ready()) { var h = S.say(text, v, AC, dest, when, mood, { src: src || window }); if (h) return h; } else if (!S.loading && AC && !(window.bohemiaFirstPlayHeld && bohemiaFirstPlayHeld())) S.load(AC); } catch (_e) {}   /* __FIRST_PLAY_IS_LIGHT__ (PLUMBER 6): the bank (2 MB) never loads before first play; his 8/11 voice says it till then, as on a slow line */
     var o = BOH_VOICE.say(text, v, AC, dest, when, mood);
     try { F.claim(o, AC, { src: src || window, lead: true }); } catch (_e) {}
     return o;
@@ -51,7 +51,8 @@ GLUE = r"""/* ---- __THE_SQUIGGLE_RECORDED__: the glue (tools/bohemia_squiggle_p
   var since = 0, iv = setInterval(function () {
     try {
       if (S.ready() || S.loading) { clearInterval(iv); return; }
-      if (typeof MUS !== 'undefined' && MUS.AC && MUS.AC.state === 'running') { since = since || Date.now(); if (Date.now() - since > 4000) { S.load(MUS.AC); clearInterval(iv); } }
+      if (typeof MUS !== 'undefined' && MUS.AC && MUS.AC.state === 'running' && !(window.bohemiaFirstPlayHeld && bohemiaFirstPlayHeld())) { since = since || Date.now();   /* __FIRST_PLAY_IS_LIGHT__: 'the music first runs' counts from first play (the title's own tap runs it now) */
+        if (Date.now() - since > 4000) { S.load(MUS.AC); clearInterval(iv); } }
     } catch (_e) {}
   }, 1000);
 })();

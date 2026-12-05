@@ -219,6 +219,87 @@ def dog_bite(k): return finish(mix([(hit([BARK_DEEP, BARK_YARD][k % 2], k, 0.13,
 def swing_big(k): return finish(mix([(hit(SPORT, k + 1, 0.42, spd=1.15, pre=0.05, jump=5), 0.0, 0),
                                       (FR.hp(span(WIND, 1.2 + k * 1.0, 2.1 + k * 1.0, spd=1.25, fi=0.12, fo=0.16), 250), 0.0, -4)]), lo=150, hi=6500, tape=0.7)
 
+# ---- THE WEIGHT (SOUNDS FIVE 12/5; VAMILY rule 515(a), Paolo 12/5 NOTE 14: 'it doesn't feel like there's enough weight between the
+# weapon types... they don't get their own sound effects... I don't hear the people moan and grunt as they get hit'). Battle Brothers
+# gives every attack skill its own SoundOnUse and SoundOnHit (bash, slash, chop, thrust; a miss is the swing alone) and every actor
+# its own DamageReceived set (records/BOHEMIA_SOUNDS_FIVE_THE_WEIGHT_AND_THE_GRUNTS_12_05_26.md). OURS: a club, a blade and a point
+# each with its own swing, hit and miss, the guns already their own (the guns heard, the bullet lands), a heavy hit under any blow
+# that takes a big share of a man (the fight's own severity, punchSev), and the struck man's voice: MADE, never recorded
+# (tools/bohemia_the_made_voice.py).
+# THE AIR A WEAPON MOVES is real turbulence (a wind recording, a sea wash) through a band that rises and falls with the weapon's speed:
+# the faster the swing the higher its vortex tone (Strouhal: f = 0.2 v / d), so a club's thick head roars low, a blade's thin edge
+# whistles high, a point is short and fast.
+SEA, HELI, SIP2, ASPHALT, SNAPS = '5-208810-A-11', '3-154926-A-40', '3-169907-A-29', '3-94343-A-25', '4-181563-A-12'
+GLASS_C = '3-203371-A-39'
+
+
+def whoosh(stem, at0, dur, f_lo, f_hi, q, peak=0.45, spd=1.0, block=64):
+    """A weapon through air: the turbulence of a real recording through a band-pass whose centre rises from f_lo to f_hi at the swing's
+    fastest moment (peak, a share of dur) and falls after, louder as it goes faster (a bell, sharp before and long after)."""
+    from scipy import signal as SG
+    x = span(stem, at0, at0 + dur * spd + 0.02, spd=spd, fi=0.002, fo=0.004).astype(np.float64)
+    n = int(dur * SR); x = x[:n] if len(x) >= n else np.concatenate([x, np.zeros(n - len(x))])
+    t = np.arange(n) / n
+    bell = np.where(t < peak, (t / peak) ** 2.2, np.exp(-((t - peak) / (1 - peak)) * 3.2))
+    out = np.zeros(n); zi = np.zeros(2)
+    for s in range(0, n, block):
+        fc = f_lo + (f_hi - f_lo) * bell[min(n - 1, s + block // 2)]
+        w0 = 2 * np.pi * fc / SR; al = np.sin(w0) / (2 * q)
+        b = [al, 0, -al]; a = [1 + al, -2 * np.cos(w0), 1 - al]
+        seg, zi = SG.lfilter(np.array(b) / a[0], np.array(a) / a[0], x[s:s + block], zi=zi)
+        out[s:s + block] = seg
+    out *= bell
+    return (out / (np.abs(out).max() + 1e-9)).astype(np.float32)
+
+
+def snapb(k, spd=0.75): return hit(SNAPS, k, 0.09, spd=spd)          # a bone going: a log's snap in a fire, slowed (the deaths' own)
+def crush(k, spd=0.42): return FR.lp(FR.hp(span(GLASS_C, 0.02 + 0.05 * (k % 3), 0.09, spd=spd, fi=0.002, fo=0.03), 120), 2600)
+
+# THE SWINGS (play at the blow's second key, a third of a beat in; a two-handed one is the same swing slower, the player's rate)
+def swing_club(k): return finish(mix([(whoosh(WIND, 0.4 + 1.3 * k, 0.3, 140, 620, 0.8, peak=0.5), 0.0, 0),        # a thick head through air
+                                       (FR.lp(hit(HELI, k, 0.1, spd=0.7, jump=4), 900), 0.07, -9)]), lo=60, hi=6000, tape=0.8)   # the blade-slap of a rotor, slowed: the mass
+def swing_blade(k): return finish(mix([(whoosh(SEA, 0.3 + 1.2 * k, 0.22, 1300, 4600, 3.2, peak=0.42), 0.0, 0),   # the edge's whistle
+                                        (whoosh(SEA, 2.1 + 0.7 * k, 0.22, 700, 2200, 0.9, peak=0.42), 0.0, -7)]), lo=300, hi=9000, tape=0.6)
+def swing_point(k): return finish(mix([(whoosh(SEA, 0.9 + 1.1 * k, 0.13, 700, 2600, 1.4, peak=0.55), 0.0, 0),    # a thrust: short and fast
+                                        (hit(CARPET, k + 2, 0.08, spd=1.6), 0.08, -14)]), lo=250, hi=8000, tape=0.6)   # the step in behind it
+
+# THE HITS (a fist and a beast keep 'blunt'; a sword, an axe, a cleaver keep 'blade')
+def club_hit(k): return finish(mix([(hit(CARPET, k, 0.15, spd=0.55), 0.0, 0),                                   # the body taking it, heavier than a fist
+                                     (hit(KNOCK, k, 0.15, spd=0.55), 0.002, -3),                                 # a wood club's mass
+                                     (slam(DOOR_SHUT, 0.18, spd=0.72 - 0.04 * k), 0.004, -7),                     # the thump under it
+                                     (hit(CLAP[k % 3], 0, 0.1, spd=0.75), 0.003, -5)]                            # skin
+                                    + ([(hit(STEEL[0], 1, 0.15, spd=0.9), 0.003, -15)] if k == 2 else [])),     # one of three a pipe: a little steel in it
+                             lo=50, tape=1.0)
+def point_hit(k): return finish(mix([(hit([SIP, SIP2][k % 2], k, 0.18, spd=0.8, jump=6), 0.0, 0),                # the point going in: wet
+                                      (hit(SAW, k + 1, 0.07, spd=2.4, jump=6), 0.0, -7),                         # cloth and skin parting
+                                      (hit(CARPET, k + 1, 0.16, spd=0.8), 0.006, -5),                            # the body behind it
+                                      (hit(WET, k + 2, 0.1), 0.02, -9)]), lo=110, tape=1.0)
+def heavy_hit(k): return finish(mix([(slam(DOOR_SHUT, 0.17, spd=0.58 - 0.03 * k), 0.0, 0),                         # the weight of it
+                                      (hit(KNOCK, k + 1, 0.11, spd=0.5), 0.003, -3),
+                                      (hit(CARPET, k + 1, 0.12, spd=0.52), 0.0, -2),
+                                      (snapb(k + 1, spd=0.7), 0.012, -4), (snapb(k + 3, spd=0.85), 0.03, -9),    # something in him goes
+                                      (crush(k), 0.016, -9)]), lo=40, tape=1.1)
+
+# THE MISSES (the swing already played; the miss is what it hits instead)
+def miss_club(k): return finish(mix([(hit(GRAVEL, k, 0.18, spd=1.25, jump=5), 0.0, -3),                           # the foot thrown aside
+                                      (hit([FACTORY, ASPHALT][k % 2], k + 1, 0.13, spd=0.62), 0.035, 0),           # the head slams the ground
+                                      (hit(GRAVEL, k + 2, 0.16, spd=0.8, jump=5), 0.05, -9)]), lo=50, tape=1.0)   # the grit it throws
+def miss_blade(k): return finish(mix([(hit(GRAVEL, k + 1, 0.16, spd=1.3, jump=5), 0.0, -2),
+                                       (whoosh(SEA, 3.0 + 0.4 * k, 0.12, 2200, 5200, 4.0, peak=0.25), 0.0, -4)]), lo=200, tape=0.7)   # the edge past his ear
+def miss_point(k): return finish(mix([(hit(GRAVEL, k + 2, 0.15, spd=1.4, jump=5), 0.0, -2),
+                                       (whoosh(SEA, 3.6 + 0.3 * k, 0.1, 900, 2800, 1.6, peak=0.2), 0.0, -5)]), lo=200, tape=0.7)     # the point past him
+
+# THE STRUCK MAN'S VOICE: made by a model of a throat, no person recorded (tools/bohemia_the_made_voice.py), through the fight's tape
+import bohemia_the_made_voice as MV   # noqa: E402
+def made(y, lo=80.0, hi=9000.0): return finish(y, lo=lo, hi=hi, tape=0.9)
+def grunt_man(k): return made(MV.grunt('man', k))
+def grunt_woman(k): return made(MV.grunt('woman', k), lo=120)
+def groan_man(k): return made(MV.groan('man', k))
+def groan_woman(k): return made(MV.groan('woman', k), lo=120)
+def hurt_canine(k): return made(MV.beast('canine', k), lo=200)
+def hurt_cat(k): return made(MV.beast('cat', k))
+def hurt_big(k): return made(MV.beast('big', k), lo=45)
+
 def phone_tap(k): return finish(mix([(hit(CLICK, k, 0.06), 0.0, 0), (hit(TOOTH, k, 0.05, spd=1.2), 0.004, -6)]), lo=300, tape=0.3)
 def phone_open(k):
     gears = np.concatenate([hit(RELAY, i, 0.035, spd=1.5) for i in range(5)])
@@ -242,7 +323,17 @@ VOICES = [  # name, takes, maker, the sources it reads
     # appended last again (SOUNDS THREE 12/1): the big blade's sweep, the dog let go, the dog's bite
     ('swing_big', 3, swing_big, [SPORT, WIND]), ('dog_bark', 2, dog_bark, [BARK_CLOSE, BARK_NEAR, GRAVEL]),
     ('dog_bite', 3, dog_bite, [BARK_DEEP, BARK_YARD, SIP, CARPET, WET]),
+    # appended last again (SOUNDS FIVE 12/5, rule 515(a)): every weapon kind its own swing, hit and miss; the heavy hit; the struck
+    # man's voice, MADE (its one recording is the sea wash its breath is made of: no person, no animal recorded)
+    ('swing_club', 3, swing_club, [WIND, HELI]), ('swing_blade', 3, swing_blade, [SEA]), ('swing_point', 3, swing_point, [SEA, CARPET]),
+    ('club_hit', 3, club_hit, [CARPET, KNOCK, DOOR_SHUT] + CLAP + STEEL[:1]), ('point_hit', 3, point_hit, [SIP, SIP2, SAW, CARPET, WET]),
+    ('heavy_hit', 3, heavy_hit, [DOOR_SHUT, KNOCK, CARPET, SNAPS, GLASS_C]),
+    ('miss_club', 3, miss_club, [GRAVEL, FACTORY, ASPHALT]), ('miss_blade', 3, miss_blade, [GRAVEL, SEA]), ('miss_point', 3, miss_point, [GRAVEL, SEA]),
+    ('grunt_man', 6, grunt_man, [MV.BREATH_SRC]), ('grunt_woman', 6, grunt_woman, [MV.BREATH_SRC]),
+    ('groan_man', 3, groan_man, [MV.BREATH_SRC]), ('groan_woman', 3, groan_woman, [MV.BREATH_SRC]),
+    ('hurt_canine', 3, hurt_canine, [MV.BREATH_SRC]), ('hurt_cat', 3, hurt_cat, [MV.BREATH_SRC]), ('hurt_big', 3, hurt_big, [MV.BREATH_SRC]),
 ]
+MADE = {'grunt_man', 'grunt_woman', 'groan_man', 'groan_woman', 'hurt_canine', 'hurt_cat', 'hurt_big'}   # no person, no animal recorded
 
 
 def kept():
@@ -282,6 +373,7 @@ def main():
             gap = np.zeros(int(GAP * SR), dtype=np.float32); parts.append(gap)
             at += (len(y) + len(gap)) / SR
         man['voices'][name] = {'takes': takes, 'sources': sorted(set(srcs))}
+        if name in MADE: man['voices'][name]['made'] = 'a model of a throat (tools/bohemia_the_made_voice.py); its breath is the source, no voice recorded'
         for s in srcs:
             d = SRC.get(s)
             if not d or d.get('licence') != 'CC0': raise SystemExit(s + ' is not a frozen CC0 source: refused')

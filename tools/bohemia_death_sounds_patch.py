@@ -33,6 +33,9 @@ GLUE = r"""/* ---- __DEATH_SOUNDS__: the glue (tools/bohemia_death_sounds_patch.
     dir: 'fight_death/',
     out: function () { return window.__sfxOut ? window.__sfxOut() : null; }
   });
+  /* a death only happens in a fight: let go of the decoded sprite after it, decode it again when the next one comes up (SOUNDS FIVE
+     12/5, row 869: engine/bohemia_decode.js) */
+  if (window.BOH_DECODE) BOH_DECODE.fightOnly('death', D);
   addEventListener('message', function (ev) {
     var d = ev && ev.data; if (!d || !d.type) return;
     try { if (d.type === 'BOHEMIA_COMBAT_STARTED' && !D.ready()) D.load(); } catch (_e) {}
@@ -42,7 +45,8 @@ GLUE = r"""/* ---- __DEATH_SOUNDS__: the glue (tools/bohemia_death_sounds_patch.
   var since = 0, iv = setInterval(function () {
     try {
       if (D.ready() || D.loading) { clearInterval(iv); return; }
-      if (typeof MUS !== 'undefined' && MUS.AC && MUS.AC.state === 'running') { since = since || Date.now(); if (Date.now() - since > 30000) { D.load(); clearInterval(iv); } }
+      if (typeof MUS !== 'undefined' && MUS.AC && MUS.AC.state === 'running' && !(window.bohemiaFirstPlayHeld && bohemiaFirstPlayHeld())) { since = since || Date.now();   /* __FIRST_PLAY_IS_LIGHT__: 'the music first runs' counts from first play (the title's own tap runs it now) */
+        if (Date.now() - since > 30000) { D.load(); clearInterval(iv); } }
     } catch (_e) {}
   }, 1000);
 })();

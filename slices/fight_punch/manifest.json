@@ -473,6 +473,361 @@
     "5-204114-A-29",
     "5-234855-A-25"
    ]
+  },
+  "swing_club": {
+   "takes": [
+    {
+     "at_s": 48.26,
+     "dur_s": 0.3
+    },
+    {
+     "at_s": 48.68,
+     "dur_s": 0.3
+    },
+    {
+     "at_s": 49.1,
+     "dur_s": 0.3
+    }
+   ],
+   "sources": [
+    "3-117504-A-16",
+    "3-154926-A-40"
+   ]
+  },
+  "swing_blade": {
+   "takes": [
+    {
+     "at_s": 49.52,
+     "dur_s": 0.22
+    },
+    {
+     "at_s": 49.86,
+     "dur_s": 0.22
+    },
+    {
+     "at_s": 50.2,
+     "dur_s": 0.22
+    }
+   ],
+   "sources": [
+    "5-208810-A-11"
+   ]
+  },
+  "swing_point": {
+   "takes": [
+    {
+     "at_s": 50.54,
+     "dur_s": 0.13
+    },
+    {
+     "at_s": 50.79,
+     "dur_s": 0.13
+    },
+    {
+     "at_s": 51.04,
+     "dur_s": 0.13
+    }
+   ],
+   "sources": [
+    "5-208810-A-11",
+    "5-234855-A-25"
+   ]
+  },
+  "club_hit": {
+   "takes": [
+    {
+     "at_s": 51.29,
+     "dur_s": 0.5233
+    },
+    {
+     "at_s": 51.9333,
+     "dur_s": 0.5233
+    },
+    {
+     "at_s": 52.5767,
+     "dur_s": 0.5233
+    }
+   ],
+   "sources": [
+    "2-118624-A-30",
+    "2-133889-A-30",
+    "2-76408-B-22",
+    "2-76408-C-22",
+    "2-76408-D-22",
+    "4-165845-A-45",
+    "5-234855-A-25"
+   ]
+  },
+  "point_hit": {
+   "takes": [
+    {
+     "at_s": 53.22,
+     "dur_s": 0.2988
+    },
+    {
+     "at_s": 53.6388,
+     "dur_s": 0.2988
+    },
+    {
+     "at_s": 54.0575,
+     "dur_s": 0.2988
+    }
+   ],
+   "sources": [
+    "1-51147-A-25",
+    "1-9886-A-49",
+    "3-169907-A-29",
+    "5-204114-A-29",
+    "5-234855-A-25"
+   ]
+  },
+  "heavy_hit": {
+   "takes": [
+    {
+     "at_s": 54.4763,
+     "dur_s": 0.5122
+    },
+    {
+     "at_s": 55.1085,
+     "dur_s": 0.5693
+    },
+    {
+     "at_s": 55.7978,
+     "dur_s": 0.6364
+    }
+   ],
+   "sources": [
+    "2-118624-A-30",
+    "2-133889-A-30",
+    "3-203371-A-39",
+    "4-181563-A-12",
+    "5-234855-A-25"
+   ]
+  },
+  "miss_club": {
+   "takes": [
+    {
+     "at_s": 56.5542,
+     "dur_s": 0.3958
+    },
+    {
+     "at_s": 57.0699,
+     "dur_s": 0.3958
+    },
+    {
+     "at_s": 57.5857,
+     "dur_s": 0.3958
+    }
+   ],
+   "sources": [
+    "1-155858-B-25",
+    "3-94343-A-25",
+    "3-94344-A-25"
+   ]
+  },
+  "miss_blade": {
+   "takes": [
+    {
+     "at_s": 58.1015,
+     "dur_s": 0.12
+    },
+    {
+     "at_s": 58.3415,
+     "dur_s": 0.12
+    },
+    {
+     "at_s": 58.5815,
+     "dur_s": 0.12
+    }
+   ],
+   "sources": [
+    "3-94344-A-25",
+    "5-208810-A-11"
+   ]
+  },
+  "miss_point": {
+   "takes": [
+    {
+     "at_s": 58.8215,
+     "dur_s": 0.1
+    },
+    {
+     "at_s": 59.0415,
+     "dur_s": 0.1
+    },
+    {
+     "at_s": 59.2615,
+     "dur_s": 0.1
+    }
+   ],
+   "sources": [
+    "3-94344-A-25",
+    "5-208810-A-11"
+   ]
+  },
+  "grunt_man": {
+   "takes": [
+    {
+     "at_s": 59.4815,
+     "dur_s": 0.2214
+    },
+    {
+     "at_s": 59.8229,
+     "dur_s": 0.1581
+    },
+    {
+     "at_s": 60.101,
+     "dur_s": 0.2798
+    },
+    {
+     "at_s": 60.5008,
+     "dur_s": 0.2056
+    },
+    {
+     "at_s": 60.8264,
+     "dur_s": 0.245
+    },
+    {
+     "at_s": 61.1914,
+     "dur_s": 0.1411
+    }
+   ],
+   "sources": [
+    "5-208810-A-11"
+   ],
+   "made": "a model of a throat (tools/bohemia_the_made_voice.py); its breath is the source, no voice recorded"
+  },
+  "grunt_woman": {
+   "takes": [
+    {
+     "at_s": 61.4525,
+     "dur_s": 0.1908
+    },
+    {
+     "at_s": 61.7633,
+     "dur_s": 0.1597
+    },
+    {
+     "at_s": 62.043,
+     "dur_s": 0.287
+    },
+    {
+     "at_s": 62.45,
+     "dur_s": 0.1954
+    },
+    {
+     "at_s": 62.7654,
+     "dur_s": 0.2806
+    },
+    {
+     "at_s": 63.166,
+     "dur_s": 0.1463
+    }
+   ],
+   "sources": [
+    "5-208810-A-11"
+   ],
+   "made": "a model of a throat (tools/bohemia_the_made_voice.py); its breath is the source, no voice recorded"
+  },
+  "groan_man": {
+   "takes": [
+    {
+     "at_s": 63.4323,
+     "dur_s": 0.6386
+    },
+    {
+     "at_s": 64.1909,
+     "dur_s": 0.5074
+    },
+    {
+     "at_s": 64.8183,
+     "dur_s": 0.6813
+    }
+   ],
+   "sources": [
+    "5-208810-A-11"
+   ],
+   "made": "a model of a throat (tools/bohemia_the_made_voice.py); its breath is the source, no voice recorded"
+  },
+  "groan_woman": {
+   "takes": [
+    {
+     "at_s": 65.6196,
+     "dur_s": 0.7349
+    },
+    {
+     "at_s": 66.4745,
+     "dur_s": 0.6834
+    },
+    {
+     "at_s": 67.2779,
+     "dur_s": 0.6885
+    }
+   ],
+   "sources": [
+    "5-208810-A-11"
+   ],
+   "made": "a model of a throat (tools/bohemia_the_made_voice.py); its breath is the source, no voice recorded"
+  },
+  "hurt_canine": {
+   "takes": [
+    {
+     "at_s": 68.0864,
+     "dur_s": 0.1949
+    },
+    {
+     "at_s": 68.4013,
+     "dur_s": 0.3676
+    },
+    {
+     "at_s": 68.8889,
+     "dur_s": 0.1827
+    }
+   ],
+   "sources": [
+    "5-208810-A-11"
+   ],
+   "made": "a model of a throat (tools/bohemia_the_made_voice.py); its breath is the source, no voice recorded"
+  },
+  "hurt_cat": {
+   "takes": [
+    {
+     "at_s": 69.1916,
+     "dur_s": 0.3764
+    },
+    {
+     "at_s": 69.688,
+     "dur_s": 0.3525
+    },
+    {
+     "at_s": 70.1605,
+     "dur_s": 0.2861
+    }
+   ],
+   "sources": [
+    "5-208810-A-11"
+   ],
+   "made": "a model of a throat (tools/bohemia_the_made_voice.py); its breath is the source, no voice recorded"
+  },
+  "hurt_big": {
+   "takes": [
+    {
+     "at_s": 70.5666,
+     "dur_s": 0.3713
+    },
+    {
+     "at_s": 71.0579,
+     "dur_s": 0.3854
+    },
+    {
+     "at_s": 71.5633,
+     "dur_s": 0.4133
+    }
+   ],
+   "sources": [
+    "5-208810-A-11"
+   ],
+   "made": "a model of a throat (tools/bohemia_the_made_voice.py); its breath is the source, no voice recorded"
   }
  },
  "sources": {
@@ -719,6 +1074,41 @@
    "source": "DogBARKING.wav",
    "author": "ahill86",
    "url": "http://www.freesound.org/people/ahill86/sounds/207124/",
+   "licence": "CC0"
+  },
+  "3-154926-A-40": {
+   "category": "Helicopter",
+   "source": "London Exterior  helicopter passes overhead.mp3",
+   "author": "kerouac21",
+   "url": "http://www.freesound.org/people/kerouac21/sounds/154926/",
+   "licence": "CC0"
+  },
+  "5-208810-A-11": {
+   "category": "Sea waves",
+   "source": "sea waves atmo.wav",
+   "author": "monotraum",
+   "url": "http://www.freesound.org/people/monotraum/sounds/208810/",
+   "licence": "CC0"
+  },
+  "3-169907-A-29": {
+   "category": "Drinking - sipping",
+   "source": "Eating Oatmeal",
+   "author": "qubodup",
+   "url": "http://www.freesound.org/people/qubodup/sounds/169907/",
+   "licence": "CC0"
+  },
+  "3-203371-A-39": {
+   "category": "Glass breaking",
+   "source": "glass-explosion_01.ogg",
+   "author": "C_Rogers",
+   "url": "http://www.freesound.org/people/C_Rogers/sounds/203371/",
+   "licence": "CC0"
+  },
+  "3-94343-A-25": {
+   "category": "Footsteps",
+   "source": "Fotsteg p\\xe5 asfalt.wav",
+   "author": "Ryding",
+   "url": "http://www.freesound.org/people/Ryding/sounds/94343/",
    "licence": "CC0"
   }
  }

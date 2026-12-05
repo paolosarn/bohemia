@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Weight And The Grunts</title>
+<!-- BOHEMIA -- THE WEIGHT AND THE GRUNTS (SOUNDS FIVE 12/5/26; VAMILY rule 515(a), Paolo 12/5 NOTE 14: 'it doesn't feel like there's
+     enough weight between the weapon types... they don't get their own sound effects... I don't hear the people moan and grunt as
+     they get hit').
+     The VOTE card's page: each weapon played the way a fight plays it, on the 120 beat (the swing on the blow's key a third of a beat
+     in, the hit a tenth of a beat after, the struck man's cry 35 ms after the hit, then the miss a beat later), every voice at the
+     gain the game gives it (slices/fight_punch/index.json, slices/fight_heard/index.json, the guns at the bullets' guns_db). The
+     guns are the game's own (the guns heard, the bullet lands); the club, the blade, the spear, the heavy hit and every cry are new.
+     The cries are MADE by a model of a throat (tools/bohemia_the_made_voice.py): no person and no animal was recorded for them.
+     BEFORE is what a fight played until now: one swing for every weapon, the pipe or the blade, and nobody making a sound.
+     The first tap plays (Web Audio unlocked inside the tap); when a file will not come, plain words. -->
+<style>
+:root{--bg:#0d0c0a;--ink:#e8dcc0;--dim:#9a8f78;--hot:#f0b04a;--line:#2a2620}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 ui-monospace,Menlo,Consolas,monospace}
+main{max-width:560px;margin:0 auto;padding:18px 16px 40px}
+h1{font-size:17px;letter-spacing:2px;margin:0 0 6px}
+h2{font-size:13px;letter-spacing:2px;color:var(--dim);margin:18px 0 4px}
+p{margin:6px 0 14px;color:var(--dim)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+button{flex:1 1 140px;min-height:52px;background:#16140f;color:var(--ink);border:1px solid var(--line);border-radius:6px;font:inherit;letter-spacing:1px;padding:8px}
+button:active{border-color:var(--hot)}
+button.big{flex-basis:100%;border-color:#5a4a2a}
+button.stop{flex-basis:100%;min-height:44px;color:var(--dim)}
+#say{min-height:44px;color:var(--hot);margin-top:12px}
+small{color:var(--dim)}
+</style>
+</head>
+<body>
+<main>
+<h1>THE WEIGHT AND THE GRUNTS</h1>
+<p>Before, every weapon swung with the same swing, and nobody made a sound when they got hit. Now each weapon sounds like itself, a big hit lands heavy, and the person hit grunts or groans. The voices are made, not recorded from anybody.</p>
+<div class="row"><button class="big" data-seq="all">ALL SIX WEAPONS, ONE AFTER THE OTHER</button></div>
+<h2>EACH WEAPON: SWING, HIT, MISS</h2>
+<div class="row">
+ <button data-seq="club">A CLUB<br><small>a pipe, a mace, a bat</small></button>
+ <button data-seq="blade">A BLADE<br><small>a sword, an axe, a cleaver</small></button>
+ <button data-seq="point">A SPEAR<br><small>a spear, a pike</small></button>
+</div>
+<div class="row">
+ <button data-seq="pistol">A PISTOL</button>
+ <button data-seq="rifle">A RIFLE</button>
+ <button data-seq="shotgun">A SHOTGUN</button>
+</div>
+<h2>THE HEAVY HIT</h2>
+<div class="row"><button class="big" data-seq="heavy">A TWO-HANDED HAMMER: the big swing, the heavy hit, and he groans</button></div>
+<h2>THE VOICES</h2>
+<div class="row">
+ <button data-seq="men">A MAN HIT<br><small>six grunts, then a groan</small></button>
+ <button data-seq="women">A WOMAN HIT<br><small>six grunts, then a groan</small></button>
+ <button data-seq="beasts">BEASTS HIT<br><small>a coyote, a big cat, a bear</small></button>
+</div>
+<div class="row"><button data-seq="before">BEFORE: the same six weapons<br><small>one swing for all, no voice</small></button></div>
+<div class="row"><button class="stop" data-stop="1">STOP</button></div>
+<div id="say">Tap a button.</div>
+</main>
+<script>
+(function(){
+ 'use strict';
+ var BEAT=0.5, AC=null, out=null, P=null, L=null, G={}, gunsDb=0, live=[], timers=[], last={};
+ var say=function(t){ document.getElementById('say').textContent=t; };
+ var NO='It did not play: a file did not load. Check your signal and tap again.';
+ function ctx(){ try{ if(navigator.audioSession) navigator.audioSession.type='playback'; }catch(e){}
+  if(!AC){ var C=window.AudioContext||window.webkitAudioContext; if(C){ AC=new C(); out=AC.createGain(); out.gain.value=0.9; out.connect(AC.destination); } }
+  if(AC && AC.state!=='running'){ try{ AC.resume(); }catch(e){} }
+  return AC; }
+ function json(u){ return fetch(u).then(function(r){ if(!r.ok) throw new Error(u+' '+r.status); return r.json(); }); }
+ function audio(u){ return fetch(u).then(function(r){ if(!r.ok) throw new Error(u+' '+r.status); return r.arrayBuffer(); })
+  .then(function(ab){ return new Promise(function(res,rej){ AC.decodeAudioData(ab,res,rej); }); }); }
+ function sprite(dir){ return json(dir+'index.json').then(function(idx){ return audio(dir+idx.file).then(function(b){ return { idx: idx, buf: b }; }); }); }
+ function loadAll(){
+  var ps=[];
+  if(!P) ps.push(sprite('fight_punch/').then(function(s){ P=s; }));
+  if(!L) ps.push(sprite('fight_heard/').then(function(s){ L=s; gunsDb=s.idx.guns_db||0; }));
+  ['pistol','rifle','shotgun'].forEach(function(g){ if(!G[g]) ps.push(audio('vote/guns_heard/guns_'+g+'_yours_a.mp3').then(function(b){ G[g]=b; })); });
+  return Promise.all(ps);
+ }
+ /* a voice of a sprite, the take never the one just played, at the game's gain; far: over there, as the game plays theirs */
+ function voice(S, name, at, o){
+  o=o||{}; var v=S.idx.voices[name]; if(!v) return;
+  var n=v.takes.length, k=o.take!=null?o.take%n:((last[name]==null?0:last[name]+1)%n); last[name]=k;
+  var tk=v.takes[k], s=AC.createBufferSource(), g=AC.createGain(), dest=out;
+  s.buffer=S.buf; s.playbackRate.value=o.rate||1; g.gain.value=Math.pow(10,((v.db||0)+(o.db||0)+(o.far?-4:0))/20);
+  s.connect(g);
+  if(o.far){ var lp=AC.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=5200; g.connect(lp); lp.connect(dest); } else g.connect(dest);
+  s.start(at, Math.max(0,tk[0]-0.004), tk[1]+0.004); live.push(g);
+ }
+ function gun(g, at){ var b=G[g]; if(!b) return; var k=(last['gun_'+g]=((last['gun_'+g]==null?-1:last['gun_'+g])+1)%5);
+  var s=AC.createBufferSource(), v=AC.createGain(); s.buffer=b; v.gain.value=Math.pow(10,gunsDb/20); s.connect(v); v.connect(out); s.start(at, k*1.25+0.05-0.01, 1.01); live.push(v); }
+ /* ONE WEAPON THE WAY THE FIGHT PLAYS IT: a blow that lands and he cries out, then a beat later one that misses */
+ var HIT={ club:'club_hit', blade:'blade', point:'point_hit' }, SW={ club:'swing_club', blade:'swing_blade', point:'swing_point' }, MISS={ club:'miss_club', blade:'miss_blade', point:'miss_point' };
+ function weapon(kind, t0, opt){
+  opt=opt||{}; var cry=opt.cry||'grunt_man', B=BEAT;
+  if(HIT[kind]){
+   voice(P, opt.before?'swing':SW[kind], t0+B*0.35, { rate: opt.heavy?0.86:1 });
+   voice(P, opt.before?(kind==='club'?'blunt':'blade'):HIT[kind], t0+B*0.45);
+   if(opt.heavy && !opt.before) voice(P, 'heavy_hit', t0+B*0.45+0.006);
+   if(!opt.before) voice(P, opt.heavy?'groan_man':cry, t0+B*0.45+0.035, { far: true });
+   voice(P, opt.before?'swing':SW[kind], t0+B*2.35, { rate: opt.heavy?0.86:1 });
+   voice(P, opt.before?'scuff':MISS[kind], t0+B*2.45);
+   return t0+B*4;
+  }
+  gun(kind, t0+B*0.35);
+  if(!opt.before){ voice(L, 'flesh_'+kind, t0+B*0.45, { far: true }); voice(P, cry, t0+B*0.45+0.035, { far: true }); }
+  else voice(L, 'flesh_'+kind, t0+B*0.45, { far: true });
+  gun(kind, t0+B*2.35);
+  voice(L, kind==='rifle'?'ground_far':kind==='shotgun'?'pellets':'ground_far', t0+B*2.45, { far: true });
+  return t0+B*4;
+ }
+ function stopAll(){ timers.forEach(clearTimeout); timers=[];
+  if(AC) live.forEach(function(g){ try{ g.gain.cancelScheduledValues(AC.currentTime); g.gain.setValueAtTime(g.gain.value,AC.currentTime); g.gain.linearRampToValueAtTime(0,AC.currentTime+0.15); }catch(e){} });
+  live=[]; }
+ var SEQ={
+  club: function(t){ weapon('club',t); return 'A CLUB: the thick swing, the blow lands and he grunts, then a miss slams the ground'; },
+  blade: function(t){ weapon('blade',t); return 'A BLADE: the edge whistles, it cuts and he grunts, then a miss past his ear'; },
+  point: function(t){ weapon('point',t); return 'A SPEAR: a short fast thrust, it goes in and he grunts, then a miss'; },
+  pistol: function(t){ weapon('pistol',t); return 'A PISTOL: the shot, the round lands and he grunts, then a miss in the dirt'; },
+  rifle: function(t){ weapon('rifle',t); return 'A RIFLE: the shot, the round lands and he grunts, then a miss'; },
+  shotgun: function(t){ weapon('shotgun',t); return 'A SHOTGUN: the blast, the pellets land and he grunts, then a miss'; },
+  all: function(t){ ['club','blade','point','pistol','rifle','shotgun'].forEach(function(k,i){ weapon(k,t+i*BEAT*4); }); return 'ALL SIX: a club, a blade, a spear, a pistol, a rifle, a shotgun'; },
+  heavy: function(t){ weapon('club',t,{ heavy: true }); return 'THE HEAVY HIT: a two-handed hammer swings slower, lands heavy, and he groans'; },
+  men: function(t){ for(var i=0;i<6;i++) voice(P,'grunt_man',t+i*BEAT,{ take:i }); voice(P,'groan_man',t+6*BEAT,{ take:0 }); return 'A MAN HIT: six grunts, then a groan (a heavy hit). Made, no person recorded.'; },
+  women: function(t){ for(var i=0;i<6;i++) voice(P,'grunt_woman',t+i*BEAT,{ take:i }); voice(P,'groan_woman',t+6*BEAT,{ take:0 }); return 'A WOMAN HIT: six grunts, then a groan (a heavy hit). Made, no person recorded.'; },
+  beasts: function(t){ ['hurt_canine','hurt_cat','hurt_big'].forEach(function(n,i){ voice(P,'blunt',t+i*BEAT*2); voice(P,n,t+i*BEAT*2+0.035); }); return 'BEASTS HIT: a coyote yelps, a big cat snarls, a bear bellows. Made, no animal recorded.'; },
+  before: function(t){ ['club','blade','point','pistol','rifle','shotgun'].forEach(function(k,i){ weapon(k,t+i*BEAT*4,{ before: true }); }); return 'BEFORE: the same six weapons the way a fight played them until now: one swing for all, no voice.'; }
+ };
+ document.addEventListener('click', function(ev){
+  var b=ev.target.closest && ev.target.closest('button'); if(!b) return;
+  if(b.dataset.stop){ stopAll(); say('Stopped.'); return; }
+  var id=b.dataset.seq; if(!id) return;
+  stopAll(); var A=ctx(); if(!A){ say('This browser has no sound engine.'); return; }
+  say('LOADING...');
+  loadAll().then(function(){ var t=Math.ceil((AC.currentTime+0.1)/BEAT)*BEAT; say('PLAYING: '+SEQ[id](t)); }, function(){ say(NO); });
+ });
+})();
+</script>
+</body>
+</html>

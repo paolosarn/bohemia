@@ -107,7 +107,7 @@ const OLD20 = ['blunt', 'blade', 'swing', 'scuff', 'hurt_body', 'down', 'thud', 
     await p.waitForFunction(() => typeof MUS !== 'undefined' && MUS.playing && MUS.AC && MUS.AC.state === 'running' && window.PUNCH, null, { timeout: 30000 });
     await p.evaluate(() => { const L = window.__BB = [];
       const orig = PUNCH.heard; PUNCH.heard = function (m) { const c0 = PUNCH.count, r = orig.call(PUNCH, m), n = PUNCH.count - c0;
-        if (m && /^(melee_hit|vital|hurt)$/.test(m.ev)) L.push({ ev: m.ev, striker: m.striker || null, side: m.side, ready: PUNCH.ready(), played: n ? PUNCH.log.slice(-n).map(l => l.voice) : [], r: r });
+        if (m && /^(melee_hit|vital|hurt)$/.test(m.ev)) L.push({ ev: m.ev, striker: m.striker || null, side: m.side, melee: !!m.melee, kind: m.kind || null, ready: PUNCH.ready(), played: n ? PUNCH.log.slice(-n).map(l => l.voice) : [], r: r });
         return r; }; });
     const f = await drive.roadFightOffTheTown(d, { id: 'toll_crew', name: 'the toll crew', seq: 7 });
     if (!f) throw new Error('the road fight never came up');
@@ -129,7 +129,7 @@ const OLD20 = ['blunt', 'blade', 'swing', 'scuff', 'hurt_body', 'down', 'thud', 
     const named = theirs.filter(x => x.striker), heardRight = named.filter(x => x.played[0] === want5[x.striker] || x.played[0] === 'beast_' + ((globalThis.BOH_DEATH.animalOf(x.striker)) || 'canine'));
     const piped = theirs.filter(x => x.played.some(n => n === 'blunt' || n === 'hurt_body'));
     const kindsHeard = Array.from(new Set(heardRight.map(x => x.played[0]))).sort();
-    const mine = L.filter(x => x.ready && x.side === 'you' && x.ev !== 'hurt'), mineOk = mine.every(x => !x.striker && /^(blunt|blade|machine_hit)$/.test(x.played[0] || 'blunt'));
+    const mine = L.filter(x => x.ready && x.side === 'you' && x.ev !== 'hurt' && x.melee), mineOk = mine.every(x => !x.striker && /^(blunt|blade|machine_hit|club_hit|point_hit)$/.test(x.played[0] || 'blunt'));   /* his BLOWS: a round's cry is no blow, and a club and a point are their own since the weight (SOUNDS FIVE 12/5, rule 515(a)) */
     leg(theirs.length >= 3 && named.length === theirs.length && heardRight.length === named.length && !piped.length && kindsHeard.length >= 2 && mineOk,
       '*** B5 HE HEARS THE ANIMAL ***: the demo\'s road fight with coyotes, hogs and a mountain lion on AUTO: every beast\'s blow that landed played its own animal, never the pipe; his men\'s blows still the pipe or the blade',
       'band ' + kinds.join(',') + '; fight over ' + over + '; their blows ' + theirs.length + ', named ' + named.length + ', their own animal ' + heardRight.length + ' (' + kindsHeard.join(', ') + '), the pipe ' + piped.length + '; his ' + mine.length + ' ' + (mineOk ? 'pipe or blade' : 'WRONG ' + JSON.stringify(mine.filter(x => x.striker || !/^(blunt|blade|machine_hit)$/.test(x.played[0] || 'blunt')).slice(0, 2))) + '; e.g. ' + JSON.stringify(theirs.slice(0, 3).map(x => [x.ev, x.striker, x.played.join('+')])));

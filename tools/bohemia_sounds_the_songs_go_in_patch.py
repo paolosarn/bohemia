@@ -64,6 +64,32 @@ def more_count():
     return len(json.load(open(f))['songs']) if os.path.exists(f) else 0
 
 
+BAND_CACHE = os.path.join(ROOT, 'tools', 'bohemia_songs_band_cache.json')
+_BAND = None
+
+
+def over_db(path, cut=12000.0):
+    """The share of a file's energy over cut (Hz), in dB (Welch over the whole file at 44.1 kHz)."""
+    import subprocess
+    import numpy as np
+    from scipy import signal
+    r = subprocess.run(['ffmpeg', '-v', 'error', '-i', path, '-ac', '1', '-ar', '44100', '-f', 'f32le', 'pipe:1'], capture_output=True, stdin=subprocess.DEVNULL)
+    x = np.frombuffer(r.stdout, dtype=np.float32)
+    f, P = signal.welch(x, 44100, nperseg=4096)
+    return float(10 * np.log10(P[f >= cut].sum() / (P.sum() + 1e-30) + 1e-30))
+
+
+def band_fits_24k(d, v):
+    """All three levels keep 40 dB under over 12 kHz (cached by the song's own md5, v)."""
+    global _BAND
+    if _BAND is None: _BAND = json.load(open(BAND_CACHE)) if os.path.exists(BAND_CACHE) else {}
+    key = os.path.relpath(d, SL) + '@' + v
+    if key not in _BAND:
+        _BAND[key] = max(over_db(os.path.join(d, f)) for f in ('level_1.mp3', 'level_2.mp3', 'level_3.mp3'))
+        json.dump(_BAND, open(BAND_CACHE, 'w'), indent=1, sort_keys=True)
+    return _BAND[key] <= -40.0
+
+
 def book():
     songs = {}
     for idx in IDXS:
@@ -86,6 +112,9 @@ def book():
                 h.update(open(os.path.join(d, f), 'rb').read())
             e = {'dir': s['dir'], 'steps': int(M.get('steps') or M['bars'] * 16), 'gain_db': float(M.get('play_gain_db', 0)),
                  'hit': hit, 'v': h.hexdigest()[:8]}
+            # ONE DECODER (SOUNDS FIVE 12/5, row 869): a song whose three levels keep 40 dB under over 12 kHz decodes at 24 kHz on a
+            # laptop too (a phone has since 10/25): the same song at half the memory; one with a hat up there keeps the full rate
+            if band_fits_24k(d, e['v']): e['b24'] = True
             if idx != 'three_levels':
                 # a row with no notes: the fence, the street and the stings read its name, its key and its scale
                 e['row'] = {'root': int(M['root']) + 31, 'scale': M['mode'], 'wave': 'sine', 'kick': [], 'bass': [], 'hat': [],
@@ -183,13 +212,17 @@ BLOCK = r'''<!-- __THE_SONGS_GO_IN__ (SOUNDS 10/25, rule 207) -->
    w.__fight=true; window.duckMusic=w; })();
  })();
 
- /* ---- DECODING: on a phone at 24 kHz; the encoder's delay read once, off the hit (one onset, 0.05 s into its file) ---- */
+ /* ---- DECODING: on a phone at 24 kHz (since 10/25); on a laptop too for every song whose three levels hold nothing over 12 kHz (b24,
+    measured by this patch: SOUNDS FIVE 12/5, row 869, the same song at half the memory), the rest at the laptop's own rate; through
+    the one decoder (engine/bohemia_decode.js) when the page has it; the encoder's delay read once, off the hit (one onset, 0.05 s in) */
  function coarse(){ try{ return !!(window.matchMedia && matchMedia('(pointer: coarse)').matches); }catch(e){ return false; } }
- function decode(ab){
+ function decode(ab, url, band){
+  var A=live();
+  if(window.BOH_DECODE && A) return BOH_DECODE.decode(A, ab, url, band||0).then(function(b){ R.rate=b.sampleRate; return b; });
   return new Promise(function(res, rej){
    var C=window.OfflineAudioContext||window.webkitOfflineAudioContext, d=null;
    if(coarse() && C){ try{ d=new C(1, 1, 24000); }catch(e){ d=null; } }
-   if(!d) d=live();
+   if(!d) d=A;
    if(!d) return rej(new Error('no audio'));
    R.rate=d.sampleRate;
    try{ var p=d.decodeAudioData(ab, res, rej); if(p && p.then) p.then(res, rej); }catch(e){ rej(e); }
@@ -210,7 +243,7 @@ BLOCK = r'''<!-- __THE_SONGS_GO_IN__ (SOUNDS 10/25, rule 207) -->
   if(R.delay!=null) return Promise.resolve();
   if(PR) return PR;
   PR=fetch(BOOK.probe).then(function(r){ if(!r.ok) throw new Error('probe '+r.status); return r.arrayBuffer(); })
-   .then(function(ab){ return decode(ab); }).then(function(b){ R.delay=onset(b); },
+   .then(function(ab){ return decode(ab, BOOK.probe, coarse() ? 12000 : 0); }).then(function(b){ R.delay=onset(b); },
     function(e){ R.delay=0; R.errs.push('probe: '+(e&&e.message||e)); });
   return PR;
  }
@@ -223,7 +256,7 @@ BLOCK = r'''<!-- __THE_SONGS_GO_IN__ (SOUNDS 10/25, rule 207) -->
  function load(s, f){
   if(s.buf[f]) return Promise.resolve(s.buf[f]);
   if(s.ld[f]) return s.ld[f];
-  s.ld[f]=probe().then(function(){ return bytes(s, f); }).then(function(ab){ return decode(ab.slice(0)); }).then(function(b){
+  s.ld[f]=probe().then(function(){ return bytes(s, f); }).then(function(ab){ return decode(ab.slice(0), s.b.dir+f+'.mp3', (coarse() || (s.b.b24 && f!=='hit')) ? 12000 : 0); }).then(function(b){
     delete s.ld[f]; s.buf[f]=b; R.decoded++;
     /* a level the fight asked for, decoded after the turn was told: it comes in on its next beat, not the transport's */
     if(f!=='hit') setTimeout(function(){ try{ turnNow(true); }catch(e){} }, 0);

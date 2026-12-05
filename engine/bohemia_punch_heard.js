@@ -18,6 +18,13 @@
      kill / went_down {victim:'machine'}  a machine going down
      let_go                         the dog on his belt let go: a big dog's bark (12/1)
      swing_air {heavy}              a two-handed weapon's sweep, heavier (12/1); a blow {dog} the dog's own bite (12/1)
+     THE WEIGHT (SOUNDS FIVE 12/5, VAMILY rule 515(a), Paolo 12/5 NOTE 14: 'not enough weight between the weapon types... their
+     own sound effects... moan and grunt as they get hit'): {kind: club | blade | point | fist, heavy_arm} picks the weapon's own swing, hit
+     and miss (a gun's are the bullets'); {heavy} on a hit (its severity at ours.punch.heavy_sev) lays the heavy hit under the
+     blow; {voice: man | woman | beast, beast, who, down} makes the struck one cry out a beat's sixteenth after the blow (a grunt,
+     a groan on a heavy hit, a beast's own cry: MADE by a model of a throat, never a recording of a person), his men close, theirs
+     over there, never twice inside NUM.AGAIN for one man, never when the blow put him down (the fall speaks for him). On a shot
+     the cry plays and the bullets still land: the voice never claims a shot.
      body_land, high_ground, fight_step {machine: a machine's only; a man's step stays the fight's own, his DOWN 10/18}, road_stop, boss_found, they_come, camp_make, camp_break,
      phone_tap, phone_open, phone_close
    Until its sprite is in (300 KB, late), it claims nothing and the game plays what it played before.
@@ -28,10 +35,22 @@
   'use strict';
   var NUM = {
     RATE: 0.03, DB: 1.0,          /* each play a hair faster or slower, louder or softer: no two blows the same */
-    VOICES: 10,                   /* punch voices ringing at once, at most; an eleventh lets the oldest one's tail go */
+    VOICES: 12,                   /* punch voices ringing at once, at most; a thirteenth lets the oldest one's tail go (12 since the cries, 12/5) */
     PRE: 0.004,                   /* start 4 ms early: an mp3's encoder delay never eats the attack */
-    WITHIN: 1400                  /* ms: a fall with no facts belongs to a shot heard this long before it (the bullets') */
+    WITHIN: 1400,                 /* ms: a fall with no facts belongs to a shot heard this long before it (the bullets') */
+    CRY: 0.035,                   /* s: the cry after the blow (the air knocked out of him comes after the blow, never with it) */
+    HEAVY_AT: 0.006,              /* s: the heavy hit under the blow, a hair behind its attack so the blow's own edge leads */
+    SHOT_HEAVY_DB: -3,            /* the heavy hit under a round is the body taking it, a little under a blow's */
+    FAR_DB: -4.0, FAR_LP: 5200,   /* theirs: over there, the bullets' own numbers */
+    AGAIN: 450,                   /* ms: one man cries once for a burst or a sweep, not three times */
+    BIG_RATE: 0.86                /* a two-handed club's swing: the club's own, slower (the tape way: slower is heavier) */
   };
+  var KIND_SWING = { club: 'swing_club', blade: 'swing_blade', point: 'swing_point' };
+  var KIND_HIT = { club: 'club_hit', blade: 'blade', point: 'point_hit', fist: 'blunt' };
+  var KIND_MISS = { club: 'miss_club', blade: 'miss_blade', point: 'miss_point', fist: 'scuff' };
+  /* a sprite from before the weight (no such voice): the voice it had */
+  var BEFORE = { swing_club: 'swing', swing_blade: 'swing', swing_point: 'swing', club_hit: 'blunt', point_hit: 'blade',
+    miss_club: 'scuff', miss_blade: 'scuff', miss_point: 'scuff' };
   var ONLY = { high_ground: ['high'], road_stop: ['road_stop'], boss_found: ['boss_found'], they_come: ['they_come'],
     camp_make: ['camp_make'], camp_break: ['camp_break'], phone_tap: ['phone_tap'], phone_open: ['phone_open'], phone_close: ['phone_close'],
     let_go: ['dog_bark'] };   /* the dog on his belt let go: a real big dog barking, running (SOUNDS THREE 12/1, rule 499(f)) */
@@ -44,20 +63,54 @@
     var D = root.BOH_DEATH, a = D && D.animalOf ? D.animalOf(m.striker) : 'canine';
     return 'beast_' + (a === 'big' || a === 'cat' ? a : 'canine');
   }
-  /* the facts -> [voices] to play, or null when it is not this player's */
+  /* the weapon's own hit: steel on a machine, the dog's bite, a beast's own blow, else the weapon's family (12/5), else blunt or blade */
+  function hitOf(m) {
+    if (m.target_machine) return 'machine_hit';
+    if (m.dog) return 'dog_bite';   /* his dog bites as a dog, never a coyote (12/1) */
+    return beastOf(m) || (m.kind && KIND_HIT[m.kind]) || blowOf(m);
+  }
+  /* the struck one's cry (12/5): a man's or a woman's grunt, a groan on a heavy hit, a beast's own (BOH_DEATH's animal); none for a
+     machine, a ghost, a cutout, or a man the blow put down */
+  function cryOf(m) {
+    if (!m.voice || m.down || m.target_machine) return null;
+    if (m.voice === 'beast') {
+      var D = root.BOH_DEATH, a = m.beast === 'dog' ? 'canine' : (D && D.animalOf ? D.animalOf(m.beast) : 'canine');
+      return 'hurt_' + (a === 'big' || a === 'cat' ? a : 'canine');
+    }
+    return (m.heavy ? 'groan_' : 'grunt_') + (m.voice === 'woman' ? 'woman' : 'man');
+  }
+  /* the facts -> [voices] to play (a name, or { n, delay, rate, far, db }), or null when it is not this player's */
   function voicesOf(m, recentShot) {
     var ev = m.ev, mach = !!m.machine;
     if (ONLY[ev]) return ONLY[ev];
-    if (ev === 'swing_air') { var sw = m.heavy ? 'swing_big' : 'swing'; return mach ? ['servo', sw] : [sw]; }   /* a two-handed weapon's sweep is heavier (12/1, rule 499 note 8) */
+    if (ev === 'swing_air') {
+      var sw = m.kind && KIND_SWING[m.kind] ? (m.heavy ? (m.kind === 'club' ? { n: 'swing_club', rate: NUM.BIG_RATE } : 'swing_big') : KIND_SWING[m.kind])
+        : (m.heavy ? 'swing_big' : 'swing');   /* a two-handed weapon's sweep is heavier (12/1, rule 499 note 8); each kind its own (12/5) */
+      return mach ? ['servo', sw] : [sw];
+    }
     if (ev === 'fight_step') return mach ? ['metal_step', 'servo'] : null;   /* a man's step stays the fight's own (his DOWN, 10/18) */
     if (ev === 'body_land') return mach ? ['thud', 'metal_step'] : ['thud'];
     if ((ev === 'kill' || ev === 'went_down') && m.victim === 'machine') return ['machine_fall'];
-    if (!m.melee) { if (ev === 'went_down' && !m.gun && !recentShot) return ['down']; return null; }
-    if (ev === 'melee_hit' || ev === 'vital') return [m.target_machine ? 'machine_hit' : m.dog ? 'dog_bite' : beastOf(m) || blowOf(m)];   /* his dog bites as a dog, never a coyote (12/1) */
-    if (ev === 'miss') return ['scuff'];
-    if (ev === 'hurt') return [(m.dog && 'dog_bite') || beastOf(m) || 'hurt_body'];
+    var hitEv = ev === 'melee_hit' || ev === 'vital' || ev === 'hit' || ev === 'hurt', far = ev !== 'hurt';   /* 'hurt' is one of his: close */
+    var cry = hitEv ? cryOf(m) : null, out;
+    if (!m.melee) {
+      if (ev === 'went_down' && !m.gun && !recentShot) return ['down'];
+      if (!hitEv || !(m.voice || m.heavy)) return null;
+      /* a round in a man: the bullets land it; this adds only the body taking a heavy one and his cry */
+      out = [];
+      if (m.heavy && !m.target_machine && m.voice) out.push({ n: 'heavy_hit', delay: NUM.HEAVY_AT, db: NUM.SHOT_HEAVY_DB, far: far });
+      if (cry) out.push({ n: cry, delay: NUM.CRY, far: far, cry: true });
+      return out.length ? out : null;
+    }
+    if (ev === 'miss') return [(m.kind && KIND_MISS[m.kind]) || 'scuff'];
     if (ev === 'went_down') return ['down'];
-    return null;
+    if (!hitEv || ev === 'hit') return null;
+    /* a blow: the weapon's own hit, the weight under a heavy one, his cry after it (12/5); a blow on one of his with no facts (a
+       page from before) keeps the old close blow */
+    out = [ev === 'hurt' && !m.kind && !m.dog && !beastOf(m) ? 'hurt_body' : hitOf(m)];
+    if ((m.heavy || m.heavy_arm) && !m.target_machine) out.push({ n: 'heavy_hit', delay: NUM.HEAVY_AT });   /* a heavy blow, or any blow of a heavy weapon (ARMORY 6's 'heavy') */
+    if (cry) out.push({ n: cry, delay: NUM.CRY, far: far, cry: true });
+    return out;
   }
 
   function make(opts) {
@@ -88,7 +141,8 @@
         if (n < 2) k = 0; else if (last < 0) k = (rnd() * n) | 0; else { k = (rnd() * (n - 1)) | 0; if (k >= last) k++; }
         this.lastTake[name] = k; return k;
       },
-      voice: function (name, o) {
+      voice: function (name, o, x) {
+        x = x || {};
         var v = this.idx && this.idx.voices[name]; if (!v || !this.buf) return null;
         var AC = o.AC;
         while (this.playing.length >= NUM.VOICES) {
@@ -96,18 +150,21 @@
           try { old.g.gain.setTargetAtTime(0, AC.currentTime, 0.01); old.s.stop(AC.currentTime + 0.05); } catch (_e) {}
         }
         var k = this.pick(name, v.takes.length), tk = v.takes[k];
-        var s = AC.createBufferSource(), g = AC.createGain(), self = this;
-        s.buffer = this.buf; s.playbackRate.value = 1 + (rnd() * 2 - 1) * NUM.RATE;
-        var db = (v.db || 0) + (rnd() * 2 - 1) * NUM.DB;
+        var s = AC.createBufferSource(), g = AC.createGain(), self = this, lp = null;
+        var rate = (x.rate || 1) * (1 + (rnd() * 2 - 1) * NUM.RATE);
+        s.buffer = this.buf; s.playbackRate.value = rate;
+        var db = (v.db || 0) + (x.db || 0) + (x.far ? NUM.FAR_DB : 0) + (rnd() * 2 - 1) * NUM.DB;
         g.gain.value = Math.pow(10, db / 20);
-        s.connect(g); g.connect(o.bus);
-        var at = AC.currentTime;
-        s.start(at, Math.max(0, tk[0] - NUM.PRE), tk[1] + NUM.PRE);
+        s.connect(g);
+        if (x.far) { lp = AC.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = NUM.FAR_LP; g.connect(lp); lp.connect(o.bus); }   /* over there: the bullets' far */
+        else g.connect(o.bus);
+        var at = AC.currentTime + (x.delay || 0);
+        s.start(at, Math.max(0, tk[0] - NUM.PRE), tk[1] + NUM.PRE);   /* the take's length in the sprite's own time, at any rate */
         var rec = { s: s, g: g, name: name }; this.playing.push(rec);
         /* let go of every node when it ends (WebKit frees a node only when its collector reaches it) */
-        s.onended = function () { var i = self.playing.indexOf(rec); if (i >= 0) self.playing.splice(i, 1); try { s.disconnect(); g.disconnect(); } catch (_e) {} };
+        s.onended = function () { var i = self.playing.indexOf(rec); if (i >= 0) self.playing.splice(i, 1); try { s.disconnect(); g.disconnect(); if (lp) lp.disconnect(); } catch (_e) {} };
         this.count++;
-        this.log.push({ voice: name, take: k, db: +db.toFixed(1), t: nowMs() }); if (this.log.length > 300) this.log.shift();
+        this.log.push({ voice: name, take: k, db: +db.toFixed(1), t: nowMs(), far: !!x.far, delay: x.delay || 0, rate: +rate.toFixed(3) }); if (this.log.length > 300) this.log.shift();
         return s;
       },
       heard: function (m) {
@@ -116,15 +173,26 @@
         var names = voicesOf(m, nowMs() - this.lastShot < NUM.WITHIN); if (!names) return null;
         var o = this.ctx(); if (!o) return null;
         if (!this.ready()) { if (!this.loading) this.load(); return null; }   /* never silent where it was not: the old sound until this is in */
-        if (/^beast_/.test(names[0]) && !this.idx.voices[names[0]]) names = [m.ev === 'hurt' ? 'hurt_body' : blowOf(m)];   /* a sprite from before the beasts: the blow it had */
-        var any = false;
-        for (var i = 0; i < names.length; i++) if (this.voice(names[i], o)) any = true;
+        if (typeof names[0] === 'string' && /^beast_/.test(names[0]) && !this.idx.voices[names[0]]) names = [m.ev === 'hurt' ? 'hurt_body' : blowOf(m)];   /* a sprite from before the beasts: the blow it had */
+        var any = false, claim = false, t = nowMs(), self = this;
+        this.cried = this.cried || {};
+        for (var i = 0; i < names.length; i++) {
+          var x = typeof names[i] === 'string' ? { n: names[i] } : names[i], n = x.n;
+          if (!this.idx.voices[n] && BEFORE[n]) n = BEFORE[n];   /* a sprite from before the weight: the voice it had */
+          if (x.cry) {   /* one man cries once for a burst or a sweep */
+            if (m.who != null && t - (this.cried[m.who] || -1e9) < NUM.AGAIN) continue;
+            if (m.who != null) this.cried[m.who] = t;
+          }
+          if (this.voice(n, o, x)) { any = true; if (!x.cry && n !== 'heavy_hit') claim = true; }
+        }
         if (!any) return null;
+        if (!m.melee && (m.ev === 'hit' || m.ev === 'vital' || m.ev === 'hurt')) return null;   /* a round: the bullets still land it */
+        if (!claim && m.ev !== 'swing_air') return null;
         return m.ev === 'hurt' ? null : 'done';   /* 'hurt' is his ruled 'that was you': it always plays on top */
       }
     };
     return S;
   }
 
-  root.BOH_PUNCH = { NUM: NUM, voicesOf: voicesOf, beastOf: beastOf, make: make };
+  root.BOH_PUNCH = { NUM: NUM, voicesOf: voicesOf, beastOf: beastOf, hitOf: hitOf, cryOf: cryOf, KIND_SWING: KIND_SWING, KIND_HIT: KIND_HIT, KIND_MISS: KIND_MISS, make: make };
 })(typeof window !== 'undefined' ? window : globalThis);

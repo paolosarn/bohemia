@@ -64,7 +64,7 @@
     var rnd = opts.random || Math.random;
     var nowMs = opts.now || function () { return (root.performance && performance.now()) || Date.now(); };
     var S = {
-      NUM: NUM, dir: opts.dir || 'fight_death/', idx: null, buf: null, loading: null, err: null,
+      NUM: NUM, dir: opts.dir || 'fight_death/', idx: null, buf: null, bytes: null, loading: null, err: null,
       lastTake: {}, lastAny: null, live: 0, playing: [], log: [], count: 0, lastShot: -1e9,
       out: opts.out || null,
       ready: function () { return !!(this.idx && this.buf); },
@@ -72,15 +72,22 @@
       load: function () {
         var self = this, o = this.ctx(); if (this.loading || !o) return this.loading;
         var AC = o.AC;
-        this.loading = fetch(this.dir + 'index.json').then(function (r) { if (!r.ok) throw new Error('index ' + r.status); return r.json(); })
+        /* ONE DECODER (SOUNDS FIVE 12/5, row 869): the deaths' band ends under 11 kHz, so 22.05 kHz holds them whole at half the
+           memory; the file's bytes are kept (0.8 MB) so a sprite let go after a fight decodes again without a second download */
+        var dec = function (ab) { var u = self.dir + self.idx.file; return root.BOH_DECODE ? root.BOH_DECODE.decode(AC, ab, u) : new Promise(function (res, rej) { AC.decodeAudioData(ab, res, rej); }); };
+        this.loading = (this.bytes && this.idx ? Promise.resolve(this.idx) : fetch(this.dir + 'index.json').then(function (r) { if (!r.ok) throw new Error('index ' + r.status); return r.json(); }))
           .then(function (idx) {
-            return fetch(self.dir + idx.file).then(function (r) { if (!r.ok) throw new Error(idx.file + ' ' + r.status); return r.arrayBuffer(); })
-              .then(function (ab) { return new Promise(function (res, rej) { AC.decodeAudioData(ab, res, rej); }); })
-              .then(function (b) { self.buf = b; self.idx = idx; });
+            self.idx = idx;
+            return (self.bytes ? Promise.resolve(self.bytes) : fetch(self.dir + idx.file).then(function (r) { if (!r.ok) throw new Error(idx.file + ' ' + r.status); return r.arrayBuffer(); }))
+              .then(function (ab) { self.bytes = ab; return dec(ab.slice(0)); })
+              .then(function (b) { self.buf = b; self.loading = null; });
           })
           .catch(function (e) { self.err = String(e); self.loading = null; });
         return this.loading;
       },
+      /* THE FIGHT'S OWN SOUND ONLY IN A FIGHT (12/5): let go of the decoded sprite (a death only happens in a fight); its bytes stay */
+      release: function () { if (!this.buf || this.playing.length) return false; this.buf = null; this.loading = null; return true; },
+      wake: function () { if (!this.ready() && !this.loading) this.load(); },
       /* never the take that just played (per voice), nor the very take the last death played */
       pick: function (name, n) {
         var last = this.lastTake[name] === undefined ? -1 : this.lastTake[name], k;
