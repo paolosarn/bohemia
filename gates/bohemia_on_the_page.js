@@ -26,4 +26,35 @@ function onPage(html, rel, from) {
     'tag ' + tagged + ', opener ' + opened + ', closer ' + closed };
 }
 
-module.exports = { onPage };
+/* THE CODE A PAGE RUNS (PLUMBER NINE D, 12/5/26, the same rule). The other question a gate asks of a page: "does the
+   surface he walks carry X" (a colour, a name, a line). The page's own bytes are no longer the answer once a module
+   loads from its file; the answer is the page AND every local file it loads by a plain <script src>, in load order.
+
+     const { codeThePageRuns } = require('./bohemia_on_the_page.js');
+     codeThePageRuns('slices/BOHEMIA_CITY_WORLD.html')  ->  { text, files }   (files: the loaded files it read)
+
+   A file the page names but the tree does not have is skipped and left out of `files` (THE SITE SERVES WHAT THE GAME
+   LOADS is the check that cares about a missing one). A src on another host is never read. */
+function codeThePageRuns(pagePath) {
+  const fs = require('fs');
+  const path = require('path');
+  const abs = path.resolve(pagePath);
+  const html = fs.readFileSync(abs, 'utf8');
+  const parts = [html], files = [], seen = new Set();
+  const re = /<script\b[^>]*\bsrc="([^"]+)"[^>]*>\s*<\/script>/g;
+  let m;
+  while ((m = re.exec(html))) {
+    const src = m[1].split(/[?#]/)[0];
+    if (/^(?:[a-z]+:)?\/\//i.test(src) || /^data:/i.test(src)) continue;
+    const f = path.resolve(path.dirname(abs), src);
+    if (seen.has(f)) continue;
+    seen.add(f);
+    let t;
+    try { t = fs.readFileSync(f, 'utf8'); } catch (e) { continue; }
+    parts.push(t);
+    files.push(f);
+  }
+  return { text: parts.join('\n'), files };
+}
+
+module.exports = { onPage, codeThePageRuns };

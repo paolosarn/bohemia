@@ -212,7 +212,13 @@ const DEAD_GREENS = ['#3a4520', '#3a4526', '#4a5533', '#5b6a44', '#4f6038', '#7d
 if (!fs.existsSync(WORLD)) {
   FAIL('the walked surface is missing');
 } else {
-  const html = fs.readFileSync(WORLD, 'utf8');
+  /* THE SURFACE IS THE PAGE AND THE FILES IT LOADS (PLUMBER NINE D, 12/5, VAMILY rule 495(a)). This read the page's
+     own bytes only, which was the whole surface while every module was pasted in. Since the district kit, the lot
+     kinds and the map's terrain load from their files (rule 495(b)), the same colours sit in those files and the
+     page's count fell (18 -> 11 with the lots, then under the floor with the terrain) while the game drew exactly
+     the same. A stale check comes back to the truth: what the page RUNS, by gates/bohemia_on_the_page.js. */
+  const { codeThePageRuns } = require('./bohemia_on_the_page.js');
+  const html = codeThePageRuns(WORLD).text;
   /* MATCH A PALETTE VALUE, NOT PROSE. The first draft matched the bare literal and
      went red on four hits that were all COMMENTS -- the strip's, the jail's 8/23 and
      the arterial's 8/26 post-mortems for this very bug, inlined with their modules.
