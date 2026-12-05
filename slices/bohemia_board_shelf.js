@@ -325,6 +325,78 @@
     var k = posted == null ? null : posted | 0;
     return { posted: k, shut: sh ? sh.n : 0, next: sh && sh.n ? sh.next : null, turn: turn, ranOut: !!(sh && sh.n && k === 0) };
   }
+  /* *** JOBS 6 12/5 THE BOARD SAYS ITS OWN (VAMILY rule 495(b)(c): one thing, one place; JOBS 5's finding 2, the settlement screen's
+     patch layers over their ratchet). What the board's keeper says and the two lines under the board (the name the work waits for, the
+     town's clock) were worked out in the town screen's page (BOHEMIA_SETTLEMENT_SCREEN.html: JOBS 3's __THE_ROUND_OF_THE_TOWNS__ hooks,
+     JOBS 4's __THE_BIG_HOUSES_WAIT_FOR_A_NAME__ and JOBS 11/18's __THE_BIG_WORK_WAITS_FOR_A_NAME__ lines), beside the deal that decides
+     them but a file away from it. They live here now, the page draws only what talk() hands it, and a take is counted by took().
+     Words: the keeper's lines are the towns' clock's jobs.words (records/target/bb/town_clock.json, draft, rule 454(a)), the name's
+     lines records/target/bb/job_clout.json words; the copies below are the same words for a frame whose files are not in yet.
+       talk(place, day, ids, o)  place {name, tier}; ids the board's posted ids; o {full: he holds all his jobs, slots: how many}
+         -> { shut: the big house's keeper line or null, keeper: his line otherwise, waits: {text, shut, fortress} or null,
+              clock: {state 'none'|'next'|'turn', text, since: 'NEW SINCE YOU WERE HERE' or ''} or null }
+       took(place, id)           the town's clock counts a job he took off this board (its place stays empty for the town's days) *** */
+  var KEEPER = { keeper_emptied: 'You took all the work this town had, mijo. The next job comes up in {t}. Ride the round, come back.',
+    keeper_full_one: 'You carry a job. Drop one here, or take a new one and I will tear up the old.',
+    keeper_full_two: 'You carry two jobs. Drop one here, or take a new one and I will tear up the old.',
+    keeper_new: 'New work came up since you were here. Talk to them yourself, the pay is theirs to say.',
+    keeper_here: 'These came to the board today and they are still waiting, mijo. Talk to them yourself, the pay is theirs to say.' };
+  var WAITS_LINE = 'MORE WORK HERE AT {need} {word} · YOU HAVE {have}';
+  function renownR() { try { return root.BohemiaRenown || (root.parent && root.parent !== root && root.parent.BohemiaRenown) || null; } catch (e) { return null; } }
+  function keeperSay(TC, key, m) {   /* the clock's own words in his mouth, lower case ('2 days 5 hrs'); the data file's line when it has one */
+    var s = ''; try { s = TC && TC.say ? TC.say(key, m || 0) : ''; } catch (e) { s = ''; }
+    if (!s) s = KEEPER[key].replace('{t}', TC && TC.words ? TC.words(m || 0) : '');
+    var tw = TC && TC.words ? TC.words(m || 0) : ''; return tw ? s.replace(tw, tw.toLowerCase()) : s;
+  }
+  function talk(place, day, ids, o) {
+    o = o || {}; ids = ids || [];
+    var out = { shut: null, keeper: '', waits: null, clock: null };
+    if (!place || !place.name) return out;
+    var TC = clockTC(), CK = null, isNew = false;
+    try { CK = TC ? clockOf(place, day, ids.length) : null; isNew = !!(CK && news(place.name, day, ids)); } catch (e) { CK = null; }
+    var WS = null; try { WS = waits(place.name, place.tier, day); } catch (e) { WS = null; }
+    var CW = (WS && WS.words) || (SHELF && SHELF.clout_words) || {};
+    if (WS && WS.shut && CW.keeper_shut) out.shut = CW.keeper_shut;   /* JOBS 4 (rule 506(b)): the big house's bosses will not talk to a nobody */
+    out.keeper = (CK && CK.ranOut && TC) ? keeperSay(TC, 'keeper_emptied', CK.next)   /* JOBS 3 (rule 504(d)): a town he emptied */
+      : o.full ? keeperSay(TC, o.slots === 1 ? 'keeper_full_one' : 'keeper_full_two')
+      : isNew ? keeperSay(TC, 'keeper_new') : keeperSay(TC, 'keeper_here');
+    if (WS && WS.need) {   /* JOBS 11/18 (rule 453): the FOLLOWERS that open more of this board's work, in numbers; a debt said by its band (JOBS 5) */
+      var R = renownR(), word = (R && R.WORD) || 'FOLLOWERS', have = R && R.have ? R.have() : (WS.have | 0);
+      var tpl = (WS.shut && CW.line_shut) ? CW.line_shut : (CW.line_waits || WAITS_LINE);
+      out.waits = { text: String(tpl).replace('{need}', WS.need).replace('{word}', word).replace('{have}', have), shut: !!WS.shut, fortress: place.tier === 'fortress' };
+    }
+    if (CK && TC) {   /* JOBS 3 (rule 504(a)): when the next work comes */
+      var st = CK.ranOut ? 'none' : (CK.next != null && CK.next <= CK.turn ? 'next' : 'turn');
+      out.clock = { state: st, text: st === 'none' ? TC.say('none_left', CK.next) : st === 'next' ? TC.say('next_job', CK.next) : TC.say('new_board', CK.turn),
+        since: (isNew && !CK.ranOut) ? TC.say('new_since') : '' };
+    }
+    return out;
+  }
+  /* JOBS 3 12/1 (rule 504(a)(d)), moved here from the map's page by JOBS 6 12/5 (rule 495(b)): what a town's board says about its clock,
+     in one line for his map's held finger on a town he has been in (slices/bohemia_his_map.js, under WORLD 19's refill line; rule 433: a
+     detail when he asks): '2 JOBS · NEW JOBS IN 1 DAY 4 HRS', '2 JOBS · NEW WORK' (work he has not read since he was there), 'NO JOBS ·
+     NEXT IN 2 DAYS'. The same deal the phone and the town's board make (pick with the map's places), the towns' one clock. In the map's
+     frame (its mapTierOf and living map). opt {held: [ids], done: [ids]}. Draft. */
+  /* the board's deal for a town, once, in the map's frame: the jobs on it now and its clock { list, C, day } (HOME BASE 8 counts them) */
+  function jobsAt(name, day, opt) {
+    try { if (!SHELF || !clockTC() || !name) return null;
+      opt = opt || {}; day = day | 0;
+      var tier = 'camp', tr = []; try { tier = (typeof mapTierOf === 'function' && mapTierOf(name)) || 'camp'; } catch (e) {}
+      try { tr = BohemiaLivingMap.traitsFor(LIVING_MAP.traits, name, day).map(function (x) { return x.id; }); } catch (e) {}
+      var list = pick({ name: name, tier: tier }, day, { traits: tr, held: opt.held || [], done: opt.done || [], places: mapPlaces(day) }) || [];
+      var C = clockOf({ name: name, tier: tier }, day, list.length); return C ? { list: list, C: C, day: day } : null;
+    } catch (e) { return null; }
+  }
+  function line(name, day, opt) {
+    try { var TC = clockTC(); if (!SHELF || !TC || !TC.say || !name) return '';
+      var J = jobsAt(name, day, opt); if (!J) return ''; var list = J.list, C = J.C; day = J.day;
+      if (C.ranOut) return TC.say('map_none', C.next);
+      var head = list.length + (list.length === 1 ? ' JOB' : ' JOBS');
+      if (news(name, day, list.map(function (o) { return o.id; }))) return head + ' · ' + TC.say('map_new');
+      return head + ' · ' + TC.say('map_next', C.next != null ? Math.min(C.next, C.turn) : C.turn);
+    } catch (e) { return ''; }
+  }
+  function took(place, id) { var TC = clockTC(); if (!TC || !TC.took || !place || !place.name) return; try { TC.took(String(place.name), place.tier || 'camp', null, id); } catch (e) {} }
   /* JOBS 11/21: PUSH THE PAY is dead (rule 466(c), graveyard/jobs_push_the_pay_11_17_26): no one walks out of a board */
   function pick(place, day, opt) {
     if (!SHELF || !place) return null;
@@ -436,6 +508,6 @@
         out.push({ name: name, tier: tier, traits: tr }); });
       return out.length ? out : null; } catch (e) { return null; }
   }
-  root.BohemiaBoardShelf = { load: load, set: set, ready: function () { return !!SHELF; }, pick: pick, mapPlaces: mapPlaces, seen: seen, waits: waits, news: news, clockOf: clockOf, winOf: winOf,
+  root.BohemiaBoardShelf = { load: load, set: set, ready: function () { return !!SHELF; }, pick: pick, mapPlaces: mapPlaces, seen: seen, waits: waits, news: news, clockOf: clockOf, winOf: winOf, talk: talk, took: took, line: line, jobsAt: jobsAt,
     shelf: function () { return SHELF; } };
 })(typeof window !== 'undefined' ? window : this);

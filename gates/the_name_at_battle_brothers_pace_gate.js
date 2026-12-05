@@ -185,8 +185,10 @@ const KIND = id => { const r = KINDS.offers && KINDS.offers[id]; return r && r.k
     P1 !== SHS && P2 !== SHS && pw.length >= 1 && pb.length >= 1); }
 
 /* H4 */
-{ const h4 = [/var shutSay = \(WS && WS\.shut && WS\.words\) \? WS\.words\.keeper_shut : null;/.test(SS) && /body\.appendChild\(speak\(k, shutSay \|\| line \|\|/.test(SS),
-    /wn\.className = 'slots waits' \+ \(WN\.shut \? ' shut' : ''\)/.test(SS) && /WN\.words\.line_shut/.test(SS),
+/* JOBS 6 12/5 (rule 495(b)): the keeper's line and the line under the board are worked out in the board's own module (talk()); the
+   town screen draws what it hands (was: both legs read the page's own copy) */
+{ const h4 = [/if \(WS && WS\.shut && CW\.keeper_shut\) out\.shut = CW\.keeper_shut;/.test(SHS) && /body\.appendChild\(speak\(k, TK\.shut \|\| line \|\| TK\.keeper\)\)/.test(SS),
+    /wn\.className = 'slots waits' \+ \(TK\.waits\.shut \? ' shut' : ''\)/.test(SS) && /\(WS\.shut && CW\.line_shut\) \? CW\.line_shut/.test(SHS),
     /d\.clout_big = c\.big_houses\.value/.test(SHS) && /shut: !open && bigHouse\(tier\)/.test(SHS)];
   ok('H4 THE TOWN SCREEN: the keeper says it from his face first, the line under the board says when the bosses talk; the shelf reads the file', h4.every(Boolean), h4.map(b => b ? 1 : 0).join('')); }
 

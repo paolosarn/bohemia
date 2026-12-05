@@ -51,10 +51,11 @@ function engine(minstrel) { const st = {}, W = { localStorage: { getItem: k => (
       && m1 === 115 && m2 === 29 && f1 === 2 && f2 === 0 && f3 === 0 && f4 === -100 && f5 === 0 && f6 === -100); }
 
 /* B3 */
-{ const JK = T('slices/bohemia_job_kinds.js'), PH = T('slices/bohemia_phone.js'), SS = T('slices/BOHEMIA_SETTLEMENT_SCREEN.html'), UM = T('slices/bohemia_ui_materials.js');
+{ const JK = T('slices/bohemia_job_kinds.js'), PH = T('slices/bohemia_phone.js'), SS = T('slices/BOHEMIA_SETTLEMENT_SCREEN.html'), SH = T('slices/bohemia_board_shelf.js'), UM = T('slices/bohemia_ui_materials.js');
   const r = [/n = RN\.fade \? RN\.fade\(n, 'the name fades'\)/.test(JK) && !/RN\.add\(-n, 'the name fades', null\); root\.__NAME_FADED/.test(JK),
     /co\.clout < 0 && co\.band \? '<b>0<\/b> ' \+ esc\(co\.word \|\| 'FOLLOWERS'\) \+ ' · <b>' \+ esc\(co\.band\) \+ '<\/b>'/.test(PH) && /o\.band = BohemiaRenown\.band \? BohemiaRenown\.band\(\)\.word/.test(PH),
-    /var HV = window\.BohemiaRenown && BohemiaRenown\.have \? BohemiaRenown\.have\(\) : \(WN\.have \| 0\);/.test(SS) && /function have\(\) \{ var s = score\(\); return s < 0 \? '0 \\u00b7 ' \+ band\(\)\.word : s; \}/.test(ENG) && /\.replace\('\{have\}', HV\)/.test(SS) && /YOU HAVE ' \+ HV;/.test(SS),
+    /* JOBS 6 12/5 (rule 495(b)): the town's line is worked out in the board's own module (slices/bohemia_board_shelf.js talk()), the page draws it */
+    /have = R && R\.have \? R\.have\(\) : \(WS\.have \| 0\);/.test(SH) && /function have\(\) \{ var s = score\(\); return s < 0 \? '0 \\u00b7 ' \+ band\(\)\.word : s; \}/.test(ENG) && /\.replace\('\{have\}', have\)/.test(SH) && /YOU HAVE \{have\}/.test(SH) && /wn\.textContent = TK\.waits\.text;/.test(SS),
     /var fb = fn < 0 && RN\.band \? RN\.band\(\)\.word : fn;/.test(UM) && /<b>' \+ hudEsc\(fb\) \+ '<\/b>/.test(UM)];
   ok('B3 THE FILES: the fade asks the engine; the phone says a debt by its band; the town\'s line and the bar on top too  [' + r.map(Number).join('') + ']', r.every(Boolean)); }
 if (process.env.BOTH_FILES) done();

@@ -32,8 +32,13 @@
    "map_new": "NEW WORK",
    "map_none": "NO JOBS · NEXT IN {t}",
    "map_next": "NEW JOBS IN {t}",
+   "keeper_emptied": "You took all the work this town had, mijo. The next job comes up in {t}. Ride the round, come back.",
+   "keeper_full_one": "You carry a job. Drop one here, or take a new one and I will tear up the old.",
+   "keeper_full_two": "You carry two jobs. Drop one here, or take a new one and I will tear up the old.",
+   "keeper_new": "New work came up since you were here. Talk to them yourself, the pay is theirs to say.",
+   "keeper_here": "These came to the board today and they are still waiting, mijo. Talk to them yourself, the pay is theirs to say.",
    "draft": true,
-   "_about": "JOBS 3 (rule 454(a), draft): the town board's line and the map's held-finger line; {t} is the clock's own words (2 DAYS 5 HRS, 9 HRS, UNDER AN HOUR)."
+   "_about": "JOBS 3 (rule 454(a), draft): the town board's line and the map's held-finger line; {t} is the clock's own words (2 DAYS 5 HRS, 9 HRS, UNDER AN HOUR). JOBS 6 12/5 (rule 495(b)): the board keeper's own lines (keeper_*) moved here from the town screen's page, the same words; slices/bohemia_board_shelf.js talk() says them, {t} in lower case."
   }
  },
  "phase": "each town's clock is set by its own name (the world seed's hash, modulo the days), so the towns refill on different days and his round has an order: Battle Brothers keeps a timer per settlement, not one for the world"

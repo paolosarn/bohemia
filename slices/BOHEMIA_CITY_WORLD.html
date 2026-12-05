@@ -24087,30 +24087,16 @@ function loopSay(txt){
 }
 function loopBats(){ try{ return BohemiaPurse.balance(purseGet(), 'electricity') | 0; }catch(_e){ return 0; } }
 function loopDay(){ return (typeof DAY !== 'undefined' && DAY.day) ? DAY.day : 0; }
-/* JOBS 3 12/1 __THE_ROUND_OF_THE_TOWNS__ (VAMILY rule 504 (a)(d)): what a town's board says about its clock, in one line for his map's
-   held finger on a town he has been in (slices/bohemia_his_map.js, under WORLD 19's refill line, townClockLine; rule 433: a detail when he asks):
-   '2 JOBS · NEW JOBS IN 1 DAY 4 HRS', '2 JOBS · NEW WORK' (work he has not read since he was there), 'NO JOBS · NEXT IN 2 DAYS'.
-   The same deal the phone and the town's board make (BohemiaBoardShelf.pick with the map's places), the towns' one clock. Draft. */
-/* the board's deal for a town, once: the jobs on it now and its clock (townJobsLine says it; HOME BASE 8's townJobsCount counts it) */
-function townJobsPick(name){
-  try{ var SH = window.BohemiaBoardShelf; if(!SH || !SH.ready() || !SH.clockOf || !name) return null;
-    var day = T.day | 0, tier = (typeof mapTierOf === 'function' && mapTierOf(name)) || 'camp', tr = [];
-    try{ tr = BohemiaLivingMap.traitsFor(LIVING_MAP.traits, name, day).map(function(x){ return x.id; }); }catch(_e){}
-    var list = SH.pick({ name: name, tier: tier }, day, { traits: tr, held: (LOOP.held || []).map(function(h){ return h.id; }), done: (LOOP.doneIds || []).slice(), places: SH.mapPlaces ? SH.mapPlaces(day) : null }) || [];
-    var C = SH.clockOf({ name: name, tier: tier }, day, list.length); if(!C) return null;
-    return { list: list, C: C, day: day };
-  }catch(_e){ return null; }
-}
+/* what a town's board holds and says about its clock, for his map's held finger (JOBS 3 12/1, rule 504) and HOME BASE 8's count of a
+   spot's work (12/5j): the board's own module deals and says it (slices/bohemia_board_shelf.js jobsAt() and line(), JOBS 6 12/5, rule
+   495(b)); the map hands it the jobs he holds and has done. Draft. */
+function townJobsHeld(){ return { held: (LOOP.held || []).map(function(h){ return h.id; }), done: (LOOP.doneIds || []).slice() }; }
 /* how many jobs a town's board holds now (0 when it ran out), null when the board is not read yet */
-function townJobsCount(name){ var J = townJobsPick(name); return J ? (J.C.ranOut ? 0 : J.list.length) : null; }
+function townJobsCount(name){ try{ var SH = window.BohemiaBoardShelf; if(!SH || !SH.ready() || !SH.jobsAt) return null; var J = SH.jobsAt(name, T.day | 0, townJobsHeld()); return J ? (J.C.ranOut ? 0 : J.list.length) : null; }catch(_e){ return null; } }
 window.townJobsCount = townJobsCount;
 function townJobsLine(name){
-  try{ var SH = window.BohemiaBoardShelf, TC = window.BohemiaTownClock; if(!TC || !TC.say) return '';
-    var J = townJobsPick(name); if(!J) return ''; var list = J.list, C = J.C, day = J.day;
-    if(C.ranOut) return TC.say('map_none', C.next);
-    var head = list.length + (list.length === 1 ? ' JOB' : ' JOBS');
-    if(SH.news && SH.news(name, day, list.map(function(o){ return o.id; }))) return head + ' \u00b7 ' + TC.say('map_new');
-    return head + ' \u00b7 ' + TC.say('map_next', C.next != null ? Math.min(C.next, C.turn) : C.turn);
+  try{ var SH = window.BohemiaBoardShelf; if(!SH || !SH.ready() || !SH.line) return '';
+    return SH.line(name, T.day | 0, townJobsHeld());
   }catch(_e){ return ''; }
 }
 window.townJobsLine = townJobsLine;
@@ -24260,8 +24246,10 @@ function loopPostOpen(){
   var dist = null; try{ var c = om.at(t.x, t.y); dist = c && c.district; }catch(_e){}
   try{ var __mx = townMixOpen(t.name); if(__mx && window.BohemiaHisMap && BohemiaHisMap.shopsSeen) BohemiaHisMap.shopsSeen(t.name, __mx, [t.x, t.y], townMixAttached(t.name)); }catch(_e){}   /* WORLD 19 (rule 503): his map remembers what this town had; WORLD 24: and the places beside it */
   try{ if(window.BohemiaHisMap && BohemiaHisMap.visitedSeen) BohemiaHisMap.visitedSeen(t.name, loopDay(), [t.x, t.y]); }catch(_e){}   /* WORLD 19 (rule 504(a)): the day he was here, for what comes in since */
+  /* JOBS 6 12/5: the door hands the town's size from the map's own read (mapTierOf) when the caller did not carry it (MEASURED on the demo:
+     a door opened with ctBases()'s entry handed no tier, so a big house's screen never knew it was one: no shut keeper, no padlock) */
   try{ LOOP.frame.contentWindow.postMessage({ type: 'BOHEMIA_SETTLEMENT_OPEN',
-    place: { name: t.name, tier: t.tier, district: dist || 'commercial', block: [t.x, t.y], mix: townMixOpen(t.name), shops: townMixShops(t.name), mixFor: t.name, posts: townMixPosts(t.name), attached: townMixAttached(t.name), near: townMixNear(t.name) },   /* WORLD 19 (rule 503): its own shops (mix: the doors it opens; shops: all it rolled) */
+    place: { name: t.name, tier: t.tier || (typeof mapTierOf === 'function' ? mapTierOf(t.name) : undefined), district: dist || 'commercial', block: [t.x, t.y], mix: townMixOpen(t.name), shops: townMixShops(t.name), mixFor: t.name, posts: townMixPosts(t.name), attached: townMixAttached(t.name), near: townMixNear(t.name) },   /* WORLD 19 (rule 503): its own shops (mix: the doors it opens; shops: all it rolled) */
     batteries: loopBats(), contracts: LOOP.held.map(function(c){ return c.id; }), hired: {},
     /* WORLD [eyes: a done job comes back] (EYES line 114, k24: 'Bring the Salcedo family home' paid, and the same board offered it again
        at once): every job he finished, so the town's board never offers a deed already done (the phone already skips them) */
