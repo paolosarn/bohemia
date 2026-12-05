@@ -29,9 +29,9 @@ VOTE world25-a-stranger-meets-the-raft-12-5 (a picture: before, now, the dark op
   while it rains, the stop: stops().filter(s => s.kind === 'raft' && s.towns.some(t => t.name === town))); DIRECTION's drawn channel
   for a far wash; SOUNDS' fire, trucks, torch, a band turning away. FOR RUN / PLUMBER: the alpha's late restore above.
 - NEXT, MINE: (1) when RUN TWO opens THE WASH door, gate it from the stranger's seat (a tap in the town in the rain opens the raft);
-  (2) the raft's tap and the town's: at the map's zoom the town takes a tap on most of a door landing's raft (town first, rule 133);
-  the RAFT plate answers, the raft's lower half did in the gate; measure from a finger at every point the way THE TOWNS READ TRUE P1
-  does; (3) WORLD 16's old NEXT (2), the roads' own life: a crew that meets a caravan of the town it feuds with leaves a fresh wreck.
+  (2) MEASURED, NO CHANGE NEEDED: a finger on the door landing's raft at Anarchists (K7QM9X, every 3 px of its picture's box) reaches
+  the raft on 67% of it at the map's own zoom, 55% at 1.6, 36% at 2.4 (the town takes the rest, town first, rule 133), and the RAFT
+  plate on 100% at every zoom (tmp probe10; worth a leg in the gate if a later change moves the plate); (3) WORLD 16's old NEXT (2), the roads' own life: a crew that meets a caravan of the town it feuds with leaves a fresh wreck.
   NEVER a tool that waits for a tap (461(c)); gates in the foreground under 'timeout 560', one browser at a time; check the stamp
   letter on origin/main right before the cut (12/5c and 12/5e went to other lanes in the same minutes).
 
