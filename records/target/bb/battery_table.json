@@ -141,6 +141,11 @@
    "min": 1,
    "max": 5,
    "say": "a man's fare on the water: one battery for so many blocks, at least one a head, times the men (Battle Brothers' harbor, distance times men; ECONOMY SIX 12/1, rule 501(e))"
+  },
+  "a_reserve": {
+   "min": 500,
+   "max": 2000,
+   "say": "a company's reserve: Battle Brothers' 'Have 10,000 Crowns' ambition at ten crowns to one battery, the line it is offered under nine tenths of it (JOBS 6 12/5, rule 493(c), records/target/bb/ambitions.json)"
   }
  },
  "catalogs": {
@@ -807,6 +812,15 @@
    ],
    "what": "the lake boat and the rain raft: a man's fare, one battery for every 40 straight blocks on the boat and every 25 on the raft, at least one a head, times the men (rule 501(e), Battle Brothers' harbor)",
    "band": "a_fare"
+  },
+  {
+   "file": "records/target/bb/ambitions.json",
+   "paths": [
+    "goals[id=bank-1000].n",
+    "goals[id=bank-1000].below"
+   ],
+   "what": "the company's next goal, a reserve: 1,000 batteries banked, offered while he holds under 900 (Battle Brothers' Have 10,000 Crowns at ten to one; JOBS 6 12/5)",
+   "band": "a_reserve"
   }
  ],
  "copies": [
@@ -1746,18 +1760,6 @@
    "find": "title: 'Get your men back from ' \\+ by, pay: (\\d+),",
    "what": "a rescue pays nothing: the job is getting your own men back",
    "is": 0
-  },
-  {
-   "file": "slices/BOHEMIA_CITY_WORLD.html",
-   "find": "var REWARD = \\{ currency: 'electricity', amount: (\\d+), tuned: false \\}",
-   "what": "an ambition kept pays two AA (the walked city's company goals; its bark needs a man walking with you, which died with the walk 9/28)",
-   "is": 2
-  },
-  {
-   "file": "engine/bohemia_ambitions.js",
-   "find": "var REWARD = \\{ currency: 'electricity', amount: (\\d+), tuned: false \\}",
-   "what": "an ambition kept pays two AA (the walked city's company goals; its bark needs a man walking with you, which died with the walk 9/28)",
-   "is": 2
   },
   {
    "file": "slices/BOHEMIA_SETTLEMENT_SCREEN.html",
@@ -2917,6 +2919,10 @@
    "price.lake.batteries": 1,
    "price.raft.batteries": 1,
    "price.min_per_man.value": 1
+  },
+  "records/target/bb/ambitions.json": {
+   "goals[id=bank-1000].n": 1000,
+   "goals[id=bank-1000].below": 900
   }
  },
  "sums": {
@@ -2927,12 +2933,12 @@
   },
   "job_at_the_top": {
    "is": 2500,
-   "how": "the dearest killing job (jb-ring-solar, 248) paid for the 13 men it deals a full company (x1.625 on its fights: 399), on FULL SHELVES (x1.5) at the top of CLOUT (x4.5 at 4000) in a town that calls you family (x1.15): 3105, held at the ceiling 2500",
+   "how": "the dearest killing job (jb-ring-solar, 248) paid for the 13 men it deals a full company (x1.806 on its fights: 443), on FULL SHELVES (x1.5) at the top of CLOUT (x4.5 at 4000) in a town that calls you family (x1.15): 3447, held at the ceiling 2500",
    "paid": "10 CAR BATTERIES"
   },
   "job_short_at_the_top": {
    "is": 2500,
-   "how": "and the valley short of what it brings (x1.5): 4657, held at the ceiling 2500: the most one job can ever pay",
+   "how": "and the valley short of what it brings (x1.5): 5170, held at the ceiling 2500: the most one job can ever pay",
    "paid": "10 CAR BATTERIES"
   },
   "job_smallest": {
@@ -2997,9 +3003,9 @@
   }
  },
  "count": {
-  "rows": 757,
-  "files": 21,
-  "copies": 164,
+  "rows": 760,
+  "files": 22,
+  "copies": 162,
   "prose": 17
  }
 }

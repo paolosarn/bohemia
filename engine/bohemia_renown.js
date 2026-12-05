@@ -105,6 +105,10 @@
   function fightGain(o, at) { var r = fightRow(o, at); return r ? r.n : 0; }
   function fightEnd(o, key, at) {
     var r = fightRow(o, at); if (!r) return score();
+    /* JOBS 6 12/5 (rule 493(c), Battle Brothers' 'Find and Destroy Location': 'discover a ruin or hostile camp on your own... contracts to
+       destroy a location cannot complete this ambition'): a place put down is a deed in the camp book, by whose fight it was (a job's
+       hand-over is stamped 'contract:'), counted once by the fight's stamp, where the fight's end is paid */
+    if (r.what === 'place_destroyed' && key) { try { var CB = root.BohemiaCamp; if (CB && CB.did) CB.did('razed', key, /^contract:/.test(String(key)) ? 'job' : 'own'); } catch (e) {} }
     return add(r.n, r.what === 'fight_won' ? 'a fight won' : r.what === 'place_destroyed' ? 'a place put down' : 'off the field', key ? 'fight:' + key : null);
   }
   /* the bands under zero are reached going DOWN (Battle Brothers' Unreliable is -100 or worse; -75 is still Unknown), the rest going up */

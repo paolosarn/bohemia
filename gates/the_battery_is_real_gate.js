@@ -203,10 +203,16 @@ async function live(page, prof) {
     let b1 = await barRead(d.fr); for (let k = 0; k < 24 && b1 && b1.words !== '290'; k++) { await P.waitForTimeout(500); b1 = await barRead(d.fr); }
     await shot('1_map');
     ok('L1 ' + tag + ': THE BAR reads a purse of 290 as "290" beside the old pile, as before 11/18t, nothing past the glass', !!b1 && b1.words === '290' && b1.old && b1.dead === 0 && b1.right <= b1.w + 1, JSON.stringify(b1));
+    /* RE-AIMED (JOBS 6, 12/5/26, the red debt's rule: a stale leg is re-aimed citing the ruling): VAMILY rule 506(b) (Paolo 12/1: 'you're
+       not getting their quest because the important people don't think you're important enough to even talk to you'): a big house's board
+       posts nothing to a nobody since JOBS 4 12/4, and the Mob is one. The board's pay marks are read at Church, a town that serves anybody;
+       the Mob's stall, hall and shelves below as before */
+    let sb = await town(d, '^Church$'); if (!sb) { ok('L2 ' + tag + ': Church through the map\'s door', false); return; }
+    await sb.evaluate(() => BohemiaSettlement.open({ traits: [] })); await P.waitForTimeout(600);
+    await openIt(sb, P, 'board'); await shot('2_board');
+    const jb = await marks(sb, '#sheet .act.client em i.uc[data-uc="batteries"]', '.act');
     let sf = await town(d, '^Mob$'); if (!sf) { ok('L2 ' + tag + ': the Mob\'s town through the map\'s door', false); return; }
     await sf.evaluate(() => BohemiaSettlement.open({ traits: [] })); await P.waitForTimeout(600);
-    await openIt(sf, P, 'board'); await shot('2_board');
-    const jb = await marks(sf, '#sheet .act.client em i.uc[data-uc="batteries"]', '.act');
     ok('L2 ' + tag + ': THE BOARD: ' + jb.rows.length + ' jobs, each pay its number beside the old mark (' + jb.rows.map(x => x.n).join(', ') + ')', oldOk(jb), oldWhy(jb));
     await openIt(sf, P, 'stall'); await shot('3_stall');
     const sp = await marks(sf, '#sheet .sp', '.sb');

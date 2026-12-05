@@ -1,146 +1,129 @@
-// BOHEMIA AMBITIONS -- A GOAL THE COMPANY SETS ITSELF (9/30/26, PEOPLE lane)
-// VAMILY [ambitions], row A-GOAL-THE-COMPANY-SETS-ITSELF. Rule 48, the
-// translation table's own NOT STARTED: Battle Brothers' ambitions (a chosen
-// goal, a light reward in renown) translated for us.
-//
-// ============================================================================
-// THE REAL BATTLE BROTHERS SHAPE, READ FROM THE LIBRARY, NOT GUESSED
-// ============================================================================
-// reference/library/battle_brothers/07_ECONOMY.md: "AMBITIONS: chosen goals
-// with renown rewards, a light spine ('hire 12 men', 'amass 5,000 crowns',
-// 'win a contract with three skulls', 'defeat a champion', 'reach 1,000
-// renown', 'gain a legendary item')."
-//
-// THE ONE WORD THAT DOES NOT TRANSLATE: RENOWN. This game's currencies are
-// LOCKED AT EXACTLY THREE (laws/BOHEMIA_ADDENDUM_THREE_CURRENCIES_CENTURY_7_26_26.md,
-// engine/bohemia_purse.js CURRENCIES) -- resources, electricity, clout -- and
-// none of them is a renown-shaped accumulating score, and inventing a fourth
-// is the one thing this file is not allowed to do. So the reward is paid in
-// electricity (batteries), the currency every other "you did something, here
-// is a little something" moment in this game already pays in. A light reward
-// stays light: this file names an amount and TUNING owns whether it is right.
-//
-// ============================================================================
-// EVERY GOAL READS A REAL FACT THIS GAME ALREADY TRACKS, NOTHING NEW STORED
-// ============================================================================
-// "hire 12 men"       -> bohemia_company.js's yours(snapshot).length. NAMED
-//                        HONESTLY: yours() counts who a bond or a witness
-//                        already calls yours, which is a real, computed
-//                        headcount and not literally "recruited"; there is no
-//                        recruitment roster in this codebase to count instead
-//                        (bohemia_company.js's own header: "THEY ARE PEOPLE
-//                        WITH LEDGERS, NOT A ROSTER").
-// "amass 5,000 crowns" -> bohemia_purse.js's balance(purse,'electricity').
-// "reach 1,000 renown" -> the belonging ladder's own rung, reused rather than
-//                        invented: 'useful' or better with ANY ONE faction
-//                        (bohemia_belonging.js rungOf/gaveOf, the same organ
-//                        PEOPLE's own [somebody hires you] already reads).
-// MEASURED so these are not guessed: a fresh save reads 0 people, 0
-// electricity, every faction at 'stranger' (measured live, 9/30). Three
-// goals, not Battle Brothers' six -- a light spine stays light, and the
-// mechanism below is built so a fourth or fifth goal is one more table row,
-// never a new function.
-//
-// WHAT THIS FILE DOES NOT DO
-// - NO ROSTER, NO NEW SAVE FIELD FOR PROGRESS: every GOAL's check is a pure
-//   read of facts other modules already keep. The only new state anywhere is
-//   WHICH goal is currently chosen and WHETHER it has been paid -- two small
-//   facts, owned by the caller (this file holds no save of its own, matching
-//   bohemia_company.js's own rule: a module that can drift from the world is
-//   worse than a module that recomputes).
-// - NO NUMBER PRETENDS TO BE FINAL. Every threshold and the reward carry
-//   tuned:false; TUNING [respec]/the numbers table is who rules them for
-//   real. This file's job is the mechanism, not the difficulty curve.
-// - NO CARD. This file returns words and facts; whoever calls it puts the
-//   words in a mouth (rule 19/20), never a popup.
-//
-// node: require('./bohemia_ambitions.js')   Gate: gates/ambitions_gate.js
-// ============================================================================
+/* BOHEMIA AMBITIONS -- THE COMPANY'S NEXT GOAL (JOBS 6, 12/5/26; VAMILY rule 493(c), with 499(h) and 506(e)).
+   REBUILT. PEOPLE's 9/30 file was a goal a STREET COMPANION proposed while he walked beside you (the walk the 9/28 rulings killed:
+   'the character moving tile to tile through the city is DEAD'), paid in electricity because the company then had no renown. On
+   the Battle Brothers map nobody walks beside him, so in two months of play it never said a word (MEASURED 12/5 on the demo: the
+   bark returned at its first line, CT_WALKS_WITH is never set on the map; its gate stubbed a companion to pass). The renown it lacked
+   exists since 10/25 (engine/bohemia_renown.js) and rule 506(e) pays an ambition +100. Its post-mortem: graveyard/
+   POSTMORTEM_AMBITIONS_WALK_ERA_12_5_26.txt.
+
+   PAOLO (rule 493(c), 11/27): 'the company's next goal on the phone (Battle Brothers' ambitions; a face says it, never a pop-up)'.
+   Rule 499(h), his words 11/30: 'we need to always think about how battle brothers did it and then we add to it'.
+
+   HOW BATTLE BROTHERS DOES IT (the wiki dump, reference/library/grok/wiki/PAGES_ALL.tar.gz: bb_all/0053_Ambitions, 1234_Make Nobles
+   Aware, 0052_Ambition Failed and each ambition's own page; read 12/5): when the company has no ambition it is offered a short list
+   and picks one; 'all ambitions give at least 100 renown' (a few 250); most open only after earlier ones are kept ('must have
+   completed at least 2 ambitions'), and some only once a fact is true ('must have raided a caravan'); one already true when the list
+   comes up is 'permanently marked as already completed' (no pay); 'cancelling an ambition only results in waiting a day or two
+   before getting to choose again' and the dropped one is not offered the next time; 'Make Nobles Aware' (Professional, 1,050) needs
+   two kept and 800 renown, and then the noble houses give contracts (ours: rule 506(b), the big houses' bosses talk at 1,050).
+
+   OURS: the rows are records/target/bb/ambitions.json (Battle Brothers' own, in our words, draft:true; TUNING owns the numbers, a
+   modder adds a goal as a row), each reading a fact this game already counts. This file is the rules and the company's record of
+   them, nothing else: it draws nothing and says nothing. The map's side (slices/bohemia_company_goals.js) hands it the facts and
+   puts the words in the best man's mouth (the camp's one voice, slices/bohemia_camp_moments.js tell); the phone's FEED page shows
+   the goal and the choice (slices/bohemia_phone.js __OUR_GOAL__).
+
+     BohemiaAmbitions.load(doc)        the table (in a page: fetched from records/target/bb/ambitions.json on load)
+     BohemiaAmbitions.ready()          the table is in
+     BohemiaAmbitions.offer(f)         the goals he may pick now (up to offer_max), each { id, goal, says, have, need }; [] while a goal
+                                       is held, before first_day, or in the wait after one is kept or let go. Goals already true are
+                                       marked passed here, unpaid (Battle Brothers' 'permanently marked as already completed').
+     BohemiaAmbitions.pick(id, f)      the company's goal from now; a 'more' goal counts from here. Returns the row or null.
+     BohemiaAmbitions.drop(f)          let it go: not offered the next time, the next list a day later (days_after_drop)
+     BohemiaAmbitions.held(f)          { id, goal, says, have, need, done } or null
+     BohemiaAmbitions.check(f)         the held goal met? Pays its renown once (renown.json gains.ambition, or the row's own 250) and
+                                       returns { id, kept, renown } once; else null
+     BohemiaAmbitions.record()         { held, done: [ids], passed, day, wait } (read only)
+   f = the facts (slices/bohemia_company_goals.js facts()): { day, bar, razed, men, jobs, beasts, followers, towns, towns_all, clout,
+   raids, discovered, purse, named }. Kept in localStorage bohemia.ambitions.v1 by campaign (the towns' clock's code): a new game starts
+   with no goal and none kept. Gate: gates/the_companys_next_goal_gate.js */
 (function (root) {
   'use strict';
   var HASREQ = (typeof module !== 'undefined' && module.exports);
-
-  /* ==========================================================================
-     THE THREE GOALS. Each is DATA: an id, what the companion asks for it
-     (draft:true, WORDS corrects), the threshold, and a pure check(facts) that
-     reads ONLY the facts object handed in -- never a global, never the DOM.
-     A fourth goal is one more entry here, never a new function. ========== */
-  var GOALS = [
-    {
-      id: 'keep-company',
-      ask: "we should keep more people close. Three, at least.",     /* draft:true */
-      doneSays: "we kept three. That's a company now, not a couple of strangers walking together.", /* draft:true */
-      need: 3, tuned: false,
-      have: function (facts) { return (facts.company | 0); },
-      done: function (facts) { return (facts.company | 0) >= 3; }
-    },
-    {
-      id: 'bank-batteries',
-      ask: "we should bank ten batteries. Not spend them the second we have them.", /* draft:true */
-      doneSays: "ten batteries banked. First time this company has had a cushion.", /* draft:true */
-      need: 10, tuned: false,
-      have: function (facts) { return (facts.electricity | 0); },
-      done: function (facts) { return (facts.electricity | 0) >= 10; }
-    },
-    {
-      id: 'somebodys-word',
-      ask: "we should be more than strangers to somebody out here.", /* draft:true */
-      doneSays: "somebody's word is good for us now. That took doing.", /* draft:true */
-      need: 1, tuned: false,
-      have: function (facts) { return (facts.usefulWith && facts.usefulWith.length) ? 1 : 0; },
-      done: function (facts) { return !!(facts.usefulWith && facts.usefulWith.length); }
+  var KEY = 'bohemia.ambitions.v1', D = null;
+  function load(doc) { D = doc && Array.isArray(doc.goals) ? doc : D; return !!D; }
+  try {
+    if (!HASREQ && typeof fetch !== 'undefined') {
+      var base = root.BOHEMIA_RENOWN_BASE || '../records/target/bb/';
+      fetch(base + 'ambitions.json').then(function (r) { return r.ok ? r.json() : null; }).then(load).catch(function () {});
     }
-  ];
-
-  /* THE REWARD. One number, one currency, named as a draft the way every
-     other reward this game hands out already is. */
-  var REWARD = { currency: 'electricity', amount: 2, tuned: false };
-
-  function byId(id) {
-    for (var i = 0; i < GOALS.length; i++) if (GOALS[i].id === id) return GOALS[i];
-    return null;
+  } catch (e) {}
+  function rows() { return D ? D.goals : []; }
+  function row(id) { var R = rows(); for (var i = 0; i < R.length; i++) if (R[i].id === id) return R[i]; return null; }
+  function campaign() { try { var TC = root.BohemiaTownClock; return TC && TC.campaign ? String(TC.campaign()) : ''; } catch (e) { return ''; } }
+  function mem() { var m = null; try { m = root.localStorage ? JSON.parse(root.localStorage.getItem(KEY) || 'null') : (root.__AMBITIONS_MEM || null); } catch (e) { m = null; } return m && typeof m === 'object' ? m : null; }
+  function put(m) { try { if (root.localStorage) root.localStorage.setItem(KEY, JSON.stringify(m)); else root.__AMBITIONS_MEM = m; } catch (e) {} }
+  function rec() {
+    var c = campaign(), m = mem();
+    if (!m || m.camp !== c) m = { camp: c, held: null, base: {}, done: [], passed: [], dropped: null, wait: 0, at: null };   /* a new game: no goal, none kept */
+    if (!Array.isArray(m.done)) m.done = []; if (!Array.isArray(m.passed)) m.passed = []; if (!m.base || typeof m.base !== 'object') m.base = {};
+    return m;
   }
-
-  /* progressOf(id, facts) -- {have, need, done}, or null for an id that is
-     not one of the three. Never throws on a malformed facts object: a
-     missing fact reads as zero/none, which is the honest state of a fresh
-     save, not an error. */
-  function progressOf(id, facts) {
-    var g = byId(id); if (!g) return null;
-    facts = facts || {};
-    var have = 0, done = false;
-    try { have = g.have(facts) | 0; } catch (_e) { have = 0; }
-    try { done = !!g.done(facts); } catch (_e) { done = false; }
-    return { id: g.id, have: have, need: g.need, done: done };
+  function num(f, k) { return +((f || {})[k]) || 0; }
+  function needOf(g, f) { return typeof g.n === 'string' ? num(f, g.n) : (+g.n || 0); }
+  function haveOf(g, f, m) { var v = num(f, g.fact); return g.more ? Math.max(0, v - (+(m.base[g.id]) || 0)) : v; }
+  function progress(id, f) { var g = row(id); if (!g) return null; var m = rec(), need = needOf(g, f), have = haveOf(g, f, m);
+    return { id: g.id, goal: g.goal, says: g.says, have: Math.min(have, need), need: need, done: need > 0 && have >= need }; }
+  /* is it there to be picked: its needs met (Battle Brothers' requirements, as each page says them) */
+  function open(g, f, m) {
+    var N = g.needs || {};
+    if (m.done.indexOf(g.id) >= 0 || m.passed.indexOf(g.id) >= 0 || m.dropped === g.id) return false;
+    if (N.done != null && m.done.length < N.done) return false;
+    if (N.clout != null && num(f, 'clout') < N.clout) return false;
+    if (N.day != null && num(f, 'day') < N.day) return false;
+    if (Array.isArray(N.after) && N.after.some(function (a) { return m.done.indexOf(a) < 0; })) return false;
+    if (N.has) for (var k in N.has) if (num(f, k) < +N.has[k]) return false;
+    if (N.left != null && needOf(g, f) - num(f, g.fact) < N.left) return false;   /* Visit Settlements: at least four still unseen */
+    if (g.below != null && num(f, g.fact) >= g.below) return false;   /* Have 10,000 Crowns: offered while he holds less than 9,000 */
+    if (!(needOf(g, f) > 0)) return false;   /* a goal whose count the page has not handed in yet (the valley's towns) waits */
+    return true;
   }
-
-  /* offerFor(facts, excludeDone) -- which goal the companion should ask about
-     next: the FIRST one (declared order) that is not already done. Returns
-     null when every goal is done -- an honest "nothing left to ask for",
-     never a repeat. Deterministic: the same facts always offer the same
-     goal, so two people asking the same question on the same save get the
-     same answer, which is what "the company's own goal" has to mean. */
-  function offerFor(facts) {
-    facts = facts || {};
-    for (var i = 0; i < GOALS.length; i++) {
-      var p = progressOf(GOALS[i].id, facts);
-      if (p && !p.done) return GOALS[i];
-    }
-    return null;
+  /* Battle Brothers' 'permanently marked as already completed' when the list comes up: a goal already true (a town already Friendly,
+     twelve men already), or one its page says is passed past a line (More Contracts with 15 done) */
+  function already(g, f) {
+    if (g.pass_if_over != null && num(f, g.fact) > g.pass_if_over) return true;
+    return !!(g.pass_if_met && !g.more && num(f, g.fact) >= needOf(g, f));
   }
-
-  /* THE WORDS. Kept here, never inline at a call site, so ONE place says what
-     the mouth says (this lane's own recurring lesson: two writers for one
-     line drift). draft:true throughout; WORDS corrects the register. */
-  function askLine(id) { var g = byId(id); return g ? g.ask : null; }
-  function doneLine(id) { var g = byId(id); return g ? g.doneSays : null; }
-
-  var API = {
-    GOALS: GOALS, REWARD: REWARD,
-    progressOf: progressOf, offerFor: offerFor,
-    askLine: askLine, doneLine: doneLine
-  };
+  /* the valley's one string hash (engine/bohemia_livingmap.js seedOf, loaded on the map); without it the table's own order */
+  function seedOf(x) { try { var L = root.BohemiaLivingMap; return L && L.seedOf ? L.seedOf(String(x)) : 0; } catch (e) { return 0; } }
+  function offer(f) {
+    if (!D) return [];
+    var m = rec(), day = num(f, 'day');
+    if (m.held || day < (+D.first_day || 0) || day < (+m.wait || 0)) return [];
+    var list = [], changed = false;
+    rows().forEach(function (g) { if (!open(g, f, m)) return; if (already(g, f)) { m.passed.push(g.id); changed = true; return; } list.push(g); });
+    if (changed) put(m);
+    /* which few, when more are open: turned by the campaign and how many are kept (the same list for the same company at the same
+       point; a different company sees a different three), the table's order otherwise */
+    var s = seedOf(m.camp + ':' + m.done.length);
+    list = list.map(function (g, i) { return { g: g, k: g.always ? -1 : seedOf(s + ':' + g.id) }; }).sort(function (a, b) { return a.k - b.k; }).map(function (x) { return x.g; });   /* a row marked always (Make Nobles Aware) leads the list once open */
+    return list.slice(0, +D.offer_max || 3).map(function (g) { return { id: g.id, goal: g.goal, says: g.says, have: g.more ? 0 : Math.min(num(f, g.fact), needOf(g, f)), need: needOf(g, f), more: !!g.more }; });   /* a 'more' goal starts at nothing when picked */
+  }
+  function pick(id, f) {
+    var m = rec(), g = row(id); if (!g || m.held) return null;
+    if (!offer(f).some(function (o) { return o.id === id; })) return null;   /* only what is on the list */
+    m = rec(); m.held = id; m.at = num(f, 'day'); m.dropped = null; if (g.more) m.base[id] = num(f, g.fact); put(m);
+    return g;
+  }
+  function drop(f) {
+    var m = rec(); if (!m.held) return false;
+    m.dropped = m.held; m.held = null; m.wait = num(f, 'day') + (+((D || {}).days_after_drop) || 1); put(m); return true;
+  }
+  function held(f) { var m = rec(); return m.held ? progress(m.held, f) : null; }
+  function check(f) {
+    var m = rec(); if (!m.held) return null;
+    var p = progress(m.held, f); if (!p || !p.done) return null;
+    var g = row(m.held); m.done.push(m.held); m.held = null; m.wait = num(f, 'day') + (+((D || {}).days_after_kept) || 0); put(m);
+    var R = root.BohemiaRenown, n = 0;
+    try { if (R) { var gains = R.data ? R.data().gains : null, amt = +g.renown || (gains && +gains.ambition) || 100, before = R.score(); R.add(amt, 'an ambition kept', 'ambition:' + g.id); n = R.score() - before; } } catch (e) {}   /* Battle Brothers' 'Ambition Completed', the minstrel on it too */
+    return { id: g.id, goal: g.goal, kept: g.kept, renown: n };
+  }
+  function record() { var m = rec(); return { held: m.held, done: m.done.slice(), passed: m.passed.slice(), day: m.at, wait: m.wait, dropped: m.dropped }; }
+  /* a moment the map has told for this company (the ask for a list, by how many are kept): true the first time only */
+  function said(key) { var m = rec(); m.said = Array.isArray(m.said) ? m.said : []; if (m.said.indexOf(String(key)) >= 0) return false; m.said.push(String(key)); put(m); return true; }
+  function reset() { try { if (root.localStorage) root.localStorage.removeItem(KEY); else root.__AMBITIONS_MEM = null; } catch (e) {} }
+  var API = { KEY: KEY, load: load, ready: function () { return !!D; }, data: function () { return D; }, rows: rows, row: row,
+    offer: offer, pick: pick, drop: drop, held: held, check: check, progress: progress, record: record, said: said, reset: reset };
   if (HASREQ) module.exports = API;
   root.BohemiaAmbitions = API;
-})(typeof window !== 'undefined' ? window
-   : (typeof globalThis !== 'undefined' ? globalThis : this));
+})(typeof window !== 'undefined' ? window : (typeof globalThis !== 'undefined' ? globalThis : this));

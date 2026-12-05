@@ -103,8 +103,8 @@ for bid, lo, hi in _post:   # the six at the post: the wiki's wage a day (crowns
 copy(E + 'bohemia_roster.js', r"stats: D\.backgrounds\.base_stats\.stats, daily_wage: (\d+) \}", 'the roster\'s wage for a trade the file does not know: ten crowns a day, the commonest wage in backgrounds.json (one AA a night)', is_=10)
 copy('slices/bohemia_road_events.js', r"cls: 'dagger', name: String\(id\), price: (\d+),", 'a weapon off the road whose row is gone: the same 30-crown fallback as above, at ten to one', is_=3)
 copy(CW, r"title: 'Get your men back from ' \+ by, pay: (\d+),", 'a rescue pays nothing: the job is getting your own men back', is_=0)
-for f in (CW, E + 'bohemia_ambitions.js'):
-    copy(f, r"var REWARD = \{ currency: 'electricity', amount: (\d+), tuned: false \}", 'an ambition kept pays two AA (the walked city\'s company goals; its bark needs a man walking with you, which died with the walk 9/28)', is_=2)
+# JOBS 6 12/5: the walk-era ambitions' two-battery reward is retired (graveyard/POSTMORTEM_AMBITIONS_WALK_ERA_12_5_26.txt); an ambition kept
+# pays renown from records/target/bb/renown.json gains.ambition, one number in one table, so there is no copy to hold here
 copy(H, r"var crowns = 20 \* (\d+) \* traitMult", 'the clinic: the wiki\'s treatment price multiplier', leaf=INJ + '#rules.temporary_healing.treatment_price_multiplier')
 copy(H, r"var crowns = 20 \* 1 \* traitMult\(\)\.buy \* w\.days \* \(1 \+ \(w\.level - 1\) \* ([\d.]+)\)", 'the clinic: a fifth more a level, the wiki\'s', leaf=INJ + '#rules.temporary_healing.per_level_price_factor')
 copy(RS, r"\(1 \+ \(m\.level - 1\) \* ([\d.]+)\) / \d+\)", 'the crew screen\'s clinic: a fifth more a level', leaf=INJ + '#rules.temporary_healing.per_level_price_factor')

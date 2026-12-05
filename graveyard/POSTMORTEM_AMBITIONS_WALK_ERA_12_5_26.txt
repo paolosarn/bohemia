@@ -1,0 +1,29 @@
+POST-MORTEM: THE WALK-ERA COMPANY GOALS AND THEIR GATE RETIRED (JOBS 6, 12/5/26; VAMILY rules 493(c), 499(h), 506(e), 482(c), 495).
+Files: graveyard/ambitions_walk_era_12_5_26/ambitions_gate.js (the gate, moved whole); its row out of gates/bohemia_gates.py (AMBITIONS).
+The code it guarded is gone from the map in the same commit: the pasted copy of PEOPLE's engine/bohemia_ambitions.js (9/30) inside
+slices/BOHEMIA_CITY_WORLD.html, ctAmbitionFacts, ctAmbitionBark, its three CT_AMBITION* globals and its rung in the bark ladder.
+
+WHAT IT GUARDED (PEOPLE, 9/30, rule 48, [ambitions]): Battle Brothers' ambitions as a goal proposed by the person WALKING BESIDE YOU on
+the street (CT_WALKS_WITH, [bb company] rule 32a), three goals (keep three people close, bank ten batteries, be 'useful' to a faction),
+paid two batteries because the company then had no renown ('the currencies are LOCKED AT EXACTLY THREE and none of them is renown').
+
+THE RULINGS THAT KILLED IT, newest first:
+- Rule 493(c) (Paolo 11/27): 'the company's next goal on the phone (Battle Brothers' ambitions; a face says it, never a pop-up)'.
+- Rule 506(e) (Paolo 12/1): the renown table exactly, 'ambition +100'. The renown it lacked exists since 10/25 (engine/bohemia_renown.js,
+  FOLLOWERS), so a goal paid in batteries is the wrong currency.
+- Rule 499(h) (Paolo 11/30): 'always think about how battle brothers did it and then we add to it': Battle Brothers offers a short list
+  to pick from, opens goals by earlier ones kept, pays 100 or 250 renown; three fixed goals in a fixed order are not its shape.
+- Rule 38(b) (Paolo 9/28): 'TILE-TO-TILE THROUGH THE CITY IS DEAD'. The walk the bark rode on is gone; on the Battle Brothers map nobody
+  walks beside him. MEASURED 12/5 on the demo: CT_WALKS_WITH is never set on the map, ctAmbitionBark returned at its second line every
+  beat, and in two months of play he never heard one company goal. Its gate was green (34/0) because leg E stubbed a companion and called
+  the bark by hand, which is the class of gate that holds a dead surface up.
+
+WHAT STANDS IN ITS PLACE: engine/bohemia_ambitions.js rebuilt (the same file, the same global, Battle Brothers' rules), its rows
+records/target/bb/ambitions.json (14 of Battle Brothers' ambitions whose fact this game counts), the map's side
+slices/bohemia_company_goals.js (the best man says it through the camp's one voice), the phone's FEED __OUR_GOAL__, and the gate
+gates/the_companys_next_goal_gate.js (THE COMPANY'S NEXT GOAL, 8/0 on the demo with real taps). Record:
+records/BOHEMIA_JOBS_SIX_THE_COMPANYS_NEXT_GOAL_12_5_26.md.
+
+THE LESSON: a gate that calls a function by hand with the world stubbed proves the function, not that he meets it. Its last leg should
+have been 'with nobody walking beside him, on the map he plays, does he ever hear one': it asserted the opposite as a virtue ('WITH NOBODY
+WALKING WITH HIM, IT NEVER SPEAKS').

@@ -92,7 +92,8 @@ function engine() { const store = {}, W = { localStorage: { getItem: k => (store
     /FIGHT_STAMP = String\(msg\.why \|\| 'fight'\) \+ '@' \+ Date\.now\(\); FIGHT_AT_PLACE = !!msg\.place;/.test(CW) && /why: 'take:' \+ name, place: true,/.test(CW),
     /place: !!\(extra && extra\.place\)/.test(JKS) && /\{ foe: L\.fight\.label \|\| null, place: L\.clout === 'place_destroyed' \}/.test(JKS) && /fight\(job, 'camp', job\.camp\.men, job\.foe, job\.what, \{ place: true \}\)/.test(JKS),
     /if \(!L\.fight\) BohemiaRenown\.add\(cg, String\(L\.clout\)/.test(JKS),
-    /BohemiaRenown\.gain\('ambition', 'ambition:' \+ CT_AMBITION\)/.test(CW),
+    /* JOBS 6 12/5 (rule 493(c)): an ambition kept pays in the rebuilt engine (the walk-era bark on the map is retired) */
+    /R\.add\(amt, 'an ambition kept', 'ambition:' \+ g\.id\)/.test(fs.readFileSync(path.join(ROOT, 'engine/bohemia_ambitions.js'), 'utf8')) && /amt = \+g\.renown \|\| \(gains && \+gains\.ambition\)/.test(fs.readFileSync(path.join(ROOT, 'engine/bohemia_ambitions.js'), 'utf8')),
     /per = -\(\+G\.day \|\| 0\)/.test(JKS) && JC.fade === undefined,
     /function settle\(job, act, nameAct\)/.test(JKS) && /BohemiaRenown\.fromAct\(nameAct \|\| act, job\.id\)/.test(JKS) && /lost\(job, [^;]*'betray_contract', o\.act \|\| null\)/.test(JKS) && /if \(o\.betray\) \{/.test(JKS),
     (() => { const st = (KINDS.kinds.stolen.turns || []).find(t => t.id === 'better_offer'), so = st && st.leg.talk.opts.find(o => /Sell it/.test(o.t)), tu = KINDS.kinds.turn.legs.find(L => L.talk), go = tu && tu.talk.opts.find(o => /Give it back/.test(o.t));

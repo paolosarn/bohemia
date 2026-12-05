@@ -824,6 +824,12 @@
       + '#bohphone .co .sub{display:block;font-size:7px;color:#3c2e1e}'
       + '#bohphone .co .sub em{display:block;font-style:normal} #bohphone .co .sub .fol{display:block;margin-top:2px;white-space:nowrap;letter-spacing:.3px}'
       + '#bohphone .co .sub .fol b{font-weight:400;font-family:"BohemiaCasing",ui-sans-serif,sans-serif;font-size:11px;letter-spacing:.5px;color:#1f1710}'   /* JOBS 2 __CLOUT_IS_FOLLOWERS__ */
+      + '#bohphone .gol{margin:0 0 4px;padding:3px 4px 4px;border:1px solid rgba(246,207,116,.45);border-radius:2px;background:rgba(20,14,8,.55)}'   /* JOBS 6 __OUR_GOAL__ (rule 493(c)) */
+      + '#bohphone .gol .gl{display:block;color:#f6cf74;font-size:6.5px;letter-spacing:.5px}'
+      + '#bohphone .gol .gg{display:block;color:#f3e6c8;font-size:8px;letter-spacing:.3px;margin-top:1px}'
+      + '#bohphone .gol .gn{float:right;color:#f6cf74;font-size:7px;letter-spacing:.3px}'
+      + '#bohphone .gol button{display:block;width:100%;box-sizing:border-box;margin-top:3px;min-height:18px;padding:2px 4px;text-align:left;font:inherit;font-size:7px;letter-spacing:.3px;color:#f3e6c8;background:rgba(246,207,116,.12);border:1px solid rgba(246,207,116,.5);border-radius:2px;cursor:pointer}'
+      + '#bohphone .gol button.gdrop{display:inline-block;width:auto;min-height:14px;color:#c98a6a;border-color:rgba(201,138,106,.5);background:none}'
       + '#bohphone .po{padding:3px 0 4px;border-top:1px solid rgba(240,226,196,.12)}'
       + '#bohphone .po .w{display:block;color:#f6cf74;font-size:7px}'
       + '#bohphone .po.mine .w{color:#9fd08a}'
@@ -1360,6 +1366,7 @@
       var heldIds = ''; try { heldIds = ((cw && cw.LOOP && cw.LOOP.held) || []).map(function (j) { return j && j.id; }).join(','); } catch (e) {}
       var posts = (L ? L.posts() : []).concat((H.own || []).filter(function (o) { return Date.now() - o.t < 120000; }).reverse()), sig = posts.length + '|' + (posts.length ? posts[posts.length - 1].txt : '') + '|' + nameGet() + '|' + (H.feedKind || '') + '|' + heldIds + '|' + (H.going ? H.going.id : '');
       try { sig += '|' + (cw && cw.BohemiaRenown ? cw.BohemiaRenown.score() : ''); } catch (e) {}   /* JOBS 2 __CLOUT_IS_FOLLOWERS__: the profile's followers move with no new post too (a day's fade) */
+      var GV = null; try { GV = cw && cw.BohemiaCompanyGoals ? cw.BohemiaCompanyGoals.view() : null; } catch (e) { GV = null; } sig += '|' + (GV ? JSON.stringify([GV.held, GV.offer.map(function (o) { return o.id; })]) : '') + '|' + (H.goalSure || '');   /* JOBS 6 __OUR_GOAL__ */
       if (!fresh && sig === H.feedSig) return; H.feedSig = sig;
       if (pb.querySelector('input')) return;   /* never under his thumbs while he types the name */
       var co = L ? L.company() : { men: 0 };
@@ -1369,6 +1376,7 @@
         + '<div class="co"><span class="nm" role="textbox" tabindex="0" aria-label="your company\'s name: tap to type">' + esc(nameGet()) + '<u>TYPE</u></span>'
         + '<span class="sub"><em>' + (co.men ? co.men + (co.men === 1 ? ' MAN' : ' MEN') : 'YOUR COMPANY') + '</em>'
         + (co.clout != null ? '<span class="fol" data-n="' + esc(co.clout) + '">' + (co.clout < 0 && co.band ? '<b>0</b> ' + esc(co.word || 'FOLLOWERS') + ' · <b>' + esc(co.band) + '</b>' : '<b>' + esc(co.clout) + '</b> ' + esc(co.word || 'FOLLOWERS')) + '</span>' : '') + '</span></div>';   /* JOBS 5 __THE_NAME_GOES_BOTH_WAYS__: a name in debt is said by its band (0 FOLLOWERS · FLAKES), never a count under zero */   /* JOBS 2 __CLOUT_IS_FOLLOWERS__: his company's followers on its own page, the way a profile says them */
+      h += goalHtml(GV);   /* JOBS 6 __OUR_GOAL__ (rule 493(c)): the company's next goal under its name, or the few to pick from */
       for (var i = posts.length - 1; i >= 0; i--) { var p = posts[i], qd = questOf(p, cw);   /* rule 376: a post about a job he holds is a button */
         h += '<div class="po' + (p.kind === 'mine' ? ' mine' : '') + (p.re ? ' re' : '') + (qd ? ' qp' + (H.going && H.going.id === qd ? ' going' : '') : '') + '"'
           + (qd ? ' role="button" tabindex="0" data-quest="' + esc(qd) + '" aria-label="' + esc(p.txt) + ': tap to go there"' : '') + '><span class="w">' + esc(p.who) + (p.re ? ' <i>replying</i>' : '') + '</span><span class="t">' + esc(p.txt) + '</span></div>'; }
@@ -1379,6 +1387,7 @@
       [].forEach.call(pb.querySelectorAll('.kf button'), function (b) { b.addEventListener('click', function () { H.feedKind = H.feedKind === b.dataset.kind ? null : b.dataset.kind; H.feedSig = null; pagePaint(true); }); });
       [].forEach.call(pb.querySelectorAll('.po.qp'), function (q) { var go = function () { questGo(q.dataset.quest, 'feed', q); };
         q.addEventListener('click', go); q.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } }); });
+      goalWire(pb, cw);   /* JOBS 6 __OUR_GOAL__ */
     } else if (H.page === 'home') {   /* __HOME_BASE__ */
       var hm = cw && cw.BohemiaHomeMap, hs = hm ? hm.state() : null, hsig = JSON.stringify([hs && hs.planted, hs && hs.name, hs && hs.bill, hs && hs.waiting && hs.waiting.length, hs && hs.residents.length, hs && hs.standing]);
       if (!fresh && hsig === H.homeSig2) return; H.homeSig2 = hsig;
@@ -1388,6 +1397,29 @@
       pb.innerHTML = relationsHtml(L);
     }   /* the speeds page a hold used to open is the slider now (__HOLD_PLAY_SLIDE_THE_SPEED__, above) */
   }
+  /* ==== __OUR_GOAL__ (JOBS 6 12/5/26, VAMILY rule 493(c): 'the company's next goal on the phone (Battle Brothers' ambitions; a face
+     says it, never a pop-up)'). Under the company's name on FEED: the goal it holds and how far ('OUR GOAL · A TOWN ON OUR SIDE · 45 OF
+     70', LET IT GO asks once), or when it holds none and a list is up, the few to pick from (Battle Brothers' ambition screen); a tap
+     makes it the company's and his best man says it on the map (slices/bohemia_company_goals.js, the rules engine/bohemia_ambitions.js,
+     the words records/target/bb/ambitions.json, draft). Nothing here when there is no goal and no list. ==== */
+  function goalHtml(GV) {
+    if (!GV) return ''; var W = GV.words || {};
+    if (GV.held) { var g = GV.held, sure = H.goalSure && Date.now() - H.goalSure < 3000;
+      return '<div class="gol held" data-goal="' + esc(g.id) + '"><span class="gl">' + esc(W.phone_held || 'OUR GOAL') + '</span><span class="gg">' + esc(g.goal) + '<span class="gn">' + esc(g.have) + ' OF ' + esc(g.need) + '</span></span>'
+        + '<button type="button" class="gdrop" aria-label="let the goal go">' + esc(sure ? (W.phone_drop_sure || 'SURE? TAP AGAIN') : (W.phone_drop || 'LET IT GO')) + '</button></div>'; }
+    if (!GV.offer || !GV.offer.length) return '';
+    return '<div class="gol ask"><span class="gl">' + esc(W.phone_ask || 'WHAT DO WE GO AFTER?') + '</span>' + GV.offer.map(function (o) {
+      return '<button type="button" class="gpick" data-goal="' + esc(o.id) + '" aria-label="' + esc(o.goal) + ': make it our goal"><span class="gg">' + esc(o.goal) + '<span class="gn">' + esc(o.have) + ' OF ' + esc(o.need) + '</span></span></button>'; }).join('') + '</div>';
+  }
+  function goalWire(pb, cw) {
+    var G = cw && cw.BohemiaCompanyGoals; if (!G) return;
+    [].forEach.call(pb.querySelectorAll('.gol .gpick'), function (b) { b.addEventListener('click', function () { try { G.pick(b.dataset.goal); } catch (e) {} H.feedSig = null; pagePaint(true); }); });
+    var d = pb.querySelector('.gol .gdrop'); if (d) d.addEventListener('click', function () {
+      if (H.goalSure && Date.now() - H.goalSure < 3000) { H.goalSure = 0; try { G.drop(); } catch (e) {} }   /* asked once, like DROP a job */
+      else { H.goalSure = Date.now(); setTimeout(function () { H.feedSig = null; pagePaint(true); }, 3100); }
+      H.feedSig = null; pagePaint(true); });
+  }
+  /* ==== /__OUR_GOAL__ ==== */
   /* ==== __HOME_BASE__ (HOME BASE 11/8/26, rule 437(b), ask lines 356, 522): YOUR PLACE on the phone. AMENDED HOME BASE 6 11/27 (rule
      492(a), plan C: the whole flow lived here, in 8 px letters with 18 px buttons): the flow is on the map's glass now, said by a face
      (slices/bohemia_your_place.js); this page is THE RECORD only. Unplanted: no place yet, and what waits for one. Planted: its name, the

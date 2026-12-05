@@ -7935,8 +7935,6 @@ GATES = [
     # TOLD_DEAD in gate_registry_gate.js, named to their lane, not run. Red rows stay red; their lane is told.
     ('A MERGE DID NOT DELETE A SYSTEM', ['node', 'gates/a_merge_did_not_delete_a_system_gate.js'],
      'PEOPLE gate, registered by PLUMBER 10/18 [the orphan gates] (it was never in this table). BOHEMIA -- A MERGE DID NOT QUIETLY DELETE A LIVE SYSTEM (9/27/26, PEOPLE lane)  THIS GATE EXISTS BECAUSE I CAUSED THE DEFECT IT CHECKS FOR. RED AT REGISTRATION, named to PEOPLE, never edited to pass: its [control] leg replays 4f1611e4 against 74aee15c and a shallow clone (every cloud session) has neither; 7/1', False),
-    ('AMBITIONS', ['node', 'gates/ambitions_gate.js'],
-     'PEOPLE gate, registered by PLUMBER 10/18 [the orphan gates] (it was never in this table). VAMILY [ambitions], row A-GOAL-THE-COMPANY-SETS-ITSELF, rule 48. Battle Brothers: "chosen goals with renown rewards, a light spine." Ours:. green at registration, 22 s', True),
     ('BARBER', ['node', 'gates/barber_gate.js'],
      "CHARACTER gate, registered by PLUMBER 10/18 [the orphan gates] (it was never in this table). Paolo 9/27: customization at the barber in the settlement. The coordinator's row (9/29, rule 41): a building you tap; the face maker and the haircut b. green at registration, 0 s", False),
     ('BODY SCALE', ['node', 'gates/body_scale_gate.js'],
@@ -10404,6 +10402,18 @@ GATES = [
      "H4 the town screen; P1 on his phone, the demo and the alpha: a new company at a big house hears 'come back when people know your name' from the keeper, "
      "a town serves him, at PROFESSIONALS the big house is open one job at a time; P2 nothing threw "
      "(records/BOHEMIA_JOBS_FOUR_RENOWN_AT_BATTLE_BROTHERS_PACE_12_4_26.md). About 3 min", True),
+    ('THE COMPANY\'S NEXT GOAL', ['node', 'gates/the_companys_next_goal_gate.js'],
+     "JOBS 6 gate, 12/5 (VAMILY rule 493(c): 'the company's next goal on the phone (Battle Brothers' ambitions; a face says it, never a pop-up)'; rule 499(h)). "
+     "G1 the table (records/target/bb/ambitions.json): each row a Battle Brothers ambition whose page is in the wiki dump, paying what it pays; G2 the rules in node "
+     "(engine/bohemia_ambitions.js): the first list Battle Brothers' first screen, passed unpaid, kept +100 once, dropped not on the next list, Make Nobles Aware after two kept "
+     "and 800; P1 planted; G3 the files; G4 on his phone, the demo upright with real taps: day 2 his best man asks, the phone lists, a tap picks, a place put down keeps it, "
+     "+100 FOLLOWERS. GOAL_FILES=1 the node legs, GOAL_SHOT=dir the pictures (records/BOHEMIA_JOBS_SIX_THE_COMPANYS_NEXT_GOAL_12_5_26.md). About 2 min", True),
+    ('ONE TRUE COUNT', ['node', 'gates/one_true_count_gate.js'],
+     "JOBS 5 gate, 12/4 (EYES 4 ask row 865: the dog hunt counted three ways), registered by JOBS 6 12/5 (it was never in this table): the client's words, "
+     "the packs on the ground, the card and the map's line say one count (records/BOHEMIA_JOBS_FIVE_ONE_TRUE_COUNT_AND_THE_NAME_GOES_BOTH_WAYS_12_4_26.md). About 2 min", True),
+    ('THE NAME GOES BOTH WAYS', ['node', 'gates/the_name_goes_both_ways_gate.js'],
+     "JOBS 5 gate, 12/4 (EYES 4 ask row 832: Battle Brothers' renown under zero, FLAKES / A JOKE / RATS, the minstrel on every change), registered by JOBS 6 12/5 "
+     "(it was never in this table). About 2 min", True),
     ('THE TIME OF NIGHT', ['node', 'gates/the_time_of_night_gate.js'],
      "WORLD 19 gate, 11/30 (WORLD 17's NEXT: 'lit at dusk, most houses dark past one in the morning, the gangs' blocks and the Strip on all night, the fires last "
      "longest'; rules 485(a), 482(b), 480(c), 495). The map's one lights picture keeps the hour, edited in place a budget a frame (no repaint, no second layer). "
