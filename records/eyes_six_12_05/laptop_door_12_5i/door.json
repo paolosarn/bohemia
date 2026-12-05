@@ -1,0 +1,142 @@
+[
+ {
+  "line": "home",
+  "net": {
+   "down": 10000,
+   "up": 2000,
+   "rtt": 60
+  },
+  "run": 1,
+  "title_s": 2.8,
+  "ready_s": 24,
+  "mb_before_title": 1.19,
+  "mb_before_ready": 9.35,
+  "mb_all": 9.35,
+  "files_before_ready": 414,
+  "files_all": 414,
+  "biggest": [
+   {
+    "url": "/slices/BOHEMIA_CITY_TILES_01.js",
+    "kb": 1143,
+    "endMs": 4683
+   },
+   {
+    "url": "/slices/BOHEMIA_CITY_WORLD.html",
+    "kb": 1040,
+    "endMs": 8365
+   },
+   {
+    "url": "/slices/rig_mix_packed/BOHEMIA_RIG_CAST.png",
+    "kb": 962,
+    "endMs": 11189
+   },
+   {
+    "url": "/slices/BOHEMIA_DEMO.html",
+    "kb": 847,
+    "endMs": 2396
+   },
+   {
+    "url": "/slices/wear/wear.webp",
+    "kb": 536,
+    "endMs": 12651
+   },
+   {
+    "url": "/slices/rig_mix_packed/BOHEMIA_RIG_PEOPLE.png",
+    "kb": 473,
+    "endMs": 10472
+   },
+   {
+    "url": "/slices/BOHEMIA_CITY_TILEFORMS.js",
+    "kb": 444,
+    "endMs": 4654
+   },
+   {
+    "url": "/slices/BOHEMIA_CITY_PROPS.js",
+    "kb": 264,
+    "endMs": 4643
+   },
+   {
+    "url": "/slices/BOHEMIA_RIG_YOU.png",
+    "kb": 235,
+    "endMs": 8497
+   },
+   {
+    "url": "/slices/wear/wear_face.webp",
+    "kb": 224,
+    "endMs": 12395
+   }
+  ],
+  "twice": [],
+  "errs": 0
+ },
+ {
+  "line": "home",
+  "net": {
+   "down": 10000,
+   "up": 2000,
+   "rtt": 60
+  },
+  "run": 2,
+  "title_s": 1.4,
+  "ready_s": 15.8,
+  "mb_before_title": 1.19,
+  "mb_before_ready": 9.09,
+  "mb_all": 9.86,
+  "files_before_ready": 390,
+  "files_all": 416,
+  "biggest": [
+   {
+    "url": "/slices/BOHEMIA_CITY_TILES_01.js",
+    "kb": 1143,
+    "endMs": 2341
+   },
+   {
+    "url": "/slices/BOHEMIA_CITY_WORLD.html",
+    "kb": 1040,
+    "endMs": 6369
+   },
+   {
+    "url": "/slices/rig_mix_packed/BOHEMIA_RIG_CAST.png",
+    "kb": 962,
+    "endMs": 9170
+   },
+   {
+    "url": "/slices/BOHEMIA_DEMO.html",
+    "kb": 847,
+    "endMs": 1073
+   },
+   {
+    "url": "/slices/wear/wear.webp",
+    "kb": 536,
+    "endMs": 11898
+   },
+   {
+    "url": "/slices/rig_mix_packed/BOHEMIA_RIG_PEOPLE.png",
+    "kb": 473,
+    "endMs": 8383
+   },
+   {
+    "url": "/slices/BOHEMIA_CITY_TILEFORMS.js",
+    "kb": 444,
+    "endMs": 2301
+   },
+   {
+    "url": "/slices/BOHEMIA_CITY_PROPS.js",
+    "kb": 264,
+    "endMs": 2294
+   },
+   {
+    "url": "/slices/BOHEMIA_RIG_YOU.png",
+    "kb": 235,
+    "endMs": 6259
+   },
+   {
+    "url": "/slices/wear/wear_face.webp",
+    "kb": 224,
+    "endMs": 11641
+   }
+  ],
+  "twice": [],
+  "errs": 0
+ }
+]

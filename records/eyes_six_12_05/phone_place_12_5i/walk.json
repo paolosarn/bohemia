@@ -1,0 +1,503 @@
+{
+ "side": false,
+ "cpu": 4,
+ "plots": [
+  {
+   "n": 1,
+   "x": 18,
+   "y": 428
+  },
+  {
+   "n": 2,
+   "x": 128,
+   "y": 441
+  },
+  {
+   "n": 3,
+   "x": 262,
+   "y": 441
+  },
+  {
+   "n": 4,
+   "x": 372,
+   "y": 428
+  },
+  {
+   "n": 5,
+   "x": 65,
+   "y": 358
+  },
+  {
+   "n": 6,
+   "x": 149,
+   "y": 359
+  },
+  {
+   "n": 7,
+   "x": 241,
+   "y": 359
+  },
+  {
+   "n": 8,
+   "x": 325,
+   "y": 358
+  },
+  {
+   "n": 9,
+   "x": 96,
+   "y": 319
+  },
+  {
+   "n": 10,
+   "x": 161,
+   "y": 317
+  },
+  {
+   "n": 11,
+   "x": 229,
+   "y": 317
+  },
+  {
+   "n": 12,
+   "x": 294,
+   "y": 319
+  }
+ ],
+ "pick": {
+  "n": 6,
+  "x": 149,
+  "y": 359
+ },
+ "steps": [
+  {
+   "name": "the first town",
+   "tapped": null,
+   "answered": true,
+   "secs": 1.7,
+   "frames": {
+    "fps": 55.7,
+    "worst": 50,
+    "over50": 0,
+    "longest": [
+     0,
+     ""
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "2D22D 57x11",
+    "@nightcountwelcome to Anarch 102x46",
+    "PLAY2x 50x50",
+    "HEAL 50x50",
+    "LEAVE 102x26",
+    "CREW 26x28",
+    "RELATIONS 26x28",
+    "SETTINGS 26x28",
+    "× 44x44"
+   ],
+   "pic": "01_the first town.png"
+  },
+  {
+   "name": "LEAVE the town",
+   "tapped": "LEAVE (32x8 in BOHEMIA_DEMO.html)",
+   "answered": true,
+   "secs": 1.9,
+   "frames": {
+    "fps": 42.3,
+    "worst": 250,
+    "over50": 4,
+    "longest": [
+     238,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "@nightshiftDay one for the N 102x46",
+    "PLAY2x 50x50",
+    "HEAL 50x50",
+    "CREW 26x28",
+    "RELATIONS 26x28",
+    "SETTINGS 26x28"
+   ],
+   "pic": "02_LEAVE the town.png"
+  },
+  {
+   "name": "day 2 on the map: does a face say the next thing?",
+   "tapped": null,
+   "answered": true,
+   "secs": 2.6,
+   "frames": {
+    "fps": 32.3,
+    "worst": 300,
+    "over50": 7,
+    "longest": [
+     316,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "said": [
+    "We need a place of our own."
+   ],
+   "buttons": [
+    "@bud_searchlightthe emergenc 102x46",
+    "PLAY2x 50x50",
+    "HEAL 50x50",
+    "CREW 26x28",
+    "RELATIONS 26x28",
+    "SETTINGS 26x28",
+    "LOOK FOR GROUND 125x52",
+    "LATER 79x52"
+   ],
+   "pic": "03_day 2 on the map: does a face say the next thing?.png"
+  },
+  {
+   "name": "LOOK FOR GROUND",
+   "tapped": "LOOK FOR GROUND (125x52 in BOHEMIA_CITY_WORLD.html)",
+   "answered": true,
+   "secs": 2.3,
+   "frames": {
+    "fps": 39.4,
+    "worst": 150,
+    "over50": 6,
+    "longest": [
+     155,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "said": [
+    "This is the road. Go east."
+   ],
+   "buttons": [
+    "@bud_searchlightthe emergenc 102x46",
+    "PLAY2x 50x50",
+    "HEAL 50x50",
+    "CREW 26x28",
+    "RELATIONS 26x28",
+    "SETTINGS 26x28",
+    "WALK THERE 125x52",
+    "CLOSE 79x52"
+   ],
+   "pic": "04_LOOK FOR GROUND.png"
+  },
+  {
+   "name": "WALK THERE (1)",
+   "tapped": "WALK THERE (125x52 in BOHEMIA_CITY_WORLD.html)",
+   "answered": true,
+   "secs": 9.3,
+   "frames": {
+    "fps": 45,
+    "worst": 150,
+    "over50": 22,
+    "longest": [
+     141,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "said": [
+    "This is it. Plant it."
+   ],
+   "buttons": [
+    "@coachdre_ntown27lost dog. b 102x46",
+    "PLAY2x 50x50",
+    "HEAL 50x50",
+    "CREW 26x28",
+    "RELATIONS 26x28",
+    "SETTINGS 26x28",
+    "PLANT HERE 125x52",
+    "CLOSE 79x52"
+   ],
+   "pic": "05_WALK THERE (1).png"
+  },
+  {
+   "name": "PLANT HERE",
+   "tapped": "PLANT HERE (125x52 in BOHEMIA_CITY_WORLD.html)",
+   "answered": true,
+   "secs": 1.6,
+   "frames": {
+    "fps": 58.2,
+    "worst": 33,
+    "over50": 0,
+    "longest": [
+     0,
+     ""
+    ]
+   },
+   "said": [
+    "Are you sure? This is permanent."
+   ],
+   "buttons": [
+    "@coachdre_ntown27lost dog. b 102x46",
+    "PLAY2x 50x50",
+    "HEAL 50x50",
+    "CREW 26x28",
+    "RELATIONS 26x28",
+    "SETTINGS 26x28",
+    "PLANT HERE 105x52",
+    "NOT YET 99x52"
+   ],
+   "pic": "06_PLANT HERE.png"
+  },
+  {
+   "name": "PLANT HERE (are you sure)",
+   "tapped": "PLANT HERE (105x52 in BOHEMIA_CITY_WORLD.html)",
+   "answered": true,
+   "secs": 2.8,
+   "frames": {
+    "fps": 35.1,
+    "worst": 517,
+    "over50": 3,
+    "longest": [
+     506,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "said": [
+    "Ours now. Go in and build."
+   ],
+   "buttons": [
+    "@coachdre_ntown27lost dog. b 102x46",
+    "PLAY2x 50x50",
+    "HEAL 50x50",
+    "YOUR PLACE 102x26",
+    "CREW 26x28",
+    "RELATIONS 26x28",
+    "SETTINGS 26x28",
+    "GO IN 212x48"
+   ],
+   "pic": "07_PLANT HERE (are you sure).png"
+  },
+  {
+   "name": "GO IN",
+   "tapped": "GO IN (212x48 in BOHEMIA_CITY_WORLD.html)",
+   "answered": true,
+   "secs": 3.4,
+   "frames": {
+    "fps": 36.3,
+    "worst": 383,
+    "over50": 8,
+    "longest": [
+     257,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "said": [
+    "Tap an empty lot to build."
+   ],
+   "buttons": [
+    "@dixie_pantrydire wolves on  102x46",
+    "PLAY2x 50x50",
+    "HEAL 50x50",
+    "LEAVE 102x26",
+    "CREW 26x28",
+    "RELATIONS 26x28",
+    "SETTINGS 26x28",
+    "× 44x44"
+   ],
+   "pic": "08_GO IN.png"
+  },
+  {
+   "name": "inside, standing (the arrival card gone?)",
+   "tapped": null,
+   "answered": true,
+   "secs": 1.4,
+   "frames": {
+    "fps": 58.8,
+    "worst": 17,
+    "over50": 0,
+    "longest": [
+     0,
+     ""
+    ]
+   },
+   "said": [
+    "Tap an empty lot to build."
+   ],
+   "buttons": [
+    "@ValleyPowerAlertService has 102x46",
+    "PLAY2x 50x50",
+    "HEAL 50x50",
+    "LEAVE 102x26",
+    "CREW 26x28",
+    "RELATIONS 26x28",
+    "SETTINGS 26x28",
+    "× 44x44"
+   ],
+   "pic": "09_inside, standing (the arrival card gone?).png"
+  },
+  {
+   "name": "tap plot 6",
+   "answered": true,
+   "secs": 1.8,
+   "frames": {
+    "fps": 57.6,
+    "worst": 50,
+    "over50": 0,
+    "longest": [
+     0,
+     ""
+    ]
+   },
+   "buttons": [
+    "× 44x44",
+    "GARDEN BED1 BATTERY 1 TAPE+1 183x44",
+    "WATER TANK1 BATTERY 2 TAPE+1 183x44",
+    "WALL1 BATTERY 2 TAPEKEEPS TH 183x44",
+    "MORE11 MORE 183x44"
+   ],
+   "desk": "× YOU Food, water, a wall. Start there. GARDEN BED 1 BATTERY 1 TAPE + 1 FOOD /DAY WATER TANK 1 BATTERY 2 TAPE + 1 FOOD /DAY WALL 1 BATTERY 2 TAPE KEEPS THE HOGS OUT MORE 11 MORE",
+   "pic": "10_tap plot 6.png"
+  },
+  {
+   "name": "WATER TANK on plot 6",
+   "landed": {
+    "key": "h0",
+    "id": "tank",
+    "lot": 6,
+    "at": 6
+   },
+   "frames": {
+    "fps": 56.5,
+    "worst": 50,
+    "over50": 0,
+    "longest": [
+     0,
+     ""
+    ]
+   },
+   "said": [
+    "It goes up tonight."
+   ],
+   "buttons": [
+    "@lagos_gen_boymy uncle in ho 102x46",
+    "PLAY2x 50x50",
+    "HEAL 50x50",
+    "LEAVE 102x26",
+    "CREW 26x28",
+    "RELATIONS 26x28",
+    "SETTINGS 26x28",
+    "× 44x44"
+   ],
+   "pic": "11_bought the water tank.png"
+  },
+  {
+   "name": "the desk shut: what the footage shows",
+   "tapped": null,
+   "answered": true,
+   "secs": 1.4,
+   "frames": {
+    "fps": 58.8,
+    "worst": 17,
+    "over50": 0,
+    "longest": [
+     0,
+     ""
+    ]
+   },
+   "said": [
+    "It goes up tonight."
+   ],
+   "buttons": [
+    "@lagos_gen_boymy uncle in ho 102x46",
+    "PLAY2x 50x50",
+    "HEAL 50x50",
+    "LEAVE 102x26",
+    "CREW 26x28",
+    "RELATIONS 26x28",
+    "SETTINGS 26x28",
+    "× 44x44"
+   ],
+   "pic": "12_the desk shut: what the footage shows.png",
+   "footage": {
+    "slots": [
+     "6=tank~"
+    ],
+    "going": [
+     6
+    ]
+   }
+  },
+  {
+   "name": "LEAVE his place",
+   "tapped": "LEAVE (32x8 in BOHEMIA_DEMO.html)",
+   "answered": true,
+   "secs": 2,
+   "frames": {
+    "fps": 33.4,
+    "worst": 150,
+    "over50": 7,
+    "longest": [
+     121,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "said": [
+    "Oye. Posts on the phone are work. Touch one, it lights up."
+   ],
+   "buttons": [
+    "@bud_searchlightthe emergenc 102x46",
+    "PLAY2x 50x50",
+    "HEAL 50x50",
+    "YOUR PLACE 102x26",
+    "CREW 26x28",
+    "RELATIONS 26x28",
+    "SETTINGS 26x28"
+   ],
+   "pic": "13_LEAVE his place.png"
+  },
+  {
+   "name": "walked away (a tap on the map)",
+   "moved": true,
+   "secs": 8.8,
+   "where": {
+    "x": 42,
+    "y": -5,
+    "open": false,
+    "name": null
+   },
+   "frames": {
+    "fps": 24.6,
+    "worst": 150,
+    "over50": 49,
+    "longest": [
+     69,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "@bud_searchlightthe emergenc 102x46",
+    "PLAY2x 50x50",
+    "HEAL 50x50",
+    "YOUR PLACE 102x26",
+    "CREW 26x28",
+    "RELATIONS 26x28",
+    "SETTINGS 26x28",
+    "YOUR PLACE 158x48"
+   ],
+   "pic": "14_walked away.png"
+  },
+  {
+   "name": "the way back: YOUR PLACE on the glass?",
+   "tapped": "YOUR PLACE (63x8 in BOHEMIA_DEMO.html)",
+   "answered": false,
+   "secs": 151.9,
+   "frames": {
+    "fps": 58.2,
+    "worst": 183,
+    "over50": 14,
+    "longest": [
+     182,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "‹YOUR PLACE 108x22",
+    "YOUR PLACE 158x48"
+   ],
+   "pic": "15_the way back: YOUR PLACE on the glass?.png"
+  }
+ ],
+ "errs": []
+}

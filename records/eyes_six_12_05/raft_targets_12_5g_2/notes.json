@@ -1,0 +1,154 @@
+{
+ "part": "raft",
+ "laptop": false,
+ "door": {
+  "title": 9.578,
+  "front": 16.479,
+  "firstTown": 34.106
+ },
+ "ears": [
+  {
+   "at": "the first town",
+   "alive": 44,
+   "aliveMB": 108.3,
+   "pages": [
+    {
+     "page": "BOHEMIA_DEMO.html",
+     "decodedEver": 165,
+     "alive": 44,
+     "aliveMB": 108.3,
+     "made": 138,
+     "top": [
+      [
+       "squiggle_more.mp3",
+       1,
+       38.7,
+       230
+      ],
+      [
+       "squiggle.mp3",
+       1,
+       21.1,
+       126
+      ],
+      [
+       "lands.mp3",
+       1,
+       17.6,
+       104
+      ],
+      [
+       "made",
+       29,
+       9,
+       67
+      ],
+      [
+       "punch.mp3",
+       1,
+       8.1,
+       48
+      ],
+      [
+       "bed_day.mp3",
+       1,
+       3.9,
+       23
+      ],
+      [
+       "feed_f.mp3",
+       1,
+       1.7,
+       10
+      ],
+      [
+       "guns_pistol_yours_a.mp3",
+       1,
+       1.1,
+       6
+      ],
+      [
+       "guns_rifle_yours_a.mp3",
+       1,
+       1.1,
+       6
+      ],
+      [
+       "guns_shotgun_yours_a.mp3",
+       1,
+       1.1,
+       6
+      ],
+      [
+       "guns_pistol_theirs_a.mp3",
+       1,
+       1.1,
+       6
+      ],
+      [
+       "guns_shotgun_theirs_a.mp3",
+       1,
+       1.1,
+       6
+      ]
+     ],
+     "mediaEls": [],
+     "mediaPlayed": []
+    }
+   ]
+  }
+ ],
+ "raft": {
+  "flow": {
+   "day": 2
+  },
+  "hits": [
+   {
+    "x": 211.57142857142853,
+    "y": 311.2142857142857,
+    "w": 81,
+    "h": 67
+   },
+   {
+    "x": 260.04761904761904,
+    "y": 322,
+    "w": 24,
+    "h": 11
+   }
+  ],
+  "taps": [
+   {
+    "i": 0,
+    "at": [
+     260,
+     322
+    ],
+    "box": [
+     24,
+     11
+    ],
+    "what": {
+     "card": null,
+     "town": null,
+     "tap": null
+    }
+   },
+   {
+    "i": 1,
+    "at": [
+     212,
+     311
+    ],
+    "box": [
+     81,
+     67
+    ],
+    "what": {
+     "card": null,
+     "town": null,
+     "tap": null
+    }
+   }
+  ]
+ }
+}

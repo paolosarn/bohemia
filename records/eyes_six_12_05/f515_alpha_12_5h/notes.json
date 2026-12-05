@@ -1,0 +1,1128 @@
+{
+ "part": "fight",
+ "laptop": false,
+ "door": {
+  "front": 30.93,
+  "voteTab": "RUN",
+  "firstTown": 65.363
+ },
+ "ears": [
+  {
+   "at": "the first town",
+   "alive": 28,
+   "aliveMB": 78.4,
+   "pages": [
+    {
+     "page": "BOHEMIA_ALPHA_0_9.html",
+     "decodedEver": 122,
+     "alive": 28,
+     "aliveMB": 78.4,
+     "made": 96,
+     "top": [
+      [
+       "squiggle_more.mp3",
+       1,
+       19.4,
+       230
+      ],
+      [
+       "lands.mp3",
+       1,
+       17.6,
+       104
+      ],
+      [
+       "made",
+       23,
+       17.1,
+       67
+      ],
+      [
+       "punch.mp3",
+       1,
+       12.1,
+       72
+      ],
+      [
+       "squiggle.mp3",
+       1,
+       10.6,
+       126
+      ],
+      [
+       "feed_a.mp3",
+       1,
+       1.7,
+       10
+      ]
+     ],
+     "mediaEls": [],
+     "mediaPlayed": []
+    }
+   ]
+  },
+  {
+   "at": "after the fight",
+   "alive": 47,
+   "aliveMB": 110.1,
+   "pages": [
+    {
+     "page": "BOHEMIA_ALPHA_0_9.html",
+     "decodedEver": 135,
+     "alive": 34,
+     "aliveMB": 105,
+     "made": 102,
+     "top": [
+      [
+       "made",
+       27,
+       39.1,
+       114
+      ],
+      [
+       "squiggle_more.mp3",
+       1,
+       19.4,
+       230
+      ],
+      [
+       "lands.mp3",
+       1,
+       17.6,
+       104
+      ],
+      [
+       "punch.mp3",
+       1,
+       12.1,
+       72
+      ],
+      [
+       "squiggle.mp3",
+       1,
+       10.6,
+       126
+      ],
+      [
+       "bed_day.mp3",
+       1,
+       3.9,
+       23
+      ],
+      [
+       "feed_a.mp3",
+       1,
+       1.7,
+       10
+      ],
+      [
+       "steps_asphalt.mp3",
+       1,
+       0.7,
+       4
+      ]
+     ],
+     "mediaEls": [],
+     "mediaPlayed": []
+    },
+    {
+     "page": "BOHEMIA_SETTLEMENT_SCREEN.html",
+     "decodedEver": 13,
+     "alive": 13,
+     "aliveMB": 5.1,
+     "made": 0,
+     "top": [
+      [
+       "bed_day.mp3",
+       1,
+       3.9,
+       23
+      ],
+      [
+       "fire.mp3",
+       1,
+       0.4,
+       2
+      ],
+      [
+       "board_nail.mp3",
+       1,
+       0.2,
+       1
+      ],
+      [
+       "crate_a.mp3",
+       1,
+       0.2,
+       1
+      ],
+      [
+       "pot_a.mp3",
+       1,
+       0.1,
+       1
+      ],
+      [
+       "broom_b.mp3",
+       1,
+       0.1,
+       0
+      ],
+      [
+       "crate_b.mp3",
+       1,
+       0.1,
+       0
+      ],
+      [
+       "broom_a.mp3",
+       1,
+       0.1,
+       0
+      ],
+      [
+       "pot_b.mp3",
+       1,
+       0.1,
+       0
+      ],
+      [
+       "boot_a.mp3",
+       1,
+       0,
+       0
+      ],
+      [
+       "boot_b.mp3",
+       1,
+       0,
+       0
+      ],
+      [
+       "hammer_a.mp3",
+       1,
+       0,
+       0
+      ]
+     ],
+     "mediaEls": [],
+     "mediaPlayed": []
+    }
+   ]
+  }
+ ],
+ "camAtBell": {
+  "glass": [
+   390,
+   844
+  ],
+  "phone": [
+   256,
+   558,
+   124,
+   276
+  ],
+  "you": 3,
+  "them": 4,
+  "staff": 0,
+  "youOn": 3,
+  "themOn": 4,
+  "staffOn": 0,
+  "theirSide": "right",
+  "roomBehindThem": 32,
+  "roomBehindYou": 32,
+  "staffX": [],
+  "youX": [
+   32,
+   55
+  ],
+  "themX": [
+   335,
+   358
+  ]
+ },
+ "staffAtBell": [],
+ "firstTurn": {
+  "id": "c2",
+  "name": "RAUL",
+  "ap": 9,
+  "x": 5,
+  "y": 8,
+  "round": 1
+ },
+ "camAtFirstTurn": {
+  "glass": [
+   390,
+   844
+  ],
+  "phone": [
+   256,
+   558,
+   124,
+   276
+  ],
+  "you": 3,
+  "them": 4,
+  "staff": 0,
+  "youOn": 3,
+  "themOn": 4,
+  "staffOn": 0,
+  "theirSide": "right",
+  "roomBehindThem": 32,
+  "roomBehindYou": 32,
+  "staffX": [],
+  "youX": [
+   32,
+   55
+  ],
+  "themX": [
+   335,
+   358
+  ]
+ },
+ "squaresFirstTurn": {
+  "fight": [],
+  "phone": [
+   {
+    "t": "",
+    "title": null,
+    "aria": "raul sheet",
+    "c": null
+   },
+   {
+    "t": "END TURN",
+    "title": null,
+    "aria": "end turn",
+    "c": "go"
+   },
+   {
+    "t": "",
+    "title": null,
+    "aria": "wait",
+    "c": "wait"
+   },
+   {
+    "t": "",
+    "title": null,
+    "aria": "retreat",
+    "c": "flee"
+   },
+   {
+    "t": "",
+    "title": null,
+    "aria": "auto",
+    "c": "auto"
+   },
+   {
+    "t": "1x",
+    "title": null,
+    "aria": "the fight's speed",
+    "c": "speed"
+   },
+   {
+    "t": "RELOAD",
+    "title": "RELOAD",
+    "aria": "reload",
+    "c": null
+   },
+   {
+    "t": "STRIKE",
+    "title": "STRIKE",
+    "aria": "strike",
+    "c": null
+   },
+   {
+    "t": "CREW",
+    "title": null,
+    "aria": "crew",
+    "c": null
+   },
+   {
+    "t": "SETTINGS",
+    "title": null,
+    "aria": "settings",
+    "c": null
+   }
+  ]
+ },
+ "keysOnGlass": {
+  "wait": true,
+  "endTurn": true,
+  "endRound": false,
+  "phone": [
+   " raul sheet  ",
+   "END TURN end turn  go",
+   " wait  wait",
+   " retreat  flee",
+   " auto  auto",
+   "1x the fight's speed  speed",
+   "RELOAD reload RELOAD ",
+   "STRIKE strike STRIKE ",
+   "CREW crew  ",
+   "SETTINGS settings  "
+  ],
+  "fight": []
+ },
+ "longClick": {
+  "far": {
+   "tile": {
+    "x": 10,
+    "y": 7
+   },
+   "me": [
+    5,
+    8
+   ],
+   "foe": [
+    11,
+    7
+   ],
+   "ap": 9,
+   "px": 299.6927414422596,
+   "py": 274.443649572808,
+   "farWalk": {
+    "n": 4,
+    "len": 5,
+    "stop": {
+     "x": 9,
+     "y": 8
+    },
+    "cost": 8
+   },
+   "onGlass": true
+  },
+  "before": {
+   "id": "c2",
+   "name": "RAUL",
+   "side": "you",
+   "ap": 9,
+   "x": 5,
+   "y": 8,
+   "round": 1,
+   "say": ""
+  },
+  "afterOneTap": {
+   "id": "c2",
+   "name": "RAUL",
+   "side": "you",
+   "ap": 9,
+   "x": 5,
+   "y": 8,
+   "round": 1,
+   "say": "Orange stripes: their reach. Too far for one turn: RAUL walks 4 of the 5 tiles and stops at the mark. Leaves 1 AP: a shot costs 3."
+  },
+  "afterTwoTaps": {
+   "id": "c0",
+   "name": "YOU",
+   "side": "you",
+   "ap": 9,
+   "x": 5,
+   "y": 6,
+   "round": 1,
+   "say": ""
+  },
+  "after": {
+   "id": "c0",
+   "name": "YOU",
+   "side": "you",
+   "ap": 9,
+   "x": 5,
+   "y": 6,
+   "round": 1,
+   "say": ""
+  },
+  "him": {
+   "x": 9,
+   "y": 8,
+   "ap": 1
+  },
+  "read": "the turn passed",
+  "turnEnded": true,
+  "walked": true
+ },
+ "turns": [
+  {
+   "who": "YOU",
+   "fight": [],
+   "phone": [
+    " (you sheet)",
+    "END TURN (end turn)",
+    " (wait)",
+    " (retreat)",
+    " (auto)",
+    "1x (the fight's speed)",
+    "RELOAD (reload) [RELOAD]",
+    "STRIKE (strike) [STRIKE]",
+    "1 (first out the door) [FIRST OUT THE DOOR]",
+    "4 (shield wall) [SHIELD WALL]",
+    "CREW (crew)",
+    "SETTINGS (settings)"
+   ],
+   "shieldWall": [
+    {
+     "t": "4",
+     "title": "SHIELD WALL",
+     "aria": "shield wall",
+     "c": null
+    }
+   ]
+  },
+  {
+   "who": "DESI",
+   "fight": [],
+   "phone": [
+    " (thug sheet)",
+    "END TURN (end turn)",
+    " (wait)",
+    " (retreat)",
+    " (auto)",
+    "1x (the fight's speed)",
+    " (empty)",
+    " (empty)",
+    " (empty)",
+    " (empty)",
+    " (empty)",
+    " (empty)",
+    "CREW (crew)",
+    "SETTINGS (settings)"
+   ],
+   "shieldWall": []
+  },
+  {
+   "who": "RAUL",
+   "fight": [],
+   "phone": [
+    " (raul sheet)",
+    "END TURN (end turn)",
+    " (wait)",
+    " (retreat)",
+    " (auto)",
+    "1x (the fight's speed)",
+    "RELOAD (reload) [RELOAD]",
+    "STRIKE (strike) [STRIKE]",
+    "CREW (crew)",
+    "SETTINGS (settings)"
+   ],
+   "shieldWall": []
+  }
+ ],
+ "staffTrack": [
+  {
+   "s": 0,
+   "round": 2,
+   "staff": []
+  },
+  {
+   "s": 1,
+   "round": 2,
+   "staff": []
+  },
+  {
+   "s": 3,
+   "round": 2,
+   "staff": []
+  },
+  {
+   "s": 4,
+   "round": 2,
+   "staff": []
+  },
+  {
+   "s": 5,
+   "round": 2,
+   "staff": []
+  },
+  {
+   "s": 6,
+   "round": 3,
+   "staff": []
+  },
+  {
+   "s": 7,
+   "round": 3,
+   "staff": []
+  },
+  {
+   "s": 9,
+   "round": 3,
+   "staff": []
+  },
+  {
+   "s": 10,
+   "round": 3,
+   "staff": []
+  },
+  {
+   "s": 11,
+   "round": 3,
+   "staff": []
+  },
+  {
+   "s": 12,
+   "round": 3,
+   "staff": []
+  },
+  {
+   "s": 14,
+   "round": 4,
+   "staff": []
+  },
+  {
+   "s": 15,
+   "round": 4,
+   "staff": []
+  },
+  {
+   "s": 16,
+   "round": 4,
+   "staff": []
+  },
+  {
+   "s": 17,
+   "round": 4,
+   "staff": []
+  },
+  {
+   "s": 18,
+   "round": 5,
+   "staff": []
+  },
+  {
+   "s": 20,
+   "round": 5,
+   "staff": []
+  },
+  {
+   "s": 21,
+   "round": 5,
+   "staff": []
+  },
+  {
+   "s": 22,
+   "round": 5,
+   "staff": []
+  },
+  {
+   "s": 23,
+   "round": 6,
+   "staff": []
+  },
+  {
+   "s": 25,
+   "round": 6,
+   "staff": []
+  },
+  {
+   "s": 26,
+   "round": 6,
+   "staff": []
+  },
+  {
+   "s": 27,
+   "round": 7,
+   "staff": []
+  },
+  {
+   "s": 28,
+   "round": 7,
+   "staff": []
+  }
+ ],
+ "result": "won",
+ "books": {
+  "frames": 2417,
+  "kicks": 29,
+  "kickFrames": 101,
+  "kickMaxPx": 8.2,
+  "kickRunsMs": [
+   172,
+   212,
+   71,
+   176,
+   231,
+   81,
+   142,
+   179,
+   66,
+   188,
+   121,
+   158,
+   87,
+   155,
+   179,
+   85,
+   78,
+   84,
+   77,
+   170,
+   169,
+   176,
+   213,
+   131,
+   78,
+   80,
+   100,
+   127,
+   84
+  ],
+  "staffMoves": {},
+  "staffAtEnd": {},
+  "heardAll": 75,
+  "sentCount": {
+   "swing_air": 10,
+   "miss": 7,
+   "shot": 20,
+   "hit": 10,
+   "swap": 3,
+   "hurt": 8,
+   "vital": 2,
+   "mag_home": 3,
+   "kill": 4,
+   "body_land": 4,
+   "went_down": 1,
+   "block": 3
+  },
+  "deaths": [
+   {
+    "side": "them",
+    "weapon": "dagger",
+    "gun": true,
+    "blow": "piercing"
+   },
+   {
+    "side": "them",
+    "weapon": "dagger",
+    "gun": true,
+    "blow": "piercing"
+   },
+   {
+    "side": "them",
+    "weapon": "dagger",
+    "gun": true,
+    "blow": "piercing"
+   },
+   {
+    "side": "them",
+    "weapon": "dagger",
+    "gun": true,
+    "blow": "piercing"
+   }
+  ],
+  "logKinds": {
+   "round": 7,
+   "turn": 33,
+   "formation": 1,
+   "fight": 1,
+   "step": 32,
+   "end": 32,
+   "idle": 3,
+   "attack": 30,
+   "fat": 22,
+   "swap": 6,
+   "injury": 6,
+   "morale": 8,
+   "reload": 3,
+   "dry": 3,
+   "dead": 4,
+   "down": 1,
+   "over": 1
+  },
+  "onStaff": [],
+  "weapons": [
+   "you YOU: Dagger (dagger)",
+   "you DESI: Dagger (dagger)",
+   "you RAUL: Light Crossbow (crossbow)",
+   "them THUG: Bludgeon (mace)",
+   "them THUG: Reinforced Wooden Flail (flail)",
+   "them THUG: Wooden Stick (mace)",
+   "them THUG: Splitting Maul (axe)"
+  ]
+ },
+ "weight": {
+  "sfxEvents": 78,
+  "blowsAsked": 62,
+  "byKind": {
+   "swing_air": {
+    "n": 8,
+    "files": {
+     "punch:swing_club": 8,
+     "punch:miss_club": 2,
+     "squiggle.mp3@115.29": 1,
+     "squiggle.mp3@122.33": 1,
+     "squiggle.mp3@108.07": 1,
+     "squiggle.mp3@119.2": 1,
+     "squiggle.mp3@110.46": 1,
+     "squiggle.mp3@105.19": 1,
+     "squiggle.mp3@118.96": 1,
+     "squiggle.mp3@106.85": 1,
+     "squiggle.mp3@112.86": 1,
+     "squiggle.mp3@110.94": 1,
+     "squiggle.mp3@107.1": 1,
+     "squiggle.mp3@112.37": 1,
+     "made 3s": 14,
+     "punch:club_hit": 3,
+     "punch:grunt_man": 3,
+     "made 1.25s": 1,
+     "lands.mp3@1.66": 1
+    }
+   },
+   "miss blunt": {
+    "n": 2,
+    "files": {
+     "punch:miss_club": 2,
+     "squiggle.mp3@115.29": 1,
+     "squiggle.mp3@122.33": 1,
+     "squiggle.mp3@108.07": 1,
+     "squiggle.mp3@119.2": 1,
+     "squiggle.mp3@110.46": 1,
+     "squiggle.mp3@105.19": 1,
+     "squiggle.mp3@118.96": 1,
+     "squiggle.mp3@106.85": 1,
+     "squiggle.mp3@112.86": 1,
+     "squiggle.mp3@110.94": 1,
+     "squiggle.mp3@107.1": 1,
+     "squiggle.mp3@112.37": 1
+    }
+   },
+   "swing_air heavy": {
+    "n": 2,
+    "files": {
+     "punch:swing_big": 2,
+     "punch:miss_blade": 2
+    }
+   },
+   "miss cutting": {
+    "n": 2,
+    "files": {
+     "punch:miss_blade": 2
+    }
+   },
+   "shot": {
+    "n": 20,
+    "files": {
+     "made@3.79 6.25s": 3,
+     "punch:grunt_man": 8,
+     "lands.mp3@4.12": 3,
+     "lands.mp3@2.48": 2,
+     "squiggle.mp3@116.23": 1,
+     "squiggle.mp3@105.19": 1,
+     "squiggle.mp3@111.16": 1,
+     "squiggle.mp3@107.34": 2,
+     "squiggle.mp3@110.71": 1,
+     "squiggle.mp3@114.82": 2,
+     "squiggle.mp3@109": 2,
+     "squiggle.mp3@119.68": 1,
+     "squiggle.mp3@113.35": 1,
+     "squiggle.mp3@113.11": 1,
+     "made@5.04 6.25s": 5,
+     "lands.mp3@6.58": 2,
+     "lands.mp3@0.83": 3,
+     "made 3s": 15,
+     "made@2.54 6.25s": 2,
+     "lands.mp3@50.03": 1,
+     "made@1.29 6.25s": 6,
+     "lands.mp3@4.94": 2,
+     "lands.mp3@3.29": 1,
+     "squiggle_more.mp3@0.1": 1,
+     "squiggle_more.mp3@6.18": 1,
+     "squiggle_more.mp3@1.9": 3,
+     "squiggle_more.mp3@0.33": 1,
+     "squiggle_more.mp3@5.2": 1,
+     "squiggle_more.mp3@2.41": 2,
+     "squiggle_more.mp3@4.03": 1,
+     "squiggle_more.mp3@3.72": 1,
+     "squiggle_more.mp3@2.16": 1,
+     "squiggle_more.mp3@5.94": 1,
+     "punch:heavy_hit": 8,
+     "punch:groan_man": 3,
+     "lands.mp3@15.59": 1,
+     "lands.mp3@9.85": 1,
+     "lands.mp3@34.45": 1,
+     "made 0.02s": 1,
+     "lands.mp3@11.49": 1,
+     "made 0.01s": 1,
+     "lands.mp3@8.21": 1,
+     "lands.mp3@1.66": 3,
+     "lands.mp3@0.01": 5,
+     "made@0.04 6.25s": 2,
+     "made 1.25s": 1,
+     "squiggle.mp3@121.35": 1,
+     "squiggle.mp3@115.06": 3,
+     "squiggle.mp3@117.48": 1,
+     "squiggle.mp3@118.96": 2,
+     "squiggle.mp3@110.46": 1,
+     "squiggle.mp3@108.07": 1,
+     "squiggle.mp3@120.38": 1,
+     "squiggle.mp3@108.3": 1,
+     "squiggle.mp3@117.23": 1,
+     "squiggle.mp3@122.33": 1,
+     "made@40.06 113.61s": 1,
+     "lands.mp3@36.09": 1,
+     "lands.mp3@5.75": 2,
+     "squiggle.mp3@110.22": 1,
+     "squiggle.mp3@105.65": 2,
+     "squiggle.mp3@119.2": 2,
+     "squiggle.mp3@117.97": 2,
+     "squiggle.mp3@114.08": 1,
+     "squiggle.mp3@115.29": 2,
+     "squiggle.mp3@108.53": 2,
+     "squiggle.mp3@122.58": 1,
+     "squiggle.mp3@124.83": 1,
+     "lands.mp3@33.63": 1,
+     "made 3.75s": 1,
+     "lands.mp3@46.75": 1,
+     "squiggle.mp3@120.86": 1,
+     "squiggle.mp3@105.42": 1,
+     "squiggle.mp3@109.98": 1
+    }
+   },
+   "hit": {
+    "n": 5,
+    "files": {
+     "punch:grunt_man": 5,
+     "lands.mp3@4.12": 2,
+     "lands.mp3@2.48": 2,
+     "squiggle.mp3@116.23": 1,
+     "squiggle.mp3@105.19": 1,
+     "squiggle.mp3@111.16": 1,
+     "squiggle.mp3@107.34": 1,
+     "squiggle.mp3@110.71": 1,
+     "squiggle.mp3@114.82": 2,
+     "squiggle.mp3@109": 1,
+     "squiggle.mp3@119.68": 1,
+     "squiggle.mp3@113.35": 1,
+     "squiggle.mp3@113.11": 1,
+     "lands.mp3@4.94": 2,
+     "lands.mp3@3.29": 1,
+     "squiggle_more.mp3@0.1": 1,
+     "squiggle_more.mp3@6.18": 1,
+     "squiggle_more.mp3@1.9": 3,
+     "squiggle_more.mp3@0.33": 1,
+     "squiggle_more.mp3@5.2": 1,
+     "squiggle_more.mp3@2.41": 2,
+     "squiggle_more.mp3@4.03": 1,
+     "squiggle_more.mp3@3.72": 1,
+     "squiggle_more.mp3@2.16": 1,
+     "squiggle_more.mp3@5.94": 1,
+     "lands.mp3@0.83": 1,
+     "squiggle.mp3@121.35": 1,
+     "squiggle.mp3@115.06": 1,
+     "squiggle.mp3@117.48": 1,
+     "squiggle.mp3@118.96": 2,
+     "squiggle.mp3@110.46": 1,
+     "squiggle.mp3@108.07": 1,
+     "squiggle.mp3@120.38": 1,
+     "squiggle.mp3@108.3": 1,
+     "squiggle.mp3@117.23": 1,
+     "squiggle.mp3@122.33": 1,
+     "made@40.06 113.61s": 1,
+     "made@1.29 6.25s": 1,
+     "lands.mp3@5.75": 1,
+     "lands.mp3@0.01": 1,
+     "squiggle.mp3@110.22": 1,
+     "squiggle.mp3@105.65": 1,
+     "squiggle.mp3@119.2": 1,
+     "squiggle.mp3@117.97": 1,
+     "squiggle.mp3@114.08": 1,
+     "squiggle.mp3@115.29": 1,
+     "squiggle.mp3@108.53": 1,
+     "squiggle.mp3@122.58": 1,
+     "squiggle.mp3@124.83": 1
+    }
+   },
+   "hurt": {
+    "n": 4,
+    "files": {
+     "punch:grunt_man": 3,
+     "lands.mp3@6.58": 1,
+     "lands.mp3@0.83": 1,
+     "made 3s": 11,
+     "lands.mp3@11.49": 1,
+     "made 0.01s": 1,
+     "lands.mp3@8.21": 1,
+     "lands.mp3@0.01": 1,
+     "made 1.25s": 1
+    }
+   },
+   "miss": {
+    "n": 3,
+    "files": {
+     "lands.mp3@50.03": 1,
+     "lands.mp3@36.09": 1,
+     "lands.mp3@46.75": 1,
+     "squiggle.mp3@120.86": 1,
+     "squiggle.mp3@105.65": 1,
+     "squiggle.mp3@117.97": 1,
+     "squiggle.mp3@119.2": 1,
+     "squiggle.mp3@108.53": 1,
+     "squiggle.mp3@115.06": 2,
+     "squiggle.mp3@109": 1,
+     "squiggle.mp3@105.42": 1,
+     "squiggle.mp3@109.98": 1,
+     "squiggle.mp3@115.29": 1,
+     "squiggle.mp3@107.34": 1
+    }
+   },
+   "vital heavy": {
+    "n": 2,
+    "files": {
+     "punch:heavy_hit": 2,
+     "punch:groan_man": 2,
+     "lands.mp3@15.59": 1,
+     "lands.mp3@9.85": 1,
+     "lands.mp3@34.45": 1,
+     "made 3.75s": 1,
+     "lands.mp3@4.12": 1,
+     "lands.mp3@1.66": 1,
+     "lands.mp3@33.63": 1
+    }
+   },
+   "kill piercing dagger": {
+    "n": 4,
+    "files": {
+     "made@44.2 113.61s": 2,
+     "made@5.04 6.25s": 2,
+     "punch:heavy_hit": 4,
+     "lands.mp3@1.66": 2,
+     "made@40.06 113.61s": 2,
+     "made@1.29 6.25s": 2,
+     "lands.mp3@0.01": 2
+    }
+   },
+   "hit heavy": {
+    "n": 5,
+    "files": {
+     "punch:heavy_hit": 5,
+     "lands.mp3@1.66": 2,
+     "made@1.29 6.25s": 1,
+     "made@2.54 6.25s": 1,
+     "punch:groan_man": 1,
+     "lands.mp3@5.75": 1,
+     "lands.mp3@0.83": 1,
+     "made 3.75s": 1,
+     "lands.mp3@0.01": 2
+    }
+   },
+   "went_down": {
+    "n": 1,
+    "files": {
+     "punch:down": 1,
+     "made@5.04 6.25s": 1,
+     "punch:heavy_hit": 1,
+     "lands.mp3@6.58": 1,
+     "lands.mp3@0.01": 1,
+     "made 3s": 2
+    }
+   },
+   "hurt heavy": {
+    "n": 1,
+    "files": {
+     "punch:heavy_hit": 1,
+     "lands.mp3@6.58": 1,
+     "lands.mp3@0.01": 1,
+     "made 3s": 2
+    }
+   },
+   "hurt blunt": {
+    "n": 3,
+    "files": {
+     "punch:club_hit": 3,
+     "punch:grunt_man": 3,
+     "made 3s": 6,
+     "made 1.25s": 1,
+     "lands.mp3@1.66": 1
+    }
+   }
+  },
+  "grunts": 0,
+  "criesPlayed": 14,
+  "punchVoices": {
+   "punch:phone_tap": 1,
+   "punch:they_come": 1,
+   "punch:swing_club": 8,
+   "punch:miss_club": 2,
+   "punch:swing_big": 2,
+   "punch:miss_blade": 2,
+   "punch:grunt_man": 11,
+   "punch:heavy_hit": 8,
+   "punch:groan_man": 3,
+   "punch:thud": 4,
+   "punch:down": 1,
+   "punch:club_hit": 3
+  },
+  "filesPlayed": [
+   [
+    "made",
+    206
+   ],
+   [
+    "squiggle.mp3",
+    174
+   ],
+   [
+    "squiggle_more.mp3",
+    47
+   ],
+   [
+    "lands.mp3",
+    33
+   ],
+   [
+    "punch:grunt_man",
+    11
+   ],
+   [
+    "steps_asphalt.mp3",
+    8
+   ],
+   [
+    "punch:swing_club",
+    8
+   ],
+   [
+    "punch:heavy_hit",
+    8
+   ],
+   [
+    "punch:thud",
+    4
+   ],
+   [
+    "punch:groan_man",
+    3
+   ],
+   [
+    "punch:club_hit",
+    3
+   ],
+   [
+    "punch:miss_club",
+    2
+   ],
+   [
+    "punch:swing_big",
+    2
+   ],
+   [
+    "punch:miss_blade",
+    2
+   ],
+   [
+    "punch:phone_tap",
+    1
+   ],
+   [
+    "bed_day.mp3",
+    1
+   ],
+   [
+    "punch:they_come",
+    1
+   ],
+   [
+    "punch:down",
+    1
+   ]
+  ]
+ }
+}

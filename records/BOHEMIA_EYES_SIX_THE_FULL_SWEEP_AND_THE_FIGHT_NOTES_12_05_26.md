@@ -243,3 +243,44 @@ bought and on the belt; a level earned by fighting; the road after a wipe; the s
   from Anarchists and the map asks a town's name and building first (BOHEMIA_CITY_WORLD.html mapTapWhat, __THE_TOWN_TAKES_ITS_OWN_TAP__,
   10/26), so the tap on the raft's own box went into Anarchists; no raftman card came in 18 s. ROW 874: the raft is found, it cannot be
   boarded from where the map draws it. records/eyes_six_12_05/phone_raft_12_5f.
+- 12/5g THE RAFT WEARS ITS NAME (WORLD 25, 1c634a19f): SEEN, ROW 874 FIXED FOR A STRANGER: the same first rain, the map draws two raft targets
+  (the raft 81 x 67 px and its plate RAFT 24 x 11 px on the upright phone). A finger on the PLATE opens the raftman: 'LALO, THE TUNNEL
+  PEOPLE'S RAFT: Water's up. I go where the water goes. CHURCH's the nearest, the tunnels go further. 3 of you, so it's 3 batteries a trip.'
+  TO CHURCH 3 BAT 21 MIN, TO CARAVANS 3 BAT 32 MIN, TO REDS 4 BAT 1 H, DOWN THE WASH TO BOULDER BEACH 12 BAT 4.1 H, TO CALLVILLE BAY 13 BAT
+  4.5 H, NOT TODAY (still raft_targets_12_5g_2/04). TWO SMALL THINGS: the plate is 24 x 11 px (half of a finger's 44); a finger on the raft
+  itself still opens Anarchists (the town's tap first). WORLD 25's own NEXT measured the same an hour later (e869429ad: the raft 67/55/36%
+  by zoom, the plate 100%).
+- 12/5h THE WEIGHT AND THE GRUNTS (SOUNDS FIVE, b16dfaa07): SEEN BY THE EARS on the phone at 4x (the demo, the shield man against the toll
+  crew: a wooden flail, a goedendag, a hatchet) and the alpha (a bludgeon, a flail, a stick, a splitting maul):
+    what the fight played          before (12/4zzt)                         now (12/5h)
+    a club's swing                 the punches' 'swing' (one for all)       swing_club (8 + 8), its miss miss_club, its hit club_hit
+    a heavy weapon's swing         the same 'swing'                         swing_big (the maul), and heavy_hit under every heavy blow (5 + 8)
+    a blade's miss                 the same                                 miss_blade (the maul's edge)
+    a hit taken                    a body slice, no voice                   grunt_man (6 + 11), groan_man on a heavy one (3 + 3): 9 and 14 a fight
+  A POINT (a thrust) not met: his dagger men drew pistols and shot (20 shots) and their kills played heavy_hit. Made sounds only (the
+  record: a throat model, no recording of a person). THE KICK unchanged: 8.0 and 8.2 px at the most (FIGHT SCREEN SEVEN owns the shake).
+  ROW 869 ANSWERED AT THE ROOT (SOUNDS FIVE found the same as this round: the 'songs' were the voices' sheets): the decoded sound at the
+  first town 78 to 82 MB, after one fight 110 to 116 MB (12/4zzt: 48 to 108 and 152 to 161); the voices' sheet 38.7 -> 19.4 MB (22.05 kHz),
+  the deaths' gone between fights. The page's own buffers ('made', which now holds the sheets decoded at a lower rate) 17 -> 39 to 45 MB.
+- 12/5i THE TOWNS AND THE FEED IN THEIR OWN FILES (PLUMBER NINE D, 26250387a): SEEN, the same game: the door 9.09 and 9.35 MB before NEW
+  GAME (390 and 414 files; 15.8 and 24 s, a slower first open), the phone at 4x through the first town, the hall, HIRE, the board, TAKE IT,
+  the smith, the crew screen, LEAVE, the map dragged and pinched (54 to 59 fps): no page error; the phone's feed posts ('@ayla_forklift the
+  Night Shift just rolled into Anarchists, keep your dogs in'). ROW 865 SEEN READING TRUE: 'CONTRACT FROM ANARCHISTS: HUNT THE COYOTES,
+  KILL 3; THE COUNT IS ON THE JOB', and the hunt's second pack says 'HUNT 2/3... 1 MORE OUT THERE'.
+- 12/5j WHAT A SPOT GIVES (HOME BASE 8, f7a071519): SEEN on the phone at 4x: day 2, 'We need a place of our own.', LOOK FOR GROUND: the
+  spot's card now shows SIX marks (WATER, POWER, ROAD, SAFE, SCRAP, FOOD; this spot ROAD 3 and the rest 0) and 'ANARCHISTS NEXT DOOR 2 JOBS',
+  'HELD BY CHURCH'; WALK THERE, PLANT HERE, the second PLANT HERE (are you sure) froze 200 ms (12/5i: 517; EYES 5: 500; EYES 4: 950: ROW
+  794 better, not under 50), GO IN, lot 6, the water tank, LEAVE: no page error. ROW 873's small part STANDS: the WATER TANK still reads
+  '+ 1 FOOD /DAY' on his desk.
+- 12/5k THE KENNEL AND THE YARD OPEN (WORLD 26, bb738c4a9): SEEN, ROWS 871, 872, 873 FIXED for a stranger:
+  871: a finger on the first town's kennel (Anarchists) opens it: 'CORINNE SALCEDO, AT THE KENNEL... WAR DOGS, BRED HERE: Guard Dog ON A BELT.
+  LET GO, IT FIGHTS. BITE 20-35 HITS 50 BUY 43'; Trades' kennel 'BUY 39'; Caravans' yard (SEEDED, the map's own door): 'ARMANDO VOGEL, AT THE
+  YARD... ONE BOUT +50% NEXT FIGHT, THE COURSE +35% NEXT 3 FIGHTS, THE LONG DRILL +20% NEXT 5 FIGHTS; YOU LEVEL 1 31 batteries' (Battle
+  Brothers' training hall). BohemiaSettlement.where answers for 'dogs' and 'train' in every town that has them.
+  872: Anarchists by eye (still kennel_12_5k/03): the shut clinic and the shut barber show their boarded shutters and red X only (EYES 5's
+  lit green cross and scissors gone); the hall's sign is its men (white figures), not a pistol; the open bar's glass still lit.
+  873: a sick town with its clinic shut says 'Half the block is coughing, and no doctor in town. They board up the sick houses' (Anarchists,
+  Trades). The Cartel (clinic open) line not read this round. The water tank's '+ 1 FOOD /DAY' stands (HOME BASE's).
+- 12/5l THE COOK AND THE SCAVENGER IN PLAIN CLOTH (CHARACTER 9, 86d2a757f): SEEN in a fight on the sideways phone at 4x (the cook and the
+  scavenger SEEDED in his camp), each cropped at his first turn (f515_side_cook_12_5l/crop_camp_*): the cook Graciela Ochoa in a dull
+  maroon top by her cart, the scavenger Dot Kowalski in a dark coat; nothing loud on either. Both wear the yellow Wavering mark at the bell.

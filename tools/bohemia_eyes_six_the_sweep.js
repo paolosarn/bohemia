@@ -108,6 +108,46 @@ const EARS_READ = () => { try { if (window.gc) window.gc(); } catch (e) {} const
       const on = await hold('[data-eyes-name="1"]'); note.stars.name = on; log('  HELD his name', rows.name, '->', on.tip); saveNote();
       await step('held fingers on the first man\'s stats', null, null, 0, async () => note.stars);
     }
+    if (PART === 'kennel') {
+      /* 12/5k THE KENNEL AND THE YARD OPEN (WORLD 26, rows 871 to 873): a finger on the first town's kennel (Anarchists has one), its sheet;
+         then SEEDED (the map's own door, loopOpenTown) Caravans, a finger on its yard, its sheet; every shop's place and the town's still */
+      const shopAt = async () => { const s = await settle(); return s ? s.f.evaluate(() => { const M = window.__TOWN_MIX_HERE ? JSON.parse(JSON.stringify(window.__TOWN_MIX_HERE)) : null; const at = {};
+        ((M && (M.boxes || []).concat(M.boarded || [])) || []).forEach(kk => { try { const q = BohemiaSettlement.where(kk); at[kk] = q ? [Math.round(q.x), Math.round(q.y)] : null; } catch (e) { at[kk] = 'THREW'; } }); return { place: M && M.place, boxes: M && M.boxes, boarded: M && M.boarded, at }; }).catch(e => 'THREW ' + e) : null; };
+      note.kennel = { first: await shopAt() };
+      await step('the first town: every shop\'s place', null, null, 0, async () => note.kennel.first);
+      for (const key of ['dogs', 'hall']) { const b = await building(key); await step('a finger on the ' + key, b, async () => !!(await sheet()), 12000, async () => ({ sheet: await sheet() })); note.kennel[key] = await sheet(); await closeSheet(); }
+      saveNote();
+      await step('LEAVE the first town', await leaveBtn(), async () => !(await C().evaluate(() => LOOP.open)), 20000); await wait(2500);
+      for (const nm of (process.env.EYES_VISIT || 'Caravans').split(',')) {
+        await C().evaluate((nm) => { const b = ctBases()[nm]; if (!b) return; try { loopOpenTown({ name: nm, x: b.x | 0, y: b.y | 0, tier: mapTierOf(nm) }); } catch (e) {} }, nm);
+        await until(async () => C().evaluate(() => !!(LOOP.frame && LOOP.frame.style.display === 'block' && LOOP.open)).catch(() => false), 30000); await wait(4500);
+        const at = await shopAt(); note.kennel[nm] = { at };
+        await step('the town of ' + nm + ' (SEEDED): every shop\'s place', null, null, 0, async () => at);
+        for (const key of ['train', 'dogs']) { if (!at || !at.at || !(key in at.at)) continue; const b = await building(key); await step(nm + ': a finger on the ' + key, b, async () => !!(await sheet()), 12000, async () => ({ sheet: await sheet() })); note.kennel[nm][key] = await sheet(); await closeSheet(); }
+        saveNote();
+        await C().evaluate(() => { try { loopClose(); } catch (e) {} }); await until(async () => !(await C().evaluate(() => !!(LOOP.frame && LOOP.frame.style.display === 'block')).catch(() => true)), 20000); await wait(1500);
+      }
+    }
+    if (PART === 'raft') {
+      /* 12/5f, 12/5g (WORLD 25, row 874): his first rain (EYES 4's way: BohemiaWeather.nextFlow, the day set), LEAVE, and a finger on
+         EVERY raft target the map draws (the raft's own box and its RAFT plate), each: what opened (the raftman's card, or the town) */
+      const flow = await C().evaluate(() => { const nf = BohemiaWeather.nextFlow(BOH_ONE_SEED() >>> 0, 1, 0, 60); if (!nf) return null; DAY.day = nf.day; DAY.min = Math.round((nf.t + 0.01) * 1440); daySync(); return { day: nf.day }; }).catch(e => 'THREW ' + e);
+      await tap(await leaveBtn()); await wait(4000);
+      const hits = await until(async () => C().evaluate(() => { const cv = document.getElementById('cv').getBoundingClientRect(); const h = (BohemiaRainRaft.hits || []).map(x => x.box).filter(Boolean);
+        return h.length ? h.map(b => ({ x: cv.left + (b.x + b.w / 2) * cv.width / CVW, y: cv.top + (b.y + b.h / 2) * cv.height / CVH, w: Math.round(b.w * cv.width / CVW), h: Math.round(b.h * cv.height / CVH) })) : null; }).catch(() => null), 30000);
+      note.raft = { flow, hits, taps: [] }; const fb = await k.box(C());
+      await step('the rain on the map: the raft targets', null, null, 0, async () => ({ hits, drew: await C().evaluate(() => JSON.parse(JSON.stringify(BohemiaRainRaft.drew || null))).catch(() => null) }));
+      const readHits = async () => C().evaluate(() => { const cv = document.getElementById('cv').getBoundingClientRect(); return (BohemiaRainRaft.hits || []).map(x => x.box).filter(Boolean).map(b => ({ x: cv.left + (b.x + b.w / 2) * cv.width / CVW, y: cv.top + (b.y + b.h / 2) * cv.height / CVH, w: Math.round(b.w * cv.width / CVW), h: Math.round(b.h * cv.height / CVH) })).sort((p, q) => p.w * p.h - q.w * q.h); }).catch(() => []);
+      for (let i = 0; i < (hits || []).length; i++) {
+        const now = await readHits(); const h = now[i]; if (!h) break;   /* the smallest first (the plate), read again before each tap */
+        const P = { x: fb.x + h.x, y: fb.y + h.y }; await C().evaluate(() => { window.__MAP_TAP = null; }).catch(() => null); await tap(P); await wait(3000);
+        const what = await C().evaluate(() => { const rc = document.getElementById('roadcard'); return { card: rc && rc.offsetParent !== null ? rc.innerText.replace(/\s+/g, ' ').slice(0, 300) : null, town: LOOP.open ? LOOP.open.name : null, tap: window.__MAP_TAP ? JSON.parse(JSON.stringify(window.__MAP_TAP)) : null }; }).catch(e => 'THREW ' + e);
+        note.raft.taps.push({ i, at: [Math.round(P.x), Math.round(P.y)], box: [h.w, h.h], what }); saveNote();
+        await step('a finger on raft target ' + i + ' (' + h.w + ' x ' + h.h + ' px)', null, null, 0, async () => what);
+        if (what && what.town) { const lb = await leaveBtn(); if (lb) { await tap(lb); await wait(3500); } }
+        else if (what && what.card) { const nb = await findText('button', 'NOT NOW|LATER|NO|CLOSE|WALK ON'); if (nb) { await tap(nb); await wait(2000); } }
+      }
+    }
     if (PART === 'audio') { await step('the first town, standing 20 s', null, null, 0, async () => ({ ears: await ears('the first town after 20 s') })); }
 
     if (PART === 'fight' && process.env.EYES_HIRE) {
@@ -185,6 +225,8 @@ const EARS_READ = () => { try { if (window.gc) window.gc(); } catch (e) {} const
       const t1 = await myTurn(40000); note.firstTurn = t1;
       const first = await SEEN(); note.camAtFirstTurn = first && first.read;
       const sq1 = await squares(); note.squaresFirstTurn = sq1;
+      /* the camp's people as he sees them at his first turn: each cropped close (12/5l THE COOK AND THE SCAVENGER IN PLAIN CLOTH) */
+      if (first && first.men) for (const m of first.men.filter(x => x.staff && x.onGlass)) { const c = await crop('camp ' + m.name, m.gx - 50, m.gy - 110, 100, 130); (note.campCrops = note.campCrops || []).push({ name: m.name, crop: c }); }
       await step('his first turn: the camera and the squares', null, null, 0, async () => ({ who: t1, cam: first && first.read, fightButtons: sq1.fight.map(b => b.t + (b.title ? ' [' + b.title + ']' : '')), phoneButtons: sq1.phone.map(b => (b.t || '') + (b.aria ? ' (' + b.aria + ')' : '')) }));
       const hasEndRound = [...sq1.fight, ...sq1.phone].some(b => /END ?ROUND/i.test(b.t + ' ' + (b.aria || '') + ' ' + (b.title || '')));
       const lab = b => (b.t || '') + ' ' + (b.aria || '') + ' ' + (b.title || '') + ' ' + (b.c || ''); const hasWait = [...sq1.fight, ...sq1.phone].some(b => /\bwait\b/i.test(lab(b))), hasEnd = [...sq1.fight, ...sq1.phone].some(b => /END TURN/i.test(lab(b)));
@@ -263,16 +305,36 @@ const EARS_READ = () => { try { if (window.gc) window.gc(); } catch (e) {} const
       const sfx = await page.evaluate(() => (window.__EYES6 && window.__EYES6.sfx || []).slice(-600)).catch(() => []);
       const played = await page.evaluate(() => (window.__EYES6 && window.__EYES6.played || []).slice(-1200)).catch(() => []);
       /* every blow asked to be heard, by its kind, and the files the shell started within 400 ms of it */
+      /* the punches' sheet by name (slices/fight_punch/index.json: every voice's takes [at, dur]) so a slice is heard as what it is */
+      let PIDX = {}; try { PIDX = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'slices/fight_punch/index.json'), 'utf8')).voices || {}; } catch (e) {}
+      const punchName = (off) => { for (const [nm, v] of Object.entries(PIDX)) for (const t of (v.takes || [])) if (Math.abs(t[0] - off) < 0.03) return nm; return '@' + off; };
+      played.forEach(p => { if (/fight_punch\/punch\.mp3$|punch\.mp3$/.test(String(p[1])) && p[3] != null) p[1] = 'punch:' + punchName(p[3]); });
       const blows = sfx.filter(x => /hit|miss|vital|hurt|melee|swing|kill|went_down|shot|grunt|groan|pain/.test(x[1]));
       const byKind = {}; blows.forEach(x => { const f = x[2] || {}; const key = x[1] + (f.blow ? ' ' + f.blow : '') + (f.heavy ? ' heavy' : '') + (f.weapon ? ' ' + f.weapon : '') + (f.striker ? ' ' + f.striker : '');
-        const files = played.filter(p => p[0] >= x[0] - 20 && p[0] <= x[0] + 400 && !(p[2] > 20 && !(p[4] > 0 && p[4] < 4))).map(p => String(p[1]).split('/').pop() + (p[3] != null && p[2] > 4 ? '@' + p[3] : '') + (p[1] === 'made' ? ' ' + p[2] + 's' : '')); const o = byKind[key] || (byKind[key] = { n: 0, files: {} }); o.n++; files.forEach(fl => { o.files[fl] = (o.files[fl] || 0) + 1; }); });
+        const files = played.filter(p => p[0] >= x[0] - 20 && p[0] <= x[0] + 400 && !(p[2] > 20 && !(p[4] > 0 && p[4] < 4))).map(p => String(p[1]).split('/').pop() + (p[3] != null && p[2] > 4 && !/^punch:/.test(String(p[1])) ? '@' + p[3] : '') + (p[1] === 'made' ? ' ' + p[2] + 's' : '')); const o = byKind[key] || (byKind[key] = { n: 0, files: {} }); o.n++; files.forEach(fl => { o.files[fl] = (o.files[fl] || 0) + 1; }); });
       note.weight = { sfxEvents: sfx.length, blowsAsked: blows.length, byKind, grunts: sfx.filter(x => /grunt|groan|pain|moan|ugh/i.test(x[1] + ' ' + JSON.stringify(x[2] || {}))).length,
+        criesPlayed: played.filter(p => /^punch:(grunt|groan|beast_)/i.test(String(p[1]))).length,
+        punchVoices: (function () { const c = {}; played.filter(p => /^punch:/.test(String(p[1]))).forEach(p => { c[p[1]] = (c[p[1]] || 0) + 1; }); return c; })(),
         filesPlayed: (function () { const c = {}; played.forEach(p => { const f = String(p[1]).split('/').pop(); c[f] = (c[f] || 0) + 1; }); return Object.entries(c).sort((a, b) => b[1] - a[1]).slice(0, 40); })() };
       saveNote();
       await step('the fight over (' + res + '): the weight and the camp', null, null, 0, async () => ({ kicks: books.kicks, kickMaxPx: books.kickMaxPx, staffMoves: books.staffMoves, onStaff: books.onStaff, weight: { blows: note.weight.blowsAsked, kinds: Object.keys(byKind).length, grunts: note.weight.grunts } }));
       await ears('after the fight');
       const sp = await until(async () => { const s = k.spoils(); return s && await s.evaluate(() => window.BohemiaAftermath && BohemiaAftermath.state().on).catch(() => false) ? s : null; }, 60000);
       await step('the end screen', null, null, 0, async () => sp ? sp.evaluate(() => document.body.innerText.replace(/\s+/g, ' ').slice(0, 600)) : 'NO END SCREEN');
+      /* EYES_AFTER=wipe (12/4zzr THE ROAD BACK, rule 500): a lost fight's LEAVE, then what he wakes to: the town, his men, the phone's jobs */
+      if (process.env.EYES_AFTER === 'wipe' && sp && res !== 'won') {
+        const lv = (await where(sp, '#leave')) || (await findText('button', '^LEAVE$'));
+        await step('LEAVE the lost fight', lv, async () => !(await k.fightNow()), 30000);
+        await wait(6000);
+        const woke = async () => ({ phone: await page.evaluate(() => { const p = document.getElementById('bohphone'); return p ? p.innerText.replace(/\s+/g, ' ').trim().slice(0, 500) : null; }).catch(() => null),
+          map: await C().evaluate(() => { let co = null; try { co = BohemiaPhone.P.company(); } catch (e) {} return { town: LOOP.open ? LOOP.open.name : null, woke: window.__WIPE_WOKE ? JSON.parse(JSON.stringify(window.__WIPE_WOKE)) : null, day: DAY.day, min: DAY.min,
+            men: co && co.men ? co.men.map(m => (m.name || m.id) + (m.hp != null ? ' ' + m.hp + '/' + (m.hpMax || m.max || '') : '') + (m.taken ? ' TAKEN' : '') + (m.injuries && m.injuries.length ? ' ' + m.injuries.map(i => i.name || i.id || i).join('+') : '')) : co,
+            held: (LOOP.held || []).map(j => j && (j.title || j.kind || j.id)) }; }).catch(e => 'THREW ' + String(e).slice(0, 120)), said: (await k.glass()).said });
+        const w1 = await woke(); note.wipe = { at0: w1 }; saveNote();
+        await step('where he wakes after the wipe', null, null, 0, async () => w1);
+        await wait(8000); const w2 = await woke(); note.wipe.at14 = w2; saveNote();
+        await step('14 s later', null, null, 0, async () => w2);
+      }
       /* EYES_AFTER=camp (12/5b THE CARAVAN PITCHES THE CAMP): MAKE CAMP from the end screen, the camp's set-up watched 8 s and stilled */
       if (process.env.EYES_AFTER === 'camp' && sp) {
         const mc = (await where(sp, '#camp')) || (await where(sp, 'button', 'MAKE CAMP')) || (await findText('button', 'MAKE CAMP'));

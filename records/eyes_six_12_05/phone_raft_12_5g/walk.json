@@ -1,0 +1,258 @@
+{
+ "page": "slices/BOHEMIA_DEMO.html",
+ "side": false,
+ "laptop": false,
+ "stripped": false,
+ "cpu": 4,
+ "world": "K7QM9X",
+ "steps": [
+  {
+   "name": "the rain on the map",
+   "answered": true,
+   "secs": 2.6,
+   "frames": {
+    "fps": 45.4,
+    "worst": 117,
+    "over50": 3,
+    "longest": [
+     141,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "mem": {
+    "cv": 88,
+    "im": 17,
+    "bm": 140,
+    "all": 245,
+    "heap": 129,
+    "imOnce": 1,
+    "imEls": 35,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_play.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_heal.png",
+      "n": 1,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [
+    "We need a place of our own."
+   ],
+   "buttons": [
+    "@thewashwashes running. tunn",
+    "PLAY2x",
+    "HEAL",
+    "CREW",
+    "RELATIONS",
+    "SETTINGS",
+    "LOOK FOR GROUND",
+    "LATER"
+   ],
+   "pic": "03_the_rain_on_the_map.png",
+   "more": {
+    "flow": 1,
+    "hits": 2,
+    "drew": {
+     "water": 0,
+     "rafts": 1,
+     "boats": 0,
+     "piers": 0,
+     "ride": 0,
+     "landWater": 1,
+     "flood": 31,
+     "plate": 1,
+     "rain": 113
+    }
+   }
+  },
+  {
+   "name": "a finger on the raft",
+   "answered": false,
+   "secs": 17.7,
+   "frames": {
+    "fps": 54.5,
+    "worst": 200,
+    "over50": 7,
+    "longest": [
+     157,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "mem": {
+    "cv": 87,
+    "im": 74,
+    "bm": 145,
+    "all": 306,
+    "heap": 130,
+    "imOnce": 1,
+    "imEls": 38,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.or",
+      "n": 1,
+      "mb": 0,
+      "counted": 0
+     },
+     {
+      "src": "svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.or",
+      "n": 1,
+      "mb": 0,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "1D21D",
+    "@echopark_rosamy brother wal",
+    "PLAY2x",
+    "HEAL",
+    "LEAVE",
+    "CREW",
+    "RELATIONS",
+    "SETTINGS",
+    "×"
+   ],
+   "pic": "04_a_finger_on_the_raft.png",
+   "more": {
+    "card": null,
+    "offered": null
+   }
+  },
+  {
+   "name": "after the ride (null)",
+   "answered": true,
+   "secs": 2.5,
+   "frames": {
+    "fps": 54.9,
+    "worst": 83,
+    "over50": 1,
+    "longest": [
+     55,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "mem": {
+    "cv": 87,
+    "im": 74,
+    "bm": 145,
+    "all": 306,
+    "heap": 121,
+    "imOnce": 1,
+    "imEls": 38,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.or",
+      "n": 1,
+      "mb": 0,
+      "counted": 0
+     },
+     {
+      "src": "svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.or",
+      "n": 1,
+      "mb": 0,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "1D21D",
+    "@echopark_rosamy brother wal",
+    "PLAY2x",
+    "HEAL",
+    "LEAVE",
+    "CREW",
+    "RELATIONS",
+    "SETTINGS",
+    "×"
+   ],
+   "pic": "05_after_the_ride_null_.png",
+   "more": {
+    "choices": [],
+    "took": null,
+    "r": null,
+    "here": {
+     "town": "Anarchists",
+     "at": [
+      50,
+      8
+     ],
+     "day": 2,
+     "min": 958,
+     "bat": null,
+     "men": 3,
+     "held": [],
+     "renown": {
+      "score": 0,
+      "band": {
+       "word": "NOBODY",
+       "at": 0,
+       "next": {
+        "at": 250,
+        "word": "SEEN AROUND"
+       }
+      }
+     },
+     "bar": null
+    },
+    "heard": {
+     "log": [
+      {
+       "on": "rain",
+       "at": 36.971,
+       "level": 0.45
+      },
+      {
+       "on": "wash_far",
+       "at": 36.971,
+       "level": 0.45
+      },
+      {
+       "off": "rain"
+      },
+      {
+       "off": "wash_far"
+      }
+     ],
+     "want": false,
+     "rideKind": null
+    }
+   }
+  }
+ ],
+ "errs": [],
+ "trouble": [
+  {
+   "kind": "NO ANSWER",
+   "at": "a finger on the raft",
+   "secs": 17.7
+  }
+ ],
+ "acts": []
+}
