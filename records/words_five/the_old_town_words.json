@@ -1,0 +1,7 @@
+{
+ "draft": false,
+ "by": "WORDS FIVE, tools/bohemia_words_five_plain.py --write-old",
+ "_about": "THE OLD TOWN WORDS (rule 539(d)): the lines in WORDS FIVE's half that still fail the plain-English check. gates/the_town_words_are_whole_english_gate.py refuses any failing line not on this list, and refuses an entry whose line is no longer in the game, so the list only gets shorter until it is empty. Never add a line here.",
+ "count": 0,
+ "lines": []
+}

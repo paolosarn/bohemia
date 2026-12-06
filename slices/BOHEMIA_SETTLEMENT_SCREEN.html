@@ -722,10 +722,10 @@ var CLASSNAME = {dagger:'pistol', mace:'pipe', hammer:'sledge', crossbow:'rifle'
 /* FIXES 11/9 (ask row 537, rule 424(c), EYES 11/8: a 'solid two-hand machete' on the one-hand machete's picture). A weapon is called by the OBJECT THE FIGHT DRAWS (slices/rig_melee/rig_melee.json by_class and two_by_class, WEAPONS 11/7): a two-handed sword is the claymore, a two-handed cleaver the ditch blade, a two-handed chain the tow chain, a two-handed mace or hammer the sledge, a two-handed spear the pole hook, a one-handed axe the hatchet, a one-handed hammer or pick the framing hammer. 'two-hand' is left only where no second object exists. The gate THE FOURTEEN EYES FOUND F537 holds every copy of this table to the fight's. */
 var OBJ1 = {axe:'hatchet', hammer:'framing hammer'}, OBJ2 = {sword:'claymore', cleaver:'ditch blade', flail:'tow chain', mace:'sledge', hammer:'sledge', axe:'fire axe', spear:'pole hook', polearm:'pole hook'};
 function objWord(cls, hands){ return hands === 2 ? (OBJ2[cls] || ((mixedClass(cls) ? 'two-hand ' : '') + (CLASSNAME[cls] || cls))) : (OBJ1[cls] || CLASSNAME[cls] || cls); }
-var PLAIN = {pistol:'A few houses off or right beside him, spends rounds.',   /* rule 195: a gun is never a club (draft:true) */ pipe:'Next house over, dents plate, spends nothing.',
-  sledge:'Breaks armour and doors.', rifle:'One hard shot, then rack it.', shotgun:'A short loud cone, reload eats the turn.',
-  bottles:'Thrown, a few houses.', machete:'Cuts fast, bleeds them.', 'fire axe':'Splits shields.', 'rebar spear':'Keeps them a step off.',
-  cleaver:'Opens wounds.', chain:'Goes over a shield.', 'pole hook':'Reaches over your own front row.', 'compound bow':'Quiet, far, rounds-free.'};
+var PLAIN = {pistol:'It shoots a few houses away or point-blank. Every shot costs a round.',   /* rule 195: a gun is never a club (draft:true) */ pipe:'It hits the man next to you and dents his armour. It never needs rounds.',
+  sledge:'It smashes through armour and doors.', rifle:'It fires one hard shot from far off, then you rack it.', shotgun:'It blasts everything in a short cone. Reloading takes your whole turn.',
+  bottles:'You throw them a few houses away.', machete:'It cuts fast and makes them bleed.', 'fire axe':'It splits shields apart.', 'rebar spear':'It keeps them a step away from you.',
+  cleaver:'It opens deep wounds.', chain:'It swings over the top of a shield.', 'pole hook':'It reaches over your own front row.', 'compound bow':'It shoots far and quiet, and it never needs rounds.'};
 var SELL_CUT = 1/7;  /* TUNING 10/10 (tuning-what-a-settlement-pays-you-10-10): Battle Brothers pays back about a seventh of what you paid */
 function priceOf(v){ return Math.max(1, Math.round((v||0)/10)); }
 /* THE SHOP BY SIZE (ECONOMY SIX 12/1, VAMILY rule 503, Paolo 12/1: 'Not all of them have armory. Not all of them have weapons.
@@ -783,17 +783,17 @@ function weaponItem(r){
   /* __THE_ARMORY__ (ARMORY, rule 302, Paolo 11/2: 'more weapons'): a piece of the valley's own (records/target/bb/armory.json) wears
      its own name and line (draft:true) and is never counted in a class's beat-up/solid/good ranking, so no old name moves */
   if(r.armory) return {id:r.id, kind:'weapon', cls:r['class'], name:r.armory.name, was:r.name, price:priceOf(r.value), own:true, hands:hands, draws:r.armory.draws || null, named:!!r.armory.named,   /* ARMORY 5: a named piece's picture is its plain piece's */
-    line:(hands === 2 ? 'Takes both hands, no shield with it. ' : '') + r.armory.line,
+    line:(hands === 2 ? 'It takes both hands, so no shield. ' : '') + r.armory.line,
     nums:'dmg '+f.damage_min+'-'+f.damage_max+(f.armor_damage_pct!=null?'  vs armour '+f.armor_damage_pct+'%':'')+(f.range_max?'  reach '+f.range_max:'')+(hands === 2 ? '  2 hands' : '')};
   var c = CLASSNAME[r['class']] || r['class'], same = BB.weapons.filter(function(x){ return !x.armory && x['class'] === r['class'] && handsOfRow(x) === hands; }).sort(function(a,b){ return a.value-b.value; });
   var nm = qualityWord(same.indexOf(r), same.length) + ' ' + objWord(r['class'], hands);
-  return {id:r.id, kind:'weapon', cls:r['class'], name:nm, was:r.name, price:priceOf(r.value), line:(hands === 2 && mixedClass(r['class']) ? 'Takes both hands, no shield with it. ' : '') + (PLAIN[c]||''), hands:hands,
+  return {id:r.id, kind:'weapon', cls:r['class'], name:nm, was:r.name, price:priceOf(r.value), line:(hands === 2 && mixedClass(r['class']) ? 'It takes both hands, so no shield. ' : '') + (PLAIN[c]||''), hands:hands,
           nums:'dmg '+f.damage_min+'-'+f.damage_max+(f.armor_damage_pct!=null?'  vs armour '+f.armor_damage_pct+'%':'')+(f.range_max?'  reach '+f.range_max:'')+(hands === 2 ? '  2 hands' : '')};
 }
 function ownName(kind, r){ var N = BB.names && BB.names[kind === 'shield' ? 'shields' : kind]; return (N && N[r.id]) || armourName(kind, r.durability); }   /* rule 202(d) */
 function armourItem(kind, r){
   return {id:r.id, kind:kind==='body'?'body':kind==='head'?'head':'shield', name:ownName(kind, r), was:r.name, price:priceOf(r.value),
-          line: kind==='shields' ? 'Held up, it takes the hit first.' : 'Takes hits until it is worn through.',
+          line: kind==='shields' ? 'You hold it up and it takes the hit first.' : 'It soaks up hits until it wears through.',
           nums:'holds '+r.durability+(r.fatigue!=null?'  weight '+Math.abs(r.fatigue):'')};
 }
 /* RUN TWO [the shelf restocks] 10/18: Battle Brothers' marketplace 'refreshes about every 3 days'
@@ -1057,7 +1057,7 @@ function shelfLive(k, it){
 function shopBuy(k, it, onHim){
   var live = shelfLive(k, it); if(!live){ shopRedo(k, 'That one is not on the shelf any more.'); return; }   /* draft:true */
   it = live;
-  if(bats() < it.price){ S.shopSaid = 'You are short. ' + it.price + ', and you have ' + bats() + '.'; shopStripFill(k); return; }
+  if(bats() < it.price){ S.shopSaid = 'That costs ' + moneyWord(it.price) + ', and you only have ' + bats() + '.'; shopStripFill(k); return; }
   if(it.yours){   /* __WHAT_YOU_SELL_SITS_ON_THEIR_SHELF__ (rule 248(b)(c)): back for what they paid, back where it was */
     if(S.stash.length >= BAG_SLOTS){ S.shopSaid = 'Your stash is full.'; shopStripFill(k); return; }
     var r = soldToTake(it.soldRow); if(!r) return shopStripFill(k);
@@ -1065,7 +1065,7 @@ function shopBuy(k, it, onHim){
     var ix0 = S.stock[k].indexOf(it); if(ix0 >= 0) S.stock[k].splice(ix0, 1);
     var was = JSON.parse(JSON.stringify(r.it)); S.stash.splice(Math.max(0, Math.min(r.slot | 0, S.stash.length)), 0, was); bagSave();
     window.__BOUGHT_BACK = {id:was.id, paid:it.price, slot:S.stash.indexOf(was), keep:was.keep, n:((window.__BOUGHT_BACK || {}).n | 0) + 1};
-    post('buyBack', {item:was, cost:it.price}); sfx('pickup', view.night ? NIGHT_TRIM : null); shelf(); shopRedo(k, 'Back in your bag where it was, for the ' + moneyWord(it.price) + ' they paid you.'); return;
+    post('buyBack', {item:was, cost:it.price}); sfx('pickup', view.night ? NIGHT_TRIM : null); shelf(); shopRedo(k, "It's back in your bag where it was, for the same " + moneyWord(it.price) + ' they paid you.'); return;
   }
   var fromHim = it.soldRow; if(fromHim){ soldToTake(fromHim); delete it.soldRow; }   /* his old piece, now their stock at their price */
   var full = S.stash.length >= BAG_SLOTS, wm = onHim ? wearTarget(it) : null;   /* __WHAT_YOU_BUY_GOES_ON_THE_MAN__: the man the strip shows, read again now */
@@ -1078,15 +1078,15 @@ function shopBuy(k, it, onHim){
   if(!fromHim){ S.sold = S.sold || {}; (S.sold[soldKey()] = S.sold[soldKey()] || []).push(k + ':' + it.id); }   /* [the shelf restocks] */
   if(wm){ var said = wearBought(it, wm.m, wm.w); bagSave(); post('buyArms', {item:it, wornBy:wm.m.name, slot:wm.w.slot}); sfx('equip', view.night ? NIGHT_TRIM : null); shelf(); shopRedo(k, said); return; }
   S.stash.push(it); bagSave();
-  post('buyArms', {item:it}); sfx('pickup', view.night ? NIGHT_TRIM : null); shelf(); shopRedo(k, 'Yours. It is in your stash.');
+  post('buyArms', {item:it}); sfx('pickup', view.night ? NIGHT_TRIM : null); shelf(); shopRedo(k, "It's yours. It's in your stash now.");
 }
 function shopSell(k, it){
   var back = sellBack(it), slot = S.stash.indexOf(it), sr = sellRead(it, back);   /* __THE_SELL_SAYS_WHAT_IT_MAKES__: what it made, said after */
-  if(!(back > 0)) return shopRedo(k, 'Not that. Nobody in this town buys it.');   /* ECONOMY ELEVEN (rule 522(d)): a sack nobody here takes. draft:true */
+  if(!(back > 0)) return shopRedo(k, "I won't take that. Nobody in this town buys it.");   /* ECONOMY ELEVEN (rule 522(d)): a sack nobody here takes. draft:true */
   P.credit(S.purse, 'electricity', back, 'sell:' + it.id, S.place.name, S.day);
   S.stash.splice(slot, 1); bagSave(); soldToShelf(k, it, back, slot);   /* __WHAT_YOU_SELL_SITS_ON_THEIR_SHELF__ */
   if(it && it.trade) campDeed('sell_trade', null);   /* STAFF 4 (rule 499(h)): a trade good sold at a shop is the Trader's count too */
-  post('sellArms', {item:it, got:back}); shelf(); shopRedo(k, 'Sold for ' + moneyWord(back) + (sr ? ', ' + sellWords(sr) : '') + '. It is on their shelf, back for the same.');   /* draft:true */
+  post('sellArms', {item:it, got:back}); shelf(); shopRedo(k, 'Sold for ' + moneyWord(back) + (sr ? ', ' + sellWords(sr) : '') + '. It sits on their shelf now, and you can buy it back for the same.');   /* draft:true */
 }
 /* the strip: always there, always one size; a selection only changes what is in it */
 /* A NAME IS NEVER CUT (FIXES 5 11/28; UI FIVE's ONE HAND OR TWO H2 red on its side, 'worn_guard_carbine the strip's name cut'). On a
@@ -1168,8 +1168,8 @@ function shopSheet(k, body, acts, line){
   hireLoad();   /* the roster's data: a gun's card reads its reach the crew screen's way */
   shelfOnTheClock();   /* a delivery that came while he stood here is on the shelf (rule 504(a)) */
   var items = S.stock[k] || [];
-  var hello = {arms:'Guns and plate, whatever made it through. Everything has a price, mijo.', smith:'Fixed, sharpened, loaded. Pick one.', armourer:'If it stops a pipe, I sell it.'}[k];
-  body.appendChild(speak(k, line || (items.length ? hello : 'Shelves are empty today.')));
+  var hello = {arms:"Whatever you need, we got it. You're lucky we deal in batteries.", smith:'Everything on that wall works. I fixed every fucking piece of it myself.', armourer:'If it stops a pipe, I sell it.'}[k];
+  body.appendChild(speak(k, line || (items.length ? hello : 'My shelves are empty. Come back when the new stock comes in.')));
   mendLines(k, acts);   /* __THE_SMITH_MENDS__: his broken gear first, then the shelf */
   if(S.shopSel && (S.shopSel.k !== k || (S.shopSel.from === 'shelf' ? items.indexOf(S.shopSel.it) < 0 : S.stash.indexOf(S.shopSel.it) < 0))) S.shopSel = null;
   var strip = document.createElement('div'); strip.className = 'shopstrip'; strip.id = 'shopstrip';   /* laid last: it stands at the foot of the sheet while the shelf and the bag scroll behind it */
@@ -1381,7 +1381,7 @@ function wearBought(it, m, w){
   var you = !!m.main, who = manWord(m), Who = who.charAt(0).toUpperCase() + who.slice(1), his = you ? 'Your' : 'His';
   var verb = it.kind === 'weapon' ? (it.hands === 2 ? (you ? ' take the ' : ' takes the ') : (you ? ' carry the ' : ' carries the ')) : it.kind === 'dog' ? (you ? ' keep the ' : ' keeps the ') : (you ? ' wear the ' : ' wears the ');   /* CAMP FIVE: a dog is kept on the belt */
   var gone = [old, off].filter(Boolean).map(shortOf);   /* draft:true, WORDS may better them */
-  var said = Who + verb + shortOf(it) + (it.kind === 'weapon' && it.hands === 2 ? ' in both hands' : it.kind === 'dog' ? ' on ' + (you ? 'your' : 'his') + ' belt. Let it go in a fight' : '') + '.';   /* draft:true */
+  var said = Who + verb + shortOf(it) + (it.kind === 'weapon' && it.hands === 2 ? ' in both hands' : it.kind === 'dog' ? ' on ' + (you ? 'your belt, and you let it loose in a fight' : 'his belt, and he lets it loose in a fight') : '') + '.';   /* draft:true */
   if(gone.length) said += ' ' + his + ' ' + gone.join(' and ' + his.toLowerCase() + ' ') + (gone.length > 1 ? ' are' : ' is') + ' in the stash.';
   window.__WORE = {item:it.id, man:m.name, slot:slot, old:old ? old.id : null, off:off ? off.id : null, said:said, n:(window.__WORE ? window.__WORE.n : 0) + 1};
   return said;
@@ -1393,7 +1393,7 @@ function spareSlot(m){ var C = window.BohemiaRoster; if(!C || !C.bagKeys) return
 function swapAP(){ var R = window.BohemiaRoster && BohemiaRoster.data && BohemiaRoster.data.rules, s = R && R.ap && R.ap.swap_item; return (s && (s.value != null ? s.value : s)) || 4; }
 function shopBuyBag(k, it, m, key){
   var live = shelfLive(k, it); if(!live){ shopRedo(k, 'That one is not on the shelf any more.'); return; }   /* draft:true */
-  it = live; if(bats() < it.price){ S.shopSaid = 'You are short. ' + it.price + ', and you have ' + bats() + '.'; shopStripFill(k); return; }
+  it = live; if(bats() < it.price){ S.shopSaid = 'That costs ' + moneyWord(it.price) + ', and you only have ' + bats() + '.'; shopStripFill(k); return; }
   var fromHim = it.soldRow; if(fromHim){ soldToTake(fromHim); delete it.soldRow; }
   P.debit(S.purse, 'electricity', it.price, 'buy:' + it.id, S.place.name, S.day);
   var ix = S.stock[k].indexOf(it); if(ix >= 0) S.stock[k].splice(ix, 1);   /* that one piece, never another (rule 364) */
@@ -1623,7 +1623,7 @@ function sellJunk(k){
   J.items.forEach(function(it, i){ soldToShelf(k, it, paid[i], slots[i]); });   /* __WHAT_YOU_SELL_SITS_ON_THEIR_SHELF__: SELL THE JUNK too, each back for what it brought */
   bagSave(); post('sellJunk', {items:J.items.map(function(i){ return i.id; }), got:J.got}); sfx('pickup', view.night ? NIGHT_TRIM : null); shelf();
   S.soldNote = 'Sold ' + J.items.length + (J.items.length === 1 ? ' piece' : ' pieces') + ' for ' + moneyWord(J.got) + '. Kept ' + S.stash.length + '.';
-  openB(k, J.got >= 10 ? 'All of it? Bueno. ' + moneyWord(J.got) + ', count them.' : 'Junk for junk money. ' + J.got + '.');
+  openB(k, J.got >= 10 ? "All of it? Fine. That's " + moneyWord(J.got) + ', count it yourself.' : "Junk gets you junk money. Here's " + moneyWord(J.got) + '.');
   return J.got;
 }
 
@@ -1681,8 +1681,8 @@ var TIER_OFFERS = {camp:1, town:2, fortress:3};
    road crew, the lab's animals), never a quest card. Spanglish from his mouth. */
 var RUMOURS = [
   'They say the pump on Lake Mead Boulevard still runs at night. Nobody admits to paying for it.',
-  'Road crew took the corner by the wash again. Six of them, one with a pistol, the rest pipes.',
-  'A trucker swore he saw a dog with a tag in its ear, big as a calf. From the lab, pues.',
+  'The road crew took the corner by the wash again. There are six of them, one with a pistol and the rest with pipes.',
+  'Something the size of a calf dragged a kid off by the tower last night. It had a lab tag in its ear. Stay the fuck away from there.',
   'Somebody is buying copper by the Strip and paying in real batteries. Too good, if you ask me.'
 ];
 var SLOTS = 2;
@@ -2251,8 +2251,8 @@ var STALL_WORDS = {
   valley_thin:[{text:'No caravan comes up this road. What you see is what the valley left us.', draft:true}, {text:'Nobody trucks anything out here. The valley is running dry and we feel it first.', draft:true}],
   valley_dry:[{text:'The valley is out of food, mijo. No caravan comes this way. Half a shelf, and it costs what it costs.', draft:true}, {text:'Nothing left in the valley and no trucks up this road. I put out what I have. It goes fast.', draft:true}],
   /* ECONOMY ELEVEN (rule 544): he carries gear, and the stall is food, meat and goods (stallGearSay; draft:true, WORDS owns them) */
-  gear_here:[{text:'Food, meat, goods. Your guns and your plate go to {where}, mijo.', draft:true}, {text:'I don\'t buy iron. Take it to {where}.', draft:true}],
-  gear_none:[{text:'Food, meat, goods. Nobody in this town buys guns or plate, mijo. Carry them to the next one.', draft:true}, {text:'I don\'t buy iron, and nobody here does. The next town, maybe.', draft:true}]};
+  gear_here:[{text:'I only buy food, meat and goods. Take your guns and your plate to {where}, mijo.', draft:true}, {text:'I don\'t buy fucking iron. Take it to {where}.', draft:true}],
+  gear_none:[{text:'I only buy food, meat and goods. Nobody in this town buys guns or plate, so carry them to the next one.', draft:true}, {text:'I don\'t buy iron, and nobody here does. Try the next town.', draft:true}]};
 /* ==== end __SELL_AT_THE_STALL__ ==== */
 /* ==== __THE_SMITH_MENDS__ (RUN TWO [the smith mends], rule 277, Paolo 10/26: 'if I go to a settlement that has a smith and an armourer
    I should be able to repair my stuff with them pretty easily and quickly... the fact that that's not even an option is insane').
@@ -2378,7 +2378,7 @@ function buildTick(){
   var r = LB.tick(b.site, S.purse, b.century, buildDay(), buildHold()); buildSave(); return r;
 }
 /* no free ground: at his place the plots are there but the place opens them as it grows (rule 347(g)); words draft:true (11/28) */
-function homeNoRoom(){ return (S.home && S.home.planted) ? 'That is all the ground we can work for now. When it stands, we open more.' : 'Every lot here has something on it.'; }
+function homeNoRoom(){ return (S.home && S.home.planted) ? "That's all the ground we can work for now. When it's built, we'll open more." : 'Every lot here has something on it.'; }
 function buildLots(){ return (S.home && S.home.planted && S.home.lotsOpen) ? S.home.lotsOpen : BUILD_LOTS; }   /* __HOME_BASE__: his place opens more lots as it grows */
 /* __ONE_LOT_ONE_THING__ (HOME BASE 4 11/26, rule 479(b)): at his place a lot his own building or a boss's prize stands on is not free
    for a build (measured: the grinder on lot 0, then a wall on lot 0, one key, the grinder gone from his cameras) */
@@ -2396,26 +2396,26 @@ function buildDoes(e){
 /* HELD (rule 88, Paolo 10/10: looks first, features hold): Take it shipped 43 minutes after the hold and is switched off
    in the game until he lifts it; the machinery stays and its gate switches it on to keep it honest. */
 window.BUILD_TAKE_ON = false;
-var BUILD_NO = { NOT_HELD:'This is not our ground. We build where we hold. Take it first.', RUIN:'Nothing goes up on a ruin.',
-  NO_HOLD:'This is not our ground. We build where we hold. Take it first.', CANNOT_AFFORD:'No battery, nothing goes up.',
-  LOT_TAKEN:'Something is already going up there.', KIND_LOCKED:'We do not know how to build that yet.' };
+var BUILD_NO = { NOT_HELD:"This isn't our ground. We only build where we hold the land, so take it first.", RUIN:"We can't build anything on a ruin.",
+  NO_HOLD:"This isn't our ground. We only build where we hold the land, so take it first.", CANNOT_AFFORD:'Without a battery, nothing goes up.',
+  LOT_TAKEN:'Something is already going up there.', KIND_LOCKED:"We don't know how to build that yet." };
 function buildSheet(body, acts, line){
   var LB = window.BohemiaLotBuild, b = buildState(), hold = buildHold();
   /* the place's gossip is the keepers' to say, and this keeper is YOU: the player does not speak it */
   if(line && line === traitLine('build')) line = null;
-  if(!LB || !b.site){ body.appendChild(speak('build', 'Nothing to build with.')); body.appendChild(acts); return show(); }
+  if(!LB || !b.site){ body.appendChild(speak('build', 'We have nothing to build with.')); body.appendChild(acts); return show(); }
   buildTick();
   if(!buildMine()){
     /* TAKE THE NEXT PART ([take the next part], rule 43: what you hold grows by taking). Inside the game, one act:
        go to their gate. The map runs it (one fight there; win and the place is yours, lose and it is a reload). */
-    body.appendChild(speak('build', line || 'This is not our ground. We build where we hold.'));
+    body.appendChild(speak('build', line || "This isn't our ground. We only build where we hold the land."));
     if(window.BUILD_TAKE_ON && buildParent()) acts.appendChild(act('Take it', 'a fight at their gate', function(){
       post('take', {}); heard('You go to their gate.');
     }));
     body.appendChild(acts); return show();
   }
   /* __HOME_BASE__ (HOME BASE 11/8, rule 437(b)): his outfit's camp is not his PLACE until he plants it; then BUILD is the mayor's desk */
-  if(S.home && !S.home.planted){ body.appendChild(speak('build', 'This is a camp, not a place. Find open ground with water and a road, and plant it: PLANT, on your phone. Then we build.'));
+  if(S.home && !S.home.planted){ body.appendChild(speak('build', 'This is just a camp. Find open ground with water and a road, and tap PLANT on your phone. Then we can build.'));
     body.appendChild(acts); return show(); }
   if(S.home && S.home.planted) acts.className = 'acts two' + (S.home.placeRows ? ' three' : '');   /* __HIS_OWN_BUILDINGS__: eleven to build, three across upright, six on its side: the desk keeps its height */
   var free = buildFreeLot(), list = LB.list(b.site, S.purse, hold);
@@ -2425,7 +2425,7 @@ function buildSheet(body, acts, line){
   var fd = S.home && S.home.planted && !S.homeMore && S.home.firstDesk && S.home.firstDesk.length ? S.home.firstDesk : null, FW = (S.home && S.home.firstWords) || {}, fdHid = 0;
   if(fd){ acts.className = 'acts two hfirst'; fdHid = list.filter(function(e){ return fd.indexOf(e.id) < 0; }).length + ((S.home.placeRows && Object.keys(S.home.placeRows).filter(function(k){ return k.charAt(0) !== '_' && k !== 'words'; }).length) || 0);
     list = fd.map(function(id){ return list.filter(function(e){ return e.id === id; })[0]; }).filter(Boolean); }
-  body.appendChild(speak('build', line || (free ? (fd ? (FW.line || 'Food, water, a wall. Start there.') : S.home && S.home.planted ? S.home.name + '. One battery and a day for any of these. What goes up?' : 'One battery and a day for any of these. What goes up?') : homeNoRoom())));
+  body.appendChild(speak('build', line || (free ? (fd ? (FW.line || 'Start with food, water and a wall.') : S.home && S.home.planted ? S.home.name + '. Any of these costs one battery and a day. What do we build?' : 'Any of these costs one battery and a day. What do we build?') : homeNoRoom())));
   if(S.home && S.home.planted && !fd){ var hpr = document.createElement('div'); hpr.className = 'hplanrow'; try{ var hcl = homeCanLine(); if(hcl) hpr.appendChild(hcl); }catch(e){} body.appendChild(hpr); homeDesk(body);
     try{ var hn = homeEarned(); if(hn) body.appendChild(hn); }catch(e){}   /* rule 497: how much of his place he has earned */   /* __WHAT_YOU_BUILD_OPENS_A_DOOR__: what his place can do; __HIS_PLACE_SEEN_AS_HE_WILL_SEE_IT__ (rule 458(c)): no top-down plan, his lots are picked in the feed above */
     var pk = S.homePick, pl = pk != null && b.site ? b.site.lots[pk+',0'] : null;
@@ -2441,11 +2441,11 @@ function buildSheet(body, acts, line){
         if(!pg.ok) return openB('build', pg.locked ? pg.how : 'Not enough ' + Object.keys(pg.need || {}).join(' or ') + ' for that. ' + homeNeedLine(pg.need) + '.');   /* rule 497: the map refuses what is not earned */
         for(var gk in (hrow.cost || {})) S.home.supplies[gk] = (S.home.supplies[gk] | 0) - (hrow.cost[gk] | 0); }
       var r = LB.start(b.site, S.purse, lot, e.id, buildDay(), hold);
-      if(!r.ok) return openB('build', BUILD_NO[r.why] || 'It will not go up.');
+      if(!r.ok) return openB('build', BUILD_NO[r.why] || "It won't go up.");
       buildSave(); post('build', {id:e.id, lot:lot, day:buildDay()}); shelf(); try{ homeLandOn('h' + lot.x, e.id); }catch(er){}   /* ONE CAMERA, AND THE PLOTS ON THE LAND (11/28): on the plot he tapped */
       heard('The ' + e.name.toLowerCase() + ' goes up. It stands tomorrow.');
       if(S.home && S.home.planted && HF.on){ hide(); return; }   /* plan G (HOME BASE 7): at his place the sheet steps aside and the camera shows the lot taped off, going up tonight */
-      openB('build', 'It goes up tonight. Tomorrow it stands.');
+      openB('build', 'We build it tonight, and it stands tomorrow.');
     }, !lk && (!free || !e.affordable || !!short));
     if(hrow){ row.dataset.build = e.id; if(short) row.dataset.short = Object.keys(short).join(','); if(lk){ row.classList.add('hlock'); row.dataset.locked = '1'; }
       var hem = row.querySelector('em'); if(hem){ var hc = lk ? lk.short : '1 BATTERY' + (hrow.cost ? ' ' + homeGoodsWords(hrow.cost) : ''), hg = hrow.gives ? '+' + homeGoodsWords(hrow.gives) + '/DAY' : String(hrow.line || '').toUpperCase();
@@ -2728,7 +2728,7 @@ function homeClimb(name){ try{ var c = JSON.parse(localStorage.getItem('bohemia.
 function homePlaceSheet(k, t){
   var body = document.getElementById('sbody'); body.textContent = ''; var W = homeWords(), HM = homeHM(), acts = document.createElement('div'); acts.className = 'acts';
   var t0 = performance.now(), guard = function(fn){ return function(){ if(performance.now() - t0 < 450) return; fn(); }; };
-  if(!t.done){ body.appendChild(speak('build', 'It goes up tonight. Tomorrow it stands.')); }
+  if(!t.done){ body.appendChild(speak('build', 'We build it tonight, and it stands tomorrow.')); }
   else if(t.id === 'yard'){ body.appendChild(speak('build', W.yard || '')); if(innerWidth > innerHeight || HF.on) acts.className = 'acts two';   /* __THE_STATION__: upright too, under the zoomed yard */   /* __HIS_PLACE_SEEN_AS_HE_WILL_SEE_IT__: on its side his men in two columns, so the camera keeps glass to show the yard */
     var tr = (S.home && S.home.trained) || {};
     shopCrew().forEach(function(m){ var on = tr[m.name] && tr[m.name].left > 0, lv = homeClimb(m.name), cost = window.parent.BohemiaHome ? window.parent.BohemiaHome.trainCost(lv) : 2;
@@ -2793,7 +2793,7 @@ function homePlaceRows(acts){ var H = S.home, R = H && H.placeRows; if(!R) retur
       var r = HM.placeBuild(id); if(!r || !r.ok) return openB('build', r && r.why === 'SHORT' ? homeNeedLine(r.need) + '.' : homeNoRoom());
       P.debit(S.purse, 'electricity', 1, 'build:' + id, S.place.name, buildDay()); shelf(); homeRefresh();
       try{ var pl0 = (S.home.places || []).filter(function(p){ return p.id === id; })[0]; if(pl0) homeLandOn('h' + pl0.lot, id); }catch(er){}   /* ONE CAMERA, AND THE PLOTS ON THE LAND (11/28): on the plot he tapped */
-      heard('The ' + String(row.name).toLowerCase() + ' goes up. It stands tomorrow.'); openB('build', 'It goes up tonight. Tomorrow it stands.'); }, !lk && (have || short || bats() < 1));
+      heard('The ' + String(row.name).toLowerCase() + ' goes up. It stands tomorrow.'); openB('build', 'We build it tonight, and it stands tomorrow.'); }, !lk && (have || short || bats() < 1));
     var em = b.querySelector('em') || (function(){ var e = document.createElement('em'); b.appendChild(e); return e; })();
     em.textContent = ''; em.className = 'hcost'; [have ? 'BUILT' : lk ? lk.short : '1 BATTERY' + (row.cost ? ' ' + homeGoodsWords(row.cost) : ''), String(row.line || '').toUpperCase()].forEach(function(x){ var sp2 = document.createElement('span'); sp2.textContent = x; em.appendChild(sp2); });
     b.dataset.place = id; if(short) b.dataset.short = '1'; if(lk){ b.classList.add('hlock'); b.dataset.locked = '1'; } acts.appendChild(b); }); }
@@ -3769,10 +3769,10 @@ function townMixClose(){
    valley's own roll, as a local knows it, the road's hours and the way it lies, and 'you know the place' when his map has been there).
    No neighbour in the street: the line still comes, from the nearest keeper. Draft:true. ==== */
 var SHUT_SAY = {   /* draft:true: what the neighbour says about the shut one, then what is sold where */
-  smith: ['The gun shop? Shut since the money died.', 'guns'], armourer: ['Nobody sells armour here, not for years.', 'armour'],
-  arms: ['That stall went empty after the raids.', 'guns and armour'], bar: ['The bar closed when the owner did.', 'a bar'],
-  barber: ['No barber here. People cut their own.', 'a barber'], clinic: ['No doctor here. You get sick, you pray.', 'a doctor'],
-  dogs: ['The kennel? The dogs ate the last of the feed, then they ate the dogs.', 'dogs'], train: ['Nobody drills in that yard any more.', 'a yard'] };
+  smith: ["The gun shop? It's been shut since the money died.", 'guns'], armourer: ["Nobody's sold armour here in years.", 'armour'],
+  arms: ['That stall got cleaned the fuck out in the raids.', 'guns and armour'], bar: ['The bar closed when the owner died.', 'a bar'],
+  barber: ["There's no barber here. People cut their own hair.", 'a barber'], clinic: ["There's no doctor here. If you get sick, you pray.", 'a doctor'],
+  dogs: ['The kennel? The dogs ate the last of the feed, and then people ate the dogs.', 'dogs'], train: ['Nobody trains in that yard any more.', 'a yard'] };
 function shutAt(x, y){
   if(!VAR || !VAR.closedBoxes || inPad(x, y)) return null;
   var px = (x - view.ox)/view.s, py = (y - view.oy)/view.s, m = 22/view.s, best = null, area = Infinity;
@@ -3785,7 +3785,7 @@ function shutLine(k){
   if(k === S.webShut && S.leaders && S.leaders.shop && S.leaders.shop.says && S.leaders.shop.says.shut) return S.leaders.shop.says.shut;   /* FACTIONS TWO: the feud shut it */
   var w = SHUT_SAY[k] || ['That place is shut.', 'one'], n = S.place && S.place.near && S.place.near[k];
   if(n === undefined) return w[0];
-  if(!n) return w[0] + ' Nobody close has ' + w[1] + (k === 'smith' || k === 'armourer' || k === 'arms' ? ' that I know of. Try the forts.' : ', not that I know.');
+  if(!n) return w[0] + ' Nobody close has ' + w[1] + (k === 'smith' || k === 'armourer' || k === 'arms' ? ' that I know of. Try the forts.' : ' that I know of.');
   var tn = String(n.name).charAt(0).toUpperCase() + String(n.name).slice(1);
   return w[0] + ' ' + tn + ' has ' + w[1] + ', ' + shutHours(+n.hours || 0) + ' ' + n.dir + '.' + (n.been ? ' You know the place.' : '');
 }
@@ -5198,7 +5198,7 @@ function campSheet(k){
   acts.className = 'acts'; S.sheetFor = k;
   if(k === 'tent'){
     var bill = c.bill || {}, night = c.night;
-    campSay(body, night ? 'Fire\'s low. The men are down for the night. We go when you say.' : 'We rest. Every hour here is an hour the valley moves without us.');   /* draft:true */
+    campSay(body, night ? "The fire's low and the men are asleep. We leave when you say." : 'We rest here. Every hour we sit, the valley moves on without us.');   /* draft:true */
     campLine(acts, campTitle() + (night ? '   NIGHT' : '   DAY') + '   AN HOUR A BEAT WHILE YOU REST').dataset.k = 'tenttime'; S.tentKey = tentKey(c);   /* CAMP: the hour changes this line in place */
     if(bill.perNight != null) campLine(acts, 'THE NIGHT COSTS ' + moneyWord(bill.perNight).toUpperCase() + (bill.daysLeft != null ? '   ' + bill.daysLeft + ' NIGHTS LEFT LIKE THIS' : ''));   /* draft:true */
     if(c.cleared) campLine(acts, c.cleared, 'gridh warn');
@@ -5207,7 +5207,7 @@ function campSheet(k){
     if(!(window.BohemiaCampLook && BohemiaCampLook.phoneOn())) acts.appendChild(act('Break camp', '', function(){ document.getElementById('leave').click(); }));   /* __CAMP_TWO__ (rule 286(b)): the phone's HEAL is the camp's one door */
   } else if(k === 'fire'){   /* __CAMP_TWO__: the fire is the hour, and what every man is doing in it */
     var bill2 = c.bill || {}, night2 = c.night;
-    campSay(body, night2 ? 'Fire\'s low. Somebody\'s always awake. We go when you say.' : 'Every hour here is an hour the valley moves without us. The hurt need it.');   /* draft:true */
+    campSay(body, night2 ? "The fire's low, but somebody's always awake. We leave when you say." : 'Every hour we sit here, the valley moves on without us. But the hurt need the rest.');   /* draft:true */
     campLine(acts, campTitle() + (night2 ? '   NIGHT' : '   DAY') + '   AN HOUR A BEAT WHILE YOU REST');
     if(bill2.perNight != null) campLine(acts, 'THE NIGHT COSTS ' + moneyWord(bill2.perNight).toUpperCase());   /* draft:true */
     if(c.cleared) campLine(acts, c.cleared, 'gridh warn');
@@ -5228,7 +5228,7 @@ function campSheet(k){
     var FP = OF.filter(function(f){ return f.id === pk; })[0]; if(FP) acts.appendChild(retinueCard(FP, { cls: 'retdetail', nobutton: true }));
   } else if(k === 'cart'){
     var ca = C ? C.cart() : {level:0, next:null};
-    campSay(body, ca.next ? 'Everything we own rides on this. More room, more we carry out of every fight.' : 'That\'s as much as we can drag around.');   /* draft:true */
+    campSay(body, ca.next ? 'Everything we own rides on this cart. More room means we carry more out of every fight.' : 'That\'s as much as we can drag around.');   /* draft:true */
     campLine(acts, 'THE STASH HOLDS ' + BAG_SLOTS + (ca.now ? '   YOU HAVE ' + ca.now.word : ''));
     if(ca.next) acts.appendChild(act(ca.next.word.charAt(0) + ca.next.word.slice(1).toLowerCase() + ', ' + ca.next.slots + ' more', moneyWord(ca.next.price).toUpperCase(), function(){
       if(bats() < ca.next.price){ heard('Not enough batteries.'); return; }
@@ -5703,12 +5703,12 @@ function tapPerson(x, y, bodiesOnly){
   TAPPED.i = again ? (TAPPED.i + 1) % L.length : 0; TAPPED.who = L; TAPPED.x = x; TAPPED.y = y; TAPPED.t = now;
   return L[TAPPED.i];
 }
-var STREET_LINES = ["Órale, you're new here. Don't drink from the wash, it'll eat you up.",
-  "Batteries or nothing, carnal. Nobody takes paper since the dollar died.",
-  "My cousin went out past the fence last week. Haven't seen him since, so.",
-  "You with a crew? Then keep them close. Things walk at night out here.",
-  "The stall had meds yesterday. Gone by noon, ni modo.",
-  "Mira, if you see a man with a chip behind his ear, walk the other way."];
+var STREET_LINES = ["You're new here, huh? Don't drink from the wash. That shit will eat your insides.",
+  "It's batteries or nothing here, carnal. Nobody has taken paper money since the dollar died.",
+  "My cousin went out past the fence last week, and nobody has seen him since. I'm scared as shit, man.",
+  "Are you with a crew? Keep them close. Some nasty shit walks around out here at night.",
+  "The stall had meds yesterday, and they were all gone by noon. God damn it.",
+  "If you see a man with a chip behind his ear, walk the other way. I'm not fucking around."];
 /* WHO ARE YOU (PEOPLE [ask the crowd], 10/19): a person in the crowd is SOMEBODY ON THE STREET until you ask, the people
    engine's own ruling (A NAME IS EARNED, NEVER GIVEN: nameOf is null for a stranger). Ask, and they answer from the one
    roll (engine/bohemia_names.js) keyed by this place and their spot in the crowd, the name reading as the face they wear.
@@ -6904,7 +6904,7 @@ function openB(k, line){
     hireLoad();   /* __THE_BEST_RECRUIT_AT_THE_TOP__: the calculator's files, before the first card */
     var calc = ceilReady() || HIRE.rosterFailed;
     var cs = clockSay('men');   /* WORLD 19 (rule 504(a)): when the next men come */
-    body.appendChild(speak(k, line || (men.length ? besideLead() + ' Look them over, it costs nothing to look.' + (cs ? ' More come looking ' + cs + '.' : '') : RT.length ? 'Nobody wants the posts today. A few by the door would travel with a crew, though. Talk to them.' + (cs ? ' New faces ' + cs + '.' : '') : (cs ? 'Nobody here wants work right now. New faces come ' + cs + ', ya sabes.' : 'Nobody here wants work right now. Come back after the next job, ya sabes.'))));
+    body.appendChild(speak(k, line || (men.length ? besideLead() + ' Look them over. It costs nothing to look.' + (cs ? ' More come looking ' + cs + '.' : '') : RT.length ? "Nobody's at the posts today. A few people by the door want to travel with a crew, though. Go talk to them." + (cs ? ' New faces ' + cs + '.' : '') : (cs ? 'Nobody here wants work right now. New faces come ' + cs + '.' : 'Nobody here wants work right now. Come back after your next job.'))));
     /* THE POSTS (Battle Brothers' recruits, Grok's 'see the hire'): every man's card before you pay */
     /* __THE_BEST_RECRUIT_AT_THE_TOP__: the best at the absolute top, every visit; the header's one tap switches the order */
     if(men.length && calc){ S.hallMed = hallMedians(men); if(S.hallMed) acts.appendChild(hallSortBar()); hallSorted(men).forEach(function(r){ acts.appendChild(hireCard(r)); }); }
@@ -6968,9 +6968,9 @@ function openB(k, line){
     body.appendChild(speak(k, line || 'Sit down. A new cut, a new face, one battery. Who are you becoming?'));
     acts.appendChild(act('Sit in the chair', '1 battery', function(){
       var r = window.BohemiaBarber ? BohemiaBarber.visit(S.purse, S.day, S.place.name) : {ok:false,why:'NO_BARBER'};
-      if(!r.ok) return openB('barber', r.why==='CANNOT_AFFORD' ? 'No battery, no chair. Sorry, mijo.' : 'The chair is broken today.');
+      if(!r.ok) return openB('barber', r.why==='CANNOT_AFFORD' ? "You don't have a battery, so no chair. Sorry, mijo." : 'The chair is broken today.');
       post('barber',{opens:r.opens}); shelf();
-      openB('barber','Bueno. Tell me what you want.');
+      openB('barber','Okay. Tell me what you want.');
       var sb = document.getElementById('sbody').querySelector('.acts'); sb.textContent='';
       /* THE BARBER IS THE SAME SCREEN AS THE START (CHARACTER TEN, VAMILY rule 518(d), rule 263): the chair he made himself in, opened on
          the man he is now; DONE writes him once (bohemia.main.v1) and every screen puts him together again from his new parts */
@@ -6978,7 +6978,7 @@ function openB(k, line){
         var top = document; try{ if(window.top && window.top.document) top = window.top.document; }catch(e){}
         if(!window.BohemiaMainMan){ heard('The mirror is cracked through.'); return; }
         post('barber',{open:'the mirror'});
-        BohemiaMainMan.make({ doc: top, mode: 'barber', onDone: function(r){ post('barber',{done:r.look, parts:r.parts||null}); heard(r.look==='main' ? 'A new man in the old mirror.' : 'The same man as before.'); } });
+        BohemiaMainMan.make({ doc: top, mode: 'barber', onDone: function(r){ post('barber',{done:r.look, parts:r.parts||null}); heard(r.look==='main' ? "There's a new man in the old mirror." : 'The same man looks back at you.'); } });
       }));
     }, bats()<1));
   }
@@ -6989,11 +6989,11 @@ function openB(k, line){
        up to four a visit; each lifts the company's morale a step and the town's opinion of you by a
        tenth (GROK_118), and the keeper tells you one thing he heard, out of his own mouth */
     var price = roundPrice(), roundsLeft = 4 - (S.rounds||0);
-    var bw = speak(k, line || (roundsLeft > 0 ? 'A round for the whole crew, ' + price + ' batter' + (price===1?'y':'ies') + '. Drink, and I tell you what I heard.' : 'That is enough for one night. Come back tomorrow.'));
+    var bw = speak(k, line || (roundsLeft > 0 ? 'A round for the whole crew is ' + price + ' batter' + (price===1?'y':'ies') + ". Drink up, and I'll tell you what I heard." : "That's enough for one night. Come back tomorrow."));
     if(free){ bw.dataset.news = free.id; post('news', {free:true, rumour:free.id, about:free.place, trait:free.trait, line:free.says}); }
     body.appendChild(bw);
     acts.appendChild(act('Buy the crew a round', moneyWord(price), function(){
-      if(bats() < price) return openB('bar', 'No batteries, no round, compa.');
+      if(bats() < price) return openB('bar', 'No batteries, no fucking round, compa.');
       P.debit(S.purse, 'electricity', price, 'bar:round', S.place.name, S.day);
       S.rounds = (S.rounds||0) + 1;
       var rm = nextRumour();
@@ -7004,7 +7004,7 @@ function openB(k, line){
       if(typeof S.opinion !== 'number') relMove(null, 'drink_for_patrons');   /* the wiki's +0.1, kept when the game hands no bar */
       sfx('bar_glass', view.night ? NIGHT_TRIM : null);
       if(rm && rm.mark) post('rumour', {rumour:rm, mark:rm.mark});
-      shelf(); openB('bar', rm ? rm.says : 'Nothing new tonight. Drink anyway.');
+      shelf(); openB('bar', rm ? rm.says : "I've got nothing new tonight. Drink anyway.");
       var sb = document.getElementById('sbody').querySelector('.acts'), tag = document.createElement('div'); tag.className = 'slots';
       /* no 'Marked on your map' any more: nothing on the map draws a rumour's mark (ECONOMY day 75, 3d), so the line was a
          promise the interface broke; the act still posts it for the day the map draws one */
@@ -7029,7 +7029,7 @@ function openB(k, line){
     var CW = window.BohemiaCondition ? BohemiaCondition.wounded() : [];
     if(CW.length && !(S.wounded && S.wounded.length)){
       var climbL = {}; try{ climbL = JSON.parse(localStorage.getItem('bohemia.climb.v1') || '{}') || {}; }catch(e){}
-      body.appendChild(speak(k, line || 'Let me see them. Half the days, and half of what the wound takes off him, if you can pay. They walk out with you.'));
+      body.appendChild(speak(k, line || "Let me see them. Least I can do is stop the infection. You definitely don't want that pus bomb to explode."));
       CW.forEach(function(cw){
         var cl = climbL[cw.name] || {}, w = { name: cw.name, days: cw.days, level: cl.level || 1 }, price = clinicPrice(w), medic = !!(S.hired && S.hired.medic);
         /* ONE HALVING (rule 241(b); EYES [eyes: the clinic twice]: the treated card offered 'Treat DESI: 13 days to 7' for 26 more): a
@@ -7041,31 +7041,31 @@ function openB(k, line){
         if(cw.treated) return;
         var af = BohemiaInjuryCard.after(cw.injury, medic);
         var bt = act('Treat ' + cw.name + ': ' + cw.days + ' days to ' + (af ? af.days : cw.days) + ', half the wound', moneyWord(price), function(){
-          if(bats() < price) return openB('clinic', 'That is ' + moneyWord(price) + ' for ' + cw.name + '. You have ' + bats() + '.');
+          if(bats() < price) return openB('clinic', 'That costs ' + moneyWord(price) + ' for ' + cw.name + ', and you only have ' + bats() + '.');
           P.debit(S.purse, 'electricity', price, 'clinic:' + cw.name, S.place.name, S.day);
           var t = BohemiaCondition.treat(cw.name, { medic: medic });
           if(t) campDeed('treat', null);   /* STAFF 4 (rule 499(h)): the Surgeon's 'Treat 5 men with Injuries at a temple' */
           post('clinic', {who:cw.name, before:cw.days, days:t ? Math.ceil(t.left - 1e-9) : cw.days, price:price, halved:true}); shelf();
-          openB('clinic', 'Done. ' + cw.name + ' walks out with you. ' + (t ? Math.ceil(t.left - 1e-9) : cw.days) + ' days instead of ' + cw.days + ', and the wound bites half as hard. What he lost for good stays lost.');
+          openB('clinic', 'Done. ' + cw.name + ' walks out with you. He heals in ' + (t ? Math.ceil(t.left - 1e-9) : cw.days) + ' days instead of ' + cw.days + ', and the wound hurts half as much. What he lost for good stays lost.');
         }, cw.treated || bats() < price);
         bt.dataset.treat = cw.name; acts.appendChild(bt);
       });
     } else {
     /* ==== end __THE_CLINIC_HALVES_BOTH__ (the old list, for an older caller, follows) ==== */
     var hurt = woundedList();
-    body.appendChild(speak(k, line || (hurt.length ? 'Leave them with me. I can halve the days, if you can pay.'
-      : (window.BohemiaImplantClinic && BohemiaImplantClinic.carries(IMPLANT_CLINIC) ? BohemiaImplantClinic.idleLine() : 'Nobody in your crew is hurt right now, gracias a Dios. Come back when somebody is.'))));   /* PERKS 6: a clinic with parts never sends him away */
+    body.appendChild(speak(k, line || (hurt.length ? 'Leave them with me. If you can pay, I can cut the time in half.'
+      : (window.BohemiaImplantClinic && BohemiaImplantClinic.carries(IMPLANT_CLINIC) ? BohemiaImplantClinic.idleLine() : 'Nobody in your crew is hurt right now, thank God. Come back when somebody is.'))));   /* PERKS 6: a clinic with parts never sends him away */
     hurt.forEach(function(w){
       var price = clinicPrice(w), cut = Math.ceil(w.days/2) - ((S.hired && S.hired.medic) ? 1 : 0);
       var row = document.createElement('div'); row.className = 'slots';
       row.textContent = w.name + ': ' + w.injuryName + ', ' + w.days + ' day' + (w.days===1?'':'s') + ' left' + (w.pain ? '. ' + w.pain : '');
       acts.appendChild(row);
       acts.appendChild(act('Treat ' + w.name + ': ' + w.days + ' days to ' + Math.max(1, cut), moneyWord(price), function(){
-        if(bats() < price) return openB('clinic', 'That is ' + moneyWord(price) + ' for ' + w.name + '. You have ' + bats() + '.');
+        if(bats() < price) return openB('clinic', 'That costs ' + moneyWord(price) + ' for ' + w.name + ', and you only have ' + bats() + '.');
         P.debit(S.purse, 'electricity', price, 'clinic:' + w.name, S.place.name, S.day);
         var before = w.days; w.days = Math.max(1, cut); w.treated = true; campDeed('treat', null);   /* STAFF 4 (rule 499(h)) */
         post('clinic', {who:w.name, before:before, days:w.days, price:price}); shelf();
-        openB('clinic', w.name + ' stays with me. ' + w.days + ' day' + (w.days===1?'':'s') + ' instead of ' + before + '.');
+        openB('clinic', w.name + ' stays with me. He heals in ' + w.days + ' day' + (w.days===1?'':'s') + ' instead of ' + before + '.');
       }, w.treated || bats() < price));
     });
     }   /* __THE_CLINIC_HALVES_BOTH__: the old list's end */
@@ -7078,7 +7078,7 @@ function openB(k, line){
     var l = left();
     var dead = deadLeft();
     body.appendChild(speak(k, line || (dead ? 'There was a fight here. ' + dead + (dead === 1 ? ' body' : ' bodies') + ' still in the lot with their rounds on them.'
-      : l.left===0 ? 'Nothing left on this lot. You took it all.' : 'Four hours on the block. Houses, yards, the wrecks. Keep the beat.')));
+      : l.left===0 ? "There's nothing left on this lot. You took it all." : 'We search the block for four hours: the houses, the yards and the wrecks. Keep the beat.')));
     /* __SEARCH_THE_LOT_ANSWERS__ (TOWN FIX 11/9, rule 438(b)): the button is never grey and never silent. Nothing left says so on
        the button itself and in YOU's mouth when he presses it; otherwise the game opens with something on the glass at once */
     acts.appendChild(act('Search the lot', (l.left===0 && !dead) ? 'nothing left' : '4 hours', function(){
@@ -7128,16 +7128,16 @@ function lotWorld(){
 /* why the lot cannot be searched right now, in YOU's words, or null when it can (never a grey button) */
 function lotWhyNot(){
   if(deadLeft() > 0) return null;
-  if(!window.BohemiaScavenge) return 'I cannot work the lot right now. Nothing spent.';
-  if(left().left <= 0) return 'Nothing left on this lot. You took it all.';
+  if(!window.BohemiaScavenge) return "I can't search the lot right now. It cost you nothing.";
+  if(left().left <= 0) return "There's nothing left on this lot. You took it all.";
   return null;
 }
 /* the plain search (one roll, four hours): the dead first, and the way back when the game cannot open */
 function lotQuick(pre){
   var r = scavenge(); post('scavenge',{result:r, kind:r.got || null}); shelf();
-  openB('lot', (pre || '') + (r.why==='PICKED_CLEAN' ? 'Nothing left on this lot. You took it all.'
-             : r.got ? FIND_SAYS[r.got] + (r.fromFight ? ' Off one of the dead.' : ' ' + r.left + ' left on this lot.')
-             : 'Four hours. Nothing.'));
+  openB('lot', (pre || '') + (r.why==='PICKED_CLEAN' ? "There's nothing left on this lot. You took it all."
+             : r.got ? FIND_SAYS[r.got] + (r.fromFight ? ' We took it off one of the dead.' : ' There are ' + r.left + ' more things on this lot.')
+             : 'Four hours of digging, and we found jack shit.'));
   return r;
 }
 function left(){
@@ -7155,9 +7155,9 @@ function left(){
    stall's; the rest is posted, like the stall's water and meds. */
 var FIND = ['food', 'medicine', 'battery', 'tape', 'ammo', 'water'];
 var FIND_GOOD = {food:'food', medicine:'meds', battery:'batteries', tape:'tape', ammo:'rounds', water:'water'};
-var FIND_SAYS = {food:'A can of beans under a car seat. One ration.', medicine:'A first-aid kit with one dose still sealed.',
-  battery:'A battery out of a dead flashlight. Still holds a charge.', tape:'Half a roll of tape in a toolbox.',
-  ammo:'Six rounds loose in a jacket pocket.', water:'A gallon jug, cap still on. Four litres.'};   /* draft:true, YOU speak them (the player is not Spanglish) */
+var FIND_SAYS = {food:"There was a can of beans under a car seat. That's one ration.", medicine:'We found a first-aid kit with one dose still sealed.',
+  battery:'We pulled a battery out of a dead flashlight, and it still holds a charge.', tape:'We found half a roll of tape in a toolbox.',
+  ammo:'We found six rounds loose in a jacket pocket.', water:"We found a gallon jug with the cap still on. That's four litres of water."};   /* draft:true, YOU speak them (the player is not Spanglish) */
 function fightKey(f){ return S.place.name + ':' + (f.day|0); }
 function deadLeft(){ var n = 0; (S.fights||[]).forEach(function(f){ n += Math.max(0, (f.fallen|0) - ((S.deadTaken||{})[fightKey(f)]|0)); }); return n; }
 function searchBody(){ S.deadTaken = S.deadTaken || {}; var fs = S.fights||[];
@@ -7216,7 +7216,7 @@ function scavFallback(why){
   if(!S.scavOpen && !document.getElementById('scavgame')) return null;
   scavGone(); S.day = Math.max(0, S.day - 1);
   post('scavenge-fallback', { why: String(why || 'failed') });
-  return lotQuick('The block would not come up, so I looked the quick way. ');
+  return lotQuick("The block wouldn't come up, so I searched it the quick way. ");
 }
 var SCAV_LOAD_MS = 15000;   /* the game's page answers inside this or the plain search runs (a phone on a slow line still gets his four hours) */
 /* ==== __THE_LOT_IS_BAKED_WHILE_HE_READS__ (PLUMBER 8, 11/17/26; rule 441(c), ask row 632, with SCAVENGE's page; the opening's MOVE is
@@ -7302,7 +7302,7 @@ window.scavDone = function(out){
   out = out || {};
   if(!out.played && out.board == null && /did not come|failed/.test(String(out.why || ''))) return scavFallback(out.why);   /* __SEARCH_THE_LOT_ANSWERS__ */
   if(!out.played && out.board == null && out.why === 'left early'){ scavGone(); S.day = Math.max(0, S.day - 1); post('scavenge-done', { why: out.why, played: 0, found: 0, kinds: [] }); shelf();
-    openB('lot', 'Left it before I started. Nothing spent.'); return []; }
+    openB('lot', 'We left before we started, so it cost nothing.'); return []; }
   scavGone();
   var paid = [];
   (out.finds || []).forEach(function(fd){ var r = scavPay(fd); if(r) paid.push(r); });
@@ -7310,8 +7310,8 @@ window.scavDone = function(out){
   post('scavenge-done', { why: out.why || null, played: out.played | 0, found: paid.length, kinds: paid.map(function(r){ return r.got; }) });
   shelf();
   var n = paid.length, l = left().left;
-  openB('lot', !n ? 'Four hours. Nothing.'
-    : FIND_SAYS[paid[0].got] + (n > 1 ? ' And ' + (n - 1) + (n === 2 ? ' more thing' : ' more things') + ' in the bag.' : '') + (l ? ' ' + l + ' left on this lot.' : ' Nothing left on this lot.'));
+  openB('lot', !n ? 'Four hours of digging, and we found jack shit.'
+    : FIND_SAYS[paid[0].got] + (n > 1 ? ' And ' + (n - 1) + (n === 2 ? ' more thing' : ' more things') + ' in the bag.' : '') + (l ? ' There are ' + l + ' more things on this lot.' : " There's nothing left on this lot."));
   return paid;
 };
 /* ==== end __SCAVENGE_ON_THE_DIAL__ ==== */
@@ -7328,9 +7328,9 @@ window.scavDone = function(out){
 var ARRIVE_MS = 2000;
 var TIER_WORD = {camp:'A CAMP', town:'A TOWN', fortress:'A FORTRESS'};
 var TIER_LINE = {
-  camp: 'Not much out here, mijo. A board, a stall, and whoever is still standing.',
-  town: 'Bienvenido. Batteries talk here, so keep yours where we can hear them.',
-  fortress: 'You are inside the walls now. Behave, and the walls are yours too.'
+  camp: 'There is not much out here. We have a job board, a stall, and whoever is still standing.',
+  town: "We hope you're peaceful, guys. We're trying to restart civilization round here, okay?",   /* WORDS FIVE 12/6: his starred Elder (card 1.7), cut in two so a two-second card can be read: the rest is the fortress's */
+  fortress: "You're inside the walls now. Don't go around putting these families out of their misery, alright?"
 };
 var REL = null;
 var REL_WAIT = [];   /* JOBS 11/17 (rule 453 (1)): the jobs settled before the bands have loaded wait for them (measured on the alpha held sideways:
@@ -7368,7 +7368,7 @@ function bandOf(v){
   return v < 0 ? B9[0].id : B9[B9.length-1].id;
 }
 /* THE FIRST TOWN (TUNING's change 7, rule 133): the first time ever, the elder says where the three things are, once (draft) */
-var FIRST_TOWN_LINE = "Work's on the board, mijo. Men for hire wait at the posts, and the bar has drink.";
+var FIRST_TOWN_LINE = "If you want work, it's on the board. Men looking for a crew wait by the posts, and the bar is open.";
 var FIRSTKEY = 'bohemia.firsttown.v1';
 function firstTown(){ try{ return !localStorage.getItem(FIRSTKEY); }catch(e){ return false; } }
 function arrivalLine(){ if(firstTown()) return FIRST_TOWN_LINE; return (S.leaders && S.leaders.says) || traitLine('board') || TIER_LINE[S.place.tier] || TIER_LINE.town; }   /* FACTIONS TWO: what he did lately, from his own mouth */

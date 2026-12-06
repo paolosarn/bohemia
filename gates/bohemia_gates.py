@@ -11006,6 +11006,13 @@ GATES = [
      "(N1), scrolling down to MORE (N2), the tap on MORE (N3) and scrolling every homework card behind it (N4); the fixes in the page "
      "(N5); no page error (N6). A part that hitches is walked again; red only when both walks hitch. Planted: the tab with the fixes "
      "taken out, caught at the open. Runs alone (it measures time). A browser, under a minute", False),
+    ('THE TOWN WORDS ARE WHOLE ENGLISH', ['python3', 'gates/the_town_words_are_whole_english_gate.py'],
+     "WORDS FIVE gate, 12/6, VAMILY rules 539(d), 552, 553 (Paolo 12/6: 'All the broken English in this game needs to be fixed, bro. All of it.'; "
+     "'people are gonna cuss'). WORDS FIVE's half (the towns, shops, stalls, kennel, yard, phone, help): every live line read and checked "
+     "(tools/bohemia_words_five_plain.py check: no clipped notes with the verb cut out, no 'it pays', no sentence over 26 words, nothing said "
+     "twice, nothing bleeped); a new failing line refused, the old list (records/words_five/the_old_town_words.json) only shrinks under its "
+     "ratchet (0 at 12/6zze); the street, the bar and the keepers curse in at least one line in five and never every line; the Elder and the "
+     "help clean; Spanish in 15% of spoken lines at most, none in the player's mouth; the spoken lines pass WORDS FOUR's faults() too (one check for every mouth). Planted: 10 plants caught, one good line passes. Seconds", False),
     ('THE VOICE HOLDS', ['python3', 'gates/the_voice_holds_gate.py'],
      "WORDS THREE gate, 11/20, VAMILY rules 454(a)(d), 455, 461 (ask rows 628, 637, 643; PAOLO 11/17: 'don't do anything to fix it yet'). "
      "The gate that will hold the game to THE VOICE the day he says go, BUILT AND ASLEEP: it rewrites nothing and opens nothing. A mouth "
