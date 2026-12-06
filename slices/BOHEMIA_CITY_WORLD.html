@@ -23216,6 +23216,10 @@ function huntDraw(ox, oy){
     g.restore();
     try{ MAP_DREW.fleeRoad = HUNT_FLEE.length; }catch(_e){}
   }
+  /* WORLD 28 12/6 (rule 536(f)): the crew coming for him is drawn only inside his sight, plate and all; out of it the game still
+     knows where it is and it still hunts him (Battle Brothers: it walks out of the dark at the edge of your circle) */
+  HUNT.seen = mapShows('hunt', HUNT.at[0], HUNT.at[1]);
+  if(!HUNT.seen){ HUNT.box = null; return; }
   var L = null;
   fy -= mapStandLift(HUNT.at[0], HUNT.at[1]); MAP_DEPTH.ref = mapDepthRef(HUNT.at[0], HUNT.at[1]);   /* __YOU_WALK_BEHIND_IT__ */
   try {
@@ -23340,8 +23344,9 @@ window.addEventListener('message', function(ev){ mapStartIn(ev && ev.data); });
    drawn wherever it walked, through every building (Battle Brothers draws a party only inside your sight).
    NOW a roaming party is on the glass only where he could see it: the blocks round him (one ring), and straight down the
    street he stands on, both ways along it, block by block while the blocks between are street (a road district), 4 blocks
-   by day or lit, 1 at night in the dark; past the valley's edge, open ground, a 6-block circle by day, 3 at night. A crew
-   coming for him keeps its plate (it is coming); his own jobs stay where he put them; the towns are places, not walkers.
+   by day or lit, 1 at night in the dark; past the valley's edge, open ground, a 6-block circle by day, 3 at night. The towns are
+   places, not walkers. WORLD 28 12/6 (rule 536(f)): the two exceptions are gone: a crew coming for him is drawn only in sight (it
+   still hunts him out of it), and his jobs' people are drawn only in sight (a job's place keeps its pin); mapShows, below.
    The bench's valley (bohemia.fog.off, the checkers' default) sees everything, as before. ==== */
 var SIGHT = { on: true, street: 4, ring: 1, dark: 1, open: 6, openNight: 3 };
 var SIGHT_ROAD = { freeway: 1, arterial: 1, interchange: 1, strip: 1, beltway: 1, rail: 1, speedway: 1 };
@@ -23365,6 +23370,22 @@ function mapSees(x, y){
   return true;
 }
 try { window.mapSees = mapSees; } catch (_e) {}
+/* WORLD 28 12/6 (rule 536(f), records/BOHEMIA_WORLD_TWENTY_EIGHT_NOTHING_LIVING_WHERE_HE_CANNOT_SEE_12_6_26.md): THE ONE SIGHT FOR THE
+   LIVING. Every drawer of a person or an animal on the map asks mapShows(kind, x, y) before it draws; the answer and the frame's tally
+   are slices/bohemia_map_sight.js (BohemiaMapSight.shows); `seen` hands it an answer already asked (a party's own, the Brigand's eyes). */
+function mapShows(kind, x, y, seen){
+  try { if (window.BohemiaMapSight && BohemiaMapSight.shows) return BohemiaMapSight.shows(kind, x, y, seen); } catch (_e) {}
+  return typeof seen === 'boolean' ? seen : mapSees(Math.round(x), Math.round(y));
+}
+try { window.mapShows = mapShows; } catch (_e) {}
+/* a town's people are in sight when any block of the ground it is painted on is (its door and its gate are on that ground) */
+function mapSeesTown(name, x, y){
+  var f = null; try { f = townFoot({ name: name, x: x, y: y }); } catch (_e) { f = null; }
+  if (!f) return mapSees(x, y);
+  for (var j = -1; j <= f.n; j++) for (var i = -1; i <= f.n; i++) if (mapSees(f.x0 + i, f.y0 + j)) return true;
+  return false;
+}
+try { window.mapSeesTown = mapSeesTown; } catch (_e) {}
 /* ==== /__SIGHT_DOWN_THE_STREET__ ==== */
 /* ==== __A_FRESH_START_AND_A_FOG_OF_WAR__ (RUN 10/25, rule 155, Paolo 10/24, asked twice: 'I don't wanna start off on the
    same part of the map every time... in Battle Brothers when you start your campaign most of the map is hidden... you see
@@ -25139,7 +25160,10 @@ function loopJobsDraw(ox, oy){
     if(p.sx < -40 || p.sx > CVW + 40 || p.sy < -60 || p.sy > CVH + 60) continue;
     var fy = p.sy + TH / 2 + 2, bt = mapArtBeat();
     var OFF = !!window.__RIG_CAST_OFF;   /* __THE_MAP_IS_ALL_RIG__: the crew on the job is COOK THREE's thug, marksman and poacher */
-    if(mapPeopleOf('job', OFF ? 0 : i)){
+    /* WORLD 28 12/6 (rule 536(f)): the job's PLACE keeps its pin (the red flag and its plate, Battle Brothers' contract marker); the
+       people at it are drawn only when he can see the spot */
+    if(!mapShows('job_band', j.target.x, j.target.y)){ mapFlagDraw(p.sx, fy, 30 * MAP_PEOPLE_K, '#c4553f', bt, false); }
+    else if(mapPeopleOf('job', OFF ? 0 : i)){
       var kp = MAP_PEOPLE_K;
       mapPersonDraw(mapPeopleOf('job', OFF ? i * 5 + 3 : i), 'S', bt, p.sx - 7 * kp, fy - 2 * kp);
       mapPersonDraw(mapPeopleOf('job', OFF ? i * 5 + 7 : i + 1), 'SW', bt + 1, p.sx + 7 * kp, fy - kp);
@@ -25783,7 +25807,7 @@ function streetRender(ox, oy, G, night){
         if (!p || !p.at) continue;
         if (p.from && !p.arrived && Math.max(Math.abs((p.at.x | 0) - (p.from.x | 0)), Math.abs((p.at.y | 0) - (p.from.y | 0))) < 2) continue;
         if (fogHides(p.at.x | 0, p.at.y | 0)) continue;
-        if (!(HUNT && HUNT.id === p.id) && !mapSeesParty(p)) continue;
+        if (!mapShows('party', p.at.x, p.at.y, mapSeesParty(p))) continue;   /* WORLD 28 (rule 536(f)): no exception, a crew coming for him too */
         var pid = p.id != null ? p.id : ('i' + pi), gq = partyGlidePos(pid, p.at.x | 0, p.at.y | 0, performance.now());
         var sp = streetTo(gq.x, gq.y); if (sp.x < -60 || sp.x > CVW + 60 || sp.y < -20 || sp.y > CVH + 80) continue;
         if (liftK > 0) { MAP_DEPTH.on = depthWas; sp.y -= liftOf(gq.x, gq.y); MAP_DEPTH.on = false; }
@@ -25795,7 +25819,7 @@ function streetRender(ox, oy, G, night){
         if (PARTY_SEL === pid) { var n2 = partySizeOf(p); ph.plateBox = partyPlatePush(pid, sp.x, sp.y - 44 * kq, { count: n2, skulls: partySkulls(n2), going: partyGoing(p) }); }
         MAP_PARTY_HIT.push(ph); } } catch (_e) {}
     try { if (HUNT) { var ho = streetOxy(HUNT.at[0], HUNT.at[1]); huntDraw(ho.ox, ho.oy); var hq = streetTo(HUNT.at[0], HUNT.at[1]);
-      HUNT.plateBox = (HUNT.hold && PARTY_SEL !== HUNT.id && !window.__RETREAT_ALL_OFF) ? null : partyPlatePush(HUNT.id, hq.x, (HUNT.box ? HUNT.box.y : hq.y - 40), { count: HUNT.count, skulls: partySkulls(HUNT.count), going: HUNT.hold ? 'HOLDING THE FIELD' : 'COMING FOR YOU', hunt: true }); } } catch (_e) {}   /* __EVERYONE_IN_THE_FIGHT_HOLDS__: a crew holding its field is not coming: its red plate (the count, the blocks to him counting up as he walks off) is down unless he taps them; the words say it (draft:true) */
+      HUNT.plateBox = (!HUNT.seen || HUNT.hold && PARTY_SEL !== HUNT.id && !window.__RETREAT_ALL_OFF) ? null : partyPlatePush(HUNT.id, hq.x, (HUNT.box ? HUNT.box.y : hq.y - 40), { count: HUNT.count, skulls: partySkulls(HUNT.count), going: HUNT.hold ? 'HOLDING THE FIELD' : 'COMING FOR YOU', hunt: true }); } } catch (_e) {}   /* __EVERYONE_IN_THE_FIGHT_HOLDS__: a crew holding its field is not coming: its red plate (the count, the blocks to him counting up as he walks off) is down unless he taps them; the words say it (draft:true) */
     /* where he stops: the thin ring */
     try { if (TRAVEL && TRAVEL.path && TRAVEL.i < TRAVEL.path.length) { var e = TRAVEL.path[TRAVEL.path.length - 1], rp = streetTo(e[0], e[1]);
       g.save(); g.strokeStyle = 'rgba(255,255,255,0.85)'; g.lineWidth = 2; g.beginPath(); g.ellipse(rp.x, rp.y, 26, 9, 0, 0, 7); g.stroke(); g.restore(); } } catch (_e) {}
@@ -25936,7 +25960,7 @@ function mapRouteDanger(n, gx, gy){
       if (gx != null && Math.max(Math.abs(x - gx), Math.abs(y - gy)) <= 1) continue;   /* the job's own place is where he is going */
       var r = Math.max(Math.abs(x - px), Math.abs(y - py)); D[y * n + x] += base * w * (R + 1 - r); } };
   var seen = [];
-  try { if (HUNT && HUNT.at) { add(HUNT.at[0] | 0, HUNT.at[1] | 0, MAP_PLAY.hunt, 3); seen.push('hunt'); } } catch (_e) {}
+  try { if (HUNT && HUNT.at && mapSees(HUNT.at[0] | 0, HUNT.at[1] | 0)) { add(HUNT.at[0] | 0, HUNT.at[1] | 0, MAP_PLAY.hunt, 3); seen.push('hunt'); } } catch (_e) {}   /* WORLD 28 (rule 536(f)): what he can see */
   try { (partiesAll() || []).forEach(function(q){ if (!q || !q.at) return; var qx = q.at.x | 0, qy = q.at.y | 0;
     if (q.from && !q.arrived && Math.max(Math.abs(qx - (q.from.x | 0)), Math.abs(qy - (q.from.y | 0))) < 2) return;   /* at home a party is its town */
     try { if (fogHides(qx, qy) || !mapSees(qx, qy)) return; } catch (_e) {}
@@ -27052,7 +27076,7 @@ function mapCrowdDraw(sx, footY, a, b, beat){
   for (var i = 0; i < spots.length; i++) {
     if (typeof mapWorkAway === 'function' && mapWorkAway(a, b, i)) { if (MAP_DREW && MAP_DREW.art) MAP_DREW.art.crowdOut = (MAP_DREW.art.crowdOut | 0) + 1; continue; }   /* slices/bohemia_map_work.js: the two who work are out, on the road or at work */
     if (MAP_DREW && MAP_DREW.art) MAP_DREW.art.crowdPeople++;
-    mapPersonDraw(mapPeopleOf('crowd', h0 + i), spots[i][2], beat + i + (h0 & 3), sx + spots[i][0] * MAP_PEOPLE_K, footY + spots[i][1] * MAP_PEOPLE_K);
+    mapPersonDraw(mapPeopleOf('crowd', h0 + i), spots[i][2], beat + i + (h0 & 3), sx + spots[i][0] * MAP_PEOPLE_K, footY + spots[i][1] * MAP_PEOPLE_K);   /* sight: a helper: its caller asks (rule 536(f)) */
   }
   return true;
 }
@@ -27676,8 +27700,8 @@ function mapRobotSet(){
 function mapRobotPartyDraw(p, idx, sx, footY, beat, walkPh){
   var kq = MAP_PEOPLE_K, fq = mapPartyFace(p), fac = p && p.from && p.from.faction, pn = rigMixNum(p, idx), man = null;
   try { man = rigMixFor(fac, 'party:' + pn + ':1', pn * 2 + 1) || rigSetOf(fac) || mapPeopleOf('job', pn); } catch (_e) { man = null; }
-  if (man) mapPersonDraw(man, fq, beat + 1, sx + 7 * kq, footY - 2 * kq, walkPh == null ? null : walkPh + 0.5);   /* THE MECHANIC, behind */
-  var lq = mapPersonDraw(MAP_ROBOT.set, fq, beat, sx - 3 * kq, footY + kq, walkPh);   /* his robot, in front */
+  if (man) mapPersonDraw(man, fq, beat + 1, sx + 7 * kq, footY - 2 * kq, walkPh == null ? null : walkPh + 0.5);   /* THE MECHANIC, behind */   /* sight: a helper: its caller asks (rule 536(f)) */
+  var lq = mapPersonDraw(MAP_ROBOT.set, fq, beat, sx - 3 * kq, footY + kq, walkPh);   /* his robot, in front */   /* sight: a helper: its caller asks (rule 536(f)) */
   mapFlagDraw(sx - 11 * kq, footY + kq, (lq ? lq.h : 30 * kq) + 8 * kq, mapFactionColour(fac), beat, true);
   if (MAP_DREW && MAP_DREW.art) { MAP_DREW.art.partyPeople += 2; MAP_DREW.art.robots = (MAP_DREW.art.robots | 0) + 1; }
   return true;
@@ -27694,9 +27718,9 @@ function mapPartyDraw(p, idx, sx, footY, beat, walkPh){
     /* __NO_TWO_ALIKE__: the party's two men are two of the gang, never one man twice */
     var pn = rigMixNum(p, idx);   /* his number is the party's own, so a party keeps its two men as the list reorders */
     var __wg = typeof mapWagonOf === 'function' ? mapWagonOf(p, pn) : null;   /* slices/bohemia_map_work.js: a caravan's lead pulls its wagon, full out, empty home */
-    mapPersonDraw(rigMixFor(fac, 'party:' + pn + ':1', pn * 2 + 1) || rig, fq, beat + 1, sx + 7 * kq, footY - 2 * kq, walkPh == null ? null : walkPh + 0.5);
+    mapPersonDraw(rigMixFor(fac, 'party:' + pn + ':1', pn * 2 + 1) || rig, fq, beat + 1, sx + 7 * kq, footY - 2 * kq, walkPh == null ? null : walkPh + 0.5);   /* sight: a helper: its caller asks (rule 536(f)) */
     if (__wg) mapWagonPart(__wg, fq, sx - 3 * kq, footY + kq, 'back');
-    var lq = mapPersonDraw(rigMixFor(fac, 'party:' + pn + ':0', pn * 2) || rig, fq, beat, sx - 3 * kq, footY + kq, walkPh);
+    var lq = mapPersonDraw(rigMixFor(fac, 'party:' + pn + ':0', pn * 2) || rig, fq, beat, sx - 3 * kq, footY + kq, walkPh);   /* sight: a helper: its caller asks (rule 536(f)) */
     if (__wg) mapWagonPart(__wg, fq, sx - 3 * kq, footY + kq, 'front');
     mapFlagDraw(sx - 11 * kq, footY + kq, (lq ? lq.h : 30 * kq) + 8 * kq, mapFactionColour(fac), beat, true);
     if (MAP_DREW && MAP_DREW.art) { MAP_DREW.art.partyPeople += 2; MAP_DREW.art.rigPeople = (MAP_DREW.art.rigPeople | 0) + 2; }
@@ -27709,9 +27733,9 @@ function mapPartyDraw(p, idx, sx, footY, beat, walkPh){
   /* a party with no gang of its own: COOK THREE's men on the rig (__THE_MAP_IS_ALL_RIG__) */
   /* the second man is half a stride out of step with the leader: two men never walk as one */
   var __wg2 = typeof mapWagonOf === 'function' ? mapWagonOf(p, base) : null;   /* slices/bohemia_map_work.js: a caravan's lead pulls its wagon */
-  mapPersonDraw(mapPeopleOf('job', base + 1), face, beat + 1, sx + 7 * kp, footY - 2 * kp, walkPh == null ? null : walkPh + 0.5);
+  mapPersonDraw(mapPeopleOf('job', base + 1), face, beat + 1, sx + 7 * kp, footY - 2 * kp, walkPh == null ? null : walkPh + 0.5);   /* sight: a helper: its caller asks (rule 536(f)) */
   if (__wg2) mapWagonPart(__wg2, face, sx - 3 * kp, footY + kp, 'back');
-  var lead = mapPersonDraw(mapPeopleOf('job', base), face, beat, sx - 3 * kp, footY + kp, walkPh);
+  var lead = mapPersonDraw(mapPeopleOf('job', base), face, beat, sx - 3 * kp, footY + kp, walkPh);   /* sight: a helper: its caller asks (rule 536(f)) */
   if (__wg2) mapWagonPart(__wg2, face, sx - 3 * kp, footY + kp, 'front');
   mapFlagDraw(sx - 11 * kp, footY + kp, (lead ? lead.h : 30 * kp) + 8 * kp, mapFactionColour(fac), beat, true);
   if (MAP_DREW && MAP_DREW.art) MAP_DREW.art.partyPeople += 2;
@@ -28233,7 +28257,7 @@ function mapCampDraw(gx, gy, lift, moving, G){
     list.forEach(function(o){
       var man = 56 * (MAP_CREW_DRAWING ? MAP_CREW_K.body : MAP_PERSON_K * MAP_PEOPLE_K) * 100 / 112;   /* his body's height on the glass: the 112 box drawn at 56, 100 of it him */
       mapCampCart(o.p.cart, f, o.x, o.y, man, 'back');
-      MAP_SHADOW_DONE = false; mapPersonDraw(o.set, f, beat + o.i + 3, o.x, o.y, moving && stp != null ? stp + 0.33 * (o.i + 1) : null, o.p.look);
+      MAP_SHADOW_DONE = false; mapPersonDraw(o.set, f, beat + o.i + 3, o.x, o.y, moving && stp != null ? stp + 0.33 * (o.i + 1) : null, o.p.look);   /* sight: his own camp (rule 536(f)) */
       if (mapCampCart(o.p.cart, f, o.x, o.y, man, 'front') || o.p.cart) MAP_CAMP.drew++;
       (MAP_DREW.campAt = MAP_DREW.campAt || []).push([Math.round(o.x), Math.round(o.y), f, o.p.cart ? o.p.cart.id : null]);
     });
@@ -28261,7 +28285,7 @@ function mapCompanyDraw(gx, gy, lift, moving, G, pass){
     [[-1, 0.25], [1, 0.5]].forEach(function(o, k){
       var m = mapCompanyMan(k); if (!m) return;   /* his two men: the next two of his own company, each his own model (__THE_MARKER_IS_YOUR_CREW__) */
       if (ONE && pass) { var sp = spot(k); if ((pass === 'front') !== (sp[1] > 0)) return;
-        MAP_SHADOW_DONE = true; try { mapPersonDraw(m, f, mapArtBeat() + k + 1, gx + sp[0], gy + sp[1], moving && st != null ? st + o[1] : null, MAP_CREW_LOOKS.looks[k]); } finally { MAP_SHADOW_DONE = false; }
+        MAP_SHADOW_DONE = true; try { mapPersonDraw(m, f, mapArtBeat() + k + 1, gx + sp[0], gy + sp[1], moving && st != null ? st + o[1] : null, MAP_CREW_LOOKS.looks[k]); } finally { MAP_SHADOW_DONE = false; }   /* sight: his own crew (rule 536(f)) */
         MAP_DREW = MAP_DREW || {}; MAP_DREW.company = (MAP_DREW.company | 0) + 1; (MAP_DREW.companyAt = MAP_DREW.companyAt || []).push([Math.round(gx + sp[0]), Math.round(gy + sp[1]), f]);
         try { var __L1 = mapCrewLooks(); mapHeadBarsQueue({ look: __L1[k] }, gx + sp[0], gy + sp[1] - 42 + lift); } catch (_e) {}   /* CAMP __THE_BARS_OVER_THEIR_HEADS__ */
         return; }
@@ -28271,7 +28295,7 @@ function mapCompanyDraw(gx, gy, lift, moving, G, pass){
       /* and the CAMERA wins: walking across the glass, 'beside him on the ground' points up the screen, straight behind his
          head, and one of the two vanished behind his body (filmed 10/11); so each keeps at least 12 px to its own side */
       if (ONE) { var sgn = (lx === 0 ? o[0] : Math.sign(lx)), tx = bx + lx; if (Math.abs(tx) < 12 * K || Math.sign(tx) !== sgn) { lx = sgn * 12 * K - bx; ly *= 0.35; } }   /* where it LANDS, the step back included: on the side alone it sat 6 px right and 10 up, behind his head (logged 10/11) */
-      var __pd = mapPersonDraw(m, f, mapArtBeat() + k + 1, gx + bx + lx, gy + by + ly, moving && st != null ? st + o[1] : null, MAP_CREW_LOOKS.looks[k]);   /* his look: his armour (__THE_ARMOUR_HE_WEARS_SHOWS__) */
+      var __pd = mapPersonDraw(m, f, mapArtBeat() + k + 1, gx + bx + lx, gy + by + ly, moving && st != null ? st + o[1] : null, MAP_CREW_LOOKS.looks[k]);   /* his look: his armour (__THE_ARMOUR_HE_WEARS_SHOWS__) */   /* sight: his own crew (rule 536(f)) */
       MAP_DREW = MAP_DREW || {}; MAP_DREW.company = (MAP_DREW.company | 0) + 1; (MAP_DREW.companyAt = MAP_DREW.companyAt || []).push([Math.round(gx + bx + lx), Math.round(gy + by + ly), f]);
       try { var __L = mapCrewLooks(); mapHeadBarsQueue({ look: __L[k] }, gx + bx + lx, gy + by + ly - (__pd ? __pd.h : 40) - 2 + lift); } catch (_e) {}   /* CAMP __THE_BARS_OVER_THEIR_HEADS__ */
     });
@@ -31294,7 +31318,7 @@ function vbLabels(ox, oy, night){
   if (!VB.day || VB.seed !== om.seed) return;
   /* __NO_NAME_COVERS_ANOTHER__: what is already placed this frame (the panels, his crew, the towns, the places) is taken */
   var shown = 0, taken = (MAP_NAMES.on ? MAP_NAMES.boxes.map(function(o){ return [o.b[0], o.b[1], o.b[0] + o.b[2], o.b[1] + o.b[3]]; }) : []), drawn = [];
-  VB.hits = [];   /* WORLD [eyes: a place that is nothing]: what each land name covers, so a click on it says what it is (BohemiaJobKinds.landTap) */
+  VB.hits = [];   /* what each land name covers (a checker reads it); WORLD 28 12/6, rule 545(c): a name is not a tap target, a click there walks */
   g.save(); g.textAlign = 'center'; g.textBaseline = 'middle';
   /* roads first (a number is small and sits on its road), then the land; a name that would sit on
      another is left off, and one hanging off the glass is nudged on if it is close */
@@ -32100,6 +32124,7 @@ function renderCity(){
         var __c = iso(__cx, __cy, ox, oy);
         if(__c.sx < -40 || __c.sx > CVW + 40) continue;
         if(__c.sy < -40 || __c.sy > CVH + 40) continue;
+        if (!mapShows('crowd', __cx, __cy)) continue;   /* WORLD 28 12/6 (rule 536(f)): the city's people are drawn only where he can see them */
         var __my = __c.sy + TH / 2;
         g.globalAlpha = 1;
         /* __THE_MAP_HAS_ITS_PEOPLE__ (RUN 9/29, rule 40f): "all those little circles should
@@ -32112,7 +32137,7 @@ function renderCity(){
         if (!mapCrowdDraw(__c.sx, __my + 2, __px, __py, mapArtBeat())) {
           g.fillStyle = 'rgba(14,11,8,0.55)';
           g.beginPath(); g.ellipse(__c.sx, __my + 1, 14, 4, 0, 0, 7); g.fill();
-          mapArtDraw(MAP_ART.sh.CROWD, mapArtBeat() + __px * 3 + __py, MAP_ART.pal.w, __c.sx, __my + 2);
+          mapArtDraw(MAP_ART.sh.CROWD, mapArtBeat() + __px * 3 + __py, MAP_ART.pal.w, __c.sx, __my + 2);   /* sight: asked above, mapShows('crowd') (rule 536(f)) */
         }
         try { MAP_DREW.crowds++; } catch (_e) {}
         __drew++;
@@ -32204,7 +32229,7 @@ function renderCity(){
         if (!__ps) {
           g.fillStyle = __is ? 'rgba(232,220,192,0.35)' : 'rgba(14,11,8,0.55)';
           g.beginPath(); g.ellipse(__p.sx, __cy + 1, 16, 5, 0, 0, 7); g.fill();
-          __ps = mapArtDraw(__mk, mapArtBeat() + (__p.sx | 0), null, __p.sx, __cy + 2);
+          __ps = mapArtDraw(__mk, mapArtBeat() + (__p.sx | 0), null, __p.sx, __cy + 2);   /* sight: a town's mark: a place, not people (rule 536(f)) */
         }
         /* __THE_LIVING_MAP__ gate crowd (LIFE+CITY 10/9) */
         /* THE CROWD AT THE GATE: the tier's ordinary business, swelled on market day and thinned by a
@@ -32212,7 +32237,7 @@ function renderCity(){
            place, each on its own beat, so a market day reads from across the map. */
         try {
           var __gc = livingMapCrowd(__n, __tier);
-          if (__gc && __gc.count > 0 && mapPeopleOf('crowd', 0)) {
+          if (__gc && __gc.count > 0 && mapPeopleOf('crowd', 0) && mapShows('gate_crowd', __b.x, __b.y, mapSeesTown(__n, __b.x | 0, __b.y | 0))) {   /* WORLD 28 12/6 (rule 536(f)): the town is a place, seen once found; the people at its gate are people, seen only in sight */
             var __gh = mapHash(String(__n).length * 17, (__b.x | 0) * 31 + (__b.y | 0));
             var __gsp = 6 * MAP_PEOPLE_K, __faces = ['S', 'SE', 'SW'];
             var __gang = rigSetOf(__n);   /* __THE_MAP_IS_ALL_RIG__: the place's own people wear its gang, between plain folk */
@@ -32319,7 +32344,7 @@ function renderCity(){
       /* 10/1: within a block of home they are still IN the town: drawn as people under flags they
          piled onto the base and hid it (photographed). Two blocks out, they are on the road. */
       if (fogHides(__q.at.x | 0, __q.at.y | 0)) continue;   /* __A_FRESH_START_AND_A_FOG_OF_WAR__: nobody walks where he has not been */
-      if (!(HUNT && HUNT.id === __q.id) && !mapSeesParty(__q)) { try { MAP_DREW.unseen = (MAP_DREW.unseen | 0) + 1; } catch (_e) {} continue; }   /* __SIGHT_DOWN_THE_STREET__ */
+      if (!mapShows('party', __q.at.x, __q.at.y, mapSeesParty(__q))) { try { MAP_DREW.unseen = (MAP_DREW.unseen | 0) + 1; } catch (_e) {} continue; }   /* __SIGHT_DOWN_THE_STREET__; WORLD 28 (rule 536(f)): the one sight, no exception */
       var __gq = partyGlidePos(__q.id != null ? __q.id : ('i' + __pi2), __q.at.x | 0, __q.at.y | 0, performance.now());   /* __THE_PARTIES_WALK__ */
       if (__gq.u < 1) __partyMoving = true;
       try { (MAP_DREW.partyAt = MAP_DREW.partyAt || {})[__q.id != null ? __q.id : ('i' + __pi2)] = [__gq.x, __gq.y]; } catch (_e) {}   /* where it was DRAWN, for the gate */
@@ -32332,7 +32357,7 @@ function renderCity(){
       if (!mapPartyDraw(__q, __pi2, __qp.sx, __qy + 2, mapArtBeat() + __pi2, strideOf(__gq))) {
         g.fillStyle = 'rgba(14,11,8,0.5)';
         g.beginPath(); g.ellipse(__qp.sx, __qy + 1, 11, 3.5, 0, 0, 7); g.fill();
-        mapArtDraw(__look.mask, mapArtBeat() + __pi2, __look.banner, __qp.sx, __qy + 2);
+        mapArtDraw(__look.mask, mapArtBeat() + __pi2, __look.banner, __qp.sx, __qy + 2);   /* sight: asked above, the party pass (rule 536(f)) */
       }
       MAP_DEPTH.ref = null;
       MAP_DREW.parties++;
@@ -32353,7 +32378,7 @@ function renderCity(){
   window.__MAP_OXY = { ox: ox, oy: oy };   /* __THE_MOMENTS_BETWEEN__: where this frame put the valley, so the fire and the dark sit on him */
   /* __LOOK_BEFORE_YOU_FIGHT__: the party coming for him, its plate always up (they are coming), and the road away */
   try { if (HUNT) { huntDraw(ox, oy); var __hq = iso(HUNT.at[0], HUNT.at[1], ox, oy);
-    HUNT.plateBox = (HUNT.hold && PARTY_SEL !== HUNT.id && !window.__RETREAT_ALL_OFF) ? null : partyPlatePush(HUNT.id, __hq.sx, (HUNT.box ? HUNT.box.y : __hq.sy - 40), { count: HUNT.count, skulls: partySkulls(HUNT.count), going: HUNT.hold ? 'HOLDING THE FIELD' : 'COMING FOR YOU', hunt: true }); } } catch (_e) {}   /* __EVERYONE_IN_THE_FIGHT_HOLDS__: the plate says it (draft:true) */
+    HUNT.plateBox = (!HUNT.seen || HUNT.hold && PARTY_SEL !== HUNT.id && !window.__RETREAT_ALL_OFF) ? null : partyPlatePush(HUNT.id, __hq.sx, (HUNT.box ? HUNT.box.y : __hq.sy - 40), { count: HUNT.count, skulls: partySkulls(HUNT.count), going: HUNT.hold ? 'HOLDING THE FIELD' : 'COMING FOR YOU', hunt: true }); } } catch (_e) {}   /* __EVERYONE_IN_THE_FIGHT_HOLDS__: the plate says it (draft:true) */
   try { phoneRouteDraw(ox, oy); } catch (_e) {}   /* __THE_FIRST_TAP_GOES_SOMEWHERE__: the phone's job, its road to the town */
   /* a party mid-glide keeps the map drawing until it lands, the same rule as his own glide */
   if (__partyMoving && !CITY_GLIDE.raf) CITY_GLIDE.raf = requestAnimationFrame(function(){ CITY_GLIDE.raf = 0;
@@ -32472,7 +32497,7 @@ function renderCity(){
         if(__how==='rig3d') mapWearOn(__marchWalk||__body, __yx, __yy, __bw/__body.width, mapFaceNow(), (typeof mapMainLook === 'function' && mapMainLook()) || 'you', __march);
         if(__march){ const __fb=spriteAt(__march.front,32); g.drawImage(__fb, __yx, __yy, __bw, __bh); } }, __yx, __yy, __bw, __bh); } finally { MAP_DEPTH.youDrawing=false; }   /* __THE_MAN_BEHIND_IS_CUT_ON_THE_GPU__: he is cut the exact way */   /* __THEY_MEND_ON_THE_MARCH__: his plate found on his walk frame, his arms over it */   /* __YOU_WALK_BEHIND_IT__: the share of him covered; __THE_ARMOUR_HE_WEARS_SHOWS__: his helmet and body armour on him */
     } else {
-      const __s=mapArtDraw(MAP_ART.mk.YOU, __moving?(mapArtBeat()%4):0, null, __gx, __gy);
+      const __s=mapArtDraw(MAP_ART.mk.YOU, __moving?(mapArtBeat()%4):0, null, __gx, __gy);   /* sight: him (rule 536(f)) */
       __bw=__s.width; __bh=__s.height;
     }
     mapCompanyPass(__gx,__gy,__lift,__moving,__G,__companyNear,1);   /* facing away, his company is between him and you */

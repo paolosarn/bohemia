@@ -1949,6 +1949,10 @@
     return box;
   }
   function vis(p) { return !(p.sx < -60 || p.sx > CVW + 60 || p.sy < -80 || p.sy > CVH + 80); }
+  /* WORLD 28 12/6 (VAMILY rule 536(f), records/BOHEMIA_WORLD_TWENTY_EIGHT_NOTHING_LIVING_WHERE_HE_CANNOT_SEE_12_6_26.md): a job's people
+     and beasts are drawn only inside his sight (the map's one sight, mapShows). The PLACE a job sent him to keeps its pin (its plate,
+     the camp's fire, the ring), as Battle Brothers marks a contract's spot; a band that MOVES (raiders, thieves, a crew on patrol)
+     shows nothing out of sight: it walks out at the edge of his circle. Each asks the page's mapShows where it draws */
   /* __A_MOMENT_HAS_A_PLATE__ (WORLD [eyes: the normie hour, world] F10, EYES round four: 'the second tap finished the pickup with no
      word, the label changed'). MEASURED: the job's lines go to the map's #packline, which the map keeps hidden (rule 19: no prose
      on the map without a mouth; they reach the phone's feed), so a pickup, a find, a post walked happened in silence. NOW the moment
@@ -2106,8 +2110,8 @@
   function peopleDraw(sx, fy, bt, kp, flag, n) {
     var L = null;
     if (mapPeopleOf('job', 0)) {
-      mapPersonDraw(mapPeopleOf('job', 7 + n), 'S', bt + 1, sx + 7 * kp, fy - 2 * kp, 0.5);
-      L = mapPersonDraw(mapPeopleOf('job', 9 + n), 'SW', bt, sx - 3 * kp, fy + kp, 0);
+      mapPersonDraw(mapPeopleOf('job', 7 + n), 'S', bt + 1, sx + 7 * kp, fy - 2 * kp, 0.5);   /* sight: a helper: every caller asks (rule 536(f)) */
+      L = mapPersonDraw(mapPeopleOf('job', 9 + n), 'SW', bt, sx - 3 * kp, fy + kp, 0);   /* sight: a helper: every caller asks (rule 536(f)) */
     }
     if (flag) mapFlagDraw(sx - 11 * kp, fy + kp, (L ? L.h : 30 * kp) + 8 * kp, flag, bt, true);
     return L ? L.h : 30 * kp;
@@ -2120,11 +2124,11 @@
     if (vis(d)) hit(j, plate('ESCORT TO ' + String(j.dest.name).toUpperCase(), d.sx, d.sy + TH / 2 + 2, '#f0b44c', 30), [j.target.x, j.target.y]);
     if (j.raid) {
       /* __THE_CARAVAN_DRIVES__: the raiders glide in toward the truck and walk, facing him (mapCaravanRaiders); the old still pair if not */
-      var rv = null; try { rv = typeof root.mapCaravanRaiders === 'function' ? root.mapCaravanRaiders(j, j.raid, ox, oy, bt, kp, 0) : null; } catch (e) { rv = null; }
+      var rv = null; try { rv = typeof root.mapCaravanRaiders === 'function' ? root.mapCaravanRaiders(j, j.raid, ox, oy, bt, kp, 0) : null; } catch (e) { rv = null; }   /* sight: it asks the one sight itself (rule 536(f)) */
       if (rv) { if (!rv.off) { hit(j, plate('RAIDERS · ' + j.raid.n, rv.sx, rv.fy, j.raid.held ? '#f2d7a0' : '#ff8f7a', rv.hh + 14, true), [j.raid.x, j.raid.y]);
           HITS.push({ job: j.id, x: rv.sx - 18 * kp, y: rv.fy - rv.hh - 4, w: 36 * kp, h: rv.hh + 10, cell: [j.raid.x, j.raid.y], pack: null }); } }
       else { var r = iso(j.raid.x, j.raid.y, ox, oy), fy = r.sy + TH / 2 + 2;
-      if (vis(r)) { var hh = peopleDraw(r.sx, fy, bt, kp, '#7a1f1a', 0);
+      if (vis(r) && (typeof mapShows !== 'function' || mapShows('raiders', j.raid.x, j.raid.y))) { var hh = peopleDraw(r.sx, fy, bt, kp, '#7a1f1a', 0);
         hit(j, plate('RAIDERS · ' + j.raid.n, r.sx, fy, j.raid.held ? '#f2d7a0' : '#ff8f7a', hh + 14, true), [j.raid.x, j.raid.y]);
         HITS.push({ job: j.id, x: r.sx - 18 * kp, y: fy - hh - 4, w: 36 * kp, h: hh + 10, cell: [j.raid.x, j.raid.y], pack: null }); } } }
     holdersDraw(j, ox, oy, bt, kp);
@@ -2144,7 +2148,7 @@
   function holdersDraw(j, ox, oy, bt, kp) {
     var h = j.holders; if (!h) return false;
     var r = iso(h.x, h.y, ox, oy), fy = r.sy + TH / 2 + 2; if (!vis(r)) return true;
-    var hh = peopleDraw(r.sx, fy, bt, kp, '#7a1f1a', 0);
+    var hh = (typeof mapShows !== 'function' || mapShows('job_band', h.x, h.y)) ? peopleDraw(r.sx, fy, bt, kp, '#7a1f1a', 0) : 16;   /* WORLD 28: the place they hold is the pin; the men, in sight */
     hit(j, plate(h.what === 'gate' ? 'THEY HOLD THE GATE' : 'THEY HOLD IT', r.sx, fy, '#ff8f7a', hh + 14, true), [h.x, h.y]);   /* draft:true */
     HITS.push({ job: j.id, x: r.sx - 18 * kp, y: fy - hh - 4, w: 36 * kp, h: hh + 10, cell: [h.x, h.y], pack: null });
     try { MAP_DREW.holders = (MAP_DREW.holders | 0) + 1; } catch (e) {}
@@ -2165,7 +2169,7 @@
   function cargoPeople(j, ox, oy, bt, kp) {
     var tr = j.trail || [], at = tr.length >= 2 ? tr[tr.length - 2] : [city.x + 1, city.y + 1];
     if (at[0] === city.x && at[1] === city.y) at = [city.x + 1, city.y + 1];
-    var p = iso(at[0], at[1], ox, oy); if (!vis(p)) return;
+    var p = iso(at[0], at[1], ox, oy); if (!vis(p) || !(typeof mapShows !== 'function' || mapShows('cargo', at[0], at[1]))) return;
     var fy = p.sy + TH / 2 + 2, hh = peopleDraw(p.sx, fy, bt, kp, null, 20);
     plate(j.cargo.n + ' ' + plural(j.cargo.unit, j.cargo.n).toUpperCase(), p.sx, fy, '#f2d7a0', hh + 14);
   }
@@ -2174,9 +2178,9 @@
     j.packs.forEach(function (p, i) {
       var q = iso(p.x, p.y, ox, oy); if (!vis(q)) return;
       var fy = q.sy + TH / 2 + 2, face = faceTo(city.x - p.x, city.y - p.y), fr = 1 + ((bt + p.id) % 6), show = Math.min(3, p.n);
-      var spots = [[0, 0], [-9, -3], [9, -2]];
-      for (var s = show - 1; s >= 0; s--) beastDraw(p.look, face, p.smelt ? fr : (s === 0 ? 0 : fr), q.sx + spots[s][0] * kp, fy + spots[s][1] * kp);
-      var box = plate(p.n + ' · HUNT ' + (j.got | 0) + '/' + j.need, q.sx, fy, p.smelt ? '#ff8f7a' : '#f2d7a0', 34, true);
+      var spots = [[0, 0], [-9, -3], [9, -2]], seen = (typeof mapShows !== 'function' || mapShows('beasts', p.x, p.y));   /* WORLD 28: the ground the pack was seen on is the pin; the beasts, in sight */
+      if (seen) for (var s = show - 1; s >= 0; s--) beastDraw(p.look, face, p.smelt ? fr : (s === 0 ? 0 : fr), q.sx + spots[s][0] * kp, fy + spots[s][1] * kp);
+      var box = plate((seen ? p.n + ' · ' : '') + 'HUNT ' + (j.got | 0) + '/' + j.need, q.sx, fy, p.smelt ? '#ff8f7a' : '#f2d7a0', seen ? 34 : 18, true);
       hit(j, box, [p.x, p.y], p.id);
       HITS.push({ job: j.id, x: q.sx - 22 * kp, y: fy - 30 * kp, w: 44 * kp, h: 34 * kp, cell: [p.x, p.y], pack: p.id });
     });
@@ -2194,8 +2198,9 @@
     g.fillStyle = '#2a1d12'; g.fillRect(q.sx - 4 * kp, fy - 1, 8 * kp, 2);
     g.fillStyle = 'rgba(255,190,90,' + fl + ')'; g.beginPath(); g.moveTo(q.sx - 3 * kp, fy - 1); g.lineTo(q.sx, fy - 7 * kp * fl); g.lineTo(q.sx + 3 * kp, fy - 1); g.fill();
     g.restore();
-    var hh = 30 * kp;
-    if (beasts) { beastDraw(beasts, 'SW', 0, q.sx - 12 * kp, fy - 3 * kp); beastDraw(beasts, 'SE', 0, q.sx + 12 * kp, fy - 1); }
+    var hh = 30 * kp, seen = (typeof mapShows !== 'function' || mapShows(beasts ? 'beasts' : 'job_band', c.x, c.y));   /* WORLD 28: the camp's fire and its name are the place; who is at it, in sight */
+    if (!seen) { hh = 8 * kp; label = String(label).split(' · ')[0]; }
+    else if (beasts) { beastDraw(beasts, 'SW', 0, q.sx - 12 * kp, fy - 3 * kp); beastDraw(beasts, 'SE', 0, q.sx + 12 * kp, fy - 1); }
     else { hh = peopleDraw(q.sx - 10 * kp, fy - 3 * kp, bt, kp, '#c4553f', 30); peopleDraw(q.sx + 12 * kp, fy, bt + 2, kp, null, 33); }
     hit(j, plate(label, q.sx, fy, '#e8806a', hh + 16), [c.x, c.y]);
     HITS.push({ job: j.id, x: q.sx - 26 * kp, y: fy - hh - 4, w: 52 * kp, h: hh + 10, cell: [c.x, c.y], pack: null });
@@ -2206,7 +2211,7 @@
       var d = iso(j.target.x, j.target.y, ox, oy);
       if (vis(d)) hit(j, plate('CARRY TO HERE', d.sx, d.sy + TH / 2 + 2, '#f0b44c', 30), [j.target.x, j.target.y]);
       if (j.thief) { var r = iso(j.thief.x, j.thief.y, ox, oy), fy = r.sy + TH / 2 + 2;
-        if (vis(r)) { var hh = peopleDraw(r.sx, fy, bt, kp, '#7a1f1a', 3); hit(j, plate('THIEVES · ' + j.thief.n, r.sx, fy, j.thief.held ? '#f2d7a0' : '#ff8f7a', hh + 14, true), [j.thief.x, j.thief.y]);
+        if (vis(r) && (typeof mapShows !== 'function' || mapShows('job_band', j.thief.x, j.thief.y))) { var hh = peopleDraw(r.sx, fy, bt, kp, '#7a1f1a', 3); hit(j, plate('THIEVES · ' + j.thief.n, r.sx, fy, j.thief.held ? '#f2d7a0' : '#ff8f7a', hh + 14, true), [j.thief.x, j.thief.y]);
           HITS.push({ job: j.id, x: r.sx - 18 * kp, y: fy - hh - 4, w: 36 * kp, h: hh + 10, cell: [j.thief.x, j.thief.y], pack: null }); } }
       return;
     }
@@ -2221,8 +2226,8 @@
     if (j.stage === 'back') { var b = iso(j.target.x, j.target.y, ox, oy); if (vis(b)) hit(j, plate('GET PAID', b.sx, b.sy + TH / 2 + 2, '#9fe08a', 30), [j.target.x, j.target.y]); return; }
     var q = iso(j.spot.x, j.spot.y, ox, oy); if (!vis(q)) return;
     var fy = q.sy + TH / 2 + 2, hh = 22 * kp;
-    if (j.guards > 0) { if (isBeastFoe(j.foe)) { var bf = foeOf(j, j.foe, j.spot); beastDraw(bf, 'SW', 0, q.sx - 8 * kp, fy - 2 * kp); beastDraw(bf, 'SE', 0, q.sx + 9 * kp, fy); hh = 30 * kp; }
-      else hh = peopleDraw(q.sx, fy, bt, kp, '#c4553f', 6); }
+    if (j.guards > 0 && (typeof mapShows !== 'function' || mapShows(isBeastFoe(j.foe) ? 'beasts' : 'job_band', j.spot.x, j.spot.y))) { if (isBeastFoe(j.foe)) { var bf = foeOf(j, j.foe, j.spot); beastDraw(bf, 'SW', 0, q.sx - 8 * kp, fy - 2 * kp); beastDraw(bf, 'SE', 0, q.sx + 9 * kp, fy); hh = 30 * kp; }
+      else hh = peopleDraw(q.sx, fy, bt, kp, '#c4553f', 6); }   /* WORLD 28: the spot is the pin; its guards, in sight */
     hit(j, plate('GET ' + String(j.item).toUpperCase(), q.sx, fy, '#f0b44c', hh + 14), [j.spot.x, j.spot.y]);
     HITS.push({ job: j.id, x: q.sx - 20 * kp, y: fy - hh - 4, w: 40 * kp, h: hh + 10, cell: [j.spot.x, j.spot.y], pack: null });
   };
@@ -2238,7 +2243,7 @@
     j.legs.forEach(function (L, i) {
       if (L.done || L.go !== 'road' || !L.fight || L.x == null) return;
       if (L.wait && !L.waited) return;   /* WORLD 21 12/4: a road fight that comes after a wait (the ambush's convoy) is not on the road yet: it comes up it while he waits (slices/bohemia_gate_stand.js) */
-      var r = BohemiaTraffic.tollDraw(L, ox, oy, bt, kp, i); if (!r || r.off) return;
+      var r = BohemiaTraffic.tollDraw(L, ox, oy, bt, kp, i); if (!r || r.off) return;   /* sight: tollDraw asks the one sight first (rule 536(f)) */
       if (L !== nx) hit(j, plate(String(L.name || 'THE TOLL').toUpperCase(), r.sx, r.fy, '#ff8f7a', r.hh + 14, true), [L.x, L.y]);
       HITS.push({ job: j.id, x: r.sx - 22 * kp, y: r.fy - r.hh - 4, w: 44 * kp, h: r.hh + 10, cell: [L.x, L.y], pack: null });
     });
@@ -2251,7 +2256,7 @@
       hit(j, plate('POST ' + (i + 1), q.sx, q.sy + TH / 2 + 2, '#f0b44c', 30), [p.x, p.y]); });
     if (j.stage === 'back') { var b = iso(j.target.x, j.target.y, ox, oy); if (vis(b)) hit(j, plate('GET PAID', b.sx, b.sy + TH / 2 + 2, '#9fe08a', 30), [j.target.x, j.target.y]); }
     if (j.band) { var r = iso(j.band.x, j.band.y, ox, oy), fy = r.sy + TH / 2 + 2;
-      if (vis(r)) { var hh = peopleDraw(r.sx, fy, bt, kp, '#7a1f1a', 5); hit(j, plate('CREW · ' + j.band.n, r.sx, fy, j.band.held ? '#f2d7a0' : '#ff8f7a', hh + 14, true), [j.band.x, j.band.y]);
+      if (vis(r) && (typeof mapShows !== 'function' || mapShows('job_band', j.band.x, j.band.y))) { var hh = peopleDraw(r.sx, fy, bt, kp, '#7a1f1a', 5); hit(j, plate('CREW · ' + j.band.n, r.sx, fy, j.band.held ? '#f2d7a0' : '#ff8f7a', hh + 14, true), [j.band.x, j.band.y]);
         HITS.push({ job: j.id, x: r.sx - 18 * kp, y: fy - hh - 4, w: 36 * kp, h: hh + 10, cell: [j.band.x, j.band.y], pack: null }); } }
   };
 
@@ -2451,20 +2456,10 @@
   }
   function rosterLevels() { var r = rosterMen(); window.__ROSTER = { n: r.men.length, from: r.from, levels: r.men.map(function (m) { return m.level; }) }; return window.__ROSTER.levels; }
 
-  /* A LAND'S NAME SAYS WHAT IT IS (WORLD [eyes: a place that is nothing], EYES round 2, new 18: 'a name you can travel to is never
-     nothing'): FRENCHMAN MOUNTAIN, LAKE MEAD, the 15 are names on the land, not places; a click on one walked to the bare ground
-     under it. Now it says what it is, on the map's own line, and nobody walks. The words are draft:true (WORDS' to overwrite). */
-  var LAND_SAYS = { range: 'mountains. Nobody lives up there; the roads go around.', peak: 'a peak. Nothing up there but the view.',
-    lake: 'water, and the mud it left when it fell.', road: 'a road out of the valley. Faster than the sand.' };
-  function landTap(sx, sy) {
-    var H = (root.VB && root.VB.hits) || [];
-    for (var i = H.length - 1; i >= 0; i--) { var b = H[i].box;
-      if (sx < b[0] - 4 || sx > b[2] + 4 || sy < b[1] - 4 || sy > b[3] + 4) continue;
-      var nm = H[i].kind === 'road' ? 'THE ' + H[i].txt : String(H[i].txt).toUpperCase(), line = nm + ': ' + (LAND_SAYS[H[i].kind] || 'land, and nothing on it.');   /* draft:true */
-      now(line); window.__LAND_SAID = { txt: H[i].txt, kind: H[i].kind, line: line };
-      return true; }
-    return false;
-  }
+  /* A LAND'S NAME SAYS WHAT IT IS (WORLD [eyes: a place that is nothing], EYES round 2) is RETIRED by WORLD 28 12/6, VAMILY rule 545(c):
+     'nothing on the map is a tap target unless the tap does something real for him'; a tap on FRENCHMAN MOUNTAIN that only said its
+     name and swallowed the walk was a tap that did nothing. The name is drawn on the land, not a target: a finger there is on the
+     ground and walks (slices/bohemia_map_finger.js). */
 
   /* ---------- THE FIGHTS A JOB BRINGS (WORLD [the job tells the truth, in blood], rule 208(a)): its sure fights as the yes would
      make them (plan() is make() on a copy), each twist that is a fight at the kind's own rate (never the rolled twist: the stars
@@ -2569,7 +2564,7 @@
     kindOf: kindOf, beastsOf: beastsOf, word: word, built: built, owns: owns, make: make, arrived: arrived, step: step, fightEnd: fightEnd,
     here: here, pace: pace, status: status, tap: tap, draw: draw, plural: plural, flash: flash, short: short, shortNow: shortNow, goodOf: goodOf, strength: companyStrength, hits: function () { return HITS.slice(); }, plates: function () { return MINE.slice(); },
     roster: rosterMen, rosterLevels: rosterLevels, names: names, nextOf: nextOf, realPlace: realPlace, trip: trip, asks: asks, asksCard: asksCard, says: says, tripCard: tripCard, tripLine: tripLine, warm: warm, plan: plan, comesBack: comesBack, payMarkHTML: payMarkHTML, payMark: markOf, walkRoute: walkRoute, walkGo: walkGo, walkOf: walkOf, timeWords: timeWords, shortTime: shortTime, rosterWhy: rosterWhy, rosterSays: rosterSays, phonePlaces: phonePlaces, placesNamed: placesNamed, lightTheDark: lightTheDark,
-    drop: drop, dropCost: dropCost, standing: standing, settledTake: settledTake, settledPeek: settledQ, settleJob: settle, hear: hear, landTap: landTap,
+    drop: drop, dropCost: dropCost, standing: standing, settledTake: settledTake, settledPeek: settledQ, settleJob: settle, hear: hear,
     letGo: PACK_LETS_GO, beastPic: function (look) { return { im: beastImg(look), m: beastMeta(look) }; } };   /* WORLD 11: the pack's hold for the gate; a beast's own sheet for the kill on the map (slices/bohemia_carcass.js, WORLD 12) */
   load();
   /* BEASTS 2 11/3: the ground under a job is read through the danger engine; ask for it as soon as the map is up, so the first

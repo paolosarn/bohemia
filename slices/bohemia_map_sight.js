@@ -57,5 +57,23 @@
   }
   /* what he sees from here, for a checker: the blocks in sight, as [x, y] */
   function seenNow() { var out = [], W = V.win; for (var y = city.y - W; y <= city.y + W; y++) for (var x = city.x - W; x <= city.x + W; x++) { try { if (mapSees(x, y)) out.push([x, y]); } catch (e) {} } return out; }
-  root.BohemiaMapSight = { draw: draw, on: on, seenNow: seenNow, last: LAST, V: V, rebuild: function () { KEY = ''; } };
+
+  /* ==== THE ONE SIGHT FOR THE LIVING (WORLD 28, 12/6/26; VAMILY rule 536 (a)-(f), 499(h), 495(b); record
+     records/BOHEMIA_WORLD_TWENTY_EIGHT_NOTHING_LIVING_WHERE_HE_CANNOT_SEE_12_6_26.md). PAOLO 12/6: 'I shouldn't be able to see anyone
+     unless they're in my vision'; 'why are you even letting me know that there are people there if they weren't in my visual radius'.
+     MEASURED: mapSees was asked 11 times inside the map page and never by the side files that also draw people (the posts, the traffic,
+     the job bands, the boss's men, the commuters), and the page itself skipped it for the crew coming for him and the crowds.
+     NOW every drawer of a person or an animal on the map asks this one question before it draws: shows(kind, x, y) is the map's sight
+     (mapSees: his ring, 4 blocks down his street by day, 1 in the dark, nothing past a corner; the bench's fog-off valley sees all),
+     and it counts what was shown and hidden this frame in MAP_DREW.living (the frame's own tally, rebuilt every draw), so one gate
+     reads every drawer: gates/nothing_living_where_he_cannot_see_gate.js. Battle Brothers: a party is drawn only inside your sight,
+     no ghost, no memory; places stay, people never. ==== */
+  function sees(x, y) { try { return typeof mapSees !== 'function' || !!mapSees(Math.round(x), Math.round(y)); } catch (e) { return true; } }
+  function shows(kind, x, y, seen) {
+    var s = typeof seen === 'boolean' ? seen : sees(x, y);
+    try { var M = MAP_DREW, L = M.living || (M.living = {}), K = L[kind] || (L[kind] = { shown: 0, hid: 0, at: [] });
+      if (s) { K.shown++; if (K.at.length < 24) K.at.push([Math.round(x), Math.round(y)]); } else K.hid++; } catch (e) {}
+    return s;
+  }
+  root.BohemiaMapSight = { draw: draw, on: on, seenNow: seenNow, last: LAST, V: V, rebuild: function () { KEY = ''; }, shows: shows, sees: sees };
 })(typeof window !== 'undefined' ? window : this);

@@ -227,6 +227,7 @@ function mapCaravanRaiders(job, r, ox, oy, bt, kp, n){
   var gq = partyGlidePos(key, r.x, r.y, now);
   mapCaravanKeepDrawing(gq);
   var s = iso(gq.x, gq.y, ox, oy), fy = s.sy + TH / 2 - mapStandLift(gq.x, gq.y) + 2;
+  if (typeof mapShows === 'function' && !mapShows('raiders', gq.x, gq.y)) return { sx: s.sx, fy: fy, hh: 30 * kp, off: true };   /* WORLD 28 12/6 (rule 536(f)): an ambush is not seen before it is in his sight (Battle Brothers) */
   if (s.sx < -40 || s.sx > CVW + 40 || s.sy < -40 || s.sy > CVH + 60) return { sx: s.sx, fy: fy, hh: 30 * kp, off: true };
   var f = MAP_FACE_OF[Math.sign(Math.round(city.x - gq.x)) + ',' + Math.sign(Math.round(city.y - gq.y))] || 'S', wp = strideOf(gq), L = null;
   MAP_DEPTH.ref = mapDepthRef(gq.x, gq.y);
@@ -253,6 +254,7 @@ function mapWorkDraw(ox, oy){
   A.commuting = A.commuting | 0; A.atWork = A.atWork | 0; A.collectors = A.collectors | 0;
   var put = function(key, at, set, walk, b){
     if (fogHides(at.x, at.y)) return false;
+    if (typeof mapShows === 'function' && !mapShows(key.charAt(0) === 'c' ? 'collector' : 'commuter', at.x, at.y)) return false;   /* WORLD 28 12/6 (rule 536(f)): only in his sight */
     var gq = partyGlidePos(key, at.x, at.y, now); if (gq.u < 1) moving = true;
     var s = iso(gq.x, gq.y, ox, oy); if (s.sx < -30 || s.sx > CVW + 30 || s.sy < -30 || s.sy > CVH + 40) return false;
     var fy = s.sy + TH / 2 - mapStandLift(gq.x, gq.y) + 2;

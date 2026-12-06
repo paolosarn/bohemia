@@ -53,7 +53,9 @@ async function run(prof) {
     if (!best) return null;
     try { travelStop(); } catch (e) {}
     city.x = best.x; city.y = best.y; CITY_GLIDE.tx = null;
-    fogClear(best.x, best.y, 9);   /* he has walked here before (the fog's own clearing) */
+    fogClear(best.x, best.y, 14);   /* he has walked here before (the fog's own clearing). WORLD 28 12/6: 14, so every block S2 reads (5 out, 7.1 on the
+                                       diagonal) is inside the clearing's hard core (0.55 of it): at 9 the outer ones sat in its soft edge and the tape's grain
+                                       was in the reading; since rule 536(f) no crowd stands on a remembered block to drown that grain (the shape read 0.58) */
     window.__W8NIGHT = window.isNight; isNight = () => false;   /* by day */
     setZoomAt(1); panX = 0; panY = 0; try { camHold(); } catch (e) {} BohemiaMapSight.rebuild(); render(); return best; });
   if (!at) { ok('the gate found a straight street', false, 'none'); await d.close(); return; }

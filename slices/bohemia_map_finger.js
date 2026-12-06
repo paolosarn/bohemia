@@ -108,7 +108,7 @@
       add('raft:' + s.id, 'raft', nm, h.box, rectD(h.box, sx, sy), moduleGo(function () { return RR.tap; }, h.box), { pic: h.box }); }); } catch (e) { MF.err = 'raft: ' + (e && e.message || e); }
     /* a gang's post (slices/bohemia_gang_posts.js) */
     try { var GP = root.BohemiaGangPosts; if (GP && GP.hits) GP.hits.forEach(function (h) { if (!h) return;
-      var nm = up((h.P && h.P.town) || 'a gang') + ' ' + (h.P && h.P.kind === 'gate' ? 'GATE' : 'POST'), g0 = moduleGo(function () { return GP.tap; }, h.box);
+      var nm = up((h.P && h.P.town) || 'a gang') + ' POST', g0 = moduleGo(function () { return GP.tap; }, h.box);   /* WORLD 28 12/6 (rule 545): a road's checkpoint only; a town's gate is not a thing (no hit is made for it) */
       if (h.box && inBox(h.box, sx, sy, 0)) add('post:' + h.id, 'post', nm, h.box, rectD(h.box, sx, sy), g0, { pic: h.box });
       if (h.plate && inBox(h.plate, sx, sy, 4)) add('post:' + h.id, 'post', nm, h.plate, plateD(h.plate, sx, sy), moduleGo(function () { return GP.tap; }, h.plate), { name: true }); }); } catch (e) { MF.err = 'posts: ' + (e && e.message || e); }
     /* a leader's people on the road (slices/bohemia_envoys.js, WORLD 27 12/6s): the first tap reads them, the second goes after them */
@@ -187,9 +187,7 @@
     try { var RR = root.BohemiaRainRaft; if (RR && RR.ride) { record(sx, sy, [], 'riding'); return true; } } catch (e) {}   /* on the water nothing on the map answers a finger (the raft's own rule) */
     if (MF.open) close('a new tap');
     var C = gather(sx, sy);
-    if (!C.length) { record(sx, sy, C, 'ground');
-      try { if (root.BohemiaJobKinds && BohemiaJobKinds.landTap && BohemiaJobKinds.landTap(sx, sy)) return true; } catch (e) {}   /* WORLD [eyes: a place that is nothing]: a land's name says what it is */
-      return false; }
+    if (!C.length) { record(sx, sy, C, 'ground'); return false; }   /* WORLD 28 12/6 (rule 545(c)): a land's name is not a target; the ground under it walks */
     var T = C.length > 1 ? tied(C) : [C[0]];
     if (T.length > 1) { record(sx, sy, C, 'asked'); ask(T, sx, sy); return true; }
     record(sx, sy, C, T[0].onName && T[0] !== C[0] ? 'name' : 'nearest');

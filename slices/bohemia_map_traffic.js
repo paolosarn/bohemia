@@ -145,6 +145,7 @@
     var d = 1.5 + 3.5 * u, spots = [];
     for (var i = 0; i < B.n; i++) { var o = (i % 2 ? 1 : -1) * Math.ceil(i / 2) * 0.36, back = (i % 3) * 0.22, gx = B.at[0] + vx * (d - back) - vy * o, gy = B.at[1] + vy * (d - back) + vx * o;
       if (typeof fogHides === 'function' && fogHides(Math.round(gx), Math.round(gy))) continue;
+      if (typeof mapShows === 'function' && !mapShows('leaving', gx, gy)) continue;   /* WORLD 28 12/6 (rule 536(f)): they walk out of his sight and are gone */
       var s = iso(gx, gy, ox, oy); if (s.sx < -60 || s.sx > CVW + 60 || s.sy < -80 || s.sy > CVH + 80) continue;
       spots.push({ sx: s.sx, fy: s.sy + TH / 2 - mapStandLift(Math.round(gx), Math.round(gy)) + 2, gx: gx, gy: gy, i: i }); }
     spots.sort(function (a, b) { return a.fy - b.fy; });
@@ -187,6 +188,7 @@
     P.lines.forEach(function (L) { for (var i = 0; i < 2; i++) {
       var at = truckAt(L, i, S); if (!at) continue;
       if (fogHides(Math.round(at.x), Math.round(at.y))) continue;
+      if (typeof mapShows === 'function' && !mapShows('truck', at.x, at.y)) continue;   /* WORLD 28 12/6 (rule 536(f)): a truck is its driver and its load: seen only in his sight */
       var s = on(at.x, at.y, 60); if (!s) continue;
       if (A && !A.allow('road_truck', 1)) continue;
       var q = C.j.cells[at.face] || C.j.cells.SW, fy = s.sy + TH / 2 - mapStandLift(at.x, at.y) + 2;
@@ -205,6 +207,9 @@
     return B.state === 2 ? B.im : null; }
   function tollDraw(L, ox, oy, bt, kp, n) {
     if (!TR.on || root.__MAP_BARE || !L || L.x == null) return null;
+    /* WORLD 28 12/6 (rule 536(f), ask row 955): a post or a job's crew is men; out of his sight nothing of it is drawn (no men, no
+       flag, no barrier), and it is asked first so it costs the frame nothing */
+    if (typeof mapShows === 'function' && !mapShows(L.post ? 'post' : 'toll_crew', L.x, L.y)) return { off: true, hid: true };
     var s = iso(L.x, L.y, ox, oy); if (s.sx < -60 || s.sx > CVW + 60 || s.sy < -60 || s.sy > CVH + 80) return { sx: s.sx, fy: s.sy, hh: 30 * kp, off: true };
     if (fogHides(L.x, L.y)) return { sx: s.sx, fy: s.sy, hh: 30 * kp, off: true };
     var man = 56 * MAP_PERSON_K * MAP_PEOPLE_K * 100 / 112, z = man / KIT_MAN * 0.7, fy = s.sy + TH / 2 - mapStandLift(L.x, L.y) + 2;
@@ -219,8 +224,8 @@
     var drawMen = function () { if (typeof mapPeopleOf !== 'function' || !mapPeopleOf('job', 0)) return;
       var b0 = rig ? (rigMixFor(L.faction, 'post:' + (n | 0) + ':1', (n | 0) * 2 + 1) || rig) : mapPeopleOf('job', 11 + (n | 0));
       var a0 = rig ? (rigMixFor(L.faction, 'post:' + (n | 0) + ':0', (n | 0) * 2) || rig) : mapPeopleOf('job', 13 + (n | 0));
-      mapPersonDraw(b0, f, bt + 2, s.sx + 8 * kp - dx * 0.3, fy - 3 * kp - dy * 0.3, null);
-      var a = mapPersonDraw(a0, f, bt, s.sx - 6 * kp - dx * 0.3, fy - 1 * kp - dy * 0.3, null); if (a) H = a.h; men = 2;
+      mapPersonDraw(b0, f, bt + 2, s.sx + 8 * kp - dx * 0.3, fy - 3 * kp - dy * 0.3, null);   /* sight: asked at the top of tollDraw (rule 536(f)) */
+      var a = mapPersonDraw(a0, f, bt, s.sx - 6 * kp - dx * 0.3, fy - 1 * kp - dy * 0.3, null); if (a) H = a.h; men = 2;   /* sight: asked at the top of tollDraw (rule 536(f)) */
       if (L.faction && typeof mapFlagDraw === 'function') try { mapFlagDraw(s.sx - 14 * kp - dx * 0.3, fy - dy * 0.3, H + 8 * kp, mapFactionColour(L.faction), bt, false); } catch (e) {} };
     var drawKit = function () { (L.kit || [['barricade', 0, 0], ['tyres', 13, 2]]).forEach(function (p) { var im = kit(p[0]); if (!im) return;
       var w = im.naturalWidth * z, h = im.naturalHeight * z, x0 = mapSnap(s.sx + dx + p[1] * kp - w / 2), y0 = mapSnap(fy + dy + p[2] * kp - h + 8 * z);

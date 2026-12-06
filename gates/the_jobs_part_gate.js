@@ -386,11 +386,13 @@ const done = () => { if (globalThis.__LEAVE_BY_HAND) console.log('  (LEAVE press
       await d.page.waitForTimeout(1200);
       const q = await fr.evaluate(() => { render(); const b = (BOH_REGION.nameBoxes || []).filter(x => x[3] === 'SLOAN')[0]; return b ? { x: b[0] + b[2] / 2, y: b[1] + 6 } : null; });
       ok('E1 at the far stop SLOAN is named on the map (' + JSON.stringify(q) + ')', !!q);
-      /* a land's name (a range, a lake, a road number) is not a place: a click says what it is, and nobody walks */
+      /* a land's name (a range, a lake, a road number) is not a place, and since VAMILY rule 545(c) (WORLD 28 12/6: 'nothing on the map is
+         tappable unless the tap does something') it is not a tap target either: a click there is on the ground and walks, nothing only names it */
       const lab = await fr.evaluate(() => { render(); const h = (VB.hits || []).filter(x => x.kind !== 'road')[0] || (VB.hits || [])[0]; return h ? { txt: h.txt, kind: h.kind, x: (h.box[0] + h.box[2]) / 2, y: (h.box[1] + h.box[3]) / 2 } : null; });
       if (lab) { await d.page.mouse.click(fb.x + cv.x + lab.x, fb.y + cv.y + lab.y); await d.page.waitForTimeout(500); }
-      const ls = await fr.evaluate(() => ({ said: window.__LAND_SAID || null, travel: !!TRAVEL }));
-      ok('E1b a click on a land\'s name says what it is and walks nowhere (' + (lab ? lab.txt : 'no land name drawn') + ': ' + JSON.stringify(ls) + ')', !!lab && !!ls.said && ls.said.txt === lab.txt && !ls.travel);
+      const ls = await fr.evaluate(() => ({ said: window.__LAND_SAID || null, travel: !!TRAVEL, tap: window.__MAP_TAP ? window.__MAP_TAP.what : null }));
+      ok('E1b a click on a land\'s name is the ground: it walks, and nothing only names it (rule 545(c)) (' + (lab ? lab.txt : 'no land name drawn') + ': ' + JSON.stringify(ls) + ')', !!lab && !ls.said && ls.tap === 'ground');
+      await fr.evaluate(() => { try { travelStop(); } catch (_e) {} });
       if (q) await d.page.mouse.click(fb.x + cv.x + q.x, fb.y + cv.y + q.y);
       await d.page.waitForTimeout(600);
       const go = await fr.evaluate(() => TRAVEL && TRAVEL.to ? TRAVEL.to.slice() : null);

@@ -768,6 +768,7 @@
       (g.shut || []).forEach(function (b) {
         var vis = seen(b.x, b.y); if (!vis && !known) return;
         if (inBeat && open) { LAST.drew.checkpoints.push({ n: k, at: [b.x, b.y], key: 'beat', open: open }); return; }   /* the beat's glass plays it */
+        if (!open && !(typeof mapShows !== 'function' || mapShows('boss_men', b.x, b.y))) return;   /* WORLD 28: his men at the barrier, only in sight */
         var key = ((r.ground.pic || 'checkpoint') + '_' + (b.along === 'x' ? 'x' : 'y')) + (open ? '_after' : '_before');
         var q = paint(gx, key, b.x, b.y, ox, oy, beat, 1.0, 0, !vis);
         if (q) { LAST.drew.checkpoints.push({ n: k, at: [b.x, b.y], key: key, open: open, w: q.w, dark: !vis }); LAST.drew.painted++; }
@@ -1345,6 +1346,10 @@
       kept: kept.map(function (q, i) { var P = G.kept[i]; return { x: q.x, y: q.y, name: P.name, look: P.look || null, asked: null, home: null }; }), fell: null, told: null, made: day(), draft: true };
   }
   function sees(x, y) { try { return typeof mapSees !== 'function' || mapSees(x, y); } catch (e) { return true; } }
+  /* WORLD 28 12/6 (VAMILY rule 536(f): 'a boss's men' among every group drawn only inside his sight; records/BOHEMIA_WORLD_TWENTY_EIGHT_
+     NOTHING_LIVING_WHERE_HE_CANNOT_SEE_12_6_26.md): his checkpoints' men, his collectors, his wagon and his packs, while he stands, are
+     drawn only where the map's one sight says he sees (mapShows); what is left of them once he falls is a thing on the ground, seen once
+     found, as before (each asks the page's mapShows where it draws) */
   /* rule 445: a person moving in goes through HOME BASE's one seam (BohemiaHomeMap.give, kind 'person'): before he plants she waits
      there (the phone says so), planting places her; the same id twice is one person */
   function moveIn(r, q, at) {
@@ -1452,12 +1457,12 @@
       if (down && Q.party && beatOwed(k)) {   /* the kill's camera, before its tape: his riggers stand at the hoist one last time (the VOTE card's BEFORE) */
         var bo = paint(gx, riggersKey(r, false), Q.party.home[0], Q.party.home[1], ox, oy, beat, 0.95, 0, false); if (bo) LAST.drew.painted++;
       }
-      if (!down && Q.party && Q.party.down == null && seen(Q.party.x, Q.party.y) && sees(Q.party.x, Q.party.y)) {   /* Battle Brothers draws a party only inside your sight */
+      if (!down && Q.party && Q.party.down == null && seen(Q.party.x, Q.party.y) && (typeof mapShows !== 'function' || mapShows('boss_men', Q.party.x, Q.party.y))) {   /* Battle Brothers draws a party only inside your sight */
         var b = paint(gx, riggersKey(r, false), Q.party.x, Q.party.y, ox, oy, beat, 0.95, 0, false);
         if (b) { LAST.drew.riggers.push({ n: k, at: [Q.party.x, Q.party.y], w: b.w }); LAST.drew.painted++; }
       }
       if (down) Q.kept.forEach(function (q, i) {
-        if (q.asked != null) return; var vis = seen(q.x, q.y); if (!vis) return;
+        if (q.asked != null) return; var vis = seen(q.x, q.y); if (!vis || !(typeof mapShows !== 'function' || mapShows('kept', q.x, q.y))) return;   /* WORLD 28: people, only in sight */
         if (inBeat) { LAST.drew.kept.push({ n: k, i: i, at: [q.x, q.y], key: 'beat' }); return; }
         var b2 = paint(gx, riggersKey(r, true), q.x, q.y, ox, oy, beat, 0.95, 0, false);
         if (b2) { LAST.drew.kept.push({ n: k, i: i, at: [q.x, q.y], key: riggersKey(r, true), w: b2.w }); LAST.drew.painted++; }
@@ -1964,6 +1969,7 @@
       var fell = wagonDown(k, W), down = fell && !beatOwed(k), inBeat = !!(BEAT && BEAT.n === k), known = !!(h && h.boss.found[k]);
       var q = down ? W.path[0] : W.path[wagonIdx(W, r.wagon)], vis = seen(q[0], q[1]); if (!vis && !known) continue;
       if (inBeat && fell) { LAST.drew.wagon.push({ n: k, at: q.slice(), key: 'beat' }); continue; }
+      if (!down && !(typeof mapShows !== 'function' || mapShows('boss_men', q[0], q[1]))) continue;   /* WORLD 28: his wagon on its road, only in sight */
       var key = wagonKey(r, down), b = paint(gx, key, q[0], q[1], ox, oy, beat, 0.95, 0, !vis);
       if (b) { LAST.drew.wagon.push({ n: k, at: q.slice(), key: key }); LAST.drew.painted++; }
     }
@@ -2053,6 +2059,7 @@
       var fell = toothDown(k, Q), down = fell && !beatOwed(k), inBeat = !!(BEAT && BEAT.n === k), known = !!(h && h.boss.found[k]);
       Q.towns.forEach(function (t) { var q = t.door, vis = seen(q[0], q[1]); if (!vis && !known) return;
         if (inBeat && fell) { LAST.drew.collectors.push({ n: k, town: t.town, at: q.slice(), key: 'beat' }); return; }
+        if (!down && !(typeof mapShows !== 'function' || mapShows('boss_men', q[0], q[1]))) return;   /* WORLD 28: his collector at the gate, only in sight */
         var key = toothKey(r, down), b = paint(gx, key, q[0], q[1], ox, oy, beat, 0.95, 0, !vis);
         if (b) { LAST.drew.collectors.push({ n: k, town: t.town, at: q.slice(), key: key }); LAST.drew.painted++; } });
     }
@@ -2453,6 +2460,7 @@
         if (!down && !inBeat && !nt) return;   /* by day his dogs are in the runs: the street is empty */
         var q = down || inBeat ? p.home : p.pos, vis = seen(q[0], q[1]); if (!vis && !(known && down)) return;
         if (inBeat && fell) { LAST.drew.packs.push({ n: k, at: q.slice(), key: 'beat' }); return; }
+        if (!down && !(typeof mapShows !== 'function' || mapShows('boss_beasts', q[0], q[1]))) return;   /* WORLD 28: his dogs in the street, only in sight */
         var key = packsKey(r, down), b = paint(gx, key, q[0], q[1], ox, oy, beat, 0.95, 0, !vis);
         if (b) { LAST.drew.packs.push({ n: k, at: q.slice(), key: key }); LAST.drew.painted++; } });
     }

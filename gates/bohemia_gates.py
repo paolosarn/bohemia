@@ -8554,6 +8554,13 @@ GATES = [
      "the town's size, unfriendly doubles it and warns, hostile draws (pay them off, fight, back off) and a fight is heard (attack_them); "
      "a patrol he chases talks unless at war; on the demo a real walk through a post at four bands, PAY takes the toll and the walk goes "
      "on; nothing in the first minute; planted (the posts off) nobody asks. about 3 min", True),
+    ('NOTHING LIVING WHERE HE CANNOT SEE', ['node', 'gates/nothing_living_where_he_cannot_see_gate.js'],
+     "WORLD 28 gate, 12/6, rules 536 (a)-(f) and 545 (Paolo: 'I shouldn't be able to see anyone unless they're in my vision'; 'nobody "
+     "gives a fuck about the mob gate'): ONE GATE OVER EVERY DRAWER: every call that draws a person or an animal on the map, in every map "
+     "file, asks the one sight (mapShows, slices/bohemia_map_sight.js) or says on its line why not (a helper whose callers ask, his own "
+     "crew, a place); no gate post drawn or tapped, no GATE word, no land's name as a tap; on the demo in the stranger's game (the fog "
+     "on): everything drawn living is in his sight, the sight said no to the rest, a crew coming for him far off is not drawn and has no "
+     "plate, a finger at each town's door is the town, a land's name walks, the bench (fog off) still draws every post. about 2 min", True),
     ('THE LEADERS PEOPLE ON THE ROAD', ['node', 'gates/the_leaders_people_on_the_road_gate.js'],
      "WORLD 27 gate, 12/6, rule 527(a) (the leaders' envoys and caravans walk the map between towns and he can meet them on the road): "
      "FACTIONS TWO's web (engine/bohemia_leaders.js) sends a caravan, an envoy or a patrol with each act; slices/bohemia_envoys.js walks "

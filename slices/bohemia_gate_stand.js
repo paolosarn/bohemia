@@ -321,7 +321,7 @@
       (K.look || []).forEach(function (name) { var f = LOOKS[name]; if (f) { try { f(S, p, fy, side, bt, kp, drew, fr); } catch (e) { GS.err = name + ': ' + String(e && e.message || e); } } });
       /* the town's own people come out to look: a step out of the town toward his crew, facing him, one more each quarter hour */
       var F = K.townsfolk || null;
-      if (F && !t.spot && typeof mapPeopleOf === 'function' && mapPeopleOf('crowd', 0)) {
+      if (F && !t.spot && typeof mapPeopleOf === 'function' && mapPeopleOf('crowd', 0) && (typeof mapShows !== 'function' || mapShows('townsfolk', x, y))) {   /* WORLD 28 12/6 (rule 536(f)): the one sight (he stands here, so they are in it) */
         var n = Math.min(F.most | 0, (F.first | 0) + Math.floor(stood / Math.max(1, F.every_min | 0)));
         var vx = t.x - x, vy = t.y - y, vl = Math.hypot(vx, vy); if (vl < 0.5) { vx = 1; vy = 1; vl = Math.SQRT2; } vx /= vl; vy /= vl;
         var sg = function (v) { return v > 0.38 ? 1 : v < -0.38 ? -1 : 0; };
@@ -335,7 +335,7 @@
         spots.sort(function (a, b) { return a.fy - b.fy; });
         MAP_DEPTH.ref = mapDepthRef(ex, ey);
         var seed = (t.x * 31 + t.y * 17) | 0;
-        spots.forEach(function (s) { if (mapPersonDraw(mapPeopleOf('crowd', seed + s.i), face, bt + s.i * 2, s.sx, s.fy, null)) drew.folk++; });
+        spots.forEach(function (s) { if (mapPersonDraw(mapPeopleOf('crowd', seed + s.i), face, bt + s.i * 2, s.sx, s.fy, null)) drew.folk++; });   /* sight: asked above, mapShows('townsfolk') (rule 536(f)) */
         MAP_DEPTH.ref = null; drew.face = face; drew.out = Math.round(D * 100) / 100;
       }
       /* the client's colours on a pole planted just off his crew toward the town, the cloth above their heads at their size (the map's

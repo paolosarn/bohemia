@@ -51,7 +51,9 @@ const done = () => { console.log('\nSIGHT DOWN THE STREET GATE: ' + pass + ' pas
     /* night, in the dark and lit */
     city.x = at[0]; city.y = at[1]; DAY.min = 23 * 60; daySync();
     out.night = [1, 2, 3].map(k => ({ k, lit: sightLit(at[0] + k, at[1]), seen: mapSees(at[0] + k, at[1]) }));
-    /* what the map draws */
+    /* what the map draws (WORLD 28 12/6: the demo opens on its start town's screen, under which the map rests and draws nothing
+       (mapUnderAPlace): V5 read an empty frame since; the town shut first, so the map draws) */
+    try { loopClose(); } catch (_e) {}
     DAY.min = 12 * 60; daySync();
     for (let k = 0; k < 6; k++) partiesAdvance(60);
     MAP_DREW = {}; render();

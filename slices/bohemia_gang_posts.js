@@ -252,22 +252,30 @@
     return cardOf({ id: 'patrol:' + p.id, kind: 'patrol', town: p.from.faction, post: 'patrol', x: p.at.x | 0, y: p.at.y | 0 }, 'chase');
   }
 
-  /* ---------- DRAWN: the gang's men at each post, its colours, its kit; the plate he taps ---------- */
+  /* ---------- DRAWN: the gang's men at each post, its colours, its kit; the plate he taps ----------
+     WORLD 28 12/6 (VAMILY rule 545, his screenshot of WHICH ONE? MOB GATE / MOB: 'nobody gives a fuck about the mob gate... I click mob
+     gate and like I can't even enter'; record records/BOHEMIA_WORLD_TWENTY_EIGHT_NOTHING_LIVING_WHERE_HE_CANNOT_SEE_12_6_26.md): THE
+     GATE IS NOT A THING. A town's gate guards are no longer drawn as a post of their own at its door: no men piled on the town's own
+     gate crowd, no name, no tap, no WHICH ONE? between a town and its own door (a finger there is on the town). Their JOB stays: a walk
+     into a town whose guards would draw still stops him at its door (step(), below). Only the checkpoints on the roads are drawn, and
+     only inside his sight (rule 536: BohemiaTraffic.tollDraw asks the one sight first) */
   function draw(ox, oy) {
     GP.hits = []; if (!GP.on) return false; var L = all(); if (!L || !root.BohemiaTraffic || !BohemiaTraffic.tollDraw) return false;
     var kp = 1, bt = 0; try { kp = MAP_PEOPLE_K; } catch (e) {} try { bt = mapArtBeat(); } catch (e) {}
-    var K = (GP.data && GP.data.kits) || {}, drawn = 0, gates = 0;
+    var K = (GP.data && GP.data.kits) || {}, drawn = 0, hid = 0, roads = 0;
     for (var i = 0; i < L.length; i++) { var P = L[i];
-      var s = BohemiaTraffic.tollDraw({ x: P.x, y: P.y, faction: P.town, kit: K[P.post] || K.gate, post: P.id }, ox, oy, bt, kp, i);
-      if (!s || s.off) continue; drawn++; if (P.kind === 'gate') gates++;
+      if (P.kind === 'gate') continue; roads++;
+      var s = BohemiaTraffic.tollDraw({ x: P.x, y: P.y, faction: P.town, kit: K[P.post] || K.gate, post: P.id }, ox, oy, bt, kp, i);   /* sight: tollDraw asks the one sight first (rule 536(f)) */
+      if (s && s.hid) hid++;
+      if (!s || s.off) continue; drawn++;
       var box = { x: s.sx - 18 * kp, y: s.fy - s.hh - 6 * kp, w: 36 * kp, h: s.hh + 10 * kp };
       var hit = { id: P.id, P: P, box: box, plate: null };
       if (GP.sel === P.id) { var r = read(P.town), men = s.men || 2;
-        var going = String(P.town).toUpperCase() + ' ' + (P.kind === 'gate' ? 'GATE' : 'POST') + ' · ' + plateWord(r);
+        var going = String(P.town).toUpperCase() + ' POST · ' + plateWord(r);
         try { hit.plate = partyPlatePush('post:' + P.id, s.sx, box.y, { count: men, skulls: partySkulls(menOf(P.town)), going: going }); hit.said = going; } catch (e) {} }
       GP.hits.push(hit);
     }
-    GP.drew = { posts: drawn, gates: gates, all: L.length };
+    GP.drew = { posts: drawn, gates: 0, hid: hid, roads: roads, all: L.length };
     try { MAP_DREW.posts = GP.drew; } catch (e) {}
     return false;
   }

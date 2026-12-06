@@ -66,7 +66,7 @@
     L.forEach(function (e, idx) {
       if (e.home) return;   /* inside its own town or the one it is going to: part of the town */
       try { if (fogHides(e.cell[0], e.cell[1])) return; } catch (x) {}
-      var pp = asParty(e); try { if (typeof mapSeesParty === 'function' && !mapSeesParty(pp)) return; } catch (x) {}
+      var pp = asParty(e); try { if (typeof mapSeesParty === 'function' && !(typeof mapShows === 'function' ? mapShows('envoy', e.cell[0], e.cell[1], mapSeesParty(pp)) : mapSeesParty(pp))) return; } catch (x) {}   /* WORLD 28 (rule 536(f)): the one sight, counted */
       var q = iso(e.x, e.y, ox, oy); if (q.sx < -40 || q.sx > CVW + 40 || q.sy < -40 || q.sy > CVH + 60) return;
       var fy = q.sy + TH / 2 - mapStandLift(e.cell[0], e.cell[1]);
       try { MAP_DEPTH.ref = mapDepthRef(e.cell[0], e.cell[1]); } catch (x) {}

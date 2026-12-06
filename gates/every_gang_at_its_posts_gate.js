@@ -177,22 +177,25 @@ const sleep = (ms) => new Promise(r => setTimeout(r, ms));
     ok('G9 THE PATROL: chasing the ' + p9.who + ' patrol at Neutral it talks ' + JSON.stringify(p9.btns) + ' and hands no fight (' + p9.handed.length + '); at war it is the fight ' + JSON.stringify(p9w.handed) + ', its plate "' + p9w.plate + '"',
        p9.card && p9.btns[0] === D.words.opt_passing && p9.btns.some(t => t.indexOf(D.words.opt_attack) === 0) && p9.handed.length === 0 && p9.last && p9.last.kind === 'patrol' &&
        !p9w.card && p9w.handed.length === 1 && /^party:/.test(p9w.handed[0].why) && p9w.plate === D.words.patrol_plate_draw);
-    /* G11 (rule 533(a)): a finger on the gate guards beside a town reads them; a finger on the town's name opens the town */
+    /* G11 (rule 545, WORLD 28 12/6, was rule 533(a)): the gate is not a thing: no gate post drawn or hit; a finger at the door is the town */
     const g11 = await fr.evaluate(async () => { var sl = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
       try { BohemiaRoadEvents.close(false); } catch (e) {} try { travelStop(); } catch (e) {} localStorage.setItem('bohemia.relations.v1', JSON.stringify({ bars: {}, seen: {} }));
       var L = BohemiaGangPosts.all().filter(function (p) { return p.kind === 'gate'; }), out = null;
       for (var i = 0; i < L.length && !out; i++) { var G = L[i], bs = ctBases()[G.town];
         for (var q of [[3, 0], [0, 3], [-3, 0], [0, -3], [3, 3]]) { var x = bs.x + q[0], y = bs.y + q[1]; if (!cityWalkable(x, y)) continue; city.x = x; city.y = y; break; }
         setZoomAt(2.4); try { camHold(); } catch (e) {} render(); await sl(400); render();
+        /* WORLD 28 12/6 (VAMILY rule 545, his 'nobody gives a fuck about the mob gate'): the gate is not a thing; no post of its own is
+           drawn at the door and none is a hit. A finger where its men stood, over the town's building, is on the town */
         var h = BohemiaGangPosts.hits.filter(function (k) { return k.id === G.id; })[0], t = MAP_TOWN_HIT.filter(function (k) { return k.name === G.town; })[0];
-        if (!h || !t || !t.bld) continue; var cx = h.box.x + h.box.w / 2, cy = h.box.y + h.box.h / 2; if (!mapIn(t.bld, cx, cy, 2)) continue;
+        if (h || !t || !t.bld) { if (h) { out = { gate: G.id, drawnHit: true }; break; } continue; }
+        var gq = iso(G.x, G.y, window.__MAP_OXY.ox, window.__MAP_OXY.oy), cx = gq.sx, cy = gq.sy + TH / 2 - 14 * MAP_PEOPLE_K; if (!mapIn(t.bld, cx, cy, 2)) continue;
         BohemiaGangPosts.sel = null; window.__MAP_TAP = null; mapTapWhat(cx, cy); var a = { sel: BohemiaGangPosts.sel, tap: window.__MAP_TAP && window.__MAP_TAP.what };
         BohemiaGangPosts.sel = null; try { travelStop(); } catch (e) {} window.__MAP_TAP = null;
         var px = t.plate ? t.plate.x + t.plate.w / 2 : null, py = t.plate ? t.plate.y + t.plate.h / 2 : null; if (px != null) mapTapWhat(px, py);
         out = { gate: G.id, under: true, a: a, b: window.__MAP_TAP && { what: window.__MAP_TAP.what, name: window.__MAP_TAP.name } }; try { travelStop(); } catch (e) {} }
       return out; });
-    ok('G11 A TAP OPENS WHAT HE TAPPED (rule 533(a)): the gate guards drawn over a town\'s building take a finger on them (' + JSON.stringify(g11 && g11.a) + '); the town\'s name still opens the town (' + JSON.stringify(g11 && g11.b) + ')',
-       !!g11 && g11.a.sel === g11.gate && g11.a.tap === 'post' && g11.b && g11.b.what === 'town');
+    ok('G11 THE GATE IS NOT A THING (rule 545, re-aimed from 533(a) by WORLD 28): no gate post is drawn or hit at a town\'s door; a finger where its men stood is the town (' + JSON.stringify(g11 && g11.a) + '); the town\'s name opens the town (' + JSON.stringify(g11 && g11.b) + ')',
+       !!g11 && !g11.drawnHit && !g11.a.sel && g11.a.tap === 'town' && g11.b && g11.b.what === 'town');
     /* G12 (rule 533(a)): two places whose pictures overlap (laid on a town's own block: the map's hit list, the town's cell): a finger on
        the first one's middle opens it, never the one drawn after it (the loop used to return the last one drawn) */
     const g12 = await fr.evaluate(() => { var bs = ctBases(), n = Object.keys(bs)[0], b = bs[n]; render();
