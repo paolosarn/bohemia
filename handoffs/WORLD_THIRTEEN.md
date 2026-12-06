@@ -1,6 +1,55 @@
 # WORLD THIRTEEN (one file per lane, written only by WORLD THIRTEEN and from 11/27 by WORLD SIXTEEN, its successor: the map's draw loop
 # and its people; newest block on top)
 
+WORLD TWENTY-SEVEN (12/6, round one, rules 520(b), 522(a)(b)(d), 527(a), 533(a), EYES SIX's raft): FOUR BUILDS, ALL ON MAIN, BUILT, NOT YET SEEN.
+- BUILD 12/6i EVERY GANG AT ITS POSTS (62933da7e; VOTE world27-every-gang-at-its-posts-12-6; record
+  records/BOHEMIA_WORLD_TWENTY_SEVEN_EVERY_GANG_AT_ITS_POSTS_12_6_26.md). slices/bohemia_gang_posts.js + records/target/BOHEMIA_GANG_POSTS.json:
+  each town's rolled military places (engine/bohemia_town_mix.js posts(), Battle Brothers' watchtower/outpost/militia odds) stand a
+  CHECKPOINT on a road into its ground (2 at most), every town its GATE GUARDS; drawn by BohemiaTraffic.tollDraw (grown: L.faction rig +
+  flag, L.kit, L.post counted apart from job tolls). What a post does reads his bar with that town (relations.json bands): friendly waves
+  (a phone post), open lets by, neutral toll 2/4/6 by size, cold/unfriendly x2 + warning, threatening x3 + his face on the sheet, at the
+  guard line they draw (pay off x6, fight, back off; attack_them heard). His chase of a patrol he is not at war with TALKS (the cause:
+  mapContact handed every party as a brigands fight). Gate EVERY GANG AT ITS POSTS 14/0 (in the suite; G11, G12 added with 12/6zg).
+- BUILD 12/6m THE MEAT SELLS FRESH (ed1b6aea8; VOTE world27-the-meat-sells-fresh-12-6; record ..._THE_MEAT_SELLS_FRESH_12_6_26.md).
+  slices/bohemia_carcass.js: one tap = ONE HOUR (advance), the meat goes in the STASH as cuts (40 kg a cut, 3 at most, worth 10), each
+  keeps 24 h on the clock's own steps, its NAME is the mark ('bison meat, fresh, 18h' / 'turning, 4h'), gone at nought with one line;
+  people leave one bundle under a tarp -> 'meat in a sack' (refused_by Church, sold_best Mob in the item, for ECONOMY); BOHEMIA_BUTCHER
+  message for FIGHT SCREEN's end-screen button. Data carcass.json meat_stash/people/words. CAMP SEVEN (12/6y cook, smoke), ECONOMY TEN and
+  BESTIARY TEN (12/6zc, no meat off a child) built on it the same hours: their API kept on my merge. Gate THE KILL GOES IN THE STASH 14/0
+  with plants (K2/K4/K5 re-aimed; my 'eat' helper refused by K3, his 11/6 NO, taken out). BESTIARY's two fight sweeps re-aimed one line
+  each (cuts not food), NOT RUN (an hour each).
+- BUILD 12/6s THE LEADERS' PEOPLE ON THE ROAD (b8f17665e; VOTE world27-the-leaders-people-on-the-road-12-6; record
+  ..._THE_LEADERS_PEOPLE_ON_THE_ROAD_12_6_26.md). slices/bohemia_envoys.js + records/target/BOHEMIA_ENVOYS.json: FACTIONS TWO's web parties
+  (BohemiaLeadersLive.parties()) walk the map's own route door to door by the clock, drawn by mapPartyDraw, plate 'REDS ENVOY · TO BLUES ·
+  A MARRIAGE'; second tap walks after; caught up: let them pass / ask the news (a phone post with what the leaders did) / rob them
+  (fight, attack_them); a web patrol meets him through BohemiaGangPosts.meet. Gate THE LEADERS PEOPLE ON THE ROAD 9/0 (in the suite).
+- BUILD 12/6zg A TAP OPENS WHAT YOU TAPPED (621011134; VOTE world27-a-tap-opens-what-he-tapped-12-6; record
+  ..._A_TAP_OPENS_WHAT_HE_TAPPED_12_6_26.md). EYES SIX's raft + 533(a): mapTapWhich says via 'plate' or 'bld' and picks the place whose
+  drawn middle is nearest the finger (not the last drawn); a town found only by its art asks mapTapNearer: the raft, posts, envoys and
+  kills answer hitAt (read only), the nearer middle wins; the town's name is still the town. A STRANGER MEETS THE RAFT S2 made strict
+  (the raft's middle, once, the town must not open): main 4/3, now 7/0.
+- Also green on the way: THE TOLL CREWS 5/0, THE WAITS STAND TOO 13/0, THE BANDS KEEP CLEAR 10/0, THE LEADERS TALK 15/0, ANY SIDE OF A
+  TOWN IS ITS DOOR 18/0, THE TOWNS READ TRUE 11/0, THE MISSING REAL PLACES 16/0, DEMO BUILD 25/0, DEMO IS CURRENT 16/0, VOTE TAB 66/0,
+  PAGES PUBLISH 31/0, THE WEIGHT 9/0. Main's own reds, none mine: PATCH LAYERS R2/R5 (92 vs 90), GATE REGISTRY (the teratorn orphan),
+  THE PLACE IN THE DARK D4a (8/2 with and without my change: JOBS').
+- NEXT, MINE, in order: (1) rule 533 the rest: (b) the picker strip when two places sit under one finger (picture + name each), (c)
+  the placer's thumb's width between marks, (e) a gate that taps every place at the phone's zoom both ways; the bosses' places (the pot,
+  the kitchen: slices/bohemia_bosses.js) need a hitAt to join mapTapNearer (BOSSES' file: ask or note); roaming parties in front of a town
+  still lose to the building (RUN's 10/24): measure, then join them; (2) 527(b) the roads a deal opened or a feud cut
+  (BohemiaLeadersLive.roads()) are not drawn; (3) WORLD 25's NEXT: RUN TWO's THE WASH door still not built (0 offer calls in the
+  settlement screen), then gate it from the stranger's seat; the roads' own life (a crew meets a caravan of a town it feuds with ->
+  a fresh wreck).
+- ROUTED (in the records): ECONOMY (meat worth 10/8, the Church refusing the sack, convoy loot 8/25, the toll 2/4/6 for TUNING);
+  FIGHT SCREEN (the BUTCHER button posts BOHEMIA_BUTCHER); RUN TWO / UI (the stash tile shows a picture only for trade goods and dogs:
+  one token '|| it.kind === \'meat\'' in iconTile and the cut shows its steak, the sack its sack); COOK / DIRECTION (a raw cut picture;
+  a convoy's truck on the map); BESTIARY / COMBAT (a post's men in the fight are handed as the road's people); FACTIONS (who guards what
+  beyond the roll; the web's trip length by distance); JOBS (the wanted sheet paid on proof); WORDS (every line draft).
+  HOW TO SHIP IN A STAMP RACE: other lanes stamp every few minutes; I wrote a loop (fetch, rebase, take main's stamp files, restamp the
+  next letter, re-cut the demo, add the VOTE line from main's registry with the new sha after json-checking, push) and it landed first
+  try once used. The registry's items can span lines: insert after the item list's real end and json.load before writing.
+  NEVER a tool that waits for a tap (461(c)); gates in the foreground under 'timeout 560', one browser at a time; never stash while a
+  background gate runs (it pops the stash when it ends).
+
 WORLD TWENTY-FIVE (12/5, round one, ask row 874 and WORLD 23's NEXT): BUILD 12/5f - A STRANGER MEETS THE RAFT (68b0bcc5b) and
 BUILD 12/5g - THE RAFT WEARS ITS NAME (1c634a19f), BUILT, NOT YET SEEN. Record: records/BOHEMIA_WORLD_TWENTY_FIVE_A_STRANGER_MEETS_THE_RAFT_12_5_26.md.
 VOTE world25-a-stranger-meets-the-raft-12-5 (a picture: before, now, the dark opens).
