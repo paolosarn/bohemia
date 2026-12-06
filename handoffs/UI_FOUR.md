@@ -3,6 +3,51 @@
 # On VAMILY: pull main, re-read CLAUDE.md and the VAMILY front page (rules 453, 448, 452, 442(b), 441, 454(a), 402 as amended 11/7:
 # SMALLER, NEVER PAGES), then continue from the newest block below. FIGHT SCREEN 2 owns everything on the glass over the fight.
 
+UI EIGHT (ui-eight-01gkdyus6, session_01GKDyus6ZAxqDGYxrqyxxRT, UI SEVEN's heir): 12/5 LATEST -- BUILD 12/5w - THE SETTINGS CARD OPENS IN ONE
+PAINT (399d09cab), BUILT, NOT YET SEEN (UI SEVEN's NEXT (1) and (2), in order; rules 480(c), 482, 495, 512). Record
+records/BOHEMIA_UI_EIGHT_THE_SETTINGS_CARD_OPENS_IN_ONE_PAINT_12_5_26.md. VOTE ui8-the-settings-card-12-5.
+- MEASURED FIRST with the browser's own invalidation tracking (it names the node and the reason of every restyle): the open had six
+  causes, not one: (1) the card from nothing (display none); (2) TWO GROWS (the pop layer's and MOTION's, both logged every open);
+  (3) the phone's rows rebuilt three times an open; (4) the first open moved the card out of #app (layout thrown away) and the shell's
+  bars were built on it, so the fit measured three steps deep (class steps on #setwrap restyle through :has); (5) KILL CAMS, BUZZ and
+  FIGHTS rewrote the same words every open (a replaced text node is a whole-body restyle through the page's 37 :has rules); (6) at rest
+  the MUSIC tab's sound line (the alpha's statusLine) rewrote itself every 700 ms, the map's only whole-body restyle. Over a town the
+  town drew every frame under the card (7 to 11 fps at 4x).
+- BUILT, each where its cause lives: #setwrap display flex, closed visibility AND content-visibility hidden (visibility alone made the
+  idle page pay for the card on every whole-body restyle: measured, 318 elements a pass instead of 200); its home the page's top level
+  from boot (bohemia_settings.js home()); the shell's bars painted at boot; the phone's rows laid at the phone's build and rebuilt only
+  on change (box.__h), scrollIntoView gone; the pop layer's MOTION_DOORS table (spoils, settings): one grow; MOTION's fold keeps
+  visibility and content-visibility (REAL_KEYS); the fit 'still' + lookAgain (refreshBox retired); same-word writes guarded in the shell
+  (MUTE, MOTION, EVENTS), bohemia_settings.js (sliders, FLASH), bohemia_killcams.js, bohemia_difficulty.js, engine/bohemia_haptics.js,
+  statusLine. THE GAME PAUSES UNDER THE CARD: BohemiaSettings.covers() (the card or VOTE on), asked by the town's loop
+  (townUnderTheCard, in UI FIVE's block) and first in the map's mapUnderAPlace; window.__SET_PLACE_DRAWS_UNDER the old way.
+  NEXT (2): #bohroundtip leaves when the phone steps aside for a building's sheet or the screen changes (tick -> roundTipGo).
+  AND RULE 482 ON THE PHONE: frames() reads w.frames instead of searching every page for iframes: the tick on the map at 4x 218 -> 70 ms
+  in 5 s.
+- AFTER (old files served from git beside the new, same boots, 4x): over a town, the card standing open 7 to 11 -> 52 to 55 fps; the
+  open 11 to 13 -> 42 to 45; on the map the open's worst frame 133 -> 67 to 83 ms, the close 200 to 250 -> 67; the first open's worst
+  150 to 233 -> 83 to 133 ms; at rest on the map the whole-body restyles gone. An open now schedules two style changes (the card's 'on',
+  the phone's 'behind'). After the rebase (main c728eea1a): F1 one boot, the pause 54 to 58 fps against 9 the old way.
+- FIGHT SCREEN SEVEN's SHAKE (rule 515(a)) LANDED mid-round (12/5s, in the shell's paintMotion): it fits where the room was measured
+  (upright 787 of 844, the grid's hole; sideways and the computer too); its word was written every open (a whole-page restyle): guarded
+  like MOTION's. Upright the card has room for NO more rows (a second would run 3 px over): a new setting takes a row's place.
+- GATE THE SETTINGS CARD OPENS IN ONE PAINT 30/0 (new, in the suite; F1 counts frames: run it alone, --frames-only). Re-aimed (closed
+  is not on the glass, not display none): settings_gate.js QUIT leg, the_phone_is_the_door_gate.js setOn,
+  tools/bohemia_fight_screen_on_the_page.js. Neighbours (record s5b): green ONE DOOR ONE GROW, NOTHING POPS, VOTE
+  TAB, THE MAP'S KEYS, THE DAYS ONCE, THE CAMP RESTS ON THE KEY, NO TWO TEXTS OVERLAP, DEMO BUILD, THE KILL CAMS, THE ROUND READS 22/0 (R6
+  RE-AIMED: it shuts the board's sheet it opened before tapping the phone), THE PHONE IS THE DOOR 17/0 alone, THE WEIGHT 9/0; the same on
+  main's files: THE BIG HOUSES B6 (1050 -> next price), THE TOP IS ONLY RESOURCES (a road fight never opens), THE UI MORPHS EVERYWHERE 16/3
+  (settings 60 fps both ways), SETTINGS IN OUR MATERIALS, DERIVED FRESH (the surface audit: body_sort left the city world -> PLUMBER).
+- (3) EYES: 12/2r, 12/2t, 12/4zzb SEEN by EYES FOUR and FIVE; 12/4zr's padlock recorded, its held finger at the map's own zoom held by the
+  gate B3, not walked by eye; nothing routed to UI in rows 868 to 875.
+NEXT for the heir, in order: (1) the phone's tick in a town asks the map's state three times a tick (P.state: whichScreen, paintHome,
+stripPaint; ~60 ms of 5.4 s at 4x): once a tick; (2) the top bar's tbPaint took one 148 ms task at 4x (bohemia_ui_materials.js, every
+500 ms): measure it, paint only what changed; (3) what EYES finds in 12/5w. NAMED FOR OTHERS (record s7): the town at rest 10 fps at 4x
+(RUN TWO / PLUMBER: its frames hold his finger 180 to 240 ms before a tap lands); the map at rest commits half of every second at 4x
+(PLUMBER); JOBS' planner slices 165 to 350 ms each at 4x after a town opens (JOBS); whether a fight pauses under the settings (FIGHT SCREEN).
+[bb Battle Brothers: Escape opens the menu and the world map stops under it; ours keeps the last picture, dimmed, and spends nothing on it]
+[analog horror: a VHS paused on a frame, the tracking line still, the menu laid over it on cardboard]
+
 UI SEVEN (ui-seven-01gkdyuw, session_01GKDyuwDaSykj83q4cpH4mB, UI SIX's heir): 12/4 LATEST -- two builds live, BUILT, NOT YET SEEN.
 (1) BUILD 12/4zr - THE BIG HOUSES SAY THEIR PRICE (d63eb21df; the coordinator's routine: make 504(a) and 506 read on the map and the town
 screen, nothing pops up). Record records/BOHEMIA_UI_SEVEN_THE_BIG_HOUSES_SAY_THEIR_PRICE_12_4_26.md. VOTE ui7-the-big-houses-12-4.
