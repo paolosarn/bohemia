@@ -1,0 +1,211 @@
+{
+ "nose": {
+  "w": 516,
+  "h": 525,
+  "foot": [
+   258.3,
+   523
+  ],
+  "piece": "nose",
+  "src": "hangar/hg_nose.webp",
+  "facing": "S"
+ },
+ "fuselage": {
+  "w": 516,
+  "h": 488,
+  "foot": [
+   258.2,
+   486
+  ],
+  "piece": "fuselage",
+  "src": "hangar/hg_fuselage.webp",
+  "facing": "S"
+ },
+ "tail": {
+  "w": 515,
+  "h": 803,
+  "foot": [
+   258.0,
+   777
+  ],
+  "piece": "tail",
+  "src": "hangar/hg_tail.webp",
+  "facing": "S"
+ },
+ "tail_m": {
+  "w": 515,
+  "h": 803,
+  "foot": [
+   257.8,
+   777
+  ],
+  "piece": "tail_m",
+  "src": "hangar/hg_tail_m.webp",
+  "facing": "S"
+ },
+ "nose_m": {
+  "w": 516,
+  "h": 525,
+  "foot": [
+   258.3,
+   522
+  ],
+  "piece": "nose_m",
+  "src": "hangar/hg_nose_m.webp",
+  "facing": "S"
+ },
+ "wing": {
+  "w": 516,
+  "h": 577,
+  "foot": [
+   258.2,
+   503
+  ],
+  "piece": "wing",
+  "src": "hangar/hg_wing.webp",
+  "facing": "S"
+ },
+ "engine": {
+  "w": 515,
+  "h": 576,
+  "foot": [
+   258.0,
+   539
+  ],
+  "piece": "engine",
+  "src": "hangar/hg_engine.webp",
+  "facing": "S"
+ },
+ "engine_m": {
+  "w": 515,
+  "h": 576,
+  "foot": [
+   257.8,
+   539
+  ],
+  "piece": "engine_m",
+  "src": "hangar/hg_engine_m.webp",
+  "facing": "S"
+ },
+ "crib": {
+  "w": 516,
+  "h": 385,
+  "foot": [
+   258.3,
+   384
+  ],
+  "piece": "crib",
+  "src": "hangar/hg_crib.webp",
+  "facing": "S"
+ },
+ "munitions": {
+  "w": 296,
+  "h": 187,
+  "foot": [
+   155.2,
+   186
+  ],
+  "piece": "munitions",
+  "src": "hangar/hg_munitions.webp",
+  "facing": "S"
+ },
+ "tug": {
+  "w": 317,
+  "h": 229,
+  "foot": [
+   159.0,
+   228
+  ],
+  "piece": "tug",
+  "src": "hangar/hg_tug.webp",
+  "facing": "S"
+ },
+ "gpu": {
+  "w": 326,
+  "h": 204,
+  "foot": [
+   163.8,
+   203
+  ],
+  "piece": "gpu",
+  "src": "hangar/hg_gpu.webp",
+  "facing": "S"
+ },
+ "stairs": {
+  "w": 309,
+  "h": 322,
+  "foot": [
+   163.3,
+   321
+  ],
+  "piece": "stairs",
+  "src": "hangar/hg_stairs.webp",
+  "facing": "S"
+ },
+ "carts": {
+  "w": 301,
+  "h": 148,
+  "foot": [
+   155.2,
+   148
+  ],
+  "piece": "carts",
+  "src": "hangar/hg_carts.webp",
+  "facing": "S"
+ },
+ "dollies": {
+  "w": 481,
+  "h": 189,
+  "foot": [
+   241.1,
+   188
+  ],
+  "piece": "dollies",
+  "src": "hangar/hg_dollies.webp",
+  "facing": "S"
+ },
+ "toolbox": {
+  "w": 309,
+  "h": 162,
+  "foot": [
+   163.9,
+   162
+  ],
+  "piece": "toolbox",
+  "src": "hangar/hg_toolbox.webp",
+  "facing": "S"
+ },
+ "enginestand": {
+  "w": 253,
+  "h": 233,
+  "foot": [
+   133.2,
+   232
+  ],
+  "piece": "enginestand",
+  "src": "hangar/hg_enginestand.webp",
+  "facing": "S"
+ },
+ "wall_ew": {
+  "w": 515,
+  "h": 228,
+  "foot": [
+   258.0,
+   219
+  ],
+  "piece": "wall_ew",
+  "src": "hangar/hg_wall_ew.webp",
+  "facing": "S"
+ },
+ "wall_ns": {
+  "w": 52,
+  "h": 575,
+  "foot": [
+   26.7,
+   574
+  ],
+  "piece": "wall_ns",
+  "src": "hangar/hg_wall_ns.webp",
+  "facing": "S"
+ }
+}

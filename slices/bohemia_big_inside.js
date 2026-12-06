@@ -55,6 +55,11 @@
        case borrowed the casino cage's picture and its 'nobody stands here' came with it, so a tile the table prices at 2 AP was a wall).
        A picture is only a picture: whether a man may stand on the tile is the data's blocks_move, never the kit the picture came from */
     Object.keys(out).forEach(function (p) { if (K[p] && !K[p].blocks_move) delete out[p].blocks_move; });
+    /* A PIECE THAT FACES A WAY (COOK NINE 12/5: the hangar's nose, tail and engines, on a layout the data lets the board mirror): the art
+       may carry its mirror under '<name>_m', modelled the other way round (not a flipped picture: the light stays where it is). It is the
+       same piece in the fight (its data's word); put() draws it on a mirrored layout. A kit with no '_m' entries is untouched */
+    Object.keys(AK).forEach(function (m) { var p = m.slice(0, -2), a = AK[m];
+      if (m.slice(-2) === '_m' && out[p] && !out[p].stand_in && a.src && a.foot) out[m] = Object.assign({}, out[p], { src: a.src, size: [a.w, a.h_px, a.foot[0], a.foot[1]] }); });
     return out;
   }
 
@@ -89,6 +94,7 @@
       tr.push(t); rr.push(q.is === 'high'); nr.push(name); if (q.is === 'high') n.high++;
     } terrain.push(tr); roofs.push(rr); tiles.push(nr); }
     var put = function (p, x, y, fx, fy, tag, lift) {
+      if (fc && K[p + '_m']) p = p + '_m';   /* a piece that faces a way, mirrored with the layout (COOK NINE 12/5, kit() above) */
       var d = K[p]; if (!d || !d.size) { if (n.missing.indexOf(p) < 0) n.missing.push(p); return; }
       var s = d.size, e = { piece: p, x_m: Math.round(((x + fx) * tm - s[2] / pxm) * 100) / 100, y_m: Math.round(((y + fy) * tm - s[3] / pym - (lift ? up : 0)) * 100) / 100, tx: x, ty: y, from: X.id, what: tag || null };
       if (d.blocks_move) e.blocking = true;

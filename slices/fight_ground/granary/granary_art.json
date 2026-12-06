@@ -1,0 +1,274 @@
+{
+ "version": "cook9-granary-art-12-05",
+ "lane": "cook 9 (COOK FIVE's list, after COOK EIGHT)",
+ "stage": "finished",
+ "for": "COMBAT FOUR's granary (slices/fight_ground/granary/granary.json): the names its handoff asked for, the garage's format. floor.floor and floor.ring are the distribution center's sealed slab (its joints every 4 m, the forklifts' tyre-black lanes, grain trodden in pale drifts and into the joints, a rat's path, loose kernels), every mark inside its tile; laid from twenty of the sheet's cells.",
+ "floor": {
+  "floor": [
+   "granary/granary_floor_0.webp#0,0",
+   "granary/granary_floor_0.webp#1,0",
+   "granary/granary_floor_0.webp#2,0",
+   "granary/granary_floor_0.webp#3,0",
+   "granary/granary_floor_0.webp#4,0",
+   "granary/granary_floor_0.webp#0,1",
+   "granary/granary_floor_0.webp#1,1",
+   "granary/granary_floor_0.webp#2,1",
+   "granary/granary_floor_0.webp#3,1",
+   "granary/granary_floor_0.webp#4,1",
+   "granary/granary_floor_0.webp#0,2",
+   "granary/granary_floor_0.webp#1,2",
+   "granary/granary_floor_0.webp#2,2",
+   "granary/granary_floor_0.webp#3,2",
+   "granary/granary_floor_0.webp#4,2",
+   "granary/granary_floor_0.webp#0,3",
+   "granary/granary_floor_0.webp#1,3",
+   "granary/granary_floor_0.webp#2,3",
+   "granary/granary_floor_0.webp#3,3",
+   "granary/granary_floor_0.webp#4,3"
+  ],
+  "ring": [
+   "granary/granary_floor_0.webp#0,0",
+   "granary/granary_floor_0.webp#1,0",
+   "granary/granary_floor_0.webp#2,0",
+   "granary/granary_floor_0.webp#3,0",
+   "granary/granary_floor_0.webp#4,0",
+   "granary/granary_floor_0.webp#0,1",
+   "granary/granary_floor_0.webp#1,1",
+   "granary/granary_floor_0.webp#2,1",
+   "granary/granary_floor_0.webp#3,1",
+   "granary/granary_floor_0.webp#4,1",
+   "granary/granary_floor_0.webp#0,2",
+   "granary/granary_floor_0.webp#1,2",
+   "granary/granary_floor_0.webp#2,2",
+   "granary/granary_floor_0.webp#3,2",
+   "granary/granary_floor_0.webp#4,2",
+   "granary/granary_floor_0.webp#0,3",
+   "granary/granary_floor_0.webp#1,3",
+   "granary/granary_floor_0.webp#2,3",
+   "granary/granary_floor_0.webp#3,3",
+   "granary/granary_floor_0.webp#4,3"
+  ]
+ },
+ "kit": {
+  "gr_racking": {
+   "kind": "WALL",
+   "h": 4.8,
+   "name": "PALLET RACKING",
+   "stage": "finished",
+   "src": "granary/gr_racking.webp",
+   "w": 516,
+   "h_px": 268,
+   "foot": [
+    258.3,
+    266
+   ]
+  },
+  "gr_bin": {
+   "kind": "WALL",
+   "h": 5.2,
+   "name": "A GRAIN BIN",
+   "stage": "finished",
+   "src": "granary/gr_bin.webp",
+   "w": 292,
+   "h_px": 407,
+   "foot": [
+    121.2,
+    389
+   ]
+  },
+  "gr_forklift": {
+   "kind": "COVER",
+   "h": 2.5,
+   "name": "A FORKLIFT",
+   "stage": "finished",
+   "src": "granary/gr_forklift.webp",
+   "w": 240,
+   "h_px": 241,
+   "foot": [
+    129.2,
+    240
+   ]
+  },
+  "gr_camp": {
+   "kind": "COVER",
+   "h": 1.1,
+   "name": "THE GUARDS' CAMP",
+   "stage": "finished",
+   "src": "granary/gr_camp.webp",
+   "w": 327,
+   "h_px": 169,
+   "foot": [
+    164.0,
+    157
+   ]
+  },
+  "gr_sacks": {
+   "kind": "COVER",
+   "h": 1.2,
+   "name": "GRAIN SACKS",
+   "stage": "finished",
+   "src": "granary/gr_sacks.webp",
+   "w": 274,
+   "h_px": 147,
+   "foot": [
+    163.4,
+    146
+   ]
+  },
+  "gr_seed": {
+   "kind": "COVER",
+   "h": 1.5,
+   "name": "SEED CRATES",
+   "stage": "finished",
+   "src": "granary/gr_seed.webp",
+   "w": 236,
+   "h_px": 136,
+   "foot": [
+    137.4,
+    135
+   ]
+  },
+  "gr_spill": {
+   "kind": "LOW_COVER",
+   "h": 0.3,
+   "name": "SPILLED GRAIN",
+   "stage": "finished",
+   "src": "granary/gr_spill.webp",
+   "w": 343,
+   "h_px": 121,
+   "foot": [
+    180.4,
+    115
+   ]
+  },
+  "gr_sandbags": {
+   "kind": "LOW_COVER",
+   "h": 1.05,
+   "name": "SANDBAGS",
+   "stage": "finished",
+   "src": "granary/gr_sandbags.webp",
+   "w": 266,
+   "h_px": 138,
+   "foot": [
+    146.3,
+    137
+   ]
+  },
+  "gr_wall_ew": {
+   "kind": "WALL",
+   "h": 4.05,
+   "name": "THE CENTER'S WALL",
+   "stage": "finished",
+   "src": "granary/gr_wall_ew.webp",
+   "w": 516,
+   "h_px": 202,
+   "foot": [
+    258.2,
+    193
+   ]
+  },
+  "gr_wall_ns": {
+   "kind": "WALL",
+   "h": 4.05,
+   "name": "THE CENTER'S WALL",
+   "stage": "finished",
+   "src": "granary/gr_wall_ns.webp",
+   "w": 52,
+   "h_px": 549,
+   "foot": [
+    26.7,
+    548
+   ]
+  },
+  "gr_vault": {
+   "kind": "WALL",
+   "h": 3.3,
+   "name": "THE MEDICINE VAULT",
+   "stage": "finished",
+   "src": "granary/gr_vault.webp",
+   "w": 516,
+   "h_px": 175,
+   "foot": [
+    258.3,
+    173
+   ]
+  },
+  "gr_coldwall": {
+   "kind": "WALL",
+   "h": 3.3,
+   "name": "A COLD ROOM'S WALL",
+   "stage": "finished",
+   "src": "granary/gr_coldwall.webp",
+   "w": 515,
+   "h_px": 175,
+   "foot": [
+    258.0,
+    173
+   ]
+  },
+  "gr_plant": {
+   "kind": "WALL",
+   "h": 3.0,
+   "name": "THE REFRIGERATION PLANT",
+   "stage": "finished",
+   "src": "granary/gr_plant.webp",
+   "w": 395,
+   "h_px": 251,
+   "foot": [
+    197.7,
+    250
+   ]
+  },
+  "gr_carts": {
+   "kind": "LOW_COVER",
+   "h": 1.9,
+   "name": "MEDICINE CARTS",
+   "stage": "finished",
+   "src": "granary/gr_carts.webp",
+   "w": 287,
+   "h_px": 171,
+   "foot": [
+    137.4,
+    171
+   ]
+  },
+  "gr_counter": {
+   "kind": "COVER",
+   "h": 2.6,
+   "name": "THE DISPENSING COUNTER",
+   "stage": "finished",
+   "src": "granary/gr_counter.webp",
+   "w": 257,
+   "h_px": 184,
+   "foot": [
+    137.3,
+    183
+   ]
+  }
+ },
+ "how_it_lays": {
+  "the grain hall": "gr_racking is pallet racking a tile long, so RRR is one run, its pallets of sacks with gaps where they were taken; the guards' camp keeps the tally of the days.",
+  "the cold rooms": "gr_vault is the medicine vault's front a tile long, its temperature light still on; gr_coldwall a cold room's wall a tile long, so WWW is one wall, the strip curtain in its doorway."
+ },
+ "bytes": {
+  "floor": 93516,
+  "ceiling": 35840
+ },
+ "ceiling": {
+  "sheet": "granary/granary_ceiling.webp",
+  "bays": [
+   5,
+   5
+  ],
+  "bay_px": [
+   129,
+   91
+  ],
+  "covers": [
+   10,
+   10
+  ],
+  "what": "the distribution center's steel roof from under it: the deck, the girders, the open-web joists, a skylight and a dead lamp in every bay, and the unit coolers' duct with its drops across every bay",
+  "contract": "granary.json 'ceiling' (COMBAT FOUR's: the fight draws it over the board at that alpha, rule 451(a)); five bays by five that repeat"
+ }
+}

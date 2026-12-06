@@ -1,0 +1,261 @@
+{
+ "version": "cook9-fueldepot-art-12-05",
+ "lane": "cook 9 (COOK FIVE's list, after COOK EIGHT)",
+ "stage": "finished",
+ "for": "COMBAT FOUR's fuel depot (slices/fight_ground/fueldepot/fueldepot.json): the names its handoff asked for, the garage's format. floor.floor and floor.ring are the terminal's oil-dark concrete (its joints every 6 m, the fuel that never dried, trench grates, the tankers' tyre-black, the fuel fight's brass), every mark inside its tile; laid from twenty of the sheet's cells.",
+ "floor": {
+  "floor": [
+   "fueldepot/fueldepot_floor_0.webp#0,0",
+   "fueldepot/fueldepot_floor_0.webp#1,0",
+   "fueldepot/fueldepot_floor_0.webp#2,0",
+   "fueldepot/fueldepot_floor_0.webp#3,0",
+   "fueldepot/fueldepot_floor_0.webp#4,0",
+   "fueldepot/fueldepot_floor_0.webp#0,1",
+   "fueldepot/fueldepot_floor_0.webp#1,1",
+   "fueldepot/fueldepot_floor_0.webp#2,1",
+   "fueldepot/fueldepot_floor_0.webp#3,1",
+   "fueldepot/fueldepot_floor_0.webp#4,1",
+   "fueldepot/fueldepot_floor_0.webp#0,2",
+   "fueldepot/fueldepot_floor_0.webp#1,2",
+   "fueldepot/fueldepot_floor_0.webp#2,2",
+   "fueldepot/fueldepot_floor_0.webp#3,2",
+   "fueldepot/fueldepot_floor_0.webp#4,2",
+   "fueldepot/fueldepot_floor_0.webp#0,3",
+   "fueldepot/fueldepot_floor_0.webp#1,3",
+   "fueldepot/fueldepot_floor_0.webp#2,3",
+   "fueldepot/fueldepot_floor_0.webp#3,3",
+   "fueldepot/fueldepot_floor_0.webp#4,3"
+  ],
+  "ring": [
+   "fueldepot/fueldepot_floor_0.webp#0,0",
+   "fueldepot/fueldepot_floor_0.webp#1,0",
+   "fueldepot/fueldepot_floor_0.webp#2,0",
+   "fueldepot/fueldepot_floor_0.webp#3,0",
+   "fueldepot/fueldepot_floor_0.webp#4,0",
+   "fueldepot/fueldepot_floor_0.webp#0,1",
+   "fueldepot/fueldepot_floor_0.webp#1,1",
+   "fueldepot/fueldepot_floor_0.webp#2,1",
+   "fueldepot/fueldepot_floor_0.webp#3,1",
+   "fueldepot/fueldepot_floor_0.webp#4,1",
+   "fueldepot/fueldepot_floor_0.webp#0,2",
+   "fueldepot/fueldepot_floor_0.webp#1,2",
+   "fueldepot/fueldepot_floor_0.webp#2,2",
+   "fueldepot/fueldepot_floor_0.webp#3,2",
+   "fueldepot/fueldepot_floor_0.webp#4,2",
+   "fueldepot/fueldepot_floor_0.webp#0,3",
+   "fueldepot/fueldepot_floor_0.webp#1,3",
+   "fueldepot/fueldepot_floor_0.webp#2,3",
+   "fueldepot/fueldepot_floor_0.webp#3,3",
+   "fueldepot/fueldepot_floor_0.webp#4,3"
+  ]
+ },
+ "kit": {
+  "fd_pump": {
+   "kind": "WALL",
+   "h": 3.55,
+   "name": "A MAINLINE PUMP",
+   "stage": "finished",
+   "src": "fueldepot/fd_pump.webp",
+   "w": 480,
+   "h_px": 292,
+   "foot": [
+    240.3,
+    289
+   ]
+  },
+  "fd_daytank": {
+   "kind": "WALL",
+   "h": 5.85,
+   "name": "A DAY TANK",
+   "stage": "finished",
+   "src": "fueldepot/fd_daytank.webp",
+   "w": 283,
+   "h_px": 408,
+   "foot": [
+    112.2,
+    399
+   ]
+  },
+  "fd_manifold": {
+   "kind": "COVER",
+   "h": 2.0,
+   "name": "THE MANIFOLD",
+   "stage": "finished",
+   "src": "fueldepot/fd_manifold.webp",
+   "w": 515,
+   "h_px": 179,
+   "foot": [
+    257.8,
+    177
+   ]
+  },
+  "fd_valves": {
+   "kind": "COVER",
+   "h": 2.1,
+   "name": "A VALVE STAND",
+   "stage": "finished",
+   "src": "fueldepot/fd_valves.webp",
+   "w": 240,
+   "h_px": 167,
+   "foot": [
+    120.7,
+    166
+   ]
+  },
+  "fd_meters": {
+   "kind": "COVER",
+   "h": 1.85,
+   "name": "A METER SKID",
+   "stage": "finished",
+   "src": "fueldepot/fd_meters.webp",
+   "w": 274,
+   "h_px": 151,
+   "foot": [
+    137.4,
+    150
+   ]
+  },
+  "fd_desk": {
+   "kind": "COVER",
+   "h": 1.6,
+   "name": "THE CONTROL DESK",
+   "stage": "finished",
+   "src": "fueldepot/fd_desk.webp",
+   "w": 249,
+   "h_px": 145,
+   "foot": [
+    125.4,
+    133
+   ]
+  },
+  "fd_pipes": {
+   "kind": "LOW_COVER",
+   "h": 0.6,
+   "name": "PIPES UNDERFOOT",
+   "stage": "finished",
+   "src": "fueldepot/fd_pipes.webp",
+   "w": 347,
+   "h_px": 99,
+   "foot": [
+    180.4,
+    99
+   ]
+  },
+  "fd_drums": {
+   "kind": "LOW_COVER",
+   "h": 1.6,
+   "name": "FUEL DRUMS",
+   "stage": "finished",
+   "src": "fueldepot/fd_drums.webp",
+   "w": 301,
+   "h_px": 173,
+   "foot": [
+    155.4,
+    158
+   ]
+  },
+  "fd_wall_ew": {
+   "kind": "WALL",
+   "h": 4.25,
+   "name": "THE PUMP HOUSE'S WALL",
+   "stage": "finished",
+   "src": "fueldepot/fd_wall_ew.webp",
+   "w": 516,
+   "h_px": 210,
+   "foot": [
+    258.2,
+    201
+   ]
+  },
+  "fd_wall_ns": {
+   "kind": "WALL",
+   "h": 4.25,
+   "name": "THE PUMP HOUSE'S WALL",
+   "stage": "finished",
+   "src": "fueldepot/fd_wall_ns.webp",
+   "w": 52,
+   "h_px": 558,
+   "foot": [
+    26.7,
+    557
+   ]
+  },
+  "fd_tanker": {
+   "kind": "WALL",
+   "h": 3.65,
+   "name": "A TANKER TRUCK",
+   "stage": "finished",
+   "src": "fueldepot/fd_tanker.webp",
+   "w": 516,
+   "h_px": 260,
+   "foot": [
+    258.3,
+    260
+   ]
+  },
+  "fd_arm": {
+   "kind": "COVER",
+   "h": 6.2,
+   "name": "A LOADING ARM",
+   "stage": "finished",
+   "src": "fueldepot/fd_arm.webp",
+   "w": 283,
+   "h_px": 369,
+   "foot": [
+    189.0,
+    361
+   ]
+  },
+  "fd_cans": {
+   "kind": "LOW_COVER",
+   "h": 1.6,
+   "name": "JERRY CANS",
+   "stage": "finished",
+   "src": "fueldepot/fd_cans.webp",
+   "w": 291,
+   "h_px": 182,
+   "foot": [
+    146.0,
+    165
+   ]
+  },
+  "fd_berm": {
+   "kind": "LOW_COVER",
+   "h": 2.1,
+   "name": "A BERM",
+   "stage": "finished",
+   "src": "fueldepot/fd_berm.webp",
+   "w": 326,
+   "h_px": 188,
+   "foot": [
+    163.9,
+    187
+   ]
+  }
+ },
+ "how_it_lays": {
+  "the pump house": "fd_pump is a mainline pump on its skid, so the PP block is one pump; fd_manifold is three headers a tile long, so MMMM is one manifold; a day tank stitched with bullet holes.",
+  "the loading rack": "fd_tanker is a tanker truck a tile long, so KKK is three nose to tail in a bay; one loading arm's drop tube still down a hatch."
+ },
+ "bytes": {
+  "floor": 96180,
+  "ceiling": 38340
+ },
+ "ceiling": {
+  "sheet": "fueldepot/fueldepot_ceiling.webp",
+  "bays": [
+   5,
+   5
+  ],
+  "bay_px": [
+   129,
+   91
+  ],
+  "covers": [
+   10,
+   10
+  ],
+  "what": "the pump house's steel roof from under it: the deck, the girders, the open-web joists, a skylight and a dead lamp in every bay, the crane rail and two pipe racks across every bay",
+  "contract": "fueldepot.json 'ceiling' (COMBAT FOUR's: the fight draws it over the board at that alpha, rule 451(a)); five bays by five that repeat"
+ }
+}

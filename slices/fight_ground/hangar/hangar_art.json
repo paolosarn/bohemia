@@ -1,0 +1,326 @@
+{
+ "version": "cook9-hangar-art-12-05",
+ "lane": "cook 9 (COOK FIVE's list, after COOK EIGHT)",
+ "stage": "finished",
+ "for": "COMBAT FOUR's hangar (slices/fight_ground/hangar/hangar.json): the names its handoff asked for, the garage's format. floor.floor and floor.ring are the hangar's grey epoxy over concrete (tie-down rings on a 6 m grid with their yellow grounding marks, oil and hydraulic fluid dripped, the tug's tyre arcs, the epoxy lifted in pale flakes), every mark inside its tile; laid from twenty of the sheet's cells. hg_nose_m, hg_tail_m and hg_engine_m are the same pieces modelled the other way round, for a layout drawn mirrored.",
+ "floor": {
+  "floor": [
+   "hangar/hangar_floor_0.webp#0,0",
+   "hangar/hangar_floor_0.webp#1,0",
+   "hangar/hangar_floor_0.webp#2,0",
+   "hangar/hangar_floor_0.webp#3,0",
+   "hangar/hangar_floor_0.webp#4,0",
+   "hangar/hangar_floor_0.webp#0,1",
+   "hangar/hangar_floor_0.webp#1,1",
+   "hangar/hangar_floor_0.webp#2,1",
+   "hangar/hangar_floor_0.webp#3,1",
+   "hangar/hangar_floor_0.webp#4,1",
+   "hangar/hangar_floor_0.webp#0,2",
+   "hangar/hangar_floor_0.webp#1,2",
+   "hangar/hangar_floor_0.webp#2,2",
+   "hangar/hangar_floor_0.webp#3,2",
+   "hangar/hangar_floor_0.webp#4,2",
+   "hangar/hangar_floor_0.webp#0,3",
+   "hangar/hangar_floor_0.webp#1,3",
+   "hangar/hangar_floor_0.webp#2,3",
+   "hangar/hangar_floor_0.webp#3,3",
+   "hangar/hangar_floor_0.webp#4,3"
+  ],
+  "ring": [
+   "hangar/hangar_floor_0.webp#0,0",
+   "hangar/hangar_floor_0.webp#1,0",
+   "hangar/hangar_floor_0.webp#2,0",
+   "hangar/hangar_floor_0.webp#3,0",
+   "hangar/hangar_floor_0.webp#4,0",
+   "hangar/hangar_floor_0.webp#0,1",
+   "hangar/hangar_floor_0.webp#1,1",
+   "hangar/hangar_floor_0.webp#2,1",
+   "hangar/hangar_floor_0.webp#3,1",
+   "hangar/hangar_floor_0.webp#4,1",
+   "hangar/hangar_floor_0.webp#0,2",
+   "hangar/hangar_floor_0.webp#1,2",
+   "hangar/hangar_floor_0.webp#2,2",
+   "hangar/hangar_floor_0.webp#3,2",
+   "hangar/hangar_floor_0.webp#4,2",
+   "hangar/hangar_floor_0.webp#0,3",
+   "hangar/hangar_floor_0.webp#1,3",
+   "hangar/hangar_floor_0.webp#2,3",
+   "hangar/hangar_floor_0.webp#3,3",
+   "hangar/hangar_floor_0.webp#4,3"
+  ]
+ },
+ "kit": {
+  "hg_nose": {
+   "kind": "COVER",
+   "h": 8.0,
+   "name": "THE NOSE",
+   "stage": "finished",
+   "src": "hangar/hg_nose.webp",
+   "w": 516,
+   "h_px": 525,
+   "foot": [
+    258.3,
+    523
+   ]
+  },
+  "hg_fuselage": {
+   "kind": "COVER",
+   "h": 7.3,
+   "name": "THE FUSELAGE",
+   "stage": "finished",
+   "src": "hangar/hg_fuselage.webp",
+   "w": 516,
+   "h_px": 488,
+   "foot": [
+    258.2,
+    486
+   ]
+  },
+  "hg_tail": {
+   "kind": "COVER",
+   "h": 13.7,
+   "name": "THE TAIL",
+   "stage": "finished",
+   "src": "hangar/hg_tail.webp",
+   "w": 515,
+   "h_px": 803,
+   "foot": [
+    258.0,
+    777
+   ]
+  },
+  "hg_tail_m": {
+   "kind": "COVER",
+   "h": 13.7,
+   "name": "THE TAIL",
+   "stage": "finished",
+   "src": "hangar/hg_tail_m.webp",
+   "w": 515,
+   "h_px": 803,
+   "foot": [
+    257.8,
+    777
+   ]
+  },
+  "hg_nose_m": {
+   "kind": "COVER",
+   "h": 8.0,
+   "name": "THE NOSE",
+   "stage": "finished",
+   "src": "hangar/hg_nose_m.webp",
+   "w": 516,
+   "h_px": 525,
+   "foot": [
+    258.3,
+    522
+   ]
+  },
+  "hg_wing": {
+   "kind": "LOW_COVER",
+   "h": 4.6,
+   "name": "UNDER THE WING",
+   "stage": "finished",
+   "src": "hangar/hg_wing.webp",
+   "w": 516,
+   "h_px": 577,
+   "foot": [
+    258.2,
+    503
+   ]
+  },
+  "hg_engine": {
+   "kind": "COVER",
+   "h": 4.6,
+   "name": "AN ENGINE",
+   "stage": "finished",
+   "src": "hangar/hg_engine.webp",
+   "w": 515,
+   "h_px": 576,
+   "foot": [
+    258.0,
+    539
+   ]
+  },
+  "hg_engine_m": {
+   "kind": "COVER",
+   "h": 4.6,
+   "name": "AN ENGINE",
+   "stage": "finished",
+   "src": "hangar/hg_engine_m.webp",
+   "w": 515,
+   "h_px": 576,
+   "foot": [
+    257.8,
+    539
+   ]
+  },
+  "hg_crib": {
+   "kind": "COVER",
+   "h": 3.0,
+   "name": "A TOOL CRIB",
+   "stage": "finished",
+   "src": "hangar/hg_crib.webp",
+   "w": 516,
+   "h_px": 385,
+   "foot": [
+    258.3,
+    384
+   ]
+  },
+  "hg_munitions": {
+   "kind": "COVER",
+   "h": 1.6,
+   "name": "A MUNITIONS TRAILER",
+   "stage": "finished",
+   "src": "hangar/hg_munitions.webp",
+   "w": 296,
+   "h_px": 187,
+   "foot": [
+    155.2,
+    186
+   ]
+  },
+  "hg_tug": {
+   "kind": "COVER",
+   "h": 2.9,
+   "name": "A TOW TRACTOR",
+   "stage": "finished",
+   "src": "hangar/hg_tug.webp",
+   "w": 317,
+   "h_px": 229,
+   "foot": [
+    159.0,
+    228
+   ]
+  },
+  "hg_gpu": {
+   "kind": "COVER",
+   "h": 1.8,
+   "name": "A POWER CART",
+   "stage": "finished",
+   "src": "hangar/hg_gpu.webp",
+   "w": 326,
+   "h_px": 204,
+   "foot": [
+    163.8,
+    203
+   ]
+  },
+  "hg_stairs": {
+   "kind": "LOW_COVER",
+   "h": 5.4,
+   "name": "BOARDING STAIRS",
+   "stage": "finished",
+   "src": "hangar/hg_stairs.webp",
+   "w": 309,
+   "h_px": 322,
+   "foot": [
+    163.3,
+    321
+   ]
+  },
+  "hg_carts": {
+   "kind": "LOW_COVER",
+   "h": 1.5,
+   "name": "PARTS CARTS",
+   "stage": "finished",
+   "src": "hangar/hg_carts.webp",
+   "w": 301,
+   "h_px": 148,
+   "foot": [
+    155.2,
+    148
+   ]
+  },
+  "hg_dollies": {
+   "kind": "LOW_COVER",
+   "h": 2.1,
+   "name": "CARGO DOLLIES",
+   "stage": "finished",
+   "src": "hangar/hg_dollies.webp",
+   "w": 481,
+   "h_px": 189,
+   "foot": [
+    241.1,
+    188
+   ]
+  },
+  "hg_toolbox": {
+   "kind": "LOW_COVER",
+   "h": 1.5,
+   "name": "A TOOL BOX",
+   "stage": "finished",
+   "src": "hangar/hg_toolbox.webp",
+   "w": 309,
+   "h_px": 162,
+   "foot": [
+    163.9,
+    162
+   ]
+  },
+  "hg_enginestand": {
+   "kind": "COVER",
+   "h": 3.1,
+   "name": "A SPARE ENGINE",
+   "stage": "finished",
+   "src": "hangar/hg_enginestand.webp",
+   "w": 253,
+   "h_px": 233,
+   "foot": [
+    133.2,
+    232
+   ]
+  },
+  "hg_wall_ew": {
+   "kind": "WALL",
+   "h": 4.6499999999999995,
+   "name": "THE HANGAR'S WALL",
+   "stage": "finished",
+   "src": "hangar/hg_wall_ew.webp",
+   "w": 515,
+   "h_px": 228,
+   "foot": [
+    258.0,
+    219
+   ]
+  },
+  "hg_wall_ns": {
+   "kind": "WALL",
+   "h": 4.6499999999999995,
+   "name": "THE HANGAR'S WALL",
+   "stage": "finished",
+   "src": "hangar/hg_wall_ns.webp",
+   "w": 52,
+   "h_px": 575,
+   "foot": [
+    26.7,
+    574
+   ]
+  }
+ },
+ "how_it_lays": {
+  "the cargo jet": "hg_fuselage is a tile of the aircraft, so N F F F F F F T is one cargo jet nose to tail; hg_wing and hg_engine carry a tile of the wing's bare structure each, so the w and E tiles are one wing; a mirrored layout draws hg_nose_m, hg_tail_m and hg_engine_m.",
+  "the two fighters": "the same nose, fuselage and tail make each short aircraft; the munitions trailers stand between them."
+ },
+ "bytes": {
+  "floor": 95612,
+  "ceiling": 35890
+ },
+ "ceiling": {
+  "sheet": "hangar/hangar_ceiling.webp",
+  "bays": [
+   5,
+   5
+  ],
+  "bay_px": [
+   129,
+   91
+  ],
+  "covers": [
+   10,
+   10
+  ],
+  "what": "the hangar's steel roof from under it: the deck, the girders, the open-web joists, a skylight in every bay, and a bank of high-bay lamps across every bay on their conduit, all dead",
+  "contract": "hangar.json 'ceiling' (COMBAT FOUR's: the fight draws it over the board at that alpha, rule 451(a)); five bays by five that repeat"
+ }
+}

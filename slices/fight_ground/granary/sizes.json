@@ -1,0 +1,167 @@
+{
+ "racking": {
+  "w": 516,
+  "h": 268,
+  "foot": [
+   258.3,
+   266
+  ],
+  "piece": "racking",
+  "src": "granary/gr_racking.webp",
+  "facing": "S"
+ },
+ "bin": {
+  "w": 292,
+  "h": 407,
+  "foot": [
+   121.2,
+   389
+  ],
+  "piece": "bin",
+  "src": "granary/gr_bin.webp",
+  "facing": "S"
+ },
+ "forklift": {
+  "w": 240,
+  "h": 241,
+  "foot": [
+   129.2,
+   240
+  ],
+  "piece": "forklift",
+  "src": "granary/gr_forklift.webp",
+  "facing": "S"
+ },
+ "camp": {
+  "w": 327,
+  "h": 169,
+  "foot": [
+   164.0,
+   157
+  ],
+  "piece": "camp",
+  "src": "granary/gr_camp.webp",
+  "facing": "S"
+ },
+ "sacks": {
+  "w": 274,
+  "h": 147,
+  "foot": [
+   163.4,
+   146
+  ],
+  "piece": "sacks",
+  "src": "granary/gr_sacks.webp",
+  "facing": "S"
+ },
+ "seed": {
+  "w": 236,
+  "h": 136,
+  "foot": [
+   137.4,
+   135
+  ],
+  "piece": "seed",
+  "src": "granary/gr_seed.webp",
+  "facing": "S"
+ },
+ "spill": {
+  "w": 343,
+  "h": 121,
+  "foot": [
+   180.4,
+   115
+  ],
+  "piece": "spill",
+  "src": "granary/gr_spill.webp",
+  "facing": "S"
+ },
+ "sandbags": {
+  "w": 266,
+  "h": 138,
+  "foot": [
+   146.3,
+   137
+  ],
+  "piece": "sandbags",
+  "src": "granary/gr_sandbags.webp",
+  "facing": "S"
+ },
+ "wall_ew": {
+  "w": 516,
+  "h": 202,
+  "foot": [
+   258.2,
+   193
+  ],
+  "piece": "wall_ew",
+  "src": "granary/gr_wall_ew.webp",
+  "facing": "S"
+ },
+ "wall_ns": {
+  "w": 52,
+  "h": 549,
+  "foot": [
+   26.7,
+   548
+  ],
+  "piece": "wall_ns",
+  "src": "granary/gr_wall_ns.webp",
+  "facing": "S"
+ },
+ "vault": {
+  "w": 516,
+  "h": 175,
+  "foot": [
+   258.3,
+   173
+  ],
+  "piece": "vault",
+  "src": "granary/gr_vault.webp",
+  "facing": "S"
+ },
+ "coldwall": {
+  "w": 515,
+  "h": 175,
+  "foot": [
+   258.0,
+   173
+  ],
+  "piece": "coldwall",
+  "src": "granary/gr_coldwall.webp",
+  "facing": "S"
+ },
+ "plant": {
+  "w": 395,
+  "h": 251,
+  "foot": [
+   197.7,
+   250
+  ],
+  "piece": "plant",
+  "src": "granary/gr_plant.webp",
+  "facing": "S"
+ },
+ "carts": {
+  "w": 287,
+  "h": 171,
+  "foot": [
+   137.4,
+   171
+  ],
+  "piece": "carts",
+  "src": "granary/gr_carts.webp",
+  "facing": "S"
+ },
+ "counter": {
+  "w": 257,
+  "h": 184,
+  "foot": [
+   137.3,
+   183
+  ],
+  "piece": "counter",
+  "src": "granary/gr_counter.webp",
+  "facing": "S"
+ }
+}

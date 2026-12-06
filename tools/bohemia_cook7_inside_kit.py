@@ -36,6 +36,17 @@ def shares(kit, prefix):
     return out
 
 
+def calm_shadow(fn, step=24, blur=2):
+    """(COOK NINE 12/5, the hangar: a piece a storey and a half high threw a shadow over a tile and a half, and its alpha came out of the path
+    tracer as grain; a webp keeps its alpha lossless, so it paid for every grain: the kit weighed 1.31 MB against its 0.9.) The shadow alone
+    (no colour under it) is softened and set in steps; every pixel of the thing itself is kept as it was. A kit asks for it (calm_shadow)."""
+    from PIL import ImageFilter
+    a = np.asarray(Image.open(fn).convert('RGBA')).astype(np.float32); solid = a[..., :3].max(-1) > 12
+    soft = np.asarray(Image.fromarray(a[..., 3].astype(np.uint8)).filter(ImageFilter.GaussianBlur(blur))).astype(np.float32)
+    a[..., 3] = np.where(solid, a[..., 3], np.round(soft / step) * step); a[..., :3] = np.where(solid[..., None], a[..., :3], 0)
+    Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), 'RGBA').save(fn, 'WEBP', quality=86, method=6)
+
+
 def cut(K):
     TG = K['TG']; kit, pre = K['kit'], K['prefix']; SHIP = os.path.join(TG.FG, kit); REND = TG.REND
     os.makedirs(SHIP, exist_ok=True); bytes_ = {}
@@ -50,6 +61,8 @@ def cut(K):
         if v['foot'][1] > v['h']:
             fn = os.path.join(SHIP, '%s%s.webp' % (pre, key)); q = Image.open(fn).convert('RGBA'); o = Image.new('RGBA', (q.width, int(v['foot'][1]) + 1), (0, 0, 0, 0)); o.alpha_composite(q, (0, 0))
             o.save(fn, 'WEBP', quality=86, method=6); v['h'] = o.height
+    if K.get('calm_shadow'):
+        for key in sz: calm_shadow(os.path.join(SHIP, '%s%s.webp' % (pre, key)))
     for k, v in sz.items(): v.update(piece=k, src='%s/%s%s.webp' % (kit, pre, k), facing='S')
     json.dump(sz, open(os.path.join(SHIP, 'sizes.json'), 'w'), indent=1)
     cells = lambda rows: ['%s/%s_floor_0.webp#%d,%d' % (kit, kit, c, r) for r in rows for c in range(5)]

@@ -1,0 +1,156 @@
+{
+ "pump": {
+  "w": 480,
+  "h": 292,
+  "foot": [
+   240.3,
+   289
+  ],
+  "piece": "pump",
+  "src": "fueldepot/fd_pump.webp",
+  "facing": "S"
+ },
+ "daytank": {
+  "w": 283,
+  "h": 408,
+  "foot": [
+   112.2,
+   399
+  ],
+  "piece": "daytank",
+  "src": "fueldepot/fd_daytank.webp",
+  "facing": "S"
+ },
+ "manifold": {
+  "w": 515,
+  "h": 179,
+  "foot": [
+   257.8,
+   177
+  ],
+  "piece": "manifold",
+  "src": "fueldepot/fd_manifold.webp",
+  "facing": "S"
+ },
+ "valves": {
+  "w": 240,
+  "h": 167,
+  "foot": [
+   120.7,
+   166
+  ],
+  "piece": "valves",
+  "src": "fueldepot/fd_valves.webp",
+  "facing": "S"
+ },
+ "meters": {
+  "w": 274,
+  "h": 151,
+  "foot": [
+   137.4,
+   150
+  ],
+  "piece": "meters",
+  "src": "fueldepot/fd_meters.webp",
+  "facing": "S"
+ },
+ "desk": {
+  "w": 249,
+  "h": 145,
+  "foot": [
+   125.4,
+   133
+  ],
+  "piece": "desk",
+  "src": "fueldepot/fd_desk.webp",
+  "facing": "S"
+ },
+ "pipes": {
+  "w": 347,
+  "h": 99,
+  "foot": [
+   180.4,
+   99
+  ],
+  "piece": "pipes",
+  "src": "fueldepot/fd_pipes.webp",
+  "facing": "S"
+ },
+ "drums": {
+  "w": 301,
+  "h": 173,
+  "foot": [
+   155.4,
+   158
+  ],
+  "piece": "drums",
+  "src": "fueldepot/fd_drums.webp",
+  "facing": "S"
+ },
+ "wall_ew": {
+  "w": 516,
+  "h": 210,
+  "foot": [
+   258.2,
+   201
+  ],
+  "piece": "wall_ew",
+  "src": "fueldepot/fd_wall_ew.webp",
+  "facing": "S"
+ },
+ "wall_ns": {
+  "w": 52,
+  "h": 558,
+  "foot": [
+   26.7,
+   557
+  ],
+  "piece": "wall_ns",
+  "src": "fueldepot/fd_wall_ns.webp",
+  "facing": "S"
+ },
+ "tanker": {
+  "w": 516,
+  "h": 260,
+  "foot": [
+   258.3,
+   260
+  ],
+  "piece": "tanker",
+  "src": "fueldepot/fd_tanker.webp",
+  "facing": "S"
+ },
+ "arm": {
+  "w": 283,
+  "h": 369,
+  "foot": [
+   189.0,
+   361
+  ],
+  "piece": "arm",
+  "src": "fueldepot/fd_arm.webp",
+  "facing": "S"
+ },
+ "cans": {
+  "w": 291,
+  "h": 182,
+  "foot": [
+   146.0,
+   165
+  ],
+  "piece": "cans",
+  "src": "fueldepot/fd_cans.webp",
+  "facing": "S"
+ },
+ "berm": {
+  "w": 326,
+  "h": 188,
+  "foot": [
+   163.9,
+   187
+  ],
+  "piece": "berm",
+  "src": "fueldepot/fd_berm.webp",
+  "facing": "S"
+ }
+}
