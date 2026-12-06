@@ -2417,6 +2417,15 @@
     ['tin_dark', 0.5, ['#bmheld button.no'], KIT_SHADOW + KIT_LIGHT + KIT_FACE],
     ['receipt', 1, ['html[data-bm-roster] .plist button'], ''],   /* the perks are printed tags, a whole line of words each */
     ['tin_amber', 0.75, ['html[data-bm-roster] .pick'], KIT_SHADOW],
+    /* THE STANDARD (UI LEAD ONE 12/6, rule 565(b); slices/bohemia_ui_standard.css): the .u- classes wear the same kit, so a
+       screen drawn with them is the game's own board, tin and paper. The picked state is the standard's gold OUTLINE (a kit
+       surface takes the box-shadow) */
+    ['board_plain', 1, ['.u-panel'], ''],
+    ['tin', 0.75, ['.u-btn'], KIT_SHADOW + KIT_INK],
+    ['tin_amber', 0.75, ['.u-btn.u-go'], KIT_SHADOW + 'color:#120c06!important;text-shadow:none!important;'],
+    ['tin_dark', 0.75, ['.u-btn.u-quiet', '.u-x', '.u-btn[disabled]', '.u-btn.u-dead'], KIT_SHADOW + KIT_LIGHT],
+    ['receipt', 1, ['.u-row.u-pick'], ''],
+    ['well', 1, ['.u-slot'], ''],
     ['tray', 1, manCells('.cell'), ''],   /* ONE MAN'S CELL: the crew screen's line and the one picker */
     ['well', 1, ['html[data-bm-roster] .gslot', 'html[data-bm-roster] #bag .slot'], ''],
     ['well_full', 1, ['html[data-bm-roster] .gslot.full', 'html[data-bm-roster] #bag .slot.full'], ''],

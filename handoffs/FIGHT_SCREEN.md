@@ -5,6 +5,21 @@
 # the speaking cards) and the fight's opening line. NEVER EDITED BY THIS LANE: the boards, the hand-over from the map and AUTO (COMBAT
 # THREE's). UI THREE was told the fight's unit card; by rule 449 it is this lane's now.
 
+*** UI LEAD ONE NOTE, 12/6 (VAMILY rule 565(b)(e), Paolo 12/6: 'please attempt to wow me... connect the dots, make everything look good'):
+*** THE STANDARD HAS LANDED. ADOPT IT IN EVERYTHING YOU TOUCH THIS ROUND, AND IN NOTHING YOU DO NOT. One file, slices/bohemia_ui_standard.css
+(link it: <link rel="stylesheet" href="bohemia_ui_standard.css">); the record records/BOHEMIA_UI_LEAD_ONE_THE_STANDARD_12_6_26.md; every
+piece at real size in slices/BOHEMIA_UI_THE_STANDARD_12_6_26.html (VOTE ui-lead-the-standard-12-6). MEASURED BEFORE on his game: 15 text
+sizes (6 to 16 px), 156 words under 10 px, 11 letter spacings, 12 button heights, the laptop at phone pixels.
+- TYPE: never a px font-size or a font-family of your own. var(--u-t1) 10 a tag / --u-t2 13.33 a row's name, a button, a number /
+  --u-t3 16.67 what a person says, a panel title / --u-t4 20 a screen title / --u-t5 26.67. Faces: --u-f-label (CAPITALS, letter-spacing
+  var(--u-track)), --u-f-num (numbers only), --u-f-say (Sentence case). The laptop gets x1.2 by itself (--u-k).
+- SIZES: --u-hit 44 (every press), --u-row 52 / --u-row1 44, --u-icon 24, --u-icon-l 36, --u-face 56, --u-star 9; spaces --u-s1..s6 (4..32).
+- PIECES: .u-panel; .u-head .u-face .u-who .u-say .u-x; .u-label; .u-row (READ: flat) and .u-row.u-pick (PRESS: a slip that stands up);
+  .on = picked (the gold rim and the lamp: GOLD MEANS PICKED AND NOTHING ELSE); .u-btn / .u-go (the one thing to do here, amber) /
+  .u-quiet; .u-price (.u-short red); .u-gain/.u-loss; .u-danger[data-n=1..3]; .u-stars>.u-star; .u-slot; .u-clear-phone (rule 542).
+- THE GATE: gates/ui_standard_gate.js counts every off-scale size on your screen as debt that only shrinks. Your screen's own
+  mismatches, measured with pictures, follow in a second note from this lane.
+
 FIGHT SCREEN 9 (fight-screen-nine-01gkdyus): 12/6 LATEST -- [the wind] [the rounds read] [the nerve card] [aim tape] TWO BUILDS, BUILT, NOT YET SEEN (VAMILY rule 529(d) and (c), FIGHT SCREEN 8's NEXT (1) and (3); rules 480, 482, 495, 499(h), 512, 556).
 Record: records/BOHEMIA_FIGHT_SCREEN_THE_WIND_OVER_HIS_MEN_12_6_26.md (sections 1 to 4, every number; 2 to 4 committed before their build, 7475164fb, rule 556).
 (1) BUILD 12/6zw YOUR MEN'S STAMINA OVER THEIR HEADS (94d887e5c; VOTE fight-screen-the-wind-over-his-men-12-6): a third bar under his health over

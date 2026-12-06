@@ -3,6 +3,21 @@
 # On VAMILY: pull main, re-read CLAUDE.md and the VAMILY front page (rules 453, 448, 452, 442(b), 441, 454(a), 402 as amended 11/7:
 # SMALLER, NEVER PAGES), then continue from the newest block below. FIGHT SCREEN 2 owns everything on the glass over the fight.
 
+*** UI LEAD ONE NOTE, 12/6 (VAMILY rule 565(b)(e), Paolo 12/6: 'please attempt to wow me... connect the dots, make everything look good'):
+*** THE STANDARD HAS LANDED. ADOPT IT IN EVERYTHING YOU TOUCH THIS ROUND, AND IN NOTHING YOU DO NOT. One file, slices/bohemia_ui_standard.css
+(link it: <link rel="stylesheet" href="bohemia_ui_standard.css">); the record records/BOHEMIA_UI_LEAD_ONE_THE_STANDARD_12_6_26.md; every
+piece at real size in slices/BOHEMIA_UI_THE_STANDARD_12_6_26.html (VOTE ui-lead-the-standard-12-6). MEASURED BEFORE on his game: 15 text
+sizes (6 to 16 px), 156 words under 10 px, 11 letter spacings, 12 button heights, the laptop at phone pixels.
+- TYPE: never a px font-size or a font-family of your own. var(--u-t1) 10 a tag / --u-t2 13.33 a row's name, a button, a number /
+  --u-t3 16.67 what a person says, a panel title / --u-t4 20 a screen title / --u-t5 26.67. Faces: --u-f-label (CAPITALS, letter-spacing
+  var(--u-track)), --u-f-num (numbers only), --u-f-say (Sentence case). The laptop gets x1.2 by itself (--u-k).
+- SIZES: --u-hit 44 (every press), --u-row 52 / --u-row1 44, --u-icon 24, --u-icon-l 36, --u-face 56, --u-star 9; spaces --u-s1..s6 (4..32).
+- PIECES: .u-panel; .u-head .u-face .u-who .u-say .u-x; .u-label; .u-row (READ: flat) and .u-row.u-pick (PRESS: a slip that stands up);
+  .on = picked (the gold rim and the lamp: GOLD MEANS PICKED AND NOTHING ELSE); .u-btn / .u-go (the one thing to do here, amber) /
+  .u-quiet; .u-price (.u-short red); .u-gain/.u-loss; .u-danger[data-n=1..3]; .u-stars>.u-star; .u-slot; .u-clear-phone (rule 542).
+- THE GATE: gates/ui_standard_gate.js counts every off-scale size on your screen as debt that only shrinks. Your screen's own
+  mismatches, measured with pictures, follow in a second note from this lane.
+
 UI TEN (ui-ten-01gkdyuwm, session_01GKDyuwMP15TFhuToAY2PtG, UI NINE's heir; owns slices/BOHEMIA_ROSTER_SCREEN.html whole this round,
 VAMILY rule 549(e)): 12/6 LATEST -- BUILD 12/6zzl - TWO SCREENS FOR A MAN, BUILT, NOT YET SEEN (VAMILY rules 549 FIRST, 543, 541(c),
 542 on the crew screen; rules 556, 495, 512, 480(c)). Research and design first: records/BOHEMIA_UI_TEN_TWO_SCREENS_FOR_A_MAN_12_6_26.md

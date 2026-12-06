@@ -1,0 +1,138 @@
+{
+ "first": "main 5afb59669, 12/6 (UI LEAD ONE)",
+ "adopted": [],
+ "files": {
+  "slices/BOHEMIA_ALPHA_0_9.html": {
+   "size": 192,
+   "family": 3
+  },
+  "slices/BOHEMIA_CITY_WORLD.html": {
+   "size": 160,
+   "family": 18
+  },
+  "slices/BOHEMIA_SETTLEMENT_SCREEN.html": {
+   "size": 110,
+   "family": 0
+  },
+  "slices/BOHEMIA_ROSTER_SCREEN.html": {
+   "size": 65,
+   "family": 0
+  },
+  "slices/BOHEMIA_FIGHT.html": {
+   "size": 74,
+   "family": 12
+  },
+  "slices/BOHEMIA_SPOILS_SCREEN.html": {
+   "size": 56,
+   "family": 1
+  },
+  "slices/bohemia_arena_town.js": {
+   "size": 10,
+   "family": 0
+  },
+  "slices/bohemia_boss_entrance.js": {
+   "size": 6,
+   "family": 0
+  },
+  "slices/bohemia_bosses.js": {
+   "size": 4,
+   "family": 0
+  },
+  "slices/bohemia_camp_look.js": {
+   "size": 1,
+   "family": 0
+  },
+  "slices/bohemia_camp_map.js": {
+   "size": 1,
+   "family": 0
+  },
+  "slices/bohemia_crew_camp.js": {
+   "size": 2,
+   "family": 0
+  },
+  "slices/bohemia_difficulty.js": {
+   "size": 2,
+   "family": 0
+  },
+  "slices/bohemia_fight_opener.js": {
+   "size": 11,
+   "family": 0
+  },
+  "slices/bohemia_frame_meter.js": {
+   "size": 1,
+   "family": 0
+  },
+  "slices/bohemia_his_map.js": {
+   "size": 3,
+   "family": 0
+  },
+  "slices/bohemia_injury_card.js": {
+   "size": 4,
+   "family": 0
+  },
+  "slices/bohemia_killcams.js": {
+   "size": 2,
+   "family": 0
+  },
+  "slices/bohemia_loading_screen.js": {
+   "size": 6,
+   "family": 6
+  },
+  "slices/bohemia_man_picker.js": {
+   "size": 9,
+   "family": 0
+  },
+  "slices/bohemia_map_finger.js": {
+   "size": 2,
+   "family": 0
+  },
+  "slices/bohemia_motion.js": {
+   "size": 2,
+   "family": 0
+  },
+  "slices/bohemia_phone.js": {
+   "size": 69,
+   "family": 1
+  },
+  "slices/bohemia_phone_board.js": {
+   "size": 1,
+   "family": 0
+  },
+  "slices/bohemia_road_events.js": {
+   "size": 7,
+   "family": 0
+  },
+  "slices/bohemia_settings.js": {
+   "size": 5,
+   "family": 0
+  },
+  "slices/bohemia_the_squad_up_close.js": {
+   "size": 4,
+   "family": 0
+  },
+  "slices/bohemia_ui_crashbox.js": {
+   "size": 12,
+   "family": 0
+  },
+  "slices/bohemia_ui_materials.js": {
+   "size": 109,
+   "family": 9
+  },
+  "slices/bohemia_ui_no_scroll.js": {
+   "size": 54,
+   "family": 0
+  },
+  "slices/bohemia_ui_nothing_pops.js": {
+   "size": 2,
+   "family": 0
+  },
+  "slices/bohemia_ui_weapon_card.js": {
+   "size": 14,
+   "family": 0
+  },
+  "slices/bohemia_your_place.js": {
+   "size": 6,
+   "family": 0
+  }
+ }
+}

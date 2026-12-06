@@ -43,7 +43,8 @@ async function open(o) {
   const browser = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required', '--enable-precise-memory-info', '--js-flags=--expose-gc'].concat(GPU ? GPU_ARGS : []) });
   /* EYES 8, 12/6: o.vp = { width, height } is his real glass when it is not the default (his iPhone in Safari with its bars: 390 x 664) */
   const VP = o.vp || (LAPTOP ? { width: 1366, height: 768 } : o.side ? { width: 844, height: 390 } : { width: 390, height: 844 });
-  const ctx = await browser.newContext({ viewport: VP, deviceScaleFactor: 1, hasTouch: !LAPTOP, isMobile: !LAPTOP, serviceWorkers: 'block' });
+  const ctx = await browser.newContext({ viewport: VP, deviceScaleFactor: o.dpr || 1,   /* UI LEAD ONE 12/6: o.dpr 2 for the pictures he sees (rule 565(d)) */
+    hasTouch: !LAPTOP, isMobile: !LAPTOP, serviceWorkers: 'block' });
   await ctx.route('**/*', async (route) => {
     const u = route.request().url(); if (!u.startsWith(BASE)) return route.abort();
     const rel = decodeURIComponent(u.slice(BASE.length).split('?')[0].split('#')[0]); let f = path.join(ROOT, rel);

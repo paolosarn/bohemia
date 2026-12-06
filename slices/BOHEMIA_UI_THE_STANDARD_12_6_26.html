@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bohemia: the standard</title>
+<!-- THE STANDARD, every piece at real size (UI LEAD ONE, 12/6/26; VAMILY rule 565(b)). The page draws only from
+     slices/bohemia_ui_standard.css (the type, sizes, spaces, colours) and slices/bohemia_ui_materials.js (the kit: tin, board,
+     paper, pockets). It is the picture in the record and the VOTE tab; the game's screens are the real proof. -->
+<link rel="stylesheet" href="bohemia_ui_standard.css">
+<style>
+  html,body{margin:0;background:var(--u-bg);color:var(--u-ink);font-family:var(--u-f-say);-webkit-text-size-adjust:100%}
+  body{padding:var(--u-s3) var(--u-s3) var(--u-s6)}
+  .cols{display:grid;grid-template-columns:1fr;gap:var(--u-s4);max-width:1240px;margin:0 auto}
+  @media (min-width:1000px){ .cols{grid-template-columns:1fr 1fr 1fr} }
+  .scale div{display:flex;align-items:baseline;gap:var(--u-s3);padding:var(--u-s1) 0;border-bottom:1px solid var(--u-line)}
+  .scale .k{flex:0 0 auto;width:calc(48px * var(--u-k))}
+  .btns{display:flex;flex-wrap:wrap;gap:var(--u-s2)}
+  .marks{display:flex;flex-wrap:wrap;gap:var(--u-s3);align-items:center}
+  .slots{display:flex;gap:var(--u-s2)}
+  .hdr{display:flex;align-items:center;justify-content:space-between;gap:var(--u-s3);margin-bottom:var(--u-s3)}
+</style>
+<script>document.documentElement.style.setProperty('--bm-batt', 'url(supply_icons/small/batteries.png)');</script>
+<script src="bohemia_ui_materials.js"></script>
+</head>
+<body>
+<div class="hdr"><h1 class="u-title">THE STANDARD</h1><span class="u-tag">ONE LOOK FOR EVERY SCREEN</span></div>
+<div class="cols">
+
+  <section class="u-panel">
+    <div class="u-label">THE TYPE: THREE FACES, FIVE SIZES</div>
+    <div class="scale">
+      <div><span class="u-tag k">T5</span><span style="font-family:var(--u-f-label);font-size:var(--u-t5);letter-spacing:var(--u-track)">VICTORY</span></div>
+      <div><span class="u-tag k">T4</span><span class="u-title">THE SMITH</span></div>
+      <div><span class="u-tag k">T3</span><span class="u-say" style="margin:0">Keep your hands off my tools.</span></div>
+      <div><span class="u-tag k">T2</span><span class="u-name">A STEEL PIPE</span>&nbsp;<span class="u-val">138</span></div>
+      <div><span class="u-tag k">T1</span><span class="u-tag">WEAPON · LEVEL 5</span></div>
+    </div>
+    <div class="u-label">LABEL · NUMBER · SAY</div>
+    <p class="u-text" style="margin:0">Names and buttons in capitals. Numbers in the number face. What a person says in plain sentences.</p>
+  </section>
+
+  <section class="u-panel">
+    <div class="u-head">
+      <img class="u-face" src="vote/PORTRAIT_FACE_DENISE_9_21.png" alt="">
+      <div style="flex:1;min-width:0"><div class="u-who">DENISE ROJAS, THE SMITH</div><p class="u-say">Pick what you want. I don't haggle with a man who bleeds on my floor.</p></div>
+      <button class="u-x" aria-label="close">×</button>
+    </div>
+    <div class="u-label">WHAT YOU READ: FLAT ON THE BOARD</div>
+    <div class="u-row"><img class="u-ic" src="market_icons/b_smith.png" alt=""><div class="u-body"><span class="u-name">YOUR BAG</span><span class="u-tag">9 OF 36 PLACES</span></div><span class="u-val">9</span></div>
+    <div class="u-row"><img class="u-ic" src="perk_icons/brawny.png" alt=""><div class="u-body"><span class="u-name">MELEE SKILL</span><span class="u-tag">3 STARS: +3 TO +4</span></div><span class="u-stars"><i class="u-star"></i><i class="u-star"></i><i class="u-star"></i></span><span class="u-val">76</span></div>
+    <div class="u-label">WHAT YOU PRESS: A SLIP THAT STANDS UP</div>
+    <button class="u-row u-pick"><img class="u-ic" src="market_icons/b_armourer.png" alt=""><span class="u-body"><span class="u-name">A RIOT VEST</span><span class="u-tag">ARMOUR · 60 DURABILITY</span></span><span class="u-price">240</span></button>
+    <button class="u-row u-pick on"><img class="u-ic" src="market_icons/b_smith.png" alt=""><span class="u-body"><span class="u-name">A STEEL PIPE</span><span class="u-tag">PICKED · TAP AGAIN TO BUY</span></span><span class="u-price">138</span></button>
+    <button class="u-row u-pick u-dead" disabled><img class="u-ic" src="perk_icons/cleaver_mastery.png" alt=""><span class="u-body"><span class="u-name">A CLAYMORE</span><span class="u-tag">YOU ARE 310 SHORT</span></span><span class="u-price u-short">900</span></button>
+  </section>
+
+  <section class="u-panel">
+    <div class="u-label">THE BUTTON: ONE KEY, THREE PLATES</div>
+    <div class="btns"><button class="u-btn u-go">TAKE THE JOB</button><button class="u-btn">BUY</button><button class="u-btn u-quiet">BACK</button><button class="u-btn" disabled>LEAVE</button></div>
+    <div class="u-label">A PRICE, A GAIN, A DANGER, A STAR</div>
+    <div class="marks">
+      <span class="u-price">564</span><span class="u-price u-short">1,200</span>
+      <span class="u-val u-gain">+52</span><span class="u-val u-loss">-23</span>
+    </div>
+    <div class="marks" style="margin-top:var(--u-s3)">
+      <span class="u-danger" data-n="1"><i></i><i></i><i></i><b>EASY</b></span>
+      <span class="u-danger" data-n="2"><i></i><i></i><i></i><b>HARD</b></span>
+      <span class="u-danger" data-n="3"><i></i><i></i><i></i><b>DEADLY</b></span>
+    </div>
+    <div class="marks" style="margin-top:var(--u-s3)">
+      <span class="u-stars"><i class="u-star"></i></span><span class="u-stars"><i class="u-star"></i><i class="u-star"></i></span><span class="u-stars"><i class="u-star"></i><i class="u-star"></i><i class="u-star"></i></span>
+    </div>
+    <div class="u-label">A PLACE SOMETHING GOES</div>
+    <div class="slots"><i class="u-slot"></i><i class="u-slot"></i><i class="u-slot"></i><i class="u-slot"></i></div>
+  </section>
+
+</div>
+</body>
+</html>

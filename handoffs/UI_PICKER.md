@@ -4,6 +4,22 @@
 # continue from the newest block below. UI TEN owns slices/BOHEMIA_ROSTER_SCREEN.html this round (rule 549(e)); its blocks are in
 # handoffs/UI_FOUR.md. THIS LANE NEVER EDITS THE CREW SCREEN'S FILE.
 
+*** UI LEAD ONE NOTE, 12/6 (VAMILY rule 565(b)(e), Paolo 12/6: 'please attempt to wow me... connect the dots, make everything look good'):
+*** THE STANDARD HAS LANDED. ADOPT IT IN EVERYTHING YOU TOUCH THIS ROUND, AND IN NOTHING YOU DO NOT. One file, slices/bohemia_ui_standard.css
+(link it: <link rel="stylesheet" href="bohemia_ui_standard.css">); the record records/BOHEMIA_UI_LEAD_ONE_THE_STANDARD_12_6_26.md; every
+piece at real size in slices/BOHEMIA_UI_THE_STANDARD_12_6_26.html (VOTE ui-lead-the-standard-12-6). MEASURED BEFORE on his game: 15 text
+sizes (6 to 16 px), 156 words under 10 px, 11 letter spacings, 12 button heights, the laptop at phone pixels.
+- TYPE: never a px font-size or a font-family of your own. var(--u-t1) 10 a tag / --u-t2 13.33 a row's name, a button, a number /
+  --u-t3 16.67 what a person says, a panel title / --u-t4 20 a screen title / --u-t5 26.67. Faces: --u-f-label (CAPITALS, letter-spacing
+  var(--u-track)), --u-f-num (numbers only), --u-f-say (Sentence case). The laptop gets x1.2 by itself (--u-k).
+- SIZES: --u-hit 44 (every press), --u-row 52 / --u-row1 44, --u-icon 24, --u-icon-l 36, --u-face 56, --u-star 9; spaces --u-s1..s6 (4..32).
+- PIECES: .u-panel; .u-head .u-face .u-who .u-say .u-x; .u-label; .u-row (READ: flat) and .u-row.u-pick (PRESS: a slip that stands up);
+  .on = picked (the gold rim and the lamp: GOLD MEANS PICKED AND NOTHING ELSE); .u-btn / .u-go (the one thing to do here, amber) /
+  .u-quiet; .u-price (.u-short red); .u-gain/.u-loss; .u-danger[data-n=1..3]; .u-stars>.u-star; .u-slot; .u-clear-phone (rule 542).
+- THE GATE: gates/ui_standard_gate.js counts every off-scale size on your screen as debt that only shrinks. Your screen's own
+  mismatches, measured with pictures, follow in a second note from this lane.
+*** FOR UI TWELVE (the hire, rule 558) AND CLINIC ONE (the doctor, rule 557): you read this file first; this note is yours too.
+
 UI ELEVEN (ui-eleven-01gkdyut, session_01GKDyutczHmc7ixm9GCumR4): 12/6 LATEST -- [phone covers] BUILD 12/6zzk THE PICK FITS ON ITS
 SIDE, THE PHONE COVERS NOTHING, BUILT, NOT YET SEEN (VAMILY rule 542(b)(c) off the crew screen, 547(d); rules 556, 499(h), 495, 512).
 Record (rule 556, first committed before the build): records/BOHEMIA_UI_ELEVEN_THE_PHONE_NEVER_COVERS_THE_SCREEN_12_6_26.md.

@@ -1,0 +1,173 @@
+/* ==========================================================================
+   BOHEMIA: THE STANDARD. UI LEAD ONE, 12/6/26. VAMILY rule 565(b)(e).
+   Paolo 12/6: 'please attempt to wow me... Please try to connect the dots, try to make everything look good. The UI has been
+   struggling for a long time now.' ONE LOOK FOR EVERY SCREEN: one type scale, one set of sizes and spaces, one panel, one
+   button, one row, one icon size, one way to show a choice, a price, a danger, a star, the phone's safe area.
+   Record (the research, the before and after): records/BOHEMIA_UI_LEAD_ONE_THE_STANDARD_12_6_26.md. Gate: gates/ui_standard_gate.js.
+
+   HOW A SCREEN USES IT: <link rel="stylesheet" href="bohemia_ui_standard.css"> (or ../slices/ from engine/), then draw with the
+   --u- tokens and the .u- classes. The SURFACES (tin, board, receipt, pockets) are the rendered kit, worn through
+   slices/bohemia_ui_materials.js KIT_RULES, which dresses the .u- classes too; this file is the type, the sizes, the spaces,
+   the colours and the shapes, with a flat colour under every surface so a page without the kit still reads.
+
+   THE FOUR RULES THAT MAKE A SCREEN READ AT A GLANCE (Battle Brothers' wood and metal, Fallout 1's object you hold, the 9/20 3-D
+   law: light and form, delivered as pixels):
+     1. RAISED IS A THING YOU PRESS. Tin keys and paper slips stand up off the board, lit top left, a hard shadow down right.
+     2. FLAT IS A THING YOU READ. Words printed straight on the board, no box round them.
+     3. SUNK IS A PLACE SOMETHING GOES. A pocket pressed into the tin: a slot, an empty seat.
+     4. LIT GOLD IS WHAT IS PICKED. One gold rim and one lit lamp; nothing else on a screen is gold.
+
+   THE THREE FACES, EACH WITH ONE JOB (mixing them is the slop, UI 9/21):
+     LABEL  BohemiaCasing  names, labels, buttons, headings. ALWAYS CAPITALS. Tracked one font pixel.
+     NUMBER BohemiaROM     numbers only: a price, a stat, a count, the clock. Never a word.
+     SAY    BohemiaBody    what a person says and what a thing does, in Sentence case. Never a label.
+
+   THE TYPE SCALE. The three faces are drawn on a 10-pixel em (1,250 units, 125 a pixel, a capital 7 pixels tall), so a size
+   is sharp when one font pixel is a whole number of screen pixels. His phone shows 3 screen pixels to a page pixel, so the
+   steps go in thirds of ten: every letter on his glass lands on whole pixels.
+     t1 10      a tag under a name: LEVEL 5, WEAPON, a section's label          (the floor: nothing on any screen is smaller)
+     t2 13.33   a row's name, a button, a number in a row, a line that says what a thing does
+     t3 16.67   what a person says, a panel's title, the big number on a buy key
+     t4 20      a screen's title
+     t5 26.67   a result word, a title screen
+   On a laptop (1000 wide and 600 tall or more) every size and space is 1.2 times (--u-k): at a Windows laptop's 125% the
+   steps land on 15, 20, 25, 30 and 40 real pixels, and 20 is a whole two pixels a font pixel at 100%.
+   ========================================================================== */
+
+@font-face{ font-family:'BohemiaCasing'; src:url('fonts/BohemiaCasing-Regular.woff2') format('woff2'); font-display:block }
+@font-face{ font-family:'BohemiaROM';    src:url('fonts/BohemiaROM-Regular.woff2')    format('woff2'); font-display:block }
+@font-face{ font-family:'BohemiaBody';   src:url('fonts/BohemiaBody-Regular.woff2')   format('woff2'); font-display:block }
+
+:root{
+  --u-k:1;
+  /* the faces */
+  --u-f-label:'BohemiaCasing',ui-sans-serif,system-ui,sans-serif;
+  --u-f-num:'BohemiaROM',ui-monospace,monospace;
+  --u-f-say:'BohemiaBody',ui-sans-serif,system-ui,sans-serif;
+  --u-track:.1em;                      /* one font pixel: the only tracking a label gets */
+  /* the type scale (the gate reads --u-scale: the five sizes, rounded to half a pixel, as the census measures them) */
+  --u-t1:calc(10px * var(--u-k));
+  --u-t2:calc(13.3333px * var(--u-k));
+  --u-t3:calc(16.6667px * var(--u-k));
+  --u-t4:calc(20px * var(--u-k));
+  --u-t5:calc(26.6667px * var(--u-k));
+  --u-scale:10 13.5 16.5 20 26.5;
+  --u-lh-label:1.2; --u-lh-say:1.4;
+  /* the spaces: a 4-pixel step */
+  --u-s1:calc(4px * var(--u-k)); --u-s2:calc(8px * var(--u-k)); --u-s3:calc(12px * var(--u-k));
+  --u-s4:calc(16px * var(--u-k)); --u-s5:calc(24px * var(--u-k)); --u-s6:calc(32px * var(--u-k));
+  /* the sizes */
+  --u-hit:44px;                        /* a thumb (Apple's 44 points): every press, at every size */
+  --u-row:calc(52px * var(--u-k));     /* a row with a name and a tag under it */
+  --u-row1:calc(44px * var(--u-k));    /* a row of one line */
+  --u-icon:calc(24px * var(--u-k));    /* an icon beside a word: a stat, a supply, a perk on the tree */
+  --u-icon-l:calc(36px * var(--u-k));  /* the icon or face at the head of a row */
+  --u-face:calc(56px * var(--u-k));    /* the one who is talking, at the head of a panel */
+  --u-star:calc(9px * var(--u-k));     /* a talent star: never squeezed, never overlapping */
+  --u-round:2px;                       /* an object's corner, never a card's */
+  /* the colours: the game's own (the settlement's and the 3-D case's), named by what they mean */
+  --u-bg:#120e0a;                      /* behind everything */
+  --u-board:#1c1611;                   /* the panel's flat colour under the board */
+  --u-plate:#2a2119;                   /* a flat plate on the board */
+  --u-line:#3a2f24;                    /* an engraved line: the dark half */
+  --u-lit:rgba(255,235,200,.10);       /* an engraved line: the lit half, under it */
+  --u-ink:#e9dcc4;                     /* words on the board */
+  --u-ink-2:#a8977c;                   /* a tag on the board (6:1 on the board) */
+  --u-ink-3:#6b5f4f;                   /* what cannot be pressed now */
+  --u-paper:#e2dac6;                   /* a slip's flat colour under the receipt */
+  --u-paper-ink:#1f1710; --u-paper-ink-2:#5d5446;
+  --u-gold:#d9a85a;                    /* WHAT IS PICKED. a star. his own. nothing else */
+  --u-good:#8fbf6a;                    /* a gain */
+  --u-bad:#c4553f;                     /* a loss, a danger, what he cannot afford */
+  --u-bad-paper:#8a2f12;               /* the same, printed on paper */
+  --u-good-paper:#2f6a2a;
+  --u-shadow:drop-shadow(2px 1px 0 rgba(10,6,3,.6));   /* the sun up and left: one hard shadow, down and right */
+  /* the phone's safe area (rule 542): the glass's own insets, and the room the phone takes when it stands docked
+     (bohemia_phone.js sets --u-phone-w and --u-phone-h on a screen's root while the phone stands over it; 0 when it is away) */
+  --u-safe-t:env(safe-area-inset-top, 0px); --u-safe-b:env(safe-area-inset-bottom, 0px);
+  --u-safe-l:env(safe-area-inset-left, 0px); --u-safe-r:env(safe-area-inset-right, 0px);
+  --u-phone-w:0px; --u-phone-h:0px;
+}
+@media (min-width:1000px) and (min-height:600px){
+  :root{ --u-k:1.2; --u-scale:12 16 20 24 32 }
+}
+
+/* ---------- THE PANEL: one board, one head, one way to close ---------- */
+.u-panel{ background:var(--u-board); color:var(--u-ink); padding:var(--u-s3); border-radius:var(--u-round);
+  font-family:var(--u-f-say); font-size:var(--u-t2); line-height:var(--u-lh-say) }
+.u-head{ display:flex; gap:var(--u-s3); align-items:flex-start; min-height:var(--u-face) }
+.u-head .u-face, .u-face{ width:var(--u-face); height:var(--u-face); flex:0 0 var(--u-face); border-radius:var(--u-round);
+  background:#0b0907; box-shadow:inset 0 0 0 1px var(--u-line); image-rendering:pixelated; object-fit:cover }
+.u-who{ font-family:var(--u-f-label); font-size:var(--u-t2); letter-spacing:var(--u-track); line-height:var(--u-lh-label);
+  color:var(--u-gold); text-transform:uppercase }
+.u-say{ font-family:var(--u-f-say); font-size:var(--u-t3); line-height:var(--u-lh-say); color:var(--u-ink); letter-spacing:0;
+  text-transform:none; margin:var(--u-s1) 0 0 }
+.u-title{ font-family:var(--u-f-label); font-size:var(--u-t4); letter-spacing:var(--u-track); line-height:var(--u-lh-label);
+  color:var(--u-ink); text-transform:uppercase; margin:0 }
+.u-label{ font-family:var(--u-f-label); font-size:var(--u-t1); letter-spacing:var(--u-track); line-height:var(--u-lh-label);
+  color:var(--u-ink-2); text-transform:uppercase; margin:var(--u-s4) 0 var(--u-s2); padding-bottom:var(--u-s1);
+  border-bottom:1px solid var(--u-line); box-shadow:0 1px 0 var(--u-lit) }
+.u-text{ font-family:var(--u-f-say); font-size:var(--u-t2); line-height:var(--u-lh-say); color:var(--u-ink-2); text-transform:none; letter-spacing:0 }
+
+/* ---------- THE BUTTON: one tin key, three plates ---------- */
+.u-btn{ display:inline-flex; align-items:center; justify-content:center; gap:var(--u-s2); min-height:var(--u-hit); min-width:var(--u-hit);
+  padding:0 var(--u-s4); border:0; border-radius:var(--u-round); background:#cfc3a6; color:var(--u-paper-ink);
+  font-family:var(--u-f-label); font-size:var(--u-t2); letter-spacing:var(--u-track); line-height:1; text-transform:uppercase;
+  filter:var(--u-shadow); cursor:pointer; -webkit-tap-highlight-color:transparent; transition:transform .04s linear }
+.u-btn:active{ transform:translateY(2px); filter:none }
+.u-btn.u-go{ background:#e0a64a; color:#120c06 }                /* the one thing you do here: at most one on a screen */
+.u-btn.u-quiet{ background:#3b3426; color:var(--u-ink) }         /* back, not now, the other way */
+.u-btn[disabled], .u-btn.u-dead{ background:#2a241b; color:var(--u-ink-3); filter:none; cursor:default; opacity:.5 }   /* dead: the plate dulled, no shadow, no travel */
+.u-x{ display:inline-flex; align-items:center; justify-content:center; width:var(--u-hit); height:var(--u-hit); flex:0 0 var(--u-hit);
+  padding:0; border:0; border-radius:var(--u-round); background:#3b3426; color:var(--u-ink); filter:var(--u-shadow);
+  font-family:var(--u-f-label); font-size:var(--u-t3); line-height:1; cursor:pointer }
+.u-x:active{ transform:translateY(2px); filter:none }
+
+/* ---------- THE ROW: one row, read or picked ---------- */
+.u-row{ display:flex; align-items:center; gap:var(--u-s3); min-height:var(--u-row); padding:0 var(--u-s3); color:var(--u-ink);
+  border-bottom:1px solid var(--u-line); box-shadow:0 1px 0 var(--u-lit); text-align:left; width:100%; box-sizing:border-box }
+.u-row .u-ic{ width:var(--u-icon-l); height:var(--u-icon-l); flex:0 0 var(--u-icon-l); image-rendering:pixelated; object-fit:contain }
+.u-row .u-body{ flex:1 1 auto; min-width:0; display:flex; flex-direction:column; gap:2px }
+.u-name{ font-family:var(--u-f-label); font-size:var(--u-t2); letter-spacing:var(--u-track); line-height:var(--u-lh-label);
+  text-transform:uppercase; white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
+.u-tag{ font-family:var(--u-f-label); font-size:var(--u-t1); letter-spacing:var(--u-track); line-height:var(--u-lh-label);
+  text-transform:uppercase; color:var(--u-ink-2) }
+.u-val{ font-family:var(--u-f-num); font-size:var(--u-t2); letter-spacing:0; flex:none; text-align:right; white-space:nowrap }
+/* a choice: the same row printed on a slip that stands up off the board (RAISED IS A THING YOU PRESS) */
+.u-row.u-pick{ position:relative; background:var(--u-paper); color:var(--u-paper-ink); border:0; box-shadow:none; border-radius:var(--u-round);
+  filter:var(--u-shadow); margin:0 0 var(--u-s2); padding-left:calc(var(--u-s3) + 10px); cursor:pointer }
+.u-row.u-pick .u-tag{ color:var(--u-paper-ink-2) }
+.u-row.u-pick::before{ content:''; position:absolute; left:var(--u-s2); top:50%; width:6px; height:6px; margin-top:-3px;
+  background:#4a3f30; box-shadow:inset 0 1px 0 rgba(0,0,0,.5) }     /* the lamp beside the word: off */
+.u-row.u-pick:active{ transform:translateY(2px); filter:none }
+/* ONE WAY TO SHOW A CHOICE IS PICKED: the gold rim and the lamp lit, nothing else */
+.u-pick.on, .u-pick[aria-pressed="true"], .u-btn.on{ outline:2px solid var(--u-gold); outline-offset:-2px }
+.u-row.u-pick.on::before, .u-row.u-pick[aria-pressed="true"]::before{ background:var(--u-gold); box-shadow:0 0 6px rgba(240,190,90,.9) }
+.u-row.u-pick[disabled], .u-row.u-pick.u-dead{ background:#a99f8a; color:#4b4336; filter:none; cursor:default; opacity:.6 }
+/* a pocket: SUNK IS A PLACE SOMETHING GOES */
+.u-slot{ width:var(--u-icon-l); height:var(--u-icon-l); border-radius:var(--u-round); background:#16130f;
+  box-shadow:inset 0 2px 0 #0b0906, inset 0 -1px 0 var(--u-line) }
+
+/* ---------- ONE WAY TO SHOW A PRICE, A GAIN, A DANGER, A STAR ---------- */
+/* a price: the battery and the number in NUMBER, never '138b'; what he cannot afford is red, the row dims */
+.u-price{ display:inline-flex; align-items:center; gap:3px; font-family:var(--u-f-num); font-size:var(--u-t2); letter-spacing:0; white-space:nowrap }
+.u-price::before{ content:''; width:1em; height:1em; flex:none; background:var(--bm-batt, #d9a85a) center/contain no-repeat; image-rendering:pixelated }
+.u-price.u-short{ color:var(--u-bad) }
+.u-pick .u-price.u-short{ color:var(--u-bad-paper) }
+.u-gain{ color:var(--u-good) } .u-loss{ color:var(--u-bad) }
+.u-pick .u-gain{ color:var(--u-good-paper) } .u-pick .u-loss{ color:var(--u-bad-paper) }
+/* a danger: three pips, the lit ones red, and the word for it (rule 563: the pay and the danger are one number) */
+.u-danger{ display:inline-flex; align-items:center; gap:2px; font-family:var(--u-f-label); font-size:var(--u-t1); letter-spacing:var(--u-track);
+  text-transform:uppercase; color:var(--u-bad) }
+.u-danger i{ width:7px; height:7px; flex:none; background:#3a2f24; box-shadow:inset 0 1px 0 rgba(0,0,0,.5) }
+.u-danger[data-n="1"] i:nth-child(-n+1), .u-danger[data-n="2"] i:nth-child(-n+2), .u-danger[data-n="3"] i:nth-child(-n+3){ background:var(--u-bad); box-shadow:0 0 4px rgba(196,85,63,.7) }
+.u-danger b{ font-weight:400; margin-left:var(--u-s1) }
+/* a star: a 9-pixel pixel star in gold, one beside the next, never squeezed */
+.u-stars{ display:inline-flex; gap:1px; flex:none; vertical-align:middle }
+.u-star{ width:var(--u-star); height:var(--u-star); flex:0 0 var(--u-star); image-rendering:pixelated;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 9' shape-rendering='crispEdges'%3E%3Cpath fill='%23d9a85a' d='M4 0h1v2h1v1h3v1H8v1H7v1h1v3H7V8H6V7H3v1H2v1H1V6h1V5H1V4H0V3h3V2h1z'/%3E%3C/svg%3E") center/contain no-repeat }
+
+/* ---------- THE SAFE AREA (rule 542: the phone never covers the screen) ---------- */
+.u-safe{ padding:max(var(--u-s2), var(--u-safe-t)) max(var(--u-s3), var(--u-safe-r)) max(var(--u-s2), var(--u-safe-b)) max(var(--u-s3), var(--u-safe-l)) }
+.u-clear-phone{ padding-right:calc(var(--u-phone-w) + var(--u-s2)) }      /* a screen whose content could stand under the docked phone */
+.u-clear-phone-b{ padding-bottom:calc(var(--u-phone-h) + var(--u-s2)) }   /* on its side, the phone stands under it */

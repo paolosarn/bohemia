@@ -11365,6 +11365,13 @@ GATES = [
      "(the headless rules) the cart faces that at every camp stop, and the gun at every stop one has him in its sights; T2 the blade first; T3 the "
      "board's body reads cartFace; T4 the shots on the camp that hit, beside the nearest-rule on the same seeds. PLANT: the nearest-rule turns T1 red "
      "(it faces the gun at about two stops in three). About 2 min", False),
+    ('THE STANDARD', ['node', 'gates/ui_standard_gate.js'],
+     "UI LEAD ONE gate, 12/6 (VAMILY rule 565(b)(e), Paolo 12/6: 'please attempt to wow me... try to connect the dots, try to make everything look good'): "
+     "every screen draws its type, sizes, panels and buttons from slices/bohemia_ui_standard.css. S1 the five sizes (thirds of ten, sharp on his 3x glass, "
+     "x1.2 on a laptop), the three faces, a press, a row, an icon, a face, a star, the colours, every piece; S2 the kit dresses the pieces; S3 THE DEBT ONLY "
+     "SHRINKS: each screen file's hand-typed px font sizes and fonts, frozen in gates/BOHEMIA_UI_STANDARD_RATCHET.json (1,056 in 33 files at the start), may "
+     "only come down, and a new module carries none; S4 the adopted screens link the standard; S5 its own page; S6 the ratchet written down (--lower); S7 "
+     "PLANTED (records/BOHEMIA_UI_LEAD_ONE_THE_STANDARD_12_6_26.md). Under 1 s", True),
 ]
 
 # THE PER-GATE CAP, AND WHY IT CAME DOWN FROM 1800 (8/19/26).
