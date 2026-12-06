@@ -410,6 +410,9 @@ html[data-screen=tablet] #top,html[data-screen=computer] #top{left:50%;right:aut
   border-radius:3px;padding:6px;background:rgba(13,11,9,.78);box-shadow:0 3px 8px rgba(0,0,0,.5)}
 #num{position:fixed;display:none;z-index:3;padding:2px 6px;font-weight:700;font-size:13px;pointer-events:none;
   background:var(--mat-receipt,#e2dac6) center/cover;filter:drop-shadow(rgba(0,0,0,.6) 0px 1px 0px);transform:rotate(-2deg)}
+/* A HIT SAYS WHAT IT DID (FIGHT SCREEN 8, rule 517(a)): the armour torn off, steel, with its piece's picture; the health, his blood's colour, with the heart */
+#num i{font-style:normal;white-space:nowrap}#num i img,#num i svg{width:13px;height:13px;vertical-align:-2px;margin-right:1px;image-rendering:auto}
+#num i.ar{color:#34506a}#num{white-space:nowrap}
 /* THE BREATH THAT CAME BACK (rule 285(c)): over his man as his turn begins, the wind glyph and the number */
 #breath{position:fixed;display:none;z-index:3;padding:1px 6px;font-weight:700;font-size:12px;pointer-events:none;color:#cfe4f5;
   background:rgba(20,32,44,.82);border:1px solid #6a8fb0;filter:drop-shadow(rgba(0,0,0,.6) 0px 1px 0px);white-space:nowrap}
@@ -10434,7 +10437,7 @@ function startAnimHeard(a) {
     if (u.side === 'you') t._tried = (t._tried || 0) + 1;
     const dis = e.skill === 'Disarm';   /* ARMORY 2: the whip's DISARM takes no health, it takes his weapon out of play */
     if (!ranged && FIGHT.isWhip(u.weapon)) (UI.lash = UI.lash || []).push({ at: a.at, B: B, u: u.id, t: t.id, arm: (u.weapon.of || u.weapon).id, hit: !!e.hit, dis: dis });   /* the cord to the second tile, on the beat */
-    numTag(t, e.chance + '%', null, a.at - performance.now() + B * 0.45, e.hit ? (dis ? 'DISARM' : '-' + e.hp) : into || wBlocked(u, t, e, ranged) ? MISS_MARK.cover : MISS_MARK.dodged, e.hit ? (e.head ? '#b0301c' : '#7a3d10') : '#6b6258');
+    numTag(t, e.chance + '%', null, a.at - performance.now() + B * 0.45, e.hit ? (dis ? 'DISARM' : { hp: e.hp, armour: e.armour || 0, head: !!e.head }) : into || wBlocked(u, t, e, ranged) ? MISS_MARK.cover : MISS_MARK.dodged, e.hit ? (e.head ? '#b0301c' : '#7a3d10') : '#6b6258');
     (a.fat || []).forEach(function (f) { windTag(f, a.at - performance.now() + B * 0.45 + (f.id === e.to ? 0 : B * 0.25)); });
     if (dis) pop(t, '', e.hit ? '#e0c06a' : '#8f8678', false, u.name + (e.hit ? ' lashes the weapon out of ' + t.name + "'s hands" : "'s lash misses " + t.name + "'s hands") + ' (' + e.chance + '%)');   /* draft:true */
     else pop(t, '', e.hit ? (e.head ? '#ff8a6a' : '#f0b3a5') : '#8f8678', e.hit && e.head,
@@ -10592,8 +10595,27 @@ function startAnimHeard(a) {
 function numTag(t, first, _c, at, then, col) {
   const el = document.getElementById('num'); if (!el) return;
   UI.tag = { id: t.id, until: performance.now() + beatMs() * 1.8 };
-  el.textContent = first; el.style.color = '#2a221a'; el.style.display = 'block';
-  setTimeout(function () { if (then) { el.textContent = then; el.style.color = col; } else el.style.color = col; }, at);
+  el.textContent = first; el.style.color = '#2a221a'; el.style.display = 'block'; delete el.dataset.armour; delete el.dataset.hp; delete el.dataset.head;
+  setTimeout(function () { if (then && typeof then === 'object') { hitInto(el, then); el.style.color = col; if (UI.tag && UI.tag.id === t.id) UI.tag.until = Math.max(UI.tag.until, performance.now() + beatMs() * 1.8); }   /* two numbers are read from the landing, never from the swing */ else if (then) { el.textContent = then; el.style.color = col; } else el.style.color = col; }, at);
+}
+/* A HIT SAYS WHAT IT DID (FIGHT SCREEN 8, VAMILY rule 517(a), ask row 926; Paolo 12/5: 'in Battle Brothers you're not seeing like a -12
+   damage done... I'm seeing -6, -12, that's not how Battle Brothers is... getting hit feels like you're getting hit by a truck'). The tag
+   over the struck man said the health alone ('-' + e.hp), so a blow that tore 45 off his helmet read '-12'. Battle Brothers' log says both
+   ('hits him in the head for 12', 'his helmet is hit for 45'): now the tag says the armour torn off the piece the blow found (his helmet
+   on a head hit, his body armour else, their own pictures) AND the health under it, the heart's; a blow into bare skin says the health
+   alone. The numbers are the attack event's own (e.armour, e.hp: COMBAT's hitDamage), never worked out here; no word on the ground (46f) */
+const HIT_PICS = { hp: 'stat_icons/hp.png', body: 'stat_icons/armour.png' };
+const HELMET_SVG = '<svg viewBox="0 0 12 12" aria-hidden="true"><defs><linearGradient id="hitHelmGr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9d1d8"/><stop offset="1" stop-color="#5b6874"/></linearGradient></defs>'
+  + '<path d="M2 8.2C2 4.6 3.8 2.4 6 2.4s4 2.2 4 5.8z" fill="url(#hitHelmGr)" stroke="#2b3440" stroke-width=".8"/><path d="M.8 8.4h10.4v1.4H.8z" fill="#7d8a96" stroke="#2b3440" stroke-width=".6"/><path d="M5.4 2.6h1.2v5.4H5.4z" fill="#e6ecf0" opacity=".55"/></svg>';
+(function () { for (const k in HIT_PICS) { const im = new Image(); im.src = HIT_PICS[k]; } })();   /* in before the first blow, so the tag never shows a number without its picture */
+function hitInto(el, h) {
+  el.textContent = '';
+  const part = function (cls, pic, n) { const i = document.createElement('i'); i.className = cls;
+    if (pic === 'helmet') i.innerHTML = HELMET_SVG; else { const im = document.createElement('img'); im.alt = ''; im.src = pic; i.appendChild(im); }
+    i.appendChild(document.createTextNode('-' + n)); el.appendChild(i); };
+  if (h.armour > 0) { part('ar' + (h.head ? ' head' : ''), h.head ? 'helmet' : HIT_PICS.body, h.armour); el.appendChild(document.createTextNode(' ')); }
+  part('hp', HIT_PICS.hp, h.hp);
+  el.dataset.armour = h.armour > 0 ? h.armour : 0; el.dataset.hp = h.hp; el.dataset.head = h.head ? 1 : 0;
 }
 /* THE BREATH THAT CAME BACK (COMBAT [fatigue comes back every turn], rule 285(c), Paolo 10/26: 'there's no calculations for
    stamina regeneration... if I run out of stamina in a match it's over'): as a man of his begins his turn, by hand or on AUTO,

@@ -877,7 +877,7 @@ async function turnPace() {
   leg(acts.length >= 6 && theirsMo.length >= 6 && !whole && stills.every((s, i) => s >= -1 && s <= theirsMo[i].g + 25),
     '*** A TURN YOU CAN READ, AND NO DEAD PAUSE *** (VIA GROK 10/9, amended by his 10/19 \'not smooth\', re-aimed by rule 274): every act of theirs plays whole before the next, and the board stands still at most the wait for the next grid point',
     acts.length + ' acts, ' + theirsMo.length + ' motions of theirs in ' + ((tBack - tEnd) / 1000).toFixed(1) + ' s, ' + whole + ' begun before the last ended, the longest still ' + Math.round(Math.max(0, ...stills)) + ' ms (at most the grid, ' + Math.round(Math.max(0, ...theirsMo.map(x => x.g))) + ' + 25)');
-  leg(nums.some(t => /^\d+%$/.test(t)) && nums.some(t => /^-\d+$/.test(t)) && !nums.some(t => /[a-z]/i.test(t)), 'the struck man shows the number: his chance to be hit, then what it cost him, numbers only (no word on the ground, rule 46f)', nums.slice(0, 6).join(' '));
+  leg(nums.some(t => /^\d+%$/.test(t)) && nums.some(t => /^(-\d+ )?-\d+$/.test(t)) && !nums.some(t => /[a-z]/i.test(t)), 'the struck man shows the number: his chance to be hit, then what it cost him (the armour torn off and the health, rule 517(a), FIGHT SCREEN 8), numbers only (no word on the ground, rule 46f)', nums.slice(0, 6).join(' '));
   await p.touchscreen.tap(end[0], end[1]);
   /* tapped while they move: at their double pace (change 10(b)) their whole turn can be over inside a fixed 1.2 s wait, so the
      leg waits for one of theirs mid-act */

@@ -10726,6 +10726,13 @@ GATES = [
      "R asks once, R again ends the round (K4); Enter ends the turn (K5). On a phone upright: END TURN, WAIT and END ROUND on the phone, "
      "each on top where drawn (P1); a finger on END ROUND asks once, again ends the round (P2); WAIT (P3) and END TURN (P4) by a finger. "
      "Planted: Tab unbound, the round never asked, the phone without END ROUND: K2, K4, P1, P2 red. About 5 min", True),
+    ('A HIT SAYS WHAT IT DID', ['node', 'gates/a_hit_says_what_it_did_gate.js'],
+     "FIGHT SCREEN 8 gate, 12/6, VAMILY rule 517(a), ask row 926 (Paolo 12/5: 'in Battle Brothers you're not seeing like a -12 damage "
+     "done... I'm seeing -6, -12, that's not how Battle Brothers is'). The demo, a road fight, upright and on its side: blows laid on the "
+     "fight's own queue: into the helmet the tag says the helmet and -45 and the heart and -12 (H1); into the body armour its picture and "
+     "-30 and the heart and -6 (H2); into bare skin the heart and -9 alone (H3); on AUTO to the end every hit's tag carries the heart and, "
+     "when the blow took armour, the armour's picture, each the number of an attack event in the fight's own log (H4). Planted: the "
+     "health alone, H1 H2 H4 red. About 3 min", True),
     ('THE SWAP SAYS SWAP', ['node', 'gates/the_swap_says_swap_gate.js'],
      "FIGHT SCREEN 8 gate, 12/6, VAMILY rule 520(a) (Paolo 12/6: 'Is it easy to switch weapons mid combat or is it painful or is it some "
      "tiny ass button?'). The demo, a road fight, his turn, upright and on its side: the start crew's empty bags show no swap (W1); a weapon "
