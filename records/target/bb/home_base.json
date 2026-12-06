@@ -320,6 +320,19 @@
       "line": "meat grown in a tank, every day",
       "earned_by": "THE VAT's CULTURE (BOSSES THREE 12/5, rule 497: his fermenters come home; the garden's kind at volume, a steel tank of culture that feeds the place more than any bed)"
     },
+    "coldroom": {
+      "cost": {
+        "tape": 3
+      },
+      "gives": {
+        "food": 2
+      },
+      "worked": {
+        "food": 2
+      },
+      "line": "nothing turns in here",
+      "earned_by": "THE COLD's CHILL (BOSSES FOUR 12/6, rule 497: his compressor comes home; the garden's kind, the meat that would have turned in a day comes to the table)"
+    },
     "solar": {
       "cost": {
         "tape": 4
@@ -593,6 +606,7 @@
     "field": { "by": [{ "kind": "boss", "verb": "sow" }], "short": "BEAT THE SOIL", "how": "Food is what stops us growing. Beat the man at the clubhouse and we plow our own rows." },
     "seedstore": { "by": [{ "kind": "boss", "verb": "seed" }], "short": "BEAT THE SEED", "how": "Everything we eat is something we never plant again. Beat the man with the drawers and we keep our own seed." },
     "vat": { "by": [{ "kind": "boss", "verb": "culture" }], "short": "BEAT THE VAT", "how": "Meat walks off or it goes bad. Beat the man at the vat hall and we grow our own." },
+    "coldroom": { "by": [{ "kind": "boss", "verb": "chill" }], "short": "BEAT THE COLD", "how": "Meat turns in a day out here. Beat the man at the ice house and we keep our own cold." },
     "progress": "{n} OF {of} BUILDINGS OPEN"
   }
 }

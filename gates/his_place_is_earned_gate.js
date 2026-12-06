@@ -72,7 +72,7 @@ function tableBad(U) {
 }
 const tb = tableBad(U);
 const ways = mine.filter(id => U[id] && !U[id].start).map(id => id + ' (' + U[id].by.map(w => w.kind === 'boss' ? verbs[w.verb] : w.kind === 'hired' ? fol[w.who] : w.kind === 'job' ? w.plays : w.kind === 'clout' ? w.at + ' clout' : w.kind === 'found' ? (w.n || 1) + ' ' + w.what + ' found' : w.why || 'somebody').join(' / ') + ')');
-ok('E1 THE TABLE: ' + mine.length + ' buildings, the start ' + START.join(', ') + '; earned: ' + ways.join('; '), mine.length === 15 && tb.length === 0, JSON.stringify(tb));   /* 14 to 15: BOSSES THREE 12/5, THE VAT joins the table; 13 to 14: BOSSES TWO 12/4, THE SEED's store joins the table (BOSSES 11/29 brought it 12 to 13 for THE SOIL's fields) */
+ok('E1 THE TABLE: ' + mine.length + ' buildings, the start ' + START.join(', ') + '; earned: ' + ways.join('; '), mine.length === 16 && tb.length === 0, JSON.stringify(tb));   /* 15 to 16: BOSSES FOUR 12/6, THE COLD ROOM joins the table; 14 to 15: BOSSES THREE 12/5, THE VAT joins the table; 13 to 14: BOSSES TWO 12/4, THE SEED's store joins the table (BOSSES 11/29 brought it 12 to 13 for THE SOIL's fields) */
 const Ubad = JSON.parse(JSON.stringify(U)); Ubad.forge.by = Ubad.forge.by.concat([{ kind: 'boss', verb: 'nobody_hands_this' }]);
 ok('P0 planted: a way naming a verb no boss hands reads red on E1', tableBad(Ubad).length > 0);
 H.setData(HB);

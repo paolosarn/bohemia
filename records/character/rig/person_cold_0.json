@@ -1,0 +1,216 @@
+{
+ "look": "PERSON_COLD_0",
+ "shape": "person_cold_0: THE COLD: the man who keeps the cold; a charcoal watch cap over a razor skull, a slate cocoon coat over a bone turtleneck, coal column trousers, stacked sole boots, soot gloves, the ice pick, a ring of padlock keys, his own skin skin_mid 3, BONE TURTLENECK under SLATE COCOON COAT",
+ "worn": {
+  "hair": "TEMPLE TAPER",
+  "base": "BONE TURTLENECK",
+  "outer": "SLATE COCOON COAT",
+  "legs": "COAL COLUMN",
+  "feet": "STACKED SOLE BOOT",
+  "hands": "SOOT GLOVES",
+  "outfit": []
+ },
+ "dials": {
+  "height": 0.55,
+  "belly": 0.05,
+  "shoulders": 0.2,
+  "hips": 0.05
+ },
+ "layers": {
+  "base": {
+   "under": "COCOON COAT",
+   "arms_covered": true
+  },
+  "mid": {},
+  "outer": {
+   "lift": 0.0039
+  }
+ },
+ "model": "records/character/rig/person_cold_0.glb",
+ "from_body": "reference/models/khronos/CesiumMan.glb",
+ "body_top_m": 1.5283,
+ "model_top_m": 1.5337,
+ "real_height_m": 1.7673,
+ "real_height_for_rig": 1.7735,
+ "meshes": {
+  "Cesium_Man": 3273,
+  "person_cold_0_shoe": 3836,
+  "person_cold_0_shirt": 79720,
+  "person_cold_0_cuffs": 2048,
+  "person_cold_0_hem": 1792,
+  "person_cold_0_coat": 73284,
+  "person_cold_0_coat_skirt": 4142,
+  "person_cold_0_collar": 1536,
+  "person_cold_0_lapels": 396,
+  "person_cold_0_cold_handle": 20,
+  "person_cold_0_cold_collar": 8,
+  "person_cold_0_cold_spike": 8,
+  "person_cold_0_cold_ring": 28,
+  "person_cold_0_cold_keys": 64,
+  "person_cold_0_trouser": 43706,
+  "person_cold_0_sole_1": 242,
+  "person_cold_0_midsole_1": 242,
+  "person_cold_0_sole_0": 242,
+  "person_cold_0_midsole_0": 242,
+  "person_cold_0_boot_collar": 2048,
+  "person_cold_0_boot_collar_line": 2048,
+  "person_cold_0_soot_gloves_L": 392,
+  "person_cold_0_soot_gloves_R": 392,
+  "person_cold_0_soot_gloves_cuff": 2048,
+  "person_cold_0_hair": 17968,
+  "person_cold_0_hand_L": 392,
+  "person_cold_0_hand_R": 392
+ },
+ "materials": {
+  "Cesium_Man-effect": [
+   0.8,
+   0.8,
+   0.8
+  ],
+  "person_cold_0_boot_collar": [
+   0.0823,
+   0.0762,
+   0.0823
+  ],
+  "person_cold_0_boot_collar_line": [
+   0.0152,
+   0.013,
+   0.0152
+  ],
+  "person_cold_0_coat": [
+   0.0612,
+   0.0762,
+   0.0999
+  ],
+  "person_cold_0_coat_skirt": [
+   0.0612,
+   0.0762,
+   0.0999
+  ],
+  "person_cold_0_cold_collar": [
+   0.0976,
+   0.107,
+   0.117
+  ],
+  "person_cold_0_cold_handle": [
+   0.305,
+   0.2159,
+   0.117
+  ],
+  "person_cold_0_cold_handle_tape": [
+   0.0212,
+   0.0212,
+   0.0232
+  ],
+  "person_cold_0_cold_keys": [
+   0.3712,
+   0.2307,
+   0.0545
+  ],
+  "person_cold_0_cold_ring": [
+   0.1559,
+   0.162,
+   0.1683
+  ],
+  "person_cold_0_cold_spike": [
+   0.2307,
+   0.2462,
+   0.2623
+  ],
+  "person_cold_0_cold_spike_point": [
+   0.6038,
+   0.6445,
+   0.6867
+  ],
+  "person_cold_0_collar": [
+   0.0612,
+   0.0762,
+   0.0999
+  ],
+  "person_cold_0_cuffs": [
+   0.3763,
+   0.3231,
+   0.2086
+  ],
+  "person_cold_0_eyes": [
+   0.0212,
+   0.0103,
+   0.008
+  ],
+  "person_cold_0_hair": [
+   0.0194,
+   0.0116,
+   0.008
+  ],
+  "person_cold_0_hem": [
+   0.3763,
+   0.3231,
+   0.2086
+  ],
+  "person_cold_0_lapels": [
+   0.0262,
+   0.0319,
+   0.0437
+  ],
+  "person_cold_0_midsole_0": [
+   0.0152,
+   0.013,
+   0.0152
+  ],
+  "person_cold_0_midsole_1": [
+   0.0152,
+   0.013,
+   0.0152
+  ],
+  "person_cold_0_shirt": [
+   0.3763,
+   0.3231,
+   0.2086
+  ],
+  "person_cold_0_shoe": [
+   0.0382,
+   0.0343,
+   0.0382
+  ],
+  "person_cold_0_shoes": [
+   0.0382,
+   0.0343,
+   0.0382
+  ],
+  "person_cold_0_skin": [
+   0.6105,
+   0.3515,
+   0.1714
+  ],
+  "person_cold_0_sole_0": [
+   0.007,
+   0.006,
+   0.007
+  ],
+  "person_cold_0_sole_1": [
+   0.007,
+   0.006,
+   0.007
+  ],
+  "person_cold_0_soot_gloves": [
+   0.0382,
+   0.0343,
+   0.0382
+  ],
+  "person_cold_0_soot_gloves_cuff": [
+   0.0152,
+   0.013,
+   0.0152
+  ],
+  "person_cold_0_trouser": [
+   0.0296,
+   0.0296,
+   0.0356
+  ],
+  "person_cold_0_trousers": [
+   0.0296,
+   0.0296,
+   0.0356
+  ]
+ }
+}

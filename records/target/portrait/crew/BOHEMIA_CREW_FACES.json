@@ -523,6 +523,19 @@
     "O": "records/target/portrait/crew/boss_vat_0/O_{64|128}.png",
     "M": "records/target/portrait/crew/boss_vat_0/M_{64|128}.png"
    }
+  },
+  "boss_cold_0": {
+   "name": "THE COLD",
+   "look": "boss_cold_0",
+   "model": "the barber and the master rig (tools/bohemia_bosses_the_three_men.py)",
+   "boss": true,
+   "files": {
+    "rest": "records/target/portrait/crew/boss_cold_0/rest_{64|128}.png",
+    "A": "records/target/portrait/crew/boss_cold_0/A_{64|128}.png",
+    "E": "records/target/portrait/crew/boss_cold_0/E_{64|128}.png",
+    "O": "records/target/portrait/crew/boss_cold_0/O_{64|128}.png",
+    "M": "records/target/portrait/crew/boss_cold_0/M_{64|128}.png"
+   }
   }
  },
  "groups": {

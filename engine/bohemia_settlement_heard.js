@@ -142,7 +142,7 @@
      place's own things go on (the drip, the ticking frames, the wind on the tin, the grinder). The one he taps answers up close. */
   var HOME_DIR = 'vote/his_place_heard/', HOME_MANIFEST = '../records/target/home_settlement/manifest.json';
   var HOME_FAR = { day:['cam_far_horn','cam_far_helicopter','cam_far_crow'], night:['cam_far_siren','cam_far_helicopter'] };
-  var HOME_IDS = ['garden','field','seedstore','vat','tank','solar','roof','wall','shed','pump','stall','yard','forge','lookout','grinder','cook','open','purify'];   /* field: THE SOIL's rows (BOSSES 11/29), heard 12/1; seedstore: THE SEED's store (BOSSES TWO 12/4); vat: THE VAT's tank (BOSSES THREE 12/5), heard day and night (a machine, not people's work) */
+  var HOME_IDS = ['garden','field','seedstore','vat','coldroom','tank','solar','roof','wall','shed','pump','stall','yard','forge','lookout','grinder','cook','open','purify'];   /* field: THE SOIL's rows (BOSSES 11/29), heard 12/1; seedstore: THE SEED's store (BOSSES TWO 12/4); vat: THE VAT's tank (BOSSES THREE 12/5), heard day and night (a machine, not people's work) */
   var HOME_BY_DAY = { garden:1, field:1, seedstore:1, pump:1, stall:1, yard:1, forge:1, building:1 };   /* people's work: not at night */
   var HOME_GAP = [2.0, 7.0];   /* seconds of quiet after one thing ends, before the next (never two at once) */
   var HOME = { on:false, sig:'', lots:{}, keys:{}, cam:null, geo:null, timer:null, last:null, tapped:null, played:[], busy:0 };

@@ -13048,6 +13048,89 @@
    }
   },
   {
+   "id": "named_ice_pick",
+   "name": "The Ice Pick",
+   "class": "hammer",
+   "hands": 1,
+   "damage_min": 25,
+   "damage_max": 40,
+   "armor_damage_pct": 175,
+   "armor_ignore_pct": 50,
+   "fatigue": -6,
+   "durability": 95,
+   "value": 1530,
+   "range": 1,
+   "range_min": 1,
+   "range_max": 1,
+   "skills": [
+    {
+     "name": "Batter",
+     "ap": 4,
+     "fatigue": 14,
+     "hit_bonus": null,
+     "range": null,
+     "effect": "Inflicts at least 10 Hitpoints damage, 50% Direct Damage (60% Direct Damage for Barbarian hammer)",
+     "page": "Batter (14 fatigue)",
+     "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/0204_Batter (14 fatigue).txt",
+     "missing": [
+      "hit_bonus (no base chance-to-hit modifier stated on skill page)",
+      "range (skill page states no range; the weapon range applies)"
+     ]
+    },
+    {
+     "name": "Destroy Armor",
+     "ap": 4,
+     "fatigue": 25,
+     "hit_bonus": null,
+     "range": null,
+     "effect": "Does 50% more Armor Damage, inflicts exactly 10 Hitpoints damage",
+     "page": "Destroy Armor (25 fatigue)",
+     "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/0573_Destroy Armor (25 fatigue).txt",
+     "missing": [
+      "hit_bonus (no base chance-to-hit modifier stated on skill page)",
+      "range (skill page states no range; the weapon range applies)"
+     ]
+    }
+   ],
+   "source": "records/BOHEMIA_ARMORY_TWELVE_GUNS_AND_BLADES_AND_NINE_ARMOURS_11_2_26.md | ARMORY 11/2: the mean of pickaxe and military_pick, fought with pickaxe's skills | A: reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/0932_Hammers.txt | reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1548_Pickaxe.txt | B: reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/0932_Hammers.txt | reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1283_Military Pick.txt | ARMORY 3 named: {\"damage\": 5, \"lighter_pct\": 30, \"durability_pct\": 40, \"value_x\": 3, \"why\": \"Battle Brothers' named weapon, durability always better and two more stats: the blow 5 harder at both ends (its 'Damage Regular') and a third lighter; three times the worth\"}",
+   "class_page_section": "One-Handed Hammers",
+   "hands_basis": "Hammers page heading \"One-Handed Hammers\"",
+   "skills_basis": "weapon page Skills section",
+   "hits_as": "club",
+   "named": {
+    "guarded_by": "THE COLD",
+    "story": "An ice-harvest pick off the wall of the last cold store. He kept the compressor running with a wrench and kept the door with this.",
+    "finish": "blued",
+    "improve": {
+     "damage": 5,
+     "lighter_pct": 30,
+     "durability_pct": 40,
+     "value_x": 3,
+     "why": "Battle Brothers' named weapon, durability always better and two more stats: the blow 5 harder at both ends (its 'Damage Regular') and a third lighter; three times the worth"
+    }
+   },
+   "armory": {
+    "name": "the ice pick",
+    "object": "the ice pick",
+    "line": "His pick. One hand. Goes through plate the way it went through ice.",
+    "tier": "named",
+    "kind": "named",
+    "role": "Battle Brothers' named pick (BOSSES FOUR 12/6, rule 493(c): THE COLD's lair's prize; the miner's pickaxe made a soldier's, between the Pickaxe and the Military Pick)",
+    "between": [
+     "pickaxe",
+     "military_pick"
+    ],
+    "across": null,
+    "carried_by": [],
+    "draft": true,
+    "named": {
+     "guarded_by": "THE COLD",
+     "story": "An ice-harvest pick off the wall of the last cold store. He kept the compressor running with a wrench and kept the door with this.",
+     "finish": "blued"
+    }
+   }
+  },
+  {
    "id": "champ_axe_1",
    "name": "The Tax Collector",
    "class": "axe",
@@ -15707,7 +15790,7 @@
   }
  ],
  "_armory": {
-  "count": 104,
+  "count": 105,
   "by": "tools/bohemia_armory.py from armory.json",
   "record": "records/BOHEMIA_ARMORY_TWELVE_GUNS_AND_BLADES_AND_NINE_ARMOURS_11_2_26.md"
  },

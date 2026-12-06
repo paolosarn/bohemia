@@ -9,6 +9,7 @@
   "smelt",
   "sow",
   "culture",
+  "chill",
   "seed",
   "open",
   "purify",
@@ -1227,7 +1228,7 @@
     "kind": "blade_dancer",
     "name": "THE TOOTH",
     "title": "the man with the only dental kit",
-    "hp_x": 1.6,
+    "hp_x": 1.2,
     "weapon": "The Tooth's Lancet",
     "shield": null,
     "look": "boss_tooth_0",
@@ -1317,7 +1318,7 @@
     "card_none": "HIS COLLECTORS ARE GONE.",
     "note": "BOSSES 11/14 (the coordinator's round 'BOSSES turn up', rules 441, 447): THE TOOTH changes the map's TOWNS. While he stands his collectors sit at the gates of the 'towns' nearest his chair within 'radius' and take 'tax' batteries the first time each day the crew comes out of one (a beat after the town's screen closes: a debit while it is up is undone by the town handing the map back its purse, measured 11/14) (the purse's own debit, never more than it holds). When he falls they are gone and what they took off you is paid back once (slices/bohemia_bosses.js (19) HIS COLLECTORS). Pictures: slices/boss_places/collector_before, collector_after."
    },
-   "lair": {"guards": [{"kind": "caravan_guard", "count": 3}, {"kind": "mercenary", "count": 1}, {"kind": "mercenary_marksman", "count": 2}, {"kind": "gladiator_champion", "count": 1}], "haul": 820, "word": "WHAT HIS COLLECTORS TOOK", "card": "{WORD}: +{haul} BATTERIES", "card_none": "HIS HOARD WAS ALREADY GONE", "draft": true, "days": 60, "guards_card": "HE GUARDS {PRIZE} AND {haul} BATTERIES"}
+   "lair": {"guards": [{"kind": "caravan_guard", "count": 2}, {"kind": "mercenary", "count": 1}, {"kind": "gladiator_champion", "count": 1}], "haul": 820, "word": "WHAT HIS COLLECTORS TOOK", "card": "{WORD}: +{haul} BATTERIES", "card_none": "HIS HOARD WAS ALREADY GONE", "draft": true, "days": 60, "guards_card": "HE GUARDS {PRIZE} AND {haul} BATTERIES"}
   },
   {
    "n": "THE LENS",
@@ -2012,7 +2013,7 @@
     "short": "BEAT THE SOIL",
     "how": "Food is what stops us growing. Beat the man at the clubhouse and we plow our own rows."
    },
-   "lair": {"guards": [{"kind": "brigand_marauder", "count": 3}, {"kind": "mercenary", "count": 2}, {"kind": "bounty_hunter", "count": 1}, {"kind": "brigand_leader_champion", "count": 1}], "haul": 1060, "word": "HIS PRO SHOP'S TILL", "card": "{WORD}: +{haul} BATTERIES", "card_none": "HIS HOARD WAS ALREADY GONE", "draft": true, "days": 60, "guards_card": "HE GUARDS {PRIZE} AND {haul} BATTERIES"}
+   "lair": {"guards": [{"kind": "brigand_marauder", "count": 3}, {"kind": "mercenary", "count": 1}, {"kind": "bounty_hunter", "count": 1}, {"kind": "brigand_leader_champion", "count": 1}], "haul": 1060, "word": "HIS PRO SHOP'S TILL", "card": "{WORD}: +{haul} BATTERIES", "card_none": "HIS HOARD WAS ALREADY GONE", "draft": true, "days": 60, "guards_card": "HE GUARDS {PRIZE} AND {haul} BATTERIES"}
   },
   {
    "n": "THE SEED",
@@ -2197,7 +2198,122 @@
     "short": "BEAT THE VAT",
     "how": "Meat walks off or it goes bad. Beat the man at the vat hall and we grow our own."
    },
-   "lair": {"guards": [{"kind": "conscript", "count": 2}, {"kind": "gunner", "count": 1}, {"kind": "indebted", "count": 2}, {"kind": "conscript_with_polearm", "count": 1}, {"kind": "officer_champion", "count": 1}], "haul": 1120, "word": "HIS RATION CARDS", "card": "{WORD}: +{haul} BATTERIES", "card_none": "HIS HOARD WAS ALREADY GONE", "draft": true, "days": 60, "guards_card": "HE GUARDS {PRIZE} AND {haul} BATTERIES"}
+   "lair": {"guards": [{"kind": "conscript", "count": 2}, {"kind": "gunner", "count": 1}, {"kind": "indebted", "count": 1}, {"kind": "officer_champion", "count": 1}], "haul": 1120, "word": "HIS RATION CARDS", "card": "{WORD}: +{haul} BATTERIES", "card_none": "HIS HOARD WAS ALREADY GONE", "draft": true, "days": 60, "guards_card": "HE GUARDS {PRIZE} AND {haul} BATTERIES"}
+  },
+  {
+   "n": "THE COLD",
+   "quiet": true,
+   "words": "rule 454(a): a name and one line at most, draft; rule 455: the line is two words, scary first",
+   "note": "BOSSES FOUR 12/6 (BOSSES THREE's NEXT 1; records/BOHEMIA_BOSSES_THE_COLD_12_6_26.md): the ladder's 23rd (records/BOHEMIA_THE_BOSS_LADDER_v7_8_7_26.md row 23: THE COLD holds the last compressor; THE LOCK: nothing perishable can be kept at all; besting him: chill meat, medicine and culture, which no granary can hold). A cold-storage warehouse whose compressor never stopped (the real floor: a condensing unit on a cold store's roof, a reefer trailer's own unit; meat keeps about a day warm and weeks at freezing): WHILE HE STANDS his reefer trailers round the ice house are chained and his; WHEN HE FALLS each reefer is anybody's (a stop picks FOOD, once a day a reefer), CHILL is yours (at your place or his ice house, once a day: batteries of power into the compressor, every cut of meat in the stash back to fresh and longer) and THE COLD ROOM at your place (rule 497). Battle Brothers first (rule 499(h)): its provisions spoil by the day, each its own days (bb_all food pages), and nothing in it keeps food longer; a fixed place a master guards with a named piece no shop sells (THE HARD PLACES), his men the paid guards of goods (its caravan guards and mercenaries). Ours on top: the cold is a power you can own.",
+   "place": {
+    "name": "THE ICE HOUSE",
+    "art": "icehouse",
+    "paint": "icehouse"
+   },
+   "boss": {
+    "kind": "man_at_arms",
+    "name": "THE COLD",
+    "title": "THE MAN WHO KEEPS THE COLD",
+    "hp_x": 2.0,
+    "weapon": "The Ice Pick",
+    "shield": null,
+    "look": "boss_cold_0",
+    "says": "Stay cold."
+   },
+   "crew": [
+    "caravan_guard",
+    "mercenary",
+    "mercenary_marksman",
+    "caravan_guard"
+   ],
+   "board": "place_works",
+   "tip": "",
+   "verb": {
+    "id": "chill",
+    "place_after": "coldbox",
+    "word": "CHILL",
+    "button": "CHILL",
+    "quiet": true,
+    "rule": "at your place (or his ice house), once a day: 'cost' batteries of power into the compressor and every cut of meat in the stash goes back on ice: 'hours' more hours to keep, never past 'keep_max_h'; with fewer than 'cost' batteries the button says NO POWER, with no meat in the stash NOTHING TO KEEP",
+    "cost": 2,
+    "hours": 48,
+    "keep_max_h": 72,
+    "cooldown_days": 1,
+    "first": {
+     "plate": "{cuts} CUTS ON ICE",
+     "rise": "{cuts} CUTS ON ICE, {hours}H MORE",
+     "rise_none": "NOTHING TO KEEP"
+    },
+    "cooling": "CHILL TOMORROW",
+    "why": {
+     "no batteries": "NO POWER",
+     "no meat": "NOTHING TO KEEP"
+    },
+    "tip": "2 BATTERIES OF POWER, EVERY CUT KEEPS TWO DAYS MORE",
+    "tip_cooling": "TOMORROW",
+    "hand": {
+     "name": "HIS THERMOMETER",
+     "pic": "hand_chill.png",
+     "line": "CHILL: AT YOUR PLACE, ONCE A DAY: 2 BATTERIES OF POWER, EVERY CUT OF MEAT IN THE STASH KEEPS TWO DAYS MORE.",
+     "person": {
+      "name": "THE ENGINEER",
+      "look": "person_trades_1"
+     }
+    }
+   },
+   "fallen_art": "icehouse_after",
+   "lead": {
+    "thing": {
+     "head": "THE TAG",
+     "says": ""
+    }
+   },
+   "after": {
+    "quiet": true
+   },
+   "reefers": {
+    "radius": 6,
+    "marks": 3,
+    "give": 2,
+    "pic": "reefer",
+    "told": "HIS COLD",
+    "rise_after": "+{n} FOOD",
+    "card": "{marks} REEFERS ARE YOURS",
+    "card_none": "HIS REEFERS ARE YOURS"
+   },
+   "building": {
+    "id": "coldroom",
+    "name": "THE COLD ROOM",
+    "short": "BEAT THE COLD",
+    "how": "Meat turns in a day out here. Beat the man at the ice house and we keep our own cold."
+   },
+   "lair": {
+    "guards": [
+     {
+      "kind": "caravan_guard",
+      "count": 2
+     },
+     {
+      "kind": "mercenary",
+      "count": 1
+     },
+     {
+      "kind": "mercenary_marksman",
+      "count": 1
+     },
+     {
+      "kind": "officer_champion",
+      "count": 1
+     }
+    ],
+    "haul": 1150,
+    "word": "HIS FREEZER LOG",
+    "card": "{WORD}: +{haul} BATTERIES",
+    "card_none": "HIS HOARD WAS ALREADY GONE",
+    "draft": true,
+    "days": 60,
+    "guards_card": "HE GUARDS {PRIZE} AND {haul} BATTERIES"
+   }
   }
  ]
 }

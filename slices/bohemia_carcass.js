@@ -133,6 +133,16 @@
     if (changed) bagPut(b);
     if (gone) { LAST.spoiled = (LAST.spoiled | 0) + gone; var W1 = V('words', {}); try { travelSay(root.BohemiaMoneyWords.fill(W1.spoiled, { cuts: gone === 1 ? W1.one_cut : root.BohemiaMoneyWords.fill(W1.n_cuts, { n: gone }) })); } catch (e) {} }
   }
+  /* BOSSES FOUR 12/6 (THE COLD's CHILL, the ladder's 23rd: 'chill meat, medicine and culture, which no granary can hold'): every cut in
+     the stash back on ice, 'mins' more to keep, never past 'cap'; its name says FRESH again. What it did: the cuts it reached. */
+  function chill(mins, cap) {
+    var b = bagGet(), n = 0; mins = Math.max(0, mins | 0); cap = Math.max(0, cap | 0);
+    b.forEach(function (it) { if (!it || it.kind !== 'meat') return; var f0 = it.fresh | 0, f1 = cap ? Math.max(f0, Math.min(cap, f0 + mins)) : f0 + mins; if (f1 > f0) n++;
+      it.fresh = f1; it.turning = f1 <= V('meat_stash.turning_h', 6) * 60; it.name = cutName(it); });
+    if (n) bagPut(b);
+    return n;
+  }
+  function meatCuts() { return bagGet().filter(function (it) { return it && it.kind === 'meat'; }).length; }
   /* a cut for the stash: its own item, worth what the data says (ECONOMY's to set), sold at any stall, junk by default (one tap sells it) */
   /* ECONOMY TEN 12/6 (rule 522(c)): what a cut is worth is ECONOMY's, the beast's kilo times the cut's kilos (BohemiaStallPrices.meatWorth
      over stall_prices.json meat); the cut keeps its beast so the town pays its own price for it (meatPays) */
@@ -384,6 +394,7 @@
 
   root.BohemiaCarcass = {
     draw: draw, tap: tap, hitAt: hitAt, tick: tick, arrived: arrived, fightHome: fightHome, take: take, spoil: spoil, cutItem: cutItem,
+    /* BOSSES FOUR 12/6: THE COLD's CHILL */ chill: chill, meatCuts: meatCuts,
     /* CAMP SEVEN (rule 522(e)): the camp's cook */ butcherMins: butcherMins, smoke: smoke, atCamp: atCamp, cook: cook,
     /* QUEST LINES ONE (rule 525): the mystery meat for a buyer who asks how fresh */ meatHeld: meatHeld, handMeat: handMeat,
     /* WORLD 21 12/4: the kill a job sends him to (the meat's THE KILL, slices/bohemia_gate_stand.js) is this same picture, at the same

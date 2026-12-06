@@ -4421,6 +4421,23 @@
    "rig": "records/target/combat/rig/boss_vat_0/rig.json",
    "own_kit": true,
    "dressed": "BOSSES THREE [the vat's own body] 12/5: his own pieces on his model (tools/bohemia_bosses_the_vat_body_12_5_26.py)"
+  },
+  "boss_cold_0": {
+   "file": "boss_cold_0.webp",
+   "w": 148,
+   "h": 167,
+   "foot": [
+    67,
+    115
+   ],
+   "height_m": 1.748,
+   "kind": "boss",
+   "ref": "faction_trades",
+   "guns": "faction_trades_guns.webp",
+   "boss": "THE COLD",
+   "rig": "records/target/combat/rig/boss_cold_0/rig.json",
+   "own_kit": true,
+   "dressed": "BOSSES FOUR [the cold's own body] 12/6: his own pieces on his model (tools/bohemia_bosses_the_cold_body_12_6_26.py)"
   }
  },
  "faces": {
@@ -4626,9 +4643,10 @@
      "boss_smith_0",
      "boss_soil_0",
      "boss_seed_0",
-     "boss_vat_0"
+     "boss_vat_0",
+     "boss_cold_0"
     ],
-    "by": "BOSSES 11/17, tools/bohemia_bosses_thirteen_to_fifteen_11_17_26.py pack (the first strip stops at the WebP limit); BOSSES 11/18 adds THE WARD, THE CISTERN, THE SMITH (tools/bohemia_bosses_sixteen_to_eighteen_11_18_26.py); BOSSES 12/4 adds THE SOIL (tools/bohemia_bosses_the_soil_body_12_4_26.py); BOSSES TWO 12/4 adds THE SEED (tools/bohemia_bosses_the_seed_body_12_4_26.py); BOSSES THREE 12/5 adds THE VAT (tools/bohemia_bosses_the_vat_body_12_5_26.py)"
+    "by": "BOSSES 11/17, tools/bohemia_bosses_thirteen_to_fifteen_11_17_26.py pack (the first strip stops at the WebP limit); BOSSES 11/18 adds THE WARD, THE CISTERN, THE SMITH (tools/bohemia_bosses_sixteen_to_eighteen_11_18_26.py); BOSSES 12/4 adds THE SOIL (tools/bohemia_bosses_the_soil_body_12_4_26.py); BOSSES TWO 12/4 adds THE SEED (tools/bohemia_bosses_the_seed_body_12_4_26.py); BOSSES THREE 12/5 adds THE VAT (tools/bohemia_bosses_the_vat_body_12_5_26.py); BOSSES FOUR 12/6 adds THE COLD (tools/bohemia_bosses_the_cold_body_12_6_26.py)"
    },
    {
     "file": "faces_camp.webp",
@@ -4730,7 +4748,7 @@
  },
  "people": "RUN TWO [no two people alike] 10/23: the rolled people (kind 'person'), packed by tools/bohemia_run2_no_two_people_alike.py fight-pack into their gang's cell with their gang's guns; COMBAT's pack() keeps them",
  "enemies": "CHARACTER [the three enemies' looks] 10/24: the Mechanic, the Kids and Runners and the Heavy (kind 'enemy'), packed by tools/bohemia_character_the_three_enemies.py pack into a reference gang's cell with its guns; their pools are ours.people_looks.band.mechanic / runner / heavy",
- "bosses": "BOSSES 11/2 and 11/3: THE POT, THE TAP, THE FILTER (tools/bohemia_bosses_the_three_men.py, dressed by tools/bohemia_cook_the_bosses_dressed_11_3_26.py), THE BURN, THE SURVEYOR, THE CLIMB (tools/bohemia_bosses_four_to_six_11_3_26.py), THE PLATE, THE TOOTH, THE LENS (tools/bohemia_bosses_ten_to_twelve_11_14_26.py), THE BARBER, THE INK, THE DOGS (tools/bohemia_bosses_thirteen_to_fifteen_11_17_26.py), THE WARD, THE CISTERN, THE SMITH (tools/bohemia_bosses_sixteen_to_eighteen_11_18_26.py), THE SOIL (tools/bohemia_bosses_the_soil_body_12_4_26.py), THE SEED (tools/bohemia_bosses_the_seed_body_12_4_26.py), THE VAT (tools/bohemia_bosses_the_vat_body_12_5_26.py), kind 'boss', each in a reference gang's cell; records/target/bb/boss_act_one.json names each",
+ "bosses": "BOSSES 11/2 and 11/3: THE POT, THE TAP, THE FILTER (tools/bohemia_bosses_the_three_men.py, dressed by tools/bohemia_cook_the_bosses_dressed_11_3_26.py), THE BURN, THE SURVEYOR, THE CLIMB (tools/bohemia_bosses_four_to_six_11_3_26.py), THE PLATE, THE TOOTH, THE LENS (tools/bohemia_bosses_ten_to_twelve_11_14_26.py), THE BARBER, THE INK, THE DOGS (tools/bohemia_bosses_thirteen_to_fifteen_11_17_26.py), THE WARD, THE CISTERN, THE SMITH (tools/bohemia_bosses_sixteen_to_eighteen_11_18_26.py), THE SOIL (tools/bohemia_bosses_the_soil_body_12_4_26.py), THE SEED (tools/bohemia_bosses_the_seed_body_12_4_26.py), THE VAT (tools/bohemia_bosses_the_vat_body_12_5_26.py), THE COLD (tools/bohemia_bosses_the_cold_body_12_6_26.py), kind 'boss', each in a reference gang's cell; records/target/bb/boss_act_one.json names each",
  "rare": "HIRES [the rare men's looks] 11/3: the fourteen rare men (kind 'person', gang 'rare'), packed by tools/bohemia_hires_the_rare_men.py pack into the place's people's cell with their guns; RUN TWO's fight-pack drops 'person' rows it did not make, so run this pack after it (gates/more_rare_hires_gate.js H2 says so)",
  "enemies_nine": "CHARACTER [more enemy types, their own art] 11/7 (rule 427(b)): FACTIONS' nine act-one types in their own garments (kind 'enemy', set 'nine'), packed by tools/bohemia_character_the_nine_enemies.py pack into each type's old reference cell with its guns; each type's men are its row's 'looks' in records/target/bb/bohemia_enemies.json"
 }

@@ -531,6 +531,13 @@
       var bc = 0, need = V.cost | 0; try { bc = BohemiaPurse.balance(purseGet(), 'electricity') | 0; } catch (e) {} if (need < 1 || bc < need) return { id: id, off: true, why: 'no batteries' };
       return { id: id };
     }
+    if (id === 'chill') {   /* BOSSES FOUR 12/6: THE COLD's compressor, at your place or his ice house, once a day, with the power for it and meat to keep */
+      if (!hisPlace('chill', x, y) && !homeNear(x, y)) return null;
+      var lh = S.verbs.chill.last; if (lh != null && day() - lh < (V.cooldown_days || 1)) return { id: id, off: true, why: 'cooling' };
+      var bh = 0, needh = V.cost | 0; try { bh = BohemiaPurse.balance(purseGet(), 'electricity') | 0; } catch (e) {} if (needh < 1 || bh < needh) return { id: id, off: true, why: 'no batteries' };
+      var cuts0 = 0; try { cuts0 = root.BohemiaCarcass && BohemiaCarcass.meatCuts ? BohemiaCarcass.meatCuts() : 0; } catch (e) {} if (!cuts0) return { id: id, off: true, why: 'no meat' };
+      return { id: id };
+    }
     if (id === 'weld') {
       if (!hisPlace('weld', x, y) && !nearKind(x, y, V.scrap_districts || [])) return null;
       var ld = S.verbs.weld.last; if (ld != null && day() - ld < (V.cooldown_days || 1)) return { id: id, off: true, why: 'cooling' };
@@ -615,11 +622,12 @@
     if (id === 'sow') { got = { food: supply('food', V.food | 0 || 3) }; S.verbs.sow.last = day(); }
     if (id === 'seed') { got = { plots: plotsN() + 1, give: V.give | 0 || 1 }; S.verbs.seed.last = day(); if (!S.plots) S.plots = { paid: day(), got: 0 }; }   /* (31) the plot is the mark below; it pays from tomorrow */
     if (id === 'culture') { got = cultureBatch(V); S.verbs.culture.last = day(); }   /* (33) power in, food out */
+    if (id === 'chill') { got = chillAll(V); S.verbs.chill.last = day(); }   /* (35) power in, the stash's meat back on ice */
     if (id === 'deliver') { got = deliverAt(V, h[0], h[1]); S.verbs.deliver.last = day(); }
     if (id === 'pick') { got = { paid: V.pay_batteries | 0 }; try { if (got.paid > 0) BohemiaPurse.credit(purseGet(), 'electricity', got.paid, 'a locked door on ' + w, 'boss-verb:pick:' + h[0] + ',' + h[1], day()); } catch (e) { got.paid = 0; } }
-    var nums = { where: w, name: (got && got.name) || '', NAME: String((got && got.name) || '').toUpperCase(), healed: (got && got.healed) | 0, men: (got && got.men) | 0, paid: (got && got.paid) | 0, blocks: (got && got.blocks) | 0, clout: (got && got.clout) | 0, food: (got && got.food) | 0, tape: (got && got.tape) | 0, plots: (got && got.plots) | 0, give: (got && got.give) | 0 };
+    var nums = { where: w, name: (got && got.name) || '', NAME: String((got && got.name) || '').toUpperCase(), healed: (got && got.healed) | 0, men: (got && got.men) | 0, paid: (got && got.paid) | 0, blocks: (got && got.blocks) | 0, clout: (got && got.clout) | 0, food: (got && got.food) | 0, tape: (got && got.tape) | 0, plots: (got && got.plots) | 0, give: (got && got.give) | 0, cuts: (got && got.cuts) | 0, hours: (got && got.hours) | 0 };
     nums.wounds = nums.men + (nums.men === 1 ? ' wound' : ' wounds'); nums.WOUNDS = nums.wounds.toUpperCase();   /* '1 wound', never '1 wounds' */
-    var none = (id === 'cook' && !nums.healed) || (id === 'purify' && !nums.men) || (id === 'survey' && !nums.blocks) || ((id === 'climb' || id === 'pick') && !nums.paid) || (id === 'blow' && !nums.blocks) || ((id === 'weld' || id === 'press') && !(got && got.made)) || (id === 'fix' && !(got && got.name)) || (id === 'look' && !nums.blocks) || ((id === 'fade' || id === 'mark') && !nums.clout) || (id === 'track' && !nums.blocks) || (id === 'treat' && !nums.men) || ((id === 'catch' || id === 'sow' || id === 'culture') && !nums.food) || (id === 'smelt' && !nums.tape) || (id === 'deliver' && !(got && got.births)), F = V.first || {};   /* nothing to heal: say so plainly, never '0 blood back' */
+    var none = (id === 'chill' && !nums.cuts) || (id === 'cook' && !nums.healed) || (id === 'purify' && !nums.men) || (id === 'survey' && !nums.blocks) || ((id === 'climb' || id === 'pick') && !nums.paid) || (id === 'blow' && !nums.blocks) || ((id === 'weld' || id === 'press') && !(got && got.made)) || (id === 'fix' && !(got && got.name)) || (id === 'look' && !nums.blocks) || ((id === 'fade' || id === 'mark') && !nums.clout) || (id === 'track' && !nums.blocks) || (id === 'treat' && !nums.men) || ((id === 'catch' || id === 'sow' || id === 'culture') && !nums.food) || (id === 'smelt' && !nums.tape) || (id === 'deliver' && !(got && got.births)), F = V.first || {};   /* nothing to heal: say so plainly, never '0 blood back' */
     var mk = { k: id, x: h[0], y: h[1], day: day(), first: first ? fill((none && F.plate_none) || F.plate, nums) : null, t: Date.now() };
     if (id === 'climb') { var tw = towerOf(h[0], h[1]); if (tw) { mk.tx = tw[0]; mk.ty = tw[1]; } }
     if (id === 'pick') { var dr = doorOf(h[0], h[1]); if (dr) { mk.tx = dr[0]; mk.ty = dr[1]; } }
@@ -2479,8 +2487,8 @@
      trailers round the hall are chained, his stencil on each, the culture lit in their sight glasses; the first time a day in his reach the
      number says HIS PROTEIN. WHEN HE FALLS each tank's tap is anybody's: a stop on its block picks 'give' FOOD, once a day a tank (the
      fairways' own way, at volume: three to a bed's two). His CULTURE ((33) below) and THE VAT at your place are his verb's (rule 497). */
-  var REACH = ['ward', 'tanks', 'anvils', 'fairways', 'beds', 'vats'], REACH_SALT = { ward: 0x3c6ef372, tanks: 0x5be0cd19, anvils: 0x1f83d9ab, fairways: 0x9b05688c, beds: 0x510e527f, vats: 0x6a09e667 };
-  var REACH_FOOD = { tanks: '#7fb2e0', fairways: '#9fc46a', beds: '#b8c46a', vats: '#d8a49c' };   /* the kinds whose held marks give FOOD after his fall, and the colour it rises in */
+  var REACH = ['ward', 'tanks', 'anvils', 'fairways', 'beds', 'vats', 'reefers'], REACH_SALT = { ward: 0x3c6ef372, tanks: 0x5be0cd19, anvils: 0x1f83d9ab, fairways: 0x9b05688c, beds: 0x510e527f, vats: 0x6a09e667, reefers: 0x1b873593 };
+  var REACH_FOOD = { tanks: '#7fb2e0', fairways: '#9fc46a', beds: '#b8c46a', vats: '#d8a49c', reefers: '#cfe3f0' };   /* the kinds whose held marks give FOOD after his fall, and the colour it rises in */
   function reachRow(n, k) { var r = row(n); return r && r[k] ? r : null; }
   function reachDown(n, Q) { var h = hs(); return Q.fell != null || !!(h && h.boss.fallen[n]); }
   function reachR(G) { return Math.max(3, G.radius | 0 || 6); }
@@ -2660,6 +2668,19 @@
     var food = supply('food', V.food | 0);
     LAST.culture = { day: day(), paid: paid, food: food, t: Date.now() }; root.__BOSS_CULTURE = LAST.culture;
     return { food: food, paid: paid };
+  }
+  /* ---------- (35) CHILL (BOSSES FOUR 12/6). THE COLD's verb, the ladder's 23rd: 'chill meat, medicine and culture, which no granary can
+     hold'. At your place (or his ice house), once a day: 'cost' batteries of power into the compressor (the purse's own debit) and every
+     cut of meat in the stash goes back on ice ('hours' more to keep, never past 'keep_max_h': WORLD 27's cuts turn in a day,
+     slices/bohemia_carcass.js chill). Battle Brothers' provisions spoil by the day and nothing in it keeps them; here the cold is a power
+     you own. With fewer than 'cost' batteries the band says NO POWER, with no meat NOTHING TO KEEP, and nothing is taken. */
+  function chillAll(V) {
+    var cost = V.cost | 0, paid = 0, C = root.BohemiaCarcass; if (cost < 1 || !C || !C.chill) return { cuts: 0, paid: 0, hours: 0 };   /* the price lives in the row alone */
+    try { var p0 = BohemiaPurse.debit(purseGet(), 'electricity', cost, 'the compressor', 'boss-verb:chill:' + day(), day()); paid = (p0 && p0.applied === false) ? 0 : cost; } catch (e) { paid = 0; }
+    if (!paid) return { cuts: 0, paid: 0, hours: 0 };
+    var cuts = C.chill((V.hours | 0) * 60, (V.keep_max_h | 0) * 60);
+    LAST.chill = { day: day(), paid: paid, cuts: cuts, hours: V.hours | 0, t: Date.now() }; root.__BOSS_CHILL = LAST.chill;
+    return { cuts: cuts, paid: paid, hours: V.hours | 0 };
   }
   /* (TREAT) his bag: off a town, once a day, when a man is hurt: every man's blood back and every fresh wound treated the clinic's way
      (the condition's own treat: half its days and half its debuff, once a wound) */
@@ -3264,6 +3285,7 @@
     /* BOSSES THREE 12/5: what boss n holds on the map, whatever its kind, read off REACH (the gates' walk read a hand list of three) */
     reach: function (n) { sync(); if (!S) return null; for (var i = 0; i < REACH.length; i++) { var Q = S[REACH[i]] && S[REACH[i]][n]; if (Q) return Object.assign({ kind: REACH[i] }, Q); } return null; },
     culture: function () { return LAST.culture || null; },   /* (33) the last batch */
+    chill: function () { return LAST.chill || null; },   /* (35) the last time the compressor ran */
     verbBand: function (id) { if (!sync() || !DATA) return null; var h = here(); if (!h) return null; var a = applies(id, h[0], h[1]); return a ? bandOf(id, a) : null; },   /* one verb's own button where he stands */
     plots: function () { sync(); return S ? { n: plotsN(), paid: S.plots ? S.plots.paid : null, got: S.plots ? (S.plots.got | 0) : 0, at: (S.marks || []).filter(function (m) { return m.k === 'seed'; }).map(function (m) { return [m.x, m.y]; }) } : null; },
     plotsTick: function () { sync(); return plotsTick(); },   /* (31) */ reachTick: function () { sync(); return reachTick(); }, reachHolds: function () { sync(); return reachHolds(); },

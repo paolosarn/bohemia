@@ -8998,6 +8998,13 @@ GATES = [
      "map's clock and the plots put FOOD in the wagon (Y1); a stop on his seed bed picks FOOD (R1); the home engine opens THE SEED STORE (B1); "
      "his own body on the walked board (H1); THE LIBRARIAN, his hand, on his place's one camera by name (K1, BOSSES THREE 12/5). Planted fails. "
      "about 8 min", True),
+    ('THE COLD', ['node', 'gates/the_cold_gate.js'],
+     "BOSSES FOUR gate, 12/6 (rules 482, 493(c), 495, 497, 499(h), 510, 512, 527(d)): THE COLD, the ladder's 23rd (the last compressor): his rows, "
+     "THE COLD ROOM earned by his CHILL alone, his prize The Ice Pick, his building's sound, his pictures, his tie in the leaders' web (D1); CHILL's "
+     "price in its row alone (C1); played for real on the demo upright, the twenty-two before him found by their signs: found, fought to LEAVE, "
+     "his map changed (W1); the phone's band is CHILL at his place and a real tap puts the stash's cut back on ice, six hours to fifty-four (V1); "
+     "NO POWER when the purse is empty (N1); a stop on his reefer picks FOOD (R1); the home engine opens THE COLD ROOM (B1); his own body (H1); "
+     "THE ENGINEER, his hand, on his place's one camera (K1). Planted fails. about 8 min", True),
     ('THE VAT', ['node', 'gates/the_vat_gate.js'],
      "BOSSES THREE gate, 12/5 (rules 482, 493(c), 495, 497, 499(h), 510, 512): THE VAT, the ladder's 22nd: his rows, THE VAT earned by his "
      "CULTURE alone, his prize The Last Cleaver, his building's sound, his pictures (D1); CULTURE's price and food live in its row alone, no "

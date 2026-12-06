@@ -141,6 +141,9 @@
     { id: 'vat',    name: 'THE VAT',     piece: { kit: 'town',        code: 11 }, kind: 'food',
       makes: { resources: 1 }, six: 'food', fight: 'building', century: 'lot:vat',
       says: 'meat grown in a tank, every day' },
+    { id: 'coldroom', name: 'THE COLD ROOM', piece: { kit: 'town',      code: 11 }, kind: 'food',
+      makes: { resources: 1 }, six: 'food', fight: 'building', century: 'lot:coldroom',
+      says: 'nothing turns in here' },   /* BOSSES FOUR 12/6: THE COLD's, earned by CHILL (rule 497) */
     { id: 'solar',  name: 'SOLAR PANEL', piece: { kit: 'solar',       code: 7 },  kind: 'light',
       makes: { electricity: 'POWER' }, six: 'batteries', fight: 'building', century: 'lot:solar',
       says: 'a battery a day, off the sun' },

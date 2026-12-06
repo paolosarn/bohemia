@@ -162,6 +162,7 @@ async function engine(plain, strikes) {
   const ctx = { console, Math, JSON, Date, Object, Array, String, Number, Error, Promise, HOOK: null,
     localStorage: { getItem: () => null, setItem: () => {}, removeItem: () => {} },
     fetch: u => Promise.resolve({ json: () => Promise.resolve(JSON.parse(fs.readFileSync(path.join(ROOT, 'slices', u), 'utf8'))) }) };
+  ctx.window = ctx;   /* BOSSES FOUR 12/6: the fight's data reads window (CHARACTER TEN's man kit, rule 518), as a page has one; nothing here sets its kit */
   vm.createContext(ctx);
   vm.runInContext(grab('fight-data') + ';this.DB=DB;this.loadAll=loadAll;this.setSeed=function(s){SEED=s>>>0;};', ctx);
   await ctx.loadAll();

@@ -407,6 +407,25 @@
    },
    "feed": "The vat hall on {district} runs for anybody with a battery. A real steak is a high roller's plate now.",
    "note": "BOSSES THREE 12/5: the ladder's 22nd (records/BOHEMIA_THE_BOSS_LADDER_v7_8_7_26.md row 22), his sign after THE SEED's like every boss after the one before, on the same valley (records/BOHEMIA_BOSSES_THE_VAT_12_5_26.md); rule 510, one act: his row carries no act; his hall a food plant in the industrial blocks, the nearest the sign finds"
+  },
+  {
+   "i": 23,
+   "n": "THE COLD",
+   "district": [
+    "storage",
+    "warehouse",
+    "industrial"
+   ],
+   "sign": {
+    "kind": "flyer",
+    "says": "A tag wired to a padlock on a white trailer, the frost still on the lock: KEPT COLD. ASK THE COLD."
+   },
+   "falls": {
+    "lights": 2,
+    "place": "THE ICE HOUSE"
+   },
+   "feed": "The ice house on {district} is open. Anybody's meat keeps there now, and the medicine too.",
+   "note": "BOSSES FOUR 12/6: the ladder's 23rd (records/BOHEMIA_THE_BOSS_LADDER_v7_8_7_26.md row 23: the last compressor), his sign after THE VAT's like every boss after the one before, on the same valley (records/BOHEMIA_BOSSES_THE_COLD_12_6_26.md); rule 510, one act: his row carries no act; his ice house a cold-storage warehouse in the storage blocks, the nearest the sign finds"
   }
  ],
  "how_known": {

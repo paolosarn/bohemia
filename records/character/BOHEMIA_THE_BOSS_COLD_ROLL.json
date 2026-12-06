@@ -1,0 +1,49 @@
+[
+ {
+  "id": "cold_0",
+  "gang": "Cold",
+  "heritage": "mixed",
+  "tone": "olive",
+  "skin": [
+   "skin_mid",
+   3
+  ],
+  "hair_cut": "RAZOR SKULL",
+  "hair": [
+   "tape_masking",
+   1
+  ],
+  "face": {
+   "face.len": 39,
+   "face.cheekW": 27,
+   "face.jawW": 23,
+   "face.chinW": 9,
+   "face.foreheadW": 23,
+   "nose.w": 2,
+   "face.craniumH": 12
+  },
+  "face_name": "LONG AND NARROW",
+  "legs": "COAL COLUMN",
+  "feet": "STACKED SOLE BOOT",
+  "kit": [
+   "SOOT GLOVES"
+  ],
+  "type": "Cold",
+  "top": "BONE TURTLENECK",
+  "coat": "SLATE COCOON COAT",
+  "hat": "HAT CHARCOAL WATCH CAP",
+  "pieces": [
+   "cold_pick",
+   "cold_keys"
+  ],
+  "dials": {
+   "height": 0.55,
+   "belly": 0.05,
+   "shoulders": 0.2,
+   "hips": 0.05
+  },
+  "boss": "THE COLD",
+  "facial_hair": "STUBBLE",
+  "beard": "stubble"
+ }
+]

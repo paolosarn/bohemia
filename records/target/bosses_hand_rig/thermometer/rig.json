@@ -1,0 +1,10 @@
+{
+ "model": "records/target/bosses_hand_rig/models/thermometer.glb",
+ "ppm": 550.4900565293424,
+ "files": [
+  "records/target/bosses_hand_rig/thermometer/rig_S.png",
+  "records/target/bosses_hand_rig/thermometer/rig_SE.png",
+  "records/target/bosses_hand_rig/thermometer/rig_SW.png"
+ ],
+ "box": null
+}

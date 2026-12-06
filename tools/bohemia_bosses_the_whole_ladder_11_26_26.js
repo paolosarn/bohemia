@@ -253,6 +253,11 @@ const say = (s) => console.log(s);
       const wagon = () => fr.evaluate(() => { try { return JSON.parse(localStorage.getItem('bohemia.supplies.v1') || 'null'); } catch (e) { return null; } }).catch(() => null);
       const A = {};
       A.locks = await fr.evaluate(() => { try { const v = BohemiaBosses.state().verbs || {}; return BohemiaHome.locks({ verbs: v }); } catch (e) { return String(e); } }).catch(() => null);
+      /* BOSSES FOUR 12/6: THE COLD's CHILL keeps the stash's meat: one cut of a kill, made by the meat's own cutItem (a kill in play puts
+         it there; this walk fights no beast), turning, six hours left; what the verb did to it is read after */
+      const cutFresh = () => fr.evaluate(() => { try { const b = JSON.parse(localStorage.getItem('bohemia.bag.v1') || '[]').filter(x => x && x.kind === 'meat'); return b.length ? b[b.length - 1].fresh : null; } catch (e) { return null; } }).catch(() => null);
+      if (row.verb && row.verb.id === 'chill') A.cut0 = await fr.evaluate(() => { try { const it = BohemiaCarcass.cutItem('meat', 'bison', 40, 'bison'); it.fresh = 360;
+        const b = JSON.parse(localStorage.getItem('bohemia.bag.v1') || '[]'); b.push(it); localStorage.setItem('bohemia.bag.v1', JSON.stringify(b)); return it.fresh; } catch (e) { return String(e); } }).catch(() => null);
       A.verbHere = await fr.evaluate(() => { try { return BohemiaBosses.verbHere(); } catch (e) { return String(e); } }).catch(() => null);
       /* BOSSES THREE 12/5: where the band was read: the company, his place, your place (a home verb on the band at his door, SOW at THE
          SEED's and SMELT at THE VAT's, 12/5, is read here, not guessed) */
@@ -267,6 +272,7 @@ const say = (s) => console.log(s);
       }
       const w1 = await wagon(); A.verbFood = w0 && w1 ? (w1.food | 0) - (w0.food | 0) : null; A.verbTape = w0 && w1 ? (w1.tape | 0) - (w0.tape | 0) : null;
       A.batch = await fr.evaluate(() => { try { return BohemiaBosses.culture ? BohemiaBosses.culture() : null; } catch (e) { return null; } }).catch(() => null);   /* BOSSES THREE 12/5: THE VAT's CULTURE, what it paid and made */
+      if (row.verb && row.verb.id === 'chill') { A.chill = await fr.evaluate(() => { try { return BohemiaBosses.chill ? BohemiaBosses.chill() : null; } catch (e) { return null; } }).catch(() => null); A.cut1 = await cutFresh(); }   /* BOSSES FOUR 12/6: THE COLD's CHILL */
       A.used = await fr.evaluate(() => { try { return (BohemiaBosses.last().used || []).slice(-1)[0] || null; } catch (e) { return null; } }).catch(() => null);
       /* BOSSES THREE 12/5: a verb whose row names its own words for why it is off (THE VAT's NO POWER): a day on the map's own clock (so
          it is not cooling), the purse emptied, the band read where he stands, the purse put back and the band read again */

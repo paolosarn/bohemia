@@ -1406,6 +1406,66 @@
     "feedtank_after_1.png"
    ],
    "through_the_rig": true
+  },
+  "icehouse_before": {
+   "w": 166,
+   "h": 181,
+   "bx": 83,
+   "by": 132,
+   "plate": 150,
+   "frames": [
+    "icehouse_before_0.png",
+    "icehouse_before_1.png"
+   ],
+   "through_the_rig": true
+  },
+  "icehouse_after": {
+   "w": 166,
+   "h": 181,
+   "bx": 83,
+   "by": 132,
+   "plate": 150,
+   "frames": [
+    "icehouse_after_0.png",
+    "icehouse_after_1.png"
+   ],
+   "through_the_rig": true
+  },
+  "coldbox": {
+   "w": 62,
+   "h": 84,
+   "bx": 31,
+   "by": 64,
+   "plate": 46,
+   "frames": [
+    "coldbox_0.png",
+    "coldbox_1.png"
+   ],
+   "through_the_rig": true
+  },
+  "reefer_before": {
+   "w": 128,
+   "h": 130,
+   "bx": 64,
+   "by": 93,
+   "plate": 116,
+   "frames": [
+    "reefer_before_0.png",
+    "reefer_before_1.png"
+   ],
+   "through_the_rig": true
+  },
+  "reefer_after": {
+   "w": 128,
+   "h": 130,
+   "bx": 64,
+   "by": 93,
+   "plate": 116,
+   "frames": [
+    "reefer_after_0.png",
+    "reefer_after_1.png"
+   ],
+   "through_the_rig": true
   }
  }
 }

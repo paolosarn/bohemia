@@ -37,7 +37,8 @@ THINGS = {'pot': 'cook', 'wrench': 'open', 'filter': 'purify',
           'midbag': 'deliver',   # BOSSES 11/21: THE MIDWIFE's
           'seedbag': 'sow',   # BOSSES 11/29: THE SOIL's
           'drawer': 'seed',   # BOSSES TWO 12/4: THE SEED's
-          'starter': 'culture'}   # BOSSES THREE 12/5: THE VAT's
+          'starter': 'culture',   # BOSSES THREE 12/5: THE VAT's
+          'thermometer': 'chill'}   # BOSSES FOUR 12/6: THE COLD's
 
 
 def ship_of(n):
@@ -267,6 +268,16 @@ def build(n, bpy, P, IC):
         IC.lathe(bpy, 'cap', cap, [(0, h), (r * 0.47, h), (r * 0.47, h + 0.05), (r * 0.44, h + 0.056), (0, h + 0.056)], n=24)
         IC.lathe(bpy, 'tape', tape, [(r * 1.004, h * 0.30), (r * 1.012, h * 0.30), (r * 1.012, h * 0.44), (r * 1.004, h * 0.44)], n=28)
         P.box(bpy, 'writing', ink, (0.002, 0.07, 0.012), (r * 1.014, 0, h * 0.37), bevel=0.0)
+    elif n == 'thermometer':           # BOSSES FOUR 12/6: THE COLD's, a cold room's dial thermometer: a steel case, a white face with a
+                                       # blue band where the cold is, a black needle in it, a long steel probe down out of its foot
+        case, face, band, needle, probe = M('case', 'chrome', 1), M('face', 'clay_bone', 4), M('band', 'clay_teal', 3), M('needle', 'rubber', 2), M('probe', 'tape_grey', 3)
+        r = 0.11
+        P.cyl(bpy, 'case', case, r, 0.05, (0, 0, 0.25), rot=(math.radians(90), 0, 0), verts=28)
+        P.cyl(bpy, 'face', face, r * 0.86, 0.006, (0, -0.026, 0.25), rot=(math.radians(90), 0, 0), verts=28)
+        P.box(bpy, 'band', band, (r * 0.75, 0.004, 0.05), (-0.02, -0.03, 0.29), bevel=0.0)
+        P.box(bpy, 'needle', needle, (0.008, 0.004, r * 0.7), (-0.03, -0.033, 0.27), rot=(0, math.radians(-35), 0), bevel=0.0)
+        P.cyl(bpy, 'hub', needle, 0.012, 0.01, (0, -0.032, 0.25), rot=(math.radians(90), 0, 0), verts=12)
+        P.cyl(bpy, 'probe', probe, 0.008, 0.16, (0, 0, 0.08), verts=12)
     else:
         raise KeyError(n)
 
@@ -278,7 +289,7 @@ D.FACE['picks'] = 'S'; D.FACE['pipegun'] = 'S'
 D.FACE['forceps'] = 'S'; D.FACE['spyglass'] = 'S'   # BOSSES 11/14
 D.FACE['razor'] = 'S'; D.FACE['needles'] = 'S'; D.FACE['dog'] = 'S'   # BOSSES 11/17
 D.FACE['medbag'] = 'S'; D.FACE['tarp'] = 'S'; D.FACE['crucible'] = 'S'   # BOSSES 11/18
-D.FACE['midbag'] = 'S'   # BOSSES 11/21   # BOSSES 11/11: flat things side-on
+D.FACE['midbag'] = 'S'; D.FACE['thermometer'] = 'S'   # BOSSES 11/21; BOSSES FOUR 12/6   # BOSSES 11/11: flat things side-on
 D.VENV = os.environ.get('BOHEMIA_BPY') or D.VENV
 D.ship_of = ship_of
 D.build = build

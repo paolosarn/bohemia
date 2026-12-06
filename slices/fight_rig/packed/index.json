@@ -169,6 +169,12 @@
 "fill": 0.247,
 "packedMB": 4.78
 },
+"boss_cold_0.webp": {
+"bytes": 298696,
+"decodedMB": 18.86,
+"fill": 0.209,
+"packedMB": 4.51
+},
 "boss_dogs_0.webp": {
 "bytes": 308484,
 "decodedMB": 17.2,
@@ -1593,8 +1599,8 @@
 }
 },
 "totals": {
-"decodedMB": 5246.5,
-"packedMB": 1092.6,
-"sheets": 265
+"decodedMB": 5265.4,
+"packedMB": 1097.2,
+"sheets": 266
 }
 }

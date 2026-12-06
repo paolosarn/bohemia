@@ -779,6 +779,40 @@
     }
    ]
   },
+  "coldroom": {
+   "file": "slices/vote/his_place_heard/coldroom.mp3",
+   "bytes": 55397,
+   "md5": "5ca4cb9ad99200994af9a51fe1a7f737",
+   "peak_db": -13.3,
+   "rms_db": -27.45,
+   "seconds": 9.157,
+   "title": "THE COLD ROOM: A COMPRESSOR AND A HEAVY DOOR",
+   "what": "a real spin cycle slowed far down into a compressor's hum, a real wooden door knocked slow into a freezer door's heavy seal, and the hum again (THE COLD's room, BOSSES FOUR 12/6)",
+   "room": null,
+   "wet": 0.0,
+   "layers": [
+    {
+     "stem": "5-207811-A-35",
+     "win": [
+      0.5,
+      3.6
+     ],
+     "speed": 0.35,
+     "db": 0.0,
+     "at": 0.0
+    },
+    {
+     "stem": "1-103999-A-30",
+     "win": [
+      0.0,
+      1.7
+     ],
+     "speed": 0.6,
+     "db": -3,
+     "at": 1.4
+    }
+   ]
+  },
   "building": {
    "file": "slices/vote/his_place_heard/building.mp3",
    "bytes": 21386,

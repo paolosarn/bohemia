@@ -85,6 +85,22 @@
     "say": "Beat the man at the vat hall and we grow our own.",
     "why": "BOSSES THREE 12/5 (rule 497(b), the ladder's 22nd: 'culture protein at volume: it feeds a city, and real meat becomes a luxury'): a steel tank of culture at your place gives four times the garden bed a day, worked three times its food, the most food of any build; the price a roll of tape over the fields', a tank and its plumbing"
    },
+   "coldroom": {
+    "by": "boss",
+    "from": "THE COLD",
+    "kin": "garden",
+    "gives": {
+     "food": 2
+    },
+    "worked": {
+     "food": 2
+    },
+    "cost": {
+     "tape": 3
+    },
+    "say": "Beat the man at the ice house and we keep our own cold.",
+    "why": "BOSSES FOUR 12/6 (rule 497(b), the ladder's 23rd: 'chill meat, medicine and culture, which no granary can hold'): a cold room at your place keeps what would turn in a day (WORLD 27's cuts): twice the garden bed a day, worked twice; the price under THE VAT's, a box and a compressor"
+   },
    "solar": {
     "by": "material",
     "needs": {

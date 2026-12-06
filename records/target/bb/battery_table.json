@@ -2024,6 +2024,20 @@
    "nums": [
     "records/target/bb/boss_act_one.json#bosses[21].verb.cost"
    ]
+  },
+  {
+   "file": "records/target/bb/boss_act_one.json",
+   "path": "bosses[22].verb.tip",
+   "nums": [
+    "records/target/bb/boss_act_one.json#bosses[22].verb.cost"
+   ]
+  },
+  {
+   "file": "records/target/bb/boss_act_one.json",
+   "path": "bosses[22].verb.hand.line",
+   "nums": [
+    "records/target/bb/boss_act_one.json#bosses[22].verb.cost"
+   ]
   }
  ],
  "prose_not_shown": [
@@ -2962,6 +2976,7 @@
    "bosses[10].tooth.tax": 3,
    "bosses[12].verb.cost": 1,
    "bosses[21].verb.cost": 3,
+   "bosses[22].verb.cost": 2,
    "bosses[8].verb.item.price": 120,
    "bosses[9].verb.item.price": 13,
    "bosses[9].lair.haul": 790,
@@ -2975,7 +2990,8 @@
    "bosses[17].lair.haul": 1030,
    "bosses[19].lair.haul": 1060,
    "bosses[20].lair.haul": 1090,
-   "bosses[21].lair.haul": 1120
+   "bosses[21].lair.haul": 1120,
+   "bosses[22].lair.haul": 1150
   },
   "records/target/bb/bohemia_enemies.json": {
    "numbers.champion.value.prize_batteries[0]": 6,
@@ -3099,9 +3115,9 @@
    "paid": "1 CAR BATTERY, 2 TOOL PACKS, 7 AA"
   },
   "a_sack_of_mystery_meat": {
-   "is": 25,
-   "how": "rule 522(d): a fallen man's sack (32 kilos: his 70 kg at the beasts' meat share) at 2 a kilo, sold quietly at the Mob's stew pot (x0.35); the Church refuses it, a town with no stew pot will not take it",
-   "paid": "1 TOOL PACK, 5 AA"
+   "is": 22,
+   "how": "rule 522(d): a fallen man's sack (28 kilos: his 70 kg at the beasts' meat share) at 2 a kilo, sold quietly at the Mob's stew pot (x0.35); the Church refuses it, a town with no stew pot will not take it",
+   "paid": "1 TOOL PACK, 2 AA"
   },
   "the_top_implant": {
    "is": 4000,
@@ -3200,7 +3216,7 @@
   }
  },
  "count": {
-  "rows": 820,
+  "rows": 822,
   "files": 25,
   "copies": 160,
   "prose": 19
