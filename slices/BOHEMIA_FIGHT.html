@@ -82,6 +82,13 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);
 #round{flex:0 0 auto;padding:3px 6px;font-weight:700;font-size:11px;color:var(--paper-ink);background:var(--mat-receipt,#e2dac6) center/cover;
   transform:rotate(-2deg);box-shadow:0 2px 3px rgba(0,0,0,.5)}
 #order{flex:0 1 auto;min-width:0;display:flex;gap:4px;align-items:center;overflow:hidden;height:46px;padding:0 4px;background:var(--mat-tape) center/100% 100%}
+/* THE COMPANY'S ROUNDS ON THE BAR (FIGHT SCREEN 8, rule 521(d)): one number beside the round, a cartridge before it; LOW amber, DRY red */
+#pool{flex:0 0 auto;display:flex;align-items:center;gap:3px;padding:2px 6px 2px 4px;font-weight:700;font-size:11px;color:var(--paper-ink);background:var(--mat-receipt,#e2dac6) center/cover;
+  transform:rotate(1.5deg);box-shadow:0 2px 3px rgba(0,0,0,.5);white-space:nowrap}
+#pool[hidden]{display:none}#pool img{width:7px;height:13px;image-rendering:auto}#pool i{font-style:normal;font-size:9px;letter-spacing:1px}
+#pool.low{color:#8a4b06}#pool.low i{color:#fff;background:#b8650c;padding:0 3px}#pool.dry{color:#a3200f}#pool.dry i{color:#fff;background:#a3200f;padding:0 3px}
+#pool.warn{animation:poolWarn calc(var(--beat,500ms) / 2) steps(2,jump-none) 4}
+@keyframes poolWarn{50%{filter:brightness(1.35) drop-shadow(0 0 3px #f0a040)}}
 #order canvas{flex:0 0 auto;border-radius:2px;box-shadow:0 1px 2px rgba(0,0,0,.6)}
 #order canvas.now{outline:2px solid #f0d296}
 #bauto{flex:0 0 auto;margin-left:auto;width:48px;height:44px;font:inherit;font-size:10px;font-weight:700;color:var(--paper-ink);border:0;
@@ -454,7 +461,7 @@ html[data-screen=tablet] #top,html[data-screen=computer] #top{left:50%;right:aut
 </head>
 <body>
 <canvas id="cv"></canvas>
-<div id="top"><div id="round">R1</div><div id="order"></div><div id="speedpad"><button class="sp" id="bspeed">1x</button></div><button id="bauto">AUTO</button></div>
+<div id="top"><div id="round">R1</div><div id="pool" hidden role="img"><img alt="" src="market_icons/s_rounds.png"><b></b><i></i></div><div id="order"></div><div id="speedpad"><button class="sp" id="bspeed">1x</button></div><button id="bauto">AUTO</button></div>
 <div id="say"></div>
 <div id="bot">
   <div id="row1">
@@ -7657,7 +7664,7 @@ const FIGHT = (function () {
     racial: racial, canScream: canScream, scream: scream, screamTarget: screamTarget,
     canRaise: canRaise, raise: raise, raiseTarget: raiseTarget, isMachine: isMachine, canShove: canShove, shove: shove, shoveTarget: shoveTarget, pushTile: pushTile, canNet: canNet, throwNet: throwNet, netTarget: netTarget, kiteGround: kiteGround, netCut: netCut,
     shapeOf: shapeOf, frontSwing: frontSwing, shapeTiles: shapeTiles, shapeFoes: shapeFoes, sweepSkill: sweepSkill, sweepSkills: sweepSkills, blowSkill: blowSkill, canSweep: canSweep, sweep: sweep, sweepPick: sweepPick,
-    wlineOf: wlineOf, emptyGun: emptyGun, rounds: rounds, carried: carried, dryGun: dryGun, settleRounds: settleRounds, pool: pool, roundsFull: roundsFull, dryAt: dryAt, canAct: canAct, spentWhy: spentWhy,
+    wlineOf: wlineOf, emptyGun: emptyGun, rounds: rounds, carried: carried, dryGun: dryGun, settleRounds: settleRounds, pool: pool, pooled: pooled /* FIGHT SCREEN 8: what a shot of his gun takes from the pool, for the bar's count */, roundsFull: roundsFull, dryAt: dryAt, canAct: canAct, spentWhy: spentWhy,
     wait: wait, endTurn: endTurn, aiStep: aiStep, retreat: retreat, retreatFromLine: retreatFromLine, withdraw: withdraw, endFight: endFight, allFleeing: allFleeing, band: band, bandCard: bandCard, rangeBandOf: rangeBandOf, bandAt: bandAt, shotLineOf: shotLineOf, reachUp: reachUp, wantsClose: wantsClose, worthChase: worthChase, runs: runs, freeShot: freeShot, onEdge: onEdge, sideSees: sideSees, strikeWhy: strikeWhy, strikeCost: strikeCost, onField: onField, alive: alive,
     swap: swap, canSwap: canSwap, swapCost: swapCost, swapCostOf: swapCostOf, isShield: isShield, bagSlots: bagSlots, bagFat: bagFat, jobOfWeapon: jobOfWeapon,
     namedWorn: namedWorn, champPiece: champPiece, wornPiece: wornPiece,   /* ARMORY 5: a champion's one named piece; which piece a man of theirs wore (the spoils) */
@@ -10069,6 +10076,46 @@ function shotFelt(u, t, at, B) {
   /* never more than three begin in a second: counted where the white is drawn, on the glass's own clock (tickShot, glassMayBegin) */
   L.push({ at: at, kind: kind, shots: 1, soft: soft, n0: 0 }); if (L.length > 40) L.shift();
 }
+/* THE COMPANY'S ROUNDS ON THE BAR (FIGHT SCREEN 8, VAMILY rule 521(d), ask row 931; Paolo 12/6: 'how the fuck do I have the ability to
+   shoot... Each bullet that I buy matches that I shoot... with a gun's rapid shoot, each round of shooting is one ammo'). AMMO ONE made the
+   company's rounds the only ammo (FIGHT.pool(): left, start, low at ours.gun_rounds low_at, dry). The bar shows it as ONE number beside the
+   round, going down SHOT BY SHOT: the rules spend a whole burst the moment it is pressed, so the glass counts a round of his still in the
+   air (its landing not yet played: the press at 0.45 of its beat, each round after it a quarter beat later) as not yet gone. At low_at the
+   number turns amber and says LOW, flashing twice on the beat the moment it crosses; at none it is red and says DRY (every gun slung, 478).
+   A board with no company count (a test board) shows nothing. The phone's top line reads this element (bohemia_phone.js P.man) */
+const POOL_SAYS = { low: 'LOW', dry: 'DRY', aria: '{n} rounds left in the company', lowAria: '{n} rounds left in the company: running low', dryAria: 'no rounds left: every gun is slung' };   /* draft:true */
+function poolInFlight(now) {
+  let n = 0; if (FIGHT.S.over) return 0;   /* the fight over, the count is the pool's */
+  UI.anim.forEach(function (a) {
+    if (a.k !== 'attack') return; const B = a.b || beatMs();
+    [a.e].concat(a.also || []).forEach(function (e, i) {
+      if (!e || !e.shot || (i && !(e.burst > 0))) return;   /* a round is the press or a burst's next round; a shotgun's spread or a shot gone astray is the same round */
+      const u = FIGHT.byId(e.id); if (!u || u.side !== 'you') return;
+      if (a.at !== undefined && now >= a.at + B * (0.45 + 0.25 * i)) return;   /* landed: spent on the bar too */
+      const w = [u.weapon, u.slung].concat(u.bag || []).filter(function (x) { return x && ((x.of || x).id === e.arm || x.id === e.arm); })[0];
+      n += w ? FIGHT.pooled(u, w) : 1;
+    });
+  });
+  return n;
+}
+function tickPool(now) {
+  const el = document.getElementById('pool'); if (!el) return;
+  const P = FIGHT.pool ? FIGHT.pool() : null;
+  if (!P) { if (!el.hidden) el.hidden = true; return; }
+  const G = R('ours.gun_rounds'), lo = (G && G.low_at) | 0, n = Math.min(P.start, P.left + poolInFlight(now)), low = n > 0 && n <= lo, dry = n <= 0;
+  const k = n + (low ? 'L' : '') + (dry ? 'D' : '');
+  if (el.dataset.k === k && !el.hidden) return;
+  const was = el.dataset.k == null ? null : { low: /L/.test(el.dataset.k), dry: /D/.test(el.dataset.k) };
+  el.dataset.k = k; el.hidden = false; el.dataset.left = n; el.dataset.low = low ? 1 : 0; el.dataset.dry = dry ? 1 : 0;
+  el.querySelector('b').textContent = n; el.querySelector('i').textContent = dry ? POOL_SAYS.dry : low ? POOL_SAYS.low : '';
+  el.classList.toggle('low', low); el.classList.toggle('dry', dry);
+  el.setAttribute('aria-label', wfill(dry ? POOL_SAYS.dryAria : low ? POOL_SAYS.lowAria : POOL_SAYS.aria, { n: n }));
+  if (was && ((low && !was.low) || (dry && !was.dry))) {   /* the warning: the moment it crosses, it flashes twice on the beat */
+    el.style.setProperty('--beat', beatMs() + 'ms'); el.classList.remove('warn'); void el.offsetWidth; el.classList.add('warn');
+    (UI.poolWarns = UI.poolWarns || []).push({ n: n, low: low, dry: dry, round: FIGHT.S.round });
+  }
+  (UI.poolSeen = UI.poolSeen || []).push(n); if (UI.poolSeen.length > 400) UI.poolSeen.shift();
+}
 function tickShot(now) {
   const D = DB.shot, L = UI.shots; if (UI.glass !== GLASS) UI.glass = GLASS;
   if (!D || !L || !L.length) { if (SHOT_EL && SHOT_EL._a) { SHOT_EL.style.opacity = '0'; SHOT_EL._a = 0; } return; }
@@ -10613,9 +10660,10 @@ function startAnimHeard(a) {
    numbers only, never a word on the ground (rule 46f), never who hit whom (rule 67) */
 function numTag(t, first, _c, at, then, col) {
   const el = document.getElementById('num'); if (!el) return;
-  UI.tag = { id: t.id, until: performance.now() + beatMs() * 1.8 };
+  const tok = UI.tag = { id: t.id, until: performance.now() + beatMs() * 1.8 };
   el.textContent = first; el.style.color = '#2a221a'; el.style.display = 'block'; delete el.dataset.armour; delete el.dataset.hp; delete el.dataset.head;
-  setTimeout(function () { if (then && typeof then === 'object') { hitInto(el, then); el.style.color = col; if (UI.tag && UI.tag.id === t.id) UI.tag.until = Math.max(UI.tag.until, performance.now() + beatMs() * 1.8); }   /* two numbers are read from the landing, never from the swing */ else if (then) { el.textContent = then; el.style.color = col; } else el.style.color = col; }, at);
+  setTimeout(function () { if (UI.tag !== tok) return;   /* FIGHT SCREEN 8: a newer blow has the one tag now; this landing never writes its numbers over the next man */
+    if (then && typeof then === 'object') { hitInto(el, then); el.style.color = col; if (UI.tag && UI.tag.id === t.id) UI.tag.until = Math.max(UI.tag.until, performance.now() + beatMs() * 1.8); }   /* two numbers are read from the landing, never from the swing */ else if (then) { el.textContent = then; el.style.color = col; } else el.style.color = col; }, at);
 }
 /* A HIT SAYS WHAT IT DID (FIGHT SCREEN 8, VAMILY rule 517(a), ask row 926; Paolo 12/5: 'in Battle Brothers you're not seeing like a -12
    damage done... I'm seeing -6, -12, that's not how Battle Brothers is... getting hit feels like you're getting hit by a truck'). The tag
@@ -15535,6 +15583,7 @@ function frame(now) {
   /* the board draws whatever the director threw (COMBAT [the fight is broken live]: a throw in tick skipped the draw, so a broken
      turn froze the picture too) */
   try { tick(now); } catch (e) { frameErr(e, now); }
+  try { tickPool(now); } catch (_e) {}   /* FIGHT SCREEN 8 (rule 521(d)): the company's rounds on the bar, its own try: nothing else in the frame can hold it back */
   try { draw(now); if (UI.cut) cutAfter(now); UI.tagsLaid = null; placeTurn(); placePick(); placeTag(); placeBreath(); placeWinds(); placeHeals(); placeHurts(); tickShot(now); tickWhy(now); tickVet(now); hauntTick(); teachNext(); tickCall(now); oddsTick(now); keptTick(); roundSkip(); if (++hudN % 6 === 0) hud(); }
   catch (e) { frameErr(e, now); }
 }

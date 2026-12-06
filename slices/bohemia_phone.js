@@ -451,6 +451,7 @@
     return Object.assign({ name: nm ? String(nm.textContent || '').replace(/\s*\*$/, '') : '', main: !!nm && /\*$/.test(String(nm.textContent || '')), face: g('face'),
       hp: bar('bhp'), arm: bar('barm'), fat: bar('bfat'), ap: ap ? ap.querySelectorAll('i.on').length : 0, apTurn: ap ? ap.children.length : 0,
       cls: cl && cl.style.display !== 'none' ? String(cl.textContent || '').trim() : '', round: r ? String(r.textContent || '').trim() : '',
+      pool: (function () { var pe = g('pool'); return pe && !pe.hidden && pe.dataset.left != null ? { n: +pe.dataset.left, low: pe.dataset.low === '1', dry: pe.dataset.dry === '1', warn: pe.classList.contains('warn'), aria: pe.getAttribute('aria-label') || '' } : null; })(),   /* FIGHT SCREEN 8 (rule 521(d)): the company's rounds, off the fight's bar */
       faceKey: (function () { try { return typeof UI !== 'undefined' && UI && UI.faceKey != null ? String(UI.faceKey) + '#' + (UI.faceN | 0) : null; } catch (e) { return null; } })(),   /* __NEVER_CHOPPY__: the fight's face changes only with this */
       full: nm && nm.dataset.full ? String(nm.dataset.full) : '',
       champ: champOn() }, says());
@@ -655,6 +656,13 @@
          phone's first line, on the right of the place, the way a phone's own status bar carries its clock; never in the fight (the
          round and the beat's trace are its line there, and the fight's clock does not run) */
       + '#bohphone .stat .wh{flex:0 1 auto;min-width:0}'
+      /* FIGHT SCREEN 8 (rule 521(d)): the company's rounds beside the round, a brass case drawn in CSS and the number */
+      + '#bohphone .stat .pool{flex:0 0 auto;display:inline-flex;align-items:center;gap:1.5px;margin-left:4px;font:7px/8px "BohemiaCasing",ui-sans-serif,sans-serif;letter-spacing:.4px;color:#f0e2c4;white-space:nowrap}'
+      + '#bohphone .stat .pool i{display:inline-block;width:2.5px;height:6px;border-radius:1.2px 1.2px 0 0;background:linear-gradient(#f3d27a 0 35%,#b8862e 35% 100%);box-shadow:0 .5px 0 #000}'
+      + '#bohphone .stat .pool em{font-style:normal;font-size:5.5px;padding:0 1.5px;border-radius:1px}'
+      + '#bohphone .stat .pool.low b{color:#f6b04a}#bohphone .stat .pool.low em{background:#b8650c;color:#fff}'
+      + '#bohphone .stat .pool.dry b{color:#ff6a50}#bohphone .stat .pool.dry em{background:#a3200f;color:#fff}#bohphone .stat .pool.dry i{background:#5a3a2a}'
+      + '#bohphone .stat .pool.warn{animation:phPoolWarn .25s steps(2,jump-none) 4}@keyframes phPoolWarn{50%{filter:brightness(1.6) drop-shadow(0 0 2px #f0a040)}}'
       + '#bohphone .stat .dt{flex:0 0 auto;margin-left:auto;white-space:pre;letter-spacing:.3px;color:#f4e8cc}'
       + '#bohphone .stat .dt{display:none!important}'
       /* UI SIX __THE_ROUND_READS__ (rule 504(a)(d), 506(b)): in a town the status line carries its round the way a phone's own top bar carries
@@ -2009,7 +2017,7 @@
   function manPaint(force) {
     var fw = fightWin(), F = fw && fw.BohemiaPhone && fw.BohemiaPhone.P; if (!F || !F.man) return;
     var M = F.man(), bars = [M.hp, M.arm, M.fat].map(function (b) { return b ? [b.w, b.c, b.n, b.l].join(',') : ''; });   /* b.l: __THE_LAST_HIT_ON_THE_CARD__ */
-    var key = [M.name, M.main, bars.join(';'), M.ap, M.apTurn, M.cls, M.round, M.full, (M.plate || []).join(','), (M.rounds || []).join('/') + (M.dry ? 'x' : '') + (M.out ? 'o' : '') + (M.carry || []).join('/'), M.faceKey, M.spent ? 's' : '', M.champ ? M.champ.id + '#' + M.champ.title : ''].join('|');   /* the rounds: __THE_ROUNDS_ON_THE_CARD__ */
+    var key = [M.name, M.main, bars.join(';'), M.ap, M.apTurn, M.cls, M.round, M.full, (M.plate || []).join(','), (M.rounds || []).join('/') + (M.dry ? 'x' : '') + (M.out ? 'o' : '') + (M.carry || []).join('/'), M.faceKey, M.spent ? 's' : '', M.champ ? M.champ.id + '#' + M.champ.title : '', M.pool ? M.pool.n + (M.pool.low ? 'L' : '') + (M.pool.dry ? 'D' : '') : ''].join('|');   /* the rounds: __THE_ROUNDS_ON_THE_CARD__; the company's: FIGHT SCREEN 8 */
     if (!force && key === H.manKey) return; H.manKey = key; var tPaint = performance.now();   /* __NEVER_CHOPPY__: what a card's repaint costs, for the frame walk */
     /* __NEVER_CHOPPY__ (FIGHT SCREEN THREE 11/26, VAMILY rule 480(c), measured on the slowed phone: a repaint cost 10 to 12 ms, nearly a whole frame,
        because every change, one bar's, repainted ALL of it: the face drawn again from the fight's canvas, the name written and measured (a layout
@@ -2017,6 +2025,15 @@
     var P = H.manSub = force || !H.manSub ? {} : H.manSub, was = function (k, v) { if (P[k] === v) return true; P[k] = v; return false; };
     var hd = H.el.querySelector('.fh'), wh = H.el.querySelector('.stat .wh');
     if (!was('wh', M.round || '')) wh.textContent = M.round || '';
+    /* THE COMPANY'S ROUNDS (FIGHT SCREEN 8, rule 521(d)): beside the round on the phone's top line, the fight bar's own count: a brass case and
+       the number, LOW amber, DRY red, flashing as the bar does when it crosses */
+    var pl = H.el.querySelector('.stat .pool'); if (!pl) { pl = document.createElement('span'); pl.className = 'pool'; pl.setAttribute('role', 'img'); pl.innerHTML = '<i></i><b></b><em></em>'; wh.parentNode.insertBefore(pl, wh.nextSibling); }
+    var PM = M.pool;
+    if (!was('pool', PM ? [PM.n, PM.low, PM.dry].join('|') : '')) {
+      pl.style.display = PM ? '' : 'none'; pl.classList.toggle('low', !!(PM && PM.low)); pl.classList.toggle('dry', !!(PM && PM.dry));
+      if (PM) { pl.querySelector('b').textContent = PM.n; pl.querySelector('em').textContent = PM.dry ? 'DRY' : PM.low ? 'LOW' : ''; pl.setAttribute('aria-label', PM.aria); pl.dataset.n = PM.n; }   /* draft:true */
+      if (PM && (PM.low || PM.dry)) { pl.classList.remove('warn'); void pl.offsetWidth; pl.classList.add('warn'); }
+    }
     if (!was('face', M.name + '|' + (M.faceKey != null ? M.faceKey : Math.random()))) faceInto(hd.querySelector('canvas'), M.face);   /* the fight draws his face again only when it changes (its faceKey) */
     if (!was('aria', M.name)) hd.querySelector('.fme').setAttribute('aria-label', ((M.name || 'his') + ' sheet').toLowerCase());   /* draft:true */
     /* __THE_HIT_LANDS_ON_THE_CARD__ (FIGHT SCREEN THREE 11/27, VAMILY rule 482: 'hits and misses that land harder'; THE PUNCH on the board is

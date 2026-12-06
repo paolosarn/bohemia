@@ -10774,6 +10774,13 @@ GATES = [
      "R asks once, R again ends the round (K4); Enter ends the turn (K5). On a phone upright: END TURN, WAIT and END ROUND on the phone, "
      "each on top where drawn (P1); a finger on END ROUND asks once, again ends the round (P2); WAIT (P3) and END TURN (P4) by a finger. "
      "Planted: Tab unbound, the round never asked, the phone without END ROUND: K2, K4, P1, P2 red. About 5 min", True),
+    ('THE COMPANY\'S ROUNDS ON THE BAR', ['node', 'gates/the_company_rounds_on_the_bar_gate.js'],
+     "FIGHT SCREEN 8 gate, 12/6, VAMILY rule 521(d), ask row 931 (Paolo 12/6: 'Each bullet that I buy matches that I shoot... with a gun's "
+     "rapid shoot, each round of shooting is one ammo'). The fight page with the company at 14 (upright) and 30 (laptop), four gunmen with a "
+     "box SMG's bursts on AUTO: the bar beside the round shows FIGHT.pool() (B1); every change is one round down, never up, never under the "
+     "pool, the pool's at the end (B2); LOW at ours.gun_rounds low_at, flashing once (B3); DRY red at none (B4); a test board shows nothing "
+     "(B5); the real demo on a phone: the phone's top line shows the bar's number, LOW and DRY staged on both (B6). Planted: the bar never "
+     "drawn, B1 B2 B6 red. About 3 min", True),
     ('A HIT SAYS WHAT IT DID', ['node', 'gates/a_hit_says_what_it_did_gate.js'],
      "FIGHT SCREEN 8 gate, 12/6, VAMILY rule 517(a), ask row 926 (Paolo 12/5: 'in Battle Brothers you're not seeing like a -12 damage "
      "done... I'm seeing -6, -12, that's not how Battle Brothers is'). The demo, a road fight, upright and on its side: blows laid on the "

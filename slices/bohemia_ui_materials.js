@@ -1506,6 +1506,8 @@
     + 'html body #top:not(.bmhost){display:none!important}'
     + '#bmturnrow{display:flex;align-items:center;gap:6px;height:44px;margin:-4px 0 8px;flex:0 0 auto}'
     + 'html body #bmturnrow #round{transform:none;box-shadow:0 1px 0 #000;font-family:"BohemiaCasing",ui-sans-serif,sans-serif;font-weight:normal;letter-spacing:.8px;font-size:12px;padding:0 9px;height:44px;line-height:44px;box-sizing:border-box;background:#e2dac6 var(--bm-receipt) center/100% 100%}'
+    + 'html body #bmturnrow #pool{transform:none;box-shadow:0 1px 0 #000;font-family:"BohemiaCasing",ui-sans-serif,sans-serif;font-weight:normal;letter-spacing:.8px;font-size:12px;padding:0 8px 0 7px;height:44px;box-sizing:border-box;gap:4px;background:#e2dac6 var(--bm-receipt) center/100% 100%}'
+    + 'html body #bmturnrow #pool img{width:9px;height:17px}html body #bmturnrow #pool i{font-size:9px;line-height:13px}'   /* FIGHT SCREEN 8: the company's rounds, the round's own receipt */
     + 'html body #bmturnrow #order{flex:1 1 auto;height:44px;padding:0 4px;background:transparent}'
     + 'html body #bmturnrow #order canvas{width:36px!important;height:36px!important;border-radius:0;box-shadow:0 0 0 1px #0d0a07}'
     /* AUTO keeps the fight's own tag (paper with a hard one-pixel edge, its printed mark, read from the left); it only stands straight */
@@ -1525,7 +1527,7 @@
     if (document.getElementById('bmturnrow')) return true;
     rootVars(); style('bm-fight-notop', FIGHT_NOTOP_CSS);
     var row = document.createElement('div'); row.id = 'bmturnrow';
-    ['round', 'order', 'bauto'].forEach(function (id) { var e = document.getElementById(id); if (e) row.appendChild(e); });
+    ['round', 'pool', 'order', 'bauto'].forEach(function (id) { var e = document.getElementById(id); if (e) row.appendChild(e); });   /* pool: the company's rounds beside the round (FIGHT SCREEN 8, rule 521(d)) */
     bot.insertBefore(row, bot.firstChild);
     try { window.dispatchEvent(new Event('resize')); } catch (_e) {}
     return true;
@@ -2375,7 +2377,7 @@
   var KIT_RULES = [
     /* THE FIGHT: the bar is board, what you press is tin, the skills sit in pockets, what it says is printed */
     ['board', 0.75, ['#bot'], 'background-color:#2a2016!important'],
-    ['tin', 0.75, ['#bend', '#bwait', '#bauto', '#round', '#bmturnrow #round'], KIT_SHADOW + KIT_INK],
+    ['tin', 0.75, ['#bend', '#bwait', '#bauto', '#round', '#bmturnrow #round', '#bmturnrow #pool'], KIT_SHADOW + KIT_INK],   /* #pool: the company's rounds, the round's own tin (FIGHT SCREEN 8) */
     ['tin_amber', 0.75, ['#bauto.on'], KIT_SHADOW + KIT_INK + 'outline:0!important'],
     ['well', 1, ['#bot .sq:not(.big)'], ''],
     ['tray', 1, ['#order'], ''],

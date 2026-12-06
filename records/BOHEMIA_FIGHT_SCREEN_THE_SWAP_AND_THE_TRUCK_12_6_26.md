@@ -105,7 +105,43 @@ GATE: THE HIT SHAKES THE GLASS 12/0 (S8 his phone shakes as big to his eye: a to
 light_px times it, the laptop on its short side; S9 the switch by his finger in a real fight; planted S8, the phone's floor taken off,
 red); S1 to S7 as FIGHT SCREEN 7 built them, S3's cap now the page's own shakeScale.
 
+## 4. THE COMPANY'S ROUNDS ON THE BAR (BUILD 12/6zb; rule 521(d), ask row 931)
+HIS WORDS (12/6): 'how the fuck do I have the ability to shoot, why are my people shooting when I have no ammo... Each bullet that I buy
+matches that I shoot... with a gun's rapid shoot, each round of shooting is one ammo.'
+
+MEASURED BEFORE (BUILD 12/6r): AMMO ONE's BUILD 12/6f made the company's rounds the only ammo (FIGHT.pool(): left, start, low at
+ours.gun_rounds low_at 12, dry) and nothing on the fight's bar or the phone showed the count; the man's card showed his own gun's share.
+
+BUILT (slices/BOHEMIA_FIGHT.html, the bar's own section beside tickShot; nothing in AMMO ONE's block but one word on the export line,
+'pooled', the way AMMO ONE exported 'pool'):
+- #pool beside the round on the fight's bar: a cartridge (market_icons/s_rounds.png, the crew screen's AMMO picture) and ONE number;
+- SHOT BY SHOT: the rules spend a whole burst the moment it is pressed, so tickPool (every frame, writing only on a change) shows the pool
+  plus his rounds still in the air: an attack of his whose landing has not played yet (the press at 0.45 of its beat, each burst round a
+  quarter beat after it), its cost FIGHT.pooled (a rocket its own price). A shotgun's spread and a shot gone astray are the same round,
+  not more. The fight over, the number is the pool's;
+- THE WARNING: at low_at (12) amber with LOW, flashing twice on the beat the moment it crosses; at none red with DRY (every gun slung, 478);
+- a board with no company count (a test board) shows nothing;
+- THE LOOK LAYER (slices/bohemia_ui_materials.js fightNoTop, UI's): it moves the round, the order and AUTO into the bottom bar's turn row
+  and hides the top strip, so the count rides with them ('pool' in that list) on the round's own tin;
+- THE PHONE (slices/bohemia_phone.js): P.man reads the bar's #pool; the phone's top line shows a brass case and the number, LOW and DRY the
+  same, in the card's repaint key.
+
+MEASURED AFTER (tools/bohemia_fight_screen_the_pool.js): the company at 14, four gunmen (a pistol, a lever rifle, a box SMG, a pump
+shotgun) on AUTO: 14 changes, 13 12 11 ... 1 0, each one round, never up, three bursts among them; LOW flashed at 12, DRY at 0; 14 of 14
+fired. At 30 on a laptop: 20 changes to 10, the pool's 10 at the end. The demo's road fight: the pool 80, the bar 80, the phone 80; staged
+to 11: '11 LOW' on both; to 0: '0 DRY' on both.
+
+TWO MORE FOUND ON THE MERGED TREE (after COMBAT ELEVEN's 12/6t): (1) ONE TAG, TWO BLOWS: the hit tag is one element; when two blows
+overlapped, the first blow's landing (its timer) wrote its numbers into the tag the second blow had already taken, over the second man
+(A HIT SAYS WHAT IT DID's H4 saw one '-22 -19' that was no blow at that man). numTag now gives each tag a token and a landing writes only if
+its tag is still the newest. (2) The bar's count ran inside the frame's one long try, behind the board's own draws; it has its own try at
+the frame's start now, so nothing else in the frame can hold it back.
+GATE: THE COMPANY'S ROUNDS ON THE BAR (gates/the_company_rounds_on_the_bar_gate.js, registered, ~3 min) 8/0: B1 the bar shows the pool,
+B2 shot by shot, B3 the warning, B4 dry, B5 a test board shows nothing, B6 the phone says it too; errors; planted (POOL_PLANT: the bar never
+drawn) B1 B2 B6 red.
+
 ## PROOF
+On 12/6zb: THE COMPANY'S ROUNDS ON THE BAR 8/0.
 On 12/6r: THE HIT SHAKES THE GLASS 12/0, THE FIGHT'S KEYS AND THE PHONE'S THREE 12/0.
 Pre-push on 12/6g: THE SWAP SAYS SWAP 11/0, VOTE TAB 66/0, DEMO BUILD 25/0, PAGES PUBLISH 31/0, F527 16/0, THE BAG AND THE MAN 22/0, THE
 MAN'S CARD ON THE PHONE 18/0 in the part that ran. On 12/6n: A HIT SAYS WHAT IT DID 10/0, VOTE TAB 66/0, DEMO BUILD 25/0, THE FIGHT'S
