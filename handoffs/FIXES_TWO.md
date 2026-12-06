@@ -18,10 +18,11 @@ HALL READS WHOLE, 68f89c3c9, pushed; pages to be read by the next round). Record
   ends); JOBS 905 (the board does not open for THE CARD READS CLEAN; no job naming a real place on the phone); CAMP 906 (HEAL not warm);
   BESTIARY 907 (the lairs' ladder 11, not 15); ARMORY with UI 908 (the smith's strip cuts a long weapon name).
 (3) THE CRASH CHECK, TWO FIGHTS AND TEN TOWNS: three runs alone, three green (14/0; the most 517, 543, 555 MB of 768).
-NEXT, IN THIS ORDER: (a) the pages run for 68f89c3c9 / 411ea6eff (pages.yml SUCCESS, merge-base contains); (b) the 16 CAN LIFT (FIXES
-  EIGHT's record s4): each alone, strike the green ones from gates/BOHEMIA_QUARANTINE.txt and lower gates/BOHEMIA_RED_DEBT_RATCHET.json with
-  the front page's line; (c) SCROLLING IS ILLEGAL (FILED row 669) on its own clock; (d) the 44 OVER THE WINDOW are their owners' to split.
-  Never send_later or anything that waits on a tap.
+DONE AFTER: the pages run for b98d6d13d SUCCESS and it contains 68f89c3c9 (the hall fix is live); the 16 CAN LIFT all green alone and
+  struck, THE RED DEBT 378/301 -> 362/294 (e51f8ec52, record s6).
+NEXT, IN THIS ORDER: (a) the 25 reds written to their lanes (rows 885 to 891, 903 to 908): when a lane says one is fixed, run it alone and
+  close its row; (b) SCROLLING IS ILLEGAL (FILED row 669) on its own clock; (c) the 44 OVER THE WINDOW are their owners' to split; (d) a
+  fresh full walk when PLUMBER posts the next suite line. Never send_later or anything that waits on a tap.
 [bb Battle Brothers' towns differ in what they hold: a village may have no weaponsmith, and the armourer still mends]
 [analog horror: a thumb on a smith who is not there, and the town says nothing at all]
 
