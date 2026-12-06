@@ -160,7 +160,7 @@ const ROADS = {
 {
   const CW = T('slices/BOHEMIA_CITY_WORLD.html'), JK = T('slices/bohemia_job_kinds.js'), AL = T('slices/BOHEMIA_ALPHA_0_9.html'), DM = T('slices/BOHEMIA_DEMO.html');
   const iE = CW.indexOf('src="../engine/bohemia_quest_lines.js"'), iM = CW.indexOf('src="bohemia_quest_lines_map.js"'), iR = CW.indexOf('src="bohemia_road_events.js"'), iG = CW.indexOf('src="../engine/bohemia_grinder.js"');
-  const forget = s => /'bohemia\.questlines\.v1'\]\.forEach\(function\(k\)\{ try\{ localStorage\.removeItem\(k\)/.test(s);
+  const forget = s => /\[[^\]]*'bohemia\.questlines\.v1'[^\]]*\]\.forEach\(function\(k\)\{ try\{ localStorage\.removeItem\(k\)/.test(s);   /* anywhere in NEW GAME's list (other lanes append after it) */
   ok('Q6 THE FILES: the map loads the rules then the map\'s side, after the road and the grinder; the jobs map rings the lines\' towns; the dead come home when a line wants them; NEW GAME forgets the lines (alpha and demo)',
     iE > 0 && iM > iE && iR > 0 && iR < iE && iG > 0 && iG < iE && /BohemiaQuestLinesMap\.places\(\)\.forEach/.test(JK) && /grindStands\(\) \|\| \(window\.BohemiaQuestLinesMap && BohemiaQuestLinesMap\.wants\('dead'\)\)/.test(CW) && forget(AL) && forget(DM),
     [iE, iM, iR, iG, forget(AL), forget(DM)].join(' '));

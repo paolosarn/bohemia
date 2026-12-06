@@ -29,6 +29,13 @@
   rolls 0 to 7), so their cards had a black square for a face. Doris and Ines now wear rolled faces that exist; Nadia and Leon wear the
   debtor's own gang's faces; the gate's new Q2b fails any face id that would not draw, for every town a cast can name.
 
+- FIXED FROM BUILD 12/6k, FOUND BY THIS BUILD'S OWN GATE: a line's people came up only after the town's 'arrive' message, and the town
+  sends it only on the first walk-in of a day (its own arrival line). Walk out with LEAVE and back in the same day carrying the dead, and
+  Wendell never came up. And when the game moved him to another town without his LEAVE, a card of a line could stand over the new town
+  (the gate caught Wendell's card over the Reds' counting house). THE CAUSE: the visit hung on the town's messages. NOW a visit follows
+  the open town itself (the map's LOOP.open: a new open is a new visit); if the town is saying its arrival line the people wait for it to
+  finish, if it says nothing they wait 2.5 s; a card of ours from another town is closed. THE QUEST LINES Q9d plants the move and holds it.
+
 ## 4. TWELVE HANDS, BEAT BY BEAT
 THE CREDITOR'S LEADER at THE COUNTING HOUSE (in the demo: KAI DORSEY, THE CHAIRMAN of the Reds): 'The Blues ran their water pumps on our
 batteries the whole famine winter. With the interest, they owe us more than they'll ever have. So they pay in hands. Twelve of them, a
