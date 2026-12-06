@@ -88,8 +88,11 @@
     /* what the music should be now: the tape's song, home's, the part of town's, or null for the open road */
     T.want = function () {
       if (T.tape) return T.tape;
-      if ((T.home || T.camp) && T.origin && ORIGIN_SONG[T.origin]) return ORIGIN_SONG[T.origin];
-      return T.faction;
+      /* rule 570(d) (Paolo 12/6 killed HANDS THAT STILL BUILD, the VOLUNTEERS' only song): a part of town or a home with no song
+         of its own asks for nothing, so the open road's set plays and nothing re-arms a switch it can never make */
+      var has = function (c) { try { return !!(c && T.songsOf(c).length); } catch (e) { return false; } };
+      if ((T.home || T.camp) && T.origin && has(ORIGIN_SONG[T.origin])) return ORIGIN_SONG[T.origin];
+      return has(T.faction) ? T.faction : null;
     };
     T.now = function () { try { var M = G('MUS'); return factionOfSong(M.cur, M.curSlot || 1); } catch (e) { return null; } };
     function matches() { var w = T.want(); if (w && String(w).indexOf('SONG:') === 0) { try { var M0 = G('MUS'); return (M0.curSlot || 1) === 1 && nameOf(M0.cur) === String(w).slice(5); } catch (e) { return false; } }

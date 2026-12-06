@@ -18826,7 +18826,6 @@ const MLOOPS=[
  {n:'BROKEN WINDOW ANTHEM',acc:'#c026a0',root:61,scale:[0,3,5,6,10],wave:'square',kick:[0,4,7,11,14],bass:[0,3,6,10,12],hat:[0,2,4,6,8,10,12,14],inst:{b:'growl',l:'shatterspark'},am:'ashchoir',kit:{k:'punchk',h:'sizzle'},mel:'drive16',swing:0.3,feel:'normal',klay:'bassrise',ff:true,bt:20},
  {n:'PARADE OF LOST BALLOONS',acc:'#e85aa0',root:57,scale:[0,2,4,7,9],wave:'triangle',kick:[0,6,10,13],bass:[0,4,7,10,14],hat:[2,6,10,14],inst:{b:'pwm',l:'confettipop'},am:'farbell',kit:{k:'punchk',h:'shakerh'},mel:'seed8',swing:0,feel:'normal',klay:'melody',ff:true,bt:20},
  {n:'WHAT THE APPRENTICE BUILDS',acc:'#d07a2a',root:53,scale:[0,3,5,7,10],wave:'sawtooth',kick:[0,4,8,13],bass:[0,5,8,13],hat:[2,6,10,14],inst:{b:'acid',l:'weldflash'},am:'coldpiano',kit:{k:'knock',h:'shakerh'},mel:'call',swing:0.2,feel:'normal',klay:'stabs',ff:true,bt:20},
- {n:'HANDS THAT STILL BUILD',acc:'#5aae6a',root:70,scale:[0,2,4,5,7,9],wave:'sine',kick:[0,4,8],bass:[0,4,7,12],hat:[6,10,14],inst:{b:'pwm',l:'kindlingchime'},am:'ashchoir',kit:{k:'punchk',h:'tight'},mel:'longs',swing:0,feel:'normal',klay:'drive',ff:true,bt:20},
  {n:'A NAME NOT YET CHOSEN',acc:'#6a5d46',root:55,scale:[0,3,7,10],wave:'triangle',kick:[0,4,8,13],bass:[0,6,8,14],hat:[2,6,10,14],inst:{b:'osc',l:'blankslate'},am:'nightpad',kit:{k:'punchk',h:'tight'},mel:'seed8',swing:0,feel:'normal',klay:'drive',ff:true,bt:20},
  {n:'NOBODY CASHES OUT',acc:'#8a6a4a',root:50,scale:[0,2,3,6,7,9],wave:'sawtooth',kick:[0,6,8,14],bass:[0,3,8,11],hat:[2,6,10,14],inst:{b:'abyssbass',l:'lastrites'},am:'nightpad',kit:{k:'knock',h:'tight'},mel:'call',swing:0.2,feel:'normal',klay:'stabs',ff:true,bt:21},
  {n:'TITHE FOR THE EMPTY PEWS',acc:'#9a8ab0',root:38,scale:[0,3,5,8,11],wave:'sine',kick:[0,4,8,12],bass:[0,8],hat:[4,12],inst:{b:'choirbass',l:'tithebell'},am:'ashchoir',kit:{k:'boom',h:'ride'},mel:'hymn',swing:0,feel:'half',klay:'melody',ff:true,bt:21},
@@ -18888,7 +18887,7 @@ const CAT_DEFAULTS={
  'DELTA BLUES#1':['NETWORK'],
  'FLUORESCENT DAWN#1':['CHURCH'],
  'GHOST IN THE GRID#1':['OVERWORLD NIGHT'],
- 'HANDS THAT STILL BUILD#1':['VOLUNTEERS'],
+ 
  'HIGHWAY 15 SOUTH#1':['CARAVANS'],
  'MENU — DEAD VALLEY DAWN#1':['MENU','OVERWORLD DUSK/DAWN'],
  'MENU — EMBER VIGIL#1':['MENU'],
@@ -24244,8 +24243,11 @@ drawLogoBig();requestAnimationFrame(loop);
     /* what the music should be now: the tape's song, home's, the part of town's, or null for the open road */
     T.want = function () {
       if (T.tape) return T.tape;
-      if ((T.home || T.camp) && T.origin && ORIGIN_SONG[T.origin]) return ORIGIN_SONG[T.origin];
-      return T.faction;
+      /* rule 570(d) (Paolo 12/6 killed HANDS THAT STILL BUILD, the VOLUNTEERS' only song): a part of town or a home with no song
+         of its own asks for nothing, so the open road's set plays and nothing re-arms a switch it can never make */
+      var has = function (c) { try { return !!(c && T.songsOf(c).length); } catch (e) { return false; } };
+      if ((T.home || T.camp) && T.origin && has(ORIGIN_SONG[T.origin])) return ORIGIN_SONG[T.origin];
+      return has(T.faction) ? T.faction : null;
     };
     T.now = function () { try { var M = G('MUS'); return factionOfSong(M.cur, M.curSlot || 1); } catch (e) { return null; } };
     function matches() { var w = T.want(); if (w && String(w).indexOf('SONG:') === 0) { try { var M0 = G('MUS'); return (M0.curSlot || 1) === 1 && nameOf(M0.cur) === String(w).slice(5); } catch (e) { return false; } }

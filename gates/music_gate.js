@@ -121,7 +121,7 @@ const ruled=new Set(cdm?[...cdm[1].matchAll(/'([^']+?)#\d+'\s*:/g)].map(m=>m[1])
    from now on fails, so the hole cannot reopen while nobody is looking. */
 const BATCH20_UNRULED=['THE FORECLOSURE NOTICE','THE COUNTING ROOM',
   'THE BOSS TAKES HIS CUT','THE LAST GOOD CHECK','BROKEN WINDOW ANTHEM',
-  'PARADE OF LOST BALLOONS','WHAT THE APPRENTICE BUILDS','HANDS THAT STILL BUILD',
+  'PARADE OF LOST BALLOONS','WHAT THE APPRENTICE BUILDS',
   'A NAME NOT YET CHOSEN'];
 const unbadged=songs.map(s=>s.n).filter(n=>!newNames.includes(n)&&!ruled.has(n));
 const fresh_hidden=unbadged.filter(n=>!BATCH20_UNRULED.includes(n));
