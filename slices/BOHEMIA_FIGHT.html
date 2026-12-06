@@ -5036,7 +5036,7 @@ const FIGHT = (function () {
   /* WHY A STRIKE IS REFUSED, the real reason (EYES [eyes: the reason is AP], 10/24: a pistol man three tiles off with 3 AP was told
      'out of reach' when the shot cost more AP than he had): the same tests canStrike makes, in the order a player reads them */
   /* what his own blow or shot costs from where he stands, his weapon as it is (no target): the walk's line says if a walk leaves too little */
-  function strikeCost(a) { const s = strikeSkill(a.weapon); return { ap: skillAP(a.weapon, s, a), shot: isRanged(a.weapon) }; }
+  function strikeCost(a, sweepName) { const s = sweepName ? sweepSkill(a.weapon, sweepName) || strikeSkill(a.weapon) : strikeSkill(a.weapon); return { ap: skillAP(a.weapon, s, a), shot: isRanged(a.weapon), fat: s ? skillFat(a, s) : 0 }; }   /* fat: the wind this blow takes, a sweep's when named (FIGHT SCREEN 9: his wind bar lights it before the swing) */
   function strikeWhy(a, t) {
     if (!onField(a) || !onField(t) || a.side === t.side || a.morale === 'Fleeing') return { why: 'cannot' };
     if (climbedNow(a)) return { why: 'climbed' };   /* rule 328: CLIMBED THIS TURN */
@@ -10808,7 +10808,11 @@ function tagsLaid() {
   return L;
 }
 function tagOver(el, v, gap, k) {
-  const X = sx((dx(v) + .5) * UI.tw), feet = sy((dy(v) + .9) * UI.th), top = feet - manH(), w = el.offsetWidth, h = el.offsetHeight;
+  /* FIGHT SCREEN 9: a tag stands over his BARS when they are drawn (their rim's top, his roof's rise in it), never on them: his name tag
+     hid his armour, and with his wind under his health it hid two of his three bars (measured on the staged board, 12/6) */
+  const now = performance.now(), X = sx((dx(v) + .5) * UI.tw), feet = sy((dy(v) + .9) * UI.th), barTop = v._bar && now - v._bar.at < 120 ? v._bar.y - 3 : null;
+  const plate = UI.mark && FIGHT.current() === v && now - UI.mark.t < 120 ? UI.mark.y : null;   /* and over his rounds' plate, the eye's first stop (rule 124) */
+  const top = Math.min(barTop !== null ? barTop : feet - manH(), plate !== null ? plate : Infinity), w = el.offsetWidth, h = el.offsetHeight;
   const x = Math.round(Math.max(2, Math.min(innerWidth - w - 2, X - w / 2))), laid = tagsLaid();
   const step = (k || 0) * (h + 2);
   let y = top - gap - h - step, under = y < 2; if (under) y = feet + gap + step;
@@ -11989,7 +11993,7 @@ function draw(now) {
   /* his rounds over the man you control, drawn after every man so nobody standing in front covers them (rule 124) */
   if (u && crewControlled(u) && !S.deploy && !S.over && FIGHT.onField(u) && manH() > 26 && !UI.cut) {
     const Y = sy((dy(u) + .9) * UI.th) - th * riseAt(u.x, u.y);
-    roundsMark(u, sx((dx(u) + .5) * UI.tw), Math.round(Y - manH() - 9), now);
+    roundsMark(u, sx((dx(u) + .5) * UI.tw), barsTop(u, Y, manH()), now);   /* over his bars, his wind's too */
   }
   /* what a blow did, as light on the man, never as words on the ground (rule 46f): the words are in the bar */
   UI.pops = UI.pops.filter(function (p) { return now - p.t < beatMs() * 2; });
@@ -13325,6 +13329,25 @@ const NERVE_MARK = { Confident: { ink: '#a8d08a', rows: ['..#..', '.###.', '####
   Wavering: { ink: '#e0c06a', rows: ['#####', '.###.', '..#..'] },
   Breaking: { ink: '#ee8a3a', rows: ['#####', '.###.', '..#..', '#####', '.###.', '..#..'] },
   Fleeing: { ink: '#f2ead8', rim: '#c8402e', rows: ['#....', '####.', '#####', '###..', '#....', '#....'] } };
+/* THE WIND OVER HIS MEN'S HEADS (FIGHT SCREEN 9, VAMILY rule 529(d); Paolo 12/6: 'in combat I want to see people's stamina, like the bars
+   on top of their head, because stamina is super important too, for your team only'). BATTLE BROTHERS FIRST: its fatigue is a bar that
+   counts UP what a man has spent, last of its five (head armour, body armour, hitpoints, morale, fatigue: getTooltip's progressbars, read
+   in the Legends copy's player.nut, style 'fatigue-slim'), shown on the active man's HUD and on a hover, never over the men on the board
+   (recalled). OURS, his words: a third bar under his health, over every one of HIS men (never theirs: the enemy's wind stays theirs to
+   guess), the WIND LEFT, draining as he tires, so all three bars over a man read one way (full is fresh); the card keeps Battle Brothers'
+   count-up FATIGUE with its number. Blue while he can still swing; AMBER once what is left will not pay his blow (winded: the turn he
+   can only rest); the slot DARK RED when nothing is left; the part his blow will take blinks on the first tap, before the second (what
+   Battle Brothers' HUD does for the skill under the mouse). A man who never tires (the undead, the machines) wears no wind. Colours drafts */
+const WIND = { ink: '#6f9fcf', winded: '#e0a040', spent: '#4a140e' };
+/* his wind, worked out once a change (the fight's log or his fatigue moved), never every frame (rule 512): left, of, winded */
+function windOf(v) {
+  if (!v || v.side !== 'you' || v.decoy || (v.immune && v.immune.indexOf('Fatigue') >= 0)) return null;
+  const S = FIGHT.S, k = v.fat + '|' + (S.log ? S.log.length : 0) + '|' + (v.weapon && v.weapon.id);
+  if (!v._windC || v._windC.k !== k) { const of = FIGHT.fatMax(v); v._windC = of > 0 ? { k: k, of: of, left: Math.max(0, of - v.fat), winded: FIGHT.winded(v) } : { k: k, none: true }; }
+  return v._windC.none ? null : v._windC;
+}
+/* the top of a man's bars: his wind is a third bar under his health, so his bars start one bar higher (the rounds' plate sits over them) */
+function barsTop(v, Y, h) { return Math.round(Y - h - 9) - (windOf(v) ? BAR_PT + 1 : 0); }
 function coverOn(v) {
   const u = FIGHT.current(); if (!u || v.side === 'you' || !crewControlled(u) || !FIGHT.isRanged(u.weapon) || !FIGHT.onField(v) || FIGHT.S.deploy) return null;
   const key = u.id + ':' + u.x + ',' + u.y + ':' + v.id + ':' + v.x + ',' + v.y + ':' + FIGHT.S.round + ':' + FIGHT.S.idx + ':' + (u.weapon && u.weapon.id);
@@ -13563,10 +13586,11 @@ function drawMan(v, tw, th) {
      his head, as wide as the man, three points tall; his men's on a gold rim with green health, theirs on a rust rim with red;
      the one acting and the one picked a rim brighter. Nothing on the ground (rule 46f). */
   if (h > 26 && (FIGHT.onField(v) || (v.fled && v._outAt === undefined && stillRunning(v, now))) && (!UI.barsOff || FIGHT.current() === v) && !UI.cut) {   /* __YOU_SEE_THEM_RUN__: his bars ride his walk to the edge; THE KILL CAMS: never in the camera's picture */
-    const bw = Math.round(Math.max(18, h * .42)), bx = Math.round(X - bw / 2), by = Math.round(Y - h - 9);   /* on whole pixels: no soft edge */
+    const wind = windOf(v), nb = wind ? 3 : 2;   /* THE WIND OVER HIS MEN'S HEADS (FIGHT SCREEN 9): his men carry a third bar */
+    const bw = Math.round(Math.max(18, h * .42)), bx = Math.round(X - bw / 2), by = barsTop(v, Y, h);   /* on whole pixels: no soft edge */
     const lit = FIGHT.current() === v || (UI.pend && UI.pend.target === v);
-    cx.fillStyle = you ? (lit ? '#f0d296' : SIDE_RIM.you) : (lit ? '#f07a5e' : SIDE_RIM.them); cx.fillRect(bx - 2, by - 2, bw + 4, BAR_PT * 2 + 5);
-    cx.fillStyle = 'rgba(0,0,0,.82)'; cx.fillRect(bx - 1, by - 1, bw + 2, BAR_PT * 2 + 3);
+    cx.fillStyle = you ? (lit ? '#f0d296' : SIDE_RIM.you) : (lit ? '#f07a5e' : SIDE_RIM.them); cx.fillRect(bx - 2, by - 2, bw + 4, BAR_PT * nb + nb + 3);
+    cx.fillStyle = 'rgba(0,0,0,.82)'; cx.fillRect(bx - 1, by - 1, bw + 2, BAR_PT * nb + nb + 1);
     v._bar = { x: bx - 2, y: by + 1, lit: lit, at: now };   /* a point on its rim (the left side: the rounds' plate sits over the middle), for the gates */
     /* HOW HIGH HE STANDS (rule 164 item 14): one up-chevron a level, stacked left of his bars in his side's rim colour */
     const up = FIGHT.level(v.x, v.y);
@@ -13602,6 +13626,15 @@ function drawMan(v, tw, th) {
     const hs = healShown(v, now);   /* BESTIARY 5: a heal fills its bar on the beat, the part that came back lit green */
     cx.fillStyle = you ? '#8fae6a' : '#c4553f'; cx.fillRect(bx, by + BAR_PT + 1, bw * Math.max(0, (hs ? hs.hp : v.hp) / v.hpMax), BAR_PT);
     if (hs && hs.hp > hs.from) { cx.fillStyle = HEAL_GREEN; cx.fillRect(Math.round(bx + bw * hs.from / v.hpMax), by + BAR_PT + 1, Math.max(1, Math.round(bw * (hs.hp - hs.from) / v.hpMax)), BAR_PT); }
+    if (wind) {   /* his wind left, under his health: blue, amber when it will not pay his blow, the slot dark red when none is left */
+      const wy = by + (BAR_PT + 1) * 2, ww = Math.round(bw * Math.min(1, wind.left / wind.of));
+      if (ww <= 0) { cx.fillStyle = WIND.spent; cx.fillRect(bx, wy, bw, BAR_PT); }
+      else { cx.fillStyle = wind.winded ? WIND.winded : WIND.ink; cx.fillRect(bx, wy, ww, BAR_PT); }
+      /* the first tap on a man of theirs: the part of his wind the blow will take blinks on the beat, as the target's bars do */
+      const cost = UI.pend && UI.pend.target && FIGHT.current() === v && crewControlled(v) ? FIGHT.strikeCost(v, UI.pend.sweep).fat : 0, tw2 = cost > 0 ? Math.min(ww, Math.max(1, Math.round(bw * cost / wind.of))) : 0;
+      if (tw2 > 0) { cx.fillStyle = beatPh(now) < BLINK_ON ? '#f2ead8' : '#5c5040'; cx.fillRect(bx + ww - tw2, wy, tw2, BAR_PT); }
+      v._wind = { left: wind.left, of: wind.of, winded: wind.winded, w: ww, cost: tw2, x: bx, y: wy, at: now };   /* what was drawn, for the gates */
+    }
     chipOn(v, bx, by, bw, now);   /* THE PUNCH: what the blow took stays bright on his bars, then drains */
     /* WHAT THE BLOW TAKES, ON HIS BARS (one tap to see): the part of his armour and of his health one hit takes, blinking on
        the beat, before the second tap */

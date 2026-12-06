@@ -10853,6 +10853,12 @@ GATES = [
      "two of his and two of theirs at each of CONFIDENT, WAVERING, BREAKING, FLEEING, the rest STEADY: every man drawn with his bars wears "
      "his own state's mark right of them, a STEADY man none, upright and on a laptop (N1); 40 s on AUTO, every man every frame (N2). "
      "Planted: the mark never drawn, N1 red. About 2 min", True),
+    ('THE WIND OVER HIS MEN\'S HEADS', ['node', 'gates/the_wind_over_his_men_gate.js'],
+     "FIGHT SCREEN 9 gate, 12/6, VAMILY rule 529(d) (Paolo 12/6: 'in combat I want to see people's stamina, like the bars on top of their "
+     "head... for your team only'). The fight page, his six at fresh, half, winded, spent: every man of his wears a third bar, his wind left, "
+     "blue, amber when it will not pay his blow, a dark red slot when none is left, read off the glass; no man of theirs (W1); the first tap "
+     "lights the blow's price on it (W2); the rounds' plate and his name tag over his bars, never on them (W3); 40 s on AUTO every frame (W4); "
+     "windOf under 1 us cached (W5, rule 512). Planted: the wind never drawn, W1 red. About 2 min", True),
     ('THE COMPANY\'S ROUNDS ON THE BAR', ['node', 'gates/the_company_rounds_on_the_bar_gate.js'],
      "FIGHT SCREEN 8 gate, 12/6, VAMILY rule 521(d), ask row 931 (Paolo 12/6: 'Each bullet that I buy matches that I shoot... with a gun's "
      "rapid shoot, each round of shooting is one ammo'). The fight page with the company at 14 (upright) and 30 (laptop), four gunmen with a "
