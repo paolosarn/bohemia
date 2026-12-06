@@ -631,9 +631,9 @@
    "file": "records/target/bb/hounds.json",
    "paths": [
     "shops.value.kennel.P",
-    "shops.value.market.P"
+    "shops.bb_market.P"
    ],
-   "what": "Battle Brothers' kennel sells its war dog at three quarters of its worth, a market with a watch beside it at the whole (fillStash 0.75 and 1.0, ARMORY 4's read of the scripts); the town's own price goes on top (ECONOMY NINE 12/6)",
+   "what": "Battle Brothers' kennel sells its war dog at three quarters of its worth, a market with a watch beside it at the whole (fillStash 0.75 and 1.0, ARMORY 4's read of the scripts); the town's own price goes on top (ECONOMY NINE 12/6). ECONOMY ELEVEN 12/6 (rule 550): ours sells a dog only at the kennel; the market's 1.0 is kept as bb_market, a source, never rolled",
    "unit": "ratio",
    "owner": "ECONOMY"
   },
@@ -900,7 +900,7 @@
    "file": "records/target/BOHEMIA_QUEST_LINES.json",
    "paths": [
     "lines[*].numbers.kind_times.value",
-        "lines[*].numbers.sal_bounty.value",
+    "lines[*].numbers.sal_bounty.value",
     "lines[*].numbers.courier.value",
     "lines[*].beats.*.options[*].if.bats"
    ],
@@ -2748,6 +2748,20 @@
    "board_people.rows[id=jb-hunt-bear].pay": 80,
    "board_people.rows[id=jb-hunt-sloth].pay": 80,
    "board_people.rows[id=jb-hunt-two-bears].pay": 169,
+   "board_people.rows[id=jb-hunt-cheetah].pay": 61,
+   "board_people.rows[id=jb-hunt-camel].pay": 61,
+   "board_people.rows[id=jb-hunt-jaguar].pay": 61,
+   "board_people.rows[id=jb-hunt-longhorn].pay": 61,
+   "board_people.rows[id=jb-hunt-sabre].pay": 61,
+   "board_people.rows[id=jb-hunt-bison].pay": 117,
+   "board_people.rows[id=jb-hunt-bulls].pay": 117,
+   "board_people.rows[id=jb-hunt-hogs].pay": 65,
+   "board_people.rows[id=jb-hunt-goats].pay": 65,
+   "board_people.rows[id=jb-hunt-horses].pay": 65,
+   "board_people.rows[id=jb-hunt-stilts].pay": 65,
+   "board_people.rows[id=jb-hunt-llamas].pay": 65,
+   "board_people.rows[id=jb-hunt-shrub-oxen].pay": 117,
+   "board_people.rows[id=jb-hunt-teratorns].pay": 65,
    "board_people.rows[id=jb-watch-clinic].pay": 88,
    "board_people.rows[id=jb-watch-tunnel].pay": 142,
    "board_people.rows[id=jb-watch-depot].pay": 197,
@@ -2823,8 +2837,22 @@
    "pays.jb-hold-pumps.pay": 43,
    "pays.jb-hold-substation.pay": 251,
    "pays.jb-hunt-bear.pay": 80,
+   "pays.jb-hunt-bison.pay": 117,
+   "pays.jb-hunt-bulls.pay": 117,
+   "pays.jb-hunt-camel.pay": 61,
+   "pays.jb-hunt-cheetah.pay": 61,
    "pays.jb-hunt-coyotes.pay": 65,
+   "pays.jb-hunt-goats.pay": 65,
+   "pays.jb-hunt-hogs.pay": 65,
+   "pays.jb-hunt-horses.pay": 65,
+   "pays.jb-hunt-jaguar.pay": 61,
+   "pays.jb-hunt-llamas.pay": 65,
+   "pays.jb-hunt-longhorn.pay": 61,
+   "pays.jb-hunt-sabre.pay": 61,
+   "pays.jb-hunt-shrub-oxen.pay": 117,
    "pays.jb-hunt-sloth.pay": 80,
+   "pays.jb-hunt-stilts.pay": 65,
+   "pays.jb-hunt-teratorns.pay": 65,
    "pays.jb-hunt-two-bears.pay": 169,
    "pays.jb-line-church.pay": 33,
    "pays.jb-line-network.pay": 42,
@@ -2908,7 +2936,7 @@
    "pays.qd-s15.pay": 251,
    "pays.qd-s17.pay": 20,
    "pays.qd-t02.pay": 121,
-   "pays.qd-t06.pay": 101,
+   "pays.qd-t06.pay": 103,
    "per_fight.value": 26,
    "floor_per_skull.value": 30,
    "violence.value.quiet_floor_per_skull": 10,
@@ -2958,7 +2986,7 @@
    "offers[id=qd-t02].pay": 121,
    "offers[id=qd-s15].pay": 251,
    "offers[id=qd-ar09].pay": 121,
-   "offers[id=qd-t06].pay": 101,
+   "offers[id=qd-t06].pay": 103,
    "offers[id=qd-s06].pay": 38,
    "offers[id=qd-aa09].pay": 27,
    "offers[id=qd-ar06].pay": 63,
@@ -3000,7 +3028,7 @@
   "records/target/bb/hounds.json": {
    "dogs[id=guard_dog].price.aa": 41,
    "shops.value.kennel.P": 0.75,
-   "shops.value.market.P": 1
+   "shops.bb_market.P": 1
   },
   "records/target/bb/training_hall.json": {
    "crowns_per_battery": 10
@@ -3216,9 +3244,9 @@
   }
  },
  "count": {
-  "rows": 822,
+  "rows": 849,
   "files": 25,
   "copies": 160,
-  "prose": 19
+  "prose": 21
  }
 }

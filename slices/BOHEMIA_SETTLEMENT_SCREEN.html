@@ -880,7 +880,6 @@ function restock(){
     S.ownShelf.slice().reverse().forEach(function(id){ var k = null, r = null; ['body', 'head', 'shields'].forEach(function(kk){ (BB.armor[kk] || []).forEach(function(x){ if(x.id === id){ k = kk; r = x; } }); });
       if(r && !S.stock.armourer.some(function(it){ return it.id === id; })){ var it = armourItem(k, r); it.own = true; S.stock.armourer.unshift(it); } }); } }catch(e){}
   /* CAMP FIVE (rule 499(f)(h)): the watch's dog, Battle Brothers' way (slices/bohemia_dog_stall.js), sold at THE STALL, priced below */
-  S.stock.dogs = (window.BohemiaDogStall && typeof DOG_STALL !== 'undefined') ? BohemiaDogStall.stock(DOG_STALL) : [];
   S.stock.kennel = (window.BohemiaDogStall && BohemiaDogStall.kennelStock && typeof DOG_STALL !== 'undefined') ? BohemiaDogStall.kennelStock(DOG_STALL) : [];   /* WORLD 26 (ask row 871): THE KENNEL's own dogs, Battle Brothers' kennel row */
   /* a trait moves every price on the shelves, never below one battery */
   var rp = relPrice();
@@ -1511,7 +1510,7 @@ function shopArrows(box){
      place is not read here because it slides in */
   function fits(sh){ return !over(sh) && !over(document.getElementById('sbody')); }
   function strip(){ var sh = sheet(); if (!sh) return; [].forEach.call(sh.querySelectorAll('.ui3-whole'), function(e){ e.classList.remove('ui3-whole'); }); sh.classList.remove(TIGHT);
-    [].forEach.call(sh.querySelectorAll('[data-u4hole]'), function(e){ e.removeAttribute('data-u4hole'); e.style.removeProperty('--u4r'); }); [].forEach.call(sh.querySelectorAll('.u4-empty'), function(e){ e.classList.remove('u4-empty'); }); }
+    [].forEach.call(sh.querySelectorAll('[data-u4hole]'), function(e){ e.removeAttribute('data-u4hole'); e.style.removeProperty('--u4r'); }); }
   /* ==== __THE_FULLEST_HALL_FITS__ (UI FOUR 11/17, ask row 612's last spot, rule 402 as amended 11/7 'SMALLER, NEVER PAGES', rule 441).
      MEASURED (the scrolling gate's own fullest hall: a fortress on a fair day with the recruiter in camp, ten men and three who would
      travel): at UI 9's last step the sheet still ran 119 px past the glass upright (two followers off it) and 80 px sideways (three
@@ -1536,20 +1535,20 @@ function shopArrows(box){
     /* __THE_STALL_FITS_ON_ITS_SIDE__ (UI FOUR 11/18, rules 402 as amended and 441; named in this lane's 11/17 handoffs). MEASURED, a
        fortress's stall with a trade good made there, the phone on its side: at UI 9's last step the sheet ran 37 px past its box (57
        in a town whose rows say THEY NEED IT) and the line that says how to buy stood off the glass. Five goods two across leave the
-       sixth place empty: the stall's three one-line notes (the shelf's count, the trade goods' heading, 'nothing in the stash') stand
-       in that empty place, and a row gives up its two points of air. Nothing is cut, nothing is paged, no word changes */
+       sixth place empty: the stall's one-line notes (the shelf's count, the trade goods' heading) stand in that empty place, and a
+       row gives up its two points of air. Nothing is cut, nothing is paged, no word changes (ECONOMY ELEVEN 12/6, rule 544: the third
+       note, 'nothing in the stash', went with the stall's gear list) */
     var B = Q.replace('ui4-tight', 'ui4-tight.stalling') + '.acts';
     t.textContent += '@media (orientation:landscape){' + B + '>.stline{padding-top:0!important;padding-bottom:0!important}'
       + B + '[data-u4hole]>#stallgoods{display:contents!important}' + B + '[data-u4hole] #stallgoods>.tgline{grid-column:1/-1!important}'
-      + B + '[data-u4hole]>#tapeleft,' + B + '[data-u4hole] #stallgoods>.slots,' + B + '[data-u4hole]>#stallgear.u4-empty{grid-column:2!important;grid-row:var(--u4r)!important;margin:0!important;line-height:14px!important;white-space:nowrap;overflow:visible}'
-      + B + '[data-u4hole]>#tapeleft{align-self:start}' + B + '[data-u4hole] #stallgoods>.slots{align-self:center}' + B + '[data-u4hole]>#stallgear.u4-empty{align-self:end}' + B + '[data-u4hole]>#stallgear.u4-empty>.slots{margin:0!important;line-height:14px!important}}';
+      + B + '[data-u4hole]>#tapeleft,' + B + '[data-u4hole] #stallgoods>.slots{grid-column:2!important;grid-row:var(--u4r)!important;margin:0!important;line-height:14px!important;white-space:nowrap;overflow:visible}'
+      + B + '[data-u4hole]>#tapeleft{align-self:start}' + B + '[data-u4hole] #stallgoods>.slots{align-self:center}}';
     (document.head || document.documentElement).appendChild(t); })();
   function tightStall(sh){
     var acts = sh.querySelector('#sbody .acts'); if (!acts) return false;
     if (!sh.classList.contains(TIGHT)) { sh.classList.add(TIGHT); LOG.tight = (LOG.tight | 0) + 1; }
     var n = acts.querySelectorAll(':scope > .stline').length, cols = String(getComputedStyle(acts).gridTemplateColumns || '').split(' ').filter(Boolean).length;
-    if (cols === 2 && n % 2 === 1 && innerWidth > innerHeight) { acts.dataset.u4hole = '1'; acts.style.setProperty('--u4r', String((n + 1) / 2));
-      var g = acts.querySelector(':scope > #stallgear'); if (g) g.classList.toggle('u4-empty', g.children.length === 1 && g.firstElementChild.classList.contains('slots')); }
+    if (cols === 2 && n % 2 === 1 && innerWidth > innerHeight) { acts.dataset.u4hole = '1'; acts.style.setProperty('--u4r', String((n + 1) / 2)); }
     return true;
   }
   function tight(sh){
@@ -1970,21 +1969,21 @@ function stallSheet(k, body, acts, line){
   var short = sh && STALL_WORDS && STALL_WORDS['short_' + sh.r.good];
   var said = short ? short[seedOf(S.place.name + ':' + stallWeek()) % short.length].text.replace(/\{sell\}/g, moneyWord(sh.p.p)).replace(/\{n\}/g, sh.p.needLeft) : null;   /* ECONOMY's words (draft:true): the town short of a thing says so first */
   var dl = stallDayLine();   /* the shutters first: a shut stall says so before anything else; what is gone after his own line */
-  body.appendChild(speak(k, (dl && dl.shut ? dl.text : null) || line || (dl && (!dl.valley || dl.news) && dl.text) || said || (dl && dl.text) || 'I buy and I sell. Half what I charge, more for what this town is short of. No haggling, mijo.'));   /* draft:true */
+  body.appendChild(speak(k, (dl && dl.shut ? dl.text : null) || line || (dl && (!dl.valley || dl.news) && dl.text) || said || stallGearSay() || (dl && dl.text) || 'I buy and I sell. Half what I charge, more for what this town is short of. No haggling, mijo.'));   /* draft:true */
   if(S.stallSel && !stallRowOf(S.stallSel.key)) S.stallSel = null;
   dearVisit('stall', rows, function(r){ return r.key; }, function(r){ return stallPrice(r).buy; }, function(r){ return r.units; }).forEach(function(r){ acts.appendChild(stallLine(r)); });   /* __DEAREST_FIRST__, kept for the visit */
   if(tapeOn()){ var sl = document.createElement('div'); sl.className = 'slots'; sl.id = 'tapeleft'; sl.textContent = tapeLeftText(); acts.appendChild(sl); }
   try{ acts.appendChild(tradeLines()); }catch(e){}   /* __TRADE_GOODS_CARRIED__ (rule 266(a)): the goods, made here and carried */
-  try{ if(window.BohemiaDogStall) acts.appendChild(BohemiaDogStall.lines(DOG_STALL)); }catch(e){}   /* CAMP FIVE: the watch's dog (slices/bohemia_dog_stall.js) */
-  try{ acts.appendChild(stallGearLines()); }catch(e){}   /* FINISHER 11/2 __EVERY_STALL_BUYS__ (rule 265(b)): his gear too */
+  try{ acts.appendChild(stallMeatLines()); }catch(e){}   /* ECONOMY ELEVEN (rule 544): the meat he butchered; never his gear, never a dog (rule 550) */
   var strip = document.createElement('div'); strip.className = 'shopstrip stallstrip'; strip.id = 'stallstrip'; acts.appendChild(strip); stallStripFill(strip);
   setTimeout(stallMark, 0);
 }
-/* CAMP FIVE 12/4 (rule 499(f)(h)): the watch's dog at THE STALL lives in slices/bohemia_dog_stall.js; what it borrows of this screen */
+/* CAMP FIVE 12/4 (rule 499(f)(h)): the dog for sale lives in slices/bohemia_dog_stall.js; what it borrows of this screen. ECONOMY ELEVEN
+   12/6 (rule 550): sold only at THE KENNEL, never at the stall */
 var DOG_STALL = { S: function(){ return S; }, rng: function(x){ return rng(x); }, seedOf: function(x){ return seedOf(x); }, period: function(){ return restockPeriod(); },
   priceOf: function(v){ return priceOf(v); }, crew: function(){ return shopCrew(); }, clockWords: function(){ return shopClockWords(); }, soldKey: function(){ return soldKey(); },
   money: function(n){ return moneyWord(n); }, manWord: function(m){ return manWord(m); }, finger: function(e){ return fingerAt(e); }, bats: function(){ return bats(); },
-  icon: function(it){ return tradeIcon(it); }, mark: function(){ stallMark(); }, strip: function(){ stallStripFill(); }, gearOff: function(){ STALLGEAR.sel = -1; },
+  icon: function(it){ return tradeIcon(it); },
   live: function(k, it){ return shelfLive(k, it); }, full: function(){ return S.stash.length >= BAG_SLOTS; }, stash: function(it){ S.stash.push(it); bagSave(); },
   pay: function(n, why){ P.debit(S.purse, 'electricity', n, why, S.place.name, S.day); }, cash: function(n){ P.credit(S.purse, 'electricity', n, 'gate', S.place.name, S.day); },
   wear: function(it, m, w){ return wearBought(it, m, w); }, post: function(t, d){ post(t, d); }, sfx: function(k){ sfx(k, view.night ? NIGHT_TRIM : null); },
@@ -2010,52 +2009,64 @@ var IMPLANT_CLINIC = { S: function(){ return S; }, act: function(a, b, f, o){ re
   sfx: function(k){ sfx(k, view.night ? NIGHT_TRIM : null); }, shelf: function(){ shelf(); }, openB: function(k, l){ openB(k, l); },
   load: function(){ if(HIRE.roster || HIRE.rosterFailed) return true; S.cardAgain = {k:'clinic', id:null, fn:function(){ openB('clinic'); }}; hireLoad(); return false; } };   /* the men are read with the hall's own loader */
 try{ if(window.BohemiaImplantClinic) BohemiaImplantClinic.attach(IMPLANT_CLINIC); }catch(e){}
-/* ==== __EVERY_STALL_BUYS__ (FINISHER 11/2; rule 265(b), ask line 196; Paolo 10/26: 'every stall buys everything I carry, even in a
-   stall-only town, it pays less'). MEASURED: the stall bought only the four supplies; a piece of gear in his stash sold only at a
-   town with arms, a smith or an armourer, so in a stall-only place he carried it on. NOW under the supplies the stall lists every
-   piece in his stash and takes any of it, the shops' way (one tap shows it in the strip, two taps sell, a right click sells): it
-   pays what the smith would (sellBack: its worth, its wear, what the town thinks of him), moved by the place's size the Battle
-   Brothers way (ECONOMY's size_mult: a camp 95, a town 102, a fortress 110), the fortress paying the smith's price. It never
-   refuses. Trade goods join this list the day they ride in the stash (rule 266(a), not in the game yet). ==== */
-var STALLGEAR = {i:-1, t:0, sel:-1};
-function stallGearPays(it){ return Math.max(1, sellBack(it)); }   /* sellBack carries the place's size now (rule 503) (a camp 95, a fortress 110), the town's one price for his gear at any counter */
-function stallGearList(){ return (S.stash || []).map(function(it, i){ return {it:it, i:i}; }).filter(function(x){ return x.it && x.it.id && !x.it.trade && (x.it.base || x.it.price); }); }   /* __TRADE_GOODS_CARRIED__: a good has its own line */
-function stallGearLines(){
-  var w = document.createElement('div'); w.className = 'stgear'; w.id = 'stallgear';
-  var L = dearVisit('gear', stallGearList(), function(x){ return x.it; }, function(x){ return stallGearPays(x.it); }, function(x){ return dearWorth(x.it); }), h = document.createElement('div'); h.className = 'slots';   /* __DEAREST_FIRST__, kept for the visit */
-  h.textContent = L.length ? 'YOUR GEAR: THEY TAKE ANY OF IT' + (S.place.tier === 'fortress' ? '' : ', A SMALL PLACE PAYS LESS') : 'YOUR GEAR: NOTHING IN THE STASH';   /* draft:true */
-  w.appendChild(h);
+/* THE STALL IS FOOD (ECONOMY ELEVEN 12/6/26, VAMILY rule 544, Paolo 12/6 with his screenshot: 'I don't want my gear to be able to be
+   sold at the market stall where I buy the food... it's just fucking with the UI. It's so ugly.'; amends his own 265(b), built by
+   FINISHER 11/2 as the stall's YOUR GEAR list; records/BOHEMIA_ECONOMY_ELEVEN_THE_STALL_IS_FOOD_AND_THE_DOG_IS_THE_KENNELS_12_6_26.md).
+   The stall sells and buys food, meat and trade goods only. His gear sells at the gun shop, the armourer and the smith, their bag at the
+   town's one price (sellBack, rule 503), the same number the stall paid; a town with none of them, it rides to the next. The cuts he
+   butchers (rule 522(c): any stall buys them) are the stall's own list: one line a cut, its hours in its name, the sell box red or green
+   (sellRead); a sack this town will not take (meatRefused: the Church refuses it, no stew pot here) is greyed and says why. No meat,
+   nothing drawn. Words draft:true */
+var MEATTAP = {i:-1, t:0, sel:-1};
+function stallMeatList(){ return (S.stash || []).map(function(it, i){ return {it:it, i:i}; }).filter(function(x){ return x.it && x.it.kind === 'meat'; }); }
+function stallMeatName(it){ var nm = String(it.name || 'meat'); return nm.charAt(0).toUpperCase() + nm.slice(1); }
+function stallMeatLines(){
+  var w = document.createElement('div'); w.className = 'stgear stmeat'; w.id = 'stallmeat';
+  var L = dearVisit('meat', stallMeatList(), function(x){ return x.it; }, function(x){ return sellBack(x.it); }, function(x){ return dearWorth(x.it); });   /* __DEAREST_FIRST__, kept for the visit */
+  w.hidden = !L.length; if(!L.length) return w;
+  var h = document.createElement('div'); h.className = 'slots'; h.textContent = 'YOUR MEAT: SELL IT BEFORE IT TURNS'; w.appendChild(h);   /* draft:true */
   L.forEach(function(x){
-    var it = x.it, p = stallGearPays(it), ln = document.createElement('div'); ln.className = 'act stline stgline'; ln.dataset.gear = x.i; ln.dataset.id = it.id; ln.dataset.sell = p;
-    var l = document.createElement('span'); l.className = 'stl'; var nm = String(it.name || it.id).replace(/^(a|an) /, ''); l.textContent = nm.charAt(0).toUpperCase() + nm.slice(1);
-    var wd = document.createElement('small'); var worn = it.condMax > 0 ? Math.round(100 * it.cond / it.condMax) : 100; wd.textContent = (it.kind || 'gear').toUpperCase() + (worn < 100 ? ', ' + worn + '% WHOLE' : ''); l.appendChild(wd);
-    ln.appendChild(l);
-    var b = document.createElement('button'); b.type = 'button'; b.className = 'sb sell' + (STALLGEAR.sel === x.i ? ' sel' : ''); b.dataset.side = 'sell'; b.dataset.p = p; b.dataset.k = 1;
-    var gr = sellRead(it, p);   /* __THE_SELL_SAYS_WHAT_IT_MAKES__ */
-    if(gr) sellFace(b, 'SELL', p, gr);
-    else { var cap = document.createElement('small'); cap.textContent = 'SELL'; b.appendChild(cap);
-    var pr = document.createElement('span'); pr.className = 'sp'; var bi = document.createElement('img'); bi.src = 'supply_icons/batteries.png'; bi.alt = ''; pr.appendChild(bi); pr.appendChild(document.createTextNode(String(p))); b.appendChild(pr); }
-    b.setAttribute('aria-label', 'Sell the ' + nm + ', ' + moneyWord(p) + (gr ? ', ' + sellWords(gr) : ''));
-    b.addEventListener('click', function(e){ stallGearTap(x.i, it, false, e); });
-    b.addEventListener('contextmenu', function(e){ e.preventDefault(); stallGearTap(x.i, it, true); });
+    var it = x.it, no = it.meat === 'mystery' ? meatRefused(it) : null, p = no ? 0 : sellBack(it), nm = stallMeatName(it), ln = document.createElement('div');
+    ln.className = 'act stline stgline'; ln.dataset.meat = x.i; ln.dataset.id = it.id; ln.dataset.sell = no ? '' : p; if(no) ln.dataset.no = no;
+    var l = document.createElement('span'); l.className = 'stl'; l.textContent = nm;
+    var wd = document.createElement('small'); wd.textContent = String(it.nums || 'MEAT').toUpperCase(); l.appendChild(wd); ln.appendChild(l);
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'sb sell' + (MEATTAP.sel === x.i ? ' sel' : ''); b.dataset.side = 'sell'; b.dataset.k = 1;
+    if(no){ b.disabled = true; b.classList.add('off'); var nc = document.createElement('small'); nc.textContent = no === 'refused' ? 'WON\'T TOUCH IT' : 'NO STEW POT'; b.appendChild(nc);   /* draft:true */
+      b.setAttribute('aria-label', no === 'refused' ? 'They will not touch the ' + nm : 'Nobody here buys the ' + nm); }
+    else { b.dataset.p = p; var gr = sellRead(it, p);   /* __THE_SELL_SAYS_WHAT_IT_MAKES__ */
+      if(gr) sellFace(b, 'SELL', p, gr);
+      else { var cap = document.createElement('small'); cap.textContent = 'SELL'; b.appendChild(cap);
+        var pr = document.createElement('span'); pr.className = 'sp'; var bi = document.createElement('img'); bi.src = 'supply_icons/batteries.png'; bi.alt = ''; pr.appendChild(bi); pr.appendChild(document.createTextNode(String(p))); b.appendChild(pr); }
+      b.setAttribute('aria-label', 'Sell the ' + nm + ', ' + moneyWord(p) + (gr ? ', ' + sellWords(gr) : ''));
+      b.addEventListener('click', function(e){ stallMeatTap(x.i, it, false, e); });
+      b.addEventListener('contextmenu', function(e){ e.preventDefault(); stallMeatTap(x.i, it, true); }); }
     ln.appendChild(b); w.appendChild(ln);
   });
   return w;
 }
-function stallGearTap(i, it, now1, e){
-  var now = fingerAt(e), twice = now1 || (STALLGEAR.i === i && now - STALLGEAR.t < 450);
-  STALLGEAR.i = i; STALLGEAR.t = now; S.stallSel = null;
-  if(twice && S.stash[i] === it){ STALLGEAR.i = -1; STALLGEAR.sel = -1;
-    var p = stallGearPays(it); P.credit(S.purse, 'electricity', p, 'stall:sell:' + it.id, S.place.name, S.day);
+/* one tap lights it and the strip says it, two sell it (rule 249, the stall's way) */
+function stallMeatTap(i, it, now1, e){
+  var now = fingerAt(e), twice = now1 || (MEATTAP.i === i && now - MEATTAP.t < 450), nm = stallMeatName(it);
+  MEATTAP.i = i; MEATTAP.t = now; S.stallSel = null;
+  if(twice && S.stash[i] === it){ MEATTAP.i = -1; MEATTAP.sel = -1;
+    var p = sellBack(it); P.credit(S.purse, 'electricity', p, 'stall:sell:' + it.id, S.place.name, S.day);
     S.stash.splice(i, 1); bagSave(); post('sellArms', {item:it, got:p, at:'stall'});
-    window.__STALL_GEAR_SOLD = {id:it.id, p:p, tier:S.place.tier, n:((window.__STALL_GEAR_SOLD || {}).n | 0) + 1};
-    S.stallSaid = 'Sold the ' + String(it.name || it.id).replace(/^(a|an) /, '') + '. +' + moneyWord(p) + '.';
+    window.__STALL_MEAT_SOLD = {id:it.id, meat:it.meat, p:p, tier:S.place.tier, n:((window.__STALL_MEAT_SOLD || {}).n | 0) + 1};
+    S.stallSaid = 'Sold the ' + nm.toLowerCase() + ' for ' + moneyWord(p) + '.';   /* draft:true */
     sfx('pickup', view.night ? NIGHT_TRIM : null); shelf();
-  } else { STALLGEAR.sel = i; S.stallSaid = 'Sell the ' + String(it.name || it.id).replace(/^(a|an) /, '') + ': +' + moneyWord(stallGearPays(it)) + '. Tap it twice to sell.'; }   /* draft:true */
-  var g = document.getElementById('stallgear'); if(g) g.replaceWith(stallGearLines());
-  stallMark(); stallStripFill();
+  } else { MEATTAP.sel = i; S.stallSaid = 'Sell the ' + nm.toLowerCase() + ': ' + moneyWord(sellBack(it)) + '. Tap it twice to sell.'; }   /* draft:true */
+  stallMark(); var g = document.getElementById('stallmeat'); if(g) g.replaceWith(stallMeatLines());   /* after the stall's marks, so the cut lit stays lit */
+  stallStripFill();
 }
-/* ==== end __EVERY_STALL_BUYS__ ==== */
+/* he carries gear and the stall does not buy it: the keeper says where it sells, from her own mouth (rule 544(b)); the gear shops
+   this town has (its rolled mix, a shut one not counted), else 'the next town'. STALL_WORDS gear_here / gear_none, draft:true */
+function stallGearSay(){
+  var G = (S.stash || []).some(function(it){ return it && it.id && !it.trade && it.kind !== 'meat' && (it.base || it.price); }); if(!G || !STALL_WORDS.gear_here) return null;
+  var here = ['smith','armourer','arms'].filter(function(k){ return ORDER.indexOf(k) >= 0; }).map(function(k){ var a = k === 'arms' ? armsWord(k, 'GUNS AND PLATE') : null;
+    return k === 'smith' ? 'the smith' : k === 'armourer' ? 'the armourer' : a === 'GUNS' ? 'the gun stall' : a === 'PLATE' ? 'the plate stall' : 'the guns and plate stall'; });
+  var L = here.length ? STALL_WORDS.gear_here : STALL_WORDS.gear_none, t = L[seedOf(S.place.name + ':gear:' + stallWeek()) % L.length].text;
+  return t.replace(/\{where\}/g, here.join(' or '));
+}
 /* ==== __TRADE_GOODS_CARRIED__ (ECONOMY [trade goods carried], rule 425(b), asks 196 and 197, rules 265(b) and 266(a); Paolo 10/26:
    'in battle Brothers, you can buy goods from whatever type of settlement it is... luxury goods that you can buy just to move them
    around to different parts of the city and sell them off for higher income'; 'even if there's just a stall at a settlement, I can
@@ -2165,7 +2176,7 @@ function tradeLines(){
 function tradeTap(key, side, now1, e){
   var row = tradeRowOf(key); if(!row) return;
   var id = key + ':' + side, now = fingerAt(e), twice = now1 || (TRADETAP.key === id && now - TRADETAP.t < 450);
-  TRADETAP.key = id; TRADETAP.t = now; STALLGEAR.sel = -1;
+  TRADETAP.key = id; TRADETAP.t = now; MEATTAP.sel = -1;
   if(!(S.stallSel && S.stallSel.id === id)){ S.stallSel = {id:id, key:key, side:side, at:now}; S.stallSaid = null; }
   if(twice){ TRADETAP.key = null; return tradeDo(row, side); }
   stallMark(); stallStripFill();
@@ -2202,7 +2213,7 @@ function tradeDo(row, side){
   window.__TRADE_DID = {key:row.key, good:row.id, side:side, p:x.p, back:!!x.back, have:tradeCarried(row.id).length, n:((window.__TRADE_DID || {}).n | 0) + 1};
   sfx('pickup', view.night ? NIGHT_TRIM : null); shelf(); tradeRefresh();
 }
-function tradeRefresh(){ var o = document.getElementById('stallgoods'); if(o) o.replaceWith(tradeLines()); var gr = document.getElementById('stallgear'); if(gr) gr.replaceWith(stallGearLines()); stallMark(); stallStripFill(); }
+function tradeRefresh(){ var o = document.getElementById('stallgoods'); if(o) o.replaceWith(tradeLines()); var gr = document.getElementById('stallmeat'); if(gr) gr.replaceWith(stallMeatLines()); stallMark(); stallStripFill(); }
 function tradeStripFill(st){
   var f = document.createElement('div'); f.className = 'ss-facts'; st.appendChild(f);
   if(S.stallSaid){ var sd = document.createElement('div'); sd.className = 'ss-said'; sd.textContent = S.stallSaid; f.appendChild(sd); }
@@ -2234,7 +2245,10 @@ var STALL_WORDS = {
   /* ECONOMY FOUR __THE_VALLEY_AT_THE_STALL__ (draft:true, WORDS owns them) */
   valley_caravan:[{text:'The {from} caravan got in at {at}. Shelf is full again, for now.', draft:true}, {text:'{from} trucks came through at {at}, mijo. Buy while it is here.', draft:true}],
   valley_thin:[{text:'No caravan comes up this road. What you see is what the valley left us.', draft:true}, {text:'Nobody trucks anything out here. The valley is running dry and we feel it first.', draft:true}],
-  valley_dry:[{text:'The valley is out of food, mijo. No caravan comes this way. Half a shelf, and it costs what it costs.', draft:true}, {text:'Nothing left in the valley and no trucks up this road. I put out what I have. It goes fast.', draft:true}]};
+  valley_dry:[{text:'The valley is out of food, mijo. No caravan comes this way. Half a shelf, and it costs what it costs.', draft:true}, {text:'Nothing left in the valley and no trucks up this road. I put out what I have. It goes fast.', draft:true}],
+  /* ECONOMY ELEVEN (rule 544): he carries gear, and the stall is food, meat and goods (stallGearSay; draft:true, WORDS owns them) */
+  gear_here:[{text:'Food, meat, goods. Your guns and your plate go to {where}, mijo.', draft:true}, {text:'I don\'t buy iron. Take it to {where}.', draft:true}],
+  gear_none:[{text:'Food, meat, goods. Nobody in this town buys guns or plate, mijo. Carry them to the next one.', draft:true}, {text:'I don\'t buy iron, and nobody here does. The next town, maybe.', draft:true}]};
 /* ==== end __SELL_AT_THE_STALL__ ==== */
 /* ==== __THE_SMITH_MENDS__ (RUN TWO [the smith mends], rule 277, Paolo 10/26: 'if I go to a settlement that has a smith and an armourer
    I should be able to repair my stuff with them pretty easily and quickly... the fact that that's not even an option is insane').
@@ -7495,7 +7509,7 @@ window.BohemiaSettlement = {restock:function(){ restock(); }, shut:function(){ r
   /* PLUMBER 13 12/4 (rule 507): the map, hiding this screen (loopClose), lets it go that moment, not on this screen's next tick (on a slowed
      phone the tick came after the map's own redraw: one town's 46 MB of pictures still alive 1.5 s after LEAVE) */
   letGo:function(){ if(TOWN_LET_GO || !townHidden()) return false; TOWN_LET_GO = true; townLetGo(); townHiddenArm(); return true; },   /* PLUMBER 15: and the hidden town is watched from here (townHiddenTimer) */
-  _price:function(it){ return {sell:it ? sellBack(it) : null, stall:it ? stallGearPays(it) : null, ctx:gearCtx(S.open), clock:shopClockNow(), words:shopClockWords(), file:STALLP}; },   /* ECONOMY SIX (rules 503, 504(a)): what the town charges and pays, and its clock, for the gate */
+  _price:function(it){ return {sell:it ? sellBack(it) : null, stall:it && (it.kind === 'meat' || it.trade) ? sellBack(it) : null, ctx:gearCtx(S.open), clock:shopClockNow(), words:shopClockWords(), file:STALLP}; },   /* ECONOMY SIX (rules 503, 504(a)): what the town charges and pays, and its clock, for the gate. ECONOMY ELEVEN (rule 544): the stall pays for meat and goods only, gear null */
   _valley:function(good){ var r = stallRowOf(good), p = r ? stallPrice(r) : null; return {card:stallValley(good), word:p ? p.word : null, buy:p ? p.buy : null, day:p ? p.day : null}; },   /* ECONOMY FOUR __THE_VALLEY_AT_THE_STALL__: what the valley does to this stall's line, for the gate */
   _hall:function(){ openB('hall'); return S.open === 'hall'; },
   _where:function(k){ return where(k); }, _hide:function(){ hide(); },   /* WORLD 24: a door on the glass and the sheet put away, for the gate's real finger */

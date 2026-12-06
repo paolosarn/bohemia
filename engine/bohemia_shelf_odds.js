@@ -115,19 +115,18 @@
     return 1 - none;
   }
 
-  /* THE DOG FOR SALE (CAMP FIVE 12/4, rule 499(f)(h), CAMP FOUR's NEXT (1), ARMORY 4's NEXT): Battle Brothers' two doors for a war dog,
-     read from the dog's own file (records/target/bb/hounds.json shops): a kennel (place.shops 'dogs') sells it every delivery (R 0) at
-     0.75 times; the MARKET of a place with a stone watchtower or a fortified outpost beside it (place.posts, WORLD's roll,
-     engine/bohemia_town_mix.js posts) rolls R 60 once for each such watch. A place the map did not roll (his own place, the bench)
-     has neither. Returns [{ dog: the hounds.json row, at: 'kennel' | 'market', P, post }] this delivery; rnd the shelf's seeded stream */
+  /* THE DOG FOR SALE (CAMP FIVE 12/4, rule 499(f)(h), CAMP FOUR's NEXT (1), ARMORY 4's NEXT), read from the dog's own file
+     (records/target/bb/hounds.json shops): a kennel (place.shops 'dogs') sells it every delivery (R 0) at 0.75 times. ECONOMY ELEVEN 12/6
+     (VAMILY rule 550, Paolo 12/6: 'You can only buy them when you see kennels'): THE KENNEL IS THE ONLY DOOR. Battle Brothers' second door,
+     a market with a stone watchtower beside it (R 60), is kept in the file as bb_market, a source, and never rolled. A place the map did
+     not roll (his own place, the bench) has none. Returns [{ dog: the hounds.json row, at: 'kennel', P, post: null }] this delivery;
+     rnd the shelf's seeded stream */
   function dogs(place, hounds, rnd) {
-    var S = hounds && hounds.shops && hounds.shops.value, rows = (hounds && hounds.dogs) || [], out = [];
-    if (!S || !rows.length || !place || place.mixFor !== place.name) return out;
+    var S = hounds && hounds.shops && hounds.shops.value, rows = (hounds && hounds.dogs) || [], out = [], K = S && S.kennel;
+    if (!K || !rows.length || !place || place.mixFor !== place.name || !Array.isArray(place.shops) || place.shops.indexOf(K.shop) < 0) return out;
     rows.forEach(function (d) {
       if (!d || !d.id || d.armored) return;   /* the armoured dogs are later (hounds.json armored_later) */
-      var K = S.kennel, M = S.market;
-      if (K && Array.isArray(place.shops) && place.shops.indexOf(K.shop) >= 0 && stocked(K.R, rnd())) out.push({ dog: d, at: 'kennel', P: K.P, post: null });
-      if (M && Array.isArray(place.posts)) place.posts.forEach(function (p) { if ((M.posts || []).indexOf(p) >= 0 && stocked(M.R, rnd())) out.push({ dog: d, at: 'market', P: M.P, post: p }); });
+      if (stocked(K.R, rnd())) out.push({ dog: d, at: 'kennel', P: K.P, post: null });
     });
     return out;
   }

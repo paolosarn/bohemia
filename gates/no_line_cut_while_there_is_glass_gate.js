@@ -111,7 +111,7 @@ function judgeFull(o) {
 }
 /* L5: the stall with a trade good's row */
 const STALL = () => { const sh = document.getElementById('sheet'), sb = document.getElementById('sbody'), R = e => e.getBoundingClientRect(), bot = Math.min(innerHeight, R(sh).bottom) + 0.5;
-  const pieces = [...sh.querySelectorAll('.acts > .stline, #stallgoods > .tgline, #tapeleft, #stallgoods > .slots, #stallgear > .slots, #stallstrip')].filter(e => R(e).width > 2);
+  const pieces = [...sh.querySelectorAll('.acts > .stline, #stallgoods > .tgline, #tapeleft, #stallgoods > .slots, #stallmeat > .slots, #stallstrip')].filter(e => R(e).width > 2);
   const box = e => { const r = R(e); return { k: e.id || String(e.className).split(' ').slice(0, 2).join('.'), l: r.left, t: r.top, r: r.right, b: r.bottom }; };
   const B = pieces.map(box), off = B.filter(x => x.b > bot || x.t < -0.5).map(x => x.k), lap = [];
   for (let i = 0; i < B.length; i++) for (let j = i + 1; j < B.length; j++) { const a = B[i], c = B[j]; if (Math.min(a.r, c.r) - Math.max(a.l, c.l) > 1 && Math.min(a.b, c.b) - Math.max(a.t, c.t) > 1.5) lap.push(a.k + ' on ' + c.k); }

@@ -99,10 +99,10 @@ function data() {
   try {
     const H = JSON.parse(fs.readFileSync(path.join(ROOT, 'records/target/bb/hounds.json'), 'utf8')), G = JSON.parse(fs.readFileSync(path.join(ROOT, 'records/target/bb/gun_street.json'), 'utf8'));
     const SPJ = JSON.parse(fs.readFileSync(path.join(ROOT, 'records/target/bb/stall_prices.json'), 'utf8')), SP = require(path.join(ROOT, 'engine/bohemia_stall_prices.js'));
-    const d = H.dogs.filter(x => x && !x.armored)[0], K = H.shops.value.kennel, M = H.shops.value.market, cpb = T.catalogs.crowns_per_battery;
+    const d = H.dogs.filter(x => x && !x.armored)[0], K = H.shops.value.kennel, M = H.shops.bb_market, cpb = T.catalogs.crowns_per_battery;
     const byGun = Math.round(d.price.usd / G.day_usd.value * G.aa_a_day.value), page = (tier) => SP.gearBuy(SPJ, Math.max(1, Math.round(d.price.crowns * K.P / cpb)), { tier: tier, shop: 'kennel' });
     const dg = S.a_dog_at_the_kennel, bb = S.a_dog_bb_own, band = T.bands.gear_piece;
-    ok('T7 THE DOG AT THE KENNEL: the ' + d.name + ' is worth ' + d.price.aa + ' (its $' + d.price.usd + ' in working days, the guns\' rule: ' + byGun + '), crowns ' + d.price.crowns + ' at ' + cpb + ' to one; Battle Brothers\' kennel ' + K.P + ', its market ' + M.P + '; the table\'s ' + (dg && dg.is) + ' is the page\'s (' + page() + ', a camp ' + page('camp') + ', a town ' + page('town') + '), in its band; Battle Brothers\' own ' + (bb && bb.is) + ' beside it',
+    ok('T7 THE DOG AT THE KENNEL: the ' + d.name + ' is worth ' + d.price.aa + ' (its $' + d.price.usd + ' in working days, the guns\' rule: ' + byGun + '), crowns ' + d.price.crowns + ' at ' + cpb + ' to one; Battle Brothers\' kennel ' + K.P + ', its market ' + M.P + ' (bb_market, never ours: rule 550)' + '; the table\'s ' + (dg && dg.is) + ' is the page\'s (' + page() + ', a camp ' + page('camp') + ', a town ' + page('town') + '), in its band; Battle Brothers\' own ' + (bb && bb.is) + ' beside it',
       d.price.aa === byGun && d.price.crowns === d.price.aa * cpb && K.P === 0.75 && K.R === 0 && M.P === 1 && !!dg && !!bb && dg.is === page() && dg.is >= band.min && dg.is <= band.max && bb.is === Math.max(1, Math.round(d.worth_bb.crowns * K.P / cpb)) && dg.is > bb.is);
   } catch (e) { ok('T7 THE DOG AT THE KENNEL read', false, String(e && e.message || e)); }
 }

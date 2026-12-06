@@ -10259,10 +10259,12 @@ GATES = [
     ('THE DOG FOR SALE', ['node', 'gates/the_dog_for_sale_gate.js'],
      "CAMP FIVE gate, 12/4, VAMILY rule 499(f)(h) (his note 5, the dog on his belt; Battle Brothers first: 'Wardogs can occasionally be "
      "purchased from ordinary Markets in settlements with Barracks and Stone Watchtower'). Static: the watch beside a town is the record's "
-     "own table (town_mix.json posts), rolled on its own stream (no town's shops move), the market R 60 for each watch (41 in 101), a "
-     "kennel R 0 at 0.75; a dog goes on the belt and a dog killed in a fight comes off it in every saved file. The town screen alone: a "
-     "fortress with a stone watchtower sells the Guard Dog at THE STALL with its picture, two taps buy it, the crew screen puts it on "
-     "ACCESSORY, the next fight hands him LET GO, a fallen dog leaves the belt. The demo: a fort with a watch sells it onto YOU's belt. "
+     "own table (town_mix.json posts), rolled on its own stream (no town's shops move); RE-AIMED by ECONOMY ELEVEN 12/6 (rule 550, Paolo "
+     "12/6: 'You can only buy them when you see kennels'): a watch rolls no dog (Battle Brothers' market R 60 is bb_market, a source), a "
+     "kennel R 0 at 0.75 is the only door; a dog goes on the belt and a dog killed in a fight comes off it in every saved file. The town "
+     "screen alone: a fortress with two watches shows no dog at THE STALL in thirty deliveries; a town's KENNEL sells the Guard Dog with "
+     "its picture, two taps buy it, the crew screen puts it on the BELT, the next fight hands him LET GO, a fallen dog leaves the belt. "
+     "The demo: a town's kennel sells it onto YOU's belt. "
      "about 3 min", True),
     ('THE FOLLOWERS ROLL IN', ['node', 'gates/the_followers_roll_in_gate.js'],
      "CAMP FIVE gate, 12/4, rule 471 (STAFF 2's 'the set-up does not yet roll them in', CAMP FOUR's NEXT). The demo upright, the cook and "
@@ -10286,7 +10288,7 @@ GATES = [
      "(--plant: C3 and C5 red). about 3 min", True),
     ('ONE DOG', ['node', 'gates/the_one_dog_gate.js', '--plant'],
      "CAMP SEVEN gate, 12/6, VAMILY rule 519 (the dog's camp side: 'the dog at the fire and on the belt are one dog'; UI NINE's buy says "
-     "who got it, BUILD 12/6j). The demo upright: the Cartel's watch sells the Guard Dog onto a man's belt, DONE, MAKE CAMP: the same dog "
+     "who got it, BUILD 12/6j). The demo upright: a town's kennel (rule 550, the only door) sells the Guard Dog onto a man's belt, DONE, MAKE CAMP: the same dog "
      "(its id) lies by the fire beside that man, off every man's feet, facing the fire; two belts, two dogs, each by its own man; a dog "
      "killed in a fight is off the belt and off the fire; a dog whose man fell waits in the stash with his name and lies by the fire by "
      "nobody. PLANTED (--plant): __CAMP_NO_DOG turns the first leg red. about 3 min", True),
@@ -10580,6 +10582,14 @@ GATES = [
      "(K7QM9X): W1 four bosses each a thumb from every town, real place and other boss; W2 THE POT's fall in the web on the map's day and on the phone; "
      "W3 a fed town's board and its card (food double), W3b the leader's line about THE POT on a later tap; W4 the Mob's card and its stall; W5 a save "
      "from before this build gets every fall back on the map's day; W6 nothing threw. Planted fails. About 4 min", True),
+    ('THE STALL IS FOOD', ['node', 'gates/the_stall_is_food_gate.js'],
+     "ECONOMY ELEVEN gate, 12/6, VAMILY rules 544 and 550 (Paolo 12/6: 'I don't want my gear to be able to be sold at the market stall "
+     "where I buy the food... it's just fucking with the UI'; 'why the fuck am I able to buy dogs from stalls? ... You can only buy them "
+     "when you see kennels'; records/BOHEMIA_ECONOMY_ELEVEN_THE_STALL_IS_FOOD_AND_THE_DOG_IS_THE_KENNELS_12_6_26.md). Static: no gear list "
+     "and no dog at the stall in the code; the dog roll gives a dog only where a kennel stands. The town screen alone, a phone upright: a "
+     "fortress's stall lists no weapon, armour or dog, lists the meat (the sack greyed where no stew pot takes it), the keeper says where "
+     "gear sells; the cut sells for the town's price; the smith and the armourer still buy the gear at the town's one price; a town with "
+     "no gear shop says so; in a town with every building only the kennel sells a dog. --plant turns G1 and D1 red. about 1 min", True),
     ('THE KENNEL AND THE YARD OPEN', ['node', 'gates/the_kennel_and_the_yard_open_gate.js'],
      "WORLD 26 gate, 12/5 (ask rows 871, 872, 873, EYES FIVE 3(a) to 3(d); VAMILY rules 499(h), 503(c), 495, 512). 871: a town opens its kennel and its yard "
      "where it has the shop and its picture draws the door (town_mix.json stations.pictured, engine/bohemia_town_mix.js pictured); the kennel sells "

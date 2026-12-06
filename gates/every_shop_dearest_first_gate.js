@@ -6,7 +6,9 @@
    L1 every shop's shelf (the smith, the armourer, a camp's guns and plate), read off the glass in the order it stands: the prices
       highest first (a piece bought this visit leaves its gap); a tie keeps the better piece first (its worth from the shop's own row);
    L2 his bag in each shop, by what each piece fetches there: highest first;
-   L3 the stall: its goods by their BUY price, its trade goods, and his gear by what it pays: each highest first;
+   L3 the stall: its goods by their BUY price, its trade goods, and his meat by what it pays: each highest first; and no gear at the
+      stall at all (RE-AIMED by ECONOMY ELEVEN 12/6, VAMILY rule 544: the stall is food, meat and trade goods; the bag also carries
+      three cuts of meat of different worth);
    L4 the same order upright and sideways (the list's, not the glass's).
    L5 THE REAL PAGE: the demo, a town's smith, upright and sideways: the shelf highest first.
    --plant: the one sort keeps the order it was given (L1 red).
@@ -35,8 +37,9 @@ const READ = () => {
   const bag = [...document.querySelectorAll('#baggrid .slot.full')].map(t => t.dataset.sells != null && t.dataset.sells !== '' ? +t.dataset.sells : num(t.querySelector('em')));   /* RE-AIMED by UI NINE 12/6 (rule 528(a)): a bag piece's tile says what it MAKES; what it fetches is its data-sells */
   const stall = [...document.querySelectorAll('#sbody .stline[data-key]:not(.stgline)')].filter(l => !l.closest('#stallgoods')).map(l => l.dataset.buy === '' ? null : +l.dataset.buy).filter(v => v != null);
   const trade = [...document.querySelectorAll('#stallgoods [data-buy]')].map(l => l.dataset.buy === '' ? null : +l.dataset.buy).filter(v => v != null);
-  const gear = [...document.querySelectorAll('#stallgear .stgline')].map(l => +l.dataset.sell);
-  return { k, n: items.length, shelf, bag, stall, trade, gear };
+  const gear = [...document.querySelectorAll('#stallmeat .stgline')].map(l => +l.dataset.sell);   /* the stall's meat (rule 544) */
+  const stallGear = [...document.querySelectorAll('#sbody .stgline')].filter(l => !l.closest('#stallmeat') && !l.closest('#kenneldogs')).length;
+  return { k, n: items.length, shelf, bag, stall, trade, gear, stallGear };
 };
 async function walk(b, vp, plant) {
   const srv = await serve(plant), port = srv.address().port;
@@ -52,7 +55,8 @@ async function walk(b, vp, plant) {
         await p.waitForTimeout(400);
         /* his bag: six pieces off the town's own shelves, of different worth, kept (so nothing of the junk rule moves them) */
         await p.evaluate(() => { const S = BohemiaSettlement.state, src = [].concat(S.stock.smith || [], S.stock.armourer || []).slice(0, 6);
-          S.stash = src.map(it => Object.assign(JSON.parse(JSON.stringify(it)), { keep: true })); try { localStorage.setItem('bohemia.bag.v1', JSON.stringify(S.stash)); } catch (e) {} });
+          const cut = (beast, kg) => ({ id: 'meat', kind: 'meat', meat: 'meat', beast, kg, base: 10, name: beast.replace(/_/g, ' ') + ' meat, fresh, 20h', fresh: 1200, keep: true });   /* WORLD 27's cut (rule 522) */
+          S.stash = src.map(it => Object.assign(JSON.parse(JSON.stringify(it)), { keep: true })).concat([cut('coyote', 30), cut('feral_bull', 40), cut('camelops', 35)]); try { localStorage.setItem('bohemia.bag.v1', JSON.stringify(S.stash)); } catch (e) {} });
         const hx = await p.evaluate(k => BohemiaSettlement.where(k), bld); if (!hx) continue;
         for (let t = 0; t < 3; t++) { await p.touchscreen.tap(hx.x, hx.y); await p.waitForTimeout(900); if (await p.evaluate(k => BohemiaSettlement.state.open === k, bld)) break; }
         if (!(await p.evaluate(k => BohemiaSettlement.state.open === k, bld))) continue;
@@ -79,7 +83,7 @@ function judge(rows) {
     const shops = w.out.filter(r => r.shelf.length).length, stalls = w.out.filter(r => r.bld === 'stall').length;
     ok(name + ' L1 every shop\'s shelf highest price first, a tie the better piece first (' + shops + ' shelves: ' + w.out.filter(r => r.shelf.length).map(r => r.tier + ' ' + r.bld + ' ' + r.shelf[0].p + '..' + r.shelf[r.shelf.length - 1].p).join(', ') + ')', shops >= 5 && !j.s1.length, j.s1.slice(0, 3).join('; '));
     ok(name + ' L2 his bag in every shop by what it fetches, highest first (' + w.out.filter(r => r.bag.length).map(r => r.bld + ' ' + r.bag.join('>')).slice(0, 3).join('; ') + ')', w.out.some(r => r.bag.length >= 4) && !j.s2.length, j.s2.slice(0, 3).join('; '));
-    ok(name + ' L3 the stall: its goods, its trade goods and his gear, each highest first (' + stalls + ' stalls)', stalls >= 2 && w.out.filter(r => r.bld === 'stall').every(r => r.stall.length >= 2 && r.gear.length >= 2) && !j.s3.length, j.s3.slice(0, 3).join('; '));
+    ok(name + ' L3 the stall: its goods, its trade goods and his meat, each highest first, and none of his gear (' + stalls + ' stalls)', stalls >= 2 && w.out.filter(r => r.bld === 'stall').every(r => r.stall.length >= 2 && r.gear.length >= 2 && r.stallGear === 0) && !j.s3.length, j.s3.slice(0, 3).join('; '));
   }
   ok('L4 the same order upright and sideways', !!sigs.upright && sigs.upright === sigs.sideways);
   /* L5 the real page */

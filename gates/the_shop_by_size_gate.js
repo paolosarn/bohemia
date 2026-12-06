@@ -22,7 +22,7 @@
    THE TOWN'S PAGE (slices/BOHEMIA_SETTLEMENT_SCREEN.html, a phone upright, his first open of a camp, a town and a fortress):
      P1 EVERY PIECE ON EVERY SHELF costs round(its worth x the place's size x the shop's own): a camp's arms stall 0.95, a town's gun
         shop and armour shop 1.275, a fortress's 1.375
-     P2 WHAT HE SELLS: one piece worth 30 fetches floor(30 x a seventh x the size) at the gun shop and the stall alike, a fortress more
+     P2 WHAT HE SELLS: one piece worth 30 fetches floor(30 x a seventh x the size) at the gun shop, a fortress more; the stall takes no gear (rule 544, ECONOMY ELEVEN 12/6)
         than a camp
      P3 THE SHELF SAYS ITS CLOCK: the shelf's head reads the engine's clock for that town and day (NEW STOCK TODAY on a delivery day,
         IN N DAYS otherwise); the shelf is the same roll all through one delivery and a new roll on the next
@@ -142,8 +142,9 @@ function judgeP1(shops) {
      !j.bad.length && have.has('camp arms') && (have.has('town smith') || have.has('town armourer')) && have.has('fortress smith') && have.has('fortress armourer') && w.out.shops.every(s => s.items.length >= 2), j.bad.slice(0, 3).join('; ') || w.out.err);
   const sv = {}; w.out.sells.forEach(s => { sv[s.tier] = s; });
   const sw = t => Math.max(1, Math.floor(30 * (1 / 7) * SIZE[t] + 1e-9));
-  ok('P2 WHAT HE SELLS: a piece worth 30 fetches ' + ['camp', 'town', 'fortress'].map(t => t + ' ' + (sv[t] ? sv[t].shop + '/' + sv[t].stall : '?')).join(', ') + ' (the shop / the stall; floor(30 x 1/7 x the size): ' + ['camp', 'town', 'fortress'].map(sw).join(', ') + ')',
-     ['camp', 'town', 'fortress'].every(t => sv[t] && Math.abs(sv[t].shop - 30 / 7 * SIZE[t]) < 1 && sv[t].shop === sv[t].stall) && sv.fortress.shop >= sv.camp.shop);
+  /* ECONOMY ELEVEN 12/6 (rule 544, amending 265(b)): the gear shop pays what it always paid; the stall takes no gear (null) */
+  ok('P2 WHAT HE SELLS: a piece worth 30 fetches ' + ['camp', 'town', 'fortress'].map(t => t + ' ' + (sv[t] ? sv[t].shop + '/' + sv[t].stall : '?')).join(', ') + ' (the gear shop / the stall, which takes no gear since rule 544; floor(30 x 1/7 x the size): ' + ['camp', 'town', 'fortress'].map(sw).join(', ') + ')',
+     ['camp', 'town', 'fortress'].every(t => sv[t] && Math.abs(sv[t].shop - 30 / 7 * SIZE[t]) < 1 && sv[t].stall === null) && sv.fortress.shop >= sv.camp.shop);
   const C = w.out.clock, sameRoll = C.length === 3 && C[1].items.map(x => x.id).join() === C[2].items.map(x => x.id).join(), newRoll = C.length === 3 && C[0].items.map(x => x.id).join() !== C[1].items.map(x => x.id).join();
   ok('P3 THE SHELF SAYS ITS CLOCK (' + ((C[0] || {}).name || '?') + '\'s gun shop, days ' + C.map(c => c.day).join(', ') + '): ' + C.map(c => '"' + c.head + '"').join(', ') + '; the same roll all through a delivery (' + sameRoll + '), a new one when it comes (' + newRoll + ')',
      C.length === 3 && C.every(c => c.left === c.want.left && !!c.fresh === !!c.want.today && /^NEW STOCK (TODAY|TOMORROW|IN \d DAYS)$/.test(c.head)) && C[1].fresh && /TODAY/.test(C[1].head) && !C[0].fresh && sameRoll && newRoll,

@@ -114,12 +114,13 @@ async function page() {
     await p.addInitScript(() => { try { if (!sessionStorage.getItem('__w')) { sessionStorage.setItem('__w', 1); localStorage.clear(); } } catch (e) {} });
     await p.goto('http://127.0.0.1:' + PORT + '/slices/BOHEMIA_SETTLEMENT_SCREEN.html', { waitUntil: 'load' });
     await p.waitForFunction(() => window.BohemiaSettlement && BohemiaSettlement.ready() && window.__THE_DOG_FOR_SALE, null, { timeout: 30000 });
-    await p.evaluate(() => BohemiaSettlement.open({ place: { tier: 'fortress', name: 'Remnants', mixFor: 'Remnants', mix: ['smith', 'armourer', 'bar'], shops: ['armourer', 'bar', 'smith', 'training'], posts: ['stone_watchtower'] }, traits: [], batteries: 300 }));
-    for (let i = 0; i < 40 && !(await p.evaluate(() => { try { return !!window.__THE_DOG_FOR_SALE().watch; } catch (e) { return false; } })); i++) await p.waitForTimeout(200);
-    await p.evaluate(() => { let h = window.__THE_DOG_FOR_SALE(), n = 0; while (!h.dogs.length && n < 30) { h = window.__THE_DOG_FOR_SALE({ day: (h.day | 0) + 3 }); n++; } window.__THE_DOG_FOR_SALE({ cash: 300, stall: true }); });
+    /* RE-AIMED by ECONOMY ELEVEN 12/6 (VAMILY rule 550): the dog is bought at THE KENNEL, the only door (it was the watch's, at the stall) */
+    await p.evaluate(() => BohemiaSettlement.open({ place: { tier: 'town', name: 'Anarchists', mixFor: 'Anarchists', mix: ['bar', 'dogs'], shops: ['bar', 'dogs'], posts: [] }, traits: [], batteries: 300 }));
+    for (let i = 0; i < 40 && !(await p.evaluate(() => { try { return !!(window.BohemiaDogStall && BohemiaDogStall.ready() && window.__THE_DOG_FOR_SALE().kennel); } catch (e) { return false; } })); i++) await p.waitForTimeout(200);
+    await p.evaluate(() => { let h = window.__THE_DOG_FOR_SALE(), n = 0; while (!h.dogs.length && n < 30) { h = window.__THE_DOG_FOR_SALE({ day: (h.day | 0) + 3 }); n++; } window.__THE_DOG_FOR_SALE({ cash: 300, kennel: true }); });
     await p.waitForTimeout(400);
-    await p.evaluate(() => document.querySelector('#stalldogs .sb.buy').scrollIntoView({ block: 'center' }));
-    await p.tap('#stalldogs .sb.buy'); await p.waitForTimeout(120); await p.tap('#stalldogs .sb.buy'); await p.waitForTimeout(400);
+    await p.evaluate(() => document.querySelector('#kenneldogs .sb.buy').scrollIntoView({ block: 'center' }));
+    await p.tap('#kenneldogs .sb.buy'); await p.waitForTimeout(120); await p.tap('#kenneldogs .sb.buy'); await p.waitForTimeout(400);
     await p.click('#crew'); const R = async () => p.frames().find(f => /ROSTER_SCREEN/.test(f.url()));
     let RF = null; for (let i = 0; i < 80; i++) { RF = await R(); if (RF && await RF.evaluate(() => window.BohemiaRosterScreen && BohemiaRosterScreen.state.ready).catch(() => false)) break; await p.waitForTimeout(250); }
     await p.waitForTimeout(600);

@@ -18,18 +18,21 @@
      S5 THE WIRING: the map hands each town its posts; the stall draws the dog from its own module (slices/bohemia_dog_stall.js, no patch
         block in the town screen, rule 495(c)); the crew screen's ACCESSORY is the belt; the shell takes
         a fallen dog off after a fight and keeps the dogs for the crew screen; the camp reads the shop's lines
+     RE-AIMED by ECONOMY ELEVEN 12/6 (VAMILY rule 550, Paolo 12/6: 'why the fuck am I able to buy dogs from stalls? ... You can only buy
+     them when you see kennels'): THE KENNEL IS THE ONLY DOOR. S1 the market row is Battle Brothers' source (bb_market), never ours;
+     S3 a watch rolls no dog, a kennel every delivery; S5 the stall draws no dog; A1, A2 and B1 buy at THE KENNEL.
      ON THE PAGE (the town screen alone, a phone upright)
-     A1 a fortress with a stone watchtower: THE STALL shows A DOG FROM THE WATCH with its picture and price on a delivery that has one;
-        a fortress with no watch shows no dog line
-     A2 two taps buy it: paid; on this bare page no company is known, so the stash (Battle Brothers' way: bought into the stash); the
-        stall says the watch's dog is taken (the demo leg B1 buys it straight onto YOU's belt, rule 210)
+     A1 a fortress with a stone watchtower: THE STALL shows no dog over thirty deliveries; a town with a kennel (and a watch): THE KENNEL
+        shows WAR DOGS, BRED HERE with the Guard Dog's picture and price
+     A2 two taps at the kennel buy it: paid; on this bare page no company is known, so the stash (Battle Brothers' way: bought into the
+        stash); the kennel says its dog is taken (the demo leg B1 buys it straight onto YOU's belt, rule 210)
      A3 CREW: tapped ONCE in the stash, the dog goes on YOU's BELT (DOG) slot, its picture there (UI NINE 12/6, rule 519(b): it was two taps
         and the slot said ACCESSORY)
      A4 DONE: the company carries it (gear.belt); the next fight hands YOU the dog on his belt and LET GO is his to press
      A5 the dog falls in a fight: off his belt in the company, the climb and the shop's lines
      ON THE DEMO (a phone upright, the stranger's game, fog on)
-     B1 the map rolled the watch beside its places and hands it to a town walked into; a fort with a dog's watch sells the dog at
-        THE STALL within twenty deliveries, and two taps put it on YOU's belt
+     B1 the map rolled the watch beside its places and the kennels; a fort with a dog's watch sells no dog at its stall; a town with a
+        kennel sells the dog at THE KENNEL, and two taps put it on YOU's belt
      B2 nothing threw (both pages)
    node gates/the_dog_for_sale_gate.js [static]
    ============================================================================ */
@@ -53,8 +56,8 @@ function statics() {
   const largeForts = files.filter(k => /^large_.*_fort$/.test(k)), villages = files.filter(k => /_village$/.test(k));
   const fortsOk = largeForts.every(k => Object.keys(P[k] || {}).some(DOGPOST)), villagesNone = villages.every(k => !Object.keys(P[k] || {}).some(DOGPOST));
   const S = H.shops && H.shops.value, icon = fs.existsSync(path.join(ROOT, 'slices', (H.dogs[0].look || {}).icon || 'none'));
-  ok('S1 the watch\'s data: posts are the record\'s s5 (' + (chk ? 'DIFFER' : 'match') + '), ' + largeForts.length + ' large forts each keep a dog\'s watch (' + fortsOk + '), no village does (' + villagesNone + '); the market R ' + (S && S.market.R) + ' at ' + (S && S.market.P) + ' under ' + (S && S.market.posts.join(' or ')) + ', the kennel R ' + (S && S.kennel.R) + ' at ' + (S && S.kennel.P) + '; the icon on disk (' + icon + ')',
-     !chk && fortsOk && villagesNone && S && S.market.R === 60 && S.market.P === 1 && S.kennel.R === 0 && S.kennel.P === 0.75 && icon);
+  ok('S1 the watch\'s data: posts are the record\'s s5 (' + (chk ? 'DIFFER' : 'match') + '), ' + largeForts.length + ' large forts each keep a dog\'s watch (' + fortsOk + '), no village does (' + villagesNone + '); Battle Brothers\' market R ' + (H.shops.bb_market && H.shops.bb_market.R) + ' at ' + (H.shops.bb_market && H.shops.bb_market.P) + ' (bb_market, never ours: rule 550; ours.market ' + (S && S.market ? 'STILL THERE' : 'gone') + ') under ' + (H.shops.bb_market && H.shops.bb_market.posts.join(' or ')) + ', the kennel R ' + (S && S.kennel.R) + ' at ' + (S && S.kennel.P) + '; the icon on disk (' + icon + ')',
+     !chk && fortsOk && villagesNone && S && !S.market && H.shops.bb_market && H.shops.bb_market.R === 60 && H.shops.bb_market.P === 1 && S.kennel.R === 0 && S.kennel.P === 0.75 && icon);
   const noPosts = Object.assign({}, F); delete noPosts.posts;
   let moved = 0, watch = {}, camps = 0, games = 200;
   for (let g = 0; g < games; g++) { const a = TM.roll(F, PLACES, 1000 + g * 37), b = TM.roll(noPosts, PLACES, 1000 + g * 37);
@@ -67,9 +70,9 @@ function statics() {
   let one = 0, two = 0, kennel = 0, kP = null; for (let i = 0; i < N; i++) { if (SO.dogs(place([], ['stone_watchtower']), H, r).length) one++; two += SO.dogs(place([], ['stone_watchtower', 'fortified_outpost']), H, r).length;
     const k = SO.dogs(place(['dogs'], []), H, r); if (k.length) { kennel++; kP = k[0].P; } }
   const none = SO.dogs(place(['dogs'], ['stone_watchtower'], 'Y'), H, r).length + SO.dogs(place([], ['wooden_watchtower', 'militia_trainingcamp']), H, r).length;
-  const want = 100 * 41 / 101, got = 100 * one / N;
-  ok('S3 Battle Brothers\' odds: one watch ' + got.toFixed(1) + '% (fillStash: 41 in 101, ' + want.toFixed(1) + '%), two watches ' + (two / N).toFixed(2) + ' dogs a delivery (two rolls: 0.81), a kennel ' + (100 * kennel / N) + '% at ' + kP + ', unrolled or a wooden tower ' + none,
-     Math.abs(got - want) <= 1.5 && Math.abs(two / N - 2 * 41 / 101) <= 0.04 && kennel === N && kP === 0.75 && none === 0);
+  const kw = SO.dogs(place(['dogs'], ['stone_watchtower', 'fortified_outpost']), H, r);
+  ok('S3 THE KENNEL ONLY (rule 550): one watch ' + one + ' dogs in ' + N + ' deliveries, two watches ' + two + ' (Battle Brothers\' market door, 41 in 101, is bb_market, never rolled), a kennel ' + (100 * kennel / N) + '% at ' + kP + ', a kennel with two watches ' + kw.length + ' dog (' + kw.map(x => x.at).join() + '), unrolled or a wooden tower ' + none,
+     one === 0 && two === 0 && kennel === N && kP === 0.75 && none === 0 && kw.length === 1 && kw[0].at === 'kennel');
   const RX = require(path.join(ROOT, 'engine', 'bohemia_roster.js')), RO = RX.BohemiaRoster || global.BohemiaRoster || RX;   /* it hangs itself on its root */
   const co = RO.company([{ name: 'YOU', bgId: 'x', level: 1, gear: { belt: { id: 'guard_dog' } } }]);
   const store = {}, LS = { getItem: k => (k in store ? store[k] : null), setItem: (k, v) => { store[k] = String(v); }, removeItem: k => { delete store[k]; } };
@@ -87,7 +90,7 @@ function statics() {
   const map = fs.readFileSync(path.join(ROOT, 'slices', 'BOHEMIA_CITY_WORLD.html'), 'utf8'), scr = fs.readFileSync(path.join(ROOT, 'slices', 'BOHEMIA_SETTLEMENT_SCREEN.html'), 'utf8'),
     ros = fs.readFileSync(path.join(ROOT, 'slices', 'BOHEMIA_ROSTER_SCREEN.html'), 'utf8'), alpha = fs.readFileSync(path.join(ROOT, 'slices', 'BOHEMIA_ALPHA_0_9.html'), 'utf8'),
     demo = fs.readFileSync(path.join(ROOT, 'slices', 'BOHEMIA_DEMO.html'), 'utf8'), look = fs.readFileSync(path.join(ROOT, 'slices', 'bohemia_camp_look.js'), 'utf8');
-  const wires = { mapHands: /mixFor: t\.name, posts: townMixPosts\(t\.name\)/.test(map), stall: /BohemiaDogStall\.lines\(DOG_STALL\)/.test(scr) && /BohemiaDogStall\.stock\(DOG_STALL\)/.test(scr) && /<script src="bohemia_dog_stall\.js"><\/script>/.test(scr) && !/__THE_DOG_FOR_SALE__/.test(scr),
+  const wires = { mapHands: /mixFor: t\.name, posts: townMixPosts\(t\.name\)/.test(map), kennelOnly: /BohemiaDogStall\.kennel\(DOG_STALL/.test(scr) && !/BohemiaDogStall\.(lines|stock)\(DOG_STALL\)/.test(scr) && /<script src="bohemia_dog_stall\.js"><\/script>/.test(scr) && !/__THE_DOG_FOR_SALE__/.test(scr),
     accessory: /belt:'BELT \(DOG\)'/.test(ros) && /\['belt','off','ammo'\]/.test(ros) && !/'acc'/.test(ros), shell: [alpha, demo].every(t => /BohemiaDogBelt\.(fell|after)\(d\.dogs, d\.crew/.test(t) && /dogs: Array\.isArray\(d\.dogs\)/.test(t) && /engine\/bohemia_dog_belt\.js/.test(t)),
     crew: /dogsFell\(f\.dogs\)/.test(ros), camp: /root\.BohemiaShopWear\.apply\(men, true\)/.test(look) };
   ok('S5 the wiring: ' + JSON.stringify(wires), Object.keys(wires).every(k => wires[k]));
@@ -111,26 +114,33 @@ async function townPage() {
     await p.addInitScript(() => { try { if (!sessionStorage.getItem('__w')) { sessionStorage.setItem('__w', 1); localStorage.clear(); } } catch (e) {} });   /* this page only: the fight's tab must not wipe the files it reads */
     await p.goto('http://127.0.0.1:' + PORT + '/slices/BOHEMIA_SETTLEMENT_SCREEN.html', { waitUntil: 'load' });
     await p.waitForFunction(() => window.BohemiaSettlement && BohemiaSettlement.ready() && window.__THE_DOG_FOR_SALE, null, { timeout: 30000 });
-    const place = (posts) => ({ tier: 'fortress', name: 'Remnants', mixFor: 'Remnants', mix: ['smith', 'armourer', 'bar'], shops: ['armourer', 'bar', 'smith', 'training'], posts: posts });
-    /* no watch: no dog line */
-    await p.evaluate(pl => BohemiaSettlement.open({ place: pl, traits: [], batteries: 300 }), place([]));
+    const fort = { tier: 'fortress', name: 'Remnants', mixFor: 'Remnants', mix: ['smith', 'armourer', 'bar'], shops: ['armourer', 'bar', 'smith', 'training'], posts: ['stone_watchtower', 'fortified_outpost'] };
+    const kennelTown = { tier: 'town', name: 'Anarchists', mixFor: 'Anarchists', mix: ['bar', 'dogs'], shops: ['bar', 'dogs'], posts: ['stone_watchtower'] };
+    /* a fortress with two watches: THE STALL sells no dog, thirty deliveries running (rule 550) */
+    await p.evaluate(pl => BohemiaSettlement.open({ place: pl, traits: [], batteries: 300 }), fort);
+    for (let i = 0; i < 40 && !(await p.evaluate(() => { try { return !!(window.BohemiaDogStall && BohemiaDogStall.ready()); } catch (e) { return false; } })); i++) await p.waitForTimeout(200);
+    await p.waitForTimeout(600);
+    const bare = await p.evaluate(() => { let h = window.__THE_DOG_FOR_SALE({ stall: true }), n = 0, seen = 0;
+      while (n < 30) { const el = document.getElementById('sbody'); if (el && (el.querySelector('.stdog') || /DOG/.test(el.textContent))) seen++; h = window.__THE_DOG_FOR_SALE({ day: (h.day | 0) + 3, stall: true }); n++; }
+      return { kennel: h.kennel, dogs: h.dogs.length, deliveries: n, seen, open: h.open }; });
+    /* a town with a kennel (and a watch): THE KENNEL sells the Guard Dog */
+    await p.evaluate(pl => BohemiaSettlement.open({ place: pl, traits: [], batteries: 300 }), kennelTown);
     await p.waitForTimeout(900);
-    const bare = await p.evaluate(() => { const h = window.__THE_DOG_FOR_SALE({ stall: true }); const el = document.getElementById('stalldogs'); return { watch: h.watch, dogs: h.dogs.length, text: el ? el.textContent : null }; });
-    await p.evaluate(pl => BohemiaSettlement.open({ place: pl, traits: [], batteries: 300 }), place(['stone_watchtower']));
-    for (let i = 0; i < 40 && !(await p.evaluate(() => { try { return !!window.__THE_DOG_FOR_SALE().watch; } catch (e) { return false; } })); i++) await p.waitForTimeout(200);
     const lit = await p.evaluate(() => { let h = window.__THE_DOG_FOR_SALE(), n = 0; while (!h.dogs.length && n < 30) { h = window.__THE_DOG_FOR_SALE({ day: (h.day | 0) + 3 }); n++; }
-      h = window.__THE_DOG_FOR_SALE({ cash: 300, stall: true }); const el = document.getElementById('stalldogs'), img = el && el.querySelector('img.pk');
-      return { h, deliveries: n, text: el ? el.textContent : null, img: img ? img.getAttribute('src') : null, imgOk: !!(img && img.complete !== undefined) }; });
+      h = window.__THE_DOG_FOR_SALE({ cash: 300, kennel: true }); const el = document.getElementById('kenneldogs'), img = el && el.querySelector('img.pk');
+      const stall = (window.__THE_DOG_FOR_SALE({ stall: true }), document.getElementById('sbody')), stallDog = !!(stall && (stall.querySelector('.stdog') || /DOG/.test(stall.textContent)));
+      h = window.__THE_DOG_FOR_SALE({ kennel: true });
+      return { h, deliveries: n, stallDog, text: (document.getElementById('kenneldogs') || {}).textContent || null, img: img ? img.getAttribute('src') : null }; });
     await p.waitForTimeout(500);
-    const imgLoaded = await p.evaluate(() => { const i = document.querySelector('#stalldogs img.pk'); return !!(i && i.complete && i.naturalWidth > 0); });
-    ok('A1 a fortress with a stone watchtower: THE STALL shows "' + (lit.text || '').slice(0, 60) + '" after ' + lit.deliveries + ' deliveries, its picture ' + lit.img + ' (' + imgLoaded + '), ' + (lit.h.dogs[0] ? lit.h.dogs[0].price + ' batteries' : 'no dog') + '; with no watch: ' + JSON.stringify(bare),
-       !bare.watch && bare.dogs === 0 && bare.text === '' && lit.h.watch === 'a stone watchtower' && lit.h.dogs.length >= 1 && /A DOG FROM THE WATCH/.test(lit.text) && /Guard Dog/.test(lit.text) && imgLoaded);
+    const imgLoaded = await p.evaluate(() => { const i = document.querySelector('#kenneldogs img.pk'); return !!(i && i.complete && i.naturalWidth > 0); });
+    ok('A1 a fortress with two watches: THE STALL showed a dog ' + bare.seen + ' times in ' + bare.deliveries + ' deliveries (no kennel: ' + !bare.kennel + '); a town with a kennel and a watch: its stall ' + (lit.stallDog ? 'SHOWS A DOG' : 'no dog') + ', THE KENNEL "' + (lit.text || '').slice(0, 60) + '", its picture ' + lit.img + ' (' + imgLoaded + '), ' + (lit.h.dogs[0] ? lit.h.dogs[0].price + ' batteries' : 'no dog'),
+       bare.seen === 0 && bare.dogs === 0 && !bare.kennel && bare.open === 'stall' && !lit.stallDog && lit.h.kennel && lit.h.dogs.length >= 1 && lit.h.dogs.every(d => d.at === 'kennel') && /WAR DOGS, BRED HERE/.test(lit.text) && /Guard Dog/.test(lit.text) && imgLoaded);
     const before = await p.evaluate(() => BohemiaSettlement._bats());
-    await p.evaluate(() => document.querySelector('#stalldogs .sb.buy').scrollIntoView({ block: 'center' }));
-    await p.tap('#stalldogs .sb.buy'); await p.waitForTimeout(120); await p.tap('#stalldogs .sb.buy'); await p.waitForTimeout(400);
-    const bought = await p.evaluate(() => ({ b: window.__DOG_BOUGHT || null, said: window.__THE_DOG_FOR_SALE().said, bats: BohemiaSettlement._bats(), stash: JSON.parse(localStorage.getItem('bohemia.bag.v1') || '[]').filter(i => i.kind === 'dog').map(i => i.id), stall: document.getElementById('stalldogs').textContent }));
-    ok('A2 two taps buy it (no company known on this bare page: the stash, Battle Brothers\' way): ' + before + ' -> ' + bought.bats + ' batteries, "' + bought.said + '", the stash ' + JSON.stringify(bought.stash) + '; the stall now: "' + bought.stall.slice(0, 50) + '"',
-       bought.b && before - bought.bats === bought.b.price && bought.stash.length === 1 && /crew screen/.test(bought.said) && /TOOK THE WATCH'S DOG/.test(bought.stall));
+    await p.evaluate(() => document.querySelector('#kenneldogs .sb.buy').scrollIntoView({ block: 'center' }));
+    await p.tap('#kenneldogs .sb.buy'); await p.waitForTimeout(120); await p.tap('#kenneldogs .sb.buy'); await p.waitForTimeout(400);
+    const bought = await p.evaluate(() => ({ b: window.__DOG_BOUGHT || null, said: window.__THE_DOG_FOR_SALE().said, bats: BohemiaSettlement._bats(), stash: JSON.parse(localStorage.getItem('bohemia.bag.v1') || '[]').filter(i => i.kind === 'dog').map(i => i.id), kennel: (document.getElementById('kenneldogs') || {}).textContent || '' }));
+    ok('A2 two taps at THE KENNEL buy it (no company known on this bare page: the stash, Battle Brothers\' way): ' + before + ' -> ' + bought.bats + ' batteries, "' + bought.said + '", the stash ' + JSON.stringify(bought.stash) + '; the kennel now: "' + bought.kennel.slice(0, 50) + '"',
+       bought.b && bought.b.at === 'kennel' && before - bought.bats === bought.b.price && bought.stash.length === 1 && /crew screen/.test(bought.said) && /TOOK THE KENNEL'S DOG/.test(bought.kennel));
     /* CREW */
     await p.click('#crew'); const R = async () => p.frames().find(f => /ROSTER_SCREEN/.test(f.url()));
     let RF = null; for (let i = 0; i < 80; i++) { RF = await R(); if (RF && await RF.evaluate(() => window.BohemiaRosterScreen && BohemiaRosterScreen.state.ready).catch(() => false)) break; await p.waitForTimeout(250); }
@@ -178,18 +188,19 @@ async function demoPage() {
   try {
     for (let i = 0; i < 200; i++) { if (await fr.evaluate(() => typeof MODE !== 'undefined' && MODE === 'city' && !!window.TOWN_MIX && !!TOWN_MIX.data && typeof ctBases === 'function' && !!ctBases())) break; await pg.waitForTimeout(500); }
     const all = await fr.evaluate(() => { const A = townMixAll() || {}, o = {}; for (const n in A) o[n] = A[n].posts; return o; });
-    const nm = Object.keys(all).find(n => (all[n] || []).some(p => p === 'stone_watchtower' || p === 'fortified_outpost'));
+    const open = await fr.evaluate(() => { const A = townMixAll() || {}, o = {}; for (const n in A) o[n] = A[n].open || []; return o; });
+    const nm = Object.keys(open).find(n => (open[n] || []).indexOf('dogs') >= 0);   /* RE-AIMED (rule 550): the kennel, the only door */
     const r = nm ? await fr.evaluate(async (nm) => { try { loopClose(); } catch (e) {} const b = ctBases()[nm]; loopOpenTown({ name: nm, x: b.x | 0, y: b.y | 0, tier: mapTierOf(nm) }); let W = null, h = null;
-      for (let i = 0; i < 160; i++) { await new Promise(r => setTimeout(r, 250)); W = LOOP.frame.contentWindow; try { h = W.__THE_DOG_FOR_SALE && W.__THE_DOG_FOR_SALE(); } catch (e) {} if (h && h.place === nm && h.watch) break; }
-      if (!h || !h.watch) return { nm, h };
+      for (let i = 0; i < 160; i++) { await new Promise(r => setTimeout(r, 250)); W = LOOP.frame.contentWindow; try { h = W.__THE_DOG_FOR_SALE && W.__THE_DOG_FOR_SALE(); } catch (e) {} if (h && h.place === nm && h.kennel && W.BohemiaDogStall.ready()) break; }
+      if (!h || !h.kennel) return { nm, h };
       let n = 0; while (!h.dogs.length && n < 20) { h = W.__THE_DOG_FOR_SALE({ day: (h.day | 0) + 3 }); n++; }
-      h = W.__THE_DOG_FOR_SALE({ cash: 300, stall: true }); await new Promise(r => setTimeout(r, 300));
-      const btn = W.document.querySelector('#stalldogs .sb.buy'); if (!btn) return { nm, h, n, nobtn: true };
+      h = W.__THE_DOG_FOR_SALE({ cash: 300, kennel: true }); await new Promise(r => setTimeout(r, 300));
+      const btn = W.document.querySelector('#kenneldogs .sb.buy'); if (!btn) return { nm, h, n, nobtn: true };
       btn.click(); await new Promise(r => setTimeout(r, 120)); btn.click(); await new Promise(r => setTimeout(r, 300));
       const lines = JSON.parse(localStorage.getItem('bohemia.wear.v1') || '[]').filter(l => l.slot === 'belt');
       try { loopClose(); } catch (e) {}
       return { nm, posts: h.posts, n, price: h.dogs[0] && h.dogs[0].price, bought: W.__DOG_BOUGHT || null, belt: lines.map(l => ({ main: l.main, id: l.item.id })) }; }, nm) : null;
-    ok('B1 the map rolled the watch (' + Object.keys(all).filter(n => (all[n] || []).length).map(n => n + ' ' + all[n].join('+')).join(', ') + '); ' + JSON.stringify(r),
+    ok('B1 the map rolled the watch (' + Object.keys(all).filter(n => (all[n] || []).length).map(n => n + ' ' + all[n].join('+')).join(', ') + ') and the kennels (' + Object.keys(open).filter(n => open[n].indexOf('dogs') >= 0).join(', ') + '); THE KENNEL: ' + JSON.stringify(r),
        Object.keys(all).length === 13 && r && r.bought && r.bought.main && r.belt.some(l => l.main && l.id === 'guard_dog'));
   } finally { await d.close(); }
   return errs;

@@ -35,15 +35,16 @@ const faces = (r, dog) => r.fire ? (dog.mirror ? dog.sx < r.fire.x : dog.sx >= r
 
 async function buyAtTheWatch() {
   const fr = d.fr;
-  const all = await fr.evaluate(() => { const A = townMixAll() || {}, o = {}; for (const n in A) o[n] = A[n].posts; return o; });
-  const nm = Object.keys(all).find(n => (all[n] || []).some(p => p === 'stone_watchtower' || p === 'fortified_outpost'));
+  /* RE-AIMED by ECONOMY ELEVEN 12/6 (VAMILY rule 550): the dog is bought at THE KENNEL, the only door (it was the watch's, at the stall) */
+  const all = await fr.evaluate(() => { const A = townMixAll() || {}, o = {}; for (const n in A) o[n] = A[n].open || []; return o; });
+  const nm = Object.keys(all).find(n => (all[n] || []).indexOf('dogs') >= 0);
   if (!nm) return { none: true };
   const r = await fr.evaluate(async (nm) => { try { loopClose(); } catch (e) {} const b = ctBases()[nm]; loopOpenTown({ name: nm, x: b.x | 0, y: b.y | 0, tier: mapTierOf(nm) }); let W = null, h = null;
-    for (let i = 0; i < 160; i++) { await new Promise(r => setTimeout(r, 250)); W = LOOP.frame.contentWindow; try { h = W.__THE_DOG_FOR_SALE && W.__THE_DOG_FOR_SALE(); } catch (e) {} if (h && h.place === nm && h.watch) break; }
-    if (!h || !h.watch) return { nm, nowatch: true };
+    for (let i = 0; i < 160; i++) { await new Promise(r => setTimeout(r, 250)); W = LOOP.frame.contentWindow; try { h = W.__THE_DOG_FOR_SALE && W.__THE_DOG_FOR_SALE(); } catch (e) {} if (h && h.place === nm && h.kennel && W.BohemiaDogStall.ready()) break; }
+    if (!h || !h.kennel) return { nm, nokennel: true };
     let n = 0; while (!h.dogs.length && n < 20) { h = W.__THE_DOG_FOR_SALE({ day: (h.day | 0) + 3 }); n++; }
-    h = W.__THE_DOG_FOR_SALE({ cash: 300, stall: true }); await new Promise(r => setTimeout(r, 300));
-    const btn = W.document.querySelector('#stalldogs .sb.buy'); if (!btn) return { nm, nobtn: true };
+    h = W.__THE_DOG_FOR_SALE({ cash: 300, kennel: true }); await new Promise(r => setTimeout(r, 300));
+    const btn = W.document.querySelector('#kenneldogs .sb.buy'); if (!btn) return { nm, nobtn: true };
     btn.click(); await new Promise(r => setTimeout(r, 120)); btn.click(); await new Promise(r => setTimeout(r, 800));
     const bb = W.__DOG_BOUGHT; return { nm, man: bb && bb.man, main: !!(bb && bb.main), said: bb && bb.said, id: h.dogs[0] && h.dogs[0].id }; }, nm);
   await sleep(1500); await d.page.screenshot({ path: path.join(DIR, 'crew.png') });

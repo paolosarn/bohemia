@@ -58,19 +58,20 @@
     "R": 0,
     "P": 0.75,
     "shop": "dogs"
-   },
-   "market": {
-    "R": 60,
-    "P": 1.0,
-    "posts": [
-     "stone_watchtower",
-     "fortified_outpost"
-    ]
    }
+  },
+  "bb_market": {
+   "R": 60,
+   "P": 1.0,
+   "posts": [
+    "stone_watchtower",
+    "fortified_outpost"
+   ],
+   "not_ours": "ECONOMY ELEVEN 12/6 (VAMILY rule 550, Paolo 12/6: 'why the fuck am I able to buy dogs from stalls? ... You can only buy them when you see kennels'): Battle Brothers' second door, the market of a place with a stone watchtower or a fortified outpost beside it, kept here as a source and never rolled; ours sells a dog only at a kennel (engine/bohemia_shelf_odds.js dogs reads shops.value.kennel alone)"
   },
   "how": "a dog is on the shelf of a delivery when rand(0, 100) >= R (Battle Brothers' fillStash, 101 outcomes: R 60 is 41 deliveries in 101, R 0 every one); the market rolls once for EACH watch beside the place (each attached place pushes its own row on the market's list), so a place with a stone watchtower and a fortified outpost can have two; P times the dog's worth, then the town's own price (engine/bohemia_stall_prices.js gearBuy, the market's shop: 1)",
   "source": "bb_all/1033_Hounds.txt: 'Wardogs can occasionally be purchased from ordinary Markets in settlements with Barracks and Stone Watchtower. However, Kennels will offer a number of both unarmored and armored Wardogs... with a regularly refreshed stock'; ARMORY 4's read of the decompiled scripts (records/BOHEMIA_ARMORY_FOUR_THE_SHELF_READS_THE_TOWN_12_1_26.md part one): 'The kennel: the war dog R 0 (always)... at 0.75 times'; 'A stone watchtower or a fortified outpost puts war dogs (R 60)... on the MARKETPLACE'",
-  "ours": "CAMP FIVE 12/4 (rule 499(f)(h), CAMP FOUR's NEXT (1)): the market is the stall every town has (THE STALL); the watch beside a town is rolled once a game from its Battle Brothers twin (records/target/bb/town_mix.json posts). Kennels are small and medium forts only in Battle Brothers and our valley has neither (its forts are large), so no town of ours rolls one yet: the watch is the dog's door. A camp sells none (no post is ever beside a camp)",
+  "ours": "CAMP FIVE 12/4 (rule 499(f)(h)) sold the dog at the stall of a town with a watch beside it; WORLD 26 12/5 opened the kennel as its own building (three in every game: Anarchists, Homeless, Trades). ECONOMY ELEVEN 12/6 (VAMILY rule 550): THE KENNEL IS THE ONLY DOOR, every delivery at 0.75 of the worth, the town's own price on top; the stall sells no dog (rule 544: the stall is food, meat and trade goods)",
   "draft": true
  },
  "dogs": [
@@ -126,7 +127,7 @@
     "never": [
      "camp"
     ],
-    "why": "Battle Brothers: 'Wardogs can occasionally be purchased from ordinary Markets in settlements with Barracks and Stone Watchtower', and kennels (bb_all/1033_Hounds.txt). CAMP FIVE 12/4: WHERE is the file's 'shops' block (the market of a place with a stone watchtower or a fortified outpost, R 60; a kennel, R 0); the tiers here are where such a watch can stand at all (a town or a fortress, never a camp)"
+    "why": "Battle Brothers: 'Wardogs can occasionally be purchased from ordinary Markets in settlements with Barracks and Stone Watchtower', and kennels (bb_all/1033_Hounds.txt). CAMP FIVE 12/4: WHERE is the file's 'shops' block (the market of a place with a stone watchtower or a fortified outpost, R 60; a kennel, R 0); the tiers here are where such a watch can stand at all (a town or a fortress, never a camp). ECONOMY ELEVEN 12/6 (VAMILY rule 550): that market door is closed; the dog is sold only at a kennel, wherever the map rolls one (shops.value.kennel), and the kennels this valley rolls stand in Anarchists (a town), Homeless and Trades (camps): these tiers are the old door's, read by no shop, kept for ARMORY's gate (gates/the_guns_grow_up_gate.js) until ARMORY re-aims it"
    },
    "armored": null,
    "draft": true,
