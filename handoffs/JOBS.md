@@ -1,5 +1,40 @@
 # JOBS (one file per lane, written only by JOBS; newest block on top)
 
+HANDOFF READY (session_01GKDyus5pWrjTh7GSsyfxuT, JOBS 8, rule 538 shipped and JOBS 7's NEXT (1) done, 12/6): a fresh JOBS opens on this block.
+LIVE: BUILD 12/6zzb - A KIND CHOICE GIVES FOLLOWERS (93708f349). VOTE jobs8-a-kind-choice-gives-followers-12-6 (STAND-IN: the demo's LUPE
+ORTIZ card before ('THEY WILL HEAR'), now ('+12 FOLLOWERS · CHURCH LIKES YOU') and pressed (FOLLOWERS 0 to 12); the answer held up as a card).
+Record records/BOHEMIA_JOBS_EIGHT_A_KIND_CHOICE_GIVES_FOLLOWERS_12_6_26.md (s1 measured, s2 Battle Brothers, s3 the design, s5 routed, s6 shipped,
+s7 the new kinds), committed before the build (rule 556).
+- 538 DONE. THE CAUSE: the road settled a town's mood through BohemiaJobKinds.settleJob, a JOB's end, so a favor paid 0, 'Carry him to the
+  nearest town' (civilian_contract_poor) cost -25 followers and pinned a nameless deed. NOW: slices/bohemia_job_kinds.js hear() (the bar only;
+  settle() = hear() + the job's own); engine/bohemia_renown.js heard/heardGain/heardPaid; renown.json heard = Battle Brothers' relation acts
+  x0.8 (favor +12, done +8, poor +4, minor -8, offensive -16, walking on 0, attack 0; a side quest's good ending a job done, +50);
+  slices/bohemia_road_events.js heardOf/heardTag, the one place the chip and the press read; place visits' tagOf and a job's talkTag read it;
+  a job leg's own step pays none (legsFx unheard). Keyed once a press. The chip breaks between its parts.
+- JOBS 7's NEXT (1) DONE (ask row 676): the walk's crew had 0 and root out / break the ring post nothing under 1,500 (rule 506(a));
+  tools/bohemia_jobs_the_new_kinds_on_the_phone.js --name (1,500 default); the gate takes demo-up/demo-side/alpha-up/alpha-side and the
+  suite runs THE NEW KINDS on demo-up (283 s; all four surfaces were 1,189 s, killed at 600 s every run), the rest by hand. All four by hand:
+  18 of 20 jobs played to the pay. P3 re-aimed (it read 'N fights', gone since JOBS 2 11/26, and nums() wanted no space after 'with'): it
+  finds ONE REAL LIE, the find-a-person card 'The ones holding them: 1 lion', the fight 5 coyotes (jb-find-clerk at Reds, both surfaces
+  upright): rule 554's (BESTIARY ELEVEN) and our card's, ROUTED. Still QUARANTINED with that reason and the find-a-person step's flake (1
+  run in 3 the clerk's card not up in 15 s; sideways once 'Take it made no job' after four jobs; the alpha's finger found no Take it on the
+  break-the-ring card). THE RED DEBT ONLY SHRINKS 4/0 (one line for one line).
+- GATES: A KIND CHOICE GIVES FOLLOWERS 11/0 (new, node, 10 s), THE ROAD KNOWS HIS PLACE demo-up 10/0 (re-aimed: its hook watched settleJob),
+  TWELVE MORE ON THE ROAD node 6/0, THE PLACES GET THEIR USE node 6/0, THE WHY LINE 20/0, A PLAIN WAY TO DROP A JOB 6/0, MORE FOLLOWERS 9/0,
+  THE NAME AT BATTLE BROTHERS PACE node 12/0, THE QUEST LINES node 9/0, THE NEW KINDS files N1-N6 6/0, DEMO BUILD, DEMO CURRENT, PAGES PUBLISH, VOTE TAB 66/0. RED ON CLEAN
+  MAIN, NOT THIS LANE'S: THE VOTE TAB IS NEVER CHOPPY N1/N3 (~50 to 54 fps on MORE).
+- ROUTED (record s5): QUEST LINES (bohemia_quest_lines_map.js chip()): 7 choices carry two moods and the chip hands tagOf only the first; one
+  line: pass every mood as fx.moods (heardTag sums them). FACTIONS (bohemia_envoys.js): the rob chip is hard-coded 'A FIGHT · THEY HEAR';
+  BohemiaRoadEvents.heardTag(mood) gives the real town words (attack_them pays 0 followers). HOME BASE: road deeds and side-quest endings no
+  longer pin nameless deeds or count as jobs in the camp book.
+- NEXT, in order: (0) THE NEW KINDS off the quarantine: with BESTIARY's 554 fix in, chase the find-a-person step's flake (the clerk's card,
+  tools/bohemia_jobs_the_new_kinds_on_the_phone.js waits 15 s for it) and the sideways finger, then strike its line. (1) JOBS 6's NEXT (2): the goals' next rows (Win Against 12 once a fight's foe count is kept, Player Banner, Sergeant Sash).
+  (2) 497(b), GAP 3 draw him out, GAP 4 the dirty work. (3) the forks: pay by renown (Grok ask), one contract at a time. (4) A hunt as a
+  town's situation (Battle Brothers' 'unhold attacks' goes when the hunt is done). JOBS NINE holds rules 561 and 563 (the board's size, pay
+  against danger): stay off bohemia_board_shelf.js and the pay until its block says it shipped.
+[bb Battle Brothers' events: a kind choice pays +1 to +5 moral reputation and +5 to +15 relations; the deeds the land hears, +25 renown.]
+[analog horror: she says she will tell the whole town, and by the time you reach it the phone already says what you did.]
+
 HANDOFF READY (session_01GKDyus1Gv9oKXapi9Gg7Q8, JOBS 7, rule 523 and JOBS 6's NEXT (1) shipped, 12/6): a fresh JOBS opens on this block.
 LIVE: BUILD 12/6zo - THE HUNTS GO WHERE THE ANIMALS ARE (792588a7c) and BUILD 12/6l - MORE FOLLOWERS (5d6d11631). VOTE
 jobs7-more-followers-12-6 (STAND-IN: the end screen '+25 FOLLOWERS' and the FEED post; the champion planted for the picture) and

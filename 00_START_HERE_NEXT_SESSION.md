@@ -95,6 +95,12 @@ NEW GATE A WHOLE SESSION FITS A CHEAP LAPTOP (~13 min, solo; ratchet gates/BOHEM
 wall to 400: the map's own people sheets, about 290 MB in a lit valley. VOTE plumber15-nothing-stays-behind-12-4.
 records/BOHEMIA_PLUMBER_FIFTEEN_A_WHOLE_SESSION_ON_A_CHEAP_LAPTOP_12_4_26.md
 
+JOBS 8 (jobs-eight-01gkdyus5): 12/6 LATEST -- BUILD 12/6zzb A KIND CHOICE GIVES FOLLOWERS (93708f349), BUILT, NOT YET SEEN (rule 538): a road
+or place choice a town hears of says '+12 FOLLOWERS · CHURCH LIKES YOU' before the tap and pays exactly that (Battle Brothers' relation acts
+x0.8: favor +12, cruel -8/-16, walking on 0); the road no longer settles a town's mood as a job (carrying the sick man cost -25). 'THEY WILL
+HEAR' is gone. THE NEW KINDS answers in 283 s (demo upright; a 1,500 company) and its card check found one real lie: '1 lion', 5 coyotes
+(rule 554, BESTIARY). Its block is handoffs/JOBS.md. VOTE jobs8-a-kind-choice-gives-followers-12-6. Gate A KIND CHOICE GIVES FOLLOWERS.
+FOR ANY LANE WITH A CHOICE A TOWN HEARS: BohemiaRoadEvents.heardTag(mood) is the chip's words; RE.apply pays them (ctx.opt keys the press).
 JOBS 7 (jobs-seven-01gkdyus): 12/6 LATEST -- BUILD 12/6zo THE HUNTS GO WHERE THE ANIMALS ARE (792588a7c) and 12/6l MORE FOLLOWERS (5d6d11631),
 BUILT, NOT YET SEEN. 523 (his A, about x3): a won fight 10 to 40 FOLLOWERS by its men's Battle Brothers worth, a job 50/65/80, no daily loss
 before 250, '+N FOLLOWERS' on the end screen and the FEED; 450 in 6 jobs (was 18). 499(i): 14 lab-beast hunts, each posted only by towns
