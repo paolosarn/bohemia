@@ -145,6 +145,24 @@
     if (n) bagPut(b);
     return n;
   }
+  /* CAMP EIGHT 12/6 (VAMILY rule 522(c), CAMP SEVEN's NEXT (1); records/BOHEMIA_CAMP_EIGHT_THE_MEAT_GOES_FIRST_12_6_26.md; Battle
+     Brothers' Provisions, bb_all/1608: the food that spoils first is eaten first): at nightfall the crew eats the beast meat in the
+     stash before the wagon (the map's bill asks here first), the cut with the fewest minutes left first; a cut feeds
+     meat_stash.smoked.nights_a_cut men a night (the cook's smoking's own count, value-level with selling it), what is left of it stays
+     on the cut (it.left) for the next night; the sacks of people are never eaten here (rule 522(d): the stew's, his call).
+     Returns { fed, cuts, labels, line } */
+  function eat(n) {
+    n = Math.max(0, n | 0); var out = { fed: 0, cuts: 0, labels: [], line: '' }; if (!n || !DATA) return out;
+    var per = Math.max(1, +V('meat_stash.smoked.nights_a_cut', 5) | 0), b = bagGet();
+    b.filter(function (it) { return it && it.kind === 'meat' && it.meat === 'meat'; }).sort(function (a, c) { return (a.fresh | 0) - (c.fresh | 0); }).forEach(function (it) {
+      if (out.fed >= n) return; var left = it.left != null ? Math.max(0, it.left | 0) : per, take = Math.min(left, n - out.fed); if (!(take > 0)) return;
+      out.fed += take; it.left = left - take; if (out.labels.indexOf(it.label) < 0) out.labels.push(it.label); if (it.left <= 0) { it.eaten = true; out.cuts++; } });
+    if (!(out.fed > 0)) return out;
+    bagPut(b.filter(function (it) { return !(it && it.eaten); }));
+    try { out.line = root.BohemiaMoneyWords.fill(out.labels.length > 1 ? V('words.ate_meat_n', 'The crew ate the {label} before they turned.') : V('words.ate_meat', 'The crew ate the {label} before it turned.'), { label: out.labels.join(' and the ') }); } catch (e) { out.line = ''; }
+    LAST.eaten = (LAST.eaten || []).concat([{ fed: out.fed, cuts: out.cuts, labels: out.labels.slice(), at: now() }]).slice(-12);
+    return out;
+  }
   function meatCuts() { return bagGet().filter(function (it) { return it && it.kind === 'meat'; }).length; }
   /* a cut for the stash: its own item, worth what the data says (ECONOMY's to set), sold at any stall, junk by default (one tap sells it) */
   /* ECONOMY TEN 12/6 (rule 522(c)): what a cut is worth is ECONOMY's, the beast's kilo times the cut's kilos (BohemiaStallPrices.meatWorth
@@ -399,6 +417,7 @@
     draw: draw, tap: tap, hitAt: hitAt, tick: tick, arrived: arrived, fightHome: fightHome, take: take, spoil: spoil, cutItem: cutItem, age: age, /* HOME BASE 9 12/6: the stash the cuts lie in, the one reader and writer of it here */ bag: bagGet, bagPut: bagPut, bagRoom: bagRoom,
     /* BOSSES FOUR 12/6: THE COLD's CHILL */ chill: chill, meatCuts: meatCuts,
     /* CAMP SEVEN (rule 522(e)): the camp's cook */ butcherMins: butcherMins, smoke: smoke, atCamp: atCamp, cook: cook,
+    /* CAMP EIGHT (rule 522(c)): the meat goes first at nightfall */ eat: eat,
     /* QUEST LINES ONE (rule 525): the mystery meat for a buyer who asks how fresh */ meatHeld: meatHeld, handMeat: handMeat,
     /* WORLD 21 12/4: the kill a job sends him to (the meat's THE KILL, slices/bohemia_gate_stand.js) is this same picture, at the same
        scale and fade, never a second drawing of a beast on its side (rule 495(b)); null far out, where the dead are not drawn */

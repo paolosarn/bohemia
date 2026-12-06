@@ -10352,6 +10352,12 @@ GATES = [
      "nothing; the top bar's days are his own last three days, red and pulsing under 3, NOBODY HEALS at zero, the batteries' days the "
      "bill's nights, inside the pane and off the phone. --plant: a free dose, the camp running on, a ledger that books nothing, 4 of 4 "
      "red. about 3 min", True),
+    ('THE MEAT GOES FIRST', ['node', 'gates/the_meat_goes_first_gate.js'],
+     "CAMP EIGHT gate, 12/6, VAMILY rule 522(c) ('or the company eats it'; Battle Brothers' Provisions, bb_all/1608: the food that "
+     "spoils first is eaten first; records/BOHEMIA_CAMP_EIGHT_THE_MEAT_GOES_FIRST_12_6_26.md). The demo upright, the map's own nightfall "
+     "bill: a turning coyote, a fresh elk and a sack in the stash, the wagon full: the coyote feeds the crew first (what is left stays on "
+     "the cut), the elk and the sack untouched, the wagon not touched, no battery on food; the next night the rest of the coyote then the "
+     "elk; no meat, the wagon as before; the night names the beast. --plant: the stash never eaten, M1 red. about a minute", True),
     ('THE CARAVAN ON THE ROAD', ['node', 'gates/the_caravan_on_the_road_gate.js'],
      "STAFF 7 gate, 12/6, VAMILY rule 515(b) (Paolo 12/5: 'not every battle has to have the caravan, but probably like in the outdoors, "
      "you're roaming around... most of them will'; Battle Brothers' wagons stand only when the fight comes to the caravan, its escort pays "

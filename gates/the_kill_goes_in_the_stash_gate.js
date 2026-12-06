@@ -98,8 +98,8 @@ async function legsOnce(tag) {
     v1.birds === 0 && v1.lairBirds === 0 && v1b.birds === 0 && v1b.flew >= 1 && v1b.layer && v1.renders <= v1.base + 2, JSON.stringify({ v1, v1b }));
   /* K3 no cart */
   const k3 = await fr.evaluate(() => { const x = city.x, y = city.y, keep = localStorage.getItem('bohemia.bag.v1'); localStorage.setItem('bohemia.bag.v1', JSON.stringify([BohemiaCarcass.hideItem('hides')])); const withMeat = cityStepMins(x, y); localStorage.setItem('bohemia.bag.v1', '[]'); const without = cityStepMins(x, y); localStorage.setItem('bohemia.bag.v1', keep);
-    const C = BohemiaCarcass; return { withMeat, without, api: ['pace', 'haul', 'tell', 'leave', 'eat', 'denFor', 'dressing'].filter(k => k in C), cart: 'cart' in C.state() }; });
-  ok('K3' + tag + ' NO CART: the walk is the same with the hides in the stash; no pace, haul, tell, leave, eat or den', k3.withMeat === k3.without && k3.api.length === 0 && !k3.cart, JSON.stringify(k3));
+    const C = BohemiaCarcass; return { withMeat, without, api: ['pace', 'haul', 'tell', 'leave', 'denFor', 'dressing'].filter(k => k in C)   /* RE-AIMED 12/6 BY CAMP EIGHT (VAMILY rule 522(c), newer than the 11/6 NO: 'or the company eats it'): eat(n) is the night's meal from the stash (the bill asks it, the soonest-spoiling cut first, records/BOHEMIA_CAMP_EIGHT_THE_MEAT_GOES_FIRST_12_6_26.md), never the old cart's eating on the map, so it is off this list; the cart's own hooks stay banned */, cart: 'cart' in C.state() }; });
+  ok('K3' + tag + ' NO CART: the walk is the same with the hides in the stash; no pace, haul, tell, leave or den (eat is the night\'s meal now, rule 522(c))', k3.withMeat === k3.without && k3.api.length === 0 && !k3.cart, JSON.stringify(k3));
   return { c1 };
 }
 
