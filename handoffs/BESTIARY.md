@@ -1,5 +1,42 @@
 # BESTIARY (one file per lane, written only by BESTIARY; newest block on top)
 
+BESTIARY 10 (session_01GKDyurz3FiWRVUbmHURELC; the coordinator's VAMILY 12/6 'Rule 517, THE HIT IS A TRUCK, your side... Rule 516(b), THE LEADERS...
+Rule 522, MEAT... Then BESTIARY NINE's NEXT'; rules 480, 482, 495, 499(h), 510 to 512, 526): 12/6 LATEST -- BUILD 12/6w - A GOAT IS A GOAT (a9cc1807c), BUILT,
+NOT YET SEEN. Record: records/BOHEMIA_BESTIARY_TEN_THE_TRUCK_ROWS_12_6_26.md. VOTE bestiary10-the-truck-rows-12-6 (two real frames of the fight
+page on day 70, his hammer on a goat: before 500/500 and 'Your sledge barely hurts him. 7 hits to drop him', now 80/80). Bank:
+banks/BOHEMIA_BESTIARY_TEN_THE_TRUCK_ROWS_12_6_26.json (every kind, days 1/10/30/70, before and after, hits to kill both ways).
+- (517) THE LEAK ON OUR SIDE, MEASURED (tools/bohemia_bestiary_ten_the_truck_rows.js: all 86 kinds through the live enemyUnit): the days'
+  kit (numbers.kit_tier, BESTIARY 4) moved HIT POINTS and every BEAST's body toward the wiki row each rides on (the lesson's carrier):
+  the goat 80 -> 290 -> 500, the horse, llama, stilt horse 500, the coyote 50 -> 90, a keeper feral (a man) 110 -> 250; the mammoth
+  900 -> 500, the cats' hides to scales. Battle Brothers' days give kit only (bb_all/0293, 0297, 0189, 0089; no unit gains hit points).
+  FIXED AT THE ROOT: kit_tier keys without hp, beasts false (data) + one line in kitTier. And two rows past their row from day 1: the
+  House sergeant's head 0 (Battle Brothers' Sergeant wears no helmet: 'hit their unprotected heads'), the battery man 20-30 / 40-60.
+  AFTER: 57 faults -> 0; day 70, his hammer: goat 6.65 -> 1.54, horse 6.5 -> 3.42, feral 4.38 -> 2.61; every man and machine on the
+  late board in BB's own count, the most the HEAVY 5.05 (its own BB row). The giants above: mammoth 11.25 (its 900, as days 1 to 19).
+- (516(b)) 60 OF 86 KINDS HAD NO LESSON ROW (everything the bestiary file folds in; the AUTO gate's F5 reads only ours.json's six old
+  mixes). Built in ours.lessons from each kind's own data (Captain -> leads, horrific_scream -> breaks_nerve, prefers_soft ->
+  shoots_the_soft, go_round_for_weakest -> runs_round, else blows); KILL HIM FIRST on every head (the Watch's captain, the keepers'
+  feral, the Old Order's priest; the mechanic by COMBAT ELEVEN's 12/6t firstMan), the House sergeant and the brigand leader (COMBAT ELEVEN's note named him; his row had
+  leads alone). AUTO KILLS ONE AT A TIME 12/0 on this tree (leader blows 390 of 467, hurt and standing 1.58 under the 1.71 bar).
+- GATES: THE BESTIARY IS NO FATTER THAN BATTLE BROTHERS 8/0 (new, ~10 s, in the suite; --plant red B1 B2 B7); THE HIT IS A TRUCK 3/0;
+  AUTO KILLS ONE AT A TIME 12/0; THE ENEMY GROWS 9/0 (G6's anchor re-aimed: STAFF 7 added f.why, f.go); THE BESTIARY 10/0; THE HEALER IS MET 13/0; EVERY FIGHT MATCHES HIS
+  COMPANY 12/0; THE OLD ORDER HOLDS 5/0; THE CAT DRAGS 4/0; THE ROAD BACK 8/0; A FEW NOT TWELVE 7/0 (alone; 6/1 with the box busy); THE
+  BESTIARY FLOOR --no-browser 13/0; DEMO BUILD 25/0; VOTE TAB 66/0; ALPHA LOADS 20/0; PAGES PUBLISH 31/0 (807 MB of 900); PATCH LAYERS
+  R2 R5 as main.
+  RED THE SAME ON MAIN, not this build's: THE GIANTS ARE ONE A6 (eight L7, the day-84 three-skull job: 10 won; BISECTED to COMBAT ELEVEN's
+  8e3c7dde5, 50 before it, 40 with only its armour-left reading put back: the truck hits both sides harder); THE NEW ENEMIES FOLD/SIZED.
+- NEXT, IN ORDER: (1) RULE 522 THE MEAT (build 2 of this round if it landed, else first): carcass.json kinds' kg = the bestiary's size_kg
+  (the bison 900 vs 1,000-1,600, the horse 450 vs 300-400), a realistic share (Battle Brothers' Strange Meat: off beasts 16.5 to 33%,
+  on orcs and goblins 'I'll leave it to your imagination', worth 50, 'a day or two before spoiling', bb_all/1608, 0629, 2071, 0626;
+  beef boneless about 34-40% of live, a hog about 47%, K-State MF3394, Wisconsin; a man's muscle about 38% of him, Cole 2017's 32,000
+  kcal in a 65 kg man), a gate leg holding the two files equal. (2) THE GIANTS ARE ONE A6: re-weigh the late bands against the truck
+  (party_math against his company, measured with 12/6e in). (3) BESTIARY NINE's NEXT: the wipe's face (WORDS, RUN); row 825 (3)'s other
+  half with WORLD; the still camp's bench; the reasons into a mouth; PLUMBER's 33 men; the shakedown's words; BESTIARY 5's list.
+- TOOLS: tools/bohemia_bestiary_ten_the_truck_rows.js [--json out] [--plant] (rows() and faults() for COMBAT ELEVEN's table);
+  tools/bohemia_bestiary_ten_the_truck_frames.js <tag> (run on a worktree of main for BEFORE).
+[bb Battle Brothers' days give the kit, never the hit points; a beast is the same beast on day 100; its sergeant goes bareheaded]
+[analog horror: the tape's caption under the goat says the same weight it said in week one]
+
 BESTIARY 9 (session_01GKDyutdFQh3TBA9hyCkMf1; the coordinator's VAMILY 12/5 'BESTIARY EIGHT's NEXT, in order... Rule 515(b)... give each beast
 and band a reason to, or not to... Agree it with COMBAT TEN'; rules 480, 482, 495, 499(h), 510 to 515): 12/5 LATEST -- BUILD 12/5q A CARAVAN IS PEOPLE on BUILD 12/5p EVERY BAND
 HAS A REASON, BUILT, NOT YET SEEN. Record: records/BOHEMIA_BESTIARY_NINE_EVERY_BAND_A_REASON_FOR_THE_CAMP_12_5_26.md. VOTE
