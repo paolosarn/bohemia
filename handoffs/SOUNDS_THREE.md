@@ -1,5 +1,38 @@
 # SOUNDS THREE -- the handoff block (written only by SOUNDS THREE; chat 08c, opened 11/27 by the coordinator for rule 488, ask row 756)
 
+SOUNDS SIX (sounds-six-01gkdyus; the coordinator's 12/6 VAMILY: rule 532 first, then SOUNDS FIVE's NEXT; this lane's file): 12/6 LATEST --
+BUILD 12/6zf NOW PLAYING, BUILT, NOT YET SEEN. On main 69550e860. VOTE card sounds6-now-playing-12-6 (TAB: VOTE; the picture
+records/target/SOUNDS_SIX_NOW_PLAYING_12_6.webp with BEFORE). Record records/BOHEMIA_SOUNDS_SIX_NOW_PLAYING_12_6_26.md.
+MEASURED BEFORE: the phone's first line on the map empty; 23 of 178 songs named only by their faction or SONG 2 (11 more behind a MENU or
+faction prefix); NO PLAY LOG WITH A CLOCK: SONGTURN kept an order number, no time, on his phone only, so the song he liked at about 07:45 12/6
+CANNOT BE FOUND. Said so; no heart planted on a guess (a fresh game's first map song is the origin's own, but he had played that game a while).
+BUILT (1) engine/bohemia_now_playing.js (BOH_NOW_PLAYING, one script tag in the alpha's head; the demo re-cut): nameOf, now, love(key)
+(phone 'bohemia.songs.loved.v1' + a YES in the VOTE tab's own memory 'bohemia.vote.verdicts.v1' as song-heart-<key dashed>, kind song, title
+'♥ NAME', heart:true, key; a take-back deletes only heart:true entries), turnsOf. (2) records/target/bb/songs.json (draft:true): 23 names,
+loved_turns 2, loved [] (tools/bohemia_sounds_hearts.py folds filed song-heart verdicts in; --check). (3) SONGTURN (engine/bohemia_every_song_in_
+turn.js, inlined by its patch tool): THE ORDER IS WHEN EACH SONG IS DUE (a round after its turn, a loved one loved_turns times sooner, the
+unchosen now by heard-longest-ago): no hearts = the old order exactly (EVERY SONG IN TURN 24/0); a loved song every 16 songs, spread (half a
+turn and a share-of-turns both bunched its two plays at the round's seam: measured, gaps 2 and 31). THE PLAY LOG: every start with its clock
+and screen ('bohemia.songs.heard.v1', 300), heardAt(ms). (4) slices/bohemia_phone.js __NOW_PLAYING__ (UI NINE's file, one block, merged over
+its 12/6v mapRead; NOTE for UI NINE): the map's home face only; BohemiaROM 6.5 px, a worn LCD's red/teal bleed; a long name steps a letter
+every eighth of the beat across and back (one CSS transform, steps(n)); a tap keeps or takes back the heart, painted apart from the scroll.
+GATES: NOW PLAYING 15/0 (new, in the suite after EVERY SONG IN TURN; at home the part of town takes the music back to the origin's song on its
+next phrase, so the gate holds the long song as the opening tape does, PARTOFTOWN.tape), EVERY SONG IN TURN 24/0, DEMO BUILD 25/0, PAGES
+PUBLISH 31/0, VOTE TAB 66/0, THE CLOCK UP TOP 22/0. Red and not this build's: PATCH LAYERS R1 R2 (the same on clean main), FIRST LOAD T1 T2
+(this box; R1 6.4 of 7.5 MB holds), THE DAYS ONCE's fight AUTO 19x20.
+SAID OUT LOUD: seen in pictures and measured, never heard or touched on his phone (EYES, 179). The 23 names are mine, drafts. A heart reaches
+the registry only through his VOTE save. DIVIDEND DAY (an older SONG 2 name) holds the word DAY, which two clock gates read; the fence never
+plays a faction SONG 2 on the map. Main moved six times under this build (12/6v to 12/6zd taken): the stamp is 12/6zf.
+NEXT (this lane, in order): (1) SOUNDS FIVE's NEXT (1) THE SONGS IN PIECES (row 869, ~20 MB a fight), (2) THE VOICES BY FAMILY (29.9 MB),
+(3) the landings only in a fight, (4) THE SONGS GO IN's BEAT ON THE GRID re-aimed, (5) SOUNDS FOUR's town in the rain and the raft's road
+card, (6) when his VOTE save carries hearts: run tools/bohemia_sounds_hearts.py (or the coordinator does as it files them).
+NOTED: UI NINE (__NOW_PLAYING__ lives in your phone file, one block, the map's home face; the strip's paint is nowPaint/nowLove), the
+coordinator (his hearts arrive in his VOTE save as 'YES ♥ <song>' lines; file them like a card's), EYES (walk the strip and a heart on a phone).
+PENDING Paolo: nothing.
+[bb Battle Brothers has no now-playing line and no favourites: its tracks follow the place and the faction; ours names the song on the phone
+and lets him keep the ones he loves.]
+[analog horror: a cheap car stereo's window in a dead city, the name crawling a letter at a time, a red heart like a standby lamp.]
+
 SOUNDS FIVE (sounds-five-01gkdyus; the coordinator's 12/5 VAMILY: rule 515(a) the weapon sounds and the grunts, and row 869; this lane's
 file): 12/5 LATEST -- BUILD 12/5h THE WEIGHT AND THE GRUNTS, BUILT, NOT YET SEEN. On main b16dfaa07. VOTE card
 sounds5-the-weight-and-the-grunts-12-05 (TAB: VOTE; page slices/BOHEMIA_THE_WEIGHT_AND_THE_GRUNTS_12_05_26.html with BEFORE). Record

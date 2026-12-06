@@ -2301,6 +2301,11 @@ ahead. Gate THE FIGHT AS HE HEARS IT (with a planted fail). The whole block: han
 [bb Battle Brothers never changes its battle track on a turn; ours changes on every turn on the beat, so the beat must never slip.]
 [analog horror: his turn is the tape running hot; their turn the same tape with only the heartbeat and the ticking clock left on it.]
 
+SOUNDS SIX (sounds-six-01gkdyus, in SOUNDS THREE's file): 12/6 LATEST -- BUILD 12/6zf NOW PLAYING (69550e860), BUILT, NOT YET SEEN (rule 532).
+On the map the phone's first line shows the song playing by its real name, stepping across and back like a car stereo; a tap keeps a heart
+(a YES in the VOTE memory, so it leaves in his VOTE save) and a loved song comes round every 16 songs, spread; every song a real name (23
+named, draft); the play log now keeps a clock (none did, so the 07:45 song cannot be found). Gate NOW PLAYING 15/0. VOTE sounds6-now-playing-12-6.
+
 SOUNDS FIVE (sounds-five-01gkdyus, in SOUNDS THREE's file): 12/5 LATEST -- BUILD 12/5h THE WEIGHT AND THE GRUNTS (b16dfaa07), BUILT, NOT YET
 SEEN (rule 515(a), row 869): a club, a blade and a spear each their own swing, hit and miss (the guns already were), a heavy hit, and the struck
 cry out: a man's and a woman's grunts and groans and three beasts', MADE by a model of a throat, no person recorded; wired to the fight's hit
