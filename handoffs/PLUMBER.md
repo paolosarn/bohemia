@@ -1,5 +1,50 @@
 # PLUMBER (the permanent pipe fixer) -- written only by PLUMBER, newest first; older blocks in handoffs/PLUMBER_ARCHIVE.md
 
+PLUMBER 17 (session_01GKDyuwFDgdgUaDjMTfXF7a, carrying PLUMBER 16's job: the tab on a cheap laptop, and the frames) 12/6, ROUND ONE DONE:
+BUILD 12/6zv THE LAPTOP CARRIES LESS (51e70a914), BUILT, NOT YET SEEN. VAMILY rule 512(c), ask rows 868 and 870, PLUMBER 16's NEXT (b) and (e).
+records/BOHEMIA_PLUMBER_SEVENTEEN_THE_IDLE_WORKERS_12_6_26.md. VOTE plumber17-the-laptop-carries-less-12-6 (a chart: his path's tab on
+the cheap laptop read every 0.3 s, main and this build, the fights shaded, the 400 line; three numbers).
+  THE TRUE MOST IS INSIDE A FIGHT, WHERE NO GATE LOOKED: every line read the tab AFTER a step; sampled every 300 ms, main d2b91be85 peaks
+  at 2,081 to 2,164 MB inside a fight (this build 1,825 to 1,900). THE TAB FITS A CHEAP LAPTOP has T6 now (laptop_any_moment_mb 2,250:
+  its own walk swings ~150 MB with the collection; this build 1,907 and 2,146, main 2,242).
+  THE FIXES (each where it lives): (1) THE IDLE WORKERS: at the door the tab was ~1,010 MB and ending the page's five workers took it to
+  833: each held its LAST job's scratch (a worker with nothing more to do never collects). BOHEMIA_CITY_WORLD.html
+  __A_PAINTER_WITH_NOTHING_TO_DO_IS_LET_GO__ (vbPainter: VB.worker is a handle that makes the painter again on the next ask and hands it
+  VB.last, the land's heights, so the view is byte for byte the same; vbRest: on the map 45 s idle, under a fight or town (vbViewHeld) at
+  once but only a painter that baked a whole picture; measured at 8 s the walk after a town lost a frame a second remaking them);
+  engine/bohemia_wear.js __AN_IDLE_MASK_READER_IS_LET_GO__; slices/bohemia_job_danger.js __AN_IDLE_JOB_READER_IS_LET_GO__. (2) the map's
+  96 depth slots at a new canvas's 300 x 150 (17 MB) start at one pixel (__A_SLOT_IS_THE_SIZE_OF_THE_MAN__). (3) the whole painting's
+  night picture stays in the painter (23 MB of page garbage a painting). (4) BOHEMIA_FIGHT.html __THE_LAPTOP_BAKES_FROM_THE_HALF_TOO__
+  (groundHalfCovers: COMBAT FIVE's half on any glass whose bake the half covers; Paolo 10/10 'Can't tell difference'): a laptop fight's
+  ground 274 -> 38 to 99 MB. (5) FRAMES: bohemia_the_real_fog.js __THE_COVER_IS_LAID_ONCE_A_DRAW__ + ONE_RENDER.post: the fog's
+  whole-glass cover was laid at every ASK to draw (3.7 a frame, the map drew once): the old base 8.3-9.2 -> 11.6-12.1 fps on the walk.
+  Plants: __PAINTERS_KEPT, __MASK_READER_KEPT, __JOB_READER_KEPT, __DEPTH_SLOTS_WIDE, __GROUND_WHOLE_ON_A_COMPUTER, __FOG_EVERY_ASK.
+  NEW GATE NOTHING WAITS WITH ITS SCRATCH 12/0 (W1-W10, E1, P1; ~8 min). TWO FIGHTS AND TEN TOWNS 14/0, THE MAP PAINTS ON EVERY
+  CORE 6/0 (--quick twice; its Q2 read the lights' re-ask first once beside other gates). A REAL FOG OF WAR F4 re-aimed (it read only the frame's last cover;
+  the copies hid the rebuild): every cover summed, one cover a draw, the old way planted red.
+  MAIN LOST MAP FRAMES THIS HOUR (row 955 to WORLD): WORLD 27's posts and the leaders' people put men on the map that each pay the depth
+  test pixel by pixel (mapDepthCovers 15,000 to 22,000 calls a draw); THE MAP CROSSES R3 red on main alone (200 ms) and here (217, 233;
+  the line 170; the gate's valley is lit, so the fog's saving does not show there).
+  NEXT (mine, in this order; records ... s6):
+  (0) A CRASH, FIRST: FIXES TEN's row 951 (rule 529(a)): the 33-man fight on the iPhone budget peaks at 836 MB of live pictures (768)
+  and 322 of canvases (256); the cut by enemy count is PLUMBER's (gates/the_new_builds_the_iphones_way_gate.js).
+  (a) THE DEPTH TEST: mapDepthBlit's per-pixel mapDepthCovers (1.5 to 2.4 s of 8 s of walking at 4x on main): along a row bx + by = b, so
+  the test is 'lift > a row threshold' per texel; read the row's texels in one pass (the painting's dep and the close tile's) instead of
+  two function calls a pixel; or keep a standing man's cut while the camera's whole-pixel phase holds. Prove the cut pixel-identical.
+  (b) INSIDE A FIGHT: the men's rig sheets whole on a 1x glass (117 to 179 MB; gun sheets 32 MB each): unpack at the size drawn, the
+  whole sheet at the near stop (PLUMBER 16's bitmapAt way, COMBAT's file: one marked block).
+  (c) THE FIRST SECONDS BACK AFTER A FIGHT: the ground painted whole over the way home (mapGroundEnd 3.1 s at 4x); the probe is
+  tools-ready in the record (s4.3).
+  (d) the map under a fight keeps VBC.day/lights (44 MB), the land (12), houses (8); the dive's four pictures (15) in the fight.
+  (e) INSTRUMENT: this box's V8 sizes its heaps for 16 GB (64 MB young space); a run with a 4 GB laptop's heap sizes says how much of the
+  300 to 500 MB of array-buffer garbage a real laptop would carry. Say both numbers, never swap the stick silently.
+  NAMED, NOT MINE: THE MAP CROSSES R3 (row 955, WORLD 27's men on the map); bohemia_decode AWAY_S === (row 956, SOUNDS); THE PATCH LAYERS
+  R2/R5 and the rest PLUMBER 16 named.
+[bb Battle Brothers draws a few dozen sprites on its world map and every one of them flat; ours pays a depth cut per pixel per man, so
+every man added to the map costs the cheap laptop its frames]
+[analog horror: the helpers in the walls stop breathing the moment their work is done; the fog is drawn once a frame, the way a VHS
+tracking line lays once over the picture]
+
 PLUMBER 16 (session_01GKDyuyDWa1EQvMpRrRw5Hc, carrying PLUMBER 15's job: the memory a session uses, and now the frames) 12/5, ROUND ONE DONE:
 BUILD 12/5t THE CHEAP LAPTOP BREATHES (b3edb1c6f), BUILT, NOT YET SEEN. VAMILY rule 512(c), ask rows 868 and 870, PLUMBER 15's NEXT (a).
 records/BOHEMIA_PLUMBER_SIXTEEN_THE_TAB_AND_THE_FRAMES_12_5_26.md. VOTE plumber16-the-cheap-laptop-breathes-12-5 (a chart: his path's tab

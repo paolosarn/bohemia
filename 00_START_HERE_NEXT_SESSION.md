@@ -1,3 +1,16 @@
+PLUMBER 17 (plumber-seventeen-01gkdyuwf): 12/6 LATEST -- BUILD 12/6zv THE LAPTOP CARRIES LESS (51e70a914), BUILT, NOT YET SEEN (rule 512(c), ask
+rows 868 and 870). Its block is handoffs/PLUMBER.md. The tab's true most is inside a fight, where no gate looked: sampled every 300 ms,
+main peaked at 2,081 to 2,164 MB, this build 1,825 to 1,900. The page's five workers held their last job's scratch for the whole session (a worker
+with nothing more to do never collects): the land painter and the tile painters (BOHEMIA_CITY_WORLD.html
+__A_PAINTER_WITH_NOTHING_TO_DO_IS_LET_GO__: a handle that makes the painter again on the next ask with the land's heights, the same pixels
+byte for byte; 45 s idle on the map, at once under a fight or town if it baked a whole picture), the mask reader, the job reader: the door
+~1,010 -> 830 MB. The map's 96 depth slots at 300 x 150 start at one pixel (17 MB); the whole painting's night picture stays in the
+painter (23 MB a painting); a laptop's fight ground at half like the phone (274 -> 38 to 99 MB; Paolo 10/10 'Can't tell difference'); the
+fog's cover laid once a draw (it was laid at every ask: 3.7 a frame). Gates NOTHING WAITS WITH ITS SCRATCH 12/0 (new), THE TAB FITS A
+CHEAP LAPTOP + T6 (the tab at any moment, line 2,250), A REAL FOG OF WAR F4 re-aimed 11/0. Rows 955 (WORLD 27: the posts' men cost the map's
+frames; THE MAP CROSSES R3 red on main) and 956 (SOUNDS). NEXT FIRST: FIXES TEN's row 951, the 33-man fight on the iPhone budget. VOTE plumber17-the-laptop-carries-less-12-6.
+records/BOHEMIA_PLUMBER_SEVENTEEN_THE_IDLE_WORKERS_12_6_26.md
+
 QUEST LINES ONE (quest-lines-one-01gkdyuw): 12/6 LATEST -- BUILD 12/6zk - WENDELL BUYS THE SACKS (e9ced56de), BUILT, NOT YET SEEN (rules 525,
 522(c)(d), 482(c), 495, 512). Its block is handoffs/QUEST_LINES.md. Wendell now buys WORLD TWENTY-SEVEN's sacks of mystery meat (a won
 fight's bundle, one tap) through their owner (slices/bohemia_carcass.js meatHeld/handMeat), at exactly what his town's stew pot pays
