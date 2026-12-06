@@ -68,13 +68,13 @@ const read = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
     const R = await page.evaluate(async () => {
       const AC = new AudioContext(); await AC.resume();
       const T = window.SQUIGGLE = BOH_VOICE_RECORDED.make({ dir: '/slices/voice_heard/', lead: true });
-      await T.load(AC); await (T.moreLoading || Promise.resolve());
+      await T.load(AC); await (T.moreLoading || Promise.resolve()); await T.warm(AC);   /* SOUNDS SIX 12/6: every family in before the legs render (a page without the piece decoder decodes each sheet whole, as before) */
       return { ready: T.ready(), more: !!T.more, err: T.err, moreErr: T.moreErr, NUM: { CAP_LEAD: T.NUM.CAP_LEAD, CAP_BG: T.NUM.CAP_BG, QUIET_MS: T.NUM.QUIET_MS } };
     });
     if (!R.ready) throw new Error('the sprite did not load: ' + R.err);
     /* the town's player borrows the shell's sprites, as the walkers' module does */
     await town.evaluate(() => { const T = window.top.SQUIGGLE; const S = window.S = BOH_VOICE_RECORDED.make({ dir: '/slices/voice_heard/' });
-      S.idx = T.idx; S.buf = T.buf; S.shift = T.shift; window.AC = new AudioContext(); return window.AC.resume(); });
+      S.borrow(T);   /* SOUNDS SIX 12/6: the families, borrowed (was the whole sheet's buffer) */ window.AC = new AudioContext(); return window.AC.resume(); });
     const townSay = (text, who) => town.evaluate(([t, w]) => { const h = S.say(t, BOH_VOICE.castVoice('face:' + w), AC, AC.destination, AC.currentTime + 0.05);
       if (!h) return null; window.__h = h; const s0 = h.stop; h.cutAt = null; h.stop = function () { h.cutAt = Date.now(); return s0.apply(h, arguments); }; return { seconds: h.seconds, blips: h.blips, family: h.family }; }, [text, who]);
     const shellSay = (text, who, fromTown) => page.evaluate(([t, w, ft]) => { const AC2 = window.__AC || (window.__AC = new AudioContext());
@@ -101,7 +101,7 @@ const read = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
     const long = 'One battery and a day for any of these, carnal, and if you want the long gun it is two, what goes up the road tonight?';
     const L1 = await shellSay(long, 'person_blues_0', false);
     await idle();
-    const L2 = await page.evaluate(([t]) => { const AC2 = window.__AC; const S2 = BOH_VOICE_RECORDED.make({ dir: '/slices/voice_heard/' }); S2.idx = SQUIGGLE.idx; S2.buf = SQUIGGLE.buf; S2.shift = SQUIGGLE.shift;
+    const L2 = await page.evaluate(([t]) => { const AC2 = window.__AC; const S2 = BOH_VOICE_RECORDED.make({ dir: '/slices/voice_heard/' }); S2.borrow(SQUIGGLE);
       const h = S2.say(t, BOH_VOICE.castVoice('face:person_blues_3'), AC2, AC2.destination, null); return h ? { blips: h.blips, seconds: h.seconds } : null; }, [long]);
     const sq = await page.evaluate(() => { const A = new OfflineAudioContext(1, 44100 * 4, 44100); const s = SQUIGGLE.say('Work is on the board and the men all wait at the posts for you.', BOH_VOICE.castVoice('face:person_blues_0'), A, A.destination, 0.05);
       const B = new OfflineAudioContext(1, 44100 * 4, 44100); const q = SQUIGGLE.say('Do you hear that out past the wash tonight?', BOH_VOICE.castVoice('face:person_blues_0'), B, B.destination, 0.05);

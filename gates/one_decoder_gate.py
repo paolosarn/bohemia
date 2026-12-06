@@ -8,7 +8,7 @@ covers the band the folder's files stay under (its BANDS table), never under 22.
   D2 THE FILES OBEY IT: every mp3 under every folder of the table (re-read whole) keeps its energy over the decode rate's half
      at least 40 dB under the whole file's (Welch, the file's whole length): a new file with treble in a band-limited folder goes
      red here before it ships dull
-  D3 THE PLAYERS USE IT: the voices' two decodes, the deaths', the songs' go through BOH_DECODE; the death and the guns let go after
+  D3 THE PLAYERS USE IT: the voices (a family's frames through engine/bohemia_mp3_pieces.js, SOUNDS SIX 12/6), the deaths', the songs' go through BOH_DECODE; the death and the guns let go after
      a fight (fightOnly); the alpha loads the decoder in its head and the demo is cut with it
   --plant: a file with a 15 kHz tone is put in a band-limited folder's list: D2 must go red.
 Run: python3 gates/one_decoder_gate.py
@@ -83,7 +83,10 @@ death = open(os.path.join(ROOT, 'engine', 'bohemia_death_sounds.js')).read()
 alpha = open(os.path.join(ROOT, 'slices', 'BOHEMIA_ALPHA_0_9.html'), encoding='utf-8').read()
 demo = open(os.path.join(ROOT, 'slices', 'BOHEMIA_DEMO.html'), encoding='utf-8').read()
 checks = {
-    'voices x2': voice.count('root.BOH_DECODE.decode(AC, ab,') == 2,
+    # SOUNDS SIX 12/6 (THE VOICES BY FAMILY): the voices decode a family's frames through the piece decoder, which decodes through
+    # the one decoder; a page with no piece decoder decodes a sheet whole through it, the old way
+    'voices': 'P.piece(AC, sh.ab, sh.F,' in voice and 'root.BOH_DECODE.decode(AC, sh.ab.slice(0), sh.url)' in voice
+              and 'D ? D.decode(AC, bytes, url, band)' in open(os.path.join(ROOT, 'engine', 'bohemia_mp3_pieces.js'), encoding='utf-8').read(),
     'deaths': 'root.BOH_DECODE.decode(AC, ab, u)' in death and 'release: function' in death,
     'songs': 'BOH_DECODE.decode(A, ab,' in alpha,
     'death let go': "BOH_DECODE.fightOnly('death', D)" in alpha,

@@ -83,11 +83,11 @@ const PAGE_LIB = `
   /* THE PLANTED CLICKS, so the ruler is proven able to see one: a take started at its own loudest sample with no ramp (a
      cut at full level), and the same take stopped dead at its loudest sample (the old stop() without its fade) */
   window.planted = async function () {
-    const tk = S.idx.clips['cand-3'].a[0], src = S.buf.getChannelData(0), a0 = Math.round((tk[0] + S.shift) * SR);
+    const F3 = S.fams['cand-3'], tk = S.idx.clips['cand-3'].a[0], src = F3.buf.getChannelData(0), a0 = Math.round((tk[0] + F3.sh) * SR);   /* SOUNDS SIX 12/6: the family's own piece */
     let k = a0; for (let i = a0; i < a0 + Math.round(tk[1] * SR); i++) if (Math.abs(src[i]) > Math.abs(src[k])) k = i;
-    const at = k / SR - S.shift;
+    const at = k / SR - F3.sh;
     async function one(startAt, dur) { const AC = new OfflineAudioContext(1, SR * 2, SR), b = AC.createBufferSource();
-      b.buffer = S.buf; b.connect(AC.destination); b.start(0.3, startAt, dur); return clicks(await AC.startRendering(), 13000); }
+      b.buffer = F3.buf; b.connect(AC.destination); b.start(0.3, startAt + F3.sh, dur); return clicks(await AC.startRendering(), 13000); }
     return { cut_in: await one(at, tk[0] + tk[1] - at), stopped_dead: await one(tk[0], at - tk[0]) }; };
   /* one line, one voice, one engine: dry (for the click ruler) or through the game's chain (for the level) */
   window.render = async function (eng, text, v, wet, gainDb) {
@@ -96,7 +96,7 @@ const PAGE_LIB = `
     const g = AC.createGain(); g.gain.value = Math.pow(10, (gainDb || 0) / 20); g.connect(bus);
     let h;
     if (eng === 'old') h = BOH_VOICE.say(text, v, AC, g, 0.05);
-    else { S.buf = S.buf; h = S.say(text, v, AC, g, 0.05); }
+    else h = S.say(text, v, AC, g, 0.05);
     const buf = await AC.startRendering();
     return { buf: buf, h: h ? { blips: h.blips, seconds: h.seconds, tail: h.tail, family: h.family, creep: h.creep, lpb: h.lpb } : null };
   };
@@ -116,12 +116,12 @@ if (require.main === module) (async () => {
   const res = await pg.evaluate(async ({ L, base, hz, mark }) => {
     window.S = BOH_VOICE_RECORDED.make({ dir: base + 'slices/voice_heard/' });
     const AC0 = new OfflineAudioContext(1, 44100, 44100);
-    await S.load(AC0);
+    await S.load(AC0); await S.warm(AC0);   /* SOUNDS SIX 12/6: every family in (by family now; whole, as before, on a page without the piece decoder) */
     if (!S.ready()) return { err: S.err };
     S.NUM.GAIN_DB = 0;
     const people = ['cand-1', 'cand-2', 'cand-3', 'cand-4', 'cand-6', 'cand-7'].map(BOH_VOICE.voiceOf)
       .concat([0, 1, 2, 3, 4, 5].map(i => BOH_VOICE.castVoice('face:person_reds_' + i)));
-    const out = { old: [], neu: [], clickOld: [], clickNew: [], creep: { lines: 0, breath: 0, inside: 0, dropped: 0, doubled: 0, sag: 0, letters: 0 }, fam: {}, shift: S.shift };
+    const out = { old: [], neu: [], clickOld: [], clickNew: [], creep: { lines: 0, breath: 0, inside: 0, dropped: 0, doubled: 0, sag: 0, letters: 0 }, fam: {}, shift: S.fams['cand-3'] ? S.fams['cand-3'].sh : null };
     /* the same lines, each by the next person; the old engine once, the new at a gain found BY STEPS: the chain's compressor
        bends the level (at 0 dB the new voice is squashed, at -11 it is not), so one subtraction lands it 3 dB off */
     const said = L.map((l, i) => ({ v: people[i % people.length], text: BOH_VOICE.opener(l) }));
@@ -160,5 +160,5 @@ if (require.main === module) (async () => {
   console.log('THE SQUIGGLE LEVEL over ' + res.old.length + ' lines, his six and six cast from his envelope:');
   console.log('  the old voice after the chain ' + mean(res.old).toFixed(1) + ' dB, the new at 0 dB ' + mean(res.neu).toFixed(1) + ' dB -> gain_db ' + gain + ' (the mark ' + MARK + ', found in ' + res.steps.length + ' steps: ' + JSON.stringify(res.steps) + '); a line ' + (res.secOld / res.old.length).toFixed(2) + ' s old, ' + (res.secNew / res.old.length).toFixed(2) + ' s new');
   console.log('  clicks (a 0.5 ms frame above ' + RULER_HZ / 1000 + ' kHz, 20 dB over its neighbours): old ' + idx.level.clicks_old + ', new ' + idx.level.clicks_new + ' (the new\'s worst frame ' + res.worstNew + ' dB over its neighbours); the planted click: ' + JSON.stringify(res.planted));
-  console.log('  the creep: ' + JSON.stringify(res.creep) + '  families ' + JSON.stringify(res.fam) + '  the decoder shift ' + res.shift.toFixed(4) + ' s');
+  console.log('  the creep: ' + JSON.stringify(res.creep) + '  families ' + JSON.stringify(res.fam) + '  the decoder shift ' + (res.shift == null ? 'by family' : res.shift.toFixed(4) + ' s'));
 })().catch(e => { console.error(e); process.exit(1); });

@@ -39,6 +39,7 @@
 <script src="../engine/bohemia_haptics.js"></script>
 <script src="../engine/bohemia_water_heard.js"></script>  <!-- SOUNDS FOUR 12/4 (rule 501): the rain, the washes running, far thunder, the raft and the lake boat, heard on the map -->
 <script src="../engine/bohemia_decode.js"></script>  <!-- SOUNDS FIVE 12/5 (row 869, rule 512(c)): ONE DECODER, at the rate each sound's band needs (the voices, the deaths and the songs at half the memory, the same sound), and the fight's own sounds let go after the fight -->
+<script src="../engine/bohemia_mp3_pieces.js"></script>  <!-- SOUNDS SIX 12/6 (row 869, rule 512(c)): an mp3 decoded in pieces, only the part that will play (the voices by family) -->
 <script src="../engine/bohemia_now_playing.js"></script>  <!-- SOUNDS SIX 12/6 (rule 532): every song its real name, the song playing now for the phone's first line on the map, a heart on the songs he loves (they play more) -->
 <!-- __IT_GOES_ON_HIS_HOME_SCREEN__ -- IT GOES ON HIS HOME SCREEN (demo board row 6).
      iOS DOES NOT read the manifest's icons for the springboard: it reads
@@ -503,7 +504,7 @@ button.opt.on{ border-color:var(--acc); color:var(--acc); }
 }
 </script>
 <script id="demo-flag-early">window.__BOHEMIA_DEMO_BUILD = true;</script>
-<script id="demo-cast-early">window.__DEMO_CAST={state:"none",key:"ebb96e30dd22b9a0",raw:null,wait:[],at:0,end:function(){}};</script>
+<script id="demo-cast-early">window.__DEMO_CAST={state:"none",key:"a005d1c9cc849147",raw:null,wait:[],at:0,end:function(){}};</script>
 <style id="demo-cut">
 /* THE DEMO HAS NO TAB BAR. #app is a flex column of #tabs then
    #stage{flex:1}, so hiding the bar hands the game the whole screen.
@@ -1611,7 +1612,7 @@ var BOH_FRONT_LOGO_B64 = "iVBORw0KGgoAAAANSUhEUgAAAZAAAACCCAIAAADntAm/AADrU0lEQV
        silent with every source check still green. The gate caught it.) -->
   <div id="standalonenote" style="display:none;position:absolute;left:14px;right:14px;bottom:34px;
        font:11px ui-monospace,monospace;color:#8d7c5e;letter-spacing:1px;line-height:1.5;text-align:center"></div>
-  <div id="buildstamp" style="position:absolute;bottom:10px;left:0;right:0;text-align:center;font:10px ui-monospace,monospace;color:#6a5a3e;letter-spacing:2px">DEMO - BUILD 12/6zo - THE HUNTS GO WHERE THE ANIMALS ARE</div>
+  <div id="buildstamp" style="position:absolute;bottom:10px;left:0;right:0;text-align:center;font:10px ui-monospace,monospace;color:#6a5a3e;letter-spacing:2px">DEMO - BUILD 12/6zr - THE VOICES BY FAMILY</div>
   <!-- THIS TAG CLOSES THE FRONT SPLASH. IT IS ON ITS OWN LINE ON PURPOSE.
        Twice on 8/2 a lane updating the build stamp above ate it, which nested
        the whole app inside the splash - so tapping the splash hid the splash
@@ -25868,9 +25869,22 @@ try { if (window.BOH_EVERY_SONG_IN_TURN) BOH_EVERY_SONG_IN_TURN.install(window);
        frame around it), detached or closed, the line fades out in 15 ms.
 
      const S = BOH_VOICE_RECORDED.make({ dir: 'voice_heard/', clock: fn -> MUS, lead: true|false });
-     S.load(AC)                       fetch and decode (once); until it is in, the
+     S.load(AC)                       fetch the first sheet, find where this browser puts its sound,
+                                      decode the first family and the breaths; until it is in, the
                                       caller speaks the old way (engine/bohemia_voice.js)
      S.ready()
+     S.fam(AC, id) -> Promise         one family decoded from its own frames (THE VOICES BY FAMILY)
+     S.warm(AC[, ids]) -> Promise     every family (or these) decoded: for a render that must not wait
+     S.borrow(T)                      speak through another player's families: one copy on the phone
+     S.held()                         { families, mb, sheets }: what is decoded now
+
+   THE VOICES BY FAMILY (SOUNDS SIX 12/6, row 869, VAMILY rule 512(c)). MEASURED (SOUNDS FIVE's census, 12/5): the two sheets
+   decoded whole were 29.9 MB held all session (10.6 and 19.4 at 22.05 kHz), half of every sound the game held; a town hears
+   three or four of the 26 families. NOW each family is decoded from its own frames of the sheet when it first speaks
+   (engine/bohemia_mp3_pieces.js: the same samples, measured: bit for bit at the file's rate, within one sample's phase at
+   22.05 kHz), 0.8 to 1.9 MB each, the last FAMS_HELD used kept, the rest let go. A voice not in yet is said by the nearest
+   family in by pitch while its own decodes (as the twenty real people always were before their sheet came), so from its
+   second line on a person is his own voice. A page with no piece decoder decodes a sheet whole, the old way.
      S.say(text, v, AC, dest, when, mood, opts)  -> { blips, seconds, start, recorded:true,
                                       family, creep:{dropped,doubled,breath,sag}, stop() }
                                       opts: { src: the window that asked, lead, cap }
@@ -25889,8 +25903,21 @@ try { if (window.BOH_EVERY_SONG_IN_TURN) BOH_EVERY_SONG_IN_TURN.install(window);
     GAIN_DB: 0,                            /* set by the level the tool measured: index.gain_db */
     /* THE FLOOR (10/25, rule 164 item 19): letters a line keeps (a line for him, a mutter), the silence a mutter waits
        for after any line ends, how often the top window looks for a frame he has left */
-    CAP_LEAD: 12, CAP_BG: 7, QUIET_MS: 400, SWEEP_MS: 100
+    CAP_LEAD: 12, CAP_BG: 7, QUIET_MS: 400, SWEEP_MS: 100,
+    /* THE VOICES BY FAMILY (SOUNDS SIX 12/6): the families kept decoded at once (each 0.8 to 1.9 MB at 22.05 kHz), the rest let go */
+    FAMS_HELD: 8
   };
+  var BREATH = '#breaths';   /* the breaths' own piece of the first sheet */
+  var USE = 0;               /* the order families were last used in (a count, never the clock: two in one millisecond keep their order) */
+  /* a family's (or the breaths') span on its sheet, in the sheet's seconds */
+  function spanOf(M, id) {
+    var takes = [];
+    if (id === BREATH) takes = M.breaths || [];
+    else { var c = M.clips[id] || {}; for (var l in c) takes = takes.concat(c[l]); }
+    if (!takes.length) return null;
+    var a = Infinity, z = 0; takes.forEach(function (t) { a = Math.min(a, t[0]); z = Math.max(z, t[0] + t[1]); });
+    return [Math.max(0, a - 0.02), z + 0.03];
+  }
 
   /* ---------------- THE FLOOR: one voice at a time, across every frame ---------------- */
   var FLOOR_ROOT = (function () { try { var t = root.top; if (t && t.document) return t; } catch (_e) {} return root; })();
@@ -26045,63 +26072,141 @@ try { if (window.BOH_EVERY_SONG_IN_TURN) BOH_EVERY_SONG_IN_TURN.install(window);
     var S = {
       NUM: NUM, dir: opts.dir || 'voice_heard/', idx: null, buf: null, shift: 0, loading: null, err: null,
       clock: opts.clock || null, said: 0, log: [], lead: !!opts.lead,
-      ready: function () { return !!(this.idx && this.buf); },
+      sheets: {}, fams: {}, famLoad: {}, owner: null, AC: null, more: null, moreErr: null, moreLoading: null,
+      ready: function () {
+        if (this.owner) return this.owner.ready();
+        var six = this.sheets.six; return !!(this.idx && six && six.c != null && this.famsIn() > 0);
+      },
+      famsIn: function () { var n = 0; for (var k in this.fams) if (k !== BREATH) n++; return n; },
       load: function (AC) {
-        var self = this; if (this.loading || this.ready() || !AC) return this.loading;
+        var self = this; if (this.owner || this.loading || this.ready() || !AC) return this.loading;
+        this.AC = this.AC || AC;
         this.loading = fetch(this.dir + 'index.json').then(function (r) { if (!r.ok) throw new Error('index ' + r.status); return r.json(); })
           .then(function (idx) {
-            return fetch(self.dir + idx.file).then(function (r) { if (!r.ok) throw new Error(idx.file + ' ' + r.status); return r.arrayBuffer(); })
-              .then(function (ab) { return (root.BOH_DECODE ? root.BOH_DECODE.decode(AC, ab, self.dir + idx.file) : new Promise(function (res, rej) { AC.decodeAudioData(ab, res, rej); })); })   /* the one decoder: the voices' band ends under 11 kHz, so 22.05 kHz holds them whole at half the memory (SOUNDS FIVE 12/5, row 869) */
-              .then(function (b) {
-                /* WHERE THE DECODER PUT THE FIRST TAKE. An mp3 carries an encoder delay that some decoders keep and some
-                   trim; the tool wrote where the first take's first sample over -40 dBFS sits, so look for it here and
-                   move every take by the difference, instead of trusting one browser's habit. */
-                var d = b.getChannelData(0), n = Math.min(d.length, Math.floor(b.sampleRate * (idx.onset + 0.25))), k;
-                for (k = 0; k < n; k++) if (Math.abs(d[k]) > 0.01) break;
-                self.shift = (k < n) ? (k / b.sampleRate - idx.onset) : 0;
-                if (Math.abs(self.shift) > 0.08) self.shift = 0;
-                NUM.GAIN_DB = idx.gain_db || 0;
-                self.buf = b; self.idx = idx; self.loading = null;
-                self.loadMore(AC);
-              });
+            self.idx = idx; NUM.GAIN_DB = idx.gain_db || 0;
+            /* the first family and the breaths, so the first line has a voice; every other family when it first speaks */
+            return Promise.all([self.fam(AC, idx.families[0].id), self.fam(AC, BREATH)]);
           })
+          .then(function () { self.loading = null; self.loadMore(AC); })
           .catch(function (e) { self.err = String(e); self.loading = null; });
         return this.loading;
       },
-      /* the twenty more (10/25): their own sprite, after the first is in, its decoder's offset found the same way */
-      more: null, moreErr: null, moreLoading: null,
-      loadMore: function (AC) {
-        var self = this, M = this.idx && this.idx.more; if (!M || this.more || this.moreLoading || !AC) return this.moreLoading;
-        this.moreLoading = fetch(this.dir + M.file).then(function (r) { if (!r.ok) throw new Error(M.file + ' ' + r.status); return r.arrayBuffer(); })
-          .then(function (ab) { return (root.BOH_DECODE ? root.BOH_DECODE.decode(AC, ab, self.dir + M.file) : new Promise(function (res, rej) { AC.decodeAudioData(ab, res, rej); })); })   /* the one decoder (12/5) */
+      /* a sheet: its bytes (kept: 0.75 and 1.38 MB), its frames, and where this browser puts its sound in a piece */
+      sheet: function (AC, which) {
+        var self = this, sh = this.sheets[which]; if (sh) return sh.loading || Promise.resolve(sh);
+        var M = which === 'six' ? this.idx : this.idx.more, P = root.BOH_PIECES;
+        sh = this.sheets[which] = { url: this.dir + M.file, c: null, ab: null, F: null };
+        sh.loading = fetch(sh.url).then(function (r) { if (!r.ok) throw new Error(M.file + ' ' + r.status); return r.arrayBuffer(); })
+          .then(function (ab) {
+            sh.ab = ab;
+            if (!P) return self.whole(AC, sh, M).then(function () { return 0; });   /* no piece decoder: the sheet whole, as it comes in (the old way) */
+            sh.F = P.frames(ab);
+            return P.calibrate(AC, ab, sh.F, M.onset, sh.url);
+          })
+          .then(function (c) { sh.c = Math.abs(c) > 0.12 ? 0 : c; sh.loading = null; return sh; },
+            function (e) { delete self.sheets[which]; throw e; });
+        return sh.loading;
+      },
+      /* A WHOLE SHEET, THE OLD WAY (a page with no piece decoder): decoded once, where the decoder put the first take found
+         (an mp3 carries an encoder delay that some decoders keep and some trim; the tool wrote where the first take's first
+         sample over -40 dBFS sits) */
+      whole: function (AC, sh, M) {
+        if (sh.whole) return sh.whole;
+        sh.whole = (root.BOH_DECODE ? root.BOH_DECODE.decode(AC, sh.ab.slice(0), sh.url) : new Promise(function (res, rej) { AC.decodeAudioData(sh.ab.slice(0), res, rej); }))
           .then(function (b) {
             var d = b.getChannelData(0), n = Math.min(d.length, Math.floor(b.sampleRate * (M.onset + 0.25))), k;
             for (k = 0; k < n; k++) if (Math.abs(d[k]) > 0.01) break;
-            var sh = (k < n) ? (k / b.sampleRate - M.onset) : 0; if (Math.abs(sh) > 0.08) sh = 0;
-            self.more = { buf: b, shift: sh }; self.moreLoading = null;
-          })
+            var x = (k < n) ? (k / b.sampleRate - M.onset) : 0; if (Math.abs(x) > 0.08) x = 0;
+            sh.done = { buf: b, sh: x }; return sh.done;
+          });
+        return sh.whole;
+      },
+      /* ONE FAMILY (or the breaths) decoded from its own frames, kept while it is among the last FAMS_HELD used */
+      fam: function (AC, id) {
+        if (this.owner) return this.owner.fam(AC, id);
+        var self = this, idx = this.idx; AC = this.AC || AC; this.AC = AC;
+        if (this.fams[id]) { this.fams[id].used = ++USE; return Promise.resolve(this.fams[id]); }
+        if (this.famLoad[id]) return this.famLoad[id];
+        if (!idx || !AC) return Promise.reject(new Error('not loaded'));
+        var inMore = id !== BREATH && !idx.clips[id], M = inMore ? idx.more : idx, span = M && spanOf(M, id);
+        if (!span) return Promise.reject(new Error('no family ' + id));
+        var p = this.sheet(AC, inMore ? 'more' : 'six').then(function (sh) {
+          var P = root.BOH_PIECES;
+          if (!P || !sh.F) return self.whole(AC, sh, M).then(function (w) { return { buf: w.buf, sh: w.sh, whole: true }; });
+          var f = P.span(sh.F, span[0], span[1]);
+          return P.piece(AC, sh.ab, sh.F, f[0], f[1], sh.url).then(function (buf) { return { buf: buf, sh: P.map(sh.F, sh.c, f[0]) }; });
+        }).then(function (got) {
+          var e = { buf: got.buf, sh: got.sh, used: ++USE, more: inMore, whole: !!got.whole }; self.fams[id] = e; delete self.famLoad[id]; self.trim(); return e;
+        }, function (e) { delete self.famLoad[id]; self.err = String(e); throw e; });
+        this.famLoad[id] = p; return p;
+      },
+      /* a family in now, or null (and its decode begun) */
+      famNow: function (id, AC) {
+        if (this.owner) return this.owner.famNow(id, AC);
+        var f = this.fams[id]; if (f) { f.used = ++USE; return f; }
+        /* a sheet decoded whole (a page with no piece decoder) holds every family on it: at once, the old way */
+        var idx = this.idx, sh = idx && this.sheets[id !== BREATH && !idx.clips[id] ? 'more' : 'six'];
+        if (sh && sh.done) { f = this.fams[id] = { buf: sh.done.buf, sh: sh.done.sh, used: ++USE, more: id !== BREATH && !idx.clips[id], whole: true }; return f; }
+        try { this.fam(AC, id).catch(function () {}); } catch (_e) {}
+        return null;
+      },
+      /* the families let go past FAMS_HELD, the longest unused first (the breaths stay; a buffer still sounding is its
+         source's own until it ends) */
+      trim: function () {
+        var self = this, ks = Object.keys(this.fams).filter(function (k) { return k !== BREATH && !self.fams[k].whole; });
+        if (ks.length <= NUM.FAMS_HELD) return;
+        ks.sort(function (a, b) { return self.fams[a].used - self.fams[b].used; });
+        ks.slice(0, ks.length - NUM.FAMS_HELD).forEach(function (k) { delete self.fams[k]; });
+      },
+      warm: function (AC, ids) {
+        var self = this, idx = this.owner ? this.owner.idx : this.idx; if (!idx) return Promise.resolve([]);
+        ids = ids || idx.families.map(function (f) { return f.id; }).concat(((idx.more && idx.more.families) || []).map(function (f) { return f.id; }));
+        var keep = NUM.FAMS_HELD; NUM.FAMS_HELD = Math.max(keep, ids.length);   /* a render asked for them all: none let go meanwhile */
+        return Promise.all(ids.map(function (id) { return self.fam(AC, id); })).then(function (r) { NUM.FAMS_HELD = keep; return r; }, function (e) { NUM.FAMS_HELD = keep; throw e; });
+      },
+      borrow: function (T) { this.owner = T; this.idx = T.idx; this.borrowed = true; return this; },
+      held: function () {
+        var o = this.owner || this, mb = 0, ids = Object.keys(o.fams), seen = [];
+        ids.forEach(function (k) { var b = o.fams[k].buf; if (seen.indexOf(b) >= 0) return; seen.push(b); mb += b.length * b.numberOfChannels * 4 / 1048576; });
+        return { families: ids.filter(function (k) { return k !== BREATH; }), mb: +mb.toFixed(2), sheets: Object.keys(o.sheets) };
+      },
+      /* the twenty more (10/25): their sheet's bytes after the first is in, where this browser puts its sound found the same way */
+      loadMore: function (AC) {
+        var self = this, M = this.idx && this.idx.more; if (this.owner || !M || this.more || this.moreLoading || !AC) return this.moreLoading;
+        this.moreLoading = this.sheet(AC, 'more').then(function (sh) { self.more = sh; self.moreLoading = null; })
           .catch(function (e) { self.moreErr = String(e); self.moreLoading = null; });
         return this.moreLoading;
       },
-      /* a player that borrowed the shell's first sprite (the town's walkers) borrows its second too: one copy on the phone */
+      /* the twenty's sheet is in (or the shell's is, for a player that borrows) */
       moreOf: function () {
+        if (this.owner) return this.owner.moreOf();
         if (this.more) return this.more;
         try { var T = FLOOR_ROOT.SQUIGGLE; if (T && T !== this && T.more && T.idx === this.idx) return T.more; } catch (_e) {}
         return null;
       },
+      /* the nearest family in by pitch to the one wanted, while the wanted one decodes */
+      nearestIn: function (want) {
+        var o = this.owner || this, idx = this.idx, best = null, bd = 1e9;
+        idx.families.map(function (f) { return { fam: f, more: false }; }).concat(((idx.more && idx.more.families) || []).map(function (f) { return { fam: f, more: true }; }))
+          .forEach(function (c) { if (!o.fams[c.fam.id]) return; var d = Math.abs(Math.log(want.f0 / c.fam.f0)); if (d < bd) { bd = d; best = c; } });
+        return best;
+      },
 
       say: function (text, v, AC, dest, when, mood, o) {
         if (!this.ready() || !AC || !dest || !v) return null;
-        var idx = this.idx, buf = this.buf, self = this;
+        var idx = this.idx, buf = null, self = this;
         o = o || {}; var lead = (o.lead != null) ? !!o.lead : this.lead;
         var BV = root.BOH_VOICE;
         var raw = String(text == null ? '' : text);
         var m = (mood === undefined) ? (BV && BV.moodOf ? BV.moodOf(raw) : { arousal: 0, valence: 0 }) : (mood || { arousal: 0, valence: 0 });
         var a = clamp(m.arousal || 0, -1, 1), val = clamp(m.valence || 0, -1, 1);
         var MO = this.moreOf(), pf = pickFamily(idx, v, o.sex !== undefined ? o.sex : sexOf(v.seed, o.src), !!MO);
+        /* THE VOICES BY FAMILY: his family's piece, or (while it decodes) the nearest one in by pitch */
+        var FB = this.famNow(pf.fam.id, AC);
+        if (!FB) { var nb = this.nearestIn(pf.fam); if (!nb) return null; pf = { fam: nb.fam, more: nb.more, waiting: pf.waiting || pf.fam.id }; FB = this.famNow(nb.fam.id, AC); if (!FB) return null; }
         var fam = pf.fam, clips = pf.more ? idx.more.clips[fam.id] : idx.clips[fam.id];
-        if (pf.more) { buf = MO.buf; }
-        var shiftNow = pf.more ? MO.shift : self.shift;
+        buf = FB.buf;
+        var shiftNow = FB.sh, BRS = this.famNow(BREATH, AC);
         var rand = rng(hash('squiggle|' + v.seed + '|' + raw));
 
         /* HIS PITCH inside his family, and the mood's (Scherer; Juslin & Laukka: roused is higher), on the playback rate */
@@ -26126,7 +26231,7 @@ try { if (window.BOH_EVERY_SONG_IN_TURN) BOH_EVERY_SONG_IN_TURN.install(window);
         var sagN = q ? 0 : (spoken >= 8 ? 3 + ((rand() * 2) | 0) : 0);
         var sagD = NUM.SAG_MIN + rand() * (NUM.SAG_MAX - NUM.SAG_MIN);
         var breathAt = -1, breathAfter = false;
-        if (idx.breaths && idx.breaths.length && rand() < NUM.BREATH_P) {
+        if (BRS && idx.breaths && idx.breaths.length && rand() < NUM.BREATH_P) {
           var gaps = []; for (var gi = 0; gi < L.length; gi++) if (L[gi] === ' ') gaps.push(gi);
           if (gaps.length >= 3 && rand() < 0.45) breathAt = gaps[1 + ((rand() * (gaps.length - 2)) | 0)];
           else breathAfter = true;
@@ -26147,9 +26252,9 @@ try { if (window.BOH_EVERY_SONG_IN_TURN) BOH_EVERY_SONG_IN_TURN.install(window);
         var lineOut = AC.createGain(); lineOut.gain.value = 1; lineOut.connect(dest);
         var lastWeird = -9, rates = [], i, ch;
 
-        function blip(at, take, rate0, rate1, gain, dropped) {
-          var s = AC.createBufferSource(), g = AC.createGain(), node = g, dur = take[1];
-          s.buffer = buf;
+        function blip(at, take, rate0, rate1, gain, dropped, from) {
+          var s = AC.createBufferSource(), g = AC.createGain(), node = g, dur = take[1], off = from ? from.sh : shiftNow;
+          s.buffer = from ? from.buf : buf;
           /* A NEW GAIN IS 1 UNTIL ITS FIRST EVENT. A source started between two samples hands out its first frame before the
              envelope's 0 applies, and at gain 1 that frame is a one-sample spike: the click the gate found on a doubled
              syllable (60.9 dB over its neighbours, 10/24). Born at zero, there is no such frame. */
@@ -26164,7 +26269,7 @@ try { if (window.BOH_EVERY_SONG_IN_TURN) BOH_EVERY_SONG_IN_TURN.install(window);
           s.connect(g);
           if (dropped) { var lp = AC.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 600; lp.Q.value = 0.5; g.connect(lp); node = lp; }
           node.connect(lineOut);
-          s.start(at, Math.max(0, take[0] + shiftNow), dur);
+          s.start(at, Math.max(0, take[0] + off), dur);
           s.stop(at + real + 0.01);
           live.push({ s: s, g: g });
           return real;
@@ -26178,7 +26283,7 @@ try { if (window.BOH_EVERY_SONG_IN_TURN) BOH_EVERY_SONG_IN_TURN.install(window);
         function breath(at) {
           var B = idx.breaths[(rand() * idx.breaths.length) | 0];
           var r = pitch * (0.92 + rand() * 0.08);
-          return { real: blip(at, B, r, r, amp0 * 0.9, false), take: B };
+          return { real: blip(at, B, r, r, amp0 * 0.9, false, BRS), take: B };
         }
 
         for (i = 0; i < L.length; i++) {

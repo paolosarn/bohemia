@@ -21,7 +21,7 @@
      edge of town, from nobody you can see.
    - THE VOICE IS THE PERSON: a walker's voice is castVoice('face:' + look), the same voice the shell gives that face when he
      talks to you (ONE ID, ONE WHOLE PERSON), said by SOUNDS' recorded squiggle (engine/bohemia_voice_recorded.js). The
-     decoded bank (125 s, about 22 MB) is BORROWED from the shell when the shell has it (window.top.SQUIGGLE: an AudioBuffer
+     decoded bank (by family since SOUNDS SIX 12/6: each family decoded once, where the shell keeps it) is BORROWED from the shell when the shell has it (window.top.SQUIGGLE: an AudioBuffer
      is not tied to one context), so the phone never holds it twice; a screen opened alone loads its own.
    The sounds of the jobs: slices/settlement/heard_jobs/ (tools/bohemia_run2_job_sounds.py: CC0 recordings from SOUNDS' bank
    through SOUNDS' chain). The lines are draft:true and never shown: they only give the squiggle its letters.
@@ -143,7 +143,8 @@
     if(SQ.ready()) return SQ;
     var T = null; try{ if(window.top && window.top !== window) T = window.top.SQUIGGLE || null; }catch(e){ T = null; }
     if(T){
-      if(T.ready && T.ready() && T.idx && T.buf){ SQ.idx = T.idx; SQ.buf = T.buf; SQ.shift = T.shift || 0; M.NUM.GAIN_DB = T.idx.gain_db || 0; SQ.borrowed = true; return SQ; }
+      /* SOUNDS SIX 12/6 (THE VOICES BY FAMILY): the shell's families, one copy on the phone (each family decoded once, where the shell keeps it) */
+      if(T.ready && T.ready() && T.idx && T.borrow){ SQ.borrow(T); M.NUM.GAIN_DB = T.idx.gain_db || 0; return SQ; }
       return null;   /* the shell is loading it: wait, never a second copy */
     }
     if(!ownLoad && AC){ ownLoad = true; SQ.load(AC); }   /* opened alone (a gate, the judge page): its own copy */

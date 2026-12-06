@@ -9129,6 +9129,11 @@ GATES = [
      "a real touch keeps a heart (lit, loved, a YES on song-heart-<key> in the VOTE tab's own memory) and a second takes it back; the play log keeps every song started with its clock and screen and answers a moment; "
      "four hours of the rotation with one song loved: twice the others' turns, spread every 16 songs, never twice in a row; THE PLANTS: no love's weight, no extra turns; no songs' module, an empty strip. "
      "MEASURED BEFORE: the map's first line empty; 23 songs named only by their faction or a SONG 2, 11 behind a MENU or faction prefix; no play log with a clock (the song he liked at 07:50 12/6 cannot be found). green at registration 15/0, about 2 minutes", True),
+    ('THE VOICES BY FAMILY', ['node', 'gates/the_voices_by_family_gate.js'],
+     "SOUNDS SIX gate, 12/6, ask row 869, VAMILY rule 512(c) (a session's memory about half; the crash was memory): engine/bohemia_mp3_pieces.js by one script tag in the alpha and the demo, the voice engine inlined, the town's walkers borrow the shell's families; "
+     "every one of the 26 voice families and the breaths decoded from its own frames against the whole sheet's decode, identical sample for sample at 44.1 kHz and within one sample at 22.05 kHz; "
+     "in the real demo the first line recorded, his own family from his second line, no sheet decoded whole, a fraction held; fourteen people: at most FAMS_HELD families held; a borrowing player decodes nothing; THE PLANT: no piece decoder holds the sheets whole. "
+     "MEASURED BEFORE: 29.9 MB held all session (the two sheets whole). green at registration 12/0 (4.5 MB after one speaker, 8.78 MB after fourteen), about 2 minutes", True),
     ('THE FIGHT AS HE HEARS IT', ['node', 'gates/the_fight_as_he_hears_it_gate.js', '--fast'],
      "SOUNDS TWO gate, 11/7, rule 427(a) (asks 47, 88, 127, 212: music in every fight from the first frame to the end screen; the songs at three levels; his turn at least 6 dB harder, the full drums and the lead only on his; every action on the beat by hand and on AUTO; one pace for every turn). "
      "OFF THE AUDIO: four AudioWorklet ears on the demo's own graph (the music after his slider and the lift, the same through a phone, the effects bus, the end of the chain) in the real road fight: "
