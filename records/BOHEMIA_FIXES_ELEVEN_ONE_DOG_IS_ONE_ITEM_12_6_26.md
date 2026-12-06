@@ -65,5 +65,18 @@ the files and the crew screen still one dog on DESI. PLANT: the old name 'BELT (
 Re-aimed to the newer ruling, never loosened: THE DOG FOR SALE A3 and THE BAG IN HIS GAME D1 read ACCESSORY now; THE DOG BREAKS
 LOOSE P1 reads the line's new name.
 
+## s6 WHAT SHIPPED, AND WHAT THE ROUND FOUND ON THE WAY
+
+- BUILD 12/6zzzc - ONE DOG, ONE ITEM, c9e8f8fe1 on main (three rebases: main moved under it three times this hour); the deploy
+  2a596f86a SUCCESS contains it. VOTE fixes11-one-dog-is-one-item-12-6 (8b6ea9286), the picture before and now.
+- ONE DOG IS ONE ITEM 6/0 alone on the tree that shipped and on main after it; --plant red. THE DOG FOR SALE 12/0, THE DOG BREAKS
+  LOOSE 8/0, THE BAG IN HIS GAME D1 to D3 green (re-aimed to ACCESSORY); VOTE TAB 66/0; THE WEIGHT 9/0; PAGES PUBLISH 31/0.
+- UI TEN (rule 549) put a man's slots under INVENTORY, the phone's tab: a man with a level waiting opens on STATS. The gate taps
+  INVENTORY as he would (#bohphone .crewp .ctabs, the two-hander gate's way).
+- MAIN'S REDS, measured, not fixed here (each its owner's system): ask row 990, THE BAG IN HIS GAME F1/L1: the board's last job is now
+  a debt to collect; walked there, nothing happens for 200 s (JOBS). Ask row 991, the camp's pitch waits forever after the kennel and the
+  crew screen (CAMP). Old and unchanged: THE PATCH LAYERS R1 and R2 (other lanes' blocks), GATE REGISTRY's 50 orphans, REPO BUDGET's
+  26-day-old reading.
+
 [bb Battle Brothers' paper doll names the slot ACCESSORY; the hound in it is the item, and an empty slot is just empty]
 [analog horror: three men, three tags that all read DOG, and one leash]
