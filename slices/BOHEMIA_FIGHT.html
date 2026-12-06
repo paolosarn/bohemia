@@ -13689,6 +13689,14 @@ function stripFace(v, css, now) {
 const JOB_ICON = { pipe: 'mace_mastery', mace: 'mace_mastery', sledge: 'hammer_mastery', hammer: 'hammer_mastery', pistol: 'dagger_mastery', dagger: 'dagger_mastery',
   rifle: 'crossbow_mastery', crossbow: 'crossbow_mastery', shotgun: 'crossbow_mastery', firearm: 'crossbow_mastery', bottles: 'throwing_mastery', throwing: 'throwing_mastery',
   axe: 'axe_mastery', sword: 'sword_mastery', cleaver: 'cleaver_mastery', spear: 'spear_mastery', polearm: 'polearm_mastery', flail: 'flail_mastery', bow: 'bow_mastery' };
+/* WHAT HE WILL HIT WITH (FIGHT SCREEN 8, ask row 943, FOUND BY EYES 7 12/6; rule 521(c)): the STRIKE square wore his JOB's picture, so with the
+   company's rounds dry and his gun slung (his fists up, or the bag's club) it still showed a pistol. It shows what is in his hands: a weapon by
+   its own kind (the club the bag's swap brought up a mace's), bare fists the arm (BRAWNY's picture, the strength in a bare blow); his job only
+   when nothing else says (a beast's attack) */
+function strikePic(v) {
+  const w = v && v.weapon; if (w && w.fists) return 'brawny';
+  return (w && JOB_ICON[FIGHT.jobOfWeapon(w)]) || JOB_ICON[v && v.job] || 'mace_mastery';
+}
 /* ---------------- THE PERK ICONS (rule 67: 'a drawn icon for every perk and trait, art, not text') ----------------
    Fifty pictograms drawn with the pen on a dark plate: gold for what he carries, red for what he
    draws out of a man, blue for the skills he presses. One glyph per perk, no letters. */
@@ -14032,7 +14040,7 @@ function hud() {
       sk.appendChild(b);
     });
     bs.textContent = ''; bs.disabled = !tgt; bs.className = 'sq' + (tgt ? ' hot' : ''); bs.title = 'STRIKE'; bs.style.display = dry && !tgt ? 'none' : '';
-    const su = lineup || u; if (su) bs.appendChild(iconCanvas(JOB_ICON[su.job] || 'mace_mastery', 30));   /* __HIS_MAN_IN_THE_LINEUP__ */
+    const su = lineup || u; if (su) bs.appendChild(iconCanvas(strikePic(su), 30));   /* __HIS_MAN_IN_THE_LINEUP__ */
     const bt = document.createElement('b'); bt.textContent = tgt ? chance + '%' : upNow ? CLIMB_SAYS.square : ''; bs.appendChild(bt);
     if (upNow) { bs.title = CLIMB_SAYS.title; bs.classList.add('up'); bs.dataset.why = 'climbed'; } else delete bs.dataset.why;
     const cut = tgt && FIGHT.isRanged(u.weapon) ? FIGHT.coverCut(u, tgt) : null;   /* rule 230(c): the man in the way's cut, a red arrow and how much */

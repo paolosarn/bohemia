@@ -13,9 +13,11 @@
      B5  A TEST BOARD SHOWS NOTHING: a board with no company count has no number
      B6  THE PHONE SAYS IT TOO: the real demo on a phone upright, a road fight: the phone's top line shows the bar's number, the pool's; the
          count staged to under low_at says LOW on both, to none says DRY on both
+     B7  ROW 943 (EYES 7): a fight that opens with the company at none: every gun slung, his fists up, the STRIKE square shows bare fists
+         (BRAWNY's arm), never the gun's picture (planted: the picture by his job as before, red)
      errors  no page error
      planted: POOL_PLANT (the bar never drawn): B1, B2, B6 red
-   Run: node gates/the_company_rounds_on_the_bar_gate.js      (about 3 minutes)
+   Run: node gates/the_company_rounds_on_the_bar_gate.js      (about 4 minutes)
    ========================================================================== */
 'use strict';
 const fs = require('fs'), path = require('path'), os = require('os'), { spawn } = require('child_process');
@@ -36,6 +38,7 @@ const B2say = (W) => { if (!W || !W.frames) return 'no run'; const ch = steps(W)
 (async () => {
   const [PU, PL, BA] = await Promise.all([run('upright', ['page', 'phone'], { ROUNDS: '14' }), run('laptop', ['page', 'laptop'], { ROUNDS: '30' }), run('bare', ['bare', 'laptop'])]);
   const [DE, XP, XD] = await Promise.all([run('demo', ['demo']), run('plant', ['page', 'phone'], { ROUNDS: '14', POOL_PLANT: '1' }), run('plantdemo', ['demo'], { POOL_PLANT: '1' })]);
+  const [ZE, XZ] = await Promise.all([run('zero', ['zero', 'phone']), run('plantzero', ['zero', 'phone'], { STRIKE_PLANT: '1' })]);
   check(B1(PU) && B1(PL), 'B1 the bar shows the pool', 'upright: ' + B1say(PU) + '; laptop: ' + B1say(PL));
   check(B2(PU) && B2(PL), 'B2 shot by shot', 'upright: ' + B2say(PU) + ' | laptop: ' + B2say(PL));
   const lowAt = PU && PU.start ? PU.start.lowAt : 12;
@@ -48,8 +51,13 @@ const B2say = (W) => { if (!W || !W.frames) return 'no run'; const ch = steps(W)
     && !!W.low.phone && W.low.phone.low && /LOW/.test(W.low.phone.text) && W.low.bar.low && W.low.phone.n === W.low.bar.n
     && !!W.dry.phone && W.dry.phone.dry && /DRY/.test(W.dry.phone.text) && W.dry.bar.dry && W.dry.phone.n === 0;
   check(B6(DE), 'B6 the phone says it too', DE && DE.open ? ('open: the pool ' + JSON.stringify(DE.open.bar.pool) + ', the bar "' + DE.open.bar.text + '", the phone "' + (DE.open.phone && DE.open.phone.text) + '"; staged low: "' + DE.low.bar.text + '" / "' + (DE.low.phone && DE.low.phone.text) + '"; dry: "' + DE.dry.bar.text + '" / "' + (DE.dry.phone && DE.dry.phone.text) + '"') : 'no run' + (DE && DE.noFight ? ' (no fight)' : ''));
-  const errs = [PU, PL, BA, DE].reduce((a, W) => a.concat((W && W.errs) || []), []);
+  /* B7 ROW 943 (EYES 7): a fight that opens with no rounds: every gun slung, his fists up, and the STRIKE square shows bare fists (BRAWNY's arm) */
+  const B7 = (W) => !!W && !!W.turns && W.turns.length >= 3 && W.turns.every(t => t.pool && t.pool.dry && (t.fists ? t.pic === 'brawny' && !!t.slung : t.pic !== 'brawny')) && W.turns.filter(t => t.fists).length >= 2;
+  const B7say = (W) => W && W.turns ? W.turns.map(t => t.who + ' ' + (t.fists ? 'fists (' + t.slung + ' slung)' : t.weapon) + ': ' + t.pic).join('; ') : 'no run';
+  check(B7(ZE), 'B7 STRIKE shows what he will hit with (row 943)', B7say(ZE));
+  const errs = [PU, PL, BA, DE, ZE].reduce((a, W) => a.concat((W && W.errs) || []), []);
   check(!!PU && !!PL && !!BA && !!DE && !errs.length, 'errors', errs.length + ' page errors' + (errs.length ? ': ' + errs.slice(0, 2).join(' | ').slice(0, 200) : ''));
+  check(!!XZ && !B7(XZ), 'planted B7', 'the STRIKE picture by his job as before: ' + B7say(XZ) + ' (red)');
   check(!!XP && !B1(XP) && !B2(XP) && !!XD && !B6(XD), 'planted', 'the bar never drawn: B1 ' + B1say(XP) + '; B6 ' + (XD && XD.open ? 'the phone ' + JSON.stringify(XD.open.phone) : 'no run') + ' (red)');
   try { fs.rmSync(TMP, { recursive: true, force: true }); } catch (e) {}
   console.log('\nTHE COMPANY\'S ROUNDS ON THE BAR: ' + pass + ' passed, ' + fail + ' failed');

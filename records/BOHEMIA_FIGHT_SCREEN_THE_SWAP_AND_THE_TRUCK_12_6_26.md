@@ -140,7 +140,17 @@ GATE: THE COMPANY'S ROUNDS ON THE BAR (gates/the_company_rounds_on_the_bar_gate.
 B2 shot by shot, B3 the warning, B4 dry, B5 a test board shows nothing, B6 the phone says it too; errors; planted (POOL_PLANT: the bar never
 drawn) B1 B2 B6 red.
 
+## 5. STRIKE SHOWS WHAT HE WILL HIT WITH (BUILD 12/6zd; ask row 943, FOUND BY EYES 7; rule 521(c))
+EYES 7 (12/6, records/eyes_seven_12_06/hour_phone_12_6i/19): with the pool dry his fists are up, but the phone's big STRIKE square still showed
+a pistol. THE CAUSE: the fight's STRIKE square (the phone's big STRIKE well is a copy of its canvas) drew JOB_ICON[his job]; his job stays when
+the gun is slung (his perks, his card), so the picture said pistol. FIXED THERE (slices/BOHEMIA_FIGHT.html strikePic): the picture is what
+is in his hands: bare fists the arm (BRAWNY's picture, the strength in a bare blow), a weapon by its own kind (the bag's club a mace's), his
+job only when nothing else says (a beast's attack). MEASURED (tools/bohemia_fight_screen_the_pool.js zero phone: the company at no rounds,
+every gun slung at the deal): RAUL (box SMG slung), DESI (lever rifle), CHUY (pump shotgun), YOU (pistol): all four BRAWNY; with the old
+picture (STRIKE_PLANT) dagger_mastery, crossbow_mastery, crossbow_mastery, dagger_mastery. Gate THE COMPANY'S ROUNDS ON THE BAR B7 (10/0 with it).
+
 ## PROOF
+On 12/6zd: THE COMPANY'S ROUNDS ON THE BAR 10/0 (B7 new).
 On 12/6zb: THE COMPANY'S ROUNDS ON THE BAR 8/0.
 On 12/6r: THE HIT SHAKES THE GLASS 12/0, THE FIGHT'S KEYS AND THE PHONE'S THREE 12/0.
 Pre-push on 12/6g: THE SWAP SAYS SWAP 11/0, VOTE TAB 66/0, DEMO BUILD 25/0, PAGES PUBLISH 31/0, F527 16/0, THE BAG AND THE MAN 22/0, THE
