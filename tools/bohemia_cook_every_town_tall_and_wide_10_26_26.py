@@ -733,6 +733,20 @@ def ship_tall(towns_):
     subprocess.run(['python3', os.path.join(R, 'tools/bohemia_cook_every_town_the_glide_10_26_26.py')], check=True)
 
 
+# A TAP DRAWN FOR ONE PHONE SIDE ONLY (ARENA THREE 12/6, VAMILY rule 548(a)): the pit upright stands in the corner the drawing's phone
+# leaves open, one spot per side (tools/bohemia_cook8_the_shops_read_12_4_26.py SIDED); key -> the side the phone is on in the drawing
+# that shows it. Such a tap keeps off that one corner; every other tap keeps off both (one picture for either phone). Filled by the
+# tool that places it.
+SIDED_TAPS = {}
+
+
+def under_phone(pt, comp, W, H, k=None):
+    """in the phone's corner: either corner for a tap every drawing shows, the one corner of its own drawing for a sided tap"""
+    if k not in SIDED_TAPS: return in_zone(pt, comp, W, H)
+    top, side = ZONE[comp]
+    return pt[1] > top * H and (pt[0] < side * W if SIDED_TAPS[k] == 'left' else pt[0] > (1 - side) * W)
+
+
 def check_layout(town, meta):
     """the door and the phone's corner, before the long render: what fails is named"""
     hot, boxes = taps_tall(town, meta); doors = doors_of(hot, boxes, town['tier']); ent = entrance_of(town, TW, TH)
@@ -740,8 +754,9 @@ def check_layout(town, meta):
     for sd in ('left', 'right'):                         # he may walk in from either end (rule 186(a))
         r = reach(TW, TH, [o['box'] for o in meta['outlines']], ent[sd], doors)
         bad += ['door %s from the %s' % (k, sd) for k, v in r.items() if not v]
-    bad += ['corner ' + k for k, v in list(hot.items()) + list(boxes.items()) if not corner_clear(v['box'] if isinstance(v, dict) else v)]
-    bad += ['keeper under the phone ' + k for k, p in doors.items() if in_zone((p[0], p[1] + 10), 'tall', TW, TH)]   # rule 279: no keeper there
+    mid = lambda b: ((b[0] + b[2]) / 2, (b[1] + b[3]) / 2)
+    bad += ['corner ' + k for k, v in list(hot.items()) + list(boxes.items()) if under_phone(mid(v['box'] if isinstance(v, dict) else v), 'tall', TW, TH, k)]
+    bad += ['keeper under the phone ' + k for k, p in doors.items() if under_phone((p[0], p[1] + 10), 'tall', TW, TH, k)]   # rule 279: no keeper there
     bad += step_blocked(doors, meta['outlines'], town['tier'])
     return bad
 

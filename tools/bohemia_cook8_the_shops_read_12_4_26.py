@@ -93,6 +93,10 @@ MARGIN0 = (0.5, 0.9, 0.2, 0.2, 0.6)
 # for the phone on the left; each drawing's box 'arena' is its own one (the taps below). No 9-metre pool fits upright both ways
 SIDED = {'arena': (('arena_l', 'right'), ('arena_r', 'left'))}
 def base_key(k): return 'arena' if k in ('arena_l', 'arena_r') else k
+def _sided_taps():                                     # the composer's tap check reads which drawing shows each (one place)
+    import bohemia_cook_every_town_tall_and_wide_10_26_26 as T
+    for sk in SIDED.values():
+        for key, phone in sk: T.SIDED_TAPS[key] = phone
 EVICT = re.compile(r'^(wreck|rubble|cart|dumpster|tyres|drums|heap|crates|barrier|cover_jersey|cover_pump|rolled|sandbags|bales|palm\d*|patrol|'
                    r'propane|corral|mattresses|blocks.*|tarp\d+|semi\d+|dozer|trailer|reels|jugs|generator|welding|mural2|squat_mural|cinder)$')
 # the pit may also stand in place of the Mob's motel pylon: a sign on a pole in the upright's front corner, cleared from the phone-right
@@ -629,11 +633,7 @@ def check(town, pl, comp):
     import bohemia_cook_every_town_tall_and_wide_10_26_26 as T
     import bohemia_cook_every_town_wide_relaid_10_26_26 as WR
     outs = T.TallTown.outlines(pl); meta = {'outlines': outs, 'boxes': pl.boxes}
-    bad = WR.check_wide(town, meta) if comp == 'wide' else T.check_layout(town, meta)
-    # a sided place (the pit upright) stands in the corner its own drawing's phone leaves open, which candidates() held it to; the
-    # composer's tap check asks every tap to keep off BOTH corners (one picture for both phones), so its corner and keeper lines for a
-    # sided place are not this place's to answer
-    bad = [b for b in bad if not (b.startswith(('corner ', 'keeper under the phone ')) and b.split(' ')[-1] in ('arena_l', 'arena_r'))]
+    bad = WR.check_wide(town, meta) if comp == 'wide' else T.check_layout(town, meta)   # a sided place keeps off its own drawing's corner (T.SIDED_TAPS)
     if comp == 'tall':
         import bohemia_four_layouts_tall_render_10_27_26 as T4
         for k in pl.boxes:
@@ -783,6 +783,7 @@ def patch(comp):
     kennel's and the yard's boxes (the screen does not open them yet: ORDER and RL leave them out, RUN TWO wires them)"""
     global COMP
     COMP = comp
+    _sided_taps()
     import bohemia_cook_every_town_its_own_screen_10_25_26 as V
     import bohemia_cook_every_town_tall_and_wide_10_26_26 as T
     import bohemia_cook_every_town_wide_relaid_10_26_26 as WR

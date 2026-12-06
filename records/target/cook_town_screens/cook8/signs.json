@@ -1,0 +1,31 @@
+{
+ "Mob": {
+  "wide": {
+   "armourer": [
+    1423,
+    300,
+    1552,
+    368
+   ],
+   "barber": [
+    236,
+    346,
+    365,
+    411
+   ],
+   "clinic": [
+    1332,
+    181,
+    1415,
+    264
+   ],
+   "smith": [
+    100,
+    463,
+    273,
+    517
+   ]
+  }
+ },
+ "_about": "WORLD 29 12/6: every wall sign COOK EIGHT's dress() hung, as a box on the picture in the composition's own frame (wide: the town frame, add whole.ext; tall: as shipped). Written by tools/bohemia_cook8_the_shops_read_12_4_26.py at each render, read by tools/bohemia_world26_the_dead_signs.py"
+}
