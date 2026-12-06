@@ -26164,7 +26164,7 @@
    "id": "world29-caravans-and-the-mob-get-their-gyms-12-6",
    "kind": "art",
    "lane": "world 29",
-   "sha": "PENDING",
+   "sha": "53ddef3bd",
    "made": "12/6",
    "draft": true,
    "title": "CARAVANS' AND THE MOB'S YARDS ARE BUILDINGS TOO",
@@ -26191,7 +26191,37 @@
    "build": "BUILD 12/6zzzn - CARAVANS AND THE MOB GET THEIR GYMS"
   },
   {"id": "plumber18-the-big-fight-fits-his-phone-12-6", "kind": "ui", "lane": "plumber 18", "sha": "fa3fcdd7b", "made": "12/6", "draft": true, "title": "THE BIG FIGHTS FIT HIS PHONE NOW: 33 ENEMIES ZOOMED ALL THE WAY IN WENT FROM 1,041 MB TO 751, UNDER THE 768 LINE", "said": "the number of enemies I've been fighting... impact the game crashing too, I do want to see it crash less, I want the FPS to always stay 60 frames per second at all times, or 30, just never choppy", "why": "The big fights held four things they did not need (a new face picture every frame for men with no helmet, the full ground kept all fight, all thirteen ground pieces when five show, the map's people landing under the fight), so now 12, 20 and 33 enemies all stay under his iPhone's 768 line, zoomed in or out. You see it in the RUN tab: take a big job, let AUTO fight, pinch all the way in.", "show": {"how": "image", "src": "../records/target/PLUMBER18_THE_BIG_FIGHT_FITS_HIS_PHONE_12_6.jpg"}, "before_after": {"before": "main 8989e679e, the same walk on his phone's shape: 12 enemies 719 MB, 20 enemies 743 (over the line), 33 enemies 749 (over), 33 zoomed all the way in 1,041 (over); the canvases up to 422 MB (the line 256)", "after": "12 enemies 533 to 559 MB, 20 enemies 565 to 649, 33 enemies 628, 33 zoomed in 725 to 751; the canvases at most 234 to 254; every ground picture and every man drawn the same (the map's depth test proved the same at 18 million points)", "scale": "his phone's shape (390 x 844 at 3x), the CPU slowed 4x, nothing cleaned up early, the way his iPhone counts pictures (768 MB for all of them, 256 for canvases)"}, "stage": "stand_in", "record": "records/BOHEMIA_PLUMBER_EIGHTEEN_THE_BIG_FIGHT_12_6_26.md", "build": "BUILD 12/6zzzo - THE BIG FIGHT FITS HIS PHONE"},
-  {"id": "perks8-the-punch-12-6", "kind": "ui", "lane": "perks 8", "sha": "3f6f3f630", "made": "12/6", "draft": true, "title": "THE MAN WHO PUNCHES A PERK OUT OF YOU: TOOK ONE BY MISTAKE, HE KNOCKS IT OUT AND THE POINT COMES BACK", "said": "I accidentally picked a perk I didn't want... maybe there's someone in town that can reset your perks... they just punch you in the face, and depending on how long you've had a perk, that's how many more batteries it takes... and maybe you have a debuff for one day", "why": "An old prizefighter in the Mob's town knocks one perk out of any of your people for 10 to 300 batteries (the longer the man had it, the more), the point comes back to spend and the man is slow for a day. You see it in the RUN tab: go to the Mob's town, tap the yard (or the bar), then tap the prizefighter.", "show": {"how": "image", "src": "../records/target/perks8_the_punch_12_6/THE_PUNCH.webp"}, "before_after": {"before": "a perk taken by mistake was his forever (no undo anywhere); a perk his start gave him free opened tree rows he never paid for", "after": "his row in the Mob's bar or yard, his own sheet: every man's perks with their price, one tap says the trade, a second pays and knocks it out; the point back on the crew screen's tree; a day of Ripped Ear (-15% Initiative)", "scale": "his game (the alpha's own door, the game's own seed, the Mob's town): his phone upright 390 x 844 and the cheap laptop 1366 x 768; day 1, so every price is the floor"}, "stage": "stand_in", "record": "records/BOHEMIA_PERKS_EIGHT_THE_PUNCH_BUILT_12_6_26.md", "build": "BUILD 12/6zzzp - THE MAN WHO PUNCHES IT OUT"}
+  {"id": "perks8-the-punch-12-6", "kind": "ui", "lane": "perks 8", "sha": "3f6f3f630", "made": "12/6", "draft": true, "title": "THE MAN WHO PUNCHES A PERK OUT OF YOU: TOOK ONE BY MISTAKE, HE KNOCKS IT OUT AND THE POINT COMES BACK", "said": "I accidentally picked a perk I didn't want... maybe there's someone in town that can reset your perks... they just punch you in the face, and depending on how long you've had a perk, that's how many more batteries it takes... and maybe you have a debuff for one day", "why": "An old prizefighter in the Mob's town knocks one perk out of any of your people for 10 to 300 batteries (the longer the man had it, the more), the point comes back to spend and the man is slow for a day. You see it in the RUN tab: go to the Mob's town, tap the yard (or the bar), then tap the prizefighter.", "show": {"how": "image", "src": "../records/target/perks8_the_punch_12_6/THE_PUNCH.webp"}, "before_after": {"before": "a perk taken by mistake was his forever (no undo anywhere); a perk his start gave him free opened tree rows he never paid for", "after": "his row in the Mob's bar or yard, his own sheet: every man's perks with their price, one tap says the trade, a second pays and knocks it out; the point back on the crew screen's tree; a day of Ripped Ear (-15% Initiative)", "scale": "his game (the alpha's own door, the game's own seed, the Mob's town): his phone upright 390 x 844 and the cheap laptop 1366 x 768; day 1, so every price is the floor"}, "stage": "stand_in", "record": "records/BOHEMIA_PERKS_EIGHT_THE_PUNCH_BUILT_12_6_26.md", "build": "BUILD 12/6zzzp - THE MAN WHO PUNCHES IT OUT"},
+  {
+   "id": "world29-the-cartel-gets-its-gym-12-6",
+   "kind": "art",
+   "lane": "world 29",
+   "sha": "PENDING",
+   "made": "12/6",
+   "draft": true,
+   "title": "THE CARTEL'S YARD IS A BUILDING: ALL FIVE YARDS ARE GYMS NOW",
+   "said": "this guy didn't even have a building.",
+   "why": "The Cartel's training yard is now the same steel container gym with its target sign and its keeper at the door, so every town with a yard shows it as a building. You see it in the RUN tab: walk into the Cartel and look in the storage rows above the stall.",
+   "show": {
+    "how": "image",
+    "src": "../records/target/WORLD29_THE_CARTEL_GETS_ITS_GYM_12_6.webp",
+    "first": "../records/target/vote_first/world29-the-cartel-gets-its-gym-12-6.webp",
+    "firstAt": [
+     402,
+     30,
+     390,
+     844
+    ]
+   },
+   "before_after": {
+    "before": "the Cartel's yard was an open pen of dummies and paper targets in the storage rows",
+    "after": "the container gym (a 10-foot box here, its shutter half up, the target board on its roof), its keeper at its door; its shut barber's scissors go dark with the red X over the open gun shop",
+    "scale": "the town screen as the demo frames it, the Cartel, his phone upright and a cheap laptop"
+   },
+   "stage": "stand_in",
+   "record": "records/BOHEMIA_WORLD_29_THE_TRAINING_YARD_RESEARCH_AND_DESIGN_12_6_26.md",
+   "build": "BUILD 12/6zzzq - ALL FIVE YARDS ARE GYMS"
+  }
 ],
  "verdicts": [
   {

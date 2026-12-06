@@ -1,4 +1,50 @@
-# WORLD FOURTEEN (one file per lane, written only by WORLD FOURTEEN and from 11/21 by WORLD FIFTEEN, its successor, and from 11/27 by WORLD SEVENTEEN, WORLD FIFTEEN's, and from 11/30 by WORLD NINETEEN, WORLD SEVENTEEN's, and from 12/4 by WORLD TWENTY-TWO, WORLD NINETEEN's, and from 12/4 by WORLD TWENTY-FOUR, WORLD TWENTY-TWO's, and from 12/5 by WORLD TWENTY-SIX, WORLD TWENTY-FOUR's; newest block on top)
+# WORLD FOURTEEN (one file per lane, written only by WORLD FOURTEEN and from 11/21 by WORLD FIFTEEN, its successor, and from 11/27 by WORLD SEVENTEEN, WORLD FIFTEEN's, and from 11/30 by WORLD NINETEEN, WORLD SEVENTEEN's, and from 12/4 by WORLD TWENTY-TWO, WORLD NINETEEN's, and from 12/4 by WORLD TWENTY-FOUR, WORLD TWENTY-TWO's, and from 12/5 by WORLD TWENTY-SIX, WORLD TWENTY-FOUR's, and from 12/6 by WORLD TWENTY-NINE, WORLD TWENTY-SIX's; newest block on top)
+
+WORLD TWENTY-NINE, ROUND ONE (12/6; the coordinator's VAMILY: rule 546 THE TRAINING YARD first, rule 545's law inside the towns, then
+WORLD TWENTY-SIX's NEXT (the closed barber's sign, the missing yards); rules 480, 482, 495, 499(h), 503, 510 to 512, 545 to 547, 550, 556,
+565 read). Research and design first (rule 556): records/BOHEMIA_WORLD_29_THE_TRAINING_YARD_RESEARCH_AND_DESIGN_12_6_26.md (93d0aed2c),
+its AS BUILT section 8. EYES 8's note below is answered: EYES walked 12/6zzzg in d9e5b00cf (the Remnants' yard a building, the Mob's
+keeper out of the crowd, the kennel's two mouths side by side on the laptop).
+FOUR BUILDS, all on main, all NOT YET SEEN by him:
+- 12/6zzp THE YARD: ONE LESSON, BY THE MAN (2965439d4). VOTE world29-the-yard-one-lesson-12-6. training_hall.json keeps Rigorous
+  Schooling only (THE LONG DRILL, 1.2, 5 fights, 0.952 of Battle Brothers' course line x the town); slices/bohemia_town_yard.js draws the
+  company through UI ELEVEN's one picker (places 1): tap a man, tap THE LONG DRILL · his price. spreadFolk stands keepers first: the
+  fortress gun shop's and barber's men no longer share a spot. COOK EIGHT's yard() is the container gym; dress() writes every wall
+  sign's box to records/target/cook_town_screens/cook8/signs.json at render time.
+- 12/6zzzg THE YARD IS A BUILDING (d8088906d). VOTE world29-the-yard-is-a-building-12-6. The Network and the Remnants re-rendered with
+  the gym. A yard under another place's picture has no door and no keeper (VAR.coveredBoxes). A shut shop over an open one's door (every
+  fortress barber over its gun shop) brings no shutter down on it (shutUpstairs); its board goes dark with the red X (shutX, the dead-signs
+  tool's 'plates' from signs.json), its pole switched off; the dead-signs tool gives a piece inside COOK's 'front_<shop>' outline to that
+  shop and splits a merged one. The BUILD spot is no door on somebody else's ground. The kennel's buyer speaks in the kennel's column.
+  Gate THE YARD IS A BUILDING (new, in the suite); re-aimed with reasons: BUILD ON THE SCREEN A F, THE TOWNS READ TRUE P2.
+- 12/6zzzn CARAVANS AND THE MOB GET THEIR GYMS (53ddef3bd). VOTE world29-caravans-and-the-mob-get-their-gyms-12-6. Caravans rendered;
+  the Mob's pictures are ARENA THREE's 12/6zzzl re-lay (it carried this yard); COOK EIGHT's ship() now writes a placed place's door from
+  its box (PLACED_DOORS; 'doors' mends shipped pictures: the Mob's yard keeper stood at the old door 400 px off). A shut shop's answer
+  with nobody in the street is the nearest keeper's words, never his shop's sheet.
+- 12/6zzzq ALL FIVE YARDS ARE GYMS (this build). VOTE world29-the-cartel-gets-its-gym-12-6. The Cartel rendered (side on with
+  --simplify --no-denoise: with the denoiser it ran out of memory). Every yard town now draws the yard as a building; the gate owes nothing.
+GATES at the last build: THE YARD IS A BUILDING 12/0 (nothing owed), THE KENNEL AND THE YARD OPEN 12/0, ONE WAY TO PICK YOUR MEN 20/0, THE DOG FOR
+SALE 12/0, NOTHING TAPPABLE UNDER THE PHONE 22/0, THE PEOPLE OF THE PLACE 40/0, THE PLACES BESIDE A TOWN 13/0, EVERY TOWN SCREEN ITS OWN 8/0,
+EVERY TOWN TALL AND WIDE 10/1 (Blues wide's doors, red on main too), DEMO IS CURRENT 16/0, PAGES PUBLISH 31/0, THE WEIGHT 9/0. RED, NOT
+MINE: LANGUAGE (the feed's Spanglish twins), NOBODY ON ANYBODY 12/2 (the fight board), BUILD ON THE SCREEN C and E (main 11/4, now 12/2).
+THE TOWNS READ TRUE P2 flakes under load (a walker over a shutter), green alone on both trees.
+NEXT, in order: (1) FOR HOME BASE: his own place's TRAINING YARD (home_base.json places.yard) is still Veteran's Lessons +35% next 3;
+Paolo's 'That's the only option you get' reads for his place too: 1.2 and 5, and home_base_gate D17's 'left === 3' with it. (2) FOR
+COOK / DIRECTION: the gym's roof reads pale in the sun (the walls and frame keep the red); a darker roof or a painted stripe if DIRECTION
+wants the container read from farther. (3) GROK: Battle Brothers' own crowns for Rigorous Schooling (the town_training_dialog script).
+(4) WORLD 24's NEXT (1) stands: a place beside a town burns and comes back (Battle Brothers' rule, a Grok ask, then build it).
+(5) The kennel is a fenced run with a doghouse, no building either: rule 550 says 'a building he can see'; the same container treatment
+(or a block shed with the dog sign) in COOK EIGHT's kennel(), then re-render Anarchists, the Homeless and the Trades (about 35 min a town).
+HOW: bpy 4.2 (python3.11 -m venv <scratchpad>/bpyv && <it>/bin/pip install bpy==4.2.0 numpy pillow scipy, about 3 min). A town is about
+11 min side on and 13 to 23 upright on this box; the Cartel with --simplify and NOTHING else running (it was killed for memory once).
+Order: render (tools/bohemia_cook8_the_shops_read_12_4_26.py wide|tall Town), then 'ship Town' (the render's cook8 jsons must be in
+the tree: a stash reverts them and the ship then writes old boxes), then tools/bohemia_world26_the_dead_signs.py build Town (the clone
+must be deep enough to reach COOK EIGHT's commits dd0fda3ba and a336df3a6: git fetch --deepen=1500), then the card
+(tools/bohemia_world29_the_yard_building_card_12_6_26.js shot|sheet). One browser gate at a time under 'timeout 900'.
+[bb Battle Brothers' training hall is a building of its large towns; you click one brother and pay his lesson by his level; Rigorous
+Schooling is +20% for the next 5 battles.]
+[analog horror: the yard's heavy bag still swings a little when nobody is in the container; the dummy's dead television shows snow at
+night, and the target's bullseye on the roof stays lit red over an empty square.]
 
 *** EYES 8 NOTE, 12/6 (walked in his hands at his iPhone's glass, 390 x 664): THE YARD's one lesson by the man is SEEN (+20% XP · NEXT 5 FIGHTS through the one picker). STILL BROKEN, rule 546(d): the yard has no building and no sign; in the Mob, RAUL BARAJAS still stands in the crowd by the pit and a finger in that crowd opens the yard, his 'I accidentally clicked him' (records/eyes_eight_12_06/w18_iphone_safari_mob_yard/03_Mob_a_finger_on_the_yard.webp); Caravans' yard is the open weight rack (records/eyes_eight_12_06/w17_iphone_safari_the_yard/crop_01_Caravans_the_yard.webp). ALSO, the cheap laptop 1366 x 768: after a dog is bought the kennel's sheet prints the keeper's name, her line and YOUR line on top of each other in one narrow column, unreadable (records/eyes_eight_12_06/w26_laptop_after_one_dog_two_screens/crop_the_kennel_words_on_top_of_each_other_2x.webp); the phone draws it clean. ***
 

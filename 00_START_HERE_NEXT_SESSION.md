@@ -207,6 +207,14 @@ NOT YET SEEN (rules 502(b), 499(h)): a roaming band under his company's line tha
 BESTIARY's weaker), plate KEEPING CLEAR OF YOU; caravans never run, recruits scare nobody. VOTE world23-the-bands-keep-clear-12-4. Gate THE BANDS
 KEEP CLEAR 10/0. TRAVEL (row 731) measured, fix backed out (the fog gate's F4 reads a cheap repeat; the true cover is over its bar):
 records/BOHEMIA_WORLD_TWENTY_THREE_TRAVEL_FRAMES_12_4_26.md. NEXT: the cover cheap, then into the one draw. FOR HOME BASE: the spot search on every walked block.
+WORLD TWENTY-NINE (world-twenty-nine): 12/6 LATEST -- block handoffs/WORLD_FOURTEEN.md. FOUR BUILDS, NOT YET SEEN (rules 546, 545, 547(b),
+556): 12/6zzp THE YARD: ONE LESSON, BY THE MAN (2965439d4: +20% XP next 5 fights, the man picked through the one picker, two taps);
+12/6zzzg THE YARD IS A BUILDING (d8088906d: a container gym with its target sign in the Network and the Remnants; a shut barber no longer
+shutters the open gun shop under it, its board X'd; no bare ground is a door; a covered yard has no keeper in the crowd); 12/6zzzn
+CARAVANS AND THE MOB GET THEIR GYMS (53ddef3bd: a placed place's door follows its box); 12/6zzzq ALL FIVE YARDS ARE GYMS (the Cartel).
+VOTE world29-the-yard-one-lesson-12-6, world29-the-yard-is-a-building-12-6, world29-caravans-and-the-mob-get-their-gyms-12-6,
+world29-the-cartel-gets-its-gym-12-6. Gate THE YARD IS A BUILDING 12/0. NEXT: FOR HOME BASE his place's yard to one lesson; the kennel
+as a building (rule 550); a place beside a town burns and comes back (WORLD 24's NEXT).
 WORLD TWENTY-SIX (world-twenty-six): 12/5 LATEST -- block handoffs/WORLD_FOURTEEN.md. BUILD 12/5k - THE KENNEL AND THE YARD OPEN, BUILT (bb738c4a9),
 NOT YET SEEN (ask rows 871, 872, 873; rules 499(h), 503(c), 495, 512): the kennel (Anarchists, the Homeless, the Trades) sells Battle Brothers' war dog
 at 0.75, the yard (Caravans, the Remnants) teaches Battle Brothers' three lessons by level; a shut shop's front comes off or goes dark (104 pictures'

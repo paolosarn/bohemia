@@ -42,7 +42,7 @@ const G = J('slices/settlement_ground_towns/settlement_ground.json').towns;
 const YARDS = F.stations.pictured.train.towns.slice();
 const FORTS = ['Caravans', 'Cartel', 'Mob', 'Network', 'Remnants'];
 /* a yard town whose pictures are still being drawn again: printed OWED with its owner (never passed), struck the build its pictures ship */
-const OWED_PICTURES = { Cartel: 'WORLD TWENTY-NINE, its next build (re-rendering)' };
+const OWED_PICTURES = {};   /* WORLD 29 12/6: all five drawn (the Network, the Remnants 12/6zzzg; Caravans 12/6zzzn; the Mob ARENA THREE's 12/6zzzl; the Cartel the last) */
 
 function statics() {
   console.log('\n-- static --');

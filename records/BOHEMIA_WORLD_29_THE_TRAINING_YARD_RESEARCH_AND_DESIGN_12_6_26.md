@@ -109,3 +109,9 @@ carries the bonus for his next battles.]
   'front_<shop>' outline to that shop (the barber's pole had gone with the gun shop).
 - NO BARE GROUND IS A DOOR (rule 545 with rule 86): the BUILD spot on somebody else's ground opened a sheet that said 'not our
   ground' and nothing else; it is no door there now.
+- THE FIVE TOWNS: the Network and the Remnants (BUILD 12/6zzzg), Caravans (12/6zzzn), the Mob (ARENA THREE's 12/6zzzl re-lay for rule
+  548(a) rendered it with this yard; its keeper still stood at the old door until COOK EIGHT's ship() learned that a placed place's door
+  follows its box, 12/6zzzn), the Cartel (the last build, rendered alone: it needs most of the box's memory).
+- A YARD UNDER ANOTHER PICTURE: until the pit had its own ground the Mob's upright pit covered the yard; the screen gives a covered place
+  no door and no keeper (EYES 8 w18: Raul in the crowd by the pit). After 12/6zzzl the Mob's yard keeps its own strip.
+- A SHUT SHOP'S ANSWER: with nobody in the street the nearest keeper says where the trade is, and his own shop's sheet does not open.
