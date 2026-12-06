@@ -260,7 +260,8 @@ def lay_fortress(town, pl, K):
         for x in (22.0, 38.0): pl.model('cover_jersey.glb', x, 3.0, None, 0.0, 1.0)
         for x, r in ((23.0, 92), (37.5, 86)): pl.model('wreck.glb', x, 7.0, None, math.radians(r), 1.0)
         for x in (29.0, 41.4): lamp(x, CY - 1.2, 'streetlight.glb')
-        drum2()
+        # ARENA THREE 12/6 (rule 548(a)): no second drum fire upright: it stood (39.8, 13.0) on the only ground the pit can take with the
+        # phone on the left (tools/bohemia_cook8_the_shops_read_12_4_26.py SIDED); the bar's fire is the Mob's fire
     elif n == 'Caravans':                                              # THE EDGE: the truck stop
         for k, x in enumerate((11.4, 27.4)):                           # two rigs side on along the back, as the truck stop parks them
             pl.model('trailer.glb', x + 6.2, 51.0 + k * 0.4, None, 0.0, 1.0)

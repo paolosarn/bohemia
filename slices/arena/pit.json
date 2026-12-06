@@ -1,28 +1,35 @@
 {
- "_what": "THE PIT (ARENA, rule 375): a transparent piece in the towns' own camera, drawn by the town screen over the Mob's picture at slices/arena/arena_town.json's place. anchor = where the pool's centre on the ground (0, 0, 0) lands in this picture's pixels; footprint = the ground it covers (nobody walks there); door = where the bookie stands.",
+ "_what": "THE PIT (ARENA, rule 375): a transparent piece in the towns' own camera, drawn by the town screen over its town's picture on the ground the town's plan keeps for it (ARENA THREE 12/6, rule 548(a): the composition's box 'arena', placed by tools/bohemia_cook8_the_shops_read_12_4_26.py from ground_m). anchor = where the pool's centre on the ground (0, 0, 0) lands in this picture's pixels; footprint = the ground it covers (nobody walks there); door = where the bookie stands; ground_m = the whole picture as ground in metres round the pool's centre (x0..x1 across, y0 its bottom row on the ground, y1 the deck's back, top its top row in metres of 'up', 0.707 y + z).",
  "px": [
-  408,
+  391,
   330
  ],
  "ppm": 42.9167,
  "anchor": [
-  199.6,
+  188.8,
   231.8
  ],
+ "ground_m": {
+  "x0": -4.4,
+  "x1": 4.7,
+  "y0": -3.238,
+  "y1": 3.5,
+  "top": 5.4
+ },
  "footprint": [
-  15,
+  4,
   120,
-  399,
+  388,
   315
  ],
  "door": [
-  174,
+  163,
   336
  ],
  "pool": [
-  71,
+  60,
   180,
-  328,
+  318,
   283
  ],
  "source": "tools/bohemia_arena_the_pit.py",

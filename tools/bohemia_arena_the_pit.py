@@ -41,7 +41,9 @@ PPM = 515 / 12.0                     # the towns' ruler: 42.9 px a metre
 TILT = float(RIG.G['tilt_deg'])      # 45
 ZS = 1.0 / math.cos(math.radians(TILT))
 C = math.cos(math.radians(TILT))
-X0, X1 = -4.65, 4.85                  # the picture's ground, metres
+X0, X1 = -4.4, 4.7                    # the picture's ground, metres: the deck (-4.3..4.65) and its edge's shadow, no more (ARENA THREE 12/6,
+                                      # rule 548(a): the town's plan keeps exactly this ground for it; 9.5 m with a chunk lying past the deck
+                                      # left the Mob's upright no gap beside its fountain)
 V0, V1 = -2.3, 5.4                   # the picture's height on the screen in metres of 'up' (0.707 y + z)
 W = int(round((X1 - X0) * PPM)); H = int(round((V1 - V0) * PPM))
 PX, PY = 3.0, 1.7                    # the pool's inside, half sizes: 6.0 m x 3.4 m
@@ -325,7 +327,7 @@ def build(bpy, rnd, night):
     o = bpy.context.active_object; o.scale = (1.36, 0.68, 1); bpy.ops.object.transform_apply(scale=True); P.put(bpy, o, 'sign', sign_m, smooth=False); keep(o)
     keep(P.box(bpy, 'sign_back', ply, (1.38, 0.03, 0.7), (sx, sy - 0.005, 1.2), rot=(math.radians(-2), 0, math.radians(2))))
     # ---- THE DECK: the hotel's pool deck, a raised slab of pavers the pit stands on (it hides whatever the town drew under it),
-    #      cracked into four, one corner broken off and lying beside it ----
+    #      cracked into four ----
     LIFT = 0.12
     for o in made: o.location.z += LIFT
     pav = tiles(bpy, 'deck_pavers', '#a4a39b', '#666360', 1.6)
@@ -333,7 +335,7 @@ def build(bpy, rnd, night):
     slabs = ((DX0, DX1, PY, DY1), (DX0, DX1, DY0, -PY), (DX0, -PX, -PY, PY), (PX, DX1, -PY, PY))
     for k, (a0, a1, b0, b1) in enumerate(slabs):
         keep(P.box(bpy, 'deck', pav, (a1 - a0 - 0.03, b1 - b0 - 0.03, LIFT), ((a0 + a1) / 2, (b0 + b1) / 2, LIFT / 2), rot=(0, 0, rnd.uniform(-0.004, 0.004))))
-    keep(P.box(bpy, 'deck_chunk', pav, (0.55, 0.42, LIFT * 0.8), (DX0 - 0.25, DY0 + 0.2, LIFT * 0.4), rot=(0.06, -0.04, 0.5)))
+    # (the broken corner that lay beside the deck is gone: the pit keeps to its own ground, ARENA THREE 12/6, rule 548(a))
     # ---- THE GROUND: a shadow catcher with the pool cut out of it ----
     G0, G1 = (X0 - 1, -4.0), (X1 + 1, 6.0)
     gv = [(G0[0], G0[1], 0), (G1[0], G0[1], 0), (G1[0], G1[1], 0), (G0[0], G1[1], 0),
@@ -386,10 +388,14 @@ def render(quick=False):
 def ship(files):
     from PIL import Image
     os.makedirs(SHIP, exist_ok=True)
-    meta = dict(_what='THE PIT (ARENA, rule 375): a transparent piece in the towns\' own camera, drawn by the town screen over the Mob\'s '
-                      'picture at slices/arena/arena_town.json\'s place. anchor = where the pool\'s centre on the ground (0, 0, 0) lands in '
-                      'this picture\'s pixels; footprint = the ground it covers (nobody walks there); door = where the bookie stands.',
+    meta = dict(_what='THE PIT (ARENA, rule 375): a transparent piece in the towns\' own camera, drawn by the town screen over its town\'s '
+                      'picture on the ground the town\'s plan keeps for it (ARENA THREE 12/6, rule 548(a): the composition\'s box \'arena\', '
+                      'placed by tools/bohemia_cook8_the_shops_read_12_4_26.py from ground_m). anchor = where the pool\'s centre on the '
+                      'ground (0, 0, 0) lands in this picture\'s pixels; footprint = the ground it covers (nobody walks there); door = where '
+                      'the bookie stands; ground_m = the whole picture as ground in metres round the pool\'s centre (x0..x1 across, y0 its '
+                      'bottom row on the ground, y1 the deck\'s back, top its top row in metres of \'up\', 0.707 y + z).',
                 px=[W, H], ppm=round(PPM, 4), anchor=[round(to_px(0, 0)[0], 1), round(to_px(0, 0)[1], 1)],
+                ground_m=dict(x0=X0, x1=X1, y0=round((V1 - H / PPM) / C, 3), y1=3.5, top=V1),
                 footprint=[round(to_px(-4.3, 0)[0]), round(to_px(0, 3.5, 0.12)[1]), round(to_px(4.65, 0)[0]), round(to_px(0, -2.75)[1])],
                 door=[round(to_px(-0.6, -3.45)[0]), round(to_px(-0.6, -3.45)[1])],
                 pool=[round(to_px(-PX, 0)[0]), round(to_px(0, PY)[1]), round(to_px(PX, 0)[0]), round(to_px(0, -PY)[1])],

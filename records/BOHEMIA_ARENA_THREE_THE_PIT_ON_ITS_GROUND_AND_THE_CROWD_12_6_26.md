@@ -102,3 +102,32 @@ never react. On his phone they read as grass.
 
 [bb Battle Brothers' arena is a town building drawn into the town and a small fight in front of a crowd that answers your moment]
 [analog horror: a drained resort pool with a crowd that turns its heads all together toward the man who is about to die]
+
+## 6. AS BUILT (12/6, the two builds)
+
+### (b) the crowd, BUILD 12/6zzn (346a4be05)
+As designed. 25 people (19 to 20 on the glass on his phone), at manH exactly (measured 60.8 to 77.7 css px, equal to the fighters').
+The module loads only from the pit's own board setup (arenaPit), so no other fight loads a byte; the play loop's 'arena_ran' line
+moved into it (it reads the fight's log), so the fight page's hook lines stayed at 457. A word that arrives before the crowd has
+finished loading waits and plays (THE ARENA H2 caught the first two words of a fight being dropped).
+
+### (a) the pit's ground: what the plan had to give
+- THE PIT'S PICTURE WAS TIGHTENED TO ITS DECK: 9.5 m with a broken deck chunk lying past its left edge, 9.1 m now (x -4.4..4.7);
+  the picture is solid to its edges, so the reserve is the whole picture and nothing less.
+- SIDEWAYS: the search finds the pit (10.6, 13.0) in place of one jersey barrier; the yard, found after it, moves to (22.1, 13.5) in
+  place of the two parked cars and two barriers (the cars go, as he said).
+- UPRIGHT: no 9-metre pool fits between the phone's two corners (the pad is 410 of 1024 px each side below 1262), so the pit stands in
+  the corner each drawing's phone leaves open, the way ARENA placed it 11/3: 'arena_l' (18.27, 5.75) in place of the car, for the
+  phone on the right and the plain drawing; 'arena_r' (32.47, 5.75) in place of the motel pylon and the other car, for the phone on
+  the left (the pylon was already cleared from the phone-right drawing, so upright it was only ever seen with the phone on the left).
+  The yard keeps the strip COOK NINE gave it (28.17, 10.0, found first upright); the fountain is untouched; the second drum fire is
+  gone from the Mob's upright (it stood on the only ground the right-hand pit can take, and a fire carries its light, so it could not
+  simply be hidden).
+- COOK's search learned three things, each the place's own, the kennel's and the yard's results unchanged: a place's margin is its
+  own (the pit has none: its picture is its ground), its step is finer when it has no margin, and a sided place keeps off only the
+  phone's corner of its own drawing (the composer's both-corners tap line does not apply to it).
+
+### FOR COOK: real crossings the gate froze (records/target/town_pieces_frozen.json, 297 pairs in 56 layouts, most are overhangs)
+The ones that look real from the boxes: Remnants wide 'cage' over 'stall' (344 px); Homeless wide 'culvert' through the clinic and
+three tarps; Trades 'crane' over a tent (259 px) and over the heap; Anarchists the stage on two wrecks; Reds upright 'cashing' on a
+patrol (134 px); Custom the garage on a wreck (217 px). They are frozen (a layout may lose them, never gain one); they are COOK's to clear.

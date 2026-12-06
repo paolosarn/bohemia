@@ -295,17 +295,7 @@ def ship_wide(towns_):
         print('  shipped wide whole', s, WPX, len(bl), 'outlines', flush=True)
     json.dump(man, open(manp, 'w'), indent=1)
     json.dump(walk, open(walkp, 'w'), indent=1)
-    # THE ARENA's pit stands at a spot in Mob's wide picture (slices/arena/arena_town.json, ARENA's data): the opened picture holds the
-    # old frame EXT px in, so the spot moves by EXT, once (whole_ext says it moved)
-    ap = os.path.join(R, 'slices/arena/arena_town.json')
-    if os.path.exists(ap):
-        A = json.load(open(ap)); changed = False
-        for town in towns_:
-            k = town['slug'] + '.webp'; q = (A.get('pictures') or {}).get(k)
-            if q and q.get('whole_ext') != EXT and os.path.exists(os.path.join(OUT, 'wide', town['slug'] + '.json')):
-                q['at'][0] = q['at'][0] + EXT - int(q.get('whole_ext') or 0); q['whole_ext'] = EXT; changed = True
-                print('  the arena\'s pit in', k, 'moved by', EXT, flush=True)
-        if changed: json.dump(A, open(ap, 'w'), indent=1)
+    # (ARENA THREE 12/6, rule 548(a): the pit's place is the plan's own box now, moved with every box above; arena_town.json keeps no spot)
 
 
 # ---- the upright frame, its ground continued south -----------------------------------------------------------------------
