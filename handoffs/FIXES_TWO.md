@@ -7,6 +7,36 @@
 # FIXES SEVEN (the chat answers to 'fixes 7', 12/2; FIXES 6 wrote HANDOFF READY 12/1) carries this file on: same job, blocks named FIXES SEVEN.
 # FIXES EIGHT (the chat answers to 'fixes 8', 12/4; the coordinator's VAMILY on FIXES 7's NEXT) carries this file on: same job, blocks named FIXES EIGHT.
 # FIXES NINE (the chat answers to 'fixes 9', 12/5; the coordinator's VAMILY on FIXES EIGHT's NEXT, rule 514(b)) carries this file on: same job, blocks named FIXES NINE.
+# FIXES TEN (the chat answers to 'fixes 10', 12/6; the coordinator's VAMILY: rule 533 first, FIXES NINE's NEXT, rule 529(a)) carries this file on: same job, blocks named FIXES TEN.
+FIXES TEN (session_01GKDyutaQznJ5tTa2pGv4CZ): 12/6 (a) LATEST -- BUILD 12/6zt - A TAP OPENS WHAT HE TAPPED (9d3cfe375, pages SUCCESS),
+BUILT, NOT YET SEEN. VOTE fixes10-a-tap-opens-what-he-tapped-12-6 (0c10f128a). Record records/BOHEMIA_FIXES_TEN_A_TAP_OPENS_WHAT_HE_TAPPED_12_6_26.md.
+Rules 533 (a)(b)(c)(e), 534(a) (this lane owns the taps), 495, 480(c), 512, 529(a), 461(c).
+(1) RULE 533, AT THE ROOT. MEASURED first on the demo: a finger on THE POT opened THE MOB MUSEUM (a block 24 and 40 px), on the ANIMAL
+  SHELTER THE BANK. Three roots: the page's fixed order (names, buildings, then the rest; bosses never asked); the arrival opening any
+  town a block away (loopArrived's loopTownAt(x, y, 1)); the placer's one-block spacing. NOW slices/bohemia_map_finger.js is the one
+  answer (mapTapWhat/mapTapWhich delegate): every drawn thing a mark (towns, places, the bosses' paintings, his map's skulls and fallen
+  places, the raft, posts, envoys, kills, jobs, parties), the nearest middle under the finger wins, a name drawn over everything wins
+  alone, a near-tie (12 px) asks WHICH ONE? in a strip with each picture and name (a tap elsewhere closes it, goes nowhere); a walk
+  carries TRAVEL.aim and the arrival opens only the town it was aimed at; the bare ground only walks (BohemiaMapFinger.walk). The places'
+  restamp keeps a thumb (44 px at the opening zoom, 18 px a block; records/target/bb/map_finger.json) between places and from every town
+  seat (engine/bohemia_overmap.js, synced to every carrier). WORLD 27's 12/6zg (the nearest building, hitAt) and BOSSES FOUR's 12/6zh (the
+  bosses' own thumb, crowded) landed the same hour: the first replaced by the finger (its G11/G12 green on it), the second kept as theirs.
+  GATE A TAP OPENS WHAT HE TAPPED (new, in the suite): static 3/0, upright 6/0, sideways 6/0 (170 to 181 real fingers on 30 places at
+  three zooms, all to what they touched; his pile planted; the old order and the old reach caught). Re-aimed, never loosened: EVERY GANG
+  AT ITS POSTS G2 (14/0), THE LEADERS' PEOPLE ON THE ROAD (9/0), THE STRAT LOOKOUT's reset (50/1: T10 red on main before, row 953).
+(2) FIXES NINE's 13 rows (885 to 891, 903 to 908): no lane has said one is fixed since 12/5 (commits read): none to close yet.
+  Main's reds now: PATCH LAYERS R1 (the settlement screen 60 > 57: ARMORY 7, UI NINE this hour, row 954) and R2 (the fight page 456 >
+  422, row 891); R5 came down to 90 by somebody's hand; GATE REGISTRY 50 old orphans.
+(3) RULE 529(a): no crash but memory reproduces. The 33-man fight on the iPhone budget peaks at 836 MB live / 322 MB canvases and does not
+  end by itself in 151 s at 4x CPU; off the throttle 12 killers v 33 won in 160 s, no error, worst frame 152 ms. Row 951 to PLUMBER
+  SEVENTEEN (memory) and COMBAT (904(c)). Every fight asks for four inside boards' missing art files (404): row 952.
+NEXT, IN THIS ORDER: (a) the strip in his hands: if he says it pops too often, raise nothing blind: measure the ties per hundred taps on
+  his zoom first (MF.asked / MF.taps); (b) when WORLD makes the tower's needle a mark (row 953), THE STRAT LOOKOUT T10 goes green: run it
+  alone; (c) the 13 rows of FIXES NINE and 951 to 954 as their lanes say fixed: each run alone, its row closed; (d) the 44 OVER THE WINDOW
+  to their owners; (e) a fresh full walk when PLUMBER posts the next suite line. Never send_later or anything that waits on a tap.
+[bb Battle Brothers' world map: a click on a settlement enters it, a click on the ground beside it only moves the party there]
+[analog horror: two names printed on the same patch of static, and the map stops to ask which one you meant]
+
 FIXES NINE (session_01GKDyut6WU2FUyEkAX2ZAmb): 12/5 (b) LATEST -- THE 27 SLOW ONES WALKED ALONE (on main 411ea6eff, after BUILD 12/5o THE
 HALL READS WHOLE, 68f89c3c9, pushed; pages to be read by the next round). Record s5.
 (1) 13 GREEN ALONE (TWO, SEVEN, THE PHONE 268/0, YOUR PLACE PLANTED 254/0, AUTO AT 4X NEVER CRASHES, ONE PACE, THE SEED, THE UI HOLDS ITS
