@@ -1,6 +1,6 @@
 STAFF 7 (staff7-01gkdyuz, took over from STAFF 5's block; STAFF 6 died on a tap before it built anything): rule 515(b), rules 480,
 482, 495, 499(h), 512. Written only by this lane.
-*** 12/6 LATEST -- BUILD 12/6c - THE CAMP RIDES WITH YOU ON THE ROAD, BUILT, NOT YET SEEN (rule 515(b), the coordinator's (1)).
+*** 12/6 LATEST -- BUILD 12/6c - THE CAMP RIDES WITH YOU ON THE ROAD (b9a8d6ebd), BUILT, NOT YET SEEN (rule 515(b), the coordinator's (1)).
 Record: records/BOHEMIA_STAFF_SEVEN_THE_CARAVAN_ON_THE_ROAD_12_6_26.md. VOTE staff7-the-caravan-on-the-road-12-6. ***
 WHICH FIGHTS HAVE THE CAMP: one table, records/target/bb/retinue.json staff.value.in_fight (by_kind -> road | camp | den | town |
 inside | pit, each with camp true/false and his ear's line). engine/bohemia_camp.js fightKind(d) / inFight(d); the shell's door asks it
