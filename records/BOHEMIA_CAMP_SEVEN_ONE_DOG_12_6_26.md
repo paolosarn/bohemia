@@ -47,7 +47,7 @@ let loose on his body. Ours (CAMP SIX): a dog that lived with its man dead comes
 [bb] Battle Brothers: one hound a brother, in the accessory slot; between fights it is that brother's.
 [analog horror] the night camera finds a dog lying by an empty bedroll; it does not get up when the others do.
 
-## 6. THE DOG CAME HOME (BUILD 12/6zk): CAMP SIX's NEXT (2)
+## 6. THE DOG CAME HOME (BUILD 12/6zl; its commit 2ab4f037b says 12/6zk, the stamp moved one letter in the push race): CAMP SIX's NEXT (2)
 
 - A dog whose man fell comes home to the stash (engine/bohemia_dog_belt.js home) or stays by him when the stash is full; the shell now
   hands what home() did to the end screen (fight.dogsHome, the alpha's and the demo's fight end, the line that already called after()).
