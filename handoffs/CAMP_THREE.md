@@ -1,3 +1,46 @@
+CAMP SEVEN (camp-seven-01gkdyuu, the camp lane's seventh chat; written only by this lane): 12/6 LATEST -- FOUR BUILDS, BUILT, NOT YET SEEN:
+BUILD 12/6y THE COOK SMOKES WHAT TURNS (1e7622a59), BUILD 12/6zi ONE DOG (5c8e46f5d), BUILD 12/6zl THE DOG CAME HOME (2ab4f037b, its
+commit title says 12/6zk: the stamp moved in the push race), and THE CAMP IS THE CARAVAN C7 (a gate leg). VAMILY rules 522(e), 535(a),
+519, 515(b); 499(h), 495, 512. Records: records/BOHEMIA_CAMP_SEVEN_THE_COOK_SMOKES_WHAT_TURNS_12_6_26.md and
+records/BOHEMIA_CAMP_SEVEN_ONE_DOG_12_6_26.md (s6 the dog came home, s7 CAMP SIX's NEXT). VOTE camp7-the-cook-smokes-what-turns-12-6,
+camp7-one-dog-12-6, camp7-the-dog-came-home-12-6. This lane schedules nothing and calls nothing that waits for a person; gates in the
+foreground with a timeout (461(c) amended).
+WHAT IS LIVE, each with its file:
+- THE COOK (522(e); Battle Brothers' Cook, bb_all/1952: 'no provisions go to waste... last 3 extra days'): with the cook in the camp a
+  beast is butchered in 20 minutes, not 60 (retinue.json cook nums.butcher 0.333 via BohemiaCamp.mult; slices/bohemia_carcass.js
+  butcherMins), her line with her face ('20 minutes, jefe. That's one cut of coyote in the stash...'); the sack of people stays the men's
+  hour (carcass.json meat_stash.smoked.kinds). AT CAMP (BOHEMIA_CITY_WORLD.html campCook, called by campHour before the hour; never a
+  town's rest) she butchers a kill within reach where it lies and smokes every TURNING cut into the wagon's FOOD (5 nights a cut,
+  nights_a_cut, draft; value-level with selling fresh); her line at the top of the camp (BOHEMIA_SETTLEMENT_SCREEN.html campSay, which
+  campWarnSay now calls; hook __CAMP_SAID). 535(a): the first time she butchers for him, the Ziploc-and-straw line, once.
+- ONE DOG (519): slices/bohemia_camp_look.js campDogs: every belt's dog (one a man) and every stash dog at the fire (at most 4); a belt's
+  dog lies a step BESIDE ITS MAN facing the fire, a stash dog by nobody; dogNow() rows/all. engine/bohemia_dog_belt.js home(): the dog
+  that came home keeps his name ('was').
+- THE DOG CAME HOME (CAMP SIX NEXT (2)): the shell keeps fight.dogsHome (after()'s home); slices/BOHEMIA_SPOILS_SCREEN.html
+  drawDogHome: the best man still standing says it with his face, tag THE DOG ('Desi's dog came back without him. It's in the stash, if
+  somebody wants it on a belt.'; full stash: 'won't leave him'); words retinue.json staff.words dog_home, dog_left, dog_tag.
+- THE CAMP IS THE CARAVAN C7: a camp fight at night played out on AUTO headless, the camp's people never leave their tiles (COMBAT
+  ELEVEN's stands_still), --plant red.
+GATES: THE COOK AT CAMP (new, in the suite) 10/0 with plants, again 10/0 on main after four lanes touched the meat; ONE DOG (new, in the
+suite) 7/0 with the plant, 6/0 with O5; THE DOG BY THE FIRE 11/0 (D1 re-aimed: beside its man); THE DOG BREAKS LOOSE 8/0; THE DOG FOR
+SALE 12/0; THE KILL GOES IN THE STASH 14/0 (WORLD's, after my change to take()); THE RETINUE 29/0; FOLLOWERS ARE EARNED 13/0; CAMP
+HOLDS UNTIL HE ENDS IT 14/0; THE CAMP IS THE CARAVAN --no-page 6/0; DEMO BUILD 25/0; PAGES PUBLISH 31/0 (806 of 900 MB); THE WEIGHT 9/0;
+VOTE TAB 66/0. Red the same on clean main, not mine: BUILD SIZE 13/8, REPO BUDGET 5/2, PATCH LAYERS R1 R2 R5 (other lanes' blocks and
+hooks; mine add none), THE SPOILS GATE 18/1 (the walk's level-up tap: a perk is two taps since PERKS SIX's 12/6x; PERKS' to re-aim).
+Rule 512: carcass.js +6 KB, camp_look +3 KB, the city world +1 KB, the settlement +0.5 KB, the spoils +2 KB; the alpha and the demo by a
+line each.
+FOR WORLD TWENTY-SEVEN: ask row 949, where the cook meets your butcher: take(id, o) asks butcherMins(), takes o.clock false and o.quiet,
+says the cook's line; smoke()/atCamp() are the camp's. Your took_meat's second sentence starts lowercase ('one cut of'); SEAL IT (535(b))
+belongs beside butcherMins. Run gates/the_cook_at_camp_gate.js when take() moves.
+FOR DIRECTION / COMBAT TWO: ask row 950, 'tents on houses' (CAMP SIX NEXT (4)) measured in 8 camps: no foot on a house tile, no house in
+the row in front: the camp's pieces are at the men's size on a board where a tile is a house (a tent ~two houses tall). A scale call.
+FOR ECONOMY TEN / TUNING: nights_a_cut 5 (value-level; Battle Brothers' stack would be 12 nights).
+NOT DONE, NEXT: (1) 522(c) Battle Brothers' way: the company eats the meat that spoils first at nightfall, before the wagon (RUN TWO's
+bill; bb_all/1608); (2) a tap on a dog at the fire says whose it is (the camp's tap boxes); (3) the camp fight at night walked on the
+phone by eye (C7 is headless); (4) the dead tree in the camp's ground is the fight board's (COOK TWO, COMBAT TWO).
+[bb Battle Brothers: the Cook makes sure no provisions go to waste; one hound a brother, in the accessory slot.]
+[analog horror: a trail camera at the fire at 3 a.m.: smoke over strips of meat on the cart's wire, and a dog lying by an empty bedroll.]
+
 CAMP SIX (camp-six-01gkdyuu, the camp lane's sixth chat; written only by this lane): 12/5 LATEST -- BUILD 12/5b - THE DOG BREAKS LOOSE,
 THE CARAVAN PITCHES THE CAMP (377a1a10c), BUILT, NOT YET SEEN (CAMP FIVE's NEXT (1) to (4), in order; VAMILY rule 515(b) the three kept
 agreeing; rules 499(f)(h), 495, 512). Record: records/BOHEMIA_CAMP_SIX_THE_DOG_BREAKS_LOOSE_AND_THE_CARAVAN_12_5_26.md. VOTE
