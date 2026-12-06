@@ -1,8 +1,8 @@
 # BESTIARY (one file per lane, written only by BESTIARY; newest block on top)
 
 BESTIARY 10 (session_01GKDyurz3FiWRVUbmHURELC; the coordinator's VAMILY 12/6 'Rule 517, THE HIT IS A TRUCK, your side... Rule 516(b), THE LEADERS...
-Rule 522, MEAT... Then BESTIARY NINE's NEXT'; rules 480, 482, 495, 499(h), 510 to 512, 526): 12/6 LATEST -- BUILD 12/6w - A GOAT IS A GOAT (a9cc1807c), BUILT,
-NOT YET SEEN. Record: records/BOHEMIA_BESTIARY_TEN_THE_TRUCK_ROWS_12_6_26.md. VOTE bestiary10-the-truck-rows-12-6 (two real frames of the fight
+Rule 522, MEAT... Then BESTIARY NINE's NEXT'; rules 480, 482, 495, 499(h), 510 to 512, 526): 12/6 LATEST -- BUILD 12/6zc - NO MEAT OFF A CHILD (6581a0302)
+on BUILD 12/6w - A GOAT IS A GOAT (a9cc1807c), BOTH BUILT, NOT YET SEEN. Record: records/BOHEMIA_BESTIARY_TEN_THE_TRUCK_ROWS_12_6_26.md. VOTE bestiary10-the-truck-rows-12-6 (two real frames of the fight
 page on day 70, his hammer on a goat: before 500/500 and 'Your sledge barely hurts him. 7 hits to drop him', now 80/80). Bank:
 banks/BOHEMIA_BESTIARY_TEN_THE_TRUCK_ROWS_12_6_26.json (every kind, days 1/10/30/70, before and after, hits to kill both ways).
 - (517) THE LEAK ON OUR SIDE, MEASURED (tools/bohemia_bestiary_ten_the_truck_rows.js: all 86 kinds through the live enemyUnit): the days'
@@ -25,12 +25,14 @@ banks/BOHEMIA_BESTIARY_TEN_THE_TRUCK_ROWS_12_6_26.json (every kind, days 1/10/30
   R2 R5 as main.
   RED THE SAME ON MAIN, not this build's: THE GIANTS ARE ONE A6 (eight L7, the day-84 three-skull job: 10 won; BISECTED to COMBAT ELEVEN's
   8e3c7dde5, 50 before it, 40 with only its armour-left reading put back: the truck hits both sides harder); THE NEW ENEMIES FOLD/SIZED.
-- NEXT, IN ORDER: (1) RULE 522 THE MEAT (build 2 of this round if it landed, else first): carcass.json kinds' kg = the bestiary's size_kg
-  (the bison 900 vs 1,000-1,600, the horse 450 vs 300-400), a realistic share (Battle Brothers' Strange Meat: off beasts 16.5 to 33%,
-  on orcs and goblins 'I'll leave it to your imagination', worth 50, 'a day or two before spoiling', bb_all/1608, 0629, 2071, 0626;
-  beef boneless about 34-40% of live, a hog about 47%, K-State MF3394, Wisconsin; a man's muscle about 38% of him, Cole 2017's 32,000
-  kcal in a 65 kg man), a gate leg holding the two files equal. (2) THE GIANTS ARE ONE A6: re-weigh the late bands against the truck
-  (party_math against his company, measured with 12/6e in). (3) BESTIARY NINE's NEXT: the wipe's face (WORDS, RUN); row 825 (3)'s other
+- (522, BUILD 12/6zc, VOTE bestiary10-the-meat-12-6, record s9) THE MEAT A BEAST GIVES, AND A MAN: carcass.json kinds' kg = the bestiary's
+  size_kg middle (8 moved: the bison 900 -> 1,300, the horse 450 -> 350); meat_share 0.40 (beef off the bone 34-40% of live, K-State
+  MF3394, Wisconsin, Nebraska), the hog its own 0.47; people.meat_share 0.35 (a man's muscle, Janssen 2000, Cole 2017): 25 kg, a sack;
+  people.no_meat: the KIDS (children), the machines, the battery man (acid), a ghost (WORLD 27's fightHome counted every non-beast body
+  as a man: three kids left a sack). Battle Brothers' Strange Meat the model (bb_all/1608, 0629, 2071, 0626). Gate B9 one weight, B10 no
+  child; THE KILL GOES IN THE STASH 13/0, THE COOK AT CAMP 9/0, PRICES SWING HARD 13/0.
+- NEXT, IN ORDER: (1) THE GIANTS ARE ONE A6: re-weigh the late bands against the truck
+  (party_math against his company, measured with 12/6e in). (2) BESTIARY NINE's NEXT: the wipe's face (WORDS, RUN); row 825 (3)'s other
   half with WORLD; the still camp's bench; the reasons into a mouth; PLUMBER's 33 men; the shakedown's words; BESTIARY 5's list.
 - TOOLS: tools/bohemia_bestiary_ten_the_truck_rows.js [--json out] [--plant] (rows() and faults() for COMBAT ELEVEN's table);
   tools/bohemia_bestiary_ten_the_truck_frames.js <tag> (run on a worktree of main for BEFORE).
