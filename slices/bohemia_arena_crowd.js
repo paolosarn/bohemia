@@ -8,7 +8,10 @@
    home) and answers with the crowd made from real voices and hands (slices/arena/crowd/, tools/bohemia_arena_crowd.py): the murmur
    under it all, a cheer when one of theirs falls or yours lands a big one, a gasp when yours misses or goes down, a boo when anybody
    runs, the long cheer on the win, the boo on the loss. Through the shell's own sound bus (window.__sfxOut), so the mix and the
-   phone's volume are the game's. A reaction is not repeated inside a second and a half: a crowd answers moments, not every swing. */
+   phone's volume are the game's. A reaction is not repeated inside a second and a half: a crowd answers moments, not every swing.
+   ARENA THREE 12/6 (rule 548(b), records/BOHEMIA_ARENA_THREE_THE_PIT_ON_ITS_GROUND_AND_THE_CROWD_12_6_26.md): every reaction is told
+   back to the fight (BOHEMIA_CROWD), where the town's people round the rim do it on the beat; 'arena_drag' (a round with no blood
+   after the first blow, the fight's own count) is booed. */
 (function(){
   'use strict';
   var ON = false, BUF = {}, AC = null, BUS = null, BED = null, LAST = {}, LOADING = false, HEARD = [];
@@ -36,19 +39,23 @@
     if(ev === 'vital') return side === 'you' ? 'cheer' : null;               /* a big hit by yours */
     if(ev === 'miss') return side === 'you' ? 'gasp' : null;                 /* yours missed */
     if(ev === 'arena_ran') return 'boo';
+    if(ev === 'arena_drag') return 'boo';                                   /* ARENA THREE 12/6 (rule 548(b)): a whole round with no blood */
     if(ev === 'clear') return d.result === 'won' ? 'cheer_long' : d.result === 'lost' ? 'boo' : null;
     return null;
   }
-  function react(d){
+  function react(d, src){
     if(!ON || !d) return;
     var k = say(d); if(!k) return;
     var now = performance.now(); if(LAST[k] && now - LAST[k] < (GAP[k] || 0)) return; LAST[k] = now;
     HEARD.push([d.ev, d.side || null, k]); if(HEARD.length > 60) HEARD.shift();
+    /* ARENA THREE 12/6 (rule 548(b)): the crowd you SEE does what this one decided, so what plays is what they do (the fight's
+       slices/bohemia_pit_crowd.js draws them; this file stays the one brain) */
+    if(src && src !== window) try{ src.postMessage({type: 'BOHEMIA_CROWD', k: k, ev: d.ev, side: d.side || null}, '*'); }catch(e){}
     if(!BUF[k]) { load(); return; }
     play(k, GAIN[k]);
     if(k === 'cheer_long' || (k === 'boo' && d.ev === 'clear')) setTimeout(bedOff, 2600);
   }
-  window.addEventListener('message', function(e){ var d = e && e.data; if(d && d.type === 'BOHEMIA_SFX') react(d); });
+  window.addEventListener('message', function(e){ var d = e && e.data; if(d && d.type === 'BOHEMIA_SFX') react(d, e.source); });
   window.BohemiaArenaCrowd = {
     start: function(){ ON = true; HEARD = []; LAST = {}; load(); bed(); },
     stop: function(){ ON = false; bedOff(); },

@@ -342,10 +342,11 @@
    "fled": "boo",
    "went_down": "gasp",
    "clear_won": "cheer_long",
-   "clear_lost": "boo"
+   "clear_lost": "boo",
+   "drag": "boo"
   },
   "source": "bb_all/0620: 'missed that attack with a 95% chance to hit? People will gasp alongside you. Killed that beast with one swift stroke? People will cheer and applaud. Flee from your opponents? People will boo'",
-  "why": "the crowd answers what it sees, through the Mob's PA that cuts in and out"
+  "why": "the crowd answers what it sees, through the Mob's PA that cuts in and out; a whole round after the first blow with no blood is booed (ARENA THREE 12/6, rule 548(b): boos when it drags), and the crowd round the rim does what it says"
  },
  "names": {
   "value": {

@@ -32,6 +32,10 @@
       D3 the end: nothing comes off the dead (the spoils screen keeps its recap and drops nothing), the long cheer on the win
       D4 home: the card's purse paid on the win, the win counted, back in the Mob's town with the bookie saying so
       D5 the crowd is real recordings through the PA (tools/bohemia_arena_crowd.py --check)
+   H  THE CROWD WATCHES THE FIGHT (ARENA THREE 12/6, rule 548(b); the demo's pit fight, slices/bohemia_pit_crowd.js)
+      H1 the pit town's own people stand round the rim (two dozen, outside the pool, at the fighters' size, none of his men)
+      H2 they do what the crowd says (the cheer, the gasp and the boo the shell's crowd made reach them, each on an eighth of the beat)
+      H3 boos when it drags (a whole round after the first blow with no blood: the fight says 'arena_drag', the crowd boos)
    G  THE PIT'S OWN BOARD (ARENA 2, rule 426(f), ask line 497; Paolo 11/6: 'The arena map is so fucking ugly bro')
       G1 the board is whole (tools/bohemia_arena_the_pit_board.py --check): the pool (10 x 5), every picture there, the floor is the
          pool, the terrain says what the picture shows, nothing blocked on a line's column, no seam where the fight cuts it, no
@@ -224,6 +228,19 @@ async function legC() {
       await ff.evaluate(() => { sfx('miss', { side: 'them' }); sfx('hit', { side: 'you' }); }); await page.waitForTimeout(300);
       const heard = await page.evaluate(() => ({ heard: BohemiaArenaCrowd.heard().map(h => h[2]), loaded: BohemiaArenaCrowd.loaded().sort() }));
       ok('D2 the crowd: the murmur under it, a cheer when theirs falls, a gasp when yours misses, a boo when a man runs, nothing for the rest', on && heard.loaded.length === 5 && heard.heard.join() === 'cheer,gasp,boo', JSON.stringify(heard));
+      /* H: THE CROWD WATCHES THE FIGHT (ARENA THREE 12/6, VAMILY rule 548(b), Paolo 12/6: 'there were people on the outskirts like watching';
+         records/BOHEMIA_ARENA_THREE_THE_PIT_ON_ITS_GROUND_AND_THE_CROWD_12_6_26.md): the town's own people round the rim, doing what the crowd says */
+      let pc = null; for (let i = 0; i < 30; i++) { pc = await ff.evaluate(() => window.BohemiaPitCrowd && BohemiaPitCrowd.state()).catch(() => null); if (pc && pc.drawn > 0 && pc.words.length >= 3) break; await page.waitForTimeout(300); }
+      const ours = await ff.evaluate(() => FIGHT.S.units.filter(u => u.side === 'you').map(u => u.look)).catch(() => []);
+      const man = await ff.evaluate(() => manH()).catch(() => 0);
+      const rim = !!pc && pc.at.every(q => q[0] < 0 || q[0] > pc.w || q[1] < 0 || q[1] > pc.h);
+      ok('H1 the crowd watches: the pit town\'s own people (two dozen) round the rim, outside the pool, at the fighters\' size, none of his men', !!pc && pc.men >= 16 && pc.drawn >= 6 && rim && pc.town === 'Mob' && pc.looks.every(l => /^person_/.test(l) && ours.indexOf(l) < 0) && !!pc.size && Math.abs(pc.size.man - man) < 0.6,
+        JSON.stringify(pc && { men: pc.men, drawn: pc.drawn, town: pc.town, size: pc.size, fighter: man, rim: rim }));
+      const said = pc ? pc.words.map(w => w[0]).slice(-heard.heard.length) : [];
+      ok('H2 they do what the crowd says, on the beat: the cheer, the gasp and the boo the crowd made reached the people round the rim, each on an eighth of the beat', !!pc && said.join() === heard.heard.join() && pc.words.slice(-3).every(w => w[2] > 0),
+        'heard ' + heard.heard.join() + ' | rim ' + said.join() + ' | thrown ' + (pc && pc.thrown));
+      const dragBoo = await page.evaluate(() => BohemiaArenaCrowd.say({ ev: 'arena_drag' })).catch(() => null);
+      ok('H3 boos when it drags: a whole round after the first blow with no blood, the fight says so and the crowd boos', dragBoo === 'boo', 'arena_drag -> ' + dragBoo);
       /* the fight plays itself on AUTO for a while (real kills and misses), then it is won */
       await ff.evaluate(() => { try { if (!UI.auto) document.getElementById('bauto').click(); } catch (e) {} });
       for (let i = 0; i < 40; i++) { await page.waitForTimeout(500); if (await ff.evaluate(() => FIGHT.S.over).catch(() => true)) break; }

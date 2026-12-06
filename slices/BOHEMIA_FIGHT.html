@@ -3587,6 +3587,9 @@ const FIGHT = (function () {
      the two lines are set in its middle. Nothing of the fight's rules changes: no retreat, nobody spared, no loot, the crowd. */
   function arenaPit(crewUnits, bandUnits, opts) {
     const P = DB.arenaPit && DB.arenaPit.variants; if (!P) return false;
+    /* ARENA THREE 12/6 (rule 548(b)): the crowd round the rim (slices/bohemia_pit_crowd.js) comes with the pit and nowhere else: it draws
+       the town's people under the men and boos a man who runs (that line folded into it from the play loop, rule 495(c)) */
+    if (!window.BohemiaPitCrowd && !document.getElementById('pit-crowd')) { const cs = document.createElement('script'); cs.id = 'pit-crowd'; cs.src = 'bohemia_pit_crowd.js'; document.head.appendChild(cs); }
     const fit = R('ours.board_fit'), m = fit.margin, gap = R('deployment.min_gap_between_lines_hexes');
     const rows = rowsOf(crewUnits, opts.formation);
     const used = function (r) { const i = r.map(function (u, k) { return u ? k : -1; }).filter(function (k) { return k >= 0; }); return i.length ? i[i.length - 1] - i[0] + 1 : 0; };
@@ -10546,7 +10549,6 @@ function startAnimHeard(a) {
     if (e.t === 'down') { if (a.firstSent === undefined) SND.fall(false, { side: u.side, victim: u.machine ? 'machine' : undefined }); u.seenFall = true; pop(u, 'struck down', '#e0a044', true); if (u.side === 'you') callSoon('man_down', u); }
     if (e.t === 'fled') { SND.flee(); if (u && !u.decoy && !u.ranOff) outStart(u, a.at);   /* __YOU_SEE_THEM_RUN__: off the glass from the edge, never a blink */
       if (e.retreat && u) pop(u, 'gets out', '#c9d6a8', true, u.name + ' gets out.'); }
-    if (FIGHT.S.arena && u && (e.t === 'fled' || (e.t === 'morale' && e.to === 'Fleeing'))) sfx('arena_ran', { side: u.side });   /* __THE_ARENA__: the crowd boos a man who runs */
     if (e.t === 'allflee' && !FIGHT.S.over) routUp();   /* rule 198(h): they are breaking: his lead says it, and the choice is his */
     if (e.t === 'morale') { pop(u, e.to.toLowerCase(), e.to === 'Confident' ? '#a8d08a' : '#e0c06a'); if (e.to === 'Fleeing') SND.flee(); }
     if (e.t === 'injury') pop(u, e.name.toLowerCase(), '#e0a0d0');
@@ -11977,6 +11979,7 @@ function draw(now) {
   drawDroneGround(now);   /* __ARMORY_THREE__ (rule 490): the drone's lit cross, under the men */
   drawStanding();   /* __STANDING_WATER_IS_SWAMP__ (COMBAT FOUR 11/20): water a board lays (the cell block's flooded floor) reads as water */
   drawFlood(now);   /* __THE_FLOOD_TUNNELS__: the flash flood in the main channel, under the men */
+  if (S.arena && window.BohemiaPitCrowd) BohemiaPitCrowd.draw(now);   /* __THE_ARENA__ (ARENA THREE, rule 548(b)): the town's people round the pit's rim, under the men (slices/bohemia_pit_crowd.js) */
   /* the fallen lie where they fell, from the moment their fall plays (rule 121: the fall plays whole) */
   S.units.filter(function (v) { return (v.dead || v.down) && v._fallAt !== undefined && (v.side === 'you' || v.seenFall); }).forEach(function (v) { drawBody(v, tw, th); });
   /* the people, back rows first */
