@@ -220,3 +220,4 @@ Newest first.
 - 2026-12-05 | ASK | GROK_ASK_54_CHEAP_LAPTOP_BROWSER_MEMORY_2026_12_05.md | cheap laptop browser memory
 - 2026-12-05 | ASK | GROK_ASK_55_CIV5_TRADE_ROUTES_RESOURCES_2026_12_05.md | Civ V trade routes resources
 - 2026-12-05 | ASK | GROK_ASK_56_CIV5_COMBAT_UNITS_PROMOTIONS_2026_12_05.md | Civ V combat units promotions
+- 2026-12-05 | ASK | GROK_ASK_57_CIV5_AI_DIFFICULTY_ERAS_2026_12_05.md | Civ V AI difficulty eras
