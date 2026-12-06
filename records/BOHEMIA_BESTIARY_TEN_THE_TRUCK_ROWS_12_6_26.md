@@ -135,5 +135,45 @@ truck in). THE NEW ENEMIES THE FOLD (old_order) and SIZED (house) red the same o
   1,000-1,600; the ice age horse 450 against 300-400): one weight, one place (the meat rows, next build).
 - PLUMBER: rule 512: bohemia_enemies.json +1.6 KB, ours.json +6 KB, the fight +0.2 KB, the card 85 KB.
 
+## s9 BUILD 12/6zc - NO MEAT OFF A CHILD: THE MEAT (rule 522(f): 'BESTIARY (meat per beast and per man)'; WORLD TWENTY-SEVEN's ask after its 12/6m: 'the meat per
+## beast (meat_share and the kinds' kg in carcass.json; the people's kg_a_man)')
+
+BATTLE BROTHERS FIRST (bb_all/1608_Provisions.txt and the unit pages): a kill gives STRANGE MEAT (a direwolf 16.5 in 100, a hyena 16.5,
+an unhold 33, a donkey always: bb_all/0629, 1054, 2071, 0657), the cheapest food (worth 50 against Smoked Ham's 95) and the one that turns
+fastest ('most commonly will have only a day or two before spoiling'); the developer put it on orcs and goblins: 'I'll leave it to your
+imagination what animal that might be from' (bb_all/0626), and its Black Market sells it (bb_all/0242). The Cook makes provisions last 3
+days more (bb_all/1952). Ours, rule 522: every kill gives meat by the animal's real weight (WORLD 27 built the butcher, 12/6m).
+
+MEASURED on WORLD 27's 12/6m: (1) two weights in two files disagreed: carcass.json kinds.kg against the bestiary's size_kg (the ancient
+bison 900 against 1,000-1,600; the horse 450 against 300-400; six more a little off); (2) one share for every beast and for a man (0.45);
+(3) every body that was not a beast counted as a man, so a won fight against the KIDS (children), the robots or the Old Order's machines
+left a bundle under a tarp and gave 'meat in a sack'.
+
+BUILT (records/target/bb/carcass.json, its why on each; three lines in slices/bohemia_carcass.js, WORLD's module, each reading the data):
+- kinds' kg = the middle of the bestiary's size_kg for all 20 of ours (8 moved: the lion 300 -> 325, the mountain lion 65 -> 63, the
+  sloth 250 -> 300, the bison 900 -> 1,300, the horse 450 -> 350, the bull 700 -> 800, the hog 90 -> 105, the cheetah 75 -> 78).
+- meat_share 0.45 -> 0.40: the boneless meat a butcher takes off a big grazer (beef dresses 60-64% of live, Nebraska BeefWatch, Penn
+  State 63; boneless cuts 55-62% of the carcass, Kansas State MF3394, Wisconsin Extension 62: 34 to 40% of the live animal; a deer about
+  40). The hog its own: kinds.feral_hog.share 0.47 (K-State: 285 lb live, 72% dressing, about 133 lb boneless). goodsOf sums each kind's
+  own share.
+- people.meat_share 0.35 (a man's muscle: about 38% of an adult man, Janssen et al. 2000; Cole 2017, Scientific Reports 7:44707: about
+  32,000 kcal of skeletal muscle in a 65 kg man, about 650 kcal a pound against a boar's 1,800, so about 22 kg): 70 kg -> 25 kg, a sack.
+  kg_a_man stays 70 (a valley man after the crash, leaner than today's 90).
+- people.no_meat: the KIDS (the stew pots never buy a child and the game never asks), the machines (the robots, the Old Order's suits),
+  the battery man (his blood is acid) and a ghost: 14 kinds; fightHome counts a man only off that list.
+
+THE MEAT A KILL GIVES (kg): coyote 6, mountain lion 25, hog 49, camel 320, bull 320, bear 300, sloth 120, sabre-tooth 88, lion 130,
+bison 520, horse 140, teratorn 8, cheetah 31, goat 28, stilt horse 80, jaguar 54, llama 100, long-horned bison 760, shrub-ox 240, mammoth
+3,600; a man 25. In cuts of 40 kg, three at most (WORLD 27's): every beast of 300 kg and up is three cuts.
+
+THE FRAME (tools/bohemia_bestiary_ten_the_meat_frames.js, the demo upright, WORLD 27's fightHome): two men and a bison leave the bison
+and a tarp (three cuts of bison meat, three rolls of hides, a sack); three kids and a bison leave the bison only (three cuts, three rolls,
+no sack). Sheet records/target/BESTIARY10_THE_MEAT_12_6.webp.
+
+GATES: THE BESTIARY IS NO FATTER THAN BATTLE BROTHERS 10/0 (B9 one weight in both files; B10 no child, machine or ghost gives meat, the
+butcher reads it); THE KILL GOES IN THE STASH 13/0 (WORLD's). NOT RUN: BESTIARY's two hour-long fight sweeps (WORLD 27 re-aimed a line
+each to cuts; my change moves only the kg). ROUTED: ECONOMY TEN prices it (Battle Brothers' Strange Meat at about half its ham);
+WORDS the stew vendor's lines; WORLD 27: the kids' rule in your module is three lines, each reading carcass.json.
+
 [bb Battle Brothers' days give the kit, never the hit points; a beast is the same beast on day 100]
 [analog horror: the tape's caption under the goat says the same weight it said in week one]

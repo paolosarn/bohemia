@@ -26,6 +26,10 @@
         have their row in ours.lessons, every lesson named has its reader in the fight, and every head, captain, sergeant, leader and
         champion kind carries kill_him_first (MEASURED BEFORE: 60 of 86 with no row, the Watch's captain and the Old Order's priest
         among them);
+     B9 ONE WEIGHT (rule 522(f), the meat a beast gives): every beast of ours has its row in records/target/bb/carcass.json and its
+        kg there is the middle of its size_kg here (MEASURED 12/6: the ancient bison 900 against 1,000-1,600, the horse 450 against 300-400);
+     B10 NO CHILD, NO MACHINE, NO GHOST GIVES MEAT (rule 522(d)): carcass.json people.no_meat holds every kind of the kids', machines' and
+        ghosts' mixes and every machine row, and no man but the battery man (his blood is acid); the butcher reads it (bohemia_carcass.js);
    and a line that prints the giants and the champions on day 70 (the giants are one, Paolo 11/4; Battle Brothers' own unhold takes about
    six and a half of the same blows), for COMBAT ELEVEN's table and TUNING.
    --plant: the days' kit as it was (hp in its keys, the beasts in it): B1, B2 and B7 must go red.
@@ -66,6 +70,18 @@ const leg = (ok, what, why) => { if (ok) pass++; else fail++; console.log((ok ? 
   const noFirst = list.filter(r => leaderK(r) && !firstMark(r)).map(r => r.kind);
   leg(list.length >= 70 && !noRow.length && !noReader.length && !noFirst.length, '*** B8 EVERY KIND HAS ITS LESSON, EVERY LEADER KILL HIM FIRST *** (516(b): the rows are the bestiary\'s, the brain COMBAT\'s)',
     list.length + ' kinds, ' + named.size + ' lessons; leaders: ' + list.filter(leaderK).map(r => r.kind).join(', ') + (noRow.length ? '; NO ROW: ' + noRow.join(', ') : '') + (noReader.length ? '; NO READER: ' + noReader.join(', ') : '') + (noFirst.length ? '; NOT FIRST: ' + noFirst.join(', ') : ''));
+  const C = JSON.parse(fs.readFileSync(path.join(ROOT, 'records/target/bb/carcass.json'), 'utf8')), N = JSON.parse(fs.readFileSync(path.join(ROOT, 'records/target/bb/bohemia_enemies.json'), 'utf8'));
+  const midKg = v => { const m = String(v).match(/\d+/g).map(Number); return Math.round((m[0] + m[m.length - 1]) / 2); };
+  const kgOff = N.rows.filter(r => r.beast && r.size_kg).filter(r => !C.kinds[r.id] || C.kinds[r.id].kg !== midKg(r.size_kg)).map(r => r.id + ' ' + (C.kinds[r.id] ? C.kinds[r.id].kg : 'NO ROW') + ' vs ' + r.size_kg);
+  const share = k => (C.kinds[k] && C.kinds[k].share > 0 ? C.kinds[k].share : C.meat_share.value);
+  leg(!kgOff.length, '*** B9 ONE WEIGHT *** (522(f)): every beast of ours in carcass.json at the middle of its size_kg', kgOff.length ? kgOff.join('; ') : 'meat a kill (kg): ' + N.rows.filter(r => r.beast).map(r => r.id + ' ' + Math.round(C.kinds[r.id].kg * share(r.id))).join(', '));
+  const OT = JSON.parse(fs.readFileSync(path.join(ROOT, 'records/target/bb/ours.json'), 'utf8')).enemy_tiers.value.mix, nm = ((C.people || {}).no_meat || {}).value || [];
+  const mustNot = new Set(); ['kids', 'machines', 'ghosts'].forEach(f => Object.values(OT[f] || {}).forEach(ph => Object.keys(ph).forEach(k => mustNot.add(k))));
+  N.rows.filter(r => r.machine).forEach(r => mustNot.add(r.id)); Object.keys((N.champions || {}).kinds || {}).filter(k => /goblin/.test(k)).forEach(k => mustNot.add(k));
+  const miss = [...mustNot].filter(k => nm.indexOf(k) < 0), wrong = nm.filter(k => !mustNot.has(k) && k !== 'machine_battery_man');
+  const reads = /people\.no_meat/.test(fs.readFileSync(path.join(ROOT, 'slices/bohemia_carcass.js'), 'utf8'));
+  leg(nm.length && !miss.length && !wrong.length && reads, '*** B10 NO CHILD, NO MACHINE, NO GHOST GIVES MEAT *** (522(d)): people.no_meat holds the kids, the machines and the ghosts, and the butcher reads it',
+    (miss.length ? 'MISSING: ' + miss.join(', ') + '; ' : '') + (wrong.length ? 'A MAN IN IT: ' + wrong.join(', ') + '; ' : '') + nm.length + ' kinds; a man gives ' + Math.round(C.people.kg_a_man.value * C.people.meat_share.value) + ' kg' + (reads ? '' : '; THE BUTCHER DOES NOT READ IT'));
   const big = list.filter(r => (r.beast || r.champion) && r.hits.two_handed_hammer).sort((a, b) => b.hits.two_handed_hammer.ours - a.hits.two_handed_hammer.ours).slice(0, 8);
   console.log('    for COMBAT ELEVEN and TUNING, day 70, his two-hander: ' + big.map(r => r.kind + ' ' + r.hits.two_handed_hammer.ours).join(', '));
   console.log('=== THE BESTIARY IS NO FATTER THAN BATTLE BROTHERS GATE: ' + pass + ' passed, ' + fail + ' failed ===');

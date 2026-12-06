@@ -56,14 +56,15 @@
      by ECONOMY's own tradeItem so every stall buys it at the town's price and the map marks where it sells best (rule 425(b)) */
   function owTrophy() { try { var W = root.top && root.top.BohemiaOriginWays; var x = W && W.does().trophy_extra_pct; return x > 0 ? +x : 0; } catch (e) { return 0; } }
   function goodsOf(by) {
-    var kg = 0; Object.keys(by || {}).forEach(function (id) { kg += (kindRow(id).kg || 60) * Math.max(1, by[id] | 0); });
+    var kg = 0, meat = 0; Object.keys(by || {}).forEach(function (id) { var w = (kindRow(id).kg || 60) * Math.max(1, by[id] | 0); kg += w;
+      meat += w * (kindRow(id).share > 0 ? +kindRow(id).share : V('meat_share', 0.45)); });   /* BESTIARY TEN (rule 522(f)): the meat is the animal's own share of it (carcass.json kinds[].share, else meat_share) */
     /* __EACH_ORIGIN_ITS_OWN__ (ORIGINS, rule 427(c)): the hunters take an extra hide half the time (Battle Brothers' Beast Slayers: '50% chance to
        get additional beast trophies'; records/target/bb/origins.json personal.rule.does.trophy_extra_pct) */
     /* BESTIARY 2 11/26 (rule 482, 'its drops make sense'): the rolls follow the animal (carcass.json hide.kg_a_roll, at least one, hide.most
        at most): a lion is one roll, a 700 kg bull three; with no kg_a_roll in the file, one roll a kill as before */
     var kgR = V('hide.kg_a_roll', 0), most = Math.max(1, V('hide.most', 1) | 0);
     var hides = kgR > 0 ? Math.max(1, Math.min(most, Math.round(kg / kgR))) : Math.max(1, V('hide.rolls_a_kill', 1) | 0), xp = owTrophy(); if (xp > 0 && Math.random() * 100 < xp) hides++;
-    return [{ what: 'meat', kg: Math.round(kg * V('meat_share', 0.45)) }, { what: 'hide', good: V('hide.good', 'hides'), n: hides }];
+    return [{ what: 'meat', kg: Math.round(meat) }, { what: 'hide', good: V('hide.good', 'hides'), n: hides }];
   }
   var STALLP = null, PIC = {};
   fetch('../records/target/bb/stall_prices.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (j) { STALLP = j; }).catch(function () {});
@@ -88,12 +89,13 @@
     var at = d.at && d.at.gx != null ? [d.at.gx | 0, d.at.gy | 0] : null; if (!at) { try { at = [city.x | 0, city.y | 0]; } catch (e) { return null; } }
     var s = st(), handed = null; try { handed = root.__HANDED || null; } catch (e) {}
     var bodies = Array.isArray(o.bodies) ? o.bodies : null, by = {}, n = 0, men = 0;
-    if (bodies) bodies.forEach(function (b) { if (b && b.beast) { var id = kindId(b.kind); by[id] = (by[id] | 0) + 1; n++; } else if (b) men++; });
+    var noMeat = V('people.no_meat', []) || [];   /* BESTIARY TEN (rule 522(d)(f)): a child, a machine, a ghost gives none (carcass.json people.no_meat) */
+    if (bodies) bodies.forEach(function (b) { if (b && b.beast) { var id = kindId(b.kind); by[id] = (by[id] | 0) + 1; n++; } else if (b && noMeat.indexOf(b.kind) < 0) men++; });
     else if ((o.dead | 0) > 0) { var f = handed && handed.party && handed.party.faction, id0 = idOfFaction(f); if (id0) { by[id0] = o.dead | 0; n = o.dead | 0; } }
     /* WORLD 27 (rule 522(d)): the people who fell leave one bundle under a tarp beside the fight; it gives MYSTERY MEAT the same way, never
        gore (the 388 attitude: 'they fed us'); a fight with nobody of theirs dead leaves none */
     if (men > 0 && V('people.kg_a_man', 0) > 0) { var sp = spotNear(at[0], at[1], ++s.n + 3);
-      var cp = { id: 'k' + s.n, at: sp, kind: 'people', people: true, faction: null, n: men, by: { people: men }, goods: [{ what: 'mystery', kg: Math.round(men * V('people.kg_a_man', 70) * V('meat_share', 0.45)) }], born: now(), age: 0, want: false };
+      var cp = { id: 'k' + s.n, at: sp, kind: 'people', people: true, faction: null, n: men, by: { people: men }, goods: [{ what: 'mystery', kg: Math.round(men * V('people.kg_a_man', 70) * V('people.meat_share', V('meat_share', 0.45))) }], born: now(), age: 0, want: false };
       s.list.push(cp); LAST.born.push({ id: cp.id, n: men, people: true, at: sp.slice() }); if (LAST.born.length > 12) LAST.born.shift(); }
     if (!n) { if (men > 0) { if (s.list.length > 12) s.list.splice(0, s.list.length - 12); save(); try { render(); } catch (e) {} } return null; }
     var top = Object.keys(by).sort(function (a, b) { return kindRow(b).kg * by[b] - kindRow(a).kg * by[a]; })[0];
