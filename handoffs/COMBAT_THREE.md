@@ -1,5 +1,16 @@
 # COMBAT THREE (combat 3), FROM 11/20 COMBAT FOUR (combat 4, rule 462: the same lane on a fresh model) -- the handoff block (written only by this lane, newest first; COMBAT TWO is archived, its block is handoffs/COMBAT_TWO.md)
 
+COMBAT ELEVEN, SECOND BUILD: 12/6 LATEST -- BUILD 12/6t - THE KEY MAN TAKES THE NAME (c478f82fc), BUILT, NOT YET SEEN, on 12/6e below.
+Record s4. firstMan (slices/BOHEMIA_FIGHT.html): a leader, a champion, a boss and the last mechanic whose fall drops his machines take the
+name from a kept plain man (the mechanic in reach 92 of 170 blows -> 107 of 129). gangPick runs only for a man whose best turn beats holding;
+a blow it picks under the rest is struck only on a man to kill first (EVERY MAN ACTS ON AUTO M1 had found a man resting with his man in
+reach). 100 + 20 fights against the brain before COMBAT ELEVEN: hurt and standing 1.76 -> 1.46, won 66 -> 70, clean 50 -> 50, ours down
+211 -> 193, rounds 856 -> 811, the leader in reach 33 of 38. AUTO NEVER WASTES A TURN G8 now read fight by fight like F7 (70 against the
+10/25 bank's 71: lost 6, gained 5; rule 517 moved every die). FIGHT SCREEN 8 already built row 926 (a hit says armour and health, 12/6n).
+GATES ON THIS TREE: AUTO KILLS ONE AT A TIME 12/0; AUTO NEVER WASTES A TURN 9/0; EVERY MAN ACTS ON AUTO 22/0; THE HIT IS A TRUCK 3/0; A FAR
+TILE 6/0; DEMO BUILD 25/0; VOTE TAB 66/0; TWO FIGHTS AND TEN TOWNS 14/0 (on the tree before the last rebase, which brought only other
+lanes' screens and the stamp).
+
 COMBAT ELEVEN (combat-eleven-01gkdyuk; VAMILY rules 516, 517, 515(b)(d), row 875; 480, 482, 495, 499(h), 512; COMBAT TEN died on a tap with nothing
 pushed, so this started from main 6b9d77f9b): 12/6 LATEST -- BUILD 12/6e - AUTO GANGS UP, THE HIT IS A TRUCK (8e3c7dde5), BUILT, NOT YET SEEN. Context left: plenty.
 Record: records/BOHEMIA_COMBAT_ELEVEN_THE_GANG_AND_THE_TRUCK_12_6_26.md (every number). VOTE card combat11-auto-gangs-up-12-6 (the same fight on
