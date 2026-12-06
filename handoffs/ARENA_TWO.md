@@ -1,7 +1,7 @@
 # ARENA TWO (arena 2) -- the handoff block (VAMILY rule 426(f), ask line 497; written only by ARENA TWO, newest first)
 
 ARENA THREE (arena-three-01gkdyuw): 12/6 LATEST -- rule 548 (a) THE PIT STANDS ON ITS OWN GROUND and (b) THE CROWD WATCHES THE FIGHT,
-both BUILT, NOT YET SEEN. Research and design first (rule 556): records/BOHEMIA_ARENA_THREE_THE_PIT_ON_ITS_GROUND_AND_THE_CROWD_12_6_26.md
+(b) SEEN in his hands by EYES 8 (the note below), (a) BUILT, NOT YET SEEN. Research and design first (rule 556): records/BOHEMIA_ARENA_THREE_THE_PIT_ON_ITS_GROUND_AND_THE_CROWD_12_6_26.md
 (9e02fded3, before either build; its section 6 is the as-built).
 
 (b) BUILD 12/6zzn THE CROWD WATCHES THE PIT (346a4be05), VOTE arena3-the-crowd-watches-12-6. TAB: RUN (the demo): the Mob's town, THE PIT,
