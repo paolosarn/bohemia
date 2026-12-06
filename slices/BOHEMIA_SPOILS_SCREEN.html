@@ -427,6 +427,7 @@ function drawCrew(){
   var campGone = drawCampGone(el);   /* STAFF 2 (rule 482): the camp's people who fell or were taken, under his men */
   drawCampOpened(el);   /* STAFF 4 (rule 499(h)): the follower this fight earned, under them */
   drawBountyPaid(el);   /* STAFF 5 (rule 499(h)): the Bounty Hunter says what the heads paid */
+  drawDogHome(el);   /* CAMP SEVEN (rule 519): a dog whose man fell, said by his best man */
   var fell = S.men.filter(function(m){ return m.dead; }).length + campGone, hurt = S.men.filter(function(m){ return m.down && !m.dead && !m.main; }).length;
   /* a level is a level, never 'climbed' (EYES [eyes: the road crew ran]) */
   var lv = S.men.reduce(function(t, m){ return t + (m.up && !m.dead ? Math.max(1, (m.to | 0) - (m.from | 0)) : 0); }, 0);
@@ -517,6 +518,35 @@ function drawBountyPaid(el){
   return 1;
 }
 /* ==== /__THE_HEADS_ARE_PAID__ ==== */
+/* CAMP SEVEN 12/6 (VAMILY rule 519, CAMP SIX's NEXT (2); the 9/20 law: text from a mouth with a face): a dog whose man fell came home to
+   the stash (engine/bohemia_dog_belt.js home, the shell hands fight.dogsHome { home: [{id, from}], left }), or stayed by him when the
+   stash was full; his best man still standing (the highest level, YOU among them) says so under the men, the camp book's words
+   (retinue.json staff.words dog_home, dog_left; draft) */
+function dogSpeaker(dead){
+  var up = S.men.filter(function(m){ return m && !m.dead && m.name !== dead; }).sort(function(a, b){ return ((b.to | 0) - (a.to | 0)); });
+  return up[0] || null;
+}
+function drawDogHome(el){
+  var H = S.fight && S.fight.dogsHome, rows = []; if(!H) return 0;
+  (H.home || []).forEach(function(q){ if(q && q.from) rows.push({ from: q.from, key: 'dog_home' }); });
+  (H.left || []).forEach(function(q){ if(q && q.from) rows.push({ from: q.from, key: 'dog_left' }); });
+  rows.forEach(function(q){
+    var who = dogSpeaker(q.from); if(!who) return;
+    var sx = sexOfMan({ name: q.from }), line = '';
+    try{ line = BohemiaCamp.word(q.key, { dead: titled(q.from), him: sx === 'f' ? 'her' : sx === 'm' ? 'him' : 'them' }); }catch(e){}
+    if(!line) return;
+    var d = document.createElement('div'); d.className = 'man camp opens dog'; d.dataset.man = who.name; d.dataset.dog = q.from; d.dataset.said = line;
+    var fw = document.createElement('div'); fw.className = 'face'; fw.appendChild(faceCanvas(who.name)); d.appendChild(fw);
+    var w = document.createElement('div'); w.className = 'w';
+    var nm = document.createElement('div'); nm.className = 'nm';
+    var a = document.createElement('span'); a.textContent = who.main ? 'YOU' : who.name; nm.appendChild(a);
+    var tw = document.createElement('span'); tw.className = 'lv'; tw.textContent = (function(){ try{ return BohemiaCamp.word('dog_tag', {}) || 'THE DOG'; }catch(e){ return 'THE DOG'; } })(); nm.appendChild(tw);
+    w.appendChild(nm);
+    var st = document.createElement('div'); st.className = 'state opens'; st.textContent = line; w.appendChild(st);
+    d.appendChild(w); el.appendChild(d);
+  });
+  return rows.length;
+}
 /* PICK A PERK: the one crew screen, over this one; it reads this fight (kept by the shell) and opens on the man with a point */
 function openCrew(name){
   if(!window.BohemiaCrewDoor) return;

@@ -13,6 +13,9 @@
      O3 A DOG KILLED IS OFF THE BELT AND OFF THE FIRE: the fight's own door (BohemiaDogBelt.after, DESI's dog dead): one dog, YOU's
      O4 ITS MAN FELL, IT WAITS IN THE STASH AND LIES BY THE FIRE ALONE: a dog on DESI's belt, DESI killed (the same door): it is in the
         stash with his name ('was'), and at the fire it lies by nobody, beside YOU's dog
+     O5 THE END SCREEN SAYS IT (CAMP SIX's NEXT (2), the 9/20 law): the fight's end screen with DESI dead and his dog home (the shell's
+        fight.dogsHome): his best man still standing says 'Desi's dog came back without him...' under the men, with his own face; a full
+        stash: 'Desi's dog won't leave him...'
      R  nothing of the camp threw
    PLANTED (--plant): window.__CAMP_NO_DOG (no dog drawn): O1 red.
    node gates/the_one_dog_gate.js [--plant]   (about 3 minutes) */
@@ -118,6 +121,21 @@ const putBelt = (name, id) => d.fr.evaluate((a) => { const c = JSON.parse(localS
     JSON.stringify({ k4, dogs: o4.all, stash: o4.stash }));
 
   await fr.evaluate(() => { try { if (CAMP.on) BohemiaMapCamp.break(); } catch (e) {} });
+
+  /* O5 the end screen says it: the screen the shell frames, opened the shell's way with what the shell hands it */
+  const base = d.page.url().replace(/\/slices\/.*$/, '');
+  const sp = await d.page.context().newPage(); sp.on('pageerror', e => errs.push('spoils: ' + String(e).slice(0, 160)));
+  await sp.goto(base + '/slices/BOHEMIA_SPOILS_SCREEN.html?gate'); await sp.waitForFunction(() => window.BohemiaSpoilsScreen && BohemiaSpoilsScreen.state && BohemiaSpoilsScreen.state.ready && window.BohemiaCamp && BohemiaCamp.LOADED.read, null, { timeout: 30000 }).catch(() => null);
+  const o5 = await sp.evaluate(async () => { const out = {};
+    for (const k of ['home', 'left']) { const f = JSON.parse(JSON.stringify(BohemiaSpoilsScreen.SAMPLE)); f.crew.push({ name: 'DESI', level: 1, xpGained: 0, dead: true, down: true, perks: [] }); f.spoils.looks.push({ name: 'DESI', look: 'person_town_0', sex: 'm' });
+      f.dogsHome = k === 'home' ? { home: [{ id: 'guard_dog', from: 'DESI' }], left: [] } : { home: [], left: [{ id: 'guard_dog', from: 'DESI' }] };
+      BohemiaSpoilsScreen.open({ fight: f, seq: Date.now() }); await new Promise(r => setTimeout(r, 600));
+      const r = document.querySelector('.man.dog'); out[k] = r ? { man: r.dataset.man, dog: r.dataset.dog, said: r.dataset.said, face: !!r.querySelector('.face canvas'), text: r.textContent } : null; }
+    return out; });
+  await sp.close();
+  ok('O5 THE END SCREEN SAYS IT: TERESA (the best man still standing) says it with her face: "' + (o5.home && o5.home.said) + '"; a full stash: "' + (o5.left && o5.left.said) + '"',
+    !!o5.home && o5.home.man === 'TERESA' && o5.home.dog === 'DESI' && o5.home.face && /^Desi's dog came back without him\. It's in the stash/.test(o5.home.said) && o5.home.text.indexOf(o5.home.said) >= 0 &&
+    !!o5.left && /^Desi's dog won't leave him\./.test(o5.left.said), JSON.stringify(o5));
   ok('R nothing of the camp threw', errs.length === 0, errs.slice(0, 4).join(' | '));
   console.log('\nONE DOG: ' + pass + ' passed, ' + fail + ' failed');
   try { await d.close(); } catch (e) {}

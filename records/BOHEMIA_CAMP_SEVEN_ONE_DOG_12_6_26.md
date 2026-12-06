@@ -46,3 +46,15 @@ let loose on his body. Ours (CAMP SIX): a dog that lived with its man dead comes
 
 [bb] Battle Brothers: one hound a brother, in the accessory slot; between fights it is that brother's.
 [analog horror] the night camera finds a dog lying by an empty bedroll; it does not get up when the others do.
+
+## 6. THE DOG CAME HOME (BUILD 12/6zk): CAMP SIX's NEXT (2)
+
+- A dog whose man fell comes home to the stash (engine/bohemia_dog_belt.js home) or stays by him when the stash is full; the shell now
+  hands what home() did to the end screen (fight.dogsHome, the alpha's and the demo's fight end, the line that already called after()).
+- slices/BOHEMIA_SPOILS_SCREEN.html drawDogHome: his best man still standing (the highest level, YOU among them) says it under the men,
+  with his own face and the tag THE DOG: 'Desi's dog came back without him. It's in the stash, if somebody wants it on a belt.' A full
+  stash: 'Desi's dog won't leave him. No room in the stash to bring it.' The words are the camp book's (retinue.json staff.words
+  dog_home, dog_left, dog_tag; draft), filled by BohemiaCamp.word.
+- Gate: THE ONE DOG O5 (the end screen opened the shell's way with the sample fight, DESI dead): TERESA (level 2, the best standing)
+  says it with her face; the full-stash line too. ONE DOG 6/0; FOLLOWERS ARE EARNED 13/0; THE RETINUE 29/0. THE SPOILS GATE 18/1, the
+  same red on clean main (the walk's level-up tap: a perk is two taps since PERKS SIX's 12/6x; PERKS' to re-aim).

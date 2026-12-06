@@ -503,7 +503,7 @@ button.opt.on{ border-color:var(--acc); color:var(--acc); }
 }
 </script>
 <script id="demo-flag-early">window.__BOHEMIA_DEMO_BUILD = true;</script>
-<script id="demo-cast-early">window.__DEMO_CAST={state:"none",key:"85975b1d26612361",raw:null,wait:[],at:0,end:function(){}};</script>
+<script id="demo-cast-early">window.__DEMO_CAST={state:"none",key:"a68bf47c6c7b3eb7",raw:null,wait:[],at:0,end:function(){}};</script>
 <style id="demo-cut">
 /* THE DEMO HAS NO TAB BAR. #app is a flex column of #tabs then
    #stage{flex:1}, so hiding the bar hands the game the whole screen.
@@ -1611,7 +1611,7 @@ var BOH_FRONT_LOGO_B64 = "iVBORw0KGgoAAAANSUhEUgAAAZAAAACCCAIAAADntAm/AADrU0lEQV
        silent with every source check still green. The gate caught it.) -->
   <div id="standalonenote" style="display:none;position:absolute;left:14px;right:14px;bottom:34px;
        font:11px ui-monospace,monospace;color:#8d7c5e;letter-spacing:1px;line-height:1.5;text-align:center"></div>
-  <div id="buildstamp" style="position:absolute;bottom:10px;left:0;right:0;text-align:center;font:10px ui-monospace,monospace;color:#6a5a3e;letter-spacing:2px">DEMO - BUILD 12/6zk - WENDELL BUYS THE SACKS</div>
+  <div id="buildstamp" style="position:absolute;bottom:10px;left:0;right:0;text-align:center;font:10px ui-monospace,monospace;color:#6a5a3e;letter-spacing:2px">DEMO - BUILD 12/6zl - THE DOG CAME HOME</div>
   <!-- THIS TAG CLOSES THE FRONT SPLASH. IT IS ON ITS OWN LINE ON PURPOSE.
        Twice on 8/2 a lane updating the build stamp above ate it, which nested
        the whole app inside the splash - so tapping the splash hid the splash
@@ -13061,7 +13061,7 @@ function nfOverIn(d, src){
   try{ if(window.BohemiaCondition && d && Array.isArray(d.crew)){ d.crew.forEach(function(r){ if(r && r.down && r.laidUpDays > 0) r.laidUpDays = BohemiaCondition.laidUpDays(r.laidUpDays); });
     BohemiaCondition.afterFight(d.crew, { day: NF.day }); } }catch(_e){}
   try{ nfAfterKeep(d); }catch(_e){}   /* __WHO_YOU_HIRE_FIGHTS__ (RUN TWO): who died, who fell, who climbed, kept for the crew screen */
-  try{ if(window.BohemiaDogBelt && d){ var BCd = nfCamp(); BohemiaDogBelt.after(d.dogs, d.crew, BCd && BCd.stashSlots ? BCd.stashSlots() : 0); } }catch(_e){}   /* CAMP FIVE, SIX (rule 499(f)): engine/bohemia_dog_belt.js after */
+  try{ if(window.BohemiaDogBelt && d){ var BCd = nfCamp(), DH = BohemiaDogBelt.after(d.dogs, d.crew, BCd && BCd.stashSlots ? BCd.stashSlots() : 0); d.dogsHome = (DH && DH.home) || null; } }catch(_e){}   /* CAMP FIVE, SIX (rule 499(f)): engine/bohemia_dog_belt.js after; CAMP SEVEN (rule 519): the dogs that came home, for the end screen */
   /* __THE_STAFF_FIGHT_TOO__ (C7, C8): a camp follower struck down is dead, one still on the board when his side lost or left is taken with
      the company's taken; each leaves the camp for good (his help with him), his face on the dead list, his kind back in the town deal */
   /* STAFF 3 11/30 (rule 499, his note 3): a fight won is a deed the camp followers are earned by (the scout's five won against beasts) */
