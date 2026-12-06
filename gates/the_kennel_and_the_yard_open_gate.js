@@ -14,7 +14,7 @@
         said for the town it is (settlement_traits.json says.any / any_no_clinic) and an open clinic is never planked.
      STATIC (node)
      S1 THE DOORS ARE THE PICTURES': stations.pictured names exactly the towns whose pictures draw a 'dogs' or 'train' box, in every
-        shape; over 500 games every pictured door opens, and the shops' roll is byte for byte what it is without the pictured stations
+        shape; over 500 games every pictured door opens in every game its town rolled the shop (COOK NINE 12/5), and the shops' roll is byte for byte what it is without the pictured stations
      S2 THE KENNEL IS BATTLE BROTHERS': the kennel row R 0 at 0.75; the three kennel towns are small or medium places (Battle Brothers'
         size for a kennel); a kennel town's every delivery has its dog at the kennel, a town with none has none there
      S3 THE YARD IS BATTLE BROTHERS': the three lessons +50% 1 / +35% 3 / +20% 5; the course 253 crowns at level 1 and 1106 at level 10
@@ -57,15 +57,20 @@ function statics() {
   for (const n in G) for (const k of ['dogs', 'train']) if (['wide', 'tall', 'tall_left', 'tall_right'].every(sh => G[n][sh] && G[n][sh].boxes && G[n][sh].boxes[k])) drawn[k].push(n);
   const same = k => P && P[k] && JSON.stringify(P[k].towns.slice().sort()) === JSON.stringify(drawn[k].slice().sort());
   const noPic = JSON.parse(JSON.stringify(F)); delete noPic.stations.pictured;
-  let moved = 0, opened = { dogs: {}, train: {} }; const games = 500;
+  /* (COOK NINE 12/5, re-aimed to the rule pictured() itself keeps: a pictured door opens in every game the town ROLLED the shop, and
+     only then. Measured 12/5: the Network, its yard drawn from 12/5u, rolls a training hall in 194 games of 500 (39%), so 'opens in all
+     500' was true only of the towns that always roll it; the count of drawn yards follows the pictures: Caravans, Mob, Network,
+     Remnants, and the Cartel's when its two pictures ship) */
+  let moved = 0, opened = { dogs: {}, train: {} }, rolled = { dogs: {}, train: {} }; const games = 500;
   for (let g = 0; g < games; g++) { const a = TM.roll(F, PLACES, 'K' + g), b = TM.roll(noPic, PLACES, 'K' + g);
     for (const n in a) { const ao = a[n].open.filter(k => k !== 'dogs' && k !== 'train');
       if (ao.join() !== b[n].open.join() || a[n].bb.join() !== b[n].bb.join()) moved++;
-      for (const k of ['dogs', 'train']) if (a[n].open.indexOf(k) >= 0) opened[k][n] = (opened[k][n] | 0) + 1; } }
-  const allOpen = k => drawn[k].every(n => opened[k][n] === games) && Object.keys(opened[k]).every(n => drawn[k].indexOf(n) >= 0);
+      for (const k of ['dogs', 'train']) { if (a[n].open.indexOf(k) >= 0) opened[k][n] = (opened[k][n] | 0) + 1;
+        if (P && P[k] && a[n].shops && a[n].shops[P[k].shop]) rolled[k][n] = (rolled[k][n] | 0) + 1; } } }
+  const allOpen = k => drawn[k].every(n => rolled[k][n] > 0 && opened[k][n] === rolled[k][n]) && Object.keys(opened[k]).every(n => drawn[k].indexOf(n) >= 0);
   ok('S1 the doors are the pictures\': kennels drawn at ' + drawn.dogs.join(', ') + ' (listed ' + same('dogs') + '), yards at ' + drawn.train.join(', ') + ' (listed ' + same('train') + '); over ' + games +
-     ' games every pictured door opens (' + JSON.stringify(opened) + '), nowhere else; the shops\' roll moved in ' + moved + ' places',
-     same('dogs') && same('train') && allOpen('dogs') && allOpen('train') && moved === 0 && drawn.dogs.length === 3 && drawn.train.length === 2);
+     ' games every pictured door opens in every game its town rolled the shop (' + JSON.stringify(opened) + ' of ' + JSON.stringify(rolled) + '), nowhere else; the shops\' roll moved in ' + moved + ' places',
+     same('dogs') && same('train') && allOpen('dogs') && allOpen('train') && moved === 0 && drawn.dogs.length === 3 && drawn.train.length === 4);
   /* S2 */
   const K = H.shops.value.kennel, sizes = P.dogs.towns.map(n => F.size_of_tier[TIERS[n]]);
   let kennelEvery = 0, noneElse = 0; const R = WS.rng(7);

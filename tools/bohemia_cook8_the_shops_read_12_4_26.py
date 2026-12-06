@@ -945,7 +945,12 @@ CARDS = {'cook8-the-shops-read-12-4': ('COOK8_THE_SHOPS_READ_12_04', [('church',
                                        ('reds', 'Reds: the bank is the doctor; the barber and the gun shop'), ('volunteers', 'Volunteers: the camp, its signs on posts'),
                                        ('colorful', 'Colorful: the camp, its signs on posts')], 'church'),
          'cook8-the-kennel-and-the-yard-12-4': ('COOK8_THE_KENNEL_AND_THE_YARD_12_04', [('trades', 'Trades: the kennel by the works'), ('homeless', 'Homeless: the kennel in the wash'),
-                                       ('caravans', 'Caravans: the yard'), ('remnants', 'Remnants: the yard (a training corner upright)')], 'trades')}
+                                       ('caravans', 'Caravans: the yard'), ('remnants', 'Remnants: the yard (a training corner upright)')], 'trades'),
+         # COOK NINE 12/5 (COOK EIGHT's NEXT (1)): the three forts' uprights re-laid (tools/bohemia_cook_every_town_tall_and_wide_10_26_26.py
+         # lay_fortress: the Cartel's wall opens a mouth, the Mob's fountain comes forward inside the phone's two corners, the Network's
+         # container moves right), so the yard they always roll stands in both pictures; Mob upright first: its fountain on the phone again
+         'cook9-the-forts-get-their-yards-12-5': ('COOK9_THE_FORTS_GET_THEIR_YARDS_12_05', [('mob', 'Mob: the yard on the casino plaza'), ('network', 'Network: the yard by the dishes'),
+                                       ('cartel', 'Cartel: the yard in the storage rows')], 'mob')}
 
 
 def sheet(base, card):

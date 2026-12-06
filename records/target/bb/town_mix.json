@@ -66,7 +66,7 @@
   ],
   "_never": "the recruits (the hall), the market (the stall), the job board, the scavenge lot, building and the Mob's pit are in every place, as Battle Brothers' recruits and marketplace are (100%)",
   "pictured": {
-   "_why": "WORLD 26 12/5 (ask row 871, EYES FIVE 3(a): 'the kennel and the yard are drawn and cannot be opened'): the stations a town opens only where its picture draws the door: the town screen's door for 'dogs' (THE KENNEL) and 'train' (THE YARD), the shop each needs, and the towns whose pictures have it (COOK EIGHT 12/4zzk, slices/settlement_ground_towns/settlement_ground.json boxes 'dogs' and 'train', every shape). Added to a town's open stations after the no-two-alike pick, so the shops' roll is byte for byte what it was (the key stays the six rolled stations). A town that rolled the shop with no door drawn (the Cartel's, the Mob's and the Network's training halls: no room upright, COOK EIGHT's NEXT (1)) keeps no door and his map names none",
+   "_why": "WORLD 26 12/5 (ask row 871, EYES FIVE 3(a): 'the kennel and the yard are drawn and cannot be opened'): the stations a town opens only where its picture draws the door: the town screen's door for 'dogs' (THE KENNEL) and 'train' (THE YARD), the shop each needs, and the towns whose pictures have it (COOK EIGHT 12/4zzk, slices/settlement_ground_towns/settlement_ground.json boxes 'dogs' and 'train', every shape). Added to a town's open stations after the no-two-alike pick, so the shops' roll is byte for byte what it was (the key stays the six rolled stations). A town that rolled the shop with no door drawn keeps no door and his map names none. COOK NINE 12/5 (COOK EIGHT's NEXT (1)): the Mob's and the Network's uprights re-laid and their yards drawn both ways, so they are listed; the Cartel's follows when its two pictures ship",
    "dogs": {
     "shop": "dogs",
     "towns": [
@@ -79,6 +79,8 @@
     "shop": "training",
     "towns": [
      "Caravans",
+     "Mob",
+     "Network",
      "Remnants"
     ]
    }

@@ -20,6 +20,7 @@ const INSIDES = { hall: ['convention', 'the_split_hall'], mall: ['mall', 'the_at
   terminal: ['terminal', 'the_checkpoint'], stadium: ['stadium', 'the_last_show'], powerhouse: ['dam', 'the_generator_floor'], sphere: ['sphere', 'the_horseshoe'],
   homecenter: ['hardware', 'the_store_and_the_garden'], hospital: ['medical', 'the_emergency_room'], prison: ['prison', 'the_dayroom'], school: ['school', 'the_gym'],
   courthouse: ['mobmuseum', 'the_courtroom'], swapmeet: ['swapmeet', 'the_covered_rows'], truckstop: ['truckstop', 'the_travel_store'], police: ['policestation', 'the_squad_room'], bank: ['bank', 'the_banking_hall'], library: ['library', 'the_stacks'], firehouse: ['firestation', 'the_apparatus_bay'], boneyard: ['boneyard', 'the_sign_shop'], aquarium: ['aquarium', 'the_reef_halls'], arsenal: ['arsenal', 'the_firing_range'], ballpark: ['ballpark', 'the_concourse'],   // (COOK SEVEN 11/27, 11/28, 12/1)
+  battery: ['battery', 'the_battery_hall'], campus: ['campus', 'the_lecture_hall'], cityhall: ['cityhall', 'the_council_chamber'], fueldepot: ['fueldepot', 'the_pump_house'], granary: ['granary', 'the_grain_hall'],   // (COOK NINE 12/5)
   street: ['downtown', null] };   // ('street': a plain board, no inside: the page's own cost, to measure against)
 
 (async () => {

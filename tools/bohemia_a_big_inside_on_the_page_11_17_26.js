@@ -3,7 +3,7 @@
 // phone (390 x 844 and 844 x 390 at 2), asks for the inside by name (opts.inside, a named layout), and shoots what he meets: the
 // opening view with the ceiling off (UI.noCeiling, the page test's own switch) and as the data file says, then close on named
 // spots, as the page is (ask row 646 is fixed: nothing is mended in memory any more).
-//   node tools/bohemia_a_big_inside_on_the_page_11_17_26.js <outdir> <hall|mall|warehouse|datafort|terminal|stadium|powerhouse|sphere|homecenter|hospital|prison|school|courthouse|swapmeet|truckstop|police|bank|library> [upright,sideways] [layout]
+//   node tools/bohemia_a_big_inside_on_the_page_11_17_26.js <outdir> <hall|mall|warehouse|datafort|terminal|stadium|powerhouse|sphere|homecenter|hospital|prison|school|courthouse|swapmeet|truckstop|police|bank|library|arsenal|ballpark|battery|campus|cityhall|fueldepot|granary> [upright,sideways] [layout]
 // writes <inside>_<shape>_open_a0.png, _open_a01.png, _<spot>_close.png and page_<shape>.json (the
 // board's own count of stand-ins, the pieces with no picture, whether the ceiling's picture drew, a fight tile's size in points).
 const http = require('http'), fs = require('fs'), path = require('path');
@@ -55,8 +55,19 @@ const SPOTS = { the_split_hall: { cots: [2.5, 4], mezz: [3, 1.6], stair_w: [16.5
   'arsenal:the_firing_range': { backstop: [2, 6.4], booths: [12, 4.4], targets: [6, 2.4] },
   'arsenal:the_vehicle_hall': { tanks: [4, 1.4], helicopter: [9.5, 3.4], humvees: [4, 3.4] },
   'ballpark:the_concourse': { stands: [3, 2.4], restrooms: [1.5, 1.4], tables: [9, 6.4] },
-  'ballpark:the_clubhouse': { lockers: [6, 1.4], cages: [3, 2.4], tubs: [2, 8.4] } };
-const INSIDES = { hall: { district: 'convention', layout: 'the_split_hall' }, mall: { district: 'mall', layout: 'the_atrium' }, warehouse: { district: 'warehouse', layout: 'the_lanes' }, datafort: { district: 'datafort', layout: 'the_white_space' }, terminal: { district: 'terminal', layout: 'the_checkpoint' }, stadium: { district: 'stadium', layout: 'the_last_show' }, powerhouse: { district: 'dam', layout: 'the_generator_floor' }, sphere: { district: 'sphere', layout: 'the_horseshoe' }, homecenter: { district: 'hardware', layout: 'the_store_and_the_garden' }, hospital: { district: 'medical', layout: 'the_emergency_room' }, prison: { district: 'prison', layout: 'the_dayroom' }, school: { district: 'school', layout: 'the_gym' }, courthouse: { district: 'mobmuseum', layout: 'the_courtroom' }, swapmeet: { district: 'swapmeet', layout: 'the_covered_rows' }, truckstop: { district: 'truckstop', layout: 'the_travel_store' }, police: { district: 'policestation', layout: 'the_squad_room' }, bank: { district: 'bank', layout: 'the_banking_hall' }, library: { district: 'library', layout: 'the_stacks' }, firehouse: { district: 'firestation', layout: 'the_apparatus_bay' }, boneyard: { district: 'boneyard', layout: 'the_sign_shop' }, aquarium: { district: 'aquarium', layout: 'the_reef_halls' }, arsenal: { district: 'arsenal', layout: 'the_firing_range' }, ballpark: { district: 'ballpark', layout: 'the_concourse' } };
+  'ballpark:the_clubhouse': { lockers: [6, 1.4], cages: [3, 2.4], tubs: [2, 8.4] },
+  // (COOK NINE 12/5) the battery farm
+  'battery:the_battery_hall': { racks: [4, 3.4], cooling: [1.5, 1.4], water: [10, 6.4] },
+  'battery:the_control_house': { switchgear: [2.5, 1.4], transformer: [1.5, 5.6], desk: [8, 2.4] },
+  'campus:the_lecture_hall': { seats: [3, 3.4], bench: [6, 1.4], bags: [3, 4.4] },
+  'campus:the_science_labs': { hoods: [2, 1.4], benches: [4.5, 2.6], vending: [4, 6.4] },
+  'cityhall:the_council_chamber': { dais: [8, 1.4], seats: [5, 6.4], podium: [8.5, 4.4] },
+  'cityhall:the_permit_floor': { glass: [3, 3.4], cubicles: [2, 1.4], infodesk: [9.5, 5.6] },
+  'fueldepot:the_pump_house': { pumps: [4.5, 3.6], manifold: [4.5, 6.4], daytank: [1.5, 1.4] },
+  'fueldepot:the_loading_rack': { tanker: [7, 1.4], arm: [4, 1.4], berm: [1.5, 1.4] },
+  'granary:the_grain_hall': { racking: [2, 2.4], camp: [10, 5.4], bin: [1, 1.4] },
+  'granary:the_cold_rooms': { vault: [1.5, 1.4], plant: [4, 5.4], counter: [7, 5.4] } };
+const INSIDES = { hall: { district: 'convention', layout: 'the_split_hall' }, mall: { district: 'mall', layout: 'the_atrium' }, warehouse: { district: 'warehouse', layout: 'the_lanes' }, datafort: { district: 'datafort', layout: 'the_white_space' }, terminal: { district: 'terminal', layout: 'the_checkpoint' }, stadium: { district: 'stadium', layout: 'the_last_show' }, powerhouse: { district: 'dam', layout: 'the_generator_floor' }, sphere: { district: 'sphere', layout: 'the_horseshoe' }, homecenter: { district: 'hardware', layout: 'the_store_and_the_garden' }, hospital: { district: 'medical', layout: 'the_emergency_room' }, prison: { district: 'prison', layout: 'the_dayroom' }, school: { district: 'school', layout: 'the_gym' }, courthouse: { district: 'mobmuseum', layout: 'the_courtroom' }, swapmeet: { district: 'swapmeet', layout: 'the_covered_rows' }, truckstop: { district: 'truckstop', layout: 'the_travel_store' }, police: { district: 'policestation', layout: 'the_squad_room' }, bank: { district: 'bank', layout: 'the_banking_hall' }, library: { district: 'library', layout: 'the_stacks' }, firehouse: { district: 'firestation', layout: 'the_apparatus_bay' }, boneyard: { district: 'boneyard', layout: 'the_sign_shop' }, aquarium: { district: 'aquarium', layout: 'the_reef_halls' }, arsenal: { district: 'arsenal', layout: 'the_firing_range' }, ballpark: { district: 'ballpark', layout: 'the_concourse' }, battery: { district: 'battery', layout: 'the_battery_hall' }, campus: { district: 'campus', layout: 'the_lecture_hall' }, cityhall: { district: 'cityhall', layout: 'the_council_chamber' }, fueldepot: { district: 'fueldepot', layout: 'the_pump_house' }, granary: { district: 'granary', layout: 'the_grain_hall' } };
 (async () => {
   const out = process.argv[2], inside = process.argv[3] || 'hall', shapes = (process.argv[4] || 'upright,sideways').split(','), layout = process.argv[5] || INSIDES[inside].layout;
   fs.mkdirSync(out, { recursive: true });

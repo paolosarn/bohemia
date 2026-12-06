@@ -95,6 +95,17 @@
 "w": 5.5
 },
 {
+"name": "fountain",
+"box": [
+417,
+1540,
+607,
+1754
+],
+"h": 1.85,
+"w": 4.4
+},
+{
 "name": "palm18",
 "box": [
 0,
@@ -304,15 +315,15 @@
 "w": 1.52
 },
 {
-"name": "fill_bench",
+"name": "yard_train",
 "box": [
-475,
-1744,
-562,
-1798
+431,
+1350,
+578,
+1524
 ],
-"h": 0.9,
-"w": 2.0
+"h": 2.15,
+"w": 3.4
 },
 {
 "name": "dumpster",
@@ -324,20 +335,9 @@
 ],
 "h": 1.61,
 "w": 2.02
-},
-{
-"name": "fill_bench",
-"box": [
-544,
-1656,
-631,
-1710
-],
-"h": 0.9,
-"w": 2.0
 }
 ],
-"filled": 8,
+"filled": 6,
 "seed": 2184,
 "boxes": {
 "lot": [
@@ -360,6 +360,13 @@
 17.0,
 22.0,
 1.6
+],
+"train": [
+28.17,
+31.47,
+10.0,
+12.4,
+2.2
 ]
 },
 "comp": "tall",
@@ -369,12 +376,11 @@
 ],
 "side": "left",
 "cleared": [
-"fountain",
 "cover_jersey",
 "wreck",
 "fill_bench",
-"fill_planter",
-"fill_planter",
+"fill_bench",
+"dumpster",
 "fill_bench",
 "barrier"
 ],
@@ -384,5 +390,13 @@
 "landmark_in_pad": [],
 "ground_south": "continued (rule 383), never mirrored",
 "bands": 4,
-"cook8": {}
+"cook8": {
+"train": [
+28.17,
+10.0,
+3.3,
+2.4,
+[]
+]
+}
 }

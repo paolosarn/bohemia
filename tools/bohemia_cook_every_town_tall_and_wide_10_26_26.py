@@ -234,8 +234,7 @@ def lay_fortress(town, pl, K):
     drum(30.2, 19.0)                                                   # the bar is the fire the men drink round, as wide
     def drum2(): drum(39.8, 13.0)
     gate = entrance_side(n)
-    def front_wall(model='wall.glb', y=7.0, k=1.2):
-        xs = [16.0, 22.6, 29.2, 35.8, 42.4]
+    def front_wall(xs=(16.0, 22.6, 29.2, 35.8, 42.4), model='wall.glb', y=7.0, k=1.2):
         for x in xs:
             if (gate == 'left' and x < 20) or (gate == 'right' and x > 40): continue   # the gate: the road comes in here
             S.Place.model(pl, model, x, y, None, 0.0, k)
@@ -248,9 +247,14 @@ def lay_fortress(town, pl, K):
         pl.here('marquee', marquee)
         pl.here('barber', block, K, 'barber', *BL, CY, 8, 2, 'shop', accent=K.black, sign=(27.8, K.bone))
         pl.model('bld_motel_sign.glb', 40.6, 4.0, None, 0.0, 1.0)      # the pylon in the front corner, never before a tap
-        def fountain(x=30.0, y=10.5):
-            P.cyl(bpy, 'basin', K.concrete, 3.2, 0.6, (x, y, 0.3), verts=32); P.cyl(bpy, 'dry', K.soil, 2.9, 0.05, (x, y, 0.62), verts=32)
-            P.cyl(bpy, 'tier', K.concrete, 1.0, 1.6, (x, y, 0.8), verts=20); P.cyl(bpy, 'bowl', K.concrete, 1.5, 0.3, (x, y, 1.7), verts=20)
+        # COOK NINE 12/5: the fountain stood 6.4 m wide across BOTH phone corners, so both phone-side pictures (what he sees upright)
+        # cleared it and showed an empty square; and it stood on the only strip an upright yard can use (the Mob always rolls a
+        # training hall). Now 4.4 m wide, forward at the plaza's front inside the strip (x 27.8..32.2: neither corner clears it),
+        # the plaza reaching forward with it (plan_tall), the yard behind it at the plaza's back.
+        def fountain(x=30.0, y=4.4, r=2.2):
+            q = r / 3.2
+            P.cyl(bpy, 'basin', K.concrete, r, 0.6, (x, y, 0.3), verts=32); P.cyl(bpy, 'dry', K.soil, 2.9 * q, 0.05, (x, y, 0.62), verts=32)
+            P.cyl(bpy, 'tier', K.concrete, 1.0 * q, 1.6, (x, y, 0.8), verts=20); P.cyl(bpy, 'bowl', K.concrete, 1.5 * q, 0.3, (x, y, 1.7), verts=20)
         pl.here('fountain', fountain)
         for x in (18.8, 41.2): pl.here('palm%d' % x, palm, K, 'palm', x, 31.0, 8.5)
         for x in (22.0, 38.0): pl.model('cover_jersey.glb', x, 3.0, None, 0.0, 1.0)
@@ -283,7 +287,12 @@ def lay_fortress(town, pl, K):
             dish(K, 'office_dish', BL[1] - 2.6, CY + 4.0, 0.8)
         pl.here('barber', office)
         pl.here('watch_b', tower, K, 'watch_b', 19.2, 4.0, 6.0, 2.4, K.black)
-        pl.here('front_wall', front_wall)
+        # COOK NINE 12/5 (handoffs/COOK_FIVE.md, COOK EIGHT's NEXT (1)): the Cartel always rolls a training hall, and the only ground an
+        # upright yard can stand on is the strip between the phone's two corners (x 27.6..32.4, under the bar's fire); the wall's middle
+        # segment stood across it. The wall now opens a MOUTH there (26.0..32.8), two runs, each its own thing (one thing measured
+        # across the mouth would close it), the yard standing in it; its gate on the road's side kept.
+        pl.here('front_wall', front_wall, (16.0, 22.4))
+        pl.here('front_wall_r', front_wall, (36.4, 42.4))
         pl.model('sandbags.glb', 30.0, 9.6, None, 0.0, 1.0); pl.model('wreck.glb', 37.0, 12.0, None, math.radians(70), 1.0)
         for x in (29.0, 41.4): lamp(x, CY - 1.2)
         drum2()
@@ -300,7 +309,7 @@ def lay_fortress(town, pl, K):
         def reels():
             for k, x in enumerate((21.0, 22.6, 38.4)): P.cyl(bpy, 'reel%d' % k, K.wood, 0.75, 0.7, (x, 9.0 + k * 0.4, 0.75), rot=(0, math.pi / 2, 0), verts=16)
         pl.here('reels', reels)
-        root, _ = pl.model('container.glb', 33.0, 4.0, None, 0.0, 1.0)
+        root, _ = pl.model('container.glb', 36.0, 4.0, None, 0.0, 1.0)   # COOK NINE 12/5: right from 33.0, off the strip between the phone's corners where the yard stands
         for o in root.children_recursive:
             if o.type == 'MESH' and rnd.random() < 0.6: o.data.materials.clear(); o.data.materials.append(K.fac)
         for x in (29.0, 41.4): lamp(x, CY - 1.2, 'streetlight.glb')
@@ -470,7 +479,7 @@ def plan_tall(town, rnd):
             band(37.0, 42.5, 'rough', 31, 36); band(2.0, 16.0, 'caliche', 22, 38)
     elif t == 'fortress':
         if n == 'Mob':
-            band(0, 60, 'concrete'); band(44.0, 48.0, 'asphalt'); band(45.95, 46.05, 'paint', 0, 60); band(5.0, 16.0, 'asphalt', 24, 36)
+            band(0, 60, 'concrete'); band(44.0, 48.0, 'asphalt'); band(45.95, 46.05, 'paint', 0, 60); band(0.5, 16.0, 'asphalt', 24, 36)   # the plaza reaches forward with its fountain (COOK NINE 12/5)
         elif n == 'Caravans':
             band(0, 60, 'asphalt'); band(0, 8, 'caliche', 0, 24); band(50, 60, 'rough'); [band(14.0, 18.5, 'paint', x, x + 0.12) for x in np.arange(31, 42, 4.0)]
         elif n == 'Cartel':

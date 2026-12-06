@@ -10,8 +10,9 @@
    and out, into a town, a shop, an item, the sheet shut, the lot, SEARCH THE LOT (the minigame), out of it, back to the map, camp
    made and broken, a fight's start, AUTO at 1x and at 4x, its end and the spoils, a boss's fight start and end, a home base planted
    and opened, a save, and the game reopened after the tab died (the reload).
-   USE: node tools/bohemia_freeze_census.js [--throttle 4] [--cpu] [--json out.json] [--arm 'js'] [--only step,step]
+   USE: node tools/bohemia_freeze_census.js [--throttle 4] [--cpu] [--json out.json] [--arm 'js'] [--only step,step] [--town Name]
         --cpu  the software canvas (no gpu: true)        --arm  JavaScript armed before every page (a planted fail, an old way)
+        --town the town the walk goes into, pinned (a paired before/now walk: the same town both ways)
    It is the measuring half of gates/no_freeze_over_half_a_second_gate.js.
    ========================================================================== */
 'use strict';
@@ -136,7 +137,11 @@ async function walk(opts) {
       const nav = performance.getEntriesByType('navigation')[0]; return { biggest: all.map(e => [e.name.replace(/^https?:\/\/[^/]+\//, ''), e.transferSize || 0, e.decodedBodySize || 0]).sort((a, b) => b[1] - a[1]).slice(0, 15), files: all.length + 1, wire: all.reduce((a, e) => a + (e.transferSize || 0), 0) + (nav ? nav.transferSize : 0), body: all.reduce((a, e) => a + (e.decodedBodySize || 0), 0) + (nav ? nav.decodedBodySize : 0) }; });
     await waitFor(() => fr.evaluate(() => !!document.getElementById('bmtb')), 20000);
     await sleep(1500);
-    const town = await fr.evaluate(() => { const bs = ctBases(); const L = (window.MAP_TOWN_HIT || []).map(t => t.name).filter(n => bs[n]); return L[0] || Object.keys(bs)[0] || null; });
+    /* the town the walk goes into: the map's first, or opts.town PINNED (COOK NINE 12/5: a paired before/now walk needs the SAME town both
+       ways, and a new game's first town changes from build to build: Reds on 6c38614f4, Blues on 12/4zzk). A pinned town not on the map is
+       said, and the map's first is walked instead (never a silent swap) */
+    const town = await fr.evaluate((want) => { const bs = ctBases(); if (want && bs[want]) return want; const L = (window.MAP_TOWN_HIT || []).map(t => t.name).filter(n => bs[n]); return L[0] || Object.keys(bs)[0] || null; }, opts.town || null);
+    if (opts.town && town !== opts.town) log('  (the pinned town ' + opts.town + ' is not on this map: walked ' + town + ')');
     if (await townOpen()) { await step('the town he wakes in', async () => true, 3000); await step('town > map (his LEAVE)', leave, 3500); }
     await quiet();
     await step('the map, standing', async () => true, 4000);
@@ -290,7 +295,7 @@ module.exports = { walk, census, report, profTop, CLOCK, READS, FREEZE, HITCH };
 if (require.main === module) {
   const a = process.argv.slice(2), arg = (k) => { const i = a.indexOf(k); return i >= 0 ? a[i + 1] : null; };
   (async () => {
-    const o = await walk({ throttle: +(arg('--throttle') || 4), cpu: a.includes('--cpu'), arm: arg('--arm') || '', only: arg('--only') ? arg('--only').split(',') : null, quiet: true });
+    const o = await walk({ throttle: +(arg('--throttle') || 4), cpu: a.includes('--cpu'), arm: arg('--arm') || '', only: arg('--only') ? arg('--only').split(',') : null, town: arg('--town') || null, quiet: true });
     console.log(report(o));
     if (arg('--json')) fs.writeFileSync(arg('--json'), JSON.stringify(o, null, 1));
     process.exit(0);

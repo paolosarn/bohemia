@@ -11,7 +11,8 @@
    Every hitch says what ran in it: the page's own tasks over 50 ms (and the frame each ran in), or nothing of the page's (the drawing:
    the compositor, the GPU, the browser's raster). --profile adds each step's CPU profile (its costliest functions), for finding the
    source; the gate walks without it (a profiler costs frames).
-   USE: node tools/bohemia_frame_walk.js [--profile] [--json out.json] [--no-alpha] [--arm 'js'] [--stop 'step name']
+   USE: node tools/bohemia_frame_walk.js [--profile] [--json out.json] [--no-alpha] [--arm 'js'] [--stop 'step name'] [--town Name]
+        --town pins the town the walk goes into (the census's own pin): a paired before/now walk opens the SAME town both ways
    It is the measuring half of gates/never_choppy_the_frame_walk_gate.js.
    ========================================================================== */
 'use strict';
@@ -71,7 +72,7 @@ async function frameWalk(opts) {
 
 function report(o) {
   const L = ['THE FRAME WALK (rule 480): the demo and the alpha\'s VOTE tab, phone upright, CPU slowed ' + (o.throttle || 4) + 'x, canvas ' + (o.gpu ? 'on a GPU process' : 'in software')
-    + '; a hitch is a frame past ' + HITCH + ' ms, a choppy screen averages under ' + FPS_FLOOR + ' frames a second'];
+    + '; a hitch is a frame past ' + HITCH + ' ms, a choppy screen averages under ' + FPS_FLOOR + ' frames a second' + (o.town ? '; the town walked: ' + o.town : '')];
   (o.judged || []).forEach(j => {
     L.push('  ' + (j.ok ? 'ok    ' : 'OVER  ') + j.step.slice(0, 52).padEnd(52) + String(j.fps).padStart(6) + ' fps ' + String(j.over50).padStart(4) + ' over 50 ms (' + j.over50page + ' the page\'s)  worst ' + String(j.worst).padStart(5) + ' ms'
       + (j.top.length ? '\n          ' + j.top.join(' | ') : ''));
@@ -90,7 +91,7 @@ module.exports = { frameWalk, voteWalk, judge, report, FPS_FLOOR, HITCH };
 if (require.main === module) {
   const a = process.argv.slice(2), arg = (k) => { const i = a.indexOf(k); return i >= 0 ? a[i + 1] : null; };
   (async () => {
-    const o = await frameWalk({ profile: a.includes('--profile'), noAlpha: a.includes('--no-alpha'), arm: arg('--arm') || '', stopAfter: arg('--stop') || null, cpu: a.includes('--cpu') });
+    const o = await frameWalk({ profile: a.includes('--profile'), noAlpha: a.includes('--no-alpha'), arm: arg('--arm') || '', stopAfter: arg('--stop') || null, cpu: a.includes('--cpu'), town: arg('--town') || null });
     console.log(report(o));
     if (arg('--json')) fs.writeFileSync(arg('--json'), JSON.stringify(o, null, 1));
     process.exit(0);
