@@ -8,7 +8,7 @@
 # ECONOMY SEVEN (12/4, the coordinator's VAMILY after ECONOMY SIX) carries it on: same job, same table; its blocks are named ECONOMY SEVEN.
 # ECONOMY NINE (12/6, the coordinator's VAMILY; ECONOMY EIGHT died on a tap with nothing saved) carries it on: same job, same table; its blocks are named ECONOMY NINE.
 
-ECONOMY NINE (session_01GKDyuucCCBLer8NPFgprrM): 12/6 LATEST -- BUILD 12/6b - THE DOG'S PRICE CHECKED, THE PLACES BESIDE PRICED (ac1b66a69),
+ECONOMY NINE (session_01GKDyuucCCBLer8NPFgprrM): 12/6 LATEST -- BUILD 12/6b - THE DOG'S PRICE CHECKED, THE PLACES BESIDE PRICED (8f7fa8d1f),
 BUILT, NOT YET SEEN (the coordinator's VAMILY: ECONOMY SEVEN's NEXT in order at full effort; 'WORLD TWENTY-SIX opened the kennel (BUY
 about 40): check the dog's price against Battle Brothers' kennel, in the one battery table'; ECONOMY EIGHT died on a tap, nothing of it
 on main). Record records/BOHEMIA_ECONOMY_NINE_THE_DOG_AT_THE_KENNEL_12_6_26.md. VOTE card economy9-the-dog-at-the-kennel-12-6 (ui,

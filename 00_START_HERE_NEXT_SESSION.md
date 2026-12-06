@@ -132,7 +132,7 @@ no crash, no climb; ~8 min, solo). records/BOHEMIA_PLUMBER_ELEVEN_TWO_FIGHTS_AND
 [bb Battle Brothers never reloads a save between two fights: neither may we; the gate plays two in a row before every ship]
 [analog horror: what stayed behind each fight was a whole dead page, still in memory, never shown]
 
-ECONOMY NINE (economy-nine-01gkdyuu): 12/6 LATEST -- BUILD 12/6b - THE DOG'S PRICE CHECKED, THE PLACES BESIDE PRICED (ac1b66a69), BUILT, NOT YET
+ECONOMY NINE (economy-nine-01gkdyuu): 12/6 LATEST -- BUILD 12/6b - THE DOG'S PRICE CHECKED, THE PLACES BESIDE PRICED (8f7fa8d1f), BUILT, NOT YET
 SEEN. Its block is handoffs/ECONOMY_TWO.md. The kennel's dog against Battle Brothers' kennel: the kennel is theirs exactly (every delivery, 0.75,
 small and middle towns), the worth ours by realism (41, 2.05x their 200 at ten to one; 31 at a kennel), kept (A), his letter B on the card; the one
 table clean (WORLD 26's yard) and its stale second writer retired to the graveyard; every camp money line through the one filler; a fortress with
