@@ -140,3 +140,105 @@ was slow on this walk (the first town at 109 s) because two AUTO walks shared th
 - 525 THE SAUSAGE MAKER: not built (rule 525 queues it behind his open asks); what exists is HOME BASE's GRINDER at his own place
   (engine/bohemia_grinder.js: the dead go in, the sausage is FOOD), not met in a first hour.
 - 512 on this walk: not quoted (shared box). Section 4.
+
+## 4. RULE 512 FROM HIS SEAT, THE CHEAP LAPTOP (BUILD 12/6i, main 7988e6df8, walked ALONE on the box)
+### 4a. THE FIRST DOWNLOAD (PASSES)
+tools/bohemia_eyes_five_the_cheap_laptop.js EYES_PART=door EYES_RUNS=2 (records/eyes_seven_12_06/laptop_door.out):
+    line                    title       NEW GAME lit   before NEW GAME      files   the whole first open
+    home (10 Mbit, 60 ms)   3.6, 2.0    21.3, 31.4     6.20, 6.50 MB        401, 425  10.4, 12.0 MB
+    slow (4 Mbit, 120 ms)   2.8, 2.9    22.5, 21.4     6.27, 6.20 MB        401       8.6, 8.3 MB
+Under the 10 MB budget every run (EYES 6 on 12/5r: 6.09 to 6.13 MB, NEW GAME 15.2 to 16.8 s). Nothing fetched twice, no page error. NEW GAME
+lights 5 to 15 s LATER than on 12/5r (21 to 31 s on the home line): the bytes are the same, the time is the processor's (the door's work
+after the bytes). For PLUMBER, a lead, not a measured cause.
+### 4b. THE TAB'S MEMORY (FAILS, ROW 868 STANDS, AND IT GREW SINCE 12/5t)
+EYES_PART=path (rule 507's path: two fights, five towns, two fights, five towns), the tab from the operating system after every step:
+    after               f1     f2     t1     t2     t3     t4     t5     f3     f4     t6     t7     t8     t9     t10    most
+    12/5t (EYES 6)     1226   1358   1352   1336   1306   1312   1275   1381   1445   1484   1440   1442   1399   1418   1484 MB
+    12/6i (now)        1404   1347   1340   1358   1351   1381   1329   1616   1491   1495   1482   1498   1372   1295   1616 MB
+THE TAB IS ABOUT 130 TO 180 MB HEAVIER THAN AT 12/5t (after the first fight 1226 -> 1404; at its most 1484 -> 1616, after the third fight,
+with 193 MB of pictures in the GPU at that step); it still falls back over the towns (1495 -> 1295) and never crashes: 14 steps, 0 page
+errors, 0 crashes, 0 reloads. About 4 times rule 512's 400 MB. Which of the round's builds put it on is not bisected (12/6e's brain,
+12/6f's pool, 12/6h's leaders walked from day 1, 12/6i's posts, COOK NINE's insides): PLUMBER SEVENTEEN (rule 529(a)) bisects with
+EYES_PART=path and the kit's serve: {file: older copy}.
+### 4c. THE FRAMES (FAIL; this box's floor; rule 529(a): never under 30)
+EYES 4's whole game on the laptop (EYES_LAPTOP=1 EYES_STRIPPED=1 EYES_PART=fight; records/eyes_seven_12_06/laptop_fight_12_6i), alone:
+    step                                  12/6i (now)                12/5t (EYES 6)        12/4zzt (EYES 6)
+    the first town standing               25.9 fps, 83 ms            -                     39.9 fps, 50 ms
+    a finger on the board (its sheet)     11.0 fps, A 1,083 MS FREEZE -                    20.6 fps, 550 ms
+    LEAVE a town                          4.3 fps, 717 ms            -                     6.3 fps, 367 ms
+    TRAVEL (the job tapped)               4.1 fps, 400 ms            6.7 fps               6.3 fps, 383 ms
+    the fight at the bell                 10.7 to 15.5 fps, 550 ms   -                     16.2 to 41.7 fps
+    a fight on AUTO                       19.9 to 30.9 fps           42.3 fps              29 to 41.5 fps
+    back on the map after a fight         3.0 to 3.5 fps, 550 ms     4.6 fps               7.8 to 9.5 fps
+    the camp (HEAL)                       6.1 fps, 333 ms            9.6 fps               4.1 fps
+    the crew screen (level up)            24 to 32 fps, 433 ms       -                     40 to 49 fps
+EVERY MOVING STEP IS UNDER RULE 529's 30 ON THE LAPTOP, and most are slower than they were on 12/5t: AUTO 42 -> 20 to 31, the map after a
+fight 4.6 -> 3.0 to 3.5, HEAL 9.6 -> 6.1, and the board's sheet froze over a second. A single walk on a box that paints the GPU's work in
+software, so a floor and a direction, not his laptop's number; with the tab 130 to 180 MB heavier (4b) the same round. -> PLUMBER
+SEVENTEEN (rule 529(a), rows 870 and 932) and PLUMBER 16's row 870.
+
+## 5. THE AFTER: THE BUILDS OF THE ROUND, WALKED AS THEY LANDED
+### 5a. 12/6f ONE AMMO POOL (AMMO ONE, rule 521), 12/6g THE SWAP SAYS SWAP (FIGHT SCREEN 8, 520(a)), 12/6h THE LEADERS TALK (FACTIONS TWO,
+### 527), 12/6i EVERY GANG AT ITS POSTS (WORLD 27, 520(b)): the first hour again on main 7988e6df8, the phone at 4x
+tools/bohemia_eyes_seven_first_hour.js EYES_PART=chair,town,job,rich EYES_BAG=bludgeon (records/eyes_seven_12_06/hour_phone_12_6i). No page
+error. (The AUTO walk of section 5b shared the box: frames not quoted.)
+- 521 SEEN FIXED FROM HIS SEAT: the same SEEDED zero (the company's rounds 80 -> 0) before the same coyote job: at the bell every man of his
+  came in with his FISTS (YOU, DESI, RAUL: weapon 'fists'), the pool { left 0, start 0, dry }; ON AUTO: 0 SHOTS, 0 reloads, 11 of 14 blows
+  were fists, the fight won in 4 rounds. 12/6e on the same walk: 8 shots and a reload at zero. EVERY BULLET BOUGHT IS A BULLET SHOT: true.
+  SMALL, NEW: at the lineup, with the pool dry and his fists up, his phone's big square still reads STRIKE with a PISTOL'S picture
+  (still 19): the picture is the slung gun, not the fists he will hit with. -> FIGHT SCREEN (ask row 943).
+- 520(a) THE SWAP: a club SEEDED in YOU's bag (bohemia.company.v1 gear.bag) and the walk waited for his first turn by hand, but the lineup
+  stayed up (my tool tapped a FIGHT that was not the phone's; fixed in the tool for the next walk: it taps #bohphone's FIGHT), so the
+  squares were read at the lineup only: STRIKE, 'You have no skills yet. A level brings a perk.' The SWAP well is NOT YET SEEN by a
+  stranger: the next walk.
+- 527 THE LEADERS TALK, HALF SEEN: the board's man now has a name and a face: 'EFRAIN ZAMORA, THE LOUDEST' (12/6e: 'THE ELDER', no name).
+  The feed in the first hour (day 1, three posts) says nothing of any leader: '@nightshift Night Shift is open for work. Ask at any board',
+  '@wade_dam_shift3 the Night Shift just took the job nobody in Anarchists would touch...', '@shawna_nails welcome to Anarchists, Night
+  Shift. the water's from the north tank. boil it.' FACTIONS TWO's own count is 1.10 meetings a day across the valley, so day 1 may
+  simply have none near him: the next walk stays two or three days on the map and reads the feed (section 7).
+- 523 THE JOB'S PAY NOT REACHED AGAIN: the coyote job is a HUNT (stage 'hunt': three packs); after the first pack the job stays held, and
+  the hunt's second pack came for him as a meet card (COYOTES, HUNTING THE COYOTES, ENGAGE or FALL BACK). The walk now engages them and
+  fights them on AUTO until the job is done (fixed in the tool). FOLLOWERS after the first fight: 5 ('a fight won'), as on 12/6e.
+- 524 AND 528 IN A RICHER TOWN, BLOCKED: the Cartel opened (SEEDED, the map's own door; its mix: clinic, stall, board, hall, smith,
+  armourer, lot, build, train; boarded: bar, barber), but the hunt's meet card stood over the town (still 25: the phone's bar reads CARTEL
+  under it), so the fingers on the clinic and the stall reached nothing. UNSURE, a lead, not filed: the pack found him at the place the
+  SEEDED door dropped him; a man who walks into the Cartel may never meet that. The next walk takes the hunt to its end first.
+- 519 THE DOG'S BUY, the same words as 12/6e (nobody named); 518 THE CHAIR the same four taps, the same changes (no CHARACTER build yet).
+- 528 THE SELL BOX in the first town, the same '+25' in green right after the buy at 25 (UI NINE building it, ask row 936).
+
+### 5b. RULE 530 (Paolo 12/6: 'my melee guy should never pull out a weapon unless he's physically unable to get there'), THE BEFORE, 12/6i
+tools/bohemia_eyes_seven_auto.js EYES_CREW=mixed EYES_CROSSBAGS=1 (every melee man a pistol in his bag, every gunman a mace; the pool full:
+the new game's 80 rounds), 4 fights came of 6 doors (records/eyes_seven_12_06/auto_530_before_12_6i):
+    fights 4 (all won), 32 rounds;  WEAPON SWAPS 28 (7 a fight):  melee to gun 15,  gun to melee 13 (NONE because the pool ran dry)
+    e.g. TITO (a two-handed hammer): to the pistol in round 2, back to the hammer in 3, to the pistol in 4, back in 6; DESI (a heavy
+    crossbow): to the mace in 2, back to the crossbow in 4, to the mace again in 7.
+    with the bags crossed the spread rose: 1.25 hurt and standing a round (section 1's mixed crew, bags empty: 0.79).
+  Not checked per swap: whether a man of theirs was reachable in two walks (these are open-street brawls of 7 to 9 against 5; most are).
+  This is the BEFORE for COMBAT's rule 530 round (ask row 937); the same command is the AFTER.
+
+## 6. ROUTED (each a job its lane can act on; ask rows in records/BOHEMIA_EVERYTHING_HE_ASKED_10_24_26.md)
+- COMBAT (rule 516(b)), NEW ASK ROW 942: THE BAND'S OWN LEADER DIES LATE. In 18 AUTO fights in his game after 12/6e no champion or boss came
+  (a champion cannot roll before the late phase but on a three-skull job: numbers.champion base 1, before_late -2), so KILL HIM FIRST never
+  fired; the strongest hitter at the bell (the brain's own threatOf: a brigand leader, a watch captain, an orc warrior, a marauder) stood
+  75% of the fight against a melee crew (7.6 of 10.1 rounds; the brigand leader fell in round 11 of 12, a watch captain was the last man
+  standing in round 11) and 51% against a mixed one. Rule 516(b) names 'champion, captain or strongest hitter'; the band's own leader kinds
+  carry no lesson. The measure: tools/bohemia_eyes_seven_auto.js (the leader's round, his rounds alive, the turns he was in reach and
+  another was struck), the same command after.
+- COMBAT (rule 530, ask row 937): THE BEFORE measured (section 5b): 28 weapon swaps in 4 AUTO fights with crossed bags and a full pool,
+  15 melee to gun and 13 gun to melee, men flipping back and forth; the AFTER is the same command (EYES_CROSSBAGS=1).
+- ARMORY with COMBAT (rule 517, ask row 927): IN HIS FIGHTS the brigand leader drops in 4 to 5 landed blows (his number) but the orc
+  warrior, the strongest man met, takes 10 (5 to 14; one took 14 from a mace alone) and the marauder 6 to 9; COMBAT ELEVEN's table already
+  says the mace is Battle Brothers' slow arm on heavy armour: the shelves are the place.
+- FIGHT SCREEN, NEW ASK ROW 943 (small): with the pool dry (12/6f) and his fists up, the phone's STRIKE square at the lineup still shows a
+  PISTOL's picture (still hour_phone_12_6i/19): the picture should be what he will hit with.
+- CHARACTER (rule 518): the stranger's numbers for the BEFORE: four rows (SKIN 6, HAIR 19, BEARD 9, FACE 12), no colour, no build, no marks
+  row; four single taps on SKIN changed the hair three times and put a scar on and off. The AFTER is EYES_PART=chair.
+- UI with CAMP (rule 519(a)(b)): the dog's buy names nobody ('You keep the Guard Dog on your belt'), the crew screen's slot reads
+  'ACCESSORY' and a dash; the flip BAG / LEVEL UP held six taps with a level waiting and a full stash, no error: his SOS break needs his
+  save (519(c)).
+- WORLD and ECONOMY (rule 522): the BEFORE: the coyote kill on the map is one tap, +6 FOOD and a roll of hides, at once; the end screen
+  offers HIDE only; nothing to sell, nothing spoils, no hour on the clock.
+- JOBS (rule 523): a fresh game's won fight +5 FOLLOWERS (the record starts at the first gain); the first job (a three-pack hunt) was not
+  finished in either walk: the next walk fights the hunt to its pay and reads the gain.
+- SOUNDS (not this lane's diff): the gate THE WEIGHT, HEARD ran red on main b8e61346d in this round's pre-push pass (tools and records
+  only in the diff); for SOUNDS to read.

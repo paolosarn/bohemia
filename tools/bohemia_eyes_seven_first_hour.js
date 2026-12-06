@@ -181,7 +181,8 @@ const FEED_RE = /\b(leader|boss|met|meet|meeting|deal|trade[sd]?|feud|married|ma
       const bell = await ff.evaluate(() => ({ them: FIGHT.S.units.filter(u => u.side === 'them').map(u => u.kind), mine: FIGHT.S.units.filter(u => u.side === 'you' && !u.staff).map(u => ({ name: u.name, weapon: u.weapon && u.weapon.id, ranged: FIGHT._t.isRanged(u.weapon), rounds: u.rounds, ammo: u.ammo, bag: (u.bag || []).filter(Boolean).map(x => x.id || x.name) })) })).catch(e => 'THREW ' + e);
       note.job.bell = bell; note.job.poolAtBell = await ff.evaluate(() => { try { return FIGHT.pool ? JSON.parse(JSON.stringify(FIGHT.pool())) : 'no FIGHT.pool'; } catch (e) { return 'THREW ' + e; } }).catch(() => null);
       log('  THE BELL', JSON.stringify(bell).slice(0, 600), '| the pool', JSON.stringify(note.job.poolAtBell));
-      const go = await findText('button,div', '^FIGHT$'); await step('FIGHT tapped (the lineup)', go, null, 0); await wait(2500);
+      /* the lineup's FIGHT is on his phone upright (#bohphone); measured 12/6e and 12/6i: a FIGHT found in another frame left the lineup up */
+      const go = (await where(page.mainFrame(), '#bohphone button, #bohphone .act', '^FIGHT$')) || await findText('button,div', '^FIGHT$'); await step('FIGHT tapped (the lineup, ' + (go && go.t) + ')', go, async () => ff.evaluate(() => !FIGHT.S.deploy).catch(() => false), 8000); await wait(2500);
       /* (520(a)) the squares at his first turn, the phone's and the fight's */
       const myTurn = await until(async () => ff.evaluate(() => { try { const u = FIGHT.current(); return u && u.side === 'you' && !u.staff && !UI.auto ? { name: u.name, weapon: u.weapon && u.weapon.id, anim: UI.anim.length, round: FIGHT.S.round } : null; } catch (e) { return null; } }).catch(() => null), 40000);
       const sq = async () => { const a = await ff.evaluate(() => [...document.querySelectorAll('button')].filter(b => { const r = b.getBoundingClientRect(), st = getComputedStyle(b); return r.width > 4 && r.height > 4 && st.display !== 'none' && st.visibility !== 'hidden' && +st.opacity > 0.05; }).map(b => ({ t: (b.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 30), title: b.title || null, w: Math.round(b.getBoundingClientRect().width), h: Math.round(b.getBoundingClientRect().height) }))).catch(() => []);
@@ -228,7 +229,16 @@ const FEED_RE = /\b(leader|boss|met|meet|meeting|deal|trade[sd]?|feud|married|ma
         if (st && st.town && Date.now() - t1 > 5000) { paid = st; break; }
         const rc = await C().evaluate(() => { const rc = document.getElementById('roadcard'); return rc && rc.offsetParent !== null; }).catch(() => false); if (rc) { const rb = await where(C(), '#roadcard button'); if (rb) await tap(rb); await wait(2000); continue; }
         if (st && !st.going) { const j = await where(page.mainFrame(), '#bohphone .jc'); if (j) await tap(j); else break; }
-        const f2 = await k.fightNow(); if (f2) { note.job.secondFight = true; break; }
+        const meet = await C().evaluate(() => !!(window.MEET && MEET.up)).catch(() => false);
+        if (meet) { const e = await findText('button', '^ENGAGE$'); if (e) { await tap(e); await wait(3000); note.job.more = (note.job.more || 0) + 1; } }
+        const f2 = await k.fightNow();
+        if (f2 && await f2.evaluate(() => typeof FIGHT !== 'undefined' && FIGHT.S && FIGHT.S.units.length && !FIGHT.S.over).catch(() => false)) {
+          const g2 = (await where(page.mainFrame(), '#bohphone button, #bohphone .act', '^FIGHT$')) || await findText('button,div', '^FIGHT$'); if (g2) { await tap(g2); await wait(2000); }
+          const a2 = await where(page.mainFrame(), '[aria-label=auto]'); const on2 = await page.evaluate(() => { const b = document.querySelector('[aria-label=auto]'); return b ? b.classList.contains('on') : null; }).catch(() => null); if (!on2 && a2) await tap(a2);
+          await until(async () => f2.evaluate(() => FIGHT.S.over).catch(() => true), 240000);
+          (note.job.moreFights = note.job.moreFights || []).push({ result: await f2.evaluate(() => FIGHT.S.result).catch(() => null), renown: await renown() });
+          for (let i = 0; i < 10; i++) { const sp = k.spoils(); const f3 = await k.fightNow(); if (!sp && !f3) break; const lb = await findText('button', '^LEAVE$|^DONE$'); if (lb) await tap(lb); await wait(2500); }
+          continue; }
         await wait(2500); }
       note.job.after = { where: paid, renown: await renown(), bar: await bar() }; saveNote();
       await step('after the job (' + (paid && paid.town || 'not back in a town') + ')', null, null, 0, async () => note.job.after);

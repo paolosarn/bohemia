@@ -38,7 +38,11 @@ const LEADER_KINDS = (() => { const o = JSON.parse(fs.readFileSync(path.join(ROO
 const ARMS = { melee: { YOU: ['winged_mace', 'heater_shield'], DESI: ['two_handed_hammer', null], RAUL: ['winged_mace', 'heater_shield'], TITO: ['two_handed_hammer', null], BOOKIE: ['two_handed_hammer', null] },
   mixed: { YOU: ['qatal_dagger', 'heater_shield'], DESI: ['heavy_crossbow', null], RAUL: ['winged_mace', 'heater_shield'], TITO: ['two_handed_hammer', null], BOOKIE: ['two_handed_hammer', null] } };
 const company = () => { const c = JSON.parse(fs.readFileSync(path.join(ROOT, 'records/eyes_every_door_12_01/crew5_L8_late.json'), 'utf8'));
-  const A = ARMS[CREW] || {}; c.forEach(m => { const a = A[m.name]; if (a) { m.gear.main = a[0]; m.gear.off = a[1]; } }); return c; };
+  const A = ARMS[CREW] || {}; c.forEach(m => { const a = A[m.name]; if (a) { m.gear.main = a[0]; m.gear.off = a[1]; } });
+  /* EYES_CROSSBAGS=1 (rule 530, Paolo 12/6: 'if my melee person has a gun in their bag, and my gun person has a melee in their bag,
+     they shouldn't use it'): every melee man carries a pistol in his bag, every gunman a mace */
+  if (process.env.EYES_CROSSBAGS) c.forEach(m => { const gun = /qatal_dagger|crossbow|handgonne|throwing/.test(m.gear.main); m.gear.bag = [gun ? 'winged_mace' : 'qatal_dagger', null]; });
+  return c; };
 
 /* in the fight frame from the first frame: where every man stands the first frame after the lineup, and the named and kept man per round */
 const SAMPLER = () => { if (window.__EYES7) return; const E = window.__EYES7 = { snap: null, named: {}, live: {} };
@@ -98,6 +102,10 @@ const ANALYZE = (leadId) => { const F = FIGHT, S = F.S, T = F._t, L = S.log, E =
     if (e.t === 'morale' && U[e.id]) { if (e.to === 'Fleeing') flee[e.id] = 1; else delete flee[e.id]; }
   }
   closeTurn(L.length);
+  /* rule 530: every weapon swap of ours, its man, what came out and what went in, and whether a man of theirs stood in reach of the
+     weapon he put away (melee: the next tile; a gun: rounds left in the pool) */
+  const rangedName = {}; S.units.forEach(u => { [u.weapon].concat(u.bag || []).filter(Boolean).forEach(w => { try { rangedName[w.name] = !!T.isRanged(w); } catch (e) {} }); if (u.startWeapon) rangedName[u.startWeapon.name] = !!T.isRanged(u.startWeapon); });
+  const swaps = L.filter(e => e.t === 'swap' && e.slot != null && ours(e.id)).map(e => ({ who: U[e.id].name, round: e.round, from: e.from, to: e.to, fromGun: rangedName[e.from], toGun: rangedName[e.to], slung: e.slung || null, strapped: e.strapped || null, shield: !!e.shield }));
   const dead = Object.keys(kills).map(id => { const u = U[id], o = onHim[id] || { hits: 0, hp: 0, arm: 0, arms: {} };
     return { kind: u.kind, name: u.name, champion: !!u.champion, hp: u.hpMax, arm: (u.armBMax || 0) + (u.armHMax || 0), hits: o.hits, tookHp: o.hp, tookArm: o.arm, arms: o.arms, round: kills[id].round, by: kills[id].by }; });
   const lr = leadId ? (gone[leadId] ? gone[leadId].round : null) : null;
@@ -105,7 +113,7 @@ const ANALYZE = (leadId) => { const F = FIGHT, S = F.S, T = F._t, L = S.log, E =
     perRound: rounds, spread: Object.keys(spread).map(r => [+r, Object.keys(spread[r]).length]), turns, blows,
     leader: leadId ? { id: leadId, kind: U[leadId] && U[leadId].kind, fellRound: lr, how: gone[leadId] ? gone[leadId].how : 'stood to the end', roundsStood: lr || S.round,
       letGoInReach: turns.filter(t => t.leadLetGo).length } : null,
-    dead, oursLost: S.units.filter(u => ours(u.id)).map(u => ({ name: u.name, dead: !!u.dead, down: !!u.down, fled: !!u.fled, hp: u.hp, hpMax: u.hpMax })) }; };
+    swaps, dead, oursLost: S.units.filter(u => ours(u.id)).map(u => ({ name: u.name, dead: !!u.dead, down: !!u.down, fled: !!u.fled, hp: u.hp, hpMax: u.hpMax })) }; };
 
 (async () => {
   const k = await K.open({ out: OUT, page: process.env.EYES_PAGE === 'alpha' ? 'alpha' : 'demo', cpu: +(process.env.EYES_CPU || 1), world: process.env.EYES_WORLD || 'K7QM9X' });
@@ -171,7 +179,8 @@ const ANALYZE = (leadId) => { const F = FIGHT, S = F.S, T = F._t, L = S.log, E =
     meleeTurns: T.length, walkedPast: T.filter(t => t.past).length, walkedWithOneInReach: T.filter(t => t.away).length, leaderLetGoInReach: T.filter(t => t.leadLetGo).length,
     leaders: F.map(f => f.A.leader && { kind: f.A.leader.kind, how: f.bell.leader && f.bell.leader.how, fell: f.A.leader.fellRound, stood: f.A.leader.roundsStood, fightRounds: f.A.rounds }),
     oursDown: F.reduce((a, f) => a + (f.A.oursLost || []).filter(m => m.dead || m.down).length, 0), checksOff: F.filter(f => f.A.check && f.A.check.mismatch).length,
-    pastEg: T.filter(t => t.eg).map(t => t.eg).slice(0, 8), errs: k.errs.length };
+    pastEg: T.filter(t => t.eg).map(t => t.eg).slice(0, 8), errs: k.errs.length,
+    swaps: (() => { const W = [].concat(...F.map(f => f.A.swaps || [])); return { all: W.length, meleeToGun: W.filter(w => w.fromGun === false && w.toGun === true).length, gunToMelee: W.filter(w => w.fromGun === true && w.toGun === false && !w.strapped).length, dryToMelee: W.filter(w => w.strapped).length, eg: W.slice(0, 6) }; })() };
   save(); log('TOTALS', JSON.stringify(note.totals));
   await k.finish();
 })().catch(e => { console.error(e.stack || e.message); process.exit(1); });

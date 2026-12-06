@@ -1,0 +1,679 @@
+{
+ "part": "chair,town,job,rich",
+ "laptop": false,
+ "feed": [
+  {
+   "at": "the first town",
+   "post": "@nightshift Night Shift is open for work. Ask at any board. 2x",
+   "leaderish": false
+  },
+  {
+   "at": "after the fight",
+   "post": "@wade_dam_shift3 the Night Shift just took the job nobody in Anarchists would touch. my husband looked at it for a week. 2x",
+   "leaderish": false
+  },
+  {
+   "at": "in Cartel",
+   "post": "@shawna_nails welcome to Anarchists, Night Shift. the water's from the north tank. boil it. 2x",
+   "leaderish": false
+  }
+ ],
+ "chair": {
+  "first": {
+   "rows": [
+    {
+     "word": "SKIN",
+     "id": "skin",
+     "tiles": 6,
+     "dim": 0,
+     "lit": [
+      "very light:on"
+     ]
+    },
+    {
+     "word": "HAIR",
+     "id": "hair",
+     "tiles": 19,
+     "dim": 0,
+     "lit": [
+      "HIS OWN:on"
+     ]
+    },
+    {
+     "word": "BEARD",
+     "id": "beard",
+     "tiles": 9,
+     "dim": 0,
+     "lit": [
+      ":on"
+     ]
+    },
+    {
+     "word": "FACE",
+     "id": "face",
+     "tiles": 12,
+     "dim": 0,
+     "lit": [
+      ":on"
+     ]
+    }
+   ],
+   "facts": "PALE · HIS OWN · CLEAN · CLEAN · SET",
+   "factLines": [
+    "PALE · HIS OWN · CLEAN · CLEAN · SET"
+   ],
+   "said": "THE BARBER Sit, sit. Before the road takes you, who are you? Tap one, I show you in the mirror. Tap it twice, it stays.",
+   "name": "NAME\nGO"
+  },
+  "taps": [
+   {
+    "row": "SKIN",
+    "v": "light",
+    "factsBefore": [
+     "PALE · HIS OWN · CLEAN · CLEAN · SET"
+    ],
+    "factsAfter": [
+     "LIGHT · HORSESHOE · CLEAN · CLEAN · SET"
+    ],
+    "changed": [
+     "LIGHT · HORSESHOE · CLEAN · CLEAN · SET"
+    ],
+    "otherRowsLit": [
+     "HAIR HORSESHOE:on",
+     "BEARD :on",
+     "FACE :on"
+    ]
+   },
+   {
+    "row": "SKIN",
+    "v": "intermediate",
+    "factsBefore": [
+     "LIGHT · HORSESHOE · CLEAN · CLEAN · SET"
+    ],
+    "factsAfter": [
+     "OLIVE · SPRING CURLS · CLEAN · CLEAN · SET"
+    ],
+    "changed": [
+     "OLIVE · SPRING CURLS · CLEAN · CLEAN · SET"
+    ],
+    "otherRowsLit": [
+     "HAIR SPRING CURLS:on",
+     "BEARD :on",
+     "FACE :on"
+    ]
+   },
+   {
+    "row": "SKIN",
+    "v": "tan",
+    "factsBefore": [
+     "OLIVE · SPRING CURLS · CLEAN · CLEAN · SET"
+    ],
+    "factsAfter": [
+     "TAN · SPRING CURLS · CLEAN · STITCHED GASH · SET"
+    ],
+    "changed": [
+     "TAN · SPRING CURLS · CLEAN · STITCHED GASH · SET"
+    ],
+    "otherRowsLit": [
+     "HAIR SPRING CURLS:on",
+     "BEARD :on",
+     "FACE STITCHED GASH:on"
+    ]
+   },
+   {
+    "row": "SKIN",
+    "v": "brown",
+    "factsBefore": [
+     "TAN · SPRING CURLS · CLEAN · STITCHED GASH · SET"
+    ],
+    "factsAfter": [
+     "BROWN · HOME CLIPPERS · CLEAN · CLEAN · SET"
+    ],
+    "changed": [
+     "BROWN · HOME CLIPPERS · CLEAN · CLEAN · SET"
+    ],
+    "otherRowsLit": [
+     "HAIR HOME CLIPPERS:on",
+     "BEARD :on",
+     "FACE :on"
+    ]
+   }
+  ],
+  "afterDouble": {
+   "rows": [
+    {
+     "word": "SKIN",
+     "id": "skin",
+     "tiles": 6,
+     "dim": 0,
+     "lit": [
+      "light:on sel took"
+     ]
+    },
+    {
+     "word": "HAIR",
+     "id": "hair",
+     "tiles": 19,
+     "dim": 0,
+     "lit": [
+      "HORSESHOE:on"
+     ]
+    },
+    {
+     "word": "BEARD",
+     "id": "beard",
+     "tiles": 9,
+     "dim": 0,
+     "lit": [
+      ":on"
+     ]
+    },
+    {
+     "word": "FACE",
+     "id": "face",
+     "tiles": 12,
+     "dim": 0,
+     "lit": [
+      ":on"
+     ]
+    }
+   ],
+   "facts": "6 MEN FIT: LIGHT · HORSESHOE · CLEAN · CLEAN · SET",
+   "factLines": [
+    "6 MEN FIT: LIGHT · HORSESHOE · CLEAN · CLEAN · SET"
+   ],
+   "said": "THE BARBER Sit, sit. Before the road takes you, who are you? Tap one, I show you in the mirror. Tap it twice, it stays.",
+   "name": "NAME\nGO"
+  }
+ },
+ "door": {
+  "title": 3.19,
+  "front": 17.418,
+  "firstTown": 56.954
+ },
+ "start": {
+  "renown": null,
+  "bar": null,
+  "supplies": {
+   "origin": "newcrew",
+   "econ": "full",
+   "food": 21,
+   "tape": 40,
+   "rounds": 80,
+   "meds": 30,
+   "wage": 0,
+   "founding": 3,
+   "at": 1796542442265
+  }
+ },
+ "town": {
+  "mix": {
+   "place": "Anarchists",
+   "boxes": [
+    "stall",
+    "hall",
+    "board",
+    "bar",
+    "smith",
+    "lot",
+    "build",
+    "dogs"
+   ],
+   "boarded": [
+    "armourer",
+    "barber",
+    "clinic"
+   ]
+  },
+  "clinic": {
+   "sheet": null,
+   "implantWords": null
+  },
+  "trade": {
+   "lines": [
+    {
+     "key": "tg:mountain_timber",
+     "good": "mountain_timber",
+     "made": "1",
+     "buy": "25",
+     "sell": "3",
+     "have": "0",
+     "left": "3"
+    }
+   ],
+   "bought": {
+    "line": {
+     "key": "tg:mountain_timber",
+     "good": "mountain_timber",
+     "made": "1",
+     "buy": "25",
+     "sell": "3",
+     "have": "0",
+     "left": "3"
+    },
+    "aria": "Buy a bundle of mountain timber, 25 batteries",
+    "after": {
+     "aria": "Sell back a bundle of mountain timber, 25 batteries",
+     "text": "+25",
+     "colour": "rgb(47, 90, 34)",
+     "buttonColour": "rgb(31, 23, 16)",
+     "cls": "sb sell back",
+     "have": "1",
+     "sell": "25",
+     "buy": "25",
+     "said": "Bought. You carry a bundle of mountain timber."
+    },
+    "paidInStash": [
+     25
+    ]
+   }
+  },
+  "dog": {
+   "said": "× DUSTIN LUND, AT THE KENNEL You keep the Guard Dog on your belt. Let it go in a fight. YOU TOOK THE KENNEL'S DOG. NEW STOCK IN 2 DAYS",
+   "bag": [
+    "a bundle of mountain timber"
+   ],
+   "wear": [
+    {
+     "name": "YOU",
+     "main": true,
+     "slot": "belt",
+     "item": {
+      "id": "guard_dog",
+      "kind": "dog",
+      "name": "Guard Dog",
+      "base": 31,
+      "price": 43,
+      "icon": "market_icons/a_guard_dog.png",
+      "line": "A shepherd that still knows its words. It waits at your hip until you let it go.",
+      "nums": "bite 20-35  hits 50",
+      "keep": true
+     },
+     "was": null,
+     "dropOff": false,
+     "offWas": null,
+     "at": 1796542533048
+    }
+   ]
+  }
+ },
+ "crew": {
+  "seeded": {
+   "man": "DESI",
+   "level": 3,
+   "rolls": 1,
+   "stashWas": 1,
+   "stashNow": 40,
+   "cap": 40
+  },
+  "flips": [
+   {
+    "i": 0,
+    "tapped": "BAG 40/36",
+    "read": {
+     "view": "bag",
+     "man": {
+      "name": "DESI",
+      "level": 3,
+      "rolls": 1,
+      "acc": null
+     },
+     "stash": 40,
+     "dogWords": [
+      "belt:ACCESSORY—"
+     ],
+     "said": "",
+     "raises": 0,
+     "perks": 0,
+     "nothing": false
+    },
+    "newErrors": []
+   },
+   {
+    "i": 1,
+    "tapped": "LEVEL UP",
+    "read": {
+     "view": "level",
+     "man": {
+      "name": "DESI",
+      "level": 3,
+      "rolls": 1,
+      "acc": null
+     },
+     "stash": 40,
+     "dogWords": [
+      "belt:ACCESSORY—"
+     ],
+     "said": "Pick his numbers on his card, then his perk.",
+     "raises": 8,
+     "perks": 0,
+     "nothing": false
+    },
+    "newErrors": []
+   },
+   {
+    "i": 2,
+    "tapped": "BAG 40/36",
+    "read": {
+     "view": "bag",
+     "man": {
+      "name": "DESI",
+      "level": 3,
+      "rolls": 1,
+      "acc": null
+     },
+     "stash": 40,
+     "dogWords": [
+      "belt:ACCESSORY—"
+     ],
+     "said": "",
+     "raises": 0,
+     "perks": 0,
+     "nothing": false
+    },
+    "newErrors": []
+   },
+   {
+    "i": 3,
+    "tapped": "LEVEL UP",
+    "read": {
+     "view": "level",
+     "man": {
+      "name": "DESI",
+      "level": 3,
+      "rolls": 1,
+      "acc": null
+     },
+     "stash": 40,
+     "dogWords": [
+      "belt:ACCESSORY—"
+     ],
+     "said": "Pick his numbers on his card, then his perk.",
+     "raises": 8,
+     "perks": 0,
+     "nothing": false
+    },
+    "newErrors": []
+   },
+   {
+    "i": 4,
+    "tapped": "BAG 40/36",
+    "read": {
+     "view": "bag",
+     "man": {
+      "name": "DESI",
+      "level": 3,
+      "rolls": 1,
+      "acc": null
+     },
+     "stash": 40,
+     "dogWords": [
+      "belt:ACCESSORY—"
+     ],
+     "said": "",
+     "raises": 0,
+     "perks": 0,
+     "nothing": false
+    },
+    "newErrors": []
+   },
+   {
+    "i": 5,
+    "tapped": "LEVEL UP",
+    "read": {
+     "view": "level",
+     "man": {
+      "name": "DESI",
+      "level": 3,
+      "rolls": 1,
+      "acc": null
+     },
+     "stash": 40,
+     "dogWords": [
+      "belt:ACCESSORY—"
+     ],
+     "said": "Pick his numbers on his card, then his perk.",
+     "raises": 8,
+     "perks": 0,
+     "nothing": false
+    },
+    "newErrors": []
+   }
+  ],
+  "open": {
+   "view": "level",
+   "man": {
+    "name": "DESI",
+    "level": 3,
+    "rolls": 1,
+    "acc": null
+   },
+   "stash": 40,
+   "dogWords": [
+    "belt:ACCESSORY—"
+   ],
+   "said": "",
+   "raises": 8,
+   "perks": 0,
+   "nothing": false
+  }
+ },
+ "job": {
+  "took": "× EFRAIN ZAMORA, THE LOUDEST Abuela Nieves will sleep tonight. WHAT THEY THINK OF YOU: NEUTRAL 50 MORE WORK HERE AT 250 FOLLOWERS · YOU HAVE 0 NEW JOBS HERE IN 1 DAY 18 HRS ON THE JOB: Run the coyotes off the chicken pens DROP Drop it: ANARCHISTS thinks less of you: 50 to 40 PAID THERERun the squatters off the car lot CHUY VALDÉS, WHO WANTS HIS LOT BACK 65 batteries · 1 H Held: 1 of 2 contracts. They show on your map.",
+  "renownTaken": null,
+  "roundsBefore": {
+   "was": 80,
+   "now": 0
+  },
+  "bagSeeded": {
+   "man": "YOU",
+   "bag": [
+    "bludgeon",
+    null
+   ]
+  },
+  "bell": {
+   "them": [
+    "coyote",
+    "coyote"
+   ],
+   "mine": [
+    {
+     "name": "YOU",
+     "weapon": "fists",
+     "ranged": false,
+     "rounds": null,
+     "ammo": null,
+     "bag": [
+      "bludgeon"
+     ]
+    },
+    {
+     "name": "DESI",
+     "weapon": "fists",
+     "ranged": false,
+     "rounds": null,
+     "ammo": null,
+     "bag": []
+    },
+    {
+     "name": "RAUL",
+     "weapon": "fists",
+     "ranged": false,
+     "rounds": null,
+     "ammo": null,
+     "bag": []
+    }
+   ]
+  },
+  "poolAtBell": {
+   "left": 0,
+   "start": 0,
+   "low": false,
+   "dry": true
+  },
+  "firstTurn": {
+   "who": null,
+   "squares": null,
+   "autoAtStart": {
+    "auto": false,
+    "cur": "COYOTE",
+    "round": 1,
+    "over": false
+   }
+  },
+  "fightBarAtFirstTurn": "",
+  "shots": {
+   "result": "won",
+   "rounds": 4,
+   "oursBlows": 14,
+   "shots": 0,
+   "burstRounds": 0,
+   "shotsBy": {},
+   "fists": 11,
+   "dry": 0,
+   "reloads": 0,
+   "roundsLeft": [
+    "YOU:null",
+    "DESI:null",
+    "RAUL:null"
+   ]
+  },
+  "fightBarAtEnd": "",
+  "poolAtEnd": {
+   "left": 0,
+   "start": 0,
+   "low": false,
+   "dry": true
+  },
+  "renownAfterFight": null,
+  "endScreen": [
+   "LEFT",
+   "RIGHT",
+   "↑",
+   "↓",
+   "ALWAYS",
+   "↑",
+   "↓",
+   "HIDE",
+   "↑",
+   "↓",
+   "ALWAYS",
+   "@nightshift",
+   "PLAY2x",
+   "HEAL",
+   "CREW",
+   "RELATIONS",
+   "SETTINGS",
+   "YOU *",
+   "END TURN",
+   "END TURN",
+   "FINISH",
+   "1x",
+   "STRIKE",
+   "STRIKE",
+   "CREW",
+   "SETTINGS",
+   "YOUR COMPANY",
+   "DESI",
+   "BAG 40/36",
+   "DONE",
+   "DONE",
+   "222",
+   "21",
+   "40",
+   "30",
+   "0",
+   "0",
+   "06:53",
+   "65/65",
+   "135/135",
+   "13/72",
+   "+15",
+   "THE ROAD CREW RAN",
+   "222",
+   "21",
+   "40",
+   "30",
+   "0",
+   "0",
+   "06:53",
+   "RAULNot one scratch, cabrón. Not one.",
+   "RAUL",
+   "+1 TAPEMENDS ARMOUR",
+   "+1 TAPE",
+   "1 / 36",
+   "timber",
+   "LOOT ALL",
+   "MAKE CAMPHEAL HERE",
+   "LEAVE"
+  ],
+  "endMeat": [
+   "HIDE"
+  ],
+  "kills": [
+   {
+    "x": 207.81708725303318,
+    "y": 328.44077660930935,
+    "w": 48,
+    "h": 44
+   }
+  ],
+  "meat": {
+   "foodBefore": 21,
+   "foodAfter": 27,
+   "stashNew": [
+    "a roll of hides"
+   ],
+   "barAfter": null
+  },
+  "after": {
+   "where": null,
+   "renown": {
+    "score": 5,
+    "last": [
+     {
+      "n": 5,
+      "why": "a fight won",
+      "at": 1796542706507
+     }
+    ]
+   },
+   "bar": null
+  }
+ },
+ "rich": {
+  "town": "Cartel",
+  "mix": {
+   "place": "Cartel",
+   "boxes": [
+    "clinic",
+    "stall",
+    "board",
+    "hall",
+    "smith",
+    "armourer",
+    "lot",
+    "build",
+    "train"
+   ],
+   "boarded": [
+    "bar",
+    "barber"
+   ]
+  },
+  "clinic": {
+   "sheet": null,
+   "implantWords": null
+  },
+  "trade": [],
+  "paid": [
+   {
+    "what": "a bundle of mountain timber",
+    "paid": 25,
+    "from": "Anarchists"
+   }
+  ]
+ },
+ "leaderishPosts": 0
+}
