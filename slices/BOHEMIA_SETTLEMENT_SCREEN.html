@@ -267,7 +267,7 @@ html body #sheet.hside.hstation .act[data-grind]>em{white-space:normal;text-alig
 #sheet .act.stline .sb.sell.gain,#sheet .act.tgline .sb.sell.gain{background:rgba(120,190,90,.28);border-color:#2f5a22}#sheet .act.stline .sb.sell.gain .sg,#sheet .act.tgline .sb.sell.gain .sg{color:#1f5a14}
 #sheet .act.stline .sb.sell.loss,#sheet .act.tgline .sb.sell.loss{background:rgba(196,40,20,.2);border-color:#a3301b}#sheet .act.stline .sb.sell.loss .sg,#sheet .act.tgline .sb.sell.loss .sg{color:#b3200f}
 #sheet .act.stline .sb .sg,#sheet .act.tgline .sb .sg{font-size:17px;line-height:1}#sheet .act.stline .sb small.sgot,#sheet .act.tgline .sb small.sgot{display:inline-flex;align-items:center;gap:2px}#sheet .act.stline .sb small.sgot img,#sheet .act.tgline .sb small.sgot img{width:10px;height:10px;image-rendering:pixelated}
-#sheet .grid.bag .slot.loss>em{color:#ff6a4d!important;font-weight:bold}#sheet .grid.bag .slot.gain>em{color:#9be07a!important;font-weight:bold}#sheet .grid.bag .slot>i.sgot{font-style:normal;font-weight:normal;font-size:11px;line-height:1;color:#cbbfa6}
+#sheet .grid.bag .slot.nosale{opacity:.55}#sheet .grid.bag .slot.nosale>em{color:var(--dim)!important}#sheet .grid.bag .slot.loss>em{color:#ff6a4d!important;font-weight:bold}#sheet .grid.bag .slot.gain>em{color:#9be07a!important;font-weight:bold}#sheet .grid.bag .slot>i.sgot{font-style:normal;font-weight:normal;font-size:11px;line-height:1;color:#cbbfa6}
 #sheet .st-best.loss{color:#b3200f}#sheet .st-best.gain{color:#1f5a14}#sheet #shopstrip .ss-acts>.act.loss>em{color:#b3200f}#sheet #shopstrip .ss-acts>.act.gain>em{color:#1f5a14}   /* UI NINE __THE_SELL_SAYS_WHAT_IT_MAKES__ (rule 528): red until it is a real buck */#sheet .act.stline .sb.back,#sheet .act.tgline .sb.back{border-style:dashed}
 #sheet .act.stline .sb.off,#sheet .act.tgline .sb.off{opacity:.45}
 #sheet .act.stline .sb.buy.poor,#sheet .act.tgline .sb.buy.poor{opacity:.85}#sheet .act.stline .sb.buy.poor .sp,#sheet .act.tgline .sb.buy.poor .sp{color:#a3301b}   /* __THE_PRICE_AT_A_GLANCE__: more than he holds, red and readable */
@@ -1082,6 +1082,7 @@ function shopBuy(k, it, onHim){
 }
 function shopSell(k, it){
   var back = sellBack(it), slot = S.stash.indexOf(it), sr = sellRead(it, back);   /* __THE_SELL_SAYS_WHAT_IT_MAKES__: what it made, said after */
+  if(!(back > 0)) return shopRedo(k, 'Not that. Nobody in this town buys it.');   /* ECONOMY ELEVEN (rule 522(d)): a sack nobody here takes. draft:true */
   P.credit(S.purse, 'electricity', back, 'sell:' + it.id, S.place.name, S.day);
   S.stash.splice(slot, 1); bagSave(); soldToShelf(k, it, back, slot);   /* __WHAT_YOU_SELL_SITS_ON_THEIR_SHELF__ */
   if(it && it.trade) campDeed('sell_trade', null);   /* STAFF 4 (rule 499(h)): a trade good sold at a shop is the Trader's count too */
@@ -1148,8 +1149,9 @@ function shopStripFill(k, el){
       bb.id = 'buybag'; bb.className += ' tobag'; bb.dataset.man = tw.m.name; if(poor) bb.classList.add('poor'); a.appendChild(bb); }
     if(poor){ bw.classList.add('poor'); bs.classList.add('poor'); }   /* __THE_PRICE_AT_A_GLANCE__: both buys say the price, red when it is more than he holds */
   } else {
-    var kept = !isJunk(it), back = sellBack(it), sr = sellRead(it, back);
-    var sb = act('Sell it', sr ? sr.word + ' \u00b7 ' + moneyWord(back) : moneyWord(back), function(){ shopSell(k, it); }); sb.id = 'sellit'; if(sr){ sb.classList.add(sr.green ? 'gain' : 'loss'); sb.setAttribute('aria-label', 'Sell it for ' + moneyWord(back) + ', ' + sellWords(sr)); } a.appendChild(sb);   /* __THE_SELL_SAYS_WHAT_IT_MAKES__ */
+    var kept = !isJunk(it), back = sellBack(it), sr = back > 0 ? sellRead(it, back) : null;
+    if(!(back > 0)){ var nb = act('No sale', it.kind === 'meat' ? (meatRefused(it) === 'refused' ? 'not here' : 'stew pots') : 'not here', function(){}, true); nb.setAttribute('aria-label', 'No sale: nobody in this town buys it' + (it.kind === 'meat' && meatRefused(it) !== 'refused' ? ', the stew pots do' : '')); nb.id = 'sellit'; a.appendChild(nb); }   /* ECONOMY ELEVEN (rule 522(d)). draft:true */
+    else { var sb = act('Sell it', sr ? sr.word + ' \u00b7 ' + moneyWord(back) : moneyWord(back), function(){ shopSell(k, it); }); sb.id = 'sellit'; if(sr){ sb.classList.add(sr.green ? 'gain' : 'loss'); sb.setAttribute('aria-label', 'Sell it for ' + moneyWord(back) + ', ' + sellWords(sr)); } a.appendChild(sb); }   /* __THE_SELL_SAYS_WHAT_IT_MAKES__ */
     var kb = act(kept ? 'Let it go with the junk' : 'Keep it', kept ? 'SELL THE JUNK takes it' : 'never sold as junk', function(){
       it.keep = !kept; bagSave(); post('keep', {item:it.id, keep:it.keep}); S.shopSaid = kept ? 'It goes with the junk next time.' : 'Kept. SELL THE JUNK leaves it alone.'; shopRefresh(k); });
     kb.id = 'keepit'; a.appendChild(kb);
@@ -1195,8 +1197,9 @@ function shopSheet(k, body, acts, line){
     (function(it){
       /* __THE_SPOILS__: a piece looted worn sells for what is left of it (Battle Brothers: an item is worth its value times its
          condition; the Game Guide's repair table weighs worth against wear) */
-      var back = it ? sellBack(it) : 0, br = it ? sellRead(it, back) : null;   /* __THE_SELL_SAYS_WHAT_IT_MAKES__ */
-      var tile = it ? shopTile(k, it, 'bag', br ? br.word : String(back), true) : iconTile(null);
+      var back = it ? sellBack(it) : 0, br = it && back > 0 ? sellRead(it, back) : null;   /* __THE_SELL_SAYS_WHAT_IT_MAKES__ */
+      var tile = it ? shopTile(k, it, 'bag', back > 0 ? (br ? br.word : String(back)) : 'NO', true) : iconTile(null);   /* ECONOMY ELEVEN (rule 522(d)): nobody here buys it */
+      if(it && !(back > 0)){ tile.classList.add('nosale'); tile.dataset.sells = 0; }
       if(br){ tile.classList.add(br.green ? 'gain' : 'loss'); tile.dataset.gain = br.gain; tile.dataset.sells = back; var gt = document.createElement('i'); gt.className = 'sgot'; gt.textContent = String(back); tile.appendChild(gt); }
       if(it && !isJunk(it)){ tile.className += ' kept'; var kp = document.createElement('b'); kp.className = 'kp'; kp.textContent = 'KEEP'; tile.appendChild(kp); }
       bagG.appendChild(tile);
@@ -1612,7 +1615,7 @@ function dressJunk(){
   document.head.appendChild(st);
 }
 function isJunk(it){ return !!it && (it.keep === false || (it.keep !== true && !!it.looted)); }
-function junkSale(){ var items = S.stash.filter(isJunk), got = 0; items.forEach(function(it){ got += sellBack(it); }); return { items: items, got: got }; }
+function junkSale(){ var items = S.stash.filter(function(it){ return isJunk(it) && sellBack(it) > 0; }), got = 0;   /* ECONOMY ELEVEN (rule 522(d)): what nobody here buys stays */ items.forEach(function(it){ got += sellBack(it); }); return { items: items, got: got }; }
 function sellJunk(k){
   var J = junkSale(); if(!J.items.length) return 0;
   var slots = J.items.map(function(it){ return S.stash.indexOf(it); }), paid = J.items.map(sellBack);
@@ -2061,7 +2064,7 @@ function stallMeatTap(i, it, now1, e){
 /* he carries gear and the stall does not buy it: the keeper says where it sells, from her own mouth (rule 544(b)); the gear shops
    this town has (its rolled mix, a shut one not counted), else 'the next town'. STALL_WORDS gear_here / gear_none, draft:true */
 function stallGearSay(){
-  var G = (S.stash || []).some(function(it){ return it && it.id && !it.trade && it.kind !== 'meat' && (it.base || it.price); }); if(!G || !STALL_WORDS.gear_here) return null;
+  var G = (S.stash || []).some(function(it){ return it && it.id && !it.trade && it.kind !== 'meat' && it.kind !== 'dog' && (it.base || it.price); });   /* guns and plate: a dog is neither */ if(!G || !STALL_WORDS.gear_here) return null;
   var here = ['smith','armourer','arms'].filter(function(k){ return ORDER.indexOf(k) >= 0; }).map(function(k){ var a = k === 'arms' ? armsWord(k, 'GUNS AND PLATE') : null;
     return k === 'smith' ? 'the smith' : k === 'armourer' ? 'the armourer' : a === 'GUNS' ? 'the gun stall' : a === 'PLATE' ? 'the plate stall' : 'the guns and plate stall'; });
   var L = here.length ? STALL_WORDS.gear_here : STALL_WORDS.gear_none, t = L[seedOf(S.place.name + ':gear:' + stallWeek()) % L.length].text;
@@ -2084,11 +2087,12 @@ function tradeOn(){ return !!(STALLP && STALLP.trade && window.BohemiaStallPrice
 function tradeCtx(){ var m = traitMult(), r = relPrice(), V = S.valley || {}; return {place:S.place.name, tier:S.place.tier, attached:attachedNow(), buyMult:m.buy, sellMult:m.sell, relBase:r.buySub, stockMult:m.stock, more:(window.BohemiaCamp && BohemiaCamp.plus ? BohemiaCamp.plus('tradeGoods') : 0),
   day:buildDay(), code:V.seed != null ? V.seed : '', cut:V.cut || [], robbed:V.robbed || [], season:V.season || null}; }   /* STAFF 4 12/1: the Trader's one more. ECONOMY TEN 12/6 (rule 528(b)): the day, the map's code, the roads cut and the caravans robbed, so the price swings (BohemiaStallPrices.tradeSwing) */
 /* ECONOMY TEN 12/6 (rule 522(c)(d)): what this town pays for a cut of meat (WORLD 27's cut: its beast, its kilos, turning or not):
-   BohemiaStallPrices.meatPays, the stew pot best, half once it turns, a hungry town more. Mystery meat at a counter that will not take
-   it (the Church, a town with no stew pot) pays the floor here, as before: the refusal itself is WORLD's to draw (meatRefused) */
+   BohemiaStallPrices.meatPays, the stew pot best, half once it turns, a hungry town more. ECONOMY ELEVEN 12/6 (rule 522(d): 'only the
+   stew vendors take it, quietly; the Church refuses it; anywhere else nobody does'): a sack this town will not take is worth nothing
+   to sell here (0: no counter in town buys it, SELL THE JUNK leaves it, the stall greys it, meatRefused says why) */
 function meatSellBack(it){ try{ if(!STALLP || !window.BohemiaStallPrices || !BohemiaStallPrices.meatPays) return null;
   var r = BohemiaStallPrices.meatPays(STALLP, it.meat === 'mystery' ? 'mystery' : (it.beast || 'default'), {kg:it.kg, place:S.place.name, tier:S.place.tier, attached:attachedNow(), turning:!!it.turning, need:traitMult().food});
-  return r ? Math.max(1, r.pays) : null; }catch(e){ return null; } }
+  return r ? (r.refused || r.nobody ? 0 : Math.max(1, r.pays)) : null; }catch(e){ return null; } }
 function meatRefused(it){ try{ var r = BohemiaStallPrices.meatPays(STALLP, 'mystery', {kg:it.kg, place:S.place.name, tier:S.place.tier}); return r && (r.refused ? 'refused' : r.nobody ? 'nobody' : null); }catch(e){ return null; } }
 /* ECONOMY TEN 12/6 (rule 528(b): 'the stall and the feed say why'): the strongest reason this good's price moved here today, or null */
 function tradeWhyHere(id){ try{ return BohemiaStallPrices.tradeWhy ? BohemiaStallPrices.tradeWhy(STALLP, id, tradeCtx(), {town:S.place.name}) : null; }catch(e){ return null; } }

@@ -20,6 +20,8 @@
      G2 THE MEAT SELLS AT THE STALL: two taps on the cut: paid what the town pays for it (sellBack), the cut gone from the stash
      G3 *** EVERY GEAR SHOP STILL BUYS *** the smith and the armourer each show the weapon and the armour in their bag at the town's one
         price (sellBack, what the stall paid before), and the stall's price for gear is none
+     G5 A SACK NOBODY HERE TAKES (rule 522(d)): at the smith of a town with no stew pot the sack's bag tile says NO, its card's sell is
+        greyed (NO SALE: nobody here), SELL THE JUNK leaves it in the stash; at the Mob's smith it sells
      G4 A TOWN WITH NO GEAR SHOP: the keeper says nobody here buys it (his gear rides to the next town)
      D1 *** DOGS ONLY AT THE KENNEL *** a town with a kennel, a watch, a smith, an armourer, a bar, a barber, a clinic: every building
         opened in turn; no sheet but the kennel's lists a dog to buy
@@ -90,7 +92,7 @@ async function townPage() {
     await p.waitForFunction(() => window.BohemiaSettlement && BohemiaSettlement.ready() && window.BohemiaDogStall && BohemiaDogStall.ready() && window.__THE_DOG_FOR_SALE && window.BohemiaStallPrices, null, { timeout: 30000 });
     const open = async pl => { await p.evaluate(pl => { const c = document.getElementById('close'); if (BohemiaSettlement.state.open && c) c.click(); BohemiaSettlement.open({ place: pl, traits: [], day: 1, batteries: 400 }); }, pl); await p.waitForTimeout(1200); };
     /* his stash: a weapon and an armour piece off this town's own shelves, a dog, a cut of meat, a sack (WORLD 27's cut, rule 522) */
-    const seed = () => p.evaluate(() => { const S = BohemiaSettlement.state, w = (S.stock.smith || [])[0], a = (S.stock.armourer || [])[0];
+    const seed = () => p.evaluate(() => { const S = BohemiaSettlement.state, w = (S.stock.smith || [])[0] || { id: 'gate_pistol', name: 'Pistol', kind: 'weapon', base: 30, price: 30 }, a = (S.stock.armourer || [])[0];
       const cut = { id: 'meat', kind: 'meat', meat: 'meat', beast: 'feral_bull', kg: 40, base: 10, name: 'feral bull meat, fresh, 20h', nums: 'FRESH FERAL BULL MEAT. ANY STALL BUYS IT.', fresh: 1200, keep: false };
       const sack = { id: 'mystery_meat', kind: 'meat', meat: 'mystery', kg: 31, base: 62, name: 'meat in a sack, 20h', nums: 'MEAT IN A SACK.', fresh: 1200, keep: false };
       const dog = { id: 'guard_dog', kind: 'dog', name: 'Guard Dog', base: 41, price: 41, keep: true };
@@ -122,6 +124,16 @@ async function townPage() {
       const t = await p.evaluate(k => BohemiaSettlement._sheet(k), k); await p.waitForTimeout(400);
       g3.push(Object.assign({ k, opened: t != null }, await p.evaluate(() => ({ tiles: [...document.querySelectorAll('#baggrid .slot.full')].map(e => ({ id: e.dataset.id, sells: e.dataset.sells != null && e.dataset.sells !== '' ? +e.dataset.sells : null })) }))));
     }
+    /* G5 the sack at this smith (the Remnants: no stew pot) */
+    const g5 = await p.evaluate(async () => { const t = [...document.querySelectorAll('#baggrid .slot.full')].find(e => e.dataset.id === 'mystery_meat'); const out = { tile: !!t, nosale: !!(t && t.classList.contains('nosale')), word: t ? (t.querySelector('em') || {}).textContent : null };
+      if (t) { t.click(); await new Promise(r => setTimeout(r, 300)); const sb = document.getElementById('sellit'); out.btn = sb ? { off: sb.disabled, text: sb.innerText.replace(/\s+/g, ' '), aria: sb.getAttribute('aria-label'), whole: [...sb.children].every(c => c.scrollWidth <= c.clientWidth + 1) } : null; }
+      const j = document.getElementById('selljunk'); out.junk = j ? j.innerText.replace(/\s+/g, ' ') : null; if (j && !j.disabled) { j.click(); await new Promise(r => setTimeout(r, 400)); }
+      out.after = BohemiaSettlement.state.stash.filter(it => it && it.id === 'mystery_meat').length; return out; });
+    await open({ tier: 'fortress', name: 'Mob', mixFor: 'Mob', mix: ['smith', 'armourer', 'bar'], shops: ['armourer', 'bar', 'smith'], posts: [] });
+    await seed();
+    const mob = await p.evaluate(() => { BohemiaSettlement._sheet('smith'); const it = BohemiaSettlement.state.stash.find(x => x && x.id === 'mystery_meat'); return { sell: BohemiaSettlement._price(it).sell }; });
+    ok('G5 a sack nobody here takes: the Remnants\' armourer ' + JSON.stringify(g5) + '; the Mob\'s pays ' + mob.sell,
+       g5.tile && g5.nosale && g5.word === 'NO' && g5.btn && g5.btn.off && /NO SALE/i.test(g5.btn.text) && /nobody in this town/i.test(g5.btn.aria || '') && g5.btn.whole && /NO JUNK/i.test(g5.junk || '') && g5.after === 1 && mob.sell >= 1);
     const gearIds = stash.filter(x => x.kind !== 'meat' && x.kind !== 'dog');
     ok('*** G3 EVERY GEAR SHOP STILL BUYS *** ' + g3.map(s => s.k + ': ' + s.tiles.filter(t => gearIds.some(g => g.id === t.id)).map(t => t.id + ' ' + t.sells).join(', ')).join('; ') + '; the town\'s one price ' + gearIds.map(g => g.id + ' ' + g.sell + ' (the stall: ' + g.stall + ')').join(', '),
        gearIds.length >= 2 && g3.length === 2 && g3.every(s => s.opened && gearIds.every(g => s.tiles.some(t => t.id === g.id && t.sells === g.sell))) && gearIds.every(g => g.stall === null && g.sell >= 1));
