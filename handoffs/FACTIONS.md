@@ -1,5 +1,47 @@
 # FACTIONS (written only by the FACTIONS lane)
 
+## FACTIONS TWO, 12/6/26: THE LEADERS TALK TO EACH OTHER (VAMILY rule 527, with 526, 499(h), 495, 512), BUILD 12/6h (91638d0a2), BUILT, NOT YET SEEN
+His words: 'I wanna see the characters really interact with each other more, like the leaders of settlements interacting with each
+other... I want the world to feel like it's interacting with each other too'. Record: records/BOHEMIA_FACTIONS_TWO_THE_LEADERS_TALK_12_6_26.md.
+VOTE factions2-the-leaders-talk-12-6 (two real board shots: a leader telling his deal, a betrayed leader asking for the job).
+Gate THE LEADERS TALK (gates/the_leaders_talk_gate.js, in the suite, about 6 min; 'static' runs S1 to S9 in seconds).
+- MEASURED BEFORE: the thirteen towns are the faction seats; the man at every board was 'THE ELDER' with no name; nothing a town did
+  ever reached another town; the feed had no row for it; the arrival card is never opened by the map, so the BOARD is where he talks.
+- BATTLE BROTHERS FIRST (record s2, bb_all quotes in leaders.json school): houses with generated leaders that feud and war (routes
+  severed), caravans and patrols between real places, situation cards that move prices, shelves and men, one tavern rumour free.
+- THE DATA: records/target/bb/leaders.json (one file a modder edits): 13 seats (THE BOSS, THE COLONEL, EL PATRÓN, THE CONVOY BOSS, THE
+  PASTOR, THE HANDLER, THE CHAIRMAN, THE SPEAKER, THE LOUDEST, THE HOST, THE KING HOBO, THE COORDINATOR, THE FOREMAN; tempers from the
+  graph's canon notes), standings from the graph (permanent war never makes peace), 9 acts (trade, envoy, marry = a hostage, feast =
+  a third town SHORT ON FOOD, debt_of_bodies = a debt paid in men, threaten = tribute, feud = road cut and patrols, make_peace,
+  betray = across a tie only), 11 Battle Brothers situation cards, mouth / gossip / shop / job lines (draft), bosses.ties EMPTY.
+- THE ENGINE: engine/bohemia_leaders.js, pure: the history is the campaign code + the day, walked from day 1 (he comes back to a
+  valley that went on without him; a reload is the same). at(), mix(), parties(), roads(), jobs(), events(), ties(), bossFell().
+- THE MAP: slices/bohemia_leaders_live.js (one script tag in BOHEMIA_CITY_WORLD.html; it loads the engine, the file and the faces
+  only after NEW GAME): fires each day's acts into the feed (BohemiaFeed.fire, last four at most), hands visit(name) to the town.
+- THE TOWN (BOHEMIA_SETTLEMENT_SCREEN.html __THE_LEADERS_TALK__): the board's keeper IS the leader (his rolled face and name, no
+  surname twice); the first board tap of a visit he says what he did lately (never over a shut house or 'none left'); the web's
+  cards stand with the town's situations (traitMult reads them); the bar's free rumour leads with the newest meeting; the stall
+  says a price the leaders moved; a deal opens a drawn shut gear shop, a feud shuts the weaker side's (never the last door).
+- THE FEED: 10 rows in tools/feed/BOHEMIA_FEED_ROWS.json (leaders_*), built by FEED's tool; THE FEED IS ALIVE 15/0 headless.
+- THE BOARD (slices/bohemia_board_shelf.js, 3 hooks): leaders.json jobs.rows join the shelf; a betrayed town asks first, names
+  the betrayer; the client is the betrayed town's own leader (the screen's webClient). Kinds: recover-return, clear-crew, free.
+- MEASURED AFTER: 40 games x 60 days: 1.10 meetings a day, a feud in 40, a betrayal in 33, a feast in 40, a marriage in 40;
+  Remnants and Cartel peace 0; Volunteers 3 of 489 hostile targets. On the demo (K7QM9X): 13 leaders with faces; the phone posted
+  'Wyatt Sandoval made Anarchists an offer. Anarchists could not refuse it.'; at Reds (betrayed by Network on day 46) JARVIS
+  CASTELLANOS, THE CHAIRMAN asks 'Network broke the deal and kept what we sent. Go to their yard and bring it home'.
+- PRE-PUSH: THE LEADERS TALK 15/0 (on the demo), TWO FIGHTS AND TEN TOWNS 14/0, THE FEED IS ALIVE 15/0 (headless), DEMO BUILD 25/0; ENGINE CENSUS 9/1, NO ORPHAN
+  SCRIPT 4/1, GATE REGISTRY 6/1 are the same reds on clean main (none mine). Full suite unmeasured since this sha.
+- NOT BUILT (said plainly): the map does not DRAW the envoys, caravans and patrols (parties(day), roads(day) hand them: WORLD
+  TWENTY-SEVEN); a cut road raises prices and shuts a shop but does not block the march; the bosses' ties are empty (BOSSES FOUR).
+- NEXT: (1) WORLD TWENTY-SEVEN draws BohemiaLeadersLive.parties() and roads(); (2) BOSSES FOUR writes bosses.ties and calls
+  BohemiaLeadersLive.bossFell(id) at a boss's fall (THE VAT's kitchen is the first, rule 527(d)); (3) a leader who walks to another
+  town in person when his envoy goes (met on the road, rule 527(a)); (4) a leader remembers what HE (the player) did for or against
+  his partners (the relations bar moves with the web: helping a town's ally +, its enemy's job -); (5) the price swings of rule
+  528(b) read roads(day) so 'the road to the Cartel is cut: salt doubled' is said at the stall with the number.
+
+[bb Battle Brothers' houses have generated leaders who feud and war and its towns carry situations; its leaders never meet on screen: ours do, two at a time]
+[analog horror: the feast is the famine's other side; the bride is a hostage; the work gang never comes home]
+
 ## FACTIONS (BEASTS 2), 11/3/26: THE LAB BEASTS ALL LOOK LIKE A COYOTE (rule 345 AMENDED, rule 359, ask line 381), ALL SIX PIECES SHIPPED
 His words: 'maybe the beasts can look better, the lab beasts that got out, everything's looking like a fucking coyote'. Record of the
 job: records/BOHEMIA_PAOLO_THE_LAB_BEASTS_ALL_LOOK_LIKE_A_COYOTE_11_3_26.md. MEASURED (rule 12): the road can roll the five

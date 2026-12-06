@@ -1,3 +1,14 @@
+FACTIONS TWO (factions-two-01gkdyusr): 12/6 LATEST -- BUILD 12/6h - THE LEADERS TALK TO EACH OTHER (91638d0a2), BUILT, NOT YET SEEN (rule 527, with
+526, 499(h), 495, 512). Its block is handoffs/FACTIONS.md. Every town's leader has a face and a name (the board's keeper: 'HORACE QUINTERO, THE
+HOST'); about once a day two leaders trade, send an envoy, marry a child into the other house (a hostage), feast while a third town goes short,
+call a debt paid in men, threaten, feud, make peace or betray, whether he is there or not (records/target/bb/leaders.json, engine/bohemia_leaders.js,
+slices/bohemia_leaders_live.js). Each leaves a Battle Brothers situation on a town (prices, shelf, men), a shop opened or shut, a road open or cut,
+a job on a betrayed town's board; the phone's feed posts it, the leader says it at his board, the bar and the stall carry it. Gate THE LEADERS TALK
+15/0 (new). FOR WORLD TWENTY-SEVEN: BohemiaLeadersLive.parties() and roads() to draw. FOR BOSSES FOUR: leaders.json bosses.ties and
+BohemiaLeadersLive.bossFell(id). VOTE factions2-the-leaders-talk-12-6. records/BOHEMIA_FACTIONS_TWO_THE_LEADERS_TALK_12_6_26.md
+[bb Battle Brothers' houses have generated leaders who feud and war and its towns carry situations; its leaders never meet on screen: ours do, two at a time]
+[analog horror: the feast is the famine's other side; the bride is a hostage; the work gang never comes home]
+
 BOSSES THREE (bosses-three-01gkdyusp): 12/5 LATEST -- BUILD 12/5u THE VAT: POWER IN, MEAT OUT (5a9501813), BUILT, NOT YET SEEN (the ladder's 22nd,
 rules 497, 510). Its block is handoffs/BOSSES.md. Found by a tin after THE SEED; his feed tanks +3 FOOD a stop after he falls; CULTURE: 3 batteries
 in, 12 FOOD out at your place, NO POWER when broke; THE VAT at your place (4 OF 15 open). The camera walk for a boss's person or thing moved to
