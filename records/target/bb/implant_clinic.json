@@ -4,36 +4,58 @@
  "carried_at": {
   "value": {
    "camp": [],
-   "town": ["pacemaker", "cochlear", "powered_arm", "powered_knee"],
-   "fortress": ["pacemaker", "cochlear", "powered_arm", "powered_knee", "camera_eye"]
+   "town": [
+    "pacemaker",
+    "cochlear",
+    "powered_arm",
+    "powered_knee"
+   ],
+   "fortress": [
+    "pacemaker",
+    "cochlear",
+    "powered_arm",
+    "powered_knee",
+    "camera_eye"
+   ]
   },
   "source": "VAMILY.md rule 524(f) (Paolo 12/6: the clinic of the better towns, 'rule 503's mix decides which clinics carry them; a small town's clinic does not') and 524(a) as amended (the richest towns from day one); rule 503(e) (Battle Brothers' own settlement scripts: size opens buildings, the big places carry what the small do not); records/BOHEMIA_BATTLE_BROTHERS_THE_TOWN_MIX_12_1_26.md",
   "why": "the town's size is engine/bohemia_towns.js tiers (the strongest third fortresses, the weakest third camps): a camp's clinic heals and sells no part; a town's doctor has the four that come off a hospital shelf; only a fortress has the camera eye, the top of the band, so the dearest thing in the game is a reason to travel to the big houses' towns. A town the mix gave no clinic has none at all"
  },
  "delivery": {
-  "value": { "of_each": 1 },
+  "value": {
+   "of_each": 1
+  },
   "source": "VAMILY.md rule 524(a) (a delivery every few days) and rule 504(a) (THE ROUND OF THE TOWNS: the shops' clock refills the shelves, engine/bohemia_stall_prices.js shopClock, ECONOMY SIX)",
   "why": "one of each on the shelf; a part fitted is gone from that clinic until the shops' clock brings the next stock, as every shelf in the game, so a second man waits or travels"
  },
  "fitting_wounds": {
   "value": {
-   "powered_knee": ["bruised_leg"],
-   "powered_arm": ["injured_shoulder"],
-   "cochlear": ["infected_wound", "ripped_ear"],
-   "camera_eye": ["infected_wound", "grazed_eye_socket"],
-   "pacemaker": ["infected_wound"]
+   "powered_knee": [
+    "bruised_leg"
+   ],
+   "powered_arm": [
+    "injured_shoulder"
+   ],
+   "cochlear": [
+    "infected_wound",
+    "ripped_ear"
+   ],
+   "camera_eye": [
+    "infected_wound",
+    "grazed_eye_socket"
+   ],
+   "pacemaker": [
+    "infected_wound"
+   ]
   },
   "source": "VAMILY.md rule 524(g) (Paolo 12/6: 'a 15-day debuff, some calm shit, we have a bunch of debuffs you can be inspired by'; the coordinator: 'a fever, a stiff arm, a weak leg... the injury table's own rows, no new kind'); records/target/bb/injuries.json (Battle Brothers' temporary injuries); implants.json risk rows (a socket limb that never fits, an infection, a serious complication of the eye)",
   "why": "what goes wrong is what really goes wrong with that part, the mildest row of the table that says it: a socket knee rubs the leg raw (Bruised Leg), a socket arm drags the shoulder (Injured Shoulder), a cut behind the ear or in the eye or under the collarbone can take an infection (Infected Wound) or go wrong at the part itself (Ripped Ear, Grazed Eye Socket). Each is a row the fight already reads; rolled one of the part's list"
  },
  "words": {
   "value": {
-   "head": "FROM BEFORE: PARTS I CAN PUT IN A MAN",
+   "head": "THE DOCTOR'S SHELF: SEALED PARTS FROM BEFORE",
    "head_none": "NO PARTS HERE. A PLACE THIS SIZE NEVER GETS THEM",
-   "idle": "Nobody is hurt, gracias a Dios. But look what came in from before. I can put any of it in any of your men, if you can pay.",
-   "pick": "{part}. {price}. {what} {wakes} One fitting in ten goes bad on my table: {days} days sore, never worse, and the part stays in. Who gets it?",
-   "wakes_now": "It works the day it goes in.",
-   "wakes_after": "Give it {days} days to settle in.",
+   "idle": "Nobody is hurt, gracias a Dios. Pick a part, then who gets it.",
    "man": "{part} in {man}, {price}. Tap again and I start.",
    "has": "{man} already carries one. One is all anybody needs.",
    "has_short": "HAS ONE",
@@ -42,10 +64,51 @@
    "bad": "It is in, and it works. But it went in rough on {man}: {wound}, {days} days before it stops biting. Come back and I halve it.",
    "bad_kept": "It is in, and it works. It went in rough, but the wound {man} already carries is the worse one.",
    "sold": "SOLD. {when}",
-   "in_stock": "{price}",
-   "pick_man": "WHO GETS IT"
+   "wakes_now": "It works the day it goes in.",
+   "wakes_after": "{days} days before it works.",
+   "hint": "Tap a part to see what it does in a fight, what it costs to live with, and the surgery's risk.",
+   "have": "You have {have}.",
+   "short_by": "You are {short} short.",
+   "fight_label": "IN A FIGHT",
+   "live_label": "TO LIVE WITH",
+   "surgery_label": "THE SURGERY",
+   "surgery": "{odds} goes wrong: {days} days of {wounds}. Never death. The part stays in, and I can halve the days.",
+   "or": " or ",
+   "sold_short": "SOLD"
   },
   "source": "MECHANISM-MINE / CONTENTS-PAOLO'S, AMENDED 8/11 FOR WORDS (laws/BOHEMIA_ADDENDUM_ALWAYS_MAKE_AN_ATTEMPT_8_11_26.md): every player-facing line ships as a real attempt tagged draft:true; WORDS owns the voice (rule 524(e): the doctor's lines)",
-  "why": "the doctor says the whole trade before he pays (rule 241(a)'s way): the part, the price, what it does, when it wakes, the one-in-ten and what it costs; YOU never speaks Spanglish, the doctor may"
+  "why": "the doctor says the whole trade before he pays (rule 241(a)'s way): the part, the price, what it does, when it wakes, the one-in-ten and what it costs; YOU never speaks Spanglish, the doctor may; CLINIC ONE 12/6 (rules 557(c), 552): the doctor says two short lines and the card says the rest, in whole sentences"
+ },
+ "shelf": {
+  "value": {
+   "pacemaker": {
+    "short": "PACEMAKER",
+    "fight": "Struck down, he skips the death roll where he falls (it is {death_in}). Win the fight and he lives. Lose it, and he rolls then.",
+    "live": "Nothing to carry or charge: its own battery lasts 10 to 15 years."
+   },
+   "cochlear": {
+    "short": "EAR IMPLANT",
+    "fight": "He fights with the sound off. Their war cry makes every man within {shout_tiles} tiles check his nerve, but never him, and no COME AT ME pulls him off his tile.",
+    "live": "Your own ON ME and COME AT ME cannot reach him either."
+   },
+   "powered_arm": {
+    "short": "POWERED ARM",
+    "fight": "A burst keeps its aim: every round hits as well as the first (a burst loses {recoil} to hit each round). A whip's disarm ({disarm_pct}% a lash) never takes his weapon.",
+    "live": "The hand opens slowly: swapping weapons costs him {swap_ap} AP more."
+   },
+   "powered_knee": {
+    "short": "POWERED KNEE",
+    "fight": "Heavy armour costs him no walking (it takes {heavy_ap} AP off a walk, the heaviest {heaviest_ap}). A charge or a trample never knocks him down: he keeps his turn.",
+    "live": "Nothing to give up but the wait."
+   },
+   "camera_eye": {
+    "short": "CAMERA EYE",
+    "fight": "At night, when one of their guns fires where he can see it, the shooter stays shown to your whole crew for {shown_rounds} more round. Bows and bottles make no flash.",
+    "live": "It only helps at night, and only against guns. It sees flashes and edges, never faces."
+   }
+  },
+  "source": "VAMILY rule 557(c) (Paolo 12/6: 'It doesn't describe to me what happens in that implant'); what each part does is PERKS 5's (implant_perks.json, the fight's IMP(u, id)) and its numbers are ours.json's (struck_down_death_chance, armory_fire.burst.recoil_per_round, whip.disarm_pct, perk_steady_grip.swap_extra_ap, armour_weight classes, perk_sees_the_flash.shown_rounds, perk_the_name_they_whisper.range_tiles), filled by engine/bohemia_implant_clinic.js numbers(), never typed here; the wake days are implant_perks.json's; the surgery's wounds are this file's fitting_wounds read through the injury table; records/BOHEMIA_CLINIC_ONE_AN_IMPLANT_IS_AN_ENDGAME_PRICE_12_6_26.md s6",
+  "why": "the doctor's shelf: before he picks a part, its card says what changes in a fight with the game's numbers, what it costs him to live with (the wait, what he gives up), the surgery's risk and the price; correct whole English (rule 552); short is the shelf cell's name, two lines at most at the 11 px floor",
+  "draft": true
  }
 }

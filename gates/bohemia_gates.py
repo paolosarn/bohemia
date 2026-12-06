@@ -11319,6 +11319,16 @@ GATES = [
      "off the glass): G1 300+ level-ups from every door, G2 shown = rolled, G3 none outside its shown column, G4 the door's stars kept to the crew "
      "screen and through a reload, no level lost, G5 every man three starred stats, G6 the means rise in play, G7 nothing threw. PLANT (--plant): "
      "the road's old empty stars, a level-up ignoring the stars, a level-up showing none, a road man with no body: each a G leg red. About 1 min", False),
+    ('AN IMPLANT IS AN ENDGAME PRICE', ['node', 'gates/an_implant_is_an_endgame_price_gate.js'],
+     "CLINIC ONE gate 12/6, VAMILY rule 557(d) (Paolo 12/6: 'getting a successful surgery done is gonna be like some end game cost, like "
+     "thousands of batteries most likely... the menu sucks. It doesn't describe to me what happens in that implant'): P1 no part under "
+     "implants.json floor (3,000, the research: a pacemaker in a collapsed economy is about three years of a skilled man's pay); P2 the ladder "
+     "rises with the real working days and the camera eye is the dearest price the battery table knows; P3 the one table carries the prices "
+     "and the floor; P4 every part's card (engine/bohemia_implant_clinic.js card) has a fight line with a number, a live line and the "
+     "surgery's 1 in 10 and 15 days; on the town screen at 390 x 844 and 1366 x 768: M1 the doctor's shelf, five boxes with a picture and a "
+     "price; M2 one tap on each fills its card (IN A FIGHT, TO LIVE WITH, THE SURGERY, the price) and the shelf never moves; M3 nothing covers "
+     "a box or the card, the sheet never scrolls; M4 at his day 12 (564) no man is offered and the card says how short, with money the men "
+     "are plates with no price; M5 no page errors. PLANT (--plant): the pacemaker at 160, the ear's fight line gone. About 1 min", False),
     ('FOLLOWERS ARE EARNED', ['node', 'gates/followers_are_earned_gate.js'],
      "STAFF 3 gate 11/30, STAFF 4 11/30, VAMILY rule 499 (his note 3: \"for people to join your retinue, you have to do certain things to unlock "
      "that type of retinue slot\"; 499(h): \"always think about how battle brothers did it and then we add to it\"): E1 every follower carries Battle "

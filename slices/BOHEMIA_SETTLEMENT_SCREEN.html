@@ -2005,7 +2005,7 @@ var TOWN_YARD = { S: function(){ return S; }, speak: function(k, l){ return spea
   load: function(){ if(HIRE.roster || HIRE.rosterFailed) return true; S.cardAgain = {k:'train', id:null, fn:function(){ openB('train'); }}; hireLoad(); return false; } };   /* the company is read with the hall's own loader; the yard opens again when it is in */
 try{ if(window.BohemiaTownYard) BohemiaTownYard.attach(TOWN_YARD); }catch(e){}
 /* PERKS 6 12/6 (rule 524(f)): THE DOCTOR FITS THE PART lives in engine/bohemia_implant_clinic.js; what it borrows of this screen */
-var IMPLANT_CLINIC = { S: function(){ return S; }, act: function(a, b, f, o){ return act(a, b, f, o); }, crew: function(){ return shopCrew(); },
+var IMPLANT_CLINIC = { S: function(){ return S; }, act: function(a, b, f, o){ return act(a, b, f, o); }, tile: function(it, f, sub, money){ return iconTile(it, f, sub, money); }, crew: function(){ return shopCrew(); },   /* CLINIC ONE 12/6 (rule 557(c)): the doctor's shelf is the shops' own cell */
   bats: function(){ return bats(); }, money: function(n){ return moneyWord(n); }, day: function(){ return buildDay(); }, period: function(){ return restockPeriod(); },
   clockWords: function(){ return shopClockWords(); }, pay: function(n, why){ P.debit(S.purse, 'electricity', n, why, S.place.name, S.day); }, post: function(t, d){ post(t, d); },
   sfx: function(k){ sfx(k, view.night ? NIGHT_TRIM : null); }, shelf: function(){ shelf(); }, openB: function(k, l){ openB(k, l); },

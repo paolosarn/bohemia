@@ -15,8 +15,8 @@
         over 4000 seeded fittings one in ten goes wrong (0.07 to 0.13); a bad one is a 15-day wound of the part's own rows on the man,
         the clinic halves it (15 to 7.5), it goes to the fight (handOver's fresh), nobody dies, the part stays; YOU too; a longer wound
         he already carries stays
-     D4 THE PRICES ARE THE TABLE'S: the shelf's five are implants.json's 160, 700, 1200, 1500 and 4000, and the battery table carries
-        implants.json's prices
+     D4 THE PRICES ARE THE TABLE'S: the shelf's five are implants.json's own prices, cheapest first (CLINIC ONE 12/6, rule 557: 3000
+        to 17500; this leg read them typed until then), and the battery table carries implants.json's prices
      ON THE PAGE (the town screen alone, a phone upright 390 x 844)
      A1 a fortress's clinic opens on a real finger: five parts at the table's prices, cheapest first, the doctor says the idle line
      A2 one tap on the camera eye: the doctor says the price, one in ten and 15 days; the company is listed, YOU among them
@@ -98,7 +98,7 @@ async function engine() {
   const op = CO.operated('LALO2', false, 'bruised_leg', 15, 1, 'powered_knee');
   leg(op && op.kept === true && CO.get().men.LALO2.wound.mark === 'broken_knee', 'D3f a longer wound he already carries stays');
   /* D4 */
-  const want4 = { pacemaker: 160, cochlear: 700, powered_arm: 1200, powered_knee: 1500, camera_eye: 4000 }, shelf = IC.carried('fortress').map(r => r.id + ':' + r.price);
+  const want4 = {}; IM.implants.slice().sort((a, b) => a.price - b.price).forEach(r => { want4[r.id] = r.price; }); const shelf = IC.carried('fortress').map(r => r.id + ':' + r.price);
   const BT = J('records/target/bb/battery_table.json'), inTable = JSON.stringify(BT).indexOf('implants[id=camera_eye].price') >= 0;
   leg(shelf.join() === Object.keys(want4).map(k => k + ':' + want4[k]).join() && inTable, 'D4 the shelf is implants.json\'s prices, cheapest first, and the one battery table holds them', shelf.join(' '));
 }
@@ -127,28 +127,30 @@ async function page() {
     const IC = () => p.evaluate(() => window.__IMPLANT_CLINIC || null);
     const MOB = { tier: 'fortress', name: 'Mob', mixFor: 'Mob', mix: ['smith', 'armourer', 'bar', 'clinic'], shops: ['smith', 'armourer', 'bar', 'clinic'], posts: [] };
     /* A1 */
-    await open(MOB, 9000);
+    const PRICES = IM.implants.slice().sort((a, b) => a.price - b.price).map(r => r.id + ':' + r.price).join(' '), PRICE = {}; IM.implants.forEach(r => { PRICE[r.id] = r.price; });
+    await open(MOB, 40000);
     const k1 = await finger('clinic'), s1 = await say(), c1 = await IC();
     const prices = c1 ? c1.parts.map(x => x.id + ':' + x.price).join(' ') : '';
-    leg(k1 === 'clinic' && c1 && c1.parts.length === 5 && prices === 'pacemaker:160 cochlear:700 powered_arm:1200 powered_knee:1500 camera_eye:4000' && c1.parts.every(x => x.stock) && /came in from before/i.test(s1) && !/come back when/i.test(s1),
+    leg(k1 === 'clinic' && c1 && c1.parts.length === 5 && prices === PRICES && c1.parts.every(x => x.stock) && /pick a part/i.test(s1) && !/come back when/i.test(s1),
       'A1 a fortress\'s clinic on a real finger: ' + prices + '; the doctor: "' + s1.slice(0, 60) + '"');
     /* A2 */
-    await p.tap('#sbody button.act[data-part="camera_eye"]'); await p.waitForTimeout(900);
-    const s2 = await say(), c2 = await IC();
-    leg(c2 && c2.picked === 'camera_eye' && /4000|4,000/.test(s2) && /one fitting in ten/i.test(s2) && /15 days/.test(s2) && c2.men.length === 3 && c2.men.some(m => m.main),
-      'A2 one tap on the camera eye: "' + s2.slice(0, 110) + '...", ' + (c2 ? c2.men.map(m => m.name).join(', ') : '') + ' listed');
+    await p.tap('#sbody [data-part="camera_eye"]'); await p.waitForTimeout(900);
+    const s2 = await say(), c2 = await IC(), k2 = await p.evaluate(() => (document.getElementById('impcard') || {}).innerText || '');
+    /* CLINIC ONE 12/6 (rule 557(c)): the trade is on the part's card under the shelf now, the doctor says two short lines */
+    leg(c2 && c2.picked === 'camera_eye' && /^CAMERA EYE/.test(k2) && new RegExp(String(PRICE.camera_eye)).test(k2) && /1 in 10 goes wrong/i.test(k2) && /15 days/.test(k2) && c2.men.length === 3 && c2.men.some(m => m.main),
+      'A2 one tap on the camera eye: "' + s2.slice(0, 60) + '", its card "' + k2.replace(/\s+/g, ' ').slice(0, 110) + '...", ' + (c2 ? c2.men.map(m => m.name).join(', ') : '') + ' listed');
     if (SHOT) await p.screenshot({ path: SHOT + '_pick.png' });
     /* A3 */
     const man = '#sbody button.act[data-fit="DESI"]', before = await p.evaluate(() => BohemiaSettlement._bats());
     await p.tap(man); await p.waitForTimeout(400); const s3a = await say();
     await p.tap(man); await p.waitForTimeout(900); const s3b = await say(), after = await p.evaluate(() => BohemiaSettlement._bats());
-    const st3 = await p.evaluate(() => ({ book: JSON.parse(localStorage.getItem('bohemia.implants.v1') || '{}'), last: window.__IMPLANT_CLINIC.last, eye: (document.querySelector('#sbody button.act[data-part="camera_eye"]') || {}).dataset }));
-    leg(/desi/i.test(s3a) && /tap again/i.test(s3a) && before - after === 4000 && st3.book.DESI && st3.book.DESI[0].id === 'camera_eye' && st3.eye && st3.eye.stock === '0',
+    const st3 = await p.evaluate(() => ({ book: JSON.parse(localStorage.getItem('bohemia.implants.v1') || '{}'), last: window.__IMPLANT_CLINIC.last, eye: (document.querySelector('#sbody [data-part="camera_eye"]') || {}).dataset }));
+    leg(/desi/i.test(s3a) && /tap again/i.test(s3a) && before - after === PRICE.camera_eye && st3.book.DESI && st3.book.DESI[0].id === 'camera_eye' && st3.eye && st3.eye.stock === '0',
       'A3 one tap: "' + s3a + '"; two taps: ' + before + ' -> ' + after + ', DESI\'s book ' + JSON.stringify(st3.book.DESI) + ', the eye ' + (st3.eye && st3.eye.stock === '0' ? 'SOLD' : 'still on the shelf') + '; "' + s3b.slice(0, 80) + '"');
     if (SHOT) await p.screenshot({ path: SHOT + '_done.png' });
     /* A4: the odds planted at 1 */
     await p.evaluate(() => { BohemiaImplantClinic.data.ours = { implant_fitting: { value: { goes_wrong: 1, debuff_days: 15 } } }; });
-    await p.tap('#sbody button.act[data-part="powered_arm"]'); await p.waitForTimeout(700);
+    await p.tap('#sbody [data-part="powered_arm"]'); await p.waitForTimeout(700);
     const arm = '#sbody button.act[data-fit="RAUL"]'; await p.tap(arm); await p.waitForTimeout(300); await p.tap(arm); await p.waitForTimeout(1000);
     const s4 = await say(), card = await p.evaluate(() => { const c = document.querySelector('#sbody [data-man="RAUL"][data-clinic="card"]'), t = document.querySelector('#sbody button[data-treat="RAUL"]'); return { card: !!c, treat: t ? t.textContent : null }; });
     if (SHOT) { await p.evaluate(() => { document.getElementById('sheet').scrollTop = 0; }); await p.waitForTimeout(200); await p.screenshot({ path: SHOT + '_bad.png', fullPage: false }); }
@@ -159,8 +161,8 @@ async function page() {
     leg(/injured shoulder/i.test(s4) && /went in rough/i.test(s4) && /15 days/.test(s4) && card.card && /15 days to 8/i.test(card.treat || '') && w4 && w4.left === 7.5 && w4.treated && b4 > a4,
       'A4 a bad fitting (odds planted at 1): "' + s4.slice(0, 90) + '..."; the clinic\'s card at once, "' + (card.treat || 'no treat') + '"; paid ' + (b4 - a4) + ', ' + JSON.stringify(w4));
     /* A5 */
-    await open({ tier: 'town', name: 'Church', mixFor: 'Church', mix: ['bar', 'clinic'], shops: ['bar', 'clinic'], posts: [] }, 3000);
-    await finger('clinic'); await p.tap('#sbody button.act[data-part="powered_arm"]'); await p.waitForTimeout(800);
+    await open({ tier: 'town', name: 'Church', mixFor: 'Church', mix: ['bar', 'clinic'], shops: ['bar', 'clinic'], posts: [] }, 30000);
+    await finger('clinic'); await p.tap('#sbody [data-part="powered_arm"]'); await p.waitForTimeout(800);
     const c5 = await IC(), raul = c5 && c5.men.filter(m => m.name === 'RAUL')[0], rb = await p.evaluate(() => { const e = document.querySelector('#sbody button.act[data-fit="RAUL"]'); return e ? { off: e.disabled, t: e.textContent } : null; });
     await open({ tier: 'camp', name: 'Reds', mixFor: 'Reds', mix: ['clinic'], shops: ['clinic'], posts: [] }, 3000);
     const k5 = await finger('clinic'), n5 = await p.evaluate(() => document.querySelectorAll('#sbody [data-part]').length);

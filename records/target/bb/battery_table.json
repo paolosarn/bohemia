@@ -107,9 +107,9 @@
    "say": "the big standing buys (a man who joins the camp) are a car battery or two"
   },
   "an_implant": {
-   "min": 100,
-   "max": 8000,
-   "say": "an implant off the black market (rule 486): a salvaged pacemaker 160 (under a car battery), a cochlear implant 700, a powered arm 1,200, a microprocessor knee 1,500, a camera eye 4,000 (16 car batteries): a real device's price in median working days at four AA a skilled day; among the dearest things in the game"
+   "min": 2700,
+   "max": 20000,
+   "say": "an implant and its surgery at the clinic of a better town (rules 524, 557): a salvaged pacemaker 3,000, a cochlear implant 6,000, a powered arm 7,500, a microprocessor knee 9,000, a camera eye 17,500 (70 car batteries, seven of the best jobs): the floor is a pacemaker in a collapsed economy, about three years of a skilled man's pay (its range 2,700 to 3,300; no part sold under 3,000, implants.json floor) (CLINIC ONE 12/6, records/BOHEMIA_CLINIC_ONE_AN_IMPLANT_IS_AN_ENDGAME_PRICE_12_6_26.md); the dearest things in the game, an endgame buy"
   },
   "a_cart": {
    "min": 50,
@@ -641,11 +641,12 @@
    "file": "records/target/bb/implants.json",
    "paths": [
     "implants[*].price",
-    "implants[*].price_range[*]"
+    "implants[*].price_range[*]",
+    "floor.value"
    ],
-   "what": "an implant, sold and fitted by the clinic's doctor in the better towns (rule 524(f), PERKS SIX's implant_clinic.json carried_at: a fortress all five from day one, a town four, a camp none) at the part's own price in every clinic: real tech only, priced in real working days",
+   "what": "an implant and its surgery, sold and fitted by the clinic's doctor in the better towns (rule 524(f), PERKS SIX's implant_clinic.json carried_at: a fortress all five from day one, a town four, a camp none) at the part's own price in every clinic: real tech only, an endgame price on the floor (rule 557: a pacemaker in a collapsed economy, about three years of a skilled man's pay)",
    "band": "an_implant",
-   "owner": "ECONOMY THREE",
+   "owner": "CLINIC ONE (rule 557; ECONOMY's one table)",
    "note": "what it does is COMBAT FIVE's, how it looks CHARACTER 2's"
   },
   {
@@ -3034,21 +3035,22 @@
    "crowns_per_battery": 10
   },
   "records/target/bb/implants.json": {
-   "implants[id=powered_arm].price": 1200,
-   "implants[id=powered_arm].price_range[0]": 400,
-   "implants[id=powered_arm].price_range[1]": 1600,
-   "implants[id=powered_knee].price": 1500,
-   "implants[id=powered_knee].price_range[0]": 800,
-   "implants[id=powered_knee].price_range[1]": 2000,
-   "implants[id=cochlear].price": 700,
-   "implants[id=cochlear].price_range[0]": 500,
-   "implants[id=cochlear].price_range[1]": 900,
-   "implants[id=camera_eye].price": 4000,
-   "implants[id=camera_eye].price_range[0]": 2500,
-   "implants[id=camera_eye].price_range[1]": 8000,
-   "implants[id=pacemaker].price": 160,
-   "implants[id=pacemaker].price_range[0]": 140,
-   "implants[id=pacemaker].price_range[1]": 180,
+   "floor.value": 3000,
+   "implants[id=powered_arm].price": 7500,
+   "implants[id=powered_arm].price_range[0]": 6800,
+   "implants[id=powered_arm].price_range[1]": 8200,
+   "implants[id=powered_knee].price": 9000,
+   "implants[id=powered_knee].price_range[0]": 8100,
+   "implants[id=powered_knee].price_range[1]": 9900,
+   "implants[id=cochlear].price": 6000,
+   "implants[id=cochlear].price_range[0]": 5400,
+   "implants[id=cochlear].price_range[1]": 6600,
+   "implants[id=camera_eye].price": 17500,
+   "implants[id=camera_eye].price_range[0]": 15800,
+   "implants[id=camera_eye].price_range[1]": 19200,
+   "implants[id=pacemaker].price": 3000,
+   "implants[id=pacemaker].price_range[0]": 2700,
+   "implants[id=pacemaker].price_range[1]": 3300,
    "finder_share.value": 0.1
   },
   "records/target/bb/retinue.json": {
@@ -3148,9 +3150,9 @@
    "paid": "1 TOOL PACK, 2 AA"
   },
   "the_top_implant": {
-   "is": 4000,
+   "is": 17500,
    "how": "rule 524: the camera eye, at any fortress's clinic from day one (PERKS SIX's implant_clinic.json), the part's own price; 10 fittings in 100 go wrong (ours.json implant_fitting, TUNING's): 15 days of an injury, never death",
-   "paid": "16 CAR BATTERIES"
+   "paid": "70 CAR BATTERIES"
   },
   "a_trade_good_at_the_top_of_its_swing": {
    "is": 238,
@@ -3244,7 +3246,7 @@
   }
  },
  "count": {
-  "rows": 849,
+  "rows": 850,
   "files": 25,
   "copies": 160,
   "prose": 21
