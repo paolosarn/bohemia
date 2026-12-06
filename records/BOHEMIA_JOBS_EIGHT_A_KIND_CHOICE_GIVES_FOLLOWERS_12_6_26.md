@@ -136,3 +136,17 @@ half of a job); a road mood never reaches the job's settle (no -25 for carrying 
   alpha-side; P4 with demo-up), and the suite runs it as four entries, each a walk of five jobs played to the pay.
 - On the demo upright, the five kinds now each play to the pay: root out (Remnants) +100, break the ring +100, get it +60,
   restore +70, find a person +30.
+- THE WHOLE GATE, ALL FOUR SURFACES (1,189 s): N1 to N6 green; 18 of 20 jobs played to the pay. The two misses are both
+  sideways and both the walk's: the demo's clerk 'Take it made no job' after four jobs on day 19 (alone, sideways, it
+  took and paid on day 4; the map's target placement probed fine on days 4, 7 and 19); the alpha's finger found no
+  'Take it' it could reach on the break-the-ring card (the card stands and the button is drawn).
+- P3 RE-AIMED (stale since JOBS 2 11/26, __THE_CARD_READS_CLEAN__): it counted 'N fights' (the card no longer says it)
+  and its number reader wanted no space after 'with', so it read 0 fights said and no number on any card and called
+  every job a lie. It reads the stop lines now (a sure fight is a stop with a count, a maybe one that 'can come to' a
+  fight; planted 2 said and 5 met is caught). What it finds is ONE REAL LIE, on both surfaces: the find-a-person card
+  says 'The ones holding them: 1 lion' and the fight is 5 coyotes (jb-find-clerk at Reds). That is rule 554's ('what
+  you are told is what you fight', BESTIARY ELEVEN this round) and JOBS' card; ROUTED, not loosened.
+- THE SUITE: THE NEW KINDS walks the demo upright with the planted check, 283 s through the runner (was killed at 600 s
+  every run); the other three surfaces by hand (demo-side, alpha-up, alpha-side). It stays QUARANTINED with the true
+  reason (the lie, and the find-a-person step's flake: 1 run in 3 the clerk's card not up in 15 s); THE RED DEBT ONLY
+  SHRINKS 4/0 (one line replaced by one line: splitting it into four entries would have grown the debt by three).

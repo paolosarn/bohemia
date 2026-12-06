@@ -137,7 +137,20 @@ function walk(args, tag) {
   cp.execFileSync('node', [path.join(ROOT, 'tools/bohemia_jobs_the_new_kinds_on_the_phone.js'), '--out', path.relative(ROOT, out), '--tag', tag].concat(args), { stdio: ['ignore', 'inherit', 'inherit'], timeout: 5400000 });
   return JSON.parse(fs.readFileSync(path.join(out, 'new_kinds_' + tag + '.json'), 'utf8'));
 }
-const nums = s => (String(s || '').match(/(?:a fight with|come to a fight with|: )(\d+) /g) || []).map(x => +x.match(/(\d+) $/)[1]);
+const nums = s => (String(s || '').match(/(?:a fight with |: )(\d+) /g) || []).map(x => +x.match(/(\d+) $/)[1]);   /* JOBS 8: the space before the count ('a fight with 2 men'); it read no number of any card */
+/* P3, RE-AIMED 12/6 BY JOBS 8: the card says each stop on its own line since JOBS 2 11/26 (__THE_CARD_READS_CLEAN__: 'a fight with 2 men',
+   'The ones holding them: 1 lion', 'it can come to a fight with 3'), and never 'N fights' any more, so the old count read 0 fights said and
+   called every job a lie. A sure fight is a stop line with a count on it; a maybe is one that 'can come to' a fight; the fights met lie
+   between the two, and every count the page met is a count the card said. */
+const MAYBE = /come to a fight with|if it comes to that|\bmaybe\b/;
+function cardLies(rows) {
+  return rows.filter(r => {
+    const L = (r.asksLines && r.asksLines.length) ? r.asksLines : [String(r.asks || '')];
+    const sure = L.filter(l => /a fight with \d+ |: \d+ /.test(l) && !MAYBE.test(l)).length, maybes = L.filter(l => MAYBE.test(l)).length;
+    const said = Math.max(sure, (String(r.asks).match(/(\d+) fights?\b/) || [0, 0])[1] | 0), met = r.fights.length;
+    const ns = nums(L.join(' \n ') + ' '), shown = r.fights.map(f => f.n);
+    return !(met >= said && met <= said + maybes) || !shown.every(n => ns.indexOf(n) >= 0); });
+}
 function judge(W, label, want) {
   const rows = [].concat(...W.walks.map(w => (w.rows || []).map(r => Object.assign({ shape: w.shape }, r)))), errs = [].concat(...W.walks.map(w => w.errs || []));
   const bad = rows.filter(r => r.err || !r.done || !(r.asksLines && r.asksLines.length >= 1 && r.asksLines.every(l => l.length > 3)) || /FOLLOWERS|CLOUT/.test(r.asks || '')   /* JOBS 2 11/26 (rule 482, 466(c)): the card says each stop on its own line and no number of followers */ || !(r.clout >= 100) ||
@@ -156,9 +169,7 @@ try {
     B = judge(walk(['--alpha'], 'gate_alpha'), 'P2 the alpha, upright and sideways: the same');
   }
   const all = A.rows.concat(B.rows).filter(r => !r.err && r.done);
-  const lies = all.filter(r => { const said = (String(r.asks).match(/(\d+) fights?\b/) || [0, 0])[1] | 0, met = r.fights.length, maybes = ((String(r.asks).match(/, (\d+) maybe\./) || [0, 0])[1] | 0) + ((String(r.asks).match(/, (\d+) if it comes to that/) || [0, 0])[1] | 0);
-    const ns = nums(r.asks), shown = r.fights.map(f => f.n);
-    return !(met >= said && met <= said + maybes) || !shown.every((n, i) => ns[i] == null || ns.indexOf(n) >= 0); });
+  const lies = cardLies(all);
   ok('P3 the card tells the truth: the fights it says are the fights met, each count on the card a count on the page', all.length >= (ONE ? 5 : 10) && !lies.length,
     all.length + ' jobs; ' + (lies.length ? 'LIES: ' + lies.map(r => r.id + ' said "' + r.asks + '" met ' + r.fights.map(f => f.n).join('/')).join(' || ') : 'none'));
   if (!ONE || ONE === 'demo-up') { const P = walk(['--shapes', 'phone_portrait', '--kinds', 'root-out', '--plant', 'noasks'], 'gate_plant');

@@ -2413,13 +2413,16 @@ GATES = [
      'each four or more offers from a person with a face, sized by one contract (job_contract.split, the legs\' shares, TUNING\'s '
      'section Y), every job\'s fight naming its foe; on the phone both ways each end screen says who they were, and with the '
      'names planted away the defence\'s does not (records/BOHEMIA_JOBS_MORE_CONTRACT_KINDS_THE_BATTLE_BROTHERS_WAY_11_10_26.md).', True),
-    ('THE NEW KINDS', ['node', 'gates/the_new_kinds_gate.js'],
+    ('THE NEW KINDS', ['node', 'gates/the_new_kinds_gate.js', 'demo-up'],
      'JOBS [the months of jobs], rules 425, 441: Battle Brothers\' Root Out, Break Siege, Obtain Item and Restore Location as job kinds '
      'of ours (legs rows), fifteen jobs from fifteen people of one town each, posted at that town and first; each paying batteries '
      'and CLOUT (a place put down +10, Battle Brothers\' renown table); the offer card says what the job asks (every stop, every '
      'fight, who and how many, the reader\'s own roll); on the phone, the demo and the alpha both ways, each kind found on its town\'s '
      'board, read, taken by Take it and played to the pay, the card\'s fights the fights met; the plants each caught '
-     '(records/BOHEMIA_JOBS_THE_NEW_KINDS_11_11_26.md).', True),
+     '(records/BOHEMIA_JOBS_THE_NEW_KINDS_11_11_26.md). JOBS 8 12/6 (ask row 676): the suite walks the demo held upright with the planted '
+     'check, about 6 minutes inside the 600 s cap (all four surfaces took 1,189 s and were killed every run); the rest by hand: '
+     'node gates/the_new_kinds_gate.js demo-side | alpha-up | alpha-side, or no word for all of it. The walk\'s company has the 1,500 '
+     'root out and break the ring ask for (rule 506(a)).', True),
     ('THE NIGHT, THE TURN AND THE BID', ['node', 'gates/the_night_the_turn_and_the_bid_gate.js'],
      'JOBS 11/14, rules 447, 441, row 610: a board he has read stays what he read until its window ends (node: through the day turning, '
      'the news and a floor against everything; planted off it changes); three kinds as legs rows (a night watch, a job that turns '
