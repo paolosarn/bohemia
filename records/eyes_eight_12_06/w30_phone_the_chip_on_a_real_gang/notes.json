@@ -1,0 +1,66 @@
+{
+ "part": "doors",
+ "laptop": false,
+ "door": {
+  "title": 3.795,
+  "front": 22.926,
+  "firstTown": 47.288
+ },
+ "start": {
+  "town": "Anarchists",
+  "renown": {
+   "bar": 0,
+   "score": null,
+   "last": null
+  },
+  "crew": 0,
+  "mix": {
+   "place": "Anarchists",
+   "boxes": [
+    "stall",
+    "hall",
+    "board",
+    "bar",
+    "smith",
+    "lot",
+    "build",
+    "dogs"
+   ],
+   "boarded": [
+    "armourer",
+    "barber",
+    "clinic"
+   ]
+  }
+ },
+ "doors": [
+  {
+   "door": "band:patrol",
+   "fired": {
+    "party": "Anarchists:patrol:46,12",
+    "faction": "Anarchists",
+    "all": [
+     "Anarchists",
+     "Blues",
+     "Caravans",
+     "Cartel",
+     "Church",
+     "Colorful",
+     "Custom",
+     "Homeless",
+     "Mob",
+     "Network",
+     "Reds",
+     "Remnants",
+     "Trades",
+     "Volunteers"
+    ]
+   },
+   "meet": null,
+   "opener": null,
+   "road": "YOU ARE NEUTRAL WITH Anarchists ANARCHISTS PATROL walking the edge of Anarchists ground Anarchists patrol. Where you headed, and who are you working for? Keep your guns down on our road. Just passing. Any work? TO ANARCHISTS Attack them. A FIGHT · ANARCHISTS LIKE YOU LESS",
+   "shot": "04_the_door_band_patrol_the_card.png",
+   "board": "NO FIGHT"
+  }
+ ]
+}

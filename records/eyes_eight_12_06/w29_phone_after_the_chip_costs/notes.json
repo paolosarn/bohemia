@@ -1,0 +1,63 @@
+{
+ "part": "doors",
+ "laptop": false,
+ "door": {
+  "title": 3.519,
+  "front": 22.578,
+  "firstTown": 42.737
+ },
+ "start": {
+  "town": "Anarchists",
+  "renown": {
+   "bar": 0,
+   "score": null,
+   "last": null
+  },
+  "crew": 0,
+  "mix": {
+   "place": "Anarchists",
+   "boxes": [
+    "stall",
+    "hall",
+    "board",
+    "bar",
+    "smith",
+    "lot",
+    "build",
+    "dogs"
+   ],
+   "boarded": [
+    "armourer",
+    "barber",
+    "clinic"
+   ]
+  }
+ },
+ "doors": [
+  {
+   "door": "band:patrol",
+   "fired": {
+    "party": "Custom:patrol:62,62",
+    "faction": "Custom",
+    "sized": 3
+   },
+   "meet": null,
+   "opener": null,
+   "road": "YOU ARE NEUTRAL WITH Custom CUSTOM PATROL walking the edge of Custom ground Custom patrol. Where you headed, and who are you working for? Keep your guns down on our road. Just passing. Any work? TO CUSTOM Attack them. A FIGHT · NETWORK LIKES YOU LESS",
+   "shot": "04_the_door_band_patrol_the_card.png",
+   "board": {
+    "them": [
+     "brigand_thug",
+     "brigand_thug",
+     "brigand_thug"
+    ],
+    "beasts": 0,
+    "people": 3,
+    "why": null
+   },
+   "bellShot": "05_the_door_band_patrol_the_bell.png",
+   "over": "won",
+   "whyAfter": null
+  }
+ ]
+}

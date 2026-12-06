@@ -433,7 +433,11 @@ const HAS = (p) => PART.split(',').indexOf(p) >= 0;
       note.doors = [];
       for (const dd of (process.env.EYES_DOORS || 'band:crew,band:patrol,band:caravan,card:toll_crew,card:scavenger_shakedown,hunt:bounty_squad').split(',')) {
         const [how, what] = dd.split(':');
-        const fired = await C().evaluate(K.FIRE_DOOR, [how, what]).catch(e => 'THREW ' + e);
+        const fired = process.env.EYES_DOORFACTION && how === 'band'
+          ? await C().evaluate(([what, F]) => { try { try { contactClear(); } catch (e) {} const ps = (partiesAll() || []).filter(p => p && p.at && p.agenda === what);
+              const L = ps.map(p => (p.from && p.from.faction) || '?'); const p = ps.filter(q => q.from && q.from.faction === F)[0]; if (!p) return 'no ' + F + ' ' + what + ' (' + L.join(',') + ')';
+              city.x = p.at.x | 0; city.y = p.at.y | 0; PARTY_CHASE = p.id; mapContact(); return { party: p.id, faction: F, all: L }; } catch (e) { return 'THREW ' + e; } }, [what, process.env.EYES_DOORFACTION]).catch(e => 'THREW ' + e)
+          : await C().evaluate(K.FIRE_DOOR, [how, what]).catch(e => 'THREW ' + e);
         const meet = await until(async () => C().evaluate(() => { const m = document.getElementById('meetcard'); if (!m) return null; const r = m.getBoundingClientRect(); return r.width > 4 && r.height > 4 ? m.innerText.replace(/\s+/g, ' ').slice(0, 700) : null; }).catch(() => null), 15000);
         const op = await C().evaluate(() => { try { const L = window.BohemiaFightOpener && BohemiaFightOpener.last; return L ? JSON.parse(JSON.stringify({ line: L.line, speaker: L.speaker && (L.speaker.name || L.speaker), them: L.them && (L.them.length || L.them), who: L.who || null })) : null; } catch (e) { return 'THREW ' + e; } }).catch(() => null);
         const rc = await rcRead();
