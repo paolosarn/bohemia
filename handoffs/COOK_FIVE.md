@@ -1,5 +1,22 @@
 # COOK FIVE (one file per lane, written only by COOK FIVE, and from 11/20 by COOK SIX, which carries its list; newest block on top)
 
+COOK FIVE (cook-nine-01gkdyuw): 12/6 LATEST -- COOK NINE, carrying COOK FIVE's list after COOK EIGHT -- BUILD 12/6a - THE JOBS OFFICE FINISHED (12/5y f4dd2acb8 the fuel depot, the granary, the hangar;
+12/5x 36936fb88; 12/5v 18f0412fc), NOT YET SEEN (rules 480(b)(c), 482, 495, 512; COOK EIGHT's NEXT (3): seven of seventeen).
+THE JOBS OFFICE (slices/fight_ground/jobsoffice/, 349 KB; tools/bohemia_cook9_the_jobs_office_finished_12_6_26.py ON the hangar's): city hall's counter glass, files
+and planters CALLED (CH.glass/files/planters) with its own placards, counter, chairs, kiosks (the last ticket still in a slot), bedrolls of the line that never went
+home, job boards torn to their pins, carrels (one screen still lit), printers, tables, vending, bins; the floor's 2020 stickers; the ceiling the campus's drop ceiling
+(tools/bohemia_cook9_the_campus_finished_12_5_26.py ceil_campus now takes 'extra', the bay's hanging thing: the campus's projector by default, unchanged) with dead NOW
+SERVING signs. 0 stand-ins both ways; cover 9.0% to 33.5% (the first kiosks 7.6% and printers 8.2%, rebuilt). Frames: level with the stand-ins in all four phases (3 paired runs; the opening better). VOTE cook9-the-jobs-office-12-6.
+GATES: INSIDES WEAR FINISHED ART 231/0; BIG INSIDES jobs office 22/0; PAGES 31/0 (800 MB of 900), DEMO BUILD 25/0, DEMO CURRENT 16/0, THE WEIGHT 9/0,
+HANDOFF 10/0.
+Record: records/BOHEMIA_COOK_NINE_THE_FORTS_YARDS_AND_THE_INSIDES_12_5_26.md (its section 3).
+*** NEXT ON THIS LANE (480(b)): the rest of COOK SEVEN's list: justice center, mini grand prix, the museum, radio, rail shops, the animal shelter, speedway, storage,
+TV station, water plant (the chain: a tool ON the last one's (the jobs office's), render with RUN FIVE's settings under the shared lock, cut, measure cover >= 9% per
+piece, the ceiling's C3 and the weight BEFORE the sheet; a big piece asks calm_shadow; a piece that faces a way in a layout the data mirrors gets its '_m'; what an
+earlier kit drew is called, not copied); then ARMORY 3's new guns. The 12/5y block below carries the rest (the forts' yards, the frame walk, the mirrors, calm_shadow).
+[bb Battle Brothers' town screen: every building's trade reads at a glance; here the trade is waiting]
+[analog horror: the last ticket still in the kiosk's slot, its number never called; the stickers still telling a line where to stand]
+
 COOK FIVE (cook-nine-01gkdyuw): 12/5 LATEST -- COOK NINE, carrying COOK FIVE's list after COOK EIGHT -- BUILD 12/5y - THE FUEL DEPOT, THE GRANARY AND THE HANGAR FINISHED (12/5x 36936fb88 the Cartel's yard and three insides; 12/5v
 18f0412fc the Mob and the Network), NOT YET SEEN (rules 480(b)(c), 482, 495, 499(h), 503, 510(g), 512; COOK EIGHT's NEXT (1) and (2): DONE; (3): six of seventeen).
 (1) THE FORTS' YARDS: measured why no yard fit upright (the only free ground is the strip x 410..614 px between the phone's corners, and in it stood the Cartel's wall middle,

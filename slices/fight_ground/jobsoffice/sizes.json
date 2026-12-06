@@ -1,0 +1,189 @@
+{
+ "glass": {
+  "w": 516,
+  "h": 176,
+  "foot": [
+   258.3,
+   174
+  ],
+  "piece": "glass",
+  "src": "jobsoffice/jo_glass.webp",
+  "facing": "S"
+ },
+ "chairs": {
+  "w": 515,
+  "h": 81,
+  "foot": [
+   258.0,
+   76
+  ],
+  "piece": "chairs",
+  "src": "jobsoffice/jo_chairs.webp",
+  "facing": "S"
+ },
+ "counter": {
+  "w": 515,
+  "h": 183,
+  "foot": [
+   257.8,
+   160
+  ],
+  "piece": "counter",
+  "src": "jobsoffice/jo_counter.webp",
+  "facing": "S"
+ },
+ "desks": {
+  "w": 283,
+  "h": 163,
+  "foot": [
+   141.7,
+   146
+  ],
+  "piece": "desks",
+  "src": "jobsoffice/jo_desks.webp",
+  "facing": "S"
+ },
+ "files": {
+  "w": 266,
+  "h": 174,
+  "foot": [
+   155.3,
+   147
+  ],
+  "piece": "files",
+  "src": "jobsoffice/jo_files.webp",
+  "facing": "S"
+ },
+ "barriers": {
+  "w": 356,
+  "h": 141,
+  "foot": [
+   185.2,
+   126
+  ],
+  "piece": "barriers",
+  "src": "jobsoffice/jo_barriers.webp",
+  "facing": "S"
+ },
+ "kiosk": {
+  "w": 236,
+  "h": 189,
+  "foot": [
+   120.2,
+   168
+  ],
+  "piece": "kiosk",
+  "src": "jobsoffice/jo_kiosk.webp",
+  "facing": "S"
+ },
+ "bedrolls": {
+  "w": 403,
+  "h": 105,
+  "foot": [
+   215.0,
+   96
+  ],
+  "piece": "bedrolls",
+  "src": "jobsoffice/jo_bedrolls.webp",
+  "facing": "S"
+ },
+ "wall_ew": {
+  "w": 516,
+  "h": 184,
+  "foot": [
+   258.2,
+   175
+  ],
+  "piece": "wall_ew",
+  "src": "jobsoffice/jo_wall_ew.webp",
+  "facing": "S"
+ },
+ "wall_ns": {
+  "w": 52,
+  "h": 531,
+  "foot": [
+   26.7,
+   530
+  ],
+  "piece": "wall_ns",
+  "src": "jobsoffice/jo_wall_ns.webp",
+  "facing": "S"
+ },
+ "boards": {
+  "w": 516,
+  "h": 143,
+  "foot": [
+   258.3,
+   141
+  ],
+  "piece": "boards",
+  "src": "jobsoffice/jo_boards.webp",
+  "facing": "S"
+ },
+ "terminals": {
+  "w": 515,
+  "h": 131,
+  "foot": [
+   258.0,
+   114
+  ],
+  "piece": "terminals",
+  "src": "jobsoffice/jo_terminals.webp",
+  "facing": "S"
+ },
+ "printers": {
+  "w": 275,
+  "h": 167,
+  "foot": [
+   150.8,
+   153
+  ],
+  "piece": "printers",
+  "src": "jobsoffice/jo_printers.webp",
+  "facing": "S"
+ },
+ "vending": {
+  "w": 223,
+  "h": 144,
+  "foot": [
+   124.7,
+   130
+  ],
+  "piece": "vending",
+  "src": "jobsoffice/jo_vending.webp",
+  "facing": "S"
+ },
+ "tables": {
+  "w": 326,
+  "h": 111,
+  "foot": [
+   163.3,
+   110
+  ],
+  "piece": "tables",
+  "src": "jobsoffice/jo_tables.webp",
+  "facing": "S"
+ },
+ "bins": {
+  "w": 287,
+  "h": 127,
+  "foot": [
+   159.0,
+   121
+  ],
+  "piece": "bins",
+  "src": "jobsoffice/jo_bins.webp",
+  "facing": "S"
+ },
+ "planters": {
+  "w": 291,
+  "h": 213,
+  "foot": [
+   145.9,
+   195
+  ],
+  "piece": "planters",
+  "src": "jobsoffice/jo_planters.webp",
+  "facing": "S"
+ }
+}

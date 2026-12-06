@@ -1,10 +1,10 @@
-# COOK NINE: THE FORTS GET THEIR YARDS, THE SAME-TOWN FRAME WALK, AND SIX STAND-IN INSIDES FINISHED (12/5/26)
+# COOK NINE: THE FORTS GET THEIR YARDS, THE SAME-TOWN FRAME WALK, AND SEVEN STAND-IN INSIDES FINISHED (12/5/26)
 
 COOK EIGHT's NEXT (handoffs/COOK_FIVE.md, its 12/4 block), in order, at full effort: (1) the Cartel, Mob and Network uprights re-laid so a
 yard fits, then their yards; (2) a same-town paired frame walk; (3) COOK SEVEN's list, finished art where a stand-in stands. VAMILY rules
 480(b)(c), 482, 495, 499(h), 503, 510(g), 512 (every picture inside the site's and the first download's budgets), 441, 461(c).
 Builds: 12/5v THE MOB AND THE NETWORK GET THEIR YARDS (18f0412fc); 12/5x THE CARTEL'S YARD AND THREE INSIDES FINISHED (the battery
-farm, the campus, city hall; 36936fb88); 12/5y THE FUEL DEPOT, THE GRANARY AND THE HANGAR FINISHED.
+farm, the campus, city hall; 36936fb88); 12/5y THE FUEL DEPOT, THE GRANARY AND THE HANGAR FINISHED (f4dd2acb8); 12/6a THE JOBS OFFICE FINISHED.
 
 ## (1) THE FORT UPRIGHTS RE-LAID, AND THEIR YARDS
 WHY THERE WAS NO ROOM (measured on the scene as the render lays it, every candidate and what blocked it): in the upright picture a yard's
@@ -37,9 +37,9 @@ Mob, main b3edb1c6f against 12/5v, two runs each, the demo upright, the CPU slow
   town > shop          17.7, 15.9 fps (22, 23 frames over 50)     22.3, 23.1 fps (22, 23 over 50)      better
 The box is choppy at every step on both trees (the boot 7 to 10 fps, the map's travel 2 fps): PLUMBER's line, not this picture's.
 
-## (3) SIX STAND-IN INSIDES, FINISHED
+## (3) SEVEN STAND-IN INSIDES, FINISHED
 Tools (one each, ON the chain: tools/bohemia_cook9_the_battery_farm_finished_12_5_26.py ON the ballpark's, the campus ON the battery
-farm's, city hall ON the campus's, the fuel depot ON city hall's, the granary ON the fuel depot's, the hangar ON the granary's), each through the inside kit
+farm's, city hall ON the campus's, the fuel depot ON city hall's, the granary ON the fuel depot's, the hangar ON the granary's, the jobs office ON the hangar's), each through the inside kit
 (tools/bohemia_cook7_inside_kit.py, which now names the lane that drew a sheet: lane_tag, lane). Every kit is COMBAT FOUR's data file's
 own names, laid with no code changed; floors laid from twenty cells; ceilings 'joist' at his 10%.
 
@@ -91,6 +91,19 @@ boarding stairs, parts carts, a train of three cargo dollies (a container, an em
 drawer out and aircraft tyres stacked, a spare engine on its stand under a tarp, its intake capped red, a caged tool crib a tile long, a
 munitions trailer of bombs with no stencils and a rack of two missiles; corrugated siding over a curb; the ceiling the roof with banks of
 dead high-bay lamps. 162 pieces round the jet, 157 round the two fighters, 0 stand-ins. Cover 10.4% (the carts) and up.
+THE JOBS OFFICE (slices/fight_ground/jobsoffice/, 349,034 bytes; build 12/6a; tools/bohemia_cook9_the_jobs_office_finished_12_6_26.py ON the
+hangar's): the public floor's grey vinyl, the line's path worn dull, gum, heel scuffs, and THE 2020 STICKERS STILL ON THE FLOOR, yellow
+circles six feet apart, worn to their edges; tickets dropped everywhere. The claims hall: city hall's counter glass a tile long (called,
+not copied) with A CLOSED PLACARD IN EVERY WINDOW, the counter between the windows on the same line (its flap up, the dead NOW SERVING
+board), a bank of twenty blue plastic chairs a tile long facing the windows (a shell broken off), the queue's belts in a switchback (one
+post down), three ticket kiosks with THE LAST TICKET STILL IN A SLOT and the NOW SERVING board dead behind them, two caseworkers' desks,
+city hall's file cabinets and dead ficus, bins and the bags they overflowed into, the vending machines smashed and one pulled on its
+face, and THE LINE THAT NEVER WENT HOME: bedrolls on cardboard, bags, a camp stove, water jugs, shoes set side by side. The resource room:
+the job boards a tile long, cork on legs, the postings torn down to their pins and corners; four job-search carrels a tile long with ONE
+SCREEN STILL LIT; a printer station with its supply cabinet open and empty; the workshop's folding tables, a coffee urn. The ceiling: the
+campus's drop ceiling (ceil_campus now takes what else hangs in a bay; the campus's own projector unchanged) with a NOW SERVING sign hanging
+dead in every bay. 173 + 174 pieces, 0 stand-ins both ways. Cover: the first cut's kiosks painted 7.6% and the printers 8.2%: a third
+kiosk and the NOW SERVING stand, a supply cabinet and a second printer: 13.2% and 11.8%; every cover piece 9.0% (the vending) and up.
 A PIECE THAT FACES A WAY: hangar.json lets the board mirror the layout (flip.cols) and the page never mirrors a picture, so in half the
 fights the nose would have pointed into the fuselage. The nose, the tail and the engines are each modelled the other way round too
 (hg_nose_m, hg_tail_m, hg_engine_m: rendered, not a flipped picture, so the light stays where it is), and slices/bohemia_big_inside.js
@@ -126,6 +139,10 @@ Build 12/5y, the same instrument (the stand-ins on b3edb1c6f against the art, th
             art   29.5 30.4 30.2           15.5 16.9 20.1          4.5 4.2 4.5        38.6 37.8 48.4
 Level or better (the granary's pan, middle 4.2 against 4.2; the hangar's 19 pictures, mirrors and the tallest sprite in the kits, open
 faster than its stand-ins).
+Build 12/6a, the same instrument (the stand-ins on 62c9e90cb against the art, three runs each, at night):
+  jobsoffice stand 32.4 30.6 31.1          18.3 15.9 15.7          4.2 4.3 5.0        45.4 47.6 44.5
+             art   30.4 30.3 30.7          16.0 19.6 18.1          4.7 4.4 4.2        45.2 46.0 49.1
+Level (the load's middle 30.4 against 31.1 inside the stand-ins' own spread of 30.6 to 32.4; the opening better).
 
 PROOF on the page (tools/bohemia_a_big_inside_on_the_page_11_17_26.js, a phone both ways): every layout 0 stand-ins, the ceiling's picture
 drawn, 0 page errors, no file of the kit lost. GATES: THE INSIDES WEAR FINISHED ART 203/0 (A3 joins: battery 3.1 of 6.1, city hall 3.7

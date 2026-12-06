@@ -366,10 +366,18 @@ TG.MAT_HOOKS.append(cp_mats)
 
 
 # ---- the ceiling: the halls' drop ceiling ----------------------------------------------------------------------------------------
-def ceil_campus(P, rng):
+def projector(P, c, r):
+    """the projector on its mount, in the middle of bay (c, r)"""
+    at = TG.at; xa = c * TMT + 6.0; _, yp = at(c, r, 6.0, 6.0, 0.6)
+    P.bar('cp_steel', (xa, yp + 0.85, 0.02), (xa, yp, 0.6), 0.02); P.box('cp_proj', xa - 0.25, xa + 0.25, yp - 0.2, yp + 0.2, 0.6, 0.78)
+    P.drum('cp_glass', xa, yp - 0.22, 0.64, 0.74, 0.05, 10)
+
+
+def ceil_campus(P, rng, extra=projector):
     """the drop ceiling from under it: the dark plenum, the acoustic tiles in their grid (0.6 m, twenty to a bay), the grid grimed dark
     (at his 10% a ceiling must read: 60 steps between its dark and its pale, a tenth of it lines; the clean grid measured 40 steps, 6%),
-    tiles fallen through to the dark and others water-stained brown, a dead troffer pair and a projector on its mount in every bay"""
+    tiles fallen through to the dark and others water-stained brown, a dead troffer pair and a projector on its mount in every bay ('extra':
+    what else hangs in a bay, COOK NINE 12/5: the jobs office hangs its dead NOW SERVING signs there instead)"""
     at = TG.at
     P.box('aq_black', -3.0, 63.0, -3.0, 63.0, -0.1, 0.0)                                                        # the plenum's dark
     q = 0.6
@@ -392,9 +400,7 @@ def ceil_campus(P, rng):
                 xa = c * TMT + lx; ya = at(c, r, lx, ly, 0.04)[1]; yb = at(c, r, lx, ly + 1.2, 0.04)[1]
                 P.box('cp_trof', xa, xa + 0.6, yb, ya, 0.02, 0.04)
                 for k in range(3): P.box('aq_black', xa + 0.08 + k * 0.17, xa + 0.14 + k * 0.17, yb + 0.05, ya - 0.05, 0.04, 0.045)
-            xa = c * TMT + 6.0; _, yp = at(c, r, 6.0, 6.0, 0.6)                                                 # the projector on its mount
-            P.bar('cp_steel', (xa, yp + 0.85, 0.02), (xa, yp, 0.6), 0.02); P.box('cp_proj', xa - 0.25, xa + 0.25, yp - 0.2, yp + 0.2, 0.6, 0.78)
-            P.drum('cp_glass', xa, yp - 0.22, 0.64, 0.74, 0.05, 10)
+            extra(P, c, r)
 
 
 TG.CEILINGS['campus'] = (ceil_campus, 'campus/campus_ceiling.webp', "the halls' drop ceiling from under it: the acoustic tiles in their grid, a few fallen through to the dark, a dead troffer pair and a projector on its mount in every bay")
