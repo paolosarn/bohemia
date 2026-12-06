@@ -206,6 +206,12 @@ no crash, no climb; ~8 min, solo). records/BOHEMIA_PLUMBER_ELEVEN_TWO_FIGHTS_AND
 [bb Battle Brothers never reloads a save between two fights: neither may we; the gate plays two in a row before every ship]
 [analog horror: what stayed behind each fight was a whole dead page, still in memory, never shown]
 
+FIGHT SCREEN 9 (fight-screen-nine-01gkdyus): 12/6 LATEST -- TWO BUILDS, BUILT, NOT YET SEEN. Its block is handoffs/FIGHT_SCREEN.md.
+12/6zw YOUR MEN'S STAMINA OVER THEIR HEADS (rule 529(d)): a blue stamina bar under the health over every one of his men, never theirs, amber
+when he cannot pay his swing, dark red when empty; tags now stand over the bars, not on them. 12/6zx THE ROUNDS BIGGER, THE NERVE ON THE CARD
+(529(c)): the phone's round count 9 points, LOW and DRY 7; the nerve mark on the card's photo; the range tape's '-12' says aim. Gates THE WIND
+OVER HIS MEN'S HEADS 7/0, A MAN'S NERVE OVER HIM 7/0. records/BOHEMIA_FIGHT_SCREEN_THE_WIND_OVER_HIS_MEN_12_6_26.md
+
 FIGHT SCREEN 8 (fight-screen-eight-01gkdyuv): 12/6 LATEST -- SIX BUILDS, BUILT, NOT YET SEEN. Its block is handoffs/FIGHT_SCREEN.md.
 12/6zd STRIKE SHOWS HIS FISTS (row 943): out of rounds, STRIKE shows his fists, not the gun on his back. 12/6zj A MAN'S NERVE OVER HIM: wavering,
 breaking, fleeing and confident stay beside every man's bars the whole fight. Gate A MAN'S NERVE OVER HIM 4/0.

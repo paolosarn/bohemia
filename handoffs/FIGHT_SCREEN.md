@@ -5,6 +5,47 @@
 # the speaking cards) and the fight's opening line. NEVER EDITED BY THIS LANE: the boards, the hand-over from the map and AUTO (COMBAT
 # THREE's). UI THREE was told the fight's unit card; by rule 449 it is this lane's now.
 
+FIGHT SCREEN 9 (fight-screen-nine-01gkdyus): 12/6 LATEST -- [the wind] [the rounds read] [the nerve card] [aim tape] TWO BUILDS, BUILT, NOT YET SEEN (VAMILY rule 529(d) and (c), FIGHT SCREEN 8's NEXT (1) and (3); rules 480, 482, 495, 499(h), 512, 556).
+Record: records/BOHEMIA_FIGHT_SCREEN_THE_WIND_OVER_HIS_MEN_12_6_26.md (sections 1 to 4, every number; 2 to 4 committed before their build, 7475164fb, rule 556).
+(1) BUILD 12/6zw YOUR MEN'S STAMINA OVER THEIR HEADS (94d887e5c; VOTE fight-screen-the-wind-over-his-men-12-6): a third bar under his health over
+    every one of HIS men (side 'you', never theirs; none on a man immune to fatigue or a cutout): his WIND LEFT (fatMax - fat), draining, so the
+    three bars read one way (full is fresh). Blue #6f9fcf; AMBER #e0a040 when it will not pay his blow (FIGHT.winded); the slot DARK RED #4a140e
+    when none is left; the first tap on a man of theirs blinks the blow's price at the bar's end (strikeCost(a, sweepName) now carries fat, a
+    sweep's own when named). WIND, windOf (kept on him, worked out again only when his fat or the fight's log moved: 0.2 us a call cached,
+    2.1% fresh on AUTO), barsTop (the one place the bars' top is worked out; the rounds' plate reads it) beside NERVE_MARK. Battle Brothers:
+    fatigue counts UP, last of five hover bars (Legends copy, player.nut getTooltip, 'fatigue-slim') and the active man's HUD; over the board
+    only armour and health (recalled). The card keeps BB's count-up FATIGUE (COMBAT's FATIGUE COMES BACK gate holds it to fat/fatMax).
+    FOUND AND FIXED: tagOver laid every tag (his name tag, hurt tags, the receipt, heal, breath) from his head's top, ON his bars (his own name
+    tag hid his armour, then two of three bars): a tag now stands over his bars' rim (his roof's rise in it) and over his rounds' plate.
+    Gate THE WIND OVER HIS MEN'S HEADS 7/0 (new; tools/bohemia_fight_screen_the_wind.js staged|auto laptop|phone; WIND_PLANT red).
+(2) BUILD 12/6zx THE ROUNDS BIGGER, THE NERVE ON THE CARD (2f3bf03c8; VOTE fight-screen-the-rounds-bigger-the-nerve-on-the-card-12-6):
+    rule 529(c) MEASURED on the real demo upright: the laptop's tin reads '80', '11 LOW', '0 DRY' clearly; the phone's count was 7 points on a
+    12-point line, LOW/DRY 5.5: now 9 and 7, the case 3 x 8 (bohemia_phone.js .stat .pool). The laptop's cases go dark at DRY (#pool.dry img).
+    HIS NERVE ON HIS CARD (8's NEXT (1)): the board's mark pinned to the card's photo, laptop (#cnerve in #fwrap; nerveUrl, NERVE_SAYS draft) and
+    phone (.fme .nv, P.man's 'nerve'). Battle Brothers' overlay checked as far as the network allows: the Legends copy has morale as a hover
+    bar ('morale-slim'); the icon over the man is the vanilla actor's compiled addDefaultStatusSprites, not in the copy: NERVE_MARK stays ours.
+    THE RING'S LONE '-12' (8's NEXT (3)): the chance tapes start with an aim reticle ('@' in TAPE_GLYPH, five cells; mkTapeLabel lays either width).
+    Gate A MAN'S NERVE OVER HIM 7/0 (N3 the card, N4 the phone's card in the real demo; CARD_PLANT red).
+GATES ON THE LAST TREE: THE WIND 7/0, A MAN'S NERVE 7/0, THE COMPANY'S ROUNDS ON THE BAR 10/0 (B2 'largest 2' once with three browsers at
+once: alone green), A HIT SAYS WHAT IT DID 10/0, FATIGUE COMES BACK 8/0, EVERY WEAPON HAS ITS RANGE BANDS 15/0, A BIG FIGHT READS upright 5/0
+(on 12/6zw), THE MAN'S CARD ON THE PHONE 18 passed, VOTE TAB 66/0, DEMO BUILD 25/0, THE WEIGHT 9/0, PAGES PUBLISH 31/0. THE PHONE 219/5; clean
+main 127/9 (its walk dies at the first fight on every surface; the two RELOAD reds are legs main never reaches). Red the same on clean main:
+THE PATCH LAYERS R1 R2 (FIGHT 28/457/0 either way; a helper named 'cell' read as an override, R3: renamed), BUILD SIZE 13/8. Rule 512: the
+fight page about +6 KB, the phone +1 KB.
+LESSONS: (a) rule 556 landed mid-round: the research record goes in its own commit before the build commit that cites it; (b) a new helper
+named like one already in the page ('cell') reads as an override to THE PATCH LAYERS: name it its own; (c) a pixel read off the glass must
+skip bars off the canvas (a bar's x below 0 wraps to another row).
+FOR EYES: the stamina bar over his men counts DOWN (what is left), the card's FATIGUE counts UP (Battle Brothers' HUD); if he reads them
+against each other the card flips (COMBAT's gate F holds the card to fat/fatMax). FOR COMBAT: strikeCost carries fat (a sweep's when named).
+FOR PLUMBER 17 (rule 529(a)): the wind's cost measured, 0.2 us a man a frame cached.
+NEXT, in order:
+ (1) His votes and EYES' notes on 12/6zw and 12/6zx and FIGHT SCREEN 8's six (rule 441(b)): the wind's colours and its direction are WIND alone.
+ (2) The phone card's marked blocks into one card module (slices/bohemia_phone.js; cardSays is the start), the round PLUMBER 9 is not moving files.
+ (3) The damage share tape ('50%') on the range card reads like a chance: a blow glyph before it, as the reticle is before the aim.
+ (4) A walk's wind price on the wind bar (the first tap on a tile: what the steps take), as the blow's price is now.
+[bb Battle Brothers' fatigue counts up on the hover card and the active man's HUD; ours counts down over every one of his men because he asked; its morale icon sits by the bars, ours on the card's photo too]
+[analog horror: the breath runs out of the tube under the blood; the count on the tin dims to an empty case when the last round is gone]
+
 FIGHT SCREEN 8 (fight-screen-eight-01gkdyuv): 12/6 LATEST -- [the swap] [the hit says] [the shake] [the rounds] [his fists] [the nerve] SIX BUILDS, BUILT, NOT YET SEEN (VAMILY rules 520(a), 517(a) row 926, 515(a)(c) EYES SIX's three, 521(d) row 931, row 943, FIGHT SCREEN 7's NEXT (1); 480, 482, 495, 499(h), 512).
 (5) BUILD 12/6zd STRIKE SHOWS HIS FISTS (94deacb92; row 943, EYES 7; VOTE fight-screen-strike-shows-his-fists-12-6): strikePic: the STRIKE square
     (and the phone's big STRIKE, a copy of its canvas) shows what is in his hands: bare fists BRAWNY's arm, a weapon by its kind, his job only
