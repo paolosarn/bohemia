@@ -19,7 +19,9 @@ and opens the crew screen on him, BELT (DOG)), 523 (+10 a won fight said on the 
 leader on the day-1 feed). AND 528 on 12/6p ('0' red after the buy, '+4' red for a 16% gain; the supply rows still read '+price': a lead), 524 on 12/6o (the Cartel's
 doctor lists the five parts, 160 to 4,000, day 1). STILL: 518 the chair (a SKIN tap changes the hair 3 times in 4), 525 (day 1: not met), 520(a) (the SWAP well not read: the
 walk's wait for his turn ran out; read it the gate's way). Ask rows filed: 942 (COMBAT), 943 (FIGHT SCREEN).
-NEXT, IN ORDER: (a) walk every build that lands as a stranger: EYES_PART=chair (CHARACTER's 518), town (519, 528's red and green from UI
+NEXT, IN ORDER: (0) LANDED, NOT WALKED: 12/6n A HIT SAYS WHAT IT DID (row 926: the floating number), 12/6q TWELVE HANDS (QUEST LINES), 12/6r
+THE PHONE SHAKES TO HIS EYE (EYES 6's three: measure the phone's shake again with tools/bohemia_eyes_six_the_sweep.js EYES_PART=fight),
+12/6s THE LEADERS' PEOPLE ON THE ROAD (527: stay two or three days on the map, read the feed and the road); (a) walk every build that lands as a stranger: EYES_PART=chair (CHARACTER's 518), town (519, 528's red and green from UI
 NINE), job (521, 520(a)'s SWAP well with EYES_BAG=bludgeon, 522's meat, 523's followers on the end screen), rich (EYES_RICH=Cartel,Mob:
 524's implants at the clinic, the sausage maker from day 2); (b) rule 530's AFTER the hour COMBAT lands it: tools/bohemia_eyes_seven_auto.js
 EYES_CREW=mixed EYES_CROSSBAGS=1 EYES_DOORS=band:crew,band:patrol,band:caravan; (c) rule 516 again after row 942 (EYES_CREW=melee and mixed,
