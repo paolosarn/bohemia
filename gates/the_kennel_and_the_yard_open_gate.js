@@ -136,11 +136,18 @@ async function townPage() {
     await open(AN);
     const k1 = await finger('dogs'), kn = await p.evaluate(() => window.__THE_KENNEL || null), kl = await say();
     const bt = '#kenneldogs .sb.buy', before = await p.evaluate(() => BohemiaSettlement._bats());
+    const coKeys = ['bohemia.company.v1', 'bohemia.company.line.v1', 'bohemia.climb.v1', 'bohemia.formation.v1'], co0 = await p.evaluate(K => K.map(k => localStorage.getItem(k)), coKeys);
     if (await p.$(bt)) { await p.tap(bt); await p.waitForTimeout(120); await p.tap(bt); await p.waitForTimeout(500); }
-    const kb = await p.evaluate(() => ({ b: window.__DOG_BOUGHT || null, bats: BohemiaSettlement._bats(), head: (document.getElementById('kenneldogs') || {}).textContent || '' }));
+    const kb = await p.evaluate(() => ({ b: window.__DOG_BOUGHT || null, bats: BohemiaSettlement._bats(), head: (document.getElementById('kenneldogs') || {}).textContent || '', door: !!document.getElementById('crewdoor') }));
+    /* RE-AIMED by UI NINE 12/6 (VAMILY rule 519(a)): the buy opens the crew screen on the man who has the dog (the one crew door, over
+       this page); he shuts it with its DONE, as he would, before the next shop */
+    if (kb.door) { try { const R = p.frameLocator('#crewdoor iframe'); await R.locator('#done').click({ timeout: 15000 }); } catch (e) {} for (let i = 0; i < 40 && await p.evaluate(() => !!document.getElementById('crewdoor')); i++) await p.waitForTimeout(100);
+      /* this bare page has no game behind it, so the crew screen stood on its placeholder twelve and kept them as the company; the
+         company files go back as they were before the buy, so the next shop reads this gate's own three */
+      await p.evaluate(([K, V]) => K.forEach((k, i) => { if (V[i] == null) localStorage.removeItem(k); else localStorage.setItem(k, V[i]); }), [coKeys, co0]); }
     const listP = kn && kn.dogs[0] ? kn.dogs[0].price : null, want = H.dogs[0].price.crowns * 0.75;
     ok('A1 THE KENNEL: a finger on it opens "' + k1 + '", ' + (kn ? kn.dogs.length : 0) + ' war dog at ' + listP + ' batteries (0.75 of its ' + Math.round(H.dogs[0].price.crowns / 10) + ', the town\'s own on top), the keeper: "' + kl.slice(0, 70) + '"; two taps: ' + before + ' -> ' + kb.bats + ', "' + kb.head + '"',
-       k1 === 'dogs' && kn && kn.dogs.length === 1 && listP >= Math.round(want / 10 * 0.95) && listP <= Math.round(want / 10 * 1.2) && kb.b && kb.b.at === 'kennel' && before - kb.bats === kb.b.price && /TOOK THE KENNEL/.test(kb.head));
+       k1 === 'dogs' && kn && kn.dogs.length === 1 && listP >= Math.round(want / 10 * 0.95) && listP <= Math.round(want / 10 * 1.2) && kb.b && kb.b.at === 'kennel' && before - kb.bats === kb.b.price && /TOOK THE KENNEL/.test(kb.head) && (!kb.b.man || kb.door));   /* UI NINE: a dog on a man opens the crew screen on him */
     /* A2 THE YARD */
     const RE = { tier: 'fortress', name: 'Remnants', mixFor: 'Remnants', mix: ['smith', 'armourer', 'bar', 'train'], shops: ['armourer', 'bar', 'smith', 'training'], posts: [] };
     await open(RE, [], 500);

@@ -55,7 +55,7 @@
        YOUR COMPANY 12 / 20 with twelve named men while the crew is 3'): the company the origin built, read where the shell keeps
        it (BOH_START.picks(), the same picks the fight is handed), so the screen opens on those men and his roster cap */
     var p = origin();
-    f.addEventListener('load', function () { try { f.contentWindow.postMessage({ type: 'BOHEMIA_ROSTER_OPEN', company: p && p.company || null, roster: p && p.roster || null, field: p && p.cap || null, origin: p && p.origin || null, day: mapDay(), select: o.select || null }, '*'); } catch (x) {} });   /* select: the man to open on (the spoils' LEVEL UP) */
+    f.addEventListener('load', function () { try { f.contentWindow.postMessage({ type: 'BOHEMIA_ROSTER_OPEN', company: p && p.company || null, roster: p && p.roster || null, field: p && p.cap || null, origin: p && p.origin || null, day: mapDay(), select: o.select || null, say: o.say || null, slot: o.slot || null }, '*'); } catch (x) {} });   /* select: the man to open on (the spoils' LEVEL UP); say and slot: what the screen says on him and the slot it lights (UI NINE, rule 519(a): the dog's buy) */
     cur = { wrap: wrap, frame: f, on: on }; return f;
   }
   function origin() {

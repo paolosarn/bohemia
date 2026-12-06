@@ -2267,7 +2267,9 @@
        not there anymore'): while a building's sheet is open in the town or the camp the phone slides down out of its corner in one beat
        and comes back the beat the sheet closes; nothing of it can be pressed while it is away */
     var away = false;
-    if (scr === 'town' || scr === 'camp') frames(window).forEach(function (w) { try { var B = w.BohemiaSettlement; if (B && B.state && B.state.open) away = true; } catch (e) {} });
+    /* UI NINE 12/6 (rule 519(a)): a company screen opened OVER a sheet (the kennel's buy opens it on the man who got the dog) keeps the
+       phone: it carries that screen's DONE, so it never steps aside under it (MEASURED: the screen stood with no DONE and no way out) */
+    if (!crewUp && (scr === 'town' || scr === 'camp')) frames(window).forEach(function (w) { try { var B = w.BohemiaSettlement; if (B && B.state && B.state.open) away = true; } catch (e) {} });
     if (ph.classList.contains('away') !== away) ph.classList.toggle('away', away);
     /* the status line's tapped words go with it (UI EIGHT 12/5, UI SEVEN's NEXT (2)): a building's sheet opened under them (the phone
        steps aside) or another screen; they stood their four seconds over the sheet's keeper and his line */

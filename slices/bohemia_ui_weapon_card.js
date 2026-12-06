@@ -176,12 +176,30 @@
     var c = document.getElementById('bwcard'); if (!c) { c = document.createElement('div'); c.id = 'bwcard'; c.setAttribute('role', 'note'); document.body.appendChild(c); }
     c.innerHTML = full ? html(id, name) : shortHtml(id, name, price); c.dataset.weapon = id; c.dataset.view = full ? 'full' : 'short'; c.style.display = 'block';   /* __ONE_HAND_OR_TWO__ */
     if (full) try { if (window.BohemiaItemCard) BohemiaItemCard.dressWeaponCard(c, id); } catch (e) {}   /* UI THREE [the weapon card] (rule 251(b)): its numbers as pictures with bars, slices/bohemia_ui_three_items.js */
+    c.style.removeProperty('width');
     var W = innerWidth, H = innerHeight, w = c.offsetWidth, h = c.offsetHeight;
     var left = Math.max(8, Math.min(W - w - 8, x - w / 2)), top = y > H / 2 ? Math.max(8, y - h - 40) : Math.min(H - h - 8, y + 40);
+    /* __THE_CARD_CLEAR_OF_THE_PHONE__ (UI NINE 12/6, rule 519(c); rule 279: nothing he reads stands under the phone). MEASURED in his game
+       on the crew screen upright with a full stash: a weapon tapped in the stash put its card at 8..368 px across while the phone stands
+       at 256..380 over the frame, so the card's right third (HITS, REACHES, STAFF's answers) was under the phone. Where the card would
+       meet the phone it takes the side of the glass the phone leaves (narrower, its words wrap), and stands where it was */
+    var ph = phoneBox();
+    if (ph && left < ph.r + 6 && left + w > ph.l - 6 && top < ph.b + 6 && top + h > ph.t - 6) {
+      var onRight = ph.l + (ph.r - ph.l) / 2 > W / 2, room = onRight ? ph.l - 6 - 8 : W - 8 - (ph.r + 6);
+      if (room >= 200) { c.style.setProperty('width', Math.floor(room) + 'px'); w = c.offsetWidth; h = c.offsetHeight; left = onRight ? 8 : ph.r + 6;
+        top = y > H / 2 ? Math.max(8, y - h - 40) : Math.min(H - h - 8, y + 40); }
+    }
     c.style.left = Math.round(left) + 'px'; c.style.top = Math.round(top) + 'px';
     CUR.id = id; CUR.el = c; CUR.at = Date.now(); CUR.full = !!full; CUR.x = x; CUR.y = y; CUR.name = name; CUR.price = price;
     (window.__BWC_LOG = window.__BWC_LOG || []).push({ id: id, blows: blows(id).map(function (b) { return b.word; }) });
     return true;
+  }
+  /* the phone over this frame (slices/bohemia_phone.js sets html.boh-phone-on and --boh-phone-* in every frame of the game), or null */
+  function phoneBox() {
+    var R = document.documentElement; if (!R.classList.contains('boh-phone-on')) return null;
+    var cs = getComputedStyle(R), v = function (k) { return parseFloat(cs.getPropertyValue(k)) || 0; };
+    var l = v('--boh-phone-left'), t = v('--boh-phone-top'), w = v('--boh-phone-w'), h = v('--boh-phone-h');
+    return w > 0 && h > 0 ? { l: l, t: t, r: l + w, b: t + h } : null;
   }
   /* which weapon a touched element is: the shop's data-item, or a kit icon's data-id inside it */
   function weaponAt(t) {

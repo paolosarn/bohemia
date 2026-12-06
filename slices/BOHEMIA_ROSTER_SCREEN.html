@@ -108,6 +108,7 @@ button{font:inherit;color:inherit}
 .gslot.over{outline:2px dashed var(--gold)}
 .gslot em.d{position:absolute;right:2px;bottom:1px;font-style:normal;font-size:9px;font-weight:700}
 .gslot.both{opacity:.55;border-style:solid}
+.gslot[data-slot="belt"]>i{letter-spacing:0!important}   /* BELT (DOG) whole in the slot's width */
 .gslot img.ghost,.gslot canvas.ghost{opacity:.6;filter:grayscale(1)}
 .gslot.flat{cursor:default}
 .bagrow{display:grid;grid-template-columns:52px 52px;gap:4px}
@@ -795,7 +796,7 @@ var CREW_CAMP = { S: S, saveBag: function(){ saveBag(); }, redraw: function(){ d
   faceCanvas: function(m){ return faceCanvas(m); }, itemPic: function(it, px){ return itemPic(it, px); }, shortName: function(it){ return shortName(it); }, face: function(it){ return face(it); }, slots: function(){ return BAG_SLOTS; } };
 /* ==== __ONE_CREW_SCREEN__ (RUN TWO, rule 147(b), Paolo 10/24: 'why is it showing me the crew twice? It should be simplified:
    one face, all the inventory'): each man once, his face on the line and nowhere else; tap him and the screen is him. ==== */
-var SLOT_NAME = {main:'MAIN HAND', off:'OFF HAND', body:'BODY', head:'HEAD', belt:'ACCESSORY', ammo:'AMMO', bag1:'BAG', bag2:'BAG'};   /* CAMP FIVE 12/4: Battle Brothers' accessory slot is the belt (records/target/bb/hounds.json slot), where the dog rides */
+var SLOT_NAME = {main:'MAIN HAND', off:'OFF HAND', body:'BODY', head:'HEAD', belt:'BELT (DOG)', ammo:'AMMO', bag1:'BAG', bag2:'BAG'};   /* CAMP FIVE 12/4: Battle Brothers' accessory slot is the belt (records/target/bb/hounds.json slot), where the dog rides; UI NINE 12/6 __THE_DOG_HE_CAN_FIND__ (rule 519(b), Paolo 12/6: 'I bought a dog idk how to equip it'): the word belt was nowhere on the screen, so the slot says it */
 /* __TWO_BAG_SLOTS__ (RUN TWO 10/25, rule 164 item 15; Paolo 10/24 on his PC: 'you can't switch weapon... Battle Brothers has two
    slots to bring shit into combat... it takes up stamina'): Battle Brothers' bag, two slots a man (the wiki's Bags and Belts
    perk adds two more), each holding a weapon or a shield he carries into the fight; COMBAT's fight switches them (its cost is
@@ -880,7 +881,7 @@ function slotEl(m, sl){
   }
   if(it){ var pic = itemPic(it, 26); pic.classList.add('bm-icon'); pic.dataset.id = it.id; d.appendChild(pic);   /* the kit's own icon mark, so the paint layer never adds a second */
     var al = (sl === 'main' || (BAG_GEAR.indexOf(sl) >= 0 && it.kind === 'weapon')) && armLine(it, false);
-    var v = document.createElement('b'); v.className = al ? 'arm' : 'v'; if(al) v.dataset.reach = al.reach; v.textContent = al ? al.reach : face(it); d.appendChild(v);
+    var v = document.createElement('b'); v.className = al ? 'arm' : 'v'; if(al) v.dataset.reach = al.reach; v.textContent = al ? al.reach : it.kind === 'dog' ? shortName(it).toUpperCase() : face(it); d.appendChild(v);   /* __THE_DOG_HE_CAN_FIND__: the dog says its name */
     d.dataset.drag = 'gear:' + sl; }
   else if(sl === 'off' && both){ var gp = itemPic(m.gear.main, 26); gp.classList.remove('bm-icon'); gp.classList.add('ghost'); d.appendChild(gp);
     var bh = document.createElement('b'); bh.className = 'v'; bh.textContent = 'BOTH HANDS'; d.appendChild(bh);
@@ -888,6 +889,7 @@ function slotEl(m, sl){
   else if(BAG_GEAR.indexOf(sl) >= 0){ var sp = document.createElement('b'); sp.className = 'v spare'; sp.textContent = BAG_SAYS.empty; d.appendChild(sp);   /* FIGHT SCREEN 8 (rule 520(a)): an empty bag slot says what it is for */
     d.setAttribute('aria-label', m.name + ' ' + SLOT_NAME[sl] + ': empty, tap to pack a spare'); }
   else { var e = document.createElement('b'); e.className = 'v'; e.textContent = '—'; d.appendChild(e); }
+  if(S.lit && S.lit.slot === sl && S.crew[S.sel] && S.crew[S.sel].name === S.lit.man) d.classList.add('cmp');   /* __THE_DOG_HE_CAN_FIND__: the slot the buy just filled, lit until his next tap */
   /* the comparison lands on the slot it would go in, before the second tap */
   var c = S.cmp != null ? S.bag[S.cmp] : (S.hover != null ? S.bag[S.hover] : null);
   if(c && slotOf(c) === sl){ d.classList.add('cmp'); }   /* CAMP SIX: lit; a dog has no number to beat, so only a piece wears the number */
@@ -898,7 +900,7 @@ function slotEl(m, sl){
 }
 /* tap his slot: the stash is cut to what fits it; tap it again and what he wears there comes off */
 function tapSlot(sl){
-  var m = S.crew[S.sel]; if(!m) return; S.cmp = null; S.ask = null;
+  var m = S.crew[S.sel]; if(!m) return; S.cmp = null; S.ask = null; S.lit = null;
   if(sl === 'ammo'){ S.pick = null; var a = m.gear.main && armLine(m.gear.main, true); say(a && a.rounds ? m.name + "'s " + shortName(m.gear.main) + ': ' + a.rounds + '.' : m.name + ' carries no gun that loads.'); draw(); return; }
   if(S.pick && S.pick.man === S.sel && S.pick.slot === sl){ S.pick = null; if(m.gear[sl]){ unequip(sl); return; } draw(); return; }
   S.pick = {man:S.sel, slot:sl}; S.tab = 'all';
@@ -1129,11 +1131,11 @@ function compareLine(it){
    means anything for a dog. Now its own three short lines, the game's own icons (damage, hitpoints): what it bites for and what it
    takes, whose belt it goes on and what is there now, and LET GO in his words. The phone stands over the right of the line's foot,
    so the second and third stay short. Words draft:true */
-function dogLine(it, m){
+function dogLine(it, m, old){   /* UI NINE: old, the dog his belt held before (to the stash) */
   var n = String(it.nums || ''), b = n.match(/bite\s+(\d+)\s*-\s*(\d+)/i), h = n.match(/hits\s+(\d+)/i), cur = m.gear.belt;
   say('<b>' + esc(shortName(it).toUpperCase()) + '</b>' + (b ? ' <i class="bst-dmgi" aria-hidden="true"></i>BITES ' + b[1] + '-' + b[2] : '') +
       (h ? ' <i class="bst-hpi" aria-hidden="true"></i>' + h[1] + '<i class="bst-sr"> hitpoints</i>' : '') +
-      '<br>' + whose(m) + ' ' + esc(SLOT_NAME.belt) + ': ' + (cur ? esc(shortName(cur).toUpperCase()) : 'nothing') +
+      '<br>' + whose(m) + ' ' + esc(SLOT_NAME.belt) + ': ' + (cur ? esc(shortName(cur).toUpperCase()) : 'nothing') + (old ? ', THE OTHER IN THE STASH' : '') +
       '<br>LET GO: IT FIGHTS ON ITS OWN.' + (S.cmp != null ? ' TAP AGAIN TO WEAR IT.' : ''), true);   /* draft:true; 51 letters at most: the line's width on an upright phone */
 }
 /* the slot the comparison lands on, without redrawing him (a mouse passing over the stash) */
@@ -1166,9 +1168,10 @@ function paintStats(){ var m = S.crew[S.sel]; if(!m || !window.BohemiaStats) ret
 /* ==== end __UI_THREE_STATS__ ==== */
 /* ONE TAP SHOWS THE COMPARISON, THE SECOND PUTS IT ON */
 function tapItem(i){
-  var it = S.bag[i], m = S.crew[S.sel]; if(!it || !m) return; S.ask = null;
+  var it = S.bag[i], m = S.crew[S.sel]; if(!it || !m) return; S.ask = null; S.lit = null;
   if(it.trade) return tapGood(i, it);   /* __TRADE_GOODS_CARRIED__ */
   goodMarks(null);
+  if(it.kind === 'dog'){ S.cmp = null; equip(i, 'belt'); return; }   /* __THE_DOG_HE_CAN_FIND__ (rule 519(b), Battle Brothers' way): one tap puts the dog on the man shown */
   if(S.cmp === i){ S.cmp = null; equip(i, slotOf(it)); return; }
   S.cmp = i; S.hover = null; draw(); compareLine(it);
 }
@@ -1244,6 +1247,14 @@ function drawLevel(m, el){
 }
 /* who does it, said right: 'You take', 'BOOKIE takes' */
 function doer(m, v){ return m.main ? 'You ' + v.replace(/s$/, '') : m.name + ' ' + v; }
+/* ==== __THE_DOG_HE_CAN_FIND__ (UI NINE 12/6/26, VAMILY rule 519(a)(b), Paolo 12/6: 'I bought a dog idk how to equip it'; his note 5,
+   rule 499(f)). MEASURED in his game: the kennel's buy put the dog on a man's belt with no step of his and nothing said WHO; this
+   screen called the belt ACCESSORY, so the word belt was nowhere on the glass; a dog in the stash took two taps like a gun. NOW the
+   slot says BELT (DOG) (an empty belt's faint dog was tried and taken out: one picture past THE COMPANY SCREEN's budget); one tap on a dog in the stash puts it on the man shown (Battle Brothers:
+   the hound in the accessory slot); the buy opens this screen on the man who got it, his belt lit, and the line says it (open's
+   o.say, o.slot); a dog put on by one tap says CAMP SIX's three lines (dogLine), whose belt naming him. The words draft:true.
+   Gate: gates/the_bag_in_his_game_gate.js ==== */
+/* ==== end __THE_DOG_HE_CAN_FIND__ ==== */
 /* he wears it; what he wore goes back in the stash */
 function equip(bi, slot){
   var m = S.crew[S.sel], it = S.bag[bi]; if(!m || !it) return;
@@ -1263,6 +1274,7 @@ function equip(bi, slot){
   m.gear[s] = it; S.bag.splice(bi, 1); if(old) S.bag.push(old); if(off) S.bag.push(off);
   S.cmp = null; S.hover = null; S.pick = null;
   saveBag(); keep(); post('equip', {who:m.idx, name:m.name, slot:s, item:it}); if(off) post('equip', {who:m.idx, name:m.name, slot:freed, item:null}); sfx('equip');
+  if(it.kind === 'dog'){ dogLine(it, m, old); draw(); return; }   /* __THE_DOG_HE_CAN_FIND__: CAMP SIX's three lines, now on his belt: whose belt says who has it */
   say(doer(m, 'takes') + ' the ' + shortName(it) + (off ? (s === 'main' ? ' in both hands; the ' + shortName(off) + ' goes in the stash.' : '; the ' + shortName(off) + ' takes both hands, so it goes in the stash.') : old ? '; the ' + shortName(old) + ' goes in the stash.' : '.')); draw();   /* RUN TWO rule 194(c): the weapon takes both hands, never the shield */
 }
 /* __TWO_HANDS__: a man kept from before this rule with a long gun and a shield puts the shield in the stash */
@@ -1468,7 +1480,7 @@ function open(o){
      Until the door has spoken, nothing is read from the fights and nothing is kept */
   var held = S.defaultCrew && !S.doorSpoke && window.parent && window.parent !== window;
   if(!held){ afterTheFights(); healToToday(); if(syncCondition()) draw(); }   /* CAMP rule 234: the one clock for a wound */
-  if(o.select){ var si = S.crew.findIndex(function(m){ return m.name === o.select; }); if(si >= 0){ S.view = viewFor(S.crew[si]); choose(si); } }   /* UI SIX __THE_BAG_AND_THE_MAN__: the end screen's LEVEL UP opens on LEVEL UP */   /* __THE_SPOILS__: open on the man he tapped */
+  if(o.select){ var si = S.crew.findIndex(function(m){ return m.name === o.select; }); if(si >= 0){ S.view = viewFor(S.crew[si]); if(o.slot) S.lit = {man:o.select, slot:o.slot}; choose(si); if(o.say) say(o.say); } }   /* UI SIX __THE_BAG_AND_THE_MAN__: the end screen's LEVEL UP opens on LEVEL UP */   /* __THE_SPOILS__: open on the man he tapped */   /* __THE_DOG_HE_CAN_FIND__: the buy's man, his belt lit, the line saying it */
   if(!held) keep();   /* __WHO_YOU_HIRE_FIGHTS__: the screen he sees is the company the fight gets, from the first look */
   if(Array.isArray(o.fight)){ afterFight(o.fight); if(viewFor(S.crew[S.sel]) === 'level' && S.view !== 'level'){ S.view = 'level'; draw(); } }   /* a level he just earned opens on LEVEL UP */
   try{ campSoon(); }catch(e){}   /* __THEIR_CAMP_BEHIND__ */

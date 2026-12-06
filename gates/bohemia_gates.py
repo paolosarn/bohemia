@@ -9957,6 +9957,15 @@ GATES = [
      "layer's 'end screen' row defers to MOTION's door (__ONE_DOOR_ONE_GROW__). On the demo upright and on its side and the alpha upright, "
      "the loot screen opened and closed the shell's own way: G1 MOTION on, one grow in and one fold out, both MOTION's; G2 MOTION off, the "
      "pop layer's once each; G3 nothing threw; PLANTED: the row's door taken off, two grows in, red. About 30 s a walk", True),
+    ('THE BAG IN HIS GAME', ['node', 'gates/the_bag_in_his_game_gate.js'],
+     "UI NINE gate, 12/6, VAMILY rule 519(a)(b)(c) (Paolo 12/6: 'Bro sos the inventory level up shit is broken rn its insane'; 'I bought "
+     "a dog idk how to equip it'): his game walked the way he plays it on a phone (the published site, real touches): a new game, the "
+     "kennel's dog, a real fight on AUTO, LOOT ALL, a level waiting (the fight queue's XP, SEEDED and said), the stash full to its cap "
+     "(SEEDED and said), the crew screen through the phone. D1 the kennel's buy opens the crew screen on the man who has the dog, BELT (DOG) "
+     "lit, the phone's DONE up; D2 back at the kennel he says it with his own face; D3 one tap on a dog in the stash puts it on the man "
+     "shown; F1 the fight; L1 LEVEL UP opens on the man with a level, clear and fitting; L2 RAISE THEM and a perk; S1 the full stash on the "
+     "BAG side: every piece on the glass, none under the phone, his eight clear of his body, the page fits; S2 a weapon's card clear of "
+     "the phone; S3 nothing threw; then his save on its side (S1, S2); PLANTED: the fitter as it was, S1 red. About 7 min", True),
     ('THE BAG AND THE MAN', ['node', 'gates/the_bag_and_the_man_gate.js'],
      "UI SIX gate, 12/2, VAMILY rule 508 (Paolo 12/2: 'you keep trying to have the inventory and level up perk choice on the same screen, "
      "it should be toggle for real'): the crew screen's one flip (BAG / LEVEL UP, in its top bar, carried by the phone). On the demo upright "

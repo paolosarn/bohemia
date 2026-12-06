@@ -47,6 +47,13 @@
   /* who takes it: a man with an empty belt, the shop strip's man first, else YOU, else the first (rule 210) */
   function man() { var S = HOST.S(), crew = HOST.crew(), free = crew.filter(function (m) { return !(m.gear && m.gear.belt); });
     return free.filter(function (m) { return m.name === S.shopMan; })[0] || free.filter(function (m) { return m.main; })[0] || free[0] || null; }
+  /* UI NINE 12/6 __THE_DOG_HE_CAN_FIND__ (VAMILY rule 519(a), Paolo 12/6: 'I bought a dog idk how to equip it'): the buy says WHO has
+     it, by name, from his own face (whoSays), never 'you keep the dog' from the dog man's mouth. draft:true */
+  function whoHas(m, it) { return (m.main ? 'The ' + it.name + ' is on your belt.' : m.name + ' has the ' + it.name + ' on his belt.') + ' In a fight, LET GO sets it on them.'; }
+  function mine(m, it) { return (m.main ? 'The ' + it.name + ' is on my belt.' : 'I have the ' + it.name + ' on my belt.') + ' In a fight, LET GO and it bites.'; }   /* from his own mouth */
+  /* his face and his name over the line, under the dog man's (the screen's own mouth, HOST.manSays) */
+  function whoSays(body) { var b = root.__DOG_BOUGHT; if (!b || !b.man || !HOST.manSays || b.shown === b.n) return; b.shown = b.n;
+    try { body.appendChild(HOST.manSays({ name: b.man, main: b.main, look: b.look }, b.mine || b.said)); } catch (e) {} }
   /* where it goes with no free belt: every man's is full, or the shop knows no company yet (the crew screen puts it on a belt) */
   function noBelt() { return HOST.crew().length ? 'Every belt is full: it waits in your stash.' : 'It waits in your stash. Put it on a man\'s belt on the crew screen.'; }   /* draft:true */
   function bought(at) { var S = HOST.S(), re = at === 'kennel' ? /^kennel:/ : /^dogs:/; return ((S.sold || {})[HOST.soldKey()] || []).some(function (x) { return re.test(x); }); }
@@ -81,7 +88,7 @@
     var S = HOST.S(), now = HOST.finger(e), twice = now1 || (TAP.i === i && TAP.at === at && now - TAP.t < 450), said;
     TAP.i = i; TAP.t = now; TAP.at = at; if (at !== 'kennel') { S.stallSel = null; HOST.gearOff(); }
     var m = man();
-    if (twice) { TAP.i = -1; TAP.sel = -1; said = buy(it, at); }
+    if (twice) { TAP.i = -1; TAP.sel = -1; said = buy(it, at); var b0 = root.__DOG_BOUGHT; if (at === 'kennel' && b0 && b0.man && b0.said === said) said = 'Sold. He knows the belt, and he knows the bite.'; }   /* UI NINE: the dog man's own word; WHO has it is said by that man's face (whoSays). draft:true */
     else { TAP.sel = i; said = 'The ' + it.name + ': ' + HOST.money(it.price) + '. ' + (m ? (m.main ? 'It goes on your belt.' : 'It goes on ' + HOST.manWord(m) + '\'s belt.') : noBelt()) + ' Tap it twice to buy.'; }   /* draft:true */
     if (at === 'kennel') { HOST.openB('dogs', said); return; }   /* WORLD 26: the dog man says it, from his own mouth (rule 19) */
     S.stallSaid = said;
@@ -98,10 +105,13 @@
     var ix = S.stock[sk].indexOf(it); if (ix >= 0) S.stock[sk].splice(ix, 1);
     S.sold = S.sold || {}; (S.sold[HOST.soldKey()] = S.sold[HOST.soldKey()] || []).push(sk + ':' + it.id);   /* [the shelf restocks]: bought stays bought this delivery */
     var item = { id: it.id, kind: 'dog', name: it.name, base: it.base, price: it.price, icon: it.icon, line: it.line, nums: it.nums, keep: true }, said;
-    if (m) { said = HOST.wear(item, m, { slot: 'belt', was: null, drops: null }); HOST.post('buyArms', { item: item, wornBy: m.name, slot: 'belt' }); HOST.sfx('equip'); }
+    if (m) { HOST.wear(item, m, { slot: 'belt', was: null, drops: null }); HOST.post('buyArms', { item: item, wornBy: m.name, slot: 'belt' }); HOST.sfx('equip'); said = whoHas(m, item); }
     else { HOST.stash(item); HOST.post('buyArms', { item: item }); HOST.sfx('pickup'); said = 'Yours. ' + noBelt(); }   /* draft:true */
-    root.__DOG_BOUGHT = { id: item.id, price: item.price, man: m ? m.name : null, main: !!(m && m.main), at: it.at, place: S.place && S.place.name, n: ((root.__DOG_BOUGHT || {}).n | 0) + 1 };
-    HOST.shelf(); return said;
+    root.__DOG_BOUGHT = { id: item.id, price: item.price, man: m ? m.name : null, main: !!(m && m.main), look: m ? m.look || null : null, said: said, mine: m ? mine(m, item) : null, at: it.at, place: S.place && S.place.name, n: ((root.__DOG_BOUGHT || {}).n | 0) + 1 };
+    HOST.shelf();
+    /* UI NINE __THE_DOG_HE_CAN_FIND__ (rule 519(a)): the crew screen opens on the man who has it, his belt lit, the line saying it */
+    if (m && HOST.crewOn) try { HOST.crewOn(m.name, said, 'belt'); } catch (e) {}
+    return said;
   }
   /* the screen hands what it borrows once; the gate's door: o.day moves the map's day (a later delivery: restock), o.cash puts
      batteries in the purse, o.stall opens THE STALL */
@@ -112,6 +122,7 @@
   function kennel(host, body, acts, line) {
     HOST = host || HOST; var S = HOST.S(), L = (S.stock && S.stock.kennel) || [];
     body.appendChild(HOST.speak('dogs', line || (L.length ? 'Bred mean, trained to come back. One on a belt, you let it go when they close in.' : 'Sold my last one. Come back for the next litter.')));   /* draft:true */
+    whoSays(body);   /* UI NINE: who has the dog just bought, his own face */
     acts.appendChild(lines(HOST, 'kennel'));
     root.__THE_KENNEL = { place: S.place && S.place.name, dogs: L.map(function (d) { return { id: d.id, price: d.price, at: d.at }; }), man: (man() || {}).name || null };
   }
