@@ -98,7 +98,7 @@ html.boh-phone-on body:has(#sbody) #bmcorner{display:none!important}
 html body #sheet #sbody .act.hlock{box-shadow:inset 0 0 0 300px rgba(24,19,14,.7)!important;color:#b0a38c!important}html body #sheet #sbody .act.hlock span,html body #sheet #sbody .act.hlock em.hcost span{color:#a09480!important}html body #sheet #sbody .act.hlock em.hcost span:first-child{color:#ffc95a!important;font-weight:700}.hearned{font-size:11px;letter-spacing:1px;color:#e2b052;margin:2px 0 4px}   /* rule 497: a building not earned yet, its receipt darkened from inside (an inset shadow paints over the paper, under the words), its way in bright gold so it reads; the count of what is open (HOME BASE 6) */
 html body #sheet #sbody .act.hmore{box-shadow:inset 0 0 0 300px rgba(24,19,14,.55)!important;color:#ffc95a!important;align-items:center!important;justify-content:center!important}html body #sheet #sbody .act.hmore>span{color:#ffc95a!important;letter-spacing:2px;font-size:14px}html body #sheet #sbody .act.hmore em{color:#e8dec8!important}   /* plan G (HOME BASE 7): MORE reads as the way to the rest, not one more build */
 @media (orientation:landscape){.acts.two.three{grid-template-columns:repeat(6,minmax(0,1fr))}}   /* __HIS_OWN_BUILDINGS__ */
-@media (orientation:landscape){.acts.two.three.seven{grid-template-columns:repeat(7,minmax(0,1fr))}.acts.two.three.seven .act{padding-left:3px;padding-right:2px}.acts.two.three.seven .act em,.acts.two.three.seven .act em.hcost span{font-size:8.4px;letter-spacing:-.2px}}   /* HOME BASE 7 12/4: thirteen to build (THE SOIL's fields made it 13 on 11/29) took a third row on its side and left the camera 49 px; seven across keeps it two rows and the desk under 70 percent of the glass */
+@media (orientation:landscape){html body #sheet #sbody .acts.two.three.seven{grid-template-columns:repeat(8,minmax(0,1fr))!important;gap:4px!important}html body #sheet #sbody .acts.two.three.seven .act{padding-left:4px!important;padding-right:3px!important}.acts.two.three.seven .act em,.acts.two.three.seven .act em.hcost span{font-size:8.2px;letter-spacing:-.35px}}   /* HOME BASE 7 12/4: thirteen to build took a third row on its side and left the camera 49 px; seven across kept it two rows. HOME BASE 9 12/6: the bosses' seed store, vat and cold room made it sixteen and the third row came back (the sheet 261 px, the camera 49): eight across, every word still whole, two rows to sixteen, the desk 213 px of 310 */
 .hplanrow{position:relative}.hcan{position:absolute;right:0;top:4px;bottom:0;display:flex;flex-direction:column;justify-content:center;align-items:stretch;gap:2px;font-size:10px;letter-spacing:1px;pointer-events:none}.hcan b{display:none;font-weight:normal;margin-right:4px}.hcan span{text-align:center;padding:0 4px;border:1px dashed rgba(239,228,204,.35);border-radius:3px;opacity:.5}.hcan span.on{opacity:1;border:1px solid #e2b052;color:#e2b052}
 @media (orientation:landscape){.hcan{flex-direction:row;align-items:center;gap:6px}.hcan b{display:inline}}
 .hplanrow .hcan{position:static;flex-direction:row;flex-wrap:wrap;align-items:center;gap:4px 5px;margin:3px 0 1px}.hplanrow .hcan b{display:inline}   /* __HIS_PLACE_SEEN_AS_HE_WILL_SEE_IT__: no plan beside it (rule 458(c)), what his place can do is one row under the speaker */   /* __WHAT_YOU_BUILD_OPENS_A_DOOR__: lit what his place can do, dashed and dim what is still shut */
@@ -112,8 +112,7 @@ html body #sheet #sbody .act.hmore{box-shadow:inset 0 0 0 300px rgba(24,19,14,.5
 .hpaint{display:flex;gap:5px;margin-top:6px}.hpaint .hsw{flex:1;min-width:0;min-height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;background:var(--plate);color:var(--ink);border:1px solid var(--line);border-radius:6px;font:inherit;font-size:10px;letter-spacing:1px;padding:4px 2px}
 .hpaint .hsw i{display:block;width:26px;height:18px;border-radius:3px;border:1px solid rgba(0,0,0,.5)}.hpaint .hsw.bare i{border:1px dashed rgba(239,228,204,.6);background:transparent}.hpaint .hsw.on{border-color:var(--gold);box-shadow:inset 0 0 0 1px rgba(244,207,124,.5)}
 .hjobs-h{margin:10px 0 0;font-size:11px;letter-spacing:2px;color:var(--dim)}.acts.two.hjobs{margin-top:4px}
-html body #sheet.hside.hstation .hlook,html body #sheet.hside.hstation .hpaint,html body #sheet.hside.hstation .hsign{flex:none}
-.hname{display:flex;gap:6px;margin-top:8px}.hname input{flex:1;min-height:44px;font:inherit;font-size:14px;background:#f1e8d2;color:#1f1710;border:1px solid var(--line);border-radius:5px;padding:0 8px;text-transform:uppercase}
+.hname{display:flex;gap:6px;margin-top:8px}.hname>.act{min-width:72px;justify-content:center}.hname input{flex:1;min-height:44px;font:inherit;font-size:14px;background:#f1e8d2;color:#1f1710;border:1px solid var(--line);border-radius:5px;padding:0 8px;text-transform:uppercase}
 .act{min-height:48px;text-align:left;background:var(--plate);color:var(--ink);border:1px solid var(--line);
   border-radius:6px;font:inherit;padding:8px 10px;display:flex;justify-content:space-between;gap:8px;align-items:center}
 .act[disabled]{opacity:.45}
@@ -170,17 +169,17 @@ html body #sheet.ns-d1 #sbody .act.client>em{float:right;margin:1px 0 0 8px!impo
 #sheet.hstation .act[data-grind][disabled]{min-height:48px;font-size:13px;letter-spacing:2px;box-shadow:none;border-color:var(--line)}
 #sheet.hstation .act[data-home]{min-height:42px;padding-top:4px;padding-bottom:4px;font-size:12px}
 #sheet.hstation .act[data-home] em{font-size:10px}
-#sheet.hside{top:0;border-top:0;border-left:2px solid var(--gold);padding:8px 10px 10px 12px;display:flex;flex-direction:column;box-shadow:-8px 0 16px rgba(0,0,0,.6)}
-#sheet.hside.hsl{border-left:0;border-right:2px solid var(--gold);box-shadow:8px 0 16px rgba(0,0,0,.6)}
-html body #sheet.hside.hstation.on #sbody,html body #sheet.hside.hstation.on #sbody:has(> .who){display:flex!important;flex-direction:column;flex:1 0 auto;padding-right:0!important}   /* over the density layer's block (UI, ns-d1) */
-html body #sheet.hside.hstation .acts{margin-top:auto!important;padding-top:10px;align-self:stretch!important}
-html body #sheet.hside.hstation .acts.two{grid-template-columns:repeat(2,minmax(0,1fr))!important}   /* the yard's men and the carts, two across in the column */
-#sheet.hside .who{gap:8px;padding-right:40px}
-#sheet.hside .face{width:56px;height:56px;flex:0 0 56px}
-html body #sheet.hside.hstation .act[data-grind]{flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:84px;padding:8px 10px}
-html body #sheet.hside.hstation .act[data-grind]>span{flex:none;text-align:center;font-size:22px;letter-spacing:8px;margin-right:-8px}
-html body #sheet.hside.hstation .act[data-grind][disabled]>span{font-size:13px;letter-spacing:2px;margin-right:0}
-html body #sheet.hside.hstation .act[data-grind]>em{white-space:normal;text-align:center;border-left:0!important;padding:5px 10px 0!important;border-top:1px dashed rgba(42,34,26,.4)}
+/* rule 498's next (HOME BASE 9 12/6, records/BOHEMIA_HOME_BASE_HIS_SHEETS_ALONG_THE_BOTTOM_12_6_26.md): sideways a station's sheet lies
+   along the bottom like a town's (it was a column the glass tall on the phone's side): the man's line with MOVE PAINT SIGN at the
+   right of the same row (where a town puts its tabs), the choices in a row under it, every word whole (the column cut them) */
+html body #sheet.hside.hstation.on #sbody,html body #sheet.hside.hstation.on #sbody:has(> .who){display:grid!important;grid-template-columns:minmax(0,1fr) auto;column-gap:10px;row-gap:6px;align-items:center;padding-right:0!important}   /* over the density layer's block (UI, ns-d1) */
+html body #sheet.hside.hstation.on #sbody>*{grid-column:1/-1;margin-top:0!important}
+html body #sheet.hside.hstation.on #sbody>.who{grid-column:1;grid-row:1}
+html body #sheet.hside.hstation.on #sbody>.hlook{grid-column:2;grid-row:1;align-self:center}
+html body #sheet.hside.hstation .hlook .hlb{flex:0 0 auto;min-width:92px}
+html body #sheet.hside.hstation .acts,html body #sheet.hside.hstation .acts.two{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))!important;gap:6px;align-self:stretch!important}
+#sheet.hside .who{gap:8px}
+#sheet.hside .face{width:48px;height:48px;flex:0 0 48px}
 /* the shelf and the bag: square slots, Battle Brothers' stash grid */
 .gridh{margin:10px 0 4px;font-size:11px;letter-spacing:1px;color:var(--dim)}.gridh .newstock{float:right;letter-spacing:1px;color:var(--dim)}.gridh .newstock.fresh{color:var(--gold)}   /* the shops' clock (ECONOMY SIX, rule 504(a)) */
 .campf{margin:8px 0;padding:8px 8px 2px;border:1px solid var(--line);background:rgba(255,235,200,.03)}.campf b{display:block;font-size:12px;letter-spacing:1px;color:var(--gold)}.campf p{margin:4px 0 6px;font-size:11px;line-height:1.4;color:var(--ink)}.gridh.warn{color:#e2a35a}   /* __THE_CAMP__ */
@@ -2453,7 +2452,7 @@ function buildSheet(body, acts, line){
     acts.appendChild(row);
   });
   if(S.home && S.home.planted && !fd) try{ homePlaceRows(acts); }catch(e){}   /* __HIS_OWN_BUILDINGS__ */
-  if(acts.classList.contains('three') && acts.children.length > 12) acts.classList.add('seven');   /* HOME BASE 7: two rows on its side, whatever the count up to fourteen */
+  if(acts.classList.contains('three') && acts.children.length > 12) acts.classList.add('seven');   /* HOME BASE 7: two rows on its side; eight across since HOME BASE 9 12/6, so up to sixteen */
   if(fd){ var mo = act(FW.more || 'MORE', String(FW.more_sub || '{n} MORE').replace('{n}', fdHid), function(){ S.homeMore = true; openB('build'); }); mo.dataset.more = String(fdHid); mo.classList.add('hmore');
     mo.setAttribute('aria-label', 'more: ' + fdHid + ' more to build'); acts.appendChild(mo); }   /* plan G: the whole desk is one tap away */
   var sl = document.createElement('div'); sl.className = 'slots';
@@ -3337,17 +3336,18 @@ function homeStationLay(){ var sh = document.getElementById('sheet'); if(!sh) re
   if(!k && HF.on && !HST.off && S.open === 'person' && S.person && S.person.resident && homeLookOn()) k = 'p:' + S.person.name;   /* __HIS_PLACE_HIS_WAY__: one who lives there, a station */
   if(!k && HF.on && !HST.off && S.open === 'hname' && homeLookOn()) k = 'gate';   /* the name: the camera on the plate at his gate */
   var n = k ? homeStationLot(k) : null, on = n != null, side = on && view.W > view.H;
-  var right = !(FIT.phone && FIT.phone.side === 'left');
-  sh.classList.toggle('hstation', on); sh.classList.toggle('hside', side); sh.classList.toggle('hsl', side && !right);
+  sh.classList.toggle('hstation', on); sh.classList.toggle('hside', side);
   if(on !== HST.on || k !== HST.k) HF.dirty = true; HST.on = on; HST.k = on ? k : null;
-  if(!side) sh.style.top = '';
   if(!on){ window.__HOME_STATION = null; return; }
-  var W = view.W, H = view.H;
-  if(side){ var PW = Math.round(Math.max(280, Math.min(380, W * .36)));   /* the column the phone stood in */
-    sh.style.top = '0px'; sh.style.bottom = '0px'; sh.style.setProperty('--sheet-b', '0px'); sh.style.maxHeight = 'none'; sh.style.width = PW + 'px'; sh.style.left = (right ? W - PW : 0) + 'px';
-    HST.R = { X: right ? 0 : PW, Y: 0, W: W - PW, H: H }; }
-  else { sh.style.maxHeight = Math.round(H * .52) + 'px'; var hh = sh.offsetHeight || Math.round(H * .3); HST.R = { X: 0, Y: 0, W: W, H: Math.max(140, H - hh) }; }
+  /* rule 498's next (HOME BASE 9 12/6, records/BOHEMIA_HOME_BASE_HIS_SHEETS_ALONG_THE_BOTTOM_12_6_26.md): both ways the sheet lies
+     along the bottom where placeChrome laid it, the towns' way (sideways it was a column the glass tall on the phone's side, HOME BASE 4
+     11/26, and cut the yard's choices to '+35% XP, 3 FIG...'); the footage above it, framed on the thing */
+  var H = view.H, cap = homeStationCap(side); sh.style.maxHeight = Math.round(H * cap.k) + 'px';
+  var hh = sh.offsetHeight || Math.round(H * .3); HST.R = { X: 0, Y: 0, W: view.W, H: Math.max(cap.floor, H - hh) };
   window.__HOME_STATION = { key: k, lot: n, side: side, region: [HST.R.X, HST.R.Y, HST.R.W, HST.R.H] }; HF.dirty = true; }
+/* how much of the glass a station's sheet may take, and the footage it always leaves above it: upright half (as it was); sideways two
+   thirds, at least 96 px of footage (the BUILD desk leaves 97, rule 498) */
+function homeStationCap(side){ return side ? { k: .66, floor: 96 } : { k: .52, floor: 140 }; }
 (function(){ var pc = placeChrome; placeChrome = function(){ var r = pc.apply(this, arguments); try{ homeStationLay(); }catch(e){} return r; }; })();
 (function(){ var hd = hide; hide = function(){ var r = hd.apply(this, arguments); try{ homeStationLay(); }catch(e){} return r; }; })();
 window.__HOME_FEED_VIEW = function(){ if(!HF.on || !HF.V) return null; var V = HF.V; return { x: V.x, y: V.y, w: V.w, h: V.h, X: V.X, Y: V.Y, W: V.W, H: V.H, z: V.z, moving: HST.moving, on: HST.on, shows: HF.shows | 0, paints: HF.paints | 0, k: HST.k, lot: HST.k ? homeStationLot(HST.k) : null, R: HST.R, cam: HF.cam, sh: HF.fit && HF.fit.sh, err: HF.err || null }; };   /* read only, for the gate */
@@ -3554,8 +3554,8 @@ function homeJobSet(p, lk){ homeLookSend([{ what: 'job', key: p.name, val: lk }]
 /* upright, the station's camera frames what the sheet leaves: a sheet that grows after it was laid (a row of choices opened, a face
    come in, the UI's page-turn landing) lays the camera again (measured: the tank's sheet grew 206 -> 250 px after it was laid, and lay
    44 px over the footage) */
-try{ if(window.ResizeObserver) new ResizeObserver(function(){ var sh = document.getElementById('sheet'); if(!HST.on || !HST.R || !sh || sh.classList.contains('hside')) return;
-  var hh = sh.offsetHeight; if(Math.abs(Math.max(140, view.H - hh) - HST.R.H) > 2) homeStationLay(); }).observe(document.getElementById('sheet')); }catch(e){}
+try{ if(window.ResizeObserver) new ResizeObserver(function(){ var sh = document.getElementById('sheet'); if(!HST.on || !HST.R || !sh) return;
+  var hh = sh.offsetHeight; if(Math.abs(Math.max(homeStationCap(sh.classList.contains('hside')).floor, view.H - hh) - HST.R.H) > 2) homeStationLay(); }).observe(document.getElementById('sheet')); }catch(e){}
 /* the map sends his place back after a change: the person's jobs read again (who works what is the map's to decide) */
 window.addEventListener('message', function(e){ var d = e.data || {}; if(d.type !== 'BOHEMIA_HOME') return;
   try{ if(S.open === 'person' && S.person && S.person.resident) homeResidentTalk(S.person); }catch(er){} });

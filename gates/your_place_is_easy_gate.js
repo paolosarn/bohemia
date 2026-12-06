@@ -138,6 +138,11 @@ let p3b = false; try { p3b = spotsOk(P3b); } catch (e) { p3b = false; }
 ok('P3 planted: the same spots backwards, and with the road block put in, each read red on A1\'s test', !spotsOk(P3a) && !p3b);
 const gv = [H.gives(SP[0].g), H.gives(SP[SP.length - 1].g)];
 ok('A2 what a spot gives, in a few words: "' + gv.join('" / "') + '"', /^Water and a road\. Quiet\.$/.test(gv[0]) && /Raiders near\.$/.test(gv[1]) && gv.every(t => t.length <= 40), JSON.stringify(gv));
+/* HOME BASE 9 12/6 (HOME BASE 8's NEXT 3): the best mark tapped said 'That one. Water, a road and power. Quiet.', 41 letters, one over
+   rule 492's cap: the whole line is held to the cap, the last give goes first (the marks still show it) */
+{ const g3 = { water: 3, road: 3, power: 2, food: 0, scrap: 0, danger: 0 }, pk = H.step({ offer: true, open: true, picked: { rank: 0, g: g3 } }).line, sp = H.step({ offer: true, open: true, picked: { rank: 1, g: g3 } }).line;
+  ok('A2c the best mark tapped fits rule 492\'s 40 ("' + pk + '", ' + pk.length + '); another mark keeps all three ("' + sp + '")', pk.length <= 40 && /^That one\. Water and a road\. Quiet\.$/.test(pk) && /^Water, a road and power\. Quiet\.$/.test(sp), JSON.stringify([pk, sp]));
+  const plantedPk = 'That one. ' + H.gives(g3); ok('P planted: the line as it was (' + plantedPk.length + ' letters) reads red on A2c\'s cap', plantedPk.length > 40); }
 /* PLAN A2, THE REST (HOME BASE 8 12/5): scrap and food are counted blocks, stepped by the data; they count once each in the score; the
    words name them after water, a road and power, three at most; a grade from data without them (an old mod) has none */
 const gA = H.grade({ district: 'suburb', near: { water: 1, road: 1, power: 9, danger: 20, scrap: 7, food: 2 } }), gB = H.grade({ district: 'suburb', near: { water: 1, road: 1, power: 9, danger: 20, scrap: 0, food: 0 } });

@@ -62,7 +62,8 @@
          whole yard again. PLANTED: the message says not planted, no camera.
      F8  ONCE AND IN THE GROUND (rule 479, HOME BASE 3 11/22): every camera, each thing and each person drawn once, each on his shadow.
     F9  THE STATION (rule 481(b), HOME BASE 4 11/26): a tap on the grinder zooms the camera onto its lot and lays the sheet for the way
-        the phone is held (sideways a column beside the footage, upright under it), never over the footage; one bundle per body
+        the phone is held (under it both ways, the towns' way: AMENDED 12/6 by HOME BASE 9, rule 498's next, sideways it was a column
+        beside the footage), never over the footage; one bundle per body
         waiting; the camera back out when it shuts; the footage painted six times a second standing still. PLANTED: each red.
     F10 THE CAMERAS ON PATROL (rule 482, HOME BASE 4 11/26): eight seconds into a camera's round it has pushed in on what is going on,
         his people on the footage move. PLANTED: the patrol stood down, red.
@@ -546,8 +547,9 @@ async function phoneText(P) { return P.evaluate(() => { const e = document.query
       const gb22 = await fr.evaluate(() => { const b = document.querySelector('#sbody .act[data-grind]'); return b ? { t: b.textContent, off: b.disabled, say: (document.querySelector('#sbody .say p') || {}).textContent || '' } : null; }) || {};
       /* F9 THE STATION (HOME BASE 4 11/26, rule 481(b), his NO on home-base-the-grinder-11-22: 'this has to be made for horizontal and
          vertical phone wielding... sideways like you didn't even try'): a tap on his grinder points the camera at it (zoomed, the lot on the
-         glass) and lays the sheet for the way the phone is held: sideways a column beside the footage the whole glass tall, its buttons in
-         its lower half; upright under the footage, under 55 percent of the glass; the footage and the sheet never overlap; every press
+         glass) and lays the sheet for the way the phone is held: sideways along the bottom the glass's width, two thirds of it at most
+         (AMENDED 12/6, HOME BASE 9, rule 498's next: it was a column the glass tall); upright under the footage, under 55 percent of the
+         glass; the footage and the sheet never overlap; every press
          44 px and on the glass. The bodies waiting lie on its lot, one bundle each. PLANTED: the station off (the sheet as it was), red. */
       await P.waitForTimeout(700);
       const still9 = () => fr.evaluate(async () => { let last = '', same = 0; for (let i = 0; i < 40 && same < 3; i++) { const r = document.getElementById('sheet').getBoundingClientRect(), v = window.__HOME_FEED_VIEW() || {}; const k = [r.left, r.top, r.width, r.height].map(Math.round).join(',') + (v.moving ? 'm' : '');
@@ -561,11 +563,11 @@ async function phoneText(P) { return P.evaluate(() => { const e = document.query
         return { side: sc.width > sc.height, W: Math.round(sc.width), H: Math.round(sc.height), st, z: v ? +v.z.toFixed(2) : 0, S, R, ov, lot, grind: rr(document.querySelector('#sbody .act[data-grind]')), more: rr(document.querySelector('#sbody .act[data-home="more"]')), pile: d ? d.pile : -1, v }; });
       const good9 = (g) => { if (!g.st || !g.R || !g.grind || !g.more) return false; const on = (b) => b[0] >= 0 && b[1] >= 0 && b[2] <= g.W + 1 && b[3] <= g.H + 1 && b[3] - b[1] >= 44;
         const lotIn = !!g.lot && g.lot[0] >= g.R[0] && g.lot[0] <= g.R[2] && g.lot[1] >= g.R[1] && g.lot[1] <= g.R[3];
-        const lay = g.side ? (g.S[0] >= g.R[2] - 1 || g.S[2] <= g.R[0] + 1) && g.S[3] - g.S[1] >= g.H * .95 && g.grind[1] >= g.S[1] + (g.S[3] - g.S[1]) * .4 && g.st.side
+        const lay = g.side ? g.S[1] >= g.R[3] - 1 && g.S[2] - g.S[0] >= g.W * .9 && g.S[3] - g.S[1] <= g.H * .66 + 2 && g.st.side
                            : g.S[1] >= g.R[3] - 1 && g.S[3] - g.S[1] <= g.H * .55 && !g.st.side;
         return g.ov <= g.W && g.z <= 1 && lotIn && lay && on(g.grind) && on(g.more); };   /* AMENDED 11/28 (ONE CAMERA, ask row 788): the whole picture steps back above the sheet, never pushed in (was z >= 1.5) */
       const g9 = await geo9(), dead9 = await F.evaluate(() => BohemiaHomeMap.grinder().dead | 0);
-      ok('F9 THE STATION (' + (g9.side ? 'sideways' : 'upright') + '): the one camera\'s whole picture at ' + g9.z + 'x, the grinder\'s plot ' + (g9.st && g9.st.lot) + ' on it, the footage ' + JSON.stringify(g9.R) + ' and the sheet ' + JSON.stringify(g9.S) + ' overlap ' + g9.ov + ' px, ' + (g9.side ? 'the sheet a column the glass tall, GRIND in its lower half' : 'the sheet under the footage, under 55 percent of the glass') + ', GRIND and BUILD MORE 44 px and on the glass',
+      ok('F9 THE STATION (' + (g9.side ? 'sideways' : 'upright') + '): the one camera\'s whole picture at ' + g9.z + 'x, the grinder\'s plot ' + (g9.st && g9.st.lot) + ' on it, the footage ' + JSON.stringify(g9.R) + ' and the sheet ' + JSON.stringify(g9.S) + ' overlap ' + g9.ov + ' px, ' + (g9.side ? 'the sheet along the bottom the glass wide, two thirds at most' : 'the sheet under the footage, under 55 percent of the glass') + ', GRIND and BUILD MORE 44 px and on the glass',
         good9(g9), JSON.stringify(g9));
       ok('F9 the bodies waiting lie on the grinder\'s lot, one bundle each (' + g9.pile + ' drawn, ' + dead9 + ' waiting)', g9.pile === Math.min(6, dead9) && dead9 >= 1, JSON.stringify({ pile: g9.pile, dead9 }));
       await close15(); await fr.evaluate(() => window.__HOME_FEED_NO_STATION(true));

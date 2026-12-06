@@ -11149,8 +11149,8 @@ GATES = [
      "sign cleaned to what it can paint; W4 a job is a lot or REST. ON THE DEMO upright and sideways, every choice by a real tap: H1 MOVE (lots lit, moved, the "
      "rest where they stood); H2 PAINT (LIME lifts the tank's pixels, TAR through the clinic's door drops the roof's); H3 SIGN; H4 ITS NAME (the camera's name "
      "line, ANOTHER, OK, the gate's plate); H5 WHO WORKS WHAT (WORKS AT, the map puts him there, the footage stands him at it); H9 WHAT HE CALLS THEM "
-     "(NAME on a person, kept); H6 every sheet laid both ways "
-     "at 44 points; H7 at 4x his look adds no held frame; H8 KEPT after the page is shut and opened again; each planted with his look off at the map, red. "
+     "(NAME on a person, kept); H6 every sheet laid along the bottom both ways (12/6, rule 498's next: sideways it was a column), "
+     "no choice's words cut, at 44 points; H7 at 4x his look adds no held frame; H8 KEPT after the page is shut and opened again; each planted with his look off at the map, red. "
      "About 4 minutes a way; --engine a second", False),
     ('YOUR PLACE, PLANTED', ['node', 'gates/home_base_gate.js'],
      "HOME BASE gate, 11/8, rule 437(b) (PAOLO 11/3: 'you plant your part of the city kind of wherever you want... a smart system... the daily battery usage... "

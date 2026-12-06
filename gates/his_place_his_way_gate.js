@@ -24,8 +24,10 @@
          gate says it. PLANTED: the same tap opens nothing, red.
      H5  WHO WORKS WHAT: a tap on one who lives there: WORKS AT; a tap on a build nobody works: the map puts him on it and the footage
          stands him at it. PLANTED: the map back to the old order, red.
-     H6  LAID BOTH WAYS (481(b)): the thing's sheet with MOVE, PAINT, SIGN, the name's sheet and the person's sheet: sideways a column
-         beside the footage, upright under it, never over it; every button on the glass and 44 points tall.
+     H6  LAID BOTH WAYS (481(b); AMENDED 12/6 by HOME BASE 9, rule 498's next, records/BOHEMIA_HOME_BASE_HIS_SHEETS_ALONG_THE_BOTTOM_12_6_26.md):
+         the thing's sheet with MOVE, PAINT, SIGN, the name's sheet and the person's sheet lie along the bottom both ways, the towns'
+         way (sideways it was a column beside the footage), the footage above, never over it; sideways the glass's width and two thirds
+         of its height at most; every button on the glass and 44 points tall, and no choice's words cut short.
      H7  NEVER CHOPPY (480(c)): the phone slowed four times, three seconds with his look off and three with everything painted and
          signed: the footage paints at its own six a second and his look adds no frame held past 50 ms (one at most, the spread).
      H8  KEPT: saved, the page shut and opened again (CONTINUE): the tank where he put it, its paint, its sign, the name, the job,
@@ -98,10 +100,11 @@ function tapper(P, fr) {
 const LAY = () => { const sc = document.getElementById('scene').getBoundingClientRect(), sh = document.getElementById('sheet').getBoundingClientRect(), v = window.__HOME_FEED_VIEW(), st = window.__HOME_STATION;
   const S = [sh.left - sc.left, sh.top - sc.top, sh.right - sc.left, sh.bottom - sc.top].map(Math.round), R = v ? [v.X, v.Y, v.X + v.W, v.Y + v.H].map(Math.round) : null;
   const ov = R ? Math.max(0, Math.min(R[2], S[2]) - Math.max(R[0], S[0])) * Math.max(0, Math.min(R[3], S[3]) - Math.max(R[1], S[1])) : -1;
-  const btn = [...document.querySelectorAll('#sbody button')].filter(b => b.offsetParent).map(b => { const r = b.getBoundingClientRect(); return { t: (b.dataset.look || b.dataset.paint || b.dataset.job || b.textContent || '').slice(0, 14), h: Math.round(r.height), on: r.left >= sc.left - 1 && r.right <= sc.right + 1 && r.top >= sc.top - 1 && r.bottom <= sc.bottom + 1 }; });
+  const cut = (b) => [b].concat([...b.querySelectorAll('*')]).some(e => e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).overflowX !== 'visible');   /* '+35% XP, 3 FIG...': the column cut them */
+  const btn = [...document.querySelectorAll('#sbody button')].filter(b => b.offsetParent).map(b => { const r = b.getBoundingClientRect(); return { t: (b.dataset.look || b.dataset.paint || b.dataset.job || b.textContent || '').slice(0, 14), h: Math.round(r.height), cut: cut(b), on: r.left >= sc.left - 1 && r.right <= sc.right + 1 && r.top >= sc.top - 1 && r.bottom <= sc.bottom + 1 }; });
   return { side: sc.width > sc.height, W: Math.round(sc.width), H: Math.round(sc.height), st, S, R, ov, btn }; };
-const laid = (g) => { if (!g.st || !g.R) return false; const lay = g.side ? (g.S[0] >= g.R[2] - 1 || g.S[2] <= g.R[0] + 1) && g.S[3] - g.S[1] >= g.H * .95 : g.S[1] >= g.R[3] - 1;
-  return lay && g.ov <= g.W && g.btn.length >= 1 && g.btn.every(b => b.on && b.h >= 44); };
+const laid = (g) => { if (!g.st || !g.R) return false; const lay = g.S[1] >= g.R[3] - 1 && (!g.side || (g.S[2] - g.S[0] >= g.W * .9 && g.S[3] - g.S[1] <= g.H * .66 + 2));   /* along the bottom both ways, the towns' way */
+  return lay && g.ov <= g.W && g.btn.length >= 1 && g.btn.every(b => b.on && b.h >= 44 && !b.cut); };
 
 (async () => {
   for (const prof of PROFS) {

@@ -76,14 +76,15 @@
   /* the best plantable spot among probes, nearest first on a tie; null if none (the spots' first) */
   function best(list) { return spots(list, 1)[0] || null; }
   /* what a spot gives, in a few plain words, from its grade (water and a road first: they weigh most); raiders near said plainly */
-  function gives(g) {
+  function gives(g, room) {
     if (!g) return ''; var W = (flowWords().gives) || {}, w = [];
     if (g.water >= 2) w.push(W.water || 'water'); if (g.road >= 2) w.push(W.road || 'a road'); if (g.power >= 2) w.push(W.power || 'power');
     if (g.food >= 2) w.push(W.food || 'food'); if (g.scrap >= 2) w.push(W.scrap || 'scrap');   /* plan A2 */
     w = w.slice(0, 3);   /* three at most: the line stays short (rule 492's cap); the marks say the rest */
-    var t = w.length ? (w.length > 1 ? w.slice(0, -1).join(', ') + ' and ' + w[w.length - 1] : w[0]) : (W.little || 'not much');
-    t = t.charAt(0).toUpperCase() + t.slice(1) + '.';
-    if ((g.danger | 0) >= 2) t += ' ' + (W.raiders || 'Raiders near.'); else if ((g.danger | 0) === 0) t += ' ' + (W.quiet || 'Quiet.');
+    var tail = (g.danger | 0) >= 2 ? ' ' + (W.raiders || 'Raiders near.') : (g.danger | 0) === 0 ? ' ' + (W.quiet || 'Quiet.') : '';
+    var say = function (w) { var t = w.length ? (w.length > 1 ? w.slice(0, -1).join(', ') + ' and ' + w[w.length - 1] : w[0]) : (W.little || 'not much'); return t.charAt(0).toUpperCase() + t.slice(1) + '.' + tail; };
+    var t = say(w);
+    while (room > 0 && t.length > room && w.length > 1) { w = w.slice(0, -1); t = say(w); }   /* HOME BASE 9 12/6: the whole line fits rule 492's cap ('That one. Water, a road and power. Quiet.' was 41): the last give goes, the marks still show it */
     return t;
   }
 
@@ -336,7 +337,7 @@
     if (c.going && c.travelling) return out('going');
     if (c.going && g && g.ok && c.target && c.at && Math.max(Math.abs(c.at[0] - c.target[0]), Math.abs(c.at[1] - c.target[1])) <= 1) return out('arrived', [btn('plant', true), btn('close')]);
     if (!c.open && !c.going) return c.later ? out('pill', [btn('pill', true)]) : out('offer', [btn('look', true), btn('later')]);
-    if (c.picked && c.picked.g) return out(c.picked.rank === 0 ? 'pick' : 'spot', [btn('walk', true), btn('close')], { gives: gives(c.picked.g) });   /* a mark on the map tapped */
+    if (c.picked && c.picked.g) { var pk = c.picked.rank === 0 ? 'pick' : 'spot'; return out(pk, [btn('walk', true), btn('close')], { gives: gives(c.picked.g, (F.line_max || 40) - says(pk, { gives: '' }).length - (says(pk, { gives: '' }) ? 1 : 0)) }); }   /* a mark on the map tapped; the line inside rule 492's cap */
     if (g && g.ok) return out('good', [btn('plant', true), btn('close')]);
     if (c.better) return out('bad', [btn('walk', true), btn('close')], { why: (F.why || {})[c.better.far ? 'far' : ((g && g.why) || 'nothing')] || '', dir: String(c.better.dir || '').toLowerCase() });   /* row 793: far, 'Nothing good near.' and the way */
     return out('none', [btn('close', true)]);   /* the one thing left to do: put it away and walk on */
