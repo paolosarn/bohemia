@@ -480,7 +480,18 @@ function placeTraits(){
   var has = function(t){ return S.traits.some(function(x){ return x.id === t.id; }); };
   refugeeTraits().forEach(function(t){ if(!has(t)) S.traits.unshift(t); });
   ledgerTraits().forEach(function(t){ if(!has(t)) S.traits.unshift(t); });
+  leaderTraits().forEach(function(t){ if(!has(t)) S.traits.unshift(t); });   /* FACTIONS TWO __THE_LEADERS_TALK__: what two leaders did, said first */
 }
+/* FACTIONS TWO 12/6 __THE_LEADERS_TALK__ (rule 527(b)): the web's situation cards (engine/bohemia_leaders.js at(): Battle Brothers' Well
+   Supplied, Ambushed Trade Routes, Mustering Troops, Preparing Feast, Short on Food, Disbanded Troops...), already in this screen's card
+   shape (buy_mult, sell_mult, stock_mult, recruits_mult, food_buy_mult, food_stock_mult, says by building): traitMult() reads them as it
+   reads a rolled card; caused_by 'leaders', so the dice never roll one */
+function leaderTraits(){ return (S.leaders && Array.isArray(S.leaders.traits) && !S.camp) ? S.leaders.traits.slice() : []; }
+/* the leader at the board (his look and his name from the web, one whole person on the feed, the board and the VOTE tab) */
+function webLeader(){ return S.leaders && S.leaders.leader && !S.camp ? S.leaders.leader : null; }
+/* the gossip the bar and the stall carry from the other towns (Battle Brothers' tavern rumour); priced: only what moved a price */
+function webGossip(priced){ var G = (S.leaders && S.leaders.gossip) || []; S.heardIds = S.heardIds || {};
+  for(var i=0;i<G.length;i++){ var g = G[i]; if(S.heardIds[g.id] || (priced && !g.price)) continue; S.heardIds[g.id] = true; return g; } return null; }
 /* RUN TWO [the neighbour takes the refugees], 10/18 (ECONOMY day 70: 'the raided town is not dearer, it is EMPTY... the dear town
    is the one NEXT to it, where the people went'; South Africa 2021, Los Angeles 1992). While FACTIONS' ledger marks RAIDED on the
    town NEAREST this one on the map's own cells (slices/bohemia_bar_news.js refugeesAt, the seats the map arrives at), this town
@@ -1672,8 +1683,10 @@ fetch('../records/target/settlement_rumours.json').then(function(r){ return r.js
    eleven only when every town in reach is told. The keeper's FIRST line each visit is one of them, free (newsFree). */
 if(window.BohemiaBarNews) BohemiaBarNews.load('../records/target/', function(){ if(TRAITS){ placeTraits(); restock(); } });   /* the refugees need the map's towns */
 function newsHere(){
-  if(!window.BohemiaBarNews || !BohemiaBarNews.ready()) return [];
-  return BohemiaBarNews.list({here:S.place, day:buildDay(), traits:TRAITS, ledger:S.ledger});
+  var web = ((S.leaders && S.leaders.gossip) || []).map(function(g){ return {id:g.id, kind:'web', says:g.says, draft:true}; });   /* FACTIONS TWO: what two leaders did, carried town to town */
+  if(!window.BohemiaBarNews || !BohemiaBarNews.ready()) return web;
+  var bn = BohemiaBarNews.list({here:S.place, day:buildDay(), traits:TRAITS, ledger:S.ledger});
+  return web.slice(0, 1).concat(bn.slice(0, 1), web.slice(1), bn.slice(1));   /* the newest of the leaders first, then the nearest town's own, by turns */
 }
 function nextNews(){
   S.heardIds = S.heardIds || {};
@@ -3630,6 +3643,12 @@ function townMixClose(){
   if(VAR) VAR.closedBoxes = {};   /* every visit afresh: a tier's picture object is shared by the towns that use it */
   var P = S.place || {}, M = P.mix; if(S.camp || !Array.isArray(M) || P.mixFor !== P.name) return;
   var RL = ['arms','smith','armourer','bar','barber','clinic','dogs','train'];   /* WORLD 26: the kennel and the yard are the town's own too (town_mix.json stations.pictured) */
+  /* FACTIONS TWO __THE_LEADERS_TALK__ (rule 527(b)): a deal opens the first gear shop this picture draws and keeps shut; a feud shuts the
+     weaker side's gear shop when the town has another door (never its last; never the kennel or the yard) */
+  var WS = S.leaders && S.leaders.shop;
+  if(WS){ M = M.slice();
+    for(var wi=0; wi<(WS.opens||[]).length; wi++){ var wk = WS.opens[wi]; if(M.indexOf(wk) < 0 && VAR && VAR.boxes[wk]){ M.push(wk); S.webOpened = wk; break; } }
+    for(var wj=0; wj<(WS.shuts||[]).length; wj++){ var wq = M.indexOf(WS.shuts[wj]); if(wq >= 0 && M.length > 1){ S.webShut = M.splice(wq, 1)[0]; break; } } }
   ORDER = ORDER.filter(function(k){ if(RL.indexOf(k) >= 0 && M.indexOf(k) < 0){ VAR.closedBoxes[k] = VAR.boxes[k]; delete VAR.boxes[k]; return false; } return true; });   /* its building stands SHUT, its shutter down and its sign dead (drawShut, WORLD 22) */
   window.__TOWN_MIX_HERE = { place: P.name, mix: M.slice(), order: ORDER.slice(), boxes: Object.keys(VAR.boxes), boarded: Object.keys(VAR.closedBoxes) };   /* what the gate reads */
 }
@@ -3652,6 +3671,7 @@ function shutAt(x, y){
 }
 function shutHours(h){ return h < 2 ? 'a short walk' : h < 5 ? 'a few hours' : h < 10 ? 'half a day' : h < 20 ? 'a day' : 'more than a day'; }
 function shutLine(k){
+  if(k === S.webShut && S.leaders && S.leaders.shop && S.leaders.shop.says && S.leaders.shop.says.shut) return S.leaders.shop.says.shut;   /* FACTIONS TWO: the feud shut it */
   var w = SHUT_SAY[k] || ['That place is shut.', 'one'], n = S.place && S.place.near && S.place.near[k];
   if(n === undefined) return w[0];
   if(!n) return w[0] + ' Nobody close has ' + w[1] + (k === 'smith' || k === 'armourer' || k === 'arms' ? ' that I know of. Try the forts.' : ', not that I know.');
@@ -6477,6 +6497,7 @@ function armsWord(k, word){ if(k !== 'arms' || S.camp || !window.BohemiaShelfOdd
   return !T || (T.guns && T.armour) ? word : T.guns ? 'GUNS' : T.armour ? 'PLATE' : word; }
 function keeperName(k){
   var kp = KEEPERS[k]; if(!kp) return '';
+  var wl = k === 'board' ? webLeader() : null; if(wl && wl.said) return String(wl.said).toUpperCase();   /* FACTIONS TWO __THE_LEADERS_TALK__: THE ELDER has a name */
   if(kp.name) return kp.name;
   if(kp.role) kp = Object.assign({}, kp, {role:armsWord(k, kp.role)});
   if(!window.BohemiaNames) return kp.role;
@@ -6489,7 +6510,7 @@ function face(k, who, look){
   var c = document.createElement('canvas'); c.width = 64; c.height = 64; c.className = 'face';
   var kp = KEEPERS[k] || {who:who};
   var x = c.getContext('2d'); x.imageSmoothingEnabled = false;
-  look = look || lookOf(k) || (kp.who === 'you' ? 'you' : null) || stand(kp.who);
+  look = look || (k === 'board' && webLeader() && webLeader().look) || lookOf(k) || (kp.who === 'you' ? 'you' : null) || stand(kp.who);   /* FACTIONS TWO: the leader's own face */
   if(look) c.dataset.look = look; c.dataset.who = kp.who || k || '';   /* who is heard when the head is the dim shape (the busy town talks) */
   /* PORTRAIT's 3D head, always: a face the game hands back (BOHEMIA_SETTLEMENT_FACE, the demo's painted face road) is the
      old paint and is kept, never drawn (RUN TWO 10/18, rule 115h amended; 10/19, rule 121(e)) */
@@ -6707,9 +6728,14 @@ function boardHere(){
   var SH = window.BohemiaBoardShelf, ids = (S.traits||[]).map(function(t){ return t.id; });
   var gone = S.held.concat(S.done || []);   /* WORLD [eyes: a done job comes back] (EYES line 114): a finished job leaves the board for good */
   var list = SH && SH.pick(S.place, buildDay(), {traits:ids, held:S.held.slice(), done:(S.done || []).slice(), crew:raidCrew(), places:S.places});   /* PLUMBER 3 (rule 335): held never comes back; done only when nothing else is left */
-  if(list) return list;
+  if(list) return list.map(webClient);
   return OFFERS.filter(function(o){ return gone.indexOf(o.id) < 0; }).slice(0, TIER_OFFERS[S.place.tier] || 1);
 }
+/* FACTIONS TWO __THE_LEADERS_TALK__ (rule 527(b)): the job a betrayal posts is asked by the betrayed town's own leader, his face and his name */
+function webClient(o){ var wl = webLeader(); if(!o || !wl || !/^web-betrayed/.test(o.id) || !wl.name) return o;
+  var x = {}; for(var k in o) x[k] = o[k]; x.client = {}; for(var j in o.client) x.client[j] = o.client[j];
+  x.client.name = String(wl.name).toLowerCase().replace(/(^|[\s'-])([a-z])/g, function(m, a, c){ return a + c.toUpperCase(); }); x.client.from = String(wl.title).toLowerCase() + ', who was betrayed'; if(wl.look) x.client.look = wl.look;
+  return x; }
 function raidCrew(){
   var ms = (S.ledger && S.ledger.marks) || [], at = S.ledgerPlace || S.place.id || S.place.name, d = buildDay();
   for(var i=0;i<ms.length;i++){ var m = ms[i]; if(m.place === at && m.trait === 'raided' && d >= m.from && d < m.until && m.by) return 'the ' + m.by; }
@@ -6740,9 +6766,13 @@ function openB(k, line){
   /* the bar's first line each visit is the free news from down the road (newsFree); here's own trait the elder already said */
   var free = (k==='bar' && !line) ? newsFree() : null;
   if(free) line = free.says;
-  /* a trait is said once per building, first thing, by the one who lives with it */
-  if(!line && k !== 'arena' && !(S.traitSaid||{})[k]){ var tl = traitLine(k);   /* __THE_ARENA__: the bookie talks about the card, never the market */
-  if(tl){ line = tl + (k === 'hall' && !traitMult().none ? besideSay() : '') + clockTail(k); S.traitSaid[k] = true; } }   /* WORLD 19 (rule 504(a)): and when the next comes, said after the news */   /* WORLD 24: and where his men walked in from, after the news (measured: a town's first hall said its news only) */
+  /* a trait is said once per building, first thing, by the one who lives with it (FACTIONS TWO: at the board the leader's news goes first, the town's own on the next tap) */
+  var webFirst = k === 'board' && S.leaders && S.leaders.says && !(S.webSaid||{}).board;
+  if(!line && !webFirst && k !== 'arena' && !(S.traitSaid||{})[k]){ var tl = traitLine(k);   /* __THE_ARENA__: the bookie talks about the card, never the market */
+  if(tl){ line = tl + (k === 'hall' && !traitMult().none ? besideSay() : '') + clockTail(k); S.traitSaid[k] = true; } }
+  /* FACTIONS TWO __THE_LEADERS_TALK__: the shop a deal opened says who sent it; the stall carries a price the leaders moved, from up the road */
+  if(!line && S.webOpened === k && !(S.webSaid||{})[k] && S.leaders && S.leaders.shop && S.leaders.shop.says){ line = S.leaders.shop.says.opened; S.webSaid[k] = 1; }
+  if(!line && k === 'stall' && S.leaders && !(S.webSaid||{}).stall){ var wg = webGossip(true); if(wg){ line = wg.says; S.webSaid.stall = 1; } }   /* WORLD 19 (rule 504(a)): and when the next comes, said after the news */   /* WORLD 24: and where his men walked in from, after the news (measured: a town's first hall said its news only) */
   var body = document.getElementById('sbody'); body.textContent = '';
   var acts = document.createElement('div'); acts.className = 'acts';
   if(k==='hall'){
@@ -6777,7 +6807,10 @@ function openB(k, line){
        for, the town's clock) come from the board's own module, slices/bohemia_board_shelf.js talk(); this page draws them */
     var bh = boardHere(), TK = { shut: null, keeper: '', waits: null, clock: null };
     try{ if(window.BohemiaBoardShelf && BohemiaBoardShelf.talk) TK = BohemiaBoardShelf.talk(S.place, buildDay(), bh.map(function(o){ return o.id; }), { full: full, slots: SLOTS }); }catch(e){}
-    body.appendChild(speak(k, TK.shut || line || TK.keeper));
+    /* FACTIONS TWO 12/6 __THE_LEADERS_TALK__ (rule 527(c)): the town's leader keeps the board, and the first time he is met each visit he says
+       what he did lately, from his own mouth; never over a shut house's word or the board's own 'none left, the next in...' */
+    var wsay = (!TK.shut && !line && bh.length && S.leaders && S.leaders.says && !(S.webSaid||{}).board) ? S.leaders.says : null; if(wsay) S.webSaid.board = 1;
+    body.appendChild(speak(k, TK.shut || line || wsay || TK.keeper));
     S.held.map(heldRow).forEach(function(c){ acts.appendChild(heldAct(c)); });   /* __DROP_A_JOB_RIGHT_IN_THE_TOWN__: the jobs he is on, on top; __TWO_JOBS_AT_ONCE__: both, from the tap */
     setTimeout(function(){ heldFill(0); }, 150);
     bh.forEach(function(o){ acts.appendChild(clientAct(o, full && !jobsK())); });   /* full or not, a person can be talked to: a full board asks to swap */
@@ -7213,7 +7246,7 @@ function bandOf(v){
 var FIRST_TOWN_LINE = "Work's on the board, mijo. Men for hire wait at the posts, and the bar has drink.";
 var FIRSTKEY = 'bohemia.firsttown.v1';
 function firstTown(){ try{ return !localStorage.getItem(FIRSTKEY); }catch(e){ return false; } }
-function arrivalLine(){ if(firstTown()) return FIRST_TOWN_LINE; return traitLine('board') || TIER_LINE[S.place.tier] || TIER_LINE.town; }
+function arrivalLine(){ if(firstTown()) return FIRST_TOWN_LINE; return (S.leaders && S.leaders.says) || traitLine('board') || TIER_LINE[S.place.tier] || TIER_LINE.town; }   /* FACTIONS TWO: what he did lately, from his own mouth */
 function arrivalTag(title, line){
   var F1 = '22px "BohemiaCasing", ui-sans-serif, sans-serif', F2 = '12px "BohemiaROM", ui-monospace, monospace';
   var c = document.createElement('canvas'), x = c.getContext('2d');
@@ -7330,6 +7363,10 @@ function open(o){
   if(Array.isArray(o.fights)) S.fights = o.fights.slice(); else if(o.place) S.fights = [];   /* RUN TWO [the scavenge button]: fights at this place; a searched body stays searched (S.deadTaken) */
   if(o.ledger !== undefined) S.ledger = o.ledger;   /* RUN TWO [the raid is a record]: FACTIONS' raid ledger ({marks}) and this place's id in it */
   if(o.ledgerPlace !== undefined) S.ledgerPlace = o.ledgerPlace; else if(o.place) S.ledgerPlace = null;
+  /* FACTIONS TWO 12/6 __THE_LEADERS_TALK__ (rule 527): what the leaders' web left here (the map's slices/bohemia_leaders_live.js visit()):
+     the leader at the board (his face, his name), his line, the situation cards, the gossip, the shop it opened or shut */
+  if(o.leaders !== undefined) S.leaders = (o.leaders && !S.camp) ? o.leaders : null; else if(o.place) S.leaders = null;
+  if(o.place){ S.webOpened = null; S.webShut = null; S.webSaid = {}; }
   view.cx = null; pickVariant();
   S.scav = S.scav || (window.BohemiaScavenge ? BohemiaScavenge.create({id:'lots'}) : {id:'lots', taken:{}});   /* __SEARCH_THE_LOT_ANSWERS__: one ledger, a count per place (lotKey) */
   if(typeof o.opinion === 'number') S.opinion = o.opinion; else if(o.place) S.opinion = undefined;

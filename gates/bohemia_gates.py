@@ -10426,6 +10426,17 @@ GATES = [
      "townMixNear). S1 the data; S2 the roll within 1.5 points, never past the cap, 8% start burned, the dog's watch the same roll; S3 the men; S4 the "
      "price and the shelf; S5 the wiring; S6 one act's day card; on the demo (the stranger's game) P1 three towns' halls and keepers and the held finger, "
      "P2 a real finger on a shut shop (PLANTED: an open door opens), P3 the bench hands none, P4 nothing threw. About 3 min", True),
+    ('THE LEADERS TALK', ['node', 'gates/the_leaders_talk_gate.js'],
+     "FACTIONS TWO gate, 12/6 (VAMILY rule 527, with 526, 499(h), 495, 512). The towns' leaders meet on the clock whether he is there or not "
+     "(engine/bohemia_leaders.js over records/target/bb/leaders.json; the bands relations.json's): they trade, send envoys, marry a child into the other "
+     "house, feast while a third town goes short, call a debt paid in men, threaten, feud, make peace and betray; every act leaves a Battle Brothers "
+     "situation card on a town, a road opened or cut, a patrol or envoy on the road (parties() for WORLD TWENTY-SEVEN), a shop opened or shut, a job on a "
+     "betrayed town's board. He hears it on the phone's feed (leaders_* rows), from the leader's own mouth at the board, and as gossip at the bar and the "
+     "stall. S1 the file; S2 pure and replayable, no surname twice; S3 the web moves over 40 games (no peace for the permanent war, the Volunteers left "
+     "alone); S4 the consequences; S5 every line fills, gossip walks by distance, the shop mix; S6 morbid, no gore; S7 the bosses' hooks (BOSSES FOUR); "
+     "S8 the board's job; S9 small, loaded after the door. On the demo (K7QM9X, fog on): L1 thirteen leaders with faces and names, L2 the feed posts, "
+     "L3 a real finger on a board: the leader's name and line, the cards, L4 a deal's shop open, L5 a betrayed town's board names the betrayer, L6 "
+     "nothing threw. About 6 min", True),
     ('THE KENNEL AND THE YARD OPEN', ['node', 'gates/the_kennel_and_the_yard_open_gate.js'],
      "WORLD 26 gate, 12/5 (ask rows 871, 872, 873, EYES FIVE 3(a) to 3(d); VAMILY rules 499(h), 503(c), 495, 512). 871: a town opens its kennel and its yard "
      "where it has the shop and its picture draws the door (town_mix.json stations.pictured, engine/bohemia_town_mix.js pictured); the kennel sells "

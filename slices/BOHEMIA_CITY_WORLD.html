@@ -24273,7 +24273,9 @@ function loopPostOpen(){
     /* RUN TWO 10/25 (EYES [eyes: the job's real pay], rule 150): the board prints what a contract pays (the start's bonus in it,
        loopJobPay's own numbers), and deals from the same list of places as the phone, so one contract is posted in one place */
     payRule: LOOP.start ? { add: LOOP.start.pay | 0, mult: LOOP.start.mult || 1 } : null,
-    places: (function(){ try{ return window.BohemiaBoardShelf && BohemiaBoardShelf.mapPlaces ? BohemiaBoardShelf.mapPlaces(T.day | 0) : null; }catch(_e2){ return null; } })() }, '*'); }catch(_e){}
+    places: (function(){ try{ return window.BohemiaBoardShelf && BohemiaBoardShelf.mapPlaces ? BohemiaBoardShelf.mapPlaces(T.day | 0) : null; }catch(_e2){ return null; } })(),
+    /* FACTIONS TWO 12/6 __THE_LEADERS_TALK__ (rule 527): the town's leader, his line, the web's situations, the gossip, the shop it opened or shut (slices/bohemia_leaders_live.js) */
+    leaders: (function(){ try{ return window.BohemiaLeadersLive ? BohemiaLeadersLive.visit(t.name) : null; }catch(_e2){ return null; } })() }, '*'); }catch(_e){}
 }
 function loopOpenTown(t){
   try{ LOOP.arrived = { name: t.name, day: loopDay(), news: townNewSince(t.name) }; }catch(_e){ LOOP.arrived = null; }   /* UI SIX __THE_ROUND_READS__: what his map's plate said as he walked in, before the visit is written down */
@@ -72626,4 +72628,5 @@ window.BohemiaHomeMap = { townJobs: homeTownJobs, earnWhere: homeEarnWhere, plac
 <script src="bohemia_your_place.js"></script>  <!-- HOME BASE 6 (rule 492(a)): YOUR PLACE on the glass, the next step said by a face -->
 <script src="bohemia_camp_moments.js"></script>  <!-- STAFF 4 (rule 499(h)(k)): his name's rank, a new place by the fire, a follower earned: said by his best man, on the feed -->
 <script src="../engine/bohemia_ambitions.js"></script>  <script src="bohemia_company_goals.js"></script>  <!-- JOBS 6 12/5 (rule 493(c)): the company's next goal, Battle Brothers' ambitions, said by his best man; the phone's FEED shows it -->
+<script src="bohemia_leaders_live.js"></script>  <!-- FACTIONS TWO 12/6 __THE_LEADERS_TALK__ (rule 527): the towns' leaders meet on the clock (engine/bohemia_leaders.js, records/target/bb/leaders.json, loaded after the door); the feed posts it, the town's leader says it, the bar and the stall carry it -->
 </body></html>

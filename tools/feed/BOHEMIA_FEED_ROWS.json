@@ -1719,6 +1719,510 @@
     "trigger": "the city's life",
     "note": "FEED's own row; WORDS may take it"
    }
+  },
+  {
+   "id": "leaders_trade",
+   "source": "world",
+   "trigger": "leaders.trade",
+   "who": [
+    "town",
+    "toward",
+    "valley"
+   ],
+   "must": false,
+   "chance": 0.9,
+   "delay_min": [
+    20,
+    240
+   ],
+   "max_per_window": 1,
+   "teaches": "the towns trade with each other without you: a deal fills a shelf and opens a road",
+   "words": [
+    {
+     "en": "{town} and {toward} shook on a trade. the trucks run between them now. watch the prices.",
+     "es": "{town} and {toward} shook on a trade. los trucks run between them now. watch the prices.",
+     "tags": [
+      "heard"
+     ],
+     "draft": true
+    },
+    {
+     "en": "{leader} signed with {otherleader}. {town} goods going to {toward} every week.",
+     "tags": [
+      "heard"
+     ],
+     "draft": true
+    },
+    {
+     "en": "convoy from {town} just rolled into {toward}. first one in a month.",
+     "es": "convoy from {town} just rolled into {toward}. el primero en un mes.",
+     "tags": [
+      "saw"
+     ],
+     "draft": true
+    },
+    {
+     "en": "whatever {leader} gave {toward} for that deal, somebody in {town} paid for it.",
+     "tags": [
+      "ah"
+     ],
+     "draft": true
+    }
+   ],
+   "_feed": true,
+   "suggest": {
+    "trigger": "FACTIONS TWO (rule 527): two leaders met on the clock (engine/bohemia_leaders.js events; records/target/bb/leaders.json)",
+    "note": "FACTIONS TWO's row; WORDS may take it"
+   }
+  },
+  {
+   "id": "leaders_envoy",
+   "source": "world",
+   "trigger": "leaders.envoy",
+   "who": [
+    "town",
+    "valley"
+   ],
+   "must": false,
+   "chance": 0.9,
+   "delay_min": [
+    20,
+    240
+   ],
+   "max_per_window": 1,
+   "teaches": "leaders talk before they deal or fight; an envoy on the road is the first sign",
+   "words": [
+    {
+     "en": "a man from {town} walked into {toward} with his hands where everybody could see them. talks.",
+     "tags": [
+      "saw"
+     ],
+     "draft": true
+    },
+    {
+     "en": "{leader} sent somebody to {toward}. nobody knows what was said. that means it mattered.",
+     "es": "{leader} sent somebody to {toward}. nadie sabe what was said. that means it mattered.",
+     "tags": [
+      "heard"
+     ],
+     "draft": true
+    },
+    {
+     "en": "envoy from {town} on the road to {toward}. white rag on the antenna.",
+     "tags": [
+      "saw"
+     ],
+     "draft": true
+    }
+   ],
+   "_feed": true,
+   "suggest": {
+    "trigger": "FACTIONS TWO (rule 527): two leaders met on the clock (engine/bohemia_leaders.js events; records/target/bb/leaders.json)",
+    "note": "FACTIONS TWO's row; WORDS may take it"
+   }
+  },
+  {
+   "id": "leaders_marry",
+   "source": "world",
+   "trigger": "leaders.marry",
+   "who": [
+    "town",
+    "toward",
+    "valley"
+   ],
+   "must": false,
+   "chance": 0.9,
+   "delay_min": [
+    20,
+    240
+   ],
+   "max_per_window": 1,
+   "big": true,
+   "teaches": "a marriage between two houses is a hostage with a ring",
+   "words": [
+    {
+     "en": "wedding between {town} and {toward}. pretty dress. armed guests.",
+     "es": "boda between {town} and {toward}. pretty dress. armed guests.",
+     "tags": [
+      "saw"
+     ],
+     "draft": true
+    },
+    {
+     "en": "{leader}'s girl married into {toward}. they call it family. she calls home on sundays, when they let her.",
+     "tags": [
+      "ah"
+     ],
+     "draft": true
+    },
+    {
+     "en": "{town} gave {toward} a bride. now when {otherleader} asks, {town} says yes.",
+     "tags": [
+      "heard"
+     ],
+     "draft": true
+    },
+    {
+     "en": "congratulations to {town} and {toward}. may the peace last longer than the cake.",
+     "es": "felicidades a {town} y {toward}. may the peace last longer than the cake.",
+     "tags": [
+      "heard"
+     ],
+     "draft": true
+    }
+   ],
+   "_feed": true,
+   "suggest": {
+    "trigger": "FACTIONS TWO (rule 527): two leaders met on the clock (engine/bohemia_leaders.js events; records/target/bb/leaders.json)",
+    "note": "FACTIONS TWO's row; WORDS may take it"
+   }
+  },
+  {
+   "id": "leaders_feast",
+   "source": "world",
+   "trigger": "leaders.feast",
+   "who": [
+    "town",
+    "valley"
+   ],
+   "must": false,
+   "chance": 0.9,
+   "delay_min": [
+    20,
+    240
+   ],
+   "max_per_window": 1,
+   "teaches": "a feast is the famine's other side: one town eats what another needed",
+   "words": [
+    {
+     "en": "{leader} is feeding {toward} for three days up the hill. you can smell it from {third}.",
+     "tags": [
+      "saw"
+     ],
+     "draft": true
+    },
+    {
+     "en": "{town} bought every can in {third} for a party for {toward}. we sold them. now we buy them back at three times.",
+     "es": "{town} bought every can in {third} for a party. we sold them. ahora we buy them back at three times.",
+     "tags": [
+      "ah"
+     ],
+     "draft": true
+    },
+    {
+     "en": "meat on the tables in {town}. kids in {third} eating once a day this week.",
+     "tags": [
+      "ah"
+     ],
+     "draft": true
+    },
+    {
+     "en": "feast in {town} for {toward}. if you're near {third}, bring food, not batteries.",
+     "tags": [
+      "heard"
+     ],
+     "draft": true
+    }
+   ],
+   "_feed": true,
+   "suggest": {
+    "trigger": "FACTIONS TWO (rule 527): two leaders met on the clock (engine/bohemia_leaders.js events; records/target/bb/leaders.json)",
+    "note": "FACTIONS TWO's row; WORDS may take it"
+   }
+  },
+  {
+   "id": "leaders_debt",
+   "source": "world",
+   "trigger": "leaders.debt",
+   "who": [
+    "toward",
+    "town",
+    "valley"
+   ],
+   "must": false,
+   "chance": 0.9,
+   "delay_min": [
+    20,
+    240
+   ],
+   "max_per_window": 1,
+   "big": true,
+   "teaches": "a debt can be paid in bodies: a poor town sends its men to work off what it owes",
+   "words": [
+    {
+     "en": "{toward} owed {town}. {toward} paid in men. the work gang left this morning with their heads down.",
+     "es": "{toward} owed {town}. paid in men. la cuadrilla left this morning with their heads down.",
+     "tags": [
+      "saw"
+     ],
+     "draft": true
+    },
+    {
+     "en": "my brother went with the work gang to {town}. ten days, they said. they said that last time.",
+     "es": "mi hermano went with the work gang to {town}. ten days, they said. they said that last time.",
+     "tags": [
+      "ah"
+     ],
+     "draft": true
+    },
+    {
+     "en": "{leader} is collecting on {toward}'s debt. not in batteries. in backs.",
+     "tags": [
+      "heard"
+     ],
+     "draft": true
+    }
+   ],
+   "_feed": true,
+   "suggest": {
+    "trigger": "FACTIONS TWO (rule 527): two leaders met on the clock (engine/bohemia_leaders.js events; records/target/bb/leaders.json)",
+    "note": "FACTIONS TWO's row; WORDS may take it"
+   }
+  },
+  {
+   "id": "leaders_threaten",
+   "source": "world",
+   "trigger": "leaders.threaten",
+   "who": [
+    "toward",
+    "valley"
+   ],
+   "must": false,
+   "chance": 0.9,
+   "delay_min": [
+    20,
+    240
+   ],
+   "max_per_window": 1,
+   "teaches": "a strong town leans on a weak one, and the tribute is on every price",
+   "words": [
+    {
+     "en": "armed men from {town} rode into {toward} to talk about 'safety'. ten percent of everything now.",
+     "es": "armed men from {town} rode into {toward} to talk about 'safety'. diez por ciento of everything now.",
+     "tags": [
+      "saw"
+     ],
+     "draft": true
+    },
+    {
+     "en": "{toward} pays {town} to be left alone. prices up ten in {toward}. that's the tax.",
+     "tags": [
+      "heard"
+     ],
+     "draft": true
+    },
+    {
+     "en": "{leader} made {toward} an offer. {toward} could not refuse it. you can see it on the shelf.",
+     "tags": [
+      "ah"
+     ],
+     "draft": true
+    }
+   ],
+   "_feed": true,
+   "suggest": {
+    "trigger": "FACTIONS TWO (rule 527): two leaders met on the clock (engine/bohemia_leaders.js events; records/target/bb/leaders.json)",
+    "note": "FACTIONS TWO's row; WORDS may take it"
+   }
+  },
+  {
+   "id": "leaders_feud",
+   "source": "world",
+   "trigger": "leaders.feud",
+   "who": [
+    "scanner",
+    "town",
+    "toward",
+    "valley"
+   ],
+   "must": false,
+   "chance": 1.0,
+   "delay_min": [
+    10,
+    120
+   ],
+   "max_per_window": 1,
+   "big": true,
+   "teaches": "a feud cuts a road, raises patrols and empties the hall of men",
+   "words": [
+    {
+     "en": "{town} and {toward} are at war. the road between them is cut. do not drive it.",
+     "es": "{town} and {toward} are at war. la carretera is cut. do not drive it.",
+     "tags": [
+      "heard"
+     ],
+     "draft": true
+    },
+    {
+     "en": "men on the wall in {toward}. men on the wall in {town}. everybody else, stay off that road.",
+     "tags": [
+      "saw"
+     ],
+     "draft": true
+    },
+    {
+     "en": "last truck that tried the {town} road to {toward} is still in the wash.",
+     "tags": [
+      "ah"
+     ],
+     "draft": true
+    },
+    {
+     "en": "guns sell high in {town} this week. {leader} buys everything that shoots.",
+     "tags": [
+      "heard"
+     ],
+     "draft": true
+    }
+   ],
+   "_feed": true,
+   "suggest": {
+    "trigger": "FACTIONS TWO (rule 527): two leaders met on the clock (engine/bohemia_leaders.js events; records/target/bb/leaders.json)",
+    "note": "FACTIONS TWO's row; WORDS may take it"
+   }
+  },
+  {
+   "id": "leaders_peace",
+   "source": "world",
+   "trigger": "leaders.peace",
+   "who": [
+    "town",
+    "toward",
+    "valley"
+   ],
+   "must": false,
+   "chance": 0.9,
+   "delay_min": [
+    20,
+    240
+   ],
+   "max_per_window": 1,
+   "teaches": "a war ends and the men off the walls need work",
+   "words": [
+    {
+     "en": "{town} and {toward} made peace. nobody won. everybody buried somebody.",
+     "es": "{town} and {toward} made peace. nadie ganó. everybody buried somebody.",
+     "tags": [
+      "heard"
+     ],
+     "draft": true
+    },
+    {
+     "en": "the road from {town} to {toward} is open again. the wall stays up.",
+     "tags": [
+      "saw"
+     ],
+     "draft": true
+    },
+    {
+     "en": "men off the walls in {toward} looking for work. cheap.",
+     "tags": [
+      "heard"
+     ],
+     "draft": true
+    }
+   ],
+   "_feed": true,
+   "suggest": {
+    "trigger": "FACTIONS TWO (rule 527): two leaders met on the clock (engine/bohemia_leaders.js events; records/target/bb/leaders.json)",
+    "note": "FACTIONS TWO's row; WORDS may take it"
+   }
+  },
+  {
+   "id": "leaders_betray",
+   "source": "world",
+   "trigger": "leaders.betray",
+   "who": [
+    "toward",
+    "scanner",
+    "valley"
+   ],
+   "must": false,
+   "chance": 1.0,
+   "delay_min": [
+    10,
+    120
+   ],
+   "max_per_window": 1,
+   "big": true,
+   "teaches": "a broken deal is a job: the betrayed town pays to make it cost",
+   "words": [
+    {
+     "en": "{town} turned on {toward}. kept everything. {toward}'s board wants blood for it.",
+     "es": "{town} turned on {toward}. se quedó con todo. {toward}'s board wants blood for it.",
+     "tags": [
+      "heard"
+     ],
+     "draft": true
+    },
+    {
+     "en": "you hear what {leader} did to {toward}? nobody trusts {town} now. nobody ever did.",
+     "tags": [
+      "ah"
+     ],
+     "draft": true
+    },
+    {
+     "en": "{otherleader} put a price on {town}'s word. it's on the board in {toward}.",
+     "tags": [
+      "heard"
+     ],
+     "draft": true
+    },
+    {
+     "en": "we trusted {town}. don't say it. we know.",
+     "es": "confiamos en {town}. don't say it. we know.",
+     "tags": [
+      "ah"
+     ],
+     "draft": true
+    }
+   ],
+   "_feed": true,
+   "suggest": {
+    "trigger": "FACTIONS TWO (rule 527): two leaders met on the clock (engine/bohemia_leaders.js events; records/target/bb/leaders.json)",
+    "note": "FACTIONS TWO's row; WORDS may take it"
+   }
+  },
+  {
+   "id": "leaders_boss_fell",
+   "source": "world",
+   "trigger": "leaders.boss_fell",
+   "who": [
+    "town",
+    "valley",
+    "scanner"
+   ],
+   "must": false,
+   "chance": 0.9,
+   "delay_min": [
+    20,
+    240
+   ],
+   "max_per_window": 1,
+   "big": true,
+   "teaches": "a boss was part of the web: what he fed goes hungry when he falls",
+   "words": [
+    {
+     "en": "the kitchen that fed {town} is cold. nobody's saying where the meat came from now that it's gone.",
+     "tags": [
+      "ah"
+     ],
+     "draft": true
+    },
+    {
+     "en": "{town} and {toward} ate from the same pot. the pot's gone. watch them.",
+     "tags": [
+      "heard"
+     ],
+     "draft": true
+    }
+   ],
+   "_feed": true,
+   "suggest": {
+    "trigger": "FACTIONS TWO (rule 527): two leaders met on the clock (engine/bohemia_leaders.js events; records/target/bb/leaders.json)",
+    "note": "FACTIONS TWO's row; WORDS may take it"
+   }
   }
  ],
  "fills_extra": {
@@ -1727,6 +2231,9 @@
   "{paid}": "what the night's food cost, in batteries, a number",
   "{days_left}": "how many nights the purse feeds the crew like this, a number",
   "{days}": "how many days of a good the valley has left, a number",
-  "{toward}": "the town a crew is walking to, as the map names it"
+  "{toward}": "the town a crew is walking to, as the map names it",
+  "{leader}": "the leader of the town that did it, as the valley says him (engine/bohemia_leaders.js: 'Wade Bonilla', or his title 'the King Hobo'); FACTIONS TWO",
+  "{otherleader}": "the leader of the town it was done to; FACTIONS TWO",
+  "{third}": "the third town of a feast, the one that went short; FACTIONS TWO"
  }
 }

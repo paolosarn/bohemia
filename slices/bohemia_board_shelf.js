@@ -51,6 +51,11 @@
       doc.offers.forEach(function (o) { have[o.id] = 1; });
       more.forEach(function (o) { if (o && o.id && !have[o.id] && /\{pay\}/.test(o.says || '')) doc.offers.push(o); });
       return doc; }).catch(function () { return doc; })
+      /* FACTIONS TWO 12/6 __THE_LEADERS_TALK__ (rule 527(b)): a betrayal starts a job: the leaders' web's offers (records/target/bb/leaders.json
+         jobs.rows, when 'betrayed', each a kind the map plays), posted on the betrayed town's board against the town that broke its word */
+      .then(function (d) { return fetch('../records/target/bb/leaders.json').then(function (r) { return r.json(); }).then(function (L) { var have2 = {};
+        if (d && Array.isArray(d.offers)) { d.offers.forEach(function (o) { have2[o.id] = 1; }); ((L && L.jobs && L.jobs.rows) || []).forEach(function (o) { if (o && o.id && !have2[o.id] && /\{pay\}/.test(o.says || '')) d.offers.push(o); }); }
+        return d; }).catch(function () { return d; }); })
       .then(function (d) { return fetch('../records/target/bb/job_clout.json').then(function (r) { return r.json(); }).then(function (c) { if (d && c && c.needs && c.needs.value) d.clout_needs = c.needs.value; if (d && c && c.kinds && c.kinds.value) d.clout_kinds = c.kinds.value; if (d && c && c.beasts && c.beasts.value) d.clout_beasts = c.beasts.value; if (d && c && c.big_houses && c.big_houses.value) d.clout_big = c.big_houses.value; if (d && c && c.words) d.clout_words = c.words; return d; }).catch(function () { return d; }); });   /* __THE_BIG_WORK_WAITS_FOR_A_NAME__ */
   }
   /* WORLD __THE_BOARD_GROWS_WITH_THE_DAYS__ (rule 255, 10/26): a place posts only what its day lets it post for the crew he has
@@ -186,7 +191,7 @@
         (m.ids || []).forEach(function (id) { var o = byId[id]; if (!o || taken[id] || gone(o)) return; taken[id] = p.name; own[p.name].push(said(o, p.crew || opt.crew)); });
         if (own[p.name].length) { frozen[p.name] = 1; readN[p.name] = own[p.name].length; return; } }
       if (ranOut[p.name]) return;   /* __THE_ROUND_OF_THE_TOWNS__: what it posted and nobody took stays for its window, never in a place he emptied */
-      if ((p.traits || []).indexOf('raided') >= 0) return;   /* a place raided since deals again (the raid is news) */
+      if ((p.traits || []).indexOf('raided') >= 0 || (p.traits || []).indexOf('betrayed') >= 0) return;   /* a place raided since deals again (the raid is news); FACTIONS TWO: and a betrayed one */
       (m.ids || []).forEach(function (id) { var o = byId[id]; if (!o || taken[id] || gone(o) || own[p.name].length >= want[p.name] + RESERVE || o.when) return;
         if (o.towns && o.towns.indexOf(p.name) < 0) return;
         taken[id] = p.name; own[p.name].push(said(o, p.crew || opt.crew)); }); });
@@ -465,7 +470,7 @@
        valley's hunts were never posted in forty days. A board of two or three: the news first, then its own person, every turn. */
     var oneOwnTurn = n === 1 && own.length > 0 && win % 2 === 0;
     if (oneOwnTurn) askOwn(Math.floor(win / 2));
-    ['sickness', 'market_day'].forEach(function (t) {   /* what is happening here asks first */
+    ['betrayed', 'sickness', 'market_day'].forEach(function (t) {   /* what is happening here asks first (FACTIONS TWO: a betrayal first, its leader's own work) */
       if (traits.indexOf(t) >= 0) take(all.filter(function (o) { return o.when === t && trusted(o, TR) && bossesOpen(o); }), Math.min(n, out.length + 1));   /* __THE_TOWN_REMEMBERS__: the news's work is trusted the same */
     });
     if (n > 1) askOwn(win);
@@ -505,7 +510,8 @@
       Object.keys(bs).forEach(function (name) { var tier = 'camp', tr = [];
         try { tier = mapTierOf(name) || 'camp'; } catch (e) {}
         try { tr = BohemiaLivingMap.traitsFor(LIVING_MAP.traits, name, day).map(function (x) { return x.id; }); } catch (e) {}
-        out.push({ name: name, tier: tier, traits: tr }); });
+        var crew; try { var LV = root.BohemiaLeadersLive, jb = LV && LV.jobsAt ? LV.jobsAt(name, day) : null; if (jb && jb.against) { tr = ['betrayed'].concat(tr); crew = jb.against; } } catch (e) {}   /* FACTIONS TWO __THE_LEADERS_TALK__ */
+        out.push(crew ? { name: name, tier: tier, traits: tr, crew: crew } : { name: name, tier: tier, traits: tr }); });
       return out.length ? out : null; } catch (e) { return null; }
   }
   root.BohemiaBoardShelf = { load: load, set: set, ready: function () { return !!SHELF; }, pick: pick, mapPlaces: mapPlaces, seen: seen, waits: waits, news: news, clockOf: clockOf, winOf: winOf, talk: talk, took: took, line: line, jobsAt: jobsAt,
