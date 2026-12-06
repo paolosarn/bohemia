@@ -1,7 +1,7 @@
 # PLUMBER (the permanent pipe fixer) -- written only by PLUMBER, newest first; older blocks in handoffs/PLUMBER_ARCHIVE.md
 
 PLUMBER 18 (session_01GKDyuvbvLssiDuMZKjEke7, VAMILY rule 529: the big fight never crashes, and the frame floor) 12/6, ROUND ONE DONE:
-BUILD 12/6zzzo THE BIG FIGHT FITS HIS PHONE, BUILT, NOT YET SEEN. VAMILY rules 529(a), 512(c), 495(a); ask row 951 (the memory: FIXED),
+BUILD 12/6zzzo THE BIG FIGHT FITS HIS PHONE (fa3fcdd7b), BUILT, NOT YET SEEN. VAMILY rules 529(a), 512(c), 495(a); ask row 951 (the memory: FIXED),
 NEW ask row 993 (the fight's frames: COMBAT). records/BOHEMIA_PLUMBER_EIGHTEEN_THE_BIG_FIGHT_12_6_26.md. VOTE
 plumber18-the-big-fight-fits-his-phone-12-6 (a chart: every live picture at the fight's peak by enemy count, main and this build, the 768 line).
   THE BIG FIGHT, THE SAME WALK (his phone, 4x, the iPhone's count; his twelve killers v 12 / 20 / 33 of theirs on AUTO, then pinched all
