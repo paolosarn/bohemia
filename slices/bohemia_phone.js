@@ -618,7 +618,7 @@
        phone there (it is what COMBAT's own gates open, and the bench keeps its own bar and pace) */
     if (fw && document.body.classList.contains('nf-on')) return 'fight';
     var cw = cityWin(); if (!cw) return null;
-    var s = cw.BohemiaPhone.P.state();
+    var s = mapRead(cw.BohemiaPhone.P);   /* once a tick (mapRead) */
     if (s.sky) return null;
     if (s.camp) return 'camp';
     if (s.town) return 'town';
@@ -1697,7 +1697,7 @@
 
   /* ---- THE HOME'S FACE: the hour, the speed's mark, what each app can do here ---- */
   function paintHome(force) {
-    var cw = cityWin(), L = cw && cw.BohemiaPhone && cw.BohemiaPhone.P, s = L ? L.state() : null, scr = H.state.screen;
+    var cw = cityWin(), L = cw && cw.BohemiaPhone && cw.BohemiaPhone.P, s = L ? mapRead(L) : null, scr = H.state.screen;
     var running = !!(s && s.speed > 0 && s.going !== false), mark = s ? (s.last || s.speed) : 0;
     jobsPaint(L, force);
     H.el.classList.toggle('tl', !!(L && L.timeline(false)));
@@ -1831,7 +1831,7 @@
     var posts = stripHold((L ? L.posts() : []).concat((H.own || []).filter(function (o) { return Date.now() - o.t < 120000; })));
     /* CAMP FOUR __CAMP_WAITS_FOR_HIM__ (rule 472(c)): everyone whole, the clock stopped: the strip is one of his men saying so, and a tap on
        it is the way back to the map (the band under it says HIT THE ROAD); nothing else steps in while the camp waits */
-    var cwh = null; try { var st0 = L && L.state ? L.state() : null; cwh = st0 && st0.camp && st0.campWhole ? st0.campWhole : null; } catch (e) { cwh = null; }
+    var cwh = null; try { var st0 = L && L.state ? mapRead(L) : null; cwh = st0 && st0.camp && st0.campWhole ? st0.campWhole : null; } catch (e) { cwh = null; }
     if (cwh) { posts = [{ who: (cwh.who ? String(cwh.who).toUpperCase() : 'YOUR CAMP'), txt: cwh.line, kind: 'mine', priority: true, road: true }]; fd.dataset.road = '1'; fd.classList.add('road'); fd.setAttribute('aria-label', 'your camp: ' + cwh.line + ' Tap to get back on the road'); }
     else if (fd.dataset.road) { delete fd.dataset.road; fd.classList.remove('road'); fd.setAttribute('aria-label', 'the city\'s feed: tap for all of it'); H.stripHeld = 0; }
     var last = posts.length ? posts[posts.length - 1] : null, newest = last ? last.who + '|' + last.txt : '';
@@ -2240,7 +2240,14 @@
   function setApps(order, hidden) { H.cfg.order = order; H.cfg.hidden = hidden; cfgSave(H.cfg); if (H.el) { homeBuild(); paintHome(true); } }
 
   /* ---- THE BEAT OF THE HOST: where the phone is, what it shows, and every frame told ---- */
-  function tick() {
+  /* UI NINE 12/6 (UI EIGHT's NEXT (1), rule 480(c)): THE MAP'S STATE ONCE A TICK. MEASURED by UI EIGHT in a town at 4x: whichScreen,
+     paintHome and stripPaint each asked the map for its state (BohemiaPhone.P.state, a fresh read of the map every call), three reads a
+     tick, ~60 ms of 5.4 s. Inside one tick nothing on the map moves (one thread), so the first read is the tick's: mapRead() hands it
+     to the rest; out of a tick (a press, a gate) it reads afresh */
+  var TICKREAD = { on: false, L: null, s: null };
+  function mapRead(L) { if (!L) return null; if (TICKREAD.on && TICKREAD.L === L && TICKREAD.s) return TICKREAD.s; var s = L.state(); if (TICKREAD.on) { TICKREAD.L = L; TICKREAD.s = s; } return s; }
+  function tick() { TICKREAD.on = true; TICKREAD.L = null; TICKREAD.s = null; try { tickOnce(); } finally { TICKREAD.on = false; TICKREAD.L = null; TICKREAD.s = null; } }
+  function tickOnce() {
     var on = false, scr = null;
     try { scr = whichScreen(); on = !!scr; } catch (e) { on = false; scr = null; }
     if (!on && !H.el) return;   /* nothing is built until the game is on the glass (a bench page never pays for a phone) */

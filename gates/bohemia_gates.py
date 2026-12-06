@@ -9964,6 +9964,11 @@ GATES = [
      "layer's 'end screen' row defers to MOTION's door (__ONE_DOOR_ONE_GROW__). On the demo upright and on its side and the alpha upright, "
      "the loot screen opened and closed the shell's own way: G1 MOTION on, one grow in and one fold out, both MOTION's; G2 MOTION off, the "
      "pop layer's once each; G3 nothing threw; PLANTED: the row's door taken off, two grows in, red. About 30 s a walk", True),
+    ('THE MAP READ ONCE A TICK', ['node', 'gates/the_map_read_once_a_tick_gate.js'],
+     "UI NINE gate, 12/6, UI EIGHT's NEXT (1), VAMILY rule 480(c): the phone's tick read the map's state three times (whichScreen, "
+     "paintHome, stripPaint; 82 to 85 reads, 124 to 140 ms in 5.4 s at 4x in a town); slices/bohemia_phone.js mapRead hands the tick's "
+     "first read to the rest (28 to 29 reads, 68 to 70 ms). T1 in the first town at most 1.5 reads a tick; T2 the phone still answers; T3 "
+     "nothing threw; PLANTED the fresh read every time: T1 red (3 a tick). About 2 min", True),
     ('THE SELL SAYS WHAT IT MAKES', ['node', 'gates/the_sell_says_what_it_makes_gate.js'],
      "UI NINE gate, 12/6, VAMILY rule 528(a)(c) (Paolo 12/6 with his screenshot: 'these plus numbers should be red as fuck as long as you "
      "are not making the same amount you paid, or more... just show me red until it's really making a buck'; the stall drew +52 in green "

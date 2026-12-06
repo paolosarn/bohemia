@@ -42,7 +42,9 @@ function statics() {
   const reads = /BohemiaStallPrices\.sellRead\(STALLP/.test(town) && /BohemiaStallPrices\.sellRead\(SELLF/.test(crew) && /engine\/bohemia_stall_prices\.js/.test(crew);
   const typed = /0\.25|sell_green_at/.test(blk(town)) || /0\.25|sell_green_at/.test(blk(crew));
   const same = (town.match(/tradeSellPiece\(row, x\)/g) || []).length >= 3;
-  ok('R2 ONE PLACE: the town screen and the crew screen read sellRead (' + reads + '), neither types a share of its own (' + !typed + '); the stall sells the piece its box read (' + same + ')', reads && !typed && same);
+  /* EYES 7's lead (walk 4): the supplies are one pooled count, no unit knows what he paid: their SELL says the price with no '+' */
+  const sb = town.slice(town.indexOf('function stallBox('), town.indexOf('function stallBox(') + 2600), noPlus = !!sb && !/side === 'sell' \? '\+'/.test(sb) && !/'Sold\. \+'/.test(town);
+  ok('R2 ONE PLACE: the town screen and the crew screen read sellRead (' + reads + '), neither types a share of its own (' + !typed + '); the stall sells the piece its box read (' + same + '); the supplies\' SELL and its words carry no plus (' + noPlus + ')', reads && !typed && same && noPlus);
 }
 
 async function page(plant) {

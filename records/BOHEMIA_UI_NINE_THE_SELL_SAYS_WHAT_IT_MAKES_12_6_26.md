@@ -64,5 +64,12 @@ tile's data-sells, the crew line), EVERY SHOP DEAREST FIRST (the bag's order by 
 - WORLD: the map's sell marks (mapSellMarks) still show each town's price; they could show what it makes him the same way.
 - Pieces bought before this build carry no paid: they read as finds, judged by their worth.
 
+## s7 AFTER EYES 7's WALK 4 (12/6v)
+
+EYES 7 walked 12/6p as a stranger: '0' red after the buy, '+4' red for a 16 percent gain (SEEN FIXED for trade goods), and a lead: the
+supply rows (tape, food, meds, rounds) still read '+price'. They are one pooled count, so no unit knows what he paid, and a stall never
+pays what the same costs there (rule 265(b)): their SELL now says the price with no plus, and the words after are 'Sold for N
+batteries'. Held by THE SELL SAYS WHAT IT MAKES R2.
+
 [bb Battle Brothers: the market shows what it pays and the player keeps the sum in his head; ours does the sum]
 [analog horror: a pawn ticket with what you paid stamped in red ink, and what they offer under it in pencil]

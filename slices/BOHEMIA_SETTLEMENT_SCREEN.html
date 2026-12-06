@@ -1850,7 +1850,10 @@ function stallBox(row, side, x){
   var cap = document.createElement('small'); cap.textContent = x.back ? 'BACK' : side === 'buy' ? (x.shut ? 'SHUT' : x.gone ? 'SOLD OUT' : 'BUY') : (x.shut ? 'SHUT' : !x.k ? 'NOT TAKEN' : 'SELL'); b.appendChild(cap);
   if(!x.back && !x.shut && side === 'sell' && x.k > 1 && row.units === 1) moneyHand(cap, row.good, row.good === 'rounds' ? x.k * 6 : x.k);   /* __THE_PRICE_AT_A_GLANCE__: what he hands over, in its own picture */
   var pr = document.createElement('span'); pr.className = 'sp';
-  if(x.p != null && (side === 'buy' || x.k)){ var bi = document.createElement('img'); bi.src = 'supply_icons/batteries.png'; bi.alt = ''; pr.appendChild(bi); pr.appendChild(document.createTextNode((side === 'sell' ? '+' : '') + x.p)); }
+  /* UI NINE __THE_SELL_SAYS_WHAT_IT_MAKES__ (rule 528(c); EYES 7's lead, walk 4: 'the supply rows still read +price'): his supplies are one
+     pooled count (tape, food, meds, rounds), so no unit knows what he paid for it and a sale here never covers what the same costs here
+     (rule 265(b)): the box says what they pay, with no plus, never a gain it cannot know */
+  if(x.p != null && (side === 'buy' || x.k)){ var bi = document.createElement('img'); bi.src = 'supply_icons/batteries.png'; bi.alt = ''; pr.appendChild(bi); pr.appendChild(document.createTextNode(String(x.p))); }
   b.appendChild(pr);
   b.setAttribute('aria-label', (side === 'buy' ? (x.back ? 'Buy back ' : 'Buy ') : (x.back ? 'Sell back ' : 'Sell ')) + unitWord(row.good, x.k) + (x.p != null ? ', ' + moneyWord(x.p) : ''));
   b.addEventListener('click', function(e){ stallTap(row.key, side, false, e); });
@@ -1898,7 +1901,7 @@ function stallDo(row, side){
     if(row.good === 'tape') tapeTook(-units);   /* what he sells goes on their shelf (rule 248(a)) */
     if(x.back) lots.bought.pop(); else { var nd = Math.min(units, s.pr.needLeft | 0); if(nd) stallNeedAdd(row.good, nd); lots.sold.push({k:units, p:x.p, need:nd}); }
     post('sell', {good:row.good, n:units * row.per, got:x.p, back:!!x.back});
-    S.stallSaid = 'Sold. +' + moneyWord(x.p) + '. You have ' + haveWord(row.good, stallHave(row.good)) + '.';
+    S.stallSaid = 'Sold for ' + moneyWord(x.p) + '. You have ' + haveWord(row.good, stallHave(row.good)) + '.';   /* UI NINE (rule 528(c)): what they paid, never a '+' it cannot know */
   }
   window.__STALL_DID = {key:row.key, side:side, k:units, p:x.p, back:!!x.back, n:((window.__STALL_DID || {}).n | 0) + 1};
   sfx('pickup', view.night ? NIGHT_TRIM : null); shelf(); stallRefresh();
