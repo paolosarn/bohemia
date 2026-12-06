@@ -1,150 +1,205 @@
 #!/usr/bin/env node
-/* NO AMMO, NO SHOT (COMBAT FOUR 11/22, VAMILY rule 478; Paolo 11/22: 'sometimes in auto combat one of my guys has a pistol in his
-   pocket inventory and he's still shooting even though there's no ammo... did you not make sure that when the ammo says zero you
-   can't even shoot anymore?'). The live fight's own rules, headless (tools/bohemia_fight_headless.js), with a localStorage of its
-   own so the rounds his men's names kept and the company's rounds are real:
-     N1  EVERY SHOT SPENDS ONE AND AT NONE NOTHING FIRES: whole fights on AUTO with his gunmen walking in low (a pistol 3, a rifle 2,
-         a shotgun 1; a blast that strikes three men is one shot, its others logged as its sweep); not one shot leaves a gun of his that had no round left, and no gun of his fires more shots than it walked in
-         with; his last round slings the gun and his fists come up (some 'dry' event, some blow with his fists or a swap after it)
-     N2  ONLY THE WEAPON IN HIS HANDS FIRES: a man the crew screen left with an EMPTY HAND and a pistol in his bag starts with his
-         fists (never his place's gun), and the pistol fires only after a swap brought it out (4 AP, Battle Brothers')
-     N3  A RELOAD NEVER LOADS WHAT HE DOES NOT CARRY: a pistol with 7 rounds and a magazine of 5 reloads to 2, never to 5
-     N4  WHEN THE FIGHT ENDS: what each gun has left is kept by his name; the company's rounds fill them back one a shot as far as the
-         stock goes (a stock of 4 fills 4 and is 0 after); an empty stock leaves them as they were; the dead keep nothing
-     N5  THEIR SIDE IS AS IT WAS: their guns carry no count (Battle Brothers' endless quivers); the waistband pistol (rule 489(a)) carries its few
-     N6  AN EMPTY POCKET GUN STAYS IN THE POCKET (11/26): no swap, by AUTO or by hand, ever brings out a gun of his bag with no round
-         left (it would only be slung again: 4 AP for nothing)
-     N7  THE CARD SHOWS WHAT HE CARRIES (11/26, the coordinator's 'the card shows the rounds'; Battle Brothers' bar shows the quiver): a
-         rifle walked in with 2 rounds reads 2 of 10 carried (FIGHT.carried), where the gun's own load reads 1 of 1; the card's
-         writer puts FIGHT.carried on the card ('carry', FIGHT SCREEN 3's 11/26 half)
-     N8  THE FIGHT'S TURN COUNT STILL GOES HOME (11/26, found on ask row 722): the home message's 'rounds' is the fight's turn count
-         (the map's outcome.turns, the spoils' seed); the ammo report rides as 'ammo', never a second 'rounds' that overwrites it
-     planted: the round not spent (N1 caught); the empty hand handed his place's gun (N2 caught); an empty pocket gun brought out (N6 caught); the ammo report back under 'rounds' (N8 caught)
+/* NO AMMO, NO SHOT: ONE AMMO POOL (AMMO ONE 12/6, VAMILY rule 521, which amends COMBAT FOUR's rule 478 and this gate's 11/22 legs;
+   Paolo 12/6, angry, the second time: 'why are my people shooting when I have no ammo, what is going on? Each bullet that I buy
+   matches that I shoot... with a gun's rapid shoot, each round of shooting is one ammo'). The live fight's own rules, headless
+   (tools/bohemia_fight_headless.js), with a localStorage of its own so the company's count (bohemia.supplies.v1 'rounds') and the
+   old per-gun record (bohemia.rounds.v1, the leak's own vehicle) are real:
+     Z1  EVERY GUN OF HIS AT ZERO: every gun row his men can carry (ours.gun_rounds, a drone kit aside), the company's count at 0, his
+         name's old record saying the gun kept 10 (and again with no record at all, a new man): he walks in with it slung and his fists
+         up; brought back into his hands it is refused a shot by hand at a man two tiles off and refused a reload; in his bag it is
+         never brought out; not one round leaves (the count 0 after the fight settles)
+     Z2  ON AUTO AT ZERO: whole fights on AUTO with a company carrying every class of gun at a count of 0: no shot of his, no reload of
+         his, his fists or his bag's melee do the work, the count still 0
+     Z3  EVERY ROUND FIRED SPENDS ONE, LIVE: whole fights on AUTO at a count of 40: no shot from a gun of his when the pool held none for
+         it; the pool never under 0 and never up; the moment it is 0 no gun of his is left in a hand
+     Z4  A BURST IS ITS ROUNDS: the belt-fed (a burst of six) at a count of 40 fires six (its magazine and the count both down six); at
+         a count of FIVE one press fires FIVE (the magazine 5 to 0, the count 5 to 0) and the gun goes on its sling
+     Z5  ONE POOL FOR THE WHOLE COMPANY: a pistol man and a rifle man at a count of 3: the pistol fires 3 and the rifle man's gun goes
+         on its sling the same moment ('dry'), never fired
+     Z6  THE MAGAZINE IS FILLED FROM THE POOL: a pistol (magazine 5) at a count of 2 walks in with 2 in it and no reload after them; at
+         a count of 7, five shots and the reload loads 2, never 5
+     Z7  WHEN THE FIGHT ENDS: what his men fired leaves the company's count (a fight on AUTO at 40), a count that moved in between (a
+         stall's +6) stands, a second settle takes nothing more, a board with no count writes none
+     Z8  THE ONE NUMBER: FIGHT.pool() is the count less what was fired at every step, 'low' at ours.gun_rounds low_at or fewer, 'dry' at
+         0, null on a board with no count; the map's bar reads the same count (UI's supplyCounts, bohemia.supplies.v1)
+     Z9  THE POOL TRAVELS WITH THE MEN: a fight frozen mid-way and thawed into a fresh copy of the rules on the same store (the odds'
+         copy, a kept fight) reads the same pool
+     Z10 THEIR SIDE IS AS IT WAS: their guns carry no count (Battle Brothers' endless quivers); the waistband pistol (rule 489(a)) its few
+     N2  ONLY THE WEAPON IN HIS HANDS FIRES (478(b) stands): an empty hand is his fists, never his place's gun; his bag's pistol fires
+         only after a swap
+     N7  THE CARD SHOWS THE POOL: a rifle at a count of 12 reads 12 of 12 (FIGHT.carried, the pool's shots of what the fight opened
+         with); the card's writer puts FIGHT.carried on the card
+     N8  THE FIGHT'S TURN COUNT STILL GOES HOME: the home message's 'rounds' is the turn count; the ammo report rides as 'ammo'
+     planted: the old per-gun load back (Z1, Z2 caught); the pool not spent (Z4, Z5 caught); the others not slung at none (Z5 caught);
+     the empty hand handed his place's gun (N2 caught); the ammo report back under 'rounds' (N8 caught)
    Run: node gates/no_ammo_no_shot_gate.js */
 'use strict';
-const path = require('path'), ROOT = path.join(__dirname, '..');
+const fs = require('fs'), path = require('path'), ROOT = path.join(__dirname, '..');
 const HL = require(path.join(ROOT, 'tools/bohemia_fight_headless.js'));
 let pass = 0, fail = 0;
 const check = (ok, name, detail) => { if (ok) pass++; else fail++; console.log((ok ? 'PASS ' : 'FAIL ') + name + '  ' + detail); };
 const store = () => { const m = {}; return { getItem: k => (k in m ? m[k] : null), setItem: (k, v) => { m[k] = String(v); }, removeItem: k => { delete m[k]; }, _m: m }; };
-const make = (patch) => { const ls = store(); const ctx = HL.engine({ patch: patch, extra: { localStorage: ls } }); return { ctx, F: ctx.FIGHT, ls }; };
-const COMPANY = [
-  { name: 'YOU', background: 'hunter', level: 3, gear: { main: 'snub_revolver', bag: ['bludgeon'] } },
-  { name: 'LUPE', background: 'hunter', level: 3, gear: { main: 'lever_rifle', bag: [] } },
-  { name: 'TAVO', background: 'butcher', level: 3, gear: { main: 'pump_shotgun', bag: [] } },
-  { name: 'CHUY', background: 'apprentice', level: 3, gear: { main: null, bag: ['snub_revolver'] } },
-  { name: 'MEMO', background: 'butcher', level: 3, gear: { main: 'bludgeon' } }];
-const KEPT = { YOU: { snub_revolver: [3] }, LUPE: { lever_rifle: [2] }, TAVO: { pump_shotgun: [1] }, CHUY: { snub_revolver: [4] } };
-function fight(E, seed, opt) {
-  opt = opt || {};
-  E.ls.setItem('bohemia.rounds.v1', JSON.stringify({ v: 1, men: JSON.parse(JSON.stringify(opt.kept || KEPT)) }));
-  E.ls.setItem('bohemia.supplies.v1', JSON.stringify({ food: 10, tape: 0, meds: 0, rounds: opt.stock == null ? 0 : opt.stock }));
-  E.ctx.setSeed(seed);
-  E.F.setup({ kind: 'suburb', cell: { gx: (seed * 37 + 11) % 90, gy: (seed * 53 + 7) % 90 }, night: false, auto: true, formation: null, deploy: false,
-    company: opt.company || COMPANY, band: opt.band || ['brigand_thug', 'brigand_thug', 'brigand_marksman', 'brigand_thug', 'brigand_marksman', 'brigand_thug'] });
+const make = (patch, ls) => { ls = ls || store(); const ctx = HL.engine({ patch: patch, extra: { localStorage: ls } }); return { ctx, F: ctx.FIGHT, ls }; };
+const SUP = 'bohemia.supplies.v1', OLD = 'bohemia.rounds.v1';
+const count = E => { const s = JSON.parse(E.ls.getItem(SUP) || 'null'); return s ? s.rounds : null; };
+const G = make().ctx.DB.ours.gun_rounds.value;
+const PLANT_LOAD = r => r.replace('    if (pooled(u, w)) return shotsLeft(u, w);\n', '');
+const PLANT_SPEND = r => r.replace('if (p) { a.poolSpent += p;', 'if (p) { a.poolSpent += 0;');
+const PLANT_SLING = r => r.replace('      if (v !== shooter && onField(v) && dryGun(v)) toFists(v, v.weapon, true);\n', '');
+const PLANT_HAND = r => r.replace('if (c && c.gear && !c.gear.main) toFists(u, null, false);', 'if (false) toFists(u, null, false);');
+
+/* a fight dealt on a flat board, his men and theirs as given, the count as given (null: no count at all) */
+function deal(E, o) {
+  if (o.stock !== null) E.ls.setItem(SUP, JSON.stringify({ food: 10, tape: 0, meds: 0, rounds: o.stock }));
+  if (o.old) E.ls.setItem(OLD, JSON.stringify({ v: 1, men: o.old }));
+  E.ctx.setSeed(o.seed || 7);
+  E.F.setup({ kind: 'suburb', cell: { gx: ((o.seed || 7) * 37 + 11) % 90, gy: ((o.seed || 7) * 53 + 7) % 90 }, night: false, auto: !!o.auto, formation: null, deploy: false, flat: !o.auto,
+    company: o.company, band: o.band || ['brigand_thug'] });
   const S = E.F.S; S.deploy = false;
-  const mine = S.units.filter(u => u.side === 'you'), start = {}, gunId = {}, first = {}, R = { atZero: [], over: [], pocket: [], dryOut: [], dry: 0, fists: 0, swaps: 0, shots: 0, startFists: {}, startWeapon: {} };
-  mine.forEach(u => { start[u.id] = u.rounds; gunId[u.id] = u.weapon && u.weapon.id; R.startFists[u.name] = !!(u.weapon && u.weapon.fists); R.startWeapon[u.name] = u.weapon && u.weapon.id; });
-  const fired = {};
-  let g = 0;
+  return { S, mine: S.units.filter(u => u.side === 'you'), theirs: S.units.filter(u => u.side === 'them') };
+}
+/* his man takes his turn two tiles off a man of theirs who cannot fall: a shot by hand */
+function aim(E, u, t, d) { const S = E.F.S; u.x = t.x - (d || 2); u.y = t.y; S.order = [u.id]; S.idx = 0; u.ap = u.apTurn; u.fat = 0; t.hp = t.hpMax * 99; t.dead = false; t.down = false; }
+/* whole fights on AUTO: every step read */
+function auto(E, o) {
+  const D = deal(E, Object.assign({ auto: true, band: ['brigand_thug', 'brigand_thug', 'brigand_marksman', 'brigand_thug', 'brigand_marksman', 'brigand_thug'] }, o));
+  const S = D.S, R = { shots: 0, atNone: [], reloads: 0, fists: 0, swaps: 0, dry: 0, under: 0, up: 0, handAtNone: [], left0: E.F.pool() ? E.F.pool().left : null, steps: 0, sumOff: 0 };
+  let g = 0, last = R.left0;
   while (!S.over && S.round <= 30 && g < 60000) {
     const u = E.F.current(); if (!u) break;
-    const n0 = S.log.length, before = u.side === 'you' ? { rounds: u.rounds, w: u.weapon && u.weapon.id, fists: !!(u.weapon && u.weapon.fists), mag: u.ammo,
-      bag: (u.bag || []).map((b, i) => b && E.F.roundsFull(b) != null && u.bagState && u.bagState[i] && u.bagState[i].rounds != null ? u.bagState[i].rounds : null) } : null;
-    E.F.aiStep(u); g++;
+    const n0 = S.log.length, could = u.side === 'you' && u.weapon && !u.weapon.fists && E.F.roundsFull(u.weapon) != null && G.consumable.indexOf((u.weapon.of || u.weapon).id) < 0
+      ? (E.F.pool() ? Math.floor(E.F.pool().left / ((G.per_shot_by_id || {})[(u.weapon.of || u.weapon).id] || 1)) : null) : null;
+    E.F.aiStep(u); g++; R.steps++;
     for (let j = n0; j < S.log.length; j++) { const e = S.log[j], v = E.F.byId(e.id); if (!v || v.side !== 'you') continue;
-      if (e.t === 'dry') R.dry++;
-      if (e.t === 'swap') { R.swaps++; if (v === u && before && before.bag[e.slot] != null && before.bag[e.slot] <= 0) R.dryOut.push(v.name + ' slot ' + e.slot + ' r' + S.round); }
+      if (e.t === 'dry') R.dry++; if (e.t === 'reload') R.reloads++; if (e.t === 'swap') R.swaps++;
       if (e.t === 'attack' && e.arm === 'fists') R.fists++;
-      if (e.t === 'attack' && e.shot && !e.astray && !e.sweep) {   /* a blast's other men are its sweep: one shot */
-        R.shots++; fired[v.id + ':' + e.arm] = (fired[v.id + ':' + e.arm] || 0) + 1;
-        if (v === u && before && before.rounds != null && before.rounds <= 0) R.atZero.push(v.name + ' ' + e.arm + ' r' + S.round);
-        if (v === u && before && before.w !== e.arm && !(e.arm === (u.weapon && u.weapon.id))) R.pocket.push(v.name + ' ' + e.arm + ' (held ' + before.w + ')');
-      } }
+      if (e.t === 'attack' && e.shot && !e.astray && !e.sweep && !e.burst) { R.shots++; if (v === u && could === 0) R.atNone.push(v.name + ' ' + e.arm + ' r' + S.round); } }
+    const P = E.F.pool();
+    if (P) { if (P.left < 0) R.under++; if (last != null && P.left > last) R.up++; last = P.left;
+      if (P.left === 0) D.mine.forEach(v => { if (E.F.onField(v) && v.weapon && !v.weapon.fists && E.F.roundsFull(v.weapon) != null && G.consumable.indexOf((v.weapon.of || v.weapon).id) < 0) R.handAtNone.push(v.name + ' ' + v.weapon.id); }); }
   }
-  mine.forEach(u => { Object.keys(fired).filter(k => k.indexOf(u.id + ':') === 0).forEach(k => { const arm = k.split(':')[1], kept = (KEPT[u.name] || {})[arm];
-    const had = kept ? kept.reduce((a, b) => a + b, 0) : E.F.roundsFull({ id: arm, class: (E.ctx.DB.weapons.rows.filter(r => r.id === arm)[0] || {}).class });
-    if (had != null && fired[k] > had) R.over.push(u.name + ' ' + arm + ' fired ' + fired[k] + ' of ' + had); }); });
-  R.S = S; R.mine = mine; R.theirs = S.units.filter(u => u.side === 'them');
+  R.left = E.F.pool() ? E.F.pool().left : null; R.S = S; R.mine = D.mine; R.theirs = D.theirs;
   return R;
 }
+const EVERY_KIND = [   /* every class of gun of his: the pistol, the rifle, the shotgun, the submachine gun, the assault rifle, the belt-fed, the rocket */
+  { name: 'YOU', background: 'hunter', level: 3, gear: { main: 'snub_revolver', bag: ['bludgeon'] } },
+  { name: 'LUPE', background: 'hunter', level: 3, gear: { main: 'lever_rifle', bag: [] } },
+  { name: 'TAVO', background: 'butcher', level: 3, gear: { main: 'pump_shotgun', bag: ['bludgeon'] } },
+  { name: 'NENA', background: 'hunter', level: 3, gear: { main: 'box_smg', bag: [] } },
+  { name: 'CHAVA', background: 'hunter', level: 3, gear: { main: 'kalash', bag: ['bludgeon'] } },
+  { name: 'BETO', background: 'butcher', level: 3, gear: { main: 'belt_fed', bag: [] } },
+  { name: 'RAFA', background: 'hunter', level: 3, gear: { main: 'rocket_launcher', bag: ['bludgeon'] } },
+  { name: 'CHUY', background: 'apprentice', level: 3, gear: { main: null, bag: ['snub_revolver'] } }];
+
 (function main() {
   const t0 = Date.now();
-  /* N1, N2, N5 over many fights */
-  let dryOutAll = [], fightsN6 = 0;
-  { const E = make(); let atZero = [], over = [], pocket = [], dry = 0, fistsBlows = 0, swaps = 0, shots = 0, fights = 0, startFists = 0, startOk = 0, theirCount = 0, chuyPre = 0;
-    for (let f = 0; f < 16; f++) { const R = fight(E, 300 + f); if (!R.S) continue; fights++;
-      dryOutAll = dryOutAll.concat(R.dryOut); fightsN6++;
-      atZero = atZero.concat(R.atZero); over = over.concat(R.over); pocket = pocket.concat(R.pocket); dry += R.dry; fistsBlows += R.fists; swaps += R.swaps; shots += R.shots;
-      if (R.startFists.CHUY) startFists++; if (R.startWeapon.YOU === 'snub_revolver' && !R.startFists.YOU) startOk++;
-      /* re-aimed 11/27 by BESTIARY 3 (VAMILY rule 489(a): 'everybody is strapped', the rounds stay scarce): the pistol out of a man's waistband
-         carries its few rounds; every other gun of theirs keeps Battle Brothers' endless quiver */
+  /* Z1: every gun of his at zero, by hand */
+  const zeroByHand = (patch) => {
+    const DB = make().ctx.DB, rows = DB.weapons.rows.filter(r => { const F0 = make().F; return F0.roundsFull(r) != null && G.consumable.indexOf(r.id) < 0; });
+    const bad = [], seen = [];
+    rows.forEach(r => [true, false].forEach(withOld => {
+      const E = make(patch);
+      const D = deal(E, { stock: 0, old: withOld ? { YOU: { [r.id]: [10] } } : null, company: [{ name: 'YOU', background: 'hunter', level: 3, gear: { main: r.id, bag: ['bludgeon'] } }] });
+      const u = D.mine[0], t = D.theirs[0], slungAtBell = !!(u.weapon && u.weapon.fists && u.slung && (u.slung.of || u.slung).id === r.id);
+      /* brought back into his hands the way the fight brings a gun out (the swap's own state put back), then a shot and a reload asked for */
+      if (u.slung) { const st = u.slungState || {}; u.weapon = u.slung; u.ammo = st.ammo; u.ammoMax = st.ammoMax; u.loaded = st.loaded; u.rounds = st.rounds; u.roundsMax = st.roundsMax; }
+      aim(E, u, t, 2); const shot = E.F.strike(u, t), rel = E.F.canReload(u) && E.F.reload(u);
+      const E2 = make(patch);
+      const D2 = deal(E2, { stock: 0, old: withOld ? { YOU: { [r.id]: [10] } } : null, company: [{ name: 'YOU', background: 'hunter', level: 3, gear: { main: 'bludgeon', bag: [r.id] } }] });
+      const u2 = D2.mine[0], slot = (u2.bag || []).findIndex(b => b && (b.of || b).id === r.id); aim(E2, u2, D2.theirs[0], 1);
+      const out = slot >= 0 && E2.F.canSwap(u2, slot);
+      E.F.S.over = true; const st = E.F.settleRounds();
+      seen.push(r.id);
+      if (!slungAtBell || shot || rel || out || count(E) !== 0 || (st && st.used)) bad.push(r.id + (withOld ? ' (old record 10)' : ' (no record)') + ': ' + [!slungAtBell ? 'in his hands at the bell' : '', shot ? 'FIRED' : '', rel ? 'RELOADED' : '', out ? 'out of his bag' : '', count(E) !== 0 ? 'count ' + count(E) : ''].filter(Boolean).join(', '));
+    }));
+    return { bad, guns: rows.length, seen: seen.length };
+  };
+  { const Z = zeroByHand();
+    check(Z.guns >= 30 && !Z.bad.length, 'Z1', 'EVERY GUN OF HIS AT ZERO: ' + Z.guns + ' guns, each with his name\'s old record of 10 and with none (' + Z.seen + ' fights): ' + (Z.bad.length ? Z.bad.length + ' LEAK (' + Z.bad.slice(0, 4).join('; ') + ')' : 'every one slung at the bell, no shot by hand, no reload, never out of his bag, the count 0 after')); }
+  /* Z2: AUTO at zero */
+  { const E = make(); let shots = 0, rel = 0, melee = 0, fights = 0, after = [], atNone = [];
+    for (let f = 0; f < 10; f++) { const R = auto(E, { seed: 300 + f, stock: 0, old: { YOU: { snub_revolver: [10] }, BETO: { belt_fed: [100] } }, company: EVERY_KIND }); fights++;
+      shots += R.shots; rel += R.reloads; melee += R.fists + R.swaps; atNone = atNone.concat(R.atNone); E.F.S.over = true; E.F.settleRounds(); after.push(count(E)); }
+    check(fights === 10 && shots === 0 && rel === 0 && melee > 0 && after.every(c => c === 0), 'Z2', 'ON AUTO AT ZERO: ' + fights + ' fights, 8 men carrying every class of gun at a count of 0: shots of his ' + shots + ', reloads ' + rel + ', blows with his fists and swaps to his bag ' + melee + ', the count after ' + Array.from(new Set(after)).join('/')); }
+  /* Z3: AUTO at 40 */
+  { const E = make(); let shots = 0, atNone = [], under = 0, up = 0, hand = [], dryAll = 0, fights = 0, spentAll = 0;
+    for (let f = 0; f < 10; f++) { const R = auto(E, { seed: 400 + f, stock: 40, company: EVERY_KIND }); fights++;
+      shots += R.shots; atNone = atNone.concat(R.atNone); under += R.under; up += R.up; hand = hand.concat(R.handAtNone); if (R.left === 0) dryAll++; spentAll += R.left0 - R.left; }
+    check(fights === 10 && shots > 0 && !atNone.length && !under && !up && !hand.length && dryAll > 0, 'Z3', 'EVERY ROUND FIRED SPENDS ONE, LIVE: ' + fights + ' fights on AUTO at 40, ' + shots + ' shots of his, ' + spentAll + ' rounds out of the pool; a shot with nothing in the pool for it ' + atNone.length + (atNone.length ? ' (' + atNone.slice(0, 3).join('; ') + ')' : '') +
+      '; the pool under 0 ' + under + ', up ' + up + '; ran dry in ' + dryAll + ' fights, a gun still in a hand at none ' + hand.length + (hand.length ? ' (' + hand.slice(0, 3).join('; ') + ')' : '')); }
+  /* Z4: a burst is its rounds */
+  const burst = (patch, stock) => { const E = make(patch); const D = deal(E, { stock: stock, company: [{ name: 'BETO', background: 'butcher', level: 3, gear: { main: 'belt_fed', bag: [] } }] });
+    const u = D.mine[0], t = D.theirs[0], m0 = u.ammo, p0 = E.F.pool().left; aim(E, u, t, 2); const n0 = E.F.S.log.length; E.F.strike(u, t);
+    const ev = E.F.S.log.slice(n0).filter(e => e.t === 'skill' && e.skill === 'burst')[0];
+    return { mag: m0 - (u.weapon.fists ? (u.slungState ? u.slungState.ammo : 0) : u.ammo), pool: p0 - E.F.pool().left, n: ev ? ev.n : 1, slung: !!u.weapon.fists, left: E.F.pool().left, b: u.slung || u.weapon }; };
+  { const A = burst(null, 40), B = burst(null, 5), shape = (make().ctx.DB.weapons.rows.find(r => r.id === 'belt_fed') || {}).burst;
+    check(shape === 6 && A.mag === 6 && A.pool === 6 && A.n === 6 && !A.slung && B.mag === 5 && B.pool === 5 && B.left === 0 && B.slung, 'Z4',
+      'A BURST IS ITS ROUNDS: the belt-fed (a burst of ' + shape + ') at 40 fires ' + A.n + ' (its magazine down ' + A.mag + ', the count down ' + A.pool + '); at FIVE one press fires ' + B.pool + ' (magazine down ' + B.mag + ', the count down ' + B.pool + ' to ' + B.left + '; the press\'s own word says ' + B.n + (B.n === B.pool ? '' : ', burstOn\'s early return skips its emit when the rounds run out: COMBAT ELEVEN\'s row') + '), then ' + (B.slung ? 'the gun on its sling' : 'STILL IN HIS HANDS')); }
+  /* Z5: one pool for the company */
+  const onePool = (patch) => { const E = make(patch); const D = deal(E, { stock: 3, company: [{ name: 'YOU', background: 'hunter', level: 3, gear: { main: 'snub_revolver', bag: [] } }, { name: 'LUPE', background: 'hunter', level: 3, gear: { main: 'lever_rifle', bag: [] } }] });
+    const [p, r] = D.mine, t = D.theirs[0], rBefore = r.rounds; let fired = 0;
+    for (let i = 0; i < 8; i++) { aim(E, p, t, 2); if (!E.F.strike(p, t)) break; fired++; }
+    const dryRifle = E.F.S.log.some(e => e.t === 'dry' && e.id === r.id);
+    aim(E, r, t, 2); const rifleShot = !r.weapon.fists && E.F.strike(r, t);
+    return { fired, rBefore, rifleSlung: !!r.weapon.fists, dryRifle, rifleShot: !!rifleShot, left: E.F.pool().left }; };
+  { const Z = onePool();
+    check(Z.rBefore === 3 && Z.fired === 3 && Z.left === 0 && Z.rifleSlung && Z.dryRifle && !Z.rifleShot, 'Z5', 'ONE POOL FOR THE WHOLE COMPANY: a count of 3 shared (the rifle man saw ' + Z.rBefore + '); the pistol fired ' + Z.fired + ', the count ' + Z.left + '; the rifle man ' + (Z.rifleSlung ? 'slung his gun the same moment' + (Z.dryRifle ? ' (his \'dry\')' : ' (NO \'dry\' for him)') : 'STILL HOLDS A LOADED-LOOKING GUN') + (Z.rifleShot ? ' and FIRED' : ', never fired')); }
+  /* Z6: the magazine is filled from the pool */
+  { const E = make(); const D = deal(E, { stock: 2, company: [{ name: 'YOU', background: 'hunter', level: 3, gear: { main: 'snub_revolver', bag: [] } }] }); const u = D.mine[0], t = D.theirs[0], mag = u.weapon.mag, in2 = u.ammo;
+    let f2 = 0; for (let i = 0; i < 6; i++) { aim(E, u, t, 2); if (!E.F.strike(u, t)) break; f2++; } aim(E, u, t, 2); const re2 = E.F.canReload(u);
+    const E7 = make(); const D7 = deal(E7, { stock: 7, company: [{ name: 'YOU', background: 'hunter', level: 3, gear: { main: 'snub_revolver', bag: [] } }] }); const v = D7.mine[0], t7 = D7.theirs[0], in7 = v.ammo;
+    let f7 = 0; for (let i = 0; i < 9; i++) { aim(E7, v, t7, 2); if (!E7.F.strike(v, t7)) break; f7++; } aim(E7, v, t7, 2); const ok7 = E7.F.canReload(v) && E7.F.reload(v), got = v.ammo;
+    check(mag === 5 && in2 === 2 && f2 === 2 && !re2 && in7 === 5 && f7 === 5 && ok7 && got === 2, 'Z6', 'THE MAGAZINE IS FILLED FROM THE POOL: a magazine of ' + mag + ' at a count of 2 walks in with ' + in2 + ', fires ' + f2 + ', reload after ' + (re2 ? 'ALLOWED' : 'refused') + '; at 7: ' + in7 + ' in it, ' + f7 + ' shots, the reload loads ' + got + ' (never ' + mag + ')'); }
+  /* Z7: when the fight ends */
+  { const E = make(); const R = auto(E, { seed: 410, stock: 40, company: EVERY_KIND }); const fired = R.left0 - R.left;
+    const s = JSON.parse(E.ls.getItem(SUP)); s.rounds += 6; E.ls.setItem(SUP, JSON.stringify(s));   /* a stall's +6 in between */
+    E.F.S.over = true; const out = E.F.settleRounds(), c1 = count(E), again = E.F.settleRounds(), c2 = count(E);
+    const N = make(); deal(N, { stock: null, company: EVERY_KIND.slice(0, 2) }); N.F.S.over = true; N.F.settleRounds();
+    check(fired > 0 && out && out.used === fired && c1 === 46 - fired && c2 === c1 && again === out && N.ls.getItem(SUP) === null, 'Z7', 'WHEN THE FIGHT ENDS: ' + fired + ' rounds fired out of 40; the count with a stall\'s +6 in between ' + (out ? out.stockBefore : '?') + ' -> ' + c1 + ' (' + (46 - fired) + ' owed); a second settle ' + (c2 === c1 ? 'takes nothing more' : 'TOOK AGAIN') + '; a board with no count ' + (N.ls.getItem(SUP) === null ? 'writes none' : 'WROTE ONE')); }
+  /* Z8: the one number */
+  { const E = make(); const D = deal(E, { stock: G.low_at + 2, company: [{ name: 'YOU', background: 'hunter', level: 3, gear: { main: 'snub_revolver', bag: [] } }] }); const u = D.mine[0], t = D.theirs[0];
+    const seq = []; let wrong = 0; for (let i = 0; i < 40; i++) { const P = E.F.pool(); seq.push(P.left + (P.low ? 'L' : '') + (P.dry ? 'D' : '')); if (P.left !== G.low_at + 2 - u.shotsSpent || P.low !== (P.left > 0 && P.left <= G.low_at) || P.dry !== (P.left === 0)) wrong++;
+      if (P.dry) break; aim(E, u, t, 2); if (E.F.emptyGun(u) && E.F.canReload(u)) { E.F.reload(u); continue; } if (!E.F.strike(u, t)) break; }
+    const N = make(); deal(N, { stock: null, company: [{ name: 'YOU', background: 'hunter', level: 3, gear: { main: 'snub_revolver', bag: [] } }] });
+    const ui = fs.readFileSync(path.join(ROOT, 'slices/bohemia_ui_materials.js'), 'utf8'), bar = /function supplyCounts\(\)[\s\S]{0,900}bohemia\.supplies\.v1/.test(ui) && /SUPPLY_RIG = \{[^}]*rounds/.test(ui);
+    check(G.low_at > 0 && !wrong && /D$/.test(seq[seq.length - 1]) && seq.some(x => /L$/.test(x)) && N.F.pool() === null && bar, 'Z8', 'THE ONE NUMBER: FIGHT.pool() shot by shot ' + seq.join(' ') + ' (low at ' + G.low_at + ' or fewer; ' + wrong + ' wrong); no count, ' + JSON.stringify(N.F.pool()) + '; the map\'s bar ' + (bar ? 'reads the same count' : 'DOES NOT READ IT')); }
+  /* Z9: the pool travels with the men */
+  { const ls = store(), E = make(null, ls); const R = auto(E, { seed: 420, stock: 40, company: EVERY_KIND }); void R;
+    const E2 = make(null, ls); deal(E2, { stock: 40, company: EVERY_KIND }); const snap = E.F.freeze(); E2.F.thaw(snap, false);
+    const E3 = make(null, ls); E3.F.thaw(snap, false);   /* the odds' copy: never dealt, thawed straight from the snapshot */
+    check(E.F.pool().left < 40 && E2.F.pool().left === E.F.pool().left && E3.F.pool().left === E.F.pool().left, 'Z9', 'THE POOL TRAVELS WITH THE MEN: the fight at ' + E.F.pool().left + ' of 40; a kept fight dealt again and thawed reads ' + E2.F.pool().left + ', the odds\' copy ' + E3.F.pool().left); }
+  /* Z10: their side */
+  { const E = make(); let theirCount = 0, fights = 0; for (let f = 0; f < 6; f++) { const R = auto(E, { seed: 300 + f, stock: 40, company: EVERY_KIND }); fights++;
       theirCount += R.theirs.filter(t => t.rounds != null && !(t.strapped && t.weapon && t.weapon.id === t.strapped)).length; }
-    check(fights >= 12 && !atZero.length && !over.length && dry > 0 && (fistsBlows + swaps) > 0 && shots > 0, 'N1',
-      'EVERY SHOT SPENDS ONE AND AT NONE NOTHING FIRES: ' + fights + ' fights on AUTO, ' + shots + ' shots of his; fired with no round left ' + atZero.length + (atZero.length ? ' (' + atZero.slice(0, 3).join('; ') + ')' : '') +
-      '; a gun past what it walked in with ' + over.length + (over.length ? ' (' + over.slice(0, 3).join('; ') + ')' : '') + '; guns run dry ' + dry + ', then ' + fistsBlows + ' blows with his fists and ' + swaps + ' swaps');
-    check(fights >= 12 && startFists === fights && startOk === fights && !pocket.length, 'N2',
-      'ONLY THE WEAPON IN HIS HANDS FIRES: the empty-handed man (a pistol in his bag) starts with his fists in ' + startFists + ' of ' + fights + ' fights, the pistol man with his pistol in ' + startOk + '; a shot from a gun not in his hands ' + pocket.length + (pocket.length ? ' (' + pocket.slice(0, 3).join('; ') + ')' : ''));
-    check(fights >= 12 && theirCount === 0, 'N5', 'THEIR SIDE IS AS IT WAS: their men carrying a count of rounds ' + theirCount + ' (their quivers are endless; the waistband pistol\'s few rounds, rule 489(a), are not a quiver)'); }
-  /* N6: an empty pocket gun stays in the pocket; and by hand: a bag gun with no round is refused */
-  { const E = make(); E.ls.setItem('bohemia.rounds.v1', JSON.stringify({ v: 1, men: { YOU: { lever_rifle: [0] } } })); E.ctx.setSeed(78);
-    E.F.setup({ kind: 'suburb', cell: { gx: 12, gy: 8 }, night: false, auto: true, formation: null, deploy: false,
-      company: [{ name: 'YOU', background: 'hunter', level: 3, gear: { main: 'snub_revolver', bag: ['lever_rifle'] } }], band: ['brigand_thug'] });
-    const S = E.F.S; S.deploy = false; const u = S.units.filter(v => v.side === 'you')[0]; u.ap = 9; S.order = [u.id].concat(S.order.filter(i => i !== u.id)); S.idx = 0;
-    const slot = (u.bag || []).findIndex(b => b && b.id === 'lever_rifle'), st = u.bagState && u.bagState[slot], byHand = slot >= 0 && E.F.canSwap(u, slot);
-    check(fightsN6 >= 12 && !dryOutAll.length && slot >= 0 && st && st.rounds === 0 && !byHand, 'N6',
-      'AN EMPTY POCKET GUN STAYS IN THE POCKET: over ' + fightsN6 + ' fights on AUTO a swap that brought out a gun with no round ' + dryOutAll.length + (dryOutAll.length ? ' (' + dryOutAll.slice(0, 3).join('; ') + ')' : '') +
-      '; by hand, a rifle in his bag with ' + (st ? st.rounds : '?') + ' rounds ' + (byHand ? 'CAN BE BROUGHT OUT (wrong)' : 'is refused')); }
-  /* N7: the card shows what he carries */
-  { const E = make(); E.ls.setItem('bohemia.rounds.v1', JSON.stringify({ v: 1, men: { YOU: { lever_rifle: [2] } } })); E.ctx.setSeed(79);   /* a lone first slot is YOU */
-    E.F.setup({ kind: 'suburb', cell: { gx: 13, gy: 9 }, night: false, auto: true, formation: null, deploy: false, company: [COMPANY[1]], band: ['brigand_thug'] });
-    const S = E.F.S; S.deploy = false; const u = S.units.filter(v => v.side === 'you')[0], c = E.F.carried(u), g = E.F.rounds(u);
-    /* the card's writer since FIGHT SCREEN 5's fold (11/28, rule 495): the fight's cardSays(v) says what he carries as 'carry' (FIGHT.carried),
-       and the phone's card draws M.carry (FIXES SEVEN 12/2: this read FIGHT SCREEN 3's old block, folded away, and went red on a card that
-       still showed it) */
-    const src = require('fs').readFileSync(path.join(ROOT, 'slices/BOHEMIA_FIGHT.html'), 'utf8'), at = src.indexOf('function cardSays(v)'), blk = at >= 0 ? src.slice(at, at + 1600) : '';
-    const ph = require('fs').readFileSync(path.join(ROOT, 'slices/bohemia_phone.js'), 'utf8');
-    const reads = /FIGHT\.carried\(v\)/.test(blk) && /carry: /.test(blk) && /M\.carry/.test(ph);
-    check(!!c && c.left === 2 && c.of === 10 && reads, 'N7', 'THE CARD SHOWS WHAT HE CARRIES: a rifle walked in with 2 reads ' + (c ? c.left + ' of ' + c.of : 'NOTHING') + ' (the gun\'s own load ' + (g ? g.left + ' of ' + g.of : '-') + '); the card\'s writer ' + (reads ? 'puts FIGHT.carried on the card' : 'DOES NOT PUT FIGHT.carried ON THE CARD')); }
+    check(fights === 6 && theirCount === 0, 'Z10', 'THEIR SIDE IS AS IT WAS: their men carrying a count of rounds ' + theirCount + ' in ' + fights + ' fights (their quivers are endless; the waistband pistol\'s few, rule 489(a), are not a quiver)'); }
+  /* N2: only the weapon in his hands fires */
+  const hands = (patch) => { const E = make(patch); const D = deal(E, { stock: 40, company: [{ name: 'CHUY', background: 'apprentice', level: 3, gear: { main: null, bag: ['snub_revolver'] } }] }); const u = D.mine[0], t = D.theirs[0];
+    const fists0 = !!u.weapon.fists; aim(E, u, t, 2); const before = E.F.strike(u, t), slot = (u.bag || []).findIndex(b => b && (b.of || b).id === 'snub_revolver');
+    aim(E, u, t, 2); const sw = slot >= 0 && E.F.swap(u, slot); u.ap = u.apTurn; const after = E.F.strike(u, t);
+    return { fists0, before: !!before, sw: !!sw, after: !!after, w: u.weapon && u.weapon.id }; };
+  { const H = hands();
+    check(H.fists0 && !H.before && H.sw && H.after, 'N2', 'ONLY THE WEAPON IN HIS HANDS FIRES: an empty hand ' + (H.fists0 ? 'is his fists' : 'WAS HANDED A GUN') + '; a shot two tiles off with his bag\'s pistol ' + (H.before ? 'FIRED' : 'refused') + '; after the swap ' + (H.after ? 'it fires' : 'it does not fire')); }
+  /* N7: the card shows the pool */
+  { const E = make(); const D = deal(E, { stock: 12, company: [{ name: 'YOU', background: 'hunter', level: 3, gear: { main: 'lever_rifle', bag: [] } }] }); const c = E.F.carried(D.mine[0]);
+    const src = fs.readFileSync(path.join(ROOT, 'slices/BOHEMIA_FIGHT.html'), 'utf8'), at = src.indexOf('function cardSays(v)'), blk = at >= 0 ? src.slice(at, at + 1600) : '';
+    const ph = fs.readFileSync(path.join(ROOT, 'slices/bohemia_phone.js'), 'utf8'), reads = /FIGHT\.carried\(v\)/.test(blk) && /carry: /.test(blk) && /M\.carry/.test(ph);
+    check(!!c && c.left === 12 && c.of === 12 && reads, 'N7', 'THE CARD SHOWS THE POOL: a rifle at a count of 12 reads ' + (c ? c.left + ' of ' + c.of : 'NOTHING') + '; the card\'s writer ' + (reads ? 'puts FIGHT.carried on the card' : 'DOES NOT PUT FIGHT.carried ON THE CARD')); }
   /* N8: the turn count goes home */
   const homeKeys = (src) => { const a = src.indexOf('function homeMessage(result)'), b = src.indexOf('\n}\n', a), body = a >= 0 ? src.slice(a, b) : '';
-    let depth = 0, keys = []; const re = /[{}()\[\]]|(?:^|[,{\s])rounds:/g; let m;
+    let depth = 0; const keys = [], re = /[{}()\[\]]|(?:^|[,{\s])rounds:/g; let m;
     while ((m = re.exec(body))) { const t = m[0]; if ('{(['.indexOf(t) >= 0) depth++; else if ('})]'.indexOf(t) >= 0) depth--; else if (depth === 2) keys.push(m.index); }
     return { body, keys, ammo: /\bammo: \(function \(\) \{ try \{ return FIGHT\.settleRounds\(\); \}/.test(body), turn: /\brounds: S\.round,/.test(body) }; };
-  { const src = require('fs').readFileSync(path.join(ROOT, 'slices/BOHEMIA_FIGHT.html'), 'utf8'), { body, keys, ammo, turn } = homeKeys(src);
+  { const src = fs.readFileSync(path.join(ROOT, 'slices/BOHEMIA_FIGHT.html'), 'utf8'), H = homeKeys(src);
     const P = homeKeys(src.replace('    ammo: (function () { try { return FIGHT.settleRounds();', '    rounds: (function () { try { return FIGHT.settleRounds();'));
-    check(P.keys.length === 2, 'N8p', 'planted: the ammo report back under \'rounds\' (11/22zza) is caught (' + P.keys.length + ' \'rounds\' keys)');
-    check(!!body && keys.length === 1 && ammo && turn, 'N8', 'THE FIGHT\'S TURN COUNT STILL GOES HOME: the home message carries ' + keys.length + ' \'rounds\' key' + (keys.length === 1 ? '' : 's') + (turn ? ' (the turn count, S.round)' : ' (NOT the turn count)') + '; the ammo report rides as ' + (ammo ? '\'ammo\'' : 'SOMETHING ELSE')); }
-  /* N3: a reload loads what he carries */
-  { const E = make(); E.ls.setItem('bohemia.rounds.v1', JSON.stringify({ v: 1, men: { YOU: { snub_revolver: [7] } } })); E.ctx.setSeed(77);
-    E.F.setup({ kind: 'suburb', cell: { gx: 11, gy: 7 }, night: false, auto: true, formation: null, deploy: false, company: [COMPANY[0]], band: ['brigand_thug'] });
-    const S = E.F.S; S.deploy = false; const u = S.units.filter(v => v.side === 'you')[0], mag = u.weapon.mag;
-    u.rounds = 2; u.ammo = 0; u.ap = 9; u.fat = 0; S.order = [u.id].concat(S.order.filter(i => i !== u.id)); S.idx = 0;
-    const ok = E.F.canReload(u), r = ok && E.F.reload(u);
-    const got = u.ammo; u.rounds = 0; u.ammo = 0; u.ap = 9; const none = E.F.canReload(u);
-    check(mag === 5 && r && got === 2 && !none, 'N3', 'A RELOAD NEVER LOADS WHAT HE DOES NOT CARRY: a magazine of ' + mag + ' with 2 rounds left reloads to ' + got + '; with none left it reloads ' + (none ? 'ANYWAY (wrong)' : 'never')); }
-  /* N4: when the fight ends */
-  { const E = make(); const R = fight(E, 400, { stock: 4 }); const out = E.F.settleRounds(), st = JSON.parse(E.ls.getItem('bohemia.rounds.v1')), sup = JSON.parse(E.ls.getItem('bohemia.supplies.v1'));
-    const need = out ? out.men.reduce((a, m) => a + m.guns.reduce((b, g) => b + (g.full - (g.left - g.filled)), 0), 0) : -1;
-    const E2 = make(); fight(E2, 400, { stock: 0 }); const out2 = E2.F.settleRounds(), st2 = JSON.parse(E2.ls.getItem('bohemia.rounds.v1'));
-    const same = out2 && out2.refilled === 0 && out2.men.every(m => m.guns.every(g => g.filled === 0 && (st2.men[m.name][g.id] || []).indexOf(g.left) >= 0));
-    const dead = R.mine.filter(u => u.dead).map(u => u.name), keptDead = dead.filter(n => st.men[n]);
-    check(!!out && out.refilled === Math.min(4, need) && sup.rounds === 4 - out.refilled && out.stockAfter === sup.rounds && same && !keptDead.length && out.spent > 0, 'N4',
-      'WHEN THE FIGHT ENDS: ' + (out ? out.spent + ' rounds spent; a stock of 4 filled ' + out.refilled + ' of the ' + need + ' his guns lacked, the stock ' + sup.rounds + ' after' : 'NOTHING SETTLED') +
-      '; an empty stock filled ' + (out2 ? out2.refilled : '?') + ' and kept every gun as it was (' + (same ? 'yes' : 'NO') + '); the dead keep nothing (' + dead.length + ' dead, ' + keptDead.length + ' kept)'); }
+    check(P.keys.length === 2, 'N8p', 'planted: the ammo report back under \'rounds\' is caught (' + P.keys.length + ' \'rounds\' keys)');
+    check(!!H.body && H.keys.length === 1 && H.ammo && H.turn, 'N8', 'THE FIGHT\'S TURN COUNT STILL GOES HOME: the home message carries ' + H.keys.length + ' \'rounds\' key' + (H.keys.length === 1 ? '' : 's') + (H.turn ? ' (the turn count)' : ' (NOT the turn count)') + '; the ammo report rides as ' + (H.ammo ? '\'ammo\'' : 'SOMETHING ELSE')); }
   /* plants */
-  { const E = make(rules => rules.replace('    spendRound(a);   /* rule 478: one of what he carries */\n', '')); let over = 0, atZero = 0;
-    for (let f = 0; f < 8; f++) { const R = fight(E, 300 + f); over += R.over.length; atZero += R.atZero.length; }
-    check(over + atZero > 0, 'N1p', 'planted: the round not spent is caught (' + over + ' guns past their rounds, ' + atZero + ' shots at none)'); }
-  { const E = make(rules => rules.replace("if (c && c.gear && !c.gear.main) toFists(u, null, false);", 'if (false) toFists(u, null, false);'));
-    const R = fight(E, 301); check(!R.startFists.CHUY, 'N2p', 'planted: the empty hand handed his place\'s gun is caught (he starts with ' + R.startWeapon.CHUY + ')'); }
-  { const E = make(rules => rules.replace(' && !bagDry(u, i); }', '; }')); let dryOut = 0;
-    for (let f = 0; f < 8; f++) { const R = fight(E, 300 + f, { kept: { YOU: { snub_revolver: [1], bludgeon: [] }, LUPE: { lever_rifle: [1] }, TAVO: { pump_shotgun: [1] }, CHUY: { snub_revolver: [0] } } }); dryOut += R.dryOut.length; }
-    const E2 = make(rules => rules.replace(' && !bagDry(u, i); }', '; }')); E2.ls.setItem('bohemia.rounds.v1', JSON.stringify({ v: 1, men: { YOU: { lever_rifle: [0] } } })); E2.ctx.setSeed(78);
-    E2.F.setup({ kind: 'suburb', cell: { gx: 12, gy: 8 }, night: false, auto: true, formation: null, deploy: false, company: [{ name: 'YOU', background: 'hunter', level: 3, gear: { main: 'snub_revolver', bag: ['lever_rifle'] } }], band: ['brigand_thug'] });
-    const S2 = E2.F.S; S2.deploy = false; const u2 = S2.units.filter(v => v.side === 'you')[0]; u2.ap = 9; S2.order = [u2.id].concat(S2.order.filter(i => i !== u2.id)); S2.idx = 0;
-    const byHand = E2.F.canSwap(u2, (u2.bag || []).findIndex(b => b && b.id === 'lever_rifle'));
-    check(dryOut + (byHand ? 1 : 0) > 0, 'N6p', 'planted: the empty pocket gun brought out is caught (' + dryOut + ' on AUTO with CHUY\'s pocket pistol empty; by hand ' + (byHand ? 'allowed' : 'refused') + ')'); }
-  console.log('NO AMMO, NO SHOT: ' + pass + ' passed, ' + fail + ' failed (' + Math.round((Date.now() - t0) / 1000) + ' s)');
+  { const Z = zeroByHand(PLANT_LOAD); const E = make(PLANT_LOAD); const R = auto(E, { seed: 300, stock: 0, company: EVERY_KIND });
+    check(Z.bad.length > 0 && R.shots > 0, 'Z1p', 'planted: the old per-gun load back (a gun walks in full whatever the count) is caught: ' + Z.bad.length + ' leaks by hand, ' + R.shots + ' shots on AUTO at 0'); }
+  { const B = burst(PLANT_SPEND, 5), Z = onePool(PLANT_SPEND);
+    check(B.pool !== 5 || Z.left !== 0 || Z.fired !== 3, 'Z4p', 'planted: the pool not spent is caught (the burst at five took ' + B.pool + ' from the count; the shared count ' + Z.left + ' after ' + Z.fired + ' shots)'); }
+  { const Z = onePool(PLANT_SLING); check(!Z.rifleSlung || !Z.dryRifle, 'Z5p', 'planted: the others not slung at none is caught (the rifle man ' + (Z.rifleSlung ? 'slung' : 'still holds his gun') + ')'); }
+  { const H = hands(PLANT_HAND); check(!H.fists0, 'N2p', 'planted: the empty hand handed his place\'s gun is caught (he starts with ' + H.w + ')'); }
+  console.log('NO AMMO, NO SHOT (ONE AMMO POOL): ' + pass + ' passed, ' + fail + ' failed (' + Math.round((Date.now() - t0) / 1000) + ' s)');
   process.exit(fail ? 1 : 0);
 })();

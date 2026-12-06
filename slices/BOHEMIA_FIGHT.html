@@ -1466,27 +1466,52 @@ const FIGHT = (function () {
   }
   function isShield(r) { return !!r && DB.armor.shields.indexOf(r) >= 0; }
   function swapCostOf(u, i) { return isShield(u.bag && u.bag[i]) ? R('ap.swap_item') + armSlow(u) : swapCost(u); }   /* Quick Hands: 'except for shields' */
-  /* ==== __NO_AMMO_NO_SHOT__ (COMBAT FOUR 11/22, VAMILY rule 478, Paolo 11/22: 'sometimes in auto combat one of my guys has a pistol in his
-     pocket inventory and he's still shooting even though there's no ammo... did you not make sure that when the ammo says zero you
-     can't even shoot anymore?'). MEASURED BEFORE: a man of his walked into every fight with every gun full; a pistol reloaded a whole
-     magazine from nowhere as often as he liked; a rifle or a shotgun counted no rounds at all; and a man whose hand the crew screen left
-     EMPTY was handed his place's gun (crewUnit), so a pistol riding in his pocket was never the gun that fired. NOW, Battle Brothers'
-     way (a ranged weapon fires from what it carries, its quiver refilled after the battle from the company's ammunition): every gun of
-     his carries its rounds (ours.gun_rounds: a pistol or a rifle 10, a quiver's; a shotgun 7, the large powder bag's), the magazine and
-     the chamber loaded from them; each shot spends one; AT NONE IT CANNOT FIRE OR RELOAD, by hand or on AUTO: the gun goes on its sling
-     and his fists come up (Battle Brothers' Hand-to-Hand Attack, beast_attacks.json), and from his fists AUTO weighs the swap to what
-     rides in his bag like any swap (rule 394), at Battle Brothers' 4 AP. An empty hand is his fists, never his place's gun. What each
-     gun has left is kept by his name (localStorage bohemia.rounds.v1); when the fight ends his guns fill again from the company's rounds
-     (bohemia.supplies.v1 'rounds', the stall's six for a battery, the spoils' and the origin's), one round a shot, as far as the stock
-     goes; an empty stock leaves them as they were. Their side keeps Battle Brothers' endless quivers. ==== */
-  const ROUNDS_KEY = 'bohemia.rounds.v1';
+  /* ==== __NO_AMMO_NO_SHOT__ (COMBAT FOUR 11/22, VAMILY rule 478; AMMO ONE 12/6, VAMILY rule 521, which amends it. Paolo 12/6, angry,
+     the second time: 'why are my people shooting when I have no ammo, what is going on? Each bullet that I buy matches that I shoot...
+     with a gun's rapid shoot, each round of shooting is one ammo'). MEASURED BEFORE (rule 478's way, Battle Brothers' quiver): every gun
+     of his walked in with its OWN load (ours.gun_rounds: a pistol 10, a shotgun 7, a submachine gun 30), kept by his name, a gun his
+     name had no record for FULL whatever the company held, and the company's rounds only refilled them AFTER the fight: with 0 ROUNDS
+     on the bar his men still shot. NOW, ONE POOL (rule 521(a)): THE COMPANY'S ROUNDS (bohemia.supplies.v1 'rounds': what the stall
+     sells, the spoils give, the origin starts with) ARE THE ONLY AMMO. The pool is that count when the fight opens (openPool) less
+     what his men have fired (each man's poolSpent, so a step taken back, a kept fight and the odds' copy all carry it with the men).
+     (b) every round fired spends one, live: a burst of six is six, a rocket its own price (per_shot_by_id). (e) a gun's rounds are the
+     shots the pool still holds for it (shotsLeft); a magazine is only the shots before a reload, filled from the pool and never more
+     than it holds (poolSync). (c) AT NONE NO GUN OF HIS FIRES OR RELOADS, by hand or on AUTO: the moment the pool runs dry every gun
+     of his goes on its sling and his fists come up (Battle Brothers' Hand-to-Hand Attack, beast_attacks.json); from his fists AUTO
+     weighs the swap to his bag's melee like any swap (rule 394), at Battle Brothers' 4 AP; a gun in his bag is never brought out dry.
+     An empty hand is his fists, never his place's gun (478(b)). (d) FIGHT.pool() is the one number for the fight's bar and the map's
+     (the company's count), with 'low' before it runs dry (ours.gun_rounds low_at). When the fight ends what was fired leaves the
+     company's count (settleRounds). A drone is a thing, not a round: its charges are its own, kept by his name, never refilled
+     (consumable). A fight with no company count at all (a test board, no save) has no pool: his guns carry their own loads and
+     nothing is kept. (f) Their side keeps Battle Brothers' endless quivers. ==== */
+  const ROUNDS_KEY = 'bohemia.rounds.v1';   /* a drone's charges, kept by his name */
   function gunRows() { try { return R('ours.gun_rounds'); } catch (e) { return null; } }
   function roundsFull(w) { const G = gunRows(); if (!G || !w || w.fists || !isGun(w)) return null; const b = w.of || w;
     return G.by_id && G.by_id[b.id] != null ? G.by_id[b.id] : (G.by_class && G.by_class[b.class] != null ? G.by_class[b.class] : null); }
   function roundsStore() { try { const v = JSON.parse(localStorage.getItem(ROUNDS_KEY) || 'null'); return v && v.men ? v : { v: 1, men: {} }; } catch (e) { return null; } }
-  /* the rounds a gun of his comes in with: what his name kept for that gun (in the order main, then the bag), else a full load */
-  function roundsIn(u, w) { const full = roundsFull(w); if (full == null) return null; const id = (w.of || w).id, k = u.roundsKept && u.roundsKept[id];
+  /* a drone kit: its own charges, never the pool's (Battle Brothers' throwable items 'cannot be refilled after use') */
+  function eaten(w) { const G = gunRows(), b = w && (w.of || w); return !!(G && b && (G.consumable || []).indexOf(b.id) >= 0); }
+  /* what one shot of this gun takes from the pool: a round, a rocket its own price */
+  function perShot(w) { const G = gunRows(), b = w.of || w; return (G.per_shot_by_id && G.per_shot_by_id[b.id]) || (G.stock && G.stock.per_shot) || 1; }
+  /* THE POOL: the company's count (null: no company count at all, a test board). Read once a fight as his men are armed (openPool);
+     a copy of the rules thawed from a snapshot (the odds) reads the same count the first time it asks */
+  function readStock() { const G = gunRows(); if (!G || !G.stock) return null; let sup = null;
+    try { sup = JSON.parse(localStorage.getItem(G.stock.key) || 'null'); } catch (e) { return null; }
+    return sup && typeof sup === 'object' ? Math.max(0, sup[G.stock.count] | 0) : null; }
+  function openPool() { S.poolStart = readStock(); S.roundsDone = undefined; }
+  function poolStart() { if (S.poolStart === undefined) S.poolStart = readStock(); return S.poolStart; }
+  function poolLeft() { const s = poolStart(); if (s == null) return null; let used = 0;
+    S.units.forEach(function (v) { if (v.side === 'you') used += v.poolSpent | 0; }); return Math.max(0, s - used); }
+  /* a gun of his that fires from the pool: what one shot costs it (0: it does not) */
+  function pooled(u, w) { return u && u.side === 'you' && typeof u.poolSpent === 'number' && w && !w.fists && roundsFull(w) != null && !eaten(w) && poolStart() != null ? perShot(w) : 0; }
+  function shotsLeft(u, w) { const p = pooled(u, w); return p ? Math.floor(poolLeft() / p) : null; }
+  /* the rounds a gun of his comes in with: the pool's shots for it; a drone, the charges his name kept (else a full kit); with no pool, a full load */
+  function roundsIn(u, w) { const full = roundsFull(w); if (full == null) return null;
+    if (pooled(u, w)) return shotsLeft(u, w);
+    const id = (w.of || w).id, k = eaten(w) && u.roundsKept && u.roundsKept[id];
     if (Array.isArray(k) && k.length) { u.roundsKept[id] = k.slice(1); return Math.max(0, Math.min(full, k[0] | 0)); } return full; }
+  /* the 'of' beside it: the pool's shots for it when the fight opened, else the gun's own load */
+  function roundsTop(u, w) { const p = pooled(u, w); return p ? Math.floor(poolStart() / p) : roundsFull(w); }
   function fistsRow() { const G = gunRows(), id = G && G.fists, row = id && DB.beastAttacks && (DB.beastAttacks.rows || []).filter(function (r) { return r.id === id; })[0];
     return row ? Object.assign({}, row, { id: 'fists', name: 'Fists', fists: true, value: 0, hits_as: R('ours.weapon_kinds').bare_hands }) : null; }   /* ARMORY 6 (rule 515(a)): bare fists strike as their kind */
   /* the gun goes on its sling and his fists come up (free: he lets it hang); his job stays (his perks, his card) */
@@ -1501,63 +1526,84 @@ const FIGHT = (function () {
      thrown stood beside a man of theirs turn after turn, 'unable_near', because the bundle counts its throws in u.ammo, not u.rounds)
      a bundle of his with nothing left to throw: the same, his fists come up (never the pistol's shot, w.of: it reloads) */
   function dryGun(u) { return !!u && !!u.weapon && !u.weapon.fists && ((u.rounds != null && u.rounds <= 0) || (u.side === 'you' && u.weapon.class === 'throwing' && !u.weapon.of && !!u.weapon.ammo && u.ammo != null && u.ammo <= 0 && !droneOf(u.weapon))); }
-  /* his men's guns at the bell: the rounds their names kept, the bag's too; an empty hand is his fists; a gun that came in empty is slung */
+  /* his men's guns at the bell: the pool's shots (a drone, what his name kept); an empty hand is his fists; a gun with nothing to fire is slung */
   function armRounds(u, c) {
     if (!u || u.side !== 'you' || !gunRows()) return u;
+    openPool();   /* every man of his reads the same count as the fight is dealt */
     const st = roundsStore(), kept = st && st.men && u.name ? st.men[u.name] : null;
     u.roundsKept = {}; if (kept) Object.keys(kept).forEach(function (k) { u.roundsKept[k] = Array.isArray(kept[k]) ? kept[k].slice() : [kept[k]]; });
-    u.shotsSpent = 0;
+    u.shotsSpent = 0; u.poolSpent = 0;
     if (c && c.gear && !c.gear.main) toFists(u, null, false);   /* the crew screen left his hand empty: his fists, never his place's gun */
     else setRounds(u);
     (u.bag || []).forEach(function (b, i) {
       const full = roundsFull(b); if (full == null) return;
       const am = b.ammo ? String(b.ammo).match(/\d+/) : null, r = roundsIn(u, b);
-      u.bagState[i] = { ammo: b.mag ? Math.min(b.mag, r) : (am ? Number(am[0]) : null), ammoMax: b.mag || (am ? Number(am[0]) : null), loaded: r > 0, rounds: r, roundsMax: full };
+      u.bagState[i] = { ammo: b.mag ? Math.min(b.mag, r) : (am ? Number(am[0]) : null), ammoMax: b.mag || (am ? Number(am[0]) : null), loaded: r > 0, rounds: r, roundsMax: roundsTop(u, b) };
     });
     if (dryGun(u)) toFists(u, u.weapon, false);
     return u;
   }
   function setRounds(u) {
     const w = u.weapon, full = roundsFull(w); if (full == null) { u.rounds = null; u.roundsMax = null; return; }
-    u.rounds = roundsIn(u, w); u.roundsMax = full;
+    u.rounds = roundsIn(u, w); u.roundsMax = roundsTop(u, w);
     if (w.mag) u.ammo = Math.min(u.ammo == null ? w.mag : u.ammo, u.rounds);
     else if (reloadSkill(w)) u.loaded = u.loaded && u.rounds > 0;
   }
-  /* a shot spends one of what he carries; at none the gun is slung (after the shot is resolved: afterAction) */
-  function spendRound(a) { if (a.rounds != null && isRanged(a.weapon)) { a.rounds = Math.max(0, a.rounds - 1); a.shotsSpent = (a.shotsSpent | 0) + 1; } flashMark(a); }   /* PERKS 5: SEES THE FLASH */
-  /* what he carries for the gun in his hands, for his card (FIGHT SCREEN 3): left of a full load */
+  /* a shot spends one: from the company's pool, live (rule 521(b)); a drone's charge, or a gun on a board with no pool, from what it carries */
+  function spendRound(a) {
+    if (isRanged(a.weapon)) {
+      const p = pooled(a, a.weapon);
+      if (p) { a.poolSpent += p; a.shotsSpent = (a.shotsSpent | 0) + 1; poolSync(a); }
+      else if (a.rounds != null) { a.rounds = Math.max(0, a.rounds - 1); a.shotsSpent = (a.shotsSpent | 0) + 1; }
+    }
+    flashMark(a);   /* PERKS 5: SEES THE FLASH */
+  }
+  /* every gun of his reads the pool after a shot: its shots left; a magazine never more than the pool holds; a one-shot gun unloaded
+     at none. At none every gun of his but the shooter's goes on its sling and his fists come up (the shooter's after his shot is
+     resolved: afterAction, the free shot) */
+  function poolSync(shooter) {
+    S.units.forEach(function (v) {
+      if (v.side !== 'you' || typeof v.poolSpent !== 'number') return;
+      const fit = function (w, o) { const r = shotsLeft(v, w); if (r == null) return; o.rounds = r;
+        if (w.mag && o.ammo != null) o.ammo = Math.min(o.ammo, r); else if (reloadSkill(w) && r <= 0) o.loaded = false; };
+      if (v.weapon) fit(v.weapon, v);
+      (v.bag || []).forEach(function (b, i) { if (b && v.bagState && v.bagState[i]) fit(b, v.bagState[i]); });
+      if (v.slung && v.slungState) fit(v.slung, v.slungState);
+      if (v !== shooter && onField(v) && dryGun(v)) toFists(v, v.weapon, true);
+    });
+  }
+  /* what he carries for the gun in his hands, for his card (FIGHT SCREEN 3): the pool's shots for it, of what the fight opened with */
   function carried(a) { return a && a.rounds != null ? { left: Math.max(0, a.rounds), of: a.roundsMax } : null; }
-  /* WHEN THE FIGHT ENDS (rule 478(c)): what each gun of his has left is kept by his name, then filled from the company's rounds, one a
-     shot, his men in their order, as far as the stock goes. Once a fight; nothing at all without a store (a harness) */
+  /* THE ONE NUMBER (rule 521(d)): the company's rounds now, for the fight's bar (FIGHT SCREEN's to draw) and the map's; 'low' a
+     short warning before it runs dry; null on a board with no company count */
+  function pool() { const left = poolLeft(); if (left == null) return null; const G = gunRows(), lo = (G && G.low_at) | 0;
+    return { left: left, start: poolStart(), low: left > 0 && left <= lo, dry: left <= 0 }; }
+  /* WHEN THE FIGHT ENDS (rule 521): what his men fired leaves the company's count (what it holds now less what was fired, so a cart's
+     or a stall's change in between stands); a drone's charges are kept by his name, the dead keep nothing. Once a fight; nothing
+     without a store (a harness) */
   function settleRounds() {
     if (S.roundsDone !== undefined) return S.roundsDone;
     S.roundsDone = null;
     const G = gunRows(), st = G && roundsStore(); if (!st) return null;
-    let sup = null; try { sup = JSON.parse(localStorage.getItem(G.stock.key) || 'null'); } catch (e) { sup = null; }
-    let stock = sup && typeof sup[G.stock.count] === 'number' ? Math.max(0, sup[G.stock.count] | 0) : 0;
-    const out = { spent: 0, refilled: 0, short: 0, stockBefore: stock, stockAfter: stock, men: [] };
+    const start = poolStart(), out = { spent: 0, used: 0, pool: start, stockBefore: null, stockAfter: null, men: [] };
+    S.units.forEach(function (v) { if (v.side === 'you') { out.spent += v.shotsSpent | 0; out.used += v.poolSpent | 0; } });
     S.units.filter(function (v) { return v.side === 'you' && fighter(v) && v.name; }).forEach(function (v) {
-      out.spent += v.shotsSpent | 0;
       if (v.dead) { delete st.men[v.name]; return; }
-      const guns = [], put = function (w, left) { const full = roundsFull(w); if (full != null) guns.push({ id: (w.of || w).id, name: w.name, left: Math.max(0, Math.min(full, left == null ? full : left | 0)), full: full }); };
+      const guns = [], rec = {}, put = function (w, left) { const full = roundsFull(w); if (full == null) return;
+        const g = { id: (w.of || w).id, name: w.name, left: Math.max(0, left == null ? full : left | 0), full: full, pool: !!pooled(v, w) }; guns.push(g);
+        if (eaten(w)) (rec[g.id] = rec[g.id] || []).push(Math.min(full, g.left)); };
       if (v.weapon && !v.weapon.fists) put(v.weapon, v.rounds);
       if (v.slung) put(v.slung, v.slungState ? v.slungState.rounds : 0);
       (v.bag || []).forEach(function (b, i) { if (b) put(b, v.bagState && v.bagState[i] ? v.bagState[i].rounds : null); });
-      const rec = {};
-      guns.forEach(function (g) {
-        /* __ARMORY_THREE__: a rocket costs the stock its own rounds (per_shot_by_id); a drone is never refilled (consumable: Battle Brothers'
-           throwable items 'cannot be refilled after use') */
-        const per = (G.per_shot_by_id && G.per_shot_by_id[g.id]) || G.stock.per_shot, eaten = (G.consumable || []).indexOf(g.id) >= 0;
-        const need = eaten ? 0 : g.full - g.left, take = Math.min(need, Math.floor(stock / per));
-        stock -= take * per; g.filled = take; g.left += take; out.refilled += take; out.short += need - take;
-        (rec[g.id] = rec[g.id] || []).push(g.left);
-      });
-      st.men[v.name] = rec;
-      out.men.push({ name: v.name, guns: guns.map(function (g) { return { id: g.id, name: g.name, left: g.left, full: g.full, filled: g.filled }; }) });
+      if (Object.keys(rec).length) st.men[v.name] = rec; else delete st.men[v.name];
+      out.men.push({ name: v.name, shots: v.shotsSpent | 0, guns: guns });
     });
-    out.stockAfter = stock;
     try { localStorage.setItem(ROUNDS_KEY, JSON.stringify(st)); } catch (e) {}
-    if (sup && out.refilled > 0) { sup[G.stock.count] = stock; try { localStorage.setItem(G.stock.key, JSON.stringify(sup)); } catch (e) {} }
+    if (start != null) {
+      let sup = null; try { sup = JSON.parse(localStorage.getItem(G.stock.key) || 'null'); } catch (e) { sup = null; }
+      if (sup && typeof sup === 'object') { out.stockBefore = Math.max(0, sup[G.stock.count] | 0); out.stockAfter = Math.max(0, out.stockBefore - out.used);
+        if (out.used > 0) { sup[G.stock.count] = out.stockAfter; try { localStorage.setItem(G.stock.key, JSON.stringify(sup)); } catch (e) {} } }
+    }
     S.roundsDone = out; return out;
   }
   /* ==== /__NO_AMMO_NO_SHOT__ ==== */
@@ -7599,7 +7645,7 @@ const FIGHT = (function () {
     racial: racial, canScream: canScream, scream: scream, screamTarget: screamTarget,
     canRaise: canRaise, raise: raise, raiseTarget: raiseTarget, isMachine: isMachine, canShove: canShove, shove: shove, shoveTarget: shoveTarget, pushTile: pushTile, canNet: canNet, throwNet: throwNet, netTarget: netTarget, kiteGround: kiteGround, netCut: netCut,
     shapeOf: shapeOf, frontSwing: frontSwing, shapeTiles: shapeTiles, shapeFoes: shapeFoes, sweepSkill: sweepSkill, sweepSkills: sweepSkills, blowSkill: blowSkill, canSweep: canSweep, sweep: sweep, sweepPick: sweepPick,
-    wlineOf: wlineOf, emptyGun: emptyGun, rounds: rounds, carried: carried, dryGun: dryGun, settleRounds: settleRounds, roundsFull: roundsFull, dryAt: dryAt, canAct: canAct, spentWhy: spentWhy,
+    wlineOf: wlineOf, emptyGun: emptyGun, rounds: rounds, carried: carried, dryGun: dryGun, settleRounds: settleRounds, pool: pool, roundsFull: roundsFull, dryAt: dryAt, canAct: canAct, spentWhy: spentWhy,
     wait: wait, endTurn: endTurn, aiStep: aiStep, retreat: retreat, retreatFromLine: retreatFromLine, withdraw: withdraw, endFight: endFight, allFleeing: allFleeing, band: band, bandCard: bandCard, rangeBandOf: rangeBandOf, bandAt: bandAt, shotLineOf: shotLineOf, reachUp: reachUp, wantsClose: wantsClose, worthChase: worthChase, runs: runs, freeShot: freeShot, onEdge: onEdge, sideSees: sideSees, strikeWhy: strikeWhy, strikeCost: strikeCost, onField: onField, alive: alive,
     swap: swap, canSwap: canSwap, swapCost: swapCost, swapCostOf: swapCostOf, isShield: isShield, bagSlots: bagSlots, bagFat: bagFat, jobOfWeapon: jobOfWeapon,
     namedWorn: namedWorn, champPiece: champPiece, wornPiece: wornPiece,   /* ARMORY 5: a champion's one named piece; which piece a man of theirs wore (the spoils) */

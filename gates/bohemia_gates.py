@@ -10550,12 +10550,13 @@ GATES = [
      "W2 nothing else bites (HORNS, HEAD, BULK, CLAWS, TOUCH, FISTS...); W3 every beast and the ghost has a word for every attack; W4 his "
      "fists read FISTS; W5 another class as before; plant: the table off, caught. A few seconds", True),
     ('NO AMMO, NO SHOT', ['node', 'gates/no_ammo_no_shot_gate.js'],
-     "COMBAT FOUR gate, 11/22, VAMILY rule 478 (Paolo 11/22: 'did you not make sure that when the ammo says zero you can't even shoot "
-     "anymore?'): the live fight headless with a store of its own: N1 whole fights on AUTO with his gunmen walking in low, no shot from a "
-     "gun of his with no round left, none past what it walked in with, his last round slings it and his fists or a swap follow; N2 an "
-     "empty hand is his fists (never his place's gun) and a gun in his bag fires only after a swap; N3 a reload never loads more than he "
-     "carries; N4 when the fight ends each gun's rounds are kept by his name and filled from the company's rounds as far as the stock "
-     "goes, an empty stock leaves them, the dead keep nothing; N5 their guns carry no count (Battle Brothers' endless quivers); two plants", True),
+     "AMMO ONE gate, 12/6, VAMILY rule 521 ONE AMMO POOL (amends COMBAT FOUR's 11/22 rule 478 legs; Paolo 12/6: 'why are my people "
+     "shooting when I have no ammo... each bullet that I buy matches that I shoot'): the live fight headless with a store of its own: "
+     "Z1 every gun of his (61) at a company count of 0, with an old per-gun record and without, is slung at the bell, refused a shot by "
+     "hand, a reload and a swap out of his bag; Z2 AUTO at 0 fires nothing; Z3 AUTO at 40 spends the pool live, never under 0, no gun in "
+     "a hand at none; Z4 a burst of six is six, at five fires five; Z5 one pool for the whole company; Z6 the magazine filled from the "
+     "pool; Z7 the fight's spend leaves the company's count; Z8 FIGHT.pool() the one number, low and dry; Z9 the pool travels with the "
+     "men (kept fight, odds copy); Z10 their side as it was; N2 only the weapon in his hands; N7 the card; N8 the turn count; five plants", True),
     ('A MAN IS DRAWN ONCE', ['node', 'gates/a_man_is_drawn_once_gate.js'],
      "COMBAT FOUR gate, 11/22, ask row 699 (PLUMBER 8's profile: 'THE FIGHT ON AUTO DRAWS EVERY MAN EVERY FRAME'), rule 441(a)(c): the "
      "fight page alone on his phone upright, the census's CPU canvas: M1 on AUTO most man-draws are his kept picture laid in one draw; "

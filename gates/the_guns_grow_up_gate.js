@@ -17,7 +17,7 @@
              it; a shotgun's chance is the surest; one in the air a man; a bare man is struck down every time, heavy armour may live
      SPOT    his side sees every man of theirs and its shots at them land easier, for its turns
      SIGHT   at night the night sight's shot at a man in the dark is the dark's cut surer; the heat sight's through smoke
-     STOCK   a rocket costs the stock its own rounds; a drone is never refilled
+     STOCK   a rocket costs the company's rounds its own price as it flies (rule 521); a drone kit's charges are its own, never refilled
      AUTO    real fights, both sides on AUTO, drones and bursts in their hands: nothing throws, drones fly, some are shot down, men
              step off the cross
    node gates/the_guns_grow_up_gate.js */
@@ -212,12 +212,18 @@ const ctx2 = engine({ extra: { localStorage: ls } }), F2 = ctx2.FIGHT;
 store['bohemia.supplies.v1'] = JSON.stringify({ rounds: 100 });
 ctx2.setSeed(4);
 F2.setup({ seed: 4, kind: 'strip', auto: true, formation: null, company: [{ name: 'YOU', main: true, background: 'sellsword', level: 3, perks: [], marks: [], gear: { main: 'rocket_launcher', off: null, body: null, head: null, bag: ['charge_drone', null] } }], party: { faction: 'brigands', count: 1, days: 1 } });
-const me = F2.S.units.find(u => u.side === 'you'); me.rounds = 0; if (me.bagState && me.bagState[0]) me.bagState[0].rounds = 0;
-F2.S.over = true; const st = F2.settleRounds();
-const rocket = st && st.men[0] && st.men[0].guns.find(g => g.id === 'rocket_launcher'), drone = st && st.men[0] && st.men[0].guns.find(g => g.id === 'charge_drone');
-leg(rocket && rocket.filled === 2 && st.stockAfter === 100 - 2 * G.per_shot_by_id.rocket_launcher && drone && drone.filled === 0,
-  "STOCK: a rocket costs the company's rounds its own price (" + G.per_shot_by_id.rocket_launcher + " a rocket); a drone kit is never refilled (Battle Brothers' throwable items)",
-  st ? 'rockets ' + (rocket && rocket.filled) + ', stock 100 -> ' + st.stockAfter + ', drones refilled ' + (drone && drone.filled) : 'no settle');
+/* RE-AIMED 12/6 (AMMO ONE, VAMILY rule 521 ONE AMMO POOL, amending 478): the company's rounds are the only ammo and a shot takes them
+   LIVE, so a rocket costs the pool its own price as it flies (no refill after the fight any more); a drone kit's charges are its own,
+   never the pool's, never refilled, kept by his name */
+const me = F2.S.units.find(u => u.side === 'you'), th = F2.S.units.find(u => u.side === 'them'), rpS = G.per_shot_by_id.rocket_launcher;
+const shots0 = me.rounds; me.x = th.x - 4; me.y = th.y; F2.S.order = [me.id]; F2.S.idx = 0; me.ap = me.apTurn; me.fat = 0; th.hp = th.hpMax * 99;
+const flew = !!F2.strike(me, th), left1 = F2.pool() ? F2.pool().left : null;
+const dslot = (me.bag || []).findIndex(b => b && b.id === 'charge_drone'), dr0 = dslot >= 0 && me.bagState[dslot] ? me.bagState[dslot].rounds : null;
+F2.S.over = true; const st = F2.settleRounds(), kept = JSON.parse(store['bohemia.rounds.v1'] || 'null'), sup = JSON.parse(store['bohemia.supplies.v1'] || 'null');
+const dk = kept && kept.men && kept.men.YOU ? kept.men.YOU : {};
+leg(shots0 === Math.floor(100 / rpS) && flew && left1 === 100 - rpS && dr0 === G.by_id.charge_drone && st && st.stockAfter === 100 - rpS && sup.rounds === 100 - rpS && (dk.charge_drone || [])[0] === G.by_id.charge_drone && !dk.rocket_launcher,
+  "STOCK: a rocket costs the company's rounds its own price (" + rpS + " a rocket) as it flies; a drone kit's charges are its own, never the pool's (Battle Brothers' throwable items)",
+  'rockets the pool holds ' + shots0 + ', one flew ' + flew + ', the pool 100 -> ' + left1 + ', the company after ' + (sup && sup.rounds) + '; the drone kit ' + dr0 + ' charges, kept ' + JSON.stringify(dk));
 
 /* ---------------- AUTO ---------------- */
 const kits = [['belt_fed', 'charge_drone', 'kalash', 'auto_shotgun'], ['switched_pistol', 'rocket_launcher', 'guard_carbine', 'scout_drone'], ['box_smg', 'pipe_smg', 'printed_carbine', 'night_sight_ar'], ['throwaway_rocket', 'thermal_rifle', 'ranch_ar', 'pipe_shotgun']];
