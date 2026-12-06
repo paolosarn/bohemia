@@ -24357,7 +24357,7 @@ function campMake(){
   var inTown = campInTown(), edge = null;   /* CAMP __A_TOWN_IS_SAFE__: in a town's screen, or on its edge */
   if (!inTown) { if (!campOnMap()) return false; edge = townSafeAt(city.x, city.y); }
   try{ travelStop(); }catch(_e){} try{ travelInterrupt('camp'); }catch(_e){}
-  CAMP.on = true; CAMP.hours = 0; CAMP.why = null; CAMP.at = [city.x | 0, city.y | 0]; CAMP.warned = null; CAMP.whole = null; window.__CAMP_WHOLE = null;   /* CAMP FOUR __CAMP_WAITS_FOR_HIM__ */
+  CAMP.on = true; CAMP.hours = 0; CAMP.why = null; CAMP.at = [city.x | 0, city.y | 0]; CAMP.warned = null; CAMP.whole = null; window.__CAMP_WHOLE = null; CAMP.empty = null;   /* CAMP FOUR __CAMP_WAITS_FOR_HIM__; CAMP EIGHT the bag's line once a camp */
   CAMP.deal = campDie(CAMP.at); CAMP.pitch = null; CAMP.brokeAt = null;   /* CAMP THREE __THE_CAMP_ON_THE_BOARD__: the block's own die, the square pitched when the board is in */
   CAMP.fight = null;   /* rule 406(f): a camp made from the end screen stands on the fight's own board, its dead where they fell */
   try{ var FF = CAMP.fromFight; CAMP.fromFight = null; if (FF && !inTown && !edge && Date.now() - FF.t < 60000 && FF.r && FF.r.opts) { CAMP.fight = FF.r; if (FF.r.opts.deal != null) CAMP.deal = FF.r.opts.deal >>> 0; } }catch(_e){}
@@ -24381,7 +24381,7 @@ function campMake(){
 function campBreak(why, say){
   if (!CAMP.on) return;
   CAMP.on = false; clearInterval(CAMP.timer); CAMP.timer = null; CAMP.why = why || null; CAMP.brokeAt = Date.now();   /* CAMP THREE: a crew that broke it fights him on its board */
-  CAMP.whole = null;   /* CAMP FOUR __CAMP_WAITS_FOR_HIM__ */
+  CAMP.whole = null; CAMP.empty = null;   /* CAMP FOUR __CAMP_WAITS_FOR_HIM__ */
   var wasTown = CAMP.town ? CAMP.town.name : null; CAMP.town = null;   /* __A_TOWN_IS_SAFE__: a rest in a town leaves him in the town */
   try { if (typeof meetCampBroke === 'function') meetCampBroke(why || 'left'); } catch (_e) {}   /* RUN __MAKE_CAMP_NEARBY__: camped before a still enemy, he walks back into them and the card asks */
   var __btw = !!(LOOP.open && LOOP.open.camp && LOOP.frame && LOOP.frame.style.display === 'block');   /* __THE_MOMENTS_BETWEEN__ */
@@ -24561,6 +24561,24 @@ function campWholeNow(c){
   return true;
 }
 function campWholeTick(){ if (window.__CAMP_WHOLE) window.__CAMP_WHOLE.ticks = (window.__CAMP_WHOLE.ticks | 0) + 1; window.__CAMP_STOPPED_AT = T.day * 1440 + T.min; }
+/* CAMP EIGHT 12/6 (VAMILY rule 564, Paolo 12/6: 'anyone cannot heal unless they have medical supplies in their inventory'; records/
+   BOHEMIA_CAMP_EIGHT_NO_HEALING_WITHOUT_MEDICINE_12_6_26.md s4). THE BAG IS EMPTY: men still hurt, and every part still short waits on
+   a count that is empty (the hurt on MEDS, the broken on TAPE: BohemiaCondition.company().stuck). The hours would heal nothing and eat
+   the food, so THE CLOCK STOPS (as when they are whole) and one of his men says why at the top of the camp, from his mouth with his
+   face, once; the camp stands until he leaves. The moment the count is back (a town's rest beside a stall) the hours run again.
+   window.__CAMP_HEALS_FREE: the way it was (the camp ran on with nothing to heal with: the planted fail) */
+var CAMP_EMPTY_LINES = { meds: 'Bag\'s empty, jefe. Nobody heals till we buy meds.', tape: 'Out of tape. Nothing gets fixed till we buy more.',
+  both: 'No meds, no tape. We sit here, we just get hungry.' };   /* draft:true */
+function campEmpty(c){
+  if (!c || !c.stuck || window.__CAMP_HEALS_FREE) { CAMP.empty = null; return false; }
+  if (CAMP.empty) return true;
+  var on = c.stuckOn || [], k = on.length > 1 ? 'both' : on[0] === 'tape' ? 'tape' : 'meds', who = campSpeaker(), line = CAMP_EMPTY_LINES[k];
+  CAMP.empty = { t: Date.now(), day: T.day, min: T.min, hours: CAMP.hours, on: on.slice(), line: line, who: who };
+  window.__CAMP_EMPTY = { day: T.day, min: T.min, hours: CAMP.hours, on: on.slice(), line: line, by: who.name || who.look, meds: c.meds, tape: c.tape, n: ((window.__CAMP_EMPTY && window.__CAMP_EMPTY.n) | 0) + 1 };
+  try{ LOOP.frame.contentWindow.postMessage({ type: 'BOHEMIA_CAMP_SAY', line: line, by: who, tag: on.indexOf('meds') >= 0 ? 'NO MEDS' : 'NO TAPE', rest: !!CAMP.town }, '*'); }catch(_e){}   /* a town's rest says it too */
+  try{ loopSay(line); }catch(_e){}
+  return true;
+}
 /* his tap on the phone's line: the camp put away, back on the map, the clock on PAUSE until his GO */
 function campRoad(){
   if (!CAMP.on) return false;
@@ -24572,7 +24590,7 @@ function campRoad(){
 function campDone(){
   if (!CAMP.on) return false;
   var c = campCondition(); if (!c) return false;
-  if (!c.done) { CAMP.mending = true; return false; }
+  if (!c.done) { CAMP.mending = true; return campEmpty(c); }
   if (!window.__CAMP_BREAKS_WHEN_WHOLE) { if (campSettingUp()) return false; return campWholeNow(c); }   /* __CAMP_WAITS_FOR_HIM__: the clock stops, the camp stays */
   if (!CAMP.mending) return false;
   var line = CAMP_DONE_LINES[(T.day + CAMP.hours) % CAMP_DONE_LINES.length], who = campSpeaker();

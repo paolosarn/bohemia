@@ -7087,7 +7087,7 @@ function openB(k, line){
     var CW = window.BohemiaCondition ? BohemiaCondition.wounded() : [];
     if(CW.length && !(S.wounded && S.wounded.length)){
       var climbL = {}; try{ climbL = JSON.parse(localStorage.getItem('bohemia.climb.v1') || '{}') || {}; }catch(e){}
-      body.appendChild(speak(k, line || "Let me see them. Least I can do is stop the infection. You definitely don't want that pus bomb to explode."));
+      body.appendChild(speak(k, line || "Let me see them. Least I can do is stop the infection. You definitely don't want that pus bomb to explode. My own medicine, mijo; yours stays in your bag."));   /* CAMP EIGHT (rule 564): the clinic is her shelf, paid in batteries */
       CW.forEach(function(cw){
         var cl = climbL[cw.name] || {}, w = { name: cw.name, days: cw.days, level: cl.level || 1 }, price = clinicPrice(w), medic = !!(S.hired && S.hired.medic);
         /* ONE HALVING (rule 241(b); EYES [eyes: the clinic twice]: the treated card offered 'Treat DESI: 13 days to 7' for 26 more): a
@@ -7620,7 +7620,7 @@ window.addEventListener('message', function(e){
     try{ if(window.frameElement && townHidden()) townHiddenArm(); }catch(_e){} }
   if(d.type==='BOHEMIA_CAMP_TIME' && S.camp) campTime(d);   /* __THE_CAMP__: the map's clock, an hour a beat while you rest */
   else if(d.type==='BOHEMIA_CAMP_TIME' && d.town) townRest(d);   /* CAMP __A_TOWN_IS_SAFE__: resting in this town */
-  if(d.type==='BOHEMIA_CAMP_SAY' && S.camp && d.line) campSay(d, 'said');   /* CAMP SEVEN (rule 522(e)): the cook's line at the fire */
+  if(d.type==='BOHEMIA_CAMP_SAY' && (S.camp || d.rest) && d.line) campSay(d, 'said');   /* CAMP SEVEN (rule 522(e)): the cook's line at the fire; CAMP EIGHT (rule 564): the empty bag's line in a town's rest too */
   if(d.type==='BOHEMIA_SETTLEMENT_FACE' && d.who){ S.faces[d.who] = d.src; if(S.open === 'person' && S.person) openPerson(S.person); else if(S.open) openB(S.open); }
 });
 document.getElementById('close').addEventListener('click', hide);

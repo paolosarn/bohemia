@@ -503,7 +503,8 @@ function benchHurt(){
 /* a day on the road: each fresh wound one day closer (PEOPLE's healDay); the mark never clears */
 function dayPassed(n){
   n = n || 1; var back = [];
-  S.crew.forEach(function(m){ if(!fresh(m)) return; for(var k=0;k<n;k++){ var f = window.BohemiaLongInjury ? BohemiaLongInjury.healDay({days:m.hurt.days}) : {days:m.hurt.days-1}; m.hurt.days = f.days; }
+  S.crew.forEach(function(m){ if(!fresh(m)) return; if(window.BohemiaCondition && BohemiaCondition.injuryOf(m.name, m.main)) return;   /* CAMP EIGHT (rule 564): the condition's clock, on doses */
+    for(var k=0;k<n;k++){ var f = window.BohemiaLongInjury ? BohemiaLongInjury.healDay({days:m.hurt.days}) : {days:m.hurt.days-1}; m.hurt.days = f.days; }
     if(m.hurt.days === 0) back.push(m.name); });
   benchHurt(); saveClimb(); saveForm(); if(back.length) say(back.join(', ') + (back.length > 1 ? ': the wounds have' : ': the wound has') + ' closed. The mark stays.'); draw(); return back;
 }
@@ -566,7 +567,11 @@ function dogsFell(dogs){ if(!window.BohemiaDogBelt) return 0; return BohemiaDogB
 /* the days since a fresh wound was taken (by the map's day): it heals them, one healDay a day (PEOPLE's) */
 function healToToday(){
   if(!S.today) return 0; var back = [];
-  S.crew.forEach(function(m){ if(!fresh(m) || m.dead) return; if(m.hurt.day0 == null){ m.hurt.day0 = S.today; return; }
+  S.crew.forEach(function(m){ if(!fresh(m) || m.dead) return;
+    /* CAMP EIGHT (rule 564: a wound's day heals only on a dose): a man the company's condition knows heals on ITS clock, never this
+       count (it would close a wound the bag could not pay for); this runs only for a man it never saw (a screen opened on its own) */
+    if(window.BohemiaCondition && BohemiaCondition.injuryOf(m.name, m.main)) return;
+    if(m.hurt.day0 == null){ m.hurt.day0 = S.today; return; }
     var n = Math.max(0, S.today - (m.hurt.day0 | 0));
     for(var k = 0; k < n && m.hurt.days > 0; k++){ var f = window.BohemiaLongInjury ? BohemiaLongInjury.healDay({days:m.hurt.days}) : {days:m.hurt.days - 1}; m.hurt.days = f.days; }
     m.hurt.day0 = S.today; if(m.hurt.days === 0) back.push(m.name); });

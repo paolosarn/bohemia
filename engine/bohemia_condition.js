@@ -18,7 +18,10 @@
                                                own naming, so a name stays on its man when the men in front of him are gone
      BohemiaCondition.handOver(company)        the company for the fight: the dead left out, every man carrying .cond (what he is
                                                missing), which the fight's crewUnit takes off his whole numbers
-     BohemiaCondition.elapse(hours, {camped})  time passes on the map: hitpoints come back (1 an hour, 2 camped, +1 the cook), each
+     BohemiaCondition.cure(o)                  a boss verb's heal through the same door, paid in doses (rule 564)
+     BohemiaCondition.elapse(hours, {camped})  time passes on the map: hitpoints come back (5 an hour, 10 camped, +5 the cook) and a
+                                               fresh wound's days run down, ONLY on the company's MEDS (rule 564: a dose for 20 hit
+                                               points, a dose a wound a day; an empty bag, nobody heals), each
                                                worn piece is mended 3 points an hour (x2 camped, x1.2 the blacksmith), one TAPE
                                                from the company's count (bohemia.supplies.v1) for every 15 points (x0.8 the
                                                blacksmith); no tape, no mending
@@ -52,7 +55,8 @@
   var KEY = 'bohemia.condition.v1', SUPPLIES = 'bohemia.supplies.v1', BASE = '../records/target/bb/';
   var DEF = { hp_per_hour_march: 1, hp_per_hour_camp: 2, cook_hp_per_hour: 1, armour_per_hour: 3, camp_repair_mult: 2, durability_per_tape: 15,
               blacksmith_repair_mult: 1.2, blacksmith_tape_mult: 0.8, surgeon_injury_days: 1, struck_down_hp_left: 1, unknown_hp_max: 55,
-              bars_hide_at: 0.87, camp_done_at: 0.99, knockdown_free: 0, knockdown_hp_roll_min: 1, knockdown_hp_roll_max: 2, knockdown_hp_cap: 0 };
+              bars_hide_at: 0.87, camp_done_at: 0.99, knockdown_free: 0, knockdown_hp_roll_min: 1, knockdown_hp_roll_max: 2, knockdown_hp_cap: 0,
+              hp_per_dose: 20, wound_dose_per_day: 1 };
   var RATE = {}; for (var dk in DEF) RATE[dk] = DEF[dk];
   /* the crew list's names and kit (ours.json, the fight's own list) and every armour piece's durability (armor.json) */
   var D = { crew: null, looks: null, armour: null, asked: {}, rates: false };
@@ -86,7 +90,7 @@
     if (!s || typeof s !== 'object') s = {};
     if (!s.men || typeof s.men !== 'object') s.men = {};
     if (!Array.isArray(s.dead)) s.dead = [];
-    ['debt', 'healed', 'mended', 'spent', 'hours', 'campHours'].forEach(function (k) { if (typeof s[k] !== 'number') s[k] = 0; });
+    ['debt', 'healed', 'mended', 'spent', 'hours', 'campHours', 'medDebt', 'dosed'].forEach(function (k) { if (typeof s[k] !== 'number') s[k] = 0; });
     return s;
   }
   function put(s) { try { root.localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} return s; }
@@ -213,22 +217,50 @@
     return { camped: camped, cook: !!h.cook, blacksmith: !!h.blacksmith, surgeon: !!h.surgeon,
       hp: (camped ? RATE.hp_per_hour_camp : RATE.hp_per_hour_march) + (h.cook ? RATE.cook_hp_per_hour : 0),
       armour: RATE.armour_per_hour * (camped ? RATE.camp_repair_mult : 1) * (h.blacksmith ? RATE.blacksmith_repair_mult : 1),
-      tapePerPoint: (1 / RATE.durability_per_tape) * (h.blacksmith ? RATE.blacksmith_tape_mult : 1) };
+      tapePerPoint: (1 / RATE.durability_per_tape) * (h.blacksmith ? RATE.blacksmith_tape_mult : 1),
+      dosePerHp: RATE.hp_per_dose > 0 ? 1 / RATE.hp_per_dose : 0, dosePerWoundDay: Math.max(0, +RATE.wound_dose_per_day || 0) };
   }
+  /* ==== NO HEALING WITHOUT MEDICINE (CAMP EIGHT 12/6, VAMILY rule 564, Paolo 12/6: 'I'm in a camp, I'm healing up, and I'm not seeing
+     my medical supplies go down at all. It's not tied to anything... My people, anyone cannot heal unless they have medical supplies
+     in their inventory that it drains and takes from, bro'; records/BOHEMIA_CAMP_EIGHT_NO_HEALING_WITHOUT_MEDICINE_12_6_26.md).
+     MEASURED: six places healed a man and none spent a dose. THE ONE DOOR: every heal asks here before it heals. want = the doses the
+     whole heal would use (a dose for every hp_per_dose hit points, wound_dose_per_day for every day a fresh wound heals: Battle
+     Brothers' own floor, bb_all/1253 'One point of Medical Supplies is required each day for every injury'); the answer is the share
+     of it the company's bag (bohemia.supplies.v1 meds) can pay, shared evenly by every man. The doses come off as they are used up,
+     a whole one at a time, the fraction kept as a debt (the tape's own way). An empty bag: nobody heals. */
+  function medsNow() { var W = json(SUPPLIES); return W ? Math.max(0, W.meds | 0) : 0; }
+  function dose(s, want) {
+    if (!(want > 0)) return { f: 1, spent: 0, short: 0, meds: medsNow() };
+    var W = json(SUPPLIES), meds = W ? Math.max(0, W.meds | 0) : 0;
+    var can = Math.max(0, meds - s.medDebt), f = want <= can ? 1 : can / want;
+    s.medDebt += want * f;
+    var spent = Math.min(meds, Math.floor(s.medDebt + 1e-9));
+    if (spent > 0 && W) { W.meds = meds - spent; try { root.localStorage.setItem(SUPPLIES, JSON.stringify(W)); } catch (e) {} s.medDebt -= spent; used('meds', spent); }
+    if (s.medDebt < 0) s.medDebt = 0;
+    s.dosed += spent;
+    return { f: f, spent: spent, short: want * (1 - f), meds: W ? W.meds | 0 : 0 };
+  }
+  /* what the company USED goes in the one ledger of burn (engine/bohemia_burn.js), for the top bar's days (rule 564(c)) */
+  function used(kind, n) { try { var B = root.BohemiaBurn || (root.parent && root.parent !== root ? root.parent.BohemiaBurn : null); if (B && B.used) B.used(kind, n); } catch (e) {} }
   function laidUpDays(days, ctx) { days = days | 0; return rates(ctx).surgeon ? Math.max(0, days - RATE.surgeon_injury_days) : days; }
 
   /* TIME PASSES: the map's clock hands every minute it spends (its advance(), the one place the valley's time moves) */
   function elapse(hours, ctx) {
     hours = +hours || 0; if (!(hours > 0)) return null; if (hours > 24 * 90) hours = 24 * 90;
-    var s = get(), R = rates(ctx), healed = 0, want = 0, items = [], closed = [];
+    var s = get(), R = rates(ctx), healed = 0, want = 0, items = [], closed = [], heals = [], doses = 0;
     for (var k in s.men) {
       var m = s.men[k];
       /* THE FRESH WOUND'S DAYS (rule 234(b)): the clock's days, camped or marching (the wiki heals an injury by days; the surgeon's
-         day came off when it was given); at nothing it has closed and only the mark is left */
-      if (m.wound && m.wound.left > 0) { m.wound.left = Math.max(0, m.wound.left - hours / 24); if (m.wound.left < 1e-6) { m.wound = null; closed.push(m.shown || k); } }
-      if (m.lostHp > 0) { var g = Math.min(m.lostHp, R.hp * hours); m.lostHp -= g; healed += g; if (m.lostHp < 1e-6) m.lostHp = 0; }
+         day came off when it was given); at nothing it has closed and only the mark is left. CAMP EIGHT (rule 564): a wound's day
+         and a hit point heal only on a dose, so both are asked of the bag first (dose, above) */
+      if (m.wound && m.wound.left > 0) { var wd = Math.min(m.wound.left, hours / 24); heals.push([m, 'w', wd, k]); doses += wd * R.dosePerWoundDay; }
+      if (m.lostHp > 0) { var g = Math.min(m.lostHp, R.hp * hours); heals.push([m, 'h', g, k]); doses += g * R.dosePerHp; }
       ['lostH', 'lostB'].forEach(function (p) { if (m[p] > 0) { var a = Math.min(m[p], R.armour * hours); items.push([m, p, a]); want += a; } });
     }
+    var MD = dose(s, doses);
+    heals.forEach(function (h) { var m = h[0], d = h[2] * MD.f;
+      if (h[1] === 'w') { m.wound.left = Math.max(0, m.wound.left - d); if (m.wound.left < 1e-6) { m.wound = null; closed.push(m.shown || h[3]); } }
+      else { m.lostHp -= d; healed += d; if (m.lostHp < 1e-6) m.lostHp = 0; } });
     var mended = 0, spent = 0, W = null;
     if (want > 0) {
       W = json(SUPPLIES); var tape = W ? Math.max(0, W.tape | 0) : 0;
@@ -236,12 +268,14 @@
       items.forEach(function (it) { var d = it[2] * f; it[0][it[1]] = Math.max(0, it[0][it[1]] - d); if (it[0][it[1]] < 1e-6) it[0][it[1]] = 0; mended += d; });
       s.debt += mended * R.tapePerPoint;
       spent = Math.min(tape, Math.floor(s.debt + 1e-9));
-      if (spent > 0 && W) { W.tape = Math.max(0, (W.tape | 0) - spent); try { root.localStorage.setItem(SUPPLIES, JSON.stringify(W)); } catch (e) {} s.debt -= spent; }
+      if (spent > 0 && W) { W.tape = Math.max(0, (W.tape | 0) - spent); try { root.localStorage.setItem(SUPPLIES, JSON.stringify(W)); } catch (e) {} s.debt -= spent; used('tape', spent); }
       if (s.debt < 0) s.debt = 0;
     }
     s.healed += healed; s.mended += mended; s.spent += spent; s.hours += hours; if (R.camped) s.campHours += hours;
     put(s);
-    LAST = { hours: hours, healed: healed, mended: mended, spent: spent, short: want - mended, camped: R.camped, rates: R, tape: W ? W.tape | 0 : null, closed: closed };
+    /* CAMP EIGHT (rule 564): what the bag gave this hour (dosed), what it could not (medsShort, in doses), and the count left */
+    LAST = { hours: hours, healed: healed, mended: mended, spent: spent, short: want - mended, camped: R.camped, rates: R, tape: W ? W.tape | 0 : null, closed: closed,
+      dosed: MD.spent, medsWant: doses, medsShort: MD.short, meds: MD.meds };
     notify(); return LAST;
   }
 
@@ -276,7 +310,7 @@
     return { hpMax: (m.stats && +m.stats.hp > 0) ? +m.stats.hp : RATE.unknown_hp_max, armMax: (body ? A['body:' + body] | 0 : 0) + (head ? A['head:' + head] | 0 : 0) };
   }
   function company(origin) {
-    var s = get(), L = members(origin), sum = { men: L.length, hp: 0, hpMax: 0, arm: 0, armMax: 0, hurt: 0, broken: 0, names: [], lowest: 1, lowestOf: null };
+    var s = get(), L = members(origin), sum = { men: L.length, hp: 0, hpMax: 0, arm: 0, armMax: 0, hurt: 0, broken: 0, names: [], lowest: 1, lowestOf: null }, hpLow = false, armLow = false;
     L.forEach(function (e) {
       var r = s.men[e.key], hpMax, armMax, lostHp = 0, lostArm = 0;
       if (r) { hpMax = r.hpMax; armMax = (r.armHMax || 0) + (r.armBMax || 0); lostHp = r.lostHp || 0; lostArm = (r.lostH || 0) + (r.lostB || 0); }
@@ -284,13 +318,19 @@
       sum.hpMax += hpMax; sum.hp += hpMax - lostHp; sum.armMax += armMax; sum.arm += armMax - lostArm;
       if (lostHp >= 0.5) sum.hurt++; if (lostArm >= 0.5) sum.broken++; sum.names.push(e.key);
       /* CAMP [healing stops itself at full] (rule 278(a)): the man furthest from whole, his hit points or his armour, whichever is less */
-      var lo = Math.min(hpMax > 0 ? (hpMax - lostHp) / hpMax : 1, armMax > 0 ? (armMax - lostArm) / armMax : 1);
+      var hpF = hpMax > 0 ? (hpMax - lostHp) / hpMax : 1, armF = armMax > 0 ? (armMax - lostArm) / armMax : 1, lo = Math.min(hpF, armF);
       if (lo < sum.lowest) { sum.lowest = lo; sum.lowestOf = e.key; }
+      if (hpF < RATE.camp_done_at) hpLow = true; if (armF < RATE.camp_done_at) armLow = true;
     });
     sum.blood = sum.hpMax > 0 ? sum.hp / sum.hpMax : 1; sum.armour = sum.armMax > 0 ? sum.arm / sum.armMax : 1;
     sum.done = sum.lowest >= RATE.camp_done_at;   /* every man at 99 percent of both: the camp's work is done */
     sum.whole = (sum.hpMax + sum.armMax) > 0 ? (sum.hp + sum.arm) / (sum.hpMax + sum.armMax) : 1;
-    var W = json(SUPPLIES); sum.tape = W ? W.tape | 0 : null;
+    var W = json(SUPPLIES); sum.tape = W ? W.tape | 0 : null; sum.meds = W ? W.meds | 0 : null;
+    /* CAMP EIGHT (rule 564): NOTHING LEFT TO HEAL WITH. Not whole, and every part still short waits on a count that is empty (the hurt
+       on medicine, the broken on tape): the camp's clock has nothing to run for (the map's campDone stops it and a man says why) */
+    var noMeds = Math.max(0, (sum.meds || 0) - s.medDebt) <= 0, noTape = Math.max(0, (sum.tape || 0) - s.debt) <= 0;
+    sum.stuck = !sum.done && (!hpLow || noMeds) && (!armLow || noTape);
+    sum.stuckOn = sum.stuck ? [].concat(hpLow ? ['meds'] : [], armLow ? ['tape'] : []) : [];
     sum.dead = s.dead.length;
     return sum;
   }
@@ -298,7 +338,7 @@
   function says(sum) {
     sum = sum || company();
     var r = function (n) { return Math.round(n); };
-    return 'BLOOD ' + r(sum.hp) + ' / ' + r(sum.hpMax) + '   ARMOUR ' + r(sum.arm) + ' / ' + r(sum.armMax) + (sum.tape != null ? '   TAPE ' + sum.tape : '');
+    return 'BLOOD ' + r(sum.hp) + ' / ' + r(sum.hpMax) + '   ARMOUR ' + r(sum.arm) + ' / ' + r(sum.armMax) + (sum.tape != null ? '   TAPE ' + sum.tape : '') + (sum.meds != null ? '   MEDS ' + sum.meds : '');
   }
   /* THE ONE BAR (rule 226(c), rule 224: a bar, never a number): the company's blood in red and its armour in grey, each over its
      share of the bar's length (its whole over the whole of both), the dark part of each what is missing. Drawn at the canvas's own
@@ -342,6 +382,31 @@
     m.wound.left = Math.min(before, left); m.wound.treated = (m.wound.treated | 0) + 1;
     put(s); notify();
     return { name: m.shown || k, before: before, left: m.wound.left, of: m.wound.of, injury: injuryOf(m.shown || k) };
+  }
+  /* THE OTHER HEALS, THROUGH THE SAME DOOR (CAMP EIGHT, rule 564): a boss's verb heals here, never in the store by itself, and pays in
+     doses like the clock (THE CLINIC above is the doctor's own shelf, paid in batteries: Battle Brothers' temple). o.hours: that many
+     hours of the map's healing at its rate (rates(o)); o.hp 'all': every man's blood back; o.woundDays: every open wound that many days
+     sooner; o.halve: every untreated wound cut the clinic's way, once; o.worst: the wound with the most days left closed. Short of
+     doses, every part the same share; an empty bag, nothing. Returns { healed, men, wounds, closed, name, days, spent, noMeds } */
+  function cure(o) {
+    o = o || {}; var s = get(), R = rates(o), plan = [], doses = 0, men = {}, worst = null;
+    for (var k in s.men) { var m = s.men[k]; if (!m || deadIn(s, k)) continue;
+      if ((o.hours > 0 || o.hp === 'all') && m.lostHp > 0) { var g = o.hp === 'all' ? m.lostHp : Math.min(m.lostHp, R.hp * o.hours); plan.push([m, 'h', g, k]); doses += g * R.dosePerHp; }
+      if (!m.wound || !(m.wound.left > 0)) continue;
+      if (o.worst && (!worst || m.wound.left > worst[2])) worst = [m, 'w', m.wound.left, k, false];
+      var halveIt = o.halve && !m.wound.treated && !(m.main && !m.wound.part);
+      var cut = o.woundDays > 0 ? Math.min(m.wound.left, o.woundDays) : halveIt ? m.wound.left - Math.min(m.wound.left, halve(m.wound.left, o.medic)) : 0;
+      if (cut > 0) { plan.push([m, 'w', cut, k, halveIt && !(o.woundDays > 0)]); doses += cut * R.dosePerWoundDay; }
+    }
+    if (worst) { plan.push(worst); doses += worst[2] * R.dosePerWoundDay; }
+    var MD = dose(s, doses), r = { healed: 0, men: 0, wounds: 0, closed: 0, name: null, days: 0, spent: MD.spent, noMeds: doses > 0 && !(MD.f > 0) };
+    plan.forEach(function (p) { var m = p[0], d = p[2] * MD.f; if (!(d > 0)) return; men[p[3]] = 1;
+      if (p[1] === 'h') { m.lostHp = Math.max(0, m.lostHp - d); if (m.lostHp < 1e-6) m.lostHp = 0; r.healed += d; return; }
+      r.wounds++; if (p[4]) m.wound.treated = (m.wound.treated | 0) + 1;
+      m.wound.left = Math.max(0, m.wound.left - d);
+      if (m.wound.left < 1e-6) { m.wound = null; r.closed++; if (p === worst) { r.name = m.shown || p[3]; r.days = Math.ceil(p[2] - 1e-9); } } });
+    r.men = Object.keys(men).length; s.healed += r.healed; put(s); notify();
+    return r;
   }
   /* A FITTING GONE WRONG (PERKS 6, 12/6; VAMILY rule 524(g), Paolo 12/6: 'have it fair, tough, but not often... let's say a 15-day
      debuff, some calm shit'): the doctor's bad job is a fresh wound like a fight's, one of the injury table's own temporary rows (row,
@@ -460,7 +525,7 @@
   }
   /* ==== end __THE_SMITH_MENDS__ ==== */
   root.BohemiaCondition = { broken: broken, mend: mend, KEY: KEY, RATE: RATE, DEF: DEF, D: D, load: load, get: get, canon: canon, afterFight: afterFight, named: named, handOver: handOver,
-    condFor: condFor, injuryOf: injuryOf, wake: wake, wounded: wounded, treat: treat, operated: operated, halve: halve, bars: bars, drawHeadBars: drawHeadBars, hpCut: hpCut, isDead: isDead, dead: dead, rates: rates, laidUpDays: laidUpDays, elapse: elapse, members: members, company: company,
+    condFor: condFor, injuryOf: injuryOf, wake: wake, wounded: wounded, treat: treat, cure: cure, medsNow: medsNow, operated: operated, halve: halve, bars: bars, drawHeadBars: drawHeadBars, hpCut: hpCut, isDead: isDead, dead: dead, rates: rates, laidUpDays: laidUpDays, elapse: elapse, members: members, company: company,
     says: says, drawBar: drawBar, forget: forget, last: last };
   try { if (root.document) setTimeout(load, 0); } catch (e) {}
 })(typeof window !== 'undefined' ? window : this);

@@ -570,21 +570,15 @@
     var offWord = a.off ? ((V.why && V.why[a.why]) || (a.why === 'full' && V.full) || V.cooling || 'THE POT IS COOLING') : null;
     return { id: a.id, word: V.word, button: a.off ? offWord : V.button, tip: a.off ? (V.tip_cooling || V.tip) : V.tip, off: !!a.off, why: a.off ? a.why : null, from: verbRow(id).n, draft: true };
   }
+  /* CAMP EIGHT 12/6 (VAMILY rule 564: nobody heals without medicine): the verbs' healing goes through the condition's one door
+     (BohemiaCondition.cure), which pays for it in the company's doses; an empty bag heals nothing and says so (noMeds) */
   function condHeal(hours) {   /* COOK: blood only (the hours' healing at the map's own rate), never the armour, never the clock */
-    var C = root.BohemiaCondition; if (!C || !C.get || !C.KEY) return null;
-    var s = C.get(), R = C.rates ? C.rates() : { hp: 1 }, healed = 0, men = 0;
-    for (var k in s.men) { var m = s.men[k]; if (!(m.lostHp > 0)) continue; var g = Math.min(m.lostHp, (R.hp || 1) * hours); m.lostHp -= g; if (m.lostHp < 1e-6) m.lostHp = 0; healed += g; men++; }
-    try { root.localStorage.setItem(C.KEY, JSON.stringify(s)); } catch (e) {}
-    try { root.dispatchEvent(new CustomEvent('bohemia:condition', { detail: { cooked: healed } })); } catch (e) {}
-    return { healed: Math.round(healed), men: men };
+    var C = root.BohemiaCondition; if (!C || !C.cure) return null;
+    var r = C.cure({ hours: hours }); return { healed: Math.round(r.healed), men: r.men, noMeds: r.noMeds };
   }
   function condWounds(days) {   /* PURIFY: every fresh wound closes this many days sooner */
-    var C = root.BohemiaCondition; if (!C || !C.get || !C.KEY) return null;
-    var s = C.get(), men = 0, closed = 0;
-    for (var k in s.men) { var m = s.men[k]; if (!m.wound || !(m.wound.left > 0)) continue; m.wound.left = Math.max(0, m.wound.left - days); men++; if (m.wound.left < 1e-6) { m.wound = null; closed++; } }
-    try { root.localStorage.setItem(C.KEY, JSON.stringify(s)); } catch (e) {}
-    try { root.dispatchEvent(new CustomEvent('bohemia:condition', { detail: { purified: men } })); } catch (e) {}
-    return { men: men, closed: closed };
+    var C = root.BohemiaCondition; if (!C || !C.cure) return null;
+    var r = C.cure({ woundDays: days }); return { men: r.men, closed: r.closed, noMeds: r.noMeds };
   }
   /* (SURVEY) the city's own fog, lifted round him: how many blocks came out of it (the bench's open valley counts none) */
   function mapAround(x, y, r) {
@@ -640,9 +634,11 @@
       : V.says + (id === 'cook' && got ? (got.men ? ' ' + got.healed + ' blood back across ' + got.men + (got.men === 1 ? ' man.' : ' men.') : ' Nobody was hurt; they eat anyway.')
       : id === 'open' && got ? (got.paid ? ' ' + root.BohemiaMoneyWords.bat(got.paid, 'signed') + '.' : '') : id === 'purify' && got ? (got.men ? ' ' + got.men + (got.men === 1 ? ' wound' : ' wounds') + ' closing sooner.' : ' Nobody is wounded right now.')
       : id === 'survey' && got ? ' ' + got.blocks + (got.blocks === 1 ? ' block' : ' blocks') + ' out of the fog.' : (id === 'climb' || id === 'pick') && got ? (got.paid ? ' ' + root.BohemiaMoneyWords.bat(got.paid, 'signed') + '.' : '') : id === 'blow' && got ? (got.blocks ? ' ' + got.blocks + ' blocks shorter.' : '') : id === 'weld' && got ? (got.made ? ' A pipe gun in your bag.' : ' Your bag is full.') : id === 'press' && got ? (got.made ? ' A plate in your bag.' : ' Your bag is full.') : id === 'fix' && got ? (got.name ? ' ' + got.name + ' can stand again.' : '') : id === 'look' && got ? ' ' + got.blocks + ' blocks seen down the streets.' : '');
+    if (got && got.noMeds && !V.quiet) said = (V.says ? V.says + ' ' : '') + 'The bag is empty: no medicine, nobody heals.';   /* CAMP EIGHT (rule 564): never 'nobody was hurt' when the bag is what stopped it; draft:true */
     if (said) feed('@yourcompany', said, 'mine');   /* draft:true: the company's own post, on the phone (rule 454(a): a quiet verb posts nothing) */
     if (V.feed) feed(V.feed.who, fill(V.feed.txt, nums), 'world');
-    var rise = fill((none && F.rise_none) || F.rise || '', nums);   /* (7) the change plays where he stands, the number rises off his men */
+    var rise = fill((none && F.rise_none) || F.rise || '', nums);
+    if (got && got.noMeds) rise = 'NO MEDICINE';   /* CAMP EIGHT (rule 564) */   /* (7) the change plays where he stands, the number rises off his men */
     if (rise) useBeat(id, id === 'blow' && got && got.at ? got.at : h, rise);
     LAST.used.push({ id: id, x: h[0], y: h[1], got: got, first: first, said: said, rise: rise, t: Date.now() });
     root.__BOSS_VERB_USED = LAST.used.slice(-6);
@@ -1881,10 +1877,8 @@
   /* (FIX) the man hurting worst (the fresh wound with the most days left, never the main man's own call): his wound is closed */
   function worstWound() { var C = root.BohemiaCondition; if (!C || !C.get) return null; var s = C.get(), best = null, bk = null;
     for (var k in s.men) { var m = s.men[k]; if (!m || !m.wound || !(m.wound.left > 0)) continue; if (!best || m.wound.left > best.wound.left) { best = m; bk = k; } } return best ? { m: best, k: bk, s: s } : null; }
-  function fixTooth() { var C = root.BohemiaCondition, w = worstWound(); if (!w) return { name: null };
-    var days = Math.ceil(w.m.wound.left); w.m.wound = null; try { root.localStorage.setItem(C.KEY, JSON.stringify(w.s)); } catch (e) {}
-    try { root.dispatchEvent(new CustomEvent('bohemia:condition', { detail: { fixed: w.k } })); } catch (e) {}
-    return { name: w.m.shown || w.k, days: days }; }
+  function fixTooth() { var C = root.BohemiaCondition; if (!C || !C.cure) return { name: null };   /* CAMP EIGHT: through the one door */
+    var r = C.cure({ worst: true }); return { name: r.name, days: r.days, noMeds: r.noMeds }; }
   function bagRoom() { var cap = 36; try { var P = root.parent && root.parent !== root ? root.parent : root; if (P.BohemiaCamp && P.BohemiaCamp.stashSlots) cap = P.BohemiaCamp.stashSlots() || cap; else if (root.BohemiaCamp && root.BohemiaCamp.stashSlots) cap = root.BohemiaCamp.stashSlots() || cap; } catch (e) {}
     var bag = []; try { bag = JSON.parse(root.localStorage.getItem('bohemia.bag.v1') || '[]') || []; } catch (e) { bag = []; } return { bag: Array.isArray(bag) ? bag : [], cap: cap }; }
   function weldGun(V) {
@@ -2695,14 +2689,9 @@
      (the condition's own treat: half its days and half its debuff, once a wound) */
   function hurtNow() { var C = root.BohemiaCondition; if (!C || !C.get) return false; var s = C.get();
     for (var k in s.men) { var m = s.men[k]; if (!m || (C.isDead && C.isDead(k))) continue; if (m.lostHp > 0 || (m.wound && m.wound.left > 0 && !m.wound.treated)) return true; } return false; }
-  function treatAll() {
-    var C = root.BohemiaCondition; if (!C || !C.get || !C.KEY) return { men: 0, healed: 0, wounds: 0 };
-    var s = C.get(), men = {}, healed = 0, wounds = 0;
-    for (var k in s.men) { var m = s.men[k]; if (!m || !(m.lostHp > 0)) continue; healed += m.lostHp; m.lostHp = 0; men[k] = 1; }
-    try { root.localStorage.setItem(C.KEY, JSON.stringify(s)); } catch (e) {}
-    try { (C.wounded ? C.wounded() : []).forEach(function (w) { if (w.treated) return; var t = C.treat(w.name); if (t) { wounds++; men[w.key] = 1; } }); } catch (e) { LAST.err = String(e && e.message || e); }
-    try { root.dispatchEvent(new CustomEvent('bohemia:condition', { detail: { treated: Object.keys(men).length } })); } catch (e) {}
-    return { men: Object.keys(men).length, healed: Math.round(healed), wounds: wounds };
+  function treatAll() {   /* CAMP EIGHT: through the one door, his bag is the company's doses */
+    var C = root.BohemiaCondition; if (!C || !C.cure) return { men: 0, healed: 0, wounds: 0 };
+    var r = C.cure({ hp: 'all', halve: true }); return { men: r.men, healed: Math.round(r.healed), wounds: r.wounds, noMeds: r.noMeds };
   }
   /* ---------- (27) HER CRADLES (BOSSES 11/21). THE MIDWIFE, the ladder's 19th (every birth in the valley goes through her), MET, NEVER
      FOUGHT (WORLD TWO's row 19, 'how': 'meet': arriving at her house is enough). Her 'marks' are houses on street blocks round her house
