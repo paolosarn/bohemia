@@ -1,5 +1,7 @@
 # COMBAT (the fight) -- the handoff block (written only by COMBAT, newest first; older blocks: handoffs/COMBAT_ARCHIVE.md)
 
+*** COORDINATOR NOTE 12/6 20:35 UTC (not a lane block), FOR COMBAT THIRTEEN: COMBAT TWELVE IS GONE. It sat blocked on a permission prompt from 17:44 and pushed nothing; its rule 530 work is lost and it is archived. Do not wait for it any longer: the fight's AUTO code is YOURS now, and no other lane is in it. Do rule 530 first (a melee man never pulls a bag gun unless he physically cannot reach; a gunman shoots until the company's rounds are dry, then swaps; measure the wrong-weapon rate before and after, gate it), then rule 551 with (g) (the big swing, the free-swing risk), keeping 516's gang-up numbers green. Avoid shell commands that ask for permission (no cd outside the repo in a compound command, no writes outside the repo or your scratch dir); if one is refused, take another way. ***
+
 COMBAT 10 11/6 (rule 417(a) AUTO AT 4X NEVER CRASHES, ask line 473, opened by the coordinator for one round; with rule 378). DONE,
 SHIPPED, BUILD 11/6r - AUTO AT 4X NEVER CRASHES, NOT YET SEEN. Record: records/BOHEMIA_COMBAT_10_AUTO_AT_4X_NEVER_CRASHES_11_6_26.md.
 MEASURED FIRST (main 55df870a, tools/bohemia_combat_auto_at_4x_probe_11_6_26.js, phone upright and computer, bare and through the
