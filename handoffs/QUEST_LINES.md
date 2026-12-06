@@ -1,5 +1,29 @@
 # QUEST LINES (one file per lane, written only by QUEST LINES; newest block on top)
 
+QUEST LINES TWO (quest-lines-two-01gkdyus; VAMILY rules 555, 556, 525, 526, 531(f), 51, 228(c), 537(c), 552, 553, R14 8/3, 495, 512):
+12/6 LATEST -- BUILD 12/6zzt - THE SAUSAGE MAKER, YOUR FIRST MAIN QUEST (392c5a25a), BUILT, NOT YET SEEN. Cooked page first (rule 556):
+records/BOHEMIA_QUEST_LINES_TWO_THE_SAUSAGE_MAKER_COOKED_12_6_26.md (ea1e181cd, R14 check 16936c18e). VOTE questlines2-the-sausage-maker-
+cooked-12-6 (the page) and questlines2-the-sausage-maker-main-quest-12-6 (the build). THE CUT MAN (531(f)) cooked, not built: record
+records/BOHEMIA_QUEST_LINES_TWO_THE_CUT_MAN_COOKED_12_6_26.md (3f7ed97f5, its data in a json block), VOTE questlines2-the-cut-man-cooked-12-6.
+(1) A MAIN QUEST IS TRACKED (engine/bohemia_quest_lines.js): main lines run one at a time in the file's order; every beat a STEP line,
+    every choice that moves a STORY sentence, the line's opening first, a missed deadline its own; quiet_end; tracker(); validate()
+    refuses a main quest without them. Map side tracker() with face files; the ring on the main quest's town is a tap that walks there
+    (bohemia_job_kinds.js). PHONE (bohemia_phone.js __THE_MAIN_QUEST_SLOT__, rule 228(c)'s slot): MAIN + title + next step (scrolls when
+    long), a tap opens the MAIN QUEST page (NEXT with faces, PEOPLE, SO FAR). The slot paints before the job column's early way out.
+(2) records/target/BOHEMIA_QUEST_LINES.json holds only the cooked SAUSAGE MAKER (16 beats, 5 endings: partner, read_in_the_row, buried,
+    hush, he_ran). TWELVE HANDS and the thin Wendell are in git (555(b)). RULING R14 (8/3, LOCKED, main quests cannot be refused) holds:
+    every no turns the story; THE QUEST LINES Q3b walks every choice (46 states) and none ends on a no.
+(3) Gate THE QUEST LINES 19/0 (rewritten; Q7 on the demo upright: slot, a real tap on it, the page with Wendell's face, the stew row's card,
+    a real tap grows the story and moves the step, opened again on the same phone). NOTHING TAPPABLE UNDER THE PHONE 22/0. Red before
+    and not this lane's: THE PHONE (the fight's RELOAD size, tabs), TAP A QUEST ON THE PHONE (the marker, the going mark).
+NEXT, IN ORDER: (1) THE CUT MAN into the live file as the second main line (its json block in its record validates today); give PERKS
+SEVEN the outcome to read (only_the_trade: he refuses anybody but a man with a perk); hold it in THE QUEST LINES gate (roads, R14, plain
+talk); (2) the SAUSAGE MAKER's 'the world is different' past the posts: ECONOMY's stew pot after Wendell is gone, the bus yard's posts;
+(3) the main quest page's ending card on the phone when a line ends (a face says it, rule 9/20); (4) TWELVE HANDS cooked as a main quest
+if he wants it back. ROUTED from build one: the DIRECT tab's 388 KB bench; the day loop's dormant DQ machinery (PLUMBER 9).
+[bb Battle Brothers keeps one ambition at a time in one plain line; ours keeps one main quest on the phone's top slot.]
+[analog horror: the notebook is neat. The handwriting never changes, from the first row to the thirty-first.]
+
 QUEST LINES TWO (quest-lines-two-01gkdyus; VAMILY rules 537, 555, 556, 525, 526, 531(f), 552, 553, 495, 512): 12/6 LATEST -- BUILD
 12/6zzf - THE POP-UP QUESTS GO (4ef824b67), BUILT, NOT YET SEEN. Research record 5cc05be0f (rule 556, written before the build).
 Record: records/BOHEMIA_QUEST_LINES_TWO_THE_POPUP_QUESTS_GO_12_6_26.md. VOTE questlines2-the-popup-quests-go-12-6.
