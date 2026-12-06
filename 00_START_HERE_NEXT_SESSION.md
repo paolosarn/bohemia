@@ -1,3 +1,11 @@
+QUEST LINES ONE (quest-lines-one-01gkdyuw): 12/6 LATEST -- BUILD 12/6k - THE SAUSAGE MAKER (e64ece282), BUILT, NOT YET SEEN (rules 525, 526
+LOCKED, 388, 469, 522(d), 355, 455, 495, 512). Its block is handoffs/QUEST_LINES.md. The first hand-made quest line and the machine every line runs on
+(records/target/BOHEMIA_QUEST_LINES.json, engine/bohemia_quest_lines.js, slices/bohemia_quest_lines_map.js): from day 2 Wendell on the Mob's stew row
+pays 13 a body for the dead the crew carries home (a won fight now carries them for a buyer even with no grinder), then more, fresher, then 'young
+ones from out of town' at triple; partner (the Church turns), the Mob, or Ines's missing son, the green jacket and the notebook of names and weights;
+seven endings. No new Spanglish (rule 355 over the brief). Gates THE QUEST LINES 16/0 (new), TWO FIGHTS AND TEN TOWNS 14/0, DEMO BUILD 25/0, DEMO
+IS CURRENT 16/0, VOTE TAB 66/0. VOTE questlines1-the-sausage-maker-12-6. records/BOHEMIA_QUEST_LINES_ONE_THE_SAUSAGE_MAKER_12_6_26.md
+
 FACTIONS TWO (factions-two-01gkdyusr): 12/6 LATEST -- BUILD 12/6h - THE LEADERS TALK TO EACH OTHER (91638d0a2), BUILT, NOT YET SEEN (rule 527, with
 526, 499(h), 495, 512). Its block is handoffs/FACTIONS.md. Every town's leader has a face and a name (the board's keeper: 'HORACE QUINTERO, THE
 HOST'); about once a day two leaders trade, send an envoy, marry a child into the other house (a hostage), feast while a third town goes short,
