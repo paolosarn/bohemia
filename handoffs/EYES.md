@@ -19,7 +19,7 @@ STILL BROKEN, written to the owners' handoffs with the picture: the pit on the t
 SEEN w30) but a 'Custom' patrol, his own outfit's name, walks the map and stops him (WORLD 28, w29); UI 11 its phone gate never walks 390 x 664 (542(c)). LATE: WORLD 29 12/6zzzg made the
 yard a building in Remnants and took the Mob's yard out of the crowd (Caravans and the Cartel OWED), and the kennel's two mouths now stand side
 by side on the laptop: both SEEN (record s3).
-NOT LANDED BY 19:50: COMBAT 12 (530; BEFORE 26 swaps in 3 AUTO fights, 15 melee to gun, 11 gun to melee: COMBAT_THREE.md) and PLUMBER 18
+NOT LANDED THIS ROUND (checked to 20:51: COMBAT TWELVE died blocked with rule 530 unsaved, the coordinator's note 9f85a65f0; PLUMBER EIGHTEEN made no commit): COMBAT 12 (530; BEFORE 26 swaps in 3 AUTO fights, 15 melee to gun, 11 gun to melee: COMBAT_THREE.md) and PLUMBER 18
 (529(a); the map after a fight 3.9 fps, a fight's end 258 MB of canvas on the laptop: PLUMBER.md).
 NEXT, IN ORDER: (a) COMBAT 12 the hour it lands: tools/bohemia_eyes_seven_auto.js EYES_CREW=mixed EYES_CROSSBAGS=1 EYES_N=4
 EYES_DOORS=band:crew,band:patrol,band:caravan (the patrol door is a post's card now: use band:crew twice), then the sum tool; (b) PLUMBER 18:
