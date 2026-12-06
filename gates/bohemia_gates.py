@@ -10798,6 +10798,11 @@ GATES = [
      "R asks once, R again ends the round (K4); Enter ends the turn (K5). On a phone upright: END TURN, WAIT and END ROUND on the phone, "
      "each on top where drawn (P1); a finger on END ROUND asks once, again ends the round (P2); WAIT (P3) and END TURN (P4) by a finger. "
      "Planted: Tab unbound, the round never asked, the phone without END ROUND: K2, K4, P1, P2 red. About 5 min", True),
+    ('A MAN\'S NERVE OVER HIM', ['node', 'gates/a_mans_nerve_over_him_gate.js'],
+     "FIGHT SCREEN 8 gate, 12/6 (FIGHT SCREEN 6's and 7's NEXT; the routine of 12/1: 'who is who, who is hurt, whose turn'). The fight page: "
+     "two of his and two of theirs at each of CONFIDENT, WAVERING, BREAKING, FLEEING, the rest STEADY: every man drawn with his bars wears "
+     "his own state's mark right of them, a STEADY man none, upright and on a laptop (N1); 40 s on AUTO, every man every frame (N2). "
+     "Planted: the mark never drawn, N1 red. About 2 min", True),
     ('THE COMPANY\'S ROUNDS ON THE BAR', ['node', 'gates/the_company_rounds_on_the_bar_gate.js'],
      "FIGHT SCREEN 8 gate, 12/6, VAMILY rule 521(d), ask row 931 (Paolo 12/6: 'Each bullet that I buy matches that I shoot... with a gun's "
      "rapid shoot, each round of shooting is one ammo'). The fight page with the company at 14 (upright) and 30 (laptop), four gunmen with a "

@@ -149,7 +149,19 @@ job only when nothing else says (a beast's attack). MEASURED (tools/bohemia_figh
 every gun slung at the deal): RAUL (box SMG slung), DESI (lever rifle), CHUY (pump shotgun), YOU (pistol): all four BRAWNY; with the old
 picture (STRIKE_PLANT) dagger_mastery, crossbow_mastery, crossbow_mastery, dagger_mastery. Gate THE COMPANY'S ROUNDS ON THE BAR B7 (10/0 with it).
 
+## 6. A MAN'S NERVE OVER HIM (BUILD 12/6zj; FIGHT SCREEN 6's and 7's NEXT (1); the routine of 12/1)
+MEASURED BEFORE (BUILD 12/6zd): a man's morale showed as one word popped when it changed ('wavering', pop) and a fleeing man drawn at 0.7;
+a man three rounds into wavering looked like any other. BATTLE BROTHERS keeps each man's morale state on him in the fight, his and theirs
+(its status icon at his bars; recalled, to be checked against the Legends copy's overlay files): a wavering man of theirs is the one to push,
+a breaking man of his the one to pull back. BUILT (slices/BOHEMIA_FIGHT.html NERVE_MARK, in the bars' own block beside the champion's skull,
+the cover shield, the locked car door and the tent): while he is not STEADY a mark right of his bars, after the others: CONFIDENT a filled
+arrow up (green), WAVERING one arrow down (amber), BREAKING two (orange), FLEEING a white flag on a red rim; cells, never a word (46f).
+MEASURED AFTER (tools/bohemia_fight_screen_the_nerve.js): staged, every man drawn with his bars wore his own state's mark, a STEADY man none,
+upright and on a laptop; on AUTO 40 s: 1,501 frames, 2,072 man-frames off STEADY (Wavering 834, Confident 931, Breaking 257, Fleeing 50),
+every one marked right, none on a STEADY man. Gate A MAN'S NERVE OVER HIM 4/0 (planted: the mark never drawn, red).
+
 ## PROOF
+On 12/6zj: A MAN'S NERVE OVER HIM 4/0.
 On 12/6zd: THE COMPANY'S ROUNDS ON THE BAR 10/0 (B7 new).
 On 12/6zb: THE COMPANY'S ROUNDS ON THE BAR 8/0.
 On 12/6r: THE HIT SHAKES THE GLASS 12/0, THE FIGHT'S KEYS AND THE PHONE'S THREE 12/0.

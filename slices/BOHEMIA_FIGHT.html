@@ -13302,6 +13302,17 @@ const CHAMP_GOLD = '#e0a040', CHAMP_MARK = ['.###.', '#####', '#.#.#', '#####', 
 /* THE CAR DOOR LOCKED (COMBAT 9, wallNums): a man with his car door locked wears it right of his bars until his next turn (Battle Brothers'
    Shieldwall status icon over the man), in the blue of a pressed square; every side, so their locked line reads too */
 const WALL_MARK_INK = '#8fb8e0', WALL_MARK = ['#####', '#..##', '#..##', '#####', '#####', '#####'];
+/* A MAN'S NERVE OVER HIM (FIGHT SCREEN 8, FIGHT SCREEN 6's and 7's NEXT (1); the routine of 12/1: 'who is who, who is hurt, whose turn').
+   MEASURED: a man's morale showed only as a word popped once when it changed ('wavering') and a fleeing man drawn faint; a man who has
+   been wavering for three rounds looked like any other. Battle Brothers keeps every man's morale state on him in the fight (its status
+   icon at his bars, the state's own picture; recalled, to be checked against the Legends copy's overlay), his and theirs, because a
+   wavering man of theirs is the one to push and a breaking man of his is the one to pull back. Ours: a mark right of his bars, after the
+   others, while he is not Steady: CONFIDENT a filled arrow up (green), WAVERING one arrow down (amber), BREAKING two (orange), FLEEING a
+   white flag (red rim). Cells, never a word on the ground (46f); the state's numbers are the rules' (morale.states). Colours drafts */
+const NERVE_MARK = { Confident: { ink: '#a8d08a', rows: ['..#..', '.###.', '#####', '..#..', '..#..'] },
+  Wavering: { ink: '#e0c06a', rows: ['#####', '.###.', '..#..'] },
+  Breaking: { ink: '#ee8a3a', rows: ['#####', '.###.', '..#..', '#####', '.###.', '..#..'] },
+  Fleeing: { ink: '#f2ead8', rim: '#c8402e', rows: ['#....', '####.', '#####', '###..', '#....', '#....'] } };
 function coverOn(v) {
   const u = FIGHT.current(); if (!u || v.side === 'you' || !crewControlled(u) || !FIGHT.isRanged(u.weapon) || !FIGHT.onField(v) || FIGHT.S.deploy) return null;
   const key = u.id + ':' + u.x + ',' + u.y + ':' + v.id + ':' + v.x + ',' + v.y + ':' + FIGHT.S.round + ':' + FIGHT.S.idx + ':' + (u.weapon && u.weapon.id);
@@ -13569,6 +13580,12 @@ function drawMan(v, tw, th) {
       TENT_MARK.forEach(function (row, j) { for (let i = 0; i < row.length; i++) if (row[i] === '#') { mkCell(c0 + i * k, r0 + j * k + k, k, k, MK.ink); } });
       TENT_MARK.forEach(function (row, j) { for (let i = 0; i < row.length; i++) if (row[i] === '#') { mkCell(c0 + i * k, r0 + j * k, k, k, CAMP_MARK); } });
       mkOff(); v._camp = { x: (c0 + k) * MKU / DPR, y: r0 * MKU / DPR, at: now }; }
+    const nm = NERVE_MARK[v.morale];   /* A MAN'S NERVE OVER HIM (FIGHT SCREEN 8): after the marks already right of his bars */
+    if (nm) { mkOn(); const k = Math.max(1, Math.round(h / 46)), c0 = mc(bx + bw + 4) + (!you && v.champion ? 12 * k : 0) + (cc ? 7 * k : 0) + (v.walled ? 7 * k : 0) + (v.staff ? 7 * k : 0), r0 = mc(by - 1);
+      nm.rows.forEach(function (row, j) { for (let i = 0; i < row.length; i++) if (row[i] === '#') { mkCell(c0 + i * k, r0 + j * k + k, k, k, MK.ink); } });
+      if (nm.rim) nm.rows.forEach(function (row, j) { for (let i = 0; i < row.length; i++) if (row[i] === '#') { mkCell(c0 + i * k - k, r0 + j * k, k, k, nm.rim); } });   /* the flag's pole and cloth on a red rim */
+      nm.rows.forEach(function (row, j) { for (let i = 0; i < row.length; i++) if (row[i] === '#') { mkCell(c0 + i * k, r0 + j * k, k, k, nm.ink); } });
+      mkOff(); v._nerve = { state: v.morale, x: (c0 + k) * MKU / DPR, y: r0 * MKU / DPR, at: now }; }
     cx.fillStyle = '#9aa6b0'; cx.fillRect(bx, by, bw * Math.max(0, (v.armB + v.armH) / Math.max(1, v.armBMax + v.armHMax)), BAR_PT);
     const hs = healShown(v, now);   /* BESTIARY 5: a heal fills its bar on the beat, the part that came back lit green */
     cx.fillStyle = you ? '#8fae6a' : '#c4553f'; cx.fillRect(bx, by + BAR_PT + 1, bw * Math.max(0, (hs ? hs.hp : v.hp) / v.hpMax), BAR_PT);
