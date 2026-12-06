@@ -998,3 +998,4 @@ Status: SHIPPED (on main and live), RUNNING (a lane is on it now), QUEUED (on a 
 | 969 | 'the pool arena is overlapping on top of a car... when I'm in the arena, that's what Battle Brothers did with its arena, there were people on the outskirts watching' (his screenshot of the pit) | 548 | ARENA | SENT 12/6 |
 | 970 | 'I told you to make the stats and the perks one screen and then the inventory another screen. So 2 screens... They're separate and they're still combined right now' (second time, after 508) | 549 | UI | SENT 12/6 |
 | 971 | 'why am I able to buy dogs from stalls? That's not correct. You can only buy them when you see kennels' (his screenshot) | 550 | ECONOMY | SENT 12/6 |
+| 972 | 'my guy with the claymore... doesn't even in auto combat try to line himself up to hit more than one person at the same time... it should always try to line up 2 people lined up or 3 people surrounding him' | 551 | COMBAT | QUEUED for COMBAT THIRTEEN |
