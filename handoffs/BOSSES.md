@@ -1,6 +1,38 @@
 # BOSSES (written only by the BOSSES lane)
 
-## BOSSES FOUR, 12/6/26 LATEST: THE COLD, THE 23RD: THE LAST COMPRESSOR (BUILD 12/6zs, 402e4de3a), AFTER THE BOSSES ARE IN THE WEB (BUILD 12/6zh)
+## BOSSES FIVE, 12/6/26 LATEST: NOTHING DRAGS HIM, AND THE FIGHT WAITS FOR HIM (BUILD 12/6zzza, 2f74b2e67): VAMILY RULE 560, AND THE CLIMB'S RIGGERS
+Record (rule 556, committed before the build): records/BOHEMIA_BOSSES_FIVE_NOTHING_DRAGS_HIM_THE_FIGHT_WAITS_12_6_26.md. Gate NOTHING DRAGS HIM
+21/0 (new, registered, about 9 min, run alone: gates/nothing_drags_him_gate.js). VOTE bosses5-nothing-drags-him-12-6. Deployed (pages SUCCESS 63890b676).
+- WHAT DRAGGED HIM (measured): the party never moved by itself; a chain of cards did: TIA CARMEN on a timer (60 s after load, anywhere,
+  standing still), her YES's only button GO (walk to the flyer), the flyer's GO TO HIS PLACE (walk to THE POT's door). NOW
+  (slices/bohemia_bosses.js __NOTHING_DRAGS_HIM__): walkTo is deleted, no card here walks the party. She asks only while HIS OWN WALK is
+  under way in the fog's sight of her flyer (walkingNear), after LAST.askFrom (the first minute) and LAST.hushTo (the minute after a
+  fall); her YES ends in GOT IT; the flyer's card is ONE button, GOT IT. Why a boss card stays quiet: BohemiaBosses.last().mute.
+- WHY THE FIGHT NEVER CAME BACK (reproduced): RUN's get-away hold (BOHEMIA_CITY_WORLD.html meetBackHolds) kept 'boss:<name>' 1e9 steps
+  after a RETREAT or FALL BACK and asks only if window.__WALK_ARRIVING is set; the map's door tick runs a frame after the walk, so never.
+  NOW the encounter says what it is: his door (bohemia_his_map.js doorMsg, the one builder; BohemiaHisMap.doorMsg(n) for gates) and a
+  machine at its post carry waits: true, and the hold reads it as aimed (one line in the owner, no patch marker). Every door arrival:
+  BohemiaHisMap.last().door {n, ok, day}. A NEW KIND OF STILL ENEMY (a lair, a place's guards) SHOULD SEND waits: true TOO.
+- THE CLIMB (BOSSES FOUR's NEXT as the coordinator named it): his riggers tailed him forever after a retreat and never fought (rule 413).
+  NOW crewSpent(): the escaped crew goes up the hoist (party.down, party.ran); after back_days a NEW crew comes down under its own word
+  'riggers:THE CLIMB:<crew>' (party.crew). THE SURVEYOR: his hole is fog only; his door passes the same fix (E1).
+- MY GATES MOVED WITH IT: tools/bohemia_bosses_walk_past.js walkPast(fr, page, n) walks him past her the stranger's way (a block in her
+  sight, never within one of the sign; on the only road, toward it and two short); every 'thing' card is pressed at 0. Used by THE FIRST
+  BOSS (18/0), BOSSES ACT ONE (109/0, all six), THE TAP, THE FILTER, THE NEXT THREE (one button for a quiet row) and the whole-ladder walk.
+  NOT RE-RUN THIS ROUND (each long): THE TAP, THE FILTER, THE NEXT THREE, EVERY BOSS HOLDS ITS FRAMES, the whole ladder: first thing next.
+- OTHERS: VOTE TAB 66/0; THE WEIGHT 9/0; the patch census equal to main. RED ON MAIN, NOT THIS LANE'S: THE PATCH LAYERS ONLY GO DOWN R1/R2
+  (the same on clean main); GATE REGISTRY (50 orphans, the same on clean main); BUILD SIZE (the alpha and demo sizes, the same on main).
+- FOR FIGHT SCREEN: a real tap on RETREAT at a boss's lineup did not take in four runs on the demo upright (the button's own handler did;
+  the boss entrance layer is pointer-events none, not it); a_retreat_gets_him_away's own walk falls back the same way.
+- NEXT: (1) re-run the long boss gates above, one at a time; (2) THE DRAIN (24), BOSSES FOUR's real NEXT: the ladder's next, Battle
+  Brothers first, the same list as THE COLD, his tie in leaders.json the same build (about 500 B left under 42,000); (3) the boss
+  remembers you ran: a 'came back' line on his card the second time (fight_reasons.json is FIGHT SCREEN's: ask); (4) a COLD ROOM that
+  slows the stash's meat while it stands.
+
+[bb Battle Brothers never moves your company for you; a camp you ran from is there tomorrow with the men who lived, and sends out new ones]
+[analog horror: the flyer is still stapled to the pole on day 20, and the smoke from his kitchen never stopped]
+
+## BOSSES FOUR, 12/6/26: THE COLD, THE 23RD: THE LAST COMPRESSOR (BUILD 12/6zs, 402e4de3a), AFTER THE BOSSES ARE IN THE WEB (BUILD 12/6zh)
 Record: records/BOHEMIA_BOSSES_THE_COLD_12_6_26.md. Gate THE COLD 18/0 (new, registered, about 8 min, run alone). VOTE bosses4-the-cold-12-6.
 - HIM: found by a tag on a frosted padlock after THE VAT (boss_map.json row 23), THE ICE HOUSE on a storage block, 'Stay cold.', a
   man-at-arms with THE ICE PICK (armory.json named_ice_pick, between BB's Pickaxe and Military Pick), caravan guards and mercenaries.

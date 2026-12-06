@@ -65,7 +65,14 @@ BohemiaLeadersLive.bossFell(id). VOTE factions2-the-leaders-talk-12-6. records/B
 [bb Battle Brothers' houses have generated leaders who feud and war and its towns carry situations; its leaders never meet on screen: ours do, two at a time]
 [analog horror: the feast is the famine's other side; the bride is a hostage; the work gang never comes home]
 
-BOSSES FOUR (bosses-four-01gkdyuv): 12/6 LATEST -- BUILD 12/6zs THE COLD: THE LAST COMPRESSOR (402e4de3a), after BUILD 12/6zh THE BOSSES
+BOSSES FIVE: 12/6 LATEST -- BUILD 12/6zzza NOTHING DRAGS YOU, THE FIGHT WAITS (2f74b2e67, deployed), BUILT, NOT YET SEEN. Its block is
+handoffs/BOSSES.md. Rule 560: no card walks the party any more (the cook asks only on his own walk past her flyer, after the first minute;
+her YES and the flyer's card end in GOT IT); every boss's door asks again on any later day after a RETREAT or FALL BACK (RUN's get-away
+hold read waits: true on a door and a machine's post); THE CLIMB's escaped rigger crew goes up the hoist and a new one comes down the next
+day. Gate NOTHING DRAGS HIM 21/0 (new); BOSSES ACT ONE 109/0, THE FIRST BOSS 18/0. VOTE bosses5-nothing-drags-him-12-6.
+records/BOHEMIA_BOSSES_FIVE_NOTHING_DRAGS_HIM_THE_FIGHT_WAITS_12_6_26.md
+
+BOSSES FOUR (bosses-four-01gkdyuv): 12/6 -- BUILD 12/6zs THE COLD: THE LAST COMPRESSOR (402e4de3a), after BUILD 12/6zh THE BOSSES
 ARE IN THE WEB (0dbc9364c), BOTH BUILT, NOT YET SEEN. Its block is handoffs/BOSSES.md. THE COLD (23): his ice house, his reefers, CHILL (2
 batteries: every meat cut in the stash keeps 48 hours more), THE COLD ROOM at your place, his tie in the web. Every boss (23) is a tie in
 leaders.json bosses.ties (patron, customers, debtors; his fall leaves Battle Brothers' cards, a war over the leftovers, swings for ECONOMY
