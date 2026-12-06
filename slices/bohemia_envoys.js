@@ -130,6 +130,10 @@
     RE.card({ look: 'faction_' + A.toLowerCase(), name: o.A + ' ' + o.kind.toUpperCase(), from: say(W('from'), o), text: text, head: say(W('head'), o), opts: opts });
     return true;
   }
+  /* rule 533(a): where a finger is on a drawn party of the web, how far from its middle */
+  function hitAt(sx, sy) { var best = null; EN.hits.forEach(function (h) { var b = h.box; if (sx < b.x || sx > b.x + b.w || sy < b.y || sy > b.y + b.h) return;
+      var d = Math.hypot(sx - (b.x + b.w / 2), sy - (b.y + b.h / 2)); if (!best || d < best.d) best = { d: d }; });
+    return best ? { d: best.d, go: function () { return tap(sx, sy); } } : null; }
   function status() { var L = list(); return { ready: !!EN.data, on: L.length, drew: EN.drew, sel: EN.sel, chase: EN.chase, last: EN.last || null, log: EN.log.slice(), kinds: L.map(function (e) { return e.kind; }) }; }
-  EN.list = list; EN.draw = draw; EN.tap = tap; EN.step = step; EN.meet = function (id) { var e = list().filter(function (q) { return q.id === id; })[0]; return e ? meetNow(e) : false; }; EN.status = status; EN.plate = plate;
+  EN.hitAt = hitAt; EN.list = list; EN.draw = draw; EN.tap = tap; EN.step = step; EN.meet = function (id) { var e = list().filter(function (q) { return q.id === id; })[0]; return e ? meetNow(e) : false; }; EN.status = status; EN.plate = plate;
 })(typeof window !== 'undefined' ? window : this);

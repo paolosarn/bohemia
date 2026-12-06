@@ -22956,6 +22956,11 @@ function mapTapWhat(sx, sy){
      were asked before anything), and a tap on MOB set out 16 blocks south for 3 h 16. A town's name and building are asked FIRST
      now; a job's label answers only where no town's is under the finger */
   var r0 = null; try{ r0 = mapTapWhich(sx, sy); }catch(_e){}
+  /* WORLD 27 (rule 533(a), EYES SIX's raft): A TAP OPENS WHAT HE TAPPED. A town's NAME is the town; but its building's picture is wide,
+     and a small thing drawn beside it (the raft at its landing, a gang's post at its gate, a kill by its road, a leader's people at
+     its door) took the tap into the town. Under the building's art the nearest drawn thing wins: the one whose drawn box holds the
+     finger and whose middle is nearer the finger than the building's middle (mapTapNearer) */
+  if(r0 && r0.what === 'town' && r0.via === 'bld'){ var __near = null; try{ __near = mapTapNearer(sx, sy, r0.t); }catch(_e){} if(__near){ try{ window.__MAP_TAP = { sx: Math.round(sx), sy: Math.round(sy), what: __near.what, name: r0.name, nearer: true }; }catch(_e){} return __near.go(); } }
   if(r0 && r0.what === 'town'){ try{ window.__MAP_TAP = { sx: Math.round(sx), sy: Math.round(sy), what: 'town', name: r0.name, towns: MAP_TOWN_HIT.length, parties: MAP_PARTY_HIT.length, first: true }; }catch(_e){} return townTap(r0.t); }
   try{ if(window.BohemiaRainRaft && BohemiaRainRaft.tap(sx, sy)) return true; }catch(_e){}   /* the raft and the lake boat (slices/bohemia_rain_raft.js) */
   try{ if(window.BohemiaGangPosts && BohemiaGangPosts.tap(sx, sy)) return true; }catch(_e){}   /* WORLD 27 (rule 520(b)): a post read, then walked to */
@@ -22970,14 +22975,18 @@ function mapTapWhat(sx, sy){
 }
 function mapTapWhich(sx, sy){
   var i, t;
-  for(i = MAP_TOWN_HIT.length - 1; i >= 0; i--){ t = MAP_TOWN_HIT[i]; if(mapIn(t.plate, sx, sy, 4)) return { what: 'town', t: t, name: t.name }; }
+  for(i = MAP_TOWN_HIT.length - 1; i >= 0; i--){ t = MAP_TOWN_HIT[i]; if(mapIn(t.plate, sx, sy, 4)) return { what: 'town', t: t, name: t.name, via: 'plate' }; }
   /* __A_TAP_ON_A_TOWN_GOES_TO_THE_TOWN__ (RUN 10/24, EYES [the plate on the town], rule 150): MEASURED, a roaming party's plate
      and body box stood over MOB's building and took the tap, so a tap on the town did nothing; the town's building now answers
      before any party (a party in front of a town is still tapped off the building) */
   var cell0 = null; try{ cell0 = CBcellAt(sx, sy); }catch(_e){}
+  /* WORLD 27 (rule 533(a)): of the places whose picture is under the finger, the one whose drawn middle is NEAREST the finger, never
+     the last one drawn (MEASURED in his words: the Mob Museum took taps meant for the Animal Shelter beside it) */
+  var __bt = null, __bd = 1e9;
   for(i = MAP_TOWN_HIT.length - 1; i >= 0; i--){ t = MAP_TOWN_HIT[i]; if(!mapIn(t.bld, sx, sy, 2)) continue;
     if(cell0 && Math.max(Math.abs(cell0[0] - t.x), Math.abs(cell0[1] - t.y)) > 2) continue;
-    return { what: 'town', t: t, name: t.name }; }
+    var __d = Math.hypot(sx - (t.bld.x + t.bld.w / 2), sy - (t.bld.y + t.bld.h / 2)); if(__d < __bd){ __bd = __d; __bt = t; } }
+  if(__bt) return { what: 'town', t: __bt, name: __bt.name, via: 'bld' };
   if(HUNT && ((HUNT.box && mapIn(HUNT.box, sx, sy, 6)) || (HUNT.plateBox && mapIn(HUNT.plateBox, sx, sy, 4)))) return { what: 'party', h: { id: HUNT.id, hunt: true }, name: HUNT.name };
   for(i = MAP_PARTY_HIT.length - 1; i >= 0; i--){ var h = MAP_PARTY_HIT[i]; if(mapIn(h.box, sx, sy, 4) || mapIn(h.plateBox, sx, sy, 4)) return { what: 'party', h: h, name: h.id }; }
   /* the building's picture is wider than its blocks: it takes the tap only when the block under the finger is within two
@@ -22988,6 +22997,16 @@ function mapTapWhich(sx, sy){
     if(cell && Math.max(Math.abs(cell[0] - t.x), Math.abs(cell[1] - t.y)) > 2) continue;
     return { what: 'town', t: t, name: t.name }; }
   return null;
+}
+/* the drawn things beside a town that answer a finger (each module's hitAt: { d: the finger to its drawn middle, go }), nearer than the
+   town building's own middle; null when none is (WORLD 27, rule 533(a)) */
+function mapTapNearer(sx, sy, t){
+  var b = t && t.bld; if(!b) return null;
+  var dTown = Math.hypot(sx - (b.x + b.w / 2), sy - (b.y + b.h / 2)), best = null;
+  [['raft', window.BohemiaRainRaft], ['post', window.BohemiaGangPosts], ['envoy', window.BohemiaEnvoys], ['kill', window.BohemiaCarcass]].forEach(function(m){
+    var h = null; try{ h = m[1] && m[1].hitAt ? m[1].hitAt(sx, sy) : null; }catch(_e){ h = null; }
+    if(h && h.d < dTown && (!best || h.d < best.d)) best = { what: m[0], d: h.d, go: h.go }; });
+  return best;
 }
 function townTap(t){
   PARTY_SEL = null;

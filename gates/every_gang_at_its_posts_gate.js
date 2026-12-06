@@ -174,6 +174,33 @@ const sleep = (ms) => new Promise(r => setTimeout(r, ms));
     ok('G9 THE PATROL: chasing the ' + p9.who + ' patrol at Neutral it talks ' + JSON.stringify(p9.btns) + ' and hands no fight (' + p9.handed.length + '); at war it is the fight ' + JSON.stringify(p9w.handed) + ', its plate "' + p9w.plate + '"',
        p9.card && p9.btns[0] === D.words.opt_passing && p9.btns.some(t => t.indexOf(D.words.opt_attack) === 0) && p9.handed.length === 0 && p9.last && p9.last.kind === 'patrol' &&
        !p9w.card && p9w.handed.length === 1 && /^party:/.test(p9w.handed[0].why) && p9w.plate === D.words.patrol_plate_draw);
+    /* G11 (rule 533(a)): a finger on the gate guards beside a town reads them; a finger on the town's name opens the town */
+    const g11 = await fr.evaluate(async () => { var sl = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
+      try { BohemiaRoadEvents.close(false); } catch (e) {} try { travelStop(); } catch (e) {} localStorage.setItem('bohemia.relations.v1', JSON.stringify({ bars: {}, seen: {} }));
+      var L = BohemiaGangPosts.all().filter(function (p) { return p.kind === 'gate'; }), out = null;
+      for (var i = 0; i < L.length && !out; i++) { var G = L[i], bs = ctBases()[G.town];
+        for (var q of [[3, 0], [0, 3], [-3, 0], [0, -3], [3, 3]]) { var x = bs.x + q[0], y = bs.y + q[1]; if (!cityWalkable(x, y)) continue; city.x = x; city.y = y; break; }
+        setZoomAt(2.4); try { camHold(); } catch (e) {} render(); await sl(400); render();
+        var h = BohemiaGangPosts.hits.filter(function (k) { return k.id === G.id; })[0], t = MAP_TOWN_HIT.filter(function (k) { return k.name === G.town; })[0];
+        if (!h || !t || !t.bld) continue; var cx = h.box.x + h.box.w / 2, cy = h.box.y + h.box.h / 2; if (!mapIn(t.bld, cx, cy, 2)) continue;
+        BohemiaGangPosts.sel = null; window.__MAP_TAP = null; mapTapWhat(cx, cy); var a = { sel: BohemiaGangPosts.sel, tap: window.__MAP_TAP && window.__MAP_TAP.what };
+        BohemiaGangPosts.sel = null; try { travelStop(); } catch (e) {} window.__MAP_TAP = null;
+        var px = t.plate ? t.plate.x + t.plate.w / 2 : null, py = t.plate ? t.plate.y + t.plate.h / 2 : null; if (px != null) mapTapWhat(px, py);
+        out = { gate: G.id, under: true, a: a, b: window.__MAP_TAP && { what: window.__MAP_TAP.what, name: window.__MAP_TAP.name } }; try { travelStop(); } catch (e) {} }
+      return out; });
+    ok('G11 A TAP OPENS WHAT HE TAPPED (rule 533(a)): the gate guards drawn over a town\'s building take a finger on them (' + JSON.stringify(g11 && g11.a) + '); the town\'s name still opens the town (' + JSON.stringify(g11 && g11.b) + ')',
+       !!g11 && g11.a.sel === g11.gate && g11.a.tap === 'post' && g11.b && g11.b.what === 'town');
+    /* G12 (rule 533(a)): two places whose pictures overlap (laid on a town's own block: the map's hit list, the town's cell): a finger on
+       the first one's middle opens it, never the one drawn after it (the loop used to return the last one drawn) */
+    const g12 = await fr.evaluate(() => { var bs = ctBases(), n = Object.keys(bs)[0], b = bs[n]; render();
+      var q = iso(b.x, b.y, window.__MAP_OXY.ox, window.__MAP_OXY.oy), keep = MAP_TOWN_HIT.slice();
+      var A = { name: 'PLACE A', x: b.x, y: b.y, plate: null, bld: { x: q.sx - 30, y: q.sy - 30, w: 60, h: 60 } }, B = { name: 'PLACE B', x: b.x, y: b.y, plate: null, bld: { x: q.sx - 5, y: q.sy - 30, w: 60, h: 60 } };
+      MAP_TOWN_HIT.length = 0; MAP_TOWN_HIT.push(A, B);
+      var ra = mapTapWhich(q.sx + 4, q.sy), rb = mapTapWhich(q.sx + 21, q.sy), rm = mapTapWhich(q.sx + 12, q.sy);   /* both under the finger at +4 and +21 (the overlap is -5 to +30): the nearer middle each time */
+      MAP_TOWN_HIT.length = 0; keep.forEach(function (t) { MAP_TOWN_HIT.push(t); });
+      return { a: ra && ra.name, b: rb && rb.name, mid: rm && rm.name }; });
+    ok('G12 THE NEAREST PLACE WINS (rule 533(a)): two overlapping places, the finger in the overlap: nearer the first one\'s middle opens ' + g12.a + ' (it used to open the one drawn last), nearer the second\'s ' + g12.b + ', just past halfway ' + g12.mid,
+       g12.a === 'PLACE A' && g12.b === 'PLACE B' && g12.mid === 'PLACE A');
     const p1 = await WALK({ P, a: scene.a, b: scene.b, bar: 5, off: true });
     ok('P1 PLANTED: the posts off, the same walk at Hostile goes straight through (stopped ' + p1.stopped + ', at ' + p1.at + ')', !p1.stopped && p1.at[0] === scene.b[0] && p1.at[1] === scene.b[1]);
   } catch (e) { ok('the page ran [' + String(e && e.message || e).slice(0, 300) + ']', false); }

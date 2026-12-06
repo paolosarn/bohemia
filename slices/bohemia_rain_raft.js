@@ -446,6 +446,11 @@
       return true; }
     return false;
   }
+  /* WORLD 27 (rule 533(a)): where a finger is on a drawn vessel, how far from its middle, and what a tap there does; nothing changes */
+  RR.hitAt = function (sx, sy) { if (RR.ride) return null; var best = null;
+    for (var i = RR.hits.length - 1; i >= 0; i--) { var b = RR.hits[i].box; if (sx < b.x - 6 || sx > b.x + b.w + 6 || sy < b.y - 6 || sy > b.y + b.h + 6) continue;
+      var d = Math.hypot(sx - (b.x + b.w / 2), sy - (b.y + b.h / 2)); if (!best || d < best.d) best = { d: d }; }
+    return best ? { d: best.d, go: function () { return tap(sx, sy); } } : null; };
   RR.tap = tap;
 
   /* ---------------- THE DRAWING (the parties' pass, once a frame) ---------------- */

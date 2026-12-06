@@ -76,10 +76,12 @@ if (process.argv[2] === 'files') done();
     /* S2 a real tap on that raft (its lower right, off his men's feet) */
     const hb = (s1.hits.find(h => h.id === s1.told.id) || {}).box; let s2 = { none: true };
     if (hb) { const cr = await cvRect(); await fr.evaluate(() => { BohemiaRainRaft.offered = null; });
-      for (const [fx, fy] of [[0.85, 0.8], [0.15, 0.8], [0.5, 0.9]]) { await d.tapAt(cr.x + hb.x + hb.w * fx, cr.y + hb.y + hb.h * fy); await sleep(900);
-        s2 = await fr.evaluate(() => ({ offered: BohemiaRainRaft.offered, card: !!document.getElementById('roadcard') })); if (s2.offered) break; } }
-    ok('S2 A REAL TAP on the raft at ' + s1.told.id + ' opens the raftman\'s card there: ' + (s2.offered ? s2.offered.dests.map(x => x.to + ' ' + x.price + ' BAT').join(', ') : 'nothing'),
-       !!(s2.offered && s2.offered.stop === s1.told.id && s2.offered.dests.length >= 1 && s2.card), JSON.stringify(s2).slice(0, 200));
+      /* WORLD 27 (rule 533(a), EYES SIX): the finger on the raft's own MIDDLE, once (before, three corners were tried and any one passed,
+         so the middle, which opened the town, was never asked); and the town must not open */
+      await d.tapAt(cr.x + hb.x + hb.w * 0.5, cr.y + hb.y + hb.h * 0.5); await sleep(900);
+      s2 = await fr.evaluate(() => ({ offered: BohemiaRainRaft.offered, card: !!document.getElementById('roadcard'), tap: window.__MAP_TAP || null, town: !!(window.LOOP && LOOP.frame && LOOP.frame.style.display === 'block') })); }
+    ok('S2 A REAL TAP on the raft\'s middle at ' + s1.told.id + ' opens the raftman\'s card there, not the town (' + (s2.tap && s2.tap.what) + ', town open ' + s2.town + '): ' + (s2.offered ? s2.offered.dests.map(x => x.to + ' ' + x.price + ' BAT').join(', ') : 'nothing'),
+       !!(s2.offered && s2.offered.stop === s1.told.id && s2.offered.dests.length >= 1 && s2.card && !s2.town), JSON.stringify(s2).slice(0, 300));
     await fr.evaluate(() => { try { BohemiaRoadEvents.close(); } catch (e) {} });
     /* P1 planted: the drains off, the way it was */
     const p1 = await fr.evaluate(([at]) => { const RR = BohemiaRainRaft, keep = RR.data.raft.drain_blocks; RR.data.raft.drain_blocks = 0; RR.net = null;

@@ -282,9 +282,13 @@
     if (GP.sel) { GP.sel = null; }
     return false;
   }
+  /* rule 533(a): where a finger is on a drawn post, how far from its middle (the map compares it with a town's building) */
+  function hitAt(sx, sy) { var best = null; GP.hits.forEach(function (h) { var b = h.box; if (sx < b.x || sx > b.x + b.w || sy < b.y || sy > b.y + b.h) return;
+      var d = Math.hypot(sx - (b.x + b.w / 2), sy - (b.y + b.h / 2)); if (!best || d < best.d) best = { d: d }; });
+    return best ? { d: best.d, go: function () { return tap(sx, sy); } } : null; }
   function status() { var L = all(); return { ready: !!(GP.data && GP.rel), posts: L ? L.length : null, checkpoints: L ? L.filter(function (p) { return p.kind === 'checkpoint'; }).length : null,
     stops: GP.stops, waved: GP.waved, last: GP.last || null, met: Object.keys(GP.met).length, drew: GP.drew, log: GP.log.slice(-10) }; }
-  GP.lay = lay; GP.all = all; GP.read = read; GP.step = step; GP.meet = meet; GP.draw = draw; GP.tap = tap; GP.status = status; GP.patrolWord = patrolWord;
+  GP.hitAt = hitAt; GP.lay = lay; GP.all = all; GP.read = read; GP.step = step; GP.meet = meet; GP.draw = draw; GP.tap = tap; GP.status = status; GP.patrolWord = patrolWord;
   GP.bandOf = bandOf; GP.stop = function (id) { var L = all() || []; for (var i = 0; i < L.length; i++) if (L[i].id === id) return cardOf(L[i], 'drive'); return false; };
   if (typeof module !== 'undefined' && module.exports) module.exports = GP;
 })(typeof window !== 'undefined' ? window : this);

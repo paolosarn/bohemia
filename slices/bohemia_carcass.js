@@ -361,8 +361,12 @@
     return false;
   }
 
+  /* rule 533(a): where a finger is on a drawn kill, how far from its middle */
+  function hitAt(sx, sy) { var best = null; HITS.forEach(function (h) { if (sx < h.x || sx > h.x + h.w || sy < h.y || sy > h.y + h.h) return;
+      var d = Math.hypot(sx - (h.x + h.w / 2), sy - (h.y + h.h / 2)); if (!best || d < best.d) best = { d: d }; });
+    return best ? { d: best.d, go: function () { return tap(sx, sy); } } : null; }
   root.BohemiaCarcass = {
-    draw: draw, tap: tap, tick: tick, arrived: arrived, fightHome: fightHome, take: take, spoil: spoil, cutItem: cutItem,
+    draw: draw, tap: tap, hitAt: hitAt, tick: tick, arrived: arrived, fightHome: fightHome, take: take, spoil: spoil, cutItem: cutItem,
     /* CAMP SEVEN (rule 522(e)): the camp's cook */ butcherMins: butcherMins, smoke: smoke, atCamp: atCamp, cook: cook,
     /* WORLD 21 12/4: the kill a job sends him to (the meat's THE KILL, slices/bohemia_gate_stand.js) is this same picture, at the same
        scale and fade, never a second drawing of a beast on its side (rule 495(b)); null far out, where the dead are not drawn */
