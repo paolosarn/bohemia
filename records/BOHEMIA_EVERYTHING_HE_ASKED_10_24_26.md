@@ -936,3 +936,5 @@ Status: SHIPPED (on main and live), RUNNING (a lane is on it now), QUEUED (on a 
 | 909 | The combat is killing me now; I wish auto was better now that the game and fights are more like Battle Brothers; your auto combat sucks | 516(f): measured (spread 1.36 against the old 0.90, no lesson for six kinds incl. the leaders, more of ours down, longer fights) | COMBAT next round (leads); the coordinator measured | SENT 12/6 |
 | 910 | Go (check the stuck fight chat; restart it with the auto fix first) | 516(g): three stuck chats closed, COMBAT ELEVEN (auto first), STAFF SEVEN and ECONOMY NINE opened; the 18 finished chats wait for the weekly reset | the coordinator | ANSWERED 12/6 |
 | 911 | The character customization is bullshit and dog shit, it's terrible | 518 | CHARACTER next round (lead), ANIMATION, PORTRAIT, UI, EYES | SENT 12/6 |
+| 912 | SOS the inventory level up stuff is broken right now, it's insane | 519(c) | UI leads, PERKS, CHARACTER, FIXES | SENT 12/6 |
+| 913 | I bought a dog, I don't know how to equip it; I told you to fix that | 519(a)(b) | UI, CAMP | SENT 12/6 |
