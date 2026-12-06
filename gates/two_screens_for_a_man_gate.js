@@ -11,7 +11,7 @@
      FIGHT a real fight (the board's job, the road, AUTO), its end screen's CHOOSE ... LEVEL-UP (a level he earned in it)
      CREW  the phone's CREW
      KEY   on the laptop, the C key (the man) and the I key (the inventory)
-   at a phone upright (390 x 844), a phone on its side (844 x 390) and a cheap laptop (1366 x 768). On each door both screens, the
+   at a phone upright (390 x 844), HIS GLASS (390 x 664, his iPhone in Safari, EYES 8), a phone on its side (844 x 390) and a cheap laptop (1366 x 768). On each door both screens, the
    switch pressed where his thumb presses it (the phone's crew page, else the screen's own tab):
      T1 THE MAN (screen one): his stats, and no stash piece, no stash tab and no gear slot on the glass
      T2 THE INVENTORY (screen two): his gear slots and the stash, and no stat row, no level-up roll and no perk on the glass
@@ -74,7 +74,7 @@ const READ = (ph) => {
 
 async function boot(o) {
   const out = path.join(TMP, o.tag.replace(/[^a-z0-9]+/gi, '_'));
-  const k = await K.open({ out, page: 'demo', side: !!o.side, laptop: !!o.laptop, cpu: 1, world: o.ls ? null : 'K7QM9X', serve: o.serve || null });
+  const k = await K.open({ out, page: 'demo', side: !!o.side, laptop: !!o.laptop, vp: o.vp || null, cpu: 1, world: o.ls ? null : 'K7QM9X', serve: o.serve || null });
   if (o.ls) await k.ctx.addInitScript({ content: 'try { if (!sessionStorage.getItem("two.seeded")) { const o = ' + JSON.stringify(o.ls) + '; localStorage.clear(); for (const k in o) localStorage.setItem(k, o[k]); sessionStorage.setItem("two.seeded", "1"); } } catch (e) {}' });
   return k;
 }
@@ -184,7 +184,7 @@ async function walkNew(errsAll) {
     const lv = (await k.findText('button,div,.act', '^LEAVE$')); if (lv) await k.tap(lv);
     await k.until(async () => !(await k.city().evaluate(() => LOOP.open)), 20000); await k.wait(3000);
     const jc = await k.where(k.page.mainFrame(), '#bohphone .jc'); if (jc) await k.tap(jc);
-    const t0 = Date.now(); let ff = null;
+    const t0 = Date.now(); let ff = null, ambush = false;
     while (Date.now() - t0 < 200000 && !ff) {
       const st = await k.city().evaluate(() => { const rc = document.getElementById('roadcard'); return { road: rc && rc.offsetParent !== null, meet: !!(window.MEET && MEET.up), town: LOOP.open ? LOOP.open.name : null,
         going: !!(typeof TRAVEL !== 'undefined' && TRAVEL && TRAVEL.i < TRAVEL.path.length) }; }).catch(() => null);
@@ -192,7 +192,11 @@ async function walkNew(errsAll) {
       if (st && st.meet) { const e = await k.findText('button', 'ENGAGE|FIGHT'); if (e) await k.tap(e); await k.wait(3000); }
       const f = await k.fightNow(); if (f && await f.evaluate(() => typeof FIGHT !== 'undefined' && !!FIGHT.S && !!FIGHT.S.board && FIGHT.S.units.length > 0).catch(() => false)) { ff = f; break; }
       if (st && st.town && Date.now() - t0 > 20000) { const l2 = await k.findText('button,div,.act', '^LEAVE$'); if (l2) await k.tap(l2); }
-      if (st && !st.going && !st.meet && Date.now() - t0 > 30000) { const j = await k.where(k.page.mainFrame(), '#bohphone .jc'); if (j) await k.tap(j); }
+      if (st && !st.going && !st.meet && Date.now() - t0 > 30000 && !ambush) { const j = await k.where(k.page.mainFrame(), '#bohphone .jc'); if (j) await k.tap(j); }
+      /* 12/6 (UI TEN, measured): since JOBS NINE's 9b4695248 the seeded town's first job is 'Clear the old TV station' and its road
+         brings no fight (the same walk passed on ef6286d28, before it); the door under test is the END SCREEN's level-up, so when the
+         job brings none in a minute the road does: a toll crew on the road (roadContactFight, the shell's own road contact), a real fight */
+      if (!ambush && st && !st.going && !st.meet && !st.town && Date.now() - t0 > 60000) { ambush = await k.city().evaluate(() => { try { roadContactFight({ id: 'toll_crew', name: 'the toll crew', seq: 1 }); return true; } catch (e) { return false; } }).catch(() => false); }
       await k.wait(1200);
     }
     let res = null, sp = null;
@@ -202,7 +206,7 @@ async function walkNew(errsAll) {
       const T0 = Date.now(); while (Date.now() - T0 < 400000) { const st = await ff.evaluate(() => ({ over: !!FIGHT.S.over, result: FIGHT.S.result })).catch(() => null); if (!st) break; if (st.over) { res = st.result; break; } await k.wait(1500); }
       sp = await k.until(async () => { const s = k.spoils(); return s && await s.evaluate(() => window.BohemiaAftermath && BohemiaAftermath.state().on).catch(() => false) ? s : null; }, 60000);
     }
-    ok(tag + ' FIGHT: a real fight to its end (' + res + '), its end screen up', !!ff && !!res && !!sp);
+    ok(tag + ' FIGHT: a real fight to its end (' + res + '), its end screen up' + (ambush ? ' (the road\'s toll crew: the job brought none)' : ' (the job\'s)'), !!ff && !!res && !!sp);
     if (sp) {
       await k.wait(2500);
       const lu = await k.where(sp, 'button.perk[data-perk]');
@@ -234,9 +238,9 @@ async function walkNew(errsAll) {
 }
 
 async function walkSaved(ls, o, errsAll) {
-  const tag = 'demo ' + (o.laptop ? 'on a laptop' : o.side ? 'on its side' : 'upright') + (o.plant ? ' PLANTED (the inventory draws his eight again)' : '');
+  const tag = 'demo ' + (o.vp ? 'AT HIS GLASS (' + o.vp.width + ' x ' + o.vp.height + ', his iPhone in Safari)' : o.laptop ? 'on a laptop' : o.side ? 'on its side' : 'upright') + (o.plant ? ' PLANTED (the inventory draws his eight again)' : '');
   console.log('\n' + tag + ', his save');
-  const k = await boot({ tag, side: o.side, laptop: o.laptop, ls, serve: o.serve });
+  const k = await boot({ tag, side: o.side, laptop: o.laptop, vp: o.vp, ls, serve: o.serve });
   let out = null;
   try {
     await k.page.goto('https://paolosarn.github.io/bohemia/slices/BOHEMIA_DEMO.html', { waitUntil: 'load', timeout: 300000 });
@@ -261,6 +265,9 @@ async function walkSaved(ls, o, errsAll) {
 (async () => {
   const errs = [];
   const ls = await walkNew(errs);
+  /* EYES 8, 12/6 (records/BOHEMIA_EYES_EIGHT_HIS_COMPLAINTS_WALKED_12_06_26.md, rule 542): his bug showed only at HIS glass, 390 x 664
+     (a 1170 px iPhone shot, Safari's bars), and passed at 390 x 844; so the CREW door walks his glass too, both screens, T1 to T4 */
+  if (ls && !ARGS.includes('--no-glass')) await walkSaved(ls, { vp: { width: 390, height: 664 } }, errs);
   if (ls && !ARGS.includes('--no-side')) await walkSaved(ls, { side: true }, errs);
   if (ls && !ARGS.includes('--no-laptop')) await walkSaved(ls, { laptop: true }, errs);
   ok('T7 nothing threw (every frame, every walk)', errs.length === 0, errs.slice(0, 4).join(' | '));
