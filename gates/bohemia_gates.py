@@ -11509,7 +11509,11 @@ GATES = [
      "records/BOHEMIA_COMBAT_THIRTEEN_THE_BIG_SWING_AND_HIS_LEVELS_12_6_26.md s4. B7 THE MAIN MAN IS TOLD: a company handed with its main man "
      "second (the pit in his order) fields him as the main man under his own name and the first man under his (main: row 0 was always 'YOU', "
      "two YOUs went home and the first man's climb went to YOU); an untold company (an origin's men) keeps row 0. Red on main 1b34515c7. "
-     "The big swing's legs (B1 to B6) join it with the build. About 10 s", False),
+     "B8 the crew screen's one line on why a man is behind (engine/bohemia_kill_tally.js behind). J1 to J4 EACH MAN TO HIS JOB (rule 530, "
+     "records/BOHEMIA_COMBAT_THIRTEEN_EACH_MAN_TO_HIS_JOB_12_6_26.md): over 100 seeded AUTO fights no melee man draws his bag's gun while a man of "
+     "theirs is within two of his walks (main 156 of 157) and no gunman leaves his own gun with rounds and a shot (main 250 of 261); the planted "
+     "claymore-and-pistol board walks and never draws (562(b)); the rule's open door (the net, nobody reachable) asked of the rule itself. "
+     "The big swing's legs (B1 to B6) join it with rule 551's build. About 3 min", False),
     ('THE HIRE SCREEN NEVER SCRUNCHES', ['node', 'gates/the_hire_screen_never_scrunches_gate.js'],
      "UI TWELVE gate 12/6, VAMILY rule 558 (Paolo 12/6: 'when there's quite a bit of people... it gets scrunched down and it looks broken'): "
      "on the real demo, the town opened the game's way and the fullest hall the fortress deals (the fair, the recruiter) tapped open, on a phone "

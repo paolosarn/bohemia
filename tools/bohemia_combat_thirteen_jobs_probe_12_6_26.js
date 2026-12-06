@@ -9,8 +9,9 @@
    WRONG (the gate's two counts, 530(e)):
      melee_to_gun_in_reach  a melee man draws a gun from his bag while a man of theirs can be reached with his own melee weapon within
                             TWO of his turns' walks (the fight's own walk map, reach() with no turn's cap, two turns of his walk);
-     gun_to_melee_with_a_shot  a gunman draws his bag's melee weapon while his gun has rounds (the company's pool, rule 521) and a man
-                            of theirs he can shoot from where he stands, or none beside him his gun cannot fire at.
+     gun_to_melee_with_a_shot  a gunman leaves HIS gun (for his bag's blade or another gun of the bag) while it has rounds (the
+                            company's pool, rule 521) and a man of theirs he can shoot from where he stands, none beside him it
+                            cannot fire at.
    Every number DRAFT (a probe, not a gate; the gate is gates/the_big_swing_gate.js J legs).
    Run: node tools/bohemia_combat_thirteen_jobs_probe_12_6_26.js [--n 100] */
 'use strict';
@@ -30,6 +31,7 @@ function reachable(ctx, F, S, v, w) {
   if (them.some(t => Math.max(Math.abs(t.x - v.x), Math.abs(t.y - v.y)) <= r)) return true;
   const two = 2 * F._t.walkCap(v), fld = F.reach(v, Infinity);
   return Object.keys(fld.best || {}).some(k => { if (fld.best[k] > two) return false; k = Number(k); const x = k % S.w, y = Math.floor(k / S.w);
+    if (S.units.some(o => o !== v && F.onField(o) && o.x === x && o.y === y)) return false;   /* a tile a man already holds */
     return them.some(t => Math.max(Math.abs(t.x - x), Math.abs(t.y - y)) <= r); });
 }
 async function play(W) {
@@ -39,7 +41,7 @@ async function play(W) {
   F.setup({ auto: true, formation: null, company: P.companyFor(W), cap: W.company, party: { faction: W.faction, count: Math.max(1, Math.round(base * W.mult)), days: st.day },
     days: st.day, district: W.district, cell: W.cell, act: 1 });
   S.deploy = false;
-  const job = {}; S.units.filter(u => u.side === 'you').forEach(u => { job[u.id] = gunOf(F, u.weapon) ? 'gun' : 'melee'; });
+  const job = {}, hand0 = {}; S.units.filter(u => u.side === 'you').forEach(u => { job[u.id] = gunOf(F, u.weapon) ? 'gun' : 'melee'; hand0[u.id] = u.weapon; });
   const o = { swaps: 0, m2g: 0, m2gBad: 0, g2m: 0, g2mBad: 0, back: 0, ex: [] };
   let g = 0;
   while (!S.over && S.round <= 60 && g++ < 400000) {
@@ -47,7 +49,7 @@ async function play(W) {
     let pre = null;
     if (v.side === 'you' && job[v.id] && (v.bag || []).length) {
       const melee = [v.weapon].concat(v.bag).filter(w => w && !gunOf(F, w) && !/shield/i.test(w.class || '') && !w.fists)[0] || null;
-      const shot = gunOf(F, v.weapon) && S.units.some(t => t.side !== v.side && F.onField(t) && F._t.inRange(v, t) && F._t.sideSees(v.side, t));
+      const shot = gunOf(F, v.weapon) && S.units.some(t => t.side !== v.side && F.onField(t) && F.canStrike(v, t) && F._t.sideSees(v.side, t));   /* the fight's own: loaded, AP, breath, reach */
       const besideNoShot = gunOf(F, v.weapon) && S.units.some(t => t.side !== v.side && F.onField(t) && Math.max(Math.abs(t.x - v.x), Math.abs(t.y - v.y)) === 1 && !F._t.inRange(v, t));
       pre = { reach: melee ? reachable(ctx, F, S, v, melee) : false, rounds: v.rounds == null || v.rounds > 0, shot: shot, beside: besideNoShot, w: v.weapon };
     }
@@ -59,7 +61,7 @@ async function play(W) {
       o.swaps++;
       const toGun = gunOf(F, v.weapon), fromGun = gunOf(F, pre.w);
       if (job[v.id] === 'melee' && toGun) { o.m2g++; if (pre.reach) { o.m2gBad++; o.ex.length < 4 && o.ex.push(W.k + ':' + v.name + ' r' + S.round + ' drew ' + e.to + ' with a man in two walks'); } }
-      else if (job[v.id] === 'gun' && !toGun && fromGun) { o.g2m++; if (pre.rounds && pre.shot && !pre.beside) { o.g2mBad++; o.ex.length < 4 && o.ex.push(W.k + ':' + v.name + ' r' + S.round + ' drew ' + e.to + ' with rounds and a shot'); } }
+      else if (job[v.id] === 'gun' && fromGun && pre.w === hand0[v.id]) { o.g2m++; if (pre.rounds && pre.shot && !pre.beside) { o.g2mBad++; o.ex.length < 4 && o.ex.push(W.k + ':' + v.name + ' r' + S.round + ' left his ' + e.from + ' for ' + e.to + ' with rounds and a shot'); } }
       else o.back++;
     });
   }

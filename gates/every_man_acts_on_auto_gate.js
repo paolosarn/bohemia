@@ -93,6 +93,11 @@ function eng(patch) {
         const moved = u.x !== snap.x || u.y !== snap.y, did = S.log.slice(snap.n).some(e => e.id === u.id && /^(attack|step|skill|reload|swap|wall|rally|shot|sweep|hook|net|throw)$/.test(e.t));
         if (moved || did) { r.acted++; return; }
         if (snap.ranged && snap.cover && !snap.target) { r.held++; return; }
+        /* RE-AIMED 12/6 TO RULE 530 (COMBAT THIRTEEN, records/BOHEMIA_COMBAT_THIRTEEN_EACH_MAN_TO_HIS_JOB_12_6_26.md): a melee man whose bag
+           gun the rule barred this turn (a man of theirs within two of his walks) and who could not get nearer this turn (his own men
+           filling the way in) waits for the way in, said over him; before 530 this turn was a pistol shot. Counted beside the held, never
+           a pass for a man who says nothing, nor for one with a man in reach */
+        if (u.barred === snap.round && !snap.target && u.btWhy) { r.waited = (r.waited || 0) + 1; return; }
         r.stalls.push(d + ' r' + snap.round + ' ' + u.id + ' ' + (u.weapon && u.weapon.name) + ' @' + snap.x + ',' + snap.y + (snap.target ? ' (a man in reach)' : '') + ' why ' + (u.btWhy || '?')); };
       while (!S.over && S.round <= 8 && g < 60000) { const u = F.current(); if (!u) break;
         if (u !== cur) { close(); cur = u.side === 'you' ? u : null;
@@ -105,7 +110,7 @@ function eng(patch) {
     return r;
   };
   const now = run(false), planted = run(true);
-  check(now.stalls.length === 0 && now.turns >= 1000, 'M1', 'every man of his acts on AUTO: ' + now.acted + ' of ' + now.turns + ' turns he moved or struck, ' + now.held + ' held a shot in cover with no man in reach, ' + now.stalls.length + ' stood' + (now.stalls.length ? ': ' + now.stalls.slice(0, 4).join('; ') : ''));
+  check(now.stalls.length === 0 && now.turns >= 1000, 'M1', 'every man of his acts on AUTO: ' + now.acted + ' of ' + now.turns + ' turns he moved or struck, ' + (now.waited || 0) + ' a melee man waited for the way in with his bag gun barred (rule 530, said), ' + now.held + ' held a shot in cover with no man in reach, ' + now.stalls.length + ' stood' + (now.stalls.length ? ': ' + now.stalls.slice(0, 4).join('; ') : ''));
   check(planted.stalls.length > 0, 'M1p', 'planted: one man\'s AUTO turn skipped is caught (' + planted.stalls.slice(0, 1).join('') + ')');
   check(now.behind.length === 0 && now.sides > 0, 'M2', 'THE SIDES MEET: ' + (now.sides - now.behind.length) + ' of ' + now.sides + ' men of theirs start on ground his line walks to' + (now.behind.length ? ': ' + now.behind.slice(0, 4).join(', ') : ''));
   /* M2 planted: a man of theirs put behind a wall (the Strip's) */
@@ -275,6 +280,9 @@ function eng(patch) {
       const mine = S.units.filter(u => u.side === 'you').slice(0, 2), last = {}; let g = 0, cur = null;
       const close = () => { if (!cur) return; const u = cur.u, L = S.log.slice(cur.l0).filter(e => e.id === u.id), act = u.x !== cur.x || u.y !== cur.y || L.some(e => /attack|shot|sweep|throw|net|hook|step|move/.test(e.t));
         const rest = !act && u.btWhy === 'winded'; o.turns++;
+        /* a man whose nerve broke runs by the morale's rules, not AUTO's (M1's able() leaves him out the same way; COMBAT THIRTEEN 12/6:
+           a fleeing YOU held twice on his way out was read as 'stood with nothing') */
+        if (cur.flee) { cur = null; return; }
         if (cur.w) { o.wStart++; if (rest) o.wRest++; else if (act) o.wActs++; else if (u.btWhy === 'safest_here' || u.btWhy === 'no_safer') o.wSafe = (o.wSafe || 0) + 1; else if (u.btWhy !== 'ring' && !u.dead) o.wStill.push(k.tag + ' s' + f + ' r' + cur.r + ' ' + u.name + ' (' + (u.btWhy || 'none') + ')'); }
         if (jam && u === mine[0] && !act && u.btWhy === 'unable_near') { if (o.lastHold === cur.r - 1) o.holds2.push(k.tag + ' s' + f + ' r' + cur.r); o.lastHold = cur.r; }
         if (jam && u === mine[0]) { o.jamTurns++; if (act) o.jamActs++; if (u.btWhy === 'no_safer') o.noSafer++; if (!act) o.jamWhy[u.btWhy || 'none'] = (o.jamWhy[u.btWhy || 'none'] || 0) + 1; }
@@ -283,7 +291,7 @@ function eng(patch) {
         if (mine.indexOf(u) >= 0 && (!cur || cur.u !== u || cur.r !== S.round)) { close(); if (force && u === mine[0] && u.ap >= u.apTurn) u.fat = F2.fatMax(u); if (jam && u === mine[0] && u.ap >= u.apTurn) { u.loaded = false; u.fat = Math.max(0, F2.fatMax(u) - 10); u.poison = Math.max(u.poison || 0, 1);
           /* the fight on him, as on the real page: the nearest man of theirs two tiles off (near, not yet his reach on him) */
           const th = S.units.filter(t => t.side !== 'you' && !t.dead && !t.fled && t.hp > 0).sort((a, b) => (Math.abs(a.x - u.x) + Math.abs(a.y - u.y)) - (Math.abs(b.x - u.x) + Math.abs(b.y - u.y)))[0];
-          if (th && Math.max(Math.abs(th.x - u.x), Math.abs(th.y - u.y)) > 2) { for (const d of [[2, 0], [-2, 0], [0, 2], [0, -2], [2, 1], [-2, 1], [2, -1], [-2, -1]]) { const x = u.x + d[0], y = u.y + d[1]; if (x >= 0 && y >= 0 && x < S.w && y < S.h && F2._t.passable(x, y) && !F2._t.unitAt(x, y) && !(F2.level(x, y) > 0)) { th.x = x; th.y = y; break; } } } } cur = { u, r: S.round, l0: S.log.length, x: u.x, y: u.y, w: F2.winded(u) }; }
+          if (th && Math.max(Math.abs(th.x - u.x), Math.abs(th.y - u.y)) > 2) { for (const d of [[2, 0], [-2, 0], [0, 2], [0, -2], [2, 1], [-2, 1], [2, -1], [-2, -1]]) { const x = u.x + d[0], y = u.y + d[1]; if (x >= 0 && y >= 0 && x < S.w && y < S.h && F2._t.passable(x, y) && !F2._t.unitAt(x, y) && !(F2.level(x, y) > 0)) { th.x = x; th.y = y; break; } } } } cur = { u, flee: u.morale === 'Fleeing', r: S.round, l0: S.log.length, x: u.x, y: u.y, w: F2.winded(u) }; }
         else if (mine.indexOf(u) < 0 && cur) close();
         F2.aiStep(u); g++; }
       close(); }

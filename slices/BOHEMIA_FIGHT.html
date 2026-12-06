@@ -3483,6 +3483,7 @@ const FIGHT = (function () {
     S.fieldCap = fieldCap;
     dealKit(crew);
     const crewUnits = crew.map(crewUnit);
+    crewUnits.forEach(function (u) { u.hands0 = handsOf(u.weapon); u.hand0 = u.weapon; });   /* __EACH_MAN_TO_HIS_JOB__ (rule 530(d)): his job is what is in his hands at the start */
     const staffUnits = staffIn.map(staffUnit);   /* __THE_STAFF_FIGHT_TOO__ */
     S.staffIn = staffUnits.map(function (u) { return u.id; });
     /* __EACH_ORIGIN_ITS_OWN__: the standard (the promise keepers' old one, Battle Brothers' Battle Standard) is carried by his main man */
@@ -6598,6 +6599,50 @@ const FIGHT = (function () {
        4. else his best turn as before (a man held in a ring by a whole man hits him: a blow beats none).
      The coin still chooses within each (the tile, the weapon, the swing); the order is the team's. Battle Brothers' own AI
      scores a blow by the target's worth and how hurt he already is (bb_all/0626) and goes for the kill it can make first. */
+  /* ---------------- __EACH_MAN_TO_HIS_JOB__ (COMBAT THIRTEEN, VAMILY rule 530 with 562(b), Paolo 12/6: 'if my melee person has a
+     gun in their bag, and my gun person has a melee in their bag, they shouldn't use it... the melee guy should never pull out a weapon
+     unless he's physically unable to get there'; records/BOHEMIA_COMBAT_THIRTEEN_EACH_MAN_TO_HIS_JOB_12_6_26.md) ----------------
+     MEASURED (100 seeded AUTO fights, main a4048577e): 724 swaps; a melee man drew a gun 157 times, 156 with a man of theirs in two
+     walks; a gunman drew his blade 60 times, 57 with rounds and a shot. The root was rule 394's per-turn coin over every bag weapon. A
+     ROLE NOW, not a coin: his job is the weapon in his hands when the fight starts (hands0, setup; the crew screen's hands are his
+     order). The coin still prices every swap the job allows; a swap back to his own kind is always allowed.
+       A MELEE MAN takes a gun out of his bag only when he is physically unable to do his job: no man of theirs can be reached with his
+       own weapon within two of his turns' walks (the fight's own walk map, two full turns of his walk, his armour's cap in it, inRange
+       from each tile), he cannot walk at all (the net, rooted), or his breath cannot carry one swing of it even after a rest.
+       A GUNMAN keeps HIS gun (the one he started with): he takes his bag's blade, or another gun of his bag, only when the company's
+       pool is dry for it (rule 521), it is empty and cannot be reloaded where he stands (his breath, a man on him: the handgonne), or
+       a man of theirs stands beside him where it cannot fire (rule 187's bands); an empty magazine he can reload is a reload.
+       Battle Brothers' own brain swaps on a state change, never a coin. */
+  function handsOf(w) { return w && !w.fists && (isRanged(w) || isGun(w)) ? 'gun' : 'melee'; }
+  function meleeInTwoWalks(u, w) {
+    if (u.netted || u.rooted) return false;
+    const them = foes(u).filter(function (t) { return !t.decoy; }), ox = u.x, oy = u.y;
+    const hits = function (x, y) { u.x = x; u.y = y; try { return them.some(function (t) { return inRange(u, t, w); }); } finally { u.x = ox; u.y = oy; } };   /* the fight's own reach, heights in it */
+    if (hits(ox, oy)) return true;
+    const two = 2 * walkCap(u), fld = reach(u, Infinity);
+    return Object.keys(fld.best).some(function (k) { if (fld.best[k] > two) return false; k = Number(k); const x = k % S.w, y = Math.floor(k / S.w), o = unitAt(x, y);
+      return (!o || o === u) && hits(x, y); });   /* a tile a man of his already holds is no tile to swing from: the front full, he cannot get there */
+  }
+  /* his own weapon on his breath: a swing of it now, or after a turn's rest (ours.rest_recovery) when he may rest, fits under his most */
+  function breathSwings(u, w) {   /* now, or after the rest he may take (never two running), less what their blows take off him meanwhile (restBuys' own sum) */
+    const c = skillFat(u, strikeSkill(w)), M = fatMax(u), hit = foes(u).some(function (t) { return dist(t, u) <= 1; }) ? R('ours.fatigue_from_them_between_turns') : 0;
+    return u.fat + c <= M || (!u.restedBack && u.fat - R('ours.rest_recovery') + hit + c <= M);
+  }
+  function jobAllows(u, b) {
+    if (u.side !== 'you' || !u.hands0 || !b || isShield(b)) return true;
+    const toGun = handsOf(b) === 'gun';
+    if (u.hands0 === 'melee' && toGun) {
+      const own = [u.weapon].concat(u.bag || []).filter(function (x) { return x && !x.fists && !isShield(x) && handsOf(x) === 'melee'; })[0];
+      const ok = !own || !meleeInTwoWalks(u, own) || !breathSwings(u, own);
+      if (!ok) u.barred = S.round;   /* the round the rule kept his bag gun in the bag (the every-man-acts gate reads it) */
+      return ok;
+    }
+    /* a gunman leaves HIS gun (another gun of the bag or a blade) only when it is dry or a man beside him is where it cannot fire;
+       an empty magazine with rounds in the pool is a reload, never a swap */
+    if (u.hands0 === 'gun' && u.hand0 && u.weapon === u.hand0 && b !== u.hand0)
+      return dryGun(u) || (emptyGun(u) && !canReload(u)) || foes(u).some(function (t) { return dist(u, t) === 1 && !inRange(u, t); });
+    return true;
+  }
   function gangPick(u, fit, floor, B, holdV) {
     u.gang = null;
     if (u.side !== 'you' || !arche(u).spread_attacks || !S.focus || S.focus.id === null) return null;
@@ -7272,7 +7317,7 @@ const FIGHT = (function () {
     };
     /* ==== end __AUTO_KNOWS_ITS_MAN__ (the rest of it below: the swap's next turn, closing in, the shield) ==== */
     if (u.bag && u.btSwaps < B.swaps_a_turn) u.bag.forEach(function (b, i) {
-      if (!b || isShield(b) || !canSwap(u, i)) return;
+      if (!b || isShield(b) || !canSwap(u, i) || !jobAllows(u, b)) return;   /* __EACH_MAN_TO_HIS_JOB__ (rule 530) */
       const go = function () { u.btSwaps++; return swap(u, i); };
       const kit = kitOf(b, i), next = B.kit_next_turn * (kitWorth(b, i) - kitWorth(u.weapon, null));
       standIn(u, u.x, u.y, u.ap - swapCostOf(u, i), function () { return blowsHere(u, B, dw); }, u.bagState && u.bagState[i] ? Object.assign(kit, { loaded: u.bagState[i].loaded }) : kit).forEach(function (o) {
@@ -7769,7 +7814,7 @@ const FIGHT = (function () {
     setPull: function (n) { FIGHT_OPTS_PULL = n === null || n === undefined ? null : +n; }, shown: shown, freeze: freeze, thaw: thaw, pieceDef: pieceDef, pieceSrc: pieceSrc, isGraveyard: isGraveyard,
     saveFormation: saveFormation, readFormation: readFormation, forgetFormation: forgetFormation, formationNow: formationNow, FORMATION_KEY: FORMATION_KEY,
     toldOf: toldOf, toldKind: toldKind, memberKind: memberKind, bandFits: bandFits,   /* BESTIARY ELEVEN (rule 554): what the door told, for the map's roll and the gate */
-    _t: { /* STAFF 4 (rule 502(d)): the camp's fear of guns, for its gate */ isRanged: isRanged, /* PERKS 5: THE PART BRINGS ITS PERK, for its gate */ IMP: IMP, kneeCarries: kneeCarries, staggers: staggers, armSlow: armSlow, holdsOn: holdsOn, flashMark: flashMark, flashSeen: flashSeen, deafTo: deafTo, heartHeld: heartHeld, heartsSettle: heartsSettle, shout: shout, sideSees: sideSees, swapCost: swapCost, spendRound: spendRound, rallyable: rallyable, skillTargets: skillTargets, burstOn: burstOn, champNamed: champNamed /* ARMORY 5: a champion's named piece of his own gun, for THE GUNS GROW UP */, staffShotsAt: staffShotsAt, staffGunOf: staffGunOf, cartThreat: cartThreat, dir8Of: dir8Of, reachUp: reachUp, /* STAFF 5: the cart turned to the gun */ neverIdle: neverIdle, reach: reach, nearFoe: nearFoe, actedNow: actedNow, expected: expected, nerve: check /* __EACH_ORIGIN_ITS_OWN__: the morale check, for the origins' gate */, keepsRoof: keepsRoof, holdsRoof: holdsRoof, roofSeen: roofSeen, tightFight: tightFight, bestTurn: bestTurn, inRange: inRange, wornWeight: wornWeight, weightClass: weightClass, walkCap: walkCap, walkLeft: walkLeft, dangerOn: dangerOn, threatReach: threatReach, longChase: longChase, endSpend: endSpend, sparkDanger: sparkDanger, fearsSpark: fearsSpark, sparkHurt: sparkHurt, burnTick: burnTick, byWall: byWall, unitAt: unitAt, hook: hook, hookTarget: hookTarget, hasHook: hasHook, attackAfter: attackAfter, vantage: vantage, chaseRun: chaseRun, worthChase: worthChase, blowWorth: blowWorth, nameFocus: nameFocus, focusOf: focusOf, killOdds: killOdds, deathWorth: deathWorth, threatOf: threatOf, blowsOn: blowsOn, joinFrom: joinFrom, bothHands: bothHands, beginTurn: beginTurn, turnOver: turnOver, moraleCheck: check, rangeMin: rangeMin, rangeLo: rangeLo, pistolShot: pistolShot, dealKit: dealKit, rollShift: rollShift, fall: fall, deathChance: deathChance, cropToParty: cropToParty, ledBy: ledBy, softness: softness, partyFor: partyFor, tierPhase: tierPhase, tierMix: tierMix, bandOf: bandOf, bandFor: bandFor, zoneCols: zoneCols, rowsOf: rowsOf, litAt: litAt, darkAt: darkAt, sees: sees, sightBlock: sightBlock, vision: vision, passable: passable, bestTarget: bestTarget, lineOf: lineOf, huntField: huntField, climb: climb, level: level, arche: arche, PK: PK, rangeOf: rangeOf, onSkill: onSkill, whipLanded: whipLanded, lasts: lasts, nimbleShare: nimbleShare, wornRaw: wornRaw, xpShare: xpShare, readCut: readCut, arcsOver: arcsOver, steadyBy: steadyBy, slips: slips, movable: movable, pushes: pushes, daze: daze, dazedMult: dazedMult, bellRings: bellRings, pickLimb: pickLimb, finish: finish, gapShare: gapShare, pullFree: pullFree, digsDeep: digsDeep, winded: winded, spendBreath: spendBreath, attention: attention, bloodUp: bloodUp, breakGuard: breakGuard, sledgeBreaks: sledgeBreaks, lightRag: lightRag, hookDoor: hookDoor, fireAt: fireAt, injure: injure, fatMax: fatMax, coverDef: coverDef,   /* PERKS 4 */ shieldDef: shieldDef, braced: braced, hitTheDeck: hitTheDeck, flatCut: flatCut, getUp: getUp, keepOut: keepOut, doorCover: doorCover, cutBack: cutBack, riposte: riposte, shakeOff: shakeOff, shoutHears: shoutHears, bleedTick: bleedTick, walkedThisTurn: walkedThisTurn, hides: hides, pushTile: pushTile, experience: experience, hitDamage: hitDamage, stepCost: stepCost, curIni: curIni, gearFat: gearFat, skillAP: skillAP, skillFat: skillFat, apply: apply,
+    _t: { /* STAFF 4 (rule 502(d)): the camp's fear of guns, for its gate */ isRanged: isRanged, /* COMBAT THIRTEEN: the job's rule, for its gate */ jobAllows: jobAllows, meleeInTwoWalks: meleeInTwoWalks, /* PERKS 5: THE PART BRINGS ITS PERK, for its gate */ IMP: IMP, kneeCarries: kneeCarries, staggers: staggers, armSlow: armSlow, holdsOn: holdsOn, flashMark: flashMark, flashSeen: flashSeen, deafTo: deafTo, heartHeld: heartHeld, heartsSettle: heartsSettle, shout: shout, sideSees: sideSees, swapCost: swapCost, spendRound: spendRound, rallyable: rallyable, skillTargets: skillTargets, burstOn: burstOn, champNamed: champNamed /* ARMORY 5: a champion's named piece of his own gun, for THE GUNS GROW UP */, staffShotsAt: staffShotsAt, staffGunOf: staffGunOf, cartThreat: cartThreat, dir8Of: dir8Of, reachUp: reachUp, /* STAFF 5: the cart turned to the gun */ neverIdle: neverIdle, reach: reach, nearFoe: nearFoe, actedNow: actedNow, expected: expected, nerve: check /* __EACH_ORIGIN_ITS_OWN__: the morale check, for the origins' gate */, keepsRoof: keepsRoof, holdsRoof: holdsRoof, roofSeen: roofSeen, tightFight: tightFight, bestTurn: bestTurn, inRange: inRange, wornWeight: wornWeight, weightClass: weightClass, walkCap: walkCap, walkLeft: walkLeft, dangerOn: dangerOn, threatReach: threatReach, longChase: longChase, endSpend: endSpend, sparkDanger: sparkDanger, fearsSpark: fearsSpark, sparkHurt: sparkHurt, burnTick: burnTick, byWall: byWall, unitAt: unitAt, hook: hook, hookTarget: hookTarget, hasHook: hasHook, attackAfter: attackAfter, vantage: vantage, chaseRun: chaseRun, worthChase: worthChase, blowWorth: blowWorth, nameFocus: nameFocus, focusOf: focusOf, killOdds: killOdds, deathWorth: deathWorth, threatOf: threatOf, blowsOn: blowsOn, joinFrom: joinFrom, bothHands: bothHands, beginTurn: beginTurn, turnOver: turnOver, moraleCheck: check, rangeMin: rangeMin, rangeLo: rangeLo, pistolShot: pistolShot, dealKit: dealKit, rollShift: rollShift, fall: fall, deathChance: deathChance, cropToParty: cropToParty, ledBy: ledBy, softness: softness, partyFor: partyFor, tierPhase: tierPhase, tierMix: tierMix, bandOf: bandOf, bandFor: bandFor, zoneCols: zoneCols, rowsOf: rowsOf, litAt: litAt, darkAt: darkAt, sees: sees, sightBlock: sightBlock, vision: vision, passable: passable, bestTarget: bestTarget, lineOf: lineOf, huntField: huntField, climb: climb, level: level, arche: arche, PK: PK, rangeOf: rangeOf, onSkill: onSkill, whipLanded: whipLanded, lasts: lasts, nimbleShare: nimbleShare, wornRaw: wornRaw, xpShare: xpShare, readCut: readCut, arcsOver: arcsOver, steadyBy: steadyBy, slips: slips, movable: movable, pushes: pushes, daze: daze, dazedMult: dazedMult, bellRings: bellRings, pickLimb: pickLimb, finish: finish, gapShare: gapShare, pullFree: pullFree, digsDeep: digsDeep, winded: winded, spendBreath: spendBreath, attention: attention, bloodUp: bloodUp, breakGuard: breakGuard, sledgeBreaks: sledgeBreaks, lightRag: lightRag, hookDoor: hookDoor, fireAt: fireAt, injure: injure, fatMax: fatMax, coverDef: coverDef,   /* PERKS 4 */ shieldDef: shieldDef, braced: braced, hitTheDeck: hitTheDeck, flatCut: flatCut, getUp: getUp, keepOut: keepOut, doorCover: doorCover, cutBack: cutBack, riposte: riposte, shakeOff: shakeOff, shoutHears: shoutHears, bleedTick: bleedTick, walkedThisTurn: walkedThisTurn, hides: hides, pushTile: pushTile, experience: experience, hitDamage: hitDamage, stepCost: stepCost, curIni: curIni, gearFat: gearFat, skillAP: skillAP, skillFat: skillFat, apply: apply,
       makeUnit: makeUnit, pickPerks: pickPerks, perksByName: perksByName, perkRow: perkRow, squeezes: squeezes, bleedTick: bleedTick }
   };
 })();

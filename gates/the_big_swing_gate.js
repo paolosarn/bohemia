@@ -21,6 +21,10 @@
    B5 HIS EXPERIENCE INSIDE THE PARTY'S SPREAD (562(c)): YOU's experience a fight at least the other men's 25th percentile, and his
       mean at least B5_MEAN of theirs;
    B6 rule 516's gang-up gate stays green on the same tree (gates/auto_kills_one_at_a_time_gate.js, in the suite beside this);
+   J1 to J4 EACH MAN TO HIS JOB (rule 530, records/BOHEMIA_COMBAT_THIRTEEN_EACH_MAN_TO_HIS_JOB_12_6_26.md): over 100 seeded AUTO fights no
+      melee man draws his bag's gun while a man of theirs is within two of his walks (J1) and no gunman leaves his own gun while it has
+      rounds and a shot (J2); the planted claymore-and-pistol board walks and never draws (J3, 562(b)); netted with nobody in his reach
+      the door stays open (J4);
    B8 WHY HE IS BEHIND (562(a)): engine/bohemia_kill_tally.js behind() names the cause in one plain line (fewer kills, or no
       Street School); the crew screen is UI TEN's and calls it;
    B7 THE MAIN MAN IS TOLD (562(a)): a company handed with its main man second (the pit in his order) fields him as the main man
@@ -63,9 +67,83 @@ async function told() {
   ok(/^FEWER KILLS: 3 IN 12 FIGHTS/.test(few.YOU || '') && !few.NEW && /^NO STREET SCHOOL/.test(school.YOU || '') && !Object.keys(even).length && K.BEHIND_DRAFT === true,
     'B8 why a man is behind, in one plain line: fewer kills, or no Street School when the men ahead carry it; nothing for a man level with the crew or with no fights yet (draft words)', [few, school, even]);
 }
+/* ---------- THE PLANTED BOARD: YOU with the claymore (and the pistol in his bag) on open level ground, three men of theirs set where
+   the leg wants them, YOU's turn first; his whole turn on AUTO, what he did read off the fight's own log ---------- */
+async function planted(seed, place, tweak, look) {
+  const ctx = await B.engineFor('today'), F = ctx.FIGHT, S = F.S, T = F._t;
+  ctx.setSeed(seed);
+  F.setup({ auto: true, company: [{ name: 'YOU', main: true, background: 'sellsword', level: 5, gear: { main: 'greatsword', off: null, body: 'mail_hauberk', head: 'padded_flat_top_helmet', bag: ['switched_pistol'] } }],
+    cap: 1, party: { faction: 'brigands', count: 3, days: 30 }, days: 30, act: 1 });
+  S.deploy = false;
+  const you = S.units.filter(u => u.side === 'you' && u.main)[0], them = S.units.filter(u => u.side === 'them');
+  S.units.filter(u => u.side === 'you' && u !== you).forEach(u => { u.fled = true; });
+  them.slice(3).forEach(u => { u.fled = true; });
+  /* an open square of level ground nobody stands on */
+  let c = null;
+  const onF = u => F.onField(u);
+  for (let y = 3; y < S.h - 4 && !c; y++) for (let x = 2; x < S.w - 4 && !c; x++) {
+    let open = true;
+    for (let dy = -2; dy <= 3 && open; dy++) for (let dx = -1; dx <= 3 && open; dx++) if (!T.passable(x + dx, y + dy) || T.level(x + dx, y + dy) !== 0 || S.units.some(u => onF(u) && u !== you && !them.slice(0, 3).includes(u) && u.x === x + dx && u.y === y + dy)) open = false;
+    if (open) c = { x: x, y: y };
+  }
+  if (!c) return null;
+  S.units.forEach(u => { if (u !== you && !them.slice(0, 3).includes(u)) { u.x = 0; u.y = 0; } });
+  place(c, you, them.slice(0, 3));
+  /* every man of theirs on the board with a hatchet in his hands (a gun holds no ring, rule 103) */
+  const hatchet = ctx.DB.weapons.rows.filter(r => r.id === 'hatchet')[0];
+  them.slice(0, 3).forEach(t => { t.weapon = hatchet; t.ammo = null; t.ammoMax = null; t.shield = null; t.bag = []; t.disarmed = false; });
+  if (tweak) tweak(you, them.slice(0, 3));
+  you.ap = you.apTurn; you.fat = 0; you.turnLog = S.log.length; you.btMoves = 0; you.btSwaps = 0;
+  S.order = [you.id].concat(them.slice(0, 3).map(u => u.id)); S.idx = 0; S.focus = null; S.keep = null;
+  if (look) return look(F, S, you, them.slice(0, 3));
+  const n0 = S.log.length, x0 = you.x, y0 = you.y;
+  for (let i = 0; i < 8 && F.current() === you && !S.over; i++) F.aiStep(you);
+  const log = S.log.slice(n0).filter(e => e.id === you.id);
+  const acts = log.filter(e => e.t === 'attack' && !e.free && !e.sweep);
+  const first = acts[0] || null, caught = first ? 1 + log.filter(e => e.t === 'attack' && e.sweep).length : 0;
+  return { moved: you.x !== x0 || you.y !== y0, at: [you.x - c.x, you.y - c.y], lineup: log.filter(e => e.t === 'lineup')[0] || null, held: log.some(e => e.t === 'held'),
+    skill: first ? first.skill : null, caught: caught, drew: log.some(e => e.t === 'swap'), weapon: you.weapon.id, why: you.btWhy, said: you.btSay };
+}
+/* J3 (562(b)): YOU at the centre, three of theirs side by side four tiles off (more than a walk and a swing this turn, inside two
+   of his walks) */
+const FAR = (c, you, m) => { you.x = c.x - 1; you.y = c.y; m.forEach((t, i) => { t.x = c.x + 3; t.y = c.y - 1 + i; }); };
+async function pistol() {
+  let drew = 0, walked = 0, n = 0;
+  for (let k = 0; k < 14; k++) {
+    const r = await planted(9400 + k, FAR, (you, m) => { m.forEach(t => { t.hp = t.hpMax; }); });
+    if (!r) continue; n++; if (r.drew) drew++; if (r.moved) walked++;
+  }
+  ok(n >= 4 && drew === 0 && walked === n, 'J3 (562(b)) the claymore, the pistol in his bag, three of theirs two walks off: he walks at them, never draws the pistol', n + ' boards, drew ' + drew + ', walked ' + walked);
+}
+/* J1, J2 (530(e)): every swap AUTO makes for his men over 100 fights, weighed against the rule at the moment it was made
+   (tools/bohemia_combat_thirteen_jobs_probe_12_6_26.js) */
+const JOBS = require(path.join(ROOT, 'tools/bohemia_combat_thirteen_jobs_probe_12_6_26.js'));
+async function jobs() {
+  const r = await JOBS.batch(100);
+  ok(r.melee_to_gun_in_reach === 0, 'J1 (530(a)) no melee man draws a gun from his bag while a man of theirs can be reached with his own weapon within two of his walks',
+    r.melee_to_gun_in_reach + ' of ' + r.melee_to_gun + ' gun draws (main a4048577e: 156 of 157); ' + r.swaps + ' swaps in ' + r.fights + ' fights (main 724)');
+  ok(r.gun_to_melee_with_a_shot === 0, 'J2 (530(b)) no gunman leaves his own gun while it has rounds and a shot',
+    r.gun_to_melee_with_a_shot + ' of ' + r.gun_to_melee + ' (main 250 of 261)' + (r.e_g.length ? ' e.g. ' + r.e_g.join('; ') : ''));
+  /* J4: the rule's one door stays open, asked of the rule itself (FIGHT._t.jobAllows) on the planted board: three of theirs two walks
+     off, his bag's pistol barred; the net on him (he cannot walk), the same pistol allowed; and with every man of theirs walled off
+     (nobody his walk can reach), allowed */
+  let n = 0, good = 0; const seen = [];
+  for (let k = 0; k < 14; k++) {
+    const q = await planted(9400 + k, FAR, (you, m) => { m.forEach(t => { t.hp = t.hpMax; }); }, (F, S, you, m) => {
+      const gun = (you.bag || []).filter(b => b && F._t.isRanged(b))[0]; if (!gun) return null;
+      const free = F._t.jobAllows(you, gun); you.netted = true; const net = F._t.jobAllows(you, gun); you.netted = false;
+      const keep = m.map(t => [t.x, t.y]); m.forEach(t => { t.x = 0; t.y = 0; t.fled = true; }); const gone = F._t.jobAllows(you, gun); m.forEach((t, i) => { t.x = keep[i][0]; t.y = keep[i][1]; t.fled = false; });
+      return { free: free, net: net, gone: gone };
+    });
+    if (!q) continue; n++; seen.push(q); if (!q.free && q.net && q.gone) good++;
+  }
+  ok(n >= 4 && good === n, 'J4 (530(a)) the door left open, asked of the rule: barred with them two walks off, open when the net holds him, open when nobody can be reached', n + ' boards, ' + good + ' right ' + JSON.stringify(seen.slice(0, 2)));
+}
 (async () => {
   console.log('THE BIG SWING, AND HIS LEVELS (COMBAT THIRTEEN, rules 551, 562)');
   await told();
+  await pistol();
+  await jobs();
   console.log('=== THE BIG SWING, AND HIS LEVELS: ' + pass + ' passed, ' + fail + ' failed ===');
   process.exit(fail ? 1 : 0);
 })();
