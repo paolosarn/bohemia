@@ -5,6 +5,48 @@
 # the speaking cards) and the fight's opening line. NEVER EDITED BY THIS LANE: the boards, the hand-over from the map and AUTO (COMBAT
 # THREE's). UI THREE was told the fight's unit card; by rule 449 it is this lane's now.
 
+FIGHT SCREEN 8 (fight-screen-eight-01gkdyuv): 12/6 LATEST -- [the swap] [the hit says] [the shake] [the rounds] FOUR BUILDS, BUILT, NOT YET SEEN (VAMILY rules 520(a), 517(a) row 926, 515(a)(c) EYES SIX's three, 521(d) row 931; 480, 482, 495, 499(h), 512).
+Record: records/BOHEMIA_FIGHT_SCREEN_THE_SWAP_AND_THE_TRUCK_12_6_26.md (every number, sections 1 to 4).
+(1) BUILD 12/6g THE SWAP SAYS SWAP (9a2b117b8; VOTE fight-screen-the-swap-says-swap-12-6): the bag square carries data-word SWAP and data-what
+    (bagName); the phone draws it in the big row as big as STRIKE (SWAP, the weapon's name, its AP), a second swap a wide well in the skills
+    (last in the grid; its reach one column each side); empty bags show nothing; the crew screen's empty bag slot says '+ SPARE' and a tap
+    says how (rules.json ap.swap_item, read off C.load()'s rules). Gate THE SWAP SAYS SWAP 11/0 (tools/bohemia_fight_screen_the_swap.js).
+(2) BUILD 12/6n A HIT SAYS WHAT IT DID (fd8be508c; VOTE fight-screen-a-hit-says-what-it-did-12-6): numTag is handed the event's {hp, armour, head};
+    hitInto lays the armour torn off (a steel helmet in SVG on a head hit, stat_icons/armour.png on the body) and the heart with the health;
+    bare skin the heart alone; the tag held 1.8 beats from the landing. Gate A HIT SAYS WHAT IT DID 10/0 (tools/bohemia_fight_screen_the_hit_says.js:
+    three blows laid on the fight's own queue + AUTO to the end matched against S.log). THE REBUILT FIGHT PLAYS' tag leg re-aimed (COMBAT's, quarantined).
+(3) BUILD 12/6r THE PHONE SHAKES TO HIS EYE (111c6cd9c; VOTE fight-screen-the-phone-shakes-to-his-eye-12-6, a clip): shakeScale (one place, shakeAt
+    and kickAt's cap): a touch glass at least ours.the_hit_shakes.touch_floor 1.15 (a phone point is 1.34 laptop pixels to the eye): the phone
+    2.9 to 5.75 pt, cap 10.35 (EYES read 7.6 before and after 12/5s). THE SWITCH walked by finger in a real fight (the shake tool's part 'switch'):
+    OFF 0 of 194 frames moved, ON 38. TAB measured, not changed: THE FIGHT'S KEYS 12/0 (Tab opens the next man's sheet + camera: Battle
+    Brothers' Tab is the character screen's next brother, Grok ask 105); EYES' walk read whose turn it was. Gate THE HIT SHAKES THE GLASS 12/0 (S8, S9 new).
+(4) BUILD 12/6zb THE COMPANY'S ROUNDS ON THE BAR (c5d3aa629; VOTE fight-screen-the-company-rounds-on-the-bar-12-6): #pool beside the round
+    (tickPool, its own try at the frame's start): FIGHT.pool() plus his rounds still in the air, so it falls SHOT BY SHOT (a burst six steps; a
+    shotgun's spread one round); LOW amber at ours.gun_rounds low_at 12 flashing once, DRY red at 0, nothing on a test board. FIGHT.pooled
+    exported (one word on the export line). The look layer's fightNoTop carries #pool with the round (bohemia_ui_materials.js, UI's: one word
+    and its tin); the phone's top line reads it (P.man, the card key). Gate THE COMPANY'S ROUNDS ON THE BAR 8/0 (tools/bohemia_fight_screen_the_pool.js).
+ALSO FIXED: one hit tag, two overlapping blows: the first landing wrote over the second man's tag (numTag's token). WORLD 27's naming commit
+38fe3152e set every 'sha: PENDING' in the VOTE registry to 62933da7e (34 other cards): put back as their owners wrote them.
+FOUND, ROUTED (in the record s2): the board's weak-ring tapes (bandLabels) write a lone '-12' on the ground a tile from the hit tag (to-hit points
+lost at that ring) and '50%' (the damage share): they read like damage; for COMBAT / WEAPONS (a crosshair cell glyph on the chance tapes).
+GATES ON THE LAST TREE: THE COMPANY'S ROUNDS ON THE BAR 8/0, A HIT SAYS WHAT IT DID 10/0, THE SWAP SAYS SWAP 11/0, THE HIT SHAKES THE GLASS 12/0,
+THE FIGHT'S KEYS 12/0, VOTE TAB 66/0, DEMO BUILD 25/0, F527 16/0, THE BAG AND THE MAN 22/0, THE FIGHT'S WEIGHT 7/0. Red the same on clean main:
+THE PATCH LAYERS R2 (FIGHT 456 > 422) R5 (92 > 90), BUILD SIZE 13/8 (its inventory 57 days stale). Rule 512: the fight page about +9 KB, the phone +3 KB.
+LESSONS: (a) the fleet pushes every few minutes: commit, then rebase and restamp in one step, rebuild the VOTE registry from main's copy plus
+this lane's own cards (never merge its conflict hunks by hand: a hand merge doubled three cards); (b) a lane naming its card by replacing
+'PENDING' everywhere renames every other lane's card: replace inside your own card's line only; (c) a still of a hit tag must be a clip
+screenshot taken the moment it lands (a whole phone's still outlasts the tag).
+FOR EYES: Tab is the sheet's next man, not the turn: read #drawer's name after Tab. FOR AMMO ONE: the bar draws FIGHT.pool() (row 931 done);
+your clip can show it. FOR COMBAT ELEVEN: FIGHT.pooled is on the export line now (the bar's in-flight count); the hit tag reads e.hp, e.armour, e.head as emitted.
+NEXT, in order:
+ (1) ROW 943 (EYES 7): with the pool dry his fists are up but the phone's big STRIKE still shows his job's picture (a pistol): the strike
+     square's icon is JOB_ICON[su.job]; it should be what he will hit with (his fists, the bag's club).
+ (2) A man's nerve over him (FIGHT SCREEN 6's and 7's (1)): how Battle Brothers shows Wavering/Breaking/Fleeing on the board, then beside the bars' marks.
+ (3) The phone card's marked blocks into one card module (slices/bohemia_phone.js; cardSays is the start), the round PLUMBER 9 is not moving files.
+ (4) His votes and EYES' notes on 12/6g, 12/6n, 12/6r, 12/6zb (rule 441(b)); the shake's size is ours.the_hit_shakes alone (touch_floor for his phone).
+[bb Battle Brothers' log writes the health and the piece apart; its bag swap is 4 AP, Quick Hands the first free; its Tab is the character screen's next brother; its quiver is the count, ours the company's rounds]
+[analog horror: the receipt over the man itemises what came off him, steel first, then blood; the count on the tin goes down one click at a time]
+
 FIGHT SCREEN 7 (fight-screen-seven-01gkdyuv): 12/5 LATEST -- [the keys] [the camera] [the shake] BUILD 12/5s - THE KEYS, THE CAMERA, THE SHAKE, BUILT, NOT YET SEEN (VAMILY rule 515 (c), (e), (a), Paolo 12/5 NOTE 14; rules 480, 482, 495, 499(h), 512). VOTE fight-screen-the-keys-and-end-round-12-5, fight-screen-the-camera-on-the-fight-12-5, fight-screen-the-hit-shakes-12-5 (a clip) (stand_in).
 Record: records/BOHEMIA_FIGHT_SCREEN_THE_KEYS_THE_CAMERA_THE_SHAKE_12_5_26.md.
 (1) THE KEYS (515(c)). MEASURED FIRST: space, Enter/F and R already reached the fight from the shell (COMBAT 10/24 keyPress, UI's __BATTLE_BROTHERS_KEYS__

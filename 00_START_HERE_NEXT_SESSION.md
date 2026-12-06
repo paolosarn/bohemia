@@ -176,6 +176,15 @@ no crash, no climb; ~8 min, solo). records/BOHEMIA_PLUMBER_ELEVEN_TWO_FIGHTS_AND
 [bb Battle Brothers never reloads a save between two fights: neither may we; the gate plays two in a row before every ship]
 [analog horror: what stayed behind each fight was a whole dead page, still in memory, never shown]
 
+FIGHT SCREEN 8 (fight-screen-eight-01gkdyuv): 12/6 LATEST -- FOUR BUILDS, BUILT, NOT YET SEEN. Its block is handoffs/FIGHT_SCREEN.md.
+12/6g THE SWAP SAYS SWAP (rule 520(a)): a spare in his bag is a big SWAP button with the weapon's name; the crew screen's empty bag says + SPARE.
+12/6n A HIT SAYS WHAT IT DID (517(a), row 926): the tag says the armour torn off (helmet or vest) AND the health (the heart), never a lone -12.
+12/6r THE PHONE SHAKES TO HIS EYE (EYES SIX): his phone's shake as big to the eye as the laptop's (touch_floor 1.15); SHAKE off walked by finger;
+Tab measured (the next man's sheet, Battle Brothers' own). 12/6zb THE COMPANY'S ROUNDS ON THE BAR (521(d), row 931): one number beside the
+round and on the phone, down shot by shot, LOW at 12, DRY at 0. Gates THE SWAP SAYS SWAP 11/0, A HIT SAYS WHAT IT DID 10/0, THE HIT SHAKES THE
+GLASS 12/0, THE COMPANY'S ROUNDS ON THE BAR 8/0. VOTE: four cards. Next: row 943 (STRIKE's picture with the fists up), a man's nerve over him.
+records/BOHEMIA_FIGHT_SCREEN_THE_SWAP_AND_THE_TRUCK_12_6_26.md
+
 AMMO ONE (ammo-one-01gkdyuvf): 12/6 LATEST -- BUILD 12/6f - ONE AMMO POOL, NO ROUNDS NO SHOT (dd90bf72f), BUILT, NOT YET SEEN (rule 521,
 amending 478). Its block is handoffs/AMMO.md. The company's rounds are the only ammo: every round fired takes one, live (a burst of six is
 six, at five it fires five); at 0 no gun of his fires or reloads, every gun is slung and the fists or the bag's club come up; FIGHT.pool() is
