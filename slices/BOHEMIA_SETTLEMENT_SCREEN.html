@@ -179,6 +179,7 @@ html body #sheet.hside.hstation.on #sbody>.hlook{grid-column:2;grid-row:1;align-
 html body #sheet.hside.hstation .hlook .hlb{flex:0 0 auto;min-width:92px}
 html body #sheet.hside.hstation .acts,html body #sheet.hside.hstation .acts.two{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))!important;gap:6px;align-self:stretch!important}
 html body #sheet.hside.hstation .acts:not(.two) .act{flex-direction:column;align-items:flex-start;justify-content:center!important;gap:2px;min-width:0;padding-top:4px;padding-bottom:4px}html body #sheet.hside.hstation .acts:not(.two) .act>em{white-space:normal;border-left:0!important;padding-left:0!important;margin-left:0!important}   /* four across, the label over what it does, as the yard's choices sit (HOME BASE 9 12/6: the tank's PUT THE MEAT IN wrapped a word a line, CLEAR's line was cut) */
+html body #sheet.hside.hstation.on #sbody:has(> .hpaint) > .acts,html body #sheet.hside.hstation.on #sbody:has(> .hsign:not(.hwho)) > .acts{display:none!important}   /* HOME BASE 9 12/6: PAINT or SIGN open, its row takes the choices' place on the short glass (the tank's sheet with its cellar grew past two thirds and SIGN's OK scrolled out of reach) */
 #sheet.hside .who{gap:8px}
 #sheet.hside .face{width:48px;height:48px;flex:0 0 48px}
 /* the shelf and the bag: square slots, Battle Brothers' stash grid */
@@ -2501,9 +2502,14 @@ function homeFolk(out, hand, R){
     var g = VAR.pic ? groundNear(x, y) : {x:x, y:y}; if(g.y < b[3] + personH() * .9) g = {x:x, y:y};
     out.push({resident:true, name:r.name, says:r.says, look:look, clip:'wait', face:l[0], loop:l, beat:i % 4, x:g.x, y:g.y, ph:0}); });
   window.__HOME_FOLK = rs.map(function(r){ return r.name; });
+  var cl = S.home.call; if(cl){ var cx = (b[0] + b[2]) / 2, cy = Math.min(picH() - 4, b[3] + personH() * 1.6), cg = VAR.pic ? groundNear(cx, cy) : {x:cx, y:cy};   /* __THE_WEB_AT_HIS_DOOR__ (HOME BASE 9, rule 527): the man the web sent, at his gate */
+    out.push({caller:true, name:cl.name, says:cl.line, look:(cl.look && B && B.has && B.has(cl.look)) ? cl.look : hand[(ORDER.length + 30) % hand.length], clip:'wait', face:'S', loop:['S'], beat:0, x:cg.x, y:cg.y, ph:0}); }
   try{ homeWorkers(out); }catch(e){}   /* __HIS_PLACE_SEEN_AS_HE_WILL_SEE_IT__: his men at his own buildings */
   try{ homeStaff(out); }catch(e){}   /* __THE_CAMP_WORKS_AT_HIS_PLACE__ (STAFF 2): his camp's people at their work, each with his cart */
 }
+/* read only, for the gate: where the man at his gate stands on the glass now (his middle), null when nobody is there (HOME BASE 9, rule 527) */
+window.__HOME_CALLER_AT = function(){ try{ var o = (HF.ppl || []).filter(function(q){ return q.p && q.p.caller; })[0]; if(!o || !HF.on || !HF.el) return null; var r = HF.el.getBoundingClientRect(), V = homeFeedV(), k = V.W / V.w;
+  return { x: r.left + V.X + (o.x - V.x) * k, y: r.top + V.Y + (o.y - o.h * .45 - V.y) * k, name: o.p.name }; }catch(e){ return null; } };
 /* read only, for the gate: where each resident stands on the glass now (his middle, where a finger lands) */
 window.__HOME_FOLK_AT = function(){ try{ var r = document.getElementById('scene').getBoundingClientRect(), H = personH() * view.s;
   return (VAR && VAR.folk || []).filter(function(p){ return p.resident; }).map(function(p){ return { name: p.name, x: r.left + view.ox + p.x * view.s, y: r.top + view.oy + p.y * view.s - H * .45 }; }); }catch(e){ return []; } };
@@ -2516,6 +2522,26 @@ function homeResidentTalk(p){
   var n = document.createElement('div'); n.className = 'nm'; n.textContent = String(p.name).toUpperCase() + '  ·  LIVES HERE'; sy.appendChild(n);
   var pp = document.createElement('p'); pp.textContent = line; sy.appendChild(pp); w.appendChild(sy); body.appendChild(w);
   window.__HOME_TALK = { name: p.name, line: line };
+  show();
+}
+/* ==== __THE_WEB_AT_HIS_DOOR__ (HOME BASE 9 12/6, VAMILY rule 527, records/BOHEMIA_HOME_BASE_THE_WEB_AT_HIS_DOOR_12_6_26.md): the man a
+   leader sent to his gate, his face and his mouth, the ask, two or three choices; the answer is the map's (BohemiaHomeMap.callAnswer),
+   what it does is said from the same mouth, and he walks out of the shot. ==== */
+function homeCallerTalk(p, said){
+  S.open = 'person'; S.person = p;
+  var C = S.home && S.home.call, body = document.getElementById('sbody'); body.textContent = '';
+  var line = said || (C ? C.line : p.says) || '';
+  var w = document.createElement('div'); w.className = 'who'; w.appendChild(mouth(face(null, 'home-caller:' + p.name, p.look), line));
+  var sy = document.createElement('div'); sy.className = 'say';
+  var nm = document.createElement('div'); nm.className = 'nm'; nm.textContent = String(p.name); sy.appendChild(nm);
+  var pp = document.createElement('p'); pp.textContent = line; sy.appendChild(pp); w.appendChild(sy); body.appendChild(w);
+  if(C && !said){ var acts = document.createElement('div'); acts.className = 'acts two'; var t0 = performance.now(), HM = homeMap();
+    (C.choices || []).forEach(function(ch){ var b = act(ch.label, ch.short || ch.sub || '', function(){ if(performance.now() - t0 < 450) return;
+      var r = HM && HM.callAnswer ? HM.callAnswer(ch.id) : null; if(!r || !r.ok) return;
+      homeRefresh(); VAR.folk = (VAR.folk || []).filter(function(q){ return !q.caller; }); HF.dirty = true; homeCallerTalk(p, r.said || ''); }, !!ch.off);
+      b.dataset.call = ch.id; acts.appendChild(b); });
+    body.appendChild(acts); }
+  window.__HOME_CALLER = { name: p.name, line: line, said: !!said, choices: C && !said ? (C.choices || []).map(function(c){ return c.id; }) : [] };
   show();
 }
 function homeClear(i){
@@ -2948,9 +2974,10 @@ function homeFeedPeople(){ var F = (VAR && VAR.folk) || [], M = HF.M, sh = HF.fi
   var front = (homeFeedRows().front || []), ri = 0, job = homeJobLots();   /* __HIS_PLACE_HIS_WAY__: who lives there and works a build stands at it */
   F.forEach(function(p){ var n = null, side = 0, jb = false;
     if(p.works && at[p.works]) { n = at[p.works]; side = 1; } else if(p.resident && job[p.name] && T[job[p.name]]){ n = job[p.name]; side = -1; jb = true; } else if(p.resident){ n = front[ri % Math.max(1, front.length)]; side = ri < front.length ? -1 : 1; ri++; }
+    else if(p.caller){ n = front[Math.floor(front.length / 2)]; side = -1; }   /* __THE_WEB_AT_HIS_DOOR__: the man at his gate, the front row's middle */
     if(!n || !T[n]) return; var b = T[n], hpx = Math.max(9, (b[2] - b[0]) * .22);
     var px = (side < 0 ? b[0] + (b[2] - b[0]) * .25 : b[2] - (b[2] - b[0]) * .22);
-    out.push({ p: p, n: n, x: px, y: b[3] - 1, h: hpx, job: jb, face: p.works ? (side > 0 ? 'NW' : 'NE') : jb ? 'NE' : (p.face || 'S') }); });   /* __THE_CAMERAS_ON_PATROL__: a man at work faces his building, up the lot */
+    out.push({ p: p, n: n, x: p.caller ? (b[0] + b[2]) / 2 : px, y: b[3] - 1, h: hpx, job: jb, face: p.works ? (side > 0 ? 'NW' : 'NE') : jb ? 'NE' : (p.face || 'S') }); });   /* __THE_CAMERAS_ON_PATROL__: a man at work faces his building, up the lot */
   try{ homeFeedStaff(F, out, T, at, front); }catch(e){}   /* __THE_CAMP_WORKS_AT_HIS_PLACE__ (STAFF 2): his camp's people on the footage */
   HF.ppl = out; return out; }
 /* __THE_STATION__ (HOME BASE 4, 11/26, VAMILY rule 481(b), his NO on the grinder's screen: 'this has to be made for horizontal and
@@ -3350,6 +3377,7 @@ function homeStationLay(){ var sh = document.getElementById('sheet'); if(!sh) re
   if(!sh.classList.contains('on')){ if(HST.on){ HST.on = false; HST.k = null; HST.outAt = performance.now(); HF.dirty = true; window.__HOME_STATION = null; } return; }   /* closing: the camera comes back out at once, not at the patrol's pace */   /* closing: the sheet slides out as it stood, the camera glides back */
   var k = (HF.on && !HST.off && S.open && /^h\d+$/.test(S.open)) ? S.open : null;
   if(!k && HF.on && !HST.off && S.open === 'person' && S.person && S.person.resident && homeLookOn()) k = 'p:' + S.person.name;   /* __HIS_PLACE_HIS_WAY__: one who lives there, a station */
+  if(!k && HF.on && !HST.off && S.open === 'person' && S.person && S.person.caller) k = 'p:' + S.person.name;   /* __THE_WEB_AT_HIS_DOOR__: the man at his gate, a station */
   if(!k && HF.on && !HST.off && S.open === 'hname' && homeLookOn()) k = 'gate';   /* the name: the camera on the plate at his gate */
   var n = k ? homeStationLot(k) : null, on = n != null, side = on && view.W > view.H;
   sh.classList.toggle('hstation', on); sh.classList.toggle('hside', side);
@@ -5775,6 +5803,7 @@ function askCrowd(p){
 }
 function openPerson(p, said){
   try{ leadToPerson(p); }catch(e){}   /* __THE_WALK_UP__: he walks up to the man you tapped while the talk opens */
+  if(p.caller){ homeCallerTalk(p); return; }   /* __THE_WEB_AT_HIS_DOOR__ (HOME BASE 9, rule 527) */
   if(p.campMan || p.crewMan){ campMan(p); return; }   /* __THE_CAMP__ and __YOUR_CREW_LIVES_IN_THE_TOWN__: one of yours, on the crew screen */
   if(p.campFollower){ openB('f_' + p.follower); return; }   /* __THE_RETINUE__ (RETINUE 11/7): a follower by his piece opens the retinue */
   if(p.staffHome){ var r0 = window.BohemiaCamp && BohemiaCamp.row ? BohemiaCamp.row(p.follower) : null; heard(p.name + ': ' + ((r0 && r0.name === p.name && r0.ask) || (r0 && r0.does) || '')); return; }   /* STAFF 2: one of his camp at his place says his line; draft:true */

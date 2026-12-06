@@ -11210,6 +11210,14 @@ GATES = [
      "sideways, real taps: C3 the tank's sheet says the cellar and its days, PUT and TAKE at 44 px, along the bottom, the phone aside; C4 PUT; C5 a day on "
      "the map's own clock: the stash's control cut gone, the cellar's cuts half a day left; C6 TAKE, their names true; C7 the cold room beside it sets x4; "
      "P planted the hold at the stash's pace. About 2 minutes a way", True),
+    ('THE WEB AT HIS DOOR', ['node', 'gates/the_web_at_his_door_gate.js'],
+     "HOME BASE 9 gate, 12/6, VAMILY rule 527 (PAOLO 12/6: 'the leaders of settlements interacting with each other... I want the world to feel like it's "
+     "interacting'; the brief: an envoy can come to his door, a feud can reach it; research records/BOHEMIA_HOME_BASE_THE_WEB_AT_HIS_DOOR_12_6_26.md): "
+     "ENGINE W1 a feud between towns near his place calls a SIDE man from the nearer, a trade an ASK man, far towns nobody, one at a time, three days "
+     "and he is gone (a no), kept; W2 a side moves both bars and owes the other's crew, NOBODY'S both a little, GIVE takes the goods (dark when short), a "
+     "second NO owes a crew. ON THE DEMO upright and sideways, real taps: W3 the man at his gate on the footage, his face, name, ask and three choices at "
+     "44 px along the bottom; W4 a side: both bars moved, the other town's crew walking at his place, the man gone, what happens next said; W5 the real "
+     "web on the map's clock read by his place; P planted his place out of the web, no man. About 3 minutes a way", True),
     ('THE TURF DRAFT IS THE SAME', ['node', 'gates/turf_draft_is_the_same_gate.js'],
      "HOME BASE 8 gate, 12/5, ask row 794, VAMILY rules 480(c), 495(a), 512: the second PLANT HERE froze the phone 857 to 897 ms at 4x and 432 ms of it was "
      "engine/bohemia_towns.js turf()'s draft scanning every block for every faction for every pick; the draft now keeps each faction's frontier. T1 on 8 "

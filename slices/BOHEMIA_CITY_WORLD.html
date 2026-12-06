@@ -17781,7 +17781,8 @@ function advance(mins){
   daySync();
   try{ huntHoldTick(); }catch(_e){}   /* __A_RETREAT_GETS_HIM_AWAY__: a crew holding its field, on the clock */
   try{ if(window.BohemiaCarcass && BohemiaCarcass.tick) BohemiaCarcass.tick(mins); }catch(_e){}
-  try{ homeCoolTick(mins); }catch(_e){}   /* __THE_COOL_PLACE__ (HOME BASE 9, rule 535(b)): the cuts kept at his place, on the same clock, slower */   /* __THE_CARCASS__ (WORLD 12, rule 426(e)): a kill nobody takes is gone after two game days, with no clock shown */
+  try{ homeCoolTick(mins); }catch(_e){}   /* __THE_COOL_PLACE__ (HOME BASE 9, rule 535(b)): the cuts kept at his place, on the same clock, slower */
+  try{ homeCallTick(); }catch(_e){}   /* __THE_WEB_AT_HIS_DOOR__ (HOME BASE 9, rule 527): the leaders' web reaches his gate, a day at a time */   /* __THE_CARCASS__ (WORLD 12, rule 426(e)): a kill nobody takes is gone after two game days, with no clock shown */
   if(was==='awake'&&DAY.phase==='ended'){
     /* __THE_DAY_ENDS_ON_YOU__ (9/5, SOUNDS lane) -- THE DOOR THAT CLOSES ON YOU.
        MEASURED: driving the clock from 06:00 to nightfall on the real surface
@@ -72271,7 +72272,7 @@ function homeState(){
            look: HOME.lookOff ? null : JSON.parse(JSON.stringify(BohemiaHome.lookOf(r))), lookRows: D.look || null,
            locks: homeLocks(), lockWords: (D.unlocks && D.unlocks.progress) || null,
            firstDesk: r.planted ? BohemiaHome.firstDesk(homeLocks(), homeFlowFacts().booked) : null, firstWords: (D.flow && D.flow.first_desk) || null,
-           cool: homeCoolState() };   /* HOME BASE 9 (rule 535(b)): the cool place and what it holds */   /* plan G (HOME BASE 7): until his first build is booked the desk shows three and MORE */   /* rule 497: what he has earned and how the rest is earned */   /* __HIS_PLACE_HIS_WAY__: what he changed, and the paints and words */   /* WHAT YOU BUILD OPENS A DOOR (rule 445(b)): which build opens which of his place's doors */
+           cool: homeCoolState(), call: homeCallState() };   /* HOME BASE 9 (rule 535(b)): the cool place and what it holds; (rule 527) the man at his gate */   /* plan G (HOME BASE 7): until his first build is booked the desk shows three and MORE */   /* rule 497: what he has earned and how the rest is earned */   /* __HIS_PLACE_HIS_WAY__: what he changed, and the paints and words */   /* WHAT YOU BUILD OPENS A DOOR (rule 445(b)): which build opens which of his place's doors */
 }
 /* ==== __THE_COOL_PLACE__ (HOME BASE 9 12/6, VAMILY rule 535(b): 'sealed and kept cool (the storm drains, a cooler, a cellar at his
    place) longer still'; research records/BOHEMIA_HOME_BASE_THE_COOL_PLACE_12_6_26.md). MEASURED: a cut taken home turned in a day like
@@ -72303,6 +72304,46 @@ function homeCoolTake(){ var r = homeRec(), C = window.BohemiaCarcass; if (!r ||
 function homeCoolTick(mins){ var r = HOME.rec, C = window.BohemiaCarcass; if (!r || !r.cool || !r.cool.length || !C || !C.age) return;
   var gone = BohemiaHome.coolAge(r, mins, homeCoolHere(), homeCoolK(), C.age); homeSave();
   if (gone){ var W = homeCoolWords(); window.__HOME_COOL_GONE = (window.__HOME_COOL_GONE | 0) + gone; try { travelSay(String(W.gone || 'Down there {cuts} turned.').replace('{cuts}', gone === 1 ? 'a cut' : gone + ' cuts')); } catch (_e) {} } }
+/* ==== __THE_WEB_AT_HIS_DOOR__ (HOME BASE 9 12/6, VAMILY rule 527: 'the leaders of settlements interacting with each other... I want the
+   world to feel like it's interacting with each other too'; research records/BOHEMIA_HOME_BASE_THE_WEB_AT_HIS_DOOR_12_6_26.md). MEASURED:
+   the leaders' web left his place out on purpose (bohemia_leaders_live.js towns(): mine(n)), so no act ever touched it. NOW, a day at a
+   time on the map's own clock: an act of the web between towns near his place calls a man from the nearer town to his gate (the rules
+   are the engine's, BohemiaHome.callTick / callAnswer); his answer moves the towns' own bars (BohemiaJobKinds.hear, relations.json
+   acts); a side he picks or a second NO sends that town's crew at his place, the raid he knows (BohemiaLivingMap.crewAt, only that town,
+   into the map's parties: he sees it coming, he fights it at his gate on what he built, or the world settles it). ==== */
+function homeCallWords(){ return (HOME.data && HOME.data.callers && HOME.data.callers.words) || {}; }
+function homeCallFill(t, v){ return String(t || '').replace(/\{(\w+)\}/g, function(m, k){ return v[k] != null ? String(v[k]) : m; }); }
+function homeNear(){ var r = homeRec(), out = {}, bs = null; if (!r || !r.planted) return out; try { bs = ctBases(); } catch (_e) {} if (!bs) return out;
+  for (var n in bs) if (bs[n] && n !== homeMine()) out[n] = Math.max(Math.abs((bs[n].x | 0) - r.planted.x), Math.abs((bs[n].y | 0) - r.planted.y)); return out; }
+function homeLeaderOf(town){ try { var L = window.BohemiaLeadersLive, w = L && L.web(); return w ? BohemiaLeaders.leader(w, town) : null; } catch (_e) { return null; } }
+function homeCallTick(){ var r = HOME.rec, L = window.BohemiaLeadersLive; if (!r || !r.planted || !L || !window.BohemiaLeaders || !L.ready()) return;
+  var d = homeDay(); if (HOME.callDay === d) return; HOME.callDay = d;
+  var w = L.web(); if (!w) return; var res = BohemiaHome.callTick(r, BohemiaLeaders.acts(w, Math.max(1, d - 4), d), homeNear(), d), W = homeCallWords();
+  if (res.left) try { travelSay(homeCallFill(W.left, { town: res.left.town })); } catch (_e) {}
+  if (res.opened) { window.__HOME_CALL = { opened: res.opened, at: d }; try { travelSay(homeCallFill(W.here, { town: res.opened.town })); } catch (_e) {} }
+  homeCallSend(); homeSave(); }
+/* the crews the web owes his gate, sent once each */
+function homeCallSend(){ var r = HOME.rec; if (!r) return; BohemiaHome.callOwed(r).forEach(function(town){ homeCrewFrom(town); }); }
+function homeCrewFrom(town){ var seats = turfSeats() || [], ps = partiesAll() || [], n = homeMine(), seat = seats.filter(function(s){ return s.faction === n; })[0]; if (!seat) return false;
+  var crew = BohemiaLivingMap.crewAt(seats, seat, { friend: function(f){ return f !== town; } }); if (!crew) return false;
+  ps.push(crew); window.__HOME_CREW_SENT = (window.__HOME_CREW_SENT || []).concat([{ from: town, id: crew.id, day: homeDay() }]);
+  try { raidSay(homeCallFill(homeCallWords().coming, { town: town })); } catch (_e) {} return true; }
+function homeCallState(){ var r = HOME.rec; if (!r || !r.planted || !r.calls || !r.calls.open) return null;
+  var c = r.calls.open, W = homeCallWords(), ld = homeLeaderOf(c.town), leader = ld ? String(ld.name || ld.title || c.town) : String(c.town);
+  leader = leader.toLowerCase().replace(/(^|[\s'-])([a-z])/g, function(m, a, b){ return a + b.toUpperCase(); });   /* said in a sentence: Nolan Gaines, never NOLAN GAINES */
+  var v = { leader: leader, town: String(c.town).toUpperCase(), other: c.other };
+  return { town: c.town, other: c.other, kind: c.kind, day: c.day, leader: leader, look: ld && ld.look || null,
+           name: homeCallFill(W.name, { town: v.town, leader: leader.toUpperCase() }), line: homeCallFill(W[c.kind] || W.side, v),
+           choices: BohemiaHome.callChoices(c, homeSupplies(), ((r.calls.no || {})[c.town]) | 0), words: W }; }
+function homeCallAnswer(choice){ var r = homeRec(); if (!r) return { ok: false, why: 'NOT_READY' };
+  var st = homeCallState(), res = BohemiaHome.callAnswer(r, choice, homeSupplies()); if (!res.ok) return res;
+  res.hear.forEach(function(h){ try { if (window.BohemiaJobKinds && BohemiaJobKinds.hear) BohemiaJobKinds.hear(h.town, h.act, 'call:' + res.call.n); } catch (_e) {} });
+  if (res.take){ var w = wagonGet() || {}; for (var k in res.take) w[k] = Math.max(0, (w[k] | 0) - (res.take[k] | 0)); wagonPut(w); }
+  homeCallSend(); homeSave(); try { saveNow('home:call'); } catch (_e) {}
+  var W = homeCallWords(), K = r.calls || {}, again = choice === 'no' && (K.no || {})[res.call.town] >= 2;
+  var said = res.call.kind === 'side' ? (choice === 'nobody' ? W.said_nobody : homeCallFill(W.said_side, { against: res.crew })) : choice === 'give' ? homeCallFill(W.said_give, { leader: st ? st.leader : res.call.town }) : (again ? W.said_no_twice : W.said_no);
+  window.__HOME_CALL = { answered: choice, call: res.call, hear: res.hear, crew: res.crew, at: homeDay() };
+  return { ok: true, said: said, crew: res.crew, hear: res.hear }; }
 /* (b) plant where he stands; the engine refuses a second time and a block the grade says no to */
 function homePlant(){
   var r = homeRec(); if (!r || !HOME.data) return { ok: false, why: 'NOT_READY' };
@@ -72721,7 +72762,7 @@ function homeGoIn(){ var r = homeRec(); if (!r || !r.planted) return false; try 
    cue to the screen that draws the plots (it owns them); nothing is drawn here */
 function homeCue(what, still){ var o = { what: String(what || ''), t: Math.round(performance.now()), sent: false }; HOME.cues = (HOME.cues || []).concat([o]).slice(-6);   /* read hook: BohemiaHomeMap.cues() */
   try { if (!homeFlowFacts().inside) { o.why = 'not inside'; return false; } LOOP.frame.contentWindow.postMessage({ type: 'BOHEMIA_HOME_CUE', what: o.what, still: !!still }, '*'); o.sent = true; return true; } catch (_e) { o.why = String(_e && _e.message || _e).slice(0, 80); return false; } }
-window.BohemiaHomeMap = { coolPut: homeCoolPut, coolTake: homeCoolTake, cool: homeCoolState, townJobs: homeTownJobs, earnWhere: homeEarnWhere, placeBuild: homePlaceBuild, press: homePress, watch: homeWatch, train: homeTrain, trainedAll: homeTrainedAll, give: homeGive, bossGifts: homeBossGifts, state: homeState, plant: homePlant, rawSeat: homeRawSeat, plantAt: homePlantAt, payGoods: homePayGoods, morning: homeMorning, workers: homeWorkers, choose: homeChoose, rename: homeRename, go: homeGo, probe: homeProbe, offer: homeOffer, billNight: homeBillNight, rec: homeRec, label: homeLabel, grind: homeGrind, grinder: homeGrinderNow, grinderState: function(){ return grindReady() ? grindSt() : null; }, grinderShows: grindShows, grinderFight: grindFightHome,
+window.BohemiaHomeMap = { coolPut: homeCoolPut, coolTake: homeCoolTake, cool: homeCoolState, callAnswer: homeCallAnswer, call: homeCallState, townJobs: homeTownJobs, earnWhere: homeEarnWhere, placeBuild: homePlaceBuild, press: homePress, watch: homeWatch, train: homeTrain, trainedAll: homeTrainedAll, give: homeGive, bossGifts: homeBossGifts, state: homeState, plant: homePlant, rawSeat: homeRawSeat, plantAt: homePlantAt, payGoods: homePayGoods, morning: homeMorning, workers: homeWorkers, choose: homeChoose, rename: homeRename, go: homeGo, probe: homeProbe, offer: homeOffer, billNight: homeBillNight, rec: homeRec, label: homeLabel, grind: homeGrind, grinder: homeGrinderNow, grinderState: function(){ return grindReady() ? grindSt() : null; }, grinderShows: grindShows, grinderFight: grindFightHome,
   setLook: homeSetLook, lookOff: function(v){ HOME.lookOff = !!v; return HOME.lookOff; }, flowFacts: homeFlowFacts, goIn: homeGoIn, cue: homeCue, cues: function(){ return (HOME.cues || []).slice(); }, spots: homeSpots, screenOf: homeScreenOf, locks: homeLocks, lockFacts: homeLockFacts };   /* __THE_GRINDER__ (HOME BASE 3): grind, grinder (what the pile makes now), grinderState for gates; __HIS_PLACE_HIS_WAY__ (HOME BASE 5): setLook, and lookOff for the gate's planted legs only */
 /* ==== /__HOME_BASE__ ==== */
 </script>

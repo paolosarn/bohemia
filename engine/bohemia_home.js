@@ -445,6 +445,61 @@
     rec.cool = H.filter(function (it) { if (ageFn(it, mins / coolPace(it, here, K))) return true; gone++; return false; });
     return gone;
   }
+  /* ---------------- THE WEB AT HIS DOOR (HOME BASE 9 12/6, VAMILY rule 527: 'the leaders of settlements interacting with each other...
+     I want the world to feel like it's interacting'; the brief: when the leaders' web touches his place, an envoy can come to his door and
+     a feud can reach it; research records/BOHEMIA_HOME_BASE_THE_WEB_AT_HIS_DOOR_12_6_26.md) ----------------
+     The web's acts (engine/bohemia_leaders.js hist: {n, day, act, a, b, c}) between towns near his place call a man to his gate: a FEUD
+     asks whose side his gate is on, a feast, a trade or a debt asks for what his place makes. One man at a time; he waits wait_days.
+     A side or a second NO marks that town OWED: its crew comes (the map sends the raid he knows). Words and numbers: home_base.json
+     callers. Pure: rec.calls = { open, seen, no: {town: n}, owed: [town] }. */
+  function callers() { return (D && D.callers) || {}; }
+  function callsOf(rec) { if (!rec.calls) rec.calls = { open: null, seen: -1, no: {}, owed: [] }; return rec.calls; }
+  function owe(K, town) { if (K.owed.indexOf(town) < 0) K.owed.push(town); }
+  /* near: {town: blocks from his place}; acts: the web's acts up to today */
+  function callTick(rec, acts, near, day) {
+    var C = callers(), out = { opened: null, left: null }; if (!rec || !planted(rec)) return out;
+    var K = callsOf(rec), wait = +C.wait_days || 3, R = +C.near_blocks || 14, since = Math.max((rec.planted.day | 0), day - wait);
+    if (K.open && day - K.open.day >= wait) { var t = K.open.town; K.no[t] = (K.no[t] | 0) + 1; out.left = K.open; if (K.no[t] >= (+C.no_twice || 2)) owe(K, t); K.open = null; }   /* silence is a no */
+    var pick = null;
+    (acts || []).forEach(function (A) {
+      if (!A || A.day > day || (A.n | 0) <= K.seen) return;
+      if (!K.open && !pick && A.day >= since) {
+        var kind = A.act === 'feud' ? 'side' : (C.ask && C.ask[A.act]) ? A.act : null, da = near[A.a], db = near[A.b];
+        if (kind && A.a && A.b && (da <= R || db <= R)) {
+          var ea = da == null ? 1e9 : da, eb = db == null ? 1e9 : db, from = kind === 'side' ? (ea <= eb ? A.a : A.b) : (ea <= R ? A.a : A.b);
+          pick = { n: A.n | 0, kind: kind, act: A.act, town: from, other: from === A.a ? A.b : A.a, day: day }; } }
+    });
+    (acts || []).forEach(function (A) { if (A && A.day <= day && (A.n | 0) > K.seen) K.seen = A.n | 0; });
+    if (pick) { K.open = pick; out.opened = pick; }
+    return out;
+  }
+  /* what his answer does: who hears what (the towns' bars, relations.json acts), what leaves his supplies, which town's crew comes */
+  function callChoices(call, have, noes) {
+    var C = callers(), W = C.words || {}; if (!call) return [];
+    if (call.kind === 'side') return [{ id: 'a', label: String(call.town).toUpperCase(), town: call.town, sub: fillW(W.side_sub || '{against} COMES FOR YOU', { against: String(call.other).toUpperCase() }) },
+      { id: 'b', label: String(call.other).toUpperCase(), town: call.other, sub: fillW(W.side_sub || '{against} COMES FOR YOU', { against: String(call.town).toUpperCase() }) },
+      { id: 'nobody', label: W.nobody || "NOBODY'S", sub: W.nobody_sub || 'BOTH OF THEM REMEMBER' }];   /* what each does, said on it (the research: a choice he can read the price of) */
+    var g = (C.ask[call.kind] || {}).goods || {}, short = Object.keys(g).some(function (k) { return ((have || {})[k] | 0) < (g[k] | 0); });
+    return [{ id: 'give', label: fillW(W.give || 'GIVE {goods}', { goods: goodsSay(g) }), goods: g, off: short, short: short ? fillW(W.short || 'YOU HAVE {have}', { have: goodsSay(pickGoods(have, g)) }) : null, sub: W.give_sub || 'THEY OWE YOU' },
+      { id: 'no', label: W.no || 'NO', sub: fillW(((noes | 0) + 1 >= (+C.no_twice || 2) ? W.no_sub_twice : W.no_sub) || '', { town: String(call.town).toUpperCase() }) }];   /* noes: his NOs to this town so far; the one that sends their crew says so */
+  }
+  function goodsSay(g) { return Object.keys(g || {}).map(function (k) { return (g[k] | 0) + ' ' + String(k).toUpperCase(); }).join(' '); }
+  function pickGoods(have, g) { var o = {}; for (var k in g) o[k] = (have || {})[k] | 0; return o; }
+  function fillW(t, v) { return String(t || '').replace(/\{(\w+)\}/g, function (m, k) { return v[k] != null ? String(v[k]) : m; }); }
+  function callAnswer(rec, choice, have) {
+    var C = callers(), R = C.rel || {}, K = callsOf(rec), call = K.open; if (!call) return { ok: false, why: 'NOBODY_THERE' };
+    var ch = callChoices(call, have, (K.no || {})[call.town]).filter(function (c) { return c.id === choice; })[0]; if (!ch) return { ok: false, why: 'NOT_A_CHOICE' };
+    if (ch.off) return { ok: false, why: 'SHORT' };
+    var out = { ok: true, call: call, choice: choice, hear: [], take: null, crew: null };
+    if (call.kind === 'side') {
+      if (choice === 'nobody') { out.hear.push({ town: call.town, act: R.nobody || 'negotiation_fail' }, { town: call.other, act: R.nobody || 'negotiation_fail' }); }
+      else { var side = ch.town, against = side === call.town ? call.other : call.town; out.hear.push({ town: side, act: R.side || 'favor' }, { town: against, act: R.against || 'offensive_action' }); out.crew = against; owe(K, against); }
+    } else if (choice === 'give') { out.hear.push({ town: call.town, act: R.give || 'civilian_contract_poor' }); out.take = ch.goods; }
+    else { out.hear.push({ town: call.town, act: R.no || 'negotiation_fail' }); K.no[call.town] = (K.no[call.town] | 0) + 1; if (K.no[call.town] >= (+C.no_twice || 2)) { owe(K, call.town); out.crew = call.town; } }
+    K.open = null; return out;
+  }
+  /* the map sends the crews it owes, once each */
+  function callOwed(rec) { var K = callsOf(rec), o = K.owed.slice(); K.owed = []; return o; }
   function save(rec) { try { return JSON.stringify(rec); } catch (e) { return null; } }
   function load(txt, seed) {
     var r = null; try { r = JSON.parse(txt || 'null'); } catch (e) { r = null; }
@@ -458,7 +513,8 @@
               lookOf: lookOf, setLook: setLook, signText: signText, step: step, bestMan: bestMan, spots: spots, gives: gives, locks: locks, isOpen: isOpen,
               /* STAFF 3 (rule 499): one way judged, and how far along it is, for the camp book's earned followers */ wayMet: lockMet, wayHave: wayHave,
               /* HOME BASE 7 (plan G) */ firstDesk: firstDesk,
-              /* HOME BASE 9 (rule 535(b)) */ coolKinds: coolKinds, coolHere: coolHere, coolPace: coolPace, coolHeld: coolHeld, coolPut: coolPut, coolTake: coolTake, coolAge: coolAge };
+              /* HOME BASE 9 (rule 535(b)) */ coolKinds: coolKinds, coolHere: coolHere, coolPace: coolPace, coolHeld: coolHeld, coolPut: coolPut, coolTake: coolTake, coolAge: coolAge,
+              /* HOME BASE 9 (rule 527) */ callTick: callTick, callChoices: callChoices, callAnswer: callAnswer, callOwed: callOwed, callsOf: callsOf };
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
   root.BohemiaHome = API;
 })(typeof window !== 'undefined' ? window : this);
