@@ -4,7 +4,8 @@
    walkingNear), never in the first minute (BohemiaBosses.last().askFrom) nor the minute's hush after a boss falls (hushTo), never while
    he stands still. A gate that wants her ask walks
    him past her, the way a stranger would: to a block in sight of the sign that is no town, by a route that never passes within one
-   block of the sign (so the sign stays unread), the farthest such block from where he stands. Returns her card, or null.
+   block of the sign (so the sign stays unread), the farthest such block from where he stands; when every way round passes the sign
+   (it stands on the only road), toward it, stopping two blocks short. Returns her card, or null.
 
    const { walkPast } = require('./tools/bohemia_bosses_walk_past.js');
    const ak = await walkPast(fr, page, 'THE POT');   // fr: the map's frame, page: the top page */
@@ -30,7 +31,11 @@ async function walkPast(fr, page, n, ms) {
       }
       out.sort((a, b) => b[0] - a[0]);
       const pick = out[Math.min(k * 3, out.length - 1)];
-      return pick ? [pick[1], pick[2]] : null;
+      if (pick) return [pick[1], pick[2]];
+      /* the sign on the only road (every way round passes it): walk toward it and stop two blocks short, still in her sight */
+      const p = cityRoute(city.x, city.y, s.x, s.y); if (!p || p.length < 2) return null;
+      for (let i = p.length - 1; i >= 1; i--) { const q = p[i], d = Math.max(Math.abs(q[0] - s.x), Math.abs(q[1] - s.y)); if (d >= 2 && d <= sight && !loopTownAt(q[0], q[1], 1) && (q[0] !== city.x || q[1] !== city.y)) return [q[0], q[1]]; }
+      return null;
     }, [n, k]).catch(() => null);
     if (!t) return null;
     await fr.evaluate((c) => { if (TRAVEL_SPEED === 0) travelSpeedSet(TRAVEL_SPEED_LAST || 1); try { travelSpeedSet(4); } catch (e) {} const r = travelTo(0, 0, c); try { travelGoes(); } catch (e) {} return !!r; }, t).catch(() => false);

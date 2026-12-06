@@ -114,7 +114,11 @@ async function run(prof) {
     }
     s = await st();
     /* A2: walk to the sign; his place is marked; walk to his place */
-    if (s.boss.sign && s.boss.sign.n === n) { await go([s.boss.sign.x, s.boss.sign.y]); await settle(); }
+    /* rule 560(a): she speaks on his walk past her, so a late ask can stop the walk to the sign: answered the way a stranger would
+       (YES, then GOT IT), and the walk to the sign goes on */
+    const lateAsk = async () => { for (let k = 0; k < 3; k++) { const c = await fr.evaluate((n) => { const c = window.__BOSS_CARD, el = document.getElementById('roadcard'); return c && el && c.n === n && /^asker/.test(c.kind) ? c.kind : null; }, n).catch(() => null);
+        if (!c) return; await pressCard(0); await page.waitForTimeout(700); } };
+    for (let k = 0; k < 3; k++) { s = await st(); if (!(s.boss.sign && s.boss.sign.n === n) || s.boss.found[n]) break; await go([s.boss.sign.x, s.boss.sign.y]); await settle(); await lateAsk(); }
     s = await st(); const f = s.boss.found[n];
     if (!f) { ok('A2 ' + n + ': his place is marked', false, 'the sign was not read; he is at ' + s.at.join(',')); break; }
     /* L2: one of his own men reads the thing out */
