@@ -18535,11 +18535,17 @@
       2233,
       532
      ],
+     "arena": [
+      797,
+      731,
+      1188,
+      1062
+     ],
      "train": [
-      861,
-      770,
-      1137,
-      987
+      1398,
+      826,
+      1570,
+      1078
      ]
     },
     "doors": {
@@ -18586,6 +18592,10 @@
      "train": [
       999,
       987
+     ],
+     "arena": [
+      992,
+      1062
      ]
     },
     "entrance": {
@@ -18662,9 +18672,9 @@
      },
      "posts": {
       "box": [
-       37,
+       40,
        1171,
-       352,
+       349,
        1229
       ],
       "kind": "posts"
@@ -18709,9 +18719,15 @@
      ],
      "train": [
       433,
-      1349,
+      1272,
       576,
       1517
+     ],
+     "arena": [
+      8,
+      1315,
+      400,
+      1646
      ]
     },
     "doors": {
@@ -18758,6 +18774,10 @@
      "train": [
       504,
       1517
+     ],
+     "arena": [
+      204,
+      1646
      ]
     },
     "entrance": {
@@ -18776,7 +18796,10 @@
      ]
     },
     "zoom_max": 2.5,
-    "cook8": "the plain upright: the drawing for neither phone side cut at the plan's south edge (COOK EIGHT 12/4, one scene drawn three ways)"
+    "cook8": "the plain upright: the drawing for neither phone side cut at the plan's south edge (COOK EIGHT 12/4, one scene drawn three ways)",
+    "sided": {
+     "arena": "right"
+    }
    },
    "boxes": {
     "smith": [
@@ -18815,17 +18838,62 @@
      2233,
      532
     ],
+    "arena": [
+     797,
+     731,
+     1188,
+     1062
+    ],
     "train": [
-     861,
-     770,
-     1137,
-     987
+     1398,
+     826,
+     1570,
+     1078
     ]
    },
    "glide": {
     "beat_ms": 500,
     "ease": "MOTION's curve (rule 229)",
     "pieces": [
+     {
+      "id": "mob.the_pit.arena",
+      "name": "the_pit",
+      "roles": [
+       "arena"
+      ],
+      "wide": {
+       "box": [
+        197,
+        731,
+        588,
+        1062
+       ],
+       "foot": [
+        392,
+        1062
+       ],
+       "foot_m": [
+        15.13,
+        13.0
+       ]
+      },
+      "tall": {
+       "box": [
+        8,
+        1315,
+        400,
+        1646
+       ],
+       "foot": [
+        204,
+        1646
+       ],
+       "foot_m": [
+        22.82,
+        5.75
+       ]
+      }
+     },
      {
       "id": "mob.barber",
       "name": "barber",
@@ -18967,9 +19035,9 @@
       },
       "tall": {
        "box": [
-        37,
+        40,
         1171,
-        352,
+        349,
         1229
        ],
        "foot": [
@@ -19029,108 +19097,34 @@
       ],
       "wide": {
        "box": [
-        259,
-        770,
-        539,
-        991
+        798,
+        830,
+        970,
+        1078
        ],
        "foot": [
-        399,
-        991
+        884,
+        1078
        ],
        "foot_m": [
-        15.3,
-        15.34
+        26.6,
+        12.47
        ]
       },
       "tall": {
        "box": [
-        431,
-        1350,
-        578,
-        1524
+        440,
+        1277,
+        569,
+        1517
        ],
        "foot": [
         504,
-        1524
+        1517
        ],
        "foot_m": [
         29.81,
-        9.77
-       ]
-      }
-     },
-     {
-      "id": "mob.barrier.0",
-      "name": "barrier",
-      "roles": [],
-      "wide": {
-       "box": [
-        7,
-        955,
-        139,
-        1019
-       ],
-       "foot": [
-        73,
-        1019
-       ],
-       "foot_m": [
-        7.7,
-        14.41
-       ]
-      },
-      "tall": {
-       "box": [
-        8,
-        1365,
-        140,
-        1433
-       ],
-       "foot": [
-        74,
-        1433
-       ],
-       "foot_m": [
-        19.79,
-        12.77
-       ]
-      }
-     },
-     {
-      "id": "mob.bld_motel_sign",
-      "name": "bld_motel_sign",
-      "roles": [],
-      "wide": {
-       "box": [
-        1727,
-        0,
-        1964,
-        425
-       ],
-       "foot": [
-        1845,
-        425
-       ],
-       "foot_m": [
-        48.99,
-        33.99
-       ]
-      },
-      "tall": {
-       "box": [
-        848,
-        1239,
-        1024,
-        1700
-       ],
-       "foot": [
-        936,
-        1700
-       ],
-       "foot_m": [
-        39.88,
-        3.97
+        10.0
        ]
       }
      },
@@ -19168,43 +19162,6 @@
        "foot_m": [
         30.0,
         43.97
-       ]
-      }
-     },
-     {
-      "id": "mob.cover_jersey",
-      "name": "cover_jersey",
-      "roles": [],
-      "wide": {
-       "box": [
-        381,
-        1024,
-        1207,
-        1081
-       ],
-       "foot": [
-        794,
-        1081
-       ],
-       "foot_m": [
-        24.5,
-        12.37
-       ]
-      },
-      "tall": {
-       "box": [
-        34,
-        1673,
-        303,
-        1730
-       ],
-       "foot": [
-        168,
-        1730
-       ],
-       "foot_m": [
-        21.98,
-        2.98
        ]
       }
      },
@@ -19579,43 +19536,6 @@
       }
      },
      {
-      "id": "mob.oil_drum.1",
-      "name": "oil_drum",
-      "roles": [],
-      "wide": {
-       "box": [
-        1724,
-        791,
-        1752,
-        850
-       ],
-       "foot": [
-        1738,
-        850
-       ],
-       "foot_m": [
-        46.5,
-        19.98
-       ]
-      },
-      "tall": {
-       "box": [
-        919,
-        1367,
-        947,
-        1426
-       ],
-       "foot": [
-        933,
-        1426
-       ],
-       "foot_m": [
-        39.81,
-        13.0
-       ]
-      }
-     },
-     {
       "id": "mob.palm.0",
       "name": "palm",
       "roles": [],
@@ -19797,80 +19717,6 @@
        "foot_m": [
         40.77,
         32.77
-       ]
-      }
-     },
-     {
-      "id": "mob.wreck.0",
-      "name": "wreck",
-      "roles": [],
-      "wide": {
-       "box": [
-        599,
-        970,
-        689,
-        1092
-       ],
-       "foot": [
-        644,
-        1092
-       ],
-       "foot_m": [
-        21.01,
-        12.01
-       ]
-      },
-      "tall": {
-       "box": [
-        169,
-        1396,
-        254,
-        1608
-       ],
-       "foot": [
-        211,
-        1608
-       ],
-       "foot_m": [
-        22.99,
-        7.0
-       ]
-      }
-     },
-     {
-      "id": "mob.wreck.1",
-      "name": "wreck",
-      "roles": [],
-      "wide": {
-       "box": [
-        773,
-        759,
-        858,
-        971
-       ],
-       "foot": [
-        815,
-        971
-       ],
-       "foot_m": [
-        24.99,
-        16.0
-       ]
-      },
-      "tall": {
-       "box": [
-        789,
-        1395,
-        879,
-        1608
-       ],
-       "foot": [
-        834,
-        1608
-       ],
-       "foot_m": [
-        37.5,
-        7.0
        ]
       }
      }
@@ -20082,13 +19928,17 @@
       "barrier",
       "barrier",
       "barrier",
+      "barrier",
+      "bld_motel_sign",
       "oil_drum",
-      "west"
+      "oil_drum",
+      "west",
+      "wreck"
      ],
      "tall": [
       "cover_jersey",
-      "dumpster",
-      "dumpster"
+      "cover_jersey",
+      "the_pit"
      ]
     },
     "note": "THE GLIDE (rule 289(b)): on a turn every piece slides from its spot in the old composition to its spot in the new one in one beat, eased; a piece's roles are the taps it is; a tap in taps is part of the piece it rides (or the ground) and moves with it; what is in fade has no partner and fades; the ground and the junk cross-fade under them; a person rides with the piece whose foot is nearest his own and keeps doing what he was doing; the door he is at stays under his eye (220(e))."
@@ -20139,9 +19989,9 @@
      },
      "posts": {
       "box": [
-       37,
+       40,
        1171,
-       352,
+       349,
        1229
       ],
       "kind": "posts"
@@ -20186,9 +20036,15 @@
      ],
      "train": [
       433,
-      1349,
+      1272,
       576,
       1517
+     ],
+     "arena": [
+      618,
+      1315,
+      1009,
+      1646
      ]
     },
     "doors": {
@@ -20235,6 +20091,10 @@
      "train": [
       504,
       1517
+     ],
+     "arena": [
+      813,
+      1646
      ]
     },
     "entrance": {
@@ -20267,6 +20127,9 @@
     "whole": {
      "ground_south": "continued",
      "note": "rule 383: one scene, the corner cleared of things only, the ground under the town continued"
+    },
+    "sided": {
+     "arena": "left"
     }
    },
    "tall_right": {
@@ -20315,9 +20178,9 @@
      },
      "posts": {
       "box": [
-       37,
+       40,
        1171,
-       352,
+       349,
        1229
       ],
       "kind": "posts"
@@ -20362,9 +20225,15 @@
      ],
      "train": [
       433,
-      1349,
+      1272,
       576,
       1517
+     ],
+     "arena": [
+      8,
+      1315,
+      400,
+      1646
      ]
     },
     "doors": {
@@ -20411,6 +20280,10 @@
      "train": [
       504,
       1517
+     ],
+     "arena": [
+      204,
+      1646
      ]
     },
     "entrance": {
@@ -20443,6 +20316,9 @@
     "whole": {
      "ground_south": "continued",
      "note": "rule 383: one scene, the corner cleared of things only, the ground under the town continued"
+    },
+    "sided": {
+     "arena": "right"
     }
    }
   },

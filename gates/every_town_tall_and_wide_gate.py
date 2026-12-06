@@ -183,10 +183,14 @@ def main():
         c = (towns.get(n) or {}).get('tall')
         if not c: continue
         W, H = c['px']
+        sided = c.get('sided') or {}               # ARENA THREE 12/6 (rule 548(a)): a tap drawn for one phone side (the pit) keeps off that corner only
+        def under_phone(pt, r):
+            if r not in sided: return in_zone(pt, 'tall', W, H)
+            top, sh = ZONE['tall']; return pt[1] > top * H and (pt[0] < sh * W if sided[r] == 'left' else pt[0] > (1 - sh) * W)
         for r, v in list(c['hotspots'].items()) + list(c['boxes'].items()):
             b = v['box'] if isinstance(v, dict) else v
-            if in_zone(((b[0] + b[2]) / 2, (b[1] + b[3]) / 2), 'tall', W, H): under.append('%s %s' % (n, r))
-        under += ['%s %s\'s keeper' % (n, r) for r, p in c['doors'].items() if in_zone((p[0], p[1] + 10), 'tall', W, H)]
+            if under_phone(((b[0] + b[2]) / 2, (b[1] + b[3]) / 2), r): under.append('%s %s' % (n, r))
+        under += ['%s %s\'s keeper' % (n, r) for r, p in c['doors'].items() if under_phone((p[0], p[1] + 10), r)]
     leg(not under, '*** NOTHING HE TAPS AND NO KEEPER UNDER THE PHONE *** (rules 213, 279): in every upright town, the phone either side', ', '.join(under[:8]) if under else 'every tap clear of both bottom corners')
     side = []
     for n in names:

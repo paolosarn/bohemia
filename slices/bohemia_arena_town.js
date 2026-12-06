@@ -6,9 +6,14 @@
    THE PICTURE: slices/arena/pit_day.webp and slices/arena/pit_night.webp, rendered in the towns' own camera by tools/bohemia_arena_the_pit.py
    (a hotel pool drained to its tiles, the dead casino's velvet-rope stands taped where they broke, two poles and a string of
    bulbs with three still working, a breaker panel held shut with a belt, a generator, two patched cages, the crowd's chairs, a
-   plywood sign painted by hand), laid over the Mob's picture where that picture already sinks a drained plaza
-   (slices/arena/arena_town.json, the spot per composition). The town screen asks this file for the tap box, the bookie's door
-   and the ground nobody walks on, draws the piece after the picture and lights it under the finger from its own pixels.
+   plywood sign painted by hand), laid on the ground its town's plan keeps for it. ARENA THREE 12/6 (VAMILY rule 548(a), Paolo 12/6:
+   'the pool arena is like overlapping on top of a car'): MEASURED BEFORE, it was laid at a point written by hand per picture
+   (arena_town.json 'pictures') over the Mob's car, its yard and a bench. NOW the pit is a place of the town's plan
+   (tools/bohemia_cook8_the_shops_read_12_4_26.py, the scenery under it gone, the town rendered again) and its place is the
+   composition's own box, boxes['arena'] in settlement_ground.json (upright, the corner the drawing's phone leaves open); a town
+   whose plan has no pit has none. arena_town.json says only which town has it. The town screen asks this file for the tap box,
+   the bookie's door and the ground nobody walks on, draws the piece after the picture and lights it under the finger from its
+   own pixels. Gate: gates/the_pit_stands_on_its_own_ground_gate.py.
 
    THE SHEET: the bookie speaks (a line that knows tonight: the card, the dead generator, the night you already fought), the card
    in plain words (every foe in his own fight body, how many, the purse in batteries, the fifth night's prize), the house rules
@@ -27,11 +32,11 @@
   function img(u){ var im = A.ims[u]; if(!im){ im = A.ims[u] = new Image(); im.src = u; } return im; }
   function town(){ return A.places ? A.places.town : 'Mob'; }
 
-  /* where the pit stands on this composition, in the picture's pixels; null where there is no pit */
+  /* where the pit stands on this composition, in the picture's pixels: the plan's own box (its ground, the picture's left at the
+     footprint's left, its top row at the box's top); null where the plan has no pit */
   function spot(VAR){
-    if(!A.pit || !A.places || !VAR || !VAR.comp || !VAR.comp.src) return null;
-    var p = A.places.pictures[VAR.comp.src]; if(!p) return null;
-    var ox = Math.round(p.at[0] - A.pit.anchor[0]), oy = Math.round(p.at[1] - A.pit.anchor[1]), f = A.pit.footprint, d = A.pit.door;
+    if(!A.pit || !VAR || !VAR.comp || !VAR.comp.boxes || !VAR.comp.boxes.arena) return null;
+    var b = VAR.comp.boxes.arena, f = A.pit.footprint, d = A.pit.door, ox = Math.round(b[0] - f[0]), oy = Math.round(b[1]);
     return (A.last = {x: ox, y: oy, w: A.pit.px[0], h: A.pit.px[1], box: [ox + f[0], oy + f[1] - 40, ox + f[2], oy + f[3]],
       block: [ox + f[0], oy + f[1], ox + f[2], oy + f[3] - 6], door: {x: ox + d[0], y: oy + d[1]},
       pool: [ox + A.pit.pool[0], oy + A.pit.pool[1], ox + A.pit.pool[2], oy + A.pit.pool[3]], src: VAR.comp.src});

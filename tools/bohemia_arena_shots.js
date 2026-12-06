@@ -34,9 +34,9 @@ const MODE = process.argv[2] || 'pit';
     const w = await page(844, 390); await town(w, { day: 40 }); await shot(w, 'pit_town_wide');
     /* the twin: the Mob's plaza as COOK drew it, and the same ground with the pit on it, at the picture's own pixels */
     execFileSync('python3', ['-I', '-c', [
-      'import sys, json', 'from PIL import Image', 'R=sys.argv[1]', 'm=json.load(open(R+"/slices/arena/pit.json")); t=json.load(open(R+"/slices/arena/arena_town.json"))',
-      'bg=Image.open(R+"/slices/settlement_ground_towns/mob_tall_right.webp").convert("RGBA"); at=t["pictures"]["mob_tall_right.webp"]["at"]',
-      'x=int(round(at[0]-m["anchor"][0])); y=int(round(at[1]-m["anchor"][1])); box=(max(0,x-60),max(0,y-40),x+m["px"][0]+60,y+m["px"][1]+40)',
+      'import sys, json', 'from PIL import Image', 'R=sys.argv[1]', 'm=json.load(open(R+"/slices/arena/pit.json")); g=json.load(open(R+"/slices/settlement_ground_towns/settlement_ground.json"))',
+      'bg=Image.open(R+"/slices/settlement_ground_towns/mob_tall_right.webp").convert("RGBA"); b=g["towns"]["Mob"]["tall_right"]["boxes"]["arena"]',
+      'x=int(round(b[0]-m["footprint"][0])); y=int(round(b[1])); box=(max(0,x-60),max(0,y-40),x+m["px"][0]+60,y+m["px"][1]+40)',
       'bg.crop(box).convert("RGB").save(R+"/slices/vote/arena/pit_before.webp","WEBP",quality=86)',
       'pit=Image.open(R+"/slices/arena/pit_day.webp").convert("RGBA"); bg.alpha_composite(pit,(x,y)); bg.crop(box).convert("RGB").save(R+"/slices/vote/arena/pit_after.webp","WEBP",quality=86)'].join('\n'), ROOT]);
     console.log('wrote slices/vote/arena/pit_before.webp, pit_after.webp');

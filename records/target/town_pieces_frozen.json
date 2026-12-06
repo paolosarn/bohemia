@@ -1,0 +1,414 @@
+{
+"_what": "THE CROSSINGS THE TOWNS' PLANS HELD WHEN rule 548(c) WAS GATED (ARENA THREE 12/6): pairs of pieces whose ground boxes cross, by layout. Most are a lamp's arm or a palm's fronds over a wall (a box cannot tell an overhang from a foot); a few are real (named for COOK in records/BOHEMIA_ARENA_THREE_THE_PIT_ON_ITS_GROUND_AND_THE_CROWD_12_6_26.md). A layout may lose these, never gain one (gates/the_pit_stands_on_its_own_ground_gate.py T6).",
+"layouts": {
+"Anarchists wide": [
+"fire|wreck",
+"front_armourer_l|sign_armourer",
+"front_bar_l|sign_bar",
+"front_barber_l|sign_barber",
+"front_clinic_l|sign_clinic",
+"front_clinic_r|wreck",
+"front_smith_l|sign_smith",
+"rubble|wreck",
+"sign_barber|squat_mural",
+"stage|wreck",
+"stage|wreck"
+],
+"Anarchists tall": [
+"front_armourer_l|sign_armourer",
+"front_bar_l|sign_bar",
+"front_barber_l|sign_barber",
+"front_clinic_l|sign_clinic",
+"front_smith_l|sign_smith",
+"mural2|wreck",
+"post|rubble",
+"post|wreck",
+"rubble|wreck",
+"stage|wreck",
+"stage|wreck"
+],
+"Anarchists tall_left": [
+"front_armourer_l|sign_armourer",
+"front_bar_l|sign_bar",
+"front_barber_l|sign_barber",
+"front_clinic_l|sign_clinic",
+"mural2|wreck"
+],
+"Anarchists tall_right": [
+"front_bar_l|sign_bar",
+"front_barber_l|sign_barber",
+"front_clinic_l|sign_clinic",
+"front_smith_l|sign_smith",
+"post|rubble",
+"post|wreck",
+"rubble|wreck"
+],
+"Blues wide": [
+"beds_a|smith",
+"beds_b|front_armourer_l",
+"beds_b|sign_armourer",
+"corral|turbine",
+"front_armourer_l|sign_armourer",
+"front_bar_l|sign_bar",
+"front_bar_r|lamp",
+"front_barber_l|sign_barber",
+"front_clinic_l|sign_clinic",
+"front_smith_l|sign_smith",
+"lamp|sign_barber"
+],
+"Blues tall": [
+"front_armourer_l|sign_armourer",
+"front_bar_l|sign_bar",
+"front_barber_l|sign_barber",
+"front_clinic_l|sign_clinic",
+"front_smith_l|sign_smith",
+"shed|smith"
+],
+"Blues tall_left": [
+"front_armourer_l|sign_armourer",
+"front_bar_l|sign_bar",
+"front_barber_l|sign_barber",
+"front_clinic_l|sign_clinic",
+"shed|smith"
+],
+"Blues tall_right": [
+"front_bar_l|sign_bar",
+"front_barber_l|sign_barber",
+"front_clinic_l|sign_clinic",
+"front_smith_l|sign_smith",
+"shed|smith"
+],
+"Caravans wide": [
+"barber|canopy",
+"canopy|clinic",
+"canopy|cover_pump",
+"canopy|cover_pump",
+"clinic|lamp",
+"drums|semi0",
+"front_armourer_r|front_clinic_r"
+],
+"Caravans tall": [
+"barber|lamp",
+"canopy|cover_pump",
+"canopy|cover_pump",
+"clinic|lamp",
+"clinic|lamp",
+"front_armourer_r|front_clinic_r"
+],
+"Caravans tall_left": [
+"barber|lamp",
+"clinic|lamp",
+"clinic|lamp",
+"front_armourer_r|front_clinic_r"
+],
+"Caravans tall_right": [
+"barber|lamp",
+"canopy|cover_pump",
+"canopy|cover_pump",
+"clinic|lamp",
+"clinic|lamp",
+"front_armourer_r|front_clinic_r"
+],
+"Cartel wide": [
+"front_armourer_r|front_clinic_r",
+"front_armourer_r|sign_armourer",
+"front_clinic_l|sign_clinic",
+"front_clinic_r|sign_armourer",
+"front_wall|wall",
+"front_wall|wall",
+"front_wall|wall",
+"front_wall|wall",
+"sandbags|stall",
+"wall|wall"
+],
+"Cartel tall": [
+"front_armourer_r|front_clinic_r",
+"front_armourer_r|sign_armourer",
+"front_clinic_l|lamp",
+"front_clinic_l|sign_clinic",
+"front_clinic_r|lamp",
+"front_clinic_r|sign_armourer",
+"front_wall_r|wall",
+"front_wall|wall",
+"front_wall|wall",
+"wall|wall",
+"wall|wall",
+"wall|wall",
+"wall|wall",
+"wall|wall",
+"wall|wall",
+"wall|wall"
+],
+"Cartel tall_left": [
+"front_armourer_r|front_clinic_r",
+"front_armourer_r|sign_armourer",
+"front_clinic_l|lamp",
+"front_clinic_l|sign_clinic",
+"front_clinic_r|lamp",
+"front_clinic_r|sign_armourer",
+"front_wall_r|wall",
+"wall|wall",
+"wall|wall",
+"wall|wall",
+"wall|wall",
+"wall|wall",
+"wall|wall"
+],
+"Cartel tall_right": [
+"front_armourer_r|front_clinic_r",
+"front_armourer_r|sign_armourer",
+"front_clinic_l|lamp",
+"front_clinic_l|sign_clinic",
+"front_clinic_r|lamp",
+"front_clinic_r|sign_armourer",
+"front_wall|wall",
+"front_wall|wall",
+"wall|wall",
+"wall|wall",
+"wall|wall",
+"wall|wall",
+"wall|wall",
+"wall|wall",
+"wall|wall"
+],
+"Church wide": [
+"church|church",
+"palm43|smith"
+],
+"Church tall": [
+"church|graveyard_grave_row_1",
+"graveyard_grave_row_1|patrol",
+"graveyard_grave_row_1|patrol",
+"soup|wreck"
+],
+"Church tall_left": [
+"church|graveyard_grave_row_1",
+"graveyard_grave_row_1|patrol",
+"graveyard_grave_row_1|patrol"
+],
+"Church tall_right": [
+"soup|wreck"
+],
+"Colorful wide": [
+"front_barber_l|sign_barber"
+],
+"Colorful tall": [
+"front_barber_l|sign_barber",
+"hall|tent",
+"tent|tent"
+],
+"Colorful tall_left": [
+"front_barber_l|sign_barber",
+"hall|tent",
+"posts|tent",
+"tent|tent"
+],
+"Colorful tall_right": [
+"front_barber_l|sign_barber",
+"hall|tent",
+"tent|tent",
+"tent|tent"
+],
+"Custom wide": [
+"bld_ranch_garage|front_bar_r",
+"bld_ranch_garage|wreck",
+"front_barber_l|sign_barber",
+"heap|hoist",
+"heap|posts"
+],
+"Custom tall": [
+"drums|wreck",
+"front_barber_l|sign_barber",
+"heap|hoist",
+"shed|wreck"
+],
+"Custom tall_left": [
+"drums|wreck",
+"front_barber_l|sign_barber",
+"shed|wreck"
+],
+"Custom tall_right": [
+"drums|wreck",
+"front_barber_l|sign_barber",
+"shed|wreck"
+],
+"Homeless wide": [
+"clinic|culvert",
+"culvert|front_bar_r",
+"culvert|sign_bar",
+"culvert|tarp0",
+"culvert|tarp2",
+"culvert|tent",
+"front_bar_r|tarp2",
+"front_barber_l|sign_barber",
+"front_clinic_l|sign_clinic"
+],
+"Homeless tall": [
+"cart|clinic",
+"culvert|tank",
+"culvert|tarp0",
+"front_bar_r|tent",
+"front_barber_l|sign_barber",
+"front_clinic_l|sign_clinic"
+],
+"Homeless tall_left": [
+"cart|clinic",
+"culvert|tank",
+"culvert|tarp0",
+"front_bar_r|tent",
+"front_barber_l|sign_barber",
+"front_clinic_l|sign_clinic"
+],
+"Homeless tall_right": [
+"cart|clinic",
+"culvert|tank",
+"culvert|tarp0",
+"front_bar_r|tent",
+"front_barber_l|sign_barber",
+"front_clinic_l|sign_clinic"
+],
+"Mob wide": [
+"cover_jersey|wreck",
+"cover_jersey|wreck",
+"fountain|palm30",
+"front_armourer_r|front_clinic_r"
+],
+"Mob tall": [
+"barber|palm18",
+"barber|streetlight",
+"clinic|palm41",
+"clinic|streetlight",
+"clinic|streetlight",
+"front_armourer_r|front_clinic_r",
+"front_armourer_r|palm41",
+"front_barber_l|palm18",
+"front_clinic_r|palm41"
+],
+"Mob tall_left": [
+"barber|palm18",
+"barber|streetlight",
+"clinic|palm41",
+"clinic|streetlight",
+"clinic|streetlight",
+"front_armourer_r|front_clinic_r",
+"front_armourer_r|palm41",
+"front_barber_l|palm18",
+"front_clinic_r|palm41"
+],
+"Mob tall_right": [
+"barber|palm18",
+"barber|streetlight",
+"clinic|palm41",
+"clinic|streetlight",
+"clinic|streetlight",
+"front_armourer_r|front_clinic_r",
+"front_armourer_r|palm41",
+"front_barber_l|palm18",
+"front_clinic_r|palm41"
+],
+"Network wide": [
+"dish1|dish2",
+"front_armourer_r|front_clinic_r"
+],
+"Network tall": [
+"front_armourer_r|front_clinic_r",
+"front_armourer_r|streetlight",
+"front_clinic_l|streetlight",
+"front_clinic_r|streetlight"
+],
+"Network tall_left": [
+"front_armourer_r|front_clinic_r",
+"front_armourer_r|streetlight",
+"front_clinic_l|streetlight",
+"front_clinic_r|streetlight"
+],
+"Network tall_right": [
+"front_armourer_r|front_clinic_r",
+"front_armourer_r|streetlight",
+"front_clinic_l|streetlight",
+"front_clinic_r|streetlight"
+],
+"Reds wide": [
+"cover_jersey|wreck",
+"rubble|tyres"
+],
+"Reds tall": [
+"cashing|patrol",
+"front_bar_r|streetlight",
+"front_bar_r|streetlight",
+"front_bar_r|streetlight",
+"rubble|wreck"
+],
+"Reds tall_left": [
+"front_bar_r|streetlight",
+"front_bar_r|streetlight",
+"front_bar_r|streetlight",
+"rubble|wreck"
+],
+"Reds tall_right": [
+"front_bar_r|streetlight",
+"front_bar_r|streetlight",
+"front_bar_r|streetlight"
+],
+"Remnants wide": [
+"cage|stall",
+"front_armourer_r|front_clinic_r"
+],
+"Remnants tall": [
+"front_armourer_r|front_clinic_r",
+"front_clinic_l|lamp",
+"front_clinic_r|lamp"
+],
+"Remnants tall_left": [
+"front_armourer_r|front_clinic_r",
+"front_clinic_l|lamp",
+"front_clinic_r|lamp"
+],
+"Remnants tall_right": [
+"front_armourer_r|front_clinic_r",
+"front_clinic_l|lamp",
+"front_clinic_r|lamp"
+],
+"Trades wide": [
+"crane|heap",
+"front_barber_l|sign_barber",
+"tent|tent"
+],
+"Trades tall": [
+"crane|tent",
+"front_bar_r|tent",
+"front_barber_l|sign_barber",
+"heap|tent",
+"heap|welding"
+],
+"Trades tall_left": [
+"crane|tent",
+"front_bar_r|tent",
+"front_barber_l|sign_barber",
+"heap|tent"
+],
+"Trades tall_right": [
+"crane|tent",
+"front_bar_r|tent",
+"front_barber_l|sign_barber",
+"heap|tent",
+"heap|welding"
+],
+"Volunteers wide": [
+"front_bar_r|hospital",
+"front_barber_l|sign_barber"
+],
+"Volunteers tall": [
+"front_barber_l|sign_barber",
+"lamp|tent"
+],
+"Volunteers tall_left": [
+"front_barber_l|sign_barber",
+"lamp|tent"
+],
+"Volunteers tall_right": [
+"front_barber_l|sign_barber",
+"lamp|tent"
+]
+}
+}

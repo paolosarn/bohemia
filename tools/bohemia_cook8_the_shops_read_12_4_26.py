@@ -73,8 +73,37 @@ EXTRA = {'dogs': ('kennel', ((5.6, 3.0), (3.8, 2.2)), 1.5), 'train': ('yard_trai
 # walk checks read it (it was the pen's 2.2 m fence)
 # the scenery a placed kennel or yard may stand in place of: what the gates call props (THE SAME BUILDINGS leaves them out), never a
 # tap, a building, a landmark, a tent or shed (a camp's shops), a lamp or a fire (their lights)
+# THE PIT (ARENA THREE 12/6, VAMILY rule 548(a), records/BOHEMIA_ARENA_THREE_THE_PIT_ON_ITS_GROUND_AND_THE_CROWD_12_6_26.md; Paolo 12/6:
+# 'the pool arena is like overlapping on top of a car'): the pit is a place of its town's plan like the kennel and the yard, found
+# FIRST (the biggest), so its ground is clear in the picture itself; the screen lays the pit's own picture on the box this writes
+# (the composition's boxes['arena']). Its town and its size are the pit's own data, one place: slices/arena/arena_town.json's town,
+# slices/arena/pit.json's ground_m (the whole picture as ground: the reserve's drawn box IS the pit's picture)
+def _pit_spec():
+    a = json.load(open(os.path.join(R, 'slices/arena/arena_town.json'))); g = json.load(open(os.path.join(R, 'slices/arena/pit.json')))['ground_m']
+    c = math.cos(math.radians(45.0))
+    return a['town'], g, (round(g['x1'] - g['x0'], 3), round(g['y1'] - g['y0'], 3), round(g['top'] - c * g['y1'], 3))
+PIT_TOWN, PIT_G, PIT_SIZE = _pit_spec()
+EXTRA['arena'] = ('the_pit', (PIT_SIZE[:2],), PIT_SIZE[2])
+ARENA_IN = (PIT_TOWN,)
+# its picture is its ground to the pixel (the deck and its edge's shadow): no margin round it beyond what the others keep from it
+MARGIN = {'arena': (0.0, 0.0, 0.0, 0.0, 0.0)}
+MARGIN0 = (0.5, 0.9, 0.2, 0.2, 0.6)
+# UPRIGHT, THE PIT STANDS IN THE CORNER THE PHONE LEAVES OPEN (the place ARENA gave it 11/3, opposite the phone; his screenshot): the
+# three uprights share one scene, so both corners keep its ground: 'arena_l' for the phone on the right, 'arena_r' for the phone on
+# the left; each drawing's box 'arena' is its own one (the taps below); the plain upright carries the phone-right one (the screen's
+# default side, townComp) and every upright composition says so in settlement_ground.json 'sided' {tap: the phone's side}, which the
+# under-the-phone checks read. No 9-metre pool fits upright both ways
+SIDED = {'arena': (('arena_l', 'right'), ('arena_r', 'left'))}
+def base_key(k): return 'arena' if k in ('arena_l', 'arena_r') else k
+def _sided_taps():                                     # the composer's tap check reads which drawing shows each (one place)
+    import bohemia_cook_every_town_tall_and_wide_10_26_26 as T
+    for sk in SIDED.values():
+        for key, phone in sk: T.SIDED_TAPS[key] = phone
 EVICT = re.compile(r'^(wreck|rubble|cart|dumpster|tyres|drums|heap|crates|barrier|cover_jersey|cover_pump|rolled|sandbags|bales|palm\d*|patrol|'
                    r'propane|corral|mattresses|blocks.*|tarp\d+|semi\d+|dozer|trailer|reels|jugs|generator|welding|mural2|squat_mural|cinder)$')
+# the pit may also stand in place of the Mob's motel pylon: a sign on a pole in the upright's front corner, cleared from the phone-right
+# drawing already (the four layouts clear the phone's corner), so upright it was only ever seen with the phone on the left
+EVICT_BY = {'arena': re.compile(EVICT.pattern[:-2] + r'|bld_motel_sign)$')}
 COMP = None          # 'wide' or 'tall', set by the driver before a layout
 
 
@@ -477,6 +506,19 @@ def yard(K, n, x0, yf, W, D, h):
         for k in range(3): cyl(K, '%s_run%d' % (n, k), K.dark, 0.3, 0.16, (x0 + 1.5 + k * 0.75, yf + 0.35 + (k % 2) * 0.4, 0.08), v=12)
 
 
+def pit_ground(K, n, x0, yf, W, D, h):
+    """THE PIT'S GROUND (ARENA THREE, rule 548(a)): the whole of the pit's picture as one box nobody else stands in, measured like every
+    thing (its box is the walk's block and the screen's place for the pit) and never drawn: the town under it renders as clear ground,
+    and the screen lays the pit there (slices/bohemia_arena_town.js)"""
+    bpy = K.bpy; before = set(bpy.context.scene.objects)
+    bx(K, n + '_ground', K.concrete, x0, x0 + W, yf, yf + D, 0.0, h)
+    for o in bpy.context.scene.objects:
+        if o not in before: o.hide_render = True
+
+
+BUILD = {'dogs': kennel, 'train': yard, 'arena': pit_ground}
+
+
 # ---- where a role is in a scene ---------------------------------------------------------------------------------------------
 def role_things(town, pl, comp):
     """role -> (thing name, root) for the buildings and tents that ARE a shop in this composition (the composers' own names)"""
@@ -593,7 +635,7 @@ def check(town, pl, comp):
     import bohemia_cook_every_town_tall_and_wide_10_26_26 as T
     import bohemia_cook_every_town_wide_relaid_10_26_26 as WR
     outs = T.TallTown.outlines(pl); meta = {'outlines': outs, 'boxes': pl.boxes}
-    bad = WR.check_wide(town, meta) if comp == 'wide' else T.check_layout(town, meta)
+    bad = WR.check_wide(town, meta) if comp == 'wide' else T.check_layout(town, meta)   # a sided place keeps off its own drawing's corner (T.SIDED_TAPS)
     if comp == 'tall':
         import bohemia_four_layouts_tall_render_10_27_26 as T4
         for k in pl.boxes:
@@ -623,32 +665,38 @@ def place_extras(town, pl, K, comp, spots, finding):
     full size first and then the smaller one, the scenery it stands in place of counted against it; a place that fits nowhere is named
     and left out. RENDERING: only a place found in BOTH compositions, at its own spot and size (rule 220: the same town both ways)"""
     mine = spots.get(town['name'], {})
-    if finding: want = [k for k, ins in (('train', YARD_IN), ('dogs', KENNEL_IN)) if town['name'] in ins]
-    else: want = [k for k in ('train', 'dogs') if k in (mine.get('wide') or {}) and k in (mine.get('tall') or {})]
+    # the pit first, the biggest (the yard is found after it: sideways the Mob's cars go for it); upright the yard keeps the strip
+    # between the phone's corners COOK NINE gave it and the pit takes the corner each drawing's phone leaves open
+    order = (('train', YARD_IN), ('arena', ARENA_IN), ('dogs', KENNEL_IN)) if comp == 'tall' else (('arena', ARENA_IN), ('train', YARD_IN), ('dogs', KENNEL_IN))
+    if finding: want = [k for k, ins in order if town['name'] in ins]
+    else:
+        has = lambda c, b: any(base_key(k) == b for k in (mine.get(c) or {}))
+        want = [k for k, _ in order if has('wide', k) and has('tall', k)]
+    want = [kk for k in want for kk in ((SIDED[k] if comp == 'tall' and k in SIDED else ((k, None),)))]   # (key, the phone's side it keeps off) 
     got = {}
     if not want: return got
     base = set(check(town, pl, comp))                    # what already failed before the kennel or the yard (never the new place's to fix)
     if base: print('  %s %s: before the kennel and the yard: %s' % (town['name'], comp, sorted(base)[:4]), flush=True)
-    for key in want:
-        nm, sizes, h = EXTRA[key]
-        cands = [tuple((mine.get(comp) or {})[key])] if not finding else [c for wd in sizes for c in candidates(town, pl, comp, wd[0], wd[1], h)[:12]]
+    for key, phone in want:
+        bk = base_key(key); nm, sizes, h = EXTRA[bk]; mg = MARGIN.get(bk, MARGIN0); ev_re = EVICT_BY.get(bk, EVICT)
+        cands = [tuple((mine.get(comp) or {})[key])] if not finding else [c for wd in sizes for c in candidates(town, pl, comp, wd[0], wd[1], h, mg, ev_re, phone)[:12]]
         placed = None
         for (x0, yf, w, d, _ev) in cands:
-            b = pbox(comp, x0 - 0.5, x0 + w + 0.9, yf - 0.2, yf + d + 0.2, h + 0.6)
-            evict = [t for t in pl.things if EVICT.match(t[0]) and (lambda bb: bb is not None and hit(bb, b, 6))(thing_px(pl, t[1], comp))]
+            b = pbox(comp, x0 - mg[0], x0 + w + mg[1], yf - mg[2], yf + d + mg[3], h + mg[4])
+            evict = [t for t in pl.things if ev_re.match(t[0]) and (lambda bb: bb is not None and hit(bb, b, 6))(thing_px(pl, t[1], comp))]
             hidden = []
             for t in evict:
                 for o in [t[1]] + list(t[1].children_recursive): o.hide_render = True; hidden.append(o)
                 pl.things.remove(t)
             n0 = len(pl.things)
-            pl.here(nm, kennel if key == 'dogs' else yard, K, nm, x0, yf, w, d, h)
+            pl.here(nm, BUILD[bk], K, nm, x0, yf, w, d, h)   # upright both corners' ground is 'the_pit', the wide's name (THE SAME BUILDINGS)
             pl.boxes[key] = (round(x0, 2), round(x0 + w, 2), round(yf, 2), round(yf + d, 2), h)
             bad = sorted(set(check(town, pl, comp)) - base)
             if not bad:
                 placed = (x0, yf, w, d); got[key] = [round(x0, 2), round(yf, 2), w, d, [t[0] for t in evict]]
                 for o in hidden: delete(pl, o)
                 break
-            if not finding: print('  %s %s: the chosen %s spot now fails: %s' % (town['name'], comp, key, bad[:3]), flush=True)
+            if not finding or os.environ.get('COOK8_WHY'): print('  %s %s: the %s spot (%.2f, %.2f) fails: %s' % (town['name'], comp, key, x0, yf, bad[:3]), flush=True)
             for t in pl.things[n0:]: remove_thing(pl, t)
             del pl.things[n0:]; pl.boxes.pop(key, None)
             for t in evict: pl.things.append(t)
@@ -679,7 +727,7 @@ def thing_px(pl, root, comp):
     return pbox(comp, lo[0], hi[0], lo[1], hi[1], hi[2])
 
 
-def candidates(town, pl, comp, w, d, h):
+def candidates(town, pl, comp, w, d, h, mg=MARGIN0, ev_re=EVICT, phone=None):
     """free spots, best first: clear of every thing (the scenery it may stand in place of aside, each counted against the spot), of
     every tap's ground and the walk in front of every shop, of both phone corners, inside the town's own frame; the best is nearest
     the open middle and moves the least scenery"""
@@ -691,29 +739,38 @@ def candidates(town, pl, comp, w, d, h):
     for n_, root, walk in pl.things:
         b = thing_px(pl, root, comp)
         if b is None or not walk: continue
-        if EVICT.match(n_): soft.append(b); continue
+        if ev_re.match(n_): soft.append(b); continue
         occ.append([b[0] - 8, b[1] - 4, b[2] + 8, b[3] + 10])
         if n_ in taps: occ.append([b[0], b[3] - 20, b[2], b[3] + 40])           # the walk in front of a shop (the real check walks it)
     for k, v in pl.boxes.items(): b = pbox(comp, *v); occ.append([b[0] - 6, b[1] - 6, b[2] + 6, b[3] + 6])
-    xl = 30.0 - W / 2 / V.PPM; xs = np.arange(xl + 0.6, xl + W / V.PPM - w - 1.2, 0.5)
+    st = 0.5 if mg == MARGIN0 else 0.25                    # a place with no margin of its own (the pit) is tried on a finer step, a tenth across
+    xl = 30.0 - W / 2 / V.PPM; xs = np.arange(xl + mg[0] + 0.1, xl + W / V.PPM - w - mg[1] - 0.3, st if mg == MARGIN0 else 0.1)   # 0.6 and 1.2 in from the frame for the kennel and the yard, as before
     y_lo = 12.5 if comp == 'wide' else 1.0; y_hi = 46.0 if comp == 'wide' else 57.0
-    ys = np.arange(y_lo, y_hi - d, 0.5)
+    ys = np.arange(y_lo, y_hi - d, st)
     mid = (30.0, {'town': 27.0, 'fortress': 30.0, 'camp': 28.0}[town['tier']] if comp == 'wide' else 30.0)
     out = []
     for x0 in xs:
         for yf in ys:
-            b = pbox(comp, x0 - 0.5, x0 + w + 0.9, yf - 0.2, yf + d + 0.2, h + 0.6)
+            b = pbox(comp, x0 - mg[0], x0 + w + mg[1], yf - mg[2], yf + d + mg[3], h + mg[4])
             if b[0] < 8 or b[2] > W - 8 or b[1] < 4 or b[3] > H - 8: continue
-            if not T.corner_clear(b, W, H, comp): continue
             door = ((b[0] + b[2]) / 2, b[3] + 10)
-            if T.in_zone(door, comp, W, H): continue
-            if comp == 'tall':
+            if phone:                                          # a sided place keeps off the one corner its drawing's phone covers
                 import bohemia_four_layouts_tall_render_10_27_26 as T4
-                if T4.in_pad_any(b): continue
+                top, sh = T.ZONE[comp]; mid = ((b[0] + b[2]) / 2, (b[1] + b[3]) / 2)
+                under = lambda p: p[1] > top * H and (p[0] < sh * W if phone == 'left' else p[0] > (1 - sh) * W)
+                if under(mid) or under(door): continue
+                if b[3] > T4.PADTOP and ((phone == 'left' and b[0] < T4.PADX) or (phone == 'right' and b[2] > W - T4.PADX)): continue
+            else:
+                if not T.corner_clear(b, W, H, comp): continue
+                if T.in_zone(door, comp, W, H): continue
+                if comp == 'tall':
+                    import bohemia_four_layouts_tall_render_10_27_26 as T4
+                    if T4.in_pad_any(b): continue
             if any(hit(b, o) for o in occ): continue
             ev = sum(1 for o in soft if hit(b, o, 6))
             out.append((math.hypot(x0 + w / 2 - mid[0], (yf - mid[1]) * 1.4) + 6.0 * ev, round(float(x0), 2), round(float(yf), 2), ev))
     out.sort()
+    if os.environ.get('COOK8_WHY'): print('  candidates %s %.1f x %.1f (phone %s): %d' % (comp, w, d, phone, len(out)), flush=True)
     return [(x, y, w, d, ev) for _, x, y, ev in out]
 
 
@@ -728,6 +785,7 @@ def patch(comp):
     kennel's and the yard's boxes (the screen does not open them yet: ORDER and RL leave them out, RUN TWO wires them)"""
     global COMP
     COMP = comp
+    _sided_taps()
     import bohemia_cook_every_town_its_own_screen_10_25_26 as V
     import bohemia_cook_every_town_tall_and_wide_10_26_26 as T
     import bohemia_cook_every_town_wide_relaid_10_26_26 as WR
@@ -743,10 +801,15 @@ def patch(comp):
         if getattr(f0, '_cook8', False): continue
         def taps(town, meta, _f0=f0, _conv=conv):
             hot, boxes = _f0(town, meta)
+            sd = meta.get('side')                          # an upright drawing's phone side
             for k, v in (meta.get('boxes') or {}).items():
-                if k in EXTRA:
+                if base_key(k) in EXTRA:
                     W, H = (V.PW, V.PH) if _conv == 'wide' else (T.TW, T.TH)
-                    boxes[k] = T.gbox(*v, W=W, H=H) if _conv == 'tall' else T.gbox(*v, W=WR.WW, H=WR.WH)
+                    kk = k
+                    if k in ('arena_l', 'arena_r') and sd:     # the drawing's own pit, opposite its phone; the other corner's ground is the phone's
+                        if (k == 'arena_l') != (sd in ('right', 'plain')): continue   # the plain upright is the screen's default side's (right: townComp)
+                        kk = 'arena'
+                    boxes[kk] = T.gbox(*v, W=W, H=H) if _conv == 'tall' else T.gbox(*v, W=WR.WW, H=WR.WH)
             return hot, boxes
         taps._cook8 = True; setattr(mod, fn, taps)
 
@@ -999,6 +1062,17 @@ def ship(TT):
             print('  shipped tall plain', s_, len(bl), 'outlines', flush=True)
         json.dump(man, open(manp, 'w'), indent=1); json.dump(walk, open(walkp, 'w'), indent=1)
         R5.ship_tall(tall, ['left', 'right'], T4)
+    if tall:                                                 # ARENA THREE 12/6 (rule 548(a)): which phone each upright's sided tap is drawn for
+        man = json.load(open(manp))
+        for t in tall:
+            e = man['towns'][t['name']]
+            for shape, phone in (('tall', 'right'), ('tall_right', 'right'), ('tall_left', 'left')):
+                c = e.get(shape)
+                if not c: continue
+                sided = {base_key(k): phone for sk in SIDED.values() for k, ph in sk if base_key(k) in (c.get('boxes') or {})}
+                if sided: c['sided'] = sided
+                else: c.pop('sided', None)
+        json.dump(man, open(manp, 'w'), indent=1)
     import subprocess                                        # the flip's pairs follow the scenes (rule 289(b))
     subprocess.run(['python3', os.path.join(R, 'tools/bohemia_cook_every_town_the_glide_10_26_26.py')], check=True)
 

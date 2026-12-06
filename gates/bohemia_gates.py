@@ -9822,6 +9822,14 @@ GATES = [
      "takes the big clones off; the tournament five days in eighteen); then the Mob's real town screen on his phone: THE PIT last in the "
      "order and nowhere else, drawn by day and night, the bookie under his face with tonight's card (every foe in his own body, the count, "
      "the purse, the house rules), nobody walking into the pool; then the demo driven by a finger: the pick (the best three picked, every accessory crossed out), FIGHT takes only them in without their accessories against every foe on the card on a small board; in the pit no retreat and nobody spared, the crowd answering the fight's own sounds (cheer, gasp, boo, the long cheer), nothing off the dead, home paid the purse with the bookie saying so; the crowd made of real recordings", True),
+    ('THE PIT STANDS ON ITS OWN GROUND', ['python3', 'gates/the_pit_stands_on_its_own_ground_gate.py'],
+     "ARENA THREE gate, 12/6, VAMILY rule 548(a)(c) (ask row 969; PAOLO 12/6, his screenshot of the Mob's town: 'the pool arena is like "
+     "overlapping on top of a car. It's so fucking strange'). Every town, every layout (14 x 4), read from each picture's own plan "
+     "(records/target/cook_town_screens/cook8): T1 every plan draws the walk its picture walks; T2 the pit has its own ground in all four "
+     "layouts of its town (arena_town.json) and no other's, the size of its picture; T3 nothing under it, nothing it covers; T4 upright never "
+     "under the drawing's phone; T5 the screen lays it on the composition's box, no hand-measured place; T6 no ground crossing with a placed "
+     "place (the pit, the yard, the kennel), T6b the plans' old crossings frozen by name (records/target/town_pieces_frozen.json), a layout "
+     "may lose them, never gain one; T7 plants (the pit back on the car, an unfrozen crossing, a hand-measured place). Python only, seconds", False),
     ('THE PINCH MOVES THE PICTURE', ['node', 'gates/the_pinch_moves_the_picture_gate.js'],
      "PLUMBER 11 gate, 11/30, ask row 803, rule 480(c) ('the map with its pan and pinch... no slideshow, no hitch'), rule 495(a): the "
      "census's pinch out from the street to the far stop on the demo upright at 4x: while two fingers hold the map the ground is the last "
