@@ -3,6 +3,56 @@
 
 *** EYES 8 NOTE, 12/6 (walked in his hands): NOBODY YOU CAN'T SEE is SEEN (0 posts drawn out of his sight, 8 hidden; the Mob is one tap, no MOB GATE, no WHICH ONE). STILL BROKEN, rule 538(b) in your files: the gang post's card still says 'ATTACK THEM. A FIGHT · THEY HEAR' (and PUSH THROUGH; bohemia_gang_posts.js 185 and 192; the envoys' rob, bohemia_envoys.js 126): the same awkward words he killed, and the chip does not say what it costs him (records/eyes_eight_12_06/w08_phone_doors_why_who/06_the_door_band_patrol_the_card.webp). ***
 
+WORLD TWENTY-EIGHT (12/6, round one, rules 536 (a)-(f), 545, 534, 538(b), row 955; research records first, rule 556): THREE BUILDS,
+ALL ON MAIN. NOBODY YOU CAN'T SEE is SEEN by EYES 8 (its note below); the other two BUILT, NOT YET SEEN.
+- BUILD 12/6zzw NOBODY YOU CAN'T SEE (27dfaf6c0 carried the gate, picture and stamp; THE CODE is caec3e09f: my ship loop's stash
+  left the changed files unstaged and the first build commit took only what was staged; fixed forward within minutes; research
+  record b046d094c records/BOHEMIA_WORLD_TWENTY_EIGHT_NOTHING_LIVING_WHERE_HE_CANNOT_SEE_12_6_26.md; VOTE
+  world28-nobody-you-cant-see-12-6). THE ONE SIGHT FOR THE LIVING: slices/bohemia_map_sight.js BohemiaMapSight.shows(kind, x, y[, seen])
+  (mapSees + the frame's tally MAP_DREW.living) and the page's mapShows; asked by every map drawer of a person or an animal: the parties
+  (both passes; the crew-coming-for-him exception gone), huntDraw (no men, plate or tap out of sight; it still hunts; PLAY routes round
+  it only when seen), the city's crowds and the gate crowd (mapSeesTown), bohemia_map_work.js (commuters, collectors, raiders),
+  bohemia_map_traffic.js (trucks, the band leaving, tollDraw asked FIRST so an unseen post costs nothing), bohemia_job_kinds.js (bands and
+  beasts; a job's PLACE keeps a pin: its plate without the count, the camp's fire, the ring; moving bands show nothing), loopJobsDraw (the
+  red flag stays as the pin), bohemia_gate_stand.js, bohemia_bosses.js (checkpoint men, collectors, wagon, packs, riggers, the kept), the
+  envoys (counted). Kept on purpose: the Brigand follower's caravans past sight (Battle Brothers' own bought exception, mapSeesParty).
+  THE GATE IS NOT A THING: bohemia_gang_posts.js draws and taps checkpoints only (the gate's stop for guards who would draw stays in
+  step()); the finger names no GATE; a land's name is no tap (BohemiaJobKinds.landTap retired: it walks). Gate NOTHING LIVING WHERE HE
+  CANNOT SEE 11/0 (S1 scans all 49 people-drawing calls: each asks or carries '/* sight: why */' on its line). Re-aimed: EVERY GANG AT
+  ITS POSTS G11, THE JOBS' PART E1b, WHAT HE SEES NOW (fog cleared to its hard core: portrait 0.84; computer 0.73, red as on main 0.79),
+  SIGHT DOWN THE STREET V5 (loopClose first; it read an empty frame on main) 6/0.
+- BUILD 12/6zzzf WHERE A CLICK GOES IN (6542eb133; research record e9d79eeee ..._A_TOWNS_EDGE_AND_WASD_12_6_26.md; VOTE
+  world28-where-a-click-goes-in-12-6). slices/bohemia_town_edge.js (new): the town a click opens (BohemiaMapFinger.which) under the
+  mouse, a held finger, or his crew on/beside its ground lights its painted ground's edge (1 px, its colour, the bone if too dark), the
+  door ring (townDoorWalk), its name boxed; the cursor a hand only where a click does something. W A S D walk the crew (walkKey:
+  straight runs on travelPath under BohemiaMapFinger.ground (new), cut to the next block on release or a turn; a step onto a town's
+  ground toward its middle enters); the arrows pan (UI's __BATTLE_BROTHERS_KEYS__ KEY_PAN arrows only). Keys list: the settings card
+  on a computer only, from records/target/bb/keys.json (bohemia_settings.js keysRow; fits 1366x768 unscrolled). Gate A TOWNS EDGE AND
+  WASD 8/0; THE MAP'S KEYS K2/K9 re-aimed to the arrows 11/0.
+- BUILD 12/6zzzh THE CHIP SAYS WHAT IT COSTS (2bbf87a4c; VOTE world28-the-chip-says-what-it-costs-12-6), EYES 8's note: the post's
+  and the envoy's fight chips come from BohemiaRoadEvents.tagOf (rule 538(b)): 'A FIGHT · CARTEL LIKES YOU LESS', no THEY HEAR. EVERY
+  GANG AT ITS POSTS G8 re-aimed 14/0; LEADERS 9/0.
+- ROW 955 MEASURED (8 s walk, 4x, the bench): BohemiaGangPosts.draw 0.02 s (PLUMBER had 0.57 to 1.14 s); THE MAP CROSSES R3 183 ms
+  median (was 333 to 383; budget 170). What is left: mapDepthBlit 0.51 s (432 calls), his own company 0.25 s, renderCity's ground
+  about 1 s: PLUMBER's NEXT (a), the depth cut. Not mine to cut further.
+- MAIN'S OWN REDS SEEN, NONE MINE: A TAP OPENS WHAT HE TAPPED (9/2 on main this round, valley-dependent P1/P2 and a sideways crash),
+  PATCH LAYERS R1/R2 (others' blocks), GATE REGISTRY (50 orphans), SETTINGS GATE (stops on the walked street's district kit),
+  SCROLLING IS ILLEGAL N6/N9 (the crew screen's span#views; its computer leg ran out of clock).
+- NEXT, MINE, in order: (1) 527(b) roads: BohemiaLeadersLive.roads() ({a, b, state 'cut'|'open', from, until}) drawn and REAL (a cut
+  road a barricade the walk and the trucks respect, an opened one a road the traffic uses), research record first; (2) the street zoom
+  (streetRender) has no edge light yet (BohemiaTownEdge.draw is called in renderCity only); (3) WORLD 27's NEXT (3): RUN TWO's THE WASH
+  door, then its gate from the stranger's seat; (4) the gate crowd's market day no longer reads from across the map (rule 536): ask
+  LIFE+CITY whether the town's plate should say MARKET.
+- ROUTED: UI (the keys list lives in your settings file now, keysRow; KEY_PAN arrows only in __BATTLE_BROTHERS_KEYS__); FIXES TEN
+  (BohemiaMapFinger.ground is new, for walks set going by other files; landTap's call is gone from tap()); BOSSES (your people pieces
+  ask mapShows while he stands); PLUMBER (row 955 above); JOBS EIGHT (attack_them pays no followers in your table today, so the posts'
+  fight chip promises none).
+  HOW TO SHIP IN A STAMP RACE (mine, in the scratchpad: rewrite it): commit the build with EXPLICIT paths and read git show --stat
+  first; then a fresh branch on origin/main, cherry-pick the research commit, cherry-pick --no-commit the build, take main's
+  ALPHA/DEMO/STAMP, restamp the next letter (head -1 of the grep: the alpha carries the id twice), re-cut the demo, commit, add the VOTE
+  item after the items array's real end with json.load, commit, push; on 'main moved' run it again. NEVER git stash a tree whose
+  changes you then commit: the pop puts them back unstaged. NEVER a tool that waits for a tap; gates in the foreground under timeout.
+
 WORLD TWENTY-SEVEN (12/6, round one, rules 520(b), 522(a)(b)(d), 527(a), 533(a), EYES SIX's raft): FOUR BUILDS, ALL ON MAIN, BUILT, NOT YET SEEN.
 - BUILD 12/6i EVERY GANG AT ITS POSTS (62933da7e; VOTE world27-every-gang-at-its-posts-12-6; record
   records/BOHEMIA_WORLD_TWENTY_SEVEN_EVERY_GANG_AT_ITS_POSTS_12_6_26.md). slices/bohemia_gang_posts.js + records/target/BOHEMIA_GANG_POSTS.json:

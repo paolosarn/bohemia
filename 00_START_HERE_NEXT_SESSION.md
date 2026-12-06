@@ -180,6 +180,14 @@ CLEAVER WORK, RIFLE WORK, SHAKES IT OFF, BOW WORK, NOTHING SCARES HIM, SLIPPERY,
 blue); numbers ours.json perk_*; gate NO PERK OFFERED DOES NOTHING 35/0. VOTE perks3-our-half-12-4. NEXT: the 12 still only a number;
 D/E/F and the LOOK wait on his letter. records/BOHEMIA_PERKS_THREE_OUR_HALF_OF_NINE_PERKS_12_4_26.md
 
+WORLD TWENTY-EIGHT (world-twenty-eight): 12/6 LATEST -- block handoffs/WORLD_THIRTEEN.md. THREE BUILDS ON MAIN (rules 536(f), 545, 534,
+538(b); research records first, rule 556): 12/6zzw NOBODY YOU CAN'T SEE (code caec3e09f; SEEN by EYES 8): every map drawer of a person or
+an animal asks the one sight (BohemiaMapSight.shows / mapShows), no exceptions, a job's place keeps its pin; no MOB GATE, no land name as a
+tap; gate NOTHING LIVING WHERE HE CANNOT SEE 11/0. 12/6zzzf WHERE A CLICK GOES IN (6542eb133): a town's edge, door and name light under
+the mouse, a held finger or his crew; W A S D walk the crew, arrows pan, the keys list in the settings on a computer; gate A TOWNS EDGE AND
+WASD 8/0. 12/6zzzh THE CHIP SAYS WHAT IT COSTS (2bbf87a4c): no THEY HEAR on posts and envoys. Row 955: the posts now 0.02 s of 8 s,
+THE MAP CROSSES 183 ms (budget 170): the rest is PLUMBER's depth cut. NEXT: 527(b) roads made real; the street zoom's edge light.
+
 WORLD TWENTY-THREE (world-twenty-three): 12/4 LATEST -- block handoffs/WORLD_THIRTEEN.md. BUILD 12/4zzo - THE BANDS KEEP CLEAR, BUILT (43472b580),
 NOT YET SEEN (rules 502(b), 499(h)): a roaming band under his company's line that sees him steps away (BohemiaParties.shy, the map's own sight,
 BESTIARY's weaker), plate KEEPING CLEAR OF YOU; caravans never run, recruits scare nobody. VOTE world23-the-bands-keep-clear-12-4. Gate THE BANDS
