@@ -989,3 +989,4 @@ Status: SHIPPED (on main and live), RUNNING (a lane is on it now), QUEUED (on a 
 | 960 | 'we have a bunch of texts from before I gave you direction on how to speak moving forward that need to get fixed up too' | 539 | WORDS | SENT 12/6 |
 | 961 | 'a dog is just an item like any other item... you can put it in your accessory. It's that simple. How did I buy one dog and all 3 of my people have it?... One dog, one item that's an accessory' | 540 | FIXES | SENT 12/6 |
 | 962 | 'do you even have the code set up to where the amount of stars next to a certain skill, you get more?... the skills with no stars go up by like 1 or 2, or not as much as if they were starred... you have this completely broken' | 541 | PERKS | SENT 12/6 |
+| 963 | 'Do you see how the phone is like in the way of the UI?' (his screenshot: the phone over the level-up rows) | 542 | UI | SENT 12/6 |
