@@ -105,7 +105,7 @@ def judge(game, freeze, switch, marks, reg, pin=FREEZE_PIN):
             continue
         if not g.get('date'):
             R['H0'].append(str(m) + ': no date')
-        if '/' in src:
+        if '/' in src or src == 'VAMILY.md':   # WORDS FIVE 12/6: the coordinator files his words on VAMILY.md's front page (rule 553(b) lifted the freeze there)
             try:
                 txt = norm(open(os.path.join(ROOT, src), encoding='utf-8').read())
             except OSError:

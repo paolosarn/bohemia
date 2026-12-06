@@ -131,8 +131,12 @@ head('E2. WORDS’ OWN CONTENT (THE TRAIT REACTIONS, THE RUMOUR HOOKS) IS APPLIE
   ok('WORDS’ own record carries that exact raided/smith line (so the quote below is real, not retyped from memory)',
     WORDS_MD.indexOf(sampleLine) >= 0);
   var raided = TRAITS.traits.filter(function (t) { return t.id === 'raided'; })[0];
-  ok('*** settlement_traits.json’s raided.says.smith matches WORDS’ own line exactly ***',
-    raided && raided.says.smith === sampleLine);
+  /* WORDS FIVE 12/6 (VAMILY rules 552, 553(b): the town's mouth is open and rewritten): WORDS' own line is now the one THE VOICE's
+     marks hold (records/words_two/the_voice_marks.json, the town's mouth); the 10/10 record above keeps the line it WAS */
+  var MARKS = JSON.parse(fs.readFileSync(path.join(ROOT, 'records/words_two/the_voice_marks.json'), 'utf8'))['town: keepers, the Elder, the bar'] || [];
+  var marked = function (l) { return MARKS.some(function (m) { return m.line === l; }); };
+  ok('*** settlement_traits.json’s raided.says.smith matches WORDS’ own line exactly (the 10/10 line, or the one WORDS FIVE marked) ***',
+    raided && (raided.says.smith === sampleLine || marked(raided.says.smith)));
   Object.keys(NAME_TO_KEY).forEach(function (nm) {
     var k = NAME_TO_KEY[nm];
     ['raided', 'sickness', 'market_day'].forEach(function (tid) {
@@ -146,8 +150,8 @@ head('E2. WORDS’ OWN CONTENT (THE TRAIT REACTIONS, THE RUMOUR HOOKS) IS APPLIE
     && ['smith', 'armourer', 'barber', 'clinic', 'board'].every(function (k) { return keeperRumours.some(function (r) { return r.keeper === k; }); }));
   var chipLine = 'A man came in talking about a chip under his skin, swore it kept him alive once. I did not look. Gracias a Dios, some things stay closed.';
   ok('WORDS’ own record carries that exact clinic rumour line', WORDS_MD.indexOf(chipLine) >= 0);
-  ok('*** settlement_rumours.json’s clinic hook matches WORDS’ own line exactly ***',
-    keeperRumours.some(function (r) { return r.keeper === 'clinic' && r.says === chipLine; }));
+  ok('*** settlement_rumours.json’s clinic hook matches WORDS’ own line exactly (the 10/10 line, or the one WORDS FIVE marked) ***',
+    keeperRumours.some(function (r) { return r.keeper === 'clinic' && (r.says === chipLine || marked(r.says)); }));
 })();
 
 head('F. COOK + REGISTRY');

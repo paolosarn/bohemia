@@ -196,9 +196,14 @@ function row(card, line, sha, px, tryLine) {
       let tryLine = null;
       if (c.try) { tryLine = c.try; Object.keys(f.used).forEach(k => { if (k[0] !== '(') tryLine = tryLine.split('{' + k + '}').join(f.used[k]); }); if (/\{[a-z_]+\}/.test(tryLine)) throw new Error('a blank is left in our try: ' + tryLine); }
       pulled.push({ card: c, raw, line: f.line, try: tryLine, used: f.used, face: faceOf(c) });
-    } catch (e) { bad.push(c.id + ': ' + e.message); }
+    } catch (e) { bad.push({ id: c.id, why: c.id + ': ' + e.message }); }
   }
-  if (bad.length) { console.error('NOT PULLED:\n  ' + bad.join('\n  ')); process.exit(1); }
+  /* WORDS FIVE 12/6 (VAMILY rules 552, 553(b): the freeze is lifted and the game's lines are rewritten): with --check, a card he already
+     answered is history (the same rule the check below keeps), so its line may have left the game under it; only a WAITING card that
+     cannot find its line is off the data */
+  if (has('--check')) { const reg0 = JSON.parse(fs.readFileSync(REG_FILE, 'utf8')), judged0 = new Set((reg0.verdicts || []).map(v => v.id));
+    for (let i = bad.length - 1; i >= 0; i--) if (judged0.has(bad[i].id)) bad.splice(i, 1); }
+  if (bad.length) { console.error('NOT PULLED:\n  ' + bad.map(b => b.why).join('\n  ')); process.exit(1); }
   if (has('--check')) {
     const reg = JSON.parse(fs.readFileSync(REG_FILE, 'utf8')), by = {}; reg.items.forEach(i => { by[i.id] = i; });
     const judged = new Set((reg.verdicts || []).map(v => v.id));   /* a card he answered is history: the game may be rewritten under it one day */

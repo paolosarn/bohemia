@@ -979,5 +979,385 @@
    "second": "serious",
    "by": "WORDS FOUR 12/6"
   }
+ ],
+ "town: keepers, the Elder, the bar": [
+  {
+   "line": "A crew came through three nights ago and burned the Ortega house. They walked off with half of what we had.",
+   "scary": "desperate",
+   "second": "serious",
+   "by": "WORDS FIVE 12/6"
+  },
+  {
+   "line": "It's burned out. Anything worth a damn walked off with the raiders.",
+   "scary": "cold",
+   "second": null,
+   "by": "WORDS FIVE 12/6"
+  },
+  {
+   "line": "Half the block left after the raid. The ones still here want work, and they're pissed off.",
+   "scary": "desperate",
+   "second": "serious",
+   "by": "WORDS FIVE 12/6"
+  },
+  {
+   "line": "Everybody wants a blade fixed since the raid. I've got three ahead of you, so wait your damn turn.",
+   "scary": "cold",
+   "second": "funny",
+   "by": "WORDS FIVE 12/6"
+  },
+  {
+   "line": "Half my stock walked out the door with the crew that hit us. What's left costs the same.",
+   "scary": "cold",
+   "second": null,
+   "by": "WORDS FIVE 12/6"
+  },
+  {
+   "line": "Nobody wants a haircut right now. People are still burying their dead.",
+   "scary": "desperate",
+   "second": "serious",
+   "by": "WORDS FIVE 12/6"
+  },
+  {
+   "line": "Three people from the raid are still bleeding on my cots. I'm not taking anyone new today.",
+   "scary": "desperate",
+   "second": "serious",
+   "by": "WORDS FIVE 12/6"
+  },
+  {
+   "line": "Since the raid, half the block wants to leave. The rest will work for whatever we can scrape together.",
+   "scary": "desperate",
+   "second": "serious",
+   "by": "WORDS FIVE 12/6"
+  },
+  {
+   "line": "Half the block is coughing. The doc has them on cots, and everybody else stays shut in at home.",
+   "scary": "eerie",
+   "second": "serious",
+   "by": "WORDS FIVE 12/6"
+  },
+  {
+   "line": "Half the block is coughing, and we have no doctor. They lock the sick houses with the people still inside.",
+   "scary": "eerie",
+   "second": "serious",
+   "by": "WORDS FIVE 12/6"
+  },
+  {
+   "line": "Nobody's out here today. They're sick or scared shitless of getting sick. More for us.",
+   "scary": "cold",
+   "second": "funny",
+   "by": "WORDS FIVE 12/6"
+  },
+  {
+   "line": "Fewer people are signing on with this cough going around. The ones here aren't coughing. I checked.",
+   "scary": "eerie",
+   "second": null,
+   "by": "WORDS FIVE 12/6"
+  },
+  {
+   "line": "Keep your damn hands off my tools if you've been near the sick houses.",
+   "scary": "a threat",
+   "second": null,
+   "by": "WORDS FIVE 12/6"
+  },
+  {
+   "line": "I'm not touching anybody's armour until this cough clears. I'm not dying for a fucking vest.",
+   "scary": "desperate",
+   "second": "funny",
+   "by": "WORDS FIVE 12/6"
+  },
+  {
+   "line": "No haircuts while the cough is going around. I'm not catching it off your collar.",
+   "scary": "desperate",
+   "second": null,
+   "by": "WORDS FIVE 12/6"
+  },
+  {
+   "line": "Half the block is on my cots, coughing. Your people still come first if you can pay.",
+   "scary": "desperate",
+   "second": "serious",
+   "by": "WORDS FIVE 12/6"
+  },
+  {
+   "line": "Nobody wants a job that takes them near the sick houses. I don't blame them.",
+   "scary": "eerie",
+   "second": null,
+   "by": "WORDS FIVE 12/6"
+  },
+  {
+   "line": "It's market day. Everybody's out and everything's moving. It's a good day to sell and a bad day to buy.",
+   "scary": "cold",
+   "second": "happy",
+   "by": "WORDS FIVE 12/6"
+  },
+  {
+   "line": "Everybody's at the market, so nobody's watching the lot.",
+   "scary": "cold",
+   "second": "funny",
+   "by": "WORDS FIVE 12/6"
+  },
+  {
+   "line": "There are a lot of new faces in town today. Some of them want work.",
+   "scary": "desperate",
+   "second": "happy",
+   "by": "WORDS FIVE 12/6"
+  },
+  {
+   "line": "Everybody wants a blade sharpened for market day. I'm busy as shit, but it's the good kind of busy.",
+   "scary": "cold",
+   "second": "happy",
+   "by": "WORDS FIVE 12/6"
+  },
+  {
+   "line": "I sold three pieces before noon at market prices. Market day does that.",
+   "scary": "cold",
+   "second": "happy",
+   "by": "WORDS FIVE 12/6"
+  },
+  {
+   "line": "Everybody wants to look good for market day. Sit down and wait, there's a line.",
+   "scary": "cold",
+   "second": "happy",
+   "by": "WORDS FIVE 12/6"
+  },
+  {
+   "line": "It's quiet today. Even the sick ones dragged themselves out to the market.",
+   "scary": "eerie",
+   "second": "funny",
+   "by": "WORDS FIVE 12/6"
+  },
+  {
+   "line": "New faces came into town for market day. A few of them want work.",
+   "scary": "desperate",
+   "second": "happy",
+   "by": "WORDS FIVE 12/6"
+  },
+  {
+   "line": "New people run this block now. They take a cut off every sale, so you pay more and get less.",
+   "scary": "a threat",
+   "second": "political",
+   "by": "WORDS FIVE 12/6"
+  },
+  {
+   "line": "The new bosses take a piece of every blade I sell. Don't look at me like that.",
+   "scary": "a threat",
+   "second": "political",
+   "by": "WORDS FIVE 12/6"
+  },
+  {
+   "line": "The shelves in town are full, so there's less out here worth digging for.",
+   "scary": "cold",
+   "second": null,
+   "by": "WORDS FIVE 12/6"
+  },
+  {
+   "line": "I got fresh steel off the convoy, so I can let it go cheaper this week.",
+   "scary": "cold",
+   "second": "happy",
+   "by": "WORDS FIVE 12/6"
+  },
+  {
+   "line": "These are people from {from}. The {by} burned them out {ago}, and now they sleep in our lot.",
+   "scary": "desperate",
+   "second": "serious",
+   "by": "WORDS FIVE 12/6"
+  },
+  {
+   "line": "People from {from} are sleeping in the rubble. I take what they leave.",
+   "scary": "cold",
+   "second": null,
+   "by": "WORDS FIVE 12/6"
+  },
+  {
+   "line": "Half of {from} has been sleeping in our lot since the {by} hit them {ago}. Be patient with us.",
+   "scary": "desperate",
+   "second": "serious",
+   "by": "WORDS FIVE 12/6"
+  },
+  {
+   "line": "Half the people at the posts walked here from {from} after the {by} hit it. They'll work for food.",
+   "scary": "desperate",
+   "second": "serious",
+   "by": "WORDS FIVE 12/6"
+  },
+  {
+   "line": "Food goes fast with all the people from {from} here, so it costs more this week. Ni modo.",
+   "scary": "desperate",
+   "second": null,
+   "by": "WORDS FIVE 12/6"
+  },
+  {
+   "line": "I've got burns and cut feet, all from {from}. The {by} didn't leave much of them.",
+   "scary": "desperate",
+   "second": "serious",
+   "by": "WORDS FIVE 12/6"
+  },
+  {
+   "line": "Men from {from} keep asking me for a blade to go back with. They've got nothing to pay with, carnal.",
+   "scary": "desperate",
+   "second": "serious",
+   "by": "WORDS FIVE 12/6"
+  },
+  {
+   "line": "Half my stock went to people from {from} who want to go back and kill the {by}.",
+   "scary": "a threat",
+   "second": "serious",
+   "by": "WORDS FIVE 12/6"
+  },
+  {
+   "line": "Nobody from {from} wants a haircut. They want somewhere to sleep.",
+   "scary": "desperate",
+   "second": null,
+   "by": "WORDS FIVE 12/6"
+  },
+  {
+   "line": "They say the pump on Lake Mead Boulevard still runs at night. Somebody is paying for that power, and nobody will say who.",
+   "scary": "eerie",
+   "second": null,
+   "by": "WORDS FIVE 12/6"
+  },
+  {
+   "line": "Those road crew fuckers took the corner by the wash again. There are six of them, one with a pistol and the rest with pipes. They want the whole wash by the end of the month.",
+   "scary": "a threat",
+   "second": null,
+   "by": "WORDS FIVE 12/6"
+  },
+  {
+   "line": "Something the size of a calf dragged a kid off by the tower last night. It had a lab tag in its ear. Stay the fuck away from there.",
+   "scary": "a threat",
+   "second": null,
+   "by": "WORDS FIVE 12/6"
+  },
+  {
+   "line": "Somebody by the Strip is buying copper and paying in real batteries. The caravans are about to make a move on it. It's too good to be true, if you ask me.",
+   "scary": "cold",
+   "second": "political",
+   "by": "WORDS FIVE 12/6"
+  },
+  {
+   "line": "The old riot squad left a locker in the copper sheds, with full plate in it if the rats didn't get it. Nobody goes in there because of what lives there.",
+   "scary": "eerie",
+   "second": null,
+   "by": "WORDS FIVE 12/6"
+  },
+  {
+   "line": "The church wants the water rights at the fort. They pay anybody who walks a cart for them, and anybody who gets in their way ends up in the wash.",
+   "scary": "a threat",
+   "second": "political",
+   "by": "WORDS FIVE 12/6"
+  },
+  {
+   "line": "A guy came through trying to sell me a gun with the factory seal still on it. I didn't ask where the hell he got it.",
+   "scary": "eerie",
+   "second": null,
+   "by": "WORDS FIVE 12/6"
+  },
+  {
+   "line": "Somebody is selling car doors off a whole lot out past the wash. They're real cheap, if you don't ask why.",
+   "scary": "eerie",
+   "second": null,
+   "by": "WORDS FIVE 12/6"
+  },
+  {
+   "line": "A woman asked me to cut her hair like her dead husband's, so she could see him in the mirror. I did it, and I didn't charge her.",
+   "scary": "desperate",
+   "second": "serious",
+   "by": "WORDS FIVE 12/6"
+  },
+  {
+   "line": "A man came in with a chip under his skin. He swore it kept him alive once. I didn't cut him open to look, thank God.",
+   "scary": "eerie",
+   "second": null,
+   "by": "WORDS FIVE 12/6"
+  },
+  {
+   "line": "There's a job nobody has posted yet, at the old robotics plant by the airport. The people who want it done are still too scared to say what's in there.",
+   "scary": "eerie",
+   "second": null,
+   "by": "WORDS FIVE 12/6"
+  },
+  {
+   "line": "A trucker came in from {of}, {dir}. They're coughing over there, and the clinic has boards on the windows.",
+   "scary": "eerie",
+   "second": null,
+   "by": "WORDS FIVE 12/6"
+  },
+  {
+   "line": "Don't drink with anybody from {of} this week. Half of them are coughing their fucking lungs out, so medicine costs a fortune up there.",
+   "scary": "desperate",
+   "second": "funny",
+   "by": "WORDS FIVE 12/6"
+  },
+  {
+   "line": "The lot {at} is full of people from {from}. The {by} burned them out, and food is short up there now.",
+   "scary": "desperate",
+   "second": "serious",
+   "by": "WORDS FIVE 12/6"
+  },
+  {
+   "line": "Everybody from {from} walked to {of} after the {by} hit them. Food costs more up there this week.",
+   "scary": "desperate",
+   "second": null,
+   "by": "WORDS FIVE 12/6"
+  },
+  {
+   "line": "It's market day {at}, {dir}. Everybody's out selling, so if you've got something to sell, go.",
+   "scary": "cold",
+   "second": "happy",
+   "by": "WORDS FIVE 12/6"
+  },
+  {
+   "line": "My cousin says it's market day {at}. The stalls are full and new faces want work, but they charge you more to buy.",
+   "scary": "cold",
+   "second": "happy",
+   "by": "WORDS FIVE 12/6"
+  },
+  {
+   "line": "The {by} hit {of} {ago} and took half of what they had. Fucking animals.",
+   "scary": "a threat",
+   "second": null,
+   "by": "WORDS FIVE 12/6"
+  },
+  {
+   "line": "You hear about {of}? The {by} came through {ago} and burned a house. The ones left want work.",
+   "scary": "desperate",
+   "second": "serious",
+   "by": "WORDS FIVE 12/6"
+  },
+  {
+   "line": "{of_cap} has new bosses now, the {by}. They take a cut off every sale up there, so you pay more. Ni modo.",
+   "scary": "a threat",
+   "second": "political",
+   "by": "WORDS FIVE 12/6"
+  },
+  {
+   "line": "A man from {of} says the {by} run it now. It's the same stalls, but they take a new cut off every sale.",
+   "scary": "a threat",
+   "second": "political",
+   "by": "WORDS FIVE 12/6"
+  },
+  {
+   "line": "A convoy made it in {at}, {dir}. The shelves are full and steel is cheap, if you hurry.",
+   "scary": "cold",
+   "second": "happy",
+   "by": "WORDS FIVE 12/6"
+  },
+  {
+   "line": "They say the shelves have been full {at} since the convoy got in. It's a good week to buy up there.",
+   "scary": "cold",
+   "second": "happy",
+   "by": "WORDS FIVE 12/6"
+  },
+  {
+   "line": "Nothing came down the road this week. Quiet is good.",
+   "scary": "eerie",
+   "second": null,
+   "by": "WORDS FIVE 12/6"
+  },
+  {
+   "line": "There's no news from the other towns tonight. Quiet is good for business.",
+   "scary": "eerie",
+   "second": "funny",
+   "by": "WORDS FIVE 12/6"
+  }
  ]
 }

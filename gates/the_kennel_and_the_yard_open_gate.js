@@ -147,7 +147,7 @@ async function townPage() {
       await p.evaluate(([K, V]) => K.forEach((k, i) => { if (V[i] == null) localStorage.removeItem(k); else localStorage.setItem(k, V[i]); }), [coKeys, co0]); }
     const listP = kn && kn.dogs[0] ? kn.dogs[0].price : null, want = H.dogs[0].price.crowns * 0.75;
     ok('A1 THE KENNEL: a finger on it opens "' + k1 + '", ' + (kn ? kn.dogs.length : 0) + ' war dog at ' + listP + ' batteries (0.75 of its ' + Math.round(H.dogs[0].price.crowns / 10) + ', the town\'s own on top), the keeper: "' + kl.slice(0, 70) + '"; two taps: ' + before + ' -> ' + kb.bats + ', "' + kb.head + '"',
-       k1 === 'dogs' && kn && kn.dogs.length === 1 && listP >= Math.round(want / 10 * 0.95) && listP <= Math.round(want / 10 * 1.2) && kb.b && kb.b.at === 'kennel' && before - kb.bats === kb.b.price && /TOOK THE KENNEL/.test(kb.head) && (!kb.b.man || kb.door));   /* UI NINE: a dog on a man opens the crew screen on him */
+       k1 === 'dogs' && kn && kn.dogs.length === 1 && listP >= Math.round(want / 10 * 0.95) && listP <= Math.round(want / 10 * 1.2) && kb.b && kb.b.at === 'kennel' && before - kb.bats === kb.b.price && /BOUGHT THE KENNEL/.test(kb.head)   /* WORDS FIVE 12/6 (rule 552): 'YOU BOUGHT THE KENNEL\'S LAST DOG' */ && (!kb.b.man || kb.door));   /* UI NINE: a dog on a man opens the crew screen on him */
     /* A2 THE YARD */
     const RE = { tier: 'fortress', name: 'Remnants', mixFor: 'Remnants', mix: ['smith', 'armourer', 'bar', 'train'], shops: ['armourer', 'bar', 'smith', 'training'], posts: [] };
     await open(RE, [], 500);

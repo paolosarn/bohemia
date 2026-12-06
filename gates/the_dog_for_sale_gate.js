@@ -140,7 +140,7 @@ async function townPage() {
     await p.tap('#kenneldogs .sb.buy'); await p.waitForTimeout(120); await p.tap('#kenneldogs .sb.buy'); await p.waitForTimeout(400);
     const bought = await p.evaluate(() => ({ b: window.__DOG_BOUGHT || null, said: window.__THE_DOG_FOR_SALE().said, bats: BohemiaSettlement._bats(), stash: JSON.parse(localStorage.getItem('bohemia.bag.v1') || '[]').filter(i => i.kind === 'dog').map(i => i.id), kennel: (document.getElementById('kenneldogs') || {}).textContent || '' }));
     ok('A2 two taps at THE KENNEL buy it (no company known on this bare page: the stash, Battle Brothers\' way): ' + before + ' -> ' + bought.bats + ' batteries, "' + bought.said + '", the stash ' + JSON.stringify(bought.stash) + '; the kennel now: "' + bought.kennel.slice(0, 50) + '"',
-       bought.b && bought.b.at === 'kennel' && before - bought.bats === bought.b.price && bought.stash.length === 1 && /crew screen/.test(bought.said) && /TOOK THE KENNEL'S DOG/.test(bought.kennel));
+       bought.b && bought.b.at === 'kennel' && before - bought.bats === bought.b.price && bought.stash.length === 1 && /crew screen/.test(bought.said) && /BOUGHT THE KENNEL'S LAST DOG/.test(bought.kennel)   /* WORDS FIVE 12/6 (rule 552): 'TOOK' read as stealing */);
     /* CREW */
     await p.click('#crew'); const R = async () => p.frames().find(f => /ROSTER_SCREEN/.test(f.url()));
     let RF = null; for (let i = 0; i < 80; i++) { RF = await R(); if (RF && await RF.evaluate(() => window.BohemiaRosterScreen && BohemiaRosterScreen.state.ready).catch(() => false)) break; await p.waitForTimeout(250); }
