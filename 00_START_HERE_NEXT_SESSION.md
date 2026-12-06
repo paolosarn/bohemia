@@ -194,6 +194,13 @@ CLEAVER WORK, RIFLE WORK, SHAKES IT OFF, BOW WORK, NOTHING SCARES HIM, SLIPPERY,
 blue); numbers ours.json perk_*; gate NO PERK OFFERED DOES NOTHING 35/0. VOTE perks3-our-half-12-4. NEXT: the 12 still only a number;
 D/E/F and the LOOK wait on his letter. records/BOHEMIA_PERKS_THREE_OUR_HALF_OF_NINE_PERKS_12_4_26.md
 
+WORLD THIRTY B (world-thirty-b, the places): 12/6 LATEST -- block handoffs/WORLD_PLACES.md. ONE BUILD ON MAIN (rule 559, record
+records/BOHEMIA_WORLD_30_THE_PLACES_ARE_LOCATIONS_12_6_26.md): 12/6zzzt NO MINI SETTLEMENTS (336fcd704): only his camp, a faction town or
+his planted place opens the settlement screen (engine/bohemia_locations.js, the map's loopOpenTown asks it first); the 19 real places and
+34 region places answer with ONE card in THE STANDARD's look (a face, two choices at most, always Walk on), fights paid like jobs (the
+dome 6 -> about 60), a prize once a game at 25 places, a spent place rests and comes back; gate NO MINI SETTLEMENTS 21/0. VOTE
+world30b-no-mini-settlements-12-6. NEXT: walk it at his glass (390 x 664), a spent place's look on the map with WORLD 28.
+
 WORLD TWENTY-EIGHT (world-twenty-eight): 12/6 LATEST -- block handoffs/WORLD_THIRTEEN.md. THREE BUILDS ON MAIN (rules 536(f), 545, 534,
 538(b); research records first, rule 556): 12/6zzw NOBODY YOU CAN'T SEE (code caec3e09f; SEEN by EYES 8): every map drawer of a person or
 an animal asks the one sight (BohemiaMapSight.shows / mapShows), no exceptions, a job's place keeps its pin; no MOB GATE, no land name as a
