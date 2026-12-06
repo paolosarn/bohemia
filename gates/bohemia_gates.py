@@ -9853,7 +9853,10 @@ GATES = [
      "most the ratchet (gates/BOHEMIA_TAB_BUDGET.json, only down; main 2,087, this build 1,537; the 400 target printed); T2 towns leave "
      "nothing (the tenth town at most the first + 150; main +322); T3 the decoded-picture cache after ten towns at most 120 MB (main 371 "
      "after five); T4 the map's people at the size they are drawn; T5 the phone's most (main 2,223, this build 1,713); C1 no crash; P1 the "
-     "old ways planted read red. records/BOHEMIA_PLUMBER_SIXTEEN_THE_TAB_AND_THE_FRAMES_12_5_26.md. about 10 min, solo", True),
+     "old ways planted read red. records/BOHEMIA_PLUMBER_SIXTEEN_THE_TAB_AND_THE_FRAMES_12_5_26.md. PLUMBER 17 12/6: T6 the laptop's tab "
+     "AT ANY MOMENT, read every 400 ms through the whole walk, inside the fights and the ways in and home (main 2,164 inside a fight while "
+     "every after-a-step line read under 1,850; this build 1,825 to 1,907; the line laptop_any_moment_mb). "
+     "records/BOHEMIA_PLUMBER_SEVENTEEN_THE_IDLE_WORKERS_12_6_26.md. about 15 min, solo", True),
     ('THE MAP CROSSES WITHOUT PAINTING ITSELF AGAIN', ['node', 'gates/the_map_crosses_without_painting_itself_again_gate.js'],
      "PLUMBER 16 gate, 12/5, VAMILY rules 480(c), 512(c) and ask row 870 (EYES 5: 'on a cheap laptop crossing the map is 4 to 5 frames a "
      "second'). The cheap laptop (1366 x 768 at 1x, the code as the deploy serves it), 8 s of a long walk at 4x: R1 the ground painted at "
@@ -9862,6 +9865,14 @@ GATES = [
      "median frame at most the ratchet (gates/BOHEMIA_TAB_BUDGET.json travel_median_ms; main 183, this build 83 to 133; this box draws in "
      "software, a floor); plant P1 __VIEW_LAND_EACH reads red. "
      "records/BOHEMIA_PLUMBER_SIXTEEN_THE_TAB_AND_THE_FRAMES_12_5_26.md. about 3 min, solo", True),
+    ('NOTHING WAITS WITH ITS SCRATCH', ['node', 'gates/nothing_waits_with_its_scratch_gate.js'],
+     "PLUMBER 17 gate, 12/6, VAMILY rule 512(c), ask rows 868 and 870. The cheap laptop's demo (the fog on): W1 the land painter and the "
+     "tile painters ended at the door once nothing is asked (a worker that has nothing more to do never collects its last job's scratch: "
+     "the tab 1,012 -> 833 MB at the door when they were ended); W2 a painter made again paints the same land (every byte); W3 the walk's "
+     "land lands through it; W4 the mask reader rests; W5 the job reader rests once its line is empty; W6 no depth slot at a new canvas's "
+     "300 x 150 (17 MB); W7 the whole painting's night picture never crosses to the page (23 MB a painting); W8 the fog's cover laid once a "
+     "draw (it was laid at every ask, 3.7 a frame); W9 the laptop's fight ground at half (274 -> 63 to 99 MB); E1; P1 the five old ways "
+     "planted read red. records/BOHEMIA_PLUMBER_SEVENTEEN_THE_IDLE_WORKERS_12_6_26.md. about 8 min", True),
     ('TWENTY FIGHTS HOLD MEMORY FLAT (UPRIGHT)', ['node', 'gates/twenty_fights_hold_memory_flat_gate.js', '--upright'],
      "PLUMBER 8 gate, 11/26, ask row 744 (BESTIARY 2: 'the page grows every fight until a phone would drop it', about 340 MB a fight; the "
      "brown town on his iPhone after long play), VAMILY rule 484(a) (Paolo 11/26 'it crashes going into a fight': 'twenty fights in a row "
@@ -11431,7 +11442,7 @@ def _drives_a_browser(path, depth):
 # CPU: the thing measured, not the measuring), so one side is about 540 s and the upright half with its plant about 640 s: inside the 600 s
 # cap with 10% to spare on one side and over it on the other. Cut to fit, it would no longer be the walk the rule names. So this one gate
 # file, and only it, gets 900 s; every other gate keeps GATE_CAP, and a hang here still dies at 900 s.
-_CAP_FOR = {'gates/twenty_fights_hold_memory_flat_gate.js': 900, 'gates/two_fights_and_ten_towns_gate.js': 720, 'gates/the_new_builds_the_iphones_way_gate.js': 720, 'gates/a_whole_session_fits_a_cheap_laptop_gate.js': 900, 'gates/the_tab_fits_a_cheap_laptop_gate.js': 900}
+_CAP_FOR = {'gates/twenty_fights_hold_memory_flat_gate.js': 900, 'gates/two_fights_and_ten_towns_gate.js': 720, 'gates/the_new_builds_the_iphones_way_gate.js': 720, 'gates/a_whole_session_fits_a_cheap_laptop_gate.js': 900, 'gates/the_tab_fits_a_cheap_laptop_gate.js': 1500, 'gates/nothing_waits_with_its_scratch_gate.js': 900}
 
 
 def _cap(argv):

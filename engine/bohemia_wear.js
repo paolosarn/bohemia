@@ -179,6 +179,22 @@
      was). The same file, the same bits, the same answer. A worker that cannot (no worker, a page from disk) leaves that sheet to the
      old way. root.BohemiaWear.maskAtOnce = true is the old way for every sheet. */
   var JOBS = {}, MASK_WORKER = null, MASK_OLD = {};
+  /* __AN_IDLE_MASK_READER_IS_LET_GO__ (PLUMBER 17, 12/6/26; VAMILY rule 512(c), ask row 868; records/
+     BOHEMIA_PLUMBER_SEVENTEEN_THE_IDLE_WORKERS_12_6_26.md). MEASURED (the demo on the cheap laptop, the tab as the operating system
+     counts it): at the door this reader had unpacked the map's people sheets (2048 wide) and read them in 512-row strips, and the tab
+     fell about 65 MB when it was ended: a worker with nothing more to do never collects its last job's pictures and pixel reads. NOW
+     once no sheet is waiting and it has said nothing for MASK_REST_MS it is ended; the next sheet makes it again from the same text
+     (the same file read the same way: the same bits). root.__MASK_READER_KEPT = true is the old way. */
+  var MASK_URL = null, MASK_AT = 0, MASK_REST_MS = 6000, MASK_RESTS = 0;
+  function maskRest() {
+    if (!MASK_WORKER || root.__MASK_READER_KEPT) return;
+    for (var k in JOBS) return;
+    if (Date.now() - MASK_AT < MASK_REST_MS) return;
+    try { MASK_WORKER.terminate(); } catch (e) {}
+    MASK_WORKER = null; MASK_RESTS++;
+    if (root.BohemiaWear) root.BohemiaWear.maskRests = MASK_RESTS;
+  }
+  try { setInterval(maskRest, 3000); } catch (e) {}
   function maskWorker() {
     if (MASK_WORKER !== null) return MASK_WORKER;
     MASK_WORKER = false;
@@ -190,8 +206,11 @@
         + 'for(var y0=0;y0<H;y0+=S){var hh=Math.min(S,H-y0);g.clearRect(0,0,W,S);g.drawImage(bm,0,y0,W,hh,0,0,W,hh);var d=g.getImageData(0,0,W,hh).data,base=y0*W;'
         + 'for(var i=0,n=W*hh,p=3;i<n;i++,p+=4)if(d[p]>=128){var x=base+i;bits[x>>>5]|=(1<<(x&31));}}try{bm.close();}catch(_){}'
         + 'postMessage({k:q.k,bits:bits},[bits.buffer]);}).catch(function(err){postMessage({k:q.k,err:String(err&&err.message||err)});});};';
-      var w = new Worker(URL.createObjectURL(new Blob([src], { type: 'text/javascript' })));
+      if (!MASK_URL) MASK_URL = URL.createObjectURL(new Blob([src], { type: 'text/javascript' }));   /* __AN_IDLE_MASK_READER_IS_LET_GO__: one address */
+      var w = new Worker(MASK_URL);
+      MASK_AT = Date.now();
       w.onmessage = function (e) {
+        MASK_AT = Date.now();
         var q = e.data || {}, j = JOBS[q.k]; delete JOBS[q.k]; if (!j) return;
         if (q.err || !q.bits) { MASK_OLD[q.k] = q.err || 'no bits'; return; }
         MASKS.by[q.k] = maskEntry(j.W, j.H, q.bits); MASKS.order.push(q.k); MASKS.made++; MASKS.offPage = (MASKS.offPage | 0) + 1;
@@ -208,6 +227,7 @@
     var w = maskWorker(), u = img.currentSrc || img.src;
     if (!w || !/^https?:/i.test(String(u))) { MASK_OLD[k] = 'no worker'; return null; }
     JOBS[k] = { W: W, H: H, t0: typeof performance !== 'undefined' ? performance.now() : Date.now() };
+    MASK_AT = Date.now();
     try { w.postMessage({ k: k, url: String(u), W: W, H: H }); } catch (e) { delete JOBS[k]; MASK_OLD[k] = 'post'; return null; }
     return 'wait';
   }

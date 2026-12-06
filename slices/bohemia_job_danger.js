@@ -124,6 +124,19 @@
       else { self.postMessage({ id: id, runs: J.n, sum: J.sum, clean: J.clean, won: J.won, down: J.down, dead: J.dead, hung: J.hung }); JOB = null; }
     }
   }
+  /* __AN_IDLE_JOB_READER_IS_LET_GO__ (PLUMBER 17, 12/6/26; VAMILY rule 512(c), ask row 868; records/
+     BOHEMIA_PLUMBER_SEVENTEEN_THE_IDLE_WORKERS_12_6_26.md). MEASURED (the demo on the cheap laptop, Chromium's own dump of the page's
+     process): at the door, once the boards had been read, this reader's worker held about 88 MB of its own heap (the fight's whole
+     rules and every play's scratch) with nothing left to play, for the whole session: a worker's heap never shrinks while it waits.
+     NOW once the line is empty and it has said nothing for REST_MS it is ended (W back to undefined); the next read makes it again
+     from the same text and the same lines (the same rules, the same dice: the same plays). root.__JOB_READER_KEPT = true is the old
+     way. */
+  var JURL = null, JSRC = null, LAST_AT = 0, REST_MS = 8000, RESTS = 0;
+  function rest() {
+    try { if (root.__JOB_READER_KEPT || !W || BUSY || Q.length || Date.now() - LAST_AT < REST_MS) return;
+      W.terminate(); W = undefined; RESTS++; } catch (e) {}
+  }
+  try { setInterval(rest, 3000); } catch (e) {}
   function worker() {
     if (W !== undefined) return W;
     W = false;
@@ -132,7 +145,9 @@
       var body = SRC.data + '\n' + SRC.rules + '\n' + SRC.orv + '\nreturn { F: FIGHT, DB: DB, seed: function (v) { SEED = v >>> 0; }, run: oddsRunValue };';
       var src = 'var LSV = {}; var localStorage = { getItem: function (k) { return LSV[k] === undefined ? null : LSV[k]; }, setItem: function () {}, removeItem: function () {} };\n' +
         'var MK = new Function(' + JSON.stringify(body) + ');\n(' + workerMain.toString() + ')();';
-      var w = new Worker(URL.createObjectURL(new Blob([src], { type: 'text/javascript' })));
+      if (JSRC !== src) { try { if (JURL) URL.revokeObjectURL(JURL); } catch (e) {} JURL = URL.createObjectURL(new Blob([src], { type: 'text/javascript' })); JSRC = src; }   /* __AN_IDLE_JOB_READER_IS_LET_GO__: one address */
+      var w = new Worker(JURL);
+      LAST_AT = Date.now();
       var db = {}; Object.keys(MAIN.DB).forEach(function (k) { if (k !== 'read') db[k] = MAIN.DB[k]; });
       w.onmessage = heard;
       w.onerror = function (e) { if (e && e.preventDefault) e.preventDefault(); WERR = String(e && e.message || 'worker'); W = false; if (BUSY) { BUSY.viaWorker = false; } pump(); };
@@ -476,7 +491,7 @@
       cuts: [CFG.cut_one, CFG.cut_three], near: full ? CFG.near_cut : 0, more: CFG.runs_more, max: full ? Math.max(runs, CFG.runs_max | 0) : runs, t0: Date.now(), later: !!F.later };
     BUSY = job;
     var w = worker();
-    if (w) { job.viaWorker = true; w.postMessage({ ls: { 'bohemia.fight.formation.v1': ls('bohemia.fight.formation.v1', null) } }); w.postMessage(job); }
+    if (w) { job.viaWorker = true; LAST_AT = Date.now(); w.postMessage({ ls: { 'bohemia.fight.formation.v1': ls('bohemia.fight.formation.v1', null) } }); w.postMessage(job); }
     else { job.viaWorker = false; job.n = 0; job.sum = 0; job.clean = 0; job.won = 0; job.down = 0; job.dead = 0; job.hung = 0; setTimeout(slice, 0); }
   }
   /* a phone with no worker: the frames' slices, the AUTO button's own way (six milliseconds a frame) */
@@ -502,7 +517,7 @@
     if (J.n >= J.runs || lost) done(J, { runs: J.n, sum: J.sum, clean: J.clean, won: J.won, down: J.down, dead: J.dead, hung: J.hung });
     else setTimeout(slice, 16);
   }
-  function heard(m) { var d = m.data, J = BUSY; if (!J || !d || d.id !== J.id) return; done(J, d); }
+  function heard(m) { LAST_AT = Date.now(); var d = m.data, J = BUSY; if (!J || !d || d.id !== J.id) return; done(J, d); }
   function done(J, d) {
     BUSY = null;
     var F = FIGHTS[J.fk]; delete FIGHTS[J.fk];
@@ -666,7 +681,7 @@
   function state() {
     var rs = Object.keys(READS).map(function (k) { var R = READS[k]; return { id: R.id, place: R.place, state: R.state, stars: R.stars, danger: R.danger, clean: R.clean, blood: R.blood,
       fights: R.fights.map(function (f) { return { what: f.what, why: f.why, n: f.n, p: f.p, band: f.band.slice(), faction: f.faction, days: f.days, difficulty: f.difficulty, skulls: f.skulls | 0, at: f.at, clean: f.clean, runs: f.runs, won: f.won, road: f.road }; }) }; });
-    return { engine: !!MAIN, worker: !!W, err: WERR, queue: Q.length + PLANQ.length, busy: !!BUSY,   /* __A_NEW_CREW_IS_PLANNED_OVER_FRAMES__: a plan still to make is work in the line */
+    return { engine: !!MAIN, worker: !!W, rests: RESTS, err: WERR, queue: Q.length + PLANQ.length, busy: !!BUSY,   /* __A_NEW_CREW_IS_PLANNED_OVER_FRAMES__: a plan still to make is work in the line */
        played: Object.keys(PLAYED).length, reads: rs, cfg: CFG, plans: Object.assign({ waiting: PLANQ.length }, PLANST) };
   }
   /* a checker's probe: the same hand-over played n times on this window's rules and in a fresh worker (the gate compares them) */

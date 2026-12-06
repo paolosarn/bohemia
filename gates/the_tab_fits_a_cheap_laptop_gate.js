@@ -18,6 +18,9 @@
         size it is drawn (engine/bohemia_idles.js __A_SHEET_AT_THE_SIZE_IT_IS_DRAWN__, BOHEMIA_CITY_WORLD.html mapSheetK): sheets cut,
         and what they hold at most 0.25 of their files' size (0.46 squared, rounded up)
      T5 THE PHONE'S TAB (the demo upright, 390 x 844 at 3x) at its most at most phone_most_mb (main 2,223 at its most, EYES 5)
+     T6 (PLUMBER 17, 12/6) THE LAPTOP'S TAB AT ITS MOST AT ANY MOMENT: read every 400 ms through the whole walk (inside the fights,
+        the ways in and home), at most laptop_any_moment_mb (main e0146110b: 1,883 inside a fight while every after-a-step line read
+        1,505 to 1,582)
      C1 NO CRASH, NO RELOAD, NO PAGE ERROR on either walk
      P1 PLANT the old ways (window.__MAP_SHEETS_FULL, __TOWN_PICTURE_AS_IMG, __WALKS_AS_IMG) on a laptop walk of two fights and five
         towns: T3's test and T4's test read red
@@ -39,13 +42,19 @@ async function walk(profile, plan, arm) {
   const tab = [], out = { tab, errs: null, at: null, dump: null, crashed: 0, loads: 0 };
   const steps = HP.planSteps(plan, 1), last = steps.length;
   let n = 0;
+  /* PLUMBER 17 12/6 (T6): the tab read every 400 ms through the whole walk, the fights' insides and the ways in and home among it
+     (every other line reads it AFTER a step: main's walk read 1,505 to 1,582 there while the tab stood at 1,883 inside a fight) */
+  let run = true, B0 = null; out.any = 0; out.anyAt = null; let phase = 'the map';
+  const sampler = (async () => { while (run) { if (B0) { try { const t = await IC.tabMem(B0); if (t && t.tab > out.any) { out.any = t.tab; out.anyAt = phase; } } catch (e) {} } await new Promise(r => setTimeout(r, 400)); } })();
   const rows = await HP.walk({ steps, profile, stripped: profile === 'laptop', throttle: 4, collect: false, label: profile, log: false, arm: arm || '',
-    onStep: async (kind, k, M, d) => {
+    onOpen: async (d) => { B0 = d.browser; },
+    onStep: async (kind, k, M, d) => { phase = 'after ' + kind + ' ' + k;
       n++; const t = await IC.tabMem(d.browser); tab.push({ kind, k, tab: t ? t.tab : null });
       if (n === last) {
         try { out.at = await d.fr.evaluate(() => ({ at: window.BohemiaIdles && BohemiaIdles.atSize ? BohemiaIdles.atSize() : null, K: window.MAP_SHEET_K ? { most: MAP_SHEET_K.most, dpr: MAP_SHEET_K.dpr } : null, dpr: devicePixelRatio })); } catch (e) { out.at = null; }
         try { out.dump = await IC.memDump(d.browser); } catch (e) { out.dump = null; }
       } } });
+  run = false; try { await sampler; } catch (e) {}
   out.errs = rows.errs || []; out.crashed = rows.crash ? rows.crash() : 0; out.loads = rows.loads ? rows.loads() : 0; out.stepErrs = rows.filter(r => r && r.err).map(r => r.err);
   return out;
 }
@@ -61,6 +70,7 @@ const cc = (w) => w.dump ? (w.dump['cc/image_memory'] || 0) : null;
   if (L.dump) console.log('  who holds it (Chromium\'s dump, MB): ' + ['partition_alloc/partitions/array_buffer', 'partition_alloc/partitions/buffer', 'malloc', 'v8/main', 'v8/workers', 'canvas', 'cc/image_memory', 'web_cache', 'blink_gc', 'discardable'].map(k => k.split('/').pop() + ' ' + Math.round(L.dump[k] || 0)).join(', '));
   const m = most(L);
   ok('T1 THE LAPTOP\'S TAB AT ITS MOST at most ' + B.laptop_most_mb + ' MB (main 2,087; the target ' + B.target_mb + ')', m > 0 && m <= B.laptop_most_mb, m + ' MB, ' + (m - B.target_mb) + ' over the target');
+  ok('T6 THE LAPTOP\'S TAB AT ITS MOST AT ANY MOMENT, read every 400 ms, inside the fights too, at most ' + B.laptop_any_moment_mb + ' MB (main e0146110b 1,883 in a fight; the target ' + B.target_mb + ')', L.any > 0 && L.any <= B.laptop_any_moment_mb, L.any + ' MB (the step before: ' + L.anyAt + ')');
   const t1 = after(L, 'town', 1), t10 = after(L, 'town', 10);
   ok('T2 TOWNS LEAVE NOTHING: the tab after the tenth town at most the first town\'s + ' + B.towns_grow_mb + ' MB (main +322)', t1 != null && t10 != null && t10 - t1 <= B.towns_grow_mb, 'first ' + t1 + ', tenth ' + t10 + ' (' + (t10 - t1 >= 0 ? '+' : '') + (t10 - t1) + ')');
   ok('T3 THE DECODED-PICTURE CACHE after ten towns at most ' + B.cc_after_towns_mb + ' MB (main 371 after five)', cc(L) != null && cc(L) <= B.cc_after_towns_mb, cc(L) + ' MB');

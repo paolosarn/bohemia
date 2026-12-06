@@ -11,9 +11,12 @@
         twentieth; covered is full), built fresh on the frame's camera (the glass on and off is reported too, within 3 shades; crowds and smoke move between two frames)
      F3 THE SURVEYOR: with THE SURVEYOR fallen in this game the cover lifts and the undiscovered map shows faint (the same pixels as
         the cover off)
-     F4 HE WALKS: a real trip of the map's own travel, 6 blocks: the cover under 4 ms a frame on average, rebuilt only as new ground
-        comes in (each under 50 ms on this box's software glass with the suite beside it; the map's own ground repaint is 67 to 115), and
-        at the end the cover's own mask is clear under his feet and two blocks round him
+     F4 HE WALKS: a real trip of the map's own travel, 6 blocks: the cover's whole work a frame (every cover laid in it, summed)
+        under 16 ms on average (6.0 to 10.9 measured, PLUMBER 17), each frame under 50 ms on this box's software glass with the suite beside it (the map's own ground
+        repaint is 67 to 115), ONE COVER A DRAW (covers at most the map's draws + 2; the old way planted, a cover at every ask, reads
+        red), and at the end the cover's own mask is clear under his feet and two blocks round him. RE-AIMED BY PLUMBER 17 12/6
+        (__THE_COVER_IS_LAID_ONCE_A_DRAW__): the old leg read the frame's LAST cover only (under 4 ms), and the cheap copies laid at
+        every ask hid the rebuild before them; laid once a draw, the same walk read 7.9 ms against that old line for the same work
      F5 THE BENCH: the fog off (bohemia.fog.off, the older gates' valley), no cover
      F6 MUTATION: the cover off, the unseen ground changes with the night (the land shows: what F1 rules out)
      F7 nothing threw
@@ -85,8 +88,18 @@ async function page(alpha, profile) {
       setZoomAt(3, CVW / 2, CVH / 2); MAP_GROUND.key = ''; render();
       let to = null; for (const [dx, dy] of [[6, 0], [0, 6], [-6, 0], [0, -6], [5, 5], [-5, -5]]) { const x = city.x + dx, y = city.y + dy; if (x > 1 && y > 1 && x < om.n - 2 && y < om.n - 2 && cityWalkable(x, y)) { to = [x, y]; break; } }
       if (!to) return { to: null };
-      const was = travelTo(0, 0, to); const ms = []; const t0 = performance.now();
-      while (TRAVEL && performance.now() - t0 < 30000) { await new Promise(r => requestAnimationFrame(r)); ms.push(BohemiaRealFog.last.ms); }
+      /* PLUMBER 17 12/6 (re-aimed: __THE_COVER_IS_LAID_ONCE_A_DRAW__): a frame's cover work is EVERY cover laid in it, summed
+         (BohemiaRealFog.coverMs); the old sample read only the last cover of the frame, and the cheap copies laid at every ask hid the
+         rebuild before them. And the covers counted against the map's draws: one cover a draw */
+      const RFw = BohemiaRealFog, cv0 = RFw.covers | 0, dr0 = ONE_RENDER.drawn + ONE_RENDER.deferred;
+      const was = travelTo(0, 0, to); const ms = []; const t0 = performance.now(); let cm = RFw.coverMs || 0;
+      while (TRAVEL && performance.now() - t0 < 30000) { await new Promise(r => requestAnimationFrame(r)); const c2 = RFw.coverMs || 0; ms.push(Math.round((c2 - cm) * 100) / 100); cm = c2; }
+      const covers = (RFw.covers | 0) - cv0, draws = ONE_RENDER.drawn + ONE_RENDER.deferred - dr0;
+      /* the old way planted (a cover at every ask), walked back to where he started: its covers a draw */
+      window.__FOG_EVERY_ASK = true; const pc0 = RFw.covers | 0, pd0 = ONE_RENDER.drawn + ONE_RENDER.deferred, from = [city.x, city.y];
+      let back = null; for (const [dx, dy] of [[-6, 0], [0, -6], [6, 0], [0, 6], [-5, -5], [5, 5]]) { const x = from[0] + dx, y = from[1] + dy; if (x > 1 && y > 1 && x < om.n - 2 && y < om.n - 2 && cityWalkable(x, y)) { back = [x, y]; break; } }
+      if (back && travelTo(0, 0, back)) { const tb = performance.now(); while (TRAVEL && performance.now() - tb < 30000) await new Promise(r => requestAnimationFrame(r)); }
+      window.__FOG_EVERY_ASK = false; const planted = { covers: (RFw.covers | 0) - pc0, draws: ONE_RENDER.drawn + ONE_RENDER.deferred - pd0 };
       await new Promise(r => setTimeout(r, 400)); MAP_GROUND.key = ''; render();
       /* the cover itself under his feet and two blocks out each way: built fresh on this camera, its mask is clear there (read off the
          cover, so a party walking past between two frames cannot fool it) */
@@ -95,10 +108,10 @@ async function page(alpha, profile) {
       const spots = [[0, 0], [2, 0], [-2, 0], [0, 2], [0, -2]].filter(q => fogSeen(city.x + q[0], city.y + q[1]));
       const alphas = spots.map(q => { const p = iso(city.x + q[0] + 0.5, city.y + q[1] + 0.5, MAP_DEPTH.ox, MAP_DEPTH.oy); return mk.getImageData(Math.floor(p.sx * k / RF.K3) + A.M, Math.floor(p.sy * k / RF.K3) + A.M, 1, 1).data[3]; });
       const ring = spots;
-      return { to, set: !!was, frames: ms.length, max: ms.length ? Math.max.apply(null, ms) : null, mean: ms.length ? Math.round(ms.reduce((a, b) => a + b, 0) / ms.length * 100) / 100 : null, slow: ms.filter(v => v > 4).length, end: [city.x, city.y], seen: fogSeen(city.x, city.y), ring: ring.length, uncovered: ring.length > 0 && alphas.every(v => v === 0), alphas };
+      return { to, set: !!was, covers, draws, planted, frames: ms.length, max: ms.length ? Math.max.apply(null, ms) : null, mean: ms.length ? Math.round(ms.reduce((a, b) => a + b, 0) / ms.length * 100) / 100 : null, slow: ms.filter(v => v > 4).length, end: [city.x, city.y], seen: fogSeen(city.x, city.y), ring: ring.length, uncovered: ring.length > 0 && alphas.every(v => v === 0), alphas };
     });
-    ok(W + ' F4 he walks ' + JSON.stringify(walk.to) + ': ' + walk.frames + ' frames, the cover ' + walk.mean + ' ms a frame (' + walk.slow + ' rebuilt as new ground came in, ' + walk.max + ' ms at most); where he stands and two blocks round him the cover is clear',
-       walk.to && walk.frames >= 5 && walk.mean < 4 && walk.max < 50 && walk.slow <= Math.max(2, walk.frames / 4) && walk.seen && walk.uncovered, JSON.stringify(walk));
+    ok(W + ' F4 he walks ' + JSON.stringify(walk.to) + ': ' + walk.frames + ' frames, the cover\'s whole work ' + walk.mean + ' ms a frame (' + walk.slow + ' frames rebuilt it as new ground came in, ' + walk.max + ' ms at most), ' + walk.covers + ' covers for ' + walk.draws + ' draws (the old way planted: ' + (walk.planted ? walk.planted.covers + ' for ' + walk.planted.draws : '?') + '); where he stands and two blocks round him the cover is clear',
+       walk.to && walk.frames >= 5 && walk.mean < 16 && walk.max < 50 && walk.covers <= walk.draws + 2 && walk.planted && walk.planted.covers > walk.planted.draws + 2 && walk.seen && walk.uncovered, JSON.stringify(walk));
     /* F8 a pinch: twelve frames of zoom, the cover carried (scaled) and built crisp again when the camera holds */
     const pinch = await fr.evaluate(() => { const ms = [], rb = []; for (let i = 0; i < 12; i++) { setZoomAt(3 + i * 0.12, CVW / 2, CVH / 2); render(); ms.push(BohemiaRealFog.last.ms); rb.push(BohemiaRealFog.last.rebuilt); (window.__RFW = window.__RFW || []).push(BohemiaRealFog.last.because + '@' + Math.round(BohemiaRealFog.last.at[0]) + ',' + Math.round(BohemiaRealFog.last.at[1]) + ' tw' + TW.toFixed(1)); }
       const tw = Date.now() + 200; while (Date.now() < tw) {} render(); const crisp = BohemiaRealFog.last.rebuilt, sharp = !BohemiaRealFog.approx && BohemiaRealFog.last.sc === 1; render(); return { max: Math.max.apply(null, ms), rebuilds: rb.reduce((a, b) => a + b, 0), crisp, sharp, after: BohemiaRealFog.last.rebuilt, why: (window.__RFW || []).slice(0, 6) }; });

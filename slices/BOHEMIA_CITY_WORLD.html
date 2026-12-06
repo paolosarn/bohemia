@@ -28051,8 +28051,14 @@ function mapDepthSlot(iw, ih, read){
   if (P.frame !== MAP_DEPTH.frame) { P.frame = MAP_DEPTH.frame; P.i = 0; }
   if (iw * ih > P.maxPx) return null;   /* a man that big (none on the map) shares the one scratch, the old way */
   var k = P.i++ % P.max, s = P.a[k];
-  if (!s) { s = P.a[k] = { c: document.createElement('canvas'), m: document.createElement('canvas'), x: null, mx: null, r: null, rx: null, id: null }; s.x = s.c.getContext('2d'); }
-  if (read) { if (!s.r) { s.r = document.createElement('canvas'); s.rx = s.r.getContext('2d', { willReadFrequently: true }); } if (s.r.width < iw) s.r.width = iw; if (s.r.height < ih) s.r.height = ih; return { c: s.r, x: s.rx }; }
+  if (!s) { s = P.a[k] = { c: document.createElement('canvas'), m: document.createElement('canvas'), x: null, mx: null, r: null, rx: null, id: null };
+    /* __A_SLOT_IS_THE_SIZE_OF_THE_MAN__ (PLUMBER 17, 12/6/26; rule 512(c)): a new canvas is 300 x 150 until told otherwise and the
+       slot only ever grew, so all 96 slots held 300 x 150 for a man of about 30 x 60 (MEASURED, the cheap laptop's census: 17 MB of
+       the map's canvases); every draw reads its own iw x ih corner, so a slot that starts at one pixel and grows to the biggest man
+       it carried draws the same pixels. window.__DEPTH_SLOTS_WIDE = true is the old way */
+    if (!window.__DEPTH_SLOTS_WIDE) { s.c.width = 1; s.c.height = 1; s.m.width = 1; s.m.height = 1; }
+    s.x = s.c.getContext('2d'); }
+  if (read) { if (!s.r) { s.r = document.createElement('canvas'); if (!window.__DEPTH_SLOTS_WIDE) { s.r.width = 1; s.r.height = 1; } s.rx = s.r.getContext('2d', { willReadFrequently: true }); } if (s.r.width < iw) s.r.width = iw; if (s.r.height < ih) s.r.height = ih; return { c: s.r, x: s.rx }; }
   if (s.c.width < iw) s.c.width = iw; if (s.c.height < ih) s.c.height = ih;
   return s;
 }
@@ -30759,11 +30765,58 @@ function vbAsk(){
   var inp = vbInput();
   try {
     if (!VB.worker) {
-      VB.worker = vbWorker();
+      VB.worker = window.__PAINTERS_KEPT ? vbWorker() : vbPainter();   /* __A_PAINTER_WITH_NOTHING_TO_DO_IS_LET_GO__ (PLUMBER 17): ended at rest, made again at the next ask */
     }
     VB.where = 'worker'; VB.worker.postMessage(inp);
   } catch (e) { VB.err = String(e && e.message || e); VB.where = 'page'; setTimeout(function () { vbLand(vbCore(inp)); }, 0); }
 }
+/* ==== __A_PAINTER_WITH_NOTHING_TO_DO_IS_LET_GO__ (PLUMBER 17, 12/6/26; VAMILY rule 512(c), Paolo 12/4: 'helps people like with cheap
+   ass like laptop, laptops or whatever like still playing stuff'; ask row 868, the tab as the operating system counts it).
+   MEASURED (the demo on the cheap laptop, 1366 x 768, the code as the deploy serves it, the CPU slowed 4x; Chromium's own dump of the
+   page's process, records/BOHEMIA_PLUMBER_SEVENTEEN_THE_IDLE_WORKERS_12_6_26.md): at the door, before he has done anything, the tab
+   held 1,012 MB, and ending the page's five workers one by one took it to 833: the land painter (VB.worker) held about 85 MB of
+   array buffers, the painting's two tile painters a few more, BohemiaWear's mask reader and the job reader the rest. Almost none of it
+   was alive (a scan of each painter's globals found 3 MB: VB_LAST): it was the scratch of the LAST job (vbCore's height fields and
+   pictures, 2,400 texels square, float), and a worker that has nothing more to do never collects: the page's own collector never
+   visits a worker, and a worker collects only when it allocates again. So it held its last job's scratch for the whole session.
+   NOW a painter that has said nothing for VB_REST.ms (45 s on the map; 2 s under a fight or a town, where the tab is at its most, and
+   there only a painter that baked a whole picture: the land or the whole painting) with nothing asked of it is ENDED, and the next ask makes it again from the same
+   text (one address, VB_SRC), so every picture is painted by the same code from the same rolls: the same pixels. The land painter
+   is a handle (vbPainter) that every caller already reaches as VB.worker (postMessage; the region's and the lake's asks too): it
+   counts what is asked and answered, and a painter made again is first handed the land's heights its last bake left (VB.last, a
+   copy the bake sends the page, about 3 MB), so the far land is painted at once as before. The tile painters are ended from the
+   pool's idle list (vbTileSend makes one again). window.__PAINTERS_KEPT = true is the old way (planted by the gate). ==== */
+var VB_SRC = window.VB_SRC || { src: null, url: null };
+window.VB_SRC = VB_SRC;
+var VB_REST = { ms: 45000, heldMs: 2000, ended: 0, endedTiles: 0, made: 0 };   /* on the map: 45 s with nothing asked (MEASURED: ended after 8 s, a walk's first seconds paid to make them again, 5.2 to 7.6 frames a second against 7.5 to 10.1 kept); under a fight or a town (vbViewHeld, where the tab is at its most): at once */
+window.VB_REST = VB_REST;
+function vbPainter(){
+  var H = { __lazy: true, w: null, pending: 0, at: performance.now() };
+  H.live = function(){
+    if (!H.w) { var w = vbWorker(), on = w.onmessage; VB_REST.made++;
+      w.onmessage = function (e) { H.at = performance.now(); if (!(e.data && e.data.kind === 'last')) H.pending = Math.max(0, H.pending - 1); on.call(w, e); };
+      H.w = w;
+      if (VB.last && VB.last.seed === om.seed) { try { w.postMessage({ kind: 'last', L: VB.last }); } catch (_e) {} } }
+    return H.w; };
+  H.postMessage = function (m, tr) { var w = H.live(); H.at = performance.now(); if (!(m && m.kind === 'last')) H.pending++;
+    if (!m || !m.kind || m.kind === 'city') H.heavy = true;   /* a whole bake (the land, the whole painting) leaves its big scratch */
+    if (tr) w.postMessage(m, tr); else w.postMessage(m); };
+  H.terminate = function () { if (H.w) { try { H.w.terminate(); } catch (_e) {} H.w = null; H.pending = 0; H.heavy = false; } };
+  return H;
+}
+function vbRest(){
+  if (window.__PAINTERS_KEPT) return;
+  var held = false; try { held = vbViewHeld(); } catch (_e) {}
+  var now = performance.now(), ms = held ? VB_REST.heldMs : VB_REST.ms, H = VB.worker;
+  /* under a screen only a painter that baked a whole picture is ended (a painter that only painted views or tiles is light, and
+     making it again would cost the first seconds back on the map); on the map any painter idle VB_REST.ms */
+  if (H && H.__lazy && H.w && H.pending <= 0 && !VB.busy && !VBV.busy && now - H.at > ms && (!held || H.heavy)) { H.terminate(); VB_REST.ended++; }
+  if (VBT.idle.length && !VBT.queue.length) VBT.idle = VBT.idle.filter(function (w) {
+    if (now - (w.__at || 0) <= ms || (held && !w.__heavy)) return true;
+    try { w.terminate(); } catch (_e) {} VBT.pool = VBT.pool.filter(function (x) { return x !== w; }); VB_REST.endedTiles++; return false; });
+}
+setInterval(function () { try { vbRest(); } catch (_e) {} }, 2000);
+/* ==== end __A_PAINTER_WITH_NOTHING_TO_DO_IS_LET_GO__ ==== */
 /* ONE WORKER BAKES BOTH PICTURES: the land past the map, and the city painted for the far end */
 function vbWorker(){
       var src = [vbHash, vbNoise, vbFbm, vbSm, vbHex, vbCore, vbCityCore, vbView, vbThruOf, vbPassAxis, vbRampOf, vbJoinMask, vbStreetFlags, vbMixStorey].concat(typeof BohemiaDistrictLook !== 'undefined' ? BohemiaDistrictLook.WORKER : []).map(String).join('\n')
@@ -30773,12 +30826,18 @@ function vbWorker(){
         + '\nvar VB_TALL=' + JSON.stringify(VB_TALL) + ';' + '\nvar VB_JOIN=' + JSON.stringify(VB_JOIN) + ';'   /* __THE_MAP_STANDS_TALLER__ */
         + '\nvar VB_SHORE=' + JSON.stringify(VB_SHORE) + ';'   /* __THE_LAKE_HAS_ITS_RING__ */
         + '\nvar VB_STOREYS=' + JSON.stringify(vbStoreysTable()) + ';'   /* __FIGHT_KINDS__ */
-        + '\nonmessage=function(e){ if(e.data&&e.data.kind===\'view\'){ var v=vbView(e.data); postMessage(v, v.px?[v.px.buffer]:[]); return; }'
-        + ' if(e.data&&e.data.kind===\'city\'){ var c=vbCityCore(e.data); c.kind=\'city\'; postMessage(c,[c.day.buffer,c.night.buffer,c.lights.buffer,c.dep.buffer,c.blk.buffer]); return; }'
+        + '\nonmessage=function(e){ if(e.data&&e.data.kind===\'last\'){ if(e.data.L) VB_LAST=e.data.L; return; }'   /* __A_PAINTER_WITH_NOTHING_TO_DO_IS_LET_GO__: a painter made again is handed the land's heights its last bake left */
+        + ' if(e.data&&e.data.kind===\'view\'){ var v=vbView(e.data); postMessage(v, v.px?[v.px.buffer]:[]); return; }'
+        + ' if(e.data&&e.data.kind===\'city\'){ var c=vbCityCore(e.data); c.kind=\'city\'; c.night=null; postMessage(c,[c.day.buffer,c.lights.buffer,c.dep.buffer,c.blk.buffer]); return; }'   /* PLUMBER 17 (rule 512(c)): the whole painting's night picture never crosses to the page (vbCityLand sets VBC.night = null on landing: 23 MB the page threw away at every painting) */
         + ' if(e.data&&e.data.kind===\'tile\'){ var t=vbCityCore(e.data); postMessage({kind:\'tile\',key:e.data.key,seed:e.data.seed,tx:e.data.tx,ty:e.data.ty,org:e.data.org,S:t.S,P:t.P,ms:t.ms,day:t.day,lights:t.lights,homes:t.homes,dep:t.dep,lots:t.lots,flat:t.flat},[t.day.buffer,t.lights.buffer,t.dep.buffer]); return; }'
-        + ' var r=vbCore(e.data); postMessage(r,[r.day.buffer,r.night.buffer,r.tile.buffer,r.tileNight.buffer,r.seam.buffer,r.seamNight.buffer]); };';
-      var w = new Worker(URL.createObjectURL(new Blob([src], { type: 'text/javascript' })));
-      w.onmessage = function (e) { if (e.data && e.data.kind === 'view') vbViewLand(e.data); else if (e.data && e.data.kind === 'city') vbCityLand(e.data); else if (e.data && e.data.kind === 'tile') vbTileLand(e.data); else vbLand(e.data); };
+        + ' var r=vbCore(e.data); postMessage(r,[r.day.buffer,r.night.buffer,r.tile.buffer,r.tileNight.buffer,r.seam.buffer,r.seamNight.buffer]);'
+        + ' if(VB_LAST) postMessage({kind:\'last\',L:VB_LAST}); };';   /* __A_PAINTER_WITH_NOTHING_TO_DO_IS_LET_GO__: the page keeps a copy (VB.last) */
+      /* __A_PAINTER_WITH_NOTHING_TO_DO_IS_LET_GO__: one address for one painter's text (a painter made again never leaves another
+         copy of its text behind in the page) */
+      if (VB_SRC.src !== src) { try { if (VB_SRC.url) URL.revokeObjectURL(VB_SRC.url); } catch (_e) {} VB_SRC.url = URL.createObjectURL(new Blob([src], { type: 'text/javascript' })); VB_SRC.src = src; }
+      var w = new Worker(VB_SRC.url);
+      w.onmessage = function (e) { w.__at = performance.now(); if (e.data && e.data.kind === 'last') { VB.last = e.data.L || null; return; }
+        if (e.data && e.data.kind === 'view') vbViewLand(e.data); else if (e.data && e.data.kind === 'city') vbCityLand(e.data); else if (e.data && e.data.kind === 'tile') vbTileLand(e.data); else vbLand(e.data); };
       w.onerror = function (e) { VB.err = 'worker: ' + (e && e.message); VB.worker = null; };
       return w;
 }
@@ -30939,7 +30998,7 @@ function vbTileSend(inp){
   VBT.fly++; VBT.busy = true; VBT.asked++;
   try {
     if (!w) throw new Error('no painter');
-    VBT.flying[inp.key] = { w: w, at: performance.now(), city: inp.kind === 'city' };
+    VBT.flying[inp.key] = { w: w, at: performance.now(), city: inp.kind === 'city' }; if (inp.kind === 'city') w.__heavy = true;   /* __A_PAINTER_WITH_NOTHING_TO_DO_IS_LET_GO__: the whole painting's scratch */
     w.postMessage(inp, [inp.cls.buffer, inp.live.buffer, inp.sub.buffer]);
   } catch (e) { VBT.err = String(e && e.message || e); VBT.onPage = (VBT.onPage | 0) + 1; VBT.flying[inp.key] = { w: null, at: performance.now() };
     setTimeout(function () { var c = vbCityCore(inp);
@@ -68624,7 +68683,9 @@ render=function(){ var r=_ctRender.apply(this,arguments); try{ ctVerb(); }catch(
   window.requestAnimationFrame = function(cb){
     return raf(function(t){ inRaf++; frameT = t; try { return cb(t); } finally { inRaf--; } }); };
   var inner = render;
-  function later(){ if(!pend){ pend = true; raf(function(t){ pend = false; if(drew === t){ ONE.merged++; return; } frameT = t; drew = t; ONE.deferred++; inRaf++; try { inner(); } catch(_e){} finally { inRaf--; } }); } }
+  /* __A_LAYER_OVER_THE_MAP_IS_LAID_ONCE_A_DRAW__ (PLUMBER 17, 12/6/26): ONE.post, when a layer sets it, runs after a moved draw (a layer
+     wrapped round render() outside this stop never saw a moved draw: slices/bohemia_the_real_fog.js) */
+  function later(){ if(!pend){ pend = true; raf(function(t){ pend = false; if(drew === t){ ONE.merged++; return; } frameT = t; drew = t; ONE.deferred++; inRaf++; try { inner(); } catch(_e){} finally { inRaf--; } if (ONE.post) { try { ONE.post(); } catch(_e){} } }); } }
   ONE.soon = function(fn){ ONE.soonN++; try { return fn(); } finally { ONE.soonN--; } };
   ONE.inFrame = function(){ return inRaf > 0; };   /* a draw of this map's own animation frame (__THE_ZOOM_SLIDES_THE_LAST_PICTURE__ grows a picture only there) */
   render = function(){

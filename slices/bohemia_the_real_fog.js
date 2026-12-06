@@ -137,16 +137,32 @@
     H.__realFog = true; return true;
   }
 
+  /* __THE_COVER_IS_LAID_ONCE_A_DRAW__ (PLUMBER 17, 12/6/26; VAMILY rule 512(c), ask row 870: the cheap laptop's map at 6 frames a
+     second; records/BOHEMIA_PLUMBER_SEVENTEEN_THE_IDLE_WORKERS_12_6_26.md). MEASURED (the demo on the cheap laptop, 8 s of a long walk at
+     4x): the map is asked to draw 3.7 times a frame (the movers' tween, the glide, the beat, the land landing: 187 asks in 50 frames)
+     and __ONE_RENDER_A_FRAME__ draws it once (49 draws); but this wrapper sits OUTSIDE that stop, so the cover was laid over the whole
+     glass at every ASK (a full-glass picture each, 970 ms of the 8 s in the cover's own work), over a picture that had not been drawn
+     again, and a draw the stop moved to the next frame got no cover from here at all. NOW the cover is laid once for every draw that
+     happened: an ask that drew nothing leaves the cover the last draw laid (the glass has not changed under it), and a moved draw is
+     covered by ONE_RENDER.post. window.__FOG_EVERY_ASK = true is the old way. */
+  function coverNow() {
+    try {
+      var why = wanted();
+      if (why) { RF.last = { drew: 0, ms: 0, why: why }; return; }
+      var k = g.canvas.width / CVW, t0 = performance.now();   /* the frame's base: CSS pixels to the glass's own (the phone's pixel ratio) */
+      cover({ a: k, b: 0, c: 0, d: g.canvas.height / CVH, e: 0, f: 0 });
+      RF.covers = (RF.covers | 0) + 1;   /* covers laid (the gate NOTHING WAITS WITH ITS SCRATCH counts them against the map's draws) */
+      RF.coverMs = (RF.coverMs || 0) + (performance.now() - t0);   /* every cover's time summed (A REAL FOG OF WAR F4 reads it a frame) */
+    } catch (e) { RF.err = String(e && e.message || e); }
+  }
   var _render = root.render;
   root.render = function () {
     if (!RF.hooked) { try { RF.hooked = hookFaint(); } catch (e) {} }
+    var O = root.ONE_RENDER, n0 = O && !root.__FOG_EVERY_ASK ? O.drawn : -1;
     var r = _render.apply(this, arguments);
-    try {
-      var why = wanted();
-      if (why) { RF.last = { drew: 0, ms: 0, why: why }; return r; }
-      var k = g.canvas.width / CVW;   /* the frame's base: CSS pixels to the glass's own (the phone's pixel ratio) */
-      cover({ a: k, b: 0, c: 0, d: g.canvas.height / CVH, e: 0, f: 0 });
-    } catch (e) { RF.err = String(e && e.message || e); }
+    if (n0 >= 0 && O.drawn === n0) { RF.asksDrewNothing = (RF.asksDrewNothing | 0) + 1; return r; }   /* nothing drawn: the cover still stands */
+    coverNow();
     return r;
   };
+  try { if (root.ONE_RENDER) root.ONE_RENDER.post = function () { if (!root.__FOG_EVERY_ASK) coverNow(); }; } catch (e) {}
 })(window);

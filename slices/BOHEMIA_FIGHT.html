@@ -8121,7 +8121,16 @@ let GROUND_LANE = 0;
 /* a phone or a tablet only (the memory that kills the page is a phone's; a computer keeps the bake from the whole art, measured 30% crisper
    there, 10% on a phone) */
 const GROUND_TOUCH = (function () { try { return (navigator.maxTouchPoints | 0) > 0 || /iPhone|iPad|iPod|Android/i.test(navigator.userAgent || ''); } catch (e) { return false; } })();
-function groundHalfWanted(s) { return !window.__GROUND_FULL && (GROUND_TOUCH || window.__GROUND_HALF_ALWAYS) && typeof createImageBitmap === 'function' && /^fight_ground\/block_[^/]+\.webp$/.test(s); }
+/* __THE_LAPTOP_BAKES_FROM_THE_HALF_TOO__ (PLUMBER 17, 12/6/26; VAMILY rule 512(c), Paolo 12/4: 'helps people like with cheap ass like
+   laptop, laptops or whatever like still playing stuff'; records/BOHEMIA_PLUMBER_SEVENTEEN_THE_IDLE_WORKERS_12_6_26.md). MEASURED (the
+   demo on the cheap laptop, 1366 x 768 at 1x, a road fight, the tab as the operating system counts it): the tab at 1,650 to 1,740 MB
+   inside the fight, its biggest holder the ground: 58 pictures, 274 MB unpacked, the blocks whole (2,575 x 1,820, 17.9 MB each) for a
+   board the bake draws at a tile of 160 (UI.tw) from an art tile of 515: the half (257) is still past the bake, as on the phone. Paolo
+   10/10 voted the ground at its own pixels NO ('Can't tell difference'). NOW every glass whose bake the half covers (UI.tw at most the
+   half's tile) takes the half, the phone's way, and the whole block still comes the moment the camera goes in past what the half
+   shows (groundFullCheck, unchanged). window.__GROUND_WHOLE_ON_A_COMPUTER is the old way (a computer kept the whole art). */
+function groundHalfCovers() { try { return !window.__GROUND_WHOLE_ON_A_COMPUTER && UI.tw > 0 && UI.tw <= DB.ground.tile_px[0] * GROUND_K; } catch (e) { return false; } }
+function groundHalfWanted(s) { return !window.__GROUND_FULL && (GROUND_TOUCH || window.__GROUND_HALF_ALWAYS || groundHalfCovers()) && typeof createImageBitmap === 'function' &&/^fight_ground\/block_[^/]+\.webp$/.test(s); }
 /* a WebP's own size, read off its first bytes (VP8, VP8L, VP8X), so the half is asked at its exact shape */
 function webpSize(buf) {
   try { const u = new Uint8Array(buf), t = String.fromCharCode(u[12], u[13], u[14], u[15]);

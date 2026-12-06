@@ -79,6 +79,66 @@
         "cc_after_towns_mb": 120,
         "travel_median_ms": 170
       }
+    },
+    {
+      "at": "12/6 PLUMBER 17",
+      "why": "T6 added: the tab read every 400 ms through the whole walk (every other line reads it after a step; the true most is inside a fight). Continuous sampling, his path ffTTTTTffTTTTT, the bench's valley",
+      "main_e0146110b": {
+        "any_moment": 1883,
+        "inside_a_fight_6s": [
+          1644,
+          1740
+        ],
+        "door_collected": 987,
+        "door_as_is": [
+          1013,
+          1141
+        ]
+      },
+      "main_d2b91be85": {
+        "any_moment": 2164,
+        "after_a_fight": 1753,
+        "after_a_town": 1841,
+        "walk_fps_probe": 2.3
+      },
+      "this_build": {
+        "any_moment": [
+          1825,
+          1907
+        ],
+        "after_a_fight": 1728,
+        "after_a_town": 1772,
+        "gate_T1_after_step_most": 1705,
+        "towns_grow": 146,
+        "cc_after_10": 56,
+        "phone_most": 2003,
+        "door_collected": 828,
+        "gate_T6_runs": [
+          1907,
+          2146
+        ],
+        "gate_T1_runs": [
+          1705,
+          1819
+        ],
+        "probe_any_moment_runs": [
+          1825,
+          1857,
+          1900
+        ]
+      },
+      "set": {
+        "laptop_any_moment_mb": 2250,
+        "note": "the gate's own walk swings about 150 MB with the browser's collection (this build 1,907 and 2,146; main 8ac0cf159 2,242 on one walk; the 300 ms probe main 2,081 to 2,164 against this build 1,825 to 1,900): the line sits 104 over this build's worst and holds the fight's peak from growing; the other lines stand (T1 1,850: this build 1,705 and 1,819, main 1,631 on one walk: the after-a-step reading is within its own swing)"
+      },
+      "main_8ac0cf159": {
+        "gate_walk": {
+          "T1_after_step_most": 1631,
+          "T6_any_moment": 2242
+        },
+        "probe_any_moment": 2081
+      }
     }
-  ]
+  ],
+  "laptop_any_moment_mb": 2250
 }
