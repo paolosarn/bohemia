@@ -17,11 +17,11 @@
    him there, html.bm-camp-live), so his numbers lay over his body, the stat words cut, the arrows loose; the stash stood four across
    in nine rows beside the phone while the room above the phone stood empty; a weapon's card stood under the phone.
 
-     D1 THE KENNEL'S BUY (rule 519(a)): two taps buy the dog; it goes on a man's belt; the crew screen opens on THAT man, his BELT
-        (DOG) slot lit, the dog's picture and name in it, the label whole, the line naming him or your belt, the phone up (its DONE)
+     D1 THE KENNEL'S BUY (rule 519(a)): two taps buy the dog; it goes on a man's belt; the crew screen opens on THAT man, his
+        ACCESSORY slot lit (rule 540), the dog's picture and name in it, the label whole, the line naming him or your belt, the phone up (its DONE)
      D2 DONE: back at the kennel, the man who has it says so with his own face (a .who with his face canvas and his name)
      D3 (rule 519(b)) his belt tapped twice: the dog to the stash; the second man picked; ONE tap on the dog in the stash puts it on
-        his belt (BELT (DOG) shows it), the line says so
+        his ACCESSORY (rule 540, FIXES ELEVEN 12/6: it said BELT (DOG) on every card), the line says so
      F1 a real fight: the board's job taken, the road, AUTO to its end, the end screen, LOOT ALL, LEAVE
      L1 the crew screen through the phone's CREW opens on LEVEL UP on the man whose level waits: his raise picks on the glass, his
         body and every gear slot clear of anything laid over them, the page no taller than the glass
@@ -133,7 +133,7 @@ async function walkNew(errsAll) {
     const phoneUp = await k.page.evaluate(() => { const p = document.getElementById('bohphone'); return !!(p && p.classList.contains('on') && !p.classList.contains('away')); }).catch(() => false);
     const doneOnPhone = !!(await k.where(k.page.mainFrame(), '#bohphone button', '^DONE$'));
     ok(tag + ' D1 THE KENNEL\'S BUY: the dog on ' + (bought && bought.man) + '\'s belt; the crew screen opened on ' + (r0 && r0.man) + ', his ' + (r0 && r0.label) + ' slot' + (r0 && r0.lit ? ' lit' : ' NOT LIT') + ' showing ' + (r0 && r0.text) + (r0 && r0.labWhole ? '' : ' (THE LABEL CUT)') + '; said "' + (r0 && r0.said) + '"; the phone up with DONE: ' + (phoneUp && doneOnPhone),
-       !!(bought && bought.man && r0 && r0.man === bought.man && r0.belt === 'dog' && r0.label === 'BELT (DOG)' && r0.labWhole && r0.pic && r0.lit && /belt/i.test(r0.said) && (bought.main ? /your belt/i.test(r0.said) : r0.said.indexOf(bought.man) >= 0) && phoneUp && doneOnPhone));
+       !!(bought && bought.man && r0 && r0.man === bought.man && r0.belt === 'dog' && r0.label === 'ACCESSORY' && r0.labWhole && r0.pic && r0.lit && /ACCESSORY/.test(r0.said) && (bought.main ? /your ACCESSORY/i.test(r0.said) : r0.said.indexOf(bought.man) >= 0) && phoneUp && doneOnPhone));
     /* D3 (rule 519(b)) the dog off his belt (two taps on the slot), the next man picked, ONE tap on the dog in the stash */
     let d3 = null;
     if (rf0) {
@@ -153,7 +153,7 @@ async function walkNew(errsAll) {
     /* D2 back at the kennel: his face says it */
     const s1 = await sheetOf(k);
     const who = s1 && await s1.f.evaluate((man) => [...document.querySelectorAll('#sbody .who')].map(w => ({ nm: (w.querySelector('.nm') || {}).textContent || '', face: !!w.querySelector('canvas.face'), p: (w.querySelector('p') || {}).textContent || '' })), bought && bought.man).catch(() => null);
-    const his = (who || []).find(w => w.face && bought && (bought.main ? w.nm === 'YOU' : w.nm === String(bought.man).toUpperCase()) && /belt/i.test(w.p));
+    const his = (who || []).find(w => w.face && bought && (bought.main ? w.nm === 'YOU' : w.nm === String(bought.man).toUpperCase()) && /GUARD DOG/i.test(w.p));   /* RE-AIMED FIXES ELEVEN 12/6 (rule 540): his own mouth names the dog, not a belt */
     ok(tag + ' D2 DONE: back at the kennel, ' + (his ? his.nm + ' says "' + his.p + '" with his own face' : 'NOBODY with his face says who has it') , !!his, JSON.stringify(who));
     /* F1 a real fight */
     if (s1) { await k.tapIn(s1.f, '#close'); await k.wait(1500); }

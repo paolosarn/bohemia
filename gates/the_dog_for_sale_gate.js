@@ -26,7 +26,7 @@
         shows WAR DOGS, BRED HERE with the Guard Dog's picture and price
      A2 two taps at the kennel buy it: paid; on this bare page no company is known, so the stash (Battle Brothers' way: bought into the
         stash); the kennel says its dog is taken (the demo leg B1 buys it straight onto YOU's belt, rule 210)
-     A3 CREW: tapped ONCE in the stash, the dog goes on YOU's BELT (DOG) slot, its picture there (UI NINE 12/6, rule 519(b): it was two taps
+     A3 CREW: tapped ONCE in the stash, the dog goes in YOU's ACCESSORY slot (rule 540; it said BELT (DOG) 12/6j), its picture there (UI NINE 12/6, rule 519(b): it was two taps
         and the slot said ACCESSORY)
      A4 DONE: the company carries it (gear.belt); the next fight hands YOU the dog on his belt and LET GO is his to press
      A5 the dog falls in a fight: off his belt in the company, the climb and the shop's lines
@@ -91,7 +91,7 @@ function statics() {
     ros = fs.readFileSync(path.join(ROOT, 'slices', 'BOHEMIA_ROSTER_SCREEN.html'), 'utf8'), alpha = fs.readFileSync(path.join(ROOT, 'slices', 'BOHEMIA_ALPHA_0_9.html'), 'utf8'),
     demo = fs.readFileSync(path.join(ROOT, 'slices', 'BOHEMIA_DEMO.html'), 'utf8'), look = fs.readFileSync(path.join(ROOT, 'slices', 'bohemia_camp_look.js'), 'utf8');
   const wires = { mapHands: /mixFor: t\.name, posts: townMixPosts\(t\.name\)/.test(map), kennelOnly: /BohemiaDogStall\.kennel\(DOG_STALL/.test(scr) && !/BohemiaDogStall\.(lines|stock)\(DOG_STALL\)/.test(scr) && /<script src="bohemia_dog_stall\.js"><\/script>/.test(scr) && !/__THE_DOG_FOR_SALE__/.test(scr),
-    accessory: /belt:'BELT \(DOG\)'/.test(ros) && /\['belt','off','ammo'\]/.test(ros) && !/'acc'/.test(ros), shell: [alpha, demo].every(t => /BohemiaDogBelt\.(fell|after)\(d\.dogs, d\.crew/.test(t) && /dogs: Array\.isArray\(d\.dogs\)/.test(t) && /engine\/bohemia_dog_belt\.js/.test(t)),
+    accessory: /belt:'ACCESSORY'/.test(ros) && /\['belt','off','ammo'\]/.test(ros) && !/'acc'/.test(ros), shell: [alpha, demo].every(t => /BohemiaDogBelt\.(fell|after)\(d\.dogs, d\.crew/.test(t) && /dogs: Array\.isArray\(d\.dogs\)/.test(t) && /engine\/bohemia_dog_belt\.js/.test(t)),
     crew: /dogsFell\(f\.dogs\)/.test(ros), camp: /root\.BohemiaShopWear\.apply\(men, true\)/.test(look) };
   ok('S5 the wiring: ' + JSON.stringify(wires), Object.keys(wires).every(k => wires[k]));
 }
@@ -153,7 +153,8 @@ async function townPage() {
     if (RF) { const vt = fl.locator('#views button[data-view="bag"]'); if (await vt.isVisible().catch(() => false)) await vt.click(); else await RF.evaluate(() => document.querySelector('#views button[data-view="bag"]').click()); await p.waitForTimeout(400);
       await RF.evaluate(() => { const s = BohemiaRosterScreen.state, i = s.bag.findIndex(it => it && it.kind === 'dog'), el = document.querySelector('#bag .slot[data-bag="' + i + '"]'); if (el) el.scrollIntoView({ block: 'center' }); }); }
     /* RE-AIMED by UI NINE 12/6 (VAMILY rule 519(b), Paolo 12/6: 'I bought a dog idk how to equip it'): ONE tap on a dog in the stash puts
-       it on the man shown, Battle Brothers' way, and the slot reads BELT (DOG) (it read ACCESSORY, the word belt nowhere on the glass) */
+       it on the man shown, Battle Brothers' way. RE-AIMED by FIXES ELEVEN 12/6 (VAMILY rule 540, newer than 519(b)): the slot reads ACCESSORY
+       again, his word ('you can put it in your accessory'); BELT (DOG) on every man's card read as a dog on every man */
     if (tile >= 0) { await fl.locator('#bag .slot[data-bag="' + tile + '"]').click(); await p.waitForTimeout(300); }
     const acc = RF ? await RF.evaluate(() => { const s = BohemiaRosterScreen.state;
       const el = document.querySelector('#card .gslot[data-slot="belt"]'), img = el && el.querySelector('img');
@@ -161,7 +162,7 @@ async function townPage() {
     if (RF) await RF.evaluate(() => { const el = document.querySelector('#card .gslot[data-slot="belt"]'); if (el) el.scrollIntoView({ block: 'center' }); });
     await p.waitForTimeout(300);
     await p.screenshot({ path: require(path.join(ROOT, 'tools', 'bohemia_proof_shot.js')).proofShot(path.join(ROOT, 'slices/vote/CAMP5_THE_DOG_ON_HIS_BELT_12_4.png')) });
-    ok('A3 CREW: the dog tapped ONCE in the stash goes on ' + (acc && acc.name) + '\'s BELT (DOG): ' + JSON.stringify(acc), acc && acc.belt === 'guard_dog' && !acc.inBag && acc.label === 'BELT (DOG)' && /a_guard_dog\.png$/.test(acc.img || ''));
+    ok('A3 CREW: the dog tapped ONCE in the stash goes on ' + (acc && acc.name) + '\'s BELT (DOG): ' + JSON.stringify(acc), acc && acc.belt === 'guard_dog' && !acc.inBag && acc.label === 'ACCESSORY' && /a_guard_dog\.png$/.test(acc.img || ''));
     await fl.locator('#done').click();
     for (let i = 0; i < 40 && await p.evaluate(() => !!document.getElementById('crewdoor')); i++) await p.waitForTimeout(100);
     const co = await p.evaluate(() => JSON.parse(localStorage.getItem('bohemia.company.v1') || '[]'));

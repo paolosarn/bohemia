@@ -108,7 +108,7 @@ button{font:inherit;color:inherit}
 .gslot.over{outline:2px dashed var(--gold)}
 .gslot em.d{position:absolute;right:2px;bottom:1px;font-style:normal;font-size:9px;font-weight:700}
 .gslot.both{opacity:.55;border-style:solid}
-.gslot[data-slot="belt"]>i{letter-spacing:0!important}   /* BELT (DOG) whole in the slot's width */
+.gslot[data-slot="belt"]>i{letter-spacing:0!important}   /* ACCESSORY whole in the slot's width */
 .gslot img.ghost,.gslot canvas.ghost{opacity:.6;filter:grayscale(1)}
 .gslot.flat{cursor:default}
 .bagrow{display:grid;grid-template-columns:52px 52px;gap:4px}
@@ -873,7 +873,7 @@ var CREW_CAMP = { S: S, saveBag: function(){ saveBag(); }, redraw: function(){ d
   faceCanvas: function(m){ return faceCanvas(m); }, itemPic: function(it, px){ return itemPic(it, px); }, shortName: function(it){ return shortName(it); }, face: function(it){ return face(it); }, slots: function(){ return BAG_SLOTS; } };
 /* ==== __ONE_CREW_SCREEN__ (RUN TWO, rule 147(b), Paolo 10/24: 'why is it showing me the crew twice? It should be simplified:
    one face, all the inventory'): each man once, his face on the line and nowhere else; tap him and the screen is him. ==== */
-var SLOT_NAME = {main:'MAIN HAND', off:'OFF HAND', body:'BODY', head:'HEAD', belt:'BELT (DOG)', ammo:'AMMO', bag1:'BAG', bag2:'BAG'};   /* CAMP FIVE 12/4: Battle Brothers' accessory slot is the belt (records/target/bb/hounds.json slot), where the dog rides; UI NINE 12/6 __THE_DOG_HE_CAN_FIND__ (rule 519(b), Paolo 12/6: 'I bought a dog idk how to equip it'): the word belt was nowhere on the screen, so the slot says it */
+var SLOT_NAME = {main:'MAIN HAND', off:'OFF HAND', body:'BODY', head:'HEAD', belt:'ACCESSORY', ammo:'AMMO', bag1:'BAG', bag2:'BAG'};   /* CAMP FIVE 12/4: Battle Brothers' accessory slot (records/target/bb/hounds.json slot, key 'belt'), where the dog rides. FIXES ELEVEN 12/6 (VAMILY rule 540, Paolo 12/6: 'you can put it in your accessory... How did I buy one dog and all 3 of my people have it?'): UI NINE's 'BELT (DOG)' named the slot after the dog on EVERY man's card, so one dog read as three; a slot says its kind, the item in it says what it is (records/BOHEMIA_FIXES_ELEVEN_ONE_DOG_IS_ONE_ITEM_12_6_26.md) */
 /* __TWO_BAG_SLOTS__ (RUN TWO 10/25, rule 164 item 15; Paolo 10/24 on his PC: 'you can't switch weapon... Battle Brothers has two
    slots to bring shit into combat... it takes up stamina'): Battle Brothers' bag, two slots a man (the wiki's Bags and Belts
    perk adds two more), each holding a weapon or a shield he carries into the fight; COMBAT's fight switches them (its cost is
@@ -1373,7 +1373,7 @@ function doer(m, v){ return m.main ? 'You ' + v.replace(/s$/, '') : m.name + ' '
 /* ==== __THE_DOG_HE_CAN_FIND__ (UI NINE 12/6/26, VAMILY rule 519(a)(b), Paolo 12/6: 'I bought a dog idk how to equip it'; his note 5,
    rule 499(f)). MEASURED in his game: the kennel's buy put the dog on a man's belt with no step of his and nothing said WHO; this
    screen called the belt ACCESSORY, so the word belt was nowhere on the glass; a dog in the stash took two taps like a gun. NOW the
-   slot says BELT (DOG) (an empty belt's faint dog was tried and taken out: one picture past THE COMPANY SCREEN's budget); one tap on a dog in the stash puts it on the man shown (Battle Brothers:
+   slot said BELT (DOG) (FIXES ELEVEN 12/6, rule 540: it says ACCESSORY again, his word, so no empty card says DOG); one tap on a dog in the stash puts it on the man shown (Battle Brothers:
    the hound in the accessory slot); the buy opens this screen on the man who got it, his belt lit, and the line says it (open's
    o.say, o.slot); a dog put on by one tap says CAMP SIX's three lines (dogLine), whose belt naming him. The words draft:true.
    Gate: gates/the_bag_in_his_game_gate.js ==== */

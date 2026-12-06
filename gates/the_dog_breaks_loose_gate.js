@@ -101,7 +101,7 @@ leg(!!(H.loose && H.loose.value && H.loose.value.acts_at_once && /automatically 
 
 /* P1 THE DOG'S LINE (the upright phone, the real pages): a dog bought at a watch's market waits in the stash; one tap on it on the crew
    screen says what it does (BITES n-m with the damage icon, its hitpoints with the hitpoints icon, whose BELT (DOG), LET GO in plain
-   words; RE-AIMED by UI NINE 12/6, VAMILY rule 519(b): the one tap now puts it on the man shown and the slot is called BELT (DOG)), never a +0 against a number a dog does not have. A picture (the proof shot's scratch file unless --shoot) */
+   words; RE-AIMED by UI NINE 12/6, VAMILY rule 519(b): the one tap now puts it on the man shown and the slot is called BELT (DOG); RE-AIMED by FIXES ELEVEN 12/6, rule 540: ACCESSORY again, his word), never a +0 against a number a dog does not have. A picture (the proof shot's scratch file unless --shoot) */
 async function page() {
   const http = require('http');
   const types = { '.html': 'text/html', '.js': 'application/javascript', '.json': 'application/json', '.png': 'image/png', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.mp3': 'audio/mpeg', '.ogg': 'audio/ogg', '.wav': 'audio/wav', '.css': 'text/css', '.svg': 'image/svg+xml' };
@@ -133,7 +133,7 @@ async function page() {
       if (el) el.scrollIntoView({ block: 'center' }); return { text: el ? el.innerText.replace(/\s+/g, ' ').trim() : '', icons: ic, slotNumber: sl ? sl.textContent : null, wide: el ? el.scrollWidth > el.clientWidth + 2 : null }; }) : { text: '', icons: [] };
     await p.waitForTimeout(300);
     await p.screenshot({ path: require(path.join(ROOT, 'tools', 'bohemia_proof_shot.js')).proofShot(path.join(ROOT, 'slices/vote/CAMP6_THE_DOG_LINE_12_5.png')) });
-    const good = /GUARD DOG/.test(said.text) && /BITES \d+-\d+/.test(said.text) && /BELT \(DOG\)/.test(said.text) && /LET GO: IT FIGHTS ON ITS OWN/.test(said.text) && !/\+0|-0\b/.test(said.text) && said.slotNumber === null && said.wide === false
+    const good = /GUARD DOG/.test(said.text) && /BITES \d+-\d+/.test(said.text) && /ACCESSORY/.test(said.text) && /LET GO: IT FIGHTS ON ITS OWN/.test(said.text) && !/\+0|-0\b/.test(said.text) && said.slotNumber === null && said.wide === false
       && said.icons.some(c => /bst-dmgi/.test(c) && /damage\.png/.test(c)) && said.icons.some(c => /bst-hpi/.test(c) && /hp\.png/.test(c));
     leg(good && !errs.length, '*** P1 THE DOG\'S LINE ***: one tap on the dog in the stash says what it does, with the damage and hitpoints icons, never a +0 on the line or its slot, nothing past the line\'s edge', JSON.stringify(said).slice(0, 220) + (errs.length ? ' errors: ' + errs.slice(0, 2).join(' | ') : ''));
   } finally { await b.close(); srv.close(); }

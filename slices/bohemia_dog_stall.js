@@ -46,13 +46,13 @@
     return free.filter(function (m) { return m.name === S.shopMan; })[0] || free.filter(function (m) { return m.main; })[0] || free[0] || null; }
   /* UI NINE 12/6 __THE_DOG_HE_CAN_FIND__ (VAMILY rule 519(a), Paolo 12/6: 'I bought a dog idk how to equip it'): the buy says WHO has
      it, by name, from his own face (whoSays), never 'you keep the dog' from the dog man's mouth. draft:true */
-  function whoHas(m, it) { return (m.main ? 'The ' + it.name + ' is on your belt.' : m.name + ' has the ' + it.name + ' on his belt.') + ' In a fight, tap LET GO and it goes for them.'; }
-  function mine(m, it) { return (m.main ? 'The ' + it.name + ' is on my belt.' : 'I have the ' + it.name + ' on my belt.') + ' When I LET GO in a fight, it bites the hell out of them.'; }   /* from his own mouth */
+  function whoHas(m, it) { return (m.main ? 'The ' + it.name + ' is in your ACCESSORY.' : m.name + ' has the ' + it.name + ' in his ACCESSORY.') + ' In a fight, tap LET GO and it goes for them.'; }   /* FIXES ELEVEN (rule 540): the slot's one name, the crew screen's ACCESSORY */
+  function mine(m, it) { return (m.main ? 'The ' + it.name + ' is with me.' : 'I have the ' + it.name + '.') + ' When I LET GO in a fight, it bites the hell out of them.'; }   /* from his own mouth */
   /* his face and his name over the line, under the dog man's (the screen's own mouth, HOST.manSays) */
   function whoSays(body) { var b = root.__DOG_BOUGHT; if (!b || !b.man || !HOST.manSays || b.shown === b.n) return; b.shown = b.n;
     try { body.appendChild(HOST.manSays({ name: b.man, main: b.main, look: b.look }, b.mine || b.said)); } catch (e) {} }
   /* where it goes with no free belt: every man's is full, or the shop knows no company yet (the crew screen puts it on a belt) */
-  function noBelt() { return HOST.crew().length ? 'Every belt is full, so the dog waits in your stash.' : 'It waits in your stash. Put it on a man\'s belt on the crew screen.'; }   /* draft:true */
+  function noBelt() { return HOST.crew().length ? 'Every ACCESSORY is full, so the dog waits in your stash.' : 'It waits in your stash. Put it in a man\'s ACCESSORY on the crew screen.'; }   /* draft:true */
   function bought() { var S = HOST.S(); return ((S.sold || {})[HOST.soldKey()] || []).some(function (x) { return /^kennel:/.test(x); }); }
 
   /* THE KENNEL's dog lines: a heading, each dog with its picture, its words and BUY */
@@ -67,7 +67,7 @@
       var ln = document.createElement('div'); ln.className = 'act stline stgline stdog'; ln.dataset.dog = it.id; ln.dataset.price = it.price; ln.dataset.at = it.at;
       var ic = HOST.icon(it); if (ic) ln.appendChild(ic);
       var l = document.createElement('span'); l.className = 'stl'; l.textContent = it.name;
-      var wd = document.createElement('small'); wd.textContent = 'IT RIDES ON A MAN\'S BELT AND ATTACKS WHEN YOU LET IT GO. ' + it.nums.toUpperCase(); l.appendChild(wd); ln.appendChild(l);   /* draft:true */
+      var wd = document.createElement('small'); wd.textContent = 'IT GOES IN A MAN\'S ACCESSORY AND ATTACKS WHEN YOU LET IT GO. ' + it.nums.toUpperCase(); l.appendChild(wd); ln.appendChild(l);   /* draft:true */
       var b = document.createElement('button'); b.type = 'button'; b.className = 'sb buy' + (TAP.sel === i ? ' sel' : '') + (HOST.bats() < it.price ? ' poor' : ''); b.dataset.side = 'buy'; b.dataset.p = it.price;
       var cap = document.createElement('small'); cap.textContent = 'BUY'; b.appendChild(cap);
       var pr = document.createElement('span'); pr.className = 'sp'; var bi = document.createElement('img'); bi.src = 'supply_icons/batteries.png'; bi.alt = ''; pr.appendChild(bi); pr.appendChild(document.createTextNode(String(it.price))); b.appendChild(pr);
@@ -83,8 +83,8 @@
     var now = HOST.finger(e), twice = now1 || (TAP.i === i && now - TAP.t < 450), said;
     TAP.i = i; TAP.t = now;
     var m = man();
-    if (twice) { TAP.i = -1; TAP.sel = -1; said = buy(it, 'kennel'); var b0 = root.__DOG_BOUGHT; if (b0 && b0.man && b0.said === said) said = "Sold. He's trained to the belt, and he bites like a motherfucker."; }   /* UI NINE: the dog man's own word; WHO has it is said by that man's face (whoSays). draft:true */
-    else { TAP.sel = i; said = 'The ' + it.name + ': ' + HOST.money(it.price) + '. ' + (m ? (m.main ? 'It goes on your belt.' : 'It goes on ' + HOST.manWord(m) + '\'s belt.') : noBelt()) + ' Tap it twice to buy.'; }   /* draft:true */
+    if (twice) { TAP.i = -1; TAP.sel = -1; said = buy(it, 'kennel'); var b0 = root.__DOG_BOUGHT; if (b0 && b0.man && b0.said === said) said = "Sold. He's trained to the leash, and he bites like a motherfucker."; }   /* UI NINE: the dog man's own word; WHO has it is said by that man's face (whoSays). draft:true */
+    else { TAP.sel = i; said = 'The ' + it.name + ': ' + HOST.money(it.price) + '. ' + (m ? (m.main ? 'It goes in your ACCESSORY.' : 'It goes in ' + HOST.manWord(m) + '\'s ACCESSORY.') : noBelt()) + ' Tap it twice to buy.'; }   /* draft:true */
     SAID = said; HOST.openB('dogs', said);   /* WORLD 26: the dog man says it, from his own mouth (rule 19) */
   }
   /* the buy: the money, the shelf, the man (rule 210's one door, the screen's wearBought: the hand-over, a hire's card, the climb and the
@@ -92,7 +92,7 @@
   function buy(it, at) {
     var S = HOST.S(), sk = 'kennel', live = HOST.live(sk, it); if (!live) return 'That dog is gone.';   /* draft:true; the kennel's shelf, the only door (rule 550) */
     it = live; if (HOST.bats() < it.price) return 'That costs ' + HOST.money(it.price) + ', and you only have ' + HOST.bats() + '.';
-    var m = man(); if (!m && HOST.full()) return 'Every belt is full and so is your stash.';
+    var m = man(); if (!m && HOST.full()) return 'Every ACCESSORY is full and so is your stash.';
     HOST.pay(it.price, 'buy:' + it.id);
     var ix = S.stock[sk].indexOf(it); if (ix >= 0) S.stock[sk].splice(ix, 1);
     S.sold = S.sold || {}; (S.sold[HOST.soldKey()] = S.sold[HOST.soldKey()] || []).push(sk + ':' + it.id);   /* [the shelf restocks]: bought stays bought this delivery */
@@ -113,7 +113,7 @@
      sold the stall's way (one tap says where it goes, two buy it), and what he says after a tap comes from his mouth */
   function kennel(host, body, acts, line) {
     HOST = host || HOST; var S = HOST.S(), L = (S.stock && S.stock.kennel) || [];
-    body.appendChild(HOST.speak('dogs', line || (L.length ? 'I breed them mean and train them to come back. Keep one on your belt and let the fucker loose when they close in.' : "I sold my last one. Come back when the next litter's ready.")));   /* draft:true */
+    body.appendChild(HOST.speak('dogs', line || (L.length ? 'I breed them mean and train them to come back. Keep one with you and let the fucker loose when they close in.' : "I sold my last one. Come back when the next litter's ready.")));   /* draft:true */
     whoSays(body);   /* UI NINE: who has the dog just bought, his own face */
     acts.appendChild(lines(HOST));
     root.__THE_KENNEL = { place: S.place && S.place.name, dogs: L.map(function (d) { return { id: d.id, price: d.price, at: d.at }; }), man: (man() || {}).name || null };

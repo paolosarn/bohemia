@@ -1382,7 +1382,7 @@ function wearBought(it, m, w){
   var you = !!m.main, who = manWord(m), Who = who.charAt(0).toUpperCase() + who.slice(1), his = you ? 'Your' : 'His';
   var verb = it.kind === 'weapon' ? (it.hands === 2 ? (you ? ' take the ' : ' takes the ') : (you ? ' carry the ' : ' carries the ')) : it.kind === 'dog' ? (you ? ' keep the ' : ' keeps the ') : (you ? ' wear the ' : ' wears the ');   /* CAMP FIVE: a dog is kept on the belt */
   var gone = [old, off].filter(Boolean).map(shortOf);   /* draft:true, WORDS may better them */
-  var said = Who + verb + shortOf(it) + (it.kind === 'weapon' && it.hands === 2 ? ' in both hands' : it.kind === 'dog' ? ' on ' + (you ? 'your belt, and you let it loose in a fight' : 'his belt, and he lets it loose in a fight') : '') + '.';   /* draft:true */
+  var said = Who + verb + shortOf(it) + (it.kind === 'weapon' && it.hands === 2 ? ' in both hands' : it.kind === 'dog' ? ' in ' + (you ? 'your ACCESSORY, and you let it loose in a fight' : 'his ACCESSORY, and he lets it loose in a fight') : '') + '.'   /* FIXES ELEVEN (rule 540): the slot's one name */;   /* draft:true */
   if(gone.length) said += ' ' + his + ' ' + gone.join(' and ' + his.toLowerCase() + ' ') + (gone.length > 1 ? ' are' : ' is') + ' in the stash.';
   window.__WORE = {item:it.id, man:m.name, slot:slot, old:old ? old.id : null, off:off ? off.id : null, said:said, n:(window.__WORE ? window.__WORE.n : 0) + 1};
   return said;

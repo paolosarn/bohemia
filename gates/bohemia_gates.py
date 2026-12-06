@@ -10320,6 +10320,14 @@ GATES = [
      "(its id) lies by the fire beside that man, off every man's feet, facing the fire; two belts, two dogs, each by its own man; a dog "
      "killed in a fight is off the belt and off the fire; a dog whose man fell waits in the stash with his name and lies by the fire by "
      "nobody. PLANTED (--plant): __CAMP_NO_DOG turns the first leg red. about 3 min", True),
+    ('ONE DOG IS ONE ITEM', ['node', 'gates/one_dog_is_one_item_gate.js'],
+     "FIXES ELEVEN gate, 12/6, VAMILY rule 540 (Paolo 12/6: 'a dog is just an item like any other item... you can put it in your "
+     "accessory... How did I buy one dog and all 3 of my people have it?'; records/BOHEMIA_FIXES_ELEVEN_ONE_DOG_IS_ONE_ITEM_12_6_26.md). "
+     "The alpha upright, a fresh company of three, the kennel's dog bought with a double tap: one man has it on the crew screen and in "
+     "the saved files, every card's slot says ACCESSORY and the word DOG is on his alone; moved by taps to a second man, the first has "
+     "none and the stash none; at the camp fire one dog, his; after the game's save and the link opened again (CONTINUE) the files and "
+     "the map's CREW say the same; the next fight, one man carries it and LET GO is his alone. node gates/one_dog_is_one_item_gate.js "
+     "--plant serves the crew screen with its old slot name BELT (DOG) and C1 goes red (DOG on all three cards). about 4 min", True),
     ('THE COOK AT CAMP', ['node', 'gates/the_cook_at_camp_gate.js', '--plant'],
      "CAMP SEVEN gate, 12/6, VAMILY rule 522(e) (AT CAMP the cook butchers it faster; Paolo 12/6: 'maybe getting meat takes an hour or "
      "something... maybe take it to camp'; Battle Brothers' Cook, bb_all/1952: 'makes sure that no provisions go to waste... Makes all "
