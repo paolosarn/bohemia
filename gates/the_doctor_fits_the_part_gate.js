@@ -174,7 +174,7 @@ async function page() {
     await q.waitForFunction(() => window.BohemiaRosterScreen && BohemiaRosterScreen.state && BohemiaRosterScreen.state.crew && BohemiaRosterScreen.state.crew.length > 0, null, { timeout: 30000 }).catch(() => {});
     const a6 = await q.evaluate(() => { const S = BohemiaRosterScreen.state, m = S.crew[S.sel] || S.crew[0]; if (!m) return null;
       const b = JSON.parse(localStorage.getItem('bohemia.implants.v1') || '{}'); b[String(m.name).toUpperCase()] = [{ id: 'pacemaker', day: 3 }]; localStorage.setItem('bohemia.implants.v1', JSON.stringify(b));
-      BohemiaRosterScreen.open({ day: 4 }); const el = document.querySelector('#card .perks.implant[data-part="pacemaker"]');
+      BohemiaRosterScreen.open({ day: 4, view: 'man', select: m.name }); const el = document.querySelector('#card .perks.implant[data-part="pacemaker"]');   /* PERKS 8 12/6: the man's card is his STATS screen now (UI TEN's two screens, rule 549); opened on the stash it is not drawn */
       return { man: m.name, line: el ? el.textContent : null, co: BohemiaRoster.company([m], 4)[0].implants }; });
     await q.waitForTimeout(500);
     leg(a6 && a6.line && /^A SALVAGED PACEMAKER: KEEPS TIME/.test(a6.line) && a6.co.indexOf('keeps_time') >= 0, 'A6 the crew screen reads the doctor\'s book: ' + (a6 ? a6.man + '\'s card: "' + String(a6.line).slice(0, 70) + '", the fight gets ' + JSON.stringify(a6.co) : 'no crew'));

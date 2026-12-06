@@ -11452,6 +11452,19 @@ GATES = [
      "off the glass): G1 300+ level-ups from every door, G2 shown = rolled, G3 none outside its shown column, G4 the door's stars kept to the crew "
      "screen and through a reload, no level lost, G5 every man three starred stats, G6 the means rise in play, G7 nothing threw. PLANT (--plant): "
      "the road's old empty stars, a level-up ignoring the stars, a level-up showing none, a road man with no body: each a G leg red. About 1 min", False),
+    ('THE MAN WHO PUNCHES IT OUT', ['node', 'gates/the_man_who_punches_it_out_gate.js'],
+     "PERKS 8 gate 12/6, VAMILY rule 531(b)-(e) with 543's tree data (Paolo 12/6: 'I accidentally picked a perk I didn't want... this is "
+     "basically Iron Man mode... someone in town that can reset your perks... they just punch you in the face, and depending on how long "
+     "you've had a perk, that's how many more batteries it takes... a debuff for one day'; records/BOHEMIA_PERKS_SEVEN_THE_MAN_WHO_PUNCHES_IT_OUT_12_6_26.md). "
+     "D1 the_punch.json stands in one real town's building, the quest hook (rule 555), the daze a row of the injury table the fight reads, "
+     "ours.json perk_punch_out sourced and in the one battery table; E1 BohemiaRoster.perkTree: 7 rows of 51, open by POINTS spent, a gift "
+     "opens no row (the Lone Wolf); E2 the day each perk was taken kept; E3 the price 10 the day he took it, rising with the days, never past "
+     "300; E4 undoPerk: exactly one point back, the stars kept, a gift, a used Natural and a paid Street School refused, a part's perk never "
+     "his to lose; E5 punchOut on the saved man (the climb, the fight's copy, the bench; a man never saved at his roll's level); E6 the origin "
+     "roll keeps its gifts. On the town screen at 390 x 844 and 1366 x 768: A1 his row in the Mob's bar by a real finger, his own sheet "
+     "with a face; A11 it fits the glass whole, no scroll; A8 THE STANDARD; A3 one tap the trade, A4 two taps pay, the perk off, the point "
+     "back, a 1-day Ripped Ear; A5 short pays nothing; A6 a gift says why; A2 nowhere else; A7 no bar: the yard; A9 the crew screen reads "
+     "it; A10 no page errors. PLANT (--plant): a falling price, a two-point undo: E3 and E4 red. About 2 min", False),
     ('AN IMPLANT IS AN ENDGAME PRICE', ['node', 'gates/an_implant_is_an_endgame_price_gate.js'],
      "CLINIC ONE gate 12/6, VAMILY rule 557(d) (Paolo 12/6: 'getting a successful surgery done is gonna be like some end game cost, like "
      "thousands of batteries most likely... the menu sucks. It doesn't describe to me what happens in that implant'): P1 no part under "

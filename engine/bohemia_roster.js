@@ -318,16 +318,22 @@
     best.melee = a.value; best.gun = b.value; best.rank = ref ? rankIn(best.value, ref) : null; return best;
   }
   /* ==== end __THE_BEST_RECRUIT_AT_THE_TOP__ ==== */
-  /* the perks he may take now: Battle Brothers' tiers, tier n opens after n-1 points are spent */
+  /* the perks he may take now: Battle Brothers' tiers, tier n opens after n-1 POINTS are spent (the wiki's Perks page: 'To unlock the
+     second perk row, you need to spend one perk point'). PERKS EIGHT 12/6 (rule 543): a perk his door GAVE him (the Lone Wolf's three,
+     origins.json gift_perks: 'never spending a point') opens no row; measured, it did: the Lone Wolf's six counted as six spent, so at
+     level 5 his one point could buy a row-7 perk Battle Brothers would hold until his sixth point */
   function perkChoices(m) {
-    var spent = (m.perks || []).length;
+    var spent = spentOf(m);
     return (D.perkRows || []).filter(function (r) { return r.tier <= spent + 1 && (m.perks || []).indexOf(r.id) < 0; });
   }
-  function takePerk(m, id) {
+  /* takePerk(man, id[, today]): the day he took it goes in the engine's own book (TAKEN below), so the man who punches it out prices it
+     by how long he carried it (rule 531(d)); no day handed in is read off the map (mapDay) */
+  function takePerk(m, id, today) {
     if (!(m.points > 0)) return false;
     var ok = perkChoices(m).some(function (r) { return r.id === id; }); if (!ok) return false;
     m.perks.push(id); m.points--;
     if (ON_TAKE[id]) ON_TAKE[id](m, perkNums(m.perks, id) || {});
+    stampTaken(m, id, today != null ? today : mapDay());
     return true;
   }
   /* WHAT A PERK DOES THE MOMENT HE TAKES IT (PERKS 2, rule 509(e): a perk on his phone that does nothing is a bug). The fight reads
@@ -386,6 +392,125 @@
         perks: P.perks.map(function (k) { var r = implantRow(k) || { name: k, does: '' }; return { id: k, name: r.name, does: r.does }; }) }; });
   }
   /* ==== end THE PART BRINGS ITS PERK ==== */
+  /* ==== THE TREE AND THE PUNCH (PERKS EIGHT, 12/6; VAMILY rules 543 and 531(b)-(e); the designs are PERKS SEVEN's:
+     records/BOHEMIA_PERKS_SEVEN_THE_TREE_IN_THE_ENGINE_12_6_26.md and records/BOHEMIA_PERKS_SEVEN_THE_MAN_WHO_PUNCHES_IT_OUT_12_6_26.md;
+     what was built: records/BOHEMIA_PERKS_EIGHT_THE_PUNCH_BUILT_12_6_26.md).
+     Paolo 12/6: 'I accidentally picked a perk I didn't want... this is basically Iron Man mode... maybe there's someone in town that can
+     reset your perks... they just punch you in the face, and depending on how long you've had a perk, that's how many more batteries it
+     takes'; and on the tree: 'you have the UI of the perks way too big'.
+       THE BOOK    bohemia.perks.taken.v1, { NAME: { perk: { day, lv } } }: the map's day and his level when he took each perk
+                   (takePerk); a perk the book never saw is priced as held since day 1 (the honest floor: he pays the most a game
+                   this old can ask). Written only here.
+       THE GIFTS   a perk his door gave him with no point (origins.json gift_perks, kept on his roll by engine/bohemia_origin_start.js
+                   as 'gifts'): it opens no row and no punch takes it (531(b): what he walked in with is his, like his stars).
+       THE TREE    perkTree(m, today): everything a screen needs to draw Battle Brothers' tree and nothing large: seven rows, each
+                   open or shut and what opens it, every perk its name, its one plain line, its icon, its state (taken, can, open,
+                   shut) and, when taken, the day, the days held, free, and what the punch asks; his points, what he spent, his
+                   parts (implantLines, the Relic shape: apart from the rows, never a point). UI TEN draws it (rule 549(e)).
+       THE UNDO    undoPerk(m, id): the perk off and the point back, its on-take undone at the root (Natural's raise still waiting
+                   goes); refused for a gift ('free'), for Natural once its raise was taken ('used': the stats stay, so the point
+                   would be a second raise), for Street School once it paid its point back at its level ('paid').
+       THE PRICE   punchPrice(m, id, today): ours.json perk_punch_out (ECONOMY's to tune): floor + rise x (1 - e^(-held / settle)).
+       THE PUNCH   punchOut(man, id, today): the undo on his SAVED record, where every screen reads him (the crew screen's climb
+                   bohemia.climb.v1, the fight's hand-over bohemia.company.v1 and its bench in bohemia.company.line.v1). The town's
+                   sheet (engine/bohemia_the_punch.js) pays, calls this, and dazes him (BohemiaCondition.operated). ==== */
+  var TAKEN = 'bohemia.perks.taken.v1', ROLL = 'bohemia.origin.roll.v1', CLIMB = 'bohemia.climb.v1', HANDED = 'bohemia.company.v1', LINE = 'bohemia.company.line.v1';
+  function stored(k) { try { return JSON.parse(root.localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
+  function stow(k, v) { try { root.localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  /* the map's day, up the frames (the map's own read, window.mapState; the crew door reads it the same way), null when no map is up */
+  function mapDay() {
+    try { for (var w = root, i = 0; w && i < 6; i++) { if (typeof w.mapState === 'function') { var st = w.mapState(); return st && st.day ? st.day | 0 : null; }
+      var f = w.document && w.document.getElementById('cityFrame'); if (f && f.contentWindow && typeof f.contentWindow.mapState === 'function') { var s2 = f.contentWindow.mapState(); return s2 && s2.day ? s2.day | 0 : null; }
+      if (!w.parent || w.parent === w) break; w = w.parent; } } catch (e) {}
+    return null;
+  }
+  function takenBook() { var b = stored(TAKEN); return b && typeof b === 'object' ? b : {}; }
+  function takenOf(m, id) { var b = takenBook()[bookKey(m)]; return b && b[id] ? b[id] : null; }
+  function stampTaken(m, id, day) { var k = bookKey(m); if (!k) return; var b = takenBook(); b[k] = b[k] || {};
+    b[k][id] = { day: day == null ? null : day | 0, lv: m.level | 0 }; stow(TAKEN, b); }
+  function forgetTaken(m, id) { var k = bookKey(m), b = takenBook(); if (!k || !b[k] || !b[k][id]) return; delete b[k][id]; stow(TAKEN, b); }
+  /* his door's gifts: on the man when a screen carries them, else on this game's kept roll (YOU are its first man; the rest by name) */
+  function rollOf(m) {
+    var k = stored(ROLL), men = k && Array.isArray(k.men) ? k.men : [], r = null; if (!m) return null;
+    if (m.main) r = men[0] || null;
+    else for (var i = 1; i < men.length; i++) if (men[i] && men[i].name != null && String(men[i].name).trim().toUpperCase() === bookKey(m)) r = men[i];
+    return r;
+  }
+  function giftsOf(m) {
+    if (!m) return [];
+    if (Array.isArray(m.gifts)) return m.gifts.slice();
+    var r = rollOf(m);
+    return r && Array.isArray(r.gifts) ? r.gifts.slice() : [];
+  }
+  function spentOf(m) { var g = giftsOf(m); return (m && m.perks || []).filter(function (id) { return g.indexOf(id) < 0; }).length; }
+  function punchNums() { var o = D.ours && D.ours.perk_punch_out; return o && o.value ? o.value : null; }
+  /* what the punch asks for this perk of his: { price, held, day } (held null: no map day to count by, the top of the curve) */
+  function punchPrice(m, id, today) {
+    var P = punchNums(); if (!P) return null;
+    var t = takenOf(m, id), day = t && t.day != null ? t.day : 1, now = today != null ? today : mapDay();
+    var held = now == null ? null : Math.max(0, (now | 0) - day);
+    var price = Math.round(P.price_floor + P.price_rise * (held == null ? 1 : 1 - Math.exp(-held / P.settle_days)));
+    return { price: price, held: held, day: t ? t.day : null };
+  }
+  /* why the punch cannot take it, or null: 'none' he has not got it, 'free' his door gave it, 'used' Natural's raise is taken,
+     'paid' Street School paid its point back at its level */
+  function undoWhy(m, id) {
+    if (!m || (m.perks || []).indexOf(id) < 0) return 'none';
+    if (giftsOf(m).indexOf(id) >= 0) return 'free';
+    if (id === 'gifted' && !(m.rolls || []).some(function (r) { return r && r.perk === 'gifted'; })) return 'used';
+    var st = id === 'student' ? perkNums(m.perks, 'student') : null, t = st ? takenOf(m, id) : null;
+    if (st && st.inert_at_level && (m.level | 0) >= st.inert_at_level && !(t && t.lv && t.lv >= st.inert_at_level)) return 'paid';
+    return null;
+  }
+  function undoPerk(m, id) {
+    var why = undoWhy(m, id); if (why) return { ok: false, why: why };
+    m.perks.splice(m.perks.indexOf(id), 1);
+    m.points = (m.points | 0) + ((D.xp && D.xp.per_level && D.xp.per_level.value.perk_points) || 1);
+    if (id === 'gifted') { var i = (m.rolls || []).findIndex(function (r) { return r && r.perk === 'gifted'; }); if (i >= 0) m.rolls.splice(i, 1); }
+    forgetTaken(m, id);
+    return { ok: true, id: id, points: m.points };
+  }
+  function perkTree(m, today) {
+    var spent = spentOf(m), gifts = giftsOf(m), can = {}, now = today != null ? today : mapDay(), has = m && m.perks || [];
+    if (m && m.points > 0) perkChoices(m).forEach(function (r) { can[r.id] = 1; });
+    var rows = [];
+    for (var t = 1; t <= 7; t++) rows.push({ tier: t, open: t <= spent + 1, needs: Math.max(0, t - 1 - spent), perks: (D.perkRows || []).filter(function (r) { return r.tier === t; }).map(function (r) {
+      var p = { id: r.id, name: r.name, says: r.skin || '', icon: 'perk_icons/' + r.id + '.png', tier: t,
+        state: has.indexOf(r.id) >= 0 ? 'taken' : t > spent + 1 ? 'shut' : can[r.id] ? 'can' : 'open' };
+      if (p.state === 'taken') { var tk = takenOf(m, r.id), pr = punchPrice(m, r.id, now); p.free = gifts.indexOf(r.id) >= 0; p.day = tk ? tk.day : null;
+        p.held = pr ? pr.held : null; p.punch = p.free ? null : { price: pr ? pr.price : null, why: undoWhy(m, r.id) }; }
+      return p; }) });
+    return { rows: rows, points: m && m.points | 0, spent: spent, free: gifts.filter(function (id) { return has.indexOf(id) >= 0; }), parts: implantLines(m, now), today: now };
+  }
+  /* the punch on his SAVED record: { ok, why, points }. man: { name, main, perks, stats, level } as a screen holds him; a man the crew
+     screen never saved is written as it would first save him (his level, its XP, his door's perks, the points his levels leave) */
+  function punchOut(man, id, today) {
+    if (!man || man.name == null) return { ok: false, why: 'none' };
+    var climb = stored(CLIMB) || {}, rec = climb[man.name], pp = (D.xp && D.xp.per_level && D.xp.per_level.value.perk_points) || 1;
+    /* MEASURED in a fresh game (tools/bohemia_perks8_the_punch_in_play.js): nothing is saved until CREW is first opened, and the town
+       holds his door's men with no level, so his level is the roll's (a Lone Wolf is level 4), never 1 */
+    if (!rec) { var ro = rollOf(man), lv = Math.max(1, (man.level | 0) || (ro && ro.level | 0) || 1), perks = (man.perks || []).slice();
+      rec = { xp: xpFor(lv), level: lv, points: 0, perks: perks, stats: man.stats || null, gear: null, hurt: null, mark: null, marks: null, dead: false, rolls: [], tally: null };
+      rec.points = Math.max(0, (Math.min(lv, 11) - 1) * pp - spentOf({ name: man.name, main: man.main, perks: perks })); }
+    var m = { name: man.name, main: !!man.main, level: rec.level | 0, points: rec.points | 0, perks: (rec.perks || []).slice(), rolls: Array.isArray(rec.rolls) ? rec.rolls.slice() : [] };
+    var r = undoPerk(m, id); if (!r.ok) return r;
+    rec.perks = m.perks; rec.points = m.points; rec.rolls = m.rolls; climb[man.name] = rec; stow(CLIMB, climb);
+    var drop = function (x) { if (x && x.name === man.name && Array.isArray(x.perks)) { var j = x.perks.indexOf(id); if (j >= 0) x.perks.splice(j, 1); } };
+    var co = stored(HANDED); if (Array.isArray(co)) { co.forEach(drop); stow(HANDED, co); }   /* the fight's own copy of him */
+    var ln = stored(LINE); if (ln && Array.isArray(ln.bench)) { ln.bench.forEach(function (b) { drop(b && b.man); }); stow(LINE, ln); }   /* and his, laid up on the bench */
+    if (Array.isArray(man.perks)) { var k = man.perks.indexOf(id); if (k >= 0) man.perks.splice(k, 1); }
+    man.points = m.points;
+    return { ok: true, id: id, points: m.points, saved: true };
+  }
+  /* the perks a screen may offer the punch for this man, as he is saved: [{ id, name, says, icon, price, held, why }] */
+  function punchable(man, today) {
+    var rec = (stored(CLIMB) || {})[man && man.name], ro = rec ? null : rollOf(man), m = { name: man && man.name, main: !!(man && man.main), level: rec ? rec.level | 0 : ((man && man.level) | 0) || (ro && ro.level | 0) || 1,
+      perks: rec && Array.isArray(rec.perks) ? rec.perks.slice() : (man && man.perks || []).slice(), rolls: rec && Array.isArray(rec.rolls) ? rec.rolls : [] }, gifts = giftsOf(m);
+    return m.perks.map(function (id) { var r = (D.perkRows || []).filter(function (x) { return x.id === id; })[0] || { name: id, skin: '' }, pr = punchPrice(m, id, today);
+      return { id: id, name: r.name, says: r.skin || '', icon: 'perk_icons/' + id + '.png', price: pr ? pr.price : null, held: pr ? pr.held : null, day: pr ? pr.day : null,
+        why: gifts.indexOf(id) >= 0 ? 'free' : undoWhy(m, id) }; });
+  }
+  /* ==== end THE TREE AND THE PUNCH ==== */
   /* what the fight reads: opts.company = [{background, level, perks, marks}] in crew order (marks: the permanent injuries he carries; each adds to his death roll);
      implants: the perks of his parts awake by the map's day (PERKS 5) */
   function company(crew, today) { return crew.map(function (m) { var g = m.gear || {}, id = function (it) { return it ? it.id : null; };
@@ -511,7 +636,7 @@
     return out;
   }
   /* ==== end __THE_SHOP_SAYS_WHAT_IT_DOES__ ==== */
-  var API = { talents: talents, rollRange: rollRange, freshLook: freshLook, rngOf: function (s) { return rng(seed(String(s))); }, load: load, ceiling: ceiling, worthOf: worthOf, planFor: planFor, ceilWeight: ceilWeight, rankIn: rankIn, levelUp: levelUp, armOf: armOf, nameFor: nameFor, MEN_FOR: MEN_FOR, worn: worn, wearing: wearing, weightClass: weightClass, fightWeapon: fightWeapon, rowOf: rowOf, ownName: ownName, armLine: armLine, xpFor: xpFor, levelOf: levelOf, grant: grant, raise: raise, STAT_KEY: STAT_KEY, perkChoices: perkChoices, takePerk: takePerk, perkName: perkName, company: company, bagKeys: bagKeys, implantPerks: implantPerks, implantLines: implantLines, fitImplant: fitImplant, partsOf: partsOf, data: D, STATS: STATS, STAT_NAME: STAT_NAME, manOf: manOf, startingCrew: startingCrew, itemOf: itemOf,
+  var API = { talents: talents, rollRange: rollRange, freshLook: freshLook, rngOf: function (s) { return rng(seed(String(s))); }, load: load, ceiling: ceiling, worthOf: worthOf, planFor: planFor, ceilWeight: ceilWeight, rankIn: rankIn, levelUp: levelUp, armOf: armOf, nameFor: nameFor, MEN_FOR: MEN_FOR, worn: worn, wearing: wearing, weightClass: weightClass, fightWeapon: fightWeapon, rowOf: rowOf, ownName: ownName, armLine: armLine, xpFor: xpFor, levelOf: levelOf, grant: grant, raise: raise, STAT_KEY: STAT_KEY, perkChoices: perkChoices, takePerk: takePerk, perkName: perkName, perkTree: perkTree, undoPerk: undoPerk, undoWhy: undoWhy, punchPrice: punchPrice, punchOut: punchOut, punchable: punchable, giftsOf: giftsOf, spentOf: spentOf, takenOf: takenOf, mapDay: mapDay, TAKEN: TAKEN, company: company, bagKeys: bagKeys, implantPerks: implantPerks, implantLines: implantLines, fitImplant: fitImplant, partsOf: partsOf, data: D, STATS: STATS, STAT_NAME: STAT_NAME, manOf: manOf, startingCrew: startingCrew, itemOf: itemOf,
     PAIN_POOL: PAIN_POOL, bgName: bgName, classWord: classWord, weaponName: weaponName, slotFor: slotFor, sheetSrc: sheetSrc, handsOf: handsOf, twoHanded: twoHanded, FRAME: 112, FACE: { x: 1568, y: 0, s: 64 }, SLOTS_PER_ROW: 9 };
   root.BohemiaRoster = API;
 })(typeof window !== 'undefined' ? window : this);

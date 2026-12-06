@@ -650,6 +650,16 @@
    "note": "what it does is COMBAT FIVE's, how it looks CHARACTER 2's"
   },
   {
+   "file": "records/target/bb/ours.json",
+   "paths": [
+    "perk_punch_out.value.price_floor",
+    "perk_punch_out.value.price_rise"
+   ],
+   "what": "the man who punches a perk out of you (rule 531(d), PERKS EIGHT's engine/bohemia_the_punch.js): the floor he asks the day the perk was taken, and how much more it rises to as it sets (about 90 a week, 220 a month, never past 300: the floor plus the rise): a mistake fixed the same week costs a cheap job, a habit carried a season the best early job",
+   "band": "job",
+   "owner": "PERKS EIGHT (rule 531; ECONOMY's one table)"
+  },
+  {
    "file": "records/target/bb/implants.json",
    "paths": [
     "finder_share.value"
@@ -3033,6 +3043,10 @@
   },
   "records/target/bb/training_hall.json": {
    "crowns_per_battery": 10
+  },
+  "records/target/bb/ours.json": {
+   "perk_punch_out.value.price_floor": 10,
+   "perk_punch_out.value.price_rise": 290
   },
   "records/target/bb/implants.json": {
    "floor.value": 3000,

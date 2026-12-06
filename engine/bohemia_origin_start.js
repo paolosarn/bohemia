@@ -91,6 +91,7 @@
        of what his points bought (gift_perks), never spending one; the fight lights its button for him and AUTO never presses it
        (rule 180; COMBAT's aiFirst) */
     (spec.gift_perks || []).forEach(function (id) { man.perks = man.perks || []; if (man.perks.indexOf(id) < 0) man.perks.push(id); });
+    if ((spec.gift_perks || []).length) man.gifts = spec.gift_perks.slice();   /* PERKS EIGHT 12/6 (rules 543, 531(b)): which of his perks were gifts, kept on his roll: they open no row of the tree and no punch takes them (engine/bohemia_roster.js giftsOf) */
     if (spec.line) man.line = spec.line;   /* his own line on the crew screen (draft:true, WORDS may rewrite it) */
     return man;
   }
@@ -111,12 +112,20 @@
     }
     return out;
   }
+  /* a roll kept before 12/6 never said which perks were gifts: said once, from the origin's own door, the moment its file is read */
+  function mendGifts(k) {
+    var o = D.ready ? originRow(k.origin) : null, hit = false;
+    if (o && o.door && Array.isArray(o.door.men)) k.men.forEach(function (m, i) { var g = o.door.men[i] && o.door.men[i].gift_perks;
+      if (m && Array.isArray(g) && g.length && !Array.isArray(m.gifts)) { m.gifts = g.slice(); hit = true; } });
+    if (hit) try { localStorage.setItem(KEY, JSON.stringify(k)); } catch (e) {}
+    return k.men;
+  }
   function kept() { try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { return null; } }
   /* THIS GAME's men for the origin: the kept roll while the game lasts; a new roll at the first ask of a new game */
   function company(id, econ) {
     seedSupplies(id, econ);   /* __THE_WAGON__: the company's supplies, the same moment as its men */
     var k = kept();
-    if (k && k.origin === id && Array.isArray(k.men) && k.men.length) return k.men;
+    if (k && k.origin === id && Array.isArray(k.men) && k.men.length) return mendGifts(k);
     if (!D.ready) { load(); return null; }
     var seed = freshSeed(), men = roll(id, seed);
     if (!men) return null;

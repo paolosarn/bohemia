@@ -1,0 +1,49 @@
+{
+  "_about": "THE MAN WHO PUNCHES IT OUT OF YOU (PERKS EIGHT, 12/6/26; VAMILY rule 531(c)(d)(e), Paolo 12/6: 'maybe there's someone in town that can reset your perks... they just punch you in the face, and depending on how long you've had a perk, that's how many more batteries it takes for this guy... and maybe you have a debuff for one day'). One man with a face stands in one town for good (531(f)); one punch knocks one perk out of one of your people and the point comes back to spend. Read by engine/bohemia_the_punch.js (the town screen's sheet) beside engine/bohemia_roster.js punchOut/undoPerk (the undo itself) and ours.json perk_punch_out (the price curve and the daze's days: TUNING's and ECONOMY's one table). The design and the research: records/BOHEMIA_PERKS_SEVEN_THE_MAN_WHO_PUNCHES_IT_OUT_12_6_26.md; what was built: records/BOHEMIA_PERKS_EIGHT_THE_PUNCH_BUILT_12_6_26.md. A modder moves him, renames him or changes his words here.",
+  "draft": true,
+  "stands": {
+    "value": { "town": "Mob", "in": ["bar", "train", "clinic"] },
+    "why": "PERKS SEVEN's design s3: the bar of the town the Mob holds (the Strip, a fortress: Las Vegas was boxing's town for forty years, Caesars' parking-lot ring, the MGM Grand Garden); if this game's town mix (rule 503) gave that town no bar, the first of the others it did open. One man, one town, for good (531(f)); not every town (rule 503). WORLD may move him: one word here."
+  },
+  "needs_quest": {
+    "value": null,
+    "why": "Rule 531(f) and 555: his line is a MAIN quest, QUEST LINES TWO's to cook (rule 556) and build. When it is built it names its quest id here and he stands only after it (the sheet asks root.BohemiaQuestLines.done(id) when it exists). null: he stands from the first day, so the undo he asked for works in his iron-man game now."
+  },
+  "who": {
+    "value": { "role": "OLD PRIZEFIGHTER", "sex": "m" },
+    "why": "A person with a face (8/27 EVERYBODY HAS A FACE, AND IT TALKS): his head is one of the valley's own rolled people (the town screen's stand('punch'), the same man every visit), his name rolled like a keeper's by the place (BohemiaNames). CHARACTER owns his face (531(g)); who he is is QUEST LINES TWO's."
+  },
+  "daze": {
+    "value": { "row": "ripped_ear" },
+    "why": "531(e): a one-day debuff after the punch, from the injury table's rows, never worse. PERKS SEVEN's design named Broken Nose (blunt, the head), but MEASURED 12/6 its one effect (fatigue_recovery_per_turn) is read nowhere in slices/BOHEMIA_FIGHT.html, so a broken nose would be a daze on the card that does nothing in a fight. Ripped Ear (a hook splits the ear: boxers' most common cut after the brow) is -15% Initiative, which the fight reads: slower for a day, which is what dazed means. The days are ours.json perk_punch_out daze_days. When COMBAT makes the fight read fatigue recovery, broken_nose is the truer row: one word here (ROUTED in the record)."
+  },
+  "words": {
+    "value": {
+      "head": { "bar": "AT THE END OF THE BAR", "train": "IN THE CORNER OF THE YARD", "clinic": "BY THE DOCTOR'S DOOR" },
+      "row": "KNOCKS OUT A PERK TAKEN BY MISTAKE",
+      "gift_short": "GIFT",
+      "intro": "Point at the thing you learned wrong. One punch and it's gone. The longer you've had it, the more it costs.",
+      "nobody": "Nobody in your crew has learned anything yet. Come back when they have.",
+      "pick": "{PERK} out of {man}? That's {price}. {Man} is slow for a day after. Tap it again and I swing.",
+      "pick_you": "{PERK} out of you? That's {price}. You're slow for a day after. Tap it again and I swing.",
+      "short": "That's {price}. You've got {have}. Come back with the rest.",
+      "done": "There. {PERK} is gone. {Man} has the point back to spend. Put some ice on that ear.",
+      "done_you": "There. {PERK} is gone. You have the point back to spend. Put some ice on that ear.",
+      "free": "Nobody taught {man} that one. I can't punch out what he walked in with.",
+      "free_you": "Nobody taught you that one. I can't punch out what you walked in with.",
+      "used": "That one already gave {man} everything it had. Nothing left to knock out.",
+      "paid": "That one already paid {man} back. Nothing left to knock out.",
+      "card_held": "{man} · HAD IT {days}",
+      "under_a_day": "UNDER A DAY",
+      "card_held_unknown": "{man} · HAD IT SINCE BEFORE HE KEPT COUNT",
+      "card_daze": "Then a day slow: {wound}. The point comes back to spend.",
+      "card_again": "TAP IT AGAIN TO PUNCH IT OUT",
+      "card_hint": "Tap a perk. He tells you the price.",
+      "came_with": "CAME WITH HIM",
+      "spent_out": "NOTHING LEFT",
+      "have": "YOU HAVE {have}",
+      "short_by": "SHORT {short}"
+    },
+    "why": "Plain talk (rule 537(c)): short, one point a line, eighth grade; draft:true, WORDS owns the voice (531(g)). The town screen rolls his Spanish now and then like any keeper (BohemiaSpanglish, rule 143a)."
+  }
+}
