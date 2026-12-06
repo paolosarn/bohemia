@@ -23802,6 +23802,7 @@ function partyMath(kind, ctx){
   var cap1 = false; try{ var cc = crewCount(); if(loopDay() <= 1 && cc > 0 && n > cc + 1){ n = cc + 1; cap1 = true; } }catch(_e){}
   if(cap1) over = 1;
   var out = { count: n, word: partyWord(n), days: days, difficulty: dif, faction: 'brigands', strength: str, kind: kind, dayOneCap: cap1, over: over, skulls: kind === 'job' ? (ctx.skulls | 0) || 1 : 0, ctx: { skulls: ctx.skulls, x: ctx.x, y: ctx.y } };
+  if(kind === 'job') out.cal = partyDays();   /* BESTIARY ELEVEN (ONE BUDGET A JOB): the calendar it was asked on, so a job dressed ahead of it pays out of its count (the fight's thinOf) */
   if(__line){ out.line = { stands: +__line.stands.toFixed(2), comes: +__line.comes.toFixed(2) }; out.comes = !!ctx.comes; out.weaker = BohemiaBandStands.weaker(n, out, null, P); }   /* the band that stands: the line it was read against */
   return out;
 }

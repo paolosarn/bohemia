@@ -1963,8 +1963,23 @@ const FIGHT = (function () {
   /* the thinning a band of faction f takes (count_scale, following the phase): what the math wanted (p.count x p.over) and how many of f that is */
   function thinOf(p, f) {
     const T = R('ours.enemy_tiers'), phase = tierPhase(p.days, p.difficulty), csc0 = (T.count_scale || {})[f];
-    const csc = csc0 ? csc0 * phaseWorth(f, p) : csc0, want = p.count * Math.max(1, +p.over || 1);
-    return { phase: phase, csc: csc, want: want, of: csc ? want * csc : want };
+    const csc = csc0 ? csc0 * phaseWorth(f, p) : csc0, want = p.count * Math.max(1, +p.over || 1), ah = aheadPays(p, f);
+    return { phase: phase, csc: csc, want: want, ahead: ah, of: (csc ? want * csc : want) * ah };
+  }
+  /* ONE BUDGET A JOB (BESTIARY ELEVEN 12/6, BESTIARY TEN's NEXT (1), THE GIANTS ARE ONE A6; VAMILY rules 517, 502(b), 351(d), 499(h);
+     records/BOHEMIA_BESTIARY_ELEVEN_ONE_BUDGET_A_JOB_12_6_26.md). A job's count grows with his company (Battle Brothers' contract) and its
+     dress did too (the day a company that strong stands, rule 351(d)), so a strong company paid twice: more men AND later kinds; since
+     the truck (rule 517) the second payment was a wall. MEASURED (main 8989e679e, 20 seeds): eight of level 7 on day 50 won their
+     three-skull job, 13 brigands dressed for day 84, 25 in 100; the same 13 dressed for day 50, 90. Battle Brothers buys a contract's
+     men and their kit with ONE budget (bb_all/0828): a job dressed ahead of the calendar it was asked on (p.cal) fields its count times
+     the faction's worth of a man on the calendar over its worth on the dress day (mixXp, the wiki's XP); a beast's worth never moves with
+     the days, so a herd is untouched; a band not ahead of its calendar is as it was. One switch in data (numbers.dress_ahead_pays) */
+  function aheadPays(p, f) {
+    const N = DB.newEnemies && DB.newEnemies.numbers; if (!N || !N.dress_ahead_pays || !N.dress_ahead_pays.value || !N.dress_ahead_pays.value.on) return 1;
+    if (!(+p.cal > 0) || !(+p.days > +p.cal)) return 1;
+    NEW('dress_ahead_pays');
+    const a = mixXpOf(tierMix(f || 'brigands', +p.cal, p.difficulty)), b = mixXpOf(tierMix(f || 'brigands', +p.days, p.difficulty));
+    return a > 0 && b > a ? a / b : 1;
   }
   function partyFor(p) {
     ownEnemies();
@@ -1985,8 +2000,8 @@ const FIGHT = (function () {
        itself, the only way it grows (it has no rung to climb): MEASURED BEFORE, twelve killers of level 10 met two bears on a crew the
        math wanted at 18 (13 x 0.15, capped), so a bear band never passed two whatever his company; never past the band's own count */
     /* BESTIARY 7: never more of a faction than stand together (packMax: a giant is one, a mountain lion two) */
-    const want = th.want, count = Math.min(packMax(p.faction) || Infinity, csc ? Math.max(1, Math.min(p.count, Math.round(want * csc))) : p.count);
-    const overN = beastF ? 1 : Math.max(1, (csc ? want * csc : want) / count);
+    const want = th.want, ah = th.ahead, count = Math.min(packMax(p.faction) || Infinity, csc ? Math.max(1, Math.min(p.count, Math.round(want * csc * ah))) : Math.max(1, Math.round(p.count * ah)));
+    const overN = beastF ? 1 : Math.max(1, (csc ? want * csc : want) * ah / count);   /* ONE BUDGET A JOB: the rungs read the same budget */
     Object.keys(raw).forEach(function (k) { mix[k] = raw[k] * (AW.by_kind[k] || AW.default)[act - 1]; });
     const out = [], ids = Object.keys(mix), lead = ids.filter(function (k) { return /leader/.test(k); })[0];
     if (lead && count >= T.leader_from_count) out.push(lead);

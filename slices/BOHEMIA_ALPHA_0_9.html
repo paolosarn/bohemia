@@ -12554,7 +12554,8 @@ function nfOpts(d){
     } }catch(_e){}
   /* ==== end __WHO_YOU_HIRE_FIGHTS__ ==== */
   /* __A_FEW_NOT_TWELVE__ (rule 75b): the party the map sized, to COMBAT's enemy math (it dresses it by tier) */
-  try{ var q = d && d.party; if(q && q.count > 0) o.party = { count: q.count | 0, days: q.days | 0 || 1, difficulty: q.difficulty | 0, faction: q.faction || 'brigands', skulls: (q.skulls | 0) || ((q.ctx && q.ctx.skulls) | 0), over: +q.over || 1 };   /* BESTIARY 4 11/27: the job's stars (the champion's roll) and what the math wanted past the most (rule 491(a)) */
+  try{ var q = d && d.party; if(q && q.count > 0) o.party = { count: q.count | 0, days: q.days | 0 || 1, difficulty: q.difficulty | 0, faction: q.faction || 'brigands', skulls: (q.skulls | 0) || ((q.ctx && q.ctx.skulls) | 0), over: +q.over || 1 };
+    if(o.party && +q.cal > 0) o.party.cal = q.cal | 0;   /* BESTIARY ELEVEN (ONE BUDGET A JOB): the calendar the job was asked on */   /* BESTIARY 4 11/27: the job's stars (the champion's roll) and what the math wanted past the most (rule 491(a)) */
     /* WORLD [the job tells the truth, in blood] (rule 208(e), WORLD's line in RUN's door): a band the map rolled through the fight's own
        math (slices/bohemia_job_danger.js, the first day's line already held) rides whole, so the meet card counts what stands */
     if(o.party && Array.isArray(q.band) && q.band.length){ o.party.band = q.band.slice(); o.party.count = q.band.length; o.party.rolled = true; }

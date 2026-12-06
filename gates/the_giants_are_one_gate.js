@@ -25,6 +25,8 @@
       3 bears or 10 marauders); THE BEGINNER AIM (ours.hit_roll_shift, Battle Brothers'
       Beginner, rule 117(a)) is on at NEW HERE and SEEN IT and off at OUTLIVED IT, and with it off the same three-skull job falls (a level
       steps, rule 380).
+   A6p PLANTED (BESTIARY ELEVEN 12/6, ONE BUDGET A JOB, records/BOHEMIA_BESTIARY_ELEVEN_ONE_BUDGET_A_JOB_12_6_26.md): the three-skull job
+      dressed ahead of its calendar pays for its dress out of its count; with the switch off it pays twice and reads the wall
    P1 PLANTED (--plant): the bears' cap and the people rule taken out in the fight's memory: A2 and A3 read red.
    About 2 minutes. Run: node gates/the_giants_are_one_gate.js [--plant] */
 'use strict';
@@ -79,7 +81,7 @@ function ok(name, cond, said) { if (cond) pass++; else fail++; console.log((cond
   const CW = T('slices/BOHEMIA_CITY_WORLD.html'), JD = T('slices/bohemia_job_danger.js'), FH = T('slices/BOHEMIA_FIGHT.html');
   /* BESTIARY ELEVEN 12/6 (rule 554): the doors' people and who folded into one told on every door (gates/what_you_are_told_is_what_you_fight_gate.js holds them all) */
   const anchors = [[CW, 'told:BohemiaTold.ofArch(P.arch)'], [CW, 'told: BohemiaTold.ofArch(H.arch)'], [CW, "party: pm, told: 'people'"] /* BESTIARY 9 12/5: the chase door (a caravan or patrol he ran down: 37 beast bands in 200 before) */, [JD, 'told: party.told || null'], [FH, "Object.keys(row).forEach(function (f) { if (toldKind(f) === T.kind) w[f] = row[f]; });"],
-    [FH, 'const want = th.want, count = Math.min(packMax(p.faction) || Infinity']].filter(a => a[0].indexOf(a[1]) < 0).map(a => a[1]);
+    [FH, 'count = Math.min(packMax(p.faction) || Infinity'] /* BESTIARY ELEVEN: the line now carries the one budget (th.ahead) */].filter(a => a[0].indexOf(a[1]) < 0).map(a => a[1]);
   ok('A4 the doors', !anchors.length, 'missing: ' + (anchors.join(' | ') || 'none'));
 
   /* A5 */
@@ -103,12 +105,15 @@ function ok(name, cond, said) { if (cond) pass++; else fail++; console.log((cond
       F.S.log.forEach(e => { if (ids.has(e.id) && e.t === 'down') down++; }); }
     return { won: Math.round(100 * won / n), down: +(down / n).toFixed(2) }; };
   const eight = co(8, 7), five = co(5, 8);
-  const e7p = { faction: 'brigands', count: e7.count, days: e7.days, over: e7.over, skulls: 3 };
+  const e7p = { faction: 'brigands', count: e7.count, days: e7.days, over: e7.over, skulls: 3, cal: e7.cal };   /* BESTIARY ELEVEN (ONE BUDGET A JOB): the calendar the map hands */
   const road5 = B7.mapAt({ strength: 141, counted: 5 }, 5, 40, 0).ask('roaming', { comes: true, key: 'road:gate', x: 0, y: 0 });
   /* the wall it was: the same men against the count the old math asked (14 men, over 1.16: won 8 to 17 in 100), on this tree's fight */
   const r8 = play(eight, e7p, 10, 0), r8wall = play(eight, Object.assign({}, e7p, { count: 14, over: 1.161 }), 10, 0), r5 = play(five, { faction: 'brigands', count: road5.count, days: road5.days, over: road5.over || 1, skulls: 1 }, 10, 0);
   const shift = (DB.ours.hit_roll_shift.value.by_difficulty || []);
   const save = shift.slice(); shift[0] = 0; const r8off = play(eight, e7p, 10, 0); shift[0] = save[0];
+  /* A6p PLANTED: the one budget switched off (numbers.dress_ahead_pays): the job pays twice again and the wall is back */
+  const DAP = DB.newEnemies.numbers.dress_ahead_pays, dapWas = DAP && DAP.value.on; if (DAP) DAP.value.on = false; const r8two = play(eight, e7p, 10, 0); if (DAP) DAP.value.on = dapWas;
+  ok('A6p PLANTED: the job paying twice (numbers.dress_ahead_pays off) is the wall again: ' + r8two.won + ' in 100 against ' + r8.won, !!DAP && dapWas === true && r8two.won + 20 <= r8.won, 'e7 asked on day ' + e7.cal + ', dressed for day ' + e7.days);
   ok('A6 the fight', r8.won >= 30 && r8.won >= r8wall.won + 20 && r5.won >= 70 && save[0] === 5 && save[1] === 5 && save[2] === 0 && r8off.won < r8.won,
     'eight L7 three skulls (' + e7.count + ' dressed for day ' + e7.days + ') won ' + r8.won + ' in 100, ' + r8.down + ' down (the old ask, 14 at over 1.16: ' + r8wall.won + '); five L8 the road crew (' + road5.count + ', day ' + road5.days + ') won ' + r5.won + ', ' + r5.down + ' down; the Beginner aim ' + JSON.stringify(save) + ', off the same job won ' + r8off.won);
 

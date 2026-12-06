@@ -58,5 +58,18 @@ wall; five L8's road crew at least 70; the Beginner aim; and A6p PLANTED (the sw
 EVERY FIGHT MATCHES HIS COMPANY (S7: the ask past 13 for twelve killers stands, it is the ask), A FEW NOT TWELVE, THE ENEMY GROWS, THE
 ROAD BACK, MOST JOBS FIT (WORLD's typical company: not ahead of its calendar, unchanged).
 
+## s6 BUILT AND MEASURED
+
+- tools/bohemia_bestiary_eleven_a6_probe.js on this build, 20 seeds: eight L7 on day 50, the three-skull job as the map asks it (13
+  asked, dressed for day 84, asked on day 50: 10 stand, 13 x 207/263): 25 -> 70 won, 5.0 -> 2.8 men down, 14.2 -> 12.8 rounds; his
+  two-skull job (11 asked, day 84): 50 -> 90; the same 13 dressed for the calendar: 90 (untouched).
+- THE GIANTS ARE ONE 7/0: A6 (the gate's 10 seeds) 10 -> 60 won, the old wall 30, the road crew 90, the Beginner aim off 40; A6p planted
+  (the switch off) 10, the wall again; A5's asks unchanged (the job's count is the ask; the band pays at the deal).
+- Green with it: THE ROAD BACK 8/0, THE ROAD READS HIS COMPANY 7/0, THE ENEMY GROWS 9/0, THE HEALER IS MET 14/0, WHAT YOU ARE TOLD IS
+  WHAT YOU FIGHT (no browser) 13/0, A FEW NOT TWELVE 7/0 (its P6 timed out twice with the box busy, green alone; green on main);
+  EVERY FIGHT MATCHES HIS COMPANY 11/1 (S6, the same on main).
+- THE FRAME (VOTE bestiary11-one-budget-a-job-12-6): the fight page at phone size handed the job's party (13 asked, day 84 dress, day 50
+  calendar, seed 9100): main 13 men, now 10 in the same armour. tools/bohemia_bestiary_eleven_the_told_frames.js <tag> <seed> '<json>'.
+
 [bb Battle Brothers buys a contract's men and their kit with one budget; a band of marauders is fewer men than a band of thugs]
 [analog horror: the radio counts ten voices, not thirteen, and every one of them is wearing plate]

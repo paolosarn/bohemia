@@ -23,11 +23,11 @@ const B7 = require(path.join(ROOT, 'tools/bohemia_bestiary_seven_bench.js'));
     return { won: Math.round(100 * won / N), down: +(down / N).toFixed(1), rounds: +(rounds / N).toFixed(1), them: them.join(',') }; };
   const eight = co(8, 7);
   const e7 = B7.mapAt({ strength: 209.6, counted: 8 }, 8, 50, 0).ask('job', { skulls: 3 });
-  console.log('ask', JSON.stringify({ count: e7.count, days: e7.days, over: e7.over }));
-  const base = { faction: 'brigands', count: e7.count, days: e7.days, over: e7.over, skulls: 3 };
+  console.log('ask', JSON.stringify({ count: e7.count, days: e7.days, over: e7.over, cal: e7.cal }));
+  const base = { faction: 'brigands', count: e7.count, days: e7.days, over: e7.over, skulls: 3, cal: e7.cal };   /* the calendar the map hands (ONE BUDGET A JOB) */
   for (const [lab, o] of [['as asked', {}], ['dressed d50', { days: 50 }], ['dressed d60', { days: 60 }], ['count 11', { count: 11 }], ['count 10', { count: 10 }], ['over 1', { over: 1 }], ['2 skulls ask', null]]) {
     let p = Object.assign({}, base, o || {});
-    if (!o) { const e2 = B7.mapAt({ strength: 209.6, counted: 8 }, 8, 50, 0).ask('job', { skulls: 2 }); p = { faction: 'brigands', count: e2.count, days: e2.days, over: e2.over, skulls: 2 }; }
+    if (!o) { const e2 = B7.mapAt({ strength: 209.6, counted: 8 }, 8, 50, 0).ask('job', { skulls: 2 }); p = { faction: 'brigands', count: e2.count, days: e2.days, over: e2.over, skulls: 2, cal: e2.cal }; }
     const r = play(eight, p); console.log(lab.padEnd(13), JSON.stringify(p), '->', r.won, 'won,', r.down, 'down,', r.rounds, 'rounds |', r.them);
   }
 })().catch(e => { console.error(e.stack); process.exit(1); });
