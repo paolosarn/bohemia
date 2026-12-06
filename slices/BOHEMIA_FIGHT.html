@@ -87,7 +87,7 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);
 #pool{flex:0 0 auto;display:flex;align-items:center;gap:3px;padding:2px 6px 2px 4px;font-weight:700;font-size:11px;color:var(--paper-ink);background:var(--mat-receipt,#e2dac6) center/cover;
   transform:rotate(1.5deg);box-shadow:0 2px 3px rgba(0,0,0,.5);white-space:nowrap}
 #pool[hidden]{display:none}#pool img{width:7px;height:13px;image-rendering:auto}#pool i{font-style:normal;font-size:9px;letter-spacing:1px}
-#pool.low{color:#8a4b06}#pool.low i{color:#fff;background:#b8650c;padding:0 3px}#pool.dry{color:#a3200f}#pool.dry i{color:#fff;background:#a3200f;padding:0 3px}
+#pool.low{color:#8a4b06}#pool.low i{color:#fff;background:#b8650c;padding:0 3px}#pool.dry{color:#a3200f}#pool.dry i{color:#fff;background:#a3200f;padding:0 3px}#pool.dry img{filter:grayscale(.85) brightness(.38)}
 #pool.warn{animation:poolWarn calc(var(--beat,500ms) / 2) steps(2,jump-none) 4}
 @keyframes poolWarn{50%{filter:brightness(1.35) drop-shadow(0 0 3px #f0a040)}}
 #order canvas{flex:0 0 auto;border-radius:2px;box-shadow:0 1px 2px rgba(0,0,0,.6)}
@@ -118,6 +118,7 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);
 #row1{display:flex;gap:8px;align-items:stretch;height:58px}
 #card{flex:0 0 auto;width:56px;display:flex;flex-direction:column;align-items:center;cursor:pointer}
 #face{width:48px;height:48px;border-radius:3px;box-shadow:0 2px 3px rgba(0,0,0,.6);background:#0d0b09}
+#fwrap{position:relative;display:block;line-height:0}#cnerve{position:absolute;right:-3px;top:-3px;width:13px;height:14px;background:#0d0b09 center/9px auto no-repeat;box-shadow:0 0 0 1px #d8ceb6,1px 1px 0 rgba(0,0,0,.7);image-rendering:pixelated;pointer-events:none}#cnerve[hidden]{display:none}   /* FIGHT SCREEN 9: the nerve on the card, pinned to his photo */
 #cnm{font-size:9px;font-weight:700;color:#efe3cc;margin-top:1px;white-space:nowrap;max-width:60px;overflow:hidden;text-shadow:0 1px 0 #000}
 #stats{flex:1;display:flex;flex-direction:column;justify-content:center;gap:3px;min-width:0}
 .bar{height:5px;background:rgba(0,0,0,.55);border-radius:1px;overflow:hidden;box-shadow:inset 0 1px 0 rgba(0,0,0,.6)}
@@ -466,7 +467,7 @@ html[data-screen=tablet] #top,html[data-screen=computer] #top{left:50%;right:aut
 <div id="say"></div>
 <div id="bot">
   <div id="row1">
-    <div id="card"><canvas id="face" width="144" height="144"></canvas><div id="cnm">-</div></div>
+    <div id="card"><span id="fwrap"><canvas id="face" width="144" height="144"></canvas><i id="cnerve" role="img" hidden></i></span><div id="cnm">-</div></div>
     <div id="stats"><div class="bar"><i id="bhp"></i></div><div class="bar"><i id="barm"></i></div><div class="bar"><i id="bfat"></i></div>
       <div id="apicons"><div id="ap"></div><span id="apn"></span><div id="picons"></div></div><div id="cls"></div></div>
     <button id="bend">END TURN</button>
@@ -11704,17 +11705,21 @@ function goodSay(x, y) { const g = UI.goodLit && UI.goodLit.tiles.filter(functio
 const TAPE_GLYPH = { 'H': '101101111101101', 'I': '111010010010111', 'G': '111100101101111', 'O': '111101101101111', 'N': '110101101101101', 'L': '100100100100111', 'Y': '101101010010010', '0': '111101101101111', '1': '010110010010111', '2': '111001111100111', '3': '111001111001111', '4': '101101111001001',
   '5': '111100111001111', '6': '111100111101111', '7': '111001001001001', '8': '111101111101111', '9': '111101111001111',
   '-': '000000111000000', '+': '000010111010000', '%': '101001010100101',
-  'C': '111100100100111', 'V': '101101101101010', 'E': '111100111100111', 'R': '110101110101101' };   /* __THE_SHOOTERS_COVER__: COVER */
+  'C': '111100100100111', 'V': '101101101101010', 'E': '111100111100111', 'R': '110101110101101',   /* __THE_SHOOTERS_COVER__: COVER */
+  '@': '0111010001101011000101110' };   /* FIGHT SCREEN 9: the aim's reticle, five cells wide: a ring tape's lone '-12' read like a hit; it is his aim, so it says AIM */
 function mkTapeLabel(x, y, text) {
-  const T = mkTile(x, y), tw = T.x1 - T.x0, n = text.length;
-  let k = Math.max(2, Math.min(3, Math.round(tw / 18))); while (k > 1 && n * 4 * k + 2 * k + 2 > tw - 4) k--;   /* a hand-written strip: two or three cells a stroke, never wider than the tile */
-  const gw = 3 * k, gap = k, pad = k + 1;
-  const w = text.length * gw + (text.length - 1) * gap + pad * 2, h = 5 * k + pad * 2;
+  const T = mkTile(x, y), tw = T.x1 - T.x0, cols = text.split('').map(function (c) { const g = TAPE_GLYPH[c]; return g && g.length === 25 ? 5 : 3; });   /* a glyph three cells wide, the reticle five */
+  const units = cols.reduce(function (a, c) { return a + c + 1; }, 0);
+  let k = Math.max(2, Math.min(3, Math.round(tw / 18))); while (k > 1 && units * k + 2 * k + 2 > tw - 4) k--;   /* a hand-written strip: two or three cells a stroke, never wider than the tile */
+  const gap = k, pad = k + 1;
+  const w = (units - 1) * k + pad * 2, h = 5 * k + pad * 2;
   const x0 = Math.round((T.x0 + T.x1 - w) / 2), y0 = Math.round((T.y0 + T.y1 - h) / 2);
   mkCell(x0 + 1, y0 + 1, w, h, MK.ink); mkCell(x0, y0, w, h, MK.tape);
+  let gx = x0 + pad;
   for (let i = 0; i < text.length; i++) {
-    const g = TAPE_GLYPH[text[i]]; if (!g) continue;
-    for (let j = 0; j < 15; j++) if (g[j] === '1') mkCell(x0 + pad + i * (gw + gap) + (j % 3) * k, y0 + pad + Math.floor(j / 3) * k, k, k, MK.ink);
+    const g = TAPE_GLYPH[text[i]], c = cols[i];
+    if (g) for (let j = 0; j < g.length; j++) if (g[j] === '1') mkCell(gx + (j % c) * k, y0 + pad + Math.floor(j / c) * k, k, k, MK.ink);
+    gx += c * k + gap;
   }
 }
 /* where the strips go: one on each weak ring, on its tile along the line from him to the nearest man of theirs he can see (or
@@ -11730,7 +11735,7 @@ function bandLabels(u, card, weak) {
     let at = null, bd = Infinity;
     Object.keys(weak).forEach(function (k) { if (weak[k] !== r) return; k = Number(k); const x = k % S.w, y = Math.floor(k / S.w), e = Math.abs(x - want.x) + Math.abs(y - want.y) + (FIGHT._t.unitAt(x, y) ? 3 : 0);
       if (UI.goodLit && UI.goodLit.tiles.some(function (g) { return g.x === x && g.y === y; })) return;   /* __THE_SHOOTERS_COVER__: never over a good tile's tape */ if (e < bd) { bd = e; at = { x: x, y: y }; } });   /* never under a man: his body would hide it */
-    if (at) out.push({ x: at.x, y: at.y, d: r.d, text: r.dmg < 1 ? Math.round(r.dmg * 100) + '%' : String(r.less < 0 ? r.less : r.close) });
+    if (at) out.push({ x: at.x, y: at.y, d: r.d, text: r.dmg < 1 ? Math.round(r.dmg * 100) + '%' : '@' + (r.less < 0 ? r.less : r.close) });   /* FIGHT SCREEN 9: the aim's points behind the reticle ('@' draws it) */
   });
   return out;
 }
@@ -13348,6 +13353,20 @@ function windOf(v) {
 }
 /* the top of a man's bars: his wind is a third bar under his health, so his bars start one bar higher (the rounds' plate sits over them) */
 function barsTop(v, Y, h) { return Math.round(Y - h - 9) - (windOf(v) ? BAR_PT + 1 : 0); }
+/* THE NERVE ON THE CARD (FIGHT SCREEN 9, FIGHT SCREEN 8's NEXT (1)): the same mark, pinned to the photo of the man on the card (the
+   laptop's and the phone's, which reads it off this one), so the man he is looking at says his nerve where he looks for his blood.
+   A picture made once a state from NERVE_MARK's own cells (the board's ink a cell under it, the flag's rim a cell left); the word for
+   a reader in its label */
+const NERVE_SAYS = { Confident: 'confident: his nerve is up', Wavering: 'wavering: his nerve is slipping', Breaking: 'breaking: about to run', Fleeing: 'fleeing: he is running' };   /* draft:true */
+const NERVE_URL = {};
+function nerveUrl(state) {
+  if (NERVE_URL[state]) return NERVE_URL[state];
+  const m = NERVE_MARK[state]; if (!m) return '';
+  const w = m.rows[0].length + 1, h = m.rows.length + 1, cellsAt = function (dx, dy) { let d = ''; m.rows.forEach(function (row, j) { for (let i = 0; i < row.length; i++) if (row[i] === '#') d += 'M' + (i + 1 + dx) + ' ' + (j + dy) + 'h1v1h-1z'; }); return d; };
+  const svg = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 " + w + ' ' + h + "' shape-rendering='crispEdges'><path d='" + cellsAt(0, 1) + "' fill='#0d0a07'/>"
+    + (m.rim ? "<path d='" + cellsAt(-1, 0) + "' fill='" + m.rim + "'/>" : '') + "<path d='" + cellsAt(0, 0) + "' fill='" + m.ink + "'/></svg>";
+  return (NERVE_URL[state] = 'data:image/svg+xml,' + encodeURIComponent(svg));
+}
 function coverOn(v) {
   const u = FIGHT.current(); if (!u || v.side === 'you' || !crewControlled(u) || !FIGHT.isRanged(u.weapon) || !FIGHT.onField(v) || FIGHT.S.deploy) return null;
   const key = u.id + ':' + u.x + ',' + u.y + ':' + v.id + ':' + v.x + ',' + v.y + ':' + FIGHT.S.round + ':' + FIGHT.S.idx + ':' + (u.weapon && u.weapon.id);
@@ -14013,6 +14032,8 @@ function hud() {
   UI.cardId = show.id;   /* the man on the card, for what the phone reads of him off the fight itself (a champion's read: engine/bohemia_champion.js) */
   const fkey = show.id + ':' + show.morale + ':' + FIGHT.onField(show) + ':' + hurtLevel(show) + ':' + (faceCell(show).img ? 1 : 0);   /* THE HURT SHOWS ON HIM: his face again when his blood crosses a line; FIGHT SCREEN 7: and when his face's strip arrives */
   if (UI.faceKey !== fkey) { UI.faceKey = fkey; UI.faceN = (UI.faceN | 0) + 1; drawPortrait(document.getElementById('face').getContext('2d'), show, document.getElementById('face').width); }   /* faceN: every draw counted, so the phone copies the face again exactly when it was drawn again (__NEVER_CHOPPY__) */
+  const nvE = document.getElementById('cnerve'), nvS = NERVE_MARK[show.morale] && FIGHT.onField(show) ? show.morale : '';   /* THE NERVE ON THE CARD (FIGHT SCREEN 9) */
+  if (nvE.dataset.s !== nvS) { nvE.dataset.s = nvS; nvE.hidden = !nvS; nvE.style.backgroundImage = nvS ? 'url("' + nerveUrl(nvS) + '")' : ''; if (nvS) { nvE.setAttribute('aria-label', NERVE_SAYS[nvS]); nvE.title = NERVE_SAYS[nvS]; } }
   /* A NAME FITS THE FIGHT BAR (UI [eyes: the cut name], rule 150, EYES 10/24 item 25: 'OCTAVIO ELLI'): the whole name when
      it fits its plate, else the first name ('EL GUERO' keeps its EL), never a word cut in half */
   const cnm = document.getElementById('cnm'), nmk = show.name + (show.main ? ' *' : ''), nmw = nmk + '|' + W + 'x' + H + '|' + document.fonts.status;   /* __NEVER_CHOPPY__: the plate's width follows the glass; read only when the name or the glass changes */

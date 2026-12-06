@@ -454,6 +454,7 @@
       pool: (function () { var pe = g('pool'); return pe && !pe.hidden && pe.dataset.left != null ? { n: +pe.dataset.left, low: pe.dataset.low === '1', dry: pe.dataset.dry === '1', warn: pe.classList.contains('warn'), aria: pe.getAttribute('aria-label') || '' } : null; })(),   /* FIGHT SCREEN 8 (rule 521(d)): the company's rounds, off the fight's bar */
       faceKey: (function () { try { return typeof UI !== 'undefined' && UI && UI.faceKey != null ? String(UI.faceKey) + '#' + (UI.faceN | 0) : null; } catch (e) { return null; } })(),   /* __NEVER_CHOPPY__: the fight's face changes only with this */
       full: nm && nm.dataset.full ? String(nm.dataset.full) : '',
+      nerve: (function () { var e = g('cnerve'); return e && !e.hidden && e.dataset.s ? { s: e.dataset.s, url: e.style.backgroundImage || '', say: e.getAttribute('aria-label') || '' } : null; })(),   /* FIGHT SCREEN 9: the nerve on the card, read off the fight's own (hud keeps it true) */
       champ: champOn() }, says());
   };
   /* WHAT THE CARD SAYS OF HIM (FIGHT SCREEN 5 11/28, the fold, rule 495(b)(c)): rounds, dry, carry, out, spent, the plate and its words,
@@ -657,9 +658,11 @@
          round and the beat's trace are its line there, and the fight's clock does not run) */
       + '#bohphone .stat .wh{flex:0 1 auto;min-width:0}'
       /* FIGHT SCREEN 8 (rule 521(d)): the company's rounds beside the round, a brass case drawn in CSS and the number */
-      + '#bohphone .stat .pool{flex:0 0 auto;display:inline-flex;align-items:center;gap:1.5px;margin-left:4px;font:7px/8px "BohemiaCasing",ui-sans-serif,sans-serif;letter-spacing:.4px;color:#f0e2c4;white-space:nowrap}'
-      + '#bohphone .stat .pool i{display:inline-block;width:2.5px;height:6px;border-radius:1.2px 1.2px 0 0;background:linear-gradient(#f3d27a 0 35%,#b8862e 35% 100%);box-shadow:0 .5px 0 #000}'
-      + '#bohphone .stat .pool em{font-style:normal;font-size:5.5px;padding:0 1.5px;border-radius:1px}'
+      /* FIGHT SCREEN 9 (rule 529(c), measured on the demo upright: the count 7 points on a 12-point line, LOW and DRY 5.5, the smallest
+         words on his phone for the number he asked to track): the count 9 points and its word 7, the line's full height, nothing else moved */
+      + '#bohphone .stat .pool{flex:0 0 auto;display:inline-flex;align-items:center;gap:2px;margin-left:4px;font:9px/11px "BohemiaCasing",ui-sans-serif,sans-serif;letter-spacing:.4px;color:#f0e2c4;white-space:nowrap}'
+      + '#bohphone .stat .pool i{display:inline-block;width:3px;height:8px;border-radius:1.4px 1.4px 0 0;background:linear-gradient(#f3d27a 0 35%,#b8862e 35% 100%);box-shadow:0 .5px 0 #000}'
+      + '#bohphone .stat .pool em{font-style:normal;font-size:7px;line-height:9px;padding:0 2px;border-radius:1px}'
       + '#bohphone .stat .pool.low b{color:#f6b04a}#bohphone .stat .pool.low em{background:#b8650c;color:#fff}'
       + '#bohphone .stat .pool.dry b{color:#ff6a50}#bohphone .stat .pool.dry em{background:#a3200f;color:#fff}#bohphone .stat .pool.dry i{background:#5a3a2a}'
       + '#bohphone .stat .pool.warn{animation:phPoolWarn .25s steps(2,jump-none) 4}@keyframes phPoolWarn{50%{filter:brightness(1.6) drop-shadow(0 0 2px #f0a040)}}'
@@ -1065,6 +1068,7 @@
       /* a champion (FIGHT SCREEN 4 11/27, rule 493(c)): his name and level in the board's champion gold, the board's skull, the prize on him as a still in a gold rim */
       + '#bohphone .fh.them.champ b{color:#e0a040}#bohphone .fap .pl.champ .lv{color:#e0a040}'
       + '#bohphone .fap .pl .mk.ch{background-size:contain}'   /* the board's skull, set on it from the fight (champSkull) */
+      + '#bohphone .fh .fme .nv{position:absolute;right:-2px;top:-2px;width:9px;height:10px;pointer-events:none;background:#0d0b09 center/7px auto no-repeat;box-shadow:0 0 0 .8px #d8ceb6,1px 1px 0 rgba(0,0,0,.7);image-rendering:pixelated}'   /* FIGHT SCREEN 9: his nerve pinned to his photo, the board's own mark */
       + '#bohphone .fh .fme .pz{position:absolute;right:-1px;bottom:-1px;width:11px;height:11px;pointer-events:none;background:#0d0b09 center/9px 9px no-repeat;box-shadow:0 0 0 .8px #e0a040,1px 1px 0 rgba(0,0,0,.7);image-rendering:pixelated}'
       /* __THE_ROUNDS_ON_THE_CARD__ (FIGHT SCREEN THREE 11/22, rule 478(a)): cartridges on end at the AP row's end: brass with a bright tip, a spent case dark, the last hot, none red on the beat */
       + '#bohphone .fap .rd{flex:0 0 auto;position:relative;display:flex;align-items:flex-start;gap:1px;height:5px;margin-left:1px;padding-left:2px;box-shadow:inset 1px 0 0 rgba(255,236,200,.16)}'
@@ -2033,7 +2037,7 @@
   function manPaint(force) {
     var fw = fightWin(), F = fw && fw.BohemiaPhone && fw.BohemiaPhone.P; if (!F || !F.man) return;
     var M = F.man(), bars = [M.hp, M.arm, M.fat].map(function (b) { return b ? [b.w, b.c, b.n, b.l].join(',') : ''; });   /* b.l: __THE_LAST_HIT_ON_THE_CARD__ */
-    var key = [M.name, M.main, bars.join(';'), M.ap, M.apTurn, M.cls, M.round, M.full, (M.plate || []).join(','), (M.rounds || []).join('/') + (M.dry ? 'x' : '') + (M.out ? 'o' : '') + (M.carry || []).join('/'), M.faceKey, M.spent ? 's' : '', M.champ ? M.champ.id + '#' + M.champ.title : '', M.pool ? M.pool.n + (M.pool.low ? 'L' : '') + (M.pool.dry ? 'D' : '') : ''].join('|');   /* the rounds: __THE_ROUNDS_ON_THE_CARD__; the company's: FIGHT SCREEN 8 */
+    var key = [M.name, M.main, bars.join(';'), M.ap, M.apTurn, M.cls, M.round, M.full, (M.plate || []).join(','), (M.rounds || []).join('/') + (M.dry ? 'x' : '') + (M.out ? 'o' : '') + (M.carry || []).join('/'), M.faceKey, M.spent ? 's' : '', M.champ ? M.champ.id + '#' + M.champ.title : '', M.pool ? M.pool.n + (M.pool.low ? 'L' : '') + (M.pool.dry ? 'D' : '') : '', M.nerve ? M.nerve.s : ''].join('|');   /* the rounds: __THE_ROUNDS_ON_THE_CARD__; the company's: FIGHT SCREEN 8; his nerve: FIGHT SCREEN 9 */
     if (!force && key === H.manKey) return; H.manKey = key; var tPaint = performance.now();   /* __NEVER_CHOPPY__: what a card's repaint costs, for the frame walk */
     /* __NEVER_CHOPPY__ (FIGHT SCREEN THREE 11/26, VAMILY rule 480(c), measured on the slowed phone: a repaint cost 10 to 12 ms, nearly a whole frame,
        because every change, one bar's, repainted ALL of it: the face drawn again from the fight's canvas, the name written and measured (a layout
@@ -2052,6 +2056,11 @@
     }
     if (!was('face', M.name + '|' + (M.faceKey != null ? M.faceKey : Math.random()))) faceInto(hd.querySelector('canvas'), M.face);   /* the fight draws his face again only when it changes (its faceKey) */
     if (!was('aria', M.name)) hd.querySelector('.fme').setAttribute('aria-label', ((M.name || 'his') + ' sheet').toLowerCase());   /* draft:true */
+    /* THE NERVE ON THE CARD (FIGHT SCREEN 9, FIGHT SCREEN 8's NEXT (1)): while the man on the card is not steady, the board's own nerve mark pinned
+       to his photo's top corner (the champion's prize keeps the bottom one); the word for a reader in its label */
+    if (!was('nerve', M.nerve ? M.nerve.s : '')) { var fm0 = hd.querySelector('.fme'), nv = fm0.querySelector('.nv');
+      if (M.nerve) { if (!nv) { nv = document.createElement('i'); nv.className = 'nv'; nv.setAttribute('role', 'img'); fm0.appendChild(nv); } nv.style.backgroundImage = M.nerve.url; nv.setAttribute('aria-label', M.nerve.say); nv.dataset.s = M.nerve.s; }
+      else if (nv) fm0.removeChild(nv); }
     /* __THE_HIT_LANDS_ON_THE_CARD__ (FIGHT SCREEN THREE 11/27, VAMILY rule 482: 'hits and misses that land harder'; THE PUNCH on the board is
        COMBAT's): when the man on the card loses blood (the same man, his blood bar shorter), his photo takes the blow: a frame of tape slip,
        red and blue ghosts off its edges, for three held keys (a CSS animation on the hit alone: nothing runs between hits) */

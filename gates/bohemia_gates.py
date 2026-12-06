@@ -10851,8 +10851,9 @@ GATES = [
     ('A MAN\'S NERVE OVER HIM', ['node', 'gates/a_mans_nerve_over_him_gate.js'],
      "FIGHT SCREEN 8 gate, 12/6 (FIGHT SCREEN 6's and 7's NEXT; the routine of 12/1: 'who is who, who is hurt, whose turn'). The fight page: "
      "two of his and two of theirs at each of CONFIDENT, WAVERING, BREAKING, FLEEING, the rest STEADY: every man drawn with his bars wears "
-     "his own state's mark right of them, a STEADY man none, upright and on a laptop (N1); 40 s on AUTO, every man every frame (N2). "
-     "Planted: the mark never drawn, N1 red. About 2 min", True),
+     "his own state's mark right of them, a STEADY man none, upright and on a laptop (N1); 40 s on AUTO, every man every frame (N2); "
+     "FIGHT SCREEN 9: the same mark pinned to the card's photo, his man and one of theirs (N3), and on the phone's card in the real demo (N4). "
+     "Planted: the mark never drawn, N1 red; the card's never set, N3 red. About 4 min", True),
     ('THE WIND OVER HIS MEN\'S HEADS', ['node', 'gates/the_wind_over_his_men_gate.js'],
      "FIGHT SCREEN 9 gate, 12/6, VAMILY rule 529(d) (Paolo 12/6: 'in combat I want to see people's stamina, like the bars on top of their "
      "head... for your team only'). The fight page, his six at fresh, half, winded, spent: every man of his wears a third bar, his wind left, "
