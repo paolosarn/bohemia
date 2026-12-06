@@ -32532,6 +32532,7 @@ function renderCity(){
                                                    moving: __moving, face: mapFaceNow() }; }catch(_e){}
   }
   try { mapPlatesDraw(); } catch (_e) { MAP_PLATES = []; }   /* __THE_ICONS_ARE_THE_GAME'S_OWN_ART__: the names, over everybody walking -- and over him, since the towns scale with the zoom and a name can land on him (rule 65) */
+  try { if (window.BohemiaTownEdge) BohemiaTownEdge.draw(ox, oy); } catch (_e) {}   /* WORLD 28 12/6 (rule 534(a)): the town a click enters lights its edge, its door and its name (slices/bohemia_town_edge.js) */
   if(night){ g.fillStyle='rgba(10,18,40,0.25)'; g.fillRect(0,0,CVW,CVH); try{ vbCityLightsDraw(ox,oy); }catch(_e){} } if(window.__LAMPQ){ const ga2=g.globalAlpha; g.globalAlpha=1; for(const q of window.__LAMPQ){ g.fillStyle='rgba(255,170,60,0.25)'; g.beginPath(); g.ellipse(q.sx,q.sy+TH*0.5,TW*0.55,TH*0.55,0,0,7); g.fill(); g.fillStyle='rgba(255,205,100,0.95)'; g.fillRect(q.sx-1.5,q.sy+TH*0.35,3,3); } g.globalAlpha=ga2; window.__LAMPQ=null; }
   try { if (window.BohemiaWorldStateMap && BohemiaWorldStateMap.after) BohemiaWorldStateMap.after(ox, oy, night); } catch (_e) {}   /* __A_DIFFERENT_VALLEY_EVERY_GAME__ */
 }
@@ -72067,7 +72068,7 @@ window.BOHEMIA_SKIN = (function(){
 })();
 </script>
 
-<script src="bohemia_map_finger.js"></script>  <!-- WHAT THE FINGER IS ON, FIXES TEN 12/6 (rule 533): the nearest drawn thing under the finger wins; too close to tell, a strip asks which one -->
+<script src="bohemia_map_finger.js"></script>  <script src="bohemia_town_edge.js"></script>  <!-- WORLD 28 12/6 (rule 534): a town's edge lights under the mouse, a finger or his crew; W A S D walk the crew -->  <!-- WHAT THE FINGER IS ON, FIXES TEN 12/6 (rule 533): the nearest drawn thing under the finger wins; too close to tell, a strip asks which one -->
 <script src="bohemia_region.js"></script>  <!-- RUN [the map at Battle Brothers' size] (rule 109): the region around the valley, walked -->
 <script src="bohemia_real_places.js"></script>  <!-- __THE_MISSING_REAL_PLACES__ WORLD TEN (rule 409(c), ask line 458): the bank, the jobs office, the home centres, Clark Station, Shark Reef, the shelter, the two museums, Channel 8; named, tapped, opened (records/target/bb/real_places.json) -->
 <script src="bohemia_place_pieces.js"></script>  <!-- __THE_PLACES_WEAR_THEIR_OWN_PIECE__ COOK FIVE (rules 453, 408, 409(c)): a real place draws its own piece on its block (place_pieces/place_pieces.json): the bus yard, the greenhouses; one with no piece wears its kind's kit art as before -->

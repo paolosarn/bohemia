@@ -126,7 +126,25 @@
     else { card.appendChild(bri); card.appendChild(cal); }
     var fla = row('FLASH', flashBtn()); if (cal.nextSibling) card.insertBefore(fla, cal.nextSibling); else card.appendChild(fla);   /* __EVERY_SHOT_IS_FELT__ (rule 450(c)) */
     var lab = vol && vol.querySelector('.setlab'); if (lab && lab.textContent === 'SOUND') lab.textContent = 'ALL';
+    keysRow(card);
     paint(); return true;
+  }
+  /* ---- THE KEYS (WORLD 28 12/6, VAMILY rules 534(b), 515(c)): on a computer, the keys he can press, one short list above BACK TO THE
+     GAME, read from records/target/bb/keys.json (the words and the keys in one data file, the mods law); a phone never shows it ---- */
+  function computer() { try { return !!(window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches); } catch (e) { return false; } }
+  function keysRow(card) {
+    if (!card || el('setkeys') || !computer()) return;
+    var host = document.createElement('div'); host.id = 'setkeys'; host.className = 'setrow';
+    var l = document.createElement('span'); l.className = 'setlab'; l.textContent = 'KEYS'; host.appendChild(l);
+    var list = document.createElement('div'); list.className = 'setkeylist'; host.appendChild(list);
+    var close = el('setclose'); if (close && close.parentNode === card) card.insertBefore(host, close); else card.appendChild(host);
+    try { fetch('../records/target/bb/keys.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+      if (!j || !j.groups) { host.style.display = 'none'; return; }
+      list.innerHTML = '';
+      j.groups.forEach(function (gp) { var h = document.createElement('div'); h.className = 'skh'; h.textContent = gp.head; list.appendChild(h);
+        (gp.rows || []).forEach(function (r) { var d = document.createElement('div'); d.className = 'skr';
+          var k = document.createElement('b'); k.textContent = r[0]; var t = document.createElement('span'); t.textContent = r[1]; d.appendChild(k); d.appendChild(t); list.appendChild(d); }); });
+    }).catch(function () { host.style.display = 'none'; }); } catch (e) { host.style.display = 'none'; }
   }
 
   /* ---- THE LOOK ---- */
@@ -170,6 +188,13 @@
       + '#setcalib{display:flex;align-items:center;gap:10px;margin:-2px 0 10px 90px}'
       + '#setcalib canvas{width:96px;height:48px;image-rendering:pixelated;border:1px solid #0d0a07}'
       + '#setcalib span{font-family:"BohemiaROM",ui-monospace,monospace;font-size:10px;letter-spacing:.6px;color:#e6d8bd;line-height:1.4;text-shadow:0 1px 0 #000}'
+      /* the keys (WORLD 28): two plain columns, the key stamped on a receipt chip, what it does in the card's light ink */
+      + 'html body #setcard #setkeys{align-items:flex-start}'
+      + 'html body #setcard .setkeylist{flex:1;display:grid;grid-template-columns:auto 1fr auto 1fr;gap:2px 6px;align-items:center;font-family:"BohemiaROM",ui-monospace,monospace;font-size:10px;letter-spacing:.5px;color:#e6d8bd;text-shadow:0 1px 0 #000}'
+      + 'html body #setcard .setkeylist .skh{grid-column:1/-1;margin:6px 0 1px;font-family:"BohemiaCasing",ui-sans-serif,sans-serif;font-size:11px;letter-spacing:1.4px;color:#f0b44c}'
+      + 'html body #setcard .setkeylist .skh:first-child{margin-top:0}'
+      + 'html body #setcard .setkeylist .skr{display:contents}'
+      + 'html body #setcard .setkeylist b{justify-self:start;padding:1px 4px;font-weight:400;color:#2a221a;background:#e2dac6 var(--set-rec) center/100% 100%;text-shadow:none;white-space:nowrap}'
       /* opened from the start screen (before BEGIN): above the door, nothing to save or quit */
       + 'body.setatstart #setwrap{z-index:260}body.setatstart #setcard .setrow:has(#setsave){display:none}';
     var st = document.createElement('style'); st.id = 'set-look'; st.textContent = CSS; document.head.appendChild(st);

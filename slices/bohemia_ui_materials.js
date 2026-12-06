@@ -3237,7 +3237,8 @@
      COMBAT's fight keys (the same page's tactical half, slices/BOHEMIA_FIGHT.html keyPress). Every frame loads this file, so
      one block answers the key wherever the focus is and hands it to the screen lying on top, the way the eye sees it:
        THE TITLE   Enter presses the lit choice (CONTINUE over a save, else NEW GAME); on the picks, Enter is BEGIN.
-       THE MAP     W A S D or the arrows move the camera while held (it lets go of the crew, like a drag);
+       THE MAP     the arrows move the camera while held (it lets go of the crew, like a drag); W A S D WALK HIS CREW while held
+                   (WORLD 28 12/6, VAMILY rule 534(b), his ask over Battle Brothers' camera keys: slices/bohemia_town_edge.js walkKey);
                    the wheel, Page Up / Page Down and + / - zoom (one spin's rule: a run of presses stops at the far stop);
                    Shift or Return centres on the crew (and zooms in to the middle stop when out past it);
                    Space pauses (RUN's, kept); C or I opens the company (the one crew door); F shows or hides the
@@ -3260,7 +3261,7 @@
     if (/BOHEMIA_ROSTER_SCREEN/.test(p)) return 'crew';
     if (/BOHEMIA_SPOILS_SCREEN/.test(p)) return 'spoils';
     return ''; } catch (e) { return ''; } })();
-  var KEY_PAN = { w: [0, -1], arrowup: [0, -1], s: [0, 1], arrowdown: [0, 1], a: [-1, 0], arrowleft: [-1, 0], d: [1, 0], arrowright: [1, 0] };
+  var KEY_PAN = { arrowup: [0, -1], arrowdown: [0, 1], arrowleft: [-1, 0], arrowright: [1, 0] };   /* WORLD 28 (rule 534(b)): the arrows are the camera; W A S D walk the crew */
   function keyShown(el) { if (!el || !el.isConnected) return false;
     try { var s = getComputedStyle(el); if (s.display === 'none' || s.visibility === 'hidden') return false; var r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0; } catch (e) { return false; } }
   function keyTyping(t) { var tag = t && t.tagName; return tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || !!(t && t.isContentEditable); }
@@ -3336,6 +3337,7 @@
   function keyMap(ev, k, lk) {
     if (typeof MODE === 'undefined' || MODE !== 'city') return false;
     if (KEY_PAN[lk]) { if (!ev.repeat && !SKY) { KEYS.held[lk] = KEY_PAN[lk]; keyPanLoop(); keyLog('pan ' + lk); } return true; }
+    if (!SKY && window.BohemiaTownEdge && BohemiaTownEdge.walkKey(lk, true, ev.repeat)) { if (!ev.repeat) keyLog('walk ' + lk); return true; }
     if (k === 'PageUp' || k === 'PageDown' || k === '+' || k === '=' || k === '-' || k === '_') { keyZoom(k === 'PageUp' || k === '+' || k === '=' ? 1 : -1); keyLog('zoom ' + k); return true; }
     if (k === 'Shift' || k === 'Enter') { if (!ev.repeat) { keyCentre(); keyLog('centre'); } return true; }
     if (lk === 'c' || lk === 'i') { if (!ev.repeat) { crewDoor(lk === 'i' ? 'bag' : 'man'); keyLog('crew'); } return true; }   /* C the man, I the inventory (UI TEN, rule 549) */
@@ -3396,13 +3398,14 @@
   }
   function keyOff(ev) {
     var lk = String(ev.key || '').toLowerCase(); if (KEYS.held[lk]) delete KEYS.held[lk];
+    if (KEYS.page === 'map' && window.BohemiaTownEdge) BohemiaTownEdge.walkKey(lk, false);   /* WORLD 28: a walk key let go stops at the next block */
     var f = keyChild(); if (f) keyPass(f, ev, 'keyup');
   }
   if (KEYS.page) {
     window.addEventListener('keydown', function (ev) { KEYS.own = KEYS.page === 'shell' ? keyShellOwns() : null; KEYS.escOpen = ev.key === 'Escape' ? keyAnyOpen() : false; }, true);   /* before anything closes */
     window.addEventListener('keydown', keyOn);
     window.addEventListener('keyup', keyOff);
-    window.addEventListener('blur', function () { KEYS.held = {}; });
+    window.addEventListener('blur', function () { KEYS.held = {}; try { if (window.BohemiaTownEdge) ['w', 'a', 's', 'd'].forEach(function (k) { BohemiaTownEdge.walkKey(k, false); }); } catch (e) {} });
     if (KEYS.page === 'shell') KEYS.owns = keyShellOwns;
     window.__KEYS = KEYS;
   }

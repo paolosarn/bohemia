@@ -1,0 +1,92 @@
+{
+  "_readme": "THE KEYS LIST (WORLD 28 12/6, VAMILY rules 534(b) and 515(c); Battle Brothers' own keys where it has them, then ours: W A S D walk his crew, his ask). Shown in the settings card on a computer only (slices/bohemia_settings.js keysRow). Words are attempts, draft:true. A modder may add a row; the key's code lives where it is handled (slices/bohemia_ui_materials.js __BATTLE_BROTHERS_KEYS__, slices/bohemia_town_edge.js walkKey, the fight's keyPress).",
+  "draft": true,
+  "groups": [
+    {
+      "head": "MAP",
+      "rows": [
+        [
+          "W A S D",
+          "walk your crew"
+        ],
+        [
+          "ARROWS",
+          "look around"
+        ],
+        [
+          "WHEEL",
+          "zoom"
+        ],
+        [
+          "SPACE",
+          "pause, go on"
+        ],
+        [
+          "SHIFT",
+          "back to your crew"
+        ],
+        [
+          "C",
+          "your men"
+        ],
+        [
+          "I",
+          "the bag"
+        ],
+        [
+          "T",
+          "make camp, break camp"
+        ],
+        [
+          "F",
+          "tracks on the ground"
+        ],
+        [
+          "F5",
+          "save"
+        ],
+        [
+          "F9",
+          "load the last save"
+        ],
+        [
+          "ESC",
+          "close, or these settings"
+        ]
+      ]
+    },
+    {
+      "head": "FIGHT",
+      "rows": [
+        [
+          "SPACE",
+          "wait"
+        ],
+        [
+          "F",
+          "end his turn"
+        ],
+        [
+          "R",
+          "end the round"
+        ],
+        [
+          "TAB",
+          "the next man"
+        ],
+        [
+          "1 TO 9",
+          "his skills"
+        ],
+        [
+          "W A S D",
+          "look around"
+        ],
+        [
+          "C",
+          "his sheet"
+        ]
+      ]
+    }
+  ]
+}

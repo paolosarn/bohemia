@@ -5,14 +5,15 @@
    __BATTLE_BROTHERS_KEYS__ in every frame. Legs, on the demo, the computer profile (1440 x 900), real key presses
    (Playwright's keyboard, the focus where a player's would be):
    K1  THE TITLE: Enter on a fresh phone presses NEW GAME (the title goes);
-   K2  the map, focus in the map: D held moves the camera (the pan moves, the camera lets go of the crew, the glass changes);
+   K2  the map, focus in the map: the RIGHT ARROW held moves the camera (the pan moves, the camera lets go of the crew, the glass changes);
+       re-aimed by WORLD 28 12/6 to VAMILY rule 534(b): the arrows are the camera, W A S D walk the crew (gates/a_towns_edge_and_wasd_gate.js K1);
    K3  Shift takes the camera back to the crew; Page Down zooms out, Page Up zooms back in;
    K4  C opens the company over the map; Tab picks the next man; Escape closes it (the crew door gone);
    K5  I opens it again, and I closes it;
    K6  F shows the parties' tracks, F again hides them (151(f) keeps them off until asked);
    K7  F5 saves now (the save's own beat says key:F5) and the bar's day tag says SAVED;
    K8  Escape with nothing open opens the settings, and Escape closes them again (pressed in the map, the card is the shell's);
-   K9  THE SAME KEYS FROM THE SHELL: with the focus on the shell's own page, A held still moves the map (handed down);
+   K9  THE SAME KEYS FROM THE SHELL: with the focus on the shell's own page, the LEFT ARROW held still moves the map (handed down);
    K10 A TOWN: opened, Escape leaves it (LEAVE, the town's frame gone), and C inside a town opens the company;
    K11 the page threw nothing.
    Run: node gates/the_map_keys_gate.js */
@@ -51,9 +52,9 @@ const done = (d) => { console.log('=== THE MAP\'S KEYS GATE: ' + pass + ' passed
   /* K2 */
   await focusMap();
   const s0 = await S(), h0 = await pix();
-  await p.keyboard.down('d'); await p.waitForTimeout(500); await p.keyboard.up('d'); await p.waitForTimeout(300);
+  await p.keyboard.down('ArrowRight'); await p.waitForTimeout(500); await p.keyboard.up('ArrowRight'); await p.waitForTimeout(300);   /* rule 534(b): the arrows are the camera */
   const s1 = await S(), h1 = await pix();
-  leg(s0.on && !s1.on && s1.panX < s0.panX - 50 && h1 !== h0, 'K2  D HELD MOVES THE CAMERA (THE PAN, THE CREW LET GO, THE GLASS)', 'panX ' + Math.round(s0.panX) + ' -> ' + Math.round(s1.panX) + ', follow ' + s0.on + ' -> ' + s1.on + ', glass ' + (h1 !== h0 ? 'changed' : 'SAME'));
+  leg(s0.on && !s1.on && s1.panX < s0.panX - 50 && h1 !== h0, 'K2  THE RIGHT ARROW HELD MOVES THE CAMERA (THE PAN, THE CREW LET GO, THE GLASS)', 'panX ' + Math.round(s0.panX) + ' -> ' + Math.round(s1.panX) + ', follow ' + s0.on + ' -> ' + s1.on + ', glass ' + (h1 !== h0 ? 'changed' : 'SAME'));
   /* K3 */
   await p.keyboard.press('Shift'); await p.waitForTimeout(700);
   const s2 = await S();
@@ -91,8 +92,8 @@ const done = (d) => { console.log('=== THE MAP\'S KEYS GATE: ' + pass + ' passed
   await fr.evaluate(() => { camHold(); render(); }); await p.waitForTimeout(700);
   await p.evaluate(() => { try { document.activeElement && document.activeElement.blur(); } catch (_e) {} });
   const shellFocus = await p.evaluate(() => document.hasFocus() && (!document.activeElement || document.activeElement.tagName !== 'IFRAME'));
-  const s14 = await S(); await p.keyboard.down('a'); await p.waitForTimeout(500); await p.keyboard.up('a'); await p.waitForTimeout(300); const s15 = await S();
-  leg(shellFocus && s15.panX > s14.panX + 50, 'K9  WITH THE FOCUS ON THE SHELL, A HELD STILL MOVES THE MAP (HANDED DOWN)', 'shell focus ' + shellFocus + ', panX ' + Math.round(s14.panX) + ' -> ' + Math.round(s15.panX));
+  const s14 = await S(); await p.keyboard.down('ArrowLeft'); await p.waitForTimeout(500); await p.keyboard.up('ArrowLeft'); await p.waitForTimeout(300); const s15 = await S();
+  leg(shellFocus && s15.panX > s14.panX + 50, 'K9  WITH THE FOCUS ON THE SHELL, THE LEFT ARROW HELD STILL MOVES THE MAP (HANDED DOWN)', 'shell focus ' + shellFocus + ', panX ' + Math.round(s14.panX) + ' -> ' + Math.round(s15.panX));
   /* K10 */
   const town = await fr.evaluate(() => { const bs = ctBases(); let best = null; for (const n in bs) { if (bs[n]) { best = { name: n, x: bs[n].x | 0, y: bs[n].y | 0, tier: mapTierOf(n) }; break; } } if (best) loopOpenTown(best); return best && best.name; });
   await p.waitForTimeout(3500);

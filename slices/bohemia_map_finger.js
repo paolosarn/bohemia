@@ -203,6 +203,9 @@
   /* a finger on the bare ground: it walks there, and the walk opens nothing it was not aimed at */
   function walk(sx, sy) { MF.walked++; var r = false; run({ kind: 'ground', key: 'ground', name: null, go: function () { r = travelTo(sx, sy); return r; } }); return r; }
   function aiming() { return MF.aim; }
+  /* WORLD 28 12/6 (rule 534(b)): a walk another file sets going on the bare ground (the keys' walk, slices/bohemia_town_edge.js) is
+     aimed at the ground the way a finger's is: its arrival opens nothing it only ends beside */
+  function ground(fn) { MF.walked++; var r = false; run({ kind: 'ground', key: 'ground', name: null, go: function () { r = fn(); return r; } }); return r; }
   /* two blocks a thumb apart at the zoom he plays (their middles on the glass): the placer's question */
   function apart(ax, ay, bx, by, thumb) {
     var tw = MF.N.play_tw_css, th = tw / 2, dx = ((ax - ay) - (bx - by)) * tw / 2, dy = ((ax + ay) - (bx + by)) * th / 2;
@@ -266,6 +269,6 @@
   function close(why) { if (MF.strip) MF.strip.style.display = 'none'; if (MF.open && why) { MF.closed++; MF.closedWhy = String(why); } MF.open = null; return true; }
   function pickKey(key) { if (!MF.open || !MF.strip) return false; var bs = MF.strip.querySelectorAll('button'); for (var i = 0; i < bs.length; i++) if (bs[i].dataset.key === key) { bs[i].click(); return true; } return false; }
 
-  MF.gather = gather; MF.tap = tap; MF.which = which; MF.walk = walk; MF.aiming = aiming; MF.apart = apart; MF.close = close; MF.pickKey = pickKey;
+  MF.gather = gather; MF.tap = tap; MF.which = which; MF.walk = walk; MF.aiming = aiming; MF.ground = ground; MF.apart = apart; MF.close = close; MF.pickKey = pickKey;
   MF.plateD = plateD; MF.rectD = rectD;
 })(typeof window !== 'undefined' ? window : this);

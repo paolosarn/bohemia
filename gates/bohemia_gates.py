@@ -8561,6 +8561,12 @@ GATES = [
      "crew, a place); no gate post drawn or tapped, no GATE word, no land's name as a tap; on the demo in the stranger's game (the fog "
      "on): everything drawn living is in his sight, the sight said no to the rest, a crew coming for him far off is not drawn and has no "
      "plate, a finger at each town's door is the town, a land's name walks, the bench (fog off) still draws every post. about 2 min", True),
+    ('A TOWNS EDGE AND WASD', ['node', 'gates/a_towns_edge_and_wasd_gate.js'],
+     "WORLD 28 gate, 12/6, rule 534 (Paolo: 'you're not quite sure where the territory of the clickable stuff starts... could I press "
+     "WASD to move my team around'): on the demo on a computer the mouse on a town's name lights its ground's edge, its door and its name "
+     "and the cursor is a hand (what lights is what a click opens: the finger's answer), the bare ground lights nothing; his crew beside "
+     "a town lights it; D held walks the crew with the clock on and stops within a block when let go; the arrows move the camera and "
+     "never the crew; a key walk into a town enters it; the settings card lists the keys on a computer, never on a phone. about 3 min", True),
     ('THE LEADERS PEOPLE ON THE ROAD', ['node', 'gates/the_leaders_people_on_the_road_gate.js'],
      "WORLD 27 gate, 12/6, rule 527(a) (the leaders' envoys and caravans walk the map between towns and he can meet them on the road): "
      "FACTIONS TWO's web (engine/bohemia_leaders.js) sends a caravan, an envoy or a patrol with each act; slices/bohemia_envoys.js walks "
