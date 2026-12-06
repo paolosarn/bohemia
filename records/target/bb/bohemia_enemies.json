@@ -378,5 +378,52 @@
       "tuned": false
     },
     "source": "FACTIONS 11/3 (draft, TUNING's to move)"
+  },
+  "told": {
+    "why": "BESTIARY ELEVEN 12/6 (VAMILY rule 554, Paolo 12/6: 'there's so many times in this game where it'll let you think that you're talking to a human or you're about to fight a human, and then you fight animals'; records/BOHEMIA_BESTIARY_ELEVEN_WHAT_YOU_ARE_TOLD_IS_WHAT_YOU_FIGHT_12_6_26.md). WHAT YOU ARE TOLD IS WHAT YOU FIGHT: every door into a fight says who (party.told: one of these kinds, or one faction exactly) and the fight deals only that: the ground, the act, the hour and the unmet beasts pick WHICH of the told kind (road.by_act), never another kind. MEASURED BEFORE: a party handed as 'brigands' (a crew of people in every door file) was re-rolled from one table of people, machines and animals, 1,495 deals in 3,132 animals; a people card on a cemetery the dead 40 of 40. Battle Brothers first: a party on its map shows its kind before you meet it, the engage screen names everyone on the board, and a contract's twist is told on a screen before the fight.",
+    "kinds": {
+      "people": {
+        "first": "brigands",
+        "says": "men"
+      },
+      "beasts": {
+        "first": "beasts",
+        "says": "animals"
+      },
+      "machines": {
+        "first": "machines",
+        "says": "machines"
+      },
+      "dead": {
+        "first": "ghosts",
+        "says": "the dead"
+      }
+    },
+    "kinds_why": "each kind's FIRST is the faction his first fight of that kind deals (the lesson fight, road_factions.after_fights) and the one a told kind falls back to when the ground holds none of it; 'says' is the kind in one word (draft)",
+    "factions": {
+      "beasts": "beasts",
+      "machines": "machines",
+      "old_order": "machines",
+      "ghosts": "dead"
+    },
+    "factions_why": "the factions that are not people; a faction this file marks beast:true is beasts; every other faction is people (the road crews, the kids, the heavies, the House, the Watch, the keepers, the water people, the flock, the hired guns, the head takers, the eye in the sky, the pit's men)",
+    "kept_by_people": [
+      "wardog",
+      "warhound",
+      "armored_wardog"
+    ],
+    "kept_by_people_why": "the dogs men keep (Battle Brothers' wardogs and the beastmaster's hounds): a band told people may hold them beside its men, never without a man",
+    "walks_with": {
+      "machines": [
+        "people"
+      ]
+    },
+    "walks_with_why": "a band told machines walks with its men (the mechanic who raises them, the battery man); it is never only men",
+    "foe_words": {
+      "brigands": "people"
+    },
+    "foe_words_why": "the door files' foe word for a crew of people whoever holds the ground (records/target/BOHEMIA_JOB_KINDS.json 75 of 82 foes, BOHEMIA_ROAD_EVENTS.json 17 of 20, real_places.json 8 of 9: JOBS 11/20 'the danger reader turns the job's brigands into whoever holds that district'); every other foe word is the told word as it is ('beasts', or one faction exactly)",
+    "draft": true,
+    "tuned": false
   }
 }

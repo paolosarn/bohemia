@@ -22,8 +22,9 @@
       (its men grow, its dress falls), never under the calendar's dress
    M2 the floor's men are the floor's kinds: the one man the wipe leaves him meets one-skull jobs he wins at his full blood, at least
       LONE_WIN in 100 (the live fight on AUTO)
-   M3 the crew that took his men is who he goes back for: a band that is somebody (party.who) is never rolled into another faction or
-      into animals by the road (and without it the roll does move: the test is real)
+   M3 the crew that took his men is who he goes back for: a band told exactly (party.told, rule 554, BESTIARY ELEVEN 12/6, which folded
+      BESTIARY 8's party.who) is never rolled into another faction or into animals by the road (and told nothing the roll does move,
+      among people only: the test is real)
    M4 the road back from a lost card: the card's crew (30 blocks out) grown until the five lose, the men it leaves down taken, the purse
       the demo shows on day 40; then the rescue (one star, sized to who he has, the takers'), two ways: ALONE (rested to his full blood,
       straight back, what a stranger does) and with the post's cheapest men when he is short: every seed has his men back inside six tries
@@ -128,11 +129,11 @@ const TRIES = 6, DAYS = 10, FACTION = 'brigands';
   /* M3: the road's roll on the open desert after his first fights, with and without the takers named */
   const rolled = (who) => { const seen = {}; for (let k = 0; k < N; k++) { ctx.setSeed(8800 + k);
       F.setup({ auto: true, formation: null, company: lone.map(m => Object.assign({}, m)), cap: 12, met: 6, roadDistrict: 'desert', days: DAY40,
-        party: Object.assign({ faction: FACTION, count: 3, days: DAY40, difficulty: 0, skulls: 1 }, who ? { who } : {}) });
+        party: Object.assign({ faction: FACTION, count: 3, days: DAY40, difficulty: 0, skulls: 1 }, who ? { told: who } : {}) });   /* rule 554 (BESTIARY ELEVEN 12/6): the takers are told exactly (party.told, which folded party.who) */
       seen[F.S.roadFaction || FACTION] = 1; } return Object.keys(seen); };
-  const kept = rolled('The road crew'), free = rolled(null);
+  const kept = rolled(FACTION), free = rolled(null), PEOPLE = ['brigands', 'kids', 'heavies', 'house', 'watch', 'keepers', 'water', 'flock', 'hired', 'takers', 'casino'];
   ok('M3 the crew that took his men is who he goes back for: named, the road keeps them ' + kept.join(',') + '; unnamed it rolls ' + free.join(','),
-    kept.length === 1 && kept[0] === FACTION && free.some(f => f !== FACTION));
+    kept.length === 1 && kept[0] === FACTION && free.some(f => f !== FACTION) && free.every(f => PEOPLE.indexOf(f) >= 0));
   /* M4: the road back from a lost card */
   const card = roadAt(FIVE, 30), back = [];
   for (const way of ['alone', 'hires']) for (let k = 0; k < N; k++) {

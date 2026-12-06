@@ -167,7 +167,7 @@
   function roll(party, ctx) {
     var E = MAIN; if (!E || !party || !(party.count > 0)) return null;
     ctx = ctx || {};
-    var P = { count: party.count | 0, faction: party.faction || 'brigands', days: party.days | 0 || 1, difficulty: party.difficulty | 0, act: party.act, over: +party.over || 1, skulls: party.skulls | 0 , people: party.people || null, who: party.who || null };   /* BESTIARY 7: a road card's people stay people (the fight's roadOpts) */   /* BESTIARY 4 11/27, rules 491(a), 493(c): the men sent a rung up and the champion's stars ride the roll */
+    var P = { count: party.count | 0, faction: party.faction || 'brigands', days: party.days | 0 || 1, difficulty: party.difficulty | 0, act: party.act, over: +party.over || 1, skulls: party.skulls | 0 , told: party.told || null };   /* BESTIARY ELEVEN (rule 554): the door's who, so the roll deals inside it (BESTIARY 7's people and 8's who, folded) */   /* BESTIARY 4 11/27, rules 491(a), 493(c): the men sent a rung up and the champion's stars ride the roll */
     /* the first game day's line (RUN's __EVERY_FIGHT_SIZED_TO_THE_CREW__, the shell's door holds the same): the company plus one */
     var cn = crewNow(); if ((ctx.day != null ? ctx.day : dayNow()) <= 1 && cn > 0 && P.count > cn + 1) { P.count = cn + 1; P.dayOneCap = true; }   /* JOBS 11/21: the day the fight comes, when the card says it */
     /* the board under the roll is dealt from the seed alone (no district), so the band is the same wherever he meets it; only the
@@ -183,7 +183,7 @@
       E.seed(seedOf('band:' + (ctx.key || '') + ':' + P.count + ':' + P.faction));
       E.F.setup(o);
       var band = E.F.S.units.filter(function (u) { return u.side === 'them'; }).map(function (u) { return u.kind; });
-      var fac = E.F.S.roadFaction || (E.F.isGraveyard(o) ? E.R('ours.graveyard').faction : P.faction);
+      var fac = (E.F.S.told && E.F.S.told.faction) || E.F.S.roadFaction || P.faction;   /* rule 554: the faction the deal stood (the dead only when told) */
       return { band: band, faction: fac, count: band.length, days: P.days, difficulty: P.difficulty, act: P.act, asked: party.count | 0, skulls: P.skulls };
     } catch (e) { return null; }
   }
@@ -385,6 +385,7 @@
       var W = f.road || f.dark ? null : whenOf(f);
       var party = null; try { party = f.road ? partyMath('roaming', { x: f.at ? f.at.x : 0, y: f.at ? f.at.y : 0 }) : partyMath('job', { skulls: job.skulls }); } catch (e) { party = { count: f.n, days: 1, difficulty: 1 }; }
       party = { count: f.n, faction: f.faction || 'brigands', days: party.days, difficulty: party.difficulty, over: f.road ? 1 : +party.over || 1, skulls: f.road ? 0 : job.skulls | 0 };
+      try { party.told = root.BohemiaTold ? BohemiaTold.ofFoe(party.faction) : null; } catch (e) {}   /* rule 554: the card reads the fight the door will tell */
       var at = f.at ? [f.at.x | 0, f.at.y | 0] : null, why = f.why || (f.road ? 'road:' + o.id : 'contract:' + o.id + ':' + f.what);   /* the hand-over's own why, so the band read is the band met */
       var gnd = f.ground ? [f.ground.x != null ? f.ground.x | 0 : f.ground[0] | 0, f.ground.y != null ? f.ground.y | 0 : f.ground[1] | 0] : at;   /* JOBS 11/21 __THE_ONES_WHO_MOVED_IT__: the crowd's own ground */
       var r = Array.isArray(f.band) && f.band.length ? { band: f.band.slice(), faction: f.faction || party.faction, days: party.days, difficulty: party.difficulty, skulls: party.skulls }   /* JOBS 5 __ONE_TRUE_COUNT__: a hunt's pack carries the band it rolled (slices/bohemia_job_kinds.js bandPack); read as it stands */

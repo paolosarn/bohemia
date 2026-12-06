@@ -9,11 +9,12 @@
       the ruling. The bulls stand as a herd (no cap) at the count the record measured.
    A2 THE BAND (the live fight's partyFor): bears asked 13 at over 2.5 on day 100 come as ONE bear; a mountain lion pair at most two; bulls
       asked the same come as a herd (more than two), never past the count.
-   A3 THE ROAD ROLL (the live fight's roadOpts, 200 seeds on the hills and the open desert, every giant pushed as never met): a party whose
-      people are people (party.people 'human', a road card's arch) never turns into animals; a party of 13 is never a capped beast; a
-      small party (two men) still meets the bear on its road (BESTIARY 5's healer is met).
-   A4 THE DOORS: the map's road card and the hunter that catches him say who they are (party.people from ROAD_PARTY's arch), and the
-      map's roll carries it into the fight (slices/bohemia_job_danger.js roll()).
+   A3 THE ROAD ROLL (the live fight's roadOpts, 200 seeds on the hills and the open desert, every giant pushed as never met): a party told
+      people (rule 554's party.told; and a 'brigands' party told nothing) never turns into animals; a beast road of 13 is never a capped
+      beast; a small beast road (two) still meets the bear (BESTIARY 5's healer is met).
+   A4 THE DOORS: the map's road card, the hunter that catches him and the chase say who they are (party.told, rule 554, BESTIARY ELEVEN
+      12/6, which folded BESTIARY 7's party.people), the map's roll carries it into the fight (slices/bohemia_job_danger.js roll()), and
+      the fight's road roll stays inside it.
    A5 THE COUNT, the map's own partyMath read out of the page (tools/bohemia_bestiary_seven_bench.js mapAt), NEW HERE: a job's count is
       Battle Brothers' contract on his strength (no few-men boost: 'keeping a low number of men to reduce the difficulty of contracts',
       bb_all/0827 L236); the three-skull is its 105-135% middle and the one-skull never over its 70-85% middle (rule 117(a)); five of level 8 never meet the wall they met (11 and
@@ -63,18 +64,21 @@ function ok(name, cond, said) { if (cond) pass++; else fail++; console.log((cond
   /* A3 */
   const ds = DB.boardKinds.districts.filter(d => /hill|desert/.test(d.ground)).slice(0, 3).map(d => d.district);
   const beastF = f => !!(DB.newEnemies.factions[f] && DB.newEnemies.factions[f].beast), capped = f => !!(DB.newEnemies.factions[f] && DB.newEnemies.factions[f].pack_max) || f === 'bears' || f === 'lions';
-  const roll = (count, people) => { const t = { beast: 0, capped: 0, bears: 0, n: 0 };
+  const roll = (count, told) => { const t = { beast: 0, capped: 0, bears: 0, n: 0 };
     for (let k = 0; k < 200; k++) { ctx.setSeed(500 + k);
-      F.setup({ auto: true, formation: null, party: { count, faction: 'brigands', days: 50, difficulty: 0, people }, met: 40, metKinds: [], roadDistrict: ds[k % ds.length], act: 1 });
+      F.setup({ auto: true, formation: null, party: { count, faction: 'brigands', days: 50, difficulty: 0, told }, met: 40, metKinds: [], roadDistrict: ds[k % ds.length], act: 1 });
       const f = F.S.roadFaction || 'brigands'; t.n++; if (beastF(f)) t.beast++; if (capped(f)) t.capped++; if (f === 'bears') t.bears++; }
     return t; };
-  const human = roll(7, PLANT ? null : 'human'), big = roll(13, null), small = roll(2, null);
-  ok('A3 the road roll', human.beast === 0 && big.capped === 0 && small.bears > 0,
-    'a people card of 7: ' + human.beast + ' beast bands in 200; a party of 13: ' + big.capped + ' capped beasts; a party of 2: ' + small.bears + ' bears (met on a small crew\'s road)');
+  /* rule 554 (BESTIARY ELEVEN 12/6): a road told people is people (with no told too: 'brigands' is a crew of people); the giants' cap and
+     the small crew's bear are read on a road told beasts (a 'brigands' road that met a bear was the lie rule 554 ended) */
+  const human = roll(7, 'people'), who = roll(7, undefined), big = roll(13, 'beasts'), small = roll(2, 'beasts');
+  ok('A3 the road roll', human.beast === 0 && who.beast === 0 && big.capped === 0 && small.bears > 0,
+    'a people card of 7: ' + human.beast + ' beast bands in 200 (told nothing: ' + who.beast + '); a beast road of 13: ' + big.capped + ' capped beasts; a beast road of 2: ' + small.bears + ' bears');
 
   /* A4 */
   const CW = T('slices/BOHEMIA_CITY_WORLD.html'), JD = T('slices/bohemia_job_danger.js'), FH = T('slices/BOHEMIA_FIGHT.html');
-  const anchors = [[CW, 'if(party) party.people=P.arch;'], [CW, 'party.people = H.arch;'], [CW, "pm.faction = 'brigands'; pm.people = 'human';"] /* BESTIARY 9 12/5: the chase door (a caravan or patrol he ran down: 37 beast bands in 200 before) */, [JD, 'people: party.people || null'], [FH, "if (p.people && p.people !== 'beast') { w[f] = 0; return; }"],
+  /* BESTIARY ELEVEN 12/6 (rule 554): the doors' people and who folded into one told on every door (gates/what_you_are_told_is_what_you_fight_gate.js holds them all) */
+  const anchors = [[CW, 'told:BohemiaTold.ofArch(P.arch)'], [CW, 'told: BohemiaTold.ofArch(H.arch)'], [CW, "party: pm, told: 'people'"] /* BESTIARY 9 12/5: the chase door (a caravan or patrol he ran down: 37 beast bands in 200 before) */, [JD, 'told: party.told || null'], [FH, "Object.keys(row).forEach(function (f) { if (toldKind(f) === T.kind) w[f] = row[f]; });"],
     [FH, 'const want = th.want, count = Math.min(packMax(p.faction) || Infinity']].filter(a => a[0].indexOf(a[1]) < 0).map(a => a[1]);
   ok('A4 the doors', !anchors.length, 'missing: ' + (anchors.join(' | ') || 'none'));
 

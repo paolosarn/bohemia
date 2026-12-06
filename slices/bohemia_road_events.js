@@ -287,6 +287,7 @@
     FIGHT = { id: ctx.id, f: f, ctx: ctx, at: Date.now() };
     var ok = false;
     try { ok = cityHandOver({ type: 'BOHEMIA_CITY_ENCOUNTER', label: f.label || 'trouble on the road', faction: null, draft: true,
+      told: root.BohemiaTold ? BohemiaTold.ofFoe(party.faction) : null,   /* rule 554 (BESTIARY ELEVEN): the man who talked and his people, or the animal the words name */
       packageId: (LOOP.start && LOOP.start.pkg != null) ? LOOP.start.pkg : 1, roster: roster, party: party, street: true,
       why: 'road:' + ctx.id, at: { gx: w[0] | 0, gy: w[1] | 0 } }); } catch (e) { ok = false; }
     if (!ok) { FIGHT = null; return false; }

@@ -12558,7 +12558,7 @@ function nfOpts(d){
     /* WORLD [the job tells the truth, in blood] (rule 208(e), WORLD's line in RUN's door): a band the map rolled through the fight's own
        math (slices/bohemia_job_danger.js, the first day's line already held) rides whole, so the meet card counts what stands */
     if(o.party && Array.isArray(q.band) && q.band.length){ o.party.band = q.band.slice(); o.party.count = q.band.length; o.party.rolled = true; }
-    if(o.party){ if(q.people) o.party.people = String(q.people); if(q.who) o.party.who = String(q.who); } }catch(_e){}   /* BESTIARY 7's people and BESTIARY 8's takers (party.who) ride to the fight's roadOpts with the rest */
+    if(o.party && (q.told || d.told)) o.party.told = String(q.told || d.told); }catch(_e){}   /* BESTIARY ELEVEN (rule 554): what the door told him rides to the fight, which deals only that (BESTIARY 7's people and 8's who, folded) */
   /* __EVERY_FIGHT_SIZED_TO_THE_CREW__ (RUN 10/23, [the first hour, quicker], TUNING's change 1, rule 133). MEASURED: a
      hand-over that carried a roster and no party (the street's crews, the bump, a tapped man, a door's room) reached the
      fight with no o.party, so COMBAT fell back to ours.first_band, nine brigands, and a new crew of three won 0 in 100
@@ -12568,7 +12568,8 @@ function nfOpts(d){
      day two: he chooses to meet them. */
   try{ var rs = d && d.roster; if(!o.party && Array.isArray(rs) && rs.length){
     var pk = window.BOH_START && BOH_START.picks();
-    o.party = { count: rs.length, days: (w.day | 0) || 1, difficulty: (pk && pk.pkg != null) ? pk.pkg | 0 : 1, faction: 'brigands', fromRoster: true }; } }catch(_e){}
+    o.party = { count: rs.length, days: (w.day | 0) || 1, difficulty: (pk && pk.pkg != null) ? pk.pkg | 0 : 1, faction: 'brigands', fromRoster: true };
+    if(d.told) o.party.told = String(d.told); } }catch(_e){}   /* rule 554: a roster door's who */
   try{ var cn = (d && d.crewCount) | 0 || (o.company ? o.company.length : 0);
     if(o.party && !o.party.rolled && d && d.firstDay && cn > 0 && o.party.count > cn + 1){ o.party.count = cn + 1; o.party.dayOneCap = true; } }catch(_e){}
   /* __THE_DIFFICULTY_SWITCH__ (DIFFICULTY 11/3, rule 351(c), ask line 363): the level he has NOW on the settings card holds from this fight

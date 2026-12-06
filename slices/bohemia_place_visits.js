@@ -229,6 +229,7 @@
     /* FIXES 11/10 (ask row 551, EYES: the Mob Museum's COLLECT A DEBT came home 'THE RAIDERS ARE DOWN'): the place's own name for
        its enemy ('the men who owe the family') rides with the fight to the end screen, the way a job's leg sends its own (row 530) */
     var msg = { type: 'BOHEMIA_CITY_ENCOUNTER', label: f.label || p.name, foe: f.label || null, faction: null, draft: true,
+      told: root.BohemiaTold ? BohemiaTold.ofFoe(party.faction) : null,   /* rule 554 (BESTIARY ELEVEN): the place's own enemy */
       packageId: (typeof LOOP !== 'undefined' && LOOP.start && LOOP.start.pkg != null) ? LOOP.start.pkg : 1, roster: roster, party: party, street: true,
       why: 'place:' + p.id + ':' + o.id, at: { gx: w[0] | 0, gy: w[1] | 0 } };
     PV.lastFight = { id: p.id, opt: o.id, faction: party.faction, n: party.count, beast: beast, label: msg.label };

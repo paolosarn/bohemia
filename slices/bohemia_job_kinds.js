@@ -369,6 +369,7 @@
     LOOP.fighting = job.id;
     var ok = false;
     try { ok = cityHandOver({ type: 'BOHEMIA_CITY_ENCOUNTER', label: label, faction: null, draft: true, rollDistrict: dzSet ? dz : undefined,
+      told: root.BohemiaTold ? BohemiaTold.ofFoe(party.faction) : null,   /* rule 554 (BESTIARY ELEVEN): the leg's foe is who he meets: a crew of people, or the animal named */
       packageId: (LOOP.start && LOOP.start.pkg != null) ? LOOP.start.pkg : 1, roster: roster, party: party, street: true,
       foe: (extra && extra.foe) || foeSays(job, what, party.faction, label) || null,   /* FIXES 11/9 (row 530): a leg's own name for its enemy, for the end screen; __EVERY_JOB_NAMES_ITS_FOE__: every other fight's */
       why: 'contract:' + job.id + ':' + what, place: !!(extra && extra.place),   /* JOBS 4 __RENOWN_AT_BATTLE_BROTHERS_PACE__: a place put down pays the place's row */

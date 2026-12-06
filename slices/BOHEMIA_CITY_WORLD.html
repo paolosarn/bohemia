@@ -1356,7 +1356,8 @@ body.onmap #qline{display:none !important}   /* RULE 61b (Paolo 10/1: 'the quest
 <script src="../engine/bohemia_money_words.js"></script>
 <script src="bohemia_ui_materials.js"></script>  <!-- UI [six icons] + [the map's bar]: the six drawn, the bar and the speed pad dressed (rule 67a) -->
 <script src="bohemia_phone_board.js"></script>  <!-- UI [phone contracts]: the valley's open asks on the phone, read from the settlement's own board (rule 51c) -->
-<script src="../engine/bohemia_band_stands.js"></script>  <!-- BESTIARY 6 12/1 (rule 502(b), 495(b)): the one line his company reads, which band comes for him and which scatters -->
+<script src="../engine/bohemia_band_stands.js"></script>
+<script src="../engine/bohemia_told.js"></script>  <!-- BESTIARY 6 12/1 (rule 502(b), 495(b)): the one line his company reads, which band comes for him and which scatters -->
 <script src="../engine/bohemia_job_pay.js"></script>  <!-- ECONOMY FIVE 11/28 (rule 495(b)): the one pay sum, loaded before any page code can ask for a pay (the map's loopJobPay calls it from the first board) -->
 <script src="../engine/bohemia_place_book.js"></script>  <!-- __A_PLACE_EARNS_OR_GOES_DARK__ ECONOMY FOUR (rule 485(b)): what a place takes in, feeds its men, and whether its wires stay lit (records/target/bb/place_book.json) -->
 <script src="../engine/bohemia_district_look.js"></script>
@@ -20818,9 +20819,8 @@ function roadContactFight(ev){
      roster), not the event's fixed number; the event keeps its name and its words */
   var party=null; try{ party=partyMath('roaming',{x:city.x,y:city.y,comes:true,key:'road:'+(ev&&ev.id)+':'+((ev&&ev.seq)|0)}); }catch(_e){}   /* BESTIARY 6 (rule 502(b)): a crew that stops him on the road comes for him */
   var roster=roadFightRoster(P,ev); if(party){ roster=[]; for(var k=0;k<party.count;k++) roster.push({arch:P.arch}); }
-  if(party) party.people=P.arch;   /* BESTIARY 7 12/4 (ask rows 825, 836): the card's people are its own arch, so the ground never turns the shakedown's desperate man into bears (the fight's roadOpts) */
   if(!cityHandOver({type:'BOHEMIA_CITY_ENCOUNTER',
-    label:String((ev&&ev.name)||'on the road'), faction:fac, draft:true,
+    label:String((ev&&ev.name)||'on the road'), faction:fac, draft:true, told:BohemiaTold.ofArch(P.arch),   /* rule 554: the card's people are its own (BESTIARY 7's card guard, folded) */
     roster:roster, party:party, street:true, why:'road:'+(ev&&ev.id),
     at:{gx:w[0]|0, gy:w[1]|0}})) return false;
   CITY_CONTACT_POSTED = true;
@@ -23163,9 +23163,9 @@ function mapContact(){
     var H = HUNT; HUNT = null; HUNT_FLEE = null; PARTY_SEL = null; PARTY_CHASE = null; try{ delete H.hold; }catch(_e){}
     var roster = []; for(var i = 0; i < H.count; i++) roster.push({ arch: H.arch });
     var w = [city.x, city.y]; try{ w = roadWhere(); }catch(_e){}
-    var party = null; try{ party = partyMath('roaming', { x: city.x, y: city.y, comes: true, key: 'hunt:' + ((H.ev && H.ev.id) || '') + ':caught' }); party.count = H.count; party.word = partyWord(H.count); party.people = H.arch; }catch(_e){}   /* BESTIARY 7: the hunters are who the card says (the bounty squad came as five bulls) */   /* BESTIARY 6: the crew that came for him, dressed for the company it came for; its count the one it set out with */
+    var party = null; try{ party = partyMath('roaming', { x: city.x, y: city.y, comes: true, key: 'hunt:' + ((H.ev && H.ev.id) || '') + ':caught' }); party.count = H.count; party.word = partyWord(H.count); }catch(_e){}   /* BESTIARY 7: the hunters are who the card says (the bounty squad came as five bulls) */   /* BESTIARY 6: the crew that came for him, dressed for the company it came for; its count the one it set out with */
     var ok = false;
-    try{ ok = cityHandOver({ type: 'BOHEMIA_CITY_ENCOUNTER', label: H.name, faction: null, draft: true, roster: roster, party: party,
+    try{ ok = cityHandOver({ type: 'BOHEMIA_CITY_ENCOUNTER', label: H.name, faction: null, draft: true, roster: roster, party: party, told: BohemiaTold.ofArch(H.arch),   /* rule 554: the hunters are who their card says */
       street: true, why: 'road:' + (H.ev && H.ev.id) + ':caught', at: { gx: w[0] | 0, gy: w[1] | 0 }, __hunt: H }); }catch(_e){}   /* __MEET_BEFORE_YOU_FIGHT__: FALL BACK puts them back */
     if(ok){ try{ CITY_CONTACT_POSTED = true; }catch(_e){} window.__HUNT_CAUGHT = (window.__HUNT_CAUGHT | 0) + 1; }
     return ok;
@@ -23177,9 +23177,9 @@ function mapContact(){
     try{ if(p.agenda === 'caravan') (window.__RAIDED_CARAVAN = window.__RAIDED_CARAVAN || {})[id] = 1; }catch(_e){}
     try{ if(p.agenda === 'patrol' && window.BohemiaGangPosts && BohemiaGangPosts.meet(p)) return false; }catch(_e){}   /* WORLD 27 (rule 520(b)): a gang's patrol he is not at war with talks (its card reads his standing); at war it is the fight, as before */   /* STAFF 4 (rule 499(h)): a caravan he chose to hit, for the Brigand's count below */
     var n = partySizeOf(p), r = []; for(var k = 0; k < n; k++) r.push({ arch: 'human' });
-    var pm = null; try{ pm = partyMath('roaming', { x: city.x, y: city.y }); pm.count = n; pm.word = partyWord(n); pm.faction = 'brigands'; pm.people = 'human'; }catch(_e){}
+    var pm = null; try{ pm = partyMath('roaming', { x: city.x, y: city.y }); pm.count = n; pm.word = partyWord(n); pm.faction = 'brigands'; }catch(_e){}
     /* BESTIARY 9 12/5 (ask row 825 (3), rule 502(b)): the party he ran down is people (its roster above is arch 'human'), so the fight's road
-       roll never turns a caravan or a patrol into animals (BOHEMIA_FIGHT.html roadOpts, BESTIARY 7's party.people). MEASURED BEFORE, the
+       roll never turns a caravan or a patrol into animals (BOHEMIA_FIGHT.html roadOpts; rule 554's told, on the hand-over below). MEASURED BEFORE, the
        fight's own roll of this door's party, 200 seeds: 37 beast bands (coyotes, bulls, hogs, llamas, horses, bison, shrub-oxen, a lion) */
     /* BESTIARY 6 (rule 502(b), engine/bohemia_band_stands.js): a band under his company's line is Battle Brothers' 'weaker' party: it
        does not stand when he comes, it scatters (the small party is the faster one), and he is never fed one or two men */
@@ -23196,7 +23196,7 @@ function mapContact(){
     var w2 = [city.x, city.y]; try{ w2 = roadWhere(); }catch(_e){}
     var ok2 = false;
     try{ travelStop(); ok2 = cityHandOver({ type: 'BOHEMIA_CITY_ENCOUNTER', label: (p.from && p.from.faction ? p.from.faction + ' ' : '') + p.agenda, faction: (p.from && p.from.faction) || null,
-      draft: true, roster: r, party: pm, street: true, why: 'party:' + id, at: { gx: w2[0] | 0, gy: w2[1] | 0 } }); }catch(_e){}
+      draft: true, roster: r, party: pm, told: 'people', street: true, why: 'party:' + id, at: { gx: w2[0] | 0, gy: w2[1] | 0 } }); }catch(_e){}
     if(ok2){ try{ CITY_CONTACT_POSTED = true; }catch(_e){} }
     return ok2;
   }
@@ -25041,8 +25041,9 @@ function loopArrived(to, town, aim){
        bohemia_bestiary_eight_the_road_back.js, the demo, main 52bceb697): five killers lost the shakedown to the road crew and his men's
        rescue came as two bison, then a ground sloth, then a short-faced bear: the job handed the fight brigands, the map's word for 'not
        yet rolled', and the road's roll drew beasts off the ground. A rescue names its takers (wipeWake: the fight's own faction); the fight
-       meets them as themselves (party.who: the road's roll leaves a band that is somebody), sized as the door sizes every job */
-    if(job.rescue && job.faction){ job.party.faction = job.faction; job.party.who = job.by || job.faction; }
+       meets them as themselves (rule 554: told exactly that crew, the road's roll leaves it as it is), sized as the door sizes every job */
+    if(job.rescue && job.faction) job.party.faction = job.faction;
+    job.party.told = (job.rescue && job.faction) ? job.faction : 'people';   /* rule 554: a board job is a crew of people; a rescue is exactly the crew that took them (BESTIARY 8's takers' guard, folded) */
     var roster = []; for(var i = 0; i < job.crew; i++) roster.push({ arch: 'human' });
     var ok = false;
     try{ ok = cityHandOver({ type: 'BOHEMIA_CITY_ENCOUNTER', label: job.title, faction: null, draft: true,
@@ -47935,6 +47936,9 @@ function cityHandOver(msg, skin){
     var _pa = (msg.at && msg.at.gx != null) ? [msg.at.gx | 0, msg.at.gy | 0] : [city.x, city.y], _pp = partyMath('roaming', { x: _pa[0], y: _pa[1], comes: true, key: String(msg.why || 'street') });
     if(_pp.count < msg.roster.length){ _pp.count = msg.roster.length; _pp.word = partyWord(_pp.count); }
     msg.party = _pp; } }catch(_e){}
+  /* rule 554 (BESTIARY ELEVEN 12/6, engine/bohemia_told.js): the door's who rides on the party it hands, and a door that said nothing is
+     counted, before anything rolls */
+  try{ if(window.BohemiaTold) BohemiaTold.atTheDoor(msg); }catch(_e){}
   /* WORLD [the job tells the truth, in blood] (rule 208(e), WORLD's line in RUN's door): the party is rolled here, once, by the fight's
      own math (slices/bohemia_job_danger.js), so the meet card says what stands on the board and the fight deals that band */
   try{ if(window.BohemiaJobDanger) BohemiaJobDanger.rollInto(msg); }catch(_e){}
@@ -53683,7 +53687,7 @@ function raidDefend(){
     var roster = []; for(var k = 0; k < ((party && party.count) || 3); k++) roster.push({ arch: 'human' });
     RAID_FIGHTING = r.base;
     var ok = false;
-    try{ ok = cityHandOver({ type: 'BOHEMIA_CITY_ENCOUNTER', label: 'The raid on ' + r.base, faction: r.by, draft: true,
+    try{ ok = cityHandOver({ type: 'BOHEMIA_CITY_ENCOUNTER', label: 'The raid on ' + r.base, faction: r.by, draft: true, told: 'people',   /* rule 554 */
       roster: roster, party: party, street: true, why: 'raid:' + r.base, at: { x: seat.x, y: seat.y, gx: seat.x, gy: seat.y } }); }catch(_e){ ok = false; }
     if(!ok){ RAID_FIGHTING = null; continue; }
     raidSay('The crew from ' + r.by + ' is at the gate. You are here. Fight.');
@@ -53713,7 +53717,7 @@ function raidTake(name){
   try{ loopClose(); }catch(_e){}
   RAID_FIGHTING = name; RAID_TAKING = name;
   var ok = false;
-  try{ ok = cityHandOver({ type: 'BOHEMIA_CITY_ENCOUNTER', label: 'Taking ' + name, faction: name, draft: true,
+  try{ ok = cityHandOver({ type: 'BOHEMIA_CITY_ENCOUNTER', label: 'Taking ' + name, faction: name, draft: true, told: 'people',   /* rule 554 */
     roster: roster, party: party, street: true, why: 'take:' + name, place: true,   /* JOBS 4 __RENOWN_AT_BATTLE_BROTHERS_PACE__: a seat taken is a place put down */
     at: { x: seat.x, y: seat.y, gx: seat.x, gy: seat.y } }); }catch(_e){ ok = false; }
   if(!ok){ RAID_FIGHTING = null; RAID_TAKING = null; if(!mineOpen) H.closeRaid(rec, { base: name, outcome: 'held', day: DAY.day, how: 'moot' }); return { applied: false, reason: 'NO_FIGHT' }; }
@@ -53741,7 +53745,7 @@ function arenaFight(pick, place){
   try{ loopClose(); }catch(_e){}
   ARENA_FIGHTING = { pick: pick, place: place, town: town, day: loopDay() };
   var ok = false;
-  try{ ok = cityHandOver({ type: 'BOHEMIA_CITY_ENCOUNTER', label: 'The pit', faction: 'Mob', draft: true, __met: true,
+  try{ ok = cityHandOver({ type: 'BOHEMIA_CITY_ENCOUNTER', label: 'The pit', faction: 'Mob', draft: true, __met: true, told: c.beast ? 'beasts' : 'people',   /* rule 554 */
     roster: c.band.map(function(){ return { arch: c.beast ? 'beast' : 'human' }; }),
     party: { count: c.band.length, days: loopDay() | 0 || 1, difficulty: 1, faction: 'mob', band: c.band.slice() },
     street: true, why: 'arena:' + c.id, district: 'strip',
@@ -57592,7 +57596,7 @@ function streetFightOnStep(){
       for(var ci=0;ci<cn;ci++) croster.push({arch:(ci%4===3)?'bot':'human'});
       var cfac=null; try{ cfac=(typeof cityFactionHere==='function')?cityFactionHere():null; }catch(_e){}
       if(!cityHandOver({type:'BOHEMIA_CITY_ENCOUNTER',   /* V205 __ENTER_ZOOM__ */
-        label:'out on the block', faction:cfac, draft:true, roster:croster,
+        label:'out on the block', faction:cfac, draft:true, roster:croster, told:'people',
         street:true, why:'crew',
         at:{gx:hx|0, gy:hy|0}})) return false;
       try{ CITY_CONTACT_POSTED=true; }catch(_e){}   /* V203 */
@@ -57618,7 +57622,7 @@ function streetFightOnStep(){
      walked into; with no room it builds a street, which is correct, because you
      are standing on one. One field decides which board you fight on. */
   if(!cityHandOver({type:'BOHEMIA_CITY_ENCOUNTER',   /* V205 __ENTER_ZOOM__ */
-    label:'out on the block', faction:fac, draft:true, roster:roster,
+    label:'out on the block', faction:fac, draft:true, roster:roster, told:'people',
     street:true, why:why,
     at:{gx:hx|0, gy:hy|0}})) return false;
   try{ CITY_CONTACT_POSTED=true; }catch(_e){}   /* V203 */
@@ -57673,7 +57677,7 @@ function streetTapFight(sx, sy){
   for(var i=0;i<cn;i++) roster.push({arch:(i%4===3)?'bot':'human'});
   var fac=null; try{ fac=(typeof cityFactionHere==='function')?cityFactionHere():null; }catch(_e){}
   if(!cityHandOver({type:'BOHEMIA_CITY_ENCOUNTER',
-    label:'out on the block', faction:fac, draft:true, roster:roster,
+    label:'out on the block', faction:fac, draft:true, roster:roster, told:'people',
     street:true, why:'tapped',
     at:{gx:hx|0, gy:hy|0}})) return false;
   try{ SF_DONE[ck]=1; SF_LAST=SF_STEPS; }catch(_e){}
@@ -57733,7 +57737,7 @@ function cityFightOnEnter(){
      skins never mix." The board is already built out of the building you
      walked into; this is the picture of it. */
   if(!cityHandOver({type:'BOHEMIA_CITY_ENCOUNTER',
-    label:(INSIDE.label||'interior'), faction:fac, draft:true, roster:roster,
+    label:(INSIDE.label||'interior'), faction:fac, draft:true, roster:roster, told:'people',
     room:cityFightRoom(fp,f),                      /* __THE_FIGHT_GETS_THE_ROOM__ */
     at:{gx:(INSIDE.exit&&INSIDE.exit.gx)|0, gy:(INSIDE.exit&&INSIDE.exit.gy)|0}}, 'door')) return false;
   return true;

@@ -199,6 +199,7 @@
     var pkg = 1; try { if (LOOP.start && LOOP.start.pkg != null) pkg = LOOP.start.pkg; } catch (e) {}
     S.fighting = { n: r.n, fb: root.__MEET_FELL_BACK | 0, t: Date.now() };
     var ok = false, msg = { type: 'BOHEMIA_CITY_ENCOUNTER', label: r.n, faction: null, draft: true, packageId: pkg, roster: roster, party: party,
+      told: root.BohemiaTold ? BohemiaTold.ofFoe(party.faction) : null,   /* rule 554: the boss's own (the bosses' dress puts his row's) */
       street: true, why: 'boss:' + r.n, at: { gx: w[0] | 0, gy: w[1] | 0 } };
     try { if (root.BohemiaBosses && root.BohemiaBosses.dress) root.BohemiaBosses.dress(msg, r); } catch (e) {}   /* __THE_BOSSES__ (BOSSES 11/2, rule 302): the man, his crew, his board (slices/bohemia_bosses.js) */
     /* __THE_BOSSES__ (BOSSES 11/8, rule 437(a), marked): his card first, ENGAGE or FALL BACK (boss_map.json how_known.fight). Measured 11/8

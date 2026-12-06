@@ -340,6 +340,7 @@
     var rose = risesFor(b); for (var ri = 0; ri < rose; ri++) band.push(b.rises.guards[ri % b.rises.guards.length]);
     msg.party = msg.party || {};
     msg.party.band = band.slice(); msg.party.count = band.length; msg.party.rolled = true; msg.party.boss = true;
+    msg.party.told = b.told || 'people';   /* rule 554: the boss is a man and his crew (his dogs are his); a row says otherwise (THE FILTER: his machines) */
     /* BOSSES 11/28 (the lairs worth it): the lair's own day, so its men are the same men whatever the day he comes (the row's lair.days,
        the day the lairs were measured at against five killers, records/BOHEMIA_BOSSES_THE_LAIRS_WORTH_IT_11_28_26.md) */
     if (b.lair && +b.lair.days > 0) msg.party.days = +b.lair.days;
@@ -962,7 +963,7 @@
   }
   function machineFight(near) {
     var r = machineRow(near.n), G = r.machines, band = (G.band || ['wiederganger', 'wiederganger']).slice(), at = here() || [near.q.x, near.q.y];
-    var party = { band: band, count: band.length, rolled: true, faction: 'brigands', what: G.crew_word || G.name || 'HIS MACHINES', days: 1, difficulty: 1 };
+    var party = { band: band, count: band.length, rolled: true, faction: 'machines', told: 'machines', what: G.crew_word || G.name || 'HIS MACHINES', days: 1, difficulty: 1 };   /* rule 554: his machines (they were handed as brigands) */
     try { party.word = partyWord(band.length); } catch (e) {}
     var pkg = 1; try { if (LOOP.start && LOOP.start.pkg != null) pkg = LOOP.start.pkg; } catch (e) {}
     var msg = { type: 'BOHEMIA_CITY_ENCOUNTER', label: G.name || 'HIS MACHINE', faction: null, draft: true, packageId: pkg, roster: band.map(function () { return { arch: 'human' }; }),
@@ -1403,7 +1404,7 @@
   }
   function riggersFight(k, r) {
     var G = r.riggers, band = (G.band || ['brigand_raider', 'brigand_thug']).slice(), at = here();
-    var party = { band: band, count: band.length, rolled: true, faction: 'brigands', what: G.crew_word || G.name || 'HIS RIGGERS', days: 1, difficulty: 1 };
+    var party = { band: band, count: band.length, rolled: true, faction: 'brigands', told: 'people', what: G.crew_word || G.name || 'HIS RIGGERS', days: 1, difficulty: 1 };   /* rule 554 */
     try { party.word = partyWord(band.length); } catch (e) {}
     var pkg = 1; try { if (LOOP.start && LOOP.start.pkg != null) pkg = LOOP.start.pkg; } catch (e) {}
     var msg = { type: 'BOHEMIA_CITY_ENCOUNTER', label: G.name || 'HIS RIGGERS', faction: null, draft: true, packageId: pkg, roster: band.map(function () { return { arch: 'human' }; }),

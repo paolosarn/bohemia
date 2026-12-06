@@ -142,7 +142,7 @@
       "where": ["rough", "any"], "when": "day", "weight": 2,
       "says": "There's coyotes on you, big fucking ones, the lab kind. They've been following you since the wash. Give me three batteries and I'll show you where they sleep. You kill them, and the skins sell.",
       "opts": [
-        { "t": "Pay him and hunt them.", "need": { "bats": 3 }, "fx": { "bats": -3, "fight": { "foe": "beasts", "n": 3, "label": "the lab coyotes", "win": { "bats": 15, "food": 2, "say": "Skins for fifteen batteries at the post, and meat for two nights." }, "lose": { "food": -2, "say": "Shit, they got into the wagon on the way out." } } } },
+        { "t": "Pay him and hunt them.", "need": { "bats": 3 }, "fx": { "bats": -3, "fight": { "foe": "coyotes", "n": 3, "label": "the lab coyotes", "win": { "bats": 15, "food": 2, "say": "Skins for fifteen batteries at the post, and meat for two nights." }, "lose": { "food": -2, "say": "Shit, they got into the wagon on the way out." } } } },
         { "t": "Shoo him off.", "fx": { "say": "Okay. They're still following you, though." } }
       ], "draft": true
     },
@@ -218,7 +218,7 @@
       "where": ["rough", "any"], "when": "any", "weight": 2,
       "says": "It's a lab cat. An American lion, they said, grown from a bone in Tule Springs. It took my arm and my partner. It sleeps in the wash. Kill it and the reward is yours. I just want to see that fucking thing dead.",
       "opts": [
-        { "t": "Go after the lion.", "fx": { "fight": { "foe": "beasts", "n": 1, "label": "the lab lion", "win": { "bats": 30, "say": "Thirty batteries. That's my whole savings. Thank you. Thank you." }, "lose": { "food": -1, "say": "It's still out there, and now it knows you." } } } },
+        { "t": "Go after the lion.", "fx": { "fight": { "foe": "prides", "n": 1, "label": "the lab lion", "win": { "bats": 30, "say": "Thirty batteries. That's my whole savings. Thank you. Thank you." }, "lose": { "food": -1, "say": "It's still out there, and now it knows you." } } } },
         { "t": "Not our fight.", "fx": { "say": "It will be. Sooner or later it's everybody's fight." } }
       ], "draft": true
     },
@@ -353,7 +353,7 @@
       "says": "Count the stones, friend. There's one for every car that tried the pass after the dollar went. Fifty-one. The ones that made it don't get a stone. Leave a battery on the pile and you make it down. Everybody who left one made it down. I counted them too.",
       "opts": [
         {"t": "Leave a battery on the pile.", "need": {"bats": 1}, "fx": {"bats": -1, "say": "Good. Keep left at the burned bus. Right goes to the drop."}},
-        {"t": "Take the batteries off the pile.", "fx": {"bats": 6, "chance": {"p": 0.5, "yes": {"say": "Nothing happens. The wind comes up the pass and the stone man doesn't look at you again."}, "no": {"fight": {"foe": "beasts", "n": 2, "label": "the coyotes that live under the pass", "win": {"say": "Two coyotes, thin as wire, come off the rocks. When it's over, the stone man adds two stones."}, "lose": {"bats": -6, "say": "You drop the batteries running. The pile gets them back."}}}}}},
+        {"t": "Take the batteries off the pile.", "fx": {"bats": 6, "chance": {"p": 0.5, "yes": {"say": "Nothing happens. The wind comes up the pass and the stone man doesn't look at you again."}, "no": {"fight": {"foe": "coyotes", "n": 2, "label": "the coyotes that live under the pass", "win": {"say": "Two coyotes, thin as wire, come off the rocks. When it's over, the stone man adds two stones."}, "lose": {"bats": -6, "say": "You drop the batteries running. The pile gets them back."}}}}}},
         {"t": "Walk past him.", "fx": {"say": "Fifty-one. I'll leave room for one more."}}
       ], "draft": true
     },

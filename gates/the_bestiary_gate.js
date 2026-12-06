@@ -19,7 +19,8 @@
    7. THE ROSTER: every new kind has its name, its brain, its act weights and a look pool; the mechanic heads his party, never two;
    8. SIZED TO THE CREW (rule 133): a new crew of three, six and twelve beats each family at its sized count at least 60 in 100
       (AUTO both sides, 20 seeds a cell);
-   9. THE ROAD SETS THE ENEMY: his first fight stays brigands; from the second a brigand party can be any of the three, by the act.
+   9. THE ROAD SETS THE ENEMY: his first fight stays brigands; from the second a brigand party can be any people by the act; never a
+      machine or an animal (rule 554, BESTIARY ELEVEN 12/6: the road told machines deals the machines).
    Run: node gates/the_bestiary_gate.js */
 'use strict';
 const path = require('path');
@@ -144,9 +145,14 @@ const turn = (S, u) => { S.order = [u.id]; S.idx = 0; u.ap = u.apTurn; u.fat = 0
   const first = F.S.roadFaction === null && F.S.units.filter(u => u.side === 'them').every(u => /brigand/.test(u.kind));
   ctx.setSeed(3); F.setup({ kind: 'ruin', deploy: false, formation: null, flat: true, met: 5, party: { count: 4, days: 5, difficulty: 0, faction: 'ghosts' } });
   const kept = F.S.roadFaction === null;
-  leg(first && kept && t.every(n => n.machines && n.kids && n.heavies) && (t[0].kids > t[2].kids) && (t[2].machines > t[0].machines) && (t[2].heavies > t[0].heavies),
-    '*** THE ROAD SETS THE ENEMY ***: his first fight stays brigands; from the second a brigand party is any of the three by the act (kids early, machines and heavies late); a party with its own faction keeps it',
-    'first fight ' + (first ? 'brigands' : 'ROLLED') + '; ghosts ' + (kept ? 'kept' : 'ROLLED') + '; ' + t.map((n, i) => 'act ' + (i + 1) + ' ' + JSON.stringify(n)).join(' '));
+  /* BESTIARY ELEVEN 12/6 (rule 554, what you are told is what you fight): a brigand party is a crew of PEOPLE, so the road picks which
+     people by the act (kids early, heavies late) and never a machine or an animal; the machines come on a road told machines, the
+     Old Order's more as the acts go on */
+  const tm = [1, 2, 3].map(act => { const n = {}; for (let s = 1; s <= 120; s++) { ctx.setSeed(s); F.setup({ kind: 'ruin', deploy: false, formation: null, flat: true, act, met: 2, party: { count: 5, days: 5, difficulty: 0, faction: 'brigands', told: 'machines' } }); const f = F.S.roadFaction || 'machines'; n[f] = (n[f] || 0) + 1; } return n; });
+  const people = t.every(n => Object.keys(n).every(f => F.toldKind(f) === 'people'));
+  leg(first && kept && people && t.every(n => n.kids && n.heavies && !n.machines) && (t[0].kids > t[2].kids) && (t[2].heavies > t[0].heavies) && tm.every(n => n.machines && Object.keys(n).every(f => F.toldKind(f) === 'machines')) && ((tm[2].old_order || 0) > (tm[0].old_order || 0)),
+    '*** THE ROAD SETS THE ENEMY ***: his first fight stays brigands; from the second a brigand party is any people by the act (kids early, heavies late), never a machine or an animal (rule 554); a road told machines is the machines, the Old Order more late; a party with its own faction keeps it',
+    'first fight ' + (first ? 'brigands' : 'ROLLED') + '; ghosts ' + (kept ? 'kept' : 'ROLLED') + '; ' + t.map((n, i) => 'act ' + (i + 1) + ' ' + JSON.stringify(n)).join(' ') + '; told machines ' + tm.map((n, i) => 'act ' + (i + 1) + ' ' + JSON.stringify(n)).join(' '));
 }
 /* 10: THE ROSTER FILE (MODS' line: every content kind in a data file a modder can edit) */
 { let fresh = false; try { execSync('python3 ' + JSON.stringify(path.join(ROOT, 'tools/bohemia_combat_the_roster.py')) + ' --check', { stdio: 'pipe' }); fresh = true; } catch (_e) {}

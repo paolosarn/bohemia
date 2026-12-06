@@ -2002,6 +2002,14 @@ const FIGHT = (function () {
       let r = rng() * pool.reduce(function (t, k) { return t + mix[k]; }, 0);
       out.push(pool.filter(function (k) { r -= mix[k]; return r < 0; })[0] || pool[0]);
     }
+    /* BESTIARY ELEVEN (rule 554): a band of a kind that is not people is never only the men who walk with it: MEASURED, 3 told machines in
+       6,264 deals stood the mechanic and his wired battery men with no robot; the last man drawn (never the head) gives way to the
+       faction's own most common kind. No die moves */
+    const fk = toldKind(p.faction || 'brigands');
+    if (fk !== 'people' && out.length && !out.some(function (k) { return memberKind(k) === fk; })) {
+      const own = ids.filter(function (k) { return mix[k] > 0 && memberKind(k) === fk; }).sort(function (a, b) { return mix[b] - mix[a]; })[0];
+      if (own) out[out.length - 1 > 0 || !head ? out.length - 1 : 0] = own;
+    }
     return growUp(out, Object.assign({}, p, { over: overN }), phase);
   }
   /* THE ENEMY GROWS WITH HIS COMPANY, the enemy math's own step (BESTIARY 4 11/27, VAMILY rules 491(a), 493(a); Paolo 11/27: 'I have five combat people
@@ -2975,15 +2983,64 @@ const FIGHT = (function () {
     order.forEach(function (t) { if (!used[t.y * S.w + t.x]) put(t, g.rows[Math.floor(rng() * g.rows.length)]); });
     return B;
   }
-  /* THE ROAD SETS THE ENEMY (rule 75; COMBAT [bestiary], ours.road_factions): the map hands every roaming party as brigands; from
-     his second fight (opts.met, the screen's count) a party handed so is one of the valley's factions, drawn by the act. The
-     hand-over itself is never changed (the kept fight's key reads it) */
+  /* WHAT YOU ARE TOLD IS WHAT YOU FIGHT (BESTIARY ELEVEN 12/6, VAMILY rule 554; Paolo 12/6: 'it'll let you think that you're talking to a
+     human or you're about to fight a human, and then you fight animals. Like, what the fuck is going on?'; records/BOHEMIA_BESTIARY_ELEVEN_
+     WHAT_YOU_ARE_TOLD_IS_WHAT_YOU_FIGHT_12_6_26.md). Every door says who: party.told, one of the kinds (people, beasts, machines, dead) or
+     one faction exactly; this deal stays inside it. The ground, the act, the hour and the unmet beasts pick WHICH of the told kind, never
+     another kind; an exact told is dealt as itself; the graveyard's dead come only when the door told the dead. The kinds are data
+     (bohemia_enemies.json told). A party handed with no told (an old save) is read as its faction's kind ('brigands', a crew of people,
+     never 'anything': every door file means people by it) and marked missing, so the gate sees the door. MEASURED BEFORE: a party
+     handed as 'brigands' dealt animals 1,495 times in 3,132 (every district, three acts, day and night); a people card on a cemetery
+     dealt the dead 40 of 40. BESTIARY SEVEN's card guard (people) and BESTIARY EIGHT's takers' guard (who) were two doors' copies of this; both fold here. */
+  function toldData() { return (DB.newEnemies && DB.newEnemies.told) || null; }
+  /* the kind of a told word or a faction: a kind word is itself; a faction the bestiary marks beast is beasts; the told block names the
+     machines and the dead; every other faction is people */
+  function toldKind(f) {
+    const TD = toldData(); if (!f) return null;
+    if (TD && TD.kinds && TD.kinds[f]) return f;
+    if (beastFaction(f)) return 'beasts';
+    return (TD && TD.factions && TD.factions[f]) || 'people';
+  }
+  function kindFirst(k) { const TD = toldData(); return (TD && TD.kinds && TD.kinds[k] && TD.kinds[k].first) || R('ours.road_factions').from; }
+  /* what the door told: { told, kind, exact (a faction, or null for a kind the ground picks inside), missing } */
+  function toldOf(p) {
+    if (!p || typeof p !== 'object' || Array.isArray(p)) return { told: null, kind: null, exact: null, missing: true };
+    const TD = toldData();
+    if (p.told) { const t = String(p.told), k = toldKind(t); return { told: t, kind: k, exact: TD && TD.kinds && TD.kinds[t] ? null : t, missing: false }; }
+    const f = p.faction || R('ours.road_factions').from, k = toldKind(f);
+    return { told: null, kind: k, exact: f === kindFirst(k) ? null : f, missing: true };
+  }
+  /* what one member of a band is: a beast, a machine, one of the dead (the dead's own kinds), or a person */
+  let DEAD_KINDS = null;
+  function memberKind(id) {
+    if (R('ours.beast_looks')[id]) return 'beasts';
+    if (machineKind(id)) return 'machines';
+    if (!DEAD_KINDS) { DEAD_KINDS = new Set(); const M = R('ours.enemy_tiers').mix; Object.keys(M).forEach(function (f) { if (toldKind(f) === 'dead') Object.keys(M[f]).forEach(function (ph) { Object.keys(M[f][ph]).forEach(function (k) { DEAD_KINDS.add(k); }); }); }); }
+    return DEAD_KINDS.has(id) ? 'dead' : 'people';
+  }
+  /* a band fits its told when every member is the told kind or rides with it (the dogs men keep; the men who walk with the machines) and
+     at least one member is the told kind itself */
+  function bandFits(kind, band) {
+    if (!kind || !Array.isArray(band) || !band.length) return false;
+    const TD = toldData() || {}, kept = TD.kept_by_people || [], walks = (TD.walks_with || {})[kind] || [];
+    let own = 0;
+    for (let i = 0; i < band.length; i++) { const m = memberKind(band[i]); if (m === kind) own++; else if (!(kind === 'people' && kept.indexOf(band[i]) >= 0) && walks.indexOf(m) < 0) return false; }
+    return own > 0;
+  }
+  /* THE ROAD SETS WHICH OF THEM (rule 75; COMBAT [bestiary], ours.road_factions): a party told a kind meets that kind's first on his first
+     fights (the lesson fight), then one of the valley's factions of THAT KIND, drawn by the act, the ground and the hour. The hand-over
+     itself is never changed (the kept fight's key reads it) */
   function roadOpts(opts) {
     const p = opts.party, rf = R('ours.road_factions');
-    if (!p || Array.isArray(p) || !p.count || (p.faction || rf.from) !== rf.from || (opts.met || 0) < rf.after_fights) return opts;
+    if (!p || Array.isArray(p) || !p.count) return opts;
     if (Array.isArray(p.band) && p.band.length) return opts;   /* WORLD (rule 208(e)): the road's faction was rolled with the band; never twice */
-    if (p.who) return opts;   /* BESTIARY 8 (ask row 864): a band that is somebody (the crew that took his men, party.who) is met as itself */
-    const w = Object.assign({}, rf.by_act[Math.max(1, Math.min(rf.by_act.length, S.act)) - 1]), ks = Object.keys(w);
+    const T = toldOf(p), first = kindFirst(T.kind), as = function (f) { if (f === p.faction) return opts; S.roadFaction = f; return Object.assign({}, opts, { party: Object.assign({}, p, { faction: f }) }); };
+    if (T.exact) return as(T.exact);   /* one faction exactly: the crew that took his men (BESTIARY 8), a hunt's animal, a place's own people */
+    if (p.faction && p.faction !== first && toldKind(p.faction) === T.kind) return opts;   /* already one of the told kind: never rolled twice */
+    if ((opts.met || 0) < rf.after_fights) return as(first);
+    const w = {}, row = rf.by_act[Math.max(1, Math.min(rf.by_act.length, S.act)) - 1];
+    Object.keys(row).forEach(function (f) { if (toldKind(f) === T.kind) w[f] = row[f]; });
+    const ks = Object.keys(w);
     /* WHERE AND WHEN (FACTIONS 11/3, bohemia_enemies.json road): the faction that holds the ground he walks walks there district_mult
        times as often; the block watch goes home at night and the water people come out */
     const RD = DB.newEnemies && DB.newEnemies.road, dr = (opts.roadDistrict || opts.district) && DB.boardKinds.districts.filter(function (r) { return r.district === (opts.roadDistrict || opts.district); })[0];
@@ -2994,21 +3051,19 @@ const FIGHT = (function () {
     if (RD && S.night) Object.keys(RD.night).forEach(function (f) { if (w[f] !== undefined) w[f] *= RD.night[f]; });
     /* THE HEALER IS MET (BESTIARY 5, rule 499(i), Paolo 11/30: 'Battle Brothers has unholds that regenerate a lot of health every turn...
        We don't even have any enemies like that'): a beast he has never fought walks his road road.until_met's times as often until he
-       fights one (opts.metKinds: the factions this game has fought, kept by the page's start; a caller that keeps none rolls as before) */
+       fights one (opts.metKinds: the factions this game has fought, kept by the page's start; a caller that keeps none rolls as before);
+       rule 554: only on a road that was told beasts */
     const UM = RD && RD.until_met && RD.until_met.value;
     if (UM && Array.isArray(opts.metKinds) && (opts.met || 0) >= UM.from_met) Object.keys(UM.mult).forEach(function (f) { if (w[f] !== undefined && opts.metKinds.indexOf(f) < 0) w[f] *= UM.mult[f]; });
-    /* BESTIARY 7 (THE GIANTS ARE ONE, above partyFor): a card whose people are people (p.people, the road card's own arch: the shakedown's
-       desperate man, the toll crew, the bounty squad) never turns into animals; a beast that never stands more than packMax together is not
-       rolled for a party that wants more of it (a lone bear is not the fight the math asked for: it is met as itself, the board's rare hunt
-       or a small crew's road) */
+    /* BESTIARY 7 (THE GIANTS ARE ONE, above partyFor): a beast that never stands more than packMax together is not rolled for a party that
+       wants more of it (a lone bear is not the fight the math asked for: it is met as itself, the board's rare hunt or a small crew's road) */
     ks.forEach(function (f) {
       if (!beastFaction(f)) return;
-      if (p.people && p.people !== 'beast') { w[f] = 0; return; }
       const pm = packMax(f); if (pm && Math.round(thinOf(Object.assign({}, p, { faction: f }), f).of) > pm) w[f] = 0;
     });
     const tot = ks.reduce(function (t, k) { return t + w[k]; }, 0);
+    if (!(tot > 0)) return as(first);   /* the ground holds none of the told kind (the dead walk no road): its first */
     let r = rng() * tot;
-    if (!(tot > 0)) return opts;
     const f = ks.filter(function (k) { r -= w[k]; return r < 0; })[0] || ks.filter(function (k) { return w[k] > 0; })[0];
     S.roadFaction = f;
     return Object.assign({}, opts, { party: Object.assign({}, p, { faction: f }) });
@@ -3408,7 +3463,14 @@ const FIGHT = (function () {
     S.staffIn = staffUnits.map(function (u) { return u.id; });
     /* __EACH_ORIGIN_ITS_OWN__: the standard (the promise keepers' old one, Battle Brothers' Battle Standard) is carried by his main man */
     if (S.way && S.way.standard) { const sb = crewUnits.filter(function (u) { return u.main; })[0] || crewUnits[0]; if (sb) sb.standard = S.way.standard; }
-    const band = isGraveyard(opts) && !opts.band && !Array.isArray(opts.party) && !(opts.party && Array.isArray(opts.party.band) && opts.party.band.length) ? graveyardBand(opts, crewUnits.length) : bandOf(roadOpts(opts), crewUnits.length);   /* WORLD (rule 208(e)): a rolled band holds in the graveyard too */
+    /* rule 554: the graveyard's dead only for a door that told the dead (or no door at all, a bench); a crew he was told about is that crew,
+       fought among the graves */
+    const toldDead = !opts.party || (!Array.isArray(opts.party) && toldOf(opts.party).kind === 'dead');
+    const grave = isGraveyard(opts) && toldDead && !opts.band && !Array.isArray(opts.party) && !(opts.party && Array.isArray(opts.party.band) && opts.party.band.length);
+    const band = grave ? graveyardBand(opts, crewUnits.length) : bandOf(roadOpts(opts), crewUnits.length);   /* WORLD (rule 208(e)): a rolled band holds in the graveyard too */
+    /* what the door told, what stands, and whether it fits (rule 554; the map's roll and the gate read it) */
+    { const T = toldOf(opts.party), dealt = grave ? R('ours.graveyard').faction : (S.roadFaction || (opts.party && !Array.isArray(opts.party) && opts.party.faction) || null);
+      S.told = { told: T.told, kind: T.kind, exact: T.exact, missing: T.missing, faction: dealt, kinds: band.map(memberKind), fits: T.kind ? bandFits(T.kind, band) && (!T.exact || !dealt || dealt === T.exact || Array.isArray(opts.party.band)) : null }; }
     const champAt = champRoll(band, opts);   /* rule 493(c): off the band itself, before a man of it is made */
     LOOKS_TAKEN = new Set(crewUnits.concat(staffUnits).map(function (u) { return u.look; }));   /* NO TWO PEOPLE ALIKE: his men's faces are taken too (__THE_STAFF_FIGHT_TOO__: and his camp's) */
     const bandUnits = band.map(enemyUnit);
@@ -7682,6 +7744,7 @@ const FIGHT = (function () {
     deployMove: deployMove, startFight: startFight, inZone: inZone, /* __THE_DOG_ON_HIS_BELT__ */ fighter: fighter, dogsOut: dogsOut, dogRow: dogRow, dogMoment: dogMoment, menFirst: menFirst, /* __THE_GOOD_TILE__ */ goodTiles: goodTiles, comeAt: comeAt, retreatGuard: retreatGuard, /* __THE_STAFF_PUSH_A_CART__ */ cartFront: cartFront, cartDef: cartDef, staffArms: staffArms, cartTurn: cartTurn, /* __THE_STAFF_FIGHT_TOO__ */ staffZone: staffZone, campPull: campPull, campReason: campReason, guardsCamp: guardsCamp, staffOut: staffOut, staffTile: function (u) { const G = staffGround(u), mine = friends(u).filter(function (g) { return !g.staff && g.morale !== 'Fleeing'; }); return G ? staffTile(u, u.x, u.y, G, mine, foes(u).filter(function (f) { return f.morale !== 'Fleeing' && !f.decoy; }), staffLineX(mine)) : null; },
     setPull: function (n) { FIGHT_OPTS_PULL = n === null || n === undefined ? null : +n; }, shown: shown, freeze: freeze, thaw: thaw, pieceDef: pieceDef, pieceSrc: pieceSrc, isGraveyard: isGraveyard,
     saveFormation: saveFormation, readFormation: readFormation, forgetFormation: forgetFormation, formationNow: formationNow, FORMATION_KEY: FORMATION_KEY,
+    toldOf: toldOf, toldKind: toldKind, memberKind: memberKind, bandFits: bandFits,   /* BESTIARY ELEVEN (rule 554): what the door told, for the map's roll and the gate */
     _t: { /* STAFF 4 (rule 502(d)): the camp's fear of guns, for its gate */ isRanged: isRanged, /* PERKS 5: THE PART BRINGS ITS PERK, for its gate */ IMP: IMP, kneeCarries: kneeCarries, staggers: staggers, armSlow: armSlow, holdsOn: holdsOn, flashMark: flashMark, flashSeen: flashSeen, deafTo: deafTo, heartHeld: heartHeld, heartsSettle: heartsSettle, shout: shout, sideSees: sideSees, swapCost: swapCost, spendRound: spendRound, rallyable: rallyable, skillTargets: skillTargets, burstOn: burstOn, champNamed: champNamed /* ARMORY 5: a champion's named piece of his own gun, for THE GUNS GROW UP */, staffShotsAt: staffShotsAt, staffGunOf: staffGunOf, cartThreat: cartThreat, dir8Of: dir8Of, reachUp: reachUp, /* STAFF 5: the cart turned to the gun */ neverIdle: neverIdle, reach: reach, nearFoe: nearFoe, actedNow: actedNow, expected: expected, nerve: check /* __EACH_ORIGIN_ITS_OWN__: the morale check, for the origins' gate */, keepsRoof: keepsRoof, holdsRoof: holdsRoof, roofSeen: roofSeen, tightFight: tightFight, bestTurn: bestTurn, inRange: inRange, wornWeight: wornWeight, weightClass: weightClass, walkCap: walkCap, walkLeft: walkLeft, dangerOn: dangerOn, threatReach: threatReach, longChase: longChase, endSpend: endSpend, sparkDanger: sparkDanger, fearsSpark: fearsSpark, sparkHurt: sparkHurt, burnTick: burnTick, byWall: byWall, unitAt: unitAt, hook: hook, hookTarget: hookTarget, hasHook: hasHook, attackAfter: attackAfter, vantage: vantage, chaseRun: chaseRun, worthChase: worthChase, blowWorth: blowWorth, nameFocus: nameFocus, focusOf: focusOf, killOdds: killOdds, deathWorth: deathWorth, threatOf: threatOf, blowsOn: blowsOn, joinFrom: joinFrom, bothHands: bothHands, beginTurn: beginTurn, turnOver: turnOver, moraleCheck: check, rangeMin: rangeMin, rangeLo: rangeLo, pistolShot: pistolShot, dealKit: dealKit, rollShift: rollShift, fall: fall, deathChance: deathChance, cropToParty: cropToParty, ledBy: ledBy, softness: softness, partyFor: partyFor, tierPhase: tierPhase, tierMix: tierMix, bandOf: bandOf, bandFor: bandFor, zoneCols: zoneCols, rowsOf: rowsOf, litAt: litAt, darkAt: darkAt, sees: sees, sightBlock: sightBlock, vision: vision, passable: passable, bestTarget: bestTarget, lineOf: lineOf, huntField: huntField, climb: climb, level: level, arche: arche, PK: PK, rangeOf: rangeOf, onSkill: onSkill, whipLanded: whipLanded, lasts: lasts, nimbleShare: nimbleShare, wornRaw: wornRaw, xpShare: xpShare, readCut: readCut, arcsOver: arcsOver, steadyBy: steadyBy, slips: slips, movable: movable, pushes: pushes, daze: daze, dazedMult: dazedMult, bellRings: bellRings, pickLimb: pickLimb, finish: finish, gapShare: gapShare, pullFree: pullFree, digsDeep: digsDeep, winded: winded, spendBreath: spendBreath, attention: attention, bloodUp: bloodUp, breakGuard: breakGuard, sledgeBreaks: sledgeBreaks, lightRag: lightRag, hookDoor: hookDoor, fireAt: fireAt, injure: injure, fatMax: fatMax, coverDef: coverDef,   /* PERKS 4 */ shieldDef: shieldDef, braced: braced, hitTheDeck: hitTheDeck, flatCut: flatCut, getUp: getUp, keepOut: keepOut, doorCover: doorCover, cutBack: cutBack, riposte: riposte, shakeOff: shakeOff, shoutHears: shoutHears, bleedTick: bleedTick, walkedThisTurn: walkedThisTurn, hides: hides, pushTile: pushTile, experience: experience, hitDamage: hitDamage, stepCost: stepCost, curIni: curIni, gearFat: gearFat, skillAP: skillAP, skillFat: skillFat, apply: apply,
       makeUnit: makeUnit, pickPerks: pickPerks, perksByName: perksByName, perkRow: perkRow, squeezes: squeezes, bleedTick: bleedTick }
   };

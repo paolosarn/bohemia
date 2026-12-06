@@ -108,5 +108,29 @@ Doors whose words do not say who plainly enough now that the board follows the d
 label), 'out on the block' (street crews), the raid's 'The raid on X' (who raids), the pit's 'The pit' (men or animals), 'interior'.
 The road card's casino security bot now deals a machine; its card's words should say so.
 
+## s8 BUILT AND MEASURED (BUILD 12/6zz)
+
+- THE DEAL (gates/what_you_are_told_is_what_you_fight_gate.js T1, the live rules headless): every told kind over every district, three
+  acts, day and night, fights 0, 1 and 6: 6,264 deals, 0 misfits; 34 factions told exactly, 0 misfits; a party told nothing that the map
+  calls 'brigands', 522 deals, all people; the cemetery: a crew told people stood among the graves as people, told the dead, the dead.
+  Planted (the kinds forgotten, the old one-table road): 134 misfits in 261, red.
+- ONE HOLE FOUND BY THE GATE, CLOSED IN THE BAND MAKER: 3 'machines' deals in 6,264 stood the mechanic and his wired battery men with no
+  robot (partyFor's draw). A band of a kind that is not people now holds at least one of its own kind: the last man drawn (never the head)
+  gives way to the faction's most common kind of it; no die moves.
+- EVERY DOOR PLAYED ON THE REAL DEMO (T3): the road card 48/48 (40 people, 8 the casino's bot as a machine), the hunters 18/18, the chase
+  13/13, the board's job 8/8 (a rescue exactly the Watch), the pit 2/2 (men and beasts), 23 bosses 23/23 (THE FILTER his machines, THE
+  DOGS a man and his hounds), every job on six towns' boards as its card reads it: 2,095 fights, 0 the wrong kind; the shell's door
+  handed every told whole; 0 doors said nothing.
+- THE OLD GUARDS FOLDED: party.people (BESTIARY 7, three setters, one reader) and party.who (BESTIARY 8) are gone from the doors, the roll,
+  the shell and the fight; THE GIANTS ARE ONE A3/A4 and THE HEALER IS MET H2 re-aimed to the told (the healer is now measured on roads
+  told beasts: 32.2 in 100 while unmet, 9.5 once met; a road told people deals it 0 times).
+- THE THREE ROAD EVENTS THAT NAMED THEIR ANIMAL in words but said only 'beasts' in data (they dealt dire wolves and hyenas): 'the lab
+  coyotes' coyotes, 'the lab lion' (an American lion, Tule Springs) prides, 'the coyotes that live under the pass' coyotes.
+- THE FRAME (VOTE bestiary11-what-you-are-told-12-6): the fight page at phone size handed exactly the board job's party (five, told
+  people, day 20, the open desert, his sixth fight, seed 4): main dealt a short-faced bear (his own man: 'This is where it sleeps, boss,
+  and we walked in'); now three keepers. tools/bohemia_bestiary_eleven_the_told_frames.js <tag> [seed].
+- NOT FIRED ON THE GLASS (held by T2's source check and T1's deal): the road events' and the places' fights (their foes all told words,
+  T2d), the raid at his gate and taking a seat (told people), the three street crews (told people).
+
 [bb A Battle Brothers party shows its kind before you meet it, and the engage screen names everyone on the board; a twist is told before the fight]
 [analog horror: the tape's caption says MEN, and the tape shows men]
