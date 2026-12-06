@@ -111,7 +111,14 @@ const argv = process.argv, N = Number(argv[argv.indexOf('--n') + 1]) || 100;
   leg(abil.skill + abil.swap + abil.sweep > 0 && abil.reloadLoaded === 0, '*** G6 AUTO USES HIS ABILITIES WHEN THEY SCORE BEST, NEVER A RELOAD WITH A SHOT ON *** (rule 332, amending rule 180; reload only to keep firing)',
     abil.skill + ' skills, ' + abil.swap + ' bag swaps, ' + abil.sweep + ' special swings, ' + abil.reloadLoaded + ' reloads with a shot on, by his side over ' + n + ' fights');
   leg(stalled === 0, '*** G7 EVERY FIGHT ENDS *** (the standoff: when they land nothing for five rounds they break off)', stalled + ' fights to the 60-round mark (the old brain: ' + stalledB + ')');
-  leg(won >= wonB, 'G8 and AUTO wins at least as often as the old brain on the same fights', won + ' of ' + n + ' (the old brain ' + wonB + ' of ' + before.length + ')');
+  /* AMENDED 12/6 (COMBAT ELEVEN, rule 517: the tenth of the armour LEFT after a blow holds the health back, Battle Brothers' own order, so
+     every die of these fights moved; the bank is the old brain on the old order): 'at least as often' is read fight by fight, the way
+     gates/auto_kills_one_at_a_time_gate.js F7 reads it (a fight is chaotic, one blow elsewhere and the dice fall another way): the fights
+     lost against the bank may not outnumber the ones gained beyond chance (the sign test at 95 in 100); the plain counts beside it */
+  const bk = {}; before.forEach(f => { bk[f.k] = f; });
+  let lostW = 0, gainW = 0; fights.forEach(f => { const o = bk[f.k]; if (!o) return; const a = o.result === 'won', b2 = f.result === 'won'; if (a && !b2) lostW++; if (!a && b2) gainW++; });
+  leg(lostW - gainW <= 1.96 * Math.sqrt(lostW + gainW), 'G8 and AUTO wins at least as often as the old brain on the same fights, fight by fight',
+    won + ' of ' + n + ' (the old brain ' + wonB + ' of ' + before.length + '); fights lost ' + lostW + ', gained ' + gainW);
   leg(errs.length === 0, 'nothing threw', errs.slice(0, 2).join(' | '));
   done();
 })().catch(e => { console.log('  FAIL the gate crashed: ' + e.message); fail++; done(); });

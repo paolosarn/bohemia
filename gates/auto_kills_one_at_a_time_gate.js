@@ -107,8 +107,9 @@ async function play(B, W) {
     /* THE NAMED MAN IS KEPT (516(f)): the kept man changes only when he fell, ran, or no man of ours could reach him */
     if (S.keep !== keepWas) {
       const o = keepWas ? F.byId(keepWas) : null;
-      const n = S.keep ? F.byId(S.keep) : null;   /* 516(b): a leader, a champion or a boss in reach takes the name from a plain man */
-      if (o && F.onField(o) && o.morale !== 'Fleeing' && kmBefore !== 'Fleeing' && !(n && leader(n) && !leader(o)) && keptReach) {
+      const n = S.keep ? F.byId(S.keep) : null;   /* 516(b): a leader, a champion or a boss in reach takes the name from a plain man; so does the key man (182) */
+      const first = t => leader(t) || keyMan(t);
+      if (o && F.onField(o) && o.morale !== 'Fleeing' && kmBefore !== 'Fleeing' && !(n && first(n) && !first(o)) && keptReach) {
         out.keepDrops++; if (out.keepList.length < 4) out.keepList.push(W.k + ':' + keepWas + '->' + S.keep + '@r' + S.round); }
       keepWas = S.keep;
     }

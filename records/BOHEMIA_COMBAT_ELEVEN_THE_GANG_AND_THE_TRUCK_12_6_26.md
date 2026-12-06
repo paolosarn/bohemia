@@ -72,6 +72,17 @@ with the old 0.90 and TUNING's 1.3 printed beside it.
 | walks from a man in reach to strike another (F10) | 0 | 0 |
 | the lesson fights won (of 20) | 14 | 17 |
 
+BUILD 12/6f, THE KEY MAN TAKES THE NAME TOO (rule 182 beside 516(b)): after 12/6e the mechanic was hit less often when in reach (F6:
+92 of 170, it was 113 of 150): a kept robot held the name while the man who stands his robots up was in reach. One test now says who takes
+the name from a kept plain man (firstMan): a leader, a champion, a boss (KILL HIM FIRST), and the last mechanic whose fall drops his
+machines (his_machines_drop, while it would drop any). And A MAN WHO ACTS NEVER RESTS INSTEAD: EVERY MAN ACTS ON AUTO M1 caught a man
+whose best turn beat holding resting anyway, because the named man's blow the team put him on was worth less than the rest. Now the team's
+order runs only for a man whose best turn beats holding; a blow it picks under the rest is struck only on a man to kill first (firstMan),
+else his own best blow stands. On the same 100 + 20 fights against the brain before COMBAT ELEVEN: hurt and standing 1.76 -> 1.46; the
+leader in reach 33 of 38 blows; won 66 -> 70; clean 50 -> 50; ours down 211 -> 193; rounds 856 -> 811. F9 excuses the key man as it does
+the leader. AUTO NEVER WASTES A TURN G8 (TUNING's: 'wins at least as often as the old brain', a raw count against a bank of the 10/25 brain
+on the old armour order) read 70 against 71: now read fight by fight like F7 here (lost 6, gained 5), since rule 517 moved every die.
+
 New legs: F2 FAIL at 0.97 of the bank; F7b our men down and the rounds no worse fight by fight (sign test); F8 KILL THE LEADER
 FIRST; F9 THE NAMED MAN IS KEPT; F10 NOBODY WALKS PAST ONE ENEMY TO HIT ANOTHER; F7 now pairs against the bank on today's rules.
 

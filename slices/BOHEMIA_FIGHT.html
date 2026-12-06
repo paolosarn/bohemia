@@ -6378,7 +6378,7 @@ const FIGHT = (function () {
     let best = null, next = null, kept = null, first = null;
     if (!keptStands(side, S.keep)) S.keep = null;
     S.units.filter(function (t) { return t.side !== side && onField(t) && sideSees(side, t); }).forEach(function (t) {
-      const blows = [], by = [], lead1 = lessonsOf(t).indexOf('kill_him_first') >= 0;
+      const blows = [], by = [], lead1 = firstMan(t);
       stillToAct(side, t).forEach(function (q) {
         const m = q.m;
         if (!fields[m.id]) fields[m.id] = zocOn(m, m.x, m.y).length ? { best: {} } : reach(m);
@@ -6395,14 +6395,14 @@ const FIGHT = (function () {
       const o = blowsWorth(t, blows);
       const c = { id: t.id, round: S.round, idx: S.idx, by: by, kill: o.kill, score: o.score };
       if (t.id === S.keep) kept = c;
-      if (lessonsOf(t).indexOf('kill_him_first') >= 0 && (!first || c.score > first.score)) first = c;
+      if (firstMan(t) && (!first || c.score > first.score)) first = c;
       if (!best || c.score > best.score) { next = best; best = c; } else if (!next || c.score > next.score) next = c;
     });
     /* THE NAMED MAN IS KEPT (rule 516(f)): the kept man, when a man still to act this round can reach him, is the round's man
        whatever the others score; the best of the rest is the next */
     /* KILL HIM FIRST (rule 516(b)): a leader, a champion or a boss the team can reach takes the name from a kept man who is not one
        ('kill him before he has a chance to do lots of damage over time'); else the kept man keeps it */
-    const lead = first && (!kept || lessonsOf(byId(kept.id)).indexOf('kill_him_first') < 0) ? first : null;
+    const lead = first && (!kept || !firstMan(byId(kept.id))) ? first : null;
     if (lead) { if (lead !== best) next = best; best = lead; S.keep = lead.id; }
     else if (kept && kept !== best) { next = best; best = kept; }
     if (best && !S.keep) S.keep = best.id;
@@ -6423,6 +6423,9 @@ const FIGHT = (function () {
     if (stale) S.focus = nameFocus(u.side);
     return S.focus.id !== null ? byId(S.focus.id) : null;
   }
+  /* a man to kill first, whoever the crew keeps (rule 516(b), and rule 182's key man): a leader, a champion or a boss (KILL HIM FIRST),
+     and the last mechanic whose fall drops his machines (his_machines_drop, while it would drop any) */
+  function firstMan(t) { return !!t && (lessonsOf(t).indexOf('kill_him_first') >= 0 || (lessonsOf(t).indexOf('his_machines_drop') >= 0 && LESSON.his_machines_drop(t) > 0)); }
   /* the kept man still stands and some man of ours on the field could reach him on a whole turn; a man out of sight for a moment
      stays kept (he is named again once seen: nameFocus names only men his side sees) */
   function keptStands(side, k) {
@@ -7301,7 +7304,10 @@ const FIGHT = (function () {
     }
     fit.sort(function (a, b) { return b.value - a.value || b.deal - a.deal; });   /* a tie goes to what hurts them now */
     /* rules 201(b) and 516(a): THE TEAM GANGS UP (gangPick) */
-    const best = gangPick(u, fit, restV, B, holdV) || fit[0];
+    /* only a man who acts this turn (his best beats holding) has his blow put where the team's is; a man the coin rests rests as before */
+    u.gang = null;
+    const gp = fit[0] && fit[0].value >= restV ? gangPick(u, fit, restV, B, holdV) : null;
+    const best = gp && (gp.value >= restV || gp.t === byId(S.keep) && firstMan(gp.t)) ? gp : (u.gang = null, fit[0]);
     /* the pick and its reason, as ourTarget keeps it (rule 201(c): a blow off the named man says why) */
     if (u.side === 'you' && best.t && (best.kind === 'strike' || best.kind === 'sweep') && best.E === here) {
       const fid = S.focus ? S.focus.id : null;
@@ -7313,7 +7319,9 @@ const FIGHT = (function () {
     const nowBest = fit.filter(function (o) { return o.kind !== 'climb'; })[0] || null;
     u.btSay = best.kind === 'climb' ? 'climbs: next turn ' + r0(best.next) + ' from the roof x' + D + ' = ' + r0(D * best.next) + ', less ' + r0(-best.value + D * best.next) + ' taken up there, beats ' + (nowBest ? nowBest.kind + ' ' + r0(nowBest.value) + ' now' : 'nothing now') + ' and holding ' + r0(restV)
       : best.kind + ': ' + r0(best.deal) + ' now + next turn ' + r0(best.next || 0) + ' x' + D + ' (' + r0(best.value) + ') beats holding ' + r0(restV);
-    if (best.value < restV) {   /* holding beats every option: the rest for a bigger next turn, or every walk costs more than it deals */
+    /* the team's pick (gangPick, only for a man who acts this turn) is a blow on the named man that beats standing idle there (201(b)): it
+       is struck, never traded for a rest (measured 12/6: a man who would have struck rested instead, his man in reach: EVERY MAN ACTS M1) */
+    if (best.value < restV && best !== u.gang) {   /* holding beats every option: the rest for a bigger next turn, or every walk costs more than it deals */
       u.btSay = (rests ? 'rests' : 'holds') + ': next turn ' + r0(restNext) + ' x' + D + ' (' + r0(restV) + ') beats ' + best.kind + ' ' + r0(best.deal) + ' now (' + r0(best.value) + ')';
       if (u.side !== 'you' && !(hits && restNext > (best.next || 0))) return null;   /* theirs: only the rest for the bigger swing; else their own walk */
       /* rule 435: a man of his who has done nothing this turn never holds here for a hold's sake (measured: holding on a house beat
