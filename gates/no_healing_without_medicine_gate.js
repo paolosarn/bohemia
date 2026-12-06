@@ -18,10 +18,17 @@
      P2 THE BAG RUNS DRY: two doses in the bag: the camp heals what two doses buy and then THE CLOCK STOPS (no more hours, no food eaten
         for nothing), and one of his men says it at the top of the camp with his face ('Bag's empty...'); the blood stays where it was
      P3 ON THE ROAD, AT ZERO: the bag empty, four hours on the map's own clock: no man got a hit point or a day back
+     B1 THE LEDGER BOOKS WHAT THE CAMP USED: the doses P1's camp took are booked as used (engine/bohemia_burn.js), dose for dose
+   THE TOP BAR (rule 564(c)), the map's bar as drawn, a three-day history in the ledger:
+     B2 every supply's days are what it has over its last three days' use a day (worked out here from the ledger's raw rows)
+     B3 under 3 days the count and its days go red and pulse (the glow's animation running)
+     B4 at zero it says what stops: MEDS 'NOBODY HEALS'
+     B5 the batteries' days are the bill's own nights
+     B6 every day line inside the bar's pane, none on another, none under the phone (rule 542)
      R  nothing threw
-   PLANTED (--plant; each must turn its own leg red): the dose made free (hp_per_dose huge: N1, P1 the bag does not fall), and the camp
-   running on with nothing (window.__CAMP_HEALS_FREE: P2).
-   node gates/no_healing_without_medicine_gate.js [--plant] [--no-page]   (about 2 minutes; --no-page: the module legs only) */
+   PLANTED (--plant; each must turn its own leg red): the dose made free (hp_per_dose huge: N1, P1 the bag does not fall), the camp
+   running on with nothing (window.__CAMP_HEALS_FREE: P2), a ledger that books nothing (B1).
+   node gates/no_healing_without_medicine_gate.js [--plant] [--no-page]   (about 3 minutes; --no-page: the module legs only) */
 'use strict';
 const path = require('path');
 const fs = require('fs');
@@ -149,12 +156,17 @@ async function campLeg(d, meds) {
       if (PLANT) await fr.evaluate(() => { BohemiaCondition.RATE.hp_per_dose = 1e9; });
 
       /* P1: a camp with a full bag */
+      await fr.evaluate(() => { BohemiaBurn.forget(); BohemiaBurn.clock(T.day, T.min); });
+      if (PLANT) await fr.evaluate(() => { BohemiaBurn.used = function () { return null; }; });   /* PLANTED: a ledger that books nothing */
       const c1 = await campLeg(d, 40);
       await waitFor(() => fr.evaluate(() => window.CAMP && CAMP.on && CAMP.hours >= 3), 45000, 300);
       const a1 = await fr.evaluate(READ);
       const healed1 = c1.before.lost - a1.lost, days1 = c1.before.days - a1.days, gone1 = c1.before.meds - a1.meds, dosed1 = a1.dosed - c1.before.dosed, want1 = healed1 / HPD + days1 * WDD;
       ok('P1 CAMP WITH MEDICINE (' + c1.how + '): ' + a1.hours + ' camp hours healed ' + Math.round(healed1) + ' hit points and ' + days1.toFixed(2) + ' wound days; the bag ' + c1.before.meds + ' -> ' + a1.meds + ' (' + gone1 + ' doses, the module says ' + dosed1 + ', the table ' + want1.toFixed(2) + ')',
         a1.camp && a1.hours >= 3 && healed1 > 0 && gone1 > 0 && gone1 === dosed1 && Math.abs(gone1 - want1) <= 1, JSON.stringify({ before: c1.before, after: a1 }));
+      const led1 = await fr.evaluate(() => { const s = BohemiaBurn.get(); return { meds: (s.ev.meds || []).reduce((a, e) => a + e[1], 0), now: s.now, t0: s.t0 }; });
+      ok('B1 THE LEDGER BOOKS WHAT THE CAMP USED: ' + led1.meds + ' doses booked as used, the bag gave ' + gone1,
+        gone1 > 0 && led1.meds === gone1, JSON.stringify(led1));
       await fr.evaluate(CLEAN); await sleep(800);
 
       /* P2: two doses, then the bag runs dry: the clock stops and a man says it */
@@ -174,12 +186,37 @@ async function campLeg(d, meds) {
       const b3 = await fr.evaluate(READ); await fr.evaluate(() => advance(240)); const a3 = await fr.evaluate(READ);
       ok('P3 ON THE ROAD, AT ZERO: four hours on the map\'s clock (' + (a3.clock - b3.clock) + ' min): ' + (b3.lost - a3.lost) + ' hit points and ' + (b3.days - a3.days) + ' wound days back, the bag ' + a3.meds,
         a3.clock - b3.clock === 240 && b3.lost === a3.lost && b3.days === a3.days && a3.meds === 0, JSON.stringify({ b3, a3 }));
+      /* THE TOP BAR (rule 564(c)): a three-day history in the ledger, the counts set, the bar read as drawn */
+      const BAR = async (meds) => { await fr.evaluate((m) => { const B = BohemiaBurn; B.forget(); B.clock(T.day, T.min); const s = B.get(), now = s.now; s.t0 = now - 72;
+          s.ev = { meds: [[now - 60, 5], [now - 30, 4], [now - 5, 3]], tape: [[now - 20, 6]], food: [[now - 50, 3], [now - 26, 3], [now - 2, 3]] }; localStorage.setItem(B.KEY, JSON.stringify(s));
+          const W = JSON.parse(localStorage.getItem('bohemia.supplies.v1') || '{}'); W.meds = m; W.tape = 30; W.food = 12; localStorage.setItem('bohemia.supplies.v1', JSON.stringify(W));
+          try { window.__barPaintRead(); } catch (e) {} }, meds); await sleep(1400);
+        return fr.evaluate(() => { const R = document.querySelector('#bmtb [data-tb=g]'), pane = R && R.getBoundingClientRect(), s = BohemiaBurn.get(), out = {};
+          const TD = (() => { try { return window.top.document; } catch (e) { return document; } })(), ph = TD.querySelector('#bohphone.on'), pr = ph ? ph.getBoundingClientRect() : null;
+          const fb = (() => { try { return window.frameElement ? window.frameElement.getBoundingClientRect() : { x: 0, y: 0 }; } catch (e) { return { x: 0, y: 0 }; } })();
+          [...document.querySelectorAll('#bmtb [data-tb=g] .s.six')].forEach(e => { const k = e.dataset.f, dl = e.querySelector('i.dl'), b = e.querySelector('b'), r = dl ? dl.getBoundingClientRect() : null;
+            out[k] = { n: b ? b.textContent.trim() : null, dl: dl ? dl.textContent.trim() : null, low: !!(dl && dl.classList.contains('low')), warn: e.classList.contains('warn'), pulse: dl ? getComputedStyle(dl).animationName : null,
+              box: r ? { l: r.left, r: r.right, t: r.top, b: r.bottom } : null, inPane: !!(r && pane && r.top >= pane.top - 0.5 && r.bottom <= pane.bottom + 0.5 && r.left >= pane.left - 0.5 && r.right <= pane.right + 0.5),
+              underPhone: !!(r && pr && !(r.right + fb.x <= pr.left || r.left + fb.x >= pr.right || r.bottom + fb.y <= pr.top || r.top + fb.y >= pr.bottom)) }; });
+          const sum = k => (s.ev[k] || []).filter(e => e[0] > s.now - 72 && e[0] <= s.now).reduce((a, e) => a + e[1], 0);
+          return { k: out, burn: { meds: sum('meds') / 3, tape: sum('tape') / 3, food: sum('food') / 3 }, bill: window.__BILL ? window.__BILL.daysLeft : null }; }); };
+      const b5 = await BAR(5), b0 = await BAR(0), b40 = await BAR(40);
+      const want = (have, per) => Math.floor(have / per + 1e-9);
+      ok('B2 THE BAR\'S DAYS ARE HIS LAST THREE DAYS: meds ' + b40.k.meds.dl + ' (' + want(40, b40.burn.meds) + ' at ' + b40.burn.meds + ' a day), tape ' + b40.k.tape.dl + ' (' + want(30, b40.burn.tape) + '), food ' + b40.k.food.dl + ' (' + want(12, b40.burn.food) + ')',
+        b40.k.meds.dl === want(40, b40.burn.meds) + ' DAYS' && b40.k.tape.dl === want(30, b40.burn.tape) + ' DAYS' && b40.k.food.dl === want(12, b40.burn.food) + ' DAYS' && !b40.k.meds.warn, JSON.stringify(b40.k));
+      ok('B3 UNDER 3 DAYS IT GOES RED AND PULSES: 5 doses at ' + b5.burn.meds + ' a day = ' + b5.k.meds.dl + ', red ' + b5.k.meds.low + ', pulsing ' + b5.k.meds.pulse,
+        b5.k.meds.dl === want(5, b5.burn.meds) + (want(5, b5.burn.meds) === 1 ? ' DAY' : ' DAYS') && want(5, b5.burn.meds) < 3 && b5.k.meds.low && b5.k.meds.warn && b5.k.meds.pulse === 'bmLowPulse', JSON.stringify(b5.k.meds));
+      ok('B4 AT ZERO IT SAYS WHAT STOPS: the meds read "' + b0.k.meds.dl + '", red and pulsing', b0.k.meds.n === '0' && b0.k.meds.dl === 'NOBODY HEALS' && b0.k.meds.low && b0.k.meds.pulse === 'bmLowPulse', JSON.stringify(b0.k.meds));
+      ok('B5 THE BATTERIES\' DAYS ARE THE BILL\'S NIGHTS: ' + (b40.k.batteries && b40.k.batteries.dl) + ' against the bill\'s ' + b40.bill, !!b40.k.batteries && b40.bill != null && b40.k.batteries.dl === b40.bill + (b40.bill === 1 ? ' DAY' : ' DAYS'), JSON.stringify(b40.k.batteries));
+      const all = [b0, b5, b40].map(b => Object.keys(b.k).map(k => Object.assign({ k }, b.k[k])).filter(x => x.box)), lap = [];
+      all.forEach(L => L.forEach((a, i) => L.slice(i + 1).forEach(c => { if (!(a.box.r <= c.box.l || c.box.r <= a.box.l || a.box.b <= c.box.t || c.box.b <= a.box.t)) lap.push(a.k + '/' + c.k); })));
+      ok('B6 IN THE PANE, OVER NOTHING: every day line inside the bar\'s own pane, none on another, none under the phone (rule 542)', all.every(L => L.every(x => x.inPane && !x.underPhone)) && !lap.length, JSON.stringify({ lap, out: all.map(L => L.filter(x => !x.inPane || x.underPhone).map(x => x.k)) }));
       ok('R nothing of the camp, the condition or the bag threw', errs.length === 0, errs.join(' | '));
     } finally { await d.close(); }
   }
   console.log('\n' + pass + ' passed, ' + fail + ' failed');
   if (PLANT) {
-    const want = NOPAGE ? ['N1'] : ['N1', 'P1', 'P2'];
+    const want = NOPAGE ? ['N1'] : ['N1', 'P1', 'P2', 'B1'];
     const red = want.filter(k => legs[k] === false);
     console.log('PLANTED: ' + red.length + ' of ' + want.length + ' legs went red (' + red.join(', ') + ')');
     process.exit(red.length === want.length ? 0 : 1);

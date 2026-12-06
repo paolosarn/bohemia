@@ -60,7 +60,12 @@ const CHECK = () => {
      drawn on the bar once each, in its clock at the pane's end ([data-f=clock]), and never on the phone */
   const ck = root.querySelector('[data-tb=g] [data-f=clock]'), ckDay = ck ? ((ck.querySelector('.ct i') || {}).textContent || '').trim() : '', ckHr = ck ? ((ck.querySelector('.ct b') || {}).textContent || '').trim() : '';
   out.push(['the word DAY is drawn on the bar once, in its clock (rule 487: the time at the top)', (drawnTxt.match(/\bDAY\b/g) || []).length === 1 && /^DAY \d+$/.test(ckDay), drawnTxt]);
-  out.push(['DAYS is never on the bar', !/\bDAYS?\b.*\bDAYS?\b/.test(text) && !/DAYS/.test(text), text]);
+  /* RE-AIMED 12/6 BY CAMP EIGHT (VAMILY rule 564(c), Paolo 12/6: 'every supply on the map's top bar... shows how long it lasts at
+     the last 3 days' burn'; newer than 151(a)'s hold for this bar): DAYS is said only under a supply, once each (its .dl), never
+     anywhere else on the bar and never '0 DAYS' (at zero it says what stops); the rest of the 10/22 line stands */
+  const dls = [...root.querySelectorAll('[data-tb=g] .s.six > i.dl')], dlOwners = dls.map(e => e.parentElement.dataset.f);
+  const offDl = (() => { const c = root.cloneNode(true); c.querySelectorAll('i.dl').forEach(e => e.remove()); return c.textContent.replace(/\s+/g, ' '); })();
+  out.push(['DAYS is said only under a supply, once each, never \'0 DAYS\' (rule 564(c))', !/DAYS/.test(offDl) && new Set(dlOwners).size === dlOwners.length && !dls.some(e => /^0 DAYS?$/.test(e.textContent.trim())), dls.map(e => e.parentElement.dataset.f + ':' + e.textContent).join(' ') + ' | ' + offDl.slice(0, 120)]);
   out.push(['the hour is drawn on the bar once, in its clock (rule 487)', (drawnTxt.match(/\d{1,2}:\d{2}/g) || []).length === 1 && /^\d{2}:\d{2}$/.test(ckHr), drawnTxt]);
   const n = s => { const e = root.querySelector('[data-f=' + s + '] b'); return e ? e.textContent.replace(/\/.*/, '').trim() : null; };
   let f = null; try { f = BohemiaMaterials.topBarFacts(); } catch (_e) {}

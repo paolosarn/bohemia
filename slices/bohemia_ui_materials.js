@@ -1023,6 +1023,12 @@
     + '#bmtb .s.six.up:not(.bats) b,#bmtb .s.six.down:not(.bats) b{padding:2px 5px;margin:-2px -5px;color:#120c06;background:#e8bb62;box-shadow:inset 0 1px 0 #ffe2a0,inset 0 -2px 0 #8a5a1c,0 1px 0 #000}'
     + '#bmtb .s.six.down:not(.bats) b{background:#d98a6e;box-shadow:inset 0 1px 0 #f6c2a8,inset 0 -2px 0 #6e2a12,0 1px 0 #000}'
     + '@media (max-width:359px){#bmtb .s.days i{display:none}}'
+    /* CAMP EIGHT (rule 564(c)): each supply's days, small under its count, inside the pane's own height (the pane does not grow); red and
+       a slow pulse, a red glow that comes and goes (two beats of 120, the words never dim) under the red line and at zero; still for a phone that asks for no motion */
+    + '#bmtb .s.six{position:relative} #bmtb .s.six i.dl{position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:1px;font-style:normal;font-size:7.5px;line-height:1;letter-spacing:.3px;color:#ddd2b8;white-space:nowrap;pointer-events:none}'
+    + '#bmtb .s.six i.dl.low{color:#ff8a6a} #bmtb .s.six.warn i.dl,#bmtb .s.six.warn b.low{animation:bmLowPulse 1s ease-in-out infinite}'
+    + '#bmtb .g.held .s.six i.dl{visibility:hidden}'
+    + '@keyframes bmLowPulse{0%,100%{filter:none}50%{filter:drop-shadow(0 0 3px #ff2a10) drop-shadow(0 0 1px #ff6a40)}} @media (prefers-reduced-motion:reduce){#bmtb .s.six.warn i.dl,#bmtb .s.six.warn b.low{animation:none}}'
     /* a phone under 360 points keeps every fact and drops only the cap's '/12' */
     + '@media (max-width:359px){#bmtb .t.crew em{display:none} #bmtb .g{gap:7px}}'
     /* on its side, and on any screen 700 wide (a tablet, a computer): one row, the reads between the day and the crew */
@@ -1128,16 +1134,31 @@
        never as a dash and never as an invented number; today the game counts the batteries. Held (hovered), the batteries show
        the nights the bill still has, and food and water the days they last (Battle Brothers shows food as days). Low is red. */
     var g = '', cnt = TEN.count ? ' counting' : '';
+    /* ==== CAMP EIGHT 12/6, VAMILY rule 564(c) (Paolo 12/6: 'you need to do a better job at that top UI when I'm in the map screen... it
+       has to alert you, or it's in the red, maybe you'll know how your last 3 days have been, and you'll do some math'; AMENDS rule
+       151(a)'s days-on-hold for this bar: the days are on the front now; records/BOHEMIA_CAMP_EIGHT_NO_HEALING_WITHOUT_MEDICINE_12_6_26.md
+       s4). Under every supply, small, the DAYS it lasts at his own last three days' use (engine/bohemia_burn.js, the one ledger: the
+       bill's food and batteries, the camp's doses and tape, the fight's rounds); the batteries' days are the bill's own nights. Under
+       records/target/bb/burn.json warn_days (3) the count and its days go red and pulse, a slow beat; at zero it says what stops
+       ('NOBODY HEALS'). A supply nothing used shows no days. While the pane is held the old hold says its nights instead. ==== */
+    var BR = window.BohemiaBurn || null;
+    try { if (BR && f.day != null && f.min != null) BR.clock(f.day, f.min); } catch (_e) {}
+    var burnOf = function (k, n, o) { if (!BR || typeof n !== 'number') return null; try { return BR.read(k, n, o || {}); } catch (_e) { return null; } };
+    var dayTag = function (r) { if (!r || (!r.zero && r.days == null)) return '';
+      var w = r.zero ? r.stops : (r.days > 99 ? '99+ DAYS' : r.days + (r.days === 1 ? ' DAY' : ' DAYS'));
+      return '<i class="dl' + (r.low || r.zero ? ' low' : '') + '" data-days="' + (r.zero ? 0 : r.days) + '">' + hudEsc(w) + '</i>'; };
     SIX.forEach(function (k) {
       if (k === 'batteries') {
-        g += '<span class="s six bats' + cnt + '" data-f="batteries"><img alt="BATTERIES" src="' + packIcon('batteries') + '"><b' + (f.red && !cnt ? ' class="low"' : '') + '>' + (typeof f.batteries === 'number' ? f.batteries : '–') + '</b></span>';
+        var rb = typeof f.batteries === 'number' ? burnOf('batteries', f.batteries, typeof f.days === 'number' ? { days: f.days } : {}) : null;
+        g += '<span class="s six bats' + cnt + (rb && (rb.low || rb.zero) ? ' warn' : '') + '" data-f="batteries"><img alt="BATTERIES" src="' + packIcon('batteries') + '"><b' + (f.red && !cnt ? ' class="low"' : '') + '>' + (typeof f.batteries === 'number' ? f.batteries : '–') + '</b>' + dayTag(rb) + '</span>';
         if (f.days != null) g += '<span class="s days hold' + (f.red ? ' red' : '') + '" data-f="nights"><img alt="NIGHTS" src="' + supplyIcon('nights') + '"><b' + (f.red ? ' class="low"' : '') + '>' + f.days + '</b><i>' + (f.days === 1 ? 'NIGHT LEFT' : 'NIGHTS LEFT') + '</i></span>';
         return;
       }
       var n = f.supplies[k]; if (typeof n !== 'number') return;
-      var per = (k === 'food' || k === 'water') ? Math.max(1, f.eat || f.perDay || 1) : 0, last = per ? Math.floor(n / per) : null, low = per ? last < 3 : n <= 0;
-      g += '<span class="s six' + supMove(k, n) + '" data-f="' + k + '"><img alt="' + k.toUpperCase() + '" src="' + packIcon(k) + '"><b' + (low ? ' class="low"' : '') + '>' + n + '</b>'
-        + (per ? '<i class="hold">' + last + (last === 1 ? ' NIGHT' : ' NIGHTS') + '</i>' : '') + '</span>';   /* RUN TWO __THE_WAGON__: the wagon is eaten at nightfall, so its hold counts NIGHTS like the batteries' (his NO to the bar saying DAYS twice, THE DAYS ONCE) */
+      var per = (k === 'food' || k === 'water') ? Math.max(1, f.eat || f.perDay || 1) : 0, last = per ? Math.floor(n / per) : null;
+      var rk = burnOf(k, n, per ? { expect: per } : {}), low = rk ? (rk.low || rk.zero) : (per ? last < 3 : n <= 0);
+      g += '<span class="s six' + supMove(k, n) + (rk && (rk.low || rk.zero) ? ' warn' : '') + '" data-f="' + k + '"><img alt="' + k.toUpperCase() + '" src="' + packIcon(k) + '"><b' + (low ? ' class="low"' : '') + '>' + n + '</b>'
+        + (per ? '<i class="hold">' + last + (last === 1 ? ' NIGHT' : ' NIGHTS') + '</i>' : '') + dayTag(rk) + '</span>';   /* RUN TWO __THE_WAGON__: the wagon is eaten at nightfall, so its hold counts NIGHTS like the batteries' (his NO to the bar saying DAYS twice, THE DAYS ONCE) */
     });
     /* JOBS 11/21 __CLOUT_ON_THE_BAR__ (rule 466(c), Paolo on every-fight-won-counts: 'Where tf do you see your clout????'): the company's
        name, one number, on the bar he reads (Battle Brothers keeps renown with the company on the world map's top); the game's own count

@@ -504,7 +504,7 @@ button.opt.on{ border-color:var(--acc); color:var(--acc); }
 }
 </script>
 <script id="demo-flag-early">window.__BOHEMIA_DEMO_BUILD = true;</script>
-<script id="demo-cast-early">window.__DEMO_CAST={state:"none",key:"0aa599befdb8175c",raw:null,wait:[],at:0,end:function(){}};</script>
+<script id="demo-cast-early">window.__DEMO_CAST={state:"none",key:"2720b4e7b5ae57c2",raw:null,wait:[],at:0,end:function(){}};</script>
 <style id="demo-cut">
 /* THE DEMO HAS NO TAB BAR. #app is a flex column of #tabs then
    #stage{flex:1}, so hiding the bar hands the game the whole screen.
@@ -1612,7 +1612,7 @@ var BOH_FRONT_LOGO_B64 = "iVBORw0KGgoAAAANSUhEUgAAAZAAAACCCAIAAADntAm/AADrU0lEQV
        silent with every source check still green. The gate caught it.) -->
   <div id="standalonenote" style="display:none;position:absolute;left:14px;right:14px;bottom:34px;
        font:11px ui-monospace,monospace;color:#8d7c5e;letter-spacing:1px;line-height:1.5;text-align:center"></div>
-  <div id="buildstamp" style="position:absolute;bottom:10px;left:0;right:0;text-align:center;font:10px ui-monospace,monospace;color:#6a5a3e;letter-spacing:2px">DEMO - BUILD 12/6zzzf - WHERE A CLICK GOES IN</div>
+  <div id="buildstamp" style="position:absolute;bottom:10px;left:0;right:0;text-align:center;font:10px ui-monospace,monospace;color:#6a5a3e;letter-spacing:2px">DEMO - BUILD 12/6zzzg - THE BAR WARNS HIM</div>
   <!-- THIS TAG CLOSES THE FRONT SPLASH. IT IS ON ITS OWN LINE ON PURPOSE.
        Twice on 8/2 a lane updating the build stamp above ate it, which nested
        the whole app inside the splash - so tapping the splash hid the splash
@@ -13078,6 +13078,10 @@ function nfOverIn(d, src){
         r.lost = { word: gone.word || null, sex: gone.sex || null, spilt: gone.spilt || null, kept: BCl.cartOf && BCl.cartLevel && BCl.cartLevel(r.id) > 0 ? BCl.cartOf(r.id).word : null,
           gone: (gone.cost && gone.cost.gone) || null, rehire: (gone.cost && gone.cost.rehire) || null }; } });   /* STAFF 7 (rule 515(b)): what his loss costs from now on (engine/bohemia_camp.js lossOf) */   /* STAFF 2 (rule 482): the end screen mourns him: his trade, what his cart held, the cart his job kept */
       if(window.__NF_STAFF_LOST.some(function(x){ return x.spilt && x.spilt.n > 0; })){ var wS = document.getElementById('cityFrame'); wS = wS && wS.contentWindow; if(wS && typeof wS.__barPaintRead === 'function') wS.__barPaintRead(); } }catch(_e){}   /* __THE_STAFF_PUSH_A_CART__: the bar reads what the carts spilled */
+  /* CAMP EIGHT (VAMILY rule 564(c)): what the fight fired and the cells it burned go in the one ledger of use (the city's
+     engine/bohemia_burn.js), so the top bar's days are his own last three days */
+  try{ var cfB = document.getElementById('cityFrame'), BB = cfB && cfB.contentWindow && cfB.contentWindow.BohemiaBurn;
+    if(BB){ if(d && d.ammo && d.ammo.used > 0) BB.used('rounds', d.ammo.used | 0); if(d && (d.cellsBurned | 0) > 0) BB.used('batteries', d.cellsBurned | 0); } }catch(_e){}
   /* ARMORY 2 (rule 320): THE LIVE WIRE burns a cell a lash; the fight counts them (cellsBurned) and they leave the purse here, once,
      never more than it holds */
   try{ var cfW = document.getElementById('cityFrame'), wW = cfW && cfW.contentWindow, nW = d ? (d.cellsBurned | 0) : 0;
@@ -14658,7 +14662,7 @@ window.__DOOR_WIRED = 1;   /* __ONE_SCREEN_HOLDS_ALL_THE_LOADING__ */
     /* JOBS 11/20 (rule 461, __A_NEW_COMPANY_IS_A_STRANGER__): nor the towns' opinion of the old company (bohemia.relations.v1: its prices and
        its board), the clients it pushed away (bohemia.haggle.v1), its finished jobs still on their way to their towns
        (bohemia.job.settled.v1) or the day its name last faded (bohemia.clout.fade.v1) */
-    ['bohemia.company.v1', 'bohemia.company.line.v1', 'bohemia.hired.v1', 'bohemia.climb.v1', 'bohemia.formation.v1', 'bohemia.walked.v1', 'bohemia.fight.after.v1', 'bohemia.taken.v1', 'bohemia.fog.v1', 'bohemia.renown.v1', 'bohemia.relations.v1', 'bohemia.haggle.v1', 'bohemia.job.settled.v1', 'bohemia.clout.fade.v1', 'bohemia.camp.v1', 'bohemia.origin.roll.v1', 'bohemia.supplies.v1', 'bohemia.rounds.v1', 'bohemia.condition.v1', 'bohemia.wear.v1', 'bohemia.company.name.v1', 'bohemia.relations.why.v1', 'bohemia.soldto.v1', 'bohemia.stall.need.v1', 'bohemia.fight.start.v1', 'bohemia.roadevents.v1', 'bohemia.arena.v1', 'bohemia.origin.home.v1', 'bohemia.fight.met_kinds.v1', 'bohemia.town.clock.v1', 'bohemia.questlines.v1', 'bohemia.implants.v1', 'bohemia.clinic.parts.v1'].forEach(function(k){ try{ localStorage.removeItem(k); }catch(_e){} });   /* QUEST LINES ONE 12/6: the old game's quest lines (Wendell, the stew row) */   /* JOBS 3 __THE_ROUND_OF_THE_TOWNS__: the old company's takes do not empty the new one's boards */   /* __EACH_ORIGIN_ITS_OWN__: the old game's home town */   /* RUN TWO __WHAT_YOU_SELL_SITS_ON_THEIR_SHELF__, __SELL_AT_THE_STALL__: what he sold and what a town has bought into its need are the old game's */   /* RUN TWO: the company's clout and its camp are the old company's too; and the man the origin rolled (a new game, a new man, rule 184(a)) */
+    ['bohemia.company.v1', 'bohemia.company.line.v1', 'bohemia.hired.v1', 'bohemia.climb.v1', 'bohemia.formation.v1', 'bohemia.walked.v1', 'bohemia.fight.after.v1', 'bohemia.taken.v1', 'bohemia.fog.v1', 'bohemia.renown.v1', 'bohemia.relations.v1', 'bohemia.haggle.v1', 'bohemia.job.settled.v1', 'bohemia.clout.fade.v1', 'bohemia.camp.v1', 'bohemia.origin.roll.v1', 'bohemia.supplies.v1', 'bohemia.rounds.v1', 'bohemia.condition.v1', 'bohemia.burn.v1', 'bohemia.wear.v1', 'bohemia.company.name.v1', 'bohemia.relations.why.v1', 'bohemia.soldto.v1', 'bohemia.stall.need.v1', 'bohemia.fight.start.v1', 'bohemia.roadevents.v1', 'bohemia.arena.v1', 'bohemia.origin.home.v1', 'bohemia.fight.met_kinds.v1', 'bohemia.town.clock.v1', 'bohemia.questlines.v1', 'bohemia.implants.v1', 'bohemia.clinic.parts.v1'].forEach(function(k){ try{ localStorage.removeItem(k); }catch(_e){} });   /* QUEST LINES ONE 12/6: the old game's quest lines (Wendell, the stew row) */   /* JOBS 3 __THE_ROUND_OF_THE_TOWNS__: the old company's takes do not empty the new one's boards */   /* __EACH_ORIGIN_ITS_OWN__: the old game's home town */   /* RUN TWO __WHAT_YOU_SELL_SITS_ON_THEIR_SHELF__, __SELL_AT_THE_STALL__: what he sold and what a town has bought into its need are the old game's */   /* RUN TWO: the company's clout and its camp are the old company's too; and the man the origin rolled (a new game, a new man, rule 184(a)) */
   }
   function note(txt){
     try{ var a = JSON.parse(localStorage.getItem(KEY_NOTES) || '[]') || []; a.push({ text: txt, ctx: { where: 'the start screen', build: stamp() }, at: new Date().toISOString() });
