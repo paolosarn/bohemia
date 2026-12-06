@@ -1,0 +1,48 @@
+# CAMP SEVEN: ONE DOG (BUILD 12/6zi), 12/6/26
+
+VAMILY rule 519, the dog's camp side (the coordinator: 'UI NINE made the buy say who got the dog and the belt slot show it (BUILD
+12/6j). Make sure the dog at the fire and on the belt are one dog'); rules 499(f)(h), 495, 512.
+
+## 1. How Battle Brothers does it
+
+A hound rides in a brother's accessory slot, one a man (bb_all/1033_Hounds); a killed hound is gone; a hound on a brother who dies is
+let loose on his body. Ours (CAMP SIX): a dog that lived with its man dead comes home to the stash.
+
+## 2. Measured before (main 1e7622a59, the demo upright, the stranger's game)
+
+- The Cartel's watch, two taps: 'The Guard Dog is on your belt.'; the crew screen opened on YOU with BELT (DOG) GUARD DOG (UI NINE).
+  The save carried guard_dog on YOU's belt. MAKE CAMP (after DONE): the fire drew one Guard Dog, owner YOU. So the bought dog and the
+  fire's dog already agreed on the man and the kind.
+- What was not one dog: (1) the fire drew only the FIRST belt's dog: a second man's dog was on his belt and nowhere at the fire;
+  (2) it lay on the side of the fire farthest from every man, nobody's; (3) a dog that came home to the stash when its man fell (CAMP
+  SIX) vanished from the camp, though it was his.
+- (A probe trap, not a game bug: the crew screen the buy opens stays over the town until DONE, and a camp made under it never plays
+  its set-up. He taps DONE; the gate does too.)
+
+## 3. What is built
+
+- slices/bohemia_camp_look.js campDogs: the fire reads the records the belt and the stash are: every man's belt (one dog a man,
+  hounds.json one_a_man) is one dog, and every dog in the stash is one dog (at most 4 drawn). dogSpot: a belt's dog lies BESIDE ITS
+  MAN, a step to his side (over half a man's height, never under his feet), facing the fire, the spot farthest from every other man,
+  piece and dog; a stash dog lies on the open side of the fire by nobody. A dog killed in a fight is off the belt (BohemiaDogBelt.fell)
+  and so off the fire. dogNow() hands every row and every drawn dog (rows, all).
+- engine/bohemia_dog_belt.js home(): the dog that comes home to the stash keeps his name ('was'), for the fire and for CAMP SIX's NEXT
+  (2), the line on the end screen.
+
+## 4. Measured after
+
+- gates/the_one_dog_gate.js --plant (new, in the suite) 7/0: O1 the buy at the Cartel onto YOU's belt, DONE, MAKE CAMP: one dog, the
+  same id, beside YOU (83 px from his place, a man 134), off every man's feet, facing the fire; O2 a second dog on DESI's belt: two
+  dogs, each nearer its own man; O3 DESI's dog killed (the fight's own door): one dog, YOU's; O4 DESI fell with his dog alive: it is in
+  the stash with was DESI and lies by the fire by nobody; R nothing threw; the plant (__CAMP_NO_DOG) red.
+- THE DOG BY THE FIRE 11/0 (D1 RE-AIMED: 'within two men's heights of the fire' became 'beside its man, within one man's height of his
+  place'); THE DOG BREAKS LOOSE 8/0; THE DOG FOR SALE 12/0; DEMO BUILD.
+- Rule 512: bohemia_camp_look.js +3 KB, bohemia_dog_belt.js +0.1 KB; no picture added to the game.
+
+## 5. Routed
+
+- UI / UI NINE: a tap on a dog at the fire could say whose it is (the camp's tap boxes); not built.
+- WORDS (CAMP SIX NEXT (2)): the line for the dog that came home now has the man's name on the item ('was').
+
+[bb] Battle Brothers: one hound a brother, in the accessory slot; between fights it is that brother's.
+[analog horror] the night camera finds a dog lying by an empty bedroll; it does not get up when the others do.

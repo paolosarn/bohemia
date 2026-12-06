@@ -10246,6 +10246,12 @@ GATES = [
      "camp (the hand-over names whose piece), behind his front column; in road fights the caravan stands behind his line; the demo, a "
      "fight won with the cook and the blacksmith along, MAKE CAMP: each starts the camp where he stood in the fight, never off the road "
      "(--plant: C3 and C5 red). about 3 min", True),
+    ('ONE DOG', ['node', 'gates/the_one_dog_gate.js', '--plant'],
+     "CAMP SEVEN gate, 12/6, VAMILY rule 519 (the dog's camp side: 'the dog at the fire and on the belt are one dog'; UI NINE's buy says "
+     "who got it, BUILD 12/6j). The demo upright: the Cartel's watch sells the Guard Dog onto a man's belt, DONE, MAKE CAMP: the same dog "
+     "(its id) lies by the fire beside that man, off every man's feet, facing the fire; two belts, two dogs, each by its own man; a dog "
+     "killed in a fight is off the belt and off the fire; a dog whose man fell waits in the stash with his name and lies by the fire by "
+     "nobody. PLANTED (--plant): __CAMP_NO_DOG turns the first leg red. about 3 min", True),
     ('THE COOK AT CAMP', ['node', 'gates/the_cook_at_camp_gate.js', '--plant'],
      "CAMP SEVEN gate, 12/6, VAMILY rule 522(e) (AT CAMP the cook butchers it faster; Paolo 12/6: 'maybe getting meat takes an hour or "
      "something... maybe take it to camp'; Battle Brothers' Cook, bb_all/1952: 'makes sure that no provisions go to waste... Makes all "

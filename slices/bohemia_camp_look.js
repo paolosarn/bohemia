@@ -552,9 +552,13 @@
       } });
     });
     /* __THE_DOG_BY_THE_FIRE__: the dog his company carries, once the camp is set up */
-    if (!(K.pitch && K.pitch.on)) try { var dg = campDog(), fp = dg ? K.st.layout.pieces.filter(function (q) { return q.kind === 'fire'; })[0] : null;
-      if (dg && fp) { var dsp = dogSpot(fp, ctx.personH), dgp = glidePos('p:dog', view.ox + dsp.x * s, view.oy + dsp.y * s, now), dsp2 = { x: (dgp[0] - view.ox) / s, y: (dgp[1] - view.oy) / s, mirror: dsp.mirror };
-        list.push({ y: dsp.y, piece: 'dog', draw: function () { try { drawDog(cx, ctx, dg, dsp2, now); } catch (e) { K.dogErr = 'draw: ' + e; } } }); } else K.dogShown = null; } catch (e) { K.dogErr = 'items: ' + e; }
+    /* CAMP SEVEN 12/6 (rule 519, ONE DOG): every dog of his, each by its own man (campDogs, dogSpot) */
+    if (!(K.pitch && K.pitch.on)) try { var dgs = campDogs(), fp = dgs.length ? K.st.layout.pieces.filter(function (q) { return q.kind === 'fire'; })[0] : null, dused = [];
+      if (dgs.length && fp) { K.dogsShown = K.dogsShown && K.dogsShown.length === dgs.length ? K.dogsShown : [];
+        dgs.forEach(function (dg, j) { var dsp = dogSpot(fp, ctx.personH, dg, dused); dused.push([dsp.x, dsp.y]);
+          var dgp = glidePos('p:dog' + (j ? ':' + j : ''), view.ox + dsp.x * s, view.oy + dsp.y * s, now), dsp2 = { x: (dgp[0] - view.ox) / s, y: (dgp[1] - view.oy) / s, mirror: dsp.mirror, by: dsp.by };
+          list.push({ y: dsp.y, piece: 'dog', draw: function () { try { drawDog(cx, ctx, dg, dsp2, now, j); } catch (e) { K.dogErr = 'draw: ' + e; } } }); }); }
+      else { K.dogShown = null; K.dogsShown = []; } } catch (e) { K.dogErr = 'items: ' + e; }
     /* his men: in the pitch they come out of the carrier to their places; after it, each at his act */
     /* CAMP FOUR __CAMP_WAITS_FOR_HIM__ (rule 472(b)): the clock stopped, the men keep moving about (build's drift, one man a step) */
     var WH = K.info && K.info.whole;
@@ -660,19 +664,31 @@
         .then(function (a) { DOG.h = a[0]; DOG.rig = a[1]; DOG.rest = a[2] && a[2].looks ? a[2] : null; DOG.state = a[0] && a[1] && a[1].looks ? 2 : 3; }, function () { DOG.state = 3; }); } catch (e) { DOG.state = 3; } }
     return DOG.state === 2 ? DOG : null;
   }
-  function campDog() {   /* the dog his company carries (read once a second), or null */
-    if (root.__CAMP_NO_DOG) return null;
-    var D = dogData(), now = Date.now(); if (!D) return null;
-    if (now - DOG.at < 1000) return DOG.row; DOG.at = now; DOG.row = null;
+  /* CAMP SEVEN 12/6 (VAMILY rule 519, the dog's camp side: 'the dog at the fire and on the belt are one dog'). MEASURED BEFORE (the demo,
+     a dog bought at the Cartel's watch, the buy naming YOU and the crew screen showing BELT (DOG) on him): the fire drew that dog, but
+     only the FIRST belt dog ever (a second man's dog was on his belt and nowhere at the fire), on the side of the fire farthest from
+     every man (nobody's), and a dog that came home to the stash when its man fell (CAMP SIX) vanished from the camp though it was his.
+     NOW the fire reads the same records the belt and the stash are: every man's belt (one dog a man, hounds.json one_a_man) is one dog
+     lying BESIDE THAT MAN's place, facing the fire; every dog in the stash lies by the fire by no man (one whose man fell keeps his
+     name, 'was'); a dog killed in a fight is off the belt and so off the fire. At most DOGS_DRAWN. */
+  var DOGS_DRAWN = 4;
+  function campDog() { var L = campDogs(); return L[0] || null; }   /* the first, for the readers of one dog */
+  function campDogs() {   /* every dog his company has (read once a second): [] */
+    if (root.__CAMP_NO_DOG) return [];
+    var D = dogData(), now = Date.now(); if (!D) return [];
+    if (now - DOG.at < 1000) return DOG.rows || []; DOG.at = now; DOG.row = null; DOG.rows = [];
     var dogs = (D.h.dogs || []).reduce(function (o, d) { if (d && d.id) o[d.id] = d; return o; }, {}), slot = (D.h.slot && D.h.slot.value) || 'belt';
     var men = []; try { men = JSON.parse(root.localStorage.getItem('bohemia.company.v1') || '[]') || []; } catch (e) { men = []; }
     /* CAMP FIVE 12/4: a dog the town's stall put on a man (engine/bohemia_shop_wear.js, rule 210) is on him here before the crew screen
        has ever opened: the shop's lines over the hand-over, and with no hand-over yet the town's one company list (shopCrew) */
     try { if (!men.length && typeof root.shopCrew === 'function') men = root.shopCrew() || []; else if (root.BohemiaShopWear) root.BohemiaShopWear.apply(men, true); } catch (e) {}
-    for (var i = 0; i < men.length; i++) { var m = men[i]; if (!m || m.dead || !m.gear) continue; var b = m.gear[slot], id = typeof b === 'string' ? b : b && b.id;
-      if (id && dogs[id]) { var key = String((dogs[id].look && dogs[id].look.fight) || '').split('/').pop().replace(/\.webp$/, ''), R = D.rig.looks[key];
-        if (R) { DOG.row = { id: id, name: dogs[id].name, owner: m.name || '', look: key, R: R, rest: (DOG.rest && DOG.rest.looks[key]) || null }; break; } } }
-    return DOG.row;
+    var add = function (id, m, was) { if (DOG.rows.length >= DOGS_DRAWN || !id || !dogs[id]) return; var key = String((dogs[id].look && dogs[id].look.fight) || '').split('/').pop().replace(/\.webp$/, ''), R = D.rig.looks[key];
+      if (R) DOG.rows.push({ id: id, name: dogs[id].name, owner: m ? m.name || '' : '', main: !!(m && m.main), was: was || '', look: key, R: R, rest: (DOG.rest && DOG.rest.looks[key]) || null, n: DOG.rows.length }); };
+    for (var i = 0; i < men.length; i++) { var m = men[i]; if (!m || m.dead || !m.gear) continue; var b = m.gear[slot]; add(typeof b === 'string' ? b : b && b.id, m); }
+    var bag = []; try { bag = JSON.parse(root.localStorage.getItem('bohemia.bag.v1') || '[]') || []; } catch (e) {}
+    if (Array.isArray(bag)) bag.forEach(function (it) { if (it && it.id && (it.kind === 'dog' || dogs[it.id])) add(it.id, null, it.was); });   /* waiting in the stash */
+    DOG.row = DOG.rows[0] || null;
+    return DOG.rows;
   }
   /* __THE_SHEET_SHIPS_ONCE__ (PLUMBER 14 12/4, rule 512): the fight's own sheet is read as its atlas (slices/bohemia_sheets.js, a handle);
      the dog at rest (camp_dog/) is its own picture */
@@ -688,16 +704,30 @@
     var up = (now % 23000) < 3000;
     return up ? { clip: 'lie', col: lie[0] } : { clip: 'rest', col: rest[Math.floor(now / 7000) % rest.length] };
   }
-  function dogSpot(fire, personH) {   /* beside the fire, on the side farthest from his men's places; kept for the layout */
-    var key = K.st.key + '|' + fire.x + ',' + fire.y; if (DOG.spotKey === key && DOG.spot) return DOG.spot;
+  /* his man's place at the camp (the camp's own acts and spots, by name; YOU by the main flag) */
+  function dogManSpot(dg) {
+    if (!dg || !dg.owner || !K.st || !K.st.acts) return null; var n = String(dg.owner).toUpperCase();
+    for (var i = 0; i < K.st.acts.length; i++) { var e = K.st.acts[i]; if ((dg.main && e.main) || (!dg.main && !e.main && String(e.name || '').toUpperCase() === n) || (e.main && n === 'YOU')) { var sp = K.st.spots[e.i]; return sp && sp.x != null ? sp : null; } }
+    return null;
+  }
+  /* where a dog lies: a belt's dog BESIDE ITS MAN (a step to his side, facing the fire; of the spots there, the one farthest from every
+     other man, piece and dog); a dog of nobody's (the stash's) on the side of the fire farthest from his men, as before; kept for the
+     layout */
+  function dogSpot(fire, personH, dg, used) {
+    var own = dogManSpot(dg), key = K.st.key + '|' + fire.x + ',' + fire.y + '|' + (dg ? dg.n + ':' + dg.owner : '') + (own ? '|' + Math.round(own.x) + ',' + Math.round(own.y) : '');
+    DOG.spots = DOG.spots || {}; if (DOG.spots[key]) return DOG.spots[key];
     var u = personH / 100, best = null, SP = K.st.spots || {}, taken = Object.keys(SP).map(function (k) { return SP[k]; }).filter(function (q) { return q && q.x != null; }).map(function (q) { return [q.x, q.y]; });
     K.st.layout.pieces.forEach(function (p) { if (p.kind !== 'fire') taken.push([p.x, p.y]); });
-    [[-72, 14], [72, 14], [0, 46], [-54, 40], [54, 40], [-60, -22], [60, -22]].forEach(function (o) {
-      var x = fire.x + o[0] * u, y = fire.y + o[1] * u, d = taken.reduce(function (m, t) { return Math.min(m, Math.hypot(t[0] - x, (t[1] - y) * 1.6)); }, 1e9);
-      if (!best || d > best.d) best = { x: x, y: y, d: d, mirror: x < fire.x }; });
-    DOG.spot = best; DOG.spotKey = key; return best;
+    (used || []).forEach(function (q) { taken.push(q); });
+    var at = own || fire, O = own ? [[-62, 10], [62, 10], [-58, -24], [58, -24], [0, 62]] :   /* a step from him every way (over half a man's height: never under his feet) */ [[-72, 14], [72, 14], [0, 46], [-54, 40], [54, 40], [-60, -22], [60, -22]];
+    var others = own ? taken.filter(function (t) { return Math.hypot(t[0] - own.x, t[1] - own.y) > 2; }) : taken;
+    O.forEach(function (o) {
+      var x = at.x + o[0] * u, y = at.y + o[1] * u, d = others.reduce(function (m, t) { return Math.min(m, Math.hypot(t[0] - x, (t[1] - y) * 1.6)); }, 1e9);
+      if (!best || d > best.d) best = { x: x, y: y, d: d, mirror: x < fire.x, by: own ? dg.owner : null }; });
+    if (Object.keys(DOG.spots).length > 24) DOG.spots = {};
+    DOG.spots[key] = best; DOG.spot = best; return best;
   }
-  function drawDog(cx, ctx, dg, sp, now) {
+  function drawDog(cx, ctx, dg, sp, now, j) {
     var night = !!(K.st && K.st.night), RS = dg.rest, rim = RS ? dogIm(RS.file, 'camp_dog/') : null, ps = null;
     var R = rim ? RS : dg.R, im = rim || dogIm(R.file); if (!im || !DOG.rig) return;
     var dirs = (rim && DOG.rest.dirs) || DOG.rig.dirs || [], row = Math.max(0, dirs.indexOf('W')), fall = (dg.R.clips && dg.R.clips.fall) || [], col;
@@ -711,8 +741,9 @@
     if (root.BohemiaSheets) root.BohemiaSheets.draw(cx, src, col * R.w, row * R.h, R.w, R.h, Math.round(-R.foot[0] * z0), Math.round(-R.foot[1] * z0), Math.round(R.w * z0), Math.round(R.h * z0));
     else cx.drawImage(src, col * R.w, row * R.h, R.w, R.h, Math.round(-R.foot[0] * z0), Math.round(-R.foot[1] * z0), Math.round(R.w * z0), Math.round(R.h * z0));
     cx.restore();
-    K.dogShown = { id: dg.id, owner: dg.owner, x: Math.round(fx), y: Math.round(fy), sx: Math.round(sp.x), sy: Math.round(sp.y), manH: Math.round(ctx.personH), frame: col, row: row, mirror: !!sp.mirror, night: !!(K.st && K.st.night), at: now,
+    var shown = { id: dg.id, owner: dg.owner, by: sp.by || null, was: dg.was || null, n: j | 0, x: Math.round(fx), y: Math.round(fy), sx: Math.round(sp.x), sy: Math.round(sp.y), manH: Math.round(ctx.personH), frame: col, row: row, mirror: !!sp.mirror, night: !!(K.st && K.st.night), at: now,
                    sheet: rim ? 'rest' : 'fall', clip: ps ? ps.clip : 'fall', h: Math.round(R.h * z0) };
+    if (!(j | 0)) K.dogShown = shown; K.dogsShown = K.dogsShown || []; K.dogsShown[j | 0] = shown;
   }
   /* ==== end __THE_DOG_BY_THE_FIRE__ ==== */
   /* STAFF 2 (rule 482, 'the cart reads from every camera'): the same cart laid anywhere a camp person stands, at screen coordinates
@@ -1276,6 +1307,6 @@
     REST.k = k; REST.v = view; REST.drawn++; return false;
   }
   function restState() { return { skipped: REST.skipped, drawn: REST.drawn, resting: REST.k != null }; }
-  root.BohemiaCampLook = { dogNow: function () { var r = campDog(); return { data: DOG.state, row: r ? { id: r.id, owner: r.owner, look: r.look } : null, shown: K.dogShown || null, err: K.dogErr || null }; }, rests: rests, restSkip: restSkip, restState: restState, cartAt: cartAt, cartCellOf: cartCellOf, fightScale: fightScale, fightView: function () { var C = CB(); return C && C.fvState ? C.fvState() : null; }, glass: function () { return K.st ? glassOf(K.st.layout) : null; }, ready: function () { return !!CL; }, variant: variant, board: function () { var C = CB(); return C ? C.state() : null; }, boardIn: boardIn, open: open, time: time, boxes: boxes, names: names, sheetKey: sheetKey, sleepers: sleepers, doing: doing,
+  root.BohemiaCampLook = { dogNow: function () { var L = campDogs(), r = L[0] || null; return { data: DOG.state, row: r ? { id: r.id, owner: r.owner, look: r.look } : null, rows: L.map(function (q) { return { id: q.id, owner: q.owner, main: q.main, was: q.was }; }), all: (K.dogsShown || []).slice(0, L.length), shown: K.dogShown || null, err: K.dogErr || null }; }, rests: rests, restSkip: restSkip, restState: restState, cartAt: cartAt, cartCellOf: cartCellOf, fightScale: fightScale, fightView: function () { var C = CB(); return C && C.fvState ? C.fvState() : null; }, glass: function () { return K.st ? glassOf(K.st.layout) : null; }, ready: function () { return !!CL; }, variant: variant, board: function () { var C = CB(); return C ? C.state() : null; }, boardIn: boardIn, open: open, time: time, boxes: boxes, names: names, sheetKey: sheetKey, sleepers: sleepers, doing: doing,
     folk: folk, hideLead: hideLead, leadSpot: leadSpot, phone: phone, phoneOn: phoneOn, compose: compose, wantTall: wantTall, tier: tier, wantsFlip: wantsFlip, flip: flip, holdFrame: holdFrame, drawn: drawn, blocks: blocks, items: items, lit: lit, under: under, over: over, tap: tap, pitchNow: pitchNow, reads: reads, peek: peek, close: close, away: away, awayN: function () { return { n: K.awayN | 0, how: K.awayHow || null }; }, settingUp: settingUp, state: state, ZK: ZK };
 })(typeof window !== 'undefined' ? window : this);

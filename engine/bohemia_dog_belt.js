@@ -77,7 +77,7 @@
     var off = O.map(function (d) { return { id: d.id, owner: d.owner, dead: true }; });   /* off the dead man's belt, the way a fallen dog is */
     fell(off, crew);
     items.forEach(function (it, i) {
-      var k = Object.assign({}, it, { kind: 'dog', keep: true });
+      var k = Object.assign({}, it, { kind: 'dog', keep: true, was: O[i].owner });   /* CAMP SEVEN (rule 519): whose it was, for the fire it lies by alone */
       if (bag.length < n) { bag.push(k); done.home.push({ id: k.id, from: O[i].owner }); } else done.left.push({ id: k.id, from: O[i].owner });
     });
     if (done.home.length) write('bohemia.bag.v1', bag);

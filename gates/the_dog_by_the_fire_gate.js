@@ -8,7 +8,9 @@
    facing the fire, at the fight's size, on the side of the fire farthest from his men, the dusk on it at night. The company's save
    carries the belt (engine/bohemia_roster.js company(): belt), the way the fight reads it.
    On the demo, a new valley (PTBTDN), the start's three men saved as his company with the guard dog on DESI's belt, HEAL off a town:
-     D1 BY DAY, BY THE FIRE: the dog drawn, its owner DESI, lying with its head up, within two men's heights of the fire, facing it
+     D1 BY DAY, BY ITS MAN: the dog drawn, its owner DESI, lying with its head up, facing the fire, BESIDE DESI (within one man's height
+        of his place at the camp). RE-AIMED 12/6 by CAMP SEVEN (rule 519, one dog): it was 'within two men's heights of the fire, on the
+        side farthest from his men', nobody's dog; the belt's dog now lies beside the man whose belt carries it (gates/the_one_dog_gate.js)
      D2 OFF HIS MEN: no man's foot within half a man's height of it
      D3 AT NIGHT: the dog drawn with the night's dusk on it, asleep (or lifting its head a moment)
      D4 NOBODY CARRIES ONE, NO DOG: the belt empty, the camp made again: no dog drawn
@@ -58,10 +60,11 @@ async function run(profile) {
     /* in the camp's own picture px (the fire's and his men's places, the dog's spot, a man's height) */
     const fx = day.fire ? day.fire.x : null, fy = day.fire ? day.fire.y : null, ph = sh ? sh.manH : 100;
     const dist = sh && fx != null ? Math.hypot(sh.sx - fx, sh.sy - fy) : null, faces = sh && fx != null ? (sh.mirror ? sh.sx < fx : sh.sx >= fx - 1) : false;
+    const hisSpot = sh ? (day.spots || []).find(q => String(q.name).toUpperCase() === String(day.owner || '').toUpperCase()) : null, byHim = hisSpot ? Math.hypot(sh.sx - hisSpot.x, sh.sy - hisSpot.y) : null;
     /* RE-AIMED 12/4 by CAMP FIVE (CAMP FOUR's NEXT (2)): the fall's middle frame read as a dog killed in a fight; the dog lies AT REST
        from its own rig sheet (slices/camp_dog/camp_dog.json): by day head up ('lie'), at night asleep ('rest') with a lift of the head */
-    ok(P + 'D1 BY DAY, BY THE FIRE: the dog drawn, its owner ' + (day.owner || '?') + ', lying with its head up (the rest sheet\'s lie), within two men\'s heights of the fire, facing it',
-      !!sh && sh.owner === day.owner && sh.sheet === 'rest' && sh.clip === 'lie' && dist != null && dist < 2 * ph && faces && !sh.night, JSON.stringify({ shown: sh, fire: [fx, fy], dist: dist && Math.round(dist), manPx: Math.round(ph), err: day.dog && day.dog.err }));
+    ok(P + 'D1 BY DAY, BY ITS MAN: the dog drawn, its owner ' + (day.owner || '?') + ', lying with its head up (the rest sheet\'s lie), facing the fire, beside him (within one man\'s height of his place)',
+      !!sh && sh.owner === day.owner && sh.by === day.owner && sh.sheet === 'rest' && sh.clip === 'lie' && byHim != null && byHim <= ph && faces && !sh.night, JSON.stringify({ shown: sh, fire: [fx, fy], his: hisSpot, byHim: byHim && Math.round(byHim), dist: dist && Math.round(dist), manPx: Math.round(ph), err: day.dog && day.dog.err }));
     const near = sh ? day.men.map(m => Math.hypot(m.x - sh.sx, m.y - sh.sy)) : [];
     ok(P + 'D2 OFF HIS MEN: no man\'s foot within half a man\'s height of it', !!sh && near.every(x => x > 0.5 * ph), JSON.stringify(near.map(Math.round)));
     const night = await camp(21, 'guard_dog'), nsh = night.dog && night.dog.shown;
