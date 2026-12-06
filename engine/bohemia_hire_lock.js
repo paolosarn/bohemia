@@ -67,8 +67,22 @@
           if (seen[n]) { var to = free(n, Object.assign({}, all, seen)); out.renamed.push({ from: d.name, to: to }); d.was = d.was || d.name; d.name = to; n = to; all[to] = 1; moved = true; }
           seen[n] = 1;
           if (!d.hid) { d.hid = 'h' + Math.random().toString(36).slice(2, 9); moved = true; }
+          /* PERKS SEVEN 12/6 (VAMILY rule 541(b); records/BOHEMIA_PERKS_SEVEN_THE_STARS_LEAD_THE_LEVEL_UP_12_6_26.md): a man who joined
+             on the road before the road rolled his stars came with none and climbed on the no-star column. He gets his three ONCE,
+             the engine's one roll off his own id (the same game, the same three), written back; then they are his for life. Only
+             the road ever made a starless man */
+          var RO = root.BohemiaRoster;
+          if (d.from === 'road' && RO && RO.talents && RO.rngOf && !Object.keys(d.stars || {}).some(function (k) { return (d.stars[k] | 0) > 0; })) {
+            d.stars = RO.talents(RO.rngOf('road-stars:' + d.hid + ':' + n)); out.starred = (out.starred || []).concat([d.name]); moved = true; }
+          /* and his own body (BohemiaRoster.freshLook): with none the crew screen lent him a crew man's by his place in the list, and
+             the name fixer below read his two records as two men and renamed him on every open (measured). The same body goes on
+             his entry in the company's hand-over, so the fixer sees one man from this open on */
+          if (d.from === 'road' && !d.look && RO && RO.freshLook) { var lk = RO.freshLook('road:' + d.hid);
+            if (lk) { d.look = lk; out.bodied = (out.bodied || []).concat([{ name: d.name, look: lk }]); moved = true; } }
         });
         if (moved) put(HK, h);
+        if (out.bodied) { var co = ls('bohemia.company.v1', null);
+          if (Array.isArray(co)) { out.bodied.forEach(function (b) { co.forEach(function (c) { if (c && !c.main && up(c.name) === up(b.name)) c.look = b.look; }); }); put('bohemia.company.v1', co); } }
       }
     } catch (e) {}
     /* FIXES item 10: twins across the whole company (the crew screen's company and the hired), a number counting as no new name:

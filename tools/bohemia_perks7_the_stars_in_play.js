@@ -113,13 +113,13 @@ async function measure(opts) {
   const srv = await serve(opts.plant), base = 'http://127.0.0.1:' + srv.address().port;
   const b = await chromium.launch(), errs = [];
   const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true });
-  const rows = [], doors = { origin: [], hired: [], road: [], reload: [] }, notes = [];
+  const rows = [], doors = { origin: [], hired: [], road: [], reload: [], mended: [] }, notes = [];
   const page0 = await ctx.newPage(); page0.on('pageerror', e => errs.push('host: ' + e.message));
   try {
     await page0.goto(base + '/__host.html', { waitUntil: 'load' });
     await page0.waitForFunction(() => window.BohemiaOriginStart && BohemiaOriginStart.data.ready, null, { timeout: 30000 });
     const origins = await page0.evaluate(() => (BohemiaOriginStart.data.origins.origins || []).filter(o => o.door && o.men && o.men.length).map(o => o.id));
-    const list = opts.quick ? origins.filter(id => ['wolf', 'watch', 'debt'].indexOf(id) >= 0) : origins;
+    const list = opts.tiny ? ['wolf'] : opts.quick ? origins.filter(id => ['wolf', 'watch', 'debt'].indexOf(id) >= 0) : origins;
 
     /* ---------- ORIGIN: a new game for each origin, its once-a-game roll, every man to 11 ---------- */
     for (const id of list) {
@@ -137,9 +137,9 @@ async function measure(opts) {
     const sp = await ctx.newPage(); sp.on('pageerror', e => errs.push('town: ' + e.message));
     await sp.goto(base + '/slices/BOHEMIA_SETTLEMENT_SCREEN.html', { waitUntil: 'load' });
     await sp.waitForFunction(() => window.BohemiaSettlement && BohemiaSettlement.ready() && window.BohemiaRoster, null, { timeout: 30000 });
-    const hallAt = [['town', 'BLUE DIAMOND', 3], ['fortress', 'NELLIS GATE', 5], ['town', 'GOODSPRINGS', 9]].slice(0, opts.quick ? 2 : 3);
+    const hallAt = [['town', 'BLUE DIAMOND', 3], ['fortress', 'NELLIS GATE', 5], ['town', 'GOODSPRINGS', 9]].slice(0, opts.tiny ? 1 : opts.quick ? 2 : 3);
     for (const [tier, name, day] of hallAt) {
-      for (let t = 0; t < 6; t++) {
+      for (let t = 0; t < (opts.tiny ? 2 : 6); t++) {
         await sp.evaluate(o => { const c = document.getElementById('close'); if (BohemiaSettlement.state.open && c) c.click();
           BohemiaSettlement.open({ place: { name: o.name, tier: o.tier }, traits: [], day: o.day, batteries: 99999 }); }, { name, tier, day });
         await sp.waitForTimeout(300);
@@ -167,14 +167,18 @@ async function measure(opts) {
     const rp = await ctx.newPage(); rp.on('pageerror', e => errs.push('road: ' + e.message));
     await rp.goto(base + '/__road.html', { waitUntil: 'load' });
     await rp.waitForFunction(() => window.BohemiaRoadEvents, null, { timeout: 20000 });
-    const roadMen = [['farmhand', 'A STRANGER'], ['brawler', 'THE TOLL MAN'], ['militia', 'A RUNAWAY'], ['thief', 'THE KID']].slice(0, opts.quick ? 3 : 4);
+    const roadMen = [['farmhand', 'A STRANGER'], ['brawler', 'THE TOLL MAN'], ['militia', 'A RUNAWAY'], ['thief', 'THE KID']].slice(0, opts.tiny ? 2 : opts.quick ? 3 : 4);
+    /* AN OLD SAVE: a man the road gave before it rolled his stars, kept as he was (stars {}), mended once at the crew screen */
+    await rp.evaluate(() => { const h = JSON.parse(localStorage.getItem('bohemia.hired.v1') || '[]'); h.push({ name: 'OLD ROAD MAN', hid: 'rold1', day: 2, background: 'farmhand', jobs: [],
+      stats: { hp: 55, fatigue: 95, resolve: 35, initiative: 105, melee_skill: 50, ranged_skill: 38, melee_defense: 2, ranged_defense: 3 }, base: null, traits: [], trait: null, stars: {}, look: null, kit: [], gear: {}, from: 'road' });
+      localStorage.setItem('bohemia.hired.v1', JSON.stringify(h)); });
     for (const [bg, nm] of roadMen) {
       await rp.evaluate(o => { try { BohemiaRoadEvents.apply({ man: { n: 1, name: o.nm, bg: o.bg } }, { name: 'the road', why: 'the road' }); } catch (e) { window.__roadErr = String(e); } }, { bg, nm });
       await rp.waitForTimeout(400);
     }
     const roadDefs = await rp.evaluate(() => { try { return JSON.parse(localStorage.getItem('bohemia.hired.v1') || '[]').filter(d => d.from === 'road'); } catch (e) { return []; } });
     const roadErr = await rp.evaluate(() => window.__roadErr || null); if (roadErr) notes.push('road: ' + roadErr);
-    roadDefs.forEach(d => doors.road.push({ name: d.name, def: d.stars || null }));
+    roadDefs.forEach(d => { if (d.name === 'OLD ROAD MAN') doors.mended.push({ name: d.name, def: d.stars || null }); else doors.road.push({ name: d.name, def: d.stars || null }); });
     await rp.close();
 
     /* the hired and the road men on the crew screen (beside a small origin's three), every man to level 6 */
@@ -183,7 +187,8 @@ async function measure(opts) {
     const men2 = await MEN(fr2);
     doors.hired.forEach(h => { const m = men2.find(x => x.name === h.name); h.screen = m ? m.stars : null; });
     doors.road.forEach(h => { const m = men2.find(x => x.name === h.name); h.screen = m ? m.stars : null; });
-    const tag = n => { const h = doors.hired.find(x => x.name === n); if (h) return 'hired'; if (doors.road.find(x => x.name === n)) return 'road'; return 'origin:newcrew'; };
+    doors.mended.forEach(h => { const m = men2.find(x => x.name === h.name); h.screen = m ? m.stars : null; });
+    const tag = n => { const h = doors.hired.find(x => x.name === n); if (h) return 'hired'; if (doors.road.find(x => x.name === n) || doors.mended.find(x => x.name === n)) return 'road'; return 'origin:newcrew'; };
     for (const m of men2) { for (let g = 0; g < 12; g++) { const r = await fr2.evaluate(`${LEVEL_ONE}(${m.i})`); if (!r) break; rows.push(Object.assign({ door: tag(m.name) }, r)); if (r.error || r.level >= 6) break; } }
     const beforeReload = await MEN(fr2);
 
@@ -192,7 +197,8 @@ async function measure(opts) {
     const page1 = await ctx.newPage(); page1.on('pageerror', e => errs.push('reload: ' + e.message));
     fr2 = await openCrew(page1, base, picks2, beforeReload.length);
     const afterReload = await MEN(fr2);
-    beforeReload.forEach(m => { const a = afterReload.find(x => x.name === m.name); doors.reload.push({ name: m.name, before: m.stars, after: a ? a.stars : null, level: a ? a.level : null }); });
+    doors.mended.forEach(h => { const a = afterReload.find(x => x.name === h.name); h.again = a ? a.stars : null; });
+    beforeReload.forEach(m => { const a = afterReload.find(x => x.name === m.name); doors.reload.push({ name: m.name, before: m.stars, after: a ? a.stars : null, levelBefore: m.level, level: a ? a.level : null }); });
     for (const m of afterReload) { for (let g = 0; g < 12; g++) { const r = await fr2.evaluate(`${LEVEL_ONE}(${m.i})`); if (!r) break; rows.push(Object.assign({ door: 'reload:' + tag(m.name) }, r)); if (r.error) break; } }
     await page1.close();
   } finally { await b.close(); srv.close(); }
@@ -222,10 +228,12 @@ function summarize(rows, doors, errs, notes) {
   doors.origin.forEach(d => { if (!same(d.door, d.screen)) doorBad.push('origin ' + d.origin + ' man ' + d.i + ' (' + d.name + '): door ' + JSON.stringify(d.door) + ', screen ' + JSON.stringify(d.screen)); });
   doors.hired.forEach(d => { if (!same(d.card, d.def) || !same(d.def, d.screen)) doorBad.push('hired at ' + d.at + ' ' + d.name + ': card ' + JSON.stringify(d.card) + ', kept ' + JSON.stringify(d.def) + ', screen ' + JSON.stringify(d.screen)); });
   doors.road.forEach(d => { if (!same(d.def, d.screen)) doorBad.push('road ' + d.name + ': kept ' + JSON.stringify(d.def) + ', screen ' + JSON.stringify(d.screen)); });
-  doors.reload.forEach(d => { if (!same(d.before, d.after)) doorBad.push('reload ' + d.name + ': before ' + JSON.stringify(d.before) + ', after ' + JSON.stringify(d.after)); });
+  doors.reload.forEach(d => { if (!same(d.before, d.after)) doorBad.push('reload ' + d.name + ': before ' + JSON.stringify(d.before) + ', after ' + JSON.stringify(d.after));
+    else if (!(d.level >= d.levelBefore)) doorBad.push('reload ' + d.name + ': level ' + d.levelBefore + ' before, ' + d.level + ' after'); });
+  doors.mended.forEach(d => { if (!same(d.screen, d.again)) doorBad.push('an old road man mended twice ' + d.name + ': ' + JSON.stringify(d.screen) + ' then ' + JSON.stringify(d.again)); });
   /* every man has Battle Brothers' three talents (the Lone Wolf his three at three) */
   const starCount = s => Object.keys(s || {}).filter(k => (s[k] | 0) > 0).length;
-  const noStars = [].concat(doors.origin.map(d => ({ door: 'origin ' + d.origin, name: d.name, s: d.screen })), doors.hired.map(d => ({ door: 'hired', name: d.name, s: d.screen })), doors.road.map(d => ({ door: 'road', name: d.name, s: d.screen })))
+  const noStars = [].concat(doors.origin.map(d => ({ door: 'origin ' + d.origin, name: d.name, s: d.screen })), doors.hired.map(d => ({ door: 'hired', name: d.name, s: d.screen })), doors.road.map(d => ({ door: 'road', name: d.name, s: d.screen })), doors.mended.map(d => ({ door: 'an old road man', name: d.name, s: d.screen })))
     .filter(d => starCount(d.s) !== 3).map(d => d.door + ' ' + d.name + ': ' + starCount(d.s) + ' starred stats');
   const byDoor = {}; ups.forEach(r => { const d = r.door.split(':')[0] + (r.door.indexOf('reload') === 0 ? '' : ''); byDoor[d] = (byDoor[d] || 0) + 1; });
   return { levelUps: ups.length, byDoor, errors: rows.filter(r => r.error), bad, doorBad, noStars, means, doors, pageErrors: errs, notes };
@@ -246,7 +254,7 @@ function table(r) {
   if (r.notes.length) L.push('  notes: ' + r.notes.slice(0, 4).join(' | '));
   return L.join('\n');
 }
-module.exports = { measure, summarize, table, colOf, STATS, COLS };
+module.exports = { measure, summarize, table, colOf, STATS, COLS, serve, openCrew, MEN, LEVEL_ONE, FRESH };
 if (require.main === module) {
   const a = process.argv.slice(2), out = a.indexOf('--json') >= 0 ? a[a.indexOf('--json') + 1] : null;
   measure({ quick: a.indexOf('--quick') >= 0 }).then(r => { console.log(table(r)); if (out) fs.writeFileSync(out, JSON.stringify(r, null, 1)); })

@@ -11295,6 +11295,16 @@ GATES = [
      "A3 two taps pay and fit, the eye SOLD, A4 a bad fitting's wound on the clinic's card at once and halved, A5 a town's four, HAS ONE shut, a "
      "camp's none, A6 the crew screen draws the part's perk off the book, A7 no page errors. PLANT (--plant): a camp carrying a part, odds of "
      "none: D1 and D3 red. About 1 min", False),
+    ('THE STARS LEAD THE LEVEL-UP', ['node', 'gates/the_stars_lead_the_level_up_gate.js'],
+     "PERKS 7 gate 12/6, VAMILY rule 541(a)(b)(e) (Paolo 12/6: 'do you even have the code set up to where the amount of stars next to a "
+     "certain skill, you get more, right?... you have this completely broken'; records/BOHEMIA_PERKS_SEVEN_THE_STARS_LEAD_THE_LEVEL_UP_12_6_26.md). "
+     "E1 4,000 men through grant(): every stat's mean on its star column's middle, rising with every star, no roll outside its column; E2 the one "
+     "talent roll (BohemiaRoster.talents): three stats, rules.json's 60/30/10, the origin door's the same, a crew man seeded as before; E3 rollRange "
+     "the table's ends (rule 541(c)'s words); E4 freshLook a man's fight body nobody wears. IN PLAY (tools/bohemia_perks7_the_stars_in_play.js, the "
+     "game's pages: the origin door, the hall's Hire tapped, the road's join, an old save's road man, a reload; every level through afterFight, read "
+     "off the glass): G1 300+ level-ups from every door, G2 shown = rolled, G3 none outside its shown column, G4 the door's stars kept to the crew "
+     "screen and through a reload, no level lost, G5 every man three starred stats, G6 the means rise in play, G7 nothing threw. PLANT (--plant): "
+     "the road's old empty stars, a level-up ignoring the stars, a level-up showing none, a road man with no body: each a G leg red. About 1 min", False),
     ('FOLLOWERS ARE EARNED', ['node', 'gates/followers_are_earned_gate.js'],
      "STAFF 3 gate 11/30, STAFF 4 11/30, VAMILY rule 499 (his note 3: \"for people to join your retinue, you have to do certain things to unlock "
      "that type of retinue slot\"; 499(h): \"always think about how battle brothers did it and then we add to it\"): E1 every follower carries Battle "

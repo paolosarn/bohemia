@@ -168,11 +168,7 @@
     var bg = bgRow(def.background) || { id: def.background, name: def.background, stats: D.backgrounds.base_stats.stats, daily_wage: 10 };
     var R = rng(seed((def.name || 'man') + ':' + i)), st = {}, stars = {};
     STATS.forEach(function (k) { var rg = (bg.stats && bg.stats[k]) || [0, 0]; st[k] = Math.round(rg[0] + R() * (rg[1] - rg[0])); });
-    /* EXACTLY THREE TALENTS, Battle Brothers' own (TUNING 10/25 [level-up numbers], rule 184(b): 'manOf still gives the founding
-       crew one to three starred stats, uniform; Battle Brothers gives exactly three, as your hall already does'): three of the
-       eight at rules.json talent_star_odds, 60/30/10 */
-    var O = (D.xp && D.xp.talent_star_odds && D.xp.talent_star_odds.value) || { '1': .6, '2': .3, '3': .1 }, pool = STATS.slice(), n = 3;
-    for (var s = 0; s < n; s++) { var k2 = pool.splice(Math.floor(R() * pool.length), 1)[0]; var q = R(); stars[k2] = q < O['1'] ? 1 : q < O['1'] + O['2'] ? 2 : 3; }
+    stars = talents(R);   /* EXACTLY THREE TALENTS (TUNING 10/25, rule 184(b)): the one roll below */
     var rowsW = D.ours.weapon_rows && D.ours.weapon_rows.value || {};
     var jobs = def.jobs || [], main = null, off = null;
     jobs.forEach(function (jb) { var it = itemOf(jb === 'car_door' ? 'shield' : 'weapon', rowsW[jb]); if (!it) return; if (it.kind === 'shield') off = it; else if (!main) main = it; });
@@ -185,6 +181,40 @@
       look: look,
       pain: def.main ? PAIN_YOU : PAIN[bg.id] || PAIN_POOL[seed(String(def.name || i)) % PAIN_POOL.length], draft: true };
   }
+  /* ==== THE STARS (PERKS SEVEN, 12/6; VAMILY rule 541, Paolo 12/6: 'the amount of stars next to a certain skill, you get more,
+     right?'; records/BOHEMIA_PERKS_SEVEN_THE_STARS_LEAD_THE_LEVEL_UP_12_6_26.md). A man's talents are rolled ONCE, when he is made,
+     the Battle Brothers way (the wiki's Talents page): three of the eight at rules.json talent_star_odds, 60/30/10, his for life
+     (rule 531(b)). THE ONE ROLL every door that makes a man without stars of its own calls (the crew's own men here, a man who
+     joins on the road: slices/bohemia_road_events.js; an old road man mended once: engine/bohemia_hire_lock.js repair()). R: a
+     function giving [0, 1). MEASURED 12/6 in play: a road man came with none and climbed on the no-star column for life. ==== */
+  function talents(R) {
+    var O = (D.xp && D.xp.talent_star_odds && D.xp.talent_star_odds.value) || { '1': .6, '2': .3, '3': .1 }, pool = STATS.slice(), out = {};
+    for (var s = 0; s < 3; s++) { var k = pool.splice(Math.floor(R() * pool.length), 1)[0], q = R(); out[k] = q < O['1'] ? 1 : q < O['1'] + O['2'] ? 2 : 3; }
+    return out;
+  }
+  /* A BODY OF HIS OWN for a man who joins with none (PERKS SEVEN 12/6; MEASURED in play: a road man came with no look, the crew
+     screen lent him a crew man's body by his place in the list, the company's hand-over carried that body and the kept record
+     none, so the name fixer (engine/bohemia_unique_name.js, a man's id is his look) read him as two men and renamed him on EVERY
+     open: A STRANGER, ANDRE STOVALL, ANDRE PORTILLO, ANDRE STOVALL; a name that came back found an older climb and his levels went
+     back with it). A valley person whose body is on the fight's board and whose face is drawn (the people mix's fight people, the
+     pool the hall's post hires from), a man's body (his name is a man's word), nobody in the company or the hired wears it, the
+     same one for the same key. null when the people are not on this page. */
+  function freshLook(key) {
+    var M = root.BOHEMIA_PEOPLE_MIX; if (!M || !M.people) return null;
+    var taken = {}, ls = function (k, d) { try { var v = JSON.parse(root.localStorage.getItem(k) || 'null'); return v == null ? d : v; } catch (e) { return d; } };
+    ['bohemia.company.v1', 'bohemia.hired.v1'].forEach(function (k) { (ls(k, []) || []).forEach(function (m) { if (m && m.look) taken[m.look] = 1; }); });
+    var me = ls('bohemia.main.v1', null); if (me && me.look) taken[me.look] = 1;
+    var ppl = M.people.filter(function (p) { return p && p.fight && !p.company && p.sex !== 'f' && !taken[p.look]; });
+    ppl.sort(function (a, b) { return seed(key + ':' + a.look) - seed(key + ':' + b.look); });
+    return ppl.length ? ppl[0].look : null;
+  }
+  /* what a level-up can roll for a stat on his stars, from the one table (rules.json experience.stat_gains_by_stars): {lo, hi};
+     the crew screen says it beside each pick (rule 541(c): 'MELEE +3 · 3 STARS: 3 TO 4'), never a copy of the table */
+  function rollRange(k, stars) {
+    var c = D.xp && D.xp.stat_gains_by_stars && D.xp.stat_gains_by_stars.value[STAT_KEY[k]]; if (!c) return null;
+    var m = String(c[Math.max(0, Math.min(3, stars | 0))]).split('-').map(Number); return { lo: m[0], hi: m.length > 1 ? m[1] : m[0] };
+  }
+  /* ==== end THE STARS ==== */
   function startingCrew() { return ((D.ours && D.ours.crew && D.ours.crew.value) || []).map(manOf); }
   /* TWO HANDS (RUN TWO [two hands], rule 149, Paolo 10/24: 'if I have a rifle in my hand it should take up both the main hand
      and the off hand slot... a pistol in one hand and a car door as a shield in the other'). Battle Brothers' own column: the
@@ -480,7 +510,7 @@
     return out;
   }
   /* ==== end __THE_SHOP_SAYS_WHAT_IT_DOES__ ==== */
-  var API = { load: load, ceiling: ceiling, worthOf: worthOf, planFor: planFor, ceilWeight: ceilWeight, rankIn: rankIn, levelUp: levelUp, armOf: armOf, nameFor: nameFor, MEN_FOR: MEN_FOR, worn: worn, wearing: wearing, weightClass: weightClass, fightWeapon: fightWeapon, rowOf: rowOf, ownName: ownName, armLine: armLine, xpFor: xpFor, levelOf: levelOf, grant: grant, raise: raise, STAT_KEY: STAT_KEY, perkChoices: perkChoices, takePerk: takePerk, perkName: perkName, company: company, bagKeys: bagKeys, implantPerks: implantPerks, implantLines: implantLines, fitImplant: fitImplant, partsOf: partsOf, data: D, STATS: STATS, STAT_NAME: STAT_NAME, manOf: manOf, startingCrew: startingCrew, itemOf: itemOf,
+  var API = { talents: talents, rollRange: rollRange, freshLook: freshLook, rngOf: function (s) { return rng(seed(String(s))); }, load: load, ceiling: ceiling, worthOf: worthOf, planFor: planFor, ceilWeight: ceilWeight, rankIn: rankIn, levelUp: levelUp, armOf: armOf, nameFor: nameFor, MEN_FOR: MEN_FOR, worn: worn, wearing: wearing, weightClass: weightClass, fightWeapon: fightWeapon, rowOf: rowOf, ownName: ownName, armLine: armLine, xpFor: xpFor, levelOf: levelOf, grant: grant, raise: raise, STAT_KEY: STAT_KEY, perkChoices: perkChoices, takePerk: takePerk, perkName: perkName, company: company, bagKeys: bagKeys, implantPerks: implantPerks, implantLines: implantLines, fitImplant: fitImplant, partsOf: partsOf, data: D, STATS: STATS, STAT_NAME: STAT_NAME, manOf: manOf, startingCrew: startingCrew, itemOf: itemOf,
     PAIN_POOL: PAIN_POOL, bgName: bgName, classWord: classWord, weaponName: weaponName, slotFor: slotFor, sheetSrc: sheetSrc, handsOf: handsOf, twoHanded: twoHanded, FRAME: 112, FACE: { x: 1568, y: 0, s: 64 }, SLOTS_PER_ROW: 9 };
   root.BohemiaRoster = API;
 })(typeof window !== 'undefined' ? window : this);

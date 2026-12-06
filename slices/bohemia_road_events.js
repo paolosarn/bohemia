@@ -164,15 +164,31 @@
   }
   function gearOut() { var b = bagGet(); if (!b.length) return null; var it = b.pop(); bagPut(b); return it; }
   /* a man joins the hired (the settlement's own row: name, hid, background, stats rolled in the background's range, look) */
+  /* HIS STARS (PERKS SEVEN 12/6, VAMILY rule 541(b); records/BOHEMIA_PERKS_SEVEN_THE_STARS_LEAD_THE_LEVEL_UP_12_6_26.md): MEASURED in
+     play, a man who joined here had no stars (stars {}), so he climbed on the no-star column for life. Battle Brothers makes no man
+     without his three talents: they are rolled the moment he joins, by the engine's one roll (BohemiaRoster.talents), and kept on his
+     record like a hire's. AND A BODY OF HIS OWN (BohemiaRoster.freshLook): with none, the crew screen lent him a crew man's body by
+     his place in the list and the name fixer read the two records as two men, renaming him on every open (measured). The roster
+     and the valley's people are fetched first when this page has not got them yet. */
+  function need(src, ok, cb) {
+    if (ok()) return cb();
+    try { var sc = document.createElement('script'); sc.src = src; sc.onload = function () { cb(); }; sc.onerror = function () { cb(); }; document.head.appendChild(sc); } catch (e) { cb(); }
+  }
+  function rosterThen(cb) {
+    need('../engine/bohemia_roster.js', function () { return !!(root.BohemiaRoster && root.BohemiaRoster.talents); }, function () {
+      need('../engine/bohemia_people_mix.js', function () { return !!root.BOHEMIA_PEOPLE_MIX; }, function () { cb(root.BohemiaRoster && root.BohemiaRoster.talents ? root.BohemiaRoster : null); }); });
+  }
   function manIn(m) {
-    var mk = function (rows) {
+    var mk = function (rows) { rosterThen(function (RO) { mk2(rows, RO); }); };
+    var mk2 = function (rows, RO) {
       var r = (rows || []).filter(function (x) { return x && x.id === m.bg; })[0], st0 = {}, R = Math.random;
       var rg = (r && r.stats) || { hp: [50, 60], fatigue: [90, 100], resolve: [30, 40], initiative: [100, 110], melee_skill: [47, 57], ranged_skill: [32, 42], melee_defense: [0, 5], ranged_defense: [0, 5] };
       Object.keys(rg).forEach(function (k) { var a = rg[k]; st0[k] = Array.isArray(a) ? Math.round(a[0] + R() * (a[1] - a[0])) : a; });
       var h = []; try { h = JSON.parse(localStorage.getItem('bohemia.hired.v1') || '[]') || []; } catch (e) {}
       var nm = String(m.name || 'A STRANGER').toUpperCase(); if (h.some(function (x) { return x && x.name === nm; })) nm += ' II';
-      var def = { name: nm, hid: 'r' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), day: day(), background: m.bg || 'refugee', jobs: [],
-        stats: st0, base: st0, traits: [], trait: null, stars: {}, look: m.look || null, kit: [], gear: (m.gear && typeof m.gear === 'object') ? JSON.parse(JSON.stringify(m.gear)) : {}, from: 'road' };   /* CONTENT 2: he comes with what he wears (the cell vest's hire: gear.acc, COMBAT's ours.cell_vest) */
+      var hid = 'r' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+      var def = { name: nm, hid: hid, day: day(), background: m.bg || 'refugee', jobs: [],
+        stats: st0, base: st0, traits: [], trait: null, stars: RO ? RO.talents(R) : {}, look: m.look || (RO && RO.freshLook ? RO.freshLook('road:' + hid) : null),   /* PERKS SEVEN: his body, and his three, once (none only if the engine never came: the hire lock mends him at the crew screen) */ kit: [], gear: (m.gear && typeof m.gear === 'object') ? JSON.parse(JSON.stringify(m.gear)) : {}, from: 'road' };   /* CONTENT 2: he comes with what he wears (the cell vest's hire: gear.acc, COMBAT's ours.cell_vest) */
       h.push(def); try { localStorage.setItem('bohemia.hired.v1', JSON.stringify(h)); } catch (e) {}
       root.__ROADEV_JOINED = (root.__ROADEV_JOINED || []).concat([nm]); bar(); save('road:joined');
     };
