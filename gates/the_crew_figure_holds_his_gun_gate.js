@@ -48,11 +48,17 @@ async function side(profile) {
       if (await f.evaluate(() => !!window.BohemiaRosterScreen && BohemiaRosterScreen.state.crew.length > 0).catch(() => false)) { cf = f; break; }
       if (!cf) await p.waitForTimeout(500); }
     if (!cf) { ok('the company screen opened', false); return; }
+    /* RE-AIMED 12/6 BY UI TEN (VAMILY rule 549): his figure (his gear, his gun) stands at the doll's middle on INVENTORY; a level waiting opens
+       STATS (his numbers, no figure), so one tap on INVENTORY first, as he does to look at his gear */
+    await cf.evaluate(() => { if (BohemiaRosterScreen.state.view !== 'bag') { const b = document.querySelector('#views button[data-view="bag"]'); if (b) b.click(); } }); await p.waitForTimeout(700);
     const byClass = await cf.evaluate(async () => { const H = BohemiaRosterScreen.held; for (let i = 0; i < 40 && !(H.byClass && H.hold); i++) await new Promise(r => setTimeout(r, 100)); return H.byClass; });
     const n = await cf.evaluate(() => BohemiaRosterScreen.state.crew.length), men = [];
     for (let k = 0; k < n; k++) {
       await p.waitForTimeout(2200);   /* his sheets in, a few keys drawn */
       const r = await cf.evaluate('(' + READ + ')()');
+      /* RE-AIMED 12/6 BY UI TEN (rule 549): his FATIGUE is a number, so it is read on STATS (one tap), then back to INVENTORY */
+      r.fat = await cf.evaluate(async () => { const tab = v => { const b = document.querySelector('#views button[data-view="' + v + '"]'); if (b && BohemiaRosterScreen.state.view !== v) b.click(); };
+        tab('man'); await new Promise(r => setTimeout(r, 300)); const f = ([...document.querySelectorAll('[data-stat=fatigue]')][0] || { dataset: {} }).dataset.shown; tab('bag'); return +f; });
       /* his own bare idle at the same facing, for the painted count */
       r.bare = await cf.evaluate(async () => { const S = BohemiaRosterScreen.state, m = S.crew[S.sel], B = window.BohemiaIdles, c = document.createElement('canvas'); c.width = 72; c.height = 124;
         let q = null; for (let i = 0; i < 60 && !q; i++) { q = B.frame(m.look, 'crew:gate', performance.now(), 0, { set: 'bare' }); if (!q) await new Promise(r => setTimeout(r, 100)); } if (!q) return null; const x = c.getContext('2d');

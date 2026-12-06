@@ -88,7 +88,11 @@ const judge = (where, m) => {
   /* a man's page */
   const q = await ctx.newPage(); q.on('pageerror', e => errs.push('crew: ' + e.message));
   await q.goto('http://127.0.0.1:' + PORT + '/slices/BOHEMIA_ROSTER_SCREEN.html', { waitUntil: 'load' });
-  await q.waitForFunction(() => window.BohemiaRosterScreen && BohemiaRosterScreen.state.ready && document.querySelectorAll('#card .bmstar').length > 0, null, { timeout: 30000 });
+  /* RE-AIMED 12/6 BY UI TEN (VAMILY rule 549): his stars sit by his numbers, and his numbers are on STATS (screen one); a man with no
+     level waiting opens on INVENTORY, so one tap on STATS first, as he does to read a man */
+  await q.waitForFunction(() => window.BohemiaRosterScreen && BohemiaRosterScreen.state.ready && document.querySelector('#views button[data-view="man"]'), null, { timeout: 30000 });
+  await q.evaluate(() => { if (BohemiaRosterScreen.state.view !== 'man') document.querySelector('#views button[data-view="man"]').click(); });
+  await q.waitForFunction(() => document.querySelectorAll('#card .bmstar').length > 0, null, { timeout: 30000 });
   await q.evaluate(() => document.fonts && document.fonts.ready); await q.waitForTimeout(500);
   judge('HIS PAGE:', await q.evaluate(MEASURE, '#card'));
   ok('nothing threw', errs.length === 0, errs.slice(0, 2).join(' | '));

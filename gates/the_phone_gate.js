@@ -461,7 +461,9 @@ async function side(profile) {
           'phone: DONE ' + CP.done + ', tabs ' + CP.tabsTop + '/' + CP.tabs + ' (' + CP.words + '); glass: ' + JSON.stringify(RG));
         let tabOk = null; if (CP.tabs > 1) { const want = await p.evaluate(() => document.querySelectorAll('#bohphone .crewp.on .ctabs button')[1].textContent);
           await tapIn(p.mainFrame(), '#bohphone .crewp.on .ctabs button:nth-child(2)'); await p.waitForTimeout(500);
-          tabOk = await rf.evaluate((w) => { const b = [...document.querySelectorAll('#tabs button')].find(x => x.classList.contains('on')); return !!b && b.textContent === w; }, want); }
+          /* RE-AIMED 12/6 BY UI TEN (VAMILY rule 549): the phone's first tabs are now the screen's two screens, STATS and INVENTORY
+             (#views), then the stash's own; whichever the phone's second press is, the screen's own tab of that name is the one lit */
+          tabOk = await rf.evaluate((w) => [...document.querySelectorAll('#views button, #tabs button')].some(x => x.classList.contains('on') && String(x.textContent).replace(/\s+/g, ' ').trim() === w), want); }
         await tapIn(p.mainFrame(), '#bohphone .crewp.on .cdone'); await p.waitForTimeout(1200);
         const shut = await p.evaluate(() => !document.querySelector('#bohphone .crewp.on') && getComputedStyle(document.querySelector('#bohphone .home')).visibility !== 'hidden');
         const gone = await fr.evaluate(() => !document.getElementById('crewdoor'));
