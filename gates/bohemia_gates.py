@@ -10608,7 +10608,7 @@ GATES = [
     ('THE KENNEL AND THE YARD OPEN', ['node', 'gates/the_kennel_and_the_yard_open_gate.js'],
      "WORLD 26 gate, 12/5 (ask rows 871, 872, 873, EYES FIVE 3(a) to 3(d); VAMILY rules 499(h), 503(c), 495, 512). 871: a town opens its kennel and its yard "
      "where it has the shop and its picture draws the door (town_mix.json stations.pictured, engine/bohemia_town_mix.js pictured); the kennel sells "
-     "Battle Brothers' war dog every delivery at 0.75 (slices/bohemia_dog_stall.js kennel); the yard is Battle Brothers' training hall, three lessons "
+     "Battle Brothers' war dog every delivery at 0.75 (slices/bohemia_dog_stall.js kennel); the yard is Battle Brothers' training hall, one lesson by the man (WORLD 29 12/6, rule 546) "
      "priced by level (slices/bohemia_town_yard.js, records/target/bb/training_hall.json), paid out after a fight (engine/bohemia_home.js trained). 872: a "
      "shut shop's front comes off at the source (tools/bohemia_world26_the_dead_signs.py patches, the screen's deadSigns), the hall's sign is its men "
      "(menSign). 873: the sick town says what it is (settlement_traits.json says.any / any_no_clinic), no planks on an open clinic. S1 to S5 static "

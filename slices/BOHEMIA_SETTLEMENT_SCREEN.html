@@ -447,7 +447,7 @@ var B = {
   clinic: {spr:'medical',     gx:2, gy:0, name:'THE CLINIC', short:'heals faster'},
   stall:  {spr:'swapmeet',    gx:0, gy:1, name:'THE STALL',  short:'buy, sell'},
   barber: {spr:'commercial',  gx:2, gy:1, name:'THE BARBER', short:'1 battery'},
-  train:  {spr:'firestation', gx:0, gy:2, name:'THE YARD',   short:'lessons for your men'},   /* WORLD 26 (ask row 871): Battle Brothers' training hall (slices/bohemia_town_yard.js) */
+  train:  {spr:'firestation', gx:0, gy:2, name:'THE YARD',   short:'drills one man, five fights'},   /* WORLD 26 (ask row 871): Battle Brothers' training hall (slices/bohemia_town_yard.js); WORLD 29 12/6 (rule 546): one lesson, by the man */
   dogs:   {name:'THE KENNEL',   short:'war dogs'},   /* WORLD 26 (ask row 871): Battle Brothers' kennel, its dogs sold here (slices/bohemia_dog_stall.js kennel) */
   bar:    {spr:'truckstop',   gx:1, gy:2, name:'THE BAR',    short:'a round, a rumour'},
   arms:   {name:'GUNS AND PLATE', short:'buy, sell'},
@@ -3711,6 +3711,19 @@ function spreadFolk(out){
   var h = personH(), mx = Math.max(h*.34, 31/(view.s || 1)), my = h*.3, placed = out.filter(function(p){ return p.keeper; });
   var cx2 = Math.max(h*.34, 44/(view.s || 1)), cy2 = Math.max(h*.3, 30/(view.s || 1));   /* the crowd, who have no door of their own: a finger's 44 points each (EYES' rule 150 at the fit) */
   var clash = function(x, y){ return placed.some(function(q){ return Math.abs(q.x - x) < mx && Math.abs(q.y - y) < my; }); };
+  /* WORLD 29 12/6 (VAMILY rule 545 inside the towns: 'every shop is where it looks like it is'; research
+     records/BOHEMIA_WORLD_29_THE_TRAINING_YARD_RESEARCH_AND_DESIGN_12_6_26.md). MEASURED: in all five fortresses, both shapes, the gun
+     shop and the barber upstairs share one street door (COOK EIGHT's two trades a building), so their two keepers stood on ONE spot: a
+     finger there opened the gun shop and the barber's man was behind him. Now a keeper whose spot is an earlier keeper's steps one body
+     aside along the same front, onto open ground, never off his own building's width; the first keeper keeps the door */
+  placed = [];
+  out.forEach(function(p){ if(!p.keeper) return;
+    if(clash(p.x, p.y)){ var b = VAR.boxes[p.k], step = mx * 1.25, done = false;
+      [1, -1, 2, -2, 3, -3].forEach(function(s){ if(done) return; var qx = p.x + s * step, g = groundNear(qx, p.y);
+        if(b && (g.x < b[0] - mx * .5 || g.x > b[2] + mx * .5)) return;   /* on his own building's front */
+        if(Math.abs(g.y - p.y) > my || g.x < 16 || g.x > picW() - 16 || leadBlocked(g.x, g.y) || clash(g.x, g.y)) return;
+        p.x = g.x; p.y = g.y; done = true; }); }
+    placed.push(p); });
   ['post','crowd'].forEach(function(kind){ out.forEach(function(p){ if(!p[kind]) return;
     var clashK = kind === 'crowd' ? function(x, y){ return placed.some(function(q){ return Math.abs(q.x - x) < cx2 && Math.abs(q.y - y) < cy2; }); } : clash;
     if(clashK(p.x, p.y)){ var done = false;
@@ -7071,7 +7084,7 @@ function openB(k, line){
     }   /* __THE_CLINIC_HALVES_BOTH__: the old list's end */
     if(window.BohemiaImplantClinic) BohemiaImplantClinic.sheet(IMPLANT_CLINIC, body, acts);   /* PERKS 6 (rule 524(f)): the parts on the doctor's shelf, under the wounds */
   }
-  else if(k==='train' && window.BohemiaTownYard){ BohemiaTownYard.sheet(TOWN_YARD, body, acts, line); }   /* WORLD 26 (ask row 871): Battle Brothers' training hall, three lessons (slices/bohemia_town_yard.js); the old 'swap a mastery' read a list the map never handed */
+  else if(k==='train' && window.BohemiaTownYard){ BohemiaTownYard.sheet(TOWN_YARD, body, acts, line); }   /* WORLD 29 12/6 (rule 546): one lesson, the man picked through the one picker (rule 547); WORLD 26 (ask row 871): Battle Brothers' training hall (slices/bohemia_town_yard.js); the old 'swap a mastery' read a list the map never handed */
   else if(k==='dogs' && window.BohemiaDogStall){ BohemiaDogStall.kennel(DOG_STALL, body, acts, line); }   /* WORLD 26 (ask row 871): THE KENNEL sells its war dogs (slices/bohemia_dog_stall.js kennel) */
   else if(k==='build'){ return buildSheet(body, acts, line); }   /* __BUILD_ON_THE_SCREEN__ */
   else if(k==='lot'){

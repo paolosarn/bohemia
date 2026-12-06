@@ -5,7 +5,7 @@
    871: the kennel and the yard were drawn (COOK EIGHT 12/4zzk) and could not be opened, and the kennel sold no dog. Now a town opens the
         kennel ('dogs') or the yard ('train') where it has the shop and its picture draws the door (town_mix.json stations.pictured); the
         kennel sells Battle Brothers' war dog every delivery at 0.75 (slices/bohemia_dog_stall.js kennel); the yard is Battle Brothers'
-        training hall, three lessons priced by level (slices/bohemia_town_yard.js, records/target/bb/training_hall.json), paid out by the
+        training hall, one lesson (WORLD 29 12/6, rule 546) priced by level (slices/bohemia_town_yard.js, records/target/bb/training_hall.json), paid out by the
         crew screen's after-fight count (engine/bohemia_home.js trained).
    872: a shut shop wore its front lit (the cross, the scissors and the pole, the glass), and the hall's pistol read as a gun shop. Now a
         shut shop's front comes off at the source (tools/bohemia_world26_the_dead_signs.py: COOK's own render of the building before the
@@ -17,16 +17,18 @@
         shape; over 500 games every pictured door opens in every game its town rolled the shop (COOK NINE 12/5), and the shops' roll is byte for byte what it is without the pictured stations
      S2 THE KENNEL IS BATTLE BROTHERS': the kennel row R 0 at 0.75; the three kennel towns are small or medium places (Battle Brothers'
         size for a kennel); a kennel town's every delivery has its dog at the kennel, a town with none has none there
-     S3 THE YARD IS BATTLE BROTHERS': the three lessons +50% 1 / +35% 3 / +20% 5; the course 253 crowns at level 1 and 1106 at level 10
-        (the wiki), the price at the town's 1.0 within a battery; one lesson at a time; the crew screen's count pays it out
+     S3 THE YARD IS BATTLE BROTHERS': RE-AIMED by WORLD 29 12/6 (VAMILY rule 546(b), Paolo: 'just 5 fights... That's the only option
+        you get'): ONE lesson, Rigorous Schooling's +20% for the next 5; the course 253 crowns at level 1 and 1106 at level 10 (the wiki),
+        the drill 0.952 of it, the price at the town's 1.0 within a battery; one lesson at a time; the crew screen's count pays it out
      S4 THE SICK TOWN AGREES: the open-clinic line never says boarded, the no-clinic line exists and says no doctor; the screen asks
         which; no planks on an open clinic
      S5 THE DEAD SIGNS: every town picture with a shut-able shop has its patches, every atlas on disk (the tool's check); the hall's sign
         is its men
      ON THE PAGE (the town screen alone, a phone upright)
      A1 THE KENNEL: Anarchists' kennel opens on a real finger, its keeper speaks, the war dog on its counter at 0.75; two taps buy it
-     A2 THE YARD: the Remnants' yard opens on a real finger with a company of three; THE COURSE for a level 4 man is the price the module
-        says; two taps pay it and the lesson is kept (1.35, 3 fights); a second is refused while it runs; the count pays +35%
+     A2 THE YARD: the Remnants' yard opens on a real finger with a company of three; RE-AIMED by WORLD 29 12/6 (VAMILY rule 546: one
+        lesson, by the man): a tap on RAUL (level 4) puts THE LONG DRILL under him at the price the module says; a tap on it pays and the
+        lesson is kept (1.2, 5 fights); his row is off while it runs; the count pays +20%
      A3 THE SHUT SHOP GOES DARK: Anarchists with its clinic and barber shut: their patches drawn, and on the glass the clinic's front is
         no longer the lit green (PLANTED: window.__DEAD_SIGNS_LIT puts it back and the green reads)
      A4 THE SICK TOWN: sick with its clinic shut, the bar says no doctor; sick with it open, the bar never says boarded
@@ -80,18 +82,20 @@ function statics() {
      K.R === 0 && K.P === 0.75 && sizes.every(s => s === 'small' || s === 'medium') && kennelEvery === 300 && noneElse === 300);
   /* S3 */
   const L = id => Y.lessons.filter(l => l.id === id)[0], c = Y.course_crowns;
-  const lessonsOk = L('bout').mult === 1.5 && L('bout').fights === 1 && L('course').mult === 1.35 && L('course').fights === 3 && L('drill').mult === 1.2 && L('drill').fights === 5;
+  /* RE-AIMED by WORLD 29 12/6 (VAMILY rule 546(b)): the yard's one lesson is Rigorous Schooling, +20% for the next 5; the one-fight and
+     three-fight lessons are gone (Paolo 12/6: 'I don't want 1 fight. I don't want 3 fights, just 5 fights') */
+  const lessonsOk = Y.lessons.length === 1 && !!L('drill') && L('drill').mult === 1.2 && L('drill').fights === 5 && !L('bout') && !L('course');
   const yard = rd('slices/bohemia_town_yard.js'); global.window = undefined;
   const sandbox = { fetch: () => ({ then: () => ({ then: () => ({ catch: () => {} }) }) }) }; const fn = new Function('window', 'fetch', yard + '; return window.BohemiaTownYard;');
   const w0 = {}; fn(w0, sandbox.fetch); const YD = w0.BohemiaTownYard;
   /* the module's own price, fed the file (the module reads it with fetch on the page) */
   const priceOf = (id, lv, m) => Math.max(1, Math.round((c.l1 + (c.l10 - c.l1) / 9 * (lv - 1)) * L(id).of_course * m / Y.crowns_per_battery));
-  const p1 = priceOf('course', 1, 1), p10 = priceOf('course', 10, 1);
+  const p1 = priceOf('drill', 1, 1), p10 = priceOf('drill', 10, 1);
   const srcPrice = /crowns\(level\) \* \(\+L\.of_course \|\| 1\) \* \(mult > 0 \? mult : 1\) \/ \(\(Y && Y\.crowns_per_battery\) \|\| 10\)/.test(yard);
-  let st = HOME.train({}, 'RAUL', 3, { mult: 1.35, fights: 3 }), again = HOME.train(st, 'RAUL', 3, { mult: 1.5, fights: 1 }), paid = HOME.trained(st, 'RAUL', 100);
-  ok('S3 the yard is Battle Brothers\' training hall: the lessons ' + Y.lessons.map(l => l.name + ' +' + Math.round((l.mult - 1) * 100) + '% ' + l.fights).join(', ') + '; the course ' + c.l1 + ' crowns at level 1 (' + p1 + ' batteries) and ' + c.l10 + ' at level 10 (' + p10 +
+  let st = HOME.train({}, 'RAUL', 3, { mult: 1.2, fights: 5 }), again = HOME.train(st, 'RAUL', 3, { mult: 1.2, fights: 5 }), paid = HOME.trained(st, 'RAUL', 100);
+  ok('S3 the yard is Battle Brothers\' training hall: the lessons ' + Y.lessons.map(l => l.name + ' +' + Math.round((l.mult - 1) * 100) + '% ' + l.fights).join(', ') + '; the course ' + c.l1 + ' crowns at level 1 and ' + c.l10 + ' at level 10, the drill ' + p1 + ' and ' + p10 + ' batteries (' + p1 + ', ' + p10 +
      '), the module\'s sum (' + srcPrice + '); kept ' + JSON.stringify(st && st.RAUL) + ', a second refused (' + (again === null) + '), the count pays ' + paid.xp,
-     lessonsOk && c.l1 === 253 && c.l10 === 1106 && p1 === 25 && p10 === 111 && srcPrice && !!YD && st.RAUL.mult === 1.35 && again === null && paid.xp === 135 && paid.store.RAUL.left === 2);
+     lessonsOk && c.l1 === 253 && c.l10 === 1106 && p1 === 24 && p10 === 105 && srcPrice && !!YD && st.RAUL.mult === 1.2 && again === null && paid.xp === 120 && paid.store.RAUL.left === 4);
   /* S4 */
   const T = J('records/target/settlement_traits.json'), sick = (T.traits || []).filter(t => t.id === 'sickness')[0], scr = rd('slices/BOHEMIA_SETTLEMENT_SCREEN.html');
   const pick = /var noDoc = !\(VAR && VAR\.boxes && VAR\.boxes\.clinic && ORDER\.indexOf\('clinic'\) >= 0\);/.test(scr) && /\(noDoc && t\.says\.any_no_clinic\) \|\| t\.says\.any/.test(scr);
@@ -153,14 +157,16 @@ async function townPage() {
     await open(RE, [], 500);
     const y1 = await finger('train'); await p.waitForTimeout(1500);
     if (await p.evaluate(() => BohemiaSettlement.state.open) === 'train') await p.evaluate(() => BohemiaSettlement.open && 0);
-    const yh = await p.evaluate(() => window.__TOWN_YARD || null), man = '#sbody button.act[data-train="RAUL"]';
-    const modP = await p.evaluate(m => BohemiaTownYard.price('course', 4, m), yh ? yh.mult : 1), row = yh && yh.men.filter(m => m.name === 'RAUL')[0];
+    const yh = await p.evaluate(() => window.__TOWN_YARD || null), man = '#yard-pick .cell[data-pick="RAUL"]';   /* WORLD 29 12/6: the man's cell in the one picker (rule 547) */
+    const modP = await p.evaluate(m => BohemiaTownYard.price('drill', 4, m), yh ? yh.mult : 1), row = yh && yh.men.filter(m => m.name === 'RAUL')[0];
     const yb = await p.evaluate(() => BohemiaSettlement._bats());
-    if (await p.$(man)) { await p.tap(man); await p.waitForTimeout(300); await p.tap(man); await p.waitForTimeout(500); }
-    const ya = await p.evaluate(() => ({ t: window.__YARD_TRAINED || null, store: JSON.parse(localStorage.getItem('bohemia.home.trained.v1') || '{}'), bats: BohemiaSettlement._bats(), said: (document.querySelector('#sbody .say p') || {}).textContent, off: !!(document.querySelector('#sbody button.act[data-train="RAUL"]') || {}).disabled }));
+    /* RE-AIMED by WORLD 29 12/6 (rule 546(c), rule 547(b)): the man first, through the one picker, then the one lesson's button */
+    const drillRow = '#yard-pick .mp-go button.mp-fight[data-pay="RAUL"]';
+    if (await p.$(man)) { await p.tap(man); await p.waitForTimeout(400); if (await p.$(drillRow)) await p.tap(drillRow); await p.waitForTimeout(500); }
+    const ya = await p.evaluate(() => ({ t: window.__YARD_TRAINED || null, store: JSON.parse(localStorage.getItem('bohemia.home.trained.v1') || '{}'), bats: BohemiaSettlement._bats(), said: (document.querySelector('#sbody .say p') || {}).textContent, off: (() => { const c = document.querySelector('#yard-pick .cell[data-pick="RAUL"]'); if (c) c.click(); const b = document.querySelector('#yard-pick .mp-go button.mp-fight'); return !!(b && b.disabled && /DRILLING/.test(b.textContent)); })() }));   /* his drill runs: picked again, the button says so and pays nothing */
     const pays = await p.evaluate(() => { const s = JSON.parse(localStorage.getItem('bohemia.home.trained.v1')); return BohemiaHome.trained(s, 'RAUL', 100).xp; });
-    ok('A2 THE YARD: a finger on it opens "' + y1 + '", ' + (yh ? yh.men.length : 0) + ' men; THE COURSE for RAUL (level ' + (row && row.level) + ') ' + (row && row.price) + ' batteries (the module: ' + modP + '); two taps: ' + yb + ' -> ' + ya.bats + ', kept ' + JSON.stringify(ya.store.RAUL) + ', "' + ya.said + '", his row off (' + ya.off + '); his next fight 100 -> ' + pays,
-       y1 === 'train' && yh && yh.men.length === 3 && row && row.level === 4 && row.price === modP && ya.t && yb - ya.bats === row.price && ya.store.RAUL && ya.store.RAUL.mult === 1.35 && ya.store.RAUL.left === 3 && ya.off && pays === 135);
+    ok('A2 THE YARD: a finger on it opens "' + y1 + '", ' + (yh ? yh.men.length : 0) + ' men; THE LONG DRILL for RAUL (level ' + (row && row.level) + ') ' + (row && row.price) + ' batteries (the module: ' + modP + '); two taps: ' + yb + ' -> ' + ya.bats + ', kept ' + JSON.stringify(ya.store.RAUL) + ', "' + ya.said + '", his row off (' + ya.off + '); his next fight 100 -> ' + pays,
+       y1 === 'train' && yh && yh.men.length === 3 && row && row.level === 4 && row.price === modP && ya.t && yb - ya.bats === row.price && ya.store.RAUL && ya.store.RAUL.mult === 1.2 && ya.store.RAUL.left === 5 && ya.off && pays === 120);
     /* A3 THE SHUT SHOP GOES DARK */
     const AN2 = { tier: 'town', name: 'Anarchists', mixFor: 'Anarchists', mix: ['bar', 'dogs'], shops: ['bar', 'dogs'], posts: [] };
     const green = async () => p.evaluate(() => { const d = window.__DEAD_SIGNS_DRAWN && window.__DEAD_SIGNS_DRAWN.clinic; const L = window.__DEAD_LIST_CLINIC; if (!L) return null;

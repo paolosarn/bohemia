@@ -36,7 +36,7 @@ const rd = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
 const SCREENS = [
   { what: 'the pit\'s WHO GOES IN (and the tournament\'s five)', file: 'slices/bohemia_arena_town.js', through: true },
   { what: 'the fight\'s lineup (the crew screen\'s FRONT and BACK: the source of the cell)', file: 'slices/BOHEMIA_ROSTER_SCREEN.html', owed: 'UI TEN (rule 549(e)): fold its own copy of the cell geometry (its lines 57 to 71) onto slices/bohemia_man_picker.js' },
-  { what: 'the yard\'s man (rule 546)', file: 'slices/bohemia_town_yard.js', owed: 'WORLD TWENTY-NINE (rule 546(f)): by the man, BohemiaManPicker.draw with places 1' },
+  { what: 'the yard\'s man (rule 546)', file: 'slices/bohemia_town_yard.js', through: true },   /* WORLD 29 12/6: by the man, BohemiaManPicker.draw with places 1 (gates/the_yard_is_a_building_gate.js plays it) */
   { what: 'the doctor\'s patient and WHO GETS IT for an implant (the clinic)', file: 'engine/bohemia_implant_clinic.js', owed: 'CLINIC ONE (rule 557(c), its NEXT (1)): one man, places 1, the part or the wound card under the rows' },
   { what: 'the hire (a recruit, not yet his man)', file: 'slices/BOHEMIA_SETTLEMENT_SCREEN.html', owed: 'measured next (records/BOHEMIA_UI_ELEVEN_ONE_WAY_TO_PICK_YOUR_MEN_12_6_26.md s6)' }];
 

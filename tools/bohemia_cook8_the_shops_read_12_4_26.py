@@ -68,7 +68,9 @@ SPOTS = os.path.join(R, 'records/target/cook_town_screens/cook8/spots.json')
 KENNEL_IN = ('Cartel', 'Trades', 'Homeless', 'Anarchists', 'Remnants')
 YARD_IN = ('Cartel', 'Mob', 'Remnants', 'Network', 'Caravans')
 # the two new places: (box key, thing name, width m, depth m, fence height m)
-EXTRA = {'dogs': ('kennel', ((5.6, 3.0), (3.8, 2.2)), 1.5), 'train': ('yard_train', ((6.4, 4.0), (4.6, 3.2), (4.0, 2.6), (3.3, 2.4)), 2.2)}   # the last a training corner: it fits between the phone's two corners
+EXTRA = {'dogs': ('kennel', ((5.6, 3.0), (3.8, 2.2)), 1.5), 'train': ('yard_train', ((6.4, 4.0), (4.6, 3.2), (4.0, 2.6), (3.3, 2.4)), 4.0)}   # the last a training corner: it fits between the phone's two corners
+# WORLD 29 12/6 (rule 546(d)): the yard's height is its container gym's (2.6 m) and the sign on its roof (to 4.4 m); the tap box and the
+# walk checks read it (it was the pen's 2.2 m fence)
 # the scenery a placed kennel or yard may stand in place of: what the gates call props (THE SAME BUILDINGS leaves them out), never a
 # tap, a building, a landmark, a tent or shed (a camp's shops), a lamp or a fire (their lights)
 EVICT = re.compile(r'^(wreck|rubble|cart|dumpster|tyres|drums|heap|crates|barrier|cover_jersey|cover_pump|rolled|sandbags|bales|palm\d*|patrol|'
@@ -406,34 +408,73 @@ def kennel(K, n, x0, yf, W, D, h):
 
 
 def yard(K, n, x0, yf, W, D, h):
-    """THE YARD: sand in a post-and-rail fence open to the street, tyre dummies, a tyre run, the pull-up frame, the target, the
-    poles' rack, and the dummy with a television for a head"""
+    """THE YARD IS A BUILDING (WORLD 29 12/6/26, VAMILY rule 546(d), Paolo 12/6: 'this guy didn't even have a building... I didn't
+    even know this was in the game'; research and design records/BOHEMIA_WORLD_29_THE_TRAINING_YARD_RESEARCH_AND_DESIGN_12_6_26.md).
+    MEASURED: COOK EIGHT's yard was an open pen (sand, a post-and-rail fence, tyre dummies, targets): furniture in the square, its only
+    sign a 0.8 m target on a post; seen upright on his phone it was nothing a shop.
+    NOW a steel shipping container fitted out as a gym stands at the back of the ground (Las Vegas built a whole street of shops from
+    them, the Downtown Container Park; Battle Brothers' training hall is a building of the town): a 20-foot box where the ground is
+    wide enough, else a 10-foot; its street side cut open under a roll-up shutter left half up, a heavy bag hanging inside, a
+    mirror on the back wall, a bench; on its roof the yard's sign, the man-shaped target on a board, its bullseye lit at night. Where
+    the ground is deeper than the box, the drill sand in front of it with a tyre dummy and the dummy with a television for a head
+    (analog horror: snow on its screen at night). The box keeps the ground's own footprint, so the found spot, its door and every walk
+    check stand; its height is EXTRA's"""
+    import bohemia_cook_every_town_its_own_screen_10_25_26 as V
     C = M8(K); x1 = x0 + W; y1 = yf + D; bpy = K.bpy
-    bx(K, n + '_sand', C.sand, x0, x1, yf, y1, 0.0, 0.05)
-    for (a, b) in (((x0, y1), (x1, y1)), ((x0, yf), (x0, y1)), ((x1, yf), (x1, y1)), ((x0, yf), (x0 + W * 0.3, yf)), ((x1 - W * 0.3, yf), (x1, yf))):
-        L = math.dist(a, b); k = max(1, int(L / 1.6))
-        for i in range(k + 1):
-            t = i / k; cyl(K, n + '_rp', K.wood, 0.06, 1.1, (a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, 0.55), v=6)
-        for z in (0.5, 1.0): rod(K, n + '_rail', K.wood, (a[0], a[1], z), (b[0], b[1], z), 0.035)
-    for k, x in enumerate((x0 + 0.14 * W, x0 + 0.31 * W)[:2 if W >= 4.0 else 1]):  # tyre dummies with arms
-        cyl(K, '%s_dpost%d' % (n, k), K.wood, 0.07, 1.8, (x, y1 - 1.2, 0.9), v=8)
-        for j in range(3): cyl(K, '%s_dtyre%d_%d' % (n, k, j), K.dark, 0.28, 0.2, (x, y1 - 1.2, 0.55 + j * 0.24), v=12)
-        rod(K, '%s_darm%d' % (n, k), K.wood, (x - 0.45, y1 - 1.2, 1.35), (x + 0.45, y1 - 1.2, 1.25), 0.04)
-    x = x0 + 0.48 * W                                                              # the dummy with a television for a head
-    cyl(K, n + '_tvpost', K.wood, 0.07, 1.4, (x, y1 - 1.2, 0.7), v=8)
-    bx(K, n + '_tvbody', C.cardboard, x - 0.22, x + 0.22, y1 - 1.34, y1 - 1.06, 0.8, 1.45)
-    bx(K, n + '_tv', C.ink, x - 0.27, x + 0.27, y1 - 1.45, y1 - 1.0, 1.45, 1.92)
-    slab(K, n + '_tvglass', C.snow, x, 1.68, 0.4, 0.32, y1 - 1.45, 0.02)
-    for k in range(5): cyl(K, '%s_run%d' % (n, k), K.dark, 0.3, 0.16, (x0 + 0.16 * W + k * 0.1 * W, yf + 0.9 + (k % 2) * 0.55, 0.08), v=12)
-    fx = x1 - 0.22 * W; fw = 0.11 * W                                              # the pull-up frame
-    for sx in (-fw, fw): cyl(K, n + '_fpost', C.steelb, 0.05, 2.15, (fx + sx, y1 - 0.8, 1.075), v=8)
-    rod(K, n + '_fbar', C.steelb, (fx - fw, y1 - 0.8, 2.12), (fx + fw, y1 - 0.8, 2.12), 0.03)
-    bx(K, n + '_prack', K.wood, x1 - 0.5, x1 - 0.3, y1 - 2.6, y1 - 1.6, 0.0, 1.1)
-    for k in range(5): rod(K, '%s_staff%d' % (n, k), K.wood, (x1 - 0.42, y1 - 2.5 + k * 0.2, 0.05), (x1 - 0.5, y1 - 2.5 + k * 0.2, 1.7), 0.025)
-    for k, tx in enumerate((x1 - 0.4 * W,)):                                       # the man-shaped target on its stand
-        for sx in (-0.4, 0.4): rod(K, '%s_tleg%d' % (n, k), K.wood, (tx + sx, y1 - 0.4, 0.0), (tx + sx, y1 - 0.4, 1.0), 0.03)
-        sign_train(K, '%s_tgt%d' % (n, k), tx, 1.55, 0.85, y1 - 0.42)
-    pole_sign(K, n + '_sign', 'train', x0 + W * 0.3 - 0.1, yf - 0.05, h=2.15, w=0.8)
+    paint = V.hexmat(bpy, 'w29_container', (128, 60, 44)); roofp = V.hexmat(bpy, 'w29_container_roof', (104, 54, 42))   # a container's rust red, the roof a step darker: the sun bleaches a pale roof to the concrete's white (measured on the quick render)
+    shut = V.hexmat(bpy, 'w29_shutter', (128, 130, 128)); inside = V.hexmat(bpy, 'w29_inside', (34, 32, 30)); bag = V.hexmat(bpy, 'w29_bag', V.faded('#6a2a24', 0.3))
+    Lc = 6.058 if W >= 6.3 else min(2.991, W - 0.1)                                # a 20-foot box, else a 10-foot (the corner's 3.3 m)
+    Dc = min(2.438, D - 0.06); Hc = 2.591
+    cx0 = x0 + (W - Lc) / 2 if (W >= 6.3 or W < 3.6) else x0 + 0.1                 # a 10-foot box in a wider ground stands at its left
+    cx1 = cx0 + Lc; cyb = y1 - 0.03; cyf = cyb - Dc                                # its street side at cyf
+    front = cyf - yf                                                               # the drill ground in front of it
+    if front > 0.3 or (cx0 - x0 > 0.3) or (x1 - cx1 > 0.3): bx(K, n + '_sand', C.sand, x0, x1, yf, y1, 0.0, 0.05)
+    # the box: floor, back wall, the two ends, the roof; the frame's corner posts and rails
+    bx(K, n + '_floor', K.dark, cx0, cx1, cyf, cyb, 0.0, 0.16)                       # a rubber mat floor: the opening reads dark from the street
+    bx(K, n + '_back', paint, cx0, cx1, cyb - 0.04, cyb, 0.16, Hc - 0.1)
+    for e, xa in (('l', cx0), ('r', cx1 - 0.04)): bx(K, n + '_end' + e, paint, xa, xa + 0.04, cyf, cyb, 0.16, Hc - 0.1)
+    bx(K, n + '_roof', roofp, cx0, cx1, cyf, cyb, Hc - 0.1, Hc)
+    for k in range(int(Lc / 0.6)):                                                 # the roof's shallow ribs, across
+        xr = cx0 + 0.3 + k * 0.6
+        if xr < cx1 - 0.2: bx(K, '%s_rrib%d' % (n, k), paint, xr - 0.04, xr + 0.04, cyf + 0.08, cyb - 0.08, Hc, Hc + 0.025)
+    for sx in (cx0, cx1 - 0.16):
+        bx(K, n + '_post', paint, sx, sx + 0.16, cyf, cyf + 0.16, 0.0, Hc)
+        bx(K, n + '_cast', C.steelb, sx, sx + 0.16, cyf - 0.01, cyf + 0.17, Hc - 0.12, Hc)
+    bx(K, n + '_sill', paint, cx0, cx1, cyf, cyf + 0.12, 0.0, 0.16)
+    # the street side: the roll-up shutter left half up (its slats), the header and the roll's box over it
+    zs = 1.7 if Lc > 3.5 else 1.75
+    bx(K, n + '_shutter', shut, cx0 + 0.16, cx1 - 0.16, cyf + 0.02, cyf + 0.06, zs, Hc - 0.2)
+    for k in range(int((Hc - 0.2 - zs) / 0.11)): bx(K, '%s_slat%d' % (n, k), C.ink, cx0 + 0.16, cx1 - 0.16, cyf + 0.005, cyf + 0.02, zs + 0.1 + k * 0.11, zs + 0.115 + k * 0.11)
+    bx(K, n + '_shutbar', C.steelb, cx0 + 0.16, cx1 - 0.16, cyf - 0.02, cyf + 0.03, zs - 0.05, zs)
+    bx(K, n + '_header', paint, cx0, cx1, cyf, cyf + 0.12, Hc - 0.2, Hc)
+    # inside, seen under the shutter: the heavy bag on its chain from the roof beam, the mirror, the bench
+    bx_ = cx0 + Lc * (0.3 if Lc > 3.5 else 0.36); by_ = cyf + 0.42                 # just inside the opening, where the camera sees it under the shutter (measured: deeper in, the roof hid it)
+    rod(K, n + '_chain', C.steelb, (bx_, by_, Hc - 0.12), (bx_, by_, 1.55), 0.015)
+    cyl(K, n + '_bag', bag, 0.19, 0.95, (bx_, by_, 1.05), v=14)
+    cyl(K, n + '_bagtop', C.ink, 0.2, 0.05, (bx_, by_, 1.54), v=14)
+    slab(K, n + '_mirror', C.glass, cx0 + Lc * 0.7, 1.25, min(1.4, Lc * 0.3), 1.0, cyb - 0.06, 0.02)
+    bulb = C.night('w29_bulb', (70, 64, 56), (255, 196, 120))                     # one bulb on its flex under the roof: somebody drills here at night
+    rod(K, n + '_flex', C.ink, (cx0 + Lc * 0.55, cyf + 0.5, Hc - 0.1), (cx0 + Lc * 0.55, cyf + 0.5, 2.05), 0.01)
+    cyl(K, n + '_bulb', bulb, 0.06, 0.1, (cx0 + Lc * 0.55, cyf + 0.5, 2.0), v=10)
+    bx(K, n + '_bench', K.wood, cx0 + Lc * 0.56, cx0 + Lc * 0.86, cyb - 0.5, cyb - 0.18, 0.16, 0.5)
+    # the sign on the roof: the man-shaped target on its board (COOK EIGHT's yard sign), propped on two legs, its bullseye lit at night
+    sw = 1.3 if Lc > 3.5 else 0.9; sh = SH['train'] * sw; scx = (cx0 + cx1) / 2; sy = cyf + 0.35; sz = Hc + 0.12 + sh / 2
+    for lx in (-0.32, 0.32): rod(K, n + '_sleg', C.steelb, (scx + lx * sw, sy + 0.6, Hc), (scx + lx * sw, sy + 0.04, sz + sh * 0.3), 0.025)
+    sign_train(K, n + '_rsign', scx, sz, sw, sy)
+    slab(K, n + '_eye', C.eye, scx, sz - 0.2 * sw / 1.2, 0.1 * sw, 0.1 * sw, sy - 0.08, 0.02)
+    if front < 0.9: return                                                         # the corner: the box is the yard
+    # the drill sand in front: a tyre dummy at one end, the dummy with a television for a head at the other, the tyre run between
+    xd = x0 + 0.45; yd = yf + min(front * 0.5, 0.8)
+    cyl(K, n + '_dpost', K.wood, 0.07, 1.8, (xd, yd, 0.9), v=8)
+    for j in range(3): cyl(K, '%s_dtyre%d' % (n, j), K.dark, 0.28, 0.2, (xd, yd, 0.55 + j * 0.24), v=12)
+    rod(K, n + '_darm', K.wood, (xd - 0.45, yd, 1.35), (xd + 0.45, yd, 1.25), 0.04)
+    xt = x1 - 0.5
+    cyl(K, n + '_tvpost', K.wood, 0.07, 1.4, (xt, yd, 0.7), v=8)
+    bx(K, n + '_tvbody', C.cardboard, xt - 0.22, xt + 0.22, yd - 0.14, yd + 0.14, 0.8, 1.45)
+    bx(K, n + '_tv', C.ink, xt - 0.27, xt + 0.27, yd - 0.25, yd + 0.2, 1.45, 1.92)
+    slab(K, n + '_tvglass', C.snow, xt, 1.68, 0.4, 0.32, yd - 0.25, 0.02)
+    if W >= 6.3:
+        for k in range(3): cyl(K, '%s_run%d' % (n, k), K.dark, 0.3, 0.16, (x0 + 1.5 + k * 0.75, yf + 0.35 + (k % 2) * 0.4, 0.08), v=12)
 
 
 # ---- where a role is in a scene ---------------------------------------------------------------------------------------------
@@ -458,6 +499,27 @@ def role_things(town, pl, comp):
 def bounds(pl, root):
     objs = [o for o in root.children_recursive if o.type == 'MESH']
     return pl._bounds(objs) if objs else ([0, 0, 0], [-1, -1, -1])
+
+
+SIGNS_SEEN = os.path.join(R, 'records/target/cook_town_screens/cook8/signs.json')
+_SIGNS = {}
+def sign_seen(town, comp, job, cx, cz, sw, sh, yf):
+    """WORLD 29 12/6 (WORLD 26's NEXT (2), rule 545): where a wall sign hangs on the picture, in the composition's own frame (the wide
+    town without its EXT, the upright as shipped), so the town screen's dead-signs tool knows a shut shop's sign exactly (a fortress's
+    barber shares its front with the gun shop: its board was guessed, and missed)"""
+    import bohemia_cook_every_town_tall_and_wide_10_26_26 as T
+    W, H = frame(comp if comp in ('wide', 'tall') else 'wide')
+    a = T.proj(cx - sw / 2, yf, cz + sh / 2, W, H); b = T.proj(cx + sw / 2, yf, cz - sh / 2, W, H)
+    _SIGNS.setdefault(town['name'], {}).setdefault(comp, {})[job] = [int(a[0]), int(a[1]), int(math.ceil(b[0])), int(math.ceil(b[1]))]
+
+
+def signs_save(name):
+    """the signs this run hung in this town, both compositions it laid, into the one record (each town and shape its own entry)"""
+    got = _SIGNS.get(name)
+    if not got: return
+    s = json.load(open(SIGNS_SEEN)) if os.path.exists(SIGNS_SEEN) else {'_about': 'WORLD 29 12/6: every wall sign COOK EIGHT\'s dress() hung, as a box on the picture in the composition\'s own frame (wide: the town frame, add whole.ext; tall: as shipped). Written by tools/bohemia_cook8_the_shops_read_12_4_26.py at each render, read by tools/bohemia_world26_the_dead_signs.py'}
+    for comp, v in got.items(): s.setdefault(name, {})[comp] = v
+    json.dump(s, open(SIGNS_SEEN, 'w'), indent=1, sort_keys=True)
 
 
 def dress(town, pl, K, comp):
@@ -489,6 +551,7 @@ def dress(town, pl, K, comp):
                 else: cz = 4.7; cx = x0 + w * 0.5
                 if hb is not None: cz = min(cz, hb - 0.15 - sh / 2)   # under its own wall's top, over its door
                 pl.here('sign_' + job, SIGNS[job], K, '%s_sign_%s' % (nm, job), cx, cz, sw, yf - 0.01, walk=False)
+                sign_seen(town, comp, job, cx, cz, sw, sh, yf)
             else:                                          # tents, sheds, shacks, the ranch houses: the sign on its own post at the walk, by the door
                 px = (x0 + 0.35) if j == 0 else (x1 - 0.35)
                 pl.here('sign_' + job, pole_sign, K, 'sign_' + job, job, px, yf - 0.35, h=min(3.8, max(2.8, H + 0.9)), w=max(1.4, min(2.2, sw)))
@@ -749,7 +812,7 @@ def render_wide(TT, quick=False):
     R5.OUT = OUT8; load_spots(); WR.patch_wide(); patch('wide'); json.dump = WR._dumpw
     for town in TT:
         WR._LASTW['town'] = town
-        try: d, nn = R5.render_wide(town, quick=quick); print('  rendered wide', town['name'], d, nn, flush=True)
+        try: d, nn = R5.render_wide(town, quick=quick); print('  rendered wide', town['name'], d, nn, flush=True); signs_save(town['name']) if not quick else None
         except WR.T.LayoutBad as ex: print('  NOT RENDERED', town['name'], str(ex), flush=True)
     WR._LASTW['town'] = None; json.dump = WR._orig_dump
 
@@ -885,7 +948,7 @@ def render_tall(TT, quick=False):
     import bohemia_cook_every_town_tall_and_wide_10_26_26 as T
     load_spots(); T.patch_tall(); V.Town = T._Hook; patch('tall')
     for town in TT:
-        try: render_tall3(town, quick=quick, nights_only='--side-nights' in sys.argv)
+        try: render_tall3(town, quick=quick, nights_only='--side-nights' in sys.argv); signs_save(town['name']) if not quick else None
         except T.LayoutBad as ex: print('  NOT RENDERED', town['name'], str(ex), flush=True)
     T._LAST['town'] = None
 
