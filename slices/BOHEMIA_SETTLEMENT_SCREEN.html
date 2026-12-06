@@ -410,6 +410,7 @@ html body #sheet .hire .hstats span.up{color:#0f2a06;font-weight:bold}html body 
 <script src="../engine/bohemia_crew_faces.js"></script>  <!-- RUN TWO [the fresh portraits wired in]: PORTRAIT's fresh portraits, never a crop of a body (rule 115h amended) -->
 <script src="../engine/bohemia_long_injury.js"></script>  <!-- CAMP __THE_CLINIC_HALVES_BOTH__ (rule 241): the wound, its debuff, its days -->
 <script src="../engine/bohemia_condition.js"></script>  <!-- CAMP __THE_CLINIC_HALVES_BOTH__: who is hurt, from the company's own condition -->
+<script src="../engine/bohemia_wait.js"></script>  <script src="bohemia_wait_strip.js"></script>  <!-- CAMP NINE, the wait (rule 567(b)): 1 HOUR, TILL MORNING, TILL HEALED at the top of a rest, and each man's bar -->
 <script src="../engine/bohemia_implant_clinic.js"></script>  <!-- PERKS 6 12/6 (rule 524(f)(g)): the doctor sells and fits the parts -->
 <script src="../engine/bohemia_the_punch.js"></script>  <!-- PERKS EIGHT 12/6 (rule 531(c)-(e)): the man who punches a perk out stands in his building of his town -->
 <script src="../engine/bohemia_unique_name.js"></script>  <!-- FIXES item 10 (rule 351(b)): no two men in the company share a name; the hire lock below names a taken man with a new surname -->
@@ -7134,6 +7135,26 @@ function openB(k, line){
        left (rounded up, the hired medic a day more) and the debuff with them (BohemiaCondition.treat). The old list stays for an
        older caller that hands its own. ==== */
     var CW = window.BohemiaCondition ? BohemiaCondition.wounded() : [];
+    /* CAMP NINE, THE DOCTOR'S PATCH (VAMILY rule 567(b), Paolo 12/6: the rest 'completely broken'; 'The town's doctor heals for batteries
+       when he would rather pay than wait', records/BOHEMIA_CAMP_NINE_THE_WAIT_12_6_26.md s3): every man's lost blood back now, her medicine
+       not his bag (engine/bohemia_condition.js patch), priced at the doses it would take him times doctor_battery_per_dose, times this
+       town's price; the wounds stay the counter below (Battle Brothers' temple, the days halved) */
+    var PQ = window.BohemiaCondition && BohemiaCondition.patchQuote ? BohemiaCondition.patchQuote(traitMult().buy || 1) : null;
+    var patchSpoke = false;   /* she says one line on her sheet, never two */
+    if(PQ && PQ.hp > 0 && !(S.wounded && S.wounded.length)){
+      if(!CW.length){ body.appendChild(speak(k, line || "Sit them down. I'll stitch the cuts and put the blood back in them. My medicine, mijo, so it costs.")); patchSpoke = true; }   /* draft:true */
+      var pr = document.createElement('div'); pr.className = 'slots'; pr.textContent = 'PATCH THEM UP: ' + PQ.hp + ' blood back on ' + PQ.men + (PQ.men === 1 ? ' man' : ' men') + ', now, her medicine. Waiting it out costs ' + PQ.doses + ' of your meds and the hours.'; acts.appendChild(pr);
+      var pb = act('Patch them up: all their blood back now', moneyWord(PQ.price), function(){
+        var q = BohemiaCondition.patchQuote(traitMult().buy || 1);
+        if(bats() < q.price) return openB('clinic', 'That costs ' + moneyWord(q.price) + ', and you only have ' + bats() + '.');
+        P.debit(S.purse, 'electricity', q.price, 'clinic:patch', S.place.name, S.day);
+        var r = BohemiaCondition.patch();
+        window.__DOCTOR_PATCHED = { price: q.price, hp: q.hp, healed: r ? r.healed : 0, men: r ? r.men : 0, at: Date.now(), n: ((window.__DOCTOR_PATCHED && window.__DOCTOR_PATCHED.n) | 0) + 1 };
+        post('clinic', {who:'all', patch:true, hp:q.hp, price:q.price}); shelf();
+        openB('clinic', 'Done. ' + q.hp + ' blood back in them, every cut closed and wrapped. What is left is the wounds, and those take days.');   /* draft:true */
+      }, bats() < PQ.price);
+      pb.dataset.patch = String(PQ.price); acts.appendChild(pb);
+    }
     if(CW.length && !(S.wounded && S.wounded.length)){
       var climbL = {}; try{ climbL = JSON.parse(localStorage.getItem('bohemia.climb.v1') || '{}') || {}; }catch(e){}
       body.appendChild(speak(k, line || "Let me see them. Least I can do is stop the infection. You definitely don't want that pus bomb to explode. My own medicine, mijo; yours stays in your bag."));   /* CAMP EIGHT (rule 564): the clinic is her shelf, paid in batteries */
@@ -7160,7 +7181,7 @@ function openB(k, line){
     } else {
     /* ==== end __THE_CLINIC_HALVES_BOTH__ (the old list, for an older caller, follows) ==== */
     var hurt = woundedList();
-    body.appendChild(speak(k, line || (hurt.length ? 'Leave them with me. If you can pay, I can cut the time in half.'
+    if(!patchSpoke) body.appendChild(speak(k, line || (hurt.length ? 'Leave them with me. If you can pay, I can cut the time in half.'
       : (window.BohemiaImplantClinic && BohemiaImplantClinic.carries(IMPLANT_CLINIC) ? BohemiaImplantClinic.idleLine() : 'Nobody in your crew is hurt right now, thank God. Come back when somebody is.'))));   /* PERKS 6: a clinic with parts never sends him away */
     hurt.forEach(function(w){
       var price = clinicPrice(w), cut = Math.ceil(w.days/2) - ((S.hired && S.hired.medic) ? 1 : 0);

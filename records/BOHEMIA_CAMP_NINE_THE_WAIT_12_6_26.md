@@ -80,5 +80,33 @@ hour's heal counted once (the module's own healed total equals the blood that ca
 runs and never runs after it stops; nobody hurt, 1 HOUR moves 60 minutes and TILL MORNING lands on 06:00; the strip's man bars match
 the condition; the doctor's PATCH THEM UP takes its price and gives the blood back, the bag untouched. Pictures at both sizes.
 
+## 5. WHAT SHIPPED (BUILD 12/6zzzs THE WAIT WORKS), and what it found on the way
+
+- **engine/bohemia_wait.js** (new, the one door): plan, check, estimate, morning, the words. Node-testable.
+- **engine/bohemia_condition.js**: company() says `healed` (blood, armour and every fresh wound), `wounds`, `woundDays`, `list` (one
+  line a man); `stuck` counts an open wound as waiting on medicine; `patch()` and `patchQuote()` (the doctor's own medicine,
+  `cure({theirs})`); records/target/bb/condition.json `doctor_battery_per_dose` 3 (draft, TUNING's).
+- **slices/BOHEMIA_CITY_WORLD.html** (the camp's own block): CAMP.wait (HEAL starts TILL HEALED), campDone asks BohemiaWait.check,
+  campStopNow (the hour, the morning, his tap), campWaitPick, waitPost (BOHEMIA_WAIT to the rest's screen), the last beat of a wait
+  with a time takes only what is left (TILL MORNING lands on 06:00), BohemiaMapCamp.wait/pick.
+- **A SECOND BUG FOUND AND FIXED AT THE ROOT (rule 567(d) 'nothing double-counts')**: the day loop clamps a tick at 22:00 and DROPPED
+  the rest of it, while advance() had already handed the whole hour to the healing, the parties, the carcass and the cool place. A
+  camp started off the hour lost those minutes every night (an hour from 21:17 moved the clock 43 minutes and healed 60). advance()
+  now keeps the tail and ticks it on the new day after the night's reckoning (window.__CLOCK_DROPS_TAIL: the way it was).
+- **slices/bohemia_wait_strip.js** (new): the strip on THE STANDARD (u-panel, u-btn, the gold pick, t1/t2, no hand-typed type),
+  three keys, the state line, the clock, each man's bar (BohemiaCondition.drawBar) with his wound in days; only the keys take a
+  finger (a pinch or a pan goes through to the ground: THE CAMP READS AT A GLANCE G7 on its side caught it covering the pinch).
+- **slices/BOHEMIA_SETTLEMENT_SCREEN.html**: loads the module and the strip; the clinic's PATCH THEM UP (her price at the town's
+  buy multiplier; she speaks once on her sheet).
+- **slices/bohemia_camp_look.js**: the tape's stop word is the stop's (MORNING, AN HOUR GONE, PAUSED, EVERYONE WHOLE).
+- **slices/bohemia_phone.js**: the phone's camp word reads STOPPED for a wait he stopped or that ran out, WHOLE when healed.
+
+THE GATE (gates/the_wait_works_gate.js, in the suite as THE WAIT WORKS): 21 of 21, phone 390 x 844 and laptop 1366 x 768, real
+taps. W1 measured: DAY 1 06:17 -> DAY 2 06:17, exactly 1,440 minutes over 24 beats, one night billed, the top bar's clock
+'DAY 1 09:17' -> 'DAY 1 13:17' while it ran, 90 blood back at 10 an hour, the wound 1 -> 0 days, the bag 20 -> 15 (5.5 doses owed,
+5 whole taken, 0.5 carried; the module's count 5), healed counted 90, then the clock stood. --plant: the old stop and the dropped
+tail turn N2 and W1 red (2 of 2). Pictures: records/target/camp9/ (CAMP_NINE_THE_WAIT.webp, the before and after on the phone;
+_LAPTOP; AFTER_3_TOWN_TILL_MORNING, AFTER_5_THE_DOCTOR, AFTER_6_ROAD_HEALED).
+
 [bb Battle Brothers: lost hit points come back 1 an hour marching, 2 camped; an injury heals by days on one medicine a day; the temple halves the days for crowns]
 [analog horror: a trail camera on a motel lot, the timestamp running in the corner, three shapes on the mattresses not moving, the light going and coming back]

@@ -10393,6 +10393,16 @@ GATES = [
      "not, and their places in the cap go to his fighters (the live fight headless: 9 + 3 on the road, 12 at a lair); the door and the "
      "danger read ask the camp book; every one of the eighteen has its 'gone' line and his job's price on the end screen; the meet card "
      "says it (--plant: K1 K2 K4 red). about 10 s", True),
+    ('THE WAIT WORKS', ['node', 'gates/the_wait_works_gate.js'],
+     "CAMP NINE gate, 12/6, VAMILY rule 567(b)(d) (Paolo 12/6: 'The mechanic of having time pass and camping in a town and healing in a "
+     "town is just completely broken, bro. So fix that.'; records/BOHEMIA_CAMP_NINE_THE_WAIT_12_6_26.md). The module: 1 HOUR, TILL MORNING "
+     "(06:00) and TILL HEALED (blood, armour AND every wound) and its math; the demo, phone upright and a laptop, his HEAL and the strip's keys "
+     "tapped: a hurt company in a town waits 24 hours (a wound of a day): the clock exactly 1,440 minutes across the night (billed once, the "
+     "hour's tail kept), the top bar's clock running, the blood by the table's camped rate, the wound closed, the bag down by the table and by "
+     "what the module gave, healed counted once, then the clock stands and his man says why with his face; nobody hurt 1 HOUR is 60 minutes; "
+     "TILL MORNING lands on 06:00; a tap on the running key stops it; each man's bar and wound days on the strip; the doctor's PATCH THEM UP "
+     "takes its price and gives the blood back with his bag untouched; a road camp heals a wound to the end. --plant: the old stop (healed read "
+     "as done) and the clock that dropped the hour's tail, N2 and W1 red. about 4 min", True),
     ('HEAL IS WARM OFF A FIGHT',['node', 'gates/heal_is_warm_off_a_fight_gate.js'],
      "CAMP FIVE gate, 12/4, rule 482 ('HEAL never slow', CAMP FOUR's NEXT 'HEAL cold'). The demo upright, two men hurt with no fight: "
      "the map asks the shell's warm-up the first time it is quiet with a man mending (once a page load), HEAL takes the page read ahead "

@@ -56,7 +56,7 @@
   var DEF = { hp_per_hour_march: 1, hp_per_hour_camp: 2, cook_hp_per_hour: 1, armour_per_hour: 3, camp_repair_mult: 2, durability_per_tape: 15,
               blacksmith_repair_mult: 1.2, blacksmith_tape_mult: 0.8, surgeon_injury_days: 1, struck_down_hp_left: 1, unknown_hp_max: 55,
               bars_hide_at: 0.87, camp_done_at: 0.99, knockdown_free: 0, knockdown_hp_roll_min: 1, knockdown_hp_roll_max: 2, knockdown_hp_cap: 0,
-              hp_per_dose: 20, wound_dose_per_day: 1 };
+              hp_per_dose: 20, wound_dose_per_day: 1, doctor_battery_per_dose: 3 };
   var RATE = {}; for (var dk in DEF) RATE[dk] = DEF[dk];
   /* the crew list's names and kit (ours.json, the fight's own list) and every armour piece's durability (armor.json) */
   var D = { crew: null, looks: null, armour: null, asked: {}, rates: false };
@@ -309,14 +309,23 @@
     var A = D.armour || {};
     return { hpMax: (m.stats && +m.stats.hp > 0) ? +m.stats.hp : RATE.unknown_hp_max, armMax: (body ? A['body:' + body] | 0 : 0) + (head ? A['head:' + head] | 0 : 0) };
   }
+  /* CAMP NINE 12/6 (VAMILY rule 567, Paolo 12/6: 'having time pass and camping in a town and healing in a town is just completely broken';
+     records/BOHEMIA_CAMP_NINE_THE_WAIT_12_6_26.md s1 item 1). MEASURED: the camp's stop read `done` (99 percent of blood and armour), and
+     a fresh wound is neither, so a rest ended with a 4-day wound at 3.79 and his man said 'Everybody's patched up'. NOW the company also
+     says `healed`: done AND every fresh wound closed (Battle Brothers heals an injury by DAYS, bb_all/1936); `wounds` the open ones,
+     `woundDays` the longest; `list` one line a man (his own bar for the wait's strip, rule 567(b) 'each man's bar filling where he can
+     see it'); and an open wound waits on medicine like lost blood (`stuck`). `done` keeps rule 278's meaning. */
   function company(origin) {
-    var s = get(), L = members(origin), sum = { men: L.length, hp: 0, hpMax: 0, arm: 0, armMax: 0, hurt: 0, broken: 0, names: [], lowest: 1, lowestOf: null }, hpLow = false, armLow = false;
+    var s = get(), L = members(origin), sum = { men: L.length, hp: 0, hpMax: 0, arm: 0, armMax: 0, hurt: 0, broken: 0, names: [], lowest: 1, lowestOf: null, wounds: 0, woundDays: 0, list: [] }, hpLow = false, armLow = false;
     L.forEach(function (e) {
       var r = s.men[e.key], hpMax, armMax, lostHp = 0, lostArm = 0;
       if (r) { hpMax = r.hpMax; armMax = (r.armHMax || 0) + (r.armBMax || 0); lostHp = r.lostHp || 0; lostArm = (r.lostH || 0) + (r.lostB || 0); }
       else { var w = wholeOf(e); hpMax = w.hpMax; armMax = w.armMax; }
       sum.hpMax += hpMax; sum.hp += hpMax - lostHp; sum.armMax += armMax; sum.arm += armMax - lostArm;
       if (lostHp >= 0.5) sum.hurt++; if (lostArm >= 0.5) sum.broken++; sum.names.push(e.key);
+      var wd = r && r.wound && r.wound.left > 1e-6 ? r.wound.left : 0; if (wd > 0) { sum.wounds++; if (wd > sum.woundDays) sum.woundDays = wd; }
+      sum.list.push({ key: e.key, name: e.main ? 'YOU' : String((r && r.shown) || (e.man && e.man.name) || e.key), main: !!e.main, look: (e.man && e.man.look) || (r && r.look) || null,
+        hp: hpMax - lostHp, hpMax: hpMax, arm: armMax - lostArm, armMax: armMax, wound: wd > 0 ? { mark: r.wound.mark, left: wd, of: r.wound.of || wd } : null });
       /* CAMP [healing stops itself at full] (rule 278(a)): the man furthest from whole, his hit points or his armour, whichever is less */
       var hpF = hpMax > 0 ? (hpMax - lostHp) / hpMax : 1, armF = armMax > 0 ? (armMax - lostArm) / armMax : 1, lo = Math.min(hpF, armF);
       if (lo < sum.lowest) { sum.lowest = lo; sum.lowestOf = e.key; }
@@ -329,8 +338,10 @@
     /* CAMP EIGHT (rule 564): NOTHING LEFT TO HEAL WITH. Not whole, and every part still short waits on a count that is empty (the hurt
        on medicine, the broken on tape): the camp's clock has nothing to run for (the map's campDone stops it and a man says why) */
     var noMeds = Math.max(0, (sum.meds || 0) - s.medDebt) <= 0, noTape = Math.max(0, (sum.tape || 0) - s.debt) <= 0;
-    sum.stuck = !sum.done && (!hpLow || noMeds) && (!armLow || noTape);
-    sum.stuckOn = sum.stuck ? [].concat(hpLow ? ['meds'] : [], armLow ? ['tape'] : []) : [];
+    sum.healed = sum.done && sum.wounds === 0;   /* CAMP NINE (rule 567): nothing left to heal, the wounds too */
+    var medsWait = hpLow || sum.wounds > 0;   /* CAMP NINE: an open wound heals a day a dose, so it waits on the bag too */
+    sum.stuck = !sum.healed && (!medsWait || noMeds) && (!armLow || noTape);
+    sum.stuckOn = sum.stuck ? [].concat(medsWait ? ['meds'] : [], armLow ? ['tape'] : []) : [];
     sum.dead = s.dead.length;
     return sum;
   }
@@ -399,7 +410,9 @@
       if (cut > 0) { plan.push([m, 'w', cut, k, halveIt && !(o.woundDays > 0)]); doses += cut * R.dosePerWoundDay; }
     }
     if (worst) { plan.push(worst); doses += worst[2] * R.dosePerWoundDay; }
-    var MD = dose(s, doses), r = { healed: 0, men: 0, wounds: 0, closed: 0, name: null, days: 0, spent: MD.spent, noMeds: doses > 0 && !(MD.f > 0) };
+    /* CAMP NINE (rule 567(b) 'the town's doctor heals for batteries'): o.theirs is the doctor's own medicine, paid in batteries at her
+       counter (patch below), so his bag is not asked */
+    var MD = o.theirs ? { f: 1, spent: 0 } : dose(s, doses), r = { healed: 0, men: 0, wounds: 0, closed: 0, name: null, days: 0, spent: MD.spent, noMeds: doses > 0 && !(MD.f > 0) };
     plan.forEach(function (p) { var m = p[0], d = p[2] * MD.f; if (!(d > 0)) return; men[p[3]] = 1;
       if (p[1] === 'h') { m.lostHp = Math.max(0, m.lostHp - d); if (m.lostHp < 1e-6) m.lostHp = 0; r.healed += d; return; }
       r.wounds++; if (p[4]) m.wound.treated = (m.wound.treated | 0) + 1;
@@ -408,6 +421,17 @@
     r.men = Object.keys(men).length; s.healed += r.healed; put(s); notify();
     return r;
   }
+  /* THE DOCTOR'S PATCH (CAMP NINE 12/6, VAMILY rule 567(b): 'The town's doctor heals for batteries when he would rather pay than wait';
+     records/BOHEMIA_CAMP_NINE_THE_WAIT_12_6_26.md s3). Every living man's lost blood back now, with her medicine, never his bag; the
+     price is the doses it would take from his bag (hp_per_dose) times doctor_battery_per_dose (condition.json, TUNING's row): a dose
+     is a battery at the stall, so paying is dearer than waiting and costs no time. Wounds stay the clinic's other counter (treat). */
+  function patchQuote(price) {
+    var s = get(), hp = 0, men = 0;
+    for (var k in s.men) { var m = s.men[k]; if (m && !deadIn(s, k) && m.lostHp > 1e-6) { hp += m.lostHp; men++; } }
+    var doses = RATE.hp_per_dose > 0 ? Math.ceil(hp / RATE.hp_per_dose - 1e-9) : 0, mult = +price > 0 ? +price : 1;
+    return { hp: Math.round(hp), men: men, doses: doses, price: Math.ceil(doses * RATE.doctor_battery_per_dose * mult - 1e-9) };
+  }
+  function patch() { return cure({ hp: 'all', theirs: true }); }
   /* A FITTING GONE WRONG (PERKS 6, 12/6; VAMILY rule 524(g), Paolo 12/6: 'have it fair, tough, but not often... let's say a 15-day
      debuff, some calm shit'): the doctor's bad job is a fresh wound like a fight's, one of the injury table's own temporary rows (row,
      engine/bohemia_long_injury.js freshOf), its days counted down by the map's clock, its penalty fading with them, halved at any
@@ -525,7 +549,7 @@
   }
   /* ==== end __THE_SMITH_MENDS__ ==== */
   root.BohemiaCondition = { broken: broken, mend: mend, KEY: KEY, RATE: RATE, DEF: DEF, D: D, load: load, get: get, canon: canon, afterFight: afterFight, named: named, handOver: handOver,
-    condFor: condFor, injuryOf: injuryOf, wake: wake, wounded: wounded, treat: treat, cure: cure, medsNow: medsNow, operated: operated, halve: halve, bars: bars, drawHeadBars: drawHeadBars, hpCut: hpCut, isDead: isDead, dead: dead, rates: rates, laidUpDays: laidUpDays, elapse: elapse, members: members, company: company,
+    condFor: condFor, injuryOf: injuryOf, wake: wake, wounded: wounded, treat: treat, cure: cure, patch: patch, patchQuote: patchQuote, medsNow: medsNow, operated: operated, halve: halve, bars: bars, drawHeadBars: drawHeadBars, hpCut: hpCut, isDead: isDead, dead: dead, rates: rates, laidUpDays: laidUpDays, elapse: elapse, members: members, company: company,
     says: says, drawBar: drawBar, forget: forget, last: last };
   try { if (root.document) setTimeout(load, 0); } catch (e) {}
 })(typeof window !== 'undefined' ? window : this);

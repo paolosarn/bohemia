@@ -897,7 +897,8 @@
     var ext = K.ext;
     var l0 = corner || ext ? null : 'DAY ' + day + '  ' + clock;   /* the clock line (draft:true) */
     var l1 = corner ? (whole ? 'STOP  ' : '') + clock : (whole ? 'STOP' : '+' + hrs + (hrs === 1 ? ' HOUR' : ' HOURS'));
-    var l2 = corner ? (whole ? 'EVERYONE WHOLE' : '+' + hrs + (hrs === 1 ? ' HOUR' : ' HOURS')) : (whole ? 'EVERYONE WHOLE' : null);   /* draft:true */
+    var wWord = (whole && K.info.whole.word) ? String(K.info.whole.word) : 'EVERYONE WHOLE';   /* CAMP NINE, the wait (rule 567(b)): why the clock stopped (the hour, the morning, everyone whole) */
+    var l2 = corner ? (whole ? wWord : '+' + hrs + (hrs === 1 ? ' HOUR' : ' HOURS')) : (whole ? wWord : null);   /* draft:true */
     var showTape = a2 > 0;
     var key = [l0, l1, l2, night, showTape].join('|');
     var F = 'BohemiaROM,BohemiaCasing,ui-monospace,monospace';

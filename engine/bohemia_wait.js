@@ -1,0 +1,70 @@
+/* BOHEMIA WAIT -- THE ONE DOOR FOR TIME PASSING (CAMP NINE, 12/6/26; VAMILY rule 567(b), Paolo 12/6: 'The mechanic of having time
+   pass and camping in a town and healing in a town is just completely broken, bro. So fix that.').
+   Record: records/BOHEMIA_CAMP_NINE_THE_WAIT_12_6_26.md (s1 what was broken, s2 Battle Brothers, s3 the design).
+   MEASURED BEFORE: the camp's clock stopped the hour blood and armour were full (a 4-day wound left at 3.79 days), and stood still
+   from its first second when nobody was hurt; HEAL was the only control and it meant 'until the blood is back'.
+   THIS FILE DECIDES WHAT A WAIT IS AND WHEN IT STOPS, for the town's rest and the road's camp alike. The map's camp hour
+   (slices/BOHEMIA_CITY_WORLD.html campHour/campDone) asks it every hour; nothing else decides when the clock stops. The clock it reads
+   is the day loop's own, made continuous (day x 1440 + its minute, which runs from 22:00 of the night before: the night is played).
+     BohemiaWait.KINDS                      'hour', 'morning', 'healed'
+     BohemiaWait.plan(kind, now, sum)       a wait: { kind, from, until (a clock minute, or null for 'healed'), meds0 }
+     BohemiaWait.check(plan, now, sum)      null while it runs; else { why: 'hour'|'morning'|'healed'|'empty', on } (on: what the
+                                            bag is empty of, from the company's stuck list)
+     BohemiaWait.estimate(sum, rates)       TILL HEALED's own math: { hours, doses, short } from the condition's rates
+                                            (BohemiaCondition.rates({camped:true})): the slowest man's blood or wound, and the doses it
+                                            all takes (a dose for every hp_per_dose hit points, wound_dose_per_day for every wound day)
+     BohemiaWait.morning(now)               the next 06:00 after now
+     BohemiaWait.word(why) / line(why, n)   the strip's word and one of his men's line for a stop (words are attempts, draft:true)
+   Battle Brothers first (rule 499(h)): the camp runs until you break it or something needs you; hit points come back by the hour,
+   an injury by the day on one medicine a day (bb_all/0160, 1253, 1936). Ours stops on the target he picked. */
+(function (root) {
+  'use strict';
+  var KINDS = ['hour', 'morning', 'healed'];
+  var DAY = 1440, MORNING = 6 * 60;
+  /* draft:true: what the strip says on a stopped wait, and the line one of his men says with his face */
+  var WORDS = { hour: 'AN HOUR GONE', morning: 'MORNING', healed: 'EVERYONE WHOLE', rest: 'NOBODY HURT', empty: 'NO MEDS', tape: 'NO TAPE', held: 'PAUSED' };
+  var LINES = {
+    hour: ['That\'s the hour, jefe.', 'Hour\'s up. What now?'],
+    morning: ['Morning, jefe. Sun\'s up.', 'Sun\'s coming up. Let\'s move.'],
+    healed: ['Everybody\'s healed up, wounds and all.', 'That\'s everybody patched, wounds closed. Road\'s waiting.']
+  };
+  function morning(now) { now = +now || 0; var m = ((now % DAY) + DAY) % DAY, base = now - m; return m < MORNING ? base + MORNING : base + DAY + MORNING; }
+  function plan(kind, now, sum) {
+    if (KINDS.indexOf(kind) < 0) kind = 'healed';
+    now = +now || 0;
+    return { kind: kind, from: now, until: kind === 'hour' ? now + 60 : kind === 'morning' ? morning(now) : null, meds0: sum && sum.meds != null ? sum.meds | 0 : null };
+  }
+  function check(p, now, sum) {
+    if (!p) return null;
+    if (p.kind === 'healed') {
+      if (!sum) return null;
+      if (sum.healed) return { why: 'healed' };
+      if (sum.stuck) return { why: 'empty', on: (sum.stuckOn || []).slice() };
+      return null;
+    }
+    if ((+now || 0) >= p.until) return { why: p.kind };
+    /* the bag ran dry DURING this wait, with men still hurt: that needs him (rule 567(b) 'medicine out'). A wait he started on an empty
+       bag runs: he asked for the hour, not the healing */
+    if (sum && sum.stuck && (p.meds0 | 0) > 0 && (sum.meds | 0) <= 0) return { why: 'empty', on: (sum.stuckOn || []).slice() };
+    return null;
+  }
+  function estimate(sum, R) {
+    if (!sum || !sum.list || !R) return null;
+    var hours = 0, doses = 0;
+    sum.list.forEach(function (m) {
+      var lost = Math.max(0, (m.hpMax || 0) - (m.hp || 0)), arm = Math.max(0, (m.armMax || 0) - (m.arm || 0)), wd = m.wound ? Math.max(0, m.wound.left || 0) : 0;
+      var h = Math.max(R.hp > 0 ? lost / R.hp : 0, wd * 24, R.armour > 0 ? arm / R.armour : 0);
+      if (h > hours) hours = h;
+      doses += lost * (R.dosePerHp || 0) + wd * (R.dosePerWoundDay || 0);
+    });
+    var need = Math.ceil(doses - 1e-9), have = sum.meds == null ? null : sum.meds | 0;
+    return { hours: Math.ceil(hours - 1e-9), doses: need, have: have, short: have != null && need > have };
+  }
+  function word(why) { return WORDS[why] || WORDS.held; }
+  function line(why, n) { var L = LINES[why]; return L ? L[Math.abs(n | 0) % L.length] : null; }
+  /* how long, said the plain way: '3 H', '2 DAYS', 'ABOUT 4 DAYS' (draft:true) */
+  function said(hours) { hours = Math.max(0, Math.ceil(hours || 0)); if (hours < 24) return hours + ' H'; var d = Math.round(hours / 24 * 2) / 2; return (d === 1 ? '1 DAY' : (d % 1 ? d.toFixed(1) : d) + ' DAYS'); }
+  var API = { KINDS: KINDS, plan: plan, check: check, estimate: estimate, morning: morning, word: word, line: line, said: said, WORDS: WORDS, LINES: LINES, VERSION: 'camp9-12/6/26' };
+  if (typeof module !== 'undefined' && module.exports) module.exports = API;
+  root.BohemiaWait = API;
+})(typeof window !== 'undefined' ? window : (typeof globalThis !== 'undefined' ? globalThis : this));

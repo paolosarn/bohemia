@@ -1819,7 +1819,7 @@
     if (cx) { var rdOn = scr === 'camp' && !!(s && s.campWhole); if (rdOn !== cx.classList.contains('road')) { cx.classList.toggle('road', rdOn); if (rdOn) { window.__PHONE_ROAD_SHOWN = (window.__PHONE_ROAD_SHOWN | 0) + 1; try { window.postMessage({ type: 'BOHEMIA_SFX', ev: 'phone_open' }, '*'); } catch (_e) {} } } }   /* CAMP FOUR __CAMP_WAITS_FOR_HIM__ (rule 472(c)): everyone whole, the band is the road */
     var k = H.el.querySelector('.home .clk');
     if (k && s) {
-      var g = k.querySelector('.g'); g.textContent = scr === 'map' ? (running ? 'GOING' : 'STOPPED') : scr === 'camp' ? (s.campWhole ? 'WHOLE' : 'RESTING') : scr === 'town' ? 'IN TOWN' : ''; g.classList.toggle('go', running && scr === 'map'); }   /* draft:true; CAMP FOUR: WHOLE, the new state's word, when the clock has stopped (465: RESTING kept as it was) */
+      var g = k.querySelector('.g'); g.textContent = scr === 'map' ? (running ? 'GOING' : 'STOPPED') : scr === 'camp' ? (s.campWhole ? (s.campWhole.why && s.campWhole.why !== 'healed' && s.campWhole.why !== 'rest' ? 'STOPPED' : 'WHOLE') : 'RESTING') : scr === 'town' ? 'IN TOWN' : ''; g.classList.toggle('go', running && scr === 'map'); }   /* draft:true; CAMP FOUR: WHOLE, the new state's word, when the clock has stopped (465: RESTING kept as it was) */
     [].forEach.call(H.el.querySelectorAll('.home .app'), function (b) {
       var a = b.dataset.app, off = false;
       if (a === 'play') {

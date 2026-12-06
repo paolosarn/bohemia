@@ -17759,8 +17759,17 @@ const DAY=BohemiaDayLoop.make();
 
 DAY.wake();
 function daySync(){ T.day=DAY.day; T.min=((DAY.min%1440)+1440)%1440; }   /* __THE_NIGHT_IS_PLAYED__: a day that starts at 22:00 reads 22:00, not -2:00 */
+/* CAMP NINE 12/6 (VAMILY rule 567(d) 'nothing double-counts'; records/BOHEMIA_CAMP_NINE_THE_WAIT_12_6_26.md): the clock as one running
+   count of minutes (the day loop's day times 1440 plus its minute, which since the night is played (RUN 10/25) runs from 22:00 of the night before,
+   so it never jumps), for the wait's targets (engine/bohemia_wait.js) */
+function clockAbs(){ return DAY.day * 1440 + DAY.min; }
 function advance(mins){
   const was=DAY.phase;
+  /* CAMP NINE 12/6 (rule 567(d)): MEASURED, an hour of the camp that crossed 22:00 moved the clock only to 22:00 (the day loop clamps a tick at
+     nightfall and the rest was dropped) while the men healed, the parties walked and the carcass turned the whole hour: every nightfall cost
+     the clock the hour's tail. The tail is kept and ticked on the new day, after the night's reckoning, so the clock moves what the world spent. window.__CLOCK_DROPS_TAIL: the way it was (the planted fail of THE WAIT WORKS). */
+  let tail = 0;
+  try{ const f0 = (+DAY._frac || 0); if(!window.__CLOCK_DROPS_TAIL && DAY.phase === 'awake' && NIGHT_PLAYED && typeof DAY.NIGHT_MIN === 'number' && mins > 0 && DAY.min + f0 + mins >= DAY.NIGHT_MIN) tail = Math.max(0, DAY.min + f0 + mins - DAY.NIGHT_MIN); }catch(_e){ tail = 0; }
   DAY.tick(mins, dayWhere());
   /* __PARTIES_MOVE__ -- AND THE VALLEY'S OWN BUSINESS MOVES WITH THE CLOCK.
      Board row [parties move] / GROUPS-WITH-THEIR-OWN-BUSINESS.
@@ -17803,6 +17812,7 @@ function advance(mins){
     try{ if(window.parent&&window.parent!==window)
       window.parent.postMessage({bohemiaCitySfx:{ev:'sleep_sink'}},'*'); }catch(_e){}
     onNightfall();
+    if(tail > 0 && DAY.phase === 'awake'){ DAY.tick(tail, dayWhere()); daySync(); }   /* CAMP NINE (rule 567(d)): the hour's tail, on the new day */
   }
   updHud();
 }
@@ -24373,7 +24383,8 @@ function campMake(){
   CAMP.deal = campDie(CAMP.at); CAMP.pitch = null; CAMP.brokeAt = null;   /* CAMP THREE __THE_CAMP_ON_THE_BOARD__: the block's own die, the square pitched when the board is in */
   CAMP.fight = null;   /* rule 406(f): a camp made from the end screen stands on the fight's own board, its dead where they fell */
   try{ var FF = CAMP.fromFight; CAMP.fromFight = null; if (FF && !inTown && !edge && Date.now() - FF.t < 60000 && FF.r && FF.r.opts) { CAMP.fight = FF.r; if (FF.r.opts.deal != null) CAMP.deal = FF.r.opts.deal >>> 0; } }catch(_e){}
-  try{ var __c0 = campCondition(); CAMP.mending = !!(__c0 && !__c0.done); }catch(_e){ CAMP.mending = false; }   /* CAMP __HEALING_STOPS_ITSELF__ */
+  try{ var __c0 = campCondition(); CAMP.mending = !!(__c0 && !__c0.healed); }catch(_e){ CAMP.mending = false; }   /* CAMP __HEALING_STOPS_ITSELF__; CAMP NINE: a wound still open is mending */
+  CAMP.wait = waitPlan('healed'); CAMP.stop = null;   /* CAMP NINE (the wait) (rule 567(b)): HEAL waits TILL HEALED, as it always did; the strip picks another */
   campStale();   /* CAMP __CAMP_HOLDS__: the last fight's contact flag is not an enemy */
   CAMP.town = inTown || edge || null;
   if (edge) { try{ loopOpenTown(edge); }catch(_e){} }   /* __A_TOWN_IS_SAFE__: on its edge, the town's own screen, never the street camp */
@@ -24394,6 +24405,7 @@ function campBreak(why, say){
   if (!CAMP.on) return;
   CAMP.on = false; clearInterval(CAMP.timer); CAMP.timer = null; CAMP.why = why || null; CAMP.brokeAt = Date.now();   /* CAMP THREE: a crew that broke it fights him on its board */
   CAMP.whole = null; CAMP.empty = null;   /* CAMP FOUR __CAMP_WAITS_FOR_HIM__ */
+  CAMP.wait = null; CAMP.stop = null; try{ waitPost(); }catch(_e){}   /* CAMP NINE (the wait): the strip goes with the rest */
   var wasTown = CAMP.town ? CAMP.town.name : null; CAMP.town = null;   /* __A_TOWN_IS_SAFE__: a rest in a town leaves him in the town */
   try { if (typeof meetCampBroke === 'function') meetCampBroke(why || 'left'); } catch (_e) {}   /* RUN __MAKE_CAMP_NEARBY__: camped before a still enemy, he walks back into them and the card asks */
   var __btw = !!(LOOP.open && LOOP.open.camp && LOOP.frame && LOOP.frame.style.display === 'block');   /* __THE_MOMENTS_BETWEEN__ */
@@ -24515,6 +24527,7 @@ function campHour(){
     try{ if (LOOP.frame) { LOOP.frame.style.display = 'block'; mapHold('place', true); campPost(); } }catch(_e){}
     window.__CAMP_SHOWN_AGAIN = (window.__CAMP_SHOWN_AGAIN | 0) + 1; return;
   }
+  try{ waitPost(); }catch(_e){}   /* CAMP NINE (the wait): the strip is up from the first beat (sent when it changes) */
   if (campSettingUp()) return;   /* MOTION 3 __THE_CAMP_IS_SET_UP_WHILE_HE_WATCHES__ (rule 444(a)): the clock stopped while his men set it up */
   if (campStillLoading()) return;   /* PLUMBER 8 __THE_CLOCK_WAITS_FOR_THE_CAMP_TO_LOAD__ (rule 472(e)) */
   /* __A_QUESTION_STOPS_THE_CLOCK__ (FIXES 2 11/14, ask row 606, FOUND BY EYES 11/11: under Dona Mercedes' card the camp ran DAY 2
@@ -24527,10 +24540,13 @@ function campHour(){
   campStale();
   var lim = 2 + (window.BohemiaCamp ? BohemiaCamp.plus('warn') : 0), warn = null;
   try{ warn = campWarn(lim); }catch(_e){}
-  try{ advance(60); }catch(_e){}
+  /* CAMP NINE (the wait) (rule 567(b)): an hour a beat, and the last beat of a wait with a time on it only what is left (TILL MORNING from
+     07:17 lands on 06:00, never 06:17) */
+  var step = 60; try{ if (CAMP.wait && CAMP.wait.until != null) step = Math.max(1, Math.min(60, CAMP.wait.until - clockAbs())); }catch(_e){ step = 60; }
+  try{ advance(step); }catch(_e){}
   CAMP.hours++;
   /* the world walks the hour he rests: a block is about ten minutes, so six steps of its parties and hunters */
-  for (var i = 0; i < 6 && CAMP.on; i++){
+  for (var i = 0, walks = Math.max(1, Math.round(6 * step / 60)); i < walks && CAMP.on; i++){
     try{ meetWalk(function(){ mapStepWorld(); }); }catch(_e){}
     if (MEET.up || LOOP.fighting || (typeof CITY_CONTACT_POSTED !== 'undefined' && CITY_CONTACT_POSTED)) { campBreak('contact'); return; }
     if (!warn) try{ warn = campWarn(lim); }catch(_e){}
@@ -24538,6 +24554,7 @@ function campHour(){
   try{ LOOP.frame.contentWindow.postMessage({ type: 'BOHEMIA_CAMP_TIME', day: T.day, min: T.min, night: isNight(), batteries: loopBats(), bill: campBill(), hours: CAMP.hours, condition: campCondition(), warn: warn, town: CAMP.town ? CAMP.town.name : null,
     valley: (function(){ try{ return CAMP.town ? valleyFor(CAMP.town.name) : undefined; }catch(_e2){ return undefined; } })() }, '*'); }catch(_e){}   /* ECONOMY FOUR __THE_VALLEY_AT_THE_STALL__: the hours pass in the valley too */
   campDone();
+  try{ waitPost(); }catch(_e){}   /* CAMP NINE (the wait): the hour on the strip, each man's bar a step fuller */
 }
 /* ==== __HEALING_STOPS_ITSELF__ (CAMP [healing stops itself at full], rule 278(a), Paolo 10/26: 'I camp out, time speeds along, and it
    will stop, pause the game, as soon as my whole team is at 99 health and 99 armour'). The hour every living man of his is at 99
@@ -24565,13 +24582,73 @@ var CAMP_REST_LINES = ['Nobody\'s hurt, so what the hell are we sitting for? Roa
 function campWholeNow(c){
   if (CAMP.whole) return true;
   var who = campSpeaker(), rest = !CAMP.mending, L = rest ? CAMP_REST_LINES : CAMP_ROAD_LINES, line = L[(T.day + CAMP.hours) % L.length];
-  CAMP.whole = { t: Date.now(), day: T.day, min: T.min, hours: CAMP.hours, line: line, who: who, rest: rest, town: CAMP.town ? CAMP.town.name : null, lowest: c ? c.lowest : 1 };
+  if (!rest && window.BohemiaWait) line = BohemiaWait.line('healed', T.day + CAMP.hours) || line;   /* CAMP NINE: healed is wounds and all now, and his man says so */
+  CAMP.whole = { t: Date.now(), day: T.day, min: T.min, hours: CAMP.hours, line: line, who: who, rest: rest, town: CAMP.town ? CAMP.town.name : null, lowest: c ? c.lowest : 1,
+    why: rest ? 'rest' : 'healed', word: window.BohemiaWait ? BohemiaWait.word(rest ? 'rest' : 'healed') : 'EVERYONE WHOLE' };   /* CAMP NINE (the wait): why the clock stopped, the strip's word */
+  CAMP.stop = { why: CAMP.whole.why, word: CAMP.whole.word, line: line, by: who.name || who.look, t: CAMP.whole.t, at: clockAbs() };
   window.__CAMP_HEALED = { day: T.day, min: T.min, hours: CAMP.hours, lowest: c ? c.lowest : 1, line: line, by: who.name || who.look, speed: TRAVEL_SPEED, stays: true, rest: rest };
   window.__CAMP_WHOLE = { t: CAMP.whole.t, day: T.day, min: T.min, hours: CAMP.hours, line: line, by: who.name || who.look, rest: rest, ticks: 0, made: window.__CAMP ? window.__CAMP.made : 0 };
-  try{ LOOP.frame.contentWindow.postMessage({ type: 'BOHEMIA_CAMP_TIME', day: T.day, min: T.min, night: isNight(), batteries: loopBats(), bill: campBill(), hours: CAMP.hours, condition: c || campCondition(), warn: null, town: CAMP.town ? CAMP.town.name : null, whole: { line: line, who: who.name || '', rest: rest } }, '*'); }catch(_e){}
+  try{ LOOP.frame.contentWindow.postMessage({ type: 'BOHEMIA_CAMP_TIME', day: T.day, min: T.min, night: isNight(), batteries: loopBats(), bill: campBill(), hours: CAMP.hours, condition: c || campCondition(), warn: null, town: CAMP.town ? CAMP.town.name : null, whole: { line: line, who: who.name || '', rest: rest, word: CAMP.whole.word, why: CAMP.whole.why } }, '*'); }catch(_e){}
+  if (!rest) try{ LOOP.frame.contentWindow.postMessage({ type: 'BOHEMIA_CAMP_SAY', line: line, by: who, tag: CAMP.whole.word, rest: !!CAMP.town }, '*'); }catch(_e){}   /* CAMP NINE (rule 567(b)): why it stopped, from his man's mouth with his face, at the top of the rest */
   try{ saveNow('camp:whole'); }catch(_e){}
+  try{ waitPost(); }catch(_e){}
   return true;
 }
+/* CAMP NINE, THE WAIT (VAMILY rule 567(b), Paolo 12/6: 'The mechanic of having time pass and camping in a town and healing in a
+   town is just completely broken, bro. So fix that.'; records/BOHEMIA_CAMP_NINE_THE_WAIT_12_6_26.md). ONE DOOR FOR TIME PASSING: the camp's
+   hour (an hour a beat) is the only place the valley's time runs while he rests, and engine/bohemia_wait.js is the only place that says
+   how long and why it stops. A rest (HEAL in a town or on the road) waits TILL HEALED as before; the strip at the top of the rest (slices/
+   bohemia_wait_strip.js, in the camp's and the town's screen) picks 1 HOUR, TILL MORNING or TILL HEALED, and a tap on the one running stops
+   it. A stop for the hour or the morning stops the clock the way everyone whole does (CAMP.whole: the camp stands, his men live in it, the
+   phone's road band), with its own word and one of his men's line, with his face, at the top of the rest. */
+function waitPlan(kind){ var c = null; try{ c = campCondition(); }catch(_e){} return window.BohemiaWait ? BohemiaWait.plan(kind, clockAbs(), c) : { kind: kind || 'healed', from: clockAbs(), until: null }; }
+function campStopNow(st, c){
+  if (CAMP.whole) return true;
+  var who = campSpeaker(), line = (window.BohemiaWait && BohemiaWait.line(st.why, T.day + CAMP.hours)) || 'That\'s it.', word = window.BohemiaWait ? BohemiaWait.word(st.why) : 'STOPPED';   /* draft:true */
+  CAMP.whole = { t: Date.now(), day: T.day, min: T.min, hours: CAMP.hours, line: line, who: who, rest: !CAMP.mending, town: CAMP.town ? CAMP.town.name : null, lowest: c ? c.lowest : 1, why: st.why, word: word };
+  CAMP.stop = { why: st.why, word: word, line: line, by: who.name || who.look, t: CAMP.whole.t, at: clockAbs() };
+  window.__CAMP_WHOLE = { t: CAMP.whole.t, day: T.day, min: T.min, hours: CAMP.hours, line: line, by: who.name || who.look, rest: CAMP.whole.rest, ticks: 0, made: window.__CAMP ? window.__CAMP.made : 0, why: st.why };
+  window.__WAIT_STOPPED = { why: st.why, word: word, line: line, by: who.name || who.look, at: clockAbs(), day: T.day, min: T.min, hours: CAMP.hours, n: ((window.__WAIT_STOPPED && window.__WAIT_STOPPED.n) | 0) + 1 };
+  if (st.why !== 'held') try{ LOOP.frame.contentWindow.postMessage({ type: 'BOHEMIA_CAMP_SAY', line: line, by: who, tag: word, rest: !!CAMP.town }, '*'); }catch(_e){}   /* his man says why, with his face (his own tap needs no telling) */
+  try{ LOOP.frame.contentWindow.postMessage({ type: 'BOHEMIA_CAMP_TIME', day: T.day, min: T.min, night: isNight(), batteries: loopBats(), bill: campBill(), hours: CAMP.hours, condition: c || campCondition(), warn: null, town: CAMP.town ? CAMP.town.name : null, whole: { line: line, who: who.name || '', rest: CAMP.whole.rest, word: word, why: st.why } }, '*'); }catch(_e){}
+  try{ saveNow('camp:stop'); }catch(_e){}
+  try{ waitPost(); }catch(_e){}
+  return true;
+}
+/* his tap on a key of the strip: that wait runs from now (the clock runs again even with everyone whole); a tap on the one running stops it */
+function campWaitPick(kind){
+  if (!CAMP.on || !window.BohemiaWait || BohemiaWait.KINDS.indexOf(kind) < 0) return false;
+  var running = !CAMP.whole && !CAMP.empty && CAMP.wait && CAMP.wait.kind === kind;
+  if (running) { campStopNow({ why: 'held' }, campCondition()); window.__WAIT_PICKED = { kind: kind, stop: true, at: clockAbs() }; return true; }
+  CAMP.whole = null; CAMP.empty = null; CAMP.stop = null; window.__CAMP_WHOLE = null;
+  CAMP.wait = waitPlan(kind);
+  try{ var c = campCondition(); CAMP.mending = !!(c && !c.healed); }catch(_e){}
+  window.__WAIT_PICKED = { kind: kind, at: clockAbs(), until: CAMP.wait.until, n: ((window.__WAIT_PICKED && window.__WAIT_PICKED.n) | 0) + 1 };
+  try{ campBtnPaint(); }catch(_e){}
+  try{ waitPost(true); }catch(_e){}
+  return true;
+}
+/* what the strip draws: the wait, its stop, the clock, each man and TILL HEALED's math; sent when it changes (or asked) */
+var WAIT_SIG = '';
+function waitPost(force){
+  if (!LOOP.frame || !LOOP.ready) return;
+  var msg = { type: 'BOHEMIA_WAIT', on: !!CAMP.on };
+  if (CAMP.on) {
+    var c = null; try{ c = campCondition(); }catch(_e){}
+    var R = null; try{ R = BohemiaCondition.rates({ camped: true }); }catch(_e){}
+    var W = CAMP.wait || null, running = !!(W && !CAMP.whole && !CAMP.empty);
+    msg.wait = W ? { kind: W.kind, from: W.from, until: W.until } : null; msg.running = running; msg.now = clockAbs(); msg.day = T.day; msg.min = T.min; msg.hours = CAMP.hours; msg.town = CAMP.town ? CAMP.town.name : null;
+    msg.stop = CAMP.stop ? { why: CAMP.stop.why, word: CAMP.stop.word } : (CAMP.empty ? { why: 'empty', word: window.BohemiaWait ? BohemiaWait.word((CAMP.empty.on || [])[0] === 'tape' ? 'tape' : 'empty') : 'NO MEDS' } : null);
+    msg.morning = window.BohemiaWait ? BohemiaWait.morning(clockAbs()) : null;
+    msg.est = (c && window.BohemiaWait) ? BohemiaWait.estimate(c, R) : null;
+    msg.men = c && c.list ? c.list.map(function(m){ return { name: m.name, hp: Math.round(m.hp * 10) / 10, hpMax: m.hpMax, arm: Math.round(m.arm * 10) / 10, armMax: m.armMax, wound: m.wound ? { mark: m.wound.mark, left: Math.round(m.wound.left * 1000) / 1000, of: m.wound.of } : null }; }) : [];
+    msg.healed = !!(c && c.healed); msg.meds = c ? c.meds : null;
+  }
+  var sig = JSON.stringify(msg); if (!force && sig === WAIT_SIG) return; WAIT_SIG = sig;
+  window.__WAIT_POSTED = { at: Date.now(), msg: msg };
+  try{ LOOP.frame.contentWindow.postMessage(msg, '*'); }catch(_e){}
+}
+/* end of CAMP NINE's wait (its keys: the message listener below) */
 function campWholeTick(){ if (window.__CAMP_WHOLE) window.__CAMP_WHOLE.ticks = (window.__CAMP_WHOLE.ticks | 0) + 1; window.__CAMP_STOPPED_AT = T.day * 1440 + T.min; }
 /* CAMP EIGHT 12/6 (VAMILY rule 564, Paolo 12/6: 'anyone cannot heal unless they have medical supplies in their inventory'; records/
    BOHEMIA_CAMP_EIGHT_NO_HEALING_WITHOUT_MEDICINE_12_6_26.md s4). THE BAG IS EMPTY: men still hurt, and every part still short waits on
@@ -24602,7 +24679,17 @@ function campRoad(){
 function campDone(){
   if (!CAMP.on) return false;
   var c = campCondition(); if (!c) return false;
-  if (!c.done) { CAMP.mending = true; return campEmpty(c); }
+  /* CAMP NINE (the wait) (rule 567(b)): what stops the clock is the wait's own rule (engine/bohemia_wait.js check), for the town's rest
+     and the road's camp alike: TILL HEALED stops when blood, armour AND every wound are done (the old stop read blood and armour only,
+     and left a 4-day wound at 3.79), or the bag is empty; 1 HOUR and TILL MORNING stop on the clock, or when the bag runs dry during them */
+  var W = CAMP.wait || (CAMP.wait = waitPlan('healed')), st = window.BohemiaWait ? BohemiaWait.check(W, clockAbs(), c) : (c.healed ? { why: 'healed' } : c.stuck ? { why: 'empty' } : null);
+  if (W.kind !== 'healed') {
+    if (!st) { CAMP.empty = null; if (!c.healed) CAMP.mending = true; return false; }
+    if (st.why === 'empty') return campEmpty(c);
+    if (campSettingUp()) return false;
+    return campStopNow(st, c);
+  }
+  if (!c.healed) { CAMP.mending = true; return campEmpty(c); }
   if (!window.__CAMP_BREAKS_WHEN_WHOLE) { if (campSettingUp()) return false; return campWholeNow(c); }   /* __CAMP_WAITS_FOR_HIM__: the clock stops, the camp stays */
   if (!CAMP.mending) return false;
   var line = CAMP_DONE_LINES[(T.day + CAMP.hours) % CAMP_DONE_LINES.length], who = campSpeaker();
@@ -24618,6 +24705,12 @@ window.addEventListener('message', function(ev){
   var d = ev && ev.data; if (!d || d.type !== 'BOHEMIA_SETTLEMENT' || !LOOP.frame || ev.source !== LOOP.frame.contentWindow) return;
   if (d.act === 'retinue' || d.act === 'cart') { campSync(); try{ billPublish(); }catch(_e){} }
   if (d.act === 'leave' && CAMP.on && LOOP.open && LOOP.open.camp) campBreak('left');   /* __CAMP_HOLDS__: his tap, the beat he taps */
+});
+/* CAMP NINE (the wait): the strip's keys (slices/bohemia_wait_strip.js in the rest's screen) */
+window.addEventListener('message', function(ev){
+  var d = ev && ev.data; if (!d || !LOOP.frame || ev.source !== LOOP.frame.contentWindow) return;
+  if (d.type === 'BOHEMIA_WAIT_PICK') campWaitPick(String(d.kind || ''));
+  else if (d.type === 'BOHEMIA_WAIT_ASK') try{ waitPost(true); }catch(_e){}
 });
 /* ==== __THE_HEAL_BUTTON__ (CAMP [the heal button, damage that stays], rule 226(c)(d), Paolo 10/26: 'the camp button should be a heal
    button and that's when you set up camp... it will combine the HP and armor stats of all your people into a single HP armor bar...
@@ -24720,7 +24813,9 @@ window.BohemiaMapCamp = { make: campMake, break: function(){ campBreak('left'); 
     return !!CAMP.fromFight; },
   pitched: function(p, st){ if (CAMP.on && p) { CAMP.pitch = p; window.__CAMP_PITCH = { x: p.x, y: p.y, n: p.n, pieces: (p.pieces || []).length, board: p.board || null, sig: p.sig || null, state: st ? st.state : null, ms: st ? st.ms : null }; } return !!CAMP.pitch; }, on: function(){ return CAMP.on; }, condition: function(){ return campCondition(); }, toggle: function(){ if (CAMP.on) { campBreak('left'); return false; } return campMake(); }, state: function(){ return { on: CAMP.on, hours: CAMP.hours, why: CAMP.why, at: CAMP.at, sight: { street: SIGHT.street, open: SIGHT.open }, followers: Object.keys(CT_FOLLOWERS), whole: !!CAMP.whole, setting: CAMP.on ? campSettingUp() : false }; },
   /* CAMP FOUR __CAMP_WAITS_FOR_HIM__ (rule 472(c)): everyone whole and the clock stopped: who says it and what (the phone's line); his tap */
-  whole: function(){ var w = CAMP.on && CAMP.whole; return w ? { line: w.line, who: (w.who && w.who.name) || '', look: (w.who && w.who.look) || null, rest: !!w.rest, town: w.town, t: w.t } : null; },
+  whole: function(){ var w = CAMP.on && CAMP.whole; return w ? { line: w.line, who: (w.who && w.who.name) || '', look: (w.who && w.who.look) || null, rest: !!w.rest, town: w.town, t: w.t, why: w.why || null, word: w.word || null } : null; },
+  /* CAMP NINE (the wait): the wait running (or stopped) and a key's tap, as the strip's */
+  wait: function(){ return CAMP.on ? { wait: CAMP.wait, stop: CAMP.stop, running: !!(CAMP.wait && !CAMP.whole && !CAMP.empty), now: clockAbs() } : null; }, pick: function(k){ return campWaitPick(k); },
   road: function(){ return campRoad(); },
   /* CAMP FOUR __HEAL_IS_WARM__ (rule 482): anyone still mending (the shell keeps the camp's page warm for HEAL while this is true) */
   mending: function(){ var c = campCondition(); return !!(c && !c.done); } };
@@ -72119,7 +72214,7 @@ window.BOHEMIA_SKIN = (function(){
 <script src="bohemia_region.js"></script>  <!-- RUN [the map at Battle Brothers' size] (rule 109): the region around the valley, walked -->
 <script src="bohemia_real_places.js"></script>  <!-- __THE_MISSING_REAL_PLACES__ WORLD TEN (rule 409(c), ask line 458): the bank, the jobs office, the home centres, Clark Station, Shark Reef, the shelter, the two museums, Channel 8; named, tapped, opened (records/target/bb/real_places.json) -->
 <script src="bohemia_place_pieces.js"></script>  <!-- __THE_PLACES_WEAR_THEIR_OWN_PIECE__ COOK FIVE (rules 453, 408, 409(c)): a real place draws its own piece on its block (place_pieces/place_pieces.json): the bus yard, the greenhouses; one with no piece wears its kind's kit art as before -->
-<script src="../engine/bohemia_renown.js"></script>  <script src="../engine/bohemia_arena.js"></script>  <!-- __THE_ARENA__ (ARENA, rule 375): the pit's purse, ranks and prizes when the fight comes home -->  <script src="../engine/bohemia_camp.js"></script>  <script src="../engine/bohemia_burn.js"></script>  <!-- CAMP EIGHT (rule 564(c)): the one ledger of what the company used, the top bar's days -->  <script src="../engine/bohemia_condition.js"></script>  <script src="../engine/bohemia_hire_lock.js"></script>  <!-- A HIRE IS LOCKED IN (rule 295) -->  <script src="../engine/bohemia_camp_life.js"></script>  <script src="bohemia_camp_map.js"></script>  <!-- __CAMP_TWO__ (rules 257, 260(b), 269(b)): his camp at his spot, MAP from the camp, the compass reads -->  <script src="../engine/bohemia_long_injury.js"></script>  <!-- CAMP rule 234: the wound, its debuff and the face's stage wherever the condition is read (injuryOf) -->  <!-- CAMP [the heal button, damage that stays] (rule 226): the company's wounds and broken armour between fights, healed by the clock -->  <script src="../engine/bohemia_wages.js"></script>  <!-- RUN TWO [money teaches] (rule 151(b)): the hired are paid at nightfall -->  <!-- RUN TWO [the camp and the retinue] (rule 151(d)): CLOUT, the company's name; it opens the retinue's slots and lifts a job's pay -->
+<script src="../engine/bohemia_renown.js"></script>  <script src="../engine/bohemia_arena.js"></script>  <!-- __THE_ARENA__ (ARENA, rule 375): the pit's purse, ranks and prizes when the fight comes home -->  <script src="../engine/bohemia_camp.js"></script>  <script src="../engine/bohemia_burn.js"></script>  <script src="../engine/bohemia_wait.js"></script>  <!-- CAMP NINE (the wait) (rule 567): how long a rest runs and why it stops -->  <!-- CAMP EIGHT (rule 564(c)): the one ledger of what the company used, the top bar's days -->  <script src="../engine/bohemia_condition.js"></script>  <script src="../engine/bohemia_hire_lock.js"></script>  <!-- A HIRE IS LOCKED IN (rule 295) -->  <script src="../engine/bohemia_camp_life.js"></script>  <script src="bohemia_camp_map.js"></script>  <!-- __CAMP_TWO__ (rules 257, 260(b), 269(b)): his camp at his spot, MAP from the camp, the compass reads -->  <script src="../engine/bohemia_long_injury.js"></script>  <!-- CAMP rule 234: the wound, its debuff and the face's stage wherever the condition is read (injuryOf) -->  <!-- CAMP [the heal button, damage that stays] (rule 226): the company's wounds and broken armour between fights, healed by the clock -->  <script src="../engine/bohemia_wages.js"></script>  <!-- RUN TWO [money teaches] (rule 151(b)): the hired are paid at nightfall -->  <!-- RUN TWO [the camp and the retinue] (rule 151(d)): CLOUT, the company's name; it opens the retinue's slots and lifts a job's pay -->
 <script src="bohemia_sheets.js"></script>  <!-- PLUMBER 14 12/4 __THE_SHEET_SHIPS_ONCE__ (rule 512): the map's beasts and their kills are drawn from the fight sheet's atlas -->
 <script src="bohemia_job_kinds.js"></script>  <!-- WORLD [every job kind] (rule 153(b)): escort, find, hunt, camp beside the one job loop -->
 <script src="bohemia_map_ambient.js"></script>  <script src="bohemia_map_work.js"></script>  <script src="bohemia_map_traffic.js"></script>  <script src="bohemia_rain_raft.js"></script>  <script src="bohemia_gate_stand.js"></script>  <script src="bohemia_gang_posts.js"></script>  <script src="bohemia_envoys.js"></script>  <!-- __WHAT_LIVES_ON_THE_MAP_HAS_A_CAP__ WORLD 12 (rule 431(b), ask line 511): every thing that moves on the map on its own asks here how many may show at once and how often (records/target/bb/map_ambient.json); a kind not in the table never shows; the vultures are at nought -->
