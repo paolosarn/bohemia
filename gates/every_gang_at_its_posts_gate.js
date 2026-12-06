@@ -160,7 +160,7 @@ const sleep = (ms) => new Promise(r => setTimeout(r, ms));
     const g8 = await WALK({ P, a: scene.a, b: scene.b, bar: 5, press: 1, stubFight: true });
     const s8 = JSON.parse((g8.after && g8.after.settled) || '[]');
     ok('G8 HOSTILE: they draw ' + JSON.stringify(g8.btns) + ', the sheet is his face (' + (g8.text.indexOf(D.words.wanted_him) >= 0) + '); FIGHT handed ' + JSON.stringify(g8.handed) + '; the town hears it ' + JSON.stringify(s8),
-       g8.stopped && g8.btns.length === 3 && g8.btns[0].indexOf('Pay them off: ' + toll * D.bribe_mult.value) === 0 && g8.btns[1] === D.words.opt_fight + 'A FIGHT' &&
+       g8.stopped && g8.btns.length === 3 && g8.btns[0].indexOf('Pay them off: ' + toll * D.bribe_mult.value) === 0 && g8.btns[1].indexOf(D.words.opt_fight + 'A FIGHT') === 0 && / LIKES? YOU LESS/.test(g8.btns[1]) && !g8.btns.some(b => /THEY HEAR/.test(b)) &&   /* WORLD 28 12/6, rule 538(b): the chip says what the fight costs */
        g8.handed && g8.handed.length === 1 && g8.handed[0].n === D.fight_men.value[tier] && s8.some(c => c.place === P.town && c.act === 'attack_them'));
     /* G9 the patrol: his chase of one; at Neutral it talks, at war it is the fight */
     const PAT = (bar) => fr.evaluate(async (o) => { var sl = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };

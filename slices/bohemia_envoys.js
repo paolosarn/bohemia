@@ -120,11 +120,12 @@
       var out = RE.apply(fx || {}, ctx); if (!out || !out.fight) { RE.close(); if (out && out.say) RE.card({ quiet: true, name: o.A + ' ' + o.kind.toUpperCase(), text: out.say, got: out.got || [], opts: [] }); } return out; };
     var loot = ((EN.data.loot && EN.data.loot.value) || {})[e.kind] || 0, n = men(e) + ((EN.data.guard_more && EN.data.guard_more.value) || 0);
     var text = say(W('stop_' + e.kind) || W('stop_envoy'), o) + '\n\n' + say(W('carry_' + e.act) || W('carry_any'), o);
+    var robFx = { fight: { foe: 'brigands', n: n, label: say(W('fight_label'), o), win: { bats: loot, say: say(W('robbed'), o) }, lose: { say: say(W('rob_lost'), o) } },
+      mood: { place: 'faction:' + A, act: 'attack_them' } };
     var opts = [
       { t: W('opt_pass'), tag: '', fn: function () { done({ say: say(W('passed'), o) }, 'pass'); } },
       { t: W('opt_news'), tag: W('tag_news'), fn: function () { done({ say: say(W('news_' + e.act) || W('news_any'), o) }, 'news'); } },
-      { t: W('opt_rob'), tag: 'A FIGHT · THEY HEAR', fn: function () { done({ fight: { foe: 'brigands', n: n, label: say(W('fight_label'), o), win: { bats: loot, say: say(W('robbed'), o) }, lose: { say: say(W('rob_lost'), o) } },
-        mood: { place: 'faction:' + A, act: 'attack_them' } }, 'rob'); } }
+      { t: W('opt_rob'), tag: (RE.tagOf ? RE.tagOf({ fx: robFx }) : '') || 'A FIGHT', fn: function () { done(robFx, 'rob'); } }   /* WORLD 28 12/6 (rule 538(b)): the chip says what robbing them costs, the road's one chip maker */
     ];
     EN.last = { id: e.id, kind: e.kind, act: e.act, from: A, to: B, text: text, opts: opts.map(function (x) { return x.t; }) }; root.__ENVOY_LAST = EN.last;
     RE.card({ look: 'faction_' + A.toLowerCase(), name: o.A + ' ' + o.kind.toUpperCase(), from: say(W('from'), o), text: text, head: say(W('head'), o), opts: opts });
