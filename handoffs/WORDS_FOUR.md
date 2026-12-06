@@ -7,7 +7,27 @@
 # NOT THIS LANE: the towns, shops, crew screen, phone and help (WORDS FIVE); the quests (QUEST LINES TWO); the homework sheets and
 # THE VOICE page (WORDS THREE, handoffs/WORDS_TWO.md).
 
-WORDS FOUR (words-four-01gkdyuvyp): 12/6 LATEST -- BUILD 12/6zzo - YOUR MEN CURSE, BUILT, NOT YET SEEN
+WORDS FOUR (words-four-01gkdyuvyp): 12/6 LATEST -- BUILD 12/6zzu - YOUR SECOND TALKS LIKE A MAN, BUILT, NOT YET SEEN
+(rules 552, 553, 539). His second on the map (records/target/words/the_second_speaks.json): his two answers word for word (laid up,
+card 4.5: 'They got me fucked up for a month boss...'; the phone, his YES on 8.12: 'Boss, your phone's been buzzing all damn
+day...'); the five shorthand lines made whole, the Spanish out of his own man's mouth ('Oye', 'mano', 'Cuidado'), 3 of 12 curse,
+'Decent' on 2.3 and his YES on 4.4 kept. Every line twelve words or fewer except his two: THE TEN CHANGES B6 now lets his own VOTE
+lines run long (by letters, against his verdicts and YES tries). The 'hurt' line carries no {days}: the days show on the face's
+own tag ('OUT N DAYS', T7), and a struck-down man is out 30 to 40 days, so 'a month' is true. Mouth opened on his 12/6 word, marked.
+THE TEN CHANGES: B6 green; its page legs T2, T5, T6, T7, T8, B1, B3 are RED ON MAIN WITHOUT THIS CHANGE (measured on a clean
+tree: 15/7 before, 16/6 after) and are UI's to look at, not mine.
+THE OLD WORDS SHRINK: pin 67, floor 20% for his second. VOTE card words-four-your-second-talks-12-6 (text, before and now).
+MEASURED, ALL NINE OF MY MOUTHS (tools/bohemia_words_four_measure.py, records/words_four/measure_after_second_12_6.json):
+1,969 lines; failing 146 -> 67 (the why line, the road, his men and his second all 0 new fails); cursing 1 -> 196.
+LEFT, IN ORDER: c. THE JOB BOARD (32 fail, 20 'it pays'): it is tied to JOBS 5's ONE TRUE COUNT gate (the old woman's and the
+dogs' {N} lines, two let_go entries, and the baker tools/bohemia_run2_board_shelf.py writes the same words): opening that mouth
+means the let_go entries go (H1: an open mouth needs none) and that gate's 'lg.length === 2' and '^{N} of them' checks must be
+re-aimed with JOBS' owner the same round; his old woman (1.4) has no count in it at all. Sheet nine's eight job lines wait for his
+answer: do not touch them. d. THE REAL PLACES (real_places.json visits, 34 fail; his YES on the bank teller 3.7 as is). e. rule 554.
+[bb Battle Brothers' sergeant says what to do in one short line; ours does now, and swears when it fits]
+[analog horror: 'They got me fucked up for a month boss. Don't kick me to the curb. You need me.' (his own line)]
+
+WORDS FOUR (words-four-01gkdyuvyp): 12/6 -- BUILD 12/6zzo - YOUR MEN CURSE, BUILT, NOT YET SEEN
 (rules 553, 552, 539; ask rows 976, 974, 960; his 10/24 'oh fuck they got shot'). Research: the same record (rule 556).
 (1) HIS MEN IN A FIGHT (records/target/bb/crew_voices.json), by tools/bohemia_words_four_crew.py (the one source; --check):
 his 11 answers word for word (Ka-ching, you piece of shit; DESI! FUCK!; the starred boots; We lost. Get up. We need to count

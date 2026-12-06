@@ -37,14 +37,15 @@ from the_mouths import pools  # noqa: E402
 import bohemia_plain_talk as PT  # noqa: E402
 
 LIST = 'records/words_four/the_old_lines_that_fail.json'
-OLD_PIN = 72      # the list's size when it was frozen (12/6); lower it as the list shrinks, never raise it
+OLD_PIN = 67      # the list's size when it was frozen (12/6); lower it as the list shrinks, never raise it
 MINE = ['fight: the why line', 'fight: his men mid-fight', 'fight: the survivor after', 'road: what the stranger says',
         'road: the answer after his choice', 'road: his own buttons', 'town: job givers at the board',
         'places: who you meet at a real place', 'map: your second']
 BARKS = {'fight: his men mid-fight', 'fight: the survivor after'}
 # a mouth enters REWRITTEN the round WORDS FOUR rewrites it, with the floor of lines that curse it was shipped above; it never leaves
 REWRITTEN = {'fight: the why line': 0.40, 'road: what the stranger says': 0.25, 'road: the answer after his choice': 0.05,
-             'fight: his men mid-fight': 0.06, 'fight: the survivor after': 0.02}
+             'fight: his men mid-fight': 0.06, 'fight: the survivor after': 0.02,
+             'map: your second': 0.2}
 RAIDERS = ['brigands', 'heavies', 'kids', 'keepers', 'water', 'house', 'watch', 'machines', 'men']
 
 

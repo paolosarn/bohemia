@@ -3266,5 +3266,67 @@
    "second": null,
    "by": "WORDS FIVE 12/6 (the phone is WORDS FIVE's, rule 552(e); lines other lanes added since the 11/20 freeze read and marked when the mouth opened)"
   }
+ ],
+ "map: your second": [
+  {
+   "line": "Boss, your phone's been buzzing all damn day. People out there need shit done.",
+   "scary": "desperate",
+   "second": "asking",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "A crew's on the road. Tap once to look, twice to go.",
+   "scary": "a threat",
+   "second": "leader",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "A town's ahead, with work on the board and men to hire.",
+   "scary": "cold",
+   "second": "leader",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "That's the fucking job, boss. We fight, we get paid, we eat.",
+   "scary": "cold",
+   "second": "leader",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "{name} heals in camp. A dead man doesn't, so don't fuck around.",
+   "scary": "a threat",
+   "second": "leader",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "New blood eats too. Every man costs {per} batteries a night.",
+   "scary": "cold",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Every night the crew eats. With no batteries, a man walks.",
+   "scary": "desperate",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "{pay} batteries, for what made it here. Thanks.",
+   "scary": "cold",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "They got me fucked up for a month boss. I'll still try to pull my weight. Don't kick me to the curb. You need me.",
+   "scary": "desperate",
+   "second": "asking",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "We've won {fights}. {in} joined, {out} left, and {days} nights remain.",
+   "scary": "cold",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  }
  ]
 }

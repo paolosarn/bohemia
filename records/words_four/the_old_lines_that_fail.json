@@ -3,7 +3,7 @@
  "made": "12/6",
  "by": "WORDS FOUR, gates/the_old_words_shrink_gate.py --freeze",
  "_about": "THE OLD LINES THAT STILL FAIL (rules 539(d), 552(d)): every line of WORDS FOUR's mouths that fails the plain talk check (tools/bohemia_plain_talk.py) on the day the gate was built. A line comes off when it is rewritten; nothing is ever added; the gate pins the size. Empty is the goal.",
- "count": 72,
+ "count": 67,
  "mouths": {
   "fight: the survivor after": [
    "Bright side: it can't get worse. Kidding."
@@ -77,13 +77,6 @@
    "A side of beef, salted, six nights for the company. Six batteries in the foreman's coffee can. One a night, he says, same as the stall.",
    "Forty motorhomes and not one with gas, hermano. Nobody here is going anywhere, so we fish. The lake went down a hundred feet, the marina sits on the mud like a dead boat. Every winter the roaming people come in off the roads and stay till spring. Oye, the camp host's sign still says THREE NIGHT LIMIT. Some of us have been here eleven years.",
    "Eleven years on site 31. I know every road to every water there is. Two nights of food and I'm yours, sí."
-  ],
-  "map: your second": [
-   "Crew on the road. One touch sizes them up, a second goes.",
-   "Town ahead. Inside: work on the board, and men for hire.",
-   "That's the work, mano: fight, get paid. Batteries feed us.",
-   "New blood eats too. {per} batteries a night, every man.",
-   "{fights} won. {in} in, {out} out. {days} nights left."
   ]
  }
 }

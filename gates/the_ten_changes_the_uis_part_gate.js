@@ -185,7 +185,13 @@ const BENCH_LEGS = [
   /* B6 the words, read from the file (no browser) */
   let J = null; try { J = JSON.parse(fs.readFileSync(WORDS, 'utf8')); } catch (e) {}
   const lines = J && J.lines ? Object.keys(J.lines).map(k => [k, J.lines[k]]) : [];
-  const long = lines.filter(([k, l]) => l.line && l.line.split(/\s+/).filter(Boolean).length > 12).map(([k]) => k);
+  /* WORDS FOUR 12/6: a line he wrote or said YES to in the VOTE tab's homework (his second laid up, card 4.5; the buzzing phone, 8.12)
+     may run past twelve words: his words are the voice. By letters only, against his verdicts and the YES tries. */
+  const LET = x => String(x || '').toLowerCase().replace(/\{[a-z_]+\}/g, ' ').replace(/[^a-z ]+/g, '').replace(/\s+/g, ' ').trim();
+  const HISW = (() => { try { const R = JSON.parse(fs.readFileSync(path.join(ROOT, 'records/target/BOHEMIA_VOTE_REGISTRY.json'), 'utf8')), up = new Map();
+    (R.verdicts || []).forEach(v => { if (v.vote === 'up') up.set(v.id, v.said || ''); }); const out = new Set();
+    (R.items || []).forEach(i => { if (i.homework && up.has(i.id)) [up.get(i.id), i.homework.try].forEach(w => { if (w) out.add(LET(w)); }); }); return out; } catch (e) { return new Set(); } })();
+  const long = lines.filter(([k, l]) => l.line && l.line.split(/\s+/).filter(Boolean).length > 12 && !HISW.has(LET(l.line))).map(([k]) => k);
   ok('B6 THE WORDS: ' + lines.length + ' lines, each twelve words or fewer' + (long.length ? ' [long: ' + long.join(', ') + ']' : '') + ', draft:true, the fight\'s three left to COMBAT',
     !!J && J.draft === true && lines.length >= 11 && !long.length && lines.every(([k, l]) => l.draft === true) && J.lines.first_fight && /COMBAT/.test(J.lines.first_fight.owner || ''));
 
