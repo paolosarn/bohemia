@@ -10717,6 +10717,14 @@ GATES = [
      "companies, tools/bohemia_jobs9_more_jobs.js): jobs on offer a town a day x1.2 of the whole tiers (within 5%), every tier up, the order kept; M3 the empty "
      "days fall; M4 a board keeps its size all its turn, the table's average; M5 THE CAUSE planted reads x1.00 "
      "(records/BOHEMIA_JOBS_NINE_MORE_JOBS_AND_THE_PAY_IS_THE_DANGER_12_6_26.md). About 10 s", True),
+    ('THE PAY IS THE DANGER', ['node', 'gates/the_pay_is_the_danger_gate.js'],
+     "JOBS NINE gate, 12/6 (VAMILY rule 563, Paolo 12/6: 'it was like 300 batteries... it's just like 2 rounds of 1 hyena each'). A job's pay is its walk "
+     "plus the worth of the bands it deals him (the danger reader's own read, slices/bohemia_job_danger.js danger) at one price (job_pay.json danger, "
+     "Battle Brothers' skull premium; engine/bohemia_job_pay.js fromDanger; the map's loopJobPay). P1 the table and the engine; on the demo (a new crew and "
+     "twelve men, two valleys, day 10, tools/bohemia_jobs9_pay_and_danger.js): P2a every killing read paid from the read, P2b every kind inside one band "
+     "(0.75 to 1.33 of the median; a mostly-walk small purse said), P2c no big purse for an easy fight, no small purse for a hard one, P2d three skulls "
+     "x1.0 to 1.3 one skull's, P2e the danger paid is the danger met; P3 THE CAUSE planted (sized by the men) red; P4 on his phone the offer says 'PAID "
+     "FOR WHAT YOU MEET:' and who (records/BOHEMIA_JOBS_NINE_MORE_JOBS_AND_THE_PAY_IS_THE_DANGER_12_6_26.md). PAY_FILES=1 the node leg. About 5 min", True),
     ('THE TIME OF NIGHT', ['node', 'gates/the_time_of_night_gate.js'],
      "WORLD 19 gate, 11/30 (WORLD 17's NEXT: 'lit at dusk, most houses dark past one in the morning, the gangs' blocks and the Strip on all night, the fires last "
      "longest'; rules 485(a), 482(b), 480(c), 495). The map's one lights picture keeps the hour, edited in place a budget a frame (no repaint, no second layer). "

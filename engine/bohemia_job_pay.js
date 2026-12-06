@@ -26,6 +26,7 @@
 //   BohemiaJobPay.at(place, day)            -> standing(scoreOf(place, day))
 //   BohemiaJobPay.sized(base, id, men, sk)  -> the pay grown by the men the job deals (ECONOMY FIVE 11/28, rule 491(b))
 //   BohemiaJobPay.offer(base, parts)        -> the one sum the map and the town both show, held at job_pay.json most (ECONOMY SEVEN 12/4)
+//   BohemiaJobPay.fromDanger(id, worth, sk) -> the base from the danger read: time + worth x one price (JOBS NINE 12/6, rule 563)
 // node: require('./bohemia_job_pay.js')   gate: gates/a_job_pays_for_the_time_and_the_risk_gate.js
 (function (root) {
   'use strict';
@@ -196,6 +197,27 @@
     out.pay = b + out.extra;
     return out;
   }
+  /* JOBS NINE 12/6 __THE_PAY_IS_THE_DANGER__ (VAMILY rule 563, Paolo 12/6: 'it was like 300 batteries... it's just like 2 rounds of 1 hyena
+     each'). MEASURED (tools/bohemia_jobs9_pay_and_danger.js): the fight part above (its fights x 26 x the skulls, grown by the men) paid
+     a kind x0.37 to x4.35 of the median for the fight it really dealt, three skulls x2.4 one skull's for the same fight, a coyote's band
+     the same as a longhorn's. NOW a job's pay is ONE number with its danger: its time (the baked row's hours at what the crew burns an
+     hour, the margin a killing job or a walk carries) plus the worth of the bands it deals (the map's danger read: BohemiaJobDanger.danger)
+     at job_pay.json danger.price, times Battle Brothers' own skull premium (danger.skull); never under a walk's quiet floor. A job not in
+     the table, or no worth handed in: null, and the caller keeps the old sum (sized) until the read is in.
+       BohemiaJobPay.fromDanger(id, worth, skulls) -> { pay, time, fight, worth, price, violent } or null */
+  function fromDanger(id, worth, skulls) {
+    var r = D && D.pays && D.pays[id], Z = v('danger', null);
+    if (!r || !Z || worth == null || worth === '' || !(+worth >= 0)) return null;
+    var s = sk(r.skulls || skulls), VI = v('violence', {}), violent = !!r.violent;
+    var margin = violent ? v('margin', 1) : (VI.quiet_margin != null ? VI.quiet_margin : v('margin', 1));
+    var time = (+r.hours || 0) * v('crew_cost_per_map_hour', 1.375) * (1 + margin);
+    var price = (+Z.price || 0) * (+((Z.skull || {})[s]) || 1), fight = +worth * price;
+    var floor = s * (VI.quiet_floor_per_skull != null ? VI.quiet_floor_per_skull : 10);
+    return { pay: Math.max(floor, Math.ceil(time + fight - 1e-9)), time: Math.round(time * 10) / 10, fight: Math.round(fight * 10) / 10, worth: Math.round(+worth), price: price, violent: violent };
+  }
+  /* what the offer says about the danger (danger.words.say, draft:true), the read's own words in it; '' without them */
+  function dangerWord(who) { var W = (v('danger', {}) || {}).words || {}; return who && W.say ? String(W.say).replace('{who}', String(who)) : ''; }
+
   /* THE OFFER, ONE SUM (rule 495(b): the map's loopJobPay and the town's payShown each carried it): (the base + the start's add) x the
      start's multiplier x clout x the town's standing x what the valley is short of, never under one. The callers hand the parts */
   /* ECONOMY SEVEN 12/4: never over job_pay.json most (the one table's ceiling for one job, ten car batteries; Battle Brothers stops the
@@ -209,7 +231,7 @@
   }
 
   var api = { base: base, violenceWord: violenceWord, standing: standing, scoreOf: scoreOf, at: at, board: board, bend: bend, bandOf: bandOf, kindOf: kindOf,
-    size: size, sized: sized, offer: offer,
+    size: size, sized: sized, offer: offer, fromDanger: fromDanger, dangerWord: dangerWord,
     data: function () { return D; }, set: function (d, rel) { if (d) D = d; if (rel) REL = rel; } };
   if (NODE) module.exports = api; else root.BohemiaJobPay = api;
 })(typeof window !== 'undefined' ? window : this);

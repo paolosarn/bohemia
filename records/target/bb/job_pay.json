@@ -1629,5 +1629,22 @@
       "fights": 1.28,
       "why": "killing work: 1.1 h x 2.75 + 1.28 fights x 26 x 3"
     }
+  },
+  "danger": {
+    "value": {
+      "price": 0.12,
+      "skull": {
+        "1": 0.91,
+        "2": 1,
+        "3": 1.09
+      },
+      "words": {
+        "say": "PAID FOR WHAT YOU MEET: {who}",
+        "draft": true
+      }
+    },
+    "ours": true,
+    "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz bb_all/0827_Game Guide.txt 'How much do they pay?' (the difficulty rating: Easy 63-81%, Medium 94-107%, Hard 120-148%, raised to the power of 1.3) and L238 ('The maximum number and type of enemies is limited by the spawn list used'); bb_all/0441_Contracts.txt ('More skulls means more danger, but a better pay')",
+    "why": "JOBS NINE 12/6 (VAMILY rule 563, Paolo 12/6: 'it was like 300 batteries... it's just like 2 rounds of 1 hyena each'): a job's pay is its time (its map hours at what the crew burns, the baked row's hours, margin as before) PLUS its danger: the worth of the bands it deals him (the danger reader's own roll, the band he meets, each man his Battle Brothers worth, a maybe at its chance; slices/bohemia_job_danger.js danger) at ONE price, price batteries a point of worth. Battle Brothers sets the party and the pay with one multiplier and pays it to the 1.3, so pay over the party's strength moves only by the multiplier to the 0.3: skull, 0.91, 1.00, 1.09 (the middles of its three ranges). MEASURED (tools/bohemia_jobs9_pay_and_danger.js, the demo, 18,972 killing-job reads, 4 companies, 3 valleys, days 1, 10, 30): the fight part of every killing job's pay came to 12.29 batteries a hundred worth in all, so 0.12 keeps the valley's money where ECONOMY TWO put it; before, a kind paid from x0.37 to x4.35 of that and three skulls x2.4 one skull's for the same fight. No killing floor (rule 563 is newer than 303 and 323's 30 a skull): a killing job never pays under a walk's quiet floor (violence.quiet_floor_per_skull). Until the danger is read (the fight's rules loading) the old sum stands (sized). Draft; TUNING's to move, ECONOMY TWO's table (rule 459). records/BOHEMIA_JOBS_NINE_MORE_JOBS_AND_THE_PAY_IS_THE_DANGER_12_6_26.md"
   }
 }

@@ -23679,7 +23679,10 @@ function loopJobPay(base, place, st, offer){ var p = LOOP.start, cm = window.Boh
   /* ECONOMY FIVE 11/28, THE PAY FOLLOWS THE MEN IT DEALS (rule 491(b) 'paid to match'): a killing job's fights are paid for the men it
      deals his company (loopJobMen, the party math's own count; the board's number rides with the contract as offer.size), never fewer
      than the skulls' base (engine/bohemia_job_pay.js sized, job_pay.json size). The sum is the engine's one (BohemiaJobPay.offer) */
-  var b = base | 0; try{ if(offer && window.BohemiaJobPay && BohemiaJobPay.sized){ var __m = (offer.size && +offer.size.men > 0) ? +offer.size.men : loopJobMen(offer); b = BohemiaJobPay.sized(b, offer.id, __m, offer.skulls).pay; } }catch(_e){}
+  /* JOBS NINE 12/6 (VAMILY rule 563, the pay is the danger): the base is the job's walk plus the worth of the bands it deals him (the
+     danger reader's one read, BohemiaJobDanger.pay); the number the town showed rides with the contract (offer.danger); the old sum
+     (sized by the men) only until the read is in */
+  var b = base | 0, __dz = (window.BohemiaJobDanger && BohemiaJobDanger.pay) ? BohemiaJobDanger.pay(offer, place) : null; try{ if(__dz) b = __dz.pay; else if(offer && window.BohemiaJobPay && BohemiaJobPay.sized){ var __m = (offer.size && +offer.size.men > 0) ? +offer.size.men : loopJobMen(offer); b = BohemiaJobPay.sized(b, offer.id, __m, offer.skulls).pay; } }catch(_e){}
   var parts = { add: p ? (p.pay | 0) : 0, mult: p ? (p.mult || 1) : 1, renown: cm, standing: sm, short: shm };
   return BohemiaJobPay.offer(b, parts); }
 /* the men a job deals his company today: the party math's own count for its skulls (partyMath('job')), what the fight will bring */

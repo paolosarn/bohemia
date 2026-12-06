@@ -393,7 +393,9 @@
       return r ? { what: f.what, why: why, go: f.go || null, n: f.n, p: f.p, band: r.band, faction: r.faction, days: r.days, difficulty: r.difficulty, skulls: r.skulls | 0, at: at, road: !!f.road, hours: f.hours, dark: !!f.dark, comes: W ? W.mins : null, waits: W ? W.waits : null } : null;
     }).filter(Boolean);
   }
-  function readKey(o, place) { return String(o && o.id) + '@' + String(place || (o && o.from) || '') + (o && o.plays ? ':held:' + (o.stage || '') + ':' + (o.wave | 0) + ':' + (o.got | 0) + ':' + ((o.ambush || []).length) + ':' + (o.bands | 0) + ':' + (o.holders ? o.holders.n : '') : ''); }
+  /* JOBS NINE 12/6: the campaign is in the key (a new valley in the same page is new bands; measured: a survey switching WORLD_SEED read the last valley's) */
+  function campOf() { try { return String(root.WORLD_SEED != null ? root.WORLD_SEED : (root.parent && root.parent !== root ? root.parent.WORLD_SEED : '') || ''); } catch (e) { return ''; } }
+  function readKey(o, place) { return campOf() + '#' + String(o && o.id) + '@' + String(place || (o && o.from) || '') + (o && o.plays ? ':held:' + (o.stage || '') + ':' + (o.wave | 0) + ':' + (o.got | 0) + ':' + ((o.ambush || []).length) + ':' + (o.bands | 0) + ':' + (o.holders ? o.holders.n : '') : ''); }
   function fightBase(f, ck) { return ck + '|' + f.band.join(',') + '|' + f.faction + '|' + (f.days | 0) + '|' + (districtAt(f.at || [0, 0]) || '') + campTag(f); }
   /* STAFF 7 12/6 (rule 515(b)): a fight his camp waits behind is another fight (more of his fighters, nobody at the back), read apart */
   function campTag(f) { try { var C = root.BohemiaCamp; return C && C.inFight && f && f.why && !C.inFight({ why: f.why, legGo: f.go || null }).camp ? '|nocamp' : ''; } catch (e) { return ''; } }
@@ -697,7 +699,39 @@
      fight's own rules (its xpOf, the number the fight gives each man of theirs and reports at its end); null until the rules are read */
   function bandWorth(band) { var F = MAIN && MAIN.F; if (!F || typeof F.xpOf !== 'function' || !Array.isArray(band)) return null;
     try { return band.map(function (k) { return { xp: F.xpOf(k) | 0 }; }); } catch (e) { return null; } }
-  root.BohemiaJobDanger = { probe: probe, bandWorth: bandWorth, played: function () { return PLAYED; }, engine: engine, ready: function () { return !!MAIN; }, roll: roll, rollInto: rollInto, kindWord: kindWord, read: read, peek: peek, stars: stars, readParty: readParty, fightsFor: fightsFor,
+  /* JOBS NINE 12/6 __THE_PAY_IS_THE_DANGER__ (VAMILY rule 563, Paolo 12/6: 'it was like 300 batteries... it's just like 2 rounds of 1 hyena
+     each'; records/BOHEMIA_JOBS_NINE_MORE_JOBS_AND_THE_PAY_IS_THE_DANGER_12_6_26.md). A job's danger is ONE number: the worth of the bands it
+     deals him (fightsFor: the band read is the band met; each man his Battle Brothers worth, bandWorth; a maybe at its chance; the road's
+     chance fights are the road's, not the job's), and its words are the same read ('1 HYENA, TWICE'). The pay is worked from it
+     (engine/bohemia_job_pay.js fromDanger), so a big purse is a big fight. Kept a day per job, town and crew, so the number he reads does
+     not move while he looks. null until the fight's rules are in. */
+  var DANGER = {};
+  function danger(o, place) {
+    if (!o || !o.id || !MAIN) return null;
+    var k = readKey(o, place) + '|' + crewKey() + '|' + dayNow(); if (DANGER[k]) return DANGER[k];
+    /* the stars' own read (the same key): its fights are the bands rolled once, planned inside the reader's budget (__A_BOARD_PLANS_IN_A_BUDGET__),
+       so the pay costs no second roll; a read still waiting its turn says null and the old sum stands until it is planned */
+    var R = null; try { R = read(o, place, true); } catch (e) { R = null; }
+    if (!R || R.plan || !Array.isArray(R.fights)) return null;
+    var fs = R.fights;
+    var worth = 0, sure = [], maybe = [];
+    fs.forEach(function (f) { if (f.road || !f.band) return; var W = bandWorth(f.band); if (!W) return;
+      worth += f.p * W.reduce(function (t, w) { return t + (w.xp | 0); }, 0);
+      var said = f.band.length + ' ' + kindWord(f.band, f.faction); (f.p >= 0.999 ? sure : maybe).push(said); });
+    var same = sure.length > 1 && sure.every(function (x) { return x === sure[0]; });
+    var who = !sure.length ? 'NO SURE FIGHT' : same ? sure[0] + ', ' + (sure.length === 2 ? 'TWICE' : sure.length + ' TIMES') : sure.join(', THEN ');
+    if (maybe.length) who += ' · MAYBE ' + maybe.join(', ');
+    var ks = Object.keys(DANGER); if (ks.length > 300) ks.slice(0, ks.length - 300).forEach(function (x) { delete DANGER[x]; });
+    return (DANGER[k] = { worth: Math.round(worth), who: who, sure: sure.length, maybe: maybe.length });
+  }
+  /* the base a job pays from its danger ({pay, time, fight, worth, who} or null until the read is in): the worth the town's screen handed
+     with the contract first (offer.danger), else this read; the map's one sum (loopJobPay) and the town's screen ask it */
+  function pay(offer, place) {
+    var P = root.BohemiaJobPay; if (!offer || !offer.id || !P || !P.fromDanger) return null;
+    var R = (offer.danger && offer.danger.worth != null && +offer.danger.worth >= 0) ? offer.danger : danger(offer, place);
+    if (!R) return null; var z = P.fromDanger(offer.id, +R.worth, offer.skulls); if (z) z.who = R.who || ''; return z;
+  }
+  root.BohemiaJobDanger = { pay: pay, danger: danger, probe: probe, bandWorth: bandWorth, played: function () { return PLAYED; }, engine: engine, ready: function () { return !!MAIN; }, roll: roll, rollInto: rollInto, kindWord: kindWord, read: read, peek: peek, stars: stars, readParty: readParty, fightsFor: fightsFor,
     bleed: bleed, bloodOf: bloodOf, crewKey: crewKey, doorOpts: doorOpts, state: state, cfg: function () { return CFG; },
     fresh: fresh, fits: fits, rare: rareUp, fitVer: function () { return MAIN ? FITV + ':' + crewKey() + ':' + dayNow() : 'none'; }, rampFloor: rampFloor, rampReds: rampReds };
   try { if (document.readyState === 'complete') setTimeout(engine, 1200); else root.addEventListener('load', function () { setTimeout(engine, 1200); }); } catch (e) {}

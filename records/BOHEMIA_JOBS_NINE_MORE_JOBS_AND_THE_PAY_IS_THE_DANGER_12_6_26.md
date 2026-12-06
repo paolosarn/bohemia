@@ -91,9 +91,21 @@ and his name: about 300 shown; its two fights 0.65 of a small company's contract
   equal); M2 the 30-day play measures offers a town a day at 1.2 x the whole tiers (within 5%), every tier up, the order of the tiers
   kept; M3 empty days fall; M4 a board's size holds its whole turn and the roll is the place's own; M5 THE CAUSE planted (the whole
   counts) reads x1.00, red.
-- THE PAY IS THE DANGER (gates/the_pay_is_the_danger_gate.js): the demo, several companies and valleys: every killing kind's median pay
-  over danger inside one band (0.8 to 1.25 of the median), the three skulls' within Battle Brothers' own premium, no read past 2x;
-  the tunnel watch with two hyenas pays like two hunts of a hyena; the offer's line says who; THE CAUSE planted (the old sized pay) red.
+- THE PAY IS THE DANGER (gates/the_pay_is_the_danger_gate.js), as built: P1 the table and the engine (the tunnel watch with two hyenas
+  pays its walk and 48); on the demo, a new crew and twelve men, two valleys, day 10: P2a every killing read paid from the danger read;
+  P2b every kind's median pay over danger inside 0.75 to 1.33 of the median, a kind above it only when its purse is mostly the walk and
+  under the median purse (the courier you follow: 9.3 hours of walking for a maybe-fight, purse 50); P2c no top-quarter purse over 1.5x
+  the median unless 40 in 100 of it is the walk (Battle Brothers pays a delivery's distance), no top-quarter danger under half; P2d three
+  skulls over one inside 1.0 to 1.3; P2e the danger paid is the danger met (the read's worth equals a fresh roll); P3 THE CAUSE planted
+  (the pay sized by the men) red; P4 on his phone the offer says 'PAID FOR WHAT YOU MEET: ' and the read's who.
+
+## s4b MEASURED AFTER (the gate's survey; 2,108 killing reads)
+- Pay over danger: the middle half 12.9 to 15.1 a hundred worth (was 10 to 22.5); every kind 0.84 to 1.25 of the median but the
+  courier you follow (1.80, its walk); three skulls x1.21 one skull's (was x2.4); 100 in 100 paid from the read; the read's worth the
+  fresh roll's in 100 in 100.
+- FOUND ON THE WAY: the danger reader's reads (the stars) were keyed without the campaign, so a new valley in the same page read the last
+  valley's bands; the campaign is in the key now (slices/bohemia_job_danger.js readKey).
+- ON HIS PHONE: Church's tire yard (jk-burn-tires, two men): 'PAID FOR WHAT YOU MEET: 2 MEN', 66 batteries.
 
 ## s5 WHAT MOVES
 - Jobs with small fights pay less (the courier's one coyote, the collectors' maybe-kids, a three-skull giant hunt that is one beast);

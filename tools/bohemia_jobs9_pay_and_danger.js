@@ -15,7 +15,7 @@
    THE RATIO: batteries a hundred worth (pay x 100 / worth). One number a job; a kind's median and spread; every skull.
    Every read is a daytime read (the hour moves who walks).
    node tools/bohemia_jobs9_pay_and_danger.js [--companies wolf:0,newcrew:0,newcrew:3,newcrew:9] [--codes K7QM9X,VEGAS7,DUST42]
-        [--days 1,10,30] [--json out.json] [--profile computer]
+        [--days 1,10,30] [--json out.json] [--profile computer] [--plant old: the pay before rule 563, sized by the men]
    Every number it prints is a MEASUREMENT of the demo as it is; nothing in the game reads it. */
 'use strict';
 const fs = require('fs'), path = require('path');
@@ -25,7 +25,7 @@ const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? proces
 const COMPANIES = arg('--companies', 'wolf:0,newcrew:0,newcrew:3,newcrew:9').split(',').filter(Boolean).map(s => { const [o, h] = s.split(':'); return { origin: o, hires: +h || 0 }; });
 const CODES = arg('--codes', 'K7QM9X,VEGAS7,DUST42').split(',').filter(Boolean);
 const DAYS = arg('--days', '1,10,30').split(',').filter(Boolean).map(Number);
-const OUT = arg('--json', null), PROFILE = arg('--profile', 'computer');
+const OUT = arg('--json', null), PROFILE = arg('--profile', 'computer'), PLANT = arg('--plant', '');
 
 const PAGE = function () {
   if (window.__J9) return true;
@@ -42,10 +42,12 @@ const PAGE = function () {
       fights.push([f.what, f.faction, f.band.length, x, +f.p.toFixed(3)]); });
     let kind = null; try { kind = String(BohemiaJobKinds.kindOf(o)); } catch (e) {}
     let jm = 0; try { jm = loopJobMen(o); } catch (e) {}
-    let pay = o.pay | 0; try { pay = BohemiaJobPay.sized(o.pay | 0, o.id, jm, o.skulls).pay; } catch (e) {}
+    let pay = o.pay | 0, from = 'sized', who = null, time = null, read = null; try { pay = BohemiaJobPay.sized(o.pay | 0, o.id, jm, o.skulls).pay; } catch (e) {}
+    /* JOBS NINE (rule 563): the pay the game pays now, from the danger read (BohemiaJobDanger.pay, what the map's loopJobPay asks); --plant old measures the sum before */
+    if (!window.__J9_OLD && BohemiaJobDanger.pay) { try { const z = BohemiaJobDanger.pay(o, place); if (z) { pay = z.pay; from = 'danger'; who = z.who; time = z.time; read = z.worth; } } catch (e) {} }
     let shown = null; try { shown = loopJobPay(o.pay | 0, place, null, o); } catch (e) {}
     let violent = null; try { const r = BohemiaJobPay.data().pays[o.id]; violent = r ? !!r.violent : null; } catch (e) {}
-    return { id: o.id, place, kind, skulls: o.skulls | 0, base: o.pay | 0, pay, shown, violent, contract: jm, worth: Math.round(worth), men: +men.toFixed(2), fights: +n.toFixed(2), sure, f: fights };
+    return { id: o.id, place, kind, skulls: o.skulls | 0, base: o.pay | 0, pay, from, who, time, read, shown, violent, contract: jm, worth: Math.round(worth), men: +men.toFixed(2), fights: +n.toFixed(2), sure, f: fights };
   };
   J.day = function (day, code, si) { return J.pin(function () {
     WORLD_SEED = code; WORLD_BASES = null; try { window.WORLD_SEED = code; } catch (e) {}
@@ -77,6 +79,7 @@ async function one(c) {
       ['bohemia.company.v1', 'bohemia.company.line.v1'].forEach(x => localStorage.removeItem(x));
       ['bohemia.walked.v1', 'bohemia.taken.v1', 'bohemia.fight.after.v1'].forEach(x => localStorage.setItem(x, '[]'));
       localStorage.setItem('bohemia.hired.v1', JSON.stringify(H)); localStorage.setItem('bohemia.fight.met.v1', '3'); }, c.hires);
+    await fr.evaluate((old) => { window.__JOB_DANGER_SYNC = true; window.__J9_OLD = !!old; }, PLANT === 'old');   /* every read planned at once (a survey, not a frame) */
     await fr.evaluate('(' + PAGE.toString() + ')()');
     out.crew = await fr.evaluate(() => ({ men: crewCount(), strength: partyRosterStrength() }));
     for (const day of DAYS) for (const [si, code] of CODES.entries()) {
@@ -114,7 +117,8 @@ async function one(c) {
   const worst = killing.slice().sort((a, b) => b.ratio - a.ratio).slice(0, 12);
   console.log('\nthe most pay for the least fight:');
   worst.forEach(r => console.log('  ' + r.id + ' @' + r.place + ' ' + r.company + ' d' + r.day + ': pay ' + r.pay + ' (shown ' + r.shown + ') for worth ' + r.worth + ' = ' + r.ratio + '  ' + r.f.map(f => f[2] + ' ' + f[1] + (f[4] < 1 ? ' @' + f[4] : '')).join(' + ')));
+  console.log('\nthe pay from the danger read: ' + rows.filter(r => r.from === 'danger').length + ' of ' + rows.length + ' reads' + (PLANT ? ' (PLANTED ' + PLANT + ')' : ''));
   const quiet = rows.filter(r => r.violent === false);
   console.log('\nquiet jobs (no killing expected): ' + quiet.length + ' reads, pay median ' + med(quiet.map(r => r.pay)) + ', the worth they bring median ' + med(quiet.map(r => r.worth)));
-  if (OUT) fs.writeFileSync(OUT, JSON.stringify({ draft: true, tool: 'tools/bohemia_jobs9_pay_and_danger.js', at: new Date().toISOString(), companies: all.map(a => ({ origin: a.origin, hires: a.hires, crew: a.crew, errs: a.errs })), codes: CODES, days: DAYS, all_med, kinds, rows }, null, 0));
+  if (OUT) fs.writeFileSync(OUT, JSON.stringify({ draft: true, tool: 'tools/bohemia_jobs9_pay_and_danger.js', at: new Date().toISOString(), companies: all.map(a => ({ origin: a.origin, hires: a.hires, crew: a.crew, errs: a.errs })), codes: CODES, days: DAYS, plant: PLANT || null, all_med, kinds, by_skull: Object.fromEntries(Object.keys(bySk).map(k => [k, med(bySk[k])])), rows }, null, 0));
 })();
