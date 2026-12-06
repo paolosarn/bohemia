@@ -1280,7 +1280,8 @@
      "shoots_the_soft"
     ],
     "brigand_leader": [
-     "leads"
+     "leads",
+     "kill_him_first"
     ],
     "necromancer": [
      "his_machines_drop",
@@ -1345,10 +1346,195 @@
     ],
     "kids_horn": [
      "breaks_nerve"
+    ],
+    "american_cheetah": [
+     "runs_round"
+    ],
+    "american_lion": [
+     "runs_round"
+    ],
+    "ancient_bison": [
+     "blows"
+    ],
+    "armored_wardog": [
+     "runs_round"
+    ],
+    "camelops": [
+     "blows"
+    ],
+    "casino_doorman": [
+     "blows"
+    ],
+    "casino_gunner": [
+     "shoots_the_soft"
+    ],
+    "casino_spotter": [
+     "shoots_the_soft"
+    ],
+    "columbian_mammoth": [
+     "blows"
+    ],
+    "coyote": [
+     "runs_round"
+    ],
+    "drone_operator": [
+     "shoots_the_soft"
+    ],
+    "feral_bull": [
+     "blows"
+    ],
+    "feral_hog": [
+     "blows"
+    ],
+    "flock_faithful": [
+     "runs_round"
+    ],
+    "flock_penitent": [
+     "blows"
+    ],
+    "flock_preacher": [
+     "blows"
+    ],
+    "frenzied_hyena": [
+     "runs_round"
+    ],
+    "ground_sloth": [
+     "blows"
+    ],
+    "harringtons_goat": [
+     "blows"
+    ],
+    "head_taker": [
+     "blows"
+    ],
+    "hired_duelist": [
+     "blows"
+    ],
+    "hired_grenadier": [
+     "blows"
+    ],
+    "hired_gun": [
+     "blows"
+    ],
+    "house_crossbow": [
+     "shoots_the_soft"
+    ],
+    "house_greatsword": [
+     "blows"
+    ],
+    "house_hook": [
+     "blows"
+    ],
+    "house_sergeant": [
+     "blows",
+     "kill_him_first"
+    ],
+    "house_shield": [
+     "blows"
+    ],
+    "ice_age_horse": [
+     "blows"
+    ],
+    "keeper_drummer": [
+     "blows"
+    ],
+    "keeper_feral": [
+     "runs_round",
+     "kill_him_first"
+    ],
+    "keeper_reaver": [
+     "blows"
+    ],
+    "keeper_thrall": [
+     "blows"
+    ],
+    "large_headed_llama": [
+     "blows"
+    ],
+    "long_horned_bison": [
+     "blows"
+    ],
+    "mountain_lion": [
+     "runs_round"
+    ],
+    "oo_command": [
+     "breaks_nerve",
+     "kill_him_first"
+    ],
+    "oo_heavy": [
+     "blows"
+    ],
+    "oo_lance": [
+     "blows"
+    ],
+    "oo_patrol": [
+     "blows"
+    ],
+    "oo_riot": [
+     "blows"
+    ],
+    "pleistocene_jaguar": [
+     "runs_round"
+    ],
+    "sabre_tooth": [
+     "runs_round"
+    ],
+    "short_faced_bear": [
+     "blows"
+    ],
+    "shrub_ox": [
+     "blows"
+    ],
+    "stilt_legged_horse": [
+     "blows"
+    ],
+    "taker_darter": [
+     "shoots_the_soft"
+    ],
+    "taker_smoker": [
+     "blows"
+    ],
+    "teratorn": [
+     "runs_round"
+    ],
+    "wardog": [
+     "runs_round"
+    ],
+    "warhound": [
+     "blows"
+    ],
+    "watch_bowman": [
+     "shoots_the_soft"
+    ],
+    "watch_captain": [
+     "leads",
+     "kill_him_first"
+    ],
+    "watch_neighbor": [
+     "blows"
+    ],
+    "watch_siren": [
+     "blows"
+    ],
+    "watch_spearman": [
+     "blows"
+    ],
+    "water_cutter": [
+     "runs_round"
+    ],
+    "water_needle": [
+     "shoots_the_soft"
+    ],
+    "water_outlaw": [
+     "blows"
+    ],
+    "water_slinger": [
+     "shoots_the_soft"
     ]
    },
    "kill_him_first_rounds": 3
   },
+  "bestiary10": "BESTIARY TEN 12/6 (VAMILY rule 516(b), the coordinator: 'every champion and leader kind has its lesson row... COMBAT ELEVEN owns the brain; you own the rows'). MEASURED: the fight deals 86 kinds (every mix, the bestiary file's folded in, every head and champion; tools/bohemia_bestiary_ten_the_truck_rows.js) and 60 had no row here: every kind of records/target/bb/bohemia_enemies.json (the House, the Watch, the keepers, the water, the flock, the hired guns, the takers, the casino, the Old Order, the 20 beasts) and four wiki dogs and the frenzied hyena, because the AUTO gate's F5 reads only this file's six old mixes, never the bestiary's folded in; so AUTO saw the Watch's captain, the House's sergeant, the keepers' head and the Old Order's priest as any man. Each row is read off the kind's own data, no new lesson and no new reader: Battle Brothers' Captain on its wiki row (the militia captain) leads; horrific_scream in racial_skills.json (the Old Order's priest) breaks_nerve; a brain that prefers the soft man (ai.json, bohemia_enemies.json brains) shoots_the_soft; a brain that goes round for the weakest (the coyote, the lion's pride, the stalkers, the dogs, the frenzied hyena) runs_round; else blows; and KILL HIM FIRST on the leaders (516(b): 'the enemy's champion, captain or strongest hitter'): every faction's head (bohemia_enemies.json heads: the Watch's captain, the keepers' feral, the Old Order's priest) and the House's sergeant (Battle Brothers' Sergeant, 'priority targets because of their threat', bb_all/1754). And two rows COMBAT ELEVEN's note names that did not carry it: brigand_leader ('the band's leader (brigand_leader and his champion)'; his row held leads alone). The mechanic, the machines' head, needs no row of it: COMBAT ELEVEN's 12/6t firstMan reads his own his_machines_drop as the first man (Battle Brothers' necromancer: kill him and the dead stop). A rolled champion and a boss still take it from the man (lessonsOf). Held by gates/the_bestiary_no_fatter_than_battle_brothers_gate.js B8 over all 86.",
   "kill_him_first": "COMBAT ELEVEN 12/6 (VAMILY rule 516(b)(f), Paolo 12/5: 'the strongest leader, kill him before he has a chance to do lots of damage over time'; the coordinator measured 12/6 that six kinds had no row, the leaders among them): the band's leader (brigand_leader and his champion), every champion the fight rolls (numbers.champion, any human kind: the fight adds the lesson to a man it made a champion or a boss) carries KILL HIM FIRST: his death is worth his blows for kill_him_first_rounds more rounds than any man's kill_rounds (a routine fight is 2 to 4 minutes, about five or six rounds: rule 36), so AUTO names him whenever the team can reach him. [COMBAT ELEVEN's default, TUNING's to tune.] The other three new rows read their own rule: heavy_bruiser throws_you (numbers.fling: the fall and his blows on the man thrown, at the throw's chance), machine_battery_man acid_blood (numbers.acid: no more worth in his death; the price of clubbing him from the next tile is weighed on the blow, acidCost, so AUTO shoots him), kids_horn breaks_nerve (racial_skills.json by_enemy.kids_horn horrific_scream, the geist's own reader).",
   "source": "VAMILY.md rule 182 (Paolo 10/25); each lesson reads the game's own row for it: blows (his weapon, the rules' hitChance and hitDamage), his_machines_drop (ours.bestiary.mechanic), stands_them_up and gets_up (racial_skills.json raise_undead, bb_all/1631_Raise Undead), nets (racial_skills.json throw_net, bb_all/1998_Throw Net), breaks_the_line (racial_skills.json line_breaker, bb_all/1501_Orc Warrior), breaks_nerve (racial_skills.json horrific_scream, bb_all/0831_Geist), leads (ours.captain_aura, bb_all/0343_Captain), shoots_the_soft (ai.json backline.soft, bb_all/0294_Brigand Marksman), runs_round (ai.json rider and rusher, bb_all/0629_Direwolf, bb_all/0877_Goblin Wolfrider)",
   "quote": "if killing the mechanic turns the rest of his robots off, why aren't we just aiming at the mechanic every turn that we possibly can that we're in range for... I can't be explaining each niche auto combat thing to you",

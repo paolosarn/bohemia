@@ -104,7 +104,7 @@ async function run(plant) {
   out.g5 = ok('G5 the prize', got === 1 && f.counts.batteries >= 7, 'every die missing: his weapon found ' + got + ' time(s), batteries ' + f.counts.batteries);
   /* G6 */
   const JD = T('slices/bohemia_job_danger.js'), AL = T('slices/BOHEMIA_ALPHA_0_9.html'), DM = T('slices/BOHEMIA_DEMO.html');
-  const need = [[JD, 'over: +party.over || 1, skulls: party.skulls | 0'], [JD, "over: f.road ? 1 : +party.over || 1, skulls: f.road ? 0 : job.skulls | 0"], [JD, 'skulls: f.skulls | 0 }, f.at);'],
+  const need = [[JD, 'over: +party.over || 1, skulls: party.skulls | 0'], [JD, "over: f.road ? 1 : +party.over || 1, skulls: f.road ? 0 : job.skulls | 0"], [JD, 'skulls: f.skulls | 0 }, f.at'],   /* BESTIARY TEN 12/6: STAFF 7 (12/6c) handed doorOpts two more (f.why, f.go); the stars are what this reads */
     [AL, "skulls: (q.skulls | 0) || ((q.ctx && q.ctx.skulls) | 0), over: +q.over || 1"], [DM, "skulls: (q.skulls | 0) || ((q.ctx && q.ctx.skulls) | 0), over: +q.over || 1"]].filter(x => x[0].indexOf(x[1]) < 0);
   out.g6 = ok('G6 the card', !need.length, need.length ? 'missing: ' + need.map(x => x[1]).join(' | ') : 'the reader rolls with the stars and the over; the alpha and the demo hand them to the fight');
   /* G7 */

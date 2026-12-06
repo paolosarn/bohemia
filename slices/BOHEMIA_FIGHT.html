@@ -2022,6 +2022,7 @@ const FIGHT = (function () {
   function kitTier(r) {
     const N = DB.newEnemies && DB.newEnemies.numbers; if (!r || !r.ours || !r.oursStats || !N || !N.kit_tier) return r;
     const K = NEW('kit_tier'), f = +(K.by_phase || {})[tierPhase(S.days, S.difficulty)] || 0; if (!(f > 0)) return r;
+    if (K.beasts === false && R('ours.beast_looks')[r.id]) return r;   /* BESTIARY TEN (rule 517): a beast's row is its body, never a kit; the days move none of it */
     const w = DB.enemies.rows.filter(function (e) { return e.id === r.from; })[0]; if (!w) return r;
     const ends = function (v) { const m = String(v == null ? '' : v).match(/-?\d+(\.\d+)?/g); return m ? [Number(m[0]), Number(m[m.length - 1])] : null; };
     const out = Object.assign({}, r);
