@@ -48,7 +48,9 @@
      BohemiaLeaders.roads(W, day)                    the roads between two towns a deal opened or a feud cut
      BohemiaLeaders.jobs(W, day)                     the betrayed towns' boards: { town, against, act, until }
      BohemiaLeaders.events(W, from, to)              the feed's triggers ({trigger, data}) for the acts in those days
-     BohemiaLeaders.ties(W) / bossFell(W, boss, day) the bosses' hooks (rule 527(d); BOSSES FOUR writes the ties)
+     BohemiaLeaders.ties(W) / bossFell(W, boss, day) the bosses' hooks (rule 527(d); BOSSES FOUR wrote the ties, 12/6)
+     BohemiaLeaders.swings(W, town, day)            the goods a boss's fall moved there (ECONOMY TEN's swings read them)
+     BohemiaLeaders.bossSays(W, town, day)          what the leader says of the bosses round him (at() hands it too)
    Gate: gates/the_leaders_talk_gate.js. Record: records/BOHEMIA_FACTIONS_TWO_THE_LEADERS_TALK_12_6_26.md
    ============================================================================================================ */
 (function (root) {
@@ -101,11 +103,13 @@
   function reset(W) {
     var G = (DOC && DOC.standing) || {}, FG = G.from_graph || {}, spread = +G.spread || 0, R = rng(hash(W.seed + ':leaders:start'));
     W.pairs = {}; W.ties = []; W.hist = []; W.sits = []; W.shops = []; W.roads = []; W.parties = []; W.jobs = []; W.restL = {}; W.restP = {}; W.day = 0;
+    W.fell = {}; W.swings = [];
     for (var i = 0; i < W.towns.length; i++) for (var j = i + 1; j < W.towns.length; j++) {
       var a = W.towns[i], b = W.towns[j], lab = label(a, b);
       var v = (lab && FG[lab] != null) ? +FG[lab] : startV() + Math.round((R() - 0.5) * 2 * spread);
       W.pairs[key(a, b)] = clamp(v);
     }
+    ties(W).forEach(function (T) { bond(W, T, 1); });   /* BOSSES FOUR: the towns round one boss stand closer while he stands */
   }
   function dist(W, a, b) { var p = W.pos[a], q = W.pos[b]; return p && q ? Math.max(Math.abs(p.x - q.x), Math.abs(p.y - q.y)) : 30; }
   function standing(W, a, b) { var v = W.pairs[key(a, b)]; v = v == null ? startV() : v; return { value: Math.round(v * 10) / 10, band: bandOf(v) }; }
@@ -167,7 +171,7 @@
       var pk = key(a, b); if (W.restP[pk] != null && W.restP[pk] > d - restP) return;
       var st = W.pairs[pk], band = bandOf(st), nearW = 1 / (1 + dist(W, a, b) / near);
       ACTS.forEach(function (x) {
-        var w = (+x.weight || 0) * (temper[x.id] == null ? 1 : +temper[x.id]) * nearW; if (w <= 0) return;
+        var w = (+x.weight || 0) * (temper[x.id] == null ? 1 : +temper[x.id]) * nearW * actMult(W, a, x.id); if (w <= 0) return;
         if (x.hostile && NT[b] != null) w *= +NT[b];
         if (x.bands && x.bands.indexOf(band) < 0) return;
         if (x.stronger === 'a' && power(a) < power(b)) return;
@@ -223,7 +227,30 @@
   }
 
   /* ---------------------------------------------------------------------------------------------------- THE BOSSES' HOOKS */
+  /* BOSSES FOUR 12/6 (rule 527(d)): a tie is a boss's place in the web, leaders.json bosses.ties: who he feeds (feeds) or arms
+     (arms), who owes him (owed_by), who he answers to (answers_to). WHILE HE STANDS his circle (his patron, the towns he feeds and
+     arms) stands closer by 'standing', and acts_while bends the acts his circle makes (THE POT's kitchen sets the leaders' feasts);
+     WHEN HE FALLS (bossFell) the towns he fed or armed carry falls.situation (a shortage), the towns that owed him the debt card,
+     his patron his own card and a colder word with the towns he held through him, falls.acts bends every town's acts from that day,
+     falls.swing moves goods for ECONOMY TEN's swings (rule 528(b): swings(W, town, day)), a supplier's fall reaches the boss he
+     supplied (supplies), and feud_over_leftovers sets the two lowest he fed at each other */
   function ties(W) { return ((DOC && DOC.bosses && DOC.bosses.ties) || []).filter(function (t) { return t && t.boss; }); }
+  function tieOf(b) { return ties().filter(function (t) { return t.boss === b; })[0] || null; }
+  function circle(T) { var o = []; [T.answers_to].concat(T.feeds || [], T.arms || []).forEach(function (t) { if (t && o.indexOf(t) < 0) o.push(t); }); return o; }
+  function bond(W, T, sign) {
+    var v = (+T.standing || 0) * sign, C = circle(T).filter(function (t) { return W.towns.indexOf(t) >= 0; }); if (!v) return;
+    for (var i = 0; i < C.length; i++) for (var j = i + 1; j < C.length; j++) { var k = key(C[i], C[j]); W.pairs[k] = clamp((W.pairs[k] == null ? startV() : W.pairs[k]) + v); }
+  }
+  function actMult(W, a, id) {
+    var m = 1; ties().forEach(function (T) { var X = W.fell && W.fell[T.boss] != null ? (T.falls || {}).acts : (circle(T).indexOf(a) >= 0 ? T.acts_while : null);
+      if (X && X[id] != null) m *= +X[id]; }); return m;
+  }
+  function roleOf(T, t) { return T.answers_to === t ? 'answers_to' : (T.feeds || []).indexOf(t) >= 0 ? 'feeds' : (T.arms || []).indexOf(t) >= 0 ? 'arms' : (T.owed_by || []).indexOf(t) >= 0 ? 'owed_by' : null; }
+  function bossLine(W, T, t, when) {
+    var r = roleOf(T, t), B = (DOC.bosses && DOC.bosses.words) || {}, own = T.words && T.words[when] && T.words[when][r], rows = own || (B[when] && B[when][r]); if (!r || !rows || !rows.length) return null;
+    var p = T.answers_to && W.towns.indexOf(T.answers_to) >= 0 ? who(W, T.answers_to) : 'somebody';
+    return sentences(fill(line(rows, W.seed + ':boss:' + T.boss + ':' + t + ':' + when), { boss: T.boss, gives: T.gives || 'what he sold', patron: p, town: t }));
+  }
   function bossFell(W, boss, day) {
     day = day | 0; if (!boss) return null;
     if (W.extra.some(function (x) { return x.kind === 'boss_fell' && x.boss === boss; })) return null;
@@ -233,16 +260,39 @@
   }
   function applyExtra(W, x, d) {
     if (x.kind !== 'boss_fell') return;
-    var T = ties(W).filter(function (t) { return t.boss === x.boss; })[0]; if (!T) return;
-    var fed = (T.feeds || []).filter(function (t) { return W.towns.indexOf(t) >= 0; }), F = T.falls || {}, days = Math.max(1, F.days | 0 || 7);
-    if (F.situation) fed.forEach(function (t) { W.sits.push({ town: t, id: F.situation, from: d, until: d + days - 1, act: 'boss_fell', other: x.boss, n: W.hist.length }); });
-    var h = { n: W.hist.length, day: d, act: 'boss_fell', boss: x.boss, a: fed[0] || null, b: fed[1] || null, c: null, morbid: true, feed: 'leaders.boss_fell' };
+    var T = tieOf(x.boss); if (!T || W.fell[T.boss] != null) return;
+    W.fell[T.boss] = d;
+    var inW = function (t) { return W.towns.indexOf(t) >= 0; }, F = T.falls || {}, DF = (DOC.bosses && DOC.bosses.falls_default) || {};
+    var days = Math.max(1, F.days | 0 || DF.days | 0 || 7), fed = (T.feeds || []).concat(T.arms || []).filter(inW), owed = (T.owed_by || []).filter(inW), pat = inW(T.answers_to) ? T.answers_to : null;
+    var put = function (list, id, n) { if (id) list.forEach(function (t) { W.sits.push({ town: t, id: id, from: d, until: d + Math.max(1, n | 0) - 1, act: 'boss_fell', other: T.boss, gives: T.gives, n: W.hist.length }); }); };
+    bond(W, T, -1);
+    if (pat && F.patron_standing) fed.forEach(function (t) { var k = key(pat, t); W.pairs[k] = clamp(W.pairs[k] + +F.patron_standing); });
+    put(fed, F.situation, days);
+    put(owed, F.owed === undefined ? DF.owed : F.owed, DF.owed_days || days);
+    if (pat) put([pat], F.patron === undefined ? DF.patron : F.patron, F.patron_days || DF.patron_days || days);
+    var S2 = T.supplies ? tieOf(T.supplies) : null;   /* the meat stops; the pot he fed goes on with whatever came in */
+    if (S2 && F.supplied && W.fell[S2.boss] == null) put((S2.feeds || []).concat(S2.arms || []).filter(inW), F.supplied, days);
+    Object.keys(F.swing || {}).forEach(function (g) { fed.forEach(function (t) { W.swings.push({ town: t, good: g, mult: +F.swing[g], from: d, until: d + days - 1, boss: T.boss }); }); });
+    var all = fed.concat(owed, pat ? [pat] : []), h = { n: W.hist.length, day: d, act: 'boss_fell', boss: T.boss, gives: T.gives || null, a: all[0] || null, b: all[1] || pat || all[0] || null, c: null,
+      towns: all, morbid: true, feed: 'leaders.boss_fell' };
+    W.hist.push(h);
     if (F.feud_over_leftovers && fed.length >= 2) {
       var pairs = []; for (var i = 0; i < fed.length; i++) for (var j = i + 1; j < fed.length; j++) pairs.push([fed[i], fed[j], W.pairs[key(fed[i], fed[j])]]);
       pairs.sort(function (p, q) { return p[2] - q[2]; });
-      var fa = act('feud'); if (fa) { W.hist.push(h); apply(W, { a: pairs[0][0], b: pairs[0][1], act: fa, c: null, tie: null }, d); return; }
+      var fa = act('feud'); if (fa) apply(W, { a: pairs[0][0], b: pairs[0][1], act: fa, c: null, tie: null }, d);
     }
-    W.hist.push(h);
+  }
+  /* the goods a boss's fall moved in a town (ECONOMY TEN reads them: rule 528(b), the swing and its why) */
+  function swings(W, t, day) { run(W, day); return W.swings.filter(function (s) { return s.town === t && s.from <= day && day <= s.until; }); }
+  /* what a town's leader says of the bosses round him: a fall he was in, for as long as a leader keeps an act in his mouth (the
+     newest first, his own man before the ones he bought from), else a boss who stands and is his */
+  function bossSays(W, t, day) {
+    var keep = +(DOC.pace && DOC.pace.mouth_keep_days) || 6, R = ['answers_to', 'feeds', 'arms', 'owed_by'], f = function (x) { return W.fell[x.boss]; };
+    var F = ties().filter(function (x) { return roleOf(x, t) && f(x) != null && f(x) <= day && day - f(x) <= keep; })
+      .sort(function (a, b) { return (f(b) - f(a)) || (R.indexOf(roleOf(a, t)) - R.indexOf(roleOf(b, t))); });
+    if (F.length) return bossLine(W, F[0], t, 'fell');
+    var T = ties().filter(function (x) { return roleOf(x, t) && (f(x) == null || f(x) > day); });
+    return T.length ? bossLine(W, T[hash(W.seed + ':' + t + ':' + day) % T.length], t, 'stands') : null;
   }
 
   /* ---------------------------------------------------------------------------------------------------- WHAT IS SAID */
@@ -251,6 +301,7 @@
   function fill(s, m) { return String(s).replace(/\{([a-z]+)\}('s)?/g, function (q, k, poss) { if (m[k] == null) return q; var v = String(m[k]); return poss ? v + (/s$/i.test(v) ? "'" : "'s") : v; }); }
   function line(list, k) { if (!list || !list.length) return null; return list[hash(k) % list.length]; }
   function mouthOf(W, h, t) {
+    if (h.act === 'boss_fell') { var BT = tieOf(h.boss); return BT ? bossLine(W, BT, t, 'fell') : null; }
     var M = DOC.mouth || {}, role = h.a === t ? 'a' : h.b === t ? 'b' : null; if (!role) return null;
     var rows = (h.tie && h.side && M[h.act + '_' + h.tie + '_' + h.side]) || (h.tie && M[h.act + '_' + h.tie]) || M[h.act]; if (!rows || !rows[role]) return null;
     var other = role === 'a' ? h.b : h.a, L = line(rows[role], W.seed + ':' + h.n + ':' + t);
@@ -259,8 +310,8 @@
   function card(W, s) {
     var C = (DOC.situations || {})[s.id]; if (!C) return null;
     var o = { id: 'web_' + s.id, name: C.name, caused_by: 'leaders', bb: C.bb, other: s.other, act: s.act, from: s.from, until: s.until, draft: true, says: {} };
-    ['buy_mult', 'sell_mult', 'stock_mult', 'recruits_mult', 'food_buy_mult', 'food_stock_mult'].forEach(function (k) { if (C[k] != null) o[k] = C[k]; });
-    var m = { other: s.other, leader: who(W, s.town), otherleader: W.towns.indexOf(s.other) >= 0 ? who(W, s.other) : s.other };
+    ['buy_mult', 'sell_mult', 'stock_mult', 'recruits_mult', 'food_buy_mult', 'food_stock_mult', 'medicine_buy_mult'].forEach(function (k) { if (C[k] != null) o[k] = C[k]; });
+    var m = { other: s.other, leader: who(W, s.town), otherleader: W.towns.indexOf(s.other) >= 0 ? who(W, s.other) : s.other, boss: s.other, gives: s.gives || 'what he sold' };
     for (var b in (C.says || {})) o.says[b] = sentences(fill(C.says[b], m));
     return o;
   }
@@ -272,23 +323,23 @@
       if (day < heard || day - h.day > keep) return;
       var L = line(G[h.act], W.seed + ':g:' + h.n + ':' + t);
       out.push({ id: 'web' + h.n, kind: 'web', act: h.act, a: h.a, b: h.b, c: h.c, day: h.day, heard: heard, price: !!(act(h.act) && (act(h.act).situations || []).length),
-        says: sentences(fill(L, { a: h.a, b: h.b, c: h.c || 'the next town', ago: ago(day - h.day) })), draft: true });
+        says: sentences(fill(L, { a: h.a, b: h.b, c: h.c || 'the next town', ago: ago(day - h.day), boss: h.boss, gives: h.gives || 'what he sold' })), draft: true });
     });
     return out.sort(function (p, q) { return (q.day - p.day) || (p.id < q.id ? 1 : -1); });   /* the newest first */
   }
   function at(W, t, day) {
     day = day | 0; run(W, day);
     var keep = +(DOC.pace && DOC.pace.mouth_keep_days) || 6, newest = null;
-    for (var i = W.hist.length - 1; i >= 0; i--) { var h = W.hist[i]; if (day - h.day > keep) break; if (h.day <= day && (h.a === t || h.b === t)) { newest = h; break; } }
+    for (var i = W.hist.length - 1; i >= 0; i--) { var h = W.hist[i]; if (day - h.day > keep) break; if (h.day <= day && (h.a === t || h.b === t || (h.towns && h.towns.indexOf(t) >= 0))) { newest = h; break; } }
     var traits = W.sits.filter(function (s) { return s.town === t && s.from <= day && day <= s.until; }).map(function (s) { return card(W, s); }).filter(Boolean);
     var seen = {}; traits = traits.filter(function (c) { if (seen[c.id]) return false; seen[c.id] = 1; return true; });
     var sh = { opens: [], shuts: [], other: null };
     W.shops.forEach(function (s) { if (s.town === t && s.from <= day && day <= s.until) { sh.opens = sh.opens.concat(s.opens); sh.shuts = sh.shuts.concat(s.shuts); sh.other = s.other; } });
     if (sh.other) { var SS = DOC.shop_says || {}; sh.says = { opened: SS.opened ? sentences(fill(SS.opened, { other: sh.other })) : null, shut: SS.shut ? sentences(fill(SS.shut, { other: sh.other })) : null }; }
-    return { town: t, day: day, leader: leader(W, t), says: newest ? mouthOf(W, newest, t) : null, act: newest, traits: traits, gossip: gossipFor(W, t, day), shop: sh,
+    var BS = bossSays(W, t, day), says = newest ? mouthOf(W, newest, t) : null, of = function (r) { return ties().filter(function (x) { return roleOf(x, t) === r; }).map(function (x) { return x.boss; }); };
+    return { town: t, day: day, leader: leader(W, t), says: says || BS, bossSays: says && BS !== says ? BS : null, act: newest, traits: traits, gossip: gossipFor(W, t, day), shop: sh,
       jobs: jobs(W, day).filter(function (j) { return j.town === t; }),
-      fedBy: ties(W).filter(function (x) { return (x.feeds || []).indexOf(t) >= 0; }).map(function (x) { return x.boss; }),
-      owes: ties(W).filter(function (x) { return (x.owed_by || []).indexOf(t) >= 0; }).map(function (x) { return x.boss; }) };
+      fedBy: of('feeds'), armedBy: of('arms'), owes: of('owed_by'), bosses: of('answers_to'), swings: swings(W, t, day) };
   }
   /* the open shops after the web: a deal opens the first gear shop the town's picture draws and keeps shut; a feud shuts the
      weaker side's gear shop when it has another door (never its last, never the kennel or the yard) */
@@ -307,11 +358,11 @@
      {otherleader} their names, {faction} his page (the valley's faction pages are the seats' own names) */
   function events(W, from, to) {
     return acts(W, from, to).filter(function (h) { return h.feed && h.a; }).map(function (h) {
-      return { trigger: h.feed, n: h.n, day: h.day, data: { town: h.a, toward: h.b, third: h.c, faction: h.a, leader: who(W, h.a), otherleader: h.b ? who(W, h.b) : null, act: h.act, morbid: h.morbid, boss: h.boss || null } }; });
+      return { trigger: h.feed, n: h.n, day: h.day, data: { town: h.a, toward: h.b, third: h.c, faction: h.a, leader: who(W, h.a), otherleader: h.b ? who(W, h.b) : null, act: h.act, morbid: h.morbid, boss: h.boss || null, gives: h.gives || null } }; });
   }
 
   var API = { set: set, load: load, ready: ready, web: web, run: run, leader: leader, standing: standing, bandOf: bandOf, acts: acts, at: at, mix: mix,
-    parties: parties, roads: roads, jobs: jobs, events: events, ties: ties, bossFell: bossFell, doc: function () { return DOC; } };
+    parties: parties, roads: roads, jobs: jobs, events: events, ties: ties, bossFell: bossFell, swings: swings, bossSays: bossSays, doc: function () { return DOC; } };
   if (HASREQ) module.exports = API;
   root.BohemiaLeaders = API;
 })(typeof window !== 'undefined' ? window : this);

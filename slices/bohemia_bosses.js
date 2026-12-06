@@ -3157,6 +3157,7 @@
     REACH.forEach(function (k) { if (r[k]) reachFell(r, h, k); });   /* (24) (25) (26) */
     if (r.cradles) cradlesFell(r, h);   /* (27) */
     if (r.lair) lairFell(r, h);   /* (28) his hoard */
+    webSync();   /* (34) his place in the leaders' web: the towns he fed, the ones that owed him, his patron */
     var L = lead(r.n); L.afterDue = true; save();
     /* rule 480(c), BOSSES 11/26 (measured: of a fall's 455 ms on the slowed phone, 446 were this redraw, forced inside the fall): the
        redraw on the next frame, merged with it (the beat's own frames draw the map from then on) */
@@ -3168,7 +3169,22 @@
     if (!MFIGHT) return;
     var o = d.outcome || {}; setTimeout(function () { try { machineEnded(o); } catch (e) { LAST.err = String(e && e.message || e); } }, 400);
   });
-  setInterval(function () { try { talkTick(); } catch (e) {} try { prizes(); } catch (e) {} try { if (sync()) toothTick(); } catch (e) {} }, 900);   /* (19) his collectors watch the town gates (in a town the map does not draw) */   /* (14) what he gives goes to your place */
+  /* ================= (34) __THE_BOSSES_IN_THE_WEB__ (BOSSES FOUR 12/6, VAMILY rule 527(d); Paolo 12/6: 'this could be something to do
+     with one of the mini bosses, the pot, the kitchen... I want the world to feel like it's interacting with each other'). Every boss
+     is a tie in the leaders' web (records/target/bb/leaders.json bosses.ties, engine/bohemia_leaders.js): who he feeds or arms, who
+     owes him, who he answers to. His fall goes into the web on the day the map kept (FACTIONS TWO's slices/bohemia_leaders_live.js
+     bossFell): the towns he fed carry the shortage, the ones that owed him the debt that died with him, his patron his anger, a feud
+     over what he left. A fall the web had not loaded for (the web loads after NEW GAME; a save from before this build) goes in the
+     next time the web is up, quietly when it is old. Gate: gates/the_bosses_in_the_web_gate.js */
+  var WEBW = null, WEBDONE = {};
+  function webSync() {
+    var LV = root.BohemiaLeadersLive, h = hs(), w = null; if (!LV || !h || !h.boss) return 0;
+    try { w = LV.web(); } catch (e) { w = null; } if (!w) return 0;
+    if (w !== WEBW) { WEBW = w; WEBDONE = {}; }
+    var n = 0; for (var k in h.boss.fallen) { if (WEBDONE[k]) continue; WEBDONE[k] = 1; var f = h.boss.fallen[k]; try { LV.bossFell(k, f && f.day != null ? f.day : day()); n++; } catch (e) {} }
+    return n;
+  }
+  setInterval(function () { try { talkTick(); } catch (e) {} try { prizes(); } catch (e) {} try { if (sync()) toothTick(); } catch (e) {} try { webSync(); } catch (e) {} }, 900);   /* (19) his collectors watch the town gates (in a town the map does not draw) */   /* (14) what he gives goes to your place */
   loadData();
   /* ================= (28) __THE_HARD_PLACES__ (BOSSES 11/27, rule 493(c); Paolo 11/27: 'I have five combat people [that] were
      absolute killers and there's no more challenges, nothing else to do'). Battle Brothers first (records/BOHEMIA_BOSSES_THE_HARD_PLACES_
@@ -3263,6 +3279,7 @@
     /* row 611, for the gate: whether a card may open now, and a card opened through this file's own door */
     canTalk: function () { return canTalk(); }, talkTest: function (o) { return talk('test', 'TEST', o); },
     prizes: function () { sync(); return prizes(); }, prizeWhere: function (id) { return prizeWhere(id); },
-    partyUp: function (n) { sync(); var Q = S && S.riggers && S.riggers[n]; return !!Q && !riggersDown(n, Q) && !!Q.party && Q.party.down == null; }
+    partyUp: function (n) { sync(); var Q = S && S.riggers && S.riggers[n]; return !!Q && !riggersDown(n, Q) && !!Q.party && Q.party.down == null; },
+    webSync: function () { return webSync(); }   /* (34) */
   };
 })(typeof window !== 'undefined' ? window : this);

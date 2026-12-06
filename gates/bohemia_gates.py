@@ -10509,6 +10509,17 @@ GATES = [
      "S8 the board's job; S9 small, loaded after the door. On the demo (K7QM9X, fog on): L1 thirteen leaders with faces and names, L2 the feed posts, "
      "L3 a real finger on a board: the leader's name and line, the cards, L4 a deal's shop open, L5 a betrayed town's board names the betrayer, L6 "
      "nothing threw. About 6 min", True),
+    ('THE BOSSES IN THE WEB', ['node', 'gates/the_bosses_in_the_web_gate.js'],
+     "BOSSES FOUR gate, 12/6 (VAMILY rule 527(d), with 388, 499(h), 512, 525, 526, 533(c); Paolo 12/6: 'this could be something to do with one of the "
+     "mini bosses, the pot, the kitchen... I want the world to feel like it's interacting with each other'). Every boss on the ladder is a tie in the "
+     "leaders' web (records/target/bb/leaders.json bosses.ties): who he feeds or arms, who owes him, who he answers to. T1 every boss a tie, every card a "
+     "Battle Brothers page, every swing a trade good; T2 a fall moves the web for every boss on 12 campaigns (his card on the towns he fed or armed, the "
+     "debt card, his patron's card, the feud over the leftovers, the feed trigger, his circle closer while he stood); T3 THE KITCHEN: THE POT's circle "
+     "feasts more while he stands, the valley less once he falls, THE VAT's dark vats put WHATEVER CAME IN on THE POT's tables (or the Mob's once THE POT "
+     "is gone); T4 every line fills, no gore, no Spanish, ECONOMY TEN's swings; T5 a thumb apart in the boss placer (rule 533(c)). On the demo upright "
+     "(K7QM9X): W1 four bosses each a thumb from every town, real place and other boss; W2 THE POT's fall in the web on the map's day and on the phone; "
+     "W3 a fed town's board and its card (food double), W3b the leader's line about THE POT on a later tap; W4 the Mob's card and its stall; W5 a save "
+     "from before this build gets every fall back on the map's day; W6 nothing threw. Planted fails. About 4 min", True),
     ('THE KENNEL AND THE YARD OPEN', ['node', 'gates/the_kennel_and_the_yard_open_gate.js'],
      "WORLD 26 gate, 12/5 (ask rows 871, 872, 873, EYES FIVE 3(a) to 3(d); VAMILY rules 499(h), 503(c), 495, 512). 871: a town opens its kennel and its yard "
      "where it has the shop and its picture draws the door (town_mix.json stations.pictured, engine/bohemia_town_mix.js pictured); the kennel sells "

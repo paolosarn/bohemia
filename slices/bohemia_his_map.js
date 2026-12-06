@@ -128,6 +128,21 @@
     save();
     return true;
   }
+  /* __A_THUMB_APART__ (BOSSES FOUR 12/6, VAMILY rule 533(c); Paolo 12/6: 'the Mob Museum, the pot and the kitchen and an animal shelter
+     are too close to each other, so when I'm trying to click on the pot people or the animal shelter or the kitchen, it registers my
+     click to enter the not-customized settlement of the Mob Museum'): a boss's place stands a thumb from every other drawn place, a
+     town, a real place (the museum, the shelter), another boss's place. The thumb in blocks is boss_map.json's apart (44 px, the
+     [phone readable] floor, at the zoom the game opens on: a block steps 9 px down the glass, measured on the demo upright); WORLD
+     owns the taps (533(a)(b)), this is only where a boss lands */
+  function apartOf() { var a = DATA && DATA.apart && +DATA.apart.value; return a > 0 ? a | 0 : 5; }
+  function crowded(x, y) {
+    var k = apartOf(); if (nearTown(x, y, k)) return true;
+    var rp = []; try { rp = (root.BOH_REAL_PLACES && BOH_REAL_PLACES.cellsNow) ? BOH_REAL_PLACES.cellsNow() : ((om.layout && om.layout.realPlaces) || []); } catch (e) { rp = []; }
+    for (var i = 0; i < rp.length; i++) if (rp[i] && rp[i].x != null && cheb(rp[i].x, rp[i].y, x, y) < k) return true;
+    var F = (S && S.boss && S.boss.found) || {};
+    for (var n in F) { var f = F[n]; if (f && (cheb(f.x, f.y, x, y) < k || (f.bx != null && cheb(f.bx, f.by, x, y) < k))) return true; }
+    return false;
+  }
   /* the boss stands at the street block nearest a block of his district kind, 8 to 30 blocks from the sign, reachable */
   function bossPlace(r, from, R, far) {
     var n = N(), kinds = r.district || [], best = null, FAR = far || 30;
@@ -136,19 +151,19 @@
       var c = [];
       for (var y = 1; y < n - 1; y++) for (var x = 1; x < n - 1; x++) {
         if (dist(x, y) !== kinds[ki]) continue;
-        var d = cheb(x, y, from[0], from[1]); if (d < 8 || d > FAR || nearTown(x, y, 3)) continue;
+        var d = cheb(x, y, from[0], from[1]); if (d < 8 || d > FAR || crowded(x, y)) continue;
         c.push([d + R() * 3, x, y]);
       }
       c.sort(function (a, b) { return a[0] - b[0]; });
       for (var i = 0; i < c.length && i < 12 && !best; i++) {
         var door = doorOf(c[i][1], c[i][2]);
-        if (door && route(door)) best = { x: door[0], y: door[1], dk: kinds[ki], bx: c[i][1], by: c[i][2] };
+        if (door && route(door) && !crowded(door[0], door[1])) best = { x: door[0], y: door[1], dk: kinds[ki], bx: c[i][1], by: c[i][2] };
       }
     }
     if (!best) {   /* none of his kinds within reach: a street 10 to 20 blocks out, said in the state */
       for (var t = 0; t < 200 && !best; t++) {
         var a = from[0] + Math.floor((R() * 2 - 1) * 20), b = from[1] + Math.floor((R() * 2 - 1) * 20);
-        if (cheb(a, b, from[0], from[1]) < 10 || !walk(a, b) || nearTown(a, b, 3)) continue;
+        if (cheb(a, b, from[0], from[1]) < 10 || !walk(a, b) || crowded(a, b)) continue;
         if (route([a, b])) best = { x: a, y: b, dk: dist(a, b), bx: a, by: b, fallback: true };
       }
     }

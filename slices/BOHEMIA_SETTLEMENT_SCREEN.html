@@ -6876,7 +6876,9 @@ function openB(k, line){
     /* FACTIONS TWO 12/6 __THE_LEADERS_TALK__ (rule 527(c)): the town's leader keeps the board, and the first time he is met each visit he says
        what he did lately, from his own mouth; never over a shut house's word or the board's own 'none left, the next in...' */
     var wsay = (!TK.shut && !line && bh.length && S.leaders && S.leaders.says && !(S.webSaid||{}).board) ? S.leaders.says : null; if(wsay) S.webSaid.board = 1;
-    body.appendChild(speak(k, TK.shut || line || wsay || TK.keeper));
+    /* BOSSES FOUR 12/6 __THE_BOSSES_IN_THE_WEB__ (rule 527(d)): the next tap, the boss he buys from, owes or keeps (or the one who fell) */
+    var bsay = (!wsay && !TK.shut && !line && bh.length && S.leaders && S.leaders.bossSays && !(S.webSaid||{}).boss) ? S.leaders.bossSays : null; if(bsay) S.webSaid.boss = 1;
+    body.appendChild(speak(k, TK.shut || line || wsay || bsay || TK.keeper));
     S.held.map(heldRow).forEach(function(c){ acts.appendChild(heldAct(c)); });   /* __DROP_A_JOB_RIGHT_IN_THE_TOWN__: the jobs he is on, on top; __TWO_JOBS_AT_ONCE__: both, from the tap */
     setTimeout(function(){ heldFill(0); }, 150);
     bh.forEach(function(o){ acts.appendChild(clientAct(o, full && !jobsK())); });   /* full or not, a person can be talked to: a full board asks to swap */

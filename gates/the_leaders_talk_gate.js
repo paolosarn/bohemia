@@ -23,8 +23,8 @@
         games fills (no brace left); a town hears gossip later the farther it is; mix(): a deal opens a drawn shut shop, a
         feud shuts a gear shop and never the last
      S6 MORBID REALISTIC: the marriage, the feast, the debt of bodies and the betrayal are morbid; no gore word anywhere
-     S7 THE BOSSES' HOOKS: the file's ties ship empty (BOSSES FOUR's); a tie given in the gate puts its card on the towns he
-        fed and starts the feud over the leftovers
+     S7 THE BOSSES' HOOKS: every boss on the ladder has a tie (BOSSES FOUR 12/6); a tie given in the gate puts its card on the
+        towns he fed and starts the feud over the leftovers
      S8 THE BOARD: the board's shelf deals a betrayed place the web's job first, naming who betrayed it, of a kind the map plays
      S9 SMALL: the engine, the file and the live module under their budgets; the map loads only the live module, and the live
         module loads the engine after the game starts (never before NEW GAME)
@@ -137,8 +137,10 @@ function statics() {
   const onFed = tie.feeds.every(t => L.at(Wb, t, 12).traits.some(x => x.id === 'web_short_on_food')), feudLeft = Wb.hist.some(h => h.day === 12 && h.act === 'feud' && tie.feeds.indexOf(h.a) >= 0 && tie.feeds.indexOf(h.b) >= 0);
   const fedBy = L.at(Wb, 'Mob', 12).fedBy.join();
   L.set(D, REL, J('engine/BOHEMIA_faction_graph.json'));
-  ok('S7 the bosses\' hooks: the file\'s ties ship empty (' + D.bosses.ties.length + '); a tie given: the fall is in the history (' + !!fell + '), its card on the towns he fed (' + onFed + '), the feud over the leftovers (' + feudLeft + '), Mob fedBy ' + fedBy,
-     D.bosses.ties.length === 0 && !!fell && onFed && feudLeft && fedBy === 'the_vat_fixture');
+  /* BOSSES FOUR 12/6 wrote the ties (gates/the_bosses_in_the_web_gate.js holds them): every boss on the ladder has one */
+  const ladder = J('records/target/bb/boss_map.json').bosses.map(b => b.n), tied = D.bosses.ties.map(t => t.boss), untied = ladder.filter(n => tied.indexOf(n) < 0);
+  ok('S7 the bosses\' hooks: every boss on the ladder a tie (' + tied.length + ' of ' + ladder.length + (untied.length ? ', missing ' + untied.join(',') : '') + '); a tie given: the fall is in the history (' + !!fell + '), its card on the towns he fed (' + onFed + '), the feud over the leftovers (' + feudLeft + '), Mob fedBy ' + fedBy,
+     !untied.length && !!fell && onFed && feudLeft && fedBy === 'the_vat_fixture');
   /* S8 */
   require(path.join(ROOT, 'slices/bohemia_board_shelf.js')); const BS = global.BohemiaBoardShelf, SH = J('records/target/BOHEMIA_BOARD_SHELF.json'), JK = J('records/target/BOHEMIA_JOB_KINDS.json');
   const shelf = JSON.parse(JSON.stringify(SH)); shelf.offers = shelf.offers.concat(D.jobs.rows); BS.set(shelf);

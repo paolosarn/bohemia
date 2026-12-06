@@ -12,10 +12,10 @@
                         web left there, the gossip the bar and the stall heard, the shop it opened or shut, the job
      THE BOARD          jobsAt(name, day): the betrayed town's job against the one who betrayed it (the board's mapPlaces)
    and to the lanes that draw it: parties(day) the caravans, envoys and patrols on the road (WORLD TWENTY-SEVEN), roads(day)
-   the roads a deal opened or a feud cut, bossFell(boss) for BOSSES FOUR. It waits for the game to start (nothing in the
+   the roads a deal opened or a feud cut, bossFell(boss, day) for BOSSES FOUR (slices/bohemia_bosses.js calls it at every fall). It waits for the game to start (nothing in the
    first second, the second votes) and loads after the door, never before NEW GAME (rule 512: nothing past the budgets).
    The day he last heard is kept with the campaign (bohemia.leaders.v1), so a reload never posts the same act twice.
-   API: window.BohemiaLeadersLive = { ready(), web(), visit(name), jobsAt(name, day), parties(), roads(), bossFell(boss),
+   API: window.BohemiaLeadersLive = { ready(), web(), visit(name), jobsAt(name, day), parties(), roads(), bossFell(boss, day),
         log(), tick() }. Read hook for a gate: window.__LEADERS_LOG (the acts posted, newest last).
    ========================================================================================================== */
 (function () {
@@ -85,16 +85,22 @@
     var w = web(); if (!w || w.towns.indexOf(name) < 0) return null;
     var X = L(), A = X.at(w, name, day());
     return { town: name, day: A.day, leader: A.leader, says: A.says, act: A.act ? { act: A.act.act, a: A.act.a, b: A.act.b, c: A.act.c, day: A.act.day, tie: A.act.tie } : null,
-      traits: A.traits, gossip: A.gossip.slice(0, 6), shop: A.shop, jobs: A.jobs, fedBy: A.fedBy, owes: A.owes, draft: true };
+      traits: A.traits, gossip: A.gossip.slice(0, 6), shop: A.shop, jobs: A.jobs, fedBy: A.fedBy, owes: A.owes, armedBy: A.armedBy, bosses: A.bosses, bossSays: A.bossSays, swings: A.swings, draft: true };
   }
   function jobsAt(name, d) { var w = web(); if (!w) return null; var J = L().jobs(w, d == null ? day() : d).filter(function (j) { return j.town === name; }); return J.length ? J[J.length - 1] : null; }
   function parties() { var w = web(); return w ? L().parties(w, day()) : []; }
   function roads() { var w = web(); return w ? L().roads(w, day()) : []; }
-  /* BOSSES FOUR: a boss's fall goes into the web on the day it happened, kept with the game */
-  function bossFell(boss) {
-    var w = web(); if (!w || !boss) return null; var d = day(), s = store();
-    var r = L().bossFell(w, String(boss), d);
-    if (s.camp === CAMP) { s.extra = (s.extra || []).filter(function (x) { return x.boss !== boss; }).concat([{ kind: 'boss_fell', boss: String(boss), day: d }]); save(s); }
+  /* BOSSES FOUR 12/6 (rule 527(d)): a boss's fall goes into the web on the day it happened (d: the day the map kept, for a fall the web
+     had not loaded for), kept with the game; a fall of the last day goes on the phone at once, since the clock already posted that day */
+  function bossFell(boss, d0) {
+    var w = web(); if (!w || !boss) return null; var d = d0 == null ? day() : d0 | 0, s = store(), X = L();
+    if (s.camp === CAMP && (s.extra || []).some(function (x) { return x.boss === boss; })) return null;
+    X.bossFell(w, String(boss), d); X.run(w, Math.max(d, day()));
+    var r = w.hist.filter(function (h) { return h.act === 'boss_fell' && h.boss === boss; })[0] || null;
+    if (s.camp === CAMP) { s.extra = (s.extra || []).concat([{ kind: 'boss_fell', boss: String(boss), day: d }]); save(s); }
+    if (r && d >= day() - 1 && s.heard >= d) X.events(w, d, d).filter(function (e) { return e.data.boss === boss; }).forEach(function (e) {
+      var fired = 0; try { if (window.BohemiaFeed && BohemiaFeed.fire) fired = BohemiaFeed.fire(e.trigger, e.data) || 0; } catch (er) {}
+      LOG.push({ n: e.n, day: e.day, trigger: e.trigger, town: e.data.town, toward: e.data.toward, boss: boss, fired: fired, at: Date.now() }); });
     return r;
   }
   setInterval(function () { try { if (!document.hidden) tick(); } catch (e) {} }, 2000);

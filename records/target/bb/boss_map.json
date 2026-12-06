@@ -13,7 +13,8 @@
   "faction": "brigands",
   "note": "a boss is the biggest job's band (partyMath at three skulls) through the map's one door; COMBAT dresses the man himself (NOTE). WORLD TWO's default, TUNING's number."
  },
- "bosses": [
+ "apart": { "value": 5, "why": "BOSSES FOUR 12/6, VAMILY rule 533(c): a boss's place stands this many blocks (the larger of the two steps) from every town, real place (the Mob Museum, the animal shelter) and other boss's place: a thumb, 44 CSS px, the [phone readable] floor, at the zoom the game opens on (TW 18: a block steps 9 px down the glass, measured on the demo upright, 390 x 844)" },
+  "bosses": [
   {
    "i": 1,
    "n": "THE POT",

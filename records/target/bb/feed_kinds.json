@@ -8363,17 +8363,17 @@
    ],
    "max_per_window": 1,
    "big": true,
-   "teaches": "a boss was part of the web: what he fed goes hungry when he falls",
+   "teaches": "a boss was part of the web: what he fed goes without when he falls (BOSSES FOUR 12/6: every boss a tie, leaders.json bosses.ties)",
    "words": [
     {
-     "en": "the kitchen that fed {town} is cold. nobody's saying where the meat came from now that it's gone.",
+     "en": "{boss} is gone. {town} got its {gives} from him. nobody's saying where {town} gets it now.",
      "tags": [
       "ah"
      ],
      "draft": true
     },
     {
-     "en": "{town} and {toward} ate from the same pot. the pot's gone. watch them.",
+     "en": "{town} and {toward} both bought {gives} from {boss}. {boss} is dead. watch them.",
      "tags": [
       "heard"
      ],
@@ -8386,7 +8386,9 @@
    },
    "kind": "world",
    "fills": [
+    "{boss}",
     "{town}",
+    "{gives}",
     "{toward}"
    ],
    "from": "FEED"
