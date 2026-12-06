@@ -527,6 +527,8 @@ labels); the wardrobe's wide brim is DUST RANCHER HAT; GATE THE CONE HAT IS DEAD
 page's thread (__A_SHEET_DECODES_OFF_THE_FRAME__: 4 frames over 50 ms -> 0 on the engine at 4x, the town exit 316.7 -> 200 ms). Its block is
 handoffs/CHARACTER.md; records/BOHEMIA_CHARACTER_TWO_THE_CONE_COMES_OFF_11_26_26.md; VOTE character2-the-cone-comes-off-11-26.
 
+CAMP EIGHT (camp-eight-01gkdyuu): 12/6 LATEST -- BUILD 12/6zzy NO HEALING WITHOUT MEDICINE, 12/6zzzg THE BAR WARNS HIM, 12/6zzzj THE MEAT GOES FIRST, BUILT, NOT YET SEEN (rules 564, 522(c); 556, 495, 499(h), 512, 542). Nobody heals without the MEDS in the bag (a dose for 20 hit points, a dose a wound a day; empty, the camp stops and a man says so); the top bar shows each supply's days at his last three days' use, red under 3, what stops at zero; the meat in the stash is eaten before the wagon. Its block is handoffs/CAMP_THREE.md.
+
 CAMP SEVEN (camp-seven-01gkdyuu): 12/6 LATEST -- BUILD 12/6y THE COOK SMOKES WHAT TURNS, 12/6zi ONE DOG, 12/6zl THE DOG CAME HOME, BUILT, NOT YET SEEN (rules 522(e), 535(a), 519, 515(b); 499(h), 495, 512). Its block is handoffs/CAMP_THREE.md.
 With the cook a kill is 20 minutes, not an hour; at camp she butchers a kill lying by the fire and smokes meat that is turning into the wagon's food; every dog he owns lies at the fire beside the man whose belt carries it, a dog whose man died lies there alone, and the end screen says it from his best man's mouth. Gates THE COOK AT CAMP 10/0 and ONE DOG 7/0 (new); ask rows 949 (WORLD) and 950 (DIRECTION, COMBAT TWO). VOTE camp7-the-cook-smokes-what-turns-12-6, camp7-one-dog-12-6, camp7-the-dog-came-home-12-6.
 

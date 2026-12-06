@@ -1,3 +1,52 @@
+CAMP EIGHT (camp-eight-01gkdyuu, the camp lane's eighth chat; written only by this lane): 12/6 LATEST -- THREE BUILDS, BUILT, NOT YET
+SEEN: BUILD 12/6zzy NO HEALING WITHOUT MEDICINE (a5826ffc5), BUILD 12/6zzzg THE BAR WARNS HIM (4c7639eb0), BUILD 12/6zzzj THE MEAT
+GOES FIRST (1e41b8375). VAMILY rules 564(a)(b)(c)(d) (his newest, this lane's FIRST job), 522(c) (CAMP SEVEN's NEXT (1)); 556 (each
+record pushed before its build: 672648d4f, and records/BOHEMIA_CAMP_EIGHT_THE_MEAT_GOES_FIRST_12_6_26.md), 495, 499(h), 512, 542.
+Records: records/BOHEMIA_CAMP_EIGHT_NO_HEALING_WITHOUT_MEDICINE_12_6_26.md (s1 the measurement: six heal paths, none spent a dose),
+records/BOHEMIA_CAMP_EIGHT_THE_MEAT_GOES_FIRST_12_6_26.md. VOTE camp8-no-healing-without-medicine-12-6, camp8-the-bar-warns-him-12-6,
+camp8-the-meat-goes-first-12-6 (each names its sha). This lane schedules nothing and calls nothing that waits for a person; gates in
+the foreground with a timeout (461(c) amended).
+WHAT IS LIVE, each with its file:
+- THE ONE DOOR FOR HEALING (564): engine/bohemia_condition.js dose(): every heal asks the company's MEDS (bohemia.supplies.v1 meds)
+  first; a dose heals hp_per_dose 20 hit points, a fresh wound uses wound_dose_per_day 1 a day (Battle Brothers' floor, bb_all/1253);
+  short, every man the same share; empty, NOBODY heals (blood or wound days, camp or road); doses taken whole, the fraction kept in
+  medDebt (tape's way). cure(o) is the door for the boss verbs (slices/bohemia_bosses.js condHeal, condWounds, treatAll, fixTooth all
+  call it; an empty bag posts 'The bag is empty: no medicine, nobody heals.' and rises NO MEDICINE). company().stuck/stuckOn: hurt
+  and nothing to heal with. records/target/bb/condition.json hp_per_dose, wound_dose_per_day (TUNING's rows, with their whys).
+- THE CAMP STOPS ON AN EMPTY BAG: BOHEMIA_CITY_WORLD.html campEmpty (from campDone): the camp's clock stops, no food burned, and one
+  of his men says 'Bag's empty, jefe. Nobody heals till we buy meds.' (or tape's line) at the top of the camp with his face (a town's
+  rest too: BOHEMIA_CAMP_SAY rest:true); the hours run again when the count is back. window.__CAMP_HEALS_FREE: the way it was.
+- The crew screen's own wound countdown (BOHEMIA_ROSTER_SCREEN.html healToToday, dayPassed) only for a man the condition never saw.
+  The clinic is the doctor's own shelf, paid in batteries; she says so (WORDS FOUR's line kept, one sentence added).
+- THE BAR WARNS HIM (564(c)): engine/bohemia_burn.js, the one ledger of USE (bohemia.burn.v1, NEW GAME forgets it; data
+  records/target/bb/burn.json): booked where use happens (the bill's food and batteries in crewBillNight, the condition's doses and
+  tape, the fight's rounds and live-wire cells in the alpha at the fight's end); the map's advance() keeps its clock. The one HUD
+  (slices/bohemia_ui_materials.js hudParts) draws under every supply its DAYS at his last three days' use (the batteries' are the
+  bill's nights), red with a slow glow under 3 days, and at zero what stops (NOBODY HEALS, NO REPAIRS, GUNS DRY, BUYING FOOD, NOBODY
+  PAID). Amends 151(a)'s hold for this bar; THE DAYS ONCE's 'DAYS is never on the bar' re-aimed to 564(c).
+- THE MEAT GOES FIRST (522(c)): slices/bohemia_carcass.js eat(n), asked first by crewBillNight: the soonest-spoiling beast cut feeds
+  the crew before the wagon, 5 men a cut (nights_a_cut), the rest stays on the cut (it.left); never the sacks; the night and the
+  crew's post name the beast. THE KILL GOES IN THE STASH K3 re-aimed (eat is the night's meal now).
+GATES: NO HEALING WITHOUT MEDICINE (new, in the suite) 16/0, --plant 4 of 4 red; THE MEAT GOES FIRST (new, in the suite) 5/0, --plant
+M1 red. Green with these builds: HEALING STOPS ITSELF AT FULL 8/0, THE CAMP WAITS FOR HIM 18/0, THEY MEND ON THE MARCH 14/0, THE COOK AT
+CAMP 9/0, A TOWN IS SAFE 12/0, STRUCK DOWN HE STILL FIGHTS 36/0, THE ROSTER SHOWS THE HURT 14/0, THE CLINIC HALVES BOTH 12/0, HEAL IS
+WARM 4/0, THE TOOTH 21/0, THE WARD's heal legs, THE DAYS ONCE 58/1, THE SIX ON THE BAR 10/0, THE WAGON AND THE SIX 10/0 (alone), A SUPPLY
+LANDS ON THE BAR 6/0, THE BAR FITS HIS GLASS 22/0, THE CLOCK UP TOP 22/0, THE KILL GOES IN THE STASH 13/0, VOTE TAB 65/1, DEMO BUILD 25/0,
+PAGES PUBLISH 31/0 (822 of 900 MB). Red the same on clean main, not mine: THE HEAL BUTTON (H5/H3, the fight's rows vary), THE DAYS ONCE's
+AUTO 19x20, ONE HUD EVERYWHERE 57/5, THE TOP IS ONLY RESOURCES 65/2, TOP MENU BAR 12/3 (BohemiaMoneyWords), DERIVED FRESHNESS (4 old
+bakes), PATCH LAYERS R1 R2, BUILD SIZE 13/8, REPO BUDGET 5/2; VOTE TAB's one red is WORLD 29's card with no 'kind'. THE WARD and THE
+FIRST THREE BOSSES run past 10 minutes on this box.
+FOR TUNING: hp_per_dose 20, wound_dose_per_day 1 (condition.json); burn.json warn_days 3. FOR ECONOMY: the medicine carry cap (Battle
+Brothers' 100) is still enforced nowhere. FOR BOSSES: your four healing verbs pay through cure(); their no-medicine words are drafts.
+FOR UI / WORLD TWENTY-EIGHT: the bar's day lines are .s.six > i.dl inside the pane (no growth); gate B6 holds them off the phone.
+NOT DONE, NEXT: (1) CAMP SEVEN's (2): a tap on a dog at the fire says whose it is: camp_look boxes() can add 'dog_n' boxes from
+K.dogsShown (sx, sy, h; z = personH / ZK), and campSheet must route a dog key to campSay (the owner's line) BEFORE any sheet opens
+(read how a tap sets S.open first); (2) CAMP SEVEN's (3): the camp fight at night walked on the phone by eye; (3) STAFF SEVEN's NEXT
+(handoffs/STAFF.md): measure 'most of them will' over a long demo walk, re-run tools/bohemia_staff_seven_the_caravan_bench.js with
+COMBAT ELEVEN's still camp; (4) the camp with a SURGEON could say the empty-bag line in her own voice (campEmpty picks campSpeaker).
+[bb Battle Brothers: one point of medicine a day for every injury or it never heals; the provisions that spoil first are eaten first]
+[analog horror: a medic's bag on the cart, unzipped and empty, and the men round the fire not getting any better]
+
 CAMP SEVEN (camp-seven-01gkdyuu, the camp lane's seventh chat; written only by this lane): 12/6 LATEST -- FOUR BUILDS, BUILT, NOT YET SEEN:
 BUILD 12/6y THE COOK SMOKES WHAT TURNS (1e7622a59), BUILD 12/6zi ONE DOG (5c8e46f5d), BUILD 12/6zl THE DOG CAME HOME (2ab4f037b, its
 commit title says 12/6zk: the stamp moved in the push race), and THE CAMP IS THE CARAVAN C7 (a gate leg). VAMILY rules 522(e), 535(a),
