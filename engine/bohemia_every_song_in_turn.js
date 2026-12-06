@@ -24,17 +24,25 @@
    - Kept in localStorage ('bohemia.songs.in.turn.v1', every read and write in a try: a private window plays the same
      turns, it only forgets them at the end of the session).
 
-   window.SONGTURN: { choose, session, last, order (the songs started, in order), state() } for the gate.
+   LOVED SONGS PLAY MORE (SOUNDS SIX 12/6, rule 532(b)): a song he gave a heart on the phone (engine/bohemia_now_playing.js,
+     BOH_NOW_PLAYING.turnsOf) is owed loved_turns shares of the turns (records/target/bb/songs.json, 2), so in a pool it comes
+     round that many times for every once of the rest, spread through the round, still never twice in a row.
+   THE PLAY LOG (rule 532(b), 'the SOUNDS lane finds which it was from the play log'): MEASURED 12/6, none was kept: 'last' held
+     an order with no clock, so the song that played at a time he named could not be found. Now every song started is written
+     with the clock and the screen it played on (SONGTURN.heard, 'bohemia.songs.heard.v1', the last 300 on this phone):
+     SONGTURN.heardAt(ms) is the song that was playing at that moment.
+
+   window.SONGTURN: { choose, session, last, order (the songs started, in order), heard, heardAt, state() } for the gate.
    The patch: tools/bohemia_sounds_every_song_in_turn_patch.py (inlines this file byte for byte, and the hook line in the
    two picks). The gate: gates/every_song_in_turn_gate.js. */
 (function (root) {
   'use strict';
-  var KEY = 'bohemia.songs.in.turn.v1';
+  var KEY = 'bohemia.songs.in.turn.v1', HEARD = 'bohemia.songs.heard.v1', HEARD_MAX = 300;
   var TICK = 250;
 
   function install(W) {
     if (W.SONGTURN) return W.SONGTURN;
-    var T = W.SONGTURN = { session: {}, chosen: {}, last: {}, seq: 0, order: [], choices: 0, started: 0, errs: [] };
+    var T = W.SONGTURN = { session: {}, chosen: {}, at: {}, last: {}, seq: 0, order: [], choices: 0, started: 0, errs: [] };
     /* the page's own globals: MUS and MLOOPS are top-level consts, not window's properties */
     var GET = {};
     function G(n) {
@@ -46,6 +54,10 @@
     T.keyOf = keyOf;
     try { var j = JSON.parse(W.localStorage.getItem(KEY) || 'null'); if (j && j.last && typeof j.last === 'object') { T.last = j.last; T.seq = j.seq | 0; } } catch (e) {}
     function save() { try { W.localStorage.setItem(KEY, JSON.stringify({ seq: T.seq, last: T.last })); } catch (e) {} }
+    T.heard = []; try { var h = JSON.parse(W.localStorage.getItem(HEARD) || '[]'); if (Array.isArray(h)) T.heard = h.slice(-HEARD_MAX); } catch (e) {}
+    T.heardAt = function (ms) { var got = null; for (var i = 0; i < T.heard.length; i++) { if (T.heard[i].t <= ms) got = T.heard[i]; else break; } return got; };
+    /* a loved song's turn counts as a share of one (BOH_NOW_PLAYING, rule 532(b)) */
+    function turnsOf(k) { try { var N = W.BOH_NOW_PLAYING; return N && N.turnsOf ? N.turnsOf(k) : 1; } catch (e) { return 1; } }
 
     T.choose = function (cs) {
       if (!cs || !cs.length) return null;
@@ -56,16 +68,25 @@
       var V = M && M.V;
       var kept = pool.filter(function (c) { var n = nameOf(c.fi); return !(V && n && V[n + '#' + (c.slot || 1)] === 0); });
       if (kept.length) pool = kept;
-      /* the order: its turns this session (played, or chosen: picks made while the music is off still take a turn), then
-         heard longest ago */
-      var bs = Infinity, bl = Infinity, ties = [];
-      pool.forEach(function (c) {
-        var k = keyOf(c), s = Math.max(T.session[k] || 0, T.chosen[k] || 0), l = T.last[k] == null ? -1 : T.last[k];
-        if (s < bs || (s === bs && l < bl)) { bs = s; bl = l; ties = [c]; }
-        else if (s === bs && l === bl) ties.push(c);
+      /* the order: WHEN EACH SONG IS DUE. A song chosen this session is due one round after it was chosen (a round is the pool's
+         turns: the sum of its weights), a loved song (weight loved_turns) that many times sooner; a song not yet chosen this
+         session is due now, in the order heard longest ago (across sessions). With every weight 1 that is exactly the old order
+         (every song once before any twice, the least played first, then heard longest ago); a loved song comes back half a
+         round after it played, so its turns are spread through the round (SOUNDS SIX 12/6, measured: counted as half a turn,
+         or as a share, its two plays bunched at the round's seam, two songs apart, then thirty without) */
+      var W = 0, fresh = [], row = pool.map(function (c) {
+        var k = keyOf(c), w = turnsOf(k); W += w;
+        var r = { c: c, k: k, w: w, l: T.last[k] == null ? -1 : T.last[k], at: T.at[k], z: Math.random() };
+        if (r.at == null) fresh.push(r); return r;
       });
+      fresh.sort(function (x, y) { return x.l - y.l || x.z - y.z; });
+      fresh.forEach(function (r, i) { r.due = T.choices + i; });
+      row.forEach(function (r) { if (r.at != null) r.due = r.at + W / r.w; });
+      var best = null;
+      row.forEach(function (r) { if (!best || r.due < best.due - 1e-9 || (r.due < best.due + 1e-9 && (r.l < best.l || (r.l === best.l && r.z < best.z)))) best = r; });
+      var ties = [best.c];
       T.choices++;
-      var got = ties[(Math.random() * ties.length) | 0], gk = keyOf(got); if (gk) T.chosen[gk] = (T.chosen[gk] || 0) + 1;
+      var got = ties[(Math.random() * ties.length) | 0], gk = keyOf(got); if (gk) { T.chosen[gk] = (T.chosen[gk] || 0) + 1; T.at[gk] = T.choices; }
       return got;
     };
 
@@ -77,8 +98,12 @@
         var c = { fi: M.cur, slot: M.curSlot || 1 }, k = keyOf(c); if (!k) return;
         var id = c.fi + ':' + c.slot; if (id === seen) return; seen = id;
         T.started++; T.session[k] = (T.session[k] || 0) + 1; T.last[k] = ++T.seq;
+        T.at[k] = Math.max(T.at[k] == null ? -Infinity : T.at[k], T.choices);   /* a song started by another hand (the part of town, a fight) has had its turn too */
         T.order.push(k); if (T.order.length > 240) T.order.shift();
         save();
+        var scr = null; try { scr = W.BOH_PHONE_RECT ? W.BOH_PHONE_RECT().screen : null; } catch (e) {}
+        T.heard.push({ t: Date.now(), k: k, w: scr || null }); if (T.heard.length > HEARD_MAX) T.heard.splice(0, T.heard.length - HEARD_MAX);
+        try { W.localStorage.setItem(HEARD, JSON.stringify(T.heard)); } catch (e) {}
       } catch (e) { T.errs.push('tick: ' + e.message); if (T.errs.length > 20) T.errs.shift(); }
     };
     T.timer = setInterval(T.tick, TICK);
@@ -107,7 +132,7 @@
     }
 
     T.state = function () {
-      return { started: T.started, choices: T.choices, session: T.session, order: T.order.slice(-40), errs: T.errs.slice(-5),
+      return { started: T.started, choices: T.choices, session: T.session, order: T.order.slice(-40), heard: T.heard.slice(-10), errs: T.errs.slice(-5),
         hooked: { fence: !!T.fencePick0, fight: !!T.fightSong0 } };
     };
     return T;

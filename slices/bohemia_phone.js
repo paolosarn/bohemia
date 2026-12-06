@@ -679,6 +679,21 @@
       + '#bohphone .stat .wh+.dt{padding-left:4px}#bohphone.tl .stat .tl{margin-left:3px}'
       + '#bohphone .stat .tl{display:none;height:11px;padding:0 3px;border:0;cursor:pointer;font:6.5px "BohemiaROM",ui-monospace,monospace;letter-spacing:.4px;color:#1f1710;background:#f2c96a}'
       + '#bohphone.tl .stat .tl{display:block}#bohphone.tl .stat .wh{max-width:64px}'
+      /* __NOW_PLAYING__ (SOUNDS SIX with UI, 12/6, VAMILY rule 532(a)(b): 'at the very top there's nothing right now; maybe it's just the
+         name of the song, and it scrolls left and right'): on the map the status line is an old car stereo's window: the song playing
+         now (engine/bohemia_now_playing.js, its real name) stepping left a letter on every eighth of the 120 beat until its end shows,
+         holding, stepping back; a heart before it. A finger on it keeps a heart for that song (a second one takes it back). The words
+         and the heart's tint are draft:true. Never on the feed: it is the phone's own first line, 12 px, over nothing else */
+      + '#bohphone .stat .np{display:none;flex:1 1 auto;min-width:0;height:11px;align-items:center;gap:2px;overflow:hidden;cursor:pointer;padding:0;margin:0;border:0;background:none;color:inherit;font:inherit}'
+      + '#bohphone.npon .stat .np{display:flex}#bohphone.fighting .stat .np{display:none}'
+      + '#bohphone .stat .np .hz{flex:none;width:7px;font-style:normal;font-size:7px;line-height:9px;text-align:center;color:#7d7160;font-family:ui-sans-serif,sans-serif}'
+      + '#bohphone .stat .np.lv .hz{color:#d9553b;text-shadow:0 0 3px rgba(217,85,59,.65)}'
+      + '@keyframes bohNpLit{0%{filter:brightness(2.2)}50%{filter:brightness(.7)}100%{filter:none}}#bohphone .stat .np.lit .hz{animation:bohNpLit ' + BEAT + 'ms steps(2,end) 2}'
+      + '#bohphone .stat .np .mq{flex:1 1 auto;min-width:0;height:9px;overflow:hidden;white-space:nowrap;text-align:left;'
+      +   '-webkit-mask-image:linear-gradient(90deg,transparent,#000 3px,#000 calc(100% - 3px),transparent);mask-image:linear-gradient(90deg,transparent,#000 3px,#000 calc(100% - 3px),transparent)}'
+      + '#bohphone .stat .np .mq b{display:inline-block;font:400 6.5px/9px "BohemiaROM",ui-monospace,monospace;letter-spacing:.5px;color:#d6c290;'
+      +   'text-shadow:-.5px 0 rgba(190,52,36,.6),.5px 0 rgba(70,140,150,.25),0 0 2px rgba(246,207,116,.35);padding:0 3px}'
+      + '@keyframes bohNp{0%,16%{transform:translateX(0)}84%,100%{transform:translateX(var(--np-d,0px))}}'
       + '#bohphone .home{position:absolute;left:0;right:0;top:12px;bottom:0;z-index:2}'
       + '#bohphone .app{position:absolute;width:52px;height:56px;padding:0;margin:0;border:0;background:none;cursor:pointer;color:inherit;font:inherit;outline:none}'
       + '#bohphone .app img{position:absolute;left:4px;top:0;width:44px;height:47px;image-rendering:auto;pointer-events:none}'
@@ -1105,7 +1120,7 @@
     var st = document.createElement('style'); st.id = 'bohphone-css'; st.textContent = CSS() + '#bohphone{transition:translate .5s cubic-bezier(.2,0,0,1),opacity .5s cubic-bezier(.2,0,0,1)}#bohphone.away{translate:0 calc(100% + 40px);opacity:0;pointer-events:none}'; document.head.appendChild(st);
     var ph = el('div'); ph.id = 'bohphone'; ph.className = 'reach'; ph.setAttribute('role', 'group'); ph.setAttribute('aria-label', 'your phone');   /* __A_FINGERS_REACH__ (ask row 527) */
     ph.innerHTML = '<div class="scr"><canvas class="wall" aria-hidden="true"></canvas><div class="dim"></div>'
-      + '<div class="stat"><span class="wh"></span><span class="dt" aria-label="the day and the hour"></span><span class="rd3" role="button" tabindex="0" data-draft="true" aria-label="what is new in this town"></span><button type="button" class="tl" aria-label="switch timeline">TIMELINE</button><canvas class="ecg" width="108" height="27" aria-hidden="true"></canvas></div>'
+      + '<div class="stat"><span class="wh"></span><span class="dt" aria-label="the day and the hour"></span><span class="rd3" role="button" tabindex="0" data-draft="true" aria-label="what is new in this town"></span><button type="button" class="np" data-draft="true" aria-label="the song playing now"><i class="hz">\u2661</i><span class="mq"><b></b></span></button><button type="button" class="tl" aria-label="switch timeline">TIMELINE</button><canvas class="ecg" width="108" height="27" aria-hidden="true"></canvas></div>'
       + '<div class="home"></div>'
       + '<div class="page" data-page=""><div class="ph" role="button" tabindex="0"><i>&lsaquo;</i><span></span></div><div class="pb"></div></div>'
       + '<div class="fight" aria-label="your fight">'
@@ -1135,6 +1150,7 @@
     H.el = ph; H.scr = ph.querySelector('.scr');
     ph.querySelector('.page .ph').addEventListener('click', function () { pageClose(); });
     ph.querySelector('.stat').addEventListener('click', function () { if (H.page) pageClose(); });
+    ph.querySelector('.stat .np').addEventListener('click', function (e) { e.stopPropagation(); nowLove(); });   /* __NOW_PLAYING__ (rule 532(b)) */
     ph.querySelector('.stat .tl').addEventListener('click', function (e) { e.stopPropagation(); var cw = cityWin(); try { cw.BohemiaPhone.P.timeline(true); window.__PHONE_TIMELINE = (window.__PHONE_TIMELINE | 0) + 1; } catch (x) {} });
     /* a finger held on the home (not on an app) opens the phone's settings */
     var home = ph.querySelector('.home'), ht = 0;
@@ -2257,6 +2273,49 @@
   function setApps(order, hidden) { H.cfg.order = order; H.cfg.hidden = hidden; cfgSave(H.cfg); if (H.el) { homeBuild(); paintHome(true); } }
 
   /* ---- THE BEAT OF THE HOST: where the phone is, what it shows, and every frame told ---- */
+  /* ---- __NOW_PLAYING__ (SOUNDS SIX with UI, 12/6, rule 532): the song's name on the map's first line, and his heart on it ----
+     The song and its name are the songs' module's (window.BOH_NOW_PLAYING, engine/bohemia_now_playing.js, in this same page: the
+     music plays in the shell that draws the phone). Painted only when the song, the heart or the room changes; the scroll is one
+     CSS transform stepped a letter an eighth (120 BPM: 250 ms), so a frame pays nothing for it. REDUCED MOTION: no scroll, the
+     name's start shows. */
+  function nowReduced() {
+    try { if (window.BOHEMIA_SETTINGS && window.BOHEMIA_SETTINGS.motion) return !!window.BOHEMIA_SETTINGS.motion(); } catch (e) {}
+    try { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) { return false; }
+  }
+  function nowPaint(show) {
+    var np = H.el && H.el.querySelector('.stat .np'); if (!np) return;
+    var N = window.BOH_NOW_PLAYING, n = null; if (show && N) { try { n = N.now(); } catch (e) { n = null; } }
+    var on = !!n; if (H.el.classList.contains('npon') !== on) H.el.classList.toggle('npon', on);
+    if (!on) { H.npSig = ''; return; }
+    var mq = np.querySelector('.mq'), b = mq.querySelector('b'), red = nowReduced();
+    var hs = n.key + '|' + n.name + '|' + !!n.loved;
+    if (np.__hs !== hs) {   /* the heart: its own paint, so a tap never restarts the scroll */
+      np.__hs = hs; np.classList.toggle('lv', !!n.loved); np.querySelector('.hz').textContent = n.loved ? '\u2665' : '\u2661';
+      np.setAttribute('aria-label', 'now playing: ' + n.name.toLowerCase() + (n.loved ? ', a heart on it; tap to take it back' : '; tap to keep a heart on it'));
+      np.title = n.name + (n.loved ? '  \u2665' : '');
+    }
+    var sig = n.key + '|' + n.name + '|' + H.el.className + '|' + red + '|' + (document.fonts ? document.fonts.status : '') + '|' + innerWidth + 'x' + innerHeight;   /* no layout read unless something changed */
+    if (sig === H.npSig) return; H.npSig = sig;
+    if (b.textContent !== n.name) b.textContent = n.name;
+    var over = Math.ceil(b.scrollWidth - mq.clientWidth);
+    if (over > 1 && !red) {
+      var cw = Math.max(1, b.scrollWidth / Math.max(1, n.name.length + 1)), steps = Math.max(1, Math.ceil(over / cw));
+      var dur = (steps * BEAT / 2) / 0.68 / 1000;   /* a letter an eighth across the middle 68% of the pass; each end held */
+      b.style.setProperty('--np-d', -over + 'px');
+      b.style.animation = 'none'; void b.offsetWidth;
+      b.style.animation = 'bohNp ' + dur.toFixed(2) + 's steps(' + steps + ',end) infinite alternate';
+    } else { b.style.animation = 'none'; b.style.removeProperty('--np-d'); }
+    window.__NOW_PLAYING_PAINTS = (window.__NOW_PLAYING_PAINTS | 0) + 1;
+  }
+  function nowLove() {
+    var N = window.BOH_NOW_PLAYING, n = null; try { n = N && N.now(); } catch (e) { n = null; }
+    if (!n) return;
+    var on = N.love(n.key); nowPaint(true);
+    var np = H.el.querySelector('.stat .np'); np.classList.remove('lit'); void np.offsetWidth; if (on) np.classList.add('lit');
+    try { window.postMessage({ type: 'BOHEMIA_SFX', ev: 'phone_open' }, '*'); } catch (e) {}
+    window.__NOW_PLAYING_HEARTS = (window.__NOW_PLAYING_HEARTS | 0) + 1;
+  }
+
   /* UI NINE 12/6 (UI EIGHT's NEXT (1), rule 480(c)): THE MAP'S STATE ONCE A TICK. MEASURED by UI EIGHT in a town at 4x: whichScreen,
      paintHome and stripPaint each asked the map for its state (BohemiaPhone.P.state, a fresh read of the map every call), three reads a
      tick, ~60 ms of 5.4 s. Inside one tick nothing on the map moves (one thread), so the first read is the tick's: mapRead() hands it
@@ -2311,6 +2370,7 @@
     var face = crewUp ? 'crew' : scr === 'fight' && !over ? 'fight' : 'home';   /* __THE_WAY_BACK_IS_ON_THE_PHONE__: the company screen first */
     if (face !== H.face) { var from = H.face; H.face = face; if (from === 'fight') fightOut(); if (from === 'crew') crewOut(); if (face === 'fight') fightIn(from === 'crew'); if (face === 'crew') crewIn(); }
     if (!on) return;
+    nowPaint(face === 'home' && scr === 'map');   /* __NOW_PLAYING__ (rule 532(a)): the map's first line only */
     if (face === 'fight') { beatStart(); if (H.el.querySelector('.fight.on')) fightPaint(false); return; }
     if (face === 'crew') { crewPaint(false); return; }
     paintHome(false); paintWall(false); stripPaint(false);

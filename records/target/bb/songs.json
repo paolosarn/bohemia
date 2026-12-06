@@ -1,0 +1,32 @@
+{
+  "_about": "THE SONGS' NAMES AND THE ONES HE LOVES (SOUNDS SIX, 12/6/26, VAMILY rule 532). Read by engine/bohemia_now_playing.js after the first play. 'names': a real name for every song whose own name is only its faction (the fourteen faction songs of his engine, slot 1 and its SONG 2); every other song's name is its own (MUS.lib()[fi].n), a 'MENU' or faction prefix before its long dash cut off, or its s1n/s2n where the engine carries one. Every name here is draft:true, his to rename: change the words, keep the key. 'loved': the songs he gave a heart on the phone that the coordinator has filed into the VOTE registry's verdicts (id song-heart-<the key in small letters, dashed>), folded in by tools/bohemia_sounds_hearts.py; a heart on his own phone counts at once without this list. 'loved_turns': a loved song comes round this many times for every once of the rest (the rotation, engine/bohemia_every_song_in_turn.js).",
+  "draft": true,
+  "made": "12/6",
+  "loved_turns": 2,
+  "names": {
+    "CUSTOM": "BLANK TAPE",
+    "CUSTOM (SONG 2)": "SOMEBODY NEW ON THE TAPE",
+    "REDS": "THE BILL COMES DUE",
+    "BLUES": "BLUE HOUR ON THE STRIP",
+    "BLUES (SONG 2)": "OPEN SKY",
+    "ANARCHISTS": "A BRICK THROUGH THE BANK WINDOW",
+    "COLORFUL": "CONFETTI IN THE GUTTER",
+    "COLORFUL (SONG 2)": "THE PARADE NOBODY PERMITTED",
+    "CHURCH": "HYMN FOR THE LIGHTS OUT",
+    "CHURCH (SONG 2)": "REVIVAL FIRE",
+    "NETWORK": "TERMS AND CONDITIONS",
+    "NETWORK (SONG 2)": "THE MALL JINGLE STILL LOOPS",
+    "TRADES": "THE SHIFT WHISTLE",
+    "TRADES (SONG 2)": "THE FLOOR",
+    "CARAVANS": "WATER ON THE WAGON",
+    "CARAVANS (SONG 2)": "NIGHT ROADS",
+    "VOLUNTEERS": "SOUP LINE BEFORE SUNUP",
+    "VOLUNTEERS (SONG 2)": "HANDS",
+    "REMNANTS": "ROLL CALL OF THE MISSING",
+    "MOB": "THE HOUSE ALWAYS COLLECTS",
+    "MOB (SONG 2)": "COLD MUSCLE",
+    "HOMELESS": "A BELL UNDER THE OVERPASS",
+    "HOMELESS (SONG 2)": "THE TUNNELS BREATHE"
+  },
+  "loved": []
+}
