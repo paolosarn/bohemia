@@ -132,6 +132,13 @@ no crash, no climb; ~8 min, solo). records/BOHEMIA_PLUMBER_ELEVEN_TWO_FIGHTS_AND
 [bb Battle Brothers never reloads a save between two fights: neither may we; the gate plays two in a row before every ship]
 [analog horror: what stayed behind each fight was a whole dead page, still in memory, never shown]
 
+AMMO ONE (ammo-one-01gkdyuvf): 12/6 LATEST -- BUILD 12/6f - ONE AMMO POOL, NO ROUNDS NO SHOT (dd90bf72f), BUILT, NOT YET SEEN (rule 521,
+amending 478). Its block is handoffs/AMMO.md. The company's rounds are the only ammo: every round fired takes one, live (a burst of six is
+six, at five it fires five); at 0 no gun of his fires or reloads, every gun is slung and the fists or the bag's club come up; FIGHT.pool() is
+the one number. Gate NO AMMO, NO SHOT 18/0 (61 guns at 0, with the old per-gun record and without); TWO FIGHTS AND TEN TOWNS 14/0. Rows 930
+(COMBAT ELEVEN: the odds worker and the cut-short burst's word) and 931 (FIGHT SCREEN EIGHT: the pool on the fight's bar). VOTE
+ammo1-one-pool-12-6. records/BOHEMIA_AMMO_ONE_ONE_AMMO_POOL_12_6_26.md
+
 COMBAT ELEVEN (combat-eleven-01gkdyuk): 12/6 LATEST -- BUILD 12/6e - AUTO GANGS UP, THE HIT IS A TRUCK (8e3c7dde5), BUILT, NOT YET SEEN (rules 516,
 517, 515(b)(d), row 875). Its block is handoffs/COMBAT_THREE.md. AUTO keeps the man it named until he falls, kills a leader or a champion first
 (a new lesson, KILL HIM FIRST) and the crew piles on him: on 100 test fights the hurt men left standing 1.76 -> 1.50, won 66 -> 71, ours down
