@@ -1,5 +1,48 @@
 # BESTIARY (one file per lane, written only by BESTIARY; newest block on top)
 
+BESTIARY 11 (session_01GKDyuvFG8LAmCUdJvgoFAY; the coordinator's VAMILY 12/6 'Rule 554, WHAT YOU ARE TOLD IS WHAT YOU FIGHT... Find EVERY door
+into a fight... close it at the root... Gate it over many seeded games, every door. Then BESTIARY TEN's NEXT'; rules 480, 482, 495, 499(h),
+502, 510-512, 516, 517, 554, 556): 12/6 LATEST -- BUILD 12/6zzp - WHAT YOU ARE TOLD IS WHAT YOU FIGHT (171366070), BUILT, NOT YET SEEN.
+Record (rule 556, written first, 9cb4e0561): records/BOHEMIA_BESTIARY_ELEVEN_WHAT_YOU_ARE_TOLD_IS_WHAT_YOU_FIGHT_12_6_26.md. VOTE
+bestiary11-what-you-are-told-12-6 (the fight page at phone size handed the board job's party, the same seed: main a short-faced bear,
+now three keepers).
+- (554) THE CAUSE WAS AT NO DOOR: partyMath and 102 of 115 door rows hand a crew of people as 'brigands'; the fight read 'brigands' as
+  'not rolled yet' (ours.road_factions.from) and re-rolled it off ONE road table of 12 people, 2 machine and 25 animal factions: 1,495
+  animal deals in 3,132 (every district, act, hour); a people card on a cemetery the dead 40 of 40; the casino's bot card a man.
+- BUILT AT THE ROOT: party.told on every door (a kind, 'people' 'beasts' 'machines' 'dead', or one faction exactly); the kinds are data
+  (bohemia_enemies.json told: firsts, the machines and the dead, the dogs men keep, the men who walk with machines, the foe words); the
+  fight's toldOf/toldKind/memberKind/bandFits (exported on FIGHT); roadOpts rolls only inside the told kind, an exact told is itself;
+  the graveyard's dead only when told; partyFor: a non-people band always holds one of its own (3 machine bands in 6,264 were the
+  mechanic's men alone). engine/bohemia_told.js (map side): ofFoe/ofArch; cityHandOver stamps a roster door's told and counts a door
+  that said nothing (window.__TOLD_MISSING). The map's roll, the card's read and the shell's nfOpts carry it. BESTIARY 7's party.people
+  and 8's party.who are FOLDED (gone). 14 doors say who. Three road events named their animal in words only: now coyotes, prides,
+  coyotes in data; THE FILTER's boss row told machines; his machines handed as 'machines'.
+- GATE (new, in the suite, ~4 min): WHAT YOU ARE TOLD IS WHAT YOU FIGHT 23/0 (T1 the deal: 6,264 kind deals, 2,202 exact, 522 untold,
+  0 misfits, planted red; T1g the cemetery; T2 17 hand-overs in the source all told, the old guards gone; T2d the data, 24 foe words,
+  23 bosses' bands; T3 the real demo: road card 48/48, hunter 18/18, chase 13/13, board job 8/8, pit 2/2, bosses 23/23, 2,095 card
+  fights on six towns' boards 0 wrong, the shell hands it whole, 0 who-less). Re-aimed to the told (their premise was the lie): THE
+  HEALER IS MET 14/0 (H2 on roads told beasts: 32.2 unmet, 9.5 met, a people road 0), THE GIANTS ARE ONE A3/A4, THE BESTIARY 10/0 (road
+  leg), THE ROAD BACK 8/0 (M3). Green: A FEW NOT TWELVE 7/0, THE ENEMY GROWS 9/0, OLD ORDER 5/0, CAT DRAGS 4/0, ROAD READS HIS COMPANY
+  7/0, TWELVE MORE ON THE ROAD 22/0, A CHAMPION READS 10/0, THE WHY LINE 20/0, THE HUNTS GO WHERE THE ANIMALS ARE 6/0, NO FATTER THAN
+  BATTLE BROTHERS 10/0, EVERY FOE AGREES 4/0, DEMO BUILD 25/0, ALPHA LOADS 20/0, VOTE TAB 66/0, PAGES PUBLISH 31/0 (817 MB of 900).
+  RED THE SAME ON MAIN (d847f0021 / 8989e679e): THE GIANTS ARE ONE A6, EVERY FIGHT MATCHES HIS COMPANY S6, THE BESTIARY FLOOR F10
+  (flock_penitent 2 in 10), THE NEW ENEMIES FOLD/SIZED, PATCH LAYERS R1/R2 (other lanes' blocks), ENGINE CENSUS (new orphans), FIRST
+  LOAD T2 (main 22.8 s, this 19.5 s on a busy box); THE ROAD KNOWS HIS PLACE 21/1 (a browser context close error).
+- FOR WORDS FOUR (rule 554(e), a list, not touched): 'trouble on the road' (road events' default label), 'out on the block' (street
+  crews), 'The raid on X', 'The pit', 'interior' do not say who; the casino security bot's card should say it is a machine.
+- NEXT, IN ORDER: (1) ONE BUDGET A JOB (BESTIARY TEN's NEXT (1), THE GIANTS ARE ONE A6): record written,
+  records/BOHEMIA_BESTIARY_ELEVEN_ONE_BUDGET_A_JOB_12_6_26.md; the cause MEASURED (tools/bohemia_bestiary_eleven_a6_probe.js, main, 20
+  seeds): eight L7 on day 50, three skulls, 13 brigands dressed for day 84: 25 won; the same 13 dressed for day 50: 90, day 60: 80; 10
+  dressed day 84: 70. The job's count AND its dress both grow with his company (rule 351(d) dress_ahead, BESTIARY 4's dress reads his
+  men): it pays twice; Battle Brothers buys both with one budget. The build: a job dressed ahead of its calendar (partyMath out.cal)
+  fields count x mixXp(calendar)/mixXp(dress) in the fight's thinOf (brigands 207/263 = 0.79), the rungs on the same budget, a switch
+  numbers.dress_ahead_pays; the patch is drafted (see the record s4). (2) BESTIARY TEN's other NEXT: the wipe's face (WORDS, RUN); row
+  825 (3)'s other half with WORLD; the still camp's bench; the reasons into a mouth; PLUMBER's 33 men; the shakedown's words.
+- TOOLS: gates/what_you_are_told_is_what_you_fight_gate.js [--no-browser]; tools/bohemia_bestiary_eleven_the_told_frames.js <tag> [seed]
+  (run on a worktree of main for BEFORE); tools/bohemia_bestiary_eleven_a6_probe.js [N].
+[bb A Battle Brothers party shows its kind before you meet it, and the engage screen names everyone on the board; a twist is told before the fight]
+[analog horror: the tape's caption says MEN, and the tape shows men]
+
 BESTIARY 10 (session_01GKDyurz3FiWRVUbmHURELC; the coordinator's VAMILY 12/6 'Rule 517, THE HIT IS A TRUCK, your side... Rule 516(b), THE LEADERS...
 Rule 522, MEAT... Then BESTIARY NINE's NEXT'; rules 480, 482, 495, 499(h), 510 to 512, 526): 12/6 LATEST -- BUILD 12/6zc - NO MEAT OFF A CHILD (6581a0302)
 on BUILD 12/6w - A GOAT IS A GOAT (a9cc1807c), BOTH BUILT, NOT YET SEEN. Record: records/BOHEMIA_BESTIARY_TEN_THE_TRUCK_ROWS_12_6_26.md. VOTE bestiary10-the-truck-rows-12-6 (two real frames of the fight

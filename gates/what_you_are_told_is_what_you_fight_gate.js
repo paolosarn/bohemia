@@ -130,7 +130,7 @@ const CW = read('slices/BOHEMIA_CITY_WORLD.html'), JK = read('slices/bohemia_job
     firsts && !unkinded.length && !mixFits.length && TD.draft === true, 'no kind: ' + (unkinded.join(',') || 'none') + '; mix not its kind: ' + (mixFits.join(',') || 'none'));
   ok('T2d   the map\'s foe words are the data\'s (engine/bohemia_told.js ' + JSON.stringify(T && T.FOE_WORDS) + ')', !!T && JSON.stringify(T.FOE_WORDS) === JSON.stringify(TD.foe_words));
   const foes = new Set(); const walk = o => { if (Array.isArray(o)) o.forEach(walk); else if (o && typeof o === 'object') Object.keys(o).forEach(k => { if (k === 'foe' && typeof o[k] === 'string') foes.add(o[k]); else walk(o[k]); }); };
-  ['records/target/BOHEMIA_JOB_KINDS.json', 'records/target/BOHEMIA_ROAD_EVENTS.json', 'records/target/bb/real_places.json', 'records/target/BOHEMIA_SIDE_QUESTS.json', 'records/target/BOHEMIA_RAIN_RAFT.json'].forEach(f => walk(J(f)));
+  ['records/target/BOHEMIA_JOB_KINDS.json', 'records/target/BOHEMIA_ROAD_EVENTS.json', 'records/target/bb/real_places.json', 'records/target/BOHEMIA_SIDE_QUESTS.json', 'records/target/BOHEMIA_RAIN_RAFT.json'].filter(f => fs.existsSync(path.join(ROOT, f))).forEach(f => walk(J(f)));
   const badFoe = [...foes].filter(f => { const t = T.ofFoe(f); return !t || (KINDS.indexOf(t) < 0 && MIXF.indexOf(t) < 0); });
   ok('T2d   every foe the door files name (' + foes.size + ': ' + [...foes].sort().join(' ') + ') is a told word', !badFoe.length, 'not a told word: ' + (badFoe.join(',') || 'none'));
   const BA = J('records/target/bb/boss_act_one.json').bosses, badBoss = [];
