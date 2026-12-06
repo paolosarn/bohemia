@@ -1,0 +1,235 @@
+{
+ "version": "cook9-campus-art-12-05",
+ "lane": "cook 9 (COOK FIVE's list, after COOK EIGHT)",
+ "stage": "finished",
+ "for": "COMBAT FOUR's campus (slices/fight_ground/campus/campus.json): the names its handoff asked for, the garage's format. floor.floor and floor.ring are the halls' vinyl tile (a checker of 1.5 m blocks in bone and grey, eight to a house tile so every edge meets, the bone worn through, scuffed black, a chemical burn bleached in, chalk dust, pens), every mark inside its tile; laid from twenty of the sheet's cells.",
+ "floor": {
+  "floor": [
+   "campus/campus_floor_0.webp#0,0",
+   "campus/campus_floor_0.webp#1,0",
+   "campus/campus_floor_0.webp#2,0",
+   "campus/campus_floor_0.webp#3,0",
+   "campus/campus_floor_0.webp#4,0",
+   "campus/campus_floor_0.webp#0,1",
+   "campus/campus_floor_0.webp#1,1",
+   "campus/campus_floor_0.webp#2,1",
+   "campus/campus_floor_0.webp#3,1",
+   "campus/campus_floor_0.webp#4,1",
+   "campus/campus_floor_0.webp#0,2",
+   "campus/campus_floor_0.webp#1,2",
+   "campus/campus_floor_0.webp#2,2",
+   "campus/campus_floor_0.webp#3,2",
+   "campus/campus_floor_0.webp#4,2",
+   "campus/campus_floor_0.webp#0,3",
+   "campus/campus_floor_0.webp#1,3",
+   "campus/campus_floor_0.webp#2,3",
+   "campus/campus_floor_0.webp#3,3",
+   "campus/campus_floor_0.webp#4,3"
+  ],
+  "ring": [
+   "campus/campus_floor_0.webp#0,0",
+   "campus/campus_floor_0.webp#1,0",
+   "campus/campus_floor_0.webp#2,0",
+   "campus/campus_floor_0.webp#3,0",
+   "campus/campus_floor_0.webp#4,0",
+   "campus/campus_floor_0.webp#0,1",
+   "campus/campus_floor_0.webp#1,1",
+   "campus/campus_floor_0.webp#2,1",
+   "campus/campus_floor_0.webp#3,1",
+   "campus/campus_floor_0.webp#4,1",
+   "campus/campus_floor_0.webp#0,2",
+   "campus/campus_floor_0.webp#1,2",
+   "campus/campus_floor_0.webp#2,2",
+   "campus/campus_floor_0.webp#3,2",
+   "campus/campus_floor_0.webp#4,2",
+   "campus/campus_floor_0.webp#0,3",
+   "campus/campus_floor_0.webp#1,3",
+   "campus/campus_floor_0.webp#2,3",
+   "campus/campus_floor_0.webp#3,3",
+   "campus/campus_floor_0.webp#4,3"
+  ]
+ },
+ "kit": {
+  "cp_seats": {
+   "kind": "LOW_COVER",
+   "h": 0.97,
+   "name": "A ROW OF SEATS",
+   "stage": "finished",
+   "src": "campus/cp_seats.webp",
+   "w": 516,
+   "h_px": 92,
+   "foot": [
+    258.3,
+    75
+   ]
+  },
+  "cp_demobench": {
+   "kind": "COVER",
+   "h": 3.2,
+   "name": "THE DEMONSTRATION BENCH",
+   "stage": "finished",
+   "src": "campus/cp_demobench.webp",
+   "w": 515,
+   "h_px": 206,
+   "foot": [
+    258.0,
+    204
+   ]
+  },
+  "cp_lectern": {
+   "kind": "LOW_COVER",
+   "h": 1.95,
+   "name": "THE LECTERN",
+   "stage": "finished",
+   "src": "campus/cp_lectern.webp",
+   "w": 343,
+   "h_px": 176,
+   "foot": [
+    171.7,
+    159
+   ]
+  },
+  "cp_carts": {
+   "kind": "LOW_COVER",
+   "h": 1.45,
+   "name": "A CART",
+   "stage": "finished",
+   "src": "campus/cp_carts.webp",
+   "w": 313,
+   "h_px": 163,
+   "foot": [
+    154.7,
+    140
+   ]
+  },
+  "cp_bags": {
+   "kind": "LOW_COVER",
+   "h": 0.5,
+   "name": "LEFT BAGS",
+   "stage": "finished",
+   "src": "campus/cp_bags.webp",
+   "w": 395,
+   "h_px": 157,
+   "foot": [
+    215.4,
+    127
+   ]
+  },
+  "cp_vending": {
+   "kind": "COVER",
+   "h": 1.85,
+   "name": "A VENDING MACHINE",
+   "stage": "finished",
+   "src": "campus/cp_vending.webp",
+   "w": 215,
+   "h_px": 153,
+   "foot": [
+    86.2,
+    129
+   ]
+  },
+  "cp_gas": {
+   "kind": "LOW_COVER",
+   "h": 1.62,
+   "name": "GAS CYLINDERS",
+   "stage": "finished",
+   "src": "campus/cp_gas.webp",
+   "w": 318,
+   "h_px": 130,
+   "foot": [
+    129.2,
+    124
+   ]
+  },
+  "cp_wall_ew": {
+   "kind": "WALL",
+   "h": 3.4499999999999997,
+   "name": "THE HALL'S WALL",
+   "stage": "finished",
+   "src": "campus/cp_wall_ew.webp",
+   "w": 516,
+   "h_px": 175,
+   "foot": [
+    258.2,
+    166
+   ]
+  },
+  "cp_wall_ns": {
+   "kind": "WALL",
+   "h": 3.4499999999999997,
+   "name": "THE HALL'S WALL",
+   "stage": "finished",
+   "src": "campus/cp_wall_ns.webp",
+   "w": 52,
+   "h_px": 518,
+   "foot": [
+    26.7,
+    517
+   ]
+  },
+  "cp_hoods": {
+   "kind": "WALL",
+   "h": 3.3,
+   "name": "A FUME HOOD",
+   "stage": "finished",
+   "src": "campus/cp_hoods.webp",
+   "w": 516,
+   "h_px": 196,
+   "foot": [
+    258.3,
+    191
+   ]
+  },
+  "cp_shelves": {
+   "kind": "WALL",
+   "h": 2.2,
+   "name": "STOCKROOM SHELVES",
+   "stage": "finished",
+   "src": "campus/cp_shelves.webp",
+   "w": 515,
+   "h_px": 144,
+   "foot": [
+    258.0,
+    136
+   ]
+  },
+  "cp_benches": {
+   "kind": "COVER",
+   "h": 1.6,
+   "name": "A LAB BENCH",
+   "stage": "finished",
+   "src": "campus/cp_benches.webp",
+   "w": 515,
+   "h_px": 213,
+   "foot": [
+    257.7,
+    212
+   ]
+  }
+ },
+ "how_it_lays": {
+  "the lecture hall": "cp_seats is a row of 22 seats a tile long, so a run of s is one row; cp_demobench a bench a tile long, so BBB is one bench; the bags left where they were dropped.",
+  "the science labs": "cp_hoods is six fume hoods a tile long, so HHH is one bank, one sash half down over a flask; cp_benches is an island a tile wide, so the LL block is one island; cp_shelves a tile long, so SS is one run."
+ },
+ "bytes": {
+  "floor": 304650,
+  "ceiling": 53068
+ },
+ "ceiling": {
+  "sheet": "campus/campus_ceiling.webp",
+  "bays": [
+   5,
+   5
+  ],
+  "bay_px": [
+   129,
+   91
+  ],
+  "covers": [
+   10,
+   10
+  ],
+  "what": "the halls' drop ceiling from under it: the acoustic tiles in their grid, a few fallen through to the dark, a dead troffer pair and a projector on its mount in every bay",
+  "contract": "campus.json 'ceiling' (COMBAT FOUR's: the fight draws it over the board at that alpha, rule 451(a)); five bays by five that repeat"
+ }
+}

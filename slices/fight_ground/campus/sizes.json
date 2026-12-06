@@ -1,0 +1,134 @@
+{
+ "seats": {
+  "w": 516,
+  "h": 92,
+  "foot": [
+   258.3,
+   75
+  ],
+  "piece": "seats",
+  "src": "campus/cp_seats.webp",
+  "facing": "S"
+ },
+ "demobench": {
+  "w": 515,
+  "h": 206,
+  "foot": [
+   258.0,
+   204
+  ],
+  "piece": "demobench",
+  "src": "campus/cp_demobench.webp",
+  "facing": "S"
+ },
+ "lectern": {
+  "w": 343,
+  "h": 176,
+  "foot": [
+   171.7,
+   159
+  ],
+  "piece": "lectern",
+  "src": "campus/cp_lectern.webp",
+  "facing": "S"
+ },
+ "carts": {
+  "w": 313,
+  "h": 163,
+  "foot": [
+   154.7,
+   140
+  ],
+  "piece": "carts",
+  "src": "campus/cp_carts.webp",
+  "facing": "S"
+ },
+ "bags": {
+  "w": 395,
+  "h": 157,
+  "foot": [
+   215.4,
+   127
+  ],
+  "piece": "bags",
+  "src": "campus/cp_bags.webp",
+  "facing": "S"
+ },
+ "vending": {
+  "w": 215,
+  "h": 153,
+  "foot": [
+   86.2,
+   129
+  ],
+  "piece": "vending",
+  "src": "campus/cp_vending.webp",
+  "facing": "S"
+ },
+ "gas": {
+  "w": 318,
+  "h": 130,
+  "foot": [
+   129.2,
+   124
+  ],
+  "piece": "gas",
+  "src": "campus/cp_gas.webp",
+  "facing": "S"
+ },
+ "wall_ew": {
+  "w": 516,
+  "h": 175,
+  "foot": [
+   258.2,
+   166
+  ],
+  "piece": "wall_ew",
+  "src": "campus/cp_wall_ew.webp",
+  "facing": "S"
+ },
+ "wall_ns": {
+  "w": 52,
+  "h": 518,
+  "foot": [
+   26.7,
+   517
+  ],
+  "piece": "wall_ns",
+  "src": "campus/cp_wall_ns.webp",
+  "facing": "S"
+ },
+ "hoods": {
+  "w": 516,
+  "h": 196,
+  "foot": [
+   258.3,
+   191
+  ],
+  "piece": "hoods",
+  "src": "campus/cp_hoods.webp",
+  "facing": "S"
+ },
+ "shelves": {
+  "w": 515,
+  "h": 144,
+  "foot": [
+   258.0,
+   136
+  ],
+  "piece": "shelves",
+  "src": "campus/cp_shelves.webp",
+  "facing": "S"
+ },
+ "benches": {
+  "w": 515,
+  "h": 213,
+  "foot": [
+   257.7,
+   212
+  ],
+  "piece": "benches",
+  "src": "campus/cp_benches.webp",
+  "facing": "S"
+ }
+}

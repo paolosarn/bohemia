@@ -1,0 +1,274 @@
+{
+ "version": "cook9-cityhall-art-12-05",
+ "lane": "cook 9 (COOK FIVE's list, after COOK EIGHT)",
+ "stage": "finished",
+ "for": "COMBAT FOUR's city hall (slices/fight_ground/cityhall/cityhall.json): the names its handoff asked for, the garage's format. floor.floor and floor.ring are the civic floor's terrazzo (bone chips in grey, a brass divider inside every tile and across its middle, the queue's path worn dull, heel marks, a water ring, forms and take-a-number tickets), every mark inside its tile; laid from twenty of the sheet's cells.",
+ "floor": {
+  "floor": [
+   "cityhall/cityhall_floor_0.webp#0,0",
+   "cityhall/cityhall_floor_0.webp#1,0",
+   "cityhall/cityhall_floor_0.webp#2,0",
+   "cityhall/cityhall_floor_0.webp#3,0",
+   "cityhall/cityhall_floor_0.webp#4,0",
+   "cityhall/cityhall_floor_0.webp#0,1",
+   "cityhall/cityhall_floor_0.webp#1,1",
+   "cityhall/cityhall_floor_0.webp#2,1",
+   "cityhall/cityhall_floor_0.webp#3,1",
+   "cityhall/cityhall_floor_0.webp#4,1",
+   "cityhall/cityhall_floor_0.webp#0,2",
+   "cityhall/cityhall_floor_0.webp#1,2",
+   "cityhall/cityhall_floor_0.webp#2,2",
+   "cityhall/cityhall_floor_0.webp#3,2",
+   "cityhall/cityhall_floor_0.webp#4,2",
+   "cityhall/cityhall_floor_0.webp#0,3",
+   "cityhall/cityhall_floor_0.webp#1,3",
+   "cityhall/cityhall_floor_0.webp#2,3",
+   "cityhall/cityhall_floor_0.webp#3,3",
+   "cityhall/cityhall_floor_0.webp#4,3"
+  ],
+  "ring": [
+   "cityhall/cityhall_floor_0.webp#0,0",
+   "cityhall/cityhall_floor_0.webp#1,0",
+   "cityhall/cityhall_floor_0.webp#2,0",
+   "cityhall/cityhall_floor_0.webp#3,0",
+   "cityhall/cityhall_floor_0.webp#4,0",
+   "cityhall/cityhall_floor_0.webp#0,1",
+   "cityhall/cityhall_floor_0.webp#1,1",
+   "cityhall/cityhall_floor_0.webp#2,1",
+   "cityhall/cityhall_floor_0.webp#3,1",
+   "cityhall/cityhall_floor_0.webp#4,1",
+   "cityhall/cityhall_floor_0.webp#0,2",
+   "cityhall/cityhall_floor_0.webp#1,2",
+   "cityhall/cityhall_floor_0.webp#2,2",
+   "cityhall/cityhall_floor_0.webp#3,2",
+   "cityhall/cityhall_floor_0.webp#4,2",
+   "cityhall/cityhall_floor_0.webp#0,3",
+   "cityhall/cityhall_floor_0.webp#1,3",
+   "cityhall/cityhall_floor_0.webp#2,3",
+   "cityhall/cityhall_floor_0.webp#3,3",
+   "cityhall/cityhall_floor_0.webp#4,3"
+  ]
+ },
+ "kit": {
+  "ch_dais": {
+   "kind": "COVER",
+   "h": 1.9,
+   "name": "THE DAIS",
+   "stage": "finished",
+   "src": "cityhall/ch_dais.webp",
+   "w": 516,
+   "h_px": 187,
+   "foot": [
+    258.3,
+    185
+   ]
+  },
+  "ch_seats": {
+   "kind": "LOW_COVER",
+   "h": 0.95,
+   "name": "THE PUBLIC'S SEATS",
+   "stage": "finished",
+   "src": "cityhall/ch_seats.webp",
+   "w": 515,
+   "h_px": 74,
+   "foot": [
+    258.0,
+    72
+   ]
+  },
+  "ch_tables": {
+   "kind": "COVER",
+   "h": 1.6,
+   "name": "STAFF TABLES",
+   "stage": "finished",
+   "src": "cityhall/ch_tables.webp",
+   "w": 335,
+   "h_px": 161,
+   "foot": [
+    167.8,
+    150
+   ]
+  },
+  "ch_podium": {
+   "kind": "LOW_COVER",
+   "h": 1.7,
+   "name": "THE PODIUM",
+   "stage": "finished",
+   "src": "cityhall/ch_podium.webp",
+   "w": 352,
+   "h_px": 167,
+   "foot": [
+    163.8,
+    165
+   ]
+  },
+  "ch_cameras": {
+   "kind": "LOW_COVER",
+   "h": 2.5,
+   "name": "THE CAMERAS",
+   "stage": "finished",
+   "src": "cityhall/ch_cameras.webp",
+   "w": 373,
+   "h_px": 251,
+   "foot": [
+    193.4,
+    215
+   ]
+  },
+  "ch_planters": {
+   "kind": "COVER",
+   "h": 2.6,
+   "name": "A PLANTER",
+   "stage": "finished",
+   "src": "cityhall/ch_planters.webp",
+   "w": 292,
+   "h_px": 213,
+   "foot": [
+    146.4,
+    195
+   ]
+  },
+  "ch_wall_ew": {
+   "kind": "WALL",
+   "h": 3.8499999999999996,
+   "name": "THE HALL'S WALL",
+   "stage": "finished",
+   "src": "cityhall/ch_wall_ew.webp",
+   "w": 516,
+   "h_px": 193,
+   "foot": [
+    258.2,
+    184
+   ]
+  },
+  "ch_wall_ns": {
+   "kind": "WALL",
+   "h": 3.8499999999999996,
+   "name": "THE HALL'S WALL",
+   "stage": "finished",
+   "src": "cityhall/ch_wall_ns.webp",
+   "w": 52,
+   "h_px": 540,
+   "foot": [
+    26.7,
+    539
+   ]
+  },
+  "ch_glass": {
+   "kind": "COVER",
+   "h": 2.46,
+   "name": "A SERVICE COUNTER'S GLASS",
+   "stage": "finished",
+   "src": "cityhall/ch_glass.webp",
+   "w": 516,
+   "h_px": 176,
+   "foot": [
+    258.3,
+    174
+   ]
+  },
+  "ch_cubicles": {
+   "kind": "COVER",
+   "h": 1.5,
+   "name": "CUBICLES",
+   "stage": "finished",
+   "src": "cityhall/ch_cubicles.webp",
+   "w": 515,
+   "h_px": 187,
+   "foot": [
+    258.0,
+    145
+   ]
+  },
+  "ch_infodesk": {
+   "kind": "COVER",
+   "h": 1.45,
+   "name": "THE INFORMATION DESK",
+   "stage": "finished",
+   "src": "cityhall/ch_infodesk.webp",
+   "w": 266,
+   "h_px": 174,
+   "foot": [
+    133.8,
+    173
+   ]
+  },
+  "ch_counter": {
+   "kind": "LOW_COVER",
+   "h": 2.6,
+   "name": "THE COUNTER'S END",
+   "stage": "finished",
+   "src": "cityhall/ch_counter.webp",
+   "w": 231,
+   "h_px": 222,
+   "foot": [
+    171.8,
+    199
+   ]
+  },
+  "ch_benches": {
+   "kind": "LOW_COVER",
+   "h": 1.45,
+   "name": "WAITING BENCHES",
+   "stage": "finished",
+   "src": "cityhall/ch_benches.webp",
+   "w": 309,
+   "h_px": 151,
+   "foot": [
+    180.4,
+    145
+   ]
+  },
+  "ch_copiers": {
+   "kind": "LOW_COVER",
+   "h": 1.65,
+   "name": "A COPIER",
+   "stage": "finished",
+   "src": "cityhall/ch_copiers.webp",
+   "w": 283,
+   "h_px": 147,
+   "foot": [
+    146.3,
+    123
+   ]
+  },
+  "ch_files": {
+   "kind": "COVER",
+   "h": 1.35,
+   "name": "FILE CABINETS",
+   "stage": "finished",
+   "src": "cityhall/ch_files.webp",
+   "w": 266,
+   "h_px": 174,
+   "foot": [
+    155.3,
+    147
+   ]
+  }
+ },
+ "how_it_lays": {
+  "the council chamber": "ch_dais is the raised bench a tile long, so AAAAAAAA is the long dais, its nameplates blank; ch_seats a row of 20 a tile long, so a run of s is one row; one camera's tally light still on.",
+  "the permit floor": "ch_glass is a service counter's glass a tile long, so GGGG is one counter; ch_cubicles four cubicles a tile long, so uuu is one block; the last page still on the copier's glass."
+ },
+ "bytes": {
+  "floor": 161504,
+  "ceiling": 40222
+ },
+ "ceiling": {
+  "sheet": "cityhall/cityhall_ceiling.webp",
+  "bays": [
+   5,
+   5
+  ],
+  "bay_px": [
+   129,
+   91
+  ],
+  "covers": [
+   10,
+   10
+  ],
+  "what": "the chamber's ceiling from under it: wood-slat acoustic panels in rows, their reveals, dead recessed cans between them and an air grille in every bay",
+  "contract": "cityhall.json 'ceiling' (COMBAT FOUR's: the fight draws it over the board at that alpha, rule 451(a)); five bays by five that repeat"
+ }
+}

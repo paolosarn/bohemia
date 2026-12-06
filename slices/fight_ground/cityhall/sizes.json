@@ -1,0 +1,167 @@
+{
+ "dais": {
+  "w": 516,
+  "h": 187,
+  "foot": [
+   258.3,
+   185
+  ],
+  "piece": "dais",
+  "src": "cityhall/ch_dais.webp",
+  "facing": "S"
+ },
+ "seats": {
+  "w": 515,
+  "h": 74,
+  "foot": [
+   258.0,
+   72
+  ],
+  "piece": "seats",
+  "src": "cityhall/ch_seats.webp",
+  "facing": "S"
+ },
+ "tables": {
+  "w": 335,
+  "h": 161,
+  "foot": [
+   167.8,
+   150
+  ],
+  "piece": "tables",
+  "src": "cityhall/ch_tables.webp",
+  "facing": "S"
+ },
+ "podium": {
+  "w": 352,
+  "h": 167,
+  "foot": [
+   163.8,
+   165
+  ],
+  "piece": "podium",
+  "src": "cityhall/ch_podium.webp",
+  "facing": "S"
+ },
+ "cameras": {
+  "w": 373,
+  "h": 251,
+  "foot": [
+   193.4,
+   215
+  ],
+  "piece": "cameras",
+  "src": "cityhall/ch_cameras.webp",
+  "facing": "S"
+ },
+ "planters": {
+  "w": 292,
+  "h": 213,
+  "foot": [
+   146.4,
+   195
+  ],
+  "piece": "planters",
+  "src": "cityhall/ch_planters.webp",
+  "facing": "S"
+ },
+ "wall_ew": {
+  "w": 516,
+  "h": 193,
+  "foot": [
+   258.2,
+   184
+  ],
+  "piece": "wall_ew",
+  "src": "cityhall/ch_wall_ew.webp",
+  "facing": "S"
+ },
+ "wall_ns": {
+  "w": 52,
+  "h": 540,
+  "foot": [
+   26.7,
+   539
+  ],
+  "piece": "wall_ns",
+  "src": "cityhall/ch_wall_ns.webp",
+  "facing": "S"
+ },
+ "glass": {
+  "w": 516,
+  "h": 176,
+  "foot": [
+   258.3,
+   174
+  ],
+  "piece": "glass",
+  "src": "cityhall/ch_glass.webp",
+  "facing": "S"
+ },
+ "cubicles": {
+  "w": 515,
+  "h": 187,
+  "foot": [
+   258.0,
+   145
+  ],
+  "piece": "cubicles",
+  "src": "cityhall/ch_cubicles.webp",
+  "facing": "S"
+ },
+ "infodesk": {
+  "w": 266,
+  "h": 174,
+  "foot": [
+   133.8,
+   173
+  ],
+  "piece": "infodesk",
+  "src": "cityhall/ch_infodesk.webp",
+  "facing": "S"
+ },
+ "counter": {
+  "w": 231,
+  "h": 222,
+  "foot": [
+   171.8,
+   199
+  ],
+  "piece": "counter",
+  "src": "cityhall/ch_counter.webp",
+  "facing": "S"
+ },
+ "benches": {
+  "w": 309,
+  "h": 151,
+  "foot": [
+   180.4,
+   145
+  ],
+  "piece": "benches",
+  "src": "cityhall/ch_benches.webp",
+  "facing": "S"
+ },
+ "copiers": {
+  "w": 283,
+  "h": 147,
+  "foot": [
+   146.3,
+   123
+  ],
+  "piece": "copiers",
+  "src": "cityhall/ch_copiers.webp",
+  "facing": "S"
+ },
+ "files": {
+  "w": 266,
+  "h": 174,
+  "foot": [
+   155.3,
+   147
+  ],
+  "piece": "files",
+  "src": "cityhall/ch_files.webp",
+  "facing": "S"
+ }
+}

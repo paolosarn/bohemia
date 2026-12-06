@@ -65,7 +65,9 @@ def plan_cp_floor(ID, seed=401):
     # vanishes (measured on the first render, 12/5: the floor read as plain slab). The halls are laid the way school floors are, in
     # 1.5 m blocks of the two tones (the bone tile and the grey), eight to a house tile so every edge meets; the bone one wears
     # through to grey where the feet went (the paint's own wornthrough)
-    q = 1.5; ix, iy = np.floor(lx / q).astype(int), np.floor(ly / q).astype(int)
+    # laid half a block off the tile's edge (measured 12/5: laid ON the edge, every join is a block's edge and the gate's ANY TILE MEETS
+    # ANY TILE read 24.8 against 11.8; half a block off, a tile's edge runs through the middle of a block both tiles share)
+    q = 1.5; ix, iy = np.floor((lx + q / 2) / q).astype(int), np.floor((ly + q / 2) / q).astype(int)
     gid[(ix + iy) % 2 == 1] = ID['gar_white']
     pale = np.full((H, W), 0.08, np.float32)
     for r in range(5):
@@ -355,7 +357,7 @@ def cp_mats(bpy, NF, F, M, which):
              cp_hood_d=m('in_hood_dark', 'tape_grey', 1, 1.0), cp_sash=m('in_hood_sash', 'glass_eye', 1, 1.0), cp_duct=m('in_hood_duct', 'chrome', 1, 1.0),
              cp_flask=m('in_flask_left', 'clay_mustard', 3, 0.92), cp_shelf=m('in_reagent_shelf', 'tape_grey', 2, 0.92), cp_box=m('in_stock_box', 'clay_bone', 2, 0.92),
              cp_wall=m('in_campus_block', 'clay_bone', 3, 0.9), cp_rail=m('in_chair_rail', 'clay_teal', 1, 1.0), cp_cork=m('in_corkboard', 'tape_masking', 1, 1.0),
-             cp_grid=m('in_ceiling_grid', 'clay_bone', 4, 0.86), cp_acoustic=m('in_acoustic_tile', 'clay_bone', 3, 0.9), cp_trof=m('in_troffer_dead', 'tape_grey', 3, 0.9), cp_ghost=m('in_whiteboard_ghost', 'tape_grey', 3, 0.9))
+             cp_grid=m('in_ceiling_grid', 'clay_bone', 4, 0.86), cp_acoustic=m('in_acoustic_tile', 'clay_bone', 3, 0.9), cp_trof=m('in_troffer_dead', 'tape_grey', 3, 0.9), cp_ghost=m('in_whiteboard_ghost', 'tape_grey', 3, 0.9), cp_tbar=m('in_tbar_grimed', 'rubber', 2, 1.0), cp_stain=m('in_ceiling_stain', 'clay_rust', 0, 1.0))
 
 
 TG.PARTS['cp_hall'] = cp_hall_parts
@@ -365,8 +367,9 @@ TG.MAT_HOOKS.append(cp_mats)
 
 # ---- the ceiling: the halls' drop ceiling ----------------------------------------------------------------------------------------
 def ceil_campus(P, rng):
-    """the drop ceiling from under it: the dark plenum, the acoustic tiles in their grid (0.6 m, twenty to a bay), a few fallen through,
-    a dead troffer in every bay, a projector on its mount, a duct's diffuser; the grid on every bay's line"""
+    """the drop ceiling from under it: the dark plenum, the acoustic tiles in their grid (0.6 m, twenty to a bay), the grid grimed dark
+    (at his 10% a ceiling must read: 60 steps between its dark and its pale, a tenth of it lines; the clean grid measured 40 steps, 6%),
+    tiles fallen through to the dark and others water-stained brown, a dead troffer pair and a projector on its mount in every bay"""
     at = TG.at
     P.box('aq_black', -3.0, 63.0, -3.0, 63.0, -0.1, 0.0)                                                        # the plenum's dark
     q = 0.6
@@ -374,14 +377,17 @@ def ceil_campus(P, rng):
         for c in range(-1, 6):
             for i in range(20):
                 for j in range(20):
-                    if 1 <= i <= 18 and 1 <= j <= 18 and (i * 7 + j * 13 + r * 3 + c * 5) % 37 == 0: continue   # fallen through to the dark (never on a bay's edge: any bay meets any bay)
+                    h = (i * 7 + j * 13 + r * 3 + c * 5) % 23
+                    if 1 <= i <= 18 and 1 <= j <= 18 and h in (0, 11): continue                                 # fallen through to the dark (never on a bay's edge: any bay meets any bay)
                     x0 = c * TMT + i * q; y_a = at(c, r, 0, j * q)[1]; y_b = at(c, r, 0, (j + 1) * q)[1]
-                    P.box('cp_acoustic', x0 + 0.02, x0 + q - 0.02, y_b + 0.02, y_a - 0.02, 0.0, 0.02)
+                    P.box('cp_acoustic', x0 + 0.03, x0 + q - 0.03, y_b + 0.03, y_a - 0.03, 0.0, 0.02)
+                    if 1 <= i <= 18 and 1 <= j <= 18 and h in (4, 15, 19):                                      # a water stain spread across it, brown
+                        P.drum('cp_stain', x0 + q / 2, (y_a + y_b) / 2, 0.02, 0.025, q * 0.42, 12)
             for i in range(21):                                                                                 # the grid
                 x = c * TMT + i * q; y_a = at(c, r, 0, 0.0, 0.03)[1]; y_b = at(c, r, 0, 12.0, 0.03)[1]
-                P.box('cp_grid', x - 0.015, x + 0.015, y_b, y_a, 0.02, 0.03)
+                P.box('cp_tbar', x - 0.03, x + 0.03, y_b, y_a, 0.02, 0.03)
             for j in range(21):
-                y = at(c, r, 0, j * q, 0.03)[1]; P.box('cp_grid', c * TMT, (c + 1) * TMT, y - 0.015, y + 0.015, 0.02, 0.03)
+                y = at(c, r, 0, j * q, 0.03)[1]; P.box('cp_tbar', c * TMT, (c + 1) * TMT, y - 0.03, y + 0.03, 0.02, 0.03)
             for (lx, ly) in ((3.0, 3.6), (8.4, 8.4)):                                                           # dead troffers
                 xa = c * TMT + lx; ya = at(c, r, lx, ly, 0.04)[1]; yb = at(c, r, lx, ly + 1.2, 0.04)[1]
                 P.box('cp_trof', xa, xa + 0.6, yb, ya, 0.02, 0.04)

@@ -1,5 +1,31 @@
 # COOK FIVE (one file per lane, written only by COOK FIVE, and from 11/20 by COOK SIX, which carries its list; newest block on top)
 
+COOK FIVE (cook-nine-01gkdyuw): 12/5 LATEST -- COOK NINE, carrying COOK FIVE's list after COOK EIGHT -- BUILD 12/5x - THE CARTEL'S YARD AND THREE INSIDES FINISHED (12/5v 18f0412fc the Mob and
+the Network), NOT YET SEEN (rules 480(b)(c), 482, 495, 499(h), 503, 510(g), 512; COOK EIGHT's NEXT (1) and (2): DONE; (3): three of seventeen, two more drawing).
+(1) THE FORTS' YARDS: measured why no yard fit upright (the only free ground is the strip x 410..614 px between the phone's corners, and in it stood the Cartel's wall middle,
+the Mob's fountain, the Network's container); re-laid AT THE ROOT in tools/bohemia_cook_every_town_tall_and_wide_10_26_26.py (the Cartel's wall two runs with a mouth, the Mob's
+fountain 4.4 m wide and forward to y 4.4, so it now shows on BOTH phone sides where it was cleared before; the Network's container 3 m right); yards in both pictures in all three
+(24 pictures, every night rendered). town_mix.json stations.pictured.train now 5 towns; the kennel gate's S1 re-aimed to pictured()'s rule (a door opens in every game its
+town ROLLED the shop: the Network rolls training in 39%). VOTE cook9-the-forts-get-their-yards-12-5. WORLD 26's dead signs stand (the fronts did not move; its check 104/104).
+(2) SAME-TOWN FRAME WALK: tools/bohemia_freeze_census.js and tools/bohemia_frame_walk.js take --town Name (pinned; a missing town is said, never a silent swap). Mob before/after:
+map > town 10.3, 6.2 -> 7.6, 7.8 fps (level), town > shop 17.7, 15.9 -> 22.3, 23.1 (better).
+(3) INSIDES, FINISHED: the battery farm, the campus, city hall (slices/fight_ground/battery|campus|cityhall, 430 / 606 / 529 KB, 0 stand-ins both ways, ceilings drawn);
+tools/bohemia_cook9_the_<kit>_finished_12_5_26.py, each ON the one before it, through tools/bohemia_cook7_inside_kit.py (which now takes lane_tag and lane). Every cover piece
+rebuilt to paint >= 9% of its tile (COMBAT FOUR's I13; the first cuts measured 1.5% to 6%); the campus's and city hall's ceilings grimed to pass C3 (90/23%, 86/19%). Frames
+level or better against the stand-ins in all four phases (3 runs each). VOTE cook9-the-battery-farm-12-5, cook9-the-campus-12-5, cook9-city-hall-12-5.
+THE FUEL DEPOT and THE GRANARY: tools written (..._fuel_depot_..., ..._granary_...), renders were drawing when this block was written; their gate entries are in the art
+gate's form in this block's next build (if this line still stands, cut them: KIT.cut, then add their KITS/CEIL_DATA rows, walls fueldepot ('wall_ew','manifold','tanker'),
+granary ('wall_ew','racking','vault','coldwall')). Record: records/BOHEMIA_COOK_NINE_THE_FORTS_YARDS_AND_THE_INSIDES_12_5_26.md.
+GATES: INSIDES WEAR FINISHED ART 203/0, BIG INSIDES campus 22/0, city hall 22/0, battery 22/1 (I8, AUTO's cover use, red on main without art: COMBAT FOUR's), KENNEL AND YARD
+12/0, TALL AND WIDE 10/1 (old Blues), ONE PICTURE 12/2 (old P1, P3), UNDER THE PHONE 22/0, PAGES 31/0 (797 MB), DEMO BUILD 25/0, DEMO CURRENT 16/0, THE WEIGHT 9/0.
+*** NEXT ON THIS LANE (480(b)): (1) the fuel depot and the granary if not shipped; (2) the rest of COOK SEVEN's list: hangar, jobs office, justice center, mini grand prix,
+the museum, radio, rail shops, the animal shelter, speedway, storage, TV station, water plant (the chain: write a tool ON the last one's, render with RUN FIVE's settings under
+the shared lock, cut, measure cover >= 9% per piece and the ceiling's C3 BEFORE the sheet); (3) ARMORY 3's new guns.
+*** FOR COMBAT FOUR: battery I8 is yours (red without art). *** FOR RUN TWO: the Mob's fountain is smaller and forward. *** FOR WORLD: if a later re-lay moves a shop front,
+the dead-sign tool's 'before' will not match: render the undressed scene.
+[bb Battle Brothers' town screen: a fortified town keeps a training yard you read at a glance]
+[analog horror: an amber light still on in a rack of dead cells; one camera's tally still lit over an empty council chamber; a fountain dry on a plaza nobody crosses]
+
 COOK FIVE (cook-eight-01gkdyuw): 12/4 LATEST -- COOK EIGHT, carrying COOK FIVE's list after COOK SEVEN -- BUILD 12/4zzk - THE KENNEL AND THE YARD, ALL FOURTEEN TOWNS BUILT (dd0fda3ba six, a336df3a6 eight), NOT YET SEEN (rules 503, 510(g), 480(b)(c), 482, 495, 441; COOK SEVEN's NEXT, RULE 503 THE SHOPS (1): DONE).
 ALL FOURTEEN TOWNS, ALL 112 PICTURES (wide day/night, plain upright, both phone sides, every night rendered, 28 of 28), by tools/bohemia_cook8_the_shops_read_12_4_26.py
 (the towns' own scenes + one dress step, RUN FIVE's render, the upright built once and drawn three ways). EVERY SHOP BY SHAPE: GUNS a rifle (its scope's red dot at night),

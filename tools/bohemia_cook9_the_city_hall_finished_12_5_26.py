@@ -407,8 +407,8 @@ def ceil_cityhall(P, rng):
             for i in range(5):
                 for j in range(10):
                     x0 = c * TMT + i * 2.4; ya = at(c, r, 0, j * 1.2)[1]; yb = at(c, r, 0, (j + 1) * 1.2)[1]
-                    P.box('ch_acoustic', x0 + 0.04, x0 + 2.36, yb + 0.04, ya - 0.04, 0.0, 0.03)
-                    for s in range(11): xx = x0 + 0.2 + s * 0.2; P.box('ch_slot', xx, xx + 0.03, yb + 0.1, ya - 0.1, 0.03, 0.032)
+                    P.box('ch_acoustic', x0 + 0.08, x0 + 2.32, yb + 0.08, ya - 0.08, 0.0, 0.03)                      # the reveal round it 16 cm, the dark above (58 steps read too faint at a tenth)
+                    for s in range(11): xx = x0 + 0.2 + s * 0.2; P.box('aq_black', xx, xx + 0.04, yb + 0.12, ya - 0.12, 0.03, 0.032)
             for (lx, ly) in ((2.4, 3.6), (7.2, 3.6), (4.8, 8.4), (9.6, 8.4)):                                 # dead cans on the panels' corners
                 x = c * TMT + lx; _, y = at(c, r, lx, ly, 0.035); P.drum('ch_can', x, y, 0.03, 0.04, 0.12, 12); P.drum('aq_black', x, y, 0.04, 0.045, 0.08, 12)
             x = c * TMT + 6.0; ya = at(c, r, 6.0, 5.6, 0.04)[1]; yb = at(c, r, 6.0, 6.8, 0.04)[1]                  # the air grille

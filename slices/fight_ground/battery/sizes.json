@@ -1,0 +1,123 @@
+{
+ "racks": {
+  "w": 516,
+  "h": 200,
+  "foot": [
+   258.3,
+   177
+  ],
+  "piece": "racks",
+  "src": "battery/bt_racks.webp",
+  "facing": "S"
+ },
+ "cooling": {
+  "w": 524,
+  "h": 251,
+  "foot": [
+   258.0,
+   225
+  ],
+  "piece": "cooling",
+  "src": "battery/bt_cooling.webp",
+  "facing": "S"
+ },
+ "inverter": {
+  "w": 390,
+  "h": 227,
+  "foot": [
+   171.7,
+   216
+  ],
+  "piece": "inverter",
+  "src": "battery/bt_inverter.webp",
+  "facing": "S"
+ },
+ "cabinets": {
+  "w": 248,
+  "h": 172,
+  "foot": [
+   197.4,
+   130
+  ],
+  "piece": "cabinets",
+  "src": "battery/bt_cabinets.webp",
+  "facing": "S"
+ },
+ "modules": {
+  "w": 317,
+  "h": 172,
+  "foot": [
+   197.4,
+   142
+  ],
+  "piece": "modules",
+  "src": "battery/bt_modules.webp",
+  "facing": "S"
+ },
+ "drums": {
+  "w": 360,
+  "h": 168,
+  "foot": [
+   206.4,
+   141
+  ],
+  "piece": "drums",
+  "src": "battery/bt_drums.webp",
+  "facing": "S"
+ },
+ "wall_ew": {
+  "w": 516,
+  "h": 184,
+  "foot": [
+   258.2,
+   175
+  ],
+  "piece": "wall_ew",
+  "src": "battery/bt_wall_ew.webp",
+  "facing": "S"
+ },
+ "wall_ns": {
+  "w": 52,
+  "h": 531,
+  "foot": [
+   26.7,
+   530
+  ],
+  "piece": "wall_ns",
+  "src": "battery/bt_wall_ns.webp",
+  "facing": "S"
+ },
+ "switchgear": {
+  "w": 516,
+  "h": 236,
+  "foot": [
+   258.3,
+   200
+  ],
+  "piece": "switchgear",
+  "src": "battery/bt_switchgear.webp",
+  "facing": "S"
+ },
+ "transformer": {
+  "w": 403,
+  "h": 320,
+  "foot": [
+   202.0,
+   302
+  ],
+  "piece": "transformer",
+  "src": "battery/bt_transformer.webp",
+  "facing": "S"
+ },
+ "desk": {
+  "w": 335,
+  "h": 158,
+  "foot": [
+   167.7,
+   138
+  ],
+  "piece": "desk",
+  "src": "battery/bt_desk.webp",
+  "facing": "S"
+ }
+}

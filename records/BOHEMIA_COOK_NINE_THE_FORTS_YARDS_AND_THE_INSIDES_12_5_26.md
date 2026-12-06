@@ -1,0 +1,102 @@
+# COOK NINE: THE FORTS GET THEIR YARDS, THE SAME-TOWN FRAME WALK, AND FIVE STAND-IN INSIDES FINISHED (12/5/26)
+
+COOK EIGHT's NEXT (handoffs/COOK_FIVE.md, its 12/4 block), in order, at full effort: (1) the Cartel, Mob and Network uprights re-laid so a
+yard fits, then their yards; (2) a same-town paired frame walk; (3) COOK SEVEN's list, finished art where a stand-in stands. VAMILY rules
+480(b)(c), 482, 495, 499(h), 503, 510(g), 512 (every picture inside the site's and the first download's budgets), 441, 461(c).
+Builds: 12/5v THE MOB AND THE NETWORK GET THEIR YARDS (18f0412fc); 12/5x THE CARTEL'S YARD AND THREE INSIDES FINISHED (the battery
+farm, the campus, city hall); the fuel depot and the granary follow in the next build.
+
+## (1) THE FORT UPRIGHTS RE-LAID, AND THEIR YARDS
+WHY THERE WAS NO ROOM (measured on the scene as the render lays it, every candidate and what blocked it): in the upright picture a yard's
+box must stay out of both phone corners (below row 1262 only the strip x 410..614 px, 27.6..32.4 m, is free of them) and out of every
+tap's ground; the band between the shop row and the corners is all taps (the stall, the board, the hiring posts, the bar's fire, the lot,
+the build ground). So the only ground is the strip, under the bar's fire, and in it:
+- the CARTEL's front wall: its middle segment (25.6..32.8 m) stood across it, and the wall was ONE thing measured across its whole run;
+- the MOB's casino plaza fountain (6.4 m wide, 26.8..33.2 m), which also stood across BOTH phone corners, so both phone-side pictures
+  (what he sees upright) cleared it and showed an empty plaza;
+- the NETWORK's container (29.9..36.1 m).
+THE RE-LAY, AT THE ROOT (tools/bohemia_cook_every_town_tall_and_wide_10_26_26.py lay_fortress and plan_tall, the one place the fort upright
+is laid): the Cartel's wall opens a mouth (26.0..32.8 m), laid as two runs, each its own thing; the Mob's fountain 4.4 m wide and forward
+to y 4.4 m, its plaza reaching forward with it (so it now stays on the phone's pictures); the Network's container 3 m right.
+THE SPOTS (records/target/cook_town_screens/cook8/spots.json, every check of both compositions green): upright, the training corner (3.3
+by 2.4 m) at x 28.17, y 10.0 in all three (the Cartel's in place of its sandbags, the Network's of its cable reels); sideways, the full
+yard at the Mob (12.1, 15.5) and the Network (41.6, 17.5) and the 4.6 m yard at the Cartel (25.6, 31.0).
+SHIPPED: Mob and Network in 12/5v (16 pictures, every night rendered); the Cartel in 12/5x (its renders are 11.7 GB each on RUN
+FIVE's --simplify --no-denoise, alone on the box under a lock). records/target/bb/town_mix.json stations.pictured.train (WORLD 26's list
+of the towns whose pictures draw the door) lists them; gates/the_kennel_and_the_yard_open_gate.js S1 is re-aimed to the rule pictured()
+keeps: a pictured door opens in every game its town ROLLED the shop (the Network rolls a training hall in 194 games of 500, 39%).
+WORLD 26's dead-sign patches stand: the shops' fronts did not move in the re-lay (its check: 104 pictures, 104 atlases, OK).
+
+## (2) THE SAME-TOWN PAIRED FRAME WALK
+tools/bohemia_freeze_census.js and tools/bohemia_frame_walk.js take --town Name: the town the walk goes into, pinned (a pinned town not
+on the map is said and the map's first walked, never a silent swap). The census took its town from the new game, so COOK EIGHT's before
+and after walked Reds and Blues: not a pair. The instrument is the same both ways (the two tools copied into the before tree).
+Mob, main b3edb1c6f against 12/5v, two runs each, the demo upright, the CPU slowed four times, nothing else drawing:
+                       before                                   now
+  map > town           10.3, 6.2 fps (worst 250, 1017 ms)        7.6, 7.8 fps (worst 600, 500 ms)     level inside the box's spread
+  town > shop          17.7, 15.9 fps (22, 23 frames over 50)     22.3, 23.1 fps (22, 23 over 50)      better
+The box is choppy at every step on both trees (the boot 7 to 10 fps, the map's travel 2 fps): PLUMBER's line, not this picture's.
+
+## (3) FIVE STAND-IN INSIDES, FINISHED
+Tools (one each, ON the chain: tools/bohemia_cook9_the_battery_farm_finished_12_5_26.py ON the ballpark's, the campus ON the battery
+farm's, city hall ON the campus's, the fuel depot ON city hall's, the granary ON the fuel depot's), each through the inside kit
+(tools/bohemia_cook7_inside_kit.py, which now names the lane that drew a sheet: lane_tag, lane). Every kit is COMBAT FOUR's data file's
+own names, laid with no code changed; floors laid from twenty cells; ceilings 'joist' at his 10%.
+
+THE BATTERY FARM (slices/fight_ground/battery/, 430,408 bytes): the hall's sealed concrete with a yellow keep-clear box painted inside every
+tile, the tide lines where the sprinklers' water stood, the black scorch of a cell that burned, cable offcuts. Racks a tile long (two runs
+back to back, eight shelves of modules, the crews' gaps, one bay burned black up its face, ONE AMBER LIGHT STILL ON), a cooling unit a tile
+long with four fan shrouds, an inverter skid, control cabinets with their doors hanging, six pallets of pulled modules with a jack and a
+shelf cart, coolant drums and two IBC totes; switchgear a tile long (thirteen sections, the mimic bus, a breaker racked out, a lockout tag),
+a transformer with its radiator fins, bushings and conservator, the operators' desk with ONE SCREEN STILL LIT AMBER; the ceiling the truck
+stop's roof with ladder cable trays and the sprinkler main. 191 + 193 pieces, 0 stand-ins (was 384), both ways.
+THE CAMPUS (slices/fight_ground/campus/, 606,462 bytes): the halls' vinyl tile laid in a checker of 1.5 m blocks (a 30 cm square is one
+point on his phone: the first render read as plain slab), half a block off the tile's edge (laid on it, the join read 24.8 against 11.8
+allowed). Rows of seats a tile long (22 with tablet arms), the demonstration bench a tile long with its glassware and the projection
+screen on its own frame, the lectern with the instructor's table and a rolling whiteboard, AV and lab carts, the bags left where they were
+dropped, three vending machines (ONE STILL LIT), two racks of gas cylinders and a hand truck; fume hoods a tile long (ONE SASH HALF DOWN
+OVER A FLASK), the stockroom's shelves, an island lab bench a tile wide; the drop ceiling grimed, tiles fallen and water-stained. 186 + 222
+pieces, 0 stand-ins (was 408).
+CITY HALL (slices/fight_ground/cityhall/, 528,570 bytes): terrazzo with a brass strip inside every tile. The dais a tile long (its
+nameplates BLANK, the goosenecks, the council's chairs), the public's seats a tile long, the staff tables and the clerk's cart, the podium
+on its riser with the sign-in table and the stanchions, the broadcast cameras (ONE TALLY LIGHT STILL ON), light stands and the AV rack, a
+trough of dead ficus; the service counter's glass a tile long, cubicles a tile long, the information desk, the counter's end with the
+take-a-number and the queue's belts, five waiting benches and a dry water cooler, two copiers (THE LAST PAGE STILL ON THE GLASS) and a
+pallet of paper, two runs of file cabinets with their drawers out; the chamber's acoustic panels, their reveals dark. 170 + 182 pieces,
+0 stand-ins (was 352).
+THE FUEL DEPOT and THE GRANARY: written, drawn in the next build.
+
+COVER YOU CAN SEE (rule 480(b), COMBAT FOUR's 9% line, gates/the_big_insides_gate.js I13): the first cuts measured cover pieces at 1.5% (the
+cameras), 2.2% (the podium), 2.5% (the lectern), 6% (the modules and drums): a tile the table calls cover read as bare floor. Every cover
+and low-cover piece was rebuilt with more of its own things (more drums and totes, more bags, a queue of stanchions, the gantry under the
+loading arm) until it paints a tenth of its tile: battery 12.3 to 51.2%, campus 9.4 (the bags) to 39.1%, city hall 10.4 to 32.7%.
+CEILINGS YOU CAN READ AT A TENTH (C3: 60 steps of tone, a tenth of it lines): the campus's clean drop ceiling measured 40 steps and 6%,
+city hall's 58: the grid grimed dark, tiles fallen and stained, the panels' reveals widened: 90 steps 23% and 86 steps 19%.
+
+WHAT IT COSTS IN FRAMES (rule 480(c); tools/bohemia_cook6_the_insides_hold_their_frames_11_26_26.js, the real fight page, 390 x 844, the CPU
+slowed four times, nothing else drawing; the stand-ins on main b3edb1c6f against the art, three runs each, all at night):
+                  LOAD fps                 OPEN fps                PAN fps            AUTO fps
+  battery  stand  29.2 30.6 30.6           12.8 16.7 16.8          4.3 5.4 5.1        37.4 44.7 48.4
+           art    30.9 31.6 30.5           17.2 18.8 14.6          4.2 4.4 4.7        45.7 39.9 47.1
+  campus   stand  31.0 30.6 30.4           19.8 21.1 18.7          4.4 4.7 4.2        43.8 47.6 51.7
+           art    29.8 32.3 30.5           20.9 17.2 21.3          4.4 4.7 4.5        46.5 46.3 48.7
+  cityhall stand  30.2 30.4 32.1           17.1 18.1 19.8          4.5 5.3 4.8        46.4 53.7 46.4
+           art    30.9 28.3 32.1           23.2 16.0 20.3          4.8 4.7 4.3        50.5 52.5 54.0
+Level or better in every phase (battery's pan 4.4 against 4.9 sits inside the stand-ins' own spread of 4.3 to 5.4).
+
+PROOF on the page (tools/bohemia_a_big_inside_on_the_page_11_17_26.js, a phone both ways): every layout 0 stand-ins, the ceiling's picture
+drawn, 0 page errors, no file of the kit lost. GATES: THE INSIDES WEAR FINISHED ART 203/0 (A3 joins: battery 3.1 of 6.1, city hall 3.7
+of 7.0, campus 8.2 of 20.8; A5 every kit under 900,000 bytes); THE BIG INSIDES campus 22/0, city hall 22/0, battery 22/1: its I8 (both
+sides use cover on AUTO, 25% on bare floor against 30% with the rule off) fails the same on main without the art, COMBAT FOUR's.
+
+## FOR THE OTHER LANES
+- RUN TWO / WORLD: the yards at the Cartel, the Mob and the Network open through WORLD 26's pictured list (town_mix.json); the Network's only
+  in the games it rolls a training hall (39%). The Mob's plaza fountain is smaller and forward, and now shows on the phone's pictures.
+- COMBAT FOUR: the battery farm's I8 (AUTO's cover use) is red on main without any art: yours. The five insides' cover pieces now paint
+  a tenth of a tile or more; if a piece reads wrong in a fight, its picture is this lane's to change.
+- WORLD (dead signs): the shops' fronts did not move, so tools/bohemia_world26_the_dead_signs.py's atlases stand (its check OK). If a
+  later re-lay moves a shop, the tool's 'before' is the parent of COOK EIGHT's commits and will not match: render the undressed scene.
+
+[bb Battle Brothers' town screen: the training hall reads at a glance from its yard; its fortified towns keep one]
+[analog horror: a fountain gone dry on a casino plaza nobody crosses; an amber light still on in a rack of dead cells; one camera's tally
+still lit over an empty council chamber]

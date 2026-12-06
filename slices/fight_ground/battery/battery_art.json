@@ -1,0 +1,222 @@
+{
+ "version": "cook9-battery-art-12-05",
+ "lane": "cook 9 (COOK FIVE's list, after COOK EIGHT)",
+ "stage": "finished",
+ "for": "COMBAT FOUR's battery farm (slices/fight_ground/battery/battery.json): the names its handoff asked for, the garage's format. floor.floor and floor.ring are the hall's sealed concrete (the crews' path worn grey, a yellow keep-clear box painted inside every tile, the tide lines where the sprinklers' water stood and dried, the black scorch of a cell that burned, cable offcuts), every mark inside its tile; laid from twenty of the sheet's cells.",
+ "floor": {
+  "floor": [
+   "battery/battery_floor_0.webp#0,0",
+   "battery/battery_floor_0.webp#1,0",
+   "battery/battery_floor_0.webp#2,0",
+   "battery/battery_floor_0.webp#3,0",
+   "battery/battery_floor_0.webp#4,0",
+   "battery/battery_floor_0.webp#0,1",
+   "battery/battery_floor_0.webp#1,1",
+   "battery/battery_floor_0.webp#2,1",
+   "battery/battery_floor_0.webp#3,1",
+   "battery/battery_floor_0.webp#4,1",
+   "battery/battery_floor_0.webp#0,2",
+   "battery/battery_floor_0.webp#1,2",
+   "battery/battery_floor_0.webp#2,2",
+   "battery/battery_floor_0.webp#3,2",
+   "battery/battery_floor_0.webp#4,2",
+   "battery/battery_floor_0.webp#0,3",
+   "battery/battery_floor_0.webp#1,3",
+   "battery/battery_floor_0.webp#2,3",
+   "battery/battery_floor_0.webp#3,3",
+   "battery/battery_floor_0.webp#4,3"
+  ],
+  "ring": [
+   "battery/battery_floor_0.webp#0,0",
+   "battery/battery_floor_0.webp#1,0",
+   "battery/battery_floor_0.webp#2,0",
+   "battery/battery_floor_0.webp#3,0",
+   "battery/battery_floor_0.webp#4,0",
+   "battery/battery_floor_0.webp#0,1",
+   "battery/battery_floor_0.webp#1,1",
+   "battery/battery_floor_0.webp#2,1",
+   "battery/battery_floor_0.webp#3,1",
+   "battery/battery_floor_0.webp#4,1",
+   "battery/battery_floor_0.webp#0,2",
+   "battery/battery_floor_0.webp#1,2",
+   "battery/battery_floor_0.webp#2,2",
+   "battery/battery_floor_0.webp#3,2",
+   "battery/battery_floor_0.webp#4,2",
+   "battery/battery_floor_0.webp#0,3",
+   "battery/battery_floor_0.webp#1,3",
+   "battery/battery_floor_0.webp#2,3",
+   "battery/battery_floor_0.webp#3,3",
+   "battery/battery_floor_0.webp#4,3"
+  ]
+ },
+ "kit": {
+  "bt_racks": {
+   "kind": "WALL",
+   "h": 2.6,
+   "name": "BATTERY RACKS",
+   "stage": "finished",
+   "src": "battery/bt_racks.webp",
+   "w": 516,
+   "h_px": 200,
+   "foot": [
+    258.3,
+    177
+   ]
+  },
+  "bt_cooling": {
+   "kind": "WALL",
+   "h": 2.9,
+   "name": "A COOLING UNIT",
+   "stage": "finished",
+   "src": "battery/bt_cooling.webp",
+   "w": 524,
+   "h_px": 251,
+   "foot": [
+    258.0,
+    225
+   ]
+  },
+  "bt_inverter": {
+   "kind": "COVER",
+   "h": 2.95,
+   "name": "AN INVERTER",
+   "stage": "finished",
+   "src": "battery/bt_inverter.webp",
+   "w": 390,
+   "h_px": 227,
+   "foot": [
+    171.7,
+    216
+   ]
+  },
+  "bt_cabinets": {
+   "kind": "COVER",
+   "h": 2.05,
+   "name": "CONTROL CABINETS",
+   "stage": "finished",
+   "src": "battery/bt_cabinets.webp",
+   "w": 248,
+   "h_px": 172,
+   "foot": [
+    197.4,
+    130
+   ]
+  },
+  "bt_modules": {
+   "kind": "LOW_COVER",
+   "h": 1.25,
+   "name": "STACKED BATTERY MODULES",
+   "stage": "finished",
+   "src": "battery/bt_modules.webp",
+   "w": 317,
+   "h_px": 172,
+   "foot": [
+    197.4,
+    142
+   ]
+  },
+  "bt_drums": {
+   "kind": "LOW_COVER",
+   "h": 1.17,
+   "name": "COOLANT DRUMS",
+   "stage": "finished",
+   "src": "battery/bt_drums.webp",
+   "w": 360,
+   "h_px": 168,
+   "foot": [
+    206.4,
+    141
+   ]
+  },
+  "bt_wall_ew": {
+   "kind": "WALL",
+   "h": 3.65,
+   "name": "THE HALL'S WALL",
+   "stage": "finished",
+   "src": "battery/bt_wall_ew.webp",
+   "w": 516,
+   "h_px": 184,
+   "foot": [
+    258.2,
+    175
+   ]
+  },
+  "bt_wall_ns": {
+   "kind": "WALL",
+   "h": 3.65,
+   "name": "THE HALL'S WALL",
+   "stage": "finished",
+   "src": "battery/bt_wall_ns.webp",
+   "w": 52,
+   "h_px": 531,
+   "foot": [
+    26.7,
+    530
+   ]
+  },
+  "bt_switchgear": {
+   "kind": "WALL",
+   "h": 2.8,
+   "name": "A SWITCHGEAR LINEUP",
+   "stage": "finished",
+   "src": "battery/bt_switchgear.webp",
+   "w": 516,
+   "h_px": 236,
+   "foot": [
+    258.3,
+    200
+   ]
+  },
+  "bt_transformer": {
+   "kind": "WALL",
+   "h": 3.75,
+   "name": "A TRANSFORMER",
+   "stage": "finished",
+   "src": "battery/bt_transformer.webp",
+   "w": 403,
+   "h_px": 320,
+   "foot": [
+    202.0,
+    302
+   ]
+  },
+  "bt_desk": {
+   "kind": "COVER",
+   "h": 1.6,
+   "name": "AN OPERATORS' DESK",
+   "stage": "finished",
+   "src": "battery/bt_desk.webp",
+   "w": 335,
+   "h_px": 158,
+   "foot": [
+    167.7,
+    138
+   ]
+  }
+ },
+ "how_it_lays": {
+  "the battery hall": "bt_racks is two runs of racks back to back a tile long, so a run of R is one long row; bt_cooling is a unit a tile long, so HH is two side by side; one amber light still on in a run of dead ones.",
+  "the control house": "bt_switchgear is thirteen sections a tile long, so SSSS is one lineup; bt_transformer is one transformer in its bay, so the XX block is the transformer yard; one operator's screen still lit amber."
+ },
+ "bytes": {
+  "floor": 113920,
+  "ceiling": 41762
+ },
+ "ceiling": {
+  "sheet": "battery/battery_ceiling.webp",
+  "bays": [
+   5,
+   5
+  ],
+  "bay_px": [
+   129,
+   91
+  ],
+  "covers": [
+   10,
+   10
+  ],
+  "what": "the battery hall's steel roof from under it: the deck, the girders, the open-web joists, a skylight and a dead lamp in every bay, and two ladder cable trays and the sprinkler main across every bay",
+  "contract": "battery.json 'ceiling' (COMBAT FOUR's: the fight draws it over the board at that alpha, rule 451(a)); five bays by five that repeat"
+ }
+}
