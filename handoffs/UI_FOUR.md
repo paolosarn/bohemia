@@ -3,8 +3,23 @@
 # On VAMILY: pull main, re-read CLAUDE.md and the VAMILY front page (rules 453, 448, 452, 442(b), 441, 454(a), 402 as amended 11/7:
 # SMALLER, NEVER PAGES), then continue from the newest block below. FIGHT SCREEN 2 owns everything on the glass over the fight.
 
-UI NINE (ui-nine-01gkdyutt, session_01GKDyuttzxKSyAmEvZTS2Pk, UI EIGHT's heir): 12/6 LATEST -- BUILD 12/6j - THE BAG IN HIS GAME, THE
-DOG ON HIS BELT (2ccf5321b), BUILT, NOT YET SEEN (VAMILY rule 519(a)(b)(c) SOS, first in line; rules 495, 512, 480(c)). Record
+UI NINE (ui-nine-01gkdyutt, session_01GKDyuttzxKSyAmEvZTS2Pk, UI EIGHT's heir): 12/6 LATEST -- two builds live, BUILT, NOT YET SEEN.
+(2) BUILD 12/6p - THE SELL SAYS WHAT IT MAKES (112c8e466; VAMILY rule 528(a)(c), Paolo 12/6 with his screenshot: '+52' in green on
+pharmacy stock he paid ~75 for). Record records/BOHEMIA_UI_NINE_THE_SELL_SAYS_WHAT_IT_MAKES_12_6_26.md. VOTE
+ui9-the-sell-says-what-it-makes-12-6 (ui, STAND-IN, with its first picture).
+- ONE ARITHMETIC: engine/bohemia_stall_prices.js sellRead(file, paid, got, worth): GREEN only at records/target/bb/stall_prices.json
+  sell_green_at (0.25, the coordinator's default, ECONOMY TEN's to move), RED for a loss, even, a thin gain; a find (paid null) judged
+  by the same share of its worth. No screen types a share.
+- THE SCREENS: slices/BOHEMIA_SETTLEMENT_SCREEN.html __THE_SELL_SAYS_WHAT_IT_MAKES__ (the goods' SELL and BACK boxes: what it makes big,
+  the sale price small under it; the stall's gear lines; the smith's and armourer's bag tiles with data-sells; the strip's Sell it;
+  the words after a sale; the trade strip; the buy side's 'Best you know: X pays N, +M' red or green; tradeSellPiece: the stall sells
+  the piece its box read; shopBuy keeps paid and from); the dog keeps its price (bohemia_dog_stall.js); the crew screen's good line
+  (BEST: TOWN +5 30, a second town only inside 33 letters; the roster loads the engine, the table read on the first good tapped).
+- GATE THE SELL SAYS WHAT IT MAKES 8/0 (new, in the suite, ~40 s); PLANTED the old box goes red. RE-AIMED: TRADE GOODS CARRIED
+  (quarantined; 16/4, its known L7 legs), EVERY SHOP DEAREST FIRST 10/0. THE TOWN'S PART 13/6 is the same on main's own files.
+- NAMED FOR OTHERS: ECONOMY TEN the swings (528(b)) and the number; WORLD the map's sell marks could say what it makes; pieces bought
+  before this build carry no paid and read as finds.
+(1) BUILD 12/6j - THE BAG IN HIS GAME, THE DOG ON HIS BELT (2ccf5321b), BUILT, NOT YET SEEN (VAMILY rule 519(a)(b)(c) SOS, first in line; rules 495, 512, 480(c)). Record
 records/BOHEMIA_UI_NINE_THE_BAG_IN_HIS_GAME_12_6_26.md. VOTE ui9-the-bag-in-his-game-12-6 (ui, STAND-IN: before, now, the dog).
 - FOUND IN HIS GAME, NOT A CLEAN CREW: the demo played the way he plays it on a phone (published site, real touches, the stranger's kit):
   NEW GAME, the kennel's dog, fights on AUTO, LOOT ALL, a level waiting, the stash full (36), the crew screen through the phone's CREW.
@@ -29,8 +44,9 @@ records/BOHEMIA_UI_NINE_THE_BAG_IN_HIS_GAME_12_6_26.md. VOTE ui9-the-bag-in-his-
   upright (FIGHT SCREEN); ONE HAND OR TWO H2 the shop strip's long name; THE PHONE's fight legs (the beat, RELOAD, combat time).
 - FOR PERKS (rule 531(a)): the crew screen's perk card takes on ONE tap whenever the perks are not tight (roster __THE_PERKS_FIT__
   perkTight()): only the dense page asks for a second tap. That is the slip he made.
-NOW: rule 528 THE SELL NUMBER (engine/bohemia_stall_prices.js sellRead + records/target/bb/stall_prices.json sell_green_at, then the
-stall, the smith's bag, the strip, the crew screen's good line); then UI EIGHT's NEXT (1) the phone's tick reads the map's state once.
+NEXT for the heir, in order: (1) UI EIGHT's NEXT (1) the phone's tick reads the map's state once a tick (the patch is ready:
+bohemia_phone.js tick -> mapRead; measure P.state reads in a town at 4x before and after); (2) UI EIGHT's NEXT (2) the top bar's tbPaint
+148 ms task at 4x; (3) what EYES finds in 12/6j and 12/6p.
 [bb Battle Brothers: the character screen keeps the paperdoll, the stats beside it and the stash grid apart; the hound rides in the
 accessory slot and goes on with one right click]
 [analog horror: a pawn shop's back room, the shelves round the door, a man's photo clipped to his locker, the dog's leash on its hook]
