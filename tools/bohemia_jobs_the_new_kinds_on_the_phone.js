@@ -19,6 +19,11 @@ const SHAPES = arg('--shapes', 'phone_portrait,phone_landscape').split(','), OUT
 const ONLY = arg('--kinds', '');
 const CODE = arg('--code', 'K7QM9X');   /* one valley for every surface and shape (a new game rolls its own; the day's floor differs by valley) */
 const PLANT = arg('--plant', '');   /* --plant noasks: asks() taken away in this page only, for the gate's planted fail */
+/* JOBS 8 12/6 (JOBS 7's NEXT (1), ask row 676): the company's name for the walk. Since JOBS 4 (rule 506(a), records/target/bb/job_clout.json
+   kinds) Battle Brothers' Break Siege and Root Out Undead post nothing under 1,500 renown (break_siege_action.nut, root_out_undead_action.nut),
+   so a new crew of 0 never met root-out or siege on any board and the walk went red for that alone. A crew is walked with this name, put in
+   the one renown record once the door is through (the walk's one plant, said): 1,500, PEOPLE ASK FOR YOU. */
+const NAME = +arg('--name', '1500');
 fs.mkdirSync(OUTD, { recursive: true });
 /* each kind's three jobs, easiest first: the one his crew meets is the first its own town's board deals today */
 const NEW = [
@@ -66,6 +71,7 @@ async function walk(shape) {
     await fr.waitForFunction(() => window.BohemiaJobKinds && BohemiaJobKinds.ready() && BohemiaJobKinds.asks && window.BohemiaBoardShelf && BohemiaBoardShelf.ready() && window.BohemiaJobDanger && window.LOOP && LOOP.start && PARTY_MATH.loaded && window.BohemiaRenown, null, { timeout: 180000 });
     await page.waitForTimeout(2500);
     if (PLANT === 'noasks') await fr.evaluate(() => { BohemiaJobKinds.asks = null; });
+    await fr.evaluate((n) => { try { localStorage.setItem(BohemiaRenown.KEY, JSON.stringify({ score: n, keys: [], log: [] })); } catch (e) {} }, NAME);   /* JOBS 8: the company's name, see NAME */
     for (const K of SET) {
       const row = { kind: K.kind, word: K.word, id: null, town: null, dealt: null, asks: null, fights: [], talks: [], paid: null, clout: null, steps: [] };
       try {

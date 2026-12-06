@@ -31,6 +31,11 @@
      P4  THE GATE BITES (planted, the demo upright): asks() taken away in the page, the card no longer says what it asks
      P5  nothing threw
    node gates/the_new_kinds_gate.js       JOBS_PLANT=1 also plants N1 to N4 on copies (each must fail)   JOBS_FILES=1 the files only
+   node gates/the_new_kinds_gate.js demo-up | demo-side | alpha-up | alpha-side   the files, then that one surface held that one way
+        (P1 or P2 for it, P3 on its jobs, P5; P4 rides with demo-up). JOBS 8 12/6 (JOBS 7's NEXT (1), ask row 676, quarantined 11/21:
+        'timed out after 600s'): the whole phone half is four walks of five jobs each played to the pay, about 30 minutes, so the
+        suite runs it as four entries that each fit the cap; with no word it is all of it, as before. The walk's company has the
+        name root out and break the ring ask for (1,500, rule 506(a): tools/bohemia_jobs_the_new_kinds_on_the_phone.js --name).
    ========================================================================== */
 'use strict';
 const fs = require('fs'), path = require('path'), cp = require('child_process'), os = require('os');
@@ -40,6 +45,7 @@ const ok = (n, c, w) => { if (c) pass++; else fail++; console.log((c ? '  ok   '
 const done = () => { console.log('\nTHE NEW KINDS: ' + pass + ' passed, ' + fail + ' failed'); process.exit(fail ? 1 : 0); };
 const J = f => JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8')), T = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
 const KINDS = ['root-out', 'siege', 'obtain', 'restore', 'find-person'];
+const ONE = ['demo-up', 'demo-side', 'alpha-up', 'alpha-side'].indexOf(process.argv[2]) >= 0 ? process.argv[2] : null;   /* JOBS 8: one surface, one way */
 const TOWNS = ['Anarchists', 'Blues', 'Caravans', 'Cartel', 'Church', 'Colorful', 'Custom', 'Homeless', 'Mob', 'Network', 'Reds', 'Remnants', 'Trades', 'Volunteers'];
 
 function files(K, PM, REN, TABLE, KS, SH, SS, ENG, tag) {
@@ -132,25 +138,32 @@ function walk(args, tag) {
   return JSON.parse(fs.readFileSync(path.join(out, 'new_kinds_' + tag + '.json'), 'utf8'));
 }
 const nums = s => (String(s || '').match(/(?:a fight with|come to a fight with|: )(\d+) /g) || []).map(x => +x.match(/(\d+) $/)[1]);
-function judge(W, label) {
+function judge(W, label, want) {
   const rows = [].concat(...W.walks.map(w => (w.rows || []).map(r => Object.assign({ shape: w.shape }, r)))), errs = [].concat(...W.walks.map(w => w.errs || []));
   const bad = rows.filter(r => r.err || !r.done || !(r.asksLines && r.asksLines.length >= 1 && r.asksLines.every(l => l.length > 3)) || /FOLLOWERS|CLOUT/.test(r.asks || '')   /* JOBS 2 11/26 (rule 482, 466(c)): the card says each stop on its own line and no number of followers */ || !(r.clout >= 100) ||
     r.fights.some(f => !f.head || /^THE RAIDERS ARE DOWN$/.test(f.head)) || (r.kind !== 'find-person' && !r.fights.length));
-  ok(label, rows.length === 10 && !bad.length, rows.map(r => (r.shape === 'phone_portrait' ? 'up ' : 'side ') + r.kind + ' ' + r.id + ': ' + (r.err ? 'ERR ' + r.err : (r.done ? 'paid ' + r.paid.paid : 'NOT PAID') + ' +' + r.clout + ' CLOUT, ' + r.fights.length + ' fights')).join(' | '));
+  ok(label, rows.length === (want || 10) && !bad.length, rows.map(r => (r.shape === 'phone_portrait' ? 'up ' : 'side ') + r.kind + ' ' + r.id + ': ' + (r.err ? 'ERR ' + r.err : (r.done ? 'paid ' + r.paid.paid : 'NOT PAID') + ' +' + r.clout + ' CLOUT, ' + r.fights.length + ' fights')).join(' | '));
   return { rows, errs };
 }
 try {
-  const A = judge(walk([], 'gate_demo'), 'P1 the demo, upright and sideways: each kind found on its own town\'s board, read, taken by Take it, every fight named, paid, CLOUT moved');
-  const B = judge(walk(['--alpha'], 'gate_alpha'), 'P2 the alpha, upright and sideways: the same');
+  let A, B;
+  if (ONE) {   /* JOBS 8: one surface held one way (the suite's four entries) */
+    const alpha = /^alpha/.test(ONE), shape = /-up$/.test(ONE) ? 'phone_portrait' : 'phone_landscape';
+    A = judge(walk((alpha ? ['--alpha'] : []).concat(['--shapes', shape]), 'gate_' + ONE.replace('-', '_')), (alpha ? 'P2 the alpha, ' : 'P1 the demo, ') + (shape === 'phone_portrait' ? 'upright' : 'sideways') + ': each kind found on its own town\'s board, read, taken by Take it, every fight named, paid, CLOUT moved', 5);
+    B = { rows: [], errs: [] };
+  } else {
+    A = judge(walk([], 'gate_demo'), 'P1 the demo, upright and sideways: each kind found on its own town\'s board, read, taken by Take it, every fight named, paid, CLOUT moved');
+    B = judge(walk(['--alpha'], 'gate_alpha'), 'P2 the alpha, upright and sideways: the same');
+  }
   const all = A.rows.concat(B.rows).filter(r => !r.err && r.done);
   const lies = all.filter(r => { const said = (String(r.asks).match(/(\d+) fights?\b/) || [0, 0])[1] | 0, met = r.fights.length, maybes = ((String(r.asks).match(/, (\d+) maybe\./) || [0, 0])[1] | 0) + ((String(r.asks).match(/, (\d+) if it comes to that/) || [0, 0])[1] | 0);
     const ns = nums(r.asks), shown = r.fights.map(f => f.n);
     return !(met >= said && met <= said + maybes) || !shown.every((n, i) => ns[i] == null || ns.indexOf(n) >= 0); });
-  ok('P3 the card tells the truth: the fights it says are the fights met, each count on the card a count on the page', all.length >= 10 && !lies.length,
+  ok('P3 the card tells the truth: the fights it says are the fights met, each count on the card a count on the page', all.length >= (ONE ? 5 : 10) && !lies.length,
     all.length + ' jobs; ' + (lies.length ? 'LIES: ' + lies.map(r => r.id + ' said "' + r.asks + '" met ' + r.fights.map(f => f.n).join('/')).join(' || ') : 'none'));
-  const P = walk(['--shapes', 'phone_portrait', '--kinds', 'root-out', '--plant', 'noasks'], 'gate_plant');
-  const pr = (P.walks[0].rows || [])[0] || {};
-  ok('P4 the gate bites: asks() taken away in the page, the card no longer says what it asks', !!pr.err && /says nothing|not .*'s/.test(pr.err), pr.err || 'no error');
+  if (!ONE || ONE === 'demo-up') { const P = walk(['--shapes', 'phone_portrait', '--kinds', 'root-out', '--plant', 'noasks'], 'gate_plant');
+    const pr = (P.walks[0].rows || [])[0] || {};
+    ok('P4 the gate bites: asks() taken away in the page, the card no longer says what it asks', !!pr.err && /says nothing|not .*'s/.test(pr.err), pr.err || 'no error'); }
   ok('P5 nothing threw', !A.errs.length && !B.errs.length, A.errs.concat(B.errs).slice(0, 3).join(' | '));
 } catch (e) { ok('the phone legs ran', false, String(e && e.message || e).slice(0, 300)); }
 done();

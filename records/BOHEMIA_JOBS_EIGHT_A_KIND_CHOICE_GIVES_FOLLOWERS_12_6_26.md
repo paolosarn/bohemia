@@ -105,3 +105,34 @@ half of a job); a road mood never reaches the job's settle (no -25 for carrying 
   never meant to: nameless deeds). A side quest ending as a pinned deed with its title is HOME BASE's to want.
 </content>
 </invoke>
+
+## 6. SHIPPED (BUILD 12/6zzb - A KIND CHOICE GIVES FOLLOWERS, 93708f349; the stamp letter moved twice as two lanes landed first)
+
+- As designed in s3, every piece in its owning module (rule 495(b)): the table renown.json heard (TUNING's), the pay
+  engine/bohemia_renown.js heard/heardGain/heardPaid, the town's bar slices/bohemia_job_kinds.js hear (settle() is hear()
+  plus the job's own), the words slices/bohemia_road_events.js heardOf/heardTag (exported; place visits and a job's talk
+  read them), the press keyed 'road:<id>:<choice>:<town>:<act>:d<day>'.
+- On the demo (tools/bohemia_jobs8_kind_choice_card.js): LUPE ORTIZ's 'Tell her to keep it.' read 'THEY WILL HEAR' on
+  main's module and '+12 FOLLOWERS · CHURCH LIKES YOU' now; pressed, FOLLOWERS 0 to 12 on the bar and the answer line
+  '+12 FOLLOWERS · CHURCH LIKES YOU'. The chip breaks between its parts on two lines, never inside 'CHURCH LIKES YOU'.
+- THE GATE: A KIND CHOICE GIVES FOLLOWERS 11/0 (213 road choices pressed on their cards, 49 chips name followers and
+  each paid exactly that; 35 place choices, 5 such chips; 62 moods heard through the relations door, 0 through a job's
+  settle; planted 3/3). With it: THE ROAD KNOWS HIS PLACE re-aimed (its hook watched settleJob for the road's moods; it
+  watches hear() now), demo upright 10/0; TWELVE MORE ON THE ROAD node 6/0; THE PLACES GET THEIR USE node 6/0; THE WHY
+  LINE 20/0; A PLAIN WAY TO DROP A JOB 6/0; MORE FOLLOWERS 9/0 (both surfaces); THE NAME AT BATTLE BROTHERS PACE node 12/0;
+  THE QUEST LINES node 9/0; DEMO BUILD, DEMO CURRENT, PAGES PUBLISH, VOTE TAB 66/0 green on the rebased tree.
+- RED, NOT THIS BUILD: THE VOTE TAB IS NEVER CHOPPY N1/N3 (53.9 and 49.6 fps on the tap on MORE) is red on clean main
+  (b9e43c146 checked out alone, the same two legs): WORDS THREE's gate, PLUMBER's frame walk.
+- Rule 512: the build adds about 4 KB of script and one 137 KB picture under records/target (the VOTE card); nothing on
+  the first download before NEW GAME grows but the script.
+
+## 7. JOBS SEVEN'S NEXT (1): THE NEW KINDS' PHONE HALF (ask row 676, quarantined 11/21)
+
+- MEASURED: the quarantine's reason was the clock ('timed out after 600s'), and under it the walk could never pass: since
+  JOBS 4 (rule 506(a)) root out and break the ring post nothing under 1,500 renown (Battle Brothers' break_siege_action.nut
+  and root_out_undead_action.nut), and the walk's new crew had 0, so two of its five kinds were never on any board.
+- BUILT: tools/bohemia_jobs_the_new_kinds_on_the_phone.js --name (1,500 by default, PEOPLE ASK FOR YOU), the walk's one
+  plant, said in the tool; gates/the_new_kinds_gate.js takes one surface held one way (demo-up, demo-side, alpha-up,
+  alpha-side; P4 with demo-up), and the suite runs it as four entries, each a walk of five jobs played to the pay.
+- On the demo upright, the five kinds now each play to the pay: root out (Remnants) +100, break the ring +100, get it +60,
+  restore +70, find a person +30.
