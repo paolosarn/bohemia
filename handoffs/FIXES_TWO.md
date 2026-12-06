@@ -8,6 +8,32 @@
 # FIXES EIGHT (the chat answers to 'fixes 8', 12/4; the coordinator's VAMILY on FIXES 7's NEXT) carries this file on: same job, blocks named FIXES EIGHT.
 # FIXES NINE (the chat answers to 'fixes 9', 12/5; the coordinator's VAMILY on FIXES EIGHT's NEXT, rule 514(b)) carries this file on: same job, blocks named FIXES NINE.
 # FIXES TEN (the chat answers to 'fixes 10', 12/6; the coordinator's VAMILY: rule 533 first, FIXES NINE's NEXT, rule 529(a)) carries this file on: same job, blocks named FIXES TEN.
+# FIXES ELEVEN (the chat answers to 'fixes 11', 12/6; the coordinator's VAMILY: rule 540 first, then FIXES TEN's NEXT) carries this file on: same job, blocks named FIXES ELEVEN.
+FIXES ELEVEN (session_01GKDyuvpRussLiu9BSHMmQV): 12/6 (a) LATEST -- BUILD 12/6zzzc - ONE DOG, ONE ITEM (c9e8f8fe1; deploy 2a596f86a
+SUCCESS contains it), BUILT, NOT YET SEEN. VOTE fixes11-one-dog-is-one-item-12-6 (8b6ea9286). Record (rule 556, before the build, 2ce0f09f4):
+records/BOHEMIA_FIXES_ELEVEN_ONE_DOG_IS_ONE_ITEM_12_6_26.md. Rules 540, 556, 495, 499(h), 512.
+(1) RULE 540, WHERE ONE DOG BECAME THREE: measured on the demo and the alpha, a fresh company of three, the saved files (hand-over, climb,
+  stash), the crew screen, the camp fire and the fight NEVER held more than one dog (the watch's and the kennel's buy, a move, two AUTO
+  fights with loot, a save and a load). The screen did: the crew screen named the accessory slot 'BELT (DOG)' on EVERY man's card (UI NINE
+  12/6j), so one dog read as DOG on all three. NOW the slot says ACCESSORY (his word, Battle Brothers' paper doll) and only the man who
+  carries it shows the dog; the words that called it a belt say ACCESSORY (the buy, the strip, the kennel man, the town's wear line,
+  on WORDS FIVE's and ECONOMY ELEVEN's new text). The data key 'belt' unchanged.
+  GATE ONE DOG IS ONE ITEM (new, in the suite, about 4 min): the alpha upright, the kennel's double tap: C1 one man, ACCESSORY on every
+  card, DOG on his alone; C2 moved by taps, the first none; C3 the camp fire one; C4 the game's save, the link again (CONTINUE), the same;
+  C5 the fight, one LET GO. 6/0 alone twice and on main; --plant (BELT (DOG) served) C1 red. Re-aimed to 540, never loosened: THE DOG FOR
+  SALE 12/0, THE BAG IN HIS GAME D1-D3, THE DOG BREAKS LOOSE 8/0. VOTE TAB 66/0, THE WEIGHT 9/0, PAGES PUBLISH 31/0.
+(2) MAIN'S REDS, measured to their owners (record s6): ask row 990 THE BAG IN HIS GAME F1/L1: the board's last job is now 'Collect what
+  Don Beto owes'; walked there in 10 s, nothing happens for 200 s (JOBS: the collect job's arrival, or the gate takes 'Clear the ...').
+  Ask row 991: the camp's walk-in never starts after the kennel and the crew screen (lead() null; CAMP). Unchanged: PATCH LAYERS R1/R2,
+  GATE REGISTRY's 50 orphans, REPO BUDGET's 26-day-old reading.
+NEXT, IN THIS ORDER: (a) if he says a dog still shows on a man who does not have it, read his save's bohemia.company.v1 and climb first:
+  the files have never copied it in any path measured; (b) rows 990 and 991 when JOBS and CAMP say fixed: THE BAG IN HIS GAME and ONE DOG
+  IS ONE ITEM alone (C3 then pitches without the tap); (c) FIXES TEN's NEXT (b) to (e): THE STRAT LOOKOUT T10 when row 953 lands, the
+  13 rows of FIXES NINE and 951 to 954, the 44 OVER THE WINDOW, a fresh walk on PLUMBER's next suite line. Never send_later or anything
+  that waits on a tap.
+[bb Battle Brothers' paper doll calls it ACCESSORY; the hound in it is the item, an empty slot is just empty]
+[analog horror: three men, three tags that all read DOG, and one leash]
+
 FIXES TEN (session_01GKDyutaQznJ5tTa2pGv4CZ): 12/6 (a) LATEST -- BUILD 12/6zt - A TAP OPENS WHAT HE TAPPED (9d3cfe375, pages SUCCESS),
 BUILT, NOT YET SEEN. VOTE fixes10-a-tap-opens-what-he-tapped-12-6 (0c10f128a). Record records/BOHEMIA_FIXES_TEN_A_TAP_OPENS_WHAT_HE_TAPPED_12_6_26.md.
 Rules 533 (a)(b)(c)(e), 534(a) (this lane owns the taps), 495, 480(c), 512, 529(a), 461(c).
