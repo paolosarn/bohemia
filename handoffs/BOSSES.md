@@ -1,5 +1,32 @@
 # BOSSES (written only by the BOSSES lane)
 
+## BOSSES FOUR, 12/6/26: THE BOSSES ARE IN THE WEB (BUILD 12/6zh, 0dbc9364c): RULE 527(d), THE KITCHEN, AND A THUMB APART (533(c))
+Record: records/BOHEMIA_BOSSES_FOUR_THE_BOSSES_IN_THE_WEB_12_6_26.md (every tie and why). Gate THE BOSSES IN THE WEB 23/0 (new, registered,
+about 4 min; `static` runs T1-T5 in seconds; --shoot writes records/target/bosses_four/fed.png and mob.png). VOTE bosses4-the-bosses-in-the-web-12-6.
+- THE TIES: records/target/bb/leaders.json bosses.ties, one line a boss: gives, answers_to, feeds, arms, owed_by, standing, acts_while,
+  supplies, falls {situation, owed, patron, patron_standing, acts, swing, supplied, feud_over_leftovers, days}, words; defaults in
+  bosses.falls_default. THE FILE HAS A BUDGET: THE LEADERS TALK S9 holds it under 42,000 B (41,290 now): a new tie is about 230 B on one
+  line; reuse a card (boss_dry, boss_supply_gone, boss_no_doctor...) before writing one. A NEW BOSS WITHOUT A TIE TURNS T1 AND S7 RED.
+- THE ENGINE (engine/bohemia_leaders.js, FACTIONS TWO's file, the boss hooks only): bond() while he stands, actMult() for acts_while and
+  falls.acts, applyExtra() for the fall, swings(W, town, day) for ECONOMY TEN, bossSays() (a fall he was in for 6 days, his own man first,
+  else a standing boss). at() hands bossSays, armedBy, bosses (his patron's list), swings; the live module's visit() passes them.
+- THE MAP: slices/bohemia_bosses.js (34) webSync() on every fall and every 900 ms tick hands the map's fallen bosses to
+  BohemiaLeadersLive.bossFell(boss, day) (FACTIONS TWO's live module; it now takes the day and posts a fall of the last day at once).
+- THE BOARD (the town screen, one line): his news, then the town's own card, then the boss (bsay). A FORTRESS'S BOARD (the Mob, the
+  Remnants) stays shut to a nobody (JOBS 4, rule 506(b)); its stall carries the card's line.
+- A THUMB APART: slices/bohemia_his_map.js crowded() in bossPlace (WORLD TWO's file, the placer only): towns, BOH_REAL_PLACES and the
+  other bosses' places at boss_map.json apart (5). WORLD TWENTY-SEVEN shipped the tap half (533(a), BUILD 12/6zg).
+- NOT MINE, RED: THE FEED IS ALIVE C5b ('@thecrew: -100 FOLLOWERS...' posts from no handle in the feed's file: JOBS' followers post);
+  HIS MAP F1 (the fog's paint; not re-run on clean main); GATE REGISTRY (50 orphans, the same on clean main).
+- MEETING POINTS: QUEST LINES ONE's Wendell is untouched (THE POT buys no bodies); THE VAT's fall is where his price could rise (their
+  numbers). ECONOMY TEN: read BohemiaLeaders.swings(W, town, day) (or visit(town).swings) for rule 528(b)'s 'why the price moved'.
+  FACTIONS TWO's NEXT 4: the player's own standing could move with a fall (killing the Mob's cook costs him with the Mob).
+- NEXT: (1) THE COLD (23), BOSSES THREE's NEXT 1, with his tie written the same build (the cold keeps meat and medicine: THE VAT's and
+  THE WARD's customers); (2) BOSSES THREE's NEXT 2 and 3 (THE BARBER and THE SMITH on the one camera; THE VAT's tank and THE SEED STORE pieces).
+
+[bb Battle Brothers' situations stack and move every price; a boss's death is now a situation in every town that bought from him]
+[analog horror: the stew still sells; three people on this street stopped coming home this week]
+
 ## BOSSES THREE, 12/5/26: THE VAT, THE 22ND: POWER IN, MEAT OUT (BUILD 12/5u, 5a9501813); BOSSES TWO's NEXT 3: HIS HAND'S PERSON ON HIS PLACE'S ONE CAMERA
 Record: records/BOHEMIA_BOSSES_THE_VAT_12_5_26.md. Gates: THE VAT 18/0 (new, registered, about 8 min); THE SEED 19/0 and THE SOIL 14/0
 (each a new K1). VOTE bosses-the-vat-12-5.

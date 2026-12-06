@@ -25,6 +25,13 @@ BohemiaLeadersLive.bossFell(id). VOTE factions2-the-leaders-talk-12-6. records/B
 [bb Battle Brothers' houses have generated leaders who feud and war and its towns carry situations; its leaders never meet on screen: ours do, two at a time]
 [analog horror: the feast is the famine's other side; the bride is a hostage; the work gang never comes home]
 
+BOSSES FOUR (bosses-four-01gkdyuv): 12/6 LATEST -- BUILD 12/6zh THE BOSSES ARE IN THE WEB (0dbc9364c), BUILT, NOT YET SEEN (rule 527(d),
+the kitchen, 533(c)). Its block is handoffs/BOSSES.md. Every boss (22) is a tie in leaders.json bosses.ties: what he sells, his patron, the
+towns he feeds or arms, the towns that owe him; his fall leaves Battle Brothers' cards on them, frees his debtors, angers his patron, starts a
+war over the leftovers, swings goods for ECONOMY TEN (BohemiaLeaders.swings). THE POT is the leaders' kitchen, THE VAT supplies it. Boss
+places stand boss_map.json apart (5 blocks, a thumb) from every town, real place and boss. Gate THE BOSSES IN THE WEB 23/0. VOTE
+bosses4-the-bosses-in-the-web-12-6. records/BOHEMIA_BOSSES_FOUR_THE_BOSSES_IN_THE_WEB_12_6_26.md. A NEW BOSS NEEDS A TIE (T1 fails without).
+
 BOSSES THREE (bosses-three-01gkdyusp): 12/5 LATEST -- BUILD 12/5u THE VAT: POWER IN, MEAT OUT (5a9501813), BUILT, NOT YET SEEN (the ladder's 22nd,
 rules 497, 510). Its block is handoffs/BOSSES.md. Found by a tin after THE SEED; his feed tanks +3 FOOD a stop after he falls; CULTURE: 3 batteries
 in, 12 FOOD out at your place, NO POWER when broke; THE VAT at your place (4 OF 15 open). The camera walk for a boss's person or thing moved to
