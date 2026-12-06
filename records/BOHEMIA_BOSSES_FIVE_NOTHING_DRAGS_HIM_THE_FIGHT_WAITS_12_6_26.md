@@ -86,5 +86,19 @@ to. I keep pulling up to the kitchen, to the pot, and it's not letting me start 
   again; ENGAGE: his fight with him in it; every boss's door message through RUN's own hold after a retreat: none held;
   planted fails (a party that moved, a door sent without the word) turn their checks red.
 
+## 6. THE CLIMB AND THE SURVEYOR, READ AGAINST 560 (BOSSES FOUR's NEXT as the coordinator named it)
+
+- THE SURVEYOR: his hole only puts his side back under the static (the fog); his door is still a skull on the map and the
+  map's walk still reaches it. His door's message goes through the same fix (E1 lists him). Nothing else to change.
+- THE CLIMB: measured by reading slices/bohemia_bosses.js (13): his RIGGERS come off the hoist and hunt the crew in sight.
+  After a RETREAT (riggersEnded does nothing unless they lost) or a FALL BACK (they only stand off a step), the same crew
+  re-arms three blocks out and walks back onto him; RUN's get-away hold (rule 413, rightly, they hunt him) refuses their
+  fight every time, so they tail him forever and never fight again: the 'crawling up my ass' of rule 413 (Paolo 11/6), and
+  THE CLIMB's hunt is dead for the rest of the game, a boss locked by a retreat.
+- BATTLE BROTHERS: a party you retreat from goes about its business; its camp keeps sending new parties out on its clock.
+  OURS: the crew he got away from goes back up the hoist with its wounded (the 'down' a beaten crew already has) and never
+  comes at him; the next day ('back_days', the row's own number) A NEW CREW comes down and hunts as before, under its own
+  name in the fight's word ('riggers:THE CLIMB:<crew>'), so RUN's hold keeps only the crew he escaped.
+
 [bb Battle Brothers never moves your company for you and never shuts a place you ran from: the camp is there tomorrow with the men who lived]
 [analog horror: the flyer is still stapled to the pole the next day, and the day after that, and the smoke never stops]
