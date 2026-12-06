@@ -123,3 +123,32 @@ Over many seeded AUTO fights of the probe's company (YOU with the claymore and t
 [bb] Battle Brothers' greatsword is a crowd weapon its own AI uses by accident; the player lines it up. Ours lines it up for him, and
 leaves a ring for it only on the free swings' own odds (1 - their chances, Battle Brothers' engage weight). [analog horror] the
 claymore's arc is the one moment the tape holds still: two men fold in one frame, and the word over him is typed, not shouted.
+
+## 5. Built and measured after (BUILD 12/6zzzs, on top of rule 530's BUILD 12/6zzzr)
+
+COMBAT TWELVE died with rule 530 unsaved; COMBAT THIRTEEN built 530 first (records/BOHEMIA_COMBAT_THIRTEEN_EACH_MAN_TO_HIS_JOB_12_6_26.md),
+then this, in slices/BOHEMIA_FIGHT.html, block __THE_BIG_SWING__:
+- blowsHere: a sweep's option carries the ids its shape catches (caught).
+- gangPick (rule 516's order, 551(a)(b)): after a kill on offer, a sweep catching the named man and others; then a sweep catching
+  ours.auto_big_swing.min_caught (2) or more beats a SINGLE BLOW on the named man (never the coin's own better turn that is not a blow:
+  rule 394's swap and shield on a man four clubs surround); a sweep is 'on' a man when its shape catches him.
+- planTurn, THE LINEUP (551(g)): a man in a ring whose weapon sweeps may step out to a tile his walk reaches where a sweep catches two
+  or more and more than from where he stands, only when freeSwings (every man whose ring he leaves on the way, the fight's own hit
+  chance on the tile he leaves, swung in turn until one lands, as moveTo rolls them) gives a chance to walk clear of
+  walk_pass_floor (0.5) or more, scored by add() with that chance and the free swings' expected hurt, and taken by the team's order
+  only over his best from where he stands. Emits 'lineup'; the feed says 'You step out to line up the big swing. 95% they miss the
+  free hit.' (LINEUP_SAYS, draft).
+- the walk in (hunt, no blow this turn): of tiles as near, the one where a sweep next turn catches more of them, approach_steps_per_extra
+  (0.5) of a step a man past the first (lineupAt).
+AFTER, the gate's 120 fights (the bank is the tree with rule 530, before this build): his blows catching two or more 77 of 411 (18.7%)
+-> 90 of 414 (21.7%); the chances taken 75 of 133 (56%) -> 88 of 109 (81%); YOU 171.7 a fight against the others' 164.7 (won 65 -> 67).
+The planted board (one man holding him, two side by side a step away): good odds, he steps out (95% clear) and the Swing reaches both;
+bad odds (a strong man, his defence low), he stays and swings where he stands; 52 walks at a middling chance were held 21 times
+against the odds' 17.2 +- 6.6. On the real page at both sizes: records/target/combat13/COMBAT13_THE_BIG_SWING_PHONE_12_6.webp and
+_LAPTOP_12_6.webp (tools/bohemia_combat_thirteen_lineup_stills.js), before on the left, now on the right.
+THE HONEST CEILING: only about a quarter of his turns ever have two men where one swing can reach them (109 to 133 of ~410); the
+brain now takes 81% of those. 'Far more often' than that needs the fight to plan two turns ahead, which rule 516's gang-up (one man
+at a time) pulls against; the next step, if he still sees single blows, is a two-turn set-up (the record's open question, TUNING's
+walk_pass_floor and approach_steps_per_extra first).
+Rule 516 held (AUTO KILLS ONE AT A TIME 12/0: hurt and standing 1.59, our men down 209 against 211, won 68 clean 50; 'the big swing'
+named as the reason on 26 blows off the named man).

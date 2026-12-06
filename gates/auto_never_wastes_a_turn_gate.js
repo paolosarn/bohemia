@@ -76,7 +76,7 @@ const argv = process.argv, N = Number(argv[argv.indexOf('--n') + 1]) || 100;
         if (!nx || t.hit || nx.hit || (t.sx === t.ex && t.sy === t.ey) || nx.ex !== t.sx || nx.ey !== t.sy || nx.sx !== t.ex || nx.sy !== t.ey) return;
         if (t.rout || nx.rout) dances.rout++; else { dances.own++; dances.list.push(k + ':' + t.id + '@r' + t.r); } });
       Object.values(turns).forEach(t => { if (!t.could) return; g3.could++; if (t.hit) return;
-        if (t.why.rest || t.why.recover) g3.rest++; else if (t.why.swap || t.why.footwork || t.why.rotation || t.why.rally || t.why.climb || t.why.hold) g3.better++;   /* ask line 334: a roof for next turn's shot, or holding the score put above the blow */ else g3.skip++; });
+        if (t.why.rest || t.why.recover) g3.rest++; else if (t.why.swap || t.why.footwork || t.why.rotation || t.why.rally || t.why.climb || t.why.hold || t.why.wall || t.why.close) g3.better++;   /* RE-AIMED 12/6 (COMBAT THIRTEEN): the car door locked (rule 499(j), THE SHIELD HOLDS) and closing in (rule 394(a)) are the score's own actions too, newer than this leg's list */   /* ask line 334: a roof for next turn's shot, or holding the score put above the blow */ else g3.skip++; });
       F.S.log.forEach(e => { const u = F.byId(e.id); if (!u || u.side !== 'you') return;
         if (e.t === 'skill') abil.skill++; if (e.t === 'swap') abil.swap++; if (e.t === 'attack' && e.skill && /swing|split|reap|shatter|sweep|thresh|round/i.test(e.skill)) abil.sweep++; });
       void orig;

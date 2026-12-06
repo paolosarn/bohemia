@@ -6651,11 +6651,26 @@ const FIGHT = (function () {
     /* a blow on the named man needs only to beat standing idle where he is (holdV, rule 201(b)'s commit); any other blow, the rest */
     const hits = fit.filter(function (o) { return blow(o) && o.value >= (o.t.id === S.focus.id ? Math.min(floor, holdV) : floor); });
     if (!hits.length) return null;
-    const on = function (id) { return hits.filter(function (o) { return o.t.id === id || (o.kind === 'sweep' && o.gone && o.gone[id] > 0); })[0] || null; };
+    /* a sweep is on a man when its shape catches him (__THE_BIG_SWING__: before, only when it could drop him, gone[id] > 0) */
+    const on = function (id) { return hits.filter(function (o) { return o.t.id === id || (!!o.caught && o.caught.indexOf(id) >= 0) || (o.kind === 'sweep' && o.gone && o.gone[id] > 0); })[0] || null; };
     const took = function (o, why) { if (o) { u.gang = o; o.why = why; } return o; };
     const kill = hits.filter(function (o) { return o.pk >= B.kill_on_offer; })[0];
     if (kill) return took(kill, 'a kill on offer');
-    const f = on(S.focus.id); if (f) return took(f, null);
+    /* __THE_BIG_SWING__ (COMBAT THIRTEEN, rule 551(a)(b), Paolo 12/6: 'that's what the guy with the claymore should be optimizing for,
+       bro, trying to hit as many enemies at the same time as he can'; records/BOHEMIA_COMBAT_THIRTEEN_THE_BIG_SWING_AND_HIS_LEVELS_12_6_26.md
+       s3): for a man whose weapon sweeps, after a kill on offer, a swing that catches the named man and others is the best blow on the
+       board; then a swing that catches two or more (ours.auto_big_swing.min_caught) beats a single blow on the named man. A walk out of
+       a ring to line one up (the lineup, planTurn) counts only when it is worth more than his best from where he stands (551(g): the
+       free swings' odds are in its value). A man whose weapon does not sweep plays exactly as before */
+    const BS = R('ours.auto_big_swing'), many = function (o) { return !!o.caught && o.caught.length >= BS.min_caught; };
+    const f = on(S.focus.id);
+    if (f && many(f) && !f.lineup) return took(f, null);
+    const hereBest = hits.reduce(function (m, o) { return o.lineup ? m : Math.max(m, o.value); }, holdV);
+    const big = hits.filter(function (o) { return many(o) && (!o.lineup || o.value >= hereBest); })[0];
+    /* it beats a single BLOW on the named man (551(b)), never the coin's own better turn that is not a blow (a swap and its blow, the
+       shield on his arm: rule 394's four clubs on him) */
+    if (big && (!f || f.kind === 'strike' || f.kind === 'sweep')) return took(big, big.lineup ? 'lines up the big swing' : 'the big swing');
+    if (f) return took(f, null);
     const n = S.focus.next ? on(S.focus.next.id) : null; if (n) return took(n, 'the next named man');
     const left = function (t) { return (t.hp + t.armB) / Math.max(1, t.hpMax + (t.armBMax || t.armB)); };
     const hurt = hits.filter(function (o) { return o.t.hp < o.t.hpMax && o.t.morale !== 'Fleeing'; }).sort(function (a, b) { return left(a.t) - left(b.t) || b.value - a.value; })[0];
@@ -7079,7 +7094,9 @@ const FIGHT = (function () {
         const gone = {}; let val = 0, pk = 0;
         if (!shapeOf(s)) { const p = hitChance(u, t, s).chance / 100; val = p * threatOf(t); gone[t.id] = p; }   /* a whip's DISARM: his next turn without his weapon */
         else shapeFoes(u, t, s).forEach(function (o) { const ho = hurtOn(u, o, s), po = ownKill(u, o, ho.p); val += blowDeal(u, o, ho, B, dw); gone[o.id] = po; pk = Math.max(pk, po); });
-        out.push({ kind: 'sweep', t: t, name: s.name, deal: val, pk: pk, gone: gone, fat: skillFat(u, s), w: w });
+        /* __THE_BIG_SWING__ (rule 551): the men the shape catches, by id, whatever the chance each one drops */
+        const caught = shapeOf(s) ? shapeFoes(u, t, s).map(function (o) { return o.id; }) : null;
+        out.push({ kind: 'sweep', t: t, name: s.name, deal: val, pk: pk, gone: gone, fat: skillFat(u, s), w: w, caught: caught });
       });
     });
     return out;
@@ -7132,6 +7149,30 @@ const FIGHT = (function () {
       if (v > bv) { bv = v; best = { id: 'adrenaline' }; }
     }
     return best ? useSkill(u, best.id, best.to) : false;
+  }
+  /* __THE_BIG_SWING__ (rule 551(g)): THE FREE SWINGS ON A WALK, as moveTo rolls them: on every tile he leaves, every man of theirs whose
+     ring holds that tile swings in turn until one lands (that one holds him there, Battle Brothers' zone of control, bb_all/0424);
+     pass, the chance none lands; z, the hurt they are expected to do (each swing's expected hurt times the chance it is swung at all);
+     n, how many may swing. SLIPPERY's step out draws none (slips). The chances are the fight's own (hurtOn: his attack against the
+     defence of the man on the tile he leaves) */
+  /* the most men of theirs one sweep of his could catch from x,y, as they stand now, the AP and the reach left aside (his next turn) */
+  function lineupAt(u, x, y) {
+    const ox = u.x, oy = u.y, oa = u.ap; let m = 0; u.x = x; u.y = y; u.ap = u.apTurn;
+    try { sweepSkills(u.weapon).forEach(function (s) { if (!shapeOf(s)) return; foes(u).forEach(function (t) { if (onField(t) && t.morale !== 'Fleeing' && inRange(u, t) && sideSees(u.side, t)) m = Math.max(m, shapeFoes(u, t, s).length); }); }); }
+    finally { u.x = ox; u.y = oy; u.ap = oa; }
+    return m;
+  }
+  function freeSwings(u, x, y, fld) {
+    const p = pathTo(u, x, y, fld); if (!p || !p.length) return null;
+    if (slips(u)) return { pass: 1, z: 0, n: 0 };
+    const ox = u.x, oy = u.y; let pass = 1, z = 0, n = 0;
+    try {
+      for (let i = 0; i < p.length; i++) {
+        zocOn(u, u.x, u.y).forEach(function (f) { const b = hurtOn(f, u, strikeSkill(f.weapon)); z += pass * b.v; pass *= 1 - b.p; n++; });
+        u.x = p[i].x; u.y = p[i].y;
+      }
+    } finally { u.x = ox; u.y = oy; }
+    return { pass: pass, z: z, n: n };
   }
   /* the plan: true acted, false his turn is over, null nothing to hit this turn (the brain below closes as before) */
   function bestTurn(u) {
@@ -7200,6 +7241,31 @@ const FIGHT = (function () {
           /* __THE_SHIELD_HOLDS__: a walk to a blow from a tile in more than one of the other side's rings keeps walk_keep_per_extra_ring
              of what it deals a ring past the first (Battle Brothers' engage multiplier) */
           const rp = ringsPast(u, x, y); if (rp && o.deal > 0) { o.ringCut = o.deal * (1 - Math.pow(R('ours.the_shield_holds').walk_keep_per_extra_ring, rp)); o.value -= pass * o.ringCut; }
+        });
+      });
+    }
+    /* __THE_BIG_SWING__ (COMBAT THIRTEEN, rule 551(g), Paolo 12/6: 'sometimes he might have to go get a free swing on him, but if he
+       has a high enough defense... then they will risk it for that biscuit. But only if you feel like there's a high percentage or
+       decent one for them to not get hit'). THE LINEUP: a man in a ring whose weapon sweeps may step out of it to a tile his walk
+       reaches where a sweep catches min_caught or more AND more than any sweep from where he stands, only when the chance that no
+       free swing on the way stops him (freeSwings: every man whose ring he leaves, the fight's own hit chance on him there) is at
+       least walk_pass_floor; scored by add() with that chance and the free swings' expected hurt (Battle Brothers' own engage weight,
+       1 - the free swings' chances, ai_engage_melee), and taken by the team's order only over his best from where he stands */
+    if (u.side === 'you' && ring.length && !u.netted && u.btMoves < B.moves_a_turn && !climbedNow(u) && sweepSkills(u.weapon).some(shapeOf)) {
+      const BS = R('ours.auto_big_swing');
+      let hereMost = 0;
+      sweepSkills(u.weapon).forEach(function (s) { if (shapeOf(s)) foes(u).forEach(function (t) { if (canSweep(u, t, s.name) && sideSees(u.side, t)) hereMost = Math.max(hereMost, shapeFoes(u, t, s).length); }); });
+      const fld = reach(u);
+      Object.keys(fld.best).forEach(function (k) {
+        k = Number(k); const x = k % S.w, y = Math.floor(k / S.w);
+        if ((x === u.x && y === u.y) || (fld.up && fld.up[k])) return;   /* a roof gives no blow this turn (rule 328) */
+        let odds = null;
+        standIn(u, x, y, u.ap - fld.best[k], function () { return blowsHere(u, B, dw); }).forEach(function (o) {
+          if (!o.caught || o.caught.length < BS.min_caught || o.caught.length <= hereMost) return;
+          if (!odds) odds = freeSwings(u, x, y, fld) || { pass: 0, z: 0, n: 0 };
+          if (odds.pass < BS.walk_pass_floor) return;
+          o.walk = true; o.lineup = { pass: odds.pass, n: odds.n };
+          add(o, { x: x, y: y }, odds.pass, odds.z, function () { u.btMoves++; emit({ t: 'lineup', id: u.id, x: x, y: y, pass: Math.round(odds.pass * 100), swings: odds.n, caught: o.caught.length }); return moveTo(u, x, y); });
         });
       });
     }
@@ -7675,6 +7741,10 @@ const FIGHT = (function () {
         const stays = u.side === 'you' && x === u.x && y === u.y;
         const gsX = stays ? 0 : groundSteps(x, y), aside = gsX < groundSteps(u.x, u.y) && hunt(x, y) >= hunt(u.x, u.y) && hunt(x, y) <= hunt(u.x, u.y) + 1;
         sc = holds && !aside ? -Infinity : -(hunt(x, y) + gsX) * R('hit_chance.cap').max + left;
+        /* __THE_BIG_SWING__ (rule 551(a)): a man whose weapon sweeps, walking in with no blow this turn, takes of two tiles as near the
+           one where a sweep next turn catches the most of them where they stand (the men already locked with his own men do not move
+           off), approach_steps_per_extra of a step for every man past the first; never past a tile nearer by a whole step */
+        if (u.side === 'you' && !ranged && sc > -Infinity && sweepSkills(w).some(shapeOf)) sc += Math.max(0, lineupAt(u, x, y) - 1) * R('ours.auto_big_swing').approach_steps_per_extra * R('hit_chance.cap').max;
         if (A.hunts_main && sc > -Infinity) { const mm = mainOf(u); if (mm) sc = -(Math.max(Math.abs(x - mm.x), Math.abs(y - mm.y)) + gsX) * R('hit_chance.cap').max + left; }   /* the head taker closes on the main man */
         /* rule 428(d): outmatched, the ground is all he weighs, and every tile he closes on the nearest man of ours (behind is free) */
         if (digW) sc = -(gsX * R('ours.outmatched').ground_weight + Math.max(0, nf0 - nearFoe(u, x, y)) * R('ours.outmatched').approach_steps) * R('hit_chance.cap').max + left;
@@ -10770,6 +10840,8 @@ function startAnimHeard(a) {
     if (e.t === 'stuck' && u) pop(u, 'still netted', '#c9b48a');
     /* CLIMB OR ATTACK (rule 328): up on the roof, said over him, his attacks done for the turn */
     if (e.t === 'climbed' && u) pop(u, CLIMB_SAYS.tag, '#c9b48a', false, crewControlled(u) ? wfill(u.main ? CLIMB_SAYS.you : CLIMB_SAYS.him, { name: u.name }) : '');
+    /* __THE_BIG_SWING__ (rule 551(g)): AUTO steps him out of a ring to line up the swing, on the free hit's odds */
+    if (e.t === 'lineup' && u) pop(u, LINEUP_SAYS.tag, '#e0b062', false, wfill(u.main ? LINEUP_SAYS.you : LINEUP_SAYS.him, { name: u.name, pct: e.pass }));
     /* ZONE OF CONTROL (rule 314): the free swing landed and the walk failed: HELD over him, and the line says who held him */
     if (e.t === 'idle' && u) { idleTag(u, e.why); pop(u, '', '#d8c8a0', false, wfill(IDLE_SAYS.feed[e.why] || IDLE_SAYS.feed.holds, { name: u.name })); }   /* rule 435(d) */
     if (e.t === 'held' && u) { const by = FIGHT.byId(e.by); heldTag(u); pop(u, '', '#e0a070', false, wfill(HELD_SAYS.feed, { by: by ? by.name : 'their man', name: u.name }));
@@ -14786,6 +14858,8 @@ const WIPE_SAYS = {   /* draft:true */
 const REFUSE_SAYS = { ap: 'Not enough AP: {what} costs {need}, {name} has {have}.', fat: '{name} is too tired for it. WAIT, or END TURN.', walk: 'Leaves {left} AP: {what} costs {need}.',
   climbed: '{name} climbed this turn: no blow and no shot until the next one.' };   /* draft:true */
 /* CLIMB OR ATTACK (rule 328): the word on the strike square, the tag over him, the line, and the warning before the walk (draft:true) */
+/* __THE_BIG_SWING__ (COMBAT THIRTEEN, rule 551(g)): the words when AUTO steps a man out of a ring for the swing (attempts, draft:true) */
+const LINEUP_SAYS = { tag: 'LINES UP', you: 'You step out to line up the big swing. {pct}% they miss the free hit.', him: '{name} steps out to line up the big swing. {pct}% they miss the free hit.', draft: true };
 const CLIMB_SAYS = { tag: 'CLIMBED', square: 'CLIMBED', title: 'CLIMBED THIS TURN', you: 'Up on the roof. No attack until your next turn.', him: '{name} is up on the roof. No attack until his next turn.',
   warn: 'Climbing ends his attacks this turn.', warnYou: 'Climbing ends your attacks this turn.', pick: 'CLIMBING ENDS HIS ATTACKS THIS TURN', pickYou: 'CLIMBING ENDS YOUR ATTACKS THIS TURN' };
 const RETREAT_RECAP = { head: 'YOU PULLED OUT', line: '{out} got out, {caught} did not. No pay.', left: 'Left behind: {names}.',

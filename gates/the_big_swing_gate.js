@@ -15,11 +15,9 @@
       weak man holding him and his defence high, he steps out and the swing catches the two; a strong man and his defence low, he
       stays and swings where he stands; on the same board at a middling chance over many seeds, the walks are held no more often
       than their odds said (the binomial 95% margin), and no walk is taken under ours.auto_big_swing.walk_pass_floor;
-   B4 THE CLAYMORE NEVER WAITS ON A PISTOL (562(b), rule 530 in his hands): on a planted board, three of theirs two walks off, YOU
-      with the claymore and the pistol in his bag walks at them and never draws it; over the fights, no draw of the bag's pistol
-      while a man of theirs is within two of his walks;
-   B5 HIS EXPERIENCE INSIDE THE PARTY'S SPREAD (562(c)): YOU's experience a fight at least the other men's 25th percentile, and his
-      mean at least B5_MEAN of theirs;
+   B4 THE CLAYMORE NEVER WAITS ON A PISTOL (562(b)): the J legs below (J1 over the fights, J3 the planted board);
+   B5 HIS EXPERIENCE INSIDE THE PARTY'S SPREAD (562(c)): YOU's experience a fight at least the other men's 25th percentile, and at
+      least B5_MEAN of their mean;
    B6 rule 516's gang-up gate stays green on the same tree (gates/auto_kills_one_at_a_time_gate.js, in the suite beside this);
    J1 to J4 EACH MAN TO HIS JOB (rule 530, records/BOHEMIA_COMBAT_THIRTEEN_EACH_MAN_TO_HIS_JOB_12_6_26.md): over 100 seeded AUTO fights no
       melee man draws his bag's gun while a man of theirs is within two of his walks (J1) and no gunman leaves his own gun while it has
@@ -31,9 +29,7 @@
       under his own name, the first man under his; the word home carries one main row, named as the crew screen named him; a
       company with no word on it (an origin's men) still makes its first row the main man; the crew screen's company() and the
       condition's hand-over read the flag.
-   B1 to B6 join this file with the build of the big swing (COMBAT THIRTEEN waits on COMBAT TWELVE's rule-530 build in the fight's
-   AUTO code, one system, one session); until then the legs below are the ones that run.
-   Run: node gates/the_big_swing_gate.js */
+   Run: node gates/the_big_swing_gate.js [--n 120] [--before] */
 'use strict';
 const path = require('path'), fs = require('fs');
 const ROOT = path.resolve(__dirname, '..');
@@ -139,11 +135,57 @@ async function jobs() {
   }
   ok(n >= 4 && good === n, 'J4 (530(a)) the door left open, asked of the rule: barred with them two walks off, open when the net holds him, open when nobody can be reached', n + ' boards, ' + good + ' right ' + JSON.stringify(seen.slice(0, 2)));
 }
+/* YOU at the centre, A beside him to the north (his ring), B and C a diagonal step away to the south-east, side by side: from the
+   tile south-east of him one Swing catches both (and never A); from where he stands he can only hit A */
+const LINEUP = (c, you, m) => { you.x = c.x; you.y = c.y; m[0].x = c.x; m[0].y = c.y - 1; m[1].x = c.x + 2; m[1].y = c.y + 1; m[2].x = c.x + 2; m[2].y = c.y + 2; };
+const SET = (a, ms, md) => (you, m) => { m.forEach(t => { t.mskill = ms; }); you.mdef = md; m.forEach(t => { t.hp = t.hpMax; }); };
+async function lineup() {
+  /* B3 (551(g)): a weak man holding him, his defence high: he steps out and swings the two; a strong one, his defence low: he stays */
+  const weak = await planted(9101, LINEUP, SET(0, 25, 30)), strong = await planted(9101, LINEUP, SET(0, 95, 0));
+  ok(weak && weak.lineup && weak.moved && /^(Swing|Split)$/.test(weak.skill || '') && weak.caught >= 2 || (weak && weak.lineup && weak.held),
+    'B3 good odds (a weak man holds him, his defence high): he steps out of the ring and the swing catches the two', weak);
+  ok(strong && !strong.lineup && !strong.moved && strong.caught >= 1, 'B3 bad odds (a strong man holds him, his defence low): he stays and swings where he stands', strong);
+  /* the walks get hit no more than their odds: the same board on many seeds at a middling chance */
+  let n = 0, held = 0, want = 0, varS = 0, under = 0;
+  for (let k = 0; k < LINEUP_RUNS; k++) {
+    const r = await planted(9200 + k, LINEUP, SET(0, 55, 15));
+    if (!r || !r.lineup) continue;
+    n++; const q = 1 - r.lineup.pass / 100; want += q; varS += q * (1 - q); if (r.held) held++;
+    if (r.lineup.pass / 100 < R_BS.walk_pass_floor) under++;
+  }
+  ok(n >= LINEUP_RUNS / 4 && held <= want + 1.96 * Math.sqrt(varS) + 1, 'B3 the walks out of a ring get held no more often than their odds said (the 95% margin)',
+    n + ' walks, held ' + held + ', the odds said ' + want.toFixed(1) + ' +- ' + (1.96 * Math.sqrt(varS)).toFixed(1));
+  ok(under === 0, 'B3 no walk out of a ring under the floor (ours.auto_big_swing.walk_pass_floor ' + R_BS.walk_pass_floor + ')', under);
+}
+const PROBE = require(path.join(ROOT, 'tools/bohemia_combat_thirteen_xp_probe_12_6_26.js'));
+const BANK = path.join(ROOT, 'banks/BOHEMIA_COMBAT_THIRTEEN_BEFORE_THE_BIG_SWING_12_6_26.json');
+const argv = process.argv, NF = Number(argv[argv.indexOf('--n') + 1]) || 120;
+const B1_MORE = 1.1, B2_TAKEN = 0.75, B5_MEAN = 0.95;   /* measured 12/6 on the 120: 1.16x and 81% (the board's own ceiling is the turns two can be caught at all, the record s5) */
+const pct = (a, q) => { const b = a.slice().sort((x, y) => x - y); return b[Math.max(0, Math.min(b.length - 1, Math.floor(q * (b.length - 1))))]; };
+async function fights() {
+  const all = await PROBE.batch(NF), sum = PROBE.summary(all), r = sum.raw;
+  const now = { share: r.c2 / Math.max(1, r.blows), c2: r.c2, blows: r.blows, offers: r.here + r.walk, took: r.tookHere + r.tookWalk, drewNear: sum.pistol_drawn_with_a_man_in_two_walks,
+    you: sum.you_xp_per_fight, rest: sum.rest_xp_per_fight_per_man, youP25: pct(r.youXp, 0.25), restP25: pct(r.restXp, 0.25), won: sum.won, fights: sum.fights };
+  if (argv.includes('--before')) { fs.writeFileSync(BANK, JSON.stringify({ written: 'COMBAT THIRTEEN --before, the tree before THE BIG SWING', n: NF, sum: sum, now: now }, null, 1) + '\n'); console.log('   bank written: ' + JSON.stringify(now)); return; }
+  const bank = fs.existsSync(BANK) ? JSON.parse(fs.readFileSync(BANK, 'utf8')) : null, was = bank ? bank.now : null;
+  ok(!!was && was.fights === now.fights, 'the bank of the brain before is there, on the same fights', was ? was.fights + ' fights' : 'no bank: run --before on the tree before the build');
+  if (!was) return;
+  ok(now.share >= B1_MORE * was.share, 'B1 THE BIG SWING MORE OFTEN: his blows that catch two or more, at least ' + B1_MORE + 'x the brain before',
+    now.c2 + ' of ' + now.blows + ' (' + (100 * now.share).toFixed(1) + '%) against ' + was.c2 + ' of ' + was.blows + ' (' + (100 * was.share).toFixed(1) + '%)');
+  ok(now.took >= B2_TAKEN * now.offers && now.took / Math.max(1, now.offers) > was.took / Math.max(1, was.offers), 'B2 THE CHANCES TAKEN: of the turns two or more were on offer, he takes at least ' + (100 * B2_TAKEN) + '%, more than before',
+    now.took + ' of ' + now.offers + ' against ' + was.took + ' of ' + was.offers);
+  ok(now.you >= now.restP25 && now.you >= B5_MEAN * now.rest, 'B5 HIS EXPERIENCE INSIDE THE PARTY\'S SPREAD: YOU\'s experience a fight at least the other men\'s 25th percentile, and at least ' + B5_MEAN + ' of their mean',
+    'YOU ' + now.you + ' a fight (25th percentile ' + now.youP25 + '), the others ' + now.rest + ' (' + now.restP25 + '); won ' + now.won + ' of ' + now.fights + ' (before ' + was.won + ')');
+}
+const LINEUP_RUNS = 120, R_BS = JSON.parse(fs.readFileSync(path.join(ROOT, 'records/target/bb/ours.json'), 'utf8')).auto_big_swing.value;
 (async () => {
   console.log('THE BIG SWING, AND HIS LEVELS (COMBAT THIRTEEN, rules 551, 562)');
+  if (argv.includes('--before')) { await fights(); return; }
+  await lineup();
   await told();
   await pistol();
   await jobs();
+  await fights();
   console.log('=== THE BIG SWING, AND HIS LEVELS: ' + pass + ' passed, ' + fail + ' failed ===');
   process.exit(fail ? 1 : 0);
 })();
