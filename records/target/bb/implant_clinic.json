@@ -1,0 +1,51 @@
+{
+ "_about": "PERKS 6 12/6, VAMILY rule 524 with (f) and (g) (Paolo 12/6: 'right off the bat, wherever settlements you think are good enough to have it at, you can buy endgame implants... anyone could, you just need the money, you need the batteries'; 'What do you mean back rooms... We already have doctors and shit, bro'; 'have it fair, tough, but not often... let's say a 15-day debuff, some calm shit, we have a bunch of debuffs you can be inspired by'). THE DOCTOR WE ALREADY HAVE (the town screen's clinic) sells and fits the parts from the first day; no back room, no new place. This file says WHERE (which clinics carry which parts, by the town's size, rule 503's mix: a town with no clinic has none, a small place's clinic carries none), THE DELIVERY (one of each; a part fitted is back with the shop clock's next stock, rule 504(a)), WHAT A BAD FITTING LEAVES (the injury table's own temporary rows, no new kind) and THE DOCTOR'S WORDS. THE PRICES are implants.json's (ECONOMY THREE's research, held in the one battery table) and never typed here; HOW OFTEN IT GOES WRONG and HOW LONG IT BITES are TUNING's, ours.json implant_fitting. NO GATE BUT BATTERIES: any man of his, a new hire or a veteran, YOU too. The part's perks are implant_perks.json's (PERKS 5). Read by engine/bohemia_implant_clinic.js; gate gates/the_doctor_fits_the_part_gate.js. Record: records/BOHEMIA_PERKS_SIX_THE_DOCTOR_FITS_THE_PART_12_6_26.md.",
+ "draft": true,
+ "carried_at": {
+  "value": {
+   "camp": [],
+   "town": ["pacemaker", "cochlear", "powered_arm", "powered_knee"],
+   "fortress": ["pacemaker", "cochlear", "powered_arm", "powered_knee", "camera_eye"]
+  },
+  "source": "VAMILY.md rule 524(f) (Paolo 12/6: the clinic of the better towns, 'rule 503's mix decides which clinics carry them; a small town's clinic does not') and 524(a) as amended (the richest towns from day one); rule 503(e) (Battle Brothers' own settlement scripts: size opens buildings, the big places carry what the small do not); records/BOHEMIA_BATTLE_BROTHERS_THE_TOWN_MIX_12_1_26.md",
+  "why": "the town's size is engine/bohemia_towns.js tiers (the strongest third fortresses, the weakest third camps): a camp's clinic heals and sells no part; a town's doctor has the four that come off a hospital shelf; only a fortress has the camera eye, the top of the band, so the dearest thing in the game is a reason to travel to the big houses' towns. A town the mix gave no clinic has none at all"
+ },
+ "delivery": {
+  "value": { "of_each": 1 },
+  "source": "VAMILY.md rule 524(a) (a delivery every few days) and rule 504(a) (THE ROUND OF THE TOWNS: the shops' clock refills the shelves, engine/bohemia_stall_prices.js shopClock, ECONOMY SIX)",
+  "why": "one of each on the shelf; a part fitted is gone from that clinic until the shops' clock brings the next stock, as every shelf in the game, so a second man waits or travels"
+ },
+ "fitting_wounds": {
+  "value": {
+   "powered_knee": ["bruised_leg"],
+   "powered_arm": ["injured_shoulder"],
+   "cochlear": ["infected_wound", "ripped_ear"],
+   "camera_eye": ["infected_wound", "grazed_eye_socket"],
+   "pacemaker": ["infected_wound"]
+  },
+  "source": "VAMILY.md rule 524(g) (Paolo 12/6: 'a 15-day debuff, some calm shit, we have a bunch of debuffs you can be inspired by'; the coordinator: 'a fever, a stiff arm, a weak leg... the injury table's own rows, no new kind'); records/target/bb/injuries.json (Battle Brothers' temporary injuries); implants.json risk rows (a socket limb that never fits, an infection, a serious complication of the eye)",
+  "why": "what goes wrong is what really goes wrong with that part, the mildest row of the table that says it: a socket knee rubs the leg raw (Bruised Leg), a socket arm drags the shoulder (Injured Shoulder), a cut behind the ear or in the eye or under the collarbone can take an infection (Infected Wound) or go wrong at the part itself (Ripped Ear, Grazed Eye Socket). Each is a row the fight already reads; rolled one of the part's list"
+ },
+ "words": {
+  "value": {
+   "head": "FROM BEFORE: PARTS I CAN PUT IN A MAN",
+   "head_none": "NO PARTS HERE. A PLACE THIS SIZE NEVER GETS THEM",
+   "idle": "Nobody is hurt, gracias a Dios. But look what came in from before. I can put any of it in any of your men, if you can pay.",
+   "pick": "{part}. {price}. {what} {wakes} One fitting in ten goes bad on my table: {days} days sore, never worse, and the part stays in. Who gets it?",
+   "wakes_now": "It works the day it goes in.",
+   "wakes_after": "Give it {days} days to settle in.",
+   "man": "{part} in {man}, {price}. Tap again and I start.",
+   "has": "{man} already carries one. One is all anybody needs.",
+   "has_short": "HAS ONE",
+   "short": "That is {price}. You have {have}.",
+   "done": "Done. It is in {man}, and it went in clean. {wakes}",
+   "bad": "It is in, and it works. But it went in rough on {man}: {wound}, {days} days before it stops biting. Come back and I halve it.",
+   "bad_kept": "It is in, and it works. It went in rough, but the wound {man} already carries is the worse one.",
+   "sold": "SOLD. {when}",
+   "in_stock": "{price}",
+   "pick_man": "WHO GETS IT"
+  },
+  "source": "MECHANISM-MINE / CONTENTS-PAOLO'S, AMENDED 8/11 FOR WORDS (laws/BOHEMIA_ADDENDUM_ALWAYS_MAKE_AN_ATTEMPT_8_11_26.md): every player-facing line ships as a real attempt tagged draft:true; WORDS owns the voice (rule 524(e): the doctor's lines)",
+  "why": "the doctor says the whole trade before he pays (rule 241(a)'s way): the part, the price, what it does, when it wakes, the one-in-ten and what it costs; YOU never speaks Spanglish, the doctor may"
+ }
+}

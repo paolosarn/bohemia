@@ -195,7 +195,7 @@
      face's marks for PORTRAIT; nothing when he carries none */
   function injuryOf(name, main) {
     var r = get().men[canon(name, main)], L = LI();
-    if (!r || !((r.marks && r.marks.length) || (r.knocks | 0) > 0)) return null;
+    if (!r || !((r.marks && r.marks.length) || (r.knocks | 0) > 0 || (r.wound && r.wound.left > 0))) return null;   /* PERKS 6: a fitting's wound alone, no mark */
     var w = r.wound && r.wound.left > 0 ? { mark: r.wound.mark, left: r.wound.left, of: r.wound.of, treated: (r.wound.treated | 0) > 0 } : null;
     /* rule 304: the scars (his marks, no penalty), his knockdowns, the hitpoints they took for good, the free ones still left */
     return { marks: uniq(r.marks), wound: w, daysLeft: w ? Math.ceil(w.left - 1e-9) : 0, main: !!r.main,
@@ -324,8 +324,8 @@
      over its days; his mark for life is never touched. Every man the clinic can help, and the treatment itself */
   function wounded() {
     var s = get(), out = [];
-    for (var k in s.men) { var m = s.men[k]; if (!m.wound || !(m.wound.left > 0) || m.main || deadIn(s, k)) continue;
-      out.push({ key: k, name: m.shown || k, mark: m.wound.mark, left: m.wound.left, of: m.wound.of, days: Math.ceil(m.wound.left - 1e-9), treated: !!m.wound.treated, injury: injuryOf(m.shown || k) }); }
+    for (var k in s.men) { var m = s.men[k]; if (!m.wound || !(m.wound.left > 0) || (m.main && !m.wound.part) || deadIn(s, k)) continue;   /* YOU only for a fitting's wound (PERKS 6) */
+      out.push({ key: k, name: m.main ? 'YOU' : m.shown || k, mark: m.wound.mark, left: m.wound.left, of: m.wound.of, days: Math.ceil(m.wound.left - 1e-9), treated: !!m.wound.treated, injury: injuryOf(m.shown || k) }); }
     return out;
   }
   /* THE CLINIC'S HALF (rule 241; TUNING 10/26, rule 264(h): exact): what is left of the wound, cut in two exactly, so the debuff is
@@ -342,6 +342,20 @@
     m.wound.left = Math.min(before, left); m.wound.treated = (m.wound.treated | 0) + 1;
     put(s); notify();
     return { name: m.shown || k, before: before, left: m.wound.left, of: m.wound.of, injury: injuryOf(m.shown || k) };
+  }
+  /* A FITTING GONE WRONG (PERKS 6, 12/6; VAMILY rule 524(g), Paolo 12/6: 'have it fair, tough, but not often... let's say a 15-day
+     debuff, some calm shit'): the doctor's bad job is a fresh wound like a fight's, one of the injury table's own temporary rows (row,
+     engine/bohemia_long_injury.js freshOf), its days counted down by the map's clock, its penalty fading with them, halved at any
+     clinic (treat); never a mark for life, never death, and the part stays in (engine/bohemia_implant_clinic.js). One wound a man, as
+     a fight gives: a longer one he already carries stays and this one is not added. Returns { name, row, left, of, kept } */
+  function operated(name, main, row, days, day, part) {
+    var k = canon(name, main); days = +days || 0; if (!k || !row || !(days > 0)) return null;
+    var s = get(), m = s.men[k] || {};
+    m.shown = m.shown || (main ? 'YOU' : String(name)); if (main) m.main = true;
+    if (m.wound && m.wound.left >= days) return { name: m.shown, row: m.wound.mark, left: m.wound.left, of: m.wound.of, kept: true };
+    m.wound = { mark: row, left: days, of: days, day: day | 0, part: part || true };
+    s.men[k] = m; put(s); notify();
+    return { name: m.shown, row: row, left: days, of: days, kept: false, injury: injuryOf(main ? 'YOU' : name, main) };
   }
   /* AN OLD SAVE'S BENCH WAKES (rule 234, row step 4): a man the crew screen benched hurt (bohemia.company.line.v1 bench, a save from
      before 10/26) is put back in the company the fight is handed, at his saved hitpoints (what this file kept from his fight), or at
@@ -446,7 +460,7 @@
   }
   /* ==== end __THE_SMITH_MENDS__ ==== */
   root.BohemiaCondition = { broken: broken, mend: mend, KEY: KEY, RATE: RATE, DEF: DEF, D: D, load: load, get: get, canon: canon, afterFight: afterFight, named: named, handOver: handOver,
-    condFor: condFor, injuryOf: injuryOf, wake: wake, wounded: wounded, treat: treat, halve: halve, bars: bars, drawHeadBars: drawHeadBars, hpCut: hpCut, isDead: isDead, dead: dead, rates: rates, laidUpDays: laidUpDays, elapse: elapse, members: members, company: company,
+    condFor: condFor, injuryOf: injuryOf, wake: wake, wounded: wounded, treat: treat, operated: operated, halve: halve, bars: bars, drawHeadBars: drawHeadBars, hpCut: hpCut, isDead: isDead, dead: dead, rates: rates, laidUpDays: laidUpDays, elapse: elapse, members: members, company: company,
     says: says, drawBar: drawBar, forget: forget, last: last };
   try { if (root.document) setTimeout(load, 0); } catch (e) {}
 })(typeof window !== 'undefined' ? window : this);

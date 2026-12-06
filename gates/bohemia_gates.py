@@ -11106,6 +11106,19 @@ GATES = [
      "day, no eye: not), SWITCHED OFF (no shout, taunt or ON ME), KEEPS TIME (no roll where he falls; won he lives, lost the roll), theirs "
      "(the heavies' champion's arm), the company's implants into the man; P5 each said over the man, no page errors. PLANT (--plant): a perk "
      "nobody's IMP reads, P2 red. About 1 min", False),
+    ('THE DOCTOR FITS THE PART', ['node', 'gates/the_doctor_fits_the_part_gate.js'],
+     "PERKS 6 gate 12/6, VAMILY rule 524 with (f) and (g) (Paolo 12/6: 'right off the bat... you can buy endgame implants... you just need "
+     "the batteries'; 'We already have doctors and shit, bro'; 'have it fair, tough, but not often... a 15-day debuff, some calm shit'): the "
+     "town screen's clinic sells and fits the five real parts from the first day (engine/bohemia_implant_clinic.js). D1 the data: a camp's clinic "
+     "none, a town's four, a fortress's five with the camera eye, every part a bad fitting's wound from the injury table the fight reads, ours.json "
+     "implant_fitting one in ten and 15 days sourced to 524(g), implants.json sold_by the clinic (524(f)); D2 the browser's copy of those rows is "
+     "the file's; D3 the engine: the part in the doctor's book (BohemiaRoster partsOf, its perks on the part's day, company()), a second refused, "
+     "the shelf's one back with the next stock, 4000 seeded fittings about one in ten wrong, a bad one a 15-day wound the clinic halves and the "
+     "fight carries, nobody dead, the part kept, YOU too, a longer wound stays; D4 the shelf is implants.json's prices (the one battery table); "
+     "on the page, a phone upright: A1 a fortress's clinic on a real finger, five parts at the table's prices, A2 one tap says the whole trade, "
+     "A3 two taps pay and fit, the eye SOLD, A4 a bad fitting's wound on the clinic's card at once and halved, A5 a town's four, HAS ONE shut, a "
+     "camp's none, A6 the crew screen draws the part's perk off the book, A7 no page errors. PLANT (--plant): a camp carrying a part, odds of "
+     "none: D1 and D3 red. About 1 min", False),
     ('FOLLOWERS ARE EARNED', ['node', 'gates/followers_are_earned_gate.js'],
      "STAFF 3 gate 11/30, STAFF 4 11/30, VAMILY rule 499 (his note 3: \"for people to join your retinue, you have to do certain things to unlock "
      "that type of retinue slot\"; 499(h): \"always think about how battle brothers did it and then we add to it\"): E1 every follower carries Battle "

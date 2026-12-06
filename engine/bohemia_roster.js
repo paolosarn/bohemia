@@ -318,9 +318,18 @@
      body already wears when he comes to you (worn_by: CHARACTER's rolls, the old guard's knee) is awake. m.implants = [{id, day}] is
      what a back room fitted (fitImplant; the map's day). The fight reads the awake perks off company()'s 'implants'. ==== */
   function IPD() { return D.implantPerks && D.implantPerks.parts ? D.implantPerks : null; }
+  /* THE DOCTOR'S BOOK (PERKS 6, 12/6; VAMILY rule 524(f), Paolo 12/6: 'We already have doctors and shit, bro'): what a town's doctor
+     fitted, by the man's name in capitals, { NAME: [{id, day}] } in localStorage bohemia.implants.v1, written only by fitImplant(m, id,
+     day, true). partsOf reads it beside m.implants, so the clinic, the crew screen and the fight (company()) read one list of his parts
+     whichever of the company's lists the man is carried in. No storage (a checker in node): the book is empty */
+  var BOOK = 'bohemia.implants.v1';
+  function book() { try { return JSON.parse(root.localStorage.getItem(BOOK) || '{}') || {}; } catch (e) { return {}; } }
+  function bookKey(m) { return m && m.name != null ? String(m.name).trim().toUpperCase() : ''; }
   function partsOf(m) {
     var I = IPD(); if (!I || !m) return [];
-    var out = (Array.isArray(m.implants) ? m.implants : []).filter(function (p) { return p && I.parts.value[p.id]; })
+    var bk = book()[bookKey(m)];
+    var out = (Array.isArray(m.implants) ? m.implants : []).concat(Array.isArray(bk) ? bk : []).filter(function (p) { return p && I.parts.value[p.id]; })
+      .filter(function (p, i, a) { return a.findIndex(function (q) { return q && q.id === p.id; }) === i; })
       .map(function (p) { return { id: p.id, day: p.day == null ? null : p.day | 0 }; });
     ((I.worn_by.value || {})[m.look] || []).forEach(function (id) { if (!out.some(function (p) { return p.id === id; })) out.push({ id: id, day: null, born: true }); });
     return out;
@@ -331,9 +340,13 @@
     var out = []; partsOf(m).forEach(function (p) { if (partAwake(p, today)) IPD().parts.value[p.id].perks.forEach(function (k) { out.push(k); }); });
     return out;
   }
-  function fitImplant(m, id, day) {
+  function fitImplant(m, id, day, keep) {
     var I = IPD(); if (!I || !m || !I.parts.value[id] || partsOf(m).some(function (p) { return p.id === id; })) return false;
-    m.implants = (Array.isArray(m.implants) ? m.implants : []).concat([{ id: id, day: day == null ? null : day | 0 }]); return true;
+    var p = { id: id, day: day == null ? null : day | 0 };
+    m.implants = (Array.isArray(m.implants) ? m.implants : []).concat([p]);
+    if (keep && bookKey(m)) { var b = book(), k = bookKey(m); b[k] = (Array.isArray(b[k]) ? b[k] : []).concat([p]);
+      try { root.localStorage.setItem(BOOK, JSON.stringify(b)); } catch (e) {} }   /* the doctor's book: he carries it on every screen */
+    return true;
   }
   function implantRow(id) { var I = IPD(); return I ? I.perks.value.filter(function (r) { return r.id === id; })[0] || null : null; }
   /* his card's words, one place: each part he carries, its perks' names and what they do, and the days left on one still healing in */

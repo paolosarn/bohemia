@@ -148,6 +148,21 @@
     };
   // the share of the fresh wound's penalty the day he wakes (condition.json struck_down_fresh_full_share)
   var FRESH_FULL_SHARE = 1;
+  // THE SURGERY'S WOUND (PERKS 6, 12/6; VAMILY rule 524(g), Paolo 12/6: 'a 15-day debuff, some calm shit, we have a bunch of debuffs
+  // you can be inspired by'): a fitting that goes wrong leaves one of the injury table's own temporary rows
+  // (records/target/bb/implant_clinic.json fitting_wounds), its wound keyed by the row's own id where a struck-down man's is keyed
+  // by his mark (freshOf reads both). Node reads every temporary row off injuries.json; the browser inlines the rows a clinic can
+  // give, and THE DOCTOR FITS THE PART's gate holds this copy to the file and to the clinic's list.
+  var TEMP = HASREQ
+    ? (function () { var o = {}; JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'records/target/bb/injuries.json'), 'utf8')).rows
+      .filter(function (r) { return r.kind === 'temporary'; }).forEach(function (r) { o[r.id] = { id: r.id, name: r.name, effects: r.effects, effects_text: r.effects_text }; }); return o; })()
+    : {
+      "infected_wound": { id: "infected_wound", name: "Infected Wound", effects: {"hitpoints_pct": -25, "max_fatigue_pct": -25}, effects_text: ["−25% Hitpoints", "−25% Max Fatigue"] },
+      "bruised_leg": { id: "bruised_leg", name: "Bruised Leg", effects: {"extra_ap_per_tile_moved": 1, "initiative_pct": -20}, effects_text: ["1 Additional Action Point per tile moved", "−20% Initiative"] },
+      "ripped_ear": { id: "ripped_ear", name: "Ripped Ear", effects: {"initiative_pct": -15}, effects_text: ["−15% Initiative"] },
+      "injured_shoulder": { id: "injured_shoulder", name: "Injured Shoulder", effects: {"damage_inflicted_pct": -25}, effects_text: ["−25% Damage inflicted"] },
+      "grazed_eye_socket": { id: "grazed_eye_socket", name: "Grazed Eye Socket", effects: {"ranged_skill_pct": -50, "vision": -2}, effects_text: ["−50% Ranged Skill", "−2 Vision"] }
+    };
 
   function byId(id) { for (var i = 0; i < PERMANENT_MARKS.length; i++) if (PERMANENT_MARKS[i].id === id) return PERMANENT_MARKS[i]; return null; }
 
@@ -216,7 +231,7 @@
 
   // ---- THE DEBUFF, NEVER THE BENCH (rule 234, CAMP 10/26) ----
   // the fresh wound a mark grew out of (null: none, or no such mark)
-  function freshOf(markId) { return Object.prototype.hasOwnProperty.call(FRESH, markId) ? FRESH[markId] : null; }
+  function freshOf(markId) { return Object.prototype.hasOwnProperty.call(FRESH, markId) ? FRESH[markId] : Object.prototype.hasOwnProperty.call(TEMP, markId) ? TEMP[markId] : null; }
   // how much of the fresh wound is left: all of it the day he wakes (left === of), nothing when its days are done
   function freshShare(left, of) {
     of = +of || 0; if (!(of > 0)) return 0;
@@ -274,7 +289,7 @@
     rollDays: rollDays, rollMarkId: rollMarkId,
     painLine: painLine, SCAR_LINES: SCAR_LINES, bodyPartPenalty: bodyPartPenalty,
     injuryFact: injuryFact, healDay: healDay,
-    freshOf: freshOf, freshShare: freshShare, freshNow: freshNow, penalties: penalties, look: look, scar: scar, SCARS_BITE: false
+    freshOf: freshOf, TEMP: TEMP, freshShare: freshShare, freshNow: freshNow, penalties: penalties, look: look, scar: scar, SCARS_BITE: false
   };
   if (HASREQ) module.exports = API;
   root.BohemiaLongInjury = API;
