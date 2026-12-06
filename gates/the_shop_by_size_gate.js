@@ -29,6 +29,8 @@
      P4 THE REAL PAGE (the demo, upright): a town's gear shop prices by the same rule from its own knobs (the gun shop and the armour
         shop over the market), and its shelf's head says the clock
      P5 nothing threw
+     P6 THE PLACES BESIDE A TOWN ON THE PAGE (ECONOMY NINE 12/6): a fortress handed four places beside it, three working and one burned,
+        counts three and prices its gun shop at 1.10 + 3 x 0.03 = 1.19 on every piece; with none, 1.10
      PLANT: the shop's markup taken out of the engine turns P1 red; the page's clock put back on one global clock turns P3 red.
    node gates/the_shop_by_size_gate.js [--plant]      About 2 minutes. */
 'use strict';
@@ -112,6 +114,16 @@ async function walk(b, plant) {
     /* P3: the clock on two days of one town: the day before its delivery and the day it comes */
     const n = ['BLUE DIAMOND', 'MOB', 'CHURCH', 'REDS'].find(x => SP.shopClock(F, x, 0).left !== 3) || 'MOB', c0 = SP.shopClock(F, n, 4),   /* a place whose own clock is not the valley's day 0, 3, 6 (so one global clock reads it wrong) */ dIn = c0.today ? 4 : c0.next, dBefore = dIn - 1;
     for (const day of [dBefore, dIn, dIn + 1]) { await openAt('town', day, n); if (await tapShop('smith')) out.clock.push(Object.assign({ want: SP.shopClock(F, n, day) }, await p.evaluate(READ))); }
+    /* P6 (ECONOMY NINE 12/6, ECONOMY SEVEN's NEXT (d)): WORLD 24 rolls the places beside a town (12/4zzm); the town screen is handed them
+       as place.attached ({id, active}) and counts the working ones. A fortress with three working and one burned: its gun shop reads
+       1.10 + 3 x 0.03 = 1.19 on every piece, the burned one adds nothing */
+    out.beside = [];
+    for (const att of [[{ id: 'ore_smelters', active: true }, { id: 'stone_watchtower', active: true }, { id: 'wheat_fields', active: true }, { id: 'lumber_camp', active: false }], []]) {
+      await p.evaluate(a => { const c = document.getElementById('close'); if (BohemiaSettlement.state.open && c) c.click();
+        BohemiaSettlement.open({ place: { name: 'BLUE DIAMOND', tier: 'fortress', attached: a }, traits: [], day: 1, batteries: 3000 }); }, att); await p.waitForTimeout(500);
+      if (await tapShop('smith')) out.beside.push(Object.assign({ handed: att.length, working: att.filter(x => x.active).length },
+        await p.evaluate(() => { const R = BohemiaSettlement._price(null), c = R.ctx; return Object.assign({ attached: c.attached, mult: BohemiaStallPrices.townMult(R.file, c) }, (function () { const S = BohemiaSettlement.state; return { items: (S.stock[S.open] || []).filter(it => !it.yours).map(it => ({ id: it.id, base: it.base, price: it.price })) }; })()); })));
+    }
   } catch (e) { out.err = e && e.message; }
   await ctx.close(); srv.close(); return { out, errs: errs.filter(e => !/ResizeObserver/.test(e)) };
 }
@@ -136,6 +148,15 @@ function judgeP1(shops) {
   ok('P3 THE SHELF SAYS ITS CLOCK (' + ((C[0] || {}).name || '?') + '\'s gun shop, days ' + C.map(c => c.day).join(', ') + '): ' + C.map(c => '"' + c.head + '"').join(', ') + '; the same roll all through a delivery (' + sameRoll + '), a new one when it comes (' + newRoll + ')',
      C.length === 3 && C.every(c => c.left === c.want.left && !!c.fresh === !!c.want.today && /^NEW STOCK (TODAY|TOMORROW|IN \d DAYS)$/.test(c.head)) && C[1].fresh && /TODAY/.test(C[1].head) && !C[0].fresh && sameRoll && newRoll,
      JSON.stringify(C.map(c => ({ d: c.day, h: c.head, l: c.left, w: c.want })))) ;
+  {
+    const B = w.out.beside || [], b3 = B.filter(x => x.handed === 4)[0], b0 = B.filter(x => x.handed === 0)[0];
+    const wantA = (base, n) => Math.max(1, Math.round(base * (SIZE.fortress + F.attached_add.value * n) * SHOP.smith));
+    const bad = []; if (b3) b3.items.forEach(it => { if (it.price !== wantA(it.base, 3)) bad.push(it.id + ' ' + it.base + ' -> ' + it.price + ' not ' + wantA(it.base, 3)); });
+    if (b0) b0.items.forEach(it => { if (it.price !== wantA(it.base, 0)) bad.push('none: ' + it.id + ' ' + it.base + ' -> ' + it.price + ' not ' + wantA(it.base, 0)); });
+    const dear = b3 && b0 ? b3.items.reduce((a, it) => a + it.price, 0) / Math.max(1, b3.items.reduce((a, it) => a + it.base, 0)) : null;
+    ok('P6 THE PLACES BESIDE A TOWN ON THE PAGE (ECONOMY NINE 12/6): a fortress handed four places, three working and one burned, counts ' + (b3 && b3.attached) + ' and reads x' + (b3 && b3.mult.toFixed(2)) + ' (' + (b3 && b3.items.length) + ' pieces at its gun shop, x' + (dear && dear.toFixed(3)) + ' their worth); with none it counts ' + (b0 && b0.attached) + ' and reads x' + (b0 && b0.mult.toFixed(2)),
+       !!b3 && !!b0 && b3.attached === 3 && Math.abs(b3.mult - 1.19) < 1e-9 && b0.attached === 0 && Math.abs(b0.mult - 1.10) < 1e-9 && b3.items.length >= 2 && !bad.length, bad.slice(0, 3).join('; ') || w.out.err);
+  }
   /* P4 the real page */
   const { open } = require(path.join(ROOT, 'tools/bohemia_drive_the_demo.js'));
   let d = null, got = null;

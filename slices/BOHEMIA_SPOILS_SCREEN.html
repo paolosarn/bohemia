@@ -316,6 +316,7 @@ html.sp-d3 .man .state .short{display:inline}
 <div id="foot"><span class="left" id="left"></span><div id="lootrow"><button id="lootall" type="button">LOOT ALL</button><button id="optimize" type="button" hidden>OPTIMIZE LOOT</button></div><button id="camp" type="button" aria-label="Make camp here: home, and camp at the fight's place to heal">MAKE CAMP<small>HEAL HERE</small></button><button id="leave" type="button">LEAVE</button></div>
 <script src="../engine/bohemia_roster.js"></script>
 <script src="../engine/bohemia_spoils.js"></script>
+<script src="../engine/bohemia_money_words.js"></script>  <!-- ECONOMY NINE 12/6: before the camp book, whose words fill through it (engine/bohemia_camp.js word) -->
 <script src="../engine/bohemia_camp.js"></script>  <!-- RUN TWO [the camp and the retinue]: the stash grows with the cart -->
 <script src="../engine/bohemia_people_mix.js"></script>
 <script src="../engine/bohemia_names.js"></script>  <!-- FIXES 2 (ask row 619): the one names engine, so the screen reads a she or a he off the person, never a hard-coded HIS -->
@@ -323,7 +324,6 @@ html.sp-d3 .man .state .short{display:inline}
 <script src="../engine/bohemia_crew_door.js"></script>
 <script src="../engine/bohemia_spanglish.js"></script>  <!-- WORDS: the one dial, for the survivor's word -->
 <script src="../engine/bohemia_survivor_word.js"></script>  <!-- WORDS [the survivor's word] (rule 315): one man still standing says how it went, in place of YOU WON -->
-<script src="../engine/bohemia_money_words.js"></script>
 <script src="bohemia_ui_materials.js"></script>
 <script src="bohemia_ui_three_items.js"></script>  <!-- UI THREE [the item box] (rule 249(d)): the loot's boxes as lit wells framed by quality -->
 <script src="../engine/bohemia_idles.js"></script>  <!-- RUN FOUR: the idles, for the scene behind it when no fight stands behind (the fight's own when it does) -->
@@ -496,7 +496,7 @@ function bountyLine(){
   var B = S.bounty; if(!B || !(B.batteries > 0)) return '';
   var who = B.heads.length === 1 && B.heads[0] ? titled(B.heads[0]) : '', o = { who: who, heads: B.heads.length, n: B.batteries };
   try{ if(BohemiaCamp.word) return who ? BohemiaCamp.word('bounty_paid', o) : BohemiaCamp.word('bounty_paid_more', o); }catch(e){}   /* the camp book fills its own words */
-  return B.batteries + ' batteries for the ' + (B.heads.length === 1 ? 'head' : 'heads') + '.';
+  return BohemiaMoneyWords.bat(B.batteries) + ' for the ' + (B.heads.length === 1 ? 'head' : 'heads') + '.';   /* ECONOMY NINE 12/6: the one way a count is said */
 }
 function drawBountyPaid(el){
   var line = bountyLine(); if(!line) return 0;

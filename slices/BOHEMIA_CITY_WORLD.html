@@ -23501,8 +23501,8 @@ function cartographerPay(p, legendary){
     var far = 99, bs = ctBases() || {}; Object.keys(bs).forEach(function(n){ var b = bs[n]; if (!b || n === 'Custom' || n === p.n) return; var d = Math.max(Math.abs((b.x | 0) - (p.x | 0)), Math.abs((b.y | 0) - (p.y | 0))); if (d < far) far = d; });
     var pay = BohemiaCamp.placePay(far, !!legendary); if (!(pay > 0)) return 0;
     loopSettleBats(loopBats() + pay, 'the cartographer: ' + p.n);
-    var W = (BohemiaCamp.staffRules && BohemiaCamp.staffRules().words) || {}, r = BohemiaCamp.row('cartographer') || {};
-    var line = BohemiaMoneyWords.agree(W.place_paid || '{name} paid us {n} batteries for {place}.', { n: pay }).replace('{name}', String(r.name || 'The cartographer').split(' ')[0]).replace('{n}', String(pay)).replace('{place}', String(p.n).toLowerCase().replace(/\b[a-z]/g, function(c){ return c.toUpperCase(); }));   /* 'THE POT' says 'The Pot' */
+    var r = BohemiaCamp.row('cartographer') || {};
+    var line = BohemiaCamp.word('place_paid', { name: String(r.name || 'The cartographer').split(' ')[0], n: pay, place: String(p.n).toLowerCase().replace(/\b[a-z]/g, function(c){ return c.toUpperCase(); }) }, '{name} paid us {n} batteries for {place}.');   /* 'THE POT' says 'The Pot'; ECONOMY NINE 12/6: the camp book fills its own words through the one filler */
     window.__CARTOGRAPHER_PAID = (window.__CARTOGRAPHER_PAID || []).concat([{ place: p.n, far: far, pay: pay, legendary: !!legendary }]);
     if (window.BohemiaCampMoments && BohemiaCampMoments.tell) BohemiaCampMoments.tell('paid:' + p.n, 'THE CARTOGRAPHER', line, 'paid');
     return pay; } catch (_e) { return 0; }

@@ -1,5 +1,5 @@
 {
- "_about": "THE BATTERY IS REAL (ECONOMY TWO, 11/18/26; VAMILY rule 459, ask line 645). THE ONE TABLE for every number of batteries the game shows, pays or takes. Paolo 9/4: 'for one AA battery a bag of rice.' Paolo 11/17: 'some of the quests, it's like 3000 or like 1000 batteries to complete a quest and I'm like bro that's a lot... I want people to really feel like they can look at their battery right now and relate it from the game to real life.' THE AA IS THE UNIT. A sum is paid in the fewest kinds of battery, the biggest first: a car's battery, a tool pack, a phone's battery, AA's (the research, records/BOHEMIA_RESEARCH_HOW_MANY_BATTERIES_ARE_IN_THE_UNITED_STATES_11_17_26.md). HOW TO MOVE A PRICE: edit the number under 'rows', run `node tools/bohemia_economy_two_the_battery_table.js stamp`, then `check`. HOW TO ADD ONE: add its place to 'where' (a data file) or 'copies' (typed in code) in tools/bohemia_economy_two_write_the_table.py, run it, then `seed`. gates/the_battery_is_real_gate.js fails a number of batteries that is not here. MECHANISM-MINE / CONTENTS-PAOLO'S: every number carries where it came from; the words (the four names) are draft:true.",
+ "_about": "THE BATTERY IS REAL (ECONOMY TWO, 11/18/26; VAMILY rule 459, ask line 645). THE ONE TABLE for every number of batteries the game shows, pays or takes. Paolo 9/4: 'for one AA battery a bag of rice.' Paolo 11/17: 'some of the quests, it's like 3000 or like 1000 batteries to complete a quest and I'm like bro that's a lot... I want people to really feel like they can look at their battery right now and relate it from the game to real life.' THE AA IS THE UNIT. A sum is paid in the fewest kinds of battery, the biggest first: a car's battery, a tool pack, a phone's battery, AA's (the research, records/BOHEMIA_RESEARCH_HOW_MANY_BATTERIES_ARE_IN_THE_UNITED_STATES_11_17_26.md). HOW TO MOVE A PRICE: edit the number under 'rows', run `node tools/bohemia_economy_two_the_battery_table.js stamp`, then `check`. HOW TO ADD ONE: add its place to 'where' (a data file) or 'copies' (typed in code) in THIS file, then run `seed` (ECONOMY NINE 12/6: the table's JSON is its one writer; the old Python writer dropped other lanes' rows and is in graveyard/the_table_writer_12_6_26/). gates/the_battery_is_real_gate.js fails a number of batteries that is not here. MECHANISM-MINE / CONTENTS-PAOLO'S: every number carries where it came from; the words (the four names) are draft:true.",
  "draft": true,
  "rule": "VAMILY.md rule 459; laws/BOHEMIA_ADDENDUM_BATTERIES_ARE_THE_MONEY_AND_A_TILE_IS_A_HOUSE_9_4_26.md s1 and s4; laws/BOHEMIA_LAW_THE_FIGHT_GETS_DEEP_TUNING_AND_MODS_9_27_26.md s4",
  "unit": {
@@ -236,6 +236,14 @@
      "**"
     ],
     "what": "the wiki's worked contract, in its crowns: read by no page"
+   },
+   {
+    "file": "records/target/bb/training_hall.json",
+    "paths": [
+     "course_crowns.l1",
+     "course_crowns.l10"
+    ],
+    "what": "a town yard's course in Battle Brothers' own crowns (Veteran's Lessons, 253 at level 1 and 1106 at level 10, the wiki's Training Hall): the yard's lesson price at ten to one, times the town (WORLD 26 12/5, slices/bohemia_town_yard.js)"
    }
   ]
  },
@@ -601,6 +609,25 @@
    "owner": "ARMORY"
   },
   {
+   "file": "records/target/bb/training_hall.json",
+   "paths": [
+    "crowns_per_battery"
+   ],
+   "what": "the catalog rule's copy the yard reads (ten crowns to one battery)",
+   "unit": "ratio",
+   "owner": "WORLD"
+  },
+  {
+   "file": "records/target/bb/hounds.json",
+   "paths": [
+    "shops.value.kennel.P",
+    "shops.value.market.P"
+   ],
+   "what": "Battle Brothers' kennel sells its war dog at three quarters of its worth, a market with a watch beside it at the whole (fillStash 0.75 and 1.0, ARMORY 4's read of the scripts); the town's own price goes on top (ECONOMY NINE 12/6)",
+   "unit": "ratio",
+   "owner": "ECONOMY"
+  },
+  {
    "file": "records/target/bb/implants.json",
    "paths": [
     "implants[*].price",
@@ -886,12 +913,6 @@
   },
   {
    "file": "slices/BOHEMIA_SETTLEMENT_SCREEN.html",
-   "find": "'electricity',(\\d+),'yard:swap'",
-   "what": "swapping a veteran's mastery at a fortress yard costs one AA",
-   "is": 1
-  },
-  {
-   "file": "slices/BOHEMIA_SETTLEMENT_SCREEN.html",
    "find": "'electricity', (\\d+), 'scavenge:battery'",
    "what": "a battery found scavenging is one AA",
    "is": 1,
@@ -927,12 +948,6 @@
    "file": "slices/BOHEMIA_SETTLEMENT_SCREEN.html",
    "find": "act\\('Sit in the chair', '(\\d+) battery'",
    "what": "the barber's button says its price",
-   "is": 1
-  },
-  {
-   "file": "slices/BOHEMIA_SETTLEMENT_SCREEN.html",
-   "find": "mastery', '(\\d+) battery'",
-   "what": "the yard's swap button says its price",
    "is": 1
   },
   {
@@ -2854,7 +2869,12 @@
    "numbers.champion.value.prize_batteries[1]": 12
   },
   "records/target/bb/hounds.json": {
-   "dogs[id=guard_dog].price.aa": 41
+   "dogs[id=guard_dog].price.aa": 41,
+   "shops.value.kennel.P": 0.75,
+   "shops.value.market.P": 1
+  },
+  "records/target/bb/training_hall.json": {
+   "crowns_per_battery": 10
   },
   "records/target/bb/implants.json": {
    "implants[id=powered_arm].price": 1200,
@@ -3016,12 +3036,22 @@
    "is": 390,
    "how": "the dearest of the eighteen",
    "paid": "1 CAR BATTERY, 7 TOOL PACKS"
+  },
+  "a_dog_at_the_kennel": {
+   "is": 31,
+   "how": "the Guard Dog (41, a real trained guard dog in working days, as every gun) at a kennel's 0.75 (Battle Brothers' kennel) and the market's own 1: 29 at a camp's size, 32 at a town's, before its card and its standing",
+   "paid": "1 TOOL PACK, 11 AA"
+  },
+  "a_dog_bb_own": {
+   "is": 15,
+   "how": "Battle Brothers' own wardog (worth 200 crowns) through the same kennel at 10 to one: ours is 2.05 times it, kept by realism (ECONOMY NINE 12/6)",
+   "paid": "15 AA"
   }
  },
  "count": {
-  "rows": 762,
-  "files": 22,
-  "copies": 162,
+  "rows": 765,
+  "files": 23,
+  "copies": 160,
   "prose": 19
  }
 }

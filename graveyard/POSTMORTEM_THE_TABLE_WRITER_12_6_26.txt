@@ -1,0 +1,19 @@
+POST-MORTEM: THE BATTERY TABLE'S SECOND WRITER RETIRED (ECONOMY NINE, 12/6/26; VAMILY rule 495(a)(b): one thing, one place; JOBS 6's
+handoff (7): 'tools/bohemia_economy_two_write_the_table.py no longer matches battery_table.json (re-running it drops other lanes' hand
+rows); this round edited the table by hand ... and ran only seed'). The two files as they were: graveyard/the_table_writer_12_6_26/.
+
+WHAT IT WAS: ECONOMY TWO (11/18) wrote the hand half of records/target/bb/battery_table.json (the unit, the ladder, the bands, the catalog
+rule, the ratios, where every number lives, the typed copies, the sentences) from a Python file, tools/bohemia_economy_two_write_the_table.py,
+which exec'd a second one for the copies, tools/bohemia_economy_two_the_table_copies.py. The table's own _about told a lane to add a place
+there and run it, then seed.
+
+WHY IT DIED: from ECONOMY FIVE on, lanes added places to the table's JSON by hand (the dog, the rain raft's fares, the ceiling, the boss's
+hoard, the champion's prize, the reserve, the kennel's three quarters, the yard's rate) and only some of them also to the Python. MEASURED
+12/6 (ECONOMY NINE, the writer run against a copy of the live table, then the table put back): the writer DROPS 8 where-rows and 3 bands
+(a_hoard, a_fare, a_reserve) the game prices by, and PUTS BACK 4 dead copies (the yard's swap a mastery, gone with WORLD 26's yard; the
+city's AMOUNT and battWord, gone with PLUMBER 9's loads). Two writers of one table, one of them stale: running the one the table named would
+have turned THE BATTERY IS REAL red and thrown away four lanes' rows. Rule 495(b): one thing, one place.
+
+WHERE IT LIVES NOW: the table's JSON is the one place its hand half is written (edit 'where', 'copies', 'prose', 'bands' there); the
+numbers move only through tools/bohemia_economy_two_the_battery_table.js (seed, stamp, check, sums, list), and THE BATTERY IS REAL
+(gates/the_battery_is_real_gate.js) holds every number. The table's _about says so.

@@ -230,6 +230,12 @@ function sums(T) {
   const raw = sh => Math.round((big.z.pay + opay) * econ.full * ren.to * best * sh);
   const purse = [].concat.apply([], org.map(o => Object.values(o.batteries || {})));
   const ret = J('records/target/bb/retinue.json').followers.value.map(f => f.price);
+  /* ECONOMY NINE 12/6 (WORLD 26 opened the kennel, 12/5k; rule 499(h) Battle Brothers first, rule 459 realism first): THE DOG AT THE
+     KENNEL, the page's own sum (slices/bohemia_dog_stall.js roll: the shelf's priceOf of the dog's crowns times the kennel's P, then the
+     town's own: engine/bohemia_stall_prices.js gearBuy), beside Battle Brothers' own wardog worth through the same kennel at ten to one */
+  const HD = J('records/target/bb/hounds.json'), dog = HD.dogs.filter(d => d && !d.armored)[0], KP = HD.shops.value.kennel.P;
+  const SPJ = J('records/target/bb/stall_prices.json'), sz = SPJ.size_mult.value;
+  const dogAt = (crowns, m) => Math.max(fl, Math.round(Math.max(fl, Math.round(crowns * KP / cpb)) * m));
   const out = {
     job_day_one: { is: Math.round((top + opay) * econ.full), how: 'the dearest board job (' + top + ') + the origin\'s bonus (' + opay + '), on FULL SHELVES (x' + econ.full + '), nobody knows you yet (x' + ren.from + '), a town that does not know you (x1)' },
     job_at_the_top: { is: JP.offer(big.z.pay, { add: opay, mult: econ.full, renown: ren.to, standing: best }), how: 'the dearest killing job (' + big.id + ', ' + big.r.pay + ') paid for the ' + menMax + ' men it deals a full company (x' + big.z.size + ' on its fights: ' + big.z.pay + '), on FULL SHELVES (x' + econ.full + ') at the top of CLOUT (x' + ren.to + ' at ' + ren.at + ') in a town that calls you family (x' + best + '): ' + raw(1) + (most && raw(1) > most ? ', held at the ceiling ' + most : '') },
@@ -245,7 +251,9 @@ function sums(T) {
     start_purse_least: { is: Math.min.apply(null, purse), how: 'the poorest start (the fight pit, bare shelves)' },
     start_purse_most: { is: Math.max.apply(null, purse), how: 'the richest start (the lab rats, full shelves)' },
     retinue_least: { is: Math.min.apply(null, ret), how: 'the cheapest of the eighteen who join the camp' },
-    retinue_most: { is: Math.max.apply(null, ret), how: 'the dearest of the eighteen' }
+    retinue_most: { is: Math.max.apply(null, ret), how: 'the dearest of the eighteen' },
+    a_dog_at_the_kennel: { is: dogAt(dog.price.crowns, 1), how: 'the ' + dog.name + ' (' + dog.price.aa + ', a real trained guard dog in working days, as every gun) at a kennel\'s ' + KP + ' (Battle Brothers\' kennel) and the market\'s own 1: ' + dogAt(dog.price.crowns, sz.camp) + ' at a camp\'s size, ' + dogAt(dog.price.crowns, sz.town) + ' at a town\'s, before its card and its standing' },
+    a_dog_bb_own: { is: dogAt(dog.worth_bb.crowns, 1), how: 'Battle Brothers\' own wardog (worth ' + dog.worth_bb.crowns + ' crowns) through the same kennel at ' + cpb + ' to one: ours is ' + (dog.price.crowns / dog.worth_bb.crowns).toFixed(2) + ' times it, kept by realism (ECONOMY NINE 12/6)' }
   };
   Object.keys(out).forEach(k => { out[k].paid = words(T, out[k].is); });
   return out;

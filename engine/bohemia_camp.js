@@ -140,9 +140,14 @@
   /* THE CAMP'S WORDS, FILLED (STAFF 5 12/4, rule 495(b), one thing one place): the camp's line (records/target/bb/retinue.json staff.words,
      a modder's) with each {key} from o; a key the file lacks says its caller's own fallback, and a {key} o lacks stays as it is. The map's
      moments, the end screen and the hall read the words through here, never a copy of this */
+  /* ECONOMY NINE 12/6 (ECONOMY SEVEN's NEXT (a), rule 495(b)): the filling is THE ONE LINE FILLER (engine/bohemia_money_words.js fill),
+     so a count of batteries in a camp line agrees with its number ('{n} batteries for {who}'s head.' says '1 battery' for one); this
+     body was a fourth copy of it. Node gates require it beside this file; every page that loads this book loads it first (gates/
+     one_battery_gate.js D5), so a line is never said unfilled */
+  function moneyWords() { var M = root.BohemiaMoneyWords; if (!M && typeof module !== 'undefined' && module.exports && typeof require !== 'undefined') { try { M = require('./bohemia_money_words.js'); } catch (e) {} } return M || null; }
   function word(key, o, fallback) {
-    var W = (STAFF && STAFF.words) || {}, t = typeof W[key] === 'string' ? W[key] : String(fallback || '');
-    return t.replace(/\{(\w+)\}/g, function (m, k) { return o && o[k] != null ? String(o[k]) : m; });
+    var W = (STAFF && STAFF.words) || {}, t = typeof W[key] === 'string' ? W[key] : String(fallback || ''), M = moneyWords();
+    return M ? M.fill(t, o) : t;
   }
   function bounty(heads, rnd) {
     var out = { batteries: 0, heads: 0, each: [] }, n = has('bounty_hunter') ? NUMS.bounty_hunter : null, k = Math.max(0, heads | 0);

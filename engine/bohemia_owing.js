@@ -181,7 +181,7 @@
     if (row.kind === 'favour')
       return row.who + ' gave you something for nothing, ' + times + '. Nobody has mentioned it yet.';
     if (row.kind === 'loan')
-      return row.who + ' lent you ' + (row.n === 1 ? 'a battery' : row.n + ' batteries')
+      return row.who + ' lent you ' + (root.BohemiaMoneyWords || require('./bohemia_money_words.js')).bat(row.n, 'a')   /* ECONOMY NINE 12/6: the one way a count is said */
            + ' on a handshake. You pay one back a night.';
     return row.who + ' let you stay on their ground without paying, ' + times + '.';
   }
@@ -237,7 +237,7 @@
     for (var i = 0; i < KINDS.length; i++) {
       var k = KINDS[i].kind, n = g.kinds[k] | 0;
       if (!n) continue;
-      bits.push(k === 'loan' ? (n + (n === 1 ? ' battery ' : ' batteries ') + SHORT[k])
+      bits.push(k === 'loan' ? ((root.BohemiaMoneyWords || require('./bohemia_money_words.js')).bat(n) + ' ' + SHORT[k])
                              : (n + ' ' + SHORT[k]));
     }
     return g.who + ': ' + bits.join(', ');

@@ -21,6 +21,8 @@
      T4 THE THREE BATTERIES ARE DEAD on disk: neither the drawing nor its pictures are in slices/; both are in the graveyard
         with their post-mortem; no live page, the baked demo included, names the drawing
      T6 the bands he was promised: everyday things 1 to 10, a man's night a few, the most one job can ever pay under 2,500
+     T7 THE DOG AT THE KENNEL (ECONOMY NINE 12/6): Battle Brothers' kennel at 0.75, the dog's worth by the guns' rule (its real price
+        in working days), the table's sum the page's own, Battle Brothers' own wardog through the same door carried beside it
    THE REAL PAGE (the demo and the alpha, a phone upright and sideways, started the way he starts it):
      C1 THE CREW SCREEN (the one CREW, a real tap on his second man): his night in words ('N BATTERIES A NIGHT'), whole, the
         number the crew screen's own line says
@@ -88,6 +90,21 @@ function data() {
   const every = ['goods.food.buy.value', 'goods.meds.buy.value', 'goods.rounds.buy.value', 'goods.tape.buy.value'].map(k => st[k]);
   ok('T6 everyday things 1 to 10 (the stall: ' + every.join(', ') + '); a man\'s night ' + S.a_mans_night_fed.is + ' fed, ' + S.a_hired_mans_night_first.is + ' to ' + S.a_hired_mans_night_top.is + ' fed and paid; the most one job can ever pay is ' + S.job_short_at_the_top.is + ' (ECONOMY SEVEN 12/4: push-the-pay killed, rule 466(c); the men raise counted, the ceiling holds it)',
     every.every(v => v >= 1 && v <= 10) && S.a_mans_night_fed.is <= 3 && S.a_hired_mans_night_top.is <= 12 && S.job_short_at_the_top.is <= 2500);
+  /* T7 THE DOG AT THE KENNEL (ECONOMY NINE 12/6: WORLD 26 opened the kennel, 12/5k; rule 499(h) Battle Brothers first, rule 459 realism
+     first). Battle Brothers' kennel is the doors and the discount: it sells its war dog every delivery at 0.75 of its worth, a market
+     beside a watch at the whole (hounds.json shops, ARMORY 4's read of fillStash). The worth is ours, by realism: a real trained guard
+     dog's price in working days, the one rule every gun is priced by (gun_street.json usd / day_usd x aa_a_day), so it cannot drift
+     away from the guns unseen. The table's sum is the page's own (the shelf's priceOf of crowns x P, then gearBuy at the town's size),
+     and Battle Brothers' own wardog through the same door is carried beside it */
+  try {
+    const H = JSON.parse(fs.readFileSync(path.join(ROOT, 'records/target/bb/hounds.json'), 'utf8')), G = JSON.parse(fs.readFileSync(path.join(ROOT, 'records/target/bb/gun_street.json'), 'utf8'));
+    const SPJ = JSON.parse(fs.readFileSync(path.join(ROOT, 'records/target/bb/stall_prices.json'), 'utf8')), SP = require(path.join(ROOT, 'engine/bohemia_stall_prices.js'));
+    const d = H.dogs.filter(x => x && !x.armored)[0], K = H.shops.value.kennel, M = H.shops.value.market, cpb = T.catalogs.crowns_per_battery;
+    const byGun = Math.round(d.price.usd / G.day_usd.value * G.aa_a_day.value), page = (tier) => SP.gearBuy(SPJ, Math.max(1, Math.round(d.price.crowns * K.P / cpb)), { tier: tier, shop: 'kennel' });
+    const dg = S.a_dog_at_the_kennel, bb = S.a_dog_bb_own, band = T.bands.gear_piece;
+    ok('T7 THE DOG AT THE KENNEL: the ' + d.name + ' is worth ' + d.price.aa + ' (its $' + d.price.usd + ' in working days, the guns\' rule: ' + byGun + '), crowns ' + d.price.crowns + ' at ' + cpb + ' to one; Battle Brothers\' kennel ' + K.P + ', its market ' + M.P + '; the table\'s ' + (dg && dg.is) + ' is the page\'s (' + page() + ', a camp ' + page('camp') + ', a town ' + page('town') + '), in its band; Battle Brothers\' own ' + (bb && bb.is) + ' beside it',
+      d.price.aa === byGun && d.price.crowns === d.price.aa * cpb && K.P === 0.75 && K.R === 0 && M.P === 1 && !!dg && !!bb && dg.is === page() && dg.is >= band.min && dg.is <= band.max && bb.is === Math.max(1, Math.round(d.worth_bb.crowns * K.P / cpb)) && dg.is > bb.is);
+  } catch (e) { ok('T7 THE DOG AT THE KENNEL read', false, String(e && e.message || e)); }
 }
 
 /* ---------------- the real page ---------------- */

@@ -148,7 +148,7 @@
       ? (' — ' + who.join(' and ') + (who.length === 1 ? ' noticed' : ' noticed'))
       : '';
     var cost = (s && s.saved > 0)
-      ? (', and it kept ' + (s.saved === 1 ? 'a battery' : s.saved + ' batteries')
+      ? (', and it kept ' + (root.BohemiaMoneyWords || require('./bohemia_money_words.js')).bat(s.saved, 'a')   /* ECONOMY NINE 12/6: the one way a count is said */
          + ' out of their hands')
       : '';
     return head + cost + tail + '.';

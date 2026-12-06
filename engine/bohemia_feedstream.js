@@ -169,7 +169,7 @@
     return out;
   }
 
-  function battery(n) { return n === 1 ? 'one battery' : (n + ' batteries'); }
+  function battery(n) { return (root.BohemiaMoneyWords || require('./bohemia_money_words.js')).bat(n, 'one'); }   /* ECONOMY NINE 12/6 (rule 495(b)): the one way a count of batteries is said */
 
   /* ---------------------------------------------------------------------------
      3. AMBIENT LIFE, KEYED OFF WHAT EXISTS -- which is the half of his ruling a

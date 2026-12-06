@@ -18,7 +18,7 @@
         the four engine modules that say 'a battery' in prose (feed stream, owing, own power, power build) and what is left of their
         copies in the city page (PLUMBER 9 loaded them by src 12/4: 11 -> 7); the count is held at HELD and may only go down
      D4 ONE LINE FILLER: the boss, ui-materials, raft and crew-camp fillers call BohemiaMoneyWords.fill (the camp moments' copy went with
-        STAFF 5 12/4); no copy of the old body is left in slices/
+        STAFF 5 12/4), and the camp book's own word() fills through it (ECONOMY NINE 12/6); no copy of the old body is left in slices/
      D5 EVERY PAGE LOADS IT BEFORE IT IS ASKED: each page that loads a module calling it, or calls it itself, loads
         engine/bohemia_money_words.js before that module and before its own first script block
      D6 THE DATA'S LINES: every '{k} batteries' template in the live data (records/target), filled with k = 1, says '1 battery'
@@ -46,7 +46,7 @@ const MWSRC = read('engine/bohemia_money_words.js');
 function loadMW(src) { const box = {}; const m = { exports: {} }; new Function('module', 'require', 'window', 'globalThis', src)(m, require, undefined, box); return m.exports; }
 const MW = loadMW(MWSRC);
 const MWP = loadMW(MWSRC.replace('function agree(t, o) {', 'function agree(t, o) { return String(t == null ? "" : t);'));
-const HELD = 7;   /* 11 -> 7 (12/4): PLUMBER 9 loaded the economy's modules by src, their pasted copies in the city page went */   /* D3: the hand-made singulars outside the module (12/4): may only go down */
+const HELD = 2;   /* 11 -> 7 (12/4): PLUMBER 9 loaded the economy's modules by src, their pasted copies in the city page went; 7 -> 2 (ECONOMY NINE 12/6): the feed stream, owing and own power ask bat(); the two left count buildings in prose (power build say(), the city's prodLine), WORDS' */   /* D3: the hand-made singulars outside the module (12/4): may only go down */
 
 /* ---------------- THE RULE ---------------- */
 function d1(M) {
@@ -85,13 +85,15 @@ const MONEYWORD = /\b(battery|BATTERY)\b/;
   const OLD = /function fill\(t, [oc]\) \{ return String\(t/;
   const four = { 'slices/bohemia_bosses.js': 'root.BohemiaMoneyWords.fill(t, o)',
                  'slices/bohemia_ui_materials.js': 'window.BohemiaMoneyWords.fill(t, o)', 'slices/bohemia_rain_raft.js': 'root.BohemiaMoneyWords.fill(t, c)',
-                 'slices/bohemia_crew_camp.js': 'root.BohemiaMoneyWords.fill(t, o)' };   /* the camp moments' copy went with STAFF 5 12/4 (the camp book fills its own words) */
+                 'slices/bohemia_crew_camp.js': 'root.BohemiaMoneyWords.fill(t, o)',
+                 'engine/bohemia_camp.js': 'M ? M.fill(t, o) : t' };   /* the camp moments' copy went with STAFF 5 12/4 (the camp book fills its own words); the camp book's own fill is the one from ECONOMY NINE 12/6 */
   const miss = Object.keys(four).filter(f => { const s = read(f); return OLD.test(s) || s.indexOf(four[f]) < 0; });
   fs.readdirSync(path.join(ROOT, 'slices')).filter(f => /^bohemia_.*\.js$/.test(f) && !four['slices/' + f] && /function fill\(t, o\) \{ return String\(t \|\| ''\)\.replace/.test(read('slices/' + f))).forEach(f => miss.push('slices/' + f + ' (a copy of the old body)'));
-  ok('D4 ONE LINE FILLER: the boss, ui-materials, raft and crew-camp fillers call the one (' + (4 - Object.keys(four).filter(f => miss.indexOf(f) >= 0).length) + ' of 4), the old body nowhere', !miss.length, miss.join(', '));
+  ok('D4 ONE LINE FILLER: the boss, ui-materials, raft, crew-camp and camp-book fillers call the one (' + (Object.keys(four).length - Object.keys(four).filter(f => miss.indexOf(f) >= 0).length) + ' of ' + Object.keys(four).length + '), the old body nowhere', !miss.length, miss.join(', '));
 }
 {
-  const callers = fs.readdirSync(path.join(ROOT, 'slices')).filter(f => /^bohemia_.*\.js$/.test(f) && /BohemiaMoneyWords\./.test(read('slices/' + f)));
+  const callers = fs.readdirSync(path.join(ROOT, 'slices')).filter(f => /^bohemia_.*\.js$/.test(f) && /BohemiaMoneyWords\./.test(read('slices/' + f)))
+    .concat(fs.readdirSync(path.join(ROOT, 'engine')).filter(f => /\.js$/.test(f) && f !== 'bohemia_money_words.js' && /BohemiaMoneyWords\b/.test(read('engine/' + f))).map(f => '../engine/' + f));   /* ECONOMY NINE 12/6: an engine book that fills through it (the camp's words) */
   const pages = ['BOHEMIA_CITY_WORLD', 'BOHEMIA_SETTLEMENT_SCREEN', 'BOHEMIA_FIGHT', 'BOHEMIA_ALPHA_0_9', 'BOHEMIA_DEMO', 'BOHEMIA_ROSTER_SCREEN', 'BOHEMIA_SPOILS_SCREEN', 'BOHEMIA_STASH_SCREEN', 'BOHEMIA_OVER_THE_RIDGE_10_18_26'];
   const bad = [];
   pages.forEach(p => { const f = 'slices/' + p + '.html'; if (!fs.existsSync(path.join(ROOT, f))) return; const s = read(f);

@@ -24,7 +24,7 @@
   /* Battle Brothers' straight line through its two prices, times the lesson's share of the course, times the town */
   function crowns(level) { var C = (Y && Y.course_crowns) || { l1: 253, l10: 1106 }; return C.l1 + (C.l10 - C.l1) / 9 * (Math.max(1, level | 0) - 1); }
   function price(L, level, mult) { return Math.max(1, Math.round(crowns(level) * (+L.of_course || 1) * (mult > 0 ? mult : 1) / ((Y && Y.crowns_per_battery) || 10))); }
-  function fill(t, o) { return String(t || '').replace(/\{(\w+)\}/g, function (m, k) { return o[k] != null ? String(o[k]) : m; }); }
+  function fill(t, o) { return root.BohemiaMoneyWords.fill(t, o); }   /* ECONOMY NINE 12/6 (rule 495(b), THE ONE BATTERY D4): the one line filler, never a copy of its body */
   function fightsWord(n) { return n === 1 ? 'fight' : n + ' fights'; }
   function W() { return (Y && Y.words) || {}; }
   function manName(m) { return m.main ? 'YOU' : String(m.name).toUpperCase(); }
