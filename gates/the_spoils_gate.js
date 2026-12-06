@@ -212,7 +212,7 @@ const TYPE = { '.html': 'text/html', '.js': 'text/javascript', '.png': 'image/pn
     let perk = null;
     if (r0 && r0.points > 0) {
       await RL.locator('#pick').tap(); await p.waitForTimeout(250);
-      const first = RL.locator('#bag [data-perk]').first();   /* RE-AIMED UI 10/25 ([the company screen, Battle Brothers simple]): the perks are on the PERK tab beside him */ perk = await first.getAttribute('data-perk'); await first.tap(); await p.waitForTimeout(300);
+      const first = RL.locator('#bag [data-perk]').first();   /* RE-AIMED UI 10/25 ([the company screen, Battle Brothers simple]): the perks are on the PERK tab beside him */ perk = await first.getAttribute('data-perk'); await first.tap(); await p.waitForTimeout(300); await RL.locator('#bag [data-perk="' + perk + '"]').first().tap(); await p.waitForTimeout(300);   /* RE-AIMED PERKS 6 12/6 (rule 531(a)): the second tap takes it */
     }
     const took = R ? await R.evaluate(() => { const S = BohemiaRosterScreen.state, m = S.crew.find(x => x.main); return m.perks.slice(); }) : [];
     ok('    he takes a perk (a real tap), and it is kept', !!perk && took.indexOf(perk) >= 0 && (JSON.parse(await p.evaluate(() => localStorage.getItem('bohemia.climb.v1')) || '{}')[(await R.evaluate(() => BohemiaRosterScreen.state.crew.find(x => x.main).name))] || {}).perks.indexOf(perk) >= 0, perk);

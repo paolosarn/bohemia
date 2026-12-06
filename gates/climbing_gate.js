@@ -90,10 +90,11 @@ const srv = http.createServer((rq, rs) => {
   const tiers = await p.evaluate(ids => ids.map(id => BohemiaRoster.data.perkRows.find(r => r.id === id).tier), ch);
   ok('  only tier one opens to his first point (Battle Brothers\' tiers)', ch.length === 9 && tiers.every(t => t === 1), ch.length + ' choices');
   const want = ch[0];
+  await p.click('.plist button[data-perk="' + want + '"]'); await p.waitForTimeout(300);   /* RE-AIMED PERKS 6 12/6 (rule 531(a)): the first tap shows it, the second takes it */
   await p.click('.plist button[data-perk="' + want + '"]'); await p.waitForTimeout(300);
   const took = await p.evaluate(n => { const m = BohemiaRosterScreen.state.crew.find(x => x.name === n); return { perks: m.perks, pts: m.points, txt: document.querySelector('#card .perks').textContent,
     post: (window.__rosterLog || []).filter(x => x.act === 'perk').length, small: [].filter.call(document.querySelectorAll('#card button'), e => { const r = e.getBoundingClientRect(); return r.width > 0 && Math.min(r.width, r.height) < 44; }).length }; }, top.name);
-  ok('tap a perk and he has it, the point spent, the game told', took.perks[0] === want && took.pts === 0 && took.post === 1, took.txt);
+  ok('tap a perk twice and he has it, the point spent, the game told', took.perks[0] === want && took.pts === 0 && took.post === 1, took.txt);
   ok('  every button on the card is 44 on his phone', took.small === 0, took.small + ' small');
   await p.screenshot({ path: proofShot(path.join(ROOT, 'slices/vote/RUN2_CLIMBING_AFTER_10_10.png')) });
   /* it keeps: a fresh open still has him at level 2 with the perk */

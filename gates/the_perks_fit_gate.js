@@ -17,7 +17,8 @@
         line stands clear of the phone and whole, after the first pick and the last; PLANTED upright: the line's narrowing taken away
      P1 NOTHING SCROLLS: the page is no taller than the glass; every perk card inside the glass, none under the phone; the said line
         lies on no card and not under the phone; every card's name 11 px or more; every card its picture
-     P2 A PERK IS TAKEN ON PURPOSE: where the cards carry their words, one tap takes it; where they are pictures and names, the first
+     P2 A PERK IS TAKEN ON PURPOSE (RE-AIMED PERKS 6 12/6, rule 531(a): never one tap): where the cards carry their words, the first tap
+        lights it and says it, the second takes it; where they are pictures and names, the first
         tap lights the card and says its own words whole in the said line (the perk's name and its line from the data, letter for
         letter), nothing taken and no card moved, and the second tap takes it
      P3 nothing threw
@@ -130,8 +131,11 @@ async function side(profile) {
     await tap('#plist button[data-perk="' + pick + '"]');
     const t1 = await rf.evaluate(id => { const m = BohemiaRosterScreen.state.crew[BohemiaRosterScreen.state.sel], b = document.querySelector('#plist button[data-perk="' + id + '"]');
       return { took: m.perks.indexOf(id) >= 0, pts: m.points, lit: !!b && b.classList.contains('pklit'), said: document.getElementById('said').textContent, perkTab: !!document.getElementById('plist') }; }, pick);
-    if (!A.tight) {
-      ok('P2 ' + name + ': the cards carry their words, so one tap takes the perk (' + pick + ')', t1.took && t1.pts === before.pts - 1, JSON.stringify(t1));
+    if (!A.tight) {   /* RE-AIMED PERKS 6 12/6 (rule 531(a), Paolo 12/6: 'I accidentally picked a perk I didn't want'): never one tap, on any glass */
+      await tap('#plist button[data-perk="' + pick + '"]');
+      const t2 = await rf.evaluate(id => { const m = BohemiaRosterScreen.state.crew[BohemiaRosterScreen.state.sel]; return { took: m.perks.indexOf(id) >= 0, pts: m.points, said: document.getElementById('said').textContent }; }, pick);
+      ok('P2 ' + name + ': the cards carry their words, and still the first tap on ' + pick + ' only lights it and says it, nothing taken; the second takes it ("' + t2.said + '")',
+        !t1.took && t1.pts === before.pts && t1.lit && /TAP IT AGAIN/i.test(t1.said) && t2.took && t2.pts === before.pts - 1, JSON.stringify({ t1, t2 }));
     } else {
       const A1 = await rf.evaluate(READ), moved = A1.cards.some((c, i) => JSON.stringify(c.r) !== JSON.stringify(A.cards[i].r)), on1 = A1.cards.filter(c => ov(A1.said, c.r)).length;
       const whole = !!rowOf && t1.said.indexOf(String(rowOf.name).toUpperCase()) === 0 && t1.said.indexOf(rowOf.skin) > 0;

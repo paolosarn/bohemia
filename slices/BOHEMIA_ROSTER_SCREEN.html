@@ -170,6 +170,7 @@ button{font:inherit;color:inherit}
 .pk1{display:inline-flex;align-items:center;gap:3px;margin:2px 6px 0 0;white-space:nowrap}
 .pki{width:24px;height:24px;flex:0 0 auto;image-rendering:auto;vertical-align:middle}
 .plist button{display:flex;align-items:center;gap:6px}.plist button .pki{width:32px;height:32px}.plist button .pkt{display:block;min-width:0}
+.plist button.pklit{outline:2px solid #e6c475;outline-offset:-2px}   /* PERKS 6 (rule 531(a)): the card the first tap lit, on every glass (the tight glass's own rule is the same, slices/bohemia_ui_no_scroll.js) */
 #ghost{position:fixed;pointer-events:none;z-index:50;opacity:.85;display:none;padding:4px 6px;background:#2e241a;border:1px solid var(--gold);border-radius:3px;font-size:10px}
 canvas[data-face=fresh]{image-rendering:auto}   /* the fresh portrait is a render: a 128 shown at 44 css px scales smooth, never nearest (RUN TWO 10/18) */
 /* A PHONE ON ITS SIDE, A TABLET, A COMPUTER: Battle Brothers' own shape, him on the left, the stash on the right, the
@@ -1213,7 +1214,10 @@ function tapGood(i, it){
   window.__GOOD_TAPPED = {id:it.trade, i:i, rank:(R || []).map(function(o){ return o.unknown ? {name:o.name, unknown:true} : {name:o.name, v:o.v, rank:o.rank, src:o.src}; })};
 }
 /* ==== end __TRADE_GOODS_CARRIED__ ==== */
-/* the perks he may take now, on the PERK tab beside him: one tap takes it (its words are on the button) */
+/* the perks he may take now, on the PERK tab beside him. AMENDED 12/6 (PERKS 6, VAMILY rule 531(a), Paolo 12/6: 'I accidentally picked a
+   perk I didn't want... this is basically Iron Man mode so I can't go back'): THE TAP THAT TAKES IT IS NEVER ONE TAP. MEASURED: with the
+   words on the card (any glass where the nine fit) one tap took the perk; only the tight glass asked twice. Now on every glass the first
+   tap lights the card and says its words, the second takes it (the stall's way, rule 249). Gate: gates/the_perks_fit_gate.js P2 */
 /* FINISHER 11/2 (ask line 179, rule 252(c): 'I don't want a single perk without an icon'): the perk's picture, COOK's fifty from the
    master rig (slices/perk_icons/<id>.png, one for every id of perks.json); a perk with no picture shows its words alone */
 function perkIcon(id, px){ if(!id || !/^[a-z0-9_]+$/.test(id)) return null; var im = document.createElement('img'); im.className = 'pki'; im.alt = ''; im.width = px; im.height = px;
@@ -1225,7 +1229,6 @@ function perkIcon(id, px){ if(!id || !/^[a-z0-9_]+$/.test(id)) return null; var 
    Then the card's words are not on the button, so one tap cannot take it: the first tap lights the card and says its words in the
    said line, the second takes it (the stash's own two taps on this screen: one shows, the second puts it on; Battle Brothers' perk
    tree is pictures, its words on the hover). With the words on the card (every other glass) one tap takes it, as before. */
-function perkTight(){ return document.body.classList.contains('ns-pk'); }
 function drawPerks(m, el){
   var pl = document.createElement('div'); pl.className = 'plist'; pl.id = 'plist';
   if(S.pkLit && S.pkLit.man !== S.sel) S.pkLit = null;
@@ -1234,9 +1237,9 @@ function drawPerks(m, el){
     var ic = perkIcon(r.id, 32); if(ic) x.appendChild(ic);
     var tx = document.createElement('span'); tx.className = 'pkt'; tx.textContent = r.name; var i2 = document.createElement('i'); i2.textContent = r.skin; tx.appendChild(i2); x.appendChild(tx);
     x.addEventListener('click', function(){
-      if(perkTight() && !(S.pkLit && S.pkLit.id === r.id && S.pkLit.man === S.sel)){   /* __THE_PERKS_FIT__: the first tap shows it */
+      if(!(S.pkLit && S.pkLit.id === r.id && S.pkLit.man === S.sel)){   /* PERKS 6 (rule 531(a)): on every glass the first tap shows it, the second takes it */
         S.pkLit = {id:r.id, man:S.sel}; [].forEach.call(pl.querySelectorAll('button'), function(b){ b.classList.toggle('pklit', b === x); });
-        say('<b>' + esc(String(r.name).toUpperCase()) + '</b> ' + esc(r.skin) + ' <b>TAP IT AGAIN TO TAKE IT</b>', true); return; }   /* draft:true */
+        say('<b>' + esc(String(r.name).toUpperCase()) + '</b> ' + (document.body.classList.contains('ns-pk') ? esc(r.skin) + ' ' : '') + '<b>TAP IT AGAIN TO TAKE IT</b>', true); return; }   /* draft:true; its words are on the card where they fit */
       S.pkLit = null;
       if(!C.takePerk(m, r.id)) return; saveClimb(); post('perk', {who:m.name, perk:r.id}); sfx('equip');
       say(m.name + ' took ' + r.name + '.' + (m.points > 0 ? ' ' + m.points + ' more to take.' : '')); draw(); });

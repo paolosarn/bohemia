@@ -185,7 +185,7 @@ async function levelUpLegs(d) {
         const nx = await rf.evaluate(() => { const b = document.getElementById('raise'); if (b && !b.disabled) return null; const f = document.querySelector('#levelup button[data-raise]:not(.on)'); return f ? f.dataset.raise : null; });
         if (!nx) break; r = await tapIn(d, rf, '#levelup button[data-raise="' + nx + '"]'); if (r !== true) break; await sleep(300); }
       if (r === true || r === null) r = await tapIn(d, rf, '#raise'); }
-    else r = await tapIn(d, rf, '#plist button[data-perk="' + st.perk[0] + '"]');
+    else { r = await tapIn(d, rf, '#plist button[data-perk="' + st.perk[0] + '"]'); if (r === true) { await sleep(300); r = await tapIn(d, rf, '#plist button[data-perk="' + st.perk[0] + '"]'); } }   /* RE-AIMED PERKS 6 12/6 (rule 531(a)): two taps take a perk */
     if (r !== true) { stuck = 'a pick ' + r; break; }
     picks++; await sleep(1100);
   }

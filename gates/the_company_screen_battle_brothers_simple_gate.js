@@ -33,6 +33,8 @@ const ROOT = path.dirname(__dirname);
 const T = require(path.join(ROOT, 'tools', 'bohemia_ui_company_screen_count.js'));
 const PORT = 8917;   /* a port no other gate holds (8873 is three gates') */
 /* THE 10/25 SCREEN, measured with the same counter before anything changed (3493e132; records/BOHEMIA_UI_THE_COMPANY_SCREEN_BATTLE_BROTHERS_SIMPLE_10_25_26.md) */
+/* RE-AIMED PERKS 6 12/6 (rule 531(a), Paolo 12/6: 'I accidentally picked a perk I didn't want'): taking his perk is two taps now, on purpose, so
+   the first four steps may take the 10/25 screen's count plus that one tap */
 const BEFORE = { phone: { open: 132, third: 169, four: 10, scrolls: 2 }, computer: { open: 132, third: 169, four: 10, scrolls: 0 } };   /* four: the taps for the first four steps (open, the third man, the armour, his level); the fifth was impossible */
 /* THE BUDGET: this round's screen counts 98 open and 121 with a man picked (his PERK tab waiting) on both; the gate holds the gain, a little room
    for a word added where it earns its place, never back toward the 10/25 screen (rule 178: a gate is a floor) */
@@ -138,7 +140,7 @@ async function run(b, name, prof, screen, quiet) {
     leg('raised', rose && up.rolls === 0, '  three taps and RAISE THEM raise exactly those three by their rolls', keys.map(k => k + ' ' + lv.stats[k] + '->' + up.stats[k]).join(', '));
     leg('perk_tab', up.perk && up.view === 'level', '  his perk stands beside him on LEVEL UP (UI SIX, rule 508: the bag and the level-up are two sides, toggled)');
     const pid = await fr.evaluate(() => document.querySelector('#plist button').dataset.perk);
-    await tap('#plist button');
+    await tap('#plist button[data-perk="' + pid + '"]'); await tap('#plist button[data-perk="' + pid + '"]');   /* RE-AIMED PERKS 6 12/6 (rule 531(a)): the first tap shows it, the second takes it */
     const pk = await fr.evaluate(n => { const m = BohemiaRosterScreen.state.crew.find(m => m.name === n); return { perks: m.perks.slice(), points: m.points, plus: !!document.querySelector('.cell.sel i.up') }; }, T.THIRD);
     await tap('#viewflip[data-view="bag"]');   /* rule 508: one tap to the bag */
     /* the best armour: the body piece whose own number is highest, read off the tiles as a stranger reads them */
@@ -191,7 +193,7 @@ async function run(b, name, prof, screen, quiet) {
     const feed = await page.evaluate(n => window.BOHEMIA_FEED.posts.filter(p => p.txt.indexOf(n) >= 0).map(p => p.txt), T.FIFTH);
     leg('feed', feed.length === 1, '  the phone\'s feed says it', feed[0]);
     /* the path, counted */
-    leg('taps', R.four <= BEFORE[name].four && R.taps <= R.four + 3 && R.scrolls === 0, '  THE STRANGER\'S PATH: ' + R.taps + ' taps in all, ' + R.four + ' for the first four steps, ' + R.scrolls + ' scrolls, every press on the glass (the 10/25 screen: ' + BEFORE[name].four + ' taps and ' + BEFORE[name].scrolls + ' scrolls for the first four, the fifth impossible)');
+    leg('taps', R.four <= BEFORE[name].four + 1 && R.taps <= R.four + 3 && R.scrolls === 0, '  THE STRANGER\'S PATH: ' + R.taps + ' taps in all, ' + R.four + ' for the first four steps, ' + R.scrolls + ' scrolls, every press on the glass (the 10/25 screen: ' + BEFORE[name].four + ' taps and ' + BEFORE[name].scrolls + ' scrolls for the first four, the fifth impossible)');
     /* YOU have no DISMISS */
     await fr.evaluate(() => BohemiaRosterScreen.choose(BohemiaRosterScreen.state.crew.findIndex(m => m.main))); await page.waitForTimeout(200);
     leg('you', await fr.evaluate(() => !document.getElementById('dismiss') && BohemiaRosterScreen.dismiss(BohemiaRosterScreen.state.crew.findIndex(m => m.main)) === false), '  YOU have no DISMISS, and the call refuses him');
