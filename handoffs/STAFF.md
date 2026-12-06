@@ -1,6 +1,6 @@
 STAFF 7 (staff7-01gkdyuz, took over from STAFF 5's block; STAFF 6 died on a tap before it built anything): rule 515(b), rules 480,
 482, 495, 499(h), 512. Written only by this lane.
-*** 12/6 LATEST -- BUILD 12/6c - THE CAMP RIDES WITH YOU ON THE ROAD (b9a8d6ebd), BUILT, NOT YET SEEN (rule 515(b), the coordinator's (1)).
+*** 12/6 LATEST -- BUILD 12/6d, ON BUILD 12/6c - THE CAMP RIDES WITH YOU ON THE ROAD (b9a8d6ebd), BUILT, NOT YET SEEN (rule 515(b), the coordinator's (1)).
 Record: records/BOHEMIA_STAFF_SEVEN_THE_CARAVAN_ON_THE_ROAD_12_6_26.md. VOTE staff7-the-caravan-on-the-road-12-6. ***
 WHICH FIGHTS HAVE THE CAMP: one table, records/target/bb/retinue.json staff.value.in_fight (by_kind -> road | camp | den | town |
 inside | pit, each with camp true/false and his ear's line). engine/bohemia_camp.js fightKind(d) / inFight(d); the shell's door asks it
@@ -14,8 +14,17 @@ tools/bohemia_staff_the_caravan_on_the_phone.js [--alpha] Q1-Q3; bench tools/boh
 crew: 65% -> 90% won, the camp 1.10 dead a fight -> 0).
 FOR COMBAT ELEVEN (asks row 911): they stand still at the back (Battle Brothers' donkeys); the fight needs no fight kind. JOBS (row 912):
 Battle Brothers' escort pay (half for a donkey lost) on a haul's raid.
-NEXT, IN ORDER: STAFF 5's (1) the Cook and the Alchemist when food has kinds and the game crafts; (2) the Agent and the Quartermaster with
-their owners; (3) the camp-ambush board C2 (is the camp ever in front of his line there).
+*** 12/6 BUILD 12/6d - A JOB AT A DEN LEAVES THE CAMP BEHIND TOO: 24 of 34 job kinds run as legs and every leg came as 'road'; the
+leg's own where ('spot' / 'road' / 'far', 'again' resolved) now rides the hand-over (bohemia_job_kinds.js legGo -> msg.legGo, fightsOf
+go; the read and the opener carry it); 'contract:leg:spot' = den. Record s7. Counted: 13 kinds of job fight bring the camp, 22 leave it,
+1 town. ***
+STAFF 5's NEXT, MEASURED 12/6 (rule 12): (1) food is still one count (bohemia.supplies.v1) and nothing crafts: the Cook and the Alchemist
+keep their stand-ins; (2) no town card reads a town from afar (the phone shows the valley's top two jobs for everyone, rule 148) and
+bohemia_stash.js carryCap is read by nothing: the Agent and the Quartermaster stay shut, their owners named in their rows; (3) ANSWERED
+by CAMP SIX's gate C3: at camp 9 of 9 stand behind his front column.
+NEXT, IN ORDER: (1) measure 'most of them will' in play: a long walk of the demo counting hand-overs by the camp book's verdict; (2) with
+COMBAT ELEVEN's still camp in (row 911), re-run the bench (tools/bohemia_staff_seven_the_caravan_bench.js) and BESTIARY's standing
+numbers: the camp dead a fight; (3) STAFF 5's (1) and (2) the day their premises land.
 [bb Battle Brothers: the wagons stand only when the fight comes to the caravan; a donkey lost halves the escort's pay]
 [analog horror: the cook's radio left on in the cart a block back, playing to nobody while the company goes into the lair]
 

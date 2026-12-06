@@ -4,7 +4,8 @@
 // --alpha), upright, the cook, the blacksmith and the surgeon hired:
 //   Q1 a crew on the road (the map's one hand-over, as a road event sends it): the card before the fight says the camp's 3 stand at the
 //      back (data-camp 1) and its YOU row is his 3 men and the camp's 3; FALL BACK
-//   Q2 a job's lair (contract:<id>:lair): the card says the camp waits behind (data-camp 0), YOU his 3 men only; ENGAGE: the fight stands NONE of the camp
+//   Q2 a job's lair (contract:<id>:lair), and a job leg at a spot (legGo 'spot'): the card says the camp waits behind (data-camp 0),
+//      YOU his 3 men only; ENGAGE the lair: the fight stands NONE of the camp
 //      (the shell's door handed no staff) and his fighters fill the places; won
 //   Q3 the road again, ENGAGE: the fight stands all three at the back; the cook falls; won: the end screen's row under her face says what
 //      it costs from now on ('NO COOK NOW: ...') and the price of the next one ('... ANOTHER COOK FOR 200 BATTERIES.')
@@ -24,11 +25,12 @@ setTimeout(() => { console.log('DEADLINE'); process.exit(3); }, 540000);
   const p = d.page, fr = d.fr, errs = []; p.on('pageerror', e => errs.push(String(e).slice(0, 200)));
   const shot = async (name) => { const f = path.join(OUTD, TAG + '_upright_' + name + '.png'); await p.screenshot({ path: f }); (R.png = R.png || []).push(path.relative(ROOT, f)); };
   /* the map's one hand-over, as his walking meets it (meetWalk: the card asks first) */
-  const meet = (why, label) => fr.evaluate(o => { let w = [city.x, city.y]; try { w = roadWhere(); } catch (e) {}
+  const meet = (why, label, legGo) => fr.evaluate(o => { let w = [city.x, city.y]; try { w = roadWhere(); } catch (e) {}
     const party = { count: 4, faction: 'brigands', days: 3, difficulty: 1 }; try { party.word = partyWord(4); } catch (e) {}
     try { CITY_CONTACT_POSTED = false; LOOP.fighting = null; } catch (e) {}
     const msg = { type: 'BOHEMIA_CITY_ENCOUNTER', label: o.label, faction: null, draft: true, roster: [1, 2, 3, 4].map(() => ({ arch: 'human' })), party: party, street: true, why: o.why, at: { gx: w[0] | 0, gy: w[1] | 0 } };
-    return meetWalk(function () { return cityHandOver(msg); }); }, { why, label });
+    if (o.legGo) msg.legGo = o.legGo;   /* a job leg's where, as slices/bohemia_job_kinds.js fight() hands it */
+    return meetWalk(function () { return cityHandOver(msg); }); }, { why, label, legGo: legGo || null });
   /* the card, once its rows are dealt (the fight's own door, asked with the fight's kind: YOU is who stands) */
   const card = async () => { let c = null; for (let i = 0; i < 60; i++) { c = await fr.evaluate(() => { const e = document.querySelector('#meetcard .mccamp'), y = document.querySelector('#meetcard .mco-row[data-side="you"]');
       return document.getElementById('meetcard') ? { up: true, camp: e ? e.dataset.camp : null, why: e ? e.dataset.why : null, says: e ? e.textContent : null, you: y && y.children.length ? y.children.length : null } : null; });
@@ -47,6 +49,8 @@ setTimeout(() => { console.log('DEADLINE'); process.exit(3); }, 540000);
     /* Q1 */
     await meet('road:staff7', 'Raiders on the road'); R.road = await card(); await p.waitForTimeout(600); await shot('the_caravan_card_on_the_road');
     await fr.evaluate(() => MEET_DONE(false)); await p.waitForTimeout(2500);
+    /* Q2b a job's leg at a spot (the den, the pen, the ruin: legGo 'spot'): the camp waits behind there too; FALL BACK */
+    await meet('contract:staff7leg:leg0', 'The pen', 'spot'); R.legSpot = await card(); await fr.evaluate(() => MEET_DONE(false)); await p.waitForTimeout(2500);
     /* Q2 */
     await meet('contract:staff7:lair', 'Their lair'); R.lair = await card(); await p.waitForTimeout(600); await shot('the_caravan_card_at_a_lair');
     await fr.evaluate(() => MEET_DONE(true));
@@ -60,6 +64,7 @@ setTimeout(() => { console.log('DEADLINE'); process.exit(3); }, 540000);
     await fr.evaluate(() => MEET_DONE(true));
     c = await fightUp(); if (!c) throw new Error('the road fight never stood');
     R.roadFight = await c.evaluate(() => { const m = FIGHT.S.units.filter(u => u.side === 'you'); return { staff: m.filter(u => u.staff).map(u => u.staffId), fighters: m.filter(u => !u.staff && !u.dog).length }; });
+    await p.waitForTimeout(2500); await shot('the_caravan_road_fight');   /* the camp at the back of the road fight, as the board stands it */
     await c.evaluate(() => { const S = FIGHT.S; S.units.filter(u => u.staff && u.staffId === 'cook').forEach(u => { u.hp = 0; u.dead = true; }); S.units.filter(u => u.side === 'them').forEach(u => { u.dead = true; }); S.over = true; S.result = 'won'; showOver('won'); });
     sp = await spoils(); if (!sp) throw new Error('the road end screen never opened');
     await p.waitForTimeout(1500);
@@ -71,11 +76,11 @@ setTimeout(() => { console.log('DEADLINE'); process.exit(3); }, 540000);
   } catch (e) { R.err = String(e && e.message || e).slice(0, 300); }
   const lines = (R.row && R.row.lines) || [];
   R.Q1 = !!R.road && R.road.camp === '1' && R.road.why === 'road' && /3 stand at the back/.test(R.road.says || '') && R.road.you === 6;
-  R.Q2 = !!R.lair && R.lair.camp === '0' && R.lair.why === 'den' && R.lair.you === 3 && !!R.lairFight && R.lairFight.staff === 0 && !!R.lairDoor && (R.lairDoor.staff || []).length === 0;
+  R.Q2 = !!R.lair && R.lair.camp === '0' && R.lair.why === 'den' && R.lair.you === 3 && !!R.legSpot && R.legSpot.camp === '0' && R.legSpot.you === 3 && !!R.lairFight && R.lairFight.staff === 0 && !!R.lairDoor && (R.lairDoor.staff || []).length === 0;
   R.Q3 = !!R.roadFight && R.roadFight.staff.length === 3 && lines.some(t => /^NO COOK NOW: /.test(t)) && lines.some(t => /ANOTHER COOK FOR \d+ BATTERIES\./.test(t)) && !!R.after && R.after.retinue.indexOf('cook') < 0;
   R.P = !R.err && !errs.length; R.errs = errs.slice(0, 3);
   console.log(JSON.stringify({ Q1: R.Q1, Q2: R.Q2, Q3: R.Q3, P: R.P }));
-  console.log('  ' + JSON.stringify({ hired: R.hired, road: R.road, lair: R.lair, lairFight: R.lairFight, lairDoor: R.lairDoor && { staff: R.lairDoor.staff, why: R.lairDoor.camp && R.lairDoor.camp.why }, roadFight: R.roadFight, row: R.row, err: R.err, errs: R.errs }).slice(0, 2400));
+  console.log('  ' + JSON.stringify({ hired: R.hired, road: R.road, legSpot: R.legSpot, lair: R.lair, lairFight: R.lairFight, lairDoor: R.lairDoor && { staff: R.lairDoor.staff, why: R.lairDoor.camp && R.lairDoor.camp.why }, roadFight: R.roadFight, row: R.row, err: R.err, errs: R.errs }).slice(0, 2400));
   fs.writeFileSync(path.join(OUTD, 'the_caravan_' + TAG + '.json'), JSON.stringify(R, null, 1));
   await d.close().catch(() => {});
   process.exit(R.Q1 && R.Q2 && R.Q3 && R.P ? 0 : 1);

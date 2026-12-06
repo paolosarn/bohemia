@@ -6,11 +6,12 @@
    of the caravan: WHICH FIGHTS HAVE THE CAMP and WHAT A LOSS COSTS; COMBAT owns where they stand, CAMP where they come from, BESTIARY
    who of theirs goes for them (records/BOHEMIA_CAMP_SIX_..._12_5_26.md s5, records/BOHEMIA_BESTIARY_NINE_..._12_5_26.md s3).
      K1 EVERY FIGHT THE GAME STARTS IS IN THE TABLE: every hand-over 'why' head the map and its modules send (BOHEMIA_CITY_ENCOUNTER),
-        and every job fight part (fight(job, 'x'), fightsOf's add(.., 'x')), has its row in records/target/bb/retinue.json
+        every job fight part (fight(job, 'x'), fightsOf's add(.., 'x')) and every job leg's where (the job kinds' legs: 'contract:leg:spot',
+        road, far) has its row in records/target/bb/retinue.json
         staff.in_fight.by_kind; a new kind of fight with no row goes red here, never silently 'else'
      K2 THE ROAD HAS IT, THE DEN DOES NOT (engine/bohemia_camp.js inFight, three hired): the road, a party, a street crew, a pack, the
         raiders on a haul, a patrol's band, a thief and a job's leg have the camp; at camp all of them; a job's crew, camp, lair or
-        guards (the still ones the meet card offers MAKE CAMP NEARBY for), a wave at a town, a raid on a base, taking a seat, a place,
+        guards (the still ones the meet card offers MAKE CAMP NEARBY for), a job leg at a spot, a wave at a town, a raid on a base, taking a seat, a place,
         a building's inside, a boss's board and the pit do not; his ear's line has the count in it
      K3 THE DOOR AND THE READ ASK THE BOOK: the shell's fight door hands opts.staff only when inFight says so, and the danger read hands
         the door the fight's why and reads a camp-less fight apart (slices/bohemia_job_danger.js doorOpts, campTag); the meet card's YOU
@@ -67,6 +68,11 @@ function freshCamp(ids) { Object.keys(store).forEach(k => delete store[k]); ids.
     const w = /^\s*'([a-z]+)'\s*$/.exec(args[1] || ''); if (w) parts.add(w[1]);
   }
   if (/legFight/.test(JK)) parts.add('leg');
+  /* a job leg's where (the job kinds' data, its 'again' resolved): each has its row 'contract:leg:<go>' */
+  const JD0 = JSON.parse(read('records/target/BOHEMIA_JOB_KINDS.json')), gos = new Set();
+  Object.keys(JD0.kinds || {}).forEach(k => { const LL = (JD0.kinds[k] || {}).legs; if (!Array.isArray(LL)) return;
+    LL.forEach(L => { if (!L.fight) return; const g = L.go === 'again' ? ((LL[L.at | 0] || {}).go) : L.go; if (g) gos.add(String(g)); }); });
+  gos.forEach(g => parts.add('leg:' + g));
   parts.add('crew');   /* a crew job's own hand-over: 'contract:' + job.id, no part */
   if (PLANT) heads.add('tunnel');
   const kinds = Array.from(heads).filter(h => h !== 'contract').concat(Array.from(parts).map(p => 'contract:' + p));
@@ -82,23 +88,26 @@ function freshCamp(ids) { Object.keys(store).forEach(k => delete store[k]); ids.
 {
   freshCamp(['cook', 'blacksmith', 'surgeon']);
   const WITH = ['road:ev1', 'road:ev1:caught', 'party:p9', 'crew', 'tapped', 'contract:j1:pack', 'contract:j1:raid', 'contract:j1:band', 'contract:j1:thief', 'contract:j1:leg2', 'camp', 'camp:fight'];
+  const legs = [CAMP.inFight({ why: 'contract:j1:leg0', legGo: 'road' }), CAMP.inFight({ why: 'contract:j1:leg1', legGo: 'far' }), CAMP.inFight({ why: 'contract:j1:leg0', legGo: 'spot' })];
+  const legsOk = legs[0].camp && legs[1].camp && !legs[2].camp && legs[2].kind === 'contract:leg:spot';
   const WAITS = ['contract:j1', 'contract:j1:camp', 'contract:j1:lair', 'contract:j1:guards', 'contract:j1:wave', 'raid:HOME', 'take:THE REDS', 'place:museum:debt', 'boss:THE VAT', 'arena:pit1'];
   const wrongW = WITH.filter(w => !CAMP.inFight({ why: w }).camp), wrongN = WAITS.filter(w => CAMP.inFight({ why: w }).camp);
   const fields = [CAMP.inFight({ room: { id: 'r' } }), CAMP.inFight({ why: 'boss:X', boss: { kind: 'x' } }), CAMP.inFight({ arena: { id: 'a' }, why: 'arena:a' }), CAMP.inFight({ why: 'camp:fight', camp: { pieces: [] } })];
   const fieldsOk = !fields[0].camp && !fields[1].camp && !fields[2].camp && fields[3].camp && fields[3].why === 'camp';
   const road = CAMP.inFight({ why: 'road:ev1' }), den = CAMP.inFight({ why: 'contract:j1:lair' });
-  ok('K2 THE ROAD HAS IT, THE DEN DOES NOT: ' + WITH.length + ' with the camp, ' + WAITS.length + ' without, the room/boss/pit/camp fields read', wrongW.length === 0 && wrongN.length === 0 && fieldsOk,
+  ok('K2 THE ROAD HAS IT, THE DEN DOES NOT: ' + WITH.length + ' with the camp, ' + WAITS.length + ' without, the room/boss/pit/camp fields read, a job leg by its where (road and far with, a spot without)', wrongW.length === 0 && wrongN.length === 0 && fieldsOk && legsOk,
     (wrongW.length ? 'no camp on: ' + wrongW.join(', ') + '; ' : '') + (wrongN.length ? 'camp on: ' + wrongN.join(', ') + '; ' : '') + 'road "' + road.says + '" / lair "' + den.says + '"');
   ok('K2b his ear\'s line has the count, and nothing is said with no camp', /\b3\b/.test(road.says) && (freshCamp([]), CAMP.inFight({ why: 'road:ev1' }).says === ''));
 }
 
 /* K3 */
 {
-  const A = read('slices/BOHEMIA_ALPHA_0_9.html'), D = read('slices/BOHEMIA_DEMO.html'), JD = read('slices/bohemia_job_danger.js'), FO = read('slices/bohemia_fight_opener.js');
+  const A = read('slices/BOHEMIA_ALPHA_0_9.html'), D = read('slices/BOHEMIA_DEMO.html'), JD = read('slices/bohemia_job_danger.js'), FO = read('slices/bohemia_fight_opener.js'), JK = read('slices/bohemia_job_kinds.js');
   const door = /var BCs = nfCamp\(\), cw = BCs && BCs\.inFight \? BCs\.inFight\(d\) : \{ camp: !o\.arena \};[\s\S]{0,80}if\(cw\.camp && !window\.__STAFF_OFF && BCs && BCs\.staff\)\{ var sf = BCs\.staff\(\); if\(sf && sf\.length\) o\.staff = sf; \}/;
   ok('K3 THE DOOR AND THE READ ASK THE BOOK: the alpha and the demo hand the camp only when inFight says so; the read hands the why and reads a camp-less fight apart',
-    door.test(A) && door.test(D) && /function doorOpts\(party, at, why\)/.test(JD) && /if \(why\) d\.why = String\(why\);/.test(JD) && /f\.at, f\.why\); \}\);/.test(JD) && /campTag\(f\)/.test(JD) && /why: msg\.why \|\| null, p: 1/.test(JD)
-    && /act: p\.act \}, at, msg\.why\);/.test(FO));   /* the card's YOU row is dealt with the fight's kind: who stands */
+    door.test(A) && door.test(D) && /function doorOpts\(party, at, why, legGo\)/.test(JD) && /if \(why\) d\.why = String\(why\);/.test(JD) && /f\.at, f\.why, f\.go\); \}\);/.test(JD) && /campTag\(f\)/.test(JD) && /why: msg\.why \|\| null, p: 1/.test(JD)
+    && /act: p\.act \}, at, msg\.why, msg\.legGo\);/.test(FO) && /if \(legGo\) d\.legGo = String\(legGo\);/.test(JD) && /legGo: f\.go \|\| null/.test(JD) && /go: f\.go \|\| null, n: f\.n/.test(JD)
+    && /legGo: \(extra && extra\.go\) \|\| undefined/.test(JK) && /go: legGo\(job\.legs/.test(JK) && /out\[out\.length - 1\]\.go = legGo\(LL, L\)/.test(JK));   /* the card's YOU row is dealt with the fight's kind: who stands */
 }
 
 /* K4 */

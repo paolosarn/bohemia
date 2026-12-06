@@ -228,10 +228,10 @@
 
   /* ---------- HIS CREW AS IT STANDS: the fight's own door ---------- */
   var CREW_K = { at: 0, key: null };
-  function doorOpts(party, at, why) {
+  function doorOpts(party, at, why, legGo) {
     var d = { world: { day: dayNow(), night: (function () { try { return !!isNight(); } catch (e) { return false; } })() }, district: districtAt(at || [0, 0]),
       party: party, crewCount: crewNow(), firstDay: dayNow() <= 1 };
-    if (why) d.why = String(why);   /* STAFF 7 12/6 (rule 515(b)): the fight's kind, so the door stands the camp only where the fight will (a lair's camp waits behind) */
+    if (why) d.why = String(why); if (legGo) d.legGo = String(legGo);   /* STAFF 7 12/6 (rule 515(b)): the fight's kind (and a job leg's where), so the door stands the camp only where the fight will (a lair's camp waits behind) */
     var o = null, P = null;
     try { P = root.parent && root.parent !== root ? root.parent : null; } catch (e) { P = null; }
     if (P) try {
@@ -374,13 +374,13 @@
       var gnd = f.ground ? [f.ground.x != null ? f.ground.x | 0 : f.ground[0] | 0, f.ground.y != null ? f.ground.y | 0 : f.ground[1] | 0] : at;   /* JOBS 11/21 __THE_ONES_WHO_MOVED_IT__: the crowd's own ground */
       var r = Array.isArray(f.band) && f.band.length ? { band: f.band.slice(), faction: f.faction || party.faction, days: party.days, difficulty: party.difficulty, skulls: party.skulls }   /* JOBS 5 __ONE_TRUE_COUNT__: a hunt's pack carries the band it rolled (slices/bohemia_job_kinds.js bandPack); read as it stands */
         : roll(party, { key: why + ':' + f.n, district: gnd ? districtAt(gnd) : null, night: f.dark ? true : (W ? W.night : undefined), met: metAt, day: W ? W.day : undefined });
-      return r ? { what: f.what, why: why, n: f.n, p: f.p, band: r.band, faction: r.faction, days: r.days, difficulty: r.difficulty, skulls: r.skulls | 0, at: at, road: !!f.road, hours: f.hours, dark: !!f.dark, comes: W ? W.mins : null, waits: W ? W.waits : null } : null;
+      return r ? { what: f.what, why: why, go: f.go || null, n: f.n, p: f.p, band: r.band, faction: r.faction, days: r.days, difficulty: r.difficulty, skulls: r.skulls | 0, at: at, road: !!f.road, hours: f.hours, dark: !!f.dark, comes: W ? W.mins : null, waits: W ? W.waits : null } : null;
     }).filter(Boolean);
   }
   function readKey(o, place) { return String(o && o.id) + '@' + String(place || (o && o.from) || '') + (o && o.plays ? ':held:' + (o.stage || '') + ':' + (o.wave | 0) + ':' + (o.got | 0) + ':' + ((o.ambush || []).length) + ':' + (o.bands | 0) + ':' + (o.holders ? o.holders.n : '') : ''); }
   function fightBase(f, ck) { return ck + '|' + f.band.join(',') + '|' + f.faction + '|' + (f.days | 0) + '|' + (districtAt(f.at || [0, 0]) || '') + campTag(f); }
   /* STAFF 7 12/6 (rule 515(b)): a fight his camp waits behind is another fight (more of his fighters, nobody at the back), read apart */
-  function campTag(f) { try { var C = root.BohemiaCamp; return C && C.inFight && f && f.why && !C.inFight({ why: f.why }).camp ? '|nocamp' : ''; } catch (e) { return ''; } }
+  function campTag(f) { try { var C = root.BohemiaCamp; return C && C.inFight && f && f.why && !C.inFight({ why: f.why, legGo: f.go || null }).camp ? '|nocamp' : ''; } catch (e) { return ''; } }
   /* A SURE FIGHT NEVER BORROWS A LIGHT READ (measured 10/26, rule 254's gate): a job's sure fight and its road fight often share a
      band and a district, and whichever was queued first set the plays: the road's, 8 plays and no playing on, so most sure fights
      were read on 8 (7 of 8 = 0.875 where 100 plays said 0.77). A fight that comes for sure is read full; a fight that only might
@@ -441,7 +441,7 @@
     var rk = R.key, ck = R.crew;
     R.fights = fs;
     /* what he is looking at now goes first: a fight asked for again moves to the front of the line */
-    fs.forEach(function (f) { f.opts = doorOpts({ count: f.band.length, band: f.band, faction: f.faction, days: f.days, difficulty: f.difficulty, skulls: f.skulls | 0 }, f.at, f.why); });   /* the hand-over each fight is played with, fixed with the read */
+    fs.forEach(function (f) { f.opts = doorOpts({ count: f.band.length, band: f.band, faction: f.faction, days: f.days, difficulty: f.difficulty, skulls: f.skulls | 0 }, f.at, f.why, f.go); });   /* the hand-over each fight is played with, fixed with the read */
     /* a read the board asks for itself (rule 255: is it fit to post?) waits at the back of the line, behind what is on the glass */
     var sure = {}; fs.forEach(function (f) { if (f.p >= 0.25) sure[fightBase(f, ck)] = 1; });
     fs.slice().reverse().forEach(function (f) { f.fk = fightKey(f, ck, sure);
@@ -468,7 +468,7 @@
     if (F.later && fk.indexOf(crewKey() + '|') !== 0) { delete FIGHTS[fk];
       F.reads.forEach(function (rk) { if (READS[rk] && READS[rk].state === 'reading') delete READS[rk]; });   /* asked again, it reads afresh */
       return pump(); }
-    var f = F.f, opts = f.opts || doorOpts({ count: f.band.length, band: f.band, faction: f.faction, days: f.days, difficulty: f.difficulty, skulls: f.skulls | 0 }, f.at, f.why);
+    var f = F.f, opts = f.opts || doorOpts({ count: f.band.length, band: f.band, faction: f.faction, days: f.days, difficulty: f.difficulty, skulls: f.skulls | 0 }, f.at, f.why, f.go);
     /* a fight that only might come (the road's, a twist's) weighs little in the product: fewer plays; a fight that is plainly lost
        stops early (under stop_below after stop_from plays: any job with it in is three stars whatever the rest) */
     var full = /\|full$/.test(fk), runs = full ? (CFG.runs | 0 || 32) : Math.max(8, Math.round((CFG.runs | 0 || 32) / 4));   /* the key says full or light */

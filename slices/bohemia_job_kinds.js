@@ -366,6 +366,7 @@
       packageId: (LOOP.start && LOOP.start.pkg != null) ? LOOP.start.pkg : 1, roster: roster, party: party, street: true,
       foe: (extra && extra.foe) || foeSays(job, what, party.faction, label) || null,   /* FIXES 11/9 (row 530): a leg's own name for its enemy, for the end screen; __EVERY_JOB_NAMES_ITS_FOE__: every other fight's */
       why: 'contract:' + job.id + ':' + what, place: !!(extra && extra.place),   /* JOBS 4 __RENOWN_AT_BATTLE_BROTHERS_PACE__: a place put down pays the place's row */
+      legGo: (extra && extra.go) || undefined,   /* STAFF 7 (rule 515(b)): a leg's where, for the camp book */
       at: { gx: w[0] | 0, gy: w[1] | 0 } }); } catch (e) { ok = false; }
     if (!ok) { LOOP.fighting = null; job.fight = null; root.__JOB_REFUSED = (root.__JOB_REFUSED | 0) + 1; return false; }   /* __EVERYONE_IN_THE_FIGHT_HOLDS__ (j): the town's arrival reads it */
     try { CITY_CONTACT_POSTED = true; } catch (e) {}
@@ -1310,7 +1311,10 @@
     save('contract:leg'); try { render(); } catch (e) {}
   }
   function legThere(L, x, y) { if (L.town) { var t = townNear(x, y, 1); return !!(t && t.name === L.townName); } return cheb(x, y, L.x, L.y) <= 1; }
-  function legFight(job, L) { return fight(job, 'leg' + (job.li | 0), L.fight.left, L.fight.foe || 'brigands', L.fight.label || 'trouble at ' + (L.name || 'the place'), { foe: L.fight.label || null, place: L.clout === 'place_destroyed' }) || true; }
+  function legFight(job, L) { return fight(job, 'leg' + (job.li | 0), L.fight.left, L.fight.foe || 'brigands', L.fight.label || 'trouble at ' + (L.name || 'the place'), { foe: L.fight.label || null, place: L.clout === 'place_destroyed', go: legGo(job.legs || (K(job.plays) || {}).legs, L) }) || true; }
+  /* STAFF 7 12/6 (VAMILY rule 515(b)): where a leg's fight is ('spot': a den, a pen, a ruin he goes into; 'road'; 'far'), its 'again' the
+     leg it goes back to; the hand-over carries it (legGo) so the camp book can say whether the camp stands (engine/bohemia_camp.js inFight) */
+  function legGo(LL, L) { var g = L && L.go === 'again' ? ((LL || [])[L.at | 0] || {}).go : L && L.go; return g ? String(g) : null; }
   function legTalk(job, L) {
     var RE = root.BohemiaRoadEvents, T = L.talk; if (!RE || !RE.card) { L.talked = true; return legsArrive(job, L.x, L.y); }
     RE.card({ look: T.look, name: T.name, from: T.from, text: T.says, head: String(job.word || 'JOB') + ' · ' + String(job.title).toUpperCase(),
@@ -2447,7 +2451,8 @@
       out.push({ what: what, why: why || ('contract:' + job.id + ':' + what), p: Math.min(1, p), n: Math.max(1, (what === 'pack' ? n : costed(n, fo)) | 0), faction: fo, at: at || job.target || null, ground: ground || null }); } };   /* JOBS 11/21 __THE_ONES_WHO_MOVED_IT__: ground, where the crowd is from when it is not where the fight comes */   /* __THE_CONTRACT_IS_THE_BUDGET__: one count, the fight's and the stars' */
     var held = !opt.offer, sk = clamp(job.skulls | 0 || 1, 1, 3);
     if (k.legs) (job.legs || k.legs).forEach(function (L, i, LL) { if (!L.fight || L.done) return; var n = L.fight.left || (L.fight.n === 'party' || !L.fight.n ? legShare(jm(), L.fight) : L.fight.n), n0 = out.length; add(L.talk ? 0.5 : 1, 'leg' + i, n, L.fight.foe || 'brigands', L.x != null ? L : job.target);
-      if (out.length > n0 && (L.dark || (L.wait && i > 0 && LL[0].dark))) out[out.length - 1].dark = true; });   /* JOBS 11/20 __THE_CARD_READS_THE_NIGHT__: a fight that comes in the dark is read at night */   /* CONTENT 11/2: LEGS */
+      if (out.length > n0 && (L.dark || (L.wait && i > 0 && LL[0].dark))) out[out.length - 1].dark = true;
+      if (out.length > n0) out[out.length - 1].go = legGo(LL, L); });   /* JOBS 11/20 __THE_CARD_READS_THE_NIGHT__: a fight that comes in the dark is read at night; STAFF 7: the leg's where (the camp book's) */   /* CONTENT 11/2: LEGS */
     else switch (job.plays) {
       case 'haul-caravan': {
         var rn = Math.max(2, shareOf(jm(), job.raids || (job.ambush || []).length) + ((k.ambush_extra | 0) || 0));   /* JOBS 11/10: as the raid will be */

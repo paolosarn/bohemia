@@ -94,6 +94,24 @@ Also on the asks board (records/BOHEMIA_EVERYTHING_HE_ASKED_10_24_26.md rows 911
 - FIGHT SCREEN: if the fight's own open wants to say it, the door's answer is window.__NF_CAMP_IN; not built (the meet card already says it,
   and nothing pops).
 
+## 7. BUILD 12/6d - A JOB AT A DEN LEAVES THE CAMP BEHIND TOO (the table's own hole, found by measuring "most")
+MEASURED (Paolo: 'most of them will'; records/target/BOHEMIA_JOB_KINDS.json): 24 of the 34 job kinds run as LEGS, and every leg fight
+came to the camp book as 'contract:<id>:leg<i>' = road. Their own data says where each fight is: 'spot' (THE DEN of the lair kind, THE
+PEN, THE RUIN, THEIR CAMP, THE TIRE YARD, THE GROW HOUSE, Chuy Lento's place, WHERE THE TRACKS END...), 'road' (the siege's roads in,
+the tolls, the ambush's cut, halfway) or 'far' (the old lion); 'again' goes back to an earlier leg's place. So a 'lair' job built of legs
+brought the camp into THE DEN while a 'clear-camp' job did not.
+ROOT FIX: the leg's where rides with the hand-over. slices/bohemia_job_kinds.js legGo(LL, L) ('again' resolved): legFight hands it as
+extra.go, fight() puts it on the message (legGo), fightsOf puts it on each leg fight (go); the danger read carries it (the read's fight
+go, doorOpts(party, at, why, legGo), campTag); the meet card's YOU row deals with it (bohemia_fight_opener.js). fightKind names a leg
+'contract:leg:<go>'; the table: spot = den (the camp waits behind), road and far = road. Gate K1 now reads every leg's where from the job
+kinds' data (a new 'go' with no row goes red); K2 the three; K3 the wiring. Phone Q2b: a leg at a spot, the card 'You go in after them.
+Your camp waits behind.', YOU 3. Gates GET IT BACK 6/0, THE ROAD AND THE LINE 7/0 (JOBS' legs), THE CARAVAN ON THE ROAD 8/0.
+COUNTED (the 34 job kinds' fights, each kind once, the camp book's verdict): 13 bring the camp (a haul's raid and gate, the find's ambush,
+a pack, a thief, a patrol's band, legs on a road or far: the ambush's cut, the siege's two roads, the two tolls, the turn, the old lion),
+22 leave it behind (a crew, guards, a camp, a lair, and 16 legs at a spot), 1 is a town (the wave). Every fight that FINDS him on the
+move (road events, parties, street crews, the hunters) brings it. How many of each a company meets in an hour of play is NOT measured:
+that is the honest test of his 'most of them will', and it is this lane's next measure (a long walk of the demo counting hand-overs).
+
 ## GATES (this tree, on ab05df533)
 THE CARAVAN ON THE ROAD 8/0 (new, in the suite, ~10 s; --plant K1 K2 K4 red); THE STAFF FIGHT TOO --quick 41/0 (S11a re-aimed to the
 newer rule: the door asks inFight, the pit is the table's 'pit'); THE CAMP IS THE CARAVAN 6/0; THE STAFF PUSH A CART 21/0; FOLLOWERS ARE

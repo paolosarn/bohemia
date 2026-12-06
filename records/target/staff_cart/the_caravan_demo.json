@@ -15,8 +15,16 @@
  "png": [
   "records/target/staff_cart/demo_upright_the_caravan_card_on_the_road.png",
   "records/target/staff_cart/demo_upright_the_caravan_card_at_a_lair.png",
+  "records/target/staff_cart/demo_upright_the_caravan_road_fight.png",
   "records/target/staff_cart/demo_upright_the_caravan_cook_lost_on_the_end_screen.png"
  ],
+ "legSpot": {
+  "up": true,
+  "camp": "0",
+  "why": "den",
+  "says": "You go in after them. Your camp waits behind.",
+  "you": 3
+ },
  "lair": {
   "up": true,
   "camp": "0",
