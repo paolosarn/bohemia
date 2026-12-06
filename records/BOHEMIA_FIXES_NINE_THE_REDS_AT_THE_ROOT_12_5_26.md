@@ -59,7 +59,38 @@ BUILD 12/4zzt NOTHING STAYS BEHIND (ec6ff0c9f). Again alone on this ship's tree 
 12/5k (14/0, the most 555 MB, 4 min 37 s): three runs, three green.
 
 ## 5. THE 27 SLOW ONES (record section 6 of FIXES EIGHT), ALONE
-In flight after this ship: the next commit of this lane carries the table.
+Each run ALONE (one at a time, the box to itself, foreground steps of at most 10 minutes) on main 411ea6eff (this lane's ship). Two were cut
+by the step's own clock and run again with a whole step (THE CARD READS CLEAN 428 s, THE PLACE IN THE DARK 349 s).
+
+GREEN ALONE (13): THE FOURTEEN EYES FOUND TWO 23/0, THE CAMP LOADS IN ONE GO 6/0, THE PHONE 268/0, EACH SLOT ITS OWN PICTURE 29/0, THE
+FOURTEEN EYES FOUND SEVEN 6/0, THE BOARDS ALWAYS HAVE WORK 24/0, THE PLACES WEAR THEIR OWN PIECE 11/0, AUTO AT 4X NEVER CRASHES 7/0, ONE PACE
+ON THE BEAT 11/0, THE SEED 17/0, THE UI HOLDS ITS FRAMES 27/0, YOUR PLACE, PLANTED 254/0, HIS PLACE, HIS WAY 46/0.
+
+FIXED HERE (1, this lane's own): THE FOURTEEN EYES FOUND SIX, F653 (the smith's line on a phone): red 1 run in 2 alone, 'open null'. Made
+to say what the thumb landed on, it said 'no where': the town mix (rule 503) deals Caravans its stations by the rolled valley and some new
+games give it no smith. The leg's own words always said 'the smith (the armourer where the town has no smith)'; its code now does (the
+smith, else the armourer, else the arms dealer: the same shop sheet, the same mend rows), and a thumb that opens nothing names what was
+under it. 3/0 three runs in three. (F670 green in the same gate.)
+
+RED ALONE, WRITTEN TO THEIR LANES (13; ask rows 903 to 908, the coordinator's rows 892 to 902 landed between this lane's two filings):
+| red | what it reads | row, lane |
+|---|---|---|
+| THE NEW BUILDS, THE IPHONE'S WAY (solo, 271 s) | the 33-man fight on AUTO at 4x: 820 MB live pictures (768), canvases 323 MB (256), never ends by itself in 150 s | 903 (a) PLUMBER, 904 (c) COMBAT |
+| TWENTY FIGHTS HOLD MEMORY FLAT, UPRIGHT (solo, 516 s) and SIDEWAYS (solo, 413 s) | canvases' peak 197 and 184 MB over the 176 ratchet; C5 306 MB over 270 upright; sideways M1 31.5 -> 44.9 Mpx, but the canvases CYCLE (31 to 46, back to 32 at fight 17): a cache filling and trimming, not a leak; P3's plant no longer bites | 903 (b) PLUMBER |
+| FIRST PLAY IS LIGHT (195 s) | 20.28 MB in 781 files before first play (20 MB, 700 files); P5 a gang sheet and a map idle sheet not in within 30 s | 903 (c) PLUMBER |
+| THE FIGHT IS READ WHILE HE READS THE CARD (247 s) | W4a/W4: the fight's page never waits behind the meet card | 903 (d) PLUMBER |
+| THE FLASH COSTS NO FRAMES (solo, 243 s) | F2 353 frames with the flash against 384 without (92%, floor 95%); F3 169 over 50 ms against 154 | 903 (e) PLUMBER with FIGHT SCREEN |
+| AUTO NEVER WASTES A TURN (184 s) | G2 four dances in 100 fights (fights 26, 71, 89, 95); G3 0.61% of 2,295 strikes in reach not swung (0.5%) | 904 (a) COMBAT |
+| EVERY WEAPON HAS ITS RANGE BANDS (188 s) | B6 AUTO reads the bands: bows point-blank 0% with the bands, 13% zeroed, wins 32 and 29 of 60 | 904 (b) COMBAT |
+| THE CARD READS CLEAN (428 s) | 'the board did not open' on the demo and the alpha, both ways and at 4x; C1's export line moved | 905 (a) JOBS |
+| THE PLACE IN THE DARK (349 s) | D4a no job naming a real place comes to the phone in 6 camps on day 1 | 905 (b) JOBS |
+| THE CAMP COMES ALIVE (223 s) | C4 upright: HEAL took no warm page (made at LEAVE 0, on the map 0) | 906 CAMP |
+| THE LAIRS ARE WORTH IT (160 s) | O2 the ladder climbs 11 (41 in 100 against 30), not 15 | 907 BESTIARY |
+| ONE HAND OR TWO (267 s) | H2 the smith's strip cuts 'worn_auto_shotgun' upright on the demo and the alpha, since names say their kind (ARMORY 6) | 908 ARMORY with UI |
+
+THE COUNT OF THE 27: 13 green alone, 1 fixed here, 13 red alone with their lanes. Of FIXES EIGHT's 99: 3 fixed by FIXES EIGHT, 33 green alone
+by its book, 4 more green alone here, 19 fixed here (and 1 by its own lane the same hour), 13 + 12 = 25 written to their lanes, and the 27's
+13 green. (The suite's own line is PLUMBER's; this is the confirm book for the 99.)
 
 [bb Battle Brothers' hiring screen shows one recruit's sheet at a time beside the list; open one, read him, the rest stay names]
 [analog horror: the drill sergeant's sentence used to stop at '(0 of 1...', like a tape cut mid-word]

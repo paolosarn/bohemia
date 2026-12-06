@@ -1251,8 +1251,19 @@ async function f653(shape, men, plant) {
     BohemiaCondition.broken = function () { return names.slice(0, n).map((m, i) => ({ name: m, key: m.toLowerCase(), main: i === 0, pieces: [{ part: 'head', missing: 20, max: 60 }, { part: 'body', missing: 30, max: 90 }] })); };
     BohemiaSettlement.open({ place: { name: 'Caravans', tier: 'town' }, traits: ['market_day'], day: 1, batteries: 300 }); }, men);
   await p.waitForTimeout(2500);
-  const place = 'Caravans', k = 'smith', fb = await (await sf.frameElement()).boundingBox();
-  for (let t = 0; t < 5; t++) { const q = await sf.evaluate(() => BohemiaSettlement.where('smith')); if (q) await p.touchscreen.tap(fb.x + q.x, fb.y + q.y); await p.waitForTimeout(1500); if (await sf.evaluate(() => BohemiaSettlement.state.open === 'smith')) break; }
+  /* RE-AIMED 12/5 FIXES NINE (this lane's own leg): the town mix (rule 503) deals Caravans its stations by the rolled valley, and a new
+     game's valley sometimes gives it no smith: where('smith') answered null five times and the leg read 'open null' (red 1 run in 2
+     alone). The leg's own words always said 'the smith (the armourer where the town has no smith)'; now its code does: the smith, else the
+     armourer, else the arms dealer, each the same shop sheet with the same mend rows (shopSheet's mendLines) */
+  const place = 'Caravans', k = await sf.evaluate(() => ['smith', 'armourer', 'arms'].find(s => !!BohemiaSettlement.where(s)) || 'smith'), fb = await (await sf.frameElement()).boundingBox();
+  /* FIXES NINE 12/5: a thumb that opens nothing says what it landed on (red 1 run in 2 alone: 'open null' with no why) */
+  const under = []; for (let t = 0; t < 5; t++) { const q = await sf.evaluate((k) => BohemiaSettlement.where(k), k);
+    if (q) { const hit = await p.evaluate(([x, y]) => { const e = document.elementFromPoint(x, y); return e ? (e.tagName.toLowerCase() + (e.id ? '#' + e.id : '') + (typeof e.className === 'string' && e.className ? '.' + e.className.trim().split(/\s+/).slice(0, 2).join('.') : '')) : 'nothing'; }, [fb.x + q.x, fb.y + q.y]).catch(() => '?');
+      const inner = await sf.evaluate(([x, y]) => { const e = document.elementFromPoint(x, y); return e ? (e.tagName.toLowerCase() + (e.id ? '#' + e.id : '') + (typeof e.className === 'string' && e.className ? '.' + e.className.trim().split(/\s+/).slice(0, 2).join('.') : '')) : 'nothing'; }, [q.x, q.y]).catch(() => '?');
+      await p.touchscreen.tap(fb.x + q.x, fb.y + q.y); await p.waitForTimeout(1500);
+      const st = await sf.evaluate(() => ({ open: BohemiaSettlement.state.open, person: !!BohemiaSettlement.state.person })).catch(() => ({}));
+      under.push(Math.round(q.x) + ',' + Math.round(q.y) + ' top:' + hit + ' in:' + inner + ' -> ' + st.open);
+      if (st.open === k) break; } else { under.push('no ' + k + ' in this town'); await p.waitForTimeout(1500); } }
   await p.waitForTimeout(1800);
   const A = await sf.evaluate(() => { const sh = document.getElementById('sheet'), sb = document.getElementById('sbody'), pp = sb && sb.querySelector('.who .say p');
     const low = Math.max.apply(null, [...sh.querySelectorAll('button,.act')].filter(b => b.getClientRects().length && getComputedStyle(b).visibility !== 'hidden').map(b => b.getBoundingClientRect().bottom));
@@ -1261,7 +1272,7 @@ async function f653(shape, men, plant) {
   const whole = !A.cut && A.past <= 1 && A.low <= A.glass + 0.5;
   if (plant) { ok('F653 ' + shape + P + ', ' + men + ' broken: the leg sees the line cut or the sheet past its box (' + (A.cut ? 'the line cut' : 'the line whole') + ', ' + A.past + ' px past)', A.open === k && A.mends === men + 1 && !whole, JSON.stringify(A)); await ctx.close(); return; }
   ok('F653 ' + shape + ', ' + men + ' broken, ' + place + '\'s ' + k + ' (' + A.mends + ' mend buttons, at ' + A.step + '): ' + (A.cut ? 'THE LINE CUT' : 'the line whole') + ' ("' + String(A.line).slice(0, 40) + '..."), ' + A.past + ' px past the box, the lowest button at ' + A.low + ' of ' + A.glass,
-    A.open === k && A.mends === men + 1 && whole && errs.length === 0, JSON.stringify(A) + (errs[0] || ''));
+    A.open === k && A.mends === men + 1 && whole && errs.length === 0, JSON.stringify(A) + (A.open !== k ? ' THE THUMB: ' + under.join(' | ') : '') + (errs[0] || ''));
   await ctx.close();
 }
 

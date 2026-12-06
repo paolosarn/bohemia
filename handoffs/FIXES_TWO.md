@@ -7,7 +7,25 @@
 # FIXES SEVEN (the chat answers to 'fixes 7', 12/2; FIXES 6 wrote HANDOFF READY 12/1) carries this file on: same job, blocks named FIXES SEVEN.
 # FIXES EIGHT (the chat answers to 'fixes 8', 12/4; the coordinator's VAMILY on FIXES 7's NEXT) carries this file on: same job, blocks named FIXES EIGHT.
 # FIXES NINE (the chat answers to 'fixes 9', 12/5; the coordinator's VAMILY on FIXES EIGHT's NEXT, rule 514(b)) carries this file on: same job, blocks named FIXES NINE.
-FIXES NINE (session_01GKDyut6WU2FUyEkAX2ZAmb): 12/5 (a) LATEST -- BUILD 12/5o - THE HALL READS WHOLE, BUILT, NOT YET SEEN.
+FIXES NINE (session_01GKDyut6WU2FUyEkAX2ZAmb): 12/5 (b) LATEST -- THE 27 SLOW ONES WALKED ALONE (on main 411ea6eff, after BUILD 12/5o THE
+HALL READS WHOLE, 68f89c3c9, pushed; pages to be read by the next round). Record s5.
+(1) 13 GREEN ALONE (TWO, SEVEN, THE PHONE 268/0, YOUR PLACE PLANTED 254/0, AUTO AT 4X NEVER CRASHES, ONE PACE, THE SEED, THE UI HOLDS ITS
+  FRAMES, ...); 1 FIXED HERE, this lane's own: F653 (SIX) went red 1 run in 2 because some rolled valleys give Caravans no smith (rule 503's
+  mix); the leg now takes the smith, else the armourer, else the arms dealer (its own words always said so) and a dead thumb names what it hit.
+(2) 13 RED ALONE, written to their lanes as ask rows 903 to 908 (the coordinator's 892 to 902 landed between): PLUMBER 903 (the 33-man
+  fight 820 MB, TWENTY FIGHTS' ratchet 197/184 over 176 (a cycling cache, not a leak), FIRST PLAY IS LIGHT 781 files and 20.28 MB, the fight's
+  page never waits behind the card, the flash 92% of frames); COMBAT 904 (AUTO dances 4 in 100, 0.61% unswung, B6, the 33-man fight never
+  ends); JOBS 905 (the board does not open for THE CARD READS CLEAN; no job naming a real place on the phone); CAMP 906 (HEAL not warm);
+  BESTIARY 907 (the lairs' ladder 11, not 15); ARMORY with UI 908 (the smith's strip cuts a long weapon name).
+(3) THE CRASH CHECK, TWO FIGHTS AND TEN TOWNS: three runs alone, three green (14/0; the most 517, 543, 555 MB of 768).
+NEXT, IN THIS ORDER: (a) the pages run for 68f89c3c9 / 411ea6eff (pages.yml SUCCESS, merge-base contains); (b) the 16 CAN LIFT (FIXES
+  EIGHT's record s4): each alone, strike the green ones from gates/BOHEMIA_QUARANTINE.txt and lower gates/BOHEMIA_RED_DEBT_RATCHET.json with
+  the front page's line; (c) SCROLLING IS ILLEGAL (FILED row 669) on its own clock; (d) the 44 OVER THE WINDOW are their owners' to split.
+  Never send_later or anything that waits on a tap.
+[bb Battle Brothers' towns differ in what they hold: a village may have no weaponsmith, and the armourer still mends]
+[analog horror: a thumb on a smith who is not there, and the town says nothing at all]
+
+FIXES NINE (session_01GKDyut6WU2FUyEkAX2ZAmb): 12/5 (a) -- BUILD 12/5o - THE HALL READS WHOLE, BUILT, NOT YET SEEN.
 Record: records/BOHEMIA_FIXES_NINE_THE_REDS_AT_THE_ROOT_12_5_26.md. Rules 480, 482, 495, 507, 510 to 515; 461(c) amended.
 (1) THE 35 RED ALONE (FIXES EIGHT's book), each run ALONE on main 6c83cf271: 4 green already (ROSTER HURT, THE WATER HEARD, THE WHY LINE,
   THE NAME AT BATTLE BROTHERS PACE); 18 fixed at the root here, 1 by its own lane the same hour (THE DOG AND THE BIG BLADE,
