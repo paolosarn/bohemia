@@ -6,6 +6,49 @@
 # ECONOMY FIVE (11/28, from ECONOMY FOUR's HANDOFF READY) carries it on: same job, same table; its blocks are named ECONOMY FIVE.
 # ECONOMY SIX (12/1, from ECONOMY FIVE's HANDOFF READY) carries it on: same job, same table; its blocks are named ECONOMY SIX.
 # ECONOMY SEVEN (12/4, the coordinator's VAMILY after ECONOMY SIX) carries it on: same job, same table; its blocks are named ECONOMY SEVEN.
+# ECONOMY NINE (12/6, the coordinator's VAMILY; ECONOMY EIGHT died on a tap with nothing saved) carries it on: same job, same table; its blocks are named ECONOMY NINE.
+
+ECONOMY NINE (session_01GKDyuucCCBLer8NPFgprrM): 12/6 LATEST -- BUILD 12/6b - THE DOG'S PRICE CHECKED, THE PLACES BESIDE PRICED (ac1b66a69),
+BUILT, NOT YET SEEN (the coordinator's VAMILY: ECONOMY SEVEN's NEXT in order at full effort; 'WORLD TWENTY-SIX opened the kennel (BUY
+about 40): check the dog's price against Battle Brothers' kennel, in the one battery table'; ECONOMY EIGHT died on a tap, nothing of it
+on main). Record records/BOHEMIA_ECONOMY_NINE_THE_DOG_AT_THE_KENNEL_12_6_26.md. VOTE card economy9-the-dog-at-the-kennel-12-6 (ui,
+STAND-IN, his B named in its why; the kennel, a fortress gun shop with none and with three places beside it).
+- (1) THE DOG: Battle Brothers' kennel is ours exactly (every delivery R 0, 0.75 of the worth, small and middle places, the town on top);
+  the worth is ours by realism, 41 (a trained guard dog's $2,500 in working days, the guns' rule), 2.05x Battle Brothers' 200 at ten to
+  one. At a kennel 31 at the market's 1 (29 a camp's size, 32 a town's; 43 seen by EYES 6 through Anarchists' places and cards). Against
+  a man's nightly wage it is cheaper than Battle Brothers' dog (10 nights vs 15 days), against a hire or a job 2 to 2.6x dearer. KEPT (A)
+  by realism; his letter B is Battle Brothers' own (15 at a kennel): one number, hounds.json price.usd/aa, through the table. In the table:
+  where-row hounds.json shops kennel.P/market.P (ratio); sums a_dog_at_the_kennel 31 and a_dog_bb_own 15. Gate THE BATTERY IS REAL T7
+  (new, planted red with the dog at 20).
+- (2) THE TABLE WAS RED ON MAIN (WORLD 26's yard): the two dead 'swap a mastery' copies out; training_hall.json crowns_per_battery a ratio
+  row, course_crowns l1/l10 in catalogs. 765 numbers in 23 files, 160 copies, 19 sentences, clean. THE SECOND WRITER RETIRED: the Python
+  writer (tools/bohemia_economy_two_write_the_table.py + the copies file) dropped 8 where-rows and 3 bands and put back 4 dead copies
+  (measured): graveyard/the_table_writer_12_6_26/, graveyard/POSTMORTEM_THE_TABLE_WRITER_12_6_26.txt. THE TABLE'S JSON IS ITS ONE WRITER:
+  edit where/copies/prose/bands there, then seed.
+- (3) ECONOMY SEVEN's NEXT: (a) DONE: engine/bohemia_camp.js word() fills through BohemiaMoneyWords.fill (node requires it); the map's
+  cartographer line asks BohemiaCamp.word; the spoils' bounty fallback says bat(); WORLD 26's yard (slices/bohemia_town_yard.js) had the old
+  filler's body (D4 red on main): it calls the one; the town and spoils screens load the money words before the yard and the camp book
+  (D5 counts engine books now). (b) DONE TO 2: feedstream battery(), owing's two loan lines, ownpower's kept line ask bat(); D3 HELD 6 ->
+  2; the 2 left are buildings' counts in prose (powerbuild say(), the city's prodLine 'One of them made you a battery'): WORDS'.
+  (c) H7 3 of 10 wired, all equal. (d) DONE: THE SHOP BY SIZE P6 (new): the real town screen, a fortress with 3 working + 1 burned
+  beside it counts 3, x1.19 on every gun-shop piece; none x1.10. (e) TUNING silent on CLOUT x4.5 vs 2.7: carried.
+- GATES: THE BATTERY IS REAL (data) 6/0 with T7 (new); THE ONE BATTERY 10/0 (D3 HELD 7 -> 2, D4 with the camp book, D5 counts engine
+  books); THE KENNEL AND THE YARD OPEN (town) 11/0; THE SHOP BY SIZE 12/0 with P6 (new); HIS PLACE, EARNED, PRICED 7/0; FOLLOWERS ARE
+  EARNED 13/0; THE STAFF PUSH A CART 21/0; THE FEED IS ALIVE 31/0; THE FEED TALKS ABOUT THE WHOLE WORLD 8/0; DEMO BUILD 25/0; DEMO IS
+  CURRENT 16/0; PAGES PUBLISH 31/0 (801 of 900 MB); THE WEIGHT 9/0. RED THE SAME ON CLEAN MAIN (not mine): DEBT CARRIED and SOMEONE LENDS
+  die on '#daycardIn .dcgo' (the old day card); FEED STREAM B2/B3 (17/2); the owing and own power lines compared word for word against
+  main's engine (the same).
+- RED NOT MINE (main the same): THE PATCH LAYERS R2 (FIGHT 457>422 etc., WORLD 26/PLUMBER/JOBS hooks), R5 91>90 (bohemia_sheets.js +
+  FIGHT, new). Full suite unmeasured since the suite line.
+- NEXT FOR ECONOMY, IN ORDER: (a) his letter on economy9's card (B: hounds.json guard_dog price usd 1220 / aa 20 / crowns 200, then seed,
+  T7 holds the guns' rule on the dollars); (b) TUNING's answer on CLOUT x4.5 vs 2.7 (one row: job_pay.json most and the one_job band);
+  (c) the yard's lessons at Battle Brothers' full price while the hall is four fifths (rule 117): TUNING's, one number in
+  training_hall.json; (d) hold HOME BASE's next wired builds (H7); (e) the armoured war dogs (hounds.json armored_later) when ARMORY adds
+  them: a where-row, the kennel's 0.75.
+- STANDING: seed the one table first every round (node tools/bohemia_economy_two_the_battery_table.js seed, then check). Never a tool
+  that waits for a tap (461(c)); gates in the foreground with a timeout. The card: node tools/bohemia_economy_nine_the_card_12_6_26.js.
+[bb Battle Brothers' kennel sells its war dog every delivery at three quarters of its 200-crown worth, in small and middle places only.]
+[analog horror: the dog man writes the price in chalk on the run's gate, and under it the price of the dog that came back.]
 
 ECONOMY SEVEN (session_01GKDyusf5GN5iQMsdwVTWqo): 12/4 LATEST -- BUILD 12/4zg - THE SHELF FOLLOWS THE CLOCK, ONE BATTERY (d6f349ba8), BUILT, NOT YET
 SEEN (the coordinator's round: ECONOMY SIX's NEXT in order, the restock clock first; EYES 3's '1 batteries', ask row 838). Record

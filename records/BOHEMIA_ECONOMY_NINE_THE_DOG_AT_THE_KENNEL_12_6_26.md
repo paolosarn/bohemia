@@ -95,7 +95,7 @@ pictures in records/target: 94 KB + 34 KB.
 
 ## GATES (this build)
 
-THE BATTERY IS REAL (data) 6/0 with T7; THE KENNEL AND THE YARD OPEN (town) 11/0; THE SHOP BY SIZE 12/0 with P6; HIS PLACE, EARNED,
+THE BATTERY IS REAL (data) 6/0 with T7; THE ONE BATTERY 10/0 (D3 7 -> 2); THE KENNEL AND THE YARD OPEN (town) 11/0; THE SHOP BY SIZE 12/0 with P6; HIS PLACE, EARNED,
 PRICED 7/0; THE FEED IS ALIVE 31/0 (one 'browser closed' flake in a back-to-back run, green alone); THE FEED TALKS ABOUT THE WHOLE
 WORLD 8/0; the rest on the handoff.
 

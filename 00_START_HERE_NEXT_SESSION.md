@@ -132,6 +132,12 @@ no crash, no climb; ~8 min, solo). records/BOHEMIA_PLUMBER_ELEVEN_TWO_FIGHTS_AND
 [bb Battle Brothers never reloads a save between two fights: neither may we; the gate plays two in a row before every ship]
 [analog horror: what stayed behind each fight was a whole dead page, still in memory, never shown]
 
+ECONOMY NINE (economy-nine-01gkdyuu): 12/6 LATEST -- BUILD 12/6b - THE DOG'S PRICE CHECKED, THE PLACES BESIDE PRICED (ac1b66a69), BUILT, NOT YET
+SEEN. Its block is handoffs/ECONOMY_TWO.md. The kennel's dog against Battle Brothers' kennel: the kennel is theirs exactly (every delivery, 0.75,
+small and middle towns), the worth ours by realism (41, 2.05x their 200 at ten to one; 31 at a kennel), kept (A), his letter B on the card; the one
+table clean (WORLD 26's yard) and its stale second writer retired to the graveyard; every camp money line through the one filler; a fortress with
+three working places beside it reads 1.19 on the real town screen. Gates THE BATTERY IS REAL T7, THE SHOP BY SIZE P6. VOTE economy9-the-dog-at-the-kennel-12-6.
+
 ECONOMY SEVEN (economy-seven-01gkdyus): 12/4 LATEST -- BUILD 12/4zg - THE SHELF FOLLOWS THE CLOCK, ONE BATTERY (d6f349ba8), BUILT, NOT YET SEEN (rule
 504(a) the restock clock first; EYES 3's row 838; rule 495). Its block is handoffs/ECONOMY_TWO.md. A rest in a town into its delivery day now
 turns the gun shop's shelf (it said NEW STOCK TODAY over the old roll) and his map does not call it news when he leaves; one module says every
