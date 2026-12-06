@@ -367,7 +367,7 @@
      83: 'melee weapons work on one tile away, all guns 2+ minimum... the pistol is a two-tile gun, or a club at one'): read the
      way the fight reads a weapon (slices/BOHEMIA_FIGHT.html pistolShot, rangeMin, rounds; ours.gun_classes, ours.pistol_shot,
      ours.gun_min_range), never a second table. {lo, hi} in tiles, club: always false (rule 195: no gun is a club),
-     rounds: what the gun holds going in (the fight loads every gun full; a one-shot gun's one), null for an arm with none */
+     rounds: the shots before a reload (its magazine, filled from the company's rounds, rule 521; a one-shot gun's one), null for an arm with none */
   function armOf(it) {
     if (!it || it.kind !== 'weapon' || !D.weapons || !D.ours) return null;
     var rows = D.weapons.rows || [], row = function (id) { for (var i = 0; i < rows.length; i++) if (rows[i].id === id) return rows[i]; return null; };
@@ -383,7 +383,7 @@
        pistol is a club at one tile I never asked for that shit'): the reach is the fight's own rangeLo (a gun from ours.gun_min_range,
        1 since rule 185: its shot's javelin row starts at 2 and a gun no longer takes that floor), and no gun is ever called a club */
     var gmin = O('gun_min_range'), lo = gun ? (gmin != null ? gmin : 1) : Math.max(lowOf(r), 1), hi = num(r.range_max);
-    var mag = r.ammo ? num(r.ammo) : null, reload = (r.skills || []).some(function (k) { return /^Reload/.test(k.name); });
+    var mag = r.mag ? num(r.mag) : r.ammo ? num(r.ammo) : null, reload = (r.skills || []).some(function (k) { return /^Reload/.test(k.name); });   /* ARMORY 7 (rule 521): a gun's magazine is 'mag', filled from the company's rounds; 'ammo' is a bundle's own uses */
     return { lo: lo, hi: Math.max(lo, hi), club: false, rounds: shot ? mag : reload ? 1 : mag, gun: gun };
   }
   /* the words for it, one place for every screen (the crew screen's row and card, the hall's man: RUN TWO [the hire shows the

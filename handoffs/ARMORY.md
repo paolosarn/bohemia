@@ -1,5 +1,40 @@
 # ARMORY (the lane's own block; newest on top, written only by ARMORY)
 
+## ARMORY 7 (ARMORY SEVEN), 12/6: THE GEAR WE HAND OUT (BUILD 12/6u), BUILT, NOT YET SEEN
+The coordinator's round: rule 517 my side (the gear we hand out, row 927), 520(a) the shops' half, 521 no gun's data promises a free load,
+then ARMORY SIX's NEXT. Record: records/BOHEMIA_ARMORY_SEVEN_THE_GEAR_WE_HAND_OUT_12_6_26.md (PART ONE Battle Brothers' own scripts, read
+whole: ninkjin/battle-brothers-scripts is public, `git clone --depth 1 --filter=blob:none --sparse` works from this box, add_repo is not needed).
+VOTE card armory7-the-gear-we-hand-out-12-6 (stand_in). Gate THE GEAR WE HAND OUT 8/0 (new, in the suite; --plant: G2 G3 G4 red).
+- MEASURED (tools/bohemia_armory_the_gear_we_hand_out.js, --before replays the old shelf): the door and the drops were already Battle
+  Brothers' (the pistol 2.93 on a thug, Battle Brothers' axe 2.84 middle). THE SHELF WAS NOT: one value band by the town's size, so a town's
+  gun shop never sold the dearest quarter (83 deliveries in 100 held a weapon at his line on a Brigand Leader, best 4.17 hits; Battle
+  Brothers 100, 2.77) and a town's armour shop held a mail coat 37 in 100 (Battle Brothers 100).
+- AT THE ROOT: armory.json shop_odds 'bb' = Battle Brothers' weaponsmith, fletcher, marketplace and armorer lists verbatim; value.shops maps
+  them to ours (smith = weaponsmith + fletcher, armourer = armorer, arms = marketplace); valley pieces as rare as the two nearest-worth
+  Battle Brothers rows, tier-gated; holds = Battle Brothers' delivery size (smith 26, armourer 22, arms 7 + 6). tools/bohemia_armory.py
+  writes 'shop' {smith, arms, armourer, beside} on weapons.json and armor.json rows, '_shop' holds on weapons.json; check refuses stale.
+  engine/bohemia_shelf_odds.js deal()/shelf() is the one owner; the town screen's restock asks it (__THE_SHOPS_OWN_LIST__); the value
+  band, the camp's starter loop and RARE_W are gone. AFTER: 100 in 100, best 3.18; mail coat 100, best body 245 (Battle Brothers 251).
+- THE TABLE HAS THE GEAR: tools/bohemia_hits_to_kill.js gearRows() reads this measure's stages() (the door's pistol on the thug 2.93; a
+  town's and a fort's most stocked weapon at his line on the Leader: the Heavy Crossbow 4.44). COMBAT owns the table; I added three rows.
+- 521: every one of 66 guns is paid from the pool (G8); the Firelance tube no longer says 'refilled after'; rockets say what they cost;
+  armory.json _about_round_12 says what fire.rounds means now; the readers read 'mag' first (engine/bohemia_roster.js armOf,
+  slices/bohemia_ui_three_items.js). The fight's 'ammo' text is its magazine counter (weapon.ammo): LEAVE IT ON THE ROWS (I tried taking it
+  off: spendOne, readyShot and nine more read it, the magazine would never empty).
+- RE-AIMED, not loosened: THE SHELF READS THE TOWN S2/S3 (the list's own R 60, SO.shelf), THE PLACES BESIDE A TOWN S5 (SO.shelf hands the
+  place), THE SHOP SAYS WHAT IT DOES C2 (a shield that moves both of his defences: the armorer's list has the common wooden shield).
+MEASURED, NOT MINE (the same on clean main f411bbd38): THE SHOP SAYS WHAT IT DOES W1 (the crew screen reads MELEE DEF undefined).
+THE FOURTEEN EYES FOUND: F537 and F529 green (the shelf legs); F530 (the jobs' wiring) and F536 (a raised stat after RAISE THEM) red, outside
+this diff's path, not run on main (the gate is 15 min).
+NEXT HERE (rule 482): (1) 520(a) THE SHOP'S HALF: a weapon on a gun shop's shelf shown on a man who holds one gets a third button, BUY IT AS
+A SPARE, into his first empty bag slot (BohemiaRoster.bagKeys, the shop wear line slot 'bag1'), saying SWAP and its AP: the patch is
+written and tested in the record's NEXT; (2) own names for Battle Brothers' plain rows on the shelf (two swords on a delivery share 'good
+machete', one is hidden; WORDS); (3) the ore smelter's other second rolls (fighting axe 35, noble sword 45, warhammer 45, greataxe 40...)
+and the lumber camp's axes when WORLD's attached places carry them; (4) ARMORY SIX's NEXT (1) to (5) still open (the machines' champion,
+the Barbarian King's and the Orc Warlord's named weapons, the market's damaged gear, wear models, K6 on the hit event).
+[bb Battle Brothers' every shop keeps its own list, every piece its own roll, whatever the town's size; the price is the gate]
+[analog horror: the gun shop's back wall, one empty nail for every piece that was not delivered, the tags still hanging]
+
 ## ARMORY 6 (ARMORY SIX), 12/5: EVERY WEAPON SAYS WHAT HIT, THE CHAMPION WEARS HIS PRIZE, EACH NAMED PIECE ITS OWN ICON, NINE IN OUR SKIN (BUILD 12/5d), BUILT, NOT YET SEEN
 The coordinator's round: rule 515(a) (weight between the weapon kinds) and ARMORY FIVE B's NEXT (1) to (3), in order. One commit, 2235af095.
 Record: records/BOHEMIA_ARMORY_SIX_EVERY_WEAPON_SAYS_WHAT_HIT_12_5_26.md (PART ONE Battle Brothers read first; PART TWO what shipped; THE LIST).

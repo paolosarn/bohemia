@@ -91,14 +91,14 @@ def fire_skills(s, r, a, wid, rec):
         if m == 'belt': reload = RH
         if pistol: r['shot_skill'] = k
         else:
-            r['ammo'] = 'For %d uses' % f['mag']
+            r['ammo'] = 'For %d uses' % f['mag']   # the fight's magazine counter (weapon.ammo); since rule 521 filled from the company's rounds only (the fight's poolSync), never a free load
             r['skills'] = [k] + ([reload] if reload else [RL])
     elif m in ('rocket', 'tube'):
         k = copy.deepcopy(base); k['bb_name'] = k['name']; k['name'] = 'Fire Rocket'
         k['effect'] = re.sub(r',? ?can hit \d+ tiles behind the target', '', k.get('effect') or '')   # a rocket is no cone: its blast is below
-        k['effect'] = (k.get('effect') or '') + '; ARMORY 3: the blast, the tile hit and its eight (weapon_shapes.json Blast, Battle Brothers\' Fire Pot area)' + ('; one rocket a fight, the tube thrown away, refilled after (Battle Brothers\' Firelance)' if m == 'tube' else '')
+        k['effect'] = (k.get('effect') or '') + '; ARMORY 3: the blast, the tile hit and its eight (weapon_shapes.json Blast, Battle Brothers\' Fire Pot area)' + ('; one rocket a fight, the tube thrown away (Battle Brothers\' Firelance); the rocket paid from the company\'s rounds (ours.gun_rounds per_shot_by_id, rule 521)' if m == 'tube' else '; each rocket paid from the company\'s rounds (ours.gun_rounds per_shot_by_id, rule 521)')
         r['skills'] = [k] + ([reload] if m == 'rocket' and reload else [])
-        if m == 'tube': r['ammo'] = 'For 1 uses'
+        if m == 'tube': r['ammo'] = 'For 1 uses'   # one in the tube; the rocket paid from the company's rounds (rule 521)
     elif m in ('drone', 'spot'):
         P = load(os.path.join(BB, 'bohemia_enemies.json'))['numbers']['fire_pot']
         if m == 'drone':
@@ -218,6 +218,55 @@ def ours_line(t, key, value):
         return t[:m.end()] + s + t[end:]
     end = t.rstrip().rfind('}')
     return t[:end].rstrip() + ',\n "%s": %s\n}\n' % (key, json.dumps(value, ensure_ascii=False))
+
+
+def shop_rolls(spec, wrows, arm):
+    """ARMORY 7: every weapon and armour row a Battle Brothers list names gets 'shop' {our shop: [R, ...]} (and the greatsword its
+    'beside'); the valley's own pieces their neighbours' rarity; a row no list names loses 'shop' (loot only, Battle Brothers' way).
+    Returns how many rows carry a shop, or a refusal (a list naming a row we do not have and no translation)."""
+    so = spec['shop_odds']; bb = so['bb']; V = so['value']; T = bb.get('translate') or {}; gone = bb.get('not_ours') or {}
+    rows = {r['id']: r for r in wrows}
+    for k in ('body', 'head', 'shields'):
+        for r in arm[k]: rows.setdefault(r['id'], r)
+    want = {}   # row id -> {shop: [R, ...]}
+    bad = []
+    for ours, lists in V['shops'].items():
+        if not isinstance(lists, list): continue
+        for ln in lists:
+            for e in bb[ln]:
+                rid = T.get(e['S'], e['S'])
+                if rid not in rows:
+                    if e['S'] not in gone: bad.append(ln + ' names ' + e['S'])
+                    continue
+                want.setdefault(rid, {}).setdefault(ours, []).append(e['R'])
+    if bad: return 'shop_odds: ' + ', '.join(sorted(set(bad)))
+    # the valley's piece is as rare as the two Battle Brothers rows nearest its worth on that shop's lists (each row's lowest R):
+    # Battle Brothers' lists are rarer the dearer the piece, so a beat-up gun is as common as a knife and a belt-fed as a warbrand
+    import math
+    WID = set(r['id'] for r in wrows)
+    def near(shop, value, weapon):
+        pool = [(abs(math.log(max(1, rows[rid]['value'] or 1)) - math.log(max(1, value or 1))), min(v[shop])) for rid, v in want.items()
+                if shop in v and rows[rid].get('value') and 'armory' not in rows[rid] and (rid in WID) == weapon]
+        pool.sort()
+        two = [R for _, R in pool[:2]]
+        return int(round(sum(two) / float(len(two)))) if two else 50
+    VL = V['valley']
+    for s in list(spec.get('weapons') or []) + list(spec.get('body') or []) + list(spec.get('head') or []):
+        if s.get('named') or s.get('origin') or s['id'] not in rows: continue
+        tier = s.get('tier') or 'town'; kind = 'smith' if s in (spec.get('weapons') or []) else 'armourer'
+        at = VL['camp_at'] if tier == 'camp' else VL['town_at'] if tier == 'town' else VL['fort_at']
+        at = [('armourer' if (a == 'smith' and kind == 'armourer') else a) for a in at]
+        for shop in at:
+            if s.get('starter') and shop == 'arms': want.setdefault(s['id'], {})[shop] = [VL['starter_R']]; continue
+            want.setdefault(s['id'], {})[shop] = [near(shop, rows[s['id']].get('value'), kind == 'smith')]
+    n = 0
+    for rid, r in rows.items():
+        if rid in want:
+            r['shop'] = dict(want[rid]); n += 1
+            b = (V.get('beside') or {}).get(rid)
+            if b: r['shop']['beside'] = {k: v for k, v in b.items()}
+        else: r.pop('shop', None)
+    return n
 
 
 def main(mode, part=None):
@@ -371,17 +420,17 @@ def main(mode, part=None):
     for k in ('body', 'head'):
         for r in out_a[k]: print('  %-18s %-4s holds %s  weight %s  %s batteries' % (r['id'], k, r['durability'], r['fatigue'], max(1, rint(r['value'] / 10.0))))
     for r in out_s: print('  %-22s shield holds %s  melee %s  ranged %s  weight %s  %s batteries' % (r['id'], r['durability'], r['melee_defense'], r['ranged_defense'], r['fatigue'], max(1, rint(r['value'] / 10.0))))
-    # ARMORY 4 (12/1, rules 503, 499(h)): a row Battle Brothers' own shop lists deal by their own rarity (armory.json 'shop_odds':
-    # weaponsmith_building.nut's {R, S}, stocked when rand(0, 100) >= R) carries it as 'shop' {at, rolls}; the town screen's shelf deals
-    # it by that roll at that shop only, never by its value band. A row taken off the list loses its 'shop'.
-    odds = (spec.get('shop_odds') or {}).get('value') or {}
-    for r in W['rows']:
-        if 'armory' in r: continue
-        if r['id'] in odds: r['shop'] = {'at': odds[r['id']]['at'], 'rolls': list(odds[r['id']]['rolls']), 'source': 'armory.json shop_odds (ARMORY 4): ' + odds[r['id']]['why']}
-        if r['id'] in odds and odds[r['id']].get('beside'): r['shop']['beside'] = dict(odds[r['id']]['beside'])   # WORLD 24 12/4: a roll more for each place working beside the town (the ore smelter's R 45)
-        else: r.pop('shop', None)
-    miss = [k for k in odds if k not in wid]
-    if miss: print('ARMORY: REFUSED\n  shop_odds names no row: ' + ', '.join(miss)); return 1
+    # ARMORY 7 (12/6, rules 517(d)(e), 499(h); the job board's row 927): EVERY SHOP KEEPS BATTLE BROTHERS' OWN LIST. armory.json
+    # shop_odds 'bb' holds its weaponsmith's, fletcher's, marketplace's and armorer's lists as the scripts print them ({R, P, S},
+    # stocked when rand(0, 100) * RarityMult >= R); 'value.shops' says which of ours keeps which (the gun shop the weaponsmith's and the
+    # fletcher's, the armour shop the armorer's, a camp's stall the marketplace's). Every row a list names carries 'shop' {smith, arms,
+    # armourer: [R, ...]} (a row printed twice rolls twice), the valley's own pieces their neighbours' rarity ('between'), and the town
+    # screen deals nothing else (engine/bohemia_shelf_odds.js deal). It replaces ARMORY 4's one-row block (the greatsword's R 60, now
+    # one row of the weaponsmith's list) and the shelf's old value band by the town's size.
+    shop_rows = shop_rolls(spec, W['rows'] + out_w, {k: A[k] + (out_a.get(k) or []) for k in ('body', 'head')} | {'shields': A['shields'] + out_s})
+    if isinstance(shop_rows, str): print('ARMORY: REFUSED\n  ' + shop_rows); return 1
+    holds = dict((k, v) for k, v in spec['shop_odds']['value']['holds'].items() if k != 'why')
+    W['_shop'] = {'holds': holds, 'by': 'tools/bohemia_armory.py from armory.json shop_odds.value.holds (ARMORY 7)', 'why': spec['shop_odds']['value']['holds']['why']}
     # ARMORY 6 (12/5, rule 515(a)): every weapon row, Battle Brothers' and ours, says which of six kinds struck (SOUNDS' swing, hit and
     # miss; FIGHT SCREEN's shake). A row with no kind, or a kind not of the six, is refused by name; check reads the rows on disk too
     H = spec['hits_as']; pistols = load(os.path.join(BB, 'ours.json'))['pistol_shot']['value']
@@ -400,6 +449,15 @@ def main(mode, part=None):
         want = {r['id']: r['hits_as'] for r in W['rows'] + out_w}
         drift = sorted(k for k in want if disk.get(k) != want[k])
         if drift: print('ARMORY: STALE: %d rows on disk say another kind or none (run write): %s' % (len(drift), ', '.join(drift[:12]))); return 1
+        # ARMORY 7: every row's shop rolls on disk are the lists' (a stale 'shop' sells what Battle Brothers' shop does not)
+        dw = {r['id']: r.get('shop') for r in load(os.path.join(BB, 'weapons.json'))['rows']}
+        da = {r['id']: r.get('shop') for k in ('body', 'head', 'shields') for r in load(os.path.join(BB, 'armor.json'))[k]}
+        sw = {r['id']: r.get('shop') for r in W['rows'] + out_w}
+        sa = {r['id']: r.get('shop') for k in ('body', 'head') for r in A[k] + out_a[k]} | {r['id']: r.get('shop') for r in A['shields'] + out_s}
+        stale = sorted([k for k in sw if dw.get(k) != sw[k]] + [k for k in sa if da.get(k) != sa[k]])
+        if stale: print('ARMORY: STALE: %d rows on disk sell at another shop or roll (run write): %s' % (len(stale), ', '.join(stale[:12]))); return 1
+        if (load(os.path.join(BB, 'weapons.json')).get('_shop') or {}).get('holds') != W['_shop']['holds']: print('ARMORY: STALE: weapons.json _shop holds (run write)'); return 1
+        print('ARMORY: %d rows carry Battle Brothers\' shop rolls' % shop_rows)
         return 0
     W['rows'] += out_w; W['_armory'] = {'count': len(out_w), 'by': 'tools/bohemia_armory.py from armory.json', 'record': rec}
     if wonly:   # the armour as it is on disk, untouched

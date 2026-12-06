@@ -89,8 +89,12 @@ for (let i = 0; i < N; i++) {
 leg(always === N && plain < N, "NAMED ALWAYS DROPS: his named prize is on the ground every time he falls, even worn down (Battle Brothers: 'Named weapons... always drop'); a plain weapon still rolls",
   'named ' + always + ' of ' + N + ', the plain warhammer ' + plain + ' of ' + N);
 const SETTLE = fs.readFileSync(path.join(ROOT, 'slices/BOHEMIA_SETTLEMENT_SCREEN.html'), 'utf8');
-leg(/return r\.value != null && held\.indexOf\(r\.id\) < 0 && !\(r\.armory && r\.armory\.named\)/.test(SETTLE),
-  "NO STALL SELLS ONE: the shelf's roll passes every named prize (slices/BOHEMIA_SETTLEMENT_SCREEN.html restock's pick)", 'the filter is in the one roll every shelf deals from');
+/* ARMORY 7 (12/6): every shelf is dealt by engine/bohemia_shelf_odds.js shelf() (Battle Brothers' own lists); the named filter lives there,
+   once, and the town screen's restock asks it for every shelf. Read both, and deal every shop with every roll coming: no named prize */
+const SOe = require(path.join(ROOT, 'engine/bohemia_shelf_odds.js')), SOsrc = fs.readFileSync(path.join(ROOT, 'engine/bohemia_shelf_odds.js'), 'utf8');
+const allIn = ['smith', 'arms', 'armourer'].map(at => SOe.shelf(DB.weapons.rows.concat(DB.armor ? [].concat(DB.armor.body || [], DB.armor.head || [], DB.armor.shields || []) : []), { at: at, tier: 'fortress', rnd: () => 0.999 })).reduce((a, b) => a.concat(b), []);
+leg(/return r && r\.value != null && !\(r\.armory && r\.armory\.named\)/.test(SOsrc) && /SO\.shelf\(rows\.filter\(function\(r\)\{ return held\.indexOf\(r\.id\) < 0; \}\)/.test(SETTLE) && allIn.length > 30 && !allIn.some(r => r.armory && r.armory.named),
+  "NO STALL SELLS ONE: the shelf's deal passes every named prize (engine/bohemia_shelf_odds.js shelf, which the town screen's restock asks for every shelf; every roll coming: " + allIn.length + " pieces, no named one)", 'the filter is in the one deal every shelf comes from');
 
 /* ---------------- a board ---------------- */
 ctx.setSeed(3);

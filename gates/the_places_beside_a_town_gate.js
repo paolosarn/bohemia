@@ -92,7 +92,7 @@ function statics() {
     keeper: /men\.length \? besideLead\(\) \+ ' Look them over/.test(scr) && /line = tl \+ \(k === 'hall' && !traitMult\(\)\.none \? besideSay\(\) : ''\) \+ clockTail\(k\)/.test(scr),
     heldFinger: /BohemiaHisMap\.shopsSeen\(t\.name, __mx, \[t\.x, t\.y\], townMixAttached\(t\.name\)\)/.test(map) && /be\.dataset\.k = 'beside'/.test(rd('slices/bohemia_his_map.js')),
     shutTap: /sh = k \? null : shutAt\(e\.clientX - r\.left, e\.clientY - r\.top\)/.test(scr) && /tapPerson\(e\.clientX - r\.left, e\.clientY - r\.top, !!\(k \|\| sh\)\)/.test(scr) && /if\(sh\)\{ shutTap\(sh\); return; \}/.test(scr),
-    shelf: /SO\.rare\(BB\.weapons\.filter\(function\(r\)\{ return CLASSNAME\[r\['class'\]\]; \}\), 'smith', R1, S\.place\)/.test(scr),
+    shelf: /SO\.shelf\(rows\.filter\(function\(r\)\{ return held\.indexOf\(r\.id\) < 0; \}\), \{at:at, tier:tier, rnd:R0, place:S\.place/.test(scr),   /* ARMORY 7 (12/6): every shelf dealt by its list (SO.shelf), the place handed in so the smelter's roll is read */
     oneRoll: /return attached\(F, twin, seed, name\)\.filter\(function \(a\) \{ return a\.active && mil\.indexOf\(a\.id\) >= 0; \}\)/.test(tm),
     noCopy: (scr.match(/function besideSay\(/g) || []).length === 1 && !/attachedWords/.test(scr) };
   ok('S5 the wiring: ' + JSON.stringify(w), Object.keys(w).every(k => w[k]));

@@ -10408,6 +10408,15 @@ GATES = [
      "row and still says pistol (PLANTED: the carry cut); K6 twelve real AUTO fights, every weapon in hand (fists too) reads one of the six; "
      "K7 a champion is seen wearing his named coat or helmet (engine/bohemia_wear.js of() reads seenWearing, PLANTED); K8 the Keepers' and the Heavies' "
      "champions roll their own Battle Brothers named pieces, a road crew never. About 20 s", False),
+    ('THE GEAR WE HAND OUT', ['node', 'gates/the_gear_we_hand_out_gate.js'],
+     "ARMORY 7 gate, 12/6, VAMILY rule 517(d)(e) (Paolo 12/5: 'if you got a good weapon and you got good armor, you can get them down "
+     "in four or five hits maximum'), the job board's row 927, rule 499(h), rule 521. G1 every shop keeps Battle Brothers' own list "
+     "(weaponsmith, fletcher, marketplace, armorer; armory.json shop_odds; tools/bohemia_armory.py check); G2 a town's gun shop holds "
+     "a weapon that drops a Brigand Leader in 5 or fewer in 95 deliveries in 100 (before: 83); G3 a fort's, the Leader 95 and the "
+     "Marauder 85; G4 a town's armour shop a mail coat and a helmet in 95 (before: 37 and 44); G5 a delivery fits its shelf "
+     "(Battle Brothers' delivery size); G6 the town screen deals every shelf by its list; G7 COMBAT ELEVEN's hits-to-kill table "
+     "carries the gear we hand out, each in his line; G8 no gun promises a free load (rule 521). Planted (--plant, the old value "
+     "band): G2 G3 G4 red. About 1 min", False),
     ('THE SHOP BY SIZE', ['node', 'gates/the_shop_by_size_gate.js'],
      "ECONOMY SIX gate, 12/1, rules 503(d) (each town's mix priced the Battle Brothers way) and 504(a) (the shops restock on a clock and say "
      "it). D1 the file (size 0.95 / 1.02 / 1.10, 0.03 an attached place, the gun and armour shops 1.25 over the market, a delivery every 3 "

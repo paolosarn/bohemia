@@ -704,7 +704,7 @@ var BB = {weapons:null, armor:null};
 /* FIXES 11/9 (ask row 529, EYES 11/8: a pistol read 'dmg 15-35' on its line and 30-45 on its card): a pistol fires the row ours.pistol_shot
    rides, so its line is built from that row (shotOf); the shelf waits for both files, so no pistol is ever priced off its dagger row */
 Promise.all([fetch('../records/target/bb/weapons.json').then(function(r){ return r.json(); }), fetch('../records/target/bb/ours.json').then(function(r){ return r.json(); }).catch(function(){ return null; })])
-  .then(function(a){ var p = a[1] && a[1].pistol_shot; BB.pistolShot = p ? (p.value || p) : null; BB.weapons = a[0].rows; restock(); }).catch(function(){});
+  .then(function(a){ var p = a[1] && a[1].pistol_shot; BB.pistolShot = p ? (p.value || p) : null; BB.weapons = a[0].rows; BB.holds = (a[0]._shop && a[0]._shop.holds) || {}; restock(); }).catch(function(){});   /* ARMORY 7: how many a shelf holds (Battle Brothers' delivery size) */
 function shotOf(r){ var P = BB.pistolShot, id = P && r && r['class'] === P['class'] && P.by_row && P.by_row[r.id];
   var ride = id && BB.weapons ? BB.weapons.filter(function(x){ return x.id === id; })[0] : null;
   return ride ? Object.assign({}, ride, { id: r.id, name: r.name, value: r.value, fatigue: r.fatigue }) : r; }
@@ -836,47 +836,40 @@ function soldKey(){ return S.place.name + ':' + restockPeriod(); }
 /* the shelf: what a place this size carries, rolled from its name so it is the same every visit */
 function restock(){
   if(!BB.weapons || !BB.armor || BB.names === undefined || !VAR || !STALLP_READY) return;   /* the prices' own file first (ECONOMY SIX, rule 503) */
-  var tier = S.place.tier, band = tier==='camp' ? [0,.4] : tier==='town' ? [.15,.75] : [.3,1];
+  var tier = S.place.tier;
   /* ARMORY 4 (VAMILY rule 503, Paolo 12/1: 'Not all of them have armory. Not all of them have weapons. There's a mix.'): the shelf
      reads what the map rolled for this town (engine/bohemia_shelf_odds.js trades: WORLD 19's place.shops for place.mixFor). No gun shop,
      no gun shelf; no armour shop, no armour shelf; a camp's one stall sells only the half it rolled (Battle Brothers: the weaponsmith
      sells the weapons, the armorer the armour and shields, each its own list). A place the map did not roll keeps every shelf. */
   var SO = window.BohemiaShelfOdds || null, TR = (!S.camp && SO) ? SO.trades(S.place) : null, guns = !TR || TR.guns, armour = !TR || TR.armour;
-  /* each shelf rolls on its own stream, so a trait that takes or adds items never reshuffles the rest */
-  function pick(rows, n, key){
+  /* ==== __THE_SHOPS_OWN_LIST__ (ARMORY 7, 12/6, VAMILY rule 517(d)(e), the job board's row 927; rule 499(h)). MEASURED (tools/
+     bohemia_armory_the_gear_we_hand_out.js): the shelf dealt seven pieces from one ladder of worth cut by the place's size, so a town's
+     gun shop never sold the dearest quarter (a delivery held a weapon that drops a Brigand Leader in his 4 to 5 hits 83 times in 100,
+     Battle Brothers' weaponsmith 100). NOW every shop keeps Battle Brothers' own list and each piece rolls its own rarity every
+     delivery (engine/bohemia_shelf_odds.js shelf; the rolls are weapons.json and armor.json 'shop', tools/bohemia_armory.py): the gun
+     shop the weaponsmith's and the fletcher's, the armour shop the armorer's, a camp's stall the marketplace's and the half it rolled;
+     a town trait's items_mult is Battle Brothers' RarityMult. Each shelf its own stream, so a trait never reshuffles another. ==== */
+  var tm = traitMult();
+  var held = (window.BohemiaArena && BohemiaArena.reserved) ? BohemiaArena.reserved() : [];   /* __THE_ARENA__: the pit's gear is found nowhere else (bb_all/0620) */
+  try{ var OWr = OWAY(); if(OWr) held = held.concat(OWr.reserved()); }catch(e){}   /* __EACH_ORIGIN_ITS_OWN__: an origin's own pieces are on no shelf the roll deals */
+  function dealt(rows, at, key, holds){ if(!SO || !SO.shelf) return [];
     var per = restockPeriod(), R0 = rng(seedOf(S.place.name + ':stock:' + key + (per ? ':' + per : '')));
-    var held = (window.BohemiaArena && BohemiaArena.reserved) ? BohemiaArena.reserved() : [];   /* __THE_ARENA__: the pit's gear is found nowhere else (bb_all/0620) */
-    try{ var OWr = OWAY(); if(OWr) held = held.concat(OWr.reserved()); }catch(e){}   /* __EACH_ORIGIN_ITS_OWN__: an origin's own pieces are on no shelf the roll deals */
-    /* ARMORY 3 (rule 493(c), Paolo 11/27: 'there's no more challenges'): a NAMED prize (armory.json 'named': a boss's own weapon made his)
-       is on no shelf: Battle Brothers' named items come off champions and legendary places (bb_all/0363_Champions.txt), never a trader's roll */
-    var sorted = rows.filter(function(r){ return r.value != null && held.indexOf(r.id) < 0 && !(r.armory && r.armory.named) && !(SO && SO.own(r)); }).sort(function(a,b){ return a.value-b.value; });   /* ARMORY 4: a piece with its own Battle Brothers roll (the greatsword) never comes off the band */
-    var lo = Math.floor(sorted.length*band[0]), hi = Math.max(lo+1, Math.floor(sorted.length*band[1])), out = [], seen = {};
-    for(var t=0; t<60 && out.length<n; t++){ var r = sorted[lo + Math.floor(R0()*(hi-lo))]; if(r && !seen[r.id]){ seen[r.id]=1; out.push(r); } }
-    return out;
-  }
-  /* FIXES 11/9 (ask row 537, EYES 11/8: two rows both 'solid fire axe', 30-45 and a pick's 20-30): a shelf never holds two pieces
-     under one name; the roll draws past a name already on it (the first picks are the same stream as before, so a shelf without a
-     twin is unchanged) */
-  /* ARMORY 4 (rule 499(h)): THE RARE PIECES, Battle Brothers' way (weaponsmith_building.nut: the Greatsword at R 60, stocked when
-     rand(0, 100) >= 60): a gun shop deals each its own roll per delivery, on the place's own stream, first on the shelf and its name
-     kept; the band's pieces come after it, never twice under one name */
-  var RARE_W = function(key){ if(!SO) return []; var per = restockPeriod(), R1 = rng(seedOf(S.place.name + ':stock:rare:' + key + (per ? ':' + per : '')));
-    return SO.rare(BB.weapons.filter(function(r){ return CLASSNAME[r['class']]; }), 'smith', R1, S.place).map(function(r){ var it = weaponItem(r); it.rare = true; return it; }); };
-  var W = function(n, key, first){ var out = (first || []).slice(), nm = {}; out.forEach(function(it){ nm[it.name] = 1; }); n += out.length;
-    pick(BB.weapons.filter(function(r){ return CLASSNAME[r['class']]; }), n * 3, key).forEach(function(r){ if(out.length >= n) return; var it = weaponItem(r); if(nm[it.name]) return; nm[it.name] = 1; out.push(it); });
+    return SO.shelf(rows.filter(function(r){ return held.indexOf(r.id) < 0; }), {at:at, tier:tier, rnd:R0, place:S.place, mult:tm.stock, holds:holds}); }
+  var HOLD = function(k){ return (BB.holds || {})[k] || 0; };
+  /* FIXES 11/9 (ask row 537, EYES 11/8: two rows both 'solid fire axe'): a shelf never holds two pieces under one name; dealt dearest
+     first, the best piece under a name is the one kept */
+  var W = function(at, key){ var nm = {}, out = [];
+    dealt(BB.weapons.filter(function(r){ return CLASSNAME[r['class']]; }), at, key, HOLD(key)).forEach(function(r){ var it = weaponItem(r); if(nm[it.name]) return; nm[it.name] = 1; out.push(it); });
     return out; };
-  var A = function(n, key){ return pick(BB.armor.body, Math.ceil(n/2), key+':b').map(function(r){ return armourItem('body', r); })
-                    .concat(pick(BB.armor.head, Math.floor(n/2), key+':h').map(function(r){ return armourItem('head', r); })); };
-  var SH = function(n, key){ return pick(BB.armor.shields, n, key).map(function(r){ return armourItem('shields', r); }); };
-  var tm = traitMult(), sm = function(n){ return Math.max(1, Math.round(n * tm.stock)); };
-  /* the camp's one stall: both halves as before; one half alone fills the stall with its own trade (an armour-only stall its shields too) */
-  var arms = guns && armour ? W(sm(4),'arms', RARE_W('arms')).concat(A(sm(3),'arms')) : guns ? W(sm(7),'arms', RARE_W('arms')) : armour ? A(sm(5),'arms').concat(SH(2, 'arms:shields')) : [];
-  S.stock = {arms: arms, smith: guns ? W(sm(7),'smith', RARE_W('smith')) : [], armourer: armour ? A(sm(6),'armourer').concat(SH(2, 'shields')) : []};
-  /* ARMORY 2 (rule 320): THE STARTERS (records/target/bb/armory.json 'starter': the pool pole spear, the extension cord), the camp's junk,
-     whatever the roll. ARMORY 4 MEASURED: they went on S.stock.smith, and a camp has no gun shop door (ARMSBOX camp: its one stall,
-     'arms'), so no player ever saw them; they sit on the camp's stall now, where it sells weapons */
-  if(tier === 'camp' && guns) BB.weapons.filter(function(r){ return r.armory && r.armory.starter && CLASSNAME[r['class']]; }).forEach(function(r){
-    if(!S.stock.arms.some(function(it){ return it.id === r.id; })) S.stock.arms.push(weaponItem(r)); });
+  var A = function(at, key){ var out = [];
+    var rows = [];
+    [['body', 'body'], ['head', 'head'], ['shields', 'shields']].forEach(function(k){ (BB.armor[k[0]] || []).forEach(function(r){ rows.push({r:r, k:k[1]}); }); });
+    var kindOf = {}; rows.forEach(function(x){ kindOf[x.r.id] = x.k; });
+    dealt(rows.map(function(x){ return x.r; }), at, key + ':armour', HOLD(key === 'arms' ? 'arms_armour' : 'armourer')).forEach(function(r){ out.push(armourItem(kindOf[r.id], r)); });
+    return out; };
+  /* the camp's one stall: the marketplace's list of the halves it sells, and a village with a gun shop or an armour shop that list too */
+  var arms = (guns ? W(['arms', 'smith'], 'arms') : []).concat(armour ? A(['arms', 'armourer'], 'arms') : []);
+  S.stock = {arms: arms, smith: guns ? W('smith', 'smith') : [], armourer: armour ? A('armourer', 'armourer') : []};
   /* __EACH_ORIGIN_ITS_OWN__ (ORIGINS, rule 427(c), asks 103 and 233: 'things only it can buy'): the origin's own pieces on its HOME
      town's armourer shelf, first, and on no other (engine/bohemia_origin_ways.js shelfFor; the home is the town the new game opened in,
      else the first town this game opens); priced like every row, by the town's own sums below */

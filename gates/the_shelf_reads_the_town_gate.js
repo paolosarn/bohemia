@@ -10,7 +10,7 @@
      S2  THE GREATSWORD ROLLS ITS OWN: weapons.json's greatsword carries 'shop' {at smith, rolls [60]}, armory.json shop_odds' and Battle
          Brothers' weaponsmith's R 60; dealt on the town screen's own seeded stream it comes 41 deliveries in 101 at a gun shop
          (PLANTED: a roll typed 30 reads off the yardstick)
-     S3  the town screen loads the module, its band never deals a piece with its own roll, and its shelves ask trades()
+     S3  the town screen loads the module, deals every shelf by its list (SO.shelf, ARMORY 7: the value band is gone), and its shelves ask trades()
      S4  THE TWO-HANDER SWINGS IT: our Two-Hander (Battle Brothers' Zweihander) carries the Greatsword as the Zweihander does; in the
          fight every one dealt holds it; it drops off him like any plain weapon (the prize won off the man who swings it)
      S5  GUN VARIATIONS: every pre-collapse gun the armory sells has a beat-up version
@@ -38,7 +38,9 @@ function statics() {
   ok('S1 PLANTED: a message rolled for another town reads null, never its shops', t3 === null);
 
   /* S2: the screen's own stream (its rng and seedOf, the same text) over the valley's names and 1,500 deliveries each */
-  const gs = W.find(r => r.id === 'greatsword'), odds = ((SPEC.shop_odds || {}).value || {}).greatsword;
+  /* ARMORY 7 (12/6): the greatsword is one row of Battle Brothers' weaponsmith's list now, every row its own rolls per shop
+     (weapons.json 'shop' {smith: [60], beside}); the list's own entry is the yardstick */
+  const gs = W.find(r => r.id === 'greatsword'), odds = (((SPEC.shop_odds || {}).bb || {}).weaponsmith || []).filter(e => e.S === 'greatsword').map(e => e.R);
   const seedOf = str => { let h = 2166136261; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; };
   const rng = seed => { let x = seed >>> 0 || 1; return () => { x ^= x << 13; x ^= x >>> 17; x ^= x << 5; return ((x >>> 0) % 100000) / 100000; }; };
   const sameRng = /function rng\(seed\)\{ var x = seed>>>0 \|\| 1; return function\(\)\{ x \^= x<<13; x \^= x>>>17; x \^= x<<5; return \(\(x>>>0\)%100000\)\/100000; \}; \}/.test(SETTLE)
@@ -47,17 +49,17 @@ function statics() {
   const deal = rows => { let hit = 0, n = 0; for (const nm of NAMES) for (let per = 0; per < 1500; per++) { n++; const R1 = rng(seedOf(nm + ':stock:rare:smith' + (per ? ':' + per : '')));
     if (SO.rare(rows, 'smith', R1).some(r => r.id === 'greatsword')) hit++; } return hit / n; };
   const rate = deal(W), want = SO.chance([60]);
-  ok('S2 THE GREATSWORD ROLLS ITS OWN: its row carries ' + JSON.stringify(gs && gs.shop && { at: gs.shop.at, rolls: gs.shop.rolls }) + ' (armory.json shop_odds; Battle Brothers\' weaponsmith R 60); on the screen\'s own stream it is on a gun shelf '
-     + (100 * rate).toFixed(1) + ' deliveries in 100 (Battle Brothers 41 in 101 = ' + (100 * want).toFixed(1) + '), never at the armourer',
-     !!gs && !!gs.shop && gs.shop.at === 'smith' && JSON.stringify(gs.shop.rolls) === '[60]' && !!odds && JSON.stringify(odds.rolls) === '[60]' && odds.at === 'smith' && sameRng
+  ok('S2 THE GREATSWORD ROLLS ITS OWN: its row carries ' + JSON.stringify(gs && gs.shop) + ' (armory.json shop_odds, Battle Brothers\' weaponsmith\'s list: R ' + odds.join(', ') + '); on the screen\'s own stream its roll comes '
+     + (100 * rate).toFixed(1) + ' deliveries in 100 (Battle Brothers 41 in 101 = ' + (100 * want).toFixed(1) + '), never at the armourer (the shelf then holds 26 of what came: THE GEAR WE HAND OUT)',
+     !!gs && !!gs.shop && JSON.stringify(gs.shop.smith) === '[60]' && !gs.shop.armourer && JSON.stringify(odds) === '[60]' && sameRng
        && Math.abs(rate - want) < 0.015 && SO.rare(W, 'armourer', () => 0.99).length === 0, JSON.stringify({ rate, want, sameRng }));
-  const planted = deal(W.map(r => r.id === 'greatsword' ? Object.assign({}, r, { shop: { at: 'smith', rolls: [30] } }) : r));
+  const planted = deal(W.map(r => r.id === 'greatsword' ? Object.assign({}, r, { shop: { smith: [30] } }) : r));
   ok('S2 PLANTED: a roll typed 30 deals it ' + (100 * planted).toFixed(1) + ' in 100 and reads off the yardstick', Math.abs(planted - want) >= 0.015);
 
   /* S3 */
-  ok('S3 the town screen loads the shelf\'s odds, its band passes a piece with its own roll, its shelves ask trades() (no gun shop no gun shelf, no armour shop no armour shelf, a camp\'s stall its half)',
-     /<script src="\.\.\/engine\/bohemia_shelf_odds\.js"><\/script>/.test(SETTLE) && /!\(SO && SO\.own\(r\)\)/.test(SETTLE) && /SO\.trades\(S\.place\)/.test(SETTLE)
-       && /smith: guns \? W\(sm\(7\),'smith', RARE_W\('smith'\)\) : \[\], armourer: armour \? /.test(SETTLE) && /var arms = guns && armour \? .* : guns \? .* : armour \? .* : \[\];/.test(SETTLE));
+  ok('S3 the town screen loads the shelf\'s odds, deals each shelf by its list (SO.shelf), its shelves ask trades() (no gun shop no gun shelf, no armour shop no armour shelf, a camp\'s stall its half)',
+     /<script src="\.\.\/engine\/bohemia_shelf_odds\.js"><\/script>/.test(SETTLE) && /SO\.shelf\(/.test(SETTLE) && /SO\.trades\(S\.place\)/.test(SETTLE)
+       && /smith: guns \? W\('smith', 'smith'\) : \[\], armourer: armour \? A\('armourer', 'armourer'\) : \[\]/.test(SETTLE) && /var arms = \(guns \? W\(\['arms', 'smith'\], 'arms'\) : \[\]\)\.concat\(armour \? A\(\['arms', 'armourer'\], 'arms'\) : \[\]\);/.test(SETTLE));
 
   /* S4 */
   const EN = J('records/target/bb/enemies.json'), zw = (EN.rows || EN).find(r => r.id === 'zweihander'), BE = J('records/target/bb/bohemia_enemies.json'), th = BE.rows.find(r => r.id === 'house_greatsword');

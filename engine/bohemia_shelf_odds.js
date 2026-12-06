@@ -28,11 +28,29 @@
     return { guns: has('smith'), armour: has('armourer'), dogs: has('dogs') };
   }
 
-  /* a row that Battle Brothers' shop lists deal by its own rarity: never in the value band's roll */
-  function own(r) { return !!(r && r.shop && Array.isArray(r.shop.rolls) && r.shop.rolls.length); }
+  /* ==== THE SHOP'S OWN LIST (ARMORY 7, 12/6, VAMILY rule 517(d)(e), the job board's row 927; rule 499(h)). MEASURED (tools/
+     bohemia_armory_the_gear_we_hand_out.js --before): the gun shop dealt seven pieces from one ladder of worth cut by the place's
+     size (a camp the cheapest 40 in 100, a town the 15th to the 75th, a fort the 30th up), across every weapon in the game, so a
+     town's gun shop NEVER sold the dearest quarter (the greataxe, the two-handed hammer, the noble sword, the warhammer: the weapons
+     that drop a Brigand Leader in 4 to 5) and half its shelf was loot Battle Brothers never sells (an orc's axe, a goblin's pike).
+     BATTLE BROTHERS FIRST: every shop keeps its own list and each piece on it rolls its own rarity every delivery, whatever the
+     town's size (weaponsmith_building.nut, fletcher_building.nut, marketplace_building.nut onUpdateShopList; building.nut
+     fillStash, rand(0, 100) * RarityMult >= R). Ours now the same: every row on a list carries its rolls per shop (weapons.json
+     'shop' {smith: [R..], arms: [R..], beside}, written by tools/bohemia_armory.py from armory.json shop_odds), the gun shop
+     ('smith') is the weaponsmith's and the fletcher's lists, a camp's one stall ('arms') the marketplace's, and the valley's own
+     pieces roll their Battle Brothers neighbours' rarity, a fort's piece only on a fort's shelf. Nothing else is sold. ==== */
+  /* a row's rolls at a shop ('smith', 'arms', 'armourer'): [] when that shop never sells it */
+  function rollsAt(r, at) { var S = r && r.shop; return S && Array.isArray(S[at]) ? S[at] : []; }
+  /* a row that a shop list deals by its own rarity (any shop) */
+  function own(r) { var S = r && r.shop; if (!S) return false; for (var k in S) if (Array.isArray(S[k]) && S[k].length) return true; return false; }
+  /* the valley's own piece keeps its tier (armory.json 'tier': camp, town, fort or fortress): a fort's piece on a fort's shelf, a
+     town's on a town's or a fort's; Battle Brothers' own rows have no tier (any shop that keeps the list) */
+  var TIER_AT = { camp: 0, town: 1, fortress: 2, fort: 2 };
+  function tierOk(r, tier) { var t = r && r.armory && r.armory.tier; if (!t || !(t in TIER_AT)) return true; return TIER_AT[t] <= (TIER_AT[tier] == null ? 2 : TIER_AT[tier]); }
 
-  /* fillStash: on the shelf when rand(0, 100) >= R, 101 outcomes; u a 0..1 draw */
-  function stocked(R, u) { return Math.floor(u * 101) >= R; }
+  /* fillStash: on the shelf when rand(0, 100) * RarityMult >= R, 101 outcomes; u a 0..1 draw; mult the town's (a trait's items_mult,
+     Battle Brothers' RarityMult: a raided town's lists thin, a fair's fill), 1 when not given */
+  function stocked(R, u, mult) { return Math.floor(u * 101) * (mult == null ? 1 : mult) >= R; }
 
   /* the rows a shop ('smith' or 'armourer') deals by their own rolls this delivery; rnd the shelf's seeded stream (per place and
      delivery), so a visit reads the same shelf until the next delivery. A row with two rolls (a smelter's) is on it if either comes.
@@ -45,15 +63,39 @@
     A.forEach(function (a) { if (a && a.active !== false && B[a.id] != null) out.push(B[a.id]); });
     return out;
   }
-  function rare(rows, at, rnd, place) {
-    var out = [];
+  /* deal(rows, at, rnd, place, opts): the rows the shop 'at' puts on its shelf this delivery, each by its own rolls (a row listed
+     twice, the dagger, rolls twice and is on it if either comes); opts.tier the place's size (the valley's pieces' gate), opts.mult
+     the town's RarityMult. One draw per roll in the rows' order, so a delivery reads the same every visit */
+  function deal(rows, at, rnd, place, opts) {
+    opts = opts || {};
+    var out = [], tier = opts.tier || (place && place.tier) || null;
     (rows || []).forEach(function (r) {
-      if (!own(r) || r.shop.at !== at) return;
-      var hit = false, rolls = r.shop.rolls.concat(beside(r, place));
-      for (var i = 0; i < rolls.length; i++) if (stocked(rolls[i], rnd())) hit = true;
-      if (hit) out.push(r);
+      var rolls = rollsAt(r, at); if (!rolls.length) return;
+      if (at === 'smith') rolls = rolls.concat(beside(r, place));
+      var hit = false;
+      for (var i = 0; i < rolls.length; i++) if (stocked(rolls[i], rnd(), opts.mult)) hit = true;
+      if (hit && tierOk(r, tier)) out.push(r);
     });
     return out;
+  }
+  /* the old name, the same deal (the gates of ARMORY 4 and WORLD 24 ask it for the greatsword) */
+  function rare(rows, at, rnd, place) { return deal(rows, at, rnd, place); }
+
+  /* shelf(rows, opts): what one delivery of a shop puts on its shelf, the rows the town screen's restock turns into tiles (it adds
+     the names, the prices and what he sold back). opts.at the list or lists it keeps ('smith'; a camp's stall that sells guns
+     ['arms', 'smith']: the marketplace's and, a village with a weaponsmith, the weaponsmith's; rule 503); opts.tier the place's
+     size; opts.mult its RarityMult; opts.rnd the delivery's seeded stream. A named piece is on no shelf (rule 493(c)). Dearest
+     first: the shelf's own order (rule 452), and the best piece under a shared name is the one the screen keeps */
+  function shelf(rows, opts) {
+    opts = opts || {};
+    var ats = Array.isArray(opts.at) ? opts.at : [opts.at || 'smith'], seen = {}, got = [];
+    var sold = (rows || []).filter(function (r) { return r && r.value != null && !(r.armory && r.armory.named); });
+    ats.forEach(function (at) { deal(sold, at, opts.rnd, opts.place || null, { tier: opts.tier, mult: opts.mult }).forEach(function (r) { if (!seen[r.id]) { seen[r.id] = 1; got.push(r); } }); });
+    /* the shelf holds opts.holds at most (weapons.json '_shop' holds: Battle Brothers' own delivery size); when more came, the ones that
+       stay are drawn evenly from what came (a seeded partial shuffle), so every piece keeps its odds against every other */
+    var H = opts.holds | 0;
+    if (H > 0 && got.length > H) { for (var i = 0; i < H; i++) { var j = i + Math.floor(opts.rnd() * (got.length - i)), x = got[i]; got[i] = got[j]; got[j] = x; } got = got.slice(0, H); }
+    return got.sort(function (a, c) { return (c.value || 0) - (a.value || 0); });
   }
 
   /* the chance a delivery carries it, from its rolls (the gate's yardstick): 1 - every roll missing */
@@ -80,7 +122,7 @@
     return out;
   }
 
-  var API = { trades: trades, own: own, stocked: stocked, rare: rare, beside: beside, chance: chance, dogs: dogs };
+  var API = { trades: trades, own: own, rollsAt: rollsAt, tierOk: tierOk, stocked: stocked, deal: deal, rare: rare, shelf: shelf, beside: beside, chance: chance, dogs: dogs };
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
   root.BohemiaShelfOdds = API;
 })(typeof window !== 'undefined' ? window : (typeof globalThis !== 'undefined' ? globalThis : this));

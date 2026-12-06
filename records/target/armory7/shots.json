@@ -1,0 +1,140 @@
+{
+ "facts": {
+  "town": "Cartel",
+  "tier": "fortress",
+  "smith": {
+   "before": {
+    "open": "smith",
+    "n": 7,
+    "stock": [
+     "good compound bow 651",
+     "solid sledge 205",
+     "solid pole hook 130",
+     "night-sight ar 205",
+     "beat-up two-hand pistol 483",
+     "good pole hook 558",
+     "good fire axe 409"
+    ]
+   },
+   "after": {
+    "open": "smith",
+    "n": 24,
+    "stock": [
+     "good machete 539",
+     "good hatchet 521",
+     "belt-fed saw 325",
+     "pipe wrench 298",
+     "guard carbine 260",
+     "splitting maul 223",
+     "rodeo bullwhip 182",
+     "rusted belt-fed 179",
+     "beat-up rifle 139",
+     "solid rebar spear 139",
+     "good compound bow 112",
+     "scout drone 112",
+     "framing hammer 95",
+     "beat-up machete 93",
+     "ranch ar 84",
+     "beat-up lever rifle 54",
+     "beat-up ranch ar 46",
+     "beat-up double shotgun 41",
+     "solid bottles 37",
+     "beat-up compound bow 37",
+     "extension cord 33",
+     "patched charge drone 32",
+     "tire iron 19",
+     "golf club 11"
+    ]
+   }
+  },
+  "armourer": {
+   "before": {
+    "open": "armourer",
+    "n": 8,
+    "stock": [
+     "a border plate carrier 74",
+     "an old-army scale plate carrier 102",
+     "road-sign full riot armour 214",
+     "a gold-trim full riot helm 744",
+     "a wrapped-dome full riot helm 595",
+     "a duelist's hard hat 37",
+     "a burnt cop car door 28",
+     "a lab-hide riot shield 149"
+    ]
+   },
+   "after": {
+    "open": "armourer",
+    "n": 22,
+    "stock": [
+     "scale full riot armour 744",
+     "a dome closed-chain full riot helm 483",
+     "a nose-guard closed-chain full riot helm 372",
+     "a wide-brim closed-chain full riot helm 372",
+     "a flat-top chain full riot helm 335",
+     "a wide-brim chain full riot helm 279",
+     "a light scale plate carrier 242",
+     "a gas-visor full riot helm 232",
+     "a nose-guard chain full riot helm 232",
+     "road-sign full riot armour 214",
+     "a long chain plate carrier 186",
+     "a padded flat-top riot helmet 149",
+     "a leather scale plate carrier 149",
+     "a chain plate carrier 121",
+     "a padded wide-brim riot helmet 121",
+     "a dome riot helmet 93",
+     "a basic plate carrier 84",
+     "a football riot helmet 69",
+     "a leather padded vest 37",
+     "a licence-plate padded vest 35",
+     "a sedan car door 19",
+     "a hatchback car door 9"
+    ]
+   }
+  },
+  "numbers": [
+   [
+    "A TOWN'S GUN SHOP HAS A WEAPON THAT DROPS A BRIGAND LEADER IN 5 HITS",
+    "83%",
+    "100%",
+    "OF DELIVERIES"
+   ],
+   [
+    "THE BEST WEAPON ON THE SHELF, HITS TO DROP HIM",
+    "4.2",
+    "3.2",
+    "BATTLE BROTHERS 2.8"
+   ],
+   [
+    "A TOWN'S ARMOUR SHOP HOLDS A MAIL COAT (150 AND UP)",
+    "37%",
+    "100%",
+    "OF DELIVERIES"
+   ],
+   [
+    "THE BEST BODY ARMOUR ON THE SHELF",
+    "134",
+    "245",
+    "BATTLE BROTHERS 251"
+   ]
+  ]
+ },
+ "shots": [
+  {
+   "label": "BEFORE: GUN SHOP, 7 PIECES",
+   "file": "smith_before.png"
+  },
+  {
+   "label": "NOW: GUN SHOP, 24 PIECES",
+   "file": "smith_after.png"
+  },
+  {
+   "label": "BEFORE: ARMOUR SHOP, 8 PIECES",
+   "file": "armourer_before.png"
+  },
+  {
+   "label": "NOW: ARMOUR SHOP, 22 PIECES",
+   "file": "armourer_after.png"
+  }
+ ],
+ "errors": []
+}

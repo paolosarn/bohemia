@@ -105,7 +105,7 @@
     var C = window.BohemiaRoster;
     try { if (C && C.armOf && C.data && C.data.weapons) { var a = C.armOf({ kind: 'weapon', id: item.id }); if (a) return a; } } catch (e) {}
     var lo = row.range_min && row.range_max && row.range_min < row.range_max ? row.range_min : 1, hi = row.range_max || 1;
-    var mag = row.ammo ? +(String(row.ammo).match(/\d+/) || [0])[0] || null : null, rl = (row.skills || []).some(function (k) { return /^Reload/.test(k.name); });
+    var mag = row.mag ? +row.mag || null : row.ammo ? +(String(row.ammo).match(/\d+/) || [0])[0] || null : null, rl = (row.skills || []).some(function (k) { return /^Reload/.test(k.name); });
     return { lo: lo, hi: Math.max(lo, hi), rounds: mag || (rl ? 1 : null), gun: false };
   }
   /* every number a piece shows, in the order it is read (the strip clips from the end, so the last is the least) */

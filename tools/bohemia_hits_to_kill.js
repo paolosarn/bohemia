@@ -37,6 +37,11 @@ const MATCHUPS = [
   { stage: 'bb', job: 'bb', weapon: 'greataxe', enemy: 'brigand_leader', armour: 'mid', ref: true },
   { stage: 'bb', job: 'bb', weapon: 'billhook', enemy: 'orc_warrior', armour: 'mid', ref: true }
 ];
+/* ARMORY 7 (12/6, rule 517(d)(e), the job board's row 927): THE GEAR WE HAND OUT, three rows more, read off ARMORY's measure of what
+   a crew really holds (tools/bohemia_armory_the_gear_we_hand_out.js stages(): the door's most common weapon on the first hour's thug;
+   the weapon a town's and a fort's gun shop stocks most often that meets his line on the Brigand Leader), so the table follows the
+   hand-out when the shelves or the kits change */
+function gearRows() { try { return require(path.join(ROOT, 'tools/bohemia_armory_the_gear_we_hand_out.js')).stages(); } catch (e) { return []; } }
 const RUNS = 4000;
 function range(s, pick) {
   if (s === null || s === undefined) return 0;
@@ -72,7 +77,7 @@ async function table(opts) {
     headChance: num(dig(DB.rules, 'head_and_critical.base_head_chance_pct')) / 100, floor: (DB.ours.hit_floor_hp || {}).value || 1, plant: !!opts.plant };
   if (!(R.reduce > 0) || !(R.headMult > 1) || !(R.headChance > 0)) throw new Error('THE RULES MOVED: ' + JSON.stringify(R));
   const out = [];
-  MATCHUPS.forEach((M, mi) => {
+  MATCHUPS.concat(opts.gear === false ? [] : gearRows()).forEach((M, mi) => {
     const row = rowsW[M.weapon]; if (!row) throw new Error('no weapon row ' + M.weapon);
     const w = M.pistol && T.pistolShot ? T.pistolShot(row) : row;
     const er = rowsE[M.enemy]; if (!er) throw new Error('no enemy row ' + M.enemy);
@@ -106,7 +111,7 @@ async function table(opts) {
     t.hp = hp0; t.armB = armB0; t.armH = armH0;
     const mid = (w.damage_min + w.damage_max) / 2, om = T.hitDamage(a, t, mid, false, armB0), bm = bbBlow(w, mid, false, armB0, R);
     out.push({ stage: M.stage, job: M.job, weapon: w.name, weaponId: M.weapon, enemy: er.name, enemyId: M.enemy, armour: M.armour, hp: hp0, armB: armB0, armH: armH0,
-      ours: ours / RUNS, bb: bb / RUNS, his: !!M.his, ref: !!M.ref,
+      ours: ours / RUNS, bb: bb / RUNS, his: !!M.his, ref: !!M.ref, gear: !!M.gear,
       firstOurs: { hp: Math.max(R.floor, om.hp | 0), armour: Math.floor(om.armour) }, firstBB: { hp: Math.max(R.floor, bm.hp | 0), armour: Math.floor(bm.armour) } });
   });
   return out;
@@ -116,6 +121,6 @@ if (require.main === module) {
   table().then(rows => {
     console.log('HITS TO KILL (landed blows, ' + RUNS + ' kills a matchup; head one in four; the enemy at the ' + 'middle or top of his armour row)');
     rows.forEach(r => console.log('  ' + (r.stage + ' ' + r.job).padEnd(14) + (r.weapon + ' vs ' + r.enemy + ' (' + r.hp + ' hp, ' + r.armB + '/' + r.armH + ' armour, ' + r.armour + ')').padEnd(68)
-      + 'ours ' + r.ours.toFixed(2) + '  BB ' + r.bb.toFixed(2) + '   first blow: ours -' + r.firstOurs.armour + ' armour -' + r.firstOurs.hp + ' health, BB -' + r.firstBB.armour + ' / -' + r.firstBB.hp + (r.his ? '   [his line: 4 to 5]' : '') + (r.ref ? '   [Battle Brothers\' own]' : '')));
+      + 'ours ' + r.ours.toFixed(2) + '  BB ' + r.bb.toFixed(2) + '   first blow: ours -' + r.firstOurs.armour + ' armour -' + r.firstOurs.hp + ' health, BB -' + r.firstBB.armour + ' / -' + r.firstBB.hp + (r.his ? '   [his line: 4 to 5]' : '') + (r.ref ? '   [Battle Brothers\' own]' : '') + (r.gear ? '   [the gear we hand out]' : '')));
   }).catch(e => { console.error(e); process.exit(1); });
 }

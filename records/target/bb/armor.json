@@ -30,7 +30,12 @@
    "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/0264_Body Armor.txt | reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1725_Sackcloth.txt",
    "missing": [
     "fatigue (Max. Fatigue cell blank on the list table and item page)"
-   ]
+   ],
+   "shop": {
+    "arms": [
+     10
+    ]
+   }
   },
   {
    "id": "linen_tunic",
@@ -41,7 +46,12 @@
    "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/0264_Body Armor.txt | reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1183_Linen Tunic.txt",
    "missing": [
     "fatigue (Max. Fatigue cell blank on the list table and item page)"
-   ]
+   ],
+   "shop": {
+    "arms": [
+     20
+    ]
+   }
   },
   {
    "id": "cloth_sash",
@@ -194,7 +204,12 @@
    "fatigue": -3,
    "value": 75,
    "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/0264_Body Armor.txt | reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1979_Thick Tunic.txt",
-   "missing": []
+   "missing": [],
+   "shop": {
+    "arms": [
+     25
+    ]
+   }
   },
   {
    "id": "gladiator_harness",
@@ -356,7 +371,12 @@
    "value": 200,
    "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/0264_Body Armor.txt | reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1516_Padded Leather.txt",
    "notes": "Used by Brigand Raiders, Armored Wiedergangers",
-   "missing": []
+   "missing": [],
+   "shop": {
+    "armourer": [
+     20
+    ]
+   }
   },
   {
    "id": "stitched_nomad_armor",
@@ -400,7 +420,13 @@
    "value": 300,
    "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/0264_Body Armor.txt | reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1152_Leather Lamellar Armor.txt",
    "notes": "Used by Brigand Raiders",
-   "missing": []
+   "missing": [],
+   "shop": {
+    "armourer": [
+     30,
+     50
+    ]
+   }
   },
   {
    "id": "hide_and_bone_armor",
@@ -485,7 +511,12 @@
    "value": 450,
    "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/0264_Body Armor.txt | reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/0200_Basic Mail Shirt.txt",
    "notes": "Used by Mercenaries, Swordmaster, Noble House Forces, Armored Wiedergangers",
-   "missing": []
+   "missing": [],
+   "shop": {
+    "armourer": [
+     20
+    ]
+   }
   },
   {
    "id": "assassin_s_robe",
@@ -528,7 +559,12 @@
    "value": 650,
    "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/0264_Body Armor.txt | reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1230_Mail Shirt.txt",
    "notes": "Used by Brigand Leaders, Mercenaries, Swordmaster, Noble House Forces",
-   "missing": []
+   "missing": [],
+   "shop": {
+    "armourer": [
+     30
+    ]
+   }
   },
   {
    "id": "mail_with_lamellar_plating",
@@ -573,7 +609,12 @@
    "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/0264_Body Armor.txt | reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1155_Leather Scale Armor.txt",
    "dlc": "Beasts & Exploration DLC Beasts & Exploration",
    "notes": "Used by Brigand Leaders, Mercenaries, Swordmaster",
-   "missing": []
+   "missing": [],
+   "shop": {
+    "armourer": [
+     45
+    ]
+   }
   },
   {
    "id": "rugged_scale_armor",
@@ -605,7 +646,13 @@
    "value": 1000,
    "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/0264_Body Armor.txt | reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1228_Mail Hauberk.txt",
    "notes": "Used by Mercenaries, Swordmaster, Footmen, Zweihanders, Sergeants",
-   "missing": []
+   "missing": [],
+   "shop": {
+    "armourer": [
+     40,
+     40
+    ]
+   }
   },
   {
    "id": "noble_mail",
@@ -616,7 +663,12 @@
    "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/0264_Body Armor.txt | reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1431_Noble Mail.txt",
    "dlc": "Beasts & Exploration DLC Beasts & Exploration",
    "notes": "Sold at Armorer",
-   "missing": []
+   "missing": [],
+   "shop": {
+    "armourer": [
+     90
+    ]
+   }
   },
   {
    "id": "light_scale_armor",
@@ -627,7 +679,12 @@
    "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/0264_Body Armor.txt | reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1168_Light Scale Armor.txt",
    "dlc": "Beasts & Exploration DLC Beasts & Exploration",
    "notes": "Used by Brigand Leaders, Mercenaries, Swordmaster",
-   "missing": []
+   "missing": [],
+   "shop": {
+    "armourer": [
+     55
+    ]
+   }
   },
   {
    "id": "heavy_iron_armor",
@@ -673,7 +730,12 @@
    "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/0264_Body Armor.txt | reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/0802_Footman's Armor.txt",
    "dlc": "Beasts & Exploration DLC Beasts & Exploration",
    "notes": "Used by Brigand Leaders, Mercenaries, Swordmaster, Zweihanders",
-   "missing": []
+   "missing": [],
+   "shop": {
+    "armourer": [
+     50
+    ]
+   }
   },
   {
    "id": "ancient_scale_coat",
@@ -731,7 +793,13 @@
    "value": 2000,
    "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/0264_Body Armor.txt | reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1666_Reinforced Mail Hauberk.txt",
    "notes": "Used by Brigand Leaders, Mercenaries, Hedge Knights, Zweihanders, Sergeants, Knights",
-   "missing": []
+   "missing": [],
+   "shop": {
+    "armourer": [
+     50,
+     50
+    ]
+   }
   },
   {
    "id": "ancient_plated_scale_hauberk",
@@ -753,7 +821,13 @@
    "value": 3000,
    "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/0264_Body Armor.txt | reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1138_Lamellar Harness.txt",
    "notes": "Used by Mercenaries",
-   "missing": []
+   "missing": [],
+   "shop": {
+    "armourer": [
+     75,
+     75
+    ]
+   }
   },
   {
    "id": "thick_plated_barbarian_armor",
@@ -774,7 +848,12 @@
    "value": 4000,
    "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/0264_Body Armor.txt | reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1734_Scale Armor.txt",
    "notes": "Used by Zweihanders",
-   "missing": []
+   "missing": [],
+   "shop": {
+    "armourer": [
+     70
+    ]
+   }
   },
   {
    "id": "decayed_coat_of_scales",
@@ -805,7 +884,12 @@
    "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/0264_Body Armor.txt | reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1748_Sellsword's Armor.txt",
    "dlc": "Beasts & Exploration DLC Beasts & Exploration",
    "notes": "Used by Mercenaries",
-   "missing": []
+   "missing": [],
+   "shop": {
+    "armourer": [
+     60
+    ]
+   }
   },
   {
    "id": "decayed_coat_of_plates",
@@ -825,7 +909,12 @@
    "value": 5000,
    "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/0264_Body Armor.txt | reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/0965_Heavy Lamellar Armor.txt",
    "notes": "Used by Hedge Knights",
-   "missing": []
+   "missing": [],
+   "shop": {
+    "armourer": [
+     75
+    ]
+   }
   },
   {
    "id": "padded_mail_and_lamellar_hauberk",
@@ -889,7 +978,15 @@
     "draft": true
    },
    "wiki_value": 120,
-   "value_by": "TUNING 2 [price is power] 11/3 (rule 370(3)): lowered to five crowns under the cheapest piece of this slot that holds at least as much and weighs no more, so a worse piece never costs more than a better one; Battle Brothers' crowns kept in wiki_value (tools/bohemia_tuning_price_is_power.py, records/BOHEMIA_TUNING_THE_FIGHT_IS_CLOSE_11_3_26.md s2)"
+   "value_by": "TUNING 2 [price is power] 11/3 (rule 370(3)): lowered to five crowns under the cheapest piece of this slot that holds at least as much and weighs no more, so a worse piece never costs more than a better one; Battle Brothers' crowns kept in wiki_value (tools/bohemia_tuning_price_is_power.py, records/BOHEMIA_TUNING_THE_FIGHT_IS_CLOSE_11_3_26.md s2)",
+   "shop": {
+    "arms": [
+     22
+    ],
+    "armourer": [
+     25
+    ]
+   }
   },
   {
    "id": "carpet_coat",
@@ -909,6 +1006,14 @@
      "linothorax"
     ],
     "draft": true
+   },
+   "shop": {
+    "arms": [
+     22
+    ],
+    "armourer": [
+     32
+    ]
    }
   },
   {
@@ -929,6 +1034,11 @@
      "patched_mail_shirt"
     ],
     "draft": true
+   },
+   "shop": {
+    "armourer": [
+     32
+    ]
    }
   },
   {
@@ -949,6 +1059,11 @@
      "light_scale_armor"
     ],
     "draft": true
+   },
+   "shop": {
+    "armourer": [
+     55
+    ]
    }
   },
   {
@@ -969,6 +1084,11 @@
      "footman_s_armor"
     ],
     "draft": true
+   },
+   "shop": {
+    "armourer": [
+     65
+    ]
    }
   },
   {
@@ -1694,7 +1814,12 @@
    "missing": [
     "fatigue (Max. Fatigue cell blank on the list table and item page)",
     "vision (not listed)"
-   ]
+   ],
+   "shop": {
+    "arms": [
+     20
+    ]
+   }
   },
   {
    "id": "straw_hat",
@@ -1707,7 +1832,12 @@
    "missing": [
     "fatigue (Max. Fatigue cell blank on the list table and item page)",
     "vision (not listed)"
-   ]
+   ],
+   "shop": {
+    "arms": [
+     10
+    ]
+   }
   },
   {
    "id": "nomad_head_wrap",
@@ -2099,7 +2229,12 @@
    "notes": "Used by Mercenaries, Bounty Hunters, Noble House Forces, Armored Wiedergangers",
    "missing": [
     "vision (not listed)"
-   ]
+   ],
+   "shop": {
+    "armourer": [
+     50
+    ]
+   }
   },
   {
    "id": "closed_mail_coif",
@@ -2112,7 +2247,12 @@
    "notes": "Used by Brigand Leaders, Mercenaries",
    "missing": [
     "vision (not listed)"
-   ]
+   ],
+   "shop": {
+    "armourer": [
+     60
+    ]
+   }
   },
   {
    "id": "ancient_household_helmet",
@@ -2134,7 +2274,12 @@
    "value": 300,
    "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/0958_Headgear.txt | reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1665_Reinforced Mail Coif.txt",
    "notes": "Used by Mercenaries, Bounty Hunters",
-   "missing": []
+   "missing": [],
+   "shop": {
+    "armourer": [
+     45
+    ]
+   }
   },
   {
    "id": "nasal_helmet",
@@ -2145,7 +2290,12 @@
    "value": 350,
    "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/0958_Headgear.txt | reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1405_Nasal Helmet.txt",
    "notes": "Used by Brigand Raiders, Mercenaries, Bounty Hunters, Noble House Forces",
-   "missing": []
+   "missing": [],
+   "shop": {
+    "armourer": [
+     60
+    ]
+   }
   },
   {
    "id": "wrapped_southern_helmet",
@@ -2204,7 +2354,12 @@
    "value": 450,
    "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/0958_Headgear.txt | reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1108_Kettle Hat.txt",
    "notes": "Used by Mercenaries, Bounty Hunters, Noble House Forces, Armored Wiedergangers",
-   "missing": []
+   "missing": [],
+   "shop": {
+    "armourer": [
+     65
+    ]
+   }
   },
   {
    "id": "sallet_helmet",
@@ -2218,7 +2373,12 @@
    "notes": "Sold at Armorer. Best regular head armor for archers without Eagle Eyes trait",
    "missing": [
     "vision (not listed)"
-   ]
+   ],
+   "shop": {
+    "armourer": [
+     70
+    ]
+   }
   },
   {
    "id": "masked_kettle_helmet",
@@ -2241,7 +2401,12 @@
    "value": 500,
    "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/0958_Headgear.txt | reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/0788_Flat Top Helmet.txt",
    "notes": "Used by Mercenaries, Noble House Forces",
-   "missing": []
+   "missing": [],
+   "shop": {
+    "armourer": [
+     70
+    ]
+   }
   },
   {
    "id": "nordic_helmet",
@@ -2253,7 +2418,12 @@
    "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/0958_Headgear.txt | reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1456_Nordic Helmet.txt",
    "dlc": "Warriors of the North DLC Warriors of the North",
    "notes": "Used by Mercenaries, Bounty Hunters",
-   "missing": []
+   "missing": [],
+   "shop": {
+    "armourer": [
+     70
+    ]
+   }
   },
   {
    "id": "spiked_skull_cap_with_mail",
@@ -2288,7 +2458,13 @@
    "value": 550,
    "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/0958_Headgear.txt | reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1518_Padded Nasal Helmet.txt",
    "notes": "Used by Brigand Leaders, Mercenaries, Noble House Forces",
-   "missing": []
+   "missing": [],
+   "shop": {
+    "armourer": [
+     50,
+     50
+    ]
+   }
   },
   {
    "id": "beastmaster_s_headpiece",
@@ -2336,7 +2512,13 @@
    "value": 650,
    "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/0958_Headgear.txt | reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1515_Padded Kettle Hat.txt",
    "notes": "Used by Brigand Leaders, Mercenaries, Noble House Forces, Armored Wiedergangers",
-   "missing": []
+   "missing": [],
+   "shop": {
+    "armourer": [
+     55,
+     55
+    ]
+   }
   },
   {
    "id": "nasal_helmet_with_rusty_mail",
@@ -2370,7 +2552,13 @@
    "value": 800,
    "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/0958_Headgear.txt | reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1514_Padded Flat Top Helmet.txt",
    "notes": "Used by Brigand Leaders, Mercenaries, Noble House Forces",
-   "missing": []
+   "missing": [],
+   "shop": {
+    "armourer": [
+     60,
+     60
+    ]
+   }
   },
   {
    "id": "zweihander_s_helmet",
@@ -2438,7 +2626,12 @@
    "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/0958_Headgear.txt | reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/0196_Barbute Helmet.txt",
    "dlc": "Beasts & Exploration DLC Beasts & Exploration",
    "notes": "Sold at Armorer",
-   "missing": []
+   "missing": [],
+   "shop": {
+    "armourer": [
+     80
+    ]
+   }
   },
   {
    "id": "closed_scrap_metal_helmet",
@@ -2461,7 +2654,12 @@
    "value": 1250,
    "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/0958_Headgear.txt | reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1407_Nasal Helmet with Mail.txt",
    "notes": "Used by Brigand Leaders, Mercenaries, Bounty Hunters, Swordmasters, Noble House Forces",
-   "missing": []
+   "missing": [],
+   "shop": {
+    "armourer": [
+     60
+    ]
+   }
   },
   {
    "id": "steppe_helmet_with_mail",
@@ -2473,7 +2671,12 @@
    "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/0958_Headgear.txt | reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1880_Steppe Helmet with Mail.txt",
    "dlc": "Warriors of the North DLC Warriors of the North",
    "notes": "Used by Mercenaries",
-   "missing": []
+   "missing": [],
+   "shop": {
+    "armourer": [
+     70
+    ]
+   }
   },
   {
    "id": "southern_helmet_with_coif",
@@ -2495,7 +2698,12 @@
    "value": 1400,
    "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/0958_Headgear.txt | reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/0198_Bascinet with Mail.txt",
    "notes": "Used by Brigand Leaders, Mercenaries",
-   "missing": []
+   "missing": [],
+   "shop": {
+    "armourer": [
+     60
+    ]
+   }
   },
   {
    "id": "kettle_hat_with_mail",
@@ -2506,7 +2714,12 @@
    "value": 1500,
    "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/0958_Headgear.txt | reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1110_Kettle Hat with Mail.txt",
    "notes": "Used by Brigand Leaders, Mercenaries, Bounty Hunters, Noble House Forces",
-   "missing": []
+   "missing": [],
+   "shop": {
+    "armourer": [
+     60
+    ]
+   }
   },
   {
    "id": "gladiator_helmet",
@@ -2529,7 +2742,12 @@
    "value": 1800,
    "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/0958_Headgear.txt | reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/0790_Flat Top with Mail.txt",
    "notes": "Used by Brigand Leaders, Mercenaries, Noble House Forces",
-   "missing": []
+   "missing": [],
+   "shop": {
+    "armourer": [
+     75
+    ]
+   }
   },
   {
    "id": "decayed_closed_flat_top_with_mail",
@@ -2562,7 +2780,12 @@
    "value": 2000,
    "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/0958_Headgear.txt | reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1406_Nasal Helmet with Closed Mail.txt",
    "notes": "Sold at Armorer",
-   "missing": []
+   "missing": [],
+   "shop": {
+    "armourer": [
+     75
+    ]
+   }
   },
   {
    "id": "decayed_full_helm",
@@ -2598,7 +2821,12 @@
    "notes": "Used by Brigand Leaders",
    "missing": [],
    "wiki_value": 2200,
-   "value_by": "TUNING 2 [price is power] 11/3 (rule 370(3)): lowered to five crowns under the cheapest piece of this slot that holds at least as much and weighs no more, so a worse piece never costs more than a better one; Battle Brothers' crowns kept in wiki_value (tools/bohemia_tuning_price_is_power.py, records/BOHEMIA_TUNING_THE_FIGHT_IS_CLOSE_11_3_26.md s2)"
+   "value_by": "TUNING 2 [price is power] 11/3 (rule 370(3)): lowered to five crowns under the cheapest piece of this slot that holds at least as much and weighs no more, so a worse piece never costs more than a better one; Battle Brothers' crowns kept in wiki_value (tools/bohemia_tuning_price_is_power.py, records/BOHEMIA_TUNING_THE_FIGHT_IS_CLOSE_11_3_26.md s2)",
+   "shop": {
+    "armourer": [
+     75
+    ]
+   }
   },
   {
    "id": "heavy_horned_plate_helmet",
@@ -2645,7 +2873,12 @@
    "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/0958_Headgear.txt | reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1457_Nordic Helmet with Closed Mail.txt",
    "dlc": "Warriors of the North DLC Warriors of the North",
    "notes": "Sold at Armorer",
-   "missing": []
+   "missing": [],
+   "shop": {
+    "armourer": [
+     75
+    ]
+   }
   },
   {
    "id": "conic_helmet_with_closed_mail",
@@ -2657,7 +2890,12 @@
    "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/0958_Headgear.txt | reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/0433_Conic Helmet with Closed Mail.txt",
    "dlc": "Warriors of the North DLC Warriors of the North",
    "notes": "Sold at Armorer",
-   "missing": []
+   "missing": [],
+   "shop": {
+    "armourer": [
+     75
+    ]
+   }
   },
   {
    "id": "flat_top_with_closed_mail",
@@ -2668,7 +2906,12 @@
    "value": 2600,
    "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/0958_Headgear.txt | reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/0789_Flat Top with Closed Mail.txt",
    "notes": "Sold at Armorer",
-   "missing": []
+   "missing": [],
+   "shop": {
+    "armourer": [
+     75
+    ]
+   }
   },
   {
    "id": "conic_helmet_with_faceguard",
@@ -2680,7 +2923,12 @@
    "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/0958_Headgear.txt | reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/0434_Conic Helmet with Faceguard.txt",
    "dlc": "Warriors of the North DLC Warriors of the North",
    "notes": "Sold at Armorer",
-   "missing": []
+   "missing": [],
+   "shop": {
+    "armourer": [
+     80
+    ]
+   }
   },
   {
    "id": "closed_flat_top_with_mail",
@@ -2757,6 +3005,14 @@
      "nomad_light_helmet"
     ],
     "draft": true
+   },
+   "shop": {
+    "arms": [
+     22
+    ],
+    "armourer": [
+     25
+    ]
    }
   },
   {
@@ -2780,7 +3036,12 @@
     "draft": true
    },
    "wiki_value": 390,
-   "value_by": "TUNING 2 [price is power] 11/3 (rule 370(3)): lowered to five crowns under the cheapest piece of this slot that holds at least as much and weighs no more, so a worse piece never costs more than a better one; Battle Brothers' crowns kept in wiki_value (tools/bohemia_tuning_price_is_power.py, records/BOHEMIA_TUNING_THE_FIGHT_IS_CLOSE_11_3_26.md s2)"
+   "value_by": "TUNING 2 [price is power] 11/3 (rule 370(3)): lowered to five crowns under the cheapest piece of this slot that holds at least as much and weighs no more, so a worse piece never costs more than a better one; Battle Brothers' crowns kept in wiki_value (tools/bohemia_tuning_price_is_power.py, records/BOHEMIA_TUNING_THE_FIGHT_IS_CLOSE_11_3_26.md s2)",
+   "shop": {
+    "armourer": [
+     40
+    ]
+   }
   },
   {
    "id": "welding_mask",
@@ -2803,7 +3064,12 @@
     "draft": true
    },
    "wiki_value": 600,
-   "value_by": "TUNING 2 [price is power] 11/3 (rule 370(3)): lowered to five crowns under the cheapest piece of this slot that holds at least as much and weighs no more, so a worse piece never costs more than a better one; Battle Brothers' crowns kept in wiki_value (tools/bohemia_tuning_price_is_power.py, records/BOHEMIA_TUNING_THE_FIGHT_IS_CLOSE_11_3_26.md s2)"
+   "value_by": "TUNING 2 [price is power] 11/3 (rule 370(3)): lowered to five crowns under the cheapest piece of this slot that holds at least as much and weighs no more, so a worse piece never costs more than a better one; Battle Brothers' crowns kept in wiki_value (tools/bohemia_tuning_price_is_power.py, records/BOHEMIA_TUNING_THE_FIGHT_IS_CLOSE_11_3_26.md s2)",
+   "shop": {
+    "armourer": [
+     60
+    ]
+   }
   },
   {
    "id": "riot_gas_helmet",
@@ -2824,6 +3090,11 @@
      "bascinet_with_mail"
     ],
     "draft": true
+   },
+   "shop": {
+    "armourer": [
+     65
+    ]
    }
   },
   {
@@ -3560,7 +3831,15 @@
    "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1779_Shields.txt | reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/0320_Buckler.txt",
    "notes": "Shieldwall skill is unavailable",
    "skills_basis": "shield page Skills section",
-   "missing": []
+   "missing": [],
+   "shop": {
+    "arms": [
+     15
+    ],
+    "armourer": [
+     15
+    ]
+   }
   },
   {
    "id": "wooden_skirmisher_shield",
@@ -3739,7 +4018,17 @@
    "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1779_Shields.txt | reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/2237_Wooden Shield.txt",
    "notes": "A common type of shield used by different human factions",
    "skills_basis": "shield page Skills section",
-   "missing": []
+   "missing": [],
+   "shop": {
+    "arms": [
+     20
+    ],
+    "armourer": [
+     30,
+     30,
+     30
+    ]
+   }
   },
   {
    "id": "heavy_metal_shield",
@@ -3986,7 +4275,12 @@
    "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1779_Shields.txt | reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1124_Kite Shield.txt",
    "notes": "A common type of shield used by different human factions",
    "skills_basis": "shield page Skills section",
-   "missing": []
+   "missing": [],
+   "shop": {
+    "armourer": [
+     45
+    ]
+   }
   },
   {
    "id": "lindwurm_shield",
@@ -4152,7 +4446,12 @@
    "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/1779_Shields.txt | reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/0961_Heater Shield.txt",
    "notes": "A common type of shield used by different human factions",
    "skills_basis": "shield page Skills section",
-   "missing": []
+   "missing": [],
+   "shop": {
+    "armourer": [
+     50
+    ]
+   }
   },
   {
    "id": "living_tree_shield",

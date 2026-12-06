@@ -76,7 +76,12 @@
    "missing": [
     "fatigue (Max. Fatigue cell blank on the class table and weapon page)"
    ],
-   "hits_as": "pistol"
+   "hits_as": "pistol",
+   "shop": {
+    "arms": [
+     10
+    ]
+   }
   },
   {
    "id": "dagger",
@@ -129,7 +134,13 @@
    "missing": [
     "fatigue (Max. Fatigue cell blank on the class table and weapon page)"
    ],
-   "hits_as": "pistol"
+   "hits_as": "pistol",
+   "shop": {
+    "smith": [
+     20,
+     20
+    ]
+   }
   },
   {
    "id": "notched_blade",
@@ -235,7 +246,12 @@
    "missing": [
     "fatigue (Max. Fatigue cell blank on the class table and weapon page)"
    ],
-   "hits_as": "pistol"
+   "hits_as": "pistol",
+   "shop": {
+    "smith": [
+     55
+    ]
+   }
   },
   {
    "id": "qatal_dagger",
@@ -458,7 +474,13 @@
    "missing": [
     "range (not listed)"
    ],
-   "hits_as": "blade"
+   "hits_as": "blade",
+   "shop": {
+    "smith": [
+     20,
+     20
+    ]
+   }
   },
   {
    "id": "saif",
@@ -561,7 +583,13 @@
    "hands_basis": "Swords page heading \"One-Handed Swords\"",
    "skills_basis": "weapon page Skills section",
    "missing": [],
-   "hits_as": "blade"
+   "hits_as": "blade",
+   "shop": {
+    "smith": [
+     35,
+     35
+    ]
+   }
   },
   {
    "id": "cruel_falchion",
@@ -714,7 +742,12 @@
    "dlc": "Warriors of the North DLC / Blazing Deserts DLC",
    "skills_basis": "weapon page Skills section",
    "missing": [],
-   "hits_as": "blade"
+   "hits_as": "blade",
+   "shop": {
+    "smith": [
+     75
+    ]
+   }
   },
   {
    "id": "arming_sword",
@@ -764,7 +797,13 @@
    "hands_basis": "Swords page heading \"One-Handed Swords\"",
    "skills_basis": "weapon page Skills section",
    "missing": [],
-   "hits_as": "blade"
+   "hits_as": "blade",
+   "shop": {
+    "smith": [
+     50,
+     50
+    ]
+   }
   },
   {
    "id": "shamshir",
@@ -815,7 +854,12 @@
    "dlc": "Warriors of the North DLC / Blazing Deserts DLC",
    "skills_basis": "weapon page Skills section",
    "missing": [],
-   "hits_as": "blade"
+   "hits_as": "blade",
+   "shop": {
+    "smith": [
+     85
+    ]
+   }
   },
   {
    "id": "noble_sword",
@@ -865,7 +909,12 @@
    "hands_basis": "Swords page heading \"One-Handed Swords\"",
    "skills_basis": "weapon page Skills section",
    "missing": [],
-   "hits_as": "blade"
+   "hits_as": "blade",
+   "shop": {
+    "smith": [
+     65
+    ]
+   }
   },
   {
    "id": "fencing_sword",
@@ -917,7 +966,12 @@
    "dlc": "Beasts & Exploration DLC / Blazing Deserts DLC: only in Sword Eater event",
    "skills_basis": "weapon page Skills section",
    "missing": [],
-   "hits_as": "blade"
+   "hits_as": "blade",
+   "shop": {
+    "smith": [
+     80
+    ]
+   }
   },
   {
    "id": "rhomphaia",
@@ -1047,7 +1101,12 @@
    "head_hit_chance": 5,
    "skills_basis": "weapon page Skills section",
    "missing": [],
-   "hits_as": "heavy"
+   "hits_as": "heavy",
+   "shop": {
+    "smith": [
+     60
+    ]
+   }
   },
   {
    "id": "longsword",
@@ -1128,7 +1187,12 @@
    "dlc": "Beasts & Exploration DLC",
    "skills_basis": "weapon page Skills section",
    "missing": [],
-   "hits_as": "heavy"
+   "hits_as": "heavy",
+   "shop": {
+    "smith": [
+     50
+    ]
+   }
   },
   {
    "id": "greatsword",
@@ -1209,11 +1273,9 @@
    "skills_basis": "weapon page Skills section",
    "missing": [],
    "shop": {
-    "at": "smith",
-    "rolls": [
+    "smith": [
      60
     ],
-    "source": "armory.json shop_odds (ARMORY 4): Battle Brothers' weaponsmith: {R = 60, P = 1.0, S = \"weapons/greatsword\"} (weaponsmith_building.nut onUpdateShopList), stocked when rand(0, 100) >= 60 (building.nut fillStash): about 4 deliveries in 10 at a shop that sells weapons, never at the market or the armourer; bb_all/0908_Greatsword.txt 'Can be bought from a Weaponsmith. Ore Smelters increase availability. Can be looted from Brigand Leader, Hedge Knight, Zweihander.'",
     "beside": {
      "ore_smelters": 45
     }
@@ -1443,7 +1505,12 @@
    "hands_basis": "Maces page heading \"One-Handed Maces\"",
    "skills_basis": "weapon page Skills section",
    "missing": [],
-   "hits_as": "club"
+   "hits_as": "club",
+   "shop": {
+    "arms": [
+     10
+    ]
+   }
   },
   {
    "id": "nomad_mace",
@@ -1601,7 +1668,13 @@
    "hands_basis": "Maces page heading \"One-Handed Maces\"",
    "skills_basis": "weapon page Skills section",
    "missing": [],
-   "hits_as": "club"
+   "hits_as": "club",
+   "shop": {
+    "smith": [
+     40,
+     40
+    ]
+   }
   },
   {
    "id": "heavy_southern_mace",
@@ -1706,7 +1779,12 @@
    "hands_basis": "Maces page heading \"One-Handed Maces\"",
    "skills_basis": "weapon page Skills section",
    "missing": [],
-   "hits_as": "club"
+   "hits_as": "club",
+   "shop": {
+    "smith": [
+     40
+    ]
+   }
   },
   {
    "id": "gnarly_staff",
@@ -2042,7 +2120,12 @@
    "dlc": "Beasts & Exploration DLC",
    "skills_basis": "weapon page Skills section",
    "missing": [],
-   "hits_as": "heavy"
+   "hits_as": "heavy",
+   "shop": {
+    "smith": [
+     55
+    ]
+   }
   },
   {
    "id": "two_handed_flanged_mace",
@@ -2111,7 +2194,12 @@
    "dlc": "Beasts & Exploration DLC",
    "skills_basis": "weapon page Skills section",
    "missing": [],
-   "hits_as": "heavy"
+   "hits_as": "heavy",
+   "shop": {
+    "smith": [
+     65
+    ]
+   }
   },
   {
    "id": "polemace",
@@ -2221,7 +2309,12 @@
     "Spears page / Two-Handed Spears"
    ],
    "missing": [],
-   "hits_as": "heavy"
+   "hits_as": "heavy",
+   "shop": {
+    "smith": [
+     80
+    ]
+   }
   },
   {
    "id": "militia_spear",
@@ -2272,7 +2365,12 @@
    "hands_basis": "Spears page heading \"One-Handed Spears\"",
    "skills_basis": "weapon page Skills section",
    "missing": [],
-   "hits_as": "blade"
+   "hits_as": "blade",
+   "shop": {
+    "arms": [
+     20
+    ]
+   }
   },
   {
    "id": "ancient_spear",
@@ -2425,7 +2523,13 @@
    "hands_basis": "Spears page heading \"One-Handed Spears\"",
    "skills_basis": "weapon page Skills section",
    "missing": [],
-   "hits_as": "blade"
+   "hits_as": "blade",
+   "shop": {
+    "smith": [
+     30,
+     30
+    ]
+   }
   },
   {
    "id": "fire_lance",
@@ -2531,7 +2635,12 @@
    "hands_basis": "Spears page heading \"One-Handed Spears\"",
    "skills_basis": "weapon page Skills section",
    "missing": [],
-   "hits_as": "blade"
+   "hits_as": "blade",
+   "shop": {
+    "smith": [
+     50
+    ]
+   }
   },
   {
    "id": "warfork",
@@ -2583,7 +2692,12 @@
    "dlc": "Warriors of the North DLC",
    "skills_basis": "weapon page Skills section",
    "missing": [],
-   "hits_as": "heavy"
+   "hits_as": "heavy",
+   "shop": {
+    "arms": [
+     50
+    ]
+   }
   },
   {
    "id": "spetum",
@@ -2635,7 +2749,12 @@
    "dlc": "Beasts & Exploration DLC",
    "skills_basis": "weapon page Skills section",
    "missing": [],
-   "hits_as": "heavy"
+   "hits_as": "heavy",
+   "shop": {
+    "smith": [
+     80
+    ]
+   }
   },
   {
    "id": "hatchet",
@@ -2688,7 +2807,12 @@
    "shield_damage": 8,
    "skills_basis": "weapon page Skills section",
    "missing": [],
-   "hits_as": "blade"
+   "hits_as": "blade",
+   "shop": {
+    "arms": [
+     20
+    ]
+   }
   },
   {
    "id": "crude_axe",
@@ -2795,7 +2919,12 @@
    "shield_damage": 12,
    "skills_basis": "weapon page Skills section",
    "missing": [],
-   "hits_as": "blade"
+   "hits_as": "blade",
+   "shop": {
+    "smith": [
+     20
+    ]
+   }
   },
   {
    "id": "fighting_axe",
@@ -2848,7 +2977,12 @@
    "shield_damage": 16,
    "skills_basis": "weapon page Skills section",
    "missing": [],
-   "hits_as": "blade"
+   "hits_as": "blade",
+   "shop": {
+    "smith": [
+     55
+    ]
+   }
   },
   {
    "id": "head_splitter",
@@ -3166,7 +3300,12 @@
    "dlc": "Warriors of the North DLC",
    "skills_basis": "weapon page Skills section",
    "missing": [],
-   "hits_as": "heavy"
+   "hits_as": "heavy",
+   "shop": {
+    "smith": [
+     70
+    ]
+   }
   },
   {
    "id": "greataxe",
@@ -3234,7 +3373,12 @@
    "head_hit_chance": 0,
    "skills_basis": "weapon page Skills section",
    "missing": [],
-   "hits_as": "heavy"
+   "hits_as": "heavy",
+   "shop": {
+    "smith": [
+     60
+    ]
+   }
   },
   {
    "id": "man_splitter",
@@ -3358,7 +3502,12 @@
    "head_hit_chance": 5,
    "skills_basis": "weapon page Skills section",
    "missing": [],
-   "hits_as": "heavy"
+   "hits_as": "heavy",
+   "shop": {
+    "smith": [
+     45
+    ]
+   }
   },
   {
    "id": "wooden_flail",
@@ -3517,7 +3666,12 @@
    "head_hit_chance": 10,
    "skills_basis": "weapon page Skills section",
    "missing": [],
-   "hits_as": "club"
+   "hits_as": "club",
+   "shop": {
+    "smith": [
+     55
+    ]
+   }
   },
   {
    "id": "three_headed_flail",
@@ -3572,7 +3726,12 @@
    "dlc": "Beasts & Exploration DLC",
    "skills_basis": "weapon page Skills section",
    "missing": [],
-   "hits_as": "club"
+   "hits_as": "club",
+   "shop": {
+    "smith": [
+     80
+    ]
+   }
   },
   {
    "id": "two_handed_wooden_flail",
@@ -3625,7 +3784,12 @@
    "dlc": "Beasts & Exploration DLC",
    "skills_basis": "weapon page Skills section",
    "missing": [],
-   "hits_as": "heavy"
+   "hits_as": "heavy",
+   "shop": {
+    "smith": [
+     60
+    ]
+   }
   },
   {
    "id": "two_handed_flail",
@@ -3678,7 +3842,12 @@
    "dlc": "Beasts & Exploration DLC",
    "skills_basis": "weapon page Skills section",
    "missing": [],
-   "hits_as": "heavy"
+   "hits_as": "heavy",
+   "shop": {
+    "smith": [
+     65
+    ]
+   }
   },
   {
    "id": "berserk_chain",
@@ -4098,7 +4267,12 @@
    "hands_basis": "Cleavers page heading \"One-Handed Cleavers\"",
    "skills_basis": "weapon page Skills section",
    "missing": [],
-   "hits_as": "blade"
+   "hits_as": "blade",
+   "shop": {
+    "smith": [
+     50
+    ]
+   }
   },
   {
    "id": "head_chopper",
@@ -4252,7 +4426,12 @@
    "dlc": "Warriors of the North DLC / Blazing Deserts DLC",
    "skills_basis": "weapon page Skills section",
    "missing": [],
-   "hits_as": "club"
+   "hits_as": "club",
+   "shop": {
+    "smith": [
+     80
+    ]
+   }
   },
   {
    "id": "two_handed_saif",
@@ -4612,7 +4791,12 @@
    "hands_basis": "Hammers page heading \"One-Handed Hammers\"",
    "skills_basis": "weapon page Skills section",
    "missing": [],
-   "hits_as": "club"
+   "hits_as": "club",
+   "shop": {
+    "smith": [
+     50
+    ]
+   }
   },
   {
    "id": "warhammer",
@@ -4664,7 +4848,12 @@
    "hands_basis": "Hammers page heading \"One-Handed Hammers\"",
    "skills_basis": "weapon page Skills section",
    "missing": [],
-   "hits_as": "club"
+   "hits_as": "club",
+   "shop": {
+    "smith": [
+     65
+    ]
+   }
   },
   {
    "id": "two_handed_mallet",
@@ -4864,7 +5053,12 @@
    "shield_damage": 26,
    "skills_basis": "weapon page Skills section",
    "missing": [],
-   "hits_as": "heavy"
+   "hits_as": "heavy",
+   "shop": {
+    "smith": [
+     60
+    ]
+   }
   },
   {
    "id": "polehammer",
@@ -4918,7 +5112,12 @@
    "dlc": "Beasts & Exploration DLC",
    "skills_basis": "weapon page Skills section",
    "missing": [],
-   "hits_as": "heavy"
+   "hits_as": "heavy",
+   "shop": {
+    "smith": [
+     60
+    ]
+   }
   },
   {
    "id": "pitchfork",
@@ -4968,7 +5167,12 @@
    "head_hit_chance": 5,
    "skills_basis": "weapon page Skills section",
    "missing": [],
-   "hits_as": "heavy"
+   "hits_as": "heavy",
+   "shop": {
+    "arms": [
+     20
+    ]
+   }
   },
   {
    "id": "broken_ancient_bladed_pike",
@@ -5267,7 +5471,13 @@
    "head_hit_chance": 5,
    "skills_basis": "weapon page Skills section",
    "missing": [],
-   "hits_as": "heavy"
+   "hits_as": "heavy",
+   "shop": {
+    "smith": [
+     45,
+     45
+    ]
+   }
   },
   {
    "id": "swordlance",
@@ -5367,7 +5577,12 @@
    "head_hit_chance": 5,
    "skills_basis": "weapon page Skills section",
    "missing": [],
-   "hits_as": "heavy"
+   "hits_as": "heavy",
+   "shop": {
+    "smith": [
+     45
+    ]
+   }
   },
   {
    "id": "pollaxe",
@@ -5590,7 +5805,16 @@
    "missing": [
     "hands (no page in the sources states one- or two-handed for this class)"
    ],
-   "hits_as": "rifle"
+   "hits_as": "rifle",
+   "shop": {
+    "smith": [
+     10,
+     10
+    ],
+    "arms": [
+     30
+    ]
+   }
   },
   {
    "id": "reinforced_boondock_bow",
@@ -5747,7 +5971,13 @@
    "missing": [
     "hands (no page in the sources states one- or two-handed for this class)"
    ],
-   "hits_as": "rifle"
+   "hits_as": "rifle",
+   "shop": {
+    "smith": [
+     10,
+     10
+    ]
+   }
   },
   {
    "id": "war_bow",
@@ -5799,7 +6029,13 @@
    "missing": [
     "hands (no page in the sources states one- or two-handed for this class)"
    ],
-   "hits_as": "rifle"
+   "hits_as": "rifle",
+   "shop": {
+    "smith": [
+     20,
+     20
+    ]
+   }
   },
   {
    "id": "masterwork_bow",
@@ -5904,7 +6140,13 @@
    "missing": [
     "hands (no page in the sources states one- or two-handed for this class)"
    ],
-   "hits_as": "rifle"
+   "hits_as": "rifle",
+   "shop": {
+    "smith": [
+     10,
+     10
+    ]
+   }
   },
   {
    "id": "crossbow",
@@ -5955,7 +6197,13 @@
    "missing": [
     "hands (no page in the sources states one- or two-handed for this class)"
    ],
-   "hits_as": "rifle"
+   "hits_as": "rifle",
+   "shop": {
+    "smith": [
+     10,
+     10
+    ]
+   }
   },
   {
    "id": "heavy_crossbow",
@@ -6006,7 +6254,13 @@
    "missing": [
     "hands (no page in the sources states one- or two-handed for this class)"
    ],
-   "hits_as": "rifle"
+   "hits_as": "rifle",
+   "shop": {
+    "smith": [
+     30,
+     30
+    ]
+   }
   },
   {
    "id": "spiked_impaler",
@@ -6233,7 +6487,17 @@
    "missing": [
     "durability (not listed for this item on its class table or page)"
    ],
-   "hits_as": "club"
+   "hits_as": "club",
+   "shop": {
+    "smith": [
+     10,
+     10,
+     10
+    ],
+    "arms": [
+     30
+    ]
+   }
   },
   {
    "id": "bundle_of_heavy_javelins",
@@ -6317,7 +6581,14 @@
    "missing": [
     "durability (not listed for this item on its class table or page)"
    ],
-   "hits_as": "club"
+   "hits_as": "club",
+   "shop": {
+    "smith": [
+     10,
+     10,
+     10
+    ]
+   }
   },
   {
    "id": "bundle_of_heavy_throwing_axes",
@@ -6402,7 +6673,16 @@
    "missing": [
     "durability (not listed for this item on its class table or page)"
    ],
-   "hits_as": "club"
+   "hits_as": "club",
+   "shop": {
+    "smith": [
+     10,
+     90
+    ],
+    "arms": [
+     80
+    ]
+   }
   },
   {
    "id": "staff_sling",
@@ -6442,7 +6722,12 @@
    "dlc": "Warriors of the North DLC",
    "skills_basis": "weapon page Skills section",
    "missing": [],
-   "hits_as": "club"
+   "hits_as": "club",
+   "shop": {
+    "arms": [
+     30
+    ]
+   }
   },
   {
    "id": "nomad_sling",
@@ -6864,6 +7149,14 @@
      "brigand_poacher"
     ],
     "draft": true
+   },
+   "shop": {
+    "arms": [
+     15
+    ],
+    "smith": [
+     15
+    ]
    }
   },
   {
@@ -6933,6 +7226,11 @@
      "brigand_marksman"
     ],
     "draft": true
+   },
+   "shop": {
+    "smith": [
+     38
+    ]
    }
   },
   {
@@ -6999,6 +7297,11 @@
      "brigand_marksman"
     ],
     "draft": true
+   },
+   "shop": {
+    "smith": [
+     48
+    ]
    }
   },
   {
@@ -7065,6 +7368,11 @@
      "brigand_marksman"
     ],
     "draft": true
+   },
+   "shop": {
+    "smith": [
+     50
+    ]
    }
   },
   {
@@ -7129,6 +7437,11 @@
     "across": "Battle Brothers has one firearm, so B is the rifle family (our crossbow), the other long gun",
     "carried_by": [],
     "draft": true
+   },
+   "shop": {
+    "smith": [
+     55
+    ]
    }
   },
   {
@@ -7193,6 +7506,11 @@
     "across": "Battle Brothers has one firearm, so B is the rifle family (our crossbow), the other long gun",
     "carried_by": [],
     "draft": true
+   },
+   "shop": {
+    "smith": [
+     45
+    ]
    }
   },
   {
@@ -7259,6 +7577,14 @@
     "across": null,
     "carried_by": [],
     "draft": true
+   },
+   "shop": {
+    "arms": [
+     25
+    ],
+    "smith": [
+     10
+    ]
    }
   },
   {
@@ -7328,6 +7654,14 @@
      "brigand_thug"
     ],
     "draft": true
+   },
+   "shop": {
+    "arms": [
+     20
+    ],
+    "smith": [
+     15
+    ]
    }
   },
   {
@@ -7396,6 +7730,14 @@
      "brigand_thug"
     ],
     "draft": true
+   },
+   "shop": {
+    "arms": [
+     25
+    ],
+    "smith": [
+     10
+    ]
    }
   },
   {
@@ -7464,6 +7806,11 @@
      "brigand_thug"
     ],
     "draft": true
+   },
+   "shop": {
+    "smith": [
+     48
+    ]
    }
   },
   {
@@ -7531,6 +7878,14 @@
      "brigand_thug"
     ],
     "draft": true
+   },
+   "shop": {
+    "arms": [
+     35
+    ],
+    "smith": [
+     58
+    ]
    }
   },
   {
@@ -7598,6 +7953,11 @@
      "brigand_marauder"
     ],
     "draft": true
+   },
+   "shop": {
+    "smith": [
+     50
+    ]
    }
   },
   {
@@ -7684,6 +8044,11 @@
      "brigand_raider"
     ],
     "draft": true
+   },
+   "shop": {
+    "smith": [
+     48
+    ]
    }
   },
   {
@@ -7749,6 +8114,11 @@
      "brigand_raider"
     ],
     "draft": true
+   },
+   "shop": {
+    "smith": [
+     65
+    ]
    }
   },
   {
@@ -7819,6 +8189,14 @@
     ],
     "draft": true,
     "starter": true
+   },
+   "shop": {
+    "arms": [
+     0
+    ],
+    "smith": [
+     15
+    ]
    }
   },
   {
@@ -7874,6 +8252,14 @@
     "draft": true,
     "starter": true,
     "prop": "chain"
+   },
+   "shop": {
+    "arms": [
+     0
+    ],
+    "smith": [
+     15
+    ]
    }
   },
   {
@@ -7932,6 +8318,11 @@
     ],
     "draft": true,
     "prop": "chain"
+   },
+   "shop": {
+    "smith": [
+     45
+    ]
    }
   },
   {
@@ -7991,6 +8382,11 @@
     ],
     "draft": true,
     "prop": "chain"
+   },
+   "shop": {
+    "smith": [
+     38
+    ]
    }
   },
   {
@@ -8050,6 +8446,11 @@
     ],
     "draft": true,
     "prop": "chain"
+   },
+   "shop": {
+    "smith": [
+     48
+    ]
    }
   },
   {
@@ -8120,6 +8521,14 @@
      "militia"
     ],
     "draft": true
+   },
+   "shop": {
+    "arms": [
+     45
+    ],
+    "smith": [
+     15
+    ]
    }
   },
   {
@@ -8190,6 +8599,14 @@
      "indebted"
     ],
     "draft": true
+   },
+   "shop": {
+    "arms": [
+     45
+    ],
+    "smith": [
+     15
+    ]
    }
   },
   {
@@ -8258,6 +8675,11 @@
      "militia_veteran"
     ],
     "draft": true
+   },
+   "shop": {
+    "smith": [
+     38
+    ]
    }
   },
   {
@@ -8327,6 +8749,11 @@
      "footman"
     ],
     "draft": true
+   },
+   "shop": {
+    "smith": [
+     70
+    ]
    }
   },
   {
@@ -8397,6 +8824,11 @@
      "militia"
     ],
     "draft": true
+   },
+   "shop": {
+    "smith": [
+     45
+    ]
    }
   },
   {
@@ -8463,6 +8895,14 @@
     "across": null,
     "carried_by": [],
     "draft": true
+   },
+   "shop": {
+    "arms": [
+     30
+    ],
+    "smith": [
+     10
+    ]
    }
   },
   {
@@ -8553,6 +8993,11 @@
      "rounds": 17
     },
     "own_gun": "dagger"
+   },
+   "shop": {
+    "smith": [
+     15
+    ]
    }
   },
   {
@@ -8644,6 +9089,11 @@
      "mag": 30,
      "rounds": 30
     }
+   },
+   "shop": {
+    "smith": [
+     25
+    ]
    }
   },
   {
@@ -8734,6 +9184,14 @@
      "rounds": 20
     },
     "own_gun": "zip_gun"
+   },
+   "shop": {
+    "arms": [
+     30
+    ],
+    "smith": [
+     10
+    ]
    }
   },
   {
@@ -8807,6 +9265,14 @@
      "mag": 17,
      "rounds": 17
     }
+   },
+   "shop": {
+    "arms": [
+     25
+    ],
+    "smith": [
+     10
+    ]
    }
   },
   {
@@ -8880,6 +9346,11 @@
      "mag": 30,
      "rounds": 30
     }
+   },
+   "shop": {
+    "smith": [
+     58
+    ]
    }
   },
   {
@@ -8958,6 +9429,11 @@
      "mag": 30,
      "rounds": 30
     }
+   },
+   "shop": {
+    "smith": [
+     55
+    ]
    }
   },
   {
@@ -9035,6 +9511,11 @@
      "mag": 30,
      "rounds": 30
     }
+   },
+   "shop": {
+    "smith": [
+     48
+    ]
    }
   },
   {
@@ -9112,6 +9593,11 @@
      "mag": 100,
      "rounds": 100
     }
+   },
+   "shop": {
+    "smith": [
+     50
+    ]
    }
   },
   {
@@ -9177,6 +9663,14 @@
     "carried_by": [],
     "draft": true,
     "own_gun": "sawed_off"
+   },
+   "shop": {
+    "arms": [
+     45
+    ],
+    "smith": [
+     15
+    ]
    }
   },
   {
@@ -9254,6 +9748,11 @@
      "rounds": 7
     },
     "own_gun": "pump_shotgun"
+   },
+   "shop": {
+    "smith": [
+     52
+    ]
    }
   },
   {
@@ -9278,7 +9777,7 @@
      "fatigue": 5,
      "hit_bonus": 10,
      "range": null,
-     "effect": "+10% chance to hit, -10% chance to hit per tile of distance, chance is unaffected by objects or characters in the line of fire, 25% Direct Damage; ARMORY 3: the blast, the tile hit and its eight (weapon_shapes.json Blast, Battle Brothers' Fire Pot area)",
+     "effect": "+10% chance to hit, -10% chance to hit per tile of distance, chance is unaffected by objects or characters in the line of fire, 25% Direct Damage; ARMORY 3: the blast, the tile hit and its eight (weapon_shapes.json Blast, Battle Brothers' Fire Pot area); each rocket paid from the company's rounds (ours.gun_rounds per_shot_by_id, rule 521)",
      "page": "Fire Handgonne (5 fatigue)",
      "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/0766_Fire Handgonne (5 fatigue).txt",
      "missing": [
@@ -9326,6 +9825,11 @@
      "rounds": 2,
      "per_shot": 30
     }
+   },
+   "shop": {
+    "smith": [
+     62
+    ]
    }
   },
   {
@@ -9350,7 +9854,7 @@
      "fatigue": 5,
      "hit_bonus": 10,
      "range": null,
-     "effect": "+10% chance to hit, -10% chance to hit per tile of distance, chance is unaffected by objects or characters in the line of fire, 25% Direct Damage; ARMORY 3: the blast, the tile hit and its eight (weapon_shapes.json Blast, Battle Brothers' Fire Pot area); one rocket a fight, the tube thrown away, refilled after (Battle Brothers' Firelance)",
+     "effect": "+10% chance to hit, -10% chance to hit per tile of distance, chance is unaffected by objects or characters in the line of fire, 25% Direct Damage; ARMORY 3: the blast, the tile hit and its eight (weapon_shapes.json Blast, Battle Brothers' Fire Pot area); one rocket a fight, the tube thrown away (Battle Brothers' Firelance); the rocket paid from the company's rounds (ours.gun_rounds per_shot_by_id, rule 521)",
      "page": "Fire Handgonne (5 fatigue)",
      "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/0766_Fire Handgonne (5 fatigue).txt",
      "missing": [
@@ -9372,7 +9876,7 @@
     "line": "One rocket in a tube you throw away. Both hands. Point, fire, drop it.",
     "tier": "town",
     "kind": "pre-collapse",
-    "role": "Battle Brothers' Firelance: one use a fight, refilled after; the M72 LAW, a rocket in a tube you throw away",
+    "role": "Battle Brothers' Firelance: one use a fight (the rocket paid from the company's rounds, rule 521); the M72 LAW, a rocket in a tube you throw away",
     "between": [
      "handgonne",
      "crossbow"
@@ -9385,6 +9889,11 @@
      "rounds": 1,
      "per_shot": 30
     }
+   },
+   "shop": {
+    "smith": [
+     58
+    ]
    }
   },
   {
@@ -9446,7 +9955,12 @@
      "consumable": true
     }
    },
-   "value_by": "ECONOMY FOUR 11/27 (rule 489(b) 'the cheap first-person drone'; records/BOHEMIA_ECONOMY_FOUR_THE_NEW_GUNS_PRICED_11_27_26.md): two FPV kits with their charges at about 900 dollars each, in median US working days ($243) at four AA a day; was 900 crowns, priced like a good rifle"
+   "value_by": "ECONOMY FOUR 11/27 (rule 489(b) 'the cheap first-person drone'; records/BOHEMIA_ECONOMY_FOUR_THE_NEW_GUNS_PRICED_11_27_26.md): two FPV kits with their charges at about 900 dollars each, in median US working days ($243) at four AA a day; was 900 crowns, priced like a good rifle",
+   "shop": {
+    "smith": [
+     15
+    ]
+   }
   },
   {
    "id": "scout_drone",
@@ -9506,6 +10020,11 @@
      "rounds": 2,
      "consumable": true
     }
+   },
+   "shop": {
+    "smith": [
+     45
+    ]
    }
   },
   {
@@ -9582,6 +10101,11 @@
      "sight": "night"
     },
     "own_gun": "scoped_deer_rifle"
+   },
+   "shop": {
+    "smith": [
+     50
+    ]
    }
   },
   {
@@ -9651,6 +10175,11 @@
      "sight": "heat"
     },
     "own_gun": "scoped_deer_rifle"
+   },
+   "shop": {
+    "smith": [
+     58
+    ]
    }
   },
   {
@@ -9730,6 +10259,14 @@
      "rounds": 30
     },
     "worn_of": "ranch_ar"
+   },
+   "shop": {
+    "arms": [
+     25
+    ],
+    "smith": [
+     10
+    ]
    }
   },
   {
@@ -9811,6 +10348,14 @@
      "rounds": 30
     },
     "worn_of": "kalash"
+   },
+   "shop": {
+    "arms": [
+     25
+    ],
+    "smith": [
+     10
+    ]
    }
   },
   {
@@ -9892,6 +10437,11 @@
      "rounds": 30
     },
     "worn_of": "guard_carbine"
+   },
+   "shop": {
+    "smith": [
+     20
+    ]
    }
   },
   {
@@ -9988,6 +10538,14 @@
     },
     "worn_of": "switched_pistol",
     "own_gun": "dagger"
+   },
+   "shop": {
+    "arms": [
+     25
+    ],
+    "smith": [
+     15
+    ]
    }
   },
   {
@@ -10085,6 +10643,14 @@
      "rounds": 30
     },
     "worn_of": "box_smg"
+   },
+   "shop": {
+    "arms": [
+     35
+    ],
+    "smith": [
+     38
+    ]
    }
   },
   {
@@ -10166,6 +10732,11 @@
      "rounds": 100
     },
     "worn_of": "belt_fed"
+   },
+   "shop": {
+    "smith": [
+     48
+    ]
    }
   },
   {
@@ -10190,7 +10761,7 @@
      "fatigue": 5,
      "hit_bonus": 0,
      "range": null,
-     "effect": "+10% chance to hit, -10% chance to hit per tile of distance, chance is unaffected by objects or characters in the line of fire, 25% Direct Damage; ARMORY 3: the blast, the tile hit and its eight (weapon_shapes.json Blast, Battle Brothers' Fire Pot area)",
+     "effect": "+10% chance to hit, -10% chance to hit per tile of distance, chance is unaffected by objects or characters in the line of fire, 25% Direct Damage; ARMORY 3: the blast, the tile hit and its eight (weapon_shapes.json Blast, Battle Brothers' Fire Pot area); each rocket paid from the company's rounds (ours.gun_rounds per_shot_by_id, rule 521)",
      "page": "Fire Handgonne (5 fatigue)",
      "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/0766_Fire Handgonne (5 fatigue).txt",
      "missing": [
@@ -10244,6 +10815,11 @@
      "per_shot": 30
     },
     "worn_of": "rocket_launcher"
+   },
+   "shop": {
+    "smith": [
+     55
+    ]
    }
   },
   {
@@ -10268,7 +10844,7 @@
      "fatigue": 5,
      "hit_bonus": 0,
      "range": null,
-     "effect": "+10% chance to hit, -10% chance to hit per tile of distance, chance is unaffected by objects or characters in the line of fire, 25% Direct Damage; ARMORY 3: the blast, the tile hit and its eight (weapon_shapes.json Blast, Battle Brothers' Fire Pot area); one rocket a fight, the tube thrown away, refilled after (Battle Brothers' Firelance)",
+     "effect": "+10% chance to hit, -10% chance to hit per tile of distance, chance is unaffected by objects or characters in the line of fire, 25% Direct Damage; ARMORY 3: the blast, the tile hit and its eight (weapon_shapes.json Blast, Battle Brothers' Fire Pot area); one rocket a fight, the tube thrown away (Battle Brothers' Firelance); the rocket paid from the company's rounds (ours.gun_rounds per_shot_by_id, rule 521)",
      "page": "Fire Handgonne (5 fatigue)",
      "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/0766_Fire Handgonne (5 fatigue).txt",
      "missing": [
@@ -10295,7 +10871,7 @@
     "line": "A one-shot tube past its date. Both hands. It fires, mostly where you point it.",
     "tier": "town",
     "kind": "scavenged",
-    "role": "Battle Brothers' Firelance: one use a fight, refilled after; the M72 LAW, a rocket in a tube you throw away",
+    "role": "Battle Brothers' Firelance: one use a fight (the rocket paid from the company's rounds, rule 521); the M72 LAW, a rocket in a tube you throw away",
     "between": [
      "handgonne",
      "crossbow"
@@ -10310,7 +10886,12 @@
     },
     "worn_of": "throwaway_rocket"
    },
-   "value_by": "ECONOMY FIVE 11/28 (records/target/bb/gun_street.json worn_share 0.55, the one table's worn share; ARMORY 3 wrote 50 for three of its new worn pieces and 55 for the rest): a beat-up piece is a little over half its clean one, 188 -> 103"
+   "value_by": "ECONOMY FIVE 11/28 (records/target/bb/gun_street.json worn_share 0.55, the one table's worn share; ARMORY 3 wrote 50 for three of its new worn pieces and 55 for the rest): a beat-up piece is a little over half its clean one, 188 -> 103",
+   "shop": {
+    "smith": [
+     65
+    ]
+   }
   },
   {
    "id": "worn_charge_drone",
@@ -10377,7 +10958,12 @@
     },
     "worn_of": "charge_drone"
    },
-   "value_by": "ECONOMY FIVE 11/28 (records/target/bb/gun_street.json worn_share 0.55, the one table's worn share; ARMORY 3 wrote 50 for three of its new worn pieces and 55 for the rest): a beat-up piece is a little over half its clean one, 30 -> 17"
+   "value_by": "ECONOMY FIVE 11/28 (records/target/bb/gun_street.json worn_share 0.55, the one table's worn share; ARMORY 3 wrote 50 for three of its new worn pieces and 55 for the rest): a beat-up piece is a little over half its clean one, 30 -> 17",
+   "shop": {
+    "smith": [
+     15
+    ]
+   }
   },
   {
    "id": "worn_scout_drone",
@@ -10444,7 +11030,15 @@
     },
     "worn_of": "scout_drone"
    },
-   "value_by": "ECONOMY FIVE 11/28 (records/target/bb/gun_street.json worn_share 0.55, the one table's worn share; ARMORY 3 wrote 50 for three of its new worn pieces and 55 for the rest): a beat-up piece is a little over half its clean one, 60 -> 33"
+   "value_by": "ECONOMY FIVE 11/28 (records/target/bb/gun_street.json worn_share 0.55, the one table's worn share; ARMORY 3 wrote 50 for three of its new worn pieces and 55 for the rest): a beat-up piece is a little over half its clean one, 60 -> 33",
+   "shop": {
+    "arms": [
+     35
+    ],
+    "smith": [
+     15
+    ]
+   }
   },
   {
    "id": "worn_thermal_rifle",
@@ -10519,6 +11113,11 @@
     },
     "worn_of": "thermal_rifle",
     "own_gun": "scoped_deer_rifle"
+   },
+   "shop": {
+    "smith": [
+     55
+    ]
    }
   },
   {
@@ -10600,6 +11199,11 @@
     },
     "worn_of": "auto_shotgun",
     "own_gun": "pump_shotgun"
+   },
+   "shop": {
+    "smith": [
+     70
+    ]
    }
   },
   {
@@ -10674,6 +11278,14 @@
     "draft": true,
     "worn_of": "snub_revolver",
     "own_gun": "snub_revolver"
+   },
+   "shop": {
+    "arms": [
+     25
+    ],
+    "smith": [
+     10
+    ]
    }
   },
   {
@@ -10744,6 +11356,14 @@
     "draft": true,
     "worn_of": "lever_rifle",
     "own_gun": "lever_rifle"
+   },
+   "shop": {
+    "arms": [
+     35
+    ],
+    "smith": [
+     15
+    ]
    }
   },
   {
@@ -10826,6 +11446,11 @@
     },
     "worn_of": "night_sight_ar",
     "own_gun": "scoped_deer_rifle"
+   },
+   "shop": {
+    "smith": [
+     45
+    ]
    }
   },
   {
@@ -10897,6 +11522,11 @@
     "draft": true,
     "worn_of": "scoped_deer_rifle",
     "own_gun": "scoped_deer_rifle"
+   },
+   "shop": {
+    "smith": [
+     65
+    ]
    }
   },
   {
@@ -10978,6 +11608,14 @@
     },
     "worn_of": "double_shotgun",
     "own_gun": "sawed_off"
+   },
+   "shop": {
+    "arms": [
+     25
+    ],
+    "smith": [
+     10
+    ]
    }
   },
   {
@@ -11049,6 +11687,14 @@
     "draft": true,
     "worn_of": "sawed_off",
     "own_gun": "sawed_off"
+   },
+   "shop": {
+    "arms": [
+     35
+    ],
+    "smith": [
+     32
+    ]
    }
   },
   {
@@ -11120,6 +11766,11 @@
     "draft": true,
     "worn_of": "pump_shotgun",
     "own_gun": "pump_shotgun"
+   },
+   "shop": {
+    "smith": [
+     55
+    ]
    }
   },
   {
@@ -11195,6 +11846,14 @@
      "rounds": 7
     },
     "own_gun": "sawed_off"
+   },
+   "shop": {
+    "arms": [
+     35
+    ],
+    "smith": [
+     68
+    ]
    }
   },
   {
@@ -12354,6 +13013,7 @@
    "class_page_section": "One-Handed Cleavers",
    "hands_basis": "Cleavers page heading \"One-Handed Cleavers\"",
    "skills_basis": "weapon page Skills section",
+   "hits_as": "blade",
    "named": {
     "guarded_by": "THE VAT",
     "story": "The cleaver off the last real meat counter on the Strip. When the vats came up he hung it over the sight glass; he only takes it down for men now.",
@@ -14891,7 +15551,7 @@
      "fatigue": 5,
      "hit_bonus": 20,
      "range": null,
-     "effect": "+10% chance to hit, -10% chance to hit per tile of distance, chance is unaffected by objects or characters in the line of fire, 25% Direct Damage; ARMORY 3: the blast, the tile hit and its eight (weapon_shapes.json Blast, Battle Brothers' Fire Pot area)",
+     "effect": "+10% chance to hit, -10% chance to hit per tile of distance, chance is unaffected by objects or characters in the line of fire, 25% Direct Damage; ARMORY 3: the blast, the tile hit and its eight (weapon_shapes.json Blast, Battle Brothers' Fire Pot area); each rocket paid from the company's rounds (ours.gun_rounds per_shot_by_id, rule 521)",
      "page": "Fire Handgonne (5 fatigue)",
      "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz:bb_all/0766_Fire Handgonne (5 fatigue).txt",
      "missing": [
@@ -15050,5 +15710,15 @@
   "count": 104,
   "by": "tools/bohemia_armory.py from armory.json",
   "record": "records/BOHEMIA_ARMORY_TWELVE_GUNS_AND_BLADES_AND_NINE_ARMOURS_11_2_26.md"
+ },
+ "_shop": {
+  "holds": {
+   "smith": 26,
+   "armourer": 22,
+   "arms": 7,
+   "arms_armour": 6
+  },
+  "by": "tools/bohemia_armory.py from armory.json shop_odds.value.holds (ARMORY 7)",
+  "why": "how many pieces a delivery puts on the shelf at most: Battle Brothers' own shelf, the sum of its list's chances (fillStash: (101 - R) / 101 a roll): the weaponsmith's 26.1, the armorer's 22.2 (no paints, no attachments), the marketplace's gear 13.0 (its weapons 7.1, its armour 5.9: a camp's stall that sells one half holds that half's share, both halves 13). Our gun shop keeps the weaponsmith's and the fletcher's lists and the valley's own pieces, so more can come than its shelf holds; then the pieces that stay are drawn evenly from what came (engine/bohemia_shelf_odds.js shelf), so every piece keeps its Battle Brothers odds against every other, and the good ones (a greataxe, a two-handed hammer: R 60) stay as likely against the cheap as on Battle Brothers' shelf. Written onto weapons.json '_shop' for the town screen"
  }
 }

@@ -111,6 +111,10 @@ function taps(d, sf, mouse) {
     /* the pair to try: a shield on the shelf and a man it changes */
     await T.openShop('armourer');
     const pair = await sf.evaluate(() => { const C = BohemiaRoster, crew = BohemiaSettlement.shopCrew(), sh = (BohemiaSettlement.state.stock.armourer || []).filter(i => i.kind === 'shield');
+      /* ARMORY 7 (12/6): the armour shop keeps Battle Brothers' armorer's list now (four shields, the wooden one common), so the first shield
+         can move his melee defence and leave his ranged where it was (a heater over his wooden shield: 15 -> 20, 15 -> 15); the legs read
+         both lines, so the pair is a shield that moves both for that man (the same check, a shelf that holds one) */
+      for (const it of sh) for (const m of crew) { const w = C.wearing(m, it); if (!w.stops && w.after.melee_defense !== w.before.melee_defense && w.after.ranged_defense !== w.before.ranged_defense) return { item: it.id, man: m.name, crew: crew.map(c => c.name) }; }
       for (const it of sh) for (const m of crew) { const w = C.wearing(m, it); if (!w.stops && w.after.melee_defense !== w.before.melee_defense) return { item: it.id, man: m.name, crew: crew.map(c => c.name) }; }
       return { item: sh[0] && sh[0].id, man: null, crew: crew.map(c => c.name), shields: sh.map(i => i.id) }; });
     if (!pair.item) { ok('the armourer has a shield on the shelf', false, JSON.stringify(pair)); return done(); }
