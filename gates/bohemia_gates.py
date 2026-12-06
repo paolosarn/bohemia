@@ -10024,6 +10024,15 @@ GATES = [
      "shown; F1 the fight; L1 LEVEL UP opens on the man with a level, clear and fitting; L2 RAISE THEM and a perk; S1 the full stash on the "
      "BAG side: every piece on the glass, none under the phone, his eight clear of his body, the page fits; S2 a weapon's card clear of "
      "the phone; S3 nothing threw; then his save on its side (S1, S2); PLANTED: the fitter as it was, S1 red. About 7 min", True),
+    ('THE PHONE NEVER COVERS THE SCREEN', ['node', 'gates/the_phone_never_covers_the_screen_gate.js'],
+     "UI ELEVEN gate, 12/6, VAMILY rule 542(b)(c) off the crew screen (Paolo 12/6 with his screenshot of a level-up under the phone: 'Do you "
+     "see how the phone is like in the way of the UI and shit?'; the crew screen is UI TEN's leg, rule 549(e); records/BOHEMIA_UI_ELEVEN_THE_"
+     "PHONE_NEVER_COVERS_THE_SCREEN_12_6_26.md). The demo, a new game, real touches, upright 390 x 844 and a cheap laptop 1366 x 768 "
+     "(--only phone_landscape for the side); tools/bohemia_under_the_phone.js reads the phone's REAL box (BOH_PHONE_RECT says 'on' while it "
+     "has stepped away) and counts a button, choice or number only where the phone is topmost and the thing is what a finger finds with "
+     "the phone lifted. U0 PLANTED a button where the phone stands, found; U1 the town, the phone right and left; U2 every building's sheet; "
+     "U3 the pit's pick; U4 the map right and left; U5 a road event's card; U6 settings; U7 camp; U8 the fight's lineup, its end, the "
+     "spoils: nothing under the phone on any. About 6 min", True),
     ('ONE WAY TO PICK YOUR MEN', ['node', 'gates/one_way_to_pick_your_men_gate.js'],
      "UI ELEVEN gate, 12/6, VAMILY rule 547(e) (Paolo 12/6 with his screenshot of the pit's WHO GOES IN: 'This is so fucking ugly too... why "
      "does it look like it's not meshing with the other UI we already have for picking characters'; records/BOHEMIA_UI_ELEVEN_ONE_WAY_TO_PICK_"

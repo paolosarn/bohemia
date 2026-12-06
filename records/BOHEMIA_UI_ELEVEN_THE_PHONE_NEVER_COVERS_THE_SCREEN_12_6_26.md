@@ -26,18 +26,23 @@ PLANTED: a button laid where the phone stands is found (1 under), upright and on
 | screen | upright 390 x 844 | laptop 1366 x 768 | on its side 844 x 390 |
 |---|---|---|---|
 | the town, the phone on the right and the left | 0 | 0 | 0 |
-| every building's sheet (hall, board, stall, bar, clinic, smith, armourer, yard, lot, build) | 0, the phone steps away | 0 | n/m |
-| the pit's WHO GOES IN | 0, the phone steps away | 0 | n/m |
-| the map | 0 | 0 | n/m |
-| a road event's card (A KID WITH A CAN) | n/m | n/m | 0 |
-| the settings card | 0, the phone hidden | 0 | n/m |
-| the fight's lineup | 0 (its controls are ON the phone) | 0 | n/m |
+| every building's sheet (hall, board, stall, bar, clinic, smith, armourer, yard, lot, build) | 0, the phone steps away | 0 | 0 |
+| the pit's WHO GOES IN | 0, the phone steps away | 0 | the pit's door did not open to a tap on its side (ARENA's, noted) |
+| the map, the phone right and left | 0 | 0 | 0 |
+| a road event's card (A KID WITH A CAN) | 0 | 0 | 0 |
+| the settings card | 0, the phone hidden | 0 | 0 |
+| the fight's lineup | 0 (its controls are ON the phone) | 0 | 0 |
 | the fight's end and the spoils | 0, the spoils cover the phone | 0 | 0 |
-| camp | 0 | n/m | 0 |
+| camp | 0 | 0 | 0 |
 | THE CREW SCREEN (his picture) | UI TEN's (rule 549(e)) | | |
-So off the crew screen the phone covers nothing today. The danger is tomorrow: the next card, sheet or label any lane adds. Seen in
+(The gate's run, 12/6, filled the last cells: every one 0.) So off the crew screen the phone covers nothing today. The danger is tomorrow: the next card, sheet or label any lane adds. Seen in
 passing, not a rule 542 defect: camp's talking card ends 5 points into the phone's top corner (its words are on the phone, nothing to
 press there); the spoils on its side cut YOUR STASH's row at the glass's bottom edge (the spoils' owner).
+
+FOUND ON ITS SIDE, FIXED IN THIS BUILD (rule 547(d), the same round): the pit's WHO GOES IN ran BACK and FIGHT off the glass's bottom
+edge on a phone on its side (844 x 390: content 325 in a sheet of 307; the twelve-man company 339). On a short glass the list of who is
+in now stands beside the faces (slices/bohemia_man_picker.js, max-height 499): 263 and 270 in 307, every man and both buttons whole.
+gates/one_way_to_pick_your_men_gate.js now measures on its side too (B1 to B5) and B5 reads every man and button whole on the glass.
 
 ## 4. THE COOKED DESIGN
 - Where the phone stays (the map, a town, camp, the fight), it is an edge: every screen there lays its buttons, numbers and choices

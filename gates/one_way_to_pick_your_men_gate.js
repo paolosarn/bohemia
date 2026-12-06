@@ -11,17 +11,19 @@
       A2 every man-picking screen draws through the one picker, and none carries its own card style for a man: the list below,
          each screen THROUGH (its file calls BohemiaManPicker) or OWED by its named owner this round (printed, never hidden)
       A3 the pit's old card style is gone from the game's files (.ar-man, .ar-face, .ar-slot, 'accessory: does not count')
-   B  THE REAL SURFACE (the town screen with a company, the pit's pick; at a phone's size 390 x 844 and a cheap laptop's 1366 x 768)
+   B  THE REAL SURFACE (the town screen with a company, the pit's pick; at a phone's size 390 x 844, a cheap laptop's 1366 x 768 and
+      the phone on its side 844 x 390)
       B1 every man of the company is a picker cell; IN holds the card's places, the best already standing in them
       B2 the cell is the crew screen's at the same screen (measured on the crew screen beside it): its size, the face filling it, the
          name tag's type (the family and the size)
       B3 the place's rule is ONE line at the top (NO DOGS OR ACCESSORIES IN THE PIT.), above the men, and no man carries a mark
       B4 a tap on a man OUT puts him in the first empty place (else the last), a tap on a man IN takes him out and leaves his place
          empty; FIGHT WITH n follows; the buttons are the sheet's own, in capitals (BACK, FIGHT WITH n)
-      B5 small and calm: five (a tournament) and a full company of twelve fit without a scroll, on the glass
+      B5 small and calm: five (a tournament) and a full company of twelve fit without a scroll, every man and both buttons whole
+         on the sheet and on the glass
    P  PLANTED: the old pick served in place of the new (its file as it stood at 4f105f022): B1 and B3 go red
    Z  nothing threw
-   node gates/one_way_to_pick_your_men_gate.js   (about 60 s)
+   node gates/one_way_to_pick_your_men_gate.js   (about 90 s)
    ============================================================================ */
 'use strict';
 const fs = require('fs'), path = require('path'), http = require('http'), { execFileSync } = require('child_process');
@@ -89,7 +91,7 @@ const readPick = p => p.evaluate(() => {
   const cells = [...w.querySelectorAll('.cell.full[data-pick]')].map(c => { const b = c.querySelector('b'), cv = c.querySelector('canvas.head'), bs = b && getComputedStyle(b);
     return { name: c.dataset.pick, in: !!c.closest('.mp-in'), box: box(c), face: cv ? box(cv) : null, font: bs ? [bs.fontFamily.split(',')[0].replace(/"/g, ''), bs.fontSize] : null, mark: !!c.querySelector('.ar-slot,s,.ar-acc') || /accessor/i.test(c.textContent) }; });
   const rule = w.querySelector('.mp-rule'), rows = w.querySelector('.mp-rows'), sh = document.getElementById('sheet');
-  const btns = [...w.querySelectorAll('.mp-go .act')].map(x => ({ t: x.textContent.trim(), act: x.classList.contains('act'), fight: x.classList.contains('mp-fight') }));
+  const btns = [...w.querySelectorAll('.mp-go .act')].map(x => ({ t: x.textContent.trim(), act: x.classList.contains('act'), fight: x.classList.contains('mp-fight'), box: box(x) }));
   return { cells, places: +w.dataset.places, empties: w.querySelectorAll('.mp-in .cell:not(.full)').length, rule: rule ? rule.textContent.trim() : null, ruleAbove: !!(rule && rows && box(rule).b <= box(rows).t + 0.5),
     rules: w.querySelectorAll('.mp-rule').length, btns, count: (w.querySelector('.mp-top span') || {}).textContent || '', oldCards: !!document.querySelector('.ar-man'),
     scroll: [sh.scrollHeight, sh.clientHeight], sheet: box(sh), W: innerWidth, H: innerHeight };
@@ -109,7 +111,7 @@ async function crewCell(b, PORT, W, H) {
   const { chromium } = require('playwright'); const b = await chromium.launch();
   const errs = [];
   try {
-    for (const [W, H, tag] of [[390, 844, 'PHONE 390 x 844'], [1366, 768, 'LAPTOP 1366 x 768']]) {
+    for (const [W, H, tag] of [[390, 844, 'PHONE 390 x 844'], [1366, 768, 'LAPTOP 1366 x 768'], [844, 390, 'ON ITS SIDE 844 x 390']]) {
       console.log('B  THE PIT\'S PICK, ' + tag);
       const crew = await crewCell(b, PORT, W, H);
       const o = await openPick(b, PORT, W, H, 5, 40); errs.push(...o.errs);
@@ -141,7 +143,8 @@ async function crewCell(b, PORT, W, H) {
       /* B5: five in a tournament, and twelve men, without a scroll */
       const fit = [];
       for (const [n, day] of [[5, 43], [12, 40]]) { const q = await openPick(b, PORT, W, H, n, day); errs.push(...q.errs); const z = await readPick(q.p);
-        fit.push({ n, day, ok: !!z && q.went && z.scroll[0] <= z.scroll[1] + 1 && z.sheet.t >= -0.5 && z.sheet.b <= z.H + 0.5 && z.cells.length === n, s: z ? n + ' men ' + z.scroll.join('/') + ' places ' + z.places : n + ' men: no pick' }); await q.ctx.close(); }
+        const seen = !!z && z.btns.length === 2 && z.btns.concat(z.cells.map(c => ({ box: c.box }))).every(x => x.box.t >= z.sheet.t - 0.5 && x.box.b <= Math.min(z.sheet.b, z.H) + 0.5);   /* every man and both buttons whole on the sheet, on the glass */
+        fit.push({ n, day, ok: !!z && q.went && seen && z.scroll[0] <= z.scroll[1] + 1 && z.sheet.t >= -0.5 && z.sheet.b <= z.H + 0.5 && z.cells.length === n, s: z ? n + ' men ' + z.scroll.join('/') + ' places ' + z.places : n + ' men: no pick' }); await q.ctx.close(); }
       ok('B5 ' + tag + ': five (a tournament) and a company of twelve fit without a scroll, on the glass', fit.every(f => f.ok), fit.map(f => f.s).join('; '));
     }
     if (oldArena) {

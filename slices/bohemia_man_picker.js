@@ -52,6 +52,9 @@
     + '.bm-mp .mp-who b{font-weight:400;font-family:"BohemiaCasing",ui-sans-serif,sans-serif;letter-spacing:.6px;color:#f2e4c6}'
     + '.bm-mp .mp-who em{font-style:normal;color:#c9bca2;overflow:hidden;text-overflow:ellipsis}.bm-mp .mp-who em.hurt{color:#e07a62}'
     + '.bm-mp .mp-go{display:flex;gap:8px;margin-top:4px}.bm-mp .mp-go .act{flex:1 1 0;justify-content:center;margin:0}.bm-mp .mp-go .act.mp-fight{flex:2 1 0}'
+    + '.bm-mp .mp-body{display:flex;flex-direction:column;gap:6px;min-width:0}'
+    /* A PHONE ON ITS SIDE (390 tall): the list of who is in stands beside the rows, so the buttons stay on the glass */
+    + '@media (max-height:499px){.bm-mp{gap:4px}.bm-mp .mp-body{flex-direction:row;align-items:flex-start;gap:16px}.bm-mp .mp-rows{flex:0 1 auto}.bm-mp .mp-who{flex:1 1 0;padding-top:2px}.bm-mp .mp-go{margin-top:2px}}'
     + '@media (min-width:700px) and (min-height:500px){.bm-mp .line{--cw:52px}}'
     + '@media (min-width:1100px) and (min-height:600px){.bm-mp .line{--cw:72px}}';
   function css() {
@@ -101,8 +104,8 @@
     if (o.rule) w.appendChild(el('div', 'mp-rule', o.rule));
     if (o.say) w.appendChild(el('div', 'mp-say', o.say));
     var grid = el('div', 'mp-rows'), lnIn = el('div', 'ln', rows[0]), inRow = el('div', 'line mp-in'), lnOut = el('div', 'ln', rows[1]), outRow = el('div', 'line mp-out');
-    grid.appendChild(lnIn); grid.appendChild(inRow); grid.appendChild(lnOut); grid.appendChild(outRow); w.appendChild(grid);
-    var who = el('div', 'mp-who'); w.appendChild(who);
+    grid.appendChild(lnIn); grid.appendChild(inRow); grid.appendChild(lnOut); grid.appendChild(outRow);
+    var mid = el('div', 'mp-body'), who = el('div', 'mp-who'); mid.appendChild(grid); mid.appendChild(who); w.appendChild(mid);   /* on a short glass the list stands beside the rows */
     if (!men.length) w.appendChild(el('div', 'mp-say', o.none || 'NOBODY IN THE COMPANY CAN GO.'));
     var go = el('div', 'mp-go'), back = null, fight = null;
     if (o.back && o.act) { back = o.act(o.back.label || 'BACK', '', function () { o.back.fn(); }); back.classList.add('mp-back'); go.appendChild(back); }
