@@ -7,7 +7,35 @@
 # NOT THIS LANE: the towns, shops, crew screen, phone and help (WORDS FIVE); the quests (QUEST LINES TWO); the homework sheets and
 # THE VOICE page (WORDS THREE, handoffs/WORDS_TWO.md).
 
-WORDS FOUR (words-four-01gkdyuvyp): 12/6 LATEST -- BUILD 12/6zza - THE FIGHT SAYS WHY, AND THEY CURSE, BUILT, NOT YET SEEN
+WORDS FOUR (words-four-01gkdyuvyp): 12/6 LATEST -- BUILD 12/6zzi - THE ROAD TALKS LIKE PEOPLE, BUILT, NOT YET SEEN
+(rules 539, 552, 553, 537(d); ask rows 960, 974, 976). Research: the same record (rule 556).
+(1) THE ROAD EVENTS (records/target/BOHEMIA_ROAD_EVENTS.json), rewritten by tools/bohemia_words_four_road.py (the one source; re-run
+it to change a line, --check to verify): 55 strangers' lines and 113 answers after his choice. HIS 14 FIRST, word for word (only
+voice-to-text slips fixed): the kid (1.1), the checkpoint (1.6), the confession (1.11), the bell (1.16), the last water (2.12),
+Madame Bottega (2.10), the girl in the drain (5.4, 'great' for grate, listed on its mark as a slip), the cookie (3.3), and his YES
+on our tries: the toll girl (8.6), the sergeant (6.2), the radio (6.3), the deserters (6.4), the neighbour's parade (7.11), the
+timeshare eggs (8.14). NOT TOUCHED because their homework cards still wait for him: the dealer's line (9.2) and the smiling man's
+(9.4); the water thief and the dead courier stay (his YES on them as they were). Spanish thinned (the player never speaks it;
+'jefe', 'mijo', 'gracias' gone from mouths that were not Spanish on purpose). Curses: strangers 1 -> 27 of 85, answers 0 -> 22 of
+241; the preacher, nurse, librarian, the bell and the old ones clean on purpose. Every line passes the plain talk check (63 -> 0).
+Both road mouths opened on his 12/6 word, every line marked (and 11 lines other lanes added since the freeze read and marked).
+(2) THE OLD WORDS SHRINK: the list pruned 137 -> 74 (--prune mode added: drops lines a rewrite took out, prints the new pin;
+OLD_PIN 74), the road mouths entered REWRITTEN with floors (strangers 25%, answers 5%). Verbs added to the check (worship...).
+(3) ROOT FIX, THE VOICE HOLDS (was crashing on main): QUEST LINES TWO's 12/6zzf deleted BOHEMIA_SIDE_QUESTS.json (rule 537(b)) and
+records/words_two/the_mouths.py still read it. The mouth now reads empty when its file is gone, and the switch's new 'gone' list
+holds 'road: side quest talk' with why (feature deleted on his word); H1 skips a gone mouth only while it is really empty. 11/0.
+H7 now holds his own lines letter for letter after the slips on the mark; H4 lets his own line ask for help with no deal.
+(4) VOTE card words-four-the-road-talks-plain-12-6: four road cards fired on the demo on a phone by the road's own director, shot
+from the game's camera under the line each said before (slices/vote/words_four/road_before_after.webp,
+tools/bohemia_words_four_road_shots.js). VOTE TAB 66/0. Road gates' data legs green: K 5/5, THE ROAD READS HIS COMPANY 7/0,
+TWELVE MORE 6/0, THE MAN WHO GOES HOME 28/0 (their browser legs are long; not re-walked this round), A WAY TO SAY NO 5/0,
+THE BATTERY IS REAL data 6/0.
+NEXT: b. his men in a fight (crew_voices.json), c. the job board, d. the real places and his second, e. rule 554 (see the
+previous block's list, still in order). His answers for each: records/words_four/his_answers_on_my_mouths_12_6.txt.
+[bb a Battle Brothers road event is a face, a scene in a line, two or three choices; ours now says it in whole sentences]
+[analog horror: 'You took the batteries out of my fucking radio. My wife recorded that report the morning before she died.']
+
+WORDS FOUR (words-four-01gkdyuvyp): 12/6 -- BUILD 12/6zza - THE FIGHT SAYS WHY, AND THEY CURSE, BUILT, NOT YET SEEN
 (rules 539(f), 552, 553, 449(a), 556; ask rows 973, 974, 976).
 RESEARCH FIRST (rule 556, its own commit before the build): records/BOHEMIA_WORDS_FOUR_HOW_PEOPLE_TALK_THE_RESEARCH_12_6_26.md
 (Battle Brothers' contracts and road stops; real swearing counts, 0.3 to 0.7 percent of words on a calm day, clustered in pain,

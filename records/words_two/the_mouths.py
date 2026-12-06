@@ -4,7 +4,7 @@
    your second on the map); with buttons=True the player's own buttons (the road cards' choices).
    J is a function that reads a JSON file by its repo path, so a caller can read the files on disk or at an older commit.
    Used by records/words_two/measure_every_mouth.py and gates/the_voice_holds_gate.py. It reads; it writes nothing."""
-import collections
+import collections, subprocess
 
 
 def _says_under(o, out):
@@ -26,7 +26,10 @@ def pools(J, buttons=False, small=False):
     a = []
     [_says_under(e.get('opts'), a) for e in ev]
     P['road: the answer after his choice'] = a
-    sq = J('records/target/BOHEMIA_SIDE_QUESTS.json')['quests']
+    try:   # QUEST LINES TWO 12/6zzf deleted the 27 pop-up quests (rule 537(b)): the mouth is empty, never a crash (WORDS FOUR 12/6)
+        sq = J('records/target/BOHEMIA_SIDE_QUESTS.json')['quests']
+    except (OSError, KeyError, ValueError, subprocess.CalledProcessError):
+        sq = {}
     a = []
     for q in (sq.values() if isinstance(sq, dict) else sq):
         for n in (q.get('nodes') or {}).values():

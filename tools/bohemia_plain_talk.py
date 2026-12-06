@@ -51,7 +51,8 @@ answer reply thank sorry please welcome bless curse damn fuck screw piss shit su
 waste wish hope plan promise warn threaten sound float sink sank sunk return reach touch need used listen notice wait mean worry bother
 apply fit miss hold lead led meet met shall happen stay keep allow let tear tore torn sweep swept dare drag weigh last stink stank
 point sniff snap tie step knock bust dump load unload haul tow ship land die kill rule pass wipe slice chop dump
-pet lend borrow sell visit join leave quit nod smile grin wave lift sizes size heal heals pin aim reload duck run sit kneel bleed smoke spit roll dance sneak scout patrol camp march rest wait sniff hunt herd eat drink scare spook bury loot strip mug con cheat lie agree refuse deny admit accept offer expect forgive blame tease trick rip ruin spill fill empty pour mix spread stack pack wrap mean hit miss connect lose gain pray kiss hug fuck screw stink log ride wire tape weld solder patch sew stitch match suit"""
+pet lend borrow sell visit join leave quit nod smile grin wave lift sizes size heal heals pin aim reload duck run sit kneel bleed smoke spit roll dance sneak scout patrol camp march rest wait sniff hunt herd eat drink scare spook bury loot strip mug con cheat lie agree refuse deny admit accept offer expect forgive blame tease trick rip ruin spill fill empty pour mix spread stack pack wrap mean hit miss connect lose gain pray kiss hug fuck screw stink log ride wire tape weld solder patch sew stitch match suit
+worship loop crack braid boil test drain"""
 _IRREG = set(_BASE.split())
 _CONTR = re.compile(r"(n't|'s|'re|'m|'ll|'ve|'d)$", re.I)
 _SKIP = set('the a an and or but of to in on at by for with from up down out off over into onto this that these those my your his her its our their '

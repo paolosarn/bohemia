@@ -123,11 +123,23 @@ def judge(game, freeze, switch, marks, reg, pin=FREEZE_PIN):
         if len(norm(x.get('why') or '').split()) < 3:
             R['H1'].append('a let_go with no why: ' + str(x.get('line'))[:40])
     new_total, gone_total = 0, 0
+    # WORDS FOUR 12/6: a mouth whose whole feature was deleted on his word (the switch's 'gone': {mouth, why, by}) holds no line to
+    # the freeze, but only while it is really empty in the game; one line back in it and it is held again
+    gone_m = set()
+    for x in switch.get('gone') or []:
+        m = x.get('mouth')
+        if m not in FM or len(norm(x.get('why') or '').split()) < 3:
+            R['H1'].append('a gone mouth that is not frozen or has no why: ' + str(m))
+        elif game.get(m):
+            R['H1'].append(m + ': marked gone, but %d lines of it are in the game' % len(game.get(m)))
+        else:
+            gone_m.add(m)
+    info['gone'] = sorted(gone_m)
     for m, L in FM.items():
         F, G = collections.Counter(L), collections.Counter(game.get(m) or [])
         gone, new = F - G, G - F
         new_total += sum(new.values())
-        if m in open_m:
+        if m in open_m or m in gone_m:
             continue
         for line, n in gone.items():
             ok = min(n, let_go.get((m, line), 0))
@@ -154,7 +166,7 @@ def judge(game, freeze, switch, marks, reg, pin=FREEZE_PIN):
                 R['H2'].append(m + ': a line with no scary-first mark: "' + line[:60] + '"')
             elif mk.get('scary') not in SCARY_KINDS:
                 (R['H3'] if mk.get('second') else R['H2']).append(m + (': funny alone, a second word with no scary' if mk.get('second') else ': a mark with no kind of scary') + ': "' + line[:50] + '"')
-            if PLEA.search(line) and not DEAL.search(line):
+            if PLEA.search(line) and not DEAL.search(line) and not (mk and mk.get('his')):   # WORDS FOUR 12/6: his own line is the law (a kid in a drain offers no deal; H7 holds it to his words)
                 R['H4'].append(m + ': asks for help and names no deal: "' + line[:60] + '"')
         span_then = sum(1 for l in FM[m] if SPAN.search(l))
         span_now = sum(1 for l in (game.get(m) or []) if SPAN.search(l))
@@ -167,7 +179,12 @@ def judge(game, freeze, switch, marks, reg, pin=FREEZE_PIN):
                 break
             if mk.get('his'):
                 h = verdict.get(mk['his'])
-                if h is None or norm(h) != t:
+                # WORDS FOUR 12/6: his voice-to-text slips fixed in the game are listed on the mark ('slips': [said, meant]) and the
+                # line is held to his words letter for letter after them (case and punctuation are the game's, the words are his)
+                for a_, b_ in (mk.get('slips') or []):
+                    h = h.replace(a_, b_) if h is not None else h
+                L_ = lambda x: re.sub(r'\s+', ' ', re.sub(r'[^a-z ]+', '', str(x).lower())).strip()
+                if h is None or L_(h) != L_(t):
                     R['H7'].append(m + ': a line marked as his is not his verdict on ' + str(mk['his']) + ' to the letter')
     # H5 live: his buttons, H6 live: nothing bleeped
     R['H5'] += ['a button of yours with Spanish in it: "' + b[:50] + '"' for b in (game.get(BUTTONS) or []) if SPAN.search(b)]

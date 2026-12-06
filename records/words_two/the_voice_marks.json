@@ -1359,5 +1359,1174 @@
    "second": "funny",
    "by": "WORDS FIVE 12/6"
   }
+ ],
+ "road: what the stranger says": [
+  {
+   "line": "Hey bro, I haven't eaten in two fucking days. My brother hasn't eaten in three fucking days, man. Can you guys please help me and my brother out? I know how to shine and clean some of your equipment I see.",
+   "scary": "desperate",
+   "second": "asking",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "You fed my little brother, so I'm telling you straight. Three men with a rifle are sitting on the next bend. I know a way around, and if you want, I'll walk with you.",
+   "scary": "a threat",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "My axle's shot to hell, honey. I've got the part, but I don't have the arms. Give me one hour of your boys lifting and I owe you. A trucker always pays back, ask anybody.",
+   "scary": "desperate",
+   "second": "asking",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Look who it is! My arms! I've been looking for you. A crate of beans fell off the back of my own damn truck, if you know what I mean.",
+   "scary": "cold",
+   "second": "funny",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "(a delivery drone lies face-down in the dirt, its little speaker looping) Your package is on its way. Your package is... (the box under it is sealed with the Network's tape.)",
+   "scary": "eerie",
+   "second": null,
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Every drone has a camera, asshole. We saw you open our box. Give back the eighteen and a little for the trouble, or my friends up there come down.",
+   "scary": "a threat",
+   "second": "confident",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "You're the one who walked our drone home? Honest people are as rare as rain. The Network pays honest people. Here.",
+   "scary": "cold",
+   "second": "happy",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "This road's ours today, my loves. Five batteries a head. Or ten for the whole lot of you, because you look like shit and I feel sorry for you.",
+   "scary": "a threat",
+   "second": "funny",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "My ugly friends who pay! Go, go, the road is free for you. And here's a gift. The men at the overpass are new and scared, and scared men sell cheap.",
+   "scary": "cold",
+   "second": "happy",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "I've had a fever for three days. My wife went for the clinic, and she didn't come back. If you've got water, just a little. If you don't, then tell her I waited.",
+   "scary": "desperate",
+   "second": "asking",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "You're them. He told me. He lived, do you hear me? He lived. I don't have much. I sew. Let me give you something I made.",
+   "scary": "desperate",
+   "second": "happy",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Darling, the world ended, but you don't gotta dress like it. We got some real Balenciaga from some of the corpses in the Forum Shops.",
+   "scary": "eerie",
+   "second": "funny",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "There's coyotes on you, big fucking ones, the lab kind. They've been following you since the wash. Give me three batteries and I'll show you where they sleep. You kill them, and the skins sell.",
+   "scary": "a threat",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "The dollar was a false god, and it died like one. Now everybody worships the battery. Brothers, give one battery to the Church, and the Church will remember your face at the gate.",
+   "scary": "cold",
+   "second": "political",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "(a radio taped to a pole plays a weather report from before. Sunny. Seventy-two. The dollar is up. Then the same report again. Somebody has been changing its batteries.)",
+   "scary": "eerie",
+   "second": null,
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "You took the batteries out of my fucking radio. My wife recorded that report the morning before she died. That's the last of her voice I've got. Put four back, or I swear to God I follow you till one of us is dead.",
+   "scary": "a threat",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "We quit the Reds. They had us shooting water thieves, kids, fucking everybody. We can fight. Take us or don't, but if the Reds hear you saw us, we're dead men.",
+   "scary": "desperate",
+   "second": "asking",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Come on, come on! It's a wedding! Two families stop fighting today. Eat and drink, and if you have a gift, the gift table is the truck bed.",
+   "scary": "desperate",
+   "second": "happy",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "It's a lab cat. An American lion, they said, grown from a bone in Tule Springs. It took my arm and my partner. It sleeps in the wash. Kill it and the reward is yours. I just want to see that fucking thing dead.",
+   "scary": "desperate",
+   "second": "asking",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "There's good copper in this one, but I need four hands. Help me pull it and we split it. It's an hour of work. Trades rules, half and half.",
+   "scary": "cold",
+   "second": "asking",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Don't be scared. I'm a nurse. I walk at night because the days are too hot. I have bandages and nobody to give them to. Can I walk with you to the next town?",
+   "scary": "desperate",
+   "second": "asking",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Help! My foot is stuck in the grate and the rain is coming. If I don't drown, it will be the raiders that get me. Please, fucking just help me.",
+   "scary": "desperate",
+   "second": "asking",
+   "by": "WORDS FOUR 12/6",
+   "his": "words-two-hw05-04-curse-a-little-girl-11-21",
+   "slips": [
+    [
+     "great",
+     "grate"
+    ]
+   ]
+  },
+  {
+   "line": "Aye, tough guy. Let's see everything right now, or we cut your fucking head off. Or you can pay the tax and get the fuck out my face.",
+   "scary": "a threat",
+   "second": "confident",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Chato smells water. Four legs, three legs, he smells it better than any machine. Two batteries and he finds you a cistern nobody knows about.",
+   "scary": "desperate",
+   "second": "asking",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Raiders hit a farm west of here. The family's still in the house. We're one gun short. Ride with us one hour and I'll pay you out of my own pocket, and the Blues don't forget who stood with us.",
+   "scary": "desperate",
+   "second": "leader",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "My boss's ranch out by Moapa is dust. The cattle went when the feed trucks stopped coming. All I got left is this whip, braided by hand. It cracks louder than a pistol and it doesn't need bullets. Sixty batteries. In town they'd want a hundred.",
+   "scary": "desperate",
+   "second": "asking",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "The Golden Cue closed for good, so we make spears out of the cues. Two cues taped long with a knife on the tip. It reaches two houses, man, and it keeps a fucking dog off you. Twelve batteries. In the market it's seventeen.",
+   "scary": "cold",
+   "second": "confident",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Nobody hires me. They see the vest and cross the street. Look, I'm not fucking crazy. It's four cells wired to a switch. If I go down, the switch lets go, and whoever is standing on me goes with me. You want a man nobody wants to get close to? Twelve batteries and I walk with you.",
+   "scary": "a threat",
+   "second": "confident",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Hey! We're the {party} delivery to {toward|the next town}. The fucking axle went, and the convoy up the road doesn't stop for anybody. I've got medicine for a whole valley in the back and two guys with bats. Help me push it to the convoy and they'll pay you, I swear on my mother.",
+   "scary": "desperate",
+   "second": "asking",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Shh. Get the fuck down. That's the {party} convoy coming, headed to {toward|wherever}. We hit it at the bend. You want a share? Hold the back, and nobody who matters gets hurt.",
+   "scary": "a threat",
+   "second": "confident",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "You. You're the motherfucker who warned the {party}. Two of my guys are in their pen now because of you. I'm not here to kill you. I'm here for what they cost me, and that's twenty.",
+   "scary": "a threat",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Count the stones, friend. There's one for every car that tried the pass after the dollar went. Fifty-one. The ones that made it don't get a stone. Leave a battery on the pile and you make it down. Everybody who left one made it down. I counted them too.",
+   "scary": "eerie",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "We're going over to Pahrump. My cousin says there's well water there and nobody counts it. I've got thirty-two people on this bus. The brakes are cooked to shit from the grade, and the next part is downhill. You got a man who knows brakes? We'll pay what we have.",
+   "scary": "desperate",
+   "second": "asking",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "The pass is ours. Nobody else clears the rockslides, so everybody pays the rock tax. Five batteries. Or pick up a shovel. We've got a slide right there, and two hours of digging gets you through free.",
+   "scary": "cold",
+   "second": "political",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "The {raider} hit the {raided} town last night. Those bastards took the water, the cells, and my cousin's truck. They're walking home with it right now. You can see their dust. I'm going to my sister's. You got a little food for the road?",
+   "scary": "desperate",
+   "second": "asking",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "The {raider} already took the good shit, and they left the doors open. Everybody's in there taking what's left. There's a pharmacy nobody found yet, man. You want in?",
+   "scary": "cold",
+   "second": "confident",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Listen to this. Somebody tapes cassettes to the fences. It's the same voice every time, reading the price of eggs, and every week the price is higher. This one says a dozen eggs, one hundred ninety dollars. Dollars, bro. Who the hell is still counting in dollars?",
+   "scary": "eerie",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "It comes on every night at the same time and says the buffet is nine ninety-nine. Somebody still pays for the cell. My boy watches it for the food. He thinks if he watches long enough, they'll open.",
+   "scary": "desperate",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Your crew owes. Not you. One of your men signed for a loan with the Mob before he walked with you. It's forty batteries plus interest, and a debt doesn't care who you work for now. Pay half today and we write it closed, or we take him.",
+   "scary": "cold",
+   "second": "confident",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Too many people died during the crash and they did not get to connect with God. Nobody sent them off, so when I can, I burden this duty. Pray with me tonight, hijo, it will only be a minute.",
+   "scary": "eerie",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Lake water! It's from Lake Mead, the deep intake, the third straw, and it's boiled twice. It's three batteries a jug. Out here food and water are the same thing, friend, you know that.",
+   "scary": "desperate",
+   "second": "confident",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Boss. I gotta be honest. My nephew is on an oxygen machine in Henderson. I grabbed extra batteries.",
+   "scary": "desperate",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Six of the cans from the last town are swelling at the ends. My grandmother said a can that swells will kill you, and she lived through the last time the money went bad.",
+   "scary": "desperate",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "I'm going to break {other}'s face unless you solve this shit right now.",
+   "scary": "a threat",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "We pay four batteries a pint, right there on the cot. We test you first. The hospitals on the Strip buy everything we take. {man} there looks healthy. He'll be up and walking again by tomorrow.",
+   "scary": "cold",
+   "second": "confident",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "The bank sold the whole street to a man with a crew, and now the crew collects rent in batteries. Three a week. I paid it for three years. This week I don't have it, so they're taking my fucking door off.",
+   "scary": "desperate",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Every house on this street was foreclosed in the first crash, and nobody ever drained the pools. Now they're the only water for a mile, green and full of mosquitoes. You can have some if you carry it.",
+   "scary": "desperate",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Folks! Ninety minutes of your time and breakfast is on us. Real eggs, from real chickens, out back. Vacation ownership is still the smartest money in Nevada. Ask me about week thirty-two.",
+   "scary": "eerie",
+   "second": "funny",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "The casino pays us in its own chips now. They're good at its buffet and its store and nowhere else, and the buffet doubled its damn prices. So we stopped working. Don't cross the line. If you have food, we're on day nineteen.",
+   "scary": "desperate",
+   "second": "political",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "It still has power, from a battery inside, I think. Every morning I put my card in, and it says my balance is zero. Every morning I believe it a little less. Open it if you want. I just want to see it say something else.",
+   "scary": "eerie",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "{job_from} sent me about your job, the {job}. They need it sooner than you said. If you push, they'll remember it. If you don't, they'll remember that too.",
+   "scary": "cold",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Heard {job_from} gave you their job, the {job}. They gave it to us first, before you came along. Walk away and nobody gets hurt. Or pay us to walk away. Your fucking call.",
+   "scary": "a threat",
+   "second": "confident",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "The job in {deed_town} went bad. It happens to everybody once. There's a smaller one tonight. The pump on the east side needs a crew to sit on it for four hours. Do it, and we'll talk to you again.",
+   "scary": "cold",
+   "second": "leader",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "You did right by {deed_town}. People there won't say it to your face, so I came out to say it. And I brought this, bread from the oven behind the church, and peppers.",
+   "scary": "desperate",
+   "second": "happy",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "So you're the crew. In the pit they say there's {company_men} of you and not one of you motherfuckers could take me one on one. Me and my brother will take on your best, right here. You win, I tell the pit I lost. I win, I tell them louder.",
+   "scary": "a threat",
+   "second": "confident",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Hey! Big crew! Relax! The men on the next bend were waiting for a cart, not for you. Give us a minute and the road is yours. Nobody's fucking dying today, right?",
+   "scary": "desperate",
+   "second": "asking",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Whoa, whoa. There's {company_men} of you, all carrying. Nah. This toll ain't for a crew like yours, boss. We were waiting on somebody smaller. We're gone.",
+   "scary": "desperate",
+   "second": "funny",
+   "by": "WORDS FOUR 12/6, read and kept"
+  },
+  {
+   "line": "Everybody on the 95 talks about your crew. You're {company_men} deep and nobody fucks with you. Take me. I carry water, I dig, I learn the rest. I'm not going back to {town}.",
+   "scary": "desperate",
+   "second": "asking",
+   "by": "WORDS FOUR 12/6, read and kept"
+  }
+ ],
+ "road: the answer after his choice": [
+  {
+   "line": "Thank you, man. I don't forget faces, and neither does my brother.",
+   "scary": "desperate",
+   "second": "happy",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Five? Holy shit. That's a can at the post. Thank you, man.",
+   "scary": "desperate",
+   "second": "happy",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Yeah. Everybody keeps walking.",
+   "scary": "desperate",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "I'm Teo. I carry, I keep watch, and I don't complain. Let's go.",
+   "scary": "desperate",
+   "second": "confident",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Through the culvert. There's a dead man's pack down there with six batteries in it. They're yours.",
+   "scary": "eerie",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Your call, man. Watch that fucking bend.",
+   "scary": "a threat",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "That's it, that's it! I run the Primm road. You'll see me again.",
+   "scary": "desperate",
+   "second": "happy",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Ten. Fine, that's fair. Nobody lifts for free anymore.",
+   "scary": "cold",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Nobody has time. That's why the damn trucks stopped.",
+   "scary": "cold",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "That's six nights of food for your boys. Now we're square. Until next time.",
+   "scary": "cold",
+   "second": "happy",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Twenty-five, and don't you dare tell my husband.",
+   "scary": "cold",
+   "second": "funny",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "(the drone's speaker crackles) Thank you for your delivery. (somewhere, somebody logs your face.)",
+   "scary": "eerie",
+   "second": null,
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Your package is on its way. Your package is...",
+   "scary": "eerie",
+   "second": null,
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Smart. The Network forgets fast when it gets paid.",
+   "scary": "cold",
+   "second": "confident",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Fuck this! Grab what you can and run!",
+   "scary": "desperate",
+   "second": null,
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Twenty. And your name is good on our wire now.",
+   "scary": "cold",
+   "second": "happy",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "News? The Reds move water on the night of the full moon. And here's eight batteries, because I like you.",
+   "scary": "cold",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Thank you, gorgeous. Next time you pass, you pass free.",
+   "scary": "cold",
+   "second": "funny",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "They took the ten anyway, and your hat.",
+   "scary": "cold",
+   "second": "funny",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "The long way is free. It's also long as hell.",
+   "scary": "cold",
+   "second": "funny",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "And here's five back, because I'm in a good mood. Don't get used to it.",
+   "scary": "cold",
+   "second": "happy",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "(an overpass man, shaking) Here's five nights of food for eight batteries. Take it and get the fuck away from us.",
+   "scary": "desperate",
+   "second": null,
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "God bless you. Her name is Lupe. Lupe Ortiz.",
+   "scary": "desperate",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "That stranger was lost before you guys came and saved the day. What do you want, a fucking cookie?",
+   "scary": "cold",
+   "second": "funny",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "I'll tell her some people came by. That's something.",
+   "scary": "desperate",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "It's a knife, in a sheath I stitched from his old belt. Cut good things with it.",
+   "scary": "desperate",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Then I'll tell everybody in town what you did. Maybe that's worth more.",
+   "scary": "desperate",
+   "second": "happy",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "The knife. Tragic. But it matches nothing, so it matches everything.",
+   "scary": "cold",
+   "second": "funny",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Food! Fashion has to eat too, my love. Here's six batteries and my blessing.",
+   "scary": "cold",
+   "second": "funny",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Nobody buys today. Everybody dies ugly.",
+   "scary": "cold",
+   "second": "funny",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Shit, they got into the wagon on the way out.",
+   "scary": "desperate",
+   "second": null,
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Okay. They're still following you, though.",
+   "scary": "eerie",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Five. Bless you. The sisters will say your name tonight.",
+   "scary": "cold",
+   "second": "happy",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "...and on the eighth day the screens went dark, and man looked up. Thank you for listening. Nobody listens anymore.",
+   "scary": "eerie",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "They walk right past. She climbs out and leaves you three jugs. That's three nights of water.",
+   "scary": "desperate",
+   "second": "happy",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "The pump men pay you twelve batteries. She doesn't look at you once.",
+   "scary": "cold",
+   "second": null,
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Four batteries. The report stops on 'the dollar is'. The quiet is worse.",
+   "scary": "eerie",
+   "second": null,
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Eight. She'll talk for two more weeks. Thank you. Go with God.",
+   "scary": "desperate",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "He doesn't follow you. But you hear that fucking report in your head all night.",
+   "scary": "eerie",
+   "second": null,
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "I'm Benny. My brother goes his own way. The Reds will hear about this. They always hear.",
+   "scary": "desperate",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "(a Red sergeant, counting out twenty) Good. These two little shits ran from us a week ago.",
+   "scary": "cold",
+   "second": null,
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Thank you. We were never here.",
+   "scary": "desperate",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "King. The damn king. Take it before I change my mind.",
+   "scary": "cold",
+   "second": "funny",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Seven. It's a bad night for sevens. Thank you very much.",
+   "scary": "cold",
+   "second": "funny",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "The lights were on twenty-four hours a day, and nobody looked up. Now everybody looks up. Go on.",
+   "scary": "eerie",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Ten! Then you eat like family. Take a plate for the road. The whole town will hear about it.",
+   "scary": "desperate",
+   "second": "happy",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Eat, eat! Nobody counts at a wedding. Well, my aunt counts.",
+   "scary": "desperate",
+   "second": "funny",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Next time, then. There's always another wedding. Or a funeral.",
+   "scary": "eerie",
+   "second": "funny",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Thirty batteries. That's my whole savings. Thank you. Thank you.",
+   "scary": "desperate",
+   "second": "happy",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "It's still out there, and now it knows you.",
+   "scary": "eerie",
+   "second": null,
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "It will be. Sooner or later it's everybody's fight.",
+   "scary": "eerie",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Half and half is ten each. The Trades will hear that you work clean.",
+   "scary": "cold",
+   "second": "happy",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "You fucking rats! I know your faces! The whole Trades will know them!",
+   "scary": "a threat",
+   "second": null,
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Fine, that's more for me.",
+   "scary": "cold",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Those bandages are worth eight batteries at any post. That's a fair trade at night.",
+   "scary": "cold",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "(a neighbour, leaning on her fence) That little girl ran home without even saying thanks. What, you want a fucking parade? Relax. The whole town already knows it was you who dug her out.",
+   "scary": "cold",
+   "second": "funny",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "I'm out! Thank you, thank you!",
+   "scary": "desperate",
+   "second": "happy",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "It doesn't give. You dig her out anyway, and it takes forty-five minutes.",
+   "scary": "desperate",
+   "second": null,
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "That's eight batteries and a night of food. Go on through, and have a nice fucking day.",
+   "scary": "a threat",
+   "second": "funny",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "(the boss laughs) You got balls. Go. Nobody pays today.",
+   "scary": "a threat",
+   "second": "funny",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Their cash box has twenty-five in it. The cartel will want it back.",
+   "scary": "a threat",
+   "second": null,
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "They take twenty, and they take their time making a point.",
+   "scary": "a threat",
+   "second": null,
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Long way around. Smart, maybe.",
+   "scary": "cold",
+   "second": null,
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "There's a cistern under a gas station, with four nights of clean water. Chato wants a scratch.",
+   "scary": "desperate",
+   "second": "happy",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "The screen shows static, then a picture of a stash under a billboard. It's real, and there are ten batteries in it.",
+   "scary": "eerie",
+   "second": null,
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Twenty batteries, like I said. The Blues remember who stood with us.",
+   "scary": "cold",
+   "second": "leader",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Shit. The raiders got away. It's not all on you.",
+   "scary": "desperate",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Busy. Everybody's busy until it's their farm burning.",
+   "scary": "cold",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Take care of it. It took my grandfather a whole winter.",
+   "scary": "desperate",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Food. Okay. I can't braid food. It's yours.",
+   "scary": "desperate",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Yeah. Nobody needs a cowboy in a city with no cows.",
+   "scary": "desperate",
+   "second": "funny",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Four for the tape and the blade. Your tape job is ugly as shit, but it holds.",
+   "scary": "cold",
+   "second": "funny",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Good. Walk in front of me, not behind me. Everybody learns that the first day.",
+   "scary": "a threat",
+   "second": "funny",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Home. Yeah. I'll eat first and think about home after.",
+   "scary": "desperate",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Like everybody. It's okay. I'm used to the street.",
+   "scary": "desperate",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "(the convoy boss, counting out eighteen) There. Now get off my fucking convoy.",
+   "scary": "cold",
+   "second": null,
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "You took the antibiotics and a box of crackers. The {party} will hear about this.",
+   "scary": "cold",
+   "second": null,
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Those two guys with bats could fight. You were wrong about them.",
+   "scary": "a threat",
+   "second": "funny",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Yeah. The convoy left us too.",
+   "scary": "desperate",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "(the convoy boss) Twelve for the warning. And that skinny asshole in the bushes saw your face.",
+   "scary": "a threat",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Smart. You never saw me.",
+   "scary": "a threat",
+   "second": "confident",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Twenty. Now we're nothing to each other. That's the best thing I can be.",
+   "scary": "cold",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Ha. With the {party}. Okay, man. You're funny. I'll be around.",
+   "scary": "a threat",
+   "second": "funny",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Good. Keep left at the burned bus. Right goes to the drop.",
+   "scary": "eerie",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Two coyotes, thin as wire, come off the rocks. When it's over, the stone man adds two stones.",
+   "scary": "eerie",
+   "second": null,
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Here's twelve batteries and two bags of tortillas. Thirty-two people are waving at you out the back window.",
+   "scary": "desperate",
+   "second": "happy",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Fourteen. We needed brakes more than food, but okay.",
+   "scary": "desperate",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Okay. We'll go slow. Pray for slow.",
+   "scary": "desperate",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Five. Mutual aid, friend. The rocks don't give a shit who's in charge.",
+   "scary": "cold",
+   "second": "political",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "You dug good. Here's four for the extra rocks. Nobody owns this pass, and everybody works it.",
+   "scary": "cold",
+   "second": "political",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "God bless you. Everybody from the {raided} town remembers the ones who gave.",
+   "scary": "desperate",
+   "second": "happy",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "(Lupe's cousin, out of breath) You got my truck back, and twenty-eight batteries off those bastards? God bless you.",
+   "scary": "desperate",
+   "second": "happy",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Yeah. Everybody's walking today.",
+   "scary": "desperate",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Put it back for who? For the {raider}? They'll be back next week for the fucking TV.",
+   "scary": "cold",
+   "second": "funny",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "After the eggs comes milk. After the milk, ten seconds of a crowd breathing. Then the date, and the date is next week.",
+   "scary": "eerie",
+   "second": null,
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Yeah. Don't listen. That's what I should have done.",
+   "scary": "eerie",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "There were six batteries in the cell. The sign goes dark. The boy doesn't cry. He just keeps looking at it.",
+   "scary": "eerie",
+   "second": null,
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Closed. Clean. I'll write your name in the good column.",
+   "scary": "cold",
+   "second": "confident",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Sensible. He'll work it off. They always do, eventually.",
+   "scary": "cold",
+   "second": "confident",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "We always find you. It's sixty next time. The ledger doesn't sleep.",
+   "scary": "cold",
+   "second": "confident",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Thirty-one doors. He says each number out loud. Nobody opens one.",
+   "scary": "eerie",
+   "second": null,
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "That's one candle for each house, and that's tonight's street. Thank you.",
+   "scary": "eerie",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "It's lower every year. The first straw's been sucking air since 2022, the second since 2027. The third is the last one. After that we drink the river, and the river belongs to Arizona.",
+   "scary": "eerie",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Okay. The sun will sell it to you later, and it charges more.",
+   "scary": "cold",
+   "second": "funny",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Three nights of food go into a ditch. Nobody gets sick.",
+   "scary": "cold",
+   "second": null,
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "{man} is sick all night with cramps, then double vision. {man} will be weak for days.",
+   "scary": "desperate",
+   "second": null,
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "{man} draws the side door, the loading dock, and the bend in the road in the dirt for everybody. {place} is on your map now.",
+   "scary": "cold",
+   "second": null,
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "After an hour on a cot, {man} comes back pale and four batteries heavier, and will be slow for a day.",
+   "scary": "cold",
+   "second": null,
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "(the man in the van shrugs) Suit yourself. There's a line behind you.",
+   "scary": "cold",
+   "second": null,
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "{man} is burning up by night. Maybe it was the mosquitoes, maybe the water.",
+   "scary": "desperate",
+   "second": null,
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Inside are forty thousand in twenties and the machine's own battery, still good. You take the battery. The screen goes dark in the middle of a word.",
+   "scary": "eerie",
+   "second": null,
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Food, not batteries. He eats the first can before he lets go of the cart.",
+   "scary": "desperate",
+   "second": null,
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "He takes six batteries and shakes your hand. He shows you how to bleed the air out of the line before he goes.",
+   "scary": "cold",
+   "second": null,
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "That's three batteries for the library, she says, and she writes your name on the card in pencil. It's due back next year.",
+   "scary": "cold",
+   "second": "funny",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "It's two hours with a drawer under each arm. At {town} she sets the catalogue on a table and opens for business.",
+   "scary": "cold",
+   "second": "happy",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "With a stick he draws the gate, the yard, and the room where {boss} sleeps in the dirt. Then he's gone up the wash.",
+   "scary": "eerie",
+   "second": null,
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "He takes three nights of food up front. He hands you his rifle to hold while he eats, and asks for it back after.",
+   "scary": "cold",
+   "second": null,
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Four batteries go in his saddlebag. The motorbike goes the other way, and so does his crew.",
+   "scary": "cold",
+   "second": null,
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "There are six batteries in the box. The man walks off. In {town} they say you took over where {boss} stopped.",
+   "scary": "cold",
+   "second": null,
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "It takes two hours with a crowbar. The sign goes on the cart to your place, and the squatters stop arguing.",
+   "scary": "cold",
+   "second": null,
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "You sit four quiet hours on the pump. The elder gives you three batteries and a nod. {deed_town} will talk to you again.",
+   "scary": "cold",
+   "second": "happy",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "That's four nights of bread and peppers. She waves the whole way back to {deed_town}.",
+   "scary": "desperate",
+   "second": "happy",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "He takes two nights of food up front and shakes everybody's hand, twice.",
+   "scary": "desperate",
+   "second": "happy",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "It's an hour and a half the long way. From the hill you can see them under the overpass, still waiting.",
+   "scary": "eerie",
+   "second": null,
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "That's five nights of beans and rice off the mule, for three batteries.",
+   "scary": "cold",
+   "second": null,
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "(he gets up spitting blood and laughing) Okay. Okay, motherfucker. I'll tell them.",
+   "scary": "a threat",
+   "second": "funny",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "They roll the drums into the ditch and walk off the road without turning their backs on you.",
+   "scary": "a threat",
+   "second": null,
+   "by": "WORDS FOUR 12/6, read and kept"
+  },
+  {
+   "line": "Closed. Sure. Whatever you say. They go, and by night {town} hears a crew made the toll men walk.",
+   "scary": "cold",
+   "second": "funny",
+   "by": "WORDS FOUR 12/6, read and kept"
+  },
+  {
+   "line": "He eats like he hasn't in a week. Then he picks up the heaviest pack without being asked.",
+   "scary": "desperate",
+   "second": null,
+   "by": "WORDS FOUR 12/6, read and kept"
+  },
+  {
+   "line": "He argues. Then he goes, walking backwards a while, watching your crew.",
+   "scary": "desperate",
+   "second": null,
+   "by": "WORDS FOUR 12/6, read and kept"
+  },
+  {
+   "line": "They walk off with the wrench and a story. The pit will be loud tonight.",
+   "scary": "a threat",
+   "second": null,
+   "by": "WORDS FOUR 12/6, read and kept"
+  },
+  {
+   "line": "Then the pit says you were scared. He walks off swinging the wrench.",
+   "scary": "a threat",
+   "second": null,
+   "by": "WORDS FOUR 12/6, read and kept"
+  },
+  {
+   "line": "Five men come down off the overpass and walk out into the scrub, looking back the whole way.",
+   "scary": "a threat",
+   "second": null,
+   "by": "WORDS FOUR 12/6, read and kept"
+  },
+  {
+   "line": "They were waiting for a cart. They got you.",
+   "scary": "a threat",
+   "second": "funny",
+   "by": "WORDS FOUR 12/6, read and kept"
+  },
+  {
+   "line": "They had the high ground and they used it.",
+   "scary": "a threat",
+   "second": null,
+   "by": "WORDS FOUR 12/6, read and kept"
+  }
  ]
 }

@@ -1,0 +1,243 @@
+{
+ "at": "disk",
+ "mouths": {
+  "road: what the stranger says": {
+   "mine": true,
+   "lines": 85,
+   "fail": 0,
+   "faults": {},
+   "curse": 27,
+   "curse_share": 0.318
+  },
+  "road: the answer after his choice": {
+   "mine": true,
+   "lines": 241,
+   "fail": 0,
+   "faults": {},
+   "curse": 22,
+   "curse_share": 0.091
+  },
+  "road: side quest talk": {
+   "mine": false,
+   "lines": 0,
+   "fail": 0,
+   "faults": {},
+   "curse": 0,
+   "curse_share": 0
+  },
+  "town: job givers at the board": {
+   "mine": true,
+   "lines": 142,
+   "fail": 32,
+   "faults": {
+    "it_pays": 20,
+    "long": 10,
+    "no_verb": 4,
+    "shorthand": 2
+   },
+   "curse": 0,
+   "curse_share": 0.0
+  },
+  "town: keepers, the Elder, the bar": {
+   "mine": false,
+   "lines": 67,
+   "fail": 0,
+   "faults": {},
+   "curse": 12,
+   "curse_share": 0.179
+  },
+  "hires: rare men and the retinue": {
+   "mine": false,
+   "lines": 32,
+   "fail": 3,
+   "faults": {
+    "no_verb": 3
+   },
+   "curse": 0,
+   "curse_share": 0.0
+  },
+  "fight: his men mid-fight": {
+   "mine": true,
+   "lines": 589,
+   "fail": 2,
+   "faults": {
+    "no_verb": 2
+   },
+   "curse": 0,
+   "curse_share": 0.0
+  },
+  "fight: the survivor after": {
+   "mine": true,
+   "lines": 450,
+   "fail": 1,
+   "faults": {
+    "shorthand": 1
+   },
+   "curse": 0,
+   "curse_share": 0.0
+  },
+  "fight: the why line": {
+   "mine": true,
+   "lines": 163,
+   "fail": 0,
+   "faults": {},
+   "curse": 91,
+   "curse_share": 0.558
+  },
+  "bosses: the asker and after": {
+   "mine": false,
+   "lines": 60,
+   "fail": 16,
+   "faults": {
+    "shorthand": 9,
+    "no_verb": 5,
+    "long": 3
+   },
+   "curse": 0,
+   "curse_share": 0.0
+  },
+  "feed: the valley": {
+   "mine": false,
+   "lines": 554,
+   "fail": 151,
+   "faults": {
+    "no_verb": 110,
+    "shorthand": 63,
+    "repeat": 5,
+    "hard": 3,
+    "it_pays": 1
+   },
+   "curse": 0,
+   "curse_share": 0.0
+  },
+  "feed: far away": {
+   "mine": false,
+   "lines": 150,
+   "fail": 44,
+   "faults": {
+    "no_verb": 32,
+    "shorthand": 14,
+    "hard": 1,
+    "repeat": 1
+   },
+   "curse": 0,
+   "curse_share": 0.0
+  },
+  "feed: a town falling": {
+   "mine": false,
+   "lines": 64,
+   "fail": 13,
+   "faults": {
+    "no_verb": 13,
+    "shorthand": 1
+   },
+   "curse": 0,
+   "curse_share": 0.0
+  },
+  "places: who you meet at a real place": {
+   "mine": true,
+   "lines": 74,
+   "fail": 34,
+   "faults": {
+    "no_verb": 24,
+    "long": 14,
+    "shorthand": 11,
+    "hard": 1
+   },
+   "curse": 0,
+   "curse_share": 0.0
+  },
+  "map: your second": {
+   "mine": true,
+   "lines": 12,
+   "fail": 5,
+   "faults": {
+    "no_verb": 3,
+    "shorthand": 2
+   },
+   "curse": 0,
+   "curse_share": 0.0
+  },
+  "road: his own buttons": {
+   "mine": true,
+   "lines": 213,
+   "fail": 0,
+   "faults": {},
+   "curse": 0,
+   "curse_share": 0.0
+  }
+ },
+ "why_by_who": {
+  "them: brigands": {
+   "lines": 5,
+   "curse": 4,
+   "fail": 0,
+   "curse_share": 0.8
+  },
+  "them: watch": {
+   "lines": 6,
+   "curse": 4,
+   "fail": 0,
+   "curse_share": 0.667
+  },
+  "them: house": {
+   "lines": 6,
+   "curse": 2,
+   "fail": 1,
+   "curse_share": 0.333
+  },
+  "them: keepers": {
+   "lines": 6,
+   "curse": 5,
+   "fail": 0,
+   "curse_share": 0.833
+  },
+  "them: water": {
+   "lines": 6,
+   "curse": 3,
+   "fail": 0,
+   "curse_share": 0.5
+  },
+  "them: kids": {
+   "lines": 4,
+   "curse": 3,
+   "fail": 0,
+   "curse_share": 0.75
+  },
+  "them: heavies": {
+   "lines": 4,
+   "curse": 3,
+   "fail": 0,
+   "curse_share": 0.75
+  },
+  "them: machines": {
+   "lines": 4,
+   "curse": 2,
+   "fail": 0,
+   "curse_share": 0.5
+  },
+  "ours: his men": {
+   "lines": 96,
+   "curse": 48,
+   "fail": 0,
+   "curse_share": 0.5
+  },
+  "them: men": {
+   "lines": 24,
+   "curse": 16,
+   "fail": 0,
+   "curse_share": 0.667
+  },
+  "them: brigands|heavies|kids": {
+   "lines": 2,
+   "curse": 1,
+   "fail": 0,
+   "curse_share": 0.5
+  }
+ },
+ "mine": {
+  "lines": 1969,
+  "fail": 74,
+  "curse": 140
+ }
+}
