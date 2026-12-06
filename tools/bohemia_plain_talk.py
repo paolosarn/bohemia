@@ -88,8 +88,15 @@ def sentences(line):
     return [p.strip() for p in parts if p and _words(p)]
 
 
+# words every reader knows that a syllable count calls hard: the game's money, the everybody words, the curses
+_PLAIN_LONG = set('''battery batteries everybody anybody somebody nobody everything anything something motherfucker motherfuckers
+motherfucking whatever whoever however everyone anyone someone'''.split())
+
+
 def _syll(w):
     w = w.lower()
+    if w.strip("'s") in _PLAIN_LONG or w in _PLAIN_LONG:
+        return 2
     v = re.findall(r"[aeiouy]+", w)
     n = len(v)
     if w.endswith('e') and n > 1 and not w.endswith(('le', 'ee')):
@@ -136,7 +143,10 @@ def faults(line, kind='say'):
             out.append('no_verb')
             break
     said = re.sub(r"\([^)]*\)", " ", s)
-    caps = re.search(r"\b[A-Z]{2,}(?:'[A-Z]+)?\s+[A-Z]{2,}(?:'[A-Z]+)?\s+[A-Z]{2,}\b", said) and not (kind == 'bark' and '!' in said)
+    ww = _words(said)
+    cw = [w for w in ww if len(w) >= 2 and w.isupper() and w not in ('OK', 'TV', 'ID', 'SOS')]
+    caps = (re.search(r"\b[A-Z]{2,}(?:'[A-Z]+)?\s+[A-Z]{2,}(?:'[A-Z]+)?\s+[A-Z]{2,}\b", said) or (len(cw) >= 3 and len(cw) * 2 >= len(ww))) \
+        and not (kind == 'bark' and '!' in said)
     glyph = re.search(r"\s[+&/]\s|\b\d+[a-z]{1,2}\b", said) or (kind != 'button' and ':' in said)
     if caps or glyph:
         out.append('shorthand')
@@ -172,9 +182,39 @@ def curses(line):
     s = str(line)
     for m in CURSE.finditer(s):
         w = m.group(0).lower()
-        if w == 'hell' and not re.search(r"\b(the hell|to hell|hell of|hell out|hell no|hell yes|bloody hell|what the hell|like hell)\b", s, re.I):
+        if w == 'hell' and not re.search(r"\b(the hell|to hell|hell of|hell out|hell no|hell yes|bloody hell|what the hell|like hell|as hell)\b", s, re.I):
             continue
         if w.startswith('dick') and re.search(r"\bdickens\b", s, re.I):
             continue
         return True
     return False
+
+
+def letters(x):
+    """a line by its letters only, for matching his words across his voice-to-text slips (an apostrophe, a comma)"""
+    return re.sub(r'\s+', ' ', re.sub(r'[^a-z ]+', '', str(x or '').lower().replace('{boss}', ', boss'))).strip()
+
+
+def his_lines(J):
+    """every line he wrote or said YES to in the VOTE tab's homework (his own line, the game's line, our try, our fix from his note),
+       by letters: his voice by definition, so the check never refuses it. J reads a JSON file by its repo path."""
+    reg = J('records/target/BOHEMIA_VOTE_REGISTRY.json')
+    up = {}
+    for v in reg.get('verdicts') or []:
+        if v.get('vote') == 'up':
+            up.setdefault(v.get('id'), []).append(v.get('said') or '')
+    out = set()
+    for it in reg.get('items') or []:
+        hw = it.get('homework')
+        if not hw or it.get('id') not in up:
+            continue
+        fixed = None
+        try:
+            f = J('records/target/words_two/homework_%02d.json' % int(hw.get('sheet')))
+            fixed = next((c.get('fixed') for c in (f.get('cards') or f) if c.get('id') == it['id']), None)
+        except (OSError, ValueError, TypeError, KeyError):
+            pass
+        for w in [hw.get('line'), hw.get('try'), fixed] + up[it['id']]:
+            if w:
+                out.add(letters(w))
+    return out

@@ -134,11 +134,25 @@ function everyFight(T) {
   check(PE.miss.length > 0 && PE.miss.every(m => /^raid /.test(m)), 'W4 planted', 'the raid\'s rules taken out: ' + PE.miss.length + ' fights start with no reason, every one a raid'); }
 
 /* ---- W5 ---- */
+const REGW = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'records/target/BOHEMIA_VOTE_REGISTRY.json'), 'utf8')); } catch (e) { return {}; } })();
 function words(T) {
   const bad = [], MAX = T.words_max || 16, SPAN = /\b(compa|g[uü]ey|mijo|mija|carnal|vecino|flaco|oye|mira|[aá]ndale|cuidado|ay|amigo|pero|nadie|agua|nuestra|vete|ese|vato|jefe|se[nñ]or|gringo|hombre|pinche|cabr[oó]n|chingad\w*|para|esta|los|las|que|por|con|muy|bueno|gracias)\b/i;
-  WHY.lines(T).forEach(l => { const said = WHY.say(l.text, false), alone = WHY.say(l.text, true), tag = l.rule + '/' + l.side + '[' + l.i + ']';
+  /* WORDS FOUR 12/6: a sentence that is HIS (T.his: his own line, his YES on the line or on our try, in the VOTE tab) may run past
+     one sentence and words_max (449(a) is 11/14, his answers came after, newest wins), but only while it is his: the card is
+     answered YES in the registry and the line is his words or the try he said yes to, letter for letter (his voice-to-text slips,
+     an apostrophe or a comma, aside) */
+  const letters = x => String(x || '').toLowerCase().replace(/\{boss\}/g, ', boss').replace(/[^a-z ]+/g, '').replace(/\s+/g, ' ').trim();
+  const HISL = {}; (T.his || []).forEach(h => { HISL[h.rule + '/' + h.side + '[' + h.i + ']'] = h; });
+  WHY.lines(T).forEach(l => { const said = WHY.say(l.text, false), alone = WHY.say(l.text, true), tag = l.rule + '/' + l.side + '[' + l.i + ']', h = HISL[tag];
+    if (h) { const v = (REGW.verdicts || []).filter(x => x.id === h.card), it = (REGW.items || []).find(x => x.id === h.card) || {}, hw = it.homework || {};
+      const sheet = (() => { try { const f = J('records/target/words_two/homework_' + String(hw.sheet).padStart(2, '0') + '.json'); return ((f.cards || f).find(c => c.id === h.card) || {}); } catch (e) { return {}; } })();   /* our fix from his note lives on his sheet ('fixed') */
+      const his = v.some(x => x.vote === 'up') && [hw.line, hw.try, sheet.fixed].concat(v.map(x => x.said)).some(w => w && letters(w) === letters(said));
+      if (!his) bad.push(tag + ': marked his (' + h.card + ') but it is not his answer, letter for letter');
+      if (!/^[^]+[.!?]$/.test(said)) bad.push(tag + ': his line does not end like a sentence');
+      if (said.split(/\s+/).length > (T.words_max_his || 40)) bad.push(tag + ': ' + said.split(/\s+/).length + ' words, past his own');
+    } else {
     if (!/^[^.!?]+\.$/.test(said)) bad.push(tag + ': not one sentence');
-    if (said.split(/\s+/).length > MAX) bad.push(tag + ': ' + said.split(/\s+/).length + ' words');
+    if (said.split(/\s+/).length > MAX) bad.push(tag + ': ' + said.split(/\s+/).length + ' words'); }
     if (/[^\x20-\x7E]/.test(said) || /--/.test(said)) bad.push(tag + ': a dash or a letter that is not plain');
     if (SPAN.test(said)) bad.push(tag + ': a Spanish word (' + SPAN.exec(said)[0] + ')');
     const slots = (l.text.match(/\{boss\}/g) || []).length;
@@ -151,7 +165,9 @@ function words(T) {
 { const bad = words(D), n = WHY.lines(D).length;
   check(!bad.length, 'W5', 'THE WORDS: ' + n + ' sentences, each one sentence of ' + (D.words_max || 16) + ' words at most in plain English' + (bad.length ? '; BAD: ' + bad.slice(0, 6).join(' | ') : ''));
   const P = JSON.parse(JSON.stringify(D)); P.rules[0].them[0] = 'This road is ours. Your cart is the toll.';
-  check(words(P).some(b => /not one sentence/.test(b)), 'W5 planted', 'a line of two sentences is caught'); }
+  check(words(P).some(b => /not one sentence/.test(b)), 'W5 planted', 'a line of two sentences is caught');
+  const P2 = JSON.parse(JSON.stringify(D)); if ((P2.his || []).length) { const h = P2.his[0], r = P2.rules.find(x => x.id === h.rule); r[h.side][h.i] = r[h.side][h.i].replace(/\.$/, ', and I mean it.'); }
+  check(!(D.his || []).length || words(P2).some(b => /not his answer/.test(b)), 'W5 planted his', 'a line of his with words added is caught (' + (D.his || []).length + ' lines of his in the table)'); }
 
 /* ---- W6, W10, W11 (FIGHT SCREEN TWO 11/17, ask row 631: ONLY A TRUE SENTENCE IS SAID) ---- */
 /* what can be so of a fight: under the sky or not, and which job (one that clears them, one that hunts them, another kind, one nobody can name) */
@@ -174,11 +190,11 @@ const needsOf = (p) => { const rule = D.rules.filter(r => r.id === p.rule)[0]; r
     const last2 = {}, f2 = truthOf(false, undefined, false);
     for (let i = 0; i < 60; i++) { const p = WHY.pick({ why: 'road:7', opts: {}, them: [unit('brigand_thug', 'men')], facts: f2, last: last2, rnd: r }, D); if (p) { ceiling.push(p.line); last2[p.key] = p.i; last2[p.said] = p.saidAs; } } }
   const U = a => [...new Set(a)];
-  check(coldbox.length === 60 && !coldbox.some(l => /clear this road|move us/i.test(l)) && U(coldbox).length >= 2 && ceiling.length === 60 && !ceiling.some(l => /\broad\b|street|block/i.test(l)) && U(ceiling).length >= 2, 'W10 the two EYES heard',
+  check(coldbox.length === 60 && !coldbox.some(l => /clear (?:us off )?this road|move us/i.test(l)) && U(coldbox).length >= 2 && ceiling.length === 60 && !ceiling.some(l => /\broad\b|street|block/i.test(l)) && U(ceiling).length >= 2, 'W10 the two EYES heard',
     'the man holding the cold box (a job to get a thing back) says ' + U(coldbox).map(l => '"' + l + '"').join(' / ') + ', never the road he was not paid to clear; a road crew under a ceiling says ' + U(ceiling).map(l => '"' + l + '"').join(' / ') + ', never a road');
   /* planted: the table with its conditions taken out is the table EYES walked */
   const BARE = JSON.parse(JSON.stringify(D)); BARE.rules.forEach(r => { delete r['if']; }); let old = 0; { const last = {}, r = die(77), f = truthOf(true, 'recover-return', true);
-    for (let i = 0; i < 60; i++) { const p = WHY.pick({ why: 'contract:J9:holders', opts: {}, them: [unit('brigand_thug', 'men')], facts: f, last, rnd: r }, BARE); if (p) { if (/clear this road/.test(p.line)) old++; last[p.key] = p.i; last[p.said] = p.saidAs; } } }
+    for (let i = 0; i < 60; i++) { const p = WHY.pick({ why: 'contract:J9:holders', opts: {}, them: [unit('brigand_thug', 'men')], facts: f, last, rnd: r }, BARE); if (p) { if (/clear (?:us off )?this road/.test(p.line)) old++;   /* WORDS FOUR 12/6: the sentence now says it plainly, 'clear us off this road' */ last[p.key] = p.i; last[p.said] = p.saidAs; } } }
   check(old > 0, 'W10 planted', 'the conditions taken out of the table: the man holding the cold box says the road again (' + old + ' of 60)');
   const S1 = Object.keys(silent), A1 = Object.keys(alone);
   check(S1.length === 0, 'W11', 'NO START IS LEFT WITH NOTHING TRUE TO SAY: ' + S1.length + ' silent' + (S1.length ? ' (' + S1.slice(0, 6).join('; ') + ')' : '') + '. FOR WORDS: ' + A1.length + ' starts have ONE true sentence and say it every time (' + A1.slice(0, process.env.ALL ? 999 : 40).join('; ') + (A1.length > 40 ? '; ...' : '') + ')'); }
@@ -268,7 +284,7 @@ const needsOf = (p) => { const rule = D.rules.filter(r => r.id === p.rule)[0]; r
     const cb = await run({ why: { why: 'contract:J9:holders', plays: 'recover-return' }, party: { count: 3, days: 1, difficulty: 1, band: ['brigand_thug', 'brigand_thug', 'brigand_thug'], rolled: true, faction: 'brigands' } });
     const cl = await run({ why: 'road:toll_crew', inside: 'garage', district: 'downtown', party: { count: 3, days: 1, difficulty: 1, band: ['brigand_thug', 'brigand_thug', 'brigand_thug'], rolled: true, faction: 'brigands' } });
     const cs = cb.said || {}, ls = cl.said || {};
-    check(!!cs.line && cs.how === 'job' && cs.truth && cs.truth.plays === 'recover-return' && !cs.truth.job_clears && !/clear this road|move us/i.test(cs.line) && !arr(cs.needs).length
+    check(!!cs.line && cs.how === 'job' && cs.truth && cs.truth.plays === 'recover-return' && !cs.truth.job_clears && !/clear (?:us off )?this road|move us/i.test(cs.line) && !arr(cs.needs).length
       && !!ls.line && ls.truth && ls.truth.outside === false && !/\broad\b|street|block/i.test(ls.line) && arr(ls.needs).indexOf('outside') < 0, 'W12',
       'ON THE PAGE: the job to get a thing back: ' + (cs.by || '?') + ' "' + (cs.line || JSON.stringify(cs)) + '" (the job read as ' + (cs.truth && cs.truth.plays) + '); a road crew on a garage deck: ' + (ls.by || '?') + ' "' + (ls.line || JSON.stringify(ls)) + '" (under the sky: ' + (ls.truth && ls.truth.outside) + ')');
     planted = true; const PR = await run(cases[0].opts);

@@ -217,7 +217,9 @@ def main():
         return copy.deepcopy(game), copy.deepcopy(freeze), copy.deepcopy(switch), copy.deepcopy(marks), copy.deepcopy(reg)
     def opened(sw, rg):   # a mouth opened on HIS word: a go planted in a copy of the registry as his verdict, and cited
         rg['verdicts'].append({'id': 'plant-his-go', 'said': 'go, rewrite the job board'})
-        sw['open'] = [{'mouth': M, 'said': 'go, rewrite the job board', 'from': 'plant-his-go', 'date': '11/20'}]
+        # WORDS FOUR 12/6: the plant ADDS its go beside the mouths he really opened (rule 553(b)); replacing them left their marks
+        # looking like marks for a closed mouth, so the good rewrite read red for a reason that was the plant's own
+        sw['open'] = [x for x in (sw.get('open') or []) if x.get('mouth') != M] + [{'mouth': M, 'said': 'go, rewrite the job board', 'from': 'plant-his-go', 'date': '11/20'}]
         # JOBS 5 12/4: an opened mouth is rewritten whole, so the lines it let go (a count made a {N}, ask row 865) are a rewrite's
         # now; the switch keeps none for it (H1: a rewrite needs no let_go). The plant opens it the way a real go would.
         sw['let_go'] = [x for x in (sw.get('let_go') or []) if x.get('mouth') != M]

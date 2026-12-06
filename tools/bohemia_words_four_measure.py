@@ -45,13 +45,17 @@ def kind_of(m):
 
 def measure(J):
     P = pools(J, buttons=True, small=True)
+    try:
+        HIS = PT.his_lines(J)
+    except Exception:   # an old commit may not have the homework yet
+        HIS = set()
     out = collections.OrderedDict()
     for m, L in P.items():
         k = kind_of(m)
         F = collections.Counter()
         bad = 0
         for l in L:
-            f = PT.faults(l, k)
+            f = [] if PT.letters(l) in HIS else PT.faults(l, k)   # his own words pass (the VOTE tab's homework)
             bad += 1 if f else 0
             F.update(f)
         c = sum(1 for l in L if PT.curses(l))

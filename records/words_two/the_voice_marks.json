@@ -1,3 +1,983 @@
 {
- "_about": "THE MARKS (WORDS THREE 11/20; rule 455). For an OPEN mouth only (records/words_two/the_voice_switch.json): every new or rewritten line's reading, {\"line\": the line exactly as the game holds it, \"scary\": \"desperate\" | \"a threat\" | \"eerie\" | \"cold\", \"second\": his second word or null, \"his\": a VOTE card id when the line is one of his own, \"by\": who marked it}, under the mouth's name. A machine cannot hear scary, so a person marks it and gates/the_voice_holds_gate.py holds the mark to the line. Empty: no mouth is open."
+ "_about": "THE MARKS (WORDS THREE 11/20; rule 455). For an OPEN mouth only (records/words_two/the_voice_switch.json): every new or rewritten line's reading, {\"line\": the line exactly as the game holds it, \"scary\": \"desperate\" | \"a threat\" | \"eerie\" | \"cold\", \"second\": his second word or null, \"his\": a VOTE card id when the line is one of his own, \"by\": who marked it}, under the mouth's name. A machine cannot hear scary, so a person marks it and gates/the_voice_holds_gate.py holds the mark to the line. Empty: no mouth is open.",
+ "fight: the why line": [
+  {
+   "line": "Somebody paid you to clear us off this road, so come do it, motherfucker.",
+   "scary": "a threat",
+   "second": "confident",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "You took a job on us, so come and earn your pay.",
+   "scary": "a threat",
+   "second": "confident",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Somebody paid you to come down our street, and we live here, asshole.",
+   "scary": "a threat",
+   "second": "confident",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "You took batteries to push us out of our own damn houses.",
+   "scary": "a threat",
+   "second": "confident",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "You took a contract on our family, and we don't forget a fucking thing.",
+   "scary": "a threat",
+   "second": "confident",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Whoever hired you to hit us can't protect you now.",
+   "scary": "a threat",
+   "second": "confident",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "You came to kill our animals for some batteries, you son of a bitch.",
+   "scary": "a threat",
+   "second": "confident",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Somebody paid you to run us off, and our animals are fucking hungry.",
+   "scary": "a threat",
+   "second": "confident",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "They hired you to take our pump, and nobody takes our fucking water.",
+   "scary": "a threat",
+   "second": "confident",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Somebody paid you for our water, and you're not walking out with a drop.",
+   "scary": "a threat",
+   "second": "confident",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Some asshole paid you to run us off, so come catch us, old man.",
+   "scary": "a threat",
+   "second": "confident",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "You took batteries to come after a bunch of kids, you sick fuck.",
+   "scary": "a threat",
+   "second": "confident",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "You got paid to move us, and nobody moves us, motherfucker.",
+   "scary": "a threat",
+   "second": "confident",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "You took a job against us, and whoever paid you just got you fucking killed.",
+   "scary": "a threat",
+   "second": "confident",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "They paid you to break my machines, and I only just fixed the damn things.",
+   "scary": "a threat",
+   "second": "confident",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Somebody paid you to scrap my machines, so my machines will tear you apart.",
+   "scary": "a threat",
+   "second": "confident",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Somebody paid us to scrap these machines{boss}, and they're built to fight back.",
+   "scary": "cold",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "These fucking machines are the job{boss}, and they don't quit.",
+   "scary": "cold",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "We got paid to put the dead back in the ground{boss}, and they're fighting it.",
+   "scary": "eerie",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Somebody paid us to clear out these dead{boss}, so here they fucking come.",
+   "scary": "eerie",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "We got paid to hunt these animals{boss}, and they're fighting for their lives.",
+   "scary": "desperate",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "This is the hunt somebody paid us for{boss}, so let's kill these fuckers.",
+   "scary": "desperate",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Somebody paid you to come for us, so come earn it, motherfucker.",
+   "scary": "a threat",
+   "second": "confident",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "You took batteries to move us out, and we're not fucking moving.",
+   "scary": "a threat",
+   "second": "confident",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "These are the assholes we got paid to clear out{boss}.",
+   "scary": "cold",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "We took the batteries for this job{boss}, so here they come.",
+   "scary": "cold",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "There's a price on your name, and we came to fucking collect.",
+   "scary": "a threat",
+   "second": "confident",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Your name's worth a lot of batteries now, so we came for your head.",
+   "scary": "a threat",
+   "second": "confident",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Somebody put a price on us{boss}, and these assholes came to collect it.",
+   "scary": "cold",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "They came for the bounty on our name{boss}, not the cart.",
+   "scary": "cold",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "We've followed your fucking cart all day, and this is where it stops.",
+   "scary": "a threat",
+   "second": "confident",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "We tracked you for miles for that cart, so hand it over.",
+   "scary": "a threat",
+   "second": "confident",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "These fuckers followed the cart all day{boss}, and now they want it.",
+   "scary": "cold",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "They tracked us here for what's in the cart{boss}.",
+   "scary": "cold",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "They've tracked us all day{boss}, and now they're hungry enough to come in.",
+   "scary": "desperate",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Shit, these animals followed us for miles{boss}, and they're starving.",
+   "scary": "desperate",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Fuck, the dead have followed us since dark{boss}, and now they've caught up.",
+   "scary": "eerie",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "The dead followed us here{boss}, and nobody knows what the hell they want.",
+   "scary": "eerie",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Everybody's heard of your crew, so whoever kills you gets famous, motherfucker.",
+   "scary": "a threat",
+   "second": "confident",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "If we kill the crew everybody talks about, they'll talk about us instead.",
+   "scary": "a threat",
+   "second": "confident",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "This is our block, and strangers with guns don't walk through it, asshole.",
+   "scary": "a threat",
+   "second": "confident",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Nobody walks guns down our street, so you picked the wrong fucking block.",
+   "scary": "a threat",
+   "second": "confident",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "We were told to be on the lookout for a rag tag bunch of fuck faces who didn't want to pay their battery tax. After we clean your body, we'll turn you to mystery meat.",
+   "scary": "a threat",
+   "second": "confident",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Only our carts use this road, and yours isn't one of ours.",
+   "scary": "a threat",
+   "second": "confident",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "This is where our herd eats, and you walked right onto it, dumbass.",
+   "scary": "a threat",
+   "second": "confident",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "You're standing where our animals eat, so now they'll eat you.",
+   "scary": "a threat",
+   "second": "confident",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "All the water out here is ours, and you didn't fucking ask.",
+   "scary": "a threat",
+   "second": "confident",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "You're on our water line without paying, and out here that gets you killed.",
+   "scary": "a threat",
+   "second": "confident",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "This is our fucking road, and the toll is your whole cart.",
+   "scary": "a threat",
+   "second": "confident",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "We want your batteries and your guns, so we'll take them off your fucking bodies.",
+   "scary": "a threat",
+   "second": "confident",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "A cart that full doesn't get past us, motherfucker.",
+   "scary": "a threat",
+   "second": "confident",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Armed crews burned our street once, so now we stop every one of you out here.",
+   "scary": "a threat",
+   "second": "confident",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "We don't know you, and strangers with guns are always bad news.",
+   "scary": "a threat",
+   "second": "confident",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Our family wants what's in that cart, and we always get what we want.",
+   "scary": "a threat",
+   "second": "confident",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Your cart is on our road, so we take our cut, and the cut is everything.",
+   "scary": "a threat",
+   "second": "confident",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Our herd is fucking starving, and you're the only meat on this road.",
+   "scary": "a threat",
+   "second": "confident",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "The herd's starving, and you dumb fucks are dinner.",
+   "scary": "a threat",
+   "second": "confident",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "You're carrying water you didn't buy from us, so we're taking it back.",
+   "scary": "a threat",
+   "second": "confident",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Out here all the water is ours, and now your cart is too, asshole.",
+   "scary": "a threat",
+   "second": "confident",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "That's a nice cart, old man, and it's ours now.",
+   "scary": "a threat",
+   "second": "confident",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "You've got batteries and we've got shit, so we're taking yours.",
+   "scary": "a threat",
+   "second": "confident",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "We came for your batteries, and we'll break every bone you've got to get them.",
+   "scary": "a threat",
+   "second": "confident",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "We're bigger than you, so that fucking cart is ours now.",
+   "scary": "a threat",
+   "second": "confident",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "My machines run on batteries, and you're carrying a whole damn cart of them.",
+   "scary": "a threat",
+   "second": "confident",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "My machines need your batteries more than you do, so they're taking them.",
+   "scary": "a threat",
+   "second": "confident",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Somebody sent those fucking machines for our batteries{boss}, and they don't stop.",
+   "scary": "cold",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Somebody built these things to strip carts{boss}, and ours is next.",
+   "scary": "cold",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Nobody knows why the dead get up{boss}, but they always come for the living.",
+   "scary": "eerie",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Shit, we walked over where they're buried{boss}, and they want us gone.",
+   "scary": "eerie",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "They smell the food in our cart{boss}, and they're fucking starving.",
+   "scary": "desperate",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "They want the food in the cart{boss}, not us, but they'll go through us.",
+   "scary": "desperate",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "They're starving{boss}, and we are the only meat on this road.",
+   "scary": "desperate",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "There's not a damn thing left out here to eat{boss}, so they're coming for us.",
+   "scary": "desperate",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "This pack is hungry enough to hunt people{boss}, and it fucking picked us.",
+   "scary": "desperate",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "They've been circling us for a while{boss}, and now they're hungry enough to come in.",
+   "scary": "desperate",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Shit, this is its hunting ground{boss}, and we walked right into it.",
+   "scary": "desperate",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "It lives here{boss}, and we got way too close to its den.",
+   "scary": "desperate",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "That fucking thing has been watching us for miles{boss}, and now it's hungry.",
+   "scary": "desperate",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "It was waiting for something to eat{boss}, and we walked right up to it.",
+   "scary": "desperate",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Shit, we walked right into the herd{boss}, and now they won't let us out.",
+   "scary": "desperate",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "We got too close to their young{boss}, so they're coming at us.",
+   "scary": "desperate",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "This is its ground{boss}, and that big fucker charges anything that stands on it.",
+   "scary": "desperate",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "We got too close{boss}, and that animal doesn't know how to back down.",
+   "scary": "desperate",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "We got between these fucking hogs and their water{boss}, so they're coming through us.",
+   "scary": "desperate",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "This mud hole is theirs{boss}, and we are standing in it.",
+   "scary": "desperate",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Hogs don't go around anything{boss}, and we are right in their way.",
+   "scary": "desperate",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "They'll eat any damn thing that smells like food{boss}, and our cart reeks of it.",
+   "scary": "desperate",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "We are standing on its den{boss}, and it woke up hungry as hell.",
+   "scary": "desperate",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "We walked right into where it sleeps{boss}, and now it's awake.",
+   "scary": "desperate",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "That fucking thing needs a ton of meat{boss}, and we are walking meat.",
+   "scary": "desperate",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "It came out of a lab and never learned to fear people{boss}, and it's hungry.",
+   "scary": "desperate",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "They smell the food in our cart{boss}, and those hungry fuckers want it.",
+   "scary": "desperate",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "The food in the cart brought these fuckers in{boss}, and now they've seen us.",
+   "scary": "desperate",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "They're hungry{boss}, and we are the only thing on this road worth eating.",
+   "scary": "desperate",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Lab animals never learned to fear people{boss}, so they just come.",
+   "scary": "desperate",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "We want that cart and every battery on it, motherfucker.",
+   "scary": "a threat",
+   "second": "confident",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "That cart's worth more than all of you put together, so we're taking it.",
+   "scary": "a threat",
+   "second": "confident",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "These assholes want the cart{boss}, and they won't ask twice.",
+   "scary": "cold",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "They're after our batteries{boss}, same as everybody else.",
+   "scary": "cold",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "You chased us down, so don't fucking ask why we fight.",
+   "scary": "a threat",
+   "second": "confident",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "You hunted us down, so now we have nothing left to lose.",
+   "scary": "a threat",
+   "second": "confident",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "We ran them down{boss}, so they've got no choice but to fight.",
+   "scary": "cold",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "We came for these assholes{boss}, and they know it.",
+   "scary": "cold",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "We ran them down{boss}, and a cornered animal fights like hell.",
+   "scary": "desperate",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "We came after them{boss}, so the only way out is through us.",
+   "scary": "desperate",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Shit, we walked right up on the dead{boss}, and now they've seen us.",
+   "scary": "eerie",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "We came looking for the dead{boss}, and they were already waiting for us.",
+   "scary": "eerie",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Open the fucking gate. We want your water and your food, and we're taking it either way. How many of yours bleed for it is up to you.",
+   "scary": "a threat",
+   "second": "confident",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "You built yourself a nice place, so we came to take it, asshole.",
+   "scary": "a threat",
+   "second": "confident",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "These fuckers came for what we keep here{boss}, the batteries and the food.",
+   "scary": "cold",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "They want our place{boss}, and everything in it.",
+   "scary": "cold",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "They smell the food we keep here{boss}, and they came in after it.",
+   "scary": "desperate",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Our whole place smells like food{boss}, and these things are fucking starving.",
+   "scary": "desperate",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "The dead walked right into our place{boss}, and nobody knows what the hell they want.",
+   "scary": "eerie",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "They came to our gate in the dark{boss}, and they won't turn back.",
+   "scary": "eerie",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "This is our home, and you came to take it, you son of a bitch.",
+   "scary": "a threat",
+   "second": "confident",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "You walked up to our gate with guns, so we'll fight you for every inch.",
+   "scary": "a threat",
+   "second": "confident",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "We came to take their place{boss}, so they are fighting for their home.",
+   "scary": "cold",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "This is their home{boss}, so they're going to fight like hell for it.",
+   "scary": "cold",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "This is their den{boss}, and we walked right into it.",
+   "scary": "desperate",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "We came right into where they sleep{boss}, so they're fighting like hell.",
+   "scary": "desperate",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "This place belongs to the dead{boss}, and we came to take it.",
+   "scary": "eerie",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "The dead were here first{boss}, and they're not fucking leaving.",
+   "scary": "eerie",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Nothing personal, but the Mob only pays whoever is still standing.",
+   "scary": "a threat",
+   "second": "confident",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "The crowd paid to watch somebody die, and it sure as shit won't be me.",
+   "scary": "a threat",
+   "second": "confident",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "They want the same purse we do{boss}, and only one side gets paid.",
+   "scary": "cold",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "The Mob put these assholes in here to beat us{boss}, and the crowd's watching.",
+   "scary": "cold",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "The Mob starved these animals for the show{boss}, so they'll come straight at us.",
+   "scary": "desperate",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "They starved them for the crowd{boss}, and we are the fucking meal.",
+   "scary": "desperate",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "The Mob put the dead in the pit{boss}, and the crowd paid to see it.",
+   "scary": "eerie",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "The Mob threw a dead man in here for the crowd{boss}, and it wants us.",
+   "scary": "eerie",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "You came into my place to kill me, so let's see you fucking try.",
+   "scary": "a threat",
+   "second": "confident",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "You got some beef? You better fucking shoot me before I stuff your fucking face in.",
+   "scary": "a threat",
+   "second": "confident",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "We came here to kill him{boss}, and he knows it.",
+   "scary": "cold",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "This is his place{boss}, and the son of a bitch has been waiting for us.",
+   "scary": "cold",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "This is the animal we came to kill{boss}, and it's killed better crews than us.",
+   "scary": "desperate",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "We tracked it to its own ground{boss}, so now the fucker has to fight.",
+   "scary": "desperate",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "This is the dead thing we came here to destroy{boss}, and it knows it.",
+   "scary": "eerie",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "We came looking for it{boss}, and the damn thing was waiting for us.",
+   "scary": "eerie",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "The boss said nobody gets past here, and that means you, motherfucker.",
+   "scary": "a threat",
+   "second": "confident",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "We don't know you, but the boss said to stop anybody who walks in.",
+   "scary": "a threat",
+   "second": "confident",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Somebody set these guards on his street{boss}, and we walked right into them.",
+   "scary": "cold",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "They've got one fucking order{boss}, and it's to stop anybody who walks in.",
+   "scary": "cold",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "He keeps these animals to guard his place{boss}, and somebody let them loose.",
+   "scary": "desperate",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "These are his guard animals{boss}, and we are standing on his fucking ground.",
+   "scary": "desperate",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Somebody left the fucking dead to guard this place{boss}, and we walked in.",
+   "scary": "eerie",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "The dead guard this street for him{boss}, and we are standing on it.",
+   "scary": "eerie",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "You walked into our place looking for trouble, and you found it, asshole.",
+   "scary": "a threat",
+   "second": "confident",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Whatever you came in here for, you're not walking out with it.",
+   "scary": "a threat",
+   "second": "confident",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "We walked into their place{boss}, so they're throwing us out.",
+   "scary": "cold",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "We came in here on business{boss}, and they don't like our fucking business.",
+   "scary": "cold",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "They live in here{boss}, and we just walked into their home.",
+   "scary": "desperate",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "This is where they nest{boss}, and we just woke the fuckers up.",
+   "scary": "desperate",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "This place was theirs when they were alive{boss}, and they never left.",
+   "scary": "eerie",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Shit, the dead still live in here{boss}, and we walked right in on them.",
+   "scary": "eerie",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "We saw your fucking fire a mile off, and a fire that big means batteries.",
+   "scary": "a threat",
+   "second": "confident",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "You camped where anybody could see you, dumbass, so we came for your shit.",
+   "scary": "a threat",
+   "second": "confident",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "These assholes saw our fire{boss}, and they came for the cart.",
+   "scary": "cold",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Our fire showed them where we camped{boss}, and they want our batteries.",
+   "scary": "cold",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "They smelled the food on our fire{boss}, and they came in out of the dark.",
+   "scary": "desperate",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "The smell of our cooking brought these fuckers in{boss}.",
+   "scary": "desperate",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "The dead walk at night{boss}, and our fire showed them where we are.",
+   "scary": "eerie",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "The dead came straight to our fire{boss}, and nobody knows what the hell they want.",
+   "scary": "eerie",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  }
+ ]
 }

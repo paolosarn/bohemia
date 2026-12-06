@@ -1,0 +1,248 @@
+== words-two-hw01-01-a-kid-begs-on-the-road-11-17 | records/target/BOHEMIA_ROAD_EVENTS.json ["events", {"find": {"id": "ev_the_hungry_kid"}}, "says"]
+   LINE: Oye, jefe. Two days no food. I don't want batteries, just something to eat. My brother says ask the ones with guns, they got food.
+   VOTE: up | Hey bro, I haven't eaten in two fucking days. My brother hasn't eaten in three fucking days, man. Can you guys please help me and my brother out? I know how to shine and clean some of your equipment I see.
+== words-two-hw01-02-the-enemy-says-why-11-17 | records/target/bb/fight_reasons.json ["rules", {"find": {"id": "road.house.ground"}}, "them", 0]
+   LINE: The House holds this road, and you did not pay to use it.
+   VOTE: up | We were told to be on the lookout for a rag tag bunch of fuck faces who didn't want to pay their battery tax. After we clean your body well turn you to mystery meat.
+== words-two-hw01-04-an-old-woman-offers-a-job-11-17 | records/target/BOHEMIA_BOARD_SHELF.json ["offers", {"find": {"id": "qd-ae10"}}, "says"]
+   LINE: Seven of them, big as ponies, and they come when the water comes. We cannot pay what you are worth, only 199 batteries, and if you say no it is fine, everybody says no.
+   VOTE: up | My Dear, dark shadows keep stealing our water. Theyre going to kill us next. Please help us before they come back. You'll kill them for some batteries?
+== words-two-hw01-05-your-man-lands-a-shot-11-17 | records/target/bb/crew_voices.json ["types", "hustler", "lines", "hit", "en", 2]
+   LINE: Ka-ching.
+   VOTE: up | Ka ching you piece of shit
+== words-two-hw01-06-a-cartel-checkpoint-shakes-you-down-11-17 | records/target/BOHEMIA_ROAD_EVENTS.json ["events", {"find": {"id": "ev_the_cartel_checkpoint"}}, "says"]
+   LINE: Inspección. What's in the wagon, jefe? We take a tenth of everything, it's the law now. Our law. Or you can try to argue.
+   VOTE: up | Aye tough guy. Lets see everything right now or we cut your fucking head off. Or you can pay the  tax and get the fuck out my face.
+== words-two-hw01-08-your-man-after-you-win-11-17 | records/target/bb/crew_voices.json ["types", "deadpan", "lines", "win", "en", 5]
+   LINE: His boots are my size. He won't mind.
+   VOTE: up | These nice boots my size. I'm surprised this retard survived this long without a bounty on his toes.
+== words-two-hw01-11-your-own-man-confesses-11-17 | records/target/BOHEMIA_ROAD_EVENTS.json ["events", {"find": {"id": "ev_the_short_box"}}, "says"]
+   LINE: Boss, the battery box is light. Six short. I counted twice. It was me. My sister in Henderson has a boy on an oxygen machine, and the machine eats batteries. I was going to tell you.
+   VOTE: up | Boss. I gotta be honest. My nephew is on an oxygen machine in henderson. I grabbed extra batteries.
+== words-two-hw01-12-a-boss-meets-you-11-17 | records/target/bb/fight_reasons.json ["rules", {"find": {"id": "boss.men"}}, "them", 1]
+   LINE: You have been asking about me all over the valley, and here I am.
+   VOTE: up | You got some beef? You better fucking shoot me before I stuff your fucking face in.
+== words-two-hw01-13-a-timeshare-man-pitches-you-11-17 | records/target/BOHEMIA_ROAD_EVENTS.json ["events", {"find": {"id": "ev_the_timeshare_man"}}, "says"]
+   LINE: Folks! Ninety minutes of your time and breakfast is on us. Real eggs: we keep chickens on the roof now. Vacation ownership is still the smartest money in Nevada. Ask me about week thirty-two.
+   VOTE: down | So the building has no roof, but you're saying this Chickens on the roof are you insane?
+== words-two-hw01-15-your-man-sees-a-friend-go-down-11-17 | records/target/bb/crew_voices.json ["types", "mother", "lines", "man_down", "en", 2]
+   LINE: DESI! Don't you dare.
+   VOTE: up | DESI! FUCK!
+== words-two-hw01-16-a-priest-rings-for-the-dead-11-17 | records/target/BOHEMIA_ROAD_EVENTS.json ["events", {"find": {"id": "ev_the_three_oclock_bell"}}, "says"]
+   LINE: I ring it for the ones in the houses who died alone after the money went. Nobody came for them, so I come. Every night a different street. Tonight it's this one. Stand with me a minute, hijo, it's only a minute.
+   VOTE: up | Too many people died during the crash and they did not get to connect with god. Nobody sent them off so when I can, I burden this duty. Pray with me tonight Hijo, it will only be a minute.
+== words-two-hw02-01-funny-the-toll-girl-11-17 | records/target/BOHEMIA_ROAD_EVENTS.json ["events", {"find": {"id": "ev_the_toll_kids"}}, "says"]
+   LINE: This road is ours today, my loves. Five batteries a head, or ten for all of you because you dress so ugly I feel sorry. Rick Owens would cry.
+   VOTE: down | Bro, what the fuck is this? It's so fucking bad. What do you mean Rick Owens would cry. Do you think 30 years after the economic apocalypse are gonna be like referencing Rick Owens like that bro this shit wasn't even fucking funny literally so fucking bad
+== words-two-hw02-03-serious-a-man-is-dead-11-17 | records/target/words/the_second_speaks.json ["lines", "dead", "line"]
+   LINE: TEO didn't get up, carnal. He's gone.
+   VOTE: up | Decent
+== words-two-hw02-10-selling-madame-bottega-11-17 | records/target/BOHEMIA_ROAD_EVENTS.json ["events", {"find": {"id": "ev_the_runway_stall"}}, "says"]
+   LINE: Darling. The world ended and you still dress like a parking lot. One coat, Balenciaga, real, from the Forum Shops. Twenty batteries and you live forever.
+   VOTE: up | Darling, the world ended, but you don't gotta dress like it. We got some real Balenciaga from some of the corpses in the forum shops
+== words-two-hw02-11-sad-the-kid-after-11-17 | records/target/bb/crew_voices.json ["types", "kid", "lines", "win", "lost_one", "en", 0]
+   LINE: CHUY showed me how to reload. Like, just now.
+   VOTE: up | 
+== words-two-hw02-12-angry-the-last-water-11-17 | records/target/BOHEMIA_ROAD_EVENTS.json ["events", {"find": {"id": "ev_the_last_canteen"}}, "says"]
+   LINE: RICO drank the last of the water in the night, boss, my share too. I am going to break RICO's face unless you tell me why I should not.
+   VOTE: up | I'm going to break rico's face unless you solve this shit right now
+== words-two-hw03-02-why-the-animals-come-11-20 | records/target/bb/fight_reasons.json ["rules", {"find": {"id": "road.beasts"}}, "ours", 1]
+   LINE: Lab animals never learned to fear people, boss, so they just come.
+   VOTE: up | 
+== words-two-hw03-03-what-comes-back-told-11-20 | records/target/BOHEMIA_ROAD_EVENTS.json ["events", {"find": {"id": "ev_the_sick_man"}}, "opts", 1, "fx", "say"]
+   LINE: You carried a stranger. People there saw you do it.
+   VOTE: up | That stranger was lost before you guys came and saved the day. What do you want fucking cookie?
+== words-two-hw03-04-your-own-button-11-20 | records/target/BOHEMIA_ROAD_EVENTS.json ["events", {"find": {"id": "ev_the_word_from_home"}}, "opts", 2, "t"]
+   LINE: Say the company needs every hand.
+   VOTE: up | I like this just make sure there's a limit like is it gonna come back in a day or two days three days like something like that bro that's for real
+== words-two-hw03-06-after-a-loss-11-20 | records/target/bb/crew_voices.json ["types", "old_hand", "lines", "lost", "en", 0]
+   LINE: We lost. Get up. Count heads.
+   VOTE: up | We lost. Get up. We need to count whats left.
+== words-two-hw03-07-the-last-teller-11-20 | records/target/bb/real_places.json ["places", {"find": {"id": "the_bank"}}, "visit", "says"]
+   LINE: Welcome to the bank, jefe. Everything is still here. Forty million in hundreds, in the cages, and nobody wants it. People come look and they laugh. The big vault has a wind-up time lock and nobody wound it. It stopped at ten past four on a Friday and that door has not opened since. The boxes room was open when it stopped. Some men sleep upstairs. They burn the twenties to cook.
+   VOTE: up | 
+== words-two-hw03-10-outnumbered-11-20 | records/target/bb/crew_voices.json ["types", "believer", "lines", "outnumbered", "en", 2]
+   LINE: Lord, that is a lot of them.
+   VOTE: up | 
+== words-two-hw03-12-whats-in-the-stew-11-20 | records/target/BOHEMIA_JOB_KINDS.json ["board_people", "rows", {"find": {"id": "jk-find-out-stew"}}, "says"]
+   LINE: My grandson eats at the stew cart every night and comes home happy. Find out what is in that stew for me, and it pays 10 batteries.
+   VOTE: down | You keep saying it pays what do you mean it pays?
+== words-two-hw04-01-the-kids-kill-11-20 | records/target/bb/crew_voices.json ["types", "kid", "lines", "kill", "en", 2]
+   LINE: Okay. Okay. That's real.
+   VOTE: up | 
+== words-two-hw04-02-under-fire-11-20 | records/target/bb/crew_voices.json ["types", "mother", "lines", "their_turn", "en", 0]
+   LINE: Heads down, babies.
+   VOTE: up | 
+== words-two-hw04-03-against-machines-11-20 | records/target/bb/crew_voices.json ["enemy", "machine", "outnumbered", 1]
+   LINE: Somebody's driving all of those.
+   VOTE: up | 
+== words-two-hw04-04-the-client-pays-11-20 | records/target/words/the_second_speaks.json ["lines", "client_pay", "line"]
+   LINE: 10 batteries, like we said. Gracias.
+   VOTE: up | 
+== words-two-hw04-05-laid-up-11-20 | records/target/words/the_second_speaks.json ["lines", "hurt", "line"]
+   LINE: They got me. 34 days, then I'm back.
+   VOTE: up | They got me fucked up for a month boss. Ill still try to pull my weight dont kick me to the curb. You need me.
+== words-two-hw04-06-your-second-teaches-11-20 | records/target/words/the_second_speaks.json ["lines", "phone_job", "line"]
+   LINE: Oye. Posts on the phone are work. Touch one, it lights up.
+   VOTE: down | I fucking hate this why are people wearing chinese rice farmer hats btw wtf???
+== words-two-hw04-09-the-smiling-man-11-20 | records/target/BOHEMIA_ROAD_EVENTS.json ["events", {"find": {"id": "ev_the_mirror_man"}}, "says"]
+   LINE: (he holds a TV with no back. On it, your own crew, walking this road, from above, ten minutes ago. He smiles.) Everything is recorded. Do you want to see what happens next?
+   VOTE: down | Wtf does this mean 🤣🤣🤣🤣
+== words-two-hw04-11-a-woman-running-11-20 | records/target/BOHEMIA_ROAD_EVENTS.json ["events", {"find": {"id": "ev_the_water_thief"}}, "says"]
+   LINE: ¡Ayúdame! They say I steal the water, but it's my pump, my father dug it! They're coming. Hide me in your wagon, please.
+   VOTE: up | 
+== words-two-hw04-12-nobody-talking-11-20 | records/target/BOHEMIA_ROAD_EVENTS.json ["events", {"find": {"id": "ev_the_dead_courier"}}, "says"]
+   LINE: (a courier, two days dead, still holding the strap of a bag. The bag has a Remnants seal. A crow looks at you like you're next in line.)
+   VOTE: up | 
+== words-two-hw05-01-curse-the-old-hand-11-21 | records/target/bb/crew_voices.json ["types", "old_hand", "lines", "man_down", "en", 0]
+   LINE: RICO's down. Hold the line.
+   VOTE: up | 
+== words-two-hw05-02-curse-the-raiders-11-21 | records/target/bb/fight_reasons.json ["rules", {"find": {"id": "raid.men"}}, "them", 0]
+   LINE: Your place has what we need, so we came to take it.
+   VOTE: down | They not cursing bro. Curse word bro 🤣🤣🤣🤣
+== words-two-hw05-03-curse-the-bar-owner-11-21 | records/target/BOHEMIA_JOB_KINDS.json ["board_people", "rows", {"find": {"id": "jb-collect-tito"}}, "says"]
+   LINE: Tito drank a month on my tab and moved across the wash. Bring back what he owes, however you do it, and 33 batteries.
+   VOTE: up | 
+== words-two-hw05-04-curse-a-little-girl-11-21 | records/target/BOHEMIA_ROAD_EVENTS.json ["events", {"find": {"id": "ev_the_stuck_child"}}, "says"]
+   LINE: ¡Aquí abajo! My foot is stuck in the grate. The water comes when it rains, and it's going to rain. Please.
+   VOTE: up | Help! My foot is stuck in the great and the rain is coming. If I don't drown, it will be the Raiders that get me please fucking just help me.
+== words-two-hw05-05-count-money-in-grief-11-21 | records/target/bb/crew_voices.json ["types", "hustler", "lines", "win", "lost_one", "en", 0]
+   LINE: TEO's share splits between us now. Sad. Lucrative.
+   VOTE: up | OK, I like it. Just remove lucrative.
+== words-two-hw05-07-person-the-clerk-11-21 | records/target/BOHEMIA_BOARD_SHELF.json ["offers", {"find": {"id": "qd-ar08"}}, "says"]
+   LINE: A sealed letter goes to the council over the pass, signed for inside six days. Do not read it, the seal is the receipt, and 23 batteries wait for you when they sign.
+   VOTE: up | 
+== words-two-hw05-10-clothes-joke-11-21 | records/target/bb/crew_voices.json ["types", "snob", "lines", "win", "en", 3]
+   LINE: Their tailoring was a crime. Justice served.
+   VOTE: up | 
+== words-two-hw05-11-plain-or-clever-11-21 | records/target/bb/crew_voices.json ["enemy", "raiders", "win", 2]
+   LINE: That's the toll. Paid in full.
+   VOTE: up | Looks like we paid the toll in full and then some
+== words-two-hw05-12-dark-the-professor-11-21 | records/target/BOHEMIA_JOB_KINDS.json ["board_people", "rows", {"find": {"id": "jk-biggame-sloth"}}, "says"]
+   LINE: The lab grew one ground sloth and it walked home to Tule Springs, where its bones were found, and now it flattens tents. Put it down and it pays 95 batteries.
+   VOTE: down | For everything that you've made dialog wise, you keep referring to saying it pays. What do you mean it pays? Who's paying the person who's talking to you most likely for the settlement that you're in you keep saying it pays. What the fuck is up with that?
+== words-two-hw06-01-never-it-pays-the-dam-11-22 | records/target/BOHEMIA_JOB_KINDS.json ["board_people", "rows", {"find": {"id": "jk-patrol-dam"}}, "says"]
+   LINE: Two pump posts on the dam road went quiet this week, and quiet out there means somebody is listening. Walk to both and back, and it pays 119 batteries at most, part of it for every crew you stop on the way.
+   TRY : Two of my pump posts on the dam road went quiet this week. Quiet out there means some motherfucker is sitting on them, listening. Walk out to both and come back breathing. I pay out of the turbine money, up to 119 batteries, and more of it the more of those crews you put down on the way.
+   VOTE: up | 
+== words-two-hw06-02-clean-the-sergeant-11-22 | records/target/BOHEMIA_ROAD_EVENTS.json ["events", {"find": {"id": "ev_the_blue_patrol"}}, "says"]
+   LINE: Raiders hit a farm west of here. We're short a gun. Ride with us one hour, the Blues pay what's fair, and we don't forget who stood with us.
+   TRY : Raiders hit a farm west of here. The family's still in the house. We're one gun short. Ride with us one hour and I'll pay you out of my own pocket, and the Blues don't forget who stood with us.
+   VOTE: up | 
+== words-two-hw06-03-curse-grief-and-a-threat-11-22 | records/target/BOHEMIA_ROAD_EVENTS.json ["events", {"find": {"id": "ev_the_radio_keeper"}}, "says"]
+   LINE: You took the batteries out of my radio. My wife recorded that report the morning before. It's the last of her voice. Put four back or I follow you forever.
+   TRY : You took the batteries out of my fucking radio. My wife recorded that report the morning before she died. That's the last of her voice I've got. Put four back, or I swear to God I follow you till one of us is dead.
+   VOTE: up | 
+== words-two-hw06-04-curse-the-deserters-11-22 | records/target/BOHEMIA_ROAD_EVENTS.json ["events", {"find": {"id": "ev_the_deserters"}}, "says"]
+   LINE: We quit the Reds. They make us shoot water thieves, kids, everybody. We fight good. Take us, or don't, but don't tell the Reds you saw us.
+   TRY : We quit the Reds. They had us shooting water thieves, kids, fucking everybody. We can fight. Take us or don't, but if the Reds hear you saw us, we're dead men.
+   VOTE: up | 
+== words-two-hw06-05-curse-the-herds-why-11-22 | records/target/bb/fight_reasons.json ["rules", {"find": {"id": "road.keepers"}}, "them", 1]
+   LINE: The animals are hungry, so you are the meal.
+   TRY : The herd's starving, and you dumb fucks walked right up to their dinner.
+   FIXED: The herd's starving, and you dumb fucks are dinner.
+   VOTE: up | What do you mean right up to their dinner? It's almost good but that makes no sense. Like you are the dinner, bro. What the fuck?
+== words-two-hw06-06-curse-a-miss-11-22 | records/target/bb/crew_voices.json ["types", "hothead", "lines", "miss", "en", 1]
+   LINE: Hit the man, not the air!
+   TRY : Hit the fucking man, not the air!
+   VOTE: up | 
+== words-two-hw06-07-curse-the-believer-loots-11-22 | records/target/bb/crew_voices.json ["types", "believer", "lines", "win", "en", 5]
+   LINE: We pray for them later. Loot first.
+   TRY : We pray for them later. Grab their shit first.
+   VOTE: up | 
+== words-two-hw06-12-who-pays-the-dealer-11-22 | records/target/BOHEMIA_ROAD_EVENTS.json ["events", {"find": {"id": "ev_the_casino_chip"}}, "says"]
+   LINE: One hand, high card. You win, I give you twenty. You lose, I take ten. The house always won, mijo. The house is dead now. Let's see.
+   TRY : One hand, high card. You win, I give you twenty batteries. You lose, I take ten. The house always won, and look at this shit now, the house is dead. Deal?
+   VOTE: down | 
+== words-two-hw07-03-curse-a-kids-hit-11-22 | records/target/bb/crew_voices.json ["types", "kid", "lines", "hit", "en", 0]
+   LINE: I got him! Did you see that?
+   TRY : I fucking got him! Did you see that?!
+   VOTE: up | 
+== words-two-hw07-04-curse-the-retreat-11-22 | records/target/bb/crew_voices.json ["types", "hothead", "lines", "ran", "en", 0]
+   LINE: We didn't run. We relocated. Loudly.
+   TRY : We didn't run, we got the fuck out. There's a difference.
+   VOTE: up | 
+== words-two-hw07-05-curse-after-a-wipe-11-22 | records/target/bb/crew_voices.json ["types", "bruiser", "lines", "wipe", "en", 1]
+   LINE: RUIZ. I'm going to find RUIZ.
+   TRY : Ruiz did this. I'm gonna find that motherfucker and every one of his boys.
+   VOTE: up | 
+== words-two-hw07-07-clean-the-soup-line-11-22 | records/target/BOHEMIA_JOB_KINDS.json ["board_people", "rows", {"find": {"id": "jb-clear-motel"}}, "says"]
+   LINE: The motel by the freeway was ours, beds for the soup line. A crew took it and charges at the door. Clear them out, and 80 batteries.
+   TRY : That motel by the freeway was ours. Beds for the soup line. A crew took it, and now the hungry pay at the door. Clear them out and I'll give you 80 batteries, everything the kitchen saved.
+   VOTE: up | 
+== words-two-hw07-10-curse-why-the-animals-come-11-22 | records/target/bb/fight_reasons.json ["rules", {"find": {"id": "road.beasts.food"}}, "ours", 0]
+   LINE: They smell the food in our cart, boss, and they want it.
+   TRY : They smell the food in our cart, boss, and those hungry fuckers want it.
+   VOTE: up | 
+== words-two-hw07-11-curse-told-becomes-said-11-22 | records/target/BOHEMIA_ROAD_EVENTS.json ["events", {"find": {"id": "ev_the_stuck_child"}}, "opts", 0, "fx", "say"]
+   LINE: She runs home without saying gracias. Later the whole town knows who did it.
+   TRY : (a neighbour, leaning on her fence) That little girl ran home without even saying thanks. What, you want a fucking parade? Relax. The whole town already knows it was you who dug her out.
+   VOTE: up | 
+== words-two-hw08-01-raiders-curse-11-22 | records/target/bb/fight_reasons.json ["rules", {"find": {"id": "raid.men"}}, "them", 0]
+   LINE: Your place has what we need, so we came to take it.
+   TRY : Open the fucking gate. We want your water and your food, and we're taking it either way. How many of yours bleed for it is up to you.
+   VOTE: up | 
+== words-two-hw08-02-who-pays-the-sloth-11-22 | records/target/BOHEMIA_JOB_KINDS.json ["board_people", "rows", {"find": {"id": "jk-biggame-sloth"}}, "says"]
+   LINE: The lab grew one ground sloth and it walked home to Tule Springs, where its bones were found, and now it flattens tents. Put it down and it pays 95 batteries.
+   TRY : The lab grew a ground sloth, big as a truck, and it's been flattening tents out by Tule Springs with people still in them. Put that fucking thing down and the camp pays you 95 batteries, out of what everybody chipped in.
+   VOTE: up | 
+== words-two-hw08-03-who-pays-the-stew-11-22 | records/target/BOHEMIA_JOB_KINDS.json ["board_people", "rows", {"find": {"id": "jk-find-out-stew"}}, "says"]
+   LINE: My grandson eats at the stew cart every night and comes home happy. Find out what is in that stew for me, and it pays 10 batteries.
+   TRY : My grandson eats at that stew cart every night and comes home happy. Nobody's that happy on stew. Find out what the hell is in it, and I'll give you 10 batteries of my own.
+   VOTE: up | 
+== words-two-hw08-06-no-fashion-names-11-22 | records/target/BOHEMIA_ROAD_EVENTS.json ["events", {"find": {"id": "ev_the_toll_kids"}}, "says"]
+   LINE: This road is ours today, my loves. Five batteries a head, or ten for all of you because you dress so ugly I feel sorry. Rick Owens would cry.
+   TRY : This road's ours today, my loves. Five batteries a head. Or ten for the whole lot of you, because you look like shit and I feel sorry for you.
+   VOTE: up | 
+== words-two-hw08-11-creepy-makes-sense-11-22 | records/target/BOHEMIA_ROAD_EVENTS.json ["events", {"find": {"id": "ev_the_mirror_man"}}, "says"]
+   LINE: (he holds a TV with no back. On it, your own crew, walking this road, from above, ten minutes ago. He smiles.) Everything is recorded. Do you want to see what happens next?
+   TRY : (he holds a TV with no back. On it, your own crew, walking this road, from above, ten minutes ago. He smiles.) That's you. Ten minutes ago. Somebody up there's been watching you all fucking day. Wanna see what else is on the tape?
+   VOTE: down | 
+== words-two-hw08-12-no-manual-in-a-mouth-11-22 | records/target/words/the_second_speaks.json ["lines", "phone_job", "line"]
+   LINE: Oye. Posts on the phone are work. Touch one, it lights up.
+   TRY : Boss, your phone's been buzzing all damn day. People out there need shit done.
+   VOTE: up | 
+== words-two-hw08-14-the-line-agrees-with-the-world-11-22 | records/target/BOHEMIA_ROAD_EVENTS.json ["events", {"find": {"id": "ev_the_timeshare_man"}}, "says"]
+   LINE: Folks! Ninety minutes of your time and breakfast is on us. Real eggs: we keep chickens on the roof now. Vacation ownership is still the smartest money in Nevada. Ask me about week thirty-two.
+   TRY : Folks! Ninety minutes of your time and breakfast is on us. Real eggs, from real chickens, out back. Vacation ownership is still the smartest money in Nevada. Ask me about week thirty-two.
+   VOTE: up | 
+== words-two-hw09-02-plain-not-clever-the-dealer-11-26 | records/target/BOHEMIA_ROAD_EVENTS.json ["events", {"find": {"id": "ev_the_casino_chip"}}, "says"]
+   LINE: One hand, high card. You win, I give you twenty. You lose, I take ten. The house always won, mijo. The house is dead now. Let's see.
+   TRY : One hand, high card. You win, I give you twenty batteries. You lose, you give me ten. I dealt cards for thirty years, so don't even fucking try to cheat me.
+   (waiting)
+== words-two-hw09-04-the-scene-makes-sense-the-camera-11-26 | records/target/BOHEMIA_ROAD_EVENTS.json ["events", {"find": {"id": "ev_the_mirror_man"}}, "says"]
+   LINE: (he holds a TV with no back. On it, your own crew, walking this road, from above, ten minutes ago. He smiles.) Everything is recorded. Do you want to see what happens next?
+   TRY : (he holds a TV with no back. On it, your own crew, walking this road, filmed from above, ten minutes ago. He smiles.) I got a camera up on that billboard. I've been watching you since the overpass. Look at the screen. There's something on there you're gonna fucking want.
+   (waiting)
+== words-two-hw09-05-who-pays-the-convoy-11-26 | records/target/BOHEMIA_JOB_KINDS.json ["board_people", "rows", {"find": {"id": "jk-ambush-cut"}}, "says"]
+   LINE: A convoy comes down the dry road tonight with batteries that should be ours. Wait for it at the cut and stop it, and it pays 76 batteries.
+   TRY : A convoy's coming down the dry road tonight with batteries that should've been ours. Wait for it at the cut and stop the fucking thing. I'll pay you 76 batteries out of what's on the trucks.
+   (waiting)
+== words-two-hw09-06-who-pays-the-ring-11-26 | records/target/BOHEMIA_JOB_KINDS.json ["board_people", "rows", {"find": {"id": "jk-bounty-chuy"}}, "says"]
+   LINE: Chuy Lento took two of our girls' carts and only comes out after dark. Bring me his red ring and it pays 84 batteries.
+   TRY : Chuy Lento stole two of our girls' carts, and the bastard only comes out after dark. Bring me the red ring off his finger and I'll pay you 84 batteries out of the camp's money.
+   (waiting)
+== words-two-hw09-07-who-pays-the-wells-11-26 | records/target/BOHEMIA_JOB_KINDS.json ["board_people", "rows", {"find": {"id": "jk-scout-wells"}}, "says"]
+   LINE: Three wells out there, and I don't know which still give water or who is sitting on them. Go look at all three and tell me, and it pays 10 batteries.
+   TRY : There's three wells out there, and I don't know which ones still give water or who the hell is sitting on them. Go look at all three and come tell me. I'll give you 10 batteries. It's all I've got.
+   (waiting)
+== words-two-hw09-08-who-pays-the-tire-yard-11-26 | records/target/BOHEMIA_JOB_KINDS.json ["board_people", "rows", {"find": {"id": "jk-burn-tires"}}, "says"]
+   LINE: The tire yard sells to whoever pays, and whoever pays is shooting at us. Burn it to the ground and it pays 65 batteries.
+   TRY : The tire yard sells to anybody with batteries, and the ones buying are shooting at my kids. Burn that shit to the ground. I'll give you 65 batteries, everything the parents put in the jar.
+   (waiting)
+== words-two-hw09-09-who-pays-the-lion-11-26 | records/target/BOHEMIA_JOB_KINDS.json ["board_people", "rows", {"find": {"id": "jk-biggame-lion"}}, "says"]
+   LINE: The lab lion sleeps on my old eighteenth hole and eats my goats. One beast, very big. Kill it and it pays 98 batteries.
+   TRY : That lab lion sleeps on my old eighteenth hole and eats my goats. One cat, big as a horse. Kill the damn thing and I'll pay you 98 batteries myself.
+   (waiting)
+== words-two-hw09-10-who-pays-the-dog-pen-11-26 | records/target/BOHEMIA_JOB_KINDS.json ["board_people", "rows", {"find": {"id": "jk-free-pen"}}, "says"]
+   LINE: They keep our people in a dog pen and sell them to the mines. Open that pen and bring one of them home to me, and it pays 66 batteries.
+   TRY : They keep our people in a dog pen and sell them to the mines. Open that pen and bring even one of them home. The church will give you 66 batteries, everything in the box.
+   (waiting)
+== words-two-hw09-11-who-pays-the-voice-11-26 | records/target/BOHEMIA_JOB_KINDS.json ["board_people", "rows", {"find": {"id": "jk-signal-voice"}}, "says"]
+   LINE: Every night at three a woman's voice comes on every radio in the camp, reading prices. Find what is making it, and it pays 22 batteries.
+   TRY : Every night at three, a woman's voice comes on every radio in the camp, reading prices. I can't find who's sending it. Find whatever the fuck is making it and I'll give you 22 batteries. Half the camp can't sleep.
+   (waiting)
+== words-two-hw09-12-who-pays-the-courier-11-26 | records/target/BOHEMIA_JOB_KINDS.json ["board_people", "rows", {"find": {"id": "jk-follow-courier"}}, "says"]
+   LINE: Every Thursday a man walks the drug down Boulder Highway and the clinic fills up. Follow him and tell me who he answers to, and it pays 83 batteries.
+   TRY : Every Thursday a man walks the drugs down Boulder Highway, and by Friday my clinic is full. Follow him and tell me who he answers to. The clinic will give you 83 batteries.
+   (waiting)

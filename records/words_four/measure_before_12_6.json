@@ -1,13 +1,13 @@
 {
- "at": "origin/main",
+ "at": "8989e679e",
  "mouths": {
   "road: what the stranger says": {
    "mine": true,
    "lines": 85,
-   "fail": 22,
+   "fail": 17,
    "faults": {
-    "no_verb": 14,
-    "shorthand": 7,
+    "no_verb": 10,
+    "shorthand": 6,
     "long": 1
    },
    "curse": 1,
@@ -16,11 +16,10 @@
   "road: the answer after his choice": {
    "mine": true,
    "lines": 241,
-   "fail": 47,
+   "fail": 46,
    "faults": {
     "no_verb": 41,
-    "shorthand": 5,
-    "hard": 1
+    "shorthand": 5
    },
    "curse": 0,
    "curse_share": 0.0
@@ -28,14 +27,13 @@
   "road: side quest talk": {
    "mine": false,
    "lines": 255,
-   "fail": 38,
+   "fail": 35,
    "faults": {
-    "no_verb": 16,
     "long": 15,
-    "hard": 5,
+    "no_verb": 15,
     "repeat": 4,
-    "it_pays": 1,
-    "shorthand": 1
+    "shorthand": 2,
+    "hard": 1
    },
    "curse": 0,
    "curse_share": 0.0
@@ -56,11 +54,10 @@
   "town: keepers, the Elder, the bar": {
    "mine": false,
    "lines": 67,
-   "fail": 14,
+   "fail": 13,
    "faults": {
     "no_verb": 12,
-    "it_pays": 1,
-    "hard": 1
+    "it_pays": 1
    },
    "curse": 0,
    "curse_share": 0.0
@@ -68,9 +65,9 @@
   "hires: rare men and the retinue": {
    "mine": false,
    "lines": 32,
-   "fail": 4,
+   "fail": 3,
    "faults": {
-    "no_verb": 4
+    "no_verb": 3
    },
    "curse": 0,
    "curse_share": 0.0
@@ -108,9 +105,9 @@
   "bosses: the asker and after": {
    "mine": false,
    "lines": 60,
-   "fail": 17,
+   "fail": 16,
    "faults": {
-    "shorthand": 10,
+    "shorthand": 9,
     "no_verb": 5,
     "long": 3
    },
@@ -120,12 +117,12 @@
   "feed: the valley": {
    "mine": false,
    "lines": 554,
-   "fail": 153,
+   "fail": 151,
    "faults": {
-    "no_verb": 111,
+    "no_verb": 110,
     "shorthand": 63,
     "repeat": 5,
-    "hard": 4,
+    "hard": 3,
     "it_pays": 1
    },
    "curse": 0,
@@ -134,9 +131,9 @@
   "feed: far away": {
    "mine": false,
    "lines": 150,
-   "fail": 45,
+   "fail": 44,
    "faults": {
-    "no_verb": 33,
+    "no_verb": 32,
     "shorthand": 14,
     "hard": 1,
     "repeat": 1
@@ -158,12 +155,12 @@
   "places: who you meet at a real place": {
    "mine": true,
    "lines": 74,
-   "fail": 36,
+   "fail": 34,
    "faults": {
     "no_verb": 24,
-    "long": 15,
+    "long": 14,
     "shorthand": 11,
-    "hard": 2
+    "hard": 1
    },
    "curse": 0,
    "curse_share": 0.0
@@ -258,7 +255,7 @@
  },
  "mine": {
   "lines": 1969,
-  "fail": 154,
+  "fail": 146,
   "curse": 1
  }
 }

@@ -1,0 +1,61 @@
+# WORDS FOUR -- the handoff block (written only by this lane, newest first)
+# A fresh lane opened by the coordinator 12/6 on Paolo's words (VAMILY rules 539, 539(f), 552, 553; ask rows 960, 973, 974, 976).
+# On VAMILY: pull main, re-read CLAUDE.md and the VAMILY front page (449(a), 454, 465, 467, 480, 482, 495, 510-512, 526, 537(c),
+# 539, 552, 553, 554, 556), then continue from the newest block below.
+# WHAT THIS LANE OWNS (rule 552(e)): the words of the fight (the why line, his men's barks), the map (his second, the party lines),
+# the road events (the stranger, the answer, his buttons), the place visits and the jobs (the board's offers and their endings).
+# NOT THIS LANE: the towns, shops, crew screen, phone and help (WORDS FIVE); the quests (QUEST LINES TWO); the homework sheets and
+# THE VOICE page (WORDS THREE, handoffs/WORDS_TWO.md).
+
+WORDS FOUR (words-four-01gkdyuvyp): 12/6 LATEST -- BUILD 12/6zza - THE FIGHT SAYS WHY, AND THEY CURSE, BUILT, NOT YET SEEN
+(rules 539(f), 552, 553, 449(a), 556; ask rows 973, 974, 976).
+RESEARCH FIRST (rule 556, its own commit before the build): records/BOHEMIA_WORDS_FOUR_HOW_PEOPLE_TALK_THE_RESEARCH_12_6_26.md
+(Battle Brothers' contracts and road stops; real swearing counts, 0.3 to 0.7 percent of words on a calm day, clustered in pain,
+fear and anger; the craft; the cooked design).
+(1) THE WHY LINES: all 163 sentences of records/target/bb/fight_reasons.json rewritten by tools/bohemia_words_four_why_lines.py
+(the one source of every sentence; re-run it to change one). His rocks line (job.kids) is now 'You took batteries to come after
+a bunch of kids, you sick fuck.' Six sentences are HIS, from the VOTE tab, word for word (only voice-to-text slips fixed): his
+enemy's why (road.house.ground[0], 'a rag tag bunch of fuck faces... mystery meat'), his boss (boss.men[1], 'You got some beef?'),
+his YES on the gate (raid.men[0]), our fix from his note (road.keepers[1], 'you dumb fucks are dinner'), his YES on the hungry
+fuckers (road.beasts.food ours[0]) and on the lab animals (road.beasts ours[1]). The table lists them under "his" with their
+cards; the fight's checker (THE WHY LINE W5, new leg 'planted his') holds each to his card and lets them run past one sentence
+(449(a) is 11/14, his answers are later, newest wins). Every sentence keeps its truth facts by its place (the 'if' table unchanged).
+MEASURED (tools/bohemia_words_four_measure.py, records/words_four/measure_before_12_6.json and measure_after_why_12_6.json):
+the why line 9 fail -> 0, 0 curse -> 91 of 163 (road crews 5/7, kids 4/6, heavies 4/6, keepers 5/6, Block Watch 4/6, the
+House 2/6, his men 48/96). All nine of my mouths: 146 fail -> 137, 1 curse -> 92 of 1,969.
+(2) THE VOICE HOLDS: the why line's mouth opened on his 12/6 word ('All the broken English in this game needs to be fixed, bro.
+All of it.', records/BOHEMIA_EVERYTHING_HE_ASKED_10_24_26.md row 974; 553(b) lifted 465's freeze), 163 marks. ROOT FIX in its
+plant: the good-rewrite plant now adds its go beside the mouths he really opened instead of replacing them.
+STILL RED, NOT MINE, PRE-EXISTING ON MAIN: H1 'town: keepers, the Elder, the bar' (two standing lines changed by QUEST LINES ONE
+12/6zk, e9ced56de, 'Half the block is coughing...'). That mouth is WORDS FIVE's (towns): it opens the mouth on his word and marks
+its lines, or puts the two on let_go with why. Also red on main and not mine: THE LANGUAGE GATE's feed Spanglish twins (183 vs 171,
+feed is WORDS FIVE's). THE VOICE IS HIS WORDS V6 went red under the rewrite (five ANSWERED cards' lines moved) and is green
+again, 17/0: ROOT FIX in tools/bohemia_words_two_homework.js, --check reads only the cards still waiting (an answered card is history).
+(3) NEW GATE THE OLD WORDS SHRINK (gates/the_old_words_shrink_gate.py, in the suite): the plain talk check
+(tools/bohemia_plain_talk.py, the one place: no verb, shorthand, long, repeat, over grade nine, 'it pays', Las Vegas, a dash, a
+bleep, Spanish in his buttons, a hand list of riddles; and curses()) over my nine mouths; 137 old failing lines frozen in
+records/words_four/the_old_lines_that_fail.json, pinned at 137 (lower OLD_PIN as it shrinks, never raise it); a new failing line
+refused; his own words always pass (PT.his_lines: every line he wrote or said YES to in the homework); a rewritten mouth curses
+at its floor (REWRITTEN, the why line 40%), every raider group curses, none in every line. 11 plants caught.
+(4) THE VOTE CARD: words-four-the-why-lines-say-why-12-6, a picture from the game's camera (slices/vote/words_four/
+why_before_after.webp, tools/bohemia_words_four_why_shots.js): four fights, red BEFORE beside green NOW ON THE GLASS, his own
+35-word line fitting the box. VOTE TAB GATE 66/0. THE WHY LINE 21/0 with the page. THE WEIGHT 9/0.
+HIS ANSWERS ON MY MOUTHS: records/words_four/his_answers_on_my_mouths_12_6.txt lists all 72 homework cards that pull from my
+files, with his vote and words. THEY ARE THE LINES (notes are rulings): use them first, mouth by mouth.
+NEXT, in this order (539(c): what he meets first goes first):
+  a. THE ROAD EVENTS (records/target/BOHEMIA_ROAD_EVENTS.json: 85 says, 241 answers, 213 buttons; JOBS EIGHT edits the chips,
+     so words only, rebase right before the push): his lines first (the kid, the checkpoint, the confession, the bell, the toll
+     girl, Madame Bottega, the last water, the stuck child, the timeshare man's eggs; the YES tries 6.2 to 6.4, 7.11, 8.6, 8.14),
+     then every line through the check, cursing where a person would. Open 'road: what the stranger says', 'road: the answer
+     after his choice' with his go and mark each line (tools/bohemia_words_four_why_lines.py is the pattern).
+  b. HIS MEN IN A FIGHT (records/target/bb/crew_voices.json: 589 mid-fight, 450 after): his lines (Ka ching you piece of shit,
+     DESI! FUCK!, the boots, We lost. Get up. We need to count whats left., the toll paid in full and then some) and the YES tries;
+     then curses where a man would ('oh fuck they got shot', 10/24).
+  c. THE JOB BOARD (BOARD_SHELF + JOB_KINDS board_people): never 'it pays' (20 lines), his old woman's shape, the YES tries 6.1,
+     7.7, 8.2, 8.3; sheet nine's tries (9.5 to 9.12) wait for his answer. One true count gate (JOBS 5's let_go) must be kept true
+     when that mouth opens: the opened mouth needs no let_go (H1), so move the two {N} lines into the rewrite.
+  d. THE REAL PLACES (real_places.json visits) and HIS SECOND (the_second_speaks.json: his YES 'Boss, your phone's been buzzing
+     all damn day. People out there need shit done.', 'They got me fucked up for a month boss...').
+  e. Rule 554: make each door's words say WHO he will fight (with BESTIARY ELEVEN's root fix).
+[bb Battle Brothers' robber says what he wants in one breath; ours now says why in one]
+[analog horror: 'After we clean your body, we'll turn you to mystery meat.' (his own line, now in the game)]

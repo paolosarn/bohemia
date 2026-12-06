@@ -180,7 +180,12 @@ function row(card, line, sha, px, tryLine) {
   const sheet = JSON.parse(fs.readFileSync(SHEET_FILE, 'utf8'));
   const cards = sheet.cards, pulled = [], bad = [];
   cards.forEach(c => { if (sheet.said && !c.said) c.said = sheet.said; });
+  /* WORDS FOUR 12/6 (rule 553(b): the freeze is lifted and the game is rewritten under his answers): a card he ANSWERED is history,
+     so the check reads only the cards still waiting; the line moving under an answered card is the rewrite he asked for, not a fault.
+     (The --check below already skipped answered cards; the pull's tripwire threw before it got there.) */
+  const judgedIds = has('--check') ? new Set((JSON.parse(fs.readFileSync(REG_FILE, 'utf8')).verdicts || []).map(v => v.id)) : new Set();
   for (const c of cards) {
+    if (judgedIds.has(c.id)) continue;
     try {
       const raw = pull(c), f = filled(c, raw), who = also(c, 'who_pull'), ch = also(c, 'choices_pull');
       if (who) c.who = (c.who_prefix || '') + who;

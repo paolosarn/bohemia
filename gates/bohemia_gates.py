@@ -11010,6 +11010,15 @@ GATES = [
      "no new Spanish line (H5), a line marked his is his to the letter (H7). LIVE TODAY: none of his 200 buttons speaks Spanish (H5), "
      "nothing bleeped in any mouth (H6), the freeze is the pinned freeze (H8). Planted: eleven breaks each caught, and one good rewrite "
      "that passes every leg. Python, under a second", False),
+    ('THE OLD WORDS SHRINK', ['python3', 'gates/the_old_words_shrink_gate.py'],
+     "WORDS FOUR gate, 12/6, VAMILY rules 539(d), 552(d), 553(d), 537(e) (ask rows 960, 974, 976; PAOLO 12/6: 'All the broken English "
+     "in this game needs to be fixed, bro. All of it.' / 'Why is there no cursing in this game?'). The plain talk check "
+     "(tools/bohemia_plain_talk.py: a sentence of four words with no verb, the lanes' shorthand, too long, a repeated clause, over "
+     "eighth grade, 'it pays', 'Las Vegas', a dash, a bleep, Spanish in his buttons, a hand list of riddles) over WORDS FOUR's nine "
+     "mouths (the why line, his men in a fight, the road, the job board, the real places, his second). The old lines that still fail "
+     "are frozen in records/words_four/the_old_lines_that_fail.json and may only get shorter (O1, pinned); a new line that fails is "
+     "refused (O2); a rewritten mouth curses at its floor, every raider group in the why line curses, none in every line (O3). "
+     "Planted: eleven breaks each caught, and his own line passing clean. Python, seconds", False),
     ('EVERY SHOT IS FELT', ['node', 'gates/every_shot_is_felt_gate.js'],
      "FIGHT SCREEN gate, 11/14, VAMILY rule 450(b)(c)(d) (ask row 622; PAOLO 11/14: 'anytime anyone fires a shot I want a muzzle flash on the "
      "screen, some quick shit, like it goes all white... I want people to feel this shot for real'). The numbers (records/target/bb/"
