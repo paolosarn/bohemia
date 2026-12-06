@@ -50,7 +50,6 @@
   function cheb(ax, ay, bx, by) { return Math.max(Math.abs(ax - bx), Math.abs(ay - by)); }
   function V(k) { var D = GP.data, v = D && D[k]; return v && typeof v === 'object' && 'value' in v ? v.value : v; }
   function W(k) { var w = GP.data && GP.data.words; return (w && w[k]) || ''; }
-  function fill(t, o) { return String(t || '').replace(/\{(\w+)\}/g, function (m, k) { return o && o[k] != null ? String(o[k]) : m; }); }
   function day() { try { return loopDay() | 0; } catch (e) { return 0; } }
 
   /* ---------- THE POSTS, PURE (node-testable): where each gang's checkpoints stand ----------
@@ -132,10 +131,10 @@
   function bandWords(b) { return String(b || '').replace(/_/g, ' ').toUpperCase(); }
   /* the plate's few words: what the post will do with him, before he walks into it */
   function plateWord(r) {
-    if (r.does === 'wave') return fill(W('plate_wave'), { band: bandWords(r.band) });
-    if (r.does === 'let') return fill(W('plate_let'), { band: bandWords(r.band) });
+    if (r.does === 'wave') return root.BohemiaMoneyWords.fill(W('plate_wave'), { band: bandWords(r.band) });
+    if (r.does === 'let') return root.BohemiaMoneyWords.fill(W('plate_let'), { band: bandWords(r.band) });
     if (r.does === 'draw') return W('plate_draw');
-    return fill(W('plate_toll'), { toll: r.toll, band: bandWords(r.band) });
+    return root.BohemiaMoneyWords.fill(W('plate_toll'), { toll: r.toll, band: bandWords(r.band) });
   }
   /* a patrol's plate (partyGoing): its border, and what it is to him */
   function patrolWord(p) {
@@ -148,7 +147,7 @@
     if (r && r.wantedHim) return W('wanted_him');
     var ps = null; try { ps = partiesAll(); } catch (e) {}
     var c = (ps || []).filter(function (p) { return p && p.agenda === 'crew' && p.toward === name && p.from && p.from.faction !== name; })[0];
-    return c ? fill(W('wanted_crew'), { enemy: String(c.from.faction).toUpperCase() }) : '';
+    return c ? root.BohemiaMoneyWords.fill(W('wanted_crew'), { enemy: String(c.from.faction).toUpperCase() }) : '';
   }
   function heldFor(name) { var j = null; try { (LOOP.held || []).forEach(function (h) { if (!j && h && String(h.from) === String(name)) j = h; }); } catch (e) {} return j; }
   function boardFirst(name) {
@@ -167,34 +166,34 @@
     var o = { name: name, gang: name, post: postWords(P.post), toll: r.toll, band: bandWords(r.band) };
     var done = function (fx, how) { GP.met[P.id] = { day: td, how: how }; GP.log.push({ id: P.id, how: how, day: td, band: r.band, toll: r.toll }); if (GP.log.length > 40) GP.log.shift();
       var out = RE.apply(fx || {}, ctx); var said = out && out.say; if (!out || !out.fight) { RE.close(); if (said) RE.card({ quiet: true, name: o.name, text: said, got: out.got || [], opts: [] }); } return out; };
-    var head = fill(W(P.kind === 'patrol' ? 'head_patrol' : P.kind === 'gate' ? 'head_gate' : 'head_check'), { gang: String(name).toUpperCase() });
-    var from = fill(W(P.kind === 'patrol' ? 'from_patrol' : P.kind === 'gate' ? 'from_gate' : 'from_check'), o);
+    var head = root.BohemiaMoneyWords.fill(W(P.kind === 'patrol' ? 'head_patrol' : P.kind === 'gate' ? 'head_gate' : 'head_check'), { gang: String(name).toUpperCase() });
+    var from = root.BohemiaMoneyWords.fill(W(P.kind === 'patrol' ? 'from_patrol' : P.kind === 'gate' ? 'from_gate' : 'from_check'), o);
     var job = heldFor(name), board = r.does !== 'draw' ? boardFirst(name) : null, sheet = wanted(name, r);
     /* what they say: the read's line, then the sheet on the post */
     var key = r.does === 'draw' ? (P.kind === 'patrol' ? 'patrol_draw' : 'draw') : P.kind === 'patrol' ? (r.warn ? 'patrol_warn' : 'patrol_ask') : (r.wantedHim ? 'ask_wanted' : r.warn ? 'ask_warn' : 'ask');
-    var text = fill(W(key), o) + (sheet ? '\n\n' + sheet : '');
+    var text = root.BohemiaMoneyWords.fill(W(key), o) + (sheet ? '\n\n' + sheet : '');
     var opts = [], bats = 0; try { bats = loopBats() | 0; } catch (e) {}
-    var fightFx = { fight: { foe: 'brigands', n: men, label: fill(W('fight_label'), o), win: { say: fill(W('fight_won'), o) }, lose: { bats: -Math.max(1, r.toll), say: fill(W('fight_lost'), o) } },
+    var fightFx = { fight: { foe: 'brigands', n: men, label: root.BohemiaMoneyWords.fill(W('fight_label'), o), win: { say: root.BohemiaMoneyWords.fill(W('fight_won'), o) }, lose: { bats: -Math.max(1, r.toll), say: root.BohemiaMoneyWords.fill(W('fight_lost'), o) } },
       mood: { place: 'faction:' + name, act: 'attack_them' } };
     if (r.does === 'draw') {
-      if (P.kind !== 'patrol') opts.push({ t: fill(W('opt_bribe'), o), tag: '-' + r.toll + ' BAT', off: bats < r.toll, fn: function () { done({ bats: -r.toll, say: fill(W('paid_bribe'), o) }, 'bribe'); } });
+      if (P.kind !== 'patrol') opts.push({ t: root.BohemiaMoneyWords.fill(W('opt_bribe'), o), tag: '-' + r.toll + ' BAT', off: bats < r.toll, fn: function () { done({ bats: -r.toll, say: root.BohemiaMoneyWords.fill(W('paid_bribe'), o) }, 'bribe'); } });
       opts.push({ t: W('opt_fight'), tag: 'A FIGHT', fn: function () { done(fightFx, 'fight'); } });
-      opts.push({ t: W('opt_run'), tag: W('tag_turn'), fn: function () { GP.met[P.id] = { day: td, how: 'ran' }; RE.close(false); try { travelStop(); } catch (e) {} try { travelSay(fill(W('ran'), o)); } catch (e) {} } });
+      opts.push({ t: W('opt_run'), tag: W('tag_turn'), fn: function () { GP.met[P.id] = { day: td, how: 'ran' }; RE.close(false); try { travelStop(); } catch (e) {} try { travelSay(root.BohemiaMoneyWords.fill(W('ran'), o)); } catch (e) {} } });
     } else if (P.kind === 'patrol') {
-      opts.push({ t: W('opt_passing'), tag: '', fn: function () { done({ say: fill(W(r.warn ? 'passing_warn' : 'passing'), o) }, 'passing'); } });
-      if (board) opts.push({ t: W('opt_work'), tag: 'TO ' + String(name).toUpperCase(), fn: function () { done({ say: fill(W('work_said'), { gang: name, n: board.n, job: board.title, pay: board.pay }) }, 'work'); toTown(name); } });
+      opts.push({ t: W('opt_passing'), tag: '', fn: function () { done({ say: root.BohemiaMoneyWords.fill(W(r.warn ? 'passing_warn' : 'passing'), o) }, 'passing'); } });
+      if (board) opts.push({ t: W('opt_work'), tag: 'TO ' + String(name).toUpperCase(), fn: function () { done({ say: root.BohemiaMoneyWords.fill(W('work_said'), { gang: name, n: board.n, job: board.title, pay: board.pay }) }, 'work'); toTown(name); } });
       opts.push({ t: W('opt_attack'), tag: 'A FIGHT · THEY HEAR', fn: function () { done(fightFx, 'attack'); } });
     } else {
       /* his three ways at most: free on their job, or the toll; their work; back the long way; and with room left, through them */
-      if (job) opts.push({ t: W('opt_job'), tag: 'FREE', fn: function () { done({ say: fill(W('job_said'), { gang: name, job: String(job.title || 'job') }) }, 'job'); } });
-      else if (r.toll > 0) opts.push({ t: fill(W('opt_pay'), o), tag: '-' + r.toll + ' BAT', off: bats < r.toll, fn: function () { done({ bats: -r.toll, say: fill(W('paid'), o) }, 'paid'); } });
-      if (board && !r.wantedHim) opts.push({ t: W('opt_work'), tag: 'TO ' + String(name).toUpperCase(), fn: function () { done({ say: fill(W('work_said'), { gang: name, n: board.n, job: board.title, pay: board.pay }) }, 'work'); toTown(name); } });
-      opts.push({ t: W('opt_turn'), tag: W('tag_turn'), fn: function () { GP.met[P.id] = { day: td, how: 'turned' }; RE.close(false); try { travelStop(); } catch (e) {} try { travelSay(fill(W('turned'), o)); } catch (e) {} } });
+      if (job) opts.push({ t: W('opt_job'), tag: 'FREE', fn: function () { done({ say: root.BohemiaMoneyWords.fill(W('job_said'), { gang: name, job: String(job.title || 'job') }) }, 'job'); } });
+      else if (r.toll > 0) opts.push({ t: root.BohemiaMoneyWords.fill(W('opt_pay'), o), tag: '-' + r.toll + ' BAT', off: bats < r.toll, fn: function () { done({ bats: -r.toll, say: root.BohemiaMoneyWords.fill(W('paid'), o) }, 'paid'); } });
+      if (board && !r.wantedHim) opts.push({ t: W('opt_work'), tag: 'TO ' + String(name).toUpperCase(), fn: function () { done({ say: root.BohemiaMoneyWords.fill(W('work_said'), { gang: name, n: board.n, job: board.title, pay: board.pay }) }, 'work'); toTown(name); } });
+      opts.push({ t: W('opt_turn'), tag: W('tag_turn'), fn: function () { GP.met[P.id] = { day: td, how: 'turned' }; RE.close(false); try { travelStop(); } catch (e) {} try { travelSay(root.BohemiaMoneyWords.fill(W('turned'), o)); } catch (e) {} } });
       if (opts.length < 3) opts.push({ t: W('opt_push'), tag: 'A FIGHT · THEY HEAR', fn: function () { done(fightFx, 'push'); } });
     }
     GP.stops++; GP.last = { id: P.id, kind: P.kind, town: name, why: why, band: r.band, v: r.v, does: r.does, toll: r.toll, opts: opts.map(function (x) { return x.t; }), text: text, at: [P.x, P.y] };
     root.__POSTS_LAST = GP.last;
-    RE.card({ look: lookOf(name), name: head, from: from, text: text, head: fill(W('head_small'), o), opts: opts });
+    RE.card({ look: lookOf(name), name: head, from: from, text: text, head: root.BohemiaMoneyWords.fill(W('head_small'), o), opts: opts });
     return true;
   }
   /* ANY WORK?: he walks to their town (their own door), the walk's own way */
@@ -203,7 +202,7 @@
   function wave(P, r) {
     var RE = root.BohemiaRoadEvents; GP.met[P.id] = { day: day(), how: 'waved' }; GP.waved++;
     var o = { gang: P.town, post: postWords(P.post), band: bandWords(r.band) };
-    if (RE && RE.card) RE.card({ quiet: true, name: fill(W(P.kind === 'patrol' ? 'head_patrol' : 'head_check'), { gang: String(P.town).toUpperCase() }), text: fill(W(r.does === 'wave' ? 'waved' : 'let_by'), o), opts: [] });
+    if (RE && RE.card) RE.card({ quiet: true, name: root.BohemiaMoneyWords.fill(W(P.kind === 'patrol' ? 'head_patrol' : 'head_check'), { gang: String(P.town).toUpperCase() }), text: root.BohemiaMoneyWords.fill(W(r.does === 'wave' ? 'waved' : 'let_by'), o), opts: [] });
   }
 
   /* ---------- A BLOCK WALKED: a post on his way, a patrol at his side, a town that would draw ---------- */
@@ -240,7 +239,7 @@
       var pid = 'patrol:' + p.id; if (metToday(pid)) continue; var rp = read(p.from.faction);
       var PP = { id: pid, kind: 'patrol', town: p.from.faction, post: 'patrol', x: p.at.x | 0, y: p.at.y | 0 };
       if (rp.does === 'draw') return cardOf(PP, 'patrol');
-      if (rp.warn) { GP.met[pid] = { day: day(), how: 'warned' }; var RE = root.BohemiaRoadEvents; if (RE && RE.card) RE.card({ quiet: true, name: fill(W('head_patrol'), { gang: String(p.from.faction).toUpperCase() }), text: fill(W('patrol_warn'), { gang: p.from.faction }), opts: [] }); }
+      if (rp.warn) { GP.met[pid] = { day: day(), how: 'warned' }; var RE = root.BohemiaRoadEvents; if (RE && RE.card) RE.card({ quiet: true, name: root.BohemiaMoneyWords.fill(W('head_patrol'), { gang: String(p.from.faction).toUpperCase() }), text: root.BohemiaMoneyWords.fill(W('patrol_warn'), { gang: p.from.faction }), opts: [] }); }
     }
     return false;
   }

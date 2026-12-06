@@ -4,11 +4,13 @@
    ON THE DEMO HE PLAYS (the phone held up, real touches), on the map off any town's ground:
      K0 a beast fight through the one door (the shell's own end, the spoils, home): the kill lies on the map beside where the fight was
      K1 NO WORDS: the kill is drawn as the animal on its side and nothing else: no plate, no kilos, no clock, no choices, no cart
-     K2 ONE TAP on the kill (a real finger): its meat is in the company's food (two nights a man) and its hide is a roll of ECONOMY's
+     K2 ONE TAP on the kill (a real finger): WORLD 27 12/6 (rule 522(a)): the butchering is ONE HOUR on the map's clock and its meat goes
+        in the STASH as cuts (fresh, its hours on its name), the company's food untouched; and its hide is a roll of ECONOMY's
         HIDES in the stash; the kill is gone from the map, the clock did not move, no card and no screen opened, the purse did not move
      K3 NO CART: the walk is not slower with the hides in the stash; the old hooks are gone (no pace, no haul, no tell, no leave, no den)
      K4 OFF FROM IT, STILL ONE TAP: tapped from three blocks off, the crew walks there and the walk's end takes it
-     K5 THE STASH FULL: the tap still puts the meat in the food, the hide stays on the kill and the one line says the stash is full; a
+     K5 THE STASH FULL (WORLD 27 12/6: the meat goes in the stash now): the tap takes nothing and no hour, the meat and the hide stay on
+        the kill and the one line says the stash is full; a
         tap after there is room takes the hide
      K6 A TOWN BUYS IT: at a town's armourer the roll of hides sits in his bag with its own pack picture, shown on no man; Sell it
         sells it for batteries at the town's price
@@ -25,6 +27,7 @@
 const path = require('path');
 const ROOT = path.dirname(__dirname);
 const D = require(path.join(ROOT, 'tools/bohemia_drive_the_demo.js'));
+const BohemiaCarcassData = JSON.parse(require('fs').readFileSync(path.join(ROOT, 'records/target/bb/carcass.json'), 'utf8'));   /* WORLD 27: the meat's stash numbers */
 const sleep = (ms) => new Promise(r => setTimeout(r, ms));
 async function waitFor(fn, ms, every) { const t = Date.now(); while (Date.now() - t < ms) { try { const v = await fn(); if (v) return v; } catch (e) {} await sleep(every || 250); } return null; }
 const PLANT = process.argv.includes('--plant');
@@ -81,11 +84,14 @@ async function legsOnce(tag) {
   const tp = c1 ? await tapKill(c1.id) : { how: 'NO KILL' };
   await sleep(400);
   const k2 = await fr.evaluate((id) => { const bag = JSON.parse(localStorage.getItem('bohemia.bag.v1') || '[]') || [], mine = bag.filter(x => x && x.from === 'a kill');
-    return { t: T.day * 1440 + T.min, bats: loopBats(), bag: bag.length, food: ((wagonGet() || {}).food | 0), names: mine.map(x => x.name), trade: mine.map(x => x.trade), icon: mine.map(x => x.icon),
+    return { t: T.day * 1440 + T.min, bats: loopBats(), bag: bag.length, food: ((wagonGet() || {}).food | 0), names: mine.map(x => x.name), trade: mine.filter(x => x.trade).map(x => x.trade), icon: mine.filter(x => x.trade).map(x => x.icon),
+      cuts: mine.filter(x => x.kind === 'meat').map(x => ({ name: x.name, fresh: x.fresh, base: x.base, meat: x.meat })), mins: (BohemiaCarcass.last().taken.slice(-1)[0] || {}).mins,
       left: !!BohemiaCarcass.state().list.filter(c => c.id === id).length, mode: MODE, meet: !!(window.MEET && MEET.up), fight: !!LOOP.fighting, page: !!(window.parent.document.getElementById('spoilsdoor') || window.parent.document.getElementById('fightFrame')),
       settle: [...window.parent.document.querySelectorAll('iframe')].some(f => /SETTLEMENT_SCREEN|ROSTER_SCREEN/.test(f.src || '') && f.offsetParent !== null) }; }, c1 && c1.id);
-  ok('K2' + tag + ' ONE TAP: its meat in the company\'s food, its hide a roll of HIDES in the stash, the kill gone, no clock, no card, no screen (' + tp.how + ')',
-    tp.how === 'a tap' && before.want > 0 && k2.food === before.food + before.want && k2.trade.join() === 'hides' && /g_hides/.test(k2.icon[0] || '') && k2.bag === before.bag + 1 && !k2.left && k2.t === before.t && k2.bats === before.bats && k2.mode === 'city' && !k2.meet && !k2.fight && !k2.page && !k2.settle,
+  const MS = (BohemiaCarcassData.meat_stash || {}), keepM = (MS.keep_h && MS.keep_h.value) * 60, hourM = MS.butcher_mins && MS.butcher_mins.value;
+  ok('K2' + tag + ' ONE TAP: an hour with the knives (' + k2.mins + ' min), its meat in the stash as ' + (k2.cuts || []).length + ' fresh cut(s) ' + JSON.stringify((k2.cuts || []).map(x => x.name)) + ', the food untouched, its hide a roll of HIDES in the stash, the kill gone, no card, no screen (' + tp.how + ')',
+    tp.how === 'a tap' && k2.food === before.food && k2.trade.join() === 'hides' && /g_hides/.test(k2.icon[0] || '') && k2.cuts.length >= 1 && k2.cuts.every(x => x.meat === 'meat' && x.fresh === keepM && x.base > 0 && /fresh, \d+h$/.test(x.name)) &&
+    k2.bag === before.bag + 1 + k2.cuts.length && !k2.left && k2.mins === hourM && k2.t >= before.t + hourM && k2.bats === before.bats && k2.mode === 'city' && !k2.meet && !k2.fight && !k2.page && !k2.settle,
     JSON.stringify({ before, after: k2 }));
   const v1b = await fr.evaluate(() => { render(); return { birds: BohemiaCarcass.sky().birds, flew: BohemiaCarcass.last().flew | 0, layer: !!document.getElementById('killrise') }; });
   ok('V1' + tag + ' NO VULTURES: nothing circles the kill, no lair birds; the two icons rose off it on their own layer, the map not redrawn for them',
@@ -138,9 +144,9 @@ async function legsOnce(tag) {
   const off = await fr.evaluate((c) => { for (const q of [[3, 0], [0, 3], [-3, 0], [0, -3], [3, 3], [-3, -3], [3, -3], [-3, 3]]) { const x = c.at[0] + q[0], y = c.at[1] + q[1]; if (cityWalkable(x, y) && !townGround(x, y)) { city.x = x; city.y = y; try { camHold(); render(); } catch (e) {} return [x, y]; } } return null; }, c4);
   const tp4 = c4 && off ? await tapKill(c4.id) : { how: 'NO KILL OR NO SPOT' };
   const k4 = await waitFor(() => fr.evaluate((id) => { const mine = (JSON.parse(localStorage.getItem('bohemia.bag.v1') || '[]') || []).filter(x => x.from === 'a kill'); const left = BohemiaCarcass.state().list.some(c => c.id === id);
-    const T0 = BohemiaCarcass.last().taken.slice(-1)[0] || {}; return !left && mine.length ? { trade: mine.map(x => x.trade), food: T0.food, at: [city.x, city.y], walking: !!TRAVEL } : null; }, c4 && c4.id), 30000, 300);
+    const T0 = BohemiaCarcass.last().taken.slice(-1)[0] || {}; return !left && mine.length ? { trade: mine.filter(x => x.trade).map(x => x.trade), cuts: T0.cuts, at: [city.x, city.y], walking: !!TRAVEL } : null; }, c4 && c4.id), 30000, 300);
   ok('K4 OFF FROM IT, STILL ONE TAP: three hyenas tapped three blocks off, the crew walks there and the walk\'s end takes the meat and the hide (' + tp4.how + ')',
-    tp4.how === 'a tap' && !!k4 && k4.trade.join() === 'hides' && k4.food > 0, JSON.stringify({ off, k4 }));
+    tp4.how === 'a tap' && !!k4 && k4.trade.join() === 'hides' && k4.cuts > 0, JSON.stringify({ off, k4 }));
 
   /* ---------------- K5: the stash full ---------------- */
   await fr.evaluate(() => { BohemiaCarcass.reset(); const cap = window.BohemiaCamp && BohemiaCamp.stashSlots ? BohemiaCamp.stashSlots() : 36, b = []; for (let i = 0; i < cap; i++) b.push({ id: 'knife', kind: 'weapon', cls: 'dagger', name: 'knife', price: 1 }); localStorage.setItem('bohemia.bag.v1', JSON.stringify(b)); });
@@ -148,12 +154,12 @@ async function legsOnce(tag) {
   const c5 = await lay('coyote', 2);
   const tp5 = c5 ? await tapKill(c5.id) : { how: 'NO KILL' };
   const k5a = await fr.evaluate((id) => { const c = BohemiaCarcass.state().list.filter(c => c.id === id)[0], T0 = BohemiaCarcass.last().taken.slice(-1)[0] || {};
-    return { left: !!c, goods: c ? c.goods.map(g => g.what) : null, food: T0.food, line: (document.getElementById('packline') || {}).textContent || '', full: BohemiaCarcass.last().full | 0, bag: (JSON.parse(localStorage.getItem('bohemia.bag.v1') || '[]') || []).length }; }, c5 && c5.id);
+    return { left: !!c, goods: c ? c.goods.map(g => g.what) : null, mins: T0.mins, cuts: T0.cuts, line: (document.getElementById('packline') || {}).textContent || '', full: BohemiaCarcass.last().full | 0, bag: (JSON.parse(localStorage.getItem('bohemia.bag.v1') || '[]') || []).length }; }, c5 && c5.id);
   await fr.evaluate(() => { const b = JSON.parse(localStorage.getItem('bohemia.bag.v1') || '[]'); b.splice(0, 2); localStorage.setItem('bohemia.bag.v1', JSON.stringify(b)); });
   const tp5b = c5 ? await tapKill(c5.id) : { how: 'NO KILL' };
-  const k5b = await fr.evaluate((id) => ({ left: BohemiaCarcass.state().list.some(c => c.id === id), trade: (JSON.parse(localStorage.getItem('bohemia.bag.v1') || '[]') || []).filter(x => x.from === 'a kill').map(x => x.trade) }), c5 && c5.id);
-  ok('K5 THE STASH FULL: the meat still goes in the food, the hide stays on the kill and the line says so; with room, one tap takes the hide',
-    tp5.how === 'a tap' && k5a.left && k5a.goods.join() === 'hide' && k5a.food > 0 && /stash is full/i.test(k5a.line) && k5a.full >= 1 && tp5b.how === 'a tap' && !k5b.left && k5b.trade.join() === 'hides', JSON.stringify({ k5a, k5b }));
+  const k5b = await fr.evaluate((id) => ({ left: BohemiaCarcass.state().list.some(c => c.id === id), trade: (JSON.parse(localStorage.getItem('bohemia.bag.v1') || '[]') || []).filter(x => x.from === 'a kill' && x.trade).map(x => x.trade), cuts: (JSON.parse(localStorage.getItem('bohemia.bag.v1') || '[]') || []).filter(x => x.from === 'a kill' && x.kind === 'meat').length }), c5 && c5.id);
+  ok('K5 THE STASH FULL: nothing taken and no hour spent (' + k5a.mins + '), the meat and the hide stay on the kill and the line says so; with room, one tap takes the cut and the hide',
+    tp5.how === 'a tap' && k5a.left && k5a.goods.join() === 'meat,hide' && !k5a.cuts && !k5a.mins && /stash is full/i.test(k5a.line) && k5a.full >= 1 && tp5b.how === 'a tap' && !k5b.left && k5b.trade.join() === 'hides' && k5b.cuts >= 1, JSON.stringify({ k5a, k5b }));
 
   /* ---------------- V3: gone after two game days ---------------- */
   await fr.evaluate(() => { BohemiaCarcass.reset(); localStorage.setItem('bohemia.bag.v1', '[]'); });

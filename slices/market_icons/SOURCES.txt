@@ -64,3 +64,5 @@ w_claymore (11/9, FIXES [the smith's shelf], rule 424(c), ask row 537): not a pa
 w_ditch_blade (11/9, FIXES [the smith's shelf], rule 424(c), ask row 537): not a pack tile; WEAPONS' own side render of reference/models/bohemia/item_ditch_blade.glb (records/target/cook_every_weapon/alone_ditch_blade/side.png) turned to the bag's diagonal (tools/bohemia_fixes_two_hand_shelf_icons_11_9_26.py)
 w_tow_chain (11/9, FIXES [the smith's shelf], rule 424(c), ask row 537): not a pack tile; WEAPONS' own side render of reference/models/bohemia/item_tow_chain.glb (records/target/cook_every_weapon/alone_tow_chain/side.png) turned to the bag's diagonal (tools/bohemia_fixes_two_hand_shelf_icons_11_9_26.py)
 a_guard_dog <- fight_rig/beast_feral_dog_shepherd.webp (CAMP FIVE 12/4: the fight's own Shepherd, 'stand' side on, trimmed into a square; tools/bohemia_camp5_the_dog_icon.py)
+g_meat <- pack_food_drink_and_cafe_props_002.png (WORLD 27 12/6, rule 522: a stand-in for a raw cut until a cook makes one)
+g_mystery_meat <- pack_16_loot_and_survival_props_020.png (WORLD 27 12/6, rule 522(d): the sack)

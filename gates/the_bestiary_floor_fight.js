@@ -85,7 +85,7 @@ const CH = (NE.champions && NE.champions.kinds) || {};
           if (out.kill) {
             const st = await fr.evaluate(() => BohemiaCarcass.state().list.slice(-1)[0].id);
             out.take = await fr.evaluate((id) => { const f0 = (wagonGet() || {}).food | 0; const ok = BohemiaCarcass.take(id); const bag = JSON.parse(localStorage.getItem('bohemia.bag.v1') || '[]');
-              return { ok, food: ((wagonGet() || {}).food | 0) - f0, hides: bag.filter(x => x.trade === 'hides' && x.from === 'a kill').length }; }, st);
+              return { ok, food: ((wagonGet() || {}).food | 0) - f0, cuts: bag.filter(x => x.kind === 'meat' && x.from === 'a kill').length, hides: bag.filter(x => x.trade === 'hides' && x.from === 'a kill').length }; }, st);   /* WORLD 27 12/6 (rule 522(a)): the meat goes in the stash as cuts */
           }
         } catch (e) { out.err = String(e).slice(0, 300); }
         runs[fac] = out;

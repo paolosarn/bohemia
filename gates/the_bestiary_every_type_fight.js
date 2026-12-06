@@ -168,9 +168,9 @@ const OUT = process.env.OUT || null;
             if (!o.kill) o.bugs.push('no kill on the map');
             else {
               o.take = await fr.evaluate((id) => { const f0 = (wagonGet() || {}).food | 0; const ok = BohemiaCarcass.take(id); const bag = JSON.parse(localStorage.getItem('bohemia.bag.v1') || '[]');
-                return { ok, food: ((wagonGet() || {}).food | 0) - f0, hides: bag.filter(x => x.trade === 'hides' && x.from === 'a kill').length }; }, o.kill.id);
+                return { ok, food: ((wagonGet() || {}).food | 0) - f0, cuts: bag.filter(x => x.kind === 'meat' && x.from === 'a kill').length, hides: bag.filter(x => x.trade === 'hides' && x.from === 'a kill').length }; }, o.kill.id);   /* WORLD 27 12/6 (rule 522(a)): the meat goes in the stash as cuts now, not the food */
               if (!o.kill.pic) o.bugs.push('the kill has no picture on the map');
-              if (!(o.take && o.take.ok && o.take.food > 0)) o.bugs.push('the take put no food in (' + JSON.stringify(o.take) + ')');
+              if (!(o.take && o.take.ok && o.take.cuts > 0)) o.bugs.push('the take put no meat in the stash (' + JSON.stringify(o.take) + ')');
             }
           } else if (o.look && o.left && !o.left.items && !(o.look.men[0] && (o.look.men[0].ghost))) o.bugs.push('the end screen left nothing of his band (' + JSON.stringify(o.bodies) + ')');
         } catch (e) { if (e) o.bugs.push('THREW ' + String(e && e.message || e).slice(0, 200)); }

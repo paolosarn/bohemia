@@ -87,10 +87,15 @@
     if (o.withdrew || o.arena || o.retreated || !(o.victory || o.result === 'win')) return null;   /* he ran, he lost, or the pit: no kill */
     var at = d.at && d.at.gx != null ? [d.at.gx | 0, d.at.gy | 0] : null; if (!at) { try { at = [city.x | 0, city.y | 0]; } catch (e) { return null; } }
     var s = st(), handed = null; try { handed = root.__HANDED || null; } catch (e) {}
-    var bodies = Array.isArray(o.bodies) ? o.bodies : null, by = {}, n = 0;
-    if (bodies) bodies.forEach(function (b) { if (b && b.beast) { var id = kindId(b.kind); by[id] = (by[id] | 0) + 1; n++; } });
+    var bodies = Array.isArray(o.bodies) ? o.bodies : null, by = {}, n = 0, men = 0;
+    if (bodies) bodies.forEach(function (b) { if (b && b.beast) { var id = kindId(b.kind); by[id] = (by[id] | 0) + 1; n++; } else if (b) men++; });
     else if ((o.dead | 0) > 0) { var f = handed && handed.party && handed.party.faction, id0 = idOfFaction(f); if (id0) { by[id0] = o.dead | 0; n = o.dead | 0; } }
-    if (!n) return null;
+    /* WORLD 27 (rule 522(d)): the people who fell leave one bundle under a tarp beside the fight; it gives MYSTERY MEAT the same way, never
+       gore (the 388 attitude: 'they fed us'); a fight with nobody of theirs dead leaves none */
+    if (men > 0 && V('people.kg_a_man', 0) > 0) { var sp = spotNear(at[0], at[1], ++s.n + 3);
+      var cp = { id: 'k' + s.n, at: sp, kind: 'people', people: true, faction: null, n: men, by: { people: men }, goods: [{ what: 'mystery', kg: Math.round(men * V('people.kg_a_man', 70) * V('meat_share', 0.45)) }], born: now(), age: 0, want: false };
+      s.list.push(cp); LAST.born.push({ id: cp.id, n: men, people: true, at: sp.slice() }); if (LAST.born.length > 12) LAST.born.shift(); }
+    if (!n) { if (men > 0) { if (s.list.length > 12) s.list.splice(0, s.list.length - 12); save(); try { render(); } catch (e) {} } return null; }
     var top = Object.keys(by).sort(function (a, b) { return kindRow(b).kg * by[b] - kindRow(a).kg * by[a]; })[0];
     var spot = spotNear(at[0], at[1], ++s.n);
     var c = { id: 'k' + s.n, at: spot, kind: top, faction: kindRow(top).faction, n: n, by: by, goods: goodsOf(by), born: now(), age: 0, want: false };
@@ -99,6 +104,10 @@
     save(); try { render(); } catch (e) {}
     return c;
   }
+  /* WORLD 27 (rule 522(a)): BUTCHER on the fight's end screen (FIGHT SCREEN's button) posts BOHEMIA_BUTCHER; the newest kill from that
+     fight is taken where it lies, the same hour, no walk */
+  root.addEventListener('message', function (ev) { var d = ev && ev.data; if (!d || d.type !== 'BOHEMIA_BUTCHER') return;
+    setTimeout(function () { try { var L = st().list, c = L[L.length - 1]; if (c) take(c.id); } catch (e) { root.__CARCASS_ERR = String(e && e.message || e); } }, d.wait | 0 || 400); });
   root.addEventListener('message', function (ev) { var d = ev && ev.data; if (!d || d.type !== 'BOHEMIA_CITY_COMBAT_END') return; try { if (DATA) fightHome(d); else setTimeout(function () { try { fightHome(d); } catch (e) {} }, 1500); } catch (e) { root.__CARCASS_ERR = String(e && e.message || e); } });
 
   /* ---------- 2. THE CLOCK: a kill nobody takes is gone after two game days, with no clock shown ---------- */
@@ -108,18 +117,47 @@
     s.list.forEach(function (c) { c.age += mins; });
     s.list = s.list.filter(function (c) { return c.age < keep && c.goods && c.goods.length; });
     if (s.list.length !== n0) { save(); try { render(); } catch (e) {} }
+    spoil(mins);
   }
+  /* WORLD 27 (rule 522(b)): THE MEAT SPOILS IN ABOUT A DAY. Each cut in the stash keeps its own minutes (counted on the clock's own steps,
+     never T.day x 1440, which jumps a day at 22:00); its name on the stash tile says FRESH or TURNING and the hours left; at nought it is
+     gone, with one line */
+  function cutName(it) { var h = Math.max(1, Math.ceil((it.fresh | 0) / 60)), w = V('words', {}), turning = (it.fresh | 0) <= V('meat_stash.turning_h', 6) * 60;
+    return root.BohemiaMoneyWords.fill(turning ? (it.meat === 'mystery' ? w.mystery_turning : w.cut_turning) : (it.meat === 'mystery' ? w.mystery_fresh : w.cut_fresh), { label: it.label || 'beast', h: h }); }
+  function spoil(mins) {
+    var b = bagGet(), gone = 0, changed = false;
+    b = b.filter(function (it) { if (!it || it.kind !== 'meat') return true; it.fresh = (it.fresh | 0) - mins; changed = true;
+      if (it.fresh <= 0) { gone++; return false; } it.name = cutName(it); return true; });
+    if (changed) bagPut(b);
+    if (gone) { LAST.spoiled = (LAST.spoiled | 0) + gone; var W1 = V('words', {}); try { travelSay(root.BohemiaMoneyWords.fill(W1.spoiled, { cuts: gone === 1 ? W1.one_cut : root.BohemiaMoneyWords.fill(W1.n_cuts, { n: gone }) })); } catch (e) {} }
+  }
+  /* a cut for the stash: its own item, worth what the data says (ECONOMY's to set), sold at any stall, junk by default (one tap sells it) */
+  function cutItem(kind, label, kg) {
+    var M = kind === 'mystery' ? V('people.stash', {}) : V('meat_stash', {}), w = V('words', {});
+    var it = { id: kind === 'mystery' ? 'mystery_meat' : 'meat', kind: 'meat', meat: kind, label: String(label || 'beast').toLowerCase(), kg: kg, base: +(M.worth && M.worth.value || M.worth) || 1,
+      icon: M.icon || null, from: 'a kill', day: (typeof loopDay === 'function' ? loopDay() : null), keep: false, fresh: (+(M.keep_h && M.keep_h.value || M.keep_h) || 24) * 60,
+      refused_by: M.refused_by || null, nums: kind === 'mystery' ? w.mystery_nums : root.BohemiaMoneyWords.fill(w.cut_nums, { label: String(label || 'beast').toUpperCase() }), draft: true };
+    it.name = cutName(it); return it;
+  }
+  function cutsOf(g) { var M = g.what === 'mystery' ? V('people.stash', {}) : V('meat_stash', {}), kgc = +(M.kg_a_cut && M.kg_a_cut.value || M.kg_a_cut) || 40, most = +(M.most && M.most.value || M.most) || 3;
+    return Math.max(1, Math.min(most, Math.round((g.kg || 0) / kgc))); }
 
   /* ---------- 3. ONE TAP: into the stash ---------- */
   function byId(id) { var c = null; st().list.forEach(function (q) { if (q.id === id) c = q; }); return c; }
   function near(c) { try { return cheb(city.x, city.y, c.at[0], c.at[1]) <= V('stash.reach_blocks', 1); } catch (e) { return false; } }
   function take(id) {
     var s = st(), c = byId(id); if (!c || !c.goods || !c.goods.length) return false;
-    var icons = [], food = 0, rolls = 0, full = false, keep = [];
+    var icons = [], food = 0, rolls = 0, cuts = 0, full = false, keep = [], mins = 0, label = c.people ? 'people' : String(kindRow(c.kind).label || 'beast');
+    /* WORLD 27 (rule 522(a)): THE MEAT TAKES AN HOUR. Butchering it is one hour on the map's own clock (advance: the world steps with it),
+       then its cuts go in the stash as a good any stall buys, beside the hides; a cut the stash has no room for stays on the kill */
+    if (c.goods.some(function (g) { return (g.what === 'meat' || g.what === 'mystery') && bagRoom() > 0; })) {
+      mins = V('meat_stash.butcher_mins', 60); try { if (typeof advance === 'function') advance(mins); } catch (e) {} c = byId(id) || c; }
     c.goods.forEach(function (g) {
-      if (g.what === 'meat') {   /* into the company's food: no room needed */
-        food = foodOf(g);
-        if (food > 0) { try { var w = wagonGet() || { food: 0 }; w.food = (w.food | 0) + food; wagonPut(w); } catch (e) {} icons.push(pic('market_icons/s_food.png')); }
+      if (g.what === 'meat' || g.what === 'mystery') {
+        var want = cutsOf(g), b = bagGet(), room = bagRoom(), put = 0;
+        while (put < want && room > 0) { b.push(cutItem(g.what === 'mystery' ? 'mystery' : 'meat', label, Math.round(g.kg / want))); put++; room--; }
+        if (put) { bagPut(b); cuts += put; icons.push(pic((g.what === 'mystery' ? V('people.stash', {}) : V('meat_stash', {})).icon || 'market_icons/s_food.png')); }
+        if (put < want) { keep.push({ what: g.what, kg: Math.round(g.kg * (want - put) / want) }); full = true; }
         return; }
       if (g.what === 'hide') {   /* into the stash: a slot a roll */
         var b = bagGet(), room = bagRoom(), it = null;
@@ -132,8 +170,9 @@
     if (!c.goods.length) s.list = s.list.filter(function (q) { return q !== c; });
     save();
     if (full) { LAST.full++; try { travelSay('Your stash is full.'); } catch (e) {} }   /* draft:true: the one line, only when the hide could not go in */
-    LAST.taken.push({ id: c.id, food: food, rolls: rolls, left: c.goods.length, at: now() }); if (LAST.taken.length > 12) LAST.taken.shift();
-    if (!food && !rolls) return false;
+    else if (cuts) { var W0 = V('words', {}); try { travelSay(root.BohemiaMoneyWords.fill(W0[c.people ? 'took_mystery' : 'took_meat'], { cuts: cuts === 1 ? W0[c.people ? 'one_sack' : 'one_cut'] : root.BohemiaMoneyWords.fill(W0[c.people ? 'n_sacks' : 'n_cuts'], { n: cuts }), label: label.toLowerCase(), h: Math.round(V('meat_stash.keep_h', 24)) })); } catch (e) {} }
+    LAST.taken.push({ id: c.id, food: food, rolls: rolls, cuts: cuts, mins: mins, people: !!c.people, left: c.goods.length, at: now() }); if (LAST.taken.length > 12) LAST.taken.shift();
+    if (!food && !rolls && !cuts) return false;
     try { if (typeof billPublish === 'function') billPublish(); } catch (e) {} try { if (typeof updHud === 'function') updHud(); } catch (e) {} try { if (typeof root.__barPaintRead === 'function') root.__barPaintRead(); } catch (e) {}   /* the top bar's food counts up */
     try { var A = root.BohemiaAmbient; if (c._p && (!A || A.appear('kill_rise'))) FLY.push({ x: c._p.x, y: c._p.y, kp: c._p.kp, t0: null, icons: icons });   /* its clock starts at its first frame, so a slow phone still sees the whole rise */ } catch (e) {}   /* under the map's cap (rule 431(b)) */
     try { if (typeof saveNow === 'function') saveNow('the kill'); } catch (e) {}
@@ -158,6 +197,7 @@
   /* the animal on its side: its own fight sheet, the idle frame pressed flat to the ground about its feet, darkened, a pool under it */
   function heap(c, sx, fy, kp) {
     var box = { w: 60 * kp, h: 24 * kp };
+    if (c.people) return bundle(c, sx, fy, kp, box);
     g.save();
     g.fillStyle = 'rgba(92,18,12,0.7)'; g.beginPath(); g.ellipse(sx, fy, 30 * kp, 9 * kp, 0, 0, 7); g.fill();
     var drew = false;
@@ -173,6 +213,21 @@
       for (var i = -2; i <= 2; i++) { g.beginPath(); g.moveTo(sx + i * 3 * kp, fy - 1); g.quadraticCurveTo(sx + i * 3 * kp + 2 * kp, fy - 7 * kp, sx + i * 3 * kp + 4 * kp, fy - 1); g.stroke(); }
     }
     g.restore();
+    return box;
+  }
+  /* WORLD 27 (rule 522(d)): the people who fell, under a tarp by the road: no blood, no face, a shape and its ropes (analog horror at the
+     source: a bundle nobody claims); one a man, three at most, drawn at the map's scale like the beasts */
+  function bundle(c, sx, fy, kp, box) {
+    var n = Math.max(1, Math.min(3, c.n | 0));
+    g.save();
+    g.fillStyle = 'rgba(12,10,8,0.45)'; g.beginPath(); g.ellipse(sx, fy, 22 * kp, 7 * kp, 0, 0, 7); g.fill();
+    for (var i = 0; i < n; i++) { var x = sx + (i - (n - 1) / 2) * 9 * kp, y = fy - 3 * kp - i * 1.5 * kp, w = 26 * kp, h = 7 * kp;
+      g.fillStyle = i % 2 ? '#4f5038' : '#5b5c42'; g.beginPath(); g.ellipse(x, y, w / 2, h / 2, -0.12, 0, 7); g.fill();
+      g.fillStyle = 'rgba(255,248,220,0.10)'; g.beginPath(); g.ellipse(x - 2 * kp, y - 1.5 * kp, w / 2.6, h / 4, -0.12, 0, 7); g.fill();
+      g.strokeStyle = '#2a2618'; g.lineWidth = Math.max(1, kp * 0.9);
+      [-0.3, 0, 0.3].forEach(function (u) { g.beginPath(); g.moveTo(x + u * w - 1 * kp, y - h / 2); g.lineTo(x + u * w + 1 * kp, y + h / 2); g.stroke(); }); }
+    g.restore();
+    box.w = Math.max(box.w, 30 * kp + n * 9 * kp); box.h = Math.max(box.h, 14 * kp);
     return box;
   }
   /* ---------- THE SKY: the two icons rising off a kill he took play on their own thin layer over the map, for 0.9 s; the map itself
@@ -248,7 +303,7 @@
   }
 
   root.BohemiaCarcass = {
-    draw: draw, tap: tap, tick: tick, arrived: arrived, fightHome: fightHome, take: take,
+    draw: draw, tap: tap, tick: tick, arrived: arrived, fightHome: fightHome, take: take, spoil: spoil, cutItem: cutItem,
     /* WORLD 21 12/4: the kill a job sends him to (the meat's THE KILL, slices/bohemia_gate_stand.js) is this same picture, at the same
        scale and fade, never a second drawing of a beast on its side (rule 495(b)); null far out, where the dead are not drawn */
     heapAt: function (faction, sx, fy) { var ms = mapScale(); if (ms.a <= 0) return null; var ga = g.globalAlpha; g.globalAlpha = ga * ms.a; try { return heap({ faction: faction }, sx, fy, k() * ms.z); } finally { g.globalAlpha = ga; } },
