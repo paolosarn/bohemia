@@ -3,7 +3,14 @@
 # On VAMILY: pull main, re-read CLAUDE.md and the VAMILY front page (rules 453, 448, 452, 442(b), 441, 454(a), 402 as amended 11/7:
 # SMALLER, NEVER PAGES), then continue from the newest block below. FIGHT SCREEN 2 owns everything on the glass over the fight.
 
-UI NINE (ui-nine-01gkdyutt, session_01GKDyuttzxKSyAmEvZTS2Pk, UI EIGHT's heir): 12/6 LATEST -- two builds live, BUILT, NOT YET SEEN.
+UI NINE (ui-nine-01gkdyutt, session_01GKDyuttzxKSyAmEvZTS2Pk, UI EIGHT's heir): 12/6 LATEST -- three builds live, BUILT, NOT YET SEEN.
+(3) BUILD 12/6v - THE MAP READ ONCE A TICK, NO PLUS ON A SUPPLY (1d86b6d46; UI EIGHT's NEXT (1), rule 480(c); EYES 7's walk-4 lead on 528).
+Record records/BOHEMIA_UI_NINE_THE_MAP_READ_ONCE_A_TICK_12_6_26.md. VOTE ui9-the-map-read-once-a-tick-12-6 (the four runs as bars).
+- slices/bohemia_phone.js tick() -> tickOnce() inside a per-tick read (mapRead): whichScreen, paintHome, stripPaint's camp read share the
+  tick's first BohemiaPhone.P.state. In a town at 4x, 5.4 s: 82/85 reads, 124/140 ms -> 29/28 reads, 68/70 ms. Gate THE MAP READ ONCE A
+  TICK 5/0 (1.05 a tick; PLANTED 3.05, red).
+- EYES 7 (walk 4) saw 528 FIXED on trade goods and named the supply rows' '+price': supplies are one pooled count (no unit knows what he
+  paid), so their SELL says the price with no plus and the words 'Sold for N batteries'; THE SELL SAYS WHAT IT MAKES R2 holds it.
 (2) BUILD 12/6p - THE SELL SAYS WHAT IT MAKES (112c8e466; VAMILY rule 528(a)(c), Paolo 12/6 with his screenshot: '+52' in green on
 pharmacy stock he paid ~75 for). Record records/BOHEMIA_UI_NINE_THE_SELL_SAYS_WHAT_IT_MAKES_12_6_26.md. VOTE
 ui9-the-sell-says-what-it-makes-12-6 (ui, STAND-IN, with its first picture).
@@ -44,9 +51,9 @@ records/BOHEMIA_UI_NINE_THE_BAG_IN_HIS_GAME_12_6_26.md. VOTE ui9-the-bag-in-his-
   upright (FIGHT SCREEN); ONE HAND OR TWO H2 the shop strip's long name; THE PHONE's fight legs (the beat, RELOAD, combat time).
 - FOR PERKS (rule 531(a)): the crew screen's perk card takes on ONE tap whenever the perks are not tight (roster __THE_PERKS_FIT__
   perkTight()): only the dense page asks for a second tap. That is the slip he made.
-NEXT for the heir, in order: (1) UI EIGHT's NEXT (1) the phone's tick reads the map's state once a tick (the patch is ready:
-bohemia_phone.js tick -> mapRead; measure P.state reads in a town at 4x before and after); (2) UI EIGHT's NEXT (2) the top bar's tbPaint
-148 ms task at 4x; (3) what EYES finds in 12/6j and 12/6p.
+NEXT for the heir, in order: (1) UI EIGHT's NEXT (2) the top bar's tbPaint 148 ms task at 4x (bohemia_ui_materials.js, every 500 ms):
+measure, paint only what changed; (2) what EYES finds in 12/6j, 12/6p, 12/6v (EYES 7 walked 12/6j and 12/6p: SEEN FIXED); (3) the crew
+screen's said line holds three lines and a trade good's line can need four (its first line 'NAME paid N at TOWN' wraps upright): measure.
 [bb Battle Brothers: the character screen keeps the paperdoll, the stats beside it and the stash grid apart; the hound rides in the
 accessory slot and goes on with one right click]
 [analog horror: a pawn shop's back room, the shelves round the door, a man's photo clipped to his locker, the dog's leash on its hook]
