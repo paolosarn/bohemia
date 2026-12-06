@@ -1016,6 +1016,27 @@ def render_tall(TT, quick=False):
     T._LAST['town'] = None
 
 
+PLACED_DOORS = ('train', 'dogs')
+def place_doors(names=None):
+    """WORLD 29 12/6 (rule 545, 'every shop is where it looks like it is'): the kennel's and the yard's doors follow their boxes in every
+    shape. MEASURED: ARENA THREE's re-lay of the Mob (12/6zzzl) re-found the yard where the two cars stood, but the ship kept every door
+    already shipped, so the yard's keeper stood at its old door 400 px away in the open. The ship now always writes a placed place's door
+    from its box; this pass mends a picture shipped before (no render needed): python3 <this> doors [Town ...]"""
+    import bohemia_cook_every_town_tall_and_wide_10_26_26 as T
+    import bohemia_cook_every_town_its_own_screen_10_25_26 as V
+    manp = os.path.join(V.SHIP, 'settlement_ground.json'); man = json.load(open(manp)); moved = []
+    for n, e in man['towns'].items():
+        if names and n not in names: continue
+        for sh in ('wide', 'tall', 'tall_left', 'tall_right'):
+            w = e.get(sh)
+            if not w or not w.get('boxes') or not w.get('doors'): continue
+            d = T.doors_of(w.get('hotspots') or {}, w['boxes'], e.get('tier') or 'town')
+            for k in PLACED_DOORS:
+                if k in d and w['doors'].get(k) != d[k]: moved.append('%s %s %s %s -> %s' % (n, sh, k, w['doors'].get(k), d[k])); w['doors'][k] = d[k]
+    json.dump(man, open(manp, 'w'), indent=1)
+    print('  the placed places\' doors:', moved or 'all at their boxes', flush=True)
+
+
 def ship(TT):
     """the pictures and their measures into the screen's files: the wide by RUN FIVE's ship (its doors kept, the new boxes' doors
     added), the two phone sides by RUN FIVE's and the four layouts' ship, the plain upright cut from the plain drawing at the plan's
@@ -1038,7 +1059,7 @@ def ship(TT):
         for t in wide:
             w = man['towns'][t['name']]['wide']; d = T.doors_of(w['hotspots'], w['boxes'], t['tier'])
             for k, p in d.items():
-                if k not in w['doors']: w['doors'][k] = p                   # the new places' doors (the shops' kept as shipped)
+                if k not in w['doors'] or k in PLACED_DOORS: w['doors'][k] = p   # the new places' doors (the shops' kept as shipped); WORLD 29: a placed place's door follows its box
             meta = json.load(open(os.path.join(OUT8, 'wide', t['slug'] + '.json')))
             json.dump(meta, open(os.path.join(R, 'records/target/cook_town_screens/wide/render', t['slug'] + '.json'), 'w'), indent=0)   # the scene the gates and the glide read
         json.dump(man, open(manp, 'w'), indent=1)
@@ -1133,6 +1154,7 @@ if __name__ == '__main__':
         import fcntl; _lock = open('/tmp/bohemia_cook_render_v2.lock', 'w'); fcntl.flock(_lock, fcntl.LOCK_EX)
         render_tall(towns_wanted(rest), quick='--quick' in rest)
     elif cmd == 'ship': ship(towns_wanted(rest))
+    elif cmd == 'doors': place_doors(set(r for r in rest if not r.startswith('--')) or None)
     elif cmd == 'sheet': sheet(rest[0], rest[1])
     else: print(__doc__)
     sys.stdout.flush(); os._exit(0)

@@ -3854,7 +3854,11 @@ function shutTap(k){
   folkList().forEach(function(p){ if(!p.crowd) return; var d = Math.abs(p.x - cx) + Math.abs(p.y - cy) * .6; if(d < bd){ bd = d; who = p; } });
   window.__SHUT_TAPPED = { k: k, line: line, who: who ? 'crowd' + who.slot : null, near: (S.place && S.place.near && S.place.near[k]) || null };   /* what the gate reads */
   if(who){ openPerson(who, line); return; }
-  var kk = ORDER.filter(function(o){ return VAR.boxes[o] && o !== 'lot' && o !== 'build'; })[0]; if(kk) openB(kk, line);
+  /* WORLD 29 12/6 (VAMILY rule 545, 'every shop is where it looks like it is'): with nobody in the street the nearest keeper says it,
+     in his own mouth, and his shop does not open (a finger on the shut barber opened the HALL's sheet: another shop than the one tapped) */
+  var kk = ORDER.filter(function(o){ return VAR.boxes[o] && o !== 'lot' && o !== 'build'; })[0]; if(!kk) return;
+  S.open = 'shutsay'; var body = document.getElementById('sbody'); body.textContent = ''; body.appendChild(speak(kk, line));
+  document.getElementById('sheet').classList.add('on'); post('talk', {who:'keeper:' + kk, line:line, shut:k});
 }
 /* ==== end THE SHUT SHOP ANSWERS ==== */
 function pickVariant(onlyPic){   /* __THE_TOWNS_WIRED_TALL_AND_WIDE__: onlyPic, the flip: the picture and its boxes, never the traits or the shelf */

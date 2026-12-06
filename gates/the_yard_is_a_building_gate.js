@@ -42,7 +42,7 @@ const G = J('slices/settlement_ground_towns/settlement_ground.json').towns;
 const YARDS = F.stations.pictured.train.towns.slice();
 const FORTS = ['Caravans', 'Cartel', 'Mob', 'Network', 'Remnants'];
 /* a yard town whose pictures are still being drawn again: printed OWED with its owner (never passed), struck the build its pictures ship */
-const OWED_PICTURES = { Caravans: 'WORLD TWENTY-NINE, its next build (re-rendering)', Cartel: 'WORLD TWENTY-NINE, its next build (re-rendering)', Mob: 'WORLD TWENTY-NINE, its next build (re-rendering; ARENA THREE\'s rule 548 re-lay of the Mob carries the same yard)' };
+const OWED_PICTURES = { Cartel: 'WORLD TWENTY-NINE, its next build (re-rendering)' };
 
 function statics() {
   console.log('\n-- static --');
@@ -141,7 +141,7 @@ async function pages() {
           await p.tap('#yard-pick .cell[data-pick="RAUL BARAJAS"]').catch(() => {}); await p.waitForTimeout(400);
           const again = await p.evaluate(() => { const b = document.querySelector('#yard-pick .mp-go button.mp-fight'); return { dis: !!(b && b.disabled), txt: b ? b.textContent : '' }; });
           const R = after.store['RAUL BARAJAS'];
-          P4 = { good: before.dis && /PICK SOMEBODY/.test(before.txt) && before.lessons === 1 && !mid.dis && /THE LONG DRILL/.test(mid.txt) && mid.txt.indexOf(String(mid.price)) >= 0 && /Raul Barajas, level 4/.test(mid.said) && before.bats - after.bats === mid.price && R && R.mult === 1.2 && R.left === 5 && again.dis && /DRILLING/.test(again.txt),
+          P4 = { good: before.dis && /PICK SOMEBODY/.test(before.txt) && before.lessons === 1 && !mid.dis && /THE LONG DRILL/.test(mid.txt) && mid.txt.indexOf(String(mid.price)) >= 0 && /Raul Barajas/.test(mid.said) && mid.said.indexOf(String(mid.price)) >= 0 && before.bats - after.bats === mid.price && R && R.mult === 1.2 && R.left === 5 && again.dis && /DRILLING/.test(again.txt),
             say: 'before a pick "' + before.txt + '" (off ' + before.dis + '); RAUL: "' + mid.txt + '", the keeper "' + mid.said.slice(0, 70) + '"; paid ' + (before.bats - after.bats) + ' of ' + mid.price + ', kept ' + JSON.stringify(R) + '; picked again "' + again.txt + '" (off ' + again.dis + ')' };
         }
       }
