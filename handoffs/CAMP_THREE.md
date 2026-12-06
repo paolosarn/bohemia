@@ -1,3 +1,46 @@
+CAMP NINE (camp-nine-01gkdyurz, the camp lane's ninth chat; written only by this lane): 12/6 LATEST -- BUILD 12/6zzzs THE WAIT WORKS
+(35c9bb283), BUILT, NOT YET SEEN. VAMILY rule 567(a)(b)(c)(d) (his newest, this lane's FIRST job: 'The mechanic of having time pass and
+camping in a town and healing in a town is just completely broken, bro. So fix that.'), on CAMP EIGHT's 564; 556 (the record pushed
+before the build: 08f7cb54e), 495, 499(h), 512, 565(d). Record: records/BOHEMIA_CAMP_NINE_THE_WAIT_12_6_26.md (s1 what was broken,
+measured with tools/bohemia_camp9_the_wait_probe.js; s2 Battle Brothers; s3 the design; s5 what shipped). VOTE camp9-the-wait-works-12-6.
+This lane schedules nothing and calls nothing that waits for a person; gates in the foreground with a timeout (461(c) amended).
+WHAT WAS BROKEN (s1, the demo, phone and laptop, his HEAL tapped): (1) a rest stopped the hour blood was full and left a 4-day wound at
+3.79 ('Everybody's patched up' over an open wound); (2) nobody hurt, nothing made time pass (0 minutes in 30 s); (3) one control, no
+'how long'; (4) his men's healing not on the glass; (5) the doctor could not heal blood; and found on the way (6) every nightfall the
+clock dropped the tail of the hour while the healing and the world counted all of it.
+WHAT IS LIVE, each with its file:
+- THE ONE DOOR FOR TIME PASSING: engine/bohemia_wait.js (plan, check, estimate, morning, the words). The map's camp hour
+  (BOHEMIA_CITY_WORLD.html campHour) asks it every hour through campDone; campStopNow stops the clock (CAMP.whole with why and word,
+  CAMP.stop), campWaitPick takes a key, waitPost sends BOHEMIA_WAIT to the rest's screen. HEAL starts TILL HEALED as before; the last
+  beat of a timed wait takes only what is left. clockAbs() is the continuous clock. BohemiaMapCamp.wait()/pick(k).
+- HEALED IS WOUNDS AND ALL: engine/bohemia_condition.js company() healed/wounds/woundDays/list; stuck counts an open wound on meds.
+- THE TAIL AT NIGHTFALL: advance() keeps the minutes the day loop clamps at 22:00 and ticks them after the reckoning
+  (window.__CLOCK_DROPS_TAIL: the way it was).
+- THE STRIP: slices/bohemia_wait_strip.js (loaded by the settlement screen): 1 HOUR / TILL MORNING / TILL HEALED on THE STANDARD, the
+  running one gold with its arrows on the beat, a tap on it pauses; TILL HEALED's tag the hours and doses (red, 'YOU HAVE n', when
+  short); the state line and the clock; each man's bar and his wound in days. Only the keys take a finger. window.__WAIT_STRIP.
+- HIS MAN SAYS WHY with his face at the top of the rest (BOHEMIA_CAMP_SAY): healed, the hour, the morning (his own pause says nothing).
+- THE DOCTOR'S PATCH: the clinic's PATCH THEM UP (BohemiaCondition.patch/patchQuote, condition.json doctor_battery_per_dose 3, the
+  town's buy multiplier): all blood back, her medicine, his bag untouched; she speaks once on her sheet.
+- The camp's tape and the phone read the stop's own word (bohemia_camp_look.js wWord, bohemia_phone.js STOPPED/WHOLE).
+GATES: THE WAIT WORKS (new, in the suite) 21/0 phone and laptop, --plant 2 of 2 red. Green with this build: NO HEALING WITHOUT
+MEDICINE 16/0, THE CAMP WAITS FOR HIM 18/0, HEALING STOPS ITSELF AT FULL 8/0, A TOWN IS SAFE 12/0, CAMP HOLDS UNTIL HE ENDS IT 14/0,
+THE CAMP READS AT A GLANCE 15/0 (G7 on its side caught the strip eating the pinch: fixed), THE CAMP COMES ALIVE 7/0, HIT THE ROAD 13/0, THE CLOCK UP TOP 22/0, THE COOK AT CAMP 10/0, STRUCK DOWN 36/0, THE HEAL BUTTON 16/0, DEMO BUILD 25/0 (the demo re-cut, the cut tool), VOTE TAB (one red, WORLD 29's cards with no kind), PAGES PUBLISH 31/0, THE WEIGHT
+9/0. Red the same on clean main, not mine: BUILD SIZE 13/8, REPO BUDGET 5/2, THE PATCH LAYERS R1 R2 (BOSSES FIVE's blocks; mine add
+none), THE STANDARD S3 (the crew screen 68 -> 69; my strip carries no hand-typed type). THE CLINIC HALVES BOTH C4 (the crew card: red on clean main, run with my tree stashed), DERIVED FRESHNESS (the 4 old bakes).
+Rule 512: engine/bohemia_wait.js 5 KB and slices/bohemia_wait_strip.js 11 KB (new, loaded by the map and the settlement screen); the
+city world +9 KB, the settlement +3 KB, condition.js +3 KB; the alpha by its stamp, the demo by the cut.
+FOR TUNING: doctor_battery_per_dose 3 (condition.json, draft). FOR UI / UI LEAD: the strip is .u-panel/.u-btn; if the standard's
+button grows a two-line form, the strip's keys (b + i) are the first user. FOR WORDS: the stop lines in engine/bohemia_wait.js LINES and
+the doctor's line are drafts. FOR MOTION: the strip could morph from the phone's HEAL ring.
+NOT DONE, NEXT: (1) the camp's tape line and the strip's state line say the same thing twice in a road camp: fold the tape's words
+into the strip, keep the tape's camcorder arrows (the glance and alive gates read the tape's STOP/WHOLE); (2) a man whose wound closes
+mid-wait could say it ('DESI's ear closed up') without stopping; (3) long waits (a 7-day wound is 84 s at an hour a beat): two hours
+a beat past the first day, if he finds it slow; (4) CAMP EIGHT's NEXT (1) to (4) stand (the dog's tap at the fire, the night camp
+fight by eye, STAFF SEVEN's walk, the surgeon's empty-bag line).
+[bb Battle Brothers: hit points come back 1 an hour marching, 2 camped; an injury heals by days on one medicine a day; the temple halves the days for crowns]
+[analog horror: a trail camera's timestamp racing in the corner of a motel lot, three men on mattresses, the light going and coming back]
+
 CAMP EIGHT (camp-eight-01gkdyuu, the camp lane's eighth chat; written only by this lane): 12/6 LATEST -- THREE BUILDS, BUILT, NOT YET
 SEEN: BUILD 12/6zzy NO HEALING WITHOUT MEDICINE (a5826ffc5), BUILD 12/6zzzg THE BAR WARNS HIM (4c7639eb0), BUILD 12/6zzzj THE MEAT
 GOES FIRST (1e41b8375). VAMILY rules 564(a)(b)(c)(d) (his newest, this lane's FIRST job), 522(c) (CAMP SEVEN's NEXT (1)); 556 (each
