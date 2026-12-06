@@ -194,6 +194,7 @@ GOLDEN PAGE; the city 6.82 -> 6.61 MB, pasted pairs 155 -> 139. VOTE plumber9-th
     (bohemia_bq_tests.js, bohemia_quest_runtime_tests.js, bohemia_watch.js), their owners name or retire them.
 records/BOHEMIA_PLUMBER_NINE_THE_PUBLISHERS_READ_11_27_26.md s11
 
+UI NINE (ui-nine-01gkdyutt): 12/6 LATEST -- 12/6j THE BAG IN HIS GAME, THE DOG ON HIS BELT (rule 519 SOS: found in his own game, his numbers no longer over his body with a full stash, the stash round the phone, the dog's buy opens the crew screen on the man who has it, BELT (DOG), one tap puts a dog on; 2ccf5321b), BUILT, NOT YET SEEN. Gate THE BAG IN HIS GAME 15/0. Its block is handoffs/UI_FOUR.md.
 UI SEVEN (ui-seven-01gkdyuw): 12/4 LATEST -- 12/4zr THE BIG HOUSES SAY THEIR PRICE (rule 506(b) read on the map plate, the held finger, the phone and the board label, on JOBS 4's number and words; d63eb21df) and 12/4zzb HIS WEIGHT IS A PICTURE (the crew screen's armour line a bar; 139bcc8ed); both BUILT, NOT YET SEEN. The settings card's hitch measured, not fixed. Its block is handoffs/UI_FOUR.md.
 UI SIX (ui-six-01gkdyus): 12/2 LATEST -- HANDOFF READY. 12/2t THE BAG AND THE MAN (rule 508: the crew screen's one BAG / LEVEL UP flip, fc76e0de4), 12/2r THE ROUND READS (8897026d0), 12/2s ONE DOOR, ONE GROW; all BUILT, NOT YET SEEN. Its block is handoffs/UI_FOUR.md.
 In a town the phone's top line: a man, a pinned note (its jobs), a crate, lit for what came in since his last visit, else the days; a padlock where

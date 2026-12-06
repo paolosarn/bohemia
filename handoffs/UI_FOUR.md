@@ -3,6 +3,38 @@
 # On VAMILY: pull main, re-read CLAUDE.md and the VAMILY front page (rules 453, 448, 452, 442(b), 441, 454(a), 402 as amended 11/7:
 # SMALLER, NEVER PAGES), then continue from the newest block below. FIGHT SCREEN 2 owns everything on the glass over the fight.
 
+UI NINE (ui-nine-01gkdyutt, session_01GKDyuttzxKSyAmEvZTS2Pk, UI EIGHT's heir): 12/6 LATEST -- BUILD 12/6j - THE BAG IN HIS GAME, THE
+DOG ON HIS BELT (2ccf5321b), BUILT, NOT YET SEEN (VAMILY rule 519(a)(b)(c) SOS, first in line; rules 495, 512, 480(c)). Record
+records/BOHEMIA_UI_NINE_THE_BAG_IN_HIS_GAME_12_6_26.md. VOTE ui9-the-bag-in-his-game-12-6 (ui, STAND-IN: before, now, the dog).
+- FOUND IN HIS GAME, NOT A CLEAN CREW: the demo played the way he plays it on a phone (published site, real touches, the stranger's kit):
+  NEW GAME, the kennel's dog, fights on AUTO, LOOT ALL, a level waiting, the stash full (36), the crew screen through the phone's CREW.
+  THE BREAK: the BAG side with a full stash reached the fitter's 4th step (slices/bohemia_ui_no_scroll.js placeStats: his eight in the
+  doll's open middle); in the game that middle is HIM (html.bm-camp-live, the town or camp draws his body there), so his numbers lay over
+  his body, 230 px wide, the words cut. Under it: the phone's gap (bohemia_phone.js #stash padding-right upright) took the phone's width
+  off the whole stash (4 across, 9 rows) while the room above the phone stood empty. ALSO: a weapon's card under the phone; a crew
+  screen opened over a building's sheet had no DONE (the phone stepped aside under it). NOT broken, checked: LEVEL UP with a level (8
+  picks, RAISE THEM, perks), the flip, every slot's tap, a two-hander refused when the full stash has no room for the shield.
+- FIXED AT THE ROOT: __THE_STASH_GOES_ROUND_THE_PHONE__ (one hidden grid cell #bag > i.ns-hole where the phone stands, the grid flows the
+  pieces round it: 8 across above, 5 beside; in the game's look his eight never go over him, the last step is two short columns ns-st2);
+  __THE_CARD_CLEAR_OF_THE_PHONE__ (bohemia_ui_weapon_card.js); the phone never steps aside under a crew screen (bohemia_phone.js away).
+- THE DOG (rule 519(a)(b)): the kennel's buy names WHO (slices/bohemia_dog_stall.js whoHas: CAMP's module, NOTE on CAMP's board), the dog
+  man says his own word and the man who got it says it from his own face (DOG_STALL.manSays), the crew screen opens on him
+  (DOG_STALL.crewOn -> BohemiaCrewDoor select/say/slot), his belt lit. The slot reads BELT (DOG); ONE tap on a dog in the stash puts it
+  on the man shown (CAMP SIX's dog lines then name whose belt). An empty belt's faint dog was tried and taken out (one picture past THE
+  COMPANY SCREEN's budget, 112 of 111).
+- GATE THE BAG IN HIS GAME 15/0 (new, in the suite, ~7 min): a new game, the kennel, a real fight, a level, a full stash, upright, then his
+  save on its side; PLANTED the old fitter: his eight over his body, red. RE-AIMED with reasons: THE DOG FOR SALE 12/0, THE DOG BREAKS
+  LOOSE 8/0, THE KENNEL AND THE YARD OPEN 12/0 (it shuts the crew screen the buy opens; the bare page's placeholder company put back).
+  NOT MINE, NAMED: WHAT YOU BUY GOES ON THE MAN C1 C2 red on main's own files too (RUN TWO); SCROLLING IS ILLEGAL N7 the fight's #skills
+  upright (FIGHT SCREEN); ONE HAND OR TWO H2 the shop strip's long name; THE PHONE's fight legs (the beat, RELOAD, combat time).
+- FOR PERKS (rule 531(a)): the crew screen's perk card takes on ONE tap whenever the perks are not tight (roster __THE_PERKS_FIT__
+  perkTight()): only the dense page asks for a second tap. That is the slip he made.
+NOW: rule 528 THE SELL NUMBER (engine/bohemia_stall_prices.js sellRead + records/target/bb/stall_prices.json sell_green_at, then the
+stall, the smith's bag, the strip, the crew screen's good line); then UI EIGHT's NEXT (1) the phone's tick reads the map's state once.
+[bb Battle Brothers: the character screen keeps the paperdoll, the stats beside it and the stash grid apart; the hound rides in the
+accessory slot and goes on with one right click]
+[analog horror: a pawn shop's back room, the shelves round the door, a man's photo clipped to his locker, the dog's leash on its hook]
+
 UI EIGHT (ui-eight-01gkdyus6, session_01GKDyus6ZAxqDGYxrqyxxRT, UI SEVEN's heir): 12/5 LATEST -- BUILD 12/5w - THE SETTINGS CARD OPENS IN ONE
 PAINT (399d09cab), BUILT, NOT YET SEEN (UI SEVEN's NEXT (1) and (2), in order; rules 480(c), 482, 495, 512). Record
 records/BOHEMIA_UI_EIGHT_THE_SETTINGS_CARD_OPENS_IN_ONE_PAINT_12_5_26.md. VOTE ui8-the-settings-card-12-5.
