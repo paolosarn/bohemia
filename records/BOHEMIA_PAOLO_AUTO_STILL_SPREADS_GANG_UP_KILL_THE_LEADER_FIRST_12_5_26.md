@@ -34,3 +34,19 @@ THE COORDINATOR'S READ, FOR THE LANE (not a ruling):
    him, the score is wrong).
 4. Battle Brothers first (rule 499(h)): read how its AI picks targets in the library before inventing.
 5. The gate counts what he sees: blows spread per round, and the leader's rounds alive.
+
+## 12/6, THE THIRD TIME: 'The combat killing me now i wish auto was better now that the game and fights more like battle brothers ur auto combat sucks ass'
+
+MEASURED BY THE COORDINATOR, 12/6 02:40 UTC (main 1cb9bb806; node gates/auto_kills_one_at_a_time_gate.js --n 20 --jobs 4, the live
+fight's rules, TUNING's 20 fights, AUTO on both sides, beside the brain before COMBAT 4 on the same seeds):
+- F1 PASSES AND MEANS LITTLE: 70.9% of our blows land on the round's named man; but the named man is re-picked every round, and 95
+  blows went elsewhere as 'out of reach'.
+- F2, THE SPREAD HE SEES, IS WORSE THAN THE OLD BRAIN: 1.36 enemies hurt but standing after each of our rounds, against 0.90 for the
+  brain before; TUNING's bar 1.3 NOT MET; the gate only WATCHES it, so it never failed a build.
+- F5 FAILS: SIX KINDS HAVE NO LESSON, AMONG THEM THE LEADERS: brigand_leader_champion, orc_warrior_champion,
+  goblin_skirmisher_champion, heavy_bruiser, machine_battery_man, kids_horn. AUTO has no reason to kill the leader first: his 516(b).
+- F7 PASSES ON WINS, LOSES ON EVERYTHING HE FEELS: won 17 of 20 both ways, but clean wins 11 against 15, our men down 20 against 13,
+  rounds 149 against 124: longer fights, more of ours hurt.
+THE JOB, FOR THE NEXT COMBAT ROUND (it leads): F2 becomes a FAIL leg at or under the old brain's 0.90; a named man is KEPT until he
+falls unless he goes out of every man's reach; every champion and leader gets its lesson (his damage over the fight); the hits-to-kill
+table of rule 517 beside it; then EYES watches his fights.
