@@ -53,10 +53,13 @@ const srv = http.createServer((rq, rs) => {
   await S.evaluate(() => localStorage.setItem('bohemia.main.v1', JSON.stringify({ look: 'main', name: 'CHUY', parts: { skin: 'tan', hair: 'temple_taper', colour: 'black', beard: 'goatee', mark: null }, made: true, at: Date.now() - 5000 })));
   await S.click('#sbody .act:has-text("The mirror")'); await p.waitForTimeout(2600);
   const mk = await p.evaluate(() => { const w = document.getElementById('mainmaker'); return w ? { up: true, armed: w.dataset.armed === '1', go: (w.querySelector('.go') || {}).textContent || '',
-    tiles: w.querySelectorAll('.tile').length, faceEd: document.getElementById('faceEd').classList.contains('on') } : { up: false }; });
+    tiles: w.querySelectorAll('.tile').length, tabs: w.querySelectorAll('.tab').length, faceEd: document.getElementById('faceEd').classList.contains('on') } : { up: false }; });
   const m0 = await S.evaluate(() => window.__MAIN_MAKER ? JSON.parse(JSON.stringify(window.__MAIN_MAKER)) : null);
-  ok('sit, tap The mirror: the same maker as the start opens over the whole glass, DONE at the thumb, the old face maker shut', mk.up && mk.armed && mk.go === 'DONE' && mk.tiles >= 10 && !mk.faceEd && m0 && m0.mode === 'barber', JSON.stringify(mk));
+  ok('sit, tap The mirror: the same maker as the start opens over the whole glass, DONE at the thumb, the old face maker shut', mk.up && mk.armed && mk.go === 'DONE' && mk.tiles >= 5 && mk.tabs >= 6 && !mk.faceEd && m0 && m0.mode === 'barber', JSON.stringify(mk));
   ok('  it opens on the man he is (his parts: ' + (m0 && m0.parts ? m0.parts.hair + ', ' + m0.parts.beard : 'none') + ')', !!m0 && !!m0.parts && m0.parts.hair === 'temple_taper' && m0.parts.beard === 'goatee');
+  /* (CHARACTER ELEVEN 12/6, rule 518(a): the chair opens on CLOTHES; the cuts are one real tap on HAIR away) */
+  const ht = await p.evaluate(() => { const t = document.querySelector('#mainmaker .tab[data-tab="hair"]'); if (!t) return null; const r = t.getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; });
+  if (ht) { await p.touchscreen.tap(ht.x, ht.y); await p.waitForTimeout(600); }
   const cut = await p.evaluate(() => { const t = [...document.querySelectorAll('#mainmaker .tile[data-row="hair"]')].filter(x => !x.classList.contains('on'))[4]; if (!t) return null; const r = t.getBoundingClientRect(); return { v: t.dataset.v, x: r.x + r.width / 2, y: r.y + r.height / 2 }; });
   if (cut) { await p.touchscreen.tap(cut.x, cut.y); await p.waitForTimeout(800); }
   const go = await p.evaluate(() => { const r = document.querySelector('#mainmaker .go').getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; });

@@ -9455,7 +9455,13 @@ GATES = [
      "MEASURED before: the chair picked one of 45 men rendered whole. HOLDS in a real browser over the kit (slices/man_kit, tools/bohemia_character_the_kit.py) "
      "and engine/bohemia_man_kit.js: every cut, beard and mark and 24 dice men put together into his fight sheet, stills, map sheet and five faces at two sizes; "
      "his own man is the fight's YOU in all eight stand cells; a colour is a tint only (the outline the same pixel for pixel); a cut changes his head and never his body; "
-     "the kit under 8 MB, one man under 2 MB, a page with no made man asks for nothing; three planted wrong kits read red. About 1 min", True),
+     "the kit under 8 MB, one man under 2 MB, a page with no made man asks for nothing; three planted wrong kits read red. "
+     "CHARACTER ELEVEN 12/6 (rule 518(a)): P8 every outfit on the rail a whole man in every sheet, changing his body and never his head, on YOU's rows; P9 the broken nose, the cauliflower ear and the clouded eye on his face. About 1 min", True),
+    ('THE MAKER PLAYERS LOVE', ['node', 'gates/the_maker_players_love_gate.js'],
+     "CHARACTER ELEVEN gate, 12/6, VAMILY rule 518 (a)(c) and rule 556 (records/BOHEMIA_CHARACTER_ELEVEN_THE_MAKER_PLAYERS_LOVE_RESEARCH_12_6_26.md). "
+     "MEASURED before: the chair changed only his head (74% of the man on the road was clothes nobody could change) and nothing undid a tap. "
+     "HOLDS, a stranger in the chair at 390 x 844 (touch) and 1366 x 768 (a mouse), real taps: CLOTHES first, each tile the whole man in that outfit; one tap dresses him (his front changes, his head does not); "
+     "UNDO puts back a tap and a dice, dimmed and dead with nothing to undo; every tab, tile and button on the glass, none over another, none cut, none under 44 px; every word plain; the three new marks drawn. About 1 min", True),
     ('MAKE YOUR MAIN GUY', ['node', 'gates/make_your_main_guy_gate.js'],
      "RUN THREE gate, 10/26, row [make your main guy] (rule 263(b)(c), Paolo 10/26: 'before you start you should always be able to customise your main guy... a lot of the same UI as the barber'). "
      "MEASURED before: no step to make him; the main man was 'you', YOU, on every screen. HOLDS on the demo, a stranger's new game, real taps: the barber's chair comes before his squad's tape and is dark its first second; "

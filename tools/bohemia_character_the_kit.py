@@ -80,8 +80,9 @@ def _pm():
     return PM
 
 
-def bpy_one(layer, name):
-    """one part on YOU's body, built by the barber's own build(), its CUTS entry pointed at YOU in memory"""
+def bpy_one(layer, name, body=None):
+    """one part on YOU's body, built by the barber's own build(), its CUTS entry pointed at YOU in memory; a BASE on another
+    body (an outfit's, CHARACTER ELEVEN) when `body` names one"""
     PM = _pm()
     if name == 'OWN':   # his own hair: PORTRAIT's build of YOU as he stands, the hair in the kit's grey
         PM.PEOPLE['YOU']['colours']['hair'] = REF_HAIR
@@ -90,7 +91,7 @@ def bpy_one(layer, name):
     if name == 'BASE':
         BS.CUTS[name] = dict(tag='base', bank=dict(kind='kit base'), hair=REF_HAIR, zcap=0.3, worn_by='the kit', as_cut='NONE')
     spec = dict(BS.CUTS[name])
-    spec.update(tag='kit_part_' + layer, body=YOU_BODY, skin=YOU_SKIN, hair=REF_HAIR)
+    spec.update(tag='kit_part_' + layer, body=body or YOU_BODY, skin=YOU_SKIN, hair=REF_HAIR)
     if spec.get('group') in ('beard', 'mark') or name == 'BASE': spec['as_cut'] = 'NONE'   # the part alone, no taper under it
     BS.CUTS[name] = spec
     BS.build(name)
@@ -114,6 +115,44 @@ def _mats(o):
     return [s.material.name if s.material else '' for s in o.material_slots]
 
 
+# A PART DRAWN ON THE BASE'S OWN PIECES (the stubble and PORTRAIT's scars on the head; CHARACTER ELEVEN: FACES 1's broken nose
+# and cauliflower ear move the head's own vertices, its clouded eye recolours the eyes): the part brings its copy of that piece,
+# kept only where it differs from the base: a material whose own kind (its last word) is the part's, or faces it moved
+DRAWN_ON = ('portrait_head', 'portrait_head_eyes')
+KEEP_KINDS = ('scar', 'stubble', 'bruise', 'milk', 'moved')
+MOVED_M = 0.0005   # half a millimetre: a vertex the part moved further than this is the part's
+
+
+def _kind(m):
+    return m.split('.')[0].rsplit('_', 1)[-1]
+
+
+def _moved(o, b):
+    """the faces of the part's copy that moved off the base's own (the broken nose, the swollen ear) take a '<material>_moved'
+    copy of their material, so the render keeps them and holds out the rest; the same topology or nothing"""
+    if b is None: return 0
+    from mathutils.bvhtree import BVHTree
+    # MEASURED (12/6): the part's head and the base's do not share an order (53,102 and 66,648 vertices: the glTF splits at
+    # different seams), so a moved vertex is one that sits off the base's own surface, not one whose index moved
+    Wo, Wb = o.matrix_world, b.matrix_world
+    tree = BVHTree.FromPolygons([tuple(Wb @ v.co) for v in b.data.vertices], [tuple(p.vertices) for p in b.data.polygons])
+    mv = set()
+    for i, v in enumerate(o.data.vertices):
+        hit = tree.find_nearest(Wo @ v.co)
+        if hit[0] is None or hit[3] > MOVED_M: mv.add(i)
+    if not mv: return 0
+    copies, n = {}, 0
+    for f in o.data.polygons:
+        if not any(v in mv for v in f.vertices): continue
+        m = o.material_slots[f.material_index].material if f.material_index < len(o.material_slots) else None
+        if not m or _kind(m.name) in KEEP_KINDS: continue
+        if m.name not in copies:
+            c = m.copy(); c.name = m.name.split('.')[0] + '_moved'; o.data.materials.append(c); copies[m.name] = len(o.data.materials) - 1
+        f.material_index = copies[m.name]; n += 1
+    print('MOVED', o.name, len(mv), 'vertices', n, 'faces', flush=True)
+    return n
+
+
 def bpy_merge(out, only):
     """the posed base (the fight's clips and the breathing idle are bones only: COMBAT's and ANIMATION's tools pose the small
     base once, and every part skinned to the same bones moves with it), then every part's own meshes (what its model has that the base has not), each bound to the base's skeleton
@@ -124,8 +163,7 @@ def bpy_merge(out, only):
     base = _import(os.path.join(RIG, 'kit_base_posed.glb'))
     arm = next(o for o in base if o.type == 'ARMATURE')
     names = set(o.name for o in base)
-    head = next(o for o in base if o.name == 'portrait_head')
-    head_mats = set(_mats(head))
+    bobj = dict((o.name, o) for o in base if o.type == 'MESH')
     made = {}
     for layer, name, row in parts():
         if layer != 'own' and layer not in only: continue
@@ -137,11 +175,11 @@ def bpy_merge(out, only):
             if o.type != 'MESH': continue
             orig = re.sub(r'\.\d{3}$', '', o.name)
             if orig not in names: take.append((o, orig, None))
-            elif orig == 'portrait_head':
+            elif orig in DRAWN_ON:
+                _moved(o, bobj.get(orig))
                 used = set()
                 for f in o.data.polygons: used.add(f.material_index)
-                kind = lambda m: m.split('.')[0].rsplit('_', 1)[-1]   # the material's own kind is its last word (the head's name holds the part's)
-                keep = [o.material_slots[i].material.name for i in used if o.material_slots[i].material and kind(o.material_slots[i].material.name) in ('scar', 'stubble')]
+                keep = [o.material_slots[i].material.name for i in used if o.material_slots[i].material and _kind(o.material_slots[i].material.name) in KEEP_KINDS]
                 if keep: take.append((o, orig, keep))
         kept = []
         for o, orig, keep in take:
@@ -164,28 +202,151 @@ def bpy_merge(out, only):
     print('MERGED', out, sum(len(v) for v in made.values()), 'meshes', flush=True)
 
 
+# ---- CHARACTER ELEVEN: THE CLOTHES ARE PARTS (rule 518(a)): each outfit on the rail is a base of its own ---------------
+RAIL = 'records/target/character/BOHEMIA_THE_MAKERS_RAIL.json'
+
+
+def rail():
+    """the outfits, in the maker's order; the one marked own is the kit's base (YOU's jacket), rendered already"""
+    return json.load(open(os.path.join(ROOT, RAIL)))['outfits']
+
+
+def outfit_body_glb(oid):
+    return os.path.join(ROOT, 'records/portrait/rig/crew/bodies/crew_kit_%s.glb' % oid)
+
+
+def bpy_outfit_body(oid):
+    """CHARACTER's body tool builds the outfit on HIS body (PORTRAIT's crew_body, a CREW entry in memory, YOU's skin and dials:
+    the body tool's dials are all 0 for a crew body, so his head, hands and feet sit where YOU's do)"""
+    PM = _pm()
+    O = next(o for o in rail() if o['id'] == oid)
+    body = {}
+    for k, v in O['body'].items():
+        v = dict(v)
+        if 'colour' in v: v['colour'] = tuple(v['colour'])
+        body[k] = v
+    who = 'KIT_' + oid.upper()
+    PM.CREW[who] = dict(look='kit_' + oid, name=O['label'], skin=YOU_SKIN, hair='long', hair_c=REF_HAIR, gear=None, worn=O['worn'], body=body)
+    PM.PEOPLE[who] = dict(colours=dict(skin=YOU_SKIN))
+    PM.crew_body(who, PM.CREW_BODIES)
+
+
+def bpy_merge_outfit(out, oid):
+    """the outfit's posed base, YOU's own posed base beside it for the frame (kit_frame__, removed by the render once the frame
+    is read), and his own hair (kit_own__, the frame's top); one skeleton, the outfit's"""
+    import bpy
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    base = _import(os.path.join(RIG, 'kit_base_%s_posed.glb' % oid))
+    arm = next(o for o in base if o.type == 'ARMATURE')
+    names = set(o.name for o in base)
+    def bind(objs, prefix, keep):
+        kept = []
+        for o in objs:
+            if o.type != 'MESH' or not keep(o): continue
+            for m in o.modifiers:
+                if m.type == 'ARMATURE': m.object = arm
+            mw = o.matrix_world.copy(); o.parent = arm; o.matrix_world = mw
+            o.name = prefix + re.sub(r'\.\d{3}$', '', o.name); kept.append(o.name)
+        for o in objs:
+            if o.name not in kept: bpy.data.objects.remove(o, do_unlink=True)
+        return kept
+    fr = bind(_import(os.path.join(RIG, 'kit_base_posed.glb')), 'kit_frame__', lambda o: True)
+    own = bind(_import(glb_of('own')), 'kit_own__', lambda o: re.sub(r'\.\d{3}$', '', o.name) not in names)
+    for b in (bpy.data.meshes, bpy.data.armatures, bpy.data.materials):
+        for d in list(b):
+            if d.users == 0: b.remove(d)
+    bpy.ops.export_scene.gltf(filepath=out, export_format='GLB', export_skins=True, export_animations=True, export_morph=True,
+                              export_morph_normal=False, export_apply=False, use_selection=False, export_extras=True)
+    print('MERGED OUTFIT', oid, len(fr), 'frame meshes', len(own), 'own', flush=True)
+
+
+def outfits(workers=4, only=None):
+    """every outfit on the rail but his own: its body, its base (PORTRAIT's head on it, a buzz), posed by COMBAT's and
+    ANIMATION's tools, merged with YOU's frame, then two runs of the master rig (the fight's frames and the face; the idle),
+    the base and its two masks only. One outfit a worker."""
+    t0 = time.time()
+    ids = [o['id'] for o in rail() if not o.get('own') and (not only or o['id'] in only)]
+    h = json.load(open(os.path.join(ROOT, 'records/target/portrait/rig/crew/you/rig.json')))['real_dims_m'][2]
+    def chain(oid):
+        lay = 'base_' + oid; fight = os.path.join(RIG, 'kit_base_%s_fight.glb' % oid); posed = os.path.join(RIG, 'kit_base_%s_posed.glb' % oid)
+        merged_ = os.path.join(RIG, 'kit_outfit_%s.glb' % oid)
+        steps = []
+        if not os.path.exists(outfit_body_glb(oid)): steps.append('%s %s outfit-body %s' % (BPY, os.path.abspath(__file__), oid))
+        if not os.path.exists(glb_of(lay)): steps.append('%s %s one %s BASE %s' % (BPY, os.path.abspath(__file__), lay, outfit_body_glb(oid)))
+        steps.append('%s tools/bohemia_combat_the_fight_poses.py %s %s' % (BPY, glb_of(lay), fight))
+        steps.append('%s tools/bohemia_animation_everybody_idles.py pose_sets %s %s bare' % (BPY, fight, posed))
+        steps.append('%s %s merge-outfit %s %s' % (BPY, os.path.abspath(__file__), merged_, oid))
+        for run, clips, por in (('fight', FIGHT_CLIPS, True), ('idle', [('Stand', 1), ('IdleBare', idle_keys())], False)):
+            d = os.path.join(RENDERS, 'outfit_' + oid, run); shutil.rmtree(d, ignore_errors=True); os.makedirs(d)
+            code = os.path.join(d, 'worker.py'); open(code, 'w').write(rig_code(merged_, d, h, clips, por))
+            steps.append('%s %s' % (BPY, code))
+        return ' ; '.join(steps)   # bpy 4.2 dies now and then as Blender exits, after its file is written (COMBAT 10/19): every step runs, rig.json decides
+    todo = list(ids); procs = []
+    while todo or procs:
+        while todo and len(procs) < workers:
+            oid = todo.pop(0); os.makedirs(os.path.join(RENDERS, 'outfit_' + oid), exist_ok=True)
+            log = open(os.path.join(RENDERS, 'outfit_%s.log' % oid), 'w')
+            env = dict(os.environ, BOHEMIA_KIT_LAYERS='', BOHEMIA_KIT_BASE='1', BOHEMIA_RIG_THREADS='1')
+            procs.append((oid, subprocess.Popen(['bash', '-c', chain(oid)], cwd=ROOT, env=env, stdout=log, stderr=subprocess.STDOUT)))
+            print('outfit %s: started' % oid, flush=True)
+        time.sleep(2)
+        for oid, p in list(procs):
+            if p.poll() is not None:
+                procs.remove((oid, p))
+                ok = all(os.path.exists(os.path.join(RENDERS, 'outfit_' + oid, r, 'rig.json')) for r in ('fight', 'idle'))
+                print('outfit %s: %s in %.0fs' % (oid, 'RENDERED' if ok else 'FAILED', time.time() - t0), flush=True)
+
+
+def marks(workers=1, only=('broken_nose', 'cauliflower_ear', 'clouded_eye'), tag='marks'):
+    """the three marks FACES 1 draws on the head itself (CHARACTER TEN could not keep them: the merge kept only a new mesh, a scar
+    or the stubble): merged as parts drawn on the head (_moved, KEEP_KINDS) and rendered as layers on YOU's base, two runs"""
+    for run, clips, por in ((tag + '_fight', FIGHT_CLIPS, True), (tag + '_idle', [('Stand', 1), ('IdleBare', idle_keys())], False)):
+        render_layers(list(only), clips, run, por, workers)
+
+
+def render_layers(layers, clips, run_dir, portrait, workers=1):
+    """layers on YOU's base with no base pass (the kit's base is rendered and packed): the same model, so the same frame"""
+    h = json.load(open(os.path.join(ROOT, 'records/target/portrait/rig/crew/you/rig.json')))['real_dims_m'][2]
+    OUTD = os.path.join(RENDERS, run_dir); shutil.rmtree(OUTD, ignore_errors=True); os.makedirs(OUTD)
+    deal = [layers[i::workers] for i in range(workers)]; procs = []; t0 = time.time()
+    for w in range(workers):
+        if not deal[w]: continue
+        glb = os.path.join(RIG, 'kit_%s_w%d.glb' % (run_dir, w)); code = os.path.join(OUTD, 'worker_%d.py' % w)
+        open(code, 'w').write(rig_code(glb, OUTD, h, clips, portrait))
+        env = dict(os.environ, BOHEMIA_KIT_LAYERS=','.join(deal[w]), BOHEMIA_KIT_BASE='0', BOHEMIA_RIG_THREADS='1')
+        sh = '%s %s merge %s %s; %s %s' % (BPY, os.path.abspath(__file__), glb, ','.join(deal[w]), BPY, code)
+        procs.append(subprocess.Popen(['bash', '-c', sh], cwd=ROOT, env=env, stdout=open(os.path.join(OUTD, 'worker_%d.log' % w), 'w'), stderr=subprocess.STDOUT))
+    for p in procs: p.wait()
+    print('RENDERED %s (%s) in %.0fs' % (run_dir, ','.join(layers), time.time() - t0), flush=True)
+
+
 # ---- the render: DIRECTION's master rig, patched in memory (its file never edited) -----------------------------------
 KIT_CODE = r'''
 KIT_LAYERS = [x for x in os.environ.get('BOHEMIA_KIT_LAYERS', '').split(',') if x]
 KIT_BASE = os.environ.get('BOHEMIA_KIT_BASE', '1') == '1'
 KIT_MASKS = %r
+KIT_DRAWN_ON = %r
+KIT_KEEP = %r
 KIT_PROPS = ('cigarette', 'smoke')
 _KIT = {}
 def _kit_layer(o):
     n = o.name[13:] if o.name.startswith('bohemia_hold_') else o.name
     return n[4:].split('__')[0] if n.startswith('kit_') else None
+def _kit_orig(o):
+    n = o.name[13:] if o.name.startswith('bohemia_hold_') else o.name
+    return (n.split('__', 1)[1] if n.startswith('kit_') and '__' in n else n).split('.')[0]
 def _kit_setup():
-    """the holdout material; a part drawn on the head itself keeps only its own material (the stubble, the scar)"""
+    """the holdout material; a part drawn on the base's own pieces (the head, the eyes) keeps only its own materials (the
+    stubble, the scar, the bruise, the milk, the faces it moved) and the base's copy of that piece is hidden while it renders"""
     import bpy
     h = bpy.data.materials.new('kit_holdout'); h.use_nodes = True; nt = h.node_tree; nt.nodes.clear()
     a = nt.nodes.new('ShaderNodeHoldout'); b = nt.nodes.new('ShaderNodeOutputMaterial'); nt.links.new(a.outputs[0], b.inputs[0])
     _KIT['hold'] = h
     for o in bpy.data.objects:
-        if o.type == 'MESH' and o.name.startswith('kit_') and '__portrait_head' in o.name and _kit_layer(o):
-            key = '_stubble' if _kit_layer(o) == 'stubble' else '_scar'   # the material's own kind, its last word (the head's name holds the part's)
-            for s in o.material_slots:
-                if not s.material or not s.material.name.split('.')[0].endswith(key): s.material = h
-            _KIT.setdefault('heads', set()).add(_kit_layer(o))
+        if o.type == 'MESH' and o.name.startswith('kit_') and _kit_layer(o) and _kit_orig(o) in KIT_DRAWN_ON:
+            for s in o.material_slots:   # the material's own kind is its last word (the head's name holds the part's)
+                if not s.material or s.material.name.split('.')[0].rsplit('_', 1)[-1] not in KIT_KEEP: s.material = h
+            _KIT.setdefault('brings', {}).setdefault(_kit_layer(o), set()).add(_kit_orig(o))
     _KIT['mats'] = sorted(set(s.material.name for o in bpy.data.objects if o.type == 'MESH' and not o.name.startswith('kit_') for s in o.material_slots if s.material))
     print('KIT base materials', _KIT['mats'], flush=True)
 def KIT_RENDER(sc):
@@ -213,7 +374,7 @@ def KIT_RENDER(sc):
                         if s.material and not any(k in s.material.name.lower() for k in KIT_MASKS[L]): swaps.append((s, s.material)); s.material = _KIT['hold']
             else:
                 o.hide_render = hid[o.name] or (l is not None and l != L); o.is_holdout = l is None
-                if l is None and L in _KIT.get('heads', ()) and (o.name == 'portrait_head' or o.name == 'bohemia_hold_portrait_head'):
+                if l is None and _kit_orig(o) in _KIT.get('brings', {}).get(L, ()):
                     o.hide_render = True   # a part drawn on the head brings its own head (a holdout but for its faces): never two skins in one place
         if L is None: sc.render.filepath = fn
         else:
@@ -261,8 +422,12 @@ def rig_code(glb, out, real_h, clips, portrait=True):
         ('lights.append(light_footprint(', 'False and lights.append(light_footprint('),   # the movers' light pass off (COMBAT's)
         ("sc.render.engine = G['engine'];", "sc.render.use_persistent_data = True; " + (
             "sc.render.threads_mode = 'FIXED'; sc.render.threads = %d; " % int(os.environ['BOHEMIA_RIG_THREADS']) if os.environ.get('BOHEMIA_RIG_THREADS') else '') + "sc.render.engine = G['engine'];"),
-        ('    lo, hi = bounds(sc, objs)\n    size = hi - lo\n',   # YOU's framing: the base and his own hair, never the other parts
-         "    lo, hi = bounds(sc, [o for o in objs if not o.name.startswith('kit_') or o.name.startswith('kit_own__')])\n    size = hi - lo\n"),
+        ('    lo, hi = bounds(sc, objs)\n    size = hi - lo\n',   # YOU's framing: the base and his own hair, never the other parts;
+         # an outfit (CHARACTER ELEVEN) is framed by YOU's own base and hair riding beside it (kit_frame__), then they go, so
+         # every outfit lands on the very pixels, the ground and the scale of YOU (his guns in his hands)
+         "    _fr = [o for o in objs if o.name.startswith('kit_frame__')]\n"
+         "    lo, hi = bounds(sc, (_fr + [o for o in objs if o.name.startswith('kit_own__')]) if _fr else [o for o in objs if not o.name.startswith('kit_') or o.name.startswith('kit_own__')])\n"
+         "    for _o in _fr: objs.remove(_o); bpy.data.objects.remove(_o, do_unlink=True)\n    size = hi - lo\n"),
         ('sc.render.filepath = fn; bpy.ops.render.render(write_still=True); return fn', 'sc.render.filepath = fn; KIT_RENDER(sc); return fn'),
         ('undo = pose_key(sc, root, i, fr, pins[f][j]); sc.render.filepath = fn; bpy.ops.render.render(write_still=True); unpose(undo)',
          'undo = pose_key(sc, root, i, fr, pins[f][j]); sc.render.filepath = fn; KIT_RENDER(sc); unpose(undo)'),
@@ -271,9 +436,9 @@ def rig_code(glb, out, real_h, clips, portrait=True):
         (HOLD_OLD, HOLD_NEW),
         ("head_objs = [o for o in objs if 'head' in o.name.lower()]", "head_objs = [o for o in objs if 'head' in o.name.lower() and not o.name.startswith('kit_')]"),
         ('    meta, stills, clips, portrait = render(A)\n', "    meta, stills, clips, portrait = render(A)\n    if not KIT_BASE: print('KIT WORKER DONE', flush=True); sys.exit(0)\n"),
-        ('\ndef args():', KIT_CODE % (MASKS,) + '\n\ndef args():'),
+        ('\ndef args():', KIT_CODE % (MASKS, DRAWN_ON, KEEP_KINDS) + '\n\ndef args():'),
         ("    objs = [o for o in sc.objects if o.type == 'MESH']\n    arms = [o for o in sc.objects if o.type == 'ARMATURE']\n",   # a worker keeps its own parts
-         "    for o in [o for o in sc.objects if o.type == 'MESH' and o.name.startswith('kit_') and not o.name.startswith('kit_own__') and _kit_layer(o) not in KIT_LAYERS]:\n"
+         "    for o in [o for o in sc.objects if o.type == 'MESH' and o.name.startswith('kit_') and not o.name.startswith(('kit_own__', 'kit_frame__')) and _kit_layer(o) not in KIT_LAYERS]:\n"
          "        me = o.data; bpy.data.objects.remove(o, do_unlink=True)\n        if me.users == 0: bpy.data.meshes.remove(me)\n"
          "    objs = [o for o in sc.objects if o.type == 'MESH']\n    arms = [o for o in sc.objects if o.type == 'ARMATURE']\n"),
     ]
@@ -464,6 +629,84 @@ def pack():
     print('PACKED %d layers, %.2f MB, %.0fs' % (len(layers), kit['bytes'] / 1e6, time.time() - t0), flush=True)
 
 
+LAYER_TINT = dict(clouded_eye='none')   # the milk of a clouded eye is the eye's, never the skin's
+
+
+def pack_more():
+    """CHARACTER ELEVEN: the outfits' bases and the three marks into the kit as it is (its boxes, its frames, its tables), with
+    no re-pack of the parts already in it: each outfit run is checked to be framed as the kit (the same render size and ground),
+    cut to the kit's own body and face boxes (what falls outside is counted and must be nothing), and packed the kit's way"""
+    import base64, struct
+    import numpy as np
+    from PIL import Image
+    K = json.load(open(os.path.join(OUT, 'kit.json')))
+    BB, FB, BODY, FACE = K['body_box'], K['face_box'], K['body_frames'], K['face_frames']
+    def read(runs, sub, fr):
+        p = next((q for q in (os.path.join(r, sub, 'raw_%s.png' % fr) for r in runs) if os.path.exists(q)), None)
+        if not p: return None
+        a = np.asarray(Image.open(p).convert('RGBA')).copy(); op = a[..., 3] > 127; a[..., 3] = np.where(op, 255, 0); a[~op] = 0
+        return a
+    lost = {}
+    def piece(a, box, key):
+        if a is None: return (None, 0, 0)
+        c = a[box[1]:box[3], box[0]:box[2]]; out_ = int((a[..., 3] > 0).sum() - (c[..., 3] > 0).sum())
+        if out_: lost[key] = lost.get(key, 0) + out_
+        ys, xs = np.nonzero(c[..., 3])
+        if not len(ys): return (None, 0, 0)
+        return (c[ys.min():ys.max() + 1, xs.min():xs.max() + 1].copy(), int(xs.min()), int(ys.min()))
+    def base_frame(runs, fr):
+        a = read(runs, '', fr)
+        if a is None: return None
+        for sub, code in (('L__skin', SKIN_CODE), ('L__buzz', BUZZ_CODE)):
+            m = read(runs, sub, fr)
+            if m is not None: a[..., 3][(m[..., 3] > 0) & (a[..., 3] > 0)] = code
+        return a
+    def kit_piece(file, cells_b64, i):   # a frame already in the kit, back out of its atlas
+        A = np.asarray(Image.open(os.path.join(OUT, file)).convert('RGBA')); b = base64.b64decode(cells_b64)
+        ax, ay, w, h, ox, oy = struct.unpack('<6H', b[i * 12:i * 12 + 12])
+        return (A[ay:ay + h, ax:ax + w].copy(), ox, oy) if w else (None, 0, 0)
+    t0 = time.time(); S = BODY.index('S')
+    outs, rail_pieces = [], []
+    for O in rail():
+        if O.get('own'):
+            outs.append(dict(id=O['id'], label=O['label'], own=True, worn=O['worn']))
+            rail_pieces.append(kit_piece(K['base']['file'], K['base']['cells'], S)); continue
+        runs = [os.path.join(RENDERS, 'outfit_' + O['id'], r) for r in ('fight', 'idle')]
+        if not all(os.path.exists(os.path.join(r, 'rig.json')) for r in runs): print('NOT RENDERED', O['id'], flush=True); continue
+        for r in runs:
+            x = json.load(open(os.path.join(r, 'rig.json')))
+            assert x['res'] == K['res'] and all(abs(a - b) < 1e-6 for a, b in zip(x['ground_screen'], K['ground_screen'])), \
+                'outfit %s is not framed as the kit (%s %s)' % (O['id'], x['res'], x['ground_screen'])
+        f = 'base_%s.webp' % O['id']; ff = 'base_%s_face.webp' % O['id']
+        cl = _atlas([piece(base_frame(runs, fr), BB, O['id']) for fr in BODY], os.path.join(OUT, f), 2048, 96)
+        fc = _atlas([piece(base_frame(runs, fr), FB, O['id'] + ' face') for fr in FACE], os.path.join(OUT, ff), 512, 160)
+        missing = [fr for fr, c in zip(BODY, cl) if not c[2]]
+        assert not missing, 'outfit %s lacks frames %s' % (O['id'], missing[:5])
+        outs.append(dict(id=O['id'], label=O['label'], worn=O['worn'], file=f, face_file=ff, cells=_b64(cl), face_cells=_b64(fc)))
+        rail_pieces.append(piece(base_frame(runs, 'S'), BB, O['id']))
+        print('OUTFIT', O['id'], '%.0f KB' % ((os.path.getsize(os.path.join(OUT, f)) + os.path.getsize(os.path.join(OUT, ff))) / 1e3), flush=True)
+    K['outfits'] = outs
+    rc = _atlas(rail_pieces, os.path.join(OUT, 'rail.webp'), 1024, 96)
+    K['rail'] = dict(file='rail.webp', order=[o['id'] for o in outs], cells=_b64(rc), frame='S')
+    K['own']['outfit'] = next(o['id'] for o in outs if o.get('own'))
+    # THE THREE MARKS drawn on the head itself (FACES 1's): layers on YOU's base, like every part
+    runs = [os.path.join(RENDERS, r) for r in sorted(os.listdir(RENDERS)) if r.startswith('marks') and os.path.isdir(os.path.join(RENDERS, r))]
+    for l, n, r in parts():
+        if r != 'mark' or l in K['layers'] or not any(os.path.isdir(os.path.join(x, 'L_' + l)) for x in runs): continue
+        cl = _atlas([piece(read(runs, 'L_' + l, fr), BB, l) for fr in BODY], os.path.join(OUT, '%s.webp' % l))
+        fc = _atlas([piece(read(runs, 'L_' + l, fr), FB, l + ' face') for fr in FACE], os.path.join(OUT, '%s_face.webp' % l), 512, 96)
+        json.dump(dict(cells=_b64(cl), face_cells=_b64(fc)), open(os.path.join(OUT, '%s.json' % l), 'w'))
+        K['layers'][l] = dict(row=r, tint=LAYER_TINT.get(l, TINT[r]), label=_label(n), file='%s.webp' % l, face_file='%s_face.webp' % l,
+                              json='%s.json' % l, frames=sum(1 for c in cl if c[2]), face_frames=sum(1 for c in fc if c[2]))
+        if l not in K['rows'][r]: K['rows'][r].append(l)
+        print('MARK', l, K['layers'][l]['frames'], 'body frames', K['layers'][l]['face_frames'], 'face frames', flush=True)
+    K['version'] = 'kit-12-6b'
+    K['lost_outside_the_boxes'] = lost
+    K['bytes'] = sum(os.path.getsize(os.path.join(OUT, f)) for f in os.listdir(OUT))
+    json.dump(K, open(os.path.join(OUT, 'kit.json'), 'w'), indent=1)
+    print('PACKED MORE: %d outfits, %.2f MB, lost outside the boxes %s, %.0fs' % (len(outs), K['bytes'] / 1e6, lost, time.time() - t0), flush=True)
+
+
 def palettes():
     """what he can pick, from the barber's book (its census skins and its eight hair colours) plus YOU's own platinum; every
     colour a step of the style palette, light to dark"""
@@ -568,7 +811,12 @@ def build(workers=4):
 
 if __name__ == '__main__':
     cmd = sys.argv[1]
-    if cmd == 'one': bpy_one(sys.argv[2], sys.argv[3])
+    if cmd == 'one': bpy_one(sys.argv[2], sys.argv[3], sys.argv[4] if len(sys.argv) > 4 else None)
+    elif cmd == 'outfit-body': bpy_outfit_body(sys.argv[2])
+    elif cmd == 'merge-outfit': bpy_merge_outfit(sys.argv[2], sys.argv[3])
+    elif cmd == 'outfits': outfits(int(sys.argv[2]) if len(sys.argv) > 2 else 4, sys.argv[3].split(',') if len(sys.argv) > 3 else None)
+    elif cmd == 'marks': marks(int(sys.argv[2]) if len(sys.argv) > 2 else 1, *([sys.argv[3].split(','), sys.argv[4]] if len(sys.argv) > 4 else []))
+    elif cmd == 'pack-more': pack_more()
     elif cmd == 'merge': bpy_merge(sys.argv[2], sys.argv[3].split(',') if len(sys.argv) > 3 and sys.argv[3] else [])
     elif cmd == 'build': build(int(sys.argv[2]) if len(sys.argv) > 2 else 4)
     elif cmd == 'parts': print('\n'.join('%-22s %-28s %s' % p for p in parts()))

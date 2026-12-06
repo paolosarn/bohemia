@@ -1,0 +1,25 @@
+{
+ "what": "THE MAKER'S RAIL: the outfits the main man can wear in the barber's chair (CHARACTER ELEVEN, VAMILY rule 518(a): clothes as parts). Each outfit is its own base body through the kit's chain (tools/bohemia_character_the_kit.py outfits): CHARACTER's body tool (tools/bohemia_character_the_thirteen_through_the_rig.py) builds it with HIS body dials (all 0, so his head, his hands and his guns sit where YOU's do), PORTRAIT's head goes on it, the master rig renders it in the same light and frame as every part. A modder adds an outfit here: a body spec in the body tool's words (shirt: colour, sleeve long|short|none; coat: colour, hem HIP|THIGH|KNEE|CALF|ANKLE, flare, thick, v, front_open, back_slit; trousers: colour, wide; shoes: colour, kind boot|sneaker|sandal, top).",
+ "rule": "518",
+ "lane": "character",
+ "date": "12/6/26",
+ "draft": true,
+ "research": "records/BOHEMIA_CHARACTER_ELEVEN_THE_MAKER_PLAYERS_LOVE_RESEARCH_12_6_26.md",
+ "outfits": [
+  {"id": "jacket", "label": "LEATHER JACKET", "own": true,
+   "worn": "his own: a black leather jacket over a black longsleeve (PORTRAIT's crew YOU, the kit's base)",
+   "body": {"shirt": {"colour": [30, 28, 28], "sleeve": "long"}, "coat": {"colour": [26, 24, 24], "hem": "HIP", "flare": 0.01, "thick": 0.014, "v": 0.05, "front_open": 0.35}}},
+  {"id": "long_coat", "label": "LONG COAT",
+   "worn": "the one long coat on the rail (TRENCHCOATS ARE FOR BADASSES: the company's killer may), dust umber to the ankle, open, slit at the back, over a near-black shirt",
+   "body": {"shirt": {"colour": [36, 34, 34], "sleeve": "long"}, "coat": {"colour": [78, 70, 60], "hem": "ANKLE", "flare": 0.05, "thick": 0.016, "v": 0.06, "front_open": 0.5, "back_slit": 0.45}}},
+  {"id": "work_shirt", "label": "WORK SHIRT",
+   "worn": "a khaki work shirt, long sleeves, over brown work trousers",
+   "body": {"shirt": {"colour": [118, 100, 74], "sleeve": "long"}, "trousers": {"colour": [70, 62, 52], "wide": 0.014}}},
+  {"id": "bone_tee", "label": "BONE TEE",
+   "worn": "a bone tee, short sleeves, black trousers: his arms show",
+   "body": {"shirt": {"colour": [184, 176, 156], "sleeve": "short"}}},
+  {"id": "tank_top", "label": "TANK TOP",
+   "worn": "a charcoal tank top, no sleeves: the most of his skin the rail shows",
+   "body": {"shirt": {"colour": [48, 46, 44], "sleeve": "none"}}}
+ ]
+}

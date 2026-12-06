@@ -13,11 +13,14 @@
    THE SCREEN, FAST AND FUN ON A PHONE (518(c), rules 249 and 250):
      THE MIRROR, big: the man himself breathing (ANIMATION's idle, his own frames), his face beside him; he turns: once by
      himself when the lamp comes on, a drag turns him, a tap turns him an eighth.
-     ONE ROW AT A TIME, five tabs at the thumb: SKIN, HAIR, COLOUR, BEARD, MARK. Every tile is HIS OWN FACE wearing that choice
+     ONE ROW AT A TIME, six tabs at the thumb: CLOTHES (first, CHARACTER ELEVEN: three quarters of him on the road is his
+     clothes), SKIN, HAIR, COLOUR, BEARD, MARK. A CLOTHES tile is HIM whole, standing in that outfit, his own head on. Every tile is HIS OWN FACE wearing that choice
      in his colours (never a stranger's head, never a swatch where a face can be), big enough for a thumb, all of them on the
      glass at once (nothing scrolls, nothing moves while he browses). ONE TAP PUTS IT ON: the mirror changes at once, the tile
      lights, the line under the tiles says what he wears; nothing pops up, nothing asks.
-     THE DICE: a whole new man in one tap (a seed; tap again for another).
+     THE DICE: a whole new man in one tap (a seed; tap again for another), clothes and all.
+     UNDO (CHARACTER ELEVEN, the research's 'undo and recover'): every tap and every dice keeps what he had; UNDO puts it back,
+     as many steps as he likes; dimmed when there is nothing to put back.
      NAME and GO at the thumb. GO with nothing changed keeps the origin's own man ('you'), as before; anything changed makes HIM
      (look 'main', his parts) and every screen draws him from his parts.
    THE BARBER IS THE SAME SCREEN (518(d), 263): make({mode: 'barber'}) opens on the man he already is and its button says DONE.
@@ -33,16 +36,19 @@
   'use strict';
   var KEY = 'bohemia.main.v1', QUIET = 1000, BEAT = 500;
   var BARBER_LOOK = 'person_town_20';   /* the man in the barber's apron: a rolled person of the place, his own HD face */
-  var LINE = 'Sit, sit. Before the road takes you, who are you? Tap what you want, I do it. The dice if you want me to choose.';   /* draft:true */
+  var LINE = 'Sit, sit. Before the road takes you, who are you? Tap what you want and I will do it. Roll the dice if you want me to choose.';   /* draft:true; rule 552: whole sentences */
   var LINE_BARBER = 'Bueno. Sit. Same as before, or somebody new?';   /* draft:true */
-  var TABS = [{ id: 'skin', word: 'SKIN' }, { id: 'hair', word: 'HAIR' }, { id: 'colour', word: 'COLOUR' }, { id: 'beard', word: 'BEARD' }, { id: 'mark', word: 'MARK' }];
+  /* CLOTHES FIRST (CHARACTER ELEVEN, rule 518(a); records/BOHEMIA_CHARACTER_ELEVEN_THE_MAKER_PLAYERS_LOVE_RESEARCH_12_6_26.md s4:
+     three quarters of the man on the road is his clothes, Battle Brothers' paper doll) */
+  var TABS = [{ id: 'outfit', word: 'CLOTHES' }, { id: 'skin', word: 'SKIN' }, { id: 'hair', word: 'HAIR' }, { id: 'colour', word: 'COLOUR' }, { id: 'beard', word: 'BEARD' }, { id: 'mark', word: 'MARK' }];
+  var KEYS = ['outfit', 'skin', 'hair', 'colour', 'beard', 'mark'];
 
   function get() { try { var m = JSON.parse(root.localStorage.getItem(KEY) || 'null'); return m && typeof m === 'object' && m.look ? m : null; } catch (e) { return null; } }
   function look() { var m = get(); return (m && m.look) || 'you'; }
   function name() { var m = get(); return (m && m.name) || 'YOU'; }
   function put(m) { try { root.localStorage.setItem(KEY, JSON.stringify(m)); } catch (e) {} return m; }
   function clear() { try { root.localStorage.removeItem(KEY); } catch (e) {} }
-  function same(a, b) { return ['skin', 'hair', 'colour', 'beard', 'mark'].every(function (k) { return (a[k] || null) === (b[k] || null); }); }
+  function same(a, b) { return KEYS.every(function (k) { return (a[k] || null) === (b[k] || null); }); }
 
   function css(doc) {
     if (doc.getElementById('mainmaker-css')) return;
@@ -72,6 +78,9 @@
       + '#mainmaker .dice{position:absolute;right:6px;top:6px;z-index:2;width:52px;height:52px;border:1px solid #6f5126;border-radius:4px;cursor:pointer;'
       + 'background:linear-gradient(180deg,#2a2016,#17110b);box-shadow:inset 0 1px 0 rgba(255,235,200,.12),0 2px 0 #000;color:#f4cf7c;font:inherit;font-size:10px;letter-spacing:1px;padding:0;touch-action:manipulation}'
       + '#mainmaker .dice svg{display:block;margin:4px auto 1px;width:26px;height:26px}'
+      + '#mainmaker .undo{position:absolute;right:6px;top:64px;z-index:2;width:52px;height:44px;border:1px solid #3a2f24;border-radius:4px;cursor:pointer;'
+      + 'background:linear-gradient(180deg,#1d1610,#100c08);color:#d9a85a;font:inherit;font-size:10px;letter-spacing:1px;padding:0;touch-action:manipulation}'
+      + '#mainmaker .undo svg{display:block;margin:3px auto 1px;width:20px;height:16px}#mainmaker .undo.off{opacity:.35;cursor:default}'
       + '#mainmaker .turn{position:absolute;bottom:6px;z-index:2;width:44px;height:44px;border:1px solid #3a2f24;border-radius:50%;background:rgba(10,8,6,.7);color:#d9a85a;font:inherit;font-size:18px;cursor:pointer;touch-action:manipulation;padding:0}'
       + '#mainmaker .turn.l{left:6px}#mainmaker .turn.r{right:6px}'
       + '#mainmaker .tabs{display:flex;gap:4px;flex:none}'
@@ -81,10 +90,11 @@
       + '#mainmaker .tile{position:relative;padding:0;margin:0;border:1px solid #2a2119;border-radius:4px;cursor:pointer;overflow:hidden;touch-action:manipulation;'
       + 'background:radial-gradient(ellipse at 50% 35%,#211a13,#0c0907 75%);box-shadow:inset 0 2px 7px rgba(0,0,0,.9),inset 0 -1px 0 rgba(255,235,200,.06)}'
       + '#mainmaker .tile canvas{position:absolute;inset:2px;width:calc(100% - 4px);height:calc(100% - 4px);filter:contrast(1.06) saturate(.85) sepia(.1)}'
+      + '#mainmaker .tile canvas.man{image-rendering:pixelated;image-rendering:crisp-edges}'
       + '#mainmaker .tile.on{outline:2px solid #f4cf7c;outline-offset:1px;box-shadow:inset 0 2px 7px rgba(0,0,0,.9),0 0 10px rgba(244,207,124,.35)}'
       + '#mainmaker .tile.on::after{content:"";position:absolute;right:3px;top:3px;width:8px;height:8px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff1c9 0 18%,#e8b04a 18% 60%,#6b4512 60%)}'
-      + '#mainmaker .facts{height:34px;flex:none;display:flex;align-items:center;padding:0 10px;border:1px solid #2a2119;border-radius:3px;background:#0d0a08;'
-      + 'color:#d9c8a6;font-size:12px;letter-spacing:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'
+      + '#mainmaker .facts{min-height:34px;flex:none;display:flex;align-items:center;padding:3px 10px;border:1px solid #2a2119;border-radius:3px;background:#0d0a08;'
+      + 'color:#d9c8a6;font-size:12px;letter-spacing:1px;line-height:1.3}'
       + '#mainmaker .namebar{display:flex;align-items:center;gap:8px;flex:none}'
       + '#mainmaker .namebar b{color:#d9a85a;font-size:11px;letter-spacing:1px;width:40px;flex:none}'
       + '#mainmaker input{flex:1;min-width:0;min-height:48px;font:inherit;font-size:16px;letter-spacing:3px;text-transform:uppercase;color:#f4cf7c;'
@@ -103,8 +113,8 @@
     o = o || {};
     var doc = o.doc || document, KIT = root.BohemiaManKit, barber = o.mode === 'barber';
     var defName = String(o.defaultName || name() || 'YOU').toUpperCase();
-    var S = root.__MAIN_MAKER = { origin: o.origin || null, mode: barber ? 'barber' : 'start', shown: Date.now(), armedAt: null, taps: [], tab: 'hair',
-      man: null, parts: null, name: null, done: null, made: null, kit: !!KIT, drew: { mirror: 0, tiles: 0, face: 0 }, turned: 0, dice: 0 };
+    var S = root.__MAIN_MAKER = { origin: o.origin || null, mode: barber ? 'barber' : 'start', shown: Date.now(), armedAt: null, taps: [], tab: 'outfit',
+      man: null, parts: null, name: null, done: null, made: null, kit: !!KIT, drew: { mirror: 0, tiles: 0, face: 0, stills: 0 }, turned: 0, dice: 0, undone: 0 };
     css(doc);
     var old = doc.getElementById('mainmaker'); if (old) old.remove();
     var el = function (t, c, par) { var e = doc.createElement(t); if (c) e.className = c; if (par) par.appendChild(e); return e; };
@@ -121,6 +131,8 @@
     var dice = el('button', 'dice', mir); dice.type = 'button'; dice.setAttribute('aria-label', 'a new man');
     dice.innerHTML = '<svg viewBox="0 0 26 26"><rect x="3" y="3" width="20" height="20" rx="4" fill="#e9dcc4" stroke="#2a2016" stroke-width="1.5"/>'
       + '<circle cx="8" cy="8" r="2" fill="#2a2016"/><circle cx="13" cy="13" r="2" fill="#2a2016"/><circle cx="18" cy="18" r="2" fill="#2a2016"/><circle cx="18" cy="8" r="2" fill="#2a2016"/><circle cx="8" cy="18" r="2" fill="#2a2016"/></svg>DICE';
+    var undo = el('button', 'undo off', mir); undo.type = 'button'; undo.setAttribute('aria-label', 'undo');
+    undo.innerHTML = '<svg viewBox="0 0 20 16"><path d="M7 2 L2 6 L7 10 M2 6 H12 A5 5 0 0 1 12 16" fill="none" stroke="#d9a85a" stroke-width="2"/></svg>UNDO';
     var tl = el('button', 'turn l', mir), tr = el('button', 'turn r', mir); tl.type = tr.type = 'button'; tl.textContent = '◀'; tr.textContent = '▶';
     tl.setAttribute('aria-label', 'turn him left'); tr.setAttribute('aria-label', 'turn him right');
     /* THE ROWS, one at a time */
@@ -138,18 +150,24 @@
       for (var i = 0; i < 9; i++) { px += (rnd() - .62) * 14; py += 6 + rnd() * 14; x.lineTo(px, py); }
       x.stroke(); x.beginPath(); x.moveTo(px - 4, py - 30); x.lineTo(px - 18, py - 16); x.stroke(); })();
 
-    var cur = null, start = null, tab = 'hair', f = 0, done = false, t0 = performance.now(), raf = 0, timers = [], ROWS = null, tiles = [];
+    var cur = null, start = null, tab = 'outfit', hist = [], f = 0, done = false, t0 = performance.now(), raf = 0, timers = [], ROWS = null, tiles = [];
     var DIRS = ['S', 'SE', 'E', 'NE', 'N', 'NW', 'W', 'SW'];
-    function word(row, id) { var r = ROWS && ROWS[row] || []; for (var i = 0; i < r.length; i++) if (r[i].id === id) return r[i].label; return '-'; }
+    function word(row, id) {
+      if (row === 'hair' && (id === 'own' || id === 'buzz')) return id === 'own' ? 'HIS OWN CUT' : 'BUZZ CUT';
+      var r = ROWS && ROWS[row] || []; for (var i = 0; i < r.length; i++) if (r[i].id === id) return r[i].label; return '-'; }
     function line() {
       if (!cur || !ROWS) { facts.textContent = ''; return; }
-      facts.textContent = word('skin', cur.skin) + ' · ' + word('hair', cur.hair) + ' · ' + word('colour', cur.colour) + ' · '
+      facts.textContent = word('outfit', cur.outfit) + ' · ' + word('skin', cur.skin) + ' SKIN · ' + word('hair', cur.hair) + ' · ' + word('colour', cur.colour) + ' HAIR · '
         + (cur.beard ? word('beard', cur.beard) : 'NO BEARD') + (cur.mark ? ' · ' + word('mark', cur.mark) : '');
     }
     /* the grid: every choice of the row on the glass at once, each tile the biggest square that lets all of them fit */
-    function tileSize(n) {
-      var gw = grid.clientWidth || R.clientWidth || 360, room = Math.max(120, availH()), best = 44;
-      for (var sz = 96; sz >= 44; sz -= 2) { var per = Math.max(1, Math.floor((gw + 4) / (sz + 4))); if (Math.ceil(n / per) * (sz + 4) <= room) { best = sz; break; } }
+    var TALL = 1.4;   /* a CLOTHES tile is the whole man, so it stands taller than it is wide */
+    function tileSize(n, tall) {
+      var gw = grid.clientWidth || R.clientWidth || 360, room = Math.max(120, availH()), best = 44, k = tall ? TALL : 1;
+      /* a CLOTHES row stands on ONE line when it can (the mirror keeps its room on a phone) and grows on a big screen: the
+         man in a tile is pixel art, drawn at a whole number of screen pixels, so a bigger tile is a sharper man, not a blur */
+      if (tall) { var one = Math.min(168, Math.floor((gw - 4 - 4 * (n - 1)) / n), Math.floor((room - 4) / k));   /* the grid's 2 px padding a side, 4 px between */ if (one >= 60) return one; }
+      for (var sz = 96; sz >= 44; sz -= 2) { var per = Math.max(1, Math.floor((gw + 4) / (sz + 4))); if (Math.ceil(n / per) * (Math.round(sz * k) + 4) <= room) { best = sz; break; } }
       return best;
     }
     function availH() {
@@ -160,11 +178,12 @@
     function buildTab(id) {
       tab = id; S.tab = id; grid.textContent = ''; tiles = [];
       tabs.querySelectorAll('.tab').forEach(function (b) { b.classList.toggle('on', b.dataset.tab === id); b.setAttribute('aria-pressed', b.dataset.tab === id ? 'true' : 'false'); });
-      var list = ROWS[id] || [], sz = tileSize(list.length);
+      var list = ROWS[id] || [], tall = id === 'outfit', sz = tileSize(list.length, tall);
       list.forEach(function (it) {
-        var t = el('button', 'tile', grid); t.type = 'button'; t.style.width = t.style.height = sz + 'px'; t.dataset.row = id; t.dataset.v = it.id === null ? '' : it.id;
+        var t = el('button', 'tile', grid); t.type = 'button'; t.style.width = sz + 'px'; t.style.height = Math.round(sz * (tall ? TALL : 1)) + 'px'; t.dataset.row = id; t.dataset.v = it.id === null ? '' : it.id;
         t.setAttribute('aria-label', it.label); t.title = it.label;
-        var c = el('canvas', '', t); c.width = c.height = 96;
+        var c = el('canvas', '', t), dpr = Math.min(3, (doc.defaultView || root).devicePixelRatio || 1);
+        if (tall) { c.width = Math.round((sz - 4) * dpr); c.height = Math.round((Math.round(sz * TALL) - 4) * dpr); c.className = 'man'; } else c.width = c.height = 96;
         var e = { t: t, c: c, row: id, v: it.id, label: it.label, key: '' };
         t.addEventListener('click', function () { pickTile(e); });
         tiles.push(e);
@@ -186,10 +205,24 @@
       tiles.forEach(function (e) {
         var q = Object.assign({}, cur); q[e.row] = e.v; var k = JSON.stringify(q);
         if (e.key === k) return; e.key = k;
+        if (e.row === 'outfit') {   /* a CLOTHES tile: HIM, whole, standing, facing us, in that outfit, his own head on */
+          KIT.want(q, function () { PQ.push(function () { if (e.key !== k || done) return; var st = KIT.still(q); if (!st) return; drawStill(e.c, st); S.drew.stills++; S.drew.tiles++; }); pump(); }, 'still');
+          return;
+        }
         var mine = [cur.hair, cur.beard, cur.mark].filter(function (v) { return v && v !== e.v; });   /* what he wears from its own sheet, the tile's choice from the front faces */
         KIT.want(q, function () { PQ.push(function () { if (e.key !== k || done) return; var fc = KIT.face(q, 'rest', 96); if (!fc) return;
           var x = e.c.getContext('2d'); x.clearRect(0, 0, 96, 96); x.drawImage(fc, 0, 0); S.drew.tiles++; }); pump(); }, 'tile', mine);
       });
+    }
+    /* the man cut to what is drawn and stood in the tile, his feet on its floor, as big as the tile lets him be */
+    function drawStill(c, st) {
+      var d = st.getContext('2d').getImageData(0, 0, st.width, st.height).data, x0 = st.width, x1 = -1, y0 = st.height, y1 = -1;
+      for (var y = 0; y < st.height; y++) for (var xx = 0; xx < st.width; xx++) if (d[(y * st.width + xx) * 4 + 3]) { if (xx < x0) x0 = xx; if (xx > x1) x1 = xx; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+      if (x1 < 0) return;
+      var w = x1 - x0 + 1, h = y1 - y0 + 1, k = Math.min((c.width - 8) / w, (c.height - 6) / h), x = c.getContext('2d');
+      if (k >= 2) k = Math.floor(k);   /* a whole number of screen pixels a pixel of him: crisp */
+      x.clearRect(0, 0, c.width, c.height); x.imageSmoothingEnabled = k < 1; x.imageSmoothingQuality = 'high';
+      x.drawImage(st, x0, y0, w, h, Math.round((c.width - w * k) / 2), Math.round(c.height - 3 - h * k), Math.round(w * k), Math.round(h * k));
     }
     function wear(p, why) {
       cur = KIT.clean(p); S.parts = Object.assign({}, cur); S.man = same(cur, start) ? (barber ? look() : 'you') : 'main';
@@ -197,15 +230,21 @@
       KIT.want(cur, function () { if (done) return; measure(); sizeBody(); bodyKey = ''; paintTiles(); });
     }
     function armed() { return S.armedAt != null; }
+    /* UNDO (the research's 'undo and recover'): every tap and every dice keeps what he had, one tap puts it back, as many as he likes */
+    function remember() { if (cur) { hist.push(Object.assign({}, cur)); if (hist.length > 64) hist.shift(); } undo.classList.toggle('off', !hist.length); undo.setAttribute('aria-disabled', hist.length ? 'false' : 'true'); S.history = hist.length; }
     function pickTile(e) {
       if (!armed() || done) return;
       S.taps.push({ row: e.row, v: e.v, t: Date.now() - S.shown });
+      if ((cur[e.row] || null) === (e.v || null)) return;   /* the one he wears already: nothing to change, nothing to undo */
+      remember();
       var p = Object.assign({}, cur); p[e.row] = e.v; wear(p, 'tap');
     }
+    undo.addEventListener('click', function () { if (!armed() || done || !hist.length) return; S.undone++; S.taps.push({ undo: true, t: Date.now() - S.shown });
+      var p = hist.pop(); undo.classList.toggle('off', !hist.length); undo.setAttribute('aria-disabled', hist.length ? 'false' : 'true'); S.history = hist.length; wear(p, 'undo'); });
     TABS.forEach(function (tb) { var b = el('button', 'tab', tabs); b.type = 'button'; b.dataset.tab = tb.id; b.textContent = tb.word;
       b.addEventListener('click', function () { if (!armed() || done) return; S.taps.push({ tab: tb.id, t: Date.now() - S.shown }); buildTab(tb.id); }); });
     dice.addEventListener('click', function () { if (!armed() || done || !KIT) return; S.dice++; S.taps.push({ dice: true, t: Date.now() - S.shown });
-      wear(KIT.random(Date.now() + S.dice * 7919), 'dice'); });
+      remember(); wear(KIT.random(Date.now() + S.dice * 7919), 'dice'); });
     inp.addEventListener('input', function () { var v = inp.value.toUpperCase().replace(/[^A-Z' -]/g, '').replace(/\s+/g, ' '); if (v !== inp.value) inp.value = v; });
     inp.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') inp.blur(); });
 

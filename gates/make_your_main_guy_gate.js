@@ -12,6 +12,7 @@
      M2 ONE TAP PUTS IT ON, NOTHING MOVES (rules 249, 250; AMENDED 12/6 by rule 518, CHARACTER TEN: the chair is a maker, not a
         picker): on the HAIR row one tap on a cut puts it on him (the tile lit, the mirror his own man in it, look 'main'), every
         tile's box unchanged within a pixel, nothing added; a colour and a skin the same way on their own rows; THE DICE a whole new man
+        (AMENDED 12/6 by CHARACTER ELEVEN, rule 518(a): the chair opens on CLOTHES, so a real tap on HAIR first; his clothes one tap too)
      M3 *** WHAT HE PICKS IS THE MAN *** (the Faithful on the phone, the Lone Wolf on the computer): the parts in the mirror and the
         name he typed are written once (bohemia.main.v1: look 'main', his parts), and that man, by that name, is the first man of the
         tape, the main man of the crew screen and his main man in a real fight, every one drawn from his parts (engine/bohemia_man_kit.js)
@@ -55,6 +56,8 @@ const rosterFrame = (P) => P.frames().find(f => /ROSTER_SCREEN/.test(f.url()));
         g.before = await fr.evaluate(() => ({ mm: window.__MAIN_MAKER, tape: !!window.__SQUAD_UP, st: window.__START_IN_TOWN && window.__START_IN_TOWN.maker }));
         /* M2: one tap on a cut he is not wearing puts it on; nothing moves, nothing is added */
         const rects = () => P.evaluate(() => [...document.querySelectorAll('#mainmaker .tile')].map(t => { const r = t.getBoundingClientRect(); return [t.dataset.row, t.dataset.v, Math.round(r.x), Math.round(r.y), Math.round(r.width), Math.round(r.height)]; }));
+        /* (CHARACTER ELEVEN 12/6: the chair opens on CLOTHES, rule 518(a); the hair is one real tap on its tab away) */
+        await tapAt(await box('#mainmaker .tab[data-tab="hair"]')); await P.waitForTimeout(500);
         const want = await P.evaluate(() => { const t = [...document.querySelectorAll('#mainmaker .tile[data-row="hair"]')].filter(x => !x.classList.contains('on'))[3]; return t ? t.dataset.v : null; });
         const sel = '#mainmaker .tile[data-row="hair"][data-v="' + want + '"]';
         const b1 = await box(sel); const r0 = await rects(), n0 = await P.evaluate(() => document.querySelectorAll('#mainmaker *').length);
@@ -69,7 +72,7 @@ const rosterFrame = (P) => P.frames().find(f => /ROSTER_SCREEN/.test(f.url()));
           const vv = await P.evaluate((r) => { const t = [...document.querySelectorAll('#mainmaker .tile[data-row="' + r + '"]')].filter(x => !x.classList.contains('on')).pop(); return t ? t.dataset.v : null; }, row);
           await tapAt(await box('#mainmaker .tile[data-row="' + row + '"][data-v="' + vv + '"]')); await P.waitForTimeout(700);
           return { v: vv, got: (await fr.evaluate((r) => window.__MAIN_MAKER.parts[r], row)) }; };
-        g.two = { colour: await onRow('colour'), skin: await onRow('skin') };
+        g.two = { colour: await onRow('colour'), skin: await onRow('skin'), outfit: await onRow('outfit') };
         /* THE DICE: a whole new man */
         const before = await fr.evaluate(() => JSON.stringify(window.__MAIN_MAKER.parts));
         await tapAt(await box('#mainmaker .dice')); await P.waitForTimeout(900);
@@ -146,8 +149,8 @@ const rosterFrame = (P) => P.frames().find(f => /ROSTER_SCREEN/.test(f.url()));
       !!mm.shown && !!mm.done && up.started >= mm.done - 5 && mm.shown < up.started && mm.armedAt - mm.shown >= 1000 && (!g.before || (!g.before.tape && !!g.before.mm)), JSON.stringify({ shown: mm.shown, armed: mm.armedAt, go: mm.done, tape: up.started }));
     if (g.makes) {
       ok('M2 ONE TAP PUTS IT ON, NOTHING MOVES (' + g.origin + ', ' + g.profile + '): one tap on ' + g.one.want + ' and he wears it (' + g.one.hair + ', the mirror drawn ' + g.one.mirror + ' times, ' + g.one.man + '), '
-        + g.one.moved + ' boxes moved, ' + g.one.grew + ' things added; a colour (' + g.two.colour.got + ') and a skin (' + g.two.skin.got + ') one tap each; the dice changed ' + g.dice.changed + ' of five',
-        g.one.on && g.one.hair === g.one.want && g.one.man === 'main' && g.one.moved === 0 && g.one.grew === 0 && g.two.colour.got === g.two.colour.v && g.two.skin.got === g.two.skin.v && g.dice.changed >= 2, JSON.stringify({ one: g.one, two: g.two, dice: g.dice }));
+        + g.one.moved + ' boxes moved, ' + g.one.grew + ' things added; a colour (' + g.two.colour.got + '), a skin (' + g.two.skin.got + ') and his clothes (' + g.two.outfit.got + ') one tap each; the dice changed ' + g.dice.changed + ' of six',
+        g.one.on && g.one.hair === g.one.want && g.one.man === 'main' && g.one.moved === 0 && g.one.grew === 0 && g.two.colour.got === g.two.colour.v && g.two.skin.got === g.two.skin.v && g.two.outfit.got === g.two.outfit.v && g.dice.changed >= 2, JSON.stringify({ one: g.one, two: g.two, dice: g.dice }));
       const nm = g.mirror.typed;
       const tape0 = intro[0] || {}, fight0 = (g.fight || []).filter(u => u.main)[0] || (g.fight || [])[0] || null;
       ok('*** M3 WHAT HE PICKS IS THE MAN *** (' + g.origin + ', ' + g.profile + '): the mirror\'s man (' + g.mirror.man + ', his body and face from the kit: ' + g.mirror.body + ', ' + g.mirror.face + ') named ' + nm + ' is written once (' + rec.look + ', ' + rec.name + '), the tape\'s first man (' + tape0.look + ', ' + tape0.name + '), the crew screen\'s main man (' + (main ? main.look + ', ' + main.name + ', drawn ' + main.drawn : 'none') + '), the town\'s lead (' + g.lead + ') and his main man in a fight (' + (fight0 ? fight0.look + ', ' + fight0.name : 'none') + ')',

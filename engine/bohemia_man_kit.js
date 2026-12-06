@@ -24,13 +24,19 @@
      face(key, size) / faceSrc(key, size)   his talking head (rest A E O M), cut the way PORTRAIT hands a face off (1.25 heads
                 square from the top of the head), at 64 and 128
    Nothing is composed until a page asks for the made man; a page with no made man never loads a byte of the kit (rule 512).
+   THE CLOTHES ARE PARTS (CHARACTER ELEVEN 12/6, rule 518(a)): each outfit on the rail (THE MAKER'S RAIL, a data file a modder
+   edits, beside the barber's book) is a base of its own, rendered by the same master rig in the same
+   frame as YOU (the kit's tool checks the render size and the ground at pack), so every cut, beard and mark lies on it the
+   same way and YOU's guns sit in his hands; the made man loads only the outfit he wears. kit.rail holds every outfit's front
+   still for the maker's CLOTHES tiles (still()). A layer's tint is 'hair', 'skin' or 'none' (the clouded eye's milk).
 
      BohemiaManKit.load(cb)                  kit.json (cb(ok))
-     BohemiaManKit.rows()                    what he can pick: skin, hair, colour, beard, mark ({id, label, hex?} each)
+     BohemiaManKit.rows()                    what he can pick: outfit, skin, hair, colour, beard, mark ({id, label, hex?} each)
      BohemiaManKit.own()                     YOU as he stands (the origin's man): the default parts
      BohemiaManKit.random(seed)              a whole man by a seed
      BohemiaManKit.want(parts, cb)           every picture those parts need, in; cb()
      BohemiaManKit.frame(parts, name)        one body frame composed (a canvas on the kit's body box), or null
+     BohemiaManKit.still(parts)              the whole man standing, facing us, from the rail (a CLOTHES tile), or null
      BohemiaManKit.face(parts, key, size)    his face, or null;  tile(parts, row, value, size) a maker tile's face
      BohemiaManKit.make(parts, cb)           every sheet of the made man, composed now (cb(ok)); the products below after
      BohemiaManKit.ready()                   the made man's sheets are composed
@@ -63,6 +69,16 @@
     BW = K.body_box[2] - K.body_box[0]; BH = K.body_box[3] - K.body_box[1]; FW = K.face_box[2] - K.face_box[0]; FH = K.face_box[3] - K.face_box[1];
     K.base.t = table(K.base.cells); K.base.ft = table(K.base.face_cells);
     if (K.tiles) K.tiles.t = table(K.tiles.cells);
+    /* THE CLOTHES ARE PARTS (CHARACTER ELEVEN, rule 518(a)): each outfit on the rail is a base of its own, framed as YOU's, so
+       every cut, beard and mark lies on it the same; his own (the jacket) is the kit's base */
+    (K.outfits || []).forEach(function (o) { if (!o.own) { o.t = table(o.cells); o.ft = table(o.face_cells); } });
+    if (K.rail) K.rail.t = table(K.rail.cells);
+  }
+  function outfitOf(id) { var L = K && K.outfits || []; for (var i = 0; i < L.length; i++) if (L[i].id === id) return L[i]; return null; }
+  /* the base he is laid on: his outfit's, or the kit's own (the jacket) */
+  function baseOf(p) {
+    var o = outfitOf(p && p.outfit);
+    return o && !o.own && o.file ? { file: o.file, face_file: o.face_file, t: o.t, ft: o.ft } : { file: K.base.file, face_file: K.base.face_file, t: K.base.t, ft: K.base.ft };
   }
 
   /* ---- colour: the same pixel times new over old, per channel, in linear light ---- */
@@ -82,23 +98,26 @@
     if (!K) return null;
     var L = function (row) { return K.rows[row].map(function (id) { return { id: id, label: K.layers[id].label }; }); };
     var hair = [{ id: 'buzz', label: 'BUZZ' }, { id: 'bald', label: 'BALD' }].concat(L('hair'));
-    return { skin: K.skins, hair: hair, colour: K.hair_colours, beard: [{ id: null, label: 'CLEAN' }].concat(L('beard')), mark: [{ id: null, label: 'CLEAN' }].concat(L('mark')) };
+    var outfit = (K.outfits && K.outfits.length ? K.outfits : [{ id: 'jacket', label: 'LEATHER JACKET', own: true }]).map(function (o) { return { id: o.id, label: o.label }; });
+    return { outfit: outfit, skin: K.skins, hair: hair, colour: K.hair_colours, beard: [{ id: null, label: 'NO BEARD' }].concat(L('beard')), mark: [{ id: null, label: 'NO MARK' }].concat(L('mark')) };
   }
-  function own() { return { skin: K ? K.own.skin : 'chalk', hair: 'own', colour: K ? K.own.colour : 'platinum', beard: null, mark: null }; }
+  function own() { return { outfit: (K && K.own.outfit) || 'jacket', skin: K ? K.own.skin : 'chalk', hair: 'own', colour: K ? K.own.colour : 'platinum', beard: null, mark: null }; }
   /* THE DICE: a whole man from a number (the same number, the same man); the barber's book's odds: a beard 45 in 100, a mark 25 */
   function random(seed) {
     var R = rows(), st = (Math.floor(Number(seed) || 0) >>> 0) || 1;
     var u = function () { st = (st + 0x6D2B79F5) >>> 0; var t = Math.imul(st ^ (st >>> 15), st | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
     var pick = function (a) { return a[Math.floor(u() * a.length) % a.length]; };
     var h = u(), skin = pick(R.skin).id, hair = h < 0.08 ? 'buzz' : h < 0.12 ? 'bald' : pick(R.hair.slice(2)).id, colour = pick(R.colour).id;
-    return { skin: skin, hair: hair, colour: colour, beard: u() < 0.45 ? pick(R.beard.slice(1)).id : null, mark: u() < 0.25 ? pick(R.mark.slice(1)).id : null };
+    var p = { skin: skin, hair: hair, colour: colour, beard: u() < 0.45 ? pick(R.beard.slice(1)).id : null, mark: u() < 0.25 ? pick(R.mark.slice(1)).id : null };
+    p.outfit = pick(R.outfit).id;   /* drawn last, so a seed rolls the same head it always did */
+    return p;
   }
   function hexOf(list, id, dflt) { for (var i = 0; i < (list || []).length; i++) if (list[i].id === id) return list[i].hex; return dflt; }
   function clean(p) {
     var R = rows(), o = own(); p = p || {};
     var ok = function (list, v) { return list.some(function (x) { return x.id === v; }); };
-    return { skin: ok(R.skin, p.skin) ? p.skin : o.skin, hair: ok(R.hair, p.hair) ? p.hair : o.hair, colour: ok(R.colour, p.colour) ? p.colour : o.colour,
-      beard: ok(R.beard, p.beard) ? p.beard : null, mark: ok(R.mark, p.mark) ? p.mark : null };
+    return { outfit: ok(R.outfit, p.outfit) ? p.outfit : o.outfit, skin: ok(R.skin, p.skin) ? p.skin : o.skin, hair: ok(R.hair, p.hair) ? p.hair : o.hair,
+      colour: ok(R.colour, p.colour) ? p.colour : o.colour, beard: ok(R.beard, p.beard) ? p.beard : null, mark: ok(R.mark, p.mark) ? p.mark : null };
   }
 
   /* ---- the pictures: decoded once into pixels, let go after a make ---- */
@@ -138,10 +157,13 @@
   function want(p, cb, which, own) {
     if (!K) { load(function (ok) { if (ok) want(p, cb, which, own); else cb(false); }); return; }
     p = clean(p); which = which || 'both';
-    var files = [];
-    if (which !== 'face' && which !== 'tile') files.push(K.base.file); if (which !== 'body') files.push(K.base.face_file);
-    var ids = active(p);
-    if (which === 'tile') { files.push(K.tiles.file); ids = ids.filter(function (id) { return own && own.indexOf(id) >= 0; }); which = 'face'; }
+    var files = [], B = baseOf(p), ids = active(p);
+    if (which === 'still') {   /* a CLOTHES tile: the rail (every outfit's front still) and his parts' own body sheets */
+      files.push(K.rail ? K.rail.file : K.base.file); which = 'body';
+    } else {
+      if (which !== 'face' && which !== 'tile') files.push(B.file); if (which !== 'body') files.push(B.face_file);
+    }
+    if (which === 'tile') { files.push(K.tiles.file); ids = ids.filter(function (id) { return (own && own.indexOf(id) >= 0) || K.tiles.order.indexOf(id) < 0; }); which = 'face'; }
     ids.forEach(function (id) { if (which !== 'face') files.push(K.layers[id].file); if (which !== 'body') files.push(K.layers[id].face_file); });
     var n = files.length + ids.length, bad = false, fin = function (ok) { if (!ok) bad = true; if (--n === 0) cb(!bad); };
     if (!n) { cb(true); return; }
@@ -151,8 +173,8 @@
 
   /* ---- one frame: the base, its skin and buzz tinted, the parts laid on in order, the ring round the whole man ---- */
   var RING = 8;
-  function compose(p, idx, face) {
-    var W = face ? FW : BW, H = face ? FH : BH, out = new Uint8ClampedArray(W * H * 4);
+  function compose(p, idx, face, still) {
+    var W = face ? FW : BW, H = face ? FH : BH, out = new Uint8ClampedArray(W * H * 4), B = baseOf(p);
     var skinHex = hexOf(K.skins, p.skin, K.refs.skin), hairHex = hexOf(K.hair_colours, p.colour, K.refs.hair);
     var SK = lut(K.refs.skin, skinHex), HR = lut(K.refs.hair, hairHex);
     var BZ = p.hair === 'bald' ? lut(K.refs.hair, skinHex, 0.9) : HR;   /* bald: the buzz shaved to his skin, a shade under it */
@@ -174,7 +196,8 @@
       }
       return true;
     };
-    if (!lay(face ? K.base.face_file : K.base.file, face ? K.base.ft : K.base.t, idx, null, true)) return null;
+    if (still && K.rail) { var ri = K.rail.order.indexOf(p.outfit); if (ri < 0 || !lay(K.rail.file, K.rail.t, ri, null, true)) return null; }
+    else if (!lay(face ? B.face_file : B.file, face ? B.ft : B.t, idx, null, true)) return null;
     /* where a part's pixels are: its own sheet, else (his front face only) the one sheet of every part's front face */
     var src = function (id) {
       var L = K.layers[id], lt = LT[id];
@@ -190,7 +213,7 @@
     /* the order a head is dressed in: the marks on the skin, the beard over them, the hair over all */
     ids.sort(function (a, b) { var o = { mark: 0, beard: 1, hair: 2 }; return o[K.layers[a].row] - o[K.layers[b].row]; });
     for (var j = 0; j < ids.length; j++) { var L = K.layers[ids[j]], at = src(ids[j]); if (!at) { T.missing = (T.missing | 0) + 1; continue; }
-      lay(at[0], at[1], at[2], L.tint === 'skin' ? SK : HR, false); }
+      lay(at[0], at[1], at[2], L.tint === 'skin' ? SK : L.tint === 'none' ? null : HR, false); }
     if (!face) {   /* THE RING (the rig's own, guide field: the silhouette's outer pixel N values darker), round the whole man as put together */
       for (var y = 0; y < H; y++) for (var x = 0; x < W; x++) {
         var o = (y * W + x) * 4; if (!out[o + 3]) continue;
@@ -208,6 +231,11 @@
   function frame(p, name) {
     if (!K || FIDX[name] === undefined) return null;
     var f = compose(clean(p), FIDX[name], false); return f ? canvasOf(f) : null;
+  }
+  /* a CLOTHES tile: the whole man standing, facing us, in that outfit (the rail's front still) with his own head on */
+  function still(p) {
+    if (!K || FIDX.S === undefined) return null;
+    var f = compose(clean(p), FIDX.S, false, true); return f ? canvasOf(f) : null;
   }
   /* THE FACE HANDED OFF THE WAY PORTRAIT HANDS IT OFF (tools/bohemia_portrait_the_head_from_the_model.py hand_off_window): a square
      1.25 heads wide from the top of what is drawn, centred on the head; widened when a wide cut would touch its sides */
@@ -393,7 +421,7 @@
   function faceSrc(key, size) { if (!MADE) return null; var k = (key || 'rest') + '_' + ((size || 128) > 64 ? 128 : 64); return MADE.urls[k] || MADE.urls['rest_' + ((size || 128) > 64 ? 128 : 64)] || null; }
 
   root.BohemiaManKit = { KEY: KEY, LOOK: LOOK, load: load, loaded: function () { return K; }, rows: rows, own: own, random: random, clean: clean,
-    want: want, frame: frame, face: face, tile: tile, make: make, ready: ready, owns: owns, record: record, boot: boot, whenReady: whenReady,
+    want: want, frame: frame, still: still, face: face, tile: tile, outfit: function (id) { return outfitOf(id); }, make: make, ready: ready, owns: owns, record: record, boot: boot, whenReady: whenReady,
     fight: function () { return MADE && MADE.fight; }, idles: function () { return MADE && MADE.idles; }, stills: function () { return MADE && MADE.stills; },
     map: function () { return MADE && MADE.map; }, faceSrc: faceSrc, faceCanvas: faceCanvas, intoFight: intoFight, fightSheet: fightSheet, made: function () { return MADE; } };
   try { if (root.document && record()) setTimeout(ready, 0); } catch (e) {}

@@ -18,7 +18,13 @@
      P5 A PART CHANGES HIS HEAD, NEVER HIS BODY: two cuts give two heads and the same coat and boots below the collar
      P6 SMALL (518(e), rule 512): the whole kit under 8 MB; one made man loads under 2 MB; a page with no made man asks the kit for
         nothing at all
-     P7 THE LEGS ARE PROVEN BY PLANTS: a tint that changes nothing (P4), a kit framed a pixel off (P3), a part with no table (P2)
+     P7 THE LEGS ARE PROVEN BY PLANTS: a tint that changes nothing (P4), a kit framed a pixel off (P3), a part with no table (P2),
+        an outfit laid on the jacket's own sheets (P8)
+     P8 *** THE CLOTHES ARE PARTS *** (CHARACTER ELEVEN, 518(a)): every outfit on the rail (5+) a whole man in every sheet; each
+        changes his body below the collar and never his head; each stands where YOU stands (his feet and the top of his head on
+        the jacket's rows, the frame YOU's guns were cut to)
+     P9 THE MARKS FACES 1 DRAWS ON THE HEAD ITSELF (CHARACTER ELEVEN): the broken nose and the cauliflower ear change his face (100+
+        pixels at 128), the clouded eye its one eye (10+), and nothing below his jaw; the clouded eye is never tinted with his skin
    node gates/the_man_is_parts_gate.js
    ========================================================================== */
 'use strict';
@@ -145,6 +151,53 @@ const srv = http.createServer((q, r) => { const u = decodeURIComponent(q.url.spl
     ok('P7 plant: a tint that changes nothing reads ' + R.tintPlant.n + ' pixels changed (P4 asks 150+)', R.tintPlant.n <= 150);
     ok('P5 A PART CHANGES HIS HEAD, NEVER HIS BODY: a taper and a wild mane differ only in the top ' + Math.round(R.part.lowest * 100) + '% of him (' + R.part.n + ' pixels)', R.part.n > 30 && R.part.lowest < 0.45);
     ok('P7 plant: a part whose sheet is not there, and he is not made at all (' + R.partPlant.ok + '), never half a man', R.partPlant.ok === false);
+    /* CHARACTER ELEVEN (rule 518(a)): P8 THE CLOTHES ARE PARTS, P9 THE MARKS FACES 1 DRAWS ON THE HEAD ITSELF */
+    const O = await p.evaluate(() => new Promise(res => {
+      const MK = BohemiaManKit, K = MK.loaded(), out = { outfits: [], marks: [] };
+      const make = (m) => new Promise(r => MK.make(m, ok => r(ok ? MK.made() : null)));
+      const dataOf = (c) => c.getContext('2d').getImageData(0, 0, c.width, c.height).data;
+      /* his standing front in the fight's fixed cell (the stills are trimmed to what is drawn, so two outfits are compared here) */
+      const stand = (M) => { const F = M.fight, t = F.meta.t, cv = document.createElement('canvas'); cv.width = F.meta.cw; cv.height = F.meta.ch;
+        if (t[4]) cv.getContext('2d').drawImage(F.atlas, t[0], t[1], t[4], t[5], t[2], t[3], t[4], t[5]); return cv; };
+      const body = (c) => { const d = dataOf(c); let top = -1, bot = -1; for (let y = 0; y < c.height; y++) for (let x = 0; x < c.width; x++) if (d[(y * c.width + x) * 4 + 3]) { if (top < 0) top = y; bot = y; } return { w: c.width, h: c.height, d, top, bot }; };
+      const diff = (A, Bb) => { if (A.w !== Bb.w || A.h !== Bb.h) return { n: -1 }; let n = 0, hi = -1; for (let q = 0; q < A.d.length; q += 4) if (A.d[q] !== Bb.d[q] || A.d[q + 1] !== Bb.d[q + 1] || A.d[q + 2] !== Bb.d[q + 2] || A.d[q + 3] !== Bb.d[q + 3]) { n++; const y = (q / 4 / A.w) | 0; if (hi < 0 || y < hi) hi = y; } return { n, at: A.bot > A.top ? (hi - A.top) / (A.bot - A.top) : 0 }; };
+      (async () => {
+        const head = { skin: 'deep', hair: 'temple_taper', colour: 'black', beard: 'goatee', mark: null };
+        const ref = await make(Object.assign({ outfit: K.own.outfit }, head)); const R0 = body(stand(ref)), F0 = body(MK.faceCanvas(128));
+        for (const o of (K.outfits || [])) {
+          const M = await make(Object.assign({ outfit: o.id }, head)); if (!M) { out.outfits.push({ id: o.id, ok: false }); continue; }
+          const t = M.fight.meta.t; let drawn = 0; for (let i = 0; i < 200; i++) if (t[i * 6 + 4]) drawn++;
+          const S = body(stand(M)), fc = ['rest', 'A', 'E', 'O', 'M'].every(k => M.faces[k + '_64'] && M.faces[k + '_128']);
+          out.outfits.push({ id: o.id, own: !!o.own, ok: true, drawn, stills: Object.keys(M.stills).length, map: [M.map.img.width, M.map.img.height], faces: fc,
+            feet: S.bot - R0.bot, top: S.top - R0.top, body: diff(R0, S) });
+        }
+        /* P8 plant: an outfit laid on the jacket's own sheets changes nothing, and the leg reads it */
+        const pl = (K.outfits || []).find(o => !o.own);
+        if (pl) { const keep = [pl.file, pl.face_file, pl.t, pl.ft]; pl.file = K.base.file; pl.face_file = K.base.face_file; pl.t = K.base.t; pl.ft = K.base.ft;
+          const M = await make(Object.assign({ outfit: pl.id }, head)); out.plant = M ? diff(R0, body(stand(M))).n : null; pl.file = keep[0]; pl.face_file = keep[1]; pl.t = keep[2]; pl.ft = keep[3]; }
+        for (const m of ['broken_nose', 'cauliflower_ear', 'clouded_eye']) {
+          if (!K.layers[m]) { out.marks.push({ id: m, there: false }); continue; }
+          const M = await make(Object.assign({ outfit: K.own.outfit }, head, { mark: m })); if (!M) { out.marks.push({ id: m, there: true, ok: false }); continue; }
+          out.marks.push({ id: m, there: true, ok: true, face: diff(F0, body(MK.faceCanvas(128))).n, body: diff(R0, body(stand(M))), tint: K.layers[m].tint });
+        }
+        res(out);
+      })().catch(e => res({ err: String(e && e.stack || e) }));
+    }));
+    if (O.err) ok('P8 the clothes leg ran', false, O.err.slice(0, 300));
+    else {
+      const ofs = O.outfits, whole = ofs.filter(o => o.ok && o.drawn >= 190 && o.stills === 8 && o.map[0] === 686 && o.map[1] === 1144 && o.faces);
+      ok('*** P8 THE CLOTHES ARE PARTS *** (rule 518(a)): ' + ofs.length + ' outfits on the rail, each a whole man in every sheet (fight ' + ofs.map(o => o.drawn).join('/') + ' cells drawn, eight stills, the map, five faces at two sizes)',
+        ofs.length >= 5 && whole.length === ofs.length, JSON.stringify(ofs.filter(o => whole.indexOf(o) < 0)).slice(0, 300));
+      const others = ofs.filter(o => o.ok && !o.own);
+      ok('P8 AN OUTFIT CHANGES HIS BODY, NEVER HIS HEAD: against his jacket each changes ' + others.map(o => o.id + ' ' + o.body.n + ' px from ' + Math.round(o.body.at * 100) + '% down').join(', '),
+        others.length >= 4 && others.every(o => o.body.n > 400 && o.body.at > 0.12));
+      ok('P8 EVERY OUTFIT STANDS WHERE YOU STANDS (the frame YOU\'s guns were cut to): his feet ' + others.map(o => o.feet).join('/') + ' rows and the top of his head ' + others.map(o => o.top).join('/') + ' rows off the jacket\'s',
+        others.length >= 4 && others.every(o => o.feet === 0 && o.top === 0));
+      ok('P7 plant: an outfit laid on the jacket\'s own sheets reads ' + O.plant + ' pixels changed (P8 asks 400+)', O.plant !== null && O.plant <= 400);
+      const mk = O.marks;
+      ok('*** P9 THE MARKS FACES 1 DRAWS ON THE HEAD ITSELF *** (the broken nose, the cauliflower ear, the clouded eye): each changes his face at 128 (' + mk.map(m => m.id + ' ' + m.face + ' px').join(', ') + ') and nothing below his jaw (' + mk.map(m => m.body && m.body.n > 0 ? Math.round(m.body.at * 100) + '%' : '-').join(', ') + '); the clouded eye is never tinted with his skin (' + (mk[2] && mk[2].tint) + ')',
+        mk.every(m => m.there && m.ok && m.face > (m.id === 'clouded_eye' ? 10 : 100) && (m.body.n === 0 || m.body.at < 0.22)) && mk[2].tint === 'none', JSON.stringify(mk));
+    }
     const one = ['base.webp', 'base_face.webp'].concat(['temple_taper', 'full_beard', 'cheek_scar'].filter(l => K.layers[l]).map(l => [K.layers[l].file, K.layers[l].face_file, K.layers[l].json]).flat())
       .reduce((s, f) => s + (fs.existsSync(path.join(KIT, f)) ? fs.statSync(path.join(KIT, f)).size : 0), 0);
     ok('P6 SMALL: the whole kit ' + (bytes / 1e6).toFixed(2) + ' MB (under 8); one made man loads ' + (one / 1e6).toFixed(2) + ' MB (under 2)', bytes < 8e6 && one < 2e6);
