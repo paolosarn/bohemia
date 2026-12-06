@@ -1,0 +1,5156 @@
+{
+ "crew": "melee",
+ "n": 10,
+ "day": 40,
+ "doors": [
+  "band:patrol",
+  "card:scavenger_shakedown",
+  "band:crew",
+  "card:toll_crew",
+  "hunt:bounty_squad",
+  "band:caravan",
+  "card:patrols_collide"
+ ],
+ "leaderKinds": [
+  "brigand_leader_champion",
+  "orc_warrior_champion",
+  "goblin_skirmisher_champion"
+ ],
+ "fights": [
+  {
+   "door": "band:patrol",
+   "fired": {
+    "party": "Custom:patrol:62,62",
+    "faction": "Custom",
+    "sized": 8
+   },
+   "card": null,
+   "autoHow": "his phone's AUTO tapped",
+   "secs": 42,
+   "over": "won",
+   "bell": {
+    "round": 1,
+    "deploy": true,
+    "mine": [
+     {
+      "id": "c0",
+      "name": "YOU",
+      "weapon": "winged_mace",
+      "ranged": false,
+      "hp": 99,
+      "hpMax": 99,
+      "arm": 420
+     },
+     {
+      "id": "c1",
+      "name": "DESI",
+      "weapon": "two_handed_hammer",
+      "ranged": false,
+      "hp": 88,
+      "hpMax": 88,
+      "arm": 420
+     },
+     {
+      "id": "c2",
+      "name": "RAUL",
+      "weapon": "winged_mace",
+      "ranged": false,
+      "hp": 114,
+      "hpMax": 114,
+      "arm": 420
+     },
+     {
+      "id": "c3",
+      "name": "TITO",
+      "weapon": "two_handed_hammer",
+      "ranged": false,
+      "hp": 85,
+      "hpMax": 85,
+      "arm": 420
+     },
+     {
+      "id": "c4",
+      "name": "BOOKIE",
+      "weapon": "two_handed_hammer",
+      "ranged": false,
+      "hp": 95,
+      "hpMax": 95,
+      "arm": 420
+     }
+    ],
+    "them": [
+     {
+      "id": "e0",
+      "kind": "brigand_leader",
+      "name": "LEADER",
+      "champion": false,
+      "boss": false,
+      "lead": false,
+      "threat": 28.33,
+      "hp": 100,
+      "arm": 264,
+      "weapon": "fighting_axe"
+     },
+     {
+      "id": "e1",
+      "kind": "brigand_raider",
+      "name": "RAIDER",
+      "champion": false,
+      "boss": false,
+      "lead": false,
+      "threat": 22.87,
+      "hp": 75,
+      "arm": 200,
+      "weapon": "splitting_maul"
+     },
+     {
+      "id": "e2",
+      "kind": "brigand_raider",
+      "name": "RAIDER",
+      "champion": false,
+      "boss": false,
+      "lead": false,
+      "threat": 19.5,
+      "hp": 75,
+      "arm": 198,
+      "weapon": "arming_sword"
+     },
+     {
+      "id": "e3",
+      "kind": "brigand_thug",
+      "name": "THUG",
+      "champion": false,
+      "boss": false,
+      "lead": false,
+      "threat": 9.15,
+      "hp": 55,
+      "arm": 62,
+      "weapon": "splitting_maul"
+     },
+     {
+      "id": "e4",
+      "kind": "brigand_raider",
+      "name": "RAIDER",
+      "champion": false,
+      "boss": false,
+      "lead": false,
+      "threat": 16.3,
+      "hp": 75,
+      "arm": 90,
+      "weapon": "flail"
+     },
+     {
+      "id": "e5",
+      "kind": "brigand_thug",
+      "name": "THUG",
+      "champion": false,
+      "boss": false,
+      "lead": false,
+      "threat": 15.94,
+      "hp": 55,
+      "arm": 58,
+      "weapon": "goedendag"
+     },
+     {
+      "id": "e6",
+      "kind": "brigand_marksman",
+      "name": "MARKSMAN",
+      "champion": false,
+      "boss": false,
+      "lead": false,
+      "threat": 1.67,
+      "hp": 60,
+      "arm": 67,
+      "weapon": "light_crossbow"
+     },
+     {
+      "id": "e7",
+      "kind": "brigand_thug",
+      "name": "THUG",
+      "champion": false,
+      "boss": false,
+      "lead": false,
+      "threat": 15.94,
+      "hp": 55,
+      "arm": 82,
+      "weapon": "goedendag"
+     }
+    ],
+    "leader": {
+     "how": "the strongest hitter (threatOf)",
+     "id": "e0",
+     "kind": "brigand_leader",
+     "name": "LEADER",
+     "champion": false,
+     "boss": false,
+     "lead": false,
+     "threat": 28.33,
+     "hp": 100,
+     "arm": 264,
+     "weapon": "fighting_axe"
+    },
+    "party": {
+     "faction": "brigands",
+     "days": 40,
+     "skulls": 0
+    }
+   },
+   "A": {
+    "result": "won",
+    "over": true,
+    "rounds": 12,
+    "logLen": 563,
+    "check": {
+     "idx": 4,
+     "mismatch": 0
+    },
+    "liveHurt": {
+     "1": 0,
+     "2": 0,
+     "3": 1,
+     "4": 2,
+     "5": 1,
+     "6": 0,
+     "7": 1,
+     "8": 3,
+     "9": 2,
+     "10": 0,
+     "11": 1
+    },
+    "perRound": [
+     {
+      "round": 1,
+      "standing": 8,
+      "hurt": 0,
+      "touched": 0,
+      "fleeing": 0,
+      "leaderStands": true,
+      "named": null
+     },
+     {
+      "round": 2,
+      "standing": 8,
+      "hurt": 0,
+      "touched": 0,
+      "fleeing": 0,
+      "leaderStands": true,
+      "named": {
+       "keep": null,
+       "focus": null
+      }
+     },
+     {
+      "round": 3,
+      "standing": 8,
+      "hurt": 0,
+      "touched": 0,
+      "fleeing": 0,
+      "leaderStands": true,
+      "named": {
+       "keep": null,
+       "focus": null
+      }
+     },
+     {
+      "round": 4,
+      "standing": 8,
+      "hurt": 1,
+      "touched": 1,
+      "fleeing": 0,
+      "leaderStands": true,
+      "named": {
+       "keep": "e1",
+       "focus": null
+      }
+     },
+     {
+      "round": 5,
+      "standing": 8,
+      "hurt": 2,
+      "touched": 2,
+      "fleeing": 0,
+      "leaderStands": true,
+      "named": {
+       "keep": "e1",
+       "focus": "e7"
+      }
+     },
+     {
+      "round": 6,
+      "standing": 6,
+      "hurt": 1,
+      "touched": 1,
+      "fleeing": 0,
+      "leaderStands": true,
+      "named": {
+       "keep": "e2",
+       "focus": "e2"
+      }
+     },
+     {
+      "round": 7,
+      "standing": 5,
+      "hurt": 0,
+      "touched": 0,
+      "fleeing": 0,
+      "leaderStands": true,
+      "named": {
+       "keep": "e4",
+       "focus": null
+      }
+     },
+     {
+      "round": 8,
+      "standing": 5,
+      "hurt": 1,
+      "touched": 1,
+      "fleeing": 0,
+      "leaderStands": true,
+      "named": {
+       "keep": "e4",
+       "focus": "e0"
+      }
+     },
+     {
+      "round": 9,
+      "standing": 4,
+      "hurt": 3,
+      "touched": 3,
+      "fleeing": 0,
+      "leaderStands": true,
+      "named": {
+       "keep": "e4",
+       "focus": "e3"
+      }
+     },
+     {
+      "round": 10,
+      "standing": 3,
+      "hurt": 2,
+      "touched": 2,
+      "fleeing": 0,
+      "leaderStands": true,
+      "named": {
+       "keep": "e5",
+       "focus": "e5"
+      }
+     },
+     {
+      "round": 11,
+      "standing": 1,
+      "hurt": 0,
+      "touched": 0,
+      "fleeing": 1,
+      "leaderStands": true,
+      "named": {
+       "keep": "e0",
+       "focus": "e0"
+      }
+     },
+     {
+      "round": 12,
+      "standing": 1,
+      "hurt": 1,
+      "touched": 1,
+      "fleeing": 0,
+      "leaderStands": false,
+      "named": {
+       "keep": "e6",
+       "focus": null
+      }
+     }
+    ],
+    "spread": [
+     [
+      3,
+      1
+     ],
+     [
+      4,
+      2
+     ],
+     [
+      5,
+      3
+     ],
+     [
+      6,
+      1
+     ],
+     [
+      7,
+      1
+     ],
+     [
+      8,
+      4
+     ],
+     [
+      9,
+      1
+     ],
+     [
+      10,
+      2
+     ],
+     [
+      11,
+      2
+     ],
+     [
+      12,
+      1
+     ]
+    ],
+    "turns": [
+     {
+      "id": "c4",
+      "round": 1,
+      "inReach": 0,
+      "walked": true,
+      "struck": 0,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c2",
+      "round": 1,
+      "inReach": 0,
+      "walked": true,
+      "struck": 0,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c0",
+      "round": 1,
+      "inReach": 0,
+      "walked": true,
+      "struck": 0,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c1",
+      "round": 1,
+      "inReach": 0,
+      "walked": true,
+      "struck": 0,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c3",
+      "round": 1,
+      "inReach": 0,
+      "walked": true,
+      "struck": 0,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c4",
+      "round": 2,
+      "inReach": 0,
+      "walked": true,
+      "struck": 0,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c2",
+      "round": 2,
+      "inReach": 0,
+      "walked": true,
+      "struck": 0,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c0",
+      "round": 2,
+      "inReach": 0,
+      "walked": true,
+      "struck": 0,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c1",
+      "round": 2,
+      "inReach": 0,
+      "walked": true,
+      "struck": 0,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c3",
+      "round": 2,
+      "inReach": 0,
+      "walked": true,
+      "struck": 0,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c4",
+      "round": 3,
+      "inReach": 0,
+      "walked": true,
+      "struck": 0,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c2",
+      "round": 3,
+      "inReach": 0,
+      "walked": true,
+      "struck": 1,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c0",
+      "round": 3,
+      "inReach": 0,
+      "walked": true,
+      "struck": 0,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c1",
+      "round": 3,
+      "inReach": 0,
+      "walked": true,
+      "struck": 0,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c3",
+      "round": 3,
+      "inReach": 0,
+      "walked": true,
+      "struck": 0,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c4",
+      "round": 4,
+      "inReach": 0,
+      "walked": true,
+      "struck": 1,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c0",
+      "round": 4,
+      "inReach": 0,
+      "walked": true,
+      "struck": 1,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c2",
+      "round": 4,
+      "inReach": 1,
+      "walked": false,
+      "struck": 2,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c1",
+      "round": 4,
+      "inReach": 0,
+      "walked": true,
+      "struck": 0,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c3",
+      "round": 4,
+      "inReach": 1,
+      "walked": true,
+      "struck": 1,
+      "past": false,
+      "away": true,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c4",
+      "round": 5,
+      "inReach": 1,
+      "walked": false,
+      "struck": 1,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c0",
+      "round": 5,
+      "inReach": 2,
+      "walked": false,
+      "struck": 2,
+      "past": false,
+      "away": false,
+      "leadLetGo": true,
+      "eg": null
+     },
+     {
+      "id": "c2",
+      "round": 5,
+      "inReach": 1,
+      "walked": false,
+      "struck": 1,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c3",
+      "round": 5,
+      "inReach": 0,
+      "walked": true,
+      "struck": 1,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c4",
+      "round": 6,
+      "inReach": 0,
+      "walked": true,
+      "struck": 1,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c2",
+      "round": 6,
+      "inReach": 1,
+      "walked": false,
+      "struck": 2,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c0",
+      "round": 6,
+      "inReach": 1,
+      "walked": false,
+      "struck": 1,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c3",
+      "round": 6,
+      "inReach": 0,
+      "walked": true,
+      "struck": 0,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c4",
+      "round": 7,
+      "inReach": 0,
+      "walked": true,
+      "struck": 0,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c3",
+      "round": 7,
+      "inReach": 1,
+      "walked": false,
+      "struck": 1,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c2",
+      "round": 7,
+      "inReach": 1,
+      "walked": false,
+      "struck": 1,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c0",
+      "round": 7,
+      "inReach": 1,
+      "walked": false,
+      "struck": 1,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c4",
+      "round": 8,
+      "inReach": 1,
+      "walked": false,
+      "struck": 1,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c2",
+      "round": 8,
+      "inReach": 1,
+      "walked": false,
+      "struck": 1,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c0",
+      "round": 8,
+      "inReach": 1,
+      "walked": false,
+      "struck": 1,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c3",
+      "round": 8,
+      "inReach": 2,
+      "walked": false,
+      "struck": 1,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c4",
+      "round": 9,
+      "inReach": 0,
+      "walked": true,
+      "struck": 1,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c0",
+      "round": 9,
+      "inReach": 1,
+      "walked": false,
+      "struck": 1,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c2",
+      "round": 9,
+      "inReach": 1,
+      "walked": false,
+      "struck": 1,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c3",
+      "round": 9,
+      "inReach": 1,
+      "walked": false,
+      "struck": 1,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c4",
+      "round": 10,
+      "inReach": 2,
+      "walked": false,
+      "struck": 1,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c0",
+      "round": 10,
+      "inReach": 1,
+      "walked": false,
+      "struck": 1,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c2",
+      "round": 10,
+      "inReach": 0,
+      "walked": true,
+      "struck": 0,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c3",
+      "round": 10,
+      "inReach": 0,
+      "walked": true,
+      "struck": 1,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c4",
+      "round": 11,
+      "inReach": 0,
+      "walked": false,
+      "struck": 1,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c2",
+      "round": 11,
+      "inReach": 1,
+      "walked": false,
+      "struck": 2,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c0",
+      "round": 11,
+      "inReach": 0,
+      "walked": true,
+      "struck": 0,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c3",
+      "round": 11,
+      "inReach": 0,
+      "walked": true,
+      "struck": 0,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c4",
+      "round": 12,
+      "inReach": 0,
+      "walked": true,
+      "struck": 0,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c0",
+      "round": 12,
+      "inReach": 1,
+      "walked": false,
+      "struck": 1,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     }
+    ],
+    "blows": {
+     "ours": 36,
+     "oursHit": 22,
+     "onLeader": 5
+    },
+    "leader": {
+     "id": "e0",
+     "kind": "brigand_leader",
+     "fellRound": 11,
+     "how": "dead",
+     "roundsStood": 11,
+     "letGoInReach": 1
+    },
+    "dead": [
+     {
+      "kind": "brigand_thug",
+      "name": "THUG",
+      "champion": false,
+      "hp": 55,
+      "arm": 82,
+      "hits": 2,
+      "tookHp": 93,
+      "tookArm": 82,
+      "arms": {
+       "two_handed_hammer": 2
+      },
+      "round": 5,
+      "by": "ours"
+     },
+     {
+      "kind": "brigand_raider",
+      "name": "RAIDER",
+      "champion": false,
+      "hp": 75,
+      "arm": 200,
+      "hits": 4,
+      "tookHp": 88,
+      "tookArm": 123,
+      "arms": {
+       "winged_mace": 4
+      },
+      "round": 5,
+      "by": "ours"
+     },
+     {
+      "kind": "brigand_raider",
+      "name": "RAIDER",
+      "champion": false,
+      "hp": 75,
+      "arm": 198,
+      "hits": 2,
+      "tookHp": 127,
+      "tookArm": 108,
+      "arms": {
+       "two_handed_hammer": 2
+      },
+      "round": 6,
+      "by": "ours"
+     },
+     {
+      "kind": "brigand_thug",
+      "name": "THUG",
+      "champion": false,
+      "hp": 55,
+      "arm": 62,
+      "hits": 2,
+      "tookHp": 142,
+      "tookArm": 30,
+      "arms": {
+       "two_handed_hammer": 2
+      },
+      "round": 8,
+      "by": "ours"
+     },
+     {
+      "kind": "brigand_raider",
+      "name": "RAIDER",
+      "champion": false,
+      "hp": 75,
+      "arm": 90,
+      "hits": 3,
+      "tookHp": 81,
+      "tookArm": 88,
+      "arms": {
+       "winged_mace": 3
+      },
+      "round": 9,
+      "by": "ours"
+     },
+     {
+      "kind": "brigand_thug",
+      "name": "THUG",
+      "champion": false,
+      "hp": 55,
+      "arm": 58,
+      "hits": 2,
+      "tookHp": 99,
+      "tookArm": 58,
+      "arms": {
+       "two_handed_hammer": 2
+      },
+      "round": 10,
+      "by": "ours"
+     },
+     {
+      "kind": "brigand_leader",
+      "name": "LEADER",
+      "champion": false,
+      "hp": 100,
+      "arm": 264,
+      "hits": 5,
+      "tookHp": 208,
+      "tookArm": 264,
+      "arms": {
+       "winged_mace": 2,
+       "two_handed_hammer": 3
+      },
+      "round": 11,
+      "by": "ours"
+     },
+     {
+      "kind": "brigand_marksman",
+      "name": "MARKSMAN",
+      "champion": false,
+      "hp": 60,
+      "arm": 67,
+      "hits": 2,
+      "tookHp": 80,
+      "tookArm": 22,
+      "arms": {
+       "winged_mace": 2
+      },
+      "round": 12,
+      "by": "ours"
+     }
+    ],
+    "oursLost": [
+     {
+      "name": "YOU",
+      "dead": false,
+      "down": false,
+      "fled": false,
+      "hp": 42,
+      "hpMax": 99
+     },
+     {
+      "name": "DESI",
+      "dead": false,
+      "down": true,
+      "fled": false,
+      "hp": 0,
+      "hpMax": 88
+     },
+     {
+      "name": "RAUL",
+      "dead": false,
+      "down": false,
+      "fled": false,
+      "hp": 112,
+      "hpMax": 114
+     },
+     {
+      "name": "TITO",
+      "dead": false,
+      "down": false,
+      "fled": false,
+      "hp": 51,
+      "hpMax": 85
+     },
+     {
+      "name": "BOOKIE",
+      "dead": false,
+      "down": false,
+      "fled": false,
+      "hp": 83,
+      "hpMax": 95
+     }
+    ]
+   }
+  },
+  {
+   "door": "card:scavenger_shakedown",
+   "fired": {
+    "card": "scavenger_shakedown"
+   },
+   "fight": null
+  },
+  {
+   "door": "band:crew",
+   "fired": {
+    "party": "Caravans:crew:82,58",
+    "faction": "Caravans",
+    "sized": 9
+   },
+   "card": null,
+   "autoHow": "his phone's AUTO tapped",
+   "secs": 32,
+   "over": "won",
+   "bell": {
+    "round": 1,
+    "deploy": true,
+    "mine": [
+     {
+      "id": "c0",
+      "name": "YOU",
+      "weapon": "winged_mace",
+      "ranged": false,
+      "hp": 47,
+      "hpMax": 99,
+      "arm": 157
+     },
+     {
+      "id": "c1",
+      "name": "DESI",
+      "weapon": "two_handed_hammer",
+      "ranged": false,
+      "hp": 5,
+      "hpMax": 87,
+      "arm": 140
+     },
+     {
+      "id": "c2",
+      "name": "RAUL",
+      "weapon": "winged_mace",
+      "ranged": false,
+      "hp": 114,
+      "hpMax": 114,
+      "arm": 407
+     },
+     {
+      "id": "c3",
+      "name": "TITO",
+      "weapon": "two_handed_hammer",
+      "ranged": false,
+      "hp": 56,
+      "hpMax": 85,
+      "arm": 349
+     },
+     {
+      "id": "c4",
+      "name": "BOOKIE",
+      "weapon": "two_handed_hammer",
+      "ranged": false,
+      "hp": 88,
+      "hpMax": 95,
+      "arm": 373
+     }
+    ],
+    "them": [
+     {
+      "id": "e0",
+      "kind": "keeper_feral",
+      "name": "FERAL",
+      "champion": false,
+      "boss": false,
+      "lead": false,
+      "threat": 17.77,
+      "hp": 180,
+      "arm": 60,
+      "weapon": "head_splitter"
+     },
+     {
+      "id": "e1",
+      "kind": "keeper_thrall",
+      "name": "KEEPER",
+      "champion": false,
+      "boss": false,
+      "lead": false,
+      "threat": 2.44,
+      "hp": 70,
+      "arm": 69,
+      "weapon": "bundle_of_throwing_axes"
+     },
+     {
+      "id": "e2",
+      "kind": "keeper_reaver",
+      "name": "REAVER",
+      "champion": false,
+      "boss": false,
+      "lead": false,
+      "threat": 9.52,
+      "hp": 120,
+      "arm": 131,
+      "weapon": "two_handed_skull_hammer"
+     },
+     {
+      "id": "e3",
+      "kind": "keeper_thrall",
+      "name": "KEEPER",
+      "champion": false,
+      "boss": false,
+      "lead": false,
+      "threat": 2.44,
+      "hp": 70,
+      "arm": 12,
+      "weapon": "bundle_of_throwing_axes"
+     },
+     {
+      "id": "e4",
+      "kind": "keeper_reaver",
+      "name": "REAVER",
+      "champion": false,
+      "boss": false,
+      "lead": false,
+      "threat": 10.12,
+      "hp": 120,
+      "arm": 107,
+      "weapon": "two_handed_spiked_mace"
+     },
+     {
+      "id": "e5",
+      "kind": "keeper_thrall",
+      "name": "KEEPER",
+      "champion": false,
+      "boss": false,
+      "lead": false,
+      "threat": 2.44,
+      "hp": 70,
+      "arm": 29,
+      "weapon": "bundle_of_throwing_axes"
+     }
+    ],
+    "leader": {
+     "how": "the strongest hitter (threatOf)",
+     "id": "e0",
+     "kind": "keeper_feral",
+     "name": "FERAL",
+     "champion": false,
+     "boss": false,
+     "lead": false,
+     "threat": 17.77,
+     "hp": 180,
+     "arm": 60,
+     "weapon": "head_splitter"
+    },
+    "party": {
+     "faction": "keepers",
+     "days": 40,
+     "skulls": 0
+    }
+   },
+   "A": {
+    "result": "won",
+    "over": true,
+    "rounds": 10,
+    "logLen": 411,
+    "check": {
+     "idx": 4,
+     "mismatch": 0
+    },
+    "liveHurt": {
+     "1": 0,
+     "2": 0,
+     "3": 1,
+     "4": 2,
+     "5": 1,
+     "6": 1,
+     "7": 2,
+     "8": 2,
+     "9": 1
+    },
+    "perRound": [
+     {
+      "round": 1,
+      "standing": 6,
+      "hurt": 0,
+      "touched": 0,
+      "fleeing": 0,
+      "leaderStands": true,
+      "named": null
+     },
+     {
+      "round": 2,
+      "standing": 6,
+      "hurt": 0,
+      "touched": 0,
+      "fleeing": 0,
+      "leaderStands": true,
+      "named": {
+       "keep": null,
+       "focus": null
+      }
+     },
+     {
+      "round": 3,
+      "standing": 6,
+      "hurt": 0,
+      "touched": 0,
+      "fleeing": 0,
+      "leaderStands": true,
+      "named": {
+       "keep": null,
+       "focus": null
+      }
+     },
+     {
+      "round": 4,
+      "standing": 6,
+      "hurt": 1,
+      "touched": 1,
+      "fleeing": 0,
+      "leaderStands": true,
+      "named": {
+       "keep": "e4",
+       "focus": null
+      }
+     },
+     {
+      "round": 5,
+      "standing": 6,
+      "hurt": 2,
+      "touched": 2,
+      "fleeing": 0,
+      "leaderStands": true,
+      "named": {
+       "keep": "e4",
+       "focus": "e4"
+      }
+     },
+     {
+      "round": 6,
+      "standing": 4,
+      "hurt": 1,
+      "touched": 1,
+      "fleeing": 0,
+      "leaderStands": true,
+      "named": {
+       "keep": "e5",
+       "focus": "e5"
+      }
+     },
+     {
+      "round": 7,
+      "standing": 3,
+      "hurt": 1,
+      "touched": 1,
+      "fleeing": 0,
+      "leaderStands": true,
+      "named": {
+       "keep": "e5",
+       "focus": "e5"
+      }
+     },
+     {
+      "round": 8,
+      "standing": 3,
+      "hurt": 2,
+      "touched": 2,
+      "fleeing": 0,
+      "leaderStands": true,
+      "named": {
+       "keep": "e3",
+       "focus": "e1"
+      }
+     },
+     {
+      "round": 9,
+      "standing": 2,
+      "hurt": 2,
+      "touched": 2,
+      "fleeing": 0,
+      "leaderStands": false,
+      "named": {
+       "keep": "e3",
+       "focus": "e1"
+      }
+     },
+     {
+      "round": 10,
+      "standing": 1,
+      "hurt": 1,
+      "touched": 1,
+      "fleeing": 0,
+      "leaderStands": false,
+      "named": {
+       "keep": "e1",
+       "focus": "e1"
+      }
+     }
+    ],
+    "spread": [
+     [
+      3,
+      1
+     ],
+     [
+      4,
+      2
+     ],
+     [
+      5,
+      3
+     ],
+     [
+      6,
+      2
+     ],
+     [
+      7,
+      2
+     ],
+     [
+      8,
+      2
+     ],
+     [
+      9,
+      1
+     ],
+     [
+      10,
+      1
+     ]
+    ],
+    "turns": [
+     {
+      "id": "c4",
+      "round": 1,
+      "inReach": 0,
+      "walked": true,
+      "struck": 0,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c2",
+      "round": 1,
+      "inReach": 0,
+      "walked": true,
+      "struck": 0,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c0",
+      "round": 1,
+      "inReach": 0,
+      "walked": true,
+      "struck": 0,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c3",
+      "round": 1,
+      "inReach": 0,
+      "walked": true,
+      "struck": 0,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c1",
+      "round": 1,
+      "inReach": 0,
+      "walked": true,
+      "struck": 0,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c4",
+      "round": 2,
+      "inReach": 0,
+      "walked": true,
+      "struck": 0,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c2",
+      "round": 2,
+      "inReach": 0,
+      "walked": true,
+      "struck": 0,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c0",
+      "round": 2,
+      "inReach": 0,
+      "walked": true,
+      "struck": 0,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c3",
+      "round": 2,
+      "inReach": 0,
+      "walked": true,
+      "struck": 0,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c1",
+      "round": 2,
+      "inReach": 0,
+      "walked": true,
+      "struck": 0,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c4",
+      "round": 3,
+      "inReach": 1,
+      "walked": false,
+      "struck": 1,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c2",
+      "round": 3,
+      "inReach": 0,
+      "walked": true,
+      "struck": 0,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c0",
+      "round": 3,
+      "inReach": 0,
+      "walked": true,
+      "struck": 0,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c3",
+      "round": 3,
+      "inReach": 0,
+      "walked": true,
+      "struck": 0,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c4",
+      "round": 4,
+      "inReach": 1,
+      "walked": false,
+      "struck": 1,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c2",
+      "round": 4,
+      "inReach": 1,
+      "walked": false,
+      "struck": 2,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c0",
+      "round": 4,
+      "inReach": 0,
+      "walked": true,
+      "struck": 1,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c3",
+      "round": 4,
+      "inReach": 1,
+      "walked": false,
+      "struck": 1,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c4",
+      "round": 5,
+      "inReach": 1,
+      "walked": false,
+      "struck": 1,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c0",
+      "round": 5,
+      "inReach": 2,
+      "walked": false,
+      "struck": 2,
+      "past": false,
+      "away": false,
+      "leadLetGo": true,
+      "eg": null
+     },
+     {
+      "id": "c2",
+      "round": 5,
+      "inReach": 1,
+      "walked": false,
+      "struck": 2,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c3",
+      "round": 5,
+      "inReach": 0,
+      "walked": true,
+      "struck": 1,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c4",
+      "round": 6,
+      "inReach": 0,
+      "walked": true,
+      "struck": 0,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c0",
+      "round": 6,
+      "inReach": 1,
+      "walked": false,
+      "struck": 1,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c2",
+      "round": 6,
+      "inReach": 0,
+      "walked": true,
+      "struck": 1,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c3",
+      "round": 6,
+      "inReach": 2,
+      "walked": false,
+      "struck": 1,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c4",
+      "round": 7,
+      "inReach": 1,
+      "walked": false,
+      "struck": 1,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c2",
+      "round": 7,
+      "inReach": 1,
+      "walked": false,
+      "struck": 1,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c0",
+      "round": 7,
+      "inReach": 1,
+      "walked": false,
+      "struck": 1,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c3",
+      "round": 7,
+      "inReach": 1,
+      "walked": false,
+      "struck": 1,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c4",
+      "round": 8,
+      "inReach": 1,
+      "walked": false,
+      "struck": 1,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c0",
+      "round": 8,
+      "inReach": 1,
+      "walked": false,
+      "struck": 1,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c2",
+      "round": 8,
+      "inReach": 0,
+      "walked": true,
+      "struck": 0,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c3",
+      "round": 8,
+      "inReach": 1,
+      "walked": false,
+      "struck": 1,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c4",
+      "round": 9,
+      "inReach": 1,
+      "walked": false,
+      "struck": 1,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c0",
+      "round": 9,
+      "inReach": 0,
+      "walked": true,
+      "struck": 0,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c2",
+      "round": 9,
+      "inReach": 0,
+      "walked": true,
+      "struck": 0,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c3",
+      "round": 9,
+      "inReach": 1,
+      "walked": false,
+      "struck": 1,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c4",
+      "round": 10,
+      "inReach": 0,
+      "walked": true,
+      "struck": 1,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     }
+    ],
+    "blows": {
+     "ours": 26,
+     "oursHit": 18,
+     "onLeader": 5
+    },
+    "leader": {
+     "id": "e0",
+     "kind": "keeper_feral",
+     "fellRound": 8,
+     "how": "dead",
+     "roundsStood": 8,
+     "letGoInReach": 1
+    },
+    "dead": [
+     {
+      "kind": "keeper_reaver",
+      "name": "REAVER",
+      "champion": false,
+      "hp": 120,
+      "arm": 107,
+      "hits": 3,
+      "tookHp": 199,
+      "tookArm": 44,
+      "arms": {
+       "two_handed_hammer": 3
+      },
+      "round": 5,
+      "by": "ours"
+     },
+     {
+      "kind": "keeper_reaver",
+      "name": "REAVER",
+      "champion": false,
+      "hp": 120,
+      "arm": 131,
+      "hits": 4,
+      "tookHp": 122,
+      "tookArm": 114,
+      "arms": {
+       "winged_mace": 4
+      },
+      "round": 5,
+      "by": "ours"
+     },
+     {
+      "kind": "keeper_thrall",
+      "name": "KEEPER",
+      "champion": false,
+      "hp": 70,
+      "arm": 29,
+      "hits": 2,
+      "tookHp": 156,
+      "tookArm": 29,
+      "arms": {
+       "two_handed_hammer": 2
+      },
+      "round": 6,
+      "by": "ours"
+     },
+     {
+      "kind": "keeper_feral",
+      "name": "FERAL",
+      "champion": false,
+      "hp": 180,
+      "arm": 60,
+      "hits": 5,
+      "tookHp": 218,
+      "tookArm": 48,
+      "arms": {
+       "winged_mace": 5
+      },
+      "round": 8,
+      "by": "ours"
+     },
+     {
+      "kind": "keeper_thrall",
+      "name": "KEEPER",
+      "champion": false,
+      "hp": 70,
+      "arm": 12,
+      "hits": 2,
+      "tookHp": 117,
+      "tookArm": 5,
+      "arms": {
+       "two_handed_hammer": 2
+      },
+      "round": 9,
+      "by": "ours"
+     },
+     {
+      "kind": "keeper_thrall",
+      "name": "KEEPER",
+      "champion": false,
+      "hp": 70,
+      "arm": 69,
+      "hits": 2,
+      "tookHp": 167,
+      "tookArm": 42,
+      "arms": {
+       "two_handed_hammer": 2
+      },
+      "round": 10,
+      "by": "ours"
+     }
+    ],
+    "oursLost": [
+     {
+      "name": "YOU",
+      "dead": false,
+      "down": false,
+      "fled": false,
+      "hp": 14,
+      "hpMax": 99
+     },
+     {
+      "name": "DESI",
+      "dead": false,
+      "down": true,
+      "fled": false,
+      "hp": 0,
+      "hpMax": 87
+     },
+     {
+      "name": "RAUL",
+      "dead": false,
+      "down": false,
+      "fled": false,
+      "hp": 98,
+      "hpMax": 114
+     },
+     {
+      "name": "TITO",
+      "dead": false,
+      "down": false,
+      "fled": false,
+      "hp": 15,
+      "hpMax": 85
+     },
+     {
+      "name": "BOOKIE",
+      "dead": false,
+      "down": false,
+      "fled": false,
+      "hp": 85,
+      "hpMax": 95
+     }
+    ]
+   }
+  },
+  {
+   "door": "card:toll_crew",
+   "fired": {
+    "card": "toll_crew"
+   },
+   "fight": null
+  },
+  {
+   "door": "hunt:bounty_squad",
+   "fired": {
+    "hunter": "hunt:1",
+    "sized": 8
+   },
+   "fight": null
+  },
+  {
+   "door": "band:caravan",
+   "fired": {
+    "party": "Network:caravan:64,64",
+    "faction": "Network",
+    "sized": 7
+   },
+   "card": null,
+   "autoHow": "his phone's AUTO tapped",
+   "secs": 26,
+   "over": "won",
+   "bell": {
+    "round": 1,
+    "deploy": true,
+    "mine": [
+     {
+      "id": "c0",
+      "name": "YOU",
+      "weapon": "winged_mace",
+      "ranged": false,
+      "hp": 19,
+      "hpMax": 99,
+      "arm": 172
+     },
+     {
+      "id": "c1",
+      "name": "DESI",
+      "weapon": "two_handed_hammer",
+      "ranged": false,
+      "hp": 4,
+      "hpMax": 85,
+      "arm": 85
+     },
+     {
+      "id": "c2",
+      "name": "RAUL",
+      "weapon": "winged_mace",
+      "ranged": false,
+      "hp": 103,
+      "hpMax": 114,
+      "arm": 262
+     },
+     {
+      "id": "c3",
+      "name": "TITO",
+      "weapon": "two_handed_hammer",
+      "ranged": false,
+      "hp": 20,
+      "hpMax": 85,
+      "arm": 176
+     },
+     {
+      "id": "c4",
+      "name": "BOOKIE",
+      "weapon": "two_handed_hammer",
+      "ranged": false,
+      "hp": 90,
+      "hpMax": 95,
+      "arm": 365
+     }
+    ],
+    "them": [
+     {
+      "id": "e0",
+      "kind": "watch_captain",
+      "name": "CAPTAIN",
+      "champion": false,
+      "boss": false,
+      "lead": false,
+      "threat": 8.1,
+      "hp": 70,
+      "arm": 169,
+      "weapon": "military_cleaver"
+     },
+     {
+      "id": "e1",
+      "kind": "watch_spearman",
+      "name": "SPEARMAN",
+      "champion": false,
+      "boss": false,
+      "lead": false,
+      "threat": 10.68,
+      "hp": 50,
+      "arm": 76,
+      "weapon": "militia_spear"
+     },
+     {
+      "id": "e2",
+      "kind": "watch_bowman",
+      "name": "BOWMAN",
+      "champion": false,
+      "boss": false,
+      "lead": false,
+      "threat": 2.85,
+      "hp": 50,
+      "arm": 49,
+      "weapon": "short_bow"
+     },
+     {
+      "id": "e3",
+      "kind": "watch_neighbor",
+      "name": "NEIGHBOR",
+      "champion": false,
+      "boss": false,
+      "lead": false,
+      "threat": 2.57,
+      "hp": 50,
+      "arm": 51,
+      "weapon": "pickaxe"
+     },
+     {
+      "id": "e4",
+      "kind": "watch_bowman",
+      "name": "BOWMAN",
+      "champion": false,
+      "boss": false,
+      "lead": false,
+      "threat": 2.85,
+      "hp": 50,
+      "arm": 44,
+      "weapon": "short_bow"
+     },
+     {
+      "id": "e5",
+      "kind": "watch_spearman",
+      "name": "SPEARMAN",
+      "champion": false,
+      "boss": false,
+      "lead": false,
+      "threat": 10.68,
+      "hp": 50,
+      "arm": 44,
+      "weapon": "militia_spear"
+     },
+     {
+      "id": "e6",
+      "kind": "watch_neighbor",
+      "name": "NEIGHBOR",
+      "champion": false,
+      "boss": false,
+      "lead": false,
+      "threat": 1.32,
+      "hp": 50,
+      "arm": 51,
+      "weapon": "pitchfork"
+     }
+    ],
+    "leader": {
+     "how": "the strongest hitter (threatOf)",
+     "id": "e1",
+     "kind": "watch_spearman",
+     "name": "SPEARMAN",
+     "champion": false,
+     "boss": false,
+     "lead": false,
+     "threat": 10.68,
+     "hp": 50,
+     "arm": 76,
+     "weapon": "militia_spear"
+    },
+    "party": {
+     "faction": "watch",
+     "days": 40,
+     "skulls": 0
+    }
+   },
+   "A": {
+    "result": "won",
+    "over": true,
+    "rounds": 7,
+    "logLen": 297,
+    "check": {
+     "idx": 4,
+     "mismatch": 0
+    },
+    "liveHurt": {
+     "1": 0,
+     "2": 0,
+     "3": 1,
+     "4": 0,
+     "5": 2,
+     "6": 0
+    },
+    "perRound": [
+     {
+      "round": 1,
+      "standing": 7,
+      "hurt": 0,
+      "touched": 0,
+      "fleeing": 0,
+      "leaderStands": true,
+      "named": null
+     },
+     {
+      "round": 2,
+      "standing": 7,
+      "hurt": 0,
+      "touched": 0,
+      "fleeing": 0,
+      "leaderStands": true,
+      "named": {
+       "keep": null,
+       "focus": null
+      }
+     },
+     {
+      "round": 3,
+      "standing": 7,
+      "hurt": 0,
+      "touched": 0,
+      "fleeing": 0,
+      "leaderStands": true,
+      "named": {
+       "keep": null,
+       "focus": null
+      }
+     },
+     {
+      "round": 4,
+      "standing": 6,
+      "hurt": 1,
+      "touched": 1,
+      "fleeing": 0,
+      "leaderStands": true,
+      "named": {
+       "keep": "e2",
+       "focus": null
+      }
+     },
+     {
+      "round": 5,
+      "standing": 4,
+      "hurt": 0,
+      "touched": 0,
+      "fleeing": 0,
+      "leaderStands": true,
+      "named": {
+       "keep": "e2",
+       "focus": "e2"
+      }
+     },
+     {
+      "round": 6,
+      "standing": 3,
+      "hurt": 2,
+      "touched": 2,
+      "fleeing": 0,
+      "leaderStands": true,
+      "named": {
+       "keep": "e0",
+       "focus": "e0"
+      }
+     },
+     {
+      "round": 7,
+      "standing": 1,
+      "hurt": 0,
+      "touched": 0,
+      "fleeing": 0,
+      "leaderStands": false,
+      "named": {
+       "keep": null,
+       "focus": null
+      }
+     }
+    ],
+    "spread": [
+     [
+      3,
+      2
+     ],
+     [
+      4,
+      2
+     ],
+     [
+      5,
+      3
+     ],
+     [
+      6,
+      2
+     ],
+     [
+      7,
+      1
+     ]
+    ],
+    "turns": [
+     {
+      "id": "c4",
+      "round": 1,
+      "inReach": 0,
+      "walked": true,
+      "struck": 0,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c2",
+      "round": 1,
+      "inReach": 0,
+      "walked": true,
+      "struck": 0,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c0",
+      "round": 1,
+      "inReach": 0,
+      "walked": true,
+      "struck": 0,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c1",
+      "round": 1,
+      "inReach": 0,
+      "walked": true,
+      "struck": 0,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c3",
+      "round": 1,
+      "inReach": 0,
+      "walked": true,
+      "struck": 0,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c4",
+      "round": 2,
+      "inReach": 0,
+      "walked": true,
+      "struck": 0,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c2",
+      "round": 2,
+      "inReach": 0,
+      "walked": true,
+      "struck": 0,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c0",
+      "round": 2,
+      "inReach": 0,
+      "walked": true,
+      "struck": 0,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c1",
+      "round": 2,
+      "inReach": 0,
+      "walked": true,
+      "struck": 0,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c3",
+      "round": 2,
+      "inReach": 0,
+      "walked": true,
+      "struck": 0,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c4",
+      "round": 3,
+      "inReach": 1,
+      "walked": false,
+      "struck": 1,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c2",
+      "round": 3,
+      "inReach": 0,
+      "walked": true,
+      "struck": 1,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c0",
+      "round": 3,
+      "inReach": 0,
+      "walked": true,
+      "struck": 0,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c4",
+      "round": 4,
+      "inReach": 0,
+      "walked": true,
+      "struck": 0,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c0",
+      "round": 4,
+      "inReach": 2,
+      "walked": false,
+      "struck": 2,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c2",
+      "round": 4,
+      "inReach": 1,
+      "walked": true,
+      "struck": 1,
+      "past": false,
+      "away": true,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c4",
+      "round": 5,
+      "inReach": 1,
+      "walked": true,
+      "struck": 1,
+      "past": true,
+      "away": true,
+      "leadLetGo": false,
+      "eg": "BOOKIE r5: in reach watch_neighbor, struck watch_spearman"
+     },
+     {
+      "id": "c2",
+      "round": 5,
+      "inReach": 0,
+      "walked": true,
+      "struck": 1,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c0",
+      "round": 5,
+      "inReach": 1,
+      "walked": false,
+      "struck": 2,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c4",
+      "round": 6,
+      "inReach": 2,
+      "walked": false,
+      "struck": 1,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c2",
+      "round": 6,
+      "inReach": 1,
+      "walked": false,
+      "struck": 2,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c0",
+      "round": 6,
+      "inReach": 0,
+      "walked": true,
+      "struck": 0,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c4",
+      "round": 7,
+      "inReach": 1,
+      "walked": false,
+      "struck": 1,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     }
+    ],
+    "blows": {
+     "ours": 15,
+     "oursHit": 13,
+     "onLeader": 2
+    },
+    "leader": {
+     "id": "e1",
+     "kind": "watch_spearman",
+     "fellRound": 6,
+     "how": "dead",
+     "roundsStood": 6,
+     "letGoInReach": 0
+    },
+    "dead": [
+     {
+      "kind": "watch_spearman",
+      "name": "SPEARMAN",
+      "champion": false,
+      "hp": 50,
+      "arm": 44,
+      "hits": 1,
+      "tookHp": 79,
+      "tookArm": 15,
+      "arms": {
+       "two_handed_hammer": 1
+      },
+      "round": 3,
+      "by": "ours"
+     },
+     {
+      "kind": "watch_neighbor",
+      "name": "NEIGHBOR",
+      "champion": false,
+      "hp": 50,
+      "arm": 51,
+      "hits": 2,
+      "tookHp": 75,
+      "tookArm": 22,
+      "arms": {
+       "winged_mace": 2
+      },
+      "round": 4,
+      "by": "ours"
+     },
+     {
+      "kind": "watch_bowman",
+      "name": "BOWMAN",
+      "champion": false,
+      "hp": 50,
+      "arm": 49,
+      "hits": 2,
+      "tookHp": 68,
+      "tookArm": 30,
+      "arms": {
+       "winged_mace": 2
+      },
+      "round": 4,
+      "by": "ours"
+     },
+     {
+      "kind": "watch_bowman",
+      "name": "BOWMAN",
+      "champion": false,
+      "hp": 50,
+      "arm": 44,
+      "hits": 1,
+      "tookHp": 75,
+      "tookArm": 21,
+      "arms": {
+       "two_handed_hammer": 1
+      },
+      "round": 5,
+      "by": "ours"
+     },
+     {
+      "kind": "watch_spearman",
+      "name": "SPEARMAN",
+      "champion": false,
+      "hp": 50,
+      "arm": 76,
+      "hits": 2,
+      "tookHp": 112,
+      "tookArm": 50,
+      "arms": {
+       "two_handed_hammer": 2
+      },
+      "round": 6,
+      "by": "ours"
+     },
+     {
+      "kind": "watch_captain",
+      "name": "CAPTAIN",
+      "champion": false,
+      "hp": 70,
+      "arm": 169,
+      "hits": 4,
+      "tookHp": 82,
+      "tookArm": 169,
+      "arms": {
+       "winged_mace": 4
+      },
+      "round": 6,
+      "by": "ours"
+     },
+     {
+      "kind": "watch_neighbor",
+      "name": "NEIGHBOR",
+      "champion": false,
+      "hp": 50,
+      "arm": 51,
+      "hits": 1,
+      "tookHp": 58,
+      "tookArm": 21,
+      "arms": {
+       "two_handed_hammer": 1
+      },
+      "round": 7,
+      "by": "ours"
+     }
+    ],
+    "oursLost": [
+     {
+      "name": "YOU",
+      "dead": false,
+      "down": false,
+      "fled": false,
+      "hp": 13,
+      "hpMax": 99
+     },
+     {
+      "name": "DESI",
+      "dead": true,
+      "down": false,
+      "fled": false,
+      "hp": 0,
+      "hpMax": 85
+     },
+     {
+      "name": "RAUL",
+      "dead": false,
+      "down": false,
+      "fled": false,
+      "hp": 103,
+      "hpMax": 114
+     },
+     {
+      "name": "TITO",
+      "dead": false,
+      "down": true,
+      "fled": false,
+      "hp": 0,
+      "hpMax": 85
+     },
+     {
+      "name": "BOOKIE",
+      "dead": false,
+      "down": false,
+      "fled": false,
+      "hp": 89,
+      "hpMax": 95
+     }
+    ]
+   }
+  },
+  {
+   "door": "card:patrols_collide",
+   "fired": {
+    "card": "patrols_collide"
+   },
+   "card": null,
+   "autoHow": "his phone's AUTO tapped",
+   "secs": 29,
+   "over": "won",
+   "bell": {
+    "round": 1,
+    "deploy": true,
+    "mine": [
+     {
+      "id": "c0",
+      "name": "YOU",
+      "weapon": "winged_mace",
+      "ranged": false,
+      "hp": 18,
+      "hpMax": 99,
+      "arm": 188
+     },
+     {
+      "id": "c1",
+      "name": "RAUL",
+      "weapon": "winged_mace",
+      "ranged": false,
+      "hp": 108,
+      "hpMax": 114,
+      "arm": 292
+     },
+     {
+      "id": "c2",
+      "name": "TITO",
+      "weapon": "two_handed_hammer",
+      "ranged": false,
+      "hp": 4,
+      "hpMax": 83,
+      "arm": 190
+     },
+     {
+      "id": "c3",
+      "name": "BOOKIE",
+      "weapon": "two_handed_hammer",
+      "ranged": false,
+      "hp": 94,
+      "hpMax": 95,
+      "arm": 361
+     }
+    ],
+    "them": [
+     {
+      "id": "e0",
+      "kind": "watch_captain",
+      "name": "CAPTAIN",
+      "champion": false,
+      "boss": false,
+      "lead": false,
+      "threat": 16.36,
+      "hp": 70,
+      "arm": 134,
+      "weapon": "boar_spear"
+     },
+     {
+      "id": "e1",
+      "kind": "watch_siren",
+      "name": "SIREN",
+      "champion": false,
+      "boss": false,
+      "lead": false,
+      "threat": 3.12,
+      "hp": 50,
+      "arm": 27,
+      "weapon": "cudgel"
+     },
+     {
+      "id": "e2",
+      "kind": "watch_bowman",
+      "name": "BOWMAN",
+      "champion": false,
+      "boss": false,
+      "lead": false,
+      "threat": 2.92,
+      "hp": 50,
+      "arm": 32,
+      "weapon": "short_bow"
+     },
+     {
+      "id": "e3",
+      "kind": "watch_bowman",
+      "name": "BOWMAN",
+      "champion": false,
+      "boss": false,
+      "lead": false,
+      "threat": 2.92,
+      "hp": 50,
+      "arm": 26,
+      "weapon": "short_bow"
+     },
+     {
+      "id": "e4",
+      "kind": "watch_neighbor",
+      "name": "NEIGHBOR",
+      "champion": false,
+      "boss": false,
+      "lead": false,
+      "threat": 2.65,
+      "hp": 50,
+      "arm": 39,
+      "weapon": "pickaxe"
+     },
+     {
+      "id": "e5",
+      "kind": "watch_neighbor",
+      "name": "NEIGHBOR",
+      "champion": false,
+      "boss": false,
+      "lead": false,
+      "threat": 1.36,
+      "hp": 50,
+      "arm": 30,
+      "weapon": "pitchfork"
+     },
+     {
+      "id": "e6",
+      "kind": "watch_neighbor",
+      "name": "NEIGHBOR",
+      "champion": false,
+      "boss": false,
+      "lead": false,
+      "threat": 1.36,
+      "hp": 50,
+      "arm": 53,
+      "weapon": "pitchfork"
+     }
+    ],
+    "leader": {
+     "how": "the strongest hitter (threatOf)",
+     "id": "e0",
+     "kind": "watch_captain",
+     "name": "CAPTAIN",
+     "champion": false,
+     "boss": false,
+     "lead": false,
+     "threat": 16.36,
+     "hp": 70,
+     "arm": 134,
+     "weapon": "boar_spear"
+    },
+    "party": {
+     "faction": "watch",
+     "days": 55,
+     "skulls": 0
+    }
+   },
+   "A": {
+    "result": "won",
+    "over": true,
+    "rounds": 10,
+    "logLen": 440,
+    "check": {
+     "idx": 4,
+     "mismatch": 0
+    },
+    "liveHurt": {
+     "1": 0,
+     "2": 0,
+     "3": 0,
+     "4": 0,
+     "5": 1,
+     "6": 1,
+     "7": 0,
+     "8": 1,
+     "9": 1
+    },
+    "perRound": [
+     {
+      "round": 1,
+      "standing": 7,
+      "hurt": 0,
+      "touched": 0,
+      "fleeing": 0,
+      "leaderStands": true,
+      "named": null
+     },
+     {
+      "round": 2,
+      "standing": 7,
+      "hurt": 0,
+      "touched": 0,
+      "fleeing": 0,
+      "leaderStands": true,
+      "named": {
+       "keep": null,
+       "focus": null
+      }
+     },
+     {
+      "round": 3,
+      "standing": 7,
+      "hurt": 0,
+      "touched": 0,
+      "fleeing": 0,
+      "leaderStands": true,
+      "named": {
+       "keep": "e1",
+       "focus": null
+      }
+     },
+     {
+      "round": 4,
+      "standing": 6,
+      "hurt": 0,
+      "touched": 0,
+      "fleeing": 0,
+      "leaderStands": true,
+      "named": {
+       "keep": "e0",
+       "focus": null
+      }
+     },
+     {
+      "round": 5,
+      "standing": 3,
+      "hurt": 0,
+      "touched": 0,
+      "fleeing": 2,
+      "leaderStands": true,
+      "named": {
+       "keep": "e0",
+       "focus": "e0"
+      }
+     },
+     {
+      "round": 6,
+      "standing": 3,
+      "hurt": 0,
+      "touched": 0,
+      "fleeing": 2,
+      "leaderStands": true,
+      "named": {
+       "keep": "e0",
+       "focus": "e0"
+      }
+     },
+     {
+      "round": 7,
+      "standing": 3,
+      "hurt": 0,
+      "touched": 0,
+      "fleeing": 2,
+      "leaderStands": true,
+      "named": {
+       "keep": "e0",
+       "focus": null
+      }
+     },
+     {
+      "round": 8,
+      "standing": 3,
+      "hurt": 0,
+      "touched": 0,
+      "fleeing": 1,
+      "leaderStands": false,
+      "named": {
+       "keep": null,
+       "focus": null
+      }
+     },
+     {
+      "round": 9,
+      "standing": 2,
+      "hurt": 1,
+      "touched": 1,
+      "fleeing": 0,
+      "leaderStands": false,
+      "named": {
+       "keep": "e5",
+       "focus": "e4"
+      }
+     },
+     {
+      "round": 10,
+      "standing": 1,
+      "hurt": 1,
+      "touched": 1,
+      "fleeing": 0,
+      "leaderStands": false,
+      "named": {
+       "keep": null,
+       "focus": null
+      }
+     }
+    ],
+    "spread": [
+     [
+      3,
+      1
+     ],
+     [
+      4,
+      2
+     ],
+     [
+      7,
+      1
+     ],
+     [
+      8,
+      3
+     ],
+     [
+      9,
+      2
+     ],
+     [
+      10,
+      1
+     ]
+    ],
+    "turns": [
+     {
+      "id": "c3",
+      "round": 1,
+      "inReach": 0,
+      "walked": true,
+      "struck": 0,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c1",
+      "round": 1,
+      "inReach": 0,
+      "walked": true,
+      "struck": 0,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c0",
+      "round": 1,
+      "inReach": 0,
+      "walked": true,
+      "struck": 0,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c2",
+      "round": 1,
+      "inReach": 0,
+      "walked": true,
+      "struck": 0,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c3",
+      "round": 2,
+      "inReach": 0,
+      "walked": true,
+      "struck": 0,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c1",
+      "round": 2,
+      "inReach": 0,
+      "walked": true,
+      "struck": 0,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c0",
+      "round": 2,
+      "inReach": 0,
+      "walked": true,
+      "struck": 1,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c2",
+      "round": 2,
+      "inReach": 0,
+      "walked": true,
+      "struck": 0,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c3",
+      "round": 3,
+      "inReach": 0,
+      "walked": true,
+      "struck": 1,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c1",
+      "round": 3,
+      "inReach": 0,
+      "walked": true,
+      "struck": 1,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c0",
+      "round": 3,
+      "inReach": 0,
+      "walked": true,
+      "struck": 1,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c2",
+      "round": 3,
+      "inReach": 0,
+      "walked": true,
+      "struck": 0,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c3",
+      "round": 4,
+      "inReach": 0,
+      "walked": true,
+      "struck": 1,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c1",
+      "round": 4,
+      "inReach": 1,
+      "walked": false,
+      "struck": 2,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c0",
+      "round": 4,
+      "inReach": 1,
+      "walked": false,
+      "struck": 2,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c2",
+      "round": 4,
+      "inReach": 0,
+      "walked": false,
+      "struck": 1,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c3",
+      "round": 5,
+      "inReach": 0,
+      "walked": true,
+      "struck": 0,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c1",
+      "round": 5,
+      "inReach": 0,
+      "walked": true,
+      "struck": 0,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c0",
+      "round": 5,
+      "inReach": 0,
+      "walked": true,
+      "struck": 0,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c3",
+      "round": 6,
+      "inReach": 0,
+      "walked": true,
+      "struck": 0,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c1",
+      "round": 6,
+      "inReach": 0,
+      "walked": true,
+      "struck": 0,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c0",
+      "round": 6,
+      "inReach": 0,
+      "walked": true,
+      "struck": 0,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c3",
+      "round": 7,
+      "inReach": 0,
+      "walked": true,
+      "struck": 0,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c1",
+      "round": 7,
+      "inReach": 1,
+      "walked": false,
+      "struck": 2,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c0",
+      "round": 7,
+      "inReach": 0,
+      "walked": false,
+      "struck": 2,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c3",
+      "round": 8,
+      "inReach": 1,
+      "walked": false,
+      "struck": 1,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c1",
+      "round": 8,
+      "inReach": 1,
+      "walked": false,
+      "struck": 2,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c0",
+      "round": 8,
+      "inReach": 0,
+      "walked": false,
+      "struck": 1,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c3",
+      "round": 9,
+      "inReach": 0,
+      "walked": true,
+      "struck": 0,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c0",
+      "round": 9,
+      "inReach": 0,
+      "walked": true,
+      "struck": 0,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c1",
+      "round": 9,
+      "inReach": 0,
+      "walked": true,
+      "struck": 0,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c3",
+      "round": 10,
+      "inReach": 0,
+      "walked": true,
+      "struck": 0,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c0",
+      "round": 10,
+      "inReach": 1,
+      "walked": false,
+      "struck": 1,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     }
+    ],
+    "blows": {
+     "ours": 22,
+     "oursHit": 13,
+     "onLeader": 4
+    },
+    "leader": {
+     "id": "e0",
+     "kind": "watch_captain",
+     "fellRound": 7,
+     "how": "dead",
+     "roundsStood": 7,
+     "letGoInReach": 0
+    },
+    "dead": [
+     {
+      "kind": "watch_siren",
+      "name": "SIREN",
+      "champion": false,
+      "hp": 50,
+      "arm": 27,
+      "hits": 2,
+      "tookHp": 99,
+      "tookArm": 19,
+      "arms": {
+       "two_handed_hammer": 1,
+       "winged_mace": 1
+      },
+      "round": 3,
+      "by": "ours"
+     },
+     {
+      "kind": "watch_bowman",
+      "name": "BOWMAN",
+      "champion": false,
+      "hp": 50,
+      "arm": 32,
+      "hits": 1,
+      "tookHp": 71,
+      "tookArm": 9,
+      "arms": {
+       "two_handed_hammer": 1
+      },
+      "round": 4,
+      "by": "ours"
+     },
+     {
+      "kind": "watch_captain",
+      "name": "CAPTAIN",
+      "champion": false,
+      "hp": 70,
+      "arm": 134,
+      "hits": 4,
+      "tookHp": 139,
+      "tookArm": 134,
+      "arms": {
+       "winged_mace": 4
+      },
+      "round": 7,
+      "by": "ours"
+     },
+     {
+      "kind": "watch_neighbor",
+      "name": "NEIGHBOR",
+      "champion": false,
+      "hp": 50,
+      "arm": 53,
+      "hits": 1,
+      "tookHp": 96,
+      "tookArm": 24,
+      "arms": {
+       "two_handed_hammer": 1
+      },
+      "round": 8,
+      "by": "ours"
+     },
+     {
+      "kind": "watch_neighbor",
+      "name": "NEIGHBOR",
+      "champion": false,
+      "hp": 50,
+      "arm": 39,
+      "hits": 1,
+      "tookHp": 51,
+      "tookArm": 20,
+      "arms": {
+       "winged_mace": 1
+      },
+      "round": 8,
+      "by": "ours"
+     },
+     {
+      "kind": "watch_neighbor",
+      "name": "NEIGHBOR",
+      "champion": false,
+      "hp": 50,
+      "arm": 30,
+      "hits": 2,
+      "tookHp": 66,
+      "tookArm": 10,
+      "arms": {
+       "winged_mace": 2
+      },
+      "round": 9,
+      "by": "ours"
+     },
+     {
+      "kind": "watch_bowman",
+      "name": "BOWMAN",
+      "champion": false,
+      "hp": 50,
+      "arm": 26,
+      "hits": 2,
+      "tookHp": 84,
+      "tookArm": 10,
+      "arms": {
+       "winged_mace": 2
+      },
+      "round": 10,
+      "by": "ours"
+     }
+    ],
+    "oursLost": [
+     {
+      "name": "YOU",
+      "dead": false,
+      "down": false,
+      "fled": false,
+      "hp": 11,
+      "hpMax": 99
+     },
+     {
+      "name": "RAUL",
+      "dead": false,
+      "down": false,
+      "fled": false,
+      "hp": 108,
+      "hpMax": 114
+     },
+     {
+      "name": "TITO",
+      "dead": false,
+      "down": true,
+      "fled": false,
+      "hp": 0,
+      "hpMax": 83
+     },
+     {
+      "name": "BOOKIE",
+      "dead": false,
+      "down": false,
+      "fled": false,
+      "hp": 94,
+      "hpMax": 95
+     }
+    ]
+   }
+  },
+  {
+   "door": "band:patrol",
+   "fired": {
+    "party": "Church:patrol:54,13",
+    "faction": "Church",
+    "sized": 8
+   },
+   "card": null,
+   "autoHow": "his phone's AUTO tapped",
+   "secs": 18,
+   "over": "won",
+   "bell": {
+    "round": 1,
+    "deploy": true,
+    "mine": [
+     {
+      "id": "c0",
+      "name": "YOU",
+      "weapon": "winged_mace",
+      "ranged": false,
+      "hp": 16,
+      "hpMax": 99,
+      "arm": 202
+     },
+     {
+      "id": "c1",
+      "name": "RAUL",
+      "weapon": "winged_mace",
+      "ranged": false,
+      "hp": 113,
+      "hpMax": 114,
+      "arm": 322
+     },
+     {
+      "id": "c2",
+      "name": "TITO",
+      "weapon": "two_handed_hammer",
+      "ranged": false,
+      "hp": 4,
+      "hpMax": 81,
+      "arm": 205
+     },
+     {
+      "id": "c3",
+      "name": "BOOKIE",
+      "weapon": "two_handed_hammer",
+      "ranged": false,
+      "hp": 95,
+      "hpMax": 95,
+      "arm": 376
+     }
+    ],
+    "them": [
+     {
+      "id": "e0",
+      "kind": "keeper_feral",
+      "name": "FERAL",
+      "champion": false,
+      "boss": false,
+      "lead": false,
+      "threat": 17.53,
+      "hp": 180,
+      "arm": 48,
+      "weapon": "head_splitter"
+     },
+     {
+      "id": "e1",
+      "kind": "keeper_thrall",
+      "name": "KEEPER",
+      "champion": false,
+      "boss": false,
+      "lead": false,
+      "threat": 2.4,
+      "hp": 70,
+      "arm": 53,
+      "weapon": "bundle_of_throwing_axes"
+     },
+     {
+      "id": "e2",
+      "kind": "keeper_thrall",
+      "name": "KEEPER",
+      "champion": false,
+      "boss": false,
+      "lead": false,
+      "threat": 2.4,
+      "hp": 70,
+      "arm": 74,
+      "weapon": "bundle_of_throwing_axes"
+     },
+     {
+      "id": "e3",
+      "kind": "keeper_drummer",
+      "name": "CALLER",
+      "champion": false,
+      "boss": false,
+      "lead": false,
+      "threat": 10.69,
+      "hp": 90,
+      "arm": 92,
+      "weapon": "claw_club"
+     },
+     {
+      "id": "e4",
+      "kind": "keeper_thrall",
+      "name": "KEEPER",
+      "champion": false,
+      "boss": false,
+      "lead": false,
+      "threat": 2.4,
+      "hp": 70,
+      "arm": 29,
+      "weapon": "bundle_of_throwing_axes"
+     }
+    ],
+    "leader": {
+     "how": "the strongest hitter (threatOf)",
+     "id": "e0",
+     "kind": "keeper_feral",
+     "name": "FERAL",
+     "champion": false,
+     "boss": false,
+     "lead": false,
+     "threat": 17.53,
+     "hp": 180,
+     "arm": 48,
+     "weapon": "head_splitter"
+    },
+    "party": {
+     "faction": "keepers",
+     "days": 40,
+     "skulls": 0
+    }
+   },
+   "A": {
+    "result": "won",
+    "over": true,
+    "rounds": 8,
+    "logLen": 268,
+    "check": {
+     "idx": 4,
+     "mismatch": 0
+    },
+    "liveHurt": {
+     "1": 0,
+     "2": 0,
+     "3": 1,
+     "4": 0,
+     "5": 1,
+     "6": 1,
+     "7": 1
+    },
+    "perRound": [
+     {
+      "round": 1,
+      "standing": 5,
+      "hurt": 0,
+      "touched": 0,
+      "fleeing": 0,
+      "leaderStands": true,
+      "named": null
+     },
+     {
+      "round": 2,
+      "standing": 5,
+      "hurt": 0,
+      "touched": 0,
+      "fleeing": 0,
+      "leaderStands": true,
+      "named": {
+       "keep": null,
+       "focus": null
+      }
+     },
+     {
+      "round": 3,
+      "standing": 5,
+      "hurt": 0,
+      "touched": 0,
+      "fleeing": 0,
+      "leaderStands": true,
+      "named": {
+       "keep": null,
+       "focus": null
+      }
+     },
+     {
+      "round": 4,
+      "standing": 5,
+      "hurt": 1,
+      "touched": 1,
+      "fleeing": 0,
+      "leaderStands": true,
+      "named": {
+       "keep": "e3",
+       "focus": null
+      }
+     },
+     {
+      "round": 5,
+      "standing": 3,
+      "hurt": 0,
+      "touched": 0,
+      "fleeing": 0,
+      "leaderStands": true,
+      "named": {
+       "keep": "e4",
+       "focus": "e4"
+      }
+     },
+     {
+      "round": 6,
+      "standing": 3,
+      "hurt": 1,
+      "touched": 1,
+      "fleeing": 0,
+      "leaderStands": true,
+      "named": {
+       "keep": "e0",
+       "focus": "e0"
+      }
+     },
+     {
+      "round": 7,
+      "standing": 2,
+      "hurt": 1,
+      "touched": 1,
+      "fleeing": 0,
+      "leaderStands": false,
+      "named": {
+       "keep": "e1",
+       "focus": "e1"
+      }
+     },
+     {
+      "round": 8,
+      "standing": 1,
+      "hurt": 1,
+      "touched": 1,
+      "fleeing": 0,
+      "leaderStands": false,
+      "named": {
+       "keep": "e2",
+       "focus": "e2"
+      }
+     }
+    ],
+    "spread": [
+     [
+      3,
+      1
+     ],
+     [
+      4,
+      2
+     ],
+     [
+      5,
+      1
+     ],
+     [
+      6,
+      2
+     ],
+     [
+      7,
+      2
+     ],
+     [
+      8,
+      1
+     ]
+    ],
+    "turns": [
+     {
+      "id": "c3",
+      "round": 1,
+      "inReach": 0,
+      "walked": true,
+      "struck": 0,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c1",
+      "round": 1,
+      "inReach": 0,
+      "walked": true,
+      "struck": 0,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c0",
+      "round": 1,
+      "inReach": 0,
+      "walked": true,
+      "struck": 0,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c2",
+      "round": 1,
+      "inReach": 0,
+      "walked": true,
+      "struck": 0,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c3",
+      "round": 2,
+      "inReach": 0,
+      "walked": true,
+      "struck": 0,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c1",
+      "round": 2,
+      "inReach": 0,
+      "walked": true,
+      "struck": 0,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c0",
+      "round": 2,
+      "inReach": 0,
+      "walked": true,
+      "struck": 0,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c2",
+      "round": 2,
+      "inReach": 0,
+      "walked": true,
+      "struck": 0,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c3",
+      "round": 3,
+      "inReach": 1,
+      "walked": false,
+      "struck": 1,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c1",
+      "round": 3,
+      "inReach": 0,
+      "walked": true,
+      "struck": 1,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c0",
+      "round": 3,
+      "inReach": 0,
+      "walked": true,
+      "struck": 0,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c2",
+      "round": 3,
+      "inReach": 0,
+      "walked": true,
+      "struck": 0,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c3",
+      "round": 4,
+      "inReach": 1,
+      "walked": false,
+      "struck": 1,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c0",
+      "round": 4,
+      "inReach": 0,
+      "walked": true,
+      "struck": 1,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c1",
+      "round": 4,
+      "inReach": 1,
+      "walked": true,
+      "struck": 1,
+      "past": false,
+      "away": true,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c3",
+      "round": 5,
+      "inReach": 0,
+      "walked": true,
+      "struck": 0,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c1",
+      "round": 5,
+      "inReach": 1,
+      "walked": false,
+      "struck": 2,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c0",
+      "round": 5,
+      "inReach": 1,
+      "walked": false,
+      "struck": 2,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c3",
+      "round": 6,
+      "inReach": 2,
+      "walked": false,
+      "struck": 1,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c1",
+      "round": 6,
+      "inReach": 0,
+      "walked": true,
+      "struck": 1,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c0",
+      "round": 6,
+      "inReach": 0,
+      "walked": true,
+      "struck": 1,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c3",
+      "round": 7,
+      "inReach": 1,
+      "walked": false,
+      "struck": 1,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c0",
+      "round": 7,
+      "inReach": 1,
+      "walked": true,
+      "struck": 1,
+      "past": false,
+      "away": true,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c1",
+      "round": 7,
+      "inReach": 1,
+      "walked": true,
+      "struck": 1,
+      "past": false,
+      "away": true,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c3",
+      "round": 8,
+      "inReach": 0,
+      "walked": true,
+      "struck": 1,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     }
+    ],
+    "blows": {
+     "ours": 16,
+     "oursHit": 14,
+     "onLeader": 5
+    },
+    "leader": {
+     "id": "e0",
+     "kind": "keeper_feral",
+     "fellRound": 6,
+     "how": "dead",
+     "roundsStood": 6,
+     "letGoInReach": 0
+    },
+    "dead": [
+     {
+      "kind": "keeper_drummer",
+      "name": "CALLER",
+      "champion": false,
+      "hp": 90,
+      "arm": 92,
+      "hits": 2,
+      "tookHp": 97,
+      "tookArm": 92,
+      "arms": {
+       "two_handed_hammer": 2
+      },
+      "round": 4,
+      "by": "ours"
+     },
+     {
+      "kind": "keeper_thrall",
+      "name": "KEEPER",
+      "champion": false,
+      "hp": 70,
+      "arm": 29,
+      "hits": 2,
+      "tookHp": 87,
+      "tookArm": 7,
+      "arms": {
+       "winged_mace": 2
+      },
+      "round": 4,
+      "by": "ours"
+     },
+     {
+      "kind": "keeper_feral",
+      "name": "FERAL",
+      "champion": false,
+      "hp": 180,
+      "arm": 48,
+      "hits": 5,
+      "tookHp": 219,
+      "tookArm": 48,
+      "arms": {
+       "winged_mace": 4,
+       "two_handed_hammer": 1
+      },
+      "round": 6,
+      "by": "ours"
+     },
+     {
+      "kind": "keeper_thrall",
+      "name": "KEEPER",
+      "champion": false,
+      "hp": 70,
+      "arm": 53,
+      "hits": 3,
+      "tookHp": 86,
+      "tookArm": 53,
+      "arms": {
+       "winged_mace": 3
+      },
+      "round": 7,
+      "by": "ours"
+     },
+     {
+      "kind": "keeper_thrall",
+      "name": "KEEPER",
+      "champion": false,
+      "hp": 70,
+      "arm": 74,
+      "hits": 2,
+      "tookHp": 104,
+      "tookArm": 39,
+      "arms": {
+       "winged_mace": 1,
+       "two_handed_hammer": 1
+      },
+      "round": 8,
+      "by": "ours"
+     }
+    ],
+    "oursLost": [
+     {
+      "name": "YOU",
+      "dead": false,
+      "down": false,
+      "fled": false,
+      "hp": 16,
+      "hpMax": 99
+     },
+     {
+      "name": "RAUL",
+      "dead": false,
+      "down": false,
+      "fled": false,
+      "hp": 112,
+      "hpMax": 114
+     },
+     {
+      "name": "TITO",
+      "dead": false,
+      "down": true,
+      "fled": false,
+      "hp": 0,
+      "hpMax": 81
+     },
+     {
+      "name": "BOOKIE",
+      "dead": false,
+      "down": false,
+      "fled": false,
+      "hp": 95,
+      "hpMax": 95
+     }
+    ]
+   }
+  },
+  {
+   "door": "card:scavenger_shakedown",
+   "fired": {
+    "card": "scavenger_shakedown"
+   },
+   "fight": null
+  },
+  {
+   "door": "band:crew",
+   "fired": {
+    "party": "Caravans:crew:82,58",
+    "faction": "Caravans",
+    "sized": 9
+   },
+   "card": null,
+   "autoHow": "his phone's AUTO tapped",
+   "secs": 24,
+   "over": "won",
+   "bell": {
+    "round": 1,
+    "deploy": true,
+    "mine": [
+     {
+      "id": "c0",
+      "name": "YOU",
+      "weapon": "winged_mace",
+      "ranged": false,
+      "hp": 21,
+      "hpMax": 99,
+      "arm": 232
+     },
+     {
+      "id": "c1",
+      "name": "RAUL",
+      "weapon": "winged_mace",
+      "ranged": false,
+      "hp": 114,
+      "hpMax": 114,
+      "arm": 323
+     },
+     {
+      "id": "c2",
+      "name": "TITO",
+      "weapon": "two_handed_hammer",
+      "ranged": false,
+      "hp": 4,
+      "hpMax": 79,
+      "arm": 220
+     },
+     {
+      "id": "c3",
+      "name": "BOOKIE",
+      "weapon": "two_handed_hammer",
+      "ranged": false,
+      "hp": 95,
+      "hpMax": 95,
+      "arm": 391
+     }
+    ],
+    "them": [
+     {
+      "id": "e0",
+      "kind": "keeper_feral",
+      "name": "FERAL",
+      "champion": false,
+      "boss": false,
+      "lead": false,
+      "threat": 38.19,
+      "hp": 180,
+      "arm": 76,
+      "weapon": "head_splitter"
+     },
+     {
+      "id": "e1",
+      "kind": "keeper_thrall",
+      "name": "KEEPER",
+      "champion": false,
+      "boss": false,
+      "lead": false,
+      "threat": 3.14,
+      "hp": 70,
+      "arm": 47,
+      "weapon": "bundle_of_throwing_axes"
+     },
+     {
+      "id": "e2",
+      "kind": "keeper_reaver",
+      "name": "REAVER",
+      "champion": false,
+      "boss": false,
+      "lead": false,
+      "threat": 22.6,
+      "hp": 120,
+      "arm": 68,
+      "weapon": "two_handed_skull_hammer"
+     },
+     {
+      "id": "e3",
+      "kind": "keeper_thrall",
+      "name": "KEEPER",
+      "champion": false,
+      "boss": false,
+      "lead": false,
+      "threat": 3.14,
+      "hp": 70,
+      "arm": 32,
+      "weapon": "bundle_of_throwing_axes"
+     },
+     {
+      "id": "e4",
+      "kind": "keeper_reaver",
+      "name": "REAVER",
+      "champion": false,
+      "boss": false,
+      "lead": false,
+      "threat": 22.6,
+      "hp": 120,
+      "arm": 93,
+      "weapon": "two_handed_skull_hammer"
+     },
+     {
+      "id": "e5",
+      "kind": "keeper_thrall",
+      "name": "KEEPER",
+      "champion": false,
+      "boss": false,
+      "lead": false,
+      "threat": 3.14,
+      "hp": 70,
+      "arm": 58,
+      "weapon": "bundle_of_throwing_axes"
+     }
+    ],
+    "leader": {
+     "how": "the strongest hitter (threatOf)",
+     "id": "e0",
+     "kind": "keeper_feral",
+     "name": "FERAL",
+     "champion": false,
+     "boss": false,
+     "lead": false,
+     "threat": 38.19,
+     "hp": 180,
+     "arm": 76,
+     "weapon": "head_splitter"
+    },
+    "party": {
+     "faction": "keepers",
+     "days": 40,
+     "skulls": 0
+    }
+   },
+   "A": {
+    "result": "won",
+    "over": true,
+    "rounds": 10,
+    "logLen": 394,
+    "check": {
+     "idx": 4,
+     "mismatch": 0
+    },
+    "liveHurt": {
+     "1": 0,
+     "2": 1,
+     "3": 2,
+     "4": 2,
+     "5": 2,
+     "6": 1,
+     "7": 1,
+     "8": 1,
+     "9": 1
+    },
+    "perRound": [
+     {
+      "round": 1,
+      "standing": 6,
+      "hurt": 0,
+      "touched": 0,
+      "fleeing": 0,
+      "leaderStands": true,
+      "named": null
+     },
+     {
+      "round": 2,
+      "standing": 6,
+      "hurt": 0,
+      "touched": 0,
+      "fleeing": 0,
+      "leaderStands": true,
+      "named": {
+       "keep": null,
+       "focus": null
+      }
+     },
+     {
+      "round": 3,
+      "standing": 6,
+      "hurt": 1,
+      "touched": 1,
+      "fleeing": 0,
+      "leaderStands": true,
+      "named": {
+       "keep": "e4",
+       "focus": "e4"
+      }
+     },
+     {
+      "round": 4,
+      "standing": 6,
+      "hurt": 2,
+      "touched": 2,
+      "fleeing": 0,
+      "leaderStands": true,
+      "named": {
+       "keep": "e4",
+       "focus": "e0"
+      }
+     },
+     {
+      "round": 5,
+      "standing": 5,
+      "hurt": 2,
+      "touched": 2,
+      "fleeing": 0,
+      "leaderStands": false,
+      "named": {
+       "keep": "e4",
+       "focus": "e3"
+      }
+     },
+     {
+      "round": 6,
+      "standing": 4,
+      "hurt": 2,
+      "touched": 2,
+      "fleeing": 0,
+      "leaderStands": false,
+      "named": {
+       "keep": "e4",
+       "focus": "e2"
+      }
+     },
+     {
+      "round": 7,
+      "standing": 3,
+      "hurt": 1,
+      "touched": 1,
+      "fleeing": 0,
+      "leaderStands": false,
+      "named": {
+       "keep": "e4",
+       "focus": "e2"
+      }
+     },
+     {
+      "round": 8,
+      "standing": 2,
+      "hurt": 1,
+      "touched": 1,
+      "fleeing": 0,
+      "leaderStands": false,
+      "named": {
+       "keep": "e5",
+       "focus": "e5"
+      }
+     },
+     {
+      "round": 9,
+      "standing": 2,
+      "hurt": 1,
+      "touched": 1,
+      "fleeing": 0,
+      "leaderStands": false,
+      "named": {
+       "keep": "e5",
+       "focus": "e5"
+      }
+     },
+     {
+      "round": 10,
+      "standing": 1,
+      "hurt": 1,
+      "touched": 1,
+      "fleeing": 0,
+      "leaderStands": false,
+      "named": {
+       "keep": "e5",
+       "focus": "e5"
+      }
+     }
+    ],
+    "spread": [
+     [
+      2,
+      1
+     ],
+     [
+      3,
+      1
+     ],
+     [
+      4,
+      2
+     ],
+     [
+      5,
+      3
+     ],
+     [
+      6,
+      1
+     ],
+     [
+      7,
+      2
+     ],
+     [
+      9,
+      1
+     ],
+     [
+      10,
+      1
+     ]
+    ],
+    "turns": [
+     {
+      "id": "c3",
+      "round": 1,
+      "inReach": 0,
+      "walked": true,
+      "struck": 0,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c1",
+      "round": 1,
+      "inReach": 0,
+      "walked": true,
+      "struck": 0,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c0",
+      "round": 1,
+      "inReach": 0,
+      "walked": true,
+      "struck": 0,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c2",
+      "round": 1,
+      "inReach": 0,
+      "walked": true,
+      "struck": 0,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c3",
+      "round": 2,
+      "inReach": 0,
+      "walked": true,
+      "struck": 0,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c1",
+      "round": 2,
+      "inReach": 0,
+      "walked": true,
+      "struck": 0,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c0",
+      "round": 2,
+      "inReach": 0,
+      "walked": true,
+      "struck": 0,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c2",
+      "round": 2,
+      "inReach": 0,
+      "walked": true,
+      "struck": 1,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c3",
+      "round": 3,
+      "inReach": 0,
+      "walked": true,
+      "struck": 0,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c1",
+      "round": 3,
+      "inReach": 0,
+      "walked": true,
+      "struck": 0,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c0",
+      "round": 3,
+      "inReach": 1,
+      "walked": false,
+      "struck": 2,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c3",
+      "round": 4,
+      "inReach": 1,
+      "walked": false,
+      "struck": 1,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c1",
+      "round": 4,
+      "inReach": 1,
+      "walked": false,
+      "struck": 1,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c0",
+      "round": 4,
+      "inReach": 0,
+      "walked": true,
+      "struck": 1,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c3",
+      "round": 5,
+      "inReach": 2,
+      "walked": false,
+      "struck": 1,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c1",
+      "round": 5,
+      "inReach": 0,
+      "walked": true,
+      "struck": 1,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c0",
+      "round": 5,
+      "inReach": 0,
+      "walked": true,
+      "struck": 1,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c1",
+      "round": 6,
+      "inReach": 1,
+      "walked": false,
+      "struck": 2,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c3",
+      "round": 6,
+      "inReach": 2,
+      "walked": false,
+      "struck": 1,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c0",
+      "round": 6,
+      "inReach": 1,
+      "walked": false,
+      "struck": 1,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c1",
+      "round": 7,
+      "inReach": 1,
+      "walked": false,
+      "struck": 2,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c3",
+      "round": 7,
+      "inReach": 1,
+      "walked": false,
+      "struck": 1,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c0",
+      "round": 7,
+      "inReach": 0,
+      "walked": true,
+      "struck": 1,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c3",
+      "round": 8,
+      "inReach": 0,
+      "walked": true,
+      "struck": 0,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c1",
+      "round": 8,
+      "inReach": 1,
+      "walked": false,
+      "struck": 2,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c3",
+      "round": 9,
+      "inReach": 1,
+      "walked": false,
+      "struck": 1,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c1",
+      "round": 9,
+      "inReach": 1,
+      "walked": false,
+      "struck": 1,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c3",
+      "round": 10,
+      "inReach": 0,
+      "walked": true,
+      "struck": 1,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     }
+    ],
+    "blows": {
+     "ours": 24,
+     "oursHit": 16,
+     "onLeader": 4
+    },
+    "leader": {
+     "id": "e0",
+     "kind": "keeper_feral",
+     "fellRound": 4,
+     "how": "dead",
+     "roundsStood": 4,
+     "letGoInReach": 0
+    },
+    "dead": [
+     {
+      "kind": "keeper_feral",
+      "name": "FERAL",
+      "champion": false,
+      "hp": 180,
+      "arm": 76,
+      "hits": 4,
+      "tookHp": 191,
+      "tookArm": 76,
+      "arms": {
+       "winged_mace": 3,
+       "two_handed_hammer": 1
+      },
+      "round": 4,
+      "by": "ours"
+     },
+     {
+      "kind": "keeper_thrall",
+      "name": "KEEPER",
+      "champion": false,
+      "hp": 70,
+      "arm": 32,
+      "hits": 2,
+      "tookHp": 76,
+      "tookArm": 32,
+      "arms": {
+       "winged_mace": 2
+      },
+      "round": 5,
+      "by": "ours"
+     },
+     {
+      "kind": "keeper_reaver",
+      "name": "REAVER",
+      "champion": false,
+      "hp": 120,
+      "arm": 68,
+      "hits": 3,
+      "tookHp": 135,
+      "tookArm": 41,
+      "arms": {
+       "two_handed_hammer": 2,
+       "winged_mace": 1
+      },
+      "round": 6,
+      "by": "ours"
+     },
+     {
+      "kind": "keeper_reaver",
+      "name": "REAVER",
+      "champion": false,
+      "hp": 120,
+      "arm": 93,
+      "hits": 3,
+      "tookHp": 152,
+      "tookArm": 93,
+      "arms": {
+       "two_handed_hammer": 3
+      },
+      "round": 7,
+      "by": "ours"
+     },
+     {
+      "kind": "keeper_thrall",
+      "name": "KEEPER",
+      "champion": false,
+      "hp": 70,
+      "arm": 47,
+      "hits": 1,
+      "tookHp": 78,
+      "tookArm": 0,
+      "arms": {
+       "two_handed_hammer": 1
+      },
+      "round": 9,
+      "by": "ours"
+     },
+     {
+      "kind": "keeper_thrall",
+      "name": "KEEPER",
+      "champion": false,
+      "hp": 70,
+      "arm": 58,
+      "hits": 3,
+      "tookHp": 119,
+      "tookArm": 26,
+      "arms": {
+       "winged_mace": 2,
+       "two_handed_hammer": 1
+      },
+      "round": 10,
+      "by": "ours"
+     }
+    ],
+    "oursLost": [
+     {
+      "name": "YOU",
+      "dead": false,
+      "down": true,
+      "fled": false,
+      "hp": 0,
+      "hpMax": 99
+     },
+     {
+      "name": "RAUL",
+      "dead": false,
+      "down": false,
+      "fled": false,
+      "hp": 113,
+      "hpMax": 114
+     },
+     {
+      "name": "TITO",
+      "dead": true,
+      "down": false,
+      "fled": false,
+      "hp": 0,
+      "hpMax": 79
+     },
+     {
+      "name": "BOOKIE",
+      "dead": false,
+      "down": false,
+      "fled": false,
+      "hp": 86,
+      "hpMax": 95
+     }
+    ]
+   }
+  }
+ ],
+ "door": {
+  "title": 4.173,
+  "front": 14.978,
+  "firstTown": 31.949
+ },
+ "company": {
+  "strength": {
+   "strength": 141,
+   "levels": 120,
+   "kit": 21,
+   "men": 5,
+   "counted": 5,
+   "armourRead": true
+  },
+  "men": [
+   "YOU L8",
+   "DESI L8",
+   "RAUL L8",
+   "TITO L8",
+   "BOOKIE L8"
+  ]
+ },
+ "totals": {
+  "fights": 6,
+  "won": 6,
+  "rounds": 57,
+  "hurtStandingPerRound": 0.72,
+  "touchedPerRound": 0.72,
+  "spreadPerRound": 1.7,
+  "meleeTurns": 198,
+  "walkedPast": 1,
+  "walkedWithOneInReach": 6,
+  "leaderLetGoInReach": 2,
+  "leaders": [
+   {
+    "kind": "brigand_leader",
+    "how": "the strongest hitter (threatOf)",
+    "fell": 11,
+    "stood": 11,
+    "fightRounds": 12
+   },
+   {
+    "kind": "keeper_feral",
+    "how": "the strongest hitter (threatOf)",
+    "fell": 8,
+    "stood": 8,
+    "fightRounds": 10
+   },
+   {
+    "kind": "watch_spearman",
+    "how": "the strongest hitter (threatOf)",
+    "fell": 6,
+    "stood": 6,
+    "fightRounds": 7
+   },
+   {
+    "kind": "watch_captain",
+    "how": "the strongest hitter (threatOf)",
+    "fell": 7,
+    "stood": 7,
+    "fightRounds": 10
+   },
+   {
+    "kind": "keeper_feral",
+    "how": "the strongest hitter (threatOf)",
+    "fell": 6,
+    "stood": 6,
+    "fightRounds": 8
+   },
+   {
+    "kind": "keeper_feral",
+    "how": "the strongest hitter (threatOf)",
+    "fell": 4,
+    "stood": 4,
+    "fightRounds": 10
+   }
+  ],
+  "oursDown": 8,
+  "checksOff": 0,
+  "pastEg": [
+   "BOOKIE r5: in reach watch_neighbor, struck watch_spearman"
+  ],
+  "errs": 0
+ }
+}

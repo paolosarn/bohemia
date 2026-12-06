@@ -123,7 +123,8 @@ async function open(o) {
     note(S); log('STEP', name, '| answered', S.answered, S.secs + ' s | fps', m.fps, 'worst', m.worst, 'over50', m.over50, 'longest', JSON.stringify(m.longest), '| mem', JSON.stringify(mm), '| said', JSON.stringify(g.said).slice(0, 240), '| more', JSON.stringify(more || null).slice(0, 600));
     return S; };
   /* the door, the way he walks it: the title, NEW GAME, the front's BEGIN, every GO; each timed */
-  const door = async () => {
+  /* hook (EYES 7): { beforeGo: async (goButton) => {} } runs before every GO is tapped (the chair is read there, rule 518) */
+  const door = async (hook) => {
     const t = Date.now(), times = {};
     await page.goto(BASE + FILE, { waitUntil: 'load', timeout: 300000 });
     if (o.page === 'alpha') { /* the alpha opens on VOTE after its GO (the 9/20 law); the run tab is the game */ }
@@ -131,7 +132,9 @@ async function open(o) {
     await until(async () => { const b = await findText('div,button,span', '^NEW GAME$'); if (b) { times.title = (Date.now() - t) / 1000; await shot('the title'); await oneAct('the title'); await tap(b); return true; }
       return !!(await findText('#fronttap', 'BEGIN')); }, 150000); await wait(2500);
     await until(async () => { const b = await findText('#fronttap', 'BEGIN'); if (b) { times.front = (Date.now() - t) / 1000; await shot('the front, his picks'); await oneAct('the front'); await tap(b); return true; } return false; }, 150000); await wait(4000);
-    for (let i = 0; i < 20; i++) { const b = await findText('button,div', '^GO$'); if (!b) { if (i > 2) break; await wait(2500); continue; } await oneAct('a GO'); await tap(b); await wait(3000); }
+    for (let i = 0; i < 20; i++) { let b = await findText('button,div', '^GO$'); if (!b) { if (i > 2) break; await wait(2500); continue; } await oneAct('a GO');
+      if (hook && hook.beforeGo) { try { await hook.beforeGo(b); } catch (e) { log('  the GO hook threw', String(e).slice(0, 160)); } b = await findText('button,div', '^GO$'); if (!b) continue; }
+      await tap(b); await wait(3000); }
     if (o.page === 'alpha') { await wait(3000); await shot('the alpha lands (VOTE)'); await oneAct('the alpha lands (VOTE)');
       const r = await where(page.mainFrame(), '.tab[data-p="run"]') || await findText('.tab', 'RUN|PLAY|GAME'); times.voteTab = r ? r.t : 'no RUN tab'; if (r) { await tap(r); await wait(3000); } }
     const inGame = await until(async () => { const c = city(); return c && await c.evaluate(() => typeof LOOP !== 'undefined' && MODE === 'city' && !!LOOP.open); }, 150000);
@@ -141,4 +144,25 @@ async function open(o) {
   return { laptop: LAPTOP, page, ctx, cdp, browser, log, wait, until, city, fight, fightNow, roster, spoils, settle, box, where, findText, tap, tapIn, glass, oneAct, span, meter, mem, shot, step, note, save, door, finish,
     steps, errs, trouble, acts, out };
 }
-module.exports = { open, ACTS_RE, VIS, METER };
+/* EYES 7, 12/6 (rule 495(b): one place): A DOOR INTO A FIGHT, fired through the map's OWN code, run inside the city frame with
+   [how, what] (EYES 2's every-door way, moved here so a new walk never forks it):
+     band:<agenda>   a party on the map he chases (PARTY_CHASE, mapContact: partySizeOf)
+     hunt:<event>    a road event that comes for him (huntSpawn: crazed_wanderer, bounty_squad, casino_security_bot)
+     card:<event>    a road event he takes on from its card (roadContactFight: scavenger_shakedown, toll_crew, patrols_collide)
+   A meet card that asks is answered ENGAGE by ENGAGE_ALWAYS (an init script), the demo driver's MEET_DONE(true). */
+const FIRE_DOOR = ([how, what]) => {
+  try {
+    if (LOOP.open) return 'in a town';
+    try { contactClear(); } catch (e) {}
+    const P = (partiesAll() || []).filter(p => p && p.at);
+    const off = P.filter(p => { try { return !loopTownAt(p.at.x | 0, p.at.y | 0, 2); } catch (e) { return true; } });
+    if (how === 'band') { const p = off.filter(q => q.agenda === what)[0] || P.filter(q => q.agenda === what)[0]; if (!p) return 'no ' + what + ' on the map (' + P.map(q => q.agenda).join(',') + ')';
+      city.x = p.at.x | 0; city.y = p.at.y | 0; PARTY_CHASE = p.id; const n = partySizeOf(p); mapContact(); return { party: p.id, faction: p.from && p.from.faction, sized: n }; }
+    const spot = off[0]; if (spot) { city.x = spot.at.x | 0; city.y = spot.at.y | 0; }
+    if (how === 'hunt') { HUNT = null; const ok = huntSpawn({ id: what, name: what.replace(/_/g, ' '), kind: 'forced' }); if (!HUNT) return 'no hunter made (' + ok + ')';
+      const c = HUNT.count; HUNT.at = [city.x, city.y]; mapContact(); return { hunter: HUNT ? HUNT.id : 'caught', sized: c }; }
+    if (how === 'card') { roadContactFight({ id: what, name: what.replace(/_/g, ' '), seq: 1 }); return { card: what }; }
+    return 'unknown door';
+  } catch (e) { return 'THREW ' + String(e).slice(0, 120); } };
+const ENGAGE_ALWAYS = "setInterval(function(){ try { if (window.MEET && MEET.up && window.MEET_DONE) { window.__EYES_ENGAGED = (window.__EYES_ENGAGED|0) + 1; MEET_DONE(true); } } catch (e) {} }, 250);";
+module.exports = { open, ACTS_RE, VIS, METER, FIRE_DOOR, ENGAGE_ALWAYS };

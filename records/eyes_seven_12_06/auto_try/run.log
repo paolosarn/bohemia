@@ -1,0 +1,4 @@
+07:09:45 the door: title 6.717 s, front 15.695 s, the first town 36.73 s 
+07:09:50 the company {"strength":{"strength":141,"levels":120,"kit":21,"men":5,"counted":5,"armourRead":true},"men":["YOU L8","DESI L8","RAUL L8","TITO L8","BOOKIE L8"]} melee
+07:10:30 FIGHT 1 band:patrol | 8 of theirs vs 5 | won in 16 rounds, 32 s | hurt and standing a round 1.06 [0,1,1,1,0,1,2,2,2,1,1,1,1,1,1,1] | leader {"id":"e0","kind":"brigand_leader","fellRound":16,"how":"dead","roundsStood":16,"letGoInReach":3} | walked past 0 of 68 melee turns | check {"idx":4,"mismatch":0} 
+07:10:38 TOTALS {"fights":1,"won":1,"rounds":16,"hurtStandingPerRound":1.06,"touchedPerRound":1.06,"spreadPerRound":1.43,"meleeTurns":68,"walkedPast":0,"walkedWithOneInReach":0,"leaderLetGoInReach":3,"leaders":[{"kind":"brigand_leader","how":"the strongest hitter (threatOf)","fell":16,"stood":16,"fightRounds":16}],"oursDown":1,"checksOff":0,"pastEg":[],"errs":0}
