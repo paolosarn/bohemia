@@ -895,6 +895,28 @@
    "what": "THE LEADERS' WEB (FACTIONS TWO 12/6h, rule 527(b)): a betrayed town's board posts its leader's job against the one who betrayed him (take back what they kept 140, make them pay 190, get our people back 160), before fame, shelves and standing, the board's own pay",
    "band": "job",
    "owner": "FACTIONS"
+  },
+  {
+   "file": "records/target/BOHEMIA_QUEST_LINES.json",
+   "paths": [
+    "lines[*].numbers.pay_body.value",
+    "lines[*].numbers.pay_kind.value",
+    "lines[*].numbers.sal_bounty.value",
+    "lines[*].numbers.courier.value",
+    "lines[*].beats.*.options[*].if.bats"
+   ],
+   "what": "THE QUEST LINES (QUEST LINES ONE 12/6k and 12/6q, rules 525, 526): the sausage maker pays 13 for a body (a stall's half of its food, less his salt, smoke, casing and the Mob's cut) and 39 for 'a certain kind'; the Mob 40 for a name; a courier 20 for a list; a jacket on the rack 30",
+   "band": "the_road",
+   "owner": "QUEST LINES"
+  },
+  {
+   "file": "records/target/BOHEMIA_QUEST_LINES.json",
+   "paths": [
+    "lines[*].numbers.buyout.value"
+   ],
+   "what": "THE TWELVE HANDS (QUEST LINES ONE 12/6q): this year's twelve bought off the list, 300: about three of the board's three-skull jobs, so mercy costs days of his own work",
+   "band": "big",
+   "owner": "QUEST LINES"
   }
  ],
  "copies": [
@@ -3056,6 +3078,15 @@
    "jobs.rows[id=web-betrayed-recover].pay": 140,
    "jobs.rows[id=web-betrayed-crew].pay": 190,
    "jobs.rows[id=web-betrayed-free].pay": 160
+  },
+  "records/target/BOHEMIA_QUEST_LINES.json": {
+   "lines[id=the_sausage_maker].numbers.pay_body.value": 13,
+   "lines[id=the_sausage_maker].numbers.pay_kind.value": 39,
+   "lines[id=the_sausage_maker].numbers.sal_bounty.value": 40,
+   "lines[id=the_sausage_maker].beats.church_turns.options[1].if.bats": 30,
+   "lines[id=the_sausage_maker].beats.rack.options[0].if.bats": 30,
+   "lines[id=twelve_hands].numbers.courier.value": 20,
+   "lines[id=twelve_hands].numbers.buyout.value": 300
   }
  },
  "sums": {
@@ -3171,8 +3202,8 @@
   }
  },
  "count": {
-  "rows": 813,
-  "files": 24,
+  "rows": 820,
+  "files": 25,
   "copies": 160,
   "prose": 19
  }

@@ -44,8 +44,10 @@ with the road to the Remnants cut, the Mob's fortress out of gold, the Reds' glu
 - FOR WORLD: draw the counter's refusal of mystery meat (meatRefused(it) in the town screen says 'refused' or 'nobody'; the words are
   stall_prices.json meat.mystery.words); hand a caravan the map SEES robbed as valleyFor(name).robbed. FOR FEED/FIXES: the length gate's FILL map has no {leader}/{otherleader}/{third}.
 - NEXT FOR ECONOMY, IN ORDER: (a) ECONOMY NINE's NEXT (his B on the dog: hounds.json; TUNING on CLOUT x4.5 vs 2.7; the yard's lessons;
-  H7; the armoured dogs); (b) the green on the spoils' and the crew screen's sells (528(c)) checked against sellRead; (c) the sausage maker's price (rule 525,
-  QUEST LINES ONE's 12/6k: read what it prices and hold it in the table); (d) TUNING's word on the swing's ceiling.
+  H7; the armoured dogs); (b) the green on the spoils' and the crew screen's sells (528(c)) checked against sellRead; (c) DONE: the quest lines' prices held in the table
+  (the sausage maker's 13 and 39, the Mob's 40, the courier's 20, the jacket's 30, the buyout's 300; 820 numbers in 25 files); (d) TUNING's
+  word on the swing's ceiling; (e) FOR BESTIARY/WORLD/QUEST LINES: a man's meat is two numbers (carcass.json 70 kg x 0.45 = 31.5 kg; the
+  grinder's home_base.json 62 kg x 0.27 boneless x 0.8 cured = 13.4 kg): one of them should read the other.
 - STANDING: seed the one table first every round (node tools/bohemia_economy_two_the_battery_table.js seed, then check). Never a tool
   that waits for a tap (461(c)); gates in the foreground with a timeout. The card: node tools/bohemia_economy_ten_the_card_12_6_26.js.
 [bb Battle Brothers' settlement situations move a trade good 10 to 25 in 100 (Ambushed Trade Routes +20% buying, +10% selling); only food

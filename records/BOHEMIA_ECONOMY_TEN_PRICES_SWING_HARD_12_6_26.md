@@ -121,6 +121,15 @@ ours.json implant_fitting, 0.1 and 15 days, TUNING's; the parts' prices read fro
 retired before it shipped. The one table holds the five prices (implants[*].price, the camera eye 4,000) and its where-row now names
 PERKS SIX's carried_at; the gate's S11 holds the clinic's price for every part to the table's.
 
+## 6. THE QUEST LINES' PRICES (rule 525: 'ECONOMY prices the sausage')
+
+QUEST LINES ONE (12/6k THE SAUSAGE MAKER, 12/6q TWELVE HANDS) priced its lines from the one table's own rows and wrote 'ECONOMY TEN's
+to move': records/target/BOHEMIA_QUEST_LINES.json sits outside records/target/bb, so the sweep never saw it. Now held: the sausage
+maker's 13 a body (a stall's half of its food, less his salt, smoke, casing and the Mob's cut) and 39 for 'a certain kind', the Mob's
+40 for a name, the courier's 20, the jacket's 30 (band the_road); the twelve's buyout 300 (band big). KEPT as written: each is worked
+from the table's own rows. FOUND, NOT MINE: a man's meat is two numbers (carcass.json 70 kg x 0.45 = 31.5 kg; the grinder's 62 kg x
+0.27 boneless x 0.8 cured = 13.4 kg), named for BESTIARY, WORLD and QUEST LINES.
+
 ## GATES
 
 PRICES SWING HARD 13/0 (new, registered; S1 to S12 and P1 planted: a flat swing and a green line at 0 read red). THE BATTERY TABLE
