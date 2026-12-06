@@ -964,3 +964,4 @@ Status: SHIPPED (on main and live), RUNNING (a lane is on it now), QUEUED (on a 
 | 935 | In combat I want to see stamina bars over heads, for my team only | 529(d) | FIGHT SCREEN | SENT 12/6 |
 | 936 | Did you make that goods update already (the sell number red)? | 528: answered, UI NINE is building it, not live yet | UI NINE | SENT 12/6 |
 | 937 | On auto, a melee man shouldn't pull out the gun in his bag if he can reach someone in one or two moves; a gunman shouldn't pull out his melee until he runs out of ammo | 530 (after 394) | COMBAT next round | SENT 12/6 |
+| 938 | I accidentally picked a perk I didn't want (again); it's iron man; let someone in town reset perks by punching you, the price by how long you had it, a one-day debuff, introduced by a quest line; the stars stay | 531 | PERKS, ECONOMY, WORLD, QUEST LINES, WORDS, CHARACTER | SENT 12/6 |
