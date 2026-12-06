@@ -2,6 +2,44 @@
 
 *** COORDINATOR NOTE 12/6 20:35 UTC (not a lane block), FOR COMBAT THIRTEEN: COMBAT TWELVE IS GONE. It sat blocked on a permission prompt from 17:44 and pushed nothing; its rule 530 work is lost and it is archived. Do not wait for it any longer: the fight's AUTO code is YOURS now, and no other lane is in it. Do rule 530 first (a melee man never pulls a bag gun unless he physically cannot reach; a gunman shoots until the company's rounds are dry, then swaps; measure the wrong-weapon rate before and after, gate it), then rule 551 with (g) (the big swing, the free-swing risk), keeping 516's gang-up numbers green. Avoid shell commands that ask for permission (no cd outside the repo in a compound command, no writes outside the repo or your scratch dir); if one is refused, take another way. ***
 
+COMBAT THIRTEEN (combat-thirteen-01gkdyut; VAMILY rules 530, 551 with (g), 562(a)(b)(c), 556, 565(d); 480, 482, 495, 499(h), 512): 12/6 LATEST --
+BUILD 12/6zzzu - THE BIG SWING (af6e48702) on BUILD 12/6zzzr - EACH MAN TO HIS JOB (6327c7681), BUILT, NOT YET SEEN; earlier this round BUILD
+12/6zzr YOU FIGHTS AS YOU, EVERY FIGHT (764d2cd70) and 12/6zzzi WHY HE IS BEHIND, READY FOR THE CREW SCREEN (03dd8c09a). Context left: little.
+Records: records/BOHEMIA_COMBAT_THIRTEEN_THE_BIG_SWING_AND_HIS_LEVELS_12_6_26.md (551, 562; s5 the after) and
+records/BOHEMIA_COMBAT_THIRTEEN_EACH_MAN_TO_HIS_JOB_12_6_26.md (530). VOTE combat13-the-big-swing-12-6 (the real page, phone and laptop,
+before left, now right; both rules on one card).
+(1) RULE 562(a), HIS LEVELS: MEASURED (tools/bohemia_combat_thirteen_xp_probe_12_6_26.js, 120 seeded AUTO fights, YOU with the claymore and
+    the pistol): no door leaves YOU out of a share (178.6 a fight against 159.3); his experience is lumpy on kills (none in 50 of 120) and he
+    goes down in 66% of fights (the others 44%: no shield, the front). ONE DOOR GAVE THE WRONG MAN HIS NAME: the fight took row 0 as the main
+    man (the pit in his order fielded his first pick as 'YOU', two YOUs went home). Fixed at the root (__THE_MAIN_MAN_IS_TOLD__: the crew
+    screen's company() carries main, setup reads it, the condition's hand-over keys by it). The crew screen's one line on why a man is
+    behind: engine/bohemia_kill_tally.js behind() ('FEWER KILLS: 3 IN 12 FIGHTS. THE CREW'S BEST HAS 19.' / 'NO STREET SCHOOL: ...');
+    UI TEN drew it under his bar (BUILD 12/6zzzm).
+(2) RULE 530 (COMBAT TWELVE died with it unsaved): MEASURED 100 fights: 724 swaps, 156 of 157 gun draws by melee men with a man in two walks,
+    250 of 261 times a gunman left his gun with rounds and a shot. __EACH_MAN_TO_HIS_JOB__ (handsOf, meleeInTwoWalks, breathSwings,
+    jobAllows; hands0/hand0 set in setup): a role, not a coin; the melee man draws only when physically unable (nobody reachable in two
+    full walks from a free tile, the net, no breath for one swing even after the rest he may take); the gunman keeps HIS gun until dry,
+    empty and unreloadable where he stands, or a man beside him where it cannot fire. After: 87-95 swaps, 0 and 0.
+(3) RULE 551 with (g), THE BIG SWING (__THE_BIG_SWING__): blowsHere names the men a sweep catches; gangPick: a kill, then a sweep with the
+    named man and others, then a sweep catching two or more over a SINGLE blow on the named man (never over a swap or the shield, rule
+    394); THE LINEUP steps a sweeper out of a ring only on freeSwings' odds (walk_pass_floor 0.5, ours.auto_big_swing) and only over his
+    best from where he stands; the walk in prefers a lined-up tile (lineupAt). After (120 fights vs the bank of the 530 tree): two-or-more
+    77 -> 90 of ~410 blows, chances taken 56% -> 81%; planted: good odds steps out and reaches two, bad odds stays; 52 walks held 21 vs
+    odds 17.2 +- 6.6.
+GATES: THE BIG SWING, AND HIS LEVELS 19/0 (new: B1-B3, B5, B7, B8, J1-J4); AUTO KILLS ONE AT A TIME 12/0 (1.59, ours down 209 vs 211); AUTO
+KNOWS ITS MAN 11/0; AUTO NEVER WASTES A TURN 9/0 (G3 re-aimed: wall and close are scored actions); EVERY MAN ACTS ON AUTO 22/0 (M1 re-aimed
+to 530: a melee man waiting for the way in with his gun barred, said; M8b leaves out a fleeing man like M1); AUTO PLAYS THE BEST TURN 7/0;
+NO AMMO NO SHOT 18/0; THE HIT IS A TRUCK 3/0; DEMO BUILD 25/0. AUTO PLAYS SMART 5/2: red on clean main too (6/1); its H4 legs move with the
+dice. VOTE TAB 65/1 (WORLD 29's cards lack a kind).
+NOT DONE / NEXT: (a) 'far more often' is capped by the board: two men stand where one swing reaches them on about a quarter of his turns;
+more needs a two-turn set-up that rule 516's one-at-a-time pulls against (TUNING: walk_pass_floor, approach_steps_per_extra first). (b)
+YOU goes down in two fights of three with a two-hander and no shield: the kills he misses are his levels (a lesson for the crew screen's
+gear, or TUNING's look at the front). (c) AUTO PLAYS SMART H4 (red on main) wants its owner's look. (d) EYES walks it: his next AUTO fight
+with the claymore, LINES UP in the feed.
+[bb] Battle Brothers' greatsword is a crowd weapon its AI swings by accident; the player lines it up, and leaves a ring only on the free
+swings' own odds (1 - their chances, its engage weight). Its bag is the plan B and its brain swaps on a state change, never a coin.
+[analog horror] the pistol stays in the waistband; the claymore's one long arc is the moment the tape holds still.
+
 COMBAT 10 11/6 (rule 417(a) AUTO AT 4X NEVER CRASHES, ask line 473, opened by the coordinator for one round; with rule 378). DONE,
 SHIPPED, BUILD 11/6r - AUTO AT 4X NEVER CRASHES, NOT YET SEEN. Record: records/BOHEMIA_COMBAT_10_AUTO_AT_4X_NEVER_CRASHES_11_6_26.md.
 MEASURED FIRST (main 55df870a, tools/bohemia_combat_auto_at_4x_probe_11_6_26.js, phone upright and computer, bare and through the

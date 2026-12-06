@@ -307,6 +307,12 @@ the one number. Gate NO AMMO, NO SHOT 18/0 (61 guns at 0, with the old per-gun r
 (COMBAT ELEVEN: the odds worker and the cut-short burst's word) and 931 (FIGHT SCREEN EIGHT: the pool on the fight's bar). VOTE
 ammo1-one-pool-12-6. records/BOHEMIA_AMMO_ONE_ONE_AMMO_POOL_12_6_26.md
 
+COMBAT THIRTEEN (combat-thirteen-01gkdyut): 12/6 LATEST -- BUILD 12/6zzzu - THE BIG SWING (af6e48702) on BUILD 12/6zzzr - EACH MAN TO HIS JOB
+(6327c7681), BUILT, NOT YET SEEN (rules 551 with (g), 530, 562). Its block is on top of handoffs/COMBAT.md. AUTO's melee men no longer pull the bag pistol
+while someone is two walks away and gunmen keep their gun till dry (100 fights: 156 and 250 wrong swaps -> 0 and 0); the claymore man steps out of a
+man's reach to line up a two-man swing only on the free hit's odds, and takes 81% of the two-man swings on offer (was 56%). YOU always fights as YOU
+(the pit's first pick no longer takes his name), and the crew screen's line on why a man is behind comes from the kill tally. VOTE combat13-the-big-swing-12-6.
+
 COMBAT ELEVEN (combat-eleven-01gkdyuk): 12/6 LATEST -- BUILD 12/6t - THE KEY MAN TAKES THE NAME (c478f82fc: the mechanic takes the name too; a man who acts never rests instead; won 70, ours down 193, hurt and standing 1.46) on BUILD 12/6e - AUTO GANGS UP, THE HIT IS A TRUCK (8e3c7dde5), BUILT, NOT YET SEEN (rules 516,
 517, 515(b)(d), row 875). Its block is handoffs/COMBAT_THREE.md. AUTO keeps the man it named until he falls, kills a leader or a champion first
 (a new lesson, KILL HIM FIRST) and the crew piles on him: on 100 test fights the hurt men left standing 1.76 -> 1.50, won 66 -> 71, ours down
