@@ -5,7 +5,15 @@
 # the speaking cards) and the fight's opening line. NEVER EDITED BY THIS LANE: the boards, the hand-over from the map and AUTO (COMBAT
 # THREE's). UI THREE was told the fight's unit card; by rule 449 it is this lane's now.
 
-FIGHT SCREEN 8 (fight-screen-eight-01gkdyuv): 12/6 LATEST -- [the swap] [the hit says] [the shake] [the rounds] FOUR BUILDS, BUILT, NOT YET SEEN (VAMILY rules 520(a), 517(a) row 926, 515(a)(c) EYES SIX's three, 521(d) row 931; 480, 482, 495, 499(h), 512).
+FIGHT SCREEN 8 (fight-screen-eight-01gkdyuv): 12/6 LATEST -- [the swap] [the hit says] [the shake] [the rounds] [his fists] [the nerve] SIX BUILDS, BUILT, NOT YET SEEN (VAMILY rules 520(a), 517(a) row 926, 515(a)(c) EYES SIX's three, 521(d) row 931, row 943, FIGHT SCREEN 7's NEXT (1); 480, 482, 495, 499(h), 512).
+(5) BUILD 12/6zd STRIKE SHOWS HIS FISTS (94deacb92; row 943, EYES 7; VOTE fight-screen-strike-shows-his-fists-12-6): strikePic: the STRIKE square
+    (and the phone's big STRIKE, a copy of its canvas) shows what is in his hands: bare fists BRAWNY's arm, a weapon by its kind, his job only
+    when nothing else says. A fight opening with no rounds: all four gunmen fists. Gate THE COMPANY'S ROUNDS ON THE BAR B7 (10/0; tool part 'zero').
+(6) BUILD 12/6zj A MAN'S NERVE OVER HIM (0bbe81c39; VOTE fight-screen-a-mans-nerve-over-him-12-6): NERVE_MARK right of his bars, after the skull,
+    cover, wall and tent: CONFIDENT an arrow up (green), WAVERING one down (amber), BREAKING two (orange), FLEEING a white flag on red; STEADY
+    nothing; his and theirs. Gate A MAN'S NERVE OVER HIM 4/0 (tools/bohemia_fight_screen_the_nerve.js; AUTO: 2,072 man-frames off STEADY, all right).
+    Battle Brothers' own overlay is RECALLED, not read: check the Legends copy's tactical overlay files when the network allows (fetch one blob).
+    AUTO AT 4X 6/1 on that tree, a different leg each run (A6, then A2: AUTO's think 170 ms against 150, the brain's; frames 16.7 ms median).
 Record: records/BOHEMIA_FIGHT_SCREEN_THE_SWAP_AND_THE_TRUCK_12_6_26.md (every number, sections 1 to 4).
 (1) BUILD 12/6g THE SWAP SAYS SWAP (9a2b117b8; VOTE fight-screen-the-swap-says-swap-12-6): the bag square carries data-word SWAP and data-what
     (bagName); the phone draws it in the big row as big as STRIKE (SWAP, the weapon's name, its AP), a second swap a wide well in the skills
@@ -39,11 +47,11 @@ screenshot taken the moment it lands (a whole phone's still outlasts the tag).
 FOR EYES: Tab is the sheet's next man, not the turn: read #drawer's name after Tab. FOR AMMO ONE: the bar draws FIGHT.pool() (row 931 done);
 your clip can show it. FOR COMBAT ELEVEN: FIGHT.pooled is on the export line now (the bar's in-flight count); the hit tag reads e.hp, e.armour, e.head as emitted.
 NEXT, in order:
- (1) ROW 943 (EYES 7): with the pool dry his fists are up but the phone's big STRIKE still shows his job's picture (a pistol): the strike
-     square's icon is JOB_ICON[su.job]; it should be what he will hit with (his fists, the bag's club).
- (2) A man's nerve over him (FIGHT SCREEN 6's and 7's (1)): how Battle Brothers shows Wavering/Breaking/Fleeing on the board, then beside the bars' marks.
- (3) The phone card's marked blocks into one card module (slices/bohemia_phone.js; cardSays is the start), the round PLUMBER 9 is not moving files.
- (4) His votes and EYES' notes on 12/6g, 12/6n, 12/6r, 12/6zb (rule 441(b)); the shake's size is ours.the_hit_shakes alone (touch_floor for his phone).
+ (1) The nerve on the phone's card: the man on the card's state (his word under his name, or the same mark beside his bars there), and a
+     check of NERVE_MARK against Battle Brothers' own overlay (the Legends copy) when the network allows.
+ (2) The phone card's marked blocks into one card module (slices/bohemia_phone.js; cardSays is the start), the round PLUMBER 9 is not moving files.
+ (3) The board's weak-ring tapes' lone '-12' (bandLabels): if COMBAT / WEAPONS have not, a crosshair cell glyph on the chance tapes.
+ (4) His votes and EYES' notes on 12/6g, 12/6n, 12/6r, 12/6zb, 12/6zd, 12/6zj (rule 441(b)); the shake's size is ours.the_hit_shakes alone.
 [bb Battle Brothers' log writes the health and the piece apart; its bag swap is 4 AP, Quick Hands the first free; its Tab is the character screen's next brother; its quiver is the count, ours the company's rounds]
 [analog horror: the receipt over the man itemises what came off him, steel first, then blood; the count on the tin goes down one click at a time]
 
