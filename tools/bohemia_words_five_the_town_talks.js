@@ -9,7 +9,7 @@
 const { chromium } = (function () { try { return require('/opt/node22/lib/node_modules/playwright'); } catch (e) { return require('playwright'); } })();
 const http = require('http'), fs = require('fs'), path = require('path'), { execFileSync } = require('child_process');
 const ROOT = path.join(__dirname, '..');
-const OUT = process.argv[2] || path.join(ROOT, 'records/target/words_five/THE_TOWN_TALKS_12_6.webp');
+const OUT = (process.argv[2] && !process.argv[2].startsWith('--')) ? process.argv[2] : path.join(ROOT, 'records/target/words_five/' + (process.argv.includes('--yard') ? 'THE_YARD_AND_THE_KENNEL_12_6.webp' : 'THE_TOWN_TALKS_12_6.webp'));
 const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.webp': 'image/webp' };
 (async () => {
   const srv = http.createServer((rq, rs) => { const f = path.join(ROOT, decodeURIComponent(rq.url.split('?')[0]));
@@ -51,8 +51,18 @@ const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css
       if (/fuck|shit|damn/i.test(t) || i > n - 3) { await shot('street'); got = true; }
     }
   }
+  /* --yard (12/6 build three): the kennel and the training yard, the places the kennel man and the yard's keeper speak */
+  if (process.argv.includes('--yard')) {
+    for (const [pl, k] of [[{ tier: 'town', name: 'Anarchists', mixFor: 'Anarchists', mix: ['bar', 'dogs'], shops: ['bar', 'dogs'], posts: [] }, 'dogs'],
+                           [{ tier: 'fortress', name: 'Remnants', mixFor: 'Remnants', mix: ['smith', 'armourer', 'bar', 'train'], shops: ['armourer', 'bar', 'smith', 'training'], posts: [] }, 'train']]) {
+      await close();
+      await p.evaluate(pl => BohemiaSettlement.open({ place: pl, traits: [], batteries: 400 }), pl); await p.waitForTimeout(2500);
+      const xy = await p.evaluate(k => BohemiaSettlement.where(k), k); if (!xy) { lines.push(k + ': not here'); continue; }
+      await p.touchscreen.tap(xy.x, xy.y); await p.waitForTimeout(1500); await shot(k);
+    }
+  }
   /* 3. the stall that sells guns and plate at a camp (his shopkeeper line, card 1.14) and 4. the doc (his doc line, card 2.7), 5. the bar */
-  for (const [tier, k] of [['camp', 'arms'], ['town', 'clinic'], ['town', 'bar']]) {
+  for (const [tier, k] of (process.argv.includes('--yard') ? [] : [['camp', 'arms'], ['town', 'clinic'], ['town', 'bar']])) {
     await close();
     await p.evaluate(t => BohemiaSettlement.open({ place: { name: 'THE WASH, NORTH BOHEMIA', tier: t }, traits: [], day: 4, wounded: [{ name: 'DESI', days: 13 }] }), tier);
     await p.waitForTimeout(900);

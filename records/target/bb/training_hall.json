@@ -16,7 +16,7 @@
    "mult": 1.2,
    "fights": 5,
    "of_course": 0.952,
-   "line": "My veterans drill them. Their next five fights each teach a fifth more.",
+   "line": "My veterans will work them hard. They learn 20% more in their next five fights.",
    "draft": true
   }
  ],
@@ -24,12 +24,12 @@
  "town_price": "times the town's own price multiplier (engine/bohemia_stall_prices.js townMult: its size, its working places beside it, the standing), as Battle Brothers prices every building by its settlement; never under one battery",
  "words": {
   "title": "WHO DRILLS",
-  "keeper": "Pick one of yours. My veterans drill them, and their next five fights each teach a fifth more.",
+  "keeper": "Pick one of your people. My veterans will drill the shit out of them, and their next five fights count for 20% more.",
   "keeper_none": "Bring me your people and my veterans drill them.",
-  "picked": "{man}, level {level}. The long drill is {price}, and {whose} next five fights each teach a fifth more.",
+  "picked": "The long drill costs {price} at level {level}, and {whose} next five fights count for 20% more.",
   "done": "Paid. {whose} next {fights} count for more.",
-  "busy": "{whose} drill runs {left} more.",
-  "short": "That is {price}. You have {have}.",
+  "busy": "{whose} drill has {left} left.",
+  "short": "That costs {price}, and you only have {have}.",
   "trained_row": "DRILLING, {left} TO GO",
   "level_row": "LEVEL {level}",
   "lesson_row": "+{pct}% XP · NEXT {fights} FIGHTS",

@@ -8,7 +8,17 @@
 # THE VOICE TO FOLLOW: laws/BOHEMIA_LAW_THE_VOICE_11_17_26.md (his own lines first) and this lane's record
 # records/BOHEMIA_WORDS_FIVE_THE_TOWN_VOICE_12_6_26.md (rule 556: the research and the eight rules of the town voice).
 
-WORDS FIVE (words-five-01gkdyus): 12/6 LATEST -- BUILD 12/6zzs - THE FIRST HOUR TALKS LIKE PEOPLE, BUILT, NOT YET SEEN (rules 539(c), 552, 553; VOTE words-five-the-first-hour-12-6).
+WORDS FIVE (words-five-01gkdyus): 12/6 LATEST -- BUILD 12/6zzv - THE YARD SAYS IT WHOLE, BUILT, NOT YET SEEN (rules 552, 553, 482; VOTE words-five-the-yard-and-the-kennel-12-6).
+WHAT CHANGED (words only, after WORLD 29's 12/6zzp yard landed): records/target/bb/training_hall.json, the one lesson and the keeper's words:
+'Their next five fights each teach a fifth more' (the same shape as his 'His next fight teaches him half again') -> 'They learn 20% more in
+their next five fights'; 'Pick one of your people. My veterans will drill the shit out of them...'; '{man}, level {level}. The long drill is
+{price}' -> 'The long drill costs {price} at level {level}'; 'That is {price}. You have {have}.' -> 'That costs {price}, and you only have
+{have}.'; 'drill runs {left} more' -> 'drill has {left} left'. The yard's data is now in my check (tools/bohemia_words_five_plain.py _yard).
+FOR WORLD 29 (the yard's owner): the keeper's line is drawn twice on the sheet (under his face and again under the picker); one is enough
+(rule 537(c): nothing said twice).
+GATES: THE TOWN WORDS 10/0, THE KENNEL AND THE YARD OPEN 12/0, ONE WAY TO PICK YOUR MEN 20/0 (3 owed, theirs).
+
+WORDS FIVE (words-five-01gkdyus): 12/6 -- BUILD 12/6zzs - THE FIRST HOUR TALKS LIKE PEOPLE (ce099e74e), BUILT, NOT YET SEEN (rules 539(c), 552, 553; VOTE words-five-the-first-hour-12-6).
 WHAT CHANGED (words only): the fifteen origins' lines and rules (records/target/bb/origins.json, and the alpha's offline ORIGINS copy);
 the new company's picks in the alpha (THE FIGHTS 'every enemy crew is one man smaller', THE SHELVES 'you start with more, and jobs pay 50%
 more': 'jobs pay half again' was the shape of his own broken example); the restart warning ('this ends your game on day N. tap again');
@@ -71,9 +81,9 @@ NEXT (in his order, 539(c)): (1) DONE in 12/6zzf: the origins, the new-company p
 posts: the valley's feed (banks/BOHEMIA_WORDS_THE_FEED_BANK.json, 9,480 lines in feed_kinds.json once built; typed like a phone is allowed,
 his card 1.3, but no riddle and no 'it pays'), then tools/bohemia_feed_build.py (NEVER edit feed_kinds.json by hand); mind LANGUAGE's frozen
 twins count; feed_world.json and radio_lines.json the same. (3) the help plates (slices/crashbox/crashbox.json hints, UI's file; they
-read fine today). (4) the yard (records/target/bb/training_hall.json 'His next fight teaches him half
-again', his own example; WORLD TWENTY-NINE is rebuilding the yard this round under rule 546: words only, after it lands); the stall's sale
-lines (ECONOMY ELEVEN's part this round: STALL_WORDS in the town screen, after it lands).
+read fine today). (4) DONE in 12/6zzt: the yard. (5) the stall's sale lines
+(STALL_WORDS in the town screen: ECONOMY ELEVEN rebuilt the stall as food, meat and goods in 12/6zz and 12/6zzc; its new gear lines are
+already rewritten; read the rest of STALL_WORDS, short_meds, valley_* against 552). (6) the crew screen, once UI TEN hands it over (list below).
 
 THE CREW SCREEN'S FIXED LINES, FOR ITS NEXT OWNER (UI TEN owns slices/BOHEMIA_ROSTER_SCREEN.html this round; this lane did not edit it).
 Read against 552 (line numbers on main 12/6): most are whole and fine. These read as notes or half sentences and want whole English:

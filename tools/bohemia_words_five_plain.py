@@ -95,7 +95,16 @@ def _first_posts(j):   # the phone's first posts: the company's own page at game
     return []
 
 
+def _yard(j):   # the training yard's keeper and his sign (WORLD 29's yard, 12/6zzp)
+    out = [('lessons.%d.line' % i, l.get('line'), 'a keeper') for i, l in enumerate(j.get('lessons') or [])]
+    for k, v in (j.get('words') or {}).items():
+        if isinstance(v, str) and not k.endswith('_row') and k != 'title':
+            out.append(('words.%s' % k, v, 'a keeper'))
+    return out
+
+
 DATA = [
+    ('records/target/bb/training_hall.json', _yard),
     ('records/target/settlement_traits.json', _traits),
     ('records/target/settlement_rumours.json', _rumours),
     ('records/target/bb/leaders.json', _leaders),
@@ -201,7 +210,7 @@ lend lent load reload sharpen sweep ruin clear search scavenge plant name rename
 blast drag board check cough scrape bury sign cry dig wash hate love wish guess swear trust kick roll slip beg shine clean cook feed fed starve rot shake
 pray miss lie bleed smoke cover close fall fell fallen hurry rush grab tie wrap dump sell rent borrow kneel crawl hunt shove fix aim reach load scream
 finish truck haul drag snap punch stab sleep breathe chew spit hurt limp rest lock nail smash swing
-respect climb track fear worry stuff matter tremble panic flee charge collect mark
+respect climb track fear worry stuff matter tremble panic flee charge collect mark drill
 """
 # a short sentence a person really says with no verb: a word of feeling, a curse, or a short question ('The kennel?', 'Okay.', 'Fucking animals.')
 INTERJ = set("""okay ok fine sorry yes yeah yep no nah nope hey look listen thanks thank done sold sure alright right good great well please
