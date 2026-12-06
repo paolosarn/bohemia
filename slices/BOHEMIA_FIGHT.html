@@ -3243,6 +3243,7 @@ const FIGHT = (function () {
     S.w = R('ours.board_tiles')[0]; S.h = R('ours.board_tiles')[1]; S.cols = startCols(); S.crop = null; S.grown = 0; S.handed = false; S.handErr = null;   /* rule 378: blocks the board grew by to fit */
     S.night = opts.night === undefined ? R('ours.night') : !!opts.night;
     S.volley = {};   /* THE CROSSBOWS (FACTIONS 11/3): the man their first bolt went at, by side */
+    S.focus = null; S.keep = null;   /* AUTO's named man and the man it keeps (rule 516): a new fight names its own (the ids e0, c0 come again) */
     S.flat = !!opts.flat;   /* a test board: the deal's blocks drawn, every tile open flat ground, no cover, no lamps */
     S.power = opts.power !== false;   /* rule 73: the lamps burn only where the block has power; the map hands it over */
     /* THE MAP HANDS THE BOARD (COMBAT [the map hands the board], rule 46a, Paolo 9/29: 'no two combat boards are the same'):
@@ -3893,8 +3894,15 @@ const FIGHT = (function () {
     return xs[Math.floor((xs.length - 1) / 2)];   /* the middle of his standing fighters, west to east */
   }
   function staffStep(u) {
-    const G = staffGround(u);
     const adj = foes(u).filter(function (f) { return dist(f, u) === 1 && canStrike(u, f) && sideSees(u.side, f); });
+    /* THE CAMP IS THE CARAVAN (COMBAT ELEVEN, rule 515(b), Paolo 12/5: 'our camp retinue people... they don't move... that's how
+       Battle Brothers does caravans... you kind of want to protect your caravan'): the camp stands where it was put at the back
+       (archetypes.staff stands_still) and never walks; a man of theirs beside him meets the blade, the cart turns where he stands */
+    if (arche(u).stands_still) {
+      if (adj.length && u.morale !== 'Breaking') { const t = adj.slice().sort(function (a, b) { return (a.hp + a.armB) - (b.hp + b.armB); })[0]; if (strike(u, t)) return true; }
+      u.btWhy = 'camp'; endTurn(u); return false;
+    }
+    const G = staffGround(u);
     /* CORNERED (archetypes.staff knife_when_cornered): he gets out of their reach when a tile his walk reaches is out of every man of theirs'
        reach, and only with nowhere to go (or once he has stepped) does he use the blade */
     const f0 = (adj.length || G) && u.staffMovedAt !== u.turnLog ? reach(u) : null;
@@ -4324,7 +4332,9 @@ const FIGHT = (function () {
     }
     return left;
   }
-  function moveTo(u, x, y, through, along) {
+  /* sight: the men of theirs his side saw when the walk began (THE LONG CLICK, rule 515(d)): a man of theirs who comes into sight
+     on the way stops the walk on the tile he is on, Battle Brothers' own ('a new enemy in the path stops him') */
+  function moveTo(u, x, y, through, along, sight) {
     if (S.over || current() !== u) return false;
     if (AI_DEPTH > 0 && holdsRoof(u, x, y)) return false;   /* AUTO HOLDS THE ROOF: no AUTO walk takes his shooter down off it early */
     /* along: the drawn way (rule 206: he walks the path he was shown), else the cheapest one this turn */
@@ -4349,6 +4359,8 @@ const FIGHT = (function () {
       emit({ t: 'step', id: u.id, fx: u.x, fy: u.y, x: s.x, y: s.y });
       back = { x: u.x, y: u.y }; u.x = s.x; u.y = s.y; markClimb(u, back.x, back.y);
       if (runs(u) && unitAt(u.x, u.y) === u) { freeShot(u); if (!onField(u)) { afterAction(u); advance(u); return true; } }
+      if (sight && i < p.length - 1 && !S.units.some(function (o) { return o !== u && onField(o) && o.x === u.x && o.y === u.y; }) && S.units.some(function (v) { return v.side !== u.side && onField(v) && !sight[v.id] && sideSees(u.side, v); })) {
+        emit({ t: 'spotted', id: u.id, x: u.x, y: u.y }); break; }
     }
     /* cut short on a friend's tile (a swing landed, the AP ran out): the two trade places, his reading of the rule; walking
        through a file of his men (rule 199) the tile behind him may hold another of them, so the friend steps to the nearest
@@ -4360,6 +4372,21 @@ const FIGHT = (function () {
     afterAction(u); return true;
   }
 
+  /* THE LONG CLICK (COMBAT ELEVEN, rule 515(d), Paolo 12/5, playing Battle Brothers: 'click a tile that's past my action points...
+     it will still complete that action and end my turn'; EYES 6 found the second tap walked him and his turn went on with AP
+     left): the walk to the mark farWalk drew (the last tile this turn's AP reaches), and on it his turn ENDS; unless a free swing
+     that lands holds him on the way (Battle Brothers' zone of control) or a man of theirs comes into sight on the way (the walk
+     stops there): then he stands where it stopped with what he has left, his turn his. One place for the rule: the finger, the
+     mouse and the keys all walk through here */
+  function longWalk(u, x, y, along) {
+    if (S.over || current() !== u) return false;
+    const sight = {}; S.units.forEach(function (v) { if (v.side !== u.side && onField(v) && sideSees(u.side, v)) sight[v.id] = true; });
+    const n0 = S.log.length;
+    if (!moveTo(u, x, y, true, along, sight)) return false;
+    const stopped = S.log.slice(n0).some(function (e) { return e.id === u.id && (e.t === 'held' || e.t === 'spotted'); });
+    if (!S.over && current() === u && onField(u) && u.x === x && u.y === y && !stopped) { u.longWalk = S.round; endTurn(u); }
+    return true;
+  }
   /* ---------------- THE SHOT: ONE FUNCTION (63a) ---------------- */
   function moraleMult(u, k) {
     const m = R('morale.state_multipliers')[u.morale];
@@ -4621,7 +4648,12 @@ const FIGHT = (function () {
     let armourHit = Math.min(armour, base * w.armor_damage_pct / 100);
     const bf = PK(t, 'battle_forged'); if (bf) armourHit *= 1 - bf.armor_damage_reduction_pct_of_total_armor / 100 * (t.armH + t.armB) / 100;
     const hb = base * nimbleShare(t);   /* LIGHT ON HIS FEET: Battle Brothers' regular-damage share, on the health half only, before the armour's part */
-    let hp = Math.max(0, hb * ignore - armour * R('damage.remaining_armor_reduction'));
+    /* THE HIT IS A TRUCK (COMBAT ELEVEN, rule 517(d)): the tenth of the armour that holds back the health is the armour LEFT after
+       this blow took its part, Battle Brothers' own order (bb_all/0504_Damage.txt, Case 2: 'left with 161 durability... damage =
+       60 * 0.25 * 0.66 - 161 * 0.1'; Case 1: a helmet the blow destroys holds back nothing; the developer's own post, bb_all/0626:
+       'damage to armor is applied before direct damage to hitpoints'). Ours took the tenth of the armour BEFORE the blow: every
+       blow into armour lost up to a tenth of what it tore off, the '-3' where Battle Brothers says '-8' */
+    let hp = Math.max(0, hb * ignore - Math.max(0, armour - armourHit) * R('damage.remaining_armor_reduction'));
     if (armour - armourHit <= 0) hp += Math.max(0, hb * (1 - ignore) - armourHit);
     if (head && !PK(t, 'steel_brow')) hp *= R('head_and_critical.head_damage_multiplier');
     const ind = t.indomitable ? PK(t, 'indomitable') : null;
@@ -6101,7 +6133,12 @@ const FIGHT = (function () {
      the rule's own row (the mechanic's machines, Raise Undead, the net, Line Breaker, the scream, the Captain's aura), never a
      copy, so a rule that changes moves the brain with it. A new kind ships with its row (the gate's leg); a lesson with no
      reader here fails it. 'blows' is his own blows, which every man has. */
-  function lessonsOf(t) { return (R('ours.lessons').kinds[t.kind] || []); }
+  /* his kind's row; a man the fight made a champion or a boss (numbers.champion, the bosses) carries KILL HIM FIRST whatever his kind
+     (rule 516(b): a champion is rolled in any human band) */
+  function lessonsOf(t) {
+    const k = R('ours.lessons').kinds[t.kind] || [];
+    return (t.champion || t.boss) && k.indexOf('kill_him_first') < 0 ? k.concat(['kill_him_first']) : k;
+  }
   function weakestOf(t, reach) { return foes(t).filter(function (m) { return dist(t, m) <= reach; }).sort(function (p, q) { return (p.hp + p.armB) - (q.hp + q.armB); })[0] || null; }
   function stepsOf(t) { return Math.floor(walkCap(t) / R('ap.move_cost.flat')); }   /* rule 377: his armour's walk */
   const LESSON = {
@@ -6165,8 +6202,34 @@ const FIGHT = (function () {
     runs_round: function (t) {
       const m = weakestOf(t, stepsOf(t) + reachOf(t.weapon));
       return m ? Math.max(0, threatOf(t, m) - threatOf(t)) : 0;
-    }
+    },
+    /* KILL HIM FIRST (COMBAT ELEVEN, rule 516(b), Paolo 12/5: 'the strongest leader, kill him before he has a chance to do lots of
+       damage over time'): the band's leader, a champion (Battle Brothers' named man, a skill up and a quarter more of everything,
+       numbers.champion) or a boss: his death is worth his blows over the rest of the fight, not only the next kill_rounds
+       (ours.lessons.kill_him_first_rounds more of them) [COMBAT ELEVEN's default, TUNING's to tune] */
+    kill_him_first: function (t) {
+      return threatOf(t) * (R('ours.lessons').kill_him_first_rounds || 0);
+    },
+    /* THE BRUISER (Fling Back, numbers.fling; bohemia_enemies heavy_bruiser 'thrower_back'): he throws the nearest of ours over his
+       shoulder among his friends, the fall's hurt and then his own blows on the man thrown, at the throw's chance a turn */
+    throws_you: function (t) {
+      const F = NEW('fling'); if (!F || !arche(t).flings) return 0;
+      return F.chance * ((F.fall_min + F.fall_max) / (1 + 1) + threatOf(t));
+    },
+    /* THE BATTERY MAN (Acid Blood, numbers.acid): his death takes away no more than his blows; the lesson is the price of clubbing
+       him, read where a blow is weighed (acidCost): a blow from the next tile sprays the striker's armour */
+    acid_blood: function () { return 0; }
   };
+  /* what a blow from a costs a's own side, by the lesson of the man it strikes (THE BATTERY MAN: 'Hit him from the next tile and
+     his acid eats your armour. Shoot him from further off'): a hit of at least numbers.acid.min_hp from the tile beside him takes
+     armour_pct of the striker's armour after each of his turns for turns turns (refreshed, never stacked: none when he is sprayed
+     already), in the brain's one coin (armour points), at the blow's chance */
+  function acidCost(a, t, h) {
+    if (!arche(t).acid || a.side === t.side || dist(a, t) !== 1 || a.acid) return 0;
+    const A = NEW('acid'), w = a.weapon, mid = hitDamage(a, t, (w.damage_min + w.damage_max) / (1 + 1), false, t.armB);
+    if (!(mid.hp >= A.min_hp)) return 0;
+    return h.p * (1 - Math.pow(1 - A.armour_pct / 100, A.turns)) * (a.armB + a.armH);
+  }
   /* what his death is worth in hitpoints a round: his own blows, every lesson of his (above), and the man of ours his blows would
      put down next turn */
   function deathWorth(t) {
@@ -6263,16 +6326,18 @@ const FIGHT = (function () {
   }
   function nameFocus0(side) {
     const fields = {}, shots = {}, margin = brain().best_shot_margin;
-    let best = null, next = null;
+    let best = null, next = null, kept = null, first = null;
+    if (!keptStands(side, S.keep)) S.keep = null;
     S.units.filter(function (t) { return t.side !== side && onField(t) && sideSees(side, t); }).forEach(function (t) {
-      const blows = [], by = [];
+      const blows = [], by = [], lead1 = lessonsOf(t).indexOf('kill_him_first') >= 0;
       stillToAct(side, t).forEach(function (q) {
         const m = q.m;
         if (!fields[m.id]) fields[m.id] = zocOn(m, m.x, m.y).length ? { best: {} } : reach(m);
         const j = joinFrom(m, t, fields[m.id]);
         if (!j || !j.b.n) return;
         /* a shooter whose shot on him is more than best_shot_margin under his best is not counted on for him (191(a)) */
-        if (j.b.shot && j.cost === 0) { if (shots[m.id] === undefined) shots[m.id] = bestShot(m); if (j.b.p * 100 < shots[m.id] - margin) return; }
+        /* ...save on a man to KILL FIRST (rule 516(b)), where only 191(a)'s floor holds: never the 'lowest accuracy' shot */
+        if (j.b.shot && j.cost === 0) { if (shots[m.id] === undefined) shots[m.id] = bestShot(m); if (j.b.p * 100 < (lead1 ? shots[m.id] * brain().shot_floor : shots[m.id] - margin)) return; }
         by.push({ id: m.id, n: j.b.n, p: j.b.p, first: q.first });
         for (let i = 0; i < j.b.n; i++) blows.push({ a: m, w: j.b.w, p: j.b.p, first: q.first });
       });
@@ -6280,18 +6345,41 @@ const FIGHT = (function () {
       blows.sort(function (p, q) { return q.p - p.p; });
       const o = blowsWorth(t, blows);
       const c = { id: t.id, round: S.round, idx: S.idx, by: by, kill: o.kill, score: o.score };
+      if (t.id === S.keep) kept = c;
+      if (lessonsOf(t).indexOf('kill_him_first') >= 0 && (!first || c.score > first.score)) first = c;
       if (!best || c.score > best.score) { next = best; best = c; } else if (!next || c.score > next.score) next = c;
     });
-    if (best) best.next = next ? { id: next.id, by: next.by.filter(function (q) { return !best.by.some(function (b) { return b.id === q.id; }); }) } : null;
+    /* THE NAMED MAN IS KEPT (rule 516(f)): the kept man, when a man still to act this round can reach him, is the round's man
+       whatever the others score; the best of the rest is the next */
+    /* KILL HIM FIRST (rule 516(b)): a leader, a champion or a boss the team can reach takes the name from a kept man who is not one
+       ('kill him before he has a chance to do lots of damage over time'); else the kept man keeps it */
+    const lead = first && (!kept || lessonsOf(byId(kept.id)).indexOf('kill_him_first') < 0) ? first : null;
+    if (lead) { if (lead !== best) next = best; best = lead; S.keep = lead.id; }
+    else if (kept && kept !== best) { next = best; best = kept; }
+    if (best && !S.keep) S.keep = best.id;
+    if (best) best.next = next && next !== best ? { id: next.id, by: next.by.filter(function (q) { return !best.by.some(function (b) { return b.id === q.id; }); }) } : null;
     return best || { id: null, round: S.round, idx: S.idx, by: [] };
   }
-  /* the named man, named afresh each round (the man half dead scores highest of his own accord), and again when he falls or runs,
-     or nobody left this round can reach him (201(d): the landed blows drop him, the rest go to the next) */
+  /* the named man, read afresh each round (his blows and the men who can reach him change) and again when he falls or runs, or
+     nobody left this round can reach him (201(d): the landed blows drop him, the rest go to the next).
+     THE NAMED MAN IS KEPT (COMBAT ELEVEN, rule 516(f), Paolo 12/6: 'your auto combat sucks ass'; MEASURED on the gate's 20 fights:
+     he was named afresh every round, re-picked 14 times in 83 rounds while the last one still stood, so a hurt man was left standing
+     and a whole one opened; 1.36 hurt but standing after each of our rounds against the old brain's 0.90): once named he stays
+     named (S.keep) until he falls or runs, or no man of ours on the field can reach him on a whole turn (stepsOf and his reach);
+     while he stands but nobody LEFT this round can reach him, the rest of the round goes to the best other man, and the next
+     round he is named again */
   function focusOf(u) {
     const g = S.focus, t = g && g.id !== null ? byId(g.id) : null, up = !!t && onField(t);
     const stale = !g || g.round !== S.round || (g.id === null ? g.idx !== S.idx : !up || !g.by.some(function (q) { const m = byId(q.id); return m && onField(m) && S.order.indexOf(q.id) >= S.idx; }));
     if (stale) S.focus = nameFocus(u.side);
     return S.focus.id !== null ? byId(S.focus.id) : null;
+  }
+  /* the kept man still stands and some man of ours on the field could reach him on a whole turn; a man out of sight for a moment
+     stays kept (he is named again once seen: nameFocus names only men his side sees) */
+  function keptStands(side, k) {
+    const t = k ? byId(k) : null;
+    if (!t || !onField(t) || t.morale === 'Fleeing') return false;
+    return S.units.some(function (m) { return m.side === side && onField(m) && m.morale !== 'Fleeing' && fighter(m) && dist(m, t) <= stepsOf(m) + (isRanged(m.weapon) ? rangeOf(m) : reachOf(m.weapon)); });
   }
   /* 201(b)(c): a man who cannot strike the named man from where he stands walks to a tile he can, unless the walk costs more than
      it buys: he stands in a ring (the free swings), a shooter would come down off his roof, the walk gives up blows worth more
@@ -6343,6 +6431,38 @@ const FIGHT = (function () {
     if (!pick) can.filter(fair).forEach(function (t) { const v = blowWorth(u, t, blowsOn(u, t, u.ap)); if (v > bs) { bs = v; pick = t; } });
     u.pick = { to: pick.id, worth: bs > -Infinity ? bs : blowWorth(u, pick, blowsOn(u, pick, u.ap)), focus: fc ? fc.id : null, next: S.focus.next ? S.focus.next.id : null, why: fc && pick !== fc ? (why || (can.indexOf(fc) < 0 ? 'out of reach' : fair(fc) ? 'worth more' : 'a shot too poor')) : null };
     return pick;
+  }
+  /* ---------------- THE TEAM GANGS UP (COMBAT ELEVEN, rule 516(a)(f), Paolo 12/5: 'if I have a melee only team they should be
+     trying to kill one person at a time collectively as much as they can together... depending on how quickly they can get to
+     the other person'; 12/6: 'your auto combat sucks ass') ----------------
+     MEASURED (the rule-201 gate's 20 fights, main 1cb9bb806; tools/bohemia_combat_eleven_auto_spread_probe_12_6_26.js): every man
+     scored his own blows, and a blow on the named man was worth only what it added to the blows the team 'still had to come' on
+     him, blows of men who then each struck someone else; so 104 blows went 'worth more this turn' elsewhere, 35 opened a whole man
+     while 17 of those had a hurt man in reach. Now, of the turns his own coin rates above holding (floor), AUTO takes, in order:
+       1. a blow that most likely drops a man now (kill_on_offer): a man down is never a man left hurt;
+       2. a blow on the named man, from where he stands or after a walk (the walk the best turn already allows: no walk out of a
+          ring, no long chase into their clubs, rule 332), so every man who can get to him this turn does;
+       3. a blow on the next named man, then on the man of theirs nearest to dead (his health and armour left of his whole);
+       4. else his best turn as before (a man held in a ring by a whole man hits him: a blow beats none).
+     The coin still chooses within each (the tile, the weapon, the swing); the order is the team's. Battle Brothers' own AI
+     scores a blow by the target's worth and how hurt he already is (bb_all/0626) and goes for the kill it can make first. */
+  function gangPick(u, fit, floor, B, holdV) {
+    u.gang = null;
+    if (u.side !== 'you' || !arche(u).spread_attacks || !S.focus || S.focus.id === null) return null;
+    const blow = function (o) { return !!o.t && o.deal > 0 && o.kind !== 'climb' && o.kind !== 'wall' && o.kind !== 'close' && o.kind !== 'rotation' && o.kind !== 'rally' && o.kind !== 'decoy'; };
+    if (!fit[0] || !blow(fit[0])) return null;   /* his best turn is not a blow (the wall, the rotation, the rest): the team's order is for blows */
+    /* a blow on the named man needs only to beat standing idle where he is (holdV, rule 201(b)'s commit); any other blow, the rest */
+    const hits = fit.filter(function (o) { return blow(o) && o.value >= (o.t.id === S.focus.id ? Math.min(floor, holdV) : floor); });
+    if (!hits.length) return null;
+    const on = function (id) { return hits.filter(function (o) { return o.t.id === id || (o.kind === 'sweep' && o.gone && o.gone[id] > 0); })[0] || null; };
+    const took = function (o, why) { if (o) { u.gang = o; o.why = why; } return o; };
+    const kill = hits.filter(function (o) { return o.pk >= B.kill_on_offer; })[0];
+    if (kill) return took(kill, 'a kill on offer');
+    const f = on(S.focus.id); if (f) return took(f, null);
+    const n = S.focus.next ? on(S.focus.next.id) : null; if (n) return took(n, 'the next named man');
+    const left = function (t) { return (t.hp + t.armB) / Math.max(1, t.hpMax + (t.armBMax || t.armB)); };
+    const hurt = hits.filter(function (o) { return o.t.hp < o.t.hpMax && o.t.morale !== 'Fleeing'; }).sort(function (a, b) { return left(a.t) - left(b.t) || b.value - a.value; })[0];
+    return took(hurt, 'the man nearest to dead') || null;
   }
   /* THE FLOCK COMES ON HARDER (BESTIARY 11/17, rule 453; Battle Brothers' cultists: 'they do not run', and Killing Frenzy's own
      numbers, perks.json killing_frenzy): when one of a 'martyrs' band falls, every one of his own who can see where he fell hits
@@ -6747,7 +6867,7 @@ const FIGHT = (function () {
         if (topWorth === null) topWorth = topT ? blowWorth(u, topT, blowsOn(u, topT, u.ap)) : 0;
         if (blowWorth(u, t, blowsOn(u, t, u.ap)) < topWorth) return;
       }
-      let val = blowDeal(u, t, h, B, dw); gone[t.id] = pk;
+      let val = blowDeal(u, t, h, B, dw) - acidCost(u, t, h); gone[t.id] = pk;   /* the battery man's acid (acid_blood) */
       /* a blow with a shape (the shotgun's cone) strikes the men behind too */
       if (shapeOf(s0)) shapeFoes(u, t, s0).forEach(function (o) { if (o === t) return; const ho = hurtOn(u, o, s0); val += blowDeal(u, o, ho, B, dw); gone[o.id] = ownKill(u, o, ho.p); });
       if (fearsSpark(u, t)) val *= isRanged(w) ? 1 + CV().fear.shoot_bonus : CV().fear.melee_share;   /* rule 305 */
@@ -7131,16 +7251,13 @@ const FIGHT = (function () {
       endTurn(u); return false;
     }
     fit.sort(function (a, b) { return b.value - a.value || b.deal - a.deal; });   /* a tie goes to what hurts them now */
-    /* rule 201(b): when the team is all but sure to drop the named man this round (commit_kill), a man who can strike him from
-       where he stands does (every man who can reach him hits him until he falls) */
-    const fc = u.side === 'you' && S.focus && S.focus.id !== null && S.focus.kill >= brain().commit_kill ? S.focus.id : null;
-    const commit = fc ? fit.filter(function (o) { return (o.kind === 'strike' || o.kind === 'sweep') && o.E === here && o.t && o.t.id === fc && o.value >= holdV; })[0] : null;
-    const best = commit || fit[0];
+    /* rules 201(b) and 516(a): THE TEAM GANGS UP (gangPick) */
+    const best = gangPick(u, fit, restV, B, holdV) || fit[0];
     /* the pick and its reason, as ourTarget keeps it (rule 201(c): a blow off the named man says why) */
     if (u.side === 'you' && best.t && (best.kind === 'strike' || best.kind === 'sweep') && best.E === here) {
       const fid = S.focus ? S.focus.id : null;
       u.pick = { to: best.t.id, worth: blowWorth(u, best.t, blowsOn(u, best.t, u.ap)), focus: fid, next: S.focus && S.focus.next ? S.focus.next.id : null,
-        why: fid && best.t.id !== fid ? (fit.some(function (o) { return o.t && o.t.id === fid && o.E === here; }) ? 'worth more this turn' : 'out of reach') : null };
+        why: fid && best.t.id !== fid ? (best === u.gang && u.gang.why ? u.gang.why : fit.some(function (o) { return o.t && o.t.id === fid && o.E === here; }) ? 'worth more this turn' : 'out of reach') : null };
     }
     u.btLast = fit.slice(0, B.weighed_kept).map(function (o) { return o.kind + (o.t ? '>' + o.t.id : '') + (o.E && (o.E.x !== here.x || o.E.y !== here.y) ? '@' + o.E.x + ',' + o.E.y : '') + ' ' + r0(o.value) + '/' + r0(o.deal) + '+' + r0(D * (o.next || 0)); }).concat([(rests ? 'rest ' : 'hold ') + r0(restV) + '/0+' + r0(D * restNext)]);   /* what it weighed: value / this turn's deal + next turn's share */
     u.btWhy = best.kind;
@@ -7168,6 +7285,7 @@ const FIGHT = (function () {
   function aiStepAuto(u) {
     if (S.retreat && u.side === 'you') return retreatStep(u);
     if (u.side === 'you' && allFleeing() && !S.byHand && !S.runDown && !chaseRun() && !S.arena) { endFight(); return false; }   /* __THE_ARENA__: in the pit AUTO hunts them down */   /* rule 198(h): by hand the choice is his; on AUTO his RUN THEM DOWN holds (COMBAT 7, row 139) */
+    if (u.staff && arche(u).stands_still) return staffStep(u);   /* rule 515(b): the caravan stands, broken or not (Battle Brothers' wagons never run) */
     if (u.morale === 'Fleeing') { const moved = flee(u); if (u.fled) return false; if (!moved || u.ap <= 0) { u.btWhy = 'fleeing'; endTurn(u); return false; } return true; }
     if (u.staff) return staffStep(u);   /* __THE_STAFF_FIGHT_TOO__ (C9): the camp moves itself */
     if (u.side === 'you') { const dm = dogMoment(u); if (dm) return useSkill(u, 'unleash', dm.q); }   /* __THE_DOG_ON_HIS_BELT__: AUTO lets it go when he is ringed, as he does (note 5) */
@@ -7455,7 +7573,7 @@ const FIGHT = (function () {
     return JSON.parse(JSON.stringify(v));
   }
   const KEPT_STATE = ['fire', 'smoke', 'sparkSeen', 'retreat', 'fromLine', 'allFlee', 'chaseAt', 'chaseOK', 'order', 'idx', 'round', 'over', 'result', 'contact', 'aimed', 'w', 'h', 'cols', 'crop', 'night', 'flat', 'power', 'ground', 'terrain',
-    'boardDef', 'solid', 'cover', 'coverCount', 'lit', 'days', 'difficulty', 'act', 'board', 'formationKept', 'formation', 'deploy', 'firstBlow', 'lastHitBy', 'focus'];
+    'boardDef', 'solid', 'cover', 'coverCount', 'lit', 'days', 'difficulty', 'act', 'board', 'formationKept', 'formation', 'deploy', 'firstBlow', 'lastHitBy', 'focus', 'keep'];
   function screenKey(k) { return k.charAt(0) === '_' || k.indexOf('seen') === 0; }
   function freeze() {
     const o = { units: S.units.map(function (u) { const c = {}; Object.keys(u).forEach(function (k) { if (!screenKey(k)) c[k] = keepVal(u[k]); }); return c; }), logN: S.log.length };
@@ -7476,7 +7594,7 @@ const FIGHT = (function () {
   }
 
   return {
-    S: S, setup: setup, boardNow: boardNow, current: current, reach: reach, pathTo: pathTo, farWalk: farWalk, moveTo: moveTo, strike: strike,
+    S: S, setup: setup, boardNow: boardNow, current: current, reach: reach, pathTo: pathTo, farWalk: farWalk, longWalk: longWalk, moveTo: moveTo, strike: strike,
     canStrike: canStrike, hides: hides, hitChance: hitChance, coverCut: coverCut, inTheWay: inTheWay, shotLine: shotLine, resolveAttack: resolveAttack, preview: preview, reload: reload, canReload: canReload,
     racial: racial, canScream: canScream, scream: scream, screamTarget: screamTarget,
     canRaise: canRaise, raise: raise, raiseTarget: raiseTarget, isMachine: isMachine, canShove: canShove, shove: shove, shoveTarget: shoveTarget, pushTile: pushTile, canNet: canNet, throwNet: throwNet, netTarget: netTarget, kiteGround: kiteGround, netCut: netCut,
@@ -10926,8 +11044,8 @@ function hurryWalk() {
 }
 /* (c) the walk that can be taken back: the state before it, and the die's place after it */
 function turnKeyOf(u) { return u ? u.id + ':' + FIGHT.S.round + ':' + FIGHT.S.idx : ''; }
-function walkKept(u, x, y, along) {
-  const snap = FIGHT.freeze(), s0 = SEED, ok = FIGHT.moveTo(u, x, y, true, along);
+function walkKept(u, x, y, along, long) {
+  const snap = FIGHT.freeze(), s0 = SEED, ok = long ? FIGHT.longWalk(u, x, y, along) : FIGHT.moveTo(u, x, y, true, along);   /* rule 515(d): the long click ends his turn */
   UI.back = ok && SEED === s0 && UI.backUsed !== turnKeyOf(u) ? { snap: snap, key: turnKeyOf(u), seed: SEED, logN: FIGHT.S.log.length } : null;
   if (UI.back) teachSoon('back');
   return ok;
@@ -13832,6 +13950,10 @@ function hud() {
       b.className = 'sq' + (UI.skillMode === id ? ' on' : ''); b.appendChild(iconCanvas(id, 30));
       const t = document.createElement('b'); t.textContent = n.skill_ap_cost; b.appendChild(t);
       b.dataset.skill = id; b.title = id === 'unleash' ? DOG_SAYS.button() : id === 'shieldwall' ? WALL_SAYS.button : perkName(id); b.disabled = !FIGHT.canUse(u, id);   /* __THE_DOG_ON_HIS_BELT__: the item's own button word */
+      /* ROW 875 (COMBAT ELEVEN 12/6, FOUND BY EYES 5 and 6: the shield wall square read '4' on a phone, its name in the hover title only,
+         beside the dog's 'LET GO 3'): a square his KIT gives (GEAR_SKILLS: the dog, the car door's wall) says its own word on the glass
+         wherever it is drawn; the phone's big row reads this one mark (bohemia_phone.js), never a list of which skill speaks */
+      if (FIGHT.GEAR_SKILLS.indexOf(id) >= 0) b.dataset.word = b.title;
       b.onclick = function () { skillTap(id); };
       sk.appendChild(b);
     });
@@ -15032,7 +15154,10 @@ function tapAt(px, py) {
   /* rule 206: a tile past this turn's AP is never refused: the first tap draws the whole way and marks where he stops, the second walks it */
   const far = !path ? FIGHT.farWalk(u, p.x, p.y) : null;
   if (far && far.stop) {
-    if (UI.pend && UI.pend.far && UI.pend.tile.x === p.x && UI.pend.tile.y === p.y) { const pp = UI.pend; UI.pend = null; walkKept(u, pp.stop.x, pp.stop.y, pp.path); take(); return; }
+    if (UI.pend && UI.pend.far && UI.pend.tile.x === p.x && UI.pend.tile.y === p.y) { const pp = UI.pend; UI.pend = null; const n0 = FIGHT.S.log.length; walkKept(u, pp.stop.x, pp.stop.y, pp.path, true);
+      if (FIGHT.current() !== u) { UI.skillMode = null; UI.sweep = null; hideSpent(); }
+      else if (FIGHT.S.log.slice(n0).some(function (e) { return e.id === u.id && e.t === 'spotted'; })) say(wfill(FAR_SAYS.spotted, { name: u.main ? 'You stop' : u.name + ' stops' }));
+      take(); hud(); return; }
     farPreview(u, p, far); hud(); return;
   }
   if (!path) { UI.pend = null; say([ringAt(u, p.x, p.y).length ? RING_SAYS.what : '', far ? wfill(FAR_SAYS.none, { left: u.ap }) : 'No way there.'].filter(Boolean).join(' ')); return; }
@@ -15055,8 +15180,8 @@ function ringsShown(u) { return !!u && FIGHT.S.units.some(function (t) { return 
 function ringWord(u, p, path) { return ringAt(u, p.x, p.y).length || (path || []).some(function (q) { return ringAt(u, q.x, q.y).length; }) ? RING_SAYS.what : ''; }
 /* the first tap on a tile past this turn's AP (rule 206): the whole way drawn, this turn's part lit to the mark where he stops,
    the rest dim; the line says how far he gets and the free swings on this turn's part (rule 206(c)) */
-const FAR_SAYS = { far: 'Too far for one turn: {name} walks {n} of the {m} tiles and stops at the mark.', you: 'Too far for one turn: you walk {n} of the {m} tiles and stop at the mark.',
-  none: 'Too far: {left} AP left, not enough for a step.' };   /* draft:true */
+const FAR_SAYS = { far: 'Too far for one turn: {name} walks {n} of the {m} tiles, stops at the mark and ends the turn.', you: 'Too far for one turn: you walk {n} of the {m} tiles, stop at the mark and end the turn.',
+  none: 'Too far: {left} AP left, not enough for a step.', spotted: '{name}: one of theirs came into sight. The turn goes on.' };   /* draft:true; rule 515(d): the long click ends the turn */
 /* ZONE OF CONTROL, SAID BEFORE THE WALK (rule 314, Battle Brothers' rule: 'if any of these attacks hit, the move fails'): how
    many free swings the walk walks into and what one that lands does; the tile each comes on ringed in rust on the walk */
 const SWING_SAYS = { one: '1 free swing on the way: if it lands, {who} held there.', many: '{n} free swings on the way: one that lands holds {who} there.' };   /* draft:true */

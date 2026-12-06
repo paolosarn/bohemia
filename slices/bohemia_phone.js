@@ -398,8 +398,8 @@
     var list = abilityButtons(sk).map(function (b, i) {
       var lab = b.querySelector('b');
       return { i: i, title: b.title || '', ap: lab ? String(lab.textContent || '') : '', on: b.classList.contains('on'), off: !!b.disabled,
-        cv: b.querySelector('canvas'), kind: b.id === 'bstrike' ? 'strike' : b.id === 'breload' ? 'reload' : b.id === 'bback' ? 'back' : b.classList.contains('bag') ? 'bag' : b.dataset.sweep ? 'sweep' : b.dataset.skill === 'shoot_drone' ? 'drone' : b.dataset.skill === 'unleash' ? 'dog' : 'skill',
-        word: b.dataset.sweep ? String(b.dataset.sweep).toUpperCase() : b.dataset.skill === 'unleash' && !b.dataset.why ? String(b.title || '').toUpperCase() : '',   /* FIGHT SCREEN 5 12/1: a weapon's swing and the dog said on the big row by their own word (the fight's: the sweep's name, the dog's button) */
+        cv: b.querySelector('canvas'), kind: b.id === 'bstrike' ? 'strike' : b.id === 'breload' ? 'reload' : b.id === 'bback' ? 'back' : b.classList.contains('bag') ? 'bag' : b.dataset.sweep ? 'sweep' : b.dataset.skill === 'shoot_drone' ? 'drone' : b.dataset.skill === 'unleash' ? 'dog' : b.dataset.word ? 'gear' : 'skill',   /* gear: a square his kit gives (the car door's wall), row 875 */
+        word: b.dataset.sweep ? String(b.dataset.sweep).toUpperCase() : b.dataset.word && !b.dataset.why ? String(b.dataset.word).toUpperCase() : '',   /* FIGHT SCREEN 5 12/1: a weapon's swing and the dog said on the big row by their own word (the fight's: the sweep's name, the dog's button); COMBAT ELEVEN 12/6 (row 875): every square his kit gives says its word, read off the fight's own mark (data-word), the car door's SHIELD WALL with the dog's LET GO */
         cross: b.classList.contains('cross') };   /* drone, cross: __THE_DRONE_ON_THE_BIG_ROW__ (FIGHT SCREEN THREE 11/27) */
     });
     var who = document.getElementById('cnm');
@@ -1930,7 +1930,7 @@
        times their size). Battle Brothers lays a weapon's own skills first in the bar, beside its plain attack: after the drone, the reload and
        STRIKE come the weapon's sweeps and the dog on his belt, each a well with its word, three wells at the most; the rest stay squares */
     var mains = theirs ? [] : A.list.filter(function (a) { return a.kind === 'drone'; }).slice(0, 1).concat(A.list.filter(function (a) { return a.kind === 'reload'; }), A.list.filter(function (a) { return a.kind === 'strike'; }),
-      A.list.filter(function (a) { return (a.kind === 'sweep' || a.kind === 'dog') && a.word; })).slice(0, 3);
+      A.list.filter(function (a) { return (a.kind === 'sweep' || a.kind === 'dog' || a.kind === 'gear') && a.word; })).slice(0, 3);   /* row 875: the car door's SHIELD WALL a well with its word, as the dog's */
     mains.forEach(function (a) {
       var b = el('button', 'bg ' + a.kind + (a.on ? ' on' : '') + (a.cross ? ' cross' : '')); b.type = 'button'; b.disabled = a.off; b.title = a.title; b.setAttribute('aria-label', a.kind);
       var c = document.createElement('canvas'); c.width = 52; c.height = 52;
@@ -1958,7 +1958,7 @@
     var rest = theirs ? 0 : A.list.length - mains.length, empty = Math.max(0, (rest ? 0 : 4));
     /* WHOSE ROW (FIGHT SCREEN 5 11/28, rule 482, measured on its side: a level 16 champion of theirs on the card, a finger on him, read 'No
        skills on this man yet. A level brings a perk.' over HIS man's buttons): the note names the man the buttons are his */
-    if (!rest && !theirs && !mains.some(function (a) { return a.kind === 'sweep' || a.kind === 'dog'; })) { var n = el('div', 'none');   /* a man whose weapon or belt gives him a press is never told he has none */ n.textContent = (A.row === '@you' ? 'You have no skills yet.' : A.row ? A.row + ' has no skills yet.' : 'No skills on this man yet.') + ' A level brings a perk.'; ab.appendChild(n); }   /* draft:true */
+    if (!rest && !theirs && !mains.some(function (a) { return a.kind === 'sweep' || a.kind === 'dog' || a.kind === 'gear'; })) { var n = el('div', 'none');   /* a man whose weapon or belt gives him a press is never told he has none */ n.textContent = (A.row === '@you' ? 'You have no skills yet.' : A.row ? A.row + ' has no skills yet.' : 'No skills on this man yet.') + ' A level brings a perk.'; ab.appendChild(n); }   /* draft:true */
     for (var k = 0; k < empty; k++) { var w = el('button', 'sk'); w.type = 'button'; w.disabled = true; w.setAttribute('aria-label', 'empty'); ab.appendChild(w); }
   }
 

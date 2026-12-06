@@ -46,6 +46,10 @@ const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..');
 const BANK = path.join(ROOT, 'banks/BOHEMIA_COMBAT_TWO_AUTO_FOCUS_10_25_26.json');
 const BANK_321 = path.join(ROOT, 'banks/BOHEMIA_COMBAT_FOUR_BEFORE_ON_RULE_321_11_2_26.json');
+/* COMBAT ELEVEN (rule 516(f), 12/6): the brain this round replaces (main 6b9d77f9b: the round's man named afresh each round, every man
+   on his own coin, six kinds with no lesson) played on TODAY's rules (rule 517's armour order in hitDamage) on these same fights,
+   written by --before11; F2 and F7 pair against it fight by fight, so a change of the rules is never mistaken for a change of brain */
+const BANK_11 = path.join(ROOT, 'banks/BOHEMIA_COMBAT_ELEVEN_BEFORE_THE_GANG_12_6_26.json');
 let pass = 0, fail = 0;
 const leg = (ok, what, why) => { if (ok) pass++; else fail++; console.log((ok ? '  ok   ' : '  FAIL ') + what + (why !== undefined ? '  [' + why + ']' : '')); };
 const done = () => { console.log('=== AUTO KILLS ONE AT A TIME GATE: ' + pass + ' passed, ' + fail + ' failed ==='); process.exit(fail ? 1 : 0); };
@@ -67,7 +71,10 @@ async function play(B, W) {
   const keyMan = t => t.kind === M.kind && !S.units.some(o => o !== t && o.side === t.side && o.kind === M.kind && F.onField(o))
     && S.units.some(o => o.side === t.side && F.onField(o) && M.machines.indexOf(o.kind) >= 0);
   const out = { k: W.k, faction: W.faction, company: W.company, rounds: [], blows: 0, onNamed: 0, named: 0, why: {}, shots: 0, poorShots: 0, under: 0, poorBy: {}, poorList: [], underList: [],
-    keyCould: 0, keyTook: 0, keyList: [], lesson: {} };
+    keyCould: 0, keyTook: 0, keyList: [], lesson: {}, leadCould: 0, leadTook: 0, leadList: [], keepDrops: 0, keepList: [], walkedPast: 0, walkList: [] };
+  /* KILL HIM FIRST (516(b)): the band's leader, a champion or a boss, read off the lessons file and the man (never the brain) */
+  const leader = t => (lessons[t.kind] || []).indexOf('kill_him_first') >= 0 || !!t.champion || !!t.boss;
+  let keepWas = S.keep || null;
   const byRound = {};
   const cur = r => byRound[r] || (byRound[r] = { r: r, blows: 0, onNamed: 0, to: {} });
   let g = 0, lastRound = S.round;
@@ -91,7 +98,20 @@ async function play(B, W) {
       const T = F._t, top = shot ? can.filter(t => ch[t.id] === best)[0] : null;
       if (top && T.blowWorth) { T.focusOf(v); bestWorth = T.blowWorth(v, top, T.blowsOn(v, top, v.ap)); }
     }
+    const x0 = v.x, y0 = v.y, inReach0 = v.side === 'you' ? S.units.filter(t => t.side === 'them' && F.onField(t) && t.morale !== 'Fleeing' && F.canStrike(v, t) && F.sideSees('you', t)).map(t => t.id) : [];
+    /* the kept man as this step began: standing, and some man of ours (never the camp, never the dog) within his walk and his reach */
+    const ko = keepWas ? F.byId(keepWas) : null, kmBefore = ko ? ko.morale : null;
+    const keptReach = !!ko && F.onField(ko) && S.units.some(m => m.side === 'you' && F.onField(m) && F.fighter(m) && m.morale !== 'Fleeing'
+      && Math.max(Math.abs(m.x - ko.x), Math.abs(m.y - ko.y)) <= Math.floor(F._t.walkCap(m) / 2) + (F.isRanged(m.weapon) ? F._t.rangeOf(m) : F.reachOf(m.weapon)));
     F.aiStep(v); g++;
+    /* THE NAMED MAN IS KEPT (516(f)): the kept man changes only when he fell, ran, or no man of ours could reach him */
+    if (S.keep !== keepWas) {
+      const o = keepWas ? F.byId(keepWas) : null;
+      const n = S.keep ? F.byId(S.keep) : null;   /* 516(b): a leader, a champion or a boss in reach takes the name from a plain man */
+      if (o && F.onField(o) && o.morale !== 'Fleeing' && kmBefore !== 'Fleeing' && !(n && leader(n) && !leader(o)) && keptReach) {
+        out.keepDrops++; if (out.keepList.length < 4) out.keepList.push(W.k + ':' + keepWas + '->' + S.keep + '@r' + S.round); }
+      keepWas = S.keep;
+    }
     const struck = [];
     S.log.slice(n0).forEach(e => {
       if (e.t !== 'attack' || e.free || e.sweep || e.astray || e.id !== v.id || v.side !== 'you') return;   /* an astray shot (rule 230(b)) is the miss flying on, never his pick */
@@ -112,6 +132,11 @@ async function play(B, W) {
         }
       }
     });
+    /* NOBODY WALKS PAST ONE ENEMY TO HIT ANOTHER (516(a)): he walked this step, a man of theirs was in his reach where he stood,
+       and his blow went to another */
+    if (struck.length && (v.x !== x0 || v.y !== y0) && inReach0.length && struck.some(e => inReach0.indexOf(e.to) < 0)) { out.walkedPast++; if (out.walkList.length < 4) out.walkList.push(W.k + ':' + v.id + '@r' + r0); }
+    /* the leader first: a blow of his when a man with KILL HIM FIRST was fair to hit, and whether it went to one */
+    if (struck.length && fair.some(leader)) { out.leadCould++; if (struck.some(e => { const t = F.byId(e.to); return t && leader(t); })) out.leadTook++; else if (out.leadList.length < 2) out.leadList.push(W.k + ':' + v.id + '@r' + r0); }
     if (fairKey && struck.length) { out.keyCould++; if (struck.some(e => e.to === fairKey.id)) out.keyTook++; else if (out.keyList.length < 4) out.keyList.push(W.k + ':' + v.id + '@r' + r0); }
     /* per lesson: a blow of his when a man with that lesson was fair to hit, and whether it went to one */
     if (struck.length) {
@@ -170,7 +195,9 @@ function fightList(B, districts) {
       won: fs0.filter(x => x.result === 'won').length, clean: fs0.filter(x => x.clean).length, stalled: fs0.filter(x => x.result === 'stalled').length,
       shots: sum(fs0, 'shots'), poor: sum(fs0, 'poorShots'), under: sum(fs0, 'under'), poorBy: poorBy, poorList: [].concat.apply([], fs0.map(x => x.poorList || [])).slice(0, 4), underList: [].concat.apply([], fs0.map(x => x.underList || [])).slice(0, 4),
       chance: sum(fs0, 'chanceSum') / Math.max(1, blows), landed: sum(fs0, 'landed'), kills: sum(fs0, 'kills'), ourDown: sum(fs0, 'ourDown'), allRounds: sum(fs0, 'lastRound'),
-      keyCould: sum(fs0, 'keyCould'), keyTook: sum(fs0, 'keyTook'), keyList: [].concat.apply([], fs0.map(x => x.keyList || [])).slice(0, 4), lesson: lesson };
+      keyCould: sum(fs0, 'keyCould'), keyTook: sum(fs0, 'keyTook'), keyList: [].concat.apply([], fs0.map(x => x.keyList || [])).slice(0, 4), lesson: lesson,
+      leadCould: sum(fs0, 'leadCould'), leadTook: sum(fs0, 'leadTook'), leadList: [].concat.apply([], fs0.map(x => x.leadList || [])).slice(0, 8),
+      keepDrops: sum(fs0, 'keepDrops'), keepList: [].concat.apply([], fs0.map(x => x.keepList || [])).slice(0, 4), walkedPast: sum(fs0, 'walkedPast'), walkList: [].concat.apply([], fs0.map(x => x.walkList || [])).slice(0, 4) };
   };
   const main = fights.filter(x => x.set === 'main'), all = fights;
   const now = read(main), nowAll = read(all), pct = x => (100 * x).toFixed(1) + '%';
@@ -190,10 +217,24 @@ function fightList(B, districts) {
   const whyTxt = Object.keys(now.why).sort((a, b) => now.why[b] - now.why[a]).map(k => k + ' ' + now.why[k]).join(', ');
   leg(now.named > 0 && now.onNamed >= 0.6, '*** F1 THE TEAM PICKS ONE *** (201(a)(b)): at least 60% of our blows land on the round\'s named man',
     pct(now.onNamed) + ' of ' + now.named + ' blows on the named man; the most-struck man of the round took ' + pct(now.top) + ' (the old brain ' + pct(before.top) + ', no named man)');
-  /* F2 is WATCHED, not passed: TUNING's draft bar of 1.3 is not met by any brain measured (the record: every brain that scores
-     blows by the kill leaves 1.40 to 1.43 where the old 'the softest first' left 1.35, while it wins more and loses fewer men);
-     the leg prints the number and NOT MET until a brain meets it or TUNING moves the bar */
-  console.log('  WATCH F2 ONE AT A TIME (201(g)(2)): enemies hurt but standing after each of our rounds  [' + now.hurt.toFixed(2) + ' over ' + now.rounds + ' rounds (the old brain ' + before.hurt.toFixed(2) + ' over ' + before.rounds + '); TUNING\'s draft bar 1.3 ' + (now.hurt <= 1.3 ? 'MET' : 'NOT MET') + ']');
+  /* F2, A FAIL LEG FROM COMBAT ELEVEN (rule 516(f), 12/6; it was only WATCHED, so it never failed a build while he saw the spread):
+     enemies hurt but standing after each of our rounds, against the brain this round replaced on TODAY's rules and the same
+     fights (BANK_11): at most f2_vs_before of it. The old brain's 0.90 (20 fights) and 1.21 (100) beside it were played on the
+     rules before 321 (a man two storeys up could not be clubbed and fights were broken off), never on today's: MEASURED 12/6 on
+     these 100 fights no brain reaches them on today's rules (the brain before this round 1.81, with rule 517's armour order 1.76;
+     every gang-up tried 1.58 to 2.08); what moves it is how fast a man falls (one and a half times the damage: 1.10), which is
+     rule 517's, so the bar is the brain's own: fewer hurt men left standing than the brain it replaced, on the same fights */
+  const F2_VS = 0.97;
+  const b11 = fs.existsSync(BANK_11) ? JSON.parse(fs.readFileSync(BANK_11, 'utf8')) : null;
+  const b11f = b11 ? b11.fights.filter(x => want.has(x.k)) : [];
+  const b11main = b11f.filter(x => x.set === 'main'), b11hurt = b11main.reduce((a, x) => a + x.hurtSum, 0) / Math.max(1, b11main.reduce((a, x) => a + x.hurtRounds, 0));
+  if (argv.includes('--before11')) {
+    fs.writeFileSync(BANK_11, JSON.stringify({ draft: true, _readme: 'COMBAT ELEVEN (rule 516(f)): the AUTO brain before COMBAT ELEVEN (main 6b9d77f9b: the round\'s man named afresh each round, every man on his own coin, six kinds with no lesson) on today\'s rules (rule 517: the tenth of the armour LEFT after a blow holds back the health), on gates/auto_kills_one_at_a_time_gate.js\'s fights; F2 and F7 pair against it. Per fight: k, set, faction, company, result, clean, our men down, the last round, the hurt-but-standing sum and the rounds it was read.', at: '12/6',
+      fights: fights.map(x => ({ k: x.k, set: x.set, faction: x.faction, company: x.company, result: x.result, clean: x.clean, ourDown: x.ourDown, lastRound: x.lastRound, hurtSum: x.rounds.reduce((a, r) => a + r.hurt, 0), hurtRounds: x.rounds.length })) }) + '\n');
+    console.log('wrote ' + path.relative(ROOT, BANK_11));
+  }
+  leg(!!b11 && now.hurt <= b11hurt * F2_VS, '*** F2 ONE AT A TIME *** (201(g)(2), 516(f)): enemies hurt but standing after each of our rounds, at most ' + F2_VS + ' of the brain this round replaced on today\'s rules',
+    now.hurt.toFixed(2) + ' over ' + now.rounds + ' rounds; the brain before COMBAT ELEVEN on today\'s rules ' + (b11 ? b11hurt.toFixed(2) : 'NO BANK') + '; the old brain\'s bank on the rules before 321 ' + before.hurt.toFixed(2) + ' over ' + before.rounds + ' (0.90 on its first 20); TUNING\'s draft bar 1.3 ' + (now.hurt <= 1.3 ? 'MET' : 'NOT MET'));
   leg(now.named > 0 && !now.why['no reason'], 'F3 every blow off the named man has its reason (201(c))', whyTxt || 'none off');
   const pb = Object.keys(now.poorBy).sort((a, b) => now.poorBy[b] - now.poorBy[a]).map(k => k + ' ' + now.poorBy[k]).join(', ');
   leg(now.shots > 0 && now.under === 0 && !now.poorBy['no reason'], '*** F4 A SHOOTER TAKES THE BEST SHOT *** (191(a)): no shot under the floor of his best chance; every shot far under his best has its reason',
@@ -220,11 +261,24 @@ function fightList(B, districts) {
     console.log('wrote ' + path.relative(ROOT, BANK_321));
   }
   const b321 = fs.existsSync(BANK_321) ? JSON.parse(fs.readFileSync(BANK_321, 'utf8')).fights.filter(x => want.has(x.k)) : null;
-  const ob = {}; (b321 || old).forEach(x => { ob[x.k] = x; });
+  const ob = {}; (b11f.length ? b11f : b321 || old).forEach(x => { ob[x.k] = x; });
   const b321won = b321 ? b321.filter(x => x.set === 'main' && x.result === 'won').length : null, b321clean = b321 ? b321.filter(x => x.set === 'main' && x.clean).length : null;
   const flips = (f) => { let lost = 0, gained = 0; main.forEach(x => { const o = ob[x.k]; if (!o) return; const a = f(o), b = f(x); if (a && !b) lost++; if (!a && b) gained++; }); return { lost, gained, ok: lost - gained <= 1.96 * Math.sqrt(lost + gained) }; };
   const fw = flips(x => x.result === 'won'), fc = flips(x => !!x.clean);
-  leg(fw.ok && fc.ok, '*** F7 WINS AND CLEAN WINS NO WORSE *** (201(g)(4)), fight by fight on the same seeds' + (b321 ? ', against the brain before COMBAT 4 on rule 321\'s rules' : ''),
+  /* COMBAT ELEVEN (516(f)): and the two he feels, our men down and the fight's length, no worse fight by fight than the brain this
+     round replaced on today's rules (the same sign test: fights worse against fights better) */
+  const worse = (f) => { let w = 0, bt = 0; main.forEach(x => { const o = ob[x.k]; if (!o || o.ourDown === undefined) return; const d = f(x) - f(o); if (d > 0) w++; else if (d < 0) bt++; }); return { w: w, b: bt, ok: w - bt <= 1.96 * Math.sqrt(w + bt) }; };
+  const fd = worse(x => x.ourDown), fr = worse(x => x.lastRound);
+  const b11won = b11main.filter(x => x.result === 'won').length, b11clean = b11main.filter(x => x.clean).length, b11down = b11main.reduce((a, x) => a + x.ourDown, 0), b11rounds = b11main.reduce((a, x) => a + x.lastRound, 0);
+  leg(!!b11 && fd.ok && fr.ok, '*** F7b OUR MEN DOWN AND THE FIGHT\'S LENGTH NO WORSE *** (516(f)), fight by fight against the brain this round replaced on today\'s rules',
+    'our men down ' + main.reduce((a, x) => a + x.ourDown, 0) + ' (before ' + b11down + '; worse in ' + fd.w + ' fights, better in ' + fd.b + '); rounds ' + main.reduce((a, x) => a + x.lastRound, 0) + ' (before ' + b11rounds + '; longer in ' + fr.w + ', shorter in ' + fr.b + ')');
+  leg(now.leadCould > 0 && now.leadTook / now.leadCould > 0.5, '*** F8 KILL THE LEADER FIRST *** (516(b)): when a man of ours can hit the band\'s leader, a champion or a boss, most of his blows go to him',
+    now.leadTook + ' of ' + now.leadCould + (now.leadList.length ? '; missed ' + now.leadList.join(', ') : ''));
+  leg(now.keepDrops === 0, '*** F9 THE NAMED MAN IS KEPT *** (516(f)): the named man is let go only when he falls, runs or leaves every man\'s reach',
+    now.keepDrops + ' let go while he stood in reach' + (now.keepList.length ? ': ' + now.keepList.join(', ') : ''));
+  leg(now.walkedPast === 0, '*** F10 NOBODY WALKS PAST ONE ENEMY TO HIT ANOTHER *** (516(a))',
+    now.walkedPast + ' walks from a man in his reach to strike another' + (now.walkList.length ? ': ' + now.walkList.join(', ') : ''));
+  leg(fw.ok && fc.ok, '*** F7 WINS AND CLEAN WINS NO WORSE *** (201(g)(4)), fight by fight on the same seeds' + (b11f.length ? ', against the brain before COMBAT ELEVEN on today\'s rules (won ' + b11won + ', clean ' + b11clean + ')' : b321 ? ', against the brain before COMBAT 4 on rule 321\'s rules' : ''),
     'won ' + now.won + ', clean ' + now.clean + ', stalled ' + now.stalled + ' of ' + now.n + (b321 ? ' (before COMBAT 4 on rule 321: won ' + b321won + ', clean ' + b321clean + ')' : '') + ' (the old brain\'s bank, before rule 321: won ' + before.won + ', clean ' + before.clean + ', stalled ' + before.stalled + '); wins lost ' + fw.lost + ' gained ' + fw.gained + ', clean lost ' + fc.lost + ' gained ' + fc.gained + '; the lesson fights: won ' + read(all.filter(x => x.set === 'lesson')).won + ' of ' + (all.length - main.length) + ' (old ' + read(old.filter(x => x.set === 'lesson')).won + ')');
   console.log('  (counts: blows ' + now.blows + ' at ' + now.chance.toFixed(1) + '% mean, ' + now.landed + ' landed, ' + now.kills + ' of theirs dead, ' + now.ourDown + ' of ours down, ' + now.allRounds + ' rounds in all; the old brain ' + before.blows + ' at ' + before.chance.toFixed(1) + '%, ' + before.landed + ' landed, ' + before.kills + ' dead, ' + before.ourDown + ' of ours down, ' + before.allRounds + ' rounds)');
   fights.filter(x => x.stall).forEach(x => console.log('  STALLED ' + x.k + ' ' + x.faction + ' x' + x.company + ' r' + x.stall.round + ': ours ' + x.stall.you + ' | theirs ' + x.stall.them));

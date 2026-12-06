@@ -60,6 +60,8 @@ const patch = PLANT ? rules => rules
   .replace("function staffArms(w) { return !!w && w.hands === 1", "function staffArms(w) { return !!w || w.hands === 1")
   .replace("    const ps = pistolShot(u.weapon); if (ps) u.weapon = ps;", "    const ps = pistolShot(u.weapon); if (ps) u.weapon = ps; if (!u.staff && u.side === 'you' && !u.main && !u.cart) u.cart = { id: 'shopping_cart', melee_defense: 8, ranged_defense: 3, fatigue: -6, ap_per_tile: 1, front_arc: 1, load: 'gear' };") : null;
 const ctx = engine(patch ? { patch } : {}), F = ctx.FIGHT;
+/* rule 515(b) (COMBAT ELEVEN 12/6): the camp stands where it was put (ai.json archetypes.staff stands_still); C6 and C14 read it */
+const STILL = !!(((ctx.DB.ai.archetypes || {}).staff || {}).value || {}).stands_still;
 const ctx0 = engine({ patch: r => r.replace("cart: staffCart(p.cart), cartFace: 2 });", "cart: null, cartFace: 2 });") }), F0 = ctx0.FIGHT;   /* the control: the same rules with no cart */
 const RET = JSON.parse(fs.readFileSync(path.join(ROOT, 'records/target/bb/retinue.json'), 'utf8'));
 const CART = RET.staff.value.cart, KINDS = CART.kinds;
@@ -161,8 +163,10 @@ const nearest = (S, u) => S.units.filter(f => f.side !== u.side && F.onField(f) 
     const T = F._t, faces = (S, u) => { const n = nearest(S, u), t = T.cartThreat(u); if (!n) return true; if (t && u.cartFace === dirOf(t.x - u.x, t.y - u.y) && (t === n || u.cartFace === dirOf(n.x - u.x, n.y - u.y) || (T.staffGunOf(t) && T.sees(t, u)))) { if (t !== n && u.cartFace !== dirOf(n.x - u.x, n.y - u.y)) gunTurns++; return true; } return false; };
     F.S.units.filter(u => u.staff).forEach(u => { bellN++; if (faces(F.S, u)) bell++; });
     const S = F.S; let g = 0;
+    /* COMBAT ELEVEN 12/6 (rule 515(b), ai.json archetypes.staff stands_still): a camp that stands never walks to a stop; his stop is the end
+       of each turn of his where he stands (the cart swings round then, walked or not: STAFF 5's endTurn) */
     while (!S.over && g < 20000) { const u = F.current(); if (!u) break; const was = u.staff ? { x: u.x, y: u.y } : null; F.aiStep(u); g++;
-      if (was && (u.x !== was.x || u.y !== was.y) && F.onField(u)) { stops++; if (faces(S, u)) right++; } }
+      if (was && F.onField(u) && ((u.x !== was.x || u.y !== was.y) || (STILL && F.current() !== u))) { stops++; if (faces(S, u)) right++; } }
   }
   ok('C6 IT FACES: at the bell and at every stop in 20 AUTO fights the cart faces what would hurt him first (the nearest, or a gun that sees him: ' + gunTurns + ' times)', bellN > 0 && bell === bellN && stops > 0 && right === stops, bell + ' of ' + bellN + ' at the bell, ' + right + ' of ' + stops + ' stops');
 }
@@ -256,7 +260,11 @@ const nearest = (S, u) => S.units.filter(f => f.side !== u.side && F.onField(f) 
         let bd = 1e9, best = null; F.S.units.forEach(function (o) { if (o.side === v.side || o.side === 'prop' || o.decoy || !F.onField(o)) return; const d = Math.max(Math.abs(o.x - e.fx), Math.abs(o.y - e.fy)); if (d < bd) { bd = d; best = o; } });
         if (best && N && bd <= N.near && Math.max(Math.abs(best.x - e.x), Math.abs(best.y - e.y)) > bd) scared++; });
       lastId = null; } }
-  ok('C14 THE CAMP RUNS SCARED, IN REAL FIGHTS: ' + NF + ' AUTO fights, ' + walks + ' camp walks, ' + scared + ' of them scared runs (' + (walks ? (100 * scared / walks).toFixed(0) : 0) + '%)', scared > 0, 'printed');
+  /* COMBAT ELEVEN 12/6 (rule 515(b), Paolo 12/5: 'our camp retinue people... they don't move... that's how Battle Brothers does caravans'):
+     with ai.json staff stands_still the camp never walks, so a scared run has nothing to ride; the leg reads that it stands (no camp walk)
+     and the scared run's art stays whole (the leg below) for a camp that walks again */
+  if (STILL) ok('C14 THE CAMP STANDS STILL, IN REAL FIGHTS (rule 515(b)): ' + NF + ' AUTO fights, ' + walks + ' camp walks', walks === 0, 'printed');
+  else ok('C14 THE CAMP RUNS SCARED, IN REAL FIGHTS: ' + NF + ' AUTO fights, ' + walks + ' camp walks, ' + scared + ' of them scared runs (' + (walks ? (100 * scared / walks).toFixed(0) : 0) + '%)', scared > 0, 'printed');
   ok('C14 THE CAMP RUNS SCARED: ' + (N ? 'feet at ' + N.keys + ' keys a beat, a tile in ' + N.dur + ' of a walk, leant ' + N.lean + ' of his height, within ' + N.near + ' tiles of theirs' : 'no fear_run in ai.json') + '; only the camp, only away; the cart straight',
     okN && okT && okP && okL, ['numbers (ai.json fear_run, read by R) ' + okN, 'who ' + okT, 'feet ' + okP, 'lean ' + okL].join(', '));
 }

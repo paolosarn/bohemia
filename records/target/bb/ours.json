@@ -1324,9 +1324,32 @@
     ],
     "schrat": [
      "blows"
+    ],
+    "brigand_leader_champion": [
+     "leads",
+     "kill_him_first"
+    ],
+    "orc_warrior_champion": [
+     "breaks_the_line",
+     "kill_him_first"
+    ],
+    "goblin_skirmisher_champion": [
+     "nets",
+     "kill_him_first"
+    ],
+    "heavy_bruiser": [
+     "throws_you"
+    ],
+    "machine_battery_man": [
+     "acid_blood"
+    ],
+    "kids_horn": [
+     "breaks_nerve"
     ]
-   }
+   },
+   "kill_him_first_rounds": 3
   },
+  "kill_him_first": "COMBAT ELEVEN 12/6 (VAMILY rule 516(b)(f), Paolo 12/5: 'the strongest leader, kill him before he has a chance to do lots of damage over time'; the coordinator measured 12/6 that six kinds had no row, the leaders among them): the band's leader (brigand_leader and his champion), every champion the fight rolls (numbers.champion, any human kind: the fight adds the lesson to a man it made a champion or a boss) carries KILL HIM FIRST: his death is worth his blows for kill_him_first_rounds more rounds than any man's kill_rounds (a routine fight is 2 to 4 minutes, about five or six rounds: rule 36), so AUTO names him whenever the team can reach him. [COMBAT ELEVEN's default, TUNING's to tune.] The other three new rows read their own rule: heavy_bruiser throws_you (numbers.fling: the fall and his blows on the man thrown, at the throw's chance), machine_battery_man acid_blood (numbers.acid: no more worth in his death; the price of clubbing him from the next tile is weighed on the blow, acidCost, so AUTO shoots him), kids_horn breaks_nerve (racial_skills.json by_enemy.kids_horn horrific_scream, the geist's own reader).",
   "source": "VAMILY.md rule 182 (Paolo 10/25); each lesson reads the game's own row for it: blows (his weapon, the rules' hitChance and hitDamage), his_machines_drop (ours.bestiary.mechanic), stands_them_up and gets_up (racial_skills.json raise_undead, bb_all/1631_Raise Undead), nets (racial_skills.json throw_net, bb_all/1998_Throw Net), breaks_the_line (racial_skills.json line_breaker, bb_all/1501_Orc Warrior), breaks_nerve (racial_skills.json horrific_scream, bb_all/0831_Geist), leads (ours.captain_aura, bb_all/0343_Captain), shoots_the_soft (ai.json backline.soft, bb_all/0294_Brigand Marksman), runs_round (ai.json rider and rusher, bb_all/0629_Direwolf, bb_all/0877_Goblin Wolfrider)",
   "quote": "if killing the mechanic turns the rest of his robots off, why aren't we just aiming at the mechanic every turn that we possibly can that we're in range for... I can't be explaining each niche auto combat thing to you",
   "why": "COMBAT TWO [AUTO knows every enemy's lesson] 10/25 (rule 182(a)-(d)): every kind the fight can field (ours.enemy_tiers.mix and heads, all six factions, 21 kinds) has its row here, the lessons by name; the brain (slices/BOHEMIA_FIGHT.html, LESSON) has one reader per lesson that turns the rule into hitpoints a round, added to what his death is worth when AUTO names the round's man (rule 201). A kind with no row, or a lesson with no reader, fails gates/auto_kills_one_at_a_time_gate.js. 'blows' is his own blows only (every man has them); the plain kinds carry it so the row says it was looked at. The readers marked [COMBAT TWO's default] in the fight price a rule the library gives no number for; TUNING's to tune.",

@@ -123,7 +123,7 @@ leg(endA === endB, '*** THE FIGHT KEPT: FROZEN TO PLAIN DATA AND THAWED, THE SAM
     leg(theirs && Math.abs(theirs.b - theirs.base) < 1, '*** THEIR TURNS AT HIS PACE: THEIR BEAT IS HIS *** (rule 274, re-aimed: it was half his)', theirs ? Math.round(theirs.b) + ' ms on their turn, ' + Math.round(theirs.base) + ' on his' : 'their turn never came');
     /* set a clean turn of his: the thug in the far corner */
     const setTurn = async () => { await mine(p); return p.evaluate(() => { const S = FIGHT.S, u = S.units.filter(v => v.side === 'you' && FIGHT.onField(v))[0], t = S.units.filter(v => v.side === 'them')[0];
-      t.x = S.w - 1; t.y = S.h - 1; u.x = 4; u.y = 4; u.ap = u.apTurn; u.fat = 0; u.begun = true; S.order = [u.id, t.id]; S.idx = 0;
+      t.x = S.w - 1; t.y = S.h - 1; u.x = 4; u.y = 4; u.ap = u.apTurn; u.walked = 0; u.fat = 0; u.begun = true; S.order = [u.id, t.id]; S.idx = 0;   /* a clean turn: his armour's walk fresh too (COMBAT ELEVEN 12/6: a walk left over from the step before made the next tile a far one, and the long click ends a turn, rule 515(d)) */
       FIGHT_UI.anim = []; FIGHT_UI.glide = null; FIGHT_UI.pend = null; FIGHT_UI.back = null; FIGHT_UI.backUsed = null; FIGHT_UI.cx = (u.x + 2.5) * FIGHT_UI.tw; FIGHT_UI.cy = (u.y + .5) * FIGHT_UI.th; FIGHT_UI.pinched = true;
       return { id: u.id, x: u.x, y: u.y, ap: u.ap }; }); };
     const tapTile = async (x, y) => { const q = await p.evaluate((a) => ({ x: sx((a.x + .5) * FIGHT_UI.tw), y: sy((a.y + .5) * FIGHT_UI.th) }), { x, y }); await p.touchscreen.tap(q.x, q.y); await p.waitForTimeout(120); };

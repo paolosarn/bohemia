@@ -327,8 +327,10 @@
     "hold_line": false,
     "stays_behind": true,
     "knife_when_cornered": true,
-    "never_by_hand": true
+    "never_by_hand": true,
+    "stands_still": true
    },
+   "stands_still_why": "COMBAT ELEVEN 12/6 (VAMILY rule 515(b), Paolo 12/5 NOTE 14: 'our backline of like, you know, our camp retinue people. Bro, they don't move. Like that's how Battle Brothers does caravans... You kind of want to protect your caravan'; Battle Brothers' caravan fights: the wagons stand on the field and do not move, you lose if they die): the camp stands where it was put at the back (deployStaff's spots, CAMP SIX's campOwnSpots) for the whole fight; it never walks, never runs for the edge; a man of theirs beside him still meets the blade (knife_when_cornered) and the cart still turns to the gun (STAFF 5). Newer than rule 502(d)'s walk away from the guns (11/30): newest wins. false: the camp walks to the safest tile, the way it was.",
    "source": "records/BOHEMIA_RESEARCH_THE_STAFF_FIGHT_TOO_11_21_26.md C9 (VAMILY rule 468); bb_all/1073 Indebted (Background)",
    "quote": "Is permanently dead if struck down and will not survive with a permanent injury.",
    "why": "a camp follower never fights like the line (rule 470(a)): he moves himself, never by his hand, to the most defended tile his walk reaches (staff_ground: out of their reach, a fighter between him and every one of theirs, behind the line, a wall or a corner at his back, cover, high ground, huddled with the camp), away from any of theirs beside or behind him, never ending in their reach; the blade only when cornered; fleeing, he runs as any man. One beat a turn"

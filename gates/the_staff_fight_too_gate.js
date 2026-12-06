@@ -45,6 +45,9 @@ const patch = PLANT ? rules => rules
   .replace("else if (t.staff) { t.dead = true;", "else if (t.staff && rng() < 0.2) { t.dead = true;")
   .replace("if (t && t.staff) return 1;   /* __THE_STAFF_FIGHT_TOO__ (C7) */", "if (t && t.staff) return 0.2;") : null;
 const ctx = engine(patch ? { patch } : {}), F = ctx.FIGHT;
+/* rule 515(b) (COMBAT ELEVEN 12/6, Paolo 12/5: 'our camp retinue people... they don't move... that's how Battle Brothers does caravans'): the
+   camp stands where it was put (ai.json archetypes.staff stands_still); S12 and S13, which weighed its walk, read it */
+const STILL = !!(((ctx.DB.ai.archetypes || {}).staff || {}).value || {}).stands_still;
 const RET = JSON.parse(fs.readFileSync(path.join(ROOT, 'records/target/bb/retinue.json'), 'utf8'));
 const AI = JSON.parse(fs.readFileSync(path.join(ROOT, 'records/target/bb/ai.json'), 'utf8'));
 
@@ -237,7 +240,7 @@ const mineOf = S => S.units.filter(u => u.side === 'you');
    (circled), one of theirs round his back (west of him, within three); behind the middle of his line; and their blows on the camp a fight */
 {
   const staff = freshCamp(['cook', 'scout', 'surgeon']);
-  const ctl = engine({ patch: rules => (patch ? patch(rules) : rules).replace('if (u.staff) return staffStep(u);', 'if (false) return staffStep(u);') });
+  const ctl = engine({ patch: rules => (patch ? patch(rules) : rules).replace('if (u.staff && arche(u).stands_still) return staffStep(u);', 'if (false) return staffStep(u);').replace('if (u.staff) return staffStep(u);', 'if (false) return staffStep(u);') });   /* the control: the line's AUTO, past the standing camp too */
   const d = (a, b) => Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y));
   const run = (C) => { const FF = C.FIGHT; let n = 0, beside = 0, circled = 0, behind = 0, line = 0, blows = 0, read = false;
     for (let i = 0; i < (QUICK ? 30 : 60); i++) {
@@ -260,7 +263,7 @@ const mineOf = S => S.units.filter(u => u.side === 'you');
   ok('S12b they end fewer turns with one of theirs round their back', mine2.behind < asF.behind, f1(mine2.behind) + '% against ' + f1(asF.behind) + '%');
   ok('S12c they stay behind the line (most of their turns west of the middle of his fighters)', mine2.line >= 75 && mine2.line > asF.line, f1(mine2.line) + '% against ' + f1(asF.line) + '%');
   ok('S12d the camp takes fewer blows a fight', mine2.blows < asF.blows, f1(mine2.blows) + ' against ' + f1(asF.blows));
-  ok('S12e their ground is the file\'s (ai.json staff_ground read)', mine2.read);
+  ok('S12e their ground is the file\'s (ai.json staff_ground read' + (STILL ? '; standing: archetypes.staff stands_still, rule 515(b))' : ')'), mine2.read || STILL);
 }
 
 /* S13 THEY FEAR GUNS (STAFF 4 11/30, VAMILY rule 502(d), Paolo 11/30: 'My staff are not optimized to be scared of ranged weapons. You know
@@ -284,12 +287,22 @@ const mineOf = S => S.units.filter(u => u.side === 'you');
       FF.S.units.forEach(v => { if (v.staff) { campN++; if (v.dead) dead++; } });
     }
     const F = QUICK ? 30 : 60; return { n, exp: exp / Math.max(1, n), open: 100 * open / Math.max(1, n), shots: shots / F, dead: 100 * dead / Math.max(1, campN), guns: guns / F }; };
+  if (STILL) {   /* rule 515(b) is newer than 502(d): a camp that stands has no walk to weigh the guns in; the cart still turns to the gun where he
+     stands (THE CART TURNS TO THE GUN); the leg reads that the camp stands under the guns too */
+    const FF = ctx.FIGHT; let walks = 0, turns = 0;
+    for (let i = 0; i < (QUICK ? 30 : 60); i++) { ctx.setSeed(13000 + i);
+      FF.setup({ auto: true, formation: null, company: men(8, 3), cap: 12, staff, party: { count: 8, faction: ['brigands', 'water', 'house'][i % 3], days: 20 } });
+      let g = 0; while (!FF.S.over && g < 20000) { const u = FF.current(); if (!u) break; const was = u.staff ? u.x + ',' + u.y : null; FF.aiStep(u); g++;
+        if (was && FF.onField(u)) { turns++; if (was !== u.x + ',' + u.y) walks++; } } }
+    ok('S13 THE CAMP STANDS UNDER THE GUNS TOO (rule 515(b), newer than 502(d)): the camp never walks, guns or not', turns > 0 && walks === 0, walks + ' camp walks in ' + turns + ' camp steps');
+  } else {
   const own = run(ctx), ctl = run(blind), f2 = x => x.toFixed(2), f1 = x => x.toFixed(1);
   console.log('       his camp\'s own way: ' + own.n + ' turns, ' + f2(own.exp) + ' sure shots on him a turn, in the open against guns ' + f1(own.open) + '%, ' + f1(own.shots) + ' shots on the camp a fight, the camp dead ' + f1(own.dead) + '% (' + f1(own.guns) + ' guns of theirs a fight)');
   console.log('       the shots left out (the control): ' + ctl.n + ' turns, ' + f2(ctl.exp) + ' a turn, in the open ' + f1(ctl.open) + '%, ' + f1(ctl.shots) + ' shots a fight, dead ' + f1(ctl.dead) + '%');
   ok('S13a they end their turns in fewer shooters\' sights than with the shots left out', own.guns > 0 && own.exp < ctl.exp, f2(own.exp) + ' against ' + f2(ctl.exp) + ' sure shots a turn');
   ok('S13b they stand in the open against guns less', own.open < ctl.open, f1(own.open) + '% against ' + f1(ctl.open) + '%');
   ok('S13c the camp takes fewer shots a fight', own.shots <= ctl.shots, f1(own.shots) + ' against ' + f1(ctl.shots));
+  }
 }
 
 /* S11 THE DOOR */
