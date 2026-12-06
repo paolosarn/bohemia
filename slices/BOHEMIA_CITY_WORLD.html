@@ -24493,6 +24493,18 @@ function campStillLoading(){
 }
 /* ==== end __THE_CLOCK_WAITS_FOR_THE_CAMP_TO_LOAD__ ==== */
 function campHeldByACard(){ try { return !!(window.BohemiaRoadEvents && BohemiaRoadEvents.up && BohemiaRoadEvents.up()); } catch (_e) { return false; } }
+/* CAMP SEVEN 12/6 (VAMILY rule 522(e): at camp the cook butchers it faster; Paolo 12/6 'maybe getting meat takes an hour or something...
+   maybe take it to camp'). The camp's cook works the camp's hour: a kill within reach of the fire she butchers where it lies, and what is
+   turning in the stash she smokes into the wagon's food (the meat's own module does both: slices/bohemia_carcass.js atCamp); her line
+   goes to the top of the camp from her mouth with her face (the camp screen's campSay). A town's rest has no fire: she does nothing
+   there. When the camp's clock has stopped (everyone whole) her own minutes run instead. */
+function campCook(){
+  if (CAMP.town || !window.BohemiaCarcass || !BohemiaCarcass.atCamp) return null;
+  var c = null; try{ c = campCondition(); }catch(_e){}
+  var r = BohemiaCarcass.atCamp(CAMP.at, !!(CAMP.whole || (c && c.done)));
+  if (r && r.line && r.who) try{ LOOP.frame.contentWindow.postMessage({ type: 'BOHEMIA_CAMP_SAY', line: r.line, by: r.who, tag: 'THE COOK' }, '*'); }catch(_e){}
+  return r;
+}
 function campHour(){
   if (!CAMP.on) return;
   if (CAMP.town) {   /* __A_TOWN_IS_SAFE__: resting in a town; leaving it ends the rest */
@@ -24513,6 +24525,7 @@ function campHour(){
      hour: no time, no food, no walking world, until he answers; the camp stands as it stood. (The phone's HEAL is in his corner,
      over the card, so a camp can be made while a card waits; and the card may not come up over a standing camp: the road's busy().) */
   if (campHeldByACard()) { window.__CAMP_HELD_BY_CARD = (window.__CAMP_HELD_BY_CARD | 0) + 1; return; }
+  try{ campCook(); }catch(_e){}   /* CAMP SEVEN (rule 522(e)): the cook works the hour before it runs */
   if (CAMP.whole || campDone()) { campWholeTick(); return; }   /* CAMP FOUR __CAMP_WAITS_FOR_HIM__ (rule 472(a)): everyone whole, the clock stopped; the camp stands until his tap */
   campStale();
   var lim = 2 + (window.BohemiaCamp ? BohemiaCamp.plus('warn') : 0), warn = null;

@@ -10239,6 +10239,14 @@ GATES = [
      "camp (the hand-over names whose piece), behind his front column; in road fights the caravan stands behind his line; the demo, a "
      "fight won with the cook and the blacksmith along, MAKE CAMP: each starts the camp where he stood in the fight, never off the road "
      "(--plant: C3 and C5 red). about 3 min", True),
+    ('THE COOK AT CAMP', ['node', 'gates/the_cook_at_camp_gate.js', '--plant'],
+     "CAMP SEVEN gate, 12/6, VAMILY rule 522(e) (AT CAMP the cook butchers it faster; Paolo 12/6: 'maybe getting meat takes an hour or "
+     "something... maybe take it to camp'; Battle Brothers' Cook, bb_all/1952: 'makes sure that no provisions go to waste... Makes all "
+     "Provisions last 3 extra days'). The demo upright, real taps: no cook, a tap on a kill is the hour; with the cook it is her row's "
+     "20 minutes and she says it with her face; the sack of people stays the men's hour; MAKE CAMP with a kill at his feet: she butchers "
+     "it there, smokes the turning cut into the wagon's food (the data's nights a cut), leaves the fresh cut and the sack, and her line "
+     "is at the top of the camp with her face; a hurt camp's hours never let a cut spoil; no cook, nothing smoked. PLANTED (--plant): her "
+     "butcher number and her smoke number gone, each turns its leg red. about 3 min", True),
     ('THE CARAVAN ON THE ROAD', ['node', 'gates/the_caravan_on_the_road_gate.js'],
      "STAFF 7 gate, 12/6, VAMILY rule 515(b) (Paolo 12/5: 'not every battle has to have the caravan, but probably like in the outdoors, "
      "you're roaming around... most of them will'; Battle Brothers' wagons stand only when the fight comes to the caravan, its escort pays "

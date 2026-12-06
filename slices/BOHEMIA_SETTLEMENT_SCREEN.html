@@ -5224,7 +5224,10 @@ function townRest(d){
 /* CAMP [camp holds until he ends it] (rule 267(a)): a crew coming is a warning, never the end. One of his men says who and how far, at
    the top of the camp, from his mouth with his face (rule 32a); it never takes a finger (whatever is under it still answers) and goes
    in seven seconds; the camp stands */
-function campWarnSay(w){
+function campWarnSay(w){ campSay(w, 'warn'); }
+/* CAMP SEVEN 12/6 (rule 522(e)): the same line at the top of the camp for anyone of the camp who says something (the cook smoked the
+   meat, BOHEMIA_CAMP_SAY): one face at a time, the newest over the last; a warning keeps its own hook (__CAMP_WARN), the rest __CAMP_SAID */
+function campSay(w, hook){
   var sc = document.getElementById('scene'), old = document.getElementById('campwarn'); if(old) old.remove();
   var by = w.by || {look:'you', name:'YOU'}, look = by.look || 'you';
   var o = document.createElement('div'); o.id = 'campwarn'; o.dataset.dist = String(w.dist); o.dataset.who = String(w.who || '');
@@ -5237,7 +5240,8 @@ function campWarnSay(w){
   function off(){ if(gone) return; gone = true; clearTimeout(t); o.classList.remove('on'); setTimeout(function(){ o.remove(); }, 200); }
   sc.appendChild(o); requestAnimationFrame(function(){ o.classList.add('on'); });
   t = setTimeout(off, 7000);
-  window.__CAMP_WARN = { line: w.line, dist: w.dist, who: w.who, by: by.name || look, at: Date.now(), n: ((window.__CAMP_WARN && window.__CAMP_WARN.n) | 0) + 1 };
+  var H = hook === 'warn' ? '__CAMP_WARN' : '__CAMP_SAID'; o.dataset.kind = hook || 'said';
+  window[H] = { line: w.line, dist: w.dist, who: w.who, by: by.name || look, look: look, tag: w.tag || null, at: Date.now(), n: ((window[H] && window[H].n) | 0) + 1 };
 }
 /* ==== __THE_HEAL_BUTTON__ (CAMP [the heal button, damage that stays], rule 226(c)(d), Paolo 10/26: 'that heel button could be like the
    camp button... it will combine the HP and armor stats of all your people into a single HP armor bar'). The map's HEAL button
@@ -7486,6 +7490,7 @@ window.addEventListener('message', function(e){
     try{ if(window.frameElement && townHidden()) townHiddenArm(); }catch(_e){} }
   if(d.type==='BOHEMIA_CAMP_TIME' && S.camp) campTime(d);   /* __THE_CAMP__: the map's clock, an hour a beat while you rest */
   else if(d.type==='BOHEMIA_CAMP_TIME' && d.town) townRest(d);   /* CAMP __A_TOWN_IS_SAFE__: resting in this town */
+  if(d.type==='BOHEMIA_CAMP_SAY' && S.camp && d.line) campSay(d, 'said');   /* CAMP SEVEN (rule 522(e)): the cook's line at the fire */
   if(d.type==='BOHEMIA_SETTLEMENT_FACE' && d.who){ S.faces[d.who] = d.src; if(S.open === 'person' && S.person) openPerson(S.person); else if(S.open) openB(S.open); }
 });
 document.getElementById('close').addEventListener('click', hide);

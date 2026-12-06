@@ -145,13 +145,28 @@
   /* ---------- 3. ONE TAP: into the stash ---------- */
   function byId(id) { var c = null; st().list.forEach(function (q) { if (q.id === id) c = q; }); return c; }
   function near(c) { try { return cheb(city.x, city.y, c.at[0], c.at[1]) <= V('stash.reach_blocks', 1); } catch (e) { return false; } }
-  function take(id) {
+  /* CAMP SEVEN 12/6 (VAMILY rule 522(e), at camp the cook butchers it faster; Battle Brothers' Cook, bb_all/1952: 'makes sure that no
+     provisions go to waste'): the camp's cook, when she is with the company (BohemiaCamp.has: the camp is the caravan, rule 515(b)), as
+     the person who does the job now (her name and face, or the new cook's after a death); she handles only the kinds her data names
+     (meat_stash.smoked.kinds: the beasts' meat, never the sacks) */
+  function cook() { try { var C = root.BohemiaCamp; if (!C || !C.has || !C.has('cook')) return null; var p = C.person ? C.person('cook') : C.row('cook');
+    return p && p.look && p.name ? { name: String(p.name).toUpperCase(), look: p.look } : null; } catch (e) { return null; } }
+  function cookDoes(what) { var K = V('meat_stash.smoked.kinds', ['meat']); return Array.isArray(K) && K.indexOf(what === 'mystery' ? 'mystery' : 'meat') >= 0; }
+  /* the butchering's minutes: the data's hour, times the cook's own number when she does it (records/target/bb/retinue.json cook
+     nums.butcher, read through the camp book's mult like her food and her heal) */
+  function butcherMins(people) { var m = 1; try { if (cook() && cookDoes(people ? 'mystery' : 'meat')) m = +root.BohemiaCamp.mult('butcher') || 1; } catch (e) {} return Math.max(1, Math.round(V('meat_stash.butcher_mins', 60) * m)); }
+  /* her line, from her mouth with her face (the 9/20 law: the map's one voice, BohemiaMaterials.ten.say, waits for a card, a place, a
+     fight); the pack's line when there is no voice to carry it */
+  function cookSay(by, line, id) { var said = false; try { var TEN = root.BohemiaMaterials && root.BohemiaMaterials.ten; if (TEN && TEN.say) said = !!TEN.say({ id: id, kind: 'camp', who: by, line: line, tag: V('words', {}).cook_tag || 'THE COOK', prio: 2, ttl: 30 }); } catch (e) {}
+    if (!said) try { travelSay(line); } catch (e) {} return said; }
+  function take(id, o) {
+    o = o || {};
     var s = st(), c = byId(id); if (!c || !c.goods || !c.goods.length) return false;
     var icons = [], food = 0, rolls = 0, cuts = 0, full = false, keep = [], mins = 0, label = c.people ? 'people' : String(kindRow(c.kind).label || 'beast');
     /* WORLD 27 (rule 522(a)): THE MEAT TAKES AN HOUR. Butchering it is one hour on the map's own clock (advance: the world steps with it),
        then its cuts go in the stash as a good any stall buys, beside the hides; a cut the stash has no room for stays on the kill */
     if (c.goods.some(function (g) { return (g.what === 'meat' || g.what === 'mystery') && bagRoom() > 0; })) {
-      mins = V('meat_stash.butcher_mins', 60); try { if (typeof advance === 'function') advance(mins); } catch (e) {} c = byId(id) || c; }
+      mins = butcherMins(c.people); if (o.clock !== false) try { if (typeof advance === 'function') advance(mins); } catch (e) {} c = byId(id) || c; }   /* CAMP SEVEN: a camp's hour already runs its own clock (o.clock false) */
     c.goods.forEach(function (g) {
       if (g.what === 'meat' || g.what === 'mystery') {
         var want = cutsOf(g), b = bagGet(), room = bagRoom(), put = 0;
@@ -170,8 +185,13 @@
     if (!c.goods.length) s.list = s.list.filter(function (q) { return q !== c; });
     save();
     if (full) { LAST.full++; try { travelSay('Your stash is full.'); } catch (e) {} }   /* draft:true: the one line, only when the hide could not go in */
-    else if (cuts) { var W0 = V('words', {}); try { travelSay(root.BohemiaMoneyWords.fill(W0[c.people ? 'took_mystery' : 'took_meat'], { cuts: cuts === 1 ? W0[c.people ? 'one_sack' : 'one_cut'] : root.BohemiaMoneyWords.fill(W0[c.people ? 'n_sacks' : 'n_cuts'], { n: cuts }), label: label.toLowerCase(), h: Math.round(V('meat_stash.keep_h', 24)) })); } catch (e) {} }
-    LAST.taken.push({ id: c.id, food: food, rolls: rolls, cuts: cuts, mins: mins, people: !!c.people, left: c.goods.length, at: now() }); if (LAST.taken.length > 12) LAST.taken.shift();
+    var by = cuts && cookDoes(c.people ? 'mystery' : 'meat') ? cook() : null, line = '';   /* CAMP SEVEN: the cook did it, so she says it */
+    if (!full && cuts) { var W0 = V('words', {}); try { line = root.BohemiaMoneyWords.fill(by && W0.cook_took ? W0.cook_took : W0[c.people ? 'took_mystery' : 'took_meat'], { cuts: cuts === 1 ? W0[c.people ? 'one_sack' : 'one_cut'] : root.BohemiaMoneyWords.fill(W0[c.people ? 'n_sacks' : 'n_cuts'], { n: cuts }), label: label.toLowerCase(), h: Math.round(V('meat_stash.keep_h', 24)), m: mins });
+      if (!o.quiet) { if (by) cookSay(by, line, 'cook:took:' + c.id); else travelSay(line); } } catch (e) {} }
+    /* CAMP SEVEN (VAMILY rule 535(a), Paolo 12/6, the straw trick): the first time she butchers for this company she shows him, once, in
+       her own words; never a card. Kept with the kills (a new valley starts it fresh) */
+    var straw = ''; if (by && line && !(s.told && s.told.straw)) { s.told = s.told || {}; s.told.straw = now(); straw = String(V('words', {}).cook_straw || ''); save(); if (straw && !o.quiet) cookSay(by, straw, 'cook:straw'); }
+    LAST.taken.push({ id: c.id, food: food, rolls: rolls, cuts: cuts, mins: mins, people: !!c.people, left: c.goods.length, at: now(), by: by ? 'cook' : null, line: line, straw: straw }); if (LAST.taken.length > 12) LAST.taken.shift();
     if (!food && !rolls && !cuts) return false;
     try { if (typeof billPublish === 'function') billPublish(); } catch (e) {} try { if (typeof updHud === 'function') updHud(); } catch (e) {} try { if (typeof root.__barPaintRead === 'function') root.__barPaintRead(); } catch (e) {}   /* the top bar's food counts up */
     try { var A = root.BohemiaAmbient; if (c._p && (!A || A.appear('kill_rise'))) FLY.push({ x: c._p.x, y: c._p.y, kp: c._p.kp, t0: null, icons: icons });   /* its clock starts at its first frame, so a slow phone still sees the whole rise */ } catch (e) {}   /* under the map's cap (rule 431(b)) */
@@ -179,6 +199,39 @@
     try { if (root.parent && root.parent !== root) root.parent.postMessage({ type: 'BOHEMIA_SFX', ev: 'pickup' }, '*'); } catch (e) {}   /* the shop's own pickup sound, the map's way (the shell plays it) */
     try { render(); } catch (e) {} skyGo();
     return true;
+  }
+  /* CAMP SEVEN 12/6 (VAMILY rule 522(e)): AT CAMP THE COOK SMOKES WHAT IS TURNING. Battle Brothers' Cook makes all provisions last 3 extra
+     days (bb_all/1952); ours: every cut in the stash that is TURNING (under meat_stash.turning_h) of a kind she handles comes out of the
+     stash and goes in the wagon's FOOD (bohemia.supplies.v1, which never spoils), meat_stash.smoked.nights_a_cut a cut; a fresh cut she
+     leaves for the stall. Returns what she did and her line (the caller says it: the camp's own screen at camp) */
+  function smoke() {
+    var by = cook(), out = { cuts: 0, food: 0, line: '', who: by }; if (!by || !DATA) return out;
+    try { if (!(root.BohemiaCamp.plus('smoke') > 0)) return out; } catch (e) { return out; }
+    var turn = V('meat_stash.turning_h', 6) * 60, per = Math.max(0, +V('meat_stash.smoked.nights_a_cut', 5) | 0), labels = [], b = bagGet();
+    b = b.filter(function (it) { if (!it || it.kind !== 'meat' || !cookDoes(it.meat) || (it.fresh | 0) > turn) return true; out.cuts++; if (labels.indexOf(it.label) < 0) labels.push(it.label); return false; });
+    if (!out.cuts) return out;
+    out.food = out.cuts * per; bagPut(b);
+    var w = null; try { w = typeof wagonGet === 'function' ? wagonGet() : null; } catch (e) {} w = w || {}; w.food = (w.food | 0) + out.food; try { if (typeof wagonPut === 'function') wagonPut(w); } catch (e) {}
+    var W = V('words', {}), M = root.BohemiaMoneyWords;
+    try { out.line = out.cuts === 1 || labels.length === 1 && W.cook_smoked ? M.fill(W.cook_smoked, { label: String(labels[0] || 'meat').toLowerCase(), n: out.food }) : M.fill(W.cook_smoked_n, { cuts: M.fill(W.n_cuts, { n: out.cuts }), n: out.food }); } catch (e) {}
+    LAST.smoked = (LAST.smoked || []).concat([{ cuts: out.cuts, food: out.food, at: now(), by: by.name }]).slice(-12);
+    try { if (typeof billPublish === 'function') billPublish(); } catch (e) {} try { if (typeof updHud === 'function') updHud(); } catch (e) {} try { if (typeof root.__barPaintRead === 'function') root.__barPaintRead(); } catch (e) {}   /* the top bar's food counts up */
+    try { if (typeof saveNow === 'function') saveNow('the cook'); } catch (e) {}
+    return out;
+  }
+  /* the camp's hour (BOHEMIA_CITY_WORLD.html campHour, CAMP's): with the cook in the camp, a kill within reach of the fire is butchered
+     where it lies (his 12/6 'maybe take it to camp': a camp made off a fight's end stands on its board, the kill beside it), inside the
+     camp's own hour unless the camp's clock is stopped (everyone whole: then her minutes run), then what is turning is smoked */
+  function atCamp(at, clock) {
+    var by = cook(), r = { took: 0, cuts: 0, mins: 0, smoked: 0, food: 0, line: '', who: by }; if (!by || !DATA || !at) return r;
+    var lines = [];
+    st().list.slice().forEach(function (c) { if (!c || !c.at || cheb(at[0], at[1], c.at[0], c.at[1]) > V('stash.reach_blocks', 1) || !cookDoes(c.people ? 'mystery' : 'meat')) return;
+      if (!c.goods.some(function (g) { return g.what === 'meat' || g.what === 'mystery'; })) return;
+      if (take(c.id, { clock: !!clock, quiet: true })) { var t = LAST.taken[LAST.taken.length - 1] || {}; r.took++; r.cuts += t.cuts | 0; r.mins += t.mins | 0; if (t.line) lines.push(t.line); if (t.straw) lines.push(t.straw); } });
+    var sm = smoke(); r.smoked = sm.cuts; r.food = sm.food; if (sm.line) lines.push(sm.line);
+    r.line = lines.join(' ');
+    if (r.took || r.smoked) { LAST.camp = { took: r.took, cuts: r.cuts, mins: r.mins, smoked: r.smoked, food: r.food, line: r.line, at: now(), clock: !!clock }; }
+    return r;
   }
   /* off from it: the crew walks there, and the walk's end takes it (loopArrived calls arrived) */
   function goTake(c) {
@@ -304,6 +357,7 @@
 
   root.BohemiaCarcass = {
     draw: draw, tap: tap, tick: tick, arrived: arrived, fightHome: fightHome, take: take, spoil: spoil, cutItem: cutItem,
+    /* CAMP SEVEN (rule 522(e)): the camp's cook */ butcherMins: butcherMins, smoke: smoke, atCamp: atCamp, cook: cook,
     /* WORLD 21 12/4: the kill a job sends him to (the meat's THE KILL, slices/bohemia_gate_stand.js) is this same picture, at the same
        scale and fade, never a second drawing of a beast on its side (rule 495(b)); null far out, where the dead are not drawn */
     heapAt: function (faction, sx, fy) { var ms = mapScale(); if (ms.a <= 0) return null; var ga = g.globalAlpha; g.globalAlpha = ga * ms.a; try { return heap({ faction: faction }, sx, fy, k() * ms.z); } finally { g.globalAlpha = ga; } },
