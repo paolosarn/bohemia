@@ -174,6 +174,7 @@ const HAS = (p) => PART.split(',').indexOf(p) >= 0;
           for (let i = 0; i < 2; i++) { const fl = await flipAt(); await step('the crew screen flipped (' + (fl && fl.t) + ')', fl, null, 0, async () => READ('after flip ' + (i + 1) + ' (' + (fl && fl.t) + ')')); }
         }
         const done = (await findText('button,div', '^DONE$')) || await where(rf, '#done'); await step('the crew screen: DONE', done, null, 0); await wait(1500);
+        if (await sheet()) await closeSheet();   /* the shop's sheet the buy left open under the crew screen */
       }
     } catch (e) { log('  crew part threw', String(e).slice(0, 200)); } }
 
@@ -201,6 +202,33 @@ const HAS = (p) => PART.split(',').indexOf(p) >= 0;
         for (const f of page.frames()) await f.evaluate(() => { try { if (window.BohemiaRoadEvents) BohemiaRoadEvents.close(); } catch (e) {} }).catch(() => null); await wait(1500);
       }
     } catch (e) { log('  road part threw', String(e).slice(0, 200)); } }
+
+    /* (541(a)(b)) THE ROAD MAN: a man who joins on the road (ev_the_volunteer, '+1 MAN' pressed by a finger), then the crew screen
+       opened twice: his stars, his name both times, his level-up roll against his stars (SEEDED: one level on him) */
+    if (HAS('roadman')) { try {
+      if (await inTown()) { await step('LEAVE the first town', await leaveBtn(), async () => !(await inTown()), 20000); await wait(4000); }
+      for (const id of (process.env.EYES_MANEV || 'ev_the_volunteer,ev_the_kid_comes_back').split(',')) {
+        await C().evaluate((id) => { try { return BohemiaRoadEvents.fire(id); } catch (e) { return 'THREW ' + e; } }, id).catch(() => null); await wait(2500);
+        const card = await rcRead(); const RF = await rcFrame(); const b = RF && await where(RF, '#roadcard button', '\\+1 MAN');
+        note.roadman = note.roadman || []; note.roadman.push({ id, card: card && card.text.slice(0, 300), plus: b && b.t });
+        if (b) { await step('the road: ' + id + ', +1 MAN pressed', b, null, 0); await wait(2000); break; }
+        for (const f of page.frames()) await f.evaluate(() => { try { if (window.BohemiaRoadEvents) BohemiaRoadEvents.close(); } catch (e) {} }).catch(() => null); await wait(1000);
+      }
+      for (const f of page.frames()) await f.evaluate(() => { try { if (window.BohemiaRoadEvents) BohemiaRoadEvents.close(); } catch (e) {} }).catch(() => null); await wait(1500);
+      for (let o = 0; o < 2; o++) {
+        const crewApp = await where(page.mainFrame(), '#bohphone .app[data-app=crew]');
+        await step('the crew door (open ' + (o + 1) + ')', crewApp, async () => !!k.roster(), 20000);
+        const rf = await until(async () => { const f = k.roster(); return f && await f.evaluate(() => !!window.BohemiaRosterScreen && BohemiaRosterScreen.state.ready).catch(() => false) ? f : null; }, 30000);
+        if (!rf) break; await wait(1500);
+        const men = await rf.evaluate((o) => { const S = BohemiaRosterScreen.state; const L = S.crew.map(m => ({ name: m.name, stars: m.stars || null, level: m.level }));
+          let lv = null; if (o === 1) { const m = S.crew[S.crew.length - 1]; try { BohemiaRoster.levelUp(m, Math.random); lv = { name: m.name, stars: m.stars, gains: (m.rolls || []).slice(-1)[0] }; BohemiaRosterScreen.choose(S.crew.length - 1); } catch (e) { lv = 'THREW ' + e; } }
+          return { men: L, lv }; }, o).catch(e => 'THREW ' + e);
+        await wait(1500);
+        const st = await step('the crew screen (open ' + (o + 1) + '): the road man', null, null, 0, async () => men);
+        note.roadman.push({ open: o + 1, men, shot: st.pic }); saveNote(); log('  ROAD MAN open', o + 1, JSON.stringify(men).slice(0, 600));
+        const done = (await findText('button,div', '^DONE$')) || await where(rf, '#done'); await step('the crew screen: DONE', done, null, 0); await wait(2000);
+      }
+    } catch (e) { log('  roadman part threw', String(e).slice(0, 200)); } }
 
     /* (537) the pop-up quest, SEEDED through the road's quest door */
     if (HAS('quest')) { try {
@@ -334,6 +362,37 @@ const HAS = (p) => PART.split(',').indexOf(p) >= 0;
       }
       saveNote();
     } catch (e) { log('  towns part threw', String(e).slice(0, 200)); } }
+
+    /* (539(f), 552, 553, 554) THE DOORS: each fired through the map's own code (the kit's FIRE_DOOR, EYES_DOORS), the meet card read
+       (its why line, its words, who it says), ENGAGE, the bell read (who stands on the board, the why line said there), AUTO to the end */
+    if (HAS('doors')) { try {
+      if (await inTown()) { await step('LEAVE the first town', await leaveBtn(), async () => !(await inTown()), 20000); await wait(4000); }
+      note.doors = [];
+      for (const dd of (process.env.EYES_DOORS || 'band:crew,band:patrol,band:caravan,card:toll_crew,card:scavenger_shakedown,hunt:bounty_squad').split(',')) {
+        const [how, what] = dd.split(':');
+        const fired = await C().evaluate(K.FIRE_DOOR, [how, what]).catch(e => 'THREW ' + e);
+        const meet = await until(async () => C().evaluate(() => { const m = document.getElementById('meetcard'); if (!m) return null; const r = m.getBoundingClientRect(); return r.width > 4 && r.height > 4 ? m.innerText.replace(/\s+/g, ' ').slice(0, 700) : null; }).catch(() => null), 15000);
+        const op = await C().evaluate(() => { try { const L = window.BohemiaFightOpener && BohemiaFightOpener.last; return L ? JSON.parse(JSON.stringify({ line: L.line, speaker: L.speaker && (L.speaker.name || L.speaker), them: L.them && (L.them.length || L.them), who: L.who || null })) : null; } catch (e) { return 'THREW ' + e; } }).catch(() => null);
+        const rc = await rcRead();
+        const st = await step('the door ' + dd + ': the card', null, null, 0, async () => ({ fired, meet, op, road: rc }));
+        const D = { door: dd, fired, meet, opener: op, road: rc && rc.text, shot: st.pic }; note.doors.push(D); saveNote();
+        log('  DOOR', dd, '| fired', JSON.stringify(fired).slice(0, 120), '| card', JSON.stringify(meet || (rc && rc.text)).slice(0, 300));
+        if (rc && !meet) { const RF = await rcFrame(); const fb2 = RF && await where(RF, '#roadcard button', 'FIGHT|PUSH|STAND|DRAW|ENGAGE'); if (fb2) { await tap(fb2); await wait(2500); } }
+        const eng = await findText('button', '^ENGAGE'); if (eng) { await tap(eng); await wait(3000); }
+        const ff = await until(async () => { const f = await k.fightNow(); return f && await f.evaluate(() => typeof FIGHT !== 'undefined' && !!FIGHT.S && FIGHT.S.units.length > 0).catch(() => false) ? f : null; }, 40000);
+        if (!ff) { D.board = 'NO FIGHT'; saveNote(); for (const f of page.frames()) await f.evaluate(() => { try { if (window.BohemiaRoadEvents) BohemiaRoadEvents.close(); } catch (e) {} try { if (window.MEET_DONE && window.MEET && MEET.up) MEET_DONE(false); } catch (e) {} }).catch(() => null); await wait(2000); continue; }
+        await wait(2500);
+        D.board = await ff.evaluate(() => { const th = FIGHT.S.units.filter(u => u.side === 'them'); return { them: th.map(u => u.kind), beasts: th.filter(u => u.beast).length, people: th.filter(u => !u.beast).length, why: (window.UI && UI.whySaid) ? JSON.parse(JSON.stringify(UI.whySaid)) : null }; }).catch(e => 'THREW ' + e);
+        log('  BOARD', dd, JSON.stringify(D.board).slice(0, 400)); saveNote();
+        const go = (await where(page.mainFrame(), '#bohphone button, #bohphone .act', '^FIGHT$')) || await findText('button,div', '^FIGHT$'); if (go) { await tap(go); await wait(2500); }
+        const st2 = await step('the door ' + dd + ': the bell', null, null, 0, async () => D.board); D.bellShot = st2.pic;
+        const au = await where(page.mainFrame(), '[aria-label=auto]'); if (au) await tap(au);
+        const over = await until(async () => ff.evaluate(() => FIGHT.S.over ? (FIGHT.S.result || 'over') : null).catch(() => null), 240000); D.over = over;
+        D.whyAfter = await ff.evaluate(() => (window.UI && UI.whySaid) ? JSON.parse(JSON.stringify(UI.whySaid)) : null).catch(() => null);
+        await wait(2500); for (let i = 0; i < 4; i++) { const lv = await findText('button,div,.act', '^(LEAVE|DONE|CONTINUE|TAKE IT ALL|BACK TO THE MAP)$'); if (!lv) break; await tap(lv); await wait(2500); }
+        saveNote();
+      }
+    } catch (e) { log('  doors part threw', String(e).slice(0, 200)); } }
 
     /* (529(d), 554, 540) a job's fight */
     if (HAS('fight')) { try {

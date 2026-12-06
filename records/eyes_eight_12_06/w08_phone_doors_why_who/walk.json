@@ -1,0 +1,579 @@
+{
+ "page": "slices/BOHEMIA_DEMO.html",
+ "side": false,
+ "laptop": false,
+ "stripped": false,
+ "cpu": 4,
+ "world": "K7QM9X",
+ "steps": [
+  {
+   "name": "LEAVE the first town",
+   "answered": true,
+   "secs": 3.1,
+   "frames": {
+    "fps": 24.3,
+    "worst": 450,
+    "over50": 8,
+    "longest": [
+     424,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "mem": {
+    "cv": 87,
+    "im": 9,
+    "bm": 34,
+    "all": 130,
+    "heap": 119,
+    "imOnce": 1,
+    "imEls": 39,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_crew.png",
+      "n": 4,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_relations.png",
+      "n": 2,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "♡BROKEN WINDOW ANTHEM",
+    "@nightshiftDay one for the N",
+    "PLAY2x",
+    "HEAL",
+    "CREW",
+    "RELATIONS",
+    "SETTINGS"
+   ],
+   "pic": "03_LEAVE_the_first_town.png"
+  },
+  {
+   "name": "the door band:crew: the card",
+   "answered": true,
+   "secs": 3.3,
+   "frames": {
+    "fps": 31.6,
+    "worst": 67,
+    "over50": 2,
+    "longest": [
+     0,
+     ""
+    ]
+   },
+   "mem": {
+    "cv": 169,
+    "im": 11,
+    "bm": 133,
+    "all": 313,
+    "heap": 132,
+    "imOnce": 1,
+    "imEls": 41,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_crew.png",
+      "n": 4,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_relations.png",
+      "n": 2,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "FIGHT",
+    "1x",
+    "RELOAD",
+    "STRIKE",
+    "CREW",
+    "SETTINGS"
+   ],
+   "pic": "04_the_door_band_crew_the_card.png",
+   "more": {
+    "fired": {
+     "party": "Caravans:crew:82,58",
+     "faction": "Caravans",
+     "sized": 3
+    },
+    "meet": null,
+    "op": null,
+    "road": null
+   }
+  },
+  {
+   "name": "the door band:crew: the bell",
+   "answered": true,
+   "secs": 3.4,
+   "frames": {
+    "fps": 33.1,
+    "worst": 67,
+    "over50": 1,
+    "longest": [
+     0,
+     ""
+    ]
+   },
+   "mem": {
+    "cv": 174,
+    "im": 11,
+    "bm": 134,
+    "all": 319,
+    "heap": 141,
+    "imOnce": 1,
+    "imEls": 41,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_crew.png",
+      "n": 4,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_relations.png",
+      "n": 2,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "END TURN",
+    "1x",
+    "RELOAD",
+    "STRIKE",
+    "CREW",
+    "SETTINGS"
+   ],
+   "pic": "05_the_door_band_crew_the_bell.png",
+   "more": {
+    "them": [
+     "brigand_thug",
+     "brigand_thug",
+     "brigand_thug"
+    ],
+    "beasts": 0,
+    "people": 3,
+    "why": null
+   }
+  },
+  {
+   "name": "the door band:patrol: the card",
+   "answered": true,
+   "secs": 5.2,
+   "frames": {
+    "fps": 21.5,
+    "worst": 317,
+    "over50": 3,
+    "longest": [
+     328,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "mem": {
+    "cv": 95,
+    "im": 12,
+    "bm": 39,
+    "all": 146,
+    "heap": 150,
+    "imOnce": 1,
+    "imEls": 41,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_crew.png",
+      "n": 4,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_relations.png",
+      "n": 2,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "♡BROKEN WINDOW ANTHEM",
+    "@nightshiftDay one for the N",
+    "PLAY2x",
+    "HEAL",
+    "CREW",
+    "RELATIONS",
+    "SETTINGS",
+    "Just passing.",
+    "Any work?TO ANARCHISTS",
+    "Attack them.A FIGHT · THEY H"
+   ],
+   "pic": "06_the_door_band_patrol_the_card.png",
+   "more": {
+    "fired": {
+     "party": "Anarchists:patrol:46,12",
+     "faction": "Anarchists",
+     "sized": 3
+    },
+    "meet": null,
+    "op": null,
+    "road": {
+     "text": "YOU ARE NEUTRAL WITH Anarchists ANARCHISTS PATROL walking the edge of Anarchists ground Anarchists patrol. Where you headed, and who are you working for? Keep your guns down on our road. Just passing. Any work? TO ANARCHISTS Attack them. A FIGHT · THEY HEAR",
+     "buttons": [
+      "Just passing.",
+      "Any work? TO ANARCHISTS",
+      "Attack them. A FIGHT · THEY HEAR"
+     ]
+    }
+   }
+  },
+  {
+   "name": "the door band:caravan: the card",
+   "answered": true,
+   "secs": 2.9,
+   "frames": {
+    "fps": 54.2,
+    "worst": 67,
+    "over50": 1,
+    "longest": [
+     0,
+     ""
+    ]
+   },
+   "mem": {
+    "cv": 152,
+    "im": 12,
+    "bm": 123,
+    "all": 287,
+    "heap": 124,
+    "imOnce": 1,
+    "imEls": 41,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_crew.png",
+      "n": 4,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_relations.png",
+      "n": 2,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "FIGHT",
+    "1x",
+    "RELOAD",
+    "STRIKE",
+    "CREW",
+    "SETTINGS"
+   ],
+   "pic": "07_the_door_band_caravan_the_card.png",
+   "more": {
+    "fired": {
+     "party": "Anarchists:caravan:58,17",
+     "faction": "Anarchists",
+     "sized": 2
+    },
+    "meet": null,
+    "op": null,
+    "road": null
+   }
+  },
+  {
+   "name": "the door band:caravan: the bell",
+   "answered": true,
+   "secs": 3.7,
+   "frames": {
+    "fps": 45.5,
+    "worst": 50,
+    "over50": 0,
+    "longest": [
+     0,
+     ""
+    ]
+   },
+   "mem": {
+    "cv": 163,
+    "im": 12,
+    "bm": 123,
+    "all": 298,
+    "heap": 146,
+    "imOnce": 1,
+    "imEls": 41,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_crew.png",
+      "n": 4,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_relations.png",
+      "n": 2,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "END TURN",
+    "1x",
+    "RELOAD",
+    "STRIKE",
+    "CREW",
+    "SETTINGS"
+   ],
+   "pic": "08_the_door_band_caravan_the_bell.png",
+   "more": {
+    "them": [
+     "brigand_thug",
+     "brigand_thug"
+    ],
+    "beasts": 0,
+    "people": 2,
+    "why": null
+   }
+  },
+  {
+   "name": "the door card:toll_crew: the card",
+   "answered": true,
+   "secs": 2.3,
+   "frames": {
+    "fps": 11,
+    "worst": 750,
+    "over50": 2,
+    "longest": [
+     760,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "mem": {
+    "cv": 100,
+    "im": 12,
+    "bm": 37,
+    "all": 149,
+    "heap": 149,
+    "imOnce": 1,
+    "imEls": 41,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_crew.png",
+      "n": 4,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_relations.png",
+      "n": 2,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "♡BROKEN WINDOW ANTHEM",
+    "@thecrew+10 FOLLOWERS. 3 of ",
+    "PLAY2x",
+    "HEAL",
+    "CREW",
+    "RELATIONS",
+    "SETTINGS"
+   ],
+   "pic": "09_the_door_card_toll_crew_the_card.png",
+   "more": {
+    "fired": {
+     "card": "toll_crew"
+    },
+    "meet": null,
+    "op": null,
+    "road": null
+   }
+  },
+  {
+   "name": "the door card:scavenger_shakedown: the card",
+   "answered": true,
+   "secs": 3.3,
+   "frames": {
+    "fps": 58.1,
+    "worst": 33,
+    "over50": 0,
+    "longest": [
+     50,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "mem": {
+    "cv": 98,
+    "im": 12,
+    "bm": 37,
+    "all": 147,
+    "heap": 127,
+    "imOnce": 1,
+    "imEls": 41,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_crew.png",
+      "n": 4,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_relations.png",
+      "n": 2,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "♡BROKEN WINDOW ANTHEM",
+    "@bud_searchlightmy kid watch",
+    "PLAY2x",
+    "HEAL",
+    "CREW",
+    "RELATIONS",
+    "SETTINGS"
+   ],
+   "pic": "10_the_door_card_scavenger_shakedown_the_card.png",
+   "more": {
+    "fired": {
+     "card": "scavenger_shakedown"
+    },
+    "meet": null,
+    "op": null,
+    "road": null
+   }
+  },
+  {
+   "name": "the door hunt:bounty_squad: the card",
+   "answered": true,
+   "secs": 2.5,
+   "frames": {
+    "fps": 58.1,
+    "worst": 33,
+    "over50": 0,
+    "longest": [
+     0,
+     ""
+    ]
+   },
+   "mem": {
+    "cv": 98,
+    "im": 12,
+    "bm": 39,
+    "all": 149,
+    "heap": 131,
+    "imOnce": 1,
+    "imEls": 41,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_crew.png",
+      "n": 4,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_relations.png",
+      "n": 2,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "♡BROKEN WINDOW ANTHEM",
+    "@bud_searchlightmy kid watch",
+    "PLAY2x",
+    "HEAL",
+    "CREW",
+    "RELATIONS",
+    "SETTINGS"
+   ],
+   "pic": "11_the_door_hunt_bounty_squad_the_card.png",
+   "more": {
+    "fired": {
+     "hunter": "hunt:1",
+     "sized": 3
+    },
+    "meet": null,
+    "op": null,
+    "road": null
+   }
+  }
+ ],
+ "errs": [],
+ "trouble": [],
+ "acts": []
+}

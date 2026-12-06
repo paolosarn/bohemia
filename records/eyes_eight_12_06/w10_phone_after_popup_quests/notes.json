@@ -1,0 +1,80 @@
+{
+ "part": "quest,road",
+ "laptop": false,
+ "door": {
+  "title": 14.113,
+  "front": 25.202,
+  "firstTown": 48.562
+ },
+ "start": {
+  "town": "Anarchists",
+  "renown": {
+   "bar": 0,
+   "score": null,
+   "last": null
+  },
+  "crew": 0,
+  "mix": {
+   "place": "Anarchists",
+   "boxes": [
+    "stall",
+    "hall",
+    "board",
+    "bar",
+    "smith",
+    "lot",
+    "build",
+    "dogs"
+   ],
+   "boarded": [
+    "armourer",
+    "barber",
+    "clinic"
+   ]
+  }
+ },
+ "road": [
+  {
+   "id": "ev_the_sick_man",
+   "fired": true,
+   "card": {
+    "text": "ON THE ROAD A MAN ON A MATTRESS under an overpass Fever three days. My wife went for the clinic, she don't come back. If you got water, a little. If you don't, then just tell her I waited. Leave him a night of food and water. -1 FOOD Carry him to the nearest town. 50 MIN · +4 FOLLOWERS · ANARCHISTS LIKE YOU Go on.",
+    "buttons": [
+     "Leave him a night of food and water. -1 FOOD",
+     "Carry him to the nearest town. 50 MIN · +4 FOLLOWERS · ANARCHISTS LIKE YOU",
+     "Go on."
+    ]
+   },
+   "pressed": "Carry him to the nearest town. 50 MIN · +4 FOLLOWERS · ANARCHISTS LIKE YOU",
+   "after": null,
+   "renownBefore": {
+    "bar": 0,
+    "score": null,
+    "last": null
+   },
+   "renownAfter": {
+    "bar": 4,
+    "score": 4,
+    "last": [
+     {
+      "n": 4,
+      "why": "heard: civilian_contract_poor (Anarchists)",
+      "at": 1796582298891
+     }
+    ]
+   },
+   "shot": "04_a_road_event_ev_the_sick_man_SEEDED_through_the_ro.png"
+  }
+ ],
+ "roadSaid": [
+  "♡ BROKEN WINDOW ANTHEM @theroad A MAN ON A MATTRESS: You carried a stranger. People there saw you do it. (+4 FOLLOWERS · ANARCHISTS LIKE YOU, 50 MIN) 2x STOPPED"
+ ],
+ "quest": {
+  "live": {
+   "quests": "ready"
+  },
+  "fired": false,
+  "card": null,
+  "shot": "06_the_road_s_quest_door_THE_LAST_GOOD_DOCTOR_SEEDED_.png"
+ }
+}

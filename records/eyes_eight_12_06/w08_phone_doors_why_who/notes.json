@@ -1,0 +1,134 @@
+{
+ "part": "doors",
+ "laptop": false,
+ "door": {
+  "title": 3.562,
+  "front": 23.597,
+  "firstTown": 46.031
+ },
+ "start": {
+  "town": "Anarchists",
+  "renown": {
+   "bar": 0,
+   "score": null,
+   "last": null
+  },
+  "crew": 0,
+  "mix": {
+   "place": "Anarchists",
+   "boxes": [
+    "stall",
+    "hall",
+    "board",
+    "bar",
+    "smith",
+    "lot",
+    "build",
+    "dogs"
+   ],
+   "boarded": [
+    "armourer",
+    "barber",
+    "clinic"
+   ]
+  }
+ },
+ "doors": [
+  {
+   "door": "band:crew",
+   "fired": {
+    "party": "Caravans:crew:82,58",
+    "faction": "Caravans",
+    "sized": 3
+   },
+   "meet": null,
+   "opener": null,
+   "road": null,
+   "shot": "04_the_door_band_crew_the_card.png",
+   "board": {
+    "them": [
+     "brigand_thug",
+     "brigand_thug",
+     "brigand_thug"
+    ],
+    "beasts": 0,
+    "people": 3,
+    "why": null
+   },
+   "bellShot": "05_the_door_band_crew_the_bell.png",
+   "over": "won",
+   "whyAfter": null
+  },
+  {
+   "door": "band:patrol",
+   "fired": {
+    "party": "Anarchists:patrol:46,12",
+    "faction": "Anarchists",
+    "sized": 3
+   },
+   "meet": null,
+   "opener": null,
+   "road": "YOU ARE NEUTRAL WITH Anarchists ANARCHISTS PATROL walking the edge of Anarchists ground Anarchists patrol. Where you headed, and who are you working for? Keep your guns down on our road. Just passing. Any work? TO ANARCHISTS Attack them. A FIGHT · THEY HEAR",
+   "shot": "06_the_door_band_patrol_the_card.png",
+   "board": "NO FIGHT"
+  },
+  {
+   "door": "band:caravan",
+   "fired": {
+    "party": "Anarchists:caravan:58,17",
+    "faction": "Anarchists",
+    "sized": 2
+   },
+   "meet": null,
+   "opener": null,
+   "road": null,
+   "shot": "07_the_door_band_caravan_the_card.png",
+   "board": {
+    "them": [
+     "brigand_thug",
+     "brigand_thug"
+    ],
+    "beasts": 0,
+    "people": 2,
+    "why": null
+   },
+   "bellShot": "08_the_door_band_caravan_the_bell.png",
+   "over": "won",
+   "whyAfter": null
+  },
+  {
+   "door": "card:toll_crew",
+   "fired": {
+    "card": "toll_crew"
+   },
+   "meet": null,
+   "opener": null,
+   "road": null,
+   "shot": "09_the_door_card_toll_crew_the_card.png",
+   "board": "NO FIGHT"
+  },
+  {
+   "door": "card:scavenger_shakedown",
+   "fired": {
+    "card": "scavenger_shakedown"
+   },
+   "meet": null,
+   "opener": null,
+   "road": null,
+   "shot": "10_the_door_card_scavenger_shakedown_the_card.png",
+   "board": "NO FIGHT"
+  },
+  {
+   "door": "hunt:bounty_squad",
+   "fired": {
+    "hunter": "hunt:1",
+    "sized": 3
+   },
+   "meet": null,
+   "opener": null,
+   "road": null,
+   "shot": "11_the_door_hunt_bounty_squad_the_card.png",
+   "board": "NO FIGHT"
+  }
+ ]
+}
