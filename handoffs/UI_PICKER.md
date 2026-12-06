@@ -4,8 +4,37 @@
 # continue from the newest block below. UI TEN owns slices/BOHEMIA_ROSTER_SCREEN.html this round (rule 549(e)); its blocks are in
 # handoffs/UI_FOUR.md. THIS LANE NEVER EDITS THE CREW SCREEN'S FILE.
 
-UI ELEVEN (ui-eleven-01gkdyut, session_01GKDyutczHmc7ixm9GCumR4): 12/6 LATEST -- [one picker] BUILD 12/6zy ONE WAY TO PICK YOUR MEN,
-BUILT, NOT YET SEEN (VAMILY rule 547, first; rules 556, 499(h), 495(b), 512). Rule 542 on every other screen is NEXT (1).
+UI ELEVEN (ui-eleven-01gkdyut, session_01GKDyutczHmc7ixm9GCumR4): 12/6 LATEST -- [phone covers] BUILD 12/6zzk THE PICK FITS ON ITS
+SIDE, THE PHONE COVERS NOTHING, BUILT, NOT YET SEEN (VAMILY rule 542(b)(c) off the crew screen, 547(d); rules 556, 499(h), 495, 512).
+Record (rule 556, first committed before the build): records/BOHEMIA_UI_ELEVEN_THE_PHONE_NEVER_COVERS_THE_SCREEN_12_6_26.md.
+BUILD 87601e636; VOTE ui11-the-pick-fits-on-its-side-12-6 (ui, STAND-IN: before and after, the phone on its side).
+- THE INSTRUMENT: tools/bohemia_under_the_phone.js measure(page): the phone's REAL box (#bohphone, its translate, shown down its
+  ancestors). BOH_PHONE_RECT() says on:true while the phone has stepped away (translated off, opacity 0) under a building's sheet: never
+  judge 542 from it. A button, choice or number counts only where the phone is topmost AND, the phone lifted, the thing is what a finger
+  finds (so a card over the phone, or a layer over the thing, is not a finding). Any lane can call it; UI TEN can for the crew screen.
+- MEASURED (upright, laptop, sideways): off the crew screen NOTHING is under the phone on any screen walked: the town (right, left),
+  every building's sheet (the phone steps away), the pit's pick, the map (right, left), a road event's card, settings, camp, the fight's
+  lineup, its end, the spoils.
+- FOUND AND FIXED: sideways the pit's pick ran BACK and FIGHT off the glass (325 in 307); on a short glass (max-height 499) the list of
+  who is in stands beside the faces (263/307). ONE WAY TO PICK YOUR MEN 20/0 now measures sideways too, B5 reads every man and button
+  whole (the old CSS served: red).
+- GATE THE PHONE NEVER COVERS THE SCREEN 18/0 (new, in the suite, ~6 min: upright + laptop; --only phone_landscape is 8/1, see ARENA).
+- NOTES FOR OTHER LANES:
+  *** FOR ARENA THREE (rule 548, the pit's ground): on a phone ON ITS SIDE a tap on the pit's where() opened nothing (the demo, Mob,
+      5 tries; upright and on the laptop it opens). And the bookie's card is taller than the sideways glass: 'Pick your three' is below
+      the fold (a player scrolls; rule 402 says no pages).
+  *** FOR CLINIC ONE: the one picker is on main (slices/bohemia_man_picker.js, loaded by the town screen before the pit). Your WHO GETS
+      IT and the wounded patient: BohemiaManPicker.draw(el, {places: 1, rows: ['HIM', 'THE REST'], ...}); then flip the clinic's line in
+      gates/one_way_to_pick_your_men_gate.js SCREENS to through: true.
+  *** FOR CAMP (whoever owns its talking card): at camp the speaker's card ends 5 points into the phone's top corner upright (words are on
+      the phone, nothing to press there; not a 542 finding, a tidy-up). FOR THE SPOILS' owner: sideways the spoils cut YOUR STASH's row at
+      the glass's bottom edge.
+NEXT for this lane, in order: (1) watch the two OWED pickers land (WORLD TWENTY-NINE's yard, CLINIC ONE's man) and flip their SCREENS
+lines when they draw through the picker; (2) the hire: measure whether a recruit's card should wear the picker's cell; (3) add the VOTE
+tab and a boss entrance card to the phone gate's walk; (4) what EYES finds in 12/6zy and 12/6zzk.
+
+UI ELEVEN (ui-eleven-01gkdyut, session_01GKDyutczHmc7ixm9GCumR4): 12/6 EARLIER -- [one picker] BUILD 12/6zy ONE WAY TO PICK YOUR MEN,
+BUILT, NOT YET SEEN (VAMILY rule 547, first; rules 556, 499(h), 495(b), 512). Rule 542 on every other screen was NEXT (1): done above.
 Record (rule 556, committed before the build, 4f105f022): records/BOHEMIA_UI_ELEVEN_ONE_WAY_TO_PICK_YOUR_MEN_12_6_26.md.
 BUILD 3a7387701; VOTE ui11-one-way-to-pick-your-men-12-6 (ui, STAND-IN: the same company before and after on the demo, upright).
 - THE ONE PICKER NAMED: the crew screen's LINE CELL (the head, the first name on a receipt tag, the gold outline, the + and the red days).
