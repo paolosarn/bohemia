@@ -257,6 +257,7 @@ html body .lugrid.bst-col button.bst-row.on b.bst-chg{color:#1d5a12}
 #card .gslot em.d.up::before{background-image:var(--bst-arrow-up)} #card .gslot em.d.dn::before{background-image:var(--bst-arrow-dn)}
 /* ==== end __UI_THREE_STATS__ ==== */
 .who .ktally{font-size:11px;letter-spacing:.5px;color:#c4b190;margin-top:2px}
+.who .behind{font-size:11px;letter-spacing:.5px;line-height:1.2;color:#e39a6b;margin-top:2px;flex-basis:100%;white-space:normal}   /* UI TEN 12/6 (rule 562(a)): why he is behind, a warm warning ink, never gold */
 </style>
 <style id="campsees">
 /* ==== __THE_CREW_SEES_THE_CAMP__ (UI 7, rule 369(b)): the brown is gone. While the camp is under the screen (html.bm-camp-live, set
@@ -281,6 +282,7 @@ html.bm-camp-live[data-bm-roster]:not(#bm-x) body .nm{color:#f8d488!important;te
 html.bm-camp-live[data-bm-roster]:not(#bm-x) body .sub,html.bm-camp-live[data-bm-roster]:not(#bm-x) body .ktally,html.bm-camp-live[data-bm-roster]:not(#bm-x) body .trait,
 html.bm-camp-live[data-bm-roster]:not(#bm-x) body #said,html.bm-camp-live[data-bm-roster]:not(#bm-x) body #tabs .n,html.bm-camp-live[data-bm-roster]:not(#bm-x) body #bag .none,
 html.bm-camp-live[data-bm-roster]:not(#bm-x) body .perks,html.bm-camp-live[data-bm-roster]:not(#bm-x) body .levelup>b{color:#f6ecd6!important;text-shadow:0 1px 0 #000}
+html.bm-camp-live[data-bm-roster]:not(#bm-x) body .who .behind{color:#ffb48c!important;text-shadow:0 1px 0 #000,0 0 3px #000;letter-spacing:0!important;word-spacing:-1px}   /* UI TEN 12/6: why he is behind, read over the town */
 html.bm-camp-live[data-bm-roster]:not(#bm-x) body #said b{color:#fff7e6!important}
 html.bm-camp-live[data-bm-roster]:not(#bm-x) body .pain{display:none!important}   /* he says it himself, from his face on the line (talkOnLine) */
 html.bm-camp-live[data-bm-roster]:not(#bm-x) body .xpbar{height:5px!important;background:rgba(10,8,6,.5)!important;border:1px solid rgba(255,244,222,.42)!important}
@@ -1001,6 +1003,11 @@ function drawCard(){
   var a0 = C.xpFor(m.level), a1 = C.xpFor(m.level + 1), xb = document.createElement('div'); xb.className = 'xpbar'; xb.title = m.xp + ' / ' + a1 + ' XP';
   var xi = document.createElement('i'); xi.style.width = Math.max(0, Math.min(100, (m.xp - a0) / Math.max(1, a1 - a0) * 100)) + '%'; xb.appendChild(xi);
   sub.appendChild(xb); id.appendChild(sub);
+  /* UI TEN, WHY HE IS BEHIND (VAMILY rule 562(a), Paolo 12/6: 'the player that I started with is taking forever to get past level 5...
+     It's so confusing'; records/BOHEMIA_UI_TEN_WHY_HE_IS_BEHIND_ON_THE_CREW_SCREEN_12_6_26.md): the engine says why, in one plain line
+     under his bar (COMBAT THIRTEEN's BohemiaKillTally.behind, its words draft:true); nothing for a man level with the crew */
+  if(S.view === 'man' && window.BohemiaKillTally && BohemiaKillTally.behind){ var bhl = BohemiaKillTally.behind(S.crew)[m.name];   /* on STATS, where his levels are (rule 549); INVENTORY's head stays one line at his glass (measured: 729 of 664 with it) */
+    if(bhl){ var bh = document.createElement('div'); bh.className = 'behind'; bh.dataset.draft = 'true'; bh.textContent = bhl; id.appendChild(bh); } }
   /* WORDS [kills and the strongest foe] (rule 316, Paolo 11/2, Battle Brothers' sheet: battles, kills, the most powerful foe): his whole
      career on one short line under his level ('23 KILLS, BEST: THE POT'S FOREMAN'); a save from before it counts from the next fight */
   if(window.BohemiaKillTally){ var tl = document.createElement('div'); tl.className = 'ktally'; var tt0 = BohemiaKillTally.clean(m.tally);

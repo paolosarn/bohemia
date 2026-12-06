@@ -55,7 +55,7 @@ const READ = (ph) => {
   const perks = all('[data-perk], #phad .pk1, #card .perks .pk1, #card .perks .pki');
   const tree = all('#ptree .pk'), treeRows = all('#ptree .prow');
   /* what he needs: every press, every number, every choice, his name; none under the phone, none off the glass */
-  const NEED = '#card button, #card [role=button], #levelup [data-raise], #raise, .gslot, #bag .slot, [data-stat], [data-perk], #ptree .pk, .nm, #views button, #viewflip, #tabs button, .rng';
+  const NEED = '#card button, #card [role=button], #levelup [data-raise], #raise, .gslot, #bag .slot, [data-stat], [data-perk], #ptree .pk, .nm, #views button, #viewflip, #tabs button, .rng, .who .behind';
   const need = all(NEED);
   const under = ph ? need.filter(e => ov(R(e), ph)).map(e => (e.id ? '#' + e.id : e.className ? '.' + String(e.className).split(' ')[0] : e.tagName) + ':' + (e.textContent || '').trim().slice(0, 18)) : [];
   const off = need.filter(e => { const r = R(e); return r[0] < -1 || r[1] < -1 || r[2] > W + 1 || r[3] > H + 1; }).map(e => (e.id || e.className || e.tagName) + ':' + (e.textContent || '').trim().slice(0, 14));
@@ -252,6 +252,32 @@ async function walkSaved(ls, o, errsAll) {
       if (o.plant) { await rf.evaluate(() => { const S = BohemiaRosterScreen.state; if (S.view === 'man' || S.view === 'level') { const b = [...document.querySelectorAll('[data-view]')].find(x => x.dataset.view !== S.view); if (b) b.click(); } }); await k.wait(1200);
         out = await rf.evaluate(READ, await phoneIn(k, rf)); }
       else { const r = await door(k, rf, tag, 'CREW', null); starsCheck(tag + ' CREW:', r.man); await done(k);
+        if (o.vp) {   /* T8 WHY HE IS BEHIND (rule 562(a), UI TEN 12/6, records/BOHEMIA_UI_TEN_WHY_HE_IS_BEHIND_ON_THE_CREW_SCREEN_12_6_26.md):
+                         the first man two or more levels under the rest with few kills: on STATS his head says the engine's own line under
+                         his bar, whole, on the glass, not under the phone; INVENTORY's head stays one line (with it there the stash ran 729
+                         of 664 at his glass, measured); a man level with the crew says none */
+          const rb = await openCrew(k);
+          if (ok(tag + ' T8: the crew screen opens again', !!rb)) {
+            const seed = await rb.evaluate(() => { const S = BohemiaRosterScreen.state; if (S.crew.length < 2) return null;
+              S.crew.forEach((m, i) => { m.tally = { kills: i === 0 ? 3 : 19, fights: 12 }; m.level = i === 0 ? 2 : 5; });
+              const w = BohemiaKillTally.behind(S.crew); BohemiaRosterScreen.choose(0); return { want: w[S.crew[0].name] || null, other: S.crew[1].name, otherWant: w[S.crew[1].name] || null }; });
+            await k.wait(1200);
+            const look = async () => { const ph = await phoneIn(k, rb); return rb.evaluate((ph) => { const e = document.querySelector('#card .who .behind'); if (!e) return { t: null, view: BohemiaRosterScreen.state.view };
+              const r = e.getBoundingClientRect(), b = [r.left, r.top, r.right, r.bottom], ov = ph && b[0] < ph[2] && b[2] > ph[0] && b[1] < ph[3] && b[3] > ph[1];
+              return { t: e.textContent.trim(), view: BohemiaRosterScreen.state.view, under: !!ov, off: b[0] < -1 || b[2] > innerWidth + 1 || b[1] < -1 || b[3] > innerHeight + 1, whole: e.scrollWidth <= e.clientWidth + 1, h: Math.round(r.height), fs: parseFloat(getComputedStyle(e).fontSize) }; }, ph); };
+            const fit = async () => { const r = await rb.evaluate(READ, await phoneIn(k, rb)); return { under: r.under, off: r.off, sh: r.sh, vh: r.vh, view: r.view }; };
+            if (await rb.evaluate(() => BohemiaRosterScreen.state.view) !== 'man') { await flip(k, rb); await k.wait(900); }
+            const a1 = await look(), f1 = await fit(); await k.page.screenshot({ path: path.join(TMP, '20_BEHIND_' + a1.view + '.png') }).catch(() => {});
+            await flip(k, rb); await k.wait(900); const a2 = await look(), f2 = await fit(); await k.page.screenshot({ path: path.join(TMP, '21_BEHIND_' + a2.view + '.png') }).catch(() => {});
+            ok(tag + ' T8 with his line drawn, both screens still fit: nothing he needs under the phone or off the glass, the page no taller than the glass',
+              !f1.under.length && !f2.under.length && !f1.off.length && !f2.off.length && f1.sh <= f1.vh + 1 && f2.sh <= f2.vh + 1, JSON.stringify([f1, f2]));
+            await rb.evaluate(() => BohemiaRosterScreen.choose(1)); await k.wait(900); const a3 = await rb.evaluate(() => !!document.querySelector('#card .who .behind'));
+            ok(tag + ' T8 WHY HE IS BEHIND: on STATS (where his levels are) his line under his bar is the engine\'s own, whole, on the glass, not under the phone; INVENTORY keeps its head one line; a man level with the crew carries none',
+              !!seed && !!seed.want && a1.view === 'man' && a1.t === seed.want && a2.view === 'bag' && a2.t === null && !a1.under && !a1.off && a1.whole && a1.fs >= 11 && !seed.otherWant && !a3,
+              JSON.stringify({ want: seed && seed.want, a1, a2, other: seed && seed.other, otherLine: a3 }));
+            const pl = await rb.evaluate(() => { const B = BohemiaKillTally, keep = B.behind; B.behind = () => ({}); BohemiaRosterScreen.choose(0); const t = !!document.querySelector('#card .who .behind'); B.behind = keep; BohemiaRosterScreen.choose(0); return t; });
+            ok(tag + ' T8 PLANTED (the engine answers nothing): no line is drawn, so T8 would go red', pl === false);
+            await done(k); } }
         if (o.laptop) {   /* KEY: the C key opens the man, the I key the inventory (the map's keys) */
           for (const [key, want] of [['c', 'man'], ['i', 'bag']]) {
             await k.page.keyboard.press(key); const rk = await rosterReady(k, 15000);

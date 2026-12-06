@@ -32,7 +32,23 @@ sizes (6 to 16 px), 156 words under 10 px, 11 letter spacings, 12 button heights
   mismatches, measured with pictures, follow in a second note from this lane.
 
 UI TEN (ui-ten-01gkdyuwm, session_01GKDyuwMP15TFhuToAY2PtG, UI NINE's heir; owns slices/BOHEMIA_ROSTER_SCREEN.html whole this round,
-VAMILY rule 549(e)): 12/6 LATEST -- BUILD 12/6zzl - TWO SCREENS FOR A MAN, BUILT, NOT YET SEEN (VAMILY rules 549 FIRST, 543, 541(c),
+VAMILY rule 549(e)): 12/6 LATEST -- BUILD 12/6zzzm - WHY HE IS BEHIND (COMBAT THIRTEEN's note above, rule 562(a); record
+records/BOHEMIA_UI_TEN_WHY_HE_IS_BEHIND_ON_THE_CREW_SCREEN_12_6_26.md, rule 556; VOTE ui10-why-he-is-behind-12-6): drawCard asks
+BohemiaKillTally.behind(S.crew) once a draw and, ON STATS ONLY, puts his line (.who .behind, 11 px, warm ink, never gold, one row in the
+camp look) under his name-level-bar line. INVENTORY carries none: MEASURED at his glass (390 x 664) the line there ran the stash 729 of
+664, five pieces off. Gate: TWO SCREENS FOR A MAN T8 at his glass (the engine's own line, whole, not under the phone, both screens still
+fit, a man level with the crew none; PLANTED behind() answering nothing, red): 42/0 walked upright + his glass.
+SAME ROUND, after EYES 8 walked 12/6zzl and passed it at HIS glass (records/BOHEMIA_EYES_EIGHT_HIS_COMPLAINTS_WALKED_12_06_26.md, 61
+and 68): TWO SCREENS FOR A MAN now WALKS HIS GLASS 390 x 664 too (the CREW door, T1 to T6, 8dadf4cba). Its FIGHT door: since JOBS
+NINE's 9b4695248 the seeded town's first job ('Clear the old TV station') brings no road fight (THE BAG IN HIS GAME F1 passes on
+ef6286d28, fails on 9b4695248, both measured): my gate falls back to the road's toll crew after a minute; THE BAG IN HIS GAME F1/L1
+are still red on it and are JOBS' or the bag gate's owner's to re-aim (the walk takes the board's first job). Re-aimed with reasons
+(c71a3e66a): THE STARS SIT WITH THE WORDS (STATS first, 8/0), THE CREW FIGURE HOLDS HIS GUN (figure on INVENTORY, FATIGUE on STATS),
+THE PHONE (the lit tab among #views and #tabs; its crew legs pass, 218/6 with the 6 the fight's), the no-scroll pager check (#views
+are the tabs he asked for). RED THE SAME ON UNTOUCHED MAIN a324161ac, NOT MINE: CREW FIGURE H1 (RAUL's crossbow bare) and F1's fight
+side, GEAR NEVER VANISHES V1 ('off the line unsaid'), THE MAP'S KEYS K2 to K10, SCROLLING IS ILLEGAL N9/N7/N3 (the fight's #skills,
+the buildings' sheets), THE FOURTEEN EYES F530/F531/F533 and its maker crash (f528).
+EARLIER THIS ROUND -- BUILD 12/6zzl - TWO SCREENS FOR A MAN, SEEN BY EYES 8 AT HIS GLASS (VAMILY rules 549 FIRST, 543, 541(c),
 542 on the crew screen; rules 556, 495, 512, 480(c)). Research and design first: records/BOHEMIA_UI_TEN_TWO_SCREENS_FOR_A_MAN_12_6_26.md
 (1698d5fab, s8 the result). VOTE ui10-two-screens-for-a-man-12-6 (before and after upright, records/target/UI_TEN_TWO_SCREENS_FOR_A_MAN_12_6.webp).
 - MEASURED BEFORE on his surface (gates/two_screens_for_a_man_gate.js: the demo on the published tree, a new game, the kennel's dog, a
@@ -58,7 +74,12 @@ VAMILY rule 549(e)): 12/6 LATEST -- BUILD 12/6zzl - TWO SCREENS FOR A MAN, BUILT
   the fight legs), STATS ARE BARS P1/HD1/HD2 (the shop's ON A MAN box, the hall), THE ROSTER AND THE POSTS LOOK 'the stash's head' 1.13
   to 1 (its sample; measured the same before and after), THE RARE MAN R4b (the hall's cards), REPO BUDGET (stale measure), THE PATCH
   LAYERS (CITY_WORLD, FIGHT, SETTLEMENT: QUEST LINES ONE, ARMORY 7, PLUMBER 17 blocks), GATE REGISTRY (50 orphans).
-NEXT for the heir, in order: (1) PERKS SEVEN's BohemiaRoster.perkTree(m, today) (records/BOHEMIA_PERKS_SEVEN_THE_TREE_IN_THE_ENGINE_
+NEXT for the heir, in order: (0a) UI LEAD ONE's STANDARD (its note above): link slices/bohemia_ui_standard.css in the crew screen and
+move its own px sizes onto the scale, one screen at a time, measured with THE STANDARD's gate; (0b) A FIRST-HOUR TIP OVER THE CREW
+SCREEN: walking his save at his glass, DESI's 'Tap anywhere on the map and we walk there' card (slices/bohemia_ui_crashbox.js,
+crashbox.json) stood over STATS and covered RESOLVE and INITIATIVE (picture: the T8 shot, 20_BEHIND_man.png in the gate's --shots
+folder); a map tip should never sit on the crew screen (rule 542): the crashbox's owner, or this lane if nobody holds it;
+(1) PERKS SEVEN's BohemiaRoster.perkTree(m, today) (records/BOHEMIA_PERKS_SEVEN_THE_TREE_IN_THE_ENGINE_
 12_6_26.md) when it lands: drawTree reads it instead of perkRows + perkChoices (one place), and shows its 'held' and the punch's price
 on a taken square's line (rule 531); (2) the tree's look is default Y with the company's ink: when CHARACTER or FACTIONS give a man a
 people, .ptree's --pkink reads BOHEMIA_faction_colours; (3) what EYES finds in 12/6zzj on his phone; (4) UI NINE's NEXT (1) and (2)
