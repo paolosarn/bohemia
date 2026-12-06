@@ -1001,3 +1001,4 @@ Status: SHIPPED (on main and live), RUNNING (a lane is on it now), QUEUED (on a 
 | 972 | 'my guy with the claymore... doesn't even in auto combat try to line himself up to hit more than one person at the same time... it should always try to line up 2 people lined up or 3 people surrounding him' | 551 | COMBAT | QUEUED for COMBAT THIRTEEN |
 | 973 | 'They sent grown men after kids, but we have more rocks. What does that mean?' (a fight's opening why line) | 539(f) | WORDS | SENT 12/6 |
 | 974 | 'All the broken English in this game needs to be fixed, bro. All of it.' | 552 | WORDS | SENT 12/6 |
+| 975 | 'sometimes he might have to go get a free swing on him, but if he has a high enough defense... and the enemy has low attack... they will risk it for that biscuit, only if there's a high or decent percentage to not get hit' | 551(g) | COMBAT | QUEUED for COMBAT THIRTEEN |
