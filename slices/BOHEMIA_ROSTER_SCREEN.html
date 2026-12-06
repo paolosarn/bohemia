@@ -143,7 +143,7 @@ button{font:inherit;color:inherit}
 .perks{margin-top:6px;font-size:10px;color:var(--dim)}
 /* the one line: what happened, or the comparison before the second tap */
 #said{grid-area:said;height:44px;overflow:hidden;font-size:10px;line-height:1.35;color:var(--dim);padding:2px 2px 0}   /* a fixed three lines: the comparison under a mouse never moves the stash out from under it */
-#said b{color:var(--ink)} #said b.up{color:var(--up)} #said b.dn{color:var(--dn)}
+#said b{color:var(--ink)} #said b.up{color:var(--up)} #said b.dn{color:var(--dn)} #said i.sgot{font-style:normal;opacity:.75}
 /* THE STASH */
 #stash{grid-area:stash}
 #tabs{display:flex;gap:3px;align-items:center}
@@ -336,7 +336,7 @@ html.bm-camp-live.boh-phone-on[data-bm-roster]:not(#bm-x) body .who{justify-cont
 <script src="../engine/bohemia_camp.js"></script>
 <script src="bohemia_crew_camp.js"></script>  <!-- STAFF 3 (rule 471(b)): the CAMP row, his card, the stash one hand only; the camp's part of this screen lives in that file -->
 <script src="../engine/bohemia_wages.js"></script>  <!-- RUN TWO [money teaches]: a hired man's night is his food and his pay -->  <!-- RUN TWO [the camp and the retinue]: the stash grows with the cart -->
-<script src="../engine/bohemia_shop_wear.js"></script>  <script src="../engine/bohemia_dog_belt.js"></script>  <!-- RUN TWO __WHAT_YOU_BUY_GOES_ON_THE_MAN__ (rule 210): what the shop put on a man -->
+<script src="../engine/bohemia_shop_wear.js"></script>  <script src="../engine/bohemia_dog_belt.js"></script>  <script src="../engine/bohemia_stall_prices.js"></script>  <!-- UI NINE __THE_SELL_SAYS_WHAT_IT_MAKES__ (rule 528): the one sell arithmetic -->  <!-- RUN TWO __WHAT_YOU_BUY_GOES_ON_THE_MAN__ (rule 210): what the shop put on a man -->
 <script src="bohemia_ui_materials.js"></script>
 <script>
 (function(){
@@ -1184,11 +1184,24 @@ function tapItem(i){
 function goodMap(){ var hit = null; (function look(w, d){ if(hit || !w || d > 4) return; try{ if(w.mapSellMarks && w.BohemiaHisMap){ hit = w; return; } }catch(e){ return; }
   try{ for(var i = 0; i < w.frames.length; i++) look(w.frames[i], d + 1); }catch(e){} })(window.top, 0); return hit; }
 function goodMarks(id){ var W = goodMap(); if(!W) return null; try{ if(!id && !(W.__HIS_MAP_SELL && W.__HIS_MAP_SELL.good)) return []; return W.mapSellMarks(id || null); }catch(e){ return null; } }
+/* UI NINE 12/6 __THE_SELL_SAYS_WHAT_IT_MAKES__ (VAMILY rule 528(a)(c)): a town's price for his good read against what he paid for it,
+   red until it is a real buck (engine/bohemia_stall_prices.js sellRead, the one table's sell_green_at); the table read the first time
+   a good is tapped, then the line again */
+var SELLF = null, SELLF_ASKED = false;
+function sellOf(it, got){
+  if(SELLF && window.BohemiaStallPrices) return BohemiaStallPrices.sellRead(SELLF, it && it.paid != null ? it.paid : null, got, it && (it.base || it.price));
+  if(!SELLF_ASKED){ SELLF_ASKED = true; try{ fetch('../records/target/bb/stall_prices.json').then(function(r){ return r.json(); }).then(function(j){ SELLF = j; var c = S.cmp != null ? S.bag[S.cmp] : null; if(c && c.trade) goodLine(c); }).catch(function(){ SELLF_ASKED = false; }); }catch(e){} }
+  return null;
+}
 function goodLine(it, rank){
   var R = rank || (function(){ var W = goodMap(); try{ return W ? W.BohemiaHisMap.sellRank(it.trade) : null; }catch(e){ return null; } })();
   var nm = String(it.name || '').replace(/^(a|an) [a-z]+ of /, '').replace(/^(a|an) /, ''), known = (R || []).filter(function(o){ return !o.unknown; });
   /* three short lines: the phone stands over the right of this line's foot, so the second and third stay under 33 letters */
-  var where = known.slice(0, 2).map(function(o){ return esc(String(o.name).toUpperCase()) + ' <b class="up">+' + o.v + '</b>'; }).join(', ');
+  /* __THE_SELL_SAYS_WHAT_IT_MAKES__: each town what it makes him (red or green) and what it pays, small; the second town only while the
+     line stays under the 33 letters the phone leaves it */
+  var tok = function(o){ var r = sellOf(it, o.v); return { h: esc(String(o.name).toUpperCase()) + ' ' + (r ? '<b class="' + (r.green ? 'up' : 'dn') + '">' + r.word + '</b> <i class="sgot">' + o.v + '</i>' : '<b>' + o.v + '</b>'),
+    t: String(o.name).toUpperCase() + ' ' + (r ? r.word + ' ' : '') + o.v }; };
+  var T = known.slice(0, 2).map(tok), where = T.length ? T[0].h + (T[1] && ('BEST: ' + T[0].t + ', ' + T[1].t).length <= 33 ? ', ' + T[1].h : '') : '';
   say('<b>' + esc(nm.toUpperCase()) + '</b>' + (it.from ? ' paid ' + (it.paid != null ? it.paid + ' ' : '') + 'at ' + esc(String(it.from).toUpperCase()) : '') +
       '<br>' + (where ? 'BEST: ' + where : 'NO TOWN\'S PRICE KNOWN YET') +
       '<br>' + (S.cmp != null ? 'TAP IT AGAIN: THE MAP' : where ? 'THE MAP MARKS WHO PAYS' : 'A STALL TELLS YOU ITS PRICE'), true);   /* draft:true */

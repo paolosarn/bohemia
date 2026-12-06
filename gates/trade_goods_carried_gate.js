@@ -137,7 +137,10 @@ async function tapEl(sf, P, sel, n, mouse) {
 const LINE = (id) => '#stallgoods .tgline[data-good=' + id + ']';
 const readGood = (sf, id) => sf.evaluate((id) => {
   const r = BohemiaSettlement.trade().filter(x => x.id === id)[0] || null, ln = document.querySelector('#stallgoods .tgline[data-good=' + id + ']');
-  const box = (side) => { const b = ln && ln.querySelector('.sb[data-side=' + side + ']'); return b ? { cap: (b.querySelector('small') || {}).textContent, n: (b.querySelector('.sp') || {}).textContent, off: b.classList.contains('off'), back: b.classList.contains('back') } : null; };
+  /* RE-AIMED by UI NINE 12/6 (VAMILY rule 528(a)): a SELL box with a piece to sell shows what it makes against what he paid, big
+     (.sp.sg, data-gain), and the sale price small under it (small.sgot); got is the sale price wherever the box shows it */
+  const box = (side) => { const b = ln && ln.querySelector('.sb[data-side=' + side + ']'); if (!b) return null; const gs = b.querySelector('small.sgot'), m = String(gs ? gs.textContent : (b.querySelector('.sp') || {}).textContent || '').match(/\d+/);
+    return { cap: (b.querySelector('small') || {}).textContent, n: (b.querySelector('.sp') || {}).textContent, got: m ? +m[0] : null, gain: b.dataset.gain != null && b.dataset.gain !== '' ? +b.dataset.gain : null, red: b.classList.contains('loss'), green: b.classList.contains('gain'), off: b.classList.contains('off'), back: b.classList.contains('back') }; };
   const bag = (() => { try { return JSON.parse(localStorage.getItem('bohemia.bag.v1') || '[]'); } catch (e) { return []; } })();
   const F = window.BohemiaStallPrices, file = BohemiaSettlement.tradeFile ? BohemiaSettlement.tradeFile() : null;
   return { row: r, line: ln ? ln.textContent : null, buyBox: box('buy'), sellBox: box('sell'), bats: BohemiaSettlement.bats(), bag: bag.length, goods: bag.filter(x => x && x.trade === id).length,
@@ -174,7 +177,7 @@ async function live(prof) {
     sf = await town(d, '^Mob$'); await sf.evaluate(() => BohemiaSettlement.open({ traits: [] })); await P.waitForTimeout(500);
     await openIt(sf, P, 'stall', mouse);
     const e0 = await readGood(sf, G);
-    const showOk = !!e0.row && !e0.row.made && /NOT MADE HERE/.test(e0.line) && e0.sellBox.n === '+' + e0.eng.sell && e0.row.sell.p > paid && !e0.sellBox.off;
+    const showOk = !!e0.row && !e0.row.made && /NOT MADE HERE/.test(e0.line) && e0.sellBox.got === e0.eng.sell && e0.sellBox.gain === e0.eng.sell - paid && (e0.sellBox.red || e0.sellBox.green) && e0.row.sell.p > paid && !e0.sellBox.off;
     await tapEl(sf, P, LINE(G) + ' .sb.sell', 2, mouse);
     const e1 = await readGood(sf, G);
     const soldOk = e1.bats === e0.bats + e0.row.sell.p && e1.goods === e0.goods - 1 && e1.row.buy.back && e1.row.buy.p === e0.row.sell.p;
@@ -187,16 +190,16 @@ async function live(prof) {
     for (const k of ['arms', 'smith', 'armourer']) {
       const has = await sf.evaluate(k => !!BohemiaSettlement.where(k), k); if (!has) continue;
       await openIt(sf, P, k, mouse);
-      shopSeen = await sf.evaluate(() => { const t = [...document.querySelectorAll('#baggrid .slot')].find(x => x.__it && x.__it.trade); return t ? { k: BohemiaSettlement.state.open, n: (t.querySelector('em') || {}).textContent, pk: !!t.querySelector('img.pk[src*="market_icons/g_"]') } : { k: BohemiaSettlement.state.open, none: true }; });
+      shopSeen = await sf.evaluate(() => { const t = [...document.querySelectorAll('#baggrid .slot')].find(x => x.__it && x.__it.trade); return t ? { k: BohemiaSettlement.state.open, n: (t.querySelector('em') || {}).textContent, sells: t.dataset.sells != null ? +t.dataset.sells : null, pk: !!t.querySelector('img.pk[src*="market_icons/g_"]') } : { k: BohemiaSettlement.state.open, none: true }; });   /* UI NINE re-aim: the tile's sale price (data-sells), its words what it makes */
       break;
     }
-    if (shopSeen) ok('L6 ' + prof + ': the ' + shopSeen.k + '\'s bag shows the good on its pack tile at the stall\'s price', !shopSeen.none && shopSeen.pk && shopSeen.n === '+' + e0.row.sell.p, JSON.stringify(shopSeen));
+    if (shopSeen) ok('L6 ' + prof + ': the ' + shopSeen.k + '\'s bag shows the good on its pack tile at the stall\'s price', !shopSeen.none && shopSeen.pk && shopSeen.sells === e0.row.sell.p, JSON.stringify(shopSeen));
     else console.log('  --   L6 ' + prof + ': the Mob has no shop this game; the shops\' bag is checked where one stands');
     /* L5 a camp that does not make it */
     sf = await town(d, '^Homeless$'); await sf.evaluate(() => BohemiaSettlement.open({ traits: [] })); await P.waitForTimeout(500);
     await openIt(sf, P, 'stall', mouse);
     const h = await readGood(sf, G);
-    ok('L5 ' + prof + ': the Homeless\' camp still buys it, a battery or more, and less than a fortress would with the same knobs', !!h.row && !h.row.made && h.row.sell.p >= 1 && h.sellBox.n === '+' + h.eng.sell && h.row.sell.p < h.eng.fort && !h.sellBox.off,
+    ok('L5 ' + prof + ': the Homeless\' camp still buys it, a battery or more, and less than a fortress would with the same knobs', !!h.row && !h.row.made && h.row.sell.p >= 1 && h.sellBox.got === h.eng.sell && h.row.sell.p < h.eng.fort && !h.sellBox.off,
        h.row ? 'camp +' + h.row.sell.p + ', a fortress +' + h.eng.fort : 'no line');
     /* L7 the crew screen and the map */
     await sf.evaluate(() => { const c = document.getElementById('close'); if (BohemiaSettlement.state.open && c) c.click(); }); await P.waitForTimeout(400);
@@ -215,7 +218,7 @@ async function live(prof) {
     const best = (msel.rank || []).filter(o => !o.unknown)[0];
     const sorted = (msel.rank || []).filter(o => !o.unknown).every((o, i, A) => !i || A[i - 1].v >= o.v);
     ok('L7 ' + prof + ': the good wears its pack tile; one tap lights the map for it, best first, and its line names the best town at the map\'s price',
-       !!t0 && t0.loaded && !!tp.t && msel.s && msel.s.good === G && sorted && !!best && new RegExp(best.name.toUpperCase() + ' \\+' + best.v).test(tp.said),
+       !!t0 && t0.loaded && !!tp.t && msel.s && msel.s.good === G && sorted && !!best && new RegExp(best.name.toUpperCase() + ' [+-]?\\d+ ' + best.v + '\\b').test(tp.said),   /* RE-AIMED by UI NINE 12/6 (rule 528(a)): the town, what it makes him against what he paid, then its price */
        (t0 ? 'tile' : 'no tile') + '; best ' + (best ? best.name + ' ' + best.v : '-') + '; said: ' + tp.said.slice(0, 90));
     if (mouse) { await P.mouse.click(fb.x + t0.x, fb.y + t0.y, { button: 'right' }); await P.waitForTimeout(800); }
     else { await P.touchscreen.tap(fb.x + t0.x, fb.y + t0.y); await P.waitForTimeout(800); }

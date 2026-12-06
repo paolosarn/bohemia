@@ -673,5 +673,12 @@
    "source": "Battle Brothers: 'Locations restock every 3 days with quality und quantity based on their current resources' and caravans raise them (0626_Developer Posts.txt); records/BOHEMIA_ECONOMY_THREE_THE_RUNNING_CITY_11_27_26.md s3 ('a caravan's arrival restocking the stall')",
    "why": "he can see a caravan's arrival: the count of what is left today jumps back up and the price comes back down"
   }
+ },
+ "sell_green_at": {
+  "value": 0.25,
+  "unit": "of what he paid for the piece: the gain a sale must make before its number reads green",
+  "source": "VAMILY rule 528(a), the coordinator's default (Paolo 12/6: 'just show me red until it's really making a buck'; 'I don't want the +1, +4 profit')",
+  "why": "a quarter over cost is about a grocer's gross margin (the sell_share row's own reading): under it a carry barely pays its road's food and wages, so it reads red with a loss and with even; ECONOMY owns moving it (rule 528(d)); engine/bohemia_stall_prices.js sellRead is the one arithmetic",
+  "draft": true
  }
 }

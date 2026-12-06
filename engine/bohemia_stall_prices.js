@@ -320,7 +320,23 @@
     return { period: period, days: n, from: Math.max(0, from), next: next, left: next - d, today: d > 0 && from === d };
   }
 
-  var API = { shopClock: shopClock, mendPrice: mendPrice, theDay: theDay, valleyCard: valleyCard, restockMin: restockMin, buyEach: buyEach, buyShown: buyShown, sellEach: sellEach, sellEachAt: sellEachAt, pays: pays,
+  /* ---- VAMILY rule 528(a) (UI NINE 12/6, Paolo 12/6 with his screenshot: 'these plus numbers should be red as fuck as long as you are
+     not making the same amount you paid, or more... I don't want the +1, +4 profit; just show me red until it's really making a buck';
+     'I bought the bottle of pharmacy stock for like 75' and the stall's SELL said +52 in green): A SALE READ AGAINST WHAT HE PAID, one
+     arithmetic for every sell box (the stall's goods and gear, the smith's and the armourer's bag, the crew screen's best towns).
+     gain = got - paid; GREEN only when the gain is a real buck, at least file.sell_green_at of what he paid (the one table's number,
+     ECONOMY's to move); RED for a loss, even, or a thin gain. paid null: a piece he never paid for (a find off a fight, his first kit)
+     makes its whole price, and the bar is the same share of what it is WORTH (worth, the piece's own price): his first pistol sold for
+     3 is +3 and red, it is worth 40. A file with no number reads nothing green: the screens never guess a threshold. ---- */
+  function sellRead(file, paid, got, worth) {
+    var at = num(file && file.sell_green_at, NaN), p = paid == null || !(+paid >= 0) ? 0 : Math.round(+paid), g = Math.round(+got || 0) - p;
+    var w = paid == null && +worth > 0 ? Math.round(+worth) : 0, basis = p > 0 ? p : w;
+    var green = isFinite(at) && g > 0 && g >= at * basis;
+    return { got: Math.round(+got || 0), paid: paid == null ? null : p, worth: w || null, gain: g, green: green, share: p > 0 ? +(g / p).toFixed(3) : null,
+             word: (g > 0 ? '+' : g < 0 ? '-' : '') + Math.abs(g) };
+  }
+
+  var API = { sellRead: sellRead, shopClock: shopClock, mendPrice: mendPrice, theDay: theDay, valleyCard: valleyCard, restockMin: restockMin, buyEach: buyEach, buyShown: buyShown, sellEach: sellEach, sellEachAt: sellEachAt, pays: pays,
               handful: handful, line: line, needUnits: needUnits, needAt: needAt, warns: warns, cutOf: cutOf, sizeOf: sizeOf, townMult: townMult, shopMult: shopMult, gearBuy: gearBuy,
               tapeShelf: tapeShelf, tapePrice: tapePrice,
               tradeGood: tradeGood, madeHere: madeHere, makes: makes, tradeBuy: tradeBuy, tradeSell: tradeSell, tradeStock: tradeStock,

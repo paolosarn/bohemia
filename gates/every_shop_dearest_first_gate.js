@@ -32,7 +32,7 @@ const down = a => a.every((v, i) => i === 0 || a[i - 1] >= v);
 const READ = () => {
   const num = e => +(((e && e.textContent) || '').replace(/[^\d]/g, '')) || 0, S = BohemiaSettlement.state, k = S.open, items = S.stock[k] || [];
   const shelf = [...document.querySelectorAll('#shelfgrid .slot')].filter(t => !t.classList.contains('gone')).map(t => { const it = t.__it; return { p: it ? it.price : num(t.querySelector('em')), w: it ? +(it.value || it.base || 0) : 0, shown: num(t.querySelector('em')) }; });
-  const bag = [...document.querySelectorAll('#baggrid .slot.full')].map(t => num(t.querySelector('em')));
+  const bag = [...document.querySelectorAll('#baggrid .slot.full')].map(t => t.dataset.sells != null && t.dataset.sells !== '' ? +t.dataset.sells : num(t.querySelector('em')));   /* RE-AIMED by UI NINE 12/6 (rule 528(a)): a bag piece's tile says what it MAKES; what it fetches is its data-sells */
   const stall = [...document.querySelectorAll('#sbody .stline[data-key]:not(.stgline)')].filter(l => !l.closest('#stallgoods')).map(l => l.dataset.buy === '' ? null : +l.dataset.buy).filter(v => v != null);
   const trade = [...document.querySelectorAll('#stallgoods [data-buy]')].map(l => l.dataset.buy === '' ? null : +l.dataset.buy).filter(v => v != null);
   const gear = [...document.querySelectorAll('#stallgear .stgline')].map(l => +l.dataset.sell);

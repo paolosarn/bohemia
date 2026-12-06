@@ -104,7 +104,7 @@
     HOST.pay(it.price, 'buy:' + it.id);
     var ix = S.stock[sk].indexOf(it); if (ix >= 0) S.stock[sk].splice(ix, 1);
     S.sold = S.sold || {}; (S.sold[HOST.soldKey()] = S.sold[HOST.soldKey()] || []).push(sk + ':' + it.id);   /* [the shelf restocks]: bought stays bought this delivery */
-    var item = { id: it.id, kind: 'dog', name: it.name, base: it.base, price: it.price, icon: it.icon, line: it.line, nums: it.nums, keep: true }, said;
+    var item = { id: it.id, kind: 'dog', name: it.name, base: it.base, price: it.price, paid: it.price, from: S.place && S.place.name, icon: it.icon, line: it.line, nums: it.nums, keep: true }, said;   /* UI NINE (rule 528): what it cost */
     if (m) { HOST.wear(item, m, { slot: 'belt', was: null, drops: null }); HOST.post('buyArms', { item: item, wornBy: m.name, slot: 'belt' }); HOST.sfx('equip'); said = whoHas(m, item); }
     else { HOST.stash(item); HOST.post('buyArms', { item: item }); HOST.sfx('pickup'); said = 'Yours. ' + noBelt(); }   /* draft:true */
     root.__DOG_BOUGHT = { id: item.id, price: item.price, man: m ? m.name : null, main: !!(m && m.main), look: m ? m.look || null : null, said: said, mine: m ? mine(m, item) : null, at: it.at, place: S.place && S.place.name, n: ((root.__DOG_BOUGHT || {}).n | 0) + 1 };

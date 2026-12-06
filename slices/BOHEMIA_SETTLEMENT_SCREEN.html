@@ -262,7 +262,12 @@ html body #sheet.hside.hstation .act[data-grind]>em{white-space:normal;text-alig
 #sheet .act.stline .sb small,#sheet .act.tgline .sb small{font-size:9px;letter-spacing:1px;color:#5d5446}
 #sheet .act.stline .sb .sp,#sheet .act.tgline .sb .sp{flex:none;display:inline-flex;align-items:center;gap:3px;font-size:15px;font-weight:bold}
 #sheet .act.stline .sb .sp img,#sheet .act.tgline .sb .sp img{width:14px;height:14px;image-rendering:pixelated}
-#sheet .act.stline .sb.sell .sp,#sheet .act.tgline .sb.sell .sp{color:#2f5a22}#sheet .act.stline .sb.back,#sheet .act.tgline .sb.back{border-style:dashed}
+#sheet .act.stline .sb.sell .sp,#sheet .act.tgline .sb.sell .sp{color:#3e3528}
+#sheet .act.stline .sb.sell.gain,#sheet .act.tgline .sb.sell.gain{background:rgba(120,190,90,.28);border-color:#2f5a22}#sheet .act.stline .sb.sell.gain .sg,#sheet .act.tgline .sb.sell.gain .sg{color:#1f5a14}
+#sheet .act.stline .sb.sell.loss,#sheet .act.tgline .sb.sell.loss{background:rgba(196,40,20,.2);border-color:#a3301b}#sheet .act.stline .sb.sell.loss .sg,#sheet .act.tgline .sb.sell.loss .sg{color:#b3200f}
+#sheet .act.stline .sb .sg,#sheet .act.tgline .sb .sg{font-size:17px;line-height:1}#sheet .act.stline .sb small.sgot,#sheet .act.tgline .sb small.sgot{display:inline-flex;align-items:center;gap:2px}#sheet .act.stline .sb small.sgot img,#sheet .act.tgline .sb small.sgot img{width:10px;height:10px;image-rendering:pixelated}
+#sheet .grid.bag .slot.loss>em{color:#ff6a4d!important;font-weight:bold}#sheet .grid.bag .slot.gain>em{color:#9be07a!important;font-weight:bold}#sheet .grid.bag .slot>i.sgot{font-style:normal;font-weight:normal;font-size:11px;line-height:1;color:#cbbfa6}
+#sheet .st-best.loss{color:#b3200f}#sheet .st-best.gain{color:#1f5a14}#sheet #shopstrip .ss-acts>.act.loss>em{color:#b3200f}#sheet #shopstrip .ss-acts>.act.gain>em{color:#1f5a14}   /* UI NINE __THE_SELL_SAYS_WHAT_IT_MAKES__ (rule 528): red until it is a real buck */#sheet .act.stline .sb.back,#sheet .act.tgline .sb.back{border-style:dashed}
 #sheet .act.stline .sb.off,#sheet .act.tgline .sb.off{opacity:.45}
 #sheet .act.stline .sb.buy.poor,#sheet .act.tgline .sb.buy.poor{opacity:.85}#sheet .act.stline .sb.buy.poor .sp,#sheet .act.tgline .sb.buy.poor .sp{color:#a3301b}   /* __THE_PRICE_AT_A_GLANCE__: more than he holds, red and readable */
 #sheet .act.stline .sb small.hand{white-space:nowrap;letter-spacing:.4px}#sheet .act.stline .sb small .sbg{width:10px;height:10px;margin:0 1px 0 0;vertical-align:-1px;image-rendering:pixelated}   /* what he hands over, its own picture */
@@ -1073,6 +1078,7 @@ function shopBuy(k, it, onHim){
   if(wm){ var need = (wm.w.was ? 1 : 0) + (wm.w.drops ? 1 : 0); if(BAG_SLOTS - S.stash.length < need){ S.shopSaid = 'Your stash is full.'; shopStripFill(k); return; } }
   else if(full){ S.shopSaid = 'Your stash is full.'; shopStripFill(k); return; }
   P.debit(S.purse, 'electricity', it.price, 'buy:' + it.id, S.place.name, S.day);
+  it.paid = it.price; it.from = S.place.name;   /* __THE_SELL_SAYS_WHAT_IT_MAKES__: a piece remembers what it cost, so its sale reads against it */
   var ix1 = S.stock[k].indexOf(it); if(ix1 >= 0) S.stock[k].splice(ix1, 1);   /* that one piece, never another (rule 364) */
   if(!fromHim){ S.sold = S.sold || {}; (S.sold[soldKey()] = S.sold[soldKey()] || []).push(k + ':' + it.id); }   /* [the shelf restocks] */
   if(wm){ var said = wearBought(it, wm.m, wm.w); bagSave(); post('buyArms', {item:it, wornBy:wm.m.name, slot:wm.w.slot}); sfx('equip', view.night ? NIGHT_TRIM : null); shelf(); shopRedo(k, said); return; }
@@ -1080,11 +1086,11 @@ function shopBuy(k, it, onHim){
   post('buyArms', {item:it}); sfx('pickup', view.night ? NIGHT_TRIM : null); shelf(); shopRedo(k, 'Yours. It is in your stash.');
 }
 function shopSell(k, it){
-  var back = sellBack(it), slot = S.stash.indexOf(it);
+  var back = sellBack(it), slot = S.stash.indexOf(it), sr = sellRead(it, back);   /* __THE_SELL_SAYS_WHAT_IT_MAKES__: what it made, said after */
   P.credit(S.purse, 'electricity', back, 'sell:' + it.id, S.place.name, S.day);
   S.stash.splice(slot, 1); bagSave(); soldToShelf(k, it, back, slot);   /* __WHAT_YOU_SELL_SITS_ON_THEIR_SHELF__ */
   if(it && it.trade) campDeed('sell_trade', null);   /* STAFF 4 (rule 499(h)): a trade good sold at a shop is the Trader's count too */
-  post('sellArms', {item:it, got:back}); shelf(); shopRedo(k, 'Sold. ' + moneyWord(back) + '. It is on their shelf, back for the same.');
+  post('sellArms', {item:it, got:back}); shelf(); shopRedo(k, 'Sold for ' + moneyWord(back) + (sr ? ', ' + sellWords(sr) : '') + '. It is on their shelf, back for the same.');   /* draft:true */
 }
 /* the strip: always there, always one size; a selection only changes what is in it */
 /* A NAME IS NEVER CUT (FIXES 5 11/28; UI FIVE's ONE HAND OR TWO H2 red on its side, 'worn_guard_carbine the strip's name cut'). On a
@@ -1135,8 +1141,8 @@ function shopStripFill(k, el){
     bs.className += ' tostash'; if(tw) bs.id = 'buystash'; else bs.dataset.dim = 1; a.appendChild(bs);
     if(poor){ bw.classList.add('poor'); bs.classList.add('poor'); }   /* __THE_PRICE_AT_A_GLANCE__: both buys say the price, red when it is more than he holds */
   } else {
-    var kept = !isJunk(it), back = sellBack(it);
-    var sb = act('Sell it', '+' + moneyWord(back), function(){ shopSell(k, it); }); sb.id = 'sellit'; a.appendChild(sb);
+    var kept = !isJunk(it), back = sellBack(it), sr = sellRead(it, back);
+    var sb = act('Sell it', sr ? sr.word + ' \u00b7 ' + moneyWord(back) : moneyWord(back), function(){ shopSell(k, it); }); sb.id = 'sellit'; if(sr){ sb.classList.add(sr.green ? 'gain' : 'loss'); sb.setAttribute('aria-label', 'Sell it for ' + moneyWord(back) + ', ' + sellWords(sr)); } a.appendChild(sb);   /* __THE_SELL_SAYS_WHAT_IT_MAKES__ */
     var kb = act(kept ? 'Let it go with the junk' : 'Keep it', kept ? 'SELL THE JUNK takes it' : 'never sold as junk', function(){
       it.keep = !kept; bagSave(); post('keep', {item:it.id, keep:it.keep}); S.shopSaid = kept ? 'It goes with the junk next time.' : 'Kept. SELL THE JUNK leaves it alone.'; shopRefresh(k); });
     kb.id = 'keepit'; a.appendChild(kb);
@@ -1182,8 +1188,9 @@ function shopSheet(k, body, acts, line){
     (function(it){
       /* __THE_SPOILS__: a piece looted worn sells for what is left of it (Battle Brothers: an item is worth its value times its
          condition; the Game Guide's repair table weighs worth against wear) */
-      var back = it ? sellBack(it) : 0;
-      var tile = it ? shopTile(k, it, 'bag', '+' + back, true) : iconTile(null);
+      var back = it ? sellBack(it) : 0, br = it ? sellRead(it, back) : null;   /* __THE_SELL_SAYS_WHAT_IT_MAKES__ */
+      var tile = it ? shopTile(k, it, 'bag', br ? br.word : String(back), true) : iconTile(null);
+      if(br){ tile.classList.add(br.green ? 'gain' : 'loss'); tile.dataset.gain = br.gain; tile.dataset.sells = back; var gt = document.createElement('i'); gt.className = 'sgot'; gt.textContent = String(back); tile.appendChild(gt); }
       if(it && !isJunk(it)){ tile.className += ' kept'; var kp = document.createElement('b'); kp.className = 'kp'; kp.textContent = 'KEEP'; tile.appendChild(kp); }
       bagG.appendChild(tile);
     })(bagShow[si] || null);
@@ -1995,9 +2002,11 @@ function stallGearLines(){
     var wd = document.createElement('small'); var worn = it.condMax > 0 ? Math.round(100 * it.cond / it.condMax) : 100; wd.textContent = (it.kind || 'gear').toUpperCase() + (worn < 100 ? ', ' + worn + '% WHOLE' : ''); l.appendChild(wd);
     ln.appendChild(l);
     var b = document.createElement('button'); b.type = 'button'; b.className = 'sb sell' + (STALLGEAR.sel === x.i ? ' sel' : ''); b.dataset.side = 'sell'; b.dataset.p = p; b.dataset.k = 1;
-    var cap = document.createElement('small'); cap.textContent = 'SELL'; b.appendChild(cap);
-    var pr = document.createElement('span'); pr.className = 'sp'; var bi = document.createElement('img'); bi.src = 'supply_icons/batteries.png'; bi.alt = ''; pr.appendChild(bi); pr.appendChild(document.createTextNode('+' + p)); b.appendChild(pr);
-    b.setAttribute('aria-label', 'Sell the ' + nm + ', ' + moneyWord(p));
+    var gr = sellRead(it, p);   /* __THE_SELL_SAYS_WHAT_IT_MAKES__ */
+    if(gr) sellFace(b, 'SELL', p, gr);
+    else { var cap = document.createElement('small'); cap.textContent = 'SELL'; b.appendChild(cap);
+    var pr = document.createElement('span'); pr.className = 'sp'; var bi = document.createElement('img'); bi.src = 'supply_icons/batteries.png'; bi.alt = ''; pr.appendChild(bi); pr.appendChild(document.createTextNode(String(p))); b.appendChild(pr); }
+    b.setAttribute('aria-label', 'Sell the ' + nm + ', ' + moneyWord(p) + (gr ? ', ' + sellWords(gr) : ''));
     b.addEventListener('click', function(e){ stallGearTap(x.i, it, false, e); });
     b.addEventListener('contextmenu', function(e){ e.preventDefault(); stallGearTap(x.i, it, true); });
     ln.appendChild(b); w.appendChild(ln);
@@ -2041,6 +2050,28 @@ function tradeTake(id, n){ var A = tradeTakenAll(), k = tradeWeek(); Object.keys
 function tradeLeft(id){ return Math.max(0, BohemiaStallPrices.tradeStock(STALLP, id, tradeCtx()) - tradeTaken(id)); }
 function tradeCarried(id){ return (S.stash || []).filter(function(it){ return it && it.trade === id; }); }
 function tradeLots(id){ if(!S.tradeLots || S.tradeLots.visit !== S.visit || S.tradeLots.place !== S.place.name) S.tradeLots = {visit:S.visit, place:S.place.name, rows:{}}; return S.tradeLots.rows[id] = S.tradeLots.rows[id] || {sold:[], bought:[]}; }
+/* ==== __THE_SELL_SAYS_WHAT_IT_MAKES__ (UI NINE 12/6/26, VAMILY rule 528(a)(c), Paolo 12/6 with his screenshot: 'these plus numbers
+   should be red as fuck as long as you are not making the same amount you paid, or more... just show me red until it's really making
+   a buck'; 'I bought the bottle of pharmacy stock for like 75'). MEASURED: the stall's SELL drew '+52' in green for the pharmacy stock
+   he paid 75 for, a loss of 23 drawn as a win; the piece he carries knew what he paid (BohemiaStallPrices.tradeItem paid) and no
+   screen read it. NOW every sell box here (the goods, the stall's gear, the smith's and the armourer's bag and their strip) shows
+   what the sale MAKES against what he paid for that very piece, big ('-23', '+40'), the sale price small under it; red for a loss,
+   even or a thin gain, green only at a real buck (BohemiaStallPrices.sellRead, the one table's sell_green_at). A piece bought from
+   now on remembers what it cost (shopBuy: paid); a find off a fight was free, so its sale is all gain. Words draft:true ==== */
+function sellRead(it, got){ return window.BohemiaStallPrices && BohemiaStallPrices.sellRead ? BohemiaStallPrices.sellRead(STALLP, it && it.paid != null ? it.paid : null, got, it && (it.base || it.price)) : null; }
+/* a sell box's face: what it makes, big and red or green; the word and the sale price small under it */
+function sellFace(b, word, got, r){
+  b.classList.add(r.green ? 'gain' : 'loss'); b.dataset.gain = r.gain; b.dataset.paid = r.paid == null ? '' : r.paid;
+  var g = document.createElement('span'); g.className = 'sp sg'; g.textContent = r.word; b.appendChild(g);
+  var cap = document.createElement('small'); cap.className = 'sgot'; cap.appendChild(document.createTextNode(word + ' '));
+  var bi = document.createElement('img'); bi.src = 'supply_icons/batteries.png'; bi.alt = ''; cap.appendChild(bi); cap.appendChild(document.createTextNode(String(got))); b.appendChild(cap);
+  return b;
+}
+function sellWords(r){ return r.paid == null ? (r.green || !r.worth ? 'a find, all of it gain' : 'a find worth ' + r.worth) : r.gain > 0 ? r.gain + ' over what you paid' : r.gain < 0 ? (-r.gain) + ' under what you paid' : 'what you paid'; }   /* draft:true */
+/* the good he would sell with this box: the one bought here this visit for a BACK, else the last he carries (tradeDo sells this one) */
+function tradeSellPiece(row, x){ var lots = tradeLots(row.id), bl = lots.bought[lots.bought.length - 1], L = tradeCarried(row.id);
+  return x.back && bl && S.stash.indexOf(bl.it) >= 0 ? bl.it : (L[L.length - 1] || null); }
+/* ==== end __THE_SELL_SAYS_WHAT_IT_MAKES__ (its helpers) ==== */
 /* the goods' lines: what this place makes first, then what he carries, then what he sold here this visit (on their shelf) */
 function tradeRows(){ if(!tradeOn()) return [];
   var ids = BohemiaStallPrices.makes(STALLP, S.place.name).slice();
@@ -2063,11 +2094,14 @@ function tradeBox(row, side, x){
   var b = document.createElement('button'); b.type = 'button'; b.className = 'sb ' + side + (x.back ? ' back' : '') + (x.off ? ' off' : '') + (moneyPoor(side, x) ? ' poor' : ''); b.dataset.side = side; b.dataset.p = x.p == null ? '' : x.p;
   if(x.off) b.setAttribute('aria-disabled', 'true');
   var nosale = side === 'buy' && !x.back && !row.made, cap = document.createElement('small');
+  var sp0 = side === 'sell' && !x.off && x.p != null ? tradeSellPiece(row, x) : null, sr = sp0 ? sellRead(sp0, x.p) : null;   /* __THE_SELL_SAYS_WHAT_IT_MAKES__ */
+  if(sr) sellFace(b, x.back ? 'BACK' : 'SELL', x.p, sr);
+  else {
   cap.textContent = x.back ? 'BACK' : side === 'sell' ? 'SELL' : nosale ? 'NOT MADE HERE' : tradeLeft(row.id) > 0 ? 'BUY' : 'ALL GONE'; b.appendChild(cap);
   var pr = document.createElement('span'); pr.className = 'sp';
-  if(x.p != null && !nosale){ var bi = document.createElement('img'); bi.src = 'supply_icons/batteries.png'; bi.alt = ''; pr.appendChild(bi); pr.appendChild(document.createTextNode((side === 'sell' ? '+' : '') + x.p)); }
-  b.appendChild(pr);
-  b.setAttribute('aria-label', (side === 'buy' ? (x.back ? 'Buy back ' : 'Buy ') : (x.back ? 'Sell back ' : 'Sell ')) + tradeWord(row.g, 1) + (x.p != null && !nosale ? ', ' + moneyWord(x.p) : ''));
+  if(x.p != null && !nosale){ var bi = document.createElement('img'); bi.src = 'supply_icons/batteries.png'; bi.alt = ''; pr.appendChild(bi); pr.appendChild(document.createTextNode(String(x.p))); }   /* a sell with nothing to sell: what they pay, no sign (it makes nothing yet) */
+  b.appendChild(pr); }
+  b.setAttribute('aria-label', (side === 'buy' ? (x.back ? 'Buy back ' : 'Buy ') : (x.back ? 'Sell back ' : 'Sell ')) + tradeWord(row.g, 1) + (x.p != null && !nosale ? ', ' + moneyWord(x.p) : '') + (sr ? ', ' + sellWords(sr) : ''));
   b.addEventListener('click', function(e){ tradeTap(row.key, side, false, e); });
   b.addEventListener('contextmenu', function(e){ e.preventDefault(); tradeTap(row.key, side, true); });   /* Battle Brothers' right click */
   return b;
@@ -2113,16 +2147,16 @@ function tradeDo(row, side){
     S.stallSaid = (x.back ? 'Back in your bag, for what they paid you.' : 'Bought. You carry ' + tradeWord(g, tradeCarried(row.id).length) + '.');   /* draft:true */
     S.stallSel = null;   /* done: the strip says what happened, nothing else */
   } else {
-    var bl = lots.bought[lots.bought.length - 1], L = tradeCarried(row.id), sold = x.back && bl && S.stash.indexOf(bl.it) >= 0 ? bl.it : L[L.length - 1], slot = S.stash.indexOf(sold);
+    var sold = tradeSellPiece(row, x), slot = S.stash.indexOf(sold);   /* __THE_SELL_SAYS_WHAT_IT_MAKES__: the very piece the box read */
     if(slot < 0) return tradeRefresh();
     P.credit(S.purse, 'electricity', x.p, 'stall:sell:trade:' + row.id, S.place.name, S.day);
     S.stash.splice(slot, 1);
     if(x.back){ lots.bought.pop(); tradeTake(row.id, -1); } else lots.sold.push({p:x.p, it:sold, slot:slot});   /* rule 248: on their shelf, back for the same */
     bagSave(); post('sellTrade', {good:row.id, got:x.p, back:!!x.back, paid:sold.paid, from:sold.from});
     if(!x.back) campDeed('sell_trade', null);   /* STAFF 4 (rule 499(h)): the Trader's 'Sell 25 Trade Goods' (a buy taken back is no sale) */
-    var gain = !x.back && sold.paid != null ? x.p - sold.paid : null;
+    var sr = sellRead(sold, x.p);
     S.stallSel = null;
-    S.stallSaid = 'Sold. +' + moneyWord(x.p) + (gain != null && sold.from !== S.place.name ? (gain >= 0 ? ', ' + gain + ' over what you paid at ' + sold.from + '.' : ', ' + (-gain) + ' under what you paid at ' + sold.from + '.') : '.');   /* draft:true */
+    S.stallSaid = 'Sold for ' + moneyWord(x.p) + (sr ? ', ' + sellWords(sr) + (sold.from && sold.from !== S.place.name && sr.paid != null ? ' at ' + sold.from : '') + '.' : '.');   /* draft:true; __THE_SELL_SAYS_WHAT_IT_MAKES__ */
     if(!tradeCarried(row.id).length){ var W = tradeMap(); try{ if(W && W.__HIS_MAP_SELL && W.__HIS_MAP_SELL.good === row.id) W.mapSellMarks(null); }catch(e){} }   /* none left: the map's marks for it go */
   }
   window.__TRADE_DID = {key:row.key, good:row.id, side:side, p:x.p, back:!!x.back, have:tradeCarried(row.id).length, n:((window.__TRADE_DID || {}).n | 0) + 1};
@@ -2138,11 +2172,15 @@ function tradeStripFill(st){
     : !row.made ? 'They do not make ' + nm + ' here. They only buy it.'
     : s.left <= 0 ? 'This week\'s ' + nm + ' is gone. More next week.'
     : 'Buy ' + tradeWord(g, 1) + ': ' + moneyWord(x.p) + '. Made here, so it pays more anywhere else. One slot in your stash.';
-  else t = x.back ? 'Sell back the ' + nm + ' you bought: ' + moneyWord(x.p) + ', what it cost.'
-    : (!s.have ? 'You carry none. ' : '') + 'They pay +' + moneyWord(x.p) + ' for ' + tradeWord(g, 1) + (row.made ? ': they make it, so they pay little.' : '.');
+  else { var sp1 = s.have ? tradeSellPiece(row, x) : null, r1 = sp1 ? sellRead(sp1, x.p) : null;   /* __THE_SELL_SAYS_WHAT_IT_MAKES__ */
+    t = x.back ? 'Sell back the ' + nm + ' you bought: ' + moneyWord(x.p) + ', what it cost.'
+    : (!s.have ? 'You carry none. ' : '') + 'They pay ' + moneyWord(x.p) + ' for ' + tradeWord(g, 1) + (r1 ? ', ' + sellWords(r1) : '') + (row.made ? ': they make it, so they pay little.' : '.'); }
   var b = tradeBest(row.id);
-  if(sel.side === 'sell' && !x.back) t += b ? (b.v > x.p ? ' Best you know: ' + String(b.name).toUpperCase() + ', +' + b.v + (b.src === 'heard' ? ', heard.' : '.') : ' Nowhere you know pays more.') : ' You know no other town\'s price yet.';
+  if(sel.side === 'sell' && !x.back) t += b ? (b.v > x.p ? ' Best you know: ' + String(b.name).toUpperCase() + ' pays ' + b.v + (b.src === 'heard' ? ', heard.' : '.') : ' Nowhere you know pays more.') : ' You know no other town\'s price yet.';
   w.textContent = t; f.appendChild(w);   /* draft:true */
+  /* rule 528(a): the buy says it ahead of time, where his map knows a better town: what that town would make him on this price, red or green */
+  if(sel.side === 'buy' && !x.back && row.made && x.p != null && b && window.BohemiaStallPrices && BohemiaStallPrices.sellRead){ var rb = BohemiaStallPrices.sellRead(STALLP, x.p, b.v);
+    var bw = document.createElement('div'); bw.className = 'st-what st-best ' + (rb.green ? 'gain' : 'loss'); bw.textContent = 'Best you know: ' + String(b.name).toUpperCase() + ' pays ' + b.v + ', ' + rb.word + (rb.green ? ' on this price.' : ': not a real buck.'); f.appendChild(bw); }   /* draft:true */
 }
 /* any piece of his worth a battery in this town: a good is the town's good price wherever he sells it, the shops' bag too */
 function tradeSellBack(it){ if(!it || !it.trade || !STALLP || !window.BohemiaStallPrices) return null; return BohemiaStallPrices.tradeSell(STALLP, it.trade, tradeCtx()); }
