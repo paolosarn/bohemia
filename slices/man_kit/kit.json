@@ -49,7 +49,8 @@
   "Hit": 2,
   "Fall": 3,
   "Carry": 1,
-  "CarryWalk": 6
+  "CarryWalk": 6,
+  "IdleBare": 29
  },
  "body_frames": [
   "N",
@@ -259,7 +260,239 @@
   "CarryWalk_NW_k02",
   "CarryWalk_NW_k03",
   "CarryWalk_NW_k04",
-  "CarryWalk_NW_k05"
+  "CarryWalk_NW_k05",
+  "IdleBare_N_k00",
+  "IdleBare_N_k01",
+  "IdleBare_N_k02",
+  "IdleBare_N_k03",
+  "IdleBare_N_k04",
+  "IdleBare_N_k05",
+  "IdleBare_N_k06",
+  "IdleBare_N_k07",
+  "IdleBare_N_k08",
+  "IdleBare_N_k09",
+  "IdleBare_N_k10",
+  "IdleBare_N_k11",
+  "IdleBare_N_k12",
+  "IdleBare_N_k13",
+  "IdleBare_N_k14",
+  "IdleBare_N_k15",
+  "IdleBare_N_k16",
+  "IdleBare_N_k17",
+  "IdleBare_N_k18",
+  "IdleBare_N_k19",
+  "IdleBare_N_k20",
+  "IdleBare_N_k21",
+  "IdleBare_N_k22",
+  "IdleBare_N_k23",
+  "IdleBare_N_k24",
+  "IdleBare_N_k25",
+  "IdleBare_N_k26",
+  "IdleBare_N_k27",
+  "IdleBare_N_k28",
+  "IdleBare_NE_k00",
+  "IdleBare_NE_k01",
+  "IdleBare_NE_k02",
+  "IdleBare_NE_k03",
+  "IdleBare_NE_k04",
+  "IdleBare_NE_k05",
+  "IdleBare_NE_k06",
+  "IdleBare_NE_k07",
+  "IdleBare_NE_k08",
+  "IdleBare_NE_k09",
+  "IdleBare_NE_k10",
+  "IdleBare_NE_k11",
+  "IdleBare_NE_k12",
+  "IdleBare_NE_k13",
+  "IdleBare_NE_k14",
+  "IdleBare_NE_k15",
+  "IdleBare_NE_k16",
+  "IdleBare_NE_k17",
+  "IdleBare_NE_k18",
+  "IdleBare_NE_k19",
+  "IdleBare_NE_k20",
+  "IdleBare_NE_k21",
+  "IdleBare_NE_k22",
+  "IdleBare_NE_k23",
+  "IdleBare_NE_k24",
+  "IdleBare_NE_k25",
+  "IdleBare_NE_k26",
+  "IdleBare_NE_k27",
+  "IdleBare_NE_k28",
+  "IdleBare_E_k00",
+  "IdleBare_E_k01",
+  "IdleBare_E_k02",
+  "IdleBare_E_k03",
+  "IdleBare_E_k04",
+  "IdleBare_E_k05",
+  "IdleBare_E_k06",
+  "IdleBare_E_k07",
+  "IdleBare_E_k08",
+  "IdleBare_E_k09",
+  "IdleBare_E_k10",
+  "IdleBare_E_k11",
+  "IdleBare_E_k12",
+  "IdleBare_E_k13",
+  "IdleBare_E_k14",
+  "IdleBare_E_k15",
+  "IdleBare_E_k16",
+  "IdleBare_E_k17",
+  "IdleBare_E_k18",
+  "IdleBare_E_k19",
+  "IdleBare_E_k20",
+  "IdleBare_E_k21",
+  "IdleBare_E_k22",
+  "IdleBare_E_k23",
+  "IdleBare_E_k24",
+  "IdleBare_E_k25",
+  "IdleBare_E_k26",
+  "IdleBare_E_k27",
+  "IdleBare_E_k28",
+  "IdleBare_SE_k00",
+  "IdleBare_SE_k01",
+  "IdleBare_SE_k02",
+  "IdleBare_SE_k03",
+  "IdleBare_SE_k04",
+  "IdleBare_SE_k05",
+  "IdleBare_SE_k06",
+  "IdleBare_SE_k07",
+  "IdleBare_SE_k08",
+  "IdleBare_SE_k09",
+  "IdleBare_SE_k10",
+  "IdleBare_SE_k11",
+  "IdleBare_SE_k12",
+  "IdleBare_SE_k13",
+  "IdleBare_SE_k14",
+  "IdleBare_SE_k15",
+  "IdleBare_SE_k16",
+  "IdleBare_SE_k17",
+  "IdleBare_SE_k18",
+  "IdleBare_SE_k19",
+  "IdleBare_SE_k20",
+  "IdleBare_SE_k21",
+  "IdleBare_SE_k22",
+  "IdleBare_SE_k23",
+  "IdleBare_SE_k24",
+  "IdleBare_SE_k25",
+  "IdleBare_SE_k26",
+  "IdleBare_SE_k27",
+  "IdleBare_SE_k28",
+  "IdleBare_S_k00",
+  "IdleBare_S_k01",
+  "IdleBare_S_k02",
+  "IdleBare_S_k03",
+  "IdleBare_S_k04",
+  "IdleBare_S_k05",
+  "IdleBare_S_k06",
+  "IdleBare_S_k07",
+  "IdleBare_S_k08",
+  "IdleBare_S_k09",
+  "IdleBare_S_k10",
+  "IdleBare_S_k11",
+  "IdleBare_S_k12",
+  "IdleBare_S_k13",
+  "IdleBare_S_k14",
+  "IdleBare_S_k15",
+  "IdleBare_S_k16",
+  "IdleBare_S_k17",
+  "IdleBare_S_k18",
+  "IdleBare_S_k19",
+  "IdleBare_S_k20",
+  "IdleBare_S_k21",
+  "IdleBare_S_k22",
+  "IdleBare_S_k23",
+  "IdleBare_S_k24",
+  "IdleBare_S_k25",
+  "IdleBare_S_k26",
+  "IdleBare_S_k27",
+  "IdleBare_S_k28",
+  "IdleBare_SW_k00",
+  "IdleBare_SW_k01",
+  "IdleBare_SW_k02",
+  "IdleBare_SW_k03",
+  "IdleBare_SW_k04",
+  "IdleBare_SW_k05",
+  "IdleBare_SW_k06",
+  "IdleBare_SW_k07",
+  "IdleBare_SW_k08",
+  "IdleBare_SW_k09",
+  "IdleBare_SW_k10",
+  "IdleBare_SW_k11",
+  "IdleBare_SW_k12",
+  "IdleBare_SW_k13",
+  "IdleBare_SW_k14",
+  "IdleBare_SW_k15",
+  "IdleBare_SW_k16",
+  "IdleBare_SW_k17",
+  "IdleBare_SW_k18",
+  "IdleBare_SW_k19",
+  "IdleBare_SW_k20",
+  "IdleBare_SW_k21",
+  "IdleBare_SW_k22",
+  "IdleBare_SW_k23",
+  "IdleBare_SW_k24",
+  "IdleBare_SW_k25",
+  "IdleBare_SW_k26",
+  "IdleBare_SW_k27",
+  "IdleBare_SW_k28",
+  "IdleBare_W_k00",
+  "IdleBare_W_k01",
+  "IdleBare_W_k02",
+  "IdleBare_W_k03",
+  "IdleBare_W_k04",
+  "IdleBare_W_k05",
+  "IdleBare_W_k06",
+  "IdleBare_W_k07",
+  "IdleBare_W_k08",
+  "IdleBare_W_k09",
+  "IdleBare_W_k10",
+  "IdleBare_W_k11",
+  "IdleBare_W_k12",
+  "IdleBare_W_k13",
+  "IdleBare_W_k14",
+  "IdleBare_W_k15",
+  "IdleBare_W_k16",
+  "IdleBare_W_k17",
+  "IdleBare_W_k18",
+  "IdleBare_W_k19",
+  "IdleBare_W_k20",
+  "IdleBare_W_k21",
+  "IdleBare_W_k22",
+  "IdleBare_W_k23",
+  "IdleBare_W_k24",
+  "IdleBare_W_k25",
+  "IdleBare_W_k26",
+  "IdleBare_W_k27",
+  "IdleBare_W_k28",
+  "IdleBare_NW_k00",
+  "IdleBare_NW_k01",
+  "IdleBare_NW_k02",
+  "IdleBare_NW_k03",
+  "IdleBare_NW_k04",
+  "IdleBare_NW_k05",
+  "IdleBare_NW_k06",
+  "IdleBare_NW_k07",
+  "IdleBare_NW_k08",
+  "IdleBare_NW_k09",
+  "IdleBare_NW_k10",
+  "IdleBare_NW_k11",
+  "IdleBare_NW_k12",
+  "IdleBare_NW_k13",
+  "IdleBare_NW_k14",
+  "IdleBare_NW_k15",
+  "IdleBare_NW_k16",
+  "IdleBare_NW_k17",
+  "IdleBare_NW_k18",
+  "IdleBare_NW_k19",
+  "IdleBare_NW_k20",
+  "IdleBare_NW_k21",
+  "IdleBare_NW_k22",
+  "IdleBare_NW_k23",
+  "IdleBare_NW_k24",
+  "IdleBare_NW_k25",
+  "IdleBare_NW_k26",
+  "IdleBare_NW_k27",
+  "IdleBare_NW_k28"
  ],
  "face_frames": [
   "portrait_S",
@@ -290,7 +523,7 @@
    "file": "own.webp",
    "face_file": "own_face.webp",
    "json": "own.json",
-   "frames": 208
+   "frames": 440
   },
   "temple_taper": {
    "row": "hair",
@@ -299,7 +532,7 @@
    "file": "temple_taper.webp",
    "face_file": "temple_taper_face.webp",
    "json": "temple_taper.json",
-   "frames": 208
+   "frames": 440
   },
   "coil_crown": {
    "row": "hair",
@@ -308,7 +541,7 @@
    "file": "coil_crown.webp",
    "face_file": "coil_crown_face.webp",
    "json": "coil_crown.json",
-   "frames": 208
+   "frames": 440
   },
   "layered_fall": {
    "row": "hair",
@@ -317,7 +550,7 @@
    "file": "layered_fall.webp",
    "face_file": "layered_fall_face.webp",
    "json": "layered_fall.json",
-   "frames": 208
+   "frames": 440
   },
   "dry_taper": {
    "row": "hair",
@@ -326,7 +559,7 @@
    "file": "dry_taper.webp",
    "face_file": "dry_taper_face.webp",
    "json": "dry_taper.json",
-   "frames": 208
+   "frames": 440
   },
   "deep_taper": {
    "row": "hair",
@@ -335,7 +568,7 @@
    "file": "deep_taper.webp",
    "face_file": "deep_taper_face.webp",
    "json": "deep_taper.json",
-   "frames": 208
+   "frames": 440
   },
   "shag": {
    "row": "hair",
@@ -344,7 +577,7 @@
    "file": "shag.webp",
    "face_file": "shag_face.webp",
    "json": "shag.json",
-   "frames": 208
+   "frames": 440
   },
   "curtain_cut": {
    "row": "hair",
@@ -353,7 +586,7 @@
    "file": "curtain_cut.webp",
    "face_file": "curtain_cut_face.webp",
    "json": "curtain_cut.json",
-   "frames": 208
+   "frames": 440
   },
   "short_ropes": {
    "row": "hair",
@@ -362,7 +595,7 @@
    "file": "short_ropes.webp",
    "face_file": "short_ropes_face.webp",
    "json": "short_ropes.json",
-   "frames": 208
+   "frames": 440
   },
   "dust_weave": {
    "row": "hair",
@@ -371,7 +604,7 @@
    "file": "dust_weave.webp",
    "face_file": "dust_weave_face.webp",
    "json": "dust_weave.json",
-   "frames": 208
+   "frames": 440
   },
   "razor_skull": {
    "row": "hair",
@@ -380,7 +613,7 @@
    "file": "razor_skull.webp",
    "face_file": "razor_skull_face.webp",
    "json": "razor_skull.json",
-   "frames": 208
+   "frames": 440
   },
   "home_clippers": {
    "row": "hair",
@@ -389,7 +622,7 @@
    "file": "home_clippers.webp",
    "face_file": "home_clippers_face.webp",
    "json": "home_clippers.json",
-   "frames": 208
+   "frames": 440
   },
   "horseshoe": {
    "row": "hair",
@@ -398,7 +631,7 @@
    "file": "horseshoe.webp",
    "face_file": "horseshoe_face.webp",
    "json": "horseshoe.json",
-   "frames": 208
+   "frames": 440
   },
   "comb_over": {
    "row": "hair",
@@ -407,7 +640,7 @@
    "file": "comb_over.webp",
    "face_file": "comb_over_face.webp",
    "json": "comb_over.json",
-   "frames": 208
+   "frames": 440
   },
   "grease_back": {
    "row": "hair",
@@ -416,7 +649,7 @@
    "file": "grease_back.webp",
    "face_file": "grease_back_face.webp",
    "json": "grease_back.json",
-   "frames": 208
+   "frames": 440
   },
   "long_drop": {
    "row": "hair",
@@ -425,7 +658,7 @@
    "file": "long_drop.webp",
    "face_file": "long_drop_face.webp",
    "json": "long_drop.json",
-   "frames": 208
+   "frames": 440
   },
   "spring_curls": {
    "row": "hair",
@@ -434,7 +667,7 @@
    "file": "spring_curls.webp",
    "face_file": "spring_curls_face.webp",
    "json": "spring_curls.json",
-   "frames": 208
+   "frames": 440
   },
   "static": {
    "row": "hair",
@@ -443,7 +676,7 @@
    "file": "static.webp",
    "face_file": "static_face.webp",
    "json": "static.json",
-   "frames": 208
+   "frames": 440
   },
   "half_shave": {
    "row": "hair",
@@ -452,7 +685,7 @@
    "file": "half_shave.webp",
    "face_file": "half_shave_face.webp",
    "json": "half_shave.json",
-   "frames": 208
+   "frames": 440
   },
   "box_braids": {
    "row": "hair",
@@ -461,7 +694,7 @@
    "file": "box_braids.webp",
    "face_file": "box_braids_face.webp",
    "json": "box_braids.json",
-   "frames": 208
+   "frames": 440
   },
   "finger_waves": {
    "row": "hair",
@@ -470,7 +703,7 @@
    "file": "finger_waves.webp",
    "face_file": "finger_waves_face.webp",
    "json": "finger_waves.json",
-   "frames": 208
+   "frames": 440
   },
   "scorch": {
    "row": "hair",
@@ -479,7 +712,7 @@
    "file": "scorch.webp",
    "face_file": "scorch_face.webp",
    "json": "scorch.json",
-   "frames": 208
+   "frames": 440
   },
   "widows_peak": {
    "row": "hair",
@@ -488,7 +721,7 @@
    "file": "widows_peak.webp",
    "face_file": "widows_peak_face.webp",
    "json": "widows_peak.json",
-   "frames": 208
+   "frames": 440
   },
   "tonsure": {
    "row": "hair",
@@ -497,7 +730,7 @@
    "file": "tonsure.webp",
    "face_file": "tonsure_face.webp",
    "json": "tonsure.json",
-   "frames": 208
+   "frames": 440
   },
   "hermit": {
    "row": "hair",
@@ -506,7 +739,7 @@
    "file": "hermit.webp",
    "face_file": "hermit_face.webp",
    "json": "hermit.json",
-   "frames": 208
+   "frames": 440
   },
   "wild_mane": {
    "row": "hair",
@@ -515,7 +748,7 @@
    "file": "wild_mane.webp",
    "face_file": "wild_mane_face.webp",
    "json": "wild_mane.json",
-   "frames": 208
+   "frames": 440
   },
   "bowl_cut": {
    "row": "hair",
@@ -524,7 +757,7 @@
    "file": "bowl_cut.webp",
    "face_file": "bowl_cut_face.webp",
    "json": "bowl_cut.json",
-   "frames": 208
+   "frames": 440
   },
   "cropped_curls": {
    "row": "hair",
@@ -533,7 +766,7 @@
    "file": "cropped_curls.webp",
    "face_file": "cropped_curls_face.webp",
    "json": "cropped_curls.json",
-   "frames": 208
+   "frames": 440
   },
   "mange": {
    "row": "hair",
@@ -542,7 +775,7 @@
    "file": "mange.webp",
    "face_file": "mange_face.webp",
    "json": "mange.json",
-   "frames": 208
+   "frames": 440
   },
   "salt_skull": {
    "row": "hair",
@@ -551,7 +784,7 @@
    "file": "salt_skull.webp",
    "face_file": "salt_skull_face.webp",
    "json": "salt_skull.json",
-   "frames": 208
+   "frames": 440
   },
   "temple_braids": {
    "row": "hair",
@@ -560,7 +793,7 @@
    "file": "temple_braids.webp",
    "face_file": "temple_braids_face.webp",
    "json": "temple_braids.json",
-   "frames": 208
+   "frames": 440
   },
   "slick_drape": {
    "row": "hair",
@@ -569,7 +802,7 @@
    "file": "slick_drape.webp",
    "face_file": "slick_drape_face.webp",
    "json": "slick_drape.json",
-   "frames": 208
+   "frames": 440
   },
   "french_crop": {
    "row": "hair",
@@ -578,7 +811,7 @@
    "file": "french_crop.webp",
    "face_file": "french_crop_face.webp",
    "json": "french_crop.json",
-   "frames": 208
+   "frames": 440
   },
   "razor_lines": {
    "row": "hair",
@@ -587,7 +820,7 @@
    "file": "razor_lines.webp",
    "face_file": "razor_lines_face.webp",
    "json": "razor_lines.json",
-   "frames": 208
+   "frames": 440
   },
   "stubble": {
    "row": "beard",
@@ -596,7 +829,7 @@
    "file": "stubble.webp",
    "face_file": "stubble_face.webp",
    "json": "stubble.json",
-   "frames": 168
+   "frames": 362
   },
   "full_beard": {
    "row": "beard",
@@ -605,7 +838,7 @@
    "file": "full_beard.webp",
    "face_file": "full_beard_face.webp",
    "json": "full_beard.json",
-   "frames": 206
+   "frames": 436
   },
   "moustache": {
    "row": "beard",
@@ -614,7 +847,7 @@
    "file": "moustache.webp",
    "face_file": "moustache_face.webp",
    "json": "moustache.json",
-   "frames": 13
+   "frames": 20
   },
   "goatee": {
    "row": "beard",
@@ -623,7 +856,7 @@
    "file": "goatee.webp",
    "face_file": "goatee_face.webp",
    "json": "goatee.json",
-   "frames": 114
+   "frames": 241
   },
   "chin_strap": {
    "row": "beard",
@@ -632,7 +865,7 @@
    "file": "chin_strap.webp",
    "face_file": "chin_strap_face.webp",
    "json": "chin_strap.json",
-   "frames": 167
+   "frames": 360
   },
   "mutton_chops": {
    "row": "beard",
@@ -641,7 +874,7 @@
    "file": "mutton_chops.webp",
    "face_file": "mutton_chops_face.webp",
    "json": "mutton_chops.json",
-   "frames": 204
+   "frames": 432
   },
   "horseshoe_moustache": {
    "row": "beard",
@@ -650,7 +883,7 @@
    "file": "horseshoe_moustache.webp",
    "face_file": "horseshoe_moustache_face.webp",
    "json": "horseshoe_moustache.json",
-   "frames": 81
+   "frames": 168
   },
   "pencil_moustache": {
    "row": "beard",
@@ -659,7 +892,7 @@
    "file": "pencil_moustache.webp",
    "face_file": "pencil_moustache_face.webp",
    "json": "pencil_moustache.json",
-   "frames": 1
+   "frames": 2
   },
   "soul_patch": {
    "row": "beard",
@@ -668,7 +901,7 @@
    "file": "soul_patch.webp",
    "face_file": "soul_patch_face.webp",
    "json": "soul_patch.json",
-   "frames": 12
+   "frames": 14
   },
   "patchy_beard": {
    "row": "beard",
@@ -677,7 +910,7 @@
    "file": "patchy_beard.webp",
    "face_file": "patchy_beard_face.webp",
    "json": "patchy_beard.json",
-   "frames": 133
+   "frames": 279
   },
   "long_beard": {
    "row": "beard",
@@ -686,7 +919,7 @@
    "file": "long_beard.webp",
    "face_file": "long_beard_face.webp",
    "json": "long_beard.json",
-   "frames": 205
+   "frames": 434
   },
   "brow_scar": {
    "row": "mark",
@@ -695,7 +928,7 @@
    "file": "brow_scar.webp",
    "face_file": "brow_scar_face.webp",
    "json": "brow_scar.json",
-   "frames": 75
+   "frames": 148
   },
   "cheek_scar": {
    "row": "mark",
@@ -704,7 +937,7 @@
    "file": "cheek_scar.webp",
    "face_file": "cheek_scar_face.webp",
    "json": "cheek_scar.json",
-   "frames": 67
+   "frames": 139
   },
   "lip_scar": {
    "row": "mark",
@@ -722,7 +955,7 @@
    "file": "stitched_gash.webp",
    "face_file": "stitched_gash_face.webp",
    "json": "stitched_gash.json",
-   "frames": 14
+   "frames": 27
   },
   "cheek_burn": {
    "row": "mark",
@@ -731,7 +964,7 @@
    "file": "cheek_burn.webp",
    "face_file": "cheek_burn_face.webp",
    "json": "cheek_burn.json",
-   "frames": 114
+   "frames": 232
   }
  },
  "rows": {
@@ -795,7 +1028,7 @@
  "base": {
   "file": "base.webp",
   "face_file": "base_face.webp",
-  "cells": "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",
+  "cells": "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UQT8AkAALQA1AD8AzAL8Ak8ARQApAEsA3wMsAhgAZgA6AA0A1QDCASMAaAA6AA0A3QBXASQAaQA6AAwApAF8ABoAbAA6AAwACAd8ABgAawA4AAwARAYBACMAbQAtAAwAAwFXASQAaQAsAA0A+gDCARoAaAA2AA0AwAF8ABgAbAA8AAoAaQYBABwAbQA6AAwAXQEBABsAcgA7AA0A2gF8ABgAbAA8AAoAzAQBABoAbgA8AAgAlQABABgAdAA9AAsAHgPqAC4AagAwAAwA6AQBACkAbgA2AAwA2QMBAC4AbwAxAA4ATgPqACYAagA4AAwA+QMsAioAZgA0AAwAFgHCATMAaAAsAA8ASwHCATEAaAAtAA8AKQFXATIAaQArAAwALQaVAjsAYQAlAA8AagaVAjMAYQAsAA4AvQD8AjEAXgAxABEAlgKVAjkAZAAoABMAdgPqAB4AagA2ABAAAQD8AigAXwAuAA0AAQAsAjQAZwAoABAALwSVAigAYwAtABAAnwaVAh8AYQA5ABIAfgHCASQAaAAyABUAXQFXARgAaQA2AA8AUQeVAhwAYAA0AA4AIgd8ABsAawA0ABEApAHCARgAaAA2ABAAwAaVAhoAYQA0ABAAvgHCARgAaAA1ABQAJQQsAi4AZgAsAA0AuQSVAikAYgArAA4A9AF8AC4AbAArABAAPwd8ACYAawAsAA4A0QKVAioAZAAsAAsALQCVAjMAZQArABAAWQSVAjEAYwAsAAsA3AaVAjIAYQAtAA4AVQQsAjsAZgAqAA8AlgPqADMAagArAAwAJAJ8ADEAbAAoAAcAkgQsAjkAZgApAAsAywPqAB4AagA2AAoANwAsAigAZwA0AAwAdwFXATQAaQAuAA0AVwJ8ACgAbAA1AAoA6wEBAB4AcQAyAAUA5AABACQAcwA0AAkAzQQsAhwAZgA3AA0A6wQsAhwAZgA3AA0AYgCVAhwAZQA3AA4ACQUsAhwAZgA3AA0AJwUsAhwAZgA3AA0AgACVAhwAZQA3AA4ARQUsAhwAZgA3AA0AYwUsAhsAZgA3AA0AngCVAhsAZQA3AA4AgAUsAh0AZgA3AA0AnwUsAhwAZgA4AA0ArQFXASMAaQA0AAoA5ASVAhwAYgA3ABEAuwCVAhwAZQA3AA4AvQUsAh8AZgA3AA0AYQAsAiUAZwA3AAwAiAAsAiQAZwA3AAwA2QCVAlIAZQAcAA4A3gUsAhUAZgA6AA0AhwYBABwAbQA6AAYA9QUsAhgAZgA3AA0ArgAsAhgAZwA3AAwAAgWVAhsAYgA3ABEALQGVAiQAZQAvAA4A/QKVAiIAZAAxAA8AIQOVAiMAZAAxAA8ADwYsAhgAZgA3AA0AKQYsAhwAZgA3AA0ARwYsAhgAZgA3AA0A2AHCARwAaAA6AA0AyAAsAhsAZwA6AA4AYQYsAhsAZgA7AA8A5QAsAhwAZwA7AA4A0gFXARwAaQA5AAwA9gHCAR0AaAA5AA0A6wPqAB8AagA4AAsAFQLCARwAaAA6AA0AMwLCAR0AaAA5AA0AUgLCARwAaAA6AA0A8AFXARwAaQA6AAwADATqACAAagA5AAsAUwGVAhwAZQA3ABAAcALCAR8AaAA6AA0AkQLCASEAaAA6AA0ADgJXARoAaQA6AAwALgTqABkAagA6AAsAAwEsAjwAZwAsAA4AZwd8AB0AawA1AAoAegEBABYAcgA8AAMAtALCARgAaAA6AA0AKgJXARgAaQA6AAwARgOVAhwAZAA2ABEAfgYsAh8AZgA3AA8AcQGVAiIAZQA0ABAAlQGVAiEAZQA1ABAAzgLCARgAaAA6AA0A6ALCARoAaAA6AA0ABAPCARgAaAA6AA0AHgPCARYAaAA6AA0AnwYsAhcAZgA6AA8AuAYsAhYAZgA6AA8ANgPCARkAaAA5AA0ARAJXARcAaQA6AAwAXQJXARcAaQA6AAwAhgd8ABkAawA5AAoAUQPCARcAaAA6AA0AagPCARgAaAA6AA0AhAPCARcAaAA6AA0AdgJXARYAaQA7AAwAjgJXARYAaQA8AAwAnQPCARoAaAA2AA0AuQPCARsAaAA6AA0A1gPCARsAaAA7AA0ApgJXARUAaQA8AAwAvQJXARYAaQA8AAwA8wPCARcAaAA5AA0ACQQBAB4AbwAyAAYACgEBABcAcwA5AAIADATCARoAaAA6AA0AKATCARoAaAA7AA0ARATCASAAaAA1AA0A0AYsAhwAZgA6AA8AuAGVAhsAZQA6ABAA1QGVAhsAZQA7ABAAZgTCARcAaAA6AA0AfwTCARkAaAA6AA0AmgTCARgAaAA6AA0AgQJ8ABkAbAA7AAwASQTqABoAagA5AA4AZQTqABsAagA5AA4AnAJ8ABwAbAA5AAwAugJ8ABgAbAA7AAwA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",
   "face_cells": "AQABAHoArQARABgAfQABAHYArQARABgA9QABAHYArQAVABgAbQEBAHoArQARABgAAQCwAHoArQARABgAfQCwAHoArQARABgA+QCwAHoArQARABgA"
  },
  "tiles": {
@@ -1096,6 +1329,36 @@
   ],
   "how": "a fight cell pixel (cx, cy) is the kit body box pixel (cx + origin[0], cy + origin[1])"
  },
- "idles": [],
- "bytes": 2782552
+ "idles": [
+  "C",
+  "R_out",
+  "R_mid",
+  "R_in",
+  "L_out",
+  "L_mid",
+  "L_in",
+  "lookL_h",
+  "lookL",
+  "lookR_h",
+  "lookR",
+  "roll_up",
+  "roll_back",
+  "roll_down",
+  "scratch_h",
+  "scratch_a",
+  "scratch_b",
+  "stretch_h",
+  "stretch_up",
+  "stretch_side",
+  "smoke_h",
+  "smoke_mouth",
+  "smoke_exhale",
+  "lean_h",
+  "lean",
+  "lean_look",
+  "strap_reach",
+  "strap_up",
+  "strap_down"
+ ],
+ "bytes": 5523520
 }
