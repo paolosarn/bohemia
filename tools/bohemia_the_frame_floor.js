@@ -140,11 +140,17 @@ async function measure(opts) {
       const f = await waitFor(fightFrame, 150000);
       if (!f) { out.stretches.push({ name: 'a fight, ' + n + ' of theirs', missing: true, band }); continue; }
       const men = await f.evaluate(() => ({ mine: FIGHT.S.units.filter(u => u.side !== 'them').length, theirs: FIGHT.S.units.filter(u => u.side === 'them').length })).catch(() => null);
+      /* THE DIVE IS OVER FIRST (PLUMBER 18, 12/6): the stalls of 9 to 21 s this tool read inside the fights were the way in, not the
+         fight: the dive's exposure (slices/bohemia_motion.js lumOf) reads two pictures back off the GPU, and the page waits for every
+         frame the GPU still has queued (a trace: GetImageData -> ReadbackImagePixels -> WaitForGetOffset, 20,611 ms on this box's
+         SwiftShader). The fight is measured once the dive is off; the read-back is ask row 994 (MOTION) */
+      const diveMs = Date.now(); await waitFor(() => p.evaluate(() => { const B = window.BohemiaMotion; return !(B && B.dive && B.dive.state && B.dive.state() !== 'off'); }), 90000);
+      const diveWait = Date.now() - diveMs;
       await sleep(3000);
       await f.evaluate(() => { const b = document.getElementById('bauto'); if (b && !/ON|STOP/i.test(b.textContent)) b.click(); }).catch(() => {});
       await sleep(2500);
       const s = await stretch(d, cdp, 'a fight on AUTO, ' + n + ' of theirs', secs, null, opts.ref);
-      s.men = men; s.over = await f.evaluate(() => !!FIGHT.S.over).catch(() => null);
+      s.men = men; s.diveWaitMs = diveWait; s.over = await f.evaluate(() => !!FIGHT.S.over).catch(() => null);
       out.stretches.push(s);
       /* home: the fight ended by the game's own end (every one of theirs down), the spoils left, back on the map */
       const still = await fightFrame();

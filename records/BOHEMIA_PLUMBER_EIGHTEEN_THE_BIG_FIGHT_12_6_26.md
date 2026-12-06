@@ -165,3 +165,17 @@ Plant window.__DEPTH_POINT_BY_POINT.
    (the longest-task observer saw none of them: not one JavaScript task). A trace OF THE STALL ITSELF next (Tracing on before the third
    fight, the slices over 2 s named): a read-back the GPU process makes the page wait on (this box's SwiftShader), or a collection.
 5. PLUMBER 17's (b) to (e) stand.
+
+## 7. THE STALLS, FOUND (round one, after BUILD 12/6zzzo)
+
+A trace of the stall itself (scratchpad stalltrace.js: the cheap laptop, the valley pinned, 20 of theirs, Tracing on from the fight's
+first frame): ONE task of 20,782 ms on the page's thread, all of it one call: GetImageData -> RasterImplementation::ReadbackImagePixels
+-> CommandBufferHelper::Finish -> WaitForGetOffset (20,611 ms), from slices/bohemia_motion.js lumOf (MOTION's way in, THE SCAN MAKES THE
+BOARD: the camera's exposure measured as the two pictures' brightness, a 12 x 12 copy of each read back). A read-back of a picture the
+GPU holds makes the page wait for EVERY frame the GPU still has queued: on this box's SwiftShader, under the fight's first heavy frames,
+10 to 21 s; on a phone or a laptop's real graphics a much shorter wait, but the same kind of hitch rule 480(c) counts, on the frame the
+board lands. It landed inside the fights' measured stretches because the tool pressed AUTO 3 s after the fight's page was up, with the
+dive still turning: the fight is now measured once the dive is off (tools/bohemia_the_frame_floor.js waits on BohemiaMotion.dive.state()).
+ASK (MOTION): the exposure without a read-back: the board's brightness the fight already knows (its ground's per-tile light, UI.groundLum,
+read once at the bake) and the map's from the map's own day and night, or a measure made off the frame before the dive starts; the
+plant is a read-back left in (THE FRAME WALK's R3 already holds the pictures made once to that rule).

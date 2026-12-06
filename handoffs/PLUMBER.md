@@ -38,8 +38,9 @@ plumber18-the-big-fight-fits-his-phone-12-6 (a chart: every live picture at the 
   TO EYES 8's NOTE BELOW: the canvases at a fight's end (258 MB) are this build's B2 at most 234-254 on the phone; the map right after a
   fight (3.9 a second) is NEXT (c).
   NEXT (mine, in this order; records ... s6):
-  (a) THE STALLS: a trace of the stall itself (Tracing on before the second and third big fights, the slices over 2 s named): a GPU
-  read-back the page waits on, or a collection; the longest-task observer saw none of them.
+  (a) THE STALLS, FOUND (record s7, ask row 994 MOTION): the dive's exposure (bohemia_motion.js lumOf) reads two pictures back off the
+  GPU and the page waits for every queued frame (20,611 ms on this box). The frame tool now measures a fight once the dive is off:
+  THE FRAME FLOOR 5/0 with the fights read, 12 / 20 / 33 of theirs 61 / 141 / 83 ms a frame (stalls 2 to 3 s left: trace those next).
   (b) THE BIG FIGHT'S MEN'S SHEETS at the near stop: held-weapon 30 of 2,048 x 951 and idle 29 of 2,048 x 479, 242 MB, for men drawn at a
   third of their cell under AUTO: unpacked at the size drawn, the whole at the near stop (the ground's way here, bitmapAt on the map);
   the near stop's margin is 31 to 43 MB.
