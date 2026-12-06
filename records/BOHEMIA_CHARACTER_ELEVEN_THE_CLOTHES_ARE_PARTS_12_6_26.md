@@ -72,6 +72,16 @@ THE RESEARCH AND THE DESIGN, written first (rule 556): records/BOHEMIA_CHARACTER
 - Looked at as a stranger (the screenshots behind the VOTE card): on a phone the mirror keeps most of the glass and the five
   outfits stand on one line; on a laptop they stand big on one line beside the mirror, each drawn at whole pixels.
 
+## 5b. PLAYED ON THE REAL DEMO AFTER THE SHIP: HIS FIGURE ON THE CREW SCREEN WAS AN EMPTY BOX (a second build)
+- MEASURED (a stranger's new game, the Faithful on a phone, the crew screen in the town): the made man's figure between his
+  slots was a dark empty box and his card at the top an empty square. THE CAUSE, in this lane's hooks: the crew screen asks
+  BohemiaRigBodies.has('main') once, as it opens, before the kit has composed his sheets on that page (about a second); has()
+  said no, so the screen made a face box instead of a figure and never asked again; BohemiaCrewFaces.draw('main') the same.
+- THE FIX AT THE ROOT (engine/bohemia_rig_bodies.js, engine/bohemia_crew_faces.js): the made man is HERE the moment he is on the
+  record; image() and draw() hand his picture over the moment it is composed (BohemiaManKit.whenReady). No screen changed.
+- PROOF: before, no figure canvas for 'main' at all; after, his figure holds 2,322 pixels within six seconds (the Faithful,
+  a phone) and wears his gear (the Lone Wolf, a laptop). MAKE YOUR MAIN GUY's M3 now asks for it (his figure's pixels).
+
 ## 6. NOT DONE, MEASURED, SAID
 - FACE SHAPES: all 20 of the book's shapes move the hairline (FACE LENGTH, FOREHEAD, CRANIUM) AND the jawline (JAW, CHIN,
   CHEEKS, MOUTH WIDTH); not one leaves either alone. Every cut, beard and mark is fitted to YOU's skull, so a shape needs its

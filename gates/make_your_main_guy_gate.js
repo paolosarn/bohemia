@@ -15,7 +15,8 @@
         (AMENDED 12/6 by CHARACTER ELEVEN, rule 518(a): the chair opens on CLOTHES, so a real tap on HAIR first; his clothes one tap too)
      M3 *** WHAT HE PICKS IS THE MAN *** (the Faithful on the phone, the Lone Wolf on the computer): the parts in the mirror and the
         name he typed are written once (bohemia.main.v1: look 'main', his parts), and that man, by that name, is the first man of the
-        tape, the main man of the crew screen and his main man in a real fight, every one drawn from his parts (engine/bohemia_man_kit.js)
+        tape, the main man of the crew screen and his main man in a real fight, every one drawn from his parts (engine/bohemia_man_kit.js);
+        (CHARACTER ELEVEN 12/6) his standing figure on the crew screen holds his pixels within six seconds (it was an empty box, measured)
      M4 *** GO AT ONCE KEEPS HIS ORIGIN'S MAN *** (the water truck): the record says 'you', YOU, not made; the tape and the crew
         screen show the origin's own man
      M5 THE BENCH IS UNTOUCHED: the checkers' valley (the dark lifted) opens with no chair and no record
@@ -112,7 +113,16 @@ const rosterFrame = (P) => P.frames().find(f => /ROSTER_SCREEN/.test(f.url()));
         const rf = rosterFrame(P); g.rfs = !!rf;
         /* the crew screen's own hand-over (YOU first, the fight's order) and what it draws: his face and his body by his look, his name on his card */
         g.crew = rf ? await rf.evaluate(() => { const co = (window.__HANDOVER && window.__HANDOVER.company) || [], txt = document.body.innerText;
-          return co.map((m, i) => ({ name: m.name, look: m.look, main: i === 0, drawn: document.querySelectorAll('canvas[data-look="' + m.look + '"]').length, named: txt.indexOf(m.name) >= 0 })); }).catch((e) => { g.crewErr = String(e.message).slice(0, 160); return null; }) : null;
+          return co.map((m, i) => ({ name: m.name, look: m.look, main: i === 0, drawn: document.querySelectorAll('canvas[data-look="' + m.look + '"]').length, named: txt.indexOf(m.name) >= 0,
+            /* CHARACTER ELEVEN 12/6: the pixels his standing figure holds (a figure asked for before his sheets were made was left blank) */
+            body: [...document.querySelectorAll('canvas.rbody[data-look="' + m.look + '"]')].map(c => { try { const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let n = 0; for (let q = 3; q < d.length; q += 4) if (d[q]) n++; return n; } catch (e) { return -1; } })[0] })); }).catch((e) => { g.crewErr = String(e.message).slice(0, 160); return null; }) : null;
+        /* CHARACTER ELEVEN 12/6: his standing figure on the crew screen holds his pixels (the screen asked before his sheets were made
+           and kept an empty box, measured); given up to six seconds, as a phone composes him */
+        if (rf && g.crew && g.crew[0] && g.crew[0].look === 'main') for (let i = 0; i < 24; i++) {
+          g.crew[0].body = await rf.evaluate(() => [...document.querySelectorAll('canvas.rbody[data-look="main"]')].map(c => { const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let n = 0; for (let q = 3; q < d.length; q += 4) if (d[q]) n++; return n; })[0]).catch(() => -1);
+          if (g.crew[0].body > 0) break; await P.waitForTimeout(250); }
+        if (SHOTS && rf) { const u = await rf.evaluate(() => { const c = document.querySelector('canvas.rbody[data-look="main"]'); return c ? c.toDataURL('image/png') : null; }).catch(() => null);
+          if (u) require('fs').writeFileSync(path.join(SHOTS, 'main_guy_figure_' + origin + '.png'), Buffer.from(u.split(',')[1], 'base64')); }
         g.lead = await sf.evaluate(() => { try { return BohemiaSettlement.lead().look; } catch (e) { return 'threw ' + e; } }).catch(() => null);   /* the man who walks the town for him */
         if (SHOTS) await P.screenshot({ path: path.join(SHOTS, 'main_guy_crew_' + origin + '.png') });
       }
@@ -153,9 +163,9 @@ const rosterFrame = (P) => P.frames().find(f => /ROSTER_SCREEN/.test(f.url()));
         g.one.on && g.one.hair === g.one.want && g.one.man === 'main' && g.one.moved === 0 && g.one.grew === 0 && g.two.colour.got === g.two.colour.v && g.two.skin.got === g.two.skin.v && g.two.outfit.got === g.two.outfit.v && g.dice.changed >= 2, JSON.stringify({ one: g.one, two: g.two, dice: g.dice }));
       const nm = g.mirror.typed;
       const tape0 = intro[0] || {}, fight0 = (g.fight || []).filter(u => u.main)[0] || (g.fight || [])[0] || null;
-      ok('*** M3 WHAT HE PICKS IS THE MAN *** (' + g.origin + ', ' + g.profile + '): the mirror\'s man (' + g.mirror.man + ', his body and face from the kit: ' + g.mirror.body + ', ' + g.mirror.face + ') named ' + nm + ' is written once (' + rec.look + ', ' + rec.name + '), the tape\'s first man (' + tape0.look + ', ' + tape0.name + '), the crew screen\'s main man (' + (main ? main.look + ', ' + main.name + ', drawn ' + main.drawn : 'none') + '), the town\'s lead (' + g.lead + ') and his main man in a fight (' + (fight0 ? fight0.look + ', ' + fight0.name : 'none') + ')',
+      ok('*** M3 WHAT HE PICKS IS THE MAN *** (' + g.origin + ', ' + g.profile + '): the mirror\'s man (' + g.mirror.man + ', his body and face from the kit: ' + g.mirror.body + ', ' + g.mirror.face + ') named ' + nm + ' is written once (' + rec.look + ', ' + rec.name + '), the tape\'s first man (' + tape0.look + ', ' + tape0.name + '), the crew screen\'s main man (' + (main ? main.look + ', ' + main.name + ', drawn ' + main.drawn + ', his figure ' + main.body + ' px' : 'none') + '), the town\'s lead (' + g.lead + ') and his main man in a fight (' + (fight0 ? fight0.look + ', ' + fight0.name : 'none') + ')',
         g.mirror.man === 'main' && g.mirror.body === 'kit' && g.mirror.face === 'kit' && rec.look === 'main' && rec.name === nm && rec.made === true && JSON.stringify(rec.parts) === JSON.stringify(g.mirror.parts)
-        && tape0.look === 'main' && tape0.name === nm && !!main && main.look === 'main' && main.name === nm && main.drawn > 0 && main.named && !!fight0 && fight0.look === 'main' && fight0.name === nm
+        && tape0.look === 'main' && tape0.name === nm && !!main && main.look === 'main' && main.name === nm && main.drawn > 0 && main.named && main.body > 0 && !!fight0 && fight0.look === 'main' && fight0.name === nm
         && g.lead === 'main', JSON.stringify({ crew: (g.crew || []).slice(0, 3), lead: g.lead, fight: (g.fight || []).slice(0, 2) }));
     } else {
       const tape0 = intro[0] || {};

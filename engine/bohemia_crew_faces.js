@@ -39,7 +39,7 @@
   }
   /* THE MAN IS PARTS (CHARACTER TEN, rule 518): the made man, 'main', talks with the face composed from his own parts
      (engine/bohemia_man_kit.js); until his parts are put together on this page he has no face here, never a stranger's */
-  function made(look) { var M = look === 'main' && root.BohemiaManKit; return !!(M && M.ready()); }
+  function made(look) { var M = look === 'main' && root.BohemiaManKit; return !!(M && (M.ready() || M.record())); }   /* on the record = here (CHARACTER ELEVEN: draw waits for his face) */
   function has(look) { return LOOKS.indexOf(look) >= 0 || rolled(look) || made(look); }
   /* RUN TWO [every speaker has a face], 10/18: a look PORTRAIT adds to its manifest wears its face the moment the file
      says so (the faction looks the street wears are next on PORTRAIT's board) */
@@ -88,6 +88,8 @@
   }
   function draw(x, look, size, onMiss) {
     size = size || SIZE;
+    /* the made man asked for before his face is composed: drawn the moment it is (CHARACTER ELEVEN 12/6: a screen asked once and kept an empty box) */
+    if (look === 'main' && root.BohemiaManKit && !root.BohemiaManKit.ready() && made(look)) { root.BohemiaManKit.whenReady(function () { draw(x, look, size, onMiss); }); return true; }
     var u = src(look, 'rest', size);
     if (!u) { if (onMiss) onMiss(); return false; }
     image(u, function (im) {

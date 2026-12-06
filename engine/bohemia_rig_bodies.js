@@ -48,7 +48,10 @@
   var FIG_H = 108;
   /* THE MAN IS PARTS (CHARACTER TEN, rule 518): the made man's eight standing turns, composed from his own parts on this page */
   function kitStill(look, turn) { var M = look === 'main' && root.BohemiaManKit; return M && M.ready() ? (M.stills()[TURNS.indexOf(turn) >= 0 ? turn : 'S'] || null) : null; }
-  function has(look) { return LOOKS.indexOf(look) >= 0 || !!person(look) || !!kitStill(look, 'S'); }
+  /* CHARACTER ELEVEN 12/6, MEASURED on the demo: the crew screen asked has('main') before his sheets were composed, heard no, and
+     drew an empty box for good. He is here the moment he is on the record; his picture is handed over the moment it is made */
+  function kitMan(look) { var M = look === 'main' && root.BohemiaManKit; return !!(M && (M.ready() || M.record())); }
+  function has(look) { return LOOKS.indexOf(look) >= 0 || !!person(look) || kitMan(look); }
   function src(look, turn) {
     if (look === 'main') return null;   /* the made man is composed, never a file: image() and standing() hand him over */
     if (!has(look)) return null;
@@ -65,7 +68,8 @@
     im.addEventListener('error', function () { cb(null); });
     return im;
   }
-  function image(look, turn, cb) { if (look === 'main') { var k = kitStill(look, turn); cb(k); return k; } var u = src(look, turn); if (!u) { cb(null); return null; } return load(u, cb); }
+  function image(look, turn, cb) { if (look === 'main') { var k = kitStill(look, turn); if (k || !kitMan(look)) { cb(k); return k; }
+      root.BohemiaManKit.whenReady(function () { cb(kitStill(look, turn)); }); return null; } var u = src(look, turn); if (!u) { cb(null); return null; } return load(u, cb); }
   function gangLook(look) { var g = String(look || '').replace(/^faction_/, ''); return /^faction_/.test(look) && GANGS.indexOf(g) >= 0 ? g : null; }
   /* a rolled person names his own gang ('town' for the place's people) */
   function gangOf(look) { var p = person(look); return p ? p.gang : gangLook(look); }
