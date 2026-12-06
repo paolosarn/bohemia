@@ -68,6 +68,7 @@ async function crewScreen(d, mouse) {
   if (!rf) return { tapped, man: null };
   await rf.waitForFunction(() => window.BohemiaRosterScreen && BohemiaRosterScreen.state.ready && BohemiaRosterScreen.state.crew.length > 0, null, { timeout: 30000 }).catch(() => {});
   await p.waitForTimeout(1200);
+  await rf.evaluate(() => { const b = document.querySelector('#views button[data-view="man"]'); if (b) b.click(); }).catch(() => {}); await p.waitForTimeout(400);   /* RE-AIMED 12/6 BY UI TEN (rule 549): his stars and his perks are read on STATS */
   const man = await rf.evaluate(() => { const m = BohemiaRosterScreen.state.crew[0]; if (!m) return null; const id = it => it ? it.id : null, nm = it => it ? it.name : null;
     const txt = document.body.innerText, rows = [...document.querySelectorAll('.stats [data-stat], .stats > *')];
     /* a star is UI's drawn icon (.bmstar, BohemiaMaterials.stars) or the plain glyph before the materials load */
@@ -75,7 +76,7 @@ async function crewScreen(d, mouse) {
     return { name: m.name, level: m.level, stats: m.stats, stars: m.stars, perks: m.perks, points: m.points, pain: m.pain, crew: BohemiaRosterScreen.state.crew.length,
       gear: { main: id(m.gear.main), off: id(m.gear.off), body: id(m.gear.body), head: id(m.gear.head), bag1: id(m.gear.bag1) },
       names: { main: nm(m.gear.main), off: nm(m.gear.off), body: nm(m.gear.body), head: nm(m.gear.head), bag1: nm(m.gear.bag1) },
-      levelShown: /LEVEL 4\b/.test(txt), lineShown: txt.indexOf((m.pain || '').slice(0, 30)) >= 0, starsDrawn, perksShown: /BUILT LIKE A DOOR/.test(txt) && /HARD HEAD/.test(txt) && /CARRIES THE WEIGHT/.test(txt), recoverShown: /CATCH YOUR BREATH/.test(txt), rows: rows.length }; });   /* RUN TWO 10/26 rule 231(b): the door's gift, Recover, by its draft name */
+      levelShown: /LEVEL 4\b/.test(txt), lineShown: txt.indexOf((m.pain || '').slice(0, 30)) >= 0, starsDrawn, perksShown: (m.perks || []).length > 0 && (m.perks || []).every(id => !!document.querySelector('#ptree .pk.had[data-perk="' + id + '"]')), recoverShown: [...document.querySelectorAll('#ptree .pk.had')].some(e => /catch your breath/i.test(e.getAttribute('aria-label') || '')), rows: rows.length }; });   /* RE-AIMED 12/6 BY UI TEN (VAMILY rule 543): his perks are stamped squares on his tree (their names on the square and in the line on a tap), no longer a printed list */   /* RUN TWO 10/26 rule 231(b): the door's gift, Recover, by its draft name */
   return { tapped, man, rf };
 }
 

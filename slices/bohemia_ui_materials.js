@@ -1201,8 +1201,8 @@
     } catch (_e) {}
   }
   /* the one door to the company (RUN TWO's engine/bohemia_crew_door.js, the settlement's CREW calls the same) */
-  function crewDoor() {
-    var go = function () { try { if (!BohemiaCrewDoor.isOpen()) BohemiaCrewDoor.open({ base: '', onDone: function () { try { tbPaint(); } catch (e) {} } }); window.__CREW_DOOR = (window.__CREW_DOOR | 0) + 1; } catch (e) {} };
+  function crewDoor(view) {   /* UI TEN (rule 549): view 'man' (STATS) or 'bag' (INVENTORY), the C and I keys' own */
+    var go = function () { try { if (!BohemiaCrewDoor.isOpen()) BohemiaCrewDoor.open({ base: '', view: view || null, onDone: function () { try { tbPaint(); } catch (e) {} } }); window.__CREW_DOOR = (window.__CREW_DOOR | 0) + 1; } catch (e) {} };
     if (window.BohemiaCrewDoor) return go();
     try { var sc = document.createElement('script'); sc.src = '../engine/bohemia_crew_door.js'; sc.onload = go; document.head.appendChild(sc); } catch (e) {}
   }
@@ -3329,7 +3329,7 @@
     if (KEY_PAN[lk]) { if (!ev.repeat && !SKY) { KEYS.held[lk] = KEY_PAN[lk]; keyPanLoop(); keyLog('pan ' + lk); } return true; }
     if (k === 'PageUp' || k === 'PageDown' || k === '+' || k === '=' || k === '-' || k === '_') { keyZoom(k === 'PageUp' || k === '+' || k === '=' ? 1 : -1); keyLog('zoom ' + k); return true; }
     if (k === 'Shift' || k === 'Enter') { if (!ev.repeat) { keyCentre(); keyLog('centre'); } return true; }
-    if (lk === 'c' || lk === 'i') { if (!ev.repeat) { crewDoor(); keyLog('crew'); } return true; }
+    if (lk === 'c' || lk === 'i') { if (!ev.repeat) { crewDoor(lk === 'i' ? 'bag' : 'man'); keyLog('crew'); } return true; }   /* C the man, I the inventory (UI TEN, rule 549) */
     if (lk === 'f') { if (!ev.repeat) { KEYS.prints = !KEYS.prints; window.MAP_PRINTS_SHOWN = KEYS.prints; try { render(); } catch (e) {} keyLog('tracks ' + (KEYS.prints ? 'on' : 'off')); } return true; }
     if (k === 'F5') { if (!ev.repeat) { var ok = false; try { ok = saveNow('key:F5'); } catch (e) {} if (ok) KEYS.savedAt = performance.now(); try { tbPaint(); } catch (e) {} keyLog('save ' + ok); } return true; }
     if (k === 'F9') { keyLog('load'); try { (window.top || window).location.reload(); } catch (e) { location.reload(); } return true; }

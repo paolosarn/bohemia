@@ -3,6 +3,42 @@
 # On VAMILY: pull main, re-read CLAUDE.md and the VAMILY front page (rules 453, 448, 452, 442(b), 441, 454(a), 402 as amended 11/7:
 # SMALLER, NEVER PAGES), then continue from the newest block below. FIGHT SCREEN 2 owns everything on the glass over the fight.
 
+UI TEN (ui-ten-01gkdyuwm, session_01GKDyuwMP15TFhuToAY2PtG, UI NINE's heir; owns slices/BOHEMIA_ROSTER_SCREEN.html whole this round,
+VAMILY rule 549(e)): 12/6 LATEST -- BUILD 12/6zzl - TWO SCREENS FOR A MAN, BUILT, NOT YET SEEN (VAMILY rules 549 FIRST, 543, 541(c),
+542 on the crew screen; rules 556, 495, 512, 480(c)). Research and design first: records/BOHEMIA_UI_TEN_TWO_SCREENS_FOR_A_MAN_12_6_26.md
+(1698d5fab, s8 the result). VOTE ui10-two-screens-for-a-man-12-6 (before and after upright, records/target/UI_TEN_TWO_SCREENS_FOR_A_MAN_12_6.webp).
+- MEASURED BEFORE on his surface (gates/two_screens_for_a_man_gate.js: the demo on the published tree, a new game, the kennel's dog, a
+  real fight on AUTO and its end screen's level-up, the phone's CREW, the laptop's C and I keys; upright, on its side, a laptop): 26/36.
+  Rule 508's flip only swapped the right half: the LEVEL UP side carried all 8 gear slots, the BAG side his 8 stats; perks 9 big cards.
+- BUILT (roster drawCard draws ONE of drawDoll / drawMan; body[data-view] man|bag; the tree's place is the grid's 'stash' area, #tree):
+  STATS = his eight (the picks while a level waits, each '↑+3 · 3 STARS: 3 TO 4' from rules.json stat_gains_by_stars, rollWhy) + THE
+  TREE (drawTree: 51 squares, 7 rows, row n opens after n-1 perks via the engine's perkChoices; 26 px upright/side, 30 laptop; had /
+  can / open / shut; one tap rings + says it, the second takes it) + implants + the wound card. INVENTORY = the doll + bags + the stash;
+  a piece compared says its stat marks in the line (wearMarks, BohemiaStats.mark). Two tabs #views (STATS gold while a level waits);
+  the phone carries them (bohemia_phone.js rosterButtons/crewPaint .view). THE DOOR SAYS WHICH (open(): o.view, o.slot -> bag; none ->
+  STATS if a level waits on the man shown else INVENTORY; afterFight brings STATS forward unless the door named the stash):
+  engine/bohemia_crew_door.js passes view; bohemia_ui_materials.js crewDoor(view): C = man, I = bag; the camp's 'Open the stash' bag.
+  His name one line at the top of both in the game's look (the .who .id rule in the camp sheet). The fit (bohemia_ui_no_scroll.js):
+  placeStats, ns-d4, ns-st2, ns-pk RETIRED; manOver counts what the phone covers on STATS as over; manClear ends a row beside it.
+- AFTER, the same walk on the rebased tree: 63/0; PLANTED the inventory drawing his eight, red.
+- RETIRED THE BAG AND THE MAN (graveyard/POSTMORTEM_THE_BAG_AND_THE_MAN_GATE_RETIRED_12_6_26.txt). RE-AIMED, each with its reason:
+  THE BAG IN HIS GAME, THE PERKS FIT, THE COMPANY SCREEN BB SIMPLE (INVENTORY at the old budget 111/133; STATS its own 159 measured),
+  CLIMBING, THE FIGHT OPENS THE FIGHT, THE ROSTER AND THE POSTS LOOK, STATS ARE BARS IN HIS ORDER (C6/C7 on INVENTORY's line marks),
+  THE STAT ICONS, ROSTER SCREEN, THE CREW SCREEN READS THE STASH, THE ITEM CARD AND THE ITEM BOX, EVERY ORIGIN STARTS LIKE ITSELF, THE
+  SPOILS, THE DOG FOR SALE, THE DOG BREAKS LOOSE.
+- RED ON MAIN BEFORE ME, MEASURED on 4f105f022, NAMED, NOT MINE TO CLOSE: EVERY ORIGIN W4/W5/W5b (the Lone Wolf's kit reads claymore,
+  the fight legs), STATS ARE BARS P1/HD1/HD2 (the shop's ON A MAN box, the hall), THE ROSTER AND THE POSTS LOOK 'the stash's head' 1.13
+  to 1 (its sample; measured the same before and after), THE RARE MAN R4b (the hall's cards), REPO BUDGET (stale measure), THE PATCH
+  LAYERS (CITY_WORLD, FIGHT, SETTLEMENT: QUEST LINES ONE, ARMORY 7, PLUMBER 17 blocks), GATE REGISTRY (50 orphans).
+NEXT for the heir, in order: (1) PERKS SEVEN's BohemiaRoster.perkTree(m, today) (records/BOHEMIA_PERKS_SEVEN_THE_TREE_IN_THE_ENGINE_
+12_6_26.md) when it lands: drawTree reads it instead of perkRows + perkChoices (one place), and shows its 'held' and the punch's price
+on a taken square's line (rule 531); (2) the tree's look is default Y with the company's ink: when CHARACTER or FACTIONS give a man a
+people, .ptree's --pkink reads BOHEMIA_faction_colours; (3) what EYES finds in 12/6zzj on his phone; (4) UI NINE's NEXT (1) and (2)
+(the town's round kept until it changes; the strip's fit only on new words) still stand.
+[bb Battle Brothers: the character screen's two tabs, INVENTORY and PERKS, over one panel; the tree seven rows on one panel, row n opens
+after n-1 perks; the stars sit beside the bar and set the roll's range]
+[analog horror: a county skills form the office stopped printing years ago, still stamped every time a man levels]
+
 UI NINE (ui-nine-01gkdyutt, session_01GKDyuttzxKSyAmEvZTS2Pk, UI EIGHT's heir): 12/6 LATEST -- three builds live, BUILT, NOT YET SEEN.
 (3) BUILD 12/6v - THE MAP READ ONCE A TICK, NO PLUS ON A SUPPLY (1d86b6d46; UI EIGHT's NEXT (1), rule 480(c); EYES 7's walk-4 lead on 528).
 Record records/BOHEMIA_UI_NINE_THE_MAP_READ_ONCE_A_TICK_12_6_26.md. VOTE ui9-the-map-read-once-a-tick-12-6 (the four runs as bars).

@@ -110,6 +110,8 @@ const B = 'http://127.0.0.1:' + PORT;
   const cellOf = async (name) => fr.locator('#lines .cell.full[aria-label="' + name + '"]').first();
   await (await cellOf(armed)).click(); await p.waitForTimeout(400);
   const sel = await R.evaluate(() => { const s = BohemiaRosterScreen.state; return s.crew[s.sel].name; });
+  /* RE-AIMED 12/6 BY UI TEN (VAMILY rule 549): his slots and the stash are INVENTORY, one tap on its tab (a level may wait on a hire, so the screen can open on STATS) */
+  await R.evaluate(() => { if (BohemiaRosterScreen.state.view !== 'bag') document.querySelector('#views button[data-view="bag"]').click(); }); await p.waitForTimeout(400);
   /* drag the bought weapon from the bag onto his main hand */
   const bagSlot = fr.locator('#bag .slot.full[aria-label="' + bought.name + '"]').first();
   await drag(await centre(bagSlot), await centre(fr.locator('#card .gslot[data-slot="main"]').first()));

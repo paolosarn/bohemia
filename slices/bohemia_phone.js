@@ -365,8 +365,8 @@
      on the phone'): the company screen's DONE and its stash's tabs (the perk to pick, ALL, WEAPONS, ARMOUR..., SORT) are the phone's
      while the screen is up, read here and pressed through the screen's own buttons (one handler each; their copies step off the glass,
      286(b)). The men, their slots and the stash's pockets stay on the screen: they are the screen's own things, as a town's buildings */
-  /* UI SIX __THE_BAG_AND_THE_MAN__ (rule 508): the screen's BAG / LEVEL UP flip (#viewflip, in its top bar) first, then the stash's tabs */
-  function rosterButtons(t) { var vf = document.getElementById('viewflip'); return (vf ? [vf] : []).concat([].slice.call(t.querySelectorAll('button'))); }
+  /* UI TEN __TWO_SCREENS_FOR_A_MAN__ (rule 549): the screen's two tabs, STATS and INVENTORY (#views, in its top bar), first, then the stash's tabs */
+  function rosterButtons(t) { return [].slice.call(document.querySelectorAll('#views button')).concat([].slice.call(t.querySelectorAll('button'))); }
   P.roster = function () {
     var d = document.getElementById('done'), t = document.getElementById('tabs'); if (!d || !t || !document.getElementById('bag')) return null;
     var ti = document.getElementById('title'), n = t.querySelector('.n');
@@ -376,7 +376,7 @@
     var xi = document.querySelector('#card .xpbar i'), tr = cq('.trait');
     var man = { name: cq('.nm'), sub: cq('.sub'), tally: cq('.ktally'), trait: tr ? tr.split(/\s{2,}/)[0] : '', xp: xi ? (parseFloat(xi.style.width) || 0) / 100 : null };
     return { man: man, title: ti ? String(ti.textContent || '').replace(/\s+/g, ' ').trim() : '', n: n ? String(n.textContent || '').trim() : '',
-      tabs: rosterButtons(t).map(function (b, i) { return { i: i, t: String(b.textContent || '').replace(/\s+/g, ' ').trim(), on: b.classList.contains('on'), perk: b.id === 'pick' || b.classList.contains('perk'), off: !!b.disabled }; }) };
+      tabs: rosterButtons(t).map(function (b, i) { return { i: i, t: String(b.textContent || '').replace(/\s+/g, ' ').trim(), on: b.classList.contains('on'), perk: b.id === 'pick' || b.classList.contains('perk'), off: !!b.disabled, view: b.dataset.view || null }; }) };
   };
   P.rosterPress = function (k) {
     try { var d = document.getElementById('done'), t = document.getElementById('tabs');
@@ -544,7 +544,7 @@
       +   'html.boh-phone-on.boh-phone-left body:has(#bag) #stash{padding-left:calc(var(--boh-phone-gap-l) + 6px)!important}'
       +   'html.boh-phone-on body:has(#bag) #tabs{flex-wrap:wrap!important;row-gap:3px}}'
       /* ask 281: the company screen's DONE and its stash's tabs are on the phone (the phone's YOUR COMPANY face); the stash's count stays */
-      + 'html.boh-phone-on body:has(#bag) #done,html.boh-phone-on body:has(#bag) #tabs button,html.boh-phone-on body:has(#bag) #viewflip{display:none!important}';   /* UI SIX (rule 508): the BAG / LEVEL UP flip too */
+      + 'html.boh-phone-on body:has(#bag) #done,html.boh-phone-on body:has(#bag) #tabs button,html.boh-phone-on body:has(#bag) #views{display:none!important}';   /* UI TEN (rule 549): the STATS / INVENTORY tabs too */
     var st = document.createElement('style'); st.id = 'bohphone-local'; st.textContent = css;
     (document.head || document.documentElement).appendChild(st);
   }
@@ -836,6 +836,7 @@
       + '#bohphone .ctabs button{padding:0 3px;margin:0;border:0;cursor:pointer;color:#1f1710;font:8px "BohemiaCasing",ui-sans-serif,sans-serif;letter-spacing:.8px;white-space:nowrap;overflow:hidden;' + kit('tin', 0.5) + '}'
       + '#bohphone .ctabs button.on{' + kit('tin_amber', 0.5) + '}'
       + '#bohphone .ctabs button.perk{color:#f6cf74;' + kit('well', 0.5) + '}'
+      + '#bohphone .ctabs button.view{letter-spacing:.2px}#bohphone .ctabs button.view.on.perk{color:#1f1710;' + kit('tin_amber', 0.5) + '}'   /* UI TEN (rule 549): STATS and INVENTORY whole in a half of the page; the one he is on stays lit even while a level waits */
       + '#bohphone .ctabs button:active,#bohphone .cdone:active{transform:translateY(1px)}'
       + '#bohphone .cdone{flex:0 0 46px;margin:0;padding:0 8px;border:0;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;color:#1f1710;' + kit('tin_amber', 0.5) + '}'
       + '#bohphone .cdone img{width:22px;height:23.5px;pointer-events:none}'
@@ -1901,7 +1902,7 @@
       cm.querySelector('span').textContent = [mn.trait, mn.tally].filter(Boolean).join('  ');
       var xb = cm.querySelector('s'); xb.style.display = mn.xp == null ? 'none' : ''; xb.querySelector('i').style.width = Math.round(Math.max(0, Math.min(1, mn.xp || 0)) * 100) + '%'; }
     var tb = cp.querySelector('.ctabs'); tb.textContent = '';
-    o.tabs.forEach(function (t) { var b = el('button', (t.on ? 'on' : '') + (t.perk ? ' perk' : '')); b.type = 'button'; b.dataset.i = t.i; b.disabled = t.off; b.textContent = t.t; b.setAttribute('aria-label', t.t.toLowerCase()); tb.appendChild(b); });
+    o.tabs.forEach(function (t) { var b = el('button', (t.on ? 'on' : '') + (t.perk ? ' perk' : '') + (t.view ? ' view' : '')); b.type = 'button'; b.dataset.i = t.i; b.disabled = t.off; b.textContent = t.t; b.setAttribute('aria-label', t.t.toLowerCase()); tb.appendChild(b); });
     window.__PHONE_CREW_TABS = o.tabs.length;
   }
   function crewIn() { pageClose(); H.crewKey = null; crewPaint(true); panel(H.el.querySelector('.crewp'), true); var hm = H.el.querySelector('.home'); clearTimeout(H.homeT); H.homeT = setTimeout(function () { if (H.face === 'crew') hm.style.visibility = 'hidden'; }, 340); window.__PHONE_CREW_IN = (window.__PHONE_CREW_IN | 0) + 1; }

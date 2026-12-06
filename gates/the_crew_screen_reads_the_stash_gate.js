@@ -40,6 +40,9 @@ const STASH = [
   await p.goto('http://127.0.0.1:' + PORT + '/slices/BOHEMIA_ROSTER_SCREEN.html', { waitUntil: 'load' });
   await p.waitForFunction(() => window.BohemiaRosterScreen && BohemiaRosterScreen.state.ready, null, { timeout: 30000 });
   await p.waitForTimeout(900);
+  /* RE-AIMED 12/6 BY UI TEN (VAMILY rule 549): his slots and the stash are INVENTORY, the man's second screen; one tap on its tab, as
+     the player does, and every leg below reads it */
+  await p.click('#views button[data-view="bag"]'); await p.waitForTimeout(500);
   ok('every file the screen loads is there', missing.length === 0, missing.slice(0, 2).join(' '));
   /* ONE CREW SCREEN (rule 147(b), Paolo 10/24: 'why is it showing me the crew twice? ... one face, all the inventory... when
      I click them it should be the same'): the rows of 10/18 are gone; each man is his face on the line, and a tap on it opens

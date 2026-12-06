@@ -1,7 +1,8 @@
 /* BOHEMIA CREW DOOR -- one call opens the company screen over any screen (RUN TWO [equip from the stash], 10/13/26).
    PAOLO's twelfth vote on the map's bar: 'still not a button for me to view my crew and equip them with items from my
    storage.' Rule 24 (one HUD): the same screen from the map, the settlement and the fight, so this file is the ONE door
-   and every button calls it:   BohemiaCrewDoor.open({ base: 'slices/', onDone: fn })
+   and every button calls it:   BohemiaCrewDoor.open({ base: 'slices/', onDone: fn, view: 'man'|'bag' })
+   (UI TEN, rule 549: the door says which of the man's two screens opens, STATS 'man' or INVENTORY 'bag'; none: the screen decides)
    It lays slices/BOHEMIA_ROSTER_SCREEN.html over the page; the roster's bag IS the stash (localStorage bohemia.bag.v1,
    the same key the settlement's market fills); DONE closes it, keeps the company in bohemia.company.v1 (name, background,
    level, perks and the gear ids the fight reads as opts.company, rule 76), calls onDone and tells the page above with
@@ -55,7 +56,7 @@
        YOUR COMPANY 12 / 20 with twelve named men while the crew is 3'): the company the origin built, read where the shell keeps
        it (BOH_START.picks(), the same picks the fight is handed), so the screen opens on those men and his roster cap */
     var p = origin();
-    f.addEventListener('load', function () { try { f.contentWindow.postMessage({ type: 'BOHEMIA_ROSTER_OPEN', company: p && p.company || null, roster: p && p.roster || null, field: p && p.cap || null, origin: p && p.origin || null, day: mapDay(), select: o.select || null, say: o.say || null, slot: o.slot || null }, '*'); } catch (x) {} });   /* select: the man to open on (the spoils' LEVEL UP); say and slot: what the screen says on him and the slot it lights (UI NINE, rule 519(a): the dog's buy) */
+    f.addEventListener('load', function () { try { f.contentWindow.postMessage({ type: 'BOHEMIA_ROSTER_OPEN', company: p && p.company || null, roster: p && p.roster || null, field: p && p.cap || null, origin: p && p.origin || null, day: mapDay(), select: o.select || null, say: o.say || null, slot: o.slot || null, view: o.view || null }, '*'); } catch (x) {} });   /* select: the man to open on (the spoils' LEVEL UP); say and slot: what the screen says on him and the slot it lights (UI NINE, rule 519(a): the dog's buy) */
     cur = { wrap: wrap, frame: f, on: on }; return f;
   }
   function origin() {

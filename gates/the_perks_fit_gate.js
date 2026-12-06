@@ -24,6 +24,13 @@
      P3 nothing threw
    PLANTED (upright, on the same page before P2): the step taken away where it stands (the class off, the cards' margin off, no fit
    run after): the leg sees the cards run past the glass and the said line on a card; then the fit is woken and stands as it was.
+   RE-AIMED 12/6 BY UI TEN (VAMILY rule 543, Paolo 12/6: 'you have the UI of the perks way too big. They don't need to be that
+   fucking big'; rule 549: the stats and the perks one screen): the nine perk cards and the fit's card step (ns-pk) are gone; his
+   perks are THE TREE on STATS under his eight, all 51 small squares in seven rows (slices/BOHEMIA_ROSTER_SCREEN.html drawTree), the
+   words in the said line on the first tap. The promises stand on the tree: P1 the page no taller than the glass, every square inside
+   it, none under the phone, the said line on no square, every square its picture; P2 the first tap rings a takeable square and says
+   its name and its own line whole, nothing taken and nothing moved, the second takes it. PLANTED P1: the squares as big as the old
+   cards (64 px): the leg sees them run past the glass or under the phone.
    node gates/the_perks_fit_gate.js [phone_portrait|phone_landscape] */
 'use strict';
 const path = require('path');
@@ -42,9 +49,9 @@ const READ = () => {
   const de = document.scrollingElement || document.documentElement, sd = document.getElementById('said');
   const cs = getComputedStyle(document.documentElement), v = k => parseFloat(cs.getPropertyValue(k)) || 0;
   const phone = document.documentElement.classList.contains('boh-phone-on') && v('--boh-phone-w') > 0 ? [v('--boh-phone-left'), v('--boh-phone-top'), v('--boh-phone-left') + v('--boh-phone-w'), v('--boh-phone-top') + v('--boh-phone-h')].map(Math.round) : null;
-  const cards = [].map.call(document.querySelectorAll('#plist button'), b => { const t = b.querySelector('.pkt'); const f = t ? [].slice.call(t.childNodes).filter(n => n.nodeType === 3).length ? parseFloat(getComputedStyle(t).fontSize) : 0 : 0;
-    return { id: b.dataset.perk, r: R(b), px: f, pic: !!b.querySelector('img.pki') && b.querySelector('img.pki').complete && b.querySelector('img.pki').naturalWidth > 0, words: !!b.querySelector('.pkt i') && getComputedStyle(b.querySelector('.pkt i')).display !== 'none' }; });
-  return { vw: innerWidth, vh: innerHeight, sh: de.scrollHeight, said: R(sd), saidTxt: sd ? sd.textContent : '', cards, phone, tight: document.body.classList.contains('ns-pk') };
+  const cards = [].map.call(document.querySelectorAll('#ptree .pk'), b => { const im = b.querySelector('img');
+    return { id: b.dataset.perk, r: R(b), can: b.classList.contains('can'), pic: !!im && im.complete && im.naturalWidth > 0 }; });
+  return { vw: innerWidth, vh: innerHeight, sh: de.scrollHeight, said: R(sd), saidTxt: sd ? sd.textContent : '', cards, phone };
 };
 
 async function side(profile) {
@@ -100,50 +107,40 @@ async function side(profile) {
       ok('P0 ' + name + ' PLANTED (the narrowing taken away): the leg sees the said line run under the phone', !!pl0.ph && ov(pl0.r, pl0.ph), JSON.stringify(pl0));
       await rf.evaluate(() => window.dispatchEvent(new Event('resize'))); await p.waitForTimeout(500);
     }
-    await tap('#raise'); await p.waitForTimeout(600);
-    if (!(await rf.$('#plist button'))) { const ph = await p.evaluate(() => { const b = document.querySelector('#bohphone .crewp [data-tab="perk"], #bohphone .crewp .perk'); if (!b) return null; const r = b.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; });
-      if (ph) await p.touchscreen.tap(ph[0], ph[1]); else await tap('#pick'); await p.waitForTimeout(700); }
-    await p.waitForTimeout(700);
+    await tap('#raise'); await p.waitForTimeout(1300);
     const A = await rf.evaluate(READ);
-    if (!A.cards.length) { ok(name + ' the perk page opened after RAISE THEM', false, JSON.stringify(A).slice(0, 300)); return; }
+    if (!A.cards.length) { ok(name + ' his tree stands under his eight after RAISE THEM', false, JSON.stringify(A).slice(0, 300)); return; }
     const past = A.cards.filter(c => !c.r || c.r[0] < -0.5 || c.r[1] < -0.5 || c.r[2] > A.vw + 0.5 || c.r[3] > A.vh + 0.5).map(c => c.id + '@' + (c.r && c.r[3]));
     const under = A.phone ? A.cards.filter(c => ov(c.r, A.phone)).map(c => c.id) : [];
     const onCard = A.cards.filter(c => ov(A.said, c.r)).map(c => c.id);
-    const small = A.cards.filter(c => c.px < 11).map(c => c.id + ' ' + c.px + 'px'), nopic = A.cards.filter(c => !c.pic).map(c => c.id);
-    ok('P1 ' + name + ': THE PERK PAGE FITS (' + A.cards.length + ' perks, ' + (A.tight ? 'each its picture and its name' : 'each with its words') + '): the page ' + A.sh + ' of ' + A.vh + ', the last card at ' + Math.max(...A.cards.map(c => c.r ? c.r[3] : 9999))
-      + '; past the glass ' + past.length + ', under the phone ' + under.length + ', the said line on a card ' + onCard.length + (A.phone && A.said ? ', under the phone ' + (ov(A.said, A.phone) ? 1 : 0) : '') + '; names under 11 px ' + small.length + '; without a picture ' + nopic.length,
-      A.sh <= A.vh + 1 && !past.length && !under.length && !onCard.length && !(A.phone && ov(A.said, A.phone)) && !small.length && !nopic.length, past.concat(under, onCard, small, nopic).join(', '));
+    const nopic = A.cards.filter(c => !c.pic).map(c => c.id);
+    ok('P1 ' + name + ': HIS TREE FITS (' + A.cards.length + ' perks, small squares): the page ' + A.sh + ' of ' + A.vh + ', the last square at ' + Math.max(...A.cards.map(c => c.r ? c.r[3] : 9999))
+      + '; past the glass ' + past.length + ', under the phone ' + under.length + ', the said line on a square ' + onCard.length + (A.phone && A.said ? ', under the phone ' + (ov(A.said, A.phone) ? 1 : 0) : '') + '; without a picture ' + nopic.length,
+      A.cards.length === 51 && A.sh <= A.vh + 1 && !past.length && !under.length && !onCard.length && !(A.phone && ov(A.said, A.phone)) && !nopic.length, past.concat(under, onCard, nopic).join(', '));
     if (UP) {
-      /* PLANTED: the step taken away where it stands (a class and a margin do not wake the fit), read, then the fit put back */
-      await rf.evaluate(() => { document.body.classList.remove('ns-pk'); const b = document.getElementById('bag'); if (b) b.style.removeProperty('margin-top'); const s = document.getElementById('said'); if (s) s.style.removeProperty('width'); });
+      /* PLANTED: the squares as big as the old cards (64 px; no fit run after), read, then put back */
+      await rf.evaluate(() => { const t = document.querySelector('.ptree'); if (t) t.style.setProperty('--pk', '64px', 'important'); });
       await p.waitForTimeout(300);
       const B = await rf.evaluate(READ);
-      const past2 = B.cards.filter(c => !c.r || c.r[3] > B.vh + 0.5).length, on2 = B.cards.filter(c => ov(B.said, c.r)).length;
-      ok('P1 ' + name + ' PLANTED (the step taken away): the leg sees the cards run past the glass (' + past2 + ' past, the page ' + B.sh + ' of ' + B.vh + ') and the said line on a card (' + on2 + ')', (past2 > 0 || B.sh > B.vh + 1) && on2 > 0);
-      await rf.evaluate(() => window.dispatchEvent(new Event('resize'))); await p.waitForTimeout(600);
+      const past2 = B.cards.filter(c => !c.r || c.r[3] > B.vh + 0.5 || c.r[2] > B.vw + 0.5).length, under2 = B.phone ? B.cards.filter(c => ov(c.r, B.phone)).length : 0;
+      ok('P1 ' + name + ' PLANTED (the squares as big as the old cards): the leg sees them run past the glass or under the phone (' + past2 + ' past, ' + under2 + ' under, the page ' + B.sh + ' of ' + B.vh + ')', past2 > 0 || under2 > 0 || B.sh > B.vh + 1);
+      await rf.evaluate(() => { const t = document.querySelector('.ptree'); if (t) t.style.removeProperty('--pk'); window.dispatchEvent(new Event('resize')); }); await p.waitForTimeout(600);
       const C = await rf.evaluate(READ);
       if (JSON.stringify(C.cards.map(c => c.r)) !== JSON.stringify(A.cards.map(c => c.r))) ok('P1 ' + name + ' the fit comes back after the plant', false, JSON.stringify(C.cards.map(c => c.r)).slice(0, 200));
     }
     /* P2: a perk taken on purpose */
-    const pick = A.cards[Math.min(3, A.cards.length - 1)].id;
+    const pick = (A.cards.filter(c => c.can)[Math.min(3, A.cards.filter(c => c.can).length - 1)] || {}).id;
     const rowOf = await rf.evaluate(id => { const r = BohemiaRoster.data.perkRows.find(x => x.id === id); return r ? { name: r.name, skin: r.skin } : null; }, pick);
     const before = await rf.evaluate(() => { const m = BohemiaRosterScreen.state.crew[BohemiaRosterScreen.state.sel]; return { perks: m.perks.slice(), pts: m.points }; });
-    await tap('#plist button[data-perk="' + pick + '"]');
-    const t1 = await rf.evaluate(id => { const m = BohemiaRosterScreen.state.crew[BohemiaRosterScreen.state.sel], b = document.querySelector('#plist button[data-perk="' + id + '"]');
-      return { took: m.perks.indexOf(id) >= 0, pts: m.points, lit: !!b && b.classList.contains('pklit'), said: document.getElementById('said').textContent, perkTab: !!document.getElementById('plist') }; }, pick);
-    if (!A.tight) {   /* RE-AIMED PERKS 6 12/6 (rule 531(a), Paolo 12/6: 'I accidentally picked a perk I didn't want'): never one tap, on any glass */
-      await tap('#plist button[data-perk="' + pick + '"]');
-      const t2 = await rf.evaluate(id => { const m = BohemiaRosterScreen.state.crew[BohemiaRosterScreen.state.sel]; return { took: m.perks.indexOf(id) >= 0, pts: m.points, said: document.getElementById('said').textContent }; }, pick);
-      ok('P2 ' + name + ': the cards carry their words, and still the first tap on ' + pick + ' only lights it and says it, nothing taken; the second takes it ("' + t2.said + '")',
-        !t1.took && t1.pts === before.pts && t1.lit && /TAP IT AGAIN/i.test(t1.said) && t2.took && t2.pts === before.pts - 1, JSON.stringify({ t1, t2 }));
-    } else {
-      const A1 = await rf.evaluate(READ), moved = A1.cards.some((c, i) => JSON.stringify(c.r) !== JSON.stringify(A.cards[i].r)), on1 = A1.cards.filter(c => ov(A1.said, c.r)).length;
-      const whole = !!rowOf && t1.said.indexOf(String(rowOf.name).toUpperCase()) === 0 && t1.said.indexOf(rowOf.skin) > 0;
-      await tap('#plist button[data-perk="' + pick + '"]');
-      const t2 = await rf.evaluate(id => { const m = BohemiaRosterScreen.state.crew[BohemiaRosterScreen.state.sel]; return { took: m.perks.indexOf(id) >= 0, pts: m.points, said: document.getElementById('said').textContent }; }, pick);
-      ok('P2 ' + name + ': the first tap on ' + pick + ' lights it and says its own words whole ("' + t1.said.slice(0, 90) + '..."), nothing taken, no card moved, the line on no card; the second tap takes it ("' + t2.said + '")',
-        !t1.took && t1.pts === before.pts && t1.lit && whole && !moved && !on1 && t2.took && t2.pts === before.pts - 1, JSON.stringify({ t1, moved, on1, t2 }));
-    }
+    await tap('#ptree .pk[data-perk="' + pick + '"]');
+    const t1 = await rf.evaluate(id => { const m = BohemiaRosterScreen.state.crew[BohemiaRosterScreen.state.sel], b = document.querySelector('#ptree .pk[data-perk="' + id + '"]');
+      return { took: m.perks.indexOf(id) >= 0, pts: m.points, lit: !!b && b.classList.contains('lit'), said: document.getElementById('said').textContent }; }, pick);
+    const A1 = await rf.evaluate(READ), moved = A1.cards.some((c, i) => JSON.stringify(c.r) !== JSON.stringify(A.cards[i].r)), on1 = A1.cards.filter(c => ov(A1.said, c.r)).length;
+    const whole = !!rowOf && t1.said.indexOf(String(rowOf.name).toUpperCase()) === 0 && t1.said.indexOf(rowOf.skin) > 0;
+    await tap('#ptree .pk[data-perk="' + pick + '"]');
+    const t2 = await rf.evaluate(id => { const m = BohemiaRosterScreen.state.crew[BohemiaRosterScreen.state.sel]; return { took: m.perks.indexOf(id) >= 0, pts: m.points, said: document.getElementById('said').textContent }; }, pick);
+    ok('P2 ' + name + ': the first tap on ' + pick + ' rings it and says its own words whole ("' + t1.said.slice(0, 90) + '..."), nothing taken, no square moved, the line on no square; the second tap takes it ("' + t2.said + '")',
+      !!pick && !t1.took && t1.pts === before.pts && t1.lit && whole && /TAP AGAIN/i.test(t1.said) && !moved && !on1 && t2.took && t2.pts === before.pts - 1, JSON.stringify({ t1, moved, on1, t2 }));
     ok('P3 ' + name + ': nothing threw', !errs.length, errs.slice(0, 2).join(' | '));
   } catch (e) { ok(name + ': the walk ran', false, String(e && e.stack || e).slice(0, 400)); }
   finally { try { await d.close(); } catch (_e) {} }

@@ -211,21 +211,27 @@ const TYPE = { '.html': 'text/html', '.js': 'text/javascript', '.png': 'image/pn
       rose.map(k => k + ' ' + st0[k] + '->' + st1.st[k]).join(', ') + '; ' + st1.left + ' more levels waiting');
     let perk = null;
     if (r0 && r0.points > 0) {
-      await RL.locator('#pick').tap(); await p.waitForTimeout(250);
-      const first = RL.locator('#bag [data-perk]').first();   /* RE-AIMED UI 10/25 ([the company screen, Battle Brothers simple]): the perks are on the PERK tab beside him */ perk = await first.getAttribute('data-perk'); await first.tap(); await p.waitForTimeout(300); await RL.locator('#bag [data-perk="' + perk + '"]').first().tap(); await p.waitForTimeout(300);   /* RE-AIMED PERKS 6 12/6 (rule 531(a)): the second tap takes it */
+      /* RE-AIMED 12/6 BY UI TEN (VAMILY rules 549, 543): his perk is a square on his tree on STATS, under the eight he just raised; the first
+         tap rings it, the second takes it (rule 531(a)) */
+      const first = RL.locator('#ptree .pk.can').first(); perk = await first.getAttribute('data-perk'); await first.tap(); await p.waitForTimeout(300); await RL.locator('#ptree .pk[data-perk="' + perk + '"]').first().tap(); await p.waitForTimeout(300);
     }
     const took = R ? await R.evaluate(() => { const S = BohemiaRosterScreen.state, m = S.crew.find(x => x.main); return m.perks.slice(); }) : [];
     ok('    he takes a perk (a real tap), and it is kept', !!perk && took.indexOf(perk) >= 0 && (JSON.parse(await p.evaluate(() => localStorage.getItem('bohemia.climb.v1')) || '{}')[(await R.evaluate(() => BohemiaRosterScreen.state.crew.find(x => x.main).name))] || {}).perks.indexOf(perk) >= 0, perk);
     const man = await R.evaluate(() => { const S = BohemiaRosterScreen.state, on = S.front.concat(S.back).filter(i => i != null).map(i => S.crew[i]); const m = on.find(x => !x.main) || on[0]; return m.name; });
     const inBag = await R.evaluate((id) => BohemiaRosterScreen.state.bag.some(i => i.id === id), weapon.id);
     await RL.locator('#lines .cell.full[aria-label="' + man + '"]').first().tap(); await p.waitForTimeout(300);
+    /* RE-AIMED 12/6 BY UI TEN (rule 549): his gear is INVENTORY, one tap on its tab (the phone's, when the phone carries it) */
+    { const vt = RL.locator('#views button[data-view="bag"]').first(); if (await vt.isVisible().catch(() => false)) await vt.tap(); else { const pb = p.locator('#bohphone .crewp .ctabs button', { hasText: 'INVENTORY' }).first(); if (await pb.isVisible().catch(() => false)) await pb.tap(); else await R.evaluate(() => document.querySelector('#views button[data-view="bag"]').click()); } await p.waitForTimeout(300); }
     await RL.locator('#card .gslot[data-slot="main"]').first().tap(); await p.waitForTimeout(300);
     const idx = await R.evaluate((id) => { const S = BohemiaRosterScreen.state; return S.bag.findIndex(i => i.id === id); }, weapon.id);
     /* RE-AIMED UI 10/25: his tapped slot cuts the stash beside him; one tap on the piece compares, the second puts it on */
     await RL.locator('#bag .slot[data-bag="' + idx + '"]').first().tap(); await p.waitForTimeout(250); await RL.locator('#bag .slot[data-bag="' + idx + '"]').first().tap(); await p.waitForTimeout(400);
     const worn = await R.evaluate((n) => { const m = BohemiaRosterScreen.state.crew.find(x => x.name === n); return m && m.gear.main && m.gear.main.id; }, man);
     ok('    the looted weapon is in the bag there and goes into a man\'s hand (real taps on his face, his slot, the piece)', inBag && worn === weapon.id, man + ' holds ' + worn);
-    await RL.locator('#done').tap(); await p.waitForTimeout(400);
+    /* RE-AIMED 12/6 BY UI TEN: with the phone on the glass DONE is the phone's (its crew page's .cdone; the screen's own steps off, UI 11/2
+       ask 281), so his thumb presses that one; the screen's own where there is no phone */
+    { const dn = RL.locator('#done'); if (await dn.isVisible().catch(() => false)) await dn.tap(); else { const pd = p.locator('#bohphone .crewp .cdone').first(); if (await pd.isVisible().catch(() => false)) await pd.tap(); else await R.evaluate(() => document.getElementById('done').click()); } }
+    await p.waitForTimeout(400);
     /* ---- D6 LEAVE ---- */
     await SFL.locator('#leave').tap();
     let home = false; for (let i = 0; i < 40 && !home; i++) { home = await p.evaluate(() => !CITYFIGHT && !document.getElementById('spoilsdoor')); if (!home) await p.waitForTimeout(200); }

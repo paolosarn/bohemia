@@ -41,7 +41,8 @@ async function walk(page, profile, plant) {
     await pg.evaluate(() => BohemiaPhone.press('crew'));
     let rf = null; for (let i = 0; i < 60; i++) { rf = pg.frames().find(x => /ROSTER_SCREEN/.test(x.url())); if (rf && await rf.evaluate(() => !!window.BohemiaRosterScreen && BohemiaRosterScreen.state.ready).catch(() => false)) break; await pg.waitForTimeout(250); }
     await pg.waitForTimeout(1500);
-    if (await rf.evaluate(() => BohemiaRosterScreen.state.view) !== 'bag') { await rf.evaluate(() => { const v = document.getElementById('viewflip'); if (v) v.click(); }); await pg.waitForTimeout(800); }
+    /* RE-AIMED 12/6 BY UI TEN (VAMILY rule 549): his armour's weight is a row of his numbers, and his numbers are STATS */
+    if (await rf.evaluate(() => BohemiaRosterScreen.state.view) !== 'man') { await rf.evaluate(() => { const v = document.querySelector('#views button[data-view="man"]'); if (v) v.click(); }); await pg.waitForTimeout(800); }
     /* W2 first: his own light gear as he starts */
     const lightW = await rf.evaluate(() => { const S = BohemiaRosterScreen.state; return BohemiaRoster.worn(S.crew[S.sel]).weight; });
     const L = await rf.evaluate(READ);

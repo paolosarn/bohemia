@@ -1,0 +1,19 @@
+POST-MORTEM: THE BAG AND THE MAN, RETIRED (UI TEN, 12/6/26; VAMILY rules 549, 495). File in graveyard/the_bag_and_the_man_retired_12_6_26/,
+its row out of gates/bohemia_gates.py.
+
+WHAT IT GUARDED: rule 508 (UI SIX, 12/2): one flip on the crew screen, BAG and LEVEL UP, 'the man in view on both': his body and his
+eight gear slots stood on BOTH sides, his eight stats stood on the BAG side (B1 required them there: 'the stash and his numbers'), and
+the LEVEL UP side swapped the stash for the picks and the perk cards.
+
+WHAT KILLED IT: rule 549 (Paolo 12/6, the second time: 'I told you to make the stats and the perks one screen and then the inventory
+another screen... They're separate and they're still combined right now'). Measured on his surface before the change
+(records/BOHEMIA_UI_TEN_TWO_SCREENS_FOR_A_MAN_12_6_26.md s2): from every door, at every size, the LEVEL UP side carried all eight gear
+slots and the BAG side carried his eight stats. This gate was green the whole time, because it asserted the combined screen (B1: his
+numbers on BAG) and never asked what the glass showed beside the toggle. Its B1 is now the defect rule 549 forbids, so it cannot be
+re-aimed without becoming a different gate.
+
+WHAT HOLDS IT NOW: gates/two_screens_for_a_man_gate.js (TWO SCREENS FOR A MAN): his game on the published tree, real touches, from every
+door (the kennel's dog, a level after a real fight, the phone's CREW, the C and I keys), upright, on its side and on a cheap laptop:
+STATS shows no stash piece, stash tab or gear slot; INVENTORY shows no stat row, roll or perk; one tap both ways; nothing under the
+phone; the 51 perks small; the rolls with their stars and range. Its legs B5 (the phone carries the switch) and B6 (a slot's tap opens
+the bag: now a slot is only on INVENTORY) are T3 and the screen's own drawBag (pickOn).

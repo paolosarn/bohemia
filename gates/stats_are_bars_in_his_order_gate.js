@@ -125,6 +125,9 @@ async function crew(b, prof, plant, legs) {
     const man = n => fr.evaluate(n => { const S = BohemiaRosterScreen.state, i = S.crew.findIndex(m => m.name === n); return '.cell[data-man="' + i + '"]'; }, n);
     const truth = () => fr.evaluate(() => { const S = BohemiaRosterScreen.state, m = S.crew[S.sel], W = BohemiaRoster.worn(m), o = {};
       Object.keys(m.stats).forEach(k => { o[k] = typeof W[k] === 'number' ? W[k] : m.stats[k]; }); return { name: m.name, level: m.level, stars: m.stars || {}, shown: o, stats: Object.assign({}, m.stats), rolls: m.rolls }; });
+    /* RE-AIMED 12/6 BY UI TEN (VAMILY rule 549): his eight are STATS; the crew opens on INVENTORY when no level waits, so one tap on STATS
+       first, as he does (picking a man after it never flips the screen) */
+    await fr.click('#views button[data-view="man"]'); await page.waitForTimeout(400);
     /* C1 to C4 on YOU (the screen opens on him) and on a second man */
     const bad = [], ord = [], col = [], st = [], xt = [];
     for (const who of ['YOU', 'RAUL']) {
@@ -155,26 +158,29 @@ async function crew(b, prof, plant, legs) {
     picks = await fr.evaluate(READ, '#levelup [data-raise]');
     picks.filter(r => pk.indexOf(r.k) >= 0).forEach(r => barOk(r, tb.shown[r.k] + g[r.k], tb.shown[r.k], null).forEach(x => b5.push('picked ' + x)));
     legs.C5 = ok(prof.name + ' C5 THE LEVEL-UP: the eight in his order, each roll a green arrow and its amount, a pick lights its rise within a pixel', !b5.length, b5.slice(0, 5).join('; '));
-    /* C6 the piece compared, on RAUL (no level waiting): the best armour in the stash */
+    /* C6 the piece compared, on RAUL (no level waiting): the best armour in the stash.
+       RE-AIMED 12/6 BY UI TEN (VAMILY rule 549, Paolo 12/6: 'the stats and the perks one screen and then the inventory another screen'):
+       the stash is INVENTORY and his eight bars are STATS, so what a piece does to his numbers rides in the comparison line as each
+       stat's own mark (its icon, the arrow and the amount: BohemiaStats.mark, the bars' own arrow), never X to Y; and nothing on
+       INVENTORY moves when it shows (rule 250: his slots and the stash keep their place and size) */
     await fr.click(await man('RAUL')); await page.waitForTimeout(400);
+    await fr.click('#views button[data-view="bag"]'); await page.waitForTimeout(400);
     const sel = await fr.evaluate(id => { const S = BohemiaRosterScreen.state, i = S.bag.findIndex(x => x.id === id); return '#bag .slot[data-bag="' + i + '"]'; }, T.BEST_ARMOUR);
-    const boxes = () => fr.evaluate(() => [...document.querySelectorAll('#card .stats [data-stat] .bst-bar')].map(b => { const r = b.getBoundingClientRect(); return [Math.round(r.left * 10) / 10, Math.round(r.top * 10) / 10, Math.round(r.width * 10) / 10]; }));
+    const boxes = () => fr.evaluate(() => [...document.querySelectorAll('#card .gslot, #bag .slot')].map(b => { const r = b.getBoundingClientRect(); return [Math.round(r.left * 10) / 10, Math.round(r.top * 10) / 10, Math.round(r.width * 10) / 10]; }));
     const still0 = await boxes();
     if (prof.name === 'computer') await fr.hover(sel); else await fr.click(sel);
     await page.waitForTimeout(350);
     const still1 = await boxes();
-    legs.C7 = ok(prof.name + ' C7 NOTHING MOVES (rule 250): every bar keeps its place and size when the comparison shows', still0.length === 8 && JSON.stringify(still0) === JSON.stringify(still1), JSON.stringify(still0[0]) + ' -> ' + JSON.stringify(still1[0]));
+    legs.C7 = ok(prof.name + ' C7 NOTHING MOVES (rule 250): his slots and every piece of the stash keep their place and size when the comparison shows', still0.length >= 8 && JSON.stringify(still0) === JSON.stringify(still1), still0.length + ' boxes; ' + JSON.stringify(still0[0]) + ' -> ' + JSON.stringify(still1[0]));
     const w = await fr.evaluate(id => { const S = BohemiaRosterScreen.state, m = S.crew[S.sel], it = S.bag.find(x => x.id === id), w = BohemiaRoster.wearing(m, it); return { before: w.before, after: w.after, stops: !!w.stops }; }, T.BEST_ARMOUR);
-    const t6 = await truth(), r6 = await fr.evaluate(READ, '#card .stats [data-stat]'), b6 = [];
-    let moved = 0;
-    r6.forEach(r => { const a = w.after[r.k], bf = w.before[r.k];
-      if (typeof a === 'number' && a !== bf) { moved++; const d = a - bf;
-        if (r.chg !== (d > 0 ? '+' : '') + d || (d > 0 ? !r.chgUp : !r.chgDn) || !r.arrow) b6.push(r.k + ' says ' + r.chg + ' want ' + d);
-        barOk(r, a, bf, null).forEach(x => b6.push(x)); }
-      else if (r.chg) b6.push(r.k + ' shows a change ' + r.chg + ' it does not make');
-      if (XTOY.test(r.text)) b6.push('X to Y: ' + r.text); });
+    const r6 = await fr.evaluate(() => [...document.querySelectorAll('#said .bst-mark')].map(e => { const c = e.querySelector('b.bst-chg'), ic = e.querySelector('i.bst-ic'); return { k: e.dataset.stat, chg: c ? c.textContent.trim() : '', chgUp: !!c && c.classList.contains('up'), chgDn: !!c && c.classList.contains('dn'), arrow: !!e.querySelector('i.bst-arw'), icon: !!ic && /url\(/.test(getComputedStyle(ic).backgroundImage), text: e.textContent }; }));
+    const b6 = []; let moved = 0;
+    ['melee_defense', 'ranged_defense', 'fatigue', 'initiative'].forEach(k => { const a = w.after[k], bf = w.before[k]; if (typeof a !== 'number' || a === bf) return; moved++; const d = a - bf, r = r6.find(x => x.k === k);
+      if (!r) { b6.push(k + ' has no mark in the line'); return; }
+      if (r.chg !== (d > 0 ? '+' : '') + d || (d > 0 ? !r.chgUp : !r.chgDn) || !r.arrow || !r.icon) b6.push(k + ' says ' + r.chg + ' want ' + d); });
+    r6.forEach(r => { if (w.after[r.k] === w.before[r.k]) b6.push(r.k + ' shows a change ' + r.chg + ' it does not make'); if (XTOY.test(r.text)) b6.push('X to Y: ' + r.text); });
     const said = await fr.evaluate(() => document.getElementById('said') ? document.getElementById('said').innerText : '');
-    legs.C6 = ok(prof.name + ' C6 THE PIECE COMPARED (' + (prof.name === 'computer' ? 'the mouse over it' : 'one tap') + '): every stat it moves an arrow and the amount, its part of the bar lit, never X to Y', moved > 0 && !b6.length && !XTOY.test(said), (moved + ' moved; ') + b6.slice(0, 4).join('; '));
+    legs.C6 = ok(prof.name + ' C6 THE PIECE COMPARED (' + (prof.name === 'computer' ? 'the mouse over it' : 'one tap') + '): every stat it moves its mark in the line, the arrow and the amount, never X to Y', moved > 0 && !b6.length && !XTOY.test(said), (moved + ' moved; ') + b6.slice(0, 4).join('; '));
     /* C8 [a damage icon] (rule 275(b)): a weapon's number in the stash and 'dmg' in the said line wear damage's own picture */
     const c8 = await fr.evaluate(() => { const S = BohemiaRosterScreen.state, out = { tiles: 0, iconed: 0, said: null };
       [].forEach.call(document.querySelectorAll('#bag .slot[data-bag]'), t => { const it = S.bag[+t.dataset.bag]; if (!it || it.kind !== 'weapon') return; out.tiles++;

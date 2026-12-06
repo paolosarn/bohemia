@@ -395,6 +395,7 @@ async function f536(shape) {
   await fr.addScriptTag({ url: BASE + '/slices/bohemia_ui_no_scroll.js' }); await p.waitForTimeout(1200);   /* the game plants UI 9's layer in this frame */
   const sel = await fr.evaluate(n => { const S = BohemiaRosterScreen.state, i = S.crew.findIndex(m => m.name === n); return '.cell[data-man="' + i + '"]'; }, CT.THIRD);
   await fr.click(sel, { force: true }); await p.waitForTimeout(500);
+  await fr.evaluate(() => { const b = document.querySelector('#views button[data-view="man"]'); if (b) b.click(); }); await p.waitForTimeout(400);   /* RE-AIMED 12/6 BY UI TEN (rule 549): his level is on STATS, one tap on its tab */
   await fr.evaluate(() => { try { BohemiaNoScroll.refresh(); } catch (e) {} window.dispatchEvent(new Event('resize')); }); await p.waitForTimeout(800);
   const reach = await fr.evaluate(() => [...document.querySelectorAll('#levelup [data-raise], #raise')].filter(b => { const q = b.getBoundingClientRect(), h = document.elementFromPoint(q.x + q.width / 2, q.y + q.height / 2); return !(h && b.contains(h)); }).map(b => b.dataset.raise || b.id));
   ok('F536 ' + shape + ': every pick and RAISE THEM on the glass where a finger lands on it', reach.length === 0, reach.join(', ') || 'all eight and the button');

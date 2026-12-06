@@ -80,6 +80,7 @@ async function crew(b, plant, L) {
     function BohemiaStatsName(k) { return { hp: 'HITPOINTS', fatigue: 'FATIGUE', resolve: 'RESOLVE', initiative: 'INITIATIVE' }[k]; }
     const defs = S0.say.filter(([k]) => /_defense$/.test(k)).every(([k, w]) => !/\(/.test(w));
     L.S = ok('S the one table: say() is Battle Brothers\' word with his in brackets (FATIGUE (stamina), RESOLVE (confidence), INITIATIVE (speed), HITPOINTS (health)); the defences none', sayOk && defs, S0.say.map(x => x[1]).join(' | '));
+    await fr.click('#views button[data-view="man"]'); await page.waitForTimeout(400);   /* RE-AIMED 12/6 BY UI TEN (rule 549): his eight are STATS, one tap on its tab */
     const c1 = [];
     for (const who of ['YOU', 'RAUL', 'OSO']) {
       await fr.click(await man(who)); await page.waitForTimeout(350);

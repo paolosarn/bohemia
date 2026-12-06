@@ -69,7 +69,9 @@ async function roster(profile) {
   /* ---------- the four screen classes ---------- */
   for (const prof of ['phone_portrait', 'phone_landscape', 'tablet', 'computer']) {
     const { d, p } = await roster(prof);
-    const m = await p.evaluate(() => {
+    /* RE-AIMED 12/6 BY UI TEN (VAMILY rule 549): his page is two screens; his card and his eight are read on STATS (where it opens), his
+       slots' glass and every press of his gear on INVENTORY (one tap on its tab), and nothing may run off the side of either */
+    const M = () => p.evaluate(() => {
       const R = e => { const r = e.getBoundingClientRect(); return { w: r.width, h: r.height }; };
       const fam = n => Array.from(document.fonts).some(f => f.family.replace(/["']/g, '') === n && f.status === 'loaded');
       const bg = s => { const e = document.querySelector(s); return e ? getComputedStyle(e).backgroundImage : ''; };
@@ -77,6 +79,9 @@ async function roster(profile) {
         faces: fam('BohemiaCasing') && fam('BohemiaROM'), card: /url\(/.test(bg('#card')), stats: /url\(/.test(bg('#card .stats')), glass: /url\(/.test(bg('#card .gslot')), done: /url\(/.test(bg('#done')),
         pressed: [['DONE', R(document.getElementById('done'))]].concat([...document.querySelectorAll('.cell.full')].map((e, i) => ['cell ' + i, R(e)])   /* RE-AIMED UI 10/25: an empty place in the line is a drop spot, narrower, never a tap */, [...document.querySelectorAll('#card .gslot')].map((e, i) => ['gear ' + i, R(e)]), [...document.querySelectorAll('#bag .slot')].map((e, i) => ['bag ' + i, R(e)])) };
     });
+    await p.evaluate(() => { const b = document.querySelector('#views button[data-view="man"]'); if (b) b.click(); }); await p.waitForTimeout(600);
+    const m1 = await M(); await p.evaluate(() => { const b = document.querySelector('#views button[data-view="bag"]'); if (b) b.click(); }); await p.waitForTimeout(600);
+    const m2 = await M(), m = Object.assign({}, m1, { glass: m2.glass, pressed: m2.pressed, sw: Math.max(m1.sw, m2.sw) });
     console.log('\n  -- ' + prof + ' ' + m.vw + ' wide\n');
     ok('THE COMPANY SCREEN WEARS THE MATERIALS (the card, the receipt, the glass, DONE on a receipt), the faces loaded', m.dressed && m.faces && m.card && m.stats && m.glass && m.done, JSON.stringify({ dressed: m.dressed, faces: m.faces, card: m.card, stats: m.stats, glass: m.glass, done: m.done }));
     ok('  nothing runs off the side of the screen', m.sw <= m.vw + 1, 'page ' + m.sw + ' on ' + m.vw);
@@ -90,11 +95,16 @@ async function roster(profile) {
   console.log('\n  -- his page, on his phone upright\n');
   {
     const { d, p } = await roster('phone_portrait');
+    await p.evaluate(() => { const b = document.querySelector('#views button[data-view="man"]'); if (b) b.click(); }); await p.waitForTimeout(600);   /* his stars on STATS */
     const st = await p.evaluate(() => { const S = BohemiaRosterScreen.state, m = S.crew[S.sel];
       return { typed: (document.getElementById('card').textContent.match(/★/g) || []).length, drawn: document.querySelectorAll('#card .bmstar').length,
         drawnW: [...document.querySelectorAll('#card .bmstar')].every(e => Math.round(e.getBoundingClientRect().width) === 7),   /* AMENDED 10/24 (RUN TWO, rule 146(e): 'the stars are a little too big... make the stars smaller'): the seven-point star at the words' capital height; it was >= 9 */
         own: Object.values(m.stars || {}).reduce((a, b) => a + (b | 0), 0), name: m.name,
-        gear: [...document.querySelectorAll('#card .gslot')].map(g => ({ slot: g.dataset.slot, full: g.classList.contains('full'), icon: g.querySelector('.bm-icon') ? g.querySelector('.bm-icon').dataset.id : null, want: m.gear[g.dataset.slot] ? m.gear[g.dataset.slot].id : null })) }; });
+        gear: [] }; });
+    /* RE-AIMED 12/6 BY UI TEN (rule 549): his stars on STATS above, his gear on INVENTORY (one tap on its tab) */
+    await p.evaluate(() => { const b = document.querySelector('#views button[data-view="bag"]'); if (b) b.click(); }); await p.waitForTimeout(600);
+    st.gear = await p.evaluate(() => { const S = BohemiaRosterScreen.state, m = S.crew[S.sel];
+      return [...document.querySelectorAll('#card .gslot')].map(g => ({ slot: g.dataset.slot, full: g.classList.contains('full'), icon: g.querySelector('.bm-icon') ? g.querySelector('.bm-icon').dataset.id : null, want: m.gear[g.dataset.slot] ? m.gear[g.dataset.slot].id : null })); });
     ok('NO TYPED STAR IS LEFT ON HIS PAGE; THE DRAWN STARS ARE EXACTLY HIS OWN', st.typed === 0 && st.drawn === st.own && st.own > 0 && st.drawnW, st.name + ': ' + st.drawn + ' drawn, ' + st.own + ' his, ' + st.typed + ' typed');
     ok('HIS GEAR WEARS ITS ICONS, EACH THE ITEM IN THAT SLOT', st.gear.filter(g => g.full).length > 0 && st.gear.every(g => g.full ? g.icon === g.want : !g.icon), st.gear.map(g => g.slot + ' ' + (g.icon || '-')).join(', '));
     /* a real finger takes the weapon off; the bag's slot wears the same icon */
@@ -128,26 +138,44 @@ async function roster(profile) {
       return J;
     });
     const cr1 = await contrasts(p, jobs);
+    /* RE-AIMED 12/6 BY UI TEN (rule 549): his eight are read on STATS (one tap on its tab), on the screen they live on; then back */
+    await p.evaluate(() => document.querySelector('#views button[data-view="man"]').click()); await p.waitForTimeout(600);
+    const crS = await contrasts(p, await p.evaluate(() => { const J = [];
+      document.querySelectorAll('#card .stats div > span:first-child').forEach((e, i) => { if (i >= 2) return; const n = e.parentNode.querySelector('.bst-n'), q = n && n.getBoundingClientRect();
+        if (q) J.push({ k: 'stat ' + e.parentNode.dataset.stat, box: [q.left + 1, q.bottom - 2, Math.max(1, q.width - 2), 1], ink: getComputedStyle(n).color, dark: false }); });
+      return J; }));
+    await p.evaluate(() => document.querySelector('#views button[data-view="bag"]').click()); await p.waitForTimeout(600);
     await p.evaluate(() => window.scrollTo(0, 0)); await p.waitForTimeout(300);
-    const jobs2 = await p.evaluate(() => { const e = document.querySelector('#tabs .n'), h = e.getBoundingClientRect(); return [{ k: 'the stash\'s head', box: [h.right - 14, h.top + 2, 8, Math.max(2, h.height - 4)], ink: getComputedStyle(e).color, dark: true }]; });   /* RE-AIMED UI 10/25: the old line head is gone; the stash's head reads on the same ground */
-    const cr = cr1.concat(await contrasts(p, jobs2));
+    /* RE-AIMED 12/6 BY UI TEN: the stash's head is read just right of its words (its text's own box), as every press here is; its element
+       runs the row's whole width (flex 1), so its right end sat on the camp, nowhere near a letter (1.13 to 1 on main 4f105f022 too) */
+    const jobs2 = await p.evaluate(() => { const e = document.querySelector('#tabs .n'), rg = document.createRange(); rg.selectNodeContents(e); const h = rg.getBoundingClientRect();
+      if (h.width < 1 || getComputedStyle(e).display === 'none') return [];   /* the phone says STASH n/36 while it is up (the camp's sheet hides this one): a word not on the glass is not read */
+      return [{ k: 'the stash\'s head', box: [h.right + 2, h.top + 2, 3, Math.max(2, h.height - 4)], ink: getComputedStyle(e).color, dark: true }]; });   /* RE-AIMED UI 10/25: the old line head is gone; the stash's head reads on the same ground */
+    const cr = cr1.concat(crS, await contrasts(p, jobs2));
     ok('EVERY WORD ON HIS PAGE PASSES 4.5 TO 1 ON WHAT IT SITS ON, PLAIN AND IN THE SUN', cr.length >= 8 && passes(cr), worst(cr) + ' | ' + show(cr));
 
     /* CLIMBING: a point to spend (the screen's own state, as a level-up leaves it), then a real finger */
-    const sel = await p.evaluate(() => { const S = BohemiaRosterScreen.state; S.crew[S.sel].points = 1; S.view = 'bag'; S.viewHis = true;   /* RE-AIMED 12/2 BY UI SIX (rule 508): on the BAG side, the LEVEL UP half of the toggle is the pick */ const c = document.querySelector('.cell.sel'); c.scrollIntoView({ block: 'center' }); const r = c.getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; });
+    const sel = await p.evaluate(() => { const S = BohemiaRosterScreen.state; S.crew[S.sel].points = 1; S.view = 'bag';   /* RE-AIMED 12/2 BY UI SIX (rule 508), 12/6 BY UI TEN (rule 549): on INVENTORY, the STATS tab is the pick (gold while a point waits) */ const c = document.querySelector('.cell.sel'); c.scrollIntoView({ block: 'center' }); const r = c.getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; });
     await p.touchscreen.tap(sel.x, sel.y); await p.waitForTimeout(900);   /* the cells take a finger, not a click: the tap redraws his page */
     /* UI 10/23 [the UI the Crashbox way]: a press is now a tin slab lit from the left, its right bevel in shade, so a word is read
        against the ground just right of the word itself (its text's own box), not against the bevel (tb, in both reads below) */
-    const pk = await p.evaluate(() => { const tb = el => { const tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); let n, best = null; while ((n = tw.nextNode())) if (n.textContent.trim() && (!best || n.textContent.trim().length > best.textContent.trim().length)) best = n; const r = el.getBoundingClientRect(); if (!best) return [r.right - 7, r.top + 4, 3, r.height - 12]; const rg = document.createRange(); rg.selectNodeContents(best); const t = rg.getBoundingClientRect(); return [t.right + 2, t.top + 2, 3, Math.max(2, t.height - 4)]; }; const b = document.querySelector('#viewflip[data-view="level"].perk') || document.getElementById('pick'); if (!b) return null; b.scrollIntoView({ block: 'center' }); const r = b.getBoundingClientRect(), cs = getComputedStyle(b);
+    const pk = await p.evaluate(() => { const tb = el => { const tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); let n, best = null; while ((n = tw.nextNode())) if (n.textContent.trim() && (!best || n.textContent.trim().length > best.textContent.trim().length)) best = n; const r = el.getBoundingClientRect(); if (!best) return [r.right - 7, r.top + 4, 3, r.height - 12]; const rg = document.createRange(); rg.selectNodeContents(best); const t = rg.getBoundingClientRect(); return [t.right + 2, t.top + 2, 3, Math.max(2, t.height - 4)]; }; const b = document.querySelector('#views button[data-view="man"].perk'); if (!b) return null; b.scrollIntoView({ block: 'center' }); const r = b.getBoundingClientRect(), cs = getComputedStyle(b);
       return { x: r.x + r.width / 2, y: r.y + r.height / 2, w: r.width, h: r.height, bg: cs.backgroundImage, align: cs.textAlign, fam: cs.fontFamily.split(',')[0].replace(/["']/g, ''), ink: cs.color, box: tb(b) }; });
     ok('CLIMBING: WITH A POINT TO SPEND THE PICK IS LIT AMBER, STAMPED, READ FROM THE LEFT', !!pk && (/rgb\(244, 207, 124\)/.test(pk.bg) || /ui_kit\/tin_amber/.test(pk.bg)) && pk.align === 'left' && pk.fam === 'BohemiaCasing' && pk.h >= 44, pk ? pk.bg.slice(0, 40) + ' ' + pk.align + ' ' + pk.fam + ' ' + Math.round(pk.w) + 'x' + Math.round(pk.h) : 'no pick');
+    /* RE-AIMED 12/6 BY UI TEN: the pick's words are read while it is the pick (before the finger turns it into the tab he is on); the
+       leg read them after the tap, against the pressed tab's own ground (1.23 to 1 on main 4f105f022 too) */
+    const cPick = pk ? await contrasts(p, [{ k: 'the pick', box: pk.box, ink: pk.ink, dark: false }]) : [];
     if (pk) {
       await p.touchscreen.tap(pk.x, pk.y); await p.waitForTimeout(800);
-      const pl = await p.evaluate(() => { const tb = el => { const tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); let n, best = null; while ((n = tw.nextNode())) if (n.textContent.trim() && (!best || n.textContent.trim().length > best.textContent.trim().length)) best = n; const r = el.getBoundingClientRect(); if (!best) return [r.right - 7, r.top + 4, 3, r.height - 12]; const rg = document.createRange(); rg.selectNodeContents(best); const t = rg.getBoundingClientRect(); return [t.right + 2, t.top + 2, 3, Math.max(2, t.height - 4)]; }; return [...document.querySelectorAll('.plist button')].filter(b => b.getBoundingClientRect().height > 0).map(b => { const r = b.getBoundingClientRect(), cs = getComputedStyle(b), i = b.querySelector('i');
-        return { t: b.firstChild && b.firstChild.textContent, w: r.width, h: r.height, bg: cs.backgroundImage, align: cs.textAlign, ink: cs.color, iInk: i ? getComputedStyle(i).color : cs.color, box: tb(b) }; }); });
-      ok('  a real finger opens the perks: receipt tags, 44 points, read from the left', pl.length > 0 && pl.every(b => /url\(/.test(b.bg) && b.h >= 44 && b.w >= 44 && b.align === 'left'), pl.length + ' perks: ' + pl.slice(0, 3).map(b => b.t).join(', '));
-      const c2 = await contrasts(p, [{ k: 'the pick', box: pk.box, ink: pk.ink, dark: false }].concat(...pl.slice(0, 4).map((b, i) => [{ k: 'perk ' + i, box: b.box, ink: b.ink, dark: false }, { k: 'perk line ' + i, box: b.box, ink: b.iInk, dark: false }])));
-      ok('  and the pick\'s and the perks\' words pass 4.5 to 1 plain and in the sun', passes(c2), worst(c2));
+      const pl = await p.evaluate(() => { const tb = el => { const tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); let n, best = null; while ((n = tw.nextNode())) if (n.textContent.trim() && (!best || n.textContent.trim().length > best.textContent.trim().length)) best = n; const r = el.getBoundingClientRect(); if (!best) return [r.right - 7, r.top + 4, 3, r.height - 12]; const rg = document.createRange(); rg.selectNodeContents(best); const t = rg.getBoundingClientRect(); return [t.right + 2, t.top + 2, 3, Math.max(2, t.height - 4)]; }; /* RE-AIMED 12/6 BY UI TEN (VAMILY rule 543, Paolo 12/6: 'you have the UI of the perks way too big. They don't need to be that fucking big'):
+           the perks are his tree on STATS, every one a small square with its picture on the county form, the words in the said line on the first
+           tap; what is read on the form are its words (the row names, the form's head), each on the paper */
+        const sq = [...document.querySelectorAll('#ptree .pk')].filter(b => b.getBoundingClientRect().height > 0).map(b => { const r = b.getBoundingClientRect(), im = b.querySelector('img'); return { t: b.dataset.perk, w: r.width, h: r.height, pic: !!im && im.complete && im.naturalWidth > 0 }; });
+        const words = [...document.querySelectorAll('#ptree .prow>i, #ptree .phd b, #ptree .phd em')].filter(e => e.getBoundingClientRect().height > 0).slice(0, 6).map(e => ({ t: e.textContent, ink: getComputedStyle(e).color, box: tb(e) }));
+        return { sq, words }; });
+      ok('  a real finger opens his tree: all 51 perks small squares with their pictures, none bigger than 30 points (rule 543)', pl.sq.length === 51 && pl.sq.every(b => b.pic && b.h <= 30 && b.w <= 30), pl.sq.length + ' perks: ' + pl.sq.slice(0, 3).map(b => b.t + ' ' + Math.round(b.w)).join(', '));
+      const c2 = cPick.concat(await contrasts(p, [].concat(pl.words.map((w, i) => ({ k: 'the form ' + i + ' ' + w.t.slice(0, 12), box: w.box, ink: w.ink, dark: false })))));
+      ok('  and the pick\'s and the tree\'s words pass 4.5 to 1 plain and in the sun', passes(c2), worst(c2));
     } else { ok('  a real finger opens the perks', false, 'no pick'); ok('  and the words pass', false); }
     ok('  no page error', !(d.errs && d.errs.length), (d.errs || []).slice(0, 2).join(' | '));
     await d.close();

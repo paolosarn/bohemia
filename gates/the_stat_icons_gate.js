@@ -47,18 +47,13 @@ const STATS = ['hp', 'fatigue', 'resolve', 'initiative', 'melee_skill', 'ranged_
     await p.waitForTimeout(2000); try { await d.clearCards(); } catch (_e) {}
     await fr.evaluate(() => BohemiaMaterials.ten.crewDoor());
     const rf = await (await fr.waitForSelector('#crewdoor iframe', { timeout: 30000 })).contentFrame();
-    /* RE-AIMED 12/5 FIXES NINE: UI SIX's toggle (rule 508, 12/2) opens a man with a level waiting on LEVEL UP (his raise buttons, the
-       picks), and the demo's YOU has one, so his eight rows were behind BAG n/36 and this leg read none. A real tap on the phone's BAG
-       (bohemia_phone.js crewPaint carries the screen's flip while it is up), as a player does; the rows it holds are the same. */
+    /* RE-AIMED 12/6 BY UI TEN (VAMILY rule 549): his eight are on STATS, the screen every door but the stash's opens on; a level waiting
+       makes them the picks (each row the same stat row, its icon first), so the eight rows are read on STATS whether he picks or not */
     await rf.waitForFunction(() => window.BohemiaRosterScreen && BohemiaRosterScreen.state.ready, null, { timeout: 30000 }).catch(() => {});
-    for (let k = 0; k < 60; k++) {   /* up to 15 s: the phone paints its crew panel after the screen is up */
-      if (!(await rf.evaluate(() => BohemiaRosterScreen.state.view === 'level').catch(() => false))) break;
-      const fl = await p.evaluate(() => { const b = [...document.querySelectorAll('#bohphone .crewp .ctabs button')].find(x => /^BAG\b/.test(x.textContent.trim())); if (!b) return null; const r = b.getBoundingClientRect(); return r.width > 0 ? { x: r.x + r.width / 2, y: r.y + r.height / 2 } : null; }).catch(() => null);
-      if (fl) { await p.touchscreen.tap(fl.x, fl.y); await p.waitForTimeout(500); } else await p.waitForTimeout(250);
-    }
-    await rf.waitForFunction(() => document.querySelectorAll('.stats [data-stat]').length >= 8, null, { timeout: 30000 }).catch(() => {});
+    await rf.evaluate(() => { if (BohemiaRosterScreen.state.view !== 'man') { const b = document.querySelector('#views button[data-view="man"]'); if (b) b.click(); } }).catch(() => {});   /* STATS, whichever screen the door opened */
+    await rf.waitForFunction(() => document.querySelectorAll('#card [data-stat]:not(.wcls)').length >= 8, null, { timeout: 30000 }).catch(() => {});
     await p.waitForTimeout(800);
-    const rows = await rf.evaluate(() => [...document.querySelectorAll('.stats [data-stat]')].map(r => { const cs = getComputedStyle(r.querySelector('span'), '::before');
+    const rows = await rf.evaluate(() => [...document.querySelectorAll('#card [data-stat]:not(.wcls)')].map(r => { const cs = getComputedStyle(r.querySelector('span'), '::before');
       return { k: r.dataset.stat, bg: cs.backgroundImage, w: parseFloat(cs.width), h: parseFloat(cs.height) }; }));
     const imgs = await rf.evaluate(async (ks) => { const o = {}; for (const k of ks) { const im = new Image(); im.src = 'stat_icons/' + k + '.png'; try { await im.decode(); o[k] = im.naturalWidth; } catch (e) { o[k] = 0; } } return o; }, STATS);
     leg(rows.length === 8 && STATS.every(k => { const r = rows.find(x => x.k === k); return r && r.bg.indexOf('stat_icons/' + k + '.png') >= 0 && r.w === 24 && r.h === 24 && imgs[k] === 72; }) && new Set(rows.map(r => r.bg)).size === 8,

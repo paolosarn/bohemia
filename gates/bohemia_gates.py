@@ -10021,8 +10021,8 @@ GATES = [
      "kennel's dog, a real fight on AUTO, LOOT ALL, a level waiting (the fight queue's XP, SEEDED and said), the stash full to its cap "
      "(SEEDED and said), the crew screen through the phone. D1 the kennel's buy opens the crew screen on the man who has the dog, BELT (DOG) "
      "lit, the phone's DONE up; D2 back at the kennel he says it with his own face; D3 one tap on a dog in the stash puts it on the man "
-     "shown; F1 the fight; L1 LEVEL UP opens on the man with a level, clear and fitting; L2 RAISE THEM and a perk; S1 the full stash on the "
-     "BAG side: every piece on the glass, none under the phone, his eight clear of his body, the page fits; S2 a weapon's card clear of "
+     "shown; F1 the fight; L1 STATS opens on the man with a level, clear and fitting; L2 RAISE THEM and a perk on his tree by two taps; "
+     "S1 the full stash on INVENTORY: every piece on the glass, none under the phone, no stat row there (rule 549: his eight are STATS's), the page fits; S2 a weapon's card clear of "
      "the phone; S3 nothing threw; then his save on its side (S1, S2); PLANTED: the fitter as it was, S1 red. About 7 min", True),
     ('THE PHONE NEVER COVERS THE SCREEN', ['node', 'gates/the_phone_never_covers_the_screen_gate.js'],
      "UI ELEVEN gate, 12/6, VAMILY rule 542(b)(c) off the crew screen (Paolo 12/6 with his screenshot of a level-up under the phone: 'Do you "
@@ -10042,14 +10042,15 @@ GATES = [
      "the best in them; B2 the cell the crew screen's at that screen (measured beside it: size, face, the name tag's type); B3 the pit's rule "
      "ONE line at the top, NO DOGS OR ACCESSORIES IN THE PIT., no mark on any man; B4 real taps move men IN and OUT, FIGHT WITH n, the sheet's "
      "own buttons in capitals; B5 five and twelve fit without a scroll; PLANTED: the old pick (4f105f022) served, caught. About 1 min", True),
-    ('THE BAG AND THE MAN', ['node', 'gates/the_bag_and_the_man_gate.js'],
-     "UI SIX gate, 12/2, VAMILY rule 508 (Paolo 12/2: 'you keep trying to have the inventory and level up perk choice on the same screen, "
-     "it should be toggle for real'): the crew screen's one flip (BAG / LEVEL UP, in its top bar, carried by the phone). On the demo upright "
-     "and on its side and the alpha upright, a man given a level and a piece in the stash: B1 a waiting level opens LEVEL UP, BAG tapped shows "
-     "the stash and his numbers, no picks, no perks; B2 LEVEL UP: the eight picks, no stash piece or tab, his body and gear slots clear, no "
-     "scroll; B3 RAISE THEM: his perks beside him, no stash, he stays clear; B4 his perks taken, then BAG: the stash back; B5 the phone carries "
-     "the flip and a press on it flips the screen; B6 a tap on a gear slot opens BAG; B7 nothing threw; PLANTED: LEVEL UP drawing the stash "
-     "beside the level-up, red. About 1 min a walk", True),
+    ('TWO SCREENS FOR A MAN', ['node', 'gates/two_screens_for_a_man_gate.js'],
+     "UI TEN gate, 12/6, VAMILY rules 549, 543, 541(c), 542 (Paolo 12/6: 'I told you to make the stats and the perks one screen and then "
+     "the inventory another screen... They're separate and they're still combined right now'). His game on the published tree, real "
+     "touches, from every door: the kennel's dog, a level after a real fight (AUTO, its end screen's CHOOSE ... LEVEL-UP), the phone's "
+     "CREW, the laptop's C and I keys; upright, on its side and on a cheap laptop (1366 x 768). T1 STATS: no stash piece, stash tab or gear "
+     "slot; T2 INVENTORY: no stat row, roll or perk; T3 one tap both ways, his name at the top of both; T4 nothing he needs under the "
+     "phone or off the glass, no scroll; T5 the tree: 51 perks in 7 rows, no box over 30 px, taken lit, two taps take; T6 each roll its "
+     "stars and the star table's range; T7 nothing threw; PLANTED the inventory drawing his eight again, T2 red. Replaces THE BAG AND THE "
+     "MAN (graveyard/POSTMORTEM_THE_BAG_AND_THE_MAN_GATE_RETIRED_12_6_26.txt). About 12 min", True),
     ('THE NARROW STRIP READS WHOLE', ['node', 'gates/the_narrow_strip_reads_whole_gate.js'],
      "UI FIVE gate, 11/27, rules 441, 482, 495(a) (SCROLLING IS ILLEGAL N3/N9 on its side, words under 11 px): the demo on its side, a "
      "town's smith, arms and armourer, every piece tapped: W1 every buy button's words at 11 px or more and whole; W2 no word cut in the "

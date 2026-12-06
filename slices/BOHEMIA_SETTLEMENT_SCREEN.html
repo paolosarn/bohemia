@@ -5235,7 +5235,7 @@ function campSheet(k){
       P.debit(S.purse, 'electricity', ca.next.price, 'the cart: ' + ca.next.id, 'cart:' + ca.next.id, S.mapDay || 0);
       C.buyCart(); BAG_SLOTS = C.stashSlots(); post('cart', {cart:C.cart().level, slots:BAG_SLOTS}); shelf(); heard('The stash holds ' + BAG_SLOTS + ' now.'); campSheet('cart'); }, bats() < ca.next.price));
     /* __CAMP_TWO__ (rule 260(a)): the cart IS the stash: open it from here */
-    if(window.BohemiaCrewDoor) acts.appendChild(act('Open the stash', '', function(){ BohemiaCrewDoor.open({ onDone: function(m){ bagLoad(); post('crew', {company:m.company, formation:m.formation}); } }); }));
+    if(window.BohemiaCrewDoor) acts.appendChild(act('Open the stash', '', function(){ BohemiaCrewDoor.open({ view: 'bag', onDone: function(m){ bagLoad(); post('crew', {company:m.company, formation:m.formation}); } }); }));
   }
   body.appendChild(acts);
   var sh = document.getElementById('sheet'); sh.classList.add('on'); sh.scrollTop = 0;

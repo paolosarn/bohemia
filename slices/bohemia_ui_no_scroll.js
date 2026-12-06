@@ -530,12 +530,9 @@
     + K + '.ns-d3 .gslot,' + K + '.ns-d3 .doll .gslot,' + K + '.ns-d3 .bagrow .gslot{height:44px!important;min-height:44px!important;padding:1px 2px!important;gap:0!important}'
     /* the last step anywhere: the comparison line stands in the stash's own heading (over STASH n/36 while it speaks), his name and
        level on one line */
-    + K + '.ns-d3 #said{grid-area:stash!important;align-self:start;z-index:2;height:44px!important;width:calc(100% - 220px);background:rgba(10,8,6,.92);padding:2px 4px!important;box-sizing:border-box}'
+    + K + '.ns-d3[data-view=bag] #said{grid-area:stash!important;align-self:start;z-index:2;height:44px!important;width:calc(100% - 220px);background:rgba(10,8,6,.92);padding:2px 4px!important;box-sizing:border-box}'
     + K + '.ns-d3 #said:empty{display:none}' + K + '.ns-d3 #cols{padding-top:0!important;row-gap:2px!important}' + K + '.ns-d3 #card .stats>*{min-height:13px!important;height:13px!important}'
     + K + '.ns-d3 #bar{padding-top:2px!important;padding-bottom:2px!important}' + K + '.ns-d3 #lines{margin-top:2px!important;row-gap:1px!important}' + K + '.ns-d3 #keptrow,' + K + '.ns-d3 #hurtrow{margin-top:1px!important}' + K + '.ns-d3 .doll{margin-top:2px!important}'
-    /* the last step: his eight (one column still) stand in the open middle of his paper doll, between his two columns of slots,
-       at its foot (placeStats sets where), instead of under it */
-    + K + '.ns-d4 #card{position:relative}' + K + '.ns-d4 #card .stats{position:absolute!important;z-index:2;margin:0!important;padding:2px 4px!important;background:rgba(10,8,6,.72);box-sizing:border-box}' + K + '.ns-d4 #card #levelup{position:absolute!important;z-index:3;margin:0!important;padding:2px 4px!important;background:rgba(10,8,6,.94);box-sizing:border-box}' + K + '.ns-d3 .doll .side,' + K + '.ns-d3 .doll .mid{gap:2px!important}'
     + K + '.ns-d3 .who .id{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:8px}' + K + '.ns-d3 .who .id .xpbar{display:inline-block;width:60px;vertical-align:middle}'
     /* a short wide glass: the bag's column the wider, so its cells make fewer rows */
     + '@media (min-aspect-ratio:4/3) and (max-height:620px){' + K + ' .line{--cw:46px!important}' + K + '.ns-d2 #cols{grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr)!important;column-gap:10px!important}'
@@ -549,7 +546,7 @@
     +   K + '.ns-d3 #stash>#tabs{grid-column:2;grid-row:1;flex-direction:column!important;align-items:stretch!important;gap:3px!important}'
     +   K + '.ns-d3 #stash>#tabs .n{flex:none!important;white-space:normal!important}' + K + '.ns-d3 #stash>#tabs button{padding:0 4px!important}'
     +   K + '.ns-d3 #stash>#bag{grid-column:1;grid-row:1;margin-top:0!important}'
-    +   K + '.ns-d3 #said{grid-area:man!important;align-self:end;width:100%}'
+    +   K + '.ns-d3[data-view=bag] #said{grid-area:man!important;align-self:end;width:100%}'
     /* the KEPT and LAID UP men stand to the right of the line, a column each, not under it */
     +   K + '.ns-d2 #strip{display:grid;grid-auto-flow:column;grid-template-columns:minmax(0,1fr);grid-auto-columns:auto;column-gap:4px;align-items:start}'
     +   K + '.ns-d2 #keptrow.on,' + K + '.ns-d2 #hurtrow.on{grid-row:1;display:flex!important;flex-direction:column;align-items:center;gap:1px;margin-top:6px!important}'
@@ -557,22 +554,16 @@
     +   K + '.ns-d2 #keptrow .line,' + K + '.ns-d2 #hurtrow .line{flex-direction:column;flex-wrap:wrap;max-height:92px;align-content:flex-start}'
     +   K + '.ns-d2 #keptrow .cell,' + K + '.ns-d2 #hurtrow .cell{flex:0 0 44px;width:44px;height:44px}'
     +   K + '.ns-d3 #card .stats>*{min-height:13px!important;height:13px!important}' + K + '.ns-d3 .doll{margin-top:2px!important}}'
+    + K + '.ns-d3 .doll .side,' + K + '.ns-d3 .doll .mid{gap:2px!important}'
     + K + '.ns-d3 .gslot img.pk,' + K + '.ns-d3 .gslot canvas,' + K + '.ns-d3 .gslot .bm-icon{margin-top:0!important;height:18px!important;width:auto!important}'
-    /* __THE_STASH_GOES_ROUND_THE_PHONE__ (UI NINE, rule 519(c)): the hidden cell where the phone stands takes no finger and shows nothing;
-       in the game's look the last step stands his eight in two short columns under his doll, never over him */
+    /* __THE_STASH_GOES_ROUND_THE_PHONE__ (UI NINE, rule 519(c)): the hidden cell where the phone stands takes no finger and shows nothing */
     + '#bag>i.ns-hole{display:block;visibility:hidden;pointer-events:none;min-height:0;min-width:0;margin:0;padding:0}'
-    + K + '.ns-st2 #card .stats{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;column-gap:8px!important;row-gap:0!important}'
-    + K + '.ns-st2 #card .stats>*{min-height:14px!important;height:14px!important;min-width:0}'
-    /* __THE_PERKS_FIT__ (UI FIVE 11/21, ask row 655): the last step, the perk page only: each perk its picture and its name, its
-       words off the card and into the said line on the first tap (the roster's drawPerks); the said line a whole row over the
-       cards, never empty (the line that says how), the lit card gold */
-    + K + '.ns-pk #plist{gap:3px!important}'
-    + K + '.ns-pk #plist button{min-height:44px!important;padding:2px 4px!important;gap:4px!important}'
-    + K + '.ns-pk #plist button i{display:none!important}'
-    + K + '.ns-pk #plist button .pkt{font-size:11px!important;line-height:13px!important;overflow-wrap:anywhere}'
-    + K + '.ns-pk #plist button.pklit{outline:2px solid #e6c475!important;outline-offset:-2px}'
-    + K + '.ns-pk #said{width:100%!important;display:block!important}'
-    + K + '.ns-pk #said:empty::before{content:"TAP A PERK TO READ IT"}';   /* draft:true */
+    /* UI TEN __TWO_SCREENS_FOR_A_MAN__ (rules 549, 543, 542): STATS steps down the tree's squares and his eight's rows before
+       anything of his goes under the phone or past the glass; the last step lets a row the phone would cover end beside it (manClear) */
+    + K + '.ns-d2 .ptree{--pk:24px}' + K + '.ns-d2 .ptree .prow{padding:0}'
+    + K + '.ns-d3 .ptree{--pk:22px}' + K + '.ns-d3 .ptree .phd s{display:none}' + K + '.ns-d3 .levelup.bst-lv>#raise{height:36px!important;min-height:36px!important}'
+    + K + '.ns-d3 .lugrid.bst-col button.bst-row{height:16px!important;min-height:16px!important}'
+    + '.ptree .prow.ns-wrap{flex-wrap:wrap;row-gap:2px}';
   var CREW = { t: 0, log: [] };
   function crewScreen() {
     css(document, 'ns-crew', CREW_CSS);
@@ -622,45 +613,47 @@
     if (hole.parentNode !== bag) bag.appendChild(hole);
     return true;
   }
-  /* the doll's open middle is HIM in the game's look (the town or the camp draws his body there, html.bm-camp-live): nothing is laid over it */
-  function himInTheMiddle() { return document.documentElement.classList.contains('bm-camp-live'); }
   /* ==== end __THE_STASH_GOES_ROUND_THE_PHONE__ ==== */
-  /* his eight into the doll's open middle, at its foot: true when there is room for them there (ask), or set them there, or clear */
-  function placeStats(ask, clear) {
-    var st = document.querySelector('#card .stats'), doll = document.querySelector('#card .doll'), mid = doll && doll.querySelector('.mid'), card = document.getElementById('card');
-    if (ask && st && himInTheMiddle()) return false;   /* __THE_STASH_GOES_ROUND_THE_PHONE__: never over him; the two short columns instead (fitBody) */
-    /* FIXES 11/9 (ask row 536, on its side): a level waiting puts the eight picks where his numbers stand, and MEASURED on 844 x 390
-       with the company's own third man the last two picks (resolve, initiative) sat 6 and 25 px under the glass, 47 px over after the
-       third step; this step only moved the numbers. Now the level-up's picks and RAISE THEM stand over the whole paper doll (his slots
-       come back the moment he raises them, as Battle Brothers' level-up is its own moment) */
-    var lu = document.querySelector('#card #levelup');
-    if (clear) { [st, lu].forEach(function (e) { if (e) { e.style.removeProperty('left'); e.style.removeProperty('top'); e.style.removeProperty('width'); } }); return false; }
-    if (!st && lu && doll && card) {
-      var cr0 = card.getBoundingClientRect(), dr0 = doll.getBoundingClientRect(), lr0 = lu.getBoundingClientRect();
-      if (ask) return dr0.width >= 240 && dr0.height >= Math.min(lr0.height, 200) + 4;
-      lu.style.setProperty('left', Math.round(dr0.left - cr0.left) + 'px', 'important'); lu.style.setProperty('width', Math.round(dr0.width) + 'px', 'important');
-      lu.style.setProperty('top', Math.round(dr0.top - cr0.top) + 'px', 'important');
-      return true;
-    }
-    if (!st || !mid || !card) return false;
-    var cr = card.getBoundingClientRect(), mr = mid.getBoundingClientRect(), sh = st.getBoundingClientRect().height;
-    if (mr.width < 2) {   /* the camp's doll lays its middle as the grid's second column (its .mid has no box of its own) */
-      var dr = doll.getBoundingClientRect(), dc = getComputedStyle(doll), cols = String(dc.gridTemplateColumns || '').split(' ').map(parseFloat).filter(function (v) { return v > 0; }), gap = parseFloat(dc.columnGap) || 0;
-      if (cols.length < 3) return false;
-      mr = { left: dr.left + cols[0] + gap, width: cols[1], bottom: dr.bottom, height: dr.height };
-    }
-    if (ask) return mr.width >= 150 && mr.height >= sh + 8;
-    st.style.setProperty('left', Math.round(mr.left - cr.left) + 'px', 'important'); st.style.setProperty('width', Math.round(mr.width) + 'px', 'important');
-    st.style.setProperty('top', Math.round(mr.bottom - cr.top - st.getBoundingClientRect().height) + 'px', 'important');
-    return true;
+  /* ==== UI TEN __TWO_SCREENS_FOR_A_MAN__ (VAMILY rules 549, 542; Paolo 12/6: 'Do you see how the phone is like in the way of the UI
+     and shit?'). His stats and his stash are two screens now, so the old last steps are gone: his eight are never laid in the doll's
+     middle (INVENTORY has no stats), and the nine perk cards are a tree of small squares (STATS). On STATS the fit counts every
+     thing he needs (a pick, a stat, a perk, RAISE THEM, DISMISS) that the phone's box covers as a fit that failed, so the steps go
+     down (the tree's squares 26, 24, 22; his rows shorter) until none is under it; and if one still is at the last step, the row it
+     stands in ends 6 px before the phone and wraps (manClear), so the screen lays itself out in the space the phone leaves ==== */
+  function phoneBox() {
+    var R = document.documentElement; if (!R.classList.contains('boh-phone-on')) return null;
+    var cs = getComputedStyle(R), v = function (k) { return parseFloat(cs.getPropertyValue(k)) || 0; };
+    var px = v('--boh-phone-left'), pt = v('--boh-phone-top'), pw = v('--boh-phone-w'), ph = v('--boh-phone-h');
+    return pw > 0 && ph > 0 ? { l: px, t: pt, r: px + pw, b: pt + ph, left: R.classList.contains('boh-phone-left') } : null;
   }
+  var MAN_NEED = '#card button, #card [data-stat], #levelup [data-raise], #raise, #tree .pk, #tree .prow>i, #tree .prow>em';
+  function manOver(P) {
+    if (document.body.dataset.view !== 'man' || !(P = P || phoneBox())) return 0;
+    var n = 0; [].forEach.call(document.querySelectorAll(MAN_NEED), function (e) { var r = e.getBoundingClientRect(); if (r.width < 1 || r.height < 1) return;
+      if (r.left < P.r + 4 && r.right > P.l - 4 && r.top < P.b + 4 && r.bottom > P.t - 4) n += Math.ceil(Math.min(r.bottom, P.b + 4) - Math.max(r.top, P.t - 4)) + 1; });
+    return n;
+  }
+  function manClear(clear) {
+    var rows = document.querySelectorAll('#tree .prow, #levelup, #card .stats, #card .who, #card .hurtbox, #card .perks');
+    [].forEach.call(rows, function (e) { e.classList.remove('ns-wrap'); e.style.removeProperty('margin-right'); e.style.removeProperty('margin-left'); });
+    var P = phoneBox(); if (clear || OFF || !P || document.body.dataset.view !== 'man') return;
+    for (var pass = 0; pass < 3; pass++) {
+      var moved = false;
+      [].forEach.call(rows, function (e) { var r = e.getBoundingClientRect(); if (r.height < 1 || !(r.top < P.b + 4 && r.bottom > P.t - 4 && r.left < P.r + 4 && r.right > P.l - 4)) return;
+        if (P.left) e.style.setProperty('margin-left', Math.ceil(P.r + 6 - r.left + (parseFloat(e.style.marginLeft) || 0)) + 'px', 'important');
+        else e.style.setProperty('margin-right', Math.ceil(r.right - (P.l - 6) + (parseFloat(e.style.marginRight) || 0)) + 'px', 'important');
+        if (e.classList.contains('prow')) e.classList.add('ns-wrap'); moved = true; });
+      if (!moved) break;
+    }
+  }
+  /* ==== end __TWO_SCREENS_FOR_A_MAN__ (the fit) ==== */
   /* __THE_PERKS_FIT__ (UI FIVE 11/21, ask row 655): at the third step the said line stands in the stash's heading, over STASH n/36;
      with the phone on the glass the phone holds the stash's buttons and its count, so that heading has no height and the line lay
      on the first perk card (EYES: said 12,324 to 158,368, the first card at 12,328). On the perk page the cards start under the
      said line instead (a margin the size of the overlap); in the last step the said line is a whole row and kept clear of the
      phone. The stash's own cells are left as they were (their two taps must not move under the finger). reset: take it all off */
   function saidClear(reset) {
-    var sd = document.getElementById('said'), bag = document.getElementById('bag'), pl = document.getElementById('plist');
+    var sd = document.getElementById('said'), bag = document.getElementById('bag');
     if (!bag || !sd) return;
     bag.style.removeProperty('margin-top'); sd.style.removeProperty('width'); sd.style.removeProperty('margin-left');
     if (reset) return;
@@ -676,29 +669,23 @@
       else if (px + pw < a.right - 120) { sd.style.setProperty('margin-left', Math.ceil(px + pw + 6 - a.left) + 'px', 'important'); sd.style.setProperty('width', Math.floor(a.right - (px + pw + 6)) + 'px', 'important'); }
       a = sd.getBoundingClientRect();
     }
-    if (!pl) return;
-    /* the perk page: the cards start under the said line (a margin the size of the overlap; the bag's own margin is in c.top) */
-    var c = bag.getBoundingClientRect(), m0 = parseFloat(getComputedStyle(bag).marginTop) || 0;
-    if (a.left < c.right && a.right > c.left && a.top < c.bottom && a.bottom > c.top) bag.style.setProperty('margin-top', Math.ceil(m0 + a.bottom - c.top + 3) + 'px', 'important');
   }
   /* the crew screen is the whole glass: it fits when the page itself does not run past the glass */
   function fitBody() {
     var b = document.body, se = document.scrollingElement || document.documentElement;
-    if (OFF) { b.classList.remove('ns-d1', 'ns-d2', 'ns-d3', 'ns-d4', 'ns-st2', 'ns-pk'); placeStats(false, true); saidClear(true); phoneHole(true); setZoom(b, 1); return { level: 0, fits: true, over: 0 }; }
+    if (OFF) { b.classList.remove('ns-d1', 'ns-d2', 'ns-d3'); manClear(true); saidClear(true); phoneHole(true); setZoom(b, 1); return { level: 0, fits: true, over: 0 }; }
     var bag = document.getElementById('bag'); if (bag) { bag.style.maxHeight = ''; }
-    var over = function () { phoneHole(); return Math.max(0, se.scrollHeight - innerHeight - 1) + (bag ? Math.max(0, bag.scrollHeight - bag.clientHeight - 2) : 0); };   /* __THE_STASH_GOES_ROUND_THE_PHONE__: the stash laid round the phone at every step before it is measured */
+    var over = function () { phoneHole(); return Math.max(0, se.scrollHeight - innerHeight - 1) + (bag ? Math.max(0, bag.scrollHeight - bag.clientHeight - 2) : 0) + manOver(); };   /* __THE_STASH_GOES_ROUND_THE_PHONE__: the stash laid round the phone at every step before it is measured; UI TEN: on STATS, what the phone covers */
     var n = uiSize(), zs = zoomsFor(n), lv = 1, zi = 0;
     for (zi = 0; zi < zs.length; zi++) {
-      setZoom(b, zs[zi]); b.classList.remove('ns-d2', 'ns-d3', 'ns-d4', 'ns-st2', 'ns-pk'); placeStats(false, true); saidClear(true); b.classList.add('ns-d1'); lv = 1;
+      setZoom(b, zs[zi]); b.classList.remove('ns-d2', 'ns-d3'); manClear(true); saidClear(true); b.classList.add('ns-d1'); lv = 1;
       if (SIZES[n].lv >= 2 || over() > 0) { b.classList.add('ns-d2'); lv = 2; }
       if (over() > 0) { b.classList.add('ns-d3'); lv = 3; }
-      if (over() > 0 && placeStats(true)) { b.classList.add('ns-d4'); lv = 4; placeStats(); }
-      else if (over() > 0 && himInTheMiddle() && document.querySelector('#card .stats')) { b.classList.add('ns-st2'); lv = 4; }   /* __THE_STASH_GOES_ROUND_THE_PHONE__: his eight in two short columns under him */
       saidClear();
-      if (over() > 0 && document.getElementById('plist')) { b.classList.add('ns-pk'); lv = 5; saidClear(); }   /* __THE_PERKS_FIT__ */
       if (over() <= 0) break;
     }
     if (zi >= zs.length) zi = zs.length - 1;
+    if (manOver() > 0) { manClear(); saidClear(); }   /* UI TEN: the last word on STATS, his rows end beside the phone */
     var o = over(); CREW.state = { level: lv, fits: o <= 0, over: o, zoom: zs[zi] };
     return CREW.state;
   }

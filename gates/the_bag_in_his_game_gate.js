@@ -26,7 +26,10 @@
      L1 the crew screen through the phone's CREW opens on LEVEL UP on the man whose level waits: his raise picks on the glass, his
         body and every gear slot clear of anything laid over them, the page no taller than the glass
      L2 RAISE THEM (his picks), then a perk taken by two taps: his perk shown, no stash
-     S1 THE FULL STASH, BAG side (the phone's BAG): every piece of the cap on the glass, none under the phone, none under another;
+     RE-AIMED 12/6 UI TEN (VAMILY rule 549, Paolo 12/6: 'the stats and the perks one screen and then the inventory another screen'): the
+     sides are STATS and INVENTORY now; L1 and L2 are STATS (his picks, his tree), S1 is INVENTORY and carries NO stat row (his eight are
+     on STATS: on the inventory they are the combined screen he refused twice)
+     S1 THE FULL STASH, INVENTORY (the phone's INVENTORY): every piece of the cap on the glass, none under the phone, none under another;
         his eight NOT over his body (the doll's middle column, where he stands) and every stat row inside the glass; the page fits
      S2 a weapon in the stash tapped: its card is on the glass and clear of the phone
      S3 nothing threw (every frame)
@@ -68,8 +71,8 @@ const READ = () => {
   return { view: S.view, man: m && m.name, level: m && m.level, rolls: m && (m.rolls || []).length, points: m && m.points, perks: m && m.perks, cap: window.BohemiaCamp ? BohemiaCamp.stashSlots() : 36, bag: S.bag.length,
     pieces: pieces.length, piecesOff: pieces.filter(p => !p || p[1] < 0 || p[3] > H + 1 || p[0] < 0 || p[2] > W + 1).length, piecesUnderPhone: ph ? pieces.filter(p => p && ov(p, ph)).length : 0, overlapPieces,
     stats, statRows: rows.length, statsOverHim: !!(stats && mid && ov(stats, mid)), rowsOff: rows.filter(r => r[3] > H + 1 || r[1] < 0).length,
-    picks: [...document.querySelectorAll('#levelup [data-raise]')].filter(e => R(e)).length, perkCards: [...document.querySelectorAll('#plist button')].filter(e => R(e)).length,
-    had: [...document.querySelectorAll('#phad .pk1, #card .perks .pk1')].filter(e => R(e)).length, luOver: !!(lu && (ov(lu, mid) || slots.some(s => ov(lu, s)))), statsOverSlots: !!(stats && slots.some(s => ov(stats, s))),
+    picks: [...document.querySelectorAll('#levelup [data-raise]')].filter(e => R(e)).length, perkCards: [...document.querySelectorAll('#ptree .pk')].filter(e => R(e)).length,
+    had: [...document.querySelectorAll('#ptree .pk.had')].filter(e => R(e)).length, luOver: !!(lu && (ov(lu, mid) || slots.some(s => ov(lu, s)))), statsOverSlots: !!(stats && slots.some(s => ov(stats, s))),
     fit: window.BohemiaNoScroll && BohemiaNoScroll.crew().state, sh: (document.scrollingElement || document.documentElement).scrollHeight, vh: H, vw: W, phone: ph && ph.map(Math.round), mid,
     card: cardR, cardUnderPhone: !!(cardR && ph && ov(cardR, ph)), cardOff: !!(cardR && (cardR[0] < 0 || cardR[2] > W + 1 || cardR[1] < 0 || cardR[3] > H + 1)),
     said: (document.getElementById('said') || {}).textContent || '' };
@@ -92,12 +95,12 @@ const tapSel = async (k, f, sel, re) => { const p = await k.where(f, sel, re); i
 
 /* S1 and S2: the full stash on the BAG side, then a weapon tapped */
 async function fullStash(k, rf, tag) {
-  if ((await rf.evaluate(() => BohemiaRosterScreen.state.view)) !== 'bag') { const b = await k.findText('button', '^BAG'); if (b) { await k.tap(b); await k.wait(1500); } }
+  if ((await rf.evaluate(() => BohemiaRosterScreen.state.view)) !== 'bag') { const b = await k.findText('button', '^INVENTORY'); if (b) { await k.tap(b); await k.wait(1500); } }
   const a = await rf.evaluate(READ);
   ok(tag + ' S1 THE FULL STASH, BAG: ' + a.pieces + ' of ' + a.bag + ' pieces (cap ' + a.cap + ') on the glass, ' + a.piecesOff + ' off it, ' + a.piecesUnderPhone + ' under the phone' + (a.overlapPieces ? ', two on one place' : '') +
-     '; his eight ' + (a.statsOverHim ? 'OVER HIS BODY' : 'clear of him') + ' (' + JSON.stringify(a.stats) + ' against where he stands ' + JSON.stringify(a.mid) + '), ' + a.rowsOff + ' rows off the glass' + (a.statsOverSlots ? ', OVER HIS SLOTS' : '') +
+     '; his eight ' + (a.stats ? 'ON THE INVENTORY (rule 549: they are STATS\'s)' : 'not here (on STATS)') + (a.statsOverHim ? ', OVER HIS BODY' : '') + ' (' + JSON.stringify(a.stats) + ' against where he stands ' + JSON.stringify(a.mid) + '), ' + a.rowsOff + ' rows off the glass' + (a.statsOverSlots ? ', OVER HIS SLOTS' : '') +
      '; the page ' + a.sh + ' of ' + a.vh + ' (fit step ' + (a.fit && a.fit.level) + ')',
-     a.view === 'bag' && a.bag >= a.cap && a.pieces === a.bag && !a.piecesOff && !a.piecesUnderPhone && !a.overlapPieces && a.stats && a.statRows >= 8 && !a.statsOverHim && !a.statsOverSlots && !a.rowsOff && a.sh <= a.vh + 1,
+     a.view === 'bag' && a.bag >= a.cap && a.pieces === a.bag && !a.piecesOff && !a.piecesUnderPhone && !a.overlapPieces && !a.stats && a.statRows === 0 && !a.statsOverHim && !a.statsOverSlots && !a.rowsOff && a.sh <= a.vh + 1,
      JSON.stringify({ fit: a.fit, phone: a.phone }));
   /* S2 a weapon in the stash tapped, the way a thumb does */
   const wi = await rf.evaluate(() => { const S = BohemiaRosterScreen.state; const i = S.bag.findIndex(x => x && x.kind === 'weapon'); const e = document.querySelector('#bag .slot.full[data-bag="' + i + '"]'); if (!e) return null; e.setAttribute('data-bag-gate', '1'); return i; });
@@ -139,7 +142,7 @@ async function walkNew(errsAll) {
       const nxt = await rf0.evaluate(() => { const S = BohemiaRosterScreen.state; const i = S.crew.findIndex((m, j) => j !== S.sel && !m.dead && !(m.gear && m.gear.belt)); return i; });
       if (nxt >= 0) { const cells = await rf0.evaluate((i) => { const name = BohemiaRosterScreen.state.crew[i].name; const c = [...document.querySelectorAll('.cell.full')].find(x => (x.textContent || '').indexOf(name) >= 0); if (c) c.setAttribute('data-gate-man', '1'); return !!c; }, nxt);
         if (cells) await tapSel(k, rf0, '[data-gate-man="1"]'); else { await rf0.evaluate((i) => BohemiaRosterScreen.choose(i), nxt); await k.wait(900); } }
-      if ((await rf0.evaluate(() => BohemiaRosterScreen.state.view)) !== 'bag') { const b = await k.findText('button', '^BAG'); if (b) { await k.tap(b); await k.wait(1500); } }
+      if ((await rf0.evaluate(() => BohemiaRosterScreen.state.view)) !== 'bag') { const b = await k.findText('button', '^INVENTORY'); if (b) { await k.tap(b); await k.wait(1500); } }
       await rf0.evaluate(() => { const S = BohemiaRosterScreen.state, i = S.bag.findIndex(x => x && x.kind === 'dog'); const e = document.querySelector('#bag .slot.full[data-bag="' + i + '"]'); if (e) e.setAttribute('data-gate-dog', '1'); });
       const dogTap = await tapSel(k, rf0, '[data-gate-dog="1"]');
       d3 = await rf0.evaluate(() => { const S = BohemiaRosterScreen.state, m = S.crew[S.sel], b = document.querySelector('#card .gslot[data-slot="belt"]'); return { man: m.name, belt: m.gear.belt && m.gear.belt.kind, inBag: S.bag.some(x => x && x.kind === 'dog'), slot: b && b.innerText.replace(/\s+/g, ' '), said: (document.getElementById('said') || {}).textContent || '' }; });
@@ -187,16 +190,16 @@ async function walkNew(errsAll) {
     if (!ok(tag + ' the crew screen opens through the phone\'s CREW', !!rf)) return null;
     /* L1 */
     let a = await rf.evaluate(READ);
-    ok(tag + ' L1 LEVEL UP opens on ' + a.man + ' (level ' + a.level + ', ' + a.rolls + ' level(s) to raise): ' + a.picks + ' raise picks, his body and slots ' + (a.luOver ? 'COVERED' : 'clear') + ', the page ' + a.sh + ' of ' + a.vh,
-       a.view === 'level' && a.rolls >= 1 && a.picks === 8 && !a.luOver && a.sh <= a.vh + 1, JSON.stringify(a.fit));
+    ok(tag + ' L1 STATS opens on ' + a.man + ' (level ' + a.level + ', ' + a.rolls + ' level(s) to raise): ' + a.picks + ' raise picks, his body and slots ' + (a.luOver ? 'COVERED' : 'clear') + ', the page ' + a.sh + ' of ' + a.vh,
+       a.view === 'man' && a.rolls >= 1 && a.picks === 8 && !a.luOver && a.sh <= a.vh + 1, JSON.stringify(a.fit));
     /* L2 RAISE THEM, then a perk by two taps */
     const n = await rf.evaluate(() => (BohemiaRosterScreen.state.crew[BohemiaRosterScreen.state.sel].rolls[0] || {}).pick || 3);
     for (let i = 0; i < n; i++) await tapSel(k, rf, '#levelup [data-raise]:not(.on)');
     await tapSel(k, rf, '#raise');
-    const p1 = await tapSel(k, rf, '#plist button'); const p2 = (await tapSel(k, rf, '#plist button.pklit')) || (await tapSel(k, rf, '#plist button'));
+    const p1 = await tapSel(k, rf, '#ptree .pk.can'); const p2 = await tapSel(k, rf, '#ptree .pk.can.lit');   /* RE-AIMED 12/6 UI TEN (rule 543): the perk is a square on his tree, the first tap rings it, the second takes it */
     a = await rf.evaluate(READ);
     ok(tag + ' L2 RAISE THEM, then a perk by two taps (' + p1 + ', ' + p2 + '): ' + (a.perks || []).join(', ') + ' taken, ' + a.had + ' shown, ' + a.pieces + ' stash pieces on the LEVEL UP side; the page ' + a.sh + ' of ' + a.vh,
-       a.view === 'level' && a.rolls === 0 && (a.perks || []).length >= 1 && a.had >= 1 && a.pieces === 0 && a.sh <= a.vh + 1);
+       a.view === 'man' && a.rolls === 0 && (a.perks || []).length >= 1 && a.had >= 1 && a.pieces === 0 && a.sh <= a.vh + 1);
     /* SEEDED, said: the stash to its cap from the roster's own rows, kept the screen's way, the screen shut and opened again */
     await rf.evaluate(() => { const S = BohemiaRosterScreen.state, C = BohemiaRoster, D = C.data, ids = [];
       (D.weapons.rows || []).slice(0, 60).forEach(r => ids.push(['weapon', r.id])); (D.armor.head || []).slice(0, 10).forEach(r => ids.push(['head', r.id])); (D.armor.body || []).slice(0, 10).forEach(r => ids.push(['body', r.id])); (D.armor.shields || []).slice(0, 6).forEach(r => ids.push(['shield', r.id]));
@@ -225,7 +228,7 @@ async function walkSaved(ls, o, errsAll) {
     await k.until(async () => { const c = k.city(); return c && await c.evaluate(() => typeof LOOP !== 'undefined' && MODE === 'city').catch(() => false); }, 120000); await k.wait(8000);
     const rf = await openCrew(k);
     if (!ok(tag + ': the crew screen opens on his save', !!rf)) return null;
-    if (o.plant) { a = await (async () => { if ((await rf.evaluate(() => BohemiaRosterScreen.state.view)) !== 'bag') { const b = await k.findText('button', '^BAG'); if (b) { await k.tap(b); await k.wait(1500); } } return rf.evaluate(READ); })(); }
+    if (o.plant) { a = await (async () => { if ((await rf.evaluate(() => BohemiaRosterScreen.state.view)) !== 'bag') { const b = await k.findText('button', '^INVENTORY'); if (b) { await k.tap(b); await k.wait(1500); } } return rf.evaluate(READ); })(); }
     else a = await fullStash(k, rf, tag);
   } catch (e) { ok(tag + ': the walk ran', false, String(e && e.stack || e).slice(0, 400)); }
   const r = await k.finish(); if (!o.plant) errsAll.push(...r.errs.map(e => tag + ': ' + e.e));
@@ -240,14 +243,17 @@ async function walkSaved(ls, o, errsAll) {
   if (ls && !ARGS.includes('--no-plant')) {
     /* the fitter as it was: no hole round the phone, his eight into the doll's middle again */
     const src = fs.readFileSync(path.join(ROOT, 'slices', 'bohemia_ui_no_scroll.js'), 'utf8');
-    const planted = src.replace("if (ask && st && himInTheMiddle()) return false;", '').replace("var over = function () { phoneHole(); return", 'var over = function () { return')
-      .replace("else if (over() > 0 && himInTheMiddle() && document.querySelector('#card .stats'))", 'else if (false)');
+    /* RE-AIMED 12/6 UI TEN (VAMILY rule 549): his eight left the inventory for good (two screens for a man), so the doll's-middle half of
+       this plant has no line to undo; the plant is the fitter without the hole round the phone AND the inventory drawing his eight again */
+    const planted = src.replace("var over = function () { phoneHole(); return", 'var over = function () { return');
     const pf = path.join(TMP, 'planted_no_scroll.js'); fs.writeFileSync(pf, planted);
+    const rsrc = fs.readFileSync(path.join(ROOT, 'slices', 'BOHEMIA_ROSTER_SCREEN.html'), 'utf8'), rp = path.join(TMP, 'planted_roster.html');
+    fs.writeFileSync(rp, rsrc.replace("if(S.view === 'bag') drawDoll(m, el); else drawMan(m, el);", "drawDoll(m, el); drawMan(m, el);"));
     const keep = { pass, fail }; pass = 0; fail = 0;
-    const a = await walkSaved(ls, { side: false, plant: true, serve: { 'slices/bohemia_ui_no_scroll.js': pf } }, []);
-    const red = !!a && (a.statsOverHim || a.piecesUnderPhone > 0 || a.sh > a.vh + 1 || a.rowsOff > 0);
+    const a = await walkSaved(ls, { side: false, plant: true, serve: { 'slices/bohemia_ui_no_scroll.js': pf, 'slices/BOHEMIA_ROSTER_SCREEN.html': rp } }, []);
+    const red = !!a && (!!a.stats || a.statsOverHim || a.piecesUnderPhone > 0 || a.sh > a.vh + 1 || a.rowsOff > 0);
     pass = keep.pass; fail = keep.fail;
-    ok('PLANTED (upright, his save, the fitter as it was): S1 goes red (his eight over his body: ' + (a && a.statsOverHim) + ', fit step ' + (a && a.fit && a.fit.level) + ')', red, JSON.stringify(a && { stats: a.stats, mid: a.mid, fit: a.fit }));
+    ok('PLANTED (upright, his save, the fitter as it was and his eight on the inventory): S1 goes red (his eight on the inventory: ' + !!(a && a.stats) + ', over his body: ' + (a && a.statsOverHim) + ', fit step ' + (a && a.fit && a.fit.level) + ')', red, JSON.stringify(a && { stats: a.stats, mid: a.mid, fit: a.fit }));
   }
   console.log('\nTHE BAG IN HIS GAME: ' + pass + ' passed, ' + fail + ' failed');
   process.exit(fail ? 1 : 0);

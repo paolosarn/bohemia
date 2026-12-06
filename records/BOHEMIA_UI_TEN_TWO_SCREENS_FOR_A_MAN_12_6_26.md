@@ -97,9 +97,10 @@ AMMO; his two bags) with the camp or the town drawing him in its middle as now; 
 as now) and SORT, every piece with its one number; one tap compares (on his slot and in the one line), the second puts it on.
 No stat row, no roll, no perk. What a piece does to him is said on his slot and in the line, the shop's way.
 
-THE DOORS (each names its screen): a level after a fight (the end screen's CHOOSE HIS LEVEL-UP) opens STATS on him; the
-kennel's dog opens INVENTORY on the man with the dog, his belt lit; the camp's 'Open the stash' opens INVENTORY; the phone's
-CREW and the C key open STATS; the I key opens INVENTORY.
+THE DOORS (each names its screen): the kennel's dog opens INVENTORY on the man with the dog, his belt lit; the camp's 'Open the
+stash' and the I key open INVENTORY; the C key opens STATS. A door that names neither (the phone's CREW, a level after a fight, a
+man tapped at camp) opens where the thing to do is: STATS while a level or a perk waits on the man it opens on, else INVENTORY
+(Battle Brothers' own character screen opens on the stash). Picking another man never flips it.
 
 THE ROOM (rule 542): on a phone upright the phone stands at the foot of the right side (measured 125 x 275 at 258, 560); the
 eight and the tree run the full width above it (strip 100 + name 30 + eight 176 + tree ~214 = ~520 of the 560 above the phone);
@@ -118,3 +119,34 @@ PLANTED: the inventory drawing his eight again goes red.
 [bb Battle Brothers: the character screen's two tabs, INVENTORY and PERKS, over one panel; the tree is seven rows on one panel,
 row n opens after n-1 perks; the stars sit beside the bar and set the roll's range]
 [analog horror: a county skills form the office stopped printing years ago, still stamped every time a man levels]
+
+## 8. BUILT AND MEASURED AFTER (BUILD 12/6zzl - TWO SCREENS FOR A MAN)
+
+THE SAME WALK, AFTER (gates/two_screens_for_a_man_gate.js): 63 passed, 0 failed (before 26 / 36). Every door, every size:
+
+| | STATS (the man) | INVENTORY |
+|---|---|---|
+| gear slots | 0 | 8 (and his body, drawn by the town or the camp) |
+| his eight | 8 rows (the picks while a level waits) | 0 |
+| perks | the tree: 51 squares, 7 rows (9/8/9/12/5/4/4), 26 px upright and on its side, 30 on a laptop | 0 |
+| a roll | its green arrow and amount, then '· 2 STARS: ALWAYS 4' / '· NO STARS: 2 TO 4' from the star table | n/a |
+| his name | one line at the top (in the game's look too) | the same line |
+| under the phone | nothing (the tree ends above the phone upright; the right column stops before it on its side) | nothing (the stash's 36 go round it) |
+
+Doors: the kennel's dog opens INVENTORY with BELT (DOG) lit; CHOOSE HIS LEVEL-UP after a real fight opens STATS on him (his level
+waits); the phone's CREW opens STATS while a level waits on the man, else INVENTORY; the C key STATS; the I key and the camp's
+'Open the stash' INVENTORY. Two taps on a takeable square
+take it (the first rings it and says '<NAME> ROW 1: <its line> TAP AGAIN TO TAKE IT'). PLANTED: the inventory drawing his eight
+again goes red.
+
+WHERE THE CAUSE WAS (rule 495(e)): drawCard drew the paper doll on both sides of rule 508's flip and the BAG side drew his eight
+(slices/BOHEMIA_ROSTER_SCREEN.html); the fit's last steps (slices/bohemia_ui_no_scroll.js placeStats, ns-d4, ns-st2, ns-pk)
+existed only to cram the combined screen into a phone. Both went: drawCard draws ONE of drawDoll / drawMan, the tree replaces the
+perk cards, the fit's crammed steps are retired and its STATS step counts what the phone covers. A piece compared on INVENTORY
+says what it does to his numbers in its line (BohemiaStats.mark, the bars' own arrow), so rule 202(c) holds without his bars.
+
+RETIRED: THE BAG AND THE MAN (rule 508's gate; graveyard/POSTMORTEM_THE_BAG_AND_THE_MAN_GATE_RETIRED_12_6_26.txt). RE-AIMED to the
+two screens, each with its reason in the gate: THE BAG IN HIS GAME, THE PERKS FIT, THE COMPANY SCREEN BATTLE BROTHERS SIMPLE (its
+count budget raised by exactly the tree: 111 -> 129 open), CLIMBING, THE FIGHT OPENS THE FIGHT, THE ROSTER AND THE POSTS LOOK,
+STATS ARE BARS IN HIS ORDER, THE STAT ICONS, ROSTER SCREEN, THE CREW SCREEN READS THE STASH, THE ITEM CARD AND THE ITEM BOX,
+EVERY ORIGIN STARTS LIKE ITSELF, THE SPOILS.

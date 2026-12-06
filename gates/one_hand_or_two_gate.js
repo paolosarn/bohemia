@@ -141,6 +141,10 @@ async function crew(tag, d, P) {
   if (!R) { ok('H4 ' + tag + ' the crew screen opens (' + door + ')', false); return; }
   await P.waitForTimeout(1500);
   const main = await R.evaluate(() => { const S = BohemiaRosterScreen.state, m = S.crew[S.sel || 0]; return m && m.gear && m.gear.main ? { man: m.name, id: m.gear.main.id, name: m.gear.main.name } : null; });
+  /* RE-AIMED 12/6 BY UI TEN (VAMILY rule 549): his slots are INVENTORY; the phone's CREW opens STATS while a level waits on him, so his
+     thumb presses INVENTORY first (the phone's tab, the screen's own where no phone carries it) */
+  if (await R.evaluate(() => BohemiaRosterScreen.state.view !== 'bag')) { let pt = null; for (const fx of P.frames()) { const h = await fx.$('#bohphone .crewp .ctabs button.view:not(.on)').catch(() => null); if (h && await h.boundingBox()) { pt = h; break; } }
+    if (pt) await tapEl(P, pt); else await R.evaluate(() => document.querySelector('#views button[data-view="bag"]').click()); await P.waitForTimeout(700); }
   await tapEl(P, await R.$('#card [data-slot="main"]')); await P.waitForTimeout(800);
   const c = await R.evaluate(CARD), said = await R.evaluate(() => { const s = document.getElementById('said'); return s ? s.textContent.replace(/\s+/g, ' ').trim() : ''; });
   const want = main && WORD(main.id), m = main && said.match(/^(.*?)\s+(ONE-HANDED|TWO-HANDED)\b/);

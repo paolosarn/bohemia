@@ -122,8 +122,8 @@ const srv = http.createServer((rq, rs) => { const f = path.join(ROOT, decodeURIC
        phone's .ctabs carry it, pressed through the screen's own button) */
     let flip = null;
     for (let k = 0; k < 60 && !flip; k++) {   /* up to 15 s: the phone paints its crew panel after the screen is up */
-      if (!(await rf.evaluate(() => BohemiaRosterScreen.state.view === 'level').catch(() => false))) break;
-      flip = await P.evaluate(() => { const b = [...document.querySelectorAll('#bohphone .crewp .ctabs button')].find(x => /^BAG\b/.test(x.textContent.trim())); if (!b) return null; const r = b.getBoundingClientRect(); return r.width > 0 ? { x: r.x + r.width / 2, y: r.y + r.height / 2 } : null; }).catch(() => null);
+      if (!(await rf.evaluate(() => BohemiaRosterScreen.state.view !== 'bag').catch(() => false))) break;   /* RE-AIMED 12/6 BY UI TEN (rule 549): the stash is INVENTORY, the phone's tab */
+      flip = await P.evaluate(() => { const b = [...document.querySelectorAll('#bohphone .crewp .ctabs button')].find(x => /^INVENTORY\b/.test(x.textContent.trim())); if (!b) return null; const r = b.getBoundingClientRect(); return r.width > 0 ? { x: r.x + r.width / 2, y: r.y + r.height / 2 } : null; }).catch(() => null);
       if (!flip) await P.waitForTimeout(250);
     }
     if (flip) { await P.touchscreen.tap(flip.x, flip.y); await P.waitForTimeout(500); }

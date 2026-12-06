@@ -149,6 +149,9 @@ async function townPage() {
     if (RF) await RF.evaluate(() => { const s = BohemiaRosterScreen.state, you = s.crew.findIndex(m => m.main); if (you >= 0 && s.sel !== you) { s.sel = you; draw(); } });
     const tile = RF ? await RF.evaluate(() => { const s = BohemiaRosterScreen.state, i = s.bag.findIndex(it => it && it.kind === 'dog'); const el = document.querySelector('#bag .slot[data-bag="' + i + '"]'); if (el) el.scrollIntoView({ block: 'center' }); return i; }) : -1;
     const fl = p.frameLocator('#crewdoor iframe');
+    /* RE-AIMED 12/6 BY UI TEN (VAMILY rule 549): the town's CREW opens STATS; the stash is INVENTORY, one tap on its tab, as he does */
+    if (RF) { const vt = fl.locator('#views button[data-view="bag"]'); if (await vt.isVisible().catch(() => false)) await vt.click(); else await RF.evaluate(() => document.querySelector('#views button[data-view="bag"]').click()); await p.waitForTimeout(400);
+      await RF.evaluate(() => { const s = BohemiaRosterScreen.state, i = s.bag.findIndex(it => it && it.kind === 'dog'), el = document.querySelector('#bag .slot[data-bag="' + i + '"]'); if (el) el.scrollIntoView({ block: 'center' }); }); }
     /* RE-AIMED by UI NINE 12/6 (VAMILY rule 519(b), Paolo 12/6: 'I bought a dog idk how to equip it'): ONE tap on a dog in the stash puts
        it on the man shown, Battle Brothers' way, and the slot reads BELT (DOG) (it read ACCESSORY, the word belt nowhere on the glass) */
     if (tile >= 0) { await fl.locator('#bag .slot[data-bag="' + tile + '"]').click(); await p.waitForTimeout(300); }

@@ -176,7 +176,7 @@ async function levelUpLegs(d) {
   for (let i = 0; i < 24; i++) {
     const rf = await rosterUp(d); if (!rf) break;
     /* the screen drawn first (a busy phone draws it a while after the door opens) */
-    const st = await waitFor(() => rf.evaluate(() => { const o = { raise: !!document.getElementById('raise'), keys: [...document.querySelectorAll('#levelup button[data-raise]')].map(b => b.dataset.raise), perk: [...document.querySelectorAll('#plist button[data-perk]')].map(b => b.dataset.perk) };
+    const st = await waitFor(() => rf.evaluate(() => { const o = { raise: !!document.getElementById('raise'), keys: [...document.querySelectorAll('#levelup button[data-raise]')].map(b => b.dataset.raise), perk: [...document.querySelectorAll('#ptree .pk.can[data-perk]')].map(b => b.dataset.perk) };   /* RE-AIMED 12/6 UI TEN (rules 549, 543): his tree on STATS */
       return o.raise || o.perk.length ? o : null; }), 8000);
     if (!st) { if (await rosterUp(d)) stuck = 'nothing to pick and the screen still up'; break; }
     let r = null;
@@ -185,7 +185,7 @@ async function levelUpLegs(d) {
         const nx = await rf.evaluate(() => { const b = document.getElementById('raise'); if (b && !b.disabled) return null; const f = document.querySelector('#levelup button[data-raise]:not(.on)'); return f ? f.dataset.raise : null; });
         if (!nx) break; r = await tapIn(d, rf, '#levelup button[data-raise="' + nx + '"]'); if (r !== true) break; await sleep(300); }
       if (r === true || r === null) r = await tapIn(d, rf, '#raise'); }
-    else { r = await tapIn(d, rf, '#plist button[data-perk="' + st.perk[0] + '"]'); if (r === true) { await sleep(300); r = await tapIn(d, rf, '#plist button[data-perk="' + st.perk[0] + '"]'); } }   /* RE-AIMED PERKS 6 12/6 (rule 531(a)): two taps take a perk */
+    else { r = await tapIn(d, rf, '#ptree .pk[data-perk="' + st.perk[0] + '"]'); if (r === true) { await sleep(300); r = await tapIn(d, rf, '#ptree .pk[data-perk="' + st.perk[0] + '"]'); } }   /* RE-AIMED PERKS 6 12/6 (rule 531(a)): two taps take a perk */
     if (r !== true) { stuck = 'a pick ' + r; break; }
     picks++; await sleep(1100);
   }

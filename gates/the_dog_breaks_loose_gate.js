@@ -124,6 +124,8 @@ async function page() {
     await p.click('#crew'); const R = async () => p.frames().find(f => /ROSTER_SCREEN/.test(f.url()));
     let RF = null; for (let i = 0; i < 80; i++) { RF = await R(); if (RF && await RF.evaluate(() => window.BohemiaRosterScreen && BohemiaRosterScreen.state.ready).catch(() => false)) break; await p.waitForTimeout(250); }
     await p.waitForTimeout(600);
+    /* RE-AIMED 12/6 BY UI TEN (VAMILY rule 549): the town's CREW opens STATS; the stash is INVENTORY, one tap on its tab, as he does */
+    if (RF) { const vt = p.frameLocator('#crewdoor iframe').locator('#views button[data-view="bag"]'); if (await vt.isVisible().catch(() => false)) await vt.click(); else await RF.evaluate(() => document.querySelector('#views button[data-view="bag"]').click()); await p.waitForTimeout(400); }
     const tile = RF ? await RF.evaluate(() => { const s = BohemiaRosterScreen.state, i = s.bag.findIndex(it => it && it.kind === 'dog'); const el = document.querySelector('#bag .slot[data-bag="' + i + '"]'); if (el) el.scrollIntoView({ block: 'center' }); return i; }) : -1;
     if (tile >= 0) { await p.frameLocator('#crewdoor iframe').locator('#bag .slot[data-bag="' + tile + '"]').click(); await p.waitForTimeout(400); }
     const said = RF ? await RF.evaluate(() => { const el = document.getElementById('said'); const ic = el ? [].map.call(el.querySelectorAll('i.bst-dmgi, i.bst-hpi'), i => i.className + ':' + getComputedStyle(i).backgroundImage.slice(-14)) : [];

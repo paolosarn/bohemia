@@ -313,6 +313,7 @@ async function crewAndLoot(b, prof, plant, legs) {
     if (!/^url\(/.test(x.img)) bad.push(where + ' no frame'); }); return bad; };
   try {
     const fr = await T.openCrew(p, port);
+    await fr.click('#views button[data-view="bag"]').catch(() => {});   /* RE-AIMED 12/6 BY UI TEN (VAMILY rule 549): his gear and the stash are INVENTORY, one tap on its tab */
     await fr.waitForFunction(() => window.BohemiaItemCard && document.querySelectorAll('#bag .slot.bib').length > 0, null, { timeout: 20000 }).catch(() => {});
     await p.waitForTimeout(500);
     const bag = await look(fr, '#bag .slot'), gear = await look(fr, '.gslot');

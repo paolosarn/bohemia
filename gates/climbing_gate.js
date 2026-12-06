@@ -85,14 +85,15 @@ const srv = http.createServer((rq, rs) => {
   ok('  the card shows the level, the XP bar and the green gains', /LEVEL 2/.test(after.sub) && after.bar && raised.gains === PICKS, after.said);
   ok('  he gets one perk point and the card opens on him', after.pts === 1 && after.sel === top.name);
   /* 3. PICK A PERK */
-  await p.click('#pick'); await p.waitForTimeout(200);
-  const ch = await p.evaluate(() => [].map.call(document.querySelectorAll('.plist button'), x => x.dataset.perk));
+  /* RE-AIMED 12/6 BY UI TEN (VAMILY rules 549, 543): his perk is a square on his tree on STATS, under his eight; the takeable ones
+     carry .can (Battle Brothers' tiers: row n opens after n-1 perks) */
+  const ch = await p.evaluate(() => [].map.call(document.querySelectorAll('#ptree .pk.can'), x => x.dataset.perk));
   const tiers = await p.evaluate(ids => ids.map(id => BohemiaRoster.data.perkRows.find(r => r.id === id).tier), ch);
   ok('  only tier one opens to his first point (Battle Brothers\' tiers)', ch.length === 9 && tiers.every(t => t === 1), ch.length + ' choices');
   const want = ch[0];
-  await p.click('.plist button[data-perk="' + want + '"]'); await p.waitForTimeout(300);   /* RE-AIMED PERKS 6 12/6 (rule 531(a)): the first tap shows it, the second takes it */
-  await p.click('.plist button[data-perk="' + want + '"]'); await p.waitForTimeout(300);
-  const took = await p.evaluate(n => { const m = BohemiaRosterScreen.state.crew.find(x => x.name === n); return { perks: m.perks, pts: m.points, txt: document.querySelector('#card .perks').textContent,
+  await p.click('#ptree .pk[data-perk="' + want + '"]'); await p.waitForTimeout(300);   /* RE-AIMED PERKS 6 12/6 (rule 531(a)): the first tap shows it, the second takes it */
+  await p.click('#ptree .pk[data-perk="' + want + '"]'); await p.waitForTimeout(300);
+  const took = await p.evaluate(n => { const m = BohemiaRosterScreen.state.crew.find(x => x.name === n); return { perks: m.perks, pts: m.points, txt: [].map.call(document.querySelectorAll('#ptree .pk.had'), e => e.dataset.perk).join(', '),
     post: (window.__rosterLog || []).filter(x => x.act === 'perk').length, small: [].filter.call(document.querySelectorAll('#card button'), e => { const r = e.getBoundingClientRect(); return r.width > 0 && Math.min(r.width, r.height) < 44; }).length }; }, top.name);
   ok('tap a perk twice and he has it, the point spent, the game told', took.perks[0] === want && took.pts === 0 && took.post === 1, took.txt);
   ok('  every button on the card is 44 on his phone', took.small === 0, took.small + ' small');
