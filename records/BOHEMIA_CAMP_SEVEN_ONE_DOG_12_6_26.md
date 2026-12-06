@@ -58,3 +58,17 @@ let loose on his body. Ours (CAMP SIX): a dog that lived with its man dead comes
 - Gate: THE ONE DOG O5 (the end screen opened the shell's way with the sample fight, DESI dead): TERESA (level 2, the best standing)
   says it with her face; the full-stash line too. ONE DOG 6/0; FOLLOWERS ARE EARNED 13/0; THE RETINUE 29/0. THE SPOILS GATE 18/1, the
   same red on clean main (the walk's level-up tap: a perk is two taps since PERKS SIX's 12/6x; PERKS' to re-aim).
+
+## 7. CAMP SIX's NEXT (1), (3), (4)
+
+- (1) DONE as a gate leg: COMBAT ELEVEN made the caravan stand still (slices/BOHEMIA_FIGHT.html archetypes.staff stands_still). THE CAMP
+  IS THE CARAVAN C7 (headless): a crew finds him camped at night, played out on AUTO, 6 of 6 fights, the camp's people never leave their
+  tiles by their own pieces, nobody on the fire; planted (stands_still off): red, 49 steps. The on-phone walk at night by eye is not done.
+- (3) NOT MINE: the blurred dead tree left of the fire is in the fight board's own ground picture (the camp stands on the fight's board),
+  COOK TWO's kit and COMBAT TWO's board. Routed in the handoff.
+- (4) MEASURED, NOT A PLACEMENT BUG: 8 camps made off won fights (suburb x3, strip x1, twice: once with a trial rule that laid every
+  piece with open ground in the tile row in front of it, once without): no piece's foot on a house tile (fvClear holds) and no piece
+  with a house in the row in front, either way. What reads as 'tents on houses' on a suburb board is SIZE: the camp's pieces are drawn
+  at the men's size and on the fight's view one tile is one house (A COMBAT TILE IS A HOUSE), so a tent stands about two houses tall
+  and its picture lies over the houses beside and behind it. The trial rule changed nothing measurable and was taken out (rule 495: no
+  patch that hides nothing). A scale call for DIRECTION and COMBAT TWO (ask row 950).
