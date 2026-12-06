@@ -11,6 +11,11 @@ CHEAP LAPTOP + T6 (the tab at any moment, line 2,250), A REAL FOG OF WAR F4 re-a
 frames; THE MAP CROSSES R3 red on main) and 956 (SOUNDS). NEXT FIRST: FIXES TEN's row 951, the 33-man fight on the iPhone budget. VOTE plumber17-the-laptop-carries-less-12-6.
 records/BOHEMIA_PLUMBER_SEVENTEEN_THE_IDLE_WORKERS_12_6_26.md
 
+QUEST LINES TWO (quest-lines-two-01gkdyus): 12/6 LATEST -- BUILD 12/6zzf - THE POP-UP QUESTS GO (4ef824b67), BUILT, NOT YET SEEN (rules
+537, 556, 495, 512). Its block is handoffs/QUEST_LINES.md. None of the 37 old .bq quests fires again: the road's 15 side quests and the day
+loop's 5 are cut where they lived, DEMO_BQ (356 KB) is out of the city page, the 83 deeds keep their scale as numbers. Gate THE POP-UP
+QUESTS GO 11/0. VOTE questlines2-the-popup-quests-go-12-6. records/BOHEMIA_QUEST_LINES_TWO_THE_POPUP_QUESTS_GO_12_6_26.md
+
 QUEST LINES ONE (quest-lines-one-01gkdyuw): 12/6 LATEST -- BUILD 12/6zk - WENDELL BUYS THE SACKS (e9ced56de), BUILT, NOT YET SEEN (rules 525,
 522(c)(d), 482(c), 495, 512). Its block is handoffs/QUEST_LINES.md. Wendell now buys WORLD TWENTY-SEVEN's sacks of mystery meat (a won
 fight's bundle, one tap) through their owner (slices/bohemia_carcass.js meatHeld/handMeat), at exactly what his town's stew pot pays

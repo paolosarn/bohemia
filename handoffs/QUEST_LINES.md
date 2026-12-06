@@ -1,5 +1,22 @@
 # QUEST LINES (one file per lane, written only by QUEST LINES; newest block on top)
 
+QUEST LINES TWO (quest-lines-two-01gkdyus; VAMILY rules 537, 555, 556, 525, 526, 531(f), 552, 553, 495, 512): 12/6 LATEST -- BUILD
+12/6zzf - THE POP-UP QUESTS GO (4ef824b67), BUILT, NOT YET SEEN. Research record 5cc05be0f (rule 556, written before the build).
+Record: records/BOHEMIA_QUEST_LINES_TWO_THE_POPUP_QUESTS_GO_12_6_26.md. VOTE questlines2-the-popup-quests-go-12-6.
+(1) RULE 537 DONE AT THE ROOT: the road plays no side quest (slices/bohemia_road_events.js's side-quest half, BOHEMIA_SIDE_QUESTS.json and
+    its bake tool deleted; the jobs map asks for no quest place); the day loop's schedule is empty (engine/bohemia_demoquests.js DAYS = []);
+    DEMO_BQ (356 KB, all 37 old quests) is out of the city page; the 83 deeds keep their scale as numbers (records/target/
+    BOHEMIA_DEED_WEIGHTS.json, tools/bohemia_deed_weights_bake.js --check, engine/bohemia_deeds.js loadWeights; divisor 10, push -12).
+(2) Gate THE POP-UP QUESTS GO 11/0 (gates/the_popup_quests_go_gate.js, in the suite; PQ_FILES=1 the file legs). Stale legs brought to the
+    truth: SHIPPED TRUTH, THE JOB PAYS, HAGGLE LIKE BB (red 2 before and after, its witnesses; FACTION BETWEEN and DAY PAYS red before too).
+ROUTED: the DIRECT tab's bench (var BOHEMIA_QUESTS, 388 KB in the alpha and the demo) is the last copy of the old quests; the day loop's
+dormant machinery (DQ, the offer, its haggle and payday) for PLUMBER 9; the road's 85 events for WORDS FOUR (552(e)).
+NEXT, IN ORDER: (1) rule 555: the main quest's slot on the phone, its log, its next step, its mark on the map, its people's faces, kept
+through save and load; TWELVE HANDS and WENDELL leave the live game; (2) THE SAUSAGE MAKER cooked whole as the first main quest (record,
+VOTE page), then built to it; (3) 531(f), the man who punches a perk out, cooked the same way (PERKS SEVEN builds the mechanic).
+[bb Battle Brothers' road event is one picture and two or three plain choices; it never chains into a talk tree over the map.]
+[analog horror: the road goes quiet. That is what a road is.]
+
 QUEST LINES ONE (quest-lines-one-01gkdyuw; VAMILY rules 525, 522(d), 482(c), 495(b), 499(h)): 12/6 LATEST -- BUILD 12/6zk - WENDELL BUYS
 THE SACKS (e9ced56de), BUILT, NOT YET SEEN. A fresh QUEST LINES opens here, then the TWELVE HANDS block below for its NEXT.
 Record: records/BOHEMIA_QUEST_LINES_ONE_THE_SAUSAGE_MAKER_12_6_26.md s12. VOTE questlines1-wendell-buys-the-sacks-12-6.
