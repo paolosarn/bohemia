@@ -1,5 +1,27 @@
 # BOSSES (written only by the BOSSES lane)
 
+## BOSSES FOUR, 12/6/26 LATEST: THE COLD, THE 23RD: THE LAST COMPRESSOR (BUILD 12/6zs, 402e4de3a), AFTER THE BOSSES ARE IN THE WEB (BUILD 12/6zh)
+Record: records/BOHEMIA_BOSSES_THE_COLD_12_6_26.md. Gate THE COLD 18/0 (new, registered, about 8 min, run alone). VOTE bosses4-the-cold-12-6.
+- HIM: found by a tag on a frosted padlock after THE VAT (boss_map.json row 23), THE ICE HOUSE on a storage block, 'Stay cold.', a
+  man-at-arms with THE ICE PICK (armory.json named_ice_pick, between BB's Pickaxe and Military Pick), caravan guards and mercenaries.
+  His reefers (REACH 'reefers', one entry): +2 FOOD a stop after he falls. Hoard 1,150.
+- CHILL ((35) in slices/bohemia_bosses.js; slices/bohemia_carcass.js chill(mins, cap) and meatCuts()): at your place or his ice house,
+  once a day, 2 batteries, every meat cut in the stash +48 hours (cap 72); NO POWER / NOTHING TO KEEP (the row's why map). Its two
+  sentences are tied to its cost row in records/target/bb/battery_table.json prose (a new boss's battery sentence needs the same).
+- THE COLD ROOM at your place (home_base builds + unlocks 'coldroom', home_worth, lot catalogue, HF_PIECE 'shed' stand-in, its sound);
+  4 OF 16 open. Pinned counts now: THE PRIZES ARE WORTH THE BLOOD 13 lairs, HIS PLACE IS EARNED 16 buildings.
+- ART: tools/bohemia_bosses_the_cold_body_12_6_26.py (the VAT's way; the hat is 'HAT CHARCOAL WATCH CAP', the barber's name for the hats
+  door's cap), tools/bohemia_bosses_the_cold_places_12_6_26.py, the hand icon 'thermometer' (hand_chill.png). The venv: python3.11 -m
+  venv <scratchpad>/bpyv && pip install bpy==4.2.0 pillow numpy scipy (about 2 min); batch 1 about 4 min.
+- THE LAIRS MOVED WITH MAIN (ARMORY 7, COMBAT ELEVEN): re-evened by measurement (THE TOOTH 38, THE SOIL 45, THE VAT 23, THE COLD 28 in 100;
+  first three 44, last three 27). Use /tmp-free trial rows: tools/bohemia_bosses_lair_odds.js --rows <file> --bosses i-i --n 40.
+- A PIPE FIXED: tools/bohemia_tuning_the_whole_grid.js's sandbox has a window (CHARACTER TEN's man kit made the fight's data read
+  window; EYES' five killers and every lair measure died on it).
+- THE LADDER WALK reads CHILL: one cut made by the meat's own cutItem goes in the stash before the verb is read (env LADDER_AFTER=1).
+- RED ON MAIN, NOT THIS LANE'S: the battery table's 58 faults (JOBS SEVEN's hunt pay rows, 12/6zo) turn THE PRIZES ARE WORTH THE BLOOD
+  W4 red; THE FEED IS ALIVE C5b ('@thecrew: -100 FOLLOWERS' from no handle: JOBS'); HIS MAP F1 (the fog's paint); GATE REGISTRY (50
+  orphans, the same on clean main).
+
 ## BOSSES FOUR, 12/6/26: THE BOSSES ARE IN THE WEB (BUILD 12/6zh, 0dbc9364c): RULE 527(d), THE KITCHEN, AND A THUMB APART (533(c))
 Record: records/BOHEMIA_BOSSES_FOUR_THE_BOSSES_IN_THE_WEB_12_6_26.md (every tie and why). Gate THE BOSSES IN THE WEB 23/0 (new, registered,
 about 4 min; `static` runs T1-T5 in seconds; --shoot writes records/target/bosses_four/fed.png and mob.png). VOTE bosses4-the-bosses-in-the-web-12-6.
@@ -21,8 +43,11 @@ about 4 min; `static` runs T1-T5 in seconds; --shoot writes records/target/bosse
 - MEETING POINTS: QUEST LINES ONE's Wendell is untouched (THE POT buys no bodies); THE VAT's fall is where his price could rise (their
   numbers). ECONOMY TEN: read BohemiaLeaders.swings(W, town, day) (or visit(town).swings) for rule 528(b)'s 'why the price moved'.
   FACTIONS TWO's NEXT 4: the player's own standing could move with a fall (killing the Mob's cook costs him with the Mob).
-- NEXT: (1) THE COLD (23), BOSSES THREE's NEXT 1, with his tie written the same build (the cold keeps meat and medicine: THE VAT's and
-  THE WARD's customers); (2) BOSSES THREE's NEXT 2 and 3 (THE BARBER and THE SMITH on the one camera; THE VAT's tank and THE SEED STORE pieces).
+- NEXT (for both builds): (1) THE DRAIN (24), the ladder's next ('clear the filth, so a settler will accept a bed there'), Battle
+  Brothers first, the same list as THE COLD, WITH HIS TIE IN THE WEB THE SAME BUILD (T1 and S7 go red without it; leaders.json has about
+  500 B left under its 42,000: one line a tie, reuse a card); (2) a COLD ROOM that slows the stash's meat while it stands (ask HOME BASE
+  or WORLD 27); (3) BOSSES THREE's NEXT 2 and 3 (THE BARBER and THE SMITH on the one camera; the VAT's tank, THE SEED STORE and THE COLD
+  ROOM stand in other pieces at your place: their own pieces).
 
 [bb Battle Brothers' situations stack and move every price; a boss's death is now a situation in every town that bought from him]
 [analog horror: the stew still sells; three people on this street stopped coming home this week]
