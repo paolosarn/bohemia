@@ -1,0 +1,291 @@
+{
+ "part": "gear,stall,towns",
+ "laptop": false,
+ "door": {
+  "title": 4.07,
+  "front": 23.192,
+  "firstTown": 43.808
+ },
+ "start": {
+  "town": "Anarchists",
+  "renown": {
+   "bar": 0,
+   "score": null,
+   "last": null
+  },
+  "crew": 0,
+  "mix": {
+   "place": "Anarchists",
+   "boxes": [
+    "stall",
+    "hall",
+    "board",
+    "bar",
+    "smith",
+    "lot",
+    "build",
+    "dogs"
+   ],
+   "boarded": [
+    "armourer",
+    "barber",
+    "clinic"
+   ]
+  }
+ },
+ "gear": {
+  "shop": "smith",
+  "buys": [],
+  "bought0": null,
+  "bought1": null
+ },
+ "stall": {
+  "yourGear": false,
+  "gearBlock": null,
+  "gearLines": 0,
+  "dogRow": null,
+  "gearWords": [],
+  "scrollH": 555,
+  "clientH": 555,
+  "words": "× SUNNY BARAJAS, AT THE STALL Mira. Half the block is coughing, and no doctor in town. They board up the sick houses to keep it in. A stack of tape, 20 rolls YOU HAVE 40 BUY 20 SELL 13 Food and water, a night for one man YOU HAVE 21 THEY NEED IT BUY 5 SELL 4 A dose of meds YOU HAVE 30 THEY NEED IT BUY 4 SELL 3 Six rounds YOU HAVE 80 BUY 1 SELL 12 1 A roll of tape YOU HAVE 40 BUY 1 SELL 2 1 50 rolls on the shelf. More in the back, dearer. TRADE GOODS: BUY WHERE IT IS MADE, SELL WHERE IT IS NOT A bundle of mountain timber MADE HERE, 3 LEFT YOU HAVE 0 BUY 21 SELL 3 Tap a price to see it. Tap it twice to buy or sell."
+ },
+ "towns": [
+  {
+   "name": "Anarchists",
+   "tier": "town",
+   "keys": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "smith",
+    "dogs",
+    "lot",
+    "build"
+   ],
+   "stallDog": null
+  },
+  {
+   "name": "Blues",
+   "tier": "town",
+   "keys": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "barber",
+    "lot",
+    "build"
+   ],
+   "stallDog": null
+  },
+  {
+   "name": "Caravans",
+   "tier": "fortress",
+   "keys": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "armourer",
+    "barber",
+    "clinic",
+    "train",
+    "lot",
+    "build"
+   ],
+   "stallDog": null,
+   "yardCrop": "crop_01_Caravans_the_yard.png",
+   "yard": {
+    "at": {
+     "x": 266.4111328125,
+     "y": 131.5546875
+    },
+    "box": "THREW ReferenceError: tapBox is not defined",
+    "sheet": "× ARMANDO VOGEL, AT THE YARD Market day. Everybody is out, everything is moving. Good day to sell, bad day to buy. ONE BOUT +50% · NEXT FIGHT THE COURSE +35% · NEXT 3 FIGHTS THE LONG DRILL +20% · NEXT 5 FIGHTS YOU LEVEL 1 · 31 batteries DESI LEVEL 1 · 31 batteries RAUL LEVEL 1 · 31 batteries",
+    "lessons": [
+     "ONE BOUT",
+     "+50% · NEXT FIGHT",
+     "THE COURSE",
+     "+35% · NEXT 3 FIGHTS",
+     "THE LONG DRILL",
+     "+20% · NEXT 5 FIGHTS"
+    ]
+   }
+  },
+  {
+   "name": "Cartel",
+   "tier": "fortress",
+   "keys": [
+    "hall",
+    "board",
+    "stall",
+    "smith",
+    "clinic",
+    "train",
+    "lot",
+    "build"
+   ],
+   "stallDog": null,
+   "yardCrop": "crop_02_Cartel_the_yard.png",
+   "yard": {
+    "at": {
+     "x": 192.1435546875,
+     "y": 577.771484375
+    },
+    "box": "THREW ReferenceError: tapBox is not defined",
+    "sheet": "× DANA HOLLIS, AT THE YARD Ándale. Half the block is coughing. The doc has them on cots, and the rest stay shut in at home. ONE BOUT +50% · NEXT FIGHT THE COURSE +35% · NEXT 3 FIGHTS THE LONG DRILL +20% · NEXT 5 FIGHTS YOU LEVEL 1 · 30 batteries DESI LEVEL 1 · 30 batteries RAUL LEVEL 1 · 30 batteries",
+    "lessons": [
+     "ONE BOUT",
+     "+50% · NEXT FIGHT",
+     "THE COURSE",
+     "+35% · NEXT 3 FIGHTS",
+     "THE LONG DRILL",
+     "+20% · NEXT 5 FIGHTS"
+    ]
+   }
+  },
+  {
+   "name": "Church",
+   "tier": "town",
+   "keys": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "clinic",
+    "lot",
+    "build"
+   ],
+   "stallDog": null
+  },
+  {
+   "name": "Colorful",
+   "tier": "camp",
+   "keys": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "lot",
+    "build"
+   ],
+   "stallDog": null
+  },
+  {
+   "name": "Homeless",
+   "tier": "camp",
+   "keys": [
+    "hall",
+    "board",
+    "stall",
+    "dogs",
+    "lot",
+    "build"
+   ],
+   "stallDog": null
+  },
+  {
+   "name": "Mob",
+   "tier": "fortress",
+   "keys": [
+    "hall",
+    "board",
+    "stall",
+    "smith",
+    "armourer",
+    "train",
+    "lot",
+    "build",
+    "arena"
+   ],
+   "stallDog": null,
+   "pitCrop": "crop_03_Mob_the_pit.png",
+   "pit": {
+    "key": "arena",
+    "at": {
+     "x": 159.580078125,
+     "y": 588.2451171875
+    },
+    "lay": "THREW ReferenceError: VAR is not defined",
+    "sheet": "× TOBIAS ASHBY, THE BOOKIE There it is. You see what you get, no surprises. Win and you get paid. Lose and you feed them. TONIGHT IN THE PIT 3 OF YOURS 2 caught raiders Raiders caught on the Strip. THE PURSE, ONLY IF YOU WIN 35 batteries House rules: no collar, so whatever he wears on his belt stays outside. Nobody runs once the gate shuts. Nothing comes off the dead. Pick your three then FIGHT Walk away the card waits till morning",
+    "picker": {
+     "picker": "× WHO GOES IN 3 OF 3 NO DOGS OR ACCESSORIES IN THE PIT. 2 CAUGHT RAIDERS. THE PURSE: 35 BATTERIES, ONLY ON A WIN. IN YOU DESI RAUL 1 YOU LEVEL 2 2 DESI LEVEL 2 3 RAUL LEVEL 2 BACK FIGHT WITH 3"
+    }
+   }
+  },
+  {
+   "name": "Network",
+   "tier": "fortress",
+   "keys": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "smith",
+    "barber",
+    "clinic",
+    "lot",
+    "build"
+   ],
+   "stallDog": null
+  },
+  {
+   "name": "Reds",
+   "tier": "town",
+   "keys": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "armourer",
+    "lot",
+    "build"
+   ],
+   "stallDog": null
+  },
+  {
+   "name": "Remnants",
+   "tier": "fortress",
+   "keys": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "smith",
+    "armourer",
+    "train",
+    "lot",
+    "build"
+   ],
+   "stallDog": null
+  },
+  {
+   "name": "Trades",
+   "tier": "camp",
+   "keys": [
+    "hall",
+    "board",
+    "stall",
+    "arms",
+    "dogs",
+    "lot",
+    "build"
+   ],
+   "stallDog": null
+  },
+  {
+   "name": "Volunteers",
+   "tier": "camp",
+   "keys": [
+    "hall",
+    "board",
+    "stall",
+    "clinic",
+    "lot",
+    "build"
+   ],
+   "stallDog": null
+  }
+ ]
+}

@@ -1,0 +1,302 @@
+{
+ "part": "gear,stall,dog,crew",
+ "laptop": false,
+ "door": {
+  "title": 3.477,
+  "front": 22.576,
+  "firstTown": 44.846
+ },
+ "start": {
+  "town": "Anarchists",
+  "renown": {
+   "bar": 0,
+   "score": null,
+   "last": null
+  },
+  "crew": 0,
+  "mix": {
+   "place": "Anarchists",
+   "boxes": [
+    "stall",
+    "hall",
+    "board",
+    "bar",
+    "smith",
+    "lot",
+    "build",
+    "dogs"
+   ],
+   "boarded": [
+    "armourer",
+    "barber",
+    "clinic"
+   ]
+  }
+ },
+ "gear": {
+  "shop": "smith",
+  "buys": [],
+  "bought0": 31,
+  "bought1": 66
+ },
+ "stall": {
+  "yourGear": false,
+  "gearBlock": null,
+  "gearLines": 0,
+  "dogRow": null,
+  "gearWords": [],
+  "scrollH": 555,
+  "clientH": 555,
+  "words": "× SUNNY BARAJAS, AT THE STALL Half the block is coughing, and no doctor in town. They board up the sick houses to keep it in. A stack of tape, 20 rolls YOU HAVE 40 BUY 20 SELL 13 Food and water, a night for one man YOU HAVE 21 THEY NEED IT BUY 5 SELL 4 A dose of meds YOU HAVE 30 THEY NEED IT BUY 4 SELL 3 Six rounds YOU HAVE 80 BUY 1 SELL 12 1 A roll of tape YOU HAVE 40 BUY 1 SELL 2 1 50 rolls on the shelf. More in the back, dearer. TRADE GOODS: BUY WHERE IT IS MADE, SELL WHERE IT IS NOT A bundle of mountain timber MADE HERE, 3 LEFT YOU HAVE 0 BUY 21 SELL 3 Tap a price to see it. Tap it twice to buy or sell."
+ },
+ "dog": {
+  "mix": {
+   "place": "Anarchists",
+   "boxes": [
+    "stall",
+    "hall",
+    "board",
+    "bar",
+    "smith",
+    "lot",
+    "build",
+    "dogs"
+   ],
+   "boarded": [
+    "armourer",
+    "barber",
+    "clinic"
+   ]
+  },
+  "via": "kennel",
+  "buyButton": "BUY43",
+  "said": "× CORINNE SALCEDO, AT THE KENNEL Sold. He knows the belt, and he knows the bite. YOU The Guard Dog is on my belt. In a fight, LET GO and it bites. YOU TOOK THE KENNEL'S DOG. NEW STOCK IN 2 DAYS",
+  "wearAfterBuy": null,
+  "crewScreen": [
+   {
+    "name": "YOU",
+    "acc": {
+     "id": "guard_dog",
+     "kind": "dog",
+     "name": "Guard Dog",
+     "base": 31,
+     "price": 43,
+     "paid": 43,
+     "from": "Anarchists",
+     "icon": "market_icons/a_guard_dog.png",
+     "line": "A shepherd that still knows its words. It waits at your hip until you let it go.",
+     "nums": "bite 20-35  hits 50",
+     "keep": true
+    }
+   },
+   {
+    "name": "DESI",
+    "acc": null
+   },
+   {
+    "name": "RAUL",
+    "acc": null
+   }
+  ]
+ },
+ "crew": {
+  "seeded": {
+   "man": "DESI",
+   "level": 3,
+   "stars": {
+    "ranged_defense": 1,
+    "fatigue": 3,
+    "ranged_skill": 2
+   },
+   "ok": true
+  },
+  "views": [
+   {
+    "label": "as it opens",
+    "view": "level",
+    "man": {
+     "name": "DESI",
+     "level": 3,
+     "stars": {
+      "ranged_defense": 1,
+      "fatigue": 3,
+      "ranged_skill": 2
+     },
+     "rolls": [
+      {
+       "level": 3,
+       "gains": {
+        "hp": 2,
+        "fatigue": 5,
+        "resolve": 4,
+        "initiative": 5,
+        "melee_skill": 1,
+        "ranged_skill": 4,
+        "melee_defense": 1,
+        "ranged_defense": 4
+       },
+       "pick": 4
+      }
+     ]
+    },
+    "phone": {
+     "x": 256,
+     "y": 378,
+     "w": 124,
+     "h": 276
+    },
+    "frameScale": 1,
+    "raises": 8,
+    "statRows": 8,
+    "perks": 0,
+    "perkSizes": [],
+    "stash": 0,
+    "slots": 8,
+    "bothOnOne": true,
+    "underPhone": [
+     "raise:59HITPOINTS +2",
+     "raise:82FATIGUE +5",
+     "raise:42RANGED SKILL +4",
+     "raise:62MELEE SKILL +1",
+     "raise:27RANGED DEF +4",
+     "raise:30MELEE DEF +1",
+     "raise:43RESOLVE +4",
+     "raise:78INITIATIVE +5",
+     "button:59HITPOINTS +2",
+     "button:82FATIGUE +5",
+     "button:42RANGED SKILL +4",
+     "button:62MELEE SKILL +1",
+     "button:27RANGED DEF +4",
+     "button:30MELEE DEF +1",
+     "button:43RESOLVE +4",
+     "button:78INITIATIVE +5",
+     "button:PICK 4 MORE"
+    ],
+    "scroll": [
+     664,
+     664
+    ],
+    "starsWords": [],
+    "text": "FRONT YOU + DESI + BACK RAUL + DISMISS HEAD 45 MAIN HAND 1-4 TILES BODY 90 BAG + SPARE BAG + SPARE BELT (DOG) — OFF HAND 32 AMMO 5 RDS LEVEL 3: PICK 4 TO RAISE 59 HITPOINTS +2 82 FATIGUE +5 42 RANGED SKILL +4 62 MELEE SKILL +1 27 RANGED DEF +4 30 MELEE DEF +1 43 RESOLVE +4 78 INITIATIVE +5 PICK 4 MORE"
+   },
+   {
+    "label": "after flip 1 (BAG 3/36)",
+    "view": "bag",
+    "man": {
+     "name": "DESI",
+     "level": 3,
+     "stars": {
+      "ranged_defense": 1,
+      "fatigue": 3,
+      "ranged_skill": 2
+     },
+     "rolls": [
+      {
+       "level": 3,
+       "gains": {
+        "hp": 2,
+        "fatigue": 5,
+        "resolve": 4,
+        "initiative": 5,
+        "melee_skill": 1,
+        "ranged_skill": 4,
+        "melee_defense": 1,
+        "ranged_defense": 4
+       },
+       "pick": 4
+      }
+     ]
+    },
+    "phone": {
+     "x": 256,
+     "y": 378,
+     "w": 124,
+     "h": 276
+    },
+    "frameScale": 1,
+    "raises": 0,
+    "statRows": 8,
+    "perks": 0,
+    "perkSizes": [],
+    "stash": 0,
+    "slots": 8,
+    "bothOnOne": true,
+    "underPhone": [],
+    "scroll": [
+     664,
+     664
+    ],
+    "starsWords": [],
+    "text": "FRONT YOU + DESI + BACK RAUL + DISMISS HEAD 45 MAIN HAND 1-4 TILES BODY 90 BAG + SPARE BAG + SPARE BELT (DOG) — OFF HAND 32 AMMO 5 RDS 59 82 FATIGUE 42 RANGED SKILL 62 27 RANGED DEF 30 43 78 ARMOUR: LIGHT, WALKS FREE 11 LIGHT 30-45 15-35 30-45"
+   },
+   {
+    "label": "after flip 2 (LEVEL UP)",
+    "view": "level",
+    "man": {
+     "name": "DESI",
+     "level": 3,
+     "stars": {
+      "ranged_defense": 1,
+      "fatigue": 3,
+      "ranged_skill": 2
+     },
+     "rolls": [
+      {
+       "level": 3,
+       "gains": {
+        "hp": 2,
+        "fatigue": 5,
+        "resolve": 4,
+        "initiative": 5,
+        "melee_skill": 1,
+        "ranged_skill": 4,
+        "melee_defense": 1,
+        "ranged_defense": 4
+       },
+       "pick": 4
+      }
+     ]
+    },
+    "phone": {
+     "x": 256,
+     "y": 378,
+     "w": 124,
+     "h": 276
+    },
+    "frameScale": 1,
+    "raises": 8,
+    "statRows": 8,
+    "perks": 0,
+    "perkSizes": [],
+    "stash": 0,
+    "slots": 8,
+    "bothOnOne": true,
+    "underPhone": [
+     "raise:59HITPOINTS +2",
+     "raise:82FATIGUE +5",
+     "raise:42RANGED SKILL +4",
+     "raise:62MELEE SKILL +1",
+     "raise:27RANGED DEF +4",
+     "raise:30MELEE DEF +1",
+     "raise:43RESOLVE +4",
+     "raise:78INITIATIVE +5",
+     "button:59HITPOINTS +2",
+     "button:82FATIGUE +5",
+     "button:42RANGED SKILL +4",
+     "button:62MELEE SKILL +1",
+     "button:27RANGED DEF +4",
+     "button:30MELEE DEF +1",
+     "button:43RESOLVE +4",
+     "button:78INITIATIVE +5",
+     "button:PICK 4 MORE"
+    ],
+    "scroll": [
+     664,
+     664
+    ],
+    "starsWords": [],
+    "text": "FRONT YOU + DESI + BACK RAUL + DISMISS HEAD 45 MAIN HAND 1-4 TILES BODY 90 BAG + SPARE BAG + SPARE BELT (DOG) — OFF HAND 32 AMMO 5 RDS LEVEL 3: PICK 4 TO RAISE 59 HITPOINTS +2 82 FATIGUE +5 42 RANGED SKILL +4 62 MELEE SKILL +1 27 RANGED DEF +4 30 MELEE DEF +1 43 RESOLVE +4 78 INITIATIVE +5 PICK 4 MORE Pick his numbers on his card, then his perk."
+   }
+  ]
+ }
+}

@@ -41,7 +41,8 @@ async function open(o) {
   const GPU_ARGS = ['--ignore-gpu-blocklist', '--enable-unsafe-swiftshader', '--enable-gpu-rasterization', '--use-angle=swiftshader', '--enable-accelerated-2d-canvas'];
   const strippedCopy = o.stripped ? require('./bohemia_drive_the_demo.js').strippedCopy : null;
   const browser = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required', '--enable-precise-memory-info', '--js-flags=--expose-gc'].concat(GPU ? GPU_ARGS : []) });
-  const VP = LAPTOP ? { width: 1366, height: 768 } : o.side ? { width: 844, height: 390 } : { width: 390, height: 844 };
+  /* EYES 8, 12/6: o.vp = { width, height } is his real glass when it is not the default (his iPhone in Safari with its bars: 390 x 664) */
+  const VP = o.vp || (LAPTOP ? { width: 1366, height: 768 } : o.side ? { width: 844, height: 390 } : { width: 390, height: 844 });
   const ctx = await browser.newContext({ viewport: VP, deviceScaleFactor: 1, hasTouch: !LAPTOP, isMobile: !LAPTOP, serviceWorkers: 'block' });
   await ctx.route('**/*', async (route) => {
     const u = route.request().url(); if (!u.startsWith(BASE)) return route.abort();

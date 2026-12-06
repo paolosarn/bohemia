@@ -1,0 +1,176 @@
+{
+ "part": "road,towns,fight",
+ "laptop": false,
+ "door": {
+  "title": 4.069,
+  "front": 22.215,
+  "firstTown": 43.68
+ },
+ "start": {
+  "town": "Anarchists",
+  "renown": {
+   "bar": null,
+   "score": null,
+   "last": null
+  },
+  "crew": 0,
+  "mix": {
+   "place": "Anarchists",
+   "boxes": [
+    "stall",
+    "hall",
+    "board",
+    "bar",
+    "smith",
+    "lot",
+    "build",
+    "dogs"
+   ],
+   "boarded": [
+    "armourer",
+    "barber",
+    "clinic"
+   ]
+  }
+ },
+ "road": [
+  {
+   "id": "ev_the_sick_mans_wife",
+   "fired": true,
+   "card": {
+    "text": "ON THE ROAD LUPE ORTIZ running down the road You're them. He told me. He lived, ¿me oyes? He lived. I got nothing much. I sew. Let me give you something I sewed. Take what she made. +GEAR Tell her to keep it. THEY WILL HEAR",
+    "buttons": [
+     "Take what she made. +GEAR",
+     "Tell her to keep it. THEY WILL HEAR"
+    ]
+   },
+   "pressed": "Tell her to keep it. THEY WILL HEAR",
+   "after": null,
+   "renownBefore": {
+    "bar": null,
+    "score": null,
+    "last": null
+   },
+   "renownAfter": {
+    "bar": null,
+    "score": null,
+    "last": null
+   },
+   "shot": "04_a_road_event_ev_the_sick_mans_wife_SEEDED_through_.png"
+  },
+  {
+   "id": "ev_the_basket",
+   "fired": true,
+   "card": {
+    "text": "AFTER THE JOB A WOMAN FROM Anarchists walking out to meet the cart You did right by Anarchists. People there will not say it to your face, so I came out to say it. And I brought this: bread from the oven behind the church, and peppers. Take the basket. +4 FOOD Tell her to give it to the shelter. THEY WILL HEAR",
+    "buttons": [
+     "Take the basket. +4 FOOD",
+     "Tell her to give it to the shelter. THEY WILL HEAR"
+    ]
+   },
+   "pressed": "Tell her to give it to the shelter. THEY WILL HEAR",
+   "after": null,
+   "renownBefore": {
+    "bar": null,
+    "score": null,
+    "last": null
+   },
+   "renownAfter": {
+    "bar": null,
+    "score": null,
+    "last": null
+   },
+   "shot": "06_a_road_event_ev_the_basket_SEEDED_through_the_road.png"
+  },
+  {
+   "id": "ev_the_song",
+   "fired": true,
+   "card": {
+    "text": "AFTER THE JOB A KID WITH A GUITAR on a bus bench, singing There is a song in {deed_town} about the crew that took the job and never came. Everybody knows the words. I can sing it for you. Or you can pay me not to sing it anywhere else. Pay him two batteries to stop. -2 BAT Let him sing it. THEY WILL HEAR",
+    "buttons": [
+     "Pay him two batteries to stop. -2 BAT",
+     "Let him sing it. THEY WILL HEAR"
+    ]
+   },
+   "pressed": "Let him sing it. THEY WILL HEAR",
+   "after": null,
+   "renownBefore": {
+    "bar": null,
+    "score": null,
+    "last": null
+   },
+   "renownAfter": {
+    "bar": null,
+    "score": null,
+    "last": null
+   },
+   "shot": "08_a_road_event_ev_the_song_SEEDED_through_the_road_s.png"
+  }
+ ],
+ "roadSaid": [
+  "♡ BROKEN WINDOW ANTHEM @theroad LUPE ORTIZ: Then I tell everybody in town what you did. That's worth more, maybe. (ANARCHISTS LIKES YOU MORE) 2x STOPPED",
+  "♡ BROKEN WINDOW ANTHEM @theroad A WOMAN FROM Anarchists: She looks at you a long time and nods. Anarchists will hear that too. (ANARCHISTS LIKES YOU MORE) 2x STOPPED",
+  "♡ BROKEN WINDOW ANTHEM @theroad A KID WITH A GUITAR: He sings it all the way through. It is a good song. Anarchists will be singing it by tonight. (ANARCHISTS LIKES YOU LESS) 2x STOPPED"
+ ],
+ "towns": [
+  {
+   "name": "Mob",
+   "tier": "fortress",
+   "keys": [
+    "hall",
+    "board",
+    "stall",
+    "smith",
+    "armourer",
+    "train",
+    "lot",
+    "build",
+    "arena"
+   ],
+   "stallDog": [],
+   "yardCrop": "crop_01_Mob_the_yard.png",
+   "yard": {
+    "at": {
+     "x": 192.1435546875,
+     "y": 565.771484375
+    },
+    "box": "THREW ReferenceError: tapBox is not defined",
+    "sheet": "× RAUL BARAJAS, AT THE YARD Market day. Everybody is out, everything is moving. Good day to sell, bad day to buy. ONE BOUT +50% · NEXT FIGHT THE COURSE +35% · NEXT 3 FIGHTS THE LONG DRILL +20% · NEXT 5 FIGHTS YOU LEVEL 1 · 29 batteries DESI LEVEL 1 · 29 batteries RAUL LEVEL 1 · 29 batteries",
+    "lessons": [
+     "ONE BOUT",
+     "+50% · NEXT FIGHT",
+     "THE COURSE",
+     "+35% · NEXT 3 FIGHTS",
+     "THE LONG DRILL",
+     "+20% · NEXT 5 FIGHTS"
+    ]
+   },
+   "pitCrop": "crop_02_Mob_the_pit.png",
+   "pit": {
+    "key": "arena",
+    "at": {
+     "x": 159.580078125,
+     "y": 576.2451171875
+    },
+    "lay": "THREW ReferenceError: VAR is not defined",
+    "sheet": "× TOBIAS ASHBY, THE BOOKIE There it is. You see what you get, no surprises. Win and you get paid. Lose and you feed them. TONIGHT IN THE PIT 3 OF YOURS 2 caught raiders Raiders caught on the Strip. THE PURSE, ONLY IF YOU WIN 35 batteries House rules: no collar, so whatever he wears on his belt stays outside. Nobody runs once the gate shuts. Nothing comes off the dead. Pick your three then FIGHT Walk away the card waits till morning",
+    "picker": {
+     "picker": "× WHO GOES IN pick 3 2 caught raiders. The purse: 35 batteries, only on a win. 1 YOU LEVEL 2 accessory: does not count 2 DESI LEVEL 2 accessory: does not count 3 RAUL LEVEL 2 accessory: does not count Back FIGHT WITH 3 THE COOK: Graciela Ochoa will work for you now. Find her in a town's hall."
+    },
+    "fight": {
+     "crowd": {
+      "arena": true,
+      "keys": []
+     },
+     "shot": "14_Mob_the_pit_s_board_at_the_bell_a_crowd_round_the_.png",
+     "mid": "15_Mob_the_pit_fight_AUTO_a_few_beats_in.png",
+     "over": "lost"
+    }
+   }
+  }
+ ],
+ "fight": {
+  "promised": null,
+  "board": "NO FIGHT CAME"
+ }
+}

@@ -1,0 +1,1234 @@
+{
+ "part": "road,quest,map,gate,towns",
+ "laptop": false,
+ "door": {
+  "title": 4.567,
+  "front": 37.222,
+  "firstTown": 60.328
+ },
+ "start": {
+  "town": "Anarchists",
+  "renown": null,
+  "crew": 0,
+  "mix": {
+   "place": "Anarchists",
+   "boxes": [
+    "stall",
+    "hall",
+    "board",
+    "bar",
+    "smith",
+    "lot",
+    "build",
+    "dogs"
+   ],
+   "boarded": [
+    "armourer",
+    "barber",
+    "clinic"
+   ]
+  }
+ },
+ "road": [
+  {
+   "id": "ev_the_lost_drone",
+   "fired": true,
+   "card": {
+    "text": "ON THE ROAD A DRONE IN THE DIRT one rotor still spinning (a delivery drone, face-down, its little speaker looping) Paquete en camino. Package on its way. Paquete en camino. The box under it is sealed with the Network's tape. Open the box. +18 BAT Carry it to the nearest town. 20 MIN Leave it.",
+    "buttons": [
+     "Open the box. +18 BAT",
+     "Carry it to the nearest town. 20 MIN",
+     "Leave it."
+    ]
+   },
+   "pressed": null,
+   "after": null,
+   "renownBefore": null,
+   "renownAfter": null,
+   "shot": "04_a_road_event_ev_the_lost_drone_SEEDED_through_the_.png"
+  },
+  {
+   "id": "ev_the_sick_man",
+   "fired": true,
+   "card": {
+    "text": "ON THE ROAD A MAN ON A MATTRESS under an overpass Fever three days. My wife went for the clinic, she don't come back. If you got water, a little. If you don't, then just tell her I waited. Leave him a night of food and water. -1 FOOD Carry him to the nearest town. 50 MIN Go on.",
+    "buttons": [
+     "Leave him a night of food and water. -1 FOOD",
+     "Carry him to the nearest town. 50 MIN",
+     "Go on."
+    ]
+   },
+   "pressed": null,
+   "after": null,
+   "renownBefore": null,
+   "renownAfter": null,
+   "shot": "05_a_road_event_ev_the_sick_man_SEEDED_through_the_ro.png"
+  },
+  {
+   "id": "ev_the_stuck_child",
+   "fired": true,
+   "card": {
+    "text": "ON THE ROAD A GIRL IN A STORM DRAIN her voice, under the street ¡Aquí abajo! My foot is stuck in the grate. The water comes when it rains, and it's going to rain. Please. Dig her out. 45 MIN Pull hard and fast. A CHANCE",
+    "buttons": [
+     "Dig her out. 45 MIN",
+     "Pull hard and fast. A CHANCE"
+    ]
+   },
+   "pressed": null,
+   "after": null,
+   "renownBefore": null,
+   "renownAfter": null,
+   "shot": "06_a_road_event_ev_the_stuck_child_SEEDED_through_the.png"
+  }
+ ],
+ "quest": {
+  "live": {
+   "quests": "ready"
+  },
+  "fired": true,
+  "card": {
+   "text": "THE LAST GOOD DOCTOR DOCTORA IBARRA outside a clinic tent, smoking One course. Two people. I've run the numbers four times hoping they were three people ago. I'm not asking your opinion. I'm asking you to be the one who says it, because if I say it again this month I'm going to stop being able to. “Tell me about both of them.” “Can it be stretched?” “Is there anywhere else to get more?” (wait for her to keep going)",
+   "buttons": [
+    "“Tell me about both of them.”",
+    "“Can it be stretched?”",
+    "“Is there anywhere else to get more?”",
+    "(wait for her to keep going)"
+   ]
+  },
+  "shot": "07_the_road_s_quest_door_THE_LAST_GOOD_DOCTOR_SEEDED_.png"
+ },
+ "map": {
+  "hisZoom": {
+   "at": [
+    50,
+    8
+   ],
+   "fog": true,
+   "sight": {
+    "on": true,
+    "ring": 1,
+    "street": 4
+   },
+   "posts": {
+    "drew": {
+     "posts": 2,
+     "gates": 1,
+     "all": 21
+    },
+    "hits": [
+     {
+      "id": "gate:Anarchists",
+      "kind": "gate",
+      "town": "Anarchists",
+      "at": [
+       49,
+       9
+      ],
+      "seen": true
+     },
+     {
+      "id": "check:Caravans:45,14",
+      "kind": "checkpoint",
+      "town": "Caravans",
+      "at": [
+       45,
+       14
+      ],
+      "seen": false
+     }
+    ],
+    "unseen": 1
+   },
+   "traffic": {
+    "drew": 0,
+    "people": 0,
+    "unseen": 0
+   },
+   "parties": {
+    "all": 28,
+    "inSight": 2,
+    "drawnFlag": 0,
+    "drawnUnseen": []
+   },
+   "jobMarks": 0,
+   "gateCrowds": [
+    {
+     "town": "Anarchists",
+     "count": 5,
+     "seen": true,
+     "fogged": false
+    },
+    {
+     "town": "Church",
+     "count": 5,
+     "seen": false,
+     "fogged": false
+    }
+   ],
+   "gateCrowdsUnseen": 1,
+   "drew": {
+    "crowds": 1,
+    "places": {
+     "town": 2
+    },
+    "parties": 0,
+    "you": {
+     "how": "rig3d",
+     "x": 195,
+     "y": 253,
+     "w": 56,
+     "h": 72.5,
+     "moving": false,
+     "face": "S"
+    },
+    "art": {
+     "crowdPeople": 3,
+     "partyPeople": 0,
+     "buildings": 2,
+     "rigPeople": 13,
+     "idling": 19,
+     "idlingMix": 19,
+     "painted": 2,
+     "commuting": 0,
+     "atWork": 0,
+     "collectors": 0
+    },
+    "gateCrowd": {
+     "Anarchists": {
+      "count": 5,
+      "market": true,
+      "traits": [
+       "sickness",
+       "market_day"
+      ]
+     },
+     "Church": {
+      "count": 5,
+      "market": true,
+      "traits": [
+       "market_day"
+      ]
+     }
+    },
+    "posts": {
+     "posts": 2,
+     "gates": 1,
+     "all": 21
+    },
+    "envoys": {
+     "on": 2,
+     "drawn": 0
+    },
+    "jobKinds": 0,
+    "carcass": 0,
+    "fog": 1,
+    "youRing": 1,
+    "youLook": "you",
+    "crewLooks": [
+     "person_town_0",
+     "person_town_1"
+    ],
+    "company": 2,
+    "companyAt": [
+     [
+      167,
+      240,
+      "S"
+     ],
+     [
+      223,
+      240,
+      "S"
+     ]
+    ],
+    "bars": [],
+    "youCount": 1
+   }
+  },
+  "seededReveal": true,
+  "revealedHisZoom": {
+   "at": [
+    50,
+    8
+   ],
+   "fog": true,
+   "sight": {
+    "on": true,
+    "ring": 1,
+    "street": 4
+   },
+   "posts": {
+    "drew": {
+     "posts": 5,
+     "gates": 3,
+     "all": 21
+    },
+    "hits": [
+     {
+      "id": "gate:Anarchists",
+      "kind": "gate",
+      "town": "Anarchists",
+      "at": [
+       49,
+       9
+      ],
+      "seen": true
+     },
+     {
+      "id": "gate:Caravans",
+      "kind": "gate",
+      "town": "Caravans",
+      "at": [
+       44,
+       20
+      ],
+      "seen": false
+     },
+     {
+      "id": "check:Caravans:45,14",
+      "kind": "checkpoint",
+      "town": "Caravans",
+      "at": [
+       45,
+       14
+      ],
+      "seen": false
+     },
+     {
+      "id": "check:Caravans:50,18",
+      "kind": "checkpoint",
+      "town": "Caravans",
+      "at": [
+       50,
+       18
+      ],
+      "seen": false
+     },
+     {
+      "id": "gate:Church",
+      "kind": "gate",
+      "town": "Church",
+      "at": [
+       57,
+       18
+      ],
+      "seen": false
+     }
+    ],
+    "unseen": 4
+   },
+   "traffic": {
+    "drew": 0,
+    "people": 0,
+    "unseen": 0
+   },
+   "parties": {
+    "all": 28,
+    "inSight": 2,
+    "drawnFlag": 0,
+    "drawnUnseen": []
+   },
+   "jobMarks": 0,
+   "gateCrowds": [
+    {
+     "town": "Anarchists",
+     "count": 5,
+     "seen": true,
+     "fogged": false
+    },
+    {
+     "town": "Caravans",
+     "count": 7,
+     "seen": false,
+     "fogged": false
+    },
+    {
+     "town": "Church",
+     "count": 5,
+     "seen": false,
+     "fogged": false
+    }
+   ],
+   "gateCrowdsUnseen": 2,
+   "drew": {
+    "crowds": 1,
+    "places": {
+     "town": 2,
+     "fortress": 1
+    },
+    "parties": 0,
+    "you": {
+     "how": "rig3d",
+     "x": 195,
+     "y": 253,
+     "w": 56,
+     "h": 72.5,
+     "moving": false,
+     "face": "S"
+    },
+    "art": {
+     "crowdPeople": 3,
+     "partyPeople": 0,
+     "buildings": 4,
+     "rigPeople": 20,
+     "idling": 32,
+     "idlingMix": 32,
+     "painted": 3,
+     "commuting": 0,
+     "atWork": 0,
+     "collectors": 0
+    },
+    "gateCrowd": {
+     "Anarchists": {
+      "count": 5,
+      "market": true,
+      "traits": [
+       "sickness",
+       "market_day"
+      ]
+     },
+     "Caravans": {
+      "count": 7,
+      "market": true,
+      "traits": [
+       "market_day"
+      ]
+     },
+     "Church": {
+      "count": 5,
+      "market": true,
+      "traits": [
+       "market_day"
+      ]
+     }
+    },
+    "posts": {
+     "posts": 5,
+     "gates": 3,
+     "all": 21
+    },
+    "envoys": {
+     "on": 2,
+     "drawn": 0
+    },
+    "jobKinds": 0,
+    "carcass": 0,
+    "fog": 1,
+    "youRing": 1,
+    "youLook": "you",
+    "crewLooks": [
+     "person_town_0",
+     "person_town_1"
+    ],
+    "company": 2,
+    "companyAt": [
+     [
+      167,
+      240,
+      "S"
+     ],
+     [
+      223,
+      240,
+      "S"
+     ]
+    ],
+    "bars": [],
+    "youCount": 1
+   }
+  },
+  "pinched0.6": {
+   "at": [
+    50,
+    8
+   ],
+   "fog": true,
+   "sight": {
+    "on": true,
+    "ring": 1,
+    "street": 4
+   },
+   "posts": {
+    "drew": {
+     "posts": 6,
+     "gates": 4,
+     "all": 21
+    },
+    "hits": [
+     {
+      "id": "gate:Anarchists",
+      "kind": "gate",
+      "town": "Anarchists",
+      "at": [
+       49,
+       9
+      ],
+      "seen": true
+     },
+     {
+      "id": "gate:Caravans",
+      "kind": "gate",
+      "town": "Caravans",
+      "at": [
+       44,
+       20
+      ],
+      "seen": false
+     },
+     {
+      "id": "check:Caravans:45,14",
+      "kind": "checkpoint",
+      "town": "Caravans",
+      "at": [
+       45,
+       14
+      ],
+      "seen": false
+     },
+     {
+      "id": "check:Caravans:50,18",
+      "kind": "checkpoint",
+      "town": "Caravans",
+      "at": [
+       50,
+       18
+      ],
+      "seen": false
+     },
+     {
+      "id": "gate:Church",
+      "kind": "gate",
+      "town": "Church",
+      "at": [
+       57,
+       18
+      ],
+      "seen": false
+     },
+     {
+      "id": "gate:Reds",
+      "kind": "gate",
+      "town": "Reds",
+      "at": [
+       48,
+       36
+      ],
+      "seen": false
+     }
+    ],
+    "unseen": 5
+   },
+   "traffic": {
+    "drew": 0,
+    "people": 0,
+    "unseen": 0
+   },
+   "parties": {
+    "all": 28,
+    "inSight": 2,
+    "drawnFlag": 0,
+    "drawnUnseen": []
+   },
+   "jobMarks": 0,
+   "gateCrowds": [
+    {
+     "town": "Anarchists",
+     "count": 5,
+     "seen": true,
+     "fogged": false
+    },
+    {
+     "town": "Caravans",
+     "count": 7,
+     "seen": false,
+     "fogged": false
+    },
+    {
+     "town": "Church",
+     "count": 5,
+     "seen": false,
+     "fogged": false
+    },
+    {
+     "town": "Reds",
+     "count": 5,
+     "seen": false,
+     "fogged": false
+    },
+    {
+     "town": "Volunteers",
+     "count": 1,
+     "seen": false,
+     "fogged": false
+    }
+   ],
+   "gateCrowdsUnseen": 4,
+   "drew": {
+    "crowds": 2,
+    "places": {
+     "town": 3,
+     "fortress": 1,
+     "camp": 1
+    },
+    "parties": 0,
+    "you": {
+     "how": "rig3d",
+     "x": 195,
+     "y": 250,
+     "w": 56,
+     "h": 72.5,
+     "moving": false,
+     "face": "S"
+    },
+    "art": {
+     "crowdPeople": 6,
+     "partyPeople": 0,
+     "buildings": 6,
+     "rigPeople": 29,
+     "idling": 43,
+     "idlingMix": 43,
+     "painted": 5,
+     "commuting": 0,
+     "atWork": 0,
+     "collectors": 0
+    },
+    "gateCrowd": {
+     "Anarchists": {
+      "count": 5,
+      "market": true,
+      "traits": [
+       "sickness",
+       "market_day"
+      ]
+     },
+     "Caravans": {
+      "count": 7,
+      "market": true,
+      "traits": [
+       "market_day"
+      ]
+     },
+     "Church": {
+      "count": 5,
+      "market": true,
+      "traits": [
+       "market_day"
+      ]
+     },
+     "Reds": {
+      "count": 5,
+      "market": true,
+      "traits": [
+       "market_day",
+       "sickness"
+      ]
+     },
+     "Volunteers": {
+      "count": 1,
+      "market": false,
+      "traits": []
+     }
+    },
+    "posts": {
+     "posts": 6,
+     "gates": 4,
+     "all": 21
+    },
+    "envoys": {
+     "on": 2,
+     "drawn": 0
+    },
+    "jobKinds": 0,
+    "carcass": 0,
+    "fog": 1,
+    "youRing": 1,
+    "youLook": "you",
+    "crewLooks": [
+     "person_town_0",
+     "person_town_1"
+    ],
+    "company": 2,
+    "companyAt": [
+     [
+      167,
+      238,
+      "S"
+     ],
+     [
+      223,
+      238,
+      "S"
+     ]
+    ],
+    "bars": [],
+    "youCount": 1
+   }
+  },
+  "pinched0.4": {
+   "at": [
+    50,
+    8
+   ],
+   "fog": true,
+   "sight": {
+    "on": true,
+    "ring": 1,
+    "street": 4
+   },
+   "posts": {
+    "drew": {
+     "posts": 6,
+     "gates": 4,
+     "all": 21
+    },
+    "hits": [
+     {
+      "id": "gate:Anarchists",
+      "kind": "gate",
+      "town": "Anarchists",
+      "at": [
+       49,
+       9
+      ],
+      "seen": true
+     },
+     {
+      "id": "gate:Caravans",
+      "kind": "gate",
+      "town": "Caravans",
+      "at": [
+       44,
+       20
+      ],
+      "seen": false
+     },
+     {
+      "id": "check:Caravans:45,14",
+      "kind": "checkpoint",
+      "town": "Caravans",
+      "at": [
+       45,
+       14
+      ],
+      "seen": false
+     },
+     {
+      "id": "check:Caravans:50,18",
+      "kind": "checkpoint",
+      "town": "Caravans",
+      "at": [
+       50,
+       18
+      ],
+      "seen": false
+     },
+     {
+      "id": "gate:Church",
+      "kind": "gate",
+      "town": "Church",
+      "at": [
+       57,
+       18
+      ],
+      "seen": false
+     },
+     {
+      "id": "gate:Reds",
+      "kind": "gate",
+      "town": "Reds",
+      "at": [
+       48,
+       36
+      ],
+      "seen": false
+     }
+    ],
+    "unseen": 5
+   },
+   "traffic": {
+    "drew": 0,
+    "people": 0,
+    "unseen": 0
+   },
+   "parties": {
+    "all": 28,
+    "inSight": 2,
+    "drawnFlag": 0,
+    "drawnUnseen": []
+   },
+   "jobMarks": 0,
+   "gateCrowds": [
+    {
+     "town": "Anarchists",
+     "count": 5,
+     "seen": true,
+     "fogged": false
+    },
+    {
+     "town": "Caravans",
+     "count": 7,
+     "seen": false,
+     "fogged": false
+    },
+    {
+     "town": "Church",
+     "count": 5,
+     "seen": false,
+     "fogged": false
+    },
+    {
+     "town": "Reds",
+     "count": 5,
+     "seen": false,
+     "fogged": false
+    },
+    {
+     "town": "Volunteers",
+     "count": 1,
+     "seen": false,
+     "fogged": false
+    }
+   ],
+   "gateCrowdsUnseen": 4,
+   "drew": {
+    "crowds": 4,
+    "places": {
+     "town": 3,
+     "fortress": 1,
+     "camp": 1
+    },
+    "parties": 0,
+    "you": {
+     "how": "rig3d",
+     "x": 195,
+     "y": 249,
+     "w": 56,
+     "h": 72.5,
+     "moving": false,
+     "face": "S"
+    },
+    "art": {
+     "crowdPeople": 12,
+     "partyPeople": 0,
+     "buildings": 6,
+     "rigPeople": 37,
+     "idling": 49,
+     "idlingMix": 49,
+     "painted": 6,
+     "commuting": 0,
+     "atWork": 0,
+     "collectors": 0
+    },
+    "gateCrowd": {
+     "Anarchists": {
+      "count": 5,
+      "market": true,
+      "traits": [
+       "sickness",
+       "market_day"
+      ]
+     },
+     "Caravans": {
+      "count": 7,
+      "market": true,
+      "traits": [
+       "market_day"
+      ]
+     },
+     "Church": {
+      "count": 5,
+      "market": true,
+      "traits": [
+       "market_day"
+      ]
+     },
+     "Reds": {
+      "count": 5,
+      "market": true,
+      "traits": [
+       "market_day",
+       "sickness"
+      ]
+     },
+     "Volunteers": {
+      "count": 1,
+      "market": false,
+      "traits": []
+     }
+    },
+    "posts": {
+     "posts": 6,
+     "gates": 4,
+     "all": 21
+    },
+    "envoys": {
+     "on": 2,
+     "drawn": 0
+    },
+    "jobKinds": 0,
+    "carcass": 0,
+    "fog": 1,
+    "youRing": 1,
+    "youLook": "you",
+    "crewLooks": [
+     "person_town_0",
+     "person_town_1"
+    ],
+    "company": 2,
+    "companyAt": [
+     [
+      167,
+      237,
+      "S"
+     ],
+     [
+      223,
+      237,
+      "S"
+     ]
+    ],
+    "bars": [],
+    "youCount": 1
+   }
+  },
+  "unseenPostCrop": "crop_01_a_post_he_cannot_see.png"
+ },
+ "gateStand": [
+  51,
+  51
+ ],
+ "gate": {
+  "post": {
+   "id": "gate:Mob",
+   "town": "Mob",
+   "x": 186,
+   "y": 273.85,
+   "w": 36,
+   "h": 50.3
+  },
+  "crop": "crop_02_the_gate_post.png",
+  "tap": {
+   "which": null,
+   "town": null,
+   "finger": {
+    "taps": 1,
+    "asked": 0,
+    "last": {
+     "sx": 186,
+     "sy": 211,
+     "how": "nearest",
+     "cands": [
+      {
+       "key": "post:gate:Mob",
+       "kind": "post",
+       "name": "MOB GATE",
+       "d": 0.2
+      }
+     ]
+    }
+   },
+   "phone": "♡ THE BOSS TAKES HIS CUT @hal_firewood the Night Shift stopped in Anarchists. they're buying water at a fair price so far. so far. 2x STOPPED"
+  },
+  "town": {
+   "tw": {
+    "name": "Mob",
+    "plate": {
+     "x": 195,
+     "y": 335.5
+    },
+    "pic": {
+     "x": 195,
+     "y": 293
+    },
+    "gateBox": {
+     "x": 186,
+     "y": 273.85
+    },
+    "keys": [
+     "name",
+     "x",
+     "y",
+     "plate",
+     "bld"
+    ]
+   },
+   "taps": [
+    {
+     "at": "pic",
+     "which": null,
+     "town": "Mob",
+     "finger": {
+      "asked": 0,
+      "cands": [
+       "Mob (town)",
+       "MOB POST (post)",
+       "MOB GATE (post)"
+      ]
+     }
+    },
+    {
+     "at": "plate",
+     "which": null,
+     "town": "Mob",
+     "finger": {
+      "asked": 0,
+      "cands": [
+       "Mob (town)"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ "towns": [
+  {
+   "name": "Anarchists",
+   "tier": "town",
+   "keys": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "smith",
+    "dogs",
+    "lot",
+    "build"
+   ],
+   "stallDog": []
+  },
+  {
+   "name": "Blues",
+   "tier": "town",
+   "keys": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "barber",
+    "lot",
+    "build"
+   ],
+   "stallDog": []
+  },
+  {
+   "name": "Caravans",
+   "tier": "fortress",
+   "keys": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "armourer",
+    "barber",
+    "clinic",
+    "train",
+    "lot",
+    "build"
+   ],
+   "stallDog": [],
+   "yardCrop": "crop_03_Caravans_the_yard.png",
+   "yard": {
+    "at": {
+     "x": 266.4111328125,
+     "y": 131.5546875
+    },
+    "box": "THREW ReferenceError: tapBox is not defined",
+    "sheet": "× ARMANDO VOGEL, AT THE YARD Market day. Everybody is out, everything is moving. Good day to sell, bad day to buy. ONE BOUT +50% · NEXT FIGHT THE COURSE +35% · NEXT 3 FIGHTS THE LONG DRILL +20% · NEXT 5 FIGHTS YOU LEVEL 1 · 31 batteries DESI LEVEL 1 · 31 batteries RAUL LEVEL 1 · 31 batteries",
+    "lessons": [
+     "ONE BOUT",
+     "+50% · NEXT FIGHT",
+     "THE COURSE",
+     "+35% · NEXT 3 FIGHTS",
+     "THE LONG DRILL",
+     "+20% · NEXT 5 FIGHTS"
+    ]
+   }
+  },
+  {
+   "name": "Cartel",
+   "tier": "fortress",
+   "keys": [
+    "hall",
+    "board",
+    "stall",
+    "smith",
+    "clinic",
+    "train",
+    "lot",
+    "build"
+   ],
+   "stallDog": [
+    {
+     "id": "guard_dog",
+     "kind": "dog",
+     "name": "Guard Dog",
+     "price": 41,
+     "at": "market",
+     "post": "fortified_outpost",
+     "icon": "market_icons/a_guard_dog.png",
+     "line": "A shepherd that still knows its words. It waits at your hip until you let it go.",
+     "nums": "bite 20-35  hits 50"
+    }
+   ],
+   "yardCrop": "crop_04_Cartel_the_yard.png",
+   "yard": {
+    "at": {
+     "x": 192.1435546875,
+     "y": 577.771484375
+    },
+    "box": "THREW ReferenceError: tapBox is not defined",
+    "sheet": "× DANA HOLLIS, AT THE YARD Half the block is coughing. The doc has them on cots, and the rest stay shut in at home. ONE BOUT +50% · NEXT FIGHT THE COURSE +35% · NEXT 3 FIGHTS THE LONG DRILL +20% · NEXT 5 FIGHTS YOU LEVEL 1 · 30 batteries DESI LEVEL 1 · 30 batteries RAUL LEVEL 1 · 30 batteries",
+    "lessons": [
+     "ONE BOUT",
+     "+50% · NEXT FIGHT",
+     "THE COURSE",
+     "+35% · NEXT 3 FIGHTS",
+     "THE LONG DRILL",
+     "+20% · NEXT 5 FIGHTS"
+    ]
+   }
+  },
+  {
+   "name": "Church",
+   "tier": "town",
+   "keys": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "clinic",
+    "lot",
+    "build"
+   ],
+   "stallDog": []
+  },
+  {
+   "name": "Colorful",
+   "tier": "camp",
+   "keys": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "lot",
+    "build"
+   ],
+   "stallDog": []
+  },
+  {
+   "name": "Homeless",
+   "tier": "camp",
+   "keys": [
+    "hall",
+    "board",
+    "stall",
+    "dogs",
+    "lot",
+    "build"
+   ],
+   "stallDog": []
+  },
+  {
+   "name": "Mob",
+   "tier": "fortress",
+   "keys": [
+    "hall",
+    "board",
+    "stall",
+    "smith",
+    "armourer",
+    "train",
+    "lot",
+    "build",
+    "arena"
+   ],
+   "stallDog": [],
+   "pitCrop": "crop_05_Mob_the_pit.png",
+   "pit": {
+    "key": "arena",
+    "at": {
+     "x": 159.580078125,
+     "y": 588.2451171875
+    },
+    "lay": "THREW ReferenceError: VAR is not defined",
+    "sheet": "× TOBIAS ASHBY, THE BOOKIE There it is. You see what you get, no surprises. Win and you get paid. Lose and you feed them. TONIGHT IN THE PIT 3 OF YOURS 2 caught raiders Raiders caught on the Strip. THE PURSE, ONLY IF YOU WIN 35 batteries House rules: no collar, so whatever he wears on his belt stays outside. Nobody runs once the gate shuts. Nothing comes off the dead. Pick your three then FIGHT Walk away the card waits till morning",
+    "picker": {
+     "picker": null
+    }
+   }
+  },
+  {
+   "name": "Network",
+   "tier": "fortress",
+   "keys": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "smith",
+    "barber",
+    "clinic",
+    "lot",
+    "build"
+   ],
+   "stallDog": []
+  },
+  {
+   "name": "Reds",
+   "tier": "town",
+   "keys": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "armourer",
+    "lot",
+    "build"
+   ],
+   "stallDog": []
+  },
+  {
+   "name": "Remnants",
+   "tier": "fortress",
+   "keys": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "smith",
+    "armourer",
+    "train",
+    "lot",
+    "build"
+   ],
+   "stallDog": []
+  },
+  {
+   "name": "Trades",
+   "tier": "camp",
+   "keys": [
+    "hall",
+    "board",
+    "stall",
+    "arms",
+    "dogs",
+    "lot",
+    "build"
+   ],
+   "stallDog": []
+  },
+  {
+   "name": "Volunteers",
+   "tier": "camp",
+   "keys": [
+    "hall",
+    "board",
+    "stall",
+    "clinic",
+    "lot",
+    "build"
+   ],
+   "stallDog": []
+  }
+ ]
+}

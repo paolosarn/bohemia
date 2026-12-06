@@ -1,0 +1,823 @@
+{
+ "part": "stall,dog,crew,map,gate,fight",
+ "laptop": true,
+ "door": {
+  "title": 9.505,
+  "front": 40.05,
+  "firstTown": 65.337
+ },
+ "start": {
+  "town": "Anarchists",
+  "renown": {
+   "bar": 0,
+   "score": null,
+   "last": null
+  },
+  "crew": 0,
+  "mix": {
+   "place": "Anarchists",
+   "boxes": [
+    "stall",
+    "hall",
+    "board",
+    "bar",
+    "smith",
+    "lot",
+    "build",
+    "dogs"
+   ],
+   "boarded": [
+    "armourer",
+    "barber",
+    "clinic"
+   ]
+  }
+ },
+ "stall": {
+  "yourGear": true,
+  "gearBlock": "YOUR GEAR: NOTHING IN THE STASH",
+  "gearLines": 0,
+  "dogRow": null,
+  "scrollH": 486,
+  "clientH": 486,
+  "words": "× SUNNY BARAJAS, AT THE STALL Half the block is coughing, and no doctor in town. They board up the sick houses to keep it in. A stack of tape, 20 rolls YOU HAVE 40 BUY 20 SELL 13 Food and water, a night for one man YOU HAVE 21 THEY NEED IT BUY 5 SELL 4 A dose of meds YOU HAVE 30 THEY NEED IT BUY 4 SELL 3 Six rounds YOU HAVE 80 BUY 1 SELL 12 1 A roll of tape YOU HAVE 40 BUY 1 SELL 2 1 50 rolls on the shelf. More in the back, dearer. TRADE GOODS: BUY WHERE IT IS MADE, SELL WHERE IT IS NOT A bundle of mountain timber MADE HERE, 3 LEFT YOU HAVE 0 BUY 21 SELL 3 YOUR GEAR: NOTHING IN THE STASH Tap a price to see it. Tap it twice to buy or sell."
+ },
+ "dog": {
+  "mix": {
+   "place": "Anarchists",
+   "boxes": [
+    "stall",
+    "hall",
+    "board",
+    "bar",
+    "smith",
+    "lot",
+    "build",
+    "dogs"
+   ],
+   "boarded": [
+    "armourer",
+    "barber",
+    "clinic"
+   ]
+  },
+  "via": "kennel",
+  "buyButton": "BUY43",
+  "said": "× CORINNE SALCEDO, AT THE KENNEL Sold. He knows the belt, and he knows the bite. YOU The Guard Dog is on my belt. In a fight, LET GO and it bites. YOU TOOK THE KENNEL'S DOG. NEW STOCK IN 2 DAYS",
+  "wearAfterBuy": null,
+  "crewScreen": [
+   {
+    "name": "YOU",
+    "acc": {
+     "id": "guard_dog",
+     "kind": "dog",
+     "name": "Guard Dog",
+     "base": 31,
+     "price": 43,
+     "paid": 43,
+     "from": "Anarchists",
+     "icon": "market_icons/a_guard_dog.png",
+     "line": "A shepherd that still knows its words. It waits at your hip until you let it go.",
+     "nums": "bite 20-35  hits 50",
+     "keep": true
+    }
+   },
+   {
+    "name": "DESI",
+    "acc": null
+   },
+   {
+    "name": "RAUL",
+    "acc": null
+   }
+  ]
+ },
+ "crew": {
+  "seeded": {
+   "man": "DESI",
+   "level": 3,
+   "stars": {
+    "melee_defense": 1,
+    "resolve": 2,
+    "fatigue": 3
+   },
+   "ok": true
+  },
+  "views": [
+   {
+    "label": "as it opens",
+    "view": "level",
+    "man": {
+     "name": "DESI",
+     "level": 3,
+     "stars": {
+      "melee_defense": 1,
+      "resolve": 2,
+      "fatigue": 3
+     },
+     "rolls": [
+      {
+       "level": 3,
+       "gains": {
+        "hp": 2,
+        "fatigue": 5,
+        "resolve": 4,
+        "initiative": 4,
+        "melee_skill": 1,
+        "ranged_skill": 3,
+        "melee_defense": 2,
+        "ranged_defense": 4
+       },
+       "pick": 4
+      }
+     ]
+    },
+    "phone": {
+     "x": 1201,
+     "y": 413,
+     "w": 155,
+     "h": 345
+    },
+    "frameScale": 1,
+    "raises": 8,
+    "statRows": 8,
+    "perks": 0,
+    "perkSizes": [],
+    "stash": 0,
+    "slots": 8,
+    "bothOnOne": true,
+    "underPhone": [],
+    "scroll": [
+     768,
+     768
+    ],
+    "starsWords": [],
+    "text": "FRONT YOU + DESI + BACK RAUL + DISMISS HEAD 45 MAIN HAND 1-4 TILES BODY 90 BAG + SPARE BAG + SPARE BELT (DOG) — OFF HAND 32 AMMO 5 RDS LEVEL 3: PICK 4 TO RAISE 56 HITPOINTS +2 79 FATIGUE +5 41 RANGED SKILL +3 60 MELEE SKILL +1 28 RANGED DEF +4 33 MELEE DEF +2 41 RESOLVE +4 78 INITIATIVE +4 PICK 4 MORE"
+   },
+   {
+    "label": "after flip 1 (BAG 0/36)",
+    "view": "bag",
+    "man": {
+     "name": "DESI",
+     "level": 3,
+     "stars": {
+      "melee_defense": 1,
+      "resolve": 2,
+      "fatigue": 3
+     },
+     "rolls": [
+      {
+       "level": 3,
+       "gains": {
+        "hp": 2,
+        "fatigue": 5,
+        "resolve": 4,
+        "initiative": 4,
+        "melee_skill": 1,
+        "ranged_skill": 3,
+        "melee_defense": 2,
+        "ranged_defense": 4
+       },
+       "pick": 4
+      }
+     ]
+    },
+    "phone": {
+     "x": 1201,
+     "y": 413,
+     "w": 155,
+     "h": 345
+    },
+    "frameScale": 1,
+    "raises": 0,
+    "statRows": 8,
+    "perks": 0,
+    "perkSizes": [],
+    "stash": 0,
+    "slots": 8,
+    "bothOnOne": true,
+    "underPhone": [],
+    "scroll": [
+     768,
+     768
+    ],
+    "starsWords": [],
+    "text": "FRONT YOU + DESI + BACK RAUL + DISMISS HEAD 45 MAIN HAND 1-4 TILES BODY 90 BAG + SPARE BAG + SPARE BELT (DOG) — OFF HAND 32 AMMO 5 RDS 56 79 FATIGUE 41 60 28 33 MELEE DEF 41 RESOLVE 78 ARMOUR: LIGHT, WALKS FREE 11 LIGHT"
+   },
+   {
+    "label": "after flip 2 (LEVEL UP)",
+    "view": "level",
+    "man": {
+     "name": "DESI",
+     "level": 3,
+     "stars": {
+      "melee_defense": 1,
+      "resolve": 2,
+      "fatigue": 3
+     },
+     "rolls": [
+      {
+       "level": 3,
+       "gains": {
+        "hp": 2,
+        "fatigue": 5,
+        "resolve": 4,
+        "initiative": 4,
+        "melee_skill": 1,
+        "ranged_skill": 3,
+        "melee_defense": 2,
+        "ranged_defense": 4
+       },
+       "pick": 4
+      }
+     ]
+    },
+    "phone": {
+     "x": 1201,
+     "y": 413,
+     "w": 155,
+     "h": 345
+    },
+    "frameScale": 1,
+    "raises": 8,
+    "statRows": 8,
+    "perks": 0,
+    "perkSizes": [],
+    "stash": 0,
+    "slots": 8,
+    "bothOnOne": true,
+    "underPhone": [],
+    "scroll": [
+     768,
+     768
+    ],
+    "starsWords": [],
+    "text": "FRONT YOU + DESI + BACK RAUL + DISMISS HEAD 45 MAIN HAND 1-4 TILES BODY 90 BAG + SPARE BAG + SPARE BELT (DOG) — OFF HAND 32 AMMO 5 RDS LEVEL 3: PICK 4 TO RAISE 56 HITPOINTS +2 79 FATIGUE +5 41 RANGED SKILL +3 60 MELEE SKILL +1 28 RANGED DEF +4 33 MELEE DEF +2 41 RESOLVE +4 78 INITIATIVE +4 PICK 4 MORE Pick his numbers on his card, then his perk."
+   }
+  ]
+ },
+ "map": {
+  "hisZoom": {
+   "at": [
+    50,
+    8
+   ],
+   "fog": true,
+   "sight": {
+    "on": true,
+    "ring": 1,
+    "street": 4
+   },
+   "posts": {
+    "drew": {
+     "posts": 3,
+     "gates": 2,
+     "all": 21
+    },
+    "hits": [
+     {
+      "id": "gate:Anarchists",
+      "kind": "gate",
+      "town": "Anarchists",
+      "at": [
+       49,
+       9
+      ],
+      "seen": true
+     },
+     {
+      "id": "check:Caravans:45,14",
+      "kind": "checkpoint",
+      "town": "Caravans",
+      "at": [
+       45,
+       14
+      ],
+      "seen": false
+     },
+     {
+      "id": "gate:Reds",
+      "kind": "gate",
+      "town": "Reds",
+      "at": [
+       48,
+       36
+      ],
+      "seen": false
+     }
+    ],
+    "unseen": 2
+   },
+   "traffic": {
+    "drew": 0,
+    "people": 0,
+    "unseen": 0
+   },
+   "parties": {
+    "all": 28,
+    "inSight": 2,
+    "drawnFlag": 0,
+    "drawnUnseen": []
+   },
+   "jobMarks": 0,
+   "gateCrowds": [],
+   "gateCrowdsUnseen": 0,
+   "drew": {
+    "crowds": 4,
+    "places": {
+     "town": 3,
+     "camp": 1
+    },
+    "parties": 0,
+    "you": {
+     "how": "cook",
+     "x": 601,
+     "y": 359,
+     "w": 20,
+     "h": 42,
+     "moving": false,
+     "face": "S"
+    },
+    "art": {
+     "crowdPeople": 0,
+     "partyPeople": 0,
+     "buildings": 4,
+     "painted": 4
+    },
+    "posts": {
+     "posts": 3,
+     "gates": 2,
+     "all": 21
+    },
+    "envoys": {
+     "on": 2,
+     "drawn": 0
+    },
+    "jobKinds": 0,
+    "carcass": 0,
+    "fog": 1,
+    "youRing": 1,
+    "bars": [],
+    "youCount": 1
+   }
+  },
+  "seededReveal": true,
+  "revealedHisZoom": {
+   "at": [
+    50,
+    8
+   ],
+   "fog": true,
+   "sight": {
+    "on": true,
+    "ring": 1,
+    "street": 4
+   },
+   "posts": {
+    "drew": {
+     "posts": 3,
+     "gates": 2,
+     "all": 21
+    },
+    "hits": [
+     {
+      "id": "gate:Anarchists",
+      "kind": "gate",
+      "town": "Anarchists",
+      "at": [
+       49,
+       9
+      ],
+      "seen": true
+     },
+     {
+      "id": "check:Caravans:45,14",
+      "kind": "checkpoint",
+      "town": "Caravans",
+      "at": [
+       45,
+       14
+      ],
+      "seen": false
+     },
+     {
+      "id": "gate:Reds",
+      "kind": "gate",
+      "town": "Reds",
+      "at": [
+       48,
+       36
+      ],
+      "seen": false
+     }
+    ],
+    "unseen": 2
+   },
+   "traffic": {
+    "drew": 0,
+    "people": 0,
+    "unseen": 0
+   },
+   "parties": {
+    "all": 28,
+    "inSight": 2,
+    "drawnFlag": 0,
+    "drawnUnseen": []
+   },
+   "jobMarks": 0,
+   "gateCrowds": [],
+   "gateCrowdsUnseen": 0,
+   "drew": {
+    "crowds": 4,
+    "places": {
+     "town": 3,
+     "camp": 1
+    },
+    "parties": 0,
+    "you": {
+     "how": "cook",
+     "x": 601,
+     "y": 359,
+     "w": 20,
+     "h": 42,
+     "moving": false,
+     "face": "S"
+    },
+    "art": {
+     "crowdPeople": 0,
+     "partyPeople": 0,
+     "buildings": 4,
+     "painted": 4
+    },
+    "posts": {
+     "posts": 3,
+     "gates": 2,
+     "all": 21
+    },
+    "envoys": {
+     "on": 2,
+     "drawn": 0
+    },
+    "jobKinds": 0,
+    "carcass": 0,
+    "fog": 1,
+    "youRing": 1,
+    "bars": [],
+    "youCount": 1
+   }
+  },
+  "pinched0.6": {
+   "at": [
+    50,
+    8
+   ],
+   "fog": true,
+   "sight": {
+    "on": true,
+    "ring": 1,
+    "street": 4
+   },
+   "posts": {
+    "drew": {
+     "posts": 3,
+     "gates": 2,
+     "all": 21
+    },
+    "hits": [
+     {
+      "id": "gate:Anarchists",
+      "kind": "gate",
+      "town": "Anarchists",
+      "at": [
+       49,
+       9
+      ],
+      "seen": true
+     },
+     {
+      "id": "check:Caravans:45,14",
+      "kind": "checkpoint",
+      "town": "Caravans",
+      "at": [
+       45,
+       14
+      ],
+      "seen": false
+     },
+     {
+      "id": "gate:Reds",
+      "kind": "gate",
+      "town": "Reds",
+      "at": [
+       48,
+       36
+      ],
+      "seen": false
+     }
+    ],
+    "unseen": 2
+   },
+   "traffic": {
+    "drew": 0,
+    "people": 0,
+    "unseen": 0
+   },
+   "parties": {
+    "all": 28,
+    "inSight": 2,
+    "drawnFlag": 0,
+    "drawnUnseen": []
+   },
+   "jobMarks": 0,
+   "gateCrowds": [],
+   "gateCrowdsUnseen": 0,
+   "drew": {
+    "crowds": 4,
+    "places": {
+     "town": 3,
+     "camp": 1
+    },
+    "parties": 0,
+    "you": {
+     "how": "cook",
+     "x": 601,
+     "y": 359,
+     "w": 20,
+     "h": 42,
+     "moving": false,
+     "face": "S"
+    },
+    "art": {
+     "crowdPeople": 0,
+     "partyPeople": 0,
+     "buildings": 4,
+     "painted": 4
+    },
+    "posts": {
+     "posts": 3,
+     "gates": 2,
+     "all": 21
+    },
+    "envoys": {
+     "on": 2,
+     "drawn": 0
+    },
+    "jobKinds": 0,
+    "carcass": 0,
+    "fog": 1,
+    "youRing": 1,
+    "bars": [],
+    "youCount": 1
+   }
+  },
+  "pinched0.4": {
+   "at": [
+    50,
+    8
+   ],
+   "fog": true,
+   "sight": {
+    "on": true,
+    "ring": 1,
+    "street": 4
+   },
+   "posts": {
+    "drew": {
+     "posts": 3,
+     "gates": 2,
+     "all": 21
+    },
+    "hits": [
+     {
+      "id": "gate:Anarchists",
+      "kind": "gate",
+      "town": "Anarchists",
+      "at": [
+       49,
+       9
+      ],
+      "seen": true
+     },
+     {
+      "id": "check:Caravans:45,14",
+      "kind": "checkpoint",
+      "town": "Caravans",
+      "at": [
+       45,
+       14
+      ],
+      "seen": false
+     },
+     {
+      "id": "gate:Reds",
+      "kind": "gate",
+      "town": "Reds",
+      "at": [
+       48,
+       36
+      ],
+      "seen": false
+     }
+    ],
+    "unseen": 2
+   },
+   "traffic": {
+    "drew": 0,
+    "people": 0,
+    "unseen": 0
+   },
+   "parties": {
+    "all": 28,
+    "inSight": 2,
+    "drawnFlag": 0,
+    "drawnUnseen": []
+   },
+   "jobMarks": 0,
+   "gateCrowds": [],
+   "gateCrowdsUnseen": 0,
+   "drew": {
+    "crowds": 4,
+    "places": {
+     "town": 3,
+     "camp": 1
+    },
+    "parties": 0,
+    "you": {
+     "how": "cook",
+     "x": 601,
+     "y": 359,
+     "w": 20,
+     "h": 42,
+     "moving": false,
+     "face": "S"
+    },
+    "art": {
+     "crowdPeople": 0,
+     "partyPeople": 0,
+     "buildings": 4,
+     "painted": 4
+    },
+    "posts": {
+     "posts": 3,
+     "gates": 2,
+     "all": 21
+    },
+    "envoys": {
+     "on": 2,
+     "drawn": 0
+    },
+    "jobKinds": 0,
+    "carcass": 0,
+    "fog": 1,
+    "youRing": 1,
+    "bars": [],
+    "youCount": 1
+   }
+  },
+  "unseenPostCrop": "crop_01_a_post_he_cannot_see.png"
+ },
+ "gateStand": [
+  51,
+  51
+ ],
+ "gate": {
+  "post": {
+   "id": "gate:Anarchists",
+   "town": "Anarchists",
+   "x": 583,
+   "y": 404.5,
+   "w": 36,
+   "h": 40
+  },
+  "crop": "crop_02_the_gate_post.png",
+  "tap": {
+   "which": null,
+   "town": "Anarchists",
+   "finger": {
+    "taps": 0,
+    "asked": 0,
+    "last": null
+   },
+   "phone": "ANARCHISTS 2D 2 2D @yesi_cuts_31 the Night Shift just rolled into Anarchists. keep your dogs in, they've got a lot of boots. 2x LEAVE"
+  },
+  "town": {
+   "tw": {
+    "name": "Mob",
+    "plate": {
+     "x": 601,
+     "y": 439.5
+    },
+    "pic": {
+     "x": 601,
+     "y": 388.4
+    },
+    "gateBox": {
+     "x": 588.4,
+     "y": 369.25
+    },
+    "keys": [
+     "name",
+     "x",
+     "y",
+     "plate",
+     "bld"
+    ]
+   },
+   "taps": [
+    {
+     "at": "pic",
+     "which": null,
+     "town": "Mob",
+     "finger": {
+      "asked": 0,
+      "cands": [
+       "Mob (town)",
+       "MOB GATE (post)"
+      ]
+     }
+    },
+    {
+     "at": "plate",
+     "which": null,
+     "town": "Mob",
+     "finger": {
+      "asked": 0,
+      "cands": [
+       "Mob (town)",
+       "MOB POST (post)"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ "fight": {
+  "promised": "× NENA QUEZADA, WHO PICKS THE LANDFILL FOR COPPER The teratorns over the dump started with the chickens, then a dog, and now they come down at the pickers. Bring four of them down, 98 batteries. COME BACKANARCHISTS first, about 4 hours 10 minutes; then where they roam · about 4 hours 30 minutes to 7 hours 50 minutes Hunt the teratorns A pack: 2 teratorns A pack: 2 teratorns Back to Anarchists to be paid KILLING WORK: THE BLOOD PRICE IS IN IT Take it Not now",
+  "bell": {
+   "them": [
+    "teratorn (beast)",
+    "teratorn (beast)"
+   ],
+   "mine": [
+    {
+     "name": "YOU",
+     "weapon": "dagger",
+     "acc": null,
+     "dog": true
+    },
+    {
+     "name": "DESI",
+     "weapon": "dagger",
+     "acc": null,
+     "dog": false
+    },
+    {
+     "name": "RAUL",
+     "weapon": "light_crossbow",
+     "acc": null,
+     "dog": false
+    }
+   ],
+   "dogsOnBoard": 0,
+   "why": null
+  },
+  "firstTurn": {
+   "who": null,
+   "wind": {
+    "flags": [
+     "window",
+     "windTag",
+     "placeWinds",
+     "windOf",
+     "windBack",
+     "campWindowBake"
+    ],
+    "units": [
+     {
+      "side": "you",
+      "fat": 0
+     },
+     {
+      "side": "you",
+      "fat": 0
+     },
+     {
+      "side": "you",
+      "fat": 0
+     },
+     {
+      "side": "them",
+      "fat": 0
+     },
+     {
+      "side": "them",
+      "fat": 0
+     }
+    ]
+   },
+   "shot": "24_his_first_turn_the_wind_over_his_men_s_heads_.png"
+  },
+  "over": "won",
+  "swaps": []
+ }
+}

@@ -1,0 +1,1787 @@
+{
+ "page": "slices/BOHEMIA_DEMO.html",
+ "side": false,
+ "laptop": false,
+ "stripped": false,
+ "cpu": 4,
+ "world": "K7QM9X",
+ "steps": [
+  {
+   "name": "LEAVE the first town",
+   "answered": true,
+   "secs": 4.7,
+   "frames": {
+    "fps": 13.9,
+    "worst": 350,
+    "over50": 7,
+    "longest": [
+     237,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "mem": {
+    "cv": 87,
+    "im": 10,
+    "bm": 35,
+    "all": 132,
+    "heap": 121,
+    "imOnce": 1,
+    "imEls": 39,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_crew.png",
+      "n": 4,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_relations.png",
+      "n": 2,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "♡BROKEN WINDOW ANTHEM",
+    "@nightshiftDay one for the N",
+    "PLAY2x",
+    "HEAL",
+    "CREW",
+    "RELATIONS",
+    "SETTINGS"
+   ],
+   "pic": "03_LEAVE_the_first_town.png"
+  },
+  {
+   "name": "a road event: ev_the_lost_drone (SEEDED through the road's door)",
+   "answered": true,
+   "secs": 2.3,
+   "frames": {
+    "fps": 58.8,
+    "worst": 17,
+    "over50": 0,
+    "longest": [
+     0,
+     ""
+    ]
+   },
+   "mem": {
+    "cv": 87,
+    "im": 12,
+    "bm": 40,
+    "all": 139,
+    "heap": 121,
+    "imOnce": 1,
+    "imEls": 39,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_crew.png",
+      "n": 4,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_relations.png",
+      "n": 2,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "♡BROKEN WINDOW ANTHEM",
+    "@nightshiftDay one for the N",
+    "PLAY2x",
+    "HEAL",
+    "CREW",
+    "RELATIONS",
+    "SETTINGS",
+    "Open the box.+18 BAT",
+    "Carry it to the nearest town",
+    "Leave it."
+   ],
+   "pic": "04_a_road_event_ev_the_lost_drone_SEEDED_through_the_.png",
+   "more": {
+    "fired": true,
+    "card": {
+     "text": "ON THE ROAD A DRONE IN THE DIRT one rotor still spinning (a delivery drone, face-down, its little speaker looping) Paquete en camino. Package on its way. Paquete en camino. The box under it is sealed with the Network's tape. Open the box. +18 BAT Carry it to the nearest town. 20 MIN Leave it.",
+     "buttons": [
+      "Open the box. +18 BAT",
+      "Carry it to the nearest town. 20 MIN",
+      "Leave it."
+     ]
+    }
+   }
+  },
+  {
+   "name": "a road event: ev_the_sick_man (SEEDED through the road's door)",
+   "answered": true,
+   "secs": 2.5,
+   "frames": {
+    "fps": 58.8,
+    "worst": 17,
+    "over50": 0,
+    "longest": [
+     0,
+     ""
+    ]
+   },
+   "mem": {
+    "cv": 87,
+    "im": 12,
+    "bm": 40,
+    "all": 139,
+    "heap": 121,
+    "imOnce": 1,
+    "imEls": 39,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_crew.png",
+      "n": 4,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_relations.png",
+      "n": 2,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "♡BROKEN WINDOW ANTHEM",
+    "@hal_firewoodthe Night Shift",
+    "PLAY2x",
+    "HEAL",
+    "CREW",
+    "RELATIONS",
+    "SETTINGS",
+    "Leave him a night of food an",
+    "Carry him to the nearest tow",
+    "Go on."
+   ],
+   "pic": "05_a_road_event_ev_the_sick_man_SEEDED_through_the_ro.png",
+   "more": {
+    "fired": true,
+    "card": {
+     "text": "ON THE ROAD A MAN ON A MATTRESS under an overpass Fever three days. My wife went for the clinic, she don't come back. If you got water, a little. If you don't, then just tell her I waited. Leave him a night of food and water. -1 FOOD Carry him to the nearest town. 50 MIN Go on.",
+     "buttons": [
+      "Leave him a night of food and water. -1 FOOD",
+      "Carry him to the nearest town. 50 MIN",
+      "Go on."
+     ]
+    }
+   }
+  },
+  {
+   "name": "a road event: ev_the_stuck_child (SEEDED through the road's door)",
+   "answered": true,
+   "secs": 2.2,
+   "frames": {
+    "fps": 58.8,
+    "worst": 17,
+    "over50": 0,
+    "longest": [
+     0,
+     ""
+    ]
+   },
+   "mem": {
+    "cv": 87,
+    "im": 12,
+    "bm": 40,
+    "all": 139,
+    "heap": 120,
+    "imOnce": 1,
+    "imEls": 39,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_crew.png",
+      "n": 4,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_relations.png",
+      "n": 2,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "♡BROKEN WINDOW ANTHEM",
+    "@nightshiftDay one for the N",
+    "PLAY2x",
+    "HEAL",
+    "CREW",
+    "RELATIONS",
+    "SETTINGS",
+    "Dig her out.45 MIN",
+    "Pull hard and fast.A CHANCE"
+   ],
+   "pic": "06_a_road_event_ev_the_stuck_child_SEEDED_through_the.png",
+   "more": {
+    "fired": true,
+    "card": {
+     "text": "ON THE ROAD A GIRL IN A STORM DRAIN her voice, under the street ¡Aquí abajo! My foot is stuck in the grate. The water comes when it rains, and it's going to rain. Please. Dig her out. 45 MIN Pull hard and fast. A CHANCE",
+     "buttons": [
+      "Dig her out. 45 MIN",
+      "Pull hard and fast. A CHANCE"
+     ]
+    }
+   }
+  },
+  {
+   "name": "the road's quest door: THE LAST GOOD DOCTOR (SEEDED)",
+   "answered": true,
+   "secs": 2.3,
+   "frames": {
+    "fps": 58.1,
+    "worst": 33,
+    "over50": 0,
+    "longest": [
+     0,
+     ""
+    ]
+   },
+   "mem": {
+    "cv": 87,
+    "im": 12,
+    "bm": 40,
+    "all": 139,
+    "heap": 121,
+    "imOnce": 1,
+    "imEls": 39,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_crew.png",
+      "n": 4,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_relations.png",
+      "n": 2,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "♡BROKEN WINDOW ANTHEM",
+    "@nightshiftDay one for the N",
+    "PLAY2x",
+    "HEAL",
+    "CREW",
+    "RELATIONS",
+    "SETTINGS",
+    "“Tell me about both of them.",
+    "“Can it be stretched?”",
+    "“Is there anywhere else to g",
+    "(wait for her to keep going)"
+   ],
+   "pic": "07_the_road_s_quest_door_THE_LAST_GOOD_DOCTOR_SEEDED_.png",
+   "more": {
+    "live": {
+     "quests": "ready"
+    },
+    "fired": true,
+    "card": {
+     "text": "THE LAST GOOD DOCTOR DOCTORA IBARRA outside a clinic tent, smoking One course. Two people. I've run the numbers four times hoping they were three people ago. I'm not asking your opinion. I'm asking you to be the one who says it, because if I say it again this month I'm going to stop being able to. “Tell me about both of them.” “Can it be stretched?” “Is there anywhere else to get more?” (wait for her to keep going)",
+     "buttons": [
+      "“Tell me about both of them.”",
+      "“Can it be stretched?”",
+      "“Is there anywhere else to get more?”",
+      "(wait for her to keep going)"
+     ]
+    }
+   }
+  },
+  {
+   "name": "the map at his zoom: who is drawn out of his sight",
+   "answered": true,
+   "secs": 2.4,
+   "frames": {
+    "fps": 52.5,
+    "worst": 100,
+    "over50": 1,
+    "longest": [
+     60,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "mem": {
+    "cv": 88,
+    "im": 14,
+    "bm": 40,
+    "all": 142,
+    "heap": 117,
+    "imOnce": 1,
+    "imEls": 39,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_crew.png",
+      "n": 4,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_relations.png",
+      "n": 2,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [
+    "Oye. Posts on the phone are work. Touch one, it lights up."
+   ],
+   "buttons": [
+    "♡BROKEN WINDOW ANTHEM",
+    "@nightshiftDay one for the N",
+    "PLAY2x",
+    "HEAL",
+    "CREW",
+    "RELATIONS",
+    "SETTINGS"
+   ],
+   "pic": "08_the_map_at_his_zoom_who_is_drawn_out_of_his_sight.png",
+   "more": {
+    "at": [
+     50,
+     8
+    ],
+    "fog": true,
+    "sight": {
+     "on": true,
+     "ring": 1,
+     "street": 4
+    },
+    "posts": {
+     "drew": {
+      "posts": 2,
+      "gates": 1,
+      "all": 21
+     },
+     "hits": [
+      {
+       "id": "gate:Anarchists",
+       "kind": "gate",
+       "town": "Anarchists",
+       "at": [
+        49,
+        9
+       ],
+       "seen": true
+      },
+      {
+       "id": "check:Caravans:45,14",
+       "kind": "checkpoint",
+       "town": "Caravans",
+       "at": [
+        45,
+        14
+       ],
+       "seen": false
+      }
+     ],
+     "unseen": 1
+    },
+    "traffic": {
+     "drew": 0,
+     "people": 0,
+     "unseen": 0
+    },
+    "parties": {
+     "all": 28,
+     "inSight": 2,
+     "drawnFlag": 0,
+     "drawnUnseen": []
+    },
+    "jobMarks": 0,
+    "gateCrowds": [
+     {
+      "town": "Anarchists",
+      "count": 5,
+      "seen": true,
+      "fogged": false
+     },
+     {
+      "town": "Church",
+      "count": 5,
+      "seen": false,
+      "fogged": false
+     }
+    ],
+    "gateCrowdsUnseen": 1,
+    "drew": {
+     "crowds": 1,
+     "places": {
+      "town": 2
+     },
+     "parties": 0,
+     "you": {
+      "how": "rig3d",
+      "x": 195,
+      "y": 253,
+      "w": 56,
+      "h": 72.5,
+      "moving": false,
+      "face": "S"
+     },
+     "art": {
+      "crowdPeople": 3,
+      "partyPeople": 0,
+      "buildings": 2,
+      "rigPeople": 13,
+      "idling": 19,
+      "idlingMix": 19,
+      "painted": 2,
+      "commuting": 0,
+      "atWork": 0,
+      "collectors": 0
+     },
+     "gateCrowd": {
+      "Anarchists": {
+       "count": 5,
+       "market": true,
+       "traits": [
+        "sickness",
+        "market_day"
+       ]
+      },
+      "Church": {
+       "count": 5,
+       "market": true,
+       "traits": [
+        "market_day"
+       ]
+      }
+     },
+     "posts": {
+      "posts": 2,
+      "gates": 1,
+      "all": 21
+     },
+     "envoys": {
+      "on": 2,
+      "drawn": 0
+     },
+     "jobKinds": 0,
+     "carcass": 0,
+     "fog": 1,
+     "youRing": 1,
+     "youLook": "you",
+     "crewLooks": [
+      "person_town_0",
+      "person_town_1"
+     ],
+     "company": 2,
+     "companyAt": [
+      [
+       167,
+       240,
+       "S"
+      ],
+      [
+       223,
+       240,
+       "S"
+      ]
+     ],
+     "bars": [],
+     "youCount": 1
+    }
+   }
+  },
+  {
+   "name": "the walked ground revealed (SEEDED), his zoom: who is drawn out of his sight",
+   "answered": true,
+   "secs": 2.2,
+   "frames": {
+    "fps": 58.8,
+    "worst": 17,
+    "over50": 0,
+    "longest": [
+     0,
+     ""
+    ]
+   },
+   "mem": {
+    "cv": 88,
+    "im": 14,
+    "bm": 40,
+    "all": 142,
+    "heap": 118,
+    "imOnce": 1,
+    "imEls": 39,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_crew.png",
+      "n": 4,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_relations.png",
+      "n": 2,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "♡BROKEN WINDOW ANTHEM",
+    "@hal_firewoodthe Night Shift",
+    "PLAY2x",
+    "HEAL",
+    "CREW",
+    "RELATIONS",
+    "SETTINGS"
+   ],
+   "pic": "09_the_walked_ground_revealed_SEEDED_his_zoom_who_is_.png",
+   "more": {
+    "at": [
+     50,
+     8
+    ],
+    "fog": true,
+    "sight": {
+     "on": true,
+     "ring": 1,
+     "street": 4
+    },
+    "posts": {
+     "drew": {
+      "posts": 5,
+      "gates": 3,
+      "all": 21
+     },
+     "hits": [
+      {
+       "id": "gate:Anarchists",
+       "kind": "gate",
+       "town": "Anarchists",
+       "at": [
+        49,
+        9
+       ],
+       "seen": true
+      },
+      {
+       "id": "gate:Caravans",
+       "kind": "gate",
+       "town": "Caravans",
+       "at": [
+        44,
+        20
+       ],
+       "seen": false
+      },
+      {
+       "id": "check:Caravans:45,14",
+       "kind": "checkpoint",
+       "town": "Caravans",
+       "at": [
+        45,
+        14
+       ],
+       "seen": false
+      },
+      {
+       "id": "check:Caravans:50,18",
+       "kind": "checkpoint",
+       "town": "Caravans",
+       "at": [
+        50,
+        18
+       ],
+       "seen": false
+      },
+      {
+       "id": "gate:Church",
+       "kind": "gate",
+       "town": "Church",
+       "at": [
+        57,
+        18
+       ],
+       "seen": false
+      }
+     ],
+     "unseen": 4
+    },
+    "traffic": {
+     "drew": 0,
+     "people": 0,
+     "unseen": 0
+    },
+    "parties": {
+     "all": 28,
+     "inSight": 2,
+     "drawnFlag": 0,
+     "drawnUnseen": []
+    },
+    "jobMarks": 0,
+    "gateCrowds": [
+     {
+      "town": "Anarchists",
+      "count": 5,
+      "seen": true,
+      "fogged": false
+     },
+     {
+      "town": "Caravans",
+      "count": 7,
+      "seen": false,
+      "fogged": false
+     },
+     {
+      "town": "Church",
+      "count": 5,
+      "seen": false,
+      "fogged": false
+     }
+    ],
+    "gateCrowdsUnseen": 2,
+    "drew": {
+     "crowds": 1,
+     "places": {
+      "town": 2,
+      "fortress": 1
+     },
+     "parties": 0,
+     "you": {
+      "how": "rig3d",
+      "x": 195,
+      "y": 253,
+      "w": 56,
+      "h": 72.5,
+      "moving": false,
+      "face": "S"
+     },
+     "art": {
+      "crowdPeople": 3,
+      "partyPeople": 0,
+      "buildings": 4,
+      "rigPeople": 20,
+      "idling": 32,
+      "idlingMix": 32,
+      "painted": 3,
+      "commuting": 0,
+      "atWork": 0,
+      "collectors": 0
+     },
+     "gateCrowd": {
+      "Anarchists": {
+       "count": 5,
+       "market": true,
+       "traits": [
+        "sickness",
+        "market_day"
+       ]
+      },
+      "Caravans": {
+       "count": 7,
+       "market": true,
+       "traits": [
+        "market_day"
+       ]
+      },
+      "Church": {
+       "count": 5,
+       "market": true,
+       "traits": [
+        "market_day"
+       ]
+      }
+     },
+     "posts": {
+      "posts": 5,
+      "gates": 3,
+      "all": 21
+     },
+     "envoys": {
+      "on": 2,
+      "drawn": 0
+     },
+     "jobKinds": 0,
+     "carcass": 0,
+     "fog": 1,
+     "youRing": 1,
+     "youLook": "you",
+     "crewLooks": [
+      "person_town_0",
+      "person_town_1"
+     ],
+     "company": 2,
+     "companyAt": [
+      [
+       167,
+       240,
+       "S"
+      ],
+      [
+       223,
+       240,
+       "S"
+      ]
+     ],
+     "bars": [],
+     "youCount": 1
+    }
+   }
+  },
+  {
+   "name": "the walked ground revealed, pinched out to 0.6: who is drawn out of his sight",
+   "answered": true,
+   "secs": 2.4,
+   "frames": {
+    "fps": 58.8,
+    "worst": 17,
+    "over50": 0,
+    "longest": [
+     0,
+     ""
+    ]
+   },
+   "mem": {
+    "cv": 88,
+    "im": 15,
+    "bm": 47,
+    "all": 150,
+    "heap": 113,
+    "imOnce": 1,
+    "imEls": 39,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_crew.png",
+      "n": 4,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_relations.png",
+      "n": 2,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "♡BROKEN WINDOW ANTHEM",
+    "@nightshiftDay one for the N",
+    "PLAY2x",
+    "HEAL",
+    "CREW",
+    "RELATIONS",
+    "SETTINGS"
+   ],
+   "pic": "10_the_walked_ground_revealed_pinched_out_to_0_6_who_.png",
+   "more": {
+    "at": [
+     50,
+     8
+    ],
+    "fog": true,
+    "sight": {
+     "on": true,
+     "ring": 1,
+     "street": 4
+    },
+    "posts": {
+     "drew": {
+      "posts": 6,
+      "gates": 4,
+      "all": 21
+     },
+     "hits": [
+      {
+       "id": "gate:Anarchists",
+       "kind": "gate",
+       "town": "Anarchists",
+       "at": [
+        49,
+        9
+       ],
+       "seen": true
+      },
+      {
+       "id": "gate:Caravans",
+       "kind": "gate",
+       "town": "Caravans",
+       "at": [
+        44,
+        20
+       ],
+       "seen": false
+      },
+      {
+       "id": "check:Caravans:45,14",
+       "kind": "checkpoint",
+       "town": "Caravans",
+       "at": [
+        45,
+        14
+       ],
+       "seen": false
+      },
+      {
+       "id": "check:Caravans:50,18",
+       "kind": "checkpoint",
+       "town": "Caravans",
+       "at": [
+        50,
+        18
+       ],
+       "seen": false
+      },
+      {
+       "id": "gate:Church",
+       "kind": "gate",
+       "town": "Church",
+       "at": [
+        57,
+        18
+       ],
+       "seen": false
+      },
+      {
+       "id": "gate:Reds",
+       "kind": "gate",
+       "town": "Reds",
+       "at": [
+        48,
+        36
+       ],
+       "seen": false
+      }
+     ],
+     "unseen": 5
+    },
+    "traffic": {
+     "drew": 0,
+     "people": 0,
+     "unseen": 0
+    },
+    "parties": {
+     "all": 28,
+     "inSight": 2,
+     "drawnFlag": 0,
+     "drawnUnseen": []
+    },
+    "jobMarks": 0,
+    "gateCrowds": [
+     {
+      "town": "Anarchists",
+      "count": 5,
+      "seen": true,
+      "fogged": false
+     },
+     {
+      "town": "Caravans",
+      "count": 7,
+      "seen": false,
+      "fogged": false
+     },
+     {
+      "town": "Church",
+      "count": 5,
+      "seen": false,
+      "fogged": false
+     },
+     {
+      "town": "Reds",
+      "count": 5,
+      "seen": false,
+      "fogged": false
+     },
+     {
+      "town": "Volunteers",
+      "count": 1,
+      "seen": false,
+      "fogged": false
+     }
+    ],
+    "gateCrowdsUnseen": 4,
+    "drew": {
+     "crowds": 2,
+     "places": {
+      "town": 3,
+      "fortress": 1,
+      "camp": 1
+     },
+     "parties": 0,
+     "you": {
+      "how": "rig3d",
+      "x": 195,
+      "y": 250,
+      "w": 56,
+      "h": 72.5,
+      "moving": false,
+      "face": "S"
+     },
+     "art": {
+      "crowdPeople": 6,
+      "partyPeople": 0,
+      "buildings": 6,
+      "rigPeople": 29,
+      "idling": 43,
+      "idlingMix": 43,
+      "painted": 5,
+      "commuting": 0,
+      "atWork": 0,
+      "collectors": 0
+     },
+     "gateCrowd": {
+      "Anarchists": {
+       "count": 5,
+       "market": true,
+       "traits": [
+        "sickness",
+        "market_day"
+       ]
+      },
+      "Caravans": {
+       "count": 7,
+       "market": true,
+       "traits": [
+        "market_day"
+       ]
+      },
+      "Church": {
+       "count": 5,
+       "market": true,
+       "traits": [
+        "market_day"
+       ]
+      },
+      "Reds": {
+       "count": 5,
+       "market": true,
+       "traits": [
+        "market_day",
+        "sickness"
+       ]
+      },
+      "Volunteers": {
+       "count": 1,
+       "market": false,
+       "traits": []
+      }
+     },
+     "posts": {
+      "posts": 6,
+      "gates": 4,
+      "all": 21
+     },
+     "envoys": {
+      "on": 2,
+      "drawn": 0
+     },
+     "jobKinds": 0,
+     "carcass": 0,
+     "fog": 1,
+     "youRing": 1,
+     "youLook": "you",
+     "crewLooks": [
+      "person_town_0",
+      "person_town_1"
+     ],
+     "company": 2,
+     "companyAt": [
+      [
+       167,
+       238,
+       "S"
+      ],
+      [
+       223,
+       238,
+       "S"
+      ]
+     ],
+     "bars": [],
+     "youCount": 1
+    }
+   }
+  },
+  {
+   "name": "the walked ground revealed, pinched out to 0.4: who is drawn out of his sight",
+   "answered": true,
+   "secs": 2.2,
+   "frames": {
+    "fps": 58.8,
+    "worst": 17,
+    "over50": 0,
+    "longest": [
+     0,
+     ""
+    ]
+   },
+   "mem": {
+    "cv": 88,
+    "im": 15,
+    "bm": 47,
+    "all": 150,
+    "heap": 129,
+    "imOnce": 1,
+    "imEls": 39,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_crew.png",
+      "n": 4,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_relations.png",
+      "n": 2,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "♡BROKEN WINDOW ANTHEM",
+    "@hal_firewoodthe Night Shift",
+    "PLAY2x",
+    "HEAL",
+    "CREW",
+    "RELATIONS",
+    "SETTINGS"
+   ],
+   "pic": "11_the_walked_ground_revealed_pinched_out_to_0_4_who_.png",
+   "more": {
+    "at": [
+     50,
+     8
+    ],
+    "fog": true,
+    "sight": {
+     "on": true,
+     "ring": 1,
+     "street": 4
+    },
+    "posts": {
+     "drew": {
+      "posts": 6,
+      "gates": 4,
+      "all": 21
+     },
+     "hits": [
+      {
+       "id": "gate:Anarchists",
+       "kind": "gate",
+       "town": "Anarchists",
+       "at": [
+        49,
+        9
+       ],
+       "seen": true
+      },
+      {
+       "id": "gate:Caravans",
+       "kind": "gate",
+       "town": "Caravans",
+       "at": [
+        44,
+        20
+       ],
+       "seen": false
+      },
+      {
+       "id": "check:Caravans:45,14",
+       "kind": "checkpoint",
+       "town": "Caravans",
+       "at": [
+        45,
+        14
+       ],
+       "seen": false
+      },
+      {
+       "id": "check:Caravans:50,18",
+       "kind": "checkpoint",
+       "town": "Caravans",
+       "at": [
+        50,
+        18
+       ],
+       "seen": false
+      },
+      {
+       "id": "gate:Church",
+       "kind": "gate",
+       "town": "Church",
+       "at": [
+        57,
+        18
+       ],
+       "seen": false
+      },
+      {
+       "id": "gate:Reds",
+       "kind": "gate",
+       "town": "Reds",
+       "at": [
+        48,
+        36
+       ],
+       "seen": false
+      }
+     ],
+     "unseen": 5
+    },
+    "traffic": {
+     "drew": 0,
+     "people": 0,
+     "unseen": 0
+    },
+    "parties": {
+     "all": 28,
+     "inSight": 2,
+     "drawnFlag": 0,
+     "drawnUnseen": []
+    },
+    "jobMarks": 0,
+    "gateCrowds": [
+     {
+      "town": "Anarchists",
+      "count": 5,
+      "seen": true,
+      "fogged": false
+     },
+     {
+      "town": "Caravans",
+      "count": 7,
+      "seen": false,
+      "fogged": false
+     },
+     {
+      "town": "Church",
+      "count": 5,
+      "seen": false,
+      "fogged": false
+     },
+     {
+      "town": "Reds",
+      "count": 5,
+      "seen": false,
+      "fogged": false
+     },
+     {
+      "town": "Volunteers",
+      "count": 1,
+      "seen": false,
+      "fogged": false
+     }
+    ],
+    "gateCrowdsUnseen": 4,
+    "drew": {
+     "crowds": 4,
+     "places": {
+      "town": 3,
+      "fortress": 1,
+      "camp": 1
+     },
+     "parties": 0,
+     "you": {
+      "how": "rig3d",
+      "x": 195,
+      "y": 249,
+      "w": 56,
+      "h": 72.5,
+      "moving": false,
+      "face": "S"
+     },
+     "art": {
+      "crowdPeople": 12,
+      "partyPeople": 0,
+      "buildings": 6,
+      "rigPeople": 37,
+      "idling": 49,
+      "idlingMix": 49,
+      "painted": 6,
+      "commuting": 0,
+      "atWork": 0,
+      "collectors": 0
+     },
+     "gateCrowd": {
+      "Anarchists": {
+       "count": 5,
+       "market": true,
+       "traits": [
+        "sickness",
+        "market_day"
+       ]
+      },
+      "Caravans": {
+       "count": 7,
+       "market": true,
+       "traits": [
+        "market_day"
+       ]
+      },
+      "Church": {
+       "count": 5,
+       "market": true,
+       "traits": [
+        "market_day"
+       ]
+      },
+      "Reds": {
+       "count": 5,
+       "market": true,
+       "traits": [
+        "market_day",
+        "sickness"
+       ]
+      },
+      "Volunteers": {
+       "count": 1,
+       "market": false,
+       "traits": []
+      }
+     },
+     "posts": {
+      "posts": 6,
+      "gates": 4,
+      "all": 21
+     },
+     "envoys": {
+      "on": 2,
+      "drawn": 0
+     },
+     "jobKinds": 0,
+     "carcass": 0,
+     "fog": 1,
+     "youRing": 1,
+     "youLook": "you",
+     "crewLooks": [
+      "person_town_0",
+      "person_town_1"
+     ],
+     "company": 2,
+     "companyAt": [
+      [
+       167,
+       237,
+       "S"
+      ],
+      [
+       223,
+       237,
+       "S"
+      ]
+     ],
+     "bars": [],
+     "youCount": 1
+    }
+   }
+  },
+  {
+   "name": "a finger on Mob's gate post",
+   "answered": true,
+   "secs": 2.3,
+   "frames": {
+    "fps": 54.6,
+    "worst": 117,
+    "over50": 1,
+    "longest": [
+     126,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "mem": {
+    "cv": 88,
+    "im": 15,
+    "bm": 50,
+    "all": 153,
+    "heap": 133,
+    "imOnce": 1,
+    "imEls": 39,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_crew.png",
+      "n": 4,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_relations.png",
+      "n": 2,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "♡THE BOSS TAKES HIS CUT",
+    "@hal_firewoodthe Night Shift",
+    "PLAY2x",
+    "HEAL",
+    "CREW",
+    "RELATIONS",
+    "SETTINGS"
+   ],
+   "pic": "12_a_finger_on_Mob_s_gate_post.png",
+   "more": {
+    "which": null,
+    "town": null,
+    "finger": {
+     "taps": 1,
+     "asked": 0,
+     "last": {
+      "sx": 186,
+      "sy": 211,
+      "how": "nearest",
+      "cands": [
+       {
+        "key": "post:gate:Mob",
+        "kind": "post",
+        "name": "MOB GATE",
+        "d": 0.2
+       }
+      ]
+     }
+    },
+    "phone": "♡ THE BOSS TAKES HIS CUT @hal_firewood the Night Shift stopped in Anarchists. they're buying water at a fair price so far. so far. 2x STOPPED"
+   }
+  },
+  {
+   "name": "a finger on Mob's pic",
+   "answered": true,
+   "secs": 4.5,
+   "frames": {
+    "fps": 21.5,
+    "worst": 183,
+    "over50": 7,
+    "longest": [
+     79,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "mem": {
+    "cv": 88,
+    "im": 19,
+    "bm": 220,
+    "all": 327,
+    "heap": 134,
+    "imOnce": 1,
+    "imEls": 43,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_crew.png",
+      "n": 4,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_relations.png",
+      "n": 2,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "2D3D3D",
+    "@nightshiftDay one for the N",
+    "PLAY2x",
+    "HEAL",
+    "LEAVE",
+    "CREW",
+    "RELATIONS",
+    "SETTINGS",
+    "×"
+   ],
+   "pic": "13_a_finger_on_Mob_s_pic.png",
+   "more": {
+    "which": null,
+    "town": "Mob",
+    "finger": {
+     "asked": 0,
+     "cands": [
+      "Mob (town)",
+      "MOB POST (post)",
+      "MOB GATE (post)"
+     ]
+    }
+   }
+  },
+  {
+   "name": "a finger on Mob's plate",
+   "answered": true,
+   "secs": 3.4,
+   "frames": {
+    "fps": 27,
+    "worst": 167,
+    "over50": 5,
+    "longest": [
+     70,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "mem": {
+    "cv": 88,
+    "im": 19,
+    "bm": 178,
+    "all": 285,
+    "heap": 123,
+    "imOnce": 1,
+    "imEls": 43,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_crew.png",
+      "n": 4,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_relations.png",
+      "n": 2,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "2D3D3D",
+    "@kayla_forkliftthe Night Shi",
+    "PLAY2x",
+    "HEAL",
+    "LEAVE",
+    "CREW",
+    "RELATIONS",
+    "SETTINGS",
+    "×"
+   ],
+   "pic": "14_a_finger_on_Mob_s_plate.png",
+   "more": {
+    "which": null,
+    "town": "Mob",
+    "finger": {
+     "asked": 0,
+     "cands": [
+      "Mob (town)"
+     ]
+    }
+   }
+  },
+  {
+   "name": "Caravans: a finger on the yard",
+   "answered": true,
+   "secs": 4,
+   "frames": {
+    "fps": 26.1,
+    "worst": 283,
+    "over50": 5,
+    "longest": [
+     181,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "mem": {
+    "cv": 89,
+    "im": 21,
+    "bm": 209,
+    "all": 319,
+    "heap": 107,
+    "imOnce": 1,
+    "imEls": 43,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_crew.png",
+      "n": 4,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_relations.png",
+      "n": 2,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "×",
+    "ONE BOUT+50% · NEXT FIGHT",
+    "THE COURSE+35% · NEXT 3 FIGH",
+    "THE LONG DRILL+20% · NEXT 5 ",
+    "YOULEVEL 1 · 31 batteries",
+    "DESILEVEL 1 · 31 batteries",
+    "RAULLEVEL 1 · 31 batteries"
+   ],
+   "pic": "15_Caravans_a_finger_on_the_yard.png",
+   "more": {
+    "sheet": "× ARMANDO VOGEL, AT THE YARD Market day. Everybody is out, everything is moving. Good day to sell, bad day to buy. ONE BOUT +50% · NEXT FIGHT THE COURSE +35% · NEXT 3 FIGHTS THE LONG DRILL +20% · NEXT 5 FIGHTS YOU LEVEL 1 · 31 batteries DESI LEVEL 1 · 31 batteries RAUL LEVEL 1 · 31 batteries"
+   }
+  },
+  {
+   "name": "Cartel: a finger on the yard",
+   "answered": true,
+   "secs": 3.8,
+   "frames": {
+    "fps": 33.2,
+    "worst": 117,
+    "over50": 3,
+    "longest": [
+     67,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "mem": {
+    "cv": 90,
+    "im": 20,
+    "bm": 180,
+    "all": 290,
+    "heap": 119,
+    "imOnce": 1,
+    "imEls": 43,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_crew.png",
+      "n": 4,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_relations.png",
+      "n": 2,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "×",
+    "ONE BOUT+50% · NEXT FIGHT",
+    "THE COURSE+35% · NEXT 3 FIGH",
+    "THE LONG DRILL+20% · NEXT 5 ",
+    "YOULEVEL 1 · 30 batteries",
+    "DESILEVEL 1 · 30 batteries",
+    "RAULLEVEL 1 · 30 batteries"
+   ],
+   "pic": "16_Cartel_a_finger_on_the_yard.png",
+   "more": {
+    "sheet": "× DANA HOLLIS, AT THE YARD Half the block is coughing. The doc has them on cots, and the rest stay shut in at home. ONE BOUT +50% · NEXT FIGHT THE COURSE +35% · NEXT 3 FIGHTS THE LONG DRILL +20% · NEXT 5 FIGHTS YOU LEVEL 1 · 30 batteries DESI LEVEL 1 · 30 batteries RAUL LEVEL 1 · 30 batteries"
+   }
+  },
+  {
+   "name": "Mob: a finger on the pit",
+   "answered": true,
+   "secs": 4.1,
+   "frames": {
+    "fps": 28.8,
+    "worst": 150,
+    "over50": 5,
+    "longest": [
+     82,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "mem": {
+    "cv": 91,
+    "im": 23,
+    "bm": 226,
+    "all": 340,
+    "heap": 112,
+    "imOnce": 1,
+    "imEls": 43,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_crew.png",
+      "n": 4,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_relations.png",
+      "n": 2,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "×",
+    "Pick your threethen FIGHT",
+    "Walk awaythe card waits till"
+   ],
+   "pic": "17_Mob_a_finger_on_the_pit.png",
+   "more": {
+    "sheet": "× TOBIAS ASHBY, THE BOOKIE There it is. You see what you get, no surprises. Win and you get paid. Lose and you feed them. TONIGHT IN THE PIT 3 OF YOURS 2 caught raiders Raiders caught on the Strip. THE PURSE, ONLY IF YOU WIN 35 batteries House rules: no collar, so whatever he wears on his belt stays outside. Nobody runs once the gate shuts. Nothing comes off the dead. Pick your three then FIGHT Walk away the card waits till morning"
+   }
+  },
+  {
+   "name": "Mob: the pit's door (Walk awaythe card waits till morning)",
+   "answered": true,
+   "secs": 3.4,
+   "frames": {
+    "fps": 45.5,
+    "worst": 50,
+    "over50": 0,
+    "longest": [
+     0,
+     ""
+    ]
+   },
+   "mem": {
+    "cv": 91,
+    "im": 23,
+    "bm": 226,
+    "all": 340,
+    "heap": 126,
+    "imOnce": 1,
+    "imEls": 43,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_crew.png",
+      "n": 4,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_relations.png",
+      "n": 2,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "2D3D3D",
+    "@corinne_dispatchNight Shift",
+    "PLAY2x",
+    "HEAL",
+    "LEAVE",
+    "CREW",
+    "RELATIONS",
+    "SETTINGS"
+   ],
+   "pic": "18_Mob_the_pit_s_door_Walk_awaythe_card_waits_till_mo.png",
+   "more": {
+    "picker": null
+   }
+  }
+ ],
+ "errs": [],
+ "trouble": [],
+ "acts": []
+}

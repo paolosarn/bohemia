@@ -1,0 +1,1045 @@
+{
+ "page": "slices/BOHEMIA_DEMO.html",
+ "side": false,
+ "laptop": false,
+ "stripped": false,
+ "cpu": 4,
+ "world": "K7QM9X",
+ "steps": [
+  {
+   "name": "LEAVE the first town",
+   "answered": true,
+   "secs": 2.8,
+   "frames": {
+    "fps": 28.7,
+    "worst": 400,
+    "over50": 7,
+    "longest": [
+     337,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "mem": {
+    "cv": 87,
+    "im": 10,
+    "bm": 34,
+    "all": 131,
+    "heap": 106,
+    "imOnce": 1,
+    "imEls": 39,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_crew.png",
+      "n": 4,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_relations.png",
+      "n": 2,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "♡BROKEN WINDOW ANTHEM",
+    "@nightshiftDay one for the N",
+    "PLAY2x",
+    "HEAL",
+    "CREW",
+    "RELATIONS",
+    "SETTINGS"
+   ],
+   "pic": "03_LEAVE_the_first_town.png"
+  },
+  {
+   "name": "a road event: ev_the_sick_mans_wife (SEEDED through the road's door)",
+   "answered": true,
+   "secs": 2.2,
+   "frames": {
+    "fps": 58.8,
+    "worst": 17,
+    "over50": 0,
+    "longest": [
+     0,
+     ""
+    ]
+   },
+   "mem": {
+    "cv": 87,
+    "im": 11,
+    "bm": 34,
+    "all": 132,
+    "heap": 115,
+    "imOnce": 1,
+    "imEls": 39,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_crew.png",
+      "n": 4,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_relations.png",
+      "n": 2,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "♡BROKEN WINDOW ANTHEM",
+    "@nightshiftDay one for the N",
+    "PLAY2x",
+    "HEAL",
+    "CREW",
+    "RELATIONS",
+    "SETTINGS",
+    "Take what she made.+GEAR",
+    "Tell her to keep it.THEY WIL"
+   ],
+   "pic": "04_a_road_event_ev_the_sick_mans_wife_SEEDED_through_.png",
+   "more": {
+    "fired": true,
+    "card": {
+     "text": "ON THE ROAD LUPE ORTIZ running down the road You're them. He told me. He lived, ¿me oyes? He lived. I got nothing much. I sew. Let me give you something I sewed. Take what she made. +GEAR Tell her to keep it. THEY WILL HEAR",
+     "buttons": [
+      "Take what she made. +GEAR",
+      "Tell her to keep it. THEY WILL HEAR"
+     ]
+    }
+   }
+  },
+  {
+   "name": "the kind choice pressed (Tell her to keep it. THEY WILL HEAR)",
+   "answered": true,
+   "secs": 2.4,
+   "frames": {
+    "fps": 58.8,
+    "worst": 17,
+    "over50": 0,
+    "longest": [
+     0,
+     ""
+    ]
+   },
+   "mem": {
+    "cv": 87,
+    "im": 11,
+    "bm": 34,
+    "all": 132,
+    "heap": 121,
+    "imOnce": 1,
+    "imEls": 39,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_crew.png",
+      "n": 4,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_relations.png",
+      "n": 2,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "♡BROKEN WINDOW ANTHEM",
+    "@theroadLUPE ORTIZ: Then I t",
+    "PLAY2x",
+    "HEAL",
+    "CREW",
+    "RELATIONS",
+    "SETTINGS"
+   ],
+   "pic": "05_the_kind_choice_pressed_Tell_her_to_keep_it_THEY_W.png",
+   "more": {
+    "after": null
+   }
+  },
+  {
+   "name": "a road event: ev_the_basket (SEEDED through the road's door)",
+   "answered": true,
+   "secs": 2.2,
+   "frames": {
+    "fps": 58.8,
+    "worst": 17,
+    "over50": 0,
+    "longest": [
+     0,
+     ""
+    ]
+   },
+   "mem": {
+    "cv": 87,
+    "im": 11,
+    "bm": 34,
+    "all": 132,
+    "heap": 117,
+    "imOnce": 1,
+    "imEls": 39,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_crew.png",
+      "n": 4,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_relations.png",
+      "n": 2,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "♡BROKEN WINDOW ANTHEM",
+    "@wade_dam_shift3the Night Sh",
+    "PLAY2x",
+    "HEAL",
+    "CREW",
+    "RELATIONS",
+    "SETTINGS",
+    "Take the basket.+4 FOOD",
+    "Tell her to give it to the s"
+   ],
+   "pic": "06_a_road_event_ev_the_basket_SEEDED_through_the_road.png",
+   "more": {
+    "fired": true,
+    "card": {
+     "text": "AFTER THE JOB A WOMAN FROM Anarchists walking out to meet the cart You did right by Anarchists. People there will not say it to your face, so I came out to say it. And I brought this: bread from the oven behind the church, and peppers. Take the basket. +4 FOOD Tell her to give it to the shelter. THEY WILL HEAR",
+     "buttons": [
+      "Take the basket. +4 FOOD",
+      "Tell her to give it to the shelter. THEY WILL HEAR"
+     ]
+    }
+   }
+  },
+  {
+   "name": "the kind choice pressed (Tell her to give it to the shelter. THEY WILL HEAR)",
+   "answered": true,
+   "secs": 2.2,
+   "frames": {
+    "fps": 58.8,
+    "worst": 17,
+    "over50": 0,
+    "longest": [
+     0,
+     ""
+    ]
+   },
+   "mem": {
+    "cv": 87,
+    "im": 11,
+    "bm": 34,
+    "all": 132,
+    "heap": 120,
+    "imOnce": 1,
+    "imEls": 39,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_crew.png",
+      "n": 4,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_relations.png",
+      "n": 2,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "♡BROKEN WINDOW ANTHEM",
+    "@theroadA WOMAN FROM Anarchi",
+    "PLAY2x",
+    "HEAL",
+    "CREW",
+    "RELATIONS",
+    "SETTINGS"
+   ],
+   "pic": "07_the_kind_choice_pressed_Tell_her_to_give_it_to_the.png",
+   "more": {
+    "after": null
+   }
+  },
+  {
+   "name": "a road event: ev_the_song (SEEDED through the road's door)",
+   "answered": true,
+   "secs": 2.4,
+   "frames": {
+    "fps": 58.8,
+    "worst": 17,
+    "over50": 0,
+    "longest": [
+     0,
+     ""
+    ]
+   },
+   "mem": {
+    "cv": 87,
+    "im": 11,
+    "bm": 34,
+    "all": 132,
+    "heap": 117,
+    "imOnce": 1,
+    "imEls": 39,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_crew.png",
+      "n": 4,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_relations.png",
+      "n": 2,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "♡BROKEN WINDOW ANTHEM",
+    "@theroadLUPE ORTIZ: Then I t",
+    "PLAY2x",
+    "HEAL",
+    "CREW",
+    "RELATIONS",
+    "SETTINGS",
+    "Pay him two batteries to sto",
+    "Let him sing it.THEY WILL HE"
+   ],
+   "pic": "08_a_road_event_ev_the_song_SEEDED_through_the_road_s.png",
+   "more": {
+    "fired": true,
+    "card": {
+     "text": "AFTER THE JOB A KID WITH A GUITAR on a bus bench, singing There is a song in {deed_town} about the crew that took the job and never came. Everybody knows the words. I can sing it for you. Or you can pay me not to sing it anywhere else. Pay him two batteries to stop. -2 BAT Let him sing it. THEY WILL HEAR",
+     "buttons": [
+      "Pay him two batteries to stop. -2 BAT",
+      "Let him sing it. THEY WILL HEAR"
+     ]
+    }
+   }
+  },
+  {
+   "name": "the kind choice pressed (Let him sing it. THEY WILL HEAR)",
+   "answered": true,
+   "secs": 2.4,
+   "frames": {
+    "fps": 58.8,
+    "worst": 17,
+    "over50": 0,
+    "longest": [
+     0,
+     ""
+    ]
+   },
+   "mem": {
+    "cv": 87,
+    "im": 13,
+    "bm": 34,
+    "all": 134,
+    "heap": 121,
+    "imOnce": 1,
+    "imEls": 39,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_crew.png",
+      "n": 4,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_relations.png",
+      "n": 2,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [
+    "Oye. Posts on the phone are work. Touch one, it lights up."
+   ],
+   "buttons": [
+    "♡BROKEN WINDOW ANTHEM",
+    "@theroadA KID WITH A GUITAR:",
+    "PLAY2x",
+    "HEAL",
+    "CREW",
+    "RELATIONS",
+    "SETTINGS"
+   ],
+   "pic": "09_the_kind_choice_pressed_Let_him_sing_it_THEY_WILL_.png",
+   "more": {
+    "after": null
+   }
+  },
+  {
+   "name": "Mob: a finger on the yard",
+   "answered": true,
+   "secs": 4,
+   "frames": {
+    "fps": 32.4,
+    "worst": 200,
+    "over50": 3,
+    "longest": [
+     90,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "mem": {
+    "cv": 87,
+    "im": 17,
+    "bm": 215,
+    "all": 319,
+    "heap": 100,
+    "imOnce": 1,
+    "imEls": 43,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_crew.png",
+      "n": 4,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_relations.png",
+      "n": 2,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "×",
+    "ONE BOUT+50% · NEXT FIGHT",
+    "THE COURSE+35% · NEXT 3 FIGH",
+    "THE LONG DRILL+20% · NEXT 5 ",
+    "YOULEVEL 1 · 29 batteries",
+    "DESILEVEL 1 · 29 batteries",
+    "RAULLEVEL 1 · 29 batteries"
+   ],
+   "pic": "10_Mob_a_finger_on_the_yard.png",
+   "more": {
+    "sheet": "× RAUL BARAJAS, AT THE YARD Market day. Everybody is out, everything is moving. Good day to sell, bad day to buy. ONE BOUT +50% · NEXT FIGHT THE COURSE +35% · NEXT 3 FIGHTS THE LONG DRILL +20% · NEXT 5 FIGHTS YOU LEVEL 1 · 29 batteries DESI LEVEL 1 · 29 batteries RAUL LEVEL 1 · 29 batteries"
+   }
+  },
+  {
+   "name": "Mob: a finger on the pit",
+   "answered": true,
+   "secs": 3.2,
+   "frames": {
+    "fps": 38.2,
+    "worst": 133,
+    "over50": 3,
+    "longest": [
+     83,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "mem": {
+    "cv": 88,
+    "im": 18,
+    "bm": 218,
+    "all": 324,
+    "heap": 106,
+    "imOnce": 1,
+    "imEls": 43,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_crew.png",
+      "n": 4,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_relations.png",
+      "n": 2,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "×",
+    "Pick your threethen FIGHT",
+    "Walk awaythe card waits till"
+   ],
+   "pic": "11_Mob_a_finger_on_the_pit.png",
+   "more": {
+    "sheet": "× TOBIAS ASHBY, THE BOOKIE There it is. You see what you get, no surprises. Win and you get paid. Lose and you feed them. TONIGHT IN THE PIT 3 OF YOURS 2 caught raiders Raiders caught on the Strip. THE PURSE, ONLY IF YOU WIN 35 batteries House rules: no collar, so whatever he wears on his belt stays outside. Nobody runs once the gate shuts. Nothing comes off the dead. Pick your three then FIGHT Walk away the card waits till morning"
+   }
+  },
+  {
+   "name": "Mob: the pit's door (Pick your threethen FIGHT)",
+   "answered": true,
+   "secs": 2.5,
+   "frames": {
+    "fps": 51.7,
+    "worst": 67,
+    "over50": 1,
+    "longest": [
+     0,
+     ""
+    ]
+   },
+   "mem": {
+    "cv": 88,
+    "im": 18,
+    "bm": 218,
+    "all": 324,
+    "heap": 118,
+    "imOnce": 1,
+    "imEls": 43,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_crew.png",
+      "n": 4,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_relations.png",
+      "n": 2,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "×",
+    "1YOULEVEL 2accessory: does n",
+    "2DESILEVEL 2accessory: does ",
+    "3RAULLEVEL 2accessory: does ",
+    "Back",
+    "FIGHT WITH 3"
+   ],
+   "pic": "12_Mob_the_pit_s_door_Pick_your_threethen_FIGHT_.png",
+   "more": {
+    "picker": "× WHO GOES IN pick 3 2 caught raiders. The purse: 35 batteries, only on a win. 1 YOU LEVEL 2 accessory: does not count 2 DESI LEVEL 2 accessory: does not count 3 RAUL LEVEL 2 accessory: does not count Back FIGHT WITH 3 THE COOK: Graciela Ochoa will work for you now. Find her in a town's hall."
+   }
+  },
+  {
+   "name": "Mob: FIGHT WITH (the pit)",
+   "answered": true,
+   "secs": 12.1,
+   "frames": {
+    "fps": 13.6,
+    "worst": 483,
+    "over50": 32,
+    "longest": [
+     400,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "mem": {
+    "cv": 124,
+    "im": 15,
+    "bm": 137,
+    "all": 276,
+    "heap": 118,
+    "imOnce": 1,
+    "imEls": 41,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_crew.png",
+      "n": 4,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_relations.png",
+      "n": 2,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "FIGHT",
+    "1x",
+    "RELOAD",
+    "STRIKE",
+    "CREW",
+    "SETTINGS"
+   ],
+   "pic": "13_Mob_FIGHT_WITH_the_pit_.png"
+  },
+  {
+   "name": "Mob: the pit's board at the bell (a crowd round the rim?)",
+   "answered": true,
+   "secs": 2.9,
+   "frames": {
+    "fps": 57.3,
+    "worst": 33,
+    "over50": 0,
+    "longest": [
+     0,
+     ""
+    ]
+   },
+   "mem": {
+    "cv": 114,
+    "im": 15,
+    "bm": 135,
+    "all": 264,
+    "heap": 130,
+    "imOnce": 1,
+    "imEls": 41,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_crew.png",
+      "n": 4,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_relations.png",
+      "n": 2,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "FIGHT",
+    "1x",
+    "RELOAD",
+    "STRIKE",
+    "CREW",
+    "SETTINGS"
+   ],
+   "pic": "14_Mob_the_pit_s_board_at_the_bell_a_crowd_round_the_.png",
+   "more": {
+    "arena": true,
+    "keys": []
+   }
+  },
+  {
+   "name": "Mob: the pit fight, AUTO a few beats in",
+   "answered": true,
+   "secs": 3.1,
+   "frames": {
+    "fps": 52.6,
+    "worst": 33,
+    "over50": 0,
+    "longest": [
+     0,
+     ""
+    ]
+   },
+   "mem": {
+    "cv": 123,
+    "im": 16,
+    "bm": 121,
+    "all": 260,
+    "heap": 126,
+    "imOnce": 1,
+    "imEls": 41,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_crew.png",
+      "n": 4,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_relations.png",
+      "n": 2,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "END TURN",
+    "1x",
+    "RELOAD",
+    "STRIKE",
+    "CREW",
+    "SETTINGS"
+   ],
+   "pic": "15_Mob_the_pit_fight_AUTO_a_few_beats_in.png"
+  },
+  {
+   "name": "Mob: the pit fight over (lost)",
+   "answered": true,
+   "secs": 2.8,
+   "frames": {
+    "fps": 52,
+    "worst": 117,
+    "over50": 1,
+    "longest": [
+     0,
+     ""
+    ]
+   },
+   "mem": {
+    "cv": 148,
+    "im": 16,
+    "bm": 114,
+    "all": 278,
+    "heap": 127,
+    "imOnce": 1,
+    "imEls": 51,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_crew.png",
+      "n": 4,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_relations.png",
+      "n": 2,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "@nightshiftDay one for the N",
+    "PLAY2x",
+    "HEAL",
+    "CREW",
+    "RELATIONS",
+    "SETTINGS"
+   ],
+   "pic": "16_Mob_the_pit_fight_over_lost_.png"
+  },
+  {
+   "name": "a finger on the board",
+   "answered": false,
+   "secs": 20,
+   "frames": {
+    "fps": 49.4,
+    "worst": 800,
+    "over50": 16,
+    "longest": [
+     783,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "mem": {
+    "cv": 117,
+    "im": 16,
+    "bm": 165,
+    "all": 298,
+    "heap": 120,
+    "imOnce": 1,
+    "imEls": 61,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_crew.png",
+      "n": 4,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_relations.png",
+      "n": 2,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "@pilar_rn_moapawelcome to Mo",
+    "PLAY2x",
+    "HEAL",
+    "CREW",
+    "RELATIONS",
+    "SETTINGS",
+    "LEAVE"
+   ],
+   "pic": "17_a_finger_on_the_board.png",
+   "more": {
+    "sheet": null
+   }
+  },
+  {
+   "name": "TAKE IT",
+   "answered": true,
+   "secs": 3,
+   "frames": {
+    "fps": 58.8,
+    "worst": 17,
+    "over50": 0,
+    "longest": [
+     0,
+     ""
+    ]
+   },
+   "mem": {
+    "cv": 117,
+    "im": 16,
+    "bm": 165,
+    "all": 298,
+    "heap": 150,
+    "imOnce": 1,
+    "imEls": 61,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_crew.png",
+      "n": 4,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_relations.png",
+      "n": 2,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "@wade_dam_shift3the Night Sh",
+    "PLAY2x",
+    "HEAL",
+    "CREW",
+    "RELATIONS",
+    "SETTINGS",
+    "LEAVE"
+   ],
+   "pic": "18_TAKE_IT.png",
+   "more": {
+    "sheet": null
+   }
+  },
+  {
+   "name": "LEAVE the town",
+   "answered": false,
+   "secs": 23.5,
+   "frames": {
+    "fps": 25,
+    "worst": 583,
+    "over50": 75,
+    "longest": [
+     414,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "mem": {
+    "cv": 96,
+    "im": 20,
+    "bm": 220,
+    "all": 336,
+    "heap": 153,
+    "imOnce": 1,
+    "imEls": 47,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_crew.png",
+      "n": 4,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_relations.png",
+      "n": 2,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "×",
+    "Come back tomorrowone fight ",
+    "Walk awaythe card waits till"
+   ],
+   "pic": "19_LEAVE_the_town.png"
+  },
+  {
+   "name": "the job on his phone tapped",
+   "answered": true,
+   "secs": 3.2,
+   "frames": {
+    "fps": 25.8,
+    "worst": 500,
+    "over50": 1,
+    "longest": [
+     484,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "mem": {
+    "cv": 96,
+    "im": 21,
+    "bm": 220,
+    "all": 337,
+    "heap": 162,
+    "imOnce": 1,
+    "imEls": 47,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_crew.png",
+      "n": 4,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_relations.png",
+      "n": 2,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "×",
+    "Come back tomorrowone fight ",
+    "Walk awaythe card waits till"
+   ],
+   "pic": "20_the_job_on_his_phone_tapped.png"
+  }
+ ],
+ "errs": [],
+ "trouble": [
+  {
+   "kind": "NO ANSWER",
+   "at": "a finger on the board",
+   "secs": 20
+  },
+  {
+   "kind": "NO ANSWER",
+   "at": "LEAVE the town",
+   "secs": 23.5
+  }
+ ],
+ "acts": []
+}

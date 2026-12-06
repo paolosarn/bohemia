@@ -1,0 +1,646 @@
+{
+ "part": "road,quest,map,gate,towns,fight",
+ "laptop": false,
+ "door": {
+  "title": 3.737,
+  "front": 26.084,
+  "firstTown": 49.122
+ },
+ "start": {
+  "town": "Anarchists",
+  "renown": null,
+  "crew": 0,
+  "mix": {
+   "place": "Anarchists",
+   "boxes": [
+    "stall",
+    "hall",
+    "board",
+    "bar",
+    "smith",
+    "lot",
+    "build",
+    "dogs"
+   ],
+   "boarded": [
+    "armourer",
+    "barber",
+    "clinic"
+   ]
+  }
+ },
+ "road": [],
+ "quest": {
+  "live": {
+   "quests": "ready"
+  },
+  "fired": true,
+  "card": null,
+  "shot": "05_the_road_s_quest_door_THE_LAST_GOOD_DOCTOR_SEEDED_.png"
+ },
+ "map": {
+  "hisZoom": {
+   "at": [
+    50,
+    8
+   ],
+   "fog": true,
+   "sight": {
+    "on": true,
+    "ring": 1,
+    "street": 4
+   },
+   "posts": {
+    "drew": {
+     "posts": 2,
+     "gates": 1,
+     "all": 21
+    },
+    "hits": [
+     {
+      "id": "gate:Anarchists",
+      "kind": "gate",
+      "town": "Anarchists",
+      "at": [
+       49,
+       9
+      ],
+      "seen": true
+     },
+     {
+      "id": "check:Caravans:45,14",
+      "kind": "checkpoint",
+      "town": "Caravans",
+      "at": [
+       45,
+       14
+      ],
+      "seen": false
+     }
+    ],
+    "unseen": 1
+   },
+   "traffic": {
+    "drew": 0,
+    "people": 0,
+    "unseen": 0
+   },
+   "parties": {
+    "all": 28,
+    "inSight": 2,
+    "drawnFlag": 0,
+    "drawnUnseen": []
+   },
+   "jobMarks": 0,
+   "drew": {
+    "crowds": 1,
+    "places": {
+     "town": 2
+    },
+    "parties": 0,
+    "you": {
+     "how": "rig3d",
+     "x": 195,
+     "y": 253,
+     "w": 56,
+     "h": 72.5,
+     "moving": false,
+     "face": "S"
+    },
+    "art": {
+     "crowdPeople": 3,
+     "partyPeople": 0,
+     "buildings": 2,
+     "rigPeople": 13,
+     "idling": 19,
+     "idlingMix": 19,
+     "painted": 2,
+     "commuting": 0,
+     "atWork": 0,
+     "collectors": 0
+    },
+    "gateCrowd": {
+     "Anarchists": {
+      "count": 5,
+      "market": true,
+      "traits": [
+       "sickness",
+       "market_day"
+      ]
+     },
+     "Church": {
+      "count": 5,
+      "market": true,
+      "traits": [
+       "market_day"
+      ]
+     }
+    },
+    "posts": {
+     "posts": 2,
+     "gates": 1,
+     "all": 21
+    },
+    "envoys": {
+     "on": 2,
+     "drawn": 0
+    },
+    "jobKinds": 0,
+    "carcass": 0,
+    "fog": 1,
+    "youRing": 1,
+    "youLook": "you",
+    "crewLooks": [
+     "person_town_0",
+     "person_town_1"
+    ],
+    "company": 2,
+    "companyAt": [
+     [
+      167,
+      240,
+      "S"
+     ],
+     [
+      223,
+      240,
+      "S"
+     ]
+    ],
+    "bars": [],
+    "youCount": 1
+   }
+  },
+  "pinched": {
+   "at": [
+    50,
+    8
+   ],
+   "fog": true,
+   "sight": {
+    "on": true,
+    "ring": 1,
+    "street": 4
+   },
+   "posts": {
+    "drew": {
+     "posts": 3,
+     "gates": 2,
+     "all": 21
+    },
+    "hits": [
+     {
+      "id": "gate:Anarchists",
+      "kind": "gate",
+      "town": "Anarchists",
+      "at": [
+       49,
+       9
+      ],
+      "seen": true
+     },
+     {
+      "id": "check:Caravans:45,14",
+      "kind": "checkpoint",
+      "town": "Caravans",
+      "at": [
+       45,
+       14
+      ],
+      "seen": false
+     },
+     {
+      "id": "gate:Reds",
+      "kind": "gate",
+      "town": "Reds",
+      "at": [
+       48,
+       36
+      ],
+      "seen": false
+     }
+    ],
+    "unseen": 2
+   },
+   "traffic": {
+    "drew": 0,
+    "people": 0,
+    "unseen": 0
+   },
+   "parties": {
+    "all": 28,
+    "inSight": 2,
+    "drawnFlag": 0,
+    "drawnUnseen": []
+   },
+   "jobMarks": 0,
+   "drew": {
+    "crowds": 3,
+    "places": {
+     "town": 3,
+     "camp": 1
+    },
+    "parties": 0,
+    "you": {
+     "how": "rig3d",
+     "x": 195,
+     "y": 249,
+     "w": 56,
+     "h": 72.5,
+     "moving": false,
+     "face": "S"
+    },
+    "art": {
+     "crowdPeople": 9,
+     "partyPeople": 0,
+     "buildings": 4,
+     "rigPeople": 26,
+     "idling": 27,
+     "idlingMix": 27,
+     "painted": 4,
+     "commuting": 0,
+     "atWork": 0,
+     "collectors": 0
+    },
+    "gateCrowd": {
+     "Anarchists": {
+      "count": 5,
+      "market": true,
+      "traits": [
+       "sickness",
+       "market_day"
+      ]
+     },
+     "Church": {
+      "count": 5,
+      "market": true,
+      "traits": [
+       "market_day"
+      ]
+     },
+     "Reds": {
+      "count": 5,
+      "market": true,
+      "traits": [
+       "market_day",
+       "sickness"
+      ]
+     },
+     "Volunteers": {
+      "count": 1,
+      "market": false,
+      "traits": []
+     }
+    },
+    "posts": {
+     "posts": 3,
+     "gates": 2,
+     "all": 21
+    },
+    "envoys": {
+     "on": 2,
+     "drawn": 0
+    },
+    "jobKinds": 0,
+    "carcass": 0,
+    "fog": 1,
+    "youRing": 1,
+    "youLook": "you",
+    "crewLooks": [
+     "person_town_0",
+     "person_town_1"
+    ],
+    "company": 2,
+    "companyAt": [
+     [
+      167,
+      237,
+      "S"
+     ],
+     [
+      223,
+      237,
+      "S"
+     ]
+    ],
+    "bars": [],
+    "youCount": 1
+   }
+  },
+  "unseenPostCrop": "crop_01_a_post_he_cannot_see.png"
+ },
+ "gate": {
+  "post": {
+   "id": "gate:Anarchists",
+   "town": "Anarchists",
+   "x": 177,
+   "y": 296.35,
+   "w": 36,
+   "h": 50.3
+  },
+  "crop": "crop_02_the_gate_post.png",
+  "tap": {
+   "which": null,
+   "town": null,
+   "finger": {
+    "taps": 1,
+    "asked": 0,
+    "last": {
+     "sx": 177,
+     "sy": 233,
+     "how": "nearest",
+     "cands": [
+      {
+       "key": "post:gate:Anarchists",
+       "kind": "post",
+       "name": "ANARCHISTS GATE",
+       "d": 0.3
+      }
+     ]
+    }
+   },
+   "phone": "♡ BROKEN WINDOW ANTHEM @mbell2020_welds Night Shift in Anarchists right now. saw them at the barber. they tip in cells. 2x STOPPED"
+  }
+ },
+ "towns": [
+  {
+   "name": "Anarchists",
+   "tier": "town",
+   "keys": [
+    "stall",
+    "hall",
+    "board",
+    "bar",
+    "smith",
+    "lot",
+    "build",
+    "dogs"
+   ]
+  },
+  {
+   "name": "Blues",
+   "tier": "town",
+   "keys": [
+    "barber",
+    "stall",
+    "hall",
+    "board",
+    "bar",
+    "lot",
+    "build"
+   ]
+  },
+  {
+   "name": "Caravans",
+   "tier": "fortress",
+   "keys": [
+    "clinic",
+    "barber",
+    "stall",
+    "board",
+    "hall",
+    "armourer",
+    "bar",
+    "lot",
+    "build",
+    "train"
+   ],
+   "yardCrop": "crop_03_Caravans_the_yard.png",
+   "yard": {
+    "at": {
+     "x": 266.4111328125,
+     "y": 131.5546875
+    },
+    "box": "THREW ReferenceError: tapBox is not defined",
+    "sheet": "× ARMANDO VOGEL, AT THE YARD Market day. Everybody is out, everything is moving. Good day to sell, bad day to buy. ONE BOUT +50% · NEXT FIGHT THE COURSE +35% · NEXT 3 FIGHTS THE LONG DRILL +20% · NEXT 5 FIGHTS YOU LEVEL 1 · 31 batteries DESI LEVEL 1 · 31 batteries RAUL LEVEL 1 · 31 batteries",
+    "lessons": [
+     "ONE BOUT",
+     "+50% · NEXT FIGHT",
+     "THE COURSE",
+     "+35% · NEXT 3 FIGHTS",
+     "THE LONG DRILL",
+     "+20% · NEXT 5 FIGHTS"
+    ]
+   }
+  },
+  {
+   "name": "Cartel",
+   "tier": "fortress",
+   "keys": [
+    "clinic",
+    "stall",
+    "board",
+    "hall",
+    "smith",
+    "lot",
+    "build",
+    "train"
+   ],
+   "yardCrop": "crop_04_Cartel_the_yard.png",
+   "yard": {
+    "at": {
+     "x": 192.1435546875,
+     "y": 577.771484375
+    },
+    "box": "THREW ReferenceError: tapBox is not defined",
+    "sheet": "× DANA HOLLIS, AT THE YARD Half the block is coughing. The doc has them on cots, and the rest stay shut in at home. ONE BOUT +50% · NEXT FIGHT THE COURSE +35% · NEXT 3 FIGHTS THE LONG DRILL +20% · NEXT 5 FIGHTS YOU LEVEL 1 · 30 batteries DESI LEVEL 1 · 30 batteries RAUL LEVEL 1 · 30 batteries",
+    "lessons": [
+     "ONE BOUT",
+     "+50% · NEXT FIGHT",
+     "THE COURSE",
+     "+35% · NEXT 3 FIGHTS",
+     "THE LONG DRILL",
+     "+20% · NEXT 5 FIGHTS"
+    ]
+   }
+  },
+  {
+   "name": "Church",
+   "tier": "town",
+   "keys": [
+    "clinic",
+    "stall",
+    "hall",
+    "board",
+    "bar",
+    "lot",
+    "build"
+   ]
+  },
+  {
+   "name": "Colorful",
+   "tier": "camp",
+   "keys": [
+    "stall",
+    "hall",
+    "board",
+    "bar",
+    "lot",
+    "build"
+   ]
+  },
+  {
+   "name": "Homeless",
+   "tier": "camp",
+   "keys": [
+    "stall",
+    "hall",
+    "board",
+    "lot",
+    "build",
+    "dogs"
+   ]
+  },
+  {
+   "name": "Mob",
+   "tier": "fortress",
+   "keys": [
+    "stall",
+    "board",
+    "hall",
+    "smith",
+    "armourer",
+    "lot",
+    "build",
+    "train"
+   ]
+  },
+  {
+   "name": "Network",
+   "tier": "fortress",
+   "keys": [
+    "clinic",
+    "barber",
+    "stall",
+    "board",
+    "hall",
+    "smith",
+    "bar",
+    "lot",
+    "build"
+   ]
+  },
+  {
+   "name": "Reds",
+   "tier": "town",
+   "keys": [
+    "stall",
+    "hall",
+    "board",
+    "bar",
+    "armourer",
+    "lot",
+    "build"
+   ]
+  },
+  {
+   "name": "Remnants",
+   "tier": "fortress",
+   "keys": [
+    "stall",
+    "board",
+    "hall",
+    "smith",
+    "armourer",
+    "bar",
+    "lot",
+    "build",
+    "train"
+   ]
+  },
+  {
+   "name": "Trades",
+   "tier": "camp",
+   "keys": [
+    "stall",
+    "hall",
+    "board",
+    "arms",
+    "lot",
+    "build",
+    "dogs"
+   ]
+  },
+  {
+   "name": "Volunteers",
+   "tier": "camp",
+   "keys": [
+    "clinic",
+    "stall",
+    "hall",
+    "board",
+    "lot",
+    "build"
+   ]
+  }
+ ],
+ "fight": {
+  "promised": "× NENA QUEZADA, WHO PICKS THE LANDFILL FOR COPPER The teratorns over the dump started with the chickens, then a dog, and now they come down at the pickers. Bring four of them down, 98 batteries. COME BACKwhere they roam · about 4 hours 20 minutes to 7 hours 30 minutes Hunt the teratorns A pack: 2 teratorns A pack: 2 teratorns Back to Anarchists to be paid KILLING WORK: THE BLOOD PRICE IS IN IT Take it Not now",
+  "bell": {
+   "them": [
+    "teratorn (beast)",
+    "teratorn (beast)"
+   ],
+   "mine": [
+    {
+     "name": "YOU",
+     "weapon": "dagger",
+     "acc": null,
+     "dog": false
+    },
+    {
+     "name": "DESI",
+     "weapon": "dagger",
+     "acc": null,
+     "dog": false
+    },
+    {
+     "name": "RAUL",
+     "weapon": "light_crossbow",
+     "acc": null,
+     "dog": false
+    }
+   ],
+   "dogsOnBoard": 0,
+   "why": null
+  },
+  "firstTurn": {
+   "who": null,
+   "wind": {
+    "flags": [
+     "window",
+     "windTag",
+     "placeWinds",
+     "windOf",
+     "windBack",
+     "campWindowBake"
+    ],
+    "units": [
+     {
+      "side": "you",
+      "fat": 0
+     },
+     {
+      "side": "you",
+      "fat": 0
+     },
+     {
+      "side": "you",
+      "fat": 0
+     },
+     {
+      "side": "them",
+      "fat": 0
+     },
+     {
+      "side": "them",
+      "fat": 0
+     }
+    ]
+   },
+   "shot": "16_his_first_turn_the_wind_over_his_men_s_heads_.png"
+  },
+  "over": "won",
+  "swaps": []
+ }
+}
