@@ -132,6 +132,14 @@ no crash, no climb; ~8 min, solo). records/BOHEMIA_PLUMBER_ELEVEN_TWO_FIGHTS_AND
 [bb Battle Brothers never reloads a save between two fights: neither may we; the gate plays two in a row before every ship]
 [analog horror: what stayed behind each fight was a whole dead page, still in memory, never shown]
 
+COMBAT ELEVEN (combat-eleven-01gkdyuk): 12/6 LATEST -- BUILD 12/6e - AUTO GANGS UP, THE HIT IS A TRUCK (8e3c7dde5), BUILT, NOT YET SEEN (rules 516,
+517, 515(b)(d), row 875). Its block is handoffs/COMBAT_THREE.md. AUTO keeps the man it named until he falls, kills a leader or a champion first
+(a new lesson, KILL HIM FIRST) and the crew piles on him: on 100 test fights the hurt men left standing 1.76 -> 1.50, won 66 -> 71, ours down
+211 -> 193, rounds 856 -> 820. The hit: our damage read a tenth of the armour BEFORE the blow, Battle Brothers reads what is LEFT; fixed, and the
+HITS-TO-KILL table matches Battle Brothers' on twelve matchups. The long click ends his turn; the camp stands still at the back; the shield wall
+says its name on a phone. Gates AUTO KILLS ONE AT A TIME 12/0, THE HIT IS A TRUCK 3/0 (new). Rows 926 (FIGHT SCREEN: a hit says armour AND
+health) and 927 (ARMORY: the shelves against the table). VOTE combat11-auto-gangs-up-12-6. records/BOHEMIA_COMBAT_ELEVEN_THE_GANG_AND_THE_TRUCK_12_6_26.md
+
 ECONOMY NINE (economy-nine-01gkdyuu): 12/6 LATEST -- BUILD 12/6b - THE DOG'S PRICE CHECKED, THE PLACES BESIDE PRICED (8f7fa8d1f), BUILT, NOT YET
 SEEN. Its block is handoffs/ECONOMY_TWO.md. The kennel's dog against Battle Brothers' kennel: the kennel is theirs exactly (every delivery, 0.75,
 small and middle towns), the worth ours by realism (41, 2.05x their 200 at ten to one; 31 at a kennel), kept (A), his letter B on the card; the one

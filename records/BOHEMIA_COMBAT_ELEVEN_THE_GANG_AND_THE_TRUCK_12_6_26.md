@@ -107,7 +107,7 @@ Ours took 5 to 16 in 100 more blows than Battle Brothers, and the first blow int
 THE OTHER THREE PLACES THE COORDINATOR NAMED, LOOKED AT:
 - THE NUMBER ON SCREEN: the fight's attack event already carries both numbers (hp and armour); the number that floats over the man
   (slices/BOHEMIA_FIGHT.html numTag, '-' + e.hp) shows the health alone, so a blow that tore 150 off a helmet reads '-18'. That is
-  FIGHT SCREEN's (how it looks): the job board's row 920 (records/BOHEMIA_EVERYTHING_HE_ASKED_10_24_26.md).
+  FIGHT SCREEN's (how it looks): the job board's row 926 (records/BOHEMIA_EVERYTHING_HE_ASKED_10_24_26.md).
 - THE ENEMIES' HEALTH AND ARMOUR: the fight deals enemies.json, Battle Brothers' own rows (the Brigand Leader 100, 90-250 head,
   90-210 body; the Orc Warrior 200, 240-360, 280-400), the champion's x1.35 health is Battle Brothers' champion rule. Nothing shrunk.
 - A MULTIPLIER THAT SHRINKS A BLOW: none found on the path (hitDamage: an injury, Dazed, a gun's distance band, Executioner, Killing
@@ -116,7 +116,7 @@ THE OTHER THREE PLACES THE COORDINATOR NAMED, LOOKED AT:
 - THE GEAR WE HAND OUT: our lines are Battle Brothers' rows, but two of them are its weakest against armour: the pipe is the mace
   class (a Winged Mace takes 7 to 8 hits on a late marauder or a leader in top armour, Battle Brothers' own count) and the pistol shoots
   a dagger row's numbers (rule 120(a)). A good two-hander is 'the truck' (2 to 2.5 hits on a leader). What the shelves sell at each
-  stage is ARMORY's and RUN's: routed on the job board's row 921 with this table as the measure.
+  stage is ARMORY's and RUN's: routed on the job board's row 927 with this table as the measure.
 - GETTING HIT HURTS TOO: the same order runs for their blows on us, so armour holds back less health on every blow; the defence stats
   are worth more (517(b)). Measured in the AUTO gate above: our men down 211 -> 193 on today's rules with the new brain.
 
@@ -167,8 +167,8 @@ as the dog's LET GO, no list of which skill speaks.
 
 ## 10. Owed, next
 
-- FIGHT SCREEN: row 920, a landed blow says both numbers (the armour torn and the health), never a lone health number.
-- ARMORY / RUN: row 921, the shelf at each stage against the table (a good weapon in the middle and late shelves that does his 4 to 5).
+- FIGHT SCREEN: row 926, a landed blow says both numbers (the armour torn and the health), never a lone health number.
+- ARMORY / RUN: row 927, the shelf at each stage against the table (a good weapon in the middle and late shelves that does his 4 to 5).
 - TUNING: kill_him_first_rounds (3) is COMBAT ELEVEN's default.
 - EYES: watch his AUTO fights on the build (the named man kept, the leader first).
 

@@ -1,5 +1,51 @@
 # COMBAT THREE (combat 3), FROM 11/20 COMBAT FOUR (combat 4, rule 462: the same lane on a fresh model) -- the handoff block (written only by this lane, newest first; COMBAT TWO is archived, its block is handoffs/COMBAT_TWO.md)
 
+COMBAT ELEVEN (combat-eleven-01gkdyuk; VAMILY rules 516, 517, 515(b)(d), row 875; 480, 482, 495, 499(h), 512; COMBAT TEN died on a tap with nothing
+pushed, so this started from main 6b9d77f9b): 12/6 LATEST -- BUILD 12/6e - AUTO GANGS UP, THE HIT IS A TRUCK (8e3c7dde5), BUILT, NOT YET SEEN. Context left: plenty.
+Record: records/BOHEMIA_COMBAT_ELEVEN_THE_GANG_AND_THE_TRUCK_12_6_26.md (every number). VOTE card combat11-auto-gangs-up-12-6 (the same fight on
+AUTO, before on the left, now on the right, a strip counting the hurt men still standing).
+(1) RULE 516, AUTO GANGS UP (slices/BOHEMIA_FIGHT.html, the brain; ours.lessons): MEASURED FIRST (tools/bohemia_combat_eleven_auto_spread_probe_12_6_26.js):
+    74% of the men left hurt and standing were not the named man; the named man was re-picked every round (focusOf's round check); the coin
+    priced a blow on him as only what it added to blows of men who then struck elsewhere. BUILT: THE NAMED MAN IS KEPT (S.keep, keptStands,
+    in KEPT_STATE for the calculator) until he falls, runs or no man of ours could reach him on a whole turn; KILL HIM FIRST (a new lesson, the
+    leader, every champion and boss, kill_him_first_rounds 3; a leader in reach takes the name; a shooter counts on him at 191(a)'s floor);
+    THE TEAM GANGS UP (gangPick after the best turn's coin: a kill on offer, the named man, the next, the man nearest to dead; never turns a wall
+    or a rotation into a blow); the six rows (three champions, throws_you, acid_blood with acidCost, kids_horn breaks_nerve).
+    AFTER on 100 fights + 20, same seeds, today's rules: hurt and standing 1.76 -> 1.50; on the named man 66.5% -> 83.0%; won 66 -> 71;
+    clean 50 -> 46 (inside chance); ours down 211 -> 193; rounds 856 -> 820; the leader in reach 24 of 32 blows; the named man let go in
+    reach 0; walked past one to hit another 0.
+    THE 0.90 (the coordinator's bar) WAS PLAYED ON THE RULES BEFORE 321; on today's no brain reaches it (main 1.81, every gang 1.50 to 2.21);
+    F2 is a FAIL leg now at 0.97 of the brain it replaced, on today's rules (banks/BOHEMIA_COMBAT_ELEVEN_BEFORE_THE_GANG_12_6_26.json).
+(2) RULE 517, THE HIT IS A TRUCK: THE LEAK, FIXED AT THE ROOT (hitDamage): the tenth of the armour holding the health back was read BEFORE the
+    blow; Battle Brothers reads what is LEFT (bb_all/0504 Case 2, the developer's post bb_all/0626). Ours took 5 to 16 in 100 more blows and
+    the first blow into armour showed '-3' where Battle Brothers says '-18'. THE HITS-TO-KILL TABLE (tools/bohemia_hits_to_kill.js, gate THE
+    HIT IS A TRUCK 3/0, --plant reds H1): ours now equals Battle Brothers' on all twelve matchups; a good two-hander drops the Brigand Leader
+    in 2.5. The enemies' rows are Battle Brothers'; no multiplier shrinks a blow. ROUTED: FIGHT SCREEN row 926 (the floating number says the
+    armour AND the health, the event already carries both); ARMORY/RUN row 927 (the pipe is the mace class, 7 to 8 hits on a late marauder,
+    Battle Brothers' own count: the shelves against the table).
+(3) RULE 515(d), THE LONG CLICK (longWalk, one place; walkKept's long arg; moveTo's sight): the second tap on a far tile walks to the mark and
+    ENDS his turn, unless a free swing holds him or a man of theirs comes into sight (the walk stops there, the turn his). Gate A FAR TILE
+    WALKS AS FAR AS HE CAN 6/0 (F1b new; F2 F3 read the end from the log, one of theirs kept far so the fight does not end on the walk).
+(4) RULE 515(b), THE CAMP IS THE CARAVAN: ai.json archetypes.staff stands_still true: the camp stands where it was put at the back (deployStaff,
+    CAMP SIX's campOwnSpots), never walks, never runs; a man of theirs beside him meets the blade; the cart turns where he stands. false: the
+    way it was. Newer than 502(d)'s walk away from the guns. STAFF's gate legs that measured the walk (S12, S13): see GATES below.
+(5) ROW 875: the shield wall square said '4' on a phone (its name a hover title): a square his KIT gives carries data-word on the fight; the
+    phone's big row reads that one mark (kind 'gear', a well with its word, as the dog's LET GO).
+GATES ON THIS TREE: AUTO KILLS ONE AT A TIME 12/0 (rebased); THE HIT IS A TRUCK 3/0 (--plant H1 red); A FAR TILE WALKS AS FAR AS HE CAN 6/0; THE STAFF FIGHT TOO 39/0;
+    THE STAFF PUSH A CART 21/0; THE CAMP IS THE CARAVAN 6/0; EVERY BAND A REASON FOR THE CAMP 4/0; THE BESTIARY 10/0; THE FIGHT BY HAND, QUICKER 19/1
+    (main 18/2); AUTO NEVER WASTES A TURN 9/0; EVERY MAN ACTS ON AUTO 22/0; THE MAN'S CARD ON THE PHONE 22/0; AUTO KNOWS ITS MAN 11/0; EVERY SHIELD WALLS 9/0;
+    THE SHIELD HOLDS 5/0; THE DOG, THE WAY OUT AND THE GOOD TILE 15/0; THE DOG BREAKS LOOSE 8/0; THE DECOY 6/0; THE CART TURNS TO THE GUN 5/0; THE WHY LINE
+    20/0; EVERY TURN READS 7/0; THE EDGE IS THE WAY OUT 7/0; RETREAT IS A RUN FOR THE EDGE 5/0; THE ENEMY WANTS TO LIVE 4/0; THE PISTOL IS NEVER A CLUB
+    10/0; THE FIGHT SAYS WHAT IS WEAK 11/0; THE GIANTS ARE ONE 6/0; THE CAT DRAGS 4/0; DEMO BUILD 25/0; PAGES PUBLISH 31/0 (801 MB of 900).
+    RED THE SAME ON MAIN 6b9d77f9b (a worktree), not this build's: A HUNT FITS THE CREW H3; SEE EVERY HIT S1 S4 P2 P3; AUTO NEVER LEAVES A MAN N1;
+    THE NEW ENEMIES (THE FOLD old_order, SIZED house); EVERY WEAPON SAYS WHAT HIT K2 K3 (named_last_cleaver); THE PATCH LAYERS R2 (457) R5; BUILD
+    SIZE 13/8 (+1.5 MB: the VOTE clip). Rule 512: the fight page +12 KB, the phone +0.4 KB, the clip 1.55 MB, the site 801 of 900 MB.
+NEXT, IN ORDER: (1) EYES walks his AUTO fights on the build (the named man kept, the leader first, the strip's count); (2) FIGHT SCREEN's row
+910 is theirs, ARMORY's 911; (3) TUNING: kill_him_first_rounds; (4) the older lists below.
+TOOLS: the probe and the clip (tools/bohemia_combat_eleven_gang_clip.js --before <sha> --seed N), the table (tools/bohemia_hits_to_kill.js).
+[bb Battle Brothers' Damage page, Case 2: the armour LEFT after the blow; its AI spreads on purpose, the player gangs up; the wagons stand]
+[analog horror: the tape's corner counter, HURT AND STANDING, the number the crew is paid to keep at zero]
+
 COMBAT 9 (combat-nine-01gkdyuu; VAMILY rules 499(j)(h), 480, 482, 495, 510, 461(c) as amended): 12/4 LATEST -- BUILD 12/4b - EVERY SHIELD WALLS
 (6609b8c48) and BUILD 12/4c - THE LINE SAYS IT IS DONE (this commit), BUILT, NOT YET SEEN. Context left: plenty.
 Record: records/BOHEMIA_COMBAT_NINE_EVERY_SHIELD_WALLS_12_4_26.md. VOTE card combat9-every-shield-walls-12-4 (the real page, four stills, the numbers).
