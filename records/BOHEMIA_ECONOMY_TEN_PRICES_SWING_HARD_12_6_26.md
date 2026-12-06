@@ -1,6 +1,7 @@
 # ECONOMY TEN: PRICES SWING HARD, THE MEAT, THE CLINIC'S PARTS, THE ROUNDS (12/6/26)
 
-BUILD 12/6z - PRICES SWING HARD, THE STALL SAYS WHY. The coordinator's VAMILY, in order: rule 528(b) (prices swing hard, the
+BUILD 12/6z - PRICES SWING HARD, THE STALL SAYS WHY (33268fda9; its commit title says 12/6y, a letter CAMP SEVEN took in the
+push race). The coordinator's VAMILY, in order: rule 528(b) (prices swing hard, the
 stall and the feed say why, the green threshold held for UI NINE), rule 521 (the ammo pool's row), rule 522(c)(d) (the meat by the
 kilo, its spoiling, mystery meat at the stew vendors), rule 524(f)(g) (the implants at the doctor we already have, the 1-in-10 risk).
 Rule 512 held: no new script on any page, no page weight beyond a few lines (PAGES PUBLISH 802 of 900 MB, THE WEIGHT 9/0).

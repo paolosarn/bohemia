@@ -9,8 +9,8 @@
 # ECONOMY NINE (12/6, the coordinator's VAMILY; ECONOMY EIGHT died on a tap with nothing saved) carries it on: same job, same table; its blocks are named ECONOMY NINE.
 # ECONOMY TEN (12/6, the coordinator's VAMILY after ECONOMY NINE) carries it on: same job, same table; its blocks are named ECONOMY TEN.
 
-ECONOMY TEN (session_01GKDyuw5Y9nA5a1BqY3EWo7): 12/6 LATEST -- BUILD 12/6z - PRICES SWING HARD, THE STALL SAYS WHY (sha in the START
-line), BUILT, NOT YET SEEN (the coordinator's VAMILY: rule 528(b) first, then 521, 522(c), 524(f)(g), then ECONOMY NINE's NEXT). Record
+ECONOMY TEN (session_01GKDyuw5Y9nA5a1BqY3EWo7): 12/6 LATEST -- BUILD 12/6z - PRICES SWING HARD, THE STALL SAYS WHY (33268fda9;
+its commit title says 12/6y: CAMP SEVEN took that letter in the push race), BUILT, NOT YET SEEN (the coordinator's VAMILY: rule 528(b) first, then 521, 522(c), 524(f)(g), then ECONOMY NINE's NEXT). Record
 records/BOHEMIA_ECONOMY_TEN_PRICES_SWING_HARD_12_6_26.md. VOTE card economy10-prices-swing-hard-12-6 (ui, STAND-IN: the Cartel's stall
 with the road to the Remnants cut, the Mob's fortress out of gold, the Reds' glut of their own gold). Gate PRICES SWING HARD 13/0 (new).
 - (1) 528(b) PRICES SWING HARD: stall_prices.json trade.swing, read only by engine/bohemia_stall_prices.js tradeSwing: short x1.6-2.6
