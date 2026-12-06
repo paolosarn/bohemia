@@ -1006,3 +1006,4 @@ Status: SHIPPED (on main and live), RUNNING (a lane is on it now), QUEUED (on a 
 | 977 | 'so many times it'll let you think you're talking to a human or about to fight a human, and then you fight animals. What is going on?' | 554 | BESTIARY | SENT 12/6 |
 | 978 | 'these have to be done differently than all the quests... one main quest and then 2 Radiant quests... I don't want you to implement dog shit, it's not even cooked up... these are main quests, not Radiant quests' | 555 | QUEST LINES | SENT 12/6 |
 | 979 | 'I don't want you to implement shit without doing research on how awesome it can be... you turn an awesome idea of mine into some dog shit implementation and it breaks my heart' | 556 | EVERY LANE | SENT 12/6 |
+| 980 | 'so confusing seeing a tiny group of people not tied to a settlement across the map... why are you letting me know there are people there if they weren't in my visual radius?' | 536(f) | WORLD | SENT 12/6 |
