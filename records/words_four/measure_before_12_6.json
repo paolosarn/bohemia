@@ -1,0 +1,264 @@
+{
+ "at": "origin/main",
+ "mouths": {
+  "road: what the stranger says": {
+   "mine": true,
+   "lines": 85,
+   "fail": 22,
+   "faults": {
+    "no_verb": 14,
+    "shorthand": 7,
+    "long": 1
+   },
+   "curse": 1,
+   "curse_share": 0.012
+  },
+  "road: the answer after his choice": {
+   "mine": true,
+   "lines": 241,
+   "fail": 47,
+   "faults": {
+    "no_verb": 41,
+    "shorthand": 5,
+    "hard": 1
+   },
+   "curse": 0,
+   "curse_share": 0.0
+  },
+  "road: side quest talk": {
+   "mine": false,
+   "lines": 255,
+   "fail": 38,
+   "faults": {
+    "no_verb": 16,
+    "long": 15,
+    "hard": 5,
+    "repeat": 4,
+    "it_pays": 1,
+    "shorthand": 1
+   },
+   "curse": 0,
+   "curse_share": 0.0
+  },
+  "town: job givers at the board": {
+   "mine": true,
+   "lines": 142,
+   "fail": 32,
+   "faults": {
+    "it_pays": 20,
+    "long": 10,
+    "no_verb": 4,
+    "shorthand": 2
+   },
+   "curse": 0,
+   "curse_share": 0.0
+  },
+  "town: keepers, the Elder, the bar": {
+   "mine": false,
+   "lines": 67,
+   "fail": 14,
+   "faults": {
+    "no_verb": 12,
+    "it_pays": 1,
+    "hard": 1
+   },
+   "curse": 0,
+   "curse_share": 0.0
+  },
+  "hires: rare men and the retinue": {
+   "mine": false,
+   "lines": 32,
+   "fail": 4,
+   "faults": {
+    "no_verb": 4
+   },
+   "curse": 0,
+   "curse_share": 0.0
+  },
+  "fight: his men mid-fight": {
+   "mine": true,
+   "lines": 589,
+   "fail": 2,
+   "faults": {
+    "no_verb": 2
+   },
+   "curse": 0,
+   "curse_share": 0.0
+  },
+  "fight: the survivor after": {
+   "mine": true,
+   "lines": 450,
+   "fail": 1,
+   "faults": {
+    "shorthand": 1
+   },
+   "curse": 0,
+   "curse_share": 0.0
+  },
+  "fight: the why line": {
+   "mine": true,
+   "lines": 163,
+   "fail": 9,
+   "faults": {
+    "riddle": 9
+   },
+   "curse": 0,
+   "curse_share": 0.0
+  },
+  "bosses: the asker and after": {
+   "mine": false,
+   "lines": 60,
+   "fail": 17,
+   "faults": {
+    "shorthand": 10,
+    "no_verb": 5,
+    "long": 3
+   },
+   "curse": 0,
+   "curse_share": 0.0
+  },
+  "feed: the valley": {
+   "mine": false,
+   "lines": 554,
+   "fail": 153,
+   "faults": {
+    "no_verb": 111,
+    "shorthand": 63,
+    "repeat": 5,
+    "hard": 4,
+    "it_pays": 1
+   },
+   "curse": 0,
+   "curse_share": 0.0
+  },
+  "feed: far away": {
+   "mine": false,
+   "lines": 150,
+   "fail": 45,
+   "faults": {
+    "no_verb": 33,
+    "shorthand": 14,
+    "hard": 1,
+    "repeat": 1
+   },
+   "curse": 0,
+   "curse_share": 0.0
+  },
+  "feed: a town falling": {
+   "mine": false,
+   "lines": 64,
+   "fail": 13,
+   "faults": {
+    "no_verb": 13,
+    "shorthand": 1
+   },
+   "curse": 0,
+   "curse_share": 0.0
+  },
+  "places: who you meet at a real place": {
+   "mine": true,
+   "lines": 74,
+   "fail": 36,
+   "faults": {
+    "no_verb": 24,
+    "long": 15,
+    "shorthand": 11,
+    "hard": 2
+   },
+   "curse": 0,
+   "curse_share": 0.0
+  },
+  "map: your second": {
+   "mine": true,
+   "lines": 12,
+   "fail": 5,
+   "faults": {
+    "no_verb": 3,
+    "shorthand": 2
+   },
+   "curse": 0,
+   "curse_share": 0.0
+  },
+  "road: his own buttons": {
+   "mine": true,
+   "lines": 213,
+   "fail": 0,
+   "faults": {},
+   "curse": 0,
+   "curse_share": 0.0
+  }
+ },
+ "why_by_who": {
+  "them: brigands": {
+   "lines": 5,
+   "curse": 0,
+   "fail": 0,
+   "curse_share": 0.0
+  },
+  "them: watch": {
+   "lines": 6,
+   "curse": 0,
+   "fail": 0,
+   "curse_share": 0.0
+  },
+  "them: house": {
+   "lines": 6,
+   "curse": 0,
+   "fail": 0,
+   "curse_share": 0.0
+  },
+  "them: keepers": {
+   "lines": 6,
+   "curse": 0,
+   "fail": 1,
+   "curse_share": 0.0
+  },
+  "them: water": {
+   "lines": 6,
+   "curse": 0,
+   "fail": 1,
+   "curse_share": 0.0
+  },
+  "them: kids": {
+   "lines": 4,
+   "curse": 0,
+   "fail": 1,
+   "curse_share": 0.0
+  },
+  "them: heavies": {
+   "lines": 4,
+   "curse": 0,
+   "fail": 1,
+   "curse_share": 0.0
+  },
+  "them: machines": {
+   "lines": 4,
+   "curse": 0,
+   "fail": 0,
+   "curse_share": 0.0
+  },
+  "ours: his men": {
+   "lines": 96,
+   "curse": 0,
+   "fail": 4,
+   "curse_share": 0.0
+  },
+  "them: men": {
+   "lines": 24,
+   "curse": 0,
+   "fail": 0,
+   "curse_share": 0.0
+  },
+  "them: brigands|heavies|kids": {
+   "lines": 2,
+   "curse": 0,
+   "fail": 1,
+   "curse_share": 0.0
+  }
+ },
+ "mine": {
+  "lines": 1969,
+  "fail": 154,
+  "curse": 1
+ }
+}
