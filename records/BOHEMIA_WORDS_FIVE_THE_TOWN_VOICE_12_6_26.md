@@ -68,3 +68,24 @@ curse is bleeped. WORDS FOUR's half carries its own list; the check (check() in 
 Sources: [Elmore Leonard's 10 Rules of Writing](https://www.fastcompany.com/3016163/elmore-leonards-10-simple-rules-for-writing);
 [Mobile Microcopy](https://designshack.net/articles/ux-design/mobile-microcopy-design/); [Error message examples](https://uxwritinghub.com/error-message-examples/);
 [Battle Brothers Dev Blog #61, contracts](https://battlebrothersgame.com/?p=7430); the Battle Brothers wiki copy in reference/library/grok/wiki.
+
+## 7. BUILD ONE, AS IT LANDED (BUILD 12/6zze, 9ff8a4280)
+The town screen, the traits, the bar's rumours and news, the kennel: 0 of 497 lines fail (34 before); curses where people would (the
+street 5 of 6, the bar 5 of 25, the keepers 5 of 25, the lot 2 of 6); Spanish in 4 of 96 spoken lines (43 lines before). VOTE
+words-five-the-town-talks-12-6. The new gate caught two fresh clipped lines from ECONOMY ELEVEN's stall the same hour ('Food, meat, goods.',
+'The next town, maybe.', 'Not that.'), rewritten whole.
+
+## 8. BUILD TWO: THE FIRST HOUR (539(c): what he meets first goes first)
+- THE START: the fifteen origins' lines at NEW GAME (records/target/bb/origins.json, and the alpha's offline copy) in whole sentences
+  ('Three of you, a debt paid off, and a name to fix.' -> 'There are three of you. You paid off the old crew's debt, and now you have to
+  fix its name.'); the fights' and the shelves' picks ('jobs pay half again', the shape of his own example 'teaches him half again', ->
+  'you start with more, and jobs pay 50% more'; 'every crew one man smaller' -> 'every enemy crew is one man smaller'); the restart
+  warning says what it ends ('this ends your game on day N').
+- THE PHONE'S FIRST POSTS: the company's own page at game start ('{company}. {origin}. {start} batteries between us. We take work.' ->
+  'We're {company}. We've got {start} batteries between us, and we'll take any work you've got.'), in the feed's rows; the feed file
+  rebuilt by its own tool, never by hand.
+- THE TOWN LEADERS (records/target/bb/leaders.json, the stall, the bar, the hall and the board in a town a faction leader touched, and
+  the gossip the bar carries): 55 lines whole, the riddles plain ('A wedding, they called it. A hostage, I call it.' -> 'They call it
+  a wedding, but she's a hostage.'; 'Not with that face.' -> 'They'll shoot anybody they don't know.'; 'The vat meat stopped. The stew
+  didn't.' said whole), curses where a shopkeeper or a drinker would; the board's Elder clean.
+Measured with the same check: 593 lines in this half now, 0 fail; the bar 13 of 53 curse, the keepers 11 of 50, the Elder 0 of 13.

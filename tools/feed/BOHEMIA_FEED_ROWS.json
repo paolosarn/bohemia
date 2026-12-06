@@ -1217,7 +1217,7 @@
    "teaches": "the company's page is yours; it is how the valley hears your name",
    "words": [
     {
-     "en": "{company}. {origin}. {start} batteries between us. We take work.",
+     "en": "We're {company}. We've got {start} batteries between us, and we'll take any work you've got.",
      "draft": true
     },
     {
@@ -1225,11 +1225,11 @@
      "draft": true
     },
     {
-     "en": "New page. {company}. We're the ones on the road.",
+     "en": "This is {company}'s new page. We're the ones out on the road.",
      "draft": true
     },
     {
-     "en": "Day one for the {company}. We have {start} batteries and a road.",
+     "en": "It's day one for the {company}. We've got {start} batteries and a long fucking road.",
      "draft": true
     },
     {

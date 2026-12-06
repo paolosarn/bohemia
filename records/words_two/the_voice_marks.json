@@ -2892,5 +2892,379 @@
    "second": "serious",
    "by": "WORDS FOUR 12/6"
   }
+ ],
+ "feed: the valley": [
+  {
+   "line": "We're {company}. We've got {start} batteries between us, and we'll take any work you've got.",
+   "scary": "desperate",
+   "second": "confident",
+   "by": "WORDS FIVE 12/6 (the phone is WORDS FIVE's, rule 552(e); lines other lanes added since the 11/20 freeze read and marked when the mouth opened)"
+  },
+  {
+   "line": "This is {company}'s new page. We're the ones out on the road.",
+   "scary": "desperate",
+   "second": "confident",
+   "by": "WORDS FIVE 12/6 (the phone is WORDS FIVE's, rule 552(e); lines other lanes added since the 11/20 freeze read and marked when the mouth opened)"
+  },
+  {
+   "line": "It's day one for the {company}. We've got {start} batteries and a long fucking road.",
+   "scary": "desperate",
+   "second": "confident",
+   "by": "WORDS FIVE 12/6 (the phone is WORDS FIVE's, rule 552(e); lines other lanes added since the 11/20 freeze read and marked when the mouth opened)"
+  },
+  {
+   "line": "{town} and {toward} shook on a trade. the trucks run between them now. watch the prices.",
+   "scary": "cold",
+   "second": null,
+   "by": "WORDS FIVE 12/6 (the phone is WORDS FIVE's, rule 552(e); lines other lanes added since the 11/20 freeze read and marked when the mouth opened)"
+  },
+  {
+   "line": "{leader} signed with {otherleader}. {town} goods going to {toward} every week.",
+   "scary": "cold",
+   "second": null,
+   "by": "WORDS FIVE 12/6 (the phone is WORDS FIVE's, rule 552(e); lines other lanes added since the 11/20 freeze read and marked when the mouth opened)"
+  },
+  {
+   "line": "convoy from {town} just rolled into {toward}. first one in a month.",
+   "scary": "cold",
+   "second": null,
+   "by": "WORDS FIVE 12/6 (the phone is WORDS FIVE's, rule 552(e); lines other lanes added since the 11/20 freeze read and marked when the mouth opened)"
+  },
+  {
+   "line": "whatever {leader} gave {toward} for that deal, somebody in {town} paid for it.",
+   "scary": "cold",
+   "second": null,
+   "by": "WORDS FIVE 12/6 (the phone is WORDS FIVE's, rule 552(e); lines other lanes added since the 11/20 freeze read and marked when the mouth opened)"
+  },
+  {
+   "line": "a man from {town} walked into {toward} with his hands where everybody could see them. talks.",
+   "scary": "eerie",
+   "second": null,
+   "by": "WORDS FIVE 12/6 (the phone is WORDS FIVE's, rule 552(e); lines other lanes added since the 11/20 freeze read and marked when the mouth opened)"
+  },
+  {
+   "line": "{leader} sent somebody to {toward}. nobody knows what was said. that means it mattered.",
+   "scary": "eerie",
+   "second": null,
+   "by": "WORDS FIVE 12/6 (the phone is WORDS FIVE's, rule 552(e); lines other lanes added since the 11/20 freeze read and marked when the mouth opened)"
+  },
+  {
+   "line": "envoy from {town} on the road to {toward}. white rag on the antenna.",
+   "scary": "eerie",
+   "second": null,
+   "by": "WORDS FIVE 12/6 (the phone is WORDS FIVE's, rule 552(e); lines other lanes added since the 11/20 freeze read and marked when the mouth opened)"
+  },
+  {
+   "line": "wedding between {town} and {toward}. pretty dress. armed guests.",
+   "scary": "a threat",
+   "second": "political",
+   "by": "WORDS FIVE 12/6 (the phone is WORDS FIVE's, rule 552(e); lines other lanes added since the 11/20 freeze read and marked when the mouth opened)"
+  },
+  {
+   "line": "{leader}'s girl married into {toward}. they call it family. she calls home on sundays, when they let her.",
+   "scary": "eerie",
+   "second": null,
+   "by": "WORDS FIVE 12/6 (the phone is WORDS FIVE's, rule 552(e); lines other lanes added since the 11/20 freeze read and marked when the mouth opened)"
+  },
+  {
+   "line": "{town} gave {toward} a bride. now when {otherleader} asks, {town} says yes.",
+   "scary": "eerie",
+   "second": null,
+   "by": "WORDS FIVE 12/6 (the phone is WORDS FIVE's, rule 552(e); lines other lanes added since the 11/20 freeze read and marked when the mouth opened)"
+  },
+  {
+   "line": "congratulations to {town} and {toward}. may the peace last longer than the cake.",
+   "scary": "eerie",
+   "second": null,
+   "by": "WORDS FIVE 12/6 (the phone is WORDS FIVE's, rule 552(e); lines other lanes added since the 11/20 freeze read and marked when the mouth opened)"
+  },
+  {
+   "line": "{leader} is feeding {toward} for three days up the hill. you can smell it from {third}.",
+   "scary": "eerie",
+   "second": null,
+   "by": "WORDS FIVE 12/6 (the phone is WORDS FIVE's, rule 552(e); lines other lanes added since the 11/20 freeze read and marked when the mouth opened)"
+  },
+  {
+   "line": "{town} bought every can in {third} for a party for {toward}. we sold them. now we buy them back at three times.",
+   "scary": "cold",
+   "second": null,
+   "by": "WORDS FIVE 12/6 (the phone is WORDS FIVE's, rule 552(e); lines other lanes added since the 11/20 freeze read and marked when the mouth opened)"
+  },
+  {
+   "line": "meat on the tables in {town}. kids in {third} eating once a day this week.",
+   "scary": "desperate",
+   "second": null,
+   "by": "WORDS FIVE 12/6 (the phone is WORDS FIVE's, rule 552(e); lines other lanes added since the 11/20 freeze read and marked when the mouth opened)"
+  },
+  {
+   "line": "feast in {town} for {toward}. if you're near {third}, bring food, not batteries.",
+   "scary": "desperate",
+   "second": null,
+   "by": "WORDS FIVE 12/6 (the phone is WORDS FIVE's, rule 552(e); lines other lanes added since the 11/20 freeze read and marked when the mouth opened)"
+  },
+  {
+   "line": "{toward} owed {town}. {toward} paid in men. the work gang left this morning with their heads down.",
+   "scary": "a threat",
+   "second": "political",
+   "by": "WORDS FIVE 12/6 (the phone is WORDS FIVE's, rule 552(e); lines other lanes added since the 11/20 freeze read and marked when the mouth opened)"
+  },
+  {
+   "line": "my brother went with the work gang to {town}. ten days, they said. they said that last time.",
+   "scary": "a threat",
+   "second": "political",
+   "by": "WORDS FIVE 12/6 (the phone is WORDS FIVE's, rule 552(e); lines other lanes added since the 11/20 freeze read and marked when the mouth opened)"
+  },
+  {
+   "line": "{leader} is collecting on {toward}'s debt. not in batteries. in backs.",
+   "scary": "a threat",
+   "second": "political",
+   "by": "WORDS FIVE 12/6 (the phone is WORDS FIVE's, rule 552(e); lines other lanes added since the 11/20 freeze read and marked when the mouth opened)"
+  },
+  {
+   "line": "armed men from {town} rode into {toward} to talk about 'safety'. ten percent of everything now.",
+   "scary": "a threat",
+   "second": "political",
+   "by": "WORDS FIVE 12/6 (the phone is WORDS FIVE's, rule 552(e); lines other lanes added since the 11/20 freeze read and marked when the mouth opened)"
+  },
+  {
+   "line": "{toward} pays {town} to be left alone. prices up ten in {toward}. that's the tax.",
+   "scary": "cold",
+   "second": null,
+   "by": "WORDS FIVE 12/6 (the phone is WORDS FIVE's, rule 552(e); lines other lanes added since the 11/20 freeze read and marked when the mouth opened)"
+  },
+  {
+   "line": "{leader} made {toward} an offer. {toward} could not refuse it. you can see it on the shelf.",
+   "scary": "a threat",
+   "second": "political",
+   "by": "WORDS FIVE 12/6 (the phone is WORDS FIVE's, rule 552(e); lines other lanes added since the 11/20 freeze read and marked when the mouth opened)"
+  },
+  {
+   "line": "{town} and {toward} are at war. the road between them is cut. do not drive it.",
+   "scary": "a threat",
+   "second": "political",
+   "by": "WORDS FIVE 12/6 (the phone is WORDS FIVE's, rule 552(e); lines other lanes added since the 11/20 freeze read and marked when the mouth opened)"
+  },
+  {
+   "line": "men on the wall in {toward}. men on the wall in {town}. everybody else, stay off that road.",
+   "scary": "a threat",
+   "second": "political",
+   "by": "WORDS FIVE 12/6 (the phone is WORDS FIVE's, rule 552(e); lines other lanes added since the 11/20 freeze read and marked when the mouth opened)"
+  },
+  {
+   "line": "last truck that tried the {town} road to {toward} is still in the wash.",
+   "scary": "a threat",
+   "second": "political",
+   "by": "WORDS FIVE 12/6 (the phone is WORDS FIVE's, rule 552(e); lines other lanes added since the 11/20 freeze read and marked when the mouth opened)"
+  },
+  {
+   "line": "guns sell high in {town} this week. {leader} buys everything that shoots.",
+   "scary": "a threat",
+   "second": "political",
+   "by": "WORDS FIVE 12/6 (the phone is WORDS FIVE's, rule 552(e); lines other lanes added since the 11/20 freeze read and marked when the mouth opened)"
+  },
+  {
+   "line": "{town} and {toward} made peace. nobody won. everybody buried somebody.",
+   "scary": "a threat",
+   "second": "political",
+   "by": "WORDS FIVE 12/6 (the phone is WORDS FIVE's, rule 552(e); lines other lanes added since the 11/20 freeze read and marked when the mouth opened)"
+  },
+  {
+   "line": "the road from {town} to {toward} is open again. the wall stays up.",
+   "scary": "a threat",
+   "second": "political",
+   "by": "WORDS FIVE 12/6 (the phone is WORDS FIVE's, rule 552(e); lines other lanes added since the 11/20 freeze read and marked when the mouth opened)"
+  },
+  {
+   "line": "men off the walls in {toward} looking for work. cheap.",
+   "scary": "a threat",
+   "second": "political",
+   "by": "WORDS FIVE 12/6 (the phone is WORDS FIVE's, rule 552(e); lines other lanes added since the 11/20 freeze read and marked when the mouth opened)"
+  },
+  {
+   "line": "{town} turned on {toward}. kept everything. {toward}'s board wants blood for it.",
+   "scary": "a threat",
+   "second": "political",
+   "by": "WORDS FIVE 12/6 (the phone is WORDS FIVE's, rule 552(e); lines other lanes added since the 11/20 freeze read and marked when the mouth opened)"
+  },
+  {
+   "line": "you hear what {leader} did to {toward}? nobody trusts {town} now. nobody ever did.",
+   "scary": "cold",
+   "second": null,
+   "by": "WORDS FIVE 12/6 (the phone is WORDS FIVE's, rule 552(e); lines other lanes added since the 11/20 freeze read and marked when the mouth opened)"
+  },
+  {
+   "line": "{otherleader} put a price on {town}'s word. it's on the board in {toward}.",
+   "scary": "a threat",
+   "second": "political",
+   "by": "WORDS FIVE 12/6 (the phone is WORDS FIVE's, rule 552(e); lines other lanes added since the 11/20 freeze read and marked when the mouth opened)"
+  },
+  {
+   "line": "we trusted {town}. don't say it. we know.",
+   "scary": "a threat",
+   "second": "political",
+   "by": "WORDS FIVE 12/6 (the phone is WORDS FIVE's, rule 552(e); lines other lanes added since the 11/20 freeze read and marked when the mouth opened)"
+  },
+  {
+   "line": "{boss} is gone. {town} got its {gives} from him. nobody's saying where {town} gets it now.",
+   "scary": "desperate",
+   "second": null,
+   "by": "WORDS FIVE 12/6 (the phone is WORDS FIVE's, rule 552(e); lines other lanes added since the 11/20 freeze read and marked when the mouth opened)"
+  },
+  {
+   "line": "{town} and {toward} both bought {gives} from {boss}. {boss} is dead. watch them.",
+   "scary": "a threat",
+   "second": "political",
+   "by": "WORDS FIVE 12/6 (the phone is WORDS FIVE's, rule 552(e); lines other lanes added since the 11/20 freeze read and marked when the mouth opened)"
+  },
+  {
+   "line": "road to {faction} is cut. {good} at {town} is {now} now, it was {was}.",
+   "scary": "cold",
+   "second": null,
+   "by": "WORDS FIVE 12/6 (the phone is WORDS FIVE's, rule 552(e); lines other lanes added since the 11/20 freeze read and marked when the mouth opened)"
+  },
+  {
+   "line": "nothing gets through from {faction}. {good} in {town} went from {was} to {now}.",
+   "scary": "cold",
+   "second": null,
+   "by": "WORDS FIVE 12/6 (the phone is WORDS FIVE's, rule 552(e); lines other lanes added since the 11/20 freeze read and marked when the mouth opened)"
+  },
+  {
+   "line": "{good} is {now} at {town}. the road to {faction} is shut. it was {was} before.",
+   "scary": "cold",
+   "second": null,
+   "by": "WORDS FIVE 12/6 (the phone is WORDS FIVE's, rule 552(e); lines other lanes added since the 11/20 freeze read and marked when the mouth opened)"
+  },
+  {
+   "line": "if you're carrying {good}, {town} pays {now}. nobody gets past {faction}'s road.",
+   "scary": "cold",
+   "second": null,
+   "by": "WORDS FIVE 12/6 (the phone is WORDS FIVE's, rule 552(e); lines other lanes added since the 11/20 freeze read and marked when the mouth opened)"
+  },
+  {
+   "line": "the {town} stall wants {good} bad. road to {faction} is cut. {now}, was {was}.",
+   "scary": "cold",
+   "second": null,
+   "by": "WORDS FIVE 12/6 (the phone is WORDS FIVE's, rule 552(e); lines other lanes added since the 11/20 freeze read and marked when the mouth opened)"
+  },
+  {
+   "line": "{faction} caravan got hit on the way to {town}. {good} is {now} there, was {was}.",
+   "scary": "desperate",
+   "second": null,
+   "by": "WORDS FIVE 12/6 (the phone is WORDS FIVE's, rule 552(e); lines other lanes added since the 11/20 freeze read and marked when the mouth opened)"
+  },
+  {
+   "line": "they took the {good} coming from {faction}. {town} wants {now} now. it was {was}.",
+   "scary": "desperate",
+   "second": null,
+   "by": "WORDS FIVE 12/6 (the phone is WORDS FIVE's, rule 552(e); lines other lanes added since the 11/20 freeze read and marked when the mouth opened)"
+  },
+  {
+   "line": "{town} lost a whole load of {good} on the road. {now} now. it was {was}.",
+   "scary": "desperate",
+   "second": null,
+   "by": "WORDS FIVE 12/6 (the phone is WORDS FIVE's, rule 552(e); lines other lanes added since the 11/20 freeze read and marked when the mouth opened)"
+  },
+  {
+   "line": "somebody stopped the {faction} wagons outside {town}. {good} went to {now}.",
+   "scary": "desperate",
+   "second": null,
+   "by": "WORDS FIVE 12/6 (the phone is WORDS FIVE's, rule 552(e); lines other lanes added since the 11/20 freeze read and marked when the mouth opened)"
+  },
+  {
+   "line": "{good} at {town}: {now}. the load from {faction} never came in. it was {was}.",
+   "scary": "desperate",
+   "second": null,
+   "by": "WORDS FIVE 12/6 (the phone is WORDS FIVE's, rule 552(e); lines other lanes added since the 11/20 freeze read and marked when the mouth opened)"
+  },
+  {
+   "line": "{town} is out of {good}. {now} for one now, it was {was}.",
+   "scary": "desperate",
+   "second": null,
+   "by": "WORDS FIVE 12/6 (the phone is WORDS FIVE's, rule 552(e); lines other lanes added since the 11/20 freeze read and marked when the mouth opened)"
+  },
+  {
+   "line": "nobody in {town} has {good}. the stall pays {now}. it was {was}.",
+   "scary": "desperate",
+   "second": null,
+   "by": "WORDS FIVE 12/6 (the phone is WORDS FIVE's, rule 552(e); lines other lanes added since the 11/20 freeze read and marked when the mouth opened)"
+  },
+  {
+   "line": "{good} is gone in {town}. if you have some, it's {now} there. was {was}.",
+   "scary": "desperate",
+   "second": null,
+   "by": "WORDS FIVE 12/6 (the phone is WORDS FIVE's, rule 552(e); lines other lanes added since the 11/20 freeze read and marked when the mouth opened)"
+  },
+  {
+   "line": "tried to get {good} in {town}. none. they'd pay {now} for it, it was {was}.",
+   "scary": "desperate",
+   "second": null,
+   "by": "WORDS FIVE 12/6 (the phone is WORDS FIVE's, rule 552(e); lines other lanes added since the 11/20 freeze read and marked when the mouth opened)"
+  },
+  {
+   "line": "{town} ran dry on {good}. {now}, it was {was}. somebody go.",
+   "scary": "desperate",
+   "second": null,
+   "by": "WORDS FIVE 12/6 (the phone is WORDS FIVE's, rule 552(e); lines other lanes added since the 11/20 freeze read and marked when the mouth opened)"
+  },
+  {
+   "line": "{good} everywhere in {town}. {now} a piece, it was {was}. buy it and carry it.",
+   "scary": "cold",
+   "second": null,
+   "by": "WORDS FIVE 12/6 (the phone is WORDS FIVE's, rule 552(e); lines other lanes added since the 11/20 freeze read and marked when the mouth opened)"
+  },
+  {
+   "line": "somebody dumped {good} on {town}. down to {now} from {was}.",
+   "scary": "cold",
+   "second": null,
+   "by": "WORDS FIVE 12/6 (the phone is WORDS FIVE's, rule 552(e); lines other lanes added since the 11/20 freeze read and marked when the mouth opened)"
+  },
+  {
+   "line": "{town} has more {good} than it knows what to do with. {now}. was {was}.",
+   "scary": "cold",
+   "second": null,
+   "by": "WORDS FIVE 12/6 (the phone is WORDS FIVE's, rule 552(e); lines other lanes added since the 11/20 freeze read and marked when the mouth opened)"
+  },
+  {
+   "line": "{good} is cheap in {town} right now. {now}, it was {was}. it won't last.",
+   "scary": "cold",
+   "second": null,
+   "by": "WORDS FIVE 12/6 (the phone is WORDS FIVE's, rule 552(e); lines other lanes added since the 11/20 freeze read and marked when the mouth opened)"
+  },
+  {
+   "line": "a truck of {good} came into {town} all at once. {was} before, {now} today.",
+   "scary": "cold",
+   "second": null,
+   "by": "WORDS FIVE 12/6 (the phone is WORDS FIVE's, rule 552(e); lines other lanes added since the 11/20 freeze read and marked when the mouth opened)"
+  },
+  {
+   "line": "cold nights. {good} in {town} went to {now}. it was {was}.",
+   "scary": "eerie",
+   "second": null,
+   "by": "WORDS FIVE 12/6 (the phone is WORDS FIVE's, rule 552(e); lines other lanes added since the 11/20 freeze read and marked when the mouth opened)"
+  },
+  {
+   "line": "{good} is {now} at {town} now. it was {was}. it's the season, they say.",
+   "scary": "eerie",
+   "second": null,
+   "by": "WORDS FIVE 12/6 (the phone is WORDS FIVE's, rule 552(e); lines other lanes added since the 11/20 freeze read and marked when the mouth opened)"
+  },
+  {
+   "line": "every year the same. {good} at {now} in {town}. was {was}.",
+   "scary": "eerie",
+   "second": null,
+   "by": "WORDS FIVE 12/6 (the phone is WORDS FIVE's, rule 552(e); lines other lanes added since the 11/20 freeze read and marked when the mouth opened)"
+  },
+  {
+   "line": "{good} at {town}: {now}. it was {was}. the weather turned and so did the price.",
+   "scary": "eerie",
+   "second": null,
+   "by": "WORDS FIVE 12/6 (the phone is WORDS FIVE's, rule 552(e); lines other lanes added since the 11/20 freeze read and marked when the mouth opened)"
+  },
+  {
+   "line": "my grandmother watched {good} go to {now} every year like this. {town}, was {was}.",
+   "scary": "eerie",
+   "second": null,
+   "by": "WORDS FIVE 12/6 (the phone is WORDS FIVE's, rule 552(e); lines other lanes added since the 11/20 freeze read and marked when the mouth opened)"
+  }
  ]
 }

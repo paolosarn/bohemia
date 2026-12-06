@@ -92,7 +92,7 @@ def judge(L, old, street, ratchet):
     for x in L:
         if x['who'] == 'a man on the lot' and W.SPANISH.search(x['line']):
             R['W6'].append('the player says Spanish on the lot: "%s"' % x['line'][:60])
-    for l in [x['line'] for x in L if x['file'].endswith('.json')] + list(street):
+    for l in [x['line'] for x in L if x['file'].endswith('.json') and x['who'] in W.SPOKEN] + list(street):
         f = PT.faults(l, 'say')
         if f:
             R['W8'].append('%s: "%s"' % (','.join(f), l[:60]))

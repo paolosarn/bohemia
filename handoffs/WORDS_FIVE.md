@@ -8,7 +8,29 @@
 # THE VOICE TO FOLLOW: laws/BOHEMIA_LAW_THE_VOICE_11_17_26.md (his own lines first) and this lane's record
 # records/BOHEMIA_WORDS_FIVE_THE_TOWN_VOICE_12_6_26.md (rule 556: the research and the eight rules of the town voice).
 
-WORDS FIVE (words-five-01gkdyus): 12/6 LATEST -- BUILD 12/6zze - THE TOWN TALKS LIKE PEOPLE, BUILT, NOT YET SEEN (rules 539, 552, 553, 556, 537(c); VOTE words-five-the-town-talks-12-6).
+WORDS FIVE (words-five-01gkdyus): 12/6 LATEST -- BUILD 12/6zzs - THE FIRST HOUR TALKS LIKE PEOPLE, BUILT, NOT YET SEEN (rules 539(c), 552, 553; VOTE words-five-the-first-hour-12-6).
+WHAT CHANGED (words only): the fifteen origins' lines and rules (records/target/bb/origins.json, and the alpha's offline ORIGINS copy);
+the new company's picks in the alpha (THE FIGHTS 'every enemy crew is one man smaller', THE SHELVES 'you start with more, and jobs pay 50%
+more': 'jobs pay half again' was the shape of his own broken example); the restart warning ('this ends your game on day N. tap again');
+the company's first posts on the phone (tools/feed/BOHEMIA_FEED_ROWS.json game_start, then tools/bohemia_feed_build.py rebuilt
+feed_kinds.json: 3 lines changed, nothing else); the town leaders' 55 lines (records/target/bb/leaders.json: the stall, the bar, the hall,
+the board in a town a leader touched, the gossip, shop_says, the bosses' gossip): riddles plain, curses where a shopkeeper or a drinker
+would, the board's Elder clean. NOT TOUCHED: leaders.json jobs.rows (jobs are WORDS FOUR's).
+THE PHONE'S MOUTH IS OPEN: the first posts are in the counted mouth 'feed: the valley', so the switch opens it on his rule 552 words
+(VAMILY.md) and all 62 lines new since the 11/20 freeze are marked (3 mine, 59 FACTIONS' and ECONOMY's: the leaders' news and the price
+posts, read and marked by kind). FROM NOW a lane that adds a line to the valley's feed adds its mark in records/words_two/the_voice_marks.json
+under 'feed: the valley' (THE VOICE HOLDS H2), as every open mouth asks.
+MEASURED: this half now reads 593 lines (the start, the leaders and the first posts added to the check), 0 fail; the bar 13 of 53 curse, the
+keepers 11 of 50, the Elder 0 of 13, the start 0 of 30 (a pick card is not a mouth). THE TOWN WORDS ARE WHOLE ENGLISH 10/0.
+BUDGET (rule 512): leaders.json is held under 42,000 bytes by THE LEADERS TALK S9; my first pass went to 42,100 and was cut back to 41,911
+(main was 41,494). Whoever adds lines there next has 89 bytes; a longer line pays for itself by cutting another.
+PRE-PUSH PASS: THE LEADERS TALK 15/0, THE LEADERS' PEOPLE ON THE ROAD 9/0, THE BOSSES IN THE WEB 23/0, THE ORIGINS ARE DATA 6/0, THE FRONT
+DOOR 7/0, THE ORIGIN SETS THE COMPANY 7/0, THE TOWN WORDS 10/0. RED ON MAIN, NOT MINE: THE VOICE IS HIS WORDS V6 (sheet nine's card 9.3 pulls from BOHEMIA_SIDE_QUESTS.json, which QUEST LINES TWO
+removed under rule 537: the card's line left the game; WORDS THREE's sheet tool should retire a waiting card whose file is gone). EACH ORIGIN ITS OWN O5 O6a (the gilded
+god's resolve, the water truck's home), A TWEET SOUNDS LIKE A HUMAN T2 (feed leaders_envoy, FEED's), THE FEED HAS A MAX LENGTH (the leaders'
+fills), THE FEED IS ALIVE C5b (posts on a walk), LANGUAGE (the feed's twins 183/45).
+
+WORDS FIVE (words-five-01gkdyus): 12/6 -- BUILD 12/6zze - THE TOWN TALKS LIKE PEOPLE (9ff8a4280), BUILT, NOT YET SEEN (rules 539, 552, 553, 556, 537(c); VOTE words-five-the-town-talks-12-6).
 WHAT CHANGED (words only, no system touched):
 - slices/BOHEMIA_SETTLEMENT_SCREEN.html, 81 strings: the Elder's arrival (his starred line, card 1.7, cut in two so a two-second card reads:
   the town says the first half, the fortress the second), the first-town line, the street's six people (they curse: 5 of 6), the gun stall
@@ -45,12 +67,11 @@ WORLD 15 card say Vegas).
 FOR THE ARRIVAL'S OWNER (RUN TWO / UI): the arrival card leaves at 2 s (ARRIVE_MS) whatever its line; a person reads about 4 words a second,
 so his starred Elder (27 words) could not be read and is cut in two. A card that holds by its words would let his whole line stand.
 
-NEXT (in his order, 539(c)): (1) the first hour's own words: the origins (records/target/bb/origins.json names and lines, e.g. 'Three of you, a
-debt paid off, and a name to fix.'), the title and the new-company picks in the alpha (#front, #newco, BOH_START), the help plates
-(slices/crashbox/crashbox.json hints); (2) the phone: its first posts (game_start rows: tools/feed/BOHEMIA_FEED_ROWS.json and
-banks/BOHEMIA_WORDS_THE_FEED_BANK.json, then tools/bohemia_feed_build.py; NEVER edit feed_kinds.json by hand, it is built), its own words in
-slices/bohemia_phone.js; (3) the town leaders' lines (records/target/bb/leaders.json says, gossip, shop_says: riddles like 'A wedding, they
-called it. A hostage, I call it.' and 'Not with that face.'); (4) the yard (records/target/bb/training_hall.json 'His next fight teaches him half
+NEXT (in his order, 539(c)): (1) DONE in 12/6zzf: the origins, the new-company picks, the first posts, the leaders. (2) the phone's other
+posts: the valley's feed (banks/BOHEMIA_WORDS_THE_FEED_BANK.json, 9,480 lines in feed_kinds.json once built; typed like a phone is allowed,
+his card 1.3, but no riddle and no 'it pays'), then tools/bohemia_feed_build.py (NEVER edit feed_kinds.json by hand); mind LANGUAGE's frozen
+twins count; feed_world.json and radio_lines.json the same. (3) the help plates (slices/crashbox/crashbox.json hints, UI's file; they
+read fine today). (4) the yard (records/target/bb/training_hall.json 'His next fight teaches him half
 again', his own example; WORLD TWENTY-NINE is rebuilding the yard this round under rule 546: words only, after it lands); the stall's sale
 lines (ECONOMY ELEVEN's part this round: STALL_WORDS in the town screen, after it lands).
 

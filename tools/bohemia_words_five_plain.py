@@ -59,9 +59,48 @@ def _rumours(j):
     return out
 
 
+def _leaders(j):   # the town leaders' lines at the stall, the bar, the hall and the board, the gossip the bar carries, the shop that a deal opened
+    out = []
+    WHO = {'stall': 'a keeper', 'bar': 'the bar', 'hall': 'a keeper', 'board': 'the elder'}   # the board's keeper is THE ELDER
+    for sid, sit in (j.get('situations') or {}).items():
+        if not isinstance(sit, dict):
+            continue
+        for k, v in (sit.get('says') or {}).items():
+            out.append(('situations.%s.%s' % (sid, k), v, WHO.get(k, 'a keeper')))
+    for k, L in (j.get('gossip') or {}).items():
+        if isinstance(L, list):
+            out += [('gossip.%s.%d' % (k, i), l, 'the bar') for i, l in enumerate(L)]
+    for k, v in (j.get('shop_says') or {}).items():
+        if not k.startswith('_'):
+            out.append(('shop_says.%s' % k, v, 'a keeper'))
+    for i, l in enumerate(((j.get('bosses') or {}).get('gossip')) or []):
+        out.append(('bosses.gossip.%d' % i, l, 'the bar'))
+    return out
+
+
+def _origins(j):   # the first hour: what each start says at NEW GAME, and its rule
+    out = []
+    for o in j.get('origins', []):
+        out.append(('origins.%s.line' % o.get('id'), o.get('line'), 'the start'))
+        r = ((o.get('personal') or {}).get('rule') or {})
+        if r.get('says'):
+            out.append(('origins.%s.rule' % o.get('id'), r['says'], 'the start'))
+    return out
+
+
+def _first_posts(j):   # the phone's first posts: the company's own page at game start (the feed's rows; the feed file is built from them)
+    for k in (j.get('kinds_extra') or []):
+        if k.get('id') == 'game_start':
+            return [('kinds_extra.game_start.%d' % i, w.get('en'), 'the phone') for i, w in enumerate(k.get('words') or [])]
+    return []
+
+
 DATA = [
     ('records/target/settlement_traits.json', _traits),
     ('records/target/settlement_rumours.json', _rumours),
+    ('records/target/bb/leaders.json', _leaders),
+    ('records/target/bb/origins.json', _origins),
+    ('tools/feed/BOHEMIA_FEED_ROWS.json', _first_posts),
 ]
 
 STR = re.compile(r"'(?:[^'\\\n]|\\.)*'|\"(?:[^\"\\\n]|\\.)*\"")
@@ -162,6 +201,7 @@ lend lent load reload sharpen sweep ruin clear search scavenge plant name rename
 blast drag board check cough scrape bury sign cry dig wash hate love wish guess swear trust kick roll slip beg shine clean cook feed fed starve rot shake
 pray miss lie bleed smoke cover close fall fell fallen hurry rush grab tie wrap dump sell rent borrow kneel crawl hunt shove fix aim reach load scream
 finish truck haul drag snap punch stab sleep breathe chew spit hurt limp rest lock nail smash swing
+respect climb track fear worry stuff matter tremble panic flee charge collect mark
 """
 # a short sentence a person really says with no verb: a word of feeling, a curse, or a short question ('The kennel?', 'Okay.', 'Fucking animals.')
 INTERJ = set("""okay ok fine sorry yes yeah yep no nah nope hey look listen thanks thank done sold sure alright right good great well please
