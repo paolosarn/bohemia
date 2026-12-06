@@ -1,3 +1,46 @@
+HOME BASE 9 (12/6 UTC): LATEST -- THREE BUILDS, ALL ON MAIN, BUILT, NOT YET SEEN. Each had its rule 556 record first.
+- BUILD 12/6zzg HIS PLACE'S SHEETS ALONG THE BOTTOM, SIDEWAYS (be6c00441; VOTE home-base-sheets-along-the-bottom-12-6; record
+  records/BOHEMIA_HOME_BASE_HIS_SHEETS_ALONG_THE_BOTTOM_12_6_26.md). HOME BASE 8's NEXT (1) and (3). homeStationLay: both ways the
+  station's sheet lies where placeChrome laid it (along the bottom, the glass wide); homeStationCap (sideways two thirds, 96 px of
+  footage at least; upright as it was); the resize watcher both ways. CSS: the line with MOVE PAINT SIGN on the right of the same row
+  (a town's tabs), the choices one row (auto-fit 150 px), label over line; the column CSS and the phone-left class deleted. The BUILD
+  desk on its side eight across (the bosses' three builds had made a third row: 261 px of 310, LIKE THE TOWNS L2 red on main; now 213).
+  The pick line held to 40 letters (engine gives(g, room)). Gates amended: HIS WAY H6 (no words cut), PLANTED F9, EASY A2c (new).
+- BUILD 12/6zzq THE COOL PLACE AT YOUR PLACE (2b2954631; VOTE home-base-the-cool-place-12-6; record
+  records/BOHEMIA_HOME_BASE_THE_COOL_PLACE_12_6_26.md). Rule 535(b). The water tank's pit cellar x2 and THE COLD ROOM x4 (its line
+  'nothing turns in here' was a promise nothing kept), sealed x1.5 (SEAL IT itself is WORLD 27's, not built): carcass.json
+  meat_stash.cool (ECONOMY's numbers), home_base.json builds.<id>.cool + cool words. engine cool* (pure); bohemia_carcass.js age() is the
+  one clock a cut keeps (spoil uses it; exported with bag/bagPut/bagRoom); the map's __THE_COOL_PLACE__ (homeCoolTick beside the
+  stash's tick in advance(); BohemiaHomeMap.coolPut/coolTake/cool); the screen's homeCoolSheet on the tank's / cold room's sheet. The
+  tank's model has the cellar (tools/bohemia_home_pieces_11_3_26.py), rendered again at the loading screen's size (32 pictures). Why the
+  tank: a dry hole in the valley is ~20 C, wet sacking is what cools and it needs water; and a 17th build would be a third desk row.
+- BUILD 12/6zzx A MAN FROM THE NEXT TOWN AT YOUR GATE (4edebae52; VOTE home-base-a-man-at-your-gate-12-6; record
+  records/BOHEMIA_HOME_BASE_THE_WEB_AT_HIS_DOOR_12_6_26.md). Rule 527 at his place. engine call* (pure; home_base.json callers): an act
+  of FACTIONS TWO's web between towns 14 blocks or nearer calls a man from the nearer (a feud: whose side; a feast/trade/debt: 2 food or
+  2 tape); 3 days unanswered he goes (a no); a side = favor + offensive act on the two bars and the other town's crew; a second NO = a
+  crew. The map's __THE_WEB_AT_HIS_DOOR__ (homeCallTick on advance(), BohemiaJobKinds.hear, the crew through BohemiaLivingMap.crewAt
+  with only that town into partiesAll: the raid he knows). The screen: the man at his gate on the footage (homeFolk / homeFeedPeople,
+  p.caller), homeCallerTalk (a station), read hook __HOME_CALLER_AT. Fixed on the way: PAINT/SIGN open hides the choices row sideways
+  (SIGN's OK had scrolled out of reach on the taller tank sheet: H3 flaked).
+- GATES (pre-push, on the tree pushed): THE COOL PLACE 19/0 both ways (new, in the suite); THE WEB AT HIS DOOR 16/0 both ways (new, in
+  the suite); HIS PLACE, HIS WAY 26/0 both ways; YOUR PLACE, PLANTED 149/0 sideways; LIKE THE TOWNS 7/0; YOUR PLACE IS EASY 46/0
+  sideways; ONE CAMERA 13/0 sideways; THE KILL GOES IN THE STASH 14/0; THE COOK AT CAMP 10/0; THE COLD 18/0; THE STALL IS FOOD 10/0;
+  VOTE TAB 66/0; DEMO BUILD 25/0; PAGES PUBLISH 31/0 (816 of 900); THE WEIGHT 9/0. THE PATCH LAYERS R1/R2 red on main (others').
+- NEXT: (1) the crew a side sends is the raid's party: walk one all the way to his gate and fight it (A RAID ON YOUR BASE's legs with a
+  caller's crew); (2) the feed (FEED's file) could post the man at the gate as a phone post too (527(c)); a mystery-meat ask for the
+  debt of bodies (526, morbid) is the next ask kind; (3) SEAL IT (WORLD 27) lands: the hold already reads it.sealed; (4) the dead
+  cameras' pictures off the site when it needs room (816 of 900 now); (5) the cellar on the tank is small at the camera's distance:
+  if he cannot see it, a bigger hatch or a lit vent.
+  HOW TO SHIP IN THE STAMP RACE: a script that fetches, rebases, takes main's stamp files, restamps the next letter, re-cuts the demo,
+  amends the build message, adds the VOTE line with the new sha (appended after the items list's real end, json-checked) and pushes
+  (it landed first try three times). HOW TO RENDER A PIECE: uv venv + bpy 5.3.0 (as HOME BASE 6 wrote), BOHEMIA_HOME_HI=1, `empty`,
+  then `piece water_tank --behind`, then `post_hi_pieces water_tank` (2.5 minutes for the tank; the PS1 cut stays, the hi border
+  covers a small addition).
+[bb Battle Brothers' houses at war make the other side's men your enemies once you side; ours sends the man to your gate first, and
+the side you crossed walks at your place where you can see it]
+[analog horror: a stranger by the gate plate on the night camera, still, the IR making his face a white smear; under the tank, sacking
+dark with the drip, a hatch left open]
+
 HOME BASE 8 (12/5 UTC): LATEST -- BUILD 12/5j - WHAT A SPOT GIVES, BUILT (f7a071519), NOT YET SEEN (HOME BASE 7's NEXT (1), (2), (5);
 rules 492(a), 497(c), 480(c), 495, 512). VOTE card home-base-what-it-gives-12-5 (a clip: tools/bohemia_home_base_what_it_gives_card_12_5_26.js
 --only <profile>, once each way). Record records/BOHEMIA_HOME_BASE_WHAT_IT_GIVES_AND_WHERE_12_5_26.md.
