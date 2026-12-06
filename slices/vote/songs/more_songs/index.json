@@ -112,24 +112,6 @@
    }
   },
   {
-   "name": "THE DRIVE-IN SHOWS THE SAME REEL",
-   "slug": "the_drive_in_shows_the_same_reel",
-   "dir": "vote/songs/more_songs/the_drive_in_shows_the_same_reel/",
-   "id": "sounds-more-song-the-drive-in-shows-the-same-reel-11-27",
-   "levels_db": [
-    -36.5,
-    -32.87,
-    -24.83
-   ],
-   "a_fight": "vote/songs/fight_previews/more_songs/the_drive_in_shows_the_same_reel.mp3",
-   "sub": "A new song, THE DRIVE-IN SHOWS THE SAME REEL: the drive-in off Boulder Highway whose projector still runs one reel at dusk, and the cars that honk at it. Its own lead, an upright piano nobody tunes, the intermission's, its own drums (a footstep for the kick, a car horn for the snare, the film's crackle for the hat), in A flat major. It plays in the game now, in turn with the others.",
-   "what": {
-    "1": "1. THE MAP: the song as it plays on the map, the tune on top, a soft 120 beat under it.",
-    "2": "2. THEIR TURN: tension. The tune stays, the chord is held, the kick on the beat, the bass pushing.",
-    "3": "3. YOUR TURN: everything, much louder: the tune doubled an octave, the full kit, the bass driving, a hit when the turn comes back to you."
-   }
-  },
-  {
    "name": "THE MOTEL SIGN SAYS VACANCY",
    "slug": "the_motel_sign_says_vacancy",
    "dir": "vote/songs/more_songs/the_motel_sign_says_vacancy/",
@@ -326,6 +308,12 @@
     "2": "2. THEIR TURN: tension. The tune stays, the chord is held, the kick on the beat, the bass pushing.",
     "3": "3. YOUR TURN: everything, much louder: the tune doubled an octave, the full kit, the bass driving, a hit when the turn comes back to you."
    }
+  }
+ ],
+ "out": [
+  {
+   "slug": "the_drive_in_shows_the_same_reel",
+   "why": "Paolo 12/6: 'The drive in shows the same reel is terrible, doesnt fit our world' (VAMILY rule 570); out of the rotation, its files kept on disk as history"
   }
  ]
 }
