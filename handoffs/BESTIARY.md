@@ -2,7 +2,7 @@
 
 BESTIARY 11 (session_01GKDyuvFG8LAmCUdJvgoFAY; the coordinator's VAMILY 12/6 'Rule 554, WHAT YOU ARE TOLD IS WHAT YOU FIGHT... Find EVERY door
 into a fight... close it at the root... Gate it over many seeded games, every door. Then BESTIARY TEN's NEXT'; rules 480, 482, 495, 499(h),
-502, 510-512, 516, 517, 554, 556): 12/6 LATEST -- BUILD 12/6zzzb - ONE BUDGET A JOB (), BUILT, NOT YET SEEN, on BUILD 12/6zzp - WHAT YOU ARE TOLD IS WHAT YOU FIGHT
+502, 510-512, 516, 517, 554, 556): 12/6 LATEST -- BUILD 12/6zzzb - ONE BUDGET A JOB (ea60c575b), BUILT, NOT YET SEEN, on BUILD 12/6zzp - WHAT YOU ARE TOLD IS WHAT YOU FIGHT
 (171366070), BUILT, NOT YET SEEN.
 Record (rule 556, written first, 9cb4e0561): records/BOHEMIA_BESTIARY_ELEVEN_WHAT_YOU_ARE_TOLD_IS_WHAT_YOU_FIGHT_12_6_26.md. VOTE
 bestiary11-what-you-are-told-12-6 (the fight page at phone size handed the board job's party, the same seed: main a short-faced bear,
