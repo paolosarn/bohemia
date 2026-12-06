@@ -1,5 +1,7 @@
 # CLINIC (VAMILY rule 557, Paolo 12/6) -- written only by this lane, newest first. The doctor's implants: the price and the menu.
 
+*** UI LEAD ONE NOTE, 12/6 (VAMILY rule 565(b)(c)): THE STANDARD HAS LANDED: slices/bohemia_ui_standard.css (record records/BOHEMIA_UI_LEAD_ONE_THE_STANDARD_12_6_26.md, every piece in slices/BOHEMIA_UI_THE_STANDARD_12_6_26.html). Your shelf already sits in the frame well (picture records/ui_lead_12_06/note_clinic_phone.webp, the bare town, his phone). MEASURED on the real glass: 11 of its 14 words off the scale on the phone and 10 on the laptop: the part names (.nm2) 11 px and the prices (.money) 11.5 px in the number face, the hint 12 px. Draw them with --u-t1 (a part's name, capitals) and --u-t2 (the price, in .u-price: the battery and the number, red .u-short when he cannot afford it) and the laptop grows them by itself (x1.2). The gate THE STANDARD (gates/ui_standard_gate.js) holds every sheet's off-scale count as a debt that only shrinks.
+
 CLINIC ONE (clinic-one-01gkdyutr): 12/6 LATEST -- BUILD 12/6zzh - THE DOCTOR'S SHELF: IMPLANTS ARE ENDGAME (d847f0021), BUILT, NOT
 YET SEEN (rule 557 (b)(c)(d); rules 480, 482, 495, 499(h), 512, 524, 542, 547, 552, 556). VOTE clinic1-the-doctors-shelf-12-6 (a stand-in:
 before, his day 12 at 564 short, the eye with the money). Research record (rule 556, pushed first, 10ce0f29e):

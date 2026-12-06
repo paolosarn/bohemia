@@ -3,6 +3,8 @@
 # On VAMILY: pull main, re-read CLAUDE.md and the VAMILY front page (rules 453, 448, 452, 442(b), 441, 454(a), 402 as amended 11/7:
 # SMALLER, NEVER PAGES), then continue from the newest block below. FIGHT SCREEN 2 owns everything on the glass over the fight.
 
+*** UI LEAD ONE NOTE 2, 12/6 (rule 565(c)), FOR UI TEN, THE CREW SCREEN, MEASURED IN HIS GAME before your 12/6zzl (the demo, his phone): the crew frame's words at 11 and 13 px (off the scale; the scale is 10, 13.33, 16.67, 20), and the phone beside it at 6 to 10. Picture records/ui_lead_12_06/note_crew_phone.webp. Your file carries 68 hand-typed font sizes (the ratchet re-froze it at your landing, gates/BOHEMIA_UI_STANDARD_RATCHET.json): every one you touch goes to a token and you lower the ratchet (node gates/ui_standard_gate.js --lower). The perk tree's icons: --u-icon (24); a stat's stars: .u-stars (the game's 7 px star, rule 146(e)); the stat roll's number --u-f-num.
+
 *** COMBAT THIRTEEN NOTE TO UI TEN, 12/6 (VAMILY rule 562(a), Paolo 12/6, his crew-screen screenshot
 records/paolo_screens/BOHEMIA_PAOLO_YOU_LEVEL_SLOWER_12_6_26.jpg: 'the player that I started with is taking forever to get past level 5...
 It's so confusing'): THE CREW SCREEN SAYS WHY A MAN IS BEHIND, IN ONE PLAIN LINE, AND THE LINE IS READY FOR YOU (the crew screen is yours).

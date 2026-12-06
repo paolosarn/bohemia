@@ -11461,7 +11461,9 @@ GATES = [
      "x1.2 on a laptop), the three faces, a press, a row, an icon, a face, a star, the colours, every piece; S2 the kit dresses the pieces; S3 THE DEBT ONLY "
      "SHRINKS: each screen file's hand-typed px font sizes and fonts, frozen in gates/BOHEMIA_UI_STANDARD_RATCHET.json (1,056 in 33 files at the start), may "
      "only come down, and a new module carries none; S4 the adopted screens link the standard; S5 its own page; S6 the ratchet written down (--lower); S7 "
-     "PLANTED (records/BOHEMIA_UI_LEAD_ONE_THE_STANDARD_12_6_26.md). Under 1 s", True),
+     "PLANTED; R1-R5 ON THE REAL GLASS: the bare town at 390 x 844 and 1366 x 768, every building opened by a finger: every word in our three faces, the "
+     "frame's own words on the scale, the laptop x1.2, each sheet's off-scale, under-floor and short-press counts only shrink, planted "
+     "(records/BOHEMIA_UI_LEAD_ONE_THE_STANDARD_12_6_26.md). About 1.5 min (--static under 1 s)", True),
     ('THE BIG SWING, AND HIS LEVELS', ['node', 'gates/the_big_swing_gate.js'],
      "COMBAT THIRTEEN gate 12/6, VAMILY rules 551 (with (g)) and 562 (Paolo 12/6: \"my guy with the claymore... doesn't even in auto combat try "
      "to line himself up to hit more than one person\"; \"the player that I started with is taking forever to get past level 5\"); record "

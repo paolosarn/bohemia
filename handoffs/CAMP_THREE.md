@@ -477,9 +477,11 @@ sizes (6 to 16 px), 156 words under 10 px, 11 letter spacings, 12 button heights
 - TYPE: never a px font-size or a font-family of your own. var(--u-t1) 10 a tag / --u-t2 13.33 a row's name, a button, a number /
   --u-t3 16.67 what a person says, a panel title / --u-t4 20 a screen title / --u-t5 26.67. Faces: --u-f-label (CAPITALS, letter-spacing
   var(--u-track)), --u-f-num (numbers only), --u-f-say (Sentence case). The laptop gets x1.2 by itself (--u-k).
-- SIZES: --u-hit 44 (every press), --u-row 52 / --u-row1 44, --u-icon 24, --u-icon-l 36, --u-face 56, --u-star 9; spaces --u-s1..s6 (4..32).
+- SIZES: --u-hit 44 (every press), --u-row 52 / --u-row1 44, --u-icon 24, --u-icon-l 36, --u-face 56, --u-star 7 (the game's own star, rule 146(e)); spaces --u-s1..s6 (4..32).
 - PIECES: .u-panel; .u-head .u-face .u-who .u-say .u-x; .u-label; .u-row (READ: flat) and .u-row.u-pick (PRESS: a slip that stands up);
   .on = picked (the gold rim and the lamp: GOLD MEANS PICKED AND NOTHING ELSE); .u-btn / .u-go (the one thing to do here, amber) /
-  .u-quiet; .u-price (.u-short red); .u-gain/.u-loss; .u-danger[data-n=1..3]; .u-stars>.u-star; .u-slot; .u-clear-phone (rule 542).
+  .u-quiet; .u-price (.u-short red); .u-gain/.u-loss; .u-danger (a job's danger: 1 to 3 RED stars and its word, never skulls); .u-stars>.u-star; .u-slot; .u-clear-phone (rule 542).
 - THE GATE: gates/ui_standard_gate.js counts every off-scale size on your screen as debt that only shrinks. Your screen's own
   mismatches, measured with pictures, follow in a second note from this lane.
+
+*** UI LEAD ONE NOTE 2, 12/6 (rule 565(c)), FOR CAMP EIGHT, THE TOP BAR, MEASURED IN HIS GAME (tools/bohemia_ui_lead_walk.js, the demo, his phone 390 x 844): the map's and the town's top bar carries words at 6, 6.5 and 7 px (FOLLOWERS, DAY 1, the clock's small line), under the floor of 10 that every other screen now keeps; on the laptop 7.5 to 9.5. Picture records/ui_lead_12_06/note_topbar_phone.webp. Your rule 564 warning ('MEDICINE 10 · 3 DAYS', red under 3 days) lands in this bar: draw it with --u-t1 at least (the floor), the number in --u-f-num, the danger in --u-bad, and nothing gold that is not picked.

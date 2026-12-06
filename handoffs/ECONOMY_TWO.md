@@ -10,6 +10,8 @@
 # ECONOMY TEN (12/6, the coordinator's VAMILY after ECONOMY NINE) carries it on: same job, same table; its blocks are named ECONOMY TEN.
 # ECONOMY ELEVEN (12/6, the coordinator's VAMILY after ECONOMY TEN) carries it on: same job, same table; its blocks are named ECONOMY ELEVEN.
 
+*** UI LEAD ONE NOTE 2, 12/6 (rule 565(c)), FOR ECONOMY ELEVEN, THE STALL, MEASURED ON THE REAL GLASS: 24 of the stall's 28 words off the scale on the phone, 16 on the laptop: the BUY and SELL tags (.SMALL) at 9 px, UNDER THE FLOOR (10), on every row; the price inside a box (.sp) 14.5 px; a good's name (.stl) 13 px; MADE HERE, 2 LEFT 9.5 px. Picture records/ui_lead_12_06/note_stall_phone.webp. Draw them with --u-t1 (BUY, SELL, MADE HERE: capitals, the floor), --u-t2 (a good's name, the price in .u-price); the laptop grows them by itself. The frame round them (the keeper, what she says, the labels, the close) is the standard now.
+
 *** UI LEAD ONE NOTE, 12/6 (VAMILY rule 565(b)(e), Paolo 12/6: 'please attempt to wow me... connect the dots, make everything look good'):
 *** THE STANDARD HAS LANDED. ADOPT IT IN EVERYTHING YOU TOUCH THIS ROUND, AND IN NOTHING YOU DO NOT. One file, slices/bohemia_ui_standard.css
 (link it: <link rel="stylesheet" href="bohemia_ui_standard.css">); the record records/BOHEMIA_UI_LEAD_ONE_THE_STANDARD_12_6_26.md; every
@@ -18,10 +20,10 @@ sizes (6 to 16 px), 156 words under 10 px, 11 letter spacings, 12 button heights
 - TYPE: never a px font-size or a font-family of your own. var(--u-t1) 10 a tag / --u-t2 13.33 a row's name, a button, a number /
   --u-t3 16.67 what a person says, a panel title / --u-t4 20 a screen title / --u-t5 26.67. Faces: --u-f-label (CAPITALS, letter-spacing
   var(--u-track)), --u-f-num (numbers only), --u-f-say (Sentence case). The laptop gets x1.2 by itself (--u-k).
-- SIZES: --u-hit 44 (every press), --u-row 52 / --u-row1 44, --u-icon 24, --u-icon-l 36, --u-face 56, --u-star 9; spaces --u-s1..s6 (4..32).
+- SIZES: --u-hit 44 (every press), --u-row 52 / --u-row1 44, --u-icon 24, --u-icon-l 36, --u-face 56, --u-star 7 (the game's own star, rule 146(e)); spaces --u-s1..s6 (4..32).
 - PIECES: .u-panel; .u-head .u-face .u-who .u-say .u-x; .u-label; .u-row (READ: flat) and .u-row.u-pick (PRESS: a slip that stands up);
   .on = picked (the gold rim and the lamp: GOLD MEANS PICKED AND NOTHING ELSE); .u-btn / .u-go (the one thing to do here, amber) /
-  .u-quiet; .u-price (.u-short red); .u-gain/.u-loss; .u-danger[data-n=1..3]; .u-stars>.u-star; .u-slot; .u-clear-phone (rule 542).
+  .u-quiet; .u-price (.u-short red); .u-gain/.u-loss; .u-danger (a job's danger: 1 to 3 RED stars and its word, never skulls); .u-stars>.u-star; .u-slot; .u-clear-phone (rule 542).
 - THE GATE: gates/ui_standard_gate.js counts every off-scale size on your screen as debt that only shrinks. Your screen's own
   mismatches, measured with pictures, follow in a second note from this lane.
 

@@ -443,21 +443,24 @@
   }
   var SETTLE_CSS = FACES
     + 'html body #sheet .act{border:0;border-radius:0;color:#1f1710;background:#e2dac6 var(--bm-receipt) center/100% 100%;'
-    +   'font-family:"BohemiaROM",ui-monospace,monospace;font-size:13px;filter:drop-shadow(0 1px 0 rgba(0,0,0,.85));min-height:48px}'
+    +   'font-family:var(--u-f-say,"BohemiaBody",ui-sans-serif);font-size:var(--u-t2,13.3333px);filter:drop-shadow(0 1px 0 rgba(0,0,0,.85));min-height:48px}'   /* THE STANDARD (UI LEAD ONE 12/6): a slip's words in SAY, not the dot-matrix */
     + 'html body #sheet .act span{flex:1 1 auto;text-align:left}'
+    + 'html body #sheet .ss-acts .act{font-family:var(--u-f-label,"BohemiaCasing");text-transform:uppercase;letter-spacing:var(--u-track,.1em);filter:none}'   /* THE STANDARD: a key's label in capitals */
+    + 'html body #sheet .ss-acts .act[disabled]{opacity:.6}'
+    + 'html body #sheet .ss-acts .act>span{white-space:normal;overflow-wrap:normal;word-break:normal;line-height:1.15}'   /* a key's capitals take two lines before they are ever cut (THE PRICE AT A GLANCE G2) */
     + 'html body #sheet .act img.pk[src*="s_food."]{width:44px}'   /* UI [the bottle next to the can] (rule 240): the can and the bottle side by side at the stall */
-    + 'html body #sheet .act em{color:#3e1608;font-family:"BohemiaCasing",ui-sans-serif,sans-serif;letter-spacing:.8px;border-left:1px dashed rgba(42,34,26,.4);padding-left:8px}'
+    + 'html body #sheet .act em{color:#3e1608;font-family:var(--u-f-label,"BohemiaCasing");letter-spacing:var(--u-track,.1em);border-left:1px dashed rgba(42,34,26,.4);padding-left:var(--u-s2,8px)}'
     + 'html body #sheet .act[disabled]{opacity:1;color:#6b5f4f}html body #sheet .act[disabled] em{color:#7a6a58}'
     /* the bag's and the shelf's slots: cracked glass cells, the item's icon, its short name in ROM, the price stamped */
     + 'html body #sheet .slot{border:1px solid #0d0a07;border-radius:2px;background:#16130f var(--bm-glass) center/cover;box-shadow:inset 0 1px 0 rgba(255,236,200,.12)}'
     + 'html body #sheet .slot.full{background:linear-gradient(rgba(12,8,4,.25),rgba(12,8,4,.25)),#3a2c1e var(--bm-cardboard) 0 0/256px 100%}'
-    + 'html body #sheet .slot span{font-family:"BohemiaROM",ui-monospace,monospace;font-size:9px;color:#f0e2c4;text-shadow:0 1px 0 #000}'
-    + 'html body #sheet .slot em{font-family:"BohemiaCasing",ui-sans-serif,sans-serif;font-size:9px;color:#f0c46a;text-shadow:0 1px 0 #000}'
+    + 'html body #sheet .slot span{font-family:var(--u-f-num,"BohemiaROM");font-size:var(--u-t1,10px);color:#f0e2c4;text-shadow:0 1px 0 #000}'   /* THE STANDARD: 9 px was under the floor */
+    + 'html body #sheet .slot em{font-family:var(--u-f-num,"BohemiaROM");font-size:var(--u-t1,10px);color:#f0c46a;text-shadow:0 1px 0 #000}'   /* a price is a NUMBER */
     /* THE MONEY IS SPELLED ONE WAY (UI [eyes: four spellings], rule 150): a tile's price is the number and the bar's own battery
        mark, never '138b' (the settlement marks it em.money; --bm-batt is the kit's battery, set in dressSettlement) */
     + 'html body #sheet .slot em.money{display:inline-flex;align-items:center;gap:2px}'
     + 'html body #sheet .slot em.money::before{content:"";flex:0 0 auto;width:10px;height:10px;background:var(--bm-batt) center/contain no-repeat;image-rendering:pixelated}'
-    + 'html body #sheet .gridh{font-family:"BohemiaCasing",ui-sans-serif,sans-serif;letter-spacing:1.4px;color:#e8d8b8}'
+    + 'html body #sheet .gridh{font-family:var(--u-f-label,"BohemiaCasing");font-size:var(--u-t1,10px);line-height:var(--u-lh-tag,1.6);letter-spacing:var(--u-track,.1em);color:var(--u-ink-2,#a8977c);text-transform:uppercase;padding-bottom:var(--u-s1,4px);border-bottom:1px solid var(--u-line,#3a2f24);box-shadow:0 1px 0 var(--u-lit,rgba(255,235,200,.1))}'   /* THE STANDARD: a section label, engraved */
     /* THE SCREENS PAST THE PHONE (UI [the screens past the phone], 10/22): from 700 wide the building's sheet is a window, not
        the phone's drawer stretched to the glass (a stall's price rows ran 1,416 points on a computer): at most 1,040 wide and
        centred, the one you are talking to on the left, what he sells (the rows, the shelf, the bag) on the right, the slots a
@@ -2425,7 +2428,12 @@
     ['board_plain', 1, ['html[data-bm-settle] #bar', '#sheet'], ''],
     ['tin', 0.75, ['html[data-bm-settle] #crew', 'html[data-bm-settle] #leave'], KIT_SHADOW + KIT_INK + KIT_FACE],
     ['board_plain', 0, ['html[data-bm-settle] #pname', 'html[data-bm-settle] #bat'], ''],
-    ['tin', 0.55, ['#sheet #close'], KIT_SHADOW + KIT_INK],
+    ['tin_dark', 0.55, ['#sheet #close'], KIT_SHADOW + KIT_LIGHT],
+    /* THE STANDARD (UI LEAD ONE 12/6): a shop's buy is the amber key (the one thing to do there), to the stash the bone key, a buy he
+       cannot make the dark key; never a paper slip of words */
+    ['tin_amber', 0.75, ['#sheet .ss-acts .act:not(.tostash):not([disabled])'], KIT_SHADOW + 'color:#120c06!important;text-shadow:none!important;'],
+    ['tin', 0.75, ['#sheet .ss-acts .act.tostash:not([disabled])'], KIT_SHADOW + KIT_INK],
+    ['tin_dark', 0.75, ['#sheet .ss-acts .act[disabled]'], KIT_LIGHT],   /* THE STANDARD (UI LEAD ONE 12/6): the close is the quiet key, never the loudest thing on the sheet */
     ['receipt', 1, ['#sheet .act'], ''],
     ['well', 1, ['#sheet .slot'], ''],
     ['well_full', 1, ['#sheet .slot.full'], ''],

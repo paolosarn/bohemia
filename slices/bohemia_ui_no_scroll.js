@@ -73,17 +73,17 @@
     /* the keeper: a small face, his name, his words in three lines at most (the whole line on a held finger) */
     + S + ' #sbody>.who{gap:8px;padding-right:50px}'
     + S + ' #sbody>.who canvas.face,' + S + ' #sbody>.who .face{width:40px!important;height:40px!important;flex:0 0 40px!important}'
-    + S + ' #sbody>.who .say .nm{font-size:11px;letter-spacing:.8px}'
-    + S + ' #sbody>.who .say p{font-size:13px;line-height:1.3;margin:2px 0 0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}'
+    + S + ' #sbody>.who .say .nm{font-size:var(--u-t1,11px);letter-spacing:var(--u-track,.8px)}'   /* THE STANDARD (UI LEAD ONE 12/6): dense steps go DOWN THE SCALE, never to a typed size */
+    + S + ' #sbody>.who .say p{font-size:var(--u-t2,13px);line-height:1.3;margin:2px 0 0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}'
     + S + '.ns-d2 #sbody>.who .say p{-webkit-line-clamp:2}'
     + S + ' .acts{gap:4px;margin-top:6px}'
     + S + ' .act{min-height:44px!important;padding:4px 10px!important}'
-    + S + ' .gridh{margin:4px 0 2px;font-size:11px}'
-    + S + ' .slots{font-size:11px;margin-top:2px}'
-    + S + ' .also{margin-top:6px;font-size:11px}' + S + ' .alsoface{width:40px;height:40px;padding:2px}' + S + ' .alsoface .face{width:34px!important;height:34px!important}'
+    + S + ' .gridh{margin:4px 0 2px;font-size:var(--u-t1,11px);line-height:var(--u-lh-tag,1.35)}'
+    + S + ' .slots{font-size:var(--u-t1,11px);line-height:var(--u-lh-tag,1.35);margin-top:2px}'
+    + S + ' .also{margin-top:6px;font-size:var(--u-t1,11px);line-height:var(--u-lh-tag,1.35)}' + S + ' .alsoface{width:40px;height:40px;padding:2px}' + S + ' .alsoface .face{width:34px!important;height:34px!important}'
     /* the board's clients: a small face a row */
     + S + ' .act.client .face.small{width:36px!important;height:36px!important;flex:0 0 36px!important}'
-    + S + ' .act.client .cn{font-size:11px}' + S + ' .say .trip{font-size:11px;margin-top:3px}'
+    + S + ' .act.client .cn{font-size:var(--u-t1,11px);line-height:var(--u-lh-tag,1.35)}' + S + ' .say .trip{font-size:var(--u-t1,11px);line-height:var(--u-lh-tag,1.35);margin-top:3px}'
     /* FIXES 11/9 (ask row 533, EYES 11/8: the client's name ran off the card's bottom, 'COMANDANTE RIVAS, WHO KEEPS THE PEACE HERE,
        BADLY' under the next card's blood edge; a PAID THERE badge squeezed the title into a corner). MEASURED: the job and its client
        had a 150 px column beside the pay (148 px), so a title took three lines and a name two or three; and once the board's sheet met
@@ -234,7 +234,7 @@
     /* RETIRED 12/6 (UI TWELVE, rule 558): the hall's last-step layouts on a short glass (FIXES 11/10, FIXES 2 11/17, FIXES NINE 12/5:
        three columns of men, the followers in sixths, the opened man at two thirds) went with the hall's steps; the hall never steps
        now, its list moves. The keeper's two lines at the last step stay for every other sheet */
-    +   S + '.ns-d3 #sbody>.who .say p{-webkit-line-clamp:2;font-size:12px;line-height:15px}'
+    +   S + '.ns-d3 #sbody>.who .say p{-webkit-line-clamp:2;font-size:var(--u-t2,12px);line-height:1.15}'
     /* a shop on its side: the shelf, the bag and the strip side by side */
     +   S + '.shopping .acts{display:grid!important;grid-template-columns:182px minmax(0,1fr) 172px;column-gap:8px;align-items:start}' + S + '.shopping .ns-shelf .grid{grid-template-columns:repeat(4,44px)!important}'
     +   S + '.shopping .ns-bag{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr) auto}' + S + '.shopping .ns-bag>.ns-bagh{grid-column:1;align-self:center}' + S + '.shopping .ns-bag>#selljunk{grid-column:2}' + S + '.shopping .ns-bag>#sortbag{grid-column:3}'
@@ -274,7 +274,7 @@
     + 'html body #sheet.ns-d1.ns-d3.shopping:has(#mendall):not(#ns-x) #baggrid>.slot:not(.full)~.slot:not(.full)~.slot:not(.full)~.slot:not(.full)~.slot:not(.full)~.slot:not(.full)~.slot:not(.full)~.slot:not(.full)~.slot:not(.full){display:none!important}'   /* the ninth empty box on */
     /* upright: the keeper in two lines, the mend buttons two to a row, the bag's header beside its junk bar */
     + '@media (orientation:portrait){'
-    +   'html body #sheet.ns-d1.ns-d3.shopping:has(#mendall):not(#ns-x) #sbody>.who .say p{-webkit-line-clamp:2;font-size:12px;line-height:15px}'
+    +   'html body #sheet.ns-d1.ns-d3.shopping:has(#mendall):not(#ns-x) #sbody>.who .say p{-webkit-line-clamp:2;font-size:var(--u-t2,12px);line-height:1.15}'
     +   'html body #sheet.ns-d1.ns-d3.shopping:has(#mendall):not(#ns-x) .ns-shelf:has(>#mendall){display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2px 4px}'
     +   'html body #sheet.ns-d1.ns-d3.shopping:has(#mendall):not(#ns-x) .ns-shelf:has(>#mendall)>*{grid-column:1 / -1}'
     +   'html body #sheet.ns-d1.ns-d3.shopping:has(#mendall):not(#ns-x) .ns-shelf:has(>#mendall)>#mendall,html body #sheet.ns-d1.ns-d3.shopping:has(#mendall):not(#ns-x) .ns-shelf:has(>#mendall)>.mendman{grid-column:auto;min-width:0;padding:2px 6px!important;column-gap:4px}'

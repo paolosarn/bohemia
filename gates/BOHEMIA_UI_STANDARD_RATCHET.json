@@ -11,7 +11,7 @@
    "family": 18
   },
   "slices/BOHEMIA_SETTLEMENT_SCREEN.html": {
-   "size": 110,
+   "size": 98,
    "family": 0
   },
   "slices/BOHEMIA_ROSTER_SCREEN.html": {
@@ -91,7 +91,7 @@
    "family": 0
   },
   "slices/bohemia_phone.js": {
-   "size": 69,
+   "size": 73,
    "family": 1
   },
   "slices/bohemia_phone_board.js": {
@@ -103,7 +103,7 @@
    "family": 0
   },
   "slices/bohemia_settings.js": {
-   "size": 5,
+   "size": 7,
    "family": 0
   },
   "slices/bohemia_the_squad_up_close.js": {
@@ -115,11 +115,11 @@
    "family": 0
   },
   "slices/bohemia_ui_materials.js": {
-   "size": 109,
+   "size": 107,
    "family": 9
   },
   "slices/bohemia_ui_no_scroll.js": {
-   "size": 52,
+   "size": 43,
    "family": 0
   },
   "slices/bohemia_ui_nothing_pops.js": {
@@ -134,5 +134,22 @@
    "size": 6,
    "family": 0
   }
+ },
+ "sheet": {
+  "phone": {
+   "off": 211,
+   "under": 25,
+   "short": 2
+  },
+  "laptop": {
+   "off": 166,
+   "under": 149,
+   "short": 2
+  },
+  "why": "UI LEAD ONE 12/6, the first freeze, on the build it shipped with (THE TOWN SHEET): runs read phone off 207/208, under 22 to 37 (the fitter changed under it); laptop off 154 to 163, under 137 to 146; the hire list is dealt fresh each load (a spread of 1 on one tree). Frozen at the last run plus 3 times that spread. Only ever down."
+ },
+ "owed": {
+  "slices/bohemia_phone.js": "4 typed sizes added after the standard landed by QUEST LINES TWO 392c5a25a (the main quest slot): owed back to --u- tokens",
+  "slices/bohemia_settings.js": "2 typed sizes added after the standard landed by WORLD TWENTY-EIGHT 6542eb133 (where a click goes in): owed back to --u- tokens"
  }
 }

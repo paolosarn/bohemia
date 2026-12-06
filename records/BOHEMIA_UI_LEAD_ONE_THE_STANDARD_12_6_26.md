@@ -111,13 +111,13 @@ THE FOUR RULES THAT MAKE A SCREEN READ AT A GLANCE:
 | a press | --u-hit | 44 | 44 |
 | a row (name + tag) / one line | --u-row / --u-row1 | 52 / 44 | 62 / 53 |
 | an icon beside a word / at a row's head / the one talking | --u-icon / --u-icon-l / --u-face | 24 / 36 / 56 | x1.2 |
-| a star (pixel, gold, never squeezed) | --u-star, .u-stars .u-star | 9 | 11 |
+| a star (the game's own 7 x 7 pixel star, rule 146(e): one mark, sitting on the line) | --u-star, .u-stars .u-star | 7 | 8.4 |
 | THE PANEL | .u-panel (board), .u-head (face, .u-who gold, .u-say, .u-x top right) | | |
 | THE BUTTON | .u-btn (bone tin), .u-go (amber tin: the one thing to do here, at most one), .u-quiet (dark tin), [disabled] (dulled, no travel) | | |
 | THE ROW | .u-row (flat), .u-row.u-pick (a paper slip, the lamp at its left), .on (the gold rim, the lamp lit) | | |
 | A PRICE | .u-price: the battery and the number in ROM; .u-short red when he cannot afford it | | |
 | A GAIN / A LOSS | .u-gain green / .u-loss red (UI NINE's one arithmetic decides which) | | |
-| A DANGER | .u-danger data-n=1..3: three pips, the lit ones red, and its word (EASY, HARD, DEADLY) | | |
+| A DANGER | .u-danger: one to three of the same star in RED, then its plain word (EASY, HARD, DEADLY); never skulls, never pips (rule 146(e), Paolo 10/24: 'jobs should just have stars as well') | | |
 | THE SAFE AREA | --u-safe-t/b/l/r (env), .u-safe; --u-phone-w/h and .u-clear-phone(-b): the room the docked phone takes (rule 542) | | |
 | COLOURS | --u-ink #e9dcc4, --u-ink-2 #a8977c (6:1 on the board), --u-ink-3 dead, --u-gold PICKED ONLY, --u-good, --u-bad, --u-paper and its inks | | |
 
@@ -143,3 +143,37 @@ lines, the picture and the .u- piece to draw with.
 
 [bb Battle Brothers: Dev Blog #74, the timber-and-metal skin, the dialogs resized to stop the scrolling]
 [analog horror: one machine on every screen, the lamp beside the word still lit with nobody left to read it]
+
+## 6. THE BUILDS, EACH WITH ITS PICTURE FROM THE LIVE BUILD AT BOTH SIZES (rule 565(d))
+
+**BUILD 12/6zzm THE STANDARD** (eb0dec9c5): the file, the kit dressing the pieces, the specimen page, the gate (static legs), the
+walk tool, the note to adopt it in seven lanes' handoffs. Picture: section 0 above (the specimen, phone and laptop).
+
+**BUILD THE TOWN SHEET** (the frame every building opens in: the board, the bar, the smith, the armourer, the kennel, the lot,
+the build, the barber, the yard; and under the other lanes' pieces, the stall, the hall, the doctor and the pit):
+- The town spoke in the system's typewriter (ui-monospace 15 px, its line 48): now our SAY face at t2; what a person says at t3
+  (16.67, 20 on a laptop), the one talking in gold capitals at t2, the section labels engraved at t1, a row's words t2.
+- MEASURED on the real glass, every building opened by a finger (gates/ui_standard_gate.js R1 to R4): every one of 334 words on
+  12 sheets is in our three faces, phone and laptop (before: 72 words in the system's typewriter on his walk); the frame's own
+  words on the scale at both sizes; the laptop reads 20 where the phone reads 16.67 (x1.2; before, the same 15 on both).
+- A client's name on the board was pale gold on cream paper (could not be read): now the paper's dark ink. A job's stars were
+  gold on paper, near invisible: now red, the danger (rule 146(e)). The close was a bone tin plate, the loudest thing on the
+  sheet: now the quiet dark key. The smith's, armourer's and gun shop's buy was a paper slip reading 'Buy it': now the amber
+  key in capitals, the dark key when he cannot buy.
+- THE TRAP FOUND ON THE LAPTOP, said because it is the kind a gate misses: in his game the sheet is crowded, so the no-scroll
+  fitter (slices/bohemia_ui_no_scroll.js, class ns-d1) stepped every word down to TYPED sizes (13 px what a person says, 11 px
+  the labels): the standard's sizes vanished exactly when the sheet was busy, and the bare-town measure did not see it. Measured
+  in the demo on the laptop: '.say p' 13 px, ns-d1. Fixed at the root: the crowded step goes ONE STEP DOWN THE SCALE (t2, t1),
+  so the laptop's x1.2 holds there too.
+- What is left on the sheets is the other lanes' own pieces, frozen as a debt that only shrinks (the ratchet's 'sheet'): the
+  hall 130 of 157 words off the scale on the phone (UI TWELVE), the stall's 9 px BUY and SELL under the floor (ECONOMY ELEVEN),
+  the doctor's 11 px names and prices (CLINIC ONE), the pit's words (UI ELEVEN, ARENA THREE). Each has its note and picture.
+
+![the town sheet, before and after, his phone and the laptop](ui_lead_12_06/01_the_town_sheet_before_after.webp)
+- THE TOWN'S OWN GATES, MINE AGAINST THE SAME TREE WITHOUT THIS BUILD (a hard-linked copy, my files put back): 32 gates that read
+  what this build touched. What was mine and is fixed: THE PRICE AT A GLANCE G2 (the buy key's capitals cut its words: a key's
+  label now wraps), THE NARROW STRIP READS WHOLE W2 (the strip's man lines wrapped further in our narrow face: the strip is in the
+  NUMBER face, as wide a letter as the old typewriter), EVERY COUNT A PICTURE on the stall (the rows' 48 px kept) and on the
+  sheets' tag lines (a count's picture is 11 px and up, taller than a 10 px tag's line: THE STANDARD gains --u-lh-tag, 1.6).
+  ONE RED IS MINE AND OPEN, NAMED: EVERY COUNT A PICTURE H upright, the board's sheet 10 px taller with the pictures on (247 > 257;
+  equal without this build). The rest read the same red on both trees (they were red before this round).

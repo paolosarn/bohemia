@@ -38,6 +38,7 @@
      Standalone (no parent) it runs on its own purse with 3 batteries so it can be played.
      Gate: gates/settlement_screen_gate.js
      ============================================================================ -->
+<link rel="stylesheet" href="bohemia_ui_standard.css">   <!-- __THE_STANDARD_FRAME__ (UI LEAD ONE 12/6, VAMILY rule 565(b)(c)): the sheet every building opens draws its type, sizes and spaces from the one shared file -->
 <style>
 :root{
   --bg:#120e0a; --plate:#2a2119; --plate2:#1c1611; --ink:#e9dcc4; --dim:#a8977c;
@@ -45,7 +46,7 @@
 }
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);
-  font:15px/1.35 ui-monospace,Menlo,Consolas,monospace;-webkit-tap-highlight-color:transparent;
+  font:var(--u-t2)/1.52 var(--u-f-say);-webkit-tap-highlight-color:transparent;   /* THE STANDARD: the town spoke in the system's typewriter (ui-monospace 15px); our SAY face at t2, its line the old 20 px so a count's picture never stretches it (EVERY COUNT A PICTURE H) */
   overflow:hidden;user-select:none}
 #app{position:fixed;inset:0;display:flex;flex-direction:column}
 #bar{display:flex;align-items:center;gap:10px;padding:max(8px,env(safe-area-inset-top)) 12px 8px;
@@ -62,34 +63,34 @@ html.boh-phone-on body:has(#sbody) #bmcorner{display:none!important}
 .hot{position:absolute;border:1px dashed rgba(217,168,90,0);border-radius:3px;background:transparent;padding:0;
   min-width:44px;min-height:44px;cursor:pointer}
 .hot span{position:absolute;left:50%;top:6px;max-width:none;transform:translateX(-50%);background:rgba(18,14,10,.86);
-  color:var(--ink);font-size:11px;letter-spacing:1px;padding:3px 6px;border:1px solid var(--line);
+  color:var(--ink);font-family:var(--u-f-label);font-size:var(--u-t1);letter-spacing:var(--u-track);padding:3px 6px;border:1px solid var(--line);
   border-radius:3px;white-space:nowrap;pointer-events:none}
 .hot:active,.hot.on{border-color:var(--gold)}
 #shelf{display:flex;gap:6px;overflow-x:auto;padding:8px 8px max(8px,env(safe-area-inset-bottom));background:var(--plate2);
   border-top:1px solid var(--line)}
 .pl{flex:1 0 70px;min-width:70px;min-height:64px;background:linear-gradient(#33281e,#211a13);color:var(--ink);
-  border:1px solid var(--line);border-radius:6px;font:inherit;font-size:11px;letter-spacing:1px;padding:6px 2px;
+  border:1px solid var(--line);border-radius:6px;font:inherit;font-family:var(--u-f-label);font-size:var(--u-t1);letter-spacing:var(--u-track);padding:6px 2px;
   box-shadow:inset 0 1px 0 rgba(255,235,200,.12),0 2px 0 #000}
-.pl b{display:block;font-size:12px}
-.pl small{display:block;color:var(--dim);font-size:10px;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pl b{display:block;font-size:var(--u-t2)}
+.pl small{display:block;color:var(--dim);font-size:var(--u-t1);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pl.on{border-color:var(--gold)}
 #sheet{position:absolute;left:0;right:0;bottom:0;max-height:72%;overflow:auto;background:rgba(22,17,12,.97);
-  border-top:2px solid var(--gold);padding:12px 12px 14px;transform:translateY(calc(105% + var(--sheet-b, 0px)));transition:transform .25s ease}   /* __THE_TOWN_FITS_THE_SCREEN__: a closed sheet standing above the phone's band slides all the way off */
+  border-top:2px solid var(--line);padding:var(--u-s3) var(--u-s3) calc(var(--u-s3) + 2px);transform:translateY(calc(105% + var(--sheet-b, 0px)));transition:transform .25s ease}   /* __THE_TOWN_FITS_THE_SCREEN__: a closed sheet standing above the phone's band slides all the way off */
 #sheet.on{transform:none}
 .who{display:flex;gap:10px;align-items:flex-start}
 #sheet .who{padding-right:56px}
-.also{display:flex;gap:8px;align-items:center;margin-top:12px;color:var(--dim);font-size:10px;letter-spacing:1px}
+.also{display:flex;gap:var(--u-s2);align-items:center;margin-top:var(--u-s3);color:var(--dim);font-family:var(--u-f-label);font-size:var(--u-t1);line-height:var(--u-lh-tag);letter-spacing:var(--u-track)}
 .alsoface{width:54px;height:54px;padding:3px;background:var(--plate);border:1px solid var(--line);border-radius:4px;flex:none}
 .alsoface .face{width:46px;height:46px;flex:none}   /* EYES [eyes: lines under x] (rule 150): the first line clears the sheet's close on the 390 px phone */
-.face{width:72px;height:72px;flex:0 0 72px;border:1px solid var(--line);border-radius:4px;background:#0b0907;
+.face{width:var(--u-face);height:var(--u-face);flex:0 0 var(--u-face);border:1px solid var(--line);border-radius:var(--u-round);background:#0b0907;
   image-rendering:pixelated}
-.say .nm{color:var(--gold);font-size:12px;letter-spacing:1px}
-.say p{margin:4px 0 0}
-.say .trip{margin:7px 0 0;color:var(--gold);font-size:11px;letter-spacing:.6px;line-height:1.4}   /* WORLD [a job says how far] */
+.say .nm{color:var(--gold);font-family:var(--u-f-label);font-size:var(--u-t2);letter-spacing:var(--u-track);line-height:var(--u-lh-label);text-transform:uppercase}   /* THE STANDARD: the one talking, gold capitals */
+.say p{margin:var(--u-s1) 0 0;font-family:var(--u-f-say);font-size:var(--u-t3);line-height:var(--u-lh-say);color:var(--ink)}   /* THE STANDARD: what a person says, big enough to read in the sun */
+.say .trip{margin:var(--u-s2) 0 0;color:var(--gold);font-family:var(--u-f-label);font-size:var(--u-t1);letter-spacing:var(--u-track);line-height:var(--u-lh-tag)}   /* WORLD [a job says how far] */
 .say .trip.asks{color:var(--ink,#e8dcc4);opacity:.92;letter-spacing:.3px}
 .say .trip.asks .st{position:relative;padding-left:13px;margin-top:2px}   /* JOBS 2 __THE_CARD_READS_CLEAN__: a stop a line, a small mark before each */
 .say .trip.asks .st::before{content:'';position:absolute;left:2px;top:.62em;width:5px;height:5px;background:var(--gold);opacity:.75}
-.acts{display:flex;flex-direction:column;gap:6px;margin-top:12px}
+.acts{display:flex;flex-direction:column;gap:var(--u-s2);margin-top:var(--u-s3)}
 /* __HOME_BASE__ (HOME BASE 11/8, rule 437(b)): his own place's desk in BUILD: two columns so the sheet stays under half the glass (402) */
 .acts.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px;margin-top:4px}.acts.two .act{min-width:0;min-height:44px;padding:2px 7px;font-size:12px;flex-direction:column;align-items:flex-start;justify-content:center;gap:0}
 .acts.two .act em{font-size:10px;max-width:100%;overflow:hidden;text-overflow:ellipsis}.acts.two .act em.hcost{overflow:visible;margin:0;padding:0}.acts.two .act:has(em.hcost){line-height:1.05;padding-top:1px;padding-bottom:1px}.acts.two .act em.hcost span{display:block;line-height:1.02;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}   /* HOME BASE 11/11: measured sideways, a long line held its column wide and pushed the fourth column off the glass; it ends in ... inside its own column now */
@@ -114,13 +115,13 @@ html body #sheet #sbody .act.hmore{box-shadow:inset 0 0 0 300px rgba(24,19,14,.5
 .hjobs-h{margin:10px 0 0;font-size:11px;letter-spacing:2px;color:var(--dim)}.acts.two.hjobs{margin-top:4px}
 .hname{display:flex;gap:6px;margin-top:8px}.hname>.act{min-width:72px;justify-content:center}.hname input{flex:1;min-height:44px;font:inherit;font-size:14px;background:#f1e8d2;color:#1f1710;border:1px solid var(--line);border-radius:5px;padding:0 8px;text-transform:uppercase}
 .act{min-height:48px;text-align:left;background:var(--plate);color:var(--ink);border:1px solid var(--line);
-  border-radius:6px;font:inherit;padding:8px 10px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+  border-radius:var(--u-round);font:inherit;padding:8px 10px;display:flex;justify-content:space-between;gap:8px;align-items:center}
 .act[disabled]{opacity:.45}
 /* the client at the board: his face, his name, what he needs, the skulls and pay (RUN TWO 10/17) */
 .act.client{justify-content:flex-start}
 .act.client .face.small{width:48px;height:48px;flex:0 0 48px}
 .act.client .cl{flex:1 1 auto;display:flex;flex-direction:column;gap:2px;min-width:0}
-.act.client .cn{font-style:normal;color:var(--gold);font-size:10px;letter-spacing:1px}
+.act.client .cn{font-style:normal;color:var(--u-paper-ink-2);font-family:var(--u-f-label);font-size:var(--u-t1);line-height:var(--u-lh-tag);letter-spacing:var(--u-track)}   /* THE STANDARD: gold means picked; pale gold on paper could not be read */
 .act.client em{margin-left:auto}
 .act em{font-style:normal;color:var(--gold);white-space:nowrap}
 .slots{margin-top:10px;color:var(--dim);font-size:12px}
@@ -162,7 +163,7 @@ html body #sheet.ns-d1 #sbody .act.client>em{float:right;margin:1px 0 0 8px!impo
   html body #sheet.ns-d1 #sbody .act.client>.cl>.cn{grid-area:cn;min-width:0}
   html body #sheet.ns-d1 #sbody .act.client>em{grid-area:em;float:none;align-self:start;margin:1px 0 0 0!important}
 }
-#close{position:absolute;right:8px;top:6px;min-width:44px;min-height:44px;background:none;border:0;color:var(--dim);font:inherit;font-size:20px}
+#close{position:absolute;right:8px;top:6px;min-width:var(--u-hit);min-height:var(--u-hit);background:none;border:0;color:var(--dim);font:inherit;font-family:var(--u-f-label);font-size:var(--u-t4)}
 /* __THE_STATION__ (HOME BASE 4, 11/26, rule 481(b)): a sheet of his place's, laid on purpose for the phone upright and on its side */
 #sheet.hstation .act[data-grind]{min-height:62px;font-size:18px;letter-spacing:4px;border-color:var(--gold);box-shadow:inset 0 0 0 1px rgba(244,207,124,.4),0 2px 0 #000}
 #sheet.hstation .act[data-grind] em{font-size:14px;letter-spacing:1px}
@@ -214,8 +215,8 @@ html body #sheet.hside.hstation.on #sbody:has(> .hpaint) > .acts,html body #shee
 .grid.bag .slot .kp{position:absolute;left:3px;top:2px;font-size:8px;letter-spacing:.5px;color:#9fc38f;text-shadow:0 1px 0 #000}
 .grid.bag .slot.kept em{color:var(--dim)}
 #selljunk{margin:8px 0 6px;min-height:52px}
-#selljunk span{font-size:13px;letter-spacing:1px}
-#selljunk em{font-size:13px}
+#selljunk span{font-size:var(--u-t2);letter-spacing:var(--u-track)}
+#selljunk em{font-size:var(--u-t2)}
 .sold{margin:2px 0 6px;color:var(--gold);font-size:12px}
 /* the hire card: face, name, background, eight stats, the starred one gold, the price */
 .hire{display:grid;grid-template-columns:96px 1fr;gap:4px 8px;padding:6px;border:1px solid var(--line);border-radius:4px;background:#16110c;margin-top:6px}
@@ -288,9 +289,9 @@ html body #sheet.hside.hstation.on #sbody:has(> .hpaint) > .acts,html body #shee
 html body #sheet #shopstrip .ss-acts>.act{flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:1px 4px!important}html body #sheet #shopstrip .ss-acts>.act>span{flex:none;white-space:normal;text-align:center;font-size:11px;letter-spacing:0;line-height:1.05;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}html body #sheet #shopstrip .ss-acts>.act>em{border-left:0;padding-left:0}html body #sheet #shopstrip .ss-acts>.act#buywear>span{font-size:11px;line-height:1.05}html body #sheet #shopstrip .onman.ss-man .lns .stop{font-size:10px;line-height:1.25;letter-spacing:0}html body #sheet.ns-d1 #shopstrip .onman.ss-man{height:calc(var(--ns-man-h,100px) + 14px)!important}}   /* __THE_NARROW_STRIP_S_BUTTONS__ (UI FIVE 11/22): on a phone on its side the two buttons are 80 px wide and read 'B | 113' and 'to the...': the words go over the price, two lines at most, centred, at the 11 px floor (UI FIVE 11/27: they were 9 px, SCROLLING IS ILLEGAL N3/N9 red on its side; a pixel of gap and padding less holds two 11 px lines and the price in the 44 px button; the padding !important over the density rule's #sheet.ns-d1 .act{padding:4px 10px!important}, which left 63 px for 'Buy it and' at 66) */   /* __ONE_HAND_OR_TWO__ (UI FIVE 11/22, rule 477(a)): where the strip is a narrow column (a phone on its side) the name sits under ONE-HANDED or TWO-HANDED, so the box holds that second line for every piece, and nothing moves from one piece to the next */
 .ss-said{font-size:12px;color:#9fc38f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ss-hint{font-size:12px;color:var(--dim);padding-top:10px}
-.onman.ss-man{height:100px;box-sizing:border-box;margin:0;padding:4px 6px;overflow:hidden;display:flex;flex-direction:column;gap:2px}
+.onman.ss-man{height:100px;box-sizing:border-box;margin:0;padding:4px 6px;overflow:hidden;display:flex;flex-direction:column;gap:2px;font-family:var(--u-f-num)}   /* THE STANDARD: the strip's lines are numbers on a man (+3, the arrows): the NUMBER face, as wide a letter as the old typewriter so nothing wraps further */
 .onman.ss-man .onwho{font-size:10px;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0}
-.onman.ss-man .lns{display:flex;flex-wrap:wrap;gap:1px 10px;align-items:center;overflow:hidden;max-height:34px}
+.onman.ss-man .lns{display:flex;flex-wrap:wrap;gap:1px 10px;align-items:center;overflow:hidden;max-height:34px;line-height:1.2}   /* THE STANDARD (UI LEAD ONE 12/6): a fixed line, so an arrow drawn in a fallback face never stretches it */
 .onman.ss-man .lns .ln,.onman.ss-man .lns .ln.bst-row{display:inline-flex!important;align-items:center;gap:3px;padding:0!important;min-height:0!important;font-size:11px}
 .onman.ss-man .lns .ln .bst-bar,.onman.ss-man .lns .ln .bst-track,.onman.ss-man .lns .ln .bst-st,.onman.ss-man .lns .ln .bst-tag,.onman.ss-man .lns .ln .bst-n{display:none!important}
 .onman.ss-man .lns .ln .k{min-width:0!important;font-size:10px}
@@ -6784,7 +6785,7 @@ function clientAct(o, full){
       em0.appendChild(document.createTextNode('  \u00b7 ' + (J.exact || JK.shortTime ? '' : 'UP TO ') + sh + (J.back && !JK.payMarkHTML ? ' ROUND TRIP' : ''))); em0.dataset.trip = tw; em0.dataset.back = J.back ? 1 : 0; }
     /* WORLD 4 (rule 308, ask line 301): COME BACK or PAID THERE, first on the line, its colour, its icon, its words (the job file's one mark) */
     if(JK && JK.payMarkHTML && J){ var l0 = b.querySelector('span'); if(l0) l0.insertAdjacentHTML('afterbegin', JK.payMarkHTML(o)); } }catch(e){}
-  try{ var em = b.querySelector('em'), M = window.BohemiaMaterials, se = (M && M.stars) ? M.stars(stN, { gap: 0 }) : null;
+  try{ var em = b.querySelector('em'), M = window.BohemiaMaterials, se = (M && M.stars) ? M.stars(stN, { gap: 0, red: true }) : null;   /* THE STANDARD (UI LEAD ONE 12/6, rule 146(e)): a job's stars are its danger, red; gold on the paper slip could not be seen */
     if(em){ if(!se){ se = document.createElement('span'); se.textContent = new Array(stN + 1).join('\u2605'); }
       se.dataset.jobStars = stN; em.insertBefore(document.createTextNode('  '), em.firstChild); em.insertBefore(se, em.firstChild); } }catch(e){}
   b.className = 'act client'; b.dataset.id = o.id;

@@ -5,6 +5,8 @@
 # the speaking cards) and the fight's opening line. NEVER EDITED BY THIS LANE: the boards, the hand-over from the map and AUTO (COMBAT
 # THREE's). UI THREE was told the fight's unit card; by rule 449 it is this lane's now.
 
+*** UI LEAD ONE NOTE 2, 12/6 (rule 565(c)), FOR FIGHT SCREEN NINE: NOT MEASURED THIS ROUND, SAID PLAINLY: this lane's walk did not reach a fight on the real glass (the job's road came back empty both times), so the fight's glass has no measured mismatch from this lane yet. On paper: slices/BOHEMIA_FIGHT.html carries 74 hand-typed font sizes and 12 fonts of its own (the ratchet, gates/BOHEMIA_UI_STANDARD_RATCHET.json). Every one you touch goes to a --u- token; the next UI LEAD round walks the fight first.
+
 *** UI LEAD ONE NOTE, 12/6 (VAMILY rule 565(b)(e), Paolo 12/6: 'please attempt to wow me... connect the dots, make everything look good'):
 *** THE STANDARD HAS LANDED. ADOPT IT IN EVERYTHING YOU TOUCH THIS ROUND, AND IN NOTHING YOU DO NOT. One file, slices/bohemia_ui_standard.css
 (link it: <link rel="stylesheet" href="bohemia_ui_standard.css">); the record records/BOHEMIA_UI_LEAD_ONE_THE_STANDARD_12_6_26.md; every
@@ -13,10 +15,10 @@ sizes (6 to 16 px), 156 words under 10 px, 11 letter spacings, 12 button heights
 - TYPE: never a px font-size or a font-family of your own. var(--u-t1) 10 a tag / --u-t2 13.33 a row's name, a button, a number /
   --u-t3 16.67 what a person says, a panel title / --u-t4 20 a screen title / --u-t5 26.67. Faces: --u-f-label (CAPITALS, letter-spacing
   var(--u-track)), --u-f-num (numbers only), --u-f-say (Sentence case). The laptop gets x1.2 by itself (--u-k).
-- SIZES: --u-hit 44 (every press), --u-row 52 / --u-row1 44, --u-icon 24, --u-icon-l 36, --u-face 56, --u-star 9; spaces --u-s1..s6 (4..32).
+- SIZES: --u-hit 44 (every press), --u-row 52 / --u-row1 44, --u-icon 24, --u-icon-l 36, --u-face 56, --u-star 7 (the game's own star, rule 146(e)); spaces --u-s1..s6 (4..32).
 - PIECES: .u-panel; .u-head .u-face .u-who .u-say .u-x; .u-label; .u-row (READ: flat) and .u-row.u-pick (PRESS: a slip that stands up);
   .on = picked (the gold rim and the lamp: GOLD MEANS PICKED AND NOTHING ELSE); .u-btn / .u-go (the one thing to do here, amber) /
-  .u-quiet; .u-price (.u-short red); .u-gain/.u-loss; .u-danger[data-n=1..3]; .u-stars>.u-star; .u-slot; .u-clear-phone (rule 542).
+  .u-quiet; .u-price (.u-short red); .u-gain/.u-loss; .u-danger (a job's danger: 1 to 3 RED stars and its word, never skulls); .u-stars>.u-star; .u-slot; .u-clear-phone (rule 542).
 - THE GATE: gates/ui_standard_gate.js counts every off-scale size on your screen as debt that only shrinks. Your screen's own
   mismatches, measured with pictures, follow in a second note from this lane.
 

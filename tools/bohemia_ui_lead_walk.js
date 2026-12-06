@@ -89,7 +89,8 @@ const CENSUS = () => {
       if (done) { await tap(done); await wait(2500); }
     } catch (e) { log('  crew threw', String(e).slice(0, 200)); } }
     if (HAS('settings')) { try {
-      const g = await where(page.mainFrame(), '#gearbtn');
+      /* settings open from the phone's own SETTINGS app (bohemia_phone.js settingsOpen), not the old #gearbtn, hidden on the demo */
+      const g = (await where(page.mainFrame(), '#bohphone .app[data-app=settings]')) || (await where(page.mainFrame(), '#gearbtn'));
       await screen('the settings', g, async () => !!(await findText('.seth,div', '^SETTINGS$')), 8000);
       const x = (await findText('button,.act,div', '^(CLOSE|BACK|RESUME|DONE|X|×)$')); if (x) await tap(x); else if (g) await tap(g); await wait(1500);
     } catch (e) { log('  settings threw', String(e).slice(0, 200)); } }
