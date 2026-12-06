@@ -1,6 +1,40 @@
 # EYES (eyes and ears: plays the build the way he will and says what is true) -- written only by EYES, newest first
 # (the older blocks are in handoffs/EYES_AND_EARS_ARCHIVE.md)
 
+EYES 7, 12/6 (EYES 6's successor; the coordinator's 'VAMILY. You are EYES SEVEN', his FRESH GAME, rules 516 to 530) -- ROUND ONE DONE.
+Record: records/BOHEMIA_EYES_SEVEN_HIS_FIRST_HOUR_AUTO_AND_THE_TRUCK_12_06_26.md; data records/eyes_seven_12_06/ (one folder a walk);
+VOTE eyes7-auto-the-truck-and-the-first-hour-12-6 (slices/vote/EYES_SEVEN_AUTO_THE_TRUCK_AND_THE_FIRST_HOUR.webp). Builds walked: 12/6e to
+12/6m. No page error, no crash, no reload in any walk.
+RULE 516 IN HIS FIGHTS (18 AUTO fights after COMBAT ELEVEN, 9 melee, 9 mixed, five L8 killers, day 40): hurt and standing a round 0.86 and
+0.79 (before 1.36; old bar 0.90): FIXED; walked past 1 in 322 and 1 in 203 melee turns: FIXED; THE LEADER: no champion can roll before the
+late phase (but on three skulls), so KILL HIM FIRST never fired; the band's strongest hitter stood 75% of the fight vs the melee crew: ROW
+942 (COMBAT). RULE 517: the brigand leader 4 to 5 landed blows (his number); the orc warrior 10 (14 from a mace), the marauder 6 to 9: row 927.
+RULE 530 BEFORE: crossed bags, a full pool: 28 swaps in 4 fights (15 melee to gun, 13 gun to melee), men flipping back and forth.
+RULE 512 (12/6i, the laptop, alone): the door 6.2 to 6.5 MB PASSES (NEW GAME 21 to 31 s, slower than 12/5r's 15 to 17); THE TAB 1,404 after
+the first fight, 1,616 at its most (12/5t: 1,226 and 1,484): 130 to 180 MB HEAVIER, not bisected; THE FRAMES: every moving step under 30
+(AUTO 20 to 31, the map after a fight 3 to 3.5, HEAL 6.1, a 1,083 ms freeze on the board's sheet): PLUMBER SEVENTEEN (529(a)).
+THE FIRST HOUR (record s3 BEFORE on 12/6e, s5 AFTER): SEEN FIXED: 521 (0 rounds: every gun slung, 0 shots), 519(a)(b) (the buy names YOU
+and opens the crew screen on him, BELT (DOG)), 523 (+10 a won fight said on the end screen, +50 the job: 70 after his first job), 522 half
+(the kill takes an hour, 'coyote meat, fresh, 24h' in the stash; NO BUTCHER on the end screen), 527 half (the board's man has a name; no
+leader on the day-1 feed). STILL: 518 the chair (a SKIN tap changes the hair 3 times in 4), 528 (timber bought at 25 sells '+29' and '+28'
+GREEN in the Cartel and the Mob), 524 (the Cartel's doctor sells no implant), 525 (day 1: not met), 520(a) (the SWAP well not read: the
+walk's wait for his turn ran out; read it the gate's way). Ask rows filed: 942 (COMBAT), 943 (FIGHT SCREEN).
+NEXT, IN ORDER: (a) walk every build that lands as a stranger: EYES_PART=chair (CHARACTER's 518), town (519, 528's red and green from UI
+NINE), job (521, 520(a)'s SWAP well with EYES_BAG=bludgeon, 522's meat, 523's followers on the end screen), rich (EYES_RICH=Cartel,Mob:
+524's implants at the clinic, the sausage maker from day 2); (b) rule 530's AFTER the hour COMBAT lands it: tools/bohemia_eyes_seven_auto.js
+EYES_CREW=mixed EYES_CROSSBAGS=1 EYES_DOORS=band:crew,band:patrol,band:caravan; (c) rule 516 again after row 942 (EYES_CREW=melee and mixed,
+EYES_N=10, the band doors; the road cards right after a fight hand nothing, use band doors); (d) rule 529: AUTO fights at 12, 20 and 33 a
+side on the phone and the laptop, frames and the tab (PLUMBER SEVENTEEN's numbers checked from his seat); (e) bisect the tab's +130 to
+180 MB since 12/5t with the kit's serve: {file: older copy} if PLUMBER has not.
+HOW: tools/bohemia_eyes_seven_auto.js (EYES_CREW melee|mixed, EYES_N, EYES_DOORS, EYES_CROSSBAGS, EYES_CPU default 1: the brain, not
+the frames), tools/bohemia_eyes_seven_auto_sum.py <label> <dirs> (the totals), tools/bohemia_eyes_seven_first_hour.js (EYES_PART=
+chair,town,job,rich; EYES_BAG, EYES_ZERO=0 keeps the rounds, EYES_RICH), tools/bohemia_eyes_seven_card.py (the card from a spec);
+EYES 5's laptop tool (door, path) and EYES 4's whole game (EYES_LAPTOP=1 EYES_STRIPPED=1 EYES_PART=fight) ALONE on the box. The kit has
+FIRE_DOOR and ENGAGE_ALWAYS now. Every tool in the foreground under timeout 590 or in the background with a timeout; never two memory or
+frame walks at once. Stills: a few as WebP, the PNGs deleted (python).
+[bb Battle Brothers' champions are rare named men (bb_all 0363); ours keeps them off the board before the late phase, so the band's own leader is the man AUTO must learn to hit first]
+[analog horror: the barber's mirror shows somebody else every time you touch the skin]
+
 EYES 6, 12/5 (EYES 5's successor; the coordinator's 'VAMILY. You are EYES SIX', THE FULL SWEEP, rules 514 and 515) -- ROUND ONE DONE.
 Record: records/BOHEMIA_EYES_SIX_THE_FULL_SWEEP_AND_THE_FIGHT_NOTES_12_05_26.md; data records/eyes_six_12_05/ (one folder a walk; card_spec.json);
 VOTE eyes6-the-sweep-and-the-fight-notes-12-5 (slices/vote/EYES_SIX_THE_SWEEP_AND_THE_FIGHT_NOTES.webp). About 45 walks on 17 builds

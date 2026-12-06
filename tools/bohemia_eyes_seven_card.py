@@ -45,10 +45,10 @@ for i, c in enumerate(spec['charts']):
         for k2, t in enumerate(wrap(lab, F(12), bw - 8)[:3]): d.text((bx, gy1 + 4 + k2 * 14), t, font=F(12), fill=DIM)
     if c.get('line'):
         ly = gy1 - (gy1 - gy0) * c['line'][0] / top
-        d.line([gx0, ly, gx1, ly], fill=GREEN, width=2); d.text((gx1 - d.textlength(c['line'][1], font=F(12)), ly - 16), c['line'][1], font=F(12), fill=GREEN)
+        d.line([gx0, ly, gx1, ly], fill=GREEN, width=2); d.text((gx1 - d.textlength(c['line'][1], font=F(12)), ly + 3), c['line'][1], font=F(12), fill=GREEN)
 y += ch + 14
 # the panels: stills with captions
-pw = (W - 48 - 16 * (len(spec['panels']) - 1)) // max(1, len(spec['panels'])); ph = 260
+pw = (W - 48 - 16 * (len(spec['panels']) - 1)) // max(1, len(spec['panels'])); ph = spec.get('panelH', 330)
 for i, p in enumerate(spec['panels']):
     x0 = 24 + i * (pw + 16)
     d.rectangle([x0, y, x0 + pw, y + ph + 92], outline=(70, 64, 56))

@@ -215,10 +215,14 @@ const FEED_RE = /\b(leader|boss|met|meet|meeting|deal|trade[sd]?|feud|married|ma
       await wait(3000);
       const kills = await C().evaluate(() => { try { const cv = document.getElementById('cv').getBoundingClientRect(); return (BohemiaCarcass.hits() || []).map(h => { const b = h.box || h; return b && b.w ? { x: cv.left + (b.x + b.w / 2) * cv.width / CVW, y: cv.top + (b.y + b.h / 2) * cv.height / CVH, w: Math.round(b.w * cv.width / CVW), h: Math.round(b.h * cv.height / CVH) } : null; }).filter(Boolean); } catch (e) { return 'THREW ' + e; } }).catch(e => 'THREW ' + e);
       note.job.kills = kills; const fb = await k.box(C());
+      const clock = async () => C().evaluate(() => ({ day: DAY.day, min: Math.round(DAY.min) })).catch(() => null);
+      note.job.clockBeforeKill = await clock();
       if (Array.isArray(kills) && kills.length) { const h = kills[0];
         await step('a finger on the kill on the map (' + h.w + ' x ' + h.h + ' px)', { x: fb.x + h.x, y: fb.y + h.y }, null, 0, async () => ({ last: await C().evaluate(() => JSON.parse(JSON.stringify(BohemiaCarcass.last() || null))).catch(() => null), state: await C().evaluate(() => JSON.parse(JSON.stringify(BohemiaCarcass.state() || null))).catch(() => null) }));
         await wait(2500); }
+      await wait(4000); note.job.clockAfterKill = await clock();
       const food1 = await store('bohemia.supplies.v1'), bag1 = (await store('bohemia.bag.v1') || []).filter(Boolean).map(x => x.name || x.id);
+      note.job.meatTiles = (await store('bohemia.bag.v1') || []).filter(x => x && /meat|cut|sack|ham|venison/i.test((x.name || '') + ' ' + (x.id || ''))).map(x => ({ name: x.name, id: x.id, at: x.at || x.made || null, hours: x.hours || x.left || null }));
       note.job.meat = { foodBefore: food0 && food0.food, foodAfter: food1 && food1.food, stashNew: bag1.filter(x => bag0.indexOf(x) < 0), barAfter: await bar() }; saveNote();
       log('  (522) THE MEAT: food', note.job.meat.foodBefore, '->', note.job.meat.foodAfter, '| new in the stash', JSON.stringify(note.job.meat.stashNew));
       await feed('after the fight');
@@ -247,37 +251,42 @@ const FEED_RE = /\b(leader|boss|met|meet|meeting|deal|trade[sd]?|feud|married|ma
     if (HAS('rich')) {
       /* SEEDED (the map's own door, loopOpenTown): a richer town with an open clinic (EYES_RICH, default Cartel: its clinic is open on K7QM9X):
          (524) the clinic's sheet; (528) the stall: the carried good's SELL box here (the number, its colour, what he paid) */
-      const nm = process.env.EYES_RICH || 'Cartel';
+      note.rich = {};
+      for (const nm of (process.env.EYES_RICH || 'Cartel').split(',')) {
       try { if (await C().evaluate(() => !!LOOP.open)) { const lb = await leaveBtn(); if (lb) { await tap(lb); await wait(3000); } } } catch (e) {}
       await C().evaluate((nm) => { const b = ctBases()[nm]; if (!b) return; try { loopOpenTown({ name: nm, x: b.x | 0, y: b.y | 0, tier: mapTierOf(nm) }); } catch (e) {} }, nm);
       await until(async () => C().evaluate(() => !!(LOOP.frame && LOOP.frame.style.display === 'block' && LOOP.open)).catch(() => false), 30000); await wait(4500);
       const mix = await (async () => { const s = await settle(); return s ? s.f.evaluate(() => window.__TOWN_MIX_HERE ? JSON.parse(JSON.stringify({ place: __TOWN_MIX_HERE.place, boxes: __TOWN_MIX_HERE.boxes, boarded: __TOWN_MIX_HERE.boarded })) : null).catch(() => null) : null; })();
-      note.rich = { town: nm, mix };
+      const card = await C().evaluate(() => { const rc = document.getElementById('roadcard'); return rc && rc.offsetParent !== null ? rc.innerText.replace(/\s+/g, ' ').slice(0, 600) : null; }).catch(() => null);
+      const meetUp = await C().evaluate(() => !!(window.MEET && MEET.up)).catch(() => false);
+      note.rich[nm] = { town: nm, mix, card, meetUp, day: await C().evaluate(() => DAY.day).catch(() => null) };
+      if (card) { await step(nm + ': a card on walking in', null, null, 0, async () => ({ card })); const cb = await where(C(), '#roadcard button'); log('  ' + nm + ' card:', card.slice(0, 300)); if (cb) { await tap(cb); await wait(2000); } }
       await step('the town of ' + nm + ' (SEEDED)', null, null, 0, async () => mix);
       const cl = await building('clinic');
       if (cl) { await step(nm + ': a finger on the clinic', cl, async () => !!(await sheet()), 12000, async () => ({ sheet: await sheet() }));
-        const cs = await sheet(); note.rich.clinic = { sheet: cs, implantWords: cs ? (cs.match(/implant|cyber|knee|arm\b|eye\b|pacemaker|cochlear|surgeon|chrome|part\b/gi) || []) : null }; await closeSheet(); }
-      else note.rich.clinic = 'no clinic to tap in ' + nm;
+        const cs = await sheet(); note.rich[nm].clinic = { sheet: cs, implantWords: cs ? (cs.match(/implant|cyber|knee|arm\b|eye\b|pacemaker|cochlear|surgeon|chrome|part\b/gi) || []) : null }; await closeSheet(); }
+      else note.rich[nm].clinic = 'no clinic to tap in ' + nm;
       const sb = await building('stall');
       if (sb) { await step(nm + ': a finger on the stall', sb, async () => !!(await sheet()), 12000, async () => ({ sheet: (await sheet() || '').slice(0, 600) }));
         const s1 = await settle();
-        note.rich.trade = s1 && await s1.f.evaluate(() => [...document.querySelectorAll('#stallgoods .tgline')].map(l => { const sb = [...l.querySelectorAll('button')].filter(x => /^Sell/i.test(x.getAttribute('aria-label') || ''))[0]; const sp = sb && sb.querySelector('.sp');
+        note.rich[nm].trade = s1 && await s1.f.evaluate(() => [...document.querySelectorAll('#stallgoods .tgline')].map(l => { const sb = [...l.querySelectorAll('button')].filter(x => /^Sell/i.test(x.getAttribute('aria-label') || ''))[0]; const sp = sb && sb.querySelector('.sp');
           return { good: l.dataset.good, made: l.dataset.made, have: l.dataset.have, buy: l.dataset.buy, sell: l.dataset.sell, text: sp ? sp.textContent.trim() : null, colour: sp ? getComputedStyle(sp).color : null, cls: sb && sb.className, aria: sb && sb.getAttribute('aria-label') }; })).catch(e => 'THREW ' + e);
-        const stash = await store('bohemia.bag.v1'); note.rich.paid = Array.isArray(stash) ? stash.filter(it => it && it.paid != null).map(it => ({ what: it.name || it.id, paid: it.paid, from: it.from })) : null;
-        await step(nm + ': the trade goods\' SELL boxes', null, null, 0, async () => ({ trade: note.rich.trade, paid: note.rich.paid }));
-        log('  (528) IN', nm, ': the SELL boxes', JSON.stringify(note.rich.trade).slice(0, 700), '| what he paid', JSON.stringify(note.rich.paid));
+        const stash = await store('bohemia.bag.v1'); note.rich[nm].paid = Array.isArray(stash) ? stash.filter(it => it && it.paid != null).map(it => ({ what: it.name || it.id, paid: it.paid, from: it.from })) : null;
+        await step(nm + ': the trade goods\' SELL boxes', null, null, 0, async () => ({ trade: note.rich[nm].trade, paid: note.rich[nm].paid }));
+        log('  (528) IN', nm, ': the SELL boxes', JSON.stringify(note.rich[nm].trade).slice(0, 700), '| what he paid', JSON.stringify(note.rich[nm].paid));
         /* sell the carried good with a double tap: what the strip says */
-        const mine = Array.isArray(note.rich.trade) ? note.rich.trade.find(t => +t.have > 0) : null;
+        const mine = Array.isArray(note.rich[nm].trade) ? note.rich[nm].trade.find(t => +t.have > 0) : null;
         if (mine) { const hb = await s1.f.evaluate((g) => { const l = document.querySelector('#stallgoods .tgline[data-good="' + g + '"]'); const b = l && [...l.querySelectorAll('button')].filter(x => /^Sell/i.test(x.getAttribute('aria-label') || ''))[0]; if (!b) return false; b.setAttribute('data-eyes-sell', '1'); return true; }, mine.good).catch(() => false);
           const h = hb && await s1.f.$('[data-eyes-sell="1"]'); const bb = h && await h.boundingBox();
           if (bb) { const P = { x: bb.x + bb.width / 2, y: bb.y + bb.height / 2 }; await tap(P); await wait(900);
-            note.rich.sellOnce = await s1.f.evaluate(() => ((document.querySelector('.st-what') || {}).innerText || '').replace(/\s+/g, ' ').slice(0, 300) + ' | ' + ((document.querySelector('.ss-said') || {}).innerText || '')).catch(() => null);
+            note.rich[nm].sellOnce = await s1.f.evaluate(() => ((document.querySelector('.st-what') || {}).innerText || '').replace(/\s+/g, ' ').slice(0, 300) + ' | ' + ((document.querySelector('.ss-said') || {}).innerText || '')).catch(() => null);
             await tap(P); await wait(200); await tap(P); await wait(1600);
-            note.rich.sold = await s1.f.evaluate(() => ((document.querySelector('.ss-said') || {}).innerText || '').replace(/\s+/g, ' ').slice(0, 300)).catch(() => null);
-            await step(nm + ': the carried ' + mine.good + ' sold (a tap, then a double tap)', null, null, 0, async () => ({ once: note.rich.sellOnce, sold: note.rich.sold })); } }
+            note.rich[nm].sold = await s1.f.evaluate(() => ((document.querySelector('.ss-said') || {}).innerText || '').replace(/\s+/g, ' ').slice(0, 300)).catch(() => null);
+            await step(nm + ': the carried ' + mine.good + ' sold (a tap, then a double tap)', null, null, 0, async () => ({ once: note.rich[nm].sellOnce, sold: note.rich[nm].sold })); } }
         await closeSheet(); }
       await feed('in ' + nm); saveNote();
-    }
+      try { const lb = await leaveBtn(); if (lb) { await tap(lb); await wait(3000); } } catch (e) {}
+      } }
   } catch (e) { log('STOPPED:', String(e.stack || e).slice(0, 300)); note.stopped = String(e).slice(0, 200); }
   note.leaderishPosts = note.feed.filter(f => f.leaderish).length; saveNote();
   log('THE FEED:', note.feed.length, 'posts,', note.leaderishPosts, 'with a leader\'s word:', JSON.stringify(note.feed.filter(f => f.leaderish).map(f => f.post)).slice(0, 600));

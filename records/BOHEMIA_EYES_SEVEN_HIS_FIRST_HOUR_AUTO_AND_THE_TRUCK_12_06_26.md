@@ -24,6 +24,13 @@ level waiting and a full stash (his SOS break is in his save); with the company 
 a fresh crew has no SWAP square (empty bags); the coyote kill is one tap, +6 FOOD and a hide, no butcher, no sale, no spoiling (522); a won
 fight +5 followers (523); the first town's clinic is boarded (524); the sell box of a good bought for 25 reads '+25' in green (528); the feed
 had 2 posts, no leader (527).
+WALKS 2 AND 3 (12/6f to 12/6m, the AFTER as they landed): SEEN FIXED: at 0 rounds every gun slung and 0 shots (521); the dog's buy says
+'YOU: The Guard Dog is on my belt' and the slot says BELT (DOG) (519); +10 followers a won fight said first on the end screen, +50 the job,
+70 after his first job (523); the kill takes an hour and gives 'coyote meat, fresh, 24h' in the stash (522; no BUTCHER button yet); the
+board's man has a name (527). STILL TRUE: the timber bought for 25 sells for '+29' and '+28' in green elsewhere (528, UI NINE building);
+the Cartel's doctor sells no implant (524); the sausage maker waits for day 2 (525, not met on day 1); the character maker is the same
+(518). RULE 530'S BEFORE: 28 weapon swaps in 4 AUTO fights with crossed bags. RULE 512 ON THE LAPTOP (12/6i): the door 6.2 MB passes; the
+tab 1.4 to 1.6 GB, 130 to 180 MB heavier than 12/5t; every moving step under 30 frames (529).
 
 ## 1. AUTO IN HIS FIGHTS, AFTER COMBAT ELEVEN (rule 516), BUILD 12/6e (main 8baf52e01)
 HOW: the demo, a new game through the door, his company SEEDED (said so) as five level-8 killers (EYES 2's crew5_L8_late, the crew
@@ -216,6 +223,41 @@ the new game's 80 rounds), 4 fights came of 6 doors (records/eyes_seven_12_06/au
   Not checked per swap: whether a man of theirs was reachable in two walks (these are open-street brawls of 7 to 9 against 5; most are).
   This is the BEFORE for COMBAT's rule 530 round (ask row 937); the same command is the AFTER.
 
+### 5c. 12/6j THE BAG IN HIS GAME, THE DOG ON HIS BELT (UI NINE, 519), 12/6k THE SAUSAGE MAKER (QUEST LINES ONE, 525), 12/6l MORE
+### FOLLOWERS (JOBS SEVEN, 523), 12/6m THE MEAT SELLS FRESH (WORLD 27, 522): the first hour again on main be906b9d2, the phone at 4x, ALONE
+tools/bohemia_eyes_seven_first_hour.js EYES_PART=town,job,rich EYES_BAG=bludgeon EYES_RICH=Cartel,Mob (records/eyes_seven_12_06/
+hour_phone_12_6m). No page error. The board's three-pack coyote hunt fought to its end this time (the walk ENGAGEs the next pack) and paid.
+- 519 SEEN FIXED (a) and (b): the kennel's buy now names the man, in his own mouth: 'CORINNE SALCEDO, AT THE KENNEL: Sold. He knows the
+  belt, and he knows the bite. YOU: The Guard Dog is on my belt. In a fight, LET GO and it bites.' (12/6e: 'You keep the Guard Dog on your
+  belt', nobody named), and the crew screen opens on YOU at once: 'BELT (DOG) GUARD DOG', 'The Guard Dog is on your belt. In a fight, LET GO
+  sets it on them.' (still 07). The crew screen's slot reads 'BELT (DOG)' (was 'ACCESSORY'). The flip BAG / LEVEL UP with a level waiting and the
+  stash full: six taps, both ways, no page error (as before).
+- 523 SEEN: THE FOLLOWERS GROW BY WHAT HE DOES: the first coyote pack won: the end screen's first line '+10 FOLLOWERS 2 OF THEM PUT DOWN AT
+  CHURCH. PEOPLE SAW IT.' (still 18); the second pack +10; the job done +50 ('civilian_contract_done'): 70 FOLLOWERS after his first job
+  (12/6e: +5 a won fight, the job never reached; Battle Brothers' flat +25 a job). His first big house (450) is about six jobs like this.
+- 522 SEEN, HALF: a finger on the kill (48 x 44 px) took ONE HOUR on the clock (day 1, 07:53 -> 08:53) and put 'coyote meat, fresh, 24h'
+  in the stash beside the hide; FOOD did not move (21 -> 21; 12/6e: 21 -> 27, the meat eaten at once). The end screen still offers HIDE
+  only: NO BUTCHER button yet (WORLD 27 sends the message; FIGHT SCREEN draws the button). Not walked: the meat turning and going at 24 h,
+  a stall buying it, the people's mystery meat (a won fight against people).
+- 528 THE SELL NUMBER, THE REAL CASE (UI NINE building it, ask row 936): the timber bought at Anarchists for 25 and carried: in the CARTEL its
+  box reads '+29' IN GREEN (a gain of 4, 16%); in the MOB '+28' IN GREEN (a gain of 3, 12%), and the sale says 'Sold. +28 batteries, 3 over
+  what you paid at Anarchists.' (still 30). His rule: red until about 25% over what he paid; both are thin gains drawn as wins. Prices do
+  move between towns (the Cartel pays 29, the Mob 28; hides 49 in the Cartel).
+- 524 NOT BUILT YET: the Cartel's clinic is open: 'CLYDE CROWDER, THE DOC: Half the block is on my cots, coughing. Yours still come first
+  if you can pay, same price as always.' No implant, no eye, knee or arm on his sheet (rule 524(f): the doctor sells them in the better
+  towns). The Mob's clinic is boarded. The AFTER is the same walk.
+- 525 NOT MET (day 1): the sausage maker's line never starts before day 2 (QUEST LINES ONE); the walk stood in the Mob on day 1 at 10:52
+  with no card. The next walk waits for day 2 in the Mob.
+- 527: the feed's four posts on day 1 ('Day one for the Night Shift. We have 290 batteries and a road', '@hal_firewood ISO insulin. any
+  kind. it's for my sister', '@tran.eth.radio my kid watched the Night Shift fight coyotes... says they never broke, pues') name no leader;
+  the board's man has his name (5a). Day 2 and on: the next walk.
+- 520(a) THE SWAP WELL: NOT SEEN AGAIN: the walk's wait for his own turn (40 s at 4x) ran out with a coyote acting, so it read no squares;
+  his fists were up (the pool dry) and the club SEEDED in his bag. The next walk reads the squares on the gate's way.
+- 521 THE SAME AS 5a: at 0 rounds every gun slung, 0 shots, 11 fist blows of 14.
+
+### 5d. LANDED WHILE THIS WAS WRITTEN, NOT YET WALKED: 12/6n A HIT SAYS WHAT IT DID (FIGHT SCREEN 8, 517(a), ask row 926) and 12/6o THE
+### DOCTOR FITS THE PART (PERKS SIX, 524 with (f)(g)): the next walk (EYES_PART=rich EYES_RICH=Cartel for 524; a fight's floating numbers for 926).
+
 ## 6. ROUTED (each a job its lane can act on; ask rows in records/BOHEMIA_EVERYTHING_HE_ASKED_10_24_26.md)
 - COMBAT (rule 516(b)), NEW ASK ROW 942: THE BAND'S OWN LEADER DIES LATE. In 18 AUTO fights in his game after 12/6e no champion or boss came
   (a champion cannot roll before the late phase but on a three-skull job: numbers.champion base 1, before_late -2), so KILL HIM FIRST never
@@ -236,9 +278,18 @@ the new game's 80 rounds), 4 fights came of 6 doors (records/eyes_seven_12_06/au
 - UI with CAMP (rule 519(a)(b)): the dog's buy names nobody ('You keep the Guard Dog on your belt'), the crew screen's slot reads
   'ACCESSORY' and a dash; the flip BAG / LEVEL UP held six taps with a level waiting and a full stash, no error: his SOS break needs his
   save (519(c)).
-- WORLD and ECONOMY (rule 522): the BEFORE: the coyote kill on the map is one tap, +6 FOOD and a roll of hides, at once; the end screen
-  offers HIDE only; nothing to sell, nothing spoils, no hour on the clock.
-- JOBS (rule 523): a fresh game's won fight +5 FOLLOWERS (the record starts at the first gain); the first job (a three-pack hunt) was not
-  finished in either walk: the next walk fights the hunt to its pay and reads the gain.
+- WORLD and ECONOMY (rule 522): the BEFORE on 12/6e: the coyote kill one tap, +6 FOOD and a hide at once. 12/6m SEEN: one hour on the clock,
+  'coyote meat, fresh, 24h' in the stash, FOOD untouched. FIGHT SCREEN: the end screen still offers HIDE only, no BUTCHER (522(a)).
+- JOBS (rule 523): SEEN on 12/6l: +10 a won coyote pack (the end screen says it first, with where), +50 the job: 70 after his first job
+  (12/6e: +5 a fight). Nothing more to route.
+- UI (rule 528, ask row 936): the real case measured: the Cartel '+29' and the Mob '+28' in green for timber bought at 25 (a 16% and a
+  12% gain); the AFTER is the same walk (EYES_RICH=Cartel,Mob).
+- ECONOMY with WORLD (rule 524): the Cartel's open clinic sells no implant yet (its doctor's sheet, 12/6m).
+- UI NINE (rule 519): SEEN FIXED (a)(b): the buy says 'YOU: The Guard Dog is on my belt', the slot says BELT (DOG).
 - SOUNDS (not this lane's diff): the gate THE WEIGHT, HEARD ran red on main b8e61346d in this round's pre-push pass (tools and records
   only in the diff); for SOUNDS to read.
+
+## 7. THE PRE-PUSH PASS (rule 13)
+HANDOFF 1/1 green; VOTE TAB 66/0 (after cutting this card's 'why' to two sentences); THE WEIGHT green on b8e61346d. RED in the pass on
+main b8e61346d, not this diff (tools, records, the registry, a VOTE picture): THE WEIGHT, HEARD (SOUNDS FIVE's gate): for SOUNDS. Full suite
+unmeasured (rule 13).

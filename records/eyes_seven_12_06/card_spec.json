@@ -1,0 +1,159 @@
+{
+ "title": "YOUR AUTO NOW GANGS UP AND NOBODY WALKS PAST, BUT YOUR CREW KILLS THE BAND'S LEADER LAST. AND YOUR FIRST HOUR, PLAYED AS A STRANGER.",
+ "sub": "EYES 7, 12/6: 18 AUTO fights in the demo you play, your first hour three times as a stranger (builds 12/6e to 12/6m), and the cheap laptop. No crash, no page error.",
+ "charts": [
+  {
+   "title": "Enemies hurt but still standing, each round (lower is better)",
+   "unit": "",
+   "line": [
+    0.9,
+    "the old bar 0.90"
+   ],
+   "bars": [
+    [
+     "before the fix (20 fights)",
+     1.36,
+     "red"
+    ],
+    [
+     "the fix's own test",
+     1.5,
+     "amber"
+    ],
+    [
+     "your fights now: melee crew",
+     0.86,
+     "green"
+    ],
+    [
+     "your fights now: mixed crew",
+     0.79,
+     "green"
+    ]
+   ]
+  },
+  {
+   "title": "How much of the fight the band's leader stays up (lower is better)",
+   "unit": "%",
+   "line": null,
+   "bars": [
+    [
+     "melee crew",
+     75,
+     "red"
+    ],
+    [
+     "mixed crew",
+     51,
+     "amber"
+    ]
+   ]
+  },
+  {
+   "title": "Hits to drop them (your number: 4 to 5)",
+   "unit": "",
+   "line": [
+    5,
+    "your 4 to 5"
+   ],
+   "bars": [
+    [
+     "brigand leader",
+     4.5,
+     "green"
+    ],
+    [
+     "marauder",
+     7.5,
+     "amber"
+    ],
+    [
+     "orc warrior",
+     10,
+     "red"
+    ]
+   ]
+  },
+  {
+   "title": "Followers after your first job (a coyote hunt)",
+   "unit": "",
+   "line": null,
+   "bars": [
+    [
+     "before (12/6e): +5 a fight",
+     5,
+     "red"
+    ],
+    [
+     "now (12/6l): +10 +10 +50",
+     70,
+     "green"
+    ]
+   ]
+  }
+ ],
+ "panels": [
+  {
+   "img": "records/eyes_seven_12_06/hour_phone_12_6e/04_the_chair_four_single_taps_on_SKIN_then_a_double_t.webp",
+   "crop": [
+    0,
+    290,
+    390,
+    480
+   ],
+   "color": "red",
+   "caption": [
+    "CHARACTER MAKER: tap a skin and the hair and scars change too (3 of 4 taps). Pick one skin and only 6 whole men fit."
+   ]
+  },
+  {
+   "img": "records/eyes_seven_12_06/hour_phone_12_6m/30_Mob_the_carried_mountain_timber_sold_a_tap_then_a_.webp",
+   "crop": [
+    0,
+    540,
+    390,
+    260
+   ],
+   "color": "red",
+   "caption": [
+    "SELL NUMBER: timber bought for 25 sells for +28 in GREEN: only 3 profit drawn as a win. Still to fix."
+   ]
+  },
+  {
+   "img": "records/eyes_seven_12_06/hour_phone_12_6m/18_the_fight_on_AUTO_to_its_end_won_.webp",
+   "crop": [
+    0,
+    60,
+    390,
+    420
+   ],
+   "color": "green",
+   "caption": [
+    "FIXED: +10 FOLLOWERS on the end screen, +50 for the job. Zero bullets: zero shots, fists up."
+   ]
+  },
+  {
+   "img": "records/eyes_seven_12_06/hour_phone_12_6m/07_the_dog_bought_with_a_double_tap.webp",
+   "crop": [
+    0,
+    0,
+    390,
+    340
+   ],
+   "color": "green",
+   "caption": [
+    "FIXED: buy the dog and the crew screen opens on YOU: BELT (DOG), GUARD DOG. The coyote meat now goes in the stash: 'fresh, 24h'."
+   ]
+  }
+ ],
+ "lines": [
+  [
+   "THE CHEAP LAPTOP: first download 6.2 MB (under 10: good). Memory 1.4 to 1.6 GB, about 150 MB more than last round (goal 400). Moving on the map 3 to 4 frames a second, AUTO 20 to 31: under your 30.",
+   "red"
+  ],
+  [
+   "AUTO with a gun in a melee man's bag: 28 weapon swaps in 4 fights, flipping back and forth (rule 530, before its fix). Not built yet: implants at the doctor, the BUTCHER button. The sausage maker starts on day 2.",
+   "amber"
+  ]
+ ]
+}
