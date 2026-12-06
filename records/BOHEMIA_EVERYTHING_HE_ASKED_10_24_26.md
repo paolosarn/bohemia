@@ -962,3 +962,5 @@ Status: SHIPPED (on main and live), RUNNING (a lane is on it now), QUEUED (on a 
 | 933 | Did you fix it so mid-combat with no bullets I can't shoot? | 529(b): answered, BUILD 12/6f live | AMMO ONE (done) | SENT 12/6 |
 | 934 | You don't make it easy to track my bullets in combat | 529(c) | FIGHT SCREEN | SENT 12/6 |
 | 935 | In combat I want to see stamina bars over heads, for my team only | 529(d) | FIGHT SCREEN | SENT 12/6 |
+| 936 | Did you make that goods update already (the sell number red)? | 528: answered, UI NINE is building it, not live yet | UI NINE | SENT 12/6 |
+| 937 | On auto, a melee man shouldn't pull out the gun in his bag if he can reach someone in one or two moves; a gunman shouldn't pull out his melee until he runs out of ammo | 530 (after 394) | COMBAT next round | SENT 12/6 |
