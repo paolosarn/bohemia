@@ -17,6 +17,10 @@
       keeps each of the camp's people by the follower he is (__CAMP_FROM_FIGHT.men staff), the camp starts each follower where he stood
       in the fight (BohemiaCampLook.state().caravan from), and his cart's first reading in the set-up is there, never 900 px off the road;
       --plant (window.__CAMP_CARAVAN_OFF_ROAD in the camp's page: the way it was): red
+   C7 AT CAMP AT NIGHT, THEY HOLD (headless, CAMP SIX's NEXT (1) once COMBAT ELEVEN made the caravan stand still, archetypes.staff
+      stands_still): a crew finds him camped at night, played to its end on AUTO: every one of the camp's people still standing never
+      leaves the tile he started on, by his own piece of the camp, the whole fight (Battle Brothers' wagons never move); the fire is
+      not stood on; --plant lets them walk (stands_still off): red
    C6 THE DOOR (static): the alpha and the demo hand the fight BohemiaCamp.staff() and keep the staff id for the camp
    node gates/the_camp_is_the_caravan_gate.js [--plant] [--no-page]   (about 3 min; --no-page about 10 s) */
 'use strict';
@@ -64,6 +68,28 @@ console.log('THE CAMP IS THE CARAVAN (CAMP SIX)');
   }
   leg(all === n, '*** C2 AT CAMP, ALL OF THEM ***: a crew that finds him camped finds every one of the camp\'s people on the board', all + ' of ' + n + (why.length ? '; ' + why.slice(0, 2).join('; ') : ''));
   leg(own === n && behind === n, '*** C3 AT CAMP, BY HIS OWN PIECE ***: each within two tiles of his own piece of the camp, none in front of his front column', 'by his piece ' + own + ' of ' + n + ', behind his front column ' + behind + ' of ' + n + (why.length ? '; ' + why.slice(0, 2).join('; ') : '')); }
+
+/* C7: at camp at night, played out: the caravan holds its ground by its own pieces */
+{ const H = require(path.join(ROOT, 'tools/bohemia_fight_headless.js'));
+  const ctx = H.engine(PLANT ? { patch: r => r.replace('if (arche(u).stands_still) {', 'if (false) {') } : undefined), F = ctx.FIGHT, staff = freshCamp(['cook', 'scout', 'surgeon']);
+  let held = 0, n = 0, moves = 0; const why = [];
+  const PIECES = [[2.5, 6.5, 4.2, 7.3, 0.6, 4.1, 3.4, 9.2], [1.5, 5.5, 3.1, 4.2, 0.4, 7.6, 2.2, 8.8]];
+  for (const P of PIECES) for (const seed of [3, 4, 5]) {
+    n++; ctx.setSeed(seed);
+    const pieces = [{ sprite: 'fire', kind: 'fire', key: 'fire', u: P[0], v: P[1] }, { sprite: 'f_cook', kind: 'follower', key: 'f_cook', follower: 'cook', u: P[2], v: P[3] },
+      { sprite: 'f_scout', kind: 'follower', key: 'f_scout', follower: 'scout', u: P[4], v: P[5] }, { sprite: 'f_surgeon', kind: 'follower', key: 'f_surgeon', follower: 'surgeon', u: P[6], v: P[7] }];
+    F.setup({ auto: true, formation: null, seed, kind: 'suburb', night: true, deploy: false, company: [{ background: 'daytaler' }, { background: 'daytaler' }, { background: 'daytaler' }], cap: 12, staff,
+      party: { count: 5, faction: 'brigands', days: 4 }, camp: { pieces } });
+    const start = {}; F.S.units.filter(u => u.staff && F.onField(u)).forEach(u => { start[u.staffId] = [u.x, u.y]; });
+    let g = 0, walked = [];
+    while (!F.S.over && g < 200000) { const u = F.current(); if (!u) break; F.aiStep(u); g++;
+      F.S.units.forEach(q => { if (q.staff && start[q.staffId] && !q.dead && F.onField(q) && (q.x !== start[q.staffId][0] || q.y !== start[q.staffId][1])) { walked.push(q.staffId + '@' + q.x + ',' + q.y); start[q.staffId] = [q.x, q.y]; } }); }
+    moves += walked.length;
+    const fire = [Math.floor(P[0]), Math.floor(P[1])], onFire = F.S.units.some(q => q.staff && F.onField(q) && q.x === fire[0] && q.y === fire[1]);
+    if (!walked.length && !onFire && Object.keys(start).length === staff.length) held++; else why.push('seed ' + seed + ': walked ' + walked.slice(0, 4).join(' ') + (onFire ? ' ON THE FIRE' : '') + ' (' + Object.keys(start).length + ' on the board)');
+  }
+  leg(held === n, '*** C7 AT CAMP AT NIGHT, THEY HOLD ***: a crew finds him camped at night, played out on AUTO: the camp\'s people never leave their tiles by their own pieces, nobody on the fire',
+    held + ' of ' + n + ' fights, ' + moves + ' steps' + (why.length ? '; ' + why.slice(0, 2).join('; ') : '')); }
 
 /* C4: road fights, the caravan behind his line */
 { const ctx = engine(), F = ctx.FIGHT, staff = freshCamp(['cook', 'scout', 'surgeon', 'blacksmith']); let good = 0, n = 0; const why = [];
