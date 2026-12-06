@@ -11196,6 +11196,14 @@ GATES = [
      "like a town's picture, 12 of 12 plot middles on the glass under nothing, P1 planted (the old 551 px fit); L2 a real tap on a plot: BUILD along the "
      "bottom at most 70 percent of the glass, the footage above it the glass's width with the plot in it, nothing scrolls, every row 44 px, P2 planted "
      "(the old 12 px beside a 237 px sheet); upright L3 as it was (the footage whole, the desk stacked), P3 planted. About 40 s sideways, 30 s upright", True),
+    ('THE COOL PLACE', ['node', 'gates/the_cool_place_gate.js'],
+     "HOME BASE 9 gate, 12/6, VAMILY rule 535(b) (PAOLO 12/6: 'vacuum sealing a piece of meat... with just a straw in a Ziploc bag... maybe this "
+     "means something to us'; 535(b): sealed and kept cool, a cellar at his place, longer still; research records/BOHEMIA_HOME_BASE_THE_COOL_PLACE_12_6_26.md): "
+     "ENGINE C1 the cool places are the rows that name one (the water tank's pit cellar x2, the cold room x4, carcass.json meat_stash.cool), the best "
+     "standing sets the pace, sealed x1.5 more; C2 PUT takes only the meat, TAKE brings up the one that turns first, the hold kept. ON THE DEMO upright and "
+     "sideways, real taps: C3 the tank's sheet says the cellar and its days, PUT and TAKE at 44 px, along the bottom, the phone aside; C4 PUT; C5 a day on "
+     "the map's own clock: the stash's control cut gone, the cellar's cuts half a day left; C6 TAKE, their names true; C7 the cold room beside it sets x4; "
+     "P planted the hold at the stash's pace. About 2 minutes a way", True),
     ('THE TURF DRAFT IS THE SAME', ['node', 'gates/turf_draft_is_the_same_gate.js'],
      "HOME BASE 8 gate, 12/5, ask row 794, VAMILY rules 480(c), 495(a), 512: the second PLANT HERE froze the phone 857 to 897 ms at 4x and 432 ms of it was "
      "engine/bohemia_towns.js turf()'s draft scanning every block for every faction for every pick; the draft now keeps each faction's frontier. T1 on 8 "

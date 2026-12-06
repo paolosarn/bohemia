@@ -221,6 +221,22 @@ def make(bpy, P, IC, V, K, pl, HAND, rnd, beat=0):
         if full:
             P.cyl(bpy, 'tap_run', MX['running'], 0.012, 0.26 - beat * 0.08, (tx + 0.3, ty - tr - 0.22, 0.63 + beat * 0.04), verts=6)
             P.rod(bpy, 'overflow', MX['galv'], (tx - tr, ty, 2.2), (tx - tr - 0.3, ty, 2.0), 0.03, 6)
+        # HOME BASE 9 12/6 (VAMILY rule 535(b), records/BOHEMIA_HOME_BASE_THE_COOL_PLACE_12_6_26.md): THE PIT CELLAR at the stand's foot.
+        # A dry hole in the valley sits near 20 C; it is wet sacking that cools, so the tank's drip keeps it wet: a block curb round the
+        # pit, a dead chest freezer sunk to its lid for the box, sacking over the lid (dark where it is wet), a steel hatch leaning open
+        # on its hinge, a vent pipe with a turbine cap, and a drip line off the tank's tap onto the sacking.
+        cx, cy = tx - 0.15, ty - tr - 0.95
+        Bx('cellar_curb', MX['block'], cx - 0.75, cx + 0.75, cy - 0.42, cy + 0.42, 0, 0.14)
+        Bx('cellar_pit', MX['black'], cx - 0.62, cx + 0.62, cy - 0.3, cy + 0.3, 0.13, 0.145)
+        Bx('freezer_lid', MX['bone'], cx - 0.58, cx + 0.2, cy - 0.27, cy + 0.27, 0.14, 0.2)
+        sack_dry, sack_wet = hm('sacking', (128, 104, 72)), hm('sacking_wet', (70, 56, 40), 0.0, 0.55)
+        Bx('sacking', sack_wet if full else sack_dry, cx - 0.56, cx + 0.18, cy - 0.3, cy + 0.3, 0.2, 0.225)
+        Bx('sacking_hem', sack_dry, cx - 0.56, cx + 0.18, cy - 0.34, cy - 0.29, 0.06, 0.225)   # its edge hangs over the curb
+        P.box(bpy, 'cellar_hatch', MX['steel'], (0.42, 0.56, 0.03), (cx + 0.48, cy + 0.02, 0.38), rot=(0, math.radians(-62), 0))   # leaning open
+        P.rod(bpy, 'hatch_hinge', MX['galv'], (cx + 0.24, cy - 0.28, 0.17), (cx + 0.24, cy + 0.3, 0.17), 0.02, 6)
+        P.rod(bpy, 'cellar_vent', MX['galv'], (cx + 0.62, cy + 0.32, 0.14), (cx + 0.62, cy + 0.32, 1.05), 0.045, 8)
+        P.cyl(bpy, 'vent_cap', MX['tin'], 0.1, 0.12, (cx + 0.62, cy + 0.32, 1.1), verts=10)
+        P.rod(bpy, 'drip_line', MX['plastic'], (tx + 0.3, ty - tr - 0.2, 0.74), (cx + 0.05, cy, 0.24), 0.012, 6)
 
     # ---- SOLAR PANEL: a ground rack, the cabinet, the lamp --------------------------------------------------------------------
     def solar_panel(x, yf, st):

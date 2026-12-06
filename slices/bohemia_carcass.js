@@ -126,10 +126,13 @@
      gone, with one line */
   function cutName(it) { var h = Math.max(1, Math.ceil((it.fresh | 0) / 60)), w = V('words', {}), turning = (it.fresh | 0) <= V('meat_stash.turning_h', 6) * 60;
     return root.BohemiaMoneyWords.fill(turning ? (it.meat === 'mystery' ? w.mystery_turning : w.cut_turning) : (it.meat === 'mystery' ? w.mystery_fresh : w.cut_fresh), { label: it.label || 'beast', h: h }); }
+  /* one cut, 'mins' older: its minutes, its FRESH / TURNING mark, its name; false when it is gone. The one clock a cut keeps, wherever it
+     lies (the stash below; HOME BASE 9 12/6, rule 535(b): the cool place at his place ages its cuts here too, at its own slower pace) */
+  function age(it, mins) { it.fresh = (it.fresh | 0) - mins; if (it.fresh <= 0) return false;
+    it.turning = (it.fresh | 0) <= V('meat_stash.turning_h', 6) * 60; it.name = cutName(it); return true; }
   function spoil(mins) {
     var b = bagGet(), gone = 0, changed = false;
-    b = b.filter(function (it) { if (!it || it.kind !== 'meat') return true; it.fresh = (it.fresh | 0) - mins; changed = true;
-      if (it.fresh <= 0) { gone++; return false; } it.turning = (it.fresh | 0) <= V('meat_stash.turning_h', 6) * 60; it.name = cutName(it); return true; });
+    b = b.filter(function (it) { if (!it || it.kind !== 'meat') return true; changed = true; if (!age(it, mins)) { gone++; return false; } return true; });
     if (changed) bagPut(b);
     if (gone) { LAST.spoiled = (LAST.spoiled | 0) + gone; var W1 = V('words', {}); try { travelSay(root.BohemiaMoneyWords.fill(W1.spoiled, { cuts: gone === 1 ? W1.one_cut : root.BohemiaMoneyWords.fill(W1.n_cuts, { n: gone }) })); } catch (e) {} }
   }
@@ -393,7 +396,7 @@
   }
 
   root.BohemiaCarcass = {
-    draw: draw, tap: tap, hitAt: hitAt, tick: tick, arrived: arrived, fightHome: fightHome, take: take, spoil: spoil, cutItem: cutItem,
+    draw: draw, tap: tap, hitAt: hitAt, tick: tick, arrived: arrived, fightHome: fightHome, take: take, spoil: spoil, cutItem: cutItem, age: age, /* HOME BASE 9 12/6: the stash the cuts lie in, the one reader and writer of it here */ bag: bagGet, bagPut: bagPut, bagRoom: bagRoom,
     /* BOSSES FOUR 12/6: THE COLD's CHILL */ chill: chill, meatCuts: meatCuts,
     /* CAMP SEVEN (rule 522(e)): the camp's cook */ butcherMins: butcherMins, smoke: smoke, atCamp: atCamp, cook: cook,
     /* QUEST LINES ONE (rule 525): the mystery meat for a buyer who asks how fresh */ meatHeld: meatHeld, handMeat: handMeat,

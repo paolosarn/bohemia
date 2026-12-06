@@ -178,6 +178,7 @@ html body #sheet.hside.hstation.on #sbody>.who{grid-column:1;grid-row:1}
 html body #sheet.hside.hstation.on #sbody>.hlook{grid-column:2;grid-row:1;align-self:center}
 html body #sheet.hside.hstation .hlook .hlb{flex:0 0 auto;min-width:92px}
 html body #sheet.hside.hstation .acts,html body #sheet.hside.hstation .acts.two{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))!important;gap:6px;align-self:stretch!important}
+html body #sheet.hside.hstation .acts:not(.two) .act{flex-direction:column;align-items:flex-start;justify-content:center!important;gap:2px;min-width:0;padding-top:4px;padding-bottom:4px}html body #sheet.hside.hstation .acts:not(.two) .act>em{white-space:normal;border-left:0!important;padding-left:0!important;margin-left:0!important}   /* four across, the label over what it does, as the yard's choices sit (HOME BASE 9 12/6: the tank's PUT THE MEAT IN wrapped a word a line, CLEAR's line was cut) */
 #sheet.hside .who{gap:8px}
 #sheet.hside .face{width:48px;height:48px;flex:0 0 48px}
 /* the shelf and the bag: square slots, Battle Brothers' stash grid */
@@ -2576,13 +2577,28 @@ function homeThingSheet(k){
   var line = t.kind === 'build' ? ('The ' + String(t.name).toLowerCase() + (t.gift ? ', a gift from ' + t.gift : ', we put it up') + '. ' + (t.done ? 'It stands.' : 'It goes up tonight.') + (gives ? ' ' + gives.charAt(0).toUpperCase() + gives.slice(1) + '.' : ''))
                                 : (String(t.name) + ', from ' + (t.from || 'the road') + '. ' + (gives ? gives.charAt(0).toUpperCase() + gives.slice(1) + '.' : '') + (t.says && !gives ? ' ' + t.says : ''));   /* three lines on the glass: what the verb does is said where he uses it */
   line = line.replace(/\+1 food a day/, '+1 food and water a day');   /* rule 209: food and water are one count (the tank's line read 'food') */
+  var t0 = performance.now(), cool = t.kind === 'build' && t.done && row && row.cool ? homeCoolSheet(row.cool, k, t0) : null;   /* __THE_COOL_PLACE__ (HOME BASE 9, rule 535(b)) */
+  if(cool) line = S.homeCoolSay || (line + ' ' + cool.say); S.homeCoolSay = null;
   body.appendChild(speak('build', line));
   var acts = document.createElement('div'); acts.className = 'acts'; body.appendChild(acts);
-  var t0 = performance.now(), bm = act('BUILD MORE', 'the plan, what goes up', function(){ if(performance.now() - t0 < 450) return; openB('build'); }); bm.dataset.home = 'more'; acts.appendChild(bm);
+  var bm = act('BUILD MORE', 'the plan, what goes up', function(){ if(performance.now() - t0 < 450) return; openB('build'); }); bm.dataset.home = 'more'; acts.appendChild(bm);
   if(t.kind === 'build' && HF.on){ var cl = act('CLEAR ' + (t.lot + 1), 'it comes down, nothing back', function(){ if(performance.now() - t0 < 450) return; homeClear(t.lot); hide(); try{ homeDoors(); }catch(e){} }); cl.dataset.home = 'clear'; acts.appendChild(cl); }   /* __HIS_CAMERAS_AS_PROMISED__: the desk's CLEAR, on the thing itself (the feed picks no lot) */   /* the desk is one tap from any of his things; never the tap that opened this (measured 11/10 sideways: the sheet came up under the thumb and the same tap's click pressed BUILD MORE) */
-  window.__HOME_THING = { key: k, name: t.name, kind: t.kind, line: line };
+  if(cool) cool.acts.forEach(function(b){ acts.appendChild(b); });
+  window.__HOME_THING = { key: k, name: t.name, kind: t.kind, line: line, cool: cool ? cool.kind : null };
   show();
 }
+/* ==== __THE_COOL_PLACE__ (HOME BASE 9 12/6, VAMILY rule 535(b), records/BOHEMIA_HOME_BASE_THE_COOL_PLACE_12_6_26.md): on the sheet
+   of a build whose row names a cool kind (the water tank's pit cellar, the cold room), what it keeps and its two buttons. The hold and
+   its clock are the map's (BohemiaHomeMap.coolPut / coolTake / cool, the engine's rules); this draws them and says what happened. ==== */
+function homeCoolSheet(kind, k, t0){ var C = S.home && S.home.cool; if(!C) return null; var W = C.words || {}, HM = homeMap(), nH = (C.held || []).length;
+  var days = (C.daysOf && C.daysOf[kind]) || C.days, say = homeFill((W.says || {})[kind] || '', { days: days });
+  var put = act(W.put || 'PUT THE MEAT IN', C.stash ? homeFill(W.put_sub || '{n} FROM THE STASH', { n: C.stash }) : (W.put_none || 'NO MEAT IN THE STASH'), function(){ if(performance.now() - t0 < 450) return;
+    var r = HM && HM.coolPut ? HM.coolPut() : null; homeRefresh(); S.homeCoolSay = r && r.ok ? homeFill(W.put_done || 'Down it goes. It keeps {days} days.', { days: r.days }) : null; openB(k); }, !C.stash || !C.kind);
+  put.dataset.cool = 'put';
+  var take = act(W.take || 'TAKE THE MEAT', !nH ? (W.none_held || 'NOTHING DOWN THERE') : !C.room ? (W.take_full || 'THE STASH IS FULL') : homeFill(nH === 1 ? W.held_one : W.held, { n: nH, h: C.first }), function(){ if(performance.now() - t0 < 450) return;
+    var r = HM && HM.coolTake ? HM.coolTake() : null; homeRefresh(); S.homeCoolSay = r && r.ok ? (W.take_done || 'Up it comes. Sell it before it turns.') : null; openB(k); }, !nH || !C.room);
+  take.dataset.cool = 'take';
+  return { kind: kind, say: say, acts: [put, take] }; }
 (function(){ var db = drawBuilt; drawBuilt = function(s){ db.apply(this, arguments); try{ homeDrawThings(s); }catch(e){} }; })();
 function homeDrawThings(s){
   homeThingsHere().forEach(function(t){ if(t.kind === 'place'){ homeDrawKit(s, t); return; } if(t.kind === 'build' || !t.pic) return;

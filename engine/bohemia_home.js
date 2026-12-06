@@ -412,6 +412,39 @@
     Object.keys(D.builds).filter(ok).sort(function (a, b) { return cost(a) - cost(b); }).forEach(function (id) { if (out.length < 3) out.push(id); });
     return out;
   }
+  /* ---------------- THE COOL PLACE (HOME BASE 9 12/6, VAMILY rule 535(b): 'sealed and kept cool (... a cellar at his place) longer
+     still'; research records/BOHEMIA_HOME_BASE_THE_COOL_PLACE_12_6_26.md) ----------------
+     One hold at his place (rec.cool, a list of the stash's own cut items). A build whose row names a 'cool' kind (the shed's cellar,
+     the cold room) makes the hold a cool place while it stands; the best one standing sets the pace (K = carcass.json meat_stash.cool:
+     {cellar, coldroom, sealed}, ECONOMY's numbers). A cut down there keeps the one clock a cut keeps (ageFn, bohemia_carcass.js age),
+     its minutes divided by the pace. Pure. */
+  function coolKinds() { var out = {}; if (!D || !D.builds) return out; for (var id in D.builds) { var b = D.builds[id]; if (b && typeof b === 'object' && b.cool) out[id] = String(b.cool); } return out; }
+  function num(v) { return +(v && typeof v === 'object' ? v.value : v) || 0; }
+  /* the cool place standing: standing = the ids of the builds standing at his place; the slowest pace wins; null when none stands */
+  function coolHere(standing, K) {
+    var ks = coolKinds(), best = null; (standing || []).forEach(function (id) { var k = ks[id]; if (!k) return; var f = num(K && K[k]); if (f > 1 && (!best || f > best.pace)) best = { id: id, kind: k, pace: f }; });
+    return best; }
+  function coolPace(it, here, K) { if (!here) return 1; return here.pace * (it && it.sealed ? Math.max(1, num(K && K.sealed) || 1) : 1); }
+  function coolHeld(rec) { return (rec && rec.cool) || []; }
+  /* the stash's cuts in: what goes down (meat only) and what stays in the stash; refused with no cool place standing */
+  function coolPut(rec, bag, here) {
+    if (!rec || !planted(rec)) return { ok: false, why: 'NOT_PLANTED' }; if (!here) return { ok: false, why: 'NO_COOL_PLACE' };
+    var down = [], keep = []; (bag || []).forEach(function (it) { (it && it.kind === 'meat' ? down : keep).push(it); });
+    if (!down.length) return { ok: false, why: 'NO_MEAT' };
+    rec.cool = coolHeld(rec).concat(down); return { ok: true, n: down.length, bag: keep };
+  }
+  /* back up into the stash: the cut that turns first comes up first (to sell it first), as many as the stash has room for */
+  function coolTake(rec, room) {
+    var H = coolHeld(rec).slice().sort(function (a, b) { return (a.fresh | 0) - (b.fresh | 0); }), n = Math.max(0, Math.min(H.length, room | 0));
+    if (!H.length) return { ok: false, why: 'NOTHING_HELD', up: [] }; if (!n) return { ok: false, why: 'STASH_FULL', up: [] };
+    var up = H.slice(0, n); rec.cool = H.slice(n); return { ok: true, n: n, up: up };
+  }
+  /* the clock: every cut down there 'mins' older at the place's pace; what ran out is gone (counted) */
+  function coolAge(rec, mins, here, K, ageFn) {
+    var H = coolHeld(rec), gone = 0; if (!H.length || !(mins > 0) || typeof ageFn !== 'function') return 0;
+    rec.cool = H.filter(function (it) { if (ageFn(it, mins / coolPace(it, here, K))) return true; gone++; return false; });
+    return gone;
+  }
   function save(rec) { try { return JSON.stringify(rec); } catch (e) { return null; } }
   function load(txt, seed) {
     var r = null; try { r = JSON.parse(txt || 'null'); } catch (e) { r = null; }
@@ -424,7 +457,8 @@
               addResident: addResident, prizesFrom: prizesFrom, note: note, tell: tell, whoFor: whoFor, give: give, placeWaiting: placeWaiting, buildPlace: buildPlace, placesOf: placesOf, trainCost: trainCost, train: train, trained: trained, bill: bill, plan: plan, roadCheck: roadCheck, lotsOpen: lotsOpen, save: save, load: load,
               lookOf: lookOf, setLook: setLook, signText: signText, step: step, bestMan: bestMan, spots: spots, gives: gives, locks: locks, isOpen: isOpen,
               /* STAFF 3 (rule 499): one way judged, and how far along it is, for the camp book's earned followers */ wayMet: lockMet, wayHave: wayHave,
-              /* HOME BASE 7 (plan G) */ firstDesk: firstDesk };
+              /* HOME BASE 7 (plan G) */ firstDesk: firstDesk,
+              /* HOME BASE 9 (rule 535(b)) */ coolKinds: coolKinds, coolHere: coolHere, coolPace: coolPace, coolHeld: coolHeld, coolPut: coolPut, coolTake: coolTake, coolAge: coolAge };
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
   root.BohemiaHome = API;
 })(typeof window !== 'undefined' ? window : this);

@@ -242,7 +242,9 @@
       "worked": {
         "food": 1
       },
-      "line": "water, caught and kept"
+      "line": "water, caught and kept",
+      "cool": "cellar",
+      "_cool": "HOME BASE 9 12/6 (rule 535(b)): a pit cellar dug under the tank's stand, a dead chest freezer for a box under sacking the tank's drip keeps wet (a dry hole in the valley sits near 20 C; the wet sacking is what cools, research records/BOHEMIA_HOME_BASE_THE_COOL_PLACE_12_6_26.md); meat kept down there turns at carcass.json meat_stash.cool.cellar's pace"
     },
     "shed": {
       "cost": {
@@ -331,6 +333,8 @@
         "food": 2
       },
       "line": "nothing turns in here",
+      "cool": "coldroom",
+      "_cool": "HOME BASE 9 12/6 (rule 535(b)): its line was a promise the game did not keep (it gave food and kept nothing); meat kept in here turns at meat_stash.cool.coldroom's pace",
       "earned_by": "THE COLD's CHILL (BOSSES FOUR 12/6, rule 497: his compressor comes home; the garden's kind, the meat that would have turned in a day comes to the table)"
     },
     "solar": {
@@ -587,6 +591,23 @@
     "first_desk": { "_about": "plan G (HOME BASE 7 12/4): until his first build is booked, the desk opened on a lot shows THREE, these, the ones open (engine firstDesk fills from the cheapest open if a modder shuts one), and MORE for the whole desk; after a build is bought the sheet steps aside so he sees the lot taped off; words draft", "show": ["garden", "tank", "wall"], "line": "Food, water, a wall. Start there.", "more": "MORE", "more_sub": "{n} MORE" },
     "where": { "_about": "row 804 (HOME BASE 8 12/5, rule 497(c) 'the map can point to where'): said after a locked building's how line, the nearest way in he can meet, the way Battle Brothers' tavern tells it (who, how far, which way), from what he and the map already know (a boss only once found, never a hidden one); 'pinned' is said when his map got a pin there with the building's name; words draft", "boss": "{who} is {d} blocks {dir}.", "boss_near": "{who} is right next door.", "sign": "A sign about {who}, {d} blocks {dir}.", "hired": "{who} is in {town}'s hall this week, {d} blocks {dir}.", "met": "{who} is at {town}, {d} blocks {dir}.", "job": "{town}'s board has that work, {d} blocks {dir}.", "pinned": "On your map.", "none": "Nobody's said where yet. Ask on the road." },
     "facts": { "town": "{town} {d} BLOCKS", "next": "{town} NEXT DOOR", "no_town": "NO TOWN NEAR", "crew": "HELD BY {crew}", "nobody": "NOBODY HOLDS IT", "jobs": "{n} JOBS", "job": "1 JOB", "no_jobs": "NO JOBS", "_about": "plan A2 (HOME BASE 6 12/1): under the marks, the nearest town and how far (its board and its market) and whose streets, in their colour; HOME BASE 8 12/5: and how many jobs that town's board holds, once he has been in it (Battle Brothers: a town's contracts are read on its board, never from far off); words draft" }
+  },
+  "cool": {
+    "_about": "HOME BASE 9 12/6 (VAMILY rule 535(b)): the cool place at his place, said on the sheet of a build whose row names a 'cool' kind (the shed's cellar, the cold room). One hold at his place, the best cool place standing sets its pace (carcass.json meat_stash.cool). Words draft.",
+    "draft": true,
+    "says": { "cellar": "Under it, a pit cellar. The drip keeps the sacking wet. Meat keeps {days} days down there.", "coldroom": "The compressor runs off the panel. Meat keeps {days} days in here." },
+    "held": "{n} DOWN THERE, THE FIRST TURNS IN {h}H",
+    "held_one": "1 DOWN THERE, IT TURNS IN {h}H",
+    "none_held": "NOTHING DOWN THERE",
+    "put": "PUT THE MEAT IN",
+    "put_sub": "{n} FROM THE STASH",
+    "put_none": "NO MEAT IN THE STASH",
+    "take": "TAKE THE MEAT",
+    "take_sub": "{n} DOWN THERE",
+    "take_full": "THE STASH IS FULL",
+    "put_done": "Down it goes. It keeps {days} days.",
+    "take_done": "Up it comes. Sell it before it turns.",
+    "gone": "Down there {cuts} turned."
   },
   "unlocks": {
     "_about": "HIS PLACE GROWS BY WHAT HE DOES (HOME BASE 6 11/28, VAMILY rule 497; research records/BOHEMIA_HOME_BASE_EARNED_BUILDINGS_11_28_26.md). A FEW BASICS AT THE START: what a crew can put up on bare ground with what it carries ('start': true). EVERYTHING ELSE IS EARNED by what he does in the world, any one of its 'by' ways: 'boss' (that boss beaten: BohemiaBosses' own verbs, the thing the man ran), 'lives_there' (people living at his place; 'why': 'let go' a man of his company he let go), 'clout' (his name known: BohemiaRenown, Battle Brothers' renown), 'job' (a job of that kind done: the deed's 'plays', fed by JOBS 2), 'hired' (that follower joined the camp: retinue.json's id, the person who would run it, Battle Brothers' retinue), 'found' (a material brought home, 'what' and 'n': the engine reads it, nothing hands one yet: SCAVENGE's finds are the six counts; the solar's panels and the roof's sheet metal are ECONOMY FIVE's, records/target/bb/home_worth.json, which prices these buildings and whose ways are folded in here: THE CISTERN's pump, the patrol's lookout). This is the one table of the ways in; home_worth.json keeps the cost and the give. 'how' is the one line his best man says on the BUILD list; 'short' is what the greyed row says. A modder's table; words draft:true.",
