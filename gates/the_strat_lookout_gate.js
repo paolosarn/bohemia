@@ -144,7 +144,7 @@ async function atTheTownsFoot(alpha, profile) {
     const box = await (await fr.frameElement()).boundingBox();
     /* stand him somewhere, the camera on him at the near zoom; then the finger: 'needle' (the tower's block, off the name) or 'name' */
     const tap = async (from, where) => {
-      await fr.evaluate((from) => { try { travelStop(); } catch (e) {} try { loopClose(); } catch (e) {} city.x = from[0]; city.y = from[1];
+      await fr.evaluate((from) => { try { travelStop(); } catch (e) {} try { loopClose(); } catch (e) {} try { BohemiaMapFinger.close(); } catch (e) {} city.x = from[0]; city.y = from[1];   /* FIXES TEN (rule 533(b)): a strip the last finger left asking is closed with the rest */
         try { setZoomAt(2, CVW / 2, CVH / 2); } catch (e) {} panX = 0; panY = 0; try { render(); } catch (e) {} }, from);
       await pg.waitForTimeout(900);
       const s = await fr.evaluate((where) => {

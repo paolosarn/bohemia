@@ -10528,6 +10528,16 @@ GATES = [
      "townMixNear). S1 the data; S2 the roll within 1.5 points, never past the cap, 8% start burned, the dog's watch the same roll; S3 the men; S4 the "
      "price and the shelf; S5 the wiring; S6 one act's day card; on the demo (the stranger's game) P1 three towns' halls and keepers and the held finger, "
      "P2 a real finger on a shut shop (PLANTED: an open door opens), P3 the bench hands none, P4 nothing threw. About 3 min", True),
+    ('A TAP OPENS WHAT HE TAPPED', ['node', 'gates/a_tap_opens_what_he_tapped_gate.js'],
+     "FIXES TEN gate, 12/6 (VAMILY rule 533 (a) (b) (c) (e), 534(a), 495; Paolo 12/6: 'the Mob Museum, the pot and the kitchen and an "
+     "animal shelter are too close to each other... it registers my click to enter the not-customized settlement of the Mob Museum'; EYES "
+     "SIX's raft). slices/bohemia_map_finger.js is the one answer to what the finger is on: every drawn thing a mark (towns, places, bosses' "
+     "places and skulls, the raft, posts, envoys, kills, jobs, parties), the nearest under the finger wins, a name is drawn over everything, "
+     "too close to tell a strip asks WHICH ONE? with pictures; a walk remembers what it was aimed at and opens nothing it ends beside; the "
+     "places' restamp keeps a thumb apart at the zoom the game opens on (records/target/bb/map_finger.json). S1 the numbers; S2 one answer; "
+     "S3 the placer in node on 12 valleys (the old rule caught); on the demo upright and sideways P1 the places apart, three bosses placed; "
+     "P2 every place tapped with a real finger at a block 24, 36 and 48 px; P3 his pile planted (the old order caught), the arrival (the "
+     "old reach caught); P4 the strip with a real finger; P5 nothing threw. About 9 min", True),
     ('THE LEADERS TALK', ['node', 'gates/the_leaders_talk_gate.js'],
      "FACTIONS TWO gate, 12/6 (VAMILY rule 527, with 526, 499(h), 495, 512). The towns' leaders meet on the clock whether he is there or not "
      "(engine/bohemia_leaders.js over records/target/bb/leaders.json; the bands relations.json's): they trade, send envoys, marry a child into the other "

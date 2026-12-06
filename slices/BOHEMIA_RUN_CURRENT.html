@@ -12982,13 +12982,17 @@ function seatRealPlaces(A, clearOf){
    row, never a street, a mass or another landmark) with a street beside it, two blocks from any place already stamped. The block
    keeps what it was (t.was), so the faction seats are chosen from the same valley as before (engine/bohemia_towns.js reads it). */
 const REAL_GROUND={suburb:1,commercial:1,apartment:1,desert:1,downtown:1,resort:1,trailer:1,industrial:1,storage:1};
-function placeRealPlace(R, at, others, keepOut){
-  for(const [x,y] of R.cands){
-    const t=at(x,y); if(!t||!REAL_GROUND[t.district])continue;
-    if(keepOut&&keepOut(x,y))continue;
-    if(!REAL_ROAD_NEIGHBOUR(at,x,y))continue;
-    if(others.some(D=>D.x!=null&&Math.max(Math.abs(D.x-x),Math.abs(D.y-y))<=1))continue;
-    t.was=t.district; t.wasFixed=t.fixed; t.district=R.kind; t.fixed=true; t.real=R.id; R.x=x; R.y=y; return true;
+function placeRealPlace(R, at, others, keepOut, apart){
+  /* apart (FIXES TEN 12/6, rule 533(c)): the page's question 'are two blocks a thumb apart at the zoom he plays'; a place that has
+     no such block in reach takes the old one-block rule rather than leave the map (the finger's strip answers the rest) */
+  for(const sep of apart?[apart,null]:[null]){
+    for(const [x,y] of R.cands){
+      const t=at(x,y); if(!t||!REAL_GROUND[t.district])continue;
+      if(keepOut&&keepOut(x,y))continue;
+      if(!REAL_ROAD_NEIGHBOUR(at,x,y))continue;
+      if(others.some(D=>D.x!=null&&(Math.max(Math.abs(D.x-x),Math.abs(D.y-y))<=1||(sep&&!sep(D.x,D.y,x,y)))))continue;
+      t.was=t.district; t.wasFixed=t.fixed; t.district=R.kind; t.fixed=true; t.real=R.id; R.x=x; R.y=y; return true;
+    }
   }
   R.x=null; R.y=null; return false;
 }
@@ -13000,13 +13004,16 @@ function stampRealPlaces(L, at){
    they never move), and a seat's painted ground can cover a place (measured: 101 of 1,200 across 120 valleys). The page hands
    in the towns' ground and every place standing on it moves to its next candidate clear of all of them; the block it leaves is
    what it was. Deterministic: the same valley and the same towns put every place on the same block. */
-function restampRealPlaces(m, keepOut){
+function restampRealPlaces(m, keepOut, apart){
+  /* apart (optional, FIXES TEN 12/6, rule 533(c)): a place within a thumb of one already kept (the file's order) moves too, to its
+     next candidate a thumb from every other place; without it, only the towns' ground moves a place, as before */
   const L=m&&m.layout, at=m&&m.at, moved=[]; if(!L||!at||typeof keepOut!=='function')return moved;
-  const all=L.realPlaces||[];
+  const all=L.realPlaces||[], kept=[];
   for(const R of all){
-    if(R.x!=null&&!keepOut(R.x,R.y))continue;
+    const near=!!apart&&R.x!=null&&kept.some(D=>D.x!=null&&!apart(D.x,D.y,R.x,R.y));
+    if(R.x!=null&&!keepOut(R.x,R.y)&&!near){ kept.push(R); continue; }
     if(R.x!=null){ const t=at(R.x,R.y); if(t&&t.real===R.id){ t.district=t.was; t.fixed=t.wasFixed; delete t.was; delete t.wasFixed; delete t.real; } }
-    placeRealPlace(R, at, all.filter(o=>o!==R), keepOut); moved.push(R.id);
+    placeRealPlace(R, at, all.filter(o=>o!==R), keepOut, apart); kept.push(R); moved.push(R.id);
   }
   return moved;
 }

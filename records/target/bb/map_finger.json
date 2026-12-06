@@ -1,0 +1,13 @@
+{
+  "draft": true,
+  "about": "WHAT THE FINGER IS ON (FIXES TEN 12/6, VAMILY rule 533; slices/bohemia_map_finger.js reads this file, the mods rule). Paolo 12/6: 'the Mob Museum, the pot and the kitchen and an animal shelter are too close to each other, so when I'm trying to click on the pot people or the animal shelter or the kitchen, it registers my click to enter the not-customized settlement of the Mob Museum'. Every drawn thing on the map that answers a tap (a town's name or building, a place, a boss's place or skull, the raft, a gang's post, a kill, a job's mark, a party) is a mark; the nearest mark under the finger wins; when the next one is about as near, a strip asks which one.",
+  "thumb_css": 44,
+  "why_thumb": "a thumb's width, the smallest target both phone makers set: Apple's 44 points (Human Interface Guidelines, 'Layout': at least 44 x 44 pt) and Google's 48 dp (Material, 'Touch targets'); 44 is the smaller, so the strictest place the map can still be read at",
+  "tie_css": 12,
+  "why_tie": "two marks whose centres are within 12 CSS px of the same distance from the finger are a guess: a thumb lands about 2 mm off where its owner aims (Holz and Baudisch 2010, 'The generalized perceived input point model'), 12 px on his phone (390 px across a 64 mm screen, 0.165 mm a px); inside that the finger cannot tell them apart, so the map asks",
+  "play_tw_css": 18,
+  "why_play": "the zoom the game opens on (the map's own stop: recenter, a block 18 px wide, 9 px a step down the glass), the same zoom BOSSES FOUR measured its bosses' thumb at (records/target/bb/boss_map.json apart, 5 blocks, 12/6zh): ONE THUMB for every place on the map. The placer keeps every two places' blocks a thumb apart here; measured on 30 valleys in node, every place still seats, none within a thumb, the farthest 10 blocks from its real spot",
+  "picker_max": 4,
+  "picker_pic_css": 40,
+  "why_picker": "at most four choices in the strip (one thumb each across a 390 px phone with room to spare), each with its picture as the map drew it, 40 px, and its name"
+}

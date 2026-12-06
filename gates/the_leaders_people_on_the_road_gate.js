@@ -35,7 +35,10 @@ const D = JSON.parse(rd('records/target/BOHEMIA_ENVOYS.json'));
   const acts = JSON.parse(rd('records/target/bb/leaders.json')).acts.filter(a => (a.parties || []).length).map(a => a.id);
   const words = D.draft === true && D.words.draft === true && keys.every(k => typeof D.words[k] === 'string' && D.words[k].length > 1) && acts.every(a => D.words['why_' + a]) && ['caravan', 'envoy', 'patrol'].every(k => D.words['kind_' + k]) && D.men.ours && D.loot.ours;
   const P = rd('slices/BOHEMIA_CITY_WORLD.html');
-  const hooks = /BohemiaEnvoys\.draw\(ox, oy\)/.test(P) && /BohemiaEnvoys\.tap\(sx, sy\)/.test(P) && /if\(!__post && window\.BohemiaEnvoys\) __post = BohemiaEnvoys\.step\(\)/.test(P) && /<script src="bohemia_envoys\.js"><\/script>/.test(P);
+  /* the map's tap asks a leader's people through the one answer to 'what is the finger on' since FIXES TEN 12/6 (rule 533,
+     slices/bohemia_map_finger.js: they are a mark there, their own tap asked at the mark's middle), no longer a line of the page's own */
+  const FG = fs.readFileSync(path.join(ROOT, 'slices', 'bohemia_map_finger.js'), 'utf8');
+  const hooks = /BohemiaEnvoys\.draw\(ox, oy\)/.test(P) && /root\.BohemiaEnvoys; if \(EN && EN\.hits\)/.test(FG) && /return EN\.tap;/.test(FG) && /BohemiaMapFinger\.tap\(sx, sy\)/.test(P) && /if\(!__post && window\.BohemiaEnvoys\) __post = BohemiaEnvoys\.step\(\)/.test(P) && /<script src="bohemia_envoys\.js"><\/script>/.test(P);
   ok('E1 ONE THING, ONE PLACE: no felt number typed (' + (typed.length ? typed.join(',') : 'none') + '); the web\'s own parties, the map\'s drawer, the road\'s card, the posts\' patrol (' + reads + '); every act with people has its why, the words draft and whole (' + words + ', ' + keys.length + ' keys); the page asks in one line each (' + hooks + ')',
      !typed.length && reads && words && hooks);
 }

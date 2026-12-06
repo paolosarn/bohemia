@@ -407,7 +407,11 @@
     gx.fillStyle = bg || 'rgba(14,11,8,0.82)'; gx.fillRect(Math.round(sx - w / 2), Math.round(sy), Math.round(w), h);
     gx.fillStyle = col || PAL.w; gx.fillText(t, Math.round(sx), Math.round(sy + h - 3));
     gx.textAlign = 'start';
+    return { x: Math.round(sx - w / 2), y: Math.round(sy), w: Math.round(w), h: h };   /* where it went (the finger's mark, slices/bohemia_map_finger.js) */
   }
+  /* FIXES TEN 12/6 (rule 533(a)): what a mark drew, as one box (a skull and its plate, a door and its plate), for the finger */
+  function boxOf(a, b) { if (!a) return b || null; if (!b) return a; var x = Math.min(a.x, b.x), y = Math.min(a.y, b.y); return { x: x, y: y, w: Math.max(a.x + a.w, b.x + b.w) - x, h: Math.max(a.y + a.h, b.y + b.h) - y }; }
+  function blitBox(c, sx, sy) { return c ? { x: Math.round(sx - c.width / 2), y: Math.round(sy - c.height), w: c.width, h: c.height } : null; }
   function onGlass(p, m) { var W = 390, H = 736; try { W = CVW; H = CVH; } catch (e) {} m = m || 30; return p.sx > -m && p.sx < W + m && p.sy > -m && p.sy < H + m; }
   function ground(x, y, ox, oy) { var p = iso(x, y, ox, oy); return { sx: p.sx, sy: p.sy + TH * 0.5 }; }
 
@@ -454,7 +458,8 @@
         /* __THE_BOSSES__ (BOSSES FIX 11/3, rule 338; Paolo: 'I don't like the map icons after I kill a boss too, like wtf'): where the boss's
            place is painted (slices/bohemia_bosses.js), the changed place IS the mark: no door, no plate, no skull on top of it */
         var painted = function (n) { try { return !!(n && root.BohemiaBosses && root.BohemiaBosses.paints && root.BohemiaBosses.paints(n)); } catch (e) { return false; } };
-        S.places.forEach(function (P) { if (painted(P.n)) { LAST.drew.places = (LAST.drew.places | 0) + 1; LAST.drew.placesPainted = (LAST.drew.placesPainted | 0) + 1; return; } var p = ground(P.x, P.y, ox, oy); if (!onGlass(p)) return; blit(gx, 'door', p.sx + 6 * scale() / 2, p.sy - 2); plate(gx, P.name, p.sx, p.sy + 1, PAL.y); LAST.drew.places = (LAST.drew.places | 0) + 1; });
+        S.places.forEach(function (P) { if (painted(P.n)) { LAST.drew.places = (LAST.drew.places | 0) + 1; LAST.drew.placesPainted = (LAST.drew.placesPainted | 0) + 1; return; } var p = ground(P.x, P.y, ox, oy); if (!onGlass(p)) return; var dx = p.sx + 6 * scale() / 2, dc = blit(gx, 'door', dx, p.sy - 2), pr = plate(gx, P.name, p.sx, p.sy + 1, PAL.y);
+          (LAST.drew.placeMarks = LAST.drew.placeMarks || []).push({ n: P.n, name: P.name, at: [P.x, P.y], box: boxOf(blitBox(dc, dx, p.sy - 2), pr) });   /* FIXES TEN (rule 533(a)): the finger's mark */ LAST.drew.places = (LAST.drew.places | 0) + 1; });
         var s = S.boss.sign;
         if (s && !hidden(s.x, s.y)) { var ps = ground(s.x, s.y, ox, oy); if (onGlass(ps)) { blit(gx, s.kind, ps.sx, ps.sy - 2, (beat % 2) ? 1 : 0.7); LAST.drew.sign = { x: Math.round(ps.sx), y: Math.round(ps.sy) }; } }
         /* __NO_BOSS_AT_THE_EDGE__ (WORLD 15, 11/22, rule 473(d): 'I don't want waypoints... I have like 14 white points on my map'; keep
@@ -466,9 +471,10 @@
           var f = S.boss.found[n], down = !!S.boss.fallen[n], pb = ground(f.x, f.y, ox, oy);
           if (onGlass(pb, 0)) {
             var placed = down && S.places.some(function (P) { return P.n === n; }), quiet = down && painted(n);   /* __THE_BOSSES__ (rule 338): his changed place is the mark */
-            if (!quiet) { blit(gx, down ? 'dead' : 'skull', placed ? pb.sx - 14 * scale() / 2 : pb.sx, pb.sy - 2, down ? 0.9 : ((beat % 2) ? 1 : 0.8));
-              if (!placed) plate(gx, n, pb.sx, pb.sy, down ? PAL.g : '#ff6a55'); }   /* a fallen boss whose place stands there gives his plate to the place */
-            LAST.drew.boss = LAST.drew.boss || []; LAST.drew.boss.push({ n: n, x: Math.round(pb.sx), y: Math.round(pb.sy), down: down, quiet: quiet });
+            var mk = null;   /* FIXES TEN (rule 533(a)): the skull and its plate as drawn, the finger's mark */
+            if (!quiet) { var kx = placed ? pb.sx - 14 * scale() / 2 : pb.sx; mk = blitBox(blit(gx, down ? 'dead' : 'skull', kx, pb.sy - 2, down ? 0.9 : ((beat % 2) ? 1 : 0.8)), kx, pb.sy - 2);
+              if (!placed) mk = boxOf(mk, plate(gx, n, pb.sx, pb.sy, down ? PAL.g : '#ff6a55')); }   /* a fallen boss whose place stands there gives his plate to the place */
+            LAST.drew.boss = LAST.drew.boss || []; LAST.drew.boss.push({ n: n, x: Math.round(pb.sx), y: Math.round(pb.sy), down: down, quiet: quiet, box: mk });
           } else if (!down) offB.push({ p: pb, n: n, i: (row(n) || {}).i != null ? row(n).i : 99 });
         }
         if (offB.length) LAST.drew.offFound = offB.length;   /* found, not killed, off the glass: marked where he stands, nothing at the edge */

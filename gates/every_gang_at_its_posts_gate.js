@@ -63,7 +63,10 @@ const D = JSON.parse(rd('records/target/BOHEMIA_GANG_POSTS.json'));
   const SPANISH_TAGS = /[¿¡]/;
   const words = D.draft === true && D.words.draft === true && keys.every(k => typeof D.words[k] === 'string' && D.words[k].length > 1) && !Object.values(D.words).some(w => typeof w === 'string' && SPANISH_TAGS.test(w));
   const P = rd('slices/BOHEMIA_CITY_WORLD.html');
-  const hooks = /BohemiaGangPosts\.draw\(ox, oy\)/.test(P) && /BohemiaGangPosts\.tap\(sx, sy\)/.test(P) && /__post = BohemiaGangPosts\.step\(\)/.test(P) && /if\(moved && !__post\)/.test(P) &&
+  /* the map's tap asks a post through the one answer to 'what is the finger on' since FIXES TEN 12/6 (rule 533, slices/bohemia_map_finger.js:
+     a post is a mark there, its own tap asked at the mark's middle), no longer a line of the page's own */
+  const FG = rd('slices/bohemia_map_finger.js');
+  const hooks = /BohemiaGangPosts\.draw\(ox, oy\)/.test(P) && /root\.BohemiaGangPosts; if \(GP && GP\.hits\)/.test(FG) && /return GP\.tap;/.test(FG) && /BohemiaMapFinger\.tap\(sx, sy\)/.test(P) && /__post = BohemiaGangPosts\.step\(\)/.test(P) && /if\(moved && !__post\)/.test(P) &&
     /p\.agenda === 'patrol' && window\.BohemiaGangPosts && BohemiaGangPosts\.meet\(p\)/.test(P) && /BohemiaGangPosts\.patrolWord\(p\)/.test(P) && /<script src="bohemia_gang_posts\.js"><\/script>/.test(P);
   const TR = rd('slices/bohemia_map_traffic.js');
   const drawer = /BohemiaTraffic\.tollDraw\(\{ x: P\.x, y: P\.y, faction: P\.town, kit: /.test(M) && /rigSetOf\(L\.faction\)/.test(TR) && /if \(L\.post\) \{ TR\.posts/.test(TR) && /L\.kit \|\|/.test(TR);

@@ -59,12 +59,18 @@
     if (RP.settled === om.seed) return true;
     var bs = null; try { bs = (typeof ctBases === 'function') ? ctBases() : null; } catch(_e){ bs = null; }
     if (!bs || !Object.keys(bs).length) return false;
-    var feet = [];
-    for (var nm in bs) { var b = bs[nm]; if (!b) continue; try { feet.push(townFoot({ name: nm, x: b.x | 0, y: b.y | 0 })); } catch(_e){} }
+    var feet = [], seats = [];
+    for (var nm in bs) { var b = bs[nm]; if (!b) continue; seats.push([b.x | 0, b.y | 0]); try { feet.push(townFoot({ name: nm, x: b.x | 0, y: b.y | 0 })); } catch(_e){} }
+    /* FIXES TEN 12/6 (rule 533(c), Paolo: 'the Mob Museum, the pot and the kitchen and an animal shelter are too close to each other'):
+       a place stands a thumb from every town's middle and from every other place at the zoom the game opens on (BohemiaMapFinger.apart,
+       records/target/bb/map_finger.json), not only off the towns' ground */
+    var MF = window.BohemiaMapFinger || null, apart = MF && MF.apart ? MF.apart : null;
     var keepOut = function(x, y){ for (var i = 0; i < feet.length; i++) { var f = feet[i];
-      if (x >= f.x0 - 1 && x <= f.x0 + f.n && y >= f.y0 - 1 && y <= f.y0 + f.n) return true; } return false; };
+      if (x >= f.x0 - 1 && x <= f.x0 + f.n && y >= f.y0 - 1 && y <= f.y0 + f.n) return true; }
+      if (apart) for (var k = 0; k < seats.length; k++) if (!apart(seats[k][0], seats[k][1], x, y)) return true;
+      return false; };
     var E = (typeof OM !== 'undefined' && OM.restampRealPlaces) ? OM : (window.BohemiaOvermap || null), moved = [];
-    try { if (E && E.restampRealPlaces) moved = E.restampRealPlaces(om, keepOut); } catch(_e){ RP.err = String(_e && _e.message || _e); }
+    try { if (E && E.restampRealPlaces) moved = E.restampRealPlaces(om, keepOut, apart); } catch(_e){ RP.err = String(_e && _e.message || _e); }
     RP.settled = om.seed; RP.moved = moved.length; RP.towns = feet.length; RP.seed = null;
     if (moved.length) {   /* the painting, the tiles and the ground read the districts once: again (the region's own way, __THE_PASSES__) */
       try { VB_STF.seed = null; } catch(_e){} try { VBC.key = null; VBT.tiles.clear(); } catch(_e){} try { MAP_GROUND.key = ''; } catch(_e){}
