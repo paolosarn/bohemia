@@ -471,7 +471,7 @@
     +   'html body #sheet .grid{grid-template-columns:repeat(auto-fill,minmax(56px,72px))}}';
   function dressSettlement() {
     if (!document.getElementById('sbody')) return false;
-    rootVars(); style('bm-settle', SETTLE_CSS);
+    rootVars(); style('bm-settle', SETTLE_CSS + manCellCss('html body .bm-mp '));   /* ONE MAN'S CELL (rule 547): the picker's men are the crew screen's cells */
     try { document.documentElement.style.setProperty('--bm-batt', 'url(' + supplyIcon('batteries') + ')'); } catch (e) {}
     try { document.fonts.load('13px "BohemiaCasing"'); document.fonts.load('11px "BohemiaROM"'); } catch (e) {}
     return true;
@@ -1672,6 +1672,22 @@
      amber like the speed you are at, the perks as receipt tags; the hire cards the same card. The game's two faces, every
      word left-read, every pressed thing 44 points. */
   var CARD_BG = 'linear-gradient(rgba(12,8,4,.32),rgba(12,8,4,.32)),#3a2c1e var(--bm-cardboard) 0 0/192px 192px';
+  /* ONE MAN'S CELL (UI ELEVEN 12/6/26, VAMILY rule 547, Paolo 12/6: 'why does it look like it's not meshing with the other UI we
+     already have for picking characters'; records/BOHEMIA_UI_ELEVEN_ONE_WAY_TO_PICK_YOUR_MEN_12_6_26.md): the crew screen's line cell
+     is the game's one picker for men. Its look is written ONCE, here, for every place that draws it: the crew screen's line
+     (html[data-bm-roster]) and BohemiaManPicker (slices/bohemia_man_picker.js, '.bm-mp', the pit, the yard, the doctor); the KIT
+     dresses both from MAN_CELLS. The rules are the crew screen's as they were, byte for byte, the up badge moved in with them. */
+  var MAN_CELLS = ['html[data-bm-roster] ', '.bm-mp '];
+  function manCells(x) { return MAN_CELLS.map(function (s) { return s + x; }); }
+  function manCellCss(S) {
+    return S + '.cell{border:1px solid #0d0a07;border-radius:2px;background:#16130f var(--bm-glass) center/cover;box-shadow:inset 0 1px 0 rgba(255,236,200,.12)}'
+      + S + '.cell.full{background:' + CARD_BG + ';border-color:#0d0a07;box-shadow:inset 0 1px 0 rgba(255,220,170,.22),inset 0 -2px 0 rgba(0,0,0,.45),0 1px 0 #000}'
+      + S + '.cell.sel{border-color:#0d0a07;outline:2px solid #f4cf7c;outline-offset:-1px}'
+      + S + '.cell.over{outline:2px dashed #f4cf7c}'
+      + S + '.cell b{left:2px;right:2px;bottom:2px;padding:1px 2px;font-family:"BohemiaCasing",ui-sans-serif,sans-serif;font-weight:400;font-size:8px;letter-spacing:.3px;'
+      +   'text-align:left;color:#1f1710;background:#e2dac6 var(--bm-receipt) center/100% 100%;text-shadow:none;white-space:nowrap;overflow:hidden}'
+      + S + '.cell i.up{background:linear-gradient(#f4cf7c,#d9a650);box-shadow:0 1px 0 #000}';
+  }
   var ROSTER_CSS = FACES
     + 'html[data-bm-roster] body{font-family:"BohemiaROM",ui-monospace,monospace;background:#120e0a}'
     + 'html[data-bm-roster] #bar{background:var(--bm-cardedge-up) bottom left/252px 10px repeat-x,' + CARD_BG + ';border-bottom:0;box-shadow:0 1px 0 #000;padding-bottom:14px}'
@@ -1679,12 +1695,7 @@
     + 'html[data-bm-roster] #done{border:0;border-radius:0;color:#1f1710;background:#e2dac6 var(--bm-receipt) center/100% 100%;filter:drop-shadow(0 1px 0 rgba(0,0,0,.85));'
     +   'font-family:"BohemiaCasing",ui-sans-serif,sans-serif;font-weight:400;letter-spacing:.8px;text-align:left;padding:0 12px}'
     + 'html[data-bm-roster] .h,html[data-bm-roster] .ln{font-family:"BohemiaCasing",ui-sans-serif,sans-serif;letter-spacing:.6px;color:#e2d3ab}'
-    + 'html[data-bm-roster] .cell{border:1px solid #0d0a07;border-radius:2px;background:#16130f var(--bm-glass) center/cover;box-shadow:inset 0 1px 0 rgba(255,236,200,.12)}'
-    + 'html[data-bm-roster] .cell.full{background:' + CARD_BG + ';border-color:#0d0a07;box-shadow:inset 0 1px 0 rgba(255,220,170,.22),inset 0 -2px 0 rgba(0,0,0,.45),0 1px 0 #000}'
-    + 'html[data-bm-roster] .cell.sel{border-color:#0d0a07;outline:2px solid #f4cf7c;outline-offset:-1px}'
-    + 'html[data-bm-roster] .cell.over{outline:2px dashed #f4cf7c}'
-    + 'html[data-bm-roster] .cell b{left:2px;right:2px;bottom:2px;padding:1px 2px;font-family:"BohemiaCasing",ui-sans-serif,sans-serif;font-weight:400;font-size:8px;letter-spacing:.3px;'
-    +   'text-align:left;color:#1f1710;background:#e2dac6 var(--bm-receipt) center/100% 100%;text-shadow:none;white-space:nowrap;overflow:hidden}'
+    + manCellCss('html[data-bm-roster] ')   /* ONE MAN'S CELL (UI ELEVEN 12/6, rule 547): the line's cell, written once below */
     /* his page */
     + 'html[data-bm-roster] #card{position:relative;border:0;border-radius:2px;padding:14px 12px 12px;background:' + CARD_BG + ';box-shadow:inset 0 1px 0 rgba(255,220,170,.22),inset 0 -2px 0 rgba(0,0,0,.45),0 2px 0 #000}'
     + 'html[data-bm-roster] #card::before{content:"";position:absolute;top:-6px;left:50%;width:64px;height:14px;margin-left:-32px;background:var(--bm-tape) center/100% 100%;transform:rotate(-2deg);pointer-events:none}'
@@ -1717,7 +1728,6 @@
     + 'html[data-bm-roster] .gslot.cmp,html[data-bm-roster] .gslot.pick,html[data-bm-roster] #bag .slot.sel{outline:2px solid #f4cf7c;outline-offset:-1px}'
     + 'html[data-bm-roster] .gslot b.v{font-family:"BohemiaCasing",ui-sans-serif,sans-serif;font-weight:400}'
     + 'html[data-bm-roster] #bag .slot b{font-family:"BohemiaCasing",ui-sans-serif,sans-serif;font-weight:400;text-shadow:0 1px 0 #000}'
-    + 'html[data-bm-roster] .cell i.up{background:linear-gradient(#f4cf7c,#d9a650);box-shadow:0 1px 0 #000}'
     + 'html[data-bm-roster] .stats div>span:first-child{font-family:"BohemiaCasing",ui-sans-serif,sans-serif;letter-spacing:.4px}'
     + 'html[data-bm-roster] .stats .stars,html[data-bm-roster] .stats .bmstars{display:inline;margin-left:3px;letter-spacing:0;vertical-align:baseline}'
     + 'html[data-bm-roster] .stats .stars .bmstar:first-child{margin-left:0}'
@@ -2407,12 +2417,12 @@
     ['tin_dark', 0.5, ['#bmheld button.no'], KIT_SHADOW + KIT_LIGHT + KIT_FACE],
     ['receipt', 1, ['html[data-bm-roster] .plist button'], ''],   /* the perks are printed tags, a whole line of words each */
     ['tin_amber', 0.75, ['html[data-bm-roster] .pick'], KIT_SHADOW],
-    ['tray', 1, ['html[data-bm-roster] .cell'], ''],
+    ['tray', 1, manCells('.cell'), ''],   /* ONE MAN'S CELL: the crew screen's line and the one picker */
     ['well', 1, ['html[data-bm-roster] .gslot', 'html[data-bm-roster] #bag .slot'], ''],
     ['well_full', 1, ['html[data-bm-roster] .gslot.full', 'html[data-bm-roster] #bag .slot.full'], ''],
-    ['tin', 0.6, ['html[data-bm-roster] .cell.full'], ''],
+    ['tin', 0.6, manCells('.cell.full'), ''],
     ['receipt', 1, ['html[data-bm-roster] .stats', 'html[data-bm-roster] #ghost'], ''],
-    ['receipt', 0.5, ['html[data-bm-roster] .cell b'], ''],
+    ['receipt', 0.5, manCells('.cell b'), ''],
     /* THE START SCREEN AND THE FRONT DOOR, ONLY WHEN THEY ARE NOT HIS: the front screen he loved (rule 127(b), 130(b): 'the
        front screen's font he loved stays'; the door's just-the-font look, #front[data-look=just-the-font] and .bm-start.jtf)
        is left exactly as it is; any other start screen's three things stay three things (board, paper, glass), made real */
@@ -3505,6 +3515,7 @@
 
   window.BohemiaMaterials = { apply: apply, kit: kit, KIT: KIT, dressKit: dressKit, partyPlate: partyPlate, ten: TEN, cardboard: cardboard, tape: tape, receipt: receipt, glass: glass, cardedge: cardedge, mark: mark, SKIN: SKIN,
     startScreen: startScreen, dressFrontDoor: dressFrontDoor, frontJustTheFont: frontJustTheFont, groundBare: groundBare, settleTag: settleTag, dressSettlement: dressSettlement,
+    manCellCss: manCellCss, MAN_CELLS: MAN_CELLS,
     itemIcon: itemIcon, itemFromRow: itemFromRow, statIcon: statIcon, STAT_ICONS: STAT_ICONS, SIX: SIX, packIcon: packIcon, supplyCounts: supplyCounts, OBJECTS: OBJECTS, supplyIcon: supplyIcon, dressMapBar: dressMapBar, topBar: topBar, topBarFacts: tbFacts, hudParts: hudParts, hudScreen: function () { return HUD.screen; }, hudNoteOpen: hudNoteOpen, fightNoTop: fightNoTop, dressPhone: dressPhone, dressRoster: dressRoster, dressPosts: dressPosts, drawStars: drawStars, stars: stars,
     roundMark: roundMark, roundSvg: roundSvg, ROUND_GLYPH: ROUND_GLYPH, ROUND_INK: ROUND_INK,
     bigHouse: bigHouse, bigHouseLine: bigHouseLine, plateLock: plateLock, plateLockDraw: plateLockDraw, lockLabel: lockLabel, weightRow: weightRow,

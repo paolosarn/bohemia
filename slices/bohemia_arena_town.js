@@ -90,27 +90,7 @@
     + '.ar-power{margin-top:6px;color:#c4553f;font-size:12px;letter-spacing:.3px}'
     + '.ar-rules{margin-top:8px;color:var(--dim);font-size:11px;line-height:1.45}'
     + '.ar-tag{display:inline-block;font-size:10px;letter-spacing:1px;padding:1px 5px;border:1px solid #6b2a20;color:#e9b9a8;border-radius:3px;margin-left:6px}'
-    + '#sheet.ar-picking{max-height:100%!important;top:0}'
-    + '#ar-pick .ar-top{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:44px;padding:0 52px}'
-    + '#ar-pick .ar-top b{font-size:15px;letter-spacing:1.5px;color:var(--gold)}#ar-pick .ar-top span{font-size:11px;color:var(--dim);letter-spacing:.5px}'
-    + '#ar-pick .ar-sum{margin:6px 0 10px;font-size:12px;color:var(--ink)}'
-    + '#ar-pick .ar-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}'
-    + '.ar-man{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;background:#120d09;border:2px solid #2c231a;border-radius:6px;padding:8px 6px 7px;font:inherit;color:var(--ink);min-height:44px}'
-    + '.ar-man.on{border-color:var(--gold);background:#1d150d}'
-    + '.ar-man .ar-face{width:104px;height:104px;border:1px solid var(--line);border-radius:4px;background:#0b0907;image-rendering:pixelated}'
-    + '.ar-man .ar-nm{font-size:13px;font-weight:700;text-align:center;line-height:1.15}'
-    + '.ar-man .ar-lv{font-size:10px;letter-spacing:1px;color:var(--dim)}'
-    + '.ar-man .ar-rank{font-size:10px;letter-spacing:1px;color:#e0c15e}'
-    + '.ar-man .ar-hurt{font-size:10px;letter-spacing:1px;color:#c4553f}'
-    + '.ar-man .ar-num{position:absolute;left:6px;top:6px;width:26px;height:26px;border-radius:13px;background:var(--gold);color:#1a120a;font-weight:700;font-size:15px;line-height:26px;text-align:center;display:none}'
-    + '.ar-man.on .ar-num{display:block}'
-    + '.ar-acc{display:flex;align-items:center;gap:6px;margin-top:3px;font-size:10px;color:#e9b9a8;letter-spacing:.4px}'
-    + '.ar-slot{position:relative;width:26px;height:26px;border:1px solid #6b5a46;border-radius:3px;background:#0b0907;flex:none}'
-    + '.ar-slot:before,.ar-slot:after{content:"";position:absolute;left:-3px;right:-3px;top:11px;height:3px;background:#d8341f;border-radius:2px}'
-    + '.ar-slot:before{transform:rotate(45deg)}.ar-slot:after{transform:rotate(-45deg)}'
-    + '.ar-acc s{color:#a8977c}'
-    + '#ar-pick .ar-go{position:sticky;bottom:-14px;display:flex;gap:8px;margin:12px -12px -14px;padding:10px 12px 14px;background:rgba(22,17,12,.98);border-top:1px solid var(--line)}'
-    + '#ar-pick .ar-go .act{flex:1 1 auto;justify-content:center}#ar-pick .ar-go .act.ar-fight{flex:2 1 auto;border:2px solid #b8281c;font-weight:700;letter-spacing:1.5px}#ar-pick .ar-go .act.ar-fight span{font-weight:700}';
+    + '#sheet.ar-picking{max-height:100%!important}';   /* the pick never scrolls (a full company of twenty fits); its men are the one picker's (slices/bohemia_man_picker.js, rule 547) */
   function css(){ if(document.getElementById('ar-css')) return; var s = el('style'); s.id = 'ar-css'; s.textContent = CSS; document.head.appendChild(s); }
 
   /* what the bookie says (draft:true attempts; a man who has kept a pit alive on tape and luck) */
@@ -183,12 +163,17 @@
     return c.lines.map(function(L){ return L.n + ' ' + name(L.id, L.n); }).join(', ') + ', ' + bats(c.purse); }
 
 
-  /* ---------- THE PICK (Paolo 11/3: 'I want it to be easier to choose the three people that go into the arena'; 'your accessory thing
-     is X'd out and it won't apply as you enter the arena') ----------
-     ONE SCREEN OF BIG FACES: every man the company has (the same men the fight would take: the crew screen's hand-over, the bench,
-     the hires since, never a man who walked or died), the best three (five in a tournament) already picked by level, so a fight is
-     one tap; tap a face to take him out or put him in. Each man's accessory slot is crossed out in red: there is no collar to put
-     on, the slot simply does not count inside (the fight is handed him without it). */
+  /* ---------- THE PICK (Paolo 11/3: 'I want it to be easier to choose the three people that go into the arena') ----------
+     ONE WAY TO PICK YOUR MEN (UI ELEVEN 12/6, VAMILY rule 547, Paolo 12/6 with his screenshot of this screen: 'This is so fucking
+     ugly too... why does it look like it's not meshing with the other UI we already have for picking characters'; the research and
+     the cooked design: records/BOHEMIA_UI_ELEVEN_ONE_WAY_TO_PICK_YOUR_MEN_12_6_26.md). MEASURED: this screen drew its own cards
+     (170 px each, a 104 px face a helmet filled, a red X and its 'does not count' words on every man, 'pick 3' and 'Back' in lower
+     case); three men filled the phone and five scrolled. NOW the men are the crew screen's own cells through the one picker
+     (slices/bohemia_man_picker.js): IN, the three places (five in a tournament) with the best already standing in them, left to
+     right the order they walk in; OUT, everybody else; a tap moves a man. The house rule is ONE line at the top, Battle Brothers'
+     own reason (its arena collar sits in the accessory slot, so no dog comes in): NO DOGS OR ACCESSORIES IN THE PIT. The fight is
+     still handed the men without their accessory (the map's side, unchanged). Every man of the company is offered: the crew
+     screen's hand-over, the bench, the hires since, never a man who walked or died. */
   function J(k, d){ try{ var v = JSON.parse(localStorage.getItem(k) || 'null'); return v == null ? d : v; }catch(e){ return d; } }
   function crewList(){
     var co = J('bohemia.company.v1', null), line = J('bohemia.company.line.v1', null), hired = J('bohemia.hired.v1', []) || [];
@@ -206,15 +191,7 @@
     return out;
   }
   function hurt(n){ try{ var c = window.BohemiaCondition && BohemiaCondition.condFor && BohemiaCondition.condFor(n); return !!(c && (c.hpCut > 0.25 || (c.injury && c.injury.days > 0))); }catch(e){ return false; } }
-  function faceEl(look){
-    var c = document.createElement('canvas'); c.className = 'ar-face'; c.width = c.height = 64;
-    var F = window.BohemiaCrewFaces;
-    var dim = function(){ var x = c.getContext('2d'); c.width = c.height = 64; x.fillStyle = '#1a1410'; x.fillRect(0, 0, 64, 64); x.fillStyle = '#3b3026'; x.fillRect(22, 12, 20, 24); x.fillRect(14, 40, 36, 20); };
-    dim();
-    /* PORTRAIT's own head for his look (the crew screen's), once its manifest is in */
-    if(look && F) F.ready(function(){ if(F.has(look)){ c.width = c.height = F.SIZE; F.draw(c.getContext('2d'), look, F.SIZE, dim); } });
-    return c;
-  }
+  function hurtDays(n){ try{ var c = window.BohemiaCondition && BohemiaCondition.condFor && BohemiaCondition.condFor(n); return c && c.injury && c.injury.days > 0 ? Math.ceil(c.injury.days) : 0; }catch(e){ return 0; } }
   function pickSheet(api, c){
     css();
     var S = api.S, sh = document.getElementById('sheet'), body = document.getElementById('sbody'); body.textContent = '';
@@ -222,36 +199,23 @@
     var men = crewList(), N = c.men;
     if(!A.rosterTried && men.some(function(m){ return !m.look; }) && window.BohemiaRoster && BohemiaRoster.load){ A.rosterTried = true;   /* the crew screen's looks, then the faces again */
       try{ BohemiaRoster.load(null, {people: false}).then(function(){ if(document.getElementById('ar-pick')) pickSheet(api, c); }).catch(function(){}); }catch(e){} }
-    var chosen = men.slice().map(function(m, i){ return {m: m, i: i}; })
+    var best = men.slice().map(function(m, i){ return {m: m, i: i}; })
       .sort(function(a, b){ return (hurt(a.m.name) - hurt(b.m.name)) || (b.m.level - a.m.level) || (a.i - b.i); }).slice(0, N).map(function(x){ return x.m.name; });
-    var w = el('div'); w.id = 'ar-pick'; w.dataset.card = c.id;
-    var top = el('div', 'ar-top'); top.appendChild(el('b', null, 'WHO GOES IN')); top.appendChild(el('span', null, 'pick ' + N + (c.tournament ? ' for the tournament' : ''))); w.appendChild(top);
-    w.appendChild(el('div', 'ar-sum', c.lines.map(function(L){ return L.n + ' ' + name(L.id, L.n); }).join(', ') + '. The purse: ' + bats(c.purse) + ', only on a win.'));
-    var grid = el('div', 'ar-grid'); w.appendChild(grid);
-    var go = el('div', 'ar-go'), back = api.act('Back', '', function(){ if(sh) sh.classList.remove('ar-picking'); api.openB('arena'); }), fight = api.act('FIGHT', '', function(){ start(); });
-    fight.classList.add('ar-fight'); go.appendChild(back); go.appendChild(fight); w.appendChild(go);
-    function paint(){
-      [].forEach.call(grid.children, function(t){ var k = chosen.indexOf(t.dataset.man); t.classList.toggle('on', k >= 0); t.querySelector('.ar-num').textContent = k >= 0 ? String(k + 1) : ''; });
-      fight.disabled = !chosen.length; fight.querySelector('span').textContent = chosen.length ? 'FIGHT WITH ' + chosen.length : 'PICK SOMEBODY';
-    }
-    men.forEach(function(m){
-      var t = el('button', 'ar-man'); t.type = 'button'; t.dataset.man = m.name;
-      t.appendChild(el('div', 'ar-num', ''));
-      t.appendChild(faceEl(m.look));
-      t.appendChild(el('div', 'ar-nm', m.you && m.name !== 'YOU' ? m.name + ' (YOU)' : m.name));
-      t.appendChild(el('div', 'ar-lv', 'LEVEL ' + m.level));
-      var rk = E() && E().rankOf(m.name); if(rk) t.appendChild(el('div', 'ar-rank', rk.name));
-      if(hurt(m.name)) t.appendChild(el('div', 'ar-hurt', 'HURT'));
-      var acc = el('div', 'ar-acc'); acc.dataset.acc = m.gear && m.gear.acc ? m.gear.acc : '';
-      acc.appendChild(el('span', 'ar-slot'));
-      var at = el('span'); if(m.gear && m.gear.acc){ var st = el('s', null, String(m.gear.acc).replace(/^cell_vest_(\w+)$/, '$1 cell vest').replace(/_/g, ' ')); at.appendChild(st); at.appendChild(document.createTextNode(' stays outside')); } else at.textContent = 'accessory: does not count';
-      acc.appendChild(at); t.appendChild(acc);
-      t.addEventListener('click', function(){ var k = chosen.indexOf(m.name); if(k >= 0) chosen.splice(k, 1); else if(chosen.length < N) chosen.push(m.name); else { chosen.shift(); chosen.push(m.name); } paint(); });
-      grid.appendChild(t);
+    var P = window.BohemiaManPicker; if(!P) return;
+    var foes = c.lines.map(function(L){ return L.n + ' ' + name(L.id, L.n); }).join(', ');
+    var pk = P.draw(body, {
+      id: 'ar-pick', title: 'WHO GOES IN', rule: 'NO DOGS OR ACCESSORIES IN THE PIT.',   /* draft:true */
+      say: ((c.tournament ? 'The tournament, round ' + (c.tournament.round + 1) + ' of ' + c.tournament.rounds + '. ' : '') + foes + '. The purse: ' + bats(c.purse) + ', only on a win.').toUpperCase(),
+      men: men.map(function(m){ return {name: m.name, look: m.look, level: m.level, you: m.you, days: hurtDays(m.name)}; }),
+      places: N, picked: best, rows: ['IN', 'OUT'], none: 'NOBODY IN THE COMPANY CAN FIGHT. HIRE AT THE POST FIRST.',
+      about: function(m){ var rk = E() && E().rankOf(m.name); return 'LEVEL ' + (m.level || 1) + (rk ? ', ' + String(rk.name).toUpperCase() : '') + (hurt(m.name) ? ', HURT' : ''); },
+      act: api.act,
+      back: {label: 'BACK', fn: function(){ if(sh) sh.classList.remove('ar-picking'); api.openB('arena'); }},
+      go: {label: function(n){ return 'FIGHT WITH ' + n; }, empty: 'PICK SOMEBODY', fn: function(chosen){ start(chosen); }}
     });
-    if(!men.length) grid.appendChild(el('div', 'ar-sum', 'Nobody in the company can fight. Hire at the post first.'));
-    body.appendChild(w); paint(); api.show && api.show();
-    function start(){
+    pk.el.dataset.card = c.id; if(c.tournament) pk.el.dataset.tournament = c.tournament.id;
+    api.show && api.show();
+    function start(chosen){
       if(!chosen.length) return;
       var pick = {card: {id: c.id, day: c.day, opp: c.opp, says: c.says, lines: c.lines, band: c.band, count: c.count, purse: c.purse, fifth: c.fifth, prize: c.prize, power: c.power, men: c.men, tournament: c.tournament, beast: c.beast}, men: chosen.slice()};
       window.__arenaPicked = pick;

@@ -10024,6 +10024,15 @@ GATES = [
      "shown; F1 the fight; L1 LEVEL UP opens on the man with a level, clear and fitting; L2 RAISE THEM and a perk; S1 the full stash on the "
      "BAG side: every piece on the glass, none under the phone, his eight clear of his body, the page fits; S2 a weapon's card clear of "
      "the phone; S3 nothing threw; then his save on its side (S1, S2); PLANTED: the fitter as it was, S1 red. About 7 min", True),
+    ('ONE WAY TO PICK YOUR MEN', ['node', 'gates/one_way_to_pick_your_men_gate.js'],
+     "UI ELEVEN gate, 12/6, VAMILY rule 547(e) (Paolo 12/6 with his screenshot of the pit's WHO GOES IN: 'This is so fucking ugly too... why "
+     "does it look like it's not meshing with the other UI we already have for picking characters'; records/BOHEMIA_UI_ELEVEN_ONE_WAY_TO_PICK_"
+     "YOUR_MEN_12_6_26.md). A1 the one picker (slices/bohemia_man_picker.js) and the crew screen's line cell's look written once in the "
+     "materials for both (manCellCss, the KIT on manCells); A2 every man-picking screen THROUGH it or OWED by its named owner, printed; A3 the "
+     "pit's old cards gone. On the town screen with a company at 390 x 844 and 1366 x 768: B1 every man a picker cell, IN the card's places with "
+     "the best in them; B2 the cell the crew screen's at that screen (measured beside it: size, face, the name tag's type); B3 the pit's rule "
+     "ONE line at the top, NO DOGS OR ACCESSORIES IN THE PIT., no mark on any man; B4 real taps move men IN and OUT, FIGHT WITH n, the sheet's "
+     "own buttons in capitals; B5 five and twelve fit without a scroll; PLANTED: the old pick (4f105f022) served, caught. About 1 min", True),
     ('THE BAG AND THE MAN', ['node', 'gates/the_bag_and_the_man_gate.js'],
      "UI SIX gate, 12/2, VAMILY rule 508 (Paolo 12/2: 'you keep trying to have the inventory and level up perk choice on the same screen, "
      "it should be toggle for real'): the crew screen's one flip (BAG / LEVEL UP, in its top bar, carried by the phone). On the demo upright "

@@ -53,7 +53,7 @@ const MODE = process.argv[2] || 'pit';
     const xy = await p.evaluate(() => BohemiaSettlement.where('arena')); await p.mouse.click(xy.x, xy.y); await p.waitForTimeout(1600); await shot(p, 'pick_card');
     await p.evaluate(() => { const b = [...document.querySelectorAll('#sbody .act')].find(x => /pick/i.test(x.textContent)); b && b.click(); }); await p.waitForTimeout(1500); await shot(p, 'pick_ready');
     /* one tap on a fourth face swaps him in for the first pick */
-    await p.evaluate(() => { const c = document.querySelectorAll('#ar-pick .ar-man')[3]; c && c.click(); }); await p.waitForTimeout(700); await shot(p, 'pick_swap');
+    await p.evaluate(() => { const c = document.querySelectorAll('#ar-pick .mp-out .cell.full[data-pick]')[0]; c && c.click(); }); await p.waitForTimeout(700); await shot(p, 'pick_swap');
   }
   if (MODE === 'ranks') {
     /* piece d: the fifth night on the card, the ranks on the faces, and the bookie paying the purse and the prize */
@@ -98,7 +98,7 @@ const MODE = process.argv[2] || 'pit';
     for (let k = 0; k < 5; k++) { const xy = await sf.evaluate(() => BohemiaSettlement.where('arena')); await pg.touchscreen.tap(sb.x + xy.x, sb.y + xy.y); await pg.waitForTimeout(1600); if (await sf.evaluate(() => !!document.querySelector('#sheet.on .ar-card')).catch(() => false)) break; }
     await sf.evaluate(() => { const b = document.querySelector('#sheet .ar-tourney'); b && b.scrollIntoView({ block: 'end' }); }); await pg.waitForTimeout(600); await shotD('tourney_box');
     await sf.evaluate(() => { const b = [...document.querySelectorAll('#sheet .ar-tourney .act')].find(x => /Enter/.test(x.textContent)); b && b.click(); }); await pg.waitForTimeout(1500); await shotD('tourney_pick');
-    await sf.evaluate(() => { const b = document.querySelector('#ar-pick .ar-fight'); b && b.click(); });
+    await sf.evaluate(() => { const b = document.querySelector('#ar-pick .mp-fight'); b && b.click(); });
     let ff = null; for (let i = 0; i < 60 && !ff; i++) { await pg.waitForTimeout(500); const h = await pg.$('#fightFrame'); if (h) { const x = await h.contentFrame(); if (x && await x.evaluate(() => typeof FIGHT !== 'undefined' && !!FIGHT.S && !!FIGHT.S.board && FIGHT.S.units.length > 0).catch(() => false)) ff = x; } }
     await pg.waitForTimeout(3000); await shotD('tourney_round1');
     await ff.evaluate(() => { try { if (!UI.auto) document.getElementById('bauto').click(); } catch (e) {} });
@@ -130,7 +130,7 @@ const MODE = process.argv[2] || 'pit';
       if (await sf.evaluate(() => !!document.querySelector('#sheet.on .ar-card')).catch(() => false)) break; }
     await shotD('fight_card');
     await sf.evaluate(() => { const b = [...document.querySelectorAll('#sbody .act')].find(x => /pick/i.test(x.textContent)); b && b.click(); }); await pg.waitForTimeout(1200);
-    await sf.evaluate(() => { const b = document.querySelector('#ar-pick .ar-fight'); b && b.click(); });
+    await sf.evaluate(() => { const b = document.querySelector('#ar-pick .mp-fight'); b && b.click(); });
     let ff = null; for (let i = 0; i < 60 && !ff; i++) { await pg.waitForTimeout(500); const h = await pg.$('#fightFrame'); if (h) { const x = await h.contentFrame(); if (x && await x.evaluate(() => typeof FIGHT !== 'undefined' && !!FIGHT.S && !!FIGHT.S.board && FIGHT.S.units.length > 0).catch(() => false)) ff = x; } }
     await pg.waitForTimeout(3000); await shotD('fight_lineup');
     await ff.evaluate(() => { try { if (!UI.auto) document.getElementById('bauto').click(); } catch (e) {} });
