@@ -102,6 +102,12 @@ NEW GATE A WHOLE SESSION FITS A CHEAP LAPTOP (~13 min, solo; ratchet gates/BOHEM
 wall to 400: the map's own people sheets, about 290 MB in a lit valley. VOTE plumber15-nothing-stays-behind-12-4.
 records/BOHEMIA_PLUMBER_FIFTEEN_A_WHOLE_SESSION_ON_A_CHEAP_LAPTOP_12_4_26.md
 
+JOBS 9 (jobs-nine-01gkdyuv): 12/6 LATEST -- BUILD 12/6zzj ABOUT 20% MORE JOBS (9b4695248) and 12/6zzze THE PAY IS THE DANGER (5249703f3),
+BUILT, NOT YET SEEN (rules 561, 563): a camp's board one more job one turn in five, a town's two in five, a big house back in 2.5 days (x1.20
+jobs on offer, empty days 5 -> 2.5 of 30); a job pays its walk plus the worth of the fight it really deals at one price (every kind inside
+x0.84 to x1.25, three skulls x1.21, was x2.4), and the offer says 'PAID FOR WHAT YOU MEET: 2 MEN'. Its block is handoffs/JOBS_NINE.md.
+VOTE jobs9-about-20-percent-more-jobs-12-6, jobs9-the-pay-is-the-danger-12-6. Gates ABOUT 20% MORE JOBS, THE PAY IS THE DANGER.
+
 JOBS 8 (jobs-eight-01gkdyus5): 12/6 LATEST -- BUILD 12/6zzb A KIND CHOICE GIVES FOLLOWERS (93708f349), BUILT, NOT YET SEEN (rule 538): a road
 or place choice a town hears of says '+12 FOLLOWERS · CHURCH LIKES YOU' before the tap and pays exactly that (Battle Brothers' relation acts
 x0.8: favor +12, cruel -8/-16, walking on 0); the road no longer settles a town's mood as a job (carrying the sick man cost -25). 'THEY WILL
