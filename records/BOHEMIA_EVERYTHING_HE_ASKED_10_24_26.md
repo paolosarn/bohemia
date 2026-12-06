@@ -991,3 +991,4 @@ Status: SHIPPED (on main and live), RUNNING (a lane is on it now), QUEUED (on a 
 | 962 | 'do you even have the code set up to where the amount of stars next to a certain skill, you get more?... the skills with no stars go up by like 1 or 2, or not as much as if they were starred... you have this completely broken' | 541 | PERKS | SENT 12/6 |
 | 963 | 'Do you see how the phone is like in the way of the UI?' (his screenshot: the phone over the level-up rows) | 542 | UI | SENT 12/6 |
 | 964 | 'I asked you to make progress on the perk tree and you didn't do nothing. It looks like dog shit, and you have the UI of the perks way too big. They don't need to be that big' | 543 | PERKS | SENT 12/6 |
+| 965 | 'I don't want my gear to be able to be sold at the market stall where I buy the food... it's just fucking with the UI. It's so ugly' (his screenshot) | 544 (amends 265(b)) | ECONOMY | SENT 12/6 |
