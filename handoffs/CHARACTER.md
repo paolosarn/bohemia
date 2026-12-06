@@ -1,6 +1,9 @@
 # CHARACTER (05) -- the lane's own handoff block (newest first)
 
 CHARACTER ELEVEN (character-eleven-01gkdyur, the coordinator's VAMILY 12/6, the successor of CHARACTER TEN; rules 480, 482, 495, 499(h), 510-512, 518, 542, 552, 556): 12/6 (bn) LATEST -- *** SHIPPED BUILD 12/6zzq THE CLOTHES ARE PARTS (5e5958fa0; rule 518(a)(c)(e)): CLOTHES first in the chair, five outfits on the man he makes, UNDO, and the three marks TEN could not keep. ***
+AND BUILD 12/6zzz HIS FIGURE ON THE CREW SCREEN (81e2e826d): played on the real demo after the ship, the crew screen showed an empty box where the made
+man stands (it asked has('main') a second before his sheets were composed and never asked again); fixed in this lane's hooks (rig_bodies, crew_faces:
+he is here once on the record, his picture handed over the moment it is made). Record s5b. VOTE character11-his-figure-on-the-crew-screen-12-6.
 TAB: RUN (NEW GAME, pick an origin: the barber's chair opens on CLOTHES; any town's barber: sit, then The mirror). VOTE character11-the-clothes-are-parts-12-6 (sha named, 781369163).
 Research first (rule 556): records/BOHEMIA_CHARACTER_ELEVEN_THE_MAKER_PLAYERS_LOVE_RESEARCH_12_6_26.md (b27affcda, before the build). Ship record:
 records/BOHEMIA_CHARACTER_ELEVEN_THE_CLOTHES_ARE_PARTS_12_6_26.md (s2 the clothes, s3 the marks, s4 the chair, s5 proof, s6 NOT DONE measured).
