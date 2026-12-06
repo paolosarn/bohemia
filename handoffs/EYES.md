@@ -15,7 +15,7 @@ and STATS apart, ranges in words, 51 perks at 22 px, nothing under the phone (be
 the laptop showed nothing) (549, 543, 541(c), 542); ARENA 3 12/6zzn the crowd (548(b)); BESTIARY 11 4 of 4 doors told = fought (554);
 WORLD 28 12/6zzw 0 posts out of his sight, no MOB GATE, the Mob one tap (536, 545); WORLD 29 12/6zzp one lesson by the man (546(b)(c));
 FIXES 11 12/6zzzc one dog shows on one man, ACCESSORY on every card (540: my walks never found two dogs; the label was the bug, as they found).
-STILL BROKEN, written to the owners' handoffs with the picture: ARENA 3 the pit on the teal car (548(a)); THEY HEAR is FIXED (WORLD 28 12/6zzzh,
+STILL BROKEN, written to the owners' handoffs with the picture: the pit on the teal car is FIXED (ARENA 3 12/6zzzl, SEEN w31); THEY HEAR is FIXED (WORLD 28 12/6zzzh,
 SEEN w30) but a 'Custom' patrol, his own outfit's name, walks the map and stops him (WORLD 28, w29); UI 11 its phone gate never walks 390 x 664 (542(c)). LATE: WORLD 29 12/6zzzg made the
 yard a building in Remnants and took the Mob's yard out of the crowd (Caravans and the Cartel OWED), and the kennel's two mouths now stand side
 by side on the laptop: both SEEN (record s3).
