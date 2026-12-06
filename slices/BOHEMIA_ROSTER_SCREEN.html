@@ -1047,9 +1047,9 @@ function drawCard(){
   if(m.perks.length){ var pk = document.createElement('div'); pk.className = 'perks'; pk.appendChild(document.createTextNode('PERKS: '));
     m.perks.forEach(function(id){ var w1 = document.createElement('span'); w1.className = 'pk1'; var ic = perkIcon(id, 24); if(ic) w1.appendChild(ic); w1.appendChild(document.createTextNode(C.perkName(id))); pk.appendChild(w1); });
     el.appendChild(pk); }
-  /* PERKS 5 (rule 509(e)(f), the card's D): the parts he carries and the perks each brings, no level point; a part still healing in says its days (the words: engine/bohemia_roster.js implantLines) */
+  /* PERKS 5 (rule 509(e)(f), the card's D): the parts he carries and the perks each brings, no level point; a part still healing in says its days (the words: engine/bohemia_roster.js implantLines). PERKS 6 12/6: the part's own name leads its line (a part a town's doctor fitted, rule 524) */
   if(C.implantLines){ C.implantLines(m, S.today).forEach(function(L){ var ip = document.createElement('div'); ip.className = 'perks implant'; ip.dataset.part = L.part;
-    ip.textContent = L.perks.map(function(k){ return k.name; }).join(', ') + (L.awake ? ': ' + L.perks.map(function(k){ return k.does; }).join(' ') : ' (WAKES IN ' + (L.days_left == null ? '?' : L.days_left) + ' DAYS)');
+    ip.textContent = String(L.name || L.part).toUpperCase() + ': ' + L.perks.map(function(k){ return k.name; }).join(', ') + (L.awake ? ': ' + L.perks.map(function(k){ return k.does; }).join(' ') : ' (WAKES IN ' + (L.days_left == null ? '?' : L.days_left) + ' DAYS)');
     el.appendChild(ip); }); }
 }
 /* what each number does, said when its icon is tapped (draft:true, WORDS owns the voice) */

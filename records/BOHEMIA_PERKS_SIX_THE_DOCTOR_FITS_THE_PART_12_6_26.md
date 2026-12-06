@@ -94,3 +94,12 @@ this build (measured both ways).
 the rare stock: ours is the temple that also fits a part, on the same clock, the camera eye only in the big places]
 [analog horror: the parts come in a hospital's sealed boxes, the stickers on them from a supplier that went dark with the dollar; the
 doctor reads the date off each one before he cuts]
+
+## s5 BUILD 12/6za - THE PART SAYS ITS NAME (the same round, a third build; rule 482, 524(d))
+
+The crew card's implant line (PERKS 5's, slices/BOHEMIA_ROSTER_SCREEN.html off BohemiaRoster.implantLines) named the perks only: a man
+the doctor had just fitted with a camera eye read 'SEES THE FLASH (WAKES IN 60 DAYS)' and nothing said it was the eye he paid 4,000 for.
+Now each part's own name leads its line ('A CAMERA EYE: SEES THE FLASH (WAKES IN 48 DAYS)'): implant_perks.json parts carry implants.json's
+name, written by tools/bohemia_perks5_the_part_brings_its_perk.py (part_names(), read off implants.json, never typed; its check holds
+the two equal); implantLines hands it. Gate THE DOCTOR FITS THE PART A6 reads the line's start ('A SALVAGED PACEMAKER: KEEPS TIME').
+VOTE perks6-the-part-says-its-name-12-6.

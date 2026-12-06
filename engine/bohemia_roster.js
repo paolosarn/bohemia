@@ -352,7 +352,7 @@
   /* his card's words, one place: each part he carries, its perks' names and what they do, and the days left on one still healing in */
   function implantLines(m, today) {
     return partsOf(m).map(function (p) { var P = IPD().parts.value[p.id], aw = partAwake(p, today);
-      return { part: p.id, awake: aw, days_left: aw || today == null || p.day == null ? null : Math.max(0, P.wakes_after_days - (today - p.day)),
+      return { part: p.id, name: P.name || p.id, awake: aw, days_left: aw || today == null || p.day == null ? null : Math.max(0, P.wakes_after_days - (today - p.day)),
         perks: P.perks.map(function (k) { var r = implantRow(k) || { name: k, does: '' }; return { id: k, name: r.name, does: r.does }; }) }; });
   }
   /* ==== end THE PART BRINGS ITS PERK ==== */

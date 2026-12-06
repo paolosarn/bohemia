@@ -114,9 +114,15 @@ def worn_by():
     return dict(sorted(out.items())), skipped
 
 
+def part_names():
+    """each part's name as ECONOMY THREE wrote it (implants.json), never typed here"""
+    return {r['id']: r['name'] for r in json.load(open(os.path.join(BB, 'implants.json')))['implants']}
+
+
 def build():
     w, skipped = worn_by()
     parts = {k: dict(v) for k, v in PARTS.items()}
+    for k, v in parts.items(): v['name'] = part_names().get(k, k)   # PERKS 6 12/6: the part's own words, implants.json's, for the crew card's line
     return {
         '_about': "PERKS 5 12/5 (rule 509(e)(f)): THE PART BRINGS ITS PERK, the card's D. A part's perks are his once it is fitted and its days "
                   "have passed since (wakes_after_days), no level point; a part he came with (worn_by: his body already wears it, CHARACTER's rolls) "
@@ -158,7 +164,9 @@ def check():
     bad = []
     if have['worn_by']['value'] != w: bad.append('worn_by differs from the rolls: ' + json.dumps(w))
     ids = [p['id'] for p in have['perks']['value']]
+    names = part_names()
     for k, v in have['parts']['value'].items():
+        if v.get('name') != names.get(k): bad.append(k + ' is named ' + str(v.get('name')) + ', implants.json says ' + str(names.get(k)))
         for p in v['perks']:
             if p not in ids: bad.append(k + ' names ' + p + ', no such perk')
     ours = json.load(open(OURS))

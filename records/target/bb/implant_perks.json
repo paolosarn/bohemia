@@ -14,7 +14,8 @@
      "caught_stumble"
     ],
     "wakes_after_days": 14,
-    "why": "a socket limb is learned before it is trusted: weeks of walking on it (the card's 'about 2 weeks for a limb')"
+    "why": "a socket limb is learned before it is trusted: weeks of walking on it (the card's 'about 2 weeks for a limb')",
+    "name": "a microprocessor knee"
    },
    "powered_arm": {
     "perks": [
@@ -22,28 +23,32 @@
      "wont_let_go"
     ],
     "wakes_after_days": 14,
-    "why": "a hand read off the muscles of the stump is trained, weeks of it (the card's 'about 2 weeks for a limb')"
+    "why": "a hand read off the muscles of the stump is trained, weeks of it (the card's 'about 2 weeks for a limb')",
+    "name": "a powered arm"
    },
    "cochlear": {
     "perks": [
      "switched_off"
     ],
     "wakes_after_days": 30,
-    "why": "the processor is switched on weeks after the wire goes in, then the sound is learned (the card's 'a month for the ear'; implants.json: 'months to learn it')"
+    "why": "the processor is switched on weeks after the wire goes in, then the sound is learned (the card's 'a month for the ear'; implants.json: 'months to learn it')",
+    "name": "a cochlear implant"
    },
    "camera_eye": {
     "perks": [
      "sees_the_flash"
     ],
     "wakes_after_days": 60,
-    "why": "the camera is switched on after the eye heals and the flashes are learned over months (the card's 'two for the eye')"
+    "why": "the camera is switched on after the eye heals and the flashes are learned over months (the card's 'two for the eye')",
+    "name": "a camera eye"
    },
    "pacemaker": {
     "perks": [
      "keeps_time"
     ],
     "wakes_after_days": 0,
-    "why": "a pacemaker paces from the day it is in (the card's 'a pacemaker at once')"
+    "why": "a pacemaker paces from the day it is in (the card's 'a pacemaker at once')",
+    "name": "a salvaged pacemaker"
    }
   },
   "source": "VAMILY.md rule 509(e)(f) (Paolo 12/3: 'battle brothers has good pers too dont get me wrong. but i feel like were also going to have cyberware shit going on so we can add a perk or 2 to that type shit'); the card perks2-the-implant-perks-12-3's default D (his letter not in; EVERYTHING IS A THUMB: built as the default so he meets it in play, the coordinator's VAMILY 12/5); rule 486 (real tech only, never chrome); records/BOHEMIA_PERKS_FIVE_THE_PART_BRINGS_ITS_PERK_12_5_26.md"

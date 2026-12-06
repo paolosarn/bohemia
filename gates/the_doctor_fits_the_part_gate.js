@@ -23,7 +23,7 @@
      A3 one tap on a man says his name; a second pays exactly the price, the part is in the book, the eye says SOLD
      A4 a bad fitting (the table's odds planted at 1): the man's 15-day wound is on the clinic's own card at once, and paying halves it
      A5 a town's clinic carries four (no eye) and a man who has a part reads HAS ONE and is shut; a camp's clinic carries none
-     A6 the crew screen (BOHEMIA_ROSTER_SCREEN) draws the fitted part's perk on his card, read off the doctor's book
+     A6 the crew screen (BOHEMIA_ROSTER_SCREEN) draws the fitted part on his card, its own name leading its perk, read off the doctor's book
      A7 no page errors on either page
    PLANT (--plant): a camp's clinic carrying the pacemaker turns D1 red; odds of none turn D3 red.
    Run: node gates/the_doctor_fits_the_part_gate.js [--plant] [--static]. About 1 min. */
@@ -175,7 +175,7 @@ async function page() {
       BohemiaRosterScreen.open({ day: 4 }); const el = document.querySelector('#card .perks.implant[data-part="pacemaker"]');
       return { man: m.name, line: el ? el.textContent : null, co: BohemiaRoster.company([m], 4)[0].implants }; });
     await q.waitForTimeout(500);
-    leg(a6 && a6.line && /KEEPS TIME/.test(a6.line) && a6.co.indexOf('keeps_time') >= 0, 'A6 the crew screen reads the doctor\'s book: ' + (a6 ? a6.man + '\'s card: "' + String(a6.line).slice(0, 70) + '", the fight gets ' + JSON.stringify(a6.co) : 'no crew'));
+    leg(a6 && a6.line && /^A SALVAGED PACEMAKER: KEEPS TIME/.test(a6.line) && a6.co.indexOf('keeps_time') >= 0, 'A6 the crew screen reads the doctor\'s book: ' + (a6 ? a6.man + '\'s card: "' + String(a6.line).slice(0, 70) + '", the fight gets ' + JSON.stringify(a6.co) : 'no crew'));
   } finally { await b.close(); srv.close(); }
   leg(errs.length === 0, 'A7 no page errors', errs.slice(0, 3).join(' | '));
 }
