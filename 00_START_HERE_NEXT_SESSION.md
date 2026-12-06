@@ -1,3 +1,10 @@
+QUEST LINES ONE (quest-lines-one-01gkdyuw): 12/6 LATEST -- BUILD 12/6zk - WENDELL BUYS THE SACKS (e9ced56de), BUILT, NOT YET SEEN (rules 525,
+522(c)(d), 482(c), 495, 512). Its block is handoffs/QUEST_LINES.md. Wendell now buys WORLD TWENTY-SEVEN's sacks of mystery meat (a won
+fight's bundle, one tap) through their owner (slices/bohemia_carcass.js meatHeld/handMeat), at exactly what his town's stew pot pays
+(ECONOMY TEN's meatPays: 28 a fresh 37 kg sack at the Mob), triple for a certain kind; this lane's grinder stopgap and its helpers are
+deleted (one pile of the same dead). Gates THE QUEST LINES 22/0, THE KILL GOES IN THE STASH 13/0, THE COOK AT CAMP 9/0, DEMO BUILD 25/0, DEMO
+IS CURRENT 16/0. VOTE questlines1-wendell-buys-the-sacks-12-6. records/BOHEMIA_QUEST_LINES_ONE_THE_SAUSAGE_MAKER_12_6_26.md s12
+
 QUEST LINES ONE (quest-lines-one-01gkdyuw): 12/6 LATEST -- BUILD 12/6q - TWELVE HANDS (54bed162d), BUILT, NOT YET SEEN (rules 526 LOCKED,
 527(e)(f), 374, 388, 495, 512, 529). Its block is handoffs/QUEST_LINES.md. The second quest line rides FACTIONS TWO's leaders' web: the
 newest 'debt paid in men' in his valley casts the two towns (none by day 8: the Reds on the Blues) and the creditor's own leader calls it
