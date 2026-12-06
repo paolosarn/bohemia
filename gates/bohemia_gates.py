@@ -10342,6 +10342,16 @@ GATES = [
      "it there, smokes the turning cut into the wagon's food (the data's nights a cut), leaves the fresh cut and the sack, and her line "
      "is at the top of the camp with her face; a hurt camp's hours never let a cut spoil; no cook, nothing smoked. PLANTED (--plant): her "
      "butcher number and her smoke number gone, each turns its leg red. about 3 min", True),
+    ('NO HEALING WITHOUT MEDICINE', ['node', 'gates/no_healing_without_medicine_gate.js'],
+     "CAMP EIGHT gate, 12/6, VAMILY rule 564 (Paolo 12/6: 'I'm in a camp, I'm healing up, and I'm not seeing my medical supplies go "
+     "down at all... anyone cannot heal unless they have medical supplies in their inventory that it drains and takes from'; 'that top "
+     "UI... maybe you'll know how your last 3 days have been'; records/BOHEMIA_CAMP_EIGHT_NO_HEALING_WITHOUT_MEDICINE_12_6_26.md). The "
+     "module: one door for every heal (nothing else writes blood or a wound's days back, the boss verbs call cure), a dose for 20 hit "
+     "points and a dose a wound a day, an empty bag heals nothing, short is shared, the verbs pay; the demo upright, a real tap on HEAL: "
+     "the bag falls by what the camp healed, two doses run dry and the camp's clock stops with a man's line, the road at zero heals "
+     "nothing; the top bar's days are his own last three days, red and pulsing under 3, NOBODY HEALS at zero, the batteries' days the "
+     "bill's nights, inside the pane and off the phone. --plant: a free dose, the camp running on, a ledger that books nothing, 4 of 4 "
+     "red. about 3 min", True),
     ('THE CARAVAN ON THE ROAD', ['node', 'gates/the_caravan_on_the_road_gate.js'],
      "STAFF 7 gate, 12/6, VAMILY rule 515(b) (Paolo 12/5: 'not every battle has to have the caravan, but probably like in the outdoors, "
      "you're roaming around... most of them will'; Battle Brothers' wagons stand only when the fight comes to the caravan, its escort pays "
