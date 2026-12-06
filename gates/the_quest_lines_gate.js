@@ -13,17 +13,17 @@
      Q3 THE ROADS: THE SAUSAGE MAKER played in node on its own engine, every ending reached by its own choices (refused, walked away,
         partner, turned in, the row saw it, the Church buried them, family); the partner is paid triple; the book needs the ledger;
         the weekly payment falls due on the clock; nothing shows before day 2
-     Q4 THE NUMBERS: a body's price is the grinder's own meat at the stall's own price (home_base.json grinder x stall_prices.json),
-        halved for his work; triple is three times it
-     Q5 THE GRINDER HANDS THEM OVER (engine/bohemia_grinder.js freshDead, hand): the freshest people inside the hours, out of the pile
+     Q4 THE NUMBERS: a sack's price is its full worth in WORLD TWENTY-SEVEN's data (records/target/bb/carcass.json people.stash.worth),
+        where a stall gives half (stall_prices.json sell_share); triple is three times it
+     Q5 ONE PILE OF THE SAME DEAD: the line buys the mystery meat's sacks through their owner (slices/bohemia_carcass.js meatHeld,
+        handMeat); the grinder's carry asks no line any more and its buyer helpers are gone (BUILD 12/6k's stopgap, retired)
      Q6 THE FILES: the map loads the engine and the map's side after the road and the grinder; the jobs map rings the line's towns;
-        the dead come home when a line wants them (the grinder's one condition); a new game forgets the line (the alpha's and the
-        demo's forget list)
-     Q7 ON HIS PHONE (the demo upright): day 1 nothing; day 2 the line begins; with no grinder and no buyer a won fight leaves its dead;
-        walking into the Mob's town Wendell's face comes up on the stew row with two choices; a real tap on 'We'll bring them' puts his
-        answer on the phone's feed; the map rings the Mob's town; a won fight now brings its dead home; back on the stew row his card
-        says what the sale gives on its chip; a real tap on 'Pay us' pays 13 a body into the purse and the pile is empty; saved under
-        the campaign; nothing threw
+        a new game forgets the line (the alpha's and the demo's forget list)
+     Q7 ON HIS PHONE (the demo upright): day 1 nothing; day 2 the line begins with no mystery meat in the stash; walking into the
+        Mob's town Wendell's face comes up on the stew row with two choices; a real tap on 'We'll bring them' puts his answer on the
+        phone's feed; the map rings the Mob's town; a won fight against people leaves its bundle and one tap bags the mystery meat;
+        back on the stew row his card says what the sale gives on its chip; a real tap on 'Pay us' pays 8 a sack into the purse and
+        the sacks are gone from the stash; saved under the campaign; nothing threw
      P1 PLANTED: a line whose choice goes nowhere and never moves its thread: Q1 red
    node gates/the_quest_lines_gate.js      QL_FILES=1 the node legs only     QL_SHOT=dir the pictures (meet, sale, feed)
    ========================================================================== */
@@ -83,11 +83,17 @@ ok('Q1 THE FILE: ' + DOC.lines.length + ' line(s), ' + DOC.lines.map(L => L.id +
 /* Q3 */
 const L0 = DOC.lines.find(L => L.id === 'the_sausage_maker');
 const NUM = k => +L0.numbers[k].value;
+/* the economy's one price for a sack (ECONOMY TEN, engine/bohemia_stall_prices.js meatPays over stall_prices.json meat): what the Mob's
+   stew pot, a fortress, pays for a fresh 37 kg sack of mystery meat; the gate's roads sell 37 kg sacks */
+const SPM = require(path.join(ROOT, 'engine/bohemia_stall_prices.js')), SPD = JSON.parse(T('records/target/bb/stall_prices.json'));
+const POT = (kg, place, tier, turning) => SPM.meatPays(SPD, 'mystery', { kg, place, tier: tier || 'fortress', turning: !!turning });
+const P37 = POT(37, 'Mob').pays;
 function play(path0) {
   Q.setData(JSON.parse(JSON.stringify(DOC)));
   let st = Q.make('gate'), now = 1440 + 360, out = { pay: 0, food: 0, moods: [], posts: [], sold: 0, refused: [] };
   const f = (o) => Object.assign({ now, day: Math.floor(now / 1440), town: 'Mob', dead: [], bats: 500, best: { name: 'DESI', look: 'cast_1' } }, o || {});
-  const take = r => { if (!r.ok) { out.refused.push(r.why); return r; } r.intents.forEach(x => { if (x.bats) out.pay += x.bats; if (x.food) out.food += x.food; if (x.mood) out.moods.push(x.mood.faction + ':' + x.mood.act); if (x.post) out.posts.push(x.post.id); if (x.sell_dead) out.sold += x.sell_dead.n; }); return r; };
+  const take = r => { if (!r.ok) { out.refused.push(r.why); return r; } r.intents.forEach(x => { if (x.bats) out.pay += x.bats; if (x.food) out.food += x.food; if (x.mood) out.moods.push(x.mood.faction + ':' + x.mood.act); if (x.post) out.posts.push(x.post.id);
+    if (x.sell_dead) { out.sold += x.sell_dead.n; if (x.sell_dead.pay === 'stew') { const v = x.sell_dead.n * P37 * (x.sell_dead.times || 1); if (x.sell_dead.links != null) out.food += Math.round(v * x.sell_dead.links); else out.pay += Math.round(v); } } }); return r; };
   const early = Q.tick(st, f()); out.day1 = Object.keys(st.lines).length;
   now = 2 * 1440 + 360; Q.tick(st, f());
   path0.forEach(stp => {
@@ -114,7 +120,7 @@ const ROADS = {
 {
   const res = {}, why = [];
   Object.keys(ROADS).forEach(k => { const r = res[k] = play(ROADS[k]); if (r.refused.length) why.push(k + ': ' + r.refused.join(', ')); if (r.view.outcome !== k) why.push(k + ': came to ' + r.view.outcome); });
-  const pb = NUM('pay_body'), pk = NUM('pay_kind');
+  const pb = P37, pk = NUM('kind_times') * P37;
   const P = res.partner, C = res.the_church_buried_them, F = res.family, I = res.turned_in, B = res.the_row_saw_it;
   const facts = [
     ['nothing on day 1', P.day1 === 0],
@@ -141,19 +147,24 @@ const ROADS = {
 
 /* Q4 */
 {
-  const HB = JSON.parse(T('records/target/bb/home_base.json')).grinder, SP = JSON.parse(T('records/target/bb/stall_prices.json'));
-  const nights = +HB.body_kg.value * +HB.meat_share.value * +HB.cure_keep.value / 0.5;
-  const want = Math.round(nights * +SP.goods.food.buy.value * +SP.sell_share.value * 0.5);
-  ok('Q4 THE NUMBERS: a body is ' + nights.toFixed(1) + ' nights of food, the stall pays ' + Math.round(nights * 2 * 0.5) + ' for that, he gives half: ' + want + ' (the file ' + NUM('pay_body') + '); triple ' + NUM('pay_kind') + ', links ' + NUM('links_body') + ' and ' + NUM('links_kind'),
-    NUM('pay_body') === want && NUM('pay_kind') === 3 * NUM('pay_body') && NUM('links_kind') === 3 * NUM('links_body') && Object.keys(L0.numbers).every(k => L0.numbers[k].why && L0.numbers[k].unit));
+  const church = POT(37, 'Church', 'town'), turning = POT(37, 'Mob', 'fortress', true).pays, food = +SPD.goods.food.buy.value;
+  const sells = [].concat(...['first_sale', 'more_sale', 'fresher_sale', 'partner_sale'].map(k => L0.beats[k].options.map(o => (o.do || []).find(e => e.sell_dead)).filter(Boolean).map(e => e.sell_dead)));
+  ok('Q4 THE NUMBERS ARE THE ECONOMY\'S: every sale of Wendell\'s pays what his town\'s stew pot pays (meatPays: a fresh 37 kg sack at the Mob\'s fortress pot ' + P37 + ', turning ' + turning + ', the Church refuses it), triple ' + NUM('kind_times') + ' times that for a certain kind, links ' + NUM('links_a_battery') + ' a night a battery (the stall sells a night for ' + food + '): no price of his own',
+    sells.length === 8 && sells.every(x => x.pay === 'stew' && !('bats_each' in x) && !('food_each' in x)) && P37 > 0 && turning < P37 && church.refused === true && NUM('kind_times') === 3 && NUM('links_a_battery') > 1 / food && Object.keys(L0.numbers).every(k => L0.numbers[k].why && L0.numbers[k].unit),
+    JSON.stringify({ P37, turning, church, n: sells.length }));
 }
 
 /* Q5 */
 {
-  G.setData({ grinder: { keep_h: { value: 24 }, body_kg: { value: 62 } } });
-  const s = G.make(); s.pile = [{ kind: 'man', kg: 62, min: 1000 }, { kind: 'man', kg: 62, min: 1400 }, { kind: 'beast', kg: 40, min: 1400 }, { kind: 'man', kg: 62, min: -200 }];
-  const fr6 = G.freshDead(s, 1440, 6).length, h = G.hand(s, { n: 5, fresh_h: 24, min: 1440 });
-  ok('Q5 THE GRINDER HANDS THEM OVER: inside six hours ' + fr6 + ' of the people, inside a day ' + h.n + ' handed (' + h.kg + ' kg), the one past a day thrown out, the beast left', fr6 === 1 && h.n === 2 && h.kg === 124 && s.pile.length === 1 && s.pile[0].kind === 'beast');
+  const MS = T('slices/bohemia_quest_lines_map.js'), CA = T('slices/bohemia_carcass.js'), CW5 = T('slices/BOHEMIA_CITY_WORLD.html');
+  const why5 = [];
+  if (!/C\.meatHeld\('mystery'\)/.test(MS) || !/BohemiaCarcass\.handMeat\('mystery'/.test(MS)) why5.push('the line does not read and hand the sacks through their owner');
+  if (!/meatHeld: meatHeld, handMeat: handMeat/.test(CA)) why5.push('the carcass module does not hand them');
+  if (G.freshDead || G.hand) why5.push('the grinder still carries buyer helpers');
+  if (/BohemiaQuestLinesMap/.test(CW5) && /grindFightHome[\s\S]{0,200}BohemiaQuestLinesMap/.test(CW5)) why5.push('the grinder\'s carry still asks a line');
+  if (!/if \(!grindReady\(\) \|\| !grindStands\(\)\) return null;/.test(CW5)) why5.push('the grinder\'s condition is not its own');
+  if (/grindSt\(|BohemiaGrinder/.test(MS)) why5.push('the line still reads the grinder');
+  ok('Q5 ONE PILE OF THE SAME DEAD: the line buys WORLD TWENTY-SEVEN\'s mystery meat through its owner (meatHeld, handMeat); the grinder asks no line and its buyer helpers are gone', !why5.length, why5.join(' | '));
 }
 
 /* Q6 */
@@ -161,8 +172,8 @@ const ROADS = {
   const CW = T('slices/BOHEMIA_CITY_WORLD.html'), JK = T('slices/bohemia_job_kinds.js'), AL = T('slices/BOHEMIA_ALPHA_0_9.html'), DM = T('slices/BOHEMIA_DEMO.html');
   const iE = CW.indexOf('src="../engine/bohemia_quest_lines.js"'), iM = CW.indexOf('src="bohemia_quest_lines_map.js"'), iR = CW.indexOf('src="bohemia_road_events.js"'), iG = CW.indexOf('src="../engine/bohemia_grinder.js"');
   const forget = s => /\[[^\]]*'bohemia\.questlines\.v1'[^\]]*\]\.forEach\(function\(k\)\{ try\{ localStorage\.removeItem\(k\)/.test(s);   /* anywhere in NEW GAME's list (other lanes append after it) */
-  ok('Q6 THE FILES: the map loads the rules then the map\'s side, after the road and the grinder; the jobs map rings the lines\' towns; the dead come home when a line wants them; NEW GAME forgets the lines (alpha and demo)',
-    iE > 0 && iM > iE && iR > 0 && iR < iE && iG > 0 && iG < iE && /BohemiaQuestLinesMap\.places\(\)\.forEach/.test(JK) && /grindStands\(\) \|\| \(window\.BohemiaQuestLinesMap && BohemiaQuestLinesMap\.wants\('dead'\)\)/.test(CW) && forget(AL) && forget(DM),
+  ok('Q6 THE FILES: the map loads the rules then the map\'s side, after the road and the grinder; the jobs map rings the lines\' towns; NEW GAME forgets the lines (alpha and demo)',
+    iE > 0 && iM > iE && iR > 0 && iR < iE && iG > 0 && iG < iE && /BohemiaQuestLinesMap\.places\(\)\.forEach/.test(JK) && forget(AL) && forget(DM),
     [iE, iM, iR, iG, forget(AL), forget(DM)].join(' '));
 }
 
@@ -242,8 +253,8 @@ if (process.env.QL_FILES) done();
     ok('Q7a DAY 1: nothing has begun (day ' + v1.day + ')', v1.day === 1 && v1.view.length >= 2 && v1.view.every(v => v.begun === false), JSON.stringify(v1));
     await fr.evaluate(() => { while ((DAY.day | 0) < 2) DAY.nextDay(); daySync(); });
     await fr.waitForFunction(() => (BohemiaQuestLinesMap.view().find(v => v.id === 'the_sausage_maker') || {}).begun === true, null, { timeout: 15000 });
-    const noBuyer = await fr.evaluate(() => ({ stands: grindStands(), wants: BohemiaQuestLinesMap.wants('dead'), r: grindFightHome({ outcome: { victory: true, bodies: [{}, {}, {}] } }) }));
-    ok('Q7b DAY 2: the line has begun; no grinder of his own and nobody buying: a won fight leaves its dead where they fell', noBuyer.stands === false && noBuyer.wants === false && noBuyer.r === null, JSON.stringify(noBuyer));
+    const none = await fr.evaluate(() => ({ sacks: BohemiaCarcass.meatHeld('mystery').length, ready: BohemiaCarcass.ready() }));
+    ok('Q7b DAY 2: the line has begun; the stash holds no mystery meat yet (' + none.sacks + ')', none.sacks === 0 && none.ready, JSON.stringify(none));
     const openMob = () => fr.evaluate(() => { try { loopClose(); } catch (e) {} const b = ctBases()['Mob']; city.x = b.x | 0; city.y = b.y | 0; loopOpenTown({ name: 'Mob', x: b.x | 0, y: b.y | 0, tier: mapTierOf('Mob') }); });
     await openMob();
     await fr.waitForFunction(() => document.getElementById('roadcard') && BohemiaQuestLinesMap.up() && BohemiaQuestLinesMap.up().beat === 'meet', null, { timeout: 30000 });
@@ -260,21 +271,26 @@ if (process.env.QL_FILES) done();
     await page.waitForTimeout(1500);
     const mk = await fr.evaluate(() => (window.__JOB_MARKS || []).filter(m => /^line:/.test(m.id)).map(m => m.id + ' ' + m.name));
     ok('Q7e THE MAP rings the Mob\'s town where Wendell waits (' + mk.join(', ') + ')', mk.some(x => /^line:the_sausage_maker:wendell WENDELL/.test(x)), JSON.stringify(mk));
-    const home = await fr.evaluate(() => ({ stands: grindStands(), r: grindFightHome({ outcome: { victory: true, bodies: [{}, {}, {}] } }), men: grindSt().pile.filter(p => p.kind === 'man').length, crew: crewCount() }));
-    ok('Q7f A WON FIGHT NOW BRINGS ITS DEAD HOME (no grinder of his own; a buyer waits): ' + home.men + ' carried by a crew of ' + home.crew, home.stands === false && home.r && home.r.took >= 1 && home.men === home.r.took, JSON.stringify(home));
+    /* a won fight against three of theirs (WORLD TWENTY-SEVEN's own fight end: the bundle under a tarp), and his one tap on it */
+    const home = await fr.evaluate(() => { const C = BohemiaCarcass, n0 = C.state().list.length;
+      C.fightHome({ outcome: { victory: true, bodies: [{}, {}, {}] }, at: { gx: city.x | 0, gy: city.y | 0 } });
+      const k = C.state().list.slice(n0).filter(c => c.people)[0], took = k ? C.take(k.id) : false;
+      return { kill: !!k, took: !!took, men: BohemiaCarcass.meatHeld('mystery').length, sacks: BohemiaCarcass.meatHeld('mystery').map(m => m.kg + ' kg, ' + m.age + ' min') }; });
+    ok('Q7f A WON FIGHT AGAINST PEOPLE leaves its bundle and one tap bags the meat: ' + home.men + ' sack(s) of mystery meat in the stash (' + home.sacks.join('; ') + ')', home.kill && home.took && home.men >= 1, JSON.stringify(home));
     const bats0 = await fr.evaluate(() => loopBats());
     await openMob();
     await fr.waitForFunction(() => document.getElementById('roadcard') && BohemiaQuestLinesMap.up() && BohemiaQuestLinesMap.up().beat === 'first_sale', null, { timeout: 30000 });
     await page.waitForTimeout(1200);
     const c2 = await fr.evaluate(() => ({ text: document.querySelector('#roadcard .rctext').textContent, chips: Array.from(document.querySelectorAll('#roadcard button[data-road]')).map(b => b.textContent) }));
-    const want = home.men * NUM('pay_body');
-    ok('Q7g BACK ON THE STEW ROW: "' + c2.text.slice(0, 40) + '..." and each choice says what it gives (' + c2.chips.join(' | ') + ')', c2.text === L0.beats.first_sale.says && c2.chips[0].indexOf('+' + want + ' BAT') >= 0 && c2.chips[1].indexOf('+' + home.men * NUM('links_body') + ' FOOD') >= 0, JSON.stringify(c2));
+    const held = await fr.evaluate(() => ({ sacks: BohemiaCarcass.meatHeld('mystery'), tier: mapTierOf('Mob') }));
+    const each = held.sacks.map(m => POT(m.kg, 'Mob', held.tier, false).pays), want = each.reduce((a, b) => a + b, 0), wantFood = Math.round(want * NUM('links_a_battery'));
+    ok('Q7g BACK ON THE STEW ROW: "' + c2.text.slice(0, 40) + '..." and each choice says what it gives (' + c2.chips.join(' | ') + ')', c2.text === L0.beats.first_sale.says && c2.chips[0].indexOf('+' + want + ' BAT') >= 0 && c2.chips[1].indexOf('+' + wantFood + ' FOOD') >= 0, JSON.stringify(c2));
     if (SHOT) await page.screenshot({ path: path.join(SHOT, 'sale.png') });
     await fr.locator('#roadcard button[data-road="0"]').click();
     await fr.waitForFunction(() => !BohemiaQuestLinesMap.up(), null, { timeout: 10000 });
     await page.waitForTimeout(600);
-    const after = await fr.evaluate(() => ({ bats: loopBats(), men: grindSt().pile.filter(p => p.kind === 'man').length, view: BohemiaQuestLinesMap.view().find(v => v.id === 'the_sausage_maker'), rec: JSON.parse(localStorage.getItem('bohemia.questlines.v1') || 'null'), camp: window.BohemiaTownClock ? BohemiaTownClock.campaign() : null }));
-    ok('Q7h A REAL TAP on "Pay us.": ' + (after.bats - bats0) + ' batteries into the purse for ' + home.men + ' (13 a body), the pile empty, ' + after.view.sold + ' sold, saved under the campaign',
+    const after = await fr.evaluate(() => ({ bats: loopBats(), men: BohemiaCarcass.meatHeld('mystery').length, view: BohemiaQuestLinesMap.view().find(v => v.id === 'the_sausage_maker'), rec: JSON.parse(localStorage.getItem('bohemia.questlines.v1') || 'null'), camp: window.BohemiaTownClock ? BohemiaTownClock.campaign() : null }));
+    ok('Q7h A REAL TAP on "Pay us.": ' + (after.bats - bats0) + ' batteries into the purse for ' + home.men + ' sack(s) (the Mob\'s stew pot\'s own price, ' + each.join(' + ') + '), none left in the stash, ' + after.view.sold + ' sold, saved under the campaign',
       after.bats - bats0 === want && after.men === 0 && after.view.sold === home.men && after.rec && after.rec.campaign === String(after.camp) && after.rec.lines.the_sausage_maker.n.sold === home.men, JSON.stringify({ d: after.bats - bats0, want, men: after.men, sold: after.view.sold, camp: after.camp, rc: after.rec && after.rec.campaign }));
     if (SHOT) {
       let host = null; for (const f of page.frames()) { try { if (await f.evaluate(() => !!(window.BohemiaPhone && BohemiaPhone.isHost))) { host = f; break; } } catch (e) {} }

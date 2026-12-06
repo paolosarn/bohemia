@@ -899,13 +899,12 @@
   {
    "file": "records/target/BOHEMIA_QUEST_LINES.json",
    "paths": [
-    "lines[*].numbers.pay_body.value",
-    "lines[*].numbers.pay_kind.value",
-    "lines[*].numbers.sal_bounty.value",
+    "lines[*].numbers.kind_times.value",
+        "lines[*].numbers.sal_bounty.value",
     "lines[*].numbers.courier.value",
     "lines[*].beats.*.options[*].if.bats"
    ],
-   "what": "THE QUEST LINES (QUEST LINES ONE 12/6k and 12/6q, rules 525, 526): the sausage maker pays 13 for a body (a stall's half of its food, less his salt, smoke, casing and the Mob's cut) and 39 for 'a certain kind'; the Mob 40 for a name; a courier 20 for a list; a jacket on the rack 30",
+   "what": "THE QUEST LINES (QUEST LINES ONE, rules 525, 526, 522(d)): the sausage maker pays what his town's stew pot pays for a sack (no price of his own: engine/bohemia_stall_prices.js meatPays over this table's meat rows), 3 times that for 'a certain kind'; the Mob 40 for a name; a courier 20 for a list; the Church's box 30; the jacket 30",
    "band": "the_road",
    "owner": "QUEST LINES"
   },
@@ -3080,8 +3079,7 @@
    "jobs.rows[id=web-betrayed-free].pay": 160
   },
   "records/target/BOHEMIA_QUEST_LINES.json": {
-   "lines[id=the_sausage_maker].numbers.pay_body.value": 13,
-   "lines[id=the_sausage_maker].numbers.pay_kind.value": 39,
+   "lines[id=the_sausage_maker].numbers.kind_times.value": 3,
    "lines[id=the_sausage_maker].numbers.sal_bounty.value": 40,
    "lines[id=the_sausage_maker].beats.church_turns.options[1].if.bats": 30,
    "lines[id=the_sausage_maker].beats.rack.options[0].if.bats": 30,

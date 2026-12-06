@@ -27,14 +27,15 @@
                  and face (the same face the town gives him).
 
    INTENTS (what choose() and tick() hand back for the map to do):
-     { sell_dead: { n, fresh_h } }   the n freshest carried dead go to the buyer
+     { sell_dead: { n, fresh_h, pay, times, links } }   the n freshest sacks of the dead he carries (the mystery meat in his stash) go
+                                     to the buyer; pay 'stew' asks the economy what the town's stew pot pays them, times 'times', as links
      { bats: n }                     + paid to him, - he pays
      { food: n }                     nights of food into the wagon
      { mood: { faction, act } }      a town's opinion moves by Battle Brothers' relations act (records/target/bb/relations.json)
      { post: { line, id, who, txt } } a post on the phone's feed
 
-   API: window.BohemiaQuestLines (and module.exports) = { setData, data, line, make, load, tick, here, choose, places, wants, view,
-        num, validate }
+   API: window.BohemiaQuestLines (and module.exports) = { setData, data, line, make, load, begin, tick, here, waited, choose, places,
+        view, num, validate }
    ========================================================================================================== */
 (function (root) {
   'use strict';
@@ -79,7 +80,7 @@
   }
 
   /* ---------- WHAT HE HAS: the facts the map hands in ----------
-     f = { now, day, town, dead: [ { min } ] (the dead he carries, when each fell), bats } */
+     f = { now, day, town, dead: [ { min } ] (the dead he carries, the mystery meat's sacks, when each was taken), bats } */
   function deadFresh(f, freshH) {
     var lim = H(freshH == null ? 24 : freshH), now = +f.now || 0;
     return (f.dead || []).filter(function (d) { return d && now - (+d.min || 0) < lim; }).length;
@@ -187,7 +188,9 @@
     (o.do || []).forEach(function (e) {
       if (ended) return;
       if (e.sell_dead) { var s = e.sell_dead, n = Math.min(deadFresh(f, s.fresh_h), s.max == null ? 99 : s.max | 0);
-        if (n > 0) { out.push({ sell_dead: { n: n, fresh_h: s.fresh_h == null ? 24 : s.fresh_h } }); ls.n.sold = (ls.n.sold | 0) + n;
+        /* pay: 'stew' is the economy's own price for the sacks (the map asks it: engine/bohemia_stall_prices.js meatPays, what the town's
+           stew pot pays a sack), times that, in batteries or as links at so many nights a battery: never a second price typed here */
+        if (n > 0) { out.push({ sell_dead: { n: n, fresh_h: s.fresh_h == null ? 24 : s.fresh_h, pay: s.pay || null, times: s.times != null ? num(L, s.times) : 1, links: s.links != null ? num(L, s.links) : null } }); ls.n.sold = (ls.n.sold | 0) + n;
           if (s.bats_each != null) out.push({ bats: n * num(L, s.bats_each), why: L.title });
           if (s.food_each != null) out.push({ food: n * num(L, s.food_each) }); } }
       if (e.bats != null) out.push({ bats: num(L, e.bats), why: L.title });
@@ -226,12 +229,6 @@
       });
     });
     return out;
-  }
-  /* does any open line want a kind of thing brought ('dead': a buyer waits, so the company carries its dead home) */
-  function wants(st, what) {
-    if (!DOC || what !== 'dead') return false;
-    return DOC.lines.some(function (L) { var ls = st.lines[L.id]; if (!ls || ls.ended != null) return false;
-      return Object.keys(ls.threads).some(function (th) { var B = L.beats[ls.threads[th].at]; return !!(B && B.needs && B.needs.dead); }); });
   }
   /* what the phone and a checker read: each line, where its threads sit, what it came to */
   function view(st, f) {
@@ -276,7 +273,8 @@
             if ((e.end || e.outcome) && !(L.outcomes || {})[e.end || e.outcome]) bad.push(tag + ': no outcome ' + (e.end || e.outcome));
             if (e.mood && !(e.mood.faction && e.mood.act)) bad.push(tag + ': a mood with no town or act');
             ['bats', 'food'].forEach(function (q) { if (e[q] != null && typeof e[q] === 'string' && !(L.numbers || {})[e[q].replace(/^-/, '')]) bad.push(tag + ': no number ' + e[q]); });
-            if (e.sell_dead) ['bats_each', 'food_each'].forEach(function (q) { var v = e.sell_dead[q]; if (typeof v === 'string' && !(L.numbers || {})[v]) bad.push(tag + ': no number ' + v); }); });
+            if (e.sell_dead) { ['bats_each', 'food_each', 'times', 'links'].forEach(function (q) { var v = e.sell_dead[q]; if (typeof v === 'string' && !(L.numbers || {})[v]) bad.push(tag + ': no number ' + v); });
+              if (!(e.sell_dead.pay === 'stew' || e.sell_dead.bats_each != null || e.sell_dead.food_each != null)) bad.push(tag + ': a sale that says no price'); } });
         });
       });
       Object.keys(L.numbers || {}).forEach(function (k) { var o = L.numbers[k]; if (!o || !isFinite(+o.value) || !o.why) bad.push(id + ': the number ' + k + ' has no value or no why'); });
@@ -285,7 +283,7 @@
   }
 
   var API = { setData: setData, data: data, line: line, make: make, load: load, begin: begin, tick: tick, here: here, waited: waited, choose: choose,
-              places: places, wants: wants, view: view, num: num, validate: validate };
+              places: places, view: view, num: num, validate: validate };
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
   root.BohemiaQuestLines = API;
 })(typeof window !== 'undefined' ? window : this);

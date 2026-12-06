@@ -146,21 +146,8 @@
     return out;
   }
 
-  /* ---------- A BUYER TAKES THEM AS THEY ARE (QUEST LINES ONE, 12/6, rule 525: the sausage maker on the stew row buys the dead the
-     company carries, fresh, before they go anywhere near a grinder) ----------
-     the people in the pile still good inside fresh_h hours (the heat's own rule above), newest first, and n of them handed over */
-  function freshDead(st, min, freshH) {
-    fresh(st, min | 0); var lim = (freshH == null ? V('keep_h', 24) : +freshH) * 60;
-    return st.pile.filter(function (p) { return p.kind === 'man' && ((min | 0) - (p.min | 0)) < lim; });
-  }
-  function hand(st, o) {
-    o = o || {}; var list = freshDead(st, o.min | 0, o.fresh_h).sort(function (a, b) { return (b.min | 0) - (a.min | 0); }).slice(0, Math.max(0, o.n | 0));
-    st.pile = st.pile.filter(function (p) { return list.indexOf(p) < 0; });
-    return { n: list.length, kg: list.reduce(function (s, p) { return s + (+p.kg || 0); }, 0) };
-  }
-
   var API = { setData: setData, data: data, make: make, load: load, carryKg: carryKg, fresh: fresh, bring: bring, pileNow: pileNow, reconcile: reconcile,
-              grind: grind, sale: sale, bought: bought, night: night, draw: draw, showing: showing, townsShaking: townsShaking, freshDead: freshDead, hand: hand };
+              grind: grind, sale: sale, bought: bought, night: night, draw: draw, showing: showing, townsShaking: townsShaking };
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
   root.BohemiaGrinder = API;
 })(typeof window !== 'undefined' ? window : this);

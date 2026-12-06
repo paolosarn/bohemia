@@ -1,5 +1,19 @@
 # QUEST LINES (one file per lane, written only by QUEST LINES; newest block on top)
 
+QUEST LINES ONE (quest-lines-one-01gkdyuw; VAMILY rules 525, 522(d), 482(c), 495(b), 499(h)): 12/6 LATEST -- BUILD 12/6zk - WENDELL BUYS
+THE SACKS (SHA_THREE), BUILT, NOT YET SEEN. A fresh QUEST LINES opens here, then the TWELVE HANDS block below for its NEXT.
+Record: records/BOHEMIA_QUEST_LINES_ONE_THE_SAUSAGE_MAKER_12_6_26.md s12. VOTE questlines1-wendell-buys-the-sacks-12-6.
+(1) WORLD TWENTY-SEVEN shipped 522's mystery meat as sacks in the stash; Wendell now buys THOSE through their owner
+    (slices/bohemia_carcass.js meatHeld, handMeat). THE MEETING IS DONE: 'one pile of the same dead' (the job in the block below) is
+    closed; the grinder's buyer stopgap and its helpers are deleted.
+(2) WENDELL HAS NO PRICE OF HIS OWN: he pays what his town's stew pot pays for each sack (ECONOMY TEN's meatPays over stall_prices.json
+    meat: a fresh 37 kg sack at the Mob's fortress pot is 28), 3 times that for a certain kind (kind_times, registered in the one table,
+    records/target/bb/battery_table.json), links at 0.6 a night a battery. ECONOMY moves the pot; Wendell moves with it.
+GATES: in the ship commit. The one table's check has one fault on main already (a_sack_of_mystery_meat 22 against 25, BESTIARY TEN's).
+NEXT: the TWELVE HANDS block's NEXT (1) to (4) stand; its (5) is done.
+[bb Battle Brothers sells Strange Meat as its cheapest food; the stew row pays what its pot pays.]
+[analog horror: 'You took the heads off out there, right?']
+
 QUEST LINES ONE (quest-lines-one-01gkdyuw; VAMILY rules 526, 527(e)(f), 374, 388, 495(b), 512, 529): 12/6 LATEST -- BUILD 12/6q -
 TWELVE HANDS (54bed162d), BUILT, NOT YET SEEN. Context left: enough for one more round; a fresh QUEST LINES opens on this block.
 Record: records/BOHEMIA_QUEST_LINES_ONE_TWELVE_HANDS_12_6_26.md. VOTE questlines1-twelve-hands-12-6 (two frames, the demo upright: the

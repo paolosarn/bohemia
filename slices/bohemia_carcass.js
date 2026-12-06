@@ -365,9 +365,27 @@
   function hitAt(sx, sy) { var best = null; HITS.forEach(function (h) { if (sx < h.x || sx > h.x + h.w || sy < h.y || sy > h.y + h.h) return;
       var d = Math.hypot(sx - (h.x + h.w / 2), sy - (h.y + h.h / 2)); if (!best || d < best.d) best = { d: d }; });
     return best ? { d: best.d, go: function () { return tap(sx, sy); } } : null; }
+
+  /* QUEST LINES ONE 12/6 (rule 525, the meeting WORLD TWENTY-SEVEN and QUEST LINES wrote down): the meat in the stash for a buyer who
+     asks how fresh (the sausage maker on the Mob's stew row buys the mystery meat). meatHeld(meat) lists that meat's cuts ('mystery' or
+     'meat') with how long ago each was taken, on the cuts' own clock (their keep less what is left); handMeat(meat, n, maxAge) hands the
+     n freshest taken inside maxAge minutes over, out of the stash, and says how many and how heavy */
+  function keepMin(meat) { var M = meat === 'mystery' ? V('people.stash', {}) : V('meat_stash', {}); return (+(M.keep_h && M.keep_h.value || M.keep_h) || 24) * 60; }
+  function meatHeld(meat) { var k = keepMin(meat);
+    return bagGet().filter(function (it) { return it && it.kind === 'meat' && it.meat === meat && (it.fresh | 0) > 0; }).map(function (it) { return { age: Math.max(0, k - (it.fresh | 0)), kg: +it.kg || 0 }; }); }
+  function handMeat(meat, n, maxAge) {
+    var k = keepMin(meat), b = bagGet(), lim = maxAge == null ? k : +maxAge, pick = [];
+    b.forEach(function (it, i) { if (it && it.kind === 'meat' && it.meat === meat && (it.fresh | 0) > 0 && k - (it.fresh | 0) < lim) pick.push(i); });
+    pick.sort(function (x, y) { return (b[y].fresh | 0) - (b[x].fresh | 0); }); pick = pick.slice(0, Math.max(0, n | 0));
+    var kg = 0; pick.forEach(function (i) { kg += +b[i].kg || 0; });
+    if (pick.length) bagPut(b.filter(function (it, i) { return pick.indexOf(i) < 0; }));
+    return { n: pick.length, kg: kg };
+  }
+
   root.BohemiaCarcass = {
     draw: draw, tap: tap, hitAt: hitAt, tick: tick, arrived: arrived, fightHome: fightHome, take: take, spoil: spoil, cutItem: cutItem,
     /* CAMP SEVEN (rule 522(e)): the camp's cook */ butcherMins: butcherMins, smoke: smoke, atCamp: atCamp, cook: cook,
+    /* QUEST LINES ONE (rule 525): the mystery meat for a buyer who asks how fresh */ meatHeld: meatHeld, handMeat: handMeat,
     /* WORLD 21 12/4: the kill a job sends him to (the meat's THE KILL, slices/bohemia_gate_stand.js) is this same picture, at the same
        scale and fade, never a second drawing of a beast on its side (rule 495(b)); null far out, where the dead are not drawn */
     heapAt: function (faction, sx, fy) { var ms = mapScale(); if (ms.a <= 0) return null; var ga = g.globalAlpha; g.globalAlpha = ga * ms.a; try { return heap({ faction: faction }, sx, fy, k() * ms.z); } finally { g.globalAlpha = ga; } },

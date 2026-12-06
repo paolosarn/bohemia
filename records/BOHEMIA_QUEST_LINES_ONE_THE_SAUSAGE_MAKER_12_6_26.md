@@ -111,3 +111,24 @@ TWO FIGHTS AND TEN TOWNS: see the handoff block. Full suite unmeasured since mai
 
 [bb Battle Brothers' events remember a choice and come back days later; a contract's fee is set before the truth.]
 [analog horror: the notebook is neat. That is the worst thing in it.]
+
+## 12. BUILD THREE (12/6, the same session): WENDELL BUYS THE MYSTERY MEAT; ONE PILE OF THE SAME DEAD
+- WHAT CHANGED ON MAIN: WORLD TWENTY-SEVEN shipped rule 522's mystery meat (BUILD 12/6m, ed1b6aea8): a won fight against people leaves
+  one bundle under a tarp; one tap and an hour bag it as sacks of mystery meat in the stash (about 48 kg a sack, two or three a fight),
+  each with its own day before it turns; worth 8 a sack (carcass.json people.stash, ECONOMY TEN's), refused by the Church, sold best
+  to the Mob. That left two piles of the same dead: theirs in the stash and this lane's stopgap (the grinder carrying bodies home for a
+  buyer). Rule 525 says it plainly: the sausage maker 'buys mystery meat'.
+- NOW: Wendell buys the sacks. The carcass module (their owning module) gained meatHeld(meat) and handMeat(meat, n, maxAge); the
+  line's map side reads and hands through them. The stopgap is gone at the root: grindFightHome asks only for a grinder again, and the
+  grinder's freshDead/hand (only this line used them) are deleted (rule 482(c)). WENDELL HAS NO PRICE OF HIS OWN: while this build was
+  in the gates ECONOMY TEN moved mystery meat to a price by the kilo (stall_prices.json meat.mystery: 2 a kilo, a stew vendor pays 0.35,
+  the town's size on top, half once it turns, the Church refuses it) and BESTIARY TEN made a man's meat leaner. So Wendell pays exactly
+  what his town's stew pot pays for each sack (engine/bohemia_stall_prices.js meatPays, the one place; a fresh 37 kg sack at the Mob's
+  fortress pot is 28, turning 14), 3 times that for 'a certain kind' (kind_times, in the one table), links at 0.6 a night a battery.
+  His words: 'Bag them up after a fight and bring me the meat inside a day'; 'You took the heads off out there, right? The heads go in
+  the drum, never the grinder.'
+- GATES: THE QUEST LINES 22/0 (Q4 THE NUMBERS ARE THE ECONOMY'S: every sale says pay 'stew', the pot's price from meatPays, the Church
+  refuses; Q5 ONE PILE; Q7f a real people-fight bundle bagged in one tap; Q7g/h the chip and the purse equal the pot's own price for the
+  sacks held), THE KILL GOES IN THE STASH, THE COOK AT CAMP, YOUR PLACE, PLANTED, THE BATTERY IS REAL T2 (the one table holds kind_times).
+  The table's own check names one fault that is on main already: the worked sum a_sack_of_mystery_meat (22 against 25, BESTIARY TEN's
+  leaner man; ECONOMY's to re-seed).

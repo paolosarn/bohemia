@@ -5,7 +5,7 @@
  "schema": {
   "line": "id, title, rule, starts { beat, day_at_least }, people { id: { name, look, from } }, places { id: { town, name } }, numbers { id: { value, unit, why } }, beats { id: beat }, posts { id: { who, txt } }, outcomes { id: { title } }",
   "beat": "thread (the line runs several at once), who (a person id, or 'best_man': the company's best man, the camp's one voice), at (a place id), after_h (game hours after the thread reached it before it shows), needs { dead, fresh_h, thing, flag, bats }, waits (said once as a post when he is there and the need is not met), says, options [ { t, if, do [ effects ], next (a beat id, or [ { if, next, after_h } ]), after_h, reply } ] (two or three), expires_h and expired (a deadline: the world moves on without him)",
-  "effects": "sell_dead { fresh_h, bats_each | food_each } (the freshest carried dead go to the buyer), bats (+ paid to him, - he pays), food, mood { faction, act } (Battle Brothers' relations acts, records/target/bb/relations.json), flag, thing, lose, post { id, after_h }, open { beat, after_h, once }, close (a thread), outcome (recorded), end (recorded and every thread closed), tithe { bats, every_h }",
+  "effects": "sell_dead { fresh_h, pay: 'stew' (the economy's own stew-pot price for the sacks, engine/bohemia_stall_prices.js meatPays) and times and links, or bats_each | food_each } (the freshest sacks of mystery meat in his stash go to the buyer: WORLD TWENTY-SEVEN's, slices/bohemia_carcass.js handMeat), bats (+ paid to him, - he pays), food, mood { faction, act } (Battle Brothers' relations acts, records/target/bb/relations.json), flag, thing, lose, post { id, after_h }, open { beat, after_h, once }, close (a thread), outcome (recorded), end (recorded and every thread closed), tithe { bats, every_h }",
   "if": "flag, not_flag, thing, not_thing, sold_at_least, bats, dead + fresh_h",
   "cast": "cast { roles, from_act { id, roles { role: 'a' | 'b' } }, within_days, fallback { role: town }, fallback_day }: a line that rides FACTIONS TWO's leaders' web (rule 527(f)); places, people, words, posts and moods say {role}, {Role}, {role_name}, {role_low}, {ROLE}, {role_leader}, {ROLE_LEADER}; a person with leader: role is that town's own leader (his name and face from the web)"
  },
@@ -89,25 +89,15 @@
     }
    },
    "numbers": {
-    "pay_body": {
-     "value": 13,
-     "unit": "batteries for one fresh body",
-     "why": "what a butcher gives for the raw meat: a body is 62 kg (home_base.json grinder body_kg), 27 in 100 of it boneless meat (meat_share), 80 in 100 of that kept once cured (cure_keep), half a kilo a night (kg_a_night): about 27 nights of food. A stall pays half its price of 2 for food (stall_prices.json food buy 2, sell_share 0.5), 27; he still has to salt it, smoke it, case it and pay the Mob, so he gives half of that, 13. ECONOMY TEN's to move in the one table (rule 525: ECONOMY owns the sausage's price)"
+    "kind_times": {
+     "value": 3,
+     "unit": "times what the stew pot pays for the same sack",
+     "why": "his own word, triple: three times what the town's stew pot pays for a sack of the same weight (ECONOMY TEN's price, engine/bohemia_stall_prices.js meatPays at his town; about 31 for a man's sack at the Mob's fortress pot), so a fight of the right kind is worth more than a three-skull board job (temptation with a real number on it, questbook #148 W8)"
     },
-    "links_body": {
-     "value": 8,
-     "unit": "FOOD (a night for one man) for one fresh body, paid in links",
-     "why": "13 batteries is 6.5 nights at the stall's price of 2; links at what they cost him to make are worth a little more to a hungry company than his batteries: 8"
-    },
-    "pay_kind": {
-     "value": 39,
-     "unit": "batteries for one body of 'a certain kind'",
-     "why": "his own word, triple (3 x 13). About what a three-skull board job gives (job_pay.json jb-bid-hall-mob 90) for two or three bodies: temptation with a real number on it (questbook #148 W8)"
-    },
-    "links_kind": {
-     "value": 24,
-     "unit": "FOOD for one body of a certain kind, paid in links",
-     "why": "triple the links (3 x 8)"
+    "links_a_battery": {
+     "value": 0.6,
+     "unit": "nights of food in links for each battery his price would be",
+     "why": "a battery buys half a night at the stall's food price of 2 (stall_prices.json goods.food.buy); links at what they cost him to make are worth a little more to a hungry company: 0.6"
     },
     "sal_bounty": {
      "value": 40,
@@ -151,12 +141,12 @@
      "who": "wendell",
      "at": "stall",
      "mark": "WENDELL",
-     "says": "Hey, you're the crew that's been fighting out on the road. All those bodies you leave out there, the dogs are eating better than my customers. Bring me your dead inside a day, before they turn, and I'll pay you for every one.",
+     "says": "Hey, you're the crew that's been fighting out on the road. All those bodies you leave out there, the dogs are eating better than my customers. Bag them up after a fight and bring me the meat inside a day, before it turns. I'll pay you for every sack.",
      "options": [
       {
        "t": "We'll bring them.",
        "next": "first_sale",
-       "reply": "Inside a day, bro. They turn fast in this heat."
+       "reply": "Inside a day, bro. It turns fast in this heat."
       },
       {
        "t": "Find somebody else.",
@@ -171,12 +161,12 @@
      "who": "wendell",
      "at": "stall",
      "mark": "WENDELL",
-     "says": "Still making that face? Your men are skinny as hell. Everybody eats. Bring me your dead and I'll pay you, simple.",
+     "says": "Still making that face? Your men are skinny as hell. Everybody eats. Bag up your dead and bring me the meat, I'll pay you, simple.",
      "options": [
       {
        "t": "Fine. We'll bring them.",
        "next": "first_sale",
-       "reply": "Inside a day. Before they turn."
+       "reply": "Inside a day. Before it turns."
       },
       {
        "t": "No.",
@@ -202,13 +192,13 @@
      "thread": "wendell",
      "who": "wendell",
      "at": "stall",
-     "mark": "WENDELL WANTS THE DEAD",
+     "mark": "WENDELL WANTS THE MEAT",
      "needs": {
       "dead": 1,
       "fresh_h": 24
      },
-     "waits": "You got nothing on you, bro. Bring them inside a day, before they turn.",
-     "says": "Oh, these are good. Put them out back by the drum. The heads go in the drum, never the grinder. Everybody knows that.",
+     "waits": "You got nothing on you, bro. Bag them up after a fight and bring the meat inside a day.",
+     "says": "Oh, this is good. You took the heads off out there, right? The heads go in the drum, never the grinder. Everybody knows that.",
      "options": [
       {
        "t": "Pay us.",
@@ -216,7 +206,7 @@
         {
          "sell_dead": {
           "fresh_h": 24,
-          "bats_each": "pay_body"
+          "pay": "stew"
          }
         },
         {
@@ -236,7 +226,8 @@
         {
          "sell_dead": {
           "fresh_h": 24,
-          "food_each": "links_body"
+          "pay": "stew",
+          "links": "links_a_battery"
          }
         },
         {
@@ -257,7 +248,7 @@
      "who": "wendell",
      "at": "stall",
      "mark": "WENDELL",
-     "says": "I sold out by noon, bro. Noon! People came from the tunnels, from the Church, from every fucking corner. I need more. Every fight you do, bring them all.",
+     "says": "I sold out by noon, bro. Noon! People came from the tunnels, from the Church, from every fucking corner. I need more. Every fight you do, bag them all.",
      "options": [
       {
        "t": "All of them. Fine.",
@@ -298,12 +289,12 @@
      "thread": "wendell",
      "who": "wendell",
      "at": "stall",
-     "mark": "WENDELL WANTS THE DEAD",
+     "mark": "WENDELL WANTS THE MEAT",
      "needs": {
       "dead": 1,
       "fresh_h": 24
      },
-     "waits": "Every fight, bro. Bring them all.",
+     "waits": "Every fight, bro. Bag them all.",
      "says": "Look at that. You're good at this, man. Same deal as before.",
      "options": [
       {
@@ -312,7 +303,7 @@
         {
          "sell_dead": {
           "fresh_h": 24,
-          "bats_each": "pay_body"
+          "pay": "stew"
          }
         }
        ],
@@ -335,7 +326,8 @@
         {
          "sell_dead": {
           "fresh_h": 24,
-          "food_each": "links_body"
+          "pay": "stew",
+          "links": "links_a_battery"
          }
         }
        ],
@@ -359,7 +351,7 @@
      "who": "wendell",
      "at": "stall",
      "mark": "WENDELL",
-     "says": "A day on the road is too long, man. The last ones were grey at the edges and people can taste it. From now on I need them the same day. Six hours, tops.",
+     "says": "A day in a sack is too long, man. The last ones were grey at the edges and people can taste it. From now on I need it the same day. Six hours, tops.",
      "options": [
       {
        "t": "Six hours. Fine.",
@@ -405,7 +397,7 @@
         {
          "sell_dead": {
           "fresh_h": 6,
-          "bats_each": "pay_body"
+          "pay": "stew"
          }
         }
        ],
@@ -418,7 +410,8 @@
         {
          "sell_dead": {
           "fresh_h": 6,
-          "food_each": "links_body"
+          "pay": "stew",
+          "links": "links_a_battery"
          }
         }
        ],
@@ -497,7 +490,8 @@
         {
          "sell_dead": {
           "fresh_h": 6,
-          "bats_each": "pay_kind"
+          "pay": "stew",
+          "times": "kind_times"
          }
         },
         {
@@ -525,7 +519,9 @@
         {
          "sell_dead": {
           "fresh_h": 6,
-          "food_each": "links_kind"
+          "pay": "stew",
+          "times": "kind_times",
+          "links": "links_a_battery"
          }
         },
         {

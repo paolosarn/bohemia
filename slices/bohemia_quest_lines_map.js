@@ -10,15 +10,13 @@
                            A line with nothing to decide (a person still waiting on him, the answer after a choice) is never a card:
                            it is a post on the phone's feed (rule 398(b), the road's own quiet card).
      WHAT A CHOICE DOES    batteries, food and a town's opinion through the road's apply (the purse, the wagon, Battle Brothers'
-                           relations acts through the job system's settle); the dead he carries through the grinder's own hand
-                           (engine/bohemia_grinder.js: the pile the company brings home from a won fight, a day before they turn).
+                           relations acts through the job system's settle); the mystery meat he carries through its owner's hand
+                           (slices/bohemia_carcass.js handMeat: WORLD TWENTY-SEVEN's sacks, a day before they turn).
      THE FEED              the people of a line post on the phone (BohemiaFeed.mouth, the feed's door for the map's own words).
      THE MAP               every town where somebody of a line waits for him gets the job system's ring (slices/bohemia_job_kinds.js
                            draw, the side quests' own line beside it); a tap on the town walks there as always.
-     THE DEAD COME HOME    a won fight brings its dead home when a line wants them (the grinder's carry, its one condition widened
-                           in BOHEMIA_CITY_WORLD.html __THE_GRINDER__), with or without a grinder of his own.
    Saved under one key, stamped with the campaign (a new game is a new campaign and forgets it, like the company's goals).
-   API: window.BohemiaQuestLinesMap = { ready(), facts(), here(), show(), pick(line, thread, i), places(), wants(what), view(), log() }
+   API: window.BohemiaQuestLinesMap = { ready(), facts(), here(), show(), pick(line, thread, i), places(), view(), tick(), log(), up() }
    Read hook: window.__QUEST_LINES (the log).
    ========================================================================================================== */
 (function () {
@@ -48,8 +46,10 @@
   }
   function day() { try { return loopDay() | 0; } catch (e) { return 0; } }
   function town() { try { return LOOP.open && !LOOP.open.camp && LOOP.open.name ? String(LOOP.open.name) : null; } catch (e) { return null; } }
+  /* the dead he carries: the mystery meat in his stash (WORLD TWENTY-SEVEN's sacks, slices/bohemia_carcass.js: a won fight against
+     people leaves a bundle under a tarp, one tap and an hour), each with when it was taken */
   function dead() {
-    try { if (typeof grindReady === 'function' && grindReady()) return grindSt().pile.filter(function (p) { return p && p.kind === 'man'; }).map(function (p) { return { min: p.min | 0 }; }); } catch (e) {}
+    try { var C = window.BohemiaCarcass, t = now(); if (C && C.meatHeld) return C.meatHeld('mystery').map(function (m) { return { min: t - (m.age | 0) }; }); } catch (e) {}
     return [];
   }
   function bats() { try { return loopBats() | 0; } catch (e) { return 0; } }
@@ -79,6 +79,22 @@
   /* the map's rings ask every frame: only the clock and the leaders' names, nothing that reads the purse or the pile */
   function lightFacts() { var w = web(); return { now: now(), day: day(), town: null, dead: [], bats: 0, best: null, acts: w.acts, leaders: w.leaders, towns: w.towns }; }
 
+  /* ---------- THE PRICE OF A SACK IS THE ECONOMY'S (ECONOMY TEN, engine/bohemia_stall_prices.js meatPays over stall_prices.json meat):
+     what this town's stew pot pays for each of the sacks the sale would take, the freshest first (the same ones the carcass hands over),
+     a turning sack at the pot's own half; times the line's number; as batteries, or as links at so many nights a battery ---------- */
+  var STALL = null;
+  try { fetch('../records/target/bb/stall_prices.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (d) { if (d) STALL = d; }).catch(function () {}); } catch (e) {}
+  function sackPrice(x, t) {
+    var C = window.BohemiaCarcass, P = window.BohemiaStallPrices; if (!x || x.pay !== 'stew' || !C || !C.meatHeld || !P || !P.meatPays || !STALL) return null;
+    var CD = C.data ? C.data() : null, g = function (o, k, d) { var v = o && o[k]; v = v && typeof v === 'object' && 'value' in v ? v.value : v; return v == null ? d : +v; };
+    var keep = g(CD && CD.people && CD.people.stash, 'keep_h', 24) * 60, turn = g(CD && CD.meat_stash, 'turning_h', 6) * 60, lim = (x.fresh_h == null ? 24 : x.fresh_h) * 60;
+    var tier = 'town'; try { tier = mapTierOf(t) || 'town'; } catch (e) {}
+    var list = C.meatHeld('mystery').filter(function (m) { return m.age < lim; }).sort(function (a, b) { return a.age - b.age; }).slice(0, Math.max(0, x.n | 0)), sum = 0;
+    list.forEach(function (m) { var r = P.meatPays(STALL, 'mystery', { kg: m.kg, place: t, tier: tier, turning: m.age >= keep - turn }); sum += (r && r.pays) || 0; });
+    sum *= (x.times || 1);
+    return x.links != null ? { food: Math.round(sum * x.links) } : { bats: Math.round(sum) };
+  }
+
   /* ---------- doing what the rules ask ---------- */
   function feed(who, txt, kind) {
     try { if (window.BohemiaFeed && window.BohemiaFeed.mouth) { window.BohemiaFeed.mouth({ who: who, txt: txt, kind: kind || 'world', draft: true }); return; } } catch (e) {}
@@ -87,8 +103,9 @@
   function perform(intents, ctx) {
     var fx = {}, moods = [], got = [], E = R();
     (intents || []).forEach(function (x) {
-      if (x.sell_dead) { try { var h = window.BohemiaGrinder.hand(grindSt(), { n: x.sell_dead.n, fresh_h: x.sell_dead.fresh_h, min: now() }); grindSave();
-        if (h.n) got.push('-' + h.n + (h.n === 1 ? ' BODY' : ' BODIES')); } catch (e) { window.__QUEST_LINES_ERR = String(e && e.message || e); } }
+      if (x.sell_dead) { try { var pr = sackPrice(x.sell_dead, town()); if (pr) { if (pr.bats) fx.bats = (fx.bats || 0) + pr.bats; if (pr.food) fx.food = (fx.food || 0) + pr.food; }   /* priced before they go */
+        var h = window.BohemiaCarcass.handMeat('mystery', x.sell_dead.n, (x.sell_dead.fresh_h == null ? 24 : x.sell_dead.fresh_h) * 60);
+        if (h.n) got.push('-' + h.n + (h.n === 1 ? ' SACK' : ' SACKS')); } catch (e) { window.__QUEST_LINES_ERR = String(e && e.message || e); } }
       if (x.bats) fx.bats = (fx.bats || 0) + x.bats;
       if (x.food) fx.food = (fx.food || 0) + x.food;
       if (x.mood) moods.push(x.mood);
@@ -103,7 +120,8 @@
   /* what a choice costs, on its chip, worked out on a copy of the record before he picks (the road's own chip words) */
   function chip(m, i) {
     try { var c = JSON.parse(JSON.stringify(st())), r = Q().choose(c, facts(m.place.town), m.line, m.thread, i), fx = {};
-      if (!r.ok) return ''; r.intents.forEach(function (x) { if (x.bats) fx.bats = (fx.bats || 0) + x.bats; if (x.food) fx.food = (fx.food || 0) + x.food; if (x.mood && !fx.mood) fx.mood = x.mood; });
+      if (!r.ok) return ''; r.intents.forEach(function (x) { if (x.bats) fx.bats = (fx.bats || 0) + x.bats; if (x.food) fx.food = (fx.food || 0) + x.food; if (x.mood && !fx.mood) fx.mood = x.mood;
+        var pr = x.sell_dead ? sackPrice(x.sell_dead, m.place.town) : null; if (pr) { if (pr.bats) fx.bats = (fx.bats || 0) + pr.bats; if (pr.food) fx.food = (fx.food || 0) + pr.food; } });
       return R() && R().tagOf ? R().tagOf({ fx: fx }) : ''; } catch (e) { return ''; }
   }
 
@@ -192,9 +210,8 @@
       return b ? { id: 'line:' + p.line + ':' + p.thread, name: p.name, act: 'SEE', x: b.x | 0, y: b.y | 0, town: true, line: p.line } : null;
     }).filter(Boolean);
   }
-  function wants(what) { try { return READY && !!Q() && Q().wants(st(), what); } catch (e) { return false; } }
   function view() { return READY && Q() ? Q().view(st(), lightFacts()) : []; }
 
-  window.BohemiaQuestLinesMap = { ready: function () { return READY; }, facts: facts, here: here, show: show, pick: pick, places: places, wants: wants, view: view, tick: tick,
+  window.BohemiaQuestLinesMap = { ready: function () { return READY && !!STALL; }, sackPrice: sackPrice, facts: facts, here: here, show: show, pick: pick, places: places, view: view, tick: tick,
     log: function () { return LOG.slice(); }, up: function () { return UP ? { line: UP.line, thread: UP.thread, beat: UP.beat, who: UP.who.name } : null; } };
 })();

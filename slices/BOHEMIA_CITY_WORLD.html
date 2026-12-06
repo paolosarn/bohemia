@@ -72593,7 +72593,7 @@ function grindBring(o){ var st = grindSt(), r = BohemiaGrinder.bring(st, Object.
   GRIND.last = Object.assign({ at: grindMin() }, o, r); window.__GRIND_LAST = GRIND.last; return r; }
 /* (1) a fight won: the people who fell come home, as many as the company carries */
 function grindFightHome(d){
-  if (!grindReady() || !(grindStands() || (window.BohemiaQuestLinesMap && BohemiaQuestLinesMap.wants('dead')))) return null;   /* QUEST LINES ONE 12/6 (rule 525): with no grinder of his own, the dead still come home when a buyer waits for them (the sausage maker) */
+  if (!grindReady() || !grindStands()) return null;
   var o = (d && d.outcome) || {};
   if (o.withdrew || o.arena || o.retreated || !(o.victory || o.result === 'win')) return null;   /* he ran, he lost, or the pit */
   var men = 0;
