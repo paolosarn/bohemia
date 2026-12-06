@@ -36,6 +36,7 @@ const path = require('path');
 const fs = require('fs');
 const ROOT = path.dirname(__dirname);
 const { open } = require(path.join(ROOT, 'tools', 'bohemia_drive_the_demo.js'));
+const { walkPast } = require(path.join(ROOT, 'tools', 'bohemia_bosses_walk_past.js'));   /* BOSSES FIVE 12/6, rule 560(a): the one who asks speaks only on his own walk past her */
 let pass = 0, fail = 0;
 const ok = (n, c, w) => { if (c) pass++; else fail++; console.log((c ? '  ok   ' : '  FAIL ') + n + (w != null ? '  [' + w + ']' : '')); };
 const SHOTS = process.env.BOSSES_SHOTS === '0' ? null : path.join(ROOT, 'records', 'target', 'the_first_boss_changes_the_map');
@@ -116,7 +117,8 @@ async function run(prof) {
   if (m0) { const p2 = JSON.parse(JSON.stringify(m0)); p2.shut = 0; p2.walkShut = []; p2.cross.before = p2.cross.straight; ok('P2 planted: a ground that shut nothing turns G1 red', !G1(p2)); }
 
   /* F2: she asks, the flyer is read, his place is marked */
-  const ak = await bossCard('asker', 110000), A = row.lead.asker;
+  await walkPast(fr, page, N);   /* rule 560(a): she asks on his own walk past her */
+  const ak = await bossCard('asker', 20000), A = row.lead.asker;
   if (ak) { await shot('0_she_asks'); await pressCard(0); const ay = await bossCard('asker_yes', 6000); if (ay) await pressCard(0); await page.waitForTimeout(600); }
   s = await st();
   if (s.boss.sign && s.boss.sign.n === N) { await go([s.boss.sign.x, s.boss.sign.y]); await settle(); }

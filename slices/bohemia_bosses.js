@@ -54,6 +54,7 @@
   'use strict';
   var KEY = 'bohemia.bosses.v1', DATA_URL = '../records/target/bb/boss_act_one.json', PICS_URL = 'boss_places/boss_places.json';
   var DATA = null, S = null, MAINS = null, PICS = null, IMG = {}, DARK = {}, LAST = { drew: {}, used: [], cards: [] }, T0 = Date.now();
+  LAST.askFrom = T0 + 60000;   /* rule 560(a): the one who asks never speaks in the first minute (a gate reads when she may) */
 
   /* ---------- small things ---------- */
   function HM() { try { return root.BohemiaHisMap || null; } catch (e) { return null; } }
@@ -153,11 +154,12 @@
     return now - TOWN_T < TOWN_WAIT_MS || now - ARRIVE_T < ARRIVE_WAIT_MS;
   }
   function canTalk() {
-    var RE = card(); if (!RE || bench()) return false;
-    if (LEADCAM) return false;   /* the camera is at his place (__THE_SIGN_LEADS_TO_HIM__) */
-    try { if (RE.up && RE.up()) return false; } catch (e) {}
-    try { if (MEET && MEET.up) return false; } catch (e) {}
-    if (townTurn() || fightUp()) { LAST.waitedForTown = Date.now(); return false; }
+    var RE = card(); if (!RE || bench()) { LAST.mute = 'no card'; return false; }
+    if (LEADCAM) { LAST.mute = 'camera'; return false; }   /* the camera is at his place (__THE_SIGN_LEADS_TO_HIM__) */
+    try { if (RE.up && RE.up()) { LAST.mute = 'a card up'; return false; } } catch (e) {}
+    try { if (MEET && MEET.up) { LAST.mute = 'a meet card'; return false; } } catch (e) {}
+    if (townTurn() || fightUp()) { LAST.waitedForTown = Date.now(); LAST.mute = 'a town or a fight'; return false; }
+    LAST.mute = null;
     /* a scripted browser meets these only when it asks (CONTENT's rule for the road): other lanes' map walks are not stopped by a
        card they cannot answer; this lane's gate asks (window.__BOSSES_TALK) */
     try { if (root.navigator && root.navigator.webdriver && !root.__BOSSES_TALK) return false; } catch (e) {}
@@ -201,15 +203,27 @@
     return true;
   }
   function closeCard(resume) { try { card().close(resume); } catch (e) {} }
-  function walkTo(c) { try { if (TRAVEL_SPEED === 0) travelSpeedSet(TRAVEL_SPEED_LAST || 1); } catch (e) {} try { if (travelTo(0, 0, c)) travelGoes(); } catch (e) {} }
+  /* __NOTHING_DRAGS_HIM__ (BOSSES FIVE 12/6, VAMILY rule 560(a); Paolo 12/6: 'when I start the game, you automatically force me to walk
+     to the pot or the kitchen'; records/BOHEMIA_BOSSES_FIVE_NOTHING_DRAGS_HIM_THE_FIGHT_WAITS_12_6_26.md). MEASURED: the party never moved
+     on its own; a chain of cards did it: a timed ask, then GO (her yes, the only button) and GO TO HIS PLACE (the flyer's card), each a
+     walk he never tapped. Battle Brothers never moves the company for you. NOW no card of this file walks the party (the walk helper is
+     gone): a card points (the flyer blinks, his place is a skull on his map) and closes, and his own walk carries on where HE was going.
+     The one who asks is a person in a place (the second votes, 9/23): she calls out only while HIS OWN WALK is under way in sight of her
+     flyer (the fog's own sight), never in the first minute, never while he stands still */
+  function walkingNear(s) {
+    var me = here(); if (!s || !me) return false;
+    var on = false; try { on = !!(TRAVEL && TRAVEL.path && TRAVEL.i < TRAVEL.path.length); } catch (e) { on = false; }
+    return on && cheb(me[0], me[1], s.x, s.y) <= fogR();
+  }
 
-  /* (2) the one who lost something to him asks for help, while his sign is in the world and unread (never in the first minute) */
+  /* (2) the one who lost something to him asks for help, while his sign is in the world and unread (never in the first minute), when his
+     walk brings him past her (walkingNear) */
   function asker(r, s) {
     var A = r.lead && r.lead.asker; if (!A) return false;
     var L = lead(r.n); L.asked = day() + 1; save();
     return talk('asker', r.n, { look: A.look, name: A.name, from: A.from, head: 'SOMEONE NEEDS HELP', text: A.says, opts: [
-      { t: A.yes, tag: 'TO THE ' + String((r.lead.thing && r.lead.thing.head) || 'SIGN').replace(/^THE /, ''), fn: function () { L.yes = true; save();
-        talk('asker_yes', r.n, { look: A.look, name: A.name, from: A.from, head: 'SOMEONE NEEDS HELP', text: A.yes_says, opts: [{ t: 'GO', fn: function () { closeCard(false); walkTo([s.x, s.y]); } }] }); } },
+      { t: A.yes, fn: function () { L.yes = true; save();
+        talk('asker_yes', r.n, { look: A.look, name: A.name, from: A.from, head: 'SOMEONE NEEDS HELP', text: A.yes_says, opts: [{ t: 'GOT IT', fn: function () { closeCard(); } }] }); } },
       { t: A.no, fn: function () { L.yes = false; save();
         talk('asker_no', r.n, { look: A.look, name: A.name, from: A.from, head: 'SOMEONE NEEDS HELP', text: A.no_says, opts: [{ t: 'GO ON', fn: function () { closeCard(); } }] }); } }] });
   }
@@ -218,17 +232,17 @@
     var T = r.lead && r.lead.thing; if (!T) return false;
     var L = lead(r.n), m = mate(), h = hs(), f = h && h.boss.found[r.n];
     /* __THE_SIGN_LEADS_TO_HIM__ (BOSSES 11/26, rule 482: 'the sign that leads to him'): the first time his sign is read, the camera goes
-       to his place and holds on it, then comes back to the crew, and only then is the card read out: GO TO HIS PLACE is a place he has
-       seen. Nothing is drawn at the glass's edge (rule 473(d)); the camera moves, the map is the map. */
+       to his place and holds on it, then comes back to the crew, and only then is the card read out: his place is a place he has seen.
+       Nothing is drawn at the glass's edge (rule 473(d)); the camera moves, the map is the map. */
     if (LEADCAM) return true;
     if (!L.ledCam && f) { if (leadCam(r, f)) { L.ledCam = day() + 1; L.leadTries = 0; save(); return true; }
       /* MEASURED 11/27 (THE LOCKSMITH, one run in three): the camera could not start that instant and the card came with no lead; it
          tries again on the next ticks (about 5 s) before the card is read out without it, and says why (LAST.leadMiss) */
       L.leadTries = (L.leadTries | 0) + 1; if (L.leadTries < 6) return true; }
     L.read = day() + 1; L.thingDue = false; save();
+    /* rule 560(a): pointed out, never driven to: one button, and his place stays a skull on his map for the day HE picks */
     return talk('thing', r.n, { look: m.look, name: m.name, from: T.what ? 'one of yours, at ' + T.what : null, head: T.head, text: T.says || '', opts: [
-      { t: 'GO TO HIS PLACE', tag: String((r.place && r.place.name) || r.n), fn: function () { closeCard(false); if (f) walkTo([f.x, f.y]); } },
-      { t: 'LATER', fn: function () { closeCard(); } }] });
+      { t: 'GOT IT', tag: String((r.place && r.place.name) || r.n), fn: function () { closeCard(); } }] });
   }
   /* (4) he fell: the one who asked tells you what his verb does, plain, with the numbers */
   function after(r) {
@@ -237,7 +251,7 @@
     var V = r.verb || {}, Hd = V.hand || null, src = null;
     var Aw = A.quiet ? mate() : A;   /* rule 454(a): a quiet row's card is one of yours, his thing and what changed, no line */
     var ok = talk('after', r.n, { look: Aw.look, name: Aw.name, from: A.quiet ? null : A.from, head: r.meet ? 'YOU MET ' + r.n : r.n + ' IS DOWN', text: A.quiet ? '' : (A.valley || A.says), opts: [{ t: (Hd && A.take) || A.ok || 'GOT IT', tag: V.button || '',
-      fn: function () { src = handBox(); HUSH = Date.now() + HUSH_MS; closeCard(); if (Hd) fly(r, src); else camBack(); } }] });   /* the hush before the close (the close redraws, and a redraw asks) */
+      fn: function () { src = handBox(); HUSH = Date.now() + HUSH_MS; LAST.hushTo = HUSH; closeCard(); if (Hd) fly(r, src); else camBack(); } }] });   /* the hush before the close (the close redraws, and a redraw asks) */
     if (ok && Hd) handOnCard(r, Hd);
     if (ok) groundOnCard(r);
     if (ok) fitCard();
@@ -312,7 +326,7 @@
         if (!L.beatDone && beatStart(r)) return; after(r); return; }   /* (5) the change first, then her line */
       if (L.thingDue && h.boss.found[r.n] && !h.boss.fallen[r.n]) { thing(r); return; }
       var s = h.boss.sign;
-      if (s && s.n === r.n && !L.asked && !h.boss.found[r.n] && Date.now() - T0 > 60000 && Date.now() > HUSH) { asker(r, s); return; }   /* (5) never on top of the moment */
+      if (s && s.n === r.n && !L.asked && !h.boss.found[r.n] && Date.now() > LAST.askFrom && Date.now() > HUSH && walkingNear(s)) { asker(r, s); return; }   /* (5) never on top of the moment; rule 560(a): only on his own walk past her */
     }
   }
 
@@ -964,7 +978,8 @@
     try { party.word = partyWord(band.length); } catch (e) {}
     var pkg = 1; try { if (LOOP.start && LOOP.start.pkg != null) pkg = LOOP.start.pkg; } catch (e) {}
     var msg = { type: 'BOHEMIA_CITY_ENCOUNTER', label: G.name || 'HIS MACHINE', faction: null, draft: true, packageId: pkg, roster: band.map(function () { return { arch: 'human' }; }),
-      party: party, street: true, why: 'machine:' + near.n + ':' + near.i, at: { gx: at[0] | 0, gy: at[1] | 0 } };
+      party: party, street: true, why: 'machine:' + near.n + ':' + near.i, at: { gx: at[0] | 0, gy: at[1] | 0 },
+      waits: true };   /* __THE_FIGHT_WAITS_FOR_HIM__ (BOSSES FIVE 12/6, rule 560(b)): a machine stands its post; only his walk reaches it, so a retreat never shuts it (RUN's hold reads the word) */
     MFIGHT = { n: near.n, i: near.i, fb: root.__MEET_FELL_BACK | 0, t: Date.now() };
     var ok = false; try { ok = (typeof meetWalk === 'function') ? meetWalk(function () { return cityHandOver(msg); }) : cityHandOver(msg); } catch (e) { ok = false; }
     if (!ok) MFIGHT = null;
@@ -1368,7 +1383,7 @@
       S.riggers[r.n] = makeRiggers(r, [at.x, at.y], sg ? [sg.x, sg.y] : here()); save();
       LAST.riggers = { n: r.n, kept: S.riggers[r.n].kept.length, at: Date.now() };
     });
-    if (RFIGHT && (root.__MEET_FELL_BACK | 0) > RFIGHT.fb) { var Qf = S.riggers[RFIGHT.n]; if (Qf) Qf.party.armed = false; RFIGHT = null; }   /* FALL BACK: they stand off */
+    if (RFIGHT && (root.__MEET_FELL_BACK | 0) > RFIGHT.fb) { var Qf = S.riggers[RFIGHT.n]; if (Qf) crewSpent(Qf.party); RFIGHT = null; }   /* FALL BACK: the crew he got away from goes back up the hoist (rule 560(b), 413) */
     var me = here(); if (!me) return;
     if (inTown() || fightUp() || RFIGHT) return;
     try { if (MEET && MEET.up) return; } catch (e) {}
@@ -1388,7 +1403,7 @@
         continue;
       }
       var P = Q.party;
-      if (P.down != null) { if (day() - P.down >= (G.back_days | 0 || 1)) { P.down = null; P.x = P.home[0]; P.y = P.home[1]; P.armed = true; save(); } else continue; }   /* another comes off the hoist */
+      if (P.down != null) { if (day() - P.down >= (G.back_days | 0 || 1)) { P.down = null; P.x = P.home[0]; P.y = P.home[1]; P.armed = true; P.crew = (P.crew | 0) + 1; save(); } else continue; }   /* another comes off the hoist: a new crew, its own name in the fight's word */
       var mk = me[0] + ',' + me[1]; if (P.last === mk) continue; var first = P.last == null; P.last = mk; if (first) continue;   /* only on the crew's own steps, never at a load */
       if (P.armed === false && cheb(P.x, P.y, me[0], me[1]) >= 3) P.armed = true;
       if (cheb(Q.at[0], Q.at[1], me[0], me[1]) <= (G.sight | 0 || 6)) {   /* they come for the crew */
@@ -1409,18 +1424,25 @@
     try { party.word = partyWord(band.length); } catch (e) {}
     var pkg = 1; try { if (LOOP.start && LOOP.start.pkg != null) pkg = LOOP.start.pkg; } catch (e) {}
     var msg = { type: 'BOHEMIA_CITY_ENCOUNTER', label: G.name || 'HIS RIGGERS', faction: null, draft: true, packageId: pkg, roster: band.map(function () { return { arch: 'human' }; }),
-      party: party, street: true, why: 'riggers:' + k, at: { gx: at[0] | 0, gy: at[1] | 0 } };
+      party: party, street: true, why: 'riggers:' + k + ':' + ((S.riggers[k] && S.riggers[k].party && S.riggers[k].party.crew) | 0), at: { gx: at[0] | 0, gy: at[1] | 0 } };   /* rule 560(b): each crew its own word, so RUN's get-away holds only the crew he escaped */
     RFIGHT = { n: k, fb: root.__MEET_FELL_BACK | 0, t: Date.now() };
     var ok = false; try { ok = (typeof meetWalk === 'function') ? meetWalk(function () { return cityHandOver(msg); }) : cityHandOver(msg); } catch (e) { ok = false; }
     if (!ok) RFIGHT = null;
     LAST.partyFight = { n: k, at: at.slice(), handed: !!ok, t: Date.now() }; root.__BOSS_PARTY_FIGHT = LAST.partyFight;
     return ok;
   }
+  /* THE FIGHT WAITS FOR HIM, AND NOTHING CRAWLS AFTER HIM (BOSSES FIVE 12/6, VAMILY rule 560(b) with rule 413; records/BOHEMIA_BOSSES_FIVE_
+     NOTHING_DRAGS_HIM_THE_FIGHT_WAITS_12_6_26.md section 6). MEASURED: after a RETREAT or a FALL BACK his riggers re-armed three blocks out
+     and walked back onto him; RUN's get-away hold refused their fight each time, so they tailed him for the rest of the game and THE
+     CLIMB's hunt never came again. Battle Brothers' camp sends out a new party: the crew he got away from goes back up the hoist with
+     its wounded (the same 'down' a beaten crew has, no fight counted), and the next day ('back_days') a new crew comes down and hunts */
+  function crewSpent(P) { if (!P) return; P.down = day(); P.ran = (P.ran | 0) + 1; P.armed = false; save(); LAST.crewSpent = { at: [P.x, P.y], day: P.down, ran: P.ran, t: Date.now() }; }
   function riggersEnded(o) {
     var F = RFIGHT; if (!F) return; RFIGHT = null;
     var won = !!(o && (o.victory || o.result === 'win')) && !((o && o.alive) | 0);
     LAST.partyEnd = { n: F.n, won: won, t: Date.now() };
-    var Q = S.riggers && S.riggers[F.n]; if (!Q || !won) return;
+    var Q = S.riggers && S.riggers[F.n]; if (!Q) return;
+    if (!won) { crewSpent(Q.party); try { if (typeof render === 'function') render(); } catch (e) {} return; }   /* he ran: they go back up with their wounded */
     Q.party.down = day(); Q.party.fights = (Q.party.fights | 0) + 1; save();
     try { if (typeof render === 'function') render(); } catch (e) {}
   }

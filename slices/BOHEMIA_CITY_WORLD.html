@@ -47801,6 +47801,7 @@ function meetBackHolds(msg){
   for (var i = 0; i < MEET_BACK.list.length; i++) { var b = MEET_BACK.list[i]; if (b.key !== k) continue;
     var th = meetThem(msg) || b.from, aimed = false;
     try { if (/^party:/.test(String(msg.why || ''))) aimed = true; } catch (_e) {}   /* a roaming party is only ever met by his chase */
+    if (msg && msg.waits === true) aimed = true;   /* the fight waits for him (BOSSES FIVE 12/6, VAMILY rule 560(b)): what stands where it is and never comes after him (a boss at his door, a machine at its post: the sender says waits) is only ever reached by his own walk, so it asks again on any later arrival (Battle Brothers' camp); the get-away holds only what hunts him */
     try { var __mcx = /^contract:([^:]+)/.exec(String(msg.why || '')); if (__mcx) LOOP.held.forEach(function (j) { if (String(j.id) === __mcx[1] && j.chase != null && j.fight && j.fight.pack === j.chase) aimed = true; }); } catch (_e) {}   /* WORLD 11 __A_PACK_HE_RAN_FROM_LETS_HIM_GO__ (rule 413(f)): a pack he tapped is his chase, wherever it stepped: it asks */
     if (MEET_INTO_TOWN && !aimed) return b;   /* __EVERYONE_IN_THE_FIGHT_HOLDS__ (j): arriving in a town is aimed at nobody, standing beside them or not */
     try { if (TRAVEL && TRAVEL.to && !(TRAVEL.town && TOWN_DOOR.on) && Math.max(Math.abs(TRAVEL.to[0] - th[0]), Math.abs(TRAVEL.to[1] - th[1])) <= 1) aimed = true; } catch (_e) {}   /* __A_TOWN_IS_ALWAYS_A_DOOR__ (a): a walk that ends in a town is never aimed at anybody */

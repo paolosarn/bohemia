@@ -34,6 +34,7 @@ const path = require('path');
 const fs = require('fs');
 const ROOT = path.dirname(__dirname);
 const { open } = require(path.join(ROOT, 'tools', 'bohemia_drive_the_demo.js'));
+const { walkPast } = require(path.join(ROOT, 'tools', 'bohemia_bosses_walk_past.js'));   /* BOSSES FIVE 12/6, rule 560(a): the one who asks speaks only on his own walk past her */
 let pass = 0, fail = 0;
 const ok = (n, c, w) => { if (c) pass++; else fail++; console.log((c ? '  ok   ' : '  FAIL ') + n + (w != null ? '  [' + w + ']' : '')); };
 const SHOTS = process.env.BOSSES_SHOTS === '0' ? null : path.join(ROOT, 'records', 'target', 'the_filter_changes_the_map');
@@ -108,11 +109,11 @@ async function run(prof) {
   /* an earlier boss's own card that turns up while he is felled the quick way (his asker 60 s in, his flyer, his after card) is answered
      the way a stranger would, so it never stands over the next boss's (measured 11/9, run 1: THE POT's asker stood over everything) */
   const clearCards = async () => { for (let k = 0; k < 6; k++) { const c = await fr.evaluate(() => window.__BOSS_CARD && document.getElementById('roadcard') ? window.__BOSS_CARD.kind + '|' + window.__BOSS_CARD.n : null).catch(() => null);
-      if (!c) return; const kind = c.split('|')[0], n = c.split('|')[1]; if (n === FIL) return; await pressCard(kind === 'thing' ? 1 : 0); await page.waitForTimeout(900); } };
+      if (!c) return; const kind = c.split('|')[0], n = c.split('|')[1]; if (n === FIL) return; await pressCard(0); await page.waitForTimeout(900); } };
   const downBy = async (n) => { let s = await waitSign(n); await clearCards();
     s = await st(); if (s.boss.sign && s.boss.sign.n === n && !s.boss.found[n]) { await go([s.boss.sign.x, s.boss.sign.y]); await settle(); await clearCards(); }
     s = await st(); if (s.boss.sign && s.boss.sign.n === n && !s.boss.found[n]) { await go([s.boss.sign.x, s.boss.sign.y]); await settle(); }
-    const th = await bossCard('thing', n, 8000); if (th) await pressCard(1);
+    const th = await bossCard('thing', n, 8000); if (th) await pressCard(0);
     await clearCards();
     s = await st(); if (!s.boss.found[n]) return false;
     await fr.evaluate((n) => { BohemiaHisMap.fell(n); }, n);
@@ -127,14 +128,15 @@ async function run(prof) {
   ok('T1 THE FILTER: his sign (the ' + ((s.boss.sign || {}).kind || '?') + ') is in the world and his rumour is on the feed', !!(s.boss.sign && s.boss.sign.n === FIL) && !!s.rumours[FIL],
      s.boss.sign ? s.boss.sign.kind + ' at ' + s.boss.sign.x + ',' + s.boss.sign.y + ', his place ' + s.boss.sign.boss.x + ',' + s.boss.sign.boss.y : 'no sign');
   await clearCards();
-  const ak = await bossCard('asker', FIL, 140000);
+  await walkPast(fr, page, FIL);   /* rule 560(a): she asks on his own walk past her */
+  const ak = await bossCard('asker', FIL, 20000);
   if (ak) { await shot('0_she_asks'); await pressCard(0); const ay = await bossCard('asker_yes', FIL, 6000); if (ay) await pressCard(0); await page.waitForTimeout(600); }
   s = await st(); if (s.boss.sign && s.boss.sign.n === FIL) { await go([s.boss.sign.x, s.boss.sign.y]); await settle(); }
   s = await st(); const f = s.boss.found[FIL];
   const th = f ? await bossCard('thing', FIL, 12000) : null;
   ok('T2 ' + row.lead.asker.name + ' asks; at the radio one of yours reads it out (his robots stand guard); his place is marked', !!ak && !!f && !!th && th.text === row.lead.thing.says && /robots stand guard/.test(th.text) && th.name !== 'YOU',
      (ak ? ak.name + ' asked' : 'nobody asked') + '; ' + (th ? th.name + ': "' + th.text.slice(0, 120) + '..."' : 'no card') + '; marked ' + (f ? f.x + ',' + f.y : 'NO'));
-  if (th) { await shot('1_the_radio_read_out'); await pressCard(1); await page.waitForTimeout(600); }
+  if (th) { await shot('1_the_radio_read_out'); await pressCard(0); await page.waitForTimeout(600); }
   if (!f) { ok('the walk reached THE FILTER', false, 'the radio was not read'); clearInterval(guard); await d.close().catch(() => {}); return; }
   const mac = () => fr.evaluate((n) => JSON.parse(JSON.stringify(BohemiaBosses.machines(n) || null)), FIL);
   /* ---------- M1: his machines ---------- */

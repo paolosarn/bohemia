@@ -35,6 +35,7 @@ const path = require('path');
 const fs = require('fs');
 const ROOT = path.dirname(__dirname);
 const { open } = require(path.join(ROOT, 'tools', 'bohemia_drive_the_demo.js'));
+const { walkPast } = require(path.join(ROOT, 'tools', 'bohemia_bosses_walk_past.js'));   /* BOSSES FIVE 12/6, rule 560(a): the one who asks speaks only on his own walk past her */
 let pass = 0, fail = 0;
 const ok = (n, c, w) => { if (c) pass++; else fail++; console.log((c ? '  ok   ' : '  FAIL ') + n + (w != null ? '  [' + w + ']' : '')); };
 const NAME = process.argv[2] || 'THE BURN';
@@ -1460,11 +1461,11 @@ async function run(prof, alpha) {
         if (st2) { await go(st2); await settle(); } } } return s; };
   /* an earlier boss's own card that turns up while he is felled the quick way is answered the way a stranger would (THE FILTER's gate, 11/9) */
   const clearCards = async () => { for (let k = 0; k < 6; k++) { const c = await fr.evaluate(() => window.__BOSS_CARD && document.getElementById('roadcard') ? window.__BOSS_CARD.kind + '|' + window.__BOSS_CARD.n : null).catch(() => null);
-      if (!c) return; const kind = c.split('|')[0], n = c.split('|')[1]; if (n === NAME) return; await pressCard(kind === 'thing' ? 1 : 0); await page.waitForTimeout(900); } };
+      if (!c) return; const kind = c.split('|')[0], n = c.split('|')[1]; if (n === NAME) return; await pressCard(0); await page.waitForTimeout(900); } };
   const downBy = async (n) => { let s = await waitSign(n); await clearCards();
     s = await st(); if (s.boss.sign && s.boss.sign.n === n && !s.boss.found[n]) { await go([s.boss.sign.x, s.boss.sign.y]); await settle(); await clearCards(); }
     s = await st(); if (s.boss.sign && s.boss.sign.n === n && !s.boss.found[n]) { await go([s.boss.sign.x, s.boss.sign.y]); await settle(); }
-    const th = await bossCard('thing', n, 8000); if (th) await pressCard(1);
+    const th = await bossCard('thing', n, 8000); if (th) await pressCard(0);
     await clearCards();
     s = await st(); if (!s.boss.found[n]) return false;
     await fr.evaluate((n) => { BohemiaHisMap.fell(n); }, n);
@@ -1535,16 +1536,17 @@ async function run(prof, alpha) {
   ok('T1 ' + NAME + ': his sign (the ' + ((s.boss.sign || {}).kind || '?') + ') is in the world' + (row.quiet ? ' (rule 454(a): no rumour, no words)' : ' and his rumour is on the feed'), !!(s.boss.sign && s.boss.sign.n === NAME) && (row.quiet ? !s.rumours[NAME] : !!s.rumours[NAME]),
      s.boss.sign ? s.boss.sign.kind + ' at ' + s.boss.sign.x + ',' + s.boss.sign.y + ', his place ' + s.boss.sign.boss.x + ',' + s.boss.sign.boss.y : 'no sign');
   await clearCards();
-  const ak = row.quiet ? null : await bossCard('asker', NAME, 140000);
+  if (!row.quiet) await walkPast(fr, page, NAME);   /* rule 560(a): she asks on his own walk past her */
+  const ak = row.quiet ? null : await bossCard('asker', NAME, 20000);
   if (ak) { await shot('0_she_asks'); await pressCard(0); const ay = await bossCard('asker_yes', NAME, 6000); if (ay) await pressCard(0); await page.waitForTimeout(600); }
   s = await st(); if (s.boss.sign && s.boss.sign.n === NAME) { await go([s.boss.sign.x, s.boss.sign.y]); await settle(); }
   s = await st(); if (s.boss.sign && s.boss.sign.n === NAME && !s.boss.found[NAME]) { await go([s.boss.sign.x, s.boss.sign.y]); await settle(); }
   s = await st(); const f = s.boss.found[NAME]; c.f = f;
   const th = f ? await bossCard('thing', NAME, 30000) : null;   /* MEASURED 11/18: with two phones running, the sign's card came up after 12 s and covered the map for the next leg */
-  ok('T2 ' + (row.quiet ? 'nobody asks (rule 454(a)): at ' + row.lead.thing.head.replace(/^THE /, 'the ').toLowerCase() + ' one of yours stands with no line, the way to his place on the card' : row.lead.asker.name + ' asks; at the ' + row.lead.thing.head.replace(/^THE /, '').toLowerCase() + ' one of yours reads it out') + '; his place is marked',
-     (row.quiet ? !ak && !!th && th.text === '' && !!th.opts && th.opts.length === 2 : !!ak && !!th && th.text === row.lead.thing.says) && !!f && !!th && th.name !== 'YOU',
+  ok('T2 ' + (row.quiet ? 'nobody asks (rule 454(a)): at ' + row.lead.thing.head.replace(/^THE /, 'the ').toLowerCase() + ' one of yours stands with no line, his place marked, one button that walks nowhere (rule 560(a))' : row.lead.asker.name + ' asks; at the ' + row.lead.thing.head.replace(/^THE /, '').toLowerCase() + ' one of yours reads it out') + '; his place is marked',
+     (row.quiet ? !ak && !!th && th.text === '' && !!th.opts && th.opts.length === 1 : !!ak && !!th && th.text === row.lead.thing.says) && !!f && !!th && th.name !== 'YOU',
      (ak ? ak.name + ' asked' : 'nobody asked') + '; ' + (th ? th.name + ': "' + th.text.slice(0, 120) + '..."' : 'no card') + '; marked ' + (f ? f.x + ',' + f.y : 'NO'));
-  if (th) { await shot('1_the_sign_read_out'); await pressCard(1); await page.waitForTimeout(600); }
+  if (th) { await shot('1_the_sign_read_out'); await pressCard(0); await page.waitForTimeout(600); }
   if (!f) { ok('the walk reached ' + NAME, false, 'the sign was not read'); clearInterval(guard); await d.close().catch(() => {}); return; }
   /* ---------- while he stands, his own way ---------- */
   const okBefore = await L.before(c);

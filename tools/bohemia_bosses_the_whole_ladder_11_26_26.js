@@ -30,6 +30,7 @@ const path = require('path');
 const fs = require('fs');
 const ROOT = path.join(__dirname, '..');
 const { open } = require(path.join(ROOT, 'tools', 'bohemia_drive_the_demo.js'));
+const { walkPast } = require(path.join(ROOT, 'tools', 'bohemia_bosses_walk_past.js'));   /* BOSSES FIVE 12/6, rule 560(a): the one who asks speaks only on his own walk past her */
 
 const arg = (process.argv[2] || 'phone_portrait').split(':');
 const PROF = arg[0], ALPHA = arg[1] === 'alpha';
@@ -114,7 +115,7 @@ const say = (s) => console.log(s);
   const anyCard = () => fr.evaluate(() => window.__BOSS_CARD && document.getElementById('roadcard') ? window.__BOSS_CARD.kind + '|' + window.__BOSS_CARD.n : null).catch(() => null);
   /* a card of a boss already met (his after card owed, a rumour's thing) is answered the way a stranger would: its first button */
   const clearCards = async (keep) => { for (let k = 0; k < 6; k++) { const c = await anyCard(); if (!c) return; const kind = c.split('|')[0], n = c.split('|')[1];
-      if (n === keep) return; await pressCard(kind === 'thing' ? 1 : 0); await page.waitForTimeout(900); } };
+      if (n === keep) return; await pressCard(0); await page.waitForTimeout(900); } };
   const waitSign = async (n) => { let s = null; for (let i = 0; i < 200; i++) { await page.waitForTimeout(500); s = await st();
       if ((s.boss.sign && s.boss.sign.n === n && (s.rumours[n] || QUIET.indexOf(n) >= 0)) || s.boss.found[n]) return { s, waited: i / 2 };
       if (i % 40 === 14 && !s.boss.sign) { const st2 = await fr.evaluate(() => { const h = [city.x, city.y], n = om.n; let best = null, bd = 1e9;
@@ -131,7 +132,7 @@ const say = (s) => console.log(s);
     /* three tries to stand on his sign, the way the walked path does (MEASURED 11/27: THE CLIMB's flyer, one try, the crew stopped short
        twice in four runs and the whole part failed with nobody walked) */
     for (let k = 0; k < 3; k++) { s = await st(); if (!(s.boss.sign && s.boss.sign.n === n && !s.boss.found[n])) break; await go([s.boss.sign.x, s.boss.sign.y]); await settle(); await clearCards(n); }
-    const th = await bossCard('thing', n, 8000); if (th) await pressCard(1); await clearCards(); s = await st(); if (!s.boss.found[n]) return false;
+    const th = await bossCard('thing', n, 8000); if (th) await pressCard(0); await clearCards(); s = await st(); if (!s.boss.found[n]) return false;
     await fr.evaluate((n) => { BohemiaHisMap.fell(n); }, n); const af = await bossCard('after', n, 30000); if (af) await pressCard(0); await page.waitForTimeout(2500); await clearCards(); s = await st(); return !!s.boss.fallen[n]; };
 
   const snap = async (n, step) => { if (!SHOTS) return; try { await page.screenshot({ path: path.join(OUT, String(ORDER.indexOf(n) + 1).padStart(2, '0') + '_' + step + '.png'), scale: 'css' }); } catch (e) {} };
@@ -150,12 +151,13 @@ const say = (s) => console.log(s);
         if (lc === 'hold') { leadShot = true; await snap(n, 'b2_the_sign_leads_to_him'); } } catch (e) {} }, 250) : null;
     await clearCards(n);
     for (let k = 0; k < 3; k++) { s = await st(); if (!(s.boss.sign && s.boss.sign.n === n && !s.boss.found[n])) break; await go([s.boss.sign.x, s.boss.sign.y]); await settle(); await clearCards(n); }
+    if (!row.quiet) await walkPast(fr, page, n);   /* rule 560(a): the one who asks speaks on his own walk past her */
     const ak = row.quiet ? null : await bossCard('asker', n, 20000);
     if (ak) { await snap(n, 'b_asker'); await pressCard(0); const ay = await bossCard('asker_yes', n, 6000); if (ay) await pressCard(0); await page.waitForTimeout(600); }
     if (leadWatch) clearInterval(leadWatch);
     R.leadCam = await fr.evaluate((n) => { const c = window.__BOSS_LEAD_CAM; return c && c.n === n ? c.phases.join('>') : null; }, n).catch(() => null);
     R.leadMiss = await fr.evaluate(() => (BohemiaBosses.last() || {}).leadMiss || null).catch(() => null);
-    const th = await bossCard('thing', n, 12000); if (th) await pressCard(1);
+    const th = await bossCard('thing', n, 12000); if (th) await pressCard(0);
     await page.waitForTimeout(800); await clearCards(n);
     s = await st(); R.found = !!s.boss.found[n]; R.asker = row.quiet ? 'quiet (rule 454(a))' : !!ak; R.thing = !!th;
     if (!R.found) { R.fail = 'not found by his sign'; out(R); sum.push(R); say('  ' + n + ': NOT FOUND by his sign'); break; }

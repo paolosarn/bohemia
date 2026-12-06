@@ -187,7 +187,8 @@
   }
 
   /* ================= (4) THE BOSS CHANGES THE MAP ================= */
-  function startFight(r, at) {
+  /* his door's encounter, the one way it is built (startFight hands it over; BohemiaHisMap.doorMsg reads it for a gate, nothing sent) */
+  function doorMsg(r, at) {
     var party = null;
     try { party = partyMath('job', { skulls: (DATA.fight && DATA.fight.skulls) || 3 }); } catch (e) { party = null; }
     party = party || { count: 6, days: 1, difficulty: 1 };
@@ -197,16 +198,27 @@
     var roster = []; for (var i = 0; i < party.count; i++) roster.push({ arch: 'human' });
     var w = at; try { w = roadWhere(); } catch (e) {}
     var pkg = 1; try { if (LOOP.start && LOOP.start.pkg != null) pkg = LOOP.start.pkg; } catch (e) {}
-    S.fighting = { n: r.n, fb: root.__MEET_FELL_BACK | 0, t: Date.now() };
-    var ok = false, msg = { type: 'BOHEMIA_CITY_ENCOUNTER', label: r.n, faction: null, draft: true, packageId: pkg, roster: roster, party: party,
+    /* __THE_FIGHT_WAITS_FOR_HIM__ (BOSSES FIVE 12/6, VAMILY rule 560(b); Paolo 12/6: 'if I run away from the battle and try to do it like
+       20 days later... it's not letting me start combat'; records/BOHEMIA_BOSSES_FIVE_NOTHING_DRAGS_HIM_THE_FIGHT_WAITS_12_6_26.md).
+       MEASURED: after a RETREAT or a FALL BACK, RUN's get-away hold kept 'boss:<his name>' for 1e9 steps and lets it fight again only if
+       the walk that just ended is still flagged as aimed; this door is handed over by the tick below a frame after the walk ends, so the
+       flag was always gone and every later arrival was refused with nothing said. A boss never comes after him: he stands at his door
+       (Battle Brothers' camp, there tomorrow with the men who lived). The message says so, waits: true, and RUN's hold reads it */
+    var msg = { type: 'BOHEMIA_CITY_ENCOUNTER', label: r.n, faction: null, draft: true, packageId: pkg, roster: roster, party: party,
       told: root.BohemiaTold ? BohemiaTold.ofFoe(party.faction) : null,   /* rule 554: the boss's own (the bosses' dress puts his row's) */
-      street: true, why: 'boss:' + r.n, at: { gx: w[0] | 0, gy: w[1] | 0 } };
+      street: true, why: 'boss:' + r.n, at: { gx: w[0] | 0, gy: w[1] | 0 }, waits: true };
     try { if (root.BohemiaBosses && root.BohemiaBosses.dress) root.BohemiaBosses.dress(msg, r); } catch (e) {}   /* __THE_BOSSES__ (BOSSES 11/2, rule 302): the man, his crew, his board (slices/bohemia_bosses.js) */
+    return msg;
+  }
+  function startFight(r, at) {
+    var msg = doorMsg(r, at), ok = false;
+    S.fighting = { n: r.n, fb: root.__MEET_FELL_BACK | 0, t: Date.now() };
     /* __THE_BOSSES__ (BOSSES 11/8, rule 437(a), marked): his card first, ENGAGE or FALL BACK (boss_map.json how_known.fight). Measured 11/8
        (gates/bosses_act_one_gate.js A2, gates/the_first_boss_changes_the_map_gate.js B0): RUN's door shows the meet card only for what his
        WALKING meets (MEET.walk), and this tick runs between steps, so THE POT's fight opened with no card, no face, no way to fall back.
        RUN's own meetWalk says it is his walk that met him; without it (an older map) the door is as before. */
     try { ok = (typeof meetWalk === 'function') ? meetWalk(function () { return cityHandOver(msg); }) : cityHandOver(msg); } catch (e) { ok = false; }
+    LAST.door = { n: r.n, ok: !!ok, day: day(), at: [at[0] | 0, at[1] | 0], t: Date.now() };   /* rule 560(b): every arrival at a door and what it did, for the gate */
     if (!ok) { S.fighting = null; return false; }
     try { CITY_CONTACT_POSTED = true; } catch (e) {}
     root.__BOSS_FIGHTS = (root.__BOSS_FIGHTS | 0) + 1;
@@ -851,6 +863,7 @@
     size: function () { return FAINT.cv ? { w: FAINT.cv.width, h: FAINT.cv.height, bytes: FAINT.cv.width * FAINT.cv.height * 4 + 4 * 128 * 128 * 4 } : null; },
     drop: drop, lift: lift, pins: function () { return S ? S.pins.slice() : []; }, crosses: function () { return S ? S.crosses.slice() : []; },
     fell: fell, next: nextRow, placeSign: placeSign, deadCheck: deadCheck, menu: menu, close: close,
+    doorMsg: function (n) { var r = row(n), f = S && S.boss && (S.boss.found[n] || (S.boss.sign && S.boss.sign.n === n ? S.boss.sign.boss : null)); return r ? doorMsg(r, f ? [f.x, f.y] : (here() || [0, 0])) : null; },   /* rule 560(b): his door's message as it would be sent, for a gate (nothing sent) */
     /* __THE_ROAD_MORE__ (WORLD 14, 11/11): somebody on the road tells him where the boss is: the sign read the sign's own way (found,
        his place out of the dark, kept); null when no sign is up */
     readSign: function () { if (!S || !S.boss || !S.boss.sign) return null; var sg = S.boss.sign, b = sg.boss || {}; readSign(); return { n: sg.n, x: b.x, y: b.y }; },

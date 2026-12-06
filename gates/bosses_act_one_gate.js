@@ -43,6 +43,7 @@ const path = require('path');
 const fs = require('fs');
 const ROOT = path.dirname(__dirname);
 const { open } = require(path.join(ROOT, 'tools', 'bohemia_drive_the_demo.js'));
+const { walkPast } = require(path.join(ROOT, 'tools', 'bohemia_bosses_walk_past.js'));   /* BOSSES FIVE 12/6, rule 560(a): the one who asks speaks only on his own walk past her */
 let pass = 0, fail = 0;
 const ok = (n, c, w) => { if (c) pass++; else fail++; console.log((c ? '  ok   ' : '  FAIL ') + n + (w != null ? '  [' + w + ']' : '')); };
 const SHOTS = process.env.BOSSES_SHOTS === '0' ? null : path.join(ROOT, 'records', 'target', 'bosses_act_one');
@@ -102,9 +103,11 @@ async function run(prof) {
     const row = await fr.evaluate((n) => { const r = BohemiaBosses.data().bosses.filter(b => b.n === n)[0]; return JSON.parse(JSON.stringify(r)); }, n);
     ok('A1 ' + n + ': his sign is in the world and his rumour is on the phone\'s feed', !!(s.boss.sign && s.boss.sign.n === n || s.boss.found[n]) && !!s.rumours[n],
        (s.boss.sign ? s.boss.sign.kind + ' at ' + s.boss.sign.x + ',' + s.boss.sign.y : 'no sign') + ', rumour by ' + row.rumour.who);
-    /* L1: the one who lost something to him asks for help (never in the first minute); yes walks him to the sign */
+    /* L1: the one who lost something to him asks for help (never in the first minute, only on his own walk past her: rule 560(a)); yes
+       points to the sign, his own walk takes him there */
     if (!s.boss.found[n]) {
-      const ak = await bossCard('asker', n, 110000), A = row.lead.asker;
+      await walkPast(fr, page, n);
+      const ak = await bossCard('asker', n, 20000), A = row.lead.asker;
       ok('L1 ' + n + ': ' + A.name + ' stops you and asks for help, a talking face, a yes and a no', !!ak && ak.name === A.name && ak.text === A.says && ak.look === A.look && ak.opts.length === 2,
          ak ? ak.name + ' (' + ak.look + '): "' + ak.text.slice(0, 90) + '..." [' + ak.opts.join(' | ') + ']' : 'no card in 110 s');
       if (ak) { await shot(tag + '_0_who_asks'); await pressCard(0); const ay = await bossCard('asker_yes', n, 6000); if (ay) await pressCard(0); await page.waitForTimeout(600); }
@@ -115,7 +118,7 @@ async function run(prof) {
     s = await st(); const f = s.boss.found[n];
     if (!f) { ok('A2 ' + n + ': his place is marked', false, 'the sign was not read; he is at ' + s.at.join(',')); break; }
     /* L2: one of his own men reads the thing out */
-    const th = await bossCard('thing', n, 12000);
+    const th = await bossCard('thing', n, 30000);   /* the camera's lead first, then the card; a town's door on the way waits it (BOSSES FIVE 12/6) */
     ok('L2 ' + n + ': at ' + row.lead.thing.head + ' one of yours reads it out: where he is and what he does', !!th && th.text === row.lead.thing.says && th.name !== 'YOU' && th.head === row.lead.thing.head,
        th ? th.name + ' (' + th.look + '), ' + th.head + ': "' + th.text.slice(0, 100) + '..."' : 'no card');
     if (th) { await shot(tag + '_0b_the_clue'); await pressCard(0); await page.waitForTimeout(600); }

@@ -10610,6 +10610,16 @@ GATES = [
      "(K7QM9X): W1 four bosses each a thumb from every town, real place and other boss; W2 THE POT's fall in the web on the map's day and on the phone; "
      "W3 a fed town's board and its card (food double), W3b the leader's line about THE POT on a later tap; W4 the Mob's card and its stall; W5 a save "
      "from before this build gets every fall back on the map's day; W6 nothing threw. Planted fails. About 4 min", True),
+    ('NOTHING DRAGS HIM', ['node', 'gates/nothing_drags_him_gate.js'],
+     "BOSSES FIVE gate, 12/6 (VAMILY rule 560, with the second votes of 9/23, 499(h), 495, 512, 556; Paolo 12/6: 'when I start the game, you "
+     "automatically force me to walk to the pot or the kitchen... if I run away from the battle and try to do it like 20 days later... it won't allow me "
+     "to'). Played as he plays on the demo upright, a new game: N0 the first minute in the first town untouched, N1 LEAVE then a minute on the map "
+     "untouched (the party never moves, no walk, no card, no meet, no fight), N1b THE POT's flyer drawn and his rumour on the feed (pointed out); N2 "
+     "his own walk past the flyer: the cook asks, her YES has no button that walks him, his walk goes where HE sent it; N3 the flyer read: one "
+     "button, it walks nowhere; F1 THE POT's card, ENGAGE, RETREAT on day 1, THE POT standing; F2 the map's own clock to day 20; F3 away and back: "
+     "his card again, his face, ENGAGE and FALL BACK; F4 FALL BACK, away and back: the card again; F5 ENGAGE: THE POT on the board; E1 every fought "
+     "boss's door message through RUN's get-away hold after a retreat: none held; E2 THE CLIMB's riggers still held (rule 413); C0 nothing threw. "
+     "Planted fails P1 to P3. About 7 min", True),
     ('THE STALL IS FOOD', ['node', 'gates/the_stall_is_food_gate.js'],
      "ECONOMY ELEVEN gate, 12/6, VAMILY rules 544 and 550 (Paolo 12/6: 'I don't want my gear to be able to be sold at the market stall "
      "where I buy the food... it's just fucking with the UI'; 'why the fuck am I able to buy dogs from stalls? ... You can only buy them "

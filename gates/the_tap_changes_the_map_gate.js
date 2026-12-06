@@ -33,6 +33,7 @@ const path = require('path');
 const fs = require('fs');
 const ROOT = path.dirname(__dirname);
 const { open } = require(path.join(ROOT, 'tools', 'bohemia_drive_the_demo.js'));
+const { walkPast } = require(path.join(ROOT, 'tools', 'bohemia_bosses_walk_past.js'));   /* BOSSES FIVE 12/6, rule 560(a): the one who asks speaks only on his own walk past her */
 let pass = 0, fail = 0;
 const ok = (n, c, w) => { if (c) pass++; else fail++; console.log((c ? '  ok   ' : '  FAIL ') + n + (w != null ? '  [' + w + ']' : '')); };
 const SHOTS = process.env.BOSSES_SHOTS === '0' ? null : path.join(ROOT, 'records', 'target', 'the_tap_changes_the_map');
@@ -104,9 +105,10 @@ async function run(prof) {
 
   /* ---------- T0: THE POT first, the ladder's order ---------- */
   let s = await waitSign(POT);
-  const potAsk = await bossCard('asker', POT, 110000); if (potAsk) { await pressCard(0); const ay = await bossCard('asker_yes', POT, 6000); if (ay) await pressCard(0); }
+  await walkPast(fr, page, POT);   /* rule 560(a): she asks on his own walk past her */
+  const potAsk = await bossCard('asker', POT, 20000); if (potAsk) { await pressCard(0); const ay = await bossCard('asker_yes', POT, 6000); if (ay) await pressCard(0); }
   s = await st(); if (s.boss.sign && s.boss.sign.n === POT) { await go([s.boss.sign.x, s.boss.sign.y]); await settle(); }
-  const potThing = await bossCard('thing', POT, 12000); if (potThing) await pressCard(1);
+  const potThing = await bossCard('thing', POT, 12000); if (potThing) await pressCard(0);
   const pf = await fightAt(POT, 25);
   const potAfter = await bossCard('after', POT, 30000); if (potAfter) await pressCard(0);
   await page.waitForTimeout(2500);
@@ -119,14 +121,15 @@ async function run(prof) {
   s = await waitSign(TAP);
   ok('T1 THE TAP: his sign (a ' + ((s.boss.sign || {}).kind || '?') + ') is in the world and his rumour is on the feed', !!(s.boss.sign && s.boss.sign.n === TAP) && !!s.rumours[TAP],
      s.boss.sign ? s.boss.sign.kind + ' at ' + s.boss.sign.x + ',' + s.boss.sign.y + ', his place ' + s.boss.sign.boss.x + ',' + s.boss.sign.boss.y : 'no sign');
-  const ak = await bossCard('asker', TAP, 140000);
+  await walkPast(fr, page, TAP);   /* rule 560(a): he asks on his own walk past him */
+  const ak = await bossCard('asker', TAP, 20000);
   if (ak) { await shot('0_he_asks'); await pressCard(0); const ay = await bossCard('asker_yes', TAP, 6000); if (ay) await pressCard(0); await page.waitForTimeout(600); }
   s = await st(); if (s.boss.sign && s.boss.sign.n === TAP) { await go([s.boss.sign.x, s.boss.sign.y]); await settle(); }
   s = await st(); const f = s.boss.found[TAP];
   const th = f ? await bossCard('thing', TAP, 12000) : null;
   ok('T2 ' + row.lead.asker.name + ' asks; at the tag one of yours reads it out (his watchers on the pipe); his place is marked', !!ak && !!f && !!th && th.text === row.lead.thing.says && /crossbows/.test(th.text) && th.name !== 'YOU',
      (ak ? ak.name + ' asked' : 'nobody asked') + '; ' + (th ? th.name + ': "' + th.text.slice(0, 110) + '..."' : 'no card') + '; marked ' + (f ? f.x + ',' + f.y : 'NO'));
-  if (th) { await shot('1_the_tag_read_out'); await pressCard(1); await page.waitForTimeout(600); }
+  if (th) { await shot('1_the_tag_read_out'); await pressCard(0); await page.waitForTimeout(600); }
   if (!f) { ok('the walk reached THE TAP', false, 'the tag was not read'); clearInterval(guard); await d.close().catch(() => {}); return; }
 
   /* ---------- P1: his pipe ---------- */
