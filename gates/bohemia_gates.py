@@ -10652,6 +10652,14 @@ GATES = [
      "(the doors are the pictures', the shops' roll unmoved over 500 games; Battle Brothers' kennel and training hall; the sick lines; every picture's "
      "patches); A1 to A5 the town screen (a real finger on the kennel and the yard, two taps buy and train; the shut clinic dark, PLANTED lit; the sick "
      "stall; the hall's men); B1 the demo (three towns through the map's door, his map's held finger); B2 nothing threw. About 4 min", True),
+    ('THE YARD IS A BUILDING', ['node', 'gates/the_yard_is_a_building_gate.js'],
+     "WORLD 29 gate, 12/6 (VAMILY rule 546(e): the yard offers one lesson, chosen per man, opened only from its building; rule 545 inside "
+     "the towns: a tap does one real thing, and the thing is where it looks like it is; research records/BOHEMIA_WORLD_29_THE_TRAINING_YARD_"
+     "RESEARCH_AND_DESIGN_12_6_26.md). S1 one lesson (+20% next 5) drawn through the one picker; S2 every yard town's scene has the container "
+     "gym (2.5 m and up); P1 to P5 on a phone and a cheap laptop, the five yard towns: the keeper on his yard's ground with nobody on him, a real "
+     "finger on the building and on him opens the yard, the crowd opens no shop, the man then the one lesson pays, keepers apart; P6 the "
+     "barber shut over an open gun shop brings no shutter down on it and its board wears the red X; P7 no bare ground is a door; P8 a yard "
+     "under another place's picture has no door and no keeper. Towns still being drawn again are printed OWED with their owner.", True),
     ('THE JOBS RUN OUT', ['node', 'gates/the_jobs_run_out_gate.js'],
      "JOBS 3 gate, 12/1 (VAMILY rule 504 (d), with (a), Paolo 12/1: 'make it clear to the player that it takes a certain amount of time for quests to "
      "recharge' and 'in Battle Brothers there's 2 or 3 jobs max before you can't get any more jobs, or I guess you could camp there for like 3 days'). "

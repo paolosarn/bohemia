@@ -18,6 +18,17 @@ patches over the picture before its shutter (slices/BOHEMIA_SETTLEMENT_SCREEN.ht
 its sign down, its shutter and its dead sign on it; an open shop keeps its front. Nothing is invented: every pixel is COOK's own
 render of the same building before the dressing.
 
+WORLD 29 12/6 (WORLD 26's NEXT (2); VAMILY rule 545, 'every shop is where it looks like it is'): in a FORTRESS the gun shop and the
+barber upstairs are one building (COOK EIGHT's two trades a building: the barber's box is the whole front, the gun shop's its ground
+floor), so (a) the barber's pole at the facade's end was nearer the gun shop's middle and went with the GUN shop, and (b) the barber's
+bone scissors board between the upstairs windows was in neither picture's difference (it predates COOK EIGHT) and stayed up when the
+barber was shut. Now (a) a piece inside one of COOK's own front outlines (the scene record's 'front_<shop>_l/_r': the pole, the chair,
+the rack) is that shop's, whatever box is nearer; (b) the board is where COOK EIGHT's dress() hung it (it writes every wall sign's box
+at render time, records/target/cook_town_screens/cook8/signs.json; finding it by its bone on the picture was tried and missed half the
+shapes), switched off as a dead sign in both pictures, and its rectangle written as the picture's 'plates' so the town screen hangs
+its red X there (a shop with no street door of its own gets no shutter on
+its neighbour's door).
+
   python3 tools/bohemia_world26_the_dead_signs.py build [town ...]   writes slices/settlement_ground_towns/dead_signs/
   python3 tools/bohemia_world26_the_dead_signs.py check              the atlases match the pictures and the list (the gate's S leg)
 """
@@ -66,7 +77,39 @@ def boxes_of(comp):
     return b
 
 
-def pieces(old, new, boxes):
+def fronts_of(name, shape):
+    """COOK's own front outlines for this picture (the scene record the picture was rendered from), in the picture's pixels:
+    {shop: [[x0, y0, x1, y1], ...]} for 'front_<shop>_l' and 'front_<shop>_r' (the props at the facade's ends)"""
+    slug = name.lower(); G = json.load(open(os.path.join(TOWNS, 'settlement_ground.json')))['towns'].get(name, {})
+    f = {'wide': ('wide/render', slug + '.json'), 'tall': ('tall/render', slug + '.json'), 'tall_left': ('cook8/tall', slug + '_left.json'),
+         'tall_right': ('cook8/tall', slug + '_right.json')}[shape]
+    try: m = json.load(open(os.path.join(R, 'records/target/cook_town_screens', f[0], f[1])))
+    except Exception: return {}
+    ext = ((G.get('wide') or {}).get('whole') or {}).get('ext', 0) if shape == 'wide' else 0   # the wide record is the town's own frame; the picture opened EXT px each side (RUN FIVE, rule 383)
+    out = {}
+    for o in m.get('outlines', []):
+        n = o.get('name', '')
+        if not n.startswith('front_'): continue
+        k = n[6:].rsplit('_', 1)[0]
+        b = o['box']; out.setdefault(k, []).append([b[0] + ext, b[1], b[2] + ext, b[3], o.get('h', 0)])
+    return out
+
+
+SIGNS_SEEN = os.path.join(R, 'records/target/cook_town_screens/cook8/signs.json')
+def plate_of(name, shape):
+    """a fortress barber's board where COOK EIGHT hung it (its dress() writes every wall sign's box at render time:
+    records/target/cook_town_screens/cook8/signs.json, the composition's own frame), on this picture: [x0, y0, x1, y1] or None (a town
+    not rendered since the record began keeps its board, named by the gate)"""
+    try: S = json.load(open(SIGNS_SEEN))
+    except Exception: return None
+    comp = 'wide' if shape == 'wide' else 'tall'; b = ((S.get(name) or {}).get(comp) or {}).get('barber')
+    if not b: return None
+    G = json.load(open(os.path.join(TOWNS, 'settlement_ground.json')))['towns'].get(name, {})
+    ext = ((G.get('wide') or {}).get('whole') or {}).get('ext', 0) if shape == 'wide' else 0
+    return [b[0] + ext - 2, b[1] - 2, b[2] + ext + 2, b[3] + 2]
+
+
+def pieces(old, new, boxes, fronts=None):
     """{shop: [(y0, y1, x0, x1, mask)]}: the differing pieces given to the nearest shut-able shop box that holds their middle"""
     d = np.abs(old.astype(np.int16) - new.astype(np.int16)).sum(2)
     m = d > THRESH
@@ -89,12 +132,23 @@ def pieces(old, new, boxes):
             if out_d > NEAR: continue
             dd = (round(out_d), (cx - (b[0] + b[2]) / 2) ** 2 + (cy - (b[1] + b[3]) / 2) ** 2)
             if dd < bd: bd, best = dd, k
+        for fk, fbs in (fronts or {}).items():                           # WORLD 29: inside COOK's own front outline for a shop, it is that shop's
+            if fk in SHUT and any(fb[0] - 4 <= cx <= fb[2] + 4 and fb[1] - 4 <= cy <= fb[3] + 4 for fb in fbs): best = fk
         if best not in SHUT: continue                                    # a piece in an open-always place (the hall, the stall, the street) stays
         y0, y1 = max(0, sl[0].start - GROW - RING - 2), min(H, sl[0].stop + GROW + RING + 2)
         x0, x1 = max(0, sl[1].start - GROW - RING - 2), min(W, sl[1].stop + GROW + RING + 2)
         mm = np.zeros((y1 - y0, x1 - x0), bool)
         mm[sl[0].start - y0:sl[0].stop - y0, sl[1].start - x0:sl[1].stop - x0] = piece
         mm = ndimage.binary_dilation(mm, iterations=GROW)
+        for fk, fbs in (fronts or {}).items():                           # WORLD 29: a piece that runs into ANOTHER shop's front outline (the barber's
+            if fk == best or fk not in SHUT: continue                    # pole beside the gun shop's rack: one blob) gives that outline's part to that shop
+            cut = np.zeros_like(mm)
+            for fb in fbs:
+                a0, a1, b0, b1 = max(0, int(fb[1]) - 3 - y0), min(y1 - y0, int(fb[3]) + 3 - y0), max(0, int(fb[0]) - 3 - x0), min(x1 - x0, int(fb[2]) + 3 - x0)
+                if a1 > a0 and b1 > b0: cut[a0:a1, b0:b1] = True
+            part = mm & cut
+            if part.sum() >= MIN_PIECE: out.setdefault(fk, []).append((y0, y1, x0, x1, part)); mm = mm & ~cut
+        if mm.sum() < MIN_PIECE: continue
         out.setdefault(best, []).append((y0, y1, x0, x1, mm))
     return out
 
@@ -110,12 +164,21 @@ def pack(rects, width=1024):
     return pos, y + rowh
 
 
-def build_pic(rel, comp, rev):
+def build_pic(rel, comp, rev, fronts=None, plate=None):
     new_im = Image.open(os.path.join(R, rel)).convert('RGB')
     old_im = Image.open(io.BytesIO(git_bytes(rev + '^', rel))).convert('RGB')
     if old_im.size != new_im.size: return None
     old, new = np.asarray(old_im), np.asarray(new_im)
-    B = boxes_of(comp); P = pieces(old, new, B)
+    B = boxes_of(comp); P = pieces(old, new, B, fronts)
+    for fb in ((fronts or {}).get('barber', []) if plate else []):     # WORLD 29: a fortress barber's pole (its tall front prop, 3.2 m) was standing
+        if len(fb) < 5 or fb[4] < 2.5: continue                          # before COOK EIGHT too, so it is in no difference: its stripes and
+        x0, y0, x1, y1 = [int(v) for v in fb[:4]]                        # its glass switched off where COOK's outline says it stands
+        f = new[y0:y1, x0:x1].astype(np.float32) / 255.0; mx = f.max(2); mn = f.min(2); sat = (mx - mn) / np.maximum(mx, 1e-6)
+        mm = ndimage.binary_dilation((sat > 0.3) & (mx > 0.35) | (mx > 0.8), iterations=1)
+        if mm.sum() >= MIN_PIECE: P.setdefault('barber', []).append((y0, y1, x0, x1, mm, True))
+    if plate:                                                            # WORLD 29: the upstairs barber's board, its own pixels switched off
+        x0, y0, x1, y1 = [int(v) for v in plate]; mm = np.ones((y1 - y0, x1 - x0), bool)
+        P.setdefault('barber', []).append((y0, y1, x0, x1, mm, True))
     for k, rng in HUES.items():                                           # a light both pictures share (an older front): the shop's own colour, off
         for q in lights(new, B.get(k), rng, P.get(k, []), [v for kk, v in B.items() if kk != k]): P.setdefault(k, []).append(q + (True,))
     items = [(k, p) for k in sorted(P) for p in P[k]]
@@ -218,12 +281,13 @@ def build(only):
         for shape in ('wide', 'tall', 'tall_left', 'tall_right'):
             c = T.get(shape)
             if not c or not c.get('src'): continue
+            fr = fronts_of(name, shape); pr = plate_of(name, shape) if T.get('tier') == 'fortress' else None
             for src in sorted({c['src'], c.get('night_src') or c['src']}):
                 rel = 'slices/settlement_ground_towns/' + src
                 if not os.path.exists(os.path.join(R, rel)): continue
                 rev = dressed_by(rel)
                 if not rev: continue
-                got = build_pic(rel, c, rev)
+                got = build_pic(rel, c, rev, fr, pr)
                 if got is None: continue
                 key = src
                 if not got['shops']:
@@ -231,6 +295,7 @@ def build(only):
                 fn = os.path.splitext(src)[0] + '_dead.webp'
                 got['atlas'].save(os.path.join(OUT, fn), 'WEBP', quality=88, method=6)
                 L['pictures'][key] = {'atlas': 'dead_signs/' + fn, 'from': rev + '^', 'shops': got['shops']}
+                if pr: L['pictures'][key]['plates'] = {'barber': pr}       # WORLD 29: where the town screen hangs the shut barber's red X
                 print('%-26s %-10s %s  %s' % (src, rev, ' '.join('%s:%d' % (k, len(v)) for k, v in sorted(got['shops'].items())), got.get('how')))
     json.dump(L, open(LIST, 'w'), indent=1, sort_keys=True); open(LIST, 'a').write('\n')
 

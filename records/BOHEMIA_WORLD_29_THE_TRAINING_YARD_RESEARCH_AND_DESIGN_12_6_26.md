@@ -88,3 +88,24 @@ looks like it is). Lane: WORLD TWENTY-NINE (the towns). This page is written bef
 [bb Battle Brothers' training hall is a building in its large towns; you click one brother and pay for his lesson by his level; he
 carries the bonus for his next battles.]
 [analog horror: inside the container the heavy bag still swings a little when nobody is there; the dummy's dead television shows snow.]
+
+## 8. AS BUILT (written after the builds, against the design above)
+- BUILD 12/6zzp (2965439d4), THE YARD: ONE LESSON, BY THE MAN. As designed in s5 steps 3 to 7, with one change from the page: rule 547
+  (Paolo 12/6, the same hour: 'one way to pick your men, everywhere', and UI ELEVEN's picker landed while this was built) makes the
+  man's list UI ELEVEN's one picker (the crew screen's face cells, IN and OUT) instead of the shop rows the page drew; tap 1 is a
+  man's cell, tap 2 the button under the rows that reads THE LONG DRILL and his price. The keeper's words speak of any of his
+  people (rule 203's women: 'Desi's next five fights'). Measured in the live demo, both sizes (the VOTE card): Desi at level 1 in
+  the Remnants, 30 batteries (1.25 the town).
+- KEEPERS APART: the fortress gun shop's man and the barber's stood on one spot (the shared door), all five, both shapes; now one
+  body apart along the front (phone 102 px, laptop 59 px; 31 points apart is EYES' rule 150 floor).
+- THE CONTAINER GYM: built in COOK EIGHT's yard() as s5 step 1 says. Seen on the quick and full renders: the roof reads pale (the
+  sun takes a rust roof to the concrete roofs' white; the walls and the frame keep the red), the heavy bag first hung too deep
+  (the roof hid it) and was moved to just inside the opening; at night the bullseye glows red and the TV dummy shows snow.
+- THE SHUT BARBER UPSTAIRS (rule 545, WORLD 26's NEXT (2)): found while measuring the yard. The fortress barber shut over an open gun
+  shop brought its shutter and dead sign down on the GUN SHOP's door (one street door), so the open gun shop read shut. Now no
+  shutter there; its own board is switched off and wears the red X, from the board's exact box (COOK EIGHT's dress() now writes
+  every wall sign's box at render time, records/target/cook_town_screens/cook8/signs.json; finding the board by its bone on the
+  picture was tried first and missed half the shapes). The dead-signs tool also gives a front piece inside COOK's own
+  'front_<shop>' outline to that shop (the barber's pole had gone with the gun shop).
+- NO BARE GROUND IS A DOOR (rule 545 with rule 86): the BUILD spot on somebody else's ground opened a sheet that said 'not our
+  ground' and nothing else; it is no door there now.

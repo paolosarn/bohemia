@@ -118,16 +118,21 @@ async function pageRun() {
       const plank = (r, g, b) => Math.abs(r - 107) < 22 && Math.abs(g - 82) < 22 && Math.abs(b - 54) < 22 && r - b > 35;
       const steel = (r, g, b) => Math.max(r, g, b) - Math.min(r, g, b) < 18 && r > 35;
       const red = (r, g, b) => r > 110 && g < 70 && b < 70 && r - g > 60;
-      const rows = Object.keys(SH).map(k => { const s = SH[k], st = count(s.at, steel), pk = count(s.at, plank), rd2 = count(s.sign, red);
+      /* RE-AIMED by WORLD 29 12/6 (VAMILY rule 545, 'every shop is where it looks like it is'): a shut shop over an OPEN one's door (a
+         fortress's barber over its gun shop) has no shutter of its own; its board upstairs wears the red X (s.sign, when COOK's signs
+         record has it) and the open shop's door stays open */
+      const rows = Object.keys(SH).map(k => { const s = SH[k];
+        if (s.upstairs) { const rd3 = s.sign ? count(s.sign, red) : { n: 0, of: 1 }; return { k, upstairs: s.upstairs, sign: !!s.sign, red: +(rd3.n / rd3.of).toFixed(3) }; }
+        const st = count(s.at, steel), pk = count(s.at, plank), rd2 = count(s.sign, red);
         return { k, icon: s.icon, steel: +(st.n / st.of).toFixed(2), plank: +(pk.n / pk.of).toFixed(3), red: +(rd2.n / rd2.of).toFixed(3) }; });
       /* PLANTED: the planks drawn on the first shut box, read by the same counter */
-      let planted = null; const k0 = Object.keys(SH)[0];
+      let planted = null; const k0 = Object.keys(SH).filter(k => !SH[k].upstairs)[0];
       if (k0) { const a = SH[k0].at; c.save(); BS.planks({ x: a[0] - a[2] * .1, y: a[1] - a[3], w: a[2] * 1.2, h: a[3] * 2 }); c.restore(); const pk = count(a, plank); planted = +(pk.n / pk.of).toFixed(3); BS.drawMs(1); }
       BS.still(false); try { loopClose(); } catch (e) {}
       return { nm, boarded: (H.boarded || []).slice().sort(), shut: Object.keys(SH).sort(), rows, planted, rolled: A[nm].open }; });
     const want = { smith: 'w_rifle', armourer: 'b_armourer', clinic: 's_meds', bar: 'w_bottles', barber: 'scissors', arms: 'w_shotgun' };
-    ok('P2 SHUT: ' + shut.nm + ' (rolled ' + shut.rolled.join('+') + ') stands ' + shut.shut.join(', ') + ' shut: ' + shut.rows.map(r => r.k + ' (' + r.icon + ', steel ' + r.steel + ', planks ' + r.plank + ', red X ' + r.red + ')').join('; '),
-       shut.shut.length >= 2 && shut.shut.join() === shut.boarded.join() && shut.rows.every(r => r.icon === want[r.k] && r.steel > 0.45 && r.plank < 0.02 && r.red > 0.03));
+    ok('P2 SHUT: ' + shut.nm + ' (rolled ' + shut.rolled.join('+') + ') stands ' + shut.shut.join(', ') + ' shut: ' + shut.rows.map(r => r.upstairs ? r.k + ' (over the open ' + r.upstairs + ', no shutter; its board ' + (r.sign ? 'red X ' + r.red : 'not in the signs record') + ')' : r.k + ' (' + r.icon + ', steel ' + r.steel + ', planks ' + r.plank + ', red X ' + r.red + ')').join('; '),
+       shut.shut.length >= 2 && shut.shut.join() === shut.boarded.join() && shut.rows.every(r => r.upstairs ? (!r.sign || r.red > 0.03) : (r.icon === want[r.k] && r.steel > 0.45 && r.plank < 0.02 && r.red > 0.03)));
     ok('P2 PLANTED: the planks drawn over the same shutter read as planks to the same counter (' + shut.planted + ' of its pixels)', shut.planted != null && shut.planted > 0.05);
 
     /* ---- P3 THE WATER ---- */

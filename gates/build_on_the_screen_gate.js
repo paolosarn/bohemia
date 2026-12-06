@@ -2,8 +2,8 @@
  *
  * Rule 40b (building is a thing you do in the settlement screen of a place you hold) and rule 43 (you
  * build where you hold). Drives RUN TWO's real settlement page on a phone with real touches:
- *   A  ON SOMEBODY ELSE'S GROUND: BUILD opens with YOUR mouth, says it is not your ground, offers nothing,
- *      and no battery moves.
+ *   A  ON SOMEBODY ELSE'S GROUND: no BUILD door on the picture (RE-AIMED by WORLD 29 12/6, VAMILY rule 545: its tap only said
+ *      'not our ground'), and no battery moves.
  *   B  ON YOURS: the list is the build module's own, in its order (the wall and the tank first), each
  *      with its cost and what it does; a tap spends exactly one battery, the map hears 'build' with the
  *      lot and the day, and the thing is GOING UP, not standing.
@@ -11,7 +11,7 @@
  *      and it survives the page reopening (the place keeps its lots).
  *   D  FOUR LOTS: the fifth thing is refused in words and costs nothing.
  *   E  THE MAP SAYS WHO HOLDS IT: the city page hands `held` (its own outfit's base) and `day` on open.
- *   F  MUTATION: a page told the place is NOT held, with lots already standing, still refuses a new one.
+ *   F  MUTATION: a page told the place is NOT held, with lots already standing, has no BUILD door (rule 545).
  *
  * Run:  NODE_PATH=/opt/node22/lib/node_modules node gates/build_on_the_screen_gate.js
  */
@@ -47,9 +47,12 @@ const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'applica
     await p.evaluate(() => localStorage.clear());
     /* ---- A ---- */
     await openAt({ place: { name: 'MOB', tier: 'town' }, held: false, day: 5, batteries: 3 });
-    ok('A BUILD is a place on the picture you can tap', await tap('build'));
+    /* RE-AIMED by WORLD 29 12/6 (VAMILY rule 545: nothing on a town's screen is tappable unless the tap does something real; rule 86:
+       what you build lives in his own base's screen). On somebody else's ground the bare BUILD spot only said 'This is not our ground'
+       and offered nothing, so it is no door any more: no BUILD on the picture, nothing opens there */
+    const noDoor = await p.evaluate(() => !BohemiaSettlement.where('build') && BohemiaSettlement.order().indexOf('build') < 0);
+    ok('A on somebody else\'s ground BUILD is not a door on the picture (rule 545)', noDoor);
     let s = await sheet();
-    ok('A on somebody else\'s ground YOUR mouth says so, and offers nothing', s.name === 'YOU' && /not our ground/i.test(s.say) && s.acts.length === 0, s.name + ': ' + s.say);
     ok('A and no battery moves', await bats() === 3);
     /* ---- B ---- */
     await openAt({ place: { name: 'CUSTOM', tier: 'town' }, held: true, day: 5, batteries: 3 });
@@ -82,8 +85,8 @@ const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'applica
     ok('D and nothing is spent', await bats() === before);
     /* ---- F ---- */
     await openAt({ place: { name: 'CUSTOM', tier: 'town' }, held: false, day: 7, batteries: 5 });
-    await tap('build'); s = await sheet();
-    ok('F MUTATION: the same place told it is NOT held refuses, whatever stands on it', s.acts.length === 0 && /not our ground/i.test(s.say));
+    const noDoorF = await p.evaluate(() => !BohemiaSettlement.where('build') && BohemiaSettlement.order().indexOf('build') < 0);
+    ok('F MUTATION: the same place told it is NOT held has no BUILD door, whatever stands on it (rule 545, WORLD 29 12/6)', noDoorF);
     ok('nothing threw', errs.length === 0, errs.join(' | ').slice(0, 200));
   } finally { await b.close(); srv.close(); }
   /* ---- E ---- */

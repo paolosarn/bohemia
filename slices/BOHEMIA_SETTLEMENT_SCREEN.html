@@ -677,11 +677,33 @@ function deadSignDraw(D, k, s){
   for(var i = 0; i < L.length; i++){ var r = L[i]; cx.drawImage(D.im, r[0], r[1], r[2], r[3], view.ox + r[4]*s, view.oy + r[5]*s, r[2]*s, r[3]*s); }
   (window.__DEAD_SIGNS_DRAWN = window.__DEAD_SIGNS_DRAWN || {})[k] = {src:D.src, n:L.length, at:Date.now()};   /* what the gate reads */
 }
+/* WORLD 29 12/6 (VAMILY rule 545 inside the towns: 'every shop is where it looks like it is'; WORLD 26's NEXT (2)). MEASURED: in all
+   five fortresses the barber is the floor over the gun shop (COOK EIGHT's two trades a building) and they share one street door, so
+   a shut barber's shutter and dead sign came down over the OPEN gun shop's door: the gun shop read shut. Now a shut shop whose door is
+   an open shop's door has no street door of its own: no shutter; its own board upstairs (where COOK hung it, the dead-signs tool's
+   'plates') is switched off and wears the red X sprayed across it. Returns the open shop it lives over, or null */
+function shutUpstairs(ck){
+  var dk = townDoor(ck); if(!dk) return null;
+  var room = personH() * .6, hit = null;
+  ORDER.forEach(function(k){ if(hit || k === ck || !VAR.boxes[k] || k === 'lot' || k === 'build') return; var d = townDoor(k);
+    if(d && Math.abs(d.x - dk.x) < room && Math.abs(d.y - dk.y) < room * .5) hit = k; });
+  return hit;
+}
+/* the red X sprayed across a board on the wall (the shut sign's own two strokes, shutPicture), r in picture pixels; its box on the glass */
+function shutX(r, s){
+  var x0 = view.ox + r[0]*s, y0 = view.oy + r[1]*s, w = (r[2]-r[0])*s, h = (r[3]-r[1])*s, dim = view.night ? .55 : 1;
+  cx.save(); cx.lineCap = 'round';
+  [[Math.max(3, w*.12), .2], [Math.max(2, w*.055), .85]].forEach(function(p){ cx.strokeStyle = 'rgba(' + Math.round(158*dim) + ',' + Math.round(30*dim) + ',' + Math.round(22*dim) + ',' + p[1] + ')'; cx.lineWidth = p[0];
+    cx.beginPath(); cx.moveTo(x0 + w*.12, y0 + h*.14); cx.lineTo(x0 + w*.88, y0 + h*.86); cx.moveTo(x0 + w*.88, y0 + h*.14); cx.lineTo(x0 + w*.12, y0 + h*.86); cx.stroke(); });
+  cx.restore();
+  return [Math.round(x0), Math.round(y0), Math.round(w), Math.round(h)];
+}
 function drawTraitLooks(s){
   if(!VAR) return;
   function box(b){ return {x:view.ox+b[0]*s, y:view.oy+b[1]*s, w:(b[2]-b[0])*s, h:(b[3]-b[1])*s}; }
   var CB = VAR.closedBoxes || {}, SH = {}, DS = Object.keys(CB).length ? deadSignsHere() : null; for(var ck in CB){ if(window.__SHUT_AS_PLANKS){ drawPlanks(box(CB[ck]), s); continue; }   /* the way it was, for the card's BEFORE */
     if(DS) deadSignDraw(DS, ck, s);   /* WORLD 26: its front comes off first (its sign down, its props gone), then its shutter */
+    var up = shutUpstairs(ck); if(up){ var pr = DS && DS.e.plates && DS.e.plates[ck]; SH[ck] = {k:ck, upstairs:up, sign:pr ? shutX(pr, s) : null}; continue; }   /* WORLD 29: no shutter on an open neighbour's door */
     var d = drawShut(box(CB[ck]), s, ck); if(d) SH[ck] = d; }   /* WORLD 22: a shop this town did not roll stands SHUT (its shutter down, its dead sign), never boarded like the ruin */
   view.shut = SH;
   if(!(S.traits||[]).length) return;
@@ -3840,7 +3862,7 @@ function pickVariant(onlyPic){   /* __THE_TOWNS_WIRED_TALL_AND_WIDE__: onlyPic, 
   VAR = own ? compVar(own, vs[0]) : vs[(S.camp && S.place.block ? (S.place.block[0] * 7 + S.place.block[1] * 13) : seedOf(S.place.name)) % vs.length];   /* __THE_TOWNS_WIRED_TALL_AND_WIDE__: a home base's own composition for this glass */   /* __THE_CAMP__: the block you camp on picks the ground; __EVERY_TOWN_ITS_OWN__: a home base's own picture lies on its tier's first layout */
   if(!own && S.camp && window.BohemiaCampLook && BohemiaCampLook.ready() && BohemiaCampLook.variant()) VAR = BohemiaCampLook.variant();   /* __CAMP_TWO__ (rule 260(a)): his own ground, his camp drawn on it */
   VAR.pic = own ? {dir:'settlement_ground_towns/', src:own.src, night:own.night_src || own.src, blocks:TWALK && TWALK[own.src] ? TWALK[own.src].blocks : null} : null;   /* __EVERY_TOWN_ITS_OWN__ */
-  VAR.boxes = {};
+  VAR.boxes = {}; VAR.coveredBoxes = {};
   if(S.camp) campBoxes();   /* __THE_CAMP__: your tent, the retinue's tent and the cart, nobody's shop */
   else {
   for(var h in VAR.hotspots){ var k = KMAP[h]; if(k) VAR.boxes[k] = VAR.hotspots[h].box; }
@@ -3853,7 +3875,20 @@ function pickVariant(onlyPic){   /* __THE_TOWNS_WIRED_TALL_AND_WIDE__: onlyPic, 
   }
   ORDER = ['hall','board','stall','bar','arms','smith','armourer','barber','clinic','dogs','train','lot','build'].filter(function(k){ return VAR.boxes[k]; });   /* WORLD 26 (ask row 871): the kennel and the yard where the picture draws them */
   townMixClose();   /* WORLD 19 (rule 503): only the shops this town rolled */
-  try{ var asp = window.BohemiaArenaTown && BohemiaArenaTown.spot(VAR); if(asp){ VAR.boxes.arena = asp.box; ORDER.push('arena'); if(VAR.pic && VAR.pic.blocks) VAR.pic.blocks = VAR.pic.blocks.concat([asp.block]); } }catch(e){}   /* __THE_ARENA__ (ARENA, rule 375): the Mob's pit, last in the order so every other door keeps its man; nobody walks into the pool */
+  /* WORLD 29 12/6 (VAMILY rule 545: nothing is tappable unless the tap does something real; rule 86 (10/10): what you build lives in his
+     own base's settlement screen and nowhere else). MEASURED: on somebody else's ground the BUILD spot is bare ground whose tap opened a
+     sheet that said 'This is not our ground' and offered nothing (window.BUILD_TAKE_ON is false). Now it is a door only where he holds
+     the ground */
+  if(!S.camp && !buildMine() && !window.BUILD_TAKE_ON) ORDER = ORDER.filter(function(k){ return k !== 'build'; });
+  try{ var asp = window.BohemiaArenaTown && BohemiaArenaTown.spot(VAR); if(asp){ VAR.boxes.arena = asp.box; ORDER.push('arena'); if(VAR.pic && VAR.pic.blocks) VAR.pic.blocks = VAR.pic.blocks.concat([asp.block]); } }catch(e){}
+  /* WORLD 29 12/6 (VAMILY rules 545 and 546(d): 'a man in the crowd never opens a shop by accident'; EYES 8 w18: the Mob's yard keeper
+     stood in the crowd by the pit and a finger there opened the yard). MEASURED: upright, the pit's picture is laid over the Mob's yard
+     (its whole box), so the yard could not be seen and its keeper, pushed off the pit's water, stood among the townspeople. A place
+     another place's picture covers has no door and no keeper in this picture, until the plan gives it its own ground (ARENA THREE,
+     rule 548(a)) */
+  if(VAR.boxes.arena) ['train','dogs'].forEach(function(k){ var b = VAR.boxes[k], a = VAR.boxes.arena; if(!b) return;
+    var ix = Math.max(0, Math.min(a[2], b[2]) - Math.max(a[0], b[0])), iy = Math.max(0, Math.min(a[3], b[3]) - Math.max(a[1], b[1]));
+    if(ix*iy > .5*(b[2]-b[0])*(b[3]-b[1])){ (VAR.coveredBoxes = VAR.coveredBoxes || {})[k] = 'arena'; delete VAR.boxes[k]; ORDER = ORDER.filter(function(o){ return o !== k; }); } });   /* __THE_ARENA__ (ARENA, rule 375): the Mob's pit, last in the order so every other door keeps its man; nobody walks into the pool */
   }
   if(!onlyPic){ placeTraits(); restock(); }
   if(own){ var __tp = null; try{ __tp = window.top && window.top !== window && typeof window.top.bohemiaAfterFirstPlay === 'function' ? window.top.bohemiaAfterFirstPlay : null; }catch(e){ __tp = null; }
@@ -7574,7 +7609,7 @@ window.BohemiaSettlement = {restock:function(){ restock(); }, shut:function(){ r
   _price:function(it){ return {sell:it ? sellBack(it) : null, stall:it && (it.kind === 'meat' || it.trade) ? sellBack(it) : null, ctx:gearCtx(S.open), clock:shopClockNow(), words:shopClockWords(), file:STALLP}; },   /* ECONOMY SIX (rules 503, 504(a)): what the town charges and pays, and its clock, for the gate. ECONOMY ELEVEN (rule 544): the stall pays for meat and goods only, gear null */
   _valley:function(good){ var r = stallRowOf(good), p = r ? stallPrice(r) : null; return {card:stallValley(good), word:p ? p.word : null, buy:p ? p.buy : null, day:p ? p.day : null}; },   /* ECONOMY FOUR __THE_VALLEY_AT_THE_STALL__: what the valley does to this stall's line, for the gate */
   _hall:function(){ openB('hall'); return S.open === 'hall'; },
-  _where:function(k){ return where(k); }, _hide:function(){ hide(); },   /* WORLD 24: a door on the glass and the sheet put away, for the gate's real finger */
+  _where:function(k){ return where(k); }, _hide:function(){ hide(); }, _covered:function(){ return (VAR && VAR.coveredBoxes) || {}; },   /* WORLD 29: a place another's picture covers */   /* WORLD 24: a door on the glass and the sheet put away, for the gate's real finger */
   _shutAt:function(k){ var b = VAR && VAR.closedBoxes && VAR.closedBoxes[k]; if(!b) return null; var rc = document.getElementById('cv').getBoundingClientRect(); pan((b[0]+b[2])/2); panY((b[1]+b[3])/2);
     for(var j = 0; j < 25; j++){ var fx = [.5, .3, .7, .2, .8][j % 5], fy = [.45, .3, .6, .2, .75][Math.floor(j / 5)], x = view.ox + (b[0] + (b[2]-b[0])*fx)*view.s, y = view.oy + (b[1] + (b[3]-b[1])*fy)*view.s;
       if(inPad(x, y) || signAt(x, y) || peopleAt(x, y).some(function(p){ return p.keeper || onBody(p, x, y); })) continue; return {x: rc.left + x, y: rc.top + y}; }   /* a spot of its front with nobody's body and no sign on it */

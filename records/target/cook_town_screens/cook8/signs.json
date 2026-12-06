@@ -1,0 +1,111 @@
+{
+ "Network": {
+  "tall": {
+   "armourer": [
+    802,
+    560,
+    932,
+    628
+   ],
+   "barber": [
+    102,
+    468,
+    231,
+    534
+   ],
+   "clinic": [
+    709,
+    467,
+    791,
+    549
+   ],
+   "smith": [
+    23,
+    572,
+    170,
+    619
+   ]
+  },
+  "wide": {
+   "armourer": [
+    1423,
+    256,
+    1552,
+    324
+   ],
+   "barber": [
+    236,
+    345,
+    365,
+    411
+   ],
+   "clinic": [
+    1332,
+    163,
+    1415,
+    246
+   ],
+   "smith": [
+    100,
+    445,
+    273,
+    500
+   ]
+  }
+ },
+ "Remnants": {
+  "tall": {
+   "armourer": [
+    802,
+    560,
+    932,
+    628
+   ],
+   "barber": [
+    166,
+    608,
+    296,
+    673
+   ],
+   "clinic": [
+    709,
+    467,
+    791,
+    550
+   ],
+   "smith": [
+    46,
+    608,
+    219,
+    662
+   ]
+  },
+  "wide": {
+   "armourer": [
+    1423,
+    257,
+    1552,
+    325
+   ],
+   "barber": [
+    236,
+    489,
+    365,
+    554
+   ],
+   "clinic": [
+    1332,
+    164,
+    1415,
+    246
+   ],
+   "smith": [
+    100,
+    489,
+    273,
+    543
+   ]
+  }
+ },
+ "_about": "WORLD 29 12/6: every wall sign COOK EIGHT's dress() hung, as a box on the picture in the composition's own frame (wide: the town frame, add whole.ext; tall: as shipped). Written by tools/bohemia_cook8_the_shops_read_12_4_26.py at each render, read by tools/bohemia_world26_the_dead_signs.py"
+}

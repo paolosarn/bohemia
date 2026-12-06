@@ -114,7 +114,9 @@
   function kennel(host, body, acts, line) {
     HOST = host || HOST; var S = HOST.S(), L = (S.stock && S.stock.kennel) || [];
     body.appendChild(HOST.speak('dogs', line || (L.length ? 'I breed them mean and train them to come back. Keep one with you and let the fucker loose when they close in.' : "I sold my last one. Come back when the next litter's ready.")));   /* draft:true */
-    whoSays(body);   /* UI NINE: who has the dog just bought, his own face */
+    whoSays(acts);   /* UI NINE: who has the dog just bought, his own face. WORLD 29 12/6 (EYES 8, the cheap laptop: 'KORINNE SALCEDO, AT
+                        THE KENNEL wrapped into her line, and two lines in one place'): his words go at the head of the kennel's own column, never a
+                        second speaker in the keeper's (the wide sheet stands every speaker of #sbody in one grid cell, so two were drawn on one another) */
     acts.appendChild(lines(HOST));
     root.__THE_KENNEL = { place: S.place && S.place.name, dogs: L.map(function (d) { return { id: d.id, price: d.price, at: d.at }; }), man: (man() || {}).name || null };
   }
