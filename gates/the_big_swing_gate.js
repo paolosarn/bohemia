@@ -4,11 +4,31 @@
    Paolo 12/6: 'my guy with the claymore... he doesn't even in auto combat try to line himself up to hit more than one person at
    the same time'; 'the player that I started with is taking forever to get past level 5... why is he still pulling out a pistol'.
 
-   Legs (the record's s4):
+   Legs (the record's s4), over the probe's seeded AUTO fights (tools/bohemia_combat_thirteen_xp_probe_12_6_26.js: YOU first with
+   the CLAYMORE in his hands and the PISTOL in his bag, the crew's own kits, five kinds of enemy) against the bank of the brain before
+   (banks/BOHEMIA_COMBAT_THIRTEEN_BEFORE_THE_BIG_SWING_12_6_26.json, written by --before on the tree before the build):
+   B1 THE BIG SWING MORE OFTEN (551(e)): his claymore blows that catch two or more, of his blows of choice, at least B1_MORE times
+      the bank's share (the board's own ceiling is the turns two can be caught at all: the record s5);
+   B2 THE CHANCES TAKEN (551(a)): of his turns a sweep catching two or more is on offer (from where he stands, or a walk away out
+      of a ring), he takes it on at least B2_TAKEN of them, and more than the bank;
+   B3 THE ODDS OF THE FREE SWINGS (551(g)), on a planted board (YOU in one man's ring, two of theirs side by side a step away): a
+      weak man holding him and his defence high, he steps out and the swing catches the two; a strong man and his defence low, he
+      stays and swings where he stands; on the same board at a middling chance over many seeds, the walks are held no more often
+      than their odds said (the binomial 95% margin), and no walk is taken under ours.auto_big_swing.walk_pass_floor;
+   B4 THE CLAYMORE NEVER WAITS ON A PISTOL (562(b), rule 530 in his hands): on a planted board, three of theirs two walks off, YOU
+      with the claymore and the pistol in his bag walks at them and never draws it; over the fights, no draw of the bag's pistol
+      while a man of theirs is within two of his walks;
+   B5 HIS EXPERIENCE INSIDE THE PARTY'S SPREAD (562(c)): YOU's experience a fight at least the other men's 25th percentile, and his
+      mean at least B5_MEAN of theirs;
+   B6 rule 516's gang-up gate stays green on the same tree (gates/auto_kills_one_at_a_time_gate.js, in the suite beside this);
+   B8 WHY HE IS BEHIND (562(a)): engine/bohemia_kill_tally.js behind() names the cause in one plain line (fewer kills, or no
+      Street School); the crew screen is UI TEN's and calls it;
    B7 THE MAIN MAN IS TOLD (562(a)): a company handed with its main man second (the pit in his order) fields him as the main man
       under his own name, the first man under his; the word home carries one main row, named as the crew screen named him; a
       company with no word on it (an origin's men) still makes its first row the main man; the crew screen's company() and the
       condition's hand-over read the flag.
+   B1 to B6 join this file with the build of the big swing (COMBAT THIRTEEN waits on COMBAT TWELVE's rule-530 build in the fight's
+   AUTO code, one system, one session); until then the legs below are the ones that run.
    Run: node gates/the_big_swing_gate.js */
 'use strict';
 const path = require('path'), fs = require('fs');
@@ -34,6 +54,14 @@ async function told() {
   const roster = fs.readFileSync(path.join(ROOT, 'engine/bohemia_roster.js'), 'utf8'), cond = fs.readFileSync(path.join(ROOT, 'engine/bohemia_condition.js'), 'utf8');
   ok(/function company\(crew, today\)[\s\S]{0,200}main: !!m\.main/.test(roster), 'B7 the crew screen\'s company() says who the main man is (main: !!m.main)');
   ok(/canon\(m\.name, typeof m\.main === 'boolean' \? m\.main : i === 0\)/.test(cond), 'B7 the condition\'s hand-over keys his wounds by the flag, not his place');
+  /* B8 (562(a)): the crew screen's one line on why a man is behind, worked out where the kills are kept (engine/bohemia_kill_tally.js
+     behind; UI TEN's crew screen calls it) */
+  const K = require(path.join(ROOT, 'engine/bohemia_kill_tally.js'));
+  const few = K.behind([{ name: 'YOU', level: 5, tally: { fights: 12, kills: 3 } }, { name: 'GARRETT GAINES', level: 6, tally: { fights: 12, kills: 19 } }, { name: 'TOBIAS PIKE', level: 6, tally: { fights: 12, kills: 9 } }, { name: 'NEW', level: 2, tally: { fights: 0, kills: 0 } }]);
+  const school = K.behind([{ name: 'YOU', level: 5, tally: { fights: 12, kills: 8 } }, { name: 'A', level: 6, perks: ['student'], tally: { fights: 12, kills: 9 } }, { name: 'B', level: 6, perks: ['student'], tally: { fights: 12, kills: 9 } }]);
+  const even = K.behind([{ name: 'YOU', level: 6, tally: { fights: 12, kills: 3 } }, { name: 'G', level: 6, tally: { fights: 12, kills: 19 } }]);
+  ok(/^FEWER KILLS: 3 IN 12 FIGHTS/.test(few.YOU || '') && !few.NEW && /^NO STREET SCHOOL/.test(school.YOU || '') && !Object.keys(even).length && K.BEHIND_DRAFT === true,
+    'B8 why a man is behind, in one plain line: fewer kills, or no Street School when the men ahead carry it; nothing for a man level with the crew or with no fights yet (draft words)', [few, school, even]);
 }
 (async () => {
   console.log('THE BIG SWING, AND HIS LEVELS (COMBAT THIRTEEN, rules 551, 562)');

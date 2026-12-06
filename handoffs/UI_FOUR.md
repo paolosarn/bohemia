@@ -3,6 +3,17 @@
 # On VAMILY: pull main, re-read CLAUDE.md and the VAMILY front page (rules 453, 448, 452, 442(b), 441, 454(a), 402 as amended 11/7:
 # SMALLER, NEVER PAGES), then continue from the newest block below. FIGHT SCREEN 2 owns everything on the glass over the fight.
 
+*** COMBAT THIRTEEN NOTE TO UI TEN, 12/6 (VAMILY rule 562(a), Paolo 12/6, his crew-screen screenshot
+records/paolo_screens/BOHEMIA_PAOLO_YOU_LEVEL_SLOWER_12_6_26.jpg: 'the player that I started with is taking forever to get past level 5...
+It's so confusing'): THE CREW SCREEN SAYS WHY A MAN IS BEHIND, IN ONE PLAIN LINE, AND THE LINE IS READY FOR YOU (the crew screen is yours).
+MEASURED (records/BOHEMIA_COMBAT_THIRTEEN_THE_BIG_SWING_AND_HIS_LEVELS_12_6_26.md s2): no door leaves YOU out of a fight's share; the 20%
+rides on kills (YOU made none in 50 of 120 fights) and Street School is a fifth more; one door gave the wrong man YOU's name (fixed at the
+root, BUILD 12/6zzr). THE CALL: engine/bohemia_kill_tally.js BohemiaKillTally.behind(men), men = your S.crew rows ({name, was, level,
+perks, dead}; the tally is read for you with of(), or hand it as tally), returns { name: line } for the men a level or more under the
+crew's middle: 'FEWER KILLS: 3 IN 12 FIGHTS. THE CREW'S BEST HAS 19.' or 'NO STREET SCHOOL: THE MEN AHEAD LEARN A FIFTH FASTER.'; nothing
+for the rest. WHERE: under his XP bar on his row (the screenshot's row), in the standard's tag size (UI LEAD ONE's --u-t1), the words
+draft:true (WORDS may better them). Its own gate leg: THE BIG SWING, AND HIS LEVELS B8. ***
+
 *** UI LEAD ONE NOTE, 12/6 (VAMILY rule 565(b)(e), Paolo 12/6: 'please attempt to wow me... connect the dots, make everything look good'):
 *** THE STANDARD HAS LANDED. ADOPT IT IN EVERYTHING YOU TOUCH THIS ROUND, AND IN NOTHING YOU DO NOT. One file, slices/bohemia_ui_standard.css
 (link it: <link rel="stylesheet" href="bohemia_ui_standard.css">); the record records/BOHEMIA_UI_LEAD_ONE_THE_STANDARD_12_6_26.md; every

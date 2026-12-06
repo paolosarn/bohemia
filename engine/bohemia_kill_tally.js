@@ -97,7 +97,33 @@
     el.addEventListener('click', function (e) { if (held) { held = false; e.stopPropagation(); e.preventDefault(); } }, true);
     el.addEventListener('contextmenu', function (e) { e.preventDefault(); });
   }
-  var API = { of: of, add: add, better: better, foeOf: foeOf, line: line, bestWord: bestWord, card: card, hide: hide, hold: hold, HOLD_MS: HOLD_MS, clean: clean };
+  /* ---------- WHY HE IS BEHIND (COMBAT THIRTEEN, VAMILY rule 562(a), Paolo 12/6: 'the player that I started with is taking forever to
+     get past level 5, but the other players are getting past level 5 past him. It's so confusing'; records/BOHEMIA_COMBAT_THIRTEEN_
+     THE_BIG_SWING_AND_HIS_LEVELS_12_6_26.md s2): a fight's experience is 80% shared by every man of his on the board and 20% to the
+     man who lands the killing blow (Battle Brothers' own split, bb_all/1165), and Street School (Student) is a fifth more to level 11.
+     So a man a level or more under the crew's middle is behind for one of two reasons, and the crew screen's line under his bar
+     says which (UI TEN's screen calls it; the words are attempts, draft:true):
+       FEWER KILLS: his kills a fight under half the crew's middle ('FEWER KILLS: 3 IN 12 FIGHTS. THE CREW'S BEST HAS 19.')
+       NO STREET SCHOOL: the men ahead of him carry Student and he does not ('NO STREET SCHOOL: THE MEN AHEAD LEARN A FIFTH FASTER.')
+     men: [{name, was?, level, perks?, tally?}] (tally read with of() when not handed). Returns { name: line } for the men behind,
+     nothing for the rest; a man with no fights yet is never behind ---------- */
+  var BEHIND_DRAFT = true;
+  function behind(men) {
+    var list = (men || []).filter(function (m) { return m && m.name && !m.dead; }).map(function (m) { var t = m.tally ? clean(m.tally) : of(m.name, m.was);
+      return { name: m.name, level: m.level | 0, student: (m.perks || []).indexOf('student') >= 0, t: t, rate: t.fights ? t.kills / t.fights : 0 }; });
+    if (list.length < 2) return {};
+    var mid = function (a) { var b = a.slice().sort(function (x, y) { return x - y; }); return b.length ? b[Math.floor((b.length - 1) / 2)] : 0; };
+    var fought = list.filter(function (m) { return m.t.fights; }), lv = mid(fought.map(function (m) { return m.level; })), rate = mid(fought.map(function (m) { return m.rate; }));
+    var top = list.reduce(function (m, x) { return Math.max(m, x.t.kills); }, 0), out = {};
+    list.forEach(function (m) {
+      if (!m.t.fights || m.level >= lv) return;
+      var ahead = list.filter(function (o) { return o.level > m.level; });
+      if (rate > 0 && m.rate < rate / 2) out[m.name] = 'FEWER KILLS: ' + m.t.kills + ' IN ' + m.t.fights + (m.t.fights === 1 ? ' FIGHT' : ' FIGHTS') + '. THE CREW\'S BEST HAS ' + top + '.';
+      else if (!m.student && ahead.length && ahead.filter(function (o) { return o.student; }).length * 2 >= ahead.length) out[m.name] = 'NO STREET SCHOOL: THE MEN AHEAD LEARN A FIFTH FASTER.';
+    });
+    return out;
+  }
+  var API = { of: of, add: add, better: better, foeOf: foeOf, line: line, bestWord: bestWord, card: card, hide: hide, hold: hold, HOLD_MS: HOLD_MS, clean: clean, behind: behind, BEHIND_DRAFT: BEHIND_DRAFT };
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
   root.BohemiaKillTally = API;
 })(typeof window !== 'undefined' ? window : this);

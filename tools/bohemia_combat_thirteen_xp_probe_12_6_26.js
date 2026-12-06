@@ -73,8 +73,11 @@ async function play(W) {
     if (v === you && T) {
       if (v.x !== T.x || v.y !== T.y) T.moved = true;
       /* a sweep's blows are logged one a man (the first without the sweep flag, the rest with it): one act, the men it caught */
-      let act = null;
+      let act = null, lu = null;
       S.log.slice(n0).forEach(e => {
+        /* THE LINEUP (551(g)): the walk out of a ring for a swing, its chance to walk clear, and whether a free swing held him */
+        if (e.t === 'lineup' && e.id === v.id) { lu = { pass: e.pass / 100, swings: e.swings, held: false }; (o.lineups = o.lineups || []).push(lu); }
+        if (e.t === 'held' && e.id === v.id && lu) lu.held = true;
         if (e.t === 'swap' && e.id === v.id && /pistol|revolver/i.test(e.to || '')) { o.drew++; if (near2) o.drewNear++; }
         if (e.t !== 'attack' || e.id !== v.id || e.free) return;
         if (!e.sweep) { if (act) { o.caught.push(act.n); T.maxCaught = Math.max(T.maxCaught, act.n); } if (/greatsword/.test((v.weapon || {}).id || '')) o.blows = (o.blows || 0) + 1;
@@ -90,11 +93,8 @@ async function play(W) {
     weapon: u.weapon && u.weapon.id, level: u.level }));
   return o;
 }
-(async () => {
-  const ctx0 = await B.engineFor('today'), districts = ctx0.DB.boardKinds.districts;
-  const all = [];
-  for (let k = 0; k < N; k++) { const r = await play(fightOf(k, districts)); all.push(r); if (k % 10 === 9) process.stderr.write('.'); }
-  process.stderr.write('\n');
+/* every number of one batch, for the gate (gates/the_big_swing_gate.js) and the command line */
+function summary(all) {
   let you = 0, rest = 0, restN = 0, youK = 0, restK = 0, fights = 0, youBelow = 0, youLast = 0, youDown = 0;
   const rel = [];
   all.forEach(o => {
@@ -106,7 +106,7 @@ async function play(W) {
   });
   const tt = all.reduce((s, o) => s + o.turns, 0), cl = all.reduce((s, o) => s + o.claymore, 0), pt = all.reduce((s, o) => s + o.pistolTurns, 0);
   const dr = all.reduce((s, o) => s + o.drew, 0), dn = all.reduce((s, o) => s + o.drewNear, 0), sw = all.reduce((s, o) => s + o.sweeps, 0);
-  const caught = [].concat.apply([], all.map(o => o.caught)), c2 = caught.filter(c => c >= 2).length;
+  const caught = [].concat.apply([], all.map(o => o.caught)), c2 = caught.filter(c => c >= 2).length, lu = [].concat.apply([], all.map(o => o.lineups || []));
   rel.sort((a, b) => a - b);
   const sum = {
     fights: fights, won: all.filter(o => o.result === 'won').length,
@@ -118,8 +118,26 @@ async function play(W) {
     swings_catching_two_or_more: c2 + ' of ' + caught.length, claymore_blows_of_choice: all.reduce((s, o) => s + (o.blows || 0), 0),
     turns_two_on_offer_here: all.reduce((s, o) => s + (o.here2 || 0), 0), taken_here: all.reduce((s, o) => s + (o.tookHere || 0), 0),
     turns_more_on_offer_a_walk_away: all.reduce((s, o) => s + (o.walk2 || 0), 0), of_them_in_a_ring: all.reduce((s, o) => s + (o.walk2Ring || 0), 0),
-    walked_and_swept: all.reduce((s, o) => s + (o.tookWalk || 0), 0), walked_and_caught_two: all.reduce((s, o) => s + (o.tookWalk2 || 0), 0)
+    walked_and_swept: all.reduce((s, o) => s + (o.tookWalk || 0), 0), walked_and_caught_two: all.reduce((s, o) => s + (o.tookWalk2 || 0), 0),
+    lineups: lu.length, lineups_held: lu.filter(l => l.held).length, lineups_held_predicted: +lu.reduce((s, l) => s + 1 - l.pass, 0).toFixed(2),
+    lineup_pass_lowest: lu.length ? Math.min.apply(null, lu.map(l => l.pass)) : null
   };
+  /* for the gate: the raw counts, and every man's experience a fight (YOU's and the others', pooled) */
+  const youXp = [], restXp = [];
+  all.forEach(o => o.men.forEach(m => (m.main ? youXp : restXp).push(m.xp)));
+  Object.defineProperty(sum, 'raw', { enumerable: false, value: { c2: c2, swings: caught.length, blows: sum.claymore_blows_of_choice, lineups: lu, youXp: youXp, restXp: restXp,
+    here: sum.turns_two_on_offer_here, tookHere: sum.taken_here, walk: sum.turns_more_on_offer_a_walk_away, tookWalk: sum.walked_and_caught_two } });
+  return sum;
+}
+async function batch(n, from) {
+  const ctx0 = await B.engineFor('today'), districts = ctx0.DB.boardKinds.districts, all = [];
+  for (let k = from || 0; k < (from || 0) + n; k++) { all.push(await play(fightOf(k, districts))); if (k % 10 === 9) process.stderr.write('.'); }
+  process.stderr.write('\n');
+  return all;
+}
+module.exports = { play, fightOf, companyFor, summary, batch };
+if (require.main === module) (async () => {
+  const all = await batch(N), sum = summary(all);
   console.log(JSON.stringify(sum, null, 1));
   if (OUT) fs.writeFileSync(OUT, JSON.stringify({ sum: sum, fights: all }, null, 1));
 })();
