@@ -26099,7 +26099,8 @@
    "stage": "stand_in",
    "record": "records/BOHEMIA_WORLD_29_THE_TRAINING_YARD_RESEARCH_AND_DESIGN_12_6_26.md",
    "build": "BUILD 12/6zzp - THE YARD: ONE LESSON, BY THE MAN"
-  }
+  },
+  {"id": "home-base-the-cool-place-12-6", "kind": "ui", "lane": "home base", "sha": "2b2954631", "made": "12/6", "draft": true, "title": "A PIT CELLAR UNDER YOUR WATER TANK: MEAT KEEPS 2 DAYS DOWN THERE, 4 IN THE COLD ROOM", "said": "maybe this means something to us, maybe we can have fun with that", "why": "Meat you take home can now go down a pit cellar under your water tank (the tank's drip keeps the sacking wet), where it keeps two days instead of one, and four in the cold room once you beat THE COLD. You see it in the RUN tab: butcher a kill, go home, tap your water tank, PUT THE MEAT IN.", "show": {"how": "image", "src": "../records/target/HOME_BASE_THE_COOL_PLACE_12_6.webp"}, "before_after": {"before": "a cut taken home turned in a day like one carried; the cold room's line said 'nothing turns in here' and it kept nothing", "after": "the tank's sheet says the cellar and its days, PUT THE MEAT IN takes the stash's cuts down, TAKE THE MEAT brings up the one that turns first; down there a day passes at half the pace (a quarter in the cold room); the tank's model has its hatch, the sunk freezer under wet sacking and a vent", "scale": "the demo on a phone, his place planted with a water tank, two cuts of bison and boar in the stash; real taps, upright and sideways"}, "stage": "stand_in", "record": "records/BOHEMIA_HOME_BASE_THE_COOL_PLACE_12_6_26.md", "build": "BUILD 12/6zzq - A CELLAR UNDER YOUR WATER TANK"}
  ],
  "verdicts": [
   {
