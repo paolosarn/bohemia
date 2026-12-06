@@ -104,25 +104,25 @@ And the survivors' one rule from rule 388: NEVER THE HEAD (kuru). Wendell's "Hea
 - STEP: A woman at the back of Wendell's line wants to talk to you.
 - SAYS: "You're the crew that sells to him. My son Teo went to the bus yard for work nine days ago. He's sixteen. Green jacket. Have you seen him?"
   - **"We'll look for him."** -> "Thank you. Please. Anything." | story: Ines asked you to find her son Teo. Sixteen, green jacket, last seen at the bus yard.
-  - **"Haven't seen him. Sorry."** -> "That's what everybody says." | story: Ines asked about her son Teo. You said you hadn't seen him.
+  - **"Who would know?"** -> "The woman with the clothes rack. Everybody's things end up there." | story: Ines asked you to find her son Teo. You asked who would know. She sent you to the clothes rack.
 
 ### INES_ASKS_NO: INES, at THE BACK OF WENDELL'S LINE
 - STEP: A woman at the back of Wendell's line wants to talk to you.
 - SAYS: "You're the crew that told Wendell no. My son Teo went to the bus yard for work nine days ago. He's sixteen. Green jacket. Have you seen him?"
   - **"We'll look for him."** -> "Thank you. Please. Anything." | story: Ines asked you to find her son Teo. Sixteen, green jacket, last seen at the bus yard.
-  - **"Haven't seen him. Sorry."** -> "That's what everybody says." | story: Ines asked about her son Teo. You said you hadn't seen him.
+  - **"Who would know?"** -> "The woman with the clothes rack. Everybody's things end up there." | story: Ines asked you to find her son Teo. You asked who would know. She sent you to the clothes rack.
 
 ### RACK: DORIS, at DORIS'S CLOTHES RACK
 - STEP: Ask Doris at the clothes rack about Teo's green jacket.
 - SAYS: "Green jacket, kid's size? Yeah, it's on the rack. Wendell's nephew brings me clothes at night. I don't ask, and you don't either."
   - **"Sell us the jacket."** -> "Shit. It's his, isn't it. Don't tell me." | story: Teo's green jacket was on Doris's rack. Wendell's nephew sold it to her. You bought it.
-  - **"Forget it."** | story: You saw a green jacket on Doris's rack and walked away.
+  - **"Who brings you the clothes?"** -> "His nephew. Through the back of Wendell's stall. Now get lost." | story: Doris had a green jacket on her rack. She said Wendell's nephew brings her clothes through the back of his stall.
 
 ### BACK: YOUR BEST MAN, at BEHIND WENDELL'S STALL
 - STEP: Look behind Wendell's stall.
 - SAYS: "Boss. There's a cold room back here. A drum of heads. And a notebook with names and weights. Thirty-one rows. The last one says Teo, fifty-one kilos."
   - **"Take the notebook."** -> "Let's get the fuck out of here." | story: Behind Wendell's stall you found a drum of heads and a notebook. Thirty-one names and weights. The last one is Teo.
-  - **"Put it back. We were never here."** | story: Behind Wendell's stall you found his notebook and put it back.
+  - **"Put it back. We were never here."** | story: Behind Wendell's stall you found his notebook and put it back. Somebody saw you leave.
 
 ### SAL_BOOK: SAL, at SAL'S TABLE, AT THE END OF THE STEW ROW
 - STEP: Decide who gets Wendell's notebook: Sal on the stew row, Brother Amos at the Church, or Wendell.
@@ -151,7 +151,6 @@ And the survivors' one rule from rule 388: NEVER THE HEAD (kuru). Wendell's "Hea
 
 ## 3. THE ENDINGS (when it ends, the world is different)
 
-- **let_it_go**: You let it go. Wendell's line is still round the block.
 - **partner**: You bring Wendell a boy from the bus yard every week.
 - **read_in_the_row**: The Mob read Wendell's book on the stew row. The stew still cooks.
 - **buried**: The Church dug thirty-one short rows. Teo has a stone.
@@ -183,9 +182,11 @@ Every ending moves a town (Battle Brothers' relation acts): the partner road tur
 
 ## 5. HOW IT TIES INTO THE ONE ACT (rule 510)
 
-Bohemia is one act and keeps going; how you played it decides your nation later (510(d)). This quest's ending is saved with the campaign as ONE FACT the nation game can read when it is built: **partner** (your company fed the valley on the dead: a nation whose food law is the stew and whose Church stands against the state), **read_in_the_row** (the strong punish in public and keep the stew), **buried** (the dead belong to the Church), **hush** (people vanish and nobody asks), **he_ran** (nobody answered; the grinder moved on), **let_it_go**. Nothing of the nation game is built here (rule 510(j): research first).
+Bohemia is one act and keeps going; how you played it decides your nation later (510(d)). This quest's ending is saved with the campaign as ONE FACT the nation game can read when it is built: **partner** (your company fed the valley on the dead: a nation whose food law is the stew and whose Church stands against the state), **read_in_the_row** (the strong punish in public and keep the stew), **buried** (the dead belong to the Church), **hush** (people vanish and nobody asks), **he_ran** (nobody answered in time; the grinder moved on). Nothing of the nation game is built here (rule 510(j): research first).
 
-## 6. THE VOICE (rules 537(c), 552, 553)
+## 6. THE VOICE (rules 537(c), 552, 553), AND NO WAY TO REFUSE IT (ruling R14, 8/3, LOCKED)
+
+**R14: MAIN QUESTS CANNOT BE REFUSED** (records/BOHEMIA_RULINGS_FROM_THE_QUESTION_ROUND_8_3_26.md; nothing newer replaces it). Every no in this quest TURNS the story instead of ending it: no to Wendell twice and the mother still finds you; no to the certain kind, no at the bus yard and "Kid, run." each close Wendell's thread while the mother's goes on; putting the notebook back makes Wendell run a day later. Every road ends on a real ending; none ends because he said no. The gate walks every choice to prove it.
 
 Short, plain, one point a line, eighth-grade. Nobody counts out loud, nobody repeats himself, nobody talks in riddles. People curse where a real person would: Sal and Curtis the most, Wendell lightly, Doris once, Ines and Brother Amos never (a mother asking for her son, a gravedigger). The player's own choices are plain English (9/21: the player does not speak Spanglish); no Spanish in this line (rule 355).
 
