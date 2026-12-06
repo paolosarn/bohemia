@@ -22742,7 +22742,8 @@ function travelNext(){
 function travelStepped(moved){
   MEET.walk++;   /* __MEET_BEFORE_YOU_FIGHT__: what his walking meets asks first */
   try{ travelSteppedCore(moved); } finally { try{ if(moved){ try{ mapStepWorld(true); }catch(_e){} } } finally { MEET.walk--; } }   /* __LOOK_BEFORE_YOU_FIGHT__: the hunters and the chase move on his step */
-  if(moved){ try{ if(window.BohemiaRoadEvents) BohemiaRoadEvents.step(); }catch(_e){} }   /* CONTENT 11/2: a block walked on the map may meet somebody on the road (a face, two or three choices) */
+  var __post = false; if(moved){ try{ if(window.BohemiaGangPosts) __post = BohemiaGangPosts.step(); }catch(_e){} }   /* WORLD 27 (rule 520(b)): a gang's post on his way, a patrol at war at his side */
+  if(moved && !__post){ try{ if(window.BohemiaRoadEvents) BohemiaRoadEvents.step(); }catch(_e){} }   /* CONTENT 11/2: a block walked on the map may meet somebody on the road (a face, two or three choices) */
 }
 function travelSteppedCore(moved){
   if(!TRAVEL) return;
@@ -22926,6 +22927,7 @@ function mapTapWhat(sx, sy){
   var r0 = null; try{ r0 = mapTapWhich(sx, sy); }catch(_e){}
   if(r0 && r0.what === 'town'){ try{ window.__MAP_TAP = { sx: Math.round(sx), sy: Math.round(sy), what: 'town', name: r0.name, towns: MAP_TOWN_HIT.length, parties: MAP_PARTY_HIT.length, first: true }; }catch(_e){} return townTap(r0.t); }
   try{ if(window.BohemiaRainRaft && BohemiaRainRaft.tap(sx, sy)) return true; }catch(_e){}   /* the raft and the lake boat (slices/bohemia_rain_raft.js) */
+  try{ if(window.BohemiaGangPosts && BohemiaGangPosts.tap(sx, sy)) return true; }catch(_e){}   /* WORLD 27 (rule 520(b)): a post read, then walked to */
   try{ if(window.BohemiaCarcass && BohemiaCarcass.tap && BohemiaCarcass.tap(sx, sy)) return true; }catch(_e){}   /* __THE_CARCASS__ (WORLD 12, rule 426(e)): one tap on a kill puts its meat and hide in the stash */
   try{ if(window.BohemiaJobKinds && BohemiaJobKinds.tap(sx, sy)) return true; }catch(_e){}   /* __EVERY_JOB_KIND__: a pack, the raiders, a camp, a ring */
   var r = r0;
@@ -23033,7 +23035,7 @@ try{ window.loopJobStars = loopJobStars; }catch(_e){}
 function partyGoing(p){
   try{ if(p.flee && KEEP_CLEAR.words && KEEP_CLEAR.words.plate) return KEEP_CLEAR.words.plate;   /* a weaker band keeping clear of him (BohemiaParties.shy) */
     var leg = BohemiaParties.legOf(p); if(leg === 'back') return 'GOING HOME';
-    if(p.agenda === 'patrol') return 'ON THE BORDER';
+    if(p.agenda === 'patrol'){ var __pw = null; try{ __pw = window.BohemiaGangPosts && BohemiaGangPosts.patrolWord(p); }catch(_e){} return __pw || 'ON THE BORDER'; }   /* WORLD 27: what the patrol is to him */
     return 'TO ' + String(p.toward || (p.to && p.to.faction) || 'THE ROAD').toUpperCase(); }catch(_e){ return ''; }
 }
 function partyById(id){ var ps = null; try{ ps = partiesAll(); }catch(_e){} if(!ps) return null; for(var i = 0; i < ps.length; i++) if(ps[i] && ps[i].id === id) return ps[i]; return null; }
@@ -23210,7 +23212,8 @@ function mapContact(){
     var p = partyById(PARTY_CHASE); if(!p) { PARTY_CHASE = null; return false; }
     if(Math.max(Math.abs((p.at.x | 0) - city.x), Math.abs((p.at.y | 0) - city.y)) > 1) return false;
     var id = PARTY_CHASE; PARTY_CHASE = null; PARTY_SEL = null; PARTY_FOUGHT[id] = loopDay();
-    try{ if(p.agenda === 'caravan') (window.__RAIDED_CARAVAN = window.__RAIDED_CARAVAN || {})[id] = 1; }catch(_e){}   /* STAFF 4 (rule 499(h)): a caravan he chose to hit, for the Brigand's count below */
+    try{ if(p.agenda === 'caravan') (window.__RAIDED_CARAVAN = window.__RAIDED_CARAVAN || {})[id] = 1; }catch(_e){}
+    try{ if(p.agenda === 'patrol' && window.BohemiaGangPosts && BohemiaGangPosts.meet(p)) return false; }catch(_e){}   /* WORLD 27 (rule 520(b)): a gang's patrol he is not at war with talks (its card reads his standing); at war it is the fight, as before */   /* STAFF 4 (rule 499(h)): a caravan he chose to hit, for the Brigand's count below */
     var n = partySizeOf(p), r = []; for(var k = 0; k < n; k++) r.push({ arch: 'human' });
     var pm = null; try{ pm = partyMath('roaming', { x: city.x, y: city.y }); pm.count = n; pm.word = partyWord(n); pm.faction = 'brigands'; pm.people = 'human'; }catch(_e){}
     /* BESTIARY 9 12/5 (ask row 825 (3), rule 502(b)): the party he ran down is people (its roster above is arch 'human'), so the fight's road
@@ -32292,6 +32295,7 @@ function renderCity(){
   } catch (_e) {}
   try { if (mapWorkDraw(ox, oy)) __partyMoving = true; } catch (_e) { try { MAP_DREW.workErr = String(_e && _e.message || _e); } catch (_e2) {} }   /* the crowd's workers and the collectors, in the parties' depth (slices/bohemia_map_work.js) */
   try { if (window.BohemiaTraffic && BohemiaTraffic.draw(ox, oy)) __partyMoving = true; } catch (_e) { try { MAP_DREW.trafficErr = String(_e && _e.message || _e); } catch (_e2) {} }   /* the roads' own trucks and wrecks (slices/bohemia_map_traffic.js) */
+  try { if (window.BohemiaGangPosts) BohemiaGangPosts.draw(ox, oy); } catch (_e) { try { MAP_DREW.postsErr = String(_e && _e.message || _e); } catch (_e2) {} }   /* WORLD 27 (rule 520(b)): every gang's guards at its checkpoints and its gate (slices/bohemia_gang_posts.js) */
   try { if (window.BohemiaRainRaft && BohemiaRainRaft.draw(ox, oy)) __partyMoving = true; } catch (_e) { try { MAP_DREW.raftErr = String(_e && _e.message || _e); } catch (_e2) {} }   /* the rain, the water in the washes, the raft and the lake boat (slices/bohemia_rain_raft.js) */
   MAP_DEPTH.ref = null;
   window.__MAP_OXY = { ox: ox, oy: oy };   /* __THE_MOMENTS_BETWEEN__: where this frame put the valley, so the fire and the dark sit on him */
@@ -71956,7 +71960,7 @@ window.BOHEMIA_SKIN = (function(){
 <script src="../engine/bohemia_renown.js"></script>  <script src="../engine/bohemia_arena.js"></script>  <!-- __THE_ARENA__ (ARENA, rule 375): the pit's purse, ranks and prizes when the fight comes home -->  <script src="../engine/bohemia_camp.js"></script>  <script src="../engine/bohemia_condition.js"></script>  <script src="../engine/bohemia_hire_lock.js"></script>  <!-- A HIRE IS LOCKED IN (rule 295) -->  <script src="../engine/bohemia_camp_life.js"></script>  <script src="bohemia_camp_map.js"></script>  <!-- __CAMP_TWO__ (rules 257, 260(b), 269(b)): his camp at his spot, MAP from the camp, the compass reads -->  <script src="../engine/bohemia_long_injury.js"></script>  <!-- CAMP rule 234: the wound, its debuff and the face's stage wherever the condition is read (injuryOf) -->  <!-- CAMP [the heal button, damage that stays] (rule 226): the company's wounds and broken armour between fights, healed by the clock -->  <script src="../engine/bohemia_wages.js"></script>  <!-- RUN TWO [money teaches] (rule 151(b)): the hired are paid at nightfall -->  <!-- RUN TWO [the camp and the retinue] (rule 151(d)): CLOUT, the company's name; it opens the retinue's slots and lifts a job's pay -->
 <script src="bohemia_sheets.js"></script>  <!-- PLUMBER 14 12/4 __THE_SHEET_SHIPS_ONCE__ (rule 512): the map's beasts and their kills are drawn from the fight sheet's atlas -->
 <script src="bohemia_job_kinds.js"></script>  <!-- WORLD [every job kind] (rule 153(b)): escort, find, hunt, camp beside the one job loop -->
-<script src="bohemia_map_ambient.js"></script>  <script src="bohemia_map_work.js"></script>  <script src="bohemia_map_traffic.js"></script>  <script src="bohemia_rain_raft.js"></script>  <script src="bohemia_gate_stand.js"></script>  <!-- __WHAT_LIVES_ON_THE_MAP_HAS_A_CAP__ WORLD 12 (rule 431(b), ask line 511): every thing that moves on the map on its own asks here how many may show at once and how often (records/target/bb/map_ambient.json); a kind not in the table never shows; the vultures are at nought -->
+<script src="bohemia_map_ambient.js"></script>  <script src="bohemia_map_work.js"></script>  <script src="bohemia_map_traffic.js"></script>  <script src="bohemia_rain_raft.js"></script>  <script src="bohemia_gate_stand.js"></script>  <script src="bohemia_gang_posts.js"></script>  <!-- __WHAT_LIVES_ON_THE_MAP_HAS_A_CAP__ WORLD 12 (rule 431(b), ask line 511): every thing that moves on the map on its own asks here how many may show at once and how often (records/target/bb/map_ambient.json); a kind not in the table never shows; the vultures are at nought -->
 <script src="../engine/bohemia_stall_prices.js"></script>  <!-- WORLD 12 (rule 426(e)): ECONOMY's own tradeItem makes the kill's roll of HIDES, the same good the stalls buy -->
 <script src="bohemia_carcass.js"></script>  <!-- __THE_CARCASS__ __THE_VULTURES__ WORLD 12 (rule 426(e), ask line 496; it replaces WORLD 11's carcass, voted NO): a won beast fight leaves the kill on the map; one tap puts its meat and hide in the stash; the vultures circle a kill nobody took (records/target/bb/carcass.json) -->
 <script src="bohemia_road_events.js"></script>  <script src="bohemia_radio.js"></script>  <!-- CONTENT [twenty-five things on the road] (11/2): the road's events with a face and two or three choices, and five side quests met on the road (records/target/BOHEMIA_ROAD_EVENTS.json, BOHEMIA_SIDE_QUESTS.json) -->

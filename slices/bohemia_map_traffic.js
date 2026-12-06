@@ -212,16 +212,24 @@
     var dx = (toward.x - toward.y) * 6 * kp, dy = (toward.x + toward.y) * 3 * kp;   /* the barrier stands on his side of them */
     MAP_DEPTH.ref = mapDepthRef(L.x, L.y);
     var men = 0, H = 30 * kp;
+    /* WORLD 27 12/6 (rule 520(b), slices/bohemia_gang_posts.js): a gang's post hands its faction (L.faction) and its kit (L.kit): its two
+       men wear the gang's own clothes (the rig, two of the gang, never one man twice) and its colours stand on a pole beside them
+       (mapFlagDraw standing); without a faction they are the job's road crew as before */
+    var rig = null; try { rig = L.faction && typeof rigSetOf === 'function' ? rigSetOf(L.faction) : null; } catch (e) { rig = null; }
     var drawMen = function () { if (typeof mapPeopleOf !== 'function' || !mapPeopleOf('job', 0)) return;
-      mapPersonDraw(mapPeopleOf('job', 11 + (n | 0)), f, bt + 2, s.sx + 8 * kp - dx * 0.3, fy - 3 * kp - dy * 0.3, null);
-      var a = mapPersonDraw(mapPeopleOf('job', 13 + (n | 0)), f, bt, s.sx - 6 * kp - dx * 0.3, fy - 1 * kp - dy * 0.3, null); if (a) H = a.h; men = 2; };
-    var drawKit = function () { [['barricade', 0, 0], ['tyres', 13, 2]].forEach(function (p) { var im = kit(p[0]); if (!im) return;
+      var b0 = rig ? (rigMixFor(L.faction, 'post:' + (n | 0) + ':1', (n | 0) * 2 + 1) || rig) : mapPeopleOf('job', 11 + (n | 0));
+      var a0 = rig ? (rigMixFor(L.faction, 'post:' + (n | 0) + ':0', (n | 0) * 2) || rig) : mapPeopleOf('job', 13 + (n | 0));
+      mapPersonDraw(b0, f, bt + 2, s.sx + 8 * kp - dx * 0.3, fy - 3 * kp - dy * 0.3, null);
+      var a = mapPersonDraw(a0, f, bt, s.sx - 6 * kp - dx * 0.3, fy - 1 * kp - dy * 0.3, null); if (a) H = a.h; men = 2;
+      if (L.faction && typeof mapFlagDraw === 'function') try { mapFlagDraw(s.sx - 14 * kp - dx * 0.3, fy - dy * 0.3, H + 8 * kp, mapFactionColour(L.faction), bt, false); } catch (e) {} };
+    var drawKit = function () { (L.kit || [['barricade', 0, 0], ['tyres', 13, 2]]).forEach(function (p) { var im = kit(p[0]); if (!im) return;
       var w = im.naturalWidth * z, h = im.naturalHeight * z, x0 = mapSnap(s.sx + dx + p[1] * kp - w / 2), y0 = mapSnap(fy + dy + p[2] * kp - h + 8 * z);
       mapDepthBlit(function () { g.imageSmoothingEnabled = false; g.drawImage(im, x0, y0, w, h); }, x0, y0, w, h, true); }); };
     /* what is farther up the glass is drawn first: the barrier on his side stands behind them when he comes from up the glass (MEASURED:
        drawn always after them, it hid both men when he came from the north-east) */
     if (dy < 0) { drawKit(); drawMen(); } else { drawMen(); drawKit(); }
     MAP_DEPTH.ref = null;
+    if (L.post) { TR.posts = (TR.posts | 0) + 1; return { sx: s.sx, fy: fy, hh: H, men: men, face: f }; }   /* a gang's post is not a job's toll crew: counted apart (BohemiaGangPosts) */
     TR.tolls = (TR.tolls | 0) + 1;
     try { (MAP_DREW.tolls = MAP_DREW.tolls || []).push({ at: [L.x, L.y], face: f, men: men, kit: !!(KIT.barricade && KIT.barricade.state === 2) }); } catch (e) {}
     return { sx: s.sx, fy: fy, hh: H };

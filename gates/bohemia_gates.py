@@ -8539,6 +8539,14 @@ GATES = [
      "names the landing at his door, the raft and the flooded street on his glass, a real tap opens the raftman's card; out on the map "
      "the dark opens over the landing it names, one nobody named stays dark; 40 new games' valleys: most towns have a landing (never "
      "under 6 of 14), every drain under the streets; planted (no drains, the way it was) the empty first rain EYES found. about 2 min", True),
+    ('EVERY GANG AT ITS POSTS', ['node', 'gates/every_gang_at_its_posts_gate.js'],
+     "WORLD 27 gate, 12/6, rule 520(b) (Paolo: 'security groups of whatever faction... their post where they ask people'), 499(h): every "
+     "town rolls its military places (Battle Brothers' watchtowers, outposts, militia camps) and each stands a checkpoint on a road into "
+     "its ground, every town its gate guards, drawn in the gang's rig with its flag and its post's kit (the one barrier drawer); what a "
+     "post does reads his bar with that town (relations.json bands): friendly waves him through on his phone, neutral asks a toll by "
+     "the town's size, unfriendly doubles it and warns, hostile draws (pay them off, fight, back off) and a fight is heard (attack_them); "
+     "a patrol he chases talks unless at war; on the demo a real walk through a post at four bands, PAY takes the toll and the walk goes "
+     "on; nothing in the first minute; planted (the posts off) nobody asks. about 3 min", True),
     ('THE BANDS KEEP CLEAR', ['node', 'gates/the_bands_keep_clear_gate.js'],
      "WORLD 23 gate, 12/4, WORLD 21's NEXT (1), rule 502(b), 499(h): a roaming band under his company's line that sees him (the map's own "
      "sight, no farther than his) steps away from him instead of on (engine/bohemia_parties.js shy, honoured by advance and the living "
